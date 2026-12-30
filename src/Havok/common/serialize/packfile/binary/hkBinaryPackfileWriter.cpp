@@ -20,9 +20,9 @@
 
 // @f4 0x1417dfdc0
 namespace ns_hkBinaryPackfileWriter_ctor {
-struct Object;
+struct hkBinaryPackfileWriter;
 
-struct Object
+struct hkBinaryPackfileWriter
 {
     void* m0; // +0x0
 };
@@ -38,7 +38,7 @@ void hkPackfileWriter_ctor(void*);
 void hkPackfileWriter_addSection(void*, void*);
 void hkPackfileWriter_setSectionForClass(void*, void*, void*);
 
-void* hkBinaryPackfileWriter_ctor(Object* apArg1)
+void* hkBinaryPackfileWriter_ctor(hkBinaryPackfileWriter* apArg1)
 {
     hkPackfileWriter_ctor(apArg1);
     apArg1->m0 = hkBinaryPackfileWriter_vftable;
@@ -53,17 +53,17 @@ void* hkBinaryPackfileWriter_ctor(Object* apArg1)
 
 // @f4 0x1417dfe50
 namespace ns_hkBinaryPackfileWriter_dtor {
-struct Object;
+struct hkBinaryPackfileWriter;
 
-struct Object
+struct hkBinaryPackfileWriter
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBinaryPackfileWriter_vftable[];
-void hkPackfileWriter_dtor(Object*);
+void hkPackfileWriter_dtor(hkBinaryPackfileWriter*);
 
-void hkBinaryPackfileWriter_dtor(Object* apArg1)
+void hkBinaryPackfileWriter_dtor(hkBinaryPackfileWriter* apArg1)
 {
     apArg1->m0 = hkBinaryPackfileWriter_vftable;
     hkPackfileWriter_dtor(apArg1);
@@ -168,22 +168,22 @@ namespace ns_saveFileHeader {
 
 extern uint8_t hkPackfileHeaderClass;
 
-struct ConfigPart
+struct hkStructureLayout
 {
-    uint8_t unk00;
-    uint8_t flag01;
-    uint8_t unk02;
-    uint8_t unk03;
+    uint8_t m_rules_m_bytesInPointer;
+    uint8_t m_rules_m_littleEndian;
+    uint8_t m_rules_m_reusePaddingOptimization;
+    uint8_t m_rules_m_emptyBaseClassOptimization;
 };
 
-struct Config
+struct Options
 {
-    uint32_t unk00;
-    ConfigPart part04;
+    uint32_t m_userTag;
+    hkStructureLayout m_layout;
     uint64_t unk08;
-    void* ptr10;
-    void* ptr18;
-    uint32_t count20;
+    void* m_contentsVersion;
+    void* m_truePredicates_m_data;
+    uint32_t m_truePredicates_m_size;
 };
 
 struct Descriptor
@@ -214,12 +214,12 @@ struct RangeSet
     uint64_t tail;
 };
 
-struct Output
+struct hkOArchive
 {
     uint8_t unk00[0x20];
 };
 
-struct Owner
+struct hkPlatformObjectWriter
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -233,13 +233,13 @@ void hkString_memSet(void* destination, int32_t value, uint32_t count);
 void hkString_memCpy(void* destination, const void* source, uint32_t count);
 void hkString_strNcpy(void* destination, const void* source, uint32_t count);
 void hkPackfileWriter_getCurrentVersion(void* destination, uint32_t count);
-void hkOArchive_ctor_hkStreamWriter(Output* output, void* target, bool flag);
-void hkOArchive_writeArray16u(Output* output, void* data, uint32_t count);
+void hkOArchive_ctor_hkStreamWriter(hkOArchive* output, void* target, bool flag);
+void hkOArchive_writeArray16u(hkOArchive* output, void* data, uint32_t count);
 void padUp(void* target, uint32_t count, uint32_t flags);
-void hkOArchive_dtor(Output* output);
+void hkOArchive_dtor(hkOArchive* output);
 void hkRelocationInfo_dtor(RangeSet* ranges);
 
-void saveFileHeader(Owner* owner, void* target, Config* config, uint32_t numSections)
+void saveFileHeader(hkPlatformObjectWriter* owner, void* target, Options* config, uint32_t numSections)
 {
     Descriptor descriptor;
     hkString_memSet(&descriptor, -1, 0x40);
@@ -248,18 +248,18 @@ void saveFileHeader(Owner* owner, void* target, Config* config, uint32_t numSect
     descriptor.magic04 = 0x10c0c010;
     descriptor.bits28[0] = 0;
     descriptor.zero38 = 0;
-    descriptor.value08 = config->unk00;
+    descriptor.value08 = config->m_userTag;
     descriptor.count0c = 0xb;
-    hkString_memCpy(descriptor.data10, &config->part04, 4);
+    hkString_memCpy(descriptor.data10, &config->m_layout, 4);
     descriptor.arg14 = numSections;
     descriptor.unk3c = 0x15;
-    uint16_t raw = static_cast<uint16_t>(config->count20);
+    uint16_t raw = static_cast<uint16_t>(config->m_truePredicates_m_size);
     descriptor.unk3e = static_cast<uint16_t>((raw + raw + 15) & 0xfff0);
 
-    if (!config->ptr10)
+    if (!config->m_contentsVersion)
         hkPackfileWriter_getCurrentVersion(descriptor.bits28, 0x10);
     else
-        hkString_strNcpy(descriptor.bits28, config->ptr10, 0x10);
+        hkString_strNcpy(descriptor.bits28, config->m_contentsVersion, 0x10);
 
     RangeSet ranges = {
         { { 0, 0, 0x80000000 }, { 0, 0, 0x80000000 }, { 0, 0, 0x80000000 }, { 0, 0, 0x80000000 } },
@@ -269,11 +269,11 @@ void saveFileHeader(Owner* owner, void* target, Config* config, uint32_t numSect
 
     owner->process(&result, target, &descriptor, &hkPackfileHeaderClass, &ranges);
 
-    if (config->count20 != 0)
+    if (config->m_truePredicates_m_size != 0)
     {
-        Output output;
-        hkOArchive_ctor_hkStreamWriter(&output, target, config->part04.flag01 != 1);
-        hkOArchive_writeArray16u(&output, config->ptr18, config->count20);
+        hkOArchive output;
+        hkOArchive_ctor_hkStreamWriter(&output, target, config->m_layout.m_rules_m_littleEndian != 1);
+        hkOArchive_writeArray16u(&output, config->m_truePredicates_m_data, config->m_truePredicates_m_size);
         padUp(target, 0x10, 0);
         hkOArchive_dtor(&output);
     }
@@ -541,16 +541,16 @@ Object* hkInplaceArray_char_32_hkContainerHeapAllocator_ctor(Object* apArg1, int
 
 // @f4 0x1417e1550
 namespace ns_hkRelocationInfo_Local_ctor {
-struct Object;
+struct Local;
 
-struct Object
+struct Local
 {
     int m0; // +0x0
     int m4; // +0x4
 };
 
 
-Object* hkRelocationInfo_Local_ctor(Object* apArg1, int apArg2, int apArg3)
+Local* hkRelocationInfo_Local_ctor(Local* apArg1, int apArg2, int apArg3)
 {
     apArg1->m0 = apArg2;
     apArg1->m4 = apArg3;
@@ -2012,16 +2012,16 @@ hkRelocationInfo::Import& hkArray<hkRelocationInfo::Import, hkContainerHeapAlloc
 
 // @f4 0x1417e22f0
 namespace ns_hkSubStreamWriter_flush {
-struct Object;
-struct Object2;
+struct hkSubStreamWriter;
+struct hkStreamWriter;
 
-struct Object
+struct hkSubStreamWriter
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkStreamWriter* m10; // +0x10
 };
 
-struct Object2
+struct hkStreamWriter
 {
     virtual void vf0();
     virtual void vf1();
@@ -2033,7 +2033,7 @@ struct Object2
 };
 
 
-void hkSubStreamWriter_flush(Object* apArg1)
+void hkSubStreamWriter_flush(hkSubStreamWriter* apArg1)
 {
     apArg1->m10->vf6();
 }
@@ -2687,16 +2687,16 @@ int hkSubStreamWriter::tell() const
 
 // @f4 0x1417e2990
 namespace ns_hkSubStreamWriter_write {
-struct Object;
-struct Object2;
+struct hkSubStreamWriter;
+struct hkStreamWriter;
 
-struct Object
+struct hkSubStreamWriter
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkStreamWriter* m_childStream; // +0x10
 };
 
-struct Object2
+struct hkStreamWriter
 {
     virtual void vf0();
     virtual void vf1();
@@ -2707,8 +2707,8 @@ struct Object2
 };
 
 
-void hkSubStreamWriter_write(Object* apArg1)
+void hkSubStreamWriter_write(hkSubStreamWriter* apArg1)
 {
-    apArg1->m10->vf5();
+    apArg1->m_childStream->vf5();
 }
 }   // namespace ns_hkSubStreamWriter_write

@@ -374,7 +374,7 @@ struct Ref16Ptr
     Ref16Resource* ptr;
 };
 
-struct Ref16ResourceSet
+struct BSEventOnFalseToTrueModifier
 {
     void BSEventOnFalseToTrueModifier_dtor();
     void hkbNode_dtor();
@@ -387,7 +387,7 @@ struct Ref16ResourceSet
     Ref16Ptr first;
 };
 
-void Ref16ResourceSet::BSEventOnFalseToTrueModifier_dtor()
+void BSEventOnFalseToTrueModifier::BSEventOnFalseToTrueModifier_dtor()
 {
     first.Reset();
     second.Reset();

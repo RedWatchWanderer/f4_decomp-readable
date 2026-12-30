@@ -9,28 +9,28 @@
 
 // @f4 0x14253f100
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_ctor {
-struct Object
+struct MovementPathManagerAgentLoadedAreaMonitor
 {
 	void** pVtable;
 	char pad08[0x10];
 	void** pVtable18;
-	unsigned int u20;
+	unsigned int MyID;
 	char pad24[0x4];
-	unsigned __int64 u28;
-	unsigned __int64 u30;
+	unsigned __int64 spRequest;
+	unsigned __int64 spPath;
 };
 extern void* MovementPathManagerAgentLoadedAreaMonitor_vftable_MovementAgent[];
-void MovementPathManagerAgent_ctor(Object* apThis);
+void MovementPathManagerAgent_ctor(MovementPathManagerAgentLoadedAreaMonitor* apThis);
 extern void* MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent[];
 
-Object* MovementPathManagerAgentLoadedAreaMonitor_ctor(Object* apThis)
+MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMonitor_ctor(MovementPathManagerAgentLoadedAreaMonitor* apThis)
 {
 	MovementPathManagerAgent_ctor(apThis);
 	apThis->pVtable = MovementPathManagerAgentLoadedAreaMonitor_vftable_MovementAgent;
 	apThis->pVtable18 = MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
+	apThis->MyID = 0;
+	apThis->spRequest = 0;
+	apThis->spPath = 0;
 	return apThis;
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_ctor
@@ -46,13 +46,13 @@ extern "C" void* MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPath
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct MovementPathManagerAgentLoadedAreaMonitor {
     void* vtbl0;
     uint8_t unk08[0x10];
     void* vtbl18;
     uint8_t unk20[8];
-    void* unk28;
-    void* unk30;
+    void* spRequest;
+    void* spPath;
 };
 
 struct RefCounted {
@@ -64,9 +64,9 @@ struct RefCounted2 {
     volatile long refCount;
 };
 
-extern "C" void MovementPathManagerAgentLoadedAreaMonitor_dtor(Cls* self)
+extern "C" void MovementPathManagerAgentLoadedAreaMonitor_dtor(MovementPathManagerAgentLoadedAreaMonitor* self)
 {
-    void* rdi = self->unk30;
+    void* rdi = self->spPath;
     self->vtbl0 = &MovementPathManagerAgentLoadedAreaMonitor_vftable_MovementAgent;
     self->vtbl18 = &MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent;
     if (rdi != nullptr) {
@@ -79,7 +79,7 @@ extern "C" void MovementPathManagerAgentLoadedAreaMonitor_dtor(Cls* self)
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
         }
     }
-    void* p = self->unk28;
+    void* p = self->spRequest;
     if (p != nullptr) {
         RefCounted2* rc2 = static_cast<RefCounted2*>(p);
         if (_InterlockedDecrement(&rc2->refCount) == 0) {
@@ -172,21 +172,21 @@ struct RefCounted {
     volatile long refCount;
 };
 
-struct Cls {
+struct MovementPathManagerAgentLoadedAreaMonitor {
     uint8_t unk00[0x10];
-    RefCounted* ptr10;
+    RefCounted* pMovementState;
     uint8_t unk18[0x8];
 };
 
-extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(Cls* self, RefCounted** src, void* arg)
+extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(MovementPathManagerAgentLoadedAreaMonitor* self, RefCounted** src, void* arg)
 {
     RefCounted* incoming = *src;
-    RefCounted* current = self->ptr10;
+    RefCounted* current = self->pMovementState;
     if (incoming != current) {
         if (incoming != nullptr) {
             _InterlockedIncrement(&incoming->refCount);
         }
-        self->ptr10 = incoming;
+        self->pMovementState = incoming;
         if (current != nullptr) {
             if (_InterlockedDecrement(&current->refCount) == 0) {
                 current->Release(1);
@@ -199,14 +199,14 @@ extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(Cls* self, 
 
 // @f4 0x14253f6b0
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_ClearPath {
-struct Object;
+struct MovementPathManagerAgentLoadedAreaMonitor;
 class Type1_10;
 struct Type2_18;
 
-struct Object
+struct MovementPathManagerAgentLoadedAreaMonitor
 {
 	char pad00[0x10];
-	Type1_10* p10;
+	Type1_10* pMovementState;
 	Type2_18* p18;
 };
 
@@ -228,12 +228,12 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void BSPathingSolution_dtor(Type2_18*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void MovementPathManagerAgentLoadedAreaMonitor_ClearPath(Object* apThis)
+void MovementPathManagerAgentLoadedAreaMonitor_ClearPath(MovementPathManagerAgentLoadedAreaMonitor* apThis)
 {
-	Type1_10* p102 = apThis->p10;
+	Type1_10* p102 = apThis->pMovementState;
 	if (p102)
 	{
-	apThis->p10 = 0;
+	apThis->pMovementState = 0;
 	if (!_InterlockedDecrement(&p102->u8))
 	{
 	p102->V0(1);
@@ -260,7 +260,7 @@ void MovementPathManagerAgentLoadedAreaMonitor_ClearPath(Object* apThis)
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SaveGame {
 // Saves or loads the monitor's two stored values through the stream (virtual function slot 11).
 
-class SaveStream
+class BSPathingStreamWrite
 {
 public:
 	virtual void Unk00();
@@ -282,7 +282,7 @@ public:
 class MovementPathManagerAgentLoadedAreaMonitor  // src: RTTI
 {
 public:
-	void SaveGame(SaveStream* a_stream);
+	void SaveGame(BSPathingStreamWrite* a_stream);
 
 	uint64_t unk00;  // 00
 	uint64_t unk08;  // 08
@@ -293,7 +293,7 @@ public:
 	uint64_t spPath_pPtr;  // 30
 };
 
-void MovementPathManagerAgentLoadedAreaMonitor::SaveGame(SaveStream* a_stream)
+void MovementPathManagerAgentLoadedAreaMonitor::SaveGame(BSPathingStreamWrite* a_stream)
 {
 	a_stream->Serialize12(&spRequest_pPtr);
 	a_stream->Serialize13(&spPath_pPtr);
@@ -303,7 +303,7 @@ void MovementPathManagerAgentLoadedAreaMonitor::SaveGame(SaveStream* a_stream)
 // @f4 0x14253f790
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_LoadGame {
 // A pathing stream (load); slot 13 reads a float, slot 14 reads a value, slot 19 is the stream version.
-struct PathingStream {
+struct BSPathingStreamRead {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -327,18 +327,18 @@ struct PathingStream {
 };
 
 // Stand-in for MovementPathManagerAgentLoadedAreaMonitor.
-struct LoadedAreaMonitor {
+struct MovementPathManagerAgentLoadedAreaMonitor {
     char pad00[0x28];
     float radius;     // 28
     char pad2c[4];
     char area[8];     // 30
 
-    void MovementPathManagerAgentLoadedAreaMonitor_LoadGame(PathingStream* stream);
+    void MovementPathManagerAgentLoadedAreaMonitor_LoadGame(BSPathingStreamRead* stream);
 };
 
 // src: RTTI - MovementPathManagerAgentLoadedAreaMonitor, virtual function slot 12: load (the radius exists from
 // stream version 11).
-void LoadedAreaMonitor::MovementPathManagerAgentLoadedAreaMonitor_LoadGame(PathingStream* stream)
+void MovementPathManagerAgentLoadedAreaMonitor::MovementPathManagerAgentLoadedAreaMonitor_LoadGame(BSPathingStreamRead* stream)
 {
     if (stream->GetVersion() >= 11)
     {

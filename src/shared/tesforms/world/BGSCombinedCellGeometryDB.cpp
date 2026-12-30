@@ -208,7 +208,7 @@ struct BaseFlags
     unsigned char : 2;
 };
 
-struct LocalArgsType
+struct ArgsType
 {
     unsigned int zeroLow;                // +0x00
     unsigned int zeroHigh;               // +0x04
@@ -217,7 +217,7 @@ struct LocalArgsType
     OwnerPointer spOwner;      // +0x10
 };
 
-LocalArgsType* BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_ctor_NiPointer(LocalArgsType* self, const OwnerPointer* arspOwner)
+ArgsType* BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_ctor_NiPointer(ArgsType* self, const OwnerPointer* arspOwner)
 {
     self->zeroLow = 0;
     self->zeroHigh = 0;
@@ -432,7 +432,7 @@ public:
 
 // The part of an object that this teardown touches: a reference-counted pointer at +0 (deleted through its
 // second virtual) and one at +8 (count at +0x30, deleted through its first virtual, the deleting destructor).
-struct RefPointerPair
+struct StorageType
 {
 	NiPointer<NiRefObject>        m_first;   // 0
 	NiPointer<DeletedRefObject30> m_second;  // 8
@@ -441,7 +441,7 @@ struct RefPointerPair
 };
 
 // The teardown written out: the pointers are released last to first (members in reverse order).
-void RefPointerPair::BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor()
+void StorageType::BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor()
 {
 	m_second.Release();
 	m_first.Release();
@@ -511,8 +511,8 @@ Handles* Handles::BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operato
 // @f4 0x14035c350
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create {
 struct Object;
-struct Object2;
-struct Object3;
+struct ArgsType;
+struct LoadTask;
 struct Object4;
 
 struct Object
@@ -521,13 +521,13 @@ struct Object
     Object4* m8; // +0x8
 };
 
-struct Object2
+struct ArgsType
 {
     uint8_t pad0[0x10];
-    Object3* m10; // +0x10
+    LoadTask* m10; // +0x10
 };
 
-struct Object3
+struct LoadTask
 {
     uint8_t pad0[0x30];
     int m30; // +0x30
@@ -548,7 +548,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_Unpacker;
 void* BGSCombinedCellGeometryDB_Unpacker_AddTask(void*, void*);
 void* BSModelDB_DBTraits_Create(void*, void*, void*, void*, void*);
 
-void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create(void* apArg1, void* apArg2, Object2* apArg3, Object* apArg4)
+void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create(void* apArg1, void* apArg2, ArgsType* apArg3, Object* apArg4)
 {
     int tmp;
     BSModelDB_DBTraits_Create(apArg1, apArg2, apArg3, apArg4, &tmp);
@@ -645,7 +645,7 @@ bool BGSCombinedCellGeometryDB_ModelDB_DBTraits_IsReleasable()
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_ctor {
 // BGSCombinedCellGeometryDB::ModelDB::QueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>, 2> (primary vtable at +0,
 // BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
-struct BGSCombinedCellGeometryDB_ModelDB_QueuedHandles {
+struct QueuedHandles {
     const void* const* vtable;
     uint8_t unk08[0x58];
     const void* const* postFlushNotifyVtable;
@@ -663,12 +663,12 @@ extern const void* const BSQueuedResourceCollection_vftable_BGSCombinedCellGeome
 extern const void* const BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_vftable_QueuedFile[];
 extern const void* const BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_vftable_BSResource[];
 // base-class constructor
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BGSCombinedCellGeometryDB_ModelDB_QueuedHandles* collection, void* arg1, void* arg2, bool arg3);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(QueuedHandles* collection, void* arg1, void* arg2, bool arg3);
 // BSTArrayBase constructor
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BGSCombinedCellGeometryDB::ModelDB::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-BGSCombinedCellGeometryDB_ModelDB_QueuedHandles* ConstructBGSCombinedCellGeometryDB_ModelDB_QueuedHandles(BGSCombinedCellGeometryDB_ModelDB_QueuedHandles* handles, void* aePriority, void* apParent)
+QueuedHandles* ConstructBGSCombinedCellGeometryDB_ModelDB_QueuedHandles(QueuedHandles* handles, void* aePriority, void* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, false);
     handles->vtable = BSQueuedResourceCollection_vftable_BGSCombinedCellGeometryDB_ModelDB_QueuedFile;
@@ -687,7 +687,7 @@ namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_GetDescription {
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // The NIF combiner's task queue; the queued count sits at +0xc0.  src: STRING "Queued %u NIFs for combination."
-struct NifCombineQueue {
+struct QueuedHandles {
     char unknown000[0xc0];
     unsigned int queuedCount;
 
@@ -695,7 +695,7 @@ struct NifCombineQueue {
 };
 
 // Writes the queue's status line.
-bool NifCombineQueue::BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_GetDescription(char* buffer, unsigned int bufferSize)
+bool QueuedHandles::BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_GetDescription(char* buffer, unsigned int bufferSize)
 {
     FormatTextBuffer(buffer, bufferSize, "Queued %u NIFs for combination.", queuedCount);
     return true;
@@ -918,37 +918,37 @@ struct InnerBlock
 };
 
 // Stand-in for the object being set up.
-struct InitTarget
+struct Data
 {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
-    void* unk18;
+    uint32_t CloneMap_uiSize;
+    uint32_t CloneMap_uiFree;
+    uint32_t CloneMap_uiLastFree;
+    void* CloneMap_pTerminator;
     uint32_t unk20;
     uint32_t unk24;
-    void* unk28;
+    void* CloneMap_pTable;
     uint32_t unk30;
     uint32_t unk34;
     InnerBlock unk38;
-    void* unk60;
+    void* PhysicsNode;
 };
 
 extern uint32_t BSTScatterTableKernel_deadbeef_BSFadeNode;
 void BSTScatterTableBase_ctor_NiPointer_NiNode(InnerBlock* block);
 
 // Clears the counters and the links and sets up the embedded block.
-InitTarget* BGSCombinedCellGeometryDB_Data_ctor(InitTarget* self)
+Data* BGSCombinedCellGeometryDB_Data_ctor(Data* self)
 {
-    self->unk18 = &BSTScatterTableKernel_deadbeef_BSFadeNode;
-    self->unk0C = 0;
-    self->unk10 = 0;
-    self->unk14 = 0;
-    self->unk28 = 0;
+    self->CloneMap_pTerminator = &BSTScatterTableKernel_deadbeef_BSFadeNode;
+    self->CloneMap_uiSize = 0;
+    self->CloneMap_uiFree = 0;
+    self->CloneMap_uiLastFree = 0;
+    self->CloneMap_pTable = 0;
     BSTScatterTableBase_ctor_NiPointer_NiNode(&self->unk38);
-    self->unk60 = 0;
+    self->PhysicsNode = 0;
     return self;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_Data_ctor
@@ -1191,7 +1191,7 @@ void BGSCombinedCellGeometryDB_SetThreadAffinityEnabled()
 // @f4 0x14035de10
 namespace ns_BGSCombinedCellGeometryDB_PostBuildTriShape {
 struct Localm28;
-class Object;
+class BSTriShape;
 
 struct Localm28
 {
@@ -1203,7 +1203,7 @@ struct Localm28
 	char pad1c[0x4];
 };
 
-class Object
+class BSTriShape
 {
 
 public:
@@ -1266,7 +1266,7 @@ extern char BSPackedCombinedGeomDataExtra_TagS[];
 void NiAVObject_Update(unsigned __int64, void*);
 void NiObjectNET_RemoveExtraData(unsigned __int64, void*);
 
-void BGSCombinedCellGeometryDB_PostBuildTriShape(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void BGSCombinedCellGeometryDB_PostBuildTriShape(BSTriShape* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	Localm28 kLocalm28;
 	kLocalm28.u8 = 0;
@@ -3382,10 +3382,10 @@ inline MemoryManager& GetMemoryManager_140360d70()
 }
 
 // A reference-counted object (count at +8) that deletes itself through its second virtual.
-class RefObject_140360d70
+class NiNode
 {
 public:
-	virtual ~RefObject_140360d70();
+	virtual ~NiNode();
 	virtual void DeleteThis();
 
 	long DecRefCount()
@@ -3402,7 +3402,7 @@ public:
 // A counted pointer that releases its object when destroyed.
 struct RefPointer_140360d70
 {
-	RefObject_140360d70* m_object;
+	NiNode* m_object;
 
 	~RefPointer_140360d70()
 	{
@@ -3446,7 +3446,7 @@ void HashMap_140360d70::BSTScatterTableBase_KillTable_NiPointer_NiNode(void (*a_
 			if (entry->m_next)
 			{
 				a_visit(entry, &entry->m_value);
-				RefObject_140360d70* object = entry->m_value.m_object;
+				NiNode* object = entry->m_value.m_object;
 				entry->m_next = 0;
 				if (object)
 					object->DecRefCount();
@@ -3482,10 +3482,10 @@ inline MemoryManager& GetMemoryManager_140360e40()
 }
 
 // A reference-counted object (count at +8) that deletes itself through its second virtual.
-class RefObject_140360e40
+class BSFadeNode
 {
 public:
-	virtual ~RefObject_140360e40();
+	virtual ~BSFadeNode();
 	virtual void DeleteThis();
 
 	long DecRefCount()
@@ -3502,7 +3502,7 @@ public:
 // A counted pointer that releases its object when destroyed.
 struct RefPointer_140360e40
 {
-	RefObject_140360e40* m_object;
+	BSFadeNode* m_object;
 
 	~RefPointer_140360e40()
 	{
@@ -3546,7 +3546,7 @@ void HashMap_140360e40::BSTScatterTableBase_KillTable_BSFadeNode(void (*a_visit)
 			if (entry->m_next)
 			{
 				a_visit(entry, &entry->m_value);
-				RefObject_140360e40* object = entry->m_value.m_object;
+				BSFadeNode* object = entry->m_value.m_object;
 				entry->m_next = 0;
 				if (object)
 					object->DecRefCount();
@@ -6072,18 +6072,18 @@ void* ConstructCombinedCellGeometryView(CombinedCellGeometryView* self)
 namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_ctor_BSResource {
 extern int BGSCombinedCellGeometryDB_CDXInfoKey_ExtToType(uint32_t value);
 
-struct PackedPair16 {
+struct CDXInfoKey {
     uint64_t lo;
     uint64_t hi;
 };
 
-struct PackedSrc12 {
+struct ID {
     uint32_t lo;
     uint32_t mid;
     uint32_t hi;
 };
 
-PackedPair16 *BGSCombinedCellGeometryDB_CDXInfoKey_ctor_BSResource(PackedPair16 *out, const uint64_t *flags, const PackedSrc12 *src)
+CDXInfoKey *BGSCombinedCellGeometryDB_CDXInfoKey_ctor_BSResource(CDXInfoKey *out, const uint64_t *flags, const ID *src)
 {
     out->lo = (uint64_t)(int64_t)BGSCombinedCellGeometryDB_CDXInfoKey_ExtToType(src->mid) | (*flags & 0xffffffffffffff80ULL);
     out->hi = (uint64_t)src->lo | ((uint64_t)src->hi << 32);
@@ -6096,30 +6096,30 @@ namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_ctor_TESObjectCELL {
 extern "C" uint32_t TESObjectCELL_GetDataX(void* self);
 extern "C" uint32_t TESObjectCELL_GetDataY(void* self);
 
-struct Cls {
+struct CDXInfoKey {
     uint64_t value;
     uint64_t unk08;
 };
 
-struct Arg {
+struct TESObjectCELL {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t iFormID;
     uint8_t unk18[0x28];
     uint8_t flags40;
     uint8_t unk41[0x87];
-    void* unk_c8;
+    void* pWorldSpace;
 };
 
-extern "C" Cls* BGSCombinedCellGeometryDB_CDXInfoKey_ctor_TESObjectCELL(Cls* self, Arg* arg)
+extern "C" CDXInfoKey* BGSCombinedCellGeometryDB_CDXInfoKey_ctor_TESObjectCELL(CDXInfoKey* self, TESObjectCELL* arg)
 {
     self->unk08 = 0;
     if (arg->flags40 & 1) {
-        uint64_t v = static_cast<uint64_t>(arg->unk14) << 32;
+        uint64_t v = static_cast<uint64_t>(arg->iFormID) << 32;
         v |= 0x80ULL;
         self->value = v;
         return self;
     }
-    void* p = arg->unk_c8;
+    void* p = arg->pWorldSpace;
     if (p != nullptr) {
         uint32_t ebx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x14);
         uint32_t a = TESObjectCELL_GetDataX(arg);
@@ -6267,14 +6267,14 @@ namespace ns_BSTextureDB_TextureIDs_ctor {
 extern "C" void BSResource_ID_ctor_char_BSResourceID(void* self, const char* str);
 extern "C" char str_empty;
 
-struct Cls {
+struct TextureIDs {
     uint8_t unk00[0xc];
     uint8_t unk0c[0xc];
     uint8_t unk18[0xc];
     uint8_t unk24[0xc];
 };
 
-extern "C" Cls* BSTextureDB_TextureIDs_ctor(Cls* self)
+extern "C" TextureIDs* BSTextureDB_TextureIDs_ctor(TextureIDs* self)
 {
     BSResource_ID_ctor_char_BSResourceID(self, ".dds");
     BSResource_ID_ctor_char_BSResourceID(self->unk0c, ".ddx");
@@ -6305,13 +6305,13 @@ extern "C" void BSThread_SetThreadPriority(void* self, uint32_t a);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Unpacker;
 extern "C" void* BGSCombinedCellGeometryDB_Unpacker_Thread_vftable;
 
-struct Cls {
+struct Unpacker {
     uint8_t unk00[8];
     uint8_t unk08[0x78];
     uint8_t unk80[0x58];
 };
 
-extern "C" Cls* BGSCombinedCellGeometryDB_Unpacker_ctor(Cls* self)
+extern "C" Unpacker* BGSCombinedCellGeometryDB_Unpacker_ctor(Unpacker* self)
 {
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 8;
     BSTSingletonSDMBase_pinstanceS_Unpacker = self;
@@ -7679,27 +7679,27 @@ public:
 typedef BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType StorageType;
 
 // Fixed-size message queue with its own events and lock.
-class StorageMessageQueue : public BSTMessageQueue<StorageType>
+class ThreadData : public BSTMessageQueue<StorageType>
 {
 public:
     void BGSCombinedCellGeometryDB_Unpacker_ThreadData_dtor();
 
     uint8_t storage[0x60478];
-    void* pending;          // 0x60480
+    void* Queue_pLLQueue;          // 0x60480
     uint8_t pad60488[0x78];
     void* events[4];        // 0x60500
     CriticalSection lock;   // 0x60520
 };
 
 // Destructor: releases the lock and the four event handles, then tears down to the queue base.
-void StorageMessageQueue::BGSCombinedCellGeometryDB_Unpacker_ThreadData_dtor()
+void ThreadData::BGSCombinedCellGeometryDB_Unpacker_ThreadData_dtor()
 {
     DeleteCriticalSection(&lock);
     CloseHandle(events[3]);
     CloseHandle(events[2]);
     CloseHandle(events[1]);
     CloseHandle(events[0]);
-    pending = 0;
+    Queue_pLLQueue = 0;
     this->BSTMessageQueue<StorageType>::~BSTMessageQueue();
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_Unpacker_ThreadData_dtor
@@ -7712,7 +7712,7 @@ typedef void* Handle;
 extern "C" __declspec(dllimport) int ReleaseSemaphore(Handle semaphore, long releaseCount, long* previousCount);
 extern "C" __declspec(dllimport) void Sleep(unsigned long milliseconds);
 
-struct BSThreadState
+struct Thread
 {
     void* vtable;
     CriticalSection handleLock;
@@ -7720,10 +7720,10 @@ struct BSThreadState
     uint32_t threadId;
     uint32_t affinityMask;
     const char* name;
-    bool running;
+    bool bThreadIsActive;
 };
 
-struct GeometryMessageQueue
+struct ThreadData
 {
     void* vtable;
     unsigned char messageStorage[0x604f8];
@@ -7734,12 +7734,12 @@ struct GeometryMessageQueue
     CriticalSection queueLock;
 };
 
-struct CombinedCellGeometryWorker
+struct Unpacker
 {
     void* vtable;
-    BSThreadState thread;
+    Thread thread;
     uint8_t threadNameStorage[0x28];
-    GeometryMessageQueue queue;
+    ThreadData queue;
     volatile uint32_t running;
     uint32_t pendingCount;
     uint32_t wakeCount;
@@ -7747,12 +7747,12 @@ struct CombinedCellGeometryWorker
     volatile bool stopping;
 };
 
-extern CombinedCellGeometryWorker* BSTSingletonSDMBase_pinstanceS_Unpacker;
+extern Unpacker* BSTSingletonSDMBase_pinstanceS_Unpacker;
 
-void BGSCombinedCellGeometryDB_Unpacker_ThreadData_dtor(GeometryMessageQueue* queue);
-void BSThread_dtor(BSThreadState* thread);
+void BGSCombinedCellGeometryDB_Unpacker_ThreadData_dtor(ThreadData* queue);
+void BSThread_dtor(Thread* thread);
 
-void BGSCombinedCellGeometryDB_Unpacker_dtor(CombinedCellGeometryWorker* worker)
+void BGSCombinedCellGeometryDB_Unpacker_dtor(Unpacker* worker)
 {
     worker->stopping = true;
     ReleaseSemaphore(worker->queue.messageSemaphore, 1, 0);
@@ -8569,33 +8569,33 @@ inline void GameHeapFree(void* memory)
 }
 
 // Intrusively counted object; DeleteThis runs on the last release.
-class CountedObject
+class NiNode
 {
 public:
-    virtual ~CountedObject();
+    virtual ~NiNode();
     virtual void DeleteThis();
 
     volatile long refCount;  // 0x08
 };
 
 // Object with two owned containers and a counted reference.
-struct OwnedLists
+struct Data
 {
     void* vtable;
     uint8_t first[0x30];   // 0x08
     uint8_t second[0x28];  // 0x38
-    CountedObject* shared;  // 0x60
+    NiNode* PhysicsNode;  // 0x60
 
-    OwnedLists* BGSCombinedCellGeometryDB_Data_scalar_deleting_dtor(uint32_t flags);
+    Data* BGSCombinedCellGeometryDB_Data_scalar_deleting_dtor(uint32_t flags);
 };
 
 void BSTScatterTableBase_dtor_NiPointer_NiNode(void* list);
 void BSTScatterTableBase_dtor_BSFadeNode(void* list);
 
 // Deleting destructor: drops the reference, destroys both containers and frees the object when asked to.
-OwnedLists* OwnedLists::BGSCombinedCellGeometryDB_Data_scalar_deleting_dtor(uint32_t flags)
+Data* Data::BGSCombinedCellGeometryDB_Data_scalar_deleting_dtor(uint32_t flags)
 {
-    CountedObject* object = shared;
+    NiNode* object = PhysicsNode;
     if (object && _InterlockedDecrement(&object->refCount) == 0)
         object->DeleteThis();
     BSTScatterTableBase_dtor_NiPointer_NiNode(second);
@@ -8707,25 +8707,25 @@ void* BGSCombinedCellGeometryDB_LoadTask_scalar_deleting_dtor(void* object, uint
 // @f4 0x140366ad0
 namespace ns_BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest_scalar_deleting_dtor {
 struct MemoryManager;
-struct SharedResource;
+struct LoadTask;
 
 struct SharedResourceVTable
 {
-    void (*Destroy)(SharedResource* resource, uint32_t flags);
+    void (*Destroy)(LoadTask* resource, uint32_t flags);
 };
 
-struct SharedResource
+struct LoadTask
 {
     const SharedResourceVTable* vtable;
     uint64_t resourceState[5];
     long referenceCount;
 };
 
-struct ResourceOwner
+struct PreloadRequest
 {
     void* vtable;
     void* owner;
-    SharedResource* resource;
+    LoadTask* resource;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -8734,9 +8734,9 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-ResourceOwner* BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest_scalar_deleting_dtor(ResourceOwner* owner, uint32_t flags)
+PreloadRequest* BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest_scalar_deleting_dtor(PreloadRequest* owner, uint32_t flags)
 {
-    SharedResource* resource = owner->resource;
+    LoadTask* resource = owner->resource;
     if (resource && _InterlockedDecrement(&resource->referenceCount) == 0)
     {
         resource->vtable->Destroy(resource, 1);

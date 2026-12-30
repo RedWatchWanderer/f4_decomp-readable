@@ -19,15 +19,15 @@
 
 // @f4 0x1418e2ac0
 namespace ns_hkMemoryTrack_dtor {
-struct Object;
+struct hkMemoryTrack;
 struct Object2;
 
-struct Object
+struct hkMemoryTrack
 {
     uint8_t pad0[0x10];
-    void* m10;
-    int m18;
-    int m1c;
+    void* m_sectors_m_data;
+    int m_sectors_m_size;
+    int m_sectors_m_capacityAndFlags;
 };
 
 struct Object2
@@ -42,18 +42,18 @@ struct Object2
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMemoryTrack_clear(void*);
 
-void hkMemoryTrack_dtor(Object* apArg1)
+void hkMemoryTrack_dtor(hkMemoryTrack* apArg1)
 {
     hkMemoryTrack_clear(apArg1);
-    int value2 = apArg1->m1c;
-    apArg1->m18 = 0;
+    int value2 = apArg1->m_sectors_m_capacityAndFlags;
+    apArg1->m_sectors_m_size = 0;
     if (value2 >= 0)
     {
-        void* sectors = apArg1->m10;
+        void* sectors = apArg1->m_sectors_m_data;
         ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(sectors, (value2 & 0x3fffffff) * 8);
     }
-    apArg1->m1c = 0x80000000;
-    (&apArg1->m10)[0] = 0;
+    apArg1->m_sectors_m_capacityAndFlags = 0x80000000;
+    (&apArg1->m_sectors_m_data)[0] = 0;
 }
 }   // namespace ns_hkMemoryTrack_dtor
 
@@ -310,83 +310,83 @@ void hkMemoryTrack::read(void* data, int numBytes)
 
 // @f4 0x1418e2fb0
 namespace ns_hkMemoryTrackStreamWriter_clear {
-struct Object;
+struct hkMemoryTrackStreamWriter;
 
-struct Object
+struct hkMemoryTrackStreamWriter
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_track; // +0x10
 };
 
 void hkMemoryTrack_clear(void*);
 
-void hkMemoryTrackStreamWriter_clear(Object* apArg1)
+void hkMemoryTrackStreamWriter_clear(hkMemoryTrackStreamWriter* apArg1)
 {
-    hkMemoryTrack_clear(apArg1->m10);
+    hkMemoryTrack_clear(apArg1->m_track);
 }
 }   // namespace ns_hkMemoryTrackStreamWriter_clear
 
 // @f4 0x1418e2fc0
 namespace ns_hkMemoryTrackStreamWriter_write {
-struct Object;
+struct hkMemoryTrackStreamWriter;
 
-struct Object
+struct hkMemoryTrackStreamWriter
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_track; // +0x10
 };
 
 void hkMemoryTrack_write(void*, void*, int);
 
-int hkMemoryTrackStreamWriter_write(Object* apArg1, void* apArg2, int apArg3)
+int hkMemoryTrackStreamWriter_write(hkMemoryTrackStreamWriter* apArg1, void* apArg2, int apArg3)
 {
-    hkMemoryTrack_write(apArg1->m10, apArg2, apArg3);
+    hkMemoryTrack_write(apArg1->m_track, apArg2, apArg3);
     return apArg3;
 }
 }   // namespace ns_hkMemoryTrackStreamWriter_write
 
 // @f4 0x1418e2fe0
 namespace ns_hkMemoryTrackStreamReader_ctor {
-struct Object;
+struct hkMemoryTrackStreamReader;
 
-struct Object
+struct hkMemoryTrackStreamReader
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned int m18; // +0x18
-    int m1c; // +0x1c
-    unsigned char m20; // +0x20
+    void* m_track; // +0x10
+    unsigned int m_overflowOffset; // +0x18
+    int m_memType; // +0x1c
+    unsigned char m_unloadSectorsAfterRead; // +0x20
 };
 
 extern unsigned char hkMemoryTrackStreamReader_vftable[];
 
-Object* hkMemoryTrackStreamReader_ctor(Object* apArg1, void* apArg2, int apArg3, unsigned char apArg4)
+hkMemoryTrackStreamReader* hkMemoryTrackStreamReader_ctor(hkMemoryTrackStreamReader* apArg1, void* apArg2, int apArg3, unsigned char apArg4)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m1c = apArg3;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_memType = apArg3;
     apArg1->m0 = hkMemoryTrackStreamReader_vftable;
-    apArg1->m10 = apArg2;
-    apArg1->m18 = 0xffffffff;
-    apArg1->m20 = apArg4;
+    apArg1->m_track = apArg2;
+    apArg1->m_overflowOffset = 0xffffffff;
+    apArg1->m_unloadSectorsAfterRead = apArg4;
     return apArg1;
 }
 }   // namespace ns_hkMemoryTrackStreamReader_ctor
 
 // @f4 0x1418e3010
 namespace ns_hkMemoryTrackStreamReader_dtor {
-struct Object;
+struct hkMemoryTrackStreamReader;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkMemoryTrackStreamReader
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_track; // +0x10
     uint8_t pad18[0x4];
-    int m1c; // +0x1c
+    int m_memType; // +0x1c
 };
 
 struct Object2
@@ -408,15 +408,15 @@ extern unsigned char hkMemoryTrackStreamReader_vftable[];
 void hkMemoryTrack_dtor(void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkMemoryTrackStreamReader_dtor(Object* apArg1)
+void* hkMemoryTrackStreamReader_dtor(hkMemoryTrackStreamReader* apArg1)
 {
     apArg1->m0 = hkMemoryTrackStreamReader_vftable;
-    if (apArg1->m1c == 1)
+    if (apArg1->m_memType == 1)
     {
-        if (apArg1->m10 != 0)
+        if (apArg1->m_track != 0)
         {
-            void* value = apArg1->m10;
-            hkMemoryTrack_dtor(apArg1->m10);
+            void* value = apArg1->m_track;
+            hkMemoryTrack_dtor(apArg1->m_track);
             TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(value, 0x20);
             apArg1->m0 = hkBaseObject_vftable;
             return hkBaseObject_vftable;
@@ -538,7 +538,7 @@ struct Slot
     uint32_t value;
 };
 
-struct Owner
+struct hkArrayStreamWriter
 {
     uint32_t unk00;
     uint32_t unk04;
@@ -550,7 +550,7 @@ struct Owner
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-void hkArrayStreamWriter_clear(Owner* owner)
+void hkArrayStreamWriter_clear(hkArrayStreamWriter* owner)
 {
     owner->buffer->length = 0;
     owner->unk20 = 0;
@@ -809,7 +809,7 @@ namespace ns_hkArrayBase_unsigned_char_clearAndDeallocate_hkArrayStreamWriter {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -818,7 +818,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_unsigned_char_clearAndDeallocate_hkArrayStreamWriter(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_unsigned_char_clearAndDeallocate_hkArrayStreamWriter(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

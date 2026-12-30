@@ -219,13 +219,13 @@ void hclCharacterUtils::repositionPerInstanceCollidables(hclClothInstance* cloth
 namespace ns_hclCharacterUtils_transferMotion_hclClothInstance {
 struct ElementPair;
 
-struct Holder {
+struct hclClothInstance {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_clothData;
     uint64_t unk18;
-    void** items;
-    int count;
+    void** m_simClothInstances_m_data;
+    int m_simClothInstances_m_size;
 };
 
 struct LocalObject {
@@ -237,12 +237,12 @@ struct LocalObject {
 void hclCharacterUtils_calculateWorldDelta(void* first, void* second, float value, float factor, LocalObject* out);
 void hclCharacterUtils_transferMotion_hclSimClothInstance(ElementPair*, void*);
 
-void hclCharacterUtils_transferMotion_hclClothInstance(Holder* holder, void* first, void* second, float value, float factor)
+void hclCharacterUtils_transferMotion_hclClothInstance(hclClothInstance* holder, void* first, void* second, float value, float factor)
 {
     LocalObject local;
     hclCharacterUtils_calculateWorldDelta(first, second, value, factor, &local);
-    for (int i = 0; i < holder->count; ++i) {
-        hclCharacterUtils_transferMotion_hclSimClothInstance(reinterpret_cast<ElementPair*>(holder->items[i]), &local);
+    for (int i = 0; i < holder->m_simClothInstances_m_size; ++i) {
+        hclCharacterUtils_transferMotion_hclSimClothInstance(reinterpret_cast<ElementPair*>(holder->m_simClothInstances_m_data[i]), &local);
     }
 }
 }   // namespace ns_hclCharacterUtils_transferMotion_hclClothInstance
@@ -262,7 +262,7 @@ void hclCharacterUtils_transferMotion_hclSimClothInstance_float(void* simClothIn
 // @f4 0x141dde340
 namespace ns_hclCharacterUtils_transferMotionPrevBufferOnly {
 // 16-byte vector transformed by the element pass.
-struct Vec4 {
+struct hkVector4f {
     float v[4];
 };
 
@@ -272,32 +272,32 @@ struct Transform {
 };
 
 // Layout of the object reached through the first parameter.
-struct CountHolder {
+struct hclSimClothData {
     char pad0[0x40];
-    uint32_t count;
+    uint32_t m_particleDatas_m_size;
 };
 
-struct Context {
+struct hclSimClothInstance {
     char pad0[0x10];
-    CountHolder* counts;
+    hclSimClothData* counts;
     char pad18[0x10];
-    Vec4* elements;
+    hkVector4f* elements;
 };
 
 // Computes a transform from the inputs and writes it to the out parameter.
 void hclCharacterUtils_calculateWorldDelta(void* a, void* b, float c, float d, Transform* out);
 
 // Applies a transform to one vector, writing the result to out.
-void hkVector4f_setTransformedPos_hkQsTransformf(Vec4* out, const Transform* transform, const Vec4* in);
+void hkVector4f_setTransformedPos_hkQsTransformf(hkVector4f* out, const Transform* transform, const hkVector4f* in);
 
 // hclCharacterUtils_transferMotionPrevBufferOnly: builds a transform once, then applies it to every element.
-void hclCharacterUtils_transferMotionPrevBufferOnly(Context* context, void* previousLocation, void* newLocation, float blendAmountTranslation, float blendAmountRotation) {
+void hclCharacterUtils_transferMotionPrevBufferOnly(hclSimClothInstance* context, void* previousLocation, void* newLocation, float blendAmountTranslation, float blendAmountRotation) {
     __declspec(align(16)) Transform local;
     hclCharacterUtils_calculateWorldDelta(previousLocation, newLocation, blendAmountTranslation, blendAmountRotation, &local);
 
-    uint32_t count = context->counts->count;
+    uint32_t count = context->counts->m_particleDatas_m_size;
     for (int i = 0; (uint32_t)i < count; ++i) {
-        Vec4* element = &context->elements[i];
+        hkVector4f* element = &context->elements[i];
         hkVector4f_setTransformedPos_hkQsTransformf(element, &local, element);
     }
 }
@@ -305,16 +305,16 @@ void hclCharacterUtils_transferMotionPrevBufferOnly(Context* context, void* prev
 
 // @f4 0x141dde3d0
 namespace ns_hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf {
-struct SourceData {
+struct hkTransformf {
     __m128 unk00;
     __m128 unk10;
     __m128 unk20;
     __m128 unk30;
 };
 
-struct Target {
+struct hclSimClothInstance {
     uint8_t unk00[0x120];
-    SourceData data;
+    hkTransformf data;
 };
 
 struct FlagResult {
@@ -332,13 +332,13 @@ struct ErrorContext {
 
 extern char str_Did_not_set_the_previous_transfer_motion[];
 
-FlagResult* hclSimClothInstance_getSimulationInfo(Target* target);
+FlagResult* hclSimClothInstance_getSimulationInfo(hclSimClothInstance* target);
 void hkErrStream_ctor(ErrorContext* context, char* message, uint32_t capacity);
 void hkOstream_operator_shl_char_2(ErrorContext* context, const char* text);
 void hkError_messageWarning(uint32_t id, char* message, const char* file, uint32_t line);
 void hkErrStream_dtor(ErrorContext* context);
 
-void hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf(Target* target, const SourceData* data)
+void hclCharacterUtils_resetPreviousTransferMotionTransform_hkTransformf(hclSimClothInstance* target, const hkTransformf* data)
 {
     if (hclSimClothInstance_getSimulationInfo(target)->allowed) {
         target->data = *data;
@@ -373,44 +373,44 @@ struct Info
     char flag;                      // 0x1e
 };
 
-struct Node
+struct hclSimClothData
 {
     char pad00[0x150];
     int32_t index;                  // 0x150
     int32_t subIndex;               // 0x154
 };
 
-struct Entry
+struct hclTransformSet
 {
     char pad00[0x10];
     char* items;                    // 0x10
 };
 
-struct Input
+struct hclSimClothInstance
 {
     char pad00[0x10];
-    Node* node;           // 0x10
+    hclSimClothData* node;           // 0x10
     char pad18[0x120 - 0x18];
     char target[1];                 // 0x120
 };
 
-Info* hclSimClothInstance_getSimulationInfo(Input* input);
+Info* hclSimClothInstance_getSimulationInfo(hclSimClothInstance* input);
 void hkTransformf_set4x4ColumnMajor(void* target, void* item);
 
-struct Owner
+struct hclClothInstance
 {
     char pad00[0x40];
-    Entry** entries;      // 0x40
+    hclTransformSet** m_transformSets_m_data;      // 0x40
 
-    void hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance(Input* input);
+    void hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance(hclSimClothInstance* input);
 };
 
-void Owner::hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance(Input* input)
+void hclClothInstance::hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInstance(hclSimClothInstance* input)
 {
     if (hclSimClothInstance_getSimulationInfo(input)->flag)
     {
-        Node* node = input->node;
-        hkTransformf_set4x4ColumnMajor(input->target, entries[node->index]->items + (int64_t)node->subIndex * 64);
+        hclSimClothData* node = input->node;
+        hkTransformf_set4x4ColumnMajor(input->target, m_transformSets_m_data[node->index]->items + (int64_t)node->subIndex * 64);
     }
     else
     {
@@ -576,35 +576,35 @@ void hclCharacterUtils::_calculateWorldDelta(hkQsTransformf& worldFromOldModelTr
 
 // @f4 0x141ddecd0
 namespace ns_hclCharacterUtils_transferMotion_hclSimClothInstance {
-struct Entry {
+struct hkVector4f {
     uint64_t unk00;
     uint64_t unk08;
 };
 
-struct CountSource {
+struct hclSimClothData {
     uint8_t pad[0x40];
-    uint32_t count;
+    uint32_t m_particleDatas_m_size;
 };
 
-struct ElementPair {
+struct hclSimClothInstance {
     uint8_t unk00[0x10];
-    CountSource* source;
-    Entry* firstTable;
+    hclSimClothData* m_simClothData;
+    hkVector4f* m_particlePositions_m_data;
     uint8_t unk20[8];
-    Entry* secondTable;
+    hkVector4f* m_particlePositionsPrevious_m_data;
 };
 
 void hkVector4f_setTransformedPos_hkQsTransformf(void* entry, void* context, void* entryAgain);
 
-void hclCharacterUtils_transferMotion_hclSimClothInstance(ElementPair* self, void* context)
+void hclCharacterUtils_transferMotion_hclSimClothInstance(hclSimClothInstance* self, void* context)
 {
-    uint32_t count = self->source->count;
+    uint32_t count = self->m_simClothData->m_particleDatas_m_size;
     for (uint32_t i = 0; i < count; i++)
     {
         int index = (int)i;
-        Entry* first = &self->firstTable[index];
+        hkVector4f* first = &self->m_particlePositions_m_data[index];
         hkVector4f_setTransformedPos_hkQsTransformf(first, context, first);
-        Entry* second = &self->secondTable[index];
+        hkVector4f* second = &self->m_particlePositionsPrevious_m_data[index];
         hkVector4f_setTransformedPos_hkQsTransformf(second, context, second);
     }
 }
@@ -656,7 +656,7 @@ struct ConstraintEntry {
     }* m_state;
 };
 
-struct SimClothData {
+struct hclSimClothData {
     char pad0[0x40];
     hkUint32 m_numParticles; // +0x40
     char pad44[0x74];
@@ -666,7 +666,7 @@ struct SimClothData {
 class hclSimClothInstance {
 public:
     char pad0[0x10];
-    SimClothData* m_data; // +0x10
+    hclSimClothData* m_data; // +0x10
     hkArray<hkVector4f> m_positions;     // +0x18..+0x27
     hkArray<hkVector4f> m_prevPositions; // +0x28..+0x37
     char pad38[0x78];

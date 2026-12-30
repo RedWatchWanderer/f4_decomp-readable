@@ -88,37 +88,37 @@ NiQuaternion NiQuaternion::NiQuaternion_operator_sub() const
 
 // @f4 0x141ba8dd0
 namespace ns_NiQuaternion_FromAngleAxis {
-struct Quaternion {
-    float w;
+struct NiQuaternion {
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
+};
+
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct Axis {
-    float x;
-    float y;
-    float z;
-};
-
-void NiQuaternion_FromAngleAxis(Quaternion* out, float angle, const Axis* axis)
+void NiQuaternion_FromAngleAxis(NiQuaternion* out, float angle, const NiPoint3* axis)
 {
     float half = angle * 0.5f;
     float sinHalf = sinf(half);
     float cosHalf = cosf(half);
-    out->w = cosHalf;
-    out->x = sinHalf * axis->x;
-    out->y = sinHalf * axis->y;
-    out->z = sinHalf * axis->z;
+    out->m_fW = cosHalf;
+    out->m_fX = sinHalf * axis->x;
+    out->m_fY = sinHalf * axis->y;
+    out->m_fZ = sinHalf * axis->z;
 }
 }   // namespace ns_NiQuaternion_FromAngleAxis
 
 // @f4 0x141ba8e50
 namespace ns_NiQuaternion_UnitInverse {
-struct Quaternion { float w,x,y,z; };
+struct NiQuaternion { float w,x,y,z; };
 // Preserves the scalar component and negates the vector part.
-Quaternion NiQuaternion_UnitInverse(const Quaternion& value) {
- Quaternion result; result.w=value.w; result.x=-value.x; result.y=-value.y; result.z=-value.z; return result;
+NiQuaternion NiQuaternion_UnitInverse(const NiQuaternion& value) {
+ NiQuaternion result; result.w=value.w; result.x=-value.x; result.y=-value.y; result.z=-value.z; return result;
 }
 }   // namespace ns_NiQuaternion_UnitInverse
 
@@ -136,7 +136,7 @@ void NiQuaternion_Squad(void* apArg1, float apArg2, void* apArg3, void* apArg4, 
 
 // @f4 0x141ba9370
 namespace ns_NiQuaternion_FromEulerAnglesXYZ {
-struct Quaternion{float x,y,z,w;void NiQuaternion_FromEulerAnglesXYZ(float,float,float);};void Quaternion::NiQuaternion_FromEulerAnglesXYZ(float a,float b,float c){a=a*-0.5f;float cx=cosf(a);b=b*0.5f;float cy=cosf(b);c=c*-0.5f;float cz=cosf(c);float sx=sinf(a);float sy=sinf(b);float sz=sinf(c);float cycz=cy*cz;float sysz=sy*sz;x=cx*cycz+sx*sysz;y=sx*cycz-cx*sysz;z=cx*sy*cz+sx*cy*sz;w=cx*cy*sz-sx*sy*cz;}
+struct NiQuaternion{float x,y,z,w;void NiQuaternion_FromEulerAnglesXYZ(float,float,float);};void NiQuaternion::NiQuaternion_FromEulerAnglesXYZ(float a,float b,float c){a=a*-0.5f;float cx=cosf(a);b=b*0.5f;float cy=cosf(b);c=c*-0.5f;float cz=cosf(c);float sx=sinf(a);float sy=sinf(b);float sz=sinf(c);float cycz=cy*cz;float sysz=sy*sz;x=cx*cycz+sx*sysz;y=sx*cycz-cx*sysz;z=cx*sy*cz+sx*cy*sz;w=cx*cy*sz-sx*sy*cz;}
 }   // namespace ns_NiQuaternion_FromEulerAnglesXYZ
 
 // @f4 0x141ba9660
@@ -144,12 +144,12 @@ namespace ns_NiQuaternion_Snap {
 extern const float real_322bcc77;
 extern const float xmm_7fffffff7fffffff7fffffff7fffffff;
 
-struct Quaternion
+struct NiQuaternion
 {
-    float real;
-    float i;
-    float j;
-    float k;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 
     void NiQuaternion_Snap();
 };
@@ -161,15 +161,15 @@ inline void ClearSmallComponent(float& component, __m128 mask, __m128 threshold,
         component = 0.0f;
 }
 
-void Quaternion::NiQuaternion_Snap()
+void NiQuaternion::NiQuaternion_Snap()
 {
     const __m128 mask = _mm_load_ss(&xmm_7fffffff7fffffff7fffffff7fffffff);
     const __m128 threshold = _mm_load_ss(&real_322bcc77);
     const __m128 zero = _mm_setzero_ps();
-    ClearSmallComponent(i, mask, threshold, zero);
-    ClearSmallComponent(j, mask, threshold, zero);
-    ClearSmallComponent(k, mask, threshold, zero);
-    ClearSmallComponent(real, mask, threshold, zero);
+    ClearSmallComponent(m_fX, mask, threshold, zero);
+    ClearSmallComponent(m_fY, mask, threshold, zero);
+    ClearSmallComponent(m_fZ, mask, threshold, zero);
+    ClearSmallComponent(m_fW, mask, threshold, zero);
 }
 }   // namespace ns_NiQuaternion_Snap
 

@@ -574,7 +574,7 @@ struct Allocator {
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 
-struct Object {
+struct VertexInfo {
     hkArray<int32_t> arr0;
     hkArray<int64_t> arr1;
     hkArray<int32_t> arr2;
@@ -582,7 +582,7 @@ struct Object {
     void hkgpCgoInternal_VertexInfo_dtor();
 };
 
-void Object::hkgpCgoInternal_VertexInfo_dtor()
+void VertexInfo::hkgpCgoInternal_VertexInfo_dtor()
 {
     arr2.~hkArray();
     arr1.~hkArray();
@@ -647,7 +647,7 @@ namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -656,7 +656,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkgpCgoInternal_EdgeInfo_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkgpCgoInternal_EdgeInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -721,7 +721,7 @@ namespace ns_hkArrayBase_hkgpCgoInternal_HTriangle_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -730,7 +730,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkgpCgoInternal_HTriangle_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkgpCgoInternal_HTriangle_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -795,7 +795,7 @@ namespace ns_hkArrayBase_hkgpCgoInternal_Set_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -804,7 +804,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkgpCgoInternal_Set_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkgpCgoInternal_Set_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

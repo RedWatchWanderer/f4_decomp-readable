@@ -25,18 +25,18 @@ extern "C" bool NiPSysSphereEmitter_IsEqual(Obj* self, Obj* other)
 }
 
 // @f4 0x141c79810
-struct Point3 {
+struct NiPoint3 {
     float x, y, z;
 
-    Point3() {}
-    Point3(const Point3 &other) {
+    NiPoint3() {}
+    NiPoint3(const NiPoint3 &other) {
         x = other.x;
         y = other.y;
         z = other.z;
     }
-    Point3(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
 
-    Point3 &operator=(const Point3 &p) {
+    NiPoint3 &operator=(const NiPoint3 &p) {
         x = p.x;
         y = p.y;
         z = p.z;
@@ -48,13 +48,13 @@ struct __declspec(align(16)) PackedPoint {
     __m128 packed;
 
     PackedPoint() {}
-    PackedPoint(const Point3 &p) {
+    PackedPoint(const NiPoint3 &p) {
         packed.m128_f32[0] = p.x;
         packed.m128_f32[1] = p.y;
         packed.m128_f32[2] = p.z;
     }
-    operator Point3() const {
-        return Point3(packed.m128_f32[0], packed.m128_f32[1], packed.m128_f32[2]);
+    operator NiPoint3() const {
+        return NiPoint3(packed.m128_f32[0], packed.m128_f32[1], packed.m128_f32[2]);
     }
 
     PackedPoint operator*(float scale) const {
@@ -75,27 +75,27 @@ struct __declspec(align(16)) PackedPoint {
     }
 };
 
-struct Matrix3 {
+struct NiMatrix3 {
     float entry[3][4];
-    Point3 rotate(const Point3 &point) const {
+    NiPoint3 rotate(const NiPoint3 &point) const {
         const float y = point.y;
         const float x = point.x;
         const float z = point.z;
         const float axisYToY = entry[1][1] * y;
         const float axisYToZ = entry[1][2] * y;
-        return Point3(entry[0][0] * x + entry[1][0] * y + entry[2][0] * z,
+        return NiPoint3(entry[0][0] * x + entry[1][0] * y + entry[2][0] * z,
                       entry[0][1] * x + axisYToY + entry[2][1] * z,
                       entry[0][2] * x + axisYToZ + entry[2][2] * z);
     }
 };
 
-struct Transform {
-    Matrix3 rotation;
-    Point3 translation;
-    float scale;
+struct NiTransform {
+    NiMatrix3 rotation;
+    NiPoint3 m_Translate;
+    float m_fScale;
 
-    Point3 apply(Point3 point) const {
-        PackedPoint offset(translation);
+    NiPoint3 apply(NiPoint3 point) const {
+        PackedPoint offset(m_Translate);
         PackedPoint transformed;
         transformed.packed.m128_f32[0] = rotation.entry[0][0] * point.x +
                                          rotation.entry[1][0] * point.y +
@@ -106,7 +106,7 @@ struct Transform {
         transformed.packed.m128_f32[2] = rotation.entry[0][2] * point.x +
                                          rotation.entry[1][2] * point.y +
                                          rotation.entry[2][2] * point.z;
-        return offset + transformed * scale;
+        return offset + transformed * m_fScale;
     }
 };
 
@@ -126,8 +126,8 @@ inline void sinCos(float angle, float &sine, float &cosine) {
     cosine = s_fCosTableA[index];
 }
 
-void NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity(const NiPSysSphereEmitter &emitter, const Transform &transform, Point3 &position,
-                   Point3 &velocity) {
+void NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity(const NiPSysSphereEmitter &emitter, const NiTransform &transform, NiPoint3 &position,
+                   NiPoint3 &velocity) {
     const float radius = BSRandom_Float0To1() * emitter.radius;
     const float azimuthSample = BSRandom_Float0To1();
     const float azimuth = NI_TWO_PI_NiPSysSphereEmitter * azimuthSample;

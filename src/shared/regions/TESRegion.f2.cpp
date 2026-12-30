@@ -13,16 +13,16 @@ struct Node
     Node* unknown008;
 };
 
-struct Container
+struct TESRegion
 {
     uint8_t unknown000[0x28];
-    Node* unknown028;
+    Node* pPointLists;
 };
 
-float TESRegion_GetRegionMinX(Container* container)
+float TESRegion_GetRegionMinX(TESRegion* container)
 {
     float result = real_7f7fffff;
-    Node* node = container->unknown028;
+    Node* node = container->pPointLists;
     while (node && node->unknown000) {
         float value = TESRegionPointList_GetMinX(node->unknown000);
         if (value < result)
@@ -45,16 +45,16 @@ struct Node
     Node* unknown008;
 };
 
-struct Container
+struct TESRegion
 {
     uint8_t unknown000[0x28];
-    Node* unknown028;
+    Node* pPointLists;
 };
 
-float TESRegion_GetRegionMinY(Container* container)
+float TESRegion_GetRegionMinY(TESRegion* container)
 {
     float result = real_7f7fffff;
-    Node* node = container->unknown028;
+    Node* node = container->pPointLists;
     while (node && node->unknown000) {
         float value = TESRegionPointList_GetMinY(node->unknown000);
         if (value < result)

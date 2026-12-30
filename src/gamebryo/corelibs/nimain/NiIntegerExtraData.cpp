@@ -78,13 +78,13 @@ NiIntegerExtraData* NiIntegerExtraData::NiIntegerExtraData_CreateClone(NiCloning
 
 // @f4 0x141bb5540
 namespace ns_NiIntegerExtraData_CopyMembers {
-struct Object;
+struct NiIntegerExtraData;
 struct Arg1;
 
-struct Object
+struct NiIntegerExtraData
 {
 	char pad00[0x18];
-	unsigned int u18;
+	unsigned int m_iValue;
 };
 
 struct Arg1
@@ -95,10 +95,10 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void NiIntegerExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiIntegerExtraData_CopyMembers(NiIntegerExtraData* apThis, Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
-	unsigned int u182 = apThis->u18;
+	unsigned int u182 = apThis->m_iValue;
 	apArg1->u18 = u182;
 }
 }   // namespace ns_NiIntegerExtraData_CopyMembers

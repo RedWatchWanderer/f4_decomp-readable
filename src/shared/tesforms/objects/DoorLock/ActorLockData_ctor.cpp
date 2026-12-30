@@ -18,39 +18,39 @@ void* operator new[](size_t size)
 }
 
 // Description with a small table of values copied by value.
-struct ValueTableData
+struct ActorLockData
 {
-    uint64_t header;
-    uint64_t source;
-    uint64_t target;
-    uint64_t* values;
-    uint8_t valueCount;
-    uint8_t mode;
-    uint8_t priority;
-    uint8_t flags;
+    uint64_t pActorBase;
+    uint64_t pKey1;
+    uint64_t pKey2;
+    uint64_t* pOtherKeysA;
+    uint8_t cOtherKeyCount;
+    uint8_t bHasLockPick;
+    uint8_t bIsAlarmed;
+    uint8_t bIsGuard;
 
-    ValueTableData* ActorLockData_ctor_DoorLock_2(const ValueTableData& other);
+    ActorLockData* ActorLockData_ctor_DoorLock_2(const ActorLockData& other);
 };
 
 // Copies other into this object, giving it its own copy of the value table.
-ValueTableData* ValueTableData::ActorLockData_ctor_DoorLock_2(const ValueTableData& other)
+ActorLockData* ActorLockData::ActorLockData_ctor_DoorLock_2(const ActorLockData& other)
 {
-    header = other.header;
-    source = other.source;
-    target = other.target;
-    valueCount = other.valueCount;
-    if (valueCount)
+    pActorBase = other.pActorBase;
+    pKey1 = other.pKey1;
+    pKey2 = other.pKey2;
+    cOtherKeyCount = other.cOtherKeyCount;
+    if (cOtherKeyCount)
     {
-        values = new uint64_t[valueCount];
+        pOtherKeysA = new uint64_t[cOtherKeyCount];
         // Only four bytes per entry are copied.
-        memcpy_s(values, valueCount * 4, other.values, valueCount * 4);
+        memcpy_s(pOtherKeysA, cOtherKeyCount * 4, other.pOtherKeysA, cOtherKeyCount * 4);
     }
     else
     {
-        values = 0;
+        pOtherKeysA = 0;
     }
-    mode = other.mode;
-    priority = other.priority;
-    flags = other.flags;
+    bHasLockPick = other.bHasLockPick;
+    bIsAlarmed = other.bIsAlarmed;
+    bIsGuard = other.bIsGuard;
     return this;
 }

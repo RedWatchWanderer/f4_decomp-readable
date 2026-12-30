@@ -240,35 +240,35 @@ __forceinline void WriteValue(NiStream* stream, const void* value) {
     output->position += output->Write(value, 4);
 }
 
-struct NiBoundData {
+struct NiPoint3A {
     void NiPoint3_SaveBinary(NiStream* stream);
 };
 
-struct NiSkinPartitionHolder {
+struct NiPSysMeshEmitter {
     void NiPSysEmitter_SaveBinary(NiStream* stream);
     void NiPSysMeshEmitter_SaveBinary(NiStream* stream);
 
     uint8_t unk00[0xb8];
-    NiObject** objects;
+    NiObject** m_kGeomEmitterArray_m_pBase;
     uint8_t unkc0[2];
-    uint16_t objectCount;
+    uint16_t m_kGeomEmitterArray_m_usSize;
     uint8_t unkc4[0x1c];
-    uint32_t first;
-    uint32_t second;
+    uint32_t m_eInitVelocityType;
+    uint32_t m_eEmissionType;
     uint8_t unke8[8];
-    NiBoundData bound;
+    NiPoint3A bound;
 };
 
 // Saves the holder to the stream.
-void NiSkinPartitionHolder::NiPSysMeshEmitter_SaveBinary(NiStream* stream) {
+void NiPSysMeshEmitter::NiPSysMeshEmitter_SaveBinary(NiStream* stream) {
     NiPSysEmitter_SaveBinary(stream);
-    uint32_t count = objectCount;
+    uint32_t count = m_kGeomEmitterArray_m_usSize;
     WriteValue(stream, &count);
     for (uint32_t i = 0; i < count; ++i) {
-        stream->SaveLinkID(objects[i]);
+        stream->SaveLinkID(m_kGeomEmitterArray_m_pBase[i]);
     }
-    WriteValue(stream, &first);
-    WriteValue(stream, &second);
+    WriteValue(stream, &m_eInitVelocityType);
+    WriteValue(stream, &m_eEmissionType);
     bound.NiPoint3_SaveBinary(stream);
 }
 }   // namespace ns_NiPSysMeshEmitter_SaveBinary
@@ -335,30 +335,30 @@ void NiPSysMeshEmitter::AddGeometryEmitter(BSTriShape* pkGeomEmitter) {
 
 // @f4 0x141c59110
 namespace ns_NiPSysMeshEmitter_AddNiGeometryEmitter {
-struct RefObject
+struct NiGeometry
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct OwnerObject
+struct NiPSysMeshEmitter
 {
     uint8_t unk00[0xc8];
     void* listener;
 };
 
-void NiTArray_AddFirstEmpty_NiGeometry(void* self, RefObject** object);
+void NiTArray_AddFirstEmpty_NiGeometry(void* self, NiGeometry** object);
 
-void NiPSysMeshEmitter_AddNiGeometryEmitter(OwnerObject* owner, RefObject* object)
+void NiPSysMeshEmitter_AddNiGeometryEmitter(NiPSysMeshEmitter* owner, NiGeometry* object)
 {
     if (object != 0)
     {
-        RefObject* current = object;
-        _InterlockedIncrement(&object->refCount);
+        NiGeometry* current = object;
+        _InterlockedIncrement(&object->m_uiRefCount);
         NiTArray_AddFirstEmpty_NiGeometry((uint8_t*)owner + 0xc8, &current);
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
             object->unk08();
     }
 }
@@ -366,23 +366,23 @@ void NiPSysMeshEmitter_AddNiGeometryEmitter(OwnerObject* owner, RefObject* objec
 
 // @f4 0x141c593e0
 namespace ns_NiPSysMeshEmitter_QEmitRateMultiplier {
-struct Emitter {
+struct NiPSysMeshEmitter {
     char pad[0xa0];
-    bool dirty;
-    float value;
-    bool enabled;
+    bool bGeomListChanged;
+    float fSurfaceArea;
+    bool bUseEmitterSizeAdjustments;
 };
 
-void NiPSysMeshEmitter_RecomputeCDFs(Emitter* self);
+void NiPSysMeshEmitter_RecomputeCDFs(NiPSysMeshEmitter* self);
 
-float NiPSysMeshEmitter_QEmitRateMultiplier(Emitter* self)
+float NiPSysMeshEmitter_QEmitRateMultiplier(NiPSysMeshEmitter* self)
 {
-    if (self->enabled) {
-        if (self->dirty) {
+    if (self->bUseEmitterSizeAdjustments) {
+        if (self->bGeomListChanged) {
             NiPSysMeshEmitter_RecomputeCDFs(self);
-            self->dirty = false;
+            self->bGeomListChanged = false;
         }
-        return powf(self->value * 0.00004f, 0.33333f);
+        return powf(self->fSurfaceArea * 0.00004f, 0.33333f);
     }
     return 1.0f;
 }
@@ -722,7 +722,7 @@ void CreateNS_NiPSysMeshEmitter_Create(void)
 
 // @f4 0x141c5aec0
 namespace ns_NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -731,12 +731,12 @@ struct Stream
 	virtual void F4();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(Stream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType(NiBinaryStream* apThis, void* apValue)
 {
-	apThis->iPos += apThis->Read(apValue, 4);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysMeshEmitter_InitialVelocityType
 
@@ -841,15 +841,15 @@ void NiStreamLoadEnum_NiPSysMeshEmitter_MeshEmissionType(char* apThis, void* apV
 
 // @f4 0x141c5afa0
 namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType(Object* object, void* context)
+void NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -857,15 +857,15 @@ void NiStreamSaveEnum_NiPSysMeshEmitter_InitialVelocityType(Object* object, void
 
 // @f4 0x141c5afd0
 namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType(Object* object, void* context)
+void NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -1097,8 +1097,8 @@ struct ShapeGroup {
     uint64_t unk20;
 };
 
-struct GeometryCollector;
-void NiPSysModifier_dtor(GeometryCollector* collector);
+struct NiPSysMeshEmitter;
+void NiPSysModifier_dtor(NiPSysMeshEmitter* collector);
 
 struct ShapeArray {
     __forceinline void Destroy() {
@@ -1114,21 +1114,21 @@ struct ShapeArray {
     BSTArrayBase base;
 };
 
-struct GeometryCollector {
+struct NiPSysMeshEmitter {
     void NiPSysMeshEmitter_dtor();
 
     uint8_t unk00[0x70];
     ShapeArray array;
-    ShapeGroup group;
+    ShapeGroup TriangleAreaCDF;
     TriShapeArray shapes;
     GeometryArray geometries;
 };
 
 // Destroys the members, then the base.
-void GeometryCollector::NiPSysMeshEmitter_dtor() {
+void NiPSysMeshEmitter::NiPSysMeshEmitter_dtor() {
     geometries.GeometryArray::~GeometryArray();
     shapes.TriShapeArray::~TriShapeArray();
-    BSTArray_BSTArray_float_BSTArrayHeapAllocator_BSTArrayHeapAllocator_dtor(&group);
+    BSTArray_BSTArray_float_BSTArrayHeapAllocator_BSTArrayHeapAllocator_dtor(&TriangleAreaCDF);
     array.Destroy();
     NiPSysModifier_dtor(this);
 }
@@ -2050,7 +2050,7 @@ namespace ns_NiPointer_NiGeometry_Release {
 // NiPointer_NiGeometry_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiGeometry {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -2061,10 +2061,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiGeometry_Release(Inner* a_object);
+    void NiPointer_NiGeometry_Release(NiGeometry* a_object);
 };
 
-void Object::NiPointer_NiGeometry_Release(Inner* a_object)
+void Object::NiPointer_NiGeometry_Release(NiGeometry* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();
@@ -2074,16 +2074,16 @@ void Object::NiPointer_NiGeometry_Release(Inner* a_object)
 
 // @f4 0x141c5c040
 namespace ns_NiPSysModifier_SetActive {
-struct Object
+struct NiPSysModifier
 {
     uint8_t unk00[0x28];
-    uint8_t value; // 0x28
+    uint8_t m_bActive; // 0x28
 };
 
 // Sets the 8-bit field at offset 0x28.
-void NiPSysModifier_SetActive(Object* object, uint8_t value)
+void NiPSysModifier_SetActive(NiPSysModifier* object, uint8_t value)
 {
-    object->value = value;
+    object->m_bActive = value;
 }
 }   // namespace ns_NiPSysModifier_SetActive
 

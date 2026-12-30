@@ -76,21 +76,21 @@ extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArray_dtor_BSNavmesh_256(void* self);
 extern "C" void INavmeshSearchFilterSet_dtor(void* self);
 
-struct Cls {
+struct BSNavmeshSearchFilters {
     uint8_t unk00[0x10];
     uint8_t unk10[0x128];
-    void* unk_138;
+    void* DoorFilter_spActorLockData;
     uint8_t unk140[0x18];
     uint32_t unk_158;
     uint32_t unk_15c;
     void* unk_160;
     uint8_t unk168[0x48];
-    void* unk_1b0;
+    void* AvoidNodeFilter;
 };
 
-extern "C" void BSNavmeshSearchFilters_dtor(Cls* self)
+extern "C" void BSNavmeshSearchFilters_dtor(BSNavmeshSearchFilters* self)
 {
-    void* p = self->unk_1b0;
+    void* p = self->AvoidNodeFilter;
     if (p != nullptr) {
         BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(p);
     }
@@ -108,7 +108,7 @@ extern "C" void BSNavmeshSearchFilters_dtor(Cls* self)
     }
     BSTArrayBase_dtor(rbx + 0x48);
 
-    void* rc = self->unk_138;
+    void* rc = self->DoorFilter_spActorLockData;
     if (rc != nullptr) {
         if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rc)->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(rc);

@@ -573,15 +573,15 @@ void* ScalarDeletingDestructor(BSTaskletManagerCallback* object, unsigned int fl
 namespace ns_BSCountedSemaphore_Signal {
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long count, long* previous);
 
-struct Semaphore {
-    void* handle;             // 00
+struct BSCountedSemaphore {
+    void* hSemaphore;             // 00
     volatile long count;      // 08
 };
 
 // src: Windows import (ReleaseSemaphore); releases one unit of the semaphore and counts it. Name unknown.
-void BSCountedSemaphore_Signal(Semaphore* semaphore)
+void BSCountedSemaphore_Signal(BSCountedSemaphore* semaphore)
 {
-    if (ReleaseSemaphore(semaphore->handle, 1, 0)) {
+    if (ReleaseSemaphore(semaphore->hSemaphore, 1, 0)) {
         _InterlockedIncrement(&semaphore->count);
     }
 }

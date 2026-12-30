@@ -180,7 +180,7 @@ void* TESLevCharacter_ctor(void* self)
 
 // @f4 0x14031b920
 namespace ns_TESLevCharacter_dtor {
-struct Object
+struct TESLevCharacter
 {
 	void** pVtable;
 	char pad08[0x60];
@@ -193,9 +193,9 @@ extern void* TESLevCharacter_vftable_TESLeveledList[];
 extern void* TESLevCharacter_vftable_BGSModelMaterialSwap[];
 void BGSModelMaterialSwap_dtor(void* apThis);
 void TESLeveledList_dtor(void* apThis);
-void TESBoundAnimObject_dtor(Object* apThis);
+void TESBoundAnimObject_dtor(TESLevCharacter* apThis);
 
-void TESLevCharacter_dtor(Object* apThis)
+void TESLevCharacter_dtor(TESLevCharacter* apThis)
 {
 	apThis->pVtable = TESLevCharacter_vftable_TESBoundAnimObject;
 	apThis->pVtable68 = TESLevCharacter_vftable_TESLeveledList;
@@ -208,34 +208,34 @@ void TESLevCharacter_dtor(Object* apThis)
 
 // @f4 0x14031b980
 namespace ns_TESLevCharacter_Load {
-struct PluginFile
+struct TESFile
 {
-    int32_t lastError;
-    PluginFile* parent;
+    int32_t m_lastError;
+    TESFile* pThreadSafeParent;
     unsigned char threadFileMap[0x30];
-    void* pageCache;
-    void* lockedFile;
-    void* file;
-    void* formUserDataBits;
-    void* formVersionBits;
-    void* formIDBits;
+    void* spPageCache;
+    void* m_pLockedFile;
+    void* m_pFile;
+    void* pFormUserDataBitArray;
+    void* pFormVersionBitArray;
+    void* pFormIDBitArray;
     char filename[260];
     char directory[260];
-    char* buffer;
-    uint32_t bufferCapacity;
-    uint32_t firstCellOffset;
-    uint32_t currentCellOffset;
-    void* currentCell;
-    uint32_t currentReferenceOffset;
-    uint32_t formType;
-    uint32_t formSize;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t versionControlRevision;
-    uint32_t chunkType;
-    uint32_t chunkSize;
+    char* m_pBuffer;
+    uint32_t m_uiBufferAllocSize;
+    uint32_t m_firstCellOffset;
+    uint32_t m_currCellOffset;
+    void* m_pCurrCell;
+    uint32_t m_currRefOffset;
+    uint32_t m_currentform_form;
+    uint32_t m_currentform_length;
+    uint32_t m_currentform_flags;
+    uint32_t m_currentform_iFormID;
+    uint32_t m_currentform_iVersionControl;
+    uint16_t m_currentform_sFormVersion;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
+    uint32_t m_actualChunkSize;
 };
 
 struct ScratchChunk
@@ -273,34 +273,34 @@ struct ListData {
 struct LeveledItem : ObjectForm {
     char boundState[0x48]; ListData list;
 };
-struct LoadableObject : LeveledItem, ModelComponent {
-    bool TESLevCharacter_Load(PluginFile*);
+struct TESLevCharacter : LeveledItem, ModelComponent {
+    bool TESLevCharacter_Load(TESFile*);
 };
 extern ListEntry* plastload_TESLevCharacter;
 extern __declspec(thread) int32_t etMemContextS;
-unsigned char TESFile_GetTESForm(PluginFile*);
+unsigned char TESFile_GetTESForm(TESFile*);
 void TESLeveledList_AllocateNewLeveledListArray(ListData*,unsigned char);
 void TESLeveledList_SetChanceNone(ListData*,unsigned char);
 void TESLeveledList_SetSpecialGlobal(ListData*,unsigned);
-void BGSTypedFormValuePair_Load(void*,PluginFile*);
+void BGSTypedFormValuePair_Load(void*,TESFile*);
 ListEntry* TESLeveledList_AddLeveledObject(ListData*,unsigned short,unsigned short,unsigned char,uint64_t,void*);
 void MemoryManager_UpdateInitState(void*,int*);
 void* MemoryManager_Allocate(void*,size_t,unsigned,bool);
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void* ContainerItemExtra_ctor(void*);
-void ContainerItemExtra_Load(void*,PluginFile*);
-void TESForm_LoadForm(LoadableObject*, PluginFile*);
-void TESForm_SetInitialized(LoadableObject*, bool);
-int32_t TESFile_GetTESChunk(PluginFile*);
-bool TESFile_NextChunk(PluginFile*);
-bool TESFile_GetChunkData_uint(PluginFile*, void*, uint32_t);
-void TESForm_LoadVMData(LoadableObject*, PluginFile*);
-void TESModel_LoadModelChunk(ModelComponent*, PluginFile*);
+void ContainerItemExtra_Load(void*,TESFile*);
+void TESForm_LoadForm(TESLevCharacter*, TESFile*);
+void TESForm_SetInitialized(TESLevCharacter*, bool);
+int32_t TESFile_GetTESChunk(TESFile*);
+bool TESFile_NextChunk(TESFile*);
+bool TESFile_GetChunkData_uint(TESFile*, void*, uint32_t);
+void TESForm_LoadVMData(TESLevCharacter*, TESFile*);
+void TESModel_LoadModelChunk(ModelComponent*, TESFile*);
 void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*, uint64_t, uint64_t);
 void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
-void BGSMod_Template_Items_Load(void*, PluginFile*);
-void TESForm_LoadSoundTagComponent(LoadableObject*, PluginFile*);
+void BGSMod_Template_Items_Load(void*, TESFile*);
+void TESForm_LoadSoundTagComponent(TESLevCharacter*, TESFile*);
 enum SubrecordType {
     kVMAD = 0x44414d56,
     kMODC = 0x43444f4d,
@@ -340,12 +340,12 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-bool LoadableObject::TESLevCharacter_Load(PluginFile* file) {
+bool TESLevCharacter::TESLevCharacter_Load(TESFile* file) {
     if(TESFile_GetTESForm(file)!=46) return false;
     TESForm_LoadForm(this,file);
-    typedef void (*ReadComponent)(LoadableObject*, PluginFile*);
-    typedef void (*SetEditorID)(LoadableObject*, const char*);
-    typedef void* (*GetObjectTemplate)(LoadableObject*);
+    typedef void (*ReadComponent)(TESLevCharacter*, TESFile*);
+    typedef void (*SetEditorID)(TESLevCharacter*, const char*);
+    typedef void* (*GetObjectTemplate)(TESLevCharacter*);
     do {
         switch(TESFile_GetTESChunk(file)) {
         case kVMAD:
@@ -370,9 +370,9 @@ bool LoadableObject::TESLevCharacter_Load(PluginFile* file) {
             AllocationContext context;
             context.Enter(98);
             ScratchChunk text;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, file->chunkSize, 8);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, file->m_actualChunkSize, 8);
             char* name = static_cast<char*>(text.data);
-            TESFile_GetChunkData_uint(file, name, file->chunkSize);
+            TESFile_GetChunkData_uint(file, name, file->m_actualChunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
             MemoryManager_AutoScrapBuffer_dtor(&text);
             context.Leave();
@@ -411,7 +411,7 @@ bool LoadableObject::TESLevCharacter_Load(PluginFile* file) {
             case kLVLO: {
                 EntryData record={};
                 TESFile_GetChunkData_uint(file,&record,sizeof(record));
-                if(file->formVersion<69) record.chance=0;
+                if(file->m_currentform_sFormVersion<69) record.chance=0;
                 plastload_TESLevCharacter=TESLeveledList_AddLeveledObject(&list,record.level,record.count,record.chance,record.form,0);
                 break;
             }
@@ -742,10 +742,10 @@ ConcreteFormFactory<TESLevCharacter, 46>* ConcreteObjectFormFactory_TESLevCharac
 
 // @f4 0x14031c400
 namespace ns_TESLevCharacter_scalar_deleting_dtor {
-struct Object;
+struct TESLevCharacter;
 struct Object2;
 
-struct Object
+struct TESLevCharacter
 {
     void* m0; // +0x0
     uint8_t pad8[0x60];
@@ -770,7 +770,7 @@ void* TESBoundAnimObject_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* TESLevCharacter_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* TESLevCharacter_scalar_deleting_dtor(TESLevCharacter* apArg1, int apArg2)
 {
     apArg1->m0 = TESLevCharacter_vftable_TESBoundAnimObject;
     apArg1->m68 = TESLevCharacter_vftable_TESLeveledList;

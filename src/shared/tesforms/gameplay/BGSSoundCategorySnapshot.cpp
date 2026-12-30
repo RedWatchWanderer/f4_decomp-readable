@@ -109,23 +109,23 @@ extern char BSTScatterTableKernel_deadbeef_BGSSoundCategory;
 
 void TESForm_ctor(void* object);
 
-struct Snap {
+struct BGSSoundCategorySnapshot {
     void* vtable;
     int unk08;
     int unk0c;
-    int unk10;
-    int unk14;
-    short unk18;
-    unsigned char unk1a;
+    int iFormFlags;
+    int iFormID;
+    short sInGameFormFlags;
+    unsigned char cFormType;
     char unk1b;
     int unk1c;
     int unk20;
     int unk24;
     int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    void* unk38;
+    int CategoryMultM_uiSize;
+    int CategoryMultM_uiFree;
+    int CategoryMultM_uiLastFree;
+    void* CategoryMultM_pTerminator;
     int unk40;
     int unk44;
     int unk48;
@@ -134,16 +134,16 @@ struct Snap {
 };
 
 // Initializes a sound category snapshot from a byte value.
-Snap* BGSSoundCategorySnapshot_ctor(Snap* obj, unsigned char value) {
+BGSSoundCategorySnapshot* BGSSoundCategorySnapshot_ctor(BGSSoundCategorySnapshot* obj, unsigned char value) {
     TESForm_ctor(obj);
     obj->vtable = &BGSSoundCategorySnapshot_vftable;
-    obj->unk2c = 0;
-    obj->unk30 = 0;
-    obj->unk38 = &BSTScatterTableKernel_deadbeef_BGSSoundCategory;
-    obj->unk34 = 0;
+    obj->CategoryMultM_uiSize = 0;
+    obj->CategoryMultM_uiFree = 0;
+    obj->CategoryMultM_pTerminator = &BSTScatterTableKernel_deadbeef_BGSSoundCategory;
+    obj->CategoryMultM_uiLastFree = 0;
     obj->unk48 = 0;
     obj->unk4c = 0;
-    unsigned char* flag = &obj->unk1a;
+    unsigned char* flag = &obj->cFormType;
     unsigned char clamped = value > 100 ? 100 : value;
     *flag = 0x98;
     obj->unk50 = clamped;
@@ -359,10 +359,10 @@ struct HashMap
 };
 
 // The object that embeds the table.  src: reasoned name
-struct TableOwner
+struct BGSSoundCategorySnapshot
 {
     uint64_t unk00;                 // 0x00
-    uint64_t unk08;                 // 0x08
+    uint64_t SourceFiles;                 // 0x08
     uint64_t unk10;                 // 0x10
     uint64_t unk18;                 // 0x18
     uint64_t unk20;                 // 0x20
@@ -376,7 +376,7 @@ void BSTScatterTableKernel_NoOpFunctor_BGSSoundCategory_float(MapEntry* entry, u
 void MemoryManager_UpdateInitState(void* global, int* flag);
 void MemoryManager_Deallocate(void* global, void* block, bool mode);
 
-void BGSSoundCategorySnapshot_ClearData(TableOwner* owner)
+void BGSSoundCategorySnapshot_ClearData(BGSSoundCategorySnapshot* owner)
 {
     MapEntry* entry = owner->table.buckets;
     if (entry != 0) {

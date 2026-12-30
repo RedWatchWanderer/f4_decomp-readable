@@ -23,22 +23,22 @@ void** MovementMessageSetStaticPath_ctor(void** apThis)
 
 // @f4 0x142538520
 namespace ns_MovementMessageSetStaticPath_ctor_bool {
-struct Object;
+struct MovementMessageSetStaticPath;
 
-struct Object
+struct MovementMessageSetStaticPath
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int uiRefCount;
 	char pad0c[0x4];
-	unsigned char u10;
+	unsigned char bStaticPath;
 };
 
 extern void* MovementMessageSetStaticPath_vftable[];
 
-Object* MovementMessageSetStaticPath_ctor_bool(Object* apThis, unsigned char auiArg1)
+MovementMessageSetStaticPath* MovementMessageSetStaticPath_ctor_bool(MovementMessageSetStaticPath* apThis, unsigned char auiArg1)
 {
-	apThis->u8 = 0;
-	apThis->u10 = (unsigned char)auiArg1;
+	apThis->uiRefCount = 0;
+	apThis->bStaticPath = (unsigned char)auiArg1;
 	apThis->pVtable = MovementMessageSetStaticPath_vftable;
 	return apThis;
 }
@@ -119,7 +119,7 @@ void MovementMessageSetStaticPath_Write(FlagHolder* self, VirtualTarget* target)
 namespace ns_MovementMessageSetStaticPath_Read {
 class MovementMessageSetStaticPath;
 
-struct Receiver {
+struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -135,7 +135,7 @@ struct Receiver {
 
 // src: RTTI (slot 4 of MovementMessageSetStaticPath's vtable); the function's name is not known. Hands the message's
 // path (at +0x10) to the receiver it is given (the receiver's eleventh virtual function).
-void MovementMessageSetStaticPath_Read(MovementMessageSetStaticPath* object, Receiver* receiver)
+void MovementMessageSetStaticPath_Read(MovementMessageSetStaticPath* object, BSPathingStreamRead* receiver)
 {
     receiver->Receive(reinterpret_cast<char*>(object) + 0x10);
 }

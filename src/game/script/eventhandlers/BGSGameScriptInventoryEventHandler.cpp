@@ -781,10 +781,10 @@ struct FilterEntry
     FilterEntry* next;
 };
 
-struct FormRecord
+struct TESForm
 {
     uint8_t unk00[0x14];
-    uint32_t formId;
+    uint32_t iFormID;
 };
 
 struct InventoryFilter
@@ -800,11 +800,11 @@ struct InventoryFilter
 
 void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t value, uint32_t seed);
 
-void GameScript_Internal_InventoryFilter_RemoveFilter(InventoryFilter* filter, FormRecord* form)
+void GameScript_Internal_InventoryFilter_RemoveFilter(InventoryFilter* filter, TESForm* form)
 {
     uint32_t crc;
     if (form != 0) {
-        uint32_t formId = form->formId;
+        uint32_t formId = form->iFormID;
         BSCRC32_GenerateCRC_2(crc, formId, 0);
 
         FilterEntry* table = filter->table;
@@ -1082,13 +1082,13 @@ bool GameScript::Internal::InventoryFilter::Save(BSStorage& arStorage) const
 
 // @f4 0x141329370
 namespace ns_GameScript_Internal_InventoryFilter_SaveEmpty {
-struct WriteBuffer
+struct StreamBuffer
 {
     uint8_t unknown000[0x10];
     int* writePointer;
 };
 
-class Object
+class BSStorage
 {
 public:
     virtual void unknown000();
@@ -1099,22 +1099,22 @@ public:
     virtual int unknown028(int count, int* value);
 
     uint8_t unknown008Bytes[0x8];
-    WriteBuffer* buffer;
-    uint8_t flag;
+    StreamBuffer* upStreamBuffer;
+    uint8_t UseStreamBuffer;
 };
 
-int BSStorage_PrepareStreamBuffer(Object* object, int count);
+int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_Internal_InventoryFilter_SaveEmpty(Object* object)
+bool GameScript_Internal_InventoryFilter_SaveEmpty(BSStorage* object)
 {
     int value = 0;
-    if (object->flag == 0 || object->buffer == 0)
+    if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
         return object->unknown028(4, &value) == 0;
 
     int result = BSStorage_PrepareStreamBuffer(object, 4);
     if (result == 0)
     {
-        WriteBuffer* buffer = object->buffer;
+        StreamBuffer* buffer = object->upStreamBuffer;
         *buffer->writePointer = value;
         ++buffer->writePointer;
     }
@@ -1248,7 +1248,7 @@ typedef BSTScatterTableTraits<
     BSTScatterTableHeapAllocator<SetEntry>,
     8> FormSetTraits;
 
-struct FormIDSetOwner {
+struct InventoryFilter {
     uint8_t pad00[0x10];
     BSTScatterTableBase<FormSetTraits> set;
 };
@@ -1262,7 +1262,7 @@ static __forceinline bool ReadCount(const BSStorage& storage, uint32_t& count) {
     return err == 0;
 }
 
-bool GameScript_Internal_InventoryFilter_Load(FormIDSetOwner* self, const BSStorage& storage, uint16_t version) {
+bool GameScript_Internal_InventoryFilter_Load(InventoryFilter* self, const BSStorage& storage, uint16_t version) {
     uint32_t count2 = 0;
     uint32_t count1 = 0;
     bool ok = ReadCount(storage, count1);
@@ -1290,7 +1290,7 @@ bool GameScript_Internal_InventoryFilter_Load(FormIDSetOwner* self, const BSStor
 
 // @f4 0x1413297a0
 namespace ns_GameScript_Internal_InventoryFilter_DumpEventInformationToLog {
-struct Context
+struct InventoryFilter
 {
     uint8_t m_auGap00[0x10];
 };
@@ -1303,7 +1303,7 @@ struct Capture
 
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27(void* ctx, Capture** ppCapture);
 
-void GameScript_Internal_InventoryFilter_DumpEventInformationToLog(Context* self, void* apLinePrefix, void* arLogger)
+void GameScript_Internal_InventoryFilter_DumpEventInformationToLog(InventoryFilter* self, void* apLinePrefix, void* arLogger)
 {
     Capture cap;
     cap.m_pA3 = arLogger;
@@ -2363,26 +2363,26 @@ bool BGSGameScriptInventoryEventHandler_lambda_36e9de4b_helper_func_cdecl(void* 
 
 // @f4 0x14132acc0
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHandler {
-struct Shared
+struct ObjectTypeInfo
 {
     virtual void* destroy(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
     uint8_t field_10;
 };
 
-struct Node
+struct Object
 {
     void* field_00;
-    Shared* shared;
+    ObjectTypeInfo* pType;
 };
 
 struct Wrapper
 {
-    Node* node;
+    Object* node;
 };
 
-struct Allocator
+struct IObjectHandlePolicy
 {
     virtual void slot_00();
     virtual bool slot_08(uint32_t value, void* item);
@@ -2397,7 +2397,7 @@ struct Allocator
 struct Registry;
 extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner, void* item);
 
-struct Query
+struct IVirtualMachine
 {
     virtual void slot_00();
     virtual void slot_08();
@@ -2456,13 +2456,13 @@ struct Query
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHandler(Wrapper* wrapper, void* owner, Allocator* allocator, Query* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHandler(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
 {
-    Shared* shared = 0;
+    ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->shared) {
-        shared = wrapper->node->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
+    if (wrapper->node->pType) {
+        shared = wrapper->node->pType;
+        _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (query->slot_60(&shared->field_10, &value)) {
         void* item = allocator->slot_38(0x40, owner);
@@ -2471,7 +2471,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHand
         }
     }
     if (shared) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->uiRefCount)) == 0) {
             shared->destroy(1);
         }
     }
@@ -2490,16 +2490,16 @@ struct NiObjectNET : NiRefObject {
     BSFixedString name;  // 10
 };
 
-struct OwnerData {
+struct Object {
     void* unk00;          // 00
-    NiObjectNET* object;  // 08
+    NiObjectNET* pType;  // 08
 };
 
 struct Owner {
-    OwnerData* data;  // 00
+    Object* data;  // 00
 };
 
-struct Container {
+struct IObjectHandlePolicy {
     virtual void Unk00();
     virtual bool IsValidIndex(uint32_t index, void* item);  // 08
     virtual void Unk10();
@@ -2526,7 +2526,7 @@ struct Registry {
     virtual bool Lookup(BSFixedString* name, uint32_t* index);  // 60
 };
 
-struct RegistryEx : Registry {
+struct IVirtualMachine : Registry {
     virtual void Unk68(); virtual void Unk70(); virtual void Unk78(); virtual void Unk80();
     virtual void Unk88(); virtual void Unk90(); virtual void Unk98(); virtual void UnkA0();
     virtual void UnkA8(); virtual void UnkB0(); virtual void UnkB8(); virtual void UnkC0();
@@ -2542,12 +2542,12 @@ struct RegistryEx : Registry {
 
 void BSScript_ObjectBindPolicy_BindObject(void* manager, Owner* owner, void* item);
 
-void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler(Owner* owner, void* key, Container* container, RegistryEx* registry)
+void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler(Owner* owner, void* key, IObjectHandlePolicy* container, IVirtualMachine* registry)
 {
     uint32_t index = 0;
     NiObjectNET* object = 0;
-    if (owner->data->object) {
-        object = owner->data->object;
+    if (owner->data->pType) {
+        object = owner->data->pType;
         _InterlockedIncrement(&object->refCount);
     }
     if (registry->Lookup(&object->name, &index)) {
@@ -2770,15 +2770,15 @@ struct IndexBuffer {
     uint32_t count;
 };
 
-struct Source {
+struct BGSListForm {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    void** items;
+    void** ArrayOfForms_pBuffer;
     uint64_t unk28;
-    uint32_t count;
-    IndexBuffer* indices;
+    uint32_t ArrayOfForms_iSize;
+    IndexBuffer* pScriptAddedTempFormA;
 };
 
 struct State {
@@ -2790,22 +2790,22 @@ struct State {
 uint8_t SimpleFormPassesFilter_TESForm_TESObjectREFR(void* a, void* b);
 void* TESForm_GetFormByNumericID(uint32_t index);
 
-void BGSListForm_ForEachIDAndItemInList_lambda_e8f792d5(Source* source, State* state)
+void BGSListForm_ForEachIDAndItemInList_lambda_e8f792d5(BGSListForm* source, State* state)
 {
     int ok = 1;
     uint32_t i = 0;
 
-    for (; i < source->count && ok == 1; ++i) {
-        void* item = source->items[i];
+    for (; i < source->ArrayOfForms_iSize && ok == 1; ++i) {
+        void* item = source->ArrayOfForms_pBuffer[i];
         void** second = state->second;
         void** first = state->first;
         *state->result = reinterpret_cast<uint8_t (*)(void*, void*, void*)>(SimpleFormPassesFilter_TESForm_TESObjectREFR)(*first, *second, item);
         ok = (*state->result == 0);
     }
 
-    if (source->indices && ok == 1) {
-        for (i = 0; i < source->indices->count && ok == 1; ++i) {
-            void* item = TESForm_GetFormByNumericID(source->indices->values[i]);
+    if (source->pScriptAddedTempFormA && ok == 1) {
+        for (i = 0; i < source->pScriptAddedTempFormA->count && ok == 1; ++i) {
+            void* item = TESForm_GetFormByNumericID(source->pScriptAddedTempFormA->values[i]);
             void** second = state->second;
             void** first = state->first;
             *state->result = reinterpret_cast<uint8_t (*)(void*, void*, void*)>(SimpleFormPassesFilter_TESForm_TESObjectREFR)(*first, *second, item);
@@ -3379,7 +3379,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -3452,7 +3452,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ded7290a(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ded7290a(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -3468,20 +3468,20 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ded7290a(Target* target, 
 // @f4 0x14132c610
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler {
 // BSScript::Object: only its reference-count increment is used here.
-struct ScriptObject {
+struct Object {
     void BSScript_Object_IncRef() throw();   // BSScript::Object::IncRef
 };
 
 // The key: BSTSmartPointer<BSScript::Object>.
 struct FixedStr {
-    ScriptObject* pData;
+    Object* pData;
     __forceinline FixedStr(const FixedStr& o) : pData(o.pData) {
         if (o.pData) { o.pData->BSScript_Object_IncRef(); }
     }
 };
 
 // GameScript::Internal::InventoryFilter: an intrusive count, then a set at +0x10 that its destructor tears down.
-struct RefObj {
+struct InventoryFilter {
     volatile long refCount;
     uint32_t unk04;
     uint64_t unk08;
@@ -3493,11 +3493,11 @@ void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(uint64_t* m);   // the f
 }
 
 struct SmartPtr {
-    RefObj* ptr;
+    InventoryFilter* ptr;
 
     __forceinline SmartPtr& operator=(const SmartPtr& other) {
-        RefObj* old = ptr;
-        RefObj* p = other.ptr;
+        InventoryFilter* old = ptr;
+        InventoryFilter* p = other.ptr;
         if (p != old) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
@@ -4268,9 +4268,9 @@ struct Unknown_Payload;
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(Unknown_Payload* payload);
 
 // A shared block: a reference count followed by its payload at +10.
-struct Unknown_Shared
+struct InventoryFilter
 {
-    long refCount;
+    long uiRefCount;
     uint32_t unk04;
     uint64_t unk08;
 };
@@ -4278,13 +4278,13 @@ struct Unknown_Shared
 struct Unknown_Holder
 {
     Unknown_Object* object;
-    Unknown_Shared* shared;
+    InventoryFilter* shared;
 };
 
 void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(Unknown_Holder* holder)
 {
-    Unknown_Shared* shared = holder->shared;
-    if (shared && _InterlockedDecrement(&shared->refCount) == 0) {
+    InventoryFilter* shared = holder->shared;
+    if (shared && _InterlockedDecrement(&shared->uiRefCount) == 0) {
         BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(reinterpret_cast<Unknown_Payload*>(shared + 1));
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

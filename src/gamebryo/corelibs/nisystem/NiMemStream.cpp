@@ -216,22 +216,22 @@ void NiMemStream_Freeze(UnknownRecord* record, unsigned char value)
 namespace ns_NiMemStream_DoRead {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct Cls {
+struct NiMemStream {
     uint8_t unk00[0x10];
-    uint64_t f10;
-    uint64_t f18;
-    uint64_t f20;
+    uint64_t m_pBuffer;
+    uint64_t m_uiPos;
+    uint64_t m_uiEnd;
 };
 
-extern "C" uint64_t NiMemStream_DoRead(Cls* self, void* dest, uint64_t count)
+extern "C" uint64_t NiMemStream_DoRead(NiMemStream* self, void* dest, uint64_t count)
 {
-    uint64_t avail = self->f20 - self->f18;
+    uint64_t avail = self->m_uiEnd - self->m_uiPos;
     if (count > avail) {
         count = avail;
     }
-    void* src = reinterpret_cast<void*>(self->f10 + self->f18);
+    void* src = reinterpret_cast<void*>(self->m_pBuffer + self->m_uiPos);
     memcpy_s(dest, count, src, count);
-    self->f18 += count;
+    self->m_uiPos += count;
     return count;
 }
 }   // namespace ns_NiMemStream_DoRead

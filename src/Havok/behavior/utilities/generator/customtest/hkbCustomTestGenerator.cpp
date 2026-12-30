@@ -35,9 +35,9 @@ ConstructedObject* hkbCustomTestGeneratorHiddenTypes_ctor(ConstructedObject* obj
 
 // @f4 0x141f49940
 namespace ns_hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbCustomTestGeneratorHiddenTypes;
 
-struct Object
+struct hkbCustomTestGeneratorHiddenTypes
 {
     void* m0; // +0x0
 };
@@ -45,7 +45,7 @@ struct Object
 extern unsigned char hkbCustomTestGeneratorHiddenTypes_vftable[];
 void hkbReferencePoseGenerator_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(hkbCustomTestGeneratorHiddenTypes* apArg1)
 {
     hkbReferencePoseGenerator_ctor_hkFinishLoadedObjectFlag(apArg1);
     apArg1->m0 = hkbCustomTestGeneratorHiddenTypes_vftable;
@@ -55,16 +55,16 @@ void* hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(Object* ap
 
 // @f4 0x141f49970
 namespace ns_hkbCustomTestGeneratorSimpleTypes_ctor {
-struct Object;
+struct hkbCustomTestGeneratorSimpleTypes;
 struct Object2;
 
-struct Object
+struct hkbCustomTestGeneratorSimpleTypes
 {
     void* m0; // +0x0
     uint8_t pad8[0xa0];
-    unsigned char ma8; // +0xa8
+    unsigned char m_simpleHiddenTypeCopyStart; // +0xa8
     uint8_t pada9[0x7];
-    void* mb0; // +0xb0
+    void* m_simpleTypeCString; // +0xb0
     unsigned char mb8; // +0xb8
 };
 
@@ -83,13 +83,13 @@ void hkStringPtr_operator_assign(void*, void*);
 void hkString_memCpy(void*, void*, int);
 void hkbCustomTestGeneratorHiddenTypes_ctor(void*, void*);
 
-void* hkbCustomTestGeneratorSimpleTypes_ctor(Object* apArg1, Object2* apArg2)
+void* hkbCustomTestGeneratorSimpleTypes_ctor(hkbCustomTestGeneratorSimpleTypes* apArg1, Object2* apArg2)
 {
     hkbCustomTestGeneratorHiddenTypes_ctor(apArg1, apArg2);
     apArg1->m0 = hkbCustomTestGeneratorSimpleTypes_vftable;
     hkStringPtr_ctor(&apArg1->mb8);
-    hkString_memCpy(&apArg1->ma8, &apArg2->ma8, 0x55);
-    apArg1->mb0 = apArg2->mb0;
+    hkString_memCpy(&apArg1->m_simpleHiddenTypeCopyStart, &apArg2->ma8, 0x55);
+    apArg1->m_simpleTypeCString = apArg2->mb0;
     hkStringPtr_operator_assign(&apArg1->mb8, &apArg2->mb8);
     return apArg1;
 }
@@ -97,15 +97,15 @@ void* hkbCustomTestGeneratorSimpleTypes_ctor(Object* apArg1, Object2* apArg2)
 
 // @f4 0x141f49a40
 namespace ns_hkbCustomTestGeneratorComplexTypes_ctor {
-struct Object;
+struct hkbCustomTestGeneratorComplexTypes;
 struct Object2;
 
-struct Object
+struct hkbCustomTestGeneratorComplexTypes
 {
     void* m0; // +0x0
     uint8_t pad8[0xf8];
-    void* m100; // +0x100
-    unsigned char m108; // +0x108
+    void* m_complexTypeHkObjectPtr; // +0x100
+    unsigned char m_complexHiddenTypeCopyStart; // +0x108
 };
 
 struct Object2
@@ -134,7 +134,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkbCustomTestGeneratorComplexTypes_ctor(Object* apArg1, Object2* apArg2)
+void* hkbCustomTestGeneratorComplexTypes_ctor(hkbCustomTestGeneratorComplexTypes* apArg1, Object2* apArg2)
 {
     hkbCustomTestGeneratorSimpleTypes_ctor(apArg1, apArg2);
     apArg1->m0 = hkbCustomTestGeneratorComplexTypes_vftable;
@@ -142,17 +142,17 @@ void* hkbCustomTestGeneratorComplexTypes_ctor(Object* apArg1, Object2* apArg2)
     {
         HkAddReference(apArg2->m100);
     }
-    apArg1->m100 = apArg2->m100;
-    hkString_memCpy(&apArg1->m108, &apArg2->m108, 0x69);
+    apArg1->m_complexTypeHkObjectPtr = apArg2->m100;
+    hkString_memCpy(&apArg1->m_complexHiddenTypeCopyStart, &apArg2->m108, 0x69);
     return apArg1;
 }
 }   // namespace ns_hkbCustomTestGeneratorComplexTypes_ctor
 
 // @f4 0x141f49ae0
 namespace ns_hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbCustomTestGeneratorComplexTypes;
 
-struct Object
+struct hkbCustomTestGeneratorComplexTypes
 {
     void* m0; // +0x0
 };
@@ -160,7 +160,7 @@ struct Object
 extern unsigned char hkbCustomTestGeneratorComplexTypes_vftable[];
 void hkbCustomTestGeneratorSimpleTypes_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(hkbCustomTestGeneratorComplexTypes* apArg1)
 {
     hkbCustomTestGeneratorSimpleTypes_ctor_hkFinishLoadedObjectFlag(apArg1);
     apArg1->m0 = hkbCustomTestGeneratorComplexTypes_vftable;
@@ -170,9 +170,9 @@ void* hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(Object* a
 
 // @f4 0x141f4adc0
 namespace ns_hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbCustomTestGeneratorNestedTypesBase;
 
-struct Object
+struct hkbCustomTestGeneratorNestedTypesBase
 {
     void* m0; // +0x0
 };
@@ -180,7 +180,7 @@ struct Object
 extern unsigned char hkbCustomTestGeneratorNestedTypesBase_vftable[];
 void hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag(hkbCustomTestGeneratorNestedTypesBase* apArg1)
 {
     hkbCustomTestGeneratorComplexTypes_ctor_hkFinishLoadedObjectFlag(apArg1);
     apArg1->m0 = hkbCustomTestGeneratorNestedTypesBase_vftable;
@@ -190,9 +190,9 @@ void* hkbCustomTestGeneratorNestedTypesBase_ctor_hkFinishLoadedObjectFlag(Object
 
 // @f4 0x141f4b280
 namespace ns_hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbCustomTestGeneratorBoneTypes;
 
-struct Object
+struct hkbCustomTestGeneratorBoneTypes
 {
     void* m0; // +0x0
 };
@@ -200,7 +200,7 @@ struct Object
 extern unsigned char hkbCustomTestGeneratorBoneTypes_vftable[];
 void hkbCustomTestGeneratorNestedTypes_ctor(void*);
 
-void* hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(hkbCustomTestGeneratorBoneTypes* apArg1)
 {
     hkbCustomTestGeneratorNestedTypes_ctor(apArg1);
     apArg1->m0 = hkbCustomTestGeneratorBoneTypes_vftable;
@@ -255,9 +255,9 @@ hkbCustomTestGenerator::hkbCustomTestGenerator(const hkbCustomTestGenerator& oth
 
 // @f4 0x141f4b4b0
 namespace ns_hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbCustomTestGenerator;
 
-struct Object
+struct hkbCustomTestGenerator
 {
     void* m0; // +0x0
 };
@@ -265,7 +265,7 @@ struct Object
 extern unsigned char hkbCustomTestGenerator_vftable[];
 void hkbCustomTestGeneratorAnnotatedTypes_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag(hkbCustomTestGenerator* apArg1)
 {
     hkbCustomTestGeneratorAnnotatedTypes_ctor_hkFinishLoadedObjectFlag(apArg1);
     apArg1->m0 = hkbCustomTestGenerator_vftable;
@@ -275,52 +275,52 @@ void* hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 
 // @f4 0x141f4b4e0
 namespace ns_hkbCustomTestGenerator_collectBindables {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct hkbBindableCollector;
+struct hkbCustomTestGenerator;
+struct hkbBoneIndexArray;
+struct hkbBoneWeightArray;
 
-struct Object
+struct hkbBindableCollector
 {
     virtual void vf0(void*);
 };
 
-struct Object2
+struct hkbCustomTestGenerator
 {
     uint8_t pad0[0x5a8];
-    Object4* m5a8; // +0x5a8
-    Object3* m5b0; // +0x5b0
+    hkbBoneWeightArray* m_boneWeightArray; // +0x5a8
+    hkbBoneIndexArray* m_boneIndexArray; // +0x5b0
 };
 
-struct Object3
+struct hkbBoneIndexArray
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(Object*);
+    virtual void vf4(hkbBindableCollector*);
 };
 
-struct Object4
+struct hkbBoneWeightArray
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(Object*);
+    virtual void vf4(hkbBindableCollector*);
 };
 
 
-void hkbCustomTestGenerator_collectBindables(Object2* apArg1, Object* apArg2)
+void hkbCustomTestGenerator_collectBindables(hkbCustomTestGenerator* apArg1, hkbBindableCollector* apArg2)
 {
     apArg2->vf0(apArg1);
-    if (apArg1->m5b0 != 0)
+    if (apArg1->m_boneIndexArray != 0)
     {
-        apArg1->m5b0->vf4(apArg2);
+        apArg1->m_boneIndexArray->vf4(apArg2);
     }
-    if (apArg1->m5a8 != 0)
+    if (apArg1->m_boneWeightArray != 0)
     {
-        apArg1->m5a8->vf4(apArg2);
+        apArg1->m_boneWeightArray->vf4(apArg2);
     }
 }
 }   // namespace ns_hkbCustomTestGenerator_collectBindables
@@ -348,14 +348,14 @@ void hkbCustomTestGenerator_cloneNode(uint64_t self)
 
 // @f4 0x141f4b580
 namespace ns_hkMemoryAllocator_bufAlloc_hkbBindable {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkbBindable(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkbBindable(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);
@@ -366,14 +366,14 @@ void* hkMemoryAllocator_bufAlloc_hkbBindable(Allocator* allocator, uint32_t* siz
 
 // @f4 0x141f4b5c0
 namespace ns_hkMemoryAllocator_bufAlloc_hkbCustomIdSelector {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkbCustomIdSelector(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkbCustomIdSelector(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);
@@ -705,9 +705,9 @@ hkbCustomTestGeneratorComplexTypes::hkbCustomTestGeneratorComplexTypes()
 
 // @f4 0x141f4bd70
 namespace ns_hkbCustomTestGeneratorHiddenTypes_ctor_2 {
-struct Object;
+struct hkbCustomTestGeneratorHiddenTypes;
 
-struct Object
+struct hkbCustomTestGeneratorHiddenTypes
 {
     void* m0; // +0x0
 };
@@ -715,7 +715,7 @@ struct Object
 extern unsigned char hkbCustomTestGeneratorHiddenTypes_vftable[];
 void hkbReferencePoseGenerator_ctor(void*);
 
-void* hkbCustomTestGeneratorHiddenTypes_ctor_2(Object* apArg1)
+void* hkbCustomTestGeneratorHiddenTypes_ctor_2(hkbCustomTestGeneratorHiddenTypes* apArg1)
 {
     hkbReferencePoseGenerator_ctor(apArg1);
     apArg1->m0 = hkbCustomTestGeneratorHiddenTypes_vftable;
@@ -1265,9 +1265,9 @@ hkArray<hkRefPtr<hkbModifier>, hkContainerHeapAllocator>::~hkArray()
 
 // @f4 0x141f4c320
 namespace ns_hkbCustomTestGenerator_dtor {
-struct Object;
+struct hkbCustomTestGenerator;
 
-struct Object
+struct hkbCustomTestGenerator
 {
     uint8_t pad0[0x5c8];
     unsigned char m5c8; // +0x5c8
@@ -1286,7 +1286,7 @@ struct Object
 void hkStringPtr_dtor(void*);
 void hkbCustomTestGeneratorBoneTypes_dtor(void*);
 
-void hkbCustomTestGenerator_dtor(Object* apArg1)
+void hkbCustomTestGenerator_dtor(hkbCustomTestGenerator* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m660);
     hkStringPtr_dtor(&apArg1->m650);
@@ -1300,9 +1300,9 @@ void hkbCustomTestGenerator_dtor(Object* apArg1)
 
 // @f4 0x141f4c380
 namespace ns_hkbCustomTestGeneratorAnnotatedTypes_dtor {
-struct Object;
+struct hkbCustomTestGeneratorAnnotatedTypes;
 
-struct Object
+struct hkbCustomTestGeneratorAnnotatedTypes
 {
     uint8_t pad0[0x5c8];
     unsigned char m5c8; // +0x5c8
@@ -1321,7 +1321,7 @@ struct Object
 void hkStringPtr_dtor(void*);
 void hkbCustomTestGeneratorBoneTypes_dtor(void*);
 
-void hkbCustomTestGeneratorAnnotatedTypes_dtor(Object* apArg1)
+void hkbCustomTestGeneratorAnnotatedTypes_dtor(hkbCustomTestGeneratorAnnotatedTypes* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m660);
     hkStringPtr_dtor(&apArg1->m650);
@@ -1335,16 +1335,16 @@ void hkbCustomTestGeneratorAnnotatedTypes_dtor(Object* apArg1)
 
 // @f4 0x141f4c3e0
 namespace ns_hkbCustomTestGeneratorBoneTypes_dtor {
-struct Object;
+struct hkbCustomTestGeneratorBoneTypes;
 
-struct Object
+struct hkbCustomTestGeneratorBoneTypes
 {
     uint8_t pad0[0x5a8];
-    void* m5a8; // +0x5a8
-    void* m5b0; // +0x5b0
+    void* m_boneWeightArray; // +0x5a8
+    void* m_boneIndexArray; // +0x5b0
 };
 
-void hkbCustomTestGeneratorNestedTypes_dtor(Object*);
+void hkbCustomTestGeneratorNestedTypes_dtor(hkbCustomTestGeneratorBoneTypes*);
 
 static inline void HkRemoveReference(void* p)
 {
@@ -1365,27 +1365,27 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbCustomTestGeneratorBoneTypes_dtor(Object* apArg1)
+void hkbCustomTestGeneratorBoneTypes_dtor(hkbCustomTestGeneratorBoneTypes* apArg1)
 {
-    if (apArg1->m5b0 != 0)
+    if (apArg1->m_boneIndexArray != 0)
     {
-        HkRemoveReference(apArg1->m5b0);
+        HkRemoveReference(apArg1->m_boneIndexArray);
     }
-    (&apArg1->m5b0)[0] = 0;
-    if (apArg1->m5a8 != 0)
+    (&apArg1->m_boneIndexArray)[0] = 0;
+    if (apArg1->m_boneWeightArray != 0)
     {
-        HkRemoveReference(apArg1->m5a8);
+        HkRemoveReference(apArg1->m_boneWeightArray);
     }
-    apArg1->m5a8 = 0;
+    apArg1->m_boneWeightArray = 0;
     hkbCustomTestGeneratorNestedTypes_dtor(apArg1);
 }
 }   // namespace ns_hkbCustomTestGeneratorBoneTypes_dtor
 
 // @f4 0x141f4ccf0
 namespace ns_hkbCustomTestGeneratorSimpleTypes_dtor {
-struct Object;
+struct hkbCustomTestGeneratorSimpleTypes;
 
-struct Object
+struct hkbCustomTestGeneratorSimpleTypes
 {
     uint8_t pad0[0xb8];
     unsigned char mb8; // +0xb8
@@ -1394,7 +1394,7 @@ struct Object
 void hkStringPtr_dtor(void*);
 void hkbGenerator_dtor(void*);
 
-void hkbCustomTestGeneratorSimpleTypes_dtor(Object* apArg1)
+void hkbCustomTestGeneratorSimpleTypes_dtor(hkbCustomTestGeneratorSimpleTypes* apArg1)
 {
     hkStringPtr_dtor(&apArg1->mb8);
     hkbGenerator_dtor(apArg1);
@@ -2733,13 +2733,13 @@ struct TlsObject {
     virtual void unk10(void* object, uint32_t id);
 };
 
-struct Object {
+struct hkbCustomTestGeneratorSimpleTypes {
     uint64_t unk00;
     uint16_t unk08;
     uint16_t id;
 };
 
-Object* hkbCustomTestGeneratorSimpleTypes_scalar_deleting_dtor(Object* object, int flags)
+hkbCustomTestGeneratorSimpleTypes* hkbCustomTestGeneratorSimpleTypes_scalar_deleting_dtor(hkbCustomTestGeneratorSimpleTypes* object, int flags)
 {
     hkStringPtr_dtor((char*)object + 0xb8);
     hkbGenerator_dtor(object);
@@ -2764,7 +2764,7 @@ namespace ns_hkArrayBase_hkbCustomIdSelector_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -2773,7 +2773,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbCustomIdSelector_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbCustomIdSelector_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

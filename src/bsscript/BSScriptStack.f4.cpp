@@ -1454,14 +1454,14 @@ public:
 } // namespace Internal
 } // namespace BSScript
 
-struct StackValue
+struct Variable
 {
-    uint64_t type;
-    uint64_t value;
+    uint64_t VarType;
+    uint64_t uiValue;
 };
 
 // Field names follow the labels this function prints.
-struct ScriptStack
+struct Stack
 {
     uint8_t unk00[0x50];
     uint32_t pageCount;              // 0x50
@@ -1470,7 +1470,7 @@ struct ScriptStack
     uint8_t unk5C[0x68 - 0x5C];
     uint32_t state;                  // 0x68
     uint32_t freezeState;            // 0x6C
-    StackValue returnValue;// 0x70
+    Variable returnValue;// 0x70
     uint32_t stackID;                // 0x80
     uint32_t stackType;              // 0x84
     void* unk88;
@@ -1480,7 +1480,7 @@ struct ScriptStack
 
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 const char* BSScript_StackStateToString(uint32_t state);
-void BSScript_Variable_CastToString(const StackValue* value, char* buffer, uint32_t size, bool first, bool second);
+void BSScript_Variable_CastToString(const Variable* value, char* buffer, uint32_t size, bool first, bool second);
 extern const char* sNormalC;
 extern const char* sPropInitC;
 extern const char* sInitEventC;
@@ -1492,7 +1492,7 @@ static inline void Report(void* logger, const BSScript::LocalICachedErrorMessage
 }
 
 // Writes a script stack's summary to the error logger, one line per property.
-void BSScript_Stack_DumpBaseDebugInfo(const ScriptStack* stack, void* logger)
+void BSScript_Stack_DumpBaseDebugInfo(const Stack* stack, void* logger)
 {
     using BSScript::Internal::CachedErrorMessageImpl;
     char text[1024];
@@ -1577,7 +1577,7 @@ namespace BSScript
 	}
 }
 
-class ErrorLog
+class ErrorLogger
 {
 public:
 	void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(const BSScript::BSScript_ICachedErrorMessage_ctor_& message, int severity);
@@ -1693,7 +1693,7 @@ class Stack
 {
 public:
 	void TranslateStackFrame(StackFrame* frame, BSFixedString* name, bool full);
-	void DumpFrameDebugInfo(StackFrame* frame, const char* prefix, ErrorLog* log, bool full);
+	void DumpFrameDebugInfo(StackFrame* frame, const char* prefix, ErrorLogger* log, bool full);
 
 	void* unk00;
 	void* unk08;
@@ -1715,7 +1715,7 @@ extern "C" const char str_Line_u[];
 extern "C" const char str_s_s_s_5[];
 extern "C" const char str_s_index_u_s[];
 
-void Stack::DumpFrameDebugInfo(StackFrame* frame, const char* prefix, ErrorLog* log, bool full)
+void Stack::DumpFrameDebugInfo(StackFrame* frame, const char* prefix, ErrorLogger* log, bool full)
 {
 	char buffer[0x400];
 	CachedString_BSFixedString_ctor name;

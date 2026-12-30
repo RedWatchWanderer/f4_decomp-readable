@@ -72,28 +72,28 @@ struct RangeStart
         count = total;
     }
 };
-struct __declspec(align(16)) Range : RangeStart
+struct __declspec(align(16)) LinkedRange : RangeStart
 {
-    Range *next;
+    LinkedRange *m_next;
 };
-extern void hkBlockStreamBase_Range_setEndPoint(Range *, const StreamWriter *);
+extern void hkBlockStreamBase_Range_setEndPoint(LinkedRange *, const StreamWriter *);
 struct CommandWriter
 {
     char state[16];
     StreamWriter writer;
 };
 class hknpCollisionCacheManager;
-struct Splitter
+struct hknpSpaceSplitter
 {
     char config[0x1c];
     int cells, links;
 };
-struct World
+struct hknpWorld
 {
     char config[0x170];
-    Splitter *splitter;
+    hknpSpaceSplitter *m_spaceSplitter;
     char simulation[0x78];
-    hknpCollisionCacheManager *manager;
+    hknpCollisionCacheManager *m_collisionCacheManager;
     char state[0x498];
     hknpThreadSafetyCheck access;
 };
@@ -101,15 +101,15 @@ class hkThreadLocalBlockStreamAllocator;
 class hknpSimulationThreadContext
 {
   public:
-    World *world;
+    hknpWorld *world;
     char data[0x268];
     hkThreadLocalBlockStreamAllocator *temp;
     hkThreadLocalBlockStreamAllocator* localHeap;
     hkThreadLocalBlockStreamAllocator *persistent;
     char commandState[0x118];
     hkPadSpu<CommandWriter *> commands;
-    Range **ranges;
-    Range range;
+    LinkedRange **ranges;
+    LinkedRange range;
     int currentGridEntryDebug;
 };
 class hkTaskGraph;
@@ -136,14 +136,14 @@ extern void hknpThreadSafetyCheck_acquireReadAccess(hknpThreadSafetyCheck *);
 extern void hknpThreadSafetyCheck_releaseReadAccess(hknpThreadSafetyCheck *);
 extern void hknpNarrowPhaseTask_init(hknpNarrowPhaseTask *, hknpSimulationContext &, hknpSolverData *, hknpCollisionCacheManager &,
                           bool);
-struct Simulation
+struct hknpMultithreadedSimulation
 {
     char state[0x150];
-    hknpSolverData *solver;
-    void *taskGroup;
-    hknpNarrowPhaseTask *narrow;
-    void *secondGroup;
-    hknpNarrowPhaseTask *second;
+    hknpSolverData *m_solverData;
+    void *m_prepareNarrowPhaseTask;
+    hknpNarrowPhaseTask *m_narrowPhaseTask;
+    void *m_prepare2ndRoundNarrowPhaseTask;
+    hknpNarrowPhaseTask *m_2ndRoundNarrowPhaseTask;
 };
 class hknpPrepareNarrowPhaseTask
 {
@@ -151,7 +151,7 @@ class hknpPrepareNarrowPhaseTask
     virtual void process();
     void *taskState;
     hknpSimulationContext *context;
-    Simulation *simulation;
+    hknpMultithreadedSimulation *simulation;
 };
 
 // src: PC_PDB_2019 0x1418f9660
@@ -168,49 +168,49 @@ void hknpPrepareNarrowPhaseTask::process()
     char *cap = monitor->limit;
     monitor->timerAt("TtPrepareNarrowPhase", cursor, cap);
     hknpSimulationThreadContext &thread = context->thread(id);
-    World *world = thread.world;
+    hknpWorld *world = thread.world;
     monitor->timerAt("TtAllocateSolverData", monitor->end, cap);
     int numThreads = context->cpuThreads + context->spuThreads;
-    int links = world->splitter->links;
-    int cells = world->splitter->cells;
+    int links = world->m_spaceSplitter->links;
+    int cells = world->m_spaceSplitter->cells;
     void *memory = hkMemoryRouter::getInstance().heap().blockAlloc(0x160);
-    simulation->solver =
+    simulation->m_solverData =
         memory ? new (memory) hknpSolverData(thread, thread.persistent, thread.temp, numThreads, cells, links) : 0;
     monitor->timer(str_Et);
     thread.range.begin(thread.commands->writer);
     monitor->timer("TtSortNewCaches");
-    hknpCollisionCacheManager *manager = world->manager;
+    hknpCollisionCacheManager *manager = world->m_collisionCacheManager;
     hknpCollisionCacheManager_sortNewCaches(manager, thread);
     hknpThreadSafetyCheck_acquireReadAccess(&world->access);
     hknpThreadSafetyCheck_releaseReadAccess(&world->access);
     monitor->timer(str_Et);
-    Range &range = thread.range;
+    LinkedRange &range = thread.range;
     hkBlockStreamBase_Range_setEndPoint(&range, &thread.commands->writer);
     StreamWriter &writer = thread.commands->writer;
     if (range.count)
     {
-        Range *head = *thread.ranges;
+        LinkedRange *head = *thread.ranges;
         if (!head->count)
             *head = range;
         else
         {
-            Range *entry = static_cast<Range *>(writer.offset + 32 <= 4064 ? writer.block->m_data + writer.offset
+            LinkedRange *entry = static_cast<LinkedRange *>(writer.offset + 32 <= 4064 ? writer.block->m_data + writer.offset
                                                                            : hkBlockStreamBase_Writer_allocateAndAccessNewBlock(&writer));
             *entry = range;
             if (!head->count)
                 *head = *entry;
             else
             {
-                entry->next = head->next;
-                head->next = entry;
+                entry->m_next = head->m_next;
+                head->m_next = entry;
             }
             writer.offset += 32;
             ++writer.count;
         }
     }
     thread.range.begin(thread.commands->writer);
-    hknpNarrowPhaseTask_init(simulation->narrow, *context, simulation->solver, *manager, false);
-    hknpNarrowPhaseTask_init(simulation->second, *context, simulation->solver, *manager, false);
+    hknpNarrowPhaseTask_init(simulation->m_narrowPhaseTask, *context, simulation->m_solverData, *manager, false);
+    hknpNarrowPhaseTask_init(simulation->m_2ndRoundNarrowPhaseTask, *context, simulation->m_solverData, *manager, false);
     cursor = monitor->end;
     cap = monitor->limit;
     monitor->timerAt(str_Et, cursor, cap);

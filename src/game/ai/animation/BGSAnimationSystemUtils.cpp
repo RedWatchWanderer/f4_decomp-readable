@@ -687,9 +687,9 @@ struct ChunkQueue {
     ~ChunkQueue() throw();
 };
 
-struct Owner {
+struct Actor {
     char pad[0x300];
-    void* fallback;
+    void* pCurrentProcess;
 };
 
 struct Pending {
@@ -706,7 +706,7 @@ struct Context {
     ChunkQueue* queue;
     void* p1;
     unsigned int v1;
-    Owner* owner;
+    Actor* owner;
     void* p2;
     unsigned int v2;
     void* p3;
@@ -726,7 +726,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor(voi
 void BSTObjectArena_CopyTo_BSTTuple(ChunkQueue* q, void* p) throw();
 void BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaScrapAlloc(ChunkQueue* q, void* p) throw();
 
-bool BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(Owner* self, void* arRaceC, void* target, unsigned int* areRole,
+bool BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(Actor* self, void* arRaceC, void* target, unsigned int* areRole,
                    Context* arTargetA, unsigned int* arePriorityC, void* arSubGraphHandleA, void* arSubGraphIDA, void* extra)
 {
     Frame fr;
@@ -756,8 +756,8 @@ bool BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(Owner* self, void*
     if (ok) {
         if (extra)
             BSTObjectArena_CopyTo_BSTTuple(&queue, extra);
-        else if (self->fallback)
-            BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaScrapAlloc(&queue, self->fallback);
+        else if (self->pCurrentProcess)
+            BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaScrapAlloc(&queue, self->pCurrentProcess);
     }
     return ok;
 }
@@ -775,15 +775,15 @@ struct ScopedFixedString : FixedString
     ~ScopedFixedString() { BSFixedString_dtor(this); }
 };
 
-struct NamedLookup
+struct Actor
 {
     bool BGSAnimationSystemUtils_RunActionOnActor_bool(const char* name, bool flag);
 };
 
-bool BGSAnimationSystemUtils_RunActionOnActorGetFile(NamedLookup* lookup, const char* name, const FixedString& internedName, bool flag) throw();
+bool BGSAnimationSystemUtils_RunActionOnActorGetFile(Actor* lookup, const char* name, const FixedString& internedName, bool flag) throw();
 
 // Interns the name, then looks it up with both forms.
-bool NamedLookup::BGSAnimationSystemUtils_RunActionOnActor_bool(const char* name, bool flag)
+bool Actor::BGSAnimationSystemUtils_RunActionOnActor_bool(const char* name, bool flag)
 {
     ScopedFixedString internedName(name);
     return BGSAnimationSystemUtils_RunActionOnActorGetFile(this, name, internedName, flag);
@@ -794,13 +794,13 @@ bool NamedLookup::BGSAnimationSystemUtils_RunActionOnActor_bool(const char* name
 namespace ns_BGSAnimationSystemUtils_RunActionOnActor_BSFixedString {
 extern "C" bool RunActionOnActorHelper(void* out, void* a, void* b);
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x48];
     void* vtable;
 };
 
 
-extern "C" bool BGSAnimationSystemUtils_RunActionOnActor_BSFixedString(Cls* self, void* a, void* b)
+extern "C" bool BGSAnimationSystemUtils_RunActionOnActor_BSFixedString(Actor* self, void* a, void* b)
 {
     void* vtbl = self->vtable;
     void** slot = &self->vtable;
@@ -834,12 +834,12 @@ struct RefCounted {
     volatile long refCount;
 };
 
-struct Obj {
+struct TESObjectREFR {
     uint64_t unk00[9];
     void* vtable48;
 };
 
-extern "C" bool BGSAnimationSystemUtils_IsIdleLoading(Obj* self, void* arg)
+extern "C" bool BGSAnimationSystemUtils_IsIdleLoading(TESObjectREFR* self, void* arg)
 {
     bool result = false;
     void* local = nullptr;
@@ -872,12 +872,12 @@ struct RefCounted {
     volatile long refCount;
 };
 
-struct Obj {
+struct TESObjectREFR {
     uint64_t unk00[9];
     void* vtable48;
 };
 
-extern "C" bool BGSAnimationSystemUtils_CancelLoadingIdle(Obj* self, void* arg)
+extern "C" bool BGSAnimationSystemUtils_CancelLoadingIdle(TESObjectREFR* self, void* arg)
 {
     bool result = false;
     void* local = nullptr;
@@ -916,7 +916,7 @@ struct Data
     Slot slots[1];        // 0x2e8
 };
 
-class Owner
+class Actor
 {
 public:
     virtual void v0();
@@ -1069,9 +1069,9 @@ public:
     void* BGSAnimationSystemUtils_GetProjectForActor();
 };
 
-int Actor_GetAnimationSex(Owner* self);
+int Actor_GetAnimationSex(Actor* self);
 
-void* Owner::BGSAnimationSystemUtils_GetProjectForActor()
+void* Actor::BGSAnimationSystemUtils_GetProjectForActor()
 {
     Data* data = GetData();
     if (data)
@@ -1771,21 +1771,21 @@ namespace BSContainer
     };
 }
 
-struct ObjectHandle
+struct SubgraphIdentifier
 {
-    void* value;
+    void* ulIdentifier;
 };
 
 // BSTSmallArray<ObjectHandle, 16>.
 struct HandleArray : BSTSmallArrayHeapAllocator<16>, BSTArrayBase
 {
     // push_back: grows the array by one slot and stores the handle in it.
-    void PushBack(const ObjectHandle& handle)
+    void PushBack(const SubgraphIdentifier& handle)
     {
         BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > allocator(this);
-        uint32_t index = AddUninitialized(allocator, Capacity(), sizeof(ObjectHandle));
+        uint32_t index = AddUninitialized(allocator, Capacity(), sizeof(SubgraphIdentifier));
         if (index != (uint32_t)-1)
-            new (&static_cast<ObjectHandle*>(Data())[index]) ObjectHandle(handle);
+            new (&static_cast<SubgraphIdentifier*>(Data())[index]) SubgraphIdentifier(handle);
     }
 };
 
@@ -1811,9 +1811,9 @@ struct ResourceManager;
 
 extern ResourceManager* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 
-void SubgraphIdentifier_ctor_BSSubGraphDataTypes(ObjectHandle* handle, ResourceObject* object);
+void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* handle, ResourceObject* object);
 bool BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(ResourceManager* manager, uint32_t typeID, void* context, void* ownerData, void* arg4, bool flag,
-                   ObjectHandle* handle, void* arg7, void* arg8);
+                   SubgraphIdentifier* handle, void* arg7, void* arg8);
 
 // Visitor state: what each object is checked against and where matches are collected.
 struct ResourceCollector
@@ -1833,7 +1833,7 @@ struct ResourceCollector
 // Collects the object's handle when it has a resource the manager accepts; marks the visit and goes on.
 BSContainer::ForEachResult ResourceCollector::BGSAnimationSystemUtils_lambda_c2df9635_operator_call(ResourceObject* object)
 {
-    ObjectHandle handle;
+    SubgraphIdentifier handle;
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(&handle, object);
     if (object->resource) {
         void* ownerData = owner ? owner->data : 0;
@@ -2918,26 +2918,26 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena
+struct BSAnimationGraphManager
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
+    void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
+    uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena(Owner_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena(BSAnimationGraphManager* owner, void** visitor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena guard(&owner->lock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
+    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
+        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -2981,26 +2981,26 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray
+struct BSAnimationGraphManager
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
+    void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
+    uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray(Owner_BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray(BSAnimationGraphManager* owner, void** visitor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray guard(&owner->lock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
+    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
+        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -3044,26 +3044,26 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadin
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor
+struct BSAnimationGraphManager
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
+    void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
+    uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor(Owner_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor(BSAnimationGraphManager* owner, void** visitor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor guard(&owner->lock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
+    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
+        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -3107,26 +3107,26 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSAnimationSyste
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSAnimationSystemUtils
+struct BSAnimationGraphManager
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
+    void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
+    uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_BGSAnimationSystemUtils(Owner_BSAnimationGraphManager_ForEachAnimationGraph_BGSAnimationSystemUtils* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_BGSAnimationSystemUtils(BSAnimationGraphManager* owner, void** visitor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_BGSAnimationSystemUtils save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_BGSAnimationSystemUtils guard(&owner->lock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
+    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
+        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -3170,26 +3170,26 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2acaa92
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2acaa92
+struct BSAnimationGraphManager
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
+    void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
+    uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2acaa92(Owner_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2acaa92* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2acaa92(BSAnimationGraphManager* owner, void** visitor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2acaa92 save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2acaa92 guard(&owner->lock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
+    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
+        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -3233,26 +3233,26 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2df9635
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2df9635
+struct BSAnimationGraphManager
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
+    void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
+    uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2df9635(Owner_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2df9635* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2df9635(BSAnimationGraphManager* owner, void** visitor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2df9635 save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2df9635 guard(&owner->lock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
+    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
+        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -3459,7 +3459,7 @@ struct SearchFunctor
 
 void BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray(void* a_root, SearchFunctor& a_functor);
 
-class SearchOwner
+class Actor
 {
 public:
 	virtual void Unk000();
@@ -3612,14 +3612,14 @@ public:
 	bool BGSAnimationSystemUtils_RequestAnimationSubGraph_SubGraphData(void* a_root, SearchList* a_list, const uint32_t* a_handle, void* a_extra);
 
 	uint8_t unk008[0x2F8];
-	void*   unk300;  // 300
+	void*   pCurrentProcess;  // 300
 };
 
-bool SearchOwner::BGSAnimationSystemUtils_RequestAnimationSubGraph_SubGraphData(void* a_root, SearchList* a_list, const uint32_t* a_handle, void* a_extra)
+bool Actor::BGSAnimationSystemUtils_RequestAnimationSubGraph_SubGraphData(void* a_root, SearchList* a_list, const uint32_t* a_handle, void* a_extra)
 {
 	if (!Unk091() || !a_list->count)
 		return false;
-	SearchContext context = { a_list, unk300, a_extra, *a_handle, false, false };
+	SearchContext context = { a_list, pCurrentProcess, a_extra, *a_handle, false, false };
 	SearchFunctor functor = { &context };
 	BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray(a_root, functor);
 	return context.found;
@@ -4918,21 +4918,21 @@ void* DeleteSingletonOwner(void* object, unsigned int flags)
 namespace ns_BSRagdollDriverInterface_scalar_deleting_dtor {
 struct MemoryManager;
 
-struct RagdollDriver
+struct BSRagdollDriverInterface
 {
     const void* vtable;
 };
 
 extern const void* BSRagdollDriverInterface_vftable[];
-extern RagdollDriver* BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface;
+extern BSRagdollDriverInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSIRagdollDriverSingleton_dtor(RagdollDriver* driver);
+void BSIRagdollDriverSingleton_dtor(BSRagdollDriverInterface* driver);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-RagdollDriver* BSRagdollDriverInterface_scalar_deleting_dtor(RagdollDriver* driver, uint32_t deleteFlags)
+BSRagdollDriverInterface* BSRagdollDriverInterface_scalar_deleting_dtor(BSRagdollDriverInterface* driver, uint32_t deleteFlags)
 {
     driver->vtable = BSRagdollDriverInterface_vftable;
     BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface = 0;

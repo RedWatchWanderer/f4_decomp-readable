@@ -220,44 +220,44 @@ void LooksMenuUtils_ResetLooksMenuUtilsOnModGameReset()
 
 // @f4 0x140b3bd80
 namespace ns_LooksInputRepeatHandler_ctor {
-struct Object {
-    void* data;
+struct BSFixedString {
+    void* pData;
 };
 
-struct Handler {
+struct LooksInputRepeatHandler {
     const void* dispatch;
-    bool enabled;
+    bool InputEventHandlingEnabled;
     uint32_t unk0c;
     uint32_t counts[3];
-    float slowThreshold;
-    float fastThreshold;
-    Object* names[3];
+    float fLongRepeatRate;
+    float fShortRepeatRate;
+    BSFixedString* names[3];
     bool active[3];
-    bool unk43;
-    bool unk44;
-    bool finalFlag;
+    bool SculptMode;
+    bool FeatureMode;
+    bool BumpersRepeat;
 };
 
 extern const void* const LooksInputRepeatHandler_vftable[];
 extern float fLooksMenuDirectionRepeatRateLong_uValue_str;
 extern float fLooksMenuDirectionRepeatRateShort_uValue_str;
-extern Object BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern const char str_empty[];
 extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 
-void BSFixedString_ctor_char(Object* string, const char* text);
+void BSFixedString_ctor_char(BSFixedString* string, const char* text);
 void atexit_atonexit(void* target);
 
-Handler* LooksInputRepeatHandler_ctor(Handler* handler)
+LooksInputRepeatHandler* LooksInputRepeatHandler_ctor(LooksInputRepeatHandler* handler)
 {
-    handler->enabled = true;
+    handler->InputEventHandlingEnabled = true;
     handler->dispatch = LooksInputRepeatHandler_vftable;
-    handler->slowThreshold = fLooksMenuDirectionRepeatRateLong_uValue_str;
-    handler->fastThreshold = fLooksMenuDirectionRepeatRateShort_uValue_str;
-    handler->unk43 = false;
-    handler->unk44 = false;
-    handler->finalFlag = true;
+    handler->fLongRepeatRate = fLooksMenuDirectionRepeatRateLong_uValue_str;
+    handler->fShortRepeatRate = fLooksMenuDirectionRepeatRateShort_uValue_str;
+    handler->SculptMode = false;
+    handler->FeatureMode = false;
+    handler->BumpersRepeat = true;
 
     for (uint32_t i = 0; i < 3; ++i) {
         handler->counts[i] = 0;
@@ -411,7 +411,7 @@ extern "C" void* UserEvents_QLTrigger();
 extern "C" void* UserEvents_QRTrigger();
 extern "C" void* BSFixedString_QEmptyString();
 
-struct Cls {
+struct LooksInputRepeatHandler {
     uint8_t unk00[0x28];
     void* ptr28;
     void* ptr30;
@@ -419,15 +419,15 @@ struct Cls {
     uint8_t unk40;
     uint8_t flag41;
     uint8_t flag42;
-    uint8_t flag43;
+    uint8_t SculptMode;
 };
 
-extern "C" void LooksInputRepeatHandler_SetSculptMode(Cls* self, uint8_t value)
+extern "C" void LooksInputRepeatHandler_SetSculptMode(LooksInputRepeatHandler* self, uint8_t value)
 {
-    if (self->flag43 == value) {
+    if (self->SculptMode == value) {
         return;
     }
-    self->flag43 = value;
+    self->SculptMode = value;
     if (value != 0) {
         return;
     }
@@ -821,44 +821,44 @@ namespace ns_LooksMenu_InitializeControls {
 struct CountHolder { char pad[0x10]; uint32_t count; };
 struct SlotOwner { char pad[0x70]; CountHolder* holder; };
 
-struct ListArg {
+struct Value {
     uint64_t data;
-    uint32_t flags;
+    uint32_t Type;
     union { uint32_t small; uint64_t wide; } size;
 };
 
-struct Reader {
+struct LooksMenu {
     char pad20[0x20];
-    void* ctx;
-    uint32_t mode;
+    void* MenuObj_pObjectInterface;
+    uint32_t MenuObj_Type;
     char pad2c[4];
-    void* stream;
+    void* MenuObj_mValue;
 };
 
 extern uint32_t LooksMenu_uiSelectedCharacter;
 extern SlotOwner* LooksMenuUtils_pChargenUtils[];
 
-void LooksMenu_InitializeBoneRegions(Reader* self);
-void Scaleform_GFx_Value_ObjectInterface_SetMember(void* ctx, void* stream, const char* name, ListArg* arg, bool flag);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t data, ListArg* arg, uint64_t size);
+void LooksMenu_InitializeBoneRegions(LooksMenu* self);
+void Scaleform_GFx_Value_ObjectInterface_SetMember(void* ctx, void* stream, const char* name, Value* arg, bool flag);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t data, Value* arg, uint64_t size);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(void* ctx, void* stream, void* a, const char* name, void* b, void* c, bool flag);
 
 static inline bool IsWriteMode(uint32_t m) { return (m & 0x8f) == 0xa; }
 static inline bool HasBit6(uint32_t f) { return ((f >> 6) & 1) != 0; }
 
-void LooksMenu_InitializeControls(Reader* self)
+void LooksMenu_InitializeControls(LooksMenu* self)
 {
     LooksMenu_InitializeBoneRegions(self);
     CountHolder* h = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->holder;
-    ListArg arg;
+    Value arg;
     uint32_t n = h ? h->count : 0;
     arg.size.small = n;
     arg.data = 0;
-    arg.flags = 4;
-    Scaleform_GFx_Value_ObjectInterface_SetMember(self->ctx, self->stream, "characterPresetCount", &arg, IsWriteMode(self->mode));
-    if (HasBit6(arg.flags))
+    arg.Type = 4;
+    Scaleform_GFx_Value_ObjectInterface_SetMember(self->MenuObj_pObjectInterface, self->MenuObj_mValue, "characterPresetCount", &arg, IsWriteMode(self->MenuObj_Type));
+    if (HasBit6(arg.Type))
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(arg.data, &arg, arg.size.wide);
-    Scaleform_GFx_Value_ObjectInterface_Invoke(self->ctx, self->stream, 0, "InitList", 0, 0, IsWriteMode(self->mode));
+    Scaleform_GFx_Value_ObjectInterface_Invoke(self->MenuObj_pObjectInterface, self->MenuObj_mValue, 0, "InitList", 0, 0, IsWriteMode(self->MenuObj_Type));
 }
 }   // namespace ns_LooksMenu_InitializeControls
 
@@ -983,16 +983,16 @@ bool LooksMenu::ChangeHeadPart(const BGSHeadPart::HeadPartType type, const uint3
 // @f4 0x140b42200
 namespace ns_LooksMenu_ChangePresetIntensity {
 
-struct ChargenActor
+struct Actor
 {
     uint64_t unk00[0x60];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 struct BGSChargenUtils
 {
     uint64_t unk00[0x0B];
-    ChargenActor* actor;
+    Actor* actor;
 
     float GetFacialMorphPresetValue(unsigned int auiRegionID, unsigned int& auiActivePreset) const;
     void SetFacialMorphPresetValue(unsigned int auiRegionID, unsigned int auiActivePreset, float afIntensity);
@@ -1043,7 +1043,7 @@ protected:
 // src: PC_PDB_2019 0x140b42200
 void LooksMenu::ChangePresetIntensity(unsigned int auiRegionID, float afNewIntensity)
 {
-    AIProcess* process = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->actor->currentProcess;
+    AIProcess* process = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->actor->pCurrentProcess;
     unsigned int bQueued = (QueuedSave.uiType != 8);
     if (process->QFaceGenLoadPending() || bQueued)
     {
@@ -2087,14 +2087,14 @@ uint32_t SetSceneCollisionFilterBit19(NiAVObject* object, CollisionTraversalStat
 
 // @f4 0x140b43cc0
 namespace ns_BSGFxObject_make_unique_ptr_Value_46 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -2115,7 +2115,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_46(Holder* target, void* first, void* second)
@@ -2183,22 +2183,22 @@ char* ButtonEvent_ctor_LooksMenu(char* self)
 
 // @f4 0x140b43fd0
 namespace ns_IDEvent_ctor {
-struct Object;
+struct IDEvent;
 
-struct Object
+struct IDEvent
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
+    unsigned int eDevice; // +0x8
+    int _DeviceID; // +0xc
+    int eEventType; // +0x10
     uint8_t pad14[0x4];
-    void* m18; // +0x18
-    unsigned int m20; // +0x20
-    int m24; // +0x24
+    void* pNext; // +0x18
+    unsigned int uiTimeCode; // +0x20
+    int eHandled; // +0x24
     unsigned char m28; // +0x28
     uint8_t pad29[0x7];
-    unsigned int m30; // +0x30
-    unsigned char m34; // +0x34
+    unsigned int iIDCode; // +0x30
+    unsigned char bDisabled; // +0x34
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -2210,14 +2210,14 @@ void* BSFixedString_ctor_2(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-Object* IDEvent_ctor(Object* apArg1)
+IDEvent* IDEvent_ctor(IDEvent* apArg1)
 {
-    apArg1->m8 = 0xffffffff;
-    apArg1->m10 = 7;
-    apArg1->mc = 0;
-    apArg1->m18 = 0;
-    apArg1->m24 = 0;
-    apArg1->m20 = 0xffffffff;
+    apArg1->eDevice = 0xffffffff;
+    apArg1->eEventType = 7;
+    apArg1->_DeviceID = 0;
+    apArg1->pNext = 0;
+    apArg1->eHandled = 0;
+    apArg1->uiTimeCode = 0xffffffff;
     apArg1->m0 = IDEvent_vftable;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -2226,8 +2226,8 @@ Object* IDEvent_ctor(Object* apArg1)
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_ctor_2(&apArg1->m28, BSFixedString_QEmptyString_empty);
-    apArg1->m30 = 0xffffffff;
-    apArg1->m34 = 0;
+    apArg1->iIDCode = 0xffffffff;
+    apArg1->bDisabled = 0;
     return apArg1;
 }
 }   // namespace ns_IDEvent_ctor
@@ -2481,12 +2481,12 @@ public:
 };
 
 // Stand-in for the event's name member; its destructor is BSFixedString_dtor.
-class EventName_BSFixedString_dtor
+class BSFixedString
 {
 public:
-    ~EventName_BSFixedString_dtor() throw();
+    ~BSFixedString() throw();
 
-    const char* data;
+    const char* pData;
 };
 
 // src: RTTI (ButtonEvent, virtual slot 0: deleting destructor)
@@ -2496,7 +2496,7 @@ public:
 
     void* ButtonEvent_scalar_deleting_dtor(uint32_t flags);
 
-    EventName_BSFixedString_dtor name;   // 0x28
+    BSFixedString name;   // 0x28
 };
 
 // Destroys the event and frees it when bit 0 of the flags is set.
@@ -2910,33 +2910,33 @@ extern "C" ResultStruct* BSTScatterTableBase_EndImpl_BGSHeadPart(SourceContainer
 namespace ns_BGSChargenUtils_GetHairColor {
 // BGSChargenUtils_GetHairColor: entry a_index of the pointer array at +0x78, or null when a_index is not below the count at +0x88.
 // src: reasoned (name unknown)
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct BGSChargenUtils {
+    uint64_t mLock;  // 00
+    uint64_t pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    void**   data;  // 78
-    uint32_t capacity;  // 80
+    uint64_t rTargetActor;  // 58
+    uint64_t pTargetNPC;  // 60
+    uint64_t pCacheNPC;  // 68
+    uint64_t pCharacterPresetsA;  // 70
+    void**   HairColorsA_pBuffer;  // 78
+    uint32_t HairColorsA_iAllocSize;  // 80
     uint32_t unk84;  // 84
-    uint32_t count;  // 88
+    uint32_t HairColorsA_iSize;  // 88
 
     void* BGSChargenUtils_GetHairColor(uint32_t a_index);
 };
 
-void* Object::BGSChargenUtils_GetHairColor(uint32_t a_index)
+void* BGSChargenUtils::BGSChargenUtils_GetHairColor(uint32_t a_index)
 {
-    return a_index < count ? data[a_index] : 0;
+    return a_index < HairColorsA_iSize ? HairColorsA_pBuffer[a_index] : 0;
 }
 }   // namespace ns_BGSChargenUtils_GetHairColor
 
@@ -2951,7 +2951,7 @@ struct Bucket {
     uint32_t count;
 };
 
-struct Table {
+struct BGSChargenUtils {
     char unknown000[0x98];
     Bucket buckets[1];
 
@@ -2959,7 +2959,7 @@ struct Table {
 };
 
 // The entry at the index in the bucket, or null when out of range.
-Entry* Table::BGSChargenUtils_GetHeadPart(int bucket, uint32_t index)
+Entry* BGSChargenUtils::BGSChargenUtils_GetHeadPart(int bucket, uint32_t index)
 {
     if (index < buckets[bucket].count)
         return buckets[bucket].data[index];

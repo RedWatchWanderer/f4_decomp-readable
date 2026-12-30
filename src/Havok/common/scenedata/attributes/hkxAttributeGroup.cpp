@@ -12,20 +12,20 @@ struct MessageBuilder;
 
 struct AttributeGroup;
 
-struct BoolAttribute {
+struct hkxSparselyAnimatedBool {
     uint64_t unk00;
     uint64_t unk08;
-    bool* value;
+    bool* m_bools_m_data;
 };
 
-struct IntegerAttribute {
+struct hkxSparselyAnimatedInt {
     uint64_t unk00;
     uint64_t unk08;
-    int* value;
+    int* m_ints_m_data;
 };
 
-BoolAttribute* hkxAttributeGroup_findBoolAttributeByName(AttributeGroup* group, const char* name);
-IntegerAttribute* hkxAttributeGroup_findIntAttributeByName(AttributeGroup* group, const char* name);
+hkxSparselyAnimatedBool* hkxAttributeGroup_findBoolAttributeByName(AttributeGroup* group, const char* name);
+hkxSparselyAnimatedInt* hkxAttributeGroup_findIntAttributeByName(AttributeGroup* group, const char* name);
 void hkErrStream_ctor(MessageBuilder*, char*, uint32_t);
 void* hkOstream_operator_shl_char_2(void*, const char*);
 MessageBuilder* hkOstream_operator_shl_hkStringPtr(MessageBuilder*, void*);
@@ -34,19 +34,19 @@ void hkErrStream_dtor(MessageBuilder*);
 
 int* hkxAttributeGroup_getBoolValue(AttributeGroup* group, int* status, const char* name, bool reportError, bool* result)
 {
-    BoolAttribute* boolAttribute = hkxAttributeGroup_findBoolAttributeByName(group, name);
+    hkxSparselyAnimatedBool* boolAttribute = hkxAttributeGroup_findBoolAttributeByName(group, name);
     if (boolAttribute != 0)
     {
-        bool* boolValue = boolAttribute->value;
+        bool* boolValue = boolAttribute->m_bools_m_data;
         *status = 0;
         *result = *boolValue;
         return status;
     }
 
-    IntegerAttribute* intAttribute = hkxAttributeGroup_findIntAttributeByName(group, name);
+    hkxSparselyAnimatedInt* intAttribute = hkxAttributeGroup_findIntAttributeByName(group, name);
     if (intAttribute != 0)
     {
-        int* intValue = intAttribute->value;
+        int* intValue = intAttribute->m_ints_m_data;
         *status = 0;
         *result = *intValue != 0;
         return status;
@@ -98,11 +98,11 @@ hkResult hkxAttributeGroup::getIntValue(char const* name, bool warnIfNotFound, u
 
 // @f4 0x141a99a30
 namespace ns_hkxAttributeGroup_getMatrixValue {
-struct FoundAttribute
+struct hkxAnimatedMatrix
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* m_matrices_m_data;
 };
 
 struct MessageBuilder
@@ -124,7 +124,7 @@ extern const char str_not_found_in[];
 extern const char str_attribute_group[];
 extern const char str_Attributes_hkxAttributeGroup_cpp[];
 
-FoundAttribute* hkxAttributeGroup_findMatrixAttributeByName(void* group, const char* name);
+hkxAnimatedMatrix* hkxAttributeGroup_findMatrixAttributeByName(void* group, const char* name);
 void hkMatrix4f_set4x4ColumnMajor(void* context, void* value);
 void hkErrStream_ctor(MessageBuilder* builder, char* buffer, uint32_t size);
 void* hkOstream_operator_shl_char_2(void*, const char*);
@@ -134,10 +134,10 @@ void hkErrStream_dtor(MessageBuilder* builder);
 
 int* hkxAttributeGroup_getMatrixValue(void* group, int* result, const char* name, bool warn, void* context)
 {
-    FoundAttribute* found = hkxAttributeGroup_findMatrixAttributeByName(group, name);
+    hkxAnimatedMatrix* found = hkxAttributeGroup_findMatrixAttributeByName(group, name);
     if (found != 0)
     {
-        hkMatrix4f_set4x4ColumnMajor(context, found->unk10);
+        hkMatrix4f_set4x4ColumnMajor(context, found->m_matrices_m_data);
         *result = 0;
     }
     else

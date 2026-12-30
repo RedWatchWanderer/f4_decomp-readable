@@ -18,29 +18,29 @@
 
 // @f4 0x140f61e20
 namespace ns_DetectionState_ctor {
-struct Object;
+struct DetectionState;
 
-struct Object
+struct DetectionState
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
-    float m10; // +0x10
-    float m14; // +0x14
-    float m18; // +0x18
-    float m1c; // +0x1c
-    float m20; // +0x20
-    float m24; // +0x24
-    float m28; // +0x28
-    float m2c; // +0x2c
-    float m30; // +0x30
-    float m34; // +0x34
-    float m38; // +0x38
-    float m3c; // +0x3c
-    unsigned int m40; // +0x40
-    unsigned int m44; // +0x44
-    unsigned int m48; // +0x48
-    unsigned int m4c; // +0x4c
+    float Last360LOSLocation_x; // +0x10
+    float Last360LOSLocation_y; // +0x14
+    float Last360LOSLocation_z; // +0x18
+    float LastVisibleLocation_x; // +0x1c
+    float LastVisibleLocation_y; // +0x20
+    float LastVisibleLocation_z; // +0x24
+    float LastDetectedLocation_x; // +0x28
+    float LastDetectedLocation_y; // +0x2c
+    float LastDetectedLocation_z; // +0x30
+    float DetectedEventLocation_x; // +0x34
+    float DetectedEventLocation_y; // +0x38
+    float DetectedEventLocation_z; // +0x3c
+    unsigned int fLast360LOSTimeStamp; // +0x40
+    unsigned int fLastDetectedTimeStamp; // +0x44
+    unsigned int fDetectionRunTimeStamp; // +0x48
+    unsigned int DetectionLevel; // +0x4c
     int m50; // +0x50
 };
 
@@ -52,28 +52,28 @@ extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char DetectionState_vftable[];
 
-Object* DetectionState_ctor(Object* apArg1)
+DetectionState* DetectionState_ctor(DetectionState* apArg1)
 {
-    apArg1->m8 = 0;
+    apArg1->m_uiRefCount = 0;
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = DetectionState_vftable;
-    apArg1->m10 = NiPoint3_ZERO;
-    apArg1->m14 = NiPoint3_ZERO_y;
-    apArg1->m18 = NiPoint3_ZERO_z;
-    apArg1->m1c = NiPoint3_ZERO;
-    apArg1->m20 = NiPoint3_ZERO_y;
-    apArg1->m24 = NiPoint3_ZERO_z;
-    apArg1->m28 = NiPoint3_ZERO;
-    apArg1->m2c = NiPoint3_ZERO_y;
-    apArg1->m30 = NiPoint3_ZERO_z;
-    apArg1->m34 = NiPoint3_ZERO;
-    apArg1->m38 = NiPoint3_ZERO_y;
-    (&apArg1->m3c)[0] = NiPoint3_ZERO_z;
-    apArg1->m40 = 0xff7fffff;
-    apArg1->m44 = 0xff7fffff;
-    apArg1->m48 = 0xff7fffff;
-    apArg1->m4c = 0xfc18fc18;
+    apArg1->Last360LOSLocation_x = NiPoint3_ZERO;
+    apArg1->Last360LOSLocation_y = NiPoint3_ZERO_y;
+    apArg1->Last360LOSLocation_z = NiPoint3_ZERO_z;
+    apArg1->LastVisibleLocation_x = NiPoint3_ZERO;
+    apArg1->LastVisibleLocation_y = NiPoint3_ZERO_y;
+    apArg1->LastVisibleLocation_z = NiPoint3_ZERO_z;
+    apArg1->LastDetectedLocation_x = NiPoint3_ZERO;
+    apArg1->LastDetectedLocation_y = NiPoint3_ZERO_y;
+    apArg1->LastDetectedLocation_z = NiPoint3_ZERO_z;
+    apArg1->DetectedEventLocation_x = NiPoint3_ZERO;
+    apArg1->DetectedEventLocation_y = NiPoint3_ZERO_y;
+    (&apArg1->DetectedEventLocation_z)[0] = NiPoint3_ZERO_z;
+    apArg1->fLast360LOSTimeStamp = 0xff7fffff;
+    apArg1->fLastDetectedTimeStamp = 0xff7fffff;
+    apArg1->fDetectionRunTimeStamp = 0xff7fffff;
+    apArg1->DetectionLevel = 0xfc18fc18;
     (&apArg1->m50)[0] &= -0x80;
     return apArg1;
 }
@@ -81,13 +81,13 @@ Object* DetectionState_ctor(Object* apArg1)
 
 // @f4 0x140f61f10
 namespace ns_DetectionState_dtor {
-struct Obj {
+struct DetectionState {
     void* m_vt;
 };
 extern "C" char NiRefObject_vftable;
 extern "C" long NiRefObject_ms_uiObjects;
 extern "C" long __cdecl _InterlockedDecrement(long volatile*);
-void DetectionState_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
+void DetectionState_dtor(DetectionState* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace ns_DetectionState_dtor
 
 // @f4 0x140f61f30
@@ -165,27 +165,27 @@ void DetectionState_SetDetectionData(Entry* self, int aDetectionLevel, unsigned 
 
 // @f4 0x140f62040
 namespace ns_DetectionState_Clear {
-struct Object;
+struct DetectionState;
 
-struct Object
+struct DetectionState
 {
     uint8_t pad0[0x10];
-    float m10;
-    float m14;
-    float m18;
-    float m1c;
-    float m20;
-    float m24;
-    float m28;
-    float m2c;
-    float m30;
-    float m34;
-    float m38;
-    float m3c;
-    int m40;
-    int m44;
-    int m48;
-    unsigned int m4c;
+    float Last360LOSLocation_x;
+    float Last360LOSLocation_y;
+    float Last360LOSLocation_z;
+    float LastVisibleLocation_x;
+    float LastVisibleLocation_y;
+    float LastVisibleLocation_z;
+    float LastDetectedLocation_x;
+    float LastDetectedLocation_y;
+    float LastDetectedLocation_z;
+    float DetectedEventLocation_x;
+    float DetectedEventLocation_y;
+    float DetectedEventLocation_z;
+    int fLast360LOSTimeStamp;
+    int fLastDetectedTimeStamp;
+    int fDetectionRunTimeStamp;
+    unsigned int DetectionLevel;
     int m50;
 };
 
@@ -193,31 +193,31 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void DetectionState_Clear(Object* apArg1)
+void DetectionState_Clear(DetectionState* apArg1)
 {
     float fLast360LOSTimeStamp = -3.4028234663852886e+38f;
 
-    apArg1->m4c = 0xfc18fc18;
+    apArg1->DetectionLevel = 0xfc18fc18;
     (&apArg1->m50)[0] &= -0x80;
 
-    apArg1->m40 = *(int*)&fLast360LOSTimeStamp;
+    apArg1->fLast360LOSTimeStamp = *(int*)&fLast360LOSTimeStamp;
     fLast360LOSTimeStamp = -3.4028234663852886e+38f;
-    apArg1->m44 = *(int*)&fLast360LOSTimeStamp;
+    apArg1->fLastDetectedTimeStamp = *(int*)&fLast360LOSTimeStamp;
     fLast360LOSTimeStamp = -3.4028234663852886e+38f;
-    apArg1->m48 = *(int*)&fLast360LOSTimeStamp;
+    apArg1->fDetectionRunTimeStamp = *(int*)&fLast360LOSTimeStamp;
 
-    apArg1->m10 = NiPoint3_ZERO;
-    apArg1->m14 = NiPoint3_ZERO_y;
-    apArg1->m18 = NiPoint3_ZERO_z;
-    apArg1->m1c = NiPoint3_ZERO;
-    apArg1->m20 = NiPoint3_ZERO_y;
-    apArg1->m24 = NiPoint3_ZERO_z;
-    apArg1->m28 = NiPoint3_ZERO;
-    apArg1->m2c = NiPoint3_ZERO_y;
-    apArg1->m30 = NiPoint3_ZERO_z;
-    apArg1->m34 = NiPoint3_ZERO;
-    apArg1->m38 = NiPoint3_ZERO_y;
-    apArg1->m3c = NiPoint3_ZERO_z;
+    apArg1->Last360LOSLocation_x = NiPoint3_ZERO;
+    apArg1->Last360LOSLocation_y = NiPoint3_ZERO_y;
+    apArg1->Last360LOSLocation_z = NiPoint3_ZERO_z;
+    apArg1->LastVisibleLocation_x = NiPoint3_ZERO;
+    apArg1->LastVisibleLocation_y = NiPoint3_ZERO_y;
+    apArg1->LastVisibleLocation_z = NiPoint3_ZERO_z;
+    apArg1->LastDetectedLocation_x = NiPoint3_ZERO;
+    apArg1->LastDetectedLocation_y = NiPoint3_ZERO_y;
+    apArg1->LastDetectedLocation_z = NiPoint3_ZERO_z;
+    apArg1->DetectedEventLocation_x = NiPoint3_ZERO;
+    apArg1->DetectedEventLocation_y = NiPoint3_ZERO_y;
+    apArg1->DetectedEventLocation_z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_DetectionState_Clear
 
@@ -311,15 +311,15 @@ struct BGSSaveGameBuffer {
     }
 };
 
-struct DetectionLevel { int16_t current, previous; };
-struct DetectionTime { float value; };
-void DetectionLevels_SaveGame(const DetectionLevel*, BGSSaveGameBuffer&);
-void AITimeStamp_SaveGame(const DetectionTime*, BGSSaveGameBuffer&);
+struct DetectionLevels { int16_t current, previous; };
+struct AITimeStamp { float value; };
+void DetectionLevels_SaveGame(const DetectionLevels*, BGSSaveGameBuffer&);
+void AITimeStamp_SaveGame(const AITimeStamp*, BGSSaveGameBuffer&);
 class DetectionState : public NiRefObject {
 public:
     NiPoint3 locations[4];
-    DetectionTime times[3];
-    DetectionLevel level;
+    AITimeStamp times[3];
+    DetectionLevels level;
     uint32_t flags;
     void SaveGame(BGSSaveGameBuffer& buffer) const;
 };
@@ -403,14 +403,14 @@ extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
 extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class DetectionState {
 public:
     void* vtbl;         // +0x00
 
-    Cls* DetectionState_scalar_deleting_dtor(int flags);
+    DetectionState* DetectionState_scalar_deleting_dtor(int flags);
 };
 
-Cls* Cls::DetectionState_scalar_deleting_dtor(int flags)
+DetectionState* DetectionState::DetectionState_scalar_deleting_dtor(int flags)
 {
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

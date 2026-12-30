@@ -93,22 +93,22 @@ float RegionLatticeNoise(int aiX, int aiY)
 
 // @f4 0x140293800
 namespace ns_TESRegionNoiseFunction_GetValue_NiPoint2 {
-struct TESRegionNoiseFunction_GetValue_NiPoint2_Point
+struct NiPoint2
 {
     float x;
     float y;
 };
 
-struct TESRegionNoiseFunction_GetValue_NiPoint2_Object;
-void TESRegionNoiseFunction_GetValue_float(TESRegionNoiseFunction_GetValue_NiPoint2_Object* object, float x, float y, bool a, bool b);
+struct TESRegionNoiseFunction;
+void TESRegionNoiseFunction_GetValue_float(TESRegionNoiseFunction* object, float x, float y, bool a, bool b);
 
 // Reasoned: point overload of TESRegionNoiseFunction_GetValue_float.
-struct TESRegionNoiseFunction_GetValue_NiPoint2_Object
+struct TESRegionNoiseFunction
 {
-    void TESRegionNoiseFunction_GetValue_NiPoint2(const TESRegionNoiseFunction_GetValue_NiPoint2_Point* point, bool a, bool b);
+    void TESRegionNoiseFunction_GetValue_NiPoint2(const NiPoint2* point, bool a, bool b);
 };
 
-void TESRegionNoiseFunction_GetValue_NiPoint2_Object::TESRegionNoiseFunction_GetValue_NiPoint2(const TESRegionNoiseFunction_GetValue_NiPoint2_Point* point, bool a, bool b)
+void TESRegionNoiseFunction::TESRegionNoiseFunction_GetValue_NiPoint2(const NiPoint2* point, bool a, bool b)
 {
     TESRegionNoiseFunction_GetValue_float(this, point->x, point->y, a, b);
 }

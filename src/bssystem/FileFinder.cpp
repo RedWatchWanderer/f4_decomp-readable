@@ -265,12 +265,12 @@ int FileFinder_Exist(void* context, const char* path, char* resolved, uint32_t f
 namespace ns_FileFinder_GetFileTime {
 struct Target;
 // A handle written by the query.
-struct Handle
+struct _FILETIME
 {
     void* value;
 };
 
-void FileFinder_PlatformGetFileTime(Target* target, Handle* out);
+void FileFinder_PlatformGetFileTime(Target* target, _FILETIME* out);
 
 struct Entry
 {
@@ -283,15 +283,15 @@ Entry* ArchiveManager_GetArchiveForFile(Object* object, int key);
 
 struct Object
 {
-    void FileFinder_GetFileTime(Handle* out);
+    void FileFinder_GetFileTime(_FILETIME* out);
 
     uint8_t target[4]; // 0x00
 };
 
 // Clears out, then queries the default entry (0xffff) target (or this object's own) for it.
-void Object::FileFinder_GetFileTime(Handle* out)
+void Object::FileFinder_GetFileTime(_FILETIME* out)
 {
-    *out = Handle();
+    *out = _FILETIME();
     Entry* entry = ArchiveManager_GetArchiveForFile(this, 0xffff);
     Target* target = entry ? (Target*)entry->target : (Target*)this->target;
     FileFinder_PlatformGetFileTime(target, out);
@@ -302,12 +302,12 @@ void Object::FileFinder_GetFileTime(Handle* out)
 namespace ns_FileFinder_GetFileTime_uint {
 struct Target;
 // A handle written by the query.
-struct Handle
+struct _FILETIME
 {
     void* value;
 };
 
-void FileFinder_PlatformGetFileTime(Target* target, Handle* out);
+void FileFinder_PlatformGetFileTime(Target* target, _FILETIME* out);
 
 struct Entry
 {
@@ -320,15 +320,15 @@ Entry* ArchiveManager_GetArchiveForFile(Object* object, int key);
 
 struct Object
 {
-    void FileFinder_GetFileTime_uint(Handle* out, int key);
+    void FileFinder_GetFileTime_uint(_FILETIME* out, int key);
 
     uint8_t target[4]; // 0x00
 };
 
 // Clears out, then queries the entry's target (or this object's own) for it.
-void Object::FileFinder_GetFileTime_uint(Handle* out, int key)
+void Object::FileFinder_GetFileTime_uint(_FILETIME* out, int key)
 {
-    *out = Handle();
+    *out = _FILETIME();
     Entry* entry = ArchiveManager_GetArchiveForFile(this, key);
     Target* target = entry ? (Target*)entry->target : (Target*)this->target;
     FileFinder_PlatformGetFileTime(target, out);
@@ -729,10 +729,10 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-struct PointerArray
+struct FileFinder
 {
-    void** data;                // 0x00
-    uint32_t capacity;          // 0x08
+    void** PathA_pBuffer;                // 0x00
+    uint32_t PathA_iAllocSize;          // 0x08
     uint32_t pad0C;
     BSTArrayBase base;          // 0x10
 
@@ -740,9 +740,9 @@ struct PointerArray
 };
 
 // Frees the element's memory and removes it from the array, keeping the order.
-void PointerArray::FileFinder_RemovePath(uint32_t index)
+void FileFinder::FileFinder_RemovePath(uint32_t index)
 {
-    void* memory = data[index];
+    void* memory = PathA_pBuffer[index];
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
@@ -751,7 +751,7 @@ void PointerArray::FileFinder_RemovePath(uint32_t index)
     uint32_t remaining = size - index - 1;
     if (remaining < count)
         count = remaining;
-    base.MoveItems(data, index, size - count, count, sizeof(void*));
+    base.MoveItems(PathA_pBuffer, index, size - count, count, sizeof(void*));
     --base.size;
 }
 }   // namespace ns_FileFinder_RemovePath

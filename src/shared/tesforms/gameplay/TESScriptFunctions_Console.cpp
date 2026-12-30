@@ -200,15 +200,15 @@ bool Script_SetStackDepth()
 
 // @f4 0x140517bb0
 namespace ns_Script_PlayerSpellBook {
-struct Form;
+struct SpellItem;
 
 struct FormVtbl
 {
     void* pad[0x67];
-    uint32_t (*GetStatus)(Form* self);       // 0x338
+    uint32_t (*GetStatus)(SpellItem* self);       // 0x338
 };
 
-struct Form
+struct SpellItem
 {
     FormVtbl* vtbl;
 
@@ -218,30 +218,30 @@ struct Form
 struct FormList
 {
     char pad00[0x2c0];
-    Form** data;      // 0x2c0
+    SpellItem** data;      // 0x2c0
     char pad2c8[8];
     uint32_t size;              // 0x2d0
 
-    Form** begin() { return size == 0 ? 0 : data; }
-    Form** end() { return size == 0 ? 0 : data + size; }
+    SpellItem** begin() { return size == 0 ? 0 : data; }
+    SpellItem** end() { return size == 0 ? 0 : data + size; }
 };
 
 extern FormList* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void* pPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-bool Actor_AddSpell(void* player, Form* form);
+bool Actor_AddSpell(void* player, SpellItem* form);
 void ConsoleLog_PrintLine(void* console, const char* fmt, uint32_t value);
 
 bool Script_PlayerSpellBook()
 {
     uint32_t added = 0;
     FormList* list = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    Form** it = list->begin();
-    Form** last = list->end();
+    SpellItem** it = list->begin();
+    SpellItem** last = list->end();
     for (; it != last; ++it)
     {
-        Form* form = *it;
+        SpellItem* form = *it;
         if (form)
         {
             uint32_t status = form->GetStatus();
@@ -1125,21 +1125,21 @@ bool Script::ToggleLODLandFunction(SCRIPT_PARAMETER const* apParameters, char co
 
 // @f4 0x140518e10
 namespace ns_Script_CharacterLight {
-struct LightingReference;
+struct TESObjectREFR;
 struct LightingNode;
 
 struct LightingRefVTable {
     void* formSlots[58];
-    const char* (*getEditorID)(LightingReference*);
+    const char* (*getEditorID)(TESObjectREFR*);
     void* referenceSlots[80];
-    LightingNode* (*get3DForView)(LightingReference*, bool firstPerson);
-    LightingNode* (*get3D)(LightingReference*);
+    LightingNode* (*get3DForView)(TESObjectREFR*, bool firstPerson);
+    LightingNode* (*get3D)(TESObjectREFR*);
 };
 
-struct LightingReference {
+struct TESObjectREFR {
     LightingRefVTable* methods;
     unsigned char referenceState[0xd8];
-    LightingReference* baseObject;
+    TESObjectREFR* data_pObjectReference;
 };
 
 struct LightingConsole {
@@ -1147,14 +1147,14 @@ struct LightingConsole {
 };
 
 extern LightingConsole* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern LightingReference* pPlayer_2;
+extern TESObjectREFR* pPlayer_2;
 extern bool BSShaderManager_St_CharacterLightEnabled;
 extern float BSShaderManager_St_CharacterLightParams_r;
 extern float BSShaderManager_St_CharacterLightParams_g;
-extern bool Script_ParseParameters(void*, void*, unsigned int*, LightingReference*, void*, void*, void*, ...);
+extern bool Script_ParseParameters(void*, void*, unsigned int*, TESObjectREFR*, void*, void*, void*, ...);
 extern void BSShaderProperty_SetFlagRecurse(LightingNode*, unsigned int, bool, bool, unsigned int);
 
-bool Script_CharacterLight(void* params, void* scriptData, LightingReference* subject, void* containingRef,
+bool Script_CharacterLight(void* params, void* scriptData, TESObjectREFR* subject, void* containingRef,
                    void* script, void* locals, double* result, unsigned int* offset)
 {
     char command[512], amount[512], thirdArg[512], fourthArg[512];
@@ -1184,7 +1184,7 @@ bool Script_CharacterLight(void* params, void* scriptData, LightingReference* su
             BSShaderProperty_SetFlagRecurse(subject->methods->get3D(subject), 28, true, false, 54);
             LightingConsole* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("Added character lighting to %s (%s).",
-                    subject->methods->getEditorID(subject), subject->baseObject->methods->getEditorID(subject->baseObject));
+                    subject->methods->getEditorID(subject), subject->data_pObjectReference->methods->getEditorID(subject->data_pObjectReference));
         } else {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Nothing selected.");
         }
@@ -1193,7 +1193,7 @@ bool Script_CharacterLight(void* params, void* scriptData, LightingReference* su
             BSShaderProperty_SetFlagRecurse(subject->methods->get3D(subject), 28, false, false, 54);
             LightingConsole* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("Removed character lighting from %s (%s).",
-                    subject->methods->getEditorID(subject), subject->baseObject->methods->getEditorID(subject->baseObject));
+                    subject->methods->getEditorID(subject), subject->data_pObjectReference->methods->getEditorID(subject->data_pObjectReference));
         } else {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Nothing selected.");
         }
@@ -3969,30 +3969,30 @@ struct ObjectReference;
 struct Script;
 struct ScriptEventList;
 
-struct DisplayOffset
+struct BSFogProperty
 {
     uint64_t unidentified00;
     uint64_t unidentified08;
-    uint64_t unidentified10;
-    uint64_t unidentified18;
-    uint64_t unidentified20;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
     uint64_t unidentified28;
     uint64_t unidentified30;
     uint64_t unidentified38;
     uint64_t unidentified40;
-    float horizontal;
-    float vertical;
+    float fStartDistance;
+    float fEndDistance;
 };
 
-struct DisplayController
+struct Atmosphere
 {
     uint64_t unidentified00;
-    uint64_t unidentified08;
-    uint64_t unidentified10;
-    uint64_t unidentified18;
-    uint64_t unidentified20;
-    uint64_t unidentified28;
-    bool centered;
+    uint64_t spRoot;
+    uint64_t spAtmosphere;
+    uint64_t spFog;
+    uint64_t spSkyQuadNode;
+    uint64_t spSkyQuad;
+    bool bUpdateFogDistance;
 };
 
 struct DisplayContext
@@ -4011,7 +4011,7 @@ struct DisplayContext
     uint64_t unidentified58;
     uint64_t unidentified60;
     uint64_t unidentified68;
-    DisplayController* controller;
+    Atmosphere* controller;
 };
 
 struct DisplayManager
@@ -4044,7 +4044,7 @@ extern bool Atmosphere_bOverrideFogDistance;
 bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
     uint32_t* offset, ObjectReference* subject, ObjectReference* owner, Script* script,
     ScriptEventList* events, ...);
-DisplayOffset* Atmosphere_GetFog(DisplayController* controller);
+BSFogProperty* Atmosphere_GetFog(Atmosphere* controller);
 
 bool Script_SetFogDepthFunction(const ScriptParameter* parameters, const uint8_t* bytecode,
     ObjectReference* subject, ObjectReference* owner, Script* script,
@@ -4060,16 +4060,16 @@ bool Script_SetFogDepthFunction(const ScriptParameter* parameters, const uint8_t
         return false;
     }
 
-    DisplayOffset* displayOffset = Atmosphere_GetFog(tes_2->context->controller);
+    BSFogProperty* displayOffset = Atmosphere_GetFog(tes_2->context->controller);
     if (displayOffset)
     {
         const bool centered = horizontal == 0 && vertical == 0;
         Atmosphere_bOverrideFogDistance = !centered;
-        tes_2->context->controller->centered = centered;
+        tes_2->context->controller->bUpdateFogDistance = centered;
         const float x = static_cast<float>(horizontal);
         const float y = static_cast<float>(vertical);
-        displayOffset->horizontal = x;
-        displayOffset->vertical = y;
+        displayOffset->fStartDistance = x;
+        displayOffset->fEndDistance = y;
     }
     return true;
 }
@@ -5490,8 +5490,8 @@ struct IdBox {
     uint32_t v;
 };
 
-struct ActionInputData {
-    float value;
+struct Data {
+    float fData;
 };
 
 // TESActionData as far as this function touches it (0x60 bytes; the game's base ActionInput has the first fields).
@@ -5524,7 +5524,7 @@ extern uint8_t BGSActionData_vftable[];
 bool Script_ParseParameters(const void* params, const char* name, uint32_t& count,
                    TESObjectREFR* refA, TESObjectREFR* refB, void* script, void* locals, ...);
 void ActionInput_ctor(LocalActionInput* self, int priority, TESObjectREFR* ref,
-                   void* action, TESObjectREFR* targetRef, ActionInputData data);
+                   void* action, TESObjectREFR* targetRef, Data data);
 bool BGSSynchronizedAnimationManager_InspectAction(void* manager, LocalActionInput* input);
 void ActionInput_SetRef(LocalActionInput* input, TESObjectREFR* ref);
 void ActionInput_SetTargetRef(LocalActionInput* input, TESObjectREFR* ref);
@@ -5538,7 +5538,7 @@ bool Script_PlaySyncAnim(const void* params, const char* scriptName,
                    void* script, void* locals, float& outFloat, uint32_t& outCount)
 {
     bool result;
-    ActionInputData inputData;
+    Data inputData;
     char animEvent[0x200];
     TESObjectREFR* extracted = 0;
     LocalActionInput input;
@@ -5549,7 +5549,7 @@ bool Script_PlaySyncAnim(const void* params, const char* scriptName,
                        animEvent, &extracted))
         return false;
 
-    inputData.value = 0.0f;
+    inputData.fData = 0.0f;
     ActionInput_ctor(&input, 0, extracted ? extracted : pPlayer_2, 0, refA, inputData);
 
     BSFixedString_ctor(&input.animName);
@@ -6785,7 +6785,7 @@ public:
 };
 
 // An actor's base form (its actor values start at +0x130).
-class BaseValueSource : public TESForm,
+class TESActorBase : public TESForm,
                         public TESActorBaseFields, // 020
                         public ActorValueOwner     // 130
 {
@@ -6807,7 +6807,7 @@ extern const char str_Modifiers_Temp_2f_Perm_2f_Damage_2f[];      // "...Modifie
 bool Script_ParseParameters(void* paramInfo, void* scriptData, uint32_t* opcodeOffset, TESObjectREFR* thisObj,
                    void* containingObj, void* scriptObj, void* locals, ...);
 const char* TESObjectREFR_GetBaseFullName(Actor* actor);
-BaseValueSource* Actor_GetActorBase(Actor* actor);
+TESActorBase* Actor_GetActorBase(Actor* actor);
 bool ActorValueInfo_GetDerivedActorValue(ActorValueInfo* info, ActorValueOwner* owner, float* value);
 bool Actor_IsAutoCalc(Actor* actor);
 void ConsoleLog_PrintLine(ConsoleLog* log, const char* format, ...);
@@ -7589,17 +7589,17 @@ public:
 };
 
 // An animation sequence (only its state is used: nonzero while it plays).
-struct NiControllerSequenceState {
+struct NiControllerSequence {
     uint8_t pad00[0x68];  // 00
-    int32_t state;        // 68
+    int32_t m_eState;        // 68
 };
 
 // The controller manager's sequence list (+0x50) and its count (+0x5A).
-struct NiControllerManagerSequences {
+struct NiControllerManager {
     uint8_t pad00[0x50];                     // 00
-    NiControllerSequenceState** sequences;   // 50
-    uint16_t pad58;                          // 58
-    uint16_t count;                          // 5A
+    NiControllerSequence** m_kSequenceArray_m_pBase;   // 50
+    uint16_t m_kSequenceArray_m_usMaxSize;                          // 58
+    uint16_t m_kSequenceArray_m_usSize;                          // 5A
 };
 
 // An animation sequence's virtual functions up to slot 40 (vtable offset 0x140); the earlier slots are not used here.
@@ -7651,11 +7651,11 @@ public:
 extern void* FixedStrings_strSpecialIdle_AreaEffect;            // the "explosion" sequence name string
 extern const char* animGroupInfo[];    // the animation group names, indexed by group
 
-NiControllerManagerSequences* NiControllerManager_GetNiControllerManager(void* node);                            // the node's controller manager
-NiControllerSequenceState* NiControllerManager_GetSequenceByName(NiControllerManagerSequences* manager, void* name);  // a sequence by name
+NiControllerManager* NiControllerManager_GetNiControllerManager(void* node);                            // the node's controller manager
+NiControllerSequence* NiControllerManager_GetSequenceByName(NiControllerManager* manager, void* name);  // a sequence by name
 const char* BSFixedString_QString(void* string);                                           // a string's text
 // Activates a sequence.
-void NiControllerSequence_Activate(NiControllerSequenceState* sequence, uint32_t unk1, bool unk2, float weight, float easeIn,
+void NiControllerSequence_Activate(NiControllerSequence* sequence, uint32_t unk1, bool unk2, float weight, float easeIn,
                    void* unk3, bool unk4);
 
 // src: STRING "PlayExplosion" in the console command table (its execute slot points here); named the way the modding
@@ -7672,12 +7672,12 @@ bool Cmd_PlayExplosion_Execute(const SCRIPT_PARAMETER* parameters, const char* c
         if (root) {
             void* node = reinterpret_cast<NiObjectVirtuals4*>(root)->AsNode();
             if (node && *reinterpret_cast<void**>(static_cast<char*>(node) + 0x18)) {
-                NiControllerManagerSequences* manager = NiControllerManager_GetNiControllerManager(node);
+                NiControllerManager* manager = NiControllerManager_GetNiControllerManager(node);
                 if (manager) {
-                    NiControllerSequenceState* explosion = NiControllerManager_GetSequenceByName(manager, &FixedStrings_strSpecialIdle_AreaEffect);
+                    NiControllerSequence* explosion = NiControllerManager_GetSequenceByName(manager, &FixedStrings_strSpecialIdle_AreaEffect);
                     if (explosion) {
-                        for (uint32_t i = 0; i < manager->count; ++i) {
-                            NiControllerSequenceState* sequence = manager->sequences[i];
+                        for (uint32_t i = 0; i < manager->m_kSequenceArray_m_usSize; ++i) {
+                            NiControllerSequence* sequence = manager->m_kSequenceArray_m_pBase[i];
                             if (_stricmp(BSFixedString_QString(reinterpret_cast<char*>(sequence) + 0x10), animGroupInfo[0])) {
                                 reinterpret_cast<NiControllerSequenceVirtuals40*>(sequence)->Deactivate(0.0f, false);
                             }
@@ -8336,7 +8336,7 @@ namespace ns_Script_ReloadShaders {
 struct ScriptParameters;
 struct ObjectReference;
 struct Script;
-struct Shader {
+struct BSShader {
     virtual void Method0();
     virtual void Method1();
     virtual void Method2();
@@ -8352,7 +8352,7 @@ struct Shader {
     char shaderState[0x110];
 };
 struct ImageEffect { const void* dispatch; };
-struct ImageShader : Shader, ImageEffect {};
+struct ImageShader : BSShader, ImageEffect {};
 struct ImageManager {
     char state[0x18];
     ImageEffect** effects;
@@ -8363,7 +8363,7 @@ extern Console* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 typedef void (*ErrorReporter)(const char*);
 extern ErrorReporter BSShaderManager_pShaderErrorCallback;
 void ConsoleShaderError(const char*);
-Shader* BSShaderManager_GetShader(unsigned type);
+BSShader* BSShaderManager_GetShader(unsigned type);
 void BSShaderManager_ReloadShaders_bool(bool reportErrors);
 void ImageSpaceManager_ReloadShaders(ImageManager*);
 void BSSystemFileStreamer_UncacheAll(bool enable);
@@ -8385,7 +8385,7 @@ bool Script_ReloadShaders(const ScriptParameters* parameters, const uint8_t* byt
         return true;
     BSSystemFileStreamer_UncacheAll(true);
     if (name[0]) {
-        Shader* shader;
+        BSShader* shader;
         if (_strnicmp("lighting", name, 4) == 0) {
             shader = BSShaderManager_GetShader(8);
         }
@@ -9378,20 +9378,20 @@ public:
 };
 
 // One quest log entry: its quest at +0x18.
-struct ShowFullQuestLogEntry {
+struct TESQuestStageItem {
     char unk00[0x18];  // 00
-    TESQuest* quest;   // 18
+    TESQuest* m_pOwner;   // 18
 };
 
 // A singly linked list of log entries (an item and the next node).
 struct ShowFullQuestLogNode {
-    ShowFullQuestLogEntry* item;  // 00
+    TESQuestStageItem* item;  // 00
     ShowFullQuestLogNode* next;   // 08
 };
 
 // Fills the list with a quest's log entries.
 void TESQuest_GetQuestLog(ShowFullQuestLogNode* list, TESQuest* quest, void* unk1, void* unk2, bool unk3);
-const char* TESQuestStageItem_GetLogEntry(ShowFullQuestLogEntry* entry, TESQuest* quest);  // an entry's log text
+const char* TESQuestStageItem_GetLogEntry(TESQuestStageItem* entry, TESQuest* quest);  // an entry's log text
 void BSSimpleList_TESQuestStageItem_dtor(ShowFullQuestLogNode* list);                              // frees the list's nodes
 
 // The quest's full-name component (+0x28).
@@ -9416,14 +9416,14 @@ bool Cmd_ShowFullQuestLog_Execute(const SCRIPT_PARAMETER* parameters, const char
     list.next = NULL;
     TESQuest_GetQuestLog(&list, quest, NULL, NULL, false);
     for (ShowFullQuestLogNode* node = &list; node && node->item; ) {
-        ShowFullQuestLogEntry* entry = node->item;
+        TESQuestStageItem* entry = node->item;
         node = node->next;
-        TESQuest* owner = entry->quest;
+        TESQuest* owner = entry->m_pOwner;
         char text[260] = {};
         strncpy_s(text, TESQuestStageItem_GetLogEntry(entry, owner), 259);
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("------------------------------------------------");
         ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-        console->ConsoleLog_PrintLine("%s", QuestFullNameOf(entry->quest)->GetFullName());
+        console->ConsoleLog_PrintLine("%s", QuestFullNameOf(entry->m_pOwner)->GetFullName());
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%s", text);
     }
     BSSimpleList_TESQuestStageItem_dtor(&list);
@@ -9450,15 +9450,15 @@ static inline bool IsEmpty(const BSTScatterTableEntry* cur, const BSTScatterTabl
 }
 
 // Spin lock guarding the player's quest target table.  src: PDB 1.10.155
-struct GuardLock
+struct BSSpinLock
 {
-    unsigned int uiOwningThread; // 0x00
+    unsigned int OwningThread; // 0x00
     volatile long uiLockCount;   // 0x04
 };
 
 struct PlayerCharacter;
 
-extern "C" void BSSpinLock_Lock(GuardLock* apLock, const char* apId); // BSSpinLock::Lock  // src: PDB 1.10.155
+extern "C" void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId); // BSSpinLock::Lock  // src: PDB 1.10.155
 extern "C" int ShowQuestTargetsFunctor_operator_call(struct ShowQuestTargetsFunctor* apSelf, TESQuest** apKey, QuestTargetArray* apValue); // ShowQuestTargetsFunctor::operator()  // src: PDB 1.10.155
 extern "C" PlayerCharacter* pPlayer_2;                            // pPlayer  // src: PDB 1.10.155
 
@@ -9518,7 +9518,7 @@ struct QuestTargetsMap
 struct PlayerCharacter
 {
     char pad0[0x630];
-    GuardLock QuestTargetLock; // 0x630
+    BSSpinLock QuestTargetLock; // 0x630
     char pad638[0x7f8 - 0x638];
     QuestTargetsMap QuestTargets; // 0x7F8
 };
@@ -9526,9 +9526,9 @@ struct PlayerCharacter
 // Holds the lock across the enumeration.  src: PDB 1.10.155
 struct QuestTargetAccess
 {
-    GuardLock* lock;
+    BSSpinLock* lock;
 
-    void Enter(GuardLock& target)
+    void Enter(BSSpinLock& target)
     {
         lock = &target;
         BSSpinLock_Lock(lock, nullptr);
@@ -9541,7 +9541,7 @@ struct QuestTargetAccess
             long lockCount = lock->uiLockCount;
             if (lockCount - 1 == 0)
             {
-                lock->uiOwningThread = 0;
+                lock->OwningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange(&lock->uiLockCount, 0, lockCount);
             }
@@ -9586,10 +9586,10 @@ public:
 	long refCount;
 };
 
-struct TargetRef
+struct TESObjectREFR
 {
 	uint64_t unk00;
-	uint64_t unk08;
+	uint64_t SourceFiles;
 	uint64_t unk10;
 	uint64_t unk18;
 	HandleRefObject handle;
@@ -9618,11 +9618,11 @@ struct TargetItem
 	uint32_t linkCount;
 };
 
-struct TargetList
+struct QuestTargetArray
 {
-	TargetItem** items;
+	TargetItem** pBuffer;
 	uint64_t capacity;
-	uint32_t count;
+	uint32_t iSize;
 };
 
 extern void* pPlayer_2;
@@ -9631,10 +9631,10 @@ extern const char str_Target_index_out_of_bounds_Must_be_betwe[];
 
 bool Script_ParseParameters(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj, void* containingObj,
 	void* script, void* locals, void** reference, int32_t* index);
-bool PlayerCharacter_GetQuestTargetArray(void* manager, void** reference, TargetList** targets);
+bool PlayerCharacter_GetQuestTargetArray(void* manager, void** reference, QuestTargetArray** targets);
 RefHandle* TESQuestTarget_REF_DATA_GetReference(void* link, void* storage, bool create);
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(RefHandle* handle, TargetRef** target);
-void Script_MoveToFunctionBase(void* manager, TargetRef* target, float x, float y, float z);
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(RefHandle* handle, TESObjectREFR** target);
+void Script_MoveToFunctionBase(void* manager, TESObjectREFR* target, float x, float y, float z);
 void ConsoleLog_PrintLine(void* console, const char* format, ...);
 
 // Console command: applies the manager's action to the reference's current target with the given index.
@@ -9647,25 +9647,25 @@ bool Script_MoveToQuestTargetFunction(void* paramInfo, void* scriptData, void* t
 		return false;
 	if (!reference)
 		return true;
-	TargetList* targets;
-	if (!PlayerCharacter_GetQuestTargetArray(pPlayer_2, &reference, &targets) || !targets || !targets->count)
+	QuestTargetArray* targets;
+	if (!PlayerCharacter_GetQuestTargetArray(pPlayer_2, &reference, &targets) || !targets || !targets->iSize)
 	{
 		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "No current targets");
 		return true;
 	}
-	uint32_t count = targets->count;
+	uint32_t count = targets->iSize;
 	if (index <= 0 || index > static_cast<int32_t>(count))
 	{
 		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_Target_index_out_of_bounds_Must_be_betwe, count);
 		return true;
 	}
-	TargetItem* item = targets->items[static_cast<uint32_t>(index - 1)];
+	TargetItem* item = targets->pBuffer[static_cast<uint32_t>(index - 1)];
 	uint32_t storage;
 	RefHandle handle = (item->linkCount > 0 && item->links->first) ? *TESQuestTarget_REF_DATA_GetReference(item->links->first, &storage, true)
 		: RefHandle();
-	TargetRef* target = NULL;
+	TESObjectREFR* target = NULL;
 	BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &target);
-	TargetRef* object = target;
+	TESObjectREFR* object = target;
 	if (!object)
 		return true;
 	Script_MoveToFunctionBase(pPlayer_2, object, 0.0f, 0.0f, 0.0f);
@@ -10916,19 +10916,19 @@ extern unsigned char Script_ResetDialogueFlags_MobDialogueFlagResetter_vftable[]
 
 class TESObjectREFR;
 
-struct MobDialogueFlagResetter {
+struct MobIterOperator {
     void* vtable;
-    uint32_t flags;
+    uint32_t eType;
 };
 
-struct ResetDialogueFlagsParam {
+struct SCRIPT_PARAMETER {
     const void* data[3];
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern void* pPlayer_2;
 extern char* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern "C" void ProcessLists_IterateMobs(void* list, MobDialogueFlagResetter* functor);
+extern "C" void ProcessLists_IterateMobs(void* list, MobIterOperator* functor);
 extern "C" void PlayerCharacter_ResetPlayerGreetFlag(void* player);
 extern "C" int32_t ClearSayOnceFlagFunctor(TESObjectREFR* ref);
 
@@ -10946,14 +10946,14 @@ static inline TESObjectREFR** RefArrayEnd(BSTArrayHeapAllocator* allocator, uint
     return static_cast<TESObjectREFR**>(allocator->data) + *count;
 }
 
-bool Script_ResetDialogueFlags(ResetDialogueFlagsParam* param, const char* scriptData, TESObjectREFR* apRefObject,
+bool Script_ResetDialogueFlags(SCRIPT_PARAMETER* param, const char* scriptData, TESObjectREFR* apRefObject,
                    TESObjectREFR* apContainer, void* apScript, void* apScriptLocals, float& afReturnValue,
                    uint32_t& auiOffset)
 {
     {
-        MobDialogueFlagResetter resetter;
+        MobIterOperator resetter;
         resetter.vtable = &Script_ResetDialogueFlags_MobDialogueFlagResetter_vftable;
-        resetter.flags = 0;
+        resetter.eType = 0;
         ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_ProcessLists, &resetter);
     }
     PlayerCharacter_ResetPlayerGreetFlag(pPlayer_2);
@@ -11349,7 +11349,7 @@ bool Script_HideMenu(void* apArg1, void* apArg2, void* apArg3, void* apArg4, voi
 
 // @f4 0x140526d70
 namespace ns_Script_RunConsoleBatch {
-struct BinaryStream
+struct NiBinaryStream
 {
     virtual void vf0(int);
     virtual bool vf1();
@@ -11372,7 +11372,7 @@ struct ConsoleData
     uint8_t pad1c[0xc];
     int hPickRef_iBits; // +0x28
     uint8_t pad2c[0x4];
-    BinaryStream* pFile; // +0x30
+    NiBinaryStream* pFile; // +0x30
 };
 
 struct ConsolePtr
@@ -11390,7 +11390,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 bool Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, void*);
-BinaryStream* BinaryStreamWithRescan(const char*);
+NiBinaryStream* BinaryStreamWithRescan(const char*);
 int __stdcall BSsprintf_char_uint64(char*, size_t, const char*, ...);
 void ConsoleLog_PrintLine(void*, const char*, ...);
 void Console_CreateConsoleMenu();
@@ -11428,7 +11428,7 @@ bool Script_RunConsoleBatch(void* apParameters, const char* apCompiledParams, vo
         }
         goto tail_p2;
     }
-    BinaryStream* stream = BinaryStreamWithRescan(fileName);
+    NiBinaryStream* stream = BinaryStreamWithRescan(fileName);
     if (stream != 0)
     {
         if (stream->vf1())
@@ -11494,9 +11494,9 @@ bool Script_TestHandleManagerWarnAndKillSDM()
 namespace ns_Script_SetTreeTrunkFlexibility {
 class TESBoundObject { public: virtual ~TESBoundObject(); };
 class TESObjectTREE:public TESBoundObject {};
-struct ReferenceView {
+struct TESObjectREFR {
 void* field0;
-void* field8;
+void* SourceFiles;
 void* field10;
 void* field18;
 void* field20;
@@ -11507,37 +11507,37 @@ void* field40;
 void* field48;
 void* field50;
 void* field58;
-void* field60;
-void* field68;
+void* mLock;
+void* pSinksA_pBuffer;
 void* field70;
 void* field78;
-void* field80;
+void* pPendingRegistersA_pBuffer;
 void* field88;
 void* field90;
-void* field98;
+void* pPendingUnregistersA_pBuffer;
 void* fielda0;
 void* fielda8;
 void* fieldb0;
-void* fieldb8;
+void* pParentCell;
 void* fieldc0;
 void* fieldc8;
 void* fieldd0;
 void* fieldd8;
-TESBoundObject* base;};
+TESBoundObject* data_pObjectReference;};
 extern void* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 extern void BSTreeManager_SetTreeFlexibility(void*,TESObjectTREE*,float,unsigned);
-extern bool Script_ParseParameters(void*,void*,unsigned*,ReferenceView*,void*,void*,void*,...);
+extern bool Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,void*,void*,void*,...);
 // src: F03 command reference; target RTTI TESObjectTREE and TESBoundObject.
-bool Script_SetTreeTrunkFlexibility(void* params,void* data,ReferenceView* object,void* containing,void* script,void* events,double* result,unsigned* offset){float value=0;if(!Script_ParseParameters(params,data,offset,object,containing,script,events,&value))return false;if(object){TESObjectTREE* tree=dynamic_cast<TESObjectTREE*>(object->base);if(tree)BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager,tree,value,0);}return true;}
+bool Script_SetTreeTrunkFlexibility(void* params,void* data,TESObjectREFR* object,void* containing,void* script,void* events,double* result,unsigned* offset){float value=0;if(!Script_ParseParameters(params,data,offset,object,containing,script,events,&value))return false;if(object){TESObjectTREE* tree=dynamic_cast<TESObjectTREE*>(object->data_pObjectReference);if(tree)BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager,tree,value,0);}return true;}
 }   // namespace ns_Script_SetTreeTrunkFlexibility
 
 // @f4 0x1405270e0
 namespace ns_Script_SetTreeBranchFlexibility {
 class TESBoundObject { public: virtual ~TESBoundObject(); };
 class TESObjectTREE:public TESBoundObject {};
-struct ReferenceView {
+struct TESObjectREFR {
 void* field0;
-void* field8;
+void* SourceFiles;
 void* field10;
 void* field18;
 void* field20;
@@ -11548,28 +11548,28 @@ void* field40;
 void* field48;
 void* field50;
 void* field58;
-void* field60;
-void* field68;
+void* mLock;
+void* pSinksA_pBuffer;
 void* field70;
 void* field78;
-void* field80;
+void* pPendingRegistersA_pBuffer;
 void* field88;
 void* field90;
-void* field98;
+void* pPendingUnregistersA_pBuffer;
 void* fielda0;
 void* fielda8;
 void* fieldb0;
-void* fieldb8;
+void* pParentCell;
 void* fieldc0;
 void* fieldc8;
 void* fieldd0;
 void* fieldd8;
-TESBoundObject* base;};
+TESBoundObject* data_pObjectReference;};
 extern void* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 extern void BSTreeManager_SetTreeFlexibility(void*,TESObjectTREE*,float,unsigned);
-extern bool Script_ParseParameters(void*,void*,unsigned*,ReferenceView*,void*,void*,void*,...);
+extern bool Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,void*,void*,void*,...);
 // src: F03 command reference; target RTTI TESObjectTREE and TESBoundObject.
-bool Script_SetTreeBranchFlexibility(void* params,void* data,ReferenceView* object,void* containing,void* script,void* events,double* result,unsigned* offset){float value=0;if(!Script_ParseParameters(params,data,offset,object,containing,script,events,&value))return false;if(object){TESObjectTREE* tree=dynamic_cast<TESObjectTREE*>(object->base);if(tree)BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager,tree,value,1);}return true;}
+bool Script_SetTreeBranchFlexibility(void* params,void* data,TESObjectREFR* object,void* containing,void* script,void* events,double* result,unsigned* offset){float value=0;if(!Script_ParseParameters(params,data,offset,object,containing,script,events,&value))return false;if(object){TESObjectTREE* tree=dynamic_cast<TESObjectTREE*>(object->data_pObjectReference);if(tree)BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager,tree,value,1);}return true;}
 }   // namespace ns_Script_SetTreeBranchFlexibility
 
 // @f4 0x140527190
@@ -11594,10 +11594,10 @@ struct Slots
     uint32_t limit;     // 0x218
 };
 
-class Owner
+class TESObjectREFR
 {
 public:
-    virtual ~Owner();
+    virtual ~TESObjectREFR();
     virtual void v001();
     virtual void v002();
     virtual void v003();
@@ -11739,12 +11739,12 @@ public:
     virtual void v139();
     virtual Slots* GetSlots();
     char pad[0xe0 - 8];
-    TESBoundObject* bound;  // 0xe0
+    TESBoundObject* data_pObjectReference;  // 0xe0
 };
 
 bool Script_ParseParameters(void* a, void* b, void* c, void* d, void* e, void* f, void* g, uint32_t* x, uint32_t* y);
 
-bool Script_SetTreeBranchAnimationRange(void* a, void* b, Owner* owner, void* d, void* e, void* f, void* g, void* h)
+bool Script_SetTreeBranchAnimationRange(void* a, void* b, TESObjectREFR* owner, void* d, void* e, void* f, void* g, void* h)
 {
     uint32_t second = 0;
     uint32_t first = 0;
@@ -11752,7 +11752,7 @@ bool Script_SetTreeBranchAnimationRange(void* a, void* b, Owner* owner, void* d,
         return false;
     if (owner)
     {
-        TESObjectTREE* tree = dynamic_cast<TESObjectTREE*>(owner->bound);
+        TESObjectTREE* tree = dynamic_cast<TESObjectTREE*>(owner->data_pObjectReference);
         Slots* slots = owner->GetSlots();
         if (tree && slots)
         {
@@ -11857,7 +11857,7 @@ struct Object2
     float m100;
 };
 
-struct Object
+struct TESObjectREFR
 {
     virtual void vf0();
     virtual void vf1();
@@ -12001,15 +12001,15 @@ struct Object
     virtual void vf139();
     virtual Object3* vf140();
     uint8_t pad8[0xd8];
-    void* me0;
+    void* data_pObjectReference;
 };
 
 extern char TESBoundObject_RTTI_Type_Descriptor[];
 extern char TESObjectTREE_RTTI_Type_Descriptor[];
-bool Script_ParseParameters(const void*, const char*, uint32_t&, Object*, Object*, void*, void*, ...);
+bool Script_ParseParameters(const void*, const char*, uint32_t&, TESObjectREFR*, TESObjectREFR*, void*, void*, ...);
 extern "C" void* __RTDynamicCast(void*, long, void*, void*, int);
 
-bool Script_SetTreeLeafAmplitude(const void* apParameters, const char* apCompiledParams, Object* apRefObject, Object* apContainer, void* apScript, void* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
+bool Script_SetTreeLeafAmplitude(const void* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, void* apScript, void* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     float fvalue = 0.0f;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fvalue))
@@ -12018,7 +12018,7 @@ bool Script_SetTreeLeafAmplitude(const void* apParameters, const char* apCompile
     }
     if (apRefObject != nullptr)
     {
-        Object2* result2 = (Object2*)__RTDynamicCast(apRefObject->me0, 0, TESBoundObject_RTTI_Type_Descriptor, TESObjectTREE_RTTI_Type_Descriptor, 0);
+        Object2* result2 = (Object2*)__RTDynamicCast(apRefObject->data_pObjectReference, 0, TESBoundObject_RTTI_Type_Descriptor, TESObjectTREE_RTTI_Type_Descriptor, 0);
         Object3* result3 = apRefObject->vf140();
         if (result2 != nullptr && result3 != nullptr)
         {
@@ -14496,9 +14496,9 @@ struct InputLayerManager;
 struct Console;
 struct MemoryManager;
 
-struct InputLayer
+struct BSInputEnableLayer
 {
-    int32_t id;
+    int32_t uiLayerID;
 };
 
 extern InputLayerManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -14509,9 +14509,9 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
     uint32_t* offset, ObjectReference* subject, ObjectReference* owner, Script* script,
     ScriptEventList* events, ...);
-bool BSInputEnableManager_GetLayer(InputLayerManager* manager, int32_t id, InputLayer** layer);
+bool BSInputEnableManager_GetLayer(InputLayerManager* manager, int32_t id, BSInputEnableLayer** layer);
 void BSInputEnableManager_ResetLayer(InputLayerManager* manager, int32_t id);
-uint32_t BSInputEnableLayer_DecRef(InputLayer* layer);
+uint32_t BSInputEnableLayer_DecRef(BSInputEnableLayer* layer);
 void ConsoleLog_PrintLine(Console* console, const char* format, ...);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
@@ -14526,10 +14526,10 @@ bool Script_ResetInputEnableLayer(const ScriptParameter* parameters, const uint8
         return false;
     }
 
-    InputLayer* layer = 0;
+    BSInputEnableLayer* layer = 0;
     if (layerId >= 0 && BSInputEnableManager_GetLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, layerId, &layer) && layer)
     {
-        BSInputEnableManager_ResetLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, layer->id);
+        BSInputEnableManager_ResetLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, layer->uiLayerID);
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Layer ID %d has been successfully reset", layerId);
     }
     else
@@ -14537,7 +14537,7 @@ bool Script_ResetInputEnableLayer(const ScriptParameter* parameters, const uint8
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Layer ID %d is invalid or not in use", layerId);
     }
 
-    InputLayer* acquiredLayer = layer;
+    BSInputEnableLayer* acquiredLayer = layer;
     if (acquiredLayer && BSInputEnableLayer_DecRef(acquiredLayer) == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -15129,14 +15129,14 @@ bool Script_SpawnTemplatedObjectFunction()
 
 // @f4 0x14052a970
 namespace ns_Script_SetOutfit {
-struct ScriptOutfitForm {
+struct BGSOutfit {
     char pad00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
-struct ScriptOutfitNPC {
+struct TESNPC {
     char pad000[0x2b0];
-    ScriptOutfitForm* defaultOutfit;
+    BGSOutfit* pDefOutfit;
 };
 
 struct ScriptOutfitActor {
@@ -15145,7 +15145,7 @@ struct ScriptOutfitActor {
     char pad014[0x6];
     uint8_t formType;
     char pad01b[0xe0 - 0x1b];
-    ScriptOutfitNPC* baseNPC;
+    TESNPC* baseNPC;
     char pad0e8[0x300 - 0xe8];
     void* inventoryList;
 
@@ -15153,11 +15153,11 @@ struct ScriptOutfitActor {
 };
 
 bool Script_ParseParameters(void* paramInfo, void* scriptData, uint32_t* opcodeOffset, ScriptOutfitActor* thisObj,
-                   void* containingObj, void* scriptObj, void* locals, ScriptOutfitForm** outfit);
-void TESObjectREFR_RemoveOutfitItems(ScriptOutfitActor* actor, ScriptOutfitForm* outfit);
-void TESNPC_SetDefaultOutfit(ScriptOutfitNPC* npc, ScriptOutfitForm* outfit);
+                   void* containingObj, void* scriptObj, void* locals, BGSOutfit** outfit);
+void TESObjectREFR_RemoveOutfitItems(ScriptOutfitActor* actor, BGSOutfit* outfit);
+void TESNPC_SetDefaultOutfit(TESNPC* npc, BGSOutfit* outfit);
 void TESObjectREFR_InitInventoryIfRequired(ScriptOutfitActor* actor, int arg);
-void TESObjectREFR_AddWornOutfit(ScriptOutfitActor* actor, ScriptOutfitForm* outfit, bool equip);
+void TESObjectREFR_AddWornOutfit(ScriptOutfitActor* actor, BGSOutfit* outfit, bool equip);
 void AIProcess_Set3DUpdateFlag(void* inventory, int flags);
 void Actor_Reset3D(ScriptOutfitActor* actor, int arg0, int arg1, bool arg2, int arg3);
 
@@ -15165,14 +15165,14 @@ void Actor_Reset3D(ScriptOutfitActor* actor, int arg0, int arg1, bool arg2, int 
 bool SetOutfit_Execute(void* paramInfo, void* scriptData, ScriptOutfitActor* thisObj, void* containingObj, void* scriptObj,
                        void* locals, float* result, uint32_t* opcodeOffset)
 {
-    ScriptOutfitForm* outfit = 0;
+    BGSOutfit* outfit = 0;
     if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &outfit))
         return false;
-    ScriptOutfitForm* newOutfit = outfit;
+    BGSOutfit* newOutfit = outfit;
     ScriptOutfitActor* actor = thisObj->formType == 0x41 ? thisObj : 0;
-    if (newOutfit && newOutfit->formType == 0x80 && actor) {
-        ScriptOutfitNPC* npc = actor->baseNPC;
-        TESObjectREFR_RemoveOutfitItems(actor, npc->defaultOutfit);
+    if (newOutfit && newOutfit->cFormType == 0x80 && actor) {
+        TESNPC* npc = actor->baseNPC;
+        TESObjectREFR_RemoveOutfitItems(actor, npc->pDefOutfit);
         TESNPC_SetDefaultOutfit(npc, newOutfit);
         TESObjectREFR_InitInventoryIfRequired(actor, 0);
         if (!actor->IsDisabled()) {
@@ -16630,7 +16630,7 @@ struct Console;
 struct PersistenceManager;
 struct ScriptParameter;
 struct ExtraDataList;
-struct ObjectReference;
+struct TESObjectREFR;
 struct Cell;
 struct BaseObject;
 struct LoadedReferenceData;
@@ -16653,45 +16653,45 @@ struct ActorValueEvents
     bool notifying;
 };
 
-struct __declspec(align(16)) AlignedPoint
+struct __declspec(align(16)) NiPoint3A
 {
     float x;
     float y;
     float z;
 };
 
-struct ReferencePlacement
+struct OBJ_REFR
 {
-    AlignedPoint rotation;
-    AlignedPoint position;
-    BaseObject* baseObject;
+    NiPoint3A Angle;
+    NiPoint3A Location;
+    BaseObject* pObjectReference;
 };
 
-struct ObjectReference
+struct TESObjectREFR
 {
     typedef void (*VirtualFunction)();
-    typedef const char* (*GetEditorIdFunction)(const ObjectReference*);
+    typedef const char* (*GetEditorIdFunction)(const TESObjectREFR*);
     enum { kGetEditorId = 0x3a };
 
     VirtualFunction* formVtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
     void* handleVtable;
-    uint32_t handleRefCount;
+    uint32_t m_uiRefCount;
     void* graphInactiveSinkVtable;
     void* graphEventSinkVtable;
     void* inventorySinkVtable;
     void* animationGraphVtable;
     void* keywordVtable;
     void* actorValueOwnerVtable;
-    ActorValueEvents actorValueEvents;
-    Cell* parentCell;
-    ReferencePlacement placement;
-    LoadedReferenceData* loadedData;
-    InventoryList* inventory;
-    ExtraDataList* extraData;
+    ActorValueEvents mLock;
+    Cell* pParentCell;
+    OBJ_REFR data;
+    LoadedReferenceData* pLoadedData;
+    InventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
 
     const char* GetEditorId() const
     {
@@ -16702,23 +16702,23 @@ struct ObjectReference
 extern Console* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern PersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
-bool ExtraDataList_IsPromotedRefOwner(ExtraDataList* extraData, ObjectReference* reference);
-void BGSDynamicPersistenceManager_PromoteReference(PersistenceManager* manager, ObjectReference* reference, ObjectReference* owner);
-void BGSDynamicPersistenceManager_DemoteReference(PersistenceManager* manager, ObjectReference* reference, ObjectReference* owner, bool forced);
+bool ExtraDataList_IsPromotedRefOwner(ExtraDataList* extraData, TESObjectREFR* reference);
+void BGSDynamicPersistenceManager_PromoteReference(PersistenceManager* manager, TESObjectREFR* reference, TESObjectREFR* owner);
+void BGSDynamicPersistenceManager_DemoteReference(PersistenceManager* manager, TESObjectREFR* reference, TESObjectREFR* owner, bool forced);
 void ConsoleLog_PrintLine(Console* console, const char* format, ...);
 
-inline void PrintPersistenceChange(ObjectReference* reference, const char* format)
+inline void PrintPersistenceChange(TESObjectREFR* reference, const char* format)
 {
-    uint32_t formId = reference->formId;
+    uint32_t formId = reference->iFormID;
     Console* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
     ConsoleLog_PrintLine(console, format, reference->GetEditorId(), formId);
 }
 
-bool Script_ForcePersistentFunction(const ScriptParameter* parameters, const uint8_t* bytecode, ObjectReference* reference)
+bool Script_ForcePersistentFunction(const ScriptParameter* parameters, const uint8_t* bytecode, TESObjectREFR* reference)
 {
     if (reference)
     {
-        if (ExtraDataList_IsPromotedRefOwner(reference->extraData, reference))
+        if (ExtraDataList_IsPromotedRefOwner(reference->spExtraList, reference))
         {
             BGSDynamicPersistenceManager_DemoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, reference, reference, false);
             PrintPersistenceChange(reference, "%s(%08X) is no longer forced to be persistent");

@@ -1152,7 +1152,7 @@ BSPlatform::BSEntitlement::BSEntitlement(const bnet::Entitlements::Item& arItem)
 
 // @f4 0x142606730
 namespace ns_BSPlatform_BSEntitlement_SetEntitlement {
-struct Source {
+struct Item {
     uint32_t a;
     uint32_t pad04;
     uint32_t b;
@@ -1174,35 +1174,35 @@ extern const char str_empty[];
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* dst, const char* src, int flags);
 
-struct Dest {
+struct BSEntitlement {
     uint32_t a;
     uint32_t b;
-    uint32_t mode;
+    uint32_t eStatus;
     uint32_t pad;
     char first[0x10];
     char second[0x10];
 };
 
-void BSPlatform_BSEntitlement_SetEntitlement(Dest* self, const Source* src)
+void BSPlatform_BSEntitlement_SetEntitlement(BSEntitlement* self, const Item* src)
 {
     *(uint64_t*)&self->a = 0;
-    self->mode = 3;
+    self->eStatus = 3;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self->first, str_empty, 0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self->second, str_empty, 0);
     self->a = src->a;
     self->b = src->b;
     switch (src->mode) {
     case 0:
-        self->mode = 0;
+        self->eStatus = 0;
         break;
     case 1:
-        self->mode = 1;
+        self->eStatus = 1;
         break;
     case 2:
-        self->mode = 2;
+        self->eStatus = 2;
         break;
     default:
-        self->mode = 3;
+        self->eStatus = 3;
         break;
     }
     const char* n1 = src->name1;
@@ -1233,21 +1233,21 @@ extern "C" char str_empty[];
 
 // The object holds two 32-bit descriptors at +0/+4, a tag at +8 and two
 // strings at +0x10/+0x20.
-struct TargetObject {
-    uint32_t firstDescriptor;
-    uint32_t secondDescriptor;
-    uint32_t tag;
+struct BSEntitlement {
+    uint32_t iEntitlementId;
+    uint32_t iMappingId;
+    uint32_t eStatus;
     char padding[4];
     BSStringT<char, -1, DynamicMemoryManagementPol> first;
     BSStringT<char, -1, DynamicMemoryManagementPol> second;
 };
 
 // BSPlatform_BSEntitlement_Clear
-bool BSPlatform_BSEntitlement_Clear(TargetObject* self)
+bool BSPlatform_BSEntitlement_Clear(BSEntitlement* self)
 {
-    self->firstDescriptor = 0;
-    self->secondDescriptor = 0;
-    self->tag = 3;
+    self->iEntitlementId = 0;
+    self->iMappingId = 0;
+    self->eStatus = 3;
     self->first.Set(str_empty, 0);
     return self->second.Set(str_empty, 0);
 }

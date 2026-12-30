@@ -136,14 +136,14 @@ hkClass* hkPlatformObjectWriter::Cache::get( const hkClass* klass, const hkStruc
 
 // @f4 0x141935140
 namespace ns_hkPlatformObjectWriter_dtor {
-struct Object;
+struct hkPlatformObjectWriter;
 
-struct Object
+struct hkPlatformObjectWriter
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* m_copier; // +0x10
+    void* m_cache; // +0x18
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -168,13 +168,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkPlatformObjectWriter_dtor(Object* apArg1)
+void* hkPlatformObjectWriter_dtor(hkPlatformObjectWriter* apArg1)
 {
     apArg1->m0 = hkPlatformObjectWriter_vftable;
-    HkRemoveReference(apArg1->m10);
-    if (apArg1->m18 != 0)
+    HkRemoveReference(apArg1->m_copier);
+    if (apArg1->m_cache != 0)
     {
-        HkRemoveReference(apArg1->m18);
+        HkRemoveReference(apArg1->m_cache);
     }
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -230,19 +230,19 @@ hkStructureLayout const& hkPlatformObjectWriter::getLayout() const
 
 // @f4 0x141935450
 namespace ns_hkObjectWriter_ctor {
-struct Object;
+struct hkObjectWriter;
 
-struct Object
+struct hkObjectWriter
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkObjectWriter_vftable[];
 
-Object* hkObjectWriter_ctor(Object* apArg1)
+hkObjectWriter* hkObjectWriter_ctor(hkObjectWriter* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkObjectWriter_vftable;
     return apArg1;
 }
@@ -250,16 +250,16 @@ Object* hkObjectWriter_ctor(Object* apArg1)
 
 // @f4 0x141935470
 namespace ns_hkObjectWriter_dtor {
-struct Object;
+struct hkObjectWriter;
 
-struct Object
+struct hkObjectWriter
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkObjectWriter_dtor(Object* apArg1)
+void* hkObjectWriter_dtor(hkObjectWriter* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

@@ -153,19 +153,19 @@ uint32_t Callback::TESRace_lambda_8070c6ed_operator_call(void* a_key, Item* a_it
 
 // @f4 0x1405fd1b0
 namespace ns_RACE_DATA_LoadFrom {
-struct SavedRecordReader
+struct ScrapStreamer
 {
-    const unsigned char* bufferStart;
+    const unsigned char* BufferA;
     const unsigned char* bufferEnd;
-    const unsigned char* cursor;
-    uint16_t version;
+    const unsigned char* pLoc;
+    uint16_t usVersion;
 
     inline void ReadBytes(void* buffer, uint32_t size)
     {
         unsigned char* destination = static_cast<unsigned char*>(buffer);
         for (uint32_t index = 0; index < size; ++index) {
-            destination[index] = *cursor;
-            ++cursor;
+            destination[index] = *pLoc;
+            ++pLoc;
         }
     }
 
@@ -175,7 +175,7 @@ struct SavedRecordReader
     }
 };
 
-struct SavedRecord
+struct RACE_DATA
 {
     unsigned char header[8];
     unsigned char extendedHeader[24];
@@ -188,22 +188,22 @@ struct SavedRecord
     unsigned char additionalFlags[6];
     uint64_t baseForms[3];
     unsigned char baseFlags[6];
-    uint64_t extraForm;
+    uint64_t pExplosion;
     uint64_t neighboringForms[2];
     unsigned char trailingFlags[6];
-    uint64_t finalForm;
+    uint64_t pSubsegmentExplosion;
     unsigned char extension[4];
     unsigned char finalExtension[4];
 
-    void RACE_DATA_LoadFrom(SavedRecordReader* reader);
+    void RACE_DATA_LoadFrom(ScrapStreamer* reader);
 };
 
-void SavedRecord::RACE_DATA_LoadFrom(SavedRecordReader* reader)
+void RACE_DATA::RACE_DATA_LoadFrom(ScrapStreamer* reader)
 {
     reader->ReadBytes(header, 4);
     reader->ReadBytes(header + 4, 4);
-    if (reader->version < 109) {
-        reader->cursor += 8;
+    if (reader->usVersion < 109) {
+        reader->pLoc += 8;
     } else {
         reader->ReadBytes(extendedHeader, 4);
         reader->ReadBytes(extendedHeader + 4, 4);
@@ -221,10 +221,10 @@ void SavedRecord::RACE_DATA_LoadFrom(SavedRecordReader* reader)
     reader->ReadBytes(coreData + 20, 4);
     reader->ReadBytes(coreTail, 4);
     reader->ReadBytes(coreTail + 4, 4);
-    if (reader->version >= 124)
+    if (reader->usVersion >= 124)
         reader->ReadBytes(extendedFlags, 4);
-    if (reader->version < 89)
-        reader->cursor += 12;
+    if (reader->usVersion < 89)
+        reader->pLoc += 12;
     reader->ReadBytes(attributes, 4);
     reader->ReadBytes(attributes + 4, 4);
     reader->ReadBytes(attributes + 8, 4);
@@ -243,7 +243,7 @@ void SavedRecord::RACE_DATA_LoadFrom(SavedRecordReader* reader)
     reader->ReadBytes(attributes + 60, 4);
     reader->ReadBytes(attributeFlags, 2);
 
-    if (reader->version >= 83) {
+    if (reader->usVersion >= 83) {
         reader->ReadBytes(baseFlags, 4);
         reader->ReadBytes(baseFlags + 4, 1);
         reader->ReadBytes(baseFlags + 5, 1);
@@ -260,12 +260,12 @@ void SavedRecord::RACE_DATA_LoadFrom(SavedRecordReader* reader)
         baseForms[0] = baseID1;
         baseForms[1] = baseID2;
         baseForms[2] = baseID3;
-        extraForm = extraID;
+        pExplosion = extraID;
         neighboringForms[0] = neighborID1;
         neighboringForms[1] = neighborID2;
     }
 
-    if (reader->version >= 96) {
+    if (reader->usVersion >= 96) {
         reader->ReadBytes(additionalFlags, 4);
         reader->ReadBytes(additionalFlags + 4, 1);
         reader->ReadBytes(additionalFlags + 5, 1);
@@ -278,14 +278,14 @@ void SavedRecord::RACE_DATA_LoadFrom(SavedRecordReader* reader)
         additionalForms[2] = additionalID3;
     }
 
-    if (reader->version >= 118) {
+    if (reader->usVersion >= 118) {
         uint32_t formID;
         reader->ReadFormID(formID);
-        finalForm = formID;
+        pSubsegmentExplosion = formID;
     }
-    if (reader->version >= 98)
+    if (reader->usVersion >= 98)
         reader->ReadBytes(extension, 4);
-    if (reader->version >= 101)
+    if (reader->usVersion >= 101)
         reader->ReadBytes(finalExtension, 4);
 }
 }   // namespace ns_RACE_DATA_LoadFrom
@@ -587,7 +587,7 @@ struct Entry
 
 int BSFixedString_QLength(void* text);
 
-struct Table
+struct TESRace
 {
     Entry entries[8];
 
@@ -600,9 +600,9 @@ struct Table
 };
 
 #ifdef __clang__
-const char* Table::TESRace_GetModel(int index, bool alt)
+const char* TESRace::TESRace_GetModel(int index, bool alt)
 #else
-int Table::TESRace_GetModel(int index, bool alt)
+int TESRace::TESRace_GetModel(int index, bool alt)
 #endif
 {
     int64_t i = index;
@@ -863,22 +863,22 @@ TESRace::GetBoneBaseScales(SEX aeSex) const
 // @f4 0x140602950
 namespace ns_TESRace_GetWeight {
 // One 12-byte slot.  src: reasoned name
-struct Slot {
+struct NiPoint3 {
     char unknown000[0xc];
 };
 
 // src: reasoned name
-struct Object {
+struct TESRace {
     char unknown000[0x188];
-    Slot slots[2];
+    NiPoint3 slots[2];
 
-    Slot* TESRace_GetWeight(int index);
+    NiPoint3* TESRace_GetWeight(int index);
 };
 
-Slot* TESNPC_QDefaultMorphWeight(Object* object, int index);
+NiPoint3* TESNPC_QDefaultMorphWeight(TESRace* object, int index);
 
 // One of the two built-in slots, or the general lookup for other indexes.
-Slot* Object::TESRace_GetWeight(int index)
+NiPoint3* TESRace::TESRace_GetWeight(int index)
 {
     if ((uint32_t)index <= 1)
         return &slots[index];
@@ -892,14 +892,14 @@ extern "C" {
     extern void* BGSBodyPartData_pDefaultBodyPartData;
 }
 
-struct TESRace_GetBodyPartData_Struct {
+struct TESRace {
     uint8_t unk000[0x378];
-    void* unk378;
+    void* pBodyPartData;
 };
 
-extern "C" void* TESRace_GetBodyPartData(TESRace_GetBodyPartData_Struct* self)
+extern "C" void* TESRace_GetBodyPartData(TESRace* self)
 {
-    void* p = self->unk378;
+    void* p = self->pBodyPartData;
     void* fallback = BGSBodyPartData_pDefaultBodyPartData;
 
     if (p != nullptr)
@@ -914,7 +914,7 @@ extern "C" void* TESRace_GetBodyPartData(TESRace_GetBodyPartData_Struct* self)
 // @f4 0x140602990
 namespace ns_TESRace_SetBodyPartData {
 // An object with a pointer-sized member at offset 0x378.
-struct Object {
+struct TESRace {
     uint8_t unk000[0x378];
     void* unk378;
 
@@ -922,7 +922,7 @@ struct Object {
 };
 
 // Stores the given pointer in the member at 0x378.
-void Object::TESRace_SetBodyPartData(void* value)
+void TESRace::TESRace_SetBodyPartData(void* value)
 {
     unk378 = value;
 }
@@ -930,15 +930,15 @@ void Object::TESRace_SetBodyPartData(void* value)
 
 // @f4 0x1406029a0
 namespace ns_TESRace_GetSoundTagComponent {
-struct Obj { char m_pad[1]; };
-Obj* TESRace_GetSoundTagComponent(Obj* self) { return (Obj*)(self + 0x380); }
+struct TESRace { char m_pad[1]; };
+TESRace* TESRace_GetSoundTagComponent(TESRace* self) { return (TESRace*)(self + 0x380); }
 }   // namespace ns_TESRace_GetSoundTagComponent
 
 // @f4 0x1406029b0
 namespace ns_TESRace_GetSoundForTag {
-struct Object;
+struct TESRace;
 
-struct Object
+struct TESRace
 {
     uint8_t pad0[0x380];
     unsigned char m8; // +0x8
@@ -946,7 +946,7 @@ struct Object
 
 void BGSSoundTagComponent_LookupTag(void*);
 
-void TESRace_GetSoundForTag(Object* apArg1)
+void TESRace_GetSoundForTag(TESRace* apArg1)
 {
     BGSSoundTagComponent_LookupTag(&apArg1->m8);
 }
@@ -1045,7 +1045,7 @@ namespace ns_TESRace_GetBaseMovementType {
 void* BGSMovementType_GetDefaultMovementType(int32_t index); // creates the entry
 
 // Reasoned: the cached entry i (table at 0x678), created on demand.
-struct TESRace_GetBaseMovementType_Cache
+struct TESRace
 {
     void* TESRace_GetBaseMovementType(int32_t index);
 
@@ -1053,7 +1053,7 @@ struct TESRace_GetBaseMovementType_Cache
     void*   entries[1]; // 0x678
 };
 
-void* TESRace_GetBaseMovementType_Cache::TESRace_GetBaseMovementType(int32_t index)
+void* TESRace::TESRace_GetBaseMovementType(int32_t index)
 {
     void* entry = entries[index];
     if (entry)
@@ -1080,20 +1080,20 @@ extern "C" void TESRace_SetDefaultVoiceType(void* self, int32_t index, void* val
 
 // @f4 0x140602bf0
 namespace ns_TESRace_GetDefaultHeadPart {
-struct Entry
+struct BGSHeadPart
 {
     std::aligned_storage<0x74, 4>::type entryState;
-    uint32_t identifier;
+    uint32_t eType;
 };
 
 struct EntryArray
 {
-    Entry** entries;
+    BGSHeadPart** entries;
     uint32_t capacity;
     uint32_t allocatorState;
     uint32_t count;
 
-    bool Get(uint32_t index, Entry*& entry) const
+    bool Get(uint32_t index, BGSHeadPart*& entry) const
     {
         if (index >= count)
             return false;
@@ -1102,32 +1102,32 @@ struct EntryArray
     }
 };
 
-struct EntryGroup
+struct FaceRelatedData
 {
     std::aligned_storage<0x30, 8>::type groupState;
     EntryArray* array;
 };
 
-struct GroupCollection
+struct TESRace
 {
     std::aligned_storage<0x698, 8>::type collectionState;
-    EntryGroup* groups[1];
+    FaceRelatedData* groups[1];
 
-    Entry* TESRace_GetDefaultHeadPart(int32_t groupIndex, uint32_t identifier) const;
+    BGSHeadPart* TESRace_GetDefaultHeadPart(int32_t groupIndex, uint32_t identifier) const;
 };
 
-Entry* GroupCollection::TESRace_GetDefaultHeadPart(int32_t groupIndex, uint32_t identifier) const
+BGSHeadPart* TESRace::TESRace_GetDefaultHeadPart(int32_t groupIndex, uint32_t identifier) const
 {
-    Entry* found = 0;
-    EntryGroup* group = groups[groupIndex];
+    BGSHeadPart* found = 0;
+    FaceRelatedData* group = groups[groupIndex];
     if (group && group->array)
     {
         EntryArray* array = group->array;
-        Entry* entry;
+        BGSHeadPart* entry;
         uint32_t index = 0;
         while (!found && array->Get(index, entry))
         {
-            if (entry->identifier == identifier)
+            if (entry->eType == identifier)
                 found = entry;
             ++index;
         }
@@ -1140,23 +1140,23 @@ Entry* GroupCollection::TESRace_GetDefaultHeadPart(int32_t groupIndex, uint32_t 
 namespace ns_TESRace_AddDefaultHeadPart {
 bool IsSelectedValue(int32_t value);
 
-struct Slotted {
+struct BGSHeadPart {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pSwapForm;
     uint64_t unk68;
     uint32_t unk70;
-    int32_t slotType;
+    int32_t eType;
 };
 
 struct SlottedList : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1177,21 +1177,21 @@ inline SlotGroup* GetGroup(SlotOwner* owner, int32_t slot) {
     return reinterpret_cast<SlotGroup**>(reinterpret_cast<char*>(owner) + 0x698)[slot];
 }
 
-void TESRace_RemoveDefaultHeadPart(SlotOwner* owner, int32_t slot, Slotted* item);
-bool TESRace_AddDefaultHeadPartSimple(SlotOwner* owner, int32_t slot, Slotted* item);
+void TESRace_RemoveDefaultHeadPart(SlotOwner* owner, int32_t slot, BGSHeadPart* item);
+bool TESRace_AddDefaultHeadPartSimple(SlotOwner* owner, int32_t slot, BGSHeadPart* item);
 
 // Clears slot first when item's type is selected and the slot already holds an item of that type, then equips.
-bool TESRace_AddDefaultHeadPart(SlotOwner* owner, int32_t slot, Slotted* item) {
+bool TESRace_AddDefaultHeadPart(SlotOwner* owner, int32_t slot, BGSHeadPart* item) {
     if (item) {
-    if (IsSelectedValue(item->slotType)) {
+    if (IsSelectedValue(item->eType)) {
         SlotGroup* group = GetGroup(owner, slot);
-        Slotted* found = 0;
-        int32_t type = item->slotType;
+        BGSHeadPart* found = 0;
+        int32_t type = item->eType;
         if (group && group->items) {
             SlottedList* items = group->items;
             for (uint32_t i = 0; !found && i < items->size; ++i) {
-                Slotted* candidate = static_cast<Slotted**>(items->data)[i];
-                if (candidate->slotType == type) {
+                BGSHeadPart* candidate = static_cast<BGSHeadPart**>(items->data)[i];
+                if (candidate->eType == type) {
                     found = candidate;
                 }
             }
@@ -1283,7 +1283,7 @@ struct Unknown_Array : BSTArrayHeapAllocator, Unknown_ArrayBase {
 };
 
 // The 0x68-byte record that holds the array.
-struct Unknown_Record {
+struct FaceRelatedData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1293,10 +1293,10 @@ struct Unknown_Record {
     Unknown_Array* items;
 };
 
-Unknown_Record* TESRace_FaceRelatedData_ctor(void* block);
+FaceRelatedData* TESRace_FaceRelatedData_ctor(void* block);
 
 // The owner of one record per slot.
-struct Unknown {
+struct TESRace {
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
@@ -1508,16 +1508,16 @@ struct Unknown {
     uint64_t unk680;
     uint64_t unk688;
     uint64_t unk690;
-    Unknown_Record* records[1]; // indexed by slot
+    FaceRelatedData* records[1]; // indexed by slot
 };
 
 // Stores item at index in the item array of the record for slot, creating the record and the array when missing and
 // growing the array when it is too short.
-void TESRace_SetDefaultHeadPart(Unknown* owner, int32_t slot, uint32_t index, Unknown_Item* item)
+void TESRace_SetDefaultHeadPart(TESRace* owner, int32_t slot, uint32_t index, Unknown_Item* item)
 {
     if (item) {
-        Unknown_Record*& entry = owner->records[slot];
-        Unknown_Record* record = entry;
+        FaceRelatedData*& entry = owner->records[slot];
+        FaceRelatedData* record = entry;
         if (!record) {
             void* block = Unknown_Allocate(0x68);
             if (block) {
@@ -1566,25 +1566,25 @@ struct PointerList
 };
 
 // src: reasoned
-struct Slot
+struct FaceRelatedData
 {
     uint8_t                unk00[0x30];
     PointerList* list; // 0x30
 };
 
 // src: reasoned
-struct Owner
+struct TESRace
 {
     void TESRace_RemoveDefaultHeadPart(int32_t slot, void* item);
 
     uint8_t         unk000[0x698];
-    Slot* slots[1]; // 0x698
+    FaceRelatedData* slots[1]; // 0x698
 };
 
 // Removes the item from the slot's list, deleting the list once it is empty.
-void Owner::TESRace_RemoveDefaultHeadPart(int32_t slot, void* item)
+void TESRace::TESRace_RemoveDefaultHeadPart(int32_t slot, void* item)
 {
-    Slot* s = slots[slot];
+    FaceRelatedData* s = slots[slot];
     if (s && s->list)
     {
         PointerList* list = s->list;
@@ -1671,19 +1671,19 @@ struct L31C0List {
 };
 
 // A holder made per kind (0x68 bytes): its item list at +0x20.
-struct L31C0Holder {
+struct FaceRelatedData {
     char unk00[0x20];      // 00
     L31C0List* items;      // 20
     char unk28[0x40];      // 28
 };
 
 // The owner of the holders: one per kind at +0x698.
-struct L31C0Owner {
+struct TESRace {
     char unk000[0x698];        // 000
-    L31C0Holder* holders[1];   // 698
+    FaceRelatedData* holders[1];   // 698
 };
 
-L31C0Holder* TESRace_FaceRelatedData_ctor(void* memory);  // constructs a holder
+FaceRelatedData* TESRace_FaceRelatedData_ctor(void* memory);  // constructs a holder
 
 // Allocates from the heap through the manager singleton.
 __forceinline void* L31C0Allocate(size_t size)
@@ -1696,15 +1696,15 @@ __forceinline void* L31C0Allocate(size_t size)
 
 // src: reasoned name (adds an item to a kind's list; the real name is not known yet).
 // Makes the kind's holder and its item list on first use, then appends the item.
-void TESRace_AddAvailableHairColor(L31C0Owner* owner, int32_t kind, void* item)
+void TESRace_AddAvailableHairColor(TESRace* owner, int32_t kind, void* item)
 {
     if (!item) {
         return;
     }
-    L31C0Holder*& slot = owner->holders[kind];
-    L31C0Holder* holder = slot;
+    FaceRelatedData*& slot = owner->holders[kind];
+    FaceRelatedData* holder = slot;
     if (!holder) {
-        void* memory = L31C0Allocate(sizeof(L31C0Holder));
+        void* memory = L31C0Allocate(sizeof(FaceRelatedData));
         holder = memory ? TESRace_FaceRelatedData_ctor(memory) : NULL;
         slot = holder;
     }
@@ -1914,27 +1914,27 @@ inline MemoryManager* GetMemoryManager() {
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct HandlerSlot {
+struct FaceRelatedData {
     uint8_t unk00[0x10];
     void* target;
 };
 
-HandlerSlot* TESRace_FaceRelatedData_ctor(void* memory);
+FaceRelatedData* TESRace_FaceRelatedData_ctor(void* memory);
 
-struct HandlerTable {
+struct TESRace {
     void TESRace_SetDefaultFaceDetailsTextureSet(int32_t index, void* target);
 
     uint8_t unk000[0x698];
-    HandlerSlot* slots[1];
+    FaceRelatedData* slots[1];
 };
 
 // Points slot index at the target, creating the slot on first use.
-void HandlerTable::TESRace_SetDefaultFaceDetailsTextureSet(int32_t index, void* target) {
+void TESRace::TESRace_SetDefaultFaceDetailsTextureSet(int32_t index, void* target) {
     if (target && !slots[index]) {
         void* memory = GetMemoryManager()->Allocate(0x68, 0, false);
         slots[index] = memory ? TESRace_FaceRelatedData_ctor(memory) : 0;
     }
-    HandlerSlot* slot = slots[index];
+    FaceRelatedData* slot = slots[index];
     if (slot) {
         slot->target = target;
     }
@@ -1959,12 +1959,12 @@ struct P3780Path {
 };
 
 // A pooled string.
-struct P3780Name {
-    void* data;   // 00
+struct BSFixedString {
+    void* pData;   // 00
 };
 
 // A model slot (0x30 bytes): slot 7 (vtable offset 0x38) gives the model's path.
-class P3780Model {
+class BGSBehaviorGraphModel {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1979,19 +1979,19 @@ public:
 };
 
 // The object whose two model names are rebuilt.
-struct P3780Object {
+struct TESRace {
     char unk000[0x1D8];          // 000
     uint32_t flags;              // 1D8 (bit 9: one model for both)
     char unk1DC[0x10C];          // 1DC
-    P3780Model models[2];        // 2E8
-    P3780Name names[2];          // 348
+    BGSBehaviorGraphModel models[2];        // 2E8
+    BSFixedString names[2];          // 348
 };
 
 void FilePathUtilities_SplitPath(const char* path, P3780Path* folder, P3780Path* file);          // splits a path
 bool AnimationSystemUtils_GetRootBehaviorFilenameFromProject(const char* folder, const char* file, P3780Path* result);        // builds the name
-P3780Name* BSFixedString_ctor_char(P3780Name* name, const char* text);                       // makes a pooled string
-void BSFixedString_operator_assign_2(P3780Name* name, const P3780Name* other);                       // assigns a pooled string
-void BSFixedString_dtor(P3780Name* name);                                               // destroys the string
+BSFixedString* BSFixedString_ctor_char(BSFixedString* name, const char* text);                       // makes a pooled string
+void BSFixedString_operator_assign_2(BSFixedString* name, const BSFixedString* other);                       // assigns a pooled string
+void BSFixedString_dtor(BSFixedString* name);                                               // destroys the string
 
 inline bool P3780Bit(uint32_t flags, int bit)
 {
@@ -2001,7 +2001,7 @@ inline bool P3780Bit(uint32_t flags, int bit)
 // src: reasoned name (rebuilds the model names; the real name is not known yet).
 // For each of the two models (the first for both when flag 9 is set): splits its path and stores the name built
 // from the parts in the object's names at +0x348.
-void TESRace_InitializeRootBehaviorGraphNames(P3780Object* object)
+void TESRace_InitializeRootBehaviorGraphNames(TESRace* object)
 {
     for (uint32_t i = 0; i < 2; ++i) {
         P3780Path built;
@@ -2010,7 +2010,7 @@ void TESRace_InitializeRootBehaviorGraphNames(P3780Object* object)
         const int32_t index = P3780Bit(object->flags, 9) ? 0 : static_cast<int32_t>(i);
         FilePathUtilities_SplitPath(object->models[index].GetModelPath(), &folder, &file);
         if (AnimationSystemUtils_GetRootBehaviorFilenameFromProject(folder.c_str(), file.c_str(), &built)) {
-            P3780Name name;
+            BSFixedString name;
             BSFixedString_operator_assign_2(&object->names[i], BSFixedString_ctor_char(&name, built.c_str()));
             BSFixedString_dtor(&name);
         }
@@ -2126,14 +2126,14 @@ namespace ns_TESRace_GetBloodImpactMaterial {
 extern "C" void* BGSBodyPartData_pDefaultBodyPartData;
 extern "C" void* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* self, int32_t id);
 
-struct Object {
+struct TESRace {
     uint8_t unk000[0x378];
     void* unk378;
     uint8_t unk380[0x28];
     void* unk3a8;
 };
 
-extern "C" void* TESRace_GetBloodImpactMaterial(Object* self, int32_t id)
+extern "C" void* TESRace_GetBloodImpactMaterial(TESRace* self, int32_t id)
 {
     void* result = self->unk3a8;
     if (id != -1) {
@@ -2161,14 +2161,14 @@ namespace ns_TESRace_GetDismemberBloodArt {
 extern "C" void* BGSBodyPartData_pDefaultBodyPartData;
 extern "C" void* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* self, uint32_t index);
 
-struct Cls {
+struct TESRace {
     uint8_t unk00[0x378];
     void* p378;
     uint8_t unk380[0x30];
     void* p3b0;
 };
 
-extern "C" void* TESRace_GetDismemberBloodArt(Cls* self, uint32_t index)
+extern "C" void* TESRace_GetDismemberBloodArt(TESRace* self, uint32_t index)
 {
     void* result = self->p3b0;
     if (index != 0xFFFFFFFFU) {
@@ -2199,7 +2199,7 @@ struct Entry
     void* value;            // 0x140
 };
 
-struct Container
+struct TESRace
 {
     char pad00[0x378];
     void* source;           // 0x378
@@ -2212,7 +2212,7 @@ struct Container
 extern void* BGSBodyPartData_pDefaultBodyPartData;
 Entry* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* source, int index);
 
-void* Container::TESRace_GetMeatCapTextureSet(int index)
+void* TESRace::TESRace_GetMeatCapTextureSet(int index)
 {
     void* result = fallback;
     if (index != -1)
@@ -2234,14 +2234,14 @@ namespace ns_TESRace_GetMeatCollarTextureSet {
 extern "C" void* BGSBodyPartData_pDefaultBodyPartData;
 extern "C" void* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* self, int index);
 
-struct Cls {
+struct TESRace {
     uint8_t unk00[0x378];
     void* unk378;
     uint8_t unk380[0x40];
     void* unk3c0;
 };
 
-extern "C" void* TESRace_GetMeatCollarTextureSet(Cls* self, int index)
+extern "C" void* TESRace_GetMeatCollarTextureSet(TESRace* self, int index)
 {
     void* rbx = self->unk3c0;
     if (index != -1) {
@@ -2744,17 +2744,17 @@ uint8_t TESRace::GetExplosionDecalCount(BGSBodyPart* part)
 // @f4 0x140603ea0
 namespace ns_TESRace_GetSubsegmentExplosion {
 // An object with a pointer-sized member at offset 0x268.
-struct Object {
+struct TESRace {
     uint8_t unk000[0x268];
-    void* unk268;
+    void* Data_pSubsegmentExplosion;
 
     void* TESRace_GetSubsegmentExplosion();
 };
 
 // Returns the member at 0x268.
-void* Object::TESRace_GetSubsegmentExplosion()
+void* TESRace::TESRace_GetSubsegmentExplosion()
 {
-    return unk268;
+    return Data_pSubsegmentExplosion;
 }
 }   // namespace ns_TESRace_GetSubsegmentExplosion
 
@@ -2813,29 +2813,29 @@ void TESRace::AddEquipSlot(BGSEquipSlot* slot)
 
 // @f4 0x140603f90
 namespace ns_TESRace_QCanUseWeaponType {
-struct FlagsHolder {
+struct TESRace {
     uint8_t unk00[0x5f0];
-    int flags;
+    int uiValidEquipTypes;
 };
 
-bool TESRace_QCanUseWeaponType(const FlagsHolder* holder, int bit)
+bool TESRace_QCanUseWeaponType(const TESRace* holder, int bit)
 {
-    return (holder->flags & (1 << bit)) != 0;
+    return (holder->uiValidEquipTypes & (1 << bit)) != 0;
 }
 }   // namespace ns_TESRace_QCanUseWeaponType
 
 // @f4 0x140603fb0
 namespace ns_TESRace_QCanUseWeapons {
 // The object holding the flag word tested here.  src: reasoned name
-struct FlagHolder {
+struct TESRace {
     char pad00[0x5f0];
-    uint32_t flags;     // +0x5f0
+    uint32_t uiValidEquipTypes;     // +0x5f0
 };
 
 // Tells whether any of the low selection bits is set.  src: reasoned name
-bool TESRace_QCanUseWeapons(FlagHolder* self)
+bool TESRace_QCanUseWeapons(TESRace* self)
 {
-    return (self->flags & 0x1fe) > 0;
+    return (self->uiValidEquipTypes & 0x1fe) > 0;
 }
 }   // namespace ns_TESRace_QCanUseWeapons
 
@@ -2882,14 +2882,14 @@ extern "C" void TESRace_SetCanUseEquipType(void* rcx, uint32_t edx, uint8_t r8b)
 
 // @f4 0x140604020
 namespace ns_TESRace_QCanUseEquipType {
-struct FlagsHolder {
+struct TESRace {
     uint8_t unk00[0x5f0];
-    int flags;
+    int uiValidEquipTypes;
 };
 
-bool TESRace_QCanUseEquipType(const FlagsHolder* holder, int bit)
+bool TESRace_QCanUseEquipType(const TESRace* holder, int bit)
 {
-    return (holder->flags & (1 << bit)) != 0;
+    return (holder->uiValidEquipTypes & (1 << bit)) != 0;
 }
 }   // namespace ns_TESRace_QCanUseEquipType
 
@@ -3031,16 +3031,16 @@ struct ObjectList
     }
 };
 
-struct ObjectGroup
+struct FaceRelatedData
 {
     uint8_t groupState[0x38];
     ObjectList* objects;
 };
 
-struct ObjectCollection
+struct TESRace
 {
     uint8_t collectionState[0x698];
-    ObjectGroup* groups[1];
+    FaceRelatedData* groups[1];
 };
 
 struct SelectionBuffer
@@ -3055,7 +3055,7 @@ struct SelectionBuffer
 void BSScrapArrayAllocator_Deallocate(SelectionBuffer* output);
 void BSTArray_AppendTo_uint(ObjectData* objectData, SelectionBuffer* output);
 
-void TESRace_GetApplicableMorphSliders(ObjectCollection* collection, int32_t groupIndex, SelectionBuffer* output)
+void TESRace_GetApplicableMorphSliders(TESRace* collection, int32_t groupIndex, SelectionBuffer* output)
 {
     if (output->allocation)
     {
@@ -3063,7 +3063,7 @@ void TESRace_GetApplicableMorphSliders(ObjectCollection* collection, int32_t gro
         output->count = 0;
     }
 
-    ObjectGroup* group = collection->groups[groupIndex];
+    FaceRelatedData* group = collection->groups[groupIndex];
     if (group && group->objects)
     {
         ObjectList* objects = group->objects;
@@ -3592,7 +3592,7 @@ struct FaceRelatedData
     RegionList* pRegions;     // 0x40
 };
 
-class LocalTESRace
+class TESRace
 {
 public:
     BGSCharacterMorph::FacialBoneRegion* TESRace_GetFacialBoneRegion_SEX(SEX aeSex, const char* apName) const;
@@ -3603,7 +3603,7 @@ public:
 
 // addr: 0x140604a90
 // src: reasoned from PC_PDB_2019 0x140604a90 (TESRace::GetFacialBoneRegion)
-BGSCharacterMorph::FacialBoneRegion* LocalTESRace::TESRace_GetFacialBoneRegion_SEX(SEX aeSex, const char* apName) const
+BGSCharacterMorph::FacialBoneRegion* TESRace::TESRace_GetFacialBoneRegion_SEX(SEX aeSex, const char* apName) const
 {
     FaceRelatedData* face = pFaceRelatedData[aeSex];
     BGSCharacterMorph::FacialBoneRegion* result = 0;
@@ -3636,7 +3636,7 @@ struct EffectEntry {
 };
 
 // A BSTHashMap of 64-bit keys to targets.  src: modding community (BSTHashMap)
-struct EffectMap {
+struct FacialBoneRegion {
     bool GetAt(const uint64_t& key, EffectTarget*& value) const {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
@@ -3669,12 +3669,12 @@ struct EffectMap {
 };
 
 struct EffectManager;
-EffectMap* TESRace_GetFacialBoneRegion_uint(EffectManager* manager, uint32_t index);
+FacialBoneRegion* TESRace_GetFacialBoneRegion_uint(EffectManager* manager, uint32_t index);
 void BGSCharacterMorph_TransformMinMax_CalcWeightedTransform(EffectTarget* target, void* source, void* data, float strength);
 
 // Applies the effect to the target stored for key in map index; false when there is none.
 bool TESRace_CalcFacialBoneTransform(EffectManager* manager, void* source, const uint64_t* key, uint32_t index, void* data, float strength) {
-    EffectMap* map = TESRace_GetFacialBoneRegion_uint(manager, index);
+    FacialBoneRegion* map = TESRace_GetFacialBoneRegion_uint(manager, index);
     if (!map) {
         return false;
     }
@@ -4008,7 +4008,7 @@ void TESRace::GetFacialBoneRegionsFilename(SEX aeSex, char* apBuffer, unsigned _
 namespace ns_TESRace_GetBodyMorphBoneModifiers {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct BSFixedString_6064f0 { uint64_t pData; };
+struct BSFixedString { uint64_t pData; };
 
 namespace BGSCharacterMorph {
     struct BONE_MODIFIER_MIN_MAX { float fMinY; float fMinZ; float fMaxY; float fMaxZ; };
@@ -4017,27 +4017,27 @@ namespace BGSCharacterMorph {
 
 struct Entry { uint64_t key; void* value; Entry* next; };
 
-struct Table {
+struct BodyMorphData {
     uint8_t pad00[0x38];
     uint32_t unk38;
-    uint32_t capacity;
+    uint32_t BoneModifiers_uiSize;
     uint8_t pad40[0x8];
-    Entry* sentinel;
+    Entry* BoneModifiers_pTerminator;
     uint8_t pad50[0x8];
-    Entry* entries;
+    Entry* BoneModifiers_pTable;
 
     __forceinline Entry* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
+        if (BoneModifiers_pTable) {
+            Entry* e = &BoneModifiers_pTable[hash & (BoneModifiers_uiSize - 1)];
             if (e && e->next) {
                 do {
                     if (e->key == key) { result = e; break; }
                     e = e->next;
-                } while (e && e != sentinel);
+                } while (e && e != BoneModifiers_pTerminator);
             }
         }
         return result;
@@ -4047,16 +4047,16 @@ struct Table {
 class TESRace {
 public:
     uint8_t pad00[0x6a8];
-    Table* pBodyMorphData[2];
+    BodyMorphData* pBodyMorphData[2];
 
-    BGSCharacterMorph::BONE_MODIFIER_MIN_MAX* GetBodyMorphBoneModifiers(SEX aeSex, const BSFixedString_6064f0& arBoneName) const;
+    BGSCharacterMorph::BONE_MODIFIER_MIN_MAX* GetBodyMorphBoneModifiers(SEX aeSex, const BSFixedString& arBoneName) const;
 };
 
 // src: PC_PDB_2019 0x1406064f0
-BGSCharacterMorph::BONE_MODIFIER_MIN_MAX* TESRace::GetBodyMorphBoneModifiers(SEX aeSex, const BSFixedString_6064f0& arBoneName) const
+BGSCharacterMorph::BONE_MODIFIER_MIN_MAX* TESRace::GetBodyMorphBoneModifiers(SEX aeSex, const BSFixedString& arBoneName) const
 {
     BGSCharacterMorph::BONE_MODIFIER_MIN_MAX* value = 0;
-    Table* table = pBodyMorphData[aeSex];
+    BodyMorphData* table = pBodyMorphData[aeSex];
     if (table) {
         Entry* entry = table->find(arBoneName.pData);
         if (entry)
@@ -4269,14 +4269,14 @@ void TESRace::SetWrinkleMapPath(SEX aSex, char const* apPath)
 // @f4 0x1406066f0
 namespace ns_TESRace_GetBipedObjectCount {
 // Table of 32 pointer slots placed after an unnamed prefix of fields.
-struct SlotTable {
+struct TESRace {
     unsigned char prefix[0x3d8];
     void* slots[32];
 };
 
 int BSFixedString_QLength(void** slot);
 
-uint32_t TESRace_GetBipedObjectCount(SlotTable* table) {
+uint32_t TESRace_GetBipedObjectCount(TESRace* table) {
     uint32_t matches = 0;
     for (uint32_t index = 0; index < 32; ++index) {
         if (BSFixedString_QLength(&table->slots[index]) != 0) {
@@ -4493,7 +4493,7 @@ struct Singleton
 };
 
 // The object.  src: reasoned name
-struct Self
+struct TESRace
 {
     char pad000[0x80];
     Inner m_inner;   // 0x80
@@ -4501,7 +4501,7 @@ struct Self
 
 // Checks whether the sub-object accepts the singleton's value.
 // src: reasoned name
-bool TESRace_GetIsVampire(Self* self)
+bool TESRace_GetIsVampire(TESRace* self)
 {
     BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     Singleton* p = (Singleton*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -5173,7 +5173,7 @@ struct M7B20Map {
 };
 
 // The owner of the two maps.
-struct M7B20Owner {
+struct BodyMorphData {
     void* unk00;             // 00
     M7B20Map first;          // 08
     M7B20Map second;         // 38
@@ -5210,7 +5210,7 @@ __forceinline void M7B20Clear(M7B20Map* map)
 
 // src: reasoned name (clears two named-block maps; the real name is not known yet).
 // Empties both maps, then frees their tables.
-void TESRace_BodyMorphData_dtor(M7B20Owner* owner)
+void TESRace_BodyMorphData_dtor(BodyMorphData* owner)
 {
     M7B20Map* first = &owner->first;
     M7B20Clear(first);
@@ -5238,28 +5238,28 @@ struct BGSPreloadable {
     virtual void QueueModelsImpl(void* queued, TaskPriority priority, QueuedFile* file,
                                  const InstanceData* instance);
 };
-struct DebrisForm {
+struct BGSDebris {
     void* formData[4];
     BGSPreloadable preload;
 };
-struct ImpactDataSet {
+struct BGSImpactDataSet {
     void* formData[4];
     BGSPreloadable preload;
 };
-struct ExplosionForm {
+struct BGSExplosion {
     void* boundObjectData[24];
     BGSPreloadable preload;
 };
-struct BodyPart {
+struct BGSBodyPart {
     char dismembermentData[0x140];
-    BGSTextureSet* meatCap;
-    BGSTextureSet* meatCollar;
+    BGSTextureSet* pMeatCapTextureSet;
+    BGSTextureSet* pMeatCollarTextureSet;
 };
-struct BodyPartData {
+struct BGSBodyPartData {
     void* modelData[11];
-    BodyPart* parts[26];
+    BGSBodyPart* parts[26];
 };
-extern BodyPartData* BGSBodyPartData_pDefaultBodyPartData;
+extern BGSBodyPartData* BGSBodyPartData_pDefaultBodyPartData;
 extern void BGSTextureSet_QueueTextureSet(BGSTextureSet*, TaskPriority, QueuedFile*, const InstanceData*);
 
 struct RaceFormComponents {
@@ -5271,24 +5271,24 @@ struct TESRace : RaceFormComponents, BGSPreloadable {
                                  const InstanceData* instance);
     char skeletonModels[4][0x30];
     char movementAndBodyParameters[0x88];
-    ExplosionForm* crippleExplosion;
-    DebrisForm* crippleDebris;
-    struct ImpactDataSet* crippleImpact;
+    BGSExplosion* crippleExplosion;
+    BGSDebris* crippleDebris;
+    struct BGSImpactDataSet* crippleImpact;
     float crippleScale;
     int crippleCounts;
-    ExplosionForm* dismemberExplosion;
-    DebrisForm* dismemberDebris;
-    ImpactDataSet* dismemberImpact;
+    BGSExplosion* dismemberExplosion;
+    BGSDebris* dismemberDebris;
+    BGSImpactDataSet* dismemberImpact;
     float dismemberScale;
     int dismemberCounts;
-    ExplosionForm* explosion;
-    DebrisForm* explosionDebris;
-    ImpactDataSet* explosionImpact;
+    BGSExplosion* explosion;
+    BGSDebris* explosionDebris;
+    BGSImpactDataSet* explosionImpact;
     float explosionScale;
     int explosionCounts;
-    ExplosionForm* subsegmentExplosion;
+    BGSExplosion* subsegmentExplosion;
     char textureAndBehaviorModels[0x108];
-    BodyPartData* bodyParts;
+    BGSBodyPartData* bodyParts;
     void* soundAndMaterialData[7];
     BGSTextureSet* meatCap;
     BGSTextureSet* meatCollar;
@@ -5319,13 +5319,13 @@ void TESRace::QueueModelsImpl(void* queued, TaskPriority priority,
         subsegmentExplosion->preload.QueueModelsImpl(queued, priority, file, 0);
     if (meatCap) BGSTextureSet_QueueTextureSet(meatCap, priority, file, 0);
     if (meatCollar) BGSTextureSet_QueueTextureSet(meatCollar, priority, file, 0);
-    BodyPartData* data = bodyParts ? bodyParts : BGSBodyPartData_pDefaultBodyPartData;
+    BGSBodyPartData* data = bodyParts ? bodyParts : BGSBodyPartData_pDefaultBodyPartData;
     if (data) {
         for (unsigned i = 0; i < 26; ++i) {
-            BodyPart* part = data->parts[i];
+            BGSBodyPart* part = data->parts[i];
             if (part) {
-                if (part->meatCap) BGSTextureSet_QueueTextureSet(part->meatCap, priority, file, 0);
-                if (part->meatCollar) BGSTextureSet_QueueTextureSet(part->meatCollar, priority, file, 0);
+                if (part->pMeatCapTextureSet) BGSTextureSet_QueueTextureSet(part->pMeatCapTextureSet, priority, file, 0);
+                if (part->pMeatCollarTextureSet) BGSTextureSet_QueueTextureSet(part->pMeatCollarTextureSet, priority, file, 0);
             }
         }
     }
@@ -5358,7 +5358,7 @@ int TESRace_lambda_3c743d7c_operator_call(void* self, Closable21e* target)
 // @f4 0x140607ef0
 namespace ns_TESRace_lambda_3c743d7c_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -5369,7 +5369,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESRace_lambda_3c743d7c_helper_func_cdecl(Closable221* self)
+int TESRace_lambda_3c743d7c_helper_func_cdecl(BGSBaseAlias* self)
 {
     if (self != NULL) {
         self->close();
@@ -6420,35 +6420,35 @@ struct ChainTarget;
 void BSFixedStringCS_ctor_2(void* dest, void* src);
 void BSFixedString_ctor_2(ChainTarget*,void*);
 
-struct Entry32
+struct Preset
 {
-    uint64_t unk00;
-    void* unk08;
-    void* unk10;
-    uint8_t unk18;
+    uint64_t Name;
+    void* cMorph;
+    void* pTextureSet;
+    uint8_t cFlags;
     uint8_t unk19;
     uint8_t unk1a;
     uint8_t unk1b;
-    uint32_t unk1c;
+    uint32_t uiID;
 };
 
 struct Owner32
 {
-    Entry32* entries;
+    Preset* entries;
 };
 
-void BSTArray_ConstructItems_BGSCharacterMorph(Owner32* owner, uint32_t index, uint32_t count, Entry32* source)
+void BSTArray_ConstructItems_BGSCharacterMorph(Owner32* owner, uint32_t index, uint32_t count, Preset* source)
 {
-    Entry32* entry = &owner->entries[index];
+    Preset* entry = &owner->entries[index];
     for (uint32_t i = 0; i < count; ++i)
     {
         if (entry != 0)
         {
             BSFixedStringCS_ctor_2(entry, source);
-            BSFixedString_ctor_2((ChainTarget*)&entry->unk08, (void*)&source->unk08);
-            entry->unk10 = source->unk10;
-            entry->unk18 = source->unk18;
-            entry->unk1c = source->unk1c;
+            BSFixedString_ctor_2((ChainTarget*)&entry->cMorph, (void*)&source->cMorph);
+            entry->pTextureSet = source->pTextureSet;
+            entry->cFlags = source->cFlags;
+            entry->uiID = source->uiID;
         }
         ++entry;
     }
@@ -7094,7 +7094,7 @@ BSContainer::ForEachResult BSTArray<BGSCharacterMorph::Group*, BSTArrayHeapAlloc
 
 // @f4 0x14060a0a0
 namespace ns_BSTArray_ForEach_lambda_d338042d {
-struct CharacterTintEntry
+struct Entry
 {
     uint8_t unknown00[0x1c];
     uint16_t key;
@@ -7118,7 +7118,7 @@ struct CharacterTintGroupArray
 struct CharacterTintQuery
 {
     const uint16_t* key;
-    CharacterTintEntry** found;
+    Entry** found;
 };
 
 struct CharacterTintFunctor
@@ -7138,11 +7138,11 @@ struct CharacterTintGroupIterator
 
 struct CharacterTintEntryIterator
 {
-    CharacterTintEntry** current;
-    CharacterTintEntryIterator(CharacterTintEntry** at) : current(at) {}
+    Entry** current;
+    CharacterTintEntryIterator(Entry** at) : current(at) {}
     bool operator!=(const CharacterTintEntryIterator& other) const { return current != other.current; }
     void operator++() { ++current; }
-    CharacterTintEntry* operator*() const { return *current; }
+    Entry* operator*() const { return *current; }
 };
 
 // src: PC_PDB_2019 0x14060a0a0
@@ -7156,10 +7156,10 @@ uint32_t BSTArray_ForEach_lambda_d338042d(CharacterTintGroupArray* groups, Chara
             CharacterTintGroup* group = *it;
             uint32_t* keepGoing = functor->keepGoing;
             CharacterTintQuery* query = functor->query;
-            CharacterTintEntryIterator entryIt = CharacterTintEntryIterator(group->entryCount == 0 ? 0 : reinterpret_cast<CharacterTintEntry**>(group->entries));
-            CharacterTintEntryIterator entryEnd = CharacterTintEntryIterator(group->entryCount == 0 ? 0 : reinterpret_cast<CharacterTintEntry**>(group->entries) + group->entryCount);
+            CharacterTintEntryIterator entryIt = CharacterTintEntryIterator(group->entryCount == 0 ? 0 : reinterpret_cast<Entry**>(group->entries));
+            CharacterTintEntryIterator entryEnd = CharacterTintEntryIterator(group->entryCount == 0 ? 0 : reinterpret_cast<Entry**>(group->entries) + group->entryCount);
             for (; entryIt != entryEnd; ++entryIt) {
-                CharacterTintEntry* entry = *entryIt;
+                Entry* entry = *entryIt;
                 if (entry->key == *query->key)
                     *query->found = entry;
                 *keepGoing = *query->found == 0;
@@ -7477,7 +7477,7 @@ void ActorValue_ForEachActorValue_lambda_883289dd( const ResetRacePropertyFuncto
 
 // @f4 0x14060a400
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_51077e0a_lambda_c06472bf {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -7485,27 +7485,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_51077e0a_lambda_c06472bf(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_51077e0a_lambda_c06472bf(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_51077e0a_lambda_c06472bf(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -7514,47 +7514,47 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_51077e0a_lambda_c06472bf(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_51077e0a_lambda_c06472bf
 
 // @f4 0x14060a4e0
 namespace ns_BGSCharacterTint_Template_Group_ForEachEntry_lambda_dd857c46 {
-class Interface;
+class TESForm;
 
 class Source
 {
 public:
-    Interface** unknown000;
+    TESForm** unknown000;
 };
 
-class Interface
+class TESForm
 {
 public:
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010(Interface* other);
+    virtual void unknown010(TESForm* other);
 };
 
-class Container
+class Group
 {
 public:
     uint32_t BGSCharacterTint_Template_Group_ForEachEntry_lambda_dd857c46(Source* source);
 
     uint8_t unknown000[0x10];
-    Interface** items;
+    TESForm** EntriesA_pBuffer;
     uint8_t unknown018[0x8];
-    uint32_t count;
+    uint32_t EntriesA_iSize;
 };
 
-uint32_t Container::BGSCharacterTint_Template_Group_ForEachEntry_lambda_dd857c46(Source* source)
+uint32_t Group::BGSCharacterTint_Template_Group_ForEachEntry_lambda_dd857c46(Source* source)
 {
-    Interface** begin = count == 0 ? 0 : items;
-    Interface** end = count == 0 ? 0 : items + count;
-    for (Interface** item = begin; item != end; ++item)
+    TESForm** begin = EntriesA_iSize == 0 ? 0 : EntriesA_pBuffer;
+    TESForm** end = EntriesA_iSize == 0 ? 0 : EntriesA_pBuffer + EntriesA_iSize;
+    for (TESForm** item = begin; item != end; ++item)
     {
-        Interface* element = *item;
-        Interface** target = source->unknown000;
+        TESForm* element = *item;
+        TESForm** target = source->unknown000;
         element->unknown010(*target);
     }
     return 1;
@@ -7595,7 +7595,7 @@ struct ItemGroup
 };
 
 // The object holding the groups.  src: reasoned name
-struct GroupHolder
+struct TESDataHandler
 {
     char pad0[0x68];
     ItemGroup m_groups[1];    // +0x68
@@ -7613,7 +7613,7 @@ extern "C" void BGSPropertySheet_SetPropertyValue(void* aTarget, GroupItem* aIte
 
 // Applies the value to every matching item of the group.
 // src: reasoned name
-void TESDataHandler_ForEachFormOfType_lambda_2bb257a6(GroupHolder* self, int aIndex, UpdateArgs* aArgs)
+void TESDataHandler_ForEachFormOfType_lambda_2bb257a6(TESDataHandler* self, int aIndex, UpdateArgs* aArgs)
 {
     ItemGroup& group = self->m_groups[aIndex];
     GroupItem** end = NULL;
@@ -7831,24 +7831,24 @@ struct ScrapBuffer {
     uint16_t count;
 };
 
-struct Object {
+struct TESFile {
     uint8_t unk000[0x2b0];
     uint16_t count;
     uint8_t unk2B2[0x6];
-    uint32_t bufferSize;
+    uint32_t m_actualChunkSize;
 };
 
 
 void BSStreamer_ScrapAllocator_Allocate(ScrapBuffer* buffer);
 void BSStreamer_ScrapAllocator_Free(ScrapBuffer* buffer);
-bool TESFile_GetChunkData_uint(Object* object, void* data, uint32_t size);
+bool TESFile_GetChunkData_uint(TESFile* object, void* data, uint32_t size);
 void RACE_DATA_LoadFrom(Output* output, ScrapBuffer* buffer);
 
 // Writes the object into a scratch buffer and, if that worked, hands the buffer to the output.
-bool TESFile_GetChunkDataStructStream_RACE_DATA(Object* object, Output* output)
+bool TESFile_GetChunkDataStructStream_RACE_DATA(TESFile* object, Output* output)
 {
     ScrapBuffer buffer;
-    buffer.size = object->bufferSize;
+    buffer.size = object->m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer);
     buffer.cursor = buffer.data;
     buffer.count = object->count;
@@ -9246,30 +9246,30 @@ void* EquipSlotData_ctor(void* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x14060c450
 namespace ns_TESRace_FaceRelatedData_ctor {
-struct Object;
+struct FaceRelatedData;
 
-struct Member60_Object
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct FaceRelatedData
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-	float f50;
-	float f54;
-	float f58;
+	unsigned __int64 pTintingTemplate;
+	unsigned __int64 pFaceDetailsTextureSetsA;
+	unsigned __int64 pDefaultFaceDetailsTextureSet;
+	unsigned __int64 pPresetNPCsA;
+	unsigned __int64 pAvailableHairColorsA;
+	unsigned __int64 pDefaultHairColor;
+	unsigned __int64 pHeadPartsA;
+	unsigned __int64 pMorphGroupsA;
+	unsigned __int64 pFacialBoneRegionsA;
+	unsigned __int64 pNeckFatFacialBoneRegion;
+	float kNeckFatAdjustmentScales_x;
+	float kNeckFatAdjustmentScales_y;
+	float kNeckFatAdjustmentScales_z;
 	char pad5c[0x4];
-	Member60_Object k60;
+	BSFixedString WrinkleMapPath;
 };
 
 extern float NiPoint3_ZERO;
@@ -9277,24 +9277,24 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 void BSFixedString_ctor(void*, float);
 
-Object* TESRace_FaceRelatedData_ctor(Object* apThis)
+FaceRelatedData* TESRace_FaceRelatedData_ctor(FaceRelatedData* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
-	apThis->f50 = NiPoint3_ZERO;
+	apThis->pTintingTemplate = 0;
+	apThis->pFaceDetailsTextureSetsA = 0;
+	apThis->pDefaultFaceDetailsTextureSet = 0;
+	apThis->pPresetNPCsA = 0;
+	apThis->pAvailableHairColorsA = 0;
+	apThis->pDefaultHairColor = 0;
+	apThis->pHeadPartsA = 0;
+	apThis->pMorphGroupsA = 0;
+	apThis->pFacialBoneRegionsA = 0;
+	apThis->pNeckFatFacialBoneRegion = 0;
+	apThis->kNeckFatAdjustmentScales_x = NiPoint3_ZERO;
 	float v0 = NiPoint3_ZERO_y;
-	apThis->f54 = v0;
+	apThis->kNeckFatAdjustmentScales_y = v0;
 	float v1 = NiPoint3_ZERO_z;
-	apThis->f58 = v1;
-	BSFixedString_ctor(&apThis->k60, v0);
+	apThis->kNeckFatAdjustmentScales_z = v1;
+	BSFixedString_ctor(&apThis->WrinkleMapPath, v0);
 	return apThis;
 }
 }   // namespace ns_TESRace_FaceRelatedData_ctor
@@ -9471,9 +9471,9 @@ Record::Record() throw()
 namespace ns_BGSCharacterTint_Template_Groups_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+struct Groups { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BGSCharacterTint_Template_Groups_ctor(Obj* self)
+Groups* BGSCharacterTint_Template_Groups_ctor(Groups* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
@@ -9586,14 +9586,14 @@ void* LoadedSubGraphData::LoadedSubGraphData_ctor()
 namespace ns_TESRace_MOVEMENT_SPEED_OVERRIDE_ctor {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
-struct Cls {
-    uint64_t unk00;
+struct MOVEMENT_SPEED_OVERRIDE {
+    uint64_t pMoveType;
     uint8_t unk08[0x70];
 };
 
-extern "C" Cls* TESRace_MOVEMENT_SPEED_OVERRIDE_ctor(Cls* self)
+extern "C" MOVEMENT_SPEED_OVERRIDE* TESRace_MOVEMENT_SPEED_OVERRIDE_ctor(MOVEMENT_SPEED_OVERRIDE* self)
 {
-    self->unk00 = 0;
+    self->pMoveType = 0;
     uint32_t* p = reinterpret_cast<uint32_t*>(self->unk08);
     for (int i = 0; i < 0x1C; ++i) {
         p[i] = 0;
@@ -9608,7 +9608,7 @@ namespace ns_BGSCharacterMorph_Preset_ctor_TESRace {
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* other);
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct Cls {
+struct Preset {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -9618,7 +9618,7 @@ struct Cls {
     uint32_t unk1c;
 };
 
-extern "C" Cls* BGSCharacterMorph_Preset_ctor_TESRace(Cls* self, Cls* other)
+extern "C" Preset* BGSCharacterMorph_Preset_ctor_TESRace(Preset* self, Preset* other)
 {
     BSFixedStringCS_ctor_2(self, other);
     BSFixedString_ctor_2(&self->unk08, &other->unk08);
@@ -9631,9 +9631,9 @@ extern "C" Cls* BGSCharacterMorph_Preset_ctor_TESRace(Cls* self, Cls* other)
 
 // @f4 0x14060c870
 namespace ns_BGSCharacterMorph_Preset_ctor_uint {
-struct Object;
+struct Preset;
 
-struct Object
+struct Preset
 {
 	char pad00[0x8];
 	Member8_Object k8;
@@ -9646,7 +9646,7 @@ struct Object
 void BGSLocalizedString_ctor();
 void BSFixedString_ctor(void*);
 
-Object* BGSCharacterMorph_Preset_ctor_uint(Object* apThis, unsigned int auiArg1)
+Preset* BGSCharacterMorph_Preset_ctor_uint(Preset* apThis, unsigned int auiArg1)
 {
 	BGSLocalizedString_ctor();
 	BSFixedString_ctor(&apThis->k8);
@@ -9661,13 +9661,13 @@ Object* BGSCharacterMorph_Preset_ctor_uint(Object* apThis, unsigned int auiArg1)
 namespace ns_BGSCharacterMorph_Slider_ctor {
 extern "C" void BSFixedString_ctor(void* self);
 
-struct Cls {
+struct Slider {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t uiUniqueID;
 };
 
-extern "C" Cls* BGSCharacterMorph_Slider_ctor(Cls* self, uint32_t value)
+extern "C" Slider* BGSCharacterMorph_Slider_ctor(Slider* self, uint32_t value)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     int i = 1;
@@ -9676,7 +9676,7 @@ extern "C" Cls* BGSCharacterMorph_Slider_ctor(Cls* self, uint32_t value)
         p += 8;
         --i;
     } while (i >= 0);
-    self->unk10 = value;
+    self->uiUniqueID = value;
     return self;
 }
 }   // namespace ns_BGSCharacterMorph_Slider_ctor
@@ -10405,21 +10405,21 @@ struct Object
     Base base;
 };
 
-struct String
+struct BSFixedString
 {
-    void* unk00;
+    void* pData;
 };
 
-struct Owner
+struct LoadedSubGraphData
 {
-    Object first;
-    Object second;
-    String string;
-    uint64_t unk48;
+    Object ActorKeywordA;
+    Object TargetKeywordsA;
+    BSFixedString cGraphName;
+    uint64_t AnimationPathsA_pScrapHeap;
 };
 
 void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(void* field);
-void BSFixedString_dtor(String* str);
+void BSFixedString_dtor(BSFixedString* str);
 void BSScrapArrayAllocator_Deallocate(Object* array);
 void BSTArrayBase_dtor(Base* base);
 
@@ -10432,14 +10432,14 @@ static inline void ClearArray(Object* array)
     }
 }
 
-void LoadedSubGraphData_dtor(Owner* owner)
+void LoadedSubGraphData_dtor(LoadedSubGraphData* owner)
 {
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(&owner->unk48);
-    BSFixedString_dtor(&owner->string);
-    ClearArray(&owner->second);
-    BSTArrayBase_dtor(&owner->second.base);
-    ClearArray(&owner->first);
-    BSTArrayBase_dtor(&owner->first.base);
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(&owner->AnimationPathsA_pScrapHeap);
+    BSFixedString_dtor(&owner->cGraphName);
+    ClearArray(&owner->TargetKeywordsA);
+    BSTArrayBase_dtor(&owner->TargetKeywordsA.base);
+    ClearArray(&owner->ActorKeywordA);
+    BSTArrayBase_dtor(&owner->ActorKeywordA.base);
 }
 }   // namespace ns_LoadedSubGraphData_dtor
 
@@ -10451,7 +10451,7 @@ void BSFixedStringCS_dtor(FixedString* string);
 void BSFixedString_dtor(void* member);
 
 // A named entry: the name, then its data.
-struct NamedEntry {
+struct Preset {
     FixedString name;  // 00
     char data[8];               // 08
 
@@ -10459,7 +10459,7 @@ struct NamedEntry {
 };
 
 // Destructor: destroy the data, then the name.
-void NamedEntry::BGSCharacterMorph_Preset_dtor()
+void Preset::BGSCharacterMorph_Preset_dtor()
 {
     BSFixedString_dtor(data);
     BSFixedStringCS_dtor(&name);
@@ -11529,16 +11529,16 @@ namespace ns_BSTArray_TESRace_MOVEMENT_SPEED_OVERRIDE_BSTArrayHeapAllocator_Add 
 // src: PC_PDB_2019 0x14060e440
 // src: reasoned from disassembly and shared BSTArray RTTI
 
-struct LocalM { void* pMoveType; float s[7][4]; };
+struct MOVEMENT_SPEED_OVERRIDE { void* pMoveType; float s[7][4]; };
 struct LocalA : public BSTArrayHeapAllocator { BSTArrayBase base; };
 
-uint32_t BSTArray_TESRace_MOVEMENT_SPEED_OVERRIDE_BSTArrayHeapAllocator_Add(LocalA* arr, LocalM const* aValue)
+uint32_t BSTArray_TESRace_MOVEMENT_SPEED_OVERRIDE_BSTArrayHeapAllocator_Add(LocalA* arr, MOVEMENT_SPEED_OVERRIDE const* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(arr);
-    uint32_t index = arr->base.AddUninitialized(functor, arr->capacity, sizeof(LocalM));
+    uint32_t index = arr->base.AddUninitialized(functor, arr->capacity, sizeof(MOVEMENT_SPEED_OVERRIDE));
     if (index != 0xffffffff)
     {
-        LocalM* pEntry = (LocalM*)arr->data + index;
+        MOVEMENT_SPEED_OVERRIDE* pEntry = (MOVEMENT_SPEED_OVERRIDE*)arr->data + index;
         if (pEntry)
         {
             pEntry->pMoveType = aValue->pMoveType;
@@ -11566,7 +11566,7 @@ struct BSTArrayAllocatorFunctor_Heap {
     void* m_o08;
 };
 
-struct Elem {
+struct Preset {
     uint64_t m_o00;
     uint64_t m_o08;
     uint64_t m_o10;
@@ -11576,20 +11576,20 @@ struct Elem {
 };
 
 struct Array {
-    Elem* m_o00;
+    Preset* m_o00;
     uint32_t m_o08;
     uint32_t m_o0c;
     uint8_t m_o10[8];
 };
 
-uint32_t BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_Add(Array* pThis, const Elem* pItem) {
+uint32_t BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_Add(Array* pThis, const Preset* pItem) {
     BSTArrayAllocatorFunctor_Heap functor;
     functor.m_o00 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o08 = pThis;
     uint32_t idx = BSTArrayBase_AddUninitialized(pThis->m_o10, &functor, pThis->m_o08, 0x20);
     functor.m_o00 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != (uint32_t)-1) {
-        Elem* pElem = &pThis->m_o00[(uint64_t)idx];
+        Preset* pElem = &pThis->m_o00[(uint64_t)idx];
         if (pElem) {
             BSFixedStringCS_ctor_2(&pElem->m_o00, &pItem->m_o00);
             BSFixedString_ctor_2(&pElem->m_o08, &pItem->m_o08);
@@ -11609,17 +11609,17 @@ struct Array : public BSTArrayHeapAllocator
     BSTArrayBase base;
 };
 
-struct Owner
+struct FacialBoneRegion
 {
     char pad00[0x70];
-    Array values;     // 0x70
+    Array AssociatedMorphSlidersA;     // 0x70
 
     void BGSCharacterMorph_FacialBoneRegion_AddAssociatedMorphSlider(uint32_t value);
 };
 
-void Owner::BGSCharacterMorph_FacialBoneRegion_AddAssociatedMorphSlider(uint32_t value)
+void FacialBoneRegion::BGSCharacterMorph_FacialBoneRegion_AddAssociatedMorphSlider(uint32_t value)
 {
-    Array* array = &values;
+    Array* array = &AssociatedMorphSlidersA;
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(uint32_t));
@@ -12762,9 +12762,9 @@ extern "C" void* TESRace_GetFormEditorID(void* self)
 
 // @f4 0x14060f5e0
 namespace ns_TESRace_GetFormEditorIDLength {
-struct Object;
+struct TESRace;
 
-struct Object
+struct TESRace
 {
     uint8_t pad0[0x3a0];
     unsigned char m8; // +0x8
@@ -12772,7 +12772,7 @@ struct Object
 
 void BSFixedString_QLength(void*);
 
-void TESRace_GetFormEditorIDLength(Object* apArg1)
+void TESRace_GetFormEditorIDLength(TESRace* apArg1)
 {
     BSFixedString_QLength(&apArg1->m8);
 }
@@ -12818,7 +12818,7 @@ int64_t BSTArray_GetIndex_BGSCharacterMorph(uintptr_t rcx, uintptr_t rdx)
 
 // @f4 0x14060f620
 namespace ns_BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast {
-struct BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast_Entry
+struct EquipSlotData
 {
     uint8_t data[0x10];
 };
@@ -12826,14 +12826,14 @@ struct BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast_Entry
 // Reasoned: a BSTArray (data at 0x00, size at 0x10); its last entry.
 struct BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast_Array
 {
-    BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast_Entry* BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast();
+    EquipSlotData* BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast();
 
-    BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast_Entry* data;     // 0x00
+    EquipSlotData* data;     // 0x00
     uint64_t      capacity; // 0x08
     uint32_t      size;     // 0x10
 };
 
-BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast_Entry* BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast_Array::BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast()
+EquipSlotData* BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast_Array::BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast()
 {
     return &data[size - 1];
 }
@@ -13043,17 +13043,17 @@ OBJECT_TYPE GetObjectType(const TESRaceObjectFactory*)
 // @f4 0x14060f7e0
 namespace ns_BGSBodyPart_GetOnCrippleDecalCount {
 // An object with a byte flag at offset 0x11E.
-struct Object {
+struct BGSBodyPart {
     uint8_t unk000[0x11E];
-    bool unk11E;
+    bool Data_cOnCrippleDecalCount;
 
     bool BGSBodyPart_GetOnCrippleDecalCount();
 };
 
 // Returns the byte flag at 0x11E.
-bool Object::BGSBodyPart_GetOnCrippleDecalCount()
+bool BGSBodyPart::BGSBodyPart_GetOnCrippleDecalCount()
 {
-    return unk11E;
+    return Data_cOnCrippleDecalCount;
 }
 }   // namespace ns_BGSBodyPart_GetOnCrippleDecalCount
 
@@ -13281,13 +13281,13 @@ void BSTScatterTableKernel_NoOpFunctor_TransformMinMax()
 
 // @f4 0x14060fc00
 namespace ns_AnimationClipDataSingleton_AnimationClipData_QAnimData {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+struct AnimationClipData {
+    uint64_t pClipData;
+    void* pAnimData;
 };
 
-void* AnimationClipDataSingleton_AnimationClipData_QAnimData(UnkObject* self) {
-    return self->unk08;
+void* AnimationClipDataSingleton_AnimationClipData_QAnimData(AnimationClipData* self) {
+    return self->pAnimData;
 }
 }   // namespace ns_AnimationClipDataSingleton_AnimationClipData_QAnimData
 
@@ -13295,18 +13295,18 @@ void* AnimationClipDataSingleton_AnimationClipData_QAnimData(UnkObject* self) {
 namespace ns_BGSAttackData_QAttackChance {
 // The object whose float value this accessor exposes; only the fields before
 // the returned one are named here.
-struct UnkFloatSource
+struct BGSAttackData
 {
     void* vtable;      // 00
     uint64_t unk08;    // 08
-    uint64_t unk10;    // 10
-    uint32_t unk18;    // 18
-    float unk1C;       // 1C
+    uint64_t Event;    // 10
+    uint32_t Data_fDamageMult;    // 18
+    float Data_fAttackChance;       // 1C
 };
 
-float BGSAttackData_QAttackChance(UnkFloatSource* self)
+float BGSAttackData_QAttackChance(BGSAttackData* self)
 {
-    return self->unk1C;
+    return self->Data_fAttackChance;
 }
 }   // namespace ns_BGSAttackData_QAttackChance
 
@@ -13323,99 +13323,99 @@ void* FixedStrings_QAttackWinStart()
 
 // @f4 0x14060fc30
 namespace ns_BGSBodyPart_QBloodImpactMaterial {
-struct Obj {
+struct BGSBodyPart {
     char m_pad_0x0[0x130];
-    void* m_value;
+    void* pBloodImpactMaterial;
 };
 
-void* BGSBodyPart_QBloodImpactMaterial(Obj* self) { return self->m_value; }
+void* BGSBodyPart_QBloodImpactMaterial(BGSBodyPart* self) { return self->pBloodImpactMaterial; }
 }   // namespace ns_BGSBodyPart_QBloodImpactMaterial
 
 // @f4 0x14060fc40
 namespace ns_BGSCharacterMorph_FacialBoneRegion_QBoneMinMaxMap {
-struct UnkObject {
+struct FacialBoneRegion {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Name;
+    uint64_t cAssociatedMorphGroupName;
     uint64_t unk38;
     uint8_t unk40;
 };
 
-void* BGSCharacterMorph_FacialBoneRegion_QBoneMinMaxMap(UnkObject* self) {
+void* BGSCharacterMorph_FacialBoneRegion_QBoneMinMaxMap(FacialBoneRegion* self) {
     return &self->unk40;
 }
 }   // namespace ns_BGSCharacterMorph_FacialBoneRegion_QBoneMinMaxMap
 
 // @f4 0x14060fc50
 namespace ns_BGSMovementType_QDefaultMaxSpeeds {
-struct UnkObject {
+struct BGSMovementType {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MovementTypeData_TypeName;
     uint8_t unk28;
 };
 
-void* BGSMovementType_QDefaultMaxSpeeds(UnkObject* self) {
+void* BGSMovementType_QDefaultMaxSpeeds(BGSMovementType* self) {
     return &self->unk28;
 }
 }   // namespace ns_BGSMovementType_QDefaultMaxSpeeds
 
 // @f4 0x14060fc60
 namespace ns_BGSBodyPart_QDismemberBloodArt {
-struct Obj {
+struct BGSBodyPart {
     char m_pad_0x0[0x128];
-    void* m_value;
+    void* pDismemberBlood;
 };
 
-void* BGSBodyPart_QDismemberBloodArt(Obj* self) { return self->m_value; }
+void* BGSBodyPart_QDismemberBloodArt(BGSBodyPart* self) { return self->pDismemberBlood; }
 }   // namespace ns_BGSBodyPart_QDismemberBloodArt
 
 // @f4 0x14060fc70
 namespace ns_BoundAnimationData_QDuration {
 // The object whose float value this accessor exposes; only the fields before
 // the returned one are named here.
-struct UnkFloatSource
+struct BoundAnimationData
 {
     void* vtable;      // 00
-    uint64_t unk08;    // 08
+    uint64_t Translation_InterpolatorDataA;    // 08
     uint64_t unk10;    // 10
-    uint64_t unk18;    // 18
+    uint64_t Rotation_InterpolatorDataA;    // 18
     uint64_t unk20;    // 20
-    uint64_t unk28;    // 28
-    float unk30;       // 30
+    uint64_t AnimationFilepath;    // 28
+    float Duration;       // 30
 };
 
-float BoundAnimationData_QDuration(UnkFloatSource* self)
+float BoundAnimationData_QDuration(BoundAnimationData* self)
 {
-    return self->unk30;
+    return self->Duration;
 }
 }   // namespace ns_BoundAnimationData_QDuration
 
 // @f4 0x14060fc80
 namespace ns_BGSAttackData_QFlag {
-struct Record
+struct BGSAttackData
 {
     unsigned int unk00;
     unsigned int unk04;
-    unsigned int unk08;
+    unsigned int m_uiRefCount;
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
+    unsigned int Data_fDamageMult;
+    unsigned int Data_fAttackChance;
     unsigned int unk20;
     unsigned int unk24;
-    unsigned int unk28;
+    unsigned int Data_uiFlags;
 };
-bool BGSAttackData_QFlag(const Record* record, unsigned int mask)
+bool BGSAttackData_QFlag(const BGSAttackData* record, unsigned int mask)
 {
-    return (record->unk28 & mask) != 0;
+    return (record->Data_uiFlags & mask) != 0;
 }
 }   // namespace ns_BGSAttackData_QFlag
 
@@ -13440,13 +13440,13 @@ float BGSMovementType_QFloatHeight(void* object)
 // @f4 0x14060fcb0
 namespace ns_BGSCharacterMorph_Slider_QID {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct Slider {
     uint8_t unknown0[16];
-    int value;
+    int uiUniqueID;
 };
 
 // Reads the value through argument 1.
-int BGSCharacterMorph_Slider_QID(Owner* p) { return p->value; }
+int BGSCharacterMorph_Slider_QID(Slider* p) { return p->uiUniqueID; }
 }   // namespace ns_BGSCharacterMorph_Slider_QID
 
 // @f4 0x14060fcc0
@@ -14374,13 +14374,13 @@ namespace ns_BGSCharacterMorph_FacialBoneRegion_RemoveAllBones {
 extern "C" void BSTScatterTableKernel_NoOpFunctor_TransformMinMax(void* self, void* other);
 extern "C" void BSFixedString_dtor(void* self);
 
-struct Cls {
+struct FacialBoneRegion {
     uint8_t unk00[0x4c];
-    uint32_t count;
-    uint32_t unk50;
-    uint32_t unk54;
+    uint32_t BoneMinMaxMap_uiSize;
+    uint32_t BoneMinMaxMap_uiFree;
+    uint32_t BoneMinMaxMap_uiLastFree;
     uint8_t unk58[0x10];
-    void* data;
+    void* BoneMinMaxMap_pTable;
 };
 
 struct Elem {
@@ -14389,11 +14389,11 @@ struct Elem {
     void* unk10;
 };
 
-extern "C" void BGSCharacterMorph_FacialBoneRegion_RemoveAllBones(Cls* self)
+extern "C" void BGSCharacterMorph_FacialBoneRegion_RemoveAllBones(FacialBoneRegion* self)
 {
-    Elem* rbx = static_cast<Elem*>(self->data);
+    Elem* rbx = static_cast<Elem*>(self->BoneMinMaxMap_pTable);
     if (rbx != nullptr) {
-        uint32_t edi = self->count;
+        uint32_t edi = self->BoneMinMaxMap_uiSize;
         if (edi != 0) {
             do {
                 --edi;
@@ -14406,11 +14406,11 @@ extern "C" void BGSCharacterMorph_FacialBoneRegion_RemoveAllBones(Cls* self)
             } while (edi != 0);
         }
     } else {
-        self->count = 0;
+        self->BoneMinMaxMap_uiSize = 0;
     }
-    uint32_t eax = self->count;
-    self->unk50 = eax;
-    self->unk54 = eax;
+    uint32_t eax = self->BoneMinMaxMap_uiSize;
+    self->BoneMinMaxMap_uiFree = eax;
+    self->BoneMinMaxMap_uiLastFree = eax;
 }
 }   // namespace ns_BGSCharacterMorph_FacialBoneRegion_RemoveAllBones
 
@@ -14896,9 +14896,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* MemoryManager_Instance_cbuffer;
 
 struct FaceData { uint8_t pad[0x50]; float a, b, c; };
-struct Race { uint8_t pad[0x698]; FaceData* slots[2]; };
+struct TESRace { uint8_t pad[0x698]; FaceData* slots[2]; };
 
-void TESRace_SetNeckFatAdjustmentScales(Race* self, int32_t sex, const NiPoint3& scales)
+void TESRace_SetNeckFatAdjustmentScales(TESRace* self, int32_t sex, const NiPoint3& scales)
 {
     FaceData* d = self->slots[sex];
     if (!d) {

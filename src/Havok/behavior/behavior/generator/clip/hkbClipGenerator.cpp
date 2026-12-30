@@ -604,14 +604,14 @@ void hkbClipGenerator::setLocalTime(const hkbContext& context, hkReal seconds)
 
 // @f4 0x1418ac5f0
 namespace ns_hkbClipGenerator_setAnimationControl {
-struct Object;
+struct hkbClipGenerator;
 
-struct Object
+struct hkbClipGenerator
 {
     uint8_t pad0[0xbc];
-    short mbc; // +0xbc
+    short m_animationBindingIndex; // +0xbc
     uint8_t padbe[0x12];
-    void* md0; // +0xd0
+    void* m_animationControl; // +0xd0
 };
 
 struct HkReferencedObject
@@ -657,19 +657,19 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbClipGenerator_setAnimationControl(Object* apArg1, void* apArg2)
+void hkbClipGenerator_setAnimationControl(hkbClipGenerator* apArg1, void* apArg2)
 {
     if (apArg2)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->md0)
+    if (apArg1->m_animationControl)
     {
-        auto t1 = apArg1->md0;
+        auto t1 = apArg1->m_animationControl;
         HkRemoveReference(t1);
     }
-    (&apArg1->md0)[0] = apArg2;
-    apArg1->mbc = 0xffffu;
+    (&apArg1->m_animationControl)[0] = apArg2;
+    apArg1->m_animationBindingIndex = 0xffffu;
 }
 }   // namespace ns_hkbClipGenerator_setAnimationControl
 
@@ -827,18 +827,18 @@ void hkbClipGenerator::setLocalLocalTime(float localTime)
 
 // @f4 0x1418acc80
 namespace ns_hkbClipGenerator_getLocalLocalTime {
-struct Object;
+struct hkbClipGenerator;
 
-struct Object
+struct hkbClipGenerator
 {
     uint8_t pad0[0x140];
-    float m140; // +0x140
+    float m_localTime; // +0x140
 };
 
 
-float hkbClipGenerator_getLocalLocalTime(Object* apArg1)
+float hkbClipGenerator_getLocalLocalTime(hkbClipGenerator* apArg1)
 {
-    return apArg1->m140;
+    return apArg1->m_localTime;
 }
 }   // namespace ns_hkbClipGenerator_getLocalLocalTime
 
@@ -2341,28 +2341,28 @@ extern float real_3f800000;
 
 float hkbClipGenerator_getDurationLocalTime(void* self);
 
-struct ScaleObject
+struct hkbClipGenerator
 {
     uint8_t unk00[0xb0];
-    float scale;
-    float divisor;
+    float m_playbackSpeed;
+    float m_enforcedDuration;
     uint8_t unkB8[0xbe - 0xb8];
-    uint8_t mode;
+    uint8_t m_mode;
     uint8_t unkBF[0x152 - 0xbf];
-    uint8_t negate;
+    uint8_t m_pingPongBackward;
 };
 
-float hkbClipGenerator_computeSpeed(ScaleObject* self)
+float hkbClipGenerator_computeSpeed(hkbClipGenerator* self)
 {
     float ratio = hkbClipGenerator_getDurationLocalTime(self);
-    if (ratio > 0.0f && self->divisor > 0.0f)
-        ratio /= self->divisor;
+    if (ratio > 0.0f && self->m_enforcedDuration > 0.0f)
+        ratio /= self->m_enforcedDuration;
     else
         ratio = real_3f800000;
 
-    float result = ratio * self->scale;
+    float result = ratio * self->m_playbackSpeed;
 
-    if (self->mode == 3 && self->negate != 0)
+    if (self->m_mode == 3 && self->m_pingPongBackward != 0)
         result = -result;
 
     return result;
@@ -2547,18 +2547,18 @@ void hkbClipGenerator::sortTriggers()
 
 // @f4 0x1418ae060
 namespace ns_hkbClipGenerator_deactivateInternal {
-struct Object;
+struct hkbClipGenerator;
 
-struct Object
+struct hkbClipGenerator
 {
     uint8_t pad0[0x151];
-    unsigned char m151; // +0x151
+    unsigned char m_ignoreStartTime; // +0x151
 };
 
 
-void hkbClipGenerator_deactivateInternal(Object* apArg1)
+void hkbClipGenerator_deactivateInternal(hkbClipGenerator* apArg1)
 {
-    apArg1->m151 = 0;
+    apArg1->m_ignoreStartTime = 0;
 }
 }   // namespace ns_hkbClipGenerator_deactivateInternal
 
@@ -2566,45 +2566,45 @@ void hkbClipGenerator_deactivateInternal(Object* apArg1)
 namespace ns_hkbClipGenerator_checkAtEnd {
 struct ScaleObject;
 
-struct SubObject
+struct hkaDefaultAnimationControl
 {
     uint8_t unk00[0x9c];
-    float threshold;
+    float m_cropStartAmountLocalTime;
 };
 
-struct State
+struct hkbClipGenerator
 {
     uint8_t unk00[0xd0];
-    SubObject* subObject;
+    hkaDefaultAnimationControl* m_animationControl;
     uint8_t unkD8[0x68];
-    float bound;
+    float m_localTime;
     uint8_t unk144[0xc];
-    bool active;
+    bool m_atEnd;
 };
 float hkbClipGenerator_computeSpeed(ScaleObject*);
 
-void hkbClipGenerator_checkAtEnd(State* state)
+void hkbClipGenerator_checkAtEnd(hkbClipGenerator* state)
 {
-    if (!state->active)
+    if (!state->m_atEnd)
         return;
 
     float value = hkbClipGenerator_computeSpeed(reinterpret_cast<ScaleObject*>(state));
-    float threshold = state->subObject->threshold;
-    if (threshold >= state->bound)
-        state->active = !(value > 0.0f);
+    float threshold = state->m_animationControl->m_cropStartAmountLocalTime;
+    if (threshold >= state->m_localTime)
+        state->m_atEnd = !(value > 0.0f);
     else
-        state->active = (value >= 0.0f);
+        state->m_atEnd = (value >= 0.0f);
 }
 }   // namespace ns_hkbClipGenerator_checkAtEnd
 
 // @f4 0x1418ae0e0
 namespace ns_hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation {
-struct Obj
+struct hkbClipGenerator
 {
     void hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation();
 };
 
-void Obj::hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation()
+void hkbClipGenerator::hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation()
 {
 }
 }   // namespace ns_hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation
@@ -2842,16 +2842,16 @@ template void hkArrayUtil::destruct<ClipTrigger>(ClipTrigger* p, int n, hkTrait:
 
 // @f4 0x1418aebf0
 namespace ns_hkbClipTrigger_ctor_hkbClipGenerator {
-struct Object;
+struct hkbClipTrigger;
 struct Object2;
 
-struct Object
+struct hkbClipTrigger
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
-    int m8; // +0x8
+    int m_event_m_id; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* m_event_m_payload; // +0x10
     unsigned char m18; // +0x18
     unsigned char m19; // +0x19
     unsigned char m1a; // +0x1a
@@ -2903,17 +2903,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, Object* apArg2)
+void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, hkbClipTrigger* apArg2)
 {
     apArg1->m0 = apArg2->m0;
-    int value = apArg2->m8;
+    int value = apArg2->m_event_m_id;
     apArg1->m10 = 0;
     apArg1->m8 = value;
-    void* value3 = apArg2->m10;
-    if (apArg2->m10 != 0)
+    void* value3 = apArg2->m_event_m_payload;
+    if (apArg2->m_event_m_payload != 0)
     {
-        void* value2 = apArg2->m10;
-        HkAddReference(apArg2->m10);
+        void* value2 = apArg2->m_event_m_payload;
+        HkAddReference(apArg2->m_event_m_payload);
         value3 = value2;
     }
     if (apArg1->m10 != 0)
@@ -2930,26 +2930,26 @@ void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, Object* apArg2)
 
 // @f4 0x1418aecc0
 namespace ns_hkbClipTrigger_ctor_float {
-struct Object;
-struct Object2;
+struct hkbClipTrigger;
+struct hkbEventBase;
 
-struct Object
+struct hkbClipTrigger
 {
-    float m0;
+    float m_localTime;
     uint8_t pad4[0x4];
-    int m8;
+    int m_event_m_id;
     uint8_t padc[0x4];
-    void* m10;
-    unsigned char m18;
-    unsigned char m19;
-    unsigned char m1a;
+    void* m_event_m_payload;
+    unsigned char m_relativeToEndOfClip;
+    unsigned char m_acyclic;
+    unsigned char m_isAnnotation;
 };
 
-struct Object2
+struct hkbEventBase
 {
-    int m0;
+    int m_id;
     uint8_t pad4[0x4];
-    void* m8;
+    void* m_payload;
 };
 
 static inline void HkAddReference(void* p)
@@ -2986,27 +2986,27 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkbClipTrigger_ctor_float(Object* apArg1, float apArg2, Object2* apArg3, unsigned char apArg4, unsigned char apArg5, unsigned char apArg6)
+hkbClipTrigger* hkbClipTrigger_ctor_float(hkbClipTrigger* apArg1, float apArg2, hkbEventBase* apArg3, unsigned char apArg4, unsigned char apArg5, unsigned char apArg6)
 {
-    apArg1->m0 = apArg2;
-    int value = apArg3->m0;
-    apArg1->m10 = 0;
-    apArg1->m8 = value;
-    void* value3 = apArg3->m8;
-    if (apArg3->m8 != 0)
+    apArg1->m_localTime = apArg2;
+    int value = apArg3->m_id;
+    apArg1->m_event_m_payload = 0;
+    apArg1->m_event_m_id = value;
+    void* value3 = apArg3->m_payload;
+    if (apArg3->m_payload != 0)
     {
-        void* value2 = apArg3->m8;
-        HkAddReference(apArg3->m8);
+        void* value2 = apArg3->m_payload;
+        HkAddReference(apArg3->m_payload);
         value3 = value2;
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->m_event_m_payload != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_event_m_payload);
     }
-    apArg1->m10 = value3;
-    (&apArg1->m18)[0] = apArg4;
-    apArg1->m19 = apArg5;
-    apArg1->m1a = apArg6;
+    apArg1->m_event_m_payload = value3;
+    (&apArg1->m_relativeToEndOfClip)[0] = apArg4;
+    apArg1->m_acyclic = apArg5;
+    apArg1->m_isAnnotation = apArg6;
     return apArg1;
 }
 }   // namespace ns_hkbClipTrigger_ctor_float
@@ -4419,20 +4419,20 @@ template class hkArray<hkbClipTrigger, hkContainerHeapAllocator>;
 namespace ns_hkbClipGenerator_getEndOfClipLocalTime {
 float hkbClipGenerator_getDurationLocalTime(void* object);
 
-struct Data {
+struct hkaDefaultAnimationControl {
     char unk00[0x9c];
-    float bonus;  // 9c
+    float m_cropStartAmountLocalTime;  // 9c
 };
 
-struct Object {
+struct hkbClipGenerator {
     char unk00[0xd0];
-    Data* data;  // d0
+    hkaDefaultAnimationControl* m_animationControl;  // d0
 };
 
 // src: reasoned; hkbClipGenerator_getDurationLocalTime's value plus the data +0x9c bonus. Name unknown.
-float hkbClipGenerator_getEndOfClipLocalTime(Object* object)
+float hkbClipGenerator_getEndOfClipLocalTime(hkbClipGenerator* object)
 {
-    return hkbClipGenerator_getDurationLocalTime(object) + object->data->bonus;
+    return hkbClipGenerator_getDurationLocalTime(object) + object->m_animationControl->m_cropStartAmountLocalTime;
 }
 }   // namespace ns_hkbClipGenerator_getEndOfClipLocalTime
 
@@ -4447,19 +4447,19 @@ struct Cls {
     uint32_t capacity;
 };
 
-struct Src {
-    uint32_t unk00;
+struct hkbClipTrigger {
+    uint32_t m_localTime;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_event_m_id;
     uint32_t unk0c;
-    void* unk10;
-    uint8_t unk18;
-    uint8_t unk19;
-    uint8_t unk1a;
+    void* m_event_m_payload;
+    uint8_t m_relativeToEndOfClip;
+    uint8_t m_acyclic;
+    uint8_t m_isAnnotation;
 };
 
 
-extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* self, Src* src)
+extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* self, hkbClipTrigger* src)
 {
     uint32_t cap = self->capacity & 0x3fffffff;
     if (self->size == cap) {
@@ -4467,10 +4467,10 @@ extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* se
     }
     uint8_t* slot = reinterpret_cast<uint8_t*>(self->data) + (static_cast<int64_t>(self->size) << 5);
     if (slot != nullptr) {
-        *reinterpret_cast<uint32_t*>(slot) = src->unk00;
-        *reinterpret_cast<uint32_t*>(slot + 8) = src->unk08;
+        *reinterpret_cast<uint32_t*>(slot) = src->m_localTime;
+        *reinterpret_cast<uint32_t*>(slot + 8) = src->m_event_m_id;
         *reinterpret_cast<void**>(slot + 0x10) = nullptr;
-        void* rsi = src->unk10;
+        void* rsi = src->m_event_m_payload;
         if (rsi != nullptr && *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(rsi) + 0xa) != 0) {
             RefCounted* rc = reinterpret_cast<RefCounted*>(rsi);
             long old;
@@ -4500,9 +4500,9 @@ extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* se
             }
         }
         *reinterpret_cast<void**>(slot + 0x10) = rsi;
-        *reinterpret_cast<uint8_t*>(slot + 0x18) = src->unk18;
-        *reinterpret_cast<uint8_t*>(slot + 0x19) = src->unk19;
-        *reinterpret_cast<uint8_t*>(slot + 0x1a) = src->unk1a;
+        *reinterpret_cast<uint8_t*>(slot + 0x18) = src->m_relativeToEndOfClip;
+        *reinterpret_cast<uint8_t*>(slot + 0x19) = src->m_acyclic;
+        *reinterpret_cast<uint8_t*>(slot + 0x1a) = src->m_isAnnotation;
     }
     self->size++;
 }
@@ -4512,17 +4512,17 @@ extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* se
 namespace ns_hkRefPtr_hkaAnimation_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkaAnimation
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkaAnimation();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -4531,18 +4531,18 @@ public:
     };
 };
 
-void hkRefPtr_hkaAnimation_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkaAnimation_setAndDontIncrementRefCount(hkaAnimation** slot, hkaAnimation* object)
 {
-    RefCountedObject* old = *slot;
+    hkaAnimation* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -4554,17 +4554,17 @@ void hkRefPtr_hkaAnimation_setAndDontIncrementRefCount(RefCountedObject** slot, 
 namespace ns_hkRefPtr_hkaAnimationBinding_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkaAnimationBinding
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkaAnimationBinding();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -4573,18 +4573,18 @@ public:
     };
 };
 
-void hkRefPtr_hkaAnimationBinding_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkaAnimationBinding_setAndDontIncrementRefCount(hkaAnimationBinding** slot, hkaAnimationBinding* object)
 {
-    RefCountedObject* old = *slot;
+    hkaAnimationBinding* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -4596,17 +4596,17 @@ void hkRefPtr_hkaAnimationBinding_setAndDontIncrementRefCount(RefCountedObject**
 namespace ns_hkRefPtr_hkaDefaultAnimationControl_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkaDefaultAnimationControl
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkaDefaultAnimationControl();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -4615,18 +4615,18 @@ public:
     };
 };
 
-void hkRefPtr_hkaDefaultAnimationControl_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkaDefaultAnimationControl_setAndDontIncrementRefCount(hkaDefaultAnimationControl** slot, hkaDefaultAnimationControl* object)
 {
-    RefCountedObject* old = *slot;
+    hkaDefaultAnimationControl* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -4638,17 +4638,17 @@ void hkRefPtr_hkaDefaultAnimationControl_setAndDontIncrementRefCount(RefCountedO
 namespace ns_hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkbClipTriggerArray
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkbClipTriggerArray();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -4657,18 +4657,18 @@ public:
     };
 };
 
-void hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount(hkbClipTriggerArray** slot, hkbClipTriggerArray* object)
 {
-    RefCountedObject* old = *slot;
+    hkbClipTriggerArray* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }

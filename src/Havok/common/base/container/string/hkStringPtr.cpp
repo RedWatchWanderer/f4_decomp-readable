@@ -15,18 +15,18 @@ Pointer* hkStringPtr_ctor(Pointer* ptr)
 
 // @f4 0x1414b0120
 namespace ns_hkStringPtr_ctor_char {
-struct Object;
+struct hkStringPtr;
 
-struct Object
+struct hkStringPtr
 {
-	unsigned __int64 u0;
+	unsigned __int64 m_stringAndFlag;
 };
 
-void assign_hkStringPtr(Object*, unsigned __int64, unsigned int);
+void assign_hkStringPtr(hkStringPtr*, unsigned __int64, unsigned int);
 
-Object* hkStringPtr_ctor_char(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+hkStringPtr* hkStringPtr_ctor_char(hkStringPtr* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	apThis->u0 = 0;
+	apThis->m_stringAndFlag = 0;
 	assign_hkStringPtr(apThis, auiArg1, (unsigned int)auiArg2 | 0xffffffff);
 	return apThis;
 }
@@ -35,16 +35,16 @@ Object* hkStringPtr_ctor_char(Object* apThis, unsigned __int64 auiArg1, unsigned
 // @f4 0x1414b0150
 namespace ns_hkStringPtr_ctor_int {
 // src: reasoned layout: a pointer cleared before assign_hkStringPtr runs
-struct Object {
-    void* value;  // 00
+struct hkStringPtr {
+    void* m_stringAndFlag;  // 00
 };
 
 void assign_hkStringPtr(void* object, void* a, int count);
 
 // src: reasoned; clears the pointer, calls assign_hkStringPtr with the other arguments, returns the object. Name unknown.
-Object* hkStringPtr_ctor_int(Object* object, void* a, int count)
+hkStringPtr* hkStringPtr_ctor_int(hkStringPtr* object, void* a, int count)
 {
-    object->value = 0;
+    object->m_stringAndFlag = 0;
     assign_hkStringPtr(object, a, count);
     return object;
 }
@@ -112,12 +112,12 @@ namespace ns_hkStringPtr_getLength {
 void* hkString_strLen(void* object);
 
 // src: reasoned layout: a tagged pointer (bit 0 is a flag)
-struct Tagged {
+struct hkStringPtr {
     unsigned long long bits;  // 00
 };
 
 // src: reasoned; hkString_strLen on the untagged pointer, or null. Name unknown.
-void* hkStringPtr_getLength(const Tagged* tagged)
+void* hkStringPtr_getLength(const hkStringPtr* tagged)
 {
     void* p = (void*)(tagged->bits & ~1ull);
     if (p) {
@@ -139,15 +139,15 @@ void hkStringPtr_set(void)
 // @f4 0x1414b03c0
 namespace ns_hkStringPtr_setPointerAligned {
 // Reference-counted pointer slot: bit 0 of the stored word marks a threaded reference.
-struct RefPtrSlot {
+struct hkStringPtr {
     uintptr_t value;
 };
 
 // Releases the slot's current reference (delta -1) before the slot is overwritten.
-void assign_hkStringPtr(RefPtrSlot* slot, void* value, int delta);
+void assign_hkStringPtr(hkStringPtr* slot, void* value, int delta);
 
 // Assigns a new reference to the slot, dropping the previous one.
-void hkStringPtr_setPointerAligned(RefPtrSlot* slot, uintptr_t value)
+void hkStringPtr_setPointerAligned(hkStringPtr* slot, uintptr_t value)
 {
     if ((slot->value & ~(uintptr_t)1) == value)
         return;

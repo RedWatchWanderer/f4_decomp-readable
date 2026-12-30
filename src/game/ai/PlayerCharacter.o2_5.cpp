@@ -91,7 +91,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: modding community (NiRefObject: the reference count at +8; slot 0 the scalar deleting destructor)
-class PlayerCreatedObject {
+class BShkbAnimationGraph {
 public:
     virtual void DeletingDestructor(uint32_t flags);  // slot 0 (1 frees the memory)
 
@@ -100,11 +100,11 @@ public:
 
 // src: modding community (NiPointer: holds one reference)
 struct PlayerCreatedPointer {
-    PlayerCreatedObject* object;
+    BShkbAnimationGraph* object;
 
-    PlayerCreatedPointer& operator=(PlayerCreatedObject* other) throw()
+    PlayerCreatedPointer& operator=(BShkbAnimationGraph* other) throw()
     {
-        PlayerCreatedObject* old = object;
+        BShkbAnimationGraph* old = object;
         if (other != old) {
             if (other) {
                 _InterlockedIncrement(&other->refCount);
@@ -119,7 +119,7 @@ struct PlayerCreatedPointer {
 };
 
 class PlayerCharacterCreateView;
-PlayerCreatedObject* BShkbAnimationGraph_ctor(void* memory, PlayerCharacterCreateView* player, uint32_t flags);  // the object's constructor; returns it
+BShkbAnimationGraph* BShkbAnimationGraph_ctor(void* memory, PlayerCharacterCreateView* player, uint32_t flags);  // the object's constructor; returns it
 
 // src: RTTI (slot 7 of PlayerCharacter's vtable for its base at +0x48); the function's name is not known. Makes a new
 // 0x3D0-byte object for the player on the engine heap (16-byte aligned), stores it in the pointer and says whether it
@@ -130,7 +130,7 @@ bool PlayerCharacter_ConstructAnimationGraph(void* base, PlayerCreatedPointer* r
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x3d0, 0x10, true);
-    PlayerCreatedObject* object = memory ? BShkbAnimationGraph_ctor(memory, reinterpret_cast<PlayerCharacterCreateView*>(reinterpret_cast<char*>(base) - 0x48), 0) : 0;
+    BShkbAnimationGraph* object = memory ? BShkbAnimationGraph_ctor(memory, reinterpret_cast<PlayerCharacterCreateView*>(reinterpret_cast<char*>(base) - 0x48), 0) : 0;
     *result = object;
     return result->object != 0;
 }
@@ -285,9 +285,9 @@ void PlayerCharacter::PostCreateAnimationGraphManager(ManagerPtr& manager)
 // @f4 0x140ebffa0
 namespace ns_PlayerCharacter_PopulateGraphNodesToTarget {
 
-struct Owner {
+struct PlayerCharacter {
     uint8_t unk00[0xb30];
-    RefCounted* target;
+    RefCounted* PlayerCurrentCommandType_DataLock;
 };
 
 struct ScrapArray {
@@ -305,16 +305,16 @@ struct Functor {
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
 void BSTArrayBase_SetAllocSize(void* array, Functor* functor, uint32_t count, uint32_t mode, uint32_t itemSize);
-bool TESObjectREFR_PopulateGraphNodesToTarget(Owner* owner, ScrapArray* array);
+bool TESObjectREFR_PopulateGraphNodesToTarget(PlayerCharacter* owner, ScrapArray* array);
 void BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiNode(ScrapArray* array, RefCounted** target);
 
-bool PlayerCharacter_PopulateGraphNodesToTarget(Owner* owner, ScrapArray* array)
+bool PlayerCharacter_PopulateGraphNodesToTarget(PlayerCharacter* owner, ScrapArray* array)
 {
     uint32_t count = array->count;
     Functor functor = { &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, array };
     BSTArrayBase_SetAllocSize(&array->unk18, &functor, count, 2, 8);
     bool ok = TESObjectREFR_PopulateGraphNodesToTarget(owner, array);
-    RefCounted* target = owner->target;
+    RefCounted* target = owner->PlayerCurrentCommandType_DataLock;
     if (!target)
         return ok;
     _InterlockedIncrement(&target->refCount);
@@ -327,7 +327,7 @@ bool PlayerCharacter_PopulateGraphNodesToTarget(Owner* owner, ScrapArray* array)
 // @f4 0x140ec02e0
 namespace ns_PlayerCharacter_PreLoadAnimationGraphManager {
 // src: RTTI (.?AVPlayerCharacter@@); slot 139 takes a bool and returns an object (non-null tested)
-class PlayerCharacterEventView {
+class PlayerCharacter {
 public:
     virtual void v000();
     virtual void v001();
@@ -488,8 +488,8 @@ struct PlayerCharacterSinkView {
 class PlayerCamera;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;                              // the player camera (modding community: PlayerCamera singleton)
 bool PlayerCamera_QCameraEquals(PlayerCamera* camera, bool flag);             // a camera state query
-void PlayerCharacter_DoShow1stPerson(PlayerCharacterEventView* player, bool value);  // applies it to the player
-void PlayerCharacter_SwitchBehaviorGraph(PlayerCharacterEventView* player);             // the update when the event's value differs
+void PlayerCharacter_DoShow1stPerson(PlayerCharacter* player, bool value);  // applies it to the player
+void PlayerCharacter_SwitchBehaviorGraph(PlayerCharacter* player);             // the update when the event's value differs
 int32_t Actor_PreLoadAnimationGraphManager(PlayerCharacterSinkView* sink, PlayerEventData** event);  // the base class's handler
 
 // src: RTTI (slot 24 of PlayerCharacter's vtable for its base at +0x48); the function's name is not known. Updates the
@@ -497,7 +497,7 @@ int32_t Actor_PreLoadAnimationGraphManager(PlayerCharacterSinkView* sink, Player
 // the inverse of bit 4 at +0xDB6, then passes the event to the base handler.
 int32_t PlayerCharacter_PreLoadAnimationGraphManager(PlayerCharacterSinkView* sink, PlayerEventData** event)
 {
-    PlayerCharacterEventView* player = reinterpret_cast<PlayerCharacterEventView*>(reinterpret_cast<char*>(sink) - 0x48);
+    PlayerCharacter* player = reinterpret_cast<PlayerCharacter*>(reinterpret_cast<char*>(sink) - 0x48);
     if (player->v139(true)) {
         PlayerCharacter_DoShow1stPerson(player, PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, false));
     }
@@ -539,9 +539,9 @@ void PlayerCharacter_ModifyAnimationUpdateData(void*, Arg1* apArg1)
 
 // @f4 0x140ec0530
 namespace ns_PlayerCharacter_GetBehaviorRootNameOverrides {
-class Object;
+class PlayerCharacter;
 
-class Object
+class PlayerCharacter
 {
 
 public:
@@ -689,14 +689,14 @@ public:
 	virtual void V141();
 	virtual unsigned char V142();
 	char pad08[0x2f8];
-	unsigned __int64 u300;
+	unsigned __int64 pCurrentProcess;
 };
 
 unsigned char AIProcess_GetSubGraphIdleManagerRoots(unsigned __int64, unsigned char, unsigned __int64);
 
-unsigned char PlayerCharacter_GetBehaviorRootNameOverrides(Object* apThis, unsigned __int64 auiArg1)
+unsigned char PlayerCharacter_GetBehaviorRootNameOverrides(PlayerCharacter* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 u3002 = apThis->u300;
+	unsigned __int64 u3002 = apThis->pCurrentProcess;
 	if (u3002)
 	{
 	unsigned char r0 = apThis->V142();
@@ -1152,15 +1152,15 @@ extern bool bPlayerGraphFeedback_uValue_str;
 
 extern bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(void* object);
 
-struct Object
+struct PlayerCharacter
 {
     uint8_t unknown000[0x300];
-    void* unknown300;
+    void* pCurrentProcess;
 };
 
-bool PlayerCharacter_ComputeMotionFeedbackSpeedAndDirection(Object* object)
+bool PlayerCharacter_ComputeMotionFeedbackSpeedAndDirection(PlayerCharacter* object)
 {
-    void* field = object->unknown300;
+    void* field = object->pCurrentProcess;
     if (field == nullptr)
         return false;
     if (bPlayerGraphFeedback_uValue_str)
@@ -1181,9 +1181,9 @@ extern "C" uint32_t hlastPoisoner;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void* sPoisoned_uValue_str;
 
-struct Cls {
+struct ActiveEffect {
     uint8_t unk00[0x38];
-    uint32_t unk38;
+    uint32_t hCaster;
 };
 
 struct Holder {
@@ -1191,7 +1191,7 @@ struct Holder {
     uint32_t flag;
 };
 
-extern "C" void PlayerCharacter_EffectAdded(void* self, Cls* obj)
+extern "C" void PlayerCharacter_EffectAdded(void* self, ActiveEffect* obj)
 {
     if (obj != nullptr) {
         void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x48);
@@ -1207,9 +1207,9 @@ extern "C" void PlayerCharacter_EffectAdded(void* self, Cls* obj)
                 } else {
                     eax = hlastPoisoner;
                 }
-                if (eax != obj->unk38) {
+                if (eax != obj->hCaster) {
                     SendHUDMessage_ShowHUDMessage(sPoisoned_uValue_str, 0, 1, 1);
-                    hlastPoisoner = obj->unk38;
+                    hlastPoisoner = obj->hCaster;
                 }
             }
         }
@@ -1242,16 +1242,16 @@ extern "C" void Actor_EffectRemoved(void* self);
 extern "C" void* PlayerActiveEffectChanged_QEventSource();
 extern "C" void BSTEventSource_PlayerActiveEffectChanged_Event_Notify(void* self, void* ref);
 
-struct Ref {
+struct ActiveEffect {
     void* vtable;
     volatile long refCount;
 };
 
-extern "C" void PlayerCharacter_EffectRemoved(void* self, Ref* ref)
+extern "C" void PlayerCharacter_EffectRemoved(void* self, ActiveEffect* ref)
 {
     Actor_EffectRemoved(self);
     struct {
-        Ref* ptr;
+        ActiveEffect* ptr;
         int flag;
     } local;
     local.ptr = ref;
@@ -1261,11 +1261,11 @@ extern "C" void PlayerCharacter_EffectRemoved(void* self, Ref* ref)
     local.flag = 1;
     void* obj = PlayerActiveEffectChanged_QEventSource();
     BSTEventSource_PlayerActiveEffectChanged_Event_Notify(obj, &local);
-    Ref* p = local.ptr;
+    ActiveEffect* p = local.ptr;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(p);
-            typedef void (*Fn)(Ref*, int);
+            typedef void (*Fn)(ActiveEffect*, int);
             reinterpret_cast<Fn>(vt[0])(p, 1);
         }
     }
@@ -2025,7 +2025,7 @@ void PlayerCharacter::FilterDampenedOutput(const MovementData&, MovementData& ar
 namespace ns_PlayerCharacter_ForceWalkBeforeRun {
 extern "C" bool Actor_UseScreenSpaceMovement(void* self);
 
-struct Cls {
+struct PlayerCharacter {
     void* vtable;
     uint8_t unk08[0x468];
 };
@@ -2035,9 +2035,9 @@ struct Vtbl {
     bool (__fastcall* fn470)(void* self);
 };
 
-extern "C" bool PlayerCharacter_ForceWalkBeforeRun(Cls* self)
+extern "C" bool PlayerCharacter_ForceWalkBeforeRun(PlayerCharacter* self)
 {
-    Cls* obj = reinterpret_cast<Cls*>(reinterpret_cast<uint8_t*>(self) - 0x4c0);
+    PlayerCharacter* obj = reinterpret_cast<PlayerCharacter*>(reinterpret_cast<uint8_t*>(self) - 0x4c0);
     if (Actor_UseScreenSpaceMovement(obj)) {
         Vtbl* vt = *reinterpret_cast<Vtbl**>(obj);
         if (vt->fn470(obj)) {
@@ -4190,22 +4190,22 @@ EventSource* PlayerActiveEffectChanged_QEventSource()
 // @f4 0x140ec3cb0
 namespace ns_SpellExpiredFeedback_Clear {
 // The storage of a small array: inline while the top capacity bit is set, otherwise on the heap.
-struct SmallArrayAllocator {
+struct BSTSmallArrayHeapAllocatorCore {
     uint32_t capacity;
     union {
-        void* heapData;
+        void* Buffer;
         uint8_t localData[0x20];
     };
 
-    void* GetData() { return (capacity & 0x80000000) ? localData : heapData; }
+    void* GetData() { return (capacity & 0x80000000) ? localData : Buffer; }
 };
 
 struct SmallArray {
-    SmallArrayAllocator allocator;
+    BSTSmallArrayHeapAllocatorCore allocator;
     BSTArrayBase count;
 };
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArrayAllocator* allocator);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore* allocator);
 
 extern SmallArray SpellExpiredFeedback_DataA;
 
@@ -4873,7 +4873,7 @@ int32_t PlayerCharacter_lambda_00600dc5_operator_call(void* self, void* apMuzzle
 
 // @f4 0x140ec57e0
 namespace ns_SetStartSpellFunctor {
-struct Obj;
+struct SpellItem;
 
 // Return value of the 0x400 slot.  src: reasoned name
 struct A {
@@ -4890,12 +4890,12 @@ struct B {
 // Virtual table of the object (slots 0x3d0 and 0x400).  src: reasoned name
 struct Vtbl {
     char pad000[0x3d0];
-    B* (*slot3d0)(Obj* self);       // +0x3d0
+    B* (*slot3d0)(SpellItem* self);       // +0x3d0
     char pad3d8[0x28];
-    A* (*slot400)(Obj* self);       // +0x400
+    A* (*slot400)(SpellItem* self);       // +0x400
 };
 
-struct Obj {
+struct SpellItem {
     Vtbl* vtbl;         // +0
 };
 
@@ -4917,10 +4917,10 @@ struct Iface {
 
 extern "C" Iface* pPlayer_2;
 extern "C" int32_t iPCStartSpellSkillLevel_uValue_str;
-extern "C" void Actor_AddSpell(void* iface, Obj* self);
+extern "C" void Actor_AddSpell(void* iface, SpellItem* self);
 
 // Tests the flag and distance before reporting the object.  src: reasoned name
-int SetStartSpellFunctor(Obj* self)
+int SetStartSpellFunctor(SpellItem* self)
 {
     A* a = self->vtbl->slot400(self);
     if ((a->flags & 0x20000) == 0)
@@ -5079,7 +5079,7 @@ struct ElementList
     void* GetAt(uint32_t index) const { return count > index ? items[index] : 0; }
 };
 
-struct Node
+struct NiAVObject
 {
     virtual void unk00();
     virtual void unk08();
@@ -5091,27 +5091,27 @@ struct Node
 struct Manager;
 
 Manager* BSAudioManager_QInstance();
-void BSAudioManager_FollowedObjectSwap(Manager* manager, Node* first, Node* second);
+void BSAudioManager_FollowedObjectSwap(Manager* manager, NiAVObject* first, NiAVObject* second);
 
 // The first element of the node's list, or null.
-static inline Node* FirstElement(Node* node)
+static inline NiAVObject* FirstElement(NiAVObject* node)
 {
     if (node != 0)
     {
         ElementList* list = node->unk20();
         if (list != 0)
-            return (Node*)list->GetAt(0);
+            return (NiAVObject*)list->GetAt(0);
     }
     return 0;
 }
 
 // Links the two nodes' first elements (or the nodes themselves when they have none), then the nodes.
-void SwapPlayerFollowObjects(Node* first, Node* second)
+void SwapPlayerFollowObjects(NiAVObject* first, NiAVObject* second)
 {
-    Node* secondInner = FirstElement(second);
-    Node* firstInner = FirstElement(first);
-    Node* a = secondInner ? secondInner : second;
-    Node* b = firstInner ? firstInner : first;
+    NiAVObject* secondInner = FirstElement(second);
+    NiAVObject* firstInner = FirstElement(first);
+    NiAVObject* a = secondInner ? secondInner : second;
+    NiAVObject* b = firstInner ? firstInner : first;
     BSAudioManager_FollowedObjectSwap(BSAudioManager_QInstance(), b, a);
     BSAudioManager_FollowedObjectSwap(BSAudioManager_QInstance(), first, second);
 }
@@ -5180,18 +5180,18 @@ public:
     T* pObject;
 };
 
-struct AddonTarget
+struct TESObjectLIGH
 {
     char pad[0x154];
-    unsigned int uiFlags; // +0x154
-    bool IsFlag5() const { return (uiFlags >> 5) & 1; }
+    unsigned int data_flags; // +0x154
+    bool IsFlag5() const { return (data_flags >> 5) & 1; }
 };
 
 class BGSAddonNode
 {
 public:
     char pad[0xb8];
-    AddonTarget* pTarget; // +0xb8
+    TESObjectLIGH* pTarget; // +0xb8
 };
 
 class TESDataHandler
@@ -5203,7 +5203,7 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler; // TESData
 
 struct Lambda
 {
-    AddonTarget*& rpTarget;
+    TESObjectLIGH*& rpTarget;
     NiPointer<NiNode>& rspNode;
     BSVisit::BSVisitControl operator()(NiAVObject* apObject) const;
 };
@@ -7431,22 +7431,22 @@ union RefWord {
     };
 };
 
-struct RefObject {
+struct hknpBSMouseSpringAction {
     void* typeInfo;  // 0x00
     RefWord word;    // 0x08
 };
 
 // The dynamic array of object pointers, held as a heap allocator block plus the element count.
 struct RefObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_hknpBSMouseSpringAction(RefObject* object);
+    uint32_t BSTArray_Add_hknpBSMouseSpringAction(hknpBSMouseSpringAction* object);
 };
 
 // Appends a pointer to the array, taking a handle reference on the object first.
-uint32_t RefObjectArray::BSTArray_Add_hknpBSMouseSpringAction(RefObject* object) {
+uint32_t RefObjectArray::BSTArray_Add_hknpBSMouseSpringAction(hknpBSMouseSpringAction* object) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(RefObject*));
+    uint32_t index = AddUninitialized(allocator, capacity, sizeof(hknpBSMouseSpringAction*));
     if (index != (uint32_t)-1) {
-        RefObject** slot = static_cast<RefObject**>(data) + index;
+        hknpBSMouseSpringAction** slot = static_cast<hknpBSMouseSpringAction**>(data) + index;
         if (slot) {
             if (object != 0 && object->word.handleFlags != 0) {
                 uint32_t old, next;
@@ -7910,36 +7910,36 @@ void BSTArray<MagicItem *, BSTSmallArrayHeapAllocator<32>>::ConditionalRemove<
 
 // @f4 0x140ecab10
 namespace ns_BSTArray_ConditionalRemove_lambda_f7a89a05 {
-struct Elem {
+struct BGSInstancedQuestObjective {
     uint64_t words[2];
 };
 
-extern "C" bool BGSInstancedQuestObjective_IsValid(Elem* item);
+extern "C" bool BGSInstancedQuestObjective_IsValid(BGSInstancedQuestObjective* item);
 
 struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-    Elem* Data() const { return static_cast<Elem*>(data); }
+    BGSInstancedQuestObjective* Data() const { return static_cast<BGSInstancedQuestObjective*>(data); }
 
-    Elem* RemoveFastAt(uint32_t idx) {
+    BGSInstancedQuestObjective* RemoveFastAt(uint32_t idx) {
         uint32_t count = 1;
         uint32_t remain = size - idx - 1;
         if (remain < count) {
             count = remain;
         }
-        MoveItems(data, idx, size - count, count, sizeof(Elem));
+        MoveItems(data, idx, size - count, count, sizeof(BGSInstancedQuestObjective));
         if (--size == 0) {
             return 0;
         }
         return Data() + idx;
     }
 
-    Elem* RemoveOrderedAt(uint32_t idx) {
+    BGSInstancedQuestObjective* RemoveOrderedAt(uint32_t idx) {
         if (size == 1) {
             if (data) {
                 size = 0;
                 return 0;
             }
         } else {
-            MoveItems(data, idx, idx + 1, size - idx - 1, sizeof(Elem));
+            MoveItems(data, idx, idx + 1, size - idx - 1, sizeof(BGSInstancedQuestObjective));
             --size;
         }
         if (size == 0) {
@@ -7952,7 +7952,7 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 struct EndIter {
-    Elem* ptr;
+    BGSInstancedQuestObjective* ptr;
     EndIter(const Array* arr)
         : ptr(!arr->size ? 0 : (arr->Data() + arr->size)) {}
     ~EndIter() {}
@@ -7962,7 +7962,7 @@ struct EndIter {
 // src: PC_PDB_2019 0x140ecab10
 void Array::ForEachRemovable(void* ctx, bool fastRemove) {
     (void)ctx;
-    Elem* it;
+    BGSInstancedQuestObjective* it;
     if (size == 0) {
         it = 0;
     } else {
@@ -10148,16 +10148,16 @@ namespace BSContainer
 }
 
 // The base object of an equipped item; only the form type byte is read here.
-struct EquippedObject
+struct TESForm
 {
     uint8_t pad00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 // One entry of the equipped item list (40 bytes).
 struct EquippedItem
 {
-    EquippedObject* pObject;
+    TESForm* pObject;
     uint8_t pad08[0x20];
 };
 
@@ -10174,7 +10174,7 @@ struct EquippedItemTypeFilter
 
     BSContainer::ForEachResult operator()(const EquippedItem& item) const
     {
-        if (item.pObject->formType == *pFormType)
+        if (item.pObject->cFormType == *pFormType)
             return PlayerCharacter_lambda_f601dcb3_operator_call(pContext, &item);
         return BSContainer::kContinue;
     }
@@ -10330,7 +10330,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -10341,7 +10341,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_6dd04e6c(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_6dd04e6c(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c(items, argument);
@@ -10828,7 +10828,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -10839,7 +10839,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_f1ce30c4(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_f1ce30c4(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4(items, argument);
@@ -11011,7 +11011,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -11022,7 +11022,7 @@ struct Collection {
 void BSTArray_ForEach_StatInventoryVisitor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_StatInventoryVisitor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_StatInventoryVisitor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_StatInventoryVisitor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_StatInventoryVisitor(items, argument);
@@ -11039,7 +11039,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -11053,7 +11053,7 @@ struct Source {
 void BSTArray_ForEach_lambda_247a5d98(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_247a5d98(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_lambda_247a5d98(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -11070,32 +11070,32 @@ namespace ns_GridCellArray_ForEachAttachedCell_lambda_09d1b657 {
 // before it are passed over). Returns the last answer, 1 when the grid is empty. The grid, its occupants and the
 // visitor are private stand-ins in own words.
 
-struct Occupant
+struct TESObjectCELL
 {
     uint8_t unknown000[0x44];
-    uint8_t kind;
+    uint8_t cCellState;
 };
 
-struct Grid
+struct GridCellArray
 {
     uint8_t unknown000[0x10];
-    uint32_t dimension;
+    uint32_t iDimension;
 };
 
 class Visitor;
 
-Occupant** GridCellArray_Get(Grid* grid, uint32_t column, uint32_t row);
-uint32_t PlayerCharacter_lambda_09d1b657_operator_call(Visitor* visitor, Occupant* occupant);
+TESObjectCELL** GridCellArray_Get(GridCellArray* grid, uint32_t column, uint32_t row);
+uint32_t PlayerCharacter_lambda_09d1b657_operator_call(Visitor* visitor, TESObjectCELL* occupant);
 
-uint32_t GridCellArray_ForEachAttachedCell_lambda_09d1b657(Grid* grid, Visitor* visitor, Occupant* start)
+uint32_t GridCellArray_ForEachAttachedCell_lambda_09d1b657(GridCellArray* grid, Visitor* visitor, TESObjectCELL* start)
 {
     uint32_t result = 1;
-    for (uint32_t column = 0; column < grid->dimension && result == 1; ++column)
+    for (uint32_t column = 0; column < grid->iDimension && result == 1; ++column)
     {
-        for (uint32_t row = 0; row < grid->dimension && result == 1; ++row)
+        for (uint32_t row = 0; row < grid->iDimension && result == 1; ++row)
         {
-            Occupant* occupant = *GridCellArray_Get(grid, column, row);
-            if (occupant && occupant->kind == 8)
+            TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
+            if (occupant && occupant->cCellState == 8)
             {
                 if (start)
                 {
@@ -11157,7 +11157,7 @@ finish:
 
 // @f4 0x140eceee0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_8d8ba3eb_lambda_0a768029 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -11165,27 +11165,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_8d8ba3eb_lambda_0a768029(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_8d8ba3eb_lambda_0a768029(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_8d8ba3eb_lambda_0a768029(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -11194,18 +11194,18 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_8d8ba3eb_lambda_0a768029(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_8d8ba3eb_lambda_0a768029
 
 // @f4 0x140ecf290
 namespace ns_NiNode_ForEachChild_lambda_3ab28a41 {
-struct Node
+struct NiNode
 {
     char pad[0x128];
-    void** children;        // 0x128
-    uint16_t pad130;
-    uint16_t childCount;    // 0x132
+    void** m_kChildren_m_pBase;        // 0x128
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;    // 0x132
 };
 
 struct Args
@@ -11218,17 +11218,17 @@ struct Args
 
 void PlayerCharacter_Generate1stTo3rdBoneMap(void* a, void* child, void* b, void* c, void* d);
 
-int NiNode_ForEachChild_lambda_3ab28a41(Node* node, Args* args)
+int NiNode_ForEachChild_lambda_3ab28a41(NiNode* node, Args* args)
 {
     uint32_t i = 0;
     bool done = false;
     while (!done)
     {
-        if (i >= node->childCount)
+        if (i >= node->m_kChildren_m_usSize)
             done = true;
         else
         {
-            void* child = node->children[i];
+            void* child = node->m_kChildren_m_pBase[i];
             if (child)
                 PlayerCharacter_Generate1stTo3rdBoneMap(args->a, child, *args->b, *args->c, *args->d);
             ++i;
@@ -11301,7 +11301,7 @@ struct TargetArray {
     uint16_t size;
 };
 
-struct TargetOwner {
+struct CombatManager {
     uint32_t CombatManager_ForEachCombatGroupTargetingActor_lambda_22a6eea3(void* data);
 
     uint64_t unk00;
@@ -11309,7 +11309,7 @@ struct TargetOwner {
 };
 
 // Updates every target that accepts the data and has a valid location.
-uint32_t TargetOwner::CombatManager_ForEachCombatGroupTargetingActor_lambda_22a6eea3(void* data) {
+uint32_t CombatManager::CombatManager_ForEachCombatGroupTargetingActor_lambda_22a6eea3(void* data) {
     for (uint32_t i = 0; i < targets.GetSize(); ++i) {
         QuestTarget* target = targets.GetAt(i);
         if (target && CombatGroup_IsTarget(target, data)) {
@@ -11326,9 +11326,9 @@ uint32_t TargetOwner::CombatManager_ForEachCombatGroupTargetingActor_lambda_22a6
 // @f4 0x140ecf480
 namespace ns_TESContainer_ForEachContainerObject_lambda_1027b657 {
 struct Rec24 { uint32_t count; uint32_t flagsB; void* value; };
-struct Dest { void* first; Sink* sink; };
-struct Pair { Dest* dest; Dest* extra; };
-struct RecArray { void* vtbl; Rec24** data; uint32_t size; };
+struct BGSInventoryItem { void* first; Sink* sink; };
+struct Pair { BGSInventoryItem* dest; BGSInventoryItem* extra; };
+struct TESContainer { void* vtbl; Rec24** data; uint32_t size; };
 
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 bool FavoritesManager_DoesItemProvideComponentForFavoritedItem(void* a, void* b);
@@ -11339,14 +11339,14 @@ static uint32_t StepRec(Rec24* e, Pair* pr)
     uint32_t r = 1;
     if (e) {
         uint32_t n = e->count;
-        Dest* d = pr->dest;
+        BGSInventoryItem* d = pr->dest;
         *(void**)d = e->value;
         if (d->sink) {
             if (n < 1) n = 1;
             *(uint32_t*)((char*)d->sink + 0x20) = n;
         }
         void* key = *(void**)pr->dest;
-        Dest* x = pr->extra;
+        BGSInventoryItem* x = pr->extra;
         if (FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, key)) {
             void* t = *(void**)x;
             void* v = *((void**)x + 1);
@@ -11358,7 +11358,7 @@ static uint32_t StepRec(Rec24* e, Pair* pr)
     return r;
 }
 
-uint32_t TESContainer_ForEachContainerObject_lambda_1027b657(RecArray* arr, Pair* pr)
+uint32_t TESContainer_ForEachContainerObject_lambda_1027b657(TESContainer* arr, Pair* pr)
 {
     uint32_t result = 1;
     for (uint32_t i = 0; i < arr->size; ++i) {
@@ -11412,13 +11412,13 @@ struct ContainerFunc {
     TypeRef* pRef;
 };
 
-struct LocalTESContainer {
+struct TESContainer {
     void* vtbl;
     ContainerObject** pContainerObjectsA;
     uint32_t uiNumContainerObjects;
 };
 
-uint32_t TESContainer_ForEachContainerObject_lambda_1a84d0e7(LocalTESContainer* self, ContainerFunc& arFunc) {
+uint32_t TESContainer_ForEachContainerObject_lambda_1a84d0e7(TESContainer* self, ContainerFunc& arFunc) {
     for (uint32_t i = 0; i < self->uiNumContainerObjects; ++i) {
         ContainerObject* pObject = self->pContainerObjectsA[i];
         if (pObject) {
@@ -11891,13 +11891,13 @@ namespace ns_AIProcess_ForEachEquippedItem_lambda_f601dcb3 {
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
-struct EquippedItemInfo {
+struct TESForm {
     uint8_t unknown00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 struct EquippedItem {
-    EquippedItemInfo* pInfo;
+    TESForm* pInfo;
     uint8_t unknown08[0x20];
 };
 
@@ -11931,7 +11931,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_f601dcb3(const LocalAIProcess* apP
             pIter = pArray->pData;
         EquippedItem* pEnd = !pArray->uiSize ? 0 : pArray->pData + pArray->uiSize;
         for (; pIter != pEnd; ++pIter) {
-            if (pIter->pInfo->formType == aeFormType) {
+            if (pIter->pInfo->cFormType == aeFormType) {
                 eResult = PlayerCharacter_lambda_f601dcb3_operator_call(arFunctor, pIter);
                 if (eResult != 1)
                     break;
@@ -11986,7 +11986,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_382ea6cf(void* process, const void* c
 // @f4 0x140ecfd70
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_4c0ecf2a {
 // Stand-in (Q5 flagged until include/ has the class).
-class Rel {
+class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
@@ -11997,11 +11997,11 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ffecb75a(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_4c0ecf2a(Rel* self, void* arFunctor)
+int AIProcess_ForEachEquippedWeapon_lambda_4c0ecf2a(AIProcess* self, void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
@@ -12049,9 +12049,9 @@ struct Member {
 };
 
 // An object with a member at +0x40.  src: reasoned name
-struct Owner {
+struct ProcessLists {
     char unknown000[0x40];
-    Member member;
+    Member HighActorHandleArray;
 
     void ProcessLists_ForEachHighActor_lambda_e5433ec1(Arg* arg);
 };
@@ -12059,10 +12059,10 @@ struct Owner {
 void BSTArray_ForEach_lambda_5f30213e(Member* member, Arg** arg);
 
 // Hands the member a copy of the argument by address.
-void Owner::ProcessLists_ForEachHighActor_lambda_e5433ec1(Arg* arg)
+void ProcessLists::ProcessLists_ForEachHighActor_lambda_e5433ec1(Arg* arg)
 {
     Arg* copy = arg;
-    BSTArray_ForEach_lambda_5f30213e(&member, &copy);
+    BSTArray_ForEach_lambda_5f30213e(&HighActorHandleArray, &copy);
 }
 }   // namespace ns_ProcessLists_ForEachHighActor_lambda_e5433ec1
 
@@ -12632,7 +12632,7 @@ public:
     virtual void GetTarget(TargetPtr* out);   // 0x20
 };
 
-struct Owner
+struct TESObjectREFR
 {
     char pad00[0x48];
     Provider provider;    // 0x48
@@ -12642,7 +12642,7 @@ struct Owner
 
 bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_BSTSmartPointer(TargetPtr* target, uint32_t id, void* arg) throw();
 
-bool Owner::AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_TESObjectREFR(void* arg, int id)
+bool TESObjectREFR::AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_TESObjectREFR(void* arg, int id)
 {
     TargetPtr ptr;
     uint32_t targetId = 0;

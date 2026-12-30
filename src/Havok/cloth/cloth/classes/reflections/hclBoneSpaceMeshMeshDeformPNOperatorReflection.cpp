@@ -30,12 +30,12 @@ namespace ns_hclBoneSpaceMeshMeshDeformOperator_ctor_hkFinishLoadedObjectFlag {
 
 // The name string of a Havok object. Its out-of-line constructor (0x1414b01b0) has no bound name yet, so this
 // stand-in only forwards to it.
-struct NameString {
-    NameString() { hkStringPtr_ctor_hkFinishLoadedObjectFlag(); }
+struct hkStringPtr {
+    hkStringPtr() { hkStringPtr_ctor_hkFinishLoadedObjectFlag(); }
 
     void hkStringPtr_ctor_hkFinishLoadedObjectFlag();  // the string's constructor body
 
-    const char* text;  // 00
+    const char* m_stringAndFlag;  // 00
 };
 
 // src: RTTI (Havok cloth)
@@ -45,7 +45,7 @@ public:
     virtual ~hclOperator();
 
     uint64_t           unk08;  // 08
-    NameString   name;   // 10
+    hkStringPtr   name;   // 10
     uint32_t           type;   // 18
 };
 
@@ -338,7 +338,7 @@ void ScratchArray::hkArray_dtor_hclBoneSpaceDeformer_TwoBlendEntryBlock()
 
 // @f4 0x141df6320
 namespace ns_hclBoneSpaceDeformer_dtor {
-struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hkBaseObject_vftable[];struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};struct Object{Array a,b,c,d,e;void hclBoneSpaceDeformer_dtor();};void Object::hclBoneSpaceDeformer_dtor(){e.Clear(1);d.Clear(64);c.Clear(48);b.Clear(48);a.Clear(48);}
+struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hkBaseObject_vftable[];struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};struct hclBoneSpaceDeformer{Array a,b,c,d,e;void hclBoneSpaceDeformer_dtor();};void hclBoneSpaceDeformer::hclBoneSpaceDeformer_dtor(){e.Clear(1);d.Clear(64);c.Clear(48);b.Clear(48);a.Clear(48);}
 }   // namespace ns_hclBoneSpaceDeformer_dtor
 
 // @f4 0x141df6460
@@ -457,15 +457,15 @@ void* DeletehclBoneSpaceMeshMeshDeformPNOperator(void* object, uint32_t flags) {
 // @f4 0x141df65c0
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
-struct MemoryInterface {
+struct hkMemoryAllocator {
  virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
  virtual void returnStorage(void*, int);
 };
 struct Buffer {
  void* storage; int used; int capacityFlags;
- void hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate(MemoryInterface& memory);
+ void hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& memory);
 };
-void Buffer::hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate(MemoryInterface& memory) {
+void Buffer::hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& memory) {
  used=0;
  if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*48);
  storage=0; capacityFlags=0x80000000;
@@ -537,8 +537,8 @@ void BlockArray::hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedPN_clearAndD
 
 // @f4 0x141df66c0
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate {
-struct Element { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
-struct Allocator {
+struct OneBlendEntryBlock { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -546,16 +546,16 @@ struct Allocator {
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
-    Element* data;
+    OneBlendEntryBlock* data;
     int count;
     int capacity;
-    void hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(OneBlendEntryBlock));
     data = 0;
     capacity = 0x80000000;
 }
@@ -563,8 +563,8 @@ void Array::hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDealloca
 
 // @f4 0x141df6720
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_ThreeBlendEntryBlock_clearAndDeallocate {
-struct Element { unsigned int values[12]; };
-struct Allocator
+struct ThreeBlendEntryBlock { unsigned int values[12]; };
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -574,18 +574,18 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
+    ThreeBlendEntryBlock* data;
     int count;
     int capacity;
-    void hkArrayBase_hclBoneSpaceDeformer_ThreeBlendEntryBlock_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclBoneSpaceDeformer_ThreeBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 
 // src: New Vegas Havok array release reference.
-void Array::hkArrayBase_hclBoneSpaceDeformer_ThreeBlendEntryBlock_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hclBoneSpaceDeformer_ThreeBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ThreeBlendEntryBlock));
     data = 0;
     capacity = 0x80000000;
 }
@@ -594,15 +594,15 @@ void Array::hkArrayBase_hclBoneSpaceDeformer_ThreeBlendEntryBlock_clearAndDeallo
 // @f4 0x141df6770
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
-struct MemoryInterface {
+struct hkMemoryAllocator {
  virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
  virtual void returnStorage(void*, int);
 };
 struct Buffer {
  void* storage; int used; int capacityFlags;
- void hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate(MemoryInterface& memory);
+ void hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& memory);
 };
-void Buffer::hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate(MemoryInterface& memory) {
+void Buffer::hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& memory) {
  used=0;
  if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*48);
  storage=0; capacityFlags=0x80000000;
@@ -625,7 +625,7 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // A 0x30-byte array element.
-struct ArrayItem
+struct FourBlendEntryBlock
 {
     uint8_t itemData[0x30];
 };
@@ -633,7 +633,7 @@ struct ArrayItem
 // hkArray: data, size, capacity with the "do not deallocate" flag in bit 31.
 struct ItemArray
 {
-    ArrayItem* data;
+    FourBlendEntryBlock* data;
     int size;                 // 0x08
     int capacityAndFlags;     // 0x0c
 
@@ -647,7 +647,7 @@ void ItemArray::hkArray_clearAndDeallocate_FourBlendEntryBlock()
     if (capacityAndFlags >= 0)
     {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(ArrayItem)));
+        allocator->bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(FourBlendEntryBlock)));
     }
     data = 0;
     capacityAndFlags = 0x80000000;

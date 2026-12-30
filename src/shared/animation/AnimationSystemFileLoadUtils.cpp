@@ -67,7 +67,7 @@ namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_BSScrapArray
 struct AnimationGraphHolder;
 struct AnimationTaskData;
 
-struct AnimatedReference
+struct TESObjectREFR
 {
     unsigned char formState[0x28];
     volatile long references;
@@ -82,14 +82,14 @@ struct AnimatedReference
 
 struct ReferencePointer
 {
-    AnimatedReference* reference;
+    TESObjectREFR* reference;
 
     ReferencePointer(const ReferencePointer& source) : reference(source.reference)
     {
         Attach(source.reference);
     }
 
-    void Attach(AnimatedReference* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             _InterlockedIncrement(&object->references);
@@ -123,7 +123,7 @@ QueuedReferenceAnimationTask* QueuedReferenceAnimationTask::AnimationSystemUtils
     secondaryDispatch = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_BSResource;
     target.ReferencePointer::ReferencePointer(reference);
 
-    AnimatedReference* object = reference.reference;
+    TESObjectREFR* object = reference.reference;
     if (object)
     {
         IAnimationGraphManagerHolder_ClearAnimationGraphManager(object->AnimationGraph());
@@ -136,11 +136,11 @@ QueuedReferenceAnimationTask* QueuedReferenceAnimationTask::AnimationSystemUtils
 
 // @f4 0x1407fe9f0
 namespace ns_AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint {
-struct Object;
+struct QueuedReferenceAnimationTask;
 struct Object2;
-struct Object3;
+struct TESObjectREFR;
 
-struct Object
+struct QueuedReferenceAnimationTask
 {
     void* m0; // +0x0
     uint8_t pad8[0x58];
@@ -151,13 +151,13 @@ struct Object
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    TESObjectREFR* m0; // +0x0
 };
 
-struct Object3
+struct TESObjectREFR
 {
     uint8_t pad0[0x28];
-    int m28; // +0x28
+    int m_uiRefCount; // +0x28
     uint8_t pad2c[0x1c];
     unsigned char m48; // +0x48
 };
@@ -168,7 +168,7 @@ extern unsigned char AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_B
 void IAnimationGraphManagerHolder_ClearAnimationGraphManager(void*);
 void IAnimationGraphManagerLoadingTask_ctor_uint(void*, void*, int, int);
 
-void* AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(Object* apArg1, Object2* apArg2, void* apArg3, int apArg4, int apArg5)
+void* AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(QueuedReferenceAnimationTask* apArg1, Object2* apArg2, void* apArg3, int apArg4, int apArg5)
 {
     IAnimationGraphManagerLoadingTask_ctor_uint(apArg1, apArg3, apArg4, apArg5);
     apArg1->m0 = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_QueuedFile;
@@ -178,7 +178,7 @@ void* AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(Object* apArg1
     if (apArg2->m0 != 0)
     {
         void* value = apArg2->m0;
-        _InterlockedIncrement((long*)&apArg2->m0->m28);
+        _InterlockedIncrement((long*)&apArg2->m0->m_uiRefCount);
         value2 = value;
     }
     apArg1->m318 = value2;

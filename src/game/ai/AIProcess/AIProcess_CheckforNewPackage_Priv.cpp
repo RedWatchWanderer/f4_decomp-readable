@@ -96,18 +96,18 @@ extern ObjectRefHandle *Actor_GetCurrentTarget(Actor *, ObjectRefHandle *);
 extern ObjectRefHandle *BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ObjectRefHandle *, TESObjectREFR *);
 // SetTarget receives a pointer to a copy of the handle in r8.
 extern void AIProcess_SetTarget_MiddleHigh(AIProcess *, Actor *, const ObjectRefHandle &);
-struct AcquireRecord {
-  long refs;
+struct ExtraDataList {
+  long uiRefCount;
 };
-extern void ExtraDataList_dtor(AcquireRecord *);
+extern void ExtraDataList_dtor(ExtraDataList *);
 struct ObjectstoAcquire {
   ObjectRefHandle handle;
   char acquisition[20];
-  AcquireRecord *records;
+  ExtraDataList *records;
   ~ObjectstoAcquire() {
-    AcquireRecord *old = records;
+    ExtraDataList *old = records;
     if (old) {
-      unsigned remaining = _InterlockedDecrement(&old->refs);
+      unsigned remaining = _InterlockedDecrement(&old->uiRefCount);
       if (!remaining) {
         ExtraDataList_dtor(old);
         MemoryManager::Instance().Deallocate(old, false);

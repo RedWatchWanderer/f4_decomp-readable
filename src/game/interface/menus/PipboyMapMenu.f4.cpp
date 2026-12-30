@@ -213,7 +213,7 @@ struct MovieValue {
 };
 
 
-struct MapMenu { void* methods; MovieValue* display; };
+struct PipboyMapMenu { void* methods; MovieValue* display; };
 struct PipObject;
 struct MapData { unsigned char mapObjects[0x228]; PipObject* world; PipObject* local; };
 struct PipDataManager { unsigned char dataGroups[0x7f0]; MapData map; };
@@ -224,12 +224,12 @@ PipNumber* PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(PipOb
 const char* PipboyMapData_GetCurrCellName(MapData*);
 const char* PipboyMapData_GetCurrWorldspaceName(MapData*);
 const char* PipboyMapData_GetWorldMapTextureName(MapData*);
-void PipboyMapMenu_UpdateMarkers(MapMenu*, MovieValue*, uint32_t);
+void PipboyMapMenu_UpdateMarkers(PipboyMapMenu*, MovieValue*, uint32_t);
 inline void SetCoordinate(MovieValue& corner, const char* axis, PipNumber* number) {
     MovieValue coordinate(number->value);
     corner.Set(axis, coordinate);
 }
-void PipboyMapMenu_UpdateData(MapMenu* menu) {
+void PipboyMapMenu_UpdateData(PipboyMapMenu* menu) {
     MovieValue tab;
     bool local = false;
     menu->display->Get("CurrentTab", tab);
@@ -1248,11 +1248,11 @@ enum MARKER_TYPE {
 };
 
 // Holds the Pip-Boy map's local and world marker objects.
-struct PipboyMapMarkers {  // src: reasoned name
+struct PipboyMapData {  // src: reasoned name
     uint64_t unk00;
 };
 
-PipboyObject* PipboyMapData_GetCustomMarker(PipboyMapMarkers* markers, MapMarker::MARKER_SCOPE scope);
+PipboyObject* PipboyMapData_GetCustomMarker(PipboyMapData* markers, MapMarker::MARKER_SCOPE scope);
 
 struct Unknown {
     uint64_t unk000;
@@ -1509,7 +1509,7 @@ struct Unknown {
     uint64_t unk7D8;
     uint64_t unk7E0;
     uint64_t unk7E8;
-    PipboyMapMarkers mapMarkers;  // src: reasoned name
+    PipboyMapData mapMarkers;  // src: reasoned name
 };
 
 extern Unknown* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
@@ -1707,12 +1707,12 @@ namespace ns_PipboyMapMenu_UpdateMarker {
 // Writes one Pipboy map marker (index, name, type, position and, when
 // present, height state) into a Scaleform object.
 
-struct GFxValue;
+struct Value;
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
-struct FixedText
+struct BSFixedStringCS
 {
-    const char* data;
+    const char* pData;
 };
 
 template <class T>
@@ -1755,13 +1755,13 @@ struct PipboyObject
         return result;
     }
 
-    MemberValue* Find(const FixedText& name)
+    MemberValue* Find(const BSFixedStringCS& name)
     {
         MemberValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, name.pData, 0);
         if (entries) {
-            MemberEntry* entry = FindEntry(name.data, hash);
+            MemberEntry* entry = FindEntry(name.pData, hash);
             if (entry)
                 result = entry->value;
         }
@@ -1776,15 +1776,15 @@ struct ObjectWithValue28
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
-const char* BSFixedStringCS_QString(const FixedText* text);
-extern FixedText PipboyMapData_MarkerPositionXKeySC;
-extern FixedText PipboyMapData_MarkerPositionYKeySC;
-extern FixedText PipboyMapData_MarkerHeightStateKeySC;
+const char* BSFixedStringCS_QString(const BSFixedStringCS* text);
+extern BSFixedStringCS PipboyMapData_MarkerPositionXKeySC;
+extern BSFixedStringCS PipboyMapData_MarkerPositionYKeySC;
+extern BSFixedStringCS PipboyMapData_MarkerHeightStateKeySC;
 extern "C" const char str_x[];
 extern "C" const char str_y[];
 uint32_t PipboyValue_GetId(PipboyObject* object);
 
-struct TextBase_BSFixedStringCS_dtor : FixedText
+struct TextBase_BSFixedStringCS_dtor : BSFixedStringCS
 {
     ~TextBase_BSFixedStringCS_dtor();
 };
@@ -1796,18 +1796,18 @@ struct TextCopy_BSFixedStringCS_ctor_2 : TextBase_BSFixedStringCS_dtor
 
 struct TextRef_BSFixedStringCS_ctor_3 : TextBase_BSFixedStringCS_dtor
 {
-    TextRef_BSFixedStringCS_ctor_3(const FixedText& source);
+    TextRef_BSFixedStringCS_ctor_3(const BSFixedStringCS& source);
     const char* c_str() const { return BSFixedStringCS_QString(this); }
 };
-void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* out, const char* className, const GFxValue* args, uint32_t argCount);
-void Scaleform_GFx_Movie_CreateArray(void* movie, GFxValue* out);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const GFxValue* val, bool isDisplayObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
-bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const GFxValue* val);
-ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipboyObject* object, FixedText* name);
+void Scaleform_GFx_Movie_CreateObject(void* movie, Value* out, const char* className, const Value* args, uint32_t argCount);
+void Scaleform_GFx_Movie_CreateArray(void* movie, Value* out);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const Value* val, bool isDisplayObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Value* val, void* data);
+bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const Value* val);
+ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipboyObject* object, BSFixedStringCS* name);
 uint32_t ReadValue28(const ObjectWithValue28* object);
 
-struct GFxValue
+struct Value
 {
     void*    pObjectInterface;
     uint32_t type;
@@ -1821,14 +1821,14 @@ struct GFxValue
     } value;
     uint64_t dataAux;            // 18
 
-    GFxValue() : pObjectInterface(0), type(0) {}
-    GFxValue(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
-    GFxValue(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
-    GFxValue(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
-    GFxValue(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
-    GFxValue(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
+    Value() : pObjectInterface(0), type(0) {}
+    Value(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
+    Value(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
+    Value(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
+    Value(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
+    Value(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
 
-    ~GFxValue()
+    ~Value()
     {
         if (IsManagedValue()) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
@@ -1840,12 +1840,12 @@ struct GFxValue
     bool IsManagedValue() const { return (type & 0x40) != 0; }
     bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
 
-    bool SetMember(const char* name, const GFxValue& val)
+    bool SetMember(const char* name, const Value& val)
     {
         return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
     }
 
-    bool PushBack(const GFxValue& val)
+    bool PushBack(const Value& val)
     {
         return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
     }
@@ -1854,7 +1854,7 @@ struct GFxValue
 struct EntryContext
 {
     void**    movie;             // 00
-    GFxValue* list;              // 08
+    Value* list;              // 08
 };
 
 inline MemberEntry* FindEntry(PipboyObject* object, const char* key, uint32_t hash)
@@ -1875,12 +1875,12 @@ inline MemberEntry* FindEntry(PipboyObject* object, const char* key, uint32_t ha
 }
 
 template <class T>
-inline PrimitiveValue<T>* FindMember(PipboyObject* object, const FixedText& name)
+inline PrimitiveValue<T>* FindMember(PipboyObject* object, const BSFixedStringCS& name)
 {
     return (PrimitiveValue<T>*)object->Find(name);
 }
 
-void PipboyMapMenu_UpdateMarker(GFxValue* target, PipboyObject* object, const char* name, uint32_t type)
+void PipboyMapMenu_UpdateMarker(Value* target, PipboyObject* object, const char* name, uint32_t type)
 {
     target->SetMember("arrayIndex", PipboyValue_GetId(object));
     target->SetMember("name", name);
@@ -2226,12 +2226,12 @@ namespace ns_PipboyMapMenu_lambda_ccbe45fa_operator_call {
 // Fills a Scaleform object for one shown Pipboy map marker (name, type, state
 // flags, workshop numbers), fixes up marker indices and appends it to an array.
 
-struct GFxValue;
+struct Value;
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
-struct FixedText
+struct BSFixedStringCS
 {
-    const char* data;
+    const char* pData;
 };
 
 template <class T>
@@ -2274,13 +2274,13 @@ struct PipboyObject
         return result;
     }
 
-    MemberValue* Find(const FixedText& name)
+    MemberValue* Find(const BSFixedStringCS& name)
     {
         MemberValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, name.pData, 0);
         if (entries) {
-            MemberEntry* entry = FindEntry(name.data, hash);
+            MemberEntry* entry = FindEntry(name.pData, hash);
             if (entry)
                 result = entry->value;
         }
@@ -2295,10 +2295,10 @@ struct ObjectWithValue28
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
-const char* BSFixedStringCS_QString(const FixedText* text);
-uint32_t BSFixedStringCS_QLength(const FixedText* text);
+const char* BSFixedStringCS_QString(const BSFixedStringCS* text);
+uint32_t BSFixedStringCS_QLength(const BSFixedStringCS* text);
 
-struct TextBase_BSFixedStringCS_dtor : FixedText
+struct TextBase_BSFixedStringCS_dtor : BSFixedStringCS
 {
     ~TextBase_BSFixedStringCS_dtor();
 };
@@ -2310,18 +2310,18 @@ struct TextCopy_BSFixedStringCS_ctor_2 : TextBase_BSFixedStringCS_dtor
 
 struct TextRef_BSFixedStringCS_ctor_3 : TextBase_BSFixedStringCS_dtor
 {
-    TextRef_BSFixedStringCS_ctor_3(const FixedText& source);
+    TextRef_BSFixedStringCS_ctor_3(const BSFixedStringCS& source);
     const char* c_str() const { return BSFixedStringCS_QString(this); }
 };
-void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* out, const char* className, const GFxValue* args, uint32_t argCount);
-void Scaleform_GFx_Movie_CreateArray(void* movie, GFxValue* out);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const GFxValue* val, bool isDisplayObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
-bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const GFxValue* val);
-ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipboyObject* object, FixedText* name);
+void Scaleform_GFx_Movie_CreateObject(void* movie, Value* out, const char* className, const Value* args, uint32_t argCount);
+void Scaleform_GFx_Movie_CreateArray(void* movie, Value* out);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const Value* val, bool isDisplayObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Value* val, void* data);
+bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const Value* val);
+ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipboyObject* object, BSFixedStringCS* name);
 uint32_t ReadValue28(const ObjectWithValue28* object);
 
-struct GFxValue
+struct Value
 {
     void*    pObjectInterface;
     uint32_t type;
@@ -2331,21 +2331,21 @@ struct GFxValue
         uint32_t    uValue;
         double      nValue;
         const char* pString;
-        void*       pData;
+        void*       mValue;
     } value;
     uint64_t dataAux;            // 18
 
-    GFxValue() : pObjectInterface(0), type(0) {}
-    GFxValue(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
-    GFxValue(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
-    GFxValue(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
-    GFxValue(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
-    GFxValue(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
+    Value() : pObjectInterface(0), type(0) {}
+    Value(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
+    Value(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
+    Value(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
+    Value(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
+    Value(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
 
-    ~GFxValue()
+    ~Value()
     {
         if (IsManagedValue()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.mValue);
             pObjectInterface = 0;
         }
         type = 0;
@@ -2354,26 +2354,26 @@ struct GFxValue
     bool IsManagedValue() const { return (type & 0x40) != 0; }
     bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
 
-    bool SetMember(const char* name, const GFxValue& val)
+    bool SetMember(const char* name, const Value& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.mValue, name, &val, IsDisplayObject());
     }
 
-    bool PushBack(const GFxValue& val)
+    bool PushBack(const Value& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
+        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.mValue, &val);
     }
 };
 
 uint32_t Scaleform_GFx_Value_ObjectInterface_GetArraySize(void* objInterface, void* data);
 
-inline uint32_t ArraySize(GFxValue* list)
+inline uint32_t ArraySize(Value* list)
 {
-    return Scaleform_GFx_Value_ObjectInterface_GetArraySize(list->pObjectInterface, list->value.pData);
+    return Scaleform_GFx_Value_ObjectInterface_GetArraySize(list->pObjectInterface, list->value.mValue);
 }
 
 template <class T>
-inline PrimitiveValue<T>* FindMember(PipboyObject* object, const FixedText& name)
+inline PrimitiveValue<T>* FindMember(PipboyObject* object, const BSFixedStringCS& name)
 {
     return (PrimitiveValue<T>*)object->Find(name);
 }
@@ -2402,26 +2402,26 @@ struct IndexPairArray : BSTArrayHeapAllocator, BSTArrayBase
 struct MarkerContext
 {
     void**          movie;       // 00
-    GFxValue*       entry;       // 08
+    Value*       entry;       // 08
     IndexPairArray* pairs;       // 10
-    GFxValue*       list;        // 18
+    Value*       list;        // 18
 };
 
-PrimitiveValue<TextCopy_BSFixedStringCS_ctor_2>* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu(PipboyObject* object, FixedText* name);
-PrimitiveValue<uint32_t>* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(PipboyObject* object, FixedText* name);
-PrimitiveValue<bool>* PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(PipboyObject* object, FixedText* name);
-PrimitiveValue<float>* PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(PipboyObject* object, FixedText* name);
-void PipboyMapMenu_UpdateMarker(GFxValue* target, PipboyObject* object, const char* name, uint32_t type);
+PrimitiveValue<TextCopy_BSFixedStringCS_ctor_2>* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu(PipboyObject* object, BSFixedStringCS* name);
+PrimitiveValue<uint32_t>* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(PipboyObject* object, BSFixedStringCS* name);
+PrimitiveValue<bool>* PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand(PipboyObject* object, BSFixedStringCS* name);
+PrimitiveValue<float>* PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand(PipboyObject* object, BSFixedStringCS* name);
+void PipboyMapMenu_UpdateMarker(Value* target, PipboyObject* object, const char* name, uint32_t type);
 
-extern FixedText PipboyMapData_MarkerVisibleKeySC;
-extern FixedText PipboyMapData_MarkerNameKeySC;
-extern FixedText PipboyMapData_MarkerIconTypeKeySC;
-extern FixedText PipboyMapData_LocationDiscoveredFlagKeySC;
-extern FixedText PipboyMapData_DungeonClearedStatusSC;
-extern FixedText PipboyMapData_WorkshopOwnedSC;
-extern FixedText PipboyMapData_WorkshopPopulationSC;
-extern FixedText PipboyMapData_WorkshopHappinessPctSC;
-extern FixedText PipboyMapData_LocationFormIdKeySC;
+extern BSFixedStringCS PipboyMapData_MarkerVisibleKeySC;
+extern BSFixedStringCS PipboyMapData_MarkerNameKeySC;
+extern BSFixedStringCS PipboyMapData_MarkerIconTypeKeySC;
+extern BSFixedStringCS PipboyMapData_LocationDiscoveredFlagKeySC;
+extern BSFixedStringCS PipboyMapData_DungeonClearedStatusSC;
+extern BSFixedStringCS PipboyMapData_WorkshopOwnedSC;
+extern BSFixedStringCS PipboyMapData_WorkshopPopulationSC;
+extern BSFixedStringCS PipboyMapData_WorkshopHappinessPctSC;
+extern BSFixedStringCS PipboyMapData_LocationFormIdKeySC;
 
 int PipboyMapMenu_lambda_ccbe45fa_operator_call(MarkerContext* ctx, void* key, PipboyObject* object)
 {

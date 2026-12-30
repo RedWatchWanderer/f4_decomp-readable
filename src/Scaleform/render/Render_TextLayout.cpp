@@ -37,7 +37,7 @@ struct Header
     uint32_t pad;
 };
 
-struct Object
+struct Builder
 {
     Header h0;
     Header h1;
@@ -56,7 +56,7 @@ struct Object
     float f7e8;
 };
 
-Object* Scaleform_Render_TextLayout_Builder_ctor(Object* self, Allocator* allocator)
+Builder* Scaleform_Render_TextLayout_Builder_ctor(Builder* self, Allocator* allocator)
 {
     self->h0.Init();
     self->h1.Init();
@@ -78,10 +78,10 @@ Object* Scaleform_Render_TextLayout_Builder_ctor(Object* self, Allocator* alloca
 
 // @f4 0x1423e5ff0
 namespace ns_Scaleform_Render_TextLayout_dtor {
-struct Object;
+struct TextLayout;
 class Type;
 
-struct Object
+struct TextLayout
 {
 	char* p0;
 	char pad08[0x68];
@@ -110,9 +110,9 @@ public:
 extern char Scaleform_Render_TextLayout_vftable[];
 extern Type* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_TextLayout_Clear();
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(TextLayout*);
 
-void Scaleform_Render_TextLayout_dtor(Object* apThis)
+void Scaleform_Render_TextLayout_dtor(TextLayout* apThis)
 {
 	apThis->p0 = Scaleform_Render_TextLayout_vftable;
 	Scaleform_Render_TextLayout_Clear();
@@ -161,13 +161,13 @@ extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_Render_TextLayout_Clear(void* self);
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
 
-struct Cls {
+struct TextLayout {
     void* vtable;
     uint8_t unk08[0x68];
     void* ptr70;
 };
 
-extern "C" Cls* Scaleform_Render_TextLayout_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" TextLayout* Scaleform_Render_TextLayout_scalar_deleting_dtor(TextLayout* self, uint32_t flags)
 {
     self->vtable = &Scaleform_Render_TextLayout_vftable;
     Scaleform_Render_TextLayout_Clear(self);
@@ -749,13 +749,13 @@ namespace ns_Scaleform_Render_TextLayout_Builder_ChangeColor {
 
 void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack(void *buffer, const unsigned char *value);
 
-struct TextLayoutBuilderDataView
+struct Builder
 {
     unsigned char pad[0x60];
     unsigned char Data[1024 + 16];
 };
 
-void Scaleform_Render_TextLayout_Builder_ChangeColor(TextLayoutBuilderDataView *self, unsigned int color)
+void Scaleform_Render_TextLayout_Builder_ChangeColor(Builder *self, unsigned int color)
 {
     unsigned int rec[2];
     rec[0] = 1;
@@ -1193,10 +1193,10 @@ namespace ns_Scaleform_Render_TextLayout_Clear {
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Cls {
+struct TextLayout {
     uint8_t unk00[0x70];
     void* unk70;
-    uint64_t unk78;
+    uint64_t Data_Data_Size;
     uint64_t unk80;
     uint8_t unk88[8];
     void** unk90;
@@ -1207,7 +1207,7 @@ struct Cls {
     uint64_t unk_b8;
 };
 
-extern "C" void Scaleform_Render_TextLayout_Clear(Cls* self)
+extern "C" void Scaleform_Render_TextLayout_Clear(TextLayout* self)
 {
     uint64_t i = 0;
     if (self->unk98 > 0) {
@@ -1235,7 +1235,7 @@ extern "C" void Scaleform_Render_TextLayout_Clear(Cls* self)
         } while (i < self->unk_b8);
     }
 
-    if (self->unk78 > 0 && (self->unk80 & ~1ULL) > 0) {
+    if (self->Data_Data_Size > 0 && (self->unk80 & ~1ULL) > 0) {
         void* p = self->unk70;
         if (p != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
@@ -1244,7 +1244,7 @@ extern "C" void Scaleform_Render_TextLayout_Clear(Cls* self)
         }
         self->unk80 = 0;
     }
-    self->unk78 = 0;
+    self->Data_Data_Size = 0;
 }
 }   // namespace ns_Scaleform_Render_TextLayout_Clear
 
@@ -1651,14 +1651,14 @@ void ArrayStaticBuffPOD::PushBack(const ElemT& val) {
 namespace ns_Scaleform_Render_TextLayout_ReadNext {
 extern "C" uint32_t TextLayout_RecordSizes[];
 
-struct Cls {
+struct TextLayout {
     uint8_t unk00[0x70];
     uint8_t* data;
     uint8_t unk78[0x10];
     uint64_t size;
 };
 
-extern "C" uint64_t Scaleform_Render_TextLayout_ReadNext(Cls* self, uint64_t index, uint8_t* dest)
+extern "C" uint64_t Scaleform_Render_TextLayout_ReadNext(TextLayout* self, uint64_t index, uint8_t* dest)
 {
     if (index >= self->size) {
         return 0;

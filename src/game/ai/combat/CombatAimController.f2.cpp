@@ -127,7 +127,7 @@ public:
   Actor *pActor;
   CombatTargetPtr(const CombatTargetPtrProxy &) throw();
 };
-struct GameTime {
+struct AITimeStamp {
   float value;
   float get() const { return value; }
 };
@@ -136,23 +136,23 @@ public:
   char stateData[0x10];
   NiPoint3 location;
   char moreData[0x24];
-  GameTime fTime;
+  AITimeStamp fTime;
   char moreData2[0xc];
   unsigned flags;
   bool GetFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
 };
-struct TargetInfo {
+struct CombatState {
   char infoData[0x27];
-  bool bLOS;
+  bool bTarget360LOS;
   char infoData2[0x8];
   NiPoint3 lastSeenLocation;
   char moreData[0xc];
-  GameTime fLastSeenTime;
+  AITimeStamp fTargetLastSeenTimeStamp;
 };
 extern float AITimer_fTimer;
 struct CombatController {
   char controllerData[0x48];
-  TargetInfo *pTargetInfo;
+  CombatState *pTargetInfo;
   char moreData[0x18];
   ActorHandle hAttacker;
   unsigned hTarget;
@@ -175,7 +175,7 @@ public:
                              pCombatController->hAttacker)
                : ActorSource();
   }
-  static bool IsRecent(GameTime t, float afTime) throw() { return !(AITimer_fTimer - t.get() > afTime); }
+  static bool IsRecent(AITimeStamp t, float afTime) throw() { return !(AITimer_fTimer - t.get() > afTime); }
   bool HasTargetLOS(float afTime) const;
 };
 // src: PC_PDB_2019 0x140fef740
@@ -190,8 +190,8 @@ bool CombatAimController::HasTargetLOS(float afTime) const {
       good = !sptarget.pActor || (state && (state->GetFlag(3) || IsRecent(state->fTime, afTime)));
     }
   } else {
-    TargetInfo *info = pCombatController->pTargetInfo;
-    good = info->bLOS || IsRecent(info->fLastSeenTime, afTime);
+    CombatState *info = pCombatController->pTargetInfo;
+    good = info->bTarget360LOS || IsRecent(info->fTargetLastSeenTimeStamp, afTime);
   }
   return good;
 }
@@ -303,7 +303,7 @@ public:
   Actor *pActor;
   CombatTargetPtr(const CombatTargetPtrProxy &) throw();
 };
-struct GameTime {
+struct AITimeStamp {
   float value;
   float get() const { return value; }
 };
@@ -312,23 +312,23 @@ public:
   char stateData[0x10];
   NiPoint3 location;
   char moreData[0x24];
-  GameTime fTime;
+  AITimeStamp fTime;
   char moreData2[0xc];
   unsigned flags;
 };
-struct TargetInfo {
+struct CombatState {
   char infoData[0x27];
-  bool bLOS;
+  bool bTarget360LOS;
   char infoData2[0x8];
   NiPoint3 lastSeenLocation;
   char moreData[0xc];
-  GameTime fLastSeenTime;
+  AITimeStamp fTargetLastSeenTimeStamp;
 };
 extern float AITimer_fTimer;
 extern float fCombatAimLastSeenLocationTimeLimit_uValue_str;
 struct CombatController {
   char controllerData[0x48];
-  TargetInfo *pTargetInfo;
+  CombatState *pTargetInfo;
   char moreData[0x18];
   ActorHandle hAttacker;
   unsigned hTarget;
@@ -351,7 +351,7 @@ public:
                              pCombatController->hAttacker)
                : ActorSource();
   }
-  static bool IsRecent(GameTime t) throw() { return AITimer_fTimer - t.get() < fCombatAimLastSeenLocationTimeLimit_uValue_str; }
+  static bool IsRecent(AITimeStamp t) throw() { return AITimer_fTimer - t.get() < fCombatAimLastSeenLocationTimeLimit_uValue_str; }
   bool IsTargetSeen() const;
 };
 // src: PC_PDB_2019 0x140fefe10
@@ -365,7 +365,7 @@ bool CombatAimController::IsTargetSeen() const {
       state = spattacker.actor->RequestDetectionState(sptarget.pActor, DETECTION_PRIORITY_HIGH);
     seen = !sptarget.pActor || (state && IsRecent(state->fTime));
   } else {
-    seen = IsRecent(pCombatController->pTargetInfo->fLastSeenTime);
+    seen = IsRecent(pCombatController->pTargetInfo->fTargetLastSeenTimeStamp);
   }
   return seen;
 }
@@ -429,26 +429,26 @@ public:
   Actor *pActor;
   CombatTargetPtr(const CombatTargetPtrProxy &);
 };
-struct GameTime {
-  float value;
-  float get() const { return value; }
+struct AITimeStamp {
+  float fTimeStamp;
+  float get() const { return fTimeStamp; }
 };
 class DetectionState {
 public:
   char stateData[0x10];
   NiPoint3 location;
   char moreData[0x24];
-  GameTime fTime;
+  AITimeStamp fTime;
 };
-struct TargetInfo {
+struct CombatState {
   char infoData[0x30];
   NiPoint3 lastSeenLocation;
   char moreData[0xc];
-  GameTime fLastSeenTime;
+  AITimeStamp fTargetLastSeenTimeStamp;
 };
 struct CombatController {
   char controllerData[0x48];
-  TargetInfo *pTargetInfo;
+  CombatState *pTargetInfo;
   char moreData[0x18];
   unsigned hAttacker;
   unsigned hTarget;
@@ -459,7 +459,7 @@ extern float AITimer_fTimer;
 extern const float fCombatAimLastSeenLocationTimeLimit_uValue_str;
 class CombatAimController {
 public:
-  static bool IsRecent(GameTime t) { return AITimer_fTimer - t.get() < fCombatAimLastSeenLocationTimeLimit_uValue_str; }
+  static bool IsRecent(AITimeStamp t) { return AITimer_fTimer - t.get() < fCombatAimLastSeenLocationTimeLimit_uValue_str; }
   virtual bool CheckAim(float);
   unsigned references, controllerID;
   CombatController *pCombatController;
@@ -480,8 +480,8 @@ public:
 bool CombatAimController::GetTargetLastSeenLocation(NiPoint3 &arLocation) const {
   bool good = false;
   if (!hTarget || (pCombatController && pCombatController->hTarget == hTarget)) {
-    TargetInfo *info = pCombatController->pTargetInfo;
-    if (IsRecent(info->fLastSeenTime)) {
+    CombatState *info = pCombatController->pTargetInfo;
+    if (IsRecent(info->fTargetLastSeenTimeStamp)) {
       arLocation = info->lastSeenLocation;
       good = true;
     }
@@ -976,19 +976,19 @@ bool CombatProjectileAimController::CalculateFireLocation(const Actor* apActor, 
 
 // @f4 0x140ff41f0
 namespace ns_CombatProjectileAimController_CalculateAimLocation_TESObjectREFR {
-struct AimPoint {
+struct NiPoint3 {
   float x, y, z;
-  AimPoint &operator+=(const AimPoint &p) {
+  NiPoint3 &operator+=(const NiPoint3 &p) {
     x += p.x;
     y += p.y;
     z += p.z;
     return *this;
   }
-  AimPoint operator-(const AimPoint &p) const {
-    AimPoint d = {x - p.x, y - p.y, z - p.z};
+  NiPoint3 operator-(const NiPoint3 &p) const {
+    NiPoint3 d = {x - p.x, y - p.y, z - p.z};
     return d;
   }
-  AimPoint &operator=(const AimPoint &p) {
+  NiPoint3 &operator=(const NiPoint3 &p) {
     x = p.x;
     y = p.y;
     z = p.z;
@@ -997,22 +997,22 @@ struct AimPoint {
   float lengthXY() const { return sqrtf(x * x + y * y); }
   float length() const { return sqrtf(x * x + y * y + z * z); }
 };
-struct AimEffects {
+struct BGSProjectile {
   char formData[0xc0];
   unsigned flags;
-  float scale;
+  float Data_fGravity;
   bool unitScale() const { return ((flags >> 17) & 1) != 0; }
 };
-struct CombatAimState {
+struct CombatProjectileAimController {
   char controllerState[0x34];
   unsigned flags;
   char forms[8];
-  AimEffects *effect;
+  BGSProjectile *pProjectile;
   float speed, interval, delay;
   char settings[0x20];
-  AimPoint origin;
+  NiPoint3 AnticipatedFireLocation;
   char targetState[0x28];
-  float elapsed;
+  float fFireTime;
   bool usesOwnDelay() const { return ((flags >> 10) & 1) != 0; }
 };
 struct CombatTarget;
@@ -1021,20 +1021,20 @@ extern float appTimer_fDelta, CombatUtilities_fWorldGravity, fCombatAimDeltaThre
 extern unsigned iCombatAimMaxIterations_uValue_str;
 extern float CombatUtilities_FindAngleOfProjectile(float, float, float, float, bool);
 extern float CombatUtilities_ComputeProjectileTime_float(float, float, float);
-extern void CombatUtilities_CalculateAnticipatedLocation(CombatTarget *, float, AimPoint &);
-void CombatProjectileAimController_CalculateAimLocation(CombatAimState *state, const AimPoint &origin,
-                   CombatTarget *target, const AimPoint &offset, bool update,
-                   AimPoint &point, AimPoint &result, float &time) {
+extern void CombatUtilities_CalculateAnticipatedLocation(CombatTarget *, float, NiPoint3 &);
+void CombatProjectileAimController_CalculateAimLocation(CombatProjectileAimController *state, const NiPoint3 &origin,
+                   CombatTarget *target, const NiPoint3 &offset, bool update,
+                   NiPoint3 &point, NiPoint3 &result, float &time) {
   point += offset;
   result = point;
-  float delay = state->elapsed + state->delay +
+  float delay = state->fFireTime + state->delay +
                 (state->usesOwnDelay() ? 0.0f : appTimer_fDelta);
   float scale =
-      state->effect && state->speed < real_7f7fffff
-          ? (state->effect->unitScale() ? 1.0f : state->effect->scale) *
+      state->pProjectile && state->speed < real_7f7fffff
+          ? (state->pProjectile->unitScale() ? 1.0f : state->pProjectile->Data_fGravity) *
                 CombatUtilities_fWorldGravity
           : 0.0f;
-  AimPoint delta = point - origin;
+  NiPoint3 delta = point - origin;
   if (update && (state->speed < real_7f7fffff || delay > fCombatAimDeltaThreshold_uValue_str)) {
     float previous = 0.0f, adjustment = 0.0f;
     for (unsigned i = 0; i < iCombatAimMaxIterations_uValue_str; ++i) {
@@ -1058,13 +1058,13 @@ void CombatProjectileAimController_CalculateAimLocation(CombatAimState *state, c
     time = previous - state->delay;
     result = point;
     result.z = adjustment != 0.0f
-                   ? state->origin.z +
-                         (point - state->origin).lengthXY() * tanf(adjustment)
+                   ? state->AnticipatedFireLocation.z +
+                         (point - state->AnticipatedFireLocation).lengthXY() * tanf(adjustment)
                    : result.z;
   } else if (scale > 0.0f) {
     float xy = delta.lengthXY();
     float adjustment = CombatUtilities_FindAngleOfProjectile(xy, delta.z, state->speed, scale, false);
-    result.z = state->origin.z + xy * tanf(adjustment);
+    result.z = state->AnticipatedFireLocation.z + xy * tanf(adjustment);
     time = CombatUtilities_ComputeProjectileTime_float(xy, adjustment, state->speed);
   } else {
     time = state->speed < real_7f7fffff ? delta.length() / state->speed : 0.0f;

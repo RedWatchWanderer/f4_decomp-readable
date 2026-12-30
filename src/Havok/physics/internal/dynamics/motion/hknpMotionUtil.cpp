@@ -1408,7 +1408,7 @@ typedef unsigned char hknpCellIndex;
 
 
 // src: Havok (hkFlags<FlagsEnum, hkUint32>)
-struct hkFlags
+struct hknpCollisionFlags
 {
     unsigned int get(unsigned int mask) const { return m_storage & mask; }
     void orWith(unsigned int mask) { m_storage |= mask; }
@@ -1426,7 +1426,7 @@ struct hknpBody
     };
 
     char m_pad[0x40];
-    hkFlags m_flags;                        // 0x40
+    hknpCollisionFlags m_flags;                        // 0x40
     char m_pad2[0x20];
     hknpBodyId m_nextAttachedBodyId;        // 0x64
     char m_pad3[0x28];

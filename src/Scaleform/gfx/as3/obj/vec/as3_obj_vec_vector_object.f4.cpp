@@ -10236,7 +10236,7 @@ struct VecSPtr {
 
 extern "C" Scaleform::Pickable<VecInst>* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_MakeInstance(Scaleform::Pickable<VecInst>* out, void* instTraits);
 
-struct VecClass {
+struct Vector_String {
     uint8_t unk00[0x28];
     Scaleform::GFx::AS3::Traits* pTraits;
 
@@ -10244,7 +10244,7 @@ struct VecClass {
 };
 
 // src: PC_PDB_2019 0x1422bfde0
-void VecClass::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::Value& result, uint32_t argc, const Scaleform::GFx::AS3::Value* argv) {
+void Vector_String::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::Value& result, uint32_t argc, const Scaleform::GFx::AS3::Value* argv) {
     if (argc == 1) {
         const Scaleform::GFx::AS3::Value& arg = argv[0];
         if (arg.IsUndefined() || arg.IsNull()) {
@@ -10404,7 +10404,7 @@ struct VecSPtr {
 
 extern "C" Scaleform::Pickable<VecInst>* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_MakeInstance(Scaleform::Pickable<VecInst>* out, void* instTraits);
 
-struct VecClass {
+struct Vector_double {
     uint8_t unk00[0x28];
     Scaleform::GFx::AS3::Traits* pTraits;
 
@@ -10412,7 +10412,7 @@ struct VecClass {
 };
 
 // src: PC_PDB_2019 0x1422bff60
-void VecClass::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::Value& result, uint32_t argc, const Scaleform::GFx::AS3::Value* argv) {
+void Vector_double::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::Value& result, uint32_t argc, const Scaleform::GFx::AS3::Value* argv) {
     if (argc == 1) {
         const Scaleform::GFx::AS3::Value& arg = argv[0];
         if (arg.IsUndefined() || arg.IsNull()) {
@@ -10572,7 +10572,7 @@ struct VecSPtr {
 
 extern "C" Scaleform::Pickable<VecInst>* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_MakeInstance(Scaleform::Pickable<VecInst>* out, void* instTraits);
 
-struct VecClass {
+struct Vector_int {
     uint8_t unk00[0x28];
     Scaleform::GFx::AS3::Traits* pTraits;
 
@@ -10580,7 +10580,7 @@ struct VecClass {
 };
 
 // src: PC_PDB_2019 0x1422c00e0
-void VecClass::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::Value& result, uint32_t argc, const Scaleform::GFx::AS3::Value* argv) {
+void Vector_int::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::Value& result, uint32_t argc, const Scaleform::GFx::AS3::Value* argv) {
     if (argc == 1) {
         const Scaleform::GFx::AS3::Value& arg = argv[0];
         if (arg.IsUndefined() || arg.IsNull()) {
@@ -10741,7 +10741,7 @@ Scaleform::Pickable<VecInst>* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_obj
 Scaleform::GFx::AS3::Object* Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(Scaleform::GFx::AS3::Traits* tr);
 }
 
-struct VecClass {
+struct Vector_object {
     uint8_t unk00[0x28];
     Scaleform::GFx::AS3::Traits* pTraits;
 
@@ -10749,7 +10749,7 @@ struct VecClass {
 };
 
 // src: PC_PDB_2019 0x1422c0260
-void VecClass::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::Value& result, uint32_t argc, const Scaleform::GFx::AS3::Value* argv) {
+void Vector_object::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::Value& result, uint32_t argc, const Scaleform::GFx::AS3::Value* argv) {
     if (argc == 1) {
         const Scaleform::GFx::AS3::Value& arg = argv[0];
         if (arg.IsUndefined() || arg.IsNull()) {
@@ -10908,7 +10908,7 @@ struct VecSPtr {
 
 extern "C" Scaleform::Pickable<VecInst>* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_MakeInstance(Scaleform::Pickable<VecInst>* out, void* instTraits);
 
-struct VecClass {
+struct Vector_uint {
     uint8_t unk00[0x28];
     Scaleform::GFx::AS3::Traits* pTraits;
 
@@ -10916,7 +10916,7 @@ struct VecClass {
 };
 
 // src: PC_PDB_2019 0x1422c03f0
-void VecClass::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::Value& result, uint32_t argc, const Scaleform::GFx::AS3::Value* argv) {
+void Vector_uint::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::Value& result, uint32_t argc, const Scaleform::GFx::AS3::Value* argv) {
     if (argc == 1) {
         const Scaleform::GFx::AS3::Value& arg = argv[0];
         if (arg.IsUndefined() || arg.IsNull()) {
@@ -13965,14 +13965,14 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_uint_15(
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_String_6 {
 struct ASStringNode;
 struct ASString;
-struct AS3Value;
+struct Value;
 
 extern "C" {
 ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* mgr, const char* s, size_t len, uint32_t flags);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct CheckResult { bool ok; };
-CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const AS3Value* self, CheckResult* out, ASString& res);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(AS3Value* self, const ASString& s);
+CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* self, CheckResult* out, ASString& res);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Value* self, const ASString& s);
 extern uint8_t str_empty_14;
 }
 
@@ -14015,7 +14015,7 @@ struct ASString {
     }
 };
 
-struct AS3Value {
+struct Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -14051,10 +14051,10 @@ extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_String_6;
 
 struct UnboxArgV0 {
     LocalVM* vm;
-    AS3Value* result;
+    Value* result;
     ASString arg;
 
-    UnboxArgV0(LocalVM& v, AS3Value& r)
+    UnboxArgV0(LocalVM& v, Value& r)
         : vm(&v), result(&r), arg(reinterpret_cast<ASStringNode*>(vm->holder->mgr->emptyNode)) {}
     ~UnboxArgV0() {
         if (!vm->ExceptionThrown) {
@@ -14066,7 +14066,7 @@ struct UnboxArgV0 {
 struct UnboxArgV1 : public UnboxArgV0 {
     ASString v1;
 
-    UnboxArgV1(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, const ASString& def)
+    UnboxArgV1(LocalVM& vm, Value& r, uint32_t argc, const Value* argv, const ASString& def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             if (argv[0].IsNull()) {
@@ -14098,9 +14098,9 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_String_6(
     const void*,
     LocalVM& vm,
     const ThunkInfo& ti,
-    AS3Value& result,
+    Value& result,
     uint32_t argc,
-    const AS3Value* argv
+    const Value* argv
 ) {
     void* obj = ti.obj;
     ASStringManager* sm = vm.GetStringManager();
@@ -14285,14 +14285,14 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_String_19(
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_double_6 {
 struct ASStringNode;
 struct ASString;
-struct AS3Value;
+struct Value;
 
 extern "C" {
 ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* mgr, const char* s, size_t len, uint32_t flags);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct CheckResult { bool ok; };
-CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const AS3Value* self, CheckResult* out, ASString& res);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(AS3Value* self, const ASString& s);
+CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* self, CheckResult* out, ASString& res);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Value* self, const ASString& s);
 extern uint8_t str_empty_14;
 }
 
@@ -14335,7 +14335,7 @@ struct ASString {
     }
 };
 
-struct AS3Value {
+struct Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -14371,10 +14371,10 @@ extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_double_6;
 
 struct UnboxArgV0 {
     LocalVM* vm;
-    AS3Value* result;
+    Value* result;
     ASString arg;
 
-    UnboxArgV0(LocalVM& v, AS3Value& r)
+    UnboxArgV0(LocalVM& v, Value& r)
         : vm(&v), result(&r), arg(reinterpret_cast<ASStringNode*>(vm->holder->mgr->emptyNode)) {}
     ~UnboxArgV0() {
         if (!vm->ExceptionThrown) {
@@ -14386,7 +14386,7 @@ struct UnboxArgV0 {
 struct UnboxArgV1 : public UnboxArgV0 {
     ASString v1;
 
-    UnboxArgV1(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, const ASString& def)
+    UnboxArgV1(LocalVM& vm, Value& r, uint32_t argc, const Value* argv, const ASString& def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             if (argv[0].IsNull()) {
@@ -14418,9 +14418,9 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_double_6(
     const void*,
     LocalVM& vm,
     const ThunkInfo& ti,
-    AS3Value& result,
+    Value& result,
     uint32_t argc,
-    const AS3Value* argv
+    const Value* argv
 ) {
     void* obj = ti.obj;
     ASStringManager* sm = vm.GetStringManager();
@@ -14605,14 +14605,14 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_double_19(
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_int_6 {
 struct ASStringNode;
 struct ASString;
-struct AS3Value;
+struct Value;
 
 extern "C" {
 ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* mgr, const char* s, size_t len, uint32_t flags);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct CheckResult { bool ok; };
-CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const AS3Value* self, CheckResult* out, ASString& res);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(AS3Value* self, const ASString& s);
+CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* self, CheckResult* out, ASString& res);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Value* self, const ASString& s);
 extern uint8_t str_empty_14;
 }
 
@@ -14655,7 +14655,7 @@ struct ASString {
     }
 };
 
-struct AS3Value {
+struct Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -14691,10 +14691,10 @@ extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_int_6;
 
 struct UnboxArgV0 {
     LocalVM* vm;
-    AS3Value* result;
+    Value* result;
     ASString arg;
 
-    UnboxArgV0(LocalVM& v, AS3Value& r)
+    UnboxArgV0(LocalVM& v, Value& r)
         : vm(&v), result(&r), arg(reinterpret_cast<ASStringNode*>(vm->holder->mgr->emptyNode)) {}
     ~UnboxArgV0() {
         if (!vm->ExceptionThrown) {
@@ -14706,7 +14706,7 @@ struct UnboxArgV0 {
 struct UnboxArgV1 : public UnboxArgV0 {
     ASString v1;
 
-    UnboxArgV1(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, const ASString& def)
+    UnboxArgV1(LocalVM& vm, Value& r, uint32_t argc, const Value* argv, const ASString& def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             if (argv[0].IsNull()) {
@@ -14738,9 +14738,9 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_int_6(
     const void*,
     LocalVM& vm,
     const ThunkInfo& ti,
-    AS3Value& result,
+    Value& result,
     uint32_t argc,
-    const AS3Value* argv
+    const Value* argv
 ) {
     void* obj = ti.obj;
     ASStringManager* sm = vm.GetStringManager();
@@ -14925,14 +14925,14 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_int_19(
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_object_6 {
 struct ASStringNode;
 struct ASString;
-struct AS3Value;
+struct Value;
 
 extern "C" {
 ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* mgr, const char* s, size_t len, uint32_t flags);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct CheckResult { bool ok; };
-CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const AS3Value* self, CheckResult* out, ASString& res);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(AS3Value* self, const ASString& s);
+CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* self, CheckResult* out, ASString& res);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Value* self, const ASString& s);
 extern uint8_t str_empty_14;
 }
 
@@ -14975,7 +14975,7 @@ struct ASString {
     }
 };
 
-struct AS3Value {
+struct Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -15011,10 +15011,10 @@ extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_object_6;
 
 struct UnboxArgV0 {
     LocalVM* vm;
-    AS3Value* result;
+    Value* result;
     ASString arg;
 
-    UnboxArgV0(LocalVM& v, AS3Value& r)
+    UnboxArgV0(LocalVM& v, Value& r)
         : vm(&v), result(&r), arg(reinterpret_cast<ASStringNode*>(vm->holder->mgr->emptyNode)) {}
     ~UnboxArgV0() {
         if (!vm->ExceptionThrown) {
@@ -15026,7 +15026,7 @@ struct UnboxArgV0 {
 struct UnboxArgV1 : public UnboxArgV0 {
     ASString v1;
 
-    UnboxArgV1(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, const ASString& def)
+    UnboxArgV1(LocalVM& vm, Value& r, uint32_t argc, const Value* argv, const ASString& def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             if (argv[0].IsNull()) {
@@ -15058,9 +15058,9 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_object_6(
     const void*,
     LocalVM& vm,
     const ThunkInfo& ti,
-    AS3Value& result,
+    Value& result,
     uint32_t argc,
-    const AS3Value* argv
+    const Value* argv
 ) {
     void* obj = ti.obj;
     ASStringManager* sm = vm.GetStringManager();
@@ -15245,14 +15245,14 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_object_19(
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_uint_6 {
 struct ASStringNode;
 struct ASString;
-struct AS3Value;
+struct Value;
 
 extern "C" {
 ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* mgr, const char* s, size_t len, uint32_t flags);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct CheckResult { bool ok; };
-CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const AS3Value* self, CheckResult* out, ASString& res);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(AS3Value* self, const ASString& s);
+CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value* self, CheckResult* out, ASString& res);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Value* self, const ASString& s);
 extern uint8_t str_empty_14;
 }
 
@@ -15295,7 +15295,7 @@ struct ASString {
     }
 };
 
-struct AS3Value {
+struct Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -15331,10 +15331,10 @@ extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_Vector_uint_6;
 
 struct UnboxArgV0 {
     LocalVM* vm;
-    AS3Value* result;
+    Value* result;
     ASString arg;
 
-    UnboxArgV0(LocalVM& v, AS3Value& r)
+    UnboxArgV0(LocalVM& v, Value& r)
         : vm(&v), result(&r), arg(reinterpret_cast<ASStringNode*>(vm->holder->mgr->emptyNode)) {}
     ~UnboxArgV0() {
         if (!vm->ExceptionThrown) {
@@ -15346,7 +15346,7 @@ struct UnboxArgV0 {
 struct UnboxArgV1 : public UnboxArgV0 {
     ASString v1;
 
-    UnboxArgV1(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, const ASString& def)
+    UnboxArgV1(LocalVM& vm, Value& r, uint32_t argc, const Value* argv, const ASString& def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             if (argv[0].IsNull()) {
@@ -15378,9 +15378,9 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector_uint_6(
     const void*,
     LocalVM& vm,
     const ThunkInfo& ti,
-    AS3Value& result,
+    Value& result,
     uint32_t argc,
-    const AS3Value* argv
+    const Value* argv
 ) {
     void* obj = ti.obj;
     ASStringManager* sm = vm.GetStringManager();
@@ -16017,12 +16017,12 @@ struct UnboxArgV2 : UnboxArgV1 {
 };
 
 
-struct ThunkFunc2 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1422c4120
-void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     ASString def1(&vm.strHolder->stringMgr->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, def1, 0);
@@ -16168,12 +16168,12 @@ struct UnboxArgV2 : UnboxArgV1 {
 };
 
 
-struct ThunkFunc2 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1422c42c0
-void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     ASString def1(&vm.strHolder->stringMgr->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, def1, 0x7FFFFFFF);
@@ -17253,12 +17253,12 @@ struct UnboxArgV2 : UnboxArgV1 {
 };
 
 
-struct ThunkFunc2 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1422c5220
-void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     UnboxArgV2 args(vm, result, argc, argv, Scaleform_GFx_NumberUtil_NaN(), 0x7FFFFFFF);
     if (!vm.handleException) {
@@ -18809,20 +18809,20 @@ extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* v);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* v);
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Int32(const Value* val, CheckResult* cr, int32_t& out);
 
-struct LocalVU {
+struct VU {
     union {
         int32_t vint;
         struct { void* p1; void* p2; } vptr;
     };
-    __forceinline LocalVU() {}
-    __forceinline LocalVU(int32_t v) : vint(v) {}
+    __forceinline VU() {}
+    __forceinline VU(int32_t v) : vint(v) {}
 };
 
 struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
 
     __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
     __forceinline Value(const Value& o)
@@ -18846,7 +18846,7 @@ struct Value {
     }
     __forceinline void AssignUnsafe(int32_t v) {
         flags = (flags & ~0x1Fu) | 2u;
-        value = LocalVU(v);
+        value = VU(v);
     }
 };
 
@@ -18885,11 +18885,11 @@ struct UnboxArgV2 : UnboxArgV1 {
         }
     }
 };
-struct ThunkFunc2 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 // src: PC_PDB_2019 0x1422c6ea0
-void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     DefArgs defs(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0);
     UnboxArgV2 args(vm, result, argc, argv, defs);
@@ -18910,20 +18910,20 @@ extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* v);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* v);
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Int32(const Value* val, CheckResult* cr, int32_t& out);
 
-struct LocalVU {
+struct VU {
     union {
         int32_t vint;
         struct { void* p1; void* p2; } vptr;
     };
-    __forceinline LocalVU() {}
-    __forceinline LocalVU(int32_t v) : vint(v) {}
+    __forceinline VU() {}
+    __forceinline VU(int32_t v) : vint(v) {}
 };
 
 struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
 
     __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
     __forceinline Value(const Value& o)
@@ -18947,7 +18947,7 @@ struct Value {
     }
     __forceinline void AssignUnsafe(int32_t v) {
         flags = (flags & ~0x1Fu) | 2u;
-        value = LocalVU(v);
+        value = VU(v);
     }
 };
 
@@ -18986,11 +18986,11 @@ struct UnboxArgV2 : UnboxArgV1 {
         }
     }
 };
-struct ThunkFunc2 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 // src: PC_PDB_2019 0x1422c7070
-void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     DefArgs defs(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0x7FFFFFFF);
     UnboxArgV2 args(vm, result, argc, argv, defs);

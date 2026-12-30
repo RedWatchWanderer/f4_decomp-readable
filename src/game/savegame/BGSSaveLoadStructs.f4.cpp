@@ -7,24 +7,24 @@
 namespace ns_BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor {
 typedef uint32_t ScatterKey;
 
-struct ScatterSubVal {
+struct BGSUnloadedFormBuffer {
     uint64_t ptr;
-    ScatterSubVal() : ptr(0) {}
+    BGSUnloadedFormBuffer() : ptr(0) {}
 };
 
-struct ScatterVal {
+struct BGSFormChanges {
     uint32_t flags;
-    ScatterSubVal data;
-    ScatterVal() : flags(0), data() {}
-    ScatterVal(const ScatterVal& other) : flags(other.flags), data() { data = other.data; }
+    BGSUnloadedFormBuffer data;
+    BGSFormChanges() : flags(0), data() {}
+    BGSFormChanges(const BGSFormChanges& other) : flags(other.flags), data() { data = other.data; }
 };
 
 struct ScatterEntry {
     ScatterKey key;
     uint32_t pad04;
-    ScatterVal val;
+    BGSFormChanges val;
     ScatterEntry* next;
-    ScatterEntry(ScatterKey k, const ScatterVal& v, ScatterEntry* n)
+    ScatterEntry(ScatterKey k, const BGSFormChanges& v, ScatterEntry* n)
         : key(k), val(v), next(n) {}
 };
 
@@ -40,12 +40,12 @@ struct ScatterTable {
     uint32_t pad0c;
     ScatterEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const BGSFormChanges& val, void* functor);
 };
 
 // Inserts or updates a key-value entry in the scatter table, resolving bucket collisions.
 // src: PC_PDB_2019 0x140d02e60
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const BGSFormChanges& val, void* functor) {
     (void)functor;
     bool inserted = false;
     if (entries) {
@@ -97,13 +97,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
 
 // @f4 0x140d03010
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_NoOpPreviousValueFunctor {
-struct ValT { uint64_t a, b, c;  };
+struct BGSSaveLoadBaseObjectStats { uint64_t a, b, c;  };
 
 struct ScatterEntry {
     uint64_t key;
-    ValT value;
+    BGSSaveLoadBaseObjectStats value;
     ScatterEntry* next;
-    ScatterEntry(const uint64_t& newKey, const ValT& newValue, ScatterEntry* nextEntry)
+    ScatterEntry(const uint64_t& newKey, const BGSSaveLoadBaseObjectStats& newValue, ScatterEntry* nextEntry)
         : key(newKey), value(newValue), next(nextEntry) {}
 };
 
@@ -117,11 +117,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValT* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const BGSSaveLoadBaseObjectStats* value);
 };
 
 // src: PC_PDB_2019 0x140d03010
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValT* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const BGSSaveLoadBaseObjectStats* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];

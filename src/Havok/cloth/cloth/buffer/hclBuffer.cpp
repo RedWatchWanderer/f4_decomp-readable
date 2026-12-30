@@ -128,7 +128,7 @@ StateBlock::StateBlock()
 namespace ns_hclBuffer_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct HavokObject;
+struct hclBuffer;
 struct HavokAllocator
 {
     virtual ~HavokAllocator();
@@ -147,19 +147,19 @@ struct HavokMemoryRouter
     HavokAllocator* objectAllocator;
 };
 
-struct HavokObject
+struct hclBuffer
 {
     const void* dispatch;
     uint16_t referenceCount;
     uint16_t allocationSize;
 
-    HavokObject* hclBuffer_scalar_deleting_dtor(uint32_t flags);
+    hclBuffer* hclBuffer_scalar_deleting_dtor(uint32_t flags);
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-void hclBuffer_dtor(HavokObject* object);
+void hclBuffer_dtor(hclBuffer* object);
 
-HavokObject* HavokObject::hclBuffer_scalar_deleting_dtor(uint32_t flags)
+hclBuffer* hclBuffer::hclBuffer_scalar_deleting_dtor(uint32_t flags)
 {
     hclBuffer_dtor(this);
     if (flags & 1)
@@ -185,13 +185,13 @@ struct Result
     uint32_t value;
 };
 
-struct Object
+struct hclBuffer
 {
     Result hclBuffer_notifyBeginAccess();
 };
 
 // Always returns 0.
-Result Object::hclBuffer_notifyBeginAccess()
+Result hclBuffer::hclBuffer_notifyBeginAccess()
 {
     return Result(0);
 }
@@ -207,13 +207,13 @@ struct Result
     uint32_t value;
 };
 
-struct Object
+struct hclBuffer
 {
     Result hclBuffer_notifyEndAccess();
 };
 
 // Always returns 0.
-Result Object::hclBuffer_notifyEndAccess()
+Result hclBuffer::hclBuffer_notifyEndAccess()
 {
     return Result(0);
 }

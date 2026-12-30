@@ -34,17 +34,17 @@ struct Result {
 };
 
 // src: reasoned name
-struct Output {
+struct LinearCastOutput {
     char unknown000[0x10];
     char normal[0x10];
 };
 
 void hkcdGskImpl_hkcdGsk_Vector4ShapeInterface_linearCast_hkcdGsk_Cache(Result* result, ShapeInterface* shape, Shape* a, Shape* b, void* transform,
-                   void* cache, Output* output, void* normal);
+                   void* cache, LinearCastOutput* output, void* normal);
 
 // Runs GSK between two vertex lists.  src: reasoned name
 void hkcdGsk_linearCast(const void* verticesA, int32_t countA, const void* verticesB, int32_t countB,
-                   void* transform, void* cache, Output* output)
+                   void* transform, void* cache, LinearCastOutput* output)
 {
     ShapeInterface shape;
     Shape a = { verticesA, countA };
@@ -62,17 +62,17 @@ struct StackObj20
     int m8; // +0x8
 };
 
-struct Object;
+struct RayCastOutput;
 
-struct Object
+struct RayCastOutput
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
 };
 
-void hkcdGskBase_castRay_hkcdGsk_Vector4Shape(void*, void*, void*, Object*);
+void hkcdGskBase_castRay_hkcdGsk_Vector4Shape(void*, void*, void*, RayCastOutput*);
 
-void hkcdGsk_rayCast(void* apArg1, int apArg2, void* apArg3, Object* apArg4)
+void hkcdGsk_rayCast(void* apArg1, int apArg2, void* apArg3, RayCastOutput* apArg4)
 {
     StackObj20 tmp;
     tmp.m0 = apArg1;
@@ -298,7 +298,7 @@ public:
 extern Object hkContainerHeapAllocator_s_alloc;
 
 // A 16-byte array element.
-struct Element
+struct hkcdVertex
 {
     float components[4];
 };
@@ -307,7 +307,7 @@ struct Element
 // with the top bit set when the array does not own the block.
 struct Object2
 {
-    Element* data;
+    hkcdVertex* data;
     int size;
     int capacityAndFlags;
 };
@@ -319,7 +319,7 @@ void hkArray_hkcdVertex_hkContainerHeapAllocator_dtor(Object2* array)
     array->size = 0;
     if (capacityAndFlags >= 0)
     {
-        int bytes = (capacityAndFlags & 0x3fffffff) * (int)sizeof(Element);
+        int bytes = (capacityAndFlags & 0x3fffffff) * (int)sizeof(hkcdVertex);
         Object* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->unk20(array->data, bytes);
     }

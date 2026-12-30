@@ -19,27 +19,27 @@ struct TlsData {
     Object* allocator;
 };
 
-struct Result {
-    void* data;
-    uint32_t size;
+struct hkbMessageLog {
+    void* m_messages;
+    uint32_t m_maxMessages;
     uint32_t capacity;
 };
 
-Result* hkbMessageLog_ctor(Result* result)
+hkbMessageLog* hkbMessageLog_ctor(hkbMessageLog* result)
 {
-    result->size = 0x7fffffff;
+    result->m_maxMessages = 0x7fffffff;
 
     TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* block = tls->allocator->unk08(0x10);
 
     if (block != 0) {
-        Result* obj = (Result*)block;
-        obj->data = 0;
-        obj->size = 0;
+        hkbMessageLog* obj = (hkbMessageLog*)block;
+        obj->m_messages = 0;
+        obj->m_maxMessages = 0;
         obj->capacity = 0x80000000;
-        result->data = obj;
+        result->m_messages = obj;
     } else {
-        result->data = 0;
+        result->m_messages = 0;
     }
 
     return result;
@@ -94,13 +94,13 @@ struct Array
     int m_capacity;
 };
 
-struct Owner
+struct hkbMessageLog
 {
     Array* m_messages;
     int m_maxMessages;
 };
 
-void hkbMessageLog_clearMessages(Owner* self)
+void hkbMessageLog_clearMessages(hkbMessageLog* self)
 {
     Array* a = self->m_messages;
     int i = a->m_size;

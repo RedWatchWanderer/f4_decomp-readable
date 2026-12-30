@@ -23,36 +23,36 @@ namespace ns_DialogueItem_ctor {
 // Default constructor of a query object: it initialises the two sub-objects,
 // marks the index invalid and clears the four stored pointers and the trailing
 // small fields.  src: reasoned name
-struct QueryObject
+struct DialogueItem
 {
-    void* first;          // 0x00
-    uint32_t count;       // 0x08
+    void* lResponses_pBuffer;          // 0x00
+    uint32_t lResponses_iAllocSize;       // 0x08
     unsigned char pad0c[4];
-    uint32_t kind;        // 0x10
+    uint32_t lResponses_iSize;        // 0x10
     unsigned char pad14[4];
-    void* valueA;         // 0x18
-    void* valueB;         // 0x20
-    void* valueC;         // 0x28
-    void* valueD;         // 0x30
-    int32_t index;        // 0x38
+    void* pInfo;         // 0x18
+    void* pTopic;         // 0x20
+    void* pQuest;         // 0x28
+    void* pSpeaker;         // 0x30
+    int32_t CurrentResponse;        // 0x38
     uint16_t flags;       // 0x3c
-    uint8_t moreFlags;    // 0x3e
+    uint8_t bSubtitle;    // 0x3e
 };
 
-extern "C" void BSTArrayHeapAllocator_ctor(QueryObject* self);
+extern "C" void BSTArrayHeapAllocator_ctor(DialogueItem* self);
 extern "C" void BSTArrayBase_ctor(uint32_t* kind);
 
-extern "C" void* DialogueItem_ctor(QueryObject* self)
+extern "C" void* DialogueItem_ctor(DialogueItem* self)
 {
     BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->kind);
-    self->index = -1;
-    self->valueA = 0;
-    self->valueB = 0;
-    self->valueC = 0;
-    self->valueD = 0;
+    BSTArrayBase_ctor(&self->lResponses_iSize);
+    self->CurrentResponse = -1;
+    self->pInfo = 0;
+    self->pTopic = 0;
+    self->pQuest = 0;
+    self->pSpeaker = 0;
     self->flags = 0;
-    self->moreFlags = 0;
+    self->bSubtitle = 0;
     return self;
 }
 }   // namespace ns_DialogueItem_ctor
@@ -252,21 +252,21 @@ extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 
-struct Container {
+struct DialogueItem {
     BSTArrayHeapAllocator allocator;
-    uint32_t unk10;
+    uint32_t lResponses_iSize;
     uint32_t unk14;
     BSTArrayBase base;
 };
 
-extern "C" void DialogueItem_dtor(Container* self)
+extern "C" void DialogueItem_dtor(DialogueItem* self)
 {
     ClearArray_DialogueResponse_BSTArrayHeapAllocator(self, 1);
     if (self->allocator.data != nullptr) {
         BSTArrayHeapAllocator_Deallocate(&self->allocator);
-        self->unk10 = 0;
+        self->lResponses_iSize = 0;
     }
-    BSTArrayBase_dtor(&self->unk10);
+    BSTArrayBase_dtor(&self->lResponses_iSize);
     BSTArrayHeapAllocator_dtor(self);
 }
 }   // namespace ns_DialogueItem_dtor
@@ -381,48 +381,48 @@ void* DialogueItem_GetCurrentResponse_List::DialogueItem_GetCurrentResponse() co
 
 // @f4 0x140ca0c40
 namespace ns_DialogueItem_RunResult {
-struct Form
+struct TESObjectREFR
 {
     void *field00;
-    void *field08;
+    void *SourceFiles;
     void *field10;
     void *field18;
     void *field20;
-    uint32_t flags;
+    uint32_t m_uiRefCount;
 };
 
-struct Object
+struct DialogueItem
 {
-    void *field00;
+    void *lResponses_pBuffer;
     void *field08;
     void *field10;
-    void *target;
-    void *field20;
-    void *field28;
-    Form *form;
+    void *pInfo;
+    void *pTopic;
+    void *pQuest;
+    TESObjectREFR *pSpeaker;
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t *id, Form *form);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t *id, TESObjectREFR *form);
 void TESTopicInfo_RunResult(void *target, uint32_t action, uint32_t *id, bool enabled);
 
-void DialogueItem_RunResult(Object *object, uint32_t action, bool enabled)
+void DialogueItem_RunResult(DialogueItem *object, uint32_t action, bool enabled)
 {
-    if (object->target) {
-        Form *form = object->form;
+    if (object->pInfo) {
+        TESObjectREFR *form = object->pSpeaker;
         uint32_t id;
-        if (form && !(form->flags & 0x3ff))
+        if (form && !(form->m_uiRefCount & 0x3ff))
             id = BSUntypedPointerHandle_21_5_hNull;
         else
             BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&id, form);
-        TESTopicInfo_RunResult(object->target, action, &id, enabled);
+        TESTopicInfo_RunResult(object->pInfo, action, &id, enabled);
     }
 }
 }   // namespace ns_DialogueItem_RunResult
 
 // @f4 0x140ca0cc0
 namespace ns_DialogueItem_RunStartSceneOnEndResult {
-struct Ref
+struct TESObjectREFR
 {
     uint8_t pad00[0x28];
     uint32_t refCount;      // 0x28
@@ -432,29 +432,29 @@ struct Target;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* out, Ref* ref) throw();
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* out, TESObjectREFR* ref) throw();
 void TESTopicInfo_StartSceneOnEnd(Target* target, uint32_t* handle) throw();
 
-struct Owner
+struct DialogueItem
 {
     uint8_t pad00[0x18];
-    Target* target;   // 0x18
+    Target* pInfo;   // 0x18
     uint8_t pad20[0x10];
-    Ref* ref;         // 0x30
+    TESObjectREFR* ref;         // 0x30
 
     void DialogueItem_RunStartSceneOnEndResult();
 };
 
-void Owner::DialogueItem_RunStartSceneOnEndResult()
+void DialogueItem::DialogueItem_RunStartSceneOnEndResult()
 {
-    if (target)
+    if (pInfo)
     {
         uint32_t handle;
         if (ref && (ref->refCount & 0x3ff) == 0)
             handle = BSUntypedPointerHandle_21_5_hNull;
         else
             BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&handle, ref);
-        TESTopicInfo_StartSceneOnEnd(target, &handle);
+        TESTopicInfo_StartSceneOnEnd(pInfo, &handle);
     }
 }
 }   // namespace ns_DialogueItem_RunStartSceneOnEndResult
@@ -492,18 +492,18 @@ void DialogueItem_SetCurrentResponse(SearchArray* array, void* target)
 
 // @f4 0x140ca0d90
 namespace ns_DialogueItem_GetDialogueResponseIndex {
-struct PointerArray {
-    void** data;
+struct DialogueItem {
+    void** lResponses_pBuffer;
     void* reserved;
-    unsigned size;
+    unsigned lResponses_iSize;
 };
 
-int DialogueItem_GetDialogueResponseIndex(PointerArray* self, void* target) {
+int DialogueItem_GetDialogueResponseIndex(DialogueItem* self, void* target) {
     int found = -1;
-    for (unsigned i = 0; i < self->size; i++) {
+    for (unsigned i = 0; i < self->lResponses_iSize; i++) {
         if (found != -1)
             break;
-        if (self->data[i] == target)
+        if (self->lResponses_pBuffer[i] == target)
             found = i;
     }
     return found == -1 ? 0 : found;

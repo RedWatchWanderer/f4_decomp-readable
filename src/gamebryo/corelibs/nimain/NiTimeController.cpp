@@ -459,42 +459,42 @@ void __fastcall NiTimeController_SaveBinary(NiTimeController* thisObj, NiStream*
 
 // @f4 0x141ba68d0
 namespace ns_NiTimeController_ctor {
-struct Controller_141ba68d0;
+struct NiTimeController;
 void NiObject_ctor(void*);
 
 extern const char NiTimeController_vftable;
 
-struct Controller_141ba68d0 {
+struct NiTimeController {
     const void* vtable;
     uint8_t unk08[0x10 - 0x08];
-    uint16_t flags;
+    uint16_t m_uFlags;
     uint8_t unk12[0x14 - 0x12];
     uint8_t unk14[8];
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint32_t m_fLoKeyTime;
+    uint32_t m_fHiKeyTime;
+    uint32_t m_fStartTime;
+    uint32_t m_fLastTime;
+    uint32_t m_fWeightedLastTime;
+    uint32_t m_fScaledTime;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext;
 };
 
-Controller_141ba68d0* NiTimeController_ctor(Controller_141ba68d0* controller)
+NiTimeController* NiTimeController_ctor(NiTimeController* controller)
 {
     NiObject_ctor(controller);
     controller->vtable = &NiTimeController_vftable;
-    controller->flags = 0;
-    (&controller->unk2c)[0] = 0;
-    controller->unk38 = 0;
+    controller->m_uFlags = 0;
+    (&controller->m_fWeightedLastTime)[0] = 0;
+    controller->m_pkTarget = 0;
     *(uint64_t*)&controller->unk14[0] = 0x3f800000;
-    controller->unk1c = 0x7f7fffff;
-    controller->unk20 = 0xff7fffff;
-    controller->unk24 = 0xff7fffff;
-    controller->unk28 = 0xff7fffff;
-    (&controller->unk30)[0] = 0xff7fffff;
-    controller->unk40 = 0;
-    (&controller->flags)[0] = (uint16_t)((controller->flags & 0xff6c) | 0x4c);
+    controller->m_fLoKeyTime = 0x7f7fffff;
+    controller->m_fHiKeyTime = 0xff7fffff;
+    controller->m_fStartTime = 0xff7fffff;
+    controller->m_fLastTime = 0xff7fffff;
+    (&controller->m_fScaledTime)[0] = 0xff7fffff;
+    controller->m_spNext = 0;
+    (&controller->m_uFlags)[0] = (uint16_t)((controller->m_uFlags & 0xff6c) | 0x4c);
     return controller;
 }
 }   // namespace ns_NiTimeController_ctor
@@ -505,9 +505,9 @@ extern "C" void* NiTimeController_vftable;
 extern "C" void* NiRefObject_vftable;
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiRefObject_141ba6950 {
+struct NiTimeController {
     void* vtable;
-    long refCount;
+    long m_uiRefCount;
     uint32_t pad0c;
 };
 
@@ -520,17 +520,17 @@ struct NiTimeController_141ba6950 {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    NiRefObject_141ba6950* ref;
+    NiTimeController* ref;
 };
 
 extern "C" void NiTimeController_dtor(NiTimeController_141ba6950* self)
 {
     self->vtable = &NiTimeController_vftable;
-    NiRefObject_141ba6950* ref = self->ref;
+    NiTimeController* ref = self->ref;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
+        if (_InterlockedDecrement(&ref->m_uiRefCount) == 0) {
             void** vtbl = reinterpret_cast<void**>(ref->vtable);
-            reinterpret_cast<void(*)(NiRefObject_141ba6950*)>(vtbl[1])(ref);
+            reinterpret_cast<void(*)(NiTimeController*)>(vtbl[1])(ref);
         }
     }
     self->vtable = &NiRefObject_vftable;
@@ -638,24 +638,24 @@ void NiTimeController::NiTimeController_Stop()
 
 // @f4 0x141ba69f0
 namespace ns_NiTimeController_SetTarget {
-struct Object;
-struct Object2;
+struct NiTimeController;
+struct NiObjectNET;
 struct Object3;
 struct Object4;
 
-struct Object
+struct NiTimeController
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x2c];
-    Object2* m38; // +0x38
+    NiObjectNET* m_pkTarget; // +0x38
 };
 
-struct Object2
+struct NiObjectNET
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_spControllers; // +0x18
 };
 
 struct Object3
@@ -674,18 +674,18 @@ struct Object4
 void NiObjectNET_PrependController(void*, void*);
 void NiObjectNET_RemoveController(void*, void*);
 
-void NiTimeController_SetTarget(Object* apArg1, Object3* apArg2)
+void NiTimeController_SetTarget(NiTimeController* apArg1, Object3* apArg2)
 {
     void* value;
     Object4* cur;
-    if ((void*)apArg1->m38 != (void*)apArg2)
+    if ((void*)apArg1->m_pkTarget != (void*)apArg2)
     {
-        _InterlockedIncrement((long*)&apArg1->m8);
-        if (apArg1->m38 != 0 && apArg1->m38->m18 != 0)
+        _InterlockedIncrement((long*)&apArg1->m_uiRefCount);
+        if (apArg1->m_pkTarget != 0 && apArg1->m_pkTarget->m_spControllers != 0)
         {
-            NiObjectNET_RemoveController(apArg1->m38, apArg1);
+            NiObjectNET_RemoveController(apArg1->m_pkTarget, apArg1);
         }
-        apArg1->m38 = (Object2*)apArg2;
+        apArg1->m_pkTarget = (NiObjectNET*)apArg2;
         if (apArg2 != 0)
         {
             value = apArg2->m18;
@@ -701,7 +701,7 @@ void NiTimeController_SetTarget(Object* apArg1, Object3* apArg2)
             NiObjectNET_PrependController(apArg2, apArg1);
         }
         L_5d: ;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8);
+        long count0 = _InterlockedDecrement((long*)&apArg1->m_uiRefCount);
         if (count0 == 0)
         {
             apArg1->vf1();
@@ -963,7 +963,7 @@ void NiTimeController::NiTimeController_ProcessClone(NiCloningProcess& cloning)
 
 // @f4 0x141ba6fb0
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiTimeController {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -971,12 +971,12 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiTimeController(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiTimeController(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiTimeController
 
@@ -1076,7 +1076,7 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 
 typedef void (*FUN_VTABLE_DTOR_141ba7080)(void*);
 
-struct NiRefObject_141ba7080 {
+struct NiTimeController {
     void** vtable;
     volatile long refCount;
 };
@@ -1090,13 +1090,13 @@ struct NiTimeController_141ba7080 {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    NiRefObject_141ba7080* ref40;
+    NiTimeController* ref40;
 };
 
 extern "C" void* NiTimeController_scalar_deleting_dtor(NiTimeController_141ba7080* self, uint32_t flags)
 {
     self->vtable = &NiTimeController_vftable;
-    NiRefObject_141ba7080* ref = self->ref40;
+    NiTimeController* ref = self->ref40;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             FUN_VTABLE_DTOR_141ba7080 dtor =

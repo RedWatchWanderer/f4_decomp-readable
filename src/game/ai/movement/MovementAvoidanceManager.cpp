@@ -325,12 +325,12 @@ namespace ns_MovementAvoidanceManager_GetAvoidancePriority {
 class MovementAvoidanceManager;
 
 // src: reasoned layout: the two-part result (both parts -2 when there is nothing to report)
-struct AvoidanceResult {
-    int32_t first;
-    int32_t second;
+struct MovementAvoidancePriority {
+    int32_t iPriority;
+    int32_t iTieBreaker;
 };
 
-extern AvoidanceResult MovementAvoidancePriority_MaxPrioritySC;  // the empty result (-2, -2)
+extern MovementAvoidancePriority MovementAvoidancePriority_MaxPrioritySC;  // the empty result (-2, -2)
 
 // src: reasoned layout from this function: a form (its type byte at +0x1A; 0x41 is the type this needs)
 struct AvoidanceForm {
@@ -350,14 +350,14 @@ public:
 
 AvoidanceForm* TESForm_GetFormByNumericID(uint32_t formID);  // TESForm::GetFormByID (modding-community name)
 void MovementAvoidanceManager_GetAvoidancePriorityHelper(MovementAvoidanceManager* manager, AvoidanceForm* form, uint32_t formID, float a, float b,
-                   AvoidanceResult* result);  // the avoidance computation for the form
+                   MovementAvoidancePriority* result);  // the avoidance computation for the form
 
 // src: RTTI (slot 3 of MovementAvoidanceManager's vtable); the function's name is not known. Clears the result,
 // then fills it for the form with that ID (type 0x41) from the two values its interface at +0x128 gives.
-void MovementAvoidanceManager_GetAvoidancePriority(MovementAvoidanceManager* manager, uint32_t formID, AvoidanceResult* result)
+void MovementAvoidanceManager_GetAvoidancePriority(MovementAvoidanceManager* manager, uint32_t formID, MovementAvoidancePriority* result)
 {
-    result->first = MovementAvoidancePriority_MaxPrioritySC.first;
-    result->second = MovementAvoidancePriority_MaxPrioritySC.second;
+    result->iPriority = MovementAvoidancePriority_MaxPrioritySC.iPriority;
+    result->iTieBreaker = MovementAvoidancePriority_MaxPrioritySC.iTieBreaker;
     AvoidanceForm* form = TESForm_GetFormByNumericID(formID);
     if (form && form->formType == 0x41) {
         AvoidanceActorValues* values = reinterpret_cast<AvoidanceActorValues*>(reinterpret_cast<char*>(form) + 0x128);
@@ -371,12 +371,12 @@ namespace ns_MovementAvoidanceManager_GetAvoidancePriority_float {
 class MovementAvoidanceManager;
 
 // src: reasoned layout: the two-part result (both parts -2 when there is nothing to report)
-struct AvoidanceResult {
-    int32_t first;
-    int32_t second;
+struct MovementAvoidancePriority {
+    int32_t iPriority;
+    int32_t iTieBreaker;
 };
 
-extern AvoidanceResult MovementAvoidancePriority_MaxPrioritySC;  // the empty result (-2, -2)
+extern MovementAvoidancePriority MovementAvoidancePriority_MaxPrioritySC;  // the empty result (-2, -2)
 
 // src: reasoned layout from this function: a form (its type byte at +0x1A; 0x41 is the type this needs)
 struct AvoidanceForm {
@@ -386,14 +386,14 @@ struct AvoidanceForm {
 
 AvoidanceForm* TESForm_GetFormByNumericID(uint32_t formID);  // TESForm::GetFormByID (modding-community name)
 void MovementAvoidanceManager_GetAvoidancePriorityHelper(MovementAvoidanceManager* manager, AvoidanceForm* form, uint32_t formID, float a, float b,
-                   AvoidanceResult* result);  // the avoidance computation for the form
+                   MovementAvoidancePriority* result);  // the avoidance computation for the form
 
 // src: RTTI (slot 2 of MovementAvoidanceManager's vtable); the function's name is not known. Clears the result,
 // then fills it for the form with that ID when the form has type 0x41.
-void MovementAvoidanceManager_GetAvoidancePriority_float(MovementAvoidanceManager* manager, uint32_t formID, float a, float b, AvoidanceResult* result)
+void MovementAvoidanceManager_GetAvoidancePriority_float(MovementAvoidanceManager* manager, uint32_t formID, float a, float b, MovementAvoidancePriority* result)
 {
-    result->first = MovementAvoidancePriority_MaxPrioritySC.first;
-    result->second = MovementAvoidancePriority_MaxPrioritySC.second;
+    result->iPriority = MovementAvoidancePriority_MaxPrioritySC.iPriority;
+    result->iTieBreaker = MovementAvoidancePriority_MaxPrioritySC.iTieBreaker;
     AvoidanceForm* form = TESForm_GetFormByNumericID(formID);
     if (form && form->formType == 0x41) {
         MovementAvoidanceManager_GetAvoidancePriorityHelper(manager, form, formID, a, b, result);
@@ -724,12 +724,12 @@ extern "C" uint32_t MovementAvoidancePriority_StaticPrioritySC_iTieBreaker;
 extern "C" uint32_t MovementAvoidancePriority_MinPrioritySC;
 extern "C" uint32_t MovementAvoidancePriority_MinPrioritySC_iTieBreaker;
 
-struct OutPair {
-    uint32_t a;
-    uint32_t b;
+struct MovementAvoidancePriority {
+    uint32_t iPriority;
+    uint32_t iTieBreaker;
 };
 
-extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(void* self, void* obj, uint32_t aFormIDC, float aHeightC, float aSpeedC, OutPair* out)
+extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(void* self, void* obj, uint32_t aFormIDC, float aHeightC, float aSpeedC, MovementAvoidancePriority* out)
 {
     void** vtbl = *reinterpret_cast<void***>(obj);
     bool r = reinterpret_cast<bool(*)(void*, uint32_t)>(vtbl[0xc0])(obj, 0);
@@ -744,22 +744,22 @@ extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(void* self, 
                     void** vtbl2 = *reinterpret_cast<void***>(base);
                     bool r3 = reinterpret_cast<bool(*)(uint8_t*)>(vtbl2[4])(base);
                     if (r3 && aSpeedC >= real_40a00000) {
-                        out->a = static_cast<uint32_t>(static_cast<int64_t>(aHeightC));
-                        out->b = aFormIDC;
+                        out->iPriority = static_cast<uint32_t>(static_cast<int64_t>(aHeightC));
+                        out->iTieBreaker = aFormIDC;
                         return;
                     }
-                    out->a = MovementAvoidancePriority_MaxPrioritySC;
-                    out->b = MovementAvoidancePriority_MaxPrioritySC_iTieBreaker;
+                    out->iPriority = MovementAvoidancePriority_MaxPrioritySC;
+                    out->iTieBreaker = MovementAvoidancePriority_MaxPrioritySC_iTieBreaker;
                     return;
                 }
             }
-            out->a = MovementAvoidancePriority_StaticPrioritySC;
-            out->b = MovementAvoidancePriority_StaticPrioritySC_iTieBreaker;
+            out->iPriority = MovementAvoidancePriority_StaticPrioritySC;
+            out->iTieBreaker = MovementAvoidancePriority_StaticPrioritySC_iTieBreaker;
             return;
         }
     }
-    out->a = MovementAvoidancePriority_MinPrioritySC;
-    out->b = MovementAvoidancePriority_MinPrioritySC_iTieBreaker;
+    out->iPriority = MovementAvoidancePriority_MinPrioritySC;
+    out->iTieBreaker = MovementAvoidancePriority_MinPrioritySC_iTieBreaker;
 }
 }   // namespace ns_MovementAvoidanceManager_GetAvoidancePriorityHelper
 
@@ -953,29 +953,29 @@ void ArrayQuickSortRecursive_IMovementAvoidanceManager(Sorter* sorter, void* dat
 
 // @f4 0x140f25c20
 namespace ns_BSTArray_ConstructItems_IMovementAvoidanceManager {
-struct AvoidancePoint {
+struct NiPoint3 {
     float x, y, z;
-    AvoidancePoint(const AvoidancePoint &p) : x(p.x), y(p.y), z(p.z) {}
+    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
 };
 
-struct ObstacleKey {
+struct MovementAvoidancePriority {
     int index;
     unsigned detail;
-    ObstacleKey(const ObstacleKey &key) : index(key.index), detail(key.detail) {}
+    MovementAvoidancePriority(const MovementAvoidancePriority &key) : index(key.index), detail(key.detail) {}
 };
 
-struct AvoidanceRecord {
-    AvoidancePoint position;
-    AvoidancePoint direction;
-    ObstacleKey obstacle;
+struct AvoidanceData {
+    NiPoint3 position;
+    NiPoint3 direction;
+    MovementAvoidancePriority obstacle;
     unsigned actorHandle;
     float parameterA, parameterB;
 };
 
-void BSTArray_ConstructItems_IMovementAvoidanceManager(AvoidanceRecord **storage, unsigned first, unsigned count, const AvoidanceRecord &value) {
-    AvoidanceRecord *next = *storage + first;
+void BSTArray_ConstructItems_IMovementAvoidanceManager(AvoidanceData **storage, unsigned first, unsigned count, const AvoidanceData &value) {
+    AvoidanceData *next = *storage + first;
     for (unsigned i = 0; i < count; ++i, ++next)
-        new (next) AvoidanceRecord(value);
+        new (next) AvoidanceData(value);
 }
 }   // namespace ns_BSTArray_ConstructItems_IMovementAvoidanceManager
 
@@ -1185,26 +1185,26 @@ bool Unknown_ScrapArray::BSTArray_CopyTo_IMovementAvoidanceManager(Unknown_HeapA
 namespace ns_ProcessLists_ForHighProcessArray_CollectHighActorsAvoidanceData {
 extern "C" bool CollectHighActorsAvoidanceData_operator_call(void* self, uint32_t* value);
 
-struct Cls {
+struct ProcessLists {
     uint8_t unk00[0x40];
-    uint32_t* data;
+    uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unk48[0x8];
-    uint32_t count;
+    uint32_t HighActorHandleArray_iSize;
 };
 
-extern "C" void ProcessLists_ForHighProcessArray_CollectHighActorsAvoidanceData(Cls* self, void* arg)
+extern "C" void ProcessLists_ForHighProcessArray_CollectHighActorsAvoidanceData(ProcessLists* self, void* arg)
 {
     uint32_t i = 0;
     bool ok = true;
-    if (self->count > 0) {
+    if (self->HighActorHandleArray_iSize > 0) {
         do {
             if (!ok) {
                 break;
             }
-            uint32_t value = self->data[i];
+            uint32_t value = self->HighActorHandleArray_pBuffer[i];
             ok = CollectHighActorsAvoidanceData_operator_call(arg, &value);
             ++i;
-        } while (i < self->count);
+        } while (i < self->HighActorHandleArray_iSize);
     }
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_CollectHighActorsAvoidanceData

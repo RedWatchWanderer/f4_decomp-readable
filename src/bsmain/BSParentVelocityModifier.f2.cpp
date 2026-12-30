@@ -24,49 +24,49 @@ bool BSParentVelocityModifier::IsEqual(NiObject* pkObject)
 
 // @f4 0x141cfc210
 namespace ns_BSParentVelocityModifier_Update {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  void operator=(const Point &other) {
+  void operator=(const NiPoint3 &other) {
     x = other.x;
     y = other.y;
     z = other.z;
   }
-  Point() {}
-  Point(const Point &b) : x(b.x), y(b.y), z(b.z) {}
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point operator+(const Point &b) const {
-    return Point(x + b.x, y + b.y, z + b.z);
+  NiPoint3() {}
+  NiPoint3(const NiPoint3 &b) : x(b.x), y(b.y), z(b.z) {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3 operator+(const NiPoint3 &b) const {
+    return NiPoint3(x + b.x, y + b.y, z + b.z);
   }
-  Point operator-(const Point &b) const {
-    return Point(x - b.x, y - b.y, z - b.z);
+  NiPoint3 operator-(const NiPoint3 &b) const {
+    return NiPoint3(x - b.x, y - b.y, z - b.z);
   }
-  Point operator*(float k) const { return Point(x * k, y * k, z * k); }
-  Point operator/(float k) const {
+  NiPoint3 operator*(float k) const { return NiPoint3(x * k, y * k, z * k); }
+  NiPoint3 operator/(float k) const {
     float inv = 1.0f / k;
-    return Point(x * inv, y * inv, z * inv);
+    return NiPoint3(x * inv, y * inv, z * inv);
   }
-  bool operator==(const Point &b) const {
+  bool operator==(const NiPoint3 &b) const {
     return x == b.x && y == b.y && z == b.z;
   }
 };
-extern const Point NiPoint3_ZERO;
-struct ParentNode {
+extern const NiPoint3 NiPoint3_ZERO;
+struct NiNode {
   char sceneData[160];
-  Point position;
+  NiPoint3 m_kWorld_m_Translate;
 };
-struct Emitter {
+struct NiParticleSystem {
   char objectData[40];
-  ParentNode *parent;
+  NiNode *m_pkParent;
 };
-struct Particle {
-  Point velocity;
+struct NiParticleInfo {
+  NiPoint3 m_kVelocity;
   char state[20];
 };
-struct Particles {
+struct NiPSysData {
   char header[20];
-  unsigned short count;
+  unsigned short m_usActive;
   char simulation[122];
-  Particle *data;
+  NiParticleInfo *m_pkParticleInfo;
 };
 struct BSParentVelocityModifier;
 struct VelocityModifierMethods {
@@ -76,16 +76,16 @@ struct VelocityModifierMethods {
 struct BSParentVelocityModifier {
   VelocityModifierMethods *methods;
   char baseData[24];
-  Emitter *emitter;
+  NiParticleSystem *emitter;
   char modifierData[8];
   float deltaTime, lastTime, scale;
-  Point lastPosition, lastVelocity;
+  NiPoint3 lastPosition, lastVelocity;
 };
 
 bool BSParentVelocityModifier_Update(BSParentVelocityModifier *self, float time,
-                   Particles *particles) {
-  if (particles->count) {
-    ParentNode *parent = self->emitter->parent;
+                   NiPSysData *particles) {
+  if (particles->m_usActive) {
+    NiNode *parent = self->emitter->m_pkParent;
     if (!parent) {
       self->methods->reset(self);
       return true;
@@ -93,19 +93,19 @@ bool BSParentVelocityModifier_Update(BSParentVelocityModifier *self, float time,
     if (self->lastPosition == NiPoint3_ZERO) {
       self->lastVelocity = NiPoint3_ZERO;
       self->lastTime = time;
-      self->lastPosition = parent->position;
+      self->lastPosition = parent->m_kWorld_m_Translate;
     }
-    unsigned count = particles->count;
-    Point position = parent->position;
+    unsigned count = particles->m_usActive;
+    NiPoint3 position = parent->m_kWorld_m_Translate;
     float elapsed = time - self->lastTime;
     if (elapsed != 0.0f) {
-      Point offset = (position - self->lastPosition) * self->scale;
-      Point velocity = offset / elapsed;
-      Point change = velocity - self->lastVelocity;
+      NiPoint3 offset = (position - self->lastPosition) * self->scale;
+      NiPoint3 velocity = offset / elapsed;
+      NiPoint3 change = velocity - self->lastVelocity;
       if (!(change == NiPoint3_ZERO)) {
-        Particle *particle = particles->data;
+        NiParticleInfo *particle = particles->m_pkParticleInfo;
         while (count--) {
-          particle->velocity = particle->velocity + change;
+          particle->m_kVelocity = particle->m_kVelocity + change;
           ++particle;
         }
       }

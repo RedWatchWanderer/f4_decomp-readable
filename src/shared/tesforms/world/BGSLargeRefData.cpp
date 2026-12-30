@@ -210,14 +210,14 @@ BGSLargeRefData::BGSLargeRefData()
 
 // @f4 0x140374640
 namespace ns_BGSLargeRefData_dtor {
-struct Object;
+struct BGSLargeRefData;
 
 struct Member8_Object
 {
 	char data[0x30];
 };
 
-struct Object
+struct BGSLargeRefData
 {
 	char pad00[0x8];
 	Member8_Object k8;
@@ -228,7 +228,7 @@ void BGSLargeRefData_ClearAllOverlapData();
 void BSTScatterTableBase_dtor_QueuedPromoteLargeReferencesTask(void*);
 void BSTScatterTableBase_dtor_BGSLargeRefData(void*);
 
-void BGSLargeRefData_dtor(Object* apThis)
+void BGSLargeRefData_dtor(BGSLargeRefData* apThis)
 {
 	BGSLargeRefData_ClearAllOverlapData();
 	BSTScatterTableBase_dtor_QueuedPromoteLargeReferencesTask(&apThis->k38);
@@ -445,25 +445,25 @@ struct OverlapEntry {
     OverlapEntry* pNext;
 };
 
-class LocalBGSLargeRefData {
+class BGSLargeRefData {
 public:
     void BGSLargeRefData_ClearAllOverlapData();
 
     uint64_t uiUnknown00;
     uint32_t uiUnknown08;
-    uint32_t uiCapacity;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    OverlapEntry* pSentinel;
+    uint32_t CellOverlappingRefMap_uiSize;
+    uint32_t CellOverlappingRefMap_uiFree;
+    uint32_t CellOverlappingRefMap_uiLastFree;
+    OverlapEntry* CellOverlappingRefMap_pTerminator;
     void* pAllocator;
-    OverlapEntry* pTable;
+    OverlapEntry* CellOverlappingRefMap_pTable;
 };
 
-void LocalBGSLargeRefData::BGSLargeRefData_ClearAllOverlapData() {
+void BGSLargeRefData::BGSLargeRefData_ClearAllOverlapData() {
     ScopedMemoryContext memoryContext(0x68);
-    if (pTable) {
-        OverlapEntry* pEntry = pTable;
-        uint32_t uiCount = uiCapacity;
+    if (CellOverlappingRefMap_pTable) {
+        OverlapEntry* pEntry = CellOverlappingRefMap_pTable;
+        uint32_t uiCount = CellOverlappingRefMap_uiSize;
         while (uiCount) {
             --uiCount;
             if (pEntry->pNext) {
@@ -477,10 +477,10 @@ void LocalBGSLargeRefData::BGSLargeRefData_ClearAllOverlapData() {
             ++pEntry;
         }
     } else {
-        uiCapacity = 0;
+        CellOverlappingRefMap_uiSize = 0;
     }
-    uiFree = uiCapacity;
-    uiLastFree = uiCapacity;
+    CellOverlappingRefMap_uiFree = CellOverlappingRefMap_uiSize;
+    CellOverlappingRefMap_uiLastFree = CellOverlappingRefMap_uiSize;
 }
 }   // namespace ns_BGSLargeRefData_ClearAllOverlapData
 #pragma pop_macro("LocalMemoryManager")
@@ -538,28 +538,28 @@ struct CellArray
 };
 
 // Placement data embedded in a reference; its home cell follows from it.
-struct PositionData
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 };
 
-uint32_t TESWorldSpace_GetKeyForWorldCoord(PositionData* position);
+uint32_t TESWorldSpace_GetKeyForWorldCoord(NiPoint3* position);
 
-struct WorldReference
+struct TESObjectREFR
 {
     bool BGSLargeRefData_IsLargeRef();
-    bool IsDeleted() const { return (flags >> 5) & 1; }
+    bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
     void TESObjectREFR_FindOverlappedCells(CellArray* cells);
 
     uint8_t unknown00[0x10];
-    uint32_t flags;
-    uint32_t formID;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint8_t unknown18[0xa0];
-    TESObjectCELL* parentCell;
+    TESObjectCELL* pParentCell;
     uint8_t unknownC0[0x10];
-    PositionData position;
+    NiPoint3 data_Location;
 };
 
 inline uint32_t PackCellCoordinates(int16_t cellX, int16_t cellY)
@@ -570,7 +570,7 @@ inline uint32_t PackCellCoordinates(int16_t cellX, int16_t cellY)
 void BGSLargeRefData_AddOverlapData(void* occupancyMap, uint32_t formID, uint32_t homeCell, uint32_t cell);
 
 // Records, for every cell the reference spans, that the reference from its home cell occupies it.
-void BGSLargeRefData_AddOverlapDataForRef(void* occupancyMap, WorldReference* reference)
+void BGSLargeRefData_AddOverlapDataForRef(void* occupancyMap, TESObjectREFR* reference)
 {
     AllocationContextScope scope;
     scope.Enter(0x68);
@@ -582,18 +582,18 @@ void BGSLargeRefData_AddOverlapDataForRef(void* occupancyMap, WorldReference* re
         uint32_t count = cells.base.size;
         if (count)
         {
-            uint32_t formID = reference->formID;
+            uint32_t formID = reference->iFormID;
             uint32_t homeCell;
             int16_t cellX;
             int16_t cellY;
-            if (reference->parentCell)
+            if (reference->pParentCell)
             {
-                reference->parentCell->GetDataXandY(&cellX, &cellY);
+                reference->pParentCell->GetDataXandY(&cellX, &cellY);
                 homeCell = PackCellCoordinates(cellX, cellY);
             }
             else
             {
-                homeCell = TESWorldSpace_GetKeyForWorldCoord(&reference->position);
+                homeCell = TESWorldSpace_GetKeyForWorldCoord(&reference->data_Location);
             }
             for (uint32_t index = 0; index < count; ++index)
             {
@@ -609,13 +609,13 @@ void BGSLargeRefData_AddOverlapDataForRef(void* occupancyMap, WorldReference* re
 
 // @f4 0x140375030
 namespace ns_BGSLargeRefData_ShouldAttachLargeRef {
-struct Cell {
+struct TESObjectCELL {
     char field_00[0x10];
-    uint32_t flags;
-    bool IsLarge() const { return ((flags >> 13) & 1) != 0; }
+    uint32_t iFormFlags;
+    bool IsLarge() const { return ((iFormFlags >> 13) & 1) != 0; }
 };
 
-struct Reference {
+struct TESObjectREFR {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -703,7 +703,7 @@ struct Reference {
     virtual void slot_84();
     virtual bool IsDisabled();
     char field_08[0xb0];
-    Cell* parentCell;
+    TESObjectCELL* pParentCell;
 };
 
 struct ExtraData {
@@ -712,18 +712,18 @@ struct ExtraData {
 };
 
 struct OwnerCellChecker {
-    Reference* reference;
+    TESObjectREFR* reference;
     bool result;
 };
 
 extern BSSpinLock ExtraLargeRefOwnerCells_Lock;
-ExtraData* TESObjectREFR_GetExtraData(Reference* reference, uint8_t type);
+ExtraData* TESObjectREFR_GetExtraData(TESObjectREFR* reference, uint8_t type);
 void BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_OwnerCellChecker(void* entries, OwnerCellChecker* checker);
 
-bool BGSLargeRefData_ShouldAttachLargeRef(Reference* reference)
+bool BGSLargeRefData_ShouldAttachLargeRef(TESObjectREFR* reference)
 {
     if (reference) {
-        Cell* cell = reference->parentCell;
+        TESObjectCELL* cell = reference->pParentCell;
         if (cell && cell->IsLarge() && !reference->IsDisabled()) {
             ExtraData* extra = TESObjectREFR_GetExtraData(reference, 0xa5);
             if (extra) {
@@ -1028,17 +1028,17 @@ extern "C" void AllocateSufficient_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAll
 
 // @f4 0x140376060
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_QueuedPromoteLargeReferencesTask {
-struct RefObj {
-    virtual ~RefObj();
+struct QueuedPromoteLargeReferencesTask {
+    virtual ~QueuedPromoteLargeReferencesTask();
     uint8_t unk08[0x28];
     volatile long refCount;
 };
 
 struct NiPtr {
-    RefObj* ptr;
+    QueuedPromoteLargeReferencesTask* ptr;
 
     __forceinline ~NiPtr() {
-        RefObj* p = ptr;
+        QueuedPromoteLargeReferencesTask* p = ptr;
         if (p) {
             long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
             if (c == 0) {
@@ -1357,7 +1357,7 @@ struct Inner
     void BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_OwnerCellChecker(void* arg) throw();
 };
 
-struct Owner
+struct ExtraLargeRefOwnerCells
 {
     char pad00[0x18];
     Inner inner;      // 0x18
@@ -1365,7 +1365,7 @@ struct Owner
     void ExtraLargeRefOwnerCells_ForEachOwner_OwnerCellChecker(void* arg);
 };
 
-void Owner::ExtraLargeRefOwnerCells_ForEachOwner_OwnerCellChecker(void* arg)
+void ExtraLargeRefOwnerCells::ExtraLargeRefOwnerCells_ForEachOwner_OwnerCellChecker(void* arg)
 {
     GlobalLock guard;
     inner.BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_OwnerCellChecker(arg);
@@ -1518,12 +1518,12 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_BGSLargeRefData_
 // @f4 0x1403764d0
 namespace ns_BSTScatterTableKernel_GetAt_BGSLargeRefData {
 // Reference-counted object whose release goes through the vtable's first slot.
-struct RefObject
+struct QueuedPromoteLargeReferencesTask
 {
     virtual void Delete(uint32_t flags);
 
     uint8_t reserved08[0x28];   // 0x08 - 0x2F
-    long refCount;              // +0x30
+    long iRefCount;              // +0x30
 };
 
 // One entry of the chained bucket array: key, referenced object, chain link.
@@ -1531,7 +1531,7 @@ struct HashEntry
 {
     uint32_t key;               // +0x00
     uint32_t reserved04;        // +0x04
-    RefObject* value;           // +0x08
+    QueuedPromoteLargeReferencesTask* value;           // +0x08
     HashEntry* next;            // +0x10
 };
 
@@ -1545,7 +1545,7 @@ struct HashTable
     HashEntry* lastEntry;       // +0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BGSLargeRefData(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, RefObject** out)
+bool BSTScatterTableKernel_GetAt_BGSLargeRefData(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, QueuedPromoteLargeReferencesTask** out)
 {
     HashEntry* found = 0;
     if (entries)
@@ -1573,14 +1573,14 @@ bool BSTScatterTableKernel_GetAt_BGSLargeRefData(HashTable* table, HashEntry* en
     bool result = found != 0;
     if (result)
     {
-        RefObject* value = found->value;
-        RefObject* old = *out;
+        QueuedPromoteLargeReferencesTask* value = found->value;
+        QueuedPromoteLargeReferencesTask* old = *out;
         if (old != value)
         {
             if (value)
-                _InterlockedIncrement(&value->refCount);
+                _InterlockedIncrement(&value->iRefCount);
             *out = value;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+            if (old && _InterlockedDecrement(&old->iRefCount) == 0)
                 old->Delete(1);
         }
     }
@@ -1653,10 +1653,10 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
-class RefTarget
+class QueuedPromoteLargeReferencesTask
 {
 public:
-	virtual ~RefTarget() throw();
+	virtual ~QueuedPromoteLargeReferencesTask() throw();
 	char pad08[0x30 - 8];
 	volatile long refCount;        // 0x30
 };
@@ -1664,7 +1664,7 @@ public:
 struct Entry
 {
 	void* key;                     // 0x00
-	RefTarget* value;    // 0x08
+	QueuedPromoteLargeReferencesTask* value;    // 0x08
 	void* next;                    // 0x10: null when the slot is empty
 };
 
@@ -1677,10 +1677,10 @@ struct Table
 	char pad10[0x10];
 	Entry* entries;      // 0x20
 
-	void BSTScatterTableBase_KillTable_QueuedPromoteLargeReferencesTask(void (*destroyKey)(Entry*, RefTarget**), bool freeStorage);
+	void BSTScatterTableBase_KillTable_QueuedPromoteLargeReferencesTask(void (*destroyKey)(Entry*, QueuedPromoteLargeReferencesTask**), bool freeStorage);
 };
 
-void Table::BSTScatterTableBase_KillTable_QueuedPromoteLargeReferencesTask(void (*destroyKey)(Entry*, RefTarget**), bool freeStorage)
+void Table::BSTScatterTableBase_KillTable_QueuedPromoteLargeReferencesTask(void (*destroyKey)(Entry*, QueuedPromoteLargeReferencesTask**), bool freeStorage)
 {
 	Entry* entry = entries;
 	if (entry)
@@ -1694,7 +1694,7 @@ void Table::BSTScatterTableBase_KillTable_QueuedPromoteLargeReferencesTask(void 
 				if (entry->next)
 				{
 					destroyKey(entry, &entry->value);
-					RefTarget* v = entry->value;
+					QueuedPromoteLargeReferencesTask* v = entry->value;
 					entry->next = 0;
 					if (v && AtomicDecrement(&v->refCount) == 0)
 						delete v;
@@ -1877,18 +1877,18 @@ bool BSTScatterTableKernel_SetAt_BSTArray_BGSLargeRefData_REF_CELL_DATA_NoOpPrev
 
 // @f4 0x1403769a0
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_QueuedPromoteLargeReferencesTask_NoOpPreviousValueFunctor {
-struct RefObj {
-    virtual ~RefObj();
+struct QueuedPromoteLargeReferencesTask {
+    virtual ~QueuedPromoteLargeReferencesTask();
     uint64_t unk08[5];
     volatile long refCount;
 };
 
 struct Ptr {
-    RefObj* ptr;
+    QueuedPromoteLargeReferencesTask* ptr;
 
     __forceinline Ptr& operator=(const Ptr& other) {
-        RefObj* old = ptr;
-        RefObj* p = other.ptr;
+        QueuedPromoteLargeReferencesTask* old = ptr;
+        QueuedPromoteLargeReferencesTask* p = other.ptr;
         if (old != p) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
@@ -1902,7 +1902,7 @@ struct Ptr {
     }
 
     Ptr(const Ptr& other) : ptr(other.ptr) {
-        RefObj* p = other.ptr;
+        QueuedPromoteLargeReferencesTask* p = other.ptr;
         if (p) { _InterlockedIncrement(&p->refCount); }
         ptr = p;
     }
@@ -2325,21 +2325,21 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-class QueuedResource
+class QueuedPromoteLargeReferencesTask
 {
 public:
-    virtual ~QueuedResource();
+    virtual ~QueuedPromoteLargeReferencesTask();
     uint8_t unk08[0x28];
-    long refCount;  // 30
+    long iRefCount;  // 30
 };
 
 struct ResourceEntry;
-void BSTScatterTableKernel_NoOpFunctor_QueuedPromoteLargeReferencesTask(ResourceEntry* entry, QueuedResource** value);
+void BSTScatterTableKernel_NoOpFunctor_QueuedPromoteLargeReferencesTask(ResourceEntry* entry, QueuedPromoteLargeReferencesTask** value);
 
 struct ResourceEntry
 {
     uint64_t key;              // 00
-    QueuedResource* value;     // 08
+    QueuedPromoteLargeReferencesTask* value;     // 08
     ResourceEntry* next;       // 10
 };
 
@@ -2376,11 +2376,11 @@ void ResourceTable::BSTScatterTableBase_dtor_QueuedPromoteLargeReferencesTask()
             if (entry->next)
             {
                 BSTScatterTableKernel_NoOpFunctor_QueuedPromoteLargeReferencesTask(entry, &entry->value);
-                QueuedResource* value = entry->value;
+                QueuedPromoteLargeReferencesTask* value = entry->value;
                 entry->next = 0;
                 if (value)
                 {
-                    long count = _InterlockedDecrement(&value->refCount);
+                    long count = _InterlockedDecrement(&value->iRefCount);
                     if (count == 0)
                         delete value;
                 }
@@ -2627,7 +2627,7 @@ inline void GameHeapFree(void* memory)
 }
 
 // Object counted at 0x30 and deleted through its first virtual (the deleting destructor).
-class SharedResource
+class QueuedPromoteLargeReferencesTask
 {
 public:
     virtual void DeleteThis(uint32_t flags);
@@ -2641,12 +2641,12 @@ struct ResourcePointer
 {
     ~ResourcePointer()
     {
-        SharedResource* current = resource;
+        QueuedPromoteLargeReferencesTask* current = resource;
         if (current && _InterlockedDecrement(&current->refCount) == 0)
             current->DeleteThis(1);
     }
 
-    SharedResource* resource;
+    QueuedPromoteLargeReferencesTask* resource;
 };
 
 // Heap-allocated reference to a shared resource with a cached view.

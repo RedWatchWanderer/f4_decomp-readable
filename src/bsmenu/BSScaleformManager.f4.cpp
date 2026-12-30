@@ -82,7 +82,7 @@ public:
 };
 
 // The Scaleform movie loader; the class is not identified yet.
-class Unknown_Loader {
+class Loader {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -110,7 +110,7 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const SFRendererInitializedEvent& arEvent, BSTEventSource<SFRendererInitializedEvent>*);
 
     uint64_t unk08;
-    Unknown_Loader* pLoader;
+    Loader* pLoader;
     BSScaleformRenderer* pRenderer;
     void* spTextManager;
     Unknown_Ptr<BSScaleformImageLoader> spImageLoader;

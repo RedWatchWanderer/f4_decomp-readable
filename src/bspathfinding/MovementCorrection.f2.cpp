@@ -264,34 +264,34 @@ struct __declspec(align(16)) MovementTransform {
   float scale;
   MovementTransform() : scale(1.0f) {}
 };
-struct MovementActor;
+struct IMovementState;
 struct MovementActorOperations {
   void *basicOperations[4];
-  void (*getAngles)(MovementActor *, MovementVector &);
+  void (*getAngles)(IMovementState *, MovementVector &);
 };
-struct MovementActor {
+struct IMovementState {
   MovementActorOperations *ops;
 };
 
-extern void IMovementState_GetCCTransform(MovementActor *, MovementTransform &);
+extern void IMovementState_GetCCTransform(IMovementState *, MovementTransform &);
 extern const MovementVector NiPoint3_ZERO;
-struct MovementSample {
-  unsigned kind;
+struct MovementCorrection {
+  unsigned eCorrectionType;
   MovementVector position, angles, velocity, localPosition, localAngles;
   MovementVector localHeading, localVelocity, desiredRate, previousRate,
       previousDesiredRate;
   float parameters[5];
 };
 
-struct MovementDifference {
+struct MovementCorrectionData {
   MovementVector position, angles, positionError, angleError;
   MovementVector headingError, velocityError, rotationRateError,
       desiredRateError;
   float parameters[5];
 };
 
-bool MovementCorrection_ComputeCorrectionFixedDelta(const MovementSample *sample, MovementActor *actor,
-                   MovementDifference *out) {
+bool MovementCorrection_ComputeCorrectionFixedDelta(const MovementCorrection *sample, IMovementState *actor,
+                   MovementCorrectionData *out) {
   MovementTransform transform;
   out->positionError = sample->position;
   IMovementState_GetCCTransform(actor, transform);

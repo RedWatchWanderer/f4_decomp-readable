@@ -468,20 +468,20 @@ void Reset() {
 
 // @f4 0x142860f80
 namespace ns_BSMTAManager_HasSharedSkinInstance {
-struct Inner {
+struct Instance {
     char pad00[8];
-    uint32_t count;  // 08
+    uint32_t m_uiRefCount;  // 08
 };
-struct Object {
+struct BSGeometry {
     char pad00[0x140];
-    Inner* inner;  // 140
+    Instance* spSkinInstance;  // 140
 };
 
 // True when the inner object (+0x140) has more than one entry.
-bool BSMTAManager_HasSharedSkinInstance(Object* object)
+bool BSMTAManager_HasSharedSkinInstance(BSGeometry* object)
 {
-    Inner* inner = object->inner;
-    if (inner && inner->count > 1) {
+    Instance* inner = object->spSkinInstance;
+    if (inner && inner->m_uiRefCount > 1) {
         return true;
     }
     return false;
@@ -1310,23 +1310,23 @@ void Pair::BSMTAManager_RegisterBatchRendererPassTask_Execute()
 
 // @f4 0x142861ac0
 namespace ns_BSMTAManager_RegisterGeometryGroupPassTask_Execute {
-struct Object;
+struct RegisterGeometryGroupPassTask;
 
-struct Object
+struct RegisterGeometryGroupPassTask
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
-	unsigned char u1c;
+	unsigned __int64 pBatchRenderer;
+	unsigned __int64 pRenderPass;
+	unsigned __int64 pGeometryGroup;
+	unsigned int Group;
+	unsigned char AddToFront;
 };
 
 void BSBatchRenderer_RegisterGeometryGroupPass(unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned char);
 
-void BSMTAManager_RegisterGeometryGroupPassTask_Execute(Object* apThis)
+void BSMTAManager_RegisterGeometryGroupPassTask_Execute(RegisterGeometryGroupPassTask* apThis)
 {
-	unsigned char u1c2 = apThis->u1c;
-	BSBatchRenderer_RegisterGeometryGroupPass(apThis->u0, apThis->u8, apThis->u18, apThis->u10, (unsigned char)u1c2);
+	unsigned char u1c2 = apThis->AddToFront;
+	BSBatchRenderer_RegisterGeometryGroupPass(apThis->pBatchRenderer, apThis->pRenderPass, apThis->Group, apThis->pGeometryGroup, (unsigned char)u1c2);
 }
 }   // namespace ns_BSMTAManager_RegisterGeometryGroupPassTask_Execute
 
@@ -1388,29 +1388,29 @@ struct TaskRunner
 
 extern TaskRunner* BSMTAManager_pAccumulator;
 
-struct TaskContext
+struct RegisterObjectTask
 {
-    void* task;
-    uint32_t id;
-    void* context;
-    uint8_t flag;
+    void* pGeometry;
+    uint32_t GroupingAlphas;
+    void* pCurrentAlphaGroup;
+    uint8_t AlphaGroupZPrePass;
 
     void BSMTAManager_RegisterObjectTask_Execute();
 };
 
 // Runs the task with this thread's context values swapped in, then restores them.
-void TaskContext::BSMTAManager_RegisterObjectTask_Execute()
+void RegisterObjectTask::BSMTAManager_RegisterObjectTask_Execute()
 {
     uint32_t* idSlot = &BSBatchRenderer_iGroupingAlphas;
     uint32_t savedId = *idSlot;
-    *idSlot = id;
+    *idSlot = GroupingAlphas;
     void** contextSlot = &BSBatchRenderer_pCurrentAlphaGroup;
     void* savedContext = *contextSlot;
-    *contextSlot = context;
+    *contextSlot = pCurrentAlphaGroup;
     uint8_t* flagSlot = &BSBatchRenderer_bAlphaGroupZPrePass;
     uint8_t savedFlag = *flagSlot;
-    *flagSlot = flag;
-    BSMTAManager_pAccumulator->Run(task);
+    *flagSlot = AlphaGroupZPrePass;
+    BSMTAManager_pAccumulator->Run(pGeometry);
     *idSlot = savedId;
     *contextSlot = savedContext;
     *flagSlot = savedFlag;

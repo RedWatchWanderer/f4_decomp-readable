@@ -93,13 +93,13 @@ virtual void slot55();
 virtual void slot56();
 virtual bool AlwaysUpdate() const;
 };
-struct UpdateData {float time;};
-struct Controller {virtual void slot0();int references,padC;unsigned short flags,pad12;float frequency,phase,lo,hi,start,last,weight,time;int pad34;Target* target;void* next;Interpolator* interp;unsigned short channel;
+struct NiUpdateData {float time;};
+struct NiLightColorController {virtual void slot0();int references,padC;unsigned short flags,pad12;float frequency,phase,lo,hi,start,last,weight,time;int pad34;Target* target;void* next;Interpolator* interp;unsigned short channel;
  bool GetManagerControlled() const {return (bool)((flags>>5)&1);}
  bool NiTimeController_DontDoUpdate(float);
- void NiLightColorController_Update(UpdateData&);
+ void NiLightColorController_Update(NiUpdateData&);
 };
-void Controller::NiLightColorController_Update(UpdateData& data){
+void NiLightColorController::NiLightColorController_Update(NiUpdateData& data){
  if(GetManagerControlled())time=NiInterpController_INVALID_TIME;
  else if(NiTimeController_DontDoUpdate(data.time)&&(!interp||!interp->AlwaysUpdate()))return;
  if(interp){Color value;if(interp->Update(time,target,value)){

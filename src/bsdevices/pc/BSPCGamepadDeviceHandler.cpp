@@ -9,20 +9,20 @@
 
 // @f4 0x141b31b20
 namespace ns_BSPCGamepadDeviceHandler_ctor {
-struct Object
+struct BSPCGamepadDeviceHandler
 {
 	void** pVtable;
 	char pad08[0xa8];
-	unsigned __int64 uiValue;
+	unsigned __int64 pCurrentPCGamePadDelegate;
 };
 extern void* BSPCGamepadDeviceHandler_vftable[];
-void BSGamepadDevice_ctor(Object* apThis);
+void BSGamepadDevice_ctor(BSPCGamepadDeviceHandler* apThis);
 
-Object* BSPCGamepadDeviceHandler_ctor(Object* apThis)
+BSPCGamepadDeviceHandler* BSPCGamepadDeviceHandler_ctor(BSPCGamepadDeviceHandler* apThis)
 {
 	BSGamepadDevice_ctor(apThis);
 	apThis->pVtable = BSPCGamepadDeviceHandler_vftable;
-	apThis->uiValue = 0;
+	apThis->pCurrentPCGamePadDelegate = 0;
 	return apThis;
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_ctor
@@ -34,14 +34,14 @@ extern "C" char BSPCGamepadDeviceHandler_vftable[];   // ??_7BSPCGamepadDeviceHa
 extern "C" char BSInputDevice_vftable[];   // ??_7BSInputDevice@@6B@
 
 // Releases the gamepad device at +0xb0.  src: reasoned name
-struct Device;
+struct BSPCGamepadDeviceDelegate;
 
 struct DeviceVtbl {
     void* pad000[4];                       // +0x00 .. +0x1f
-    void (*release)(Device* self, int mode);   // +0x20
+    void (*release)(BSPCGamepadDeviceDelegate* self, int mode);   // +0x20
 };
 
-struct Device {
+struct BSPCGamepadDeviceDelegate {
     DeviceVtbl* vtable;
 };
 
@@ -55,18 +55,18 @@ void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* member);
 void BSTScatterTableBase_dtor_BSInputDevice(void* member);
 
 // Gamepad device handler object.  src: reasoned name
-struct GamepadHandler {
+struct BSPCGamepadDeviceHandler {
     void** vtable;          // +0
     char pad008[0xa8];
-    Device* device;         // +0xb0
+    BSPCGamepadDeviceDelegate* pCurrentPCGamePadDelegate;         // +0xb0
 };
 
 // Tears the gamepad handler down.  src: reasoned name
-void BSPCGamepadDeviceHandler_dtor(GamepadHandler* self)
+void BSPCGamepadDeviceHandler_dtor(BSPCGamepadDeviceHandler* self)
 {
     self->vtable = (void**)BSPCGamepadDeviceHandler_vftable;
 
-    Device* device = self->device;
+    BSPCGamepadDeviceDelegate* device = self->pCurrentPCGamePadDelegate;
     if (device)
         device->vtable->release(device, 1);
 
@@ -79,7 +79,7 @@ void BSPCGamepadDeviceHandler_dtor(GamepadHandler* self)
 
 // @f4 0x141b31bc0
 namespace ns_BSPCGamepadDeviceHandler_Initialize {
-class Object {
+class BSPCGamepadDeviceHandler {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -98,10 +98,10 @@ public:
     virtual void Slot14();
 };
 
-void scePadInit(Object* object);
+void scePadInit(BSPCGamepadDeviceHandler* object);
 
 // src: reasoned; scePadInit, then vtable slot 14. Name unknown.
-void BSPCGamepadDeviceHandler_Initialize(Object* object)
+void BSPCGamepadDeviceHandler_Initialize(BSPCGamepadDeviceHandler* object)
 {
     scePadInit(object);
     object->Slot14();
@@ -173,22 +173,22 @@ void BSPCGamepadDeviceHandler_Poll(BSPCGamepadDeviceHandlerView* handler, float 
 namespace ns_BSPCGamepadDeviceHandler_Shutdown {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct Part {
+struct BSPCGamepadDeviceDelegate {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Handle(Arg* arg) = 0;  // vtable +0x10
 };
 
 // An object with an optional part at +0xb0.  src: reasoned name
-struct Owner {
+struct BSPCGamepadDeviceHandler {
     char unknown000[0xb0];
-    Part* part;
+    BSPCGamepadDeviceDelegate* part;
 
     void BSPCGamepadDeviceHandler_Shutdown(Arg* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BSPCGamepadDeviceHandler_Shutdown(Arg* arg)
+void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_Shutdown(Arg* arg)
 {
     if (part)
         part->Handle(arg);
@@ -199,7 +199,7 @@ void Owner::BSPCGamepadDeviceHandler_Shutdown(Arg* arg)
 namespace ns_BSPCGamepadDeviceHandler_ClearInputState {
 // src: RTTI — BSPCGamepadDeviceHandler, virtual function slot 5.
 // The forwarded object's slot at vtable +0x28 is modelled as onDeviceChange.
-class GamepadForwardTarget {
+class BSPCGamepadDeviceDelegate {
 public:
     virtual void slot0() {}
     virtual void slot1() {}
@@ -213,7 +213,7 @@ public:
 class BSPCGamepadDeviceHandler {
 public:
     char unk00[0xb0];
-    GamepadForwardTarget* target;   // +0xb0
+    BSPCGamepadDeviceDelegate* target;   // +0xb0
 
     void ClearInputState();
 };
@@ -228,7 +228,7 @@ void BSPCGamepadDeviceHandler::ClearInputState() {
 namespace ns_BSPCGamepadDeviceHandler_SetVibration {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct Part {
+struct BSPCGamepadDeviceDelegate {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -239,15 +239,15 @@ struct Part {
 };
 
 // An object with an optional part at +0xb0.  src: reasoned name
-struct Owner {
+struct BSPCGamepadDeviceHandler {
     char unknown000[0xb0];
-    Part* part;
+    BSPCGamepadDeviceDelegate* part;
 
     void BSPCGamepadDeviceHandler_SetVibration(Arg* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BSPCGamepadDeviceHandler_SetVibration(Arg* arg)
+void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetVibration(Arg* arg)
 {
     if (part)
         part->Handle(arg);
@@ -258,7 +258,7 @@ void Owner::BSPCGamepadDeviceHandler_SetVibration(Arg* arg)
 namespace ns_BSPCGamepadDeviceHandler_SetDirectionRepeatRates {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct Part {
+struct BSPCGamepadDeviceDelegate {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -270,15 +270,15 @@ struct Part {
 };
 
 // An object with an optional part at +0xb0.  src: reasoned name
-struct Owner {
+struct BSPCGamepadDeviceHandler {
     char unknown000[0xb0];
-    Part* part;
+    BSPCGamepadDeviceDelegate* part;
 
     void BSPCGamepadDeviceHandler_SetDirectionRepeatRates(Arg* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BSPCGamepadDeviceHandler_SetDirectionRepeatRates(Arg* arg)
+void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetDirectionRepeatRates(Arg* arg)
 {
     if (part)
         part->Handle(arg);
@@ -289,7 +289,7 @@ void Owner::BSPCGamepadDeviceHandler_SetDirectionRepeatRates(Arg* arg)
 namespace ns_BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct Part {
+struct BSPCGamepadDeviceDelegate {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -302,15 +302,15 @@ struct Part {
 };
 
 // An object with an optional part at +0xb0.  src: reasoned name
-struct Owner {
+struct BSPCGamepadDeviceHandler {
     char unknown000[0xb0];
-    Part* part;
+    BSPCGamepadDeviceDelegate* part;
 
     void BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates(Arg* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates(Arg* arg)
+void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates(Arg* arg)
 {
     if (part)
         part->Handle(arg);
@@ -321,7 +321,7 @@ void Owner::BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates(Arg* arg)
 namespace ns_BSPCGamepadDeviceHandler_SetDeviceLight {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct Part {
+struct BSPCGamepadDeviceDelegate {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -335,15 +335,15 @@ struct Part {
 };
 
 // An object with an optional part at +0xb0.  src: reasoned name
-struct Owner {
+struct BSPCGamepadDeviceHandler {
     char unknown000[0xb0];
-    Part* part;
+    BSPCGamepadDeviceDelegate* part;
 
     void BSPCGamepadDeviceHandler_SetDeviceLight(Arg* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BSPCGamepadDeviceHandler_SetDeviceLight(Arg* arg)
+void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetDeviceLight(Arg* arg)
 {
     if (part)
         part->Handle(arg);
@@ -537,14 +537,14 @@ extern "C" {
     void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
-struct Obj {
+struct BSPCGamepadDevice {
     const void** vptr;
     uint64_t unk08[2];
     uint64_t m18[6];
     uint64_t m48;
 };
 
-Obj* BSPCGamepadDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
+BSPCGamepadDevice* BSPCGamepadDevice_scalar_deleting_dtor(BSPCGamepadDevice* self, uint32_t flags) {
     self->vptr = BSInputDevice_vftable;
     BSInputDevice_ClearButtonMap(self);
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
@@ -604,7 +604,7 @@ BSInputDevice::BSInputDevice(int arg)
 namespace ns_BSPCGamepadDeviceHandler_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* BSPCGamepadDeviceHandler_vftable[];extern void* BSInputDevice_vftable[];
 struct Data{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void DeleteThis(unsigned);};
-struct Part18{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void BSTScatterTableBase_dtor_BSInputDevice();};struct Part48{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void BSTScatterTableBase_dtor_BSFixedStringCS_uint();};struct Object{void* vtable;void* field08;void* field10;Part18 a;Part48 b;Data* data;void BSInputDevice_ClearButtonMap();Object* BSPCGamepadDeviceHandler_scalar_deleting_dtor(unsigned);};Object* Object::BSPCGamepadDeviceHandler_scalar_deleting_dtor(unsigned flags){vtable=BSPCGamepadDeviceHandler_vftable;if(data)data->DeleteThis(1);vtable=BSInputDevice_vftable;BSInputDevice_ClearButtonMap();b.BSTScatterTableBase_dtor_BSFixedStringCS_uint();a.BSTScatterTableBase_dtor_BSInputDevice();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+struct Part18{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void BSTScatterTableBase_dtor_BSInputDevice();};struct Part48{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void BSTScatterTableBase_dtor_BSFixedStringCS_uint();};struct BSPCGamepadDeviceHandler{void* vtable;void* field08;void* field10;Part18 a;Part48 b;Data* data;void BSInputDevice_ClearButtonMap();BSPCGamepadDeviceHandler* BSPCGamepadDeviceHandler_scalar_deleting_dtor(unsigned);};BSPCGamepadDeviceHandler* BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_scalar_deleting_dtor(unsigned flags){vtable=BSPCGamepadDeviceHandler_vftable;if(data)data->DeleteThis(1);vtable=BSInputDevice_vftable;BSInputDevice_ClearButtonMap();b.BSTScatterTableBase_dtor_BSFixedStringCS_uint();a.BSTScatterTableBase_dtor_BSInputDevice();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_BSPCGamepadDeviceHandler_scalar_deleting_dtor
 
 // @f4 0x141b32260
@@ -620,14 +620,14 @@ extern "C" {
     void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
-struct Obj {
+struct BSPCOrbisGamepadDevice {
     const void** vptr;
     uint64_t unk08[2];
     uint64_t m18[6];
     uint64_t m48;
 };
 
-Obj* BSPCOrbisGamepadDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
+BSPCOrbisGamepadDevice* BSPCOrbisGamepadDevice_scalar_deleting_dtor(BSPCOrbisGamepadDevice* self, uint32_t flags) {
     self->vptr = BSInputDevice_vftable;
     BSInputDevice_ClearButtonMap(self);
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
@@ -665,37 +665,37 @@ void BSPCGamepadDeviceDelegate_Poll(BSPCGamepadDeviceDelegate*)
 
 // @f4 0x141b32310
 namespace ns_BSPCGamepadDeviceDelegate_SetConnectedState {
-struct Obj {
+struct BSPCGamepadDeviceDelegate {
     char m_pad[0xac];
-    unsigned char m_value;
+    unsigned char bConnected;
 };
 
-void BSPCGamepadDeviceDelegate_SetConnectedState(Obj* self, unsigned char v) { self->m_value = v; }
+void BSPCGamepadDeviceDelegate_SetConnectedState(BSPCGamepadDeviceDelegate* self, unsigned char v) { self->bConnected = v; }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetConnectedState
 
 // @f4 0x141b32320
 namespace ns_BSPCGamepadDeviceDelegate_SetDeviceID {
-struct Object
+struct BSPCGamepadDeviceDelegate
 {
     uint8_t unk00[0xC];
-    uint32_t value; // 0x0C
+    uint32_t _DeviceID; // 0x0C
 };
 
 // Sets the 32-bit field at offset 0xC.
-void BSPCGamepadDeviceDelegate_SetDeviceID(Object* object, uint32_t value)
+void BSPCGamepadDeviceDelegate_SetDeviceID(BSPCGamepadDeviceDelegate* object, uint32_t value)
 {
-    object->value = value;
+    object->_DeviceID = value;
 }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetDeviceID
 
 // @f4 0x141b32330
 namespace ns_BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler {
-struct Obj {
+struct BSPCGamepadDeviceDelegate {
     char m_pad_0x0[0xb0];
-    void* m_value;
+    void* pGamepadDeviceHandler;
 };
 
-void BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler(Obj* self, void* v) { self->m_value = v; }
+void BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler(BSPCGamepadDeviceDelegate* self, void* v) { self->pGamepadDeviceHandler = v; }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler
 
 // @f4 0x141b32340

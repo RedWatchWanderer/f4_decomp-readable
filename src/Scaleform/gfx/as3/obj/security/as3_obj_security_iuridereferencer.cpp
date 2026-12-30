@@ -47,14 +47,14 @@ MovieChild* Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(Movi
 void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(MovieRoot*, MovieChild*);
 void Scaleform_GFx_AS3_Class_ctor(MovieWrapper*, MovieRoot*);
 
-struct MovieInstance
+struct VM
 {
     MovieRoot* root;
 
-    MovieInstance* Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits(MovieLoadContext* context);
+    VM* Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits(MovieLoadContext* context);
 };
 
-MovieInstance* MovieInstance::Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits(MovieLoadContext* context)
+VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits(MovieLoadContext* context)
 {
     MovieHeap* heap = context->heap;
     MovieRoot* newRoot = static_cast<MovieRoot*>(heap->Allocate(0xd0));
@@ -124,14 +124,14 @@ MovieChild* Scaleform_GFx_AS3_InstanceTraits_Interface_ctor(MovieChild*, MovieLo
 void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(MovieRoot*, MovieChild*);
 void Scaleform_GFx_AS3_Class_ctor(MovieWrapper*, MovieRoot*);
 
-struct MovieInstance
+struct VM
 {
     MovieRoot* root;
 
-    MovieInstance* Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits(MovieLoadContext* context);
+    VM* Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits(MovieLoadContext* context);
 };
 
-MovieInstance* MovieInstance::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits(MovieLoadContext* context)
+VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits(MovieLoadContext* context)
 {
     MovieHeap* heap = context->heap;
     MovieRoot* newRoot = static_cast<MovieRoot*>(heap->Allocate(0xd0));
@@ -199,7 +199,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_secur
 // @f4 0x142417610
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_dtor {
 
-class Owner
+class IURIDereferencer
 {
 public:
     void Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_dtor();
@@ -211,7 +211,7 @@ public:
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* object);
 
-void Owner::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_dtor()
+void IURIDereferencer::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_dtor()
 {
     uintptr_t value = tagged;
     if (value)
@@ -245,16 +245,16 @@ struct ScriptObject
     uint32_t referenceState;
 };
 
-struct ScriptBinding
+struct XMLSignatureValidator
 {
     std::aligned_storage<0xc8, 8>::type bindingState;
     uintptr_t taggedObject;
 };
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ScriptObject* object);
-void Scaleform_GFx_AS3_Traits_dtor(ScriptBinding* binding);
+void Scaleform_GFx_AS3_Traits_dtor(XMLSignatureValidator* binding);
 
-void Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_dtor(ScriptBinding* binding)
+void Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_dtor(XMLSignatureValidator* binding)
 {
     const uintptr_t taggedObject = binding->taggedObject;
     if (taggedObject)
@@ -280,9 +280,9 @@ void Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_dtor(Script
 
 // @f4 0x1424176d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_scalar_deleting_dtor {
-struct Object {
+struct IURIDereferencer {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -301,17 +301,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(IURIDereferencer* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_scalar_deleting_dtor(Object* object, uint32_t flags)
+IURIDereferencer* Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_scalar_deleting_dtor(IURIDereferencer* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -330,9 +330,9 @@ Object* Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_scalar_deleti
 
 // @f4 0x142417740
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_scalar_deleting_dtor {
-struct Object {
+struct XMLSignatureValidator {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -351,17 +351,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(XMLSignatureValidator* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_scalar_deleting_dtor(Object* object, uint32_t flags)
+XMLSignatureValidator* Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_scalar_deleting_dtor(XMLSignatureValidator* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;

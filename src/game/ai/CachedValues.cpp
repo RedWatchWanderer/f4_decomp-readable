@@ -53,25 +53,25 @@ struct SaveStream;
 
 void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* data, uint32_t size, uint32_t count);
 
-struct CountAndFlag
+struct CachedValueData
 {
-    uint32_t count;
-    uint8_t flag;
+    uint32_t fValue;
+    uint8_t bDirty;
 
     void CachedValueData_LoadGame(SaveStream* stream);
 };
 
 // Writes the count and the flag byte to the stream.
-void CountAndFlag::CachedValueData_LoadGame(SaveStream* stream)
+void CachedValueData::CachedValueData_LoadGame(SaveStream* stream)
 {
-    BGSLoadGameBuffer_LoadDataEndian(stream, &count, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &flag, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &fValue, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &bDirty, 1, 1);
 }
 }   // namespace ns_CachedValueData_LoadGame
 
 // @f4 0x140e91da0
 namespace ns_CachedValues_ctor {
-struct Object;
+struct CachedValues;
 
 struct Member30_Object
 {
@@ -88,20 +88,20 @@ struct Member58_Object
 	char data[0x8];
 };
 
-struct Object
+struct CachedValues
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
+	unsigned int fCachedRadius;
+	unsigned int fCachedWidth;
+	unsigned int fCachedLength;
+	unsigned int fCachedForwardLength;
+	unsigned int fCachedDPS;
+	unsigned int fCachedEyeLevel;
 	unsigned __int64 u18;
 	unsigned __int64 u20;
 	unsigned __int64 u28;
-	Member30_Object k30;
+	Member30_Object pActorValueCache;
 	Member40_Object k40;
-	Member48_Object k48;
+	Member48_Object pPermanentActorValueCache;
 	Member58_Object k58;
 };
 
@@ -111,34 +111,34 @@ void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
 void BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize(void*, unsigned int);
 
-Object* CachedValues_ctor(Object* apThis)
+CachedValues* CachedValues_ctor(CachedValues* apThis)
 {
-	apThis->u0 = 0xbf800000;
-	apThis->u4 = 0xbf800000;
-	apThis->u8 = 0xbf800000;
-	apThis->uc = 0xbf800000;
+	apThis->fCachedRadius = 0xbf800000;
+	apThis->fCachedWidth = 0xbf800000;
+	apThis->fCachedLength = 0xbf800000;
+	apThis->fCachedForwardLength = 0xbf800000;
 	apThis->u18 = 0;
 	apThis->u20 = 0;
 	apThis->u28 = 0;
-	apThis->u10 = 0xbf800000;
-	apThis->u14 = 0xbf800000;
-	BSTArrayHeapAllocator_ctor(&apThis->k30);
+	apThis->fCachedDPS = 0xbf800000;
+	apThis->fCachedEyeLevel = 0xbf800000;
+	BSTArrayHeapAllocator_ctor(&apThis->pActorValueCache);
 	BSTArrayBase_ctor(&apThis->k40);
-	BSTArrayHeapAllocator_ctor(&apThis->k48);
+	BSTArrayHeapAllocator_ctor(&apThis->pPermanentActorValueCache);
 	BSTArrayBase_ctor(&apThis->k58);
-	BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize(&apThis->k30, ActorValue_iFullCacheIndexCounter);
-	BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize(&apThis->k48, ActorValue_iPermanentCacheIndexCounter);
+	BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize(&apThis->pActorValueCache, ActorValue_iFullCacheIndexCounter);
+	BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize(&apThis->pPermanentActorValueCache, ActorValue_iPermanentCacheIndexCounter);
 	return apThis;
 }
 }   // namespace ns_CachedValues_ctor
 
 // @f4 0x140e91e50
 namespace ns_CachedValues_dtor {
-struct Object;
+struct CachedValues;
 struct Object2;
 struct Object3;
 
-struct Object
+struct CachedValues
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -164,7 +164,7 @@ void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-void CachedValues_dtor(Object* apArg1)
+void CachedValues_dtor(CachedValues* apArg1)
 {
     Object2* sub = (Object2*)&apArg1->m30;
     if (sub->m0 != 0)
@@ -309,8 +309,8 @@ void CachedValues::SaveGame(BGSSaveGameBuffer& buffer) const
 
 // @f4 0x140e92220
 namespace ns_CachedValues_LoadGame {
-struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(void*,bool);};struct Part{void* p0;void*p8;void*p10;};struct Object{unsigned f0;unsigned f4;unsigned f8;unsigned fc;unsigned f10;unsigned f14;unsigned f18;unsigned f1c;unsigned f20;unsigned f24;unsigned f28;unsigned f2c;Part p30,p48;void CachedValues_LoadGame(Buffer*);};
-void Object::CachedValues_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f0,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f8,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&fc,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f10,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f14,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f18,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);b->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p30,true);b->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p48,false);}
+struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(void*,bool);};struct Part{void* p0;void*p8;void*p10;};struct CachedValues{unsigned f0;unsigned f4;unsigned f8;unsigned fc;unsigned f10;unsigned f14;unsigned f18;unsigned f1c;unsigned f20;unsigned f24;unsigned f28;unsigned f2c;Part p30,p48;void CachedValues_LoadGame(BGSLoadFormBuffer*);};
+void CachedValues::CachedValues_LoadGame(BGSLoadFormBuffer*b){b->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f0,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f8,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&fc,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f10,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f14,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f18,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);b->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p30,true);b->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p48,false);}
 }   // namespace ns_CachedValues_LoadGame
 
 // @f4 0x140e92380

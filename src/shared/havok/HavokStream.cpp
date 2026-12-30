@@ -279,11 +279,11 @@ extern uint64_t MemoryManager_Instance_cbuffer;
 extern void* BSStream_vftable;
 extern int (*imp_strncpy_s)(char*, size_t, const char*, size_t);
 
-struct RefObject
+struct NiObject
 {
     virtual void unk00() = 0;
     virtual void Release() = 0;
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct Stream
@@ -294,16 +294,16 @@ struct Stream
     uint8_t unk4c[0x40];
     char name2[64];
     uint8_t unkcc[0x294];
-    RefObject** firstObject;
+    NiObject** firstObject;
     uint8_t unk368[0x390];
     uint8_t* table;
-    RefObject* root;
+    NiObject* root;
     uint8_t unk708[8];
 };
 
 void NiStream_ctor(Stream* stream);
 bool BSStream_Load_char(Stream* stream, const char* path);
-void NiStream_InsertObject(Stream* stream, RefObject* object);
+void NiStream_InsertObject(Stream* stream, NiObject* object);
 int bhkStream_GetSaveTargetLayout();
 void bhkStream_SetSaveTargetLayout(int layout);
 bool BSStream_Save_char(Stream* stream, const char* path);
@@ -313,9 +313,9 @@ void MemoryManager_Deallocate(uint64_t* heap, void* object, int mode);
 void NiStream_dtor(Stream* stream);
 void BSTArrayHeapAllocator_dtor(void* memory);
 
-static inline void DecRef(RefObject* object)
+static inline void DecRef(NiObject* object)
 {
-    long remaining = _InterlockedDecrement(&object->refCount);
+    long remaining = _InterlockedDecrement(&object->m_uiRefCount);
     if (remaining == 0)
         object->Release();
 }
@@ -333,9 +333,9 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* source, const char* de
 
     if (destination != 0) {
         if (BSStream_Load_char(&streamA, source)) {
-            RefObject* object = *streamA.firstObject;
+            NiObject* object = *streamA.firstObject;
             if (object != 0) {
-                _InterlockedIncrement(&object->refCount);
+                _InterlockedIncrement(&object->m_uiRefCount);
 
                 Stream streamB;
                 NiStream_ctor(&streamB);
@@ -360,7 +360,7 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* source, const char* de
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, tableB, 0);
                 }
-                RefObject* rootB = streamB.root;
+                NiObject* rootB = streamB.root;
                 streamB.table = 0;
                 if (rootB != 0)
                     DecRef(rootB);
@@ -372,7 +372,7 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* source, const char* de
     }
 
     uint8_t* tableA = streamA.table;
-    RefObject* rootA = streamA.root;
+    NiObject* rootA = streamA.root;
     streamA.vptr = vtable;
     if (tableA != 0) {
         BSTScatterTableBase_dtor_NiObjectNET(tableA + 8);
@@ -475,22 +475,22 @@ int* HavokFileStreambufReader_seek(ObjectHolder* holder, int* result, int index,
 
 // @f4 0x140633920
 namespace ns_HavokFileStreambufReader_tell {
-struct BSFileStream {
+struct BSFile {
     char pad00[0x60];
-    int bufferedPos;
+    int iAuxTrueFilePos;
     char pad64[0x11C];
     int filePos;
 };
 
 struct HavokFileStreambufReader {
     char pad00[0x10];
-    BSFileStream* stream;
+    BSFile* stream;
 };
 
 int HavokFileStreambufReader_tell(HavokFileStreambufReader* self) {
-    BSFileStream* stream = self->stream;
+    BSFile* stream = self->stream;
     if (stream) {
-        int pos = stream->bufferedPos;
+        int pos = stream->iAuxTrueFilePos;
         return pos == -1 ? stream->filePos : pos;
     }
     return 0;
@@ -518,7 +518,7 @@ uint8_t* HavokFileStreambufReader_isOk(const ObjectState* object, uint8_t* outpu
 
 // @f4 0x140633970
 namespace ns_HavokFileStreambufReader_sysGetFileSize {
-struct VirtualInterface
+struct BSFile
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -534,15 +534,15 @@ struct VirtualInterface
     virtual int unknown058();
 };
 
-struct Object
+struct HavokFileStreambufReader
 {
     uint8_t unknown000[0x10];
-    VirtualInterface* object;
+    BSFile* pFile;
 };
 
-int HavokFileStreambufReader_sysGetFileSize(Object* outer)
+int HavokFileStreambufReader_sysGetFileSize(HavokFileStreambufReader* outer)
 {
-    VirtualInterface* object = outer->object;
+    BSFile* object = outer->pFile;
     if (object != nullptr)
         return object->unknown058();
     return -1;
@@ -551,15 +551,15 @@ int HavokFileStreambufReader_sysGetFileSize(Object* outer)
 
 // @f4 0x140633990
 namespace ns_HavokFileStreambufWriter_ctor {
-struct Object;
+struct HavokFileStreambufWriter;
 
-struct Object
+struct HavokFileStreambufWriter
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 	char pad0c[0x4];
-	unsigned __int64 u10;
-	unsigned char u18;
+	unsigned __int64 pFile;
+	unsigned char bOwned;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -568,10 +568,10 @@ extern void* HavokFileStreambufWriter_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSFile_ctor_char(unsigned __int64, unsigned __int64, unsigned int, unsigned int, unsigned char);
 
-Object* HavokFileStreambufWriter_ctor(Object* apThis, unsigned __int64 auiArg1)
+HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter* apThis, unsigned __int64 auiArg1)
 {
-	apThis->u8 = 0xffff0001;
-	apThis->u18 = 1;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
+	apThis->bOwned = 1;
 	apThis->pVtable = HavokFileStreambufWriter_vftable;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -581,10 +581,10 @@ Object* HavokFileStreambufWriter_ctor(Object* apThis, unsigned __int64 auiArg1)
 	if (r1)
 	{
 	unsigned __int64 r2 = BSFile_ctor_char(r1, auiArg1, 1, 0x2800, 0);
-	apThis->u10 = r2;
+	apThis->pFile = r2;
 	return apThis;
 	}
-	apThis->u10 = 0;
+	apThis->pFile = 0;
 	return apThis;
 }
 }   // namespace ns_HavokFileStreambufWriter_ctor
@@ -930,14 +930,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int HavokSystem_ApplyEditorDataFunctor_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_HavokSystem_ApplyEditorDataFunctor(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_HavokSystem_ApplyEditorDataFunctor(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && HavokSystem_ApplyEditorDataFunctor_operator_call(context, item) == 0) {
@@ -995,13 +995,13 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct LocalItem {
+struct hkFileLine {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    LocalItem* data;  // 00
+    hkFileLine* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
@@ -1014,7 +1014,7 @@ void HavokArray::hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(hkFileLine)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -1485,7 +1485,7 @@ struct HavokMemoryRouter
     HavokThreadAllocator* allocator;
 };
 
-struct OwnedStream
+struct BSFile
 {
     virtual void DeleteThis(unsigned int a_flags);
 };
@@ -1501,7 +1501,7 @@ public:
     unsigned char pad08[0x2];
     unsigned short memSize;
     unsigned char pad0c[0x4];
-    OwnedStream* stream;
+    BSFile* stream;
     bool ownsStream;
 };
 
@@ -1526,22 +1526,22 @@ HavokFileStreambufReader* HavokFileStreambufReader::HavokFileStreambufReader_sca
 
 // @f4 0x140634ca0
 namespace ns_HavokFileStreambufWriter_scalar_deleting_dtor {
-struct Object;
-class Type1_10;
+struct HavokFileStreambufWriter;
+class BSFile;
 struct Result1;
 class Type3_58;
 
-struct Object
+struct HavokFileStreambufWriter
 {
 	void** pVtable;
 	char pad08[0x2];
 	unsigned short ua;
 	char pad0c[0x4];
-	Type1_10* p10;
-	unsigned char u18;
+	BSFile* pFile;
+	unsigned char bOwned;
 };
 
-class Type1_10
+class BSFile
 {
 
 public:
@@ -1560,7 +1560,7 @@ class Type3_58
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2(Object*, unsigned int);
+	virtual void V2(HavokFileStreambufWriter*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -1568,12 +1568,12 @@ extern void* HavokFileStreambufWriter_vftable[];
 extern void* hkBaseObject_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-Object* HavokFileStreambufWriter_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+HavokFileStreambufWriter* HavokFileStreambufWriter_scalar_deleting_dtor(HavokFileStreambufWriter* apThis, unsigned int auiArg1)
 {
 	apThis->pVtable = HavokFileStreambufWriter_vftable;
-	if (apThis->u18)
+	if (apThis->bOwned)
 	{
-	Type1_10* p102 = apThis->p10;
+	BSFile* p102 = apThis->pFile;
 	if (p102)
 	{
 	p102->V0(1);
@@ -2163,9 +2163,9 @@ void HavokError::disableReport(const char* apFile, int aiLine)
 
 // @f4 0x140635610
 namespace ns_HavokError_enableAll {
-struct Object;
+struct HavokError;
 
-struct Object
+struct HavokError
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -2173,7 +2173,7 @@ struct Object
 
 void hkMapBase_clear_uint64(void*);
 
-void HavokError_enableAll(Object* apArg1)
+void HavokError_enableAll(HavokError* apArg1)
 {
     hkMapBase_clear_uint64(&apArg1->m20);
 }
@@ -2763,14 +2763,14 @@ void HavokError::programFlowMessage()
 
 // @f4 0x140635b70
 namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack {
-struct Entry
+struct hkFileLine
 {
     uint8_t data[0x10];
 };
 
 struct Array
 {
-    Entry* entries;
+    hkFileLine* entries;
     int32_t count;
     int32_t capacity;
 };
@@ -2779,11 +2779,11 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_reserveMore(void* source, Array* array, int entrySize);
 
-void hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack(Array* array, const Entry* source)
+void hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack(Array* array, const hkFileLine* source)
 {
     if (array->count == (array->capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Entry));
-    Entry* entry = array->entries + array->count;
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(hkFileLine));
+    hkFileLine* entry = array->entries + array->count;
     if (entry)
         *entry = *source;
     ++array->count;
@@ -2890,10 +2890,10 @@ void hkError::sectionEnd()
 
 // @f4 0x140635d40
 namespace ns_HavokError_setEnabled {
-struct Object;
+struct HavokError;
 struct Local20;
 
-struct Object
+struct HavokError
 {
 	char pad00[0x20];
 	Member20_Object k20;
@@ -2908,7 +2908,7 @@ extern char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*, unsigned __int64);
 void hkMapBase_insert_uint64(void*, void*, unsigned __int64, unsigned int);
 
-void HavokError_setEnabled(Object* apThis, unsigned int auiArg1, unsigned char auiArg2)
+void HavokError_setEnabled(HavokError* apThis, unsigned int auiArg1, unsigned char auiArg2)
 {
 	Local20 kLocal20;
 	if ((unsigned char)auiArg2)

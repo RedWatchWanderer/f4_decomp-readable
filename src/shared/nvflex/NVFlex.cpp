@@ -711,12 +711,12 @@ Obj* BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x140269d60
 namespace ns_BSSemaphore_ctor_NVFlex {
-struct Semaphore
+struct BSSemaphore
 {
     HANDLE handle;
 };
 
-Semaphore* BSSemaphore_ctor_NVFlex(Semaphore* semaphore)
+BSSemaphore* BSSemaphore_ctor_NVFlex(BSSemaphore* semaphore)
 {
     semaphore->handle = CreateSemaphoreA(nullptr, 0, 1, nullptr);
     return semaphore;
@@ -726,12 +726,12 @@ Semaphore* BSSemaphore_ctor_NVFlex(Semaphore* semaphore)
 // @f4 0x140269d90
 namespace ns_BSSemaphoreBase_ctor {
 // A counting semaphore.
-struct Semaphore {
+struct BSSemaphoreBase {
     HANDLE handle;
 };
 
 // Creates the semaphore with the given initial and maximum count.
-Semaphore* BSSemaphoreBase_ctor(Semaphore* semaphore, LONG initialCount, LONG maximumCount) {
+BSSemaphoreBase* BSSemaphoreBase_ctor(BSSemaphoreBase* semaphore, LONG initialCount, LONG maximumCount) {
     semaphore->handle = CreateSemaphoreA(0, initialCount, maximumCount, 0);
     return semaphore;
 }
@@ -1039,13 +1039,13 @@ RefCell42a* NiPointer_NVFlex_DebrisInstanceManager_operator_assign(RefCell42a* s
 
 // @f4 0x14026a2b0
 namespace ns_NVFlex_FlexThread_scalar_deleting_dtor {
-struct Object;
+struct FlexThread;
 
-struct Object
+struct FlexThread
 {
     uint8_t pad0[0x58];
-    void* m58; // +0x58
-    void* m60; // +0x60
+    void* workReady; // +0x58
+    void* workFinished; // +0x60
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1055,10 +1055,10 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSThread_dtor(void*);
 
-void* NVFlex_FlexThread_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NVFlex_FlexThread_scalar_deleting_dtor(FlexThread* apArg1, int apArg2)
 {
-    CloseHandle(apArg1->m60);
-    CloseHandle(apArg1->m58);
+    CloseHandle(apArg1->workFinished);
+    CloseHandle(apArg1->workReady);
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -1375,7 +1375,7 @@ void NVFlex_SpawnExplosionEventArray::Clear(bool freeMemory)
 
 // @f4 0x14026a7f0
 namespace ns_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_Create {
-struct Object {
+struct DebrisInstanceManager {
     virtual void unk00();
     virtual void unk08();
 
@@ -1384,21 +1384,21 @@ struct Object {
 
 void MemoryManager_UpdateInitState(void* lock, int* state);
 void* MemoryManager_Allocate(void* lock, uint32_t size, uint32_t flags, uint32_t extra);
-Object* NVFlex_DebrisInstanceManager_ctor(void* memory);
+DebrisInstanceManager* NVFlex_DebrisInstanceManager_ctor(void* memory);
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern Object* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
+extern DebrisInstanceManager* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
 
-Object* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_Create()
+DebrisInstanceManager* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_Create()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
-    Object* created = memory ? NVFlex_DebrisInstanceManager_ctor(memory) : 0;
+    DebrisInstanceManager* created = memory ? NVFlex_DebrisInstanceManager_ctor(memory) : 0;
 
-    Object* previous = NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
+    DebrisInstanceManager* previous = NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
     if (previous != created)
     {
         if (created)
@@ -1471,22 +1471,22 @@ void BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x14026a920
 namespace ns_BGSExplosion_GetForce {
-struct Obj {
+struct BGSExplosion {
     char m_pad_0x0[0x11c];
-    float m_value;
+    float Data_fForce;
 };
 
-float BGSExplosion_GetForce(Obj* self) { return self->m_value; }
+float BGSExplosion_GetForce(BGSExplosion* self) { return self->Data_fForce; }
 }   // namespace ns_BGSExplosion_GetForce
 
 // @f4 0x14026a930
 namespace ns_BGSProjectile_GetSpeed {
-struct Obj {
+struct BGSProjectile {
     char m_pad_0x0[0xc8];
-    float m_value;
+    float Data_fSpeed;
 };
 
-float BGSProjectile_GetSpeed(Obj* self) { return self->m_value; }
+float BGSProjectile_GetSpeed(BGSProjectile* self) { return self->Data_fSpeed; }
 }   // namespace ns_BGSProjectile_GetSpeed
 
 // @f4 0x14026a940
@@ -1659,21 +1659,21 @@ extern float NVFlex_frameDt;
 extern bool NVFlex_smoothReset;
 extern void NVFlex_Simulation_step(FlexSolver* solver, float timeStep, bool synchronize);
 
-struct FlexWorker {
+struct FlexThread {
     uint8_t workerState[0x50];
-    bool stopRequested;
+    bool exit;
     HANDLE workAvailable;
     HANDLE workFinished;
 
     DWORD NVFlex_FlexThread_ThreadProc();
 };
 
-DWORD FlexWorker::NVFlex_FlexThread_ThreadProc() {
+DWORD FlexThread::NVFlex_FlexThread_ThreadProc() {
     flexAcquireContext(reinterpret_cast<FlexContext*>(this));
-    if (!stopRequested) {
+    if (!exit) {
     do {
         WaitForSingleObject(workAvailable, DWORD(-1));
-        if (stopRequested)
+        if (exit)
             break;
 
         EnterCriticalSection(&NVFlex_critSec);
@@ -1688,7 +1688,7 @@ DWORD FlexWorker::NVFlex_FlexThread_ThreadProc() {
 
         ReleaseSemaphore(workFinished, 1, 0);
         LeaveCriticalSection(&NVFlex_critSec);
-    } while (!stopRequested);
+    } while (!exit);
     }
     return 0;
 }

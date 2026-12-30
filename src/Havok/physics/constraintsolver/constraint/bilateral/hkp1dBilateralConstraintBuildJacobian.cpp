@@ -650,7 +650,7 @@ public:
 };
 
 // src: Havok 2013.2.0 SDK, hkp1dBilateralConstraintInfo.h
-class hkp1dLinearLimitConstraintInfo
+class hkp1dLinearLimitInfo
 {
 public:
     hkVector4f m_pivotA;                   // 0x00
@@ -691,7 +691,7 @@ namespace hkJacobianBuilder
 }
 
 // src: PC_PDB_2019 0x1419e85a0
-extern "C" void hk1dLinearLimitBuildJacobian(const hkp1dLinearLimitConstraintInfo& info, const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out)
+extern "C" void hk1dLinearLimitBuildJacobian(const hkp1dLinearLimitInfo& info, const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out)
 {
     hkpJacobian1dLinearLimitsSchema* __restrict sc = reinterpret_cast<hkpJacobian1dLinearLimitsSchema*>(out.m_jacobianSchemas.val()); // Q14: __restrict keeps angular stores across pivot loads
     const hkpVelocityAccumulator* accuB = in.m_bodyB;

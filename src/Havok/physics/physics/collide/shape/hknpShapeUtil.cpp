@@ -916,7 +916,7 @@ namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpShapeUtil {
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 // A sub-shape key and the number of bits it uses so far.
-struct KeyPath
+struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
     void Append(int index, int numBits)
@@ -931,7 +931,7 @@ struct KeyPath
 };
 
 // The query being run (0x38 bytes).
-struct Query
+struct hknpClosestPointsQuery
 {
     void* unk00;                // 0x00
     void* unk08;                // 0x08
@@ -943,9 +943,9 @@ struct Query
 };
 
 // The per-shape context of the query (0x60 bytes).
-struct Context
+struct hknpShapeQueryInfo
 {
-    Context(const Context& other)
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
         : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
           unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
     {
@@ -956,7 +956,7 @@ struct Context
     void* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
-    KeyPath path;     // 0x18
+    hknpShapeKeyPath path;     // 0x18
     void* unk20;                // 0x20
     void* unk28;                // 0x28
     int unk30;                  // 0x30
@@ -968,10 +968,10 @@ struct Context
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
                    ChildData* out1);
-void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
+void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_hknpShapeUtil(Walker* walker, const Query* query, const Context* context,
+void hknpClosestPointFuncs_externMeshVsShape_hknpShapeUtil(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
                    const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
@@ -985,10 +985,10 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpShapeUtil(Walker* walker, const
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        Context childContext(*context);
+        hknpShapeQueryInfo childContext(*context);
         childContext.path.Append(i, shape->keyBits);
 
-        Query childQuery = *query;
+        hknpClosestPointsQuery childQuery = *query;
         childQuery.shape = child;
 
         if (walker->listener)
@@ -1116,13 +1116,13 @@ struct hknpShapeQueryInfo {
 };
 
 
-struct QueryTarget {
-    uint64_t q00;                       // 00
+struct hknpClosestPointsQuery {
+    uint64_t m_filter;                       // 00
     hknpQueryFilterData m_filterData;   // 08
     uint64_t q18;                       // 18
     const hknpShape* m_shape;           // 20
     uint64_t q28;                       // 28
-    uint64_t q30;                       // 30
+    uint64_t m_body;                       // 30
 };
 
 // stand-in: hknpShapeTagCodec
@@ -1141,7 +1141,7 @@ struct hknpCollisionQueryContext;
 // stand-in: the dispatcher of shape queries
 struct hknpCollisionQueryDispatcher {
     // runs the query against a shape (not bound yet)
-    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
         const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget,
         bool swapped, void* collector);
 };
@@ -1152,7 +1152,7 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
+void hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
     const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
     void* collector)
 {
@@ -1183,7 +1183,7 @@ void hknpClosestPointFuncs_compoundVsShape_hknpShapeUtil(hknpCollisionQueryConte
             instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        QueryTarget instanceTarget = target;
+        hknpClosestPointsQuery instanceTarget = target;
         instanceTarget.m_shape = childShape;
         if (context->m_shapeTagCodec)
             context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
@@ -1936,12 +1936,12 @@ inline hkMemoryAllocator& getAllocator()
     return hkContainerTempAllocator_s_alloc;
 }
 
-struct Element {
+struct hkVector4f {
     char bytes[0x10];
 };
 
 struct Array {
-    Element* m_data;   // 00
+    hkVector4f* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
 };
@@ -1954,11 +1954,11 @@ Array* hkArray_hkVector4f_hkContainerTempAllocator_ctor(Array* array, int n)
     array->m_size = 0;
     array->m_capacityAndFlags = 0x80000000;
     int size = n;
-    Element* data = 0;
+    hkVector4f* data = 0;
     if (n) {
-        int numBytes = n * (int)sizeof(Element);
-        data = (Element*)getAllocator().bufAlloc(numBytes);
-        n = numBytes / (int)sizeof(Element);
+        int numBytes = n * (int)sizeof(hkVector4f);
+        data = (hkVector4f*)getAllocator().bufAlloc(numBytes);
+        n = numBytes / (int)sizeof(hkVector4f);
     }
     array->m_size = size;
     array->m_data = data;
@@ -2711,7 +2711,7 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 
 // @f4 0x1417bee70
 namespace ns_hkArray_hkTransformf_hkContainerHeapAllocator_pushBack {
-struct Object
+struct hkTransformf
 {
     __m128 unk00;
     __m128 unk10;
@@ -2721,7 +2721,7 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    hkTransformf* data;
     int32_t size;
     uint32_t capacity;
 };
@@ -2729,12 +2729,12 @@ struct EntryArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_hkTransformf_hkContainerHeapAllocator_pushBack(EntryArray* array, const Object* entry)
+void hkArray_hkTransformf_hkContainerHeapAllocator_pushBack(EntryArray* array, const hkTransformf* entry)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x40);
 
-    Object* slot = array->data + array->size;
+    hkTransformf* slot = array->data + array->size;
     slot->unk00 = entry->unk00;
     slot->unk10 = entry->unk10;
     slot->unk20 = entry->unk20;

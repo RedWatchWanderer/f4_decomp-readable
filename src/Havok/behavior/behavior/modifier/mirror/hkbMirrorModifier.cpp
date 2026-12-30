@@ -11,36 +11,36 @@
 
 // @f4 0x141eef380
 namespace ns_hkbMirrorModifier_ctor {
-struct Object;
+struct hkbMirrorModifier;
 
-struct Object
+struct hkbMirrorModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    unsigned char m58; // +0x58
+    unsigned char m_isAdditive; // +0x58
 };
 
 extern unsigned char hkbMirrorModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbMirrorModifier_ctor(Object* apArg1)
+void* hkbMirrorModifier_ctor(hkbMirrorModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x51);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     apArg1->m0 = hkbMirrorModifier_vftable;
-    apArg1->m58 = 0;
+    apArg1->m_isAdditive = 0;
     return apArg1;
 }
 }   // namespace ns_hkbMirrorModifier_ctor
 
 // @f4 0x141eef3c0
 namespace ns_hkbMirrorModifier_ctor_2 {
-struct Object;
+struct hkbMirrorModifier;
 struct Object2;
 
-struct Object
+struct hkbMirrorModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
@@ -61,7 +61,7 @@ extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbMirrorModifier_vftable[];
 void hkbNode_ctor(void*, void*);
 
-void* hkbMirrorModifier_ctor_2(Object* apArg1, Object2* apArg2)
+void* hkbMirrorModifier_ctor_2(hkbMirrorModifier* apArg1, Object2* apArg2)
 {
     hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
@@ -114,9 +114,9 @@ void hkbMirrorModifier_modify(uint8_t* self, uint8_t* context, uint8_t* inOut)
 
 // @f4 0x141eef4e0
 namespace ns_hkbMirrorModifier_predictiveModify {
-struct Object;
+struct hkbMirrorModifier;
 
-struct Object
+struct hkbMirrorModifier
 {
     virtual void vf0();
     virtual void vf1();
@@ -145,7 +145,7 @@ struct Object
 };
 
 
-void hkbMirrorModifier_predictiveModify(Object* apArg1)
+void hkbMirrorModifier_predictiveModify(hkbMirrorModifier* apArg1)
 {
     apArg1->vf23();
 }

@@ -1887,17 +1887,17 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_NiAVObject_AlwaysMatchFunctor {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-struct RefObj {
-    virtual ~RefObj();
+struct NiAVObject {
+    virtual ~NiAVObject();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct NiPtr {
-    RefObj* ptr;
+    NiAVObject* ptr;
 
     __forceinline ~NiPtr() {
-        RefObj* p = ptr;
+        NiAVObject* p = ptr;
         if (p) {
             long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
             if (c == 0) {

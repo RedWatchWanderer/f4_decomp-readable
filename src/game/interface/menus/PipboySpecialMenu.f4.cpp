@@ -136,7 +136,7 @@ namespace ns_PipboySpecialMenu_lambda_6d65ffce_operator_call {
 // Fills the next element of a Scaleform array from one Pipboy entry
 // (text, value, modifier, description) and advances the element index.
 
-struct GFxValue;
+struct Value;
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
 struct FixedText
@@ -217,7 +217,7 @@ extern int MemoryManager_Instance_uiinitFence;
 struct TextBuffer;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(TextBuffer* buffer, const char* text, uint32_t length);
-bool Scaleform_GFx_Value_ObjectInterface_GetElement(void* objInterface, void* data, uint32_t index, GFxValue* out);
+bool Scaleform_GFx_Value_ObjectInterface_GetElement(void* objInterface, void* data, uint32_t index, Value* out);
 
 static inline void HeapFree(void* memory)
 {
@@ -274,15 +274,15 @@ struct TextRef_BSFixedStringCS_ctor_3 : TextBase_BSFixedStringCS_dtor
     TextRef_BSFixedStringCS_ctor_3(const FixedText& source);
     const char* c_str() const { return BSFixedStringCS_QString(this); }
 };
-void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* out, const char* className, const GFxValue* args, uint32_t argCount);
-void Scaleform_GFx_Movie_CreateArray(void* movie, GFxValue* out);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const GFxValue* val, bool isDisplayObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
-bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const GFxValue* val);
+void Scaleform_GFx_Movie_CreateObject(void* movie, Value* out, const char* className, const Value* args, uint32_t argCount);
+void Scaleform_GFx_Movie_CreateArray(void* movie, Value* out);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const Value* val, bool isDisplayObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Value* val, void* data);
+bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const Value* val);
 ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipboyObject* object, FixedText* name);
 uint32_t ReadValue28(const ObjectWithValue28* object);
 
-struct GFxValue
+struct Value
 {
     void*    pObjectInterface;
     uint32_t type;
@@ -294,16 +294,16 @@ struct GFxValue
         const char* pString;
         void*       pData;
     } value;
-    uint64_t dataAux;            // 18
+    uint64_t DataAux;            // 18
 
-    GFxValue() : pObjectInterface(0), type(0) {}
-    GFxValue(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
-    GFxValue(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
-    GFxValue(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
-    GFxValue(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
-    GFxValue(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
+    Value() : pObjectInterface(0), type(0) {}
+    Value(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
+    Value(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
+    Value(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
+    Value(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
+    Value(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
 
-    ~GFxValue()
+    ~Value()
     {
         if (IsManagedValue()) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
@@ -315,12 +315,12 @@ struct GFxValue
     bool IsManagedValue() const { return (type & 0x40) != 0; }
     bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
 
-    bool SetMember(const char* name, const GFxValue& val)
+    bool SetMember(const char* name, const Value& val)
     {
         return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
     }
 
-    bool PushBack(const GFxValue& val)
+    bool PushBack(const Value& val)
     {
         return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
     }
@@ -334,9 +334,9 @@ inline PrimitiveValue<T>* FindMember(PipboyObject* object, const FixedText& name
 
 struct ElementContext
 {
-    GFxValue* list;              // 00
+    Value* list;              // 00
     uint32_t* index;             // 08
-    GFxValue* element;           // 10
+    Value* element;           // 10
 };
 
 int PipboySpecialMenu_lambda_6d65ffce_operator_call(ElementContext* ctx, PipboyObject* object)

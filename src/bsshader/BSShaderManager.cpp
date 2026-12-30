@@ -307,7 +307,7 @@ namespace ns_BSShaderManager_State_ctor {
 
 
 // BSShaderManager::State (src: PDB 1.10.155)
-struct ShaderState {
+struct State {
     void* pShadowSceneNode[5];                      // 0x00
     float fTimerValues[6];                          // 0x28
     unsigned int uiFrameCount;                      // 0x40
@@ -384,9 +384,9 @@ extern unsigned __int64 NiPoint2_ZERO;  // NiPoint2::ZERO  (src: PDB 1.10.155)
 }
 
 // BSShaderManager::State::State  (src: PDB 1.10.155)
-ShaderState* BSShaderManager_State_ctor(ShaderState* pState)
+State* BSShaderManager_State_ctor(State* pState)
 {
-    ShaderState* st = pState;
+    State* st = pState;
     int colorCount = 15;
     int maskCount = 15;
 
@@ -709,61 +709,61 @@ void BSShaderManager::SetFlatAmbientColor(const NiColor& arColor) {
 
 // @f4 0x1427d64e0
 namespace ns_BSShaderManager_SetDirectionalAmbientColors {
-struct AxisPoint {
+struct NiColor {
     float x, y, z;
-    AxisPoint() {}
-    AxisPoint(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
-    AxisPoint operator+(const AxisPoint& rhs) const {
-        AxisPoint result = *this;
+    NiColor() {}
+    NiColor(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
+    NiColor operator+(const NiColor& rhs) const {
+        NiColor result = *this;
         result.x += rhs.x;
         result.y += rhs.y;
         result.z += rhs.z;
         return result;
     }
-    AxisPoint operator-(const AxisPoint& rhs) const {
-        AxisPoint result = *this;
+    NiColor operator-(const NiColor& rhs) const {
+        NiColor result = *this;
         result.x -= rhs.x;
         result.y -= rhs.y;
         result.z -= rhs.z;
         return result;
     }
-    AxisPoint operator*(float scale) const {
-        return AxisPoint(x * scale, y * scale, z * scale);
+    NiColor operator*(float scale) const {
+        return NiColor(x * scale, y * scale, z * scale);
     }
 };
 
 struct AxisLine {
-    AxisPoint ends[2];
+    NiColor ends[2];
 };
 
 struct AxisTransformRow {
-    AxisPoint direction;
+    NiColor direction;
     float w;
 };
 
 struct AxisTransform {
     AxisTransformRow basis[3];
-    AxisPoint translation;
+    NiColor translation;
     float scale;
 };
 
-extern AxisPoint NiColor_BLACK;
+extern NiColor NiColor_BLACK;
 extern AxisLine BSShaderManager_DirectionalAmbientColorsA[3];
 extern AxisTransform BSShaderManager_St_DirectionalAmbientTransform_m_Rotate_m_pEntry_0_v_x;
 
-extern AxisPoint BSShaderManager_St_AmbientSpecular_r;
+extern NiColor BSShaderManager_St_AmbientSpecular_r;
 extern float BSShaderManager_St_AmbientSpecular_a;
 extern bool BSShaderManager_St_bAmbientSpecularEnabled;
 
-void BSShaderManager_SetDirectionalAmbientColors(const AxisLine* lines, const AxisPoint& weights, float scale)
+void BSShaderManager_SetDirectionalAmbientColors(const AxisLine* lines, const NiColor& weights, float scale)
 {
-    AxisPoint center = NiColor_BLACK;
+    NiColor center = NiColor_BLACK;
     for (int i = 0; i < 3; ++i) {
-        const AxisPoint& start = lines[i].ends[0];
-        const AxisPoint& end = lines[i].ends[1];
+        const NiColor& start = lines[i].ends[0];
+        const NiColor& end = lines[i].ends[1];
         BSShaderManager_DirectionalAmbientColorsA[i].ends[0] = start;
         BSShaderManager_DirectionalAmbientColorsA[i].ends[1] = end;
-        const AxisPoint sum = start + end;
+        const NiColor sum = start + end;
         center.x += sum.x;
         center.y += sum.y;
         center.z += sum.z;
@@ -1902,7 +1902,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1917,7 +1917,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -1926,7 +1926,7 @@ struct Node {
 int SetEmittanceFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -1937,7 +1937,7 @@ int BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(Object* object, voi
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(child, visitor);
             }
         }
@@ -1952,7 +1952,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1967,7 +1967,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -1976,7 +1976,7 @@ struct Node {
 int SetExternalEmittanceFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -1987,7 +1987,7 @@ int BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(Object* obj
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(child, visitor);
             }
         }

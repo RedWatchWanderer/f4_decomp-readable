@@ -55,16 +55,16 @@ void* getVtablehkpVelocityConstraintMotor()
 
 // @f4 0x141de8e30
 namespace ns_hkpVelocityConstraintMotor_ctor {
-struct Object;
+struct hkpVelocityConstraintMotor;
 
-struct Object
+struct hkpVelocityConstraintMotor
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkpVelocityConstraintMotor_vftable[];
 
-Object* hkpVelocityConstraintMotor_ctor(Object* apArg1)
+hkpVelocityConstraintMotor* hkpVelocityConstraintMotor_ctor(hkpVelocityConstraintMotor* apArg1)
 {
     apArg1->m0 = hkpVelocityConstraintMotor_vftable;
     return apArg1;
@@ -73,16 +73,16 @@ Object* hkpVelocityConstraintMotor_ctor(Object* apArg1)
 
 // @f4 0x141de8e40
 namespace ns_hkpVelocityConstraintMotor_dtor {
-struct Object;
+struct hkpVelocityConstraintMotor;
 
-struct Object
+struct hkpVelocityConstraintMotor
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkpVelocityConstraintMotor_dtor(Object* apArg1)
+void* hkpVelocityConstraintMotor_dtor(hkpVelocityConstraintMotor* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

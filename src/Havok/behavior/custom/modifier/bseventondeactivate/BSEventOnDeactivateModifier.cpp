@@ -9,31 +9,31 @@
 
 // @f4 0x141f66fa0
 namespace ns_BSEventOnDeactivateModifier_ctor {
-struct Object;
+struct BSEventOnDeactivateModifier;
 
-struct Object
+struct BSEventOnDeactivateModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    __int64 m30; // +0x30
+    __int64 m_userData; // +0x30
     uint8_t pad38[0x18];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    unsigned int m58; // +0x58
+    unsigned int m_event_m_id; // +0x58
     uint8_t pad5c[0x4];
-    void* m60; // +0x60
+    void* m_event_m_payload; // +0x60
 };
 
 extern unsigned char BSEventOnDeactivateModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int) throw();
-void* BSEventOnDeactivateModifier_ctor(Object* apArg1)
+void* BSEventOnDeactivateModifier_ctor(BSEventOnDeactivateModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x6d);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     (&apArg1->m0)[0] = BSEventOnDeactivateModifier_vftable;
-    (&apArg1->m58)[0] = 0xffffffff;
-    (&apArg1->m60)[0] = 0;
-    apArg1->m30 |= 3;
+    (&apArg1->m_event_m_id)[0] = 0xffffffff;
+    (&apArg1->m_event_m_payload)[0] = 0;
+    apArg1->m_userData |= 3;
     return apArg1;
 }
 }   // namespace ns_BSEventOnDeactivateModifier_ctor
@@ -63,23 +63,23 @@ struct HavokModifierBase
 
 // hkFinishLoadingFlag: Havok's finish-loading constructor tag (m_finishing is non-zero when an object loaded in place
 // is being finished).
-struct HavokFinishLoadingFlag
+struct hkFinishLoadedObjectFlag
 {
 	int m_finishing;  // 00
 };
 
 // The base constructor taking the finish-loading flag.
-void hkbNode_ctor_hkFinishLoadedObjectFlag(HavokModifierBase* a_modifier, HavokFinishLoadingFlag a_flag);
+void hkbNode_ctor_hkFinishLoadedObjectFlag(HavokModifierBase* a_modifier, hkFinishLoadedObjectFlag a_flag);
 
 // BSEventOnDeactivateModifier: the modifier with nothing of its own touched here.
-struct EventOnDeactivateModifier : HavokModifierBase
+struct BSEventOnDeactivateModifier : HavokModifierBase
 {
-	EventOnDeactivateModifier* BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag a_flag);
+	BSEventOnDeactivateModifier* BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag);
 };
 
 // The finish-loading constructor: builds the base, sets this class's flag bits, installs this class's vtable and, when
 // finishing, writes the node type.
-EventOnDeactivateModifier* EventOnDeactivateModifier::BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag a_flag)
+BSEventOnDeactivateModifier* BSEventOnDeactivateModifier::BSEventOnDeactivateModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag)
 {
 	hkbNode_ctor_hkFinishLoadedObjectFlag(this, a_flag);
 	m_flags |= 3;

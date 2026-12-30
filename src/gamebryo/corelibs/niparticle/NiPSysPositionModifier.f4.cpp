@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141c76ee0
-struct Object;
+struct NiPSysPositionModifier;
 
 class BSFixedString
 {
@@ -13,15 +13,15 @@ public:
 	void* data;
 };
 
-struct Object
+struct NiPSysPositionModifier
 {
 	void** pVtable;
 };
 
 extern void* NiPSysPositionModifier_vftable[];
-void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned int);
+void NiPSysModifier_ctor_BSFixedString(NiPSysPositionModifier*, const BSFixedString&, unsigned int);
 
-Object* NiPSysPositionModifier_ctor_char(Object* apThis, const char* apArg1)
+NiPSysPositionModifier* NiPSysPositionModifier_ctor_char(NiPSysPositionModifier* apThis, const char* apArg1)
 {
 	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0x1770);
 	apThis->pVtable = NiPSysPositionModifier_vftable;

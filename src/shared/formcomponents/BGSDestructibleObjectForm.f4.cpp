@@ -504,7 +504,7 @@ public:
 class BGSDebris : public BGSDebrisBase, public BGSPreloadable {
 };
 
-struct DestructionStageData {
+struct DestructibleObjectStage {
     uint8_t pad00[8];
     BGSExplosion* pExplosion;
     BGSDebris* pDebris;
@@ -516,7 +516,7 @@ struct DestructibleObjectData {
     uint32_t uiHealth;
     uint8_t ucNumStages;
     uint8_t pad05[3];
-    DestructionStageData** ppStages;
+    DestructibleObjectStage** ppStages;
 };
 
 

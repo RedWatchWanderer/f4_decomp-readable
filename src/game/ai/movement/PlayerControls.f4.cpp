@@ -705,7 +705,7 @@ struct BSAutoLock {
     BSSpinLock* lock;
 };
 
-struct HandleList {
+struct PlayerControls {
     void PlayerControls_UnregisterActor(const uint32_t* handle);
 
     uint8_t unk00[0x1c0];
@@ -716,7 +716,7 @@ struct HandleList {
 };
 
 // Removes handle from the list under the lock.
-void HandleList::PlayerControls_UnregisterActor(const uint32_t* handle) {
+void PlayerControls::PlayerControls_UnregisterActor(const uint32_t* handle) {
     BSAutoLock locker(&lock);
     int32_t found = -1;
     uint32_t count = base.size;
@@ -1921,8 +1921,8 @@ unsigned int PlayerControls_lambda_77ee99e2_operator_call(ThrowWeaponCapture* a_
 // @f4 0x140f4baf0
 namespace ns_AttackBlockHandler_PerFrameUpdate {
 struct Event;
-struct Object;
-struct Object3;
+struct AttackBlockHandler;
+struct BSFixedString;
 
 struct RefCounted
 {
@@ -1944,7 +1944,7 @@ struct HandleGuard
     }
 };
 
-struct Object3
+struct BSFixedString
 {
     void* unk00;
 };
@@ -1958,31 +1958,31 @@ struct Event
     uint64_t field18;
     uint32_t field20;
     int32_t field24;
-    Object3 name;
+    BSFixedString name;
     int32_t field30;
     uint8_t field34;
     uint64_t field38;
 };
 
-struct Object
+struct AttackBlockHandler
 {
     virtual void unk00();
     virtual bool unk08(Event* event);
 
     uint8_t unknown08[0x48];
-    float threshold;
+    float fAttackTimer;
     uint8_t unknown54[0x20];
-    uint8_t flag74;
-    uint8_t flag75;
-    uint8_t unknown76;
-    uint8_t flag77;
-    uint8_t flag78;
+    uint8_t bRightAttackQueued;
+    uint8_t bRightAttackPrevFrame;
+    uint8_t bSetAttackTimer;
+    uint8_t bCheckPostMeleeActions;
+    uint8_t bCheckPostThrowActions;
 };
 
 extern void* pPlayer_2;
 extern uint32_t BGSEquipIndex_DEFAULT;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern Object3 BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern char str_empty;
 extern char atexit_BSFixedString_QEmptyString_empty;
 
@@ -1990,31 +1990,31 @@ extern "C" {
 extern char IDEvent_vftable[];
 extern char ButtonEvent_vftable[];
 
-void AttackBlockHandler_UpdateAttackTimer(Object* object);
+void AttackBlockHandler_UpdateAttackTimer(AttackBlockHandler* object);
 void Actor_GetEquippedItem(void* context, HandleGuard* handle, uint32_t mode);
 bool Actor_GetGraphSprinting(void* context);
 uint16_t BGSEquipType_GetEquipTypeID(void* object);
-void BSFixedString_ctor_char(Object3* string, const char* text);
-void BSFixedString_ctor_2(Object3* destination, const Object3* source);
+void BSFixedString_ctor_char(BSFixedString* string, const char* text);
+void BSFixedString_ctor_2(BSFixedString* destination, const BSFixedString* source);
 void atexit_atonexit(char* data);
 uint64_t UserEvents_QPrimaryAttack();
-void BSFixedString_operator_assign(Object3* name, uint64_t eventId);
-void AttackBlockHandler_DoRightAttack(Object* object);
-void BSFixedString_dtor(Object3* string);
+void BSFixedString_operator_assign(BSFixedString* name, uint64_t eventId);
+void AttackBlockHandler_DoRightAttack(AttackBlockHandler* object);
+void BSFixedString_dtor(BSFixedString* string);
 uint8_t Actor_IsMeleeAttacking(void* context);
-uint8_t AttackBlockHandler_IsPlayerThrowingWeapon(Object* object);
+uint8_t AttackBlockHandler_IsPlayerThrowingWeapon(AttackBlockHandler* object);
 }
 
-void AttackBlockHandler_PerFrameUpdate(Object* object)
+void AttackBlockHandler_PerFrameUpdate(AttackBlockHandler* object)
 {
-    object->flag75 = 0;
+    object->bRightAttackPrevFrame = 0;
     AttackBlockHandler_UpdateAttackTimer(object);
 
     HandleGuard handle;
     Actor_GetEquippedItem(pPlayer_2, &handle, BGSEquipIndex_DEFAULT);
 
     int invalidIndex = -1;
-    if (object->flag74 && 0.0f >= object->threshold)
+    if (object->bRightAttackQueued && 0.0f >= object->fAttackTimer)
     {
         if (!Actor_GetGraphSprinting(pPlayer_2) || BGSEquipType_GetEquipTypeID(handle.object) != 9)
         {
@@ -2049,13 +2049,13 @@ void AttackBlockHandler_PerFrameUpdate(Object* object)
             BSFixedString_operator_assign(&event.name, eventId);
             if (object->unk08(&event))
                 AttackBlockHandler_DoRightAttack(object);
-            object->flag74 = 0;
+            object->bRightAttackQueued = 0;
             BSFixedString_dtor(&event.name);
         }
     }
 
-    object->flag77 = Actor_IsMeleeAttacking(pPlayer_2);
-    object->flag78 = AttackBlockHandler_IsPlayerThrowingWeapon(object);
+    object->bCheckPostMeleeActions = Actor_IsMeleeAttacking(pPlayer_2);
+    object->bCheckPostThrowActions = AttackBlockHandler_IsPlayerThrowingWeapon(object);
 }
 }   // namespace ns_AttackBlockHandler_PerFrameUpdate
 
@@ -2090,16 +2090,16 @@ Item** Actor_GetEquippedItem(void* manager, Result* out, int flag);
 int16_t BGSEquipType_GetEquipTypeID(Item* item);
 bool Actor_GetCanDualCast(void* manager);
 
-class Owner
+class AttackBlockHandler
 {
 public:
     bool AttackBlockHandler_PerformDualAttackCheck();
 
     char pad00[0x28];
-    void* field28;      // 0x28
+    void* uiDualAttackStartTime;      // 0x28
 };
 
-bool Owner::AttackBlockHandler_PerformDualAttackCheck()
+bool AttackBlockHandler::AttackBlockHandler_PerformDualAttackCheck()
 {
     int a;
     {
@@ -2111,7 +2111,7 @@ bool Owner::AttackBlockHandler_PerformDualAttackCheck()
         Result second;
         b = BGSEquipType_GetEquipTypeID(*Actor_GetEquippedItem(pPlayer_2, &second, 0));
     }
-    if (Actor_GetCanDualCast(pPlayer_2) || ((uint32_t)(a + 1) <= 7 && (uint32_t)(b + 1) <= 7) || field28)
+    if (Actor_GetCanDualCast(pPlayer_2) || ((uint32_t)(a + 1) <= 7 && (uint32_t)(b + 1) <= 7) || uiDualAttackStartTime)
         return true;
     return false;
 }

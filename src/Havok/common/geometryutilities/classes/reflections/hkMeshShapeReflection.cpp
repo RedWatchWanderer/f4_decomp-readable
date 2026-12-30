@@ -143,26 +143,26 @@ public:
     virtual void unk10(void* object, uint32_t flags);
 };
 
-struct Object {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* data;
-    uint32_t field18;
-    int32_t count;
+struct hkMeshSectionCinfo {
+    uint64_t m_vertexBuffer;
+    uint64_t m_material;
+    void* m_boneMatrixMap_m_mapping_m_data;
+    uint32_t m_boneMatrixMap_m_mapping_m_size;
+    int32_t m_boneMatrixMap_m_mapping_m_capacityAndFlags;
 };
 
-Object* hkMeshSectionCinfo_scalar_deleting_dtor(Object* buffer, int flags)
+hkMeshSectionCinfo* hkMeshSectionCinfo_scalar_deleting_dtor(hkMeshSectionCinfo* buffer, int flags)
 {
-    int32_t count = buffer->count;
-    buffer->field18 = 0;
+    int32_t count = buffer->m_boneMatrixMap_m_mapping_m_capacityAndFlags;
+    buffer->m_boneMatrixMap_m_mapping_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 2;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_boneMatrixMap_m_mapping_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_boneMatrixMap_m_mapping_m_data = 0;
+    buffer->m_boneMatrixMap_m_mapping_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 
     if (flags & 1)
     {

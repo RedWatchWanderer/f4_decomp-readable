@@ -383,23 +383,23 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSMultiBoundSphere_vftable;
 
 // A behaviour-tree node; only its vtable pointer is touched here.
-struct BehaviorTreeNode {
+struct NiObject {
     const void* vtable;
 };
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, bool aligned);
-void BSMultiBoundShape_ctor(BehaviorTreeNode* node);
+void BSMultiBoundShape_ctor(NiObject* node);
 
 // Allocates a 0x28-byte node, runs the base initialiser on it and installs the node's vtable.
-BehaviorTreeNode* CreateNS_BSMultiBoundSphere_Create()
+NiObject* CreateNS_BSMultiBoundSphere_Create()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
 
-    BehaviorTreeNode* node = static_cast<BehaviorTreeNode*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, false));
+    NiObject* node = static_cast<NiObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, false));
     if (node != 0)
     {
         BSMultiBoundShape_ctor(node);

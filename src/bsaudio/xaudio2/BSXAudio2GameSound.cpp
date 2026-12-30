@@ -61,7 +61,7 @@ namespace BSResource {
 }
 
 #pragma pack(push, 1)
-struct X3DAUDIO_VECTOR { float x, y, z; };
+struct _D3DVECTOR { float x, y, z; };
 struct X3DAUDIO_DISTANCE_CURVE_POINT { float Distance; float DSPSetting; };
 struct X3DAUDIO_DISTANCE_CURVE { X3DAUDIO_DISTANCE_CURVE_POINT* pPoints; uint32_t PointCount; };
 struct X3DAUDIO_CONE {
@@ -83,10 +83,10 @@ struct X3DAUDIO_DSP_SETTINGS {
 };
 struct X3DAUDIO_EMITTER {
     X3DAUDIO_CONE* pCone;
-    X3DAUDIO_VECTOR OrientFront;
-    X3DAUDIO_VECTOR OrientTop;
-    X3DAUDIO_VECTOR Position;
-    X3DAUDIO_VECTOR Velocity;
+    _D3DVECTOR OrientFront;
+    _D3DVECTOR OrientTop;
+    _D3DVECTOR Position;
+    _D3DVECTOR Velocity;
     float InnerRadius;
     float InnerRadiusAngle;
     uint32_t ChannelCount;
@@ -192,15 +192,15 @@ BSXAudio2GameSound::BSXAudio2GameSound(const BSResource::ID& arFile)
 namespace ns_BSXAudio2GameSound_TestAsyncOpenReady {
 bool BSXAudio2DataSrc_DoTestAsyncOpenReady(void* format);
 
-struct Voice {
+struct BSXAudio2GameSound {
     char unk00[0x68];
-    void* format;  // 68
+    void* spSource;  // 68
 };
 
 // src: reasoned; true when the voice has a format and BSXAudio2DataSrc_DoTestAsyncOpenReady accepts it. Name unknown.
-bool BSXAudio2GameSound_TestAsyncOpenReady(const Voice* voice)
+bool BSXAudio2GameSound_TestAsyncOpenReady(const BSXAudio2GameSound* voice)
 {
-    void* format = voice->format;
+    void* format = voice->spSource;
     return format && BSXAudio2DataSrc_DoTestAsyncOpenReady(format);
 }
 }   // namespace ns_BSXAudio2GameSound_TestAsyncOpenReady
@@ -306,7 +306,7 @@ template <class T> struct SmartPtr {
     }
 };
 
-class GameSound {
+class BSXAudio2GameSound {
 public:
     virtual void vf0();
     virtual void vf1();
@@ -325,7 +325,7 @@ public:
     uint8_t pad08[0x60];
     SmartPtr<AudioData> spAudioData;
     uint8_t pad70[0x28];
-    uint32_t uiFlags;
+    uint32_t uiStateFlags;
     uint8_t pad9c[0x2c];
     void* pVoiceCallbackVtbl;
     void* pStreamEventSinkVtbl;
@@ -342,12 +342,12 @@ public:
     uint32_t uiPacketsSubmitted;
     uint16_t usPacketsInQueue;
 
-    void SetFlag(uint32_t auiFlag, bool abSet) { uiFlags = abSet ? (uiFlags | auiFlag) : (uiFlags & ~auiFlag); }
+    void SetFlag(uint32_t auiFlag, bool abSet) { uiStateFlags = abSet ? (uiStateFlags | auiFlag) : (uiStateFlags & ~auiFlag); }
 
-    void BSXAudio2GameSound_Copy(GameSound* apToCopy, bool abPlayable) throw();
+    void BSXAudio2GameSound_Copy(BSXAudio2GameSound* apToCopy, bool abPlayable) throw();
 };
 
-void GameSound::BSXAudio2GameSound_Copy(GameSound* apToCopy, bool abPlayable) throw()
+void BSXAudio2GameSound::BSXAudio2GameSound_Copy(BSXAudio2GameSound* apToCopy, bool abPlayable) throw()
 {
     MemoryContextScope scope(0x2f);
 
@@ -381,9 +381,9 @@ void GameSound::BSXAudio2GameSound_Copy(GameSound* apToCopy, bool abPlayable) th
             vf12();
             SetFlag(0x400, !abPlayable);
             SetFlag(0x800, !abPlayable);
-            uiFlags &= ~0x100u;
+            uiStateFlags &= ~0x100u;
         }
-        uiFlags |= 0xc;
+        uiStateFlags |= 0xc;
     }
 }
 }   // namespace ns_BSXAudio2GameSound_Copy
@@ -407,7 +407,7 @@ public:
 };
 
 // XAudio2 2.7 predates the Flags parameter added to GetState in 2.8.
-struct IXAudio2SourceVoice27 : IXAudio2Voice {
+struct IXAudio2SourceVoice : IXAudio2Voice {
     virtual HRESULT Start(UINT32 flags, UINT32 operationSet) = 0;
     virtual HRESULT Stop(UINT32 flags, UINT32 operationSet) = 0;
     virtual HRESULT SubmitSourceBuffer(const XAUDIO2_BUFFER* buffer, const XAUDIO2_BUFFER_WMA* wma) = 0;
@@ -456,7 +456,7 @@ public:
     bool Update() override;
 
 private:
-    IXAudio2SourceVoice27* voice;
+    IXAudio2SourceVoice* voice;
     BSXAudio2StreamState* stream;
     uint64_t lastVoiceUpdate;
     int32_t samplesPlayedOffset;
@@ -508,18 +508,18 @@ namespace ns_BSXAudio2GameSound_Seek {
 unsigned int BSXAudio2DataSrc_MillisecondsToSamples(void* format);
 void BSXAudio2GameSound_SeekInSamples(void* voice, unsigned int value);
 
-struct Voice {
+struct BSXAudio2GameSound {
     char unk000[0x68];
-    void* format;      // 68
+    void* spSource;      // 68
     char unk070[0x1b0];
-    void* source;      // 220
+    void* pSourceVoice;      // 220
 };
 
 // src: reasoned; with a source, BSXAudio2GameSound_SeekInSamples with BSXAudio2DataSrc_MillisecondsToSamples of the format. Name unknown.
-void BSXAudio2GameSound_Seek(Voice* voice)
+void BSXAudio2GameSound_Seek(BSXAudio2GameSound* voice)
 {
-    if (voice->source) {
-        BSXAudio2GameSound_SeekInSamples(voice, BSXAudio2DataSrc_MillisecondsToSamples(voice->format));
+    if (voice->pSourceVoice) {
+        BSXAudio2GameSound_SeekInSamples(voice, BSXAudio2DataSrc_MillisecondsToSamples(voice->spSource));
     }
 }
 }   // namespace ns_BSXAudio2GameSound_Seek
@@ -634,7 +634,7 @@ void BSXAudio2GameSound::SeekInSamples(uint32_t sample) {
 
 // @f4 0x141afbf10
 namespace ns_BSXAudio2GameSound_WaitForSyncedSeek {
-class Source {
+class IXAudio2SourceVoice {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -661,7 +661,7 @@ public:
     virtual void Slot22();
 };
 
-class Voice {
+class BSXAudio2GameSound {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -684,14 +684,14 @@ public:
     virtual void Slot18();
     virtual void Slot19();
     char unk008[0x218];
-    Source* source;  // 220
+    IXAudio2SourceVoice* pSourceVoice;  // 220
 };
 
 // src: reasoned; vtable slot 19, then slot 22 of the source when there is one. Name unknown.
-void BSXAudio2GameSound_WaitForSyncedSeek(Voice* voice)
+void BSXAudio2GameSound_WaitForSyncedSeek(BSXAudio2GameSound* voice)
 {
     voice->Slot19();
-    Source* source = voice->source;
+    IXAudio2SourceVoice* source = voice->pSourceVoice;
     if (source) {
         source->Slot22();
     }
@@ -881,18 +881,18 @@ namespace ns_BSXAudio2GameSound_GetCurrentPlaybackPosition {
 unsigned int BSXAudio2GameSound_GetCurrentPlaybackSamples(void* voice);
 unsigned int BSXAudio2DataSrc_SamplesToMilliseconds(void* format, unsigned int samples);
 
-struct Voice {
+struct BSXAudio2GameSound {
     char unk000[0x68];
-    void* format;      // 68
+    void* spSource;      // 68
     char unk070[0x1b0];
-    void* source;      // 220
+    void* pSourceVoice;      // 220
 };
 
 // src: reasoned; BSXAudio2GameSound_GetCurrentPlaybackSamples's value converted through the format (BSXAudio2DataSrc_SamplesToMilliseconds), or 0 without a source. Name unknown.
-unsigned int BSXAudio2GameSound_GetCurrentPlaybackPosition(Voice* voice)
+unsigned int BSXAudio2GameSound_GetCurrentPlaybackPosition(BSXAudio2GameSound* voice)
 {
-    if (voice->source) {
-        void* format = voice->format;
+    if (voice->pSourceVoice) {
+        void* format = voice->spSource;
         return BSXAudio2DataSrc_SamplesToMilliseconds(format, BSXAudio2GameSound_GetCurrentPlaybackSamples(voice));
     }
     return 0;
@@ -1071,51 +1071,51 @@ void BSXAudio2GameSound_ClearDefaultOutputMatrices()
 
 // @f4 0x141afca80
 namespace ns_BSXAudio2GameSound_PlayImpl {
-struct Object;
-struct Object2;
+struct BSXAudio2GameSound;
+struct BSXAudio2StreamState;
 
-struct Object
+struct BSXAudio2GameSound
 {
     uint8_t pad0[0x94];
-    int m94;
-    unsigned int m98;
+    int uiSoundTypeFlags;
+    unsigned int uiStateFlags;
     uint8_t pad9c[0x184];
-    void* m220;
-    Object2* m228;
+    void* pSourceVoice;
+    BSXAudio2StreamState* spStreamState;
     uint8_t pad230[0x14];
-    unsigned short m244;
+    unsigned short usPacketsInQueue;
 };
 
-struct Object2
+struct BSXAudio2StreamState
 {
     uint8_t pad0[0x97];
-    unsigned char m97;
+    unsigned char bStopped;
 };
 
-void BSXAudio2GameSound_SeekInSamples(Object*, unsigned int);
-unsigned int BSXAudio2GameSound_GetCurrentPlaybackSamples(Object*);
-void BSXAudio2GameSound_InitialSubmit(Object*);
-int BSXAudio2GameSound_StartXAudio2Voice(Object*, unsigned int);
+void BSXAudio2GameSound_SeekInSamples(BSXAudio2GameSound*, unsigned int);
+unsigned int BSXAudio2GameSound_GetCurrentPlaybackSamples(BSXAudio2GameSound*);
+void BSXAudio2GameSound_InitialSubmit(BSXAudio2GameSound*);
+int BSXAudio2GameSound_StartXAudio2Voice(BSXAudio2GameSound*, unsigned int);
 
-void BSXAudio2GameSound_PlayImpl(Object* apArg1)
+void BSXAudio2GameSound_PlayImpl(BSXAudio2GameSound* apArg1)
 {
     unsigned int flags;
     unsigned int flags2;
     unsigned int sample;
-    Object2* stream;
+    BSXAudio2StreamState* stream;
 
-    if (apArg1->m220 == 0)
+    if (apArg1->pSourceVoice == 0)
         return;
 
-    flags = apArg1->m98;
+    flags = apArg1->uiStateFlags;
     if (((uint8_t)(flags >> 10) & 1) != 0)
         return;
 
-    if (((apArg1->m94 & 0x2000) != 0 || (apArg1->m94 & 0x1000) != 0) &&
+    if (((apArg1->uiSoundTypeFlags & 0x2000) != 0 || (apArg1->uiSoundTypeFlags & 0x1000) != 0) &&
         ((uint8_t)(flags >> 12) & 1) != 0 &&
         ((uint8_t)(flags >> 9) & 1) == 0)
     {
-        (&apArg1->m98)[0] = flags & ~0x1000u;
+        (&apArg1->uiStateFlags)[0] = flags & ~0x1000u;
         BSXAudio2GameSound_SeekInSamples(apArg1, 0);
         return;
     }
@@ -1123,10 +1123,10 @@ void BSXAudio2GameSound_PlayImpl(Object* apArg1)
     if (((uint8_t)(flags >> 7) & 1) != 0)
         return;
 
-    if (apArg1->m244 == 0)
+    if (apArg1->usPacketsInQueue == 0)
         BSXAudio2GameSound_InitialSubmit(apArg1);
 
-    if (((uint8_t)(apArg1->m98 >> 9) & 1) != 0)
+    if (((uint8_t)(apArg1->uiStateFlags >> 9) & 1) != 0)
         sample = BSXAudio2GameSound_GetCurrentPlaybackSamples(apArg1);
     else
         sample = 0;
@@ -1134,12 +1134,12 @@ void BSXAudio2GameSound_PlayImpl(Object* apArg1)
     if (BSXAudio2GameSound_StartXAudio2Voice(apArg1, sample) < 0)
         return;
 
-    flags2 = apArg1->m98;
-    stream = apArg1->m228;
+    flags2 = apArg1->uiStateFlags;
+    stream = apArg1->spStreamState;
     flags2 |= 0x80u;
-    (&apArg1->m98)[0] = flags2;
+    (&apArg1->uiStateFlags)[0] = flags2;
     flags2 &= ~0x200u;
-    (&apArg1->m98)[0] = flags2;
+    (&apArg1->uiStateFlags)[0] = flags2;
 
     if (stream == 0)
         return;
@@ -1147,7 +1147,7 @@ void BSXAudio2GameSound_PlayImpl(Object* apArg1)
     if (((uint8_t)(flags2 >> 18) & 1) == 0)
         return;
 
-    stream->m97 = 0;
+    stream->bStopped = 0;
 }
 }   // namespace ns_BSXAudio2GameSound_PlayImpl
 
@@ -1248,7 +1248,7 @@ void BSXAudio2GameSound::PauseImpl()
 // @f4 0x141afcbd0
 namespace ns_BSXAudio2GameSound_StopImpl {
 // The game uses XAudio2 2.7, whose GetState takes no flags argument.
-struct IXAudio2SourceVoice27 : IXAudio2Voice {
+struct IXAudio2SourceVoice : IXAudio2Voice {
     virtual HRESULT Start(UINT32 flags = 0, UINT32 operationSet = 0) = 0;
     virtual HRESULT Stop(UINT32 flags = 0, UINT32 operationSet = 0) = 0;
     virtual HRESULT SubmitSourceBuffer(const XAUDIO2_BUFFER* buffer, const XAUDIO2_BUFFER_WMA* wmaBuffer) = 0;
@@ -1314,7 +1314,7 @@ public:
 private:
     virtual void StopImpl(bool immediate);
     unsigned char voiceData[0x180];
-    IXAudio2SourceVoice27* voice;
+    IXAudio2SourceVoice* voice;
     BSXAudio2StreamState* stream;
     unsigned char streamCounters[8];
     int32_t playbackSampleOffset;
@@ -1323,7 +1323,7 @@ private:
 // src: PC_PDB_2019 0x141afcbd0
 void BSXAudio2GameSound::StopImpl(bool immediate)
 {
-    IXAudio2SourceVoice27* sourceVoice = voice;
+    IXAudio2SourceVoice* sourceVoice = voice;
     if (!sourceVoice) {
         return;
     }
@@ -1670,7 +1670,7 @@ void BSXAudio2GameSound::StopSyncedPlaybackImpl()
 namespace ns_BSXAudio2GameSound_SetVolumeImpl {
 float BSGameSound_CalcEffectiveVolumeAmplitude();
 
-struct Sound
+struct IXAudio2SourceVoice
 {
     virtual void unk00();
     virtual void unk01();
@@ -1687,15 +1687,15 @@ struct Sound
     virtual void SetVolume(float volume, void* extra); // slot 12
 };
 
-struct Object
+struct BSXAudio2GameSound
 {
     void BSXAudio2GameSound_SetVolumeImpl();
 
     uint8_t          unk000[0x220];
-    Sound* sound; // 0x220
+    IXAudio2SourceVoice* sound; // 0x220
 };
 
-void Object::BSXAudio2GameSound_SetVolumeImpl()
+void BSXAudio2GameSound::BSXAudio2GameSound_SetVolumeImpl()
 {
     if (sound)
     {
@@ -1715,7 +1715,7 @@ struct WordContainer {
     uint16_t value;
 };
 
-struct Source {
+struct BSISoundOutputModel {
     virtual void unk000();
     virtual void unk008();
     virtual void unk010();
@@ -1729,40 +1729,40 @@ struct Source {
     virtual float unk50();
 };
 
-struct Object {
+struct BSXAudio2GameSound {
     uint64_t unk00;
-    SubObject subObject;
+    SubObject MonitorsA;
     uint8_t unk010[0x58];
-    WordContainer* wordContainer;
+    WordContainer* spSource;
     uint8_t unk070[8];
-    Source* source;
+    BSISoundOutputModel* pOutputModel;
     uint8_t unk080[0x14];
-    uint32_t flags;
+    uint32_t uiSoundTypeFlags;
     uint8_t unk098[0x28];
-    uint8_t byteC0;
+    uint8_t ucReverbIndex;
     uint8_t unk0c1[0xa3];
-    float baseValue;
+    float DSPSettings_ReverbLevel;
     uint8_t unk168[0xb8];
-    void* ptr220;
+    void* pSourceVoice;
 };
 
 extern float real_3f800000;
 extern void* BSXAudio2GameSound_pAudioImplementation;
 
-bool BSGameSound_Is3DSound(Object* obj);
+bool BSGameSound_Is3DSound(BSXAudio2GameSound* obj);
 void BSXAudio2Audio_PatchVoiceToReverbIndex(void* context, void* ptr, uint16_t value, SubObject* sub, uint8_t byte, float amount, bool flag);
 
-void BSXAudio2GameSound_DoApplyReverbIndex(Object* obj)
+void BSXAudio2GameSound_DoApplyReverbIndex(BSXAudio2GameSound* obj)
 {
-    if (obj->ptr220 == 0)
+    if (obj->pSourceVoice == 0)
         return;
 
-    float multiplier = obj->source ? obj->source->unk50() : 0.0f;
-    float base = BSGameSound_Is3DSound(obj) ? obj->baseValue : real_3f800000;
+    float multiplier = obj->pOutputModel ? obj->pOutputModel->unk50() : 0.0f;
+    float base = BSGameSound_Is3DSound(obj) ? obj->DSPSettings_ReverbLevel : real_3f800000;
     float amount = base * multiplier;
 
-    BSXAudio2Audio_PatchVoiceToReverbIndex(BSXAudio2GameSound_pAudioImplementation, obj->ptr220, obj->wordContainer->value,
-                  &obj->subObject, obj->byteC0, amount, (obj->flags >> 15) & 1);
+    BSXAudio2Audio_PatchVoiceToReverbIndex(BSXAudio2GameSound_pAudioImplementation, obj->pSourceVoice, obj->spSource->value,
+                  &obj->MonitorsA, obj->ucReverbIndex, amount, (obj->uiSoundTypeFlags >> 15) & 1);
 }
 }   // namespace ns_BSXAudio2GameSound_DoApplyReverbIndex
 
@@ -1776,7 +1776,7 @@ void CopyDword19CTo0And1A4To4And1A0To8(const uint32_t* src, uint32_t* dest) {
 
 // @f4 0x141afdac0
 namespace ns_BSXAudio2GameSound_StartXAudio2Voice {
-struct PlayerInterface;
+struct IXAudio2SourceVoice;
 
 struct PlaybackInfo
 {
@@ -1810,38 +1810,38 @@ struct PlayerTable
     void* slot16;
     void* slot17;
     void* slot18;
-    int32_t (*SetPosition)(PlayerInterface* player, int32_t position, int32_t flags);
+    int32_t (*SetPosition)(IXAudio2SourceVoice* player, int32_t position, int32_t flags);
     void* slot20;
     void* slot21;
     void* slot22;
     void* slot23;
     void* slot24;
-    int32_t (*GetInfo)(PlayerInterface* player, PlaybackInfo* info);
+    int32_t (*GetInfo)(IXAudio2SourceVoice* player, PlaybackInfo* info);
 };
 
-struct PlayerInterface
+struct IXAudio2SourceVoice
 {
     const PlayerTable* vtable;
 };
 
-struct Playback
+struct BSXAudio2GameSound
 {
     uint8_t unk00[0x220];
-    PlayerInterface* player;
+    IXAudio2SourceVoice* player;
     uint8_t unk228[0x10];
-    int32_t offset;
+    int32_t iNetSamplesAtStart;
 
     int32_t BSXAudio2GameSound_StartXAudio2Voice(int32_t base);
 };
 
 // Rebases the offset on the player's current position and restarts the player; fails when no player is attached.
-int32_t Playback::BSXAudio2GameSound_StartXAudio2Voice(int32_t base)
+int32_t BSXAudio2GameSound::BSXAudio2GameSound_StartXAudio2Voice(int32_t base)
 {
     if (player)
     {
         PlaybackInfo info;
         player->vtable->GetInfo(player, &info);
-        offset = info.position - base;
+        iNetSamplesAtStart = info.position - base;
         return player->vtable->SetPosition(player, 0, 0);
     }
     return 0x80004005;
@@ -2529,29 +2529,29 @@ void BSTScatterTableBase_dtor_uint_float_BSTScatterTableScrapAllocator(HashTable
 // @f4 0x141aff990
 namespace ns_BSTSmartPointer_dtor_BSXAudio2StreamState {
 struct MemoryManager;
-struct AudioResource
+struct BSXAudio2StreamState
 {
-    long references;
+    long uiRefCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSXAudio2StreamState_dtor(AudioResource* resource);
+void BSXAudio2StreamState_dtor(BSXAudio2StreamState* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* buffer, bool aligned);
 
 struct AudioResourceReference
 {
-    AudioResource* resource;
+    BSXAudio2StreamState* resource;
 
     void BSTSmartPointer_dtor_BSXAudio2StreamState();
 };
 
 void AudioResourceReference::BSTSmartPointer_dtor_BSXAudio2StreamState()
 {
-    AudioResource* held = resource;
-    if (held && !_InterlockedDecrement(&held->references))
+    BSXAudio2StreamState* held = resource;
+    if (held && !_InterlockedDecrement(&held->uiRefCount))
     {
         BSXAudio2StreamState_dtor(held);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2809,11 +2809,11 @@ uint32_t BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Add(PointerBl
 
 // @f4 0x141affe00
 namespace ns_BSCXAPOWrapper_ApplyParams {
-struct Cls {
+struct BSCXAPOWrapper {
     void** vtable;
 };
 
-extern "C" void BSCXAPOWrapper_ApplyParams(Cls* self, void* arg)
+extern "C" void BSCXAPOWrapper_ApplyParams(BSCXAPOWrapper* self, void* arg)
 {
     void** argVtable = *reinterpret_cast<void***>(arg);
     uint32_t eax = reinterpret_cast<uint32_t(*)(void*)>(argVtable[1])(arg);
@@ -3216,26 +3216,26 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* slot
 // @f4 0x141b00330
 namespace ns_BSGameSound_IsEnvelopeLoop {
 // src: reasoned layout: state flags at +0x94
-struct Voice {
+struct BSGameSound {
     char unk00[0x94];
-    unsigned int flags;  // 94
+    unsigned int uiSoundTypeFlags;  // 94
 };
 
 // src: reasoned; true when flag bit 13 or bit 12 is set. Name unknown.
-bool BSGameSound_IsEnvelopeLoop(const Voice* voice)
+bool BSGameSound_IsEnvelopeLoop(const BSGameSound* voice)
 {
-    return (voice->flags & 0x2000) != 0 || (voice->flags & 0x1000) != 0;
+    return (voice->uiSoundTypeFlags & 0x2000) != 0 || (voice->uiSoundTypeFlags & 0x1000) != 0;
 }
 }   // namespace ns_BSGameSound_IsEnvelopeLoop
 
 // @f4 0x141b00350
 namespace ns_BSGameSound_IsInDecay {
-struct Obj {
+struct BSGameSound {
     char m_pad_0x0[0x98];
-    unsigned m_value;
+    unsigned uiStateFlags;
 };
 
-unsigned BSGameSound_IsInDecay(Obj* self) { return (self->m_value >> 12) & 1; }
+unsigned BSGameSound_IsInDecay(BSGameSound* self) { return (self->uiStateFlags >> 12) & 1; }
 }   // namespace ns_BSGameSound_IsInDecay
 
 // @f4 0x141b00360
@@ -3289,22 +3289,22 @@ bool BSXAudio2DataSrc_StreamPacket_QContainsByte(const Range* range, unsigned in
 
 // @f4 0x141b003c0
 namespace ns_BSXAudio2DataSrc_QDPDSPacketArray {
-struct Obj {
+struct BSXAudio2DataSrc {
     char m_pad_0x0[0xc0];
-    void* m_value;
+    void* pDPDSArray;
 };
 
-void* BSXAudio2DataSrc_QDPDSPacketArray(Obj* self) { return self->m_value; }
+void* BSXAudio2DataSrc_QDPDSPacketArray(BSXAudio2DataSrc* self) { return self->pDPDSArray; }
 }   // namespace ns_BSXAudio2DataSrc_QDPDSPacketArray
 
 // @f4 0x141b003d0
 namespace ns_BSXAudio2DataSrc_QDPDSPacketCount {
-struct Obj {
+struct BSXAudio2DataSrc {
     char m_pad[0x84];
-    int m_value;
+    int RiffData_uiDPDSPackets;
 };
 
-int BSXAudio2DataSrc_QDPDSPacketCount(Obj* self) { return self->m_value; }
+int BSXAudio2DataSrc_QDPDSPacketCount(BSXAudio2DataSrc* self) { return self->RiffData_uiDPDSPackets; }
 }   // namespace ns_BSXAudio2DataSrc_QDPDSPacketCount
 
 // @f4 0x141b003e0
@@ -3340,44 +3340,44 @@ uint32_t BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_QEmpty(const 
 // @f4 0x141b00400
 namespace ns_RiffFile_RiffMetaData_QIsxWMA {
 // src: reasoned; a record whose first 16 bits are its type
-struct Record {
-    unsigned short type;  // 00
+struct XAudio2CompatibleFormat {
+    unsigned short WavFmt_Format_wFormatTag;  // 00
 };
 
-struct Handle {
-    Record* record;  // 00
+struct RiffMetaData {
+    XAudio2CompatibleFormat* rFormatData;  // 00
 };
 
 // src: reasoned; true when the record type is 0x161. Name unknown.
-bool RiffFile_RiffMetaData_QIsxWMA(const Handle* handle)
+bool RiffFile_RiffMetaData_QIsxWMA(const RiffMetaData* handle)
 {
-    return 0x161 == handle->record->type;
+    return 0x161 == handle->rFormatData->WavFmt_Format_wFormatTag;
 }
 }   // namespace ns_RiffFile_RiffMetaData_QIsxWMA
 
 // @f4 0x141b00410
 namespace ns_BSXAudio2DataSrc_StreamPacket_QLastPacket {
-struct Record
+struct StreamPacket
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
+    unsigned int uiRefCount;
+    unsigned int uiPlaybackBufferUtilization;
+    unsigned int uiDataOffset;
+    unsigned int uiFlags;
 };
-unsigned int BSXAudio2DataSrc_StreamPacket_QLastPacket(const Record* record)
+unsigned int BSXAudio2DataSrc_StreamPacket_QLastPacket(const StreamPacket* record)
 {
-    return record->unk0c & 0x1u;
+    return record->uiFlags & 0x1u;
 }
 }   // namespace ns_BSXAudio2DataSrc_StreamPacket_QLastPacket
 
 // @f4 0x141b00420
 namespace ns_BSGameSound_QLastPositionSetTime {
-struct Obj {
+struct BSGameSound {
     char m_pad_0x0[0x88];
-    void* m_value;
+    void* uiLastPositionSetTime;
 };
 
-void* BSGameSound_QLastPositionSetTime(Obj* self) { return self->m_value; }
+void* BSGameSound_QLastPositionSetTime(BSGameSound* self) { return self->uiLastPositionSetTime; }
 }   // namespace ns_BSGameSound_QLastPositionSetTime
 
 // @f4 0x141b00430
@@ -3390,12 +3390,12 @@ unsigned char BSXAudio2StreamState_QLoopState(void* self, void* a2)
 
 // @f4 0x141b00440
 namespace ns_BSGameSound_QProtectedOutput {
-struct Obj {
+struct BSGameSound {
     char m_pad_0x0[0x94];
-    unsigned m_value;
+    unsigned uiSoundTypeFlags;
 };
 
-unsigned BSGameSound_QProtectedOutput(Obj* self) { return (self->m_value >> 15) & 1; }
+unsigned BSGameSound_QProtectedOutput(BSGameSound* self) { return (self->uiSoundTypeFlags >> 15) & 1; }
 }   // namespace ns_BSGameSound_QProtectedOutput
 
 // @f4 0x141b00450
@@ -3430,26 +3430,26 @@ int BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_QSize(const Unknow
 
 // @f4 0x141b00470
 namespace ns_BSXAudio2DataSrc_QSourceChannels {
-struct UnkObject {
+struct BSXAudio2DataSrc {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint16_t unk20;
-    uint16_t unk22;
+    uint64_t spAsyncStream;
+    uint64_t pExtPayload;
+    uint16_t XA2Format_WavFmt_Format_wFormatTag;
+    uint16_t XA2Format_WavFmt_Format_nChannels;
 };
 
-unsigned int BSXAudio2DataSrc_QSourceChannels(UnkObject* self) {
-    return self->unk22;
+unsigned int BSXAudio2DataSrc_QSourceChannels(BSXAudio2DataSrc* self) {
+    return self->XA2Format_WavFmt_Format_nChannels;
 }
 }   // namespace ns_BSXAudio2DataSrc_QSourceChannels
 
 // @f4 0x141b00480
 namespace ns_BSXAudio2GameSound_QSrc {
-struct UnkObject {
+struct BSXAudio2GameSound {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t MonitorsA_ExtendedBuffer_Core_Buffer;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -3458,22 +3458,22 @@ struct UnkObject {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
+    uint64_t QueuedMessages_pHead;
+    uint64_t QueuedMessages_pTail;
+    void* spSource;
 };
 
-void* BSXAudio2GameSound_QSrc(UnkObject* self) {
-    return self->unk68;
+void* BSXAudio2GameSound_QSrc(BSXAudio2GameSound* self) {
+    return self->spSource;
 }
 }   // namespace ns_BSXAudio2GameSound_QSrc
 
 // @f4 0x141b00490
 namespace ns_BSXAudio2GameSound_QSrc_2 {
-struct UnkObject {
+struct BSXAudio2GameSound {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t MonitorsA_ExtendedBuffer_Core_Buffer;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -3482,33 +3482,33 @@ struct UnkObject {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
+    uint64_t QueuedMessages_pHead;
+    uint64_t QueuedMessages_pTail;
+    void* spSource;
 };
 
-void* BSXAudio2GameSound_QSrc_2(UnkObject* self) {
-    return self->unk68;
+void* BSXAudio2GameSound_QSrc_2(BSXAudio2GameSound* self) {
+    return self->spSource;
 }
 }   // namespace ns_BSXAudio2GameSound_QSrc_2
 
 // @f4 0x141b004a0
 namespace ns_BSXAudio2GameSound_QStreamDriver {
-struct Object;
+struct BSXAudio2GameSound;
 
-struct Object
+struct BSXAudio2GameSound
 {
 	char pad00[0x98];
-	unsigned int u98;
+	unsigned int uiStateFlags;
 	char pad9c[0x18c];
-	unsigned __int64 u228;
+	unsigned __int64 spStreamState;
 };
 
-unsigned char BSXAudio2GameSound_QStreamDriver(Object* apThis)
+unsigned char BSXAudio2GameSound_QStreamDriver(BSXAudio2GameSound* apThis)
 {
-	if (apThis->u228)
+	if (apThis->spStreamState)
 	{
-	unsigned int v0 = apThis->u98 >> 0x12;
+	unsigned int v0 = apThis->uiStateFlags >> 0x12;
 	if (((unsigned char)(v0) & 1))
 	{
 	return 1;
@@ -3536,14 +3536,14 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_fl
 
 // @f4 0x141b004d0
 namespace ns_BSXAudio2Audio_QX3DAudioHandle {
-struct UnkObject {
+struct BSXAudio2Audio {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pListener;
     uint64_t unk10;
     uint8_t unk18;
 };
 
-void* BSXAudio2Audio_QX3DAudioHandle(UnkObject* self) {
+void* BSXAudio2Audio_QX3DAudioHandle(BSXAudio2Audio* self) {
     return &self->unk18;
 }
 }   // namespace ns_BSXAudio2Audio_QX3DAudioHandle
@@ -3644,7 +3644,7 @@ void Table::BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator(
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSXAudio2StreamState_Release {
 struct MemoryManager;
 
-struct SharedResource
+struct BSXAudio2StreamState
 {
     volatile long references;
 };
@@ -3652,18 +3652,18 @@ struct SharedResource
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSXAudio2StreamState_dtor(SharedResource* resource);
+void BSXAudio2StreamState_dtor(BSXAudio2StreamState* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, uint32_t alignment);
 
-inline void FreeResource(SharedResource* resource)
+inline void FreeResource(BSXAudio2StreamState* resource)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, 0);
 }
 
-void BSTSmartPointerIntrusiveRefCount_BSXAudio2StreamState_Release(SharedResource* resource)
+void BSTSmartPointerIntrusiveRefCount_BSXAudio2StreamState_Release(BSXAudio2StreamState* resource)
 {
     if (resource && !_InterlockedDecrement(&resource->references))
     {

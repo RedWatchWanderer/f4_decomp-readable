@@ -17,7 +17,7 @@ namespace ns_NiPSysDragModifier_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct Point3_NiPSysDragModifier_CreateClone
+struct NiPoint3
 {
 	float x;
 	float y;
@@ -31,7 +31,7 @@ struct NiPSysDragModifier
 {
 	void* vtbl;
 	char pad08[0x30];
-	Point3_NiPSysDragModifier_CreateClone dragAxis;  // +0x38
+	NiPoint3 dragAxis;  // +0x38
 	float percentage;               // +0x44
 	float range;                    // +0x48
 	float rangeFalloff;             // +0x4C
@@ -75,10 +75,10 @@ NiObject* NiPSysDragModifier_CreateClone(NiPSysDragModifier* self, NiCloningProc
 
 // @f4 0x141c6f040
 namespace ns_NiPSysDragModifier_CopyMembers {
-struct Object;
+struct NiPSysDragModifier;
 struct Arg1;
 
-struct Object
+struct NiPSysDragModifier
 {
 	char pad00[0x38];
 	unsigned int u38;
@@ -86,7 +86,7 @@ struct Object
 	unsigned int u40;
 	unsigned int u44;
 	unsigned int u48;
-	unsigned int u4c;
+	unsigned int m_fFalloff;
 };
 
 struct Arg1
@@ -102,7 +102,7 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysDragModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiPSysDragModifier_CopyMembers(NiPSysDragModifier* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
 	apArg1->u38 = apThis->u38;
@@ -110,7 +110,7 @@ void NiPSysDragModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u40 = apThis->u40;
 	apArg1->u44 = apThis->u44;
 	apArg1->u48 = apThis->u48;
-	unsigned int u4c2 = apThis->u4c;
+	unsigned int u4c2 = apThis->m_fFalloff;
 	apArg1->u4c = u4c2;
 }
 }   // namespace ns_NiPSysDragModifier_CopyMembers
@@ -171,24 +171,24 @@ void NiPSysDragModifier_LoadBinary(NiPSysDragModifier* self, NiStream* stream)
 
 // @f4 0x141c6f130
 namespace ns_NiPSysDragModifier_LinkObject {
-struct Object;
+struct NiPSysDragModifier;
 
-struct Object
+struct NiPSysDragModifier
 {
 	char pad00[0x30];
-	unsigned __int64 u30;
+	unsigned __int64 m_pkDragObj;
 };
 
 unsigned __int64 NiPSysModifier_LinkObject();
 unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 
-void NiPSysDragModifier_LinkObject(Object* apThis, unsigned __int64 auiArg1)
+void NiPSysDragModifier_LinkObject(NiPSysDragModifier* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
 	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(auiArg1);
 	unsigned __int64 v1 = objectFromLinkID;
-	apThis->u30 = v1;
+	apThis->m_pkDragObj = v1;
 }
 }   // namespace ns_NiPSysDragModifier_LinkObject
 

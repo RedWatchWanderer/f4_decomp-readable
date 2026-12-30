@@ -63,9 +63,9 @@ extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, int);
 extern "C" void BGSAttachParentArray_ClearAllParentGroups(void* self);
 
-struct S { void* vtbl; void* p8; uint32_t f10; };
+struct BGSAttachParentArray { void* vtbl; void* p8; uint32_t f10; };
 
-void BGSAttachParentArray_dtor(S* self)
+void BGSAttachParentArray_dtor(BGSAttachParentArray* self)
 {
     self->vtbl = BGSAttachParentArray_vftable;
     BGSAttachParentArray_ClearAllParentGroups(self);

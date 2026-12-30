@@ -505,33 +505,33 @@ void ProcessAlternateForwardableRequest(void *object, void *request) {
 
 // @f4 0x141ba3ca0
 namespace ns_NiAVObject_UpdateControllers {
-struct SceneUpdate
+struct NiUpdateData
 {
     std::aligned_storage<0x10, 8>::type updateState;
     uint8_t flags;
 };
 
-struct SceneObject;
+struct NiAVObject;
 struct SceneObjectDispatch
 {
     std::aligned_storage<0x150, 8>::type objectMethods;
-    void (*Update)(SceneObject* object, SceneUpdate& update);
+    void (*Update)(NiAVObject* object, NiUpdateData& update);
 };
 
-struct SceneObject
+struct NiAVObject
 {
     const SceneObjectDispatch* dispatch;
     std::aligned_storage<0x10, 8>::type objectState;
-    SceneObject* firstLinkedObject;
+    NiAVObject* m_spControllers;
     std::aligned_storage<0x20, 8>::type linkState;
-    SceneObject* nextLinkedObject;
+    NiAVObject* nextLinkedObject;
 };
 
-void NiAVObject_UpdateControllers(SceneObject* object, SceneUpdate& update)
+void NiAVObject_UpdateControllers(NiAVObject* object, NiUpdateData& update)
 {
     if (update.flags & 1)
     {
-        for (SceneObject* link = object->firstLinkedObject; link; link = link->nextLinkedObject)
+        for (NiAVObject* link = object->m_spControllers; link; link = link->nextLinkedObject)
             link->dispatch->Update(link, update);
     }
 }
@@ -542,10 +542,10 @@ namespace ns_NiAVObject_PerformOp {
 class NiAVObject;
 
 // Visitor over scene-graph objects; slot 1 visits one object.
-class NiVisitor
+class PerformOpFunc
 {
 public:
-    virtual ~NiVisitor();
+    virtual ~PerformOpFunc();
     virtual void Visit(NiAVObject* object);
 };
 
@@ -553,11 +553,11 @@ public:
 class NiAVObject
 {
 public:
-    void NiAVObject_PerformOp(NiVisitor* visitor);
+    void NiAVObject_PerformOp(PerformOpFunc* visitor);
 };
 
 // Lets the visitor visit this object.
-void NiAVObject::NiAVObject_PerformOp(NiVisitor* visitor)
+void NiAVObject::NiAVObject_PerformOp(PerformOpFunc* visitor)
 {
     visitor->Visit(this);
 }
@@ -579,13 +579,13 @@ void NiAVObject_SetDefaultMaterialNeedsUpdateFlag(BGSDecalNode*)
 
 // @f4 0x141ba3d30
 namespace ns_NiAVObject_SetAppCulled {
-struct Object;
+struct NiAVObject;
 struct Object2;
 
-struct Object
+struct NiAVObject
 {
     uint8_t pad0[0x28];
-    void* m28; // +0x28
+    void* m_pkParent; // +0x28
     uint8_t pad30[0xd8];
     unsigned char m108; // +0x108
 };
@@ -599,7 +599,7 @@ struct Object2
 };
 
 
-void NiAVObject_SetAppCulled(Object* apArg1, unsigned char apArg2)
+void NiAVObject_SetAppCulled(NiAVObject* apArg1, unsigned char apArg2)
 {
     if ((apArg1->m108 & 1) != apArg2)
     {
@@ -612,9 +612,9 @@ void NiAVObject_SetAppCulled(Object* apArg1, unsigned char apArg2)
             (*(__int64*)&apArg1->m108) &= -2;
         }
         (*(__int64*)&apArg1->m108) |= 0x20000000;
-        if ((&apArg1->m28)[0] != 0)
+        if ((&apArg1->m_pkParent)[0] != 0)
         {
-            void* value4 = apArg1->m28;
+            void* value4 = apArg1->m_pkParent;
             Object2* cur = (Object2*)value4;
             unsigned __int64 value6;
             do
@@ -892,29 +892,29 @@ void AVObject141ba3ea0::NiAVObject_UpdateDownwardPass(UpdateData141ba3ea0& data)
 
 // @f4 0x141ba3f30
 namespace ns_NiAVObject_UpdateSelectedDownwardPass {
-struct UpdateContext
+struct NiUpdateData
 {
-    float time;
+    float fTime;
     float deltaTime;
-    void* scene;
-    uint32_t flags;
+    void* pCamera;
+    uint32_t Flags;
 
-    bool UpdateControllers() const { return (static_cast<uint8_t>(flags) & 1) != 0; }
-    bool SkipTransform() const { return ((flags >> 1) & 1) != 0; }
+    bool UpdateControllers() const { return (static_cast<uint8_t>(Flags) & 1) != 0; }
+    bool SkipTransform() const { return ((Flags >> 1) & 1) != 0; }
 
     void SetUpdateControllers(bool enabled)
     {
         if (enabled)
-            flags |= 1;
+            Flags |= 1;
         else
-            flags &= ~1u;
+            Flags &= ~1u;
     }
 };
 
 class NiObjectNET;
 struct NiTimeController
 {
-    typedef void (*UpdateMethod)(NiTimeController*, UpdateContext&);
+    typedef void (*UpdateMethod)(NiTimeController*, NiUpdateData&);
     const void* const* methods;
     uint32_t referenceCount;
     uint16_t flags;
@@ -930,7 +930,7 @@ struct NiTimeController
     NiObjectNET* target;
     NiTimeController* next;
 
-    void Update(UpdateContext& context)
+    void Update(NiUpdateData& context)
     {
         reinterpret_cast<UpdateMethod>(methods[42])(this, context);
     }
@@ -943,7 +943,7 @@ class NiNode;
 class NiCollisionObject;
 struct NiAVObject
 {
-    typedef void (*UpdateTransformMethod)(NiAVObject*, UpdateContext&);
+    typedef void (*UpdateTransformMethod)(NiAVObject*, NiUpdateData&);
     typedef void (*UpdateBoundsMethod)(NiAVObject*);
     const void* const* methods;
     uint32_t referenceCount;
@@ -961,10 +961,10 @@ struct NiAVObject
     bool HasSelectiveControllerUpdate() const { return (static_cast<uint8_t>(flags >> 3) & 1) != 0; }
     bool HasSelectiveTransformUpdate() const { return (static_cast<uint8_t>(flags >> 2) & 1) != 0; }
 
-    void NiAVObject_UpdateSelectedDownwardPass(UpdateContext& context);
+    void NiAVObject_UpdateSelectedDownwardPass(NiUpdateData& context);
 };
 
-void NiAVObject::NiAVObject_UpdateSelectedDownwardPass(UpdateContext& context)
+void NiAVObject::NiAVObject_UpdateSelectedDownwardPass(NiUpdateData& context)
 {
     const bool updateControllers = context.UpdateControllers();
     context.SetUpdateControllers(HasSelectiveControllerUpdate());
@@ -980,7 +980,7 @@ void NiAVObject::NiAVObject_UpdateSelectedDownwardPass(UpdateContext& context)
         reinterpret_cast<UpdateTransformMethod>(methods[52])(this, context);
         reinterpret_cast<UpdateBoundsMethod>(methods[51])(this);
         if ((static_cast<uint8_t>(flags >> 30) & 1) == 0)
-            context.flags |= 0x80000;
+            context.Flags |= 0x80000;
     }
 }
 }   // namespace ns_NiAVObject_UpdateSelectedDownwardPass
@@ -1312,9 +1312,9 @@ void NiAVObject::NiAVObject_UpdateTransformAndBounds(NiUpdateData& data)
 
 // @f4 0x141ba4630
 namespace ns_NiAVObject_UpdateTransforms {
-struct Object;
+struct NiAVObject;
 
-struct Object
+struct NiAVObject
 {
     virtual void vf0();
     virtual void vf1();
@@ -1372,7 +1372,7 @@ struct Object
 };
 
 
-void NiAVObject_UpdateTransforms(Object* apArg1)
+void NiAVObject_UpdateTransforms(NiAVObject* apArg1)
 {
     apArg1->vf52();
 }
@@ -1458,7 +1458,7 @@ struct DecalParam {
     unsigned int flags;   // 0x18
 };
 
-struct DecalManager;
+struct NiNode;
 
 // Stand-in for BGSDecalNode. src: RTTI (BGSDecalNode, virtual function slot 56).
 // Only the virtual slots this function reaches and the manager pointer at +0x28 are
@@ -1522,11 +1522,11 @@ struct BGSDecalNode {
     unsigned __int64 m_kName_pData;                // 0x10
     unsigned __int64 m_spControllers_m_pObject;                // 0x18
     unsigned __int64 pExtra;                // 0x20
-    DecalManager*    manager;              // 0x28: object driven by the second call
+    NiNode*    manager;              // 0x28: object driven by the second call
 };
 
 // Stand-in for the manager object: only the virtual slot reached here is known.
-struct DecalManager {
+struct NiNode {
     virtual void vm00();
     virtual void vm01();
     virtual void vm02();
@@ -1833,7 +1833,7 @@ void NiAVObject_OnVisible(NiAVObject*)
 namespace ns_NiAVObject_ProcessClone {
 struct CloningProcess;
 
-class SceneCloneComponent {
+class NiCollisionObject {
 public:
     virtual void UnusedSlot0();
     virtual void UnusedSlot1();
@@ -1870,17 +1870,17 @@ public:
     virtual void ProcessClone(CloningProcess* cloning);
 };
 
-struct SceneObject {
+struct NiAVObject {
     char reserved[0x100];
-    SceneCloneComponent* component;
+    NiCollisionObject* m_spCollisionObject;
 };
 
-void NiObjectNET_ProcessClone(SceneObject* object, CloningProcess* cloning);
+void NiObjectNET_ProcessClone(NiAVObject* object, CloningProcess* cloning);
 
-void NiAVObject_ProcessClone(SceneObject* object, CloningProcess* cloning) {
+void NiAVObject_ProcessClone(NiAVObject* object, CloningProcess* cloning) {
     NiObjectNET_ProcessClone(object, cloning);
-    if (object->component) {
-        object->component->ProcessClone(cloning);
+    if (object->m_spCollisionObject) {
+        object->m_spCollisionObject->ProcessClone(cloning);
     }
 }
 }   // namespace ns_NiAVObject_ProcessClone
@@ -2054,17 +2054,17 @@ int NiAVObject_GetWorldBoundChange(const void *object) {
 // @f4 0x141ba4ab0
 namespace ns_NiTimeController_QMandatoryUpdate {
 // An object with packed flags at +0x10.  src: reasoned name
-struct Flags {
+struct NiTimeController {
     char unknown000[0x10];
-    uint16_t bits;
+    uint16_t m_uFlags;
 
     uint32_t NiTimeController_QMandatoryUpdate() const;
 };
 
 // The 1-bit field at bit 8.
-uint32_t Flags::NiTimeController_QMandatoryUpdate() const
+uint32_t NiTimeController::NiTimeController_QMandatoryUpdate() const
 {
-    return (bits >> 8) & 1;
+    return (m_uFlags >> 8) & 1;
 }
 }   // namespace ns_NiTimeController_QMandatoryUpdate
 

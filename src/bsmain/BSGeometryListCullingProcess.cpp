@@ -9,72 +9,72 @@
 
 // @f4 0x142977b10
 namespace ns_BSGeometryListCullingProcess_dtor {
-struct Object;
+struct BSGeometryListCullingProcess;
 
 #pragma pack(push, 1)
-struct Object
+struct BSGeometryListCullingProcess
 {
 	void** pVtable;
 	char pad08[0x198];
 	BSTArrayHeapAllocator k1a0;
-	unsigned int u1b0;
+	unsigned int pObjectA_iSize;
 	char pad1b4[0x4];
 	BSTArrayHeapAllocator k1b8;
-	unsigned int u1c8;
+	unsigned int AlphaGroupStartIndexA_iSize;
 	char pad1cc[0x4];
 	BSTArrayHeapAllocator k1d0;
-	unsigned int u1e0;
+	unsigned int AlphaGroupStopIndexA_iSize;
 	char pad1e4[0x4];
 	BSTArrayHeapAllocator k1e8;
-	unsigned int u1f8;
+	unsigned int AlphaGroupBoundA_iSize;
 	char pad1fc[0x4];
 	BSTArrayHeapAllocator k200;
-	unsigned int u210;
+	unsigned int AlphaGroupZPrePassA_iSize;
 };
 #pragma pack(pop)
 
 extern void* BSGeometryListCullingProcess_vftable[];
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
-void BSCullingProcess_dtor(Object*);
+void BSCullingProcess_dtor(BSGeometryListCullingProcess*);
 
-void BSGeometryListCullingProcess_dtor(Object* apThis)
+void BSGeometryListCullingProcess_dtor(BSGeometryListCullingProcess* apThis)
 {
 	apThis->pVtable = BSGeometryListCullingProcess_vftable;
 	if (apThis->k200.data)
 	{
 	apThis->k200.Deallocate();
-	apThis->u210 = 0;
+	apThis->AlphaGroupZPrePassA_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u210);
+	BSTArrayBase_dtor(&apThis->AlphaGroupZPrePassA_iSize);
 	BSTArrayHeapAllocator_dtor(&apThis->k200);
 	if (apThis->k1e8.data)
 	{
 	apThis->k1e8.Deallocate();
-	apThis->u1f8 = 0;
+	apThis->AlphaGroupBoundA_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u1f8);
+	BSTArrayBase_dtor(&apThis->AlphaGroupBoundA_iSize);
 	BSTArrayHeapAllocator_dtor(&apThis->k1e8);
 	if (apThis->k1d0.data)
 	{
 	apThis->k1d0.Deallocate();
-	apThis->u1e0 = 0;
+	apThis->AlphaGroupStopIndexA_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u1e0);
+	BSTArrayBase_dtor(&apThis->AlphaGroupStopIndexA_iSize);
 	BSTArrayHeapAllocator_dtor(&apThis->k1d0);
 	if (apThis->k1b8.data)
 	{
 	apThis->k1b8.Deallocate();
-	apThis->u1c8 = 0;
+	apThis->AlphaGroupStartIndexA_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u1c8);
+	BSTArrayBase_dtor(&apThis->AlphaGroupStartIndexA_iSize);
 	BSTArrayHeapAllocator_dtor(&apThis->k1b8);
 	if (apThis->k1a0.data)
 	{
 	apThis->k1a0.Deallocate();
-	apThis->u1b0 = 0;
+	apThis->pObjectA_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u1b0);
+	BSTArrayBase_dtor(&apThis->pObjectA_iSize);
 	BSTArrayHeapAllocator_dtor(&apThis->k1a0);
 	BSCullingProcess_dtor(apThis);
 }
@@ -249,13 +249,13 @@ struct Array {
     uint32_t size;   // 10
     char pad14[4];
 };
-struct Object {
+struct BSGeometryListCullingProcess {
     char pad00[0x1a0];
     Array arrays[5];  // 1A0
 };
 
 // Empties the five arrays at +0x1a0 that have storage.
-void BSGeometryListCullingProcess_ClearCollectedGeometry(Object* object)
+void BSGeometryListCullingProcess_ClearCollectedGeometry(BSGeometryListCullingProcess* object)
 {
     if (object->arrays[0].data) {
         object->arrays[0].size = 0;

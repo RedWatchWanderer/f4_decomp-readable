@@ -166,7 +166,7 @@ public:
 template <class F>
 struct EntryStackLambda;
 
-class LocalInventoryUserUIInterfaceEntry {
+class InventoryUserUIInterfaceEntry {
 public:
     unsigned int InventoryUserUIInterfaceEntry_GetEntryCount() const;
 
@@ -202,7 +202,7 @@ struct EntryStackLambda {
         return eResult;
     }
 
-    const LocalInventoryUserUIInterfaceEntry& entry;
+    const InventoryUserUIInterfaceEntry& entry;
     uint32_t& uiourStackID;
     uint32_t& uiitemStackID;
     F& functor;
@@ -219,7 +219,7 @@ struct EntryCountLambda {
 };
 
 // src: public symbol name, PC_PDB_2019 0x140aec830 (InventoryUserUIInterfaceEntry::GetEntryCount)
-unsigned int LocalInventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_GetEntryCount() const {
+unsigned int InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_GetEntryCount() const {
     unsigned int uicount = 0;
     EntryCountLambda functor = { uicount };
     ForEachStack(functor);
@@ -269,11 +269,11 @@ bool InventoryUserUIInterfaceEntry_GetIsStolen(void* owner, void** source, int c
 
 // @f4 0x140aecaf0
 namespace ns_InventoryUserUIInterfaceEntry_GetFilterFlag {
-struct Item {
+struct InventoryUserUIInterfaceEntry {
     uint64_t unk00;
     uint32_t flags;
     uint32_t unk0c;
-    uint64_t data;
+    uint64_t usStackIndexA_ExtendedBuffer_Core_Buffer;
 };
 
 struct Object {
@@ -286,12 +286,12 @@ void* BGSInventoryInterface_RequestInventoryItem(void* manager, void* item);
 void* BGSInventoryItem_GetStackAt(void* table, uint16_t key);
 void* PipboyInventoryUtils_GetFilterFlag(void* object, void* result);
 
-void* InventoryUserUIInterfaceEntry_GetFilterFlag(Item* item)
+void* InventoryUserUIInterfaceEntry_GetFilterFlag(InventoryUserUIInterfaceEntry* item)
 {
     void* table = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, item);
     if (table)
     {
-        Object* key = (Object*)((item->flags & 0x80000000) ? (char*)item + 0x10 : (char*)item->data);
+        Object* key = (Object*)((item->flags & 0x80000000) ? (char*)item + 0x10 : (char*)item->usStackIndexA_ExtendedBuffer_Core_Buffer);
         void* result = BGSInventoryItem_GetStackAt(table, key->length);
         if (result)
             return PipboyInventoryUtils_GetFilterFlag(table, result);
@@ -309,14 +309,14 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern "C" bool BGSInventoryInterface_IsFavorite(void* a1, void* a2, uint16_t a3);
 
 // The owner with a small-array flag and base.  src: reasoned name
-struct SmallArrayOwner {
+struct InventoryUserUIInterfaceEntry {
     uint8_t m_pad000[8];
     uint32_t m_uFlags8;    // +0x08
     uint8_t m_inline10[1]; // +0x10
 };
 
 // Invokes the handler on the first word.  src: reasoned name
-bool InventoryUserUIInterfaceEntry_GetIsFavorite(SmallArrayOwner* self)
+bool InventoryUserUIInterfaceEntry_GetIsFavorite(InventoryUserUIInterfaceEntry* self)
 {
     bool result = false;
 
@@ -364,7 +364,7 @@ struct HandlerHolder
     StackHandler handler;   // 08
 };
 
-struct Entry
+struct InventoryUserUIInterfaceEntry
 {
     const uint16_t* GetIDs() const { return (flags & 0x80000000) ? (const uint16_t*)&inlineData : heapData; }
 
@@ -376,11 +376,11 @@ struct Entry
     };
 };
 
-InventoryItem* BGSInventoryInterface_RequestInventoryItem(InventoryList* list, Entry* entry);
+InventoryItem* BGSInventoryInterface_RequestInventoryItem(InventoryList* list, InventoryUserUIInterfaceEntry* entry);
 Stack* BGSInventoryItem_GetInstanceData(InventoryItem* item, uint16_t stackID);
 HandlerHolder* BGSKeywordForm_GetFormAsKeywordForm(ItemObject* object);
 
-bool InventoryUserUIInterfaceEntry_GetIsFeaturedItem(Entry* entry)
+bool InventoryUserUIInterfaceEntry_GetIsFeaturedItem(InventoryUserUIInterfaceEntry* entry)
 {
     InventoryItem* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, entry);
     if (item) {
@@ -460,13 +460,13 @@ extern "C" {
     void BSFixedStringCS_ctor();
 }
 
-struct TargetObject {
-    uint64_t unk_field_0;
+struct InventoryItemDisplayData {
+    uint64_t ItemName;
     uint64_t unk_field_1;
     uint64_t unk_field_2;
 };
 
-TargetObject* InventoryItemDisplayData_ctor_InventoryUserUIInterface(TargetObject* self) {
+InventoryItemDisplayData* InventoryItemDisplayData_ctor_InventoryUserUIInterface(InventoryItemDisplayData* self) {
     BSFixedStringCS_ctor();
 
     self->unk_field_1 = 0;
@@ -479,7 +479,7 @@ TargetObject* InventoryItemDisplayData_ctor_InventoryUserUIInterface(TargetObjec
 // @f4 0x140aece30
 namespace ns_InventoryItemDisplayData_ctor_InventoryUserUIInterface_2 {
 struct Arg1;
-struct Object;
+struct InventoryItemDisplayData;
 
 struct Arg1
 {
@@ -493,30 +493,30 @@ struct Arg1
 	unsigned char u17;
 };
 
-struct Object
+struct InventoryItemDisplayData
 {
 	char pad00[0x8];
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned char u14;
-	unsigned char u15;
-	unsigned char u16;
-	unsigned char u17;
+	unsigned int ItemCount;
+	unsigned int EquipState;
+	unsigned int FilterFlag;
+	unsigned char IsLegendary;
+	unsigned char IsFavorite;
+	unsigned char IsTaggedForSearch;
+	unsigned char IsBetterThanEquippedItem;
 };
 
 void BSFixedStringCS_ctor_2();
 
-Object* InventoryItemDisplayData_ctor_InventoryUserUIInterface_2(Object* apThis, Arg1* apArg1)
+InventoryItemDisplayData* InventoryItemDisplayData_ctor_InventoryUserUIInterface_2(InventoryItemDisplayData* apThis, Arg1* apArg1)
 {
 	BSFixedStringCS_ctor_2();
-	apThis->u8 = apArg1->u8;
-	apThis->uc = apArg1->uc;
-	apThis->u10 = apArg1->u10;
-	apThis->u14 = (unsigned char)apArg1->u14;
-	apThis->u15 = (unsigned char)apArg1->u15;
-	apThis->u16 = (unsigned char)apArg1->u16;
-	apThis->u17 = (unsigned char)apArg1->u17;
+	apThis->ItemCount = apArg1->u8;
+	apThis->EquipState = apArg1->uc;
+	apThis->FilterFlag = apArg1->u10;
+	apThis->IsLegendary = (unsigned char)apArg1->u14;
+	apThis->IsFavorite = (unsigned char)apArg1->u15;
+	apThis->IsTaggedForSearch = (unsigned char)apArg1->u16;
+	apThis->IsBetterThanEquippedItem = (unsigned char)apArg1->u17;
 	return apThis;
 }
 }   // namespace ns_InventoryItemDisplayData_ctor_InventoryUserUIInterface_2
@@ -527,13 +527,13 @@ extern "C" {
     void BSFixedStringCS_ctor_char();
 }
 
-struct TargetObject {
-    uint64_t unk_field_0;
+struct InventoryItemDisplayData {
+    uint64_t ItemName;
     uint64_t unk_field_1;
     uint64_t unk_field_2;
 };
 
-TargetObject* InventoryItemDisplayData_ctor_char(TargetObject* self) {
+InventoryItemDisplayData* InventoryItemDisplayData_ctor_char(InventoryItemDisplayData* self) {
     BSFixedStringCS_ctor_char();
 
     self->unk_field_1 = 0;
@@ -778,7 +778,7 @@ unsigned char InventoryItemDisplayData_operator_eq(Object* apThis, Arg1* apArg1)
 // @f4 0x140aed100
 namespace ns_InventoryItemDisplayData_PopulateFlashObject {
 struct Localm48;
-struct Object;
+struct InventoryItemDisplayData;
 
 struct Member20_Localm48
 {
@@ -796,16 +796,16 @@ struct Localm48
 	char pad28[0x18];
 };
 
-struct Object
+struct InventoryItemDisplayData
 {
 	char pad00[0x8];
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned char u14;
-	unsigned char u15;
-	unsigned char u16;
-	unsigned char u17;
+	unsigned int ItemCount;
+	unsigned int EquipState;
+	unsigned int FilterFlag;
+	unsigned char IsLegendary;
+	unsigned char IsFavorite;
+	unsigned char IsTaggedForSearch;
+	unsigned char IsBetterThanEquippedItem;
 };
 
 extern char str_text[];
@@ -817,7 +817,7 @@ extern char str_isLegendary[];
 extern char str_taggedForSearch[];
 extern char str_isBetterThanEquippedItem[];
 void BSGFxObject_ctor_Scaleform_Value(void*);
-unsigned __int64 BSFixedStringCS_QString(Object*);
+unsigned __int64 BSFixedStringCS_QString(InventoryItemDisplayData*);
 void BSGFxObject_SetMemberString(void*, void*, unsigned __int64);
 void BSGFxObject_SetMemberUInt(void*, void*, unsigned int);
 void BSGFxObject_SetMemberInt(void*, void*, unsigned int);
@@ -825,19 +825,19 @@ void BSGFxObject_SetMemberBool(void*, void*, unsigned int);
 void BSTArray_dtor_BSGFxFunctionBase(void*);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(unsigned __int64, void*, unsigned __int64);
 
-void InventoryItemDisplayData_PopulateFlashObject(Object* apThis)
+void InventoryItemDisplayData_PopulateFlashObject(InventoryItemDisplayData* apThis)
 {
 	Localm48 kLocalm48;
 	BSGFxObject_ctor_Scaleform_Value(&kLocalm48);
 	unsigned __int64 string = BSFixedStringCS_QString(apThis);
 	BSGFxObject_SetMemberString(&kLocalm48, str_text, string);
-	BSGFxObject_SetMemberUInt(&kLocalm48, str_count, apThis->u8);
-	BSGFxObject_SetMemberUInt(&kLocalm48, str_equipState, apThis->uc);
-	BSGFxObject_SetMemberInt(&kLocalm48, str_filterFlag, apThis->u10);
-	BSGFxObject_SetMemberBool(&kLocalm48, str_favorite, apThis->u15);
-	BSGFxObject_SetMemberBool(&kLocalm48, str_isLegendary, apThis->u14);
-	BSGFxObject_SetMemberBool(&kLocalm48, str_taggedForSearch, apThis->u16);
-	BSGFxObject_SetMemberBool(&kLocalm48, str_isBetterThanEquippedItem, apThis->u17);
+	BSGFxObject_SetMemberUInt(&kLocalm48, str_count, apThis->ItemCount);
+	BSGFxObject_SetMemberUInt(&kLocalm48, str_equipState, apThis->EquipState);
+	BSGFxObject_SetMemberInt(&kLocalm48, str_filterFlag, apThis->FilterFlag);
+	BSGFxObject_SetMemberBool(&kLocalm48, str_favorite, apThis->IsFavorite);
+	BSGFxObject_SetMemberBool(&kLocalm48, str_isLegendary, apThis->IsLegendary);
+	BSGFxObject_SetMemberBool(&kLocalm48, str_taggedForSearch, apThis->IsTaggedForSearch);
+	BSGFxObject_SetMemberBool(&kLocalm48, str_isBetterThanEquippedItem, apThis->IsBetterThanEquippedItem);
 	BSTArray_dtor_BSGFxFunctionBase(&kLocalm48.k20);
 	if (((unsigned char)(kLocalm48.u8 >> 6) & 1))
 	{
@@ -877,22 +877,22 @@ struct RefPointer
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, RefPointer& out);
 void TESObjectREFR_MakeInventoryChanges(TESObjectREFR* ref);
 
-struct HandleOwner
+struct InventoryUserUIInterface
 {
     uint8_t unk00[0x58];
-    uint32_t handle;
+    uint32_t hInventoryRef;
 
     void InventoryUserUIInterface_SetInventoryRef(const uint32_t& newHandle);
 };
 
-void HandleOwner::InventoryUserUIInterface_SetInventoryRef(const uint32_t& newHandle)
+void InventoryUserUIInterface::InventoryUserUIInterface_SetInventoryRef(const uint32_t& newHandle)
 {
     RefPointer ref = {0};
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(newHandle, ref);
     TESObjectREFR* object = ref.object;
     if (object)
     {
-        handle = newHandle;
+        hInventoryRef = newHandle;
         TESObjectREFR_MakeInventoryChanges(object);
         object->handleRefObject.DecRefHandle();
     }
@@ -943,16 +943,16 @@ struct OwnedPart
 };
 
 // An object with a part at +0x60 (its earlier fields are not known here).
-struct PartOwner
+struct InventoryUserUIInterface
 {
-	void* unk00;
-	void* unk08;
+	void* mLock;
+	void* pSinksA_pBuffer;
 	void* unk10;
 	void* unk18;
-	void* unk20;
+	void* pPendingRegistersA_pBuffer;
 	void* unk28;
 	void* unk30;
-	void* unk38;
+	void* pPendingUnregistersA_pBuffer;
 	void* unk40;
 	void* unk48;
 	void* unk50;
@@ -963,7 +963,7 @@ struct PartOwner
 };
 
 // Forwards to the part at +0x60 with the flag set.
-void PartOwner::InventoryUserUIInterface_ClearEntries()
+void InventoryUserUIInterface::InventoryUserUIInterface_ClearEntries()
 {
 	m_part.BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(true);
 }
@@ -972,13 +972,13 @@ void PartOwner::InventoryUserUIInterface_ClearEntries()
 // @f4 0x140aed4e0
 namespace ns_InventoryUserUIInterface_Reset {
 // src: reasoned name. The fields this function touches.
-struct Record {
+struct InventoryUserUIInterface {
     char unk0[0x58];
-    uint32_t value;  // 58
+    uint32_t hInventoryRef;  // 58
     char unk5c[0x4];
-    void* part;  // 60
+    void* StackedEntriesA_pBuffer;  // 60
     char unk68[0x10];
-    bool flag;  // 78
+    bool bEntriesInvalid;  // 78
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the default value
@@ -986,11 +986,11 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the default value
 void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(void* part, bool flag);  // works on the part
 
 // src: reasoned name. Resets the value, works on the part at +0x60 with true and sets the flag at +0x78.
-void InventoryUserUIInterface_Reset(Record* record)
+void InventoryUserUIInterface_Reset(InventoryUserUIInterface* record)
 {
-    record->value = BSUntypedPointerHandle_21_5_hNull;
-    BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(&record->part, true);
-    record->flag = true;
+    record->hInventoryRef = BSUntypedPointerHandle_21_5_hNull;
+    BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(&record->StackedEntriesA_pBuffer, true);
+    record->bEntriesInvalid = true;
 }
 }   // namespace ns_InventoryUserUIInterface_Reset
 
@@ -1008,30 +1008,30 @@ struct Member
 };
 
 // An object with a member object at +0x58 and a flag byte at +0x78.
-struct Owner
+struct InventoryUserUIInterface
 {
-	void* unk00;
-	void* unk08;
+	void* mLock;
+	void* pSinksA_pBuffer;
 	void* unk10;
 	void* unk18;
-	void* unk20;
+	void* pPendingRegistersA_pBuffer;
 	void* unk28;
 	void* unk30;
-	void* unk38;
+	void* pPendingUnregistersA_pBuffer;
 	void* unk40;
 	void* unk48;
 	void* unk50;
-	Member m_member;  // 58
-	bool m_flag;                // 78
+	Member hInventoryRef;  // 58
+	bool bEntriesInvalid;                // 78
 
 	void InventoryUserUIInterface_QueueListUpdate();
 };
 
 // Sets the flag, then passes the member object and 0 to SendUIMessage_SendInventoryUpdateMessage.
-void Owner::InventoryUserUIInterface_QueueListUpdate()
+void InventoryUserUIInterface::InventoryUserUIInterface_QueueListUpdate()
 {
-	m_flag = true;
-	SendUIMessage_SendInventoryUpdateMessage(&m_member, 0);
+	bEntriesInvalid = true;
+	SendUIMessage_SendInventoryUpdateMessage(&hInventoryRef, 0);
 }
 }   // namespace ns_InventoryUserUIInterface_QueueListUpdate
 
@@ -1040,19 +1040,19 @@ namespace ns_InventoryUserUIUtils_IsValidItem_uint {
 class PairCheckValue;
 
 // src: reasoned name. An object with two pointers that must both be set.
-struct PairCheckObject {
-    void* first;   // 00
-    void* second;  // 08
+struct BGSInventoryItem {
+    void* pObject;   // 00
+    void* spStackData;  // 08
 };
 
-PairCheckValue* BGSInventoryItem_GetStackAt(PairCheckObject* object);                 // the value for the object
-bool InventoryUserUIUtils_IsValidItem_Stack(PairCheckObject* object, PairCheckValue* value);    // the test
+PairCheckValue* BGSInventoryItem_GetStackAt(BGSInventoryItem* object);                 // the value for the object
+bool InventoryUserUIUtils_IsValidItem_Stack(BGSInventoryItem* object, PairCheckValue* value);    // the test
 
 // src: reasoned name (one instance of a test template). True when both pointers are set and the object passes
 // 0x140aed570 with its value.
-bool InventoryUserUIUtils_IsValidItem_uint(PairCheckObject* object)
+bool InventoryUserUIUtils_IsValidItem_uint(BGSInventoryItem* object)
 {
-    if (object->first && object->second && InventoryUserUIUtils_IsValidItem_Stack(object, BGSInventoryItem_GetStackAt(object))) {
+    if (object->pObject && object->spStackData && InventoryUserUIUtils_IsValidItem_Stack(object, BGSInventoryItem_GetStackAt(object))) {
         return true;
     }
     return false;
@@ -1300,7 +1300,7 @@ struct MovieValue {
     } data;                // 10
 };
 
-struct MenuArgs {
+struct Value {
     void* movie;           // 00
     uint32_t flags;        // 08
     uint32_t unk0c;
@@ -1321,7 +1321,7 @@ void Scaleform_GFx_Value_ObjectInterface_SetMember(void* movie, void* root, cons
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, MovieValue* value, const char* data);
 
 // Sets a numeric property on the menu's root display object.
-static inline void SetMovieNumber(MenuArgs* __restrict menu, const char* name, double number)
+static inline void SetMovieNumber(Value* __restrict menu, const char* name, double number)
 {
     int flags = menu->flags;
     MovieValue value;
@@ -1335,7 +1335,7 @@ static inline void SetMovieNumber(MenuArgs* __restrict menu, const char* name, d
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.objectInterface, &value, value.data.string);
 }
 
-void InventoryUserUIUtils_GetItemHPGain(uint64_t formId, MenuArgs* menu)
+void InventoryUserUIUtils_GetItemHPGain(uint64_t formId, Value* menu)
 {
     uint64_t id = formId;
     FormRef* ref = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, id);
@@ -1361,9 +1361,9 @@ struct MovieValue {
     } data;
 };
 
-struct MenuState {
+struct Value {
     void* movie;
-    uint32_t flags;
+    uint32_t Type;
     uint32_t unk0c;
     void* root;
 };
@@ -1387,11 +1387,11 @@ void Scaleform_GFx_Value_ObjectInterface_PushBack(void* movie, void* root, Movie
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, MovieValue* value, const char* data);
 
 // src: PC_PDB_2019 0x140af00d0
-void InventoryUserUIUtils_PopulatePaperDollInfo(void* key, MenuState* menu)
+void InventoryUserUIUtils_PopulatePaperDollInfo(void* key, Value* menu)
 {
     Result* result = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, key);
 
-    if ((menu->flags & 0x8F) == 9)
+    if ((menu->Type & 0x8F) == 9)
     {
         Scaleform_GFx_Value_ObjectInterface_RemoveElements(menu->movie, menu->root, 0, -1);
 
@@ -1415,9 +1415,9 @@ void InventoryUserUIUtils_PopulatePaperDollInfo(void* key, MenuState* menu)
 
 // @f4 0x140af01b0
 namespace ns_InventoryUserUIUtils_ShouldPerformPartialUpdate {
-struct Cls {
+struct TESBoundObject {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
 };
 
 struct List {
@@ -1426,14 +1426,14 @@ struct List {
     uint32_t count;
 };
 
-extern "C" bool InventoryUserUIUtils_ShouldPerformPartialUpdate(Cls* self, List* list, bool flag8, bool flag9)
+extern "C" bool InventoryUserUIUtils_ShouldPerformPartialUpdate(TESBoundObject* self, List* list, bool flag8, bool flag9)
 {
     uint32_t idx = 0xFFFFFFFF;
     if (self != nullptr) {
-        if (flag8 && self->unk1a == 0x2b) {
+        if (flag8 && self->cFormType == 0x2b) {
             goto skip;
         }
-        if (flag9 && self->unk1a == 0x1d) {
+        if (flag9 && self->cFormType == 0x1d) {
             goto skip;
         }
         {
@@ -1602,14 +1602,14 @@ bool InventoryUserUIUtils_FindDroppedItemReference_InventoryUserUIInterfaceEntry
 // @f4 0x140af03e0
 namespace ns_InventoryUserUIUtils_GetResistance {
 // src: reasoned name. One 0x18-byte slot of a fixed table of nine.
-struct TableSlot {
+struct ResistancePositionMap {
     char bytes[0x18];
 };
 
-extern TableSlot Resistances[9];  // the table
+extern ResistancePositionMap Resistances[9];  // the table
 
 // src: reasoned name. Returns the slot for index, or null when the index is out of range.
-TableSlot* InventoryUserUIUtils_GetResistance(uint32_t index)
+ResistancePositionMap* InventoryUserUIUtils_GetResistance(uint32_t index)
 {
     if (index < 9) {
         return &Resistances[index];
@@ -1906,9 +1906,9 @@ struct KeywordHolder
     KeywordForm keywords;
 };
 
-struct InventoryEntry
+struct BGSInventoryItem
 {
-    TESForm* object;
+    TESForm* pObject;
 };
 
 struct InventoryInterface;
@@ -1918,7 +1918,7 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Scratch entries handed to the comparison, which releases them before returning.
-struct SortScratch
+struct ItemChangeComparator
 {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1941,16 +1941,16 @@ extern TESForm* StimpakObject_pForm;
 extern TESForm* SuperStimpakObject_pForm;
 extern TESForm* pLockpick;
 
-InventoryEntry* BGSInventoryInterface_RequestInventoryItem(InventoryInterface* inventory, const uint32_t* handle);
+BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(InventoryInterface* inventory, const uint32_t* handle);
 bool BGSInventoryInterface_IsItemQuestObject(InventoryInterface* inventory, const uint32_t* handle, uint32_t stackIndex);
 const char* BGSInventoryInterface_GetDisplayFullName(InventoryInterface* inventory, const uint32_t* handle, uint32_t stackIndex);
 bool PipboyInventoryUtils_IsUnderwear(TESForm* form);
 bool TESContainer_IsGold(TESForm* form);
 KeywordHolder* BGSKeywordForm_GetFormAsKeywordForm(TESForm* form);
-ExtraDataList* BGSInventoryItem_GetInstanceData(InventoryEntry* entry, uint32_t stackIndex);
-void InventoryUserUIUtils_ItemChangeComparator_CompareItem(SortScratch* scratch, InventoryEntry* entry, uint32_t stackIndex, float* value, int32_t* count,
+ExtraDataList* BGSInventoryItem_GetInstanceData(BGSInventoryItem* entry, uint32_t stackIndex);
+void InventoryUserUIUtils_ItemChangeComparator_CompareItem(ItemChangeComparator* scratch, BGSInventoryItem* entry, uint32_t stackIndex, float* value, int32_t* count,
                    bool first, bool second);
-int32_t BGSInventoryItem_GetInventoryValue_uint(InventoryEntry* entry, uint32_t stackIndex, bool equipped);
+int32_t BGSInventoryItem_GetInventoryValue_uint(BGSInventoryItem* entry, uint32_t stackIndex, bool equipped);
 
 static inline bool IsMeleeWeapon(TESForm* form)
 {
@@ -1963,12 +1963,12 @@ static inline uint32_t FormID(TESForm* form)
 }
 
 int32_t InventoryUserUIUtils_ItemSorter_Sort(uint32_t firstHandle, uint32_t secondHandle, uint32_t firstStack, uint32_t secondStack,
-                      bool detailed, SortScratch& scratch)
+                      bool detailed, ItemChangeComparator& scratch)
 {
-    InventoryEntry* firstEntry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &firstHandle);
-    InventoryEntry* secondEntry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &secondHandle);
-    TESForm* first = firstEntry ? firstEntry->object : 0;
-    TESForm* second = secondEntry ? secondEntry->object : 0;
+    BGSInventoryItem* firstEntry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &firstHandle);
+    BGSInventoryItem* secondEntry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &secondHandle);
+    TESForm* first = firstEntry ? firstEntry->pObject : 0;
+    TESForm* second = secondEntry ? secondEntry->pObject : 0;
 
     int32_t result = 0;
     if (first)
@@ -2135,22 +2135,22 @@ namespace ns_InventoryUserUIUtils_TheBestFunctor_ctor {
 extern "C" void InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInterface(void* self);
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
-struct Cls {
+struct TheBestFunctor {
     uint8_t unk00[0x98];
-    uint64_t q98;
-    uint64_t qa0;
-    uint64_t qa8;
+    uint64_t pBestOneHanded;
+    uint64_t pBestTwoHanded;
+    uint64_t pBestBow;
     uint8_t unkb0[0x100];
-    uint64_t q1b0;
+    uint64_t pBestAmmo;
 };
 
-extern "C" Cls* InventoryUserUIUtils_TheBestFunctor_ctor(Cls* self)
+extern "C" TheBestFunctor* InventoryUserUIUtils_TheBestFunctor_ctor(TheBestFunctor* self)
 {
     InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInterface(self);
-    self->q98 = 0;
-    self->qa0 = 0;
-    self->qa8 = 0;
-    self->q1b0 = 0;
+    self->pBestOneHanded = 0;
+    self->pBestTwoHanded = 0;
+    self->pBestBow = 0;
+    self->pBestAmmo = 0;
     memset_2(&self->unkb0[0], 0, 0x100);
     return self;
 }
@@ -2272,17 +2272,17 @@ struct EntryIter {
 };
 
 // InventoryUserUIInterface, partial layout
-struct LocalInventoryUserUIInterface {
+struct InventoryUserUIInterface {
     char pad[0x60];
-    InvEntry* StackEntries_data;   // +0x60
+    InvEntry* StackedEntriesA_pBuffer;   // +0x60
     char pad2[0x8];
-    uint32_t entriesCount;                   // +0x70
+    uint32_t StackedEntriesA_iSize;                   // +0x70
     char pad3[0x4];
     bool bEntriesInvalid;                    // +0x78
 };
 
 // Scaleform::GFx::Value, partial layout
-struct SFValue {
+struct Value {
     void* pObjectInterface;
     uint32_t Type;                           // +0x08
 };
@@ -2295,7 +2295,7 @@ struct LambdaCtx {
 };
 
 // InventoryUserUIUtils::TheBestFunctor::UpdateItems
-void InventoryUserUIUtils_TheBestFunctor_UpdateItems(void* self, LocalInventoryUserUIInterface& arInvInterface, SFValue& arListArray)
+void InventoryUserUIUtils_TheBestFunctor_UpdateItems(void* self, InventoryUserUIInterface& arInvInterface, Value& arListArray)
 {
     if ((arListArray.Type & 0x8f) != 9)
         return;
@@ -2306,10 +2306,10 @@ void InventoryUserUIUtils_TheBestFunctor_UpdateItems(void* self, LocalInventoryU
     ctx.pList = &arListArray;
     ctx.pUiIndex = &uiindex;
 
-    uint32_t count = arInvInterface.entriesCount;
+    uint32_t count = arInvInterface.StackedEntriesA_iSize;
     InvEntry* en = 0;
     InvEntry* b = 0;
-    if (count) { b = arInvInterface.StackEntries_data; en = b + count; }
+    if (count) { b = arInvInterface.StackedEntriesA_pBuffer; en = b + count; }
     EntryIter e = { en };
     EntryIter it = { b };
     for (; it != e; ++it)
@@ -2626,19 +2626,19 @@ namespace ns_InventoryUserUIInterface_lambda_e104b686_helper_func_cdecl {
 class PairCheckValue;
 
 // src: reasoned name. An object with two pointers that must both be set.
-struct PairCheckObject {
-    void* first;   // 00
-    void* second;  // 08
+struct BGSInventoryItem {
+    void* pObject;   // 00
+    void* spStackData;  // 08
 };
 
-PairCheckValue* BGSInventoryItem_GetStackAt(PairCheckObject* object);                 // the value for the object
-bool InventoryUserUIUtils_IsValidItem_Stack(PairCheckObject* object, PairCheckValue* value);    // the test
+PairCheckValue* BGSInventoryItem_GetStackAt(BGSInventoryItem* object);                 // the value for the object
+bool InventoryUserUIUtils_IsValidItem_Stack(BGSInventoryItem* object, PairCheckValue* value);    // the test
 
 // src: reasoned name (one instance of a test template). True when both pointers are set and the object passes
 // 0x140aed570 with its value.
-bool InventoryUserUIInterface_lambda_e104b686_helper_func_cdecl(PairCheckObject* object)
+bool InventoryUserUIInterface_lambda_e104b686_helper_func_cdecl(BGSInventoryItem* object)
 {
-    if (object->first && object->second && InventoryUserUIUtils_IsValidItem_Stack(object, BGSInventoryItem_GetStackAt(object))) {
+    if (object->pObject && object->spStackData && InventoryUserUIUtils_IsValidItem_Stack(object, BGSInventoryItem_GetStackAt(object))) {
         return true;
     }
     return false;
@@ -2704,19 +2704,19 @@ class CheckedValue;
 CheckedValue* BGSInventoryItem_GetStackAt(void* pair);  // the value the pair stands for
 
 // src: reasoned name. A pair of required pointers checked against a value.
-class CheckedPair {
+class BGSInventoryItem {
 public:
     bool InventoryUserUIUtils_IsValidItem_Stack(CheckedValue* value);  // whether the pair accepts the value
     bool InventoryUserUIInterface_lambda_05892305_helper_func_cdecl();
 
-    void* first;   // 00
-    void* second;  // 08
+    void* pObject;   // 00
+    void* spStackData;  // 08
 };
 
 // Whether both pointers are set and the pair accepts its own value.
-bool CheckedPair::InventoryUserUIInterface_lambda_05892305_helper_func_cdecl()
+bool BGSInventoryItem::InventoryUserUIInterface_lambda_05892305_helper_func_cdecl()
 {
-    return first && second && InventoryUserUIUtils_IsValidItem_Stack(BGSInventoryItem_GetStackAt(this));
+    return pObject && spStackData && InventoryUserUIUtils_IsValidItem_Stack(BGSInventoryItem_GetStackAt(this));
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_05892305_helper_func_cdecl
 
@@ -2787,7 +2787,7 @@ struct LoadedInventory
     }
 };
 
-struct InventoryState
+struct TESObjectREFR
 {
     LoadedInventory* LoadedEntries() const
     {
@@ -2797,9 +2797,9 @@ struct InventoryState
     }
 };
 
-extern InventoryState* pPlayer_2;
+extern TESObjectREFR* pPlayer_2;
 void BSScrapArrayAllocator_Deallocate(FormMatches* matches);
-FormIndex* TESObjectREFR_HasContainer(InventoryState* state);
+FormIndex* TESObjectREFR_HasContainer(TESObjectREFR* state);
 MatchAllocator* BGSInventoryItem_GetScratchItem();
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0c8daead(InventoryEntries* entries, FormMatchVisitor* visitor);
 void TESContainer_ForEachContainerObject_lambda_5ea149dd(FormIndex* index, IndexedFormVisitor* visitor);
@@ -2818,7 +2818,7 @@ void GetComparisonItems(Form* form, FormMatches& matches)
     }
 
     FormMatchVisitor visitor = { form, &matches };
-    InventoryState* state = pPlayer_2;
+    TESObjectREFR* state = pPlayer_2;
     LoadedInventory* inventory = state->LoadedEntries();
     if (inventory)
     {
@@ -3013,22 +3013,22 @@ struct VTable
 };
 
 // The object.  src: reasoned name
-struct Obj
+struct TESBoundObject
 {
     VTable* m_pVtable;   // 0x00
 };
 
 // The optional source.  src: reasoned name
-struct Some
+struct Stack
 {
     char pad000[0x18];
-    void* m_p18;   // 0x18
+    void* spExtra;   // 0x18
 };
 
 // The owner.  src: reasoned name
-struct Self
+struct BGSInventoryItem
 {
-    Obj* m_p0;   // 0x00
+    TESBoundObject* pObject;   // 0x00
 };
 
 // Resolves the source.  src: reasoned name
@@ -3039,14 +3039,14 @@ extern "C" float CombatFormulas_GetWeaponDisplayRateOfFire(void* a1, void* a2);
 
 // Resolves the value and applies it.
 // src: reasoned name
-float InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl(Self* self, Some* apStack)
+float InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl(BGSInventoryItem* self, Stack* apStack)
 {
-    Obj* p = self->m_p0;
+    TESBoundObject* p = self->pObject;
     if (p != NULL)
     {
         void* r = NULL;
         if (apStack != NULL)
-            r = ExtraDataList_GetInstanceData(apStack->m_p18);
+            r = ExtraDataList_GetInstanceData(apStack->spExtra);
         if (r == NULL)
             r = p->m_pVtable->m_pVf2b8(p);
 
@@ -5117,7 +5117,7 @@ struct LockedContainer;
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356d7052(LockedContainer* container, LockedVisitor& visitor) throw();
 
 // src: reasoned name. An owner keeping a container at +0x58 behind a reader/writer lock at +0x78.
-struct LockedContainerOwner {
+struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
@@ -5125,7 +5125,7 @@ struct LockedContainerOwner {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_356d7052(LockedContainerOwner* owner, LockedVisitor& visitor)
+void BGSInventoryList_ForEach_lambda_356d7052(BGSInventoryList* owner, LockedVisitor& visitor)
 {
     BSAutoReadLock locker(&owner->lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356d7052(reinterpret_cast<LockedContainer*>(owner->container), visitor);
@@ -5252,7 +5252,7 @@ struct LockedContainer;
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3e9f394c(LockedContainer* container, LockedVisitor& visitor) throw();
 
 // src: reasoned name. An owner keeping a container at +0x58 behind a reader/writer lock at +0x78.
-struct LockedContainerOwner {
+struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
@@ -5260,7 +5260,7 @@ struct LockedContainerOwner {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_3e9f394c(LockedContainerOwner* owner, LockedVisitor& visitor)
+void BGSInventoryList_ForEach_lambda_3e9f394c(BGSInventoryList* owner, LockedVisitor& visitor)
 {
     BSAutoReadLock locker(&owner->lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3e9f394c(reinterpret_cast<LockedContainer*>(owner->container), visitor);
@@ -5325,7 +5325,7 @@ struct LockedContainer;
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_446b67ed(LockedContainer* container, LockedVisitor& visitor) throw();
 
 // src: reasoned name. An owner keeping a container at +0x58 behind a reader/writer lock at +0x78.
-struct LockedContainerOwner {
+struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
@@ -5333,7 +5333,7 @@ struct LockedContainerOwner {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_446b67ed(LockedContainerOwner* owner, LockedVisitor& visitor)
+void BGSInventoryList_ForEach_lambda_446b67ed(BGSInventoryList* owner, LockedVisitor& visitor)
 {
     BSAutoReadLock locker(&owner->lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_446b67ed(reinterpret_cast<LockedContainer*>(owner->container), visitor);
@@ -5366,7 +5366,7 @@ struct LockedContainer;
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0c8daead(LockedContainer* container, LockedVisitor& visitor) throw();
 
 // src: reasoned name. An owner keeping a container at +0x58 behind a reader/writer lock at +0x78.
-struct LockedContainerOwner {
+struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
@@ -5374,7 +5374,7 @@ struct LockedContainerOwner {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_0c8daead(LockedContainerOwner* owner, LockedVisitor& visitor)
+void BGSInventoryList_ForEach_lambda_0c8daead(BGSInventoryList* owner, LockedVisitor& visitor)
 {
     BSAutoReadLock locker(&owner->lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0c8daead(reinterpret_cast<LockedContainer*>(owner->container), visitor);
@@ -5487,7 +5487,7 @@ struct LockedContainer;
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aca54ab5(LockedContainer* container, LockedVisitor& visitor) throw();
 
 // src: reasoned name. An owner keeping a container at +0x58 behind a reader/writer lock at +0x78.
-struct LockedContainerOwner {
+struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
@@ -5495,7 +5495,7 @@ struct LockedContainerOwner {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_aca54ab5(LockedContainerOwner* owner, LockedVisitor& visitor)
+void BGSInventoryList_ForEach_lambda_aca54ab5(BGSInventoryList* owner, LockedVisitor& visitor)
 {
     BSAutoReadLock locker(&owner->lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aca54ab5(reinterpret_cast<LockedContainer*>(owner->container), visitor);
@@ -5645,7 +5645,7 @@ uint32_t BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_f530f1fc(Walke
 
 // @f4 0x140af59f0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_a62d061d_lambda_dcd76be2 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -5653,27 +5653,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_a62d061d_lambda_dcd76be2(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_a62d061d_lambda_dcd76be2(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_a62d061d_lambda_dcd76be2(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -5682,75 +5682,75 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_a62d061d_lambda_dcd76be2(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_a62d061d_lambda_dcd76be2
 
 // @f4 0x140af5ac0
 namespace ns_TESContainer_ForEachContainerObject_lambda_5ea149dd {
-struct Typed
+struct TESBoundObject
 {
     char pad00[0x1a];
     uint8_t kind;                   // 0x1a
 };
 
-struct Item
+struct ContainerObject
 {
-    uint32_t id;                    // 0x00
+    uint32_t i_count;                    // 0x00
     uint32_t pad04;
-    Typed* typed;         // 0x08
+    TESBoundObject* typed;         // 0x08
 };
 
-struct Limit
+struct Stack
 {
     char pad00[0x20];
-    uint32_t value;                 // 0x20
+    uint32_t uiCount;                 // 0x20
 };
 
-struct Cursor
+struct BGSInventoryItem
 {
-    Typed* typed;         // 0x00
-    Limit* limit;         // 0x08
+    TESBoundObject* typed;         // 0x00
+    Stack* spStackData;         // 0x08
 };
 
 
 struct Context
 {
-    Cursor* cursor;       // 0x00
+    BGSInventoryItem* cursor;       // 0x00
     struct Ref
     {
-        Typed** typed;    // 0x00
+        TESBoundObject** typed;    // 0x00
         Sink* sink;       // 0x08
     }* ref;                         // 0x08
 };
 
 bool HasIndexedStackActivity(const void* stack, uint32_t index);
-int BGSInventoryItem_GetEquippedStackID(Cursor* cursor);
-void BSTArray_Add_BGSInventoryItem_uint(Sink* sink, Cursor* cursor, int value);
+int BGSInventoryItem_GetEquippedStackID(BGSInventoryItem* cursor);
+void BSTArray_Add_BGSInventoryItem_uint(Sink* sink, BGSInventoryItem* cursor, int value);
 
-struct Array
+struct TESContainer
 {
     char pad00[8];
-    Item** data;          // 0x08
-    uint32_t size;                  // 0x10
+    ContainerObject** pContainerObjectsA;          // 0x08
+    uint32_t uiNumContainerObjects;                  // 0x10
 
     int TESContainer_ForEachContainerObject_lambda_5ea149dd(Context* ctx);
 };
 
-int Array::TESContainer_ForEachContainerObject_lambda_5ea149dd(Context* ctx)
+int TESContainer::TESContainer_ForEachContainerObject_lambda_5ea149dd(Context* ctx)
 {
-    for (uint32_t i = 0; i < size; ++i)
+    for (uint32_t i = 0; i < uiNumContainerObjects; ++i)
     {
-        Item* item = data[i];
+        ContainerObject* item = pContainerObjectsA[i];
         if (!item)
             continue;
-        uint32_t id = item->id;
-        Cursor* cursor = ctx->cursor;
+        uint32_t id = item->i_count;
+        BGSInventoryItem* cursor = ctx->cursor;
         cursor->typed = item->typed;
-        if (cursor->limit)
-            cursor->limit->value = id < 1 ? 1 : id;
+        if (cursor->spStackData)
+            cursor->spStackData->uiCount = id < 1 ? 1 : id;
         Context::Ref* ref = ctx->ref;
-        Cursor* c = ctx->cursor;
+        BGSInventoryItem* c = ctx->cursor;
         if (c->typed->kind == (*ref->typed)->kind && HasIndexedStackActivity(c, 0))
             BSTArray_Add_BGSInventoryItem_uint(ref->sink, c, BGSInventoryItem_GetEquippedStackID(c));
     }
@@ -5760,57 +5760,57 @@ int Array::TESContainer_ForEachContainerObject_lambda_5ea149dd(Context* ctx)
 
 // @f4 0x140af5b90
 namespace ns_TESContainer_ForEachContainerObject_lambda_7438e4e3 {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
-    uint32_t limit;
+    uint32_t uiCount;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t InventoryUserUIInterface_lambda_446b67ed_operator_call(void* owner, Target* target);
+uint32_t InventoryUserUIInterface_lambda_446b67ed_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->uiCount = count < 1 ? 1 : count;
         result = InventoryUserUIInterface_lambda_446b67ed_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_7438e4e3(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_7438e4e3(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -5818,57 +5818,57 @@ uint32_t TESContainer_ForEachContainerObject_lambda_7438e4e3(RecordList* list, H
 
 // @f4 0x140af5c20
 namespace ns_TESContainer_ForEachContainerObject_lambda_8a561355 {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
-    uint32_t limit;
+    uint32_t uiCount;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t InventoryUserUIInterface_lambda_aca54ab5_operator_call(void* owner, Target* target);
+uint32_t InventoryUserUIInterface_lambda_aca54ab5_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->uiCount = count < 1 ? 1 : count;
         result = InventoryUserUIInterface_lambda_aca54ab5_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_8a561355(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_8a561355(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -5876,7 +5876,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_8a561355(RecordList* list, H
 
 // @f4 0x140af5cf0
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_e5574e48 {
-struct Node {
+struct TBO_InstanceData {
     virtual void* slot_00();
     virtual void* slot_01();
     virtual void* slot_02();
@@ -5887,15 +5887,15 @@ struct Node {
     virtual void* GetTarget();
 };
 
-struct Owner {};
+struct ExtraDataList {};
 
-Node* ExtraDataList_GetInstanceData(Owner* owner);
-void* ExtraDataList_GetEnchantment(Owner* owner);
+TBO_InstanceData* ExtraDataList_GetInstanceData(ExtraDataList* owner);
+void* ExtraDataList_GetEnchantment(ExtraDataList* owner);
 void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e5574e48(void* target, Output* output);
 void InventoryUserUIInterface_lambda_e5574e48_operator_call(Output* output, void* value);
 
 // Casts the form, passes a target and a value to the output.
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_e5574e48(TESForm* form, Owner* owner, Node* node, Output* output)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_e5574e48(TESForm* form, ExtraDataList* owner, TBO_InstanceData* node, Output* output)
 {
     TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(form);
     if (enchantable) {
@@ -5922,14 +5922,14 @@ namespace ns_InventoryUserUIInterface_ForEachEntry_lambda_6a92c181 {
 extern "C" int32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(void* context, void* element);
 
 struct ListElement { uint8_t m_auData[0x20]; };
-struct ListOwner
+struct InventoryUserUIInterface
 {
     uint8_t m_auGap00[0x60];
-    ListElement* m_pData;  // 0x60
+    ListElement* StackedEntriesA_pBuffer;  // 0x60
     uint8_t m_auGap68[8];
-    uint32_t m_uCount;     // 0x70
+    uint32_t StackedEntriesA_iSize;     // 0x70
     uint32_t m_uPad74;     // 0x74
-    uint8_t m_uField78;    // 0x78
+    uint8_t bEntriesInvalid;    // 0x78
 };
 
 struct Range
@@ -5938,28 +5938,28 @@ struct Range
     ListElement* m_pEnd;    // 0x08
 };
 
-static inline Range MakeRange(ListOwner* self)
+static inline Range MakeRange(InventoryUserUIInterface* self)
 {
     Range range;
     range.m_pEnd = NULL;
     range.m_pBegin = NULL;
 
-    uint32_t count = self->m_uCount;
+    uint32_t count = self->StackedEntriesA_iSize;
     if (count)
     {
-        range.m_pBegin = self->m_pData;
+        range.m_pBegin = self->StackedEntriesA_pBuffer;
         range.m_pEnd = range.m_pBegin + count;
     }
     return range;
 }
 
-void InventoryUserUIInterface_ForEachEntry_lambda_6a92c181(ListOwner* self, void* context)
+void InventoryUserUIInterface_ForEachEntry_lambda_6a92c181(InventoryUserUIInterface* self, void* context)
 {
     Range range = MakeRange(self);
 
     for (ListElement* it = range.m_pBegin; it != range.m_pEnd; ++it)
     {
-        if (self->m_uField78)
+        if (self->bEntriesInvalid)
             return;
 
         if (InventoryUserUIInterface_lambda_6a92c181_operator_call(context, it) == 0)
@@ -6036,14 +6036,14 @@ namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_b2a4f8bf {
 struct BGSInventoryItem;
 
 // src: PDB 1.10.155 (InventoryInterface::Handle)
-struct InventoryInterfaceHandle {
+struct Handle {
 	unsigned int uiID; // +0x00
 };
 
 // src: PDB 1.10.155
 class InventoryUserUIInterfaceEntry {
 public:
-	InventoryInterfaceHandle hInvHandle; // +0x00
+	Handle hInvHandle; // +0x00
 	unsigned short usStackIndexA[4];     // +0x08
 };
 
@@ -6086,17 +6086,17 @@ struct Stack_x { char pad[0x10]; Stack_x* pNext; char pad2[8]; unsigned int coun
 class BGSInventoryItem { public: char pad[8]; Stack_x* pStack; };
 class BGSInventoryInterface { public: const BGSInventoryItem* RequestInventoryItem(const unsigned int& h) const; };
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-struct Entry_x {
-    unsigned int handle;
+struct InventoryUserUIInterfaceEntry {
+    unsigned int hInvHandle;
     unsigned int pad;
     unsigned int cap;
     unsigned int pad2;
     union { unsigned short inl[4]; unsigned short* heap; } data;
-    unsigned int size;
+    unsigned int usStackIndexA_iSize;
 };
 struct Lambda_x { int* total; };
-void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_c799cdb4(Entry_x* self, const Lambda_x& f) {
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(self->handle);
+void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_c799cdb4(InventoryUserUIInterfaceEntry* self, const Lambda_x& f) {
+    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(self->hInvHandle);
     if (!item) return;
     Stack_x* s = item->pStack;
     unsigned int idx = 0, n = 0;
@@ -6106,7 +6106,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_c799cdb4(Entry_x* se
         if (arr[idx] == n) {
             *f.total += s->count;
             ++idx;
-            if (idx == self->size) cont = 0;
+            if (idx == self->usStackIndexA_iSize) cont = 0;
         }
         s = s->pNext;
         ++n;
@@ -6273,14 +6273,14 @@ void BGSTypedFormValuePair_ForEachPair_lambda_ca715b8d(void* self, Arr* arr) {
 
 // @f4 0x140af66d0
 namespace ns_BGSInventoryItem_ForEachStack_lambda_5aacbcfe {
-struct Text
+struct InventoryUserUIInterfaceEntry
 {
     char pad00[8];
     uint32_t flags;             // 0x08
     uint32_t pad0c;
     union { uint16_t inlineData[4]; uint16_t* heapData; };   // 0x10
-    uint32_t length;            // 0x18
-    uint32_t length18() const { return length; }
+    uint32_t usStackIndexA_iSize;            // 0x18
+    uint32_t length18() const { return usStackIndexA_iSize; }
     const uint16_t* data() const { return (flags & 0x80000000) ? inlineData : heapData; }
 };
 
@@ -6292,32 +6292,32 @@ struct Info
 
 struct Cursor
 {
-    Text* text;       // 0x00
+    InventoryUserUIInterfaceEntry* text;       // 0x00
     uint32_t* index;                 // 0x08
     uint32_t* target;                // 0x10
     Info* info;       // 0x18
 };
 
-struct Node
+struct Stack
 {
     char pad00[0x10];
-    Node* next;       // 0x10
+    Stack* spNextStack;       // 0x10
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 void BGSInventoryInterface_SetQuickkeyIndex(void* manager, void* a, uint32_t ch, unsigned b);
 
-struct List
+struct BGSInventoryItem
 {
     char pad00[8];
-    Node* head;       // 0x08
+    Stack* spStackData;       // 0x08
     int BGSInventoryItem_ForEachStack_lambda_5aacbcfe(Cursor* cursor);
 };
 
-int List::BGSInventoryItem_ForEachStack_lambda_5aacbcfe(Cursor* cursor)
+int BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_5aacbcfe(Cursor* cursor)
 {
     int result = 1;
-    Node* node = head;
+    Stack* node = spStackData;
     do
     {
         if (!node)
@@ -6330,11 +6330,11 @@ int List::BGSInventoryItem_ForEachStack_lambda_5aacbcfe(Cursor* cursor)
             BGSInventoryInterface_SetQuickkeyIndex(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, cursor->info->first, target, *cursor->info->second);
             ++*cursor->index;
             result = 1;
-            if (*cursor->index == cursor->text->length)
+            if (*cursor->index == cursor->text->usStackIndexA_iSize)
                 result = 0;
         }
         ++*cursor->target;
-        node = node->next;
+        node = node->spNextStack;
     } while (result == 1);
     return result;
 }
@@ -6362,7 +6362,7 @@ struct SmallArrayUInt16 {
 	uint32_t size;
 };
 
-struct Entry {
+struct InventoryUserUIInterfaceEntry {
 	char pad00[8];
 	SmallArrayUInt16 usStackIndexA;
 };
@@ -6376,19 +6376,19 @@ struct ItemFunctor {
 
 // captures of the barter menu stack lambda, all by reference
 struct Lambda {
-	const Entry& entry;
+	const InventoryUserUIInterfaceEntry& entry;
 	uint32_t& uiourStackID;
 	uint32_t& uiitemStackID;
 	const ItemFunctor& functor;
 };
 
-struct LocalBGSInventoryItem {
+struct BGSInventoryItem {
 	void* pObject;
 	Stack* spStackData;
 };
 
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
-ForEachResult BGSInventoryItem_ForEachStack_lambda_8e1ca40c(const LocalBGSInventoryItem* apItem, const Lambda& arFunctor)
+ForEachResult BGSInventoryItem_ForEachStack_lambda_8e1ca40c(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
 	ForEachResult result = kContinue;
 	Stack* s = apItem->spStackData;
@@ -6448,7 +6448,7 @@ struct SmallArrayUInt16
     uint32_t size;
 };
 
-struct Entry
+struct InventoryUserUIInterfaceEntry
 {
     char pad00[8];
     SmallArrayUInt16 usStackIndexA;
@@ -6463,13 +6463,13 @@ struct DropCapture
 // captures of the dropped item stack lambda, all by reference
 struct Lambda
 {
-    const Entry& entry;
+    const InventoryUserUIInterfaceEntry& entry;
     uint32_t& uiourStackID;
     uint32_t& uiitemStackID;
     const DropCapture& drop;
 };
 
-struct LocalBGSInventoryItem
+struct BGSInventoryItem
 {
     void* pObject;
     Stack* spStackData;
@@ -6478,7 +6478,7 @@ struct LocalBGSInventoryItem
 // addr: 0x140af6840
 // src: public symbol name, PC_PDB_2019 0x140af6840
 // BGSInventoryItem::ForEachStack with the dropped item stack lambda
-ForEachResult BGSInventoryItem_ForEachStack_lambda_9f88af28(const LocalBGSInventoryItem* apItem, const Lambda& arFunctor)
+ForEachResult BGSInventoryItem_ForEachStack_lambda_9f88af28(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
     ForEachResult result = kContinue;
     Stack* s = apItem->spStackData;
@@ -6526,7 +6526,7 @@ struct SmallArrayUInt16 {
 	uint32_t size;
 };
 
-struct Entry {
+struct InventoryUserUIInterfaceEntry {
 	char pad00[8];
 	SmallArrayUInt16 usStackIndexA;
 };
@@ -6540,19 +6540,19 @@ struct ItemFunctor {
 
 // captures of the barter menu stack lambda, all by reference
 struct Lambda {
-	const Entry& entry;
+	const InventoryUserUIInterfaceEntry& entry;
 	uint32_t& uiourStackID;
 	uint32_t& uiitemStackID;
 	const ItemFunctor& functor;
 };
 
-struct LocalBGSInventoryItem {
+struct BGSInventoryItem {
 	void* pObject;
 	Stack* spStackData;
 };
 
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
-ForEachResult BGSInventoryItem_ForEachStack_lambda_fcae2324(const LocalBGSInventoryItem* apItem, const Lambda& arFunctor)
+ForEachResult BGSInventoryItem_ForEachStack_lambda_fcae2324(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
 	ForEachResult result = kContinue;
 	Stack* s = apItem->spStackData;
@@ -6677,7 +6677,7 @@ void InventoryUserUIInterface::RemoveEntries(const RemovalFunctor& arRemovalFunc
 // @f4 0x140af6e30
 namespace ns_InventoryUserUIInterface_RemoveEntries_lambda_9f0262da {
 // src: reasoned name. An object with a list at +0x60.
-struct ListOwner60 {
+struct InventoryUserUIInterface {
     char unk00[0x60];
     char list[8];  // 60
 };
@@ -6686,13 +6686,13 @@ struct ListOwner60 {
 struct CountContext {
     void* subject;       // 00
     uint32_t* count;     // 08
-    ListOwner60* owner;  // 10
+    InventoryUserUIInterface* owner;  // 10
 };
 
 void BSTArray_ConditionalRemove_lambda_af13aa08(void* list, CountContext* context, uint32_t start);  // the walk
 
 // src: reasoned name. Walks the owner's list for the subject, counting into a local.
-void InventoryUserUIInterface_RemoveEntries_lambda_9f0262da(ListOwner60* owner, void* subject)
+void InventoryUserUIInterface_RemoveEntries_lambda_9f0262da(InventoryUserUIInterface* owner, void* subject)
 {
     uint32_t count = 0;
     CountContext context = {subject, &count, owner};
@@ -7084,18 +7084,18 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Movie_ctor(ObjectSlot* slot, void* repla
 
 // @f4 0x140af7360
 namespace ns_BGSInventoryInterface_EquippedItemData_ctor {
-struct Object;
+struct EquippedItemData;
 
-struct Object
+struct EquippedItemData
 {
 	char pad00[0x10];
 	unsigned __int64 u10;
 	unsigned short u18;
 };
 
-void BGSObjectInstance_ctor_TESForm(Object*, unsigned int, unsigned int);
+void BGSObjectInstance_ctor_TESForm(EquippedItemData*, unsigned int, unsigned int);
 
-Object* BGSInventoryInterface_EquippedItemData_ctor(Object* apThis)
+EquippedItemData* BGSInventoryInterface_EquippedItemData_ctor(EquippedItemData* apThis)
 {
 	BGSObjectInstance_ctor_TESForm(apThis, 0, 0);
 	apThis->u10 = 0;
@@ -7106,15 +7106,15 @@ Object* BGSInventoryInterface_EquippedItemData_ctor(Object* apThis)
 
 // @f4 0x140af7390
 namespace ns_InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInterface_2 {
-struct ValueBlock;
+struct ItemChangeComparator;
 
 // Copies the first part (to +0x18).
-void BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_ctor_InventoryUserUIInterface(ValueBlock* a_this, const ValueBlock* a_other);
+void BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_ctor_InventoryUserUIInterface(ItemChangeComparator* a_this, const ItemChangeComparator* a_other);
 
 // A first part copied by BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_ctor_InventoryUserUIInterface, then thirty-two 4-byte values.
-struct ValueBlock
+struct ItemChangeComparator
 {
-	uint64_t unk00;      // 00
+	uint64_t ArmorRatingsA_pBuffer;      // 00
 	uint64_t unk08;      // 08
 	uint64_t unk10;      // 10
 	uint32_t m_value18;  // 18
@@ -7150,11 +7150,11 @@ struct ValueBlock
 	uint32_t m_value90;  // 90
 	uint32_t m_value94;  // 94
 
-	ValueBlock* InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInterface_2(const ValueBlock* a_other);
+	ItemChangeComparator* InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInterface_2(const ItemChangeComparator* a_other);
 };
 
 // Copy assignment written out: the first part, then each value; returns this.
-ValueBlock* ValueBlock::InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInterface_2(const ValueBlock* a_other)
+ItemChangeComparator* ItemChangeComparator::InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInterface_2(const ItemChangeComparator* a_other)
 {
 	BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_ctor_InventoryUserUIInterface(this, a_other);
 	m_value18 = a_other->m_value18;
@@ -7490,16 +7490,16 @@ namespace ns_BGSObjectInstanceT_TESObjectWEAP_scalar_deleting_dtor {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
-struct RefCountedObject
+struct TBO_InstanceData
 {
     virtual void DeleteThis(unsigned int a_flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefHolder
 {
     void* owner;
-    RefCountedObject* object;
+    TBO_InstanceData* object;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -7507,8 +7507,8 @@ void MemoryManager_UpdateInitState(MemoryManager* a_manager, unsigned int* a_sta
 
 RefHolder* BGSObjectInstanceT_TESObjectWEAP_scalar_deleting_dtor(RefHolder* a_this, unsigned int a_flags)
 {
-    RefCountedObject* object = a_this->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    TBO_InstanceData* object = a_this->object;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         object->DeleteThis(1);
     if (a_flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -7620,7 +7620,7 @@ uint32_t BSTArray_AddUninitialized_BGSInventoryItem_uint(ScrapArray10* array)
 namespace ns_Scaleform_GFx_Value_ChangeType {
 class ObjectInterface;
 
-struct ScriptValue {
+struct Value {
     ObjectInterface* objectInterface;
     uint32_t flags;
     void* data;
@@ -7628,10 +7628,10 @@ struct ScriptValue {
     bool IsManagedValue() const { return ((flags >> 6) & 1) != 0; }
 };
 
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface* objectInterface, ScriptValue* value, void* data);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface* objectInterface, Value* value, void* data);
 
 // Changes the value's type, releasing a managed value first.
-void Scaleform_GFx_Value_ChangeType(ScriptValue* value, uint32_t type) {
+void Scaleform_GFx_Value_ChangeType(Value* value, uint32_t type) {
     if (value->IsManagedValue()) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value->objectInterface, value, value->data);
         value->objectInterface = 0;
@@ -7862,7 +7862,7 @@ void BSTOptional_BGSObjectInstanceT_TESObjectWEAP_DestructValue(OptionalCountedR
 
 // @f4 0x140af7e70
 namespace ns_Scaleform_GFx_Value_GetMember {
-struct Object {
+struct Value {
     void* unknown000;
     uint32_t unknown008;
     uint8_t unknown00c[4];
@@ -7871,7 +7871,7 @@ struct Object {
 
 void Scaleform_GFx_Value_ObjectInterface_GetMember(void* object, void* target, void* source, void* context, bool condition);
 
-void Scaleform_GFx_Value_GetMember(Object* object, void* source, void* context)
+void Scaleform_GFx_Value_GetMember(Value* object, void* source, void* context)
 {
     uint32_t flags = object->unknown008;
     void* destination = object->unknown010;
@@ -8122,7 +8122,7 @@ void Scaleform::GFx::Value::SetInt(int32_t v)
 // @f4 0x140af83a0
 namespace ns_Scaleform_GFx_Value_SetMember {
 struct ObjectInterface;
-struct ScriptValue
+struct Value
 {
     ObjectInterface* objectInterface;
     enum ValueType { DisplayObject = 10, TypeMask = 0x8f } type;
@@ -8130,13 +8130,13 @@ struct ScriptValue
 };
 
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface* objectInterface, void* objectData,
-                   const char* name, ScriptValue* result, bool displayObject);
+                   const char* name, Value* result, bool displayObject);
 
-bool Scaleform_GFx_Value_SetMember(const ScriptValue* object, const char* name, ScriptValue* result)
+bool Scaleform_GFx_Value_SetMember(const Value* object, const char* name, Value* result)
 {
     const uint32_t type = object->type;
     return Scaleform_GFx_Value_ObjectInterface_SetMember(object->objectInterface, object->objectData, name, result,
-                         (type & ScriptValue::TypeMask) == ScriptValue::DisplayObject);
+                         (type & Value::TypeMask) == Value::DisplayObject);
 }
 }   // namespace ns_Scaleform_GFx_Value_SetMember
 

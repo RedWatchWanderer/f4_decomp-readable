@@ -124,19 +124,19 @@ void hkbDampingModifier_setInternalState(DestData* dest, const SourceData* src)
 
 // @f4 0x141fcb180
 namespace ns_hkbDampingModifierInternalState_ctor {
-struct Object;
+struct hkbDampingModifierInternalState;
 
-struct Object
+struct hkbDampingModifierInternalState
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbDampingModifierInternalState_vftable[];
 
-Object* hkbDampingModifierInternalState_ctor(Object* apArg1)
+hkbDampingModifierInternalState* hkbDampingModifierInternalState_ctor(hkbDampingModifierInternalState* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbDampingModifierInternalState_vftable;
     return apArg1;
 }

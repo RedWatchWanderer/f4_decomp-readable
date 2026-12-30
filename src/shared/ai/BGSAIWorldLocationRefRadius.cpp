@@ -404,13 +404,13 @@ struct ReferenceHandle
     }
 };
 
-struct Point3
+struct NiPoint3A
 {
     float x;
     float y;
     float z;
 
-    float DistanceSquared(const Point3& other) const
+    float DistanceSquared(const NiPoint3A& other) const
     {
         const float dz = z - other.z;
         const float dx = x - other.x;
@@ -422,12 +422,12 @@ struct Point3
     }
 };
 
-struct ObjectReference
+struct TESObjectREFR
 {
     const void* formVtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint64_t formRuntimeData;
     ReferenceHandle handle;
     const void* inactiveGraphEventVtable;
@@ -436,26 +436,26 @@ struct ObjectReference
     const void* animationGraphManagerVtable;
     const void* keywordFormVtable;
     const void* actorValueOwnerVtable;
-    const void* actorValueEventSourceVtable;
-    uint64_t referenceStorage68;
+    const void* mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t referenceStorage70;
     uint64_t referenceStorage78;
-    uint64_t referenceStorage80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t referenceStorage88;
     uint64_t referenceStorage90;
-    uint64_t referenceStorage98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t referenceStorageA0;
     uint64_t referenceStorageA8;
     uint64_t referenceStorageB0;
-    uint64_t referenceStorageB8;
-    uint32_t referenceStorageC0;
-    Point3 rotation;
-    Point3 position;
+    uint64_t pParentCell;
+    uint32_t data_Angle_x;
+    NiPoint3A rotation;
+    NiPoint3A data_Location;
 };
 
 struct ReferencePtr
 {
-    ObjectReference* reference;
+    TESObjectREFR* reference;
 };
 
 struct BGSAIWorldLocationRefRadius
@@ -463,25 +463,25 @@ struct BGSAIWorldLocationRefRadius
     virtual ~BGSAIWorldLocationRefRadius();
     virtual void Initialize();
     virtual void Clear();
-    virtual bool Contains(const ObjectReference* reference);
+    virtual bool Contains(const TESObjectREFR* reference);
 
     uint32_t centerHandle;
 
-    float GetRefDistanceSqFrom(const ObjectReference* candidate);
+    float GetRefDistanceSqFrom(const TESObjectREFR* candidate);
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, ReferencePtr* result);
 
-float BGSAIWorldLocationRefRadius::GetRefDistanceSqFrom(const ObjectReference* candidate)
+float BGSAIWorldLocationRefRadius::GetRefDistanceSqFrom(const TESObjectREFR* candidate)
 {
     float distance = FLT_MAX;
     ReferencePtr center = {nullptr};
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&centerHandle, &center);
-    ObjectReference* reference = center.reference;
+    TESObjectREFR* reference = center.reference;
     if (reference)
     {
         if (Contains(candidate))
-            distance = reference->position.DistanceSquared(candidate->position);
+            distance = reference->data_Location.DistanceSquared(candidate->data_Location);
         reference->handle.Release();
     }
     return distance;
@@ -649,16 +649,16 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct BGSAIWorldLocationRefRadius {
     uint64_t unk00;  // 00
-    uint32_t handle;  // 08
+    uint32_t hRef;  // 08
 
     Handle BGSAIWorldLocationRefRadius_GetAsRef();
 };
 
-Handle Object::BGSAIWorldLocationRefRadius_GetAsRef()
+Handle BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius_GetAsRef()
 {
-    return Handle(handle);
+    return Handle(hRef);
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetAsRef
 
@@ -666,12 +666,12 @@ Handle Object::BGSAIWorldLocationRefRadius_GetAsRef()
 namespace ns_BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance {
 // BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance: float getter at offset 0x14.
 // src: reasoned â€” movss getter shape.
-struct Self {
+struct BGSAIWorldLocationRefRadius {
     void* f00; void* f08;
-    int   f10;
-    float value;
+    int   fHeight;
+    float fAngleTolerance;
 };
-float BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance(Self* self) { return self->value; }
+float BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance(BGSAIWorldLocationRefRadius* self) { return self->fAngleTolerance; }
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance
 
 // @f4 0x14000bae0
@@ -694,16 +694,16 @@ struct Obj {
     Counter counter;
 };
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct Result {
-    Vec3 v;
+struct BGSWorldLocation {
+    NiPoint3 Point;
     uint8_t padc[0x4];
-    void* q;
+    void* pSpace;
 };
 
 struct Ptr {
@@ -720,32 +720,32 @@ struct Ptr {
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, Obj** out) throw();
-Result* TESObjectREFR_GetWorldLocation(Obj* obj, Result* tmp) throw();
+BGSWorldLocation* TESObjectREFR_GetWorldLocation(Obj* obj, BGSWorldLocation* tmp) throw();
 
-class Target {
+class BGSAIWorldLocationRefRadius {
 public:
-    bool BGSAIWorldLocationRefRadius_GetWorldLocation(Result& out);
+    bool BGSAIWorldLocationRefRadius_GetWorldLocation(BGSWorldLocation& out);
 };
 
-bool Target::BGSAIWorldLocationRefRadius_GetWorldLocation(Result& out)
+bool BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius_GetWorldLocation(BGSWorldLocation& out)
 {
     Obj* raw = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(this + 8, &raw);
     Ptr h(raw);
-    Result tmp;
-    Result tmp2;
-    Result* src;
+    BGSWorldLocation tmp;
+    BGSWorldLocation tmp2;
+    BGSWorldLocation* src;
     if (h.ptr) {
         src = TESObjectREFR_GetWorldLocation(h.ptr, &tmp2);
     } else {
-        tmp.v.x = NiPoint3_INFINITY_POINT3;
-        tmp.v.y = NiPoint3_INFINITY_POINT3_y;
-        tmp.v.z = NiPoint3_INFINITY_POINT3_z;
-        tmp.q = nullptr;
+        tmp.Point.x = NiPoint3_INFINITY_POINT3;
+        tmp.Point.y = NiPoint3_INFINITY_POINT3_y;
+        tmp.Point.z = NiPoint3_INFINITY_POINT3_z;
+        tmp.pSpace = nullptr;
         src = &tmp;
     }
-    out.v = src->v;
-    out.q = src->q;
+    out.Point = src->Point;
+    out.pSpace = src->pSpace;
     return h.ptr != nullptr;
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetWorldLocation
@@ -867,12 +867,12 @@ unsigned int BGSAIWorldLocationRefRadius_GetPreferSoftPathing(UnkObject* self) {
 namespace ns_BGSAIWorldLocationRefRadius_IsAirborne {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, void** out);
 
-struct Cls {
+struct BGSAIWorldLocationRefRadius {
     uint8_t unk00[8];
     uint8_t unk08[0x18];
 };
 
-extern "C" bool BGSAIWorldLocationRefRadius_IsAirborne(Cls* self)
+extern "C" bool BGSAIWorldLocationRefRadius_IsAirborne(BGSAIWorldLocationRefRadius* self)
 {
     void* result = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(self->unk08, &result);
@@ -897,17 +897,17 @@ extern "C" bool BGSAIWorldLocationRefRadius_IsAirborne(Cls* self)
 namespace ns_BGSAIWorldLocationRefRadius_SetRadius {
 // BGSAIWorldLocationRefRadius_SetRadius: float setter at offset 0xc.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct BGSAIWorldLocationRefRadius {
     void* f00;
-    int   f08;
-    float value;
+    int   hRef;
+    float fRadius;
 };
-void BGSAIWorldLocationRefRadius_SetRadius(Self* self, float v) { self->value = v; }
+void BGSAIWorldLocationRefRadius_SetRadius(BGSAIWorldLocationRefRadius* self, float v) { self->fRadius = v; }
 }   // namespace ns_BGSAIWorldLocationRefRadius_SetRadius
 
 // @f4 0x14000bdf0
 namespace ns_BGSAIWorldLocationRefRadius_LoadGame {
-struct Object;
+struct BGSAIWorldLocationRefRadius;
 
 struct Member8_Object
 {
@@ -929,10 +929,10 @@ struct Member14_Object
 	char data[0x4];
 };
 
-struct Object
+struct BGSAIWorldLocationRefRadius
 {
 	char pad00[0x8];
-	Member8_Object k8;
+	Member8_Object hRef;
 	Memberc_Object kc;
 	Member10_Object k10;
 	Member14_Object k14;
@@ -942,9 +942,9 @@ struct Object
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned __int64, void*);
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void BGSAIWorldLocationRefRadius_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void BGSAIWorldLocationRefRadius_LoadGame(BGSAIWorldLocationRefRadius* apThis, unsigned __int64 auiArg1)
 {
-	BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(auiArg1, &apThis->k8);
+	BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(auiArg1, &apThis->hRef);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->kc, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k10, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k14, 4, 4);
@@ -990,7 +990,7 @@ struct WorldLocationFactory
     virtual BGSAIWorldLocationRefRadius* Allocate();
 };
 
-struct BaseObject
+struct TESBoundObject
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -1025,19 +1025,19 @@ struct BaseObject
     virtual bool UseDefaultRadius();
 };
 
-struct Reference
+struct TESObjectREFR
 {
     uint8_t pad0[0xe0];
-    BaseObject* baseObject;
+    TESBoundObject* data_pObjectReference;
 };
 
 struct RefPointer
 {
-    Reference* object;
+    TESObjectREFR* object;
 };
 
 extern WorldLocationFactory* BGSAIWorldLocationRefRadius_LocFactory;
-extern BaseObject* pXMarker;
+extern TESBoundObject* pXMarker;
 extern float DEG_TO_RAD_BGSAIWorldLocationRefRadius;
 extern float fAIFurnitureDestinationRadius_uValue_str;
 extern float fAIMarkerDestinationRadius_uValue_str;
@@ -1063,7 +1063,7 @@ BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(const RefPoint
         height = afRadius;
     (&result->fHeight)[0] = height;
 
-    BaseObject* baseObject = aspRef.object->baseObject;
+    TESBoundObject* baseObject = aspRef.object->data_pObjectReference;
     if (!(!baseObject->UseDefaultRadius() && baseObject != pXMarker)) {
         if (!(afRadius > fAIMarkerDestinationRadius_uValue_str))
             afRadius = fAIMarkerDestinationRadius_uValue_str;
@@ -1402,12 +1402,12 @@ void* BGSAIWorldLocationRefRadius_scalar_deleting_dtor(void* object, uint32_t fl
 namespace ns_BGSAIWorldLocationRefRadius_GetRadius {
 // BGSAIWorldLocationRefRadius_GetRadius: float getter at offset 0xc.
 // src: reasoned â€” movss getter shape.
-struct Self {
+struct BGSAIWorldLocationRefRadius {
     void* f00;
-    int   f08;
-    float value;
+    int   hRef;
+    float fRadius;
 };
-float BGSAIWorldLocationRefRadius_GetRadius(Self* self) { return self->value; }
+float BGSAIWorldLocationRefRadius_GetRadius(BGSAIWorldLocationRefRadius* self) { return self->fRadius; }
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetRadius
 
 // @f4 0x14000c480

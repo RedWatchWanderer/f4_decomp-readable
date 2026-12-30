@@ -63,10 +63,10 @@ hkbExtractRagdollPoseModifier::hkbExtractRagdollPoseModifier() :
 
 // @f4 0x141ed4eb0
 namespace ns_hkbExtractRagdollPoseModifier_ctor_2 {
-struct Object;
+struct hkbExtractRagdollPoseModifier;
 struct Object2;
 
-struct Object
+struct hkbExtractRagdollPoseModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
@@ -93,7 +93,7 @@ extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbExtractRagdollPoseModifier_vftable[];
 void hkbNode_ctor(void*, void*);
 
-void* hkbExtractRagdollPoseModifier_ctor(Object* apArg1, Object2* apArg2)
+void* hkbExtractRagdollPoseModifier_ctor(hkbExtractRagdollPoseModifier* apArg1, Object2* apArg2)
 {
     hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;

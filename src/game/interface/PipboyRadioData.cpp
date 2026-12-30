@@ -123,40 +123,40 @@ done:
 namespace ns_PipboyRadioData_DoClearData {
 // PipboyRadioData_DoClearData: passes the call on to the object held at +0xA8.
 // src: reasoned (name unknown)
-struct Inner {
+struct PipboyArray {
     uint64_t unk00;  // 00
 
     void PipboyArray_Clear();
 };
 
-struct Object {
+struct PipboyRadioData {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t mLock;  // 08
+    uint64_t pSinksA_pBuffer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t pPendingRegistersA_pBuffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
+    uint64_t pPendingUnregistersA_pBuffer;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t PipboyDataMutex_CriticalSection_OwningThread;  // 70
+    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;  // 78
+    uint64_t PipboyDataMutex_CriticalSection_SpinCount;  // 80
+    uint64_t rThrottleManager;  // 88
+    uint64_t rRootValue;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    Inner* inner;  // A8
+    PipboyArray* inner;  // A8
 
     void PipboyRadioData_DoClearData();
 };
 
-void Object::PipboyRadioData_DoClearData()
+void PipboyRadioData::PipboyRadioData_DoClearData()
 {
     inner->PipboyArray_Clear();
 }
@@ -725,7 +725,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_float_BSTSetKeyValuePolicy(void*
 namespace ns_PipboyRadioData_scalar_deleting_dtor {
 struct OwnedObject;
 
-struct Object
+struct PipboyRadioData
 {
     void* vtable;
     uint8_t unk08[0x58];
@@ -747,7 +747,7 @@ void BSTEventSource_PipboyValueChangedEvent_dtor(void* section);
 void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
-Object* PipboyRadioData_scalar_deleting_dtor(Object* object, unsigned int deleteFlags)
+PipboyRadioData* PipboyRadioData_scalar_deleting_dtor(PipboyRadioData* object, unsigned int deleteFlags)
 {
     object->radioVtable = BSTEventSink_RadioManager_PipboyRadioTuningEvent_vftable;
     object->eventVtable = BSTEventSink_RadioManager_PipboyFrequencyDetectionEvent_vftable;

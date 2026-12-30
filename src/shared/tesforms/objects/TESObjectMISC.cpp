@@ -66,8 +66,8 @@ struct Partf8{void* field00;void* field08;void* field10;void BGSMessageIcon_ctor
 struct Part110{void* field00;void* field08;void* field10;void BGSPickupPutdownSounds_ctor();};
 struct Part128{void* field00;void* field08;void* field10;void* field18;void BGSKeywordForm_ctor();};
 struct Part148{void* field00;void* field08;void BGSFeaturedItemMessage_ctor();};
-struct Form{void* vtable;unsigned long long unk08,unk10;unsigned short unk18;unsigned char type,unk1b;unsigned unk1c;void* unk20;void* unk28;void* unk30;void* unk38;void* unk40;void* unk48;void* unk50;void* unk58;void* unk60;void* vt68;Part70 part70;Part78 part78;Partb8 partb8;Partc8 partc8;Partd8 partd8;Parte8 parte8;Partf8 partf8;Part110 part110;Part128 part128;Part148 part148;void* value158;void* value160;void TESBoundObject_ctor();void TESForm_SetInitialized(bool);Form* TESObjectMISC_ctor();};
-Form* Form::TESObjectMISC_ctor(){TESBoundObject_ctor();vt68=TESFullName_vftable;part70.BGSLocalizedString_ctor();part78.BGSModelMaterialSwap_ctor();partb8.TESIcon_ctor();partc8.TESValueForm_ctor();partd8.TESWeightForm_ctor();parte8.BGSDestructibleObjectForm_ctor();partf8.BGSMessageIcon_ctor();part110.BGSPickupPutdownSounds_ctor();part128.BGSKeywordForm_ctor();part148.BGSFeaturedItemMessage_ctor();vtable=TESObjectMISC_vftable_TESBoundObject;vt68=TESObjectMISC_vftable_TESFullName;part78.field00=TESObjectMISC_vftable_BGSModelMaterialSwap;partb8.field00=TESObjectMISC_vftable_TESIcon;partc8.field00=TESObjectMISC_vftable_TESValueForm;partd8.field00=TESObjectMISC_vftable_TESWeightForm;parte8.field00=TESObjectMISC_vftable_BGSDestructibleObjectForm;partf8.field00=TESObjectMISC_vftable_BGSMessageIcon;part110.field00=TESObjectMISC_vftable_BGSPickupPutdownSounds;part128.field00=TESObjectMISC_vftable_BaseFormComponent;part128.field08=TESObjectMISC_vftable_IKeywordFormBase;part148.field00=TESObjectMISC_vftable_BGSFeaturedItemMessage;type=0x23;value158=0;value160=0;TESForm_SetInitialized(true);return this;}
+struct TESObjectMISC{void* vtable;unsigned long long unk08,unk10;unsigned short unk18;unsigned char type,unk1b;unsigned unk1c;void* unk20;void* unk28;void* unk30;void* unk38;void* unk40;void* unk48;void* unk50;void* unk58;void* unk60;void* vt68;Part70 part70;Part78 part78;Partb8 partb8;Partc8 partc8;Partd8 partd8;Parte8 parte8;Partf8 partf8;Part110 part110;Part128 part128;Part148 part148;void* value158;void* value160;void TESBoundObject_ctor();void TESForm_SetInitialized(bool);TESObjectMISC* TESObjectMISC_ctor();};
+TESObjectMISC* TESObjectMISC::TESObjectMISC_ctor(){TESBoundObject_ctor();vt68=TESFullName_vftable;part70.BGSLocalizedString_ctor();part78.BGSModelMaterialSwap_ctor();partb8.TESIcon_ctor();partc8.TESValueForm_ctor();partd8.TESWeightForm_ctor();parte8.BGSDestructibleObjectForm_ctor();partf8.BGSMessageIcon_ctor();part110.BGSPickupPutdownSounds_ctor();part128.BGSKeywordForm_ctor();part148.BGSFeaturedItemMessage_ctor();vtable=TESObjectMISC_vftable_TESBoundObject;vt68=TESObjectMISC_vftable_TESFullName;part78.field00=TESObjectMISC_vftable_BGSModelMaterialSwap;partb8.field00=TESObjectMISC_vftable_TESIcon;partc8.field00=TESObjectMISC_vftable_TESValueForm;partd8.field00=TESObjectMISC_vftable_TESWeightForm;parte8.field00=TESObjectMISC_vftable_BGSDestructibleObjectForm;partf8.field00=TESObjectMISC_vftable_BGSMessageIcon;part110.field00=TESObjectMISC_vftable_BGSPickupPutdownSounds;part128.field00=TESObjectMISC_vftable_BaseFormComponent;part128.field08=TESObjectMISC_vftable_IKeywordFormBase;part148.field00=TESObjectMISC_vftable_BGSFeaturedItemMessage;type=0x23;value158=0;value160=0;TESForm_SetInitialized(true);return this;}
 }   // namespace ns_TESObjectMISC_ctor
 
 // @f4 0x140344640
@@ -288,11 +288,11 @@ public:
     uint64_t unk08[12];
 };
 
-class KeyFullName
+class TESFullName
 {
 public:
     virtual void Unk00();
-    uint64_t name;
+    uint64_t strFullName;
 };
 
 class KeyModel
@@ -305,11 +305,11 @@ public:
     uint32_t unk3c;
 };
 
-class KeyIcon
+class TESTexture
 {
 public:
     virtual void Unk00();
-    uint64_t path;
+    uint64_t TextureName;
 };
 
 class KeyValueForm
@@ -319,22 +319,22 @@ public:
     uint64_t unk08[3];
 };
 
-class KeyDestructible
+class BGSDestructibleObjectForm
 {
 public:
     virtual void Unk00();
-    uint64_t data;
+    uint64_t pData;
 };
 
-class KeyMessageIcon
+class BGSMessageIcon
 {
 public:
     virtual void Unk00();
     uint64_t unk08[3];
 };
 
-class TESKey : public KeyFormBase, public KeyFullName, public KeyModel, public KeyIcon,
-               public KeyValueForm, public KeyDestructible, public KeyMessageIcon
+class TESKey : public KeyFormBase, public TESFullName, public KeyModel, public TESTexture,
+               public KeyValueForm, public BGSDestructibleObjectForm, public BGSMessageIcon
 {
 public:
     bool TESObjectMISC_Load(TESFile* file);
@@ -361,10 +361,10 @@ void    TESForm_LoadData(TESKey* form, TESFile* file, void* a, void* b);
 void    BGSTypedFormValuePair_Load(void** properties, TESFile* file);
 uint32_t BGSTypedFormValuePair_CountPairs(void* properties);
 void    TESModel_LoadModelChunk(KeyModel* model, TESFile* file);
-void    TESFullName_LoadFullNameChunk(KeyFullName* fullName, TESFile* file);
-void    TESTexture_LoadTextureChunk(KeyIcon* icon, TESFile* file);
-void    BGSMessageIcon_LoadMessageIcon(KeyMessageIcon* icon, TESFile* file);
-void    BGSDestructibleObjectForm_LoadChunk(KeyDestructible* destructible, TESFile* file);
+void    TESFullName_LoadFullNameChunk(TESFullName* fullName, TESFile* file);
+void    TESTexture_LoadTextureChunk(TESTexture* icon, TESFile* file);
+void    BGSMessageIcon_LoadMessageIcon(BGSMessageIcon* icon, TESFile* file);
+void    BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm* destructible, TESFile* file);
 void    BGSKeywordForm_Load(uint64_t* keywords, TESFile* file);
 void    MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -428,7 +428,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* file)
             }
             break;
         case 0x4c4c5546:
-            TESFullName_LoadFullNameChunk(static_cast<KeyFullName*>(this), file);
+            TESFullName_LoadFullNameChunk(static_cast<TESFullName*>(this), file);
             break;
         case 0x4d414e59:
             {
@@ -445,13 +445,13 @@ bool TESKey::TESObjectMISC_Load(TESFile* file)
             }
             break;
         case 0x4e4f4349:
-            TESTexture_LoadTextureChunk(static_cast<KeyIcon*>(this), file);
+            TESTexture_LoadTextureChunk(static_cast<TESTexture*>(this), file);
             break;
         case 0x4e525450:
             LoadPattern(file);
             break;
         case 0x4f43494d:
-            BGSMessageIcon_LoadMessageIcon(static_cast<KeyMessageIcon*>(this), file);
+            BGSMessageIcon_LoadMessageIcon(static_cast<BGSMessageIcon*>(this), file);
             break;
         case 0x50435453:
             TESForm_LoadSoundTagComponent(this, file);
@@ -464,7 +464,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* file)
             }
             break;
         case 0x434d4144: case 0x44545344: case 0x54534544:
-            BGSDestructibleObjectForm_LoadChunk(static_cast<KeyDestructible*>(this), file);
+            BGSDestructibleObjectForm_LoadChunk(static_cast<BGSDestructibleObjectForm*>(this), file);
             break;
         case 0x58494443:
             {
@@ -1153,27 +1153,27 @@ struct LookupField {
 };
 
 // Object that feeds ids into the lookup table.  src: reasoned name
-struct IdSource {
+struct TESObjectMISC {
     char pad000[0x10];
-    uint32_t flags10;   // +0x10
-    uint32_t id14;      // +0x14
+    uint32_t iFormFlags;   // +0x10
+    uint32_t iFormID;      // +0x14
     char pad018[2];
-    uint8_t kind1a;     // +0x1a
+    uint8_t cFormType;     // +0x1a
 };
 
 // Feeds the object's id into the table until the table accepts it.  src: reasoned name
-void TESObjectMISC_SetDefaultMod(IdSource* self, void* arg)
+void TESObjectMISC_SetDefaultMod(TESObjectMISC* self, void* arg)
 {
-    if (self->kind1a != 0x23)
+    if (self->cFormType != 0x23)
         return;
-    bool enabled = ((self->flags10 >> 7) & 1) != 0;
+    bool enabled = ((self->iFormFlags >> 7) & 1) != 0;
     if (!enabled)
         return;
     if (!arg)
         return;
 
     uint32_t outB;
-    uint32_t id = self->id14;
+    uint32_t id = self->iFormID;
     LookupField value;
     LookupField key;
     value.value = id;
@@ -1894,16 +1894,16 @@ ConcreteFormFactory<TESObjectMISC, 35>* ConcreteObjectFormFactory_TESObjectMISC_
 
 // @f4 0x140345ab0
 namespace ns_TESObjectMISC_scalar_deleting_dtor {
-struct Obj { uint8_t unknown0[8]; };
+struct TESObjectMISC { uint8_t unknown0[8]; };
 struct Cache;
 extern int MemoryManager_Instance_uiinitFence;
 extern Cache MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(Cache* cache, int* state);
 void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
-void TESObjectMISC_dtor(Obj* self);
+void TESObjectMISC_dtor(TESObjectMISC* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
-Obj* TESObjectMISC_scalar_deleting_dtor(Obj* self, int flag)
+TESObjectMISC* TESObjectMISC_scalar_deleting_dtor(TESObjectMISC* self, int flag)
 {
     TESObjectMISC_dtor(self);
     if (flag & 1) {

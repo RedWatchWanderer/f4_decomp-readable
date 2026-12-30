@@ -169,14 +169,14 @@ BSScript_Internal_VirtualMachine_PendingLatentReturn_ctor::BSScript_Internal_Vir
 
 // @f4 0x14275a630
 namespace ns_BSScript_Internal_VirtualMachine_QueuedUnbindRefs_ctor_BSScriptInternalVirtualMachine {
-struct Object {
+struct QueuedUnbindRefs {
     void* ref;       // 00
     uint32_t value;  // 08
 };
 void BSScript_Object_IncRef(void* ref);
 
 // Copies the object, adding a reference to its first member through BSScript_Object_IncRef.
-Object* BSScript_Internal_VirtualMachine_QueuedUnbindRefs_ctor_BSScriptInternalVirtualMachine(Object* object, const Object* source)
+QueuedUnbindRefs* BSScript_Internal_VirtualMachine_QueuedUnbindRefs_ctor_BSScriptInternalVirtualMachine(QueuedUnbindRefs* object, const QueuedUnbindRefs* source)
 {
     object->ref = source->ref;
     if (source->ref) {
@@ -189,14 +189,14 @@ Object* BSScript_Internal_VirtualMachine_QueuedUnbindRefs_ctor_BSScriptInternalV
 
 // @f4 0x14275a670
 namespace ns_BSScript_Internal_VirtualMachine_QueuedUnbindRefs_ctor_BSTSmartPointer_Object {
-struct Holder {
+struct QueuedUnbindRefs {
     void* object;    // 00
     uint32_t kind;   // 08
 };
 void BSScript_Object_IncRef(void* object);
 
 // Copies the pointer with a reference (BSScript_Object_IncRef) and sets the kind to 1.
-Holder* BSScript_Internal_VirtualMachine_QueuedUnbindRefs_ctor_BSTSmartPointer_Object(Holder* holder, void* const* object)
+QueuedUnbindRefs* BSScript_Internal_VirtualMachine_QueuedUnbindRefs_ctor_BSTSmartPointer_Object(QueuedUnbindRefs* holder, void* const* object)
 {
     holder->object = *object;
     if (*object) {
@@ -236,33 +236,33 @@ extern "C" void BSScript_Variable_Assign(uint64_t object, uint64_t value);
 extern "C" void BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor(uint64_t object, uint64_t value);
 
 
-struct SubObject
+struct Variable
 {
     uint64_t unk00;
     uint64_t unk08;
 };
 
-struct QueryObject
+struct RawFuncCallQuery
 {
     void* vtable;
-    uint32_t unk08;
+    uint32_t uiRefCount;
     uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t eCallType;
     uint32_t unk14;
-    RefCounted* source;
-    uint64_t unk20;
-    SubObject subObject;
-    uint64_t unk38;
+    RefCounted* pObjType;
+    uint64_t sName;
+    Variable kSelf;
+    uint64_t kArgs_pBuffer;
 };
 
-QueryObject* BSScript_Internal_RawFuncCallQuery_ctor(QueryObject* object, uint32_t value,
+RawFuncCallQuery* BSScript_Internal_RawFuncCallQuery_ctor(RawFuncCallQuery* object, uint32_t value,
                                      RefCounted** source, uint64_t name,
                                      uint64_t akSelf, uint64_t akArgs)
 {
-    uint32_t* zeroSlot = &object->unk08;
+    uint32_t* zeroSlot = &object->uiRefCount;
     void** vtableSlot = &object->vtable;
-    uint32_t* valueSlot = &object->unk10;
-    RefCounted** sourceSlot = &object->source;
+    uint32_t* valueSlot = &object->eCallType;
+    RefCounted** sourceSlot = &object->pObjType;
 
     *zeroSlot = 0;
     *vtableSlot = BSScript_Internal_RawFuncCallQuery_vftable;
@@ -271,13 +271,13 @@ QueryObject* BSScript_Internal_RawFuncCallQuery_ctor(QueryObject* object, uint32
     RefCounted* ref = *source;
     if (ref != 0)
         _InterlockedIncrement(&ref->refCount);
-    BSFixedString_ctor_2((uint64_t)&object->unk20, name);
-    uint64_t* sub = &object->subObject.unk00;
+    BSFixedString_ctor_2((uint64_t)&object->sName, name);
+    uint64_t* sub = &object->kSelf.unk00;
     *sub = 0;
     *(uint32_t*)sub = 0;
     sub[1] = 0;
     BSScript_Variable_Assign((uint64_t)sub, akSelf);
-    BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor((uint64_t)&object->unk38, akArgs);
+    BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor((uint64_t)&object->kArgs_pBuffer, akArgs);
     return object;
 }
 }   // namespace ns_BSScript_Internal_RawFuncCallQuery_ctor
@@ -984,20 +984,20 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-struct RefCountedData {
+struct Stack {
     volatile long refCount;
 };
 
-void BSScript_Stack_dtor(RefCountedData* data);
+void BSScript_Stack_dtor(Stack* data);
 
 struct RefHolder {
     uint64_t unk00;
-    RefCountedData* data;
+    Stack* data;
 };
 
 void BSTScatterTableDefaultKVStorage_dtor_Stack(RefHolder* holder)
 {
-    RefCountedData* data = holder->data;
+    Stack* data = holder->data;
     if (data && _InterlockedDecrement(&data->refCount) == 0) {
         BSScript_Stack_dtor(data);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1016,7 +1016,7 @@ extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Ref-counted block; the count word sits at +0x0.
-struct RefCountedBlock
+struct ScriptNode
 {
     volatile long value;
 };
@@ -1025,10 +1025,10 @@ struct RefCountedBlock
 struct BlockHolder
 {
     void* unk00;
-    RefCountedBlock* block;
+    ScriptNode* block;
 };
 
-void BSScript_Internal_ScriptNode_dtor(RefCountedBlock* object);
+void BSScript_Internal_ScriptNode_dtor(ScriptNode* object);
 void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 void BSFixedString_dtor(void* field);
@@ -1037,7 +1037,7 @@ void BSFixedString_dtor(void* field);
 void BSTScatterTableDefaultKVStorage_dtor_ScriptNode(BlockHolder* holder)
 {
     {
-        RefCountedBlock* object = holder->block;
+        ScriptNode* object = holder->block;
         if (object != nullptr && _InterlockedDecrement(&object->value) == 0)
         {
             BSScript_Internal_ScriptNode_dtor(object);
@@ -1063,18 +1063,18 @@ extern "C" void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy();
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct TargetList {
     volatile long refCount;
 };
 
 struct Cls {
     uint64_t unk00;
-    RefCounted* ref;
+    TargetList* ref;
 };
 
 extern "C" void BSTScatterTableDefaultKVStorage_dtor_EventRelay(Cls* self)
 {
-    RefCounted* rbx = self->ref;
+    TargetList* rbx = self->ref;
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->refCount) == 0) {
             BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(reinterpret_cast<uint8_t*>(rbx) + 0x10, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy), true);
@@ -1096,20 +1096,20 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-struct RefCountedData {
+struct Array {
     volatile long refCount;
 };
 
-void BSScript_Array_dtor(RefCountedData* data);
+void BSScript_Array_dtor(Array* data);
 
 struct RefHolder {
     uint64_t unk00;
-    RefCountedData* data;
+    Array* data;
 };
 
 void BSTScatterTableDefaultKVStorage_dtor_VirtualMachine(RefHolder* holder)
 {
-    RefCountedData* data = holder->data;
+    Array* data = holder->data;
     if (data && _InterlockedDecrement(&data->refCount) == 0) {
         BSScript_Array_dtor(data);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1169,7 +1169,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-class Shared
+class Struct
 {
 public:
     static void operator delete(void* memory)
@@ -1182,17 +1182,17 @@ public:
     volatile long refCount;
 };
 
-void BSScript_Struct_dtor(Shared* p);
+void BSScript_Struct_dtor(Struct* p);
 
 struct Holder
 {
     void* pad0;
-    Shared* shared;
+    Struct* shared;
 };
 
 void BSTScatterTableDefaultKVStorage_dtor_Struct(Holder* self)
 {
-    Shared* p = self->shared;
+    Struct* p = self->shared;
     if (p && _InterlockedDecrement(&p->refCount) == 0) {
         BSScript_Struct_dtor(p);
         delete p;
@@ -1202,15 +1202,15 @@ void BSTScatterTableDefaultKVStorage_dtor_Struct(Holder* self)
 
 // @f4 0x14275ba40
 namespace ns_BSTScatterTableEntry_dtor_Stack {
-struct RefCounted
+struct Stack
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct Reference
 {
     uint8_t unknown000[8];
-    RefCounted* object;
+    Stack* object;
     uint64_t unknown010;
 };
 
@@ -1219,17 +1219,17 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 
 extern "C" long _InterlockedDecrement(long* addend);
 
-void BSScript_Stack_dtor(RefCounted* object);
+void BSScript_Stack_dtor(Stack* object);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
 void BSTScatterTableEntry_dtor_Stack(Reference* reference)
 {
-    RefCounted* object = reference->object;
+    Stack* object = reference->object;
     reference->unknown010 = 0;
     if (object != NULL)
     {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
         {
             BSScript_Stack_dtor(object);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1259,7 +1259,7 @@ public:
 };
 
 // A reference-counted object.  src: reasoned name
-struct RefObject
+struct ScriptNode
 {
     volatile long m_uRefCount;  // 0x00
 };
@@ -1267,14 +1267,14 @@ struct RefObject
 // The object being destroyed.  src: reasoned name
 struct Derived : BSFixedString
 {
-    RefObject* m_pRef;   // 0x08
+    ScriptNode* m_pRef;   // 0x08
     uint64_t m_uField10; // 0x10
 };
 
 // src: reasoned name — releases the stored reference and the base string.
 void BSTScatterTableEntry_dtor_ScriptNode(Derived* self)
 {
-    RefObject* ref = self->m_pRef;
+    ScriptNode* ref = self->m_pRef;
     self->m_uField10 = 0;
 
     if (ref)
@@ -1298,21 +1298,21 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-struct Shared {
+struct Array {
     long references;  // 00
 };
 struct Holder {
     char pad00[8];
-    Shared* shared;  // 08
+    Array* shared;  // 08
     char pad10[8];
     void* extra;               // 18
 };
-void BSScript_Array_dtor(Shared* object);
+void BSScript_Array_dtor(Array* object);
 
 // Clears +0x18 and drops the holder's reference; on the last one destroys the object and frees it on the engine heap.
 void BSTScatterTableEntry_dtor_VirtualMachine(Holder* holder)
 {
-    Shared* object = holder->shared;
+    Array* object = holder->shared;
     holder->extra = 0;
     if (object && _InterlockedDecrement(&object->references) == 0) {
         BSScript_Array_dtor(object);
@@ -1343,7 +1343,7 @@ struct SharedMap {
     uint64_t unk00;
 };
 
-struct SharedMapBlock {
+struct EventRelay {
     volatile long refCount;
     uint32_t unk04;
     uint64_t unk08;
@@ -1352,13 +1352,13 @@ struct SharedMapBlock {
 
 struct SharedMapHandle {
     uint64_t unk00;
-    SharedMapBlock* block;
+    EventRelay* block;
     uint64_t cursor;
 };
 
 void BSTScatterTableEntry_dtor_EventRelay(SharedMapHandle* handle)
 {
-    SharedMapBlock* block = handle->block;
+    EventRelay* block = handle->block;
     handle->cursor = 0;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
         BSTScatterTableBase_KillTable_TargetList(&block->map, BSTScatterTableKernel_NoOpFunctor_TargetList, true);
@@ -1403,7 +1403,7 @@ extern "C" void BSTScatterTableEntry_dtor_uint64_Object(Cls* self)
 
 // @f4 0x14275bc80
 namespace ns_BSTScatterTableEntry_dtor_Struct {
-struct SharedStorage
+struct Struct
 {
     long references;
 };
@@ -1411,7 +1411,7 @@ struct SharedStorage
 struct SharedResource
 {
     void* owner;
-    SharedStorage* storage;
+    Struct* storage;
     void* view;
 };
 
@@ -1419,13 +1419,13 @@ struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSScript_Struct_dtor(SharedStorage* storage);
+void BSScript_Struct_dtor(Struct* storage);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void BSTScatterTableEntry_dtor_Struct(SharedResource* resource)
 {
-    SharedStorage* storage = resource->storage;
+    Struct* storage = resource->storage;
     resource->view = 0;
     if (storage && !_InterlockedDecrement(&storage->references))
     {
@@ -1497,14 +1497,14 @@ void BlockPool::BSTScrapSet_dtor()
 
 // @f4 0x14275bf10
 namespace ns_BSTSmartPointer_dtor_BSScript_EventRelay {
-struct BSTSmartPointer_dtor_BSScript_EventRelay_Object {
+struct EventRelay {
     volatile long refCount;
     uint8_t reserved[0xc];
     uint8_t member[1];
 };
 
 struct BSTSmartPointer_dtor_BSScript_EventRelay_Pointer {
-    BSTSmartPointer_dtor_BSScript_EventRelay_Object* object;
+    EventRelay* object;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_TargetList();
@@ -1518,7 +1518,7 @@ extern char MemoryManager_Instance_cbuffer;
 // Drops a reference; at zero runs the member cleanup and frees the object through the pool.
 void BSTSmartPointer_dtor_BSScript_EventRelay(BSTSmartPointer_dtor_BSScript_EventRelay_Pointer* pointer)
 {
-    BSTSmartPointer_dtor_BSScript_EventRelay_Object* object = pointer->object;
+    EventRelay* object = pointer->object;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         BSTScatterTableBase_KillTable_TargetList(object->member, BSTScatterTableKernel_NoOpFunctor_TargetList, true);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1532,13 +1532,13 @@ void BSTSmartPointer_dtor_BSScript_EventRelay(BSTSmartPointer_dtor_BSScript_Even
 // @f4 0x14275bf70
 namespace ns_BSTSmartPointer_dtor_ScriptNode {
 // A reference-counted payload; the count occupies the first word.
-struct RefCounted {
-    long refCount;
+struct ScriptNode {
+    long uiRefCount;
 };
 
 // A counted handle holding a pointer to the payload at offset zero.
 struct CountedHandle {
-    RefCounted* ptr;
+    ScriptNode* ptr;
 };
 
 extern "C" {
@@ -1551,10 +1551,10 @@ extern int MemoryManager_Instance_cbuffer;
 
 extern "C" void BSTSmartPointer_dtor_ScriptNode(CountedHandle* handle)
 {
-    RefCounted* obj = handle->ptr;
+    ScriptNode* obj = handle->ptr;
     if (!obj)
         return;
-    if (_InterlockedDecrement(&obj->refCount) != 0)
+    if (_InterlockedDecrement(&obj->uiRefCount) != 0)
         return;
 
     BSScript_Internal_ScriptNode_dtor(obj);
@@ -1567,16 +1567,16 @@ extern "C" void BSTSmartPointer_dtor_ScriptNode(CountedHandle* handle)
 // @f4 0x14275bfd0
 namespace ns_BSTSmartPointer_dtor_TargetList {
 
-struct RefCounted
+struct TargetList
 {
-    long refCount;
+    long uiRefCount;
     uint8_t unknown004[0xC];
     uint8_t unknown010;
 };
 
 struct Reference
 {
-    RefCounted* object;
+    TargetList* object;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1591,10 +1591,10 @@ void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
 void BSTSmartPointer_dtor_TargetList(Reference* reference)
 {
-    RefCounted* object = reference->object;
+    TargetList* object = reference->object;
     if (object == NULL)
         return;
-    if (_InterlockedDecrement(&object->refCount) != 0)
+    if (_InterlockedDecrement(&object->uiRefCount) != 0)
         return;
     BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy_address, true);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -1606,18 +1606,18 @@ void BSTSmartPointer_dtor_TargetList(Reference* reference)
 // @f4 0x14275c050
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0333d019_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_0333d019_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1631,18 +1631,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_0333d019_dtor()
 // @f4 0x14275c070
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_03937cd3_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_03937cd3_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1656,18 +1656,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_03937cd3_dtor()
 // @f4 0x14275c090
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_09405778_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_09405778_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1681,18 +1681,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_09405778_dtor()
 // @f4 0x14275c0b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_19622272_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_19622272_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1706,18 +1706,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_19622272_dtor()
 // @f4 0x14275c0d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_199e09d3_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_199e09d3_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1731,18 +1731,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_199e09d3_dtor()
 // @f4 0x14275c0f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1bea699f_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_1bea699f_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1756,18 +1756,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_1bea699f_dtor()
 // @f4 0x14275c110
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_305d2cc5_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_305d2cc5_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1781,18 +1781,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_305d2cc5_dtor()
 // @f4 0x14275c130
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_313bb608_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_313bb608_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1806,18 +1806,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_313bb608_dtor()
 // @f4 0x14275c150
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3176f3e9_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_3176f3e9_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1831,18 +1831,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_3176f3e9_dtor()
 // @f4 0x14275c170
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37f8c676_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_37f8c676_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1856,18 +1856,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_37f8c676_dtor()
 // @f4 0x14275c190
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a565003_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_3a565003_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1881,18 +1881,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_3a565003_dtor()
 // @f4 0x14275c1b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_42ad8da0_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_42ad8da0_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1906,18 +1906,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_42ad8da0_dtor()
 // @f4 0x14275c1d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_48fecc7c_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_48fecc7c_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1931,18 +1931,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_48fecc7c_dtor()
 // @f4 0x14275c1f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_523ce1a6_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_523ce1a6_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1956,18 +1956,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_523ce1a6_dtor()
 // @f4 0x14275c210
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5b5da570_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_5b5da570_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1981,18 +1981,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_5b5da570_dtor()
 // @f4 0x14275c230
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_60beb8b8_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_60beb8b8_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2006,18 +2006,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_60beb8b8_dtor()
 // @f4 0x14275c250
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_616ebea3_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_616ebea3_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2031,18 +2031,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_616ebea3_dtor()
 // @f4 0x14275c270
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_65ce5eb2_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_65ce5eb2_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2056,18 +2056,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_65ce5eb2_dtor()
 // @f4 0x14275c290
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_6c614d21_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_6c614d21_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2081,18 +2081,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_6c614d21_dtor()
 // @f4 0x14275c2b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_94a0b9b0_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_94a0b9b0_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2106,18 +2106,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_94a0b9b0_dtor()
 // @f4 0x14275c2d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_727d175a_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_727d175a_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2131,18 +2131,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_727d175a_dtor()
 // @f4 0x14275c2f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7aa398cd_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_7aa398cd_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2156,18 +2156,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_7aa398cd_dtor()
 // @f4 0x14275c310
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7ae6587c_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_7ae6587c_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2181,18 +2181,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_7ae6587c_dtor()
 // @f4 0x14275c330
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7d3df9f8_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_7d3df9f8_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2206,18 +2206,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_7d3df9f8_dtor()
 // @f4 0x14275c350
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_82258dc9_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_82258dc9_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2231,18 +2231,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_82258dc9_dtor()
 // @f4 0x14275c370
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_86ddea8a_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_86ddea8a_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2256,18 +2256,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_86ddea8a_dtor()
 // @f4 0x14275c390
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_897dc3f8_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_897dc3f8_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2281,18 +2281,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_897dc3f8_dtor()
 // @f4 0x14275c3b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8e322d14_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_8e322d14_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2306,18 +2306,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_8e322d14_dtor()
 // @f4 0x14275c3d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9455d53f_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_9455d53f_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2331,18 +2331,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_9455d53f_dtor()
 // @f4 0x14275c3f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9605dbb6_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_9605dbb6_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2356,18 +2356,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_9605dbb6_dtor()
 // @f4 0x14275c410
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9c72b51f_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_9c72b51f_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2381,18 +2381,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_9c72b51f_dtor()
 // @f4 0x14275c430
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_be3baeb0_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_be3baeb0_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2406,18 +2406,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_be3baeb0_dtor()
 // @f4 0x14275c450
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c87d990e_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_c87d990e_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2431,18 +2431,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_c87d990e_dtor()
 // @f4 0x14275c470
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d269bb3c_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_d269bb3c_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2456,18 +2456,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_d269bb3c_dtor()
 // @f4 0x14275c490
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d3213256_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_d3213256_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2481,18 +2481,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_d3213256_dtor()
 // @f4 0x14275c4b0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ece9c0d9_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_ece9c0d9_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2506,18 +2506,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_ece9c0d9_dtor()
 // @f4 0x14275c4d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f8b52b4d_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_f8b52b4d_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2531,18 +2531,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_f8b52b4d_dtor()
 // @f4 0x14275c4f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_fb99de77_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_fb99de77_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2635,11 +2635,11 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct AttachedScript {
     uint64_t flags;
 };
 
-extern "C" void BSScript_Internal_AttachedScript_dtor(Cls* self)
+extern "C" void BSScript_Internal_AttachedScript_dtor(AttachedScript* self)
 {
     self->flags &= 0xFFFFFFFFFFFFFFFEULL;
     void* rbx = reinterpret_cast<void*>(self->flags);
@@ -2659,7 +2659,7 @@ extern "C" void BSScript_Internal_AttachedScript_dtor(Cls* self)
 
 // @f4 0x14275c670
 namespace ns_BSScript_Internal_BuildReloadListFunctor_dtor {
-struct Object {
+struct BuildReloadListFunctor {
     char pad00[0x18];
     char list[0x28];   // 18
     char table[1];     // 40
@@ -2669,7 +2669,7 @@ void BSTScatterTableBase_KillTable_ScriptNode(void* table, void (*visitor)(), bo
 void BSTBTreePolicy_dtor_BSFixedString_BSTScrapSet(void* list);
 
 // Visits the table at +0x40 with BSTScatterTableKernel_NoOpFunctor_ScriptNode, then runs BSTBTreePolicy_dtor_BSFixedString_BSTScrapSet on the list at +0x18.
-void BSScript_Internal_BuildReloadListFunctor_dtor(Object* object)
+void BSScript_Internal_BuildReloadListFunctor_dtor(BuildReloadListFunctor* object)
 {
     BSTScatterTableBase_KillTable_ScriptNode(object->table, BSTScatterTableKernel_NoOpFunctor_ScriptNode, true);
     BSTBTreePolicy_dtor_BSFixedString_BSTScrapSet(object->list);
@@ -2691,7 +2691,7 @@ void BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Clear(BSScr
 void BSTArrayBase_dtor(BSScript_Internal_DeadlockedStacksCollectionFunctor_dtor_Other* other);
 
 // Reasoned: shuts down the part (0x08) and then the other part (0x20).
-struct BSScript_Internal_DeadlockedStacksCollectionFunctor_dtor_Object
+struct DeadlockedStacksCollectionFunctor
 {
     void BSScript_Internal_DeadlockedStacksCollectionFunctor_dtor();
 
@@ -2699,7 +2699,7 @@ struct BSScript_Internal_DeadlockedStacksCollectionFunctor_dtor_Object
     BSScript_Internal_DeadlockedStacksCollectionFunctor_dtor_Part  part;  // 0x08
 };
 
-void BSScript_Internal_DeadlockedStacksCollectionFunctor_dtor_Object::BSScript_Internal_DeadlockedStacksCollectionFunctor_dtor()
+void DeadlockedStacksCollectionFunctor::BSScript_Internal_DeadlockedStacksCollectionFunctor_dtor()
 {
     BSScript_Internal_DeadlockedStacksCollectionFunctor_dtor_Part* p = &part;
     BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Clear(p, true);
@@ -2757,11 +2757,11 @@ void BSTBTreePolicy_EntryAccum_dtor_BSTSmartPointer(void** holder)
 
 // @f4 0x14275c820
 namespace ns_BSScript_Internal_FunctionMessage_dtor {
-struct Object;
+struct FunctionMessage;
 class Type1_10;
 struct Type2_8;
 
-struct Object
+struct FunctionMessage
 {
 	char pad00[0x8];
 	Type2_8* p8;
@@ -2786,7 +2786,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void BSScript_Stack_dtor(Type2_8*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSScript_Internal_FunctionMessage_dtor(Object* apThis)
+void BSScript_Internal_FunctionMessage_dtor(FunctionMessage* apThis)
 {
 	Type1_10* p102 = apThis->p10;
 	if (p102)
@@ -2867,21 +2867,21 @@ void BSScript_Internal_VirtualMachine_QueuedUnbindRefs_dtor(void** holder)
 
 // @f4 0x14275cad0
 namespace ns_BSScript_Internal_RawFuncCallQuery_dtor {
-struct Object;
+struct RawFuncCallQuery;
 struct Object2;
 
-struct Object
+struct RawFuncCallQuery
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    Object2* m18; // +0x18
+    Object2* pObjType; // +0x18
     unsigned char m20; // +0x20
     uint8_t pad21[0x7];
     unsigned char m28; // +0x28
     uint8_t pad29[0xf];
-    void* m38; // +0x38
+    void* kArgs_pBuffer; // +0x38
     uint8_t pad40[0x8];
-    int m48; // +0x48
+    int kArgs_iSize; // +0x48
 };
 
 struct Object2
@@ -2898,16 +2898,16 @@ void BSTArrayHeapAllocator_dtor(void*);
 void BSFixedString_dtor(void*);
 void BSScript_Variable_Cleanup(void*);
 
-void* BSScript_Internal_RawFuncCallQuery_dtor(Object* apArg1)
+void* BSScript_Internal_RawFuncCallQuery_dtor(RawFuncCallQuery* apArg1)
 {
-    void* value8 = apArg1->m38;
-    if (apArg1->m38 != 0)
+    void* value8 = apArg1->kArgs_pBuffer;
+    if (apArg1->kArgs_pBuffer != 0)
     {
-        void* value6 = apArg1->m38;
-        if (apArg1->m48 != 0)
+        void* value6 = apArg1->kArgs_pBuffer;
+        if (apArg1->kArgs_iSize != 0)
         {
-            void* value = apArg1->m38;
-            int value2 = apArg1->m48;
+            void* value = apArg1->kArgs_pBuffer;
+            int value2 = apArg1->kArgs_iSize;
             void* cur = value;
             unsigned __int64 cur2 = (unsigned int)value2;
             do
@@ -2918,19 +2918,19 @@ void* BSScript_Internal_RawFuncCallQuery_dtor(Object* apArg1)
             } while ((cur2) != 0);
             value6 = cur;
         }
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m38);
-        apArg1->m48 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->kArgs_pBuffer);
+        apArg1->kArgs_iSize = 0;
         value8 = value6;
     }
-    BSTArrayBase_dtor(&apArg1->m48);
-    BSTArrayHeapAllocator_dtor(&apArg1->m38);
+    BSTArrayBase_dtor(&apArg1->kArgs_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->kArgs_pBuffer);
     BSScript_Variable_Cleanup(&apArg1->m28);
     BSFixedString_dtor(&apArg1->m20);
-    Object2* hoist0 = apArg1->m18;
+    Object2* hoist0 = apArg1->pObjType;
     if (hoist0 != 0)
     {
         Object2* value13 = hoist0;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m8) == 0)
+        if (_InterlockedDecrement((long*)&apArg1->pObjType->m8) == 0)
         {
             value13->vf0(1);
         }
@@ -2994,10 +2994,10 @@ Holder::~Holder()
 
 // @f4 0x14275cca0
 namespace ns_BSScript_Internal_WritableStringTable_dtor {
-struct Object;
+struct WritableStringTable;
 struct Object2;
 
-struct Object
+struct WritableStringTable
 {
     void* m0; // +0x0
     Object2* m8; // +0x8
@@ -3018,7 +3018,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* ScrapHeap_Deallocate(void*, void*);
 void* BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(void*);
 
-void BSScript_Internal_WritableStringTable_dtor(Object* apArg1)
+void BSScript_Internal_WritableStringTable_dtor(WritableStringTable* apArg1)
 {
     void* value4 = apArg1->m8;
     if (apArg1->m8 != 0)
@@ -4483,25 +4483,25 @@ namespace ns_BSScript_Internal_RemoveAllEventRelaysFunctor_operator_call {
 // whether it has finished (its two counters at +0x14/+0x18 agree, or there is no object). Always returns 1.
 // Real names unknown.
 
-struct Object
+struct EventRelay
 {
     char unk00[0x14];
-    uint32_t position;   // 14
-    uint32_t end;        // 18
+    uint32_t kEvents_uiSize;   // 14
+    uint32_t kEvents_uiFree;        // 18
 };
 
-void BSScript_Internal_EventRelay_RemoveAllRelays(Object* object, void* value);
+void BSScript_Internal_EventRelay_RemoveAllRelays(EventRelay* object, void* value);
 
 struct Context
 {
     void* value;   // 00
 };
 
-int32_t BSScript_Internal_RemoveAllEventRelaysFunctor_operator_call(Context* context, void* unused, Object** object, bool* done)
+int32_t BSScript_Internal_RemoveAllEventRelaysFunctor_operator_call(Context* context, void* unused, EventRelay** object, bool* done)
 {
     if (*object) {
         BSScript_Internal_EventRelay_RemoveAllRelays(*object, context->value);
-        if (*object && (*object)->position - (*object)->end != 0) {
+        if (*object && (*object)->kEvents_uiSize - (*object)->kEvents_uiFree != 0) {
             *done = false;
             return 1;
         }
@@ -5470,17 +5470,17 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TargetList(void* apArg1, int apA
 // @f4 0x14275fba0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_VirtualMachine {
 struct Object;
-struct Object2;
+struct Array;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    Array* m8; // +0x8
     uint8_t pad10[0x8];
     void* m18; // +0x18
 };
 
-struct Object2
+struct Array
 {
     int m0; // +0x0
 };
@@ -5494,7 +5494,7 @@ void* BSScript_Array_dtor(void*, int);
 
 Object* BSTScatterTableEntry_scalar_deleting_dtor_VirtualMachine(Object* apArg1, int apArg2)
 {
-    Object2* value = apArg1->m8;
+    Array* value = apArg1->m8;
     apArg1->m18 = 0;
     if (value != 0)
     {
@@ -5669,13 +5669,13 @@ Object* BSTScatterTableEntry_scalar_deleting_dtor_uint64_Object(Object* apArg1, 
 
 // @f4 0x14275fdd0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Struct {
-struct SharedBlock {
-    long refCount;
+struct Struct {
+    long uiRefCount;
 };
 
 struct OwnedBlock {
     void* field_00;
-    SharedBlock* block;
+    Struct* block;
     void* field_10;
 };
 
@@ -5684,16 +5684,16 @@ struct HeapManager;
 extern int MemoryManager_Instance_uiinitFence;
 extern HeapManager MemoryManager_Instance_cbuffer;
 
-void BSScript_Struct_dtor(SharedBlock* block);
+void BSScript_Struct_dtor(Struct* block);
 void MemoryManager_UpdateInitState(HeapManager* heap, int* initState);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, int alignment);
 
 OwnedBlock* BSTScatterTableEntry_scalar_deleting_dtor_Struct(OwnedBlock* object, unsigned int flags)
 {
-    SharedBlock* block = object->block;
+    Struct* block = object->block;
     object->field_10 = 0;
     if (block) {
-        if (_InterlockedDecrement(&block->refCount) == 0) {
+        if (_InterlockedDecrement(&block->uiRefCount) == 0) {
             BSScript_Struct_dtor(block);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5756,16 +5756,16 @@ UInt64UInt64Entry* UInt64UInt64Entry::BSTScatterTableEntry_scalar_deleting_dtor_
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_ObjectTypeInfo {
 // src: modding community (BSIntrusiveRefCounted: a reference count at +8 of an object deleted through its virtual
 // destructor when the count reaches zero)
-class IntrusiveCountedObject {
+class ObjectTypeInfo {
 public:
-    virtual ~IntrusiveCountedObject();
+    virtual ~ObjectTypeInfo();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // src: modding community (BSTSmartPointer with the intrusive reference count: one counted reference)
 struct IntrusiveCountedPointer {
-    IntrusiveCountedObject* object;
+    ObjectTypeInfo* object;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -5778,8 +5778,8 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // memory to the engine heap when bit 0 of flags is set.
 IntrusiveCountedPointer* BSTSmartPointer_scalar_deleting_dtor_ObjectTypeInfo(IntrusiveCountedPointer* holder, uint32_t flags)
 {
-    IntrusiveCountedObject* object = holder->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    ObjectTypeInfo* object = holder->object;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         delete object;
     }
     if (flags & 1) {
@@ -7267,17 +7267,17 @@ void MemoryManager_Deallocate(void*, void*, bool);
 int BSScript_Object_DecRef(void* object);
 void BSScript_Object_dtor(void* object);
 
-struct Holder
+struct AttachedScript
 {
-    uint64_t value;
+    uint64_t uiPtrAndFlagsStorage;
 };
 
-Holder* BSScript_Internal_AttachedScript_scalar_deleting_dtor(Holder* holder, int flags)
+AttachedScript* BSScript_Internal_AttachedScript_scalar_deleting_dtor(AttachedScript* holder, int flags)
 {
-    holder->value &= ~(uint64_t)1;
-    void* object = (void*)holder->value;
+    holder->uiPtrAndFlagsStorage &= ~(uint64_t)1;
+    void* object = (void*)holder->uiPtrAndFlagsStorage;
     int flagBits = flags;
-    Holder* self = holder;
+    AttachedScript* self = holder;
 
     if (object != 0)
     {
@@ -7338,7 +7338,7 @@ extern "C" Cls* BSTScrapSet_Entry_scalar_deleting_dtor_BSTSmartPointer(Cls* self
 
 // @f4 0x1427612e0
 namespace ns_BSScript_Internal_EventRelay_scalar_deleting_dtor {
-struct ManagedObject {
+struct EventRelay {
     uint8_t header[0x10];
     uint8_t members[0x10];
 };
@@ -7351,7 +7351,7 @@ void BSTScatterTableBase_KillTable_TargetList(void* members, void (*destroy)(voi
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
-void* BSScript_Internal_EventRelay_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
+void* BSScript_Internal_EventRelay_scalar_deleting_dtor(EventRelay* object, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_TargetList(object->members, BSTScatterTableKernel_NoOpFunctor_TargetList, true);
     if (flags & 1) {
@@ -7470,11 +7470,11 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct QueuedUnbindRefs {
     void* ptr;
 };
 
-extern "C" Cls* BSScript_Internal_VirtualMachine_QueuedUnbindRefs_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" QueuedUnbindRefs* BSScript_Internal_VirtualMachine_QueuedUnbindRefs_scalar_deleting_dtor(QueuedUnbindRefs* self, uint32_t flags)
 {
     void* p = self->ptr;
     if (p != nullptr) {
@@ -7567,7 +7567,7 @@ void* BSScript_Internal_SuspendedStack_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x142761680
 namespace ns_BSScript_Internal_EventRelay_TargetList_scalar_deleting_dtor {
-struct ManagedObject {
+struct TargetList {
     uint8_t header[0x10];
     uint8_t members[0x10];
 };
@@ -7580,7 +7580,7 @@ void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* members, vo
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
-void* BSScript_Internal_EventRelay_TargetList_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
+void* BSScript_Internal_EventRelay_TargetList_scalar_deleting_dtor(TargetList* object, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(object->members, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
     if (flags & 1) {
@@ -7698,10 +7698,10 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSScript_Intern
 // @f4 0x1427618b0
 namespace ns_BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine {
 struct Object;
-struct Arg1;
+struct FunctionMessage;
 struct Elem2_0;
-struct Type3_8;
-struct Type4_10;
+struct Stack;
+struct IFuncCallQuery;
 
 struct Object
 {
@@ -7709,34 +7709,34 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct FunctionMessage
 {
 	unsigned int u0;
 	char pad04[0x4];
-	Type3_8* p8;
-	Type4_10* p10;
+	Stack* p8;
+	IFuncCallQuery* p10;
 };
 
 struct Elem2_0
 {
 	unsigned int u0;
 	char pad04[0x4];
-	Type3_8* p8;
-	Type4_10* p10;
+	Stack* p8;
+	IFuncCallQuery* p10;
 };
 
-struct Type3_8
+struct Stack
 {
 	volatile long u0;
 };
 
-struct Type4_10
+struct IFuncCallQuery
 {
 	char pad00[0x8];
 	volatile long u8;
 };
 
-unsigned int BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine(Object* apThis, FunctionMessage* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -7747,13 +7747,13 @@ unsigned int BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Ad
 	{
 	v2->u0 = apArg1->u0;
 	v2->p8 = apArg1->p8;
-	Type3_8* v3 = apArg1->p8;
+	Stack* v3 = apArg1->p8;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u0);
 	}
 	v2->p10 = apArg1->p10;
-	Type4_10* p102 = (Type4_10*)apArg1->p10;
+	IFuncCallQuery* p102 = (IFuncCallQuery*)apArg1->p10;
 	if (p102)
 	{
 	_InterlockedIncrement(&p102->u8);
@@ -7765,11 +7765,11 @@ unsigned int BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Ad
 
 // @f4 0x142761940
 namespace ns_BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine_2 {
-struct SharedName {
+struct Stack {
     volatile long refCount;
 };
 
-struct SharedObject {
+struct IFuncCallQuery {
     uint64_t unk00;
     volatile long refCount;
 };
@@ -7781,7 +7781,7 @@ struct NamePointer {
         }
     }
 
-    SharedName* name;
+    Stack* name;
 };
 
 struct ObjectPointer {
@@ -7791,11 +7791,11 @@ struct ObjectPointer {
         }
     }
 
-    SharedObject* object;
+    IFuncCallQuery* object;
 };
 
-struct Binding {
-    __forceinline Binding(const Binding& other) : id(other.id), name(other.name), object(other.object) {}
+struct FunctionMessage {
+    __forceinline FunctionMessage(const FunctionMessage& other) : id(other.id), name(other.name), object(other.object) {}
 
     uint32_t id;
     uint32_t pad04;
@@ -7804,16 +7804,16 @@ struct Binding {
 };
 
 struct BindingArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine_2(const Binding& value);
+    uint32_t BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine_2(const FunctionMessage& value);
 };
 
 // Appends value; returns its index (or -1).
-uint32_t BindingArray::BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine_2(const Binding& value) {
+uint32_t BindingArray::BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine_2(const FunctionMessage& value) {
     uint32_t cap = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, cap, sizeof(Binding));
+    uint32_t index = AddUninitialized(functor, cap, sizeof(FunctionMessage));
     if (index != 0xffffffff) {
-        new (&static_cast<Binding*>(data)[index]) Binding(value);
+        new (&static_cast<FunctionMessage*>(data)[index]) FunctionMessage(value);
     }
     return index;
 }
@@ -7822,7 +7822,7 @@ uint32_t BindingArray::BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAl
 // @f4 0x1427619d0
 namespace ns_BSTArray_Add_QueuedUnbindRefs {
 struct Object;
-struct Arg1;
+struct QueuedUnbindRefs;
 struct Elem2_0;
 
 struct Object
@@ -7831,7 +7831,7 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct QueuedUnbindRefs
 {
 	unsigned __int64 u0;
 	unsigned int u8;
@@ -7846,7 +7846,7 @@ struct Elem2_0
 
 void BSScript_Object_IncRef(unsigned __int64);
 
-unsigned int BSTArray_Add_QueuedUnbindRefs(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_Add_QueuedUnbindRefs(Object* apThis, QueuedUnbindRefs* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -7870,10 +7870,10 @@ unsigned int BSTArray_Add_QueuedUnbindRefs(Object* apThis, Arg1* apArg1)
 // @f4 0x142761a50
 namespace ns_BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add {
 struct Object;
-struct Arg1;
+struct SuspendedStack;
 struct Elem2_8;
-struct Type3_0;
-struct Type4_8;
+struct Stack;
+struct IFuncCallQuery;
 
 struct Object
 {
@@ -7881,30 +7881,30 @@ struct Object
 	BSTArrayBase k18;
 };
 
-struct Arg1
+struct SuspendedStack
 {
-	Type3_0* p0;
-	Type4_8* p8;
+	Stack* p0;
+	IFuncCallQuery* p8;
 };
 
 struct Elem2_8
 {
-	Type3_0* p0;
-	Type4_8* p8;
+	Stack* p0;
+	IFuncCallQuery* p8;
 };
 
-struct Type3_0
+struct Stack
 {
 	volatile long u0;
 };
 
-struct Type4_8
+struct IFuncCallQuery
 {
 	char pad00[0x8];
 	volatile long u8;
 };
 
-unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add(Object* apThis, SuspendedStack* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
@@ -7916,13 +7916,13 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	Type3_0* v3 = (Type3_0*)apArg1->p0;
+	Stack* v3 = (Stack*)apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u0);
 	}
 	v2->p8 = apArg1->p8;
-	Type4_8* v4 = (Type4_8*)apArg1->p8;
+	IFuncCallQuery* v4 = (IFuncCallQuery*)apArg1->p8;
 	if (v4)
 	{
 	_InterlockedIncrement(&v4->u8);
@@ -7936,10 +7936,10 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add
 // @f4 0x142761ae0
 namespace ns_BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine {
 struct Object;
-struct Arg1;
+struct SuspendedStack;
 struct Elem2_0;
-struct Type3_0;
-struct Type4_8;
+struct Stack;
+struct IFuncCallQuery;
 
 struct Object
 {
@@ -7947,30 +7947,30 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct SuspendedStack
 {
-	Type3_0* p0;
-	Type4_8* p8;
+	Stack* p0;
+	IFuncCallQuery* p8;
 };
 
 struct Elem2_0
 {
-	Type3_0* p0;
-	Type4_8* p8;
+	Stack* p0;
+	IFuncCallQuery* p8;
 };
 
-struct Type3_0
+struct Stack
 {
 	volatile long u0;
 };
 
-struct Type4_8
+struct IFuncCallQuery
 {
 	char pad00[0x8];
 	volatile long u8;
 };
 
-unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine(Object* apThis, SuspendedStack* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -7980,13 +7980,13 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add
 	if (v1)
 	{
 	v1->p0 = apArg1->p0;
-	Type3_0* v3 = apArg1->p0;
+	Stack* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u0);
 	}
 	v1->p8 = apArg1->p8;
-	Type4_8* v4 = (Type4_8*)apArg1->p8;
+	IFuncCallQuery* v4 = (IFuncCallQuery*)apArg1->p8;
 	if (v4)
 	{
 	_InterlockedIncrement(&v4->u8);
@@ -7998,12 +7998,12 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add
 
 // @f4 0x142761b60
 namespace ns_BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine_2 {
-struct RefA
+struct Stack
 {
     volatile long refCount;     // 0x00
 };
 
-struct RefB
+struct IFuncCallQuery
 {
     char pad00[8];
     volatile long refCount;     // 0x08
@@ -8017,7 +8017,7 @@ struct PtrA
             _InterlockedIncrement(&other.p->refCount);
     }
 
-    RefA* p;
+    Stack* p;
 };
 
 struct PtrB
@@ -8028,10 +8028,10 @@ struct PtrB
             _InterlockedIncrement(&other.p->refCount);
     }
 
-    RefB* p;
+    IFuncCallQuery* p;
 };
 
-struct Elem
+struct SuspendedStack
 {
     PtrA a;       // 0x00
     PtrB b;       // 0x08
@@ -8040,20 +8040,20 @@ struct Elem
 class ElemArray : public BSTArrayHeapAllocator
 {
 public:
-    uint32_t BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine_2(const Elem* value);
+    uint32_t BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine_2(const SuspendedStack* value);
 
     BSTArrayBase base;      // 0x10
-    Elem* items() { return (Elem*)data; }
+    SuspendedStack* items() { return (SuspendedStack*)data; }
 };
 
-uint32_t ElemArray::BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine_2(const Elem* value)
+uint32_t ElemArray::BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine_2(const SuspendedStack* value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, capacity, sizeof(Elem));
+    uint32_t index = base.AddUninitialized(functor, capacity, sizeof(SuspendedStack));
     if (index != 0xffffffff)
     {
-        Elem* item = items() + index;
-        new (item) Elem(*value);
+        SuspendedStack* item = items() + index;
+        new (item) SuspendedStack(*value);
     }
     return index;
 }
@@ -8304,30 +8304,30 @@ struct Cls {
     uint32_t count38;
 };
 
-struct RefCounted {
+struct Stack {
     volatile long refCount;
 };
 
-struct RefCounted8 {
+struct IFuncCallQuery {
     uint8_t unk00[8];
     volatile long refCount;
 };
 
-struct Src {
+struct FunctionMessage {
     uint32_t v0;
     uint8_t unk_field_1[4];
-    RefCounted* ptr08;
-    RefCounted8* ptr10;
+    Stack* ptr08;
+    IFuncCallQuery* ptr10;
 };
 
 struct Dst {
     uint32_t v0;
     uint8_t unk_field_2[4];
-    RefCounted* ptr08;
-    RefCounted8* ptr10;
+    Stack* ptr08;
+    IFuncCallQuery* ptr10;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_FunctionMessage(Cls* self, Src* src)
+extern "C" uint32_t BSTObjectArena_Add_FunctionMessage(Cls* self, FunctionMessage* src)
 {
     Dst* dst = static_cast<Dst*>(BSTObjectArena_Reserve_FunctionMessage(self));
     if (dst != nullptr) {
@@ -9724,7 +9724,7 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // An object holding a reference-counted block at +0xa0.
-struct BlockOwner
+struct Stack
 {
     uint64_t unk00[20];
     RefCountedBlock* block;
@@ -9736,7 +9736,7 @@ void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Detaches the held block; the last owner runs its finaliser and hands the
 // block to the default allocator.
-void BSScript_Stack_ClearNext(BlockOwner* owner)
+void BSScript_Stack_ClearNext(Stack* owner)
 {
     RefCountedBlock* object = owner->block;
     if (object == nullptr)
@@ -10152,7 +10152,7 @@ void BSTScatterTableKernel_DestructEntry_BSTSmartPointer_BSScript_ObjectTypeInfo
 // @f4 0x142763db0
 namespace ns_BSTScatterTableKernel_DestructEntry_BSScript_StructTypeInfo_BSTSmartPointerIntrusiveRefCount {
 
-struct ReferencedObject
+struct StructTypeInfo
 {
     virtual void Destroy(uint32_t deletionFlags);
 
@@ -10162,7 +10162,7 @@ struct ReferencedObject
 struct ResourceBinding
 {
     FixedString name;
-    ReferencedObject* resource;
+    StructTypeInfo* resource;
     void* binding;
 };
 
@@ -10171,7 +10171,7 @@ void BSFixedString_dtor(FixedString* name);
 void BSTScatterTableKernel_DestructEntry_BSTSmartPointer_BSScript_StructTypeInfo(ResourceBinding* entry)
 {
     entry->binding = 0;
-    ReferencedObject* resource = entry->resource;
+    StructTypeInfo* resource = entry->resource;
     if (resource && !_InterlockedDecrement(&resource->references))
         resource->Destroy(1);
     return BSFixedString_dtor(&entry->name);
@@ -12041,28 +12041,28 @@ bool BSTScatterTableBase_GetAtImpl_uint64_BSTScatterTableHeapAllocator(HashTable
 
 // @f4 0x142765530
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0333d019_GetErrorMsg {
-struct ScriptString
+struct BSFixedString
 {
-    void* data;
+    void* pData;
 };
 
 struct MessageSource
 {
     void* unk00;
     void*** context;
-    ScriptString message;
+    BSFixedString message;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_0333d019_GetErrorMsg(void* output);
 };
 
-extern ScriptString BSFixedString_QEmptyString_empty; // empty-message sentinel
+extern BSFixedString BSFixedString_QEmptyString_empty; // empty-message sentinel
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;     // initialisation guard of the sentinel
 extern const char str_empty[];
 extern const char str_Stack_too_deep_infinite_recursion_likely[];
 
-void BSFixedString_ctor_char(ScriptString* string, const char* text);
-void BSFixedString_operator_shl(ScriptString* string, const char* text);
-void BSFixedString_operator_assign(void* output, ScriptString* string);
+void BSFixedString_ctor_char(BSFixedString* string, const char* text);
+void BSFixedString_operator_shl(BSFixedString* string, const char* text);
+void BSFixedString_operator_assign(void* output, BSFixedString* string);
 void BSScript_FormatError_Stack(void* sink, const char* format, int32_t level, char* buffer, uint32_t size);
 int atexit_atonexit(void (*callback)());
 void atexit_BSFixedString_QEmptyString_empty();
@@ -12076,7 +12076,7 @@ void MessageSource::BSScript_Internal_CachedErrorMessageImpl_lambda_0333d019_Get
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (message.data == BSFixedString_QEmptyString_empty.data)
+    if (message.pData == BSFixedString_QEmptyString_empty.pData)
     {
         char buffer[0x400];
         BSScript_FormatError_Stack(**context, str_Stack_too_deep_infinite_recursion_likely, 2, buffer, sizeof(buffer));
@@ -12756,9 +12756,9 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_65ce5eb2_GetErrorMsg(Cached
 
 // @f4 0x142766010
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_6c614d21_GetErrorMsg {
-struct ScriptString
+struct BSFixedString
 {
-    void* data;
+    void* pData;
 };
 
 struct LocalizationService;
@@ -12767,23 +12767,23 @@ struct MessageSource
 {
     void* dispatch;
     LocalizationService*** context;
-    ScriptString message;
+    BSFixedString message;
 
-    ScriptString* BSScript_Internal_CachedErrorMessageImpl_lambda_6c614d21_GetErrorMsg(ScriptString* output);
+    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_6c614d21_GetErrorMsg(BSFixedString* output);
 };
 
-extern ScriptString BSFixedString_QEmptyString_empty; // empty-message sentinel
+extern BSFixedString BSFixedString_QEmptyString_empty; // empty-message sentinel
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;     // initialisation guard of the sentinel
 
-void BSFixedString_ctor_char(ScriptString* string, const char* text);
-void BSFixedString_operator_shl(ScriptString* string, const char* text);
-ScriptString* BSFixedString_operator_assign(ScriptString* output, const ScriptString* string);
+void BSFixedString_ctor_char(BSFixedString* string, const char* text);
+void BSFixedString_operator_shl(BSFixedString* string, const char* text);
+BSFixedString* BSFixedString_operator_assign(BSFixedString* output, const BSFixedString* string);
 void BSScript_FormatError_Stack(LocalizationService* localization, const char* source, uint32_t options, char* destination, uint32_t capacity);
 int atexit_atonexit(void (*callback)());
 void atexit_BSFixedString_QEmptyString_empty();
 
 // Returns the cached message, formatting it on first use.
-ScriptString* MessageSource::BSScript_Internal_CachedErrorMessageImpl_lambda_6c614d21_GetErrorMsg(ScriptString* output)
+BSFixedString* MessageSource::BSScript_Internal_CachedErrorMessageImpl_lambda_6c614d21_GetErrorMsg(BSFixedString* output)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -12791,7 +12791,7 @@ ScriptString* MessageSource::BSScript_Internal_CachedErrorMessageImpl_lambda_6c6
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (message.data == BSFixedString_QEmptyString_empty.data)
+    if (message.pData == BSFixedString_QEmptyString_empty.pData)
     {
         char buffer[0x400];
         BSScript_FormatError_Stack(**context, "Unable to obtain function call information - returning None", 2, buffer, sizeof(buffer));
@@ -13026,9 +13026,9 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_82258dc9_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_86ddea8a_GetErrorMsg {
 struct LocalObject;
 
-struct String
+struct BSFixedString
 {
-    const char* data;
+    const char* pData;
 };
 
 struct SubObject
@@ -13040,7 +13040,7 @@ struct Object
 {
     uint64_t unk00;
     SubObject* sub;
-    String name;
+    BSFixedString name;
 };
 
 struct FormatBuffer
@@ -13075,7 +13075,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_86ddea8a_GetErrorMsg(Object
         atexit_atonexit(reinterpret_cast<uint64_t*>(&atexit_BSFixedString_QEmptyString_empty_address));
     }
 
-    if (object->name.data == *(const char**)reinterpret_cast<uint64_t*>(&BSFixedString_QEmptyString_empty))
+    if (object->name.pData == *(const char**)reinterpret_cast<uint64_t*>(&BSFixedString_QEmptyString_empty))
     {
         FormatBuffer buffer;
         buffer.result = 0;
@@ -13657,20 +13657,20 @@ extern "C" void BSFixedString_operator_assign(void* a, void* b);
 extern "C" void BSScript_Variable_Assign(void* a, void* b);
 extern "C" void BSTArray_CopyTo_BSScriptInternalVirtualMachine(void* a, void* b);
 
-struct Cls {
+struct RawFuncCallQuery {
     uint8_t unk00[0x10];
-    uint32_t unk10;
+    uint32_t eCallType;
     uint8_t unk14[4];
-    void* unk18;
+    void* pObjType;
     uint8_t unk20[8];
     uint8_t unk28[0x10];
     uint8_t unk38[8];
 };
 
-extern "C" bool BSScript_Internal_RawFuncCallQuery_GetFunctionCallInfo(Cls* self, uint32_t* out, void** slot, void* arsName, void* arkSelf, void* arkArguments)
+extern "C" bool BSScript_Internal_RawFuncCallQuery_GetFunctionCallInfo(RawFuncCallQuery* self, uint32_t* out, void** slot, void* arsName, void* arkSelf, void* arkArguments)
 {
-    *out = self->unk10;
-    void* rax = self->unk18;
+    *out = self->eCallType;
+    void* rax = self->pObjType;
     void* rcx = *slot;
     if (rax != rcx) {
         if (rax != nullptr) {

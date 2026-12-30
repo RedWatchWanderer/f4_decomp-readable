@@ -64,7 +64,7 @@ bool ArrowProjectile_lambda_4b841932_operator_call(void* context, Entry** item)
 
 // @f4 0x140fa2030
 namespace ns_ArrowProjectile_ctor {
-struct Object
+struct ArrowProjectile
 {
 	void** pVtable;
 	char pad08[0x12];
@@ -82,7 +82,7 @@ struct Object
 	unsigned __int64 u2c0;
 };
 extern void* ArrowProjectile_vftable_TESForm[];
-void MissileProjectile_ctor(Object* apThis);
+void MissileProjectile_ctor(ArrowProjectile* apThis);
 extern void* ArrowProjectile_vftable_BSHandleRefObject[];
 extern void* ArrowProjectile_vftable_BSActiveGraphIfInactiveEvent[];
 extern void* ArrowProjectile_vftable_BSAnimationGraphEvent[];
@@ -91,7 +91,7 @@ extern void* ArrowProjectile_vftable_IAnimationGraphManagerHolder[];
 extern void* ArrowProjectile_vftable_IKeywordFormBase[];
 extern void* ArrowProjectile_vftable_ActorValueOwner[];
 
-Object* ArrowProjectile_ctor(Object* apThis)
+ArrowProjectile* ArrowProjectile_ctor(ArrowProjectile* apThis)
 {
 	MissileProjectile_ctor(apThis);
 	apThis->pVtable = ArrowProjectile_vftable_TESForm;
@@ -421,29 +421,29 @@ bool ArrowProjectile::ArrowProjectile_ShouldBeLimited() const
 // @f4 0x140fa23e0
 namespace ns_ArrowProjectile_PostLoad3D {
 // src: RTTI (.?AVArrowProjectile@@, a Projectile); fields from this function
-struct ArrowProjectileHitView {
+struct ArrowProjectile {
     uint8_t unk000[0x260];
-    uint64_t flags;      // 260 (bit 22 skips the check, bit 18 is set by it)
+    uint64_t uiFlags;      // 260 (bit 22 skips the check, bit 18 is set by it)
 
-    bool TestFlag(uint32_t bit) const throw() { return (flags >> bit) & 1; }
+    bool TestFlag(uint32_t bit) const throw() { return (uiFlags >> bit) & 1; }
 };
 
 // src: reasoned layout from this function: the object hit (slot 4 gives the value passed on)
-class ArrowHitObject {
+class NiAVObject {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void* v04();
 };
 
 extern float fArrowMinSpeedForTrails_uValue_str;  // the threshold
-void Projectile_PostLoad3D(ArrowProjectileHitView* arrow, ArrowHitObject* object);  // the base projectile's step
+void Projectile_PostLoad3D(ArrowProjectile* arrow, NiAVObject* object);  // the base projectile's step
 void TESObjectREFR_CullAddonNodes(void* value, bool flag);                                 // applied to the hit object's value
-float Projectile_GetSpeed(ArrowProjectileHitView* arrow);                          // the value compared with the threshold
+float Projectile_GetSpeed(ArrowProjectile* arrow);                          // the value compared with the threshold
 
 // src: RTTI (slot 206 of ArrowProjectile's vtable); the function's name is not known. Runs the base step; for a hit
 // object, applies TESObjectREFR_CullAddonNodes to its slot-4 value and, unless flag bit 22 is set, sets bit 18 when Projectile_GetSpeed
 // reaches the threshold.
-void ArrowProjectile_PostLoad3D(ArrowProjectileHitView* arrow, ArrowHitObject* object)
+void ArrowProjectile_PostLoad3D(ArrowProjectile* arrow, NiAVObject* object)
 {
     Projectile_PostLoad3D(arrow, object);
     if (object) {
@@ -451,7 +451,7 @@ void ArrowProjectile_PostLoad3D(ArrowProjectileHitView* arrow, ArrowHitObject* o
         if (!arrow->TestFlag(22)) {
             float threshold = fArrowMinSpeedForTrails_uValue_str;
             if (Projectile_GetSpeed(arrow) >= threshold) {
-                arrow->flags |= 0x40000;
+                arrow->uiFlags |= 0x40000;
             }
         }
     }

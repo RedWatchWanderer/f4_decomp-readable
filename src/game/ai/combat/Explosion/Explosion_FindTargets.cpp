@@ -81,21 +81,21 @@ struct hknpClosestPointsQuery {
     uint64_t u30;
 };
 
-struct hknpQueryResult {
+struct hknpCollisionResult {
     __m128 a;
     __m128 b;
-    uint32_t fraction;
+    uint32_t m_fraction;
     uint32_t c24;
-    uint32_t c28;
-    uint16_t c2c;
-    uint32_t c30;
-    uint32_t c34;
-    uint64_t c38;
-    int bodyId;
-    uint16_t c44;
-    uint32_t c48;
-    uint32_t c4c;
-    uint64_t c50;
+    uint32_t m_queryBodyInfo_m_bodyId;
+    uint16_t m_queryBodyInfo_m_shapeMaterialId;
+    uint32_t m_queryBodyInfo_m_shapeKey;
+    uint32_t m_queryBodyInfo_m_shapeCollisionFilterInfo;
+    uint64_t m_queryBodyInfo_m_shapeUserData;
+    int m_hitBodyInfo_m_bodyId;
+    uint16_t m_hitBodyInfo_m_shapeMaterialId;
+    uint32_t m_hitBodyInfo_m_shapeKey;
+    uint32_t m_hitBodyInfo_m_shapeCollisionFilterInfo;
+    uint64_t m_hitBodyInfo_m_shapeUserData;
     uint64_t c58;
 };
 
@@ -108,16 +108,16 @@ public:
 
 class hknpAllHitsCollector : public hknpCollisionQueryCollector {
 public:
-    hknpQueryResult* hits;
+    hknpCollisionResult* hits;
     int numHits;
     int capacity;
-    hknpQueryResult storage[10];
+    hknpCollisionResult storage[10];
     virtual void vc1();
     virtual void reset();
     virtual void addHit();
     virtual void hasHit();
     virtual int getNumHits();
-    virtual hknpQueryResult* getHits();
+    virtual hknpCollisionResult* getHits();
     void sortHits();
 };
 class hknpBSWorld;
@@ -639,9 +639,9 @@ void Explosion::FindTargets()
 
     for (int i = 0; i < collector.getNumHits(); ++i)
     {
-        const hknpQueryResult& hit = collector.getHits()[i];
+        const hknpCollisionResult& hit = collector.getHits()[i];
         hknpBodyId bodyId;
-        bodyId.value = hit.bodyId;
+        bodyId.value = hit.m_hitBodyInfo_m_bodyId;
         bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(pphysicsWorld, bodyId);
         NiAVObject* pnode = pcolObj ? pcolObj->sceneObject : 0;
         TESObjectREFR* pref = TESObjectREFR::FindReferenceFor3D(pnode);

@@ -365,9 +365,9 @@ BookMenu::~BookMenu() {
 
 // @f4 0x141258300
 namespace ns_BookMenu_ShouldHandleEvent {
-struct Object;
+struct BookMenu;
 
-struct Object
+struct BookMenu
 {
 	char pad00[0x108];
 	unsigned __int64 u108;
@@ -375,7 +375,7 @@ struct Object
 
 unsigned char IMenu_ShouldHandleEvent();
 
-unsigned char BookMenu_ShouldHandleEvent(Object* apThis)
+unsigned char BookMenu_ShouldHandleEvent(BookMenu* apThis)
 {
 	if (apThis->u108)
 	{
@@ -991,11 +991,11 @@ extern "C" int BookMenu_ProcessEvent(void* self, uint8_t* obj)
 namespace ns_BookMenu_SetupAnimEventSinks {
 struct Object;
 struct BookMenu;
-struct Object3;
+struct BShkbAnimationGraph;
 
 struct Object
 {
-    Object3* m0; // +0x0
+    BShkbAnimationGraph* m0; // +0x0
 };
 
 struct BookMenu
@@ -1004,7 +1004,7 @@ struct BookMenu
     unsigned char InputEventHandlingEnabled; // +0x18
 };
 
-struct Object3
+struct BShkbAnimationGraph
 {
     uint8_t pad0[0x68];
     unsigned char m68; // +0x68
@@ -1569,7 +1569,7 @@ void LocationRotationInterpolator::GetLocation(NiPoint3& arLocation)
 // @f4 0x14125a190
 namespace ns_LocationRotationInterpolator_GetOffsetMult {
 // A value that moves between two ends as a progress goes from 0 to 1 (its ends at +0x38 and +0x3C).
-struct Interpolator
+struct LocationRotationInterpolator
 {
 	uint64_t m_unk00;
 	uint64_t m_unk08;
@@ -1586,7 +1586,7 @@ struct Interpolator
 };
 
 // The value at the present progress: start + (end - start) * progress.
-float Interpolator::LocationRotationInterpolator_GetOffsetMult()
+float LocationRotationInterpolator::LocationRotationInterpolator_GetOffsetMult()
 {
 	float progress = LocationRotationInterpolator_GetPercent();
 	return (m_end - m_start) * progress + m_start;
@@ -1595,25 +1595,25 @@ float Interpolator::LocationRotationInterpolator_GetOffsetMult()
 
 // @f4 0x14125a2b0
 namespace ns_LocationRotationInterpolator_GetRotation {
-struct RotationQuat
+struct NiQuaternion
 {
-    float w;
-    float x;
-    float y;
-    float z;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
-struct Interp
+struct LocationRotationInterpolator
 {
     uint8_t unk00[0x18];
-    RotationQuat rotations[2];
+    NiQuaternion rotations[2];
 };
 
-float LocationRotationInterpolator_GetPercent(Interp* interpolator);
-void NiQuaternion_Slerp(RotationQuat* result, float percent, RotationQuat* from, RotationQuat* to);
+float LocationRotationInterpolator_GetPercent(LocationRotationInterpolator* interpolator);
+void NiQuaternion_Slerp(NiQuaternion* result, float percent, NiQuaternion* from, NiQuaternion* to);
 
 // Interpolates the rotation between the two stored quaternions, at the fraction LocationRotationInterpolator_GetPercent returns.
-void LocationRotationInterpolator_GetRotation(Interp* self, RotationQuat* out)
+void LocationRotationInterpolator_GetRotation(LocationRotationInterpolator* self, NiQuaternion* out)
 {
     NiQuaternion_Slerp(out, LocationRotationInterpolator_GetPercent(self), &self->rotations[0], &self->rotations[1]);
 }
@@ -1622,7 +1622,7 @@ void LocationRotationInterpolator_GetRotation(Interp* self, RotationQuat* out)
 // @f4 0x14125a2f0
 namespace ns_LocationRotationInterpolator_GetScale {
 // A value that moves between two ends as a progress goes from 0 to 1.
-struct Interpolator
+struct LocationRotationInterpolator
 {
 	uint64_t m_unk00;
 	uint64_t m_unk08;
@@ -1631,7 +1631,7 @@ struct Interpolator
 	uint64_t m_unk20;
 	uint64_t m_unk28;
 	uint64_t m_unk30;
-	uint64_t m_unk38;
+	uint64_t fOffsetMult;
 	float m_start;
 	float m_end;
 
@@ -1640,7 +1640,7 @@ struct Interpolator
 };
 
 // The value at the present progress: start + (end - start) * progress.
-float Interpolator::LocationRotationInterpolator_GetScale()
+float LocationRotationInterpolator::LocationRotationInterpolator_GetScale()
 {
 	float progress = LocationRotationInterpolator_GetPercent();
 	return (m_end - m_start) * progress + m_start;
@@ -1716,14 +1716,14 @@ void* UserEvents_QNextPage()
 
 // @f4 0x14125a470
 namespace ns_UserEvents_QPrevPage {
-struct Obj { uint8_t unknown0[8]; };
+struct BSFixedString { uint8_t unknown0[8]; };
 extern int UserEvents_QPrevPage_local_static_guard;
-extern Obj UserEvents_QPrevPage_PrevPageStr;
+extern BSFixedString UserEvents_QPrevPage_PrevPageStr;
 extern void* atexit_UserEvents_QPrevPage_PrevPageStr;
-void BSFixedString_ctor_char(Obj* obj, const char* name);
+void BSFixedString_ctor_char(BSFixedString* obj, const char* name);
 void atexit_atonexit(void* reg);
 // Returns the singleton, constructing it on first use.
-Obj* UserEvents_QPrevPage()
+BSFixedString* UserEvents_QPrevPage()
 {
     if (!(UserEvents_QPrevPage_local_static_guard & 1)) {
         UserEvents_QPrevPage_local_static_guard |= 1;

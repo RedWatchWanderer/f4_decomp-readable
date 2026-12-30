@@ -119,8 +119,8 @@ extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
 extern void* hclMeshBoneDeformOperator_vftable[];extern void* hclOperator_vftable[];extern void* hkBaseObject_vftable[];
 struct Subobject {unsigned long long unk00,unk08,unk10;void hkStringPtr_dtor();};
-struct Owner{void* vtable;unsigned long long unk08;Subobject sub;ArrayStorage first,second;void hclMeshBoneDeformOperator_dtor();};
-void Owner::hclMeshBoneDeformOperator_dtor(){vtable=hclMeshBoneDeformOperator_vftable;second.release(2);first.release(80);vtable=hclOperator_vftable;sub.hkStringPtr_dtor();vtable=hkBaseObject_vftable;}
+struct hclMeshBoneDeformOperator{void* vtable;unsigned long long unk08;Subobject sub;ArrayStorage first,second;void hclMeshBoneDeformOperator_dtor();};
+void hclMeshBoneDeformOperator::hclMeshBoneDeformOperator_dtor(){vtable=hclMeshBoneDeformOperator_vftable;second.release(2);first.release(80);vtable=hclOperator_vftable;sub.hkStringPtr_dtor();vtable=hkBaseObject_vftable;}
 }   // namespace ns_hclMeshBoneDeformOperator_dtor
 
 // @f4 0x141dfc540

@@ -14,25 +14,25 @@
 
 // @f4 0x1419ab950
 namespace ns_hkaAnimationControl_sampleTracks {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkaAnimationControl;
+struct hkaAnimationBinding;
+struct hkaAnimation;
 
-struct Object
+struct hkaAnimationControl
 {
     uint8_t pad0[0x10];
-    float m10; // +0x10
+    float m_localTime; // +0x10
     uint8_t pad14[0x24];
-    Object2* m38; // +0x38
+    hkaAnimationBinding* m_binding; // +0x38
 };
 
-struct Object2
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x18];
-    Object3* m18; // +0x18
+    hkaAnimation* m_animation; // +0x18
 };
 
-struct Object3
+struct hkaAnimation
 {
     virtual void vf0();
     virtual void vf1();
@@ -42,9 +42,9 @@ struct Object3
 };
 
 
-void hkaAnimationControl_sampleTracks(Object* apArg1, void* apArg2, void* apArg3)
+void hkaAnimationControl_sampleTracks(hkaAnimationControl* apArg1, void* apArg2, void* apArg3)
 {
-    apArg1->m38->m18->vf4(apArg1->m10, apArg2, apArg3);
+    apArg1->m_binding->m_animation->vf4(apArg1->m_localTime, apArg2, apArg3);
 }
 }   // namespace ns_hkaAnimationControl_sampleTracks
 
@@ -54,7 +54,7 @@ namespace ns_hkaAnimationControl_samplePartialTracks {
 
 struct hkQsTransformf;
 
-struct TrackDispatcher {
+struct hkaAnimation {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
@@ -63,33 +63,33 @@ struct TrackDispatcher {
     virtual void unknown028(float reference, unsigned int trackCount, hkQsTransformf* transforms, unsigned int count, float* weights);
 };
 
-struct AnimationTarget {
+struct hkaAnimationBinding {
     uint8_t unknown000[0x18];
-    TrackDispatcher* unknown018;
+    hkaAnimation* m_animation;
 };
 
 struct hkaDefaultAnimationControl {
     uint8_t unknown000[0x10];
     float m_localTime;
     uint8_t unknown014[0x24];
-    AnimationTarget* m_binding_m_pntr;
+    hkaAnimationBinding* m_binding_m_pntr;
 };
 
 void hkaAnimationControl_samplePartialTracks(const hkaDefaultAnimationControl* object, unsigned int trackCount, hkQsTransformf* transforms, unsigned int count, float* weights)
 {
-    TrackDispatcher* dispatcher = object->m_binding_m_pntr->unknown018;
+    hkaAnimation* dispatcher = object->m_binding_m_pntr->m_animation;
     dispatcher->unknown028(object->m_localTime, trackCount, transforms, count, weights);
 }
 }   // namespace ns_hkaAnimationControl_samplePartialTracks
 
 // @f4 0x1419ab9c0
 namespace ns_hkaAnimationControl_setAnimationBinding {
-struct Object;
+struct hkaAnimationControl;
 
-struct Object
+struct hkaAnimationControl
 {
     char pad0[0x38];
-    void* m38; // +0x38
+    void* m_binding; // +0x38
 };
 
 
@@ -138,17 +138,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkaAnimationControl_setAnimationBinding(Object* apArg1, void* apArg2)
+void hkaAnimationControl_setAnimationBinding(hkaAnimationControl* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if ((&apArg1->m38)[0] != 0)
+    if ((&apArg1->m_binding)[0] != 0)
     {
-        HkRemoveReference((apArg1->m38));
+        HkRemoveReference((apArg1->m_binding));
     }
-    apArg1->m38 = apArg2;
+    apArg1->m_binding = apArg2;
     hkaAnimationControl_initWeights(apArg1);
 }
 }   // namespace ns_hkaAnimationControl_setAnimationBinding
@@ -169,22 +169,22 @@ struct Array
 };
 
 // The listener owner: its listener array at +0x40.
-struct Owner
+struct hkaAnimationControl
 {
     void* unk00;
     void* unk08;
     void* unk10;
-    void* unk18;
+    void* m_transformTrackWeights_m_data;
     void* unk20;
-    void* unk28;
+    void* m_floatTrackWeights_m_data;
     void* unk30;
-    void* unk38;
+    void* m_binding;
     Array m_listeners;  // 40
     float m_motionTrackWeight;    // 50
 };
 
 // Appends a listener pointer to the owner's array, growing it by one step first when it is full.
-void hkaAnimationControl_addAnimationControlListener(Owner* self, void* listener)
+void hkaAnimationControl_addAnimationControlListener(hkaAnimationControl* self, void* listener)
 {
     Array& a = self->m_listeners;
     int n = a.m_capacity & 0x3fffffff;
@@ -237,133 +237,133 @@ void hkaAnimationControl::getExtractedMotionDeltaReferenceFrame(
 
 // @f4 0x1419abb60
 namespace ns_hkaAnimationControl_getNumberOfTransformTracks {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkaAnimationControl;
+struct hkaAnimationBinding;
+struct hkaAnimation;
 
-struct Object
+struct hkaAnimationControl
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    hkaAnimationBinding* m38; // +0x38
 };
 
-struct Object2
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x18];
-    Object3* m18; // +0x18
+    hkaAnimation* m_animation; // +0x18
 };
 
-struct Object3
+struct hkaAnimation
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int m_numberOfTransformTracks; // +0x18
 };
 
 
-int hkaAnimationControl_getNumberOfTransformTracks(Object* apArg1)
+int hkaAnimationControl_getNumberOfTransformTracks(hkaAnimationControl* apArg1)
 {
-    return apArg1->m38->m18->m18;
+    return apArg1->m38->m_animation->m_numberOfTransformTracks;
 }
 }   // namespace ns_hkaAnimationControl_getNumberOfTransformTracks
 
 // @f4 0x1419abb80
 namespace ns_hkaAnimationControl_getNumberOfFloatTracks {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkaAnimationControl;
+struct hkaAnimationBinding;
+struct hkaAnimation;
 
-struct Object
+struct hkaAnimationControl
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    hkaAnimationBinding* m_binding; // +0x38
 };
 
-struct Object2
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x18];
-    Object3* m18; // +0x18
+    hkaAnimation* m_animation; // +0x18
 };
 
-struct Object3
+struct hkaAnimation
 {
     uint8_t pad0[0x1c];
-    int m1c; // +0x1c
+    int m_numberOfFloatTracks; // +0x1c
 };
 
 
-int hkaAnimationControl_getNumberOfFloatTracks(Object* apArg1)
+int hkaAnimationControl_getNumberOfFloatTracks(hkaAnimationControl* apArg1)
 {
-    return apArg1->m38->m18->m1c;
+    return apArg1->m_binding->m_animation->m_numberOfFloatTracks;
 }
 }   // namespace ns_hkaAnimationControl_getNumberOfFloatTracks
 
 // @f4 0x1419abba0
 namespace ns_hkaAnimationControl_getNumTransformTrackToBoneIndices {
-struct Object;
-struct Object2;
+struct hkaAnimationControl;
+struct hkaAnimationBinding;
 
-struct Object
+struct hkaAnimationControl
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    hkaAnimationBinding* m_binding; // +0x38
 };
 
-struct Object2
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x28];
-    int m28; // +0x28
+    int m_transformTrackToBoneIndices_m_size; // +0x28
 };
 
 
-int hkaAnimationControl_getNumTransformTrackToBoneIndices(Object* apArg1)
+int hkaAnimationControl_getNumTransformTrackToBoneIndices(hkaAnimationControl* apArg1)
 {
-    return apArg1->m38->m28;
+    return apArg1->m_binding->m_transformTrackToBoneIndices_m_size;
 }
 }   // namespace ns_hkaAnimationControl_getNumTransformTrackToBoneIndices
 
 // @f4 0x1419abbb0
 namespace ns_hkaAnimationControl_getTransformTrackToBoneIndices {
-struct Object;
-struct Object2;
+struct hkaAnimationControl;
+struct hkaAnimationBinding;
 
-struct Object
+struct hkaAnimationControl
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    hkaAnimationBinding* m_binding; // +0x38
 };
 
-struct Object2
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_transformTrackToBoneIndices_m_data; // +0x20
 };
 
 
-void* hkaAnimationControl_getTransformTrackToBoneIndices(Object* apArg1)
+void* hkaAnimationControl_getTransformTrackToBoneIndices(hkaAnimationControl* apArg1)
 {
-    return apArg1->m38->m20;
+    return apArg1->m_binding->m_transformTrackToBoneIndices_m_data;
 }
 }   // namespace ns_hkaAnimationControl_getTransformTrackToBoneIndices
 
 // @f4 0x1419abbc0
 namespace ns_hkaAnimationControl_getNumFloatTrackToFloatSlotIndices {
-struct Object;
-struct Object2;
+struct hkaAnimationControl;
+struct hkaAnimationBinding;
 
-struct Object
+struct hkaAnimationControl
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    hkaAnimationBinding* m38; // +0x38
 };
 
-struct Object2
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x38];
     int m38; // +0x38
 };
 
 
-int hkaAnimationControl_getNumFloatTrackToFloatSlotIndices(Object* apArg1)
+int hkaAnimationControl_getNumFloatTrackToFloatSlotIndices(hkaAnimationControl* apArg1)
 {
     return apArg1->m38->m38;
 }
@@ -371,73 +371,73 @@ int hkaAnimationControl_getNumFloatTrackToFloatSlotIndices(Object* apArg1)
 
 // @f4 0x1419abbd0
 namespace ns_hkaAnimationControl_getFloatTrackToFloatSlotIndices {
-struct Object;
-struct Object2;
+struct hkaAnimationControl;
+struct hkaAnimationBinding;
 
-struct Object
+struct hkaAnimationControl
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    hkaAnimationBinding* m_binding; // +0x38
 };
 
-struct Object2
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x30];
-    void* m30; // +0x30
+    void* m_floatTrackToFloatSlotIndices_m_data; // +0x30
 };
 
 
-void* hkaAnimationControl_getFloatTrackToFloatSlotIndices(Object* apArg1)
+void* hkaAnimationControl_getFloatTrackToFloatSlotIndices(hkaAnimationControl* apArg1)
 {
-    return apArg1->m38->m30;
+    return apArg1->m_binding->m_floatTrackToFloatSlotIndices_m_data;
 }
 }   // namespace ns_hkaAnimationControl_getFloatTrackToFloatSlotIndices
 
 // @f4 0x1419abbe0
 namespace ns_hkaAnimationControl_getNumPartitionIndices {
-struct Object;
-struct Object2;
+struct hkaAnimationControl;
+struct hkaAnimationBinding;
 
-struct Object
+struct hkaAnimationControl
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    hkaAnimationBinding* m_binding; // +0x38
 };
 
-struct Object2
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x48];
-    int m48; // +0x48
+    int m_partitionIndices_m_size; // +0x48
 };
 
 
-int hkaAnimationControl_getNumPartitionIndices(Object* apArg1)
+int hkaAnimationControl_getNumPartitionIndices(hkaAnimationControl* apArg1)
 {
-    return apArg1->m38->m48;
+    return apArg1->m_binding->m_partitionIndices_m_size;
 }
 }   // namespace ns_hkaAnimationControl_getNumPartitionIndices
 
 // @f4 0x1419abbf0
 namespace ns_hkaAnimationControl_getPartitionIndices {
-struct Object;
-struct Object2;
+struct hkaAnimationControl;
+struct hkaAnimationBinding;
 
-struct Object
+struct hkaAnimationControl
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    hkaAnimationBinding* m_binding; // +0x38
 };
 
-struct Object2
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* m_partitionIndices_m_data; // +0x40
 };
 
 
-void* hkaAnimationControl_getPartitionIndices(Object* apArg1)
+void* hkaAnimationControl_getPartitionIndices(hkaAnimationControl* apArg1)
 {
-    return apArg1->m38->m40;
+    return apArg1->m_binding->m_partitionIndices_m_data;
 }
 }   // namespace ns_hkaAnimationControl_getPartitionIndices
 
@@ -729,7 +729,7 @@ namespace ns_hkArrayBase_hkaAnimationControlListener_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -738,7 +738,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkaAnimationControlListener_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkaAnimationControlListener_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

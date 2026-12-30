@@ -29,23 +29,23 @@ namespace ns_BSNavmeshVertHandle_Print {
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 extern "C" const char str_Nav_0x_08x_Vert_u[];
 
-struct BSNavmeshVertHandle_Print_Struct {
-    uint32_t* unk00;
-    uint16_t unk08;
+struct BSNavmeshVertHandle {
+    uint32_t* pNavMeshInfo;
+    uint16_t usVertex;
     uint16_t unk0a;
     uint32_t unk0c;
 };
 
-extern "C" int BSNavmeshVertHandle_Print(BSNavmeshVertHandle_Print_Struct* self, char* buffer, uint32_t value)
+extern "C" int BSNavmeshVertHandle_Print(BSNavmeshVertHandle* self, char* buffer, uint32_t value)
 {
-    uint32_t* p = self->unk00;
+    uint32_t* p = self->pNavMeshInfo;
     uint32_t nav;
     if (p != nullptr) {
         nav = *p;
     } else {
         nav = 0;
     }
-    uint32_t vert = self->unk08;
+    uint32_t vert = self->usVertex;
     return BSsprintf_char_uint64(buffer, value, str_Nav_0x_08x_Vert_u, nav, vert);
 }
 }   // namespace ns_BSNavmeshVertHandle_Print
@@ -71,15 +71,15 @@ extern "C" Src* BSNavmeshTriHandle_ctor(Src* out, Src* in)
 namespace ns_BSNavmeshTriHandle_Print {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-struct Location {
-    const uint32_t* navmesh;
-    uint16_t triangle;
+struct BSNavmeshTriHandle {
+    const uint32_t* pNavMeshInfo;
+    uint16_t usTriangle;
 };
 
 // Prints a navmesh triangle location as "(Nav <id>, Tri <index>)" into the buffer.
-int BSNavmeshTriHandle_Print(const Location* location, char* buffer, uint32_t size)
+int BSNavmeshTriHandle_Print(const BSNavmeshTriHandle* location, char* buffer, uint32_t size)
 {
-    return FormatTextBuffer(buffer, size, "(Nav 0x%08x, Tri %u)", location->navmesh ? *location->navmesh : 0, location->triangle);
+    return FormatTextBuffer(buffer, size, "(Nav 0x%08x, Tri %u)", location->pNavMeshInfo ? *location->pNavMeshInfo : 0, location->usTriangle);
 }
 }   // namespace ns_BSNavmeshTriHandle_Print
 
@@ -120,33 +120,33 @@ void BSNavmeshEdgeHandle::Print(char* apBuffer, unsigned int aiSize)
 namespace ns_BSNavmeshTriLocation_ctor {
 extern "C" void* BSNavmesh_QNavmeshInfo(void* self);
 
-struct Src {
+struct BSFastNavmeshTriLocation {
     void* unk00;
-    uint16_t unk08;
+    uint16_t usTriangle;
     uint16_t unk0a;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
+    uint32_t Location_x;
+    uint32_t Location_y;
+    uint32_t Location_z;
 };
 
-struct Dst {
+struct BSNavmeshTriLocation {
     void* unk00;
-    uint16_t unk08;
+    uint16_t usTriangle;
     uint16_t unk0a;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
+    uint32_t Location_x;
+    uint32_t Location_y;
+    uint32_t Location_z;
 };
 
-extern "C" Dst* BSNavmeshTriLocation_ctor(Dst* dst, Src* src)
+extern "C" BSNavmeshTriLocation* BSNavmeshTriLocation_ctor(BSNavmeshTriLocation* dst, BSFastNavmeshTriLocation* src)
 {
     dst->unk00 = BSNavmesh_QNavmeshInfo(src->unk00);
-    dst->unk08 = src->unk08;
-    dst->unk10 = src->unk10;
-    dst->unk14 = src->unk14;
-    dst->unk18 = src->unk18;
+    dst->usTriangle = src->usTriangle;
+    dst->Location_x = src->Location_x;
+    dst->Location_y = src->Location_y;
+    dst->Location_z = src->Location_z;
     return dst;
 }
 }   // namespace ns_BSNavmeshTriLocation_ctor
@@ -155,24 +155,24 @@ extern "C" Dst* BSNavmeshTriLocation_ctor(Dst* dst, Src* src)
 namespace ns_BSNavmeshTriLocation_Print {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-struct NavForm { uint32_t formID; };
+struct BSNavmeshInfo { uint32_t formID; };
 
-struct NavLoc
+struct BSNavmeshTriLocation
 {
-    NavForm* nav;  // 0x00
-    uint16_t tri;            // 0x08
+    BSNavmeshInfo* nav;  // 0x00
+    uint16_t usTriangle;            // 0x08
     char pad[6];
-    float x;                 // 0x10
-    float y;                 // 0x14
-    float z;                 // 0x18
+    float Location_x;                 // 0x10
+    float Location_y;                 // 0x14
+    float Location_z;                 // 0x18
 
     void BSNavmeshTriLocation_Print(char* buffer, uint32_t size);
 };
 
-void NavLoc::BSNavmeshTriLocation_Print(char* buffer, uint32_t size)
+void BSNavmeshTriLocation::BSNavmeshTriLocation_Print(char* buffer, uint32_t size)
 {
     uint32_t id = nav ? nav->formID : 0;
-    FormatTextBuffer(buffer, size, "(Nav 0x%08x, Tri %u, (%g, %g, %g)", id, tri, x, y, z);
+    FormatTextBuffer(buffer, size, "(Nav 0x%08x, Tri %u, (%g, %g, %g)", id, usTriangle, Location_x, Location_y, Location_z);
 }
 }   // namespace ns_BSNavmeshTriLocation_Print
 
@@ -215,22 +215,22 @@ struct NavMeshInfo {
     uint32_t formID;
 };
 
-struct NavMeshEdge {
+struct BSNavmeshEdgeLocation {
     void BSNavmeshEdgeLocation_Print(char* buffer, uint32_t size);
 
     NavMeshInfo* navMesh;
-    uint16_t triangle;
+    uint16_t usTriangle;
     uint8_t unk0a[6];
-    int32_t edge;
+    int32_t iEdgeIndex;
     uint32_t unk14;
-    float x;
-    float y;
-    float z;
+    float Location_x;
+    float Location_y;
+    float Location_z;
 };
 
 // Formats the edge for debug output.
-void NavMeshEdge::BSNavmeshEdgeLocation_Print(char* buffer, uint32_t size) {
+void BSNavmeshEdgeLocation::BSNavmeshEdgeLocation_Print(char* buffer, uint32_t size) {
     uint32_t navID = navMesh ? navMesh->formID : 0;
-    FormatTextBuffer(buffer, size, "(Nav 0x%08x, Tri %u, Edge %d, (%g, %g, %g))", navID, triangle, edge, x, y, z);
+    FormatTextBuffer(buffer, size, "(Nav 0x%08x, Tri %u, Edge %d, (%g, %g, %g))", navID, usTriangle, iEdgeIndex, Location_x, Location_y, Location_z);
 }
 }   // namespace ns_BSNavmeshEdgeLocation_Print

@@ -70,9 +70,9 @@ struct LookAtWeight
     bool started;         // 04
 };
 
-struct LookAtTarget
+struct hkVector4f
 {
-    LookAtTarget() : position(_mm_setzero_ps()) {}
+    hkVector4f() : position(_mm_setzero_ps()) {}
 
     __m128 position;      // 00
 };
@@ -90,7 +90,7 @@ public:
     LookAtWeight blend;  // 300
     int32_t eventCount;           // 308
     bool eventSent;               // 30c
-    LookAtTarget target; // 310
+    hkVector4f target; // 310
     bool hasTargetPosition;       // 320
 };
 
@@ -234,27 +234,27 @@ void* AllocAndConstruct(void* arg) {
 
 // @f4 0x141f6d2d0
 namespace ns_BSLookAtModifier_getActiveEvents {
-struct Object;
+struct BSLookAtModifier;
 
-struct Object
+struct BSLookAtModifier
 {
 	char pad00[0x2b4];
-	int u2b4;
+	int m_restoreDefaultRefPosEventId;
 	char pad2b8[0x30];
-	int u2e8;
+	int m_snapToTargetEventId;
 };
 
 extern char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned int);
 
-void BSLookAtModifier_getActiveEvents(Object* apThis, unsigned __int64 auiArg1)
+void BSLookAtModifier_getActiveEvents(BSLookAtModifier* apThis, unsigned __int64 auiArg1)
 {
-	int u2b42 = apThis->u2b4;
+	int u2b42 = apThis->m_restoreDefaultRefPosEventId;
 	if ((int)((unsigned int)u2b42) >= 0)
 	{
 	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, u2b42, 1);
 	}
-	int u2e82 = apThis->u2e8;
+	int u2e82 = apThis->m_snapToTargetEventId;
 	if ((int)((unsigned int)u2e82) >= 0)
 	{
 	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, u2e82, 1);
@@ -558,63 +558,63 @@ struct LimitedTransform
     uint32_t unk64;
 };
 
-struct ConstraintSettings
+struct BSLookAtModifierBoneData
 {
-    uint16_t unk00;
-    hkVector4 unk10;
-    hkVector4 unk20;
-    uint8_t unk30;
-    uint8_t unk31;
-    uint8_t unk32;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3C;
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
-    uint32_t unk4C;
-    uint32_t unk50;
-    uint32_t unk54;
-    uint8_t unk58;
-    uint8_t unk59;
-    uint8_t unk5A;
-    hkVector4 unk60;
-    hkVector4 unk70;
-    hkVector4 unk80;
-    hkVector4 unk90;
-    hkVector4 unkA0;
-    uint32_t unkB0;
+    uint16_t m_index;
+    hkVector4 m_fwdAxisLS;
+    hkVector4 m_upAxisLS;
+    uint8_t m_specifyAxesByColor;
+    uint8_t m_forwardAxisColor;
+    uint8_t m_upAxisColor;
+    uint32_t m_limitAngleDegrees;
+    uint32_t m_limitAngleDegreesLeft;
+    uint32_t m_limitAngleDegreesRight;
+    uint32_t m_limitAngleDegreesUp;
+    uint32_t m_limitAngleDegreesDown;
+    uint32_t m_onGain;
+    uint32_t m_offGain;
+    uint32_t m_onLeadIn;
+    uint32_t m_offLeadIn;
+    uint8_t m_rotateAboutAxes;
+    uint8_t m_enabled;
+    uint8_t m_drawDebugInfo;
+    hkVector4 m_axisFwdLS;
+    hkVector4 m_axisUpLS;
+    hkVector4 m_axisSideLS;
+    hkVector4 m_currentFwdAxisLS;
+    hkVector4 m_currentRotMS;
+    uint32_t m_currentGain;
     LimitedTransform transforms[3];
 
 };
 
 // Copies every member of one settings block into another.
-ConstraintSettings* BSLookAtModifierBoneData_ctor(ConstraintSettings* target, const ConstraintSettings* source)
+BSLookAtModifierBoneData* BSLookAtModifierBoneData_ctor(BSLookAtModifierBoneData* target, const BSLookAtModifierBoneData* source)
 {
-    target->unk00 = source->unk00;
-    target->unk10 = source->unk10;
-    target->unk20 = source->unk20;
-    target->unk30 = source->unk30;
-    target->unk31 = source->unk31;
-    target->unk32 = source->unk32;
-    target->unk34 = source->unk34;
-    target->unk38 = source->unk38;
-    target->unk3C = source->unk3C;
-    target->unk40 = source->unk40;
-    target->unk44 = source->unk44;
-    target->unk48 = source->unk48;
-    target->unk4C = source->unk4C;
-    target->unk50 = source->unk50;
-    target->unk54 = source->unk54;
-    target->unk58 = source->unk58;
-    target->unk59 = source->unk59;
-    target->unk5A = source->unk5A;
-    target->unk60 = source->unk60;
-    target->unk70 = source->unk70;
-    target->unk80 = source->unk80;
-    target->unk90 = source->unk90;
-    target->unkA0 = source->unkA0;
-    target->unkB0 = source->unkB0;
+    target->m_index = source->m_index;
+    target->m_fwdAxisLS = source->m_fwdAxisLS;
+    target->m_upAxisLS = source->m_upAxisLS;
+    target->m_specifyAxesByColor = source->m_specifyAxesByColor;
+    target->m_forwardAxisColor = source->m_forwardAxisColor;
+    target->m_upAxisColor = source->m_upAxisColor;
+    target->m_limitAngleDegrees = source->m_limitAngleDegrees;
+    target->m_limitAngleDegreesLeft = source->m_limitAngleDegreesLeft;
+    target->m_limitAngleDegreesRight = source->m_limitAngleDegreesRight;
+    target->m_limitAngleDegreesUp = source->m_limitAngleDegreesUp;
+    target->m_limitAngleDegreesDown = source->m_limitAngleDegreesDown;
+    target->m_onGain = source->m_onGain;
+    target->m_offGain = source->m_offGain;
+    target->m_onLeadIn = source->m_onLeadIn;
+    target->m_offLeadIn = source->m_offLeadIn;
+    target->m_rotateAboutAxes = source->m_rotateAboutAxes;
+    target->m_enabled = source->m_enabled;
+    target->m_drawDebugInfo = source->m_drawDebugInfo;
+    target->m_axisFwdLS = source->m_axisFwdLS;
+    target->m_axisUpLS = source->m_axisUpLS;
+    target->m_axisSideLS = source->m_axisSideLS;
+    target->m_currentFwdAxisLS = source->m_currentFwdAxisLS;
+    target->m_currentRotMS = source->m_currentRotMS;
+    target->m_currentGain = source->m_currentGain;
     target->transforms[0] = source->transforms[0];
     target->transforms[1] = source->transforms[1];
     target->transforms[2] = source->transforms[2];
@@ -658,8 +658,8 @@ struct Ref{virtual void slot0();virtual void slot1();virtual void slot2();virtua
 struct RefPtr{Ref* value;void Reset(){if(value)value->RemoveReference();value=0;}~RefPtr(){Reset();}};
 template<class T>struct Array{T* data;int count;unsigned capacity;void Clear(Allocator& allocator){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)allocator.Free(data,(cap&0x3fffffffu)*sizeof(T));data=0;capacity=0x80000000u;}};
 struct Record{void* unk000;void* unk008;void* unk010;void* unk018;void* unk020;void* unk028;void* unk030;void* unk038;void* unk040;void* unk048;void* unk050;void* unk058;void* unk060;void* unk068;void* unk070;void* unk078;void* unk080;void* unk088;void* unk090;void* unk098;void* unk0a0;void* unk0a8;void* unk0b0;void* unk0b8;void* unk0c0;void* unk0c8;void* unk0d0;void* unk0d8;void* unk0e0;void* unk0e8;void* unk0f0;void* unk0f8;void* unk100;void* unk108;void* unk110;void* unk118;void* unk120;void* unk128;void* unk130;void* unk138;void* unk140;void* unk148;void* unk150;void* unk158;void* unk160;void* unk168;void* unk170;void* unk178;void* unk180;void* unk188;void* unk190;void* unk198;void* unk1a0;void* unk1a8;void* unk1b0;void* unk1b8;void* unk1c0;void* unk1c8;void* unk1d0;void* unk1d8;void* unk1e0;void* unk1e8;void* unk1f0;void* unk1f8;void* unk200;void* unk208;};
-struct Object{void* unk000;void* unk008;void* unk010;void* unk018;void* unk020;void* unk028;void* unk030;void* unk038;void* unk040;void* unk048;void* unk050;void* unk058;void* unk060;void* unk068;void* unk070;void* unk078;void* unk080;void* unk088;void* unk090;void* unk098;void* unk0a0;void* unk0a8;void* unk0b0;void* unk0b8;void* unk0c0;void* unk0c8;void* unk0d0;void* unk0d8;void* unk0e0;void* unk0e8;void* unk0f0;void* unk0f8;void* unk100;void* unk108;void* unk110;void* unk118;void* unk120;void* unk128;void* unk130;void* unk138;void* unk140;void* unk148;void* unk150;void* unk158;void* unk160;void* unk168;void* unk170;void* unk178;void* unk180;void* unk188;void* unk190;void* unk198;void* unk1a0;void* unk1a8;void* unk1b0;void* unk1b8;void* unk1c0;void* unk1c8;void* unk1d0;void* unk1d8;void* unk1e0;void* unk1e8;void* unk1f0;void* unk1f8;void* unk200;void* unk208;void* unk210;void* unk218;void* unk220;void* unk228;void* unk230;void* unk238;void* unk240;void* unk248;void* unk250;void* unk258;void* unk260;void* unk268;Array<Record> array270,array280;void* unk290;void* unk298;void* unk2a0;void* unk2a8;void* unk2b0;void* unk2b8;void* unk2c0;void* unk2c8;void* unk2d0;void* unk2d8;RefPtr reference;void hkbNode_dtor();void BSLookAtModifier_dtor();};
-void Object::BSLookAtModifier_dtor(){reference.Reset();array280.Clear(hkContainerHeapAllocator_s_alloc);array270.Clear(hkContainerHeapAllocator_s_alloc);hkbNode_dtor();}
+struct BSLookAtModifier{void* unk000;void* unk008;void* unk010;void* unk018;void* unk020;void* unk028;void* unk030;void* unk038;void* unk040;void* unk048;void* unk050;void* unk058;void* unk060;void* unk068;void* unk070;void* unk078;void* unk080;void* unk088;void* unk090;void* unk098;void* unk0a0;void* unk0a8;void* unk0b0;void* unk0b8;void* unk0c0;void* unk0c8;void* unk0d0;void* unk0d8;void* unk0e0;void* unk0e8;void* unk0f0;void* unk0f8;void* unk100;void* unk108;void* unk110;void* unk118;void* unk120;void* unk128;void* unk130;void* unk138;void* unk140;void* unk148;void* unk150;void* unk158;void* unk160;void* unk168;void* unk170;void* unk178;void* unk180;void* unk188;void* unk190;void* unk198;void* unk1a0;void* unk1a8;void* unk1b0;void* unk1b8;void* unk1c0;void* unk1c8;void* unk1d0;void* unk1d8;void* unk1e0;void* unk1e8;void* unk1f0;void* unk1f8;void* unk200;void* unk208;void* unk210;void* unk218;void* unk220;void* unk228;void* unk230;void* unk238;void* unk240;void* unk248;void* unk250;void* unk258;void* unk260;void* unk268;Array<Record> array270,array280;void* unk290;void* unk298;void* unk2a0;void* unk2a8;void* unk2b0;void* unk2b8;void* unk2c0;void* unk2c8;void* unk2d0;void* unk2d8;RefPtr reference;void hkbNode_dtor();void BSLookAtModifier_dtor();};
+void BSLookAtModifier::BSLookAtModifier_dtor(){reference.Reset();array280.Clear(hkContainerHeapAllocator_s_alloc);array270.Clear(hkContainerHeapAllocator_s_alloc);hkbNode_dtor();}
 }   // namespace ns_BSLookAtModifier_dtor
 
 // @f4 0x141f6e970

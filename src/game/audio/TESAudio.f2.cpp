@@ -67,19 +67,19 @@ struct Object
     uint32_t unk20;
 };
 
-struct Subject
+struct NiAVObject
 {
     uint8_t unk00[0xa0];
-    uint32_t unkA0;
+    uint32_t m_kWorld_m_Translate_x;
 };
 
-struct Source
+struct BGSSoundKeywordMapping
 {
     uint8_t unk00[0x80];
-    Object* lowTarget;
-    Object* fallbackTarget;
-    Object* highTarget;
-    float threshold;
+    Object* pDescriptor;
+    Object* pExteriorTail;
+    Object* pVATSDescriptor;
+    float fVATSDescThreshold;
 };
 
 float VATS_GetUpdateMult(void* data, uint32_t index);
@@ -88,14 +88,14 @@ float BSAudioManager_GetListenerDistance(void* effect, uint32_t* value);
 bool BSSoundHandle_IsValid(Object* object);
 void BSSoundHandle_FadeOutAndRelease(Object* object, uint16_t mode);
 void BSAudioManager_GetSoundHandle(void* effect, Object* object, uint32_t* field, float value, uint32_t flags, void* unused);
-void BSSoundHandle_SetObjectToFollow(Object* object, Subject* subject);
+void BSSoundHandle_SetObjectToFollow(Object* object, NiAVObject* subject);
 void BSSoundHandle_Play(Object* object);
 uint32_t TESAudio_QCurrentReverbClass();
-Object* BGSSoundKeywordMapping_GetReverbDescriptor(Source* source, uint32_t selector);
+Object* BGSSoundKeywordMapping_GetReverbDescriptor(BGSSoundKeywordMapping* source, uint32_t selector);
 bool TESAudio_QCurrentSpaceIsExterior();
 
 static __forceinline void Apply(Object* object, Object* fieldObject,
-                                          Subject* subject, float value)
+                                          NiAVObject* subject, float value)
 {
     if (BSSoundHandle_IsValid(object))
         BSSoundHandle_FadeOutAndRelease(object, uWeaponSoundOverlapFadeMSecs_uValue_str);
@@ -104,23 +104,23 @@ static __forceinline void Apply(Object* object, Object* fieldObject,
     BSSoundHandle_Play(object);
 }
 
-void TESAudio_PlayWeaponFireSounds(Source* source, Subject* subject,
+void TESAudio_PlayWeaponFireSounds(BGSSoundKeywordMapping* source, NiAVObject* subject,
                    Object* first, Object* second)
 {
     float scale = BSTimer_fGlobalTimeMultiplierTarget;
     float factor = VATS_GetUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS, 0) * scale;
-    float value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &subject->unkA0);
+    float value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &subject->m_kWorld_m_Translate_x);
 
     Object* fieldObject;
     bool high;
-    if (source->highTarget && factor <= source->threshold)
+    if (source->pVATSDescriptor && factor <= source->fVATSDescThreshold)
     {
-        fieldObject = source->highTarget;
+        fieldObject = source->pVATSDescriptor;
         high = true;
     }
     else
     {
-        fieldObject = source->lowTarget;
+        fieldObject = source->pDescriptor;
         high = false;
     }
 
@@ -135,7 +135,7 @@ void TESAudio_PlayWeaponFireSounds(Source* source, Subject* subject,
     {
         if (!TESAudio_QCurrentSpaceIsExterior())
             return;
-        secondaryField = source->fallbackTarget;
+        secondaryField = source->pExteriorTail;
         if (!secondaryField)
             return;
     }

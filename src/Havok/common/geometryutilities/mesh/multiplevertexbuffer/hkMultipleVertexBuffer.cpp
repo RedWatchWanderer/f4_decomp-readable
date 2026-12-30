@@ -106,12 +106,12 @@ hkMultipleVertexBuffer::hkMultipleVertexBuffer(Object3* format, int numVertices)
 
 // @f4 0x141f5f5f0
 namespace ns_hkMultipleVertexBuffer_ctor_hkFinishLoadedObjectFlag {
-struct Obj {
+struct hkMultipleVertexBuffer {
     void* m_value;
 };
 
 extern "C" char hkMultipleVertexBuffer_vftable;
-Obj* hkMultipleVertexBuffer_ctor(Obj* self) { self->m_value = &hkMultipleVertexBuffer_vftable; return self; }
+hkMultipleVertexBuffer* hkMultipleVertexBuffer_ctor(hkMultipleVertexBuffer* self) { self->m_value = &hkMultipleVertexBuffer_vftable; return self; }
 }   // namespace ns_hkMultipleVertexBuffer_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f5fac0
@@ -1062,7 +1062,7 @@ template hkArray<hkMultipleVertexBuffer::LockedElement, hkContainerHeapAllocator
 // @f4 0x141f60c50
 namespace ns_hkArray_dtor_VertexBufferInfo {
 // src: PC_PDB_2019 0x141f60c50
-class Referenced
+class hkpConstraintData
 {
 public:
 	virtual void Unknown00();
@@ -1101,7 +1101,7 @@ public:
 class hknpConstraintCinfo
 {
 public:
-	Referenced* m_pntr;
+	hkpConstraintData* m_pntr;
 	char m_pad[16];
 
 	~hknpConstraintCinfo()
@@ -1827,7 +1827,7 @@ template void hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::_clearAndDealloc
 
 // @f4 0x141f615e0
 namespace ns_hkArrayBase_hkMultipleVertexBuffer_LockedElement_clearAndDeallocate {
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -1842,7 +1842,7 @@ struct Object2 {
     int32_t count;
 };
 
-void hkArrayBase_hkMultipleVertexBuffer_LockedElement_clearAndDeallocate(Object2* buffer, Object* allocator)
+void hkArrayBase_hkMultipleVertexBuffer_LockedElement_clearAndDeallocate(Object2* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->field08 = 0;
@@ -2010,9 +2010,9 @@ extern "C" hkMultipleVertexBuffer::VertexBufferInfo& hkArrayBase_hkMultipleVerte
 
 // @f4 0x141f617d0
 namespace ns_hkMultipleVertexBuffer_less {
-struct Entry { unsigned char key, index; };
+struct LockedElement { unsigned char key, index; };
 
-int hkMultipleVertexBuffer_less(const Entry* left, const Entry* right)
+int hkMultipleVertexBuffer_less(const LockedElement* left, const LockedElement* right)
 {
     return left->key != right->key ? left->key < right->key : left->index < right->index;
 }
@@ -2347,7 +2347,7 @@ template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 // @f4 0x141f61ae0
 namespace ns_hkArray_clearAndDeallocate_VertexBufferInfo {
 // src: PC_PDB_2019 0x141f61ae0
-class Referenced
+class hkpConstraintData
 {
 public:
 	virtual void Unknown00();
@@ -2386,7 +2386,7 @@ public:
 class hknpConstraintCinfo
 {
 public:
-	Referenced* m_pntr;
+	hkpConstraintData* m_pntr;
 	char m_pad[16];
 
 	~hknpConstraintCinfo()
@@ -2696,14 +2696,14 @@ hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::copyFromArray(
 
 // @f4 0x141f61f40
 namespace ns_hkArray_expandOne_ElementInfo {
-struct Entry
+struct ElementInfo
 {
     uint16_t value;
 };
 
 struct Array
 {
-    Entry* entries;
+    ElementInfo* entries;
     int32_t count;
     int32_t capacityAndFlags;
 };
@@ -2712,10 +2712,10 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int entrySize);
 
-Entry* hkArray_expandOne_hkMultipleVertexBuffer(Array* array)
+ElementInfo* hkArray_expandOne_hkMultipleVertexBuffer(Array* array)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Entry));
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(ElementInfo));
     return array->entries + array->count++;
 }
 }   // namespace ns_hkArray_expandOne_ElementInfo
@@ -2894,9 +2894,9 @@ int Obj::hkArrayBase_hkMultipleVertexBuffer_VertexBufferInfo_getSize()
 
 // @f4 0x141f62080
 namespace ns_hkMultipleVertexBuffer_getVertexFormat {
-struct Object;
+struct hkMultipleVertexBuffer;
 
-struct Object
+struct hkMultipleVertexBuffer
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -2904,7 +2904,7 @@ struct Object
 
 void hkVertexFormat_operator_assign(void*, void*);
 
-void hkMultipleVertexBuffer_getVertexFormat(Object* apArg1, void* apArg2)
+void hkMultipleVertexBuffer_getVertexFormat(hkMultipleVertexBuffer* apArg1, void* apArg2)
 {
     hkVertexFormat_operator_assign(apArg2, &apArg1->m10);
 }
@@ -2912,18 +2912,18 @@ void hkMultipleVertexBuffer_getVertexFormat(Object* apArg1, void* apArg2)
 
 // @f4 0x141f62090
 namespace ns_hkMultipleVertexBuffer_isSharable {
-struct Object;
+struct hkMultipleVertexBuffer;
 
-struct Object
+struct hkMultipleVertexBuffer
 {
     uint8_t pad0[0x15d];
-    unsigned char m15d; // +0x15d
+    unsigned char m_isSharable; // +0x15d
 };
 
 
-bool hkMultipleVertexBuffer_isSharable(Object* apArg1)
+bool hkMultipleVertexBuffer_isSharable(hkMultipleVertexBuffer* apArg1)
 {
-    return (apArg1->m15d != 0);
+    return (apArg1->m_isSharable != 0);
 }
 }   // namespace ns_hkMultipleVertexBuffer_isSharable
 

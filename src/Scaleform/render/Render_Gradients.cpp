@@ -260,30 +260,30 @@ uint64_t Scaleform_Render_GradientData_dtor(uint64_t self)
 
 // @f4 0x142366fc0
 namespace ns_Scaleform_Render_GradientImage_dtor {
-struct Object;
+struct GradientImage;
 
-struct Object
+struct GradientImage
 {
 	char* p0;
 	char pad08[0x20];
-	unsigned __int64 u28;
-	unsigned __int64 u30;
+	unsigned __int64 pManager;
+	unsigned __int64 pData;
 };
 
 extern char Scaleform_Render_GradientImage_vftable[];
-void Scaleform_Render_PrimitiveFillManager_removeGradient(unsigned __int64, Object*);
+void Scaleform_Render_PrimitiveFillManager_removeGradient(unsigned __int64, GradientImage*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Scaleform_Render_Image_dtor(Object*);
+void Scaleform_Render_Image_dtor(GradientImage*);
 
-void Scaleform_Render_GradientImage_dtor(Object* apThis)
+void Scaleform_Render_GradientImage_dtor(GradientImage* apThis)
 {
 	apThis->p0 = Scaleform_Render_GradientImage_vftable;
-	unsigned __int64 u282 = apThis->u28;
+	unsigned __int64 u282 = apThis->pManager;
 	if (u282)
 	{
 	Scaleform_Render_PrimitiveFillManager_removeGradient(u282, apThis);
 	}
-	unsigned __int64 u302 = apThis->u30;
+	unsigned __int64 u302 = apThis->pData;
 	if (u302)
 	{
 	Scaleform_RefCountImpl_Release(u302);
@@ -431,10 +431,10 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_257(void*
 
 // @f4 0x142367170
 namespace ns_Scaleform_Render_GradientData_scalar_deleting_dtor {
-struct Object;
+struct GradientData;
 struct Object2;
 
-struct Object
+struct GradientData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -460,9 +460,9 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_GradientData_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(GradientData*);
 
-Object* Scaleform_Render_GradientData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+GradientData* Scaleform_Render_GradientData_scalar_deleting_dtor(GradientData* apArg1, int apArg2)
 {
     void* value = apArg1->m18;
     apArg1->m0 = Scaleform_Render_GradientData_vftable;
@@ -481,10 +481,10 @@ Object* Scaleform_Render_GradientData_scalar_deleting_dtor(Object* apArg1, int a
 
 // @f4 0x1423671d0
 namespace ns_Scaleform_Render_GradientImage_scalar_deleting_dtor {
-struct Object;
+struct GradientImage;
 class Type;
 
-struct Object
+struct GradientImage
 {
 	char* p0;
 	char pad08[0x20];
@@ -508,16 +508,16 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(Object*);
+	virtual void V12(GradientImage*);
 };
 
 extern char Scaleform_Render_GradientImage_vftable[];
 extern Type* Scaleform_Memory_pGlobalHeap;
-void Scaleform_Render_PrimitiveFillManager_removeGradient(unsigned __int64, Object*);
+void Scaleform_Render_PrimitiveFillManager_removeGradient(unsigned __int64, GradientImage*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Scaleform_Render_Image_dtor(Object*);
+void Scaleform_Render_Image_dtor(GradientImage*);
 
-Object* Scaleform_Render_GradientImage_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+GradientImage* Scaleform_Render_GradientImage_scalar_deleting_dtor(GradientImage* apThis, unsigned int auiArg1)
 {
 	apThis->p0 = Scaleform_Render_GradientImage_vftable;
 	unsigned __int64 u282 = apThis->u28;
@@ -704,14 +704,14 @@ int Scaleform_Render_GradientImage_GetFormat()
 
 // @f4 0x142367d20
 namespace ns_Scaleform_Render_GradientData_GetGradientType {
-struct Getter {
+struct GradientData {
     void* f00;
     void* f08;
     unsigned char f10;
     unsigned char value11;
 };
 
-unsigned char Scaleform_Render_GradientData_GetGradientType(Getter* self) {
+unsigned char Scaleform_Render_GradientData_GetGradientType(GradientData* self) {
     return self->value11;
 }
 }   // namespace ns_Scaleform_Render_GradientData_GetGradientType
@@ -825,14 +825,14 @@ void* Scaleform_Render_GradientRamp_GetRampBytes(void* value)
 
 // @f4 0x142367dd0
 namespace ns_Scaleform_Render_GradientData_GetRecords {
-struct Getter {
+struct GradientData {
     void* f00;
     void* f08;
     void* f10;
     void* value18;
 };
 
-void* Scaleform_Render_GradientData_GetRecords(Getter* self) {
+void* Scaleform_Render_GradientData_GetRecords(GradientData* self) {
     return self->value18;
 }
 }   // namespace ns_Scaleform_Render_GradientData_GetRecords

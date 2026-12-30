@@ -163,24 +163,24 @@ void CreatureSounds_InitCreatureSounds(FormIdArray* owner, TESForm* form)
 namespace ns_CreatureSounds_Copy {
 extern "C" void BSTArray_CopyTo_CREATURE_SOUND(void* self, void* other);
 
-struct Target {
-    void* data;
-    uint32_t capacity;
+struct CreatureSounds {
+    void* ConsciousLoopsA_pBuffer;
+    uint32_t ConsciousLoopsA_iAllocSize;
     uint32_t pad0c;
-    uint32_t size;
+    uint32_t ConsciousLoopsA_iSize;
     uint32_t pad14;
-    uint8_t unk18;
+    uint8_t StopLoopWhenUnconscious;
 };
 
-extern "C" void CreatureSounds_Copy(Target* self, Target* other)
+extern "C" void CreatureSounds_Copy(CreatureSounds* self, CreatureSounds* other)
 {
-    if (self->data != nullptr) {
+    if (self->ConsciousLoopsA_pBuffer != nullptr) {
         reinterpret_cast<BSTArrayHeapAllocator*>(self)->Deallocate();
-        self->size = 0;
+        self->ConsciousLoopsA_iSize = 0;
     }
     if (other != nullptr) {
         BSTArray_CopyTo_CREATURE_SOUND(other, self);
-        self->unk18 = other->unk18;
+        self->StopLoopWhenUnconscious = other->StopLoopWhenUnconscious;
     }
 }
 }   // namespace ns_CreatureSounds_Copy
@@ -542,10 +542,10 @@ uint32_t KeywordEntryArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEac
 // @f4 0x1405a2170
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
-struct PairEntry
+struct CREATURE_SOUND
 {
-    void* first;
-    void* second;
+    void* pSound;
+    void* pFilterKeyword;
 };
 
 // BSTArray<PairEntry, BSTArrayHeapAllocator>
@@ -554,12 +554,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add(PairEntryArray* array, const PairEntry& value)
+uint32_t BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add(PairEntryArray* array, const CREATURE_SOUND& value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
     if (index != uint32_t(-1))
-        ::new (static_cast<PairEntry*>(array->data) + index) PairEntry(value);
+        ::new (static_cast<CREATURE_SOUND*>(array->data) + index) CREATURE_SOUND(value);
     return index;
 }
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add

@@ -40,9 +40,9 @@ struct ContextNotify {
     uint8_t flag93;
 };
 
-struct Context {
+struct DrawableImageContext {
     uint8_t pad00[0x148];
-    ContextNotify* notify;
+    ContextNotify* pControlContext;
 };
 
 struct DrawableImage : public RefCounted {
@@ -52,12 +52,12 @@ struct DrawableImage : public RefCounted {
     uint8_t pad44[0x0c];
     uint8_t* pCmdQueue;
     uint8_t pad58[0x58];
-    Context* pContext;
+    DrawableImageContext* pContext;
 
     template <class C>
     __forceinline void addCommand(const C& cmd) {
-        if (pContext && pContext->notify) {
-            pContext->notify->flag93 = 1;
+        if (pContext && pContext->pControlContext) {
+            pContext->pControlContext->flag93 = 1;
         }
         if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, this)) {
             void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pCmdQueue, sizeof(C), pCmdQueue + 0x70);
@@ -180,9 +180,9 @@ struct ContextNotify {
     uint8_t flag93;
 };
 
-struct Context {
+struct DrawableImageContext {
     uint8_t pad00[0x148];
-    ContextNotify* notify;
+    ContextNotify* pControlContext;
 };
 
 struct DrawableImage : public RefCounted {
@@ -192,12 +192,12 @@ struct DrawableImage : public RefCounted {
     uint8_t pad44[0x0c];
     uint8_t* pCmdQueue;
     uint8_t pad58[0x58];
-    Context* pContext;
+    DrawableImageContext* pContext;
 
     template <class C>
     __forceinline void addCommand(const C& cmd) {
-        if (pContext && pContext->notify) {
-            pContext->notify->flag93 = 1;
+        if (pContext && pContext->pControlContext) {
+            pContext->pControlContext->flag93 = 1;
         }
         if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, this)) {
             void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pCmdQueue, sizeof(C), pCmdQueue + 0x70);
@@ -4441,7 +4441,7 @@ struct ContextNotify {
     uint8_t flag93;
 };
 
-struct Context {
+struct DrawableImageContext {
     uint8_t pad00[0x148];
     ContextNotify* notify;
 };
@@ -4453,7 +4453,7 @@ struct DrawableImage : public RefCounted {
     uint8_t pad44[0x0c];
     uint8_t* pCmdQueue;
     uint8_t pad58[0x58];
-    Context* pContext;
+    DrawableImageContext* pContext;
 };
 
 struct Ptr {
@@ -4539,7 +4539,7 @@ extern void* Scaleform_Render_DICommand_HitTest_vftable[];
 void __fastcall Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(void* dst, const void* src);
 }
 
-struct RefCounted {
+struct ImageBase {
     virtual void v0() = 0;
     virtual void AddRef() = 0;
     virtual void Release() = 0;
@@ -4568,7 +4568,7 @@ struct Context {
     ContextNotify* notify;
 };
 
-struct DrawableImage : public RefCounted {
+struct DrawableImage : public ImageBase {
     uint8_t pad08[0x34];
     int32_t Width;
     int32_t Height;
@@ -4596,8 +4596,8 @@ struct DrawableImage : public RefCounted {
 };
 
 struct Ptr {
-    RefCounted* p;
-    __forceinline Ptr(RefCounted* o) {
+    ImageBase* p;
+    __forceinline Ptr(ImageBase* o) {
         if (o) o->AddRef();
         p = o;
     }
@@ -4633,7 +4633,7 @@ struct DICommand_HitTest : public DICommand_HitTestBase {
     uint32_t SecondAlpha;
     bool* pResult;
 
-    __forceinline DICommand_HitTest(DrawableImage* img, RefCounted* secondImg,
+    __forceinline DICommand_HitTest(DrawableImage* img, ImageBase* secondImg,
                                         const Point& p1, const Point& p2,
                                         uint32_t a1, uint32_t a2, bool* pRes)
         : DICommand_HitTestBase(img),
@@ -4645,7 +4645,7 @@ struct DICommand_HitTest : public DICommand_HitTestBase {
 
 // Queues or executes a HitTest drawable image command against another image and returns the hit result.
 // src: PC_PDB_2019 0x1422da9b0
-bool LocalHitTest(DrawableImage* self, RefCounted* secondImg,
+bool LocalHitTest(DrawableImage* self, ImageBase* secondImg,
                  const Point& firstPt, const Point& secondPt,
                  uint32_t firstAlpha, uint32_t secondAlpha) {
     bool result;
@@ -4701,7 +4701,7 @@ struct ContextNotify {
     uint8_t flag93;
 };
 
-struct Context {
+struct DrawableImageContext {
     uint8_t pad00[0x148];
     ContextNotify* notify;
 };
@@ -4713,7 +4713,7 @@ struct DrawableImage : public RefCounted {
     uint8_t pad44[0x0c];
     uint8_t* pCmdQueue;
     uint8_t pad58[0x58];
-    Context* pContext;
+    DrawableImageContext* pContext;
 
     template <class C>
     __forceinline void addCommand(const C& cmd) {

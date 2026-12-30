@@ -306,8 +306,8 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, LocalBSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-struct LocalHknpBodyId {
-    unsigned int m_serialAndIndex;
+struct hknpBodyId {
+    unsigned int m_value;
 };
 
 class TargetEntry;
@@ -343,22 +343,22 @@ class TrapTargetEntry : public TargetEntry {
 public:
     char cPad50[0x10];
 
-    TrapTargetEntry(ObjectRefHandle ahTarget, LocalHknpBodyId aBodyId) throw();
+    TrapTargetEntry(ObjectRefHandle ahTarget, hknpBodyId aBodyId) throw();
 
     void* operator new(size_t aSize) throw() {
         return LocalMemoryManager::Instance()->Allocate(aSize, 16, true);
     }
 };
 
-struct LocalZoneEntry : public LocalBhkTTNode<ObjectRefHandle> {
+struct ZoneEntry : public LocalBhkTTNode<ObjectRefHandle> {
 public:
     TargetEntry* pTargets;
 
-    TargetEntry* AddTrapTarget(ObjectRefHandle ahTarget, LocalHknpBodyId aBodyId, unsigned int aiFlags, bool& arbAdded);
+    TargetEntry* AddTrapTarget(ObjectRefHandle ahTarget, hknpBodyId aBodyId, unsigned int aiFlags, bool& arbAdded);
 
 };
 
-TargetEntry* LocalZoneEntry::AddTrapTarget(ObjectRefHandle ahTarget, LocalHknpBodyId aBodyId, unsigned int aiFlags, bool& arbAdded) {
+TargetEntry* ZoneEntry::AddTrapTarget(ObjectRefHandle ahTarget, hknpBodyId aBodyId, unsigned int aiFlags, bool& arbAdded) {
     TargetEntry* pEntry = pTargets ? pTargets->Find(ahTarget) : 0;
     arbAdded = (pEntry == 0);
     if (!pEntry) {
@@ -379,30 +379,30 @@ TargetEntry* LocalZoneEntry::AddTrapTarget(ObjectRefHandle ahTarget, LocalHknpBo
 
 // @f4 0x14062f9a0
 namespace ns_ZoneEntry_EmptyList {
-struct ListNode {
+struct TargetEntry {
     virtual void Destroy(int arg) = 0;
     void* unk08;
-    ListNode* next;
+    TargetEntry* pNext;
 };
 
-class ListOwner {
+class ZoneEntry {
 public:
     void ZoneEntry_EmptyList();
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* pNext;
     void* unk18;
-    ListNode* head;
+    TargetEntry* pTargets;
 };
 
-void ListOwner::ZoneEntry_EmptyList() {
-    ListNode* p = head;
+void ZoneEntry::ZoneEntry_EmptyList() {
+    TargetEntry* p = pTargets;
     while (p) {
-        ListNode* next = p->next;
+        TargetEntry* next = p->pNext;
         p->Destroy(1);
         p = next;
     }
-    head = 0;
+    pTargets = 0;
 }
 }   // namespace ns_ZoneEntry_EmptyList
 
@@ -540,56 +540,56 @@ void BGSZoneTargetListener::RemoveTarget(BSPointerHandle<TESObjectREFR> ahTarget
 
 // @f4 0x14062fbc0
 namespace ns_BGSZoneTargetListener_EmptyList {
-struct Node {
+struct ZoneEntry {
     void** vtable;
     uint64_t unk08;
-    Node* next;
+    ZoneEntry* pNext;
 };
 
-struct List {
+struct BGSZoneTargetListener {
     uint64_t unk00;
-    Node* head;
+    ZoneEntry* pZones;
 };
 
-extern "C" void BGSZoneTargetListener_EmptyList(List* self)
+extern "C" void BGSZoneTargetListener_EmptyList(BGSZoneTargetListener* self)
 {
-    Node* node = self->head;
+    ZoneEntry* node = self->pZones;
     if (node != nullptr) {
         do {
             void** vtbl = node->vtable;
-            Node* next = node->next;
-            reinterpret_cast<void(__fastcall*)(Node*, int)>(vtbl[0])(node, 1);
+            ZoneEntry* next = node->pNext;
+            reinterpret_cast<void(__fastcall*)(ZoneEntry*, int)>(vtbl[0])(node, 1);
             node = next;
         } while (node != nullptr);
     }
-    self->head = nullptr;
+    self->pZones = nullptr;
 }
 }   // namespace ns_BGSZoneTargetListener_EmptyList
 
 // @f4 0x14062ffa0
 namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_hknpBodyId {
-struct KeyListNode58 {
+struct ZoneEntry {
     void* unk00;
     void* unk08;
-    KeyListNode58* next;  // +0x10
-    int key;              // +0x18
+    ZoneEntry* pNext;  // +0x10
+    int BodyId;              // +0x18
 };
 
-struct KeyList58 {
+struct BGSZoneTargetListener {
     void* unk00;
-    KeyListNode58* head;  // +0x08
+    ZoneEntry* pZones;  // +0x08
 };
 
-void BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(KeyList58* self, KeyListNode58* node, int* value);
-KeyListNode58* BGSZoneTargetListener_RemoveTargetFromZone_hknpBodyId(KeyList58* self, int key, int* value) {
-    KeyListNode58* node = self->head;
+void BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(BGSZoneTargetListener* self, ZoneEntry* node, int* value);
+ZoneEntry* BGSZoneTargetListener_RemoveTargetFromZone_hknpBodyId(BGSZoneTargetListener* self, int key, int* value) {
+    ZoneEntry* node = self->pZones;
     while (node) {
-        if (node->key == key) {
+        if (node->BodyId == key) {
             break;
         }
-        node = node->next;
+        node = node->pNext;
     }
-    KeyListNode58* found = node;
+    ZoneEntry* found = node;
     if (!node)
         return 0;
     int copy = *value;
@@ -676,61 +676,61 @@ void BGSZoneTargetListener::RemoveZoneEntry(ZoneEntry* apZone)
 
 // @f4 0x1406300a0
 namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry {
-struct Node {
+struct ZoneEntry {
     virtual void unk00(int flags) = 0;
 
     uint64_t unk08;
-    Node* next;
+    ZoneEntry* pNext;
     uint64_t unk18;
-    void* unk20;
+    void* pTargets;
 };
 
-struct List {
+struct BGSZoneTargetListener {
     uint64_t field00;
-    Node* head;
+    ZoneEntry* pZones;
 };
 
-void ZoneEntry_RemoveTarget(Node* node, uint32_t* value);
+void ZoneEntry_RemoveTarget(ZoneEntry* node, uint32_t* value);
 
-void BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(List* list, Node* node, uint32_t* value)
+void BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(BGSZoneTargetListener* list, ZoneEntry* node, uint32_t* value)
 {
     uint32_t v = *value;
     if (v == 0)
         return;
 
-    if (node->unk20 != 0)
+    if (node->pTargets != 0)
     {
         uint32_t local = v;
         ZoneEntry_RemoveTarget(node, &local);
     }
 
-    if (node->unk20 != 0)
+    if (node->pTargets != 0)
         return;
 
-    Node* head = list->head;
-    Node* replacement;
+    ZoneEntry* head = list->pZones;
+    ZoneEntry* replacement;
 
     if (node == head)
     {
-        replacement = node->next;
+        replacement = node->pNext;
     }
     else
     {
         replacement = head;
-        Node* current = head;
+        ZoneEntry* current = head;
         while (current)
         {
-            Node* next = current->next;
+            ZoneEntry* next = current->pNext;
             if (node == next)
             {
-                current->next = next->next;
+                current->pNext = next->pNext;
                 break;
             }
             current = next;
         }
     }
 
-    list->head = replacement;
+    list->pZones = replacement;
     node->unk00(1);
 }
 }   // namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry
@@ -837,19 +837,19 @@ bool BGSZoneTargetListener_lambda_fa282fbf_helper_func_cdecl(void* const& item)
 
 // @f4 0x140630390
 namespace ns_BSPrecisionTimeStamp_ctor {
-struct Object;
+struct BSPrecisionTimeStamp;
 
-struct Object
+struct BSPrecisionTimeStamp
 {
-	unsigned __int64 u0;
+	unsigned __int64 iTimeStamp;
 };
 
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-Object* BSPrecisionTimeStamp_ctor(Object* apThis)
+BSPrecisionTimeStamp* BSPrecisionTimeStamp_ctor(BSPrecisionTimeStamp* apThis)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	apThis->u0 = timer;
+	apThis->iTimeStamp = timer;
 	return apThis;
 }
 }   // namespace ns_BSPrecisionTimeStamp_ctor
@@ -1004,12 +1004,12 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool ali
 
 struct ZoneTarget;
 
-struct ZoneTargetLink
+struct ZoneEntry
 {
-    virtual ~ZoneTargetLink();
+    virtual ~ZoneEntry();
 
     ZoneTarget* target;
-    ZoneTargetLink* next;
+    ZoneEntry* pNext;
 };
 
 class BGSZoneTargetListener
@@ -1017,10 +1017,10 @@ class BGSZoneTargetListener
 public:
     virtual ~BGSZoneTargetListener()
     {
-        ZoneTargetLink* link = targets;
+        ZoneEntry* link = targets;
         while (link)
         {
-            ZoneTargetLink* next = link->next;
+            ZoneEntry* next = link->pNext;
             delete link;
             link = next;
         }
@@ -1030,7 +1030,7 @@ public:
     BGSZoneTargetListener* BGSZoneTargetListener_scalar_deleting_dtor(uint32_t deleteFlags);
 
 private:
-    ZoneTargetLink* targets;
+    ZoneEntry* targets;
 };
 
 BGSZoneTargetListener* BGSZoneTargetListener::BGSZoneTargetListener_scalar_deleting_dtor(uint32_t deleteFlags)
@@ -1048,9 +1048,9 @@ BGSZoneTargetListener* BGSZoneTargetListener::BGSZoneTargetListener_scalar_delet
 
 // @f4 0x1406305e0
 namespace ns_TargetEntry_scalar_deleting_dtor {
-struct Object;
+struct TargetEntry;
 
-struct Object
+struct TargetEntry
 {
     void* m0; // +0x0
 };
@@ -1061,7 +1061,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* TargetEntry_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* TargetEntry_scalar_deleting_dtor(TargetEntry* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = bhkTTNode_vftable;
     if ((apArg2 & 1) != 0)
@@ -1078,9 +1078,9 @@ void* TargetEntry_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 
 // @f4 0x140630630
 namespace ns_TrapTargetEntry_scalar_deleting_dtor {
-struct Object;
+struct TrapTargetEntry;
 
-struct Object
+struct TrapTargetEntry
 {
     void* m0; // +0x0
 };
@@ -1091,7 +1091,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* TrapTargetEntry_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* TrapTargetEntry_scalar_deleting_dtor(TrapTargetEntry* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = bhkTTNode_vftable;
     if ((apArg2 & 1) != 0)
@@ -1108,14 +1108,14 @@ void* TrapTargetEntry_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 
 // @f4 0x140630680
 namespace ns_ZoneEntry_scalar_deleting_dtor {
-struct Object;
+struct ZoneEntry;
 struct Object2;
 
-struct Object
+struct ZoneEntry
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* pTargets; // +0x20
 };
 
 struct Object2
@@ -1132,12 +1132,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* ZoneEntry_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ZoneEntry_scalar_deleting_dtor(ZoneEntry* apArg1, int apArg2)
 {
     apArg1->m0 = ZoneEntry_vftable;
-    if (apArg1->m20 != 0)
+    if (apArg1->pTargets != 0)
     {
-        void* value = apArg1->m20;
+        void* value = apArg1->pTargets;
         Object2* cur = (Object2*)value;
         void* value3;
         do
@@ -1148,7 +1148,7 @@ void* ZoneEntry_scalar_deleting_dtor(Object* apArg1, int apArg2)
         } while (cur != 0);
     }
     apArg1->m0 = bhkTTNode_vftable;
-    apArg1->m20 = 0;
+    apArg1->pTargets = 0;
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1444,54 +1444,54 @@ Handle Object::bhkTTNode_QBodyId()
 
 // @f4 0x1406308f0
 namespace ns_TargetEntry_QNextEntry {
-struct UnkObject {
+struct TargetEntry {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* pNext;
 };
 
-void* TargetEntry_QNextEntry(UnkObject* self) {
-    return self->unk10;
+void* TargetEntry_QNextEntry(TargetEntry* self) {
+    return self->pNext;
 }
 }   // namespace ns_TargetEntry_QNextEntry
 
 // @f4 0x140630900
 namespace ns_ZoneEntry_QNextEntry {
-struct UnkObject {
+struct ZoneEntry {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* pNext;
 };
 
-void* ZoneEntry_QNextEntry(UnkObject* self) {
-    return self->unk10;
+void* ZoneEntry_QNextEntry(ZoneEntry* self) {
+    return self->pNext;
 }
 }   // namespace ns_ZoneEntry_QNextEntry
 
 // @f4 0x140630910
 namespace ns_ZoneEntry_QTargetEntryList {
-struct UnkObject {
+struct ZoneEntry {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pNext;
     uint64_t unk18;
-    void* unk20;
+    void* pTargets;
 };
 
-void* ZoneEntry_QTargetEntryList(UnkObject* self) {
-    return self->unk20;
+void* ZoneEntry_QTargetEntryList(ZoneEntry* self) {
+    return self->pTargets;
 }
 }   // namespace ns_ZoneEntry_QTargetEntryList
 
 // @f4 0x140630920
 namespace ns_BGSZoneTargetListener_QZoneEntryList {
-struct UnkObject {
+struct BGSZoneTargetListener {
     uint64_t unk00;
-    void* unk08;
+    void* pZones;
 };
 
-void* BGSZoneTargetListener_QZoneEntryList(UnkObject* self) {
-    return self->unk08;
+void* BGSZoneTargetListener_QZoneEntryList(BGSZoneTargetListener* self) {
+    return self->pZones;
 }
 }   // namespace ns_BGSZoneTargetListener_QZoneEntryList
 
@@ -1529,36 +1529,36 @@ void* bhkTTNode_RemoveFromList(Node* self, Node* apHead)
 
 // @f4 0x140630970
 namespace ns_ZoneEntry_RemoveTarget {
-struct ListNode
+struct TargetEntry
 {
     virtual void* Destroy(uint32_t flags);
 
     uint64_t unk08;
-    ListNode* next;
-    uint32_t unk18;
-    uint32_t id;
+    TargetEntry* pNext;
+    uint32_t BodyId;
+    uint32_t hRef;
 };
 
-struct NodeOwner
+struct ZoneEntry
 {
     uint8_t unk00[0x20];
-    ListNode* nodes;
+    TargetEntry* pTargets;
 
     // Unlinks node from the list starting at head.
-    static void Unlink(ListNode*& head, ListNode* node)
+    static void Unlink(TargetEntry*& head, TargetEntry* node)
     {
         if (node == head)
         {
-            head = node->next;
+            head = node->pNext;
         }
         else
         {
-            for (ListNode* previous = head; previous; previous = previous->next)
+            for (TargetEntry* previous = head; previous; previous = previous->pNext)
             {
-                ListNode* candidate = previous->next;
+                TargetEntry* candidate = previous->pNext;
                 if (node == candidate)
                 {
-                    previous->next = candidate->next;
+                    previous->pNext = candidate->pNext;
                     break;
                 }
             }
@@ -1569,37 +1569,37 @@ struct NodeOwner
 };
 
 // Removes and destroys the node with the given id.
-void NodeOwner::ZoneEntry_RemoveTarget(const uint32_t& id)
+void ZoneEntry::ZoneEntry_RemoveTarget(const uint32_t& id)
 {
     uint32_t key = id;
-    ListNode* node = nodes;
-    while (node && node->id != key)
-        node = node->next;
+    TargetEntry* node = pTargets;
+    while (node && node->hRef != key)
+        node = node->pNext;
     if (!node)
         return;
-    ListNode* head = nodes;
+    TargetEntry* head = pTargets;
     Unlink(head, node);
-    nodes = head;
+    pTargets = head;
     node->Destroy(1);
 }
 }   // namespace ns_ZoneEntry_RemoveTarget
 
 // @f4 0x1406309f0
 namespace ns_BSPrecisionTimeStamp_Reset {
-struct Object;
+struct BSPrecisionTimeStamp;
 
-struct Object
+struct BSPrecisionTimeStamp
 {
-	unsigned __int64 u0;
+	unsigned __int64 iTimeStamp;
 };
 
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-void BSPrecisionTimeStamp_Reset(Object* apThis)
+void BSPrecisionTimeStamp_Reset(BSPrecisionTimeStamp* apThis)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
 	unsigned __int64 v0 = timer;
-	apThis->u0 = v0;
+	apThis->iTimeStamp = v0;
 }
 }   // namespace ns_BSPrecisionTimeStamp_Reset
 
@@ -1677,15 +1677,15 @@ void bhkTTNode_SetNext(UnkObject* self, void* value) {
 
 // @f4 0x140630a60
 namespace ns_TargetEntry_SetPositionAtHit {
-struct Record
+struct TargetEntry
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned __int64 unk10;
+    unsigned __int64 pNext;
     unsigned __int64 unk18;
     __m128 value;
 };
-void TargetEntry_SetPositionAtHit(Record* destination, const __m128* source)
+void TargetEntry_SetPositionAtHit(TargetEntry* destination, const __m128* source)
 {
     destination->value = *source;
 }
@@ -1693,17 +1693,17 @@ void TargetEntry_SetPositionAtHit(Record* destination, const __m128* source)
 
 // @f4 0x140630a70
 namespace ns_TargetEntry_SetVelocityAtHit {
-struct Record
+struct TargetEntry
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned __int64 unk10;
+    unsigned __int64 pNext;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
     __m128 value;
 };
-void TargetEntry_SetVelocityAtHit(Record* destination, const __m128* source)
+void TargetEntry_SetVelocityAtHit(TargetEntry* destination, const __m128* source)
 {
     destination->value = *source;
 }
@@ -1711,19 +1711,19 @@ void TargetEntry_SetVelocityAtHit(Record* destination, const __m128* source)
 
 // @f4 0x140630a80
 namespace ns_hknpMotion_getLinearVelocity {
-struct UnkObject {
+struct hknpMotion {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_inverseInertia;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint8_t unk40;
 };
 
-void* hknpMotion_getLinearVelocity(UnkObject* self) {
+void* hknpMotion_getLinearVelocity(hknpMotion* self) {
     return &self->unk40;
 }
 }   // namespace ns_hknpMotion_getLinearVelocity

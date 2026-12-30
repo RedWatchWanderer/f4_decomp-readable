@@ -210,7 +210,7 @@ hkbRagdollDriver::hkbRagdollDriver(hkbCharacter * owner, bool autoAddRemoveRagdo
 
 // @f4 0x1416fd9c0
 namespace ns_hkbRagdollDriver_dtor {
-struct Object;
+struct hkbRagdollDriver;
 struct Result1;
 class Type2_58;
 struct Result3;
@@ -220,7 +220,7 @@ struct Member58_Object
 	char data[0x38];
 };
 
-struct Object
+struct hkbRagdollDriver
 {
 	void** pVtable;
 	char pad08[0x50];
@@ -255,13 +255,13 @@ extern unsigned int hkMemoryRouter_s_memoryRouter;
 extern char hkContainerHeapAllocator_s_alloc[];
 extern void* hkbRagdollDriver_vftable[];
 extern void* hkBaseObject_vftable[];
-void hkbRagdollDriver_setRagdollInterface(Object*, unsigned int);
+void hkbRagdollDriver_setRagdollInterface(hkbRagdollDriver*, unsigned int);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 void hkMemoryRouter_easyFree(unsigned __int64, unsigned __int64);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 void hkMapBase_dtor_uint64(void*);
 
-void hkbRagdollDriver_dtor(Object* apThis)
+void hkbRagdollDriver_dtor(hkbRagdollDriver* apThis)
 {
 	apThis->pVtable = hkbRagdollDriver_vftable;
 	hkbRagdollDriver_setRagdollInterface(apThis, 0);
@@ -860,7 +860,7 @@ void hkbRagdollDriver::addAttachedRigidBody(hkReferencedObject* rb)
 
 // @f4 0x1416ff740
 namespace ns_hkbRagdollDriver_removeAttachedRigidBody {
-struct Object;
+struct hkbRagdollDriver;
 struct Local8;
 
 struct Member58_Object
@@ -868,7 +868,7 @@ struct Member58_Object
 	char data[0x18];
 };
 
-struct Object
+struct hkbRagdollDriver
 {
 	char pad00[0x58];
 	Member58_Object k58;
@@ -882,7 +882,7 @@ struct Local8
 
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*, unsigned __int64);
 
-void hkbRagdollDriver_removeAttachedRigidBody(Object* apThis, unsigned __int64 auiArg1)
+void hkbRagdollDriver_removeAttachedRigidBody(hkbRagdollDriver* apThis, unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
 	if (apThis->u70)
@@ -1082,18 +1082,18 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" void hkMemoryRouter_easyFree(void* self, void* ptr);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct hkbRagdollDriver_discardRagdollPoseWS_Struct {
+struct hkbRagdollDriver {
     uint64_t unk00[15];
-    void* unk78;
+    void* m_ragdollPoseWS;
 };
 
-extern "C" void hkbRagdollDriver_discardRagdollPoseWS(hkbRagdollDriver_discardRagdollPoseWS_Struct* self)
+extern "C" void hkbRagdollDriver_discardRagdollPoseWS(hkbRagdollDriver* self)
 {
-    void* ptr = self->unk78;
+    void* ptr = self->m_ragdollPoseWS;
     if (ptr != nullptr) {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryRouter_easyFree(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58), ptr);
-        self->unk78 = nullptr;
+        self->m_ragdollPoseWS = nullptr;
     }
 }
 }   // namespace ns_hkbRagdollDriver_discardRagdollPoseWS
@@ -1288,18 +1288,18 @@ struct hkMemoryRouter {
     hkLifoAllocator m_stack;
 };
 
-struct Elem { uint64_t d[6]; };
+struct KeyframeInfo { uint64_t d[6]; };
 
-Elem* hkAllocateStack_hkbRagdollDriver_KeyframeInfo(int numElems) {
+KeyframeInfo* hkAllocateStack_hkbRagdollDriver_KeyframeInfo(int numElems) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((numElems * (int)sizeof(KeyframeInfo)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
-        return (Elem*)cur;
+        return (KeyframeInfo*)cur;
     }
-    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (KeyframeInfo*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hkbRagdollDriver_KeyframeInfo
 
@@ -1321,18 +1321,18 @@ struct hkMemoryRouter {
     hkLifoAllocator m_stack;
 };
 
-struct Elem { uint64_t d[6]; };
+struct hkQsTransformf { uint64_t d[6]; };
 
-Elem* hkAllocateStack_hkQsTransformf(int numElems) {
+hkQsTransformf* hkAllocateStack_hkQsTransformf(int numElems) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((numElems * (int)sizeof(hkQsTransformf)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
-        return (Elem*)cur;
+        return (hkQsTransformf*)cur;
     }
-    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (hkQsTransformf*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hkQsTransformf
 
@@ -2326,23 +2326,23 @@ void hkPointerMap_dtor_uint(void* apArg1)
 
 // @f4 0x1417023b0
 namespace ns_hkaPoseMatchingUtility_dtor {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkaPoseMatchingUtility {
+    void* m_candidatePoses_m_data;
+    int32_t m_candidatePoses_m_size;
+    int32_t m_candidatePoses_m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkaPoseMatchingUtility_dtor(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkaPoseMatchingUtility_dtor(hkaPoseMatchingUtility* array) {
+    const int32_t capacityAndFlags = array->m_candidatePoses_m_capacityAndFlags;
+    array->m_candidatePoses_m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 32);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_candidatePoses_m_data, (capacityAndFlags & 0x3fffffffu) * 32);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_candidatePoses_m_data = nullptr;
+    array->m_candidatePoses_m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkaPoseMatchingUtility_dtor
 
@@ -2421,9 +2421,9 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1417026e0
 namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate {
-struct Element { const char* name; int type; const char* valueClass; int flags; };
+struct CandidatePoseInfo { const char* name; int type; const char* valueClass; int flags; };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -2433,17 +2433,17 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
+    CandidatePoseInfo* data;
     int count;
     int capacity;
-    void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(CandidatePoseInfo));
     data = 0;
     capacity = 0x80000000;
 }

@@ -206,7 +206,7 @@ class NiParticleMeshesData;
 
 // The object each particle mesh keeps at +0x90 holds a per-frame state block and
 // refreshes it through a virtual at vtable slot 48.
-class NiParticleMeshesRendererData
+class NiNode
 {
 public:
     virtual void vtbl0() = 0;
@@ -273,10 +273,10 @@ public:
     float fState2x;     // 0x54
     float fState2y;     // 0x58
     float fState2z;     // 0x5c
-    int   iState3;      // 0x60
-    int   iState4;      // 0x64
-    int   iState5;      // 0x68
-    float fMagnitude;   // 0x6c
+    int   m_kLocal_m_Translate_x;      // 0x60
+    int   m_kLocal_m_Translate_y;      // 0x64
+    int   m_kLocal_m_Translate_z;      // 0x68
+    float m_kLocal_m_fScale;   // 0x6c
 };
 
 class NiParticleMeshesData
@@ -285,7 +285,7 @@ public:
     void UpdateParticles();
 
     void*  pad0[0x12];
-    NiParticleMeshesRendererData* m_pRendererData;  // 0x90
+    NiNode* m_pRendererData;  // 0x90
 };
 
 class NiParticleMeshes
@@ -323,7 +323,7 @@ void NiParticleMeshes::UpdateWorldData(NiUpdateData* apData)
 
     NiParticleMeshesData* pData = m_spData;
     pData->UpdateParticles();
-    NiParticleMeshesRendererData* pRenderer = pData->m_pRendererData;
+    NiNode* pRenderer = pData->m_pRendererData;
 
     float f0z = fAccum0z, f0y = fAccum0y, f0x = fAccum0x;
     pRenderer->iState0 = iAccum0;
@@ -343,14 +343,14 @@ void NiParticleMeshes::UpdateWorldData(NiUpdateData* apData)
     pRenderer->fState2y = f2y;
     pRenderer->fState2z = f2z;
 
-    pRenderer->iState3 = iAccum3;
-    pRenderer->iState4 = iAccum4;
-    pRenderer->iState5 = iAccum5;
+    pRenderer->m_kLocal_m_Translate_x = iAccum3;
+    pRenderer->m_kLocal_m_Translate_y = iAccum4;
+    pRenderer->m_kLocal_m_Translate_z = iAccum5;
 
     float fMag = _mm_cvtss_f32(
         _mm_and_ps(_mm_load_ss(&fAccumMagnitude),
                    _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));
-    pRenderer->fMagnitude = fMag;
+    pRenderer->m_kLocal_m_fScale = fMag;
     pRenderer->UpdateData(apData, 0);
 }
 }   // namespace ns_NiParticleMeshes_UpdateWorldData
@@ -424,15 +424,15 @@ struct Inner {
     Target* target;  // 90
 };
 
-struct Object {
+struct NiParticleMeshes {
     char unk000[0x160];
-    Inner* inner;  // 160
+    Inner* m_spModelData;  // 160
 };
 
 // src: reasoned; forwards both arguments to slot 57 of the inner target. Name unknown.
-void* NiParticleMeshes_OnVisible(const Object* object, void* a, void* b)
+void* NiParticleMeshes_OnVisible(const NiParticleMeshes* object, void* a, void* b)
 {
-    return object->inner->target->Slot57(a, b);
+    return object->m_spModelData->target->Slot57(a, b);
 }
 }   // namespace ns_NiParticleMeshes_OnVisible
 

@@ -49,7 +49,7 @@ struct Key
 Key* TESObjectREFR_GetHandle(Source* source, Key* out) throw();
 void AddUnique_BSPointerHandle_TESObjectREFR(void* table, Key* key) throw();
 
-struct Owner
+struct Manager
 {
     void NonActorMagicCaster_Manager_Add(Source* source);
 
@@ -57,7 +57,7 @@ struct Owner
     char table[8];      // 0x08
 };
 
-void Owner::NonActorMagicCaster_Manager_Add(Source* source)
+void Manager::NonActorMagicCaster_Manager_Add(Source* source)
 {
     ScopedMemoryContext scope(0x5c);
     if (source)

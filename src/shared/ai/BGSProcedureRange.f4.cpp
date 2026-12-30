@@ -185,10 +185,10 @@ struct PackageTargetContext
     PackageTargetContext(Actor* apActor, TESPackage* apPackage) : pActor(apActor), pPackage(apPackage) {}
 };
 
-class BGSPackageDataBase
+class IPackageData
 {
 public:
-    virtual ~BGSPackageDataBase();
+    virtual ~IPackageData();
 };
 
 class BGSPackageDataTarget
@@ -197,7 +197,7 @@ public:
     virtual ~BGSPackageDataTarget();
 };
 
-class BGSPackageDataTargetSelector : public BGSPackageDataTarget, public BGSPackageDataBase
+class BGSPackageDataTargetSelector : public BGSPackageDataTarget, public IPackageData
 {
 public:
     virtual void Unk08();
@@ -211,20 +211,20 @@ public:
     virtual void NextTarget() const;
 };
 
-class BGSProcedureParameterArray
+class ParameterArray
 {
 public:
     void* pData;
 };
 
 // BGSProcedureBase::ParameterArray::GetParam
-BGSPackageDataBase* BGSProcedureBase_ParameterArray_GetParam_2(const BGSProcedureParameterArray* apArray, uint32_t auiIndex, void* apPackageData);
+IPackageData* BGSProcedureBase_ParameterArray_GetParam_2(const ParameterArray* apArray, uint32_t auiIndex, void* apPackageData);
 
 class BGSProcedureRange
 {
 public:
     void* vtable;
-    BGSProcedureParameterArray kParams;
+    ParameterArray kParams;
 
     void UpdateLeader(BGSProcessContext& arContext) const;
 };
@@ -345,16 +345,16 @@ public:
 };
 class TargetData : public IAITarget, public IPackageData {};
 
-struct PackageContext {
+struct BGSProcessParams {
   Actor *actor;
   TESPackage *package;
-  BGSPackageDataList *data;
+  BGSPackageDataList *PackageData;
 };
 class BGSProcessContext {
 public:
-  PackageContext *package;
+  BGSProcessParams *package;
   void *state;
-  BGSPackageDataList &Data() const { return *package->data; }
+  BGSPackageDataList &Data() const { return *package->PackageData; }
 };
 class BGSProcedureBase {
 public:
@@ -917,7 +917,7 @@ public:
     uint32_t m_writerThreadId;
 };
 
-class RangeFollowerInfo_14001a300 {
+class RangeFollowerInfo {
 public:
     uint32_t fExpiration;
     int iGroup;
@@ -929,7 +929,7 @@ public:
 struct BSTScatterTableEntry_14001a300 {
     uint32_t key;
     uint32_t pad04;
-    RangeFollowerInfo_14001a300* value;
+    RangeFollowerInfo* value;
     BSTScatterTableEntry_14001a300* next;
 };
 
@@ -970,9 +970,9 @@ public:
     BSReadWriteLock_14001a300* lock;
 };
 
-class BGSRangeFormationsSingleton_14001a300 {
+class BGSRangeFormationsSingleton {
 public:
-    RangeFollowerInfo_14001a300* BGSRangeFormationsSingleton_QFollowerInfo(BSUntypedPointerHandle_14001a300<21, 5>& ahFollower);
+    RangeFollowerInfo* BGSRangeFormationsSingleton_QFollowerInfo(BSUntypedPointerHandle_14001a300<21, 5>& ahFollower);
 
 private:
     uint32_t m_base;
@@ -981,11 +981,11 @@ private:
     BSTHashMap_14001a300 LeaderInfoMap;
 };
 
-RangeFollowerInfo_14001a300* BGSRangeFormationsSingleton_14001a300::BGSRangeFormationsSingleton_QFollowerInfo(BSUntypedPointerHandle_14001a300<21, 5>& ahFollower)
+RangeFollowerInfo* BGSRangeFormationsSingleton::BGSRangeFormationsSingleton_QFollowerInfo(BSUntypedPointerHandle_14001a300<21, 5>& ahFollower)
 {
     BSAutoReadLock_14001a300 guard(&MapsLock);
     uint32_t crc;
-    RangeFollowerInfo_14001a300* result = nullptr;
+    RangeFollowerInfo* result = nullptr;
     BSCRC32_GenerateCRC_2(crc, ahFollower.m_value, 0);
     BSTScatterTableEntry_14001a300* entry = FollowerInfoMap.Find(crc, ahFollower.m_value);
     if (entry) {

@@ -152,7 +152,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-struct Cls {
+struct TESObjectSTAT {
     void* vtbl00;
     uint8_t unk08[0x60];
     void* vtbl68;
@@ -161,16 +161,16 @@ struct Cls {
     uint8_t unk_b0[8];
     void* vtbl_b8;
     uint8_t unk_c0[8];
-    void* unk_c8;
+    void* spEmbeddedNavmesh;
 };
 
-extern "C" void TESObjectSTAT_dtor(Cls* self)
+extern "C" void TESObjectSTAT_dtor(TESObjectSTAT* self)
 {
     self->vtbl00 = &TESObjectSTAT_vftable_TESBoundObject;
     self->vtbl68 = &TESObjectSTAT_vftable_BGSModelMaterialSwap;
     self->vtbl_a8 = &TESObjectSTAT_vftable_BGSPropertySheet;
     self->vtbl_b8 = &TESObjectSTAT_vftable_BGSForcedLocRefType;
-    RefCounted* rc = static_cast<RefCounted*>(self->unk_c8);
+    RefCounted* rc = static_cast<RefCounted*>(self->spEmbeddedNavmesh);
     if (rc != nullptr) {
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(rc);
@@ -540,33 +540,33 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
-class LinkedForm : public TESForm {
+class TESObjectSTAT : public TESForm {
 public:
     void TESObjectSTAT_InitItemImpl();
     void TESForm_SetInitialized(bool notify);
 
     uint8_t unk020[0xb0];
-    TESForm* linked;
+    TESForm* data_pMaterialObj;
 };
 
 // Resolves the linked form id read from the plugin (type 0x82 only), then refreshes.
-void LinkedForm::TESObjectSTAT_InitItemImpl() {
+void TESObjectSTAT::TESObjectSTAT_InitItemImpl() {
     if (IsDeleted()) {
         return;
     }
-    if (linked) {
+    if (data_pMaterialObj) {
         TESForm* form;
         {
-            uint32_t id = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(linked));
+            uint32_t id = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data_pMaterialObj));
             TESForm::AddCompileIndex(id, GetFile(-1));
             form = TESForm_GetFormByNumericID(id);
         }
         if (form && form->formType == 0x82) {
-            linked = form;
+            data_pMaterialObj = form;
             TESForm_SetInitialized(true);
             return;
         }
-        linked = 0;
+        data_pMaterialObj = 0;
     }
     TESForm_SetInitialized(true);
 }
@@ -603,13 +603,13 @@ bool TESObjectSTAT_QIsSkyObject(const Flags* apThis)
 namespace ns_TESObjectSTAT_Clone3D {
 extern "C" void TESBoundObject_Clone3D_TESObject(void* self);
 
-struct Cls {
+struct TESObjectSTAT {
     uint8_t unk00[0xdc];
-    uint32_t f0dc;
-    uint32_t f0e0;
+    uint32_t data_fLeafAmplitude;
+    uint32_t data_fLeafFrequency;
 };
 
-extern "C" void TESObjectSTAT_Clone3D(Cls* self, void* apRequester, void** arsp3d)
+extern "C" void TESObjectSTAT_Clone3D(TESObjectSTAT* self, void* apRequester, void** arsp3d)
 {
     TESBoundObject_Clone3D_TESObject(self);
     void* p = *arsp3d;
@@ -622,8 +622,8 @@ extern "C" void TESObjectSTAT_Clone3D(Cls* self, void* apRequester, void** arsp3
             typedef void* (__fastcall *Fn220)(void*);
             void* r2 = reinterpret_cast<Fn220>(vt2[0x44])(r);
             if (r2 != nullptr) {
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r2) + 0x1c4) = self->f0dc;
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r2) + 0x1c8) = self->f0e0;
+                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r2) + 0x1c4) = self->data_fLeafAmplitude;
+                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(r2) + 0x1c8) = self->data_fLeafFrequency;
             }
         }
     }

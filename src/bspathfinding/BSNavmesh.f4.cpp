@@ -2008,27 +2008,27 @@ public:
     volatile long refCount;      // 0x08
 };
 
-class Owner
+class BSNavmesh
 {
 public:
     void BSNavmesh_RemoveObstacleUndoData(uint32_t index);
 
     char pad00[0x100];
-    NiRefObject** data;   // 0x100
-    uint32_t capacity;              // 0x108
+    NiRefObject** Obstacles_pBuffer;   // 0x100
+    uint32_t Obstacles_iAllocSize;              // 0x108
     uint32_t pad10C;
     BSTArrayBase base;              // 0x110
 };
 
-void Owner::BSNavmesh_RemoveObstacleUndoData(uint32_t index)
+void BSNavmesh::BSNavmesh_RemoveObstacleUndoData(uint32_t index)
 {
     ScopedMemoryContext context(0x48);
     uint32_t remaining = base.size - index - 1;
     uint32_t count = remaining < 1 ? remaining : 1;
-    NiRefObject* object = data[index];
+    NiRefObject* object = Obstacles_pBuffer[index];
     if (object && AtomicDecrement(&object->refCount) == 0)
         object->DeleteThis();
-    base.MoveItems(data, index, base.size - count, count, sizeof(NiRefObject*));
+    base.MoveItems(Obstacles_pBuffer, index, base.size - count, count, sizeof(NiRefObject*));
     --base.size;
 }
 }   // namespace ns_BSNavmesh_RemoveObstacleUndoData

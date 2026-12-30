@@ -1313,7 +1313,7 @@ struct ASString {
     }
 };
 
-struct LocalVU {
+struct VU {
     union {
         void* p1;
         struct { void* a; void* b; } vptr;
@@ -1324,7 +1324,7 @@ struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
 };
 
 struct StringMgrHolder {
@@ -1389,12 +1389,12 @@ struct UnboxArgV2 : UnboxArgV1 {
     }
 };
 
-struct ThunkFunc2 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x14229c320
-void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.p1;
     ASString def2(&vm.strHolder->stringMgr->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, 0u, def2);
@@ -1858,7 +1858,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_24(
 // @f4 0x14229c930
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_MakeClassTraits {
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -1873,7 +1873,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct Machine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -1881,21 +1881,21 @@ struct Machine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct ClassTraits;
-struct InstanceTraits;
-struct LocalClass;
+struct EventDispatcher;
+struct Class;
 
 extern const char Scaleform_GFx_AS3_fl_utils_TimerCI;
 extern const char Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_vftable;
 extern const char Scaleform_GFx_AS3_InstanceTraits_fl_utils_Timer_vftable;
 
-void Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(ClassTraits* self, Machine* machine, const void* classInfo);
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(InstanceTraits* self, Machine* machine, const void* classInfo);
-void Scaleform_GFx_AS3_Class_ctor(LocalClass* self, ClassTraits* classTraits);
-void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(ClassTraits* self, InstanceTraits* instanceTraits);
+void Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(ClassTraits* self, VM* machine, const void* classInfo);
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(EventDispatcher* self, VM* machine, const void* classInfo);
+void Scaleform_GFx_AS3_Class_ctor(Class* self, ClassTraits* classTraits);
+void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(ClassTraits* self, EventDispatcher* instanceTraits);
 
 // Class traits of this class: the base traits with its own vtable.
 struct ClassTraits
@@ -1903,42 +1903,42 @@ struct ClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    ClassTraits(Machine* machine)
+    ClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(this, machine, &Scaleform_GFx_AS3_fl_utils_TimerCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
-struct InstanceTraits
+struct EventDispatcher
 {
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    InstanceTraits(Machine* machine)
+    EventDispatcher(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(this, machine, &Scaleform_GFx_AS3_fl_utils_TimerCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_utils_Timer_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself, built by its out-of-line constructor.
-struct LocalClass
+struct Class
 {
     const void* vtable;
     uint8_t unk08[0x48];
 
-    LocalClass(ClassTraits* classTraits) { Scaleform_GFx_AS3_Class_ctor(this, classTraits); }
+    Class(ClassTraits* classTraits) { Scaleform_GFx_AS3_Class_ctor(this, classTraits); }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -1950,16 +1950,16 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_MakeClassTraits(Machine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) ClassTraits(machine));
 
-    InstanceTraits* instanceTraits = new (heap) InstanceTraits(machine);
+    EventDispatcher* instanceTraits = new (heap) EventDispatcher(machine);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(classTraits.pointer, instanceTraits);
 
-    new (heap) LocalClass(classTraits.pointer);
+    new (heap) Class(classTraits.pointer);
     return classTraits;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_MakeClassTraits
@@ -3139,12 +3139,12 @@ struct UnboxArgV1 : UnboxBase {
 };
 
 
-struct ThunkFunc1 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x14229d350
-void ThunkFunc1::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     ASString def1(&vm.strHolder->stringMgr->emptyNode);
     UnboxArgV1 args(vm, result, argc, argv, def1);
@@ -3454,32 +3454,32 @@ namespace Scaleform
 
 // @f4 0x14229d760
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_36 {
-struct AS3Value;
+struct Value;
 
 extern "C" {
-void Scaleform_GFx_AS3_Value_AddRefWeakRef(const AS3Value* v);
-void Scaleform_GFx_AS3_Value_AddRefInternal(const AS3Value* v);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(AS3Value* v);
-void Scaleform_GFx_AS3_Value_ReleaseInternal(AS3Value* v);
-const AS3Value& Scaleform_GFx_AS3_Value_GetUndefined();
+void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Value* v);
+void Scaleform_GFx_AS3_Value_AddRefInternal(const Value* v);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* v);
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* v);
+const Value& Scaleform_GFx_AS3_Value_GetUndefined();
 }
 
-struct LocalVU {
+struct VU {
     uint64_t lo;
     uint64_t hi;
 };
 
-struct AS3Value {
+struct Value {
     enum KindType { kVTableIndClosure = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
-    LocalVU value;
+    VU value;
 
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 
-    AS3Value(const AS3Value& other)
+    Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
         if (other.GetKind() > kVTableIndClosure) {
             if (other.IsWeakRef()) {
@@ -3489,10 +3489,10 @@ struct AS3Value {
             }
         }
     }
-    ~AS3Value();
+    ~Value();
 };
 
-AS3Value::~AS3Value() {
+Value::~Value() {
     if (GetKind() > kVTableIndClosure) {
         if (IsWeakRef()) {
             Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
@@ -3508,31 +3508,31 @@ struct LocalVM {
 };
 
 struct MemberFnPtr {
-    void (*fn)(void*, AS3Value&, const AS3Value&);
+    void (*fn)(void*, Value&, const Value&);
     int32_t adj;
 };
 
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_36;
 
-static inline AS3Value GetDef() {
+static inline Value GetDef() {
     return Scaleform_GFx_AS3_Value_GetUndefined();
 }
 
-static inline const AS3Value& PassRef(const AS3Value& v) {
+static inline const Value& PassRef(const Value& v) {
     return v;
 }
 
 struct UnboxArgV0 {
     LocalVM* vm;
-    AS3Value* result;
+    Value* result;
 
-    UnboxArgV0(LocalVM& v, AS3Value& r) : vm(&v), result(&r) {}
+    UnboxArgV0(LocalVM& v, Value& r) : vm(&v), result(&r) {}
 };
 
 struct UnboxArgV1 : public UnboxArgV0 {
-    const AS3Value* v1;
+    const Value* v1;
 
-    UnboxArgV1(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, const AS3Value& def)
+    UnboxArgV1(LocalVM& vm, Value& r, uint32_t argc, const Value* argv, const Value& def)
         : UnboxArgV0(vm, r), v1(argc > 0 ? &argv[0] : &def) {}
 };
 
@@ -3541,12 +3541,12 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_36(
     const void*,
     LocalVM& vm,
     const ThunkInfo& ti,
-    AS3Value& result,
+    Value& result,
     uint32_t argc,
-    const AS3Value* argv
+    const Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
+    Value defVal(PassRef(GetDef()));
     UnboxArgV1 args(vm, result, argc, argv, defVal);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_36.adj;
@@ -3735,32 +3735,32 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_0(
 
 // @f4 0x14229daf0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_40 {
-struct AS3Value;
+struct Value;
 
 extern "C" {
-void Scaleform_GFx_AS3_Value_AddRefWeakRef(const AS3Value* v);
-void Scaleform_GFx_AS3_Value_AddRefInternal(const AS3Value* v);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(AS3Value* v);
-void Scaleform_GFx_AS3_Value_ReleaseInternal(AS3Value* v);
-const AS3Value& Scaleform_GFx_AS3_Value_GetUndefined();
+void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Value* v);
+void Scaleform_GFx_AS3_Value_AddRefInternal(const Value* v);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* v);
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* v);
+const Value& Scaleform_GFx_AS3_Value_GetUndefined();
 }
 
-struct LocalVU {
+struct VU {
     uint64_t lo;
     uint64_t hi;
 };
 
-struct AS3Value {
+struct Value {
     enum KindType { kVTableIndClosure = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
-    LocalVU value;
+    VU value;
 
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 
-    AS3Value(const AS3Value& other)
+    Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
         if (other.GetKind() > kVTableIndClosure) {
             if (other.IsWeakRef()) {
@@ -3770,10 +3770,10 @@ struct AS3Value {
             }
         }
     }
-    ~AS3Value();
+    ~Value();
 };
 
-AS3Value::~AS3Value() {
+Value::~Value() {
     if (GetKind() > kVTableIndClosure) {
         if (IsWeakRef()) {
             Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
@@ -3789,31 +3789,31 @@ struct LocalVM {
 };
 
 struct MemberFnPtr {
-    void (*fn)(void*, AS3Value&, const AS3Value&);
+    void (*fn)(void*, Value&, const Value&);
     int32_t adj;
 };
 
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_40;
 
-static inline AS3Value GetDef() {
+static inline Value GetDef() {
     return Scaleform_GFx_AS3_Value_GetUndefined();
 }
 
-static inline const AS3Value& PassRef(const AS3Value& v) {
+static inline const Value& PassRef(const Value& v) {
     return v;
 }
 
 struct UnboxArgV0 {
     LocalVM* vm;
-    AS3Value* result;
+    Value* result;
 
-    UnboxArgV0(LocalVM& v, AS3Value& r) : vm(&v), result(&r) {}
+    UnboxArgV0(LocalVM& v, Value& r) : vm(&v), result(&r) {}
 };
 
 struct UnboxArgV1 : public UnboxArgV0 {
-    const AS3Value* v1;
+    const Value* v1;
 
-    UnboxArgV1(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, const AS3Value& def)
+    UnboxArgV1(LocalVM& vm, Value& r, uint32_t argc, const Value* argv, const Value& def)
         : UnboxArgV0(vm, r), v1(argc > 0 ? &argv[0] : &def) {}
 };
 
@@ -3822,12 +3822,12 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_40(
     const void*,
     LocalVM& vm,
     const ThunkInfo& ti,
-    AS3Value& result,
+    Value& result,
     uint32_t argc,
-    const AS3Value* argv
+    const Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
+    Value defVal(PassRef(GetDef()));
     UnboxArgV1 args(vm, result, argc, argv, defVal);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_ByteArray_40.adj;
@@ -6178,32 +6178,32 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_1(
 
 // @f4 0x1422a1eb0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Proxy_2 {
-struct AS3Value;
+struct Value;
 
 extern "C" {
-void Scaleform_GFx_AS3_Value_AddRefWeakRef(const AS3Value* v);
-void Scaleform_GFx_AS3_Value_AddRefInternal(const AS3Value* v);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(AS3Value* v);
-void Scaleform_GFx_AS3_Value_ReleaseInternal(AS3Value* v);
-const AS3Value& Scaleform_GFx_AS3_Value_GetUndefined();
+void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Value* v);
+void Scaleform_GFx_AS3_Value_AddRefInternal(const Value* v);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* v);
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* v);
+const Value& Scaleform_GFx_AS3_Value_GetUndefined();
 }
 
-struct LocalVU {
+struct VU {
     uint64_t lo;
     uint64_t hi;
 };
 
-struct AS3Value {
+struct Value {
     enum KindType { kVTableIndClosure = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
-    LocalVU value;
+    VU value;
 
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 
-    AS3Value(const AS3Value& other)
+    Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
         if (other.GetKind() > kVTableIndClosure) {
             if (other.IsWeakRef()) {
@@ -6213,10 +6213,10 @@ struct AS3Value {
             }
         }
     }
-    ~AS3Value();
+    ~Value();
 };
 
-AS3Value::~AS3Value() {
+Value::~Value() {
     if (GetKind() > kVTableIndClosure) {
         if (IsWeakRef()) {
             Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
@@ -6232,31 +6232,31 @@ struct LocalVM {
 };
 
 struct MemberFnPtr {
-    void (*fn)(void*, AS3Value&, const AS3Value&);
+    void (*fn)(void*, Value&, const Value&);
     int32_t adj;
 };
 
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_2;
 
-static inline AS3Value GetDef() {
+static inline Value GetDef() {
     return Scaleform_GFx_AS3_Value_GetUndefined();
 }
 
-static inline const AS3Value& PassRef(const AS3Value& v) {
+static inline const Value& PassRef(const Value& v) {
     return v;
 }
 
 struct UnboxArgV0 {
     LocalVM* vm;
-    AS3Value* result;
+    Value* result;
 
-    UnboxArgV0(LocalVM& v, AS3Value& r) : vm(&v), result(&r) {}
+    UnboxArgV0(LocalVM& v, Value& r) : vm(&v), result(&r) {}
 };
 
 struct UnboxArgV1 : public UnboxArgV0 {
-    const AS3Value* v1;
+    const Value* v1;
 
-    UnboxArgV1(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, const AS3Value& def)
+    UnboxArgV1(LocalVM& vm, Value& r, uint32_t argc, const Value* argv, const Value& def)
         : UnboxArgV0(vm, r), v1(argc > 0 ? &argv[0] : &def) {}
 };
 
@@ -6265,12 +6265,12 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_2(
     const void*,
     LocalVM& vm,
     const ThunkInfo& ti,
-    AS3Value& result,
+    Value& result,
     uint32_t argc,
-    const AS3Value* argv
+    const Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
+    Value defVal(PassRef(GetDef()));
     UnboxArgV1 args(vm, result, argc, argv, defVal);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_Proxy_2.adj;
@@ -6281,32 +6281,32 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_2(
 
 // @f4 0x1422a1ff0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_3 {
-struct AS3Value;
+struct Value;
 
 extern "C" {
-void Scaleform_GFx_AS3_Value_AddRefWeakRef(const AS3Value* v);
-void Scaleform_GFx_AS3_Value_AddRefInternal(const AS3Value* v);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(AS3Value* v);
-void Scaleform_GFx_AS3_Value_ReleaseInternal(AS3Value* v);
-const AS3Value& Scaleform_GFx_AS3_Value_GetUndefined();
+void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Value* v);
+void Scaleform_GFx_AS3_Value_AddRefInternal(const Value* v);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* v);
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* v);
+const Value& Scaleform_GFx_AS3_Value_GetUndefined();
 }
 
-struct LocalVU {
+struct VU {
     uint64_t lo;
     uint64_t hi;
 };
 
-struct AS3Value {
+struct Value {
     enum KindType { kVTableIndClosure = 9 };
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
-    LocalVU value;
+    VU value;
 
     KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
     bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 
-    AS3Value(const AS3Value& other)
+    Value(const Value& other)
         : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
         if (other.GetKind() > kVTableIndClosure) {
             if (other.IsWeakRef()) {
@@ -6316,10 +6316,10 @@ struct AS3Value {
             }
         }
     }
-    ~AS3Value();
+    ~Value();
 };
 
-AS3Value::~AS3Value() {
+Value::~Value() {
     if (GetKind() > kVTableIndClosure) {
         if (IsWeakRef()) {
             Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
@@ -6335,31 +6335,31 @@ struct LocalVM {
 };
 
 struct MemberFnPtr {
-    void (*fn)(void*, AS3Value&, const AS3Value&);
+    void (*fn)(void*, Value&, const Value&);
     int32_t adj;
 };
 
 extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_3;
 
-static inline AS3Value GetDef() {
+static inline Value GetDef() {
     return Scaleform_GFx_AS3_Value_GetUndefined();
 }
 
-static inline const AS3Value& PassRef(const AS3Value& v) {
+static inline const Value& PassRef(const Value& v) {
     return v;
 }
 
 struct UnboxArgV0 {
     LocalVM* vm;
-    AS3Value* result;
+    Value* result;
 
-    UnboxArgV0(LocalVM& v, AS3Value& r) : vm(&v), result(&r) {}
+    UnboxArgV0(LocalVM& v, Value& r) : vm(&v), result(&r) {}
 };
 
 struct UnboxArgV1 : public UnboxArgV0 {
-    const AS3Value* v1;
+    const Value* v1;
 
-    UnboxArgV1(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, const AS3Value& def)
+    UnboxArgV1(LocalVM& vm, Value& r, uint32_t argc, const Value* argv, const Value& def)
         : UnboxArgV0(vm, r), v1(argc > 0 ? &argv[0] : &def) {}
 };
 
@@ -6368,12 +6368,12 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_utils_Proxy_3(
     const void*,
     LocalVM& vm,
     const ThunkInfo& ti,
-    AS3Value& result,
+    Value& result,
     uint32_t argc,
-    const AS3Value* argv
+    const Value* argv
 ) {
     void* obj = ti.obj;
-    AS3Value defVal(PassRef(GetDef()));
+    Value defVal(PassRef(GetDef()));
     UnboxArgV1 args(vm, result, argc, argv, defVal);
     if (!vm.ExceptionThrown) {
         uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_utils_Proxy_3.adj;
@@ -12030,7 +12030,7 @@ private:
 };
 
 // Scaleform::GFx::AS3::Value
-struct LocalValue
+struct Value
 {
     uint8_t pad00[0x20];
 
@@ -12079,7 +12079,7 @@ public:
     LocalVM& GetVM() const { return GetTraits().GetVM(); }
 
     // Object::GetProperty
-    LocalCheckResult Scaleform_GFx_AS3_Object_GetProperty(const LocalMultiname& prop_name, LocalValue& value);
+    LocalCheckResult Scaleform_GFx_AS3_Object_GetProperty(const LocalMultiname& prop_name, Value& value);
 
     uint8_t pad00[0x28];
     Traits* pTraits;
@@ -12087,10 +12087,10 @@ public:
 };
 
 // Scaleform::GFx::AS3::Instances::fl_utils::ByteArray
-class LocalByteArray : public LocalObject
+class ByteArray : public LocalObject
 {
 public:
-    LocalCheckResult Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty(const LocalMultiname& prop_name, LocalValue& value);
+    LocalCheckResult Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty(const LocalMultiname& prop_name, Value& value);
 
     uint32_t GetLength() const { return Length; }
 
@@ -12107,7 +12107,7 @@ public:
     uint8_t* Data;          // 0x50
 };
 
-LocalCheckResult LocalByteArray::Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty(const LocalMultiname& prop_name, LocalValue& value)
+LocalCheckResult ByteArray::Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty(const LocalMultiname& prop_name, Value& value)
 {
     uint32_t ind;
     if (Scaleform_GFx_AS3_GetArrayInd_Multiname(prop_name, ind))
@@ -15672,20 +15672,20 @@ struct FindResult;
 
 struct RefObj;
 struct TaggedObject;
-struct Provider;
+struct File;
 struct DispatchOwner;
-struct Arena;
+struct SysFile;
 struct SimpleGuard;
-struct TaggedPtrHolder;
+struct String;
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefObject*);
 void Scaleform_RefCountImpl_Release(Child*);
-void Scaleform_RefCountImplCore_dtor(Arena* arena);
-void Scaleform_SysFile_ctor_SF_SysFile(Arena* arena);
+void Scaleform_RefCountImplCore_dtor(SysFile* arena);
+void Scaleform_SysFile_ctor_SF_SysFile(SysFile* arena);
 void* Scaleform_GFx_AS3_VM_Error_ctor(FindResult*,uint32_t,void*);
 void Scaleform_GFx_AS3_VM_ThrowTypeError(Resource* resource, void* result);
 void Scaleform_GFx_AS3_VM_ThrowError(void*,void*);
-void* Scaleform_String_ctor_uint64(TaggedPtrHolder* out, void* base, uint32_t count);
-bool Scaleform_SysFile_Open(Arena* arena, void* result, uint32_t first, uint32_t second);
+void* Scaleform_String_ctor_uint64(String* out, void* base, uint32_t count);
+bool Scaleform_SysFile_Open(SysFile* arena, void* result, uint32_t first, uint32_t second);
 
 extern void* Scaleform_Memory_pGlobalHeap;
 
@@ -15752,35 +15752,35 @@ struct ProviderTable
     void* unk30;
     void* unk38;
     void* unk40;
-    uint32_t (*unk48)(Provider* self, void* arg, uint32_t value);
+    uint32_t (*unk48)(File* self, void* arg, uint32_t value);
 };
 
-struct Provider
+struct File
 {
     ProviderTable* unk00;
 };
 
-struct Arena
+struct SysFile
 {
     void* unk00;
     void* unk08;
-    Provider* unk10;
+    File* unk10;
 
-    ~Arena()
+    ~SysFile()
     {
-        Provider* provider = unk10;
+        File* provider = unk10;
         if (provider)
             Scaleform_RefCountImpl_Release((Child*)provider);
         Scaleform_RefCountImplCore_dtor(this);
     }
 };
 
-struct TaggedPtrHolder
+struct String
 {
     uintptr_t unk00;
 };
 
-struct Holder
+struct Traits
 {
     void* unk00;
     void* unk08;
@@ -15810,14 +15810,14 @@ struct ContextContent
     uint32_t unk20;
 };
 
-struct Self
+struct ByteArray
 {
     void* unk00;
     void* unk08;
     void* unk10;
     void* unk18;
     void* unk20;
-    Holder* unk28;
+    Traits* unk28;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -15826,9 +15826,9 @@ struct Self
     void* unk50;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeFile(Self* self, void* unused, ContextContent** context)
+void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeFile(ByteArray* self, void* unused, ContextContent** context)
 {
-    Holder* holder = self->unk28;
+    Traits* holder = self->unk28;
     ContextContent* content = *context;
     Resource* resource = holder->unk80;
     uint8_t* tail = content->unk08;
@@ -15841,13 +15841,13 @@ void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeFile(Self* self, void* 
     }
     else
     {
-        Arena arena;
+        SysFile arena;
         Scaleform_SysFile_ctor_SF_SysFile(&arena);
 
         ContextContent* current = *context;
         uint32_t count = current->unk20;
         void* base = current->unk00;
-        TaggedPtrHolder tag;
+        String tag;
         void* result = Scaleform_String_ctor_uint64(&tag, base, count);
         bool ok = Scaleform_SysFile_Open(&arena, result, 0xb, 0x1b6);
 

@@ -35,12 +35,12 @@ struct MusicTrack
     virtual MusicStatus GetStatus();
 };
 
-struct MusicType
+struct BGSMusicType
 {
     void* dispatch;
-    uint32_t flags;
+    uint32_t uiFlags;
     uint32_t priority;
-    float fadeTime;
+    float fFadeTime;
     uint32_t currentTrack;
     uint8_t trackSettings[24];
     MusicTrack** tracks;
@@ -53,7 +53,7 @@ struct MusicType
     void BGSMusicType_DoUpdate();
 };
 
-void MusicType::BGSMusicType_DoUpdate()
+void BGSMusicType::BGSMusicType_DoUpdate()
 {
     const uint32_t repeatFlag = 1;
     const uint32_t completedFlag = 0x10;
@@ -67,13 +67,13 @@ void MusicType::BGSMusicType_DoUpdate()
     if (status != MusicStopping && status != MusicStopped &&
         tracks[currentTrack]->GetStatus() == MusicStopped)
     {
-        if ((reinterpret_cast<const uint8_t&>(flags) & repeatFlag) == 0)
+        if ((reinterpret_cast<const uint8_t&>(uiFlags) & repeatFlag) == 0)
         {
             status = MusicIdle;
         }
         else
         {
-            flags |= completedFlag;
+            uiFlags |= completedFlag;
             status = MusicStopped;
         }
     }
@@ -179,7 +179,7 @@ public:
 struct TrackArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
-class MusicType {
+class BGSMusicType {
 public:
     virtual void DoUpdate();
     virtual void DoPlay();
@@ -188,7 +188,7 @@ public:
     virtual void DoApplyDuckingAttenuation(uint16_t ausDuck);
     virtual void DoClearDucking();
     virtual void DoPrepare();
-    virtual ~MusicType();
+    virtual ~BGSMusicType();
 
     uint32_t uiFlags;
     uint8_t ucPriority;
@@ -201,7 +201,7 @@ public:
     int32_t eTypeStatus;
 };
 
-void MusicType::BGSMusicType_DoFinish(bool abImmediate)
+void BGSMusicType::BGSMusicType_DoFinish(bool abImmediate)
 {
     if (uiCurrentTrackIndex < TracksA.size) {
         MusicTrack* pTrack = ((MusicTrack**)TracksA.data)[uiCurrentTrackIndex];
@@ -341,19 +341,19 @@ struct HeapArray
     BSTArrayBase base;
 };
 
-struct MusicType
+struct BGSMusicType
 {
     void* vtable;
     uint8_t unk08[0x18];
     void* vtable20;
-    uint32_t unk28;
-    uint8_t unk2c;
-    uint16_t unk2e;
+    uint32_t uiFlags;
+    uint8_t ucPriority;
+    uint16_t usDucksOtherMusicBy;
     void* unk30;
-    HeapArray array38;
-    HeapArray array50;
+    HeapArray TrackHistoryA;
+    HeapArray TracksA;
     void* unk68;
-    void* string70;
+    void* cFormEditorID;
 };
 
 extern void* BGSMusicType_vftable_TESForm[];
@@ -372,20 +372,20 @@ static inline void ClearArray(HeapArray* array)
     }
 }
 
-void BGSMusicType_dtor(MusicType* music)
+void BGSMusicType_dtor(BGSMusicType* music)
 {
     music->vtable = BGSMusicType_vftable_TESForm;
     music->vtable20 = BGSMusicType_vftable_BSIMusicType;
 
-    ClearArray(&music->array50);
-    ClearArray(&music->array38);
+    ClearArray(&music->TracksA);
+    ClearArray(&music->TrackHistoryA);
 
     music->unk30 = 0;
-    music->unk28 = 0;
-    music->unk2c = 0x32;
-    music->unk2e = 0;
+    music->uiFlags = 0;
+    music->ucPriority = 0x32;
+    music->usDucksOtherMusicBy = 0;
 
-    BSFixedString_dtor(&music->string70);
+    BSFixedString_dtor(&music->cFormEditorID);
     BSIMusicType_dtor(&music->vtable20);
     TESForm_dtor(music);
 }
@@ -1226,15 +1226,15 @@ void BSIMusicType_DoPrepare()
 
 // @f4 0x1404bc470
 namespace ns_BSIMusicType_GetFlag {
-struct Record
+struct BSIMusicType
 {
     unsigned int unk00;
     unsigned int unk04;
-    unsigned int unk08;
+    unsigned int uiFlags;
 };
-bool BSIMusicType_GetFlag(const Record* record, unsigned int mask)
+bool BSIMusicType_GetFlag(const BSIMusicType* record, unsigned int mask)
 {
-    return (record->unk08 & mask) != 0;
+    return (record->uiFlags & mask) != 0;
 }
 }   // namespace ns_BSIMusicType_GetFlag
 
@@ -1331,14 +1331,14 @@ unsigned ConcreteObjectFormFactory<BGSMusicType, 113, 68, 8>::GetObjectType() co
 
 // @f4 0x1404bc4f0
 namespace ns_BSIMusicType_QCycleTracks {
-struct Record
+struct BSIMusicType
 {
     unsigned __int64 unk00;
-    unsigned int flags;
+    unsigned int uiFlags;
 };
-unsigned char BSIMusicType_QCycleTracks(const Record* record)
+unsigned char BSIMusicType_QCycleTracks(const BSIMusicType* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 2);
+    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 2);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BSIMusicType_QCycleTracks
@@ -1363,7 +1363,7 @@ bool DwordAt48EqualsWith2(const uint32_t* fields) {
 
 // @f4 0x1404bc530
 namespace ns_BSIMusicType_QPlaysOnce {
-struct Record
+struct BSIMusicType
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -1375,7 +1375,7 @@ struct Record
     unsigned char unk07;
     bool flag : 1;
 };
-bool BSIMusicType_QPlaysOnce(const Record* record)
+bool BSIMusicType_QPlaysOnce(const BSIMusicType* record)
 {
     return record->flag;
 }
@@ -1383,14 +1383,14 @@ bool BSIMusicType_QPlaysOnce(const Record* record)
 
 // @f4 0x1404bc540
 namespace ns_BSIMusicType_QUseTrackOrder {
-struct Record
+struct BSIMusicType
 {
     unsigned __int64 unk00;
-    unsigned int flags;
+    unsigned int uiFlags;
 };
-unsigned char BSIMusicType_QUseTrackOrder(const Record* record)
+unsigned char BSIMusicType_QUseTrackOrder(const BSIMusicType* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 3);
+    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 3);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BSIMusicType_QUseTrackOrder

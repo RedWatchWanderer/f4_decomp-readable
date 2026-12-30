@@ -13,19 +13,19 @@
 
 // @f4 0x1428a0de0
 namespace ns_ImageSpaceEffectFullScreenColor_ctor {
-struct Object
+struct ImageSpaceEffectFullScreenColor
 {
 	void** pVtable;
-	unsigned char uiValue;
+	unsigned char bIsActive;
 };
 extern void* ImageSpaceEffectFullScreenColor_vftable[];
-void ImageSpaceEffect_ctor(Object* apThis);
+void ImageSpaceEffect_ctor(ImageSpaceEffectFullScreenColor* apThis);
 
-Object* ImageSpaceEffectFullScreenColor_ctor(Object* apThis)
+ImageSpaceEffectFullScreenColor* ImageSpaceEffectFullScreenColor_ctor(ImageSpaceEffectFullScreenColor* apThis)
 {
 	ImageSpaceEffect_ctor(apThis);
 	apThis->pVtable = ImageSpaceEffectFullScreenColor_vftable;
-	apThis->uiValue = 0;
+	apThis->bIsActive = 0;
 	return apThis;
 }
 }   // namespace ns_ImageSpaceEffectFullScreenColor_ctor

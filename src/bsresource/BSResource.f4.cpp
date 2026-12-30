@@ -415,27 +415,27 @@ struct Functor
     bool flag;          // 0x18
 };
 
-struct Node
+struct Entry
 {
-    Node* next;           // 0x00
+    Entry* next;           // 0x00
     Location* location;   // 0x08
 };
 
-struct LocalGlobalLocations
+struct GlobalLocations
 {
     uint8_t pad00[0x14];
     BSSpinLock lock;            // 0x14
-    Node* head;       // 0x20
+    Entry* head;       // 0x20
 
     int BSResource_GlobalLocations_Traverse_AsyncStream(const char* apPath, Functor& arFunctor);
 };
 
 // src: PC_PDB_2019 0x141b7ee80 (GlobalLocations::Traverse<TCreateStreamFunctor<...>>)
-int LocalGlobalLocations::BSResource_GlobalLocations_Traverse_AsyncStream(const char* apPath, Functor& arFunctor)
+int GlobalLocations::BSResource_GlobalLocations_Traverse_AsyncStream(const char* apPath, Functor& arFunctor)
 {
     BSAutoLock guard(&lock);
     int result = 1;
-    for (Node* node = head; node && result; node = node->next)
+    for (Entry* node = head; node && result; node = node->next)
         result = arFunctor(node->location, apPath);
     return result;
 }
@@ -524,15 +524,15 @@ ErrorCode GlobalLocations::Traverse<TCreateStreamFunctor<BSTSmartPointer<Stream>
 
 // @f4 0x141b7f4f0
 namespace ns_BSResource_GlobalLocations_Traverse_BSResource_GetInfoFunctor {
-struct S_Arg3
+struct GetInfoFunctor
 {
     uint64_t m_o0;
     uint64_t m_o8;
 };
 
-struct S_Item
+struct Location
 {
-    virtual ~S_Item() {}
+    virtual ~Location() {}
     virtual void VFunc1() {}
     virtual void VFunc2() {}
     virtual void VFunc3() {}
@@ -542,10 +542,10 @@ struct S_Item
     virtual uint32_t VFunc7(void*, uint64_t, uint64_t) { return 0; }
 };
 
-struct S_Node
+struct Entry
 {
-    S_Node* m_o0;
-    S_Item* m_o8;
+    Entry* m_o0;
+    Location* m_o8;
 };
 
 struct S_LockGuard
@@ -564,21 +564,21 @@ struct S_LockGuard
     }
 };
 
-struct LocalS
+struct GlobalLocations
 {
     uint64_t m_o0;
     uint64_t m_o8;
     uint32_t m_o10;
     BSSpinLock m_o14;
     uint32_t m_o1c;
-    S_Node* m_o20;
+    Entry* m_o20;
 };
 
-uint32_t BSResource_GlobalLocations_Traverse_BSResource_GetInfoFunctor(LocalS* self, void* apPath, S_Arg3* arFunctor)
+uint32_t BSResource_GlobalLocations_Traverse_BSResource_GetInfoFunctor(GlobalLocations* self, void* apPath, GetInfoFunctor* arFunctor)
 {
     S_LockGuard guard(&self->m_o14);
     uint32_t result = 1;
-    for (S_Node* node = self->m_o20; node && result; node = node->m_o0)
+    for (Entry* node = self->m_o20; node && result; node = node->m_o0)
     {
         result = node->m_o8->VFunc7(apPath, arFunctor->m_o0, arFunctor->m_o8);
     }
@@ -600,7 +600,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Elem {
+struct Location {
     virtual void vf0();
     virtual void vf8();
     virtual void vf10();
@@ -609,23 +609,23 @@ struct Elem {
     virtual uint32_t vf28(void* a, void* b);
 };
 
-struct Node {
-    Node* next;
-    Elem* elem;
+struct Entry {
+    Entry* pNext;
+    Location* pLocation;
 };
 
-struct Obj {
+struct GlobalLocations {
     uint8_t unk00[0x14];
     BSSpinLock lock;
     uint8_t unk1c[4];
-    Node* head;
+    Entry* pHead;
 };
 
-uint32_t BSResource_GlobalLocations_Traverse_BSResource_TraversePrefixFunctor(Obj* self, void* apPath, void** arFunctor) {
+uint32_t BSResource_GlobalLocations_Traverse_BSResource_TraversePrefixFunctor(GlobalLocations* self, void* apPath, void** arFunctor) {
     LockGuard guard(&self->lock);
     uint32_t ok = 1;
-    for (Node* n = self->head; n && ok; n = n->next) {
-        ok = n->elem->vf28(apPath, *arFunctor);
+    for (Entry* n = self->pHead; n && ok; n = n->pNext) {
+        ok = n->pLocation->vf28(apPath, *arFunctor);
     }
     return ok;
 }
@@ -1203,7 +1203,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Elem {
+struct Location {
     virtual void vf0();
     virtual void vf8();
     virtual void vf10();
@@ -1215,22 +1215,22 @@ struct Elem {
     virtual uint32_t vf40(void* a);
 };
 
-struct Node {
-    Node* next;
-    Elem* elem;
+struct Entry {
+    Entry* pNext;
+    Location* elem;
 };
 
-struct Obj {
+struct GlobalLocations {
     uint8_t unk00[0x14];
     BSSpinLock lock;
     uint8_t unk1c[4];
-    Node* head;
+    Entry* head;
 };
 
-uint32_t BSResource_GlobalLocations_DoDelete(Obj* self, void* apPath) {
+uint32_t BSResource_GlobalLocations_DoDelete(GlobalLocations* self, void* apPath) {
     LockGuard guard(&self->lock);
     uint32_t ok = 1;
-    for (Node* n = self->head; n && ok; n = n->next) {
+    for (Entry* n = self->head; n && ok; n = n->pNext) {
         ok = n->elem->vf40(apPath);
     }
     return ok;
@@ -1267,7 +1267,7 @@ struct LockGuard {
     BSSpinLock* lock;
 };
 
-class EventSink {
+class Location {
 public:
     virtual void v00();
     virtual void v01();
@@ -1278,25 +1278,25 @@ public:
     virtual uint32_t ProcessEvent(void* event, void* source, void* extra);
 };
 
-struct SinkNode {
-    SinkNode* next;
-    EventSink* sink;
+struct Entry {
+    Entry* pNext;
+    Location* sink;
 };
 
-struct EventSource {
+struct GlobalLocations {
     uint32_t BSResource_GlobalLocations_DoGetInfo_Location(void* event, void* source, void* extra);
 
     uint8_t unk00[0x14];
     BSSpinLock lock;
     uint32_t unk1c;
-    SinkNode* sinks;
+    Entry* sinks;
 };
 
 // Dispatches the event to every sink until one stops it.
-uint32_t EventSource::BSResource_GlobalLocations_DoGetInfo_Location(void* event, void* source, void* extra) {
+uint32_t GlobalLocations::BSResource_GlobalLocations_DoGetInfo_Location(void* event, void* source, void* extra) {
     LockGuard guard(&lock);
     uint32_t result = 1;
-    for (SinkNode* node = sinks; node && result; node = node->next) {
+    for (Entry* node = sinks; node && result; node = node->pNext) {
         result = node->sink->ProcessEvent(event, source, extra);
     }
     return result;
@@ -1317,7 +1317,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Elem {
+struct Location {
     virtual void vf0();
     virtual void vf8();
     virtual void vf10();
@@ -1328,23 +1328,23 @@ struct Elem {
     virtual uint32_t vf38(void* a, void* b, void* c);
 };
 
-struct Node {
-    Node* next;
-    Elem* elem;
+struct Entry {
+    Entry* pNext;
+    Location* pLocation;
 };
 
-struct Obj {
+struct GlobalLocations {
     uint8_t unk00[0x14];
     BSSpinLock lock;
     uint8_t unk1c[4];
-    Node* head;
+    Entry* head;
 };
 
-uint32_t BSResource_GlobalLocations_DoGetInfo_LocationTraverser(Obj* self, void* apPath, void* arResult, void* apTraverser) {
+uint32_t BSResource_GlobalLocations_DoGetInfo_LocationTraverser(GlobalLocations* self, void* apPath, void* arResult, void* apTraverser) {
     LockGuard guard(&self->lock);
     uint32_t ok = 1;
-    for (Node* n = self->head; n && ok; n = n->next) {
-        ok = n->elem->vf38(apPath, arResult, apTraverser);
+    for (Entry* n = self->head; n && ok; n = n->pNext) {
+        ok = n->pLocation->vf38(apPath, arResult, apTraverser);
     }
     return ok;
 }
@@ -1421,7 +1421,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Elem {
+struct Location {
     virtual void vf0();
     virtual void vf8();
     virtual void vf10();
@@ -1430,22 +1430,22 @@ struct Elem {
     virtual uint32_t vf28(void* a, void* b);
 };
 
-struct Node {
-    Node* next;
-    Elem* elem;
+struct Entry {
+    Entry* next;
+    Location* elem;
 };
 
-struct Obj {
+struct GlobalLocations {
     uint8_t unk00[0x14];
     BSSpinLock lock;
     uint8_t unk1c[4];
-    Node* head;
+    Entry* pHead;
 };
 
-uint32_t BSResource_GlobalLocations_DoTraversePrefix(Obj* self, void* apPrefix, void* arTraverser) {
+uint32_t BSResource_GlobalLocations_DoTraversePrefix(GlobalLocations* self, void* apPrefix, void* arTraverser) {
     LockGuard guard(&self->lock);
     uint32_t ok = 1;
-    for (Node* n = self->head; n && ok; n = n->next) {
+    for (Entry* n = self->pHead; n && ok; n = n->next) {
         ok = n->elem->vf28(apPrefix, arTraverser);
     }
     return ok;
@@ -1522,21 +1522,21 @@ void GlobalLocations::BSResource_GlobalLocations_DoUnmount()
 
 // @f4 0x141b82040
 namespace ns_BSResource_GlobalLocations_FlushPendingMounts {
-struct S_Node {
-    S_Node* m_o00;
+struct Entry {
+    Entry* m_o00;
     void* m_o08;
     uint32_t m_o10;
 };
 
-struct LocalS {
+struct GlobalLocations {
     uint64_t m_o00;
     uint64_t m_o08;
     uint32_t m_o10;
     BSSpinLock m_o14;
     uint32_t m_o1c;
     uint64_t m_o20;
-    S_Node* m_o28;
-    S_Node* m_o30;
+    Entry* m_o28;
+    Entry* m_o30;
 };
 
 struct LockGuard {
@@ -1551,17 +1551,17 @@ struct LockGuard {
     }
 };
 
-extern void BSResource_GlobalLocations_Insert(LocalS* a1, void* a2, uint32_t a3);
+extern void BSResource_GlobalLocations_Insert(GlobalLocations* a1, void* a2, uint32_t a3);
 
-void BSResource_GlobalLocations_FlushPendingMounts(LocalS* self) {
+void BSResource_GlobalLocations_FlushPendingMounts(GlobalLocations* self) {
     if (!self->m_o28) {
         return;
     }
     LockGuard guard(&self->m_o14);
-    S_Node* node = self->m_o28;
+    Entry* node = self->m_o28;
     self->m_o28 = nullptr;
     while (node) {
-        S_Node* next = node->m_o00;
+        Entry* next = node->m_o00;
         node->m_o00 = self->m_o30;
         self->m_o30 = node;
         BSResource_GlobalLocations_Insert(self, node->m_o08, node->m_o10);
@@ -1572,39 +1572,39 @@ void BSResource_GlobalLocations_FlushPendingMounts(LocalS* self) {
 
 // @f4 0x141b826c0
 namespace ns_BSResource_GlobalLocations_Insert {
-struct Val {
+struct Location {
     virtual void V0();
     virtual int32_t V8();
     uint8_t m08;
 };
 
-struct Node {
-    Node() : next(0), val(0), prio((uint32_t)-1) {}
-    Node* next;
-    Val* val;
+struct Entry {
+    Entry() : next(0), val(0), prio((uint32_t)-1) {}
+    Entry* next;
+    Location* val;
     uint32_t prio;
 };
 
-struct Obj {
+struct GlobalLocations {
     uint64_t m00[2];
     uint32_t m10;
     BSSpinLock lock;
     uint32_t m1C;
-    Node* head;
-    Node* tail;
-    Node* freeList;
+    Entry* head;
+    Entry* tail;
+    Entry* freeList;
 };
 
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" Node* MemoryManager_Allocate(void* a, uint32_t sz, uint32_t align, uint32_t f);
+extern "C" Entry* MemoryManager_Allocate(void* a, uint32_t sz, uint32_t align, uint32_t f);
 
-void BSResource_GlobalLocations_Insert(Obj* self, Val* val, uint32_t prio) {
+void BSResource_GlobalLocations_Insert(GlobalLocations* self, Location* val, uint32_t prio) {
     BSAutoLock<BSSpinLock> g(self->lock);
-    Node** prev = &self->head;
-    Node* found = 0;
-    Node* cur = self->head;
+    Entry** prev = &self->head;
+    Entry* found = 0;
+    Entry* cur = self->head;
     while (cur && cur->prio < prio) {
         if (cur->val == val) {
             found = cur;
@@ -1614,7 +1614,7 @@ void BSResource_GlobalLocations_Insert(Obj* self, Val* val, uint32_t prio) {
         }
         cur = *prev;
     }
-    Node** insertPos = prev;
+    Entry** insertPos = prev;
     if (!found) {
         while (!found) {
             cur = *prev;
@@ -1636,8 +1636,8 @@ void BSResource_GlobalLocations_Insert(Obj* self, Val* val, uint32_t prio) {
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                Node* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
-                found = mem ? new (mem) Node() : 0;
+                Entry* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+                found = mem ? new (mem) Entry() : 0;
             }
             if (!found) {
                 return;

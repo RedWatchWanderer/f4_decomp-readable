@@ -141,7 +141,7 @@ void BSTimerModifier_activate(Obj* self) { self->m_value = 0; }
 
 // @f4 0x141f75f60
 namespace ns_BSTimerModifier_update {
-struct Listener
+struct hkbSymbolIdMap
 {
     virtual void S0();
     virtual void S1();
@@ -150,10 +150,10 @@ struct Listener
     virtual uint32_t GetId();
 };
 
-struct Behavior
+struct hkbBehaviorGraph
 {
     char pad00[0xf0];
-    Listener* listener;     // 0xf0
+    hkbSymbolIdMap* m_eventIdMap;     // 0xf0
 };
 
 template <class T>
@@ -169,19 +169,19 @@ class hkbEventQueue : public hkQueue<hkbEvent>
 {
 };
 
-struct Character
+struct hkbCharacter
 {
     char pad00[0xb8];
-    hkbEventQueue* eventQueue;      // 0xb8
+    hkbEventQueue* m_eventQueue;      // 0xb8
 };
 
 class hkbBehaviorGraph;
 class hkbContext
 {
 public:
-    Character* m_character;     // 0x00
+    hkbCharacter* m_character;     // 0x00
     hkbBehaviorGraph* m_rootBehavior;                 // 0x08
-    Behavior* m_behavior;       // 0x10
+    hkbBehaviorGraph* m_behavior;       // 0x10
     void* m_nodeToIndexMap;               // 0x18
     hkbEventQueue* m_eventQueue;        // 0x20
 };
@@ -235,10 +235,10 @@ void BSTimerModifier::update(const hkbContext& context, float timestep)
     {
         if (m_alarmEventId != 0xffffffff)
         {
-            Listener* listener = context.m_behavior->listener;
+            hkbSymbolIdMap* listener = context.m_behavior->m_eventIdMap;
             hkbEventQueue* queue = context.m_eventQueue;
             if (!queue)
-                queue = context.m_character->eventQueue;
+                queue = context.m_character->m_eventQueue;
             hkbEvent event;
             event.id = m_alarmEventId;
             event.payload = m_alarmEventPayload;

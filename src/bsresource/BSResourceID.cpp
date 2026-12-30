@@ -153,30 +153,30 @@ BSResource::ID::ID(const char* apPath) // src: PDB 1.10.155
 // @f4 0x141b6f110
 namespace ns_BSResource_ID_ctor_char_BSResourceID_2 {
 struct StringPool;
-struct PathKey
+struct FileID
 {
-	uint32_t m_lo;  // 00
-	uint32_t m_hi;  // 04
+	uint32_t uiFile;  // 00
+	uint32_t uiExt;  // 04
 };
 
 StringPool* BSTSingletonImplicit_BSResource_RemapTable_QInstance();
 void BSCRC32_GenerateCRC_char_uint64(uint32_t* a_handle, const char* a_text, uint32_t a_length, StringPool* a_pool, uint32_t a_flags);
-PathKey* BSResource_FileID_ctor_char(PathKey* a_result, const char* a_text);
+FileID* BSResource_FileID_ctor_char(FileID* a_result, const char* a_text);
 
 // A path entry: a key and the pooled text of a directory path without its trailing separator.
-struct PathEntry
+struct ID
 {
-	PathEntry* BSResource_ID_ctor_char_BSResourceID_2(const char* a_path, const char* a_keyText);
+	ID* BSResource_ID_ctor_char_BSResourceID_2(const char* a_path, const char* a_keyText);
 
-	PathKey m_key;      // 00
-	uint32_t m_handle;  // 08
+	FileID m_key;      // 00
+	uint32_t uiDir;  // 08
 };
 
-PathEntry* PathEntry::BSResource_ID_ctor_char_BSResourceID_2(const char* a_path, const char* a_keyText)
+ID* ID::BSResource_ID_ctor_char_BSResourceID_2(const char* a_path, const char* a_keyText)
 {
-	m_key.m_lo = 0;
-	m_key.m_hi = 0;
-	m_handle = 0;
+	m_key.uiFile = 0;
+	m_key.uiExt = 0;
+	uiDir = 0;
 	if (a_path) {
 		const char* scan = a_path;
 		int last = 0;
@@ -187,13 +187,13 @@ PathEntry* PathEntry::BSResource_ID_ctor_char_BSResourceID_2(const char* a_path,
 			c = *scan;
 		}
 		bool separator = last == '\\' || last == '/';
-		BSCRC32_GenerateCRC_char_uint64(&m_handle, a_path, static_cast<uint32_t>((separator ? ((scan - 1 == a_path) ? scan : scan - 1) : scan) - a_path), BSTSingletonImplicit_BSResource_RemapTable_QInstance(), 0);
+		BSCRC32_GenerateCRC_char_uint64(&uiDir, a_path, static_cast<uint32_t>((separator ? ((scan - 1 == a_path) ? scan : scan - 1) : scan) - a_path), BSTSingletonImplicit_BSResource_RemapTable_QInstance(), 0);
 	}
 	if (a_keyText) {
-		PathKey key;
-		const PathKey& result = *BSResource_FileID_ctor_char(&key, a_keyText);
-		m_key.m_lo = result.m_lo;
-		m_key.m_hi = result.m_hi;
+		FileID key;
+		const FileID& result = *BSResource_FileID_ctor_char(&key, a_keyText);
+		m_key.uiFile = result.uiFile;
+		m_key.uiExt = result.uiExt;
 	}
 	return this;
 }

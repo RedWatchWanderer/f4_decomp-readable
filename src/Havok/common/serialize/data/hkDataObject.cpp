@@ -272,12 +272,12 @@ void hkDataWorld::addClassMember(hkDataClass& klass, char const* name, hkTypeMan
 
 // @f4 0x141938730
 namespace ns_hkDataWorld_setClassParent {
-struct Obj
+struct hkDataWorld
 {
     void hkDataWorld_setClassParent();
 };
 
-void Obj::hkDataWorld_setClassParent()
+void hkDataWorld::hkDataWorld_setClassParent()
 {
 }
 }   // namespace ns_hkDataWorld_setClassParent
@@ -395,12 +395,12 @@ void hkDataWorld_castObject()
 
 // @f4 0x1419387b0
 namespace ns_hkDataWorld_copyClassFromWorld {
-struct Obj
+struct hkDataWorld
 {
     void* hkDataWorld_copyClassFromWorld();
 };
 
-void* Obj::hkDataWorld_copyClassFromWorld()
+void* hkDataWorld::hkDataWorld_copyClassFromWorld()
 {
     return 0;
 }

@@ -49,7 +49,7 @@ namespace ns_DisguiseEffect_EvaluateActiveStatus {
 
 class DisguiseEffect;
 
-class EffectListener
+class MagicTarget
 {
 public:
     virtual void Unused00();
@@ -86,7 +86,7 @@ public:
     virtual void EvaluateActiveStatus(float afTimeDelta, bool abForceUpdate);   // 7
 
     uint8_t pad08[0x50];                 // 0x08
-    EffectListener* pListener;           // 0x58
+    MagicTarget* pListener;           // 0x58
     uint8_t pad60[0x24];                 // 0x60
     EFFECT_STATUS status;                // 0x84
 };
@@ -160,14 +160,14 @@ void DisguiseEffect::SaveGame(BGSSaveFormBuffer* buffer) const
 
 // @f4 0x140c5b380
 namespace ns_DisguiseEffect_LoadGame {
-struct Object;
+struct DisguiseEffect;
 
 struct Member98_Object
 {
 	char data[0x8];
 };
 
-struct Object
+struct DisguiseEffect
 {
 	char pad00[0x98];
 	Member98_Object k98;
@@ -176,7 +176,7 @@ struct Object
 void ActiveEffect_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void DisguiseEffect_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void DisguiseEffect_LoadGame(DisguiseEffect* apThis, unsigned __int64 auiArg1)
 {
 	ActiveEffect_LoadGame();
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k98, 4, 4);
@@ -201,12 +201,12 @@ void DisguiseEffect_FinishLoadGame(char* self)
 
 // @f4 0x140c5b3f0
 namespace ns_DisguiseEffect_InitiateDetectionCheck {
-struct Object;
+struct DisguiseEffect;
 class Result2;
 struct Local8;
-struct Result5;
+struct Actor;
 
-struct Object
+struct DisguiseEffect
 {
 	char pad00[0x48];
 	unsigned __int64 u48;
@@ -236,7 +236,7 @@ struct Member110_Result5
 	char data[0x8];
 };
 
-struct Result5
+struct Actor
 {
 	char pad00[0x110];
 	Member110_Result5 k110;
@@ -247,13 +247,13 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned __int64 pPlayer_2;
 void MemoryManager_UpdateInitState(void*, void*);
-Result2* DisguiseEffect_DetectionChecker_ctor(unsigned __int64, Object*);
+Result2* DisguiseEffect_DetectionChecker_ctor(unsigned __int64, DisguiseEffect*);
 void ProcessLists_ForHighProcessArray_DisguiseEffect(unsigned __int64, void*);
 void DetectionCollector_Start(Result2*);
-Result5* PlayerCharacter_GetAssumedIdentity(unsigned __int64);
+Actor* PlayerCharacter_GetAssumedIdentity(unsigned __int64);
 void MagicTarget_Dispel_EffectItem(void*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
 
-void DisguiseEffect_InitiateDetectionCheck(Object* apThis)
+void DisguiseEffect_InitiateDetectionCheck(DisguiseEffect* apThis)
 {
 	Local8 kLocal8;
 	apThis->u98 = 0;
@@ -281,7 +281,7 @@ void DisguiseEffect_InitiateDetectionCheck(Object* apThis)
 	ProcessLists_ForHighProcessArray_DisguiseEffect(v1, &kLocal8);
 	DetectionCollector_Start(v0);
 	v0->u30 = 0;
-	Result5* assumedIdentity = PlayerCharacter_GetAssumedIdentity(pPlayer_2);
+	Actor* assumedIdentity = PlayerCharacter_GetAssumedIdentity(pPlayer_2);
 	if (assumedIdentity)
 	{
 	MagicTarget_Dispel_EffectItem(&assumedIdentity->k110, apThis->u50, apThis->u48, pPlayer_2, 0);
@@ -348,30 +348,30 @@ extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle
 extern "C" void* DisguiseEffect_DetectionChecker_vftable;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct Cls {
+struct DetectionChecker {
     void* vftable;
     uint8_t unk08[0x28];
-    void* unk30;
-    uint32_t unk38;
+    void* pDisguiseEffect;
+    uint32_t hEffectTarget;
 };
 
-extern "C" Cls* DisguiseEffect_DetectionChecker_ctor(Cls* self, void* arg)
+extern "C" DetectionChecker* DisguiseEffect_DetectionChecker_ctor(DetectionChecker* self, void* arg)
 {
     DetectionCollector_ctor(self, 8);
-    self->unk30 = arg;
+    self->pDisguiseEffect = arg;
     self->vftable = &DisguiseEffect_DetectionChecker_vftable;
-    self->unk38 = 0;
+    self->hEffectTarget = 0;
     if (arg != nullptr) {
         void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg) + 0x58);
         if (rcx != nullptr) {
             void* rax = MagicTarget_GetTargetAsActor(rcx);
             if (rax != nullptr && (*(reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 0x28)) & 0x3ff) == 0) {
-                self->unk38 = BSUntypedPointerHandle_21_5_hNull;
+                self->hEffectTarget = BSUntypedPointerHandle_21_5_hNull;
                 return self;
             }
             uint32_t out;
             BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&out, rax);
-            self->unk38 = out;
+            self->hEffectTarget = out;
         }
     }
     return self;
@@ -384,14 +384,14 @@ struct DetectionChecker;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
-struct Object6;
+struct DisguiseEffect;
+struct MagicItem;
 
 struct DetectionChecker
 {
     uint8_t pad0[0x2c];
     unsigned int m2c; // +0x2c
-    Object5* m30; // +0x30
+    DisguiseEffect* m30; // +0x30
     unsigned char m38; // +0x38
 };
 
@@ -414,15 +414,15 @@ struct Object4
     int m8; // +0x8
 };
 
-struct Object5
+struct DisguiseEffect
 {
     uint8_t pad0[0x48];
-    Object6* m48; // +0x48
+    MagicItem* m48; // +0x48
     uint8_t pad50[0x48];
     int m98; // +0x98
 };
 
-struct Object6
+struct MagicItem
 {
     virtual void vf0();
     virtual void vf1();
@@ -550,7 +550,7 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
             {
                 Object3* value2 = (Object3*)tmp;
                 void* result2 = MagicTarget_FindEffect(&tmp->m110, 0x2c, 1);
-                apThis->m30 = (Object5*)result2;
+                apThis->m30 = (DisguiseEffect*)result2;
                 Object4* sub = (Object4*)&value2->m20;
                 long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
                 if (((result3 - 1) & 0x3ff) == 0)
@@ -620,14 +620,14 @@ extern "C" void PlayerCharacter_SetAssumedIdentity(void* a, void* b);
 extern "C" bool Actor_IsInCombatWithActor(void* self, void* a);
 extern "C" void* pPlayer_2;
 
-struct Cls {
+struct DisguiseEffect {
     uint8_t unk00[0x58];
-    void* unk58;
+    void* pTarget;
 };
 
-extern "C" void DisguiseEffect_Start(Cls* self)
+extern "C" void DisguiseEffect_Start(DisguiseEffect* self)
 {
-    void* rcx = self->unk58;
+    void* rcx = self->pTarget;
     if (rcx == nullptr) {
         return;
     }
@@ -932,21 +932,21 @@ void DetectionListener_DetectionListenerRemoved(DetectionListener* object)
 namespace ns_DisguiseEffect_DetectionChecker_InvalidateStoredEffect {
 // DisguiseEffect_DetectionChecker_InvalidateStoredEffect: clears the pointer at +0x30.
 // src: reasoned (name unknown)
-struct Object {
+struct DetectionChecker {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t KnowledgeArray_pBuffer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    void*    value;  // 30
+    void*    pDisguiseEffect;  // 30
 
     void DisguiseEffect_DetectionChecker_InvalidateStoredEffect();
 };
 
-void Object::DisguiseEffect_DetectionChecker_InvalidateStoredEffect()
+void DetectionChecker::DisguiseEffect_DetectionChecker_InvalidateStoredEffect()
 {
-    value = 0;
+    pDisguiseEffect = 0;
 }
 }   // namespace ns_DisguiseEffect_DetectionChecker_InvalidateStoredEffect
 
@@ -976,7 +976,7 @@ namespace ns_NiPointer_DisguiseEffect_DetectionChecker_Release {
 // NiPointer_DisguiseEffect_DetectionChecker_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class DetectionChecker {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -987,10 +987,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_DisguiseEffect_DetectionChecker_Release(Inner* a_object);
+    void NiPointer_DisguiseEffect_DetectionChecker_Release(DetectionChecker* a_object);
 };
 
-void Object::NiPointer_DisguiseEffect_DetectionChecker_Release(Inner* a_object)
+void Object::NiPointer_DisguiseEffect_DetectionChecker_Release(DetectionChecker* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();

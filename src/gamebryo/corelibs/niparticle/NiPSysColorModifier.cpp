@@ -620,21 +620,21 @@ bool NiPSysColorModifier::Update(float fTime, NiPSysData* pkData, NiPoint3* apPo
 
 // @f4 0x141c6df20
 namespace ns_NiPSysColorModifier_ctor {
-struct Object
+struct NiPSysColorModifier
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned __int64 u30;
+	unsigned __int64 m_spColorData;
 	unsigned __int64 u38;
 };
 extern void* NiPSysColorModifier_vftable[];
-void NiPSysModifier_ctor(Object* apThis);
+void NiPSysModifier_ctor(NiPSysColorModifier* apThis);
 
-Object* NiPSysColorModifier_ctor(Object* apThis)
+NiPSysColorModifier* NiPSysColorModifier_ctor(NiPSysColorModifier* apThis)
 {
 	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = NiPSysColorModifier_vftable;
-	apThis->u30 = 0;
+	apThis->m_spColorData = 0;
 	apThis->u38 = 0;
 	return apThis;
 }
@@ -659,16 +659,16 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct NiPSysColorModifier
 {
 	char pad00[0x30];
-	NiRefObject* p30;
+	NiRefObject* m_spColorData;
 };
-void NiPSysModifier_dtor(Object* apThis);
+void NiPSysModifier_dtor(NiPSysColorModifier* apThis);
 
-void NiPSysColorModifier_dtor(Object* apThis)
+void NiPSysColorModifier_dtor(NiPSysColorModifier* apThis)
 {
-	if (NiRefObject* p30 = apThis->p30)
+	if (NiRefObject* p30 = apThis->m_spColorData)
 	{
 		if (_InterlockedDecrement(&p30->m_uiRefCount) == 0)
 			p30->DeleteThis();
@@ -690,16 +690,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct NiPSysColorModifier
 {
 	char pad00[0x30];
-	NiRefObject* p30;
+	NiRefObject* m_spColorData;
 };
-void NiPSysModifier_dtor(Object* apThis);
+void NiPSysModifier_dtor(NiPSysColorModifier* apThis);
 
-Object* NiPSysColorModifier_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+NiPSysColorModifier* NiPSysColorModifier_scalar_deleting_dtor(NiPSysColorModifier* apThis, unsigned int auiFlags)
 {
-	if (NiRefObject* p30 = apThis->p30)
+	if (NiRefObject* p30 = apThis->m_spColorData)
 	{
 		if (_InterlockedDecrement(&p30->m_uiRefCount) == 0)
 			p30->DeleteThis();

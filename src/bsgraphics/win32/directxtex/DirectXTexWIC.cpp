@@ -2182,7 +2182,7 @@ namespace ns_ScopedObject_IPropertyBag2_Reset {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), ScopedObject reset in
 // scoped.h: releases the held COM object and takes the new pointer.
 
-struct IUnknownLike
+struct IPropertyBag2
 {
     virtual long QueryInterface(const void* riid, void** object) = 0;
     virtual unsigned long AddRef() = 0;
@@ -2191,10 +2191,10 @@ struct IUnknownLike
 
 struct ScopedObject
 {
-    IUnknownLike* _pointer;
+    IPropertyBag2* _pointer;
 };
 
-void ScopedObject_IPropertyBag2_Reset(ScopedObject* self, IUnknownLike* p)
+void ScopedObject_IPropertyBag2_Reset(ScopedObject* self, IPropertyBag2* p)
 {
     if (self->_pointer)
         self->_pointer->Release();

@@ -687,7 +687,7 @@ void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* source, void* destination);
 
-struct LockedSlot {
+struct MovementAgentPathFollowerStandard {
     uint8_t unk00[0x178];
     uint8_t lock[0x18];
     uint8_t unk190[0x8];
@@ -699,7 +699,7 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool MovementAgentPathFollowerStandard_GetCurrentPath(LockedSlot* self, void* source)
+bool MovementAgentPathFollowerStandard_GetCurrentPath(MovementAgentPathFollowerStandard* self, void* source)
 {
     ReadGuard guard(self->lock);
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(source, self->unk190);
@@ -1593,7 +1593,7 @@ struct MovementPoint {
     s.ReadFloat(z);
   }
 };
-struct MovementPointAligned : MovementPoint {
+struct NiPoint3A : MovementPoint {
   float w;
 };
 class MemoryManager {
@@ -1739,7 +1739,7 @@ public:
     MovementPoint movement, rotation;
     char status[8];
   } TweenerOutput;
-  MovementPointAligned LastMovementEuler, LastPointOnPath;
+  NiPoint3A LastMovementEuler, LastPointOnPath;
   float fLastParameter;
   unsigned MyID;
   IMovementControllerRegisterInterface *pRegisterInterface;
@@ -1904,32 +1904,32 @@ private:
     BSTArrayBase nodeCount;
 };
 
-class IMovementQueryPathProgress {
+class IMovementParameters {
 public:
-    virtual ~IMovementQueryPathProgress();
+    virtual ~IMovementParameters();
     virtual float GetPathParameter() const = 0;
 };
 
-struct PathFollowerMovementData {
+struct BSPathingRequest {
     unsigned char controllerData[0x100];
-    const IMovementQueryPathProgress* pathProgress;
+    const IMovementParameters* spDefaultParameters;
 };
 
 struct PathFollowerStateUpdateData {
     unsigned char updateData[0x20];
-    const PathFollowerMovementData* movementData;
+    const BSPathingRequest* movementData;
 };
 
 struct ICheckEndReachedFunctor {
     virtual ~ICheckEndReachedFunctor();
 };
 
-class PathFollowerState {
+class IPathFollowerState {
 public:
-    virtual ~PathFollowerState();
+    virtual ~IPathFollowerState();
 };
 
-class PathFollowerStateFollowPathToParameter : public PathFollowerState {
+class PathFollowerStateFollowPathToParameter : public IPathFollowerState {
 public:
     void Init(const PathFollowerStateUpdateData& data, float startParameter, bool stopAtParameter,
         float endParameter, const ICheckEndReachedFunctor& endCheck, bool allowPassingEnd);
@@ -1963,7 +1963,7 @@ class MovementAgentPathFollowerStandard {
     unsigned char pathRequestData[0xc];
     BSPathingSolution* solution;
     unsigned char pathData[0x18];
-    PathFollowerState* activeState;
+    IPathFollowerState* activeState;
     unsigned char idleData[4];
     float actionParameter;
     float actionStartSpeed;
@@ -1983,7 +1983,7 @@ void MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayPoint(const Pat
     }
 
     endParameter = halfwayParameter;
-    followPath.Init(data, data.movementData ? data.movementData->pathProgress->GetPathParameter() : 0.0f,
+    followPath.Init(data, data.movementData ? data.movementData->spDefaultParameters->GetPathParameter() : 0.0f,
         true, halfwayParameter, halfwayEndCheck, false);
     shortcut.Init(data);
     activeState = &followPath;
@@ -2220,9 +2220,9 @@ public:
     bool partialPath;
 };
 
-class IMovementSpeedParameters {
+class IMovementParameters {
 public:
-    virtual ~IMovementSpeedParameters();
+    virtual ~IMovementParameters();
     virtual float GetNormalizedSpeed() const;
 };
 
@@ -2231,7 +2231,7 @@ public:
     unsigned char requestData[0x90];
     float normalizedSpeedAtGoal;
     unsigned char goalData[0x6c];
-    const IMovementSpeedParameters* speedParameters;
+    const IMovementParameters* speedParameters;
 };
 
 class MovementAgentPathFollowerStandard {

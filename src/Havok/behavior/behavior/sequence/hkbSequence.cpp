@@ -451,14 +451,14 @@ hkbSequence::hkbSequence(hkFinishLoadedObjectFlag flag)
 
 // @f4 0x1419ce340
 namespace ns_hkbModifier_ctor_hkbSequence {
-struct Object;
+struct hkbModifier;
 struct Object2;
 
-struct Object
+struct hkbModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
 };
 
 struct Object2
@@ -470,20 +470,20 @@ struct Object2
 extern unsigned char hkbModifier_vftable[];
 void hkbNode_ctor(void*, void*);
 
-void* hkbModifier_ctor_hkbSequence(Object* apArg1, Object2* apArg2)
+void* hkbModifier_ctor_hkbSequence(hkbModifier* apArg1, Object2* apArg2)
 {
     hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = apArg2->m50;
+    apArg1->m_enable = apArg2->m50;
     return apArg1;
 }
 }   // namespace ns_hkbModifier_ctor_hkbSequence
 
 // @f4 0x1419ce380
 namespace ns_hkbModifier_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbModifier;
 
-struct Object
+struct hkbModifier
 {
     void* m0; // +0x0
 };
@@ -491,7 +491,7 @@ struct Object
 extern unsigned char hkbModifier_vftable[];
 void hkbNode_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkbModifier_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkbModifier_ctor_hkFinishLoadedObjectFlag(hkbModifier* apArg1)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(apArg1);
     apArg1->m0 = hkbModifier_vftable;
@@ -849,7 +849,7 @@ namespace ns_hkArrayBase_hkbBoolVariableSequencedData_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -858,7 +858,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbBoolVariableSequencedData_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbBoolVariableSequencedData_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -877,7 +877,7 @@ namespace ns_hkArrayBase_hkbEventSequencedData_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -886,7 +886,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbEventSequencedData_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbEventSequencedData_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -905,7 +905,7 @@ namespace ns_hkArrayBase_hkbIntVariableSequencedData_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -914,7 +914,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbIntVariableSequencedData_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbIntVariableSequencedData_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -933,7 +933,7 @@ namespace ns_hkArrayBase_hkbRealVariableSequencedData_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -942,7 +942,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbRealVariableSequencedData_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbRealVariableSequencedData_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

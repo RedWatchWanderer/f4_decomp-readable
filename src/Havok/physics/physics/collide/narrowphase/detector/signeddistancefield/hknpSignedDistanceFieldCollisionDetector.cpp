@@ -108,7 +108,7 @@ struct ShapeTagContext {
 };
 
 // The shape tag codec of the world.  src: reasoned name
-class ShapeTagCodec {
+class hknpShapeTagCodec {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -128,7 +128,7 @@ public:
     uint64_t unk20;
     uint64_t m_motionProperties_m_storage;
     uint64_t m_modifierManager_m_storage;
-    ShapeTagCodec* m_shapeTagCodec;  // src: reasoned name
+    hknpShapeTagCodec* m_shapeTagCodec;  // src: reasoned name
 };
 
 // src: PC_PDB_2019 (class name)

@@ -53,42 +53,42 @@ bool CombatBehavior_lambda_4b841932_operator_call(void* context, ManagedObject* 
 
 // @f4 0x1410bf000
 namespace ns_CombatBehavior_CheckTargetChanged {
-struct TargetState
+struct CombatController
 {
 	void* m_unk00;
 	void* m_unk08;
 	void* m_unk10;
-	void* m_unk18;
+	void* Map_pTerminator;
 	void* m_unk20;
-	void* m_unk28;
-	void* m_unk30;
+	void* Map_pTable;
+	void* Lock;
 	void* m_unk38;
-	void* m_unk40;
-	void* m_unk48;
-	void* m_unk50;
-	void* m_unk58;
-	void* m_unk60;
-	int m_unk68;
-	int m_changedA;  // 6C
-	int m_changedB;  // 70
+	void* pCombatGroup;
+	void* pCombatState;
+	void* pCombatInventory;
+	void* pCombatBlackboard;
+	void* pBehaviorController;
+	int hAttacker;
+	int hTarget;  // 6C
+	int hLastTarget;  // 70
 };
 
-struct TargetHub
+struct CombatBehaviorController
 {
 	void* m_unk00;
 	void* m_unk08;
 	void* m_unk10;
-	void* m_unk18;
+	void* ResourceMap_pTerminator;
 	void* m_unk20;
-	void* m_unk28;
-	void* m_unk30;
+	void* ResourceMap_pTable;
+	void* ThreadArray_pBuffer;
 	void* m_unk38;
 	void* m_unk40;
-	void* m_unk48;
+	void* CurrentThreadStack_pBuffer;
 	void* m_unk50;
 	void* m_unk58;
-	void* m_unk60;
-	TargetState* m_state;  // 68
+	void* pDefaultThread;
+	CombatController* pCombatController;  // 68
 };
 
 class CombatBehaviorThread
@@ -140,7 +140,7 @@ public:
 	int m_unk148;
 	int m_mode;  // 14C
 	void* m_unk150;
-	TargetHub* m_hub;  // 158
+	CombatBehaviorController* m_hub;  // 158
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -156,8 +156,8 @@ protected:
 bool CombatBehavior::CheckTargetChanged()
 {
 	if (CombatBehaviorController_pCurrentThread->m_mode == 1 && !CombatBehaviorController_pCurrentThread->GetInitialUpdate()) {
-		TargetState* state = CombatBehaviorController_pCurrentThread->m_hub->m_state;
-		return state->m_changedA != state->m_changedB ? true : false;
+		CombatController* state = CombatBehaviorController_pCurrentThread->m_hub->pCombatController;
+		return state->hTarget != state->hLastTarget ? true : false;
 	}
 	return false;
 }

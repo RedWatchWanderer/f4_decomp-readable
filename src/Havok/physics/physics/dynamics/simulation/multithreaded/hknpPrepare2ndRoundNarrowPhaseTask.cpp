@@ -8,39 +8,39 @@
 
 // @f4 0x1418fc910
 namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_ctor {
-struct Object;
+struct hknpPrepare2ndRoundNarrowPhaseTask;
 
-struct Object
+struct hknpPrepare2ndRoundNarrowPhaseTask
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    void* m28; // +0x28
+    void* m_simulationContext; // +0x10
+    void* m_newBodyPairsStream; // +0x18
+    void* m_constraintStates; // +0x20
+    void* m_2ndRoundNarrowPhaseTask; // +0x28
     uint8_t pad30[0xc];
-    int m3c; // +0x3c
-    void* m40; // +0x40
+    int m_commandRange_m_numElements; // +0x3c
+    void* m_commandRange_m_next; // +0x40
     uint8_t pad48[0x8];
-    void* m50; // +0x50
-    unsigned char m58; // +0x58
+    void* m_reactivatedConstraintGroups; // +0x50
+    unsigned char m_runningInParallelWithFirstRound; // +0x58
 };
 
 extern unsigned char hknpPrepare2ndRoundNarrowPhaseTask_vftable[];
 
-Object* hknpPrepare2ndRoundNarrowPhaseTask_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
+hknpPrepare2ndRoundNarrowPhaseTask* hknpPrepare2ndRoundNarrowPhaseTask_ctor(hknpPrepare2ndRoundNarrowPhaseTask* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = apArg2;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_simulationContext = apArg2;
     apArg1->m0 = hknpPrepare2ndRoundNarrowPhaseTask_vftable;
-    apArg1->m18 = apArg3;
-    apArg1->m28 = 0;
-    (&apArg1->m20)[0] = apArg4;
-    apArg1->m3c = 0;
-    apArg1->m40 = 0;
-    apArg1->m58 = 1;
-    apArg1->m50 = apArg5;
+    apArg1->m_newBodyPairsStream = apArg3;
+    apArg1->m_2ndRoundNarrowPhaseTask = 0;
+    (&apArg1->m_constraintStates)[0] = apArg4;
+    apArg1->m_commandRange_m_numElements = 0;
+    apArg1->m_commandRange_m_next = 0;
+    apArg1->m_runningInParallelWithFirstRound = 1;
+    apArg1->m_reactivatedConstraintGroups = apArg5;
     return apArg1;
 }
 }   // namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_ctor
@@ -99,7 +99,7 @@ struct Inner
     uint32_t unk60;
 };
 
-struct Object
+struct NewPairSubTask
 {
     uint32_t unk00;
     uint32_t unk04;
@@ -111,13 +111,13 @@ struct Object
     Inner inner;
 };
 
-void hkArrayUtil_construct_hknpNarrowPhaseTask_NewPairSubTask(Object* entries, int count)
+void hkArrayUtil_construct_hknpNarrowPhaseTask_NewPairSubTask(NewPairSubTask* entries, int count)
 {
     int64_t remaining = count;
     if (count <= 0)
         return;
 
-    Object* entry = entries;
+    NewPairSubTask* entry = entries;
     do {
         if (entry) {
             entry->unk0c = 0;
@@ -195,16 +195,16 @@ hknpNarrowPhaseTask::NewPairSubTask::NewPairSubTask()
 
 // @f4 0x1418fd180
 namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_dtor {
-struct Object;
+struct hknpPrepare2ndRoundNarrowPhaseTask;
 
-struct Object
+struct hknpPrepare2ndRoundNarrowPhaseTask
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpPrepare2ndRoundNarrowPhaseTask_dtor(Object* apArg1)
+void* hknpPrepare2ndRoundNarrowPhaseTask_dtor(hknpPrepare2ndRoundNarrowPhaseTask* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

@@ -98,7 +98,7 @@ struct PhysicsMemoryRouter {
     PhysicsAllocator* heap;
 };
 
-struct PhysicsObject {
+struct hclUpdateAllVertexFramesOperator {
     const void* dispatch;
     uint16_t referenceCount;
     uint16_t allocationSize;
@@ -107,10 +107,10 @@ struct PhysicsObject {
 extern "C" {
     extern uint32_t hkMemoryRouter_s_memoryRouter;
     __declspec(dllimport) void* TlsGetValue(uint32_t index);
-    void hclUpdateAllVertexFramesOperator_dtor(PhysicsObject*);
+    void hclUpdateAllVertexFramesOperator_dtor(hclUpdateAllVertexFramesOperator*);
 }
 
-PhysicsObject* hclUpdateAllVertexFramesOperator_scalar_deleting_dtor(PhysicsObject* object, unsigned flags)
+hclUpdateAllVertexFramesOperator* hclUpdateAllVertexFramesOperator_scalar_deleting_dtor(hclUpdateAllVertexFramesOperator* object, unsigned flags)
 {
     hclUpdateAllVertexFramesOperator_dtor(object);
     if (flags & 1) {

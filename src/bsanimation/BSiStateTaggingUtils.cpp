@@ -16,46 +16,46 @@ namespace ns_BSiStateTaggingUtils_TagStateMachinesForiState {
 extern "C" char iStateTaggingFunctor_vftable[];
 
 // The tagging functor.  src: PC_PDB_2019
-struct iStateTaggingFunctor
+struct GraphInspectionFunctor
 {
     void* m_pVtable;   // 0x00
 };
 
 // The tagging parameters.  src: PC_PDB_2019
-struct TaggingConfiguration
+struct GraphInspectionConfiguration
 {
-    float m_f0;            // 0x00
-    unsigned char m_b4;    // 0x04
-    unsigned char m_b5;    // 0x05
-    unsigned char m_b6;    // 0x06
-    unsigned char m_b7;    // 0x07
-    unsigned char m_b8;    // 0x08
-    unsigned char m_b9;    // 0x09
-    unsigned char m_bA;    // 0x0a
-    unsigned char m_bB;    // 0x0b
-    unsigned char m_bC;    // 0x0c
+    float fOffsetTime;            // 0x00
+    unsigned char bCheckClips;    // 0x04
+    unsigned char bCheckStateMachines;    // 0x05
+    unsigned char bUpdateBehavior;    // 0x06
+    unsigned char bRecurseAllBlenderChildren;    // 0x07
+    unsigned char bCheckModifiers;    // 0x08
+    unsigned char bInitiallyInactive;    // 0x09
+    unsigned char bCheckAllMSGChildren;    // 0x0a
+    unsigned char bActivateWhileRecursing;    // 0x0b
+    unsigned char bRestoring;    // 0x0c
 };
 
 // Runs the graph inspection.  src: PC_PDB_2019
-extern "C" bool BShkbUtils_GraphInspection(TaggingConfiguration* a1, void* a2, iStateTaggingFunctor* a3);
+extern "C" bool BShkbUtils_GraphInspection(GraphInspectionConfiguration* a1, void* a2, GraphInspectionFunctor* a3);
 
 // Tags the state machines for the character.
 // src: PC_PDB_2019
 bool BSiStateTaggingUtils_TagStateMachinesForiState(void* arCharacterToLink)
 {
-    TaggingConfiguration taggingConfiguration;
-    taggingConfiguration.m_f0 = 0.0f;
-    taggingConfiguration.m_b4 = 0;
-    taggingConfiguration.m_b5 = 1;
-    taggingConfiguration.m_b6 = 1;
-    taggingConfiguration.m_b7 = 1;
-    taggingConfiguration.m_b8 = 0;
-    taggingConfiguration.m_b9 = 1;
-    taggingConfiguration.m_bB = 0;
-    taggingConfiguration.m_bC = 0;
-    taggingConfiguration.m_bA = 1;
+    GraphInspectionConfiguration taggingConfiguration;
+    taggingConfiguration.fOffsetTime = 0.0f;
+    taggingConfiguration.bCheckClips = 0;
+    taggingConfiguration.bCheckStateMachines = 1;
+    taggingConfiguration.bUpdateBehavior = 1;
+    taggingConfiguration.bRecurseAllBlenderChildren = 1;
+    taggingConfiguration.bCheckModifiers = 0;
+    taggingConfiguration.bInitiallyInactive = 1;
+    taggingConfiguration.bActivateWhileRecursing = 0;
+    taggingConfiguration.bRestoring = 0;
+    taggingConfiguration.bCheckAllMSGChildren = 1;
 
-    iStateTaggingFunctor taggingFunctor;
+    GraphInspectionFunctor taggingFunctor;
     taggingFunctor.m_pVtable = iStateTaggingFunctor_vftable;
 
     return BShkbUtils_GraphInspection(&taggingConfiguration, arCharacterToLink, &taggingFunctor);
@@ -245,17 +245,17 @@ void* ScalarDeletingDestructor(iStateTaggingFunctor* object, unsigned int flags)
 namespace ns_hkRefPtr_BSiStateTaggingStateListener_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class BSiStateTaggingStateListener
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~BSiStateTaggingStateListener();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -264,18 +264,18 @@ public:
     };
 };
 
-void hkRefPtr_BSiStateTaggingStateListener_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_BSiStateTaggingStateListener_setAndDontIncrementRefCount(BSiStateTaggingStateListener** slot, BSiStateTaggingStateListener* object)
 {
-    RefCountedObject* old = *slot;
+    BSiStateTaggingStateListener* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }

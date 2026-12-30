@@ -12,17 +12,17 @@
 
 // @f4 0x1412c64a0
 namespace ns_GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj {
-struct Object
+struct FormOrInventoryObj
 {
-	unsigned __int64 u0;
-	unsigned short u8;
+	unsigned __int64 pFormOrContainer;
+	unsigned short usUniqueID;
 };
 
 
-Object* GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj(Object* apThis)
+FormOrInventoryObj* GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj(FormOrInventoryObj* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u8 = 0;
+	apThis->pFormOrContainer = 0;
+	apThis->usUniqueID = 0;
 	return apThis;
 }
 }   // namespace ns_GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj
@@ -83,19 +83,19 @@ unsigned int GameScript_FormOrInventoryObj_GetUniqueID(UnkObject* self) {
 
 // @f4 0x1412c6570
 namespace ns_GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj {
-struct Object
+struct RefrOrInventoryObj
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned short u10;
+	unsigned __int64 pRef;
+	unsigned __int64 pContainer;
+	unsigned short usUniqueID;
 };
 
 
-Object* GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(Object* apThis)
+RefrOrInventoryObj* GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInventoryObj* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->pRef = 0;
+	apThis->pContainer = 0;
+	apThis->usUniqueID = 0;
 	return apThis;
 }
 }   // namespace ns_GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj
@@ -134,16 +134,16 @@ VMRefHandle* GetRefFromHandle(VMRefHandle* ref, uint64_t handle)
 
 // @f4 0x1412c6d20
 namespace ns_GameScript_IsInContainer_FormOrInventoryObj {
-struct Object;
-class Type1_0;
+struct FormOrInventoryObj;
+class TESForm;
 
-struct Object
+struct FormOrInventoryObj
 {
-	Type1_0* p0;
-	unsigned short u8;
+	TESForm* pFormOrContainer;
+	unsigned short usUniqueID;
 };
 
-class Type1_0
+class TESForm
 {
 
 public:
@@ -201,15 +201,15 @@ public:
 	virtual unsigned __int64 V51();
 };
 
-unsigned char GameScript_IsInContainer_FormOrInventoryObj(Object* apThis)
+unsigned char GameScript_IsInContainer_FormOrInventoryObj(FormOrInventoryObj* apThis)
 {
-	if (apThis->u8)
+	if (apThis->usUniqueID)
 	{
-	unsigned __int64 r0 = apThis->p0->V51();
+	unsigned __int64 r0 = apThis->pFormOrContainer->V51();
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{
-	if (apThis->u8)
+	if (apThis->usUniqueID)
 	{
 	return 1;
 	}
@@ -293,16 +293,16 @@ struct NiObjectNET : NiRefObject {
     BSFixedString name;  // 10
 };
 
-struct OwnerData {
+struct Object {
     void* unk00;          // 00
-    NiObjectNET* object;  // 08
+    NiObjectNET* pType;  // 08
 };
 
 struct Owner {
-    OwnerData* data;  // 00
+    Object* data;  // 00
 };
 
-struct Container {
+struct IObjectHandlePolicy {
     virtual void Unk00();
     virtual bool IsValidIndex(uint32_t index, void* item);  // 08
     virtual void Unk10();
@@ -329,7 +329,7 @@ struct Registry {
     virtual bool Lookup(BSFixedString* name, uint32_t* index);  // 60
 };
 
-struct RegistryEx : Registry {
+struct IVirtualMachine : Registry {
     virtual void Unk68(); virtual void Unk70(); virtual void Unk78(); virtual void Unk80();
     virtual void Unk88(); virtual void Unk90(); virtual void Unk98(); virtual void UnkA0();
     virtual void UnkA8(); virtual void UnkB0(); virtual void UnkB8(); virtual void UnkC0();
@@ -345,12 +345,12 @@ struct RegistryEx : Registry {
 
 void BSScript_ObjectBindPolicy_BindObject(void* manager, Owner* owner, void* item);
 
-void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(Owner* owner, void* key, Container* container, RegistryEx* registry)
+void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(Owner* owner, void* key, IObjectHandlePolicy* container, IVirtualMachine* registry)
 {
     uint32_t index = 0;
     NiObjectNET* object = 0;
-    if (owner->data->object) {
-        object = owner->data->object;
+    if (owner->data->pType) {
+        object = owner->data->pType;
         _InterlockedIncrement(&object->refCount);
     }
     if (registry->Lookup(&object->name, &index)) {
@@ -369,26 +369,26 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(Owner* owne
 
 // @f4 0x1412c73b0
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj {
-struct Shared
+struct ObjectTypeInfo
 {
     virtual void* destroy(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
     uint8_t field_10;
 };
 
-struct Node
+struct Object
 {
     void* field_00;
-    Shared* shared;
+    ObjectTypeInfo* pType;
 };
 
 struct Wrapper
 {
-    Node* node;
+    Object* node;
 };
 
-struct Allocator
+struct IObjectHandlePolicy
 {
     virtual void slot_00();
     virtual bool slot_08(uint32_t value, void* item);
@@ -403,7 +403,7 @@ struct Allocator
 struct Registry;
 extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner, void* item);
 
-struct Query
+struct IVirtualMachine
 {
     virtual void slot_00();
     virtual void slot_08();
@@ -462,13 +462,13 @@ struct Query
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(Wrapper* wrapper, void* owner, Allocator* allocator, Query* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
 {
-    Shared* shared = 0;
+    ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->shared) {
-        shared = wrapper->node->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
+    if (wrapper->node->pType) {
+        shared = wrapper->node->pType;
+        _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (query->slot_60(&shared->field_10, &value)) {
         void* item = allocator->slot_38(0x40, owner);
@@ -477,7 +477,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(Wrapp
         }
     }
     if (shared) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->uiRefCount)) == 0) {
             shared->destroy(1);
         }
     }
@@ -633,7 +633,7 @@ struct ComplexTypePointer {
 
 TypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(const ComplexTypePointer& type, bool isArray);
 
-class TypeSource {
+class IVirtualMachine {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -648,7 +648,7 @@ public:
 };
 
 // Builds the type information for the source's complex type, or the plain object type when it has none.
-TypeInfo BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj_2(TypeSource* source)
+TypeInfo BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj_2(IVirtualMachine* source)
 {
     ComplexTypePointer type = {0};
     TypeInfo result = source->GetComplexType(0, type) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(type, false) : TypeInfo(1);

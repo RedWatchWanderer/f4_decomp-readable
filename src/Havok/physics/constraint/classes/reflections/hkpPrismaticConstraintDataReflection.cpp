@@ -76,20 +76,20 @@ namespace ns_hkpPrismaticConstraintData_ctor_hkFinishLoadedObjectFlag {
 // addr: 0x141de8820
 // src: reasoned from disassembly of prismatic constraint data construction
 
-struct Flag { int v; };
+struct hkFinishLoadedObjectFlag { int v; };
 
 extern "C" {
-void hkpConstraintData_ctor(void* self, Flag flag);
-void hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(void* self, Flag flag);
+void hkpConstraintData_ctor(void* self, hkFinishLoadedObjectFlag flag);
+void hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(void* self, hkFinishLoadedObjectFlag flag);
 extern char hkpPrismaticConstraintData_vftable[];
 }
 
-struct Obj {
+struct hkpPrismaticConstraintData {
     char base[0x20];
     char atoms[1];
 };
 
-Obj* hkpPrismaticConstraintData_ctor_hkFinishLoadedObjectFlag(Obj* self, Flag flag)
+hkpPrismaticConstraintData* hkpPrismaticConstraintData_ctor_hkFinishLoadedObjectFlag(hkpPrismaticConstraintData* self, hkFinishLoadedObjectFlag flag)
 {
     hkpConstraintData_ctor(self, flag);
     *(void**)self = hkpPrismaticConstraintData_vftable;

@@ -65,12 +65,12 @@ VtableObject* RemoveCustomMapMarkerCommand_ctor(VtableObject* object)
 
 // @f4 0x1409f9ba0
 namespace ns_RemoveCustomMapMarkerCommand_DoExecute {
-struct Object;
+struct RemoveCustomMapMarkerCommand;
 
-struct Object
+struct RemoveCustomMapMarkerCommand
 {
 	char pad00[0x8];
-	unsigned int u8;
+	unsigned int uiId;
 };
 
 extern unsigned __int64 pPlayer_2;
@@ -80,7 +80,7 @@ void PlayerCharacter_RemovePlayerMapMarker(unsigned __int64);
 void MemoryManager_UpdateInitState(void*, void*);
 void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, unsigned int);
 
-void RemoveCustomMapMarkerCommand_DoExecute(Object* apThis)
+void RemoveCustomMapMarkerCommand_DoExecute(RemoveCustomMapMarkerCommand* apThis)
 {
 	PlayerCharacter_RemovePlayerMapMarker(pPlayer_2);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -90,7 +90,7 @@ void RemoveCustomMapMarkerCommand_DoExecute(Object* apThis)
 	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
 	if (r2)
 	{
-	PipboyCommandResult_ctor(r2, apThis->u8, 1, 0);
+	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
 	return;
 	}
 }

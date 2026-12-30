@@ -587,10 +587,10 @@ public:
 };
 
 // src: PC_PDB_2019 PlayerCharacter
-struct TintEntries {
+struct Entries {
     BSTArray<void*> entries;
 
-    TintEntries()
+    Entries()
     {
         entries.Clear();
         entries.base.size = 0;
@@ -819,7 +819,7 @@ public:
     uint8_t _PerkCount;
     uint8_t byCharGenFlag;
     Crime* pResistArrestCrime;
-    TintEntries* pTintingData;
+    Entries* pTintingData;
     BGSTextureSet* pComplexion;
     TESRace* pCharGenRace;
     EffectSetting* pCurrentAlchemyEffect;
@@ -1151,6 +1151,6 @@ PlayerCharacter::PlayerCharacter()
     hCommandWaitMarker = BSUntypedPointerHandle_21_5_hNull;
     unk43c |= 0x2000;
     TESObjectREFR_pPlayerRefr = this;
-    pTintingData = new TintEntries;
+    pTintingData = new Entries;
 }
 }   // namespace ns_PlayerCharacter_ctor

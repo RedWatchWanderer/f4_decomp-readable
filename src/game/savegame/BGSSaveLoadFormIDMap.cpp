@@ -37,22 +37,22 @@ struct Slot
 };
 #pragma pack(pop)
 
-struct Object;
-void BGSSaveLoadFormIDMap_AddFormID(Object* object, int flags);
+struct BGSSaveLoadFormIDMap;
+void BGSSaveLoadFormIDMap_AddFormID(BGSSaveLoadFormIDMap* object, int flags);
 
-struct Object
+struct BGSSaveLoadFormIDMap
 {
-    Object* BGSSaveLoadFormIDMap_ctor(); // constructor
+    BGSSaveLoadFormIDMap* BGSSaveLoadFormIDMap_ctor(); // constructor
 
     Slot slots[2]; // 0x00
-    uint32_t       unk60;    // 0x60
+    uint32_t       iCurrentIndex;    // 0x60
 };
 
-Object* Object::BGSSaveLoadFormIDMap_ctor()
+BGSSaveLoadFormIDMap* BGSSaveLoadFormIDMap::BGSSaveLoadFormIDMap_ctor()
 {
     slots[0].Init();
     slots[1].Init();
-    unk60 = 0;
+    iCurrentIndex = 0;
     BGSSaveLoadFormIDMap_AddFormID(this, 0);
     return this;
 }
@@ -380,7 +380,7 @@ unsigned BGSSaveLoadFormIDMap::AddFormID(unsigned aiFormID) {
 
 // @f4 0x140cdb310
 namespace ns_BGSSaveLoadFormIDMap_GetFormID {
-struct Object;
+struct BGSSaveLoadFormIDMap;
 
 void BSCRC32_GenerateCRC_2(unsigned int*, unsigned int, unsigned int);
 
@@ -443,16 +443,16 @@ inline bool Get(HashTable0& aTable, const unsigned int& arKey, unsigned int& arV
 	return found;
 }
 
-struct Object
+struct BGSSaveLoadFormIDMap
 {
 	char pad00[0x30];
-	HashTable0 k30;
+	HashTable0 IndexToFormIDMap;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 unsigned char TESDataHandler_IsFormIDCreated(unsigned __int64);
 
-unsigned int BGSSaveLoadFormIDMap_GetFormID(Object* apThis, unsigned int auiArg1)
+unsigned int BGSSaveLoadFormIDMap_GetFormID(BGSSaveLoadFormIDMap* apThis, unsigned int auiArg1)
 {
 	unsigned char formIDCreated = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
 	if ((unsigned char)formIDCreated)
@@ -460,7 +460,7 @@ unsigned int BGSSaveLoadFormIDMap_GetFormID(Object* apThis, unsigned int auiArg1
 	return (unsigned int)auiArg1;
 	}
 	unsigned int hv0;
-	bool r1 = Get(apThis->k30, (unsigned int)auiArg1, hv0);
+	bool r1 = Get(apThis->IndexToFormIDMap, (unsigned int)auiArg1, hv0);
 	if (r1)
 	{
 	return hv0;
@@ -486,24 +486,24 @@ struct FormIdEntry
     FormIdEntry* next;
 };
 
-struct FormIdMap
+struct BGSSaveLoadFormIDMap
 {
     std::aligned_storage<0x38, 8>::type saveState;
     uint32_t allocatorFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    FormIdEntry* chainEnd;
+    uint32_t IndexToFormIDMap_uiSize;
+    uint32_t IndexToFormIDMap_uiFree;
+    uint32_t IndexToFormIDMap_uiLastFree;
+    FormIdEntry* IndexToFormIDMap_pTerminator;
     void* allocator;
-    FormIdEntry* buckets;
-    uint32_t nextId;
+    FormIdEntry* IndexToFormIDMap_pTable;
+    uint32_t iCurrentIndex;
 
     void FindEntry(FormIdEntry*& found, uint32_t id, uint32_t hash) const
     {
         found = 0;
-        if (buckets)
+        if (IndexToFormIDMap_pTable)
         {
-            FormIdEntry* entry = buckets + (size_t(capacity - 1) & size_t(hash));
+            FormIdEntry* entry = IndexToFormIDMap_pTable + (size_t(IndexToFormIDMap_uiSize - 1) & size_t(hash));
             if (entry && entry->next)
             {
                 do
@@ -514,7 +514,7 @@ struct FormIdMap
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != chainEnd);
+                } while (entry && entry != IndexToFormIDMap_pTerminator);
             }
         }
     }
@@ -539,11 +539,11 @@ inline void WriteId(SaveWriter* writer, uint32_t id)
     SaveGameDataToFileFunction(writer, &id, sizeof(id));
 }
 
-void FormIdMap::BGSSaveLoadFormIDMap_Save(SaveWriter* writer) const
+void BGSSaveLoadFormIDMap::BGSSaveLoadFormIDMap_Save(SaveWriter* writer) const
 {
-    const uint32_t count = nextId - 1;
+    const uint32_t count = iCurrentIndex - 1;
     SaveGameDataToFileFunction(writer, &count, sizeof(count));
-    for (uint32_t id = 1; id < nextId; ++id)
+    for (uint32_t id = 1; id < iCurrentIndex; ++id)
     {
         uint32_t mappedId;
         if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, id))
@@ -583,18 +583,18 @@ struct Table
     }
 };
 
-struct Map
+struct BGSSaveLoadFormIDMap
 {
     char pad00[8];
     Table idToIndex;
     char pad30[8];
     Table indexToId;
-    uint32_t nextIndex;
+    uint32_t iCurrentIndex;
 };
 
 extern void* pSaveLoadGame;
 
-void BGSSaveLoadFormIDMap_Clear(Map* self);
+void BGSSaveLoadFormIDMap_Clear(BGSSaveLoadFormIDMap* self);
 void LoadGameDataFromFileFunction(Stream* stream, void* buffer, uint32_t size);
 uint32_t BGSSaveLoadGame_GetConvertedFormID(void* manager, uint32_t formID);
 inline uint32_t ResolveID(uint32_t formID)
@@ -604,7 +604,7 @@ inline uint32_t ResolveID(uint32_t formID)
     return formID;
 }
 
-void BGSSaveLoadFormIDMap_Load(Map* self, Stream* stream)
+void BGSSaveLoadFormIDMap_Load(BGSSaveLoadFormIDMap* self, Stream* stream)
 {
     BGSSaveLoadFormIDMap_Clear(self);
     uint32_t count = 0;
@@ -616,9 +616,9 @@ void BGSSaveLoadFormIDMap_Load(Map* self, Stream* stream)
         uint32_t id = ResolveID(formID);
         bool inserted;
         if (id)
-            self->idToIndex.Insert(id, self->nextIndex, inserted);
-        self->indexToId.Insert(self->nextIndex, id, inserted);
-        ++self->nextIndex;
+            self->idToIndex.Insert(id, self->iCurrentIndex, inserted);
+        self->indexToId.Insert(self->iCurrentIndex, id, inserted);
+        ++self->iCurrentIndex;
     }
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_Load

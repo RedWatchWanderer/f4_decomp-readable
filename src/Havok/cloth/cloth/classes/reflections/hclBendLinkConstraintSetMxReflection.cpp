@@ -162,7 +162,7 @@ struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,u
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
-struct Object{void* field00;void* field08;void* field10;void* field18;ArrayStorage first;ArrayStorage second;void hclConstraintSet_dtor();void hclBendLinkConstraintSetMx_dtor();};void Object::hclBendLinkConstraintSetMx_dtor(){second.release(28);first.release(448);hclConstraintSet_dtor();}
+struct hclBendLinkConstraintSetMx{void* field00;void* field08;void* field10;void* field18;ArrayStorage first;ArrayStorage second;void hclConstraintSet_dtor();void hclBendLinkConstraintSetMx_dtor();};void hclBendLinkConstraintSetMx::hclBendLinkConstraintSetMx_dtor(){second.release(28);first.release(448);hclConstraintSet_dtor();}
 }   // namespace ns_hclBendLinkConstraintSetMx_dtor
 
 // @f4 0x141df4a70
@@ -229,7 +229,7 @@ public:
 };
 
 // 0x1C0-byte array element.
-struct LargeElement
+struct Batch
 {
     uint8_t bytes[0x1c0];
 };
@@ -237,7 +237,7 @@ struct LargeElement
 // Array whose capacity word keeps flag bits at the top; bit 31 means the storage is not owned.
 struct LargeElementArray
 {
-    LargeElement* data;
+    Batch* data;
     int size;                  // 0x08
     int capacityAndFlags;      // 0x0c
 
@@ -249,7 +249,7 @@ void LargeElementArray::hkArrayBase_hclBendLinkConstraintSetMx_Batch_clearAndDea
 {
     size = 0;
     if (capacityAndFlags >= 0)
-        allocator.bufFree(data, (capacityAndFlags & 0x3fffffff) * sizeof(LargeElement));
+        allocator.bufFree(data, (capacityAndFlags & 0x3fffffff) * sizeof(Batch));
     data = 0;
     capacityAndFlags = 0x80000000;
 }

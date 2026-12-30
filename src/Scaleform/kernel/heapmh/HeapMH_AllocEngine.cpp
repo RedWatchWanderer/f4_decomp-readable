@@ -424,7 +424,7 @@ unsigned __int64 Scaleform_HeapMH_TreeNodeAccessor_GetChild(const unsigned __int
 
 // @f4 0x14211f1f0
 namespace ns_Scaleform_HeapMH_TreeNodeAccessor_GetChildPtr {
-struct Object
+struct NodeMH
 {
     uint64_t* Scaleform_HeapMH_TreeNodeAccessor_GetChildPtr(uint64_t index);
 
@@ -433,7 +433,7 @@ struct Object
 };
 
 // The address of the item at the index.
-uint64_t* Object::Scaleform_HeapMH_TreeNodeAccessor_GetChildPtr(uint64_t index)
+uint64_t* NodeMH::Scaleform_HeapMH_TreeNodeAccessor_GetChildPtr(uint64_t index)
 {
     return &items[index];
 }
@@ -543,27 +543,27 @@ void Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_PageMH(Object* apThis, u
 
 // @f4 0x14211f510
 namespace ns_Scaleform_HeapMH_AllocEngineMH_ReallocGeneral {
-struct Object;
-struct Entry;
+struct PageInfoMH;
+struct AllocEngineMH;
 
-struct Object
+struct PageInfoMH
 {
     uint8_t unknown000[0x10];
     uint64_t unknown010;
 };
 
-struct Entry
+struct AllocEngineMH
 {
     uint8_t unknown000[0x18];
     uint8_t unknown018[0x8];
 };
 
-void* Scaleform_HeapMH_AllocEngineMH_Alloc_2(Entry*, uint64_t, Object*, bool);  // Scaleform::HeapMH::AllocEngineMH::Alloc (src: PDB 1.10.155)
-void Scaleform_HeapMH_AllocEngineMH_Free_PageMH(Entry*, void*, void*, bool);  // Scaleform::HeapMH::AllocEngineMH::Free (src: PDB 1.10.155)
+void* Scaleform_HeapMH_AllocEngineMH_Alloc_2(AllocEngineMH*, uint64_t, PageInfoMH*, bool);  // Scaleform::HeapMH::AllocEngineMH::Alloc (src: PDB 1.10.155)
+void Scaleform_HeapMH_AllocEngineMH_Free_PageMH(AllocEngineMH*, void*, void*, bool);  // Scaleform::HeapMH::AllocEngineMH::Free (src: PDB 1.10.155)
 uint64_t Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(uint8_t*, void*, void*);  // Scaleform::HeapMH::AllocBitSet2MH::GetUsableSize (src: PDB 1.10.155)
 void memcpy_2(void*, void*, uint64_t);
 
-void* Scaleform_HeapMH_AllocEngineMH_ReallocGeneral(Entry* entry, void* object, void* node, uint64_t value, Object* object2, bool flag)
+void* Scaleform_HeapMH_AllocEngineMH_ReallocGeneral(AllocEngineMH* entry, void* object, void* node, uint64_t value, PageInfoMH* object2, bool flag)
 {
     void* item;
     uint64_t count;
@@ -661,20 +661,20 @@ void* AllocEngineMH_11f650::ReallocInPage(PageMH* page, void* oldPtr, unsigned _
 
 // @f4 0x14211f740
 namespace ns_Scaleform_RadixTree_Remove_HeapMH {
-struct Node {
-    Node* parent;
-    Node* left;
-    Node* right;
+struct NodeMH {
+    NodeMH* Parent;
+    NodeMH* left;
+    NodeMH* right;
 };
 
 struct Tree {
-    Node* root;
+    NodeMH* root;
 };
 
-extern "C" void Scaleform_RadixTree_Remove_HeapMH(Tree* self, Node* node)
+extern "C" void Scaleform_RadixTree_Remove_HeapMH(Tree* self, NodeMH* node)
 {
-    Node* r8 = node->right;
-    Node** r9 = &node->right;
+    NodeMH* r8 = node->right;
+    NodeMH** r9 = &node->right;
     if (r8 == nullptr) {
         r8 = node->left;
         r9 = &node->left;
@@ -683,8 +683,8 @@ extern "C" void Scaleform_RadixTree_Remove_HeapMH(Tree* self, Node* node)
         }
     }
     for (;;) {
-        Node** rax = &r8->right;
-        Node* rcx = r8->right;
+        NodeMH** rax = &r8->right;
+        NodeMH* rcx = r8->right;
         if (rcx == nullptr) {
             rax = &r8->left;
             rcx = r8->left;
@@ -698,38 +698,38 @@ extern "C" void Scaleform_RadixTree_Remove_HeapMH(Tree* self, Node* node)
     *r9 = nullptr;
 
 done:
-    Node* rcx = node->parent;
+    NodeMH* rcx = node->Parent;
     if (rcx != nullptr) {
         if (node == self->root) {
             self->root = r8;
         } else {
             uint64_t al = (rcx->left != node) ? 1 : 0;
-            *reinterpret_cast<Node**>(reinterpret_cast<uint8_t*>(rcx) + al * 8 + 8) = r8;
+            *reinterpret_cast<NodeMH**>(reinterpret_cast<uint8_t*>(rcx) + al * 8 + 8) = r8;
         }
         if (r8 != nullptr) {
-            r8->parent = rcx;
-            Node* rax = node->left;
+            r8->Parent = rcx;
+            NodeMH* rax = node->left;
             if (rax != nullptr) {
                 r8->left = rax;
-                rax->parent = r8;
+                rax->Parent = r8;
             }
             rax = node->right;
             if (rax != nullptr) {
                 r8->right = rax;
-                rax->parent = r8;
+                rax->Parent = r8;
             }
         }
     }
     node->right = nullptr;
     node->left = nullptr;
-    node->parent = nullptr;
+    node->Parent = nullptr;
 }
 }   // namespace ns_Scaleform_RadixTree_Remove_HeapMH
 
 // @f4 0x14211f9a0
 namespace ns_Scaleform_HeapMH_AllocEngineMH_allocFromPage {
 // The result of a table lookup: two counted handles and a payload.  src: reasoned name
-struct Lookup {
+struct MagicHeadersInfo {
     void* first;       // +0x00
     void* second;      // +0x08
     char pad10[0x20];  // +0x10
@@ -743,17 +743,17 @@ struct Outcome {
     uintptr_t size10;  // +0x10
 };
 
-struct Object;
+struct AllocEngineMH;
 
 // Looks a size up in the object's table.  src: reasoned name
-extern "C" void* Scaleform_HeapMH_AllocBitSet2MH_Alloc(void* table, uintptr_t size, void* argument, Lookup* lookup);
+extern "C" void* Scaleform_HeapMH_AllocBitSet2MH_Alloc(void* table, uintptr_t size, void* argument, MagicHeadersInfo* lookup);
 
 // Grows the object's table and reports whether to retry.  src: reasoned name
-extern "C" void Scaleform_HeapMH_AllocEngineMH_allocPageLocked(Object* self, bool* retry);
-extern "C" void Scaleform_HeapMH_AllocEngineMH_allocPageUnlocked(Object* self, bool* retry);
+extern "C" void Scaleform_HeapMH_AllocEngineMH_allocPageLocked(AllocEngineMH* self, bool* retry);
+extern "C" void Scaleform_HeapMH_AllocEngineMH_allocPageUnlocked(AllocEngineMH* self, bool* retry);
 
 // The allocator state that owns the block table.  src: reasoned name
-struct Object {
+struct AllocEngineMH {
     char pad00[0x18];     // +0x000
     char table[1];        // +0x018
     char pad19[0x21f];    // +0x019
@@ -770,9 +770,9 @@ inline void AddHandleRef(void* handle)
 
 // Reserves a block of the given size, growing the table until it fits.
 // src: reasoned name
-void* ReserveBlock(Object* self, uintptr_t size, void* argument, Outcome* out, bool grow)
+void* ReserveBlock(AllocEngineMH* self, uintptr_t size, void* argument, Outcome* out, bool grow)
 {
-    Lookup lookup;
+    MagicHeadersInfo lookup;
     bool retry = false;
     void* result;
 

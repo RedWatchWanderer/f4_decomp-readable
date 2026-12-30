@@ -650,17 +650,17 @@ struct Container_BSTextureArray_MasterTexture_RecycleVirtual {
     uint8_t* data;
 };
 
-struct Key_BSTextureArray_MasterTexture_RecycleVirtual {
+struct IDToVirtualEntry {
     void* ptr;
-    uint32_t value;
-    int32_t index;
+    uint32_t ID_uiDir;
+    int32_t uiVirtualIndex;
 };
 
 struct IdArray_BSTextureArray_MasterTexture_RecycleVirtual : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 bool BSBTreeFile_BPTree_CursorGoto_MasterTexture(Container_BSTextureArray_MasterTexture_RecycleVirtual* container, void* sub, void* entry);
-void BSBTreeFile_BPTree_CursorRemoveAt_BSTextureArray(Container_BSTextureArray_MasterTexture_RecycleVirtual* container, void* sub, Key_BSTextureArray_MasterTexture_RecycleVirtual* key);
+void BSBTreeFile_BPTree_CursorRemoveAt_BSTextureArray(Container_BSTextureArray_MasterTexture_RecycleVirtual* container, void* sub, IDToVirtualEntry* key);
 
 void BSTextureArray_MasterTexture_RecycleVirtual(void* self, uint32_t id) {
     uint8_t* me = (uint8_t*)self;
@@ -670,10 +670,10 @@ void BSTextureArray_MasterTexture_RecycleVirtual(void* self, uint32_t id) {
         return;
     }
     {
-        Key_BSTextureArray_MasterTexture_RecycleVirtual key;
+        IDToVirtualEntry key;
         key.ptr = 0;
-        key.value = 0;
-        key.index = -1;
+        key.ID_uiDir = 0;
+        key.uiVirtualIndex = -1;
         BSBTreeFile_BPTree_CursorRemoveAt_BSTextureArray(container, sub, &key);
     }
     IdArray_BSTextureArray_MasterTexture_RecycleVirtual* array = (IdArray_BSTextureArray_MasterTexture_RecycleVirtual*)(me + 0x158);

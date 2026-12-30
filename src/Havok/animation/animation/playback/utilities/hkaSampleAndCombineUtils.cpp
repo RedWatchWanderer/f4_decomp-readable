@@ -511,31 +511,31 @@ void hkaSampleAndCombineUtils::scaleTranslations(float scaleR, hkQsTransformf* p
 
 // @f4 0x141889b60
 namespace ns_hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton {
-struct Source {
+struct hkaSkeleton {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_name;
+    uint64_t m_parentIndices_m_data;
     uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
-    uint32_t unk34;
-    void* unk38;
+    uint64_t m_bones_m_data;
+    uint32_t m_bones_m_size;
+    uint32_t m_bones_m_capacityAndFlags;
+    void* m_referencePose_m_data;
     uint64_t unk40;
-    void* unk48;
+    void* m_referenceFloats_m_data;
     uint64_t unk50;
-    uint64_t unk58;
-    uint32_t unk60;
+    uint64_t m_floatSlots_m_data;
+    uint32_t m_floatSlots_m_size;
 };
 
 void hkaSampleAndCombineUtils_copyReferencePose_uint(void* a, void* b, void* c, uint32_t d, void* e, uint32_t f);
 
-void hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton(void* a, void* b, Source* source)
+void hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton(void* a, void* b, hkaSkeleton* source)
 {
-    uint32_t f = source->unk60;
-    uint32_t d = source->unk30;
-    void* e = source->unk48;
-    void* c = source->unk38;
+    uint32_t f = source->m_floatSlots_m_size;
+    uint32_t d = source->m_bones_m_size;
+    void* e = source->m_referenceFloats_m_data;
+    void* c = source->m_referencePose_m_data;
 
     hkaSampleAndCombineUtils_copyReferencePose_uint(a, b, c, d, e, f);
 }

@@ -339,12 +339,12 @@ extern "C" void BufferDesc_dtor(void* self)
 
 // @f4 0x141b8f1f0
 namespace ns_BufferDesc_scalar_deleting_dtor {
-struct Object;
+struct BufferDesc;
 
-struct Object
+struct BufferDesc
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* pBase; // +0x8
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -353,15 +353,15 @@ extern void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 void MemoryManager_Deallocate(void*, void*, unsigned char);
 void MemoryManager_UpdateInitState(void*, void*);
 
-Object* BufferDesc_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BufferDesc* BufferDesc_scalar_deleting_dtor(BufferDesc* apArg1, int apArg2)
 {
-    void* value3 = apArg1->m8;
-    if (apArg1->m8 != 0)
+    void* value3 = apArg1->pBase;
+    if (apArg1->pBase != 0)
     {
-        void* value2 = apArg1->m8;
+        void* value2 = apArg1->pBase;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value = apArg1->m8;
+            void* value = apArg1->pBase;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             value2 = value;
         }

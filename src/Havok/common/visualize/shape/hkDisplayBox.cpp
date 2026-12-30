@@ -26,7 +26,7 @@ union VtableSlot
     void* derived;
 };
 
-struct DisplayBox
+struct hkDisplayBox
 {
     VtableSlot vtbl;
     uint32_t flags;
@@ -42,7 +42,7 @@ struct DisplayBox
     float extents[4];
 };
 
-DisplayBox* hkDisplayBox_ctor(DisplayBox* self, const float* extents)
+hkDisplayBox* hkDisplayBox_ctor(hkDisplayBox* self, const float* extents)
 {
     self->flags = 0xffff0001u;
     self->unk10 = 0;
@@ -54,7 +54,7 @@ DisplayBox* hkDisplayBox_ctor(DisplayBox* self, const float* extents)
     (&self->vec40)[0] = g_vectorfConstants_31_m128_f32_0;
     self->vec50 = _mm_setzero_ps();
     self->vtbl.derived = derivedVtable;
-    DisplayBox* result = self;
+    hkDisplayBox* result = self;
     _mm_storeu_ps(self->extents, _mm_load_ps(extents));
     _mm_store_ps(self->extents, _mm_load_ps(extents));
     return result;

@@ -13,22 +13,22 @@
 
 // @f4 0x14176a6d0
 namespace ns_hknpNullShapeTagCodec_ctor {
-struct Object;
+struct hknpNullShapeTagCodec;
 
-struct Object
+struct hknpNullShapeTagCodec
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    unsigned char m_type; // +0x10
 };
 
 extern unsigned char hknpNullShapeTagCodec_vftable[];
 
-Object* hknpNullShapeTagCodec_ctor(Object* apArg1)
+hknpNullShapeTagCodec* hknpNullShapeTagCodec_ctor(hknpNullShapeTagCodec* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 0;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_type = 0;
     apArg1->m0 = hknpNullShapeTagCodec_vftable;
     return apArg1;
 }
@@ -80,16 +80,16 @@ hknpShapeTagCodec::hknpShapeTagCodec(hknpShapeTagCodec::Type type)
 
 // @f4 0x14176a730
 namespace ns_hknpNullShapeTagCodec_dtor {
-struct Object;
+struct hknpNullShapeTagCodec;
 
-struct Object
+struct hknpNullShapeTagCodec
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpNullShapeTagCodec_dtor(Object* apArg1)
+void* hknpNullShapeTagCodec_dtor(hknpNullShapeTagCodec* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -98,16 +98,16 @@ void* hknpNullShapeTagCodec_dtor(Object* apArg1)
 
 // @f4 0x14176a740
 namespace ns_hknpShapeTagCodec_dtor {
-struct Object;
+struct hknpShapeTagCodec;
 
-struct Object
+struct hknpShapeTagCodec
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpShapeTagCodec_dtor(Object* apArg1)
+void* hknpShapeTagCodec_dtor(hknpShapeTagCodec* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

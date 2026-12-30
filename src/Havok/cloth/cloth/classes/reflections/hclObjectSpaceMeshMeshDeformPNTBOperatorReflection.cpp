@@ -97,13 +97,13 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // The container heap allocator.  src: modding community (hkContainerHeapAllocator::s_alloc)
 inline hkMemoryAllocator& ContainerAllocator() { return hkContainerHeapAllocator_s_alloc; }
 
-struct Block1K {
+struct LocalBlockUnpackedPNTB {
     uint8_t bytes[0x400];
 };
 
 // A Havok-style array.  src: modding community (hkArray)
 struct Block1KArray {
-    Block1K* data;
+    LocalBlockUnpackedPNTB* data;
     int32_t size;
     int32_t capacityAndFlags;
 };
@@ -112,7 +112,7 @@ struct Block1KArray {
 void hkArray_dtor_LocalBlockUnpackedPNTB(Block1KArray* array) {
     array->size = 0;
     if ((array->capacityAndFlags & 0x80000000) == 0) {
-        ContainerAllocator().bufFree(array->data, (array->capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(Block1K)));
+        ContainerAllocator().bufFree(array->data, (array->capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalBlockUnpackedPNTB)));
     }
     array->data = 0;
     array->capacityAndFlags = 0x80000000;
@@ -291,11 +291,11 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct Elem { char data[1024]; };
+struct LocalBlockUnpackedPNTB { char data[1024]; };
 
 struct Arr
 {
-    Elem* m_data;
+    LocalBlockUnpackedPNTB* m_data;
     int m_size;
     int m_capacityAndFlags;
 
@@ -308,7 +308,7 @@ void Arr::hkArray_clearAndDeallocate_LocalBlockUnpackedPNTB()
     if ((m_capacityAndFlags & 0x80000000) == 0)
     {
         hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(Elem));
+        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(LocalBlockUnpackedPNTB));
     }
     m_data = 0;
     m_capacityAndFlags = 0x80000000;

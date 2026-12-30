@@ -744,7 +744,7 @@ public:
     ExtraDataList *extraList;
 };
 
-class CellData {
+class EXTERIOR_DATA {
 public:
     char pad[0x1c];
     float x;
@@ -759,7 +759,7 @@ public:
     char pad0[0x40];
     unsigned short cellFlags;
     char pad1[0x50 - 0x42];
-    CellData *data;
+    EXTERIOR_DATA *data;
     char pad2[0x70 - 0x58];
     TESObjectREFR **objectData;
     unsigned capacity;

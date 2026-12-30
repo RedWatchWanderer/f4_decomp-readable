@@ -17,24 +17,24 @@
 
 // @f4 0x1419bf8c0
 namespace ns_hkbnpCharacterProxyController_ctor {
-struct Object;
-struct Object2;
+struct hkbnpCharacterProxyController;
+struct hknpCharacterProxyCinfo;
 struct Object3;
 struct Object4;
 
-struct Object
+struct hkbnpCharacterProxyController
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    void* m50; // +0x50
+    void* m_characterProxy; // +0x50
 };
 
-struct Object2
+struct hknpCharacterProxyCinfo
 {
     uint8_t pad0[0x70];
-    void* m70; // +0x70
+    void* m_world; // +0x70
     uint8_t pad78[0x29];
-    unsigned char ma1; // +0xa1
+    unsigned char m_presenceInWorld; // +0xa1
 };
 
 struct Object3
@@ -75,12 +75,12 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbnpCharacterProxyController_ctor(Object* apArg1, void* apArg2, Object2* apArg3)
+void* hkbnpCharacterProxyController_ctor(hkbnpCharacterProxyController* apArg1, void* apArg2, hknpCharacterProxyCinfo* apArg3)
 {
     hkbnpCharacterController_ctor(apArg1, apArg2, apArg3);
     apArg1->m0 = hkbnpCharacterProxyController_vftable;
-    apArg1->m50 = 0;
-    apArg3->ma1 = 1;
+    apArg1->m_characterProxy = 0;
+    apArg3->m_presenceInWorld = 1;
     Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result3 = result2->m58->vf1(0x130);
     void* value5 = 0;
@@ -89,12 +89,12 @@ void* hkbnpCharacterProxyController_ctor(Object* apArg1, void* apArg2, Object2* 
         void* result4 = hknpCharacterProxy_ctor(result3, apArg3);
         value5 = result4;
     }
-    if (apArg1->m50 != 0 && apArg1->m50 != value5)
+    if (apArg1->m_characterProxy != 0 && apArg1->m_characterProxy != value5)
     {
-        HkRemoveReference(apArg1->m50);
+        HkRemoveReference(apArg1->m_characterProxy);
     }
-    apArg1->m50 = value5;
-    hknpWorld_commitAddBodies(apArg3->m70);
+    apArg1->m_characterProxy = value5;
+    hknpWorld_commitAddBodies(apArg3->m_world);
     return apArg1;
 }
 }   // namespace ns_hkbnpCharacterProxyController_ctor
@@ -170,12 +170,12 @@ void hkbnpCharacterProxyController::applyVelocityModifiers(const hkbContext& con
 
 // @f4 0x1419bfcc0
 namespace ns_hkbnpCharacterProxyController_isIntegratedWithPhysics {
-struct Obj
+struct hkbnpCharacterProxyController
 {
     bool hkbnpCharacterProxyController_isIntegratedWithPhysics();
 };
 
-bool Obj::hkbnpCharacterProxyController_isIntegratedWithPhysics()
+bool hkbnpCharacterProxyController::hkbnpCharacterProxyController_isIntegratedWithPhysics()
 {
     return false;
 }
@@ -183,11 +183,11 @@ bool Obj::hkbnpCharacterProxyController_isIntegratedWithPhysics()
 
 // @f4 0x1419bfcd0
 namespace ns_hkbnpCharacterProxyController_getPosition {
-struct Holder
+struct hkbnpCharacterProxyController
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_physicsInterface;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -195,7 +195,7 @@ struct Holder
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint8_t* unk50;
+    uint8_t* m_characterProxy;
 };
 
 struct Inner
@@ -204,9 +204,9 @@ struct Inner
     __m128 value;
 };
 
-void hkbnpCharacterProxyController_getPosition(Holder* holder, __m128* out)
+void hkbnpCharacterProxyController_getPosition(hkbnpCharacterProxyController* holder, __m128* out)
 {
-    Inner* inner = (Inner*)holder->unk50;
+    Inner* inner = (Inner*)holder->m_characterProxy;
     *out = inner->value;
 }
 }   // namespace ns_hkbnpCharacterProxyController_getPosition
@@ -231,11 +231,11 @@ void hkbnpCharacterProxyController_setPosition(Owner* owner, const __m128* src)
 
 // @f4 0x1419bfd10
 namespace ns_hkbnpCharacterProxyController_getLinearVelocity {
-struct Holder
+struct hkbnpCharacterProxyController
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_physicsInterface;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -243,12 +243,12 @@ struct Holder
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint8_t* ptr;
+    uint8_t* m_characterProxy;
 };
 
-void hkbnpCharacterProxyController_getLinearVelocity(Holder* holder, __m128* out)
+void hkbnpCharacterProxyController_getLinearVelocity(hkbnpCharacterProxyController* holder, __m128* out)
 {
-    *out = *(__m128*)(holder->ptr + 0xa0);
+    *out = *(__m128*)(holder->m_characterProxy + 0xa0);
 }
 }   // namespace ns_hkbnpCharacterProxyController_getLinearVelocity
 
@@ -262,18 +262,18 @@ extern "C" char hkContainerHeapAllocator_s_alloc[];
 
 extern "C" void hknpCharacterProxy_checkSupportWithCollector(void* target, void* arg, void* source, void* collector);
 
-struct Context
+struct hkbnpCharacterProxyController
 {
     unsigned char unk00[0x20];
-    unsigned char unk20;
-    unsigned char flag21;
+    unsigned char m_groundInfo_m_isSurfaceDynamic;
+    unsigned char m_groundInfo_m_supportedState;
     unsigned char unk22[0x0e];
     __m128 vector30;
     unsigned char unk40[0x10];
-    void* characterProxy;
+    void* m_characterProxy;
 };
 
-struct Output
+struct hkVector4f
 {
     __m128 vector00;
 };
@@ -322,7 +322,7 @@ struct AllocatorVtbl
     void* bufFree;
 };
 
-bool hkbnpCharacterProxyController_checkSupport(Context* context, void* arg, float timestep, Output* out)
+bool hkbnpCharacterProxyController_checkSupport(hkbnpCharacterProxyController* context, void* arg, float timestep, hkVector4f* out)
 {
     HitBuffer buffer;
     Collector collector;
@@ -360,7 +360,7 @@ bool hkbnpCharacterProxyController_checkSupport(Context* context, void* arg, flo
 
     collector.unk28 = (unsigned int)zero;
     collector.vec10 = g_vectorfConstants_34_m128_f32_0;
-    hknpCharacterProxy_checkSupportWithCollector(context->characterProxy, arg, &context->unk20, &collector);
+    hknpCharacterProxy_checkSupportWithCollector(context->m_characterProxy, arg, &context->m_groundInfo_m_isSurfaceDynamic, &collector);
 
     int status = collector.status;
     collector.vtbl = &hknpAllHitsCollector_vftable;
@@ -374,7 +374,7 @@ bool hkbnpCharacterProxyController_checkSupport(Context* context, void* arg, flo
             hkContainerHeapAllocator_s_alloc, collector.resultBuffer, (status & 0x3fffffff) * 0x60);
     }
 
-    bool supported = context->flag21 != (unsigned char)zero;
+    bool supported = context->m_groundInfo_m_supportedState != (unsigned char)zero;
     if (supported)
         out->vector00 = context->vector30;
     return supported;
@@ -383,25 +383,25 @@ bool hkbnpCharacterProxyController_checkSupport(Context* context, void* arg, flo
 
 // @f4 0x1419bfe70
 namespace ns_hkbnpCharacterProxyController_getWorld {
-struct Object;
-struct Object2;
+struct hkbnpCharacterProxyController;
+struct hknpCharacterProxy;
 
-struct Object
+struct hkbnpCharacterProxyController
 {
     uint8_t pad0[0x50];
-    Object2* m50; // +0x50
+    hknpCharacterProxy* m_characterProxy; // +0x50
 };
 
-struct Object2
+struct hknpCharacterProxy
 {
     uint8_t pad0[0x38];
-    void* m38; // +0x38
+    void* m_world; // +0x38
 };
 
 
-void* hkbnpCharacterProxyController_getWorld(Object* apArg1)
+void* hkbnpCharacterProxyController_getWorld(hkbnpCharacterProxyController* apArg1)
 {
-    return apArg1->m50->m38;
+    return apArg1->m_characterProxy->m_world;
 }
 }   // namespace ns_hkbnpCharacterProxyController_getWorld
 
@@ -578,24 +578,24 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1419c0010
 namespace ns_hknpCharacterProxy_checkSupport {
-struct Hit
+struct hknpCollisionResult
 {
     __m128 unk00;
     __m128 unk10;
-    uint32_t unk20;
+    uint32_t m_fraction;
     uint32_t unk24;
-    uint32_t unk28;
-    uint16_t unk2c;
+    uint32_t m_queryBodyInfo_m_bodyId;
+    uint16_t m_queryBodyInfo_m_shapeMaterialId;
     uint16_t unk2e;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint64_t unk38;
-    uint32_t unk40;
-    uint16_t unk44;
+    uint32_t m_queryBodyInfo_m_shapeKey;
+    uint32_t m_queryBodyInfo_m_shapeCollisionFilterInfo;
+    uint64_t m_queryBodyInfo_m_shapeUserData;
+    uint32_t m_hitBodyInfo_m_bodyId;
+    uint16_t m_hitBodyInfo_m_shapeMaterialId;
     uint16_t unk46;
-    uint32_t unk48;
-    uint32_t unk4c;
-    uint64_t unk50;
+    uint32_t m_hitBodyInfo_m_shapeKey;
+    uint32_t m_hitBodyInfo_m_shapeCollisionFilterInfo;
+    uint64_t m_hitBodyInfo_m_shapeUserData;
     uint64_t unk58;
 };
 
@@ -605,7 +605,7 @@ struct hknpAllHitsCollector
     uint32_t m_hints;
     uint32_t unk0c;
     __m128 filter;
-    Hit* hits;
+    hknpCollisionResult* hits;
     uint32_t size;
     uint32_t capacity;
 };
@@ -633,7 +633,7 @@ static inline Allocator* GlobalAllocator()
 void hknpCharacterProxy_checkSupport(void* self, void* direction, void* ground)
 {
     hknpAllHitsCollector collector;
-    Hit hits[10];
+    hknpCollisionResult hits[10];
     void** vptrSlot = &collector.vptr;
 
     collector.hits = hits;
@@ -642,24 +642,24 @@ void hknpCharacterProxy_checkSupport(void* self, void* direction, void* ground)
     *vptrSlot = hknpAllHitsCollector_vftable;
 
     const __m128 zero = _mm_setzero_ps();
-    Hit* current = hits;
+    hknpCollisionResult* current = hits;
     int count = 9;
     do {
         --count;
         current->unk58 = 0;
         current->unk00 = zero;
         current->unk10 = zero;
-        current->unk20 = 0x7f7fffee;
-        current->unk28 = 0x7fffffff;
-        current->unk30 = 0xffffffff;
-        current->unk2c = 0xffff;
-        current->unk34 = 0;
-        current->unk38 = 0;
-        current->unk40 = 0x7fffffff;
-        current->unk48 = 0xffffffff;
-        current->unk44 = 0xffff;
-        current->unk4c = 0;
-        current->unk50 = 0;
+        current->m_fraction = 0x7f7fffee;
+        current->m_queryBodyInfo_m_bodyId = 0x7fffffff;
+        current->m_queryBodyInfo_m_shapeKey = 0xffffffff;
+        current->m_queryBodyInfo_m_shapeMaterialId = 0xffff;
+        current->m_queryBodyInfo_m_shapeCollisionFilterInfo = 0;
+        current->m_queryBodyInfo_m_shapeUserData = 0;
+        current->m_hitBodyInfo_m_bodyId = 0x7fffffff;
+        current->m_hitBodyInfo_m_shapeKey = 0xffffffff;
+        current->m_hitBodyInfo_m_shapeMaterialId = 0xffff;
+        current->m_hitBodyInfo_m_shapeCollisionFilterInfo = 0;
+        current->m_hitBodyInfo_m_shapeUserData = 0;
         ++current;
     } while (count >= 0);
 

@@ -12,9 +12,9 @@
 
 // @f4 0x141ece440
 namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor {
-struct Object;
+struct hkbComputeRotationFromAxisAngleModifier;
 
-struct Object
+struct hkbComputeRotationFromAxisAngleModifier
 {
     void* m0;
     uint8_t pad8[0x48];
@@ -30,7 +30,7 @@ extern __m128 g_vectorfConstants_32_m128_f32_0;
 extern unsigned char hkbComputeRotationFromAxisAngleModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbComputeRotationFromAxisAngleModifier_ctor(Object* apArg1)
+void* hkbComputeRotationFromAxisAngleModifier_ctor(hkbComputeRotationFromAxisAngleModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x45);
     apArg1->m50 = 1;
@@ -45,14 +45,14 @@ void* hkbComputeRotationFromAxisAngleModifier_ctor(Object* apArg1)
 
 // @f4 0x141ece490
 namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_2 {
-struct ModifierObject;
+struct hkbComputeRotationFromAxisAngleModifier;
 
-void hkbNode_ctor(ModifierObject* self, const ModifierObject* source);
+void hkbNode_ctor(hkbComputeRotationFromAxisAngleModifier* self, const hkbComputeRotationFromAxisAngleModifier* source);
 
 extern char hkbModifier_vftable;
 extern char hkbComputeRotationFromAxisAngleModifier_vftable;
 
-struct ModifierObject
+struct hkbComputeRotationFromAxisAngleModifier
 {
     void* vtable;
     uint8_t unk08[0x50 - 0x08];
@@ -63,7 +63,7 @@ struct ModifierObject
     uint32_t unk80;
 };
 
-ModifierObject* hkbComputeRotationFromAxisAngleModifier_ctor_2(ModifierObject* self, const ModifierObject* source)
+hkbComputeRotationFromAxisAngleModifier* hkbComputeRotationFromAxisAngleModifier_ctor_2(hkbComputeRotationFromAxisAngleModifier* self, const hkbComputeRotationFromAxisAngleModifier* source)
 {
     hkbNode_ctor(self, source);
     self->vtable = &hkbModifier_vftable;
@@ -80,13 +80,13 @@ ModifierObject* hkbComputeRotationFromAxisAngleModifier_ctor_2(ModifierObject* s
 namespace ns_hkbComputeRotationFromAxisAngleModifier_activate {
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 
-struct Object
+struct hkbComputeRotationFromAxisAngleModifier
 {
     uint8_t unk00[0x60];
     __m128 field60;
 };
 
-void hkbComputeRotationFromAxisAngleModifier_activate(Object* object)
+void hkbComputeRotationFromAxisAngleModifier_activate(hkbComputeRotationFromAxisAngleModifier* object)
 {
     object->field60 = g_vectorfConstants_32_m128_f32_0;
 }

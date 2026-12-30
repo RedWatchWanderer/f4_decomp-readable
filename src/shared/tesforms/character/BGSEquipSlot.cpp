@@ -457,18 +457,18 @@ enum ForEachResult
     kContinue = 1
 };
 
-class LocalBGSEquipSlot;
+class BGSEquipSlot;
 
 struct EquipSlotArray
 {
-    LocalBGSEquipSlot** pData;
+    BGSEquipSlot** pData;
     unsigned int uiCapacity;
     unsigned int uiPad;
     unsigned int uiSize;
 
     bool empty() const { return uiSize == 0; }
-    LocalBGSEquipSlot** begin() const { return empty() ? 0 : pData; }
-    LocalBGSEquipSlot** end() const { return empty() ? 0 : pData + uiSize; }
+    BGSEquipSlot** begin() const { return empty() ? 0 : pData; }
+    BGSEquipSlot** end() const { return empty() ? 0 : pData + uiSize; }
 };
 
 struct SlotFlag
@@ -478,19 +478,19 @@ struct SlotFlag
 
 struct BaseSlotIndexFunctor
 {
-    ForEachResult operator()(const LocalBGSEquipSlot* apSlot) const
+    ForEachResult operator()(const BGSEquipSlot* apSlot) const
     {
         ++*puiIndex;
         return apSlot != *ppEquipSlot ? kContinue : kStop;
     }
 
     unsigned int* puiIndex;
-    const LocalBGSEquipSlot** ppEquipSlot;
+    const BGSEquipSlot** ppEquipSlot;
 };
 
-ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9(const LocalBGSEquipSlot* apSlot, SlotFlag& arFlag, BaseSlotIndexFunctor& arFunctor);
+ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9(const BGSEquipSlot* apSlot, SlotFlag& arFlag, BaseSlotIndexFunctor& arFunctor);
 
-class LocalBGSEquipSlot
+class BGSEquipSlot
 {
 public:
     char pad00[0x20];
@@ -498,15 +498,15 @@ public:
     unsigned int uiFlags;
     void* pConditionActorValue;
 
-    unsigned int BGSEquipSlot_GetBaseSlotIndex(const LocalBGSEquipSlot* apEquipSlot) const;
+    unsigned int BGSEquipSlot_GetBaseSlotIndex(const BGSEquipSlot* apEquipSlot) const;
 
     ForEachResult ForEachBaseSlot(SlotFlag& arFlag, BaseSlotIndexFunctor& arFunctor) const
     {
         if (!ParentSlotA.empty())
         {
             ForEachResult eResult = kContinue;
-            LocalBGSEquipSlot** it = ParentSlotA.begin();
-            LocalBGSEquipSlot** itEnd = ParentSlotA.end();
+            BGSEquipSlot** it = ParentSlotA.begin();
+            BGSEquipSlot** itEnd = ParentSlotA.end();
             for (; it != itEnd; ++it)
             {
                 eResult = BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9(*it, arFlag, arFunctor);
@@ -521,7 +521,7 @@ public:
     }
 };
 
-unsigned int LocalBGSEquipSlot::BGSEquipSlot_GetBaseSlotIndex(const LocalBGSEquipSlot* apEquipSlot) const
+unsigned int BGSEquipSlot::BGSEquipSlot_GetBaseSlotIndex(const BGSEquipSlot* apEquipSlot) const
 {
     unsigned int uiindex = 0;
     BaseSlotIndexFunctor kFunctor;
@@ -543,19 +543,19 @@ namespace ns_BGSEquipSlot_GetBaseSlot {
 
 // BGSEquipSlot::GetBaseSlot(auiSlotIndex)
 
-class LocalBGSEquipSlot;
+class BGSEquipSlot;
 
 // array of parent slots
 struct EquipSlotArray
 {
-    LocalBGSEquipSlot** pData;
+    BGSEquipSlot** pData;
     unsigned int uiCapacity;
     unsigned int uiPad;
     unsigned int uiSize;
 
     bool empty() const { return uiSize == 0; }
-    LocalBGSEquipSlot** begin() const { return empty() ? 0 : pData; }
-    LocalBGSEquipSlot** end() const { return empty() ? 0 : pData + uiSize; }
+    BGSEquipSlot** begin() const { return empty() ? 0 : pData; }
+    BGSEquipSlot** end() const { return empty() ? 0 : pData + uiSize; }
 };
 
 struct SlotFlag
@@ -566,14 +566,14 @@ struct SlotFlag
 // captures of the visitor: the result slot and the remaining index
 struct BaseSlotFunctor
 {
-    LocalBGSEquipSlot** ppequipSlot;
+    BGSEquipSlot** ppequipSlot;
     unsigned int* puicurrentSlotIndex;
 };
 
 // recursive visit of one parent slot
-int BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(LocalBGSEquipSlot* apSlot, SlotFlag& arFlag, BaseSlotFunctor& arFunctor);
+int BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(BGSEquipSlot* apSlot, SlotFlag& arFlag, BaseSlotFunctor& arFunctor);
 
-class LocalBGSEquipSlot
+class BGSEquipSlot
 {
 public:
     char pad00[0x20];
@@ -581,14 +581,14 @@ public:
     unsigned int uiFlags;
     void* pConditionActorValue;
 
-    LocalBGSEquipSlot* BGSEquipSlot_GetBaseSlot(unsigned int auiSlotIndex);
+    BGSEquipSlot* BGSEquipSlot_GetBaseSlot(unsigned int auiSlotIndex);
 
     int ForEachBaseSlot(SlotFlag& arFlag, BaseSlotFunctor& arFunctor)
     {
         if (!parentSlots.empty())
         {
-            LocalBGSEquipSlot** it = parentSlots.begin();
-            LocalBGSEquipSlot** itEnd = parentSlots.end();
+            BGSEquipSlot** it = parentSlots.begin();
+            BGSEquipSlot** itEnd = parentSlots.end();
             for (; it != itEnd; ++it)
             {
                 if (BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(*it, arFlag, arFunctor) != 1)
@@ -603,9 +603,9 @@ public:
     }
 };
 
-LocalBGSEquipSlot* LocalBGSEquipSlot::BGSEquipSlot_GetBaseSlot(unsigned int auiSlotIndex)
+BGSEquipSlot* BGSEquipSlot::BGSEquipSlot_GetBaseSlot(unsigned int auiSlotIndex)
 {
-    LocalBGSEquipSlot* pequipSlot = 0;
+    BGSEquipSlot* pequipSlot = 0;
     unsigned int uicurrentSlotIndex = auiSlotIndex;
     BaseSlotFunctor functor;
     functor.ppequipSlot = &pequipSlot;
@@ -618,7 +618,7 @@ LocalBGSEquipSlot* LocalBGSEquipSlot::BGSEquipSlot_GetBaseSlot(unsigned int auiS
 
 // @f4 0x140564470
 namespace ns_BGSEquipSlot_GetSlotCount {
-struct TreeNode;
+struct BGSEquipSlot;
 
 struct LeafCounter
 {
@@ -627,34 +627,34 @@ struct LeafCounter
 
 struct NodeArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    TreeNode** begin() { return size == 0 ? 0 : static_cast<TreeNode**>(data); }
-    TreeNode** end() { return size == 0 ? 0 : static_cast<TreeNode**>(data) + size; }
+    BGSEquipSlot** begin() { return size == 0 ? 0 : static_cast<BGSEquipSlot**>(data); }
+    BGSEquipSlot** end() { return size == 0 ? 0 : static_cast<BGSEquipSlot**>(data) + size; }
 };
 
 struct LeafFilter {};
-int BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(TreeNode* node, const LeafFilter& filter, LeafCounter& counter);
+int BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(BGSEquipSlot* node, const LeafFilter& filter, LeafCounter& counter);
 
-struct TreeNode
+struct BGSEquipSlot
 {
     void* unk00;  // 00
-    void* unk08;  // 08
+    void* SourceFiles;  // 08
     void* unk10;  // 10
     void* unk18;  // 18
-    NodeArray children;  // 20
-    uint32_t flags;  // 38
+    NodeArray ParentSlotA;  // 20
+    uint32_t uiFlags;  // 38
 
     uint32_t BGSEquipSlot_GetSlotCount();
 };
 
 // Visits the leaves below a node, stopping when a visit returns something other than 1.
-inline int VisitLeaves(TreeNode* node, const LeafFilter& filter, LeafCounter& counter)
+inline int VisitLeaves(BGSEquipSlot* node, const LeafFilter& filter, LeafCounter& counter)
 {
     int result = 1;
-    if (node->children.size == 0 || (node->flags & 1))
+    if (node->ParentSlotA.size == 0 || (node->uiFlags & 1))
         ++*counter.count;
     else
     {
-        for (TreeNode* child : node->children)
+        for (BGSEquipSlot* child : node->ParentSlotA)
         {
             result = BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(child, filter, counter);
             if (result != 1)
@@ -665,7 +665,7 @@ inline int VisitLeaves(TreeNode* node, const LeafFilter& filter, LeafCounter& co
 }
 
 // Counts the leaves below this node; a node without children (or marked as a leaf) counts as one.
-uint32_t TreeNode::BGSEquipSlot_GetSlotCount()
+uint32_t BGSEquipSlot::BGSEquipSlot_GetSlotCount()
 {
     uint32_t count = 0;
     LeafCounter counter = { &count };
@@ -1068,7 +1068,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_d6132355(PointerL
 
 // @f4 0x140565210
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -1076,27 +1076,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -1105,26 +1105,26 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58
 
 // @f4 0x1405652e0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6 {
-struct Node;
+struct BGSEquipSlot;
 
 struct NodeArray {
-    Node** data;
+    BGSEquipSlot** data;
     uint64_t capacity;
     uint32_t size;
 
-    Node** begin() { return size == 0 ? 0 : data; }
-    Node** end() { Node** p = 0; if (size) p = data + size; return p; }
+    BGSEquipSlot** begin() { return size == 0 ? 0 : data; }
+    BGSEquipSlot** end() { BGSEquipSlot** p = 0; if (size) p = data + size; return p; }
 };
 
-struct Node {
+struct BGSEquipSlot {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     NodeArray ParentSlotA;
@@ -1134,12 +1134,12 @@ struct Node {
     int BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(void* context, int** counter);
 };
 
-int Node::BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(void* context, int** counter)
+int BGSEquipSlot::BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(void* context, int** counter)
 {
     if (ParentSlotA.size != 0) {
         int result = 1;
-        Node** it = ParentSlotA.begin();
-        Node** last = ParentSlotA.end();
+        BGSEquipSlot** it = ParentSlotA.begin();
+        BGSEquipSlot** last = ParentSlotA.end();
         while (it != last) {
             result = (*it)->BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(context, counter);
             if (result != 1)
@@ -1168,53 +1168,53 @@ void BGSEquipSlot_ForEachBaseSlot_lambda_7dc701ee(void* a, void* b)
 
 // @f4 0x1405653a0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee {
-struct Node;
+struct BGSEquipSlot;
 struct NodeArray
 {
-    Node** entries;
+    BGSEquipSlot** entries;
     uint32_t capacity;
     uint32_t allocationFlags;
     uint32_t count;
 
     bool Empty() const { return count == 0; }
-    Node** Begin() const
+    BGSEquipSlot** Begin() const
     {
-        Node** iterator = 0;
+        BGSEquipSlot** iterator = 0;
         if (count)
             iterator = entries;
         return iterator;
     }
-    Node** End() const
+    BGSEquipSlot** End() const
     {
-        Node** iterator = 0;
+        BGSEquipSlot** iterator = 0;
         if (count)
             iterator = entries + count;
         return iterator;
     }
 };
 
-struct Node
+struct BGSEquipSlot
 {
     uint8_t nodeState[0x20];
-    NodeArray children;
+    NodeArray ParentSlotA;
 };
 
 struct Selection
 {
-    Node** selected;
+    BGSEquipSlot** selected;
     uint32_t* remaining;
 };
 
 struct TraversalFilter;
 
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(Node* node, TraversalFilter* filter, Selection* selection)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(BGSEquipSlot* node, TraversalFilter* filter, Selection* selection)
 {
     uint32_t result = 0;
-    if (!node->children.Empty())
+    if (!node->ParentSlotA.Empty())
     {
         result = 1;
-        Node** current = node->children.Begin();
-        Node** end = node->children.End();
+        BGSEquipSlot** current = node->ParentSlotA.Begin();
+        BGSEquipSlot** end = node->ParentSlotA.End();
         for (; current != end; ++current)
         {
             const uint32_t childResult = BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(*current, filter, selection);
@@ -1295,21 +1295,21 @@ enum ForEachResult : int
     kContinue = 1
 };
 
-struct EquipSlot;
+struct BGSEquipSlot;
 
 struct SlotArray
 {
-    EquipSlot** pData;
+    BGSEquipSlot** pData;
     uint32_t uiCapacity;
     uint32_t unk0C;
     uint32_t uiSize;
     uint32_t unk14;
 };
 
-struct EquipSlot
+struct BGSEquipSlot
 {
     void* vtable;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     SlotArray ParentSlotA;
@@ -1322,23 +1322,23 @@ struct Functor
     bool bFlag;
 };
 
-ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe(EquipSlot* apSlot, Functor* apFunctor1, void const* apFunctor2);
+ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe(BGSEquipSlot* apSlot, Functor* apFunctor1, void const* apFunctor2);
 
-ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_c9b743fe(EquipSlot const* apThis, void const* apFunctor)
+ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_c9b743fe(BGSEquipSlot const* apThis, void const* apFunctor)
 {
     Functor kFunctor = {};
     if (apThis->ParentSlotA.uiSize != 0)
     {
         const SlotArray* pArray = &apThis->ParentSlotA;
         ForEachResult eResult = kContinue;
-        EquipSlot* const* pBegin = 0;
+        BGSEquipSlot* const* pBegin = 0;
         if (pArray->uiSize)
             pBegin = pArray->pData;
-        EquipSlot* const* pIter = pBegin;
-        EquipSlot* const* pLast = 0;
+        BGSEquipSlot* const* pIter = pBegin;
+        BGSEquipSlot* const* pLast = 0;
         if (pArray->uiSize)
             pLast = pArray->pData + pArray->uiSize;
-        EquipSlot* const* pEnd = pLast;
+        BGSEquipSlot* const* pEnd = pLast;
         for (; pIter != pEnd; ++pIter)
         {
             eResult = BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe(*pIter, &kFunctor, apFunctor);
@@ -1360,18 +1360,18 @@ enum ForEachResult
     kContinue = 1
 };
 
-struct EquipSlot;
+struct BGSEquipSlot;
 
 struct SlotArray
 {
-    EquipSlot** pData;
+    BGSEquipSlot** pData;
     uint32_t uiCapacity;
     uint32_t unk0C;
     uint32_t uiSize;
     uint32_t unk14;
 };
 
-struct EquipSlot
+struct BGSEquipSlot
 {
     uint8_t pad00[0x20];
     SlotArray ParentSlotA;
@@ -1384,23 +1384,23 @@ struct Functor
     bool bFlag;
 };
 
-ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(EquipSlot* apSlot, Functor* apFunctor, void const* apOuter);
+ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(BGSEquipSlot* apSlot, Functor* apFunctor, void const* apOuter);
 
-ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_ca0843d6(EquipSlot const* apThis, void const* apFunctor)
+ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_ca0843d6(BGSEquipSlot const* apThis, void const* apFunctor)
 {
     Functor kFunctor = {};
     if (apThis->ParentSlotA.uiSize != 0)
     {
         const SlotArray* pArray = &apThis->ParentSlotA;
         ForEachResult eResult = kContinue;
-        EquipSlot* const* pBegin = 0;
+        BGSEquipSlot* const* pBegin = 0;
         if (pArray->uiSize)
             pBegin = pArray->pData;
-        EquipSlot* const* pIter = pBegin;
-        EquipSlot* const* pLast = 0;
+        BGSEquipSlot* const* pIter = pBegin;
+        BGSEquipSlot* const* pLast = 0;
         if (pArray->uiSize)
             pLast = pArray->pData + pArray->uiSize;
-        EquipSlot* const* pEnd = pLast;
+        BGSEquipSlot* const* pEnd = pLast;
         for (; pIter != pEnd; ++pIter)
         {
             eResult = BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(*pIter, &kFunctor, apFunctor);
@@ -1509,37 +1509,37 @@ BSContainer::ForEachResult BGSEquipSlot::ForEachBaseSlot(const CheckSlotFunctor&
 
 // @f4 0x1405656e0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe {
-struct Node;
+struct BGSEquipSlot;
 
 struct NodeArray
 {
-    Node** data;          // 0x00
+    BGSEquipSlot** data;          // 0x00
     uint32_t capacity;              // 0x08
     uint32_t pad0C;
     uint32_t size;                  // 0x10
 
     bool empty() const { return size == 0; }
-    Node** begin() { return size == 0 ? 0 : data; }
-    Node** end() { return size == 0 ? 0 : data + size; }
+    BGSEquipSlot** begin() { return size == 0 ? 0 : data; }
+    BGSEquipSlot** end() { return size == 0 ? 0 : data + size; }
 };
 
-struct Node
+struct BGSEquipSlot
 {
     char pad00[0x20];
-    NodeArray children;   // 0x20
-    uint32_t flags;                 // 0x38
+    NodeArray ParentSlotA;   // 0x20
+    uint32_t uiFlags;                 // 0x38
 
-    bool IsFlag4() const { return (flags >> 2) & 1; }
+    bool IsFlag4() const { return (uiFlags >> 2) & 1; }
 };
 
 // A leaf passes unless it has flag 4; an inner node passes when every child passes (stops at the first other result).
-int BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe(Node* node, void* first, void* second)
+int BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe(BGSEquipSlot* node, void* first, void* second)
 {
-    if (!node->children.empty())
+    if (!node->ParentSlotA.empty())
     {
         int result = 1;
-        Node** it = node->children.begin();
-        Node** last = node->children.end();
+        BGSEquipSlot** it = node->ParentSlotA.begin();
+        BGSEquipSlot** last = node->ParentSlotA.end();
         for (; it != last; ++it)
         {
             result = BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe(*it, first, second);
@@ -1575,7 +1575,7 @@ struct GeometryArray
     }
 };
 
-struct GeometryGroups
+struct TESDataHandler
 {
     void TESDataHandler_ForEachFormOfType_lambda_5ff2689f(int32_t group, GeometryVisitor* visitor);
 
@@ -1589,7 +1589,7 @@ struct GeometryGroups
 
 int32_t BGSEquipSlot_lambda_5ff2689f_operator_call(GeometryVisitor* visitor, GeometryEntry* entry);
 
-void GeometryGroups::TESDataHandler_ForEachFormOfType_lambda_5ff2689f(int32_t group, GeometryVisitor* visitor)
+void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_5ff2689f(int32_t group, GeometryVisitor* visitor)
 {
     const GeometryArray& entries = GetGroup(group);
     const uint32_t count = entries.count;
@@ -1608,28 +1608,28 @@ void GeometryGroups::TESDataHandler_ForEachFormOfType_lambda_5ff2689f(int32_t gr
 
 // @f4 0x1405657f0
 namespace ns_BGSEquipSlot_ForEachSlot_lambda_53fb3933 {
-struct SceneElement;
+struct BGSEquipSlot;
 
 struct ChildArray
 {
-    SceneElement** entries;
+    BGSEquipSlot** entries;
     uint32_t capacity;
     uint32_t growth;
     uint32_t count;
 
-    SceneElement** At(bool end) const
+    BGSEquipSlot** At(bool end) const
     {
-        SceneElement** iterator = 0;
+        BGSEquipSlot** iterator = 0;
         if (count)
             iterator = entries + (end ? count : 0);
         return iterator;
     }
 };
 
-struct SceneElement
+struct BGSEquipSlot
 {
     uint8_t nodeState[0x20];
-    ChildArray children;
+    ChildArray ParentSlotA;
     uint8_t flags;
 };
 
@@ -1643,17 +1643,17 @@ enum VisitResult
     kContinue = 1
 };
 
-VisitResult BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(SceneElement* element, bool& traversalState, CountLeaves& visitor);
+VisitResult BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(BGSEquipSlot* element, bool& traversalState, CountLeaves& visitor);
 
-VisitResult BGSEquipSlot_ForEachSlot_lambda_53fb3933(SceneElement* element, CountLeaves& visitor)
+VisitResult BGSEquipSlot_ForEachSlot_lambda_53fb3933(BGSEquipSlot* element, CountLeaves& visitor)
 {
     bool traversalState;
     memset(&traversalState, 0, sizeof(traversalState));
-    if (element->children.count && !(element->flags & 1))
+    if (element->ParentSlotA.count && !(element->flags & 1))
     {
         VisitResult result = kContinue;
-        SceneElement** current = element->children.At(false);
-        SceneElement** end = element->children.At(true);
+        BGSEquipSlot** current = element->ParentSlotA.At(false);
+        BGSEquipSlot** end = element->ParentSlotA.At(true);
         for (; current != end; ++current)
         {
             VisitResult childResult = BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(*current, traversalState, visitor);
@@ -1670,21 +1670,21 @@ VisitResult BGSEquipSlot_ForEachSlot_lambda_53fb3933(SceneElement* element, Coun
 
 // @f4 0x140565890
 namespace ns_BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933 {
-struct Node;
+struct BGSEquipSlot;
 
 struct NodeArray {
-    Node** data;
+    BGSEquipSlot** data;
     uint32_t capacity;
     uint32_t pad;
     uint32_t size;
 
-    Node** begin() { return size == 0 ? 0 : data; }
-    Node** end() { Node** p = 0; if (size) p = data + size; return p; }
+    BGSEquipSlot** begin() { return size == 0 ? 0 : data; }
+    BGSEquipSlot** end() { BGSEquipSlot** p = 0; if (size) p = data + size; return p; }
 };
 
-struct Node {
+struct BGSEquipSlot {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     NodeArray children;
@@ -1693,15 +1693,15 @@ struct Node {
     int BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(void* context, int** counter);
 };
 
-int Node::BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(void* context, int** counter)
+int BGSEquipSlot::BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(void* context, int** counter)
 {
     if (children.size == 0 || (flags & 1)) {
         ++**counter;
         return 1;
     }
     int result = 1;
-    Node** it = children.begin();
-    Node** last = children.end();
+    BGSEquipSlot** it = children.begin();
+    BGSEquipSlot** last = children.end();
     while (it != last) {
         result = (*it)->BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(context, counter);
         if (result != 1)
@@ -1716,7 +1716,7 @@ int Node::BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(void* context
 namespace ns_BGSEquipSlot_ForEachSlot_lambda_ad2d04db_lambda_d85b8475 {
 // family_gen fg1: instantiated from verified 0x1405659f0 for the PDB-family member 0x140565930; positional 0; names aligned; plain
 
-struct Node;
+struct BGSEquipSlot;
 
 // One node's child list: the engine's dynamic array of pointers, kept as the
 // shared allocator and count members so the layout is the game's.
@@ -1724,28 +1724,28 @@ struct NodeArray {
     BSTArrayHeapAllocator allocator;   // +0x00: data, capacity
     BSTArrayBase base;                 // +0x10: size
 
-    Node** begin() const { return base.size == 0 ? 0 : static_cast<Node**>(allocator.data); }
-    Node** end() const { return base.size == 0 ? 0 : static_cast<Node**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct Node {
+struct BGSEquipSlot {
     uint8_t unk_00[0x20];
-    NodeArray children;   // +0x20
+    NodeArray ParentSlotA;   // +0x20
     uint8_t flags;        // +0x38
 };
 
 // State carried down the walk: the output node and remaining count.
 struct WalkState {
-    Node** ppFirst;       // +0x00
+    BGSEquipSlot** ppFirst;       // +0x00
     uint32_t* pCount;     // +0x08
 };
 
 // Walks the node and, depth first, every child under it.
-uint32_t BGSEquipSlot_ForEachSlot_lambda_ad2d04db_lambda_d85b8475(Node* node, void* request, WalkState* state)
+uint32_t BGSEquipSlot_ForEachSlot_lambda_ad2d04db_lambda_d85b8475(BGSEquipSlot* node, void* request, WalkState* state)
 {
-    if (node->children.base.size != 0 && (node->flags & 1) == 0) {
+    if (node->ParentSlotA.base.size != 0 && (node->flags & 1) == 0) {
         uint32_t result = 1;
-        for (Node* child : node->children) {
+        for (BGSEquipSlot* child : node->ParentSlotA) {
             result = BGSEquipSlot_ForEachSlot_lambda_ad2d04db_lambda_d85b8475(child, request, state);
             if (result != 1)
                 break;
@@ -1763,7 +1763,7 @@ uint32_t BGSEquipSlot_ForEachSlot_lambda_ad2d04db_lambda_d85b8475(Node* node, vo
 
 // @f4 0x1405659f0
 namespace ns_BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641 {
-struct Node;
+struct BGSEquipSlot;
 
 // One node's child list: the engine's dynamic array of pointers, kept as the
 // shared allocator and count members so the layout is the game's.
@@ -1771,13 +1771,13 @@ struct NodeArray {
     BSTArrayHeapAllocator allocator;   // +0x00: data, capacity
     BSTArrayBase base;                 // +0x10: size
 
-    Node** begin() const { return base.size == 0 ? 0 : static_cast<Node**>(allocator.data); }
-    Node** end() const { return base.size == 0 ? 0 : static_cast<Node**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct Node {
+struct BGSEquipSlot {
     uint8_t unk_00[0x20];
-    NodeArray children;   // +0x20
+    NodeArray ParentSlotA;   // +0x20
     uint8_t flags;        // +0x38
 };
 
@@ -1785,16 +1785,16 @@ struct Node {
 // started from.
 struct WalkState {
     uint32_t* pCount;     // +0x00
-    Node** ppFirst;       // +0x08
+    BGSEquipSlot** ppFirst;       // +0x08
 };
 
 // Walks the node and, depth first, every child under it.  Returns 1 when the
 // whole subtree accepted the request, otherwise the first status that did not.
-uint32_t BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641(Node* node, void* request, WalkState* state)
+uint32_t BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641(BGSEquipSlot* node, void* request, WalkState* state)
 {
-    if (node->children.base.size != 0 && (node->flags & 1) == 0) {
+    if (node->ParentSlotA.base.size != 0 && (node->flags & 1) == 0) {
         uint32_t result = 1;
-        for (Node* child : node->children) {
+        for (BGSEquipSlot* child : node->ParentSlotA) {
             result = BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641(child, request, state);
             if (result != 1)
                 break;

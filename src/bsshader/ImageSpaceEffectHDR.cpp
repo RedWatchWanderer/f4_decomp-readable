@@ -36,36 +36,36 @@ namespace ns_ImageSpaceEffectHDR_dtor {
 extern "C" void ImageSpaceEffect_dtor(void* self);
 extern "C" void* ImageSpaceEffectHDR_vftable;
 
-struct Cls {
+struct ImageSpaceEffectHDR {
     void* vtable;
     uint8_t unk08[0x28];
-    void** unk30;
-    uint16_t unk38;
-    uint16_t unk3a;
-    uint16_t unk3c;
+    void** pEffectParamList_m_pBase;
+    uint16_t pEffectParamList_m_usMaxSize;
+    uint16_t pEffectParamList_m_usSize;
+    uint16_t pEffectParamList_m_usESize;
 };
 
-extern "C" void ImageSpaceEffectHDR_dtor(Cls* self)
+extern "C" void ImageSpaceEffectHDR_dtor(ImageSpaceEffectHDR* self)
 {
     self->vtable = &ImageSpaceEffectHDR_vftable;
     uint32_t esi = 0;
     uint32_t edi = 0;
     do {
-        void** arr = self->unk30;
+        void** arr = self->pEffectParamList_m_pBase;
         void* rcx = arr[edi];
         if (rcx != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(rcx);
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rcx, 1);
-            uint16_t ax = self->unk3a;
+            uint16_t ax = self->pEffectParamList_m_usSize;
             if (esi >= ax) {
-                self->unk3a = static_cast<uint16_t>(esi + 1);
+                self->pEffectParamList_m_usSize = static_cast<uint16_t>(esi + 1);
             } else {
-                void** arr2 = self->unk30;
+                void** arr2 = self->pEffectParamList_m_pBase;
                 if (arr2[edi] != nullptr) {
-                    self->unk3c = static_cast<uint16_t>(self->unk3c - 1);
+                    self->pEffectParamList_m_usESize = static_cast<uint16_t>(self->pEffectParamList_m_usESize - 1);
                 }
             }
-            void** arr3 = self->unk30;
+            void** arr3 = self->pEffectParamList_m_pBase;
             arr3[edi] = nullptr;
         }
         ++esi;
@@ -87,8 +87,8 @@ struct ShaderPass;
 struct ShaderBase {
     char shaderState[0x118];
 };
-struct ImageEffectBase { const void* dispatch; };
-struct ImageShader : ShaderBase, ImageEffectBase {
+struct ImageSpaceEffect { const void* dispatch; };
+struct ImageShader : ShaderBase, ImageSpaceEffect {
     char effectState[0xa0];
     bool enabled;
     char textureState[0x2f];
@@ -96,9 +96,9 @@ struct ImageShader : ShaderBase, ImageEffectBase {
     char targetState[0x14];
     unsigned targetCount;
 };
-struct ImageManager {
+struct ImageSpaceManager {
     char managerState[0x18];
-    ImageEffectBase** effects;
+    ImageSpaceEffect** pEffectList_m_pBase;
 };
 struct PassArray {
     ShaderPass** entries;
@@ -121,19 +121,19 @@ struct RenderTargets {
     void** entries;
     unsigned short capacity, size, occupied, growBy;
 };
-struct ImageEffect {
+struct ImageSpaceEffectHDR {
     char effectState[0x30];
     PassArray passes;
-    RenderTargets targets;
+    RenderTargets pTextures;
 };
 
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 void ImageSpaceShaderParam_SetBlurClearMode(ShaderPass*);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, unsigned targets);
 void ImageSpaceShaderParam_SetPixelConstant_3(ShaderPass*, unsigned slot, const float* constants, unsigned size);
-void ImageSpaceEffect_SetEffectCount(ImageEffect*, unsigned passCount);
+void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectHDR*, unsigned passCount);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(RenderTargets*, unsigned count);
-void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageSpaceEffectHDR*, unsigned index, ImageSpaceEffect& shader, ShaderPass* pass, unsigned flags);
 extern const float fDownSample1024[];
 extern const float fDownSample1024NoFiltering[];
 
@@ -144,14 +144,14 @@ static inline ShaderPass* NewShaderPass() {
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
-void ImageSpaceEffectHDR_Setup(ImageEffect* effect, ImageManager* manager)
+void ImageSpaceEffectHDR_Setup(ImageSpaceEffectHDR* effect, ImageSpaceManager* manager)
 {
     ImageSpaceEffect_SetEffectCount(effect, 9);
-    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->targets, 3);
+    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->pTextures, 3);
     {
         ShaderPass* pass = NewShaderPass();
         ImageSpaceShaderParam_SetBlurClearMode(pass);
-        ImageEffectBase* const& base = manager->effects[102];
+        ImageSpaceEffect* const& base = manager->pEffectList_m_pBase[102];
         ImageShader* shader = static_cast<ImageShader*>(base);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         ImageSpaceShaderParam_SetPixelConstant_3(pass, 2, fDownSample1024, 64);
@@ -162,7 +162,7 @@ void ImageSpaceEffectHDR_Setup(ImageEffect* effect, ImageManager* manager)
     {
         ShaderPass* pass = NewShaderPass();
         ImageSpaceShaderParam_SetBlurClearMode(pass);
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[104]);
+        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[104]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         ImageSpaceShaderParam_SetPixelConstant_3(pass, 2, fDownSample1024, 64);
         shader->enabled = false;
@@ -172,7 +172,7 @@ void ImageSpaceEffectHDR_Setup(ImageEffect* effect, ImageManager* manager)
     {
         ShaderPass* pass = NewShaderPass();
         ImageSpaceShaderParam_SetBlurClearMode(pass);
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[103]);
+        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[103]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         ImageSpaceShaderParam_SetPixelConstant_3(pass, 2, fDownSample1024NoFiltering, 256);
         shader->enabled = false;
@@ -182,7 +182,7 @@ void ImageSpaceEffectHDR_Setup(ImageEffect* effect, ImageManager* manager)
     {
         ShaderPass* pass = NewShaderPass();
         ImageSpaceShaderParam_SetBlurClearMode(pass);
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[108]);
+        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[108]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         ImageSpaceShaderParam_SetPixelConstant_3(pass, 3, fDownSample1024NoFiltering, 256);
         shader->enabled = false;
@@ -191,7 +191,7 @@ void ImageSpaceEffectHDR_Setup(ImageEffect* effect, ImageManager* manager)
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[99]);
+        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[99]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         shader->enabled = true;
         ImageSpaceEffect_SetEffect(effect, 2, *shader, pass, 0);
@@ -199,7 +199,7 @@ void ImageSpaceEffectHDR_Setup(ImageEffect* effect, ImageManager* manager)
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[100]);
+        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[100]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         shader->enabled = true;
         ImageSpaceEffect_SetEffect(effect, 3, *shader, pass, 0);
@@ -274,20 +274,20 @@ public:
     virtual bool UpdateParams(ImageSpaceEffectParam*);
 };
 
-struct HDRSettings {
+struct ImageSpaceData {
     float eyeAdaptSpeed, bloomBlurRadius, bloomThreshold, bloomScale;
     float receiveBloomThreshold, white, sunlightScale, skyScale, eyeAdaptStrength;
 };
 struct CinematicSettings { float saturation, brightness, contrast; };
-struct ColorOverlay { float amount, r, g, b; };
+struct ImageSpaceModData { float amount, r, g, b; };
 class ImageSpaceManager {
 public:
     uint8_t managerState[0x80];
-    HDRSettings hdr;
+    ImageSpaceData hdr;
     CinematicSettings cinematic;
-    ColorOverlay tint;
+    ImageSpaceModData tint;
     float depthOfField[6];
-    ColorOverlay fade;
+    ImageSpaceModData fade;
 };
 struct ImageSpaceTextureState {
     uint8_t state[0x10];
@@ -370,16 +370,16 @@ void* ImageSpaceEffectHDR_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142869d80
 namespace ns_ImageSpaceTexture_AcquireTarget {
-struct Object;
+struct ImageSpaceTexture;
 
-struct Object
+struct ImageSpaceTexture
 {
 	char pad00[0x10];
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
+	unsigned int iRenderTarget;
+	unsigned int iDepthBuffer;
+	unsigned int iStencilBuffer;
 	char pad1c[0x8];
-	unsigned char u24;
+	unsigned char AcquiredTarget;
 };
 
 extern char BSGraphics_gRenderTargetManager[];
@@ -388,43 +388,43 @@ void BSGraphics_RenderTargetManager_AcquireRenderTarget(void*, unsigned int);
 unsigned char BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(void*, unsigned int);
 void BSGraphics_RenderTargetManager_AcquireDepthStencil(void*, unsigned int);
 
-void ImageSpaceTexture_AcquireTarget(Object* apThis)
+void ImageSpaceTexture_AcquireTarget(ImageSpaceTexture* apThis)
 {
-	unsigned int u102 = apThis->u10;
+	unsigned int u102 = apThis->iRenderTarget;
 	if ((int)u102 >= 0)
 	{
 	unsigned char isAcquiredRenderTarget = BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(BSGraphics_gRenderTargetManager, u102);
 	unsigned char v1 = !(unsigned char)isAcquiredRenderTarget;
-	apThis->u24 = v1;
+	apThis->AcquiredTarget = v1;
 	if (!v1)
 	{
 	return;
 	}
-	BSGraphics_RenderTargetManager_AcquireRenderTarget(BSGraphics_gRenderTargetManager, apThis->u10);
+	BSGraphics_RenderTargetManager_AcquireRenderTarget(BSGraphics_gRenderTargetManager, apThis->iRenderTarget);
 	return;
 	}
-	unsigned int u142 = apThis->u14;
+	unsigned int u142 = apThis->iDepthBuffer;
 	if ((int)u142 >= 0)
 	{
 	unsigned char isAcquiredDepthStencil = BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(BSGraphics_gRenderTargetManager, u142);
 	unsigned char v3 = !(unsigned char)isAcquiredDepthStencil;
-	apThis->u24 = v3;
+	apThis->AcquiredTarget = v3;
 	if (!v3)
 	{
 	return;
 	}
-	BSGraphics_RenderTargetManager_AcquireDepthStencil(BSGraphics_gRenderTargetManager, apThis->u14);
+	BSGraphics_RenderTargetManager_AcquireDepthStencil(BSGraphics_gRenderTargetManager, apThis->iDepthBuffer);
 	return;
 	}
-	unsigned int u182 = apThis->u18;
+	unsigned int u182 = apThis->iStencilBuffer;
 	if ((int)u182 >= 0)
 	{
 	unsigned char isAcquiredDepthStencil2 = BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(BSGraphics_gRenderTargetManager, u182);
 	unsigned char v5 = !(unsigned char)isAcquiredDepthStencil2;
-	apThis->u24 = v5;
+	apThis->AcquiredTarget = v5;
 	if (v5)
 	{
-	BSGraphics_RenderTargetManager_AcquireDepthStencil(BSGraphics_gRenderTargetManager, apThis->u18);
+	BSGraphics_RenderTargetManager_AcquireDepthStencil(BSGraphics_gRenderTargetManager, apThis->iStencilBuffer);
 	return;
 	}
 	}
@@ -437,35 +437,35 @@ extern "C" void BSGraphics_RenderTargetManager_ReleaseRenderTarget(void* self, i
 extern "C" void BSGraphics_RenderTargetManager_ReleaseDepthStencil(void* self, int value);
 extern "C" char BSGraphics_gRenderTargetManager;
 
-struct Cls {
+struct ImageSpaceTexture {
     uint8_t unk00[0x10];
-    int32_t i10;
-    int32_t i14;
-    int32_t i18;
+    int32_t iRenderTarget;
+    int32_t iDepthBuffer;
+    int32_t iStencilBuffer;
     uint8_t unk1c[0x8];
-    uint8_t b24;
+    uint8_t AcquiredTarget;
 };
 
-extern "C" void ImageSpaceTexture_ReleaseTarget(Cls* self)
+extern "C" void ImageSpaceTexture_ReleaseTarget(ImageSpaceTexture* self)
 {
-    if (self->b24 != 0) {
-        if (self->i10 >= 0) {
-            BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, self->i10);
-            self->b24 = 0;
+    if (self->AcquiredTarget != 0) {
+        if (self->iRenderTarget >= 0) {
+            BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, self->iRenderTarget);
+            self->AcquiredTarget = 0;
             return;
         }
-        if (self->i14 >= 0) {
-            BSGraphics_RenderTargetManager_ReleaseDepthStencil(&BSGraphics_gRenderTargetManager, self->i14);
-            self->b24 = 0;
+        if (self->iDepthBuffer >= 0) {
+            BSGraphics_RenderTargetManager_ReleaseDepthStencil(&BSGraphics_gRenderTargetManager, self->iDepthBuffer);
+            self->AcquiredTarget = 0;
             return;
         }
-        if (self->i18 >= 0) {
-            BSGraphics_RenderTargetManager_ReleaseDepthStencil(&BSGraphics_gRenderTargetManager, self->i18);
-            self->b24 = 0;
+        if (self->iStencilBuffer >= 0) {
+            BSGraphics_RenderTargetManager_ReleaseDepthStencil(&BSGraphics_gRenderTargetManager, self->iStencilBuffer);
+            self->AcquiredTarget = 0;
             return;
         }
     }
-    self->b24 = 0;
+    self->AcquiredTarget = 0;
 }
 }   // namespace ns_ImageSpaceTexture_ReleaseTarget
 

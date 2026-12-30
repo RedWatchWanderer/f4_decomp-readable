@@ -25,19 +25,19 @@
 
 // @f4 0x1429347a0
 namespace ns_FffTriFileDataS_GetDiffMorph {
-struct LocalEntry {
+struct FffTriDiffMorphS {
     char data[0x38];
 };
-struct Array {
-    LocalEntry* data;  // 00
+struct FffTriFileDataS {
+    FffTriDiffMorphS* diffMorphList_pBuffer;  // 00
     char pad08[8];
-    uint32_t count;         // 10
+    uint32_t diffMorphList_iSize;         // 10
 };
 
 // Entry index (relative to null when the array is empty).
-LocalEntry* FffTriFileDataS_GetDiffMorph(Array* array, void* unused, uint32_t index)
+FffTriDiffMorphS* FffTriFileDataS_GetDiffMorph(FffTriFileDataS* array, void* unused, uint32_t index)
 {
-    LocalEntry* data = array->count ? array->data : 0;
+    FffTriDiffMorphS* data = array->diffMorphList_iSize ? array->diffMorphList_pBuffer : 0;
     return &data[index];
 }
 }   // namespace ns_FffTriFileDataS_GetDiffMorph
@@ -51,16 +51,16 @@ struct Entry {
     int32_t used;  // 20
     char pad24[0x14];
 };
-struct Object {
-    Entry* entries;  // 00
+struct FffTriFileDataS {
+    Entry* diffMorphList_pBuffer;  // 00
     char pad08[8];
-    uint32_t count;            // 10
+    uint32_t diffMorphList_iSize;            // 10
 };
 
 // The value of entry index, or null when the entry is unused.
-void* FffTriFileDataS_AccessDMVBuffer(Object* object, void* unused, uint32_t index)
+void* FffTriFileDataS_AccessDMVBuffer(FffTriFileDataS* object, void* unused, uint32_t index)
 {
-    Entry* entries = object->count ? object->entries : 0;
+    Entry* entries = object->diffMorphList_iSize ? object->diffMorphList_pBuffer : 0;
     Entry* entry = entries + index;
     if (entry && entry->used) {
         return entry->value;
@@ -80,16 +80,16 @@ struct Entry {
     uint32_t index;   // 2C
     char pad30[8];
 };
-struct Object {
-    Entry* entries;  // 00
+struct FffTriFileDataS {
+    Entry* diffMorphList_pBuffer;  // 00
     char pad08[8];
-    uint32_t count;            // 10
+    uint32_t diffMorphList_iSize;            // 10
 };
 
 // The 3-element group index of entry index's data, or null when the entry is unused or empty.
-uint16_t* FffTriFileDataS_AccessDMRunBuffer(Object* object, void* unused, uint32_t index)
+uint16_t* FffTriFileDataS_AccessDMRunBuffer(FffTriFileDataS* object, void* unused, uint32_t index)
 {
-    Entry* entries = object->count ? object->entries : 0;
+    Entry* entries = object->diffMorphList_iSize ? object->diffMorphList_pBuffer : 0;
     Entry* entry = entries + index;
     if (entry && entry->used && entry->data) {
         return entry->data + entry->index * 3;
@@ -151,10 +151,10 @@ struct Accessor {
 };
 struct Item { uint8_t pad[0x34]; uint32_t runCount; };
 struct CSArray { Item* data; uint8_t pad[8]; uint32_t count; };
-struct Store { CSArray diffMorphList; uint8_t rest[0x30]; };
+struct FffTriFileDataS { CSArray diffMorphList; uint8_t rest[0x30]; };
 
 // src: PC_PDB_2019 0x1429348a0
-uint32_t FffTriFileDataS_GetDMRunCount(Store* self, uint32_t index)
+uint32_t FffTriFileDataS_GetDMRunCount(FffTriFileDataS* self, uint32_t index)
 {
     Accessor acc;
     uint32_t result = 0;
@@ -186,22 +186,22 @@ struct Entry
 };
 
 // src: reasoned
-struct Table
+struct FffTriFileDataS
 {
     uint32_t FffTriFileDataS_GetDMDestVertexCount(uint32_t index);
 
-    Entry* data; // 0x00
+    Entry* diffMorphList_pBuffer; // 0x00
     uint64_t         unk08;
-    uint32_t         size; // 0x10
+    uint32_t         diffMorphList_iSize; // 0x10
 };
 
 // The value of the entry at the index, read under the lock (0 when there is no entry).
-uint32_t Table::FffTriFileDataS_GetDMDestVertexCount(uint32_t index)
+uint32_t FffTriFileDataS::FffTriFileDataS_GetDMDestVertexCount(uint32_t index)
 {
     TableLock lock;
     CompactingStore_Accessor_ctor(&lock);
     uint32_t value = 0;
-    Entry* entry = (size ? data : NULL) + index;
+    Entry* entry = (diffMorphList_iSize ? diffMorphList_pBuffer : NULL) + index;
     if (entry)
         value = entry->value;
     CompactingStore_Accessor_dtor(&lock);
@@ -218,11 +218,11 @@ struct ScaledEntry
     uint8_t unk2c[0x0c];
 };
 
-struct ScaledHolder
+struct FffTriFileDataS
 {
-    ScaledEntry* data;
+    ScaledEntry* diffMorphList_pBuffer;
     uint8_t unk08[8];
-    uint32_t count;
+    uint32_t diffMorphList_iSize;
 };
 
 struct ScaleGuard
@@ -233,12 +233,12 @@ struct ScaleGuard
 void CompactingStore_Accessor_ctor(ScaleGuard* guard);
 void CompactingStore_Accessor_dtor(ScaleGuard* guard);
 
-float FffTriFileDataS_GetDMScale(ScaledHolder* holder, uint32_t index)
+float FffTriFileDataS_GetDMScale(FffTriFileDataS* holder, uint32_t index)
 {
     ScaleGuard guard;
     CompactingStore_Accessor_ctor(&guard);
 
-    ScaledEntry* base = holder->count != 0 ? holder->data : 0;
+    ScaledEntry* base = holder->diffMorphList_iSize != 0 ? holder->diffMorphList_pBuffer : 0;
     ScaledEntry* entry = base + index;
 
     float result;
@@ -318,20 +318,20 @@ BSFixedString const& FffTriFileDataS::GetDMName(unsigned int auiIndex) const
 
 // @f4 0x142934a70
 namespace ns_FffTriFileDataS_GetStatMorph {
-struct LocalEntry {
+struct FffTriStatMorphS {
     char data[0x30];
 };
-struct Array {
+struct FffTriFileDataS {
     char pad00[0x18];
-    LocalEntry* data;  // 18
+    FffTriStatMorphS* statMorphList_pBuffer;  // 18
     char pad20[8];
-    uint32_t count;         // 28
+    uint32_t statMorphList_iSize;         // 28
 };
 
 // Entry index (relative to null when the array is empty).
-LocalEntry* FffTriFileDataS_GetStatMorph(Array* array, void* unused, uint32_t index)
+FffTriStatMorphS* FffTriFileDataS_GetStatMorph(FffTriFileDataS* array, void* unused, uint32_t index)
 {
-    LocalEntry* data = array->count ? array->data : 0;
+    FffTriStatMorphS* data = array->statMorphList_iSize ? array->statMorphList_pBuffer : 0;
     return &data[index];
 }
 }   // namespace ns_FffTriFileDataS_GetStatMorph
@@ -345,17 +345,17 @@ struct Entry {
     int32_t used;  // 28
     char pad2c[4];
 };
-struct Object {
+struct FffTriFileDataS {
     char pad00[0x18];
-    Entry* entries;  // 18
+    Entry* statMorphList_pBuffer;  // 18
     char pad20[8];
-    uint32_t count;            // 28
+    uint32_t statMorphList_iSize;            // 28
 };
 
 // The value of entry index, or null when the entry is unused.
-void* FffTriFileDataS_AccessSMVBuffer(Object* object, void* unused, uint32_t index)
+void* FffTriFileDataS_AccessSMVBuffer(FffTriFileDataS* object, void* unused, uint32_t index)
 {
-    Entry* entries = object->count ? object->entries : 0;
+    Entry* entries = object->statMorphList_iSize ? object->statMorphList_pBuffer : 0;
     Entry* entry = entries + index;
     if (entry && entry->used) {
         return entry->value;
@@ -393,21 +393,21 @@ struct Entry
     uint32_t unk2c;
 };
 
-struct Owner
+struct FffTriFileDataS
 {
     uint8_t unk00[0x18];
-    Entry* entries;
+    Entry* statMorphList_pBuffer;
     void* unk20;
-    uint32_t count;
+    uint32_t statMorphList_iSize;
 
     uint32_t FffTriFileDataS_GetSMVertexCount(uint32_t index);
 };
 
-uint32_t Owner::FffTriFileDataS_GetSMVertexCount(uint32_t index)
+uint32_t FffTriFileDataS::FffTriFileDataS_GetSMVertexCount(uint32_t index)
 {
     ScopedLock guard;
     uint32_t value = 0;
-    Entry* entry = &(count ? entries : 0)[index];
+    Entry* entry = &(statMorphList_iSize ? statMorphList_pBuffer : 0)[index];
     if (entry)
         value = entry->value;
     return value;
@@ -1109,17 +1109,17 @@ LocalC::LocalC()
 
 // @f4 0x142935d00
 namespace ns_FffTriMorphS_ctor {
-struct Object {
+struct FffTriMorphS {
     char pad00[8];
-    uint8_t kind;  // 08
+    uint8_t cType;  // 08
 };
-void BSFixedString_ctor(Object* object);
+void BSFixedString_ctor(FffTriMorphS* object);
 
 // Initializes through BSFixedString_ctor and sets the kind at +8 to 2.
-Object* FffTriMorphS_ctor(Object* object)
+FffTriMorphS* FffTriMorphS_ctor(FffTriMorphS* object)
 {
     BSFixedString_ctor(object);
-    object->kind = 2;
+    object->cType = 2;
     return object;
 }
 }   // namespace ns_FffTriMorphS_ctor

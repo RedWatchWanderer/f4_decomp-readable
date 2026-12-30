@@ -78,19 +78,19 @@ extern "C" void WeaponAnimationGraphManagerHolder_dtor(WeaponAnimationGraphManag
 namespace ns_WeaponAnimationGraphManagerHolder_CreateWeaponManager {
 extern "C" bool IAnimationGraphManagerHolder_CreateAnimationGraphManager_char(void* self, void* arg);
 
-struct Cls {
+struct WeaponAnimationGraphManagerHolder {
     void* vtable;
     uint8_t unk08[0x18];
-    uint32_t field20;
+    uint32_t hOwner;
 };
 
-extern "C" bool WeaponAnimationGraphManagerHolder_CreateWeaponManager(Cls* self, void* apProjectPath, void* arParentHolder, uint32_t* ahOwner)
+extern "C" bool WeaponAnimationGraphManagerHolder_CreateWeaponManager(WeaponAnimationGraphManagerHolder* self, void* apProjectPath, void* arParentHolder, uint32_t* ahOwner)
 {
-    self->field20 = *ahOwner;
+    self->hOwner = *ahOwner;
     if (apProjectPath != nullptr) {
         if (IAnimationGraphManagerHolder_CreateAnimationGraphManager_char(self, apProjectPath)) {
             void* vtable = self->vtable;
-            typedef bool (*Fn)(Cls*, void*);
+            typedef bool (*Fn)(WeaponAnimationGraphManagerHolder*, void*);
             Fn fn = *reinterpret_cast<Fn*>(reinterpret_cast<uint8_t*>(vtable) + 0xd0);
             fn(self, arParentHolder);
             return true;
@@ -164,22 +164,22 @@ bool WeaponAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(OutCountedDO
 
 // @f4 0x1408226c0
 namespace ns_WeaponAnimationGraphManagerHolder_SetAnimationGraphManagerImpl {
-struct AnimationGraphManager {
-    virtual ~AnimationGraphManager();
+struct BSAnimationGraphManager {
+    virtual ~BSAnimationGraphManager();
     volatile long refCount;
 };
 
 struct WeaponAnimationGraphManagerHolder {
     char unknown[0x18];
-    AnimationGraphManager* manager;
+    BSAnimationGraphManager* manager;
 
-    bool SetAnimationGraphManagerImpl(AnimationGraphManager* const& value);
+    bool SetAnimationGraphManagerImpl(BSAnimationGraphManager* const& value);
 };
 
-bool WeaponAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(AnimationGraphManager* const& value)
+bool WeaponAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(BSAnimationGraphManager* const& value)
 {
-    AnimationGraphManager* next = value;
-    AnimationGraphManager* previous = manager;
+    BSAnimationGraphManager* next = value;
+    BSAnimationGraphManager* previous = manager;
     if (next != previous) {
         if (next) {
             _InterlockedIncrement(&next->refCount);

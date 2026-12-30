@@ -11,16 +11,16 @@
 
 // @f4 0x141f80440
 namespace ns_hclBufferDefinition_ctor {
-struct Object;
+struct hclBufferDefinition;
 
-struct Object
+struct hclBufferDefinition
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 	char pad0c[0x4];
 	Member10_Object k10;
-	unsigned int u18;
-	unsigned int u1c;
+	unsigned int m_type;
+	unsigned int m_subType;
 	unsigned __int64 u20;
 	Member28_Object k28;
 };
@@ -30,13 +30,13 @@ extern void* hclBufferDefinition_vftable[];
 void hkStringPtr_ctor_char(void*, void*);
 void hclBufferLayout_ctor(void*);
 
-Object* hclBufferDefinition_ctor(Object* apThis)
+hclBufferDefinition* hclBufferDefinition_ctor(hclBufferDefinition* apThis)
 {
-	apThis->u8 = 0xffff0001;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = hclBufferDefinition_vftable;
 	hkStringPtr_ctor_char(&apThis->k10, str_Unnamed);
-	apThis->u18 = 0;
-	apThis->u1c = 0xffffffff;
+	apThis->m_type = 0;
+	apThis->m_subType = 0xffffffff;
 	apThis->u20 = 0;
 	hclBufferLayout_ctor(&apThis->k28);
 	return apThis;

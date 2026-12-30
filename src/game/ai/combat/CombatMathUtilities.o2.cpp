@@ -214,74 +214,74 @@ Vec3 ComputeSupportDiff(const void* a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x14093f210
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_AABB {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 
-    Vec3() {}
-    Vec3(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3() {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
 
-    Vec3 operator-() const {
-        return Vec3(-x, -y, -z);
+    NiPoint3 operator-() const {
+        return NiPoint3(-x, -y, -z);
     }
 
-    Vec3 operator-(const Vec3& rhs) const {
-        return Vec3(x - rhs.x, y - rhs.y, z - rhs.z);
+    NiPoint3 operator-(const NiPoint3& rhs) const {
+        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
     }
 };
 
-struct BoxShape {
+struct AABB {
     uint32_t header;
-    Vec3 min;
-    Vec3 max;
+    NiPoint3 min;
+    NiPoint3 max;
 
-    Vec3 Support(const Vec3& dir) const {
-        return Vec3(
+    NiPoint3 Support(const NiPoint3& dir) const {
+        return NiPoint3(
             dir.x > 0.0f ? max.x : min.x,
             dir.y > 0.0f ? max.y : min.y,
             dir.z > 0.0f ? max.z : min.z);
     }
 };
 
-extern Vec3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shapeA, const Vec3& dir);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shapeA, const NiPoint3& dir);
 
-Vec3 CombatMathUtilities_CalculateSupport_HalfSpace_AABB(const void* shapeA, const BoxShape* box, const Vec3& dir) {
-    Vec3 pointA = CombatMathUtilities_CalculateSupport_HalfSpace(shapeA, dir);
-    Vec3 pointB = box->Support(-dir);
+NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_AABB(const void* shapeA, const AABB* box, const NiPoint3& dir) {
+    NiPoint3 pointA = CombatMathUtilities_CalculateSupport_HalfSpace(shapeA, dir);
+    NiPoint3 pointB = box->Support(-dir);
     return pointA - pointB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_AABB
 
 // @f4 0x14093f2d0
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Box {
-struct Point
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 
-    Point() {}
-    Point(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3() {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
 
-    Point operator-() const { return Point(-x, -y, -z); }
-    Point operator-(const Point& other) const
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator-(const NiPoint3& other) const
     {
-        return Point(x - other.x, y - other.y, z - other.z);
+        return NiPoint3(x - other.x, y - other.y, z - other.z);
     }
 };
 
 struct FirstShape;
 struct SecondShape;
 
-Point CombatMathUtilities_CalculateSupport_HalfSpace(const FirstShape* shape, const Point& direction);
-Point CombatMathUtilities_CalculateSupport_Box(const SecondShape* shape, const Point& direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const FirstShape* shape, const NiPoint3& direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_Box(const SecondShape* shape, const NiPoint3& direction);
 
-Point CombatMathUtilities_CalculateSupport_HalfSpace_Box(const FirstShape* first, const SecondShape* second, const Point& direction)
+NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_Box(const FirstShape* first, const SecondShape* second, const NiPoint3& direction)
 {
-    Point firstPoint = CombatMathUtilities_CalculateSupport_HalfSpace(first, direction);
-    Point opposite = -direction;
-    Point secondPoint = CombatMathUtilities_CalculateSupport_Box(second, opposite);
+    NiPoint3 firstPoint = CombatMathUtilities_CalculateSupport_HalfSpace(first, direction);
+    NiPoint3 opposite = -direction;
+    NiPoint3 secondPoint = CombatMathUtilities_CalculateSupport_Box(second, opposite);
     return firstPoint - secondPoint;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Box

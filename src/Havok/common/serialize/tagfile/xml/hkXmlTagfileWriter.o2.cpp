@@ -378,7 +378,7 @@ void hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator_setSize(hkArray<hkD
 // @f4 0x1417f3c80
 namespace ns_hkMap_tryInsert_int_HandleOps {
 // The key a map stores: 16 bytes, always taken by value.
-class MapKey
+class hkDataObject_Handle
 {
 public:
     unsigned char Data[16];
@@ -392,10 +392,10 @@ public:
 };
 
 // What a failed insert reports.
-class HkResult
+class hkResult
 {
 public:
-    int Value;          // 0x00
+    int m_enum;          // 0x00
 };
 
 extern MapGlobal hkContainerHeapAllocator_s_alloc;
@@ -404,18 +404,18 @@ extern MapGlobal hkContainerHeapAllocator_s_alloc;
 class MapBase
 {
 public:
-    unsigned int hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(MapGlobal& global, MapKey key, int value, HkResult& result);
+    unsigned int hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(MapGlobal& global, hkDataObject_Handle key, int value, hkResult& result);
 };
 
 // A map of one key type.
 class Map : public MapBase
 {
 public:
-    unsigned int hkMap_tryInsert_hkDataObject_Handle_int(MapKey key, int value, HkResult& result);
+    unsigned int hkMap_tryInsert_hkDataObject_Handle_int(hkDataObject_Handle key, int value, hkResult& result);
 };
 
 // src: PC_PDB_2019 0x1417f3c80
-unsigned int Map::hkMap_tryInsert_hkDataObject_Handle_int(MapKey key, int value, HkResult& result)
+unsigned int Map::hkMap_tryInsert_hkDataObject_Handle_int(hkDataObject_Handle key, int value, hkResult& result)
 {
     return hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(hkContainerHeapAllocator_s_alloc, key, value, result);
 }
@@ -430,10 +430,10 @@ struct Table
     int32_t capacity;
 };
 
-struct Key
+struct hkDataObject_Handle
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t p0;
+    uint64_t p1;
 };
 
 struct GrowContext
@@ -447,9 +447,9 @@ struct GrowResult
 };
 
 extern GrowResult* hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(Table* table, GrowContext* context, void* allocator, int32_t newCapacity);
-extern int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_insert(Table* table, void* allocator, Key key, int32_t arg);
+extern int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_insert(Table* table, void* allocator, hkDataObject_Handle key, int32_t arg);
 
-int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(Table* table, void* allocator, const Key* key, int32_t arg, uint32_t* out)
+int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(Table* table, void* allocator, const hkDataObject_Handle* key, int32_t arg, uint32_t* out)
 {
     if ((table->count & 0x7fffffff) * 2 > table->capacity)
     {

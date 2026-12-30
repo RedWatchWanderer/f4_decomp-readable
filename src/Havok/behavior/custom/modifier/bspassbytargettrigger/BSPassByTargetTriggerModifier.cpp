@@ -18,42 +18,42 @@ __m128 hkMath_quadReciprocalSquareRoot_BSPassByTargetTriggerModifier(const Vecto
 
 // @f4 0x141f71660
 namespace ns_BSPassByTargetTriggerModifier_ctor {
-struct Object;
+struct BSPassByTargetTriggerModifier;
 
-struct Object
+struct BSPassByTargetTriggerModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    __int64 m30; // +0x30
+    __int64 m_userData; // +0x30
     uint8_t pad38[0x18];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
     __m128 m60; // +0x60
-    int m70; // +0x70
+    int m_radius; // +0x70
     uint8_t pad74[0xc];
     __m128 m80; // +0x80
-    unsigned int m90; // +0x90
+    unsigned int m_triggerEvent_m_id; // +0x90
     uint8_t pad94[0x4];
-    void* m98; // +0x98
-    unsigned char ma0; // +0xa0
+    void* m_triggerEvent_m_payload; // +0x98
+    unsigned char m_targetPassed; // +0xa0
 };
 
 
 extern unsigned char BSPassByTargetTriggerModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* BSPassByTargetTriggerModifier_ctor(Object* apArg1)
+void* BSPassByTargetTriggerModifier_ctor(BSPassByTargetTriggerModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x76);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     apArg1->m0 = BSPassByTargetTriggerModifier_vftable;
     apArg1->m60 = _mm_setzero_ps();
-    apArg1->m70 = 0;
+    apArg1->m_radius = 0;
     (&apArg1->m80)[0] = _mm_setzero_ps();
-    apArg1->m98 = 0;
-    (&apArg1->m90)[0] = 0xffffffff;
-    apArg1->m30 |= 1;
-    (&apArg1->ma0)[0] = 1;
+    apArg1->m_triggerEvent_m_payload = 0;
+    (&apArg1->m_triggerEvent_m_id)[0] = 0xffffffff;
+    apArg1->m_userData |= 1;
+    (&apArg1->m_targetPassed)[0] = 1;
     return apArg1;
 }
 }   // namespace ns_BSPassByTargetTriggerModifier_ctor
@@ -67,30 +67,30 @@ extern "C" char BSPassByTargetTriggerModifier_vftable[];
 extern "C" void hkbNode_ctor_hkFinishLoadedObjectFlag(void* aSelf, int a2);
 
 // The mode passed by value.  src: reasoned name
-struct IntRef
+struct hkFinishLoadedObjectFlag
 {
-    int m_value;  // 0x00
+    int m_finishing;  // 0x00
 };
 
 // The modifier object.  src: reasoned name
-struct Self
+struct BSPassByTargetTriggerModifier
 {
     void* m_pVtbl;           // 0x00
     char pad008[0x28];
     unsigned long long m_u30; // 0x30
     char pad038[0x0b];
-    unsigned char m_b43;      // 0x43
+    unsigned char m_type;      // 0x43
 };
 
 // Initialises the modifier.
 // src: reasoned name
-Self* BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag(Self* self, IntRef flag)
+BSPassByTargetTriggerModifier* BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag(BSPassByTargetTriggerModifier* self, hkFinishLoadedObjectFlag flag)
 {
-    hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_value);
+    hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_finishing);
     self->m_u30 |= 1;
     self->m_pVtbl = BSPassByTargetTriggerModifier_vftable;
-    if (flag.m_value != 0)
-        self->m_b43 = 0x76;
+    if (flag.m_finishing != 0)
+        self->m_type = 0x76;
     return self;
 }
 }   // namespace ns_BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag

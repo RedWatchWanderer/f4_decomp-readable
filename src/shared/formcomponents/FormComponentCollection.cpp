@@ -71,7 +71,7 @@ template<int Count> class TESImageSpaceModifiableCountForm {};
 
 extern void* TESForm_GetFormComponent_2(TESForm*, unsigned);
 
-struct FormComponents {
+struct FormComponentCollection {
     TESForm* form;
     TESAIForm* aiForm;
     TESActorBaseData* actorBaseData;
@@ -120,7 +120,7 @@ struct FormComponents {
     void* feimComponent;
 };
 
-void FormComponentCollection_InitFormComponentArray(FormComponents* parts, TESForm* form)
+void FormComponentCollection_InitFormComponentArray(FormComponentCollection* parts, TESForm* form)
 {
     memset(parts, 0, sizeof(*parts));
     parts->form = form;

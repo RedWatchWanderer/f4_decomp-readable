@@ -16,34 +16,34 @@
 namespace ns_BGSKillActorEvent_ctor {
 struct LocalReference;
 
-struct Reference;
+struct TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,LocalReference*);
 
-struct Reference
+struct TESObjectREFR
 {
     uint8_t unk00[0x28];
-    uint32_t handleBits;
+    uint32_t m_uiRefCount;
 };
 
-struct HandlePair
+struct BGSKillActorEvent
 {
-    uint32_t first;
-    uint32_t second;
-    void* context;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t hVictim;
+    uint32_t hKiller;
+    void* pLocation;
+    uint32_t iCrimeStatus;
+    uint32_t iRelationshipRanktoKillerBeforeDeath;
 };
 
-HandlePair* BGSKillActorEvent_ctor(HandlePair* out, Reference* first,
-                                    Reference* second, void* context,
+BGSKillActorEvent* BGSKillActorEvent_ctor(BGSKillActorEvent* out, TESObjectREFR* first,
+                                    TESObjectREFR* second, void* context,
                                     uint32_t value1, uint32_t value2)
 {
-    out->first = 0;
-    out->second = 0;
+    out->hVictim = 0;
+    out->hKiller = 0;
     uint32_t handle;
-    if (first && (first->handleBits & 0x3ff) == 0)
+    if (first && (first->m_uiRefCount & 0x3ff) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
@@ -51,8 +51,8 @@ HandlePair* BGSKillActorEvent_ctor(HandlePair* out, Reference* first,
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)first);
         handle = resolved;
     }
-    out->first = handle;
-    if (second && (second->handleBits & 0x3ff) == 0)
+    out->hVictim = handle;
+    if (second && (second->m_uiRefCount & 0x3ff) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
@@ -60,44 +60,44 @@ HandlePair* BGSKillActorEvent_ctor(HandlePair* out, Reference* first,
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)second);
         handle = resolved;
     }
-    out->second = handle;
-    out->context = context;
-    out->unk10 = value1;
-    out->unk14 = value2;
+    out->hKiller = handle;
+    out->pLocation = context;
+    out->iCrimeStatus = value1;
+    out->iRelationshipRanktoKillerBeforeDeath = value2;
     return out;
 }
 }   // namespace ns_BGSKillActorEvent_ctor
 
 // @f4 0x1407e6380
 namespace ns_BGSAssualtActorEvent_ctor {
-struct LocalReference;
+struct TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, LocalReference* reference);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, TESObjectREFR* reference);
 
 // A reference object; only its handle bits are read here.
-struct LocalReference
+struct TESObjectREFR
 {
     uint8_t unk00[0x28];
-    uint32_t handleBits;  // 0x28
+    uint32_t m_uiRefCount;  // 0x28
 };
 
 // A pair of handles with the pointer and flag that travel with them.
-struct HandlePair
+struct BGSAssualtActorEvent
 {
-    uint32_t first;       // 0x00
-    uint32_t second;      // 0x04
-    void* context;        // 0x08
-    uint8_t flag;         // 0x10
+    uint32_t hVictim;       // 0x00
+    uint32_t hAttacker;      // 0x04
+    void* pLocation;        // 0x08
+    uint8_t bCrime;         // 0x10
 };
 
-HandlePair* BGSAssualtActorEvent_ctor(HandlePair* out, LocalReference* first,
-                                    LocalReference* second, void* context, uint8_t flag)
+BGSAssualtActorEvent* BGSAssualtActorEvent_ctor(BGSAssualtActorEvent* out, TESObjectREFR* first,
+                                    TESObjectREFR* second, void* context, uint8_t flag)
 {
-    out->first = 0;
-    out->second = 0;
+    out->hVictim = 0;
+    out->hAttacker = 0;
     uint32_t handle;
-    if (first && (first->handleBits & 0x3ff) == 0)
+    if (first && (first->m_uiRefCount & 0x3ff) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
@@ -105,8 +105,8 @@ HandlePair* BGSAssualtActorEvent_ctor(HandlePair* out, LocalReference* first,
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, first);
         handle = resolved;
     }
-    out->first = handle;
-    if (second && (second->handleBits & 0x3ff) == 0)
+    out->hVictim = handle;
+    if (second && (second->m_uiRefCount & 0x3ff) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
@@ -114,9 +114,9 @@ HandlePair* BGSAssualtActorEvent_ctor(HandlePair* out, LocalReference* first,
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, second);
         handle = resolved;
     }
-    out->second = handle;
-    out->context = context;
-    out->flag = flag;
+    out->hAttacker = handle;
+    out->pLocation = context;
+    out->bCrime = flag;
     return out;
 }
 }   // namespace ns_BGSAssualtActorEvent_ctor
@@ -125,30 +125,30 @@ HandlePair* BGSAssualtActorEvent_ctor(HandlePair* out, LocalReference* first,
 namespace ns_BGSTriggerMineExplosionEvent_ctor {
 struct LocalReference;
 
-struct Reference;
+struct TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,LocalReference*);
 
-struct Reference
+struct TESObjectREFR
 {
     uint8_t unk00[0x28];
-    uint32_t handleBits;
+    uint32_t m_uiRefCount;
 };
 
-struct HandlePair
+struct BGSTriggerMineExplosionEvent
 {
-    uint32_t first;
-    uint32_t second;
+    uint32_t hVictim;
+    uint32_t hMine;
 };
 
-HandlePair* BGSTriggerMineExplosionEvent_ctor(HandlePair* out, Reference* first,
-                                    Reference* second)
+BGSTriggerMineExplosionEvent* BGSTriggerMineExplosionEvent_ctor(BGSTriggerMineExplosionEvent* out, TESObjectREFR* first,
+                                    TESObjectREFR* second)
 {
-    out->first = 0;
-    out->second = 0;
+    out->hVictim = 0;
+    out->hMine = 0;
     uint32_t handle;
-    if (first && (first->handleBits & 0x3ff) == 0)
+    if (first && (first->m_uiRefCount & 0x3ff) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
@@ -156,14 +156,14 @@ HandlePair* BGSTriggerMineExplosionEvent_ctor(HandlePair* out, Reference* first,
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)first);
         handle = resolved;
     }
-    out->first = handle;
-    if (second && (second->handleBits & 0x3ff) == 0)
-        out->second = BSUntypedPointerHandle_21_5_hNull;
+    out->hVictim = handle;
+    if (second && (second->m_uiRefCount & 0x3ff) == 0)
+        out->hMine = BSUntypedPointerHandle_21_5_hNull;
     else
     {
         uint32_t resolved;
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)second);
-        out->second = resolved;
+        out->hMine = resolved;
     }
     return out;
 }
@@ -438,23 +438,23 @@ extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(void* once, void* state);
 
 // The block holder.  src: reasoned name
-struct BlockHolder
+struct BGSStoryEventMember
 {
     char pad0[8];
-    void* m_pBlock;  // +0x08
+    void* Name_pString;  // +0x08
 };
 
 // Releases the held block.  src: reasoned name
-void BGSStoryEventMember_dtor(BlockHolder* self)
+void BGSStoryEventMember_dtor(BGSStoryEventMember* self)
 {
-    void* block = self->m_pBlock;
+    void* block = self->Name_pString;
     if (!block)
         return;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(block, false);
-    self->m_pBlock = NULL;
+    self->Name_pString = NULL;
 }
 }   // namespace ns_BGSStoryEventMember_dtor
 
@@ -473,18 +473,18 @@ static inline void FreeBlock(void* block)
 }
 
 // An object owning one heap block at 0x08.  src: reasoned name
-struct OwnedObject {
+struct BGSStoryEventMember {
     uint8_t m_pad00[0x08];
-    void* m_pBlock;  // 0x08
+    void* Name_pString;  // 0x08
 };
 
 // Releases the owned block and, when asked, the object itself.
 // src: reasoned name (scalar deleting destructor shape)
-void* BGSStoryEventMember_scalar_deleting_dtor(OwnedObject* self, uint32_t flags)
+void* BGSStoryEventMember_scalar_deleting_dtor(BGSStoryEventMember* self, uint32_t flags)
 {
-    if (self->m_pBlock != NULL) {
-        FreeBlock(self->m_pBlock);
-        self->m_pBlock = NULL;
+    if (self->Name_pString != NULL) {
+        FreeBlock(self->Name_pString);
+        self->Name_pString = NULL;
     }
     if (flags & 1)
         FreeBlock(self);

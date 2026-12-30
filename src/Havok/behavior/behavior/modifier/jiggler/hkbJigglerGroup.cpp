@@ -9,13 +9,13 @@
 
 // @f4 0x141ee5850
 namespace ns_hkbJigglerGroup_dtor {
-struct Object;
+struct hkbJigglerGroup;
 
-struct Object
+struct hkbJigglerGroup
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    void* m30; // +0x30
+    void* m_boneIndices; // +0x30
 };
 
 extern unsigned char hkbJigglerGroup_vftable[];
@@ -40,51 +40,51 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbJigglerGroup_dtor(Object* apArg1)
+void hkbJigglerGroup_dtor(hkbJigglerGroup* apArg1)
 {
     apArg1->m0 = hkbJigglerGroup_vftable;
-    if (apArg1->m30 != 0)
+    if (apArg1->m_boneIndices != 0)
     {
-        HkRemoveReference(apArg1->m30);
+        HkRemoveReference(apArg1->m_boneIndices);
     }
-    apArg1->m30 = 0;
+    apArg1->m_boneIndices = 0;
     hkbBindable_dtor(apArg1);
 }
 }   // namespace ns_hkbJigglerGroup_dtor
 
 // @f4 0x141ee58c0
 namespace ns_hkbJigglerGroup_collectBindables {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbBindableCollector;
+struct hkbJigglerGroup;
+struct hkbBoneIndexArray;
 
-struct Object
+struct hkbBindableCollector
 {
     virtual void vf0(void*);
 };
 
-struct Object2
+struct hkbJigglerGroup
 {
     uint8_t pad0[0x30];
-    Object3* m30; // +0x30
+    hkbBoneIndexArray* m_boneIndices; // +0x30
 };
 
-struct Object3
+struct hkbBoneIndexArray
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(Object*);
+    virtual void vf4(hkbBindableCollector*);
 };
 
 
-void hkbJigglerGroup_collectBindables(Object2* apArg1, Object* apArg2)
+void hkbJigglerGroup_collectBindables(hkbJigglerGroup* apArg1, hkbBindableCollector* apArg2)
 {
     apArg2->vf0(apArg1);
-    if (apArg1->m30 != 0)
+    if (apArg1->m_boneIndices != 0)
     {
-        apArg1->m30->vf4(apArg2);
+        apArg1->m_boneIndices->vf4(apArg2);
     }
 }
 }   // namespace ns_hkbJigglerGroup_collectBindables

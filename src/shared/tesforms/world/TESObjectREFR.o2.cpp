@@ -2101,12 +2101,12 @@ int TESObjectREFR_lambda_428baf66_operator_call(HandlerHost* unused, HandlerTarg
 namespace ns_TESObjectREFR_lambda_428baf66_helper_func_cdecl {
 extern "C" void* BSLightingShaderProperty_ms_RTTI;
 
-struct Cls {
+struct BSGeometry {
     uint8_t unk00[0x138];
     void* ptr138;
 };
 
-extern "C" uint32_t TESObjectREFR_lambda_428baf66_helper_func_cdecl(Cls* self)
+extern "C" uint32_t TESObjectREFR_lambda_428baf66_helper_func_cdecl(BSGeometry* self)
 {
     void* p = self->ptr138;
     if (p != nullptr) {
@@ -2241,7 +2241,7 @@ void ShadowSceneNode_RemoveLight_NiLight(void* owner, void* value);
 
 // Interface whose third virtual slot yields the list head and whose twenty-first
 // virtual slot yields the value handed to the notification routine.
-struct IThing {
+struct NiAVObject {
     virtual void slot00() = 0;
     virtual void slot08() = 0;
     virtual ListNode* getFirstNode() = 0;   // vtable +0x10
@@ -2265,7 +2265,7 @@ struct IThing {
     virtual void* getValue() = 0;           // vtable +0xa0
 };
 
-extern "C" int TESObjectREFR_lambda_6436565b_helper_func_cdecl(IThing* thing)
+extern "C" int TESObjectREFR_lambda_6436565b_helper_func_cdecl(NiAVObject* thing)
 {
     if (!thing)
         return 0;
@@ -2735,7 +2735,7 @@ struct OwnerVtable {
 };
 
 // An object that hands out its part.  src: reasoned name
-struct Owner {
+struct NiAVObject {
     OwnerVtable* vtable;  // +0x00
 };
 
@@ -2754,7 +2754,7 @@ extern "C" void* BSShaderManager_St;
 extern "C" void ShadowSceneNode_AddLight_NiLight(void* manager, Part* part, bool flag);
 
 // Resets the owner's part and reports it to the manager.  src: reasoned name
-int ResetPart(Owner* owner)
+int ResetPart(NiAVObject* owner)
 {
     if (owner != NULL) {
         Part* part = owner->vtable->getPart(owner);
@@ -3466,7 +3466,7 @@ struct Handle
     uint8_t flags1;
 };
 
-struct Set
+struct BaseExtraList
 {
     bool BaseExtraList_RemoveExtra_uchar(uint8_t id) throw();
 };
@@ -3474,7 +3474,7 @@ struct Set
 struct ExtraDataList
 {
     uint8_t pad00[8];
-    Set set;          // 0x08
+    BaseExtraList set;          // 0x08
     uint8_t pad[0x20 - 0x09];
     BSReadWriteLock lock;       // 0x20
 };
@@ -3616,36 +3616,36 @@ struct ExtraData {
     Form* form;
 };
 
-struct InventoryItem {
-    Form* form;
-    void* stacks;
+struct BGSInventoryItem {
+    Form* pObject;
+    void* spStackData;
 };
 
-struct InventoryList {
+struct BGSInventoryList {
     uint8_t unk00[0x58];
-    InventoryItem* items;
+    BGSInventoryItem* DataA_pBuffer;
     uint8_t unk60[0x8];
-    uint32_t itemCount;
+    uint32_t DataA_iSize;
 };
 
-struct Reference {
+struct TESObjectREFR {
     uint8_t unk000[0xf8];
-    InventoryList* inventory;
+    BGSInventoryList* pInventoryList;
 };
 
 struct FormList;
 
 struct Context {
     FormList* list;
-    Reference* reference;
+    TESObjectREFR* reference;
 };
 
 bool TESContainer_ContainerCanHoldForm(Form* form);
-uint32_t BGSInventoryList_FindItemIndex(InventoryList* inventory, Form* form);
-void TESObjectREFR_AddInventoryItem(Reference* reference, Form* form, void** extra, uint32_t count,
+uint32_t BGSInventoryList_FindItemIndex(BGSInventoryList* inventory, Form* form);
+void TESObjectREFR_AddInventoryItem(TESObjectREFR* reference, Form* form, void** extra, uint32_t count,
                    void* arg5, void* arg6, void* arg7);
-InventoryItem* TESObjectREFR_GetInventoryItem(Reference* reference, Form* form);
-ExtraData* BGSInventoryItem_GetInstanceData(InventoryItem* item, uint32_t index);
+BGSInventoryItem* TESObjectREFR_GetInventoryItem(TESObjectREFR* reference, Form* form);
+ExtraData* BGSInventoryItem_GetInstanceData(BGSInventoryItem* item, uint32_t index);
 void TESObjectREFR_lambda_f5aeb87c_operator_call(FormList* list, Form* form);
 
 // Adds a form to the list; for other kinds the reference gets one first, and type 0x2B adds its linked form.
@@ -3655,13 +3655,13 @@ uint32_t TESObjectREFR_lambda_6ec201c2_operator_call(Context* context, Form* for
         if (form->formType == 0x38) {
             TESObjectREFR_lambda_f5aeb87c_operator_call(context->list, form);
         } else {
-            Reference* reference = context->reference;
-            InventoryItem* item = nullptr;
-            if (reference->inventory) {
-                uint32_t index = BGSInventoryList_FindItemIndex(reference->inventory, form);
-                InventoryList* inventory = reference->inventory;
-                if (index < inventory->itemCount)
-                    item = &inventory->items[index];
+            TESObjectREFR* reference = context->reference;
+            BGSInventoryItem* item = nullptr;
+            if (reference->pInventoryList) {
+                uint32_t index = BGSInventoryList_FindItemIndex(reference->pInventoryList, form);
+                BGSInventoryList* inventory = reference->pInventoryList;
+                if (index < inventory->DataA_iSize)
+                    item = &inventory->DataA_pBuffer[index];
             }
             if (!item) {
                 void* extra = nullptr;
@@ -4062,12 +4062,12 @@ extern "C" int TESObjectREFR_lambda_d3abe230_operator_call(void* self, void* obj
 // @f4 0x140417750
 namespace ns_TESObjectREFR_lambda_d3abe230_helper_func_cdecl {
 struct ObjectResource;
-struct ResourceOwner;
+struct NiAVObject;
 struct ResourceOwnerTable {
   const void *unknown[8];
-  ObjectResource *(*GetObject)(ResourceOwner *owner);
+  ObjectResource *(*GetObject)(NiAVObject *owner);
 };
-struct ResourceOwner {
+struct NiAVObject {
   const ResourceOwnerTable *vtable;
 };
 struct ObjectResourceTable {
@@ -4079,7 +4079,7 @@ struct ObjectResource {
 };
 extern void BSGeometrySegmentData_EnableAllSegments(void *resource);
 // src: reasoned release of a resource obtained through two optional interfaces.
-uint32_t ReleaseOptionalObjectResource(ResourceOwner *owner) {
+uint32_t ReleaseOptionalObjectResource(NiAVObject *owner) {
   ObjectResource *object = owner->vtable->GetObject(owner);
   if (object) {
     void *resource = object->vtable->GetResource(object);
@@ -6143,7 +6143,7 @@ struct ContainerItem {
     void* object;
 };
 
-struct InventoryStack {
+struct Stack {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -6155,7 +6155,7 @@ class TESBoundObject;
 class BGSInventoryItem {
 public:
     void* object;
-    InventoryStack* stackData;
+    Stack* stackData;
 
     void Set(void* apObject, uint32_t auiCount) {
         object = apObject;
@@ -6567,16 +6567,16 @@ uint32_t TESObjectREFR_lambda_63fc9b83_operator_call(FindRefLambda* closure, Con
 
 // @f4 0x140419640
 namespace ns_TESObjectREFR_lambda_bc8a8526_operator_call {
-struct Limit
+struct Stack
 {
     char pad00[0x20];
     uint32_t value;         // 0x20
 };
 
-struct Target
+struct BGSInventoryItem
 {
-    void* pointer;          // 0x00
-    Limit* limit; // 0x08
+    void* pObject;          // 0x00
+    Stack* spStackData; // 0x08
 };
 
 struct Source
@@ -6592,12 +6592,12 @@ struct Temp
 };
 
 struct Result;
-Result* BGSInventoryItem_ctor(Temp* out, Target* target);
+Result* BGSInventoryItem_ctor(Temp* out, BGSInventoryItem* target);
 int TESObjectREFR_lambda_3fa7211a_operator_call(void* owner, Result* result);
 
 struct Holder
 {
-    Target* target;   // 0x00
+    BGSInventoryItem* target;   // 0x00
     void* owner;                // 0x08
 
     int TESObjectREFR_lambda_bc8a8526_operator_call(Source* src);
@@ -6608,11 +6608,11 @@ int Holder::TESObjectREFR_lambda_bc8a8526_operator_call(Source* src)
     int result = 1;
     if (src)
     {
-        Target* t = target;
+        BGSInventoryItem* t = target;
         uint32_t count = src->count;
-        t->pointer = src->pointer;
-        if (t->limit)
-            t->limit->value = count < 1 ? 1 : count;
+        t->pObject = src->pointer;
+        if (t->spStackData)
+            t->spStackData->value = count < 1 ? 1 : count;
         Temp tmp;
         result = TESObjectREFR_lambda_3fa7211a_operator_call(owner, BGSInventoryItem_ctor(&tmp, target));
     }
@@ -7182,7 +7182,7 @@ extern "C" uint8_t TESObjectREFR_lambda_e4761c29_operator_call(Outer* self, void
 namespace ns_BSTArray_Add_BSAnimationGraphEvent {
 struct Base_A { char pad[0x68]; };
 struct Base_B { char pad[8]; };
-struct Item : Base_A, Base_B {};
+struct BShkbAnimationGraph : Base_A, Base_B {};
 
 class ScrapArray : public BSScrapArrayAllocator
 {
@@ -7192,7 +7192,7 @@ public:
     Base_B*& operator[](uint32_t i) { return ((Base_B**)data)[i]; }
 };
 
-uint32_t BSTArray_Add_BSAnimationGraphEvent(ScrapArray* array, Item* item)
+uint32_t BSTArray_Add_BSAnimationGraphEvent(ScrapArray* array, BShkbAnimationGraph* item)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
@@ -8017,12 +8017,12 @@ uint32_t BSTArray_ForEach_HeadPart(ItemArray* items, Context* context)
 
 // @f4 0x14041b2a0
 namespace ns_InitActionI_ForEach_lambda_0f865b12 {
-struct Node {
+struct InitActionI {
     void* vtable;
-    Node* next;
+    InitActionI* upNext;
 };
 
-extern "C" void InitActionI_ForEach_lambda_0f865b12(Node* node, void** value)
+extern "C" void InitActionI_ForEach_lambda_0f865b12(InitActionI* node, void** value)
 {
     if (node == nullptr)
         return;
@@ -8032,7 +8032,7 @@ extern "C" void InitActionI_ForEach_lambda_0f865b12(Node* node, void** value)
         typedef void (*Func)(void*, void*);
         Func func = reinterpret_cast<Func>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 8));
         func(node, arg);
-        node = node->next;
+        node = node->upNext;
     } while (node != nullptr);
 }
 }   // namespace ns_InitActionI_ForEach_lambda_0f865b12
@@ -8221,7 +8221,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -8232,7 +8232,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_15f9e00c(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_15f9e00c on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_15f9e00c(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_15f9e00c(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_15f9e00c(items, argument);
@@ -8327,7 +8327,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -8338,7 +8338,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1c5ee9a3(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1c5ee9a3 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_1c5ee9a3(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_1c5ee9a3(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1c5ee9a3(items, argument);
@@ -8413,7 +8413,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -8424,7 +8424,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f41b6ff(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f41b6ff on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_1f41b6ff(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_1f41b6ff(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f41b6ff(items, argument);
@@ -8475,7 +8475,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -8486,7 +8486,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3fa7211a(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3fa7211a on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_3fa7211a(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_3fa7211a(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3fa7211a(items, argument);
@@ -8512,12 +8512,12 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_413693db(PointerL
 
 // @f4 0x14041b8e0
 namespace ns_InitActionI_ForEach_lambda_4ddae766 {
-struct Cls {
-    Cls* next;
+struct InitActionI {
+    InitActionI* next;
     uint8_t unk08[8];
 };
 
-extern "C" void InitActionI_ForEach_lambda_4ddae766(Cls* self, void* arg)
+extern "C" void InitActionI_ForEach_lambda_4ddae766(InitActionI* self, void* arg)
 {
     if (self == nullptr) {
         return;
@@ -8525,10 +8525,10 @@ extern "C" void InitActionI_ForEach_lambda_4ddae766(Cls* self, void* arg)
     do {
         void** vtable = *reinterpret_cast<void***>(self);
         void* a = *reinterpret_cast<void**>(arg);
-        typedef void (*Fn)(Cls*, void*);
+        typedef void (*Fn)(InitActionI*, void*);
         Fn fn = reinterpret_cast<Fn>(vtable[2]);
         fn(self, a);
-        Cls* nxt = reinterpret_cast<Cls*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8));
+        InitActionI* nxt = reinterpret_cast<InitActionI*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8));
         self = nxt;
     } while (self != nullptr);
 }
@@ -8539,16 +8539,16 @@ namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4f49
 class TESBoundObject;
 
 // One stack of an inventory item.  src: modding community (BGSInventoryItem::Stack layout)
-struct InventoryStack {
+struct Stack {
     enum { EquipStateMask = 7 };
 
     bool IsEquipped() const { return (flags & EquipStateMask) != 0; }
 
     uint64_t unk00;
     uint64_t unk08;
-    InventoryStack* nextStack;
+    Stack* nextStack;
     uint64_t unk18;
-    uint32_t count;
+    uint32_t uiCount;
     uint32_t flags;
 };
 
@@ -8557,14 +8557,14 @@ struct BGSInventoryItem {
     bool BGSInventoryItem_IsEquipped_uint(uint32_t unk) const;
 
     TESBoundObject* object;
-    InventoryStack* stackData;
+    Stack* stackData;
 };
 
 // What the search looks for and what it has found so far.
-struct EquippedStackSearch {
+struct FindEquippedObjFunctor {
     TESBoundObject* object;
-    int32_t equippedIndex;
-    int32_t stackIndex;
+    int32_t uiFoundStack;
+    int32_t uiCurrentStack;
 };
 
 // Finds the first equipped stack of the searched object and stops the walk at that object.
@@ -8574,27 +8574,27 @@ struct FindEquippedStack {
         if (!item.BGSInventoryItem_IsEquipped_uint(0)) {
             return 1;
         }
-        EquippedStackSearch& state = *search;
+        FindEquippedObjFunctor& state = *search;
         uint32_t result = 1;
         if (item.object == state.object) {
-            InventoryStack* stack = item.stackData;
+            Stack* stack = item.stackData;
             do {
                 if (!stack) {
                     break;
                 }
                 if (stack->IsEquipped()) {
-                    state.equippedIndex = state.stackIndex;
+                    state.uiFoundStack = state.uiCurrentStack;
                 } else {
-                    ++state.stackIndex;
+                    ++state.uiCurrentStack;
                 }
                 stack = stack->nextStack;
-            } while (state.equippedIndex == -1);
+            } while (state.uiFoundStack == -1);
             result = 0;
         }
         return result;
     }
 
-    EquippedStackSearch* search;
+    FindEquippedObjFunctor* search;
 };
 
 // The items of an inventory, laid out as the engine's dynamic array.
@@ -8634,7 +8634,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -8645,7 +8645,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4f497865(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4f497865 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_4f497865(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_4f497865(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4f497865(items, argument);
@@ -8751,7 +8751,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -8762,7 +8762,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_81a942c8(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_81a942c8 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_81a942c8(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_81a942c8(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_81a942c8(items, argument);
@@ -8781,7 +8781,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -8792,7 +8792,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8c8cb381(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8c8cb381 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_8c8cb381(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_8c8cb381(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8c8cb381(items, argument);
@@ -9045,7 +9045,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -9056,7 +9056,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a7805508(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a7805508 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_a7805508(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_a7805508(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a7805508(items, argument);
@@ -9173,7 +9173,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -9184,7 +9184,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aa46ac5a(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aa46ac5a on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_aa46ac5a(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_aa46ac5a(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aa46ac5a(items, argument);
@@ -9350,7 +9350,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -9361,7 +9361,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_c68653e8(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_c68653e8 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_c68653e8(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_c68653e8(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_c68653e8(items, argument);
@@ -9382,15 +9382,15 @@ struct Element
     uint64_t unk08;
 };
 
-struct Settings
+struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    uint64_t condition;
+    uint64_t pInventoryList;
 };
 
 struct Context
 {
-    Settings* settings;
+    TESObjectREFR* settings;
     int32_t* total;
 };
 
@@ -9414,7 +9414,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dbe25038(Obje
     }
     for (Element* element = begin; element != end; ++element)
     {
-        if (context->settings->condition != 0 || element->object->type != 0x38)
+        if (context->settings->pInventoryList != 0 || element->object->type != 0x38)
             *context->total += BGSInventoryItem_SumStackCounts(element);
     }
     return 1;
@@ -9433,7 +9433,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -9444,7 +9444,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dbe25038(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dbe25038 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_dbe25038(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_dbe25038(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dbe25038(items, argument);
@@ -9501,14 +9501,14 @@ struct RegistryArray
     void* allocator;
 };
 
-struct Registry
+struct BGSInventoryList
 {
-    RegistryArray active;
-    RegistryArray pending;
+    RegistryArray mLock;
+    RegistryArray pPendingRegistersA;
     void* context;
     void* owner;
     uint64_t generation;
-    RegistryArray records;
+    RegistryArray DataA;
     ReadWriteLock recordsLock;
 };
 
@@ -9534,11 +9534,11 @@ struct ReadScope
     }
 };
 
-void BGSInventoryList_ForEach_lambda_e2729010(Registry* registry, Visitor* visitor)
+void BGSInventoryList_ForEach_lambda_e2729010(BGSInventoryList* registry, Visitor* visitor)
 {
     ReadScope scope;
     scope.Enter(&registry->recordsLock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e2729010(&registry->records, visitor);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e2729010(&registry->DataA, visitor);
     scope.Leave();
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_e2729010
@@ -9611,7 +9611,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -9622,7 +9622,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e4ebf25c(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e4ebf25c on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_e4ebf25c(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_e4ebf25c(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e4ebf25c(items, argument);
@@ -9673,7 +9673,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -9684,7 +9684,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e6747353(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e6747353 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_e6747353(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_e6747353(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e6747353(items, argument);
@@ -9815,9 +9815,9 @@ bool BGSInventoryItem_IsEquipped_uint(Entry* entry, uint32_t flags);
 void BGSInventoryList_AddItem_BGSInventoryItem(Collector* collector, Entry* entry);
 
 // What decides which entries are collected, and where they go.
-struct CollectRequest {
-    bool includeAll;
-    Collector* collector;
+struct CopyToListFunctor {
+    bool bWornItems;
+    Collector* rTargetCopy;
 };
 
 struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -9838,17 +9838,17 @@ struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase {
         return result;
     }
 
-    uint32_t BSTArray_ForEach_CopyToListFunctor(CollectRequest* request);
+    uint32_t BSTArray_ForEach_CopyToListFunctor(CopyToListFunctor* request);
 };
 
 // Gives the collector every entry, or only those BGSInventoryItem_IsEquipped_uint rejects when not all are asked for.
-uint32_t EntryArray::BSTArray_ForEach_CopyToListFunctor(CollectRequest* request)
+uint32_t EntryArray::BSTArray_ForEach_CopyToListFunctor(CopyToListFunctor* request)
 {
     Entry* entry = begin();
     Entry* last = end();
     for (; entry != last; ++entry) {
-        if (request->includeAll || !BGSInventoryItem_IsEquipped_uint(entry, 0)) {
-            BGSInventoryList_AddItem_BGSInventoryItem(request->collector, entry);
+        if (request->bWornItems || !BGSInventoryItem_IsEquipped_uint(entry, 0)) {
+            BGSInventoryList_AddItem_BGSInventoryItem(request->rTargetCopy, entry);
         }
     }
     return 1;
@@ -9867,7 +9867,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -9878,7 +9878,7 @@ struct Collection {
 void BSTArray_ForEach_CopyToListFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_CopyToListFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_CopyToListFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_CopyToListFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_CopyToListFunctor(items, argument);
@@ -10024,7 +10024,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -10035,7 +10035,7 @@ struct Collection {
 void BSTArray_ForEach_CountInventoryFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_CountInventoryFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_CountInventoryFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_CountInventoryFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_CountInventoryFunctor(items, argument);
@@ -10159,7 +10159,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -10170,7 +10170,7 @@ struct Collection {
 void BSTArray_ForEach_FindFormIDFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_FindFormIDFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_FindFormIDFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_FindFormIDFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_FindFormIDFunctor(items, argument);
@@ -10308,30 +10308,30 @@ struct AutoLock {  // src: reasoned
     }
 };
 
-struct LockOwner {  // src: reasoned
-    uint64_t unk00;
-    uint64_t unk08;
+struct BGSInventoryList {  // src: reasoned
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t sub58;
+    uint64_t DataA_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t lock78;
+    uint64_t RWLock;
 
     void BGSInventoryList_ForEach_TESObjectREFR_FindLeveledItemObjectFunctor(void* arg);  // src: reasoned
 };
 
-void LockOwner::BGSInventoryList_ForEach_TESObjectREFR_FindLeveledItemObjectFunctor(void* arg) {
-    AutoLock guard(&lock78);
-    BSTArray_ForEach_FindLeveledItemObjectFunctor(&sub58, arg);
+void BGSInventoryList::BGSInventoryList_ForEach_TESObjectREFR_FindLeveledItemObjectFunctor(void* arg) {
+    AutoLock guard(&RWLock);
+    BSTArray_ForEach_FindLeveledItemObjectFunctor(&DataA_pBuffer, arg);
 }
 }   // namespace ns_BGSInventoryList_ForEach_TESObjectREFR_FindLeveledItemObjectFunctor
 
@@ -10446,7 +10446,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -10457,7 +10457,7 @@ struct Collection {
 void BSTArray_ForEach_FindOutfitFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_FindOutfitFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_FindOutfitFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_FindOutfitFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_FindOutfitFunctor(items, argument);
@@ -10582,7 +10582,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -10593,7 +10593,7 @@ struct Collection {
 void BSTArray_ForEach_FindRefFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_FindRefFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_TESObjectREFR_FindRefFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_TESObjectREFR_FindRefFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_FindRefFunctor(items, argument);
@@ -10715,12 +10715,12 @@ struct InventoryEventSource
 };
 
 
-struct InventoryList
+struct BGSInventoryList
 {
-    InventoryEventSource inventoryEvents;
-    HeapArray items;
-    float cachedWeight;
-    uint32_t ownerHandle;
+    InventoryEventSource mLock;
+    HeapArray DataA;
+    float fCachedWeight;
+    uint32_t hOwner;
     ReadWriteLock lock;
 
     void BGSInventoryList_ForEach_FindTextDataFunctor(InventoryStackVisitor* visitor);
@@ -10747,14 +10747,14 @@ struct InventoryReadScope
     }
 };
 
-static_assert(offsetof(InventoryList, items) == 0x58, "inventory items offset");
-static_assert(offsetof(InventoryList, lock) == 0x78, "inventory lock offset");
+static_assert(offsetof(BGSInventoryList, DataA) == 0x58, "inventory items offset");
+static_assert(offsetof(BGSInventoryList, lock) == 0x78, "inventory lock offset");
 
-void InventoryList::BGSInventoryList_ForEach_FindTextDataFunctor(InventoryStackVisitor* visitor)
+void BGSInventoryList::BGSInventoryList_ForEach_FindTextDataFunctor(InventoryStackVisitor* visitor)
 {
     InventoryReadScope scope;
     scope.Enter(lock);
-    BSTArray_ForEach_FindTextDataFunctor(&items, visitor);
+    BSTArray_ForEach_FindTextDataFunctor(&DataA, visitor);
     scope.Leave();
 }
 }   // namespace ns_BGSInventoryList_ForEach_FindTextDataFunctor
@@ -10803,7 +10803,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -10814,7 +10814,7 @@ struct Collection {
 void BSTArray_ForEach_GetBestAmmoFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_GetBestAmmoFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_GetBestAmmoFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_GetBestAmmoFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_GetBestAmmoFunctor(items, argument);
@@ -10871,39 +10871,39 @@ struct DispatchList
     uint32_t count;
 };
 
-struct DispatchLock
+struct BSReadWriteLock
 {
-    uint32_t writerThread;
-    uint32_t lockState;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
-struct DispatchTable
+struct BGSInventoryList
 {
-    uint64_t unknown00;
-    uint64_t unknown08;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unknown10;
     uint64_t unknown18;
-    uint64_t unknown20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unknown28;
     uint64_t unknown30;
-    uint64_t unknown38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unknown40;
     uint64_t unknown48;
     uint64_t unknown50;
-    DispatchList list;
+    DispatchList DataA;
     uint64_t unknown70;
-    DispatchLock listLock;
+    BSReadWriteLock RWLock;
 };
 
-void BSReadWriteLock_LockForRead(DispatchLock* lock);
-void BSReadWriteLock_UnlockRead(DispatchLock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 int BSTArray_ForEach_GetBestArmorFunctor(DispatchList* list, DispatchVisitor* visitor);
 
 struct ReadGuard
 {
-    DispatchLock* lock;
+    BSReadWriteLock* lock;
 
-    void Enter(DispatchLock* target)
+    void Enter(BSReadWriteLock* target)
     {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
@@ -10916,11 +10916,11 @@ struct ReadGuard
     }
 };
 
-void BGSInventoryList_ForEach_GetBestArmorFunctor(DispatchTable* table, DispatchVisitor* visitor)
+void BGSInventoryList_ForEach_GetBestArmorFunctor(BGSInventoryList* table, DispatchVisitor* visitor)
 {
     ReadGuard guard;
-    guard.Enter(&table->listLock);
-    BSTArray_ForEach_GetBestArmorFunctor(&table->list, visitor);
+    guard.Enter(&table->RWLock);
+    BSTArray_ForEach_GetBestArmorFunctor(&table->DataA, visitor);
     guard.Leave();
 }
 }   // namespace ns_BGSInventoryList_ForEach_GetBestArmorFunctor
@@ -10998,7 +10998,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -11009,7 +11009,7 @@ struct Collection {
 void BSTArray_ForEach_GetBestLightFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_GetBestLightFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_GetBestLightFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_GetBestLightFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_GetBestLightFunctor(items, argument);
@@ -11060,7 +11060,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -11071,7 +11071,7 @@ struct Collection {
 void BSTArray_ForEach_GetBestWeaponFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_GetBestWeaponFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_GetBestWeaponFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_GetBestWeaponFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_GetBestWeaponFunctor(items, argument);
@@ -11122,7 +11122,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -11133,7 +11133,7 @@ struct Collection {
 void BSTArray_ForEach_GetKeywordItemCountFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_GetKeywordItemCountFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_GetKeywordItemCountFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_GetKeywordItemCountFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_GetKeywordItemCountFunctor(items, argument);
@@ -11221,7 +11221,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -11232,7 +11232,7 @@ struct Collection {
 void BSTArray_ForEach_GetWornMaskVisitor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_GetWornMaskVisitor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_GetWornMaskVisitor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_GetWornMaskVisitor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_GetWornMaskVisitor(items, argument);
@@ -11246,7 +11246,7 @@ struct Element
     uint8_t unknown000[0x10];
 };
 
-class Visitor
+class HandleOutfitItemsFunctor
 {
 public:
     virtual uint32_t unknown000(Element* element);
@@ -11255,14 +11255,14 @@ public:
 class ElementArray
 {
 public:
-    uint32_t BSTArray_ForEach_HandleOutfitItemsFunctor(Visitor* visitor);
+    uint32_t BSTArray_ForEach_HandleOutfitItemsFunctor(HandleOutfitItemsFunctor* visitor);
 
     Element* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_HandleOutfitItemsFunctor(Visitor* visitor)
+uint32_t ElementArray::BSTArray_ForEach_HandleOutfitItemsFunctor(HandleOutfitItemsFunctor* visitor)
 {
     uint32_t result = 1;
     Element* begin = count == 0 ? 0 : data;
@@ -11327,7 +11327,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -11338,7 +11338,7 @@ struct Collection {
 void BSTArray_ForEach_HasAliasedObjectFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_HasAliasedObjectFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_HasAliasedObjectFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_HasAliasedObjectFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_HasAliasedObjectFunctor(items, argument);
@@ -11425,7 +11425,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -11436,7 +11436,7 @@ struct Collection {
 void BSTArray_ForEach_HasQuestObjectFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_HasQuestObjectFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_HasQuestObjectFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_HasQuestObjectFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_HasQuestObjectFunctor(items, argument);
@@ -11604,7 +11604,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -11615,7 +11615,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_InitWornFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_InitWornFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_InitWornFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_InitWornFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_InitWornFunctor(items, argument);
@@ -11638,9 +11638,9 @@ enum InventoryVisitResult : uint32_t
     ContinueTraversal = 1
 };
 
-struct InventoryVisitor
+struct RemoveOutfitItemsFunctor
 {
-    virtual ~InventoryVisitor();
+    virtual ~RemoveOutfitItemsFunctor();
     virtual InventoryVisitResult Visit(const InventoryItem& item) = 0;
 };
 
@@ -11660,7 +11660,7 @@ struct InventoryItems
     }
 };
 
-InventoryVisitResult BSTArray_ForEach_RemoveOutfitItemsFunctor(const InventoryItems* inventory, InventoryVisitor* visitor)
+InventoryVisitResult BSTArray_ForEach_RemoveOutfitItemsFunctor(const InventoryItems* inventory, RemoveOutfitItemsFunctor* visitor)
 {
     const InventoryItem* current = inventory->At(0);
     const InventoryItem* end = inventory->At(inventory->count);
@@ -11687,7 +11687,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -11698,7 +11698,7 @@ struct Collection {
 void BSTArray_ForEach_RemoveOutfitItemsFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_RemoveOutfitItemsFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_RemoveOutfitItemsFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_RemoveOutfitItemsFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_RemoveOutfitItemsFunctor(items, argument);
@@ -11731,9 +11731,9 @@ struct InventoryReference
     }
 };
 
-struct InventoryProvider
+struct IAnimationGraphManagerHolder
 {
-    virtual ~InventoryProvider();
+    virtual ~IAnimationGraphManagerHolder();
     virtual void* GetOwner();
     virtual void* GetContext();
     virtual bool HasInventory();
@@ -11744,7 +11744,7 @@ struct InventoryProvider
 
 void BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(Inventory* inventory, InventoryVisitor* visitor);
 
-void InventoryProvider::IAnimationGraphManagerHolder_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(InventoryVisitor* visitor)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(InventoryVisitor* visitor)
 {
     InventoryReference inventory;
     if (GetInventory(inventory))
@@ -11757,7 +11757,7 @@ void InventoryProvider::IAnimationGraphManagerHolder_ForEachAnimationGraph_SetUn
 
 // @f4 0x14041dad0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_3884ac29_lambda_f047127a {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -11765,27 +11765,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3884ac29_lambda_f047127a(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3884ac29_lambda_f047127a(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_3884ac29_lambda_f047127a(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -11794,7 +11794,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3884ac29_lambda_f047127a(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_3884ac29_lambda_f047127a
 
@@ -11996,11 +11996,11 @@ void BipedAnim::ForEachBipedObject(const CullBoneHelperVisit& visitor) const
 namespace ns_NiNode_ForEachChild_lambda_c3ffef73 {
 struct Condition;
 
-struct ConditionSet {
+struct NiNode {
     uint8_t conditionState[0x128];
-    Condition** entries;
-    uint16_t capacity;
-    uint16_t count;
+    Condition** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 struct ConditionVisit {
@@ -12010,13 +12010,13 @@ struct ConditionVisit {
 
 extern bool DoAttachedModsHavePhysicsRec(Condition* condition, uint8_t mode);
 
-uint32_t NiNode_ForEachChild_lambda_c3ffef73(const ConditionSet* conditions, const ConditionVisit* visit) {
+uint32_t NiNode_ForEachChild_lambda_c3ffef73(const NiNode* conditions, const ConditionVisit* visit) {
     uint32_t index = 0;
     uint32_t status = 1;
     do {
-        if (index >= conditions->count)
+        if (index >= conditions->m_kChildren_m_usSize)
             break;
-        Condition* condition = conditions->entries[index];
+        Condition* condition = conditions->m_kChildren_m_pBase[index];
         if (condition) {
             *visit->matched = DoAttachedModsHavePhysicsRec(condition, *visit->mode);
             status = *visit->matched ? 0 : 1;
@@ -12110,7 +12110,7 @@ int NiNode_ForEachChild_lambda_a0a352cc(const NiNode* node, const Functor& funct
 
 // @f4 0x14041de40
 namespace ns_NiNode_ForEachChild_lambda_cbf364f3 {
-struct Node {
+struct NiAVObject {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -12228,13 +12228,13 @@ struct BigObject {
     void* expected2e0;
 };
 
-struct Self {
+struct NiNode {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -12261,14 +12261,14 @@ struct Self {
     uint64_t unke8;
     uint64_t unkf0;
     uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject;
+    uint64_t m_uFlags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
-    Node** nodes;
-    uint16_t unk130;
-    uint16_t count;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 struct Context {
@@ -12281,20 +12281,20 @@ struct Context {
 extern char BSConnectPoint_ChildOrigin_TagS;
 extern void* TaskQueueInterface_pInstance;
 
-Info* NiObjectNET_GetExtraData(Node* node, const char* name);
+Info* NiObjectNET_GetExtraData(NiAVObject* node, const char* name);
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t flags, const uint8_t* data, uint8_t value);
 void* TESObjectREFR_GetHandle(void* context, uint64_t* out);
-void TaskQueueInterface_QueueBiped3DDetach(void* manager, void* item, Node* node, bool flag);
+void TaskQueueInterface_QueueBiped3DDetach(void* manager, void* item, NiAVObject* node, bool flag);
 
-int NiNode_ForEachChild_lambda_cbf364f3(Self* self, Context* context)
+int NiNode_ForEachChild_lambda_cbf364f3(NiNode* self, Context* context)
 {
     int result = 1;
     uint32_t index = 0;
     for (; result == 1; ++index)
     {
-        if (index >= self->count)
+        if (index >= self->m_kChildren_m_usSize)
             break;
-        Node* node = self->nodes[index];
+        NiAVObject* node = self->m_kChildren_m_pBase[index];
         if (node == 0)
             continue;
         result = 1;
@@ -12371,36 +12371,36 @@ typedef unsigned int uint32_t;
 class Object;
 class Context;
 
-struct Entry
+struct ContainerObject
 {
     uint32_t count;
     Object* object;
 };
 
-struct Helper
+struct Stack
 {
     unsigned char unknown000[0x20];
     uint32_t count;
 };
 
-struct Target
+struct BGSInventoryItem
 {
     void SetCurrent(Object* object, uint32_t count)
     {
-        current = object;
+        pObject = object;
         if (helper)
             helper->count = count < 1 ? 1 : count;
     }
 
-    Object* current;
-    Helper* helper;
+    Object* pObject;
+    Stack* helper;
 };
 
-uint32_t GetKeywordItemCountFunctor_operator_call_TESObjectREFR(Context* context, Target* target);  // one step
+uint32_t GetKeywordItemCountFunctor_operator_call_TESObjectREFR(Context* context, BGSInventoryItem* target);  // one step
 
 struct StepArguments
 {
-    uint32_t Visit(Entry* entry) const
+    uint32_t Visit(ContainerObject* entry) const
     {
         uint32_t result = 1;
         if (entry)
@@ -12411,27 +12411,27 @@ struct StepArguments
         return result;
     }
 
-    Target* target;
+    BGSInventoryItem* target;
     Context* context;
 };
 
 
-class EntryList
+class TESContainer
 {
 public:
     uint32_t TESContainer_ForEachContainerObject_lambda_9301049b(const StepArguments& arguments);
 
     unsigned char unknown000[8];
-    Entry** entries;
+    ContainerObject** pContainerObjectsA;
     uint32_t count;
 };
 
-uint32_t EntryList::TESContainer_ForEachContainerObject_lambda_9301049b(const StepArguments& arguments)
+uint32_t TESContainer::TESContainer_ForEachContainerObject_lambda_9301049b(const StepArguments& arguments)
 {
     uint32_t result = 1;
     for (uint32_t index = 0; index < count; ++index)
     {
-        result = arguments.Visit(entries[index]);
+        result = arguments.Visit(pContainerObjectsA[index]);
         if (result != 1)
             index = count;
     }
@@ -12467,7 +12467,7 @@ struct ContainerObject
     TESBoundObject* obj;
 };
 
-struct InventoryStack
+struct Stack
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -12480,20 +12480,20 @@ class BGSInventoryItem
 {
 public:
     TESBoundObject* object;
-    InventoryStack* stackData;
+    Stack* stackData;
 
     uint32_t SumStackCounts() const;
 };
 
-struct RefTarget
+struct TESObjectREFR
 {
     uint64_t unk00[31];
-    void* fieldF8;
+    void* pInventoryList;
 };
 
 struct CountOwner
 {
-    RefTarget* ref;
+    TESObjectREFR* ref;
     uint32_t* total;
 };
 
@@ -12513,7 +12513,7 @@ struct ContainerVisitor
         }
         CountOwner* localOwner = owner;
         BGSInventoryItem* itemArg = item;
-        if (localOwner->ref->fieldF8 || itemArg->object->formType != 0x38)
+        if (localOwner->ref->pInventoryList || itemArg->object->formType != 0x38)
         {
             *localOwner->total += itemArg->SumStackCounts();
         }
@@ -12560,7 +12560,7 @@ namespace BSContainer
 	};
 }
 
-struct StackNode
+struct Stack
 {
 	unsigned char pad[0x20];
 	unsigned int value;
@@ -12577,15 +12577,15 @@ struct CountInventoryFunctor
 struct BGSInventoryItem
 {
 	void* form;
-	StackNode* stack;
+	Stack* stack;
 
 	BSContainer::ForEachResult ForEachStack(CountInventoryFunctor& functor);
 };
 
 
-struct Entry
+struct ContainerObject
 {
-	unsigned int count;
+	unsigned int i_count;
 	unsigned int pad;
 	void* form;
 };
@@ -12596,24 +12596,24 @@ struct Closure
 	CountInventoryFunctor* functor;
 };
 
-struct Container
+struct TESContainer
 {
 	unsigned char pad[8];
-	Entry** entries;
-	unsigned int count;
+	ContainerObject** pContainerObjectsA;
+	unsigned int uiNumContainerObjects;
 };
 
-BSContainer::ForEachResult TESContainer_ForEachContainerObject_lambda_1ebd4f6f(Container* self, Closure* closure)
+BSContainer::ForEachResult TESContainer_ForEachContainerObject_lambda_1ebd4f6f(TESContainer* self, Closure* closure)
 {
-	for (unsigned int i = 0; i < self->count; ++i)
+	for (unsigned int i = 0; i < self->uiNumContainerObjects; ++i)
 	{
-		Entry* entry = self->entries[i];
+		ContainerObject* entry = self->pContainerObjectsA[i];
 		if (!entry)
 			continue;
 
 		BGSInventoryItem* item = closure->item;
 		CountInventoryFunctor* functor = closure->functor;
-		unsigned int amount = entry->count;
+		unsigned int amount = entry->i_count;
 		item->form = entry->form;
 		if (item->stack)
 		{
@@ -12767,10 +12767,10 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject<ForEach
 namespace ns_TESContainer_ForEachContainerObject_lambda_3b7d2ebb {
 extern "C" void BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor(void* a, void* b);
 
-struct Cls {
+struct TESContainer {
     uint8_t unk00[8];
-    void** data;
-    uint32_t count;
+    void** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
     uint32_t unk14;
 };
 
@@ -12790,13 +12790,13 @@ struct Item {
     uint32_t unk20;
 };
 
-extern "C" uint32_t TESContainer_ForEachContainerObject_lambda_3b7d2ebb(Cls* self, List* list)
+extern "C" uint32_t TESContainer_ForEachContainerObject_lambda_3b7d2ebb(TESContainer* self, List* list)
 {
     uint32_t ebx = 0;
     uint32_t ebp = 1;
-    if (self->count > ebx) {
+    if (self->uiNumContainerObjects > ebx) {
         do {
-            Node* node = static_cast<Node*>(self->data[ebx]);
+            Node* node = static_cast<Node*>(self->pContainerObjectsA[ebx]);
             if (node != nullptr) {
                 void* rcx = list->head;
                 uint32_t edx = node->unk00;
@@ -12812,7 +12812,7 @@ extern "C" uint32_t TESContainer_ForEachContainerObject_lambda_3b7d2ebb(Cls* sel
                 BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor(list->head, list->unk08);
             }
             ++ebx;
-        } while (ebx < self->count);
+        } while (ebx < self->uiNumContainerObjects);
         return ebp;
     }
     return 1;
@@ -12837,16 +12837,16 @@ struct ContainerObject
     TESBoundObject* item;
 };
 
-struct BGSInventoryStack
+struct Stack
 {
     uint8_t unk00[0x20];
-    uint32_t count;
+    uint32_t uiCount;
 };
 
 struct BGSInventoryItem
 {
     TESBoundObject* object;
-    BGSInventoryStack* stackData;
+    Stack* stackData;
 };
 
 struct TESBoundObject
@@ -12875,14 +12875,14 @@ struct Lambda_63fc9b834b1d800de286947d5b4937f8
             uint32_t count = entry->count;
             BGSInventoryItem* curItem = item;
             curItem->object = entry->item;
-            BGSInventoryStack* stack = curItem->stackData;
+            Stack* stack = curItem->stackData;
             if (stack)
             {
                 if (count < 1)
                 {
                     count = 1;
                 }
-                stack->count = count;
+                stack->uiCount = count;
             }
             result = BSContainer::FOR_EACH_CONTINUE;
             if (item->object == functor->ref->form)
@@ -13025,7 +13025,7 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject<lambda_
 
 // @f4 0x14041e450
 namespace ns_TESContainer_ForEachContainerObject_lambda_6f174649 {
-struct Form
+struct TESBoundObject
 {
     virtual void unk00();
     virtual void unk08();
@@ -13100,13 +13100,13 @@ struct Form
     virtual void unk230();
     virtual uint32_t unk238();
 
-    uint64_t field08;
+    uint64_t SourceFiles;
     uint64_t field10;
-    uint16_t field18;
-    uint8_t kind;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
-struct Weight
+struct Stack
 {
     uint64_t unk00;
     uint64_t field08;
@@ -13119,48 +13119,48 @@ struct ContainerObject
 {
     uint32_t count;
     uint32_t unk04;
-    Form* form;
+    TESBoundObject* form;
 };
 
-struct Capture
+struct BGSInventoryItem
 {
-    Form* form;
-    Weight* weight;
+    TESBoundObject* pObject;
+    Stack* spStackData;
 };
 
 struct ArFunc
 {
-    Capture* capture;
+    BGSInventoryItem* capture;
     uint32_t* flags;
 };
 
-struct Container
+struct TESContainer
 {
     void* unk00;
-    ContainerObject** objects;
-    uint32_t count;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
     uint32_t unk14;
 };
 
 bool BGSInventoryItem_IsEquipped_uint(const void* object, uint32_t index);
 
 // src: PC_PDB_2019 0x14041e450
-uint32_t TESContainer_ForEachContainerObject_lambda_6f174649(Container* container, ArFunc* arFunc)
+uint32_t TESContainer_ForEachContainerObject_lambda_6f174649(TESContainer* container, ArFunc* arFunc)
 {
     uint32_t index = 0;
 
-    for (; index < container->count; ++index)
+    for (; index < container->uiNumContainerObjects; ++index)
     {
-        ContainerObject* object = container->objects[index];
+        ContainerObject* object = container->pContainerObjectsA[index];
         if (object == 0)
             continue;
 
         uint32_t objectCount = object->count;
-        Capture* captureForStore = arFunc->capture;
-        Form* form = object->form;
-        captureForStore->form = form;
+        BGSInventoryItem* captureForStore = arFunc->capture;
+        TESBoundObject* form = object->form;
+        captureForStore->pObject = form;
 
-        Weight* weight = captureForStore->weight;
+        Stack* weight = captureForStore->spStackData;
         if (weight != 0)
         {
             if (objectCount < 1u)
@@ -13168,16 +13168,16 @@ uint32_t TESContainer_ForEachContainerObject_lambda_6f174649(Container* containe
             weight->unk20 = objectCount;
         }
 
-        Capture* capture = arFunc->capture;
+        BGSInventoryItem* capture = arFunc->capture;
         uint32_t* flags = arFunc->flags;
-        if (capture->form == 0)
+        if (capture->pObject == 0)
             continue;
 
         if (!BGSInventoryItem_IsEquipped_uint(capture, 0))
             continue;
 
-        Form* currentForm = capture->form;
-        uint32_t kind = currentForm->kind;
+        TESBoundObject* currentForm = capture->pObject;
+        uint32_t kind = currentForm->cFormType;
         if (kind == 0x22)
             continue;
 
@@ -13291,57 +13291,57 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject(const l
 
 // @f4 0x14041e5d0
 namespace ns_TESContainer_ForEachContainerObject_lambda_7c1f6f0a {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
     uint32_t limit;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t InventoryScoringFunctor_operator_call(void* owner, Target* target);
+uint32_t InventoryScoringFunctor_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->limit = count < 1 ? 1 : count;
         result = InventoryScoringFunctor_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_7c1f6f0a(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_7c1f6f0a(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -13352,21 +13352,21 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_94c0e5ce {
 bool ExtraDataList_HasQuestObjectAlias(void* item);
 
 // A list node; the head node also carries a use count.
-struct Node
+struct Stack
 {
     char pad00[0x10];
-    Node* next;       // 0x10
+    Stack* next;       // 0x10
     void* item;                 // 0x18
     uint32_t useCount;          // 0x20
 };
 
-struct Context
+struct BGSInventoryItem
 {
     uint64_t value;
-    Node* list;       // 0x08
+    Stack* spStackData;       // 0x08
 };
 
-struct Entry
+struct ContainerObject
 {
     uint32_t useCount;
     uint64_t value;             // 0x08
@@ -13375,19 +13375,19 @@ struct Entry
 // Stores an entry into the context, then looks for a list item that passes ExtraDataList_HasQuestObjectAlias.
 struct Visitor
 {
-    Context* context;
+    BGSInventoryItem* context;
     bool* found;                // 0x08
 
-    int operator()(Entry* entry)
+    int operator()(ContainerObject* entry)
     {
-        Context* target = context;
+        BGSInventoryItem* target = context;
         uint32_t useCount = entry->useCount;
         target->value = entry->value;
-        if (Node* head = target->list)
+        if (Stack* head = target->spStackData)
             head->useCount = useCount < 1 ? 1 : useCount;
         bool* result = found;
         int status = 1;
-        for (Node* node = context->list; status == 1 && node; node = node->next)
+        for (Stack* node = context->spStackData; status == 1 && node; node = node->next)
         {
             status = 1;
             if (ExtraDataList_HasQuestObjectAlias(node->item))
@@ -13400,26 +13400,26 @@ struct Visitor
     }
 };
 
-struct EntryArray
+struct TESContainer
 {
     void* allocator;
-    Entry** entries;  // 0x08
-    uint32_t count;             // 0x10
+    ContainerObject** pContainerObjectsA;  // 0x08
+    uint32_t uiNumContainerObjects;             // 0x10
 };
 
 // Visits every non-null entry until the visitor stops; returns 1 when all were visited, 0 when stopped.
-int TESContainer_ForEachContainerObject_lambda_94c0e5ce(EntryArray* array, Visitor& visitor)
+int TESContainer_ForEachContainerObject_lambda_94c0e5ce(TESContainer* array, Visitor& visitor)
 {
     int result = 1;
-    for (uint32_t i = 0; i < array->count; ++i)
+    for (uint32_t i = 0; i < array->uiNumContainerObjects; ++i)
     {
-        Entry* entry = array->entries[i];
+        ContainerObject* entry = array->pContainerObjectsA[i];
         int status = 1;
         if (entry)
             status = visitor(entry);
         result = status;
         if (status != 1)
-            i = array->count;
+            i = array->uiNumContainerObjects;
     }
     return result;
 }
@@ -13427,57 +13427,57 @@ int TESContainer_ForEachContainerObject_lambda_94c0e5ce(EntryArray* array, Visit
 
 // @f4 0x14041e750
 namespace ns_TESContainer_ForEachContainerObject_lambda_9b7a32b3 {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
     uint32_t limit;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t InventoryScoringFunctor_operator_call(void* owner, Target* target);
+uint32_t InventoryScoringFunctor_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->limit = count < 1 ? 1 : count;
         result = InventoryScoringFunctor_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_9b7a32b3(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_9b7a32b3(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -13660,57 +13660,57 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const InitWornCo
 
 // @f4 0x14041ea50
 namespace ns_TESContainer_ForEachContainerObject_lambda_b3ff7820 {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
     uint32_t limit;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t InventoryScoringFunctor_operator_call(void* owner, Target* target);
+uint32_t InventoryScoringFunctor_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->limit = count < 1 ? 1 : count;
         result = InventoryScoringFunctor_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_b3ff7820(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_b3ff7820(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -13718,10 +13718,10 @@ uint32_t TESContainer_ForEachContainerObject_lambda_b3ff7820(RecordList* list, H
 
 // @f4 0x14041ec10
 namespace ns_TESContainer_ForEachContainerObject_lambda_c493f158 {
-struct Cls {
+struct TESContainer {
     uint8_t unk00[8];
-    void** data;
-    uint32_t count;
+    void** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Elem {
@@ -13737,13 +13737,13 @@ struct Outer {
 
 extern "C" uint32_t BGSInventoryItem_GetInventoryValue(void* self, uint8_t flag);
 
-extern "C" uint32_t TESContainer_ForEachContainerObject_lambda_c493f158(Cls* self, Outer* outer)
+extern "C" uint32_t TESContainer_ForEachContainerObject_lambda_c493f158(TESContainer* self, Outer* outer)
 {
     uint32_t ebx = 0;
-    if (self->count > ebx) {
+    if (self->uiNumContainerObjects > ebx) {
         uint32_t ebp = ebx + 1;
         do {
-            Elem* elem = static_cast<Elem*>(self->data[ebx]);
+            Elem* elem = static_cast<Elem*>(self->pContainerObjectsA[ebx]);
             if (elem != nullptr) {
                 uint32_t edx = elem->unk00;
                 void* rcx = outer->unk00;
@@ -13763,7 +13763,7 @@ extern "C" uint32_t TESContainer_ForEachContainerObject_lambda_c493f158(Cls* sel
                 *rdi += eax;
             }
             ++ebx;
-        } while (ebx < self->count);
+        } while (ebx < self->uiNumContainerObjects);
         return ebp;
     }
     return 1;
@@ -13784,86 +13784,86 @@ struct ExtraDataList;
 uint32_t ExtraDataList_GetExtraLevelItemFormID(ExtraDataList* extra);
 
 // One stack of an inventory item: a singly linked list of stacks, each with its own extra data and count.
-struct InventoryStack {
+struct Stack {
     void* unk00;            // 00
     void* unk08;            // 08
-    InventoryStack* next;   // 10
+    Stack* spNextStack;   // 10
     ExtraDataList* extra;   // 18
     uint32_t count;         // 20
 };
 
 // An inventory item: the object and its first stack.
-struct InventoryItem {
+struct BGSInventoryItem {
     void* object;               // 00
-    InventoryStack* firstStack;  // 08
+    Stack* firstStack;  // 08
 };
 
 // One entry of a container: how many of which object.
-struct ContainerEntry {
+struct ContainerObject {
     uint32_t count;  // 00
     void* object;    // 08
 };
 
 // Finds the stack whose extra data value equals the key.
-struct StackSearch {
-    uint32_t key;          // 00
+struct FindLeveledItemObjectFunctor {
+    uint32_t iLevItemFormID;          // 00
     void* foundObject;     // 08
-    InventoryItem* item;   // 10
-    uint32_t stackIndex;   // 18
-    uint32_t stackCount;   // 1C
+    BGSInventoryItem* item;   // 10
+    uint32_t uiStackID;   // 18
+    uint32_t uiCount;   // 1C
 };
 
 // What each container entry is visited with: a scratch item to fill and the search to run on it.
 struct EntryVisitor {
-    InventoryItem* item;   // 00
-    StackSearch* search;   // 08
+    BGSInventoryItem* item;   // 00
+    FindLeveledItemObjectFunctor* search;   // 08
 };
 
 // A container's entry list.
-struct ContainerEntries {
+struct TESContainer {
     void* unk00;               // 00
-    ContainerEntry** entries;  // 08
-    uint32_t entryCount;       // 10
+    ContainerObject** pContainerObjectsA;  // 08
+    uint32_t uiNumContainerObjects;       // 10
 };
 
 // Loads each container entry into the visitor's item (at least one in its first stack) and runs the stack search
 // on it; the walk stops at the first entry for which the search finds a stack.
-ForEachResult TESContainer_ForEachContainerObject_lambda_d0eca752(ContainerEntries* container, EntryVisitor* visitor)
+ForEachResult TESContainer_ForEachContainerObject_lambda_d0eca752(TESContainer* container, EntryVisitor* visitor)
 {
     ForEachResult result = kContinue;
-    for (uint32_t i = 0; i < container->entryCount; ++i) {
-        ContainerEntry* entry = container->entries[i];
+    for (uint32_t i = 0; i < container->uiNumContainerObjects; ++i) {
+        ContainerObject* entry = container->pContainerObjectsA[i];
         ForEachResult visit = kContinue;
         if (entry) {
             uint32_t count = entry->count;
-            InventoryItem* item = visitor->item;
+            BGSInventoryItem* item = visitor->item;
             item->object = entry->object;
             if (item->firstStack) {
                 item->firstStack->count = count < 1 ? 1 : count;
             }
-            StackSearch* search = visitor->search;
+            FindLeveledItemObjectFunctor* search = visitor->search;
             search->item = visitor->item;
-            search->stackIndex = 0;
+            search->uiStackID = 0;
             ForEachResult step = kContinue;
-            InventoryStack* stack = search->item->firstStack;
+            Stack* stack = search->item->firstStack;
             while (step == kContinue && stack) {
-                if (ExtraDataList_GetExtraLevelItemFormID(stack->extra) == search->key) {
+                if (ExtraDataList_GetExtraLevelItemFormID(stack->extra) == search->iLevItemFormID) {
                     search->foundObject = search->item->object;
-                    search->stackCount = stack->count;
+                    search->uiCount = stack->count;
                     step = kStop;
                 } else {
-                    ++search->stackIndex;
+                    ++search->uiStackID;
                     search->foundObject = NULL;
-                    search->stackCount = 0;
+                    search->uiCount = 0;
                     step = kContinue;
                 }
-                stack = stack->next;
+                stack = stack->spNextStack;
             }
             visit = search->foundObject == NULL ? kContinue : kStop;
         }
         result = visit;
         if (result != kContinue) {
-            i = container->entryCount;
+            i = container->uiNumContainerObjects;
         }
     }
     return result;
@@ -13872,13 +13872,13 @@ ForEachResult TESContainer_ForEachContainerObject_lambda_d0eca752(ContainerEntri
 
 // @f4 0x14041edc0
 namespace ns_TESContainer_ForEachContainerObject_lambda_d1d17f16 {
-struct ListEntry
+struct ContainerObject
 {
     uint32_t quantity;
     void* object;
 };
 
-struct EntryDisplay
+struct Stack
 {
     void* vtable;
     void* owner;
@@ -13887,10 +13887,10 @@ struct EntryDisplay
     uint32_t quantity;
 };
 
-struct EntrySelection
+struct BGSInventoryItem
 {
     void* object;
-    EntryDisplay* display;
+    Stack* display;
 
     void SetEntry(void* newObject, uint32_t quantity)
     {
@@ -13902,27 +13902,27 @@ struct EntrySelection
     }
 };
 
-struct EntryProcessor
+struct FindTextDataFunctor
 {
-    void* vtable;
-    void* context;
+    void* rExtraRef;
+    void* pExtraTextDisplayData;
     uint32_t result;
 };
 
-void BGSInventoryItem_ForEachExtraList_FindTextDataFunctor(EntrySelection* selection, EntryProcessor* processor);
+void BGSInventoryItem_ForEachExtraList_FindTextDataFunctor(BGSInventoryItem* selection, FindTextDataFunctor* processor);
 
 struct EntryVisitor
 {
-    EntrySelection* selection;
-    EntryProcessor* processor;
+    BGSInventoryItem* selection;
+    FindTextDataFunctor* processor;
 
-    uint32_t Visit(const ListEntry* entry)
+    uint32_t Visit(const ContainerObject* entry)
     {
         uint32_t result = 1;
         if (entry)
         {
             selection->SetEntry(entry->object, entry->quantity);
-            EntryProcessor* currentProcessor = processor;
+            FindTextDataFunctor* currentProcessor = processor;
             BGSInventoryItem_ForEachExtraList_FindTextDataFunctor(selection, currentProcessor);
             result = currentProcessor->result;
         }
@@ -13930,23 +13930,23 @@ struct EntryVisitor
     }
 };
 
-struct EntryList
+struct TESContainer
 {
     void* owner;
-    ListEntry** entries;
-    uint32_t count;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
-uint32_t TESContainer_ForEachContainerObject_lambda_d1d17f16(const EntryList* list, EntryVisitor& visitor)
+uint32_t TESContainer_ForEachContainerObject_lambda_d1d17f16(const TESContainer* list, EntryVisitor& visitor)
 {
     const uint32_t continueVisiting = 1;
     uint32_t result = continueVisiting;
-    for (uint32_t index = 0; index < list->count; ++index)
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index)
     {
-        result = visitor.Visit(list->entries[index]);
+        result = visitor.Visit(list->pContainerObjectsA[index]);
         if (result != continueVisiting)
         {
-            index = list->count;
+            index = list->uiNumContainerObjects;
         }
     }
     return result;
@@ -14162,57 +14162,57 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const ContainerI
 
 // @f4 0x14041ef50
 namespace ns_TESContainer_ForEachContainerObject_lambda_d70e6a83 {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
     uint32_t limit;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t TESObjectREFR_lambda_a7805508_operator_call(void* owner, Target* target);
+uint32_t TESObjectREFR_lambda_a7805508_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->limit = count < 1 ? 1 : count;
         result = TESObjectREFR_lambda_a7805508_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_d70e6a83(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_d70e6a83(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -14220,56 +14220,56 @@ uint32_t TESContainer_ForEachContainerObject_lambda_d70e6a83(RecordList* list, H
 
 // @f4 0x14041efe0
 namespace ns_TESContainer_ForEachContainerObject_lambda_de77710d {
-struct ItemEntry
+struct ContainerObject
 {
 	uint32_t count;
 	void* item;
 };
 
-struct ItemExtra
+struct Stack
 {
 	uint8_t unk00[0x20];
 	uint32_t count;
 };
 
-struct ItemCursor
+struct BGSInventoryItem
 {
 	void* item;
-	ItemExtra* extra;
+	Stack* extra;
 };
 
-class ItemFunctor
+class RemoveOutfitItemsFunctor
 {
 public:
-	virtual ~ItemFunctor();
-	virtual uint32_t Visit(ItemCursor* cursor);
+	virtual ~RemoveOutfitItemsFunctor();
+	virtual uint32_t Visit(BGSInventoryItem* cursor);
 };
 
 struct ItemVisitor
 {
-	ItemCursor* cursor;
-	ItemFunctor* functor;
+	BGSInventoryItem* cursor;
+	RemoveOutfitItemsFunctor* functor;
 };
 
-struct ItemEntryArray
+struct TESContainer
 {
 	void* unk00;
-	ItemEntry** entries;
-	uint32_t size;
+	ContainerObject** pContainerObjectsA;
+	uint32_t uiNumContainerObjects;
 };
 
 // Visits every entry, stopping as soon as the functor does not ask to continue (1).
-uint32_t TESContainer_ForEachContainerObject_lambda_de77710d(ItemEntryArray* entries, ItemVisitor* visitor)
+uint32_t TESContainer_ForEachContainerObject_lambda_de77710d(TESContainer* entries, ItemVisitor* visitor)
 {
 	uint32_t result = 1;
-	for (uint32_t i = 0; i < entries->size; ++i)
+	for (uint32_t i = 0; i < entries->uiNumContainerObjects; ++i)
 	{
 		uint32_t visit = 1;
-		ItemEntry* entry = entries->entries[i];
+		ContainerObject* entry = entries->pContainerObjectsA[i];
 		if (entry)
 		{
 			uint32_t count = entry->count;
-			ItemCursor* cursor = visitor->cursor;
+			BGSInventoryItem* cursor = visitor->cursor;
 			cursor->item = entry->item;
 			if (cursor->extra)
 				cursor->extra->count = count < 1 ? 1 : count;
@@ -14277,7 +14277,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_de77710d(ItemEntryArray* ent
 		}
 		result = visit;
 		if (result != 1)
-			i = entries->size;
+			i = entries->uiNumContainerObjects;
 	}
 	return result;
 }
@@ -14296,7 +14296,7 @@ namespace BSContainer
 
 
 
-struct InventoryStack
+struct Stack
 {
     uint64_t vtable;
     uint64_t nextStack;
@@ -14308,7 +14308,7 @@ struct InventoryStack
 struct BGSInventoryItem
 {
     TESObject* pObject;
-    InventoryStack* spStackData;
+    Stack* spStackData;
 
     void Set(TESObject* object, uint32_t count)
     {
@@ -14502,57 +14502,57 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject<ForEach
 
 // @f4 0x14041f220
 namespace ns_TESContainer_ForEachContainerObject_lambda_fe945bdb {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
     uint32_t limit;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t InventoryScoringFunctor_operator_call(void* owner, Target* target);
+uint32_t InventoryScoringFunctor_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->limit = count < 1 ? 1 : count;
         result = InventoryScoringFunctor_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_fe945bdb(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_fe945bdb(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -14615,9 +14615,9 @@ struct AttachmentResult
     }
 };
 
-struct AttachmentSource
+struct BGSObjectInstance
 {
-    void* data;
+    void* pObject;
 };
 
 struct AttachmentTarget;
@@ -14631,27 +14631,27 @@ struct AttachmentTarget
 struct AttachmentVisitor
 {
     AttachmentTarget** target;
-    AttachmentSource* source;
+    BGSObjectInstance* source;
 };
 
-void* BGSEquipType_GetEquipSlot_uint(AttachmentSource* source, uint32_t index);
+void* BGSEquipType_GetEquipSlot_uint(BGSObjectInstance* source, uint32_t index);
 void BGSObjectInstance_ctor_TESForm(AttachmentResult* result, void* data, uint32_t flags);
 
-struct AttachmentMask
+struct BGSInventoryEquipSlots
 {
-    uint32_t flags;
+    uint32_t uiSlots;
     uint32_t BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_e407fc68(const AttachmentVisitor& visitor);
 };
 
-uint32_t AttachmentMask::BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_e407fc68(const AttachmentVisitor& visitor)
+uint32_t BGSInventoryEquipSlots::BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_e407fc68(const AttachmentVisitor& visitor)
 {
     uint32_t slot = 0;
     uint32_t mask = 1;
     do
     {
-        if (flags & mask)
+        if (uiSlots & mask)
         {
-            void* sourceData = visitor.source->data;
+            void* sourceData = visitor.source->pObject;
             void* entry = BGSEquipType_GetEquipSlot_uint(visitor.source, slot);
             AttachmentTarget** target = visitor.target;
             AttachmentResult result;
@@ -14742,15 +14742,15 @@ extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4f497865(void* self, void* param);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
-struct TESObjectREFR_ForEachEquippedItem_FindEquippedObjFunctor_Struct
+struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* unkf8;
+    void* pInventoryList;
 };
 
-extern "C" void TESObjectREFR_ForEachEquippedItem_FindEquippedObjFunctor(TESObjectREFR_ForEachEquippedItem_FindEquippedObjFunctor_Struct* self, void* param)
+extern "C" void TESObjectREFR_ForEachEquippedItem_FindEquippedObjFunctor(TESObjectREFR* self, void* param)
 {
-    void* p = self->unkf8;
+    void* p = self->pInventoryList;
     if (p != nullptr)
     {
         void* rbx = (uint8_t*)p + 0x78;
@@ -15180,32 +15180,32 @@ inline void BSPointerHandle<T, H>::Get(SmartPtr& sp) const throw()
     ResolveHandle(&this->bits, sp);
 }
 
-struct ListNode
+struct Stack
 {
     char pad00[0x10];
-    ListNode* next;         // 0x10
+    Stack* next;         // 0x10
     ExtraDataList* list;              // 0x18
 };
 
-struct Query
+struct FindFormIDFunctor
 {
-    uint32_t id;                      // 0x00
-    char pad04;
-    uint8_t found;                    // 0x05
+    uint32_t uiSearchForID;                      // 0x00
+    char bSkipRefHandleCheck;
+    uint8_t bFound;                    // 0x05
 };
 
-struct Owner
+struct BGSInventoryItem
 {
     char pad00[8];
-    ListNode* head;         // 0x08
+    Stack* spStackData;         // 0x08
 
-    int BGSInventoryItem_ForEachExtraList_FindFormIDFunctor(Query* query);
+    int BGSInventoryItem_ForEachExtraList_FindFormIDFunctor(FindFormIDFunctor* query);
 };
 
-int Owner::BGSInventoryItem_ForEachExtraList_FindFormIDFunctor(Query* query)
+int BGSInventoryItem::BGSInventoryItem_ForEachExtraList_FindFormIDFunctor(FindFormIDFunctor* query)
 {
     int result = 1;
-    ListNode* node = head;
+    Stack* node = spStackData;
     do
     {
         if (!node)
@@ -15213,9 +15213,9 @@ int Owner::BGSInventoryItem_ForEachExtraList_FindFormIDFunctor(Query* query)
         SmartPtr sp;
         node->list->GetOriginalReferenceHandle().Get(sp);
         LocalTESObjectREFR* refr = sp.ptr;
-        if (refr && refr->formID == query->id)
-            query->found = 1;
-        result = query->found == 0;
+        if (refr && refr->formID == query->uiSearchForID)
+            query->bFound = 1;
+        result = query->bFound == 0;
         if (refr)
         {
             HandleRefObject* o = &refr->handleRefObject;
@@ -15717,10 +15717,10 @@ void BGSListForm_ForEachInList_lambda_254f362c(BGSListForm* apList, const CountI
 
 // @f4 0x140420010
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_15f9e00c {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -15747,25 +15747,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_lambda_15f9e00c(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_lambda_15f9e00c(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_lambda_15f9e00c(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_15f9e00c(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_15f9e00c(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -15778,10 +15778,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_lambda_15f9e00c(void* arg, bool s
 
 // @f4 0x1404200c0
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_3fa7211a {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -15808,25 +15808,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_lambda_3fa7211a(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_lambda_3fa7211a(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_lambda_3fa7211a(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3fa7211a(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3fa7211a(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -15839,10 +15839,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_lambda_3fa7211a(void* arg, bool s
 
 // @f4 0x140420170
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_81a942c8 {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -15869,25 +15869,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_lambda_81a942c8(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_lambda_81a942c8(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_lambda_81a942c8(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_81a942c8(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_81a942c8(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -15900,10 +15900,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_lambda_81a942c8(void* arg, bool s
 
 // @f4 0x140420220
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_8c8cb381 {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -15930,25 +15930,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_lambda_8c8cb381(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_lambda_8c8cb381(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_lambda_8c8cb381(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8c8cb381(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8c8cb381(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -15961,10 +15961,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_lambda_8c8cb381(void* arg, bool s
 
 // @f4 0x1404202d0
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_a7805508 {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -15991,25 +15991,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_lambda_a7805508(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_lambda_a7805508(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_lambda_a7805508(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a7805508(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a7805508(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16022,10 +16022,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_lambda_a7805508(void* arg, bool s
 
 // @f4 0x140420380
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_c68653e8 {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16052,25 +16052,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_lambda_c68653e8(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_lambda_c68653e8(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_lambda_c68653e8(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_c68653e8(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_c68653e8(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16083,10 +16083,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_lambda_c68653e8(void* arg, bool s
 
 // @f4 0x140420430
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_dbe25038 {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16113,25 +16113,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_lambda_dbe25038(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_lambda_dbe25038(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_lambda_dbe25038(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dbe25038(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dbe25038(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16144,12 +16144,12 @@ void Owner::TESObjectREFR_ForEachInventoryItem_lambda_dbe25038(void* arg, bool s
 
 // @f4 0x1404204e0
 namespace ns_TESObjectREFR_ForEachInventoryItem_CollectUsedUniqueIDsVisitor {
-struct Object
+struct TESObjectREFR
 {
     uint8_t pad0[0xe0]; // +0x0
-    void* me0; // +0xe0
+    void* data_pObjectReference; // +0xe0
     uint8_t pade8[0x10]; // +0xe8
-    void* mf8; // +0xf8
+    void* pInventoryList; // +0xf8
 };
 
 struct StackObj20
@@ -16175,26 +16175,26 @@ static inline void ProcessOriginal(void* container, void* functor)
     }
 }
 
-void TESObjectREFR_ForEachInventoryItem_CollectUsedUniqueIDsVisitor(Object* apArg1, void* apArg2, bool abSkipIfOriginalContainer)
+void TESObjectREFR_ForEachInventoryItem_CollectUsedUniqueIDsVisitor(TESObjectREFR* apArg1, void* apArg2, bool abSkipIfOriginalContainer)
 {
-    void* inventoryList = apArg1->mf8;
+    void* inventoryList = apArg1->pInventoryList;
     if (inventoryList != 0)
     {
         BGSInventoryList_ForEach_CollectUsedUniqueIDsVisitor(inventoryList, apArg2);
     }
-    else if (!abSkipIfOriginalContainer && apArg1->me0 != 0)
+    else if (!abSkipIfOriginalContainer && apArg1->data_pObjectReference != 0)
     {
-        ProcessOriginal(apArg1->me0, apArg2);
+        ProcessOriginal(apArg1->data_pObjectReference, apArg2);
     }
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_CollectUsedUniqueIDsVisitor
 
 // @f4 0x140420560
 namespace ns_TESObjectREFR_ForEachInventoryItem_CopyToListFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16221,25 +16221,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_CopyToListFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_CopyToListFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_CopyToListFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_CopyToListFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_CopyToListFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16252,10 +16252,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_CopyToListFunctor(void* arg, bool
 
 // @f4 0x140420610
 namespace ns_TESObjectREFR_ForEachInventoryItem_CountInventoryFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16282,25 +16282,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_CountInventoryFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_CountInventoryFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_CountInventoryFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_CountInventoryFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_CountInventoryFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16313,10 +16313,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_CountInventoryFunctor(void* arg, 
 
 // @f4 0x1404206c0
 namespace ns_TESObjectREFR_ForEachInventoryItem_FindFormIDFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16343,25 +16343,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_FindFormIDFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_FindFormIDFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_FindFormIDFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_FindFormIDFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_FindFormIDFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16374,10 +16374,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_FindFormIDFunctor(void* arg, bool
 
 // @f4 0x140420770
 namespace ns_TESObjectREFR_ForEachInventoryItem_FindLeveledItemObjectFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16404,25 +16404,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_FindLeveledItemObjectFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_FindLeveledItemObjectFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_FindLeveledItemObjectFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_FindLeveledItemObjectFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_FindLeveledItemObjectFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16435,10 +16435,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_FindLeveledItemObjectFunctor(void
 
 // @f4 0x140420820
 namespace ns_TESObjectREFR_ForEachInventoryItem_FindOutfitFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16465,25 +16465,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_FindOutfitFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_FindOutfitFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_FindOutfitFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_FindOutfitFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_FindOutfitFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16496,10 +16496,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_FindOutfitFunctor(void* arg, bool
 
 // @f4 0x1404208d0
 namespace ns_TESObjectREFR_ForEachInventoryItem_TESObjectREFR_FindRefFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16526,25 +16526,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_TESObjectREFR_FindRefFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_TESObjectREFR_FindRefFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_TESObjectREFR_FindRefFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_FindRefFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_FindRefFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16557,10 +16557,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_TESObjectREFR_FindRefFunctor(void
 
 // @f4 0x140420980
 namespace ns_TESObjectREFR_ForEachInventoryItem_FindTextDataFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16587,25 +16587,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_FindTextDataFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_FindTextDataFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_FindTextDataFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_FindTextDataFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_FindTextDataFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16618,10 +16618,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_FindTextDataFunctor(void* arg, bo
 
 // @f4 0x140420a30
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetBestAmmoFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16648,25 +16648,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_GetBestAmmoFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_GetBestAmmoFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_GetBestAmmoFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_GetBestAmmoFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_GetBestAmmoFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16679,10 +16679,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_GetBestAmmoFunctor(void* arg, boo
 
 // @f4 0x140420ae0
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetBestArmorFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16709,25 +16709,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_GetBestArmorFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_GetBestArmorFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_GetBestArmorFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_GetBestArmorFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_GetBestArmorFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16740,10 +16740,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_GetBestArmorFunctor(void* arg, bo
 
 // @f4 0x140420b90
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetBestLightFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16770,25 +16770,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* subF8;
 
     void TESObjectREFR_ForEachInventoryItem_GetBestLightFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_GetBestLightFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_GetBestLightFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = subF8;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_GetBestLightFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_GetBestLightFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16802,26 +16802,26 @@ void Owner::TESObjectREFR_ForEachInventoryItem_GetBestLightFunctor(void* arg, bo
 // @f4 0x140420c40
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetBestWeaponFunctor {
 // BSReadWriteLock (write side used here).
-struct LocalBSReadWriteLock
+struct BSReadWriteLock
 {
     void BSReadWriteLock_LockForRead() throw();     // LockForWrite
     void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
 
-    uint32_t writerThread;
+    uint32_t uiWriterThread;
     volatile uint32_t lockCount;
 };
 
 // Holds the write lock for its scope.
 struct BSAutoWriteLock
 {
-    explicit BSAutoWriteLock(LocalBSReadWriteLock* lock) throw() : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
+    explicit BSAutoWriteLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
     ~BSAutoWriteLock() throw()
     {
         if (lock)
             lock->BSReadWriteLock_UnlockRead();
     }
 
-    LocalBSReadWriteLock* lock;
+    BSReadWriteLock* lock;
 };
 
 struct Item;
@@ -16831,12 +16831,12 @@ struct ItemList
     void BSTArray_ForEach_GetBestWeaponFunctor(Item* item) throw();
 };
 
-struct RuntimeData
+struct BGSInventoryList
 {
     char pad00[0x58];
-    ItemList items;           // 0x58
+    ItemList DataA;           // 0x58
     char pad59[0x78 - 0x59];
-    LocalBSReadWriteLock lock;     // 0x78
+    BSReadWriteLock RWLock;     // 0x78
 };
 
 struct PendingItem
@@ -16853,29 +16853,29 @@ struct Component
 Component* TESForm_GetFormComponent_2(void* form, uint32_t type);    // finds a component by type
 void* BGSInventoryItem_GetScratchItem();
 
-class Reference
+class TESObjectREFR
 {
 public:
     void TESObjectREFR_ForEachInventoryItem_GetBestWeaponFunctor(Item* item, bool runtimeOnly);
 
     char pad00[0xE0];
-    void* baseForm;                     // 0xE0
+    void* data_pObjectReference;                     // 0xE0
     char padE8[0xF8 - 0xE8];
-    RuntimeData* runtime;     // 0xF8
+    BGSInventoryList* pInventoryList;     // 0xF8
 };
 
 // Adds the item to the runtime list under its lock; without runtime data, queues it on the base form's 'CCNT' component.
-void Reference::TESObjectREFR_ForEachInventoryItem_GetBestWeaponFunctor(Item* item, bool runtimeOnly)
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_GetBestWeaponFunctor(Item* item, bool runtimeOnly)
 {
-    RuntimeData* data = runtime;
+    BGSInventoryList* data = pInventoryList;
     if (data)
     {
-        BSAutoWriteLock guard(&data->lock);
-        data->items.BSTArray_ForEach_GetBestWeaponFunctor(item);
+        BSAutoWriteLock guard(&data->RWLock);
+        data->DataA.BSTArray_ForEach_GetBestWeaponFunctor(item);
     }
-    else if (!runtimeOnly && baseForm)
+    else if (!runtimeOnly && data_pObjectReference)
     {
-        Component* component = TESForm_GetFormComponent_2(baseForm, 'TNCC');
+        Component* component = TESForm_GetFormComponent_2(data_pObjectReference, 'TNCC');
         if (component)
         {
             PendingItem pending = { BGSInventoryItem_GetScratchItem(), item };
@@ -16887,10 +16887,10 @@ void Reference::TESObjectREFR_ForEachInventoryItem_GetBestWeaponFunctor(Item* it
 
 // @f4 0x140420cf0
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetKeywordItemCountFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16917,25 +16917,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_GetKeywordItemCountFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_GetKeywordItemCountFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_GetKeywordItemCountFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_GetKeywordItemCountFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_GetKeywordItemCountFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -16948,10 +16948,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_GetKeywordItemCountFunctor(void* 
 
 // @f4 0x140420da0
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetWornMaskVisitor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -16978,25 +16978,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_GetWornMaskVisitor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_GetWornMaskVisitor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_GetWornMaskVisitor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_GetWornMaskVisitor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_GetWornMaskVisitor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -17010,26 +17010,26 @@ void Owner::TESObjectREFR_ForEachInventoryItem_GetWornMaskVisitor(void* arg, boo
 // @f4 0x140420e50
 namespace ns_TESObjectREFR_ForEachInventoryItem_HasAliasedObjectFunctor {
 // BSReadWriteLock (write side used here).
-struct LocalBSReadWriteLock
+struct BSReadWriteLock
 {
     void BSReadWriteLock_LockForRead() throw();     // LockForWrite
     void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
 
-    uint32_t writerThread;
+    uint32_t uiWriterThread;
     volatile uint32_t lockCount;
 };
 
 // Holds the write lock for its scope.
 struct BSAutoWriteLock
 {
-    explicit BSAutoWriteLock(LocalBSReadWriteLock* lock) throw() : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
+    explicit BSAutoWriteLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
     ~BSAutoWriteLock() throw()
     {
         if (lock)
             lock->BSReadWriteLock_UnlockRead();
     }
 
-    LocalBSReadWriteLock* lock;
+    BSReadWriteLock* lock;
 };
 
 struct Item;
@@ -17039,12 +17039,12 @@ struct ItemList
     void BSTArray_ForEach_HasAliasedObjectFunctor(Item* item) throw();
 };
 
-struct RuntimeData
+struct BGSInventoryList
 {
     char pad00[0x58];
-    ItemList items;           // 0x58
+    ItemList DataA;           // 0x58
     char pad59[0x78 - 0x59];
-    LocalBSReadWriteLock lock;     // 0x78
+    BSReadWriteLock RWLock;     // 0x78
 };
 
 struct PendingItem
@@ -17061,29 +17061,29 @@ struct Component
 Component* TESForm_GetFormComponent_2(void* form, uint32_t type);    // finds a component by type
 void* BGSInventoryItem_GetScratchItem();
 
-class Reference
+class TESObjectREFR
 {
 public:
     void TESObjectREFR_ForEachInventoryItem_HasAliasedObjectFunctor(Item* item, bool runtimeOnly);
 
     char pad00[0xE0];
-    void* baseForm;                     // 0xE0
+    void* data_pObjectReference;                     // 0xE0
     char padE8[0xF8 - 0xE8];
-    RuntimeData* runtime;     // 0xF8
+    BGSInventoryList* pInventoryList;     // 0xF8
 };
 
 // Adds the item to the runtime list under its lock; without runtime data, queues it on the base form's 'CCNT' component.
-void Reference::TESObjectREFR_ForEachInventoryItem_HasAliasedObjectFunctor(Item* item, bool runtimeOnly)
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_HasAliasedObjectFunctor(Item* item, bool runtimeOnly)
 {
-    RuntimeData* data = runtime;
+    BGSInventoryList* data = pInventoryList;
     if (data)
     {
-        BSAutoWriteLock guard(&data->lock);
-        data->items.BSTArray_ForEach_HasAliasedObjectFunctor(item);
+        BSAutoWriteLock guard(&data->RWLock);
+        data->DataA.BSTArray_ForEach_HasAliasedObjectFunctor(item);
     }
-    else if (!runtimeOnly && baseForm)
+    else if (!runtimeOnly && data_pObjectReference)
     {
-        Component* component = TESForm_GetFormComponent_2(baseForm, 'TNCC');
+        Component* component = TESForm_GetFormComponent_2(data_pObjectReference, 'TNCC');
         if (component)
         {
             PendingItem pending = { BGSInventoryItem_GetScratchItem(), item };
@@ -17095,10 +17095,10 @@ void Reference::TESObjectREFR_ForEachInventoryItem_HasAliasedObjectFunctor(Item*
 
 // @f4 0x140420f00
 namespace ns_TESObjectREFR_ForEachInventoryItem_HasQuestObjectFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -17125,25 +17125,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_HasQuestObjectFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_HasQuestObjectFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_HasQuestObjectFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_HasQuestObjectFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_HasQuestObjectFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -17156,10 +17156,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_HasQuestObjectFunctor(void* arg, 
 
 // @f4 0x140420fb0
 namespace ns_TESObjectREFR_ForEachInventoryItem_InitWornFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -17186,25 +17186,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_InitWornFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_InitWornFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_InitWornFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_InitWornFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_InitWornFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -17217,10 +17217,10 @@ void Owner::TESObjectREFR_ForEachInventoryItem_InitWornFunctor(void* arg, bool s
 
 // @f4 0x140421060
 namespace ns_TESObjectREFR_ForEachInventoryItem_RemoveOutfitItemsFunctor {
-struct SubObj {
+struct BGSInventoryList {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50;
-    uint64_t unk58;
+    uint64_t DataA_pBuffer;
     uint64_t u60, u68, u70;
     BSSpinLock lock78;
 };
@@ -17247,25 +17247,25 @@ struct BSAutoLock {
     }
 };
 
-struct Owner {
+struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* objE0;
+    void* data_pObjectReference;
     uint64_t ue8, uf0;
-    SubObj* subF8;
+    BGSInventoryList* pInventoryList;
 
     void TESObjectREFR_ForEachInventoryItem_RemoveOutfitItemsFunctor(void* arg, bool skip);
 };
 
-void Owner::TESObjectREFR_ForEachInventoryItem_RemoveOutfitItemsFunctor(void* arg, bool skip) {
-    SubObj* s = subF8;
+void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_RemoveOutfitItemsFunctor(void* arg, bool skip) {
+    BGSInventoryList* s = pInventoryList;
     if (s) {
         BSAutoLock<BSSpinLock> lock(&s->lock78);
-        BSTArray_ForEach_RemoveOutfitItemsFunctor(&s->unk58, arg);
-    } else if (!skip && objE0) {
-        void* p = TESForm_GetFormComponent_2(objE0, 0x544E4343u);
+        BSTArray_ForEach_RemoveOutfitItemsFunctor(&s->DataA_pBuffer, arg);
+    } else if (!skip && data_pObjectReference) {
+        void* p = TESForm_GetFormComponent_2(data_pObjectReference, 0x544E4343u);
         if (p) {
             PairArg tmp;
             tmp.a = BGSInventoryItem_GetScratchItem();
@@ -17338,7 +17338,7 @@ extern "C" void AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(void
 
 // A container of pointers whose trailing block is obtained through its
 // vtable (slot 7).  src: reasoned name -- destructor-like release helper.
-struct ReleaseArray {
+struct BGSKeywordForm {
     virtual void* vt0() = 0;
     virtual void* vt1() = 0;
     virtual void* vt2() = 0;
@@ -17349,16 +17349,16 @@ struct ReleaseArray {
     virtual void* tail() = 0;   // vtable + 0x38
 
     void* reserved;             // 0x8
-    void** data;                // 0x10
-    uint32_t size;              // 0x18
+    void** pKeywordsA;                // 0x10
+    uint32_t uiNumKeywords;              // 0x18
 };
 
 // BGSKeywordForm_ForEachKeyword_lambda_7ac7f0f8_TESObjectREFR_2: release every element of the array, then its trailing block.
-void BGSKeywordForm_ForEachKeyword_lambda_7ac7f0f8_TESObjectREFR_2(ReleaseArray* self, void** holder)
+void BGSKeywordForm_ForEachKeyword_lambda_7ac7f0f8_TESObjectREFR_2(BGSKeywordForm* self, void** holder)
 {
     void* slot;
-    for (uint32_t i = 0; i < self->size; ++i) {
-        slot = self->data[i];
+    for (uint32_t i = 0; i < self->uiNumKeywords; ++i) {
+        slot = self->pKeywordsA[i];
         if (slot)
             AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*holder, &slot);
     }
@@ -17372,7 +17372,7 @@ void BGSKeywordForm_ForEachKeyword_lambda_7ac7f0f8_TESObjectREFR_2(ReleaseArray*
 
 // @f4 0x140421310
 namespace ns_ExtraLinkedRef_ForEachPair_lambda_9109c88b {
-struct Object
+struct ExtraLinkedRef
 {
     uint8_t unknown000[0x18];
     uint8_t unknown018;
@@ -17387,7 +17387,7 @@ struct CallArgs
 
 void BSTArray_ForEach_lambda_e4761c29(void* object, CallArgs* args);
 
-void ExtraLinkedRef_ForEachPair_lambda_9109c88b(Object* object, void* source, uint8_t flag)
+void ExtraLinkedRef_ForEachPair_lambda_9109c88b(ExtraLinkedRef* object, void* source, uint8_t flag)
 {
     CallArgs args;
     args.unknown000 = source;
@@ -17811,50 +17811,50 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<CountInventoryFunctor>
 // @f4 0x140421930
 namespace ns_BGSInventoryItem_ForEachStack_TESObjectREFR_FindLeveledItemObjectFunctor {
 // src: reasoned
-struct SearchNode {
+struct Stack {
     uint64_t unknown00;
     uint64_t unknown08;
-    SearchNode* next;
-    void* form;
-    uint32_t value;
+    Stack* spNextStack;
+    void* spExtra;
+    uint32_t uiCount;
 };
 
 // src: reasoned
-struct SearchList {
-    uint64_t unknown00;
-    SearchNode* head;
+struct BGSInventoryItem {
+    uint64_t pObject;
+    Stack* spStackData;
 };
 
 // What the search is looking for, and what it found.  src: reasoned
-struct SearchState {
-    uint32_t id;
+struct FindLeveledItemObjectFunctor {
+    uint32_t iLevItemFormID;
     uint32_t unknown04;
-    void* found;
-    void** source;
-    uint32_t misses;
-    uint32_t value;
+    void* pFoundObj;
+    void** pCurrentItem;
+    uint32_t uiStackID;
+    uint32_t uiCount;
 };
 
 uint32_t ExtraDataList_GetExtraLevelItemFormID(void* form);
 
-int BGSInventoryItem_ForEachStack_TESObjectREFR_FindLeveledItemObjectFunctor(SearchList* list, SearchState* state)
+int BGSInventoryItem_ForEachStack_TESObjectREFR_FindLeveledItemObjectFunctor(BGSInventoryItem* list, FindLeveledItemObjectFunctor* state)
 {
     int result = 1;
-    SearchNode* node = list->head;
+    Stack* node = list->spStackData;
     do {
         if (!node)
             break;
-        if (ExtraDataList_GetExtraLevelItemFormID(node->form) == state->id) {
-            state->found = *state->source;
-            state->value = node->value;
+        if (ExtraDataList_GetExtraLevelItemFormID(node->spExtra) == state->iLevItemFormID) {
+            state->pFoundObj = *state->pCurrentItem;
+            state->uiCount = node->uiCount;
             result = 0;
         } else {
-            ++state->misses;
-            state->found = 0;
-            state->value = 0;
+            ++state->uiStackID;
+            state->pFoundObj = 0;
+            state->uiCount = 0;
             result = 1;
         }
-        node = node->next;
+        node = node->spNextStack;
     } while (result == 1);
     return result;
 }
@@ -17862,36 +17862,36 @@ int BGSInventoryItem_ForEachStack_TESObjectREFR_FindLeveledItemObjectFunctor(Sea
 
 // @f4 0x1404219a0
 namespace ns_BGSInventoryItem_ForEachStack_GetKeywordItemCountFunctor {
-struct Node {
+struct Stack {
     char pad00[0x10];
-    Node* next;       // 0x10
+    Stack* spNextStack;       // 0x10
     char pad18[8];
-    uint32_t amount;            // 0x20
+    uint32_t uiCount;            // 0x20
     uint32_t flags;             // 0x24
 };
 
-struct Context {
-    void* target;               // 0x00
-    void* arg1;                 // 0x08
-    void* arg2;                 // 0x10
+struct GetKeywordItemCountFunctor {
+    void* pOutObjectsA;               // 0x00
+    void* pBaseKeywords;                 // 0x08
+    void* pKeyword;                 // 0x10
     char field18[8];            // 0x18
-    uint32_t total;             // 0x20
+    uint32_t uiCount;             // 0x20
     char pad24[4];
-    uint8_t filtered;           // 0x28
+    uint8_t bEquippedOnly;           // 0x28
 };
 
-bool BGSInventoryItem_Stack_HasKeyword(Node* node, void* a, void* b) throw();
+bool BGSInventoryItem_Stack_HasKeyword(Stack* node, void* a, void* b) throw();
 void AddUnique_TESForm_BSScrapArrayAllocator(void* target, void* field) throw();
 
-struct List {
+struct BGSInventoryItem {
     char pad00[8];
-    Node* head;       // 0x08
-    int BGSInventoryItem_ForEachStack_GetKeywordItemCountFunctor(Context* context);
+    Stack* spStackData;       // 0x08
+    int BGSInventoryItem_ForEachStack_GetKeywordItemCountFunctor(GetKeywordItemCountFunctor* context);
 };
 
-int List::BGSInventoryItem_ForEachStack_GetKeywordItemCountFunctor(Context* context)
+int BGSInventoryItem::BGSInventoryItem_ForEachStack_GetKeywordItemCountFunctor(GetKeywordItemCountFunctor* context)
 {
-    Node* node = head;
+    Stack* node = spStackData;
     bool done = false;
     while (!done)
     {
@@ -17899,16 +17899,16 @@ int List::BGSInventoryItem_ForEachStack_GetKeywordItemCountFunctor(Context* cont
             done = true;
         else
         {
-            if (!context->filtered || (node->flags & 7))
+            if (!context->bEquippedOnly || (node->flags & 7))
             {
-                if (BGSInventoryItem_Stack_HasKeyword(node, context->arg2, context->arg1))
+                if (BGSInventoryItem_Stack_HasKeyword(node, context->pKeyword, context->pBaseKeywords))
                 {
-                    context->total += node->amount;
-                    if (context->target)
-                        AddUnique_TESForm_BSScrapArrayAllocator(context->target, context->field18);
+                    context->uiCount += node->uiCount;
+                    if (context->pOutObjectsA)
+                        AddUnique_TESForm_BSScrapArrayAllocator(context->pOutObjectsA, context->field18);
                 }
             }
-            node = node->next;
+            node = node->spNextStack;
         }
     }
     return 1;
@@ -18477,14 +18477,14 @@ void MemoryManager_UpdateInitState(void*,int*);
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-struct SharedBlock {
-    long refCount;
+struct RefrLoopingSoundEntry {
+    long uiRefCount;
 };
 
 struct CacheEntry {
     uint32_t key;
     uint32_t unk04;
-    SharedBlock* shared;
+    RefrLoopingSoundEntry* shared;
     int64_t handle;
 };
 
@@ -18498,7 +18498,7 @@ struct CacheTable {
     CacheEntry* entries;
 };
 
-typedef void (*ReleaseCallback)(uint32_t* key, SharedBlock** shared);
+typedef void (*ReleaseCallback)(uint32_t* key, RefrLoopingSoundEntry** shared);
 
 int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(CacheTable* self, ReleaseCallback release, bool freeAll)
 {
@@ -18512,11 +18512,11 @@ int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(CacheTabl
             {
                 uint32_t key = entry->key;
                 release(&key, &entry->shared);
-                SharedBlock* shared = entry->shared;
+                RefrLoopingSoundEntry* shared = entry->shared;
                 entry->handle = 0;
                 if (shared != nullptr)
                 {
-                    if (_InterlockedDecrement(&shared->refCount) == 0)
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0)
                     {
                         if (MemoryManager_Instance_uiinitFence != 2)
                         {
@@ -18552,15 +18552,15 @@ int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(CacheTabl
 
 // @f4 0x1404229e0
 namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiQuaternion {
-struct Object;
+struct BGSSaveGameBuffer;
 struct Arg1;
 struct Blob2;
 
-struct Object
+struct BGSSaveGameBuffer
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 Buffer;
+	unsigned int iBufferSize;
 	unsigned int u14;
 };
 
@@ -18580,17 +18580,17 @@ struct Blob2
 	unsigned int uc;
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(Object*, unsigned int);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, unsigned int);
 
-unsigned int BGSSaveGameBuffer_SaveSimpleData_NiQuaternion(Object* apThis, Arg1* apArg1)
+unsigned int BGSSaveGameBuffer_SaveSimpleData_NiQuaternion(BGSSaveGameBuffer* apThis, Arg1* apArg1)
 {
 	unsigned int v0 = apThis->u14 + 0x10;
-	if ((v0) > apThis->u10)
+	if ((v0) > apThis->iBufferSize)
 	{
 	BGSSaveGameBuffer_ExpandBuffer(apThis, v0);
 	}
-	Blob2* u142 = (Blob2*)((char*)apThis->u8 + (unsigned __int64)apThis->u14);
-	(*(Blob2*)((char*)apThis->u8 + (unsigned __int64)apThis->u14)).u0 = apArg1->u0;
+	Blob2* u142 = (Blob2*)((char*)apThis->Buffer + (unsigned __int64)apThis->u14);
+	(*(Blob2*)((char*)apThis->Buffer + (unsigned __int64)apThis->u14)).u0 = apArg1->u0;
 	u142->u4 = apArg1->u4;
 	u142->u8 = apArg1->u8;
 	unsigned int v2 = apArg1->uc;
@@ -18905,14 +18905,14 @@ public:
     ChildEntry* next;
 };
 
-class SceneNode {
+class TESObjectREFR {
 public:
     virtual void Unknown0();
     char pad08[0x18];
     HandleRef handleRef;
     char pad30[0x18];
     char graphHolder[0xb8];
-    void* extraList;
+    void* spExtraList;
 };
 
 struct VisitVisitor {
@@ -18920,7 +18920,7 @@ struct VisitVisitor {
 };
 
 struct SmartPtr {
-    SceneNode* m_pObject;
+    TESObjectREFR* m_pObject;
 };
 
 bool IAnimationGraphManagerHolder_HasAnimationGraphManager(void* graphHolder);
@@ -18928,10 +18928,10 @@ ChildEntry* ExtraDataList_GetAttachRefChildren(void* extraList);
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ChildEntry* entry, SmartPtr* child);
 
 // Walks a node and its attached children depth first until the visitor stops.
-int TraverseAttachReferences_lambda_df62b8da(SceneNode* node, VisitVisitor* visitor)
+int TraverseAttachReferences_lambda_df62b8da(TESObjectREFR* node, VisitVisitor* visitor)
 {
     if (node != nullptr) {
-        SceneNode* child;
+        TESObjectREFR* child;
         ChildEntry* link;
         SmartPtr spattachChild;
         unsigned int active = IAnimationGraphManagerHolder_HasAnimationGraphManager(node->graphHolder);
@@ -18940,7 +18940,7 @@ int TraverseAttachReferences_lambda_df62b8da(SceneNode* node, VisitVisitor* visi
         if (result == kVisitSkip)
             return 0;
 
-        link = ExtraDataList_GetAttachRefChildren(node->extraList);
+        link = ExtraDataList_GetAttachRefChildren(node->spExtraList);
         while (link != nullptr) {
             if (result == kVisitStop)
                 break;
@@ -19029,7 +19029,7 @@ namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_5c5ea8f4 {
 struct Node;
 struct Leaf;
 
-class Object {
+class NiAVObject {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -19105,7 +19105,7 @@ struct Leaf {
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;
+    NiAVObject** children;
     uint16_t capacity;
     uint16_t count;
 };
@@ -19114,7 +19114,7 @@ extern void* BSShaderManager_St;
 
 void ShadowSceneNode_AddLight_NiLight(void* manager, Leaf* leaf, bool flag);
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_5c5ea8f4(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_5c5ea8f4(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -19127,7 +19127,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_5c5ea8f4(Object* object, void* vi
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_5c5ea8f4(child, visitor);
             }
         }
@@ -19140,7 +19140,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_5c5ea8f4(Object* object, void* vi
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_5ec7cd0a {
 struct Node;
 
-class Object {
+class NiAVObject {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -19192,12 +19192,12 @@ public:
 
 struct Node {
     uint8_t field00[0x128];
-    Object** children;
+    NiAVObject** children;
     uint16_t capacity;
     uint16_t count;
 };
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_5ec7cd0a(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_5ec7cd0a(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -19208,7 +19208,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_5ec7cd0a(Object* object, void* vi
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_5ec7cd0a(child, visitor);
             }
         }
@@ -19426,7 +19426,7 @@ namespace BSVisit
 
 // @f4 0x140423650
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_d05fcb48 {
-struct Object {
+struct NiAVObject {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -19452,7 +19452,7 @@ struct Object {
     int BSVisit_TraverseScenegraphAVObjects_lambda_d05fcb48(void*** arg);
 };
 
-int Object::BSVisit_TraverseScenegraphAVObjects_lambda_d05fcb48(void*** arg)
+int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_d05fcb48(void*** arg)
 {
     uint32_t i = 0;
     int result = 0;
@@ -19470,7 +19470,7 @@ int Object::BSVisit_TraverseScenegraphAVObjects_lambda_d05fcb48(void*** arg)
                         if (result == 1) {
                             break;
                         }
-                        Object* child = *(Object**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
+                        NiAVObject* child = *(NiAVObject**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
                         result = child->BSVisit_TraverseScenegraphAVObjects_lambda_d05fcb48(arg);
                         ++i;
                     } while (i < count);
@@ -19606,7 +19606,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_e7c79164(void *self, void *contex
 
 // @f4 0x140423990
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_f3a0daef {
-struct Object {
+struct NiAVObject {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -19632,7 +19632,7 @@ struct Object {
     int BSVisit_TraverseScenegraphAVObjects_lambda_f3a0daef(void*** arg);
 };
 
-int Object::BSVisit_TraverseScenegraphAVObjects_lambda_f3a0daef(void*** arg)
+int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_f3a0daef(void*** arg)
 {
     uint32_t i = 0;
     int result = 0;
@@ -19650,7 +19650,7 @@ int Object::BSVisit_TraverseScenegraphAVObjects_lambda_f3a0daef(void*** arg)
                         if (result == 1) {
                             break;
                         }
-                        Object* child = *(Object**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
+                        NiAVObject* child = *(NiAVObject**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
                         result = child->BSVisit_TraverseScenegraphAVObjects_lambda_f3a0daef(arg);
                         ++i;
                     } while (i < count);
@@ -19764,7 +19764,7 @@ struct Geometry
 
 struct Node;
 
-struct SceneObject
+struct NiAVObject
 {
     virtual void unk00();
     virtual void unk08();
@@ -19779,9 +19779,9 @@ struct SceneObject
 
 struct ChildPointer
 {
-    operator SceneObject*() const { return mpObject; }
+    operator NiAVObject*() const { return mpObject; }
 
-    SceneObject* mpObject;
+    NiAVObject* mpObject;
 };
 
 struct ChildArray
@@ -19812,7 +19812,7 @@ struct Visitor
 };
 
 // src: PC_PDB_2019 0x140423b20
-BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_428baf66(SceneObject* apAVObject, const Visitor& arVisitor)
+BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_428baf66(NiAVObject* apAVObject, const Visitor& arVisitor)
 {
     BSVisitControl result = kContinue;
     if (apAVObject)
@@ -19943,7 +19943,7 @@ public:
 
 class Node;
 
-class AVObject {
+class NiAVObject {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -19956,10 +19956,10 @@ public:
     uint8_t pad108[0x120 - 0x108];
 };
 
-class Node : public AVObject {
+class Node : public NiAVObject {
 public:
     void* childrenVtable;
-    AVObject** children;
+    NiAVObject** children;
     uint16_t capacity;
     uint16_t size;
 };
@@ -19975,7 +19975,7 @@ struct Visitor {
 };
 
 // src: PC_PDB_2019 0x140423cf0
-BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_65fa405f(AVObject* apAVObject, const Visitor& visitor)
+BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_65fa405f(NiAVObject* apAVObject, const Visitor& visitor)
 {
     BSVisitControl result = kContinue;
     if (apAVObject) {
@@ -19988,7 +19988,7 @@ BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_65fa405f(AVObject* a
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == kStop)
                     break;
-                AVObject* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphNPCollision_lambda_65fa405f(child, visitor);
             }
         }
@@ -20002,7 +20002,7 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_caabe569 {
 struct Node;
 struct Leaf;
 
-class Object {
+class NiAVObject {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -20034,7 +20034,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;
+    NiAVObject** children;
     uint16_t capacity;
     uint16_t count;
 };
@@ -20051,11 +20051,11 @@ struct Counter {
 
 void TESObjectREFR_lambda_4d9bb533_operator_call(void* target, void* source);
 
-int BSVisit_TraverseScenegraphNPCollision_lambda_caabe569(Object* object, Visitor* visitor)
+int BSVisit_TraverseScenegraphNPCollision_lambda_caabe569(NiAVObject* object, Visitor* visitor)
 {
     int result = 0;
     if (object) {
-        Object* owner = *(Object* *)&((fields::NiAVObject *)object)->m_spCollisionObject_m_pObject;
+        NiAVObject* owner = *(NiAVObject* *)&((fields::NiAVObject *)object)->m_spCollisionObject_m_pObject;
         if (owner) {
             if (owner->unkc8()) {
                 TESObjectREFR_lambda_4d9bb533_operator_call(visitor->unk00, owner);
@@ -20068,7 +20068,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_caabe569(Object* object, Visito
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphNPCollision_lambda_caabe569(child, visitor);
             }
         }
@@ -20478,7 +20478,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_6afb665b(NiAVObject* object, Vis
 
 // @f4 0x1404241e0
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_8968cc37 {
-struct SceneObject;
+struct NiAVObject;
 struct SceneNode;
 struct TraversalContext;
 
@@ -20486,27 +20486,27 @@ struct SceneObjectVtable
 {
     typedef void (*Operation)();
     Operation objectOperations[4];
-    SceneNode* (*asNode)(SceneObject* object);
+    SceneNode* (*asNode)(NiAVObject* object);
     Operation nodeOperations[40];
     void (*prepareChildren)(SceneNode* node, bool recursive);
 };
 
-struct SceneObject
+struct NiAVObject
 {
     const SceneObjectVtable* vtable;
 };
 
-struct SceneNode : SceneObject
+struct SceneNode : NiAVObject
 {
     uint8_t sceneObjectState[0x120];
-    SceneObject** children;
+    NiAVObject** children;
     uint16_t childCapacity;
     uint16_t childLimit;
     uint16_t childCount;
     uint16_t growthIncrement;
 };
 
-uint32_t BSVisit_TraverseScenegraphNodes_lambda_8968cc37(SceneObject* object, TraversalContext* context)
+uint32_t BSVisit_TraverseScenegraphNodes_lambda_8968cc37(NiAVObject* object, TraversalContext* context)
 {
     uint32_t result = 0;
     if (object)
@@ -20518,7 +20518,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_8968cc37(SceneObject* object, Tr
             uint32_t count = node->childLimit;
             for (uint32_t index = 0; index < count && result != 1; ++index)
             {
-                SceneObject* child = node->children[index];
+                NiAVObject* child = node->children[index];
                 if (child)
                 {
                     result = BSVisit_TraverseScenegraphNodes_lambda_8968cc37(child, context);
@@ -20534,9 +20534,9 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_8968cc37(SceneObject* object, Tr
 namespace ns_BSVisit_TraverseScenegraphNodes_CullAddonsFunctor {
 struct Node;
 
-struct SceneObject
+struct NiAVObject
 {
-    virtual ~SceneObject();
+    virtual ~NiAVObject();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -20547,23 +20547,23 @@ struct SceneObject
 struct ChildArray
 {
     const void* const* vtable;
-    SceneObject** data;
+    NiAVObject** data;
     uint16_t capacity;
     uint16_t count;
 };
 
-struct Node : SceneObject
+struct Node : NiAVObject
 {
     ChildArray& GetChildren() { return *reinterpret_cast<ChildArray*>(reinterpret_cast<uint8_t*>(this) + 0x120); }
 };
 
-struct NodeVisitor
+struct CullAddonsFunctor
 {
-    int CullAddonsFunctor_operator_call(SceneObject* object);
+    int CullAddonsFunctor_operator_call(NiAVObject* object);
 };
 
 // Visits a node and, unless the visitor skips or stops, every child below it.
-int BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(SceneObject* object, NodeVisitor* visitor)
+int BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(NiAVObject* object, CullAddonsFunctor* visitor)
 {
     int result = 0;
     if (object)
@@ -20582,7 +20582,7 @@ int BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(SceneObject* object, NodeV
                 {
                     if (result == 1)
                         break;
-                    SceneObject* child = children.data[i];
+                    NiAVObject* child = children.data[i];
                     if (child)
                         result = BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(child, visitor);
                 }
@@ -20596,7 +20596,7 @@ int BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(SceneObject* object, NodeV
 // @f4 0x140424370
 namespace ns_BGSInventoryItem_Unequip_CompletelyRemoveWornFunctor {
 struct TESBoundObject;
-struct InventoryStack;
+struct Stack;
 
 class TBO_InstanceData
 {
@@ -20620,18 +20620,18 @@ struct BGSInventoryEquipSlots
     unsigned int uiSlots;
 };
 
-struct InventoryStack
+struct Stack
 {
     void* vtable;
-    unsigned int refCount;
+    unsigned int uiRefCount;
     int unk0C;
-    InventoryStack* next;
-    ExtraDataList* extraData;
-    uint32_t count;
-    uint16_t flags;
+    Stack* spNextStack;
+    ExtraDataList* spExtra;
+    uint32_t uiCount;
+    uint16_t usFlags;
     uint16_t unk26;
 
-    BGSInventoryEquipSlots GetEquipSlots() const { return BGSInventoryEquipSlots(flags & 7); }
+    BGSInventoryEquipSlots GetEquipSlots() const { return BGSInventoryEquipSlots(usFlags & 7); }
 };
 
 
@@ -20641,7 +20641,7 @@ struct BGSInventoryItem
     {
     public:
         StackDataWriteFunctor() : bShouldSplitStacks(false), bTransferEquippedToSplitStack(false) {}
-        virtual void WriteDataImpl(TESBoundObject* apObject, InventoryStack* apStack);
+        virtual void WriteDataImpl(TESBoundObject* apObject, Stack* apStack);
 
         bool bShouldSplitStacks;
         bool bTransferEquippedToSplitStack;
@@ -20650,11 +20650,11 @@ struct BGSInventoryItem
     class ClearEquipFlagsFunctor : public StackDataWriteFunctor
     {
     public:
-        virtual void WriteDataImpl(TESBoundObject* apObject, InventoryStack* apStack);
+        virtual void WriteDataImpl(TESBoundObject* apObject, Stack* apStack);
     };
 
     TESBoundObject* pObject;
-    InventoryStack* spStackData;
+    Stack* spStackData;
 
     void MergeStacks();
 
@@ -20670,20 +20670,20 @@ struct CompletelyRemoveWornFunctor
 extern "C" TBO_InstanceData* ExtraDataList_GetInstanceData(ExtraDataList* list);
 extern "C" void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* result, TESForm* object, TBO_InstanceData* instanceData);
 extern "C" const BGSEquipSlot* BGSEquipType_GetEquipSlot_uint(const BGSObjectInstance& object, uint32_t index);
-extern "C" void BGSInventoryItem_StackDataWriteFunctor_WriteData(BGSInventoryItem::StackDataWriteFunctor* functor, TESBoundObject* object, InventoryStack* stack);
+extern "C" void BGSInventoryItem_StackDataWriteFunctor_WriteData(BGSInventoryItem::StackDataWriteFunctor* functor, TESBoundObject* object, Stack* stack);
 
 // src: PC_PDB_2019 0x140424370
 template <>
 void BGSInventoryItem::Unequip<CompletelyRemoveWornFunctor>(CompletelyRemoveWornFunctor& arPostProcessFunc)
 {
-    InventoryStack* stack = spStackData;
+    Stack* stack = spStackData;
     while (stack)
     {
-        if (stack->flags & 7)
+        if (stack->usFlags & 7)
         {
             TESForm* itemObject = (TESForm*)pObject;
             BGSObjectInstance object;
-            BGSObjectInstance_ctor_TESForm(&object, itemObject, ExtraDataList_GetInstanceData(stack->extraData));
+            BGSObjectInstance_ctor_TESForm(&object, itemObject, ExtraDataList_GetInstanceData(stack->spExtra));
             BGSInventoryEquipSlots equipSlots = stack->GetEquipSlots();
             for (unsigned int i = 0; i < 3; ++i)
             {
@@ -20712,7 +20712,7 @@ void BGSInventoryItem::Unequip<CompletelyRemoveWornFunctor>(CompletelyRemoveWorn
             if (shared && _InterlockedDecrement(&shared->refCount) == 0)
                 delete shared;
         }
-        stack = stack->next;
+        stack = stack->spNextStack;
     }
 
     MergeStacks();
@@ -20726,11 +20726,11 @@ struct hkVector4
     __m128 m_quad;
 };
 
-struct hkTransform
+struct hkTransformf
 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
+    hkVector4 m_rotation;
+    hkVector4 m_rotation_m_col1;
+    hkVector4 m_rotation_m_col2;
     hkVector4 m_translation;
 };
 
@@ -20765,17 +20765,17 @@ public:
 };
 
 void hknpClosestPointFuncs_compoundVsShape_TESObjectREFR(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
-                   const QueryFilterData* queryFilterData, void* targetShape, hkTransform* queryToTarget, bool flipped,
+                   const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
 void hknpClosestPointFuncs_getClosestPointsFlipped_TESObjectREFR(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransform* queryToTarget,
+                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
                    bool flipped, hknpCollisionQueryCollector* collector)
 {
-    hkTransform targetToQuery;
-    __m128 c0 = queryToTarget->m_col0.m_quad;
-    __m128 c1 = queryToTarget->m_col1.m_quad;
-    __m128 c2 = queryToTarget->m_col2.m_quad;
+    hkTransformf targetToQuery;
+    __m128 c0 = queryToTarget->m_rotation.m_quad;
+    __m128 c1 = queryToTarget->m_rotation_m_col1.m_quad;
+    __m128 c2 = queryToTarget->m_rotation_m_col2.m_quad;
     __m128 lo = _mm_unpacklo_ps(c0, c1);
     __m128 hi = _mm_unpackhi_ps(c0, c1);
     c0 = _mm_movelh_ps(lo, c2);
@@ -20783,9 +20783,9 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_TESObjectREFR(CollisionDetect
     c1 = _mm_movehl_ps(c0, lo);
     c1 = _mm_shuffle_ps(c1, c2, _MM_SHUFFLE(3, 1, 1, 0));
     c2 = hi;
-    targetToQuery.m_col0.m_quad = c0;
-    targetToQuery.m_col1.m_quad = c1;
-    targetToQuery.m_col2.m_quad = c2;
+    targetToQuery.m_rotation.m_quad = c0;
+    targetToQuery.m_rotation_m_col1.m_quad = c1;
+    targetToQuery.m_rotation_m_col2.m_quad = c2;
 
     __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0));
     __m128 t = _mm_xor_ps(queryToTarget->m_translation.m_quad, signMask);
@@ -21839,46 +21839,46 @@ BGSDecalGroup::BGSDecalGroup(bool permanent, bool skinned) : permanent(permanent
 
 // @f4 0x140425630
 namespace ns_BGSHavokSaveData_ctor {
-struct Object;
+struct BGSHavokSaveData;
 
-struct Object
+struct BGSHavokSaveData
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* TraversedCollisionObjectsA_pHead; // +0x8
+    void* TraversedCollisionObjectsA_ppTail; // +0x10
+    void* TraversedCollisionObjectsA_pCurr; // +0x18
     void* __restrict m20; // +0x20
-    void* m28; // +0x28
-    void* m30; // +0x30
-    uint32_t m38; // +0x38
+    void* TraversedCollisionObjectsA_pCurrAddPos; // +0x28
+    void* TraversedCollisionObjectsA_pCurrHeadPos; // +0x30
+    uint32_t TraversedCollisionObjectsA_Size; // +0x38
     char pad3c[0x4];
-    void* m40; // +0x40
-    void* m48; // +0x48
+    void* pRef; // +0x40
+    void* pObj3D; // +0x48
     void* __restrict m50; // +0x50
-    void* m58; // +0x58
+    void* pSaveLoadBuffer; // +0x58
     void* m60; // +0x60
     void* m68; // +0x68
-    char m70; // +0x70
+    char Flags; // +0x70
 };
 
 void BSTObjectArenaScrapAllocBase_ctor(void*) throw();
-void* BGSHavokSaveData_ctor(Object* apArg1)
+void* BGSHavokSaveData_ctor(BGSHavokSaveData* apArg1)
 {
     BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    apArg1->m8 = 0;
-    (&apArg1->m18)[0] = 0;
+    apArg1->TraversedCollisionObjectsA_pHead = 0;
+    (&apArg1->TraversedCollisionObjectsA_pCurr)[0] = 0;
     (&apArg1->m20)[0] = 0;
-    (&apArg1->m28)[0] = 0;
-    (&apArg1->m30)[0] = 0;
-    (&apArg1->m38)[0] = 0;
-    (&apArg1->m10)[0] = &apArg1->m8;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
+    (&apArg1->TraversedCollisionObjectsA_pCurrAddPos)[0] = 0;
+    (&apArg1->TraversedCollisionObjectsA_pCurrHeadPos)[0] = 0;
+    (&apArg1->TraversedCollisionObjectsA_Size)[0] = 0;
+    (&apArg1->TraversedCollisionObjectsA_ppTail)[0] = &apArg1->TraversedCollisionObjectsA_pHead;
+    apArg1->pRef = 0;
+    apArg1->pObj3D = 0;
     apArg1->m50 = 0;
-    apArg1->m58 = 0;
+    apArg1->pSaveLoadBuffer = 0;
     apArg1->m60 = 0;
     apArg1->m68 = 0;
-    apArg1->m70 = 0;
+    apArg1->Flags = 0;
     return apArg1;
 }
 }   // namespace ns_BGSHavokSaveData_ctor
@@ -21905,26 +21905,26 @@ namespace ns_BGSInventoryList_CanUnequipObjectFunctor_ctor {
 extern "C" void BGSObjectInstance_ctor(void* aSelf, void* a2);
 
 // The value passed by value.  src: reasoned name
-struct IntRef
+struct BGSInventoryEquipSlotIndex
 {
-    int m_iValue;
+    int uiSlotIndex;
 };
 
 // The object being initialised.  src: reasoned name
-struct Self
+struct CanUnequipObjectFunctor
 {
     char pad000[0x10];
-    int m_i10;             // 0x10
-    unsigned char m_uc14;  // 0x14
+    int SlotIndex;             // 0x10
+    unsigned char bOK;  // 0x14
 };
 
 // Initialises the object and marks it ready.
 // src: reasoned name
-Self* BGSInventoryList_CanUnequipObjectFunctor_ctor(Self* self, void* arObject, IntRef aSlotIndex)
+CanUnequipObjectFunctor* BGSInventoryList_CanUnequipObjectFunctor_ctor(CanUnequipObjectFunctor* self, void* arObject, BGSInventoryEquipSlotIndex aSlotIndex)
 {
     BGSObjectInstance_ctor(self, arObject);
-    self->m_i10 = aSlotIndex.m_iValue;
-    self->m_uc14 = 1;
+    self->SlotIndex = aSlotIndex.uiSlotIndex;
+    self->bOK = 1;
     return self;
 }
 }   // namespace ns_BGSInventoryList_CanUnequipObjectFunctor_ctor
@@ -21933,54 +21933,54 @@ Self* BGSInventoryList_CanUnequipObjectFunctor_ctor(Self* self, void* arObject, 
 namespace ns_CurrentPlaneCollector_ctor {
 void* BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct RefCountedTarget
+struct NiAVObject
 {
     char pad00[0x08];
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Holder
+struct CurrentPlaneCollector
 {
-    void* data;
-    void** items;
-    uint32_t count;
+    void* PlanesA_pScrapHeap;
+    void** PlanesA_pBuffer;
+    uint32_t PlanesA_uiAllocSize;
     uint32_t unk14;
     BSTArrayBase base;
-    RefCountedTarget* target;
+    NiAVObject* spRoot;
 };
 
-Holder* CurrentPlaneCollector_ctor(Holder* self, RefCountedTarget* target)
+CurrentPlaneCollector* CurrentPlaneCollector_ctor(CurrentPlaneCollector* self, NiAVObject* target)
 {
-    self->data = 0;
-    self->items = 0;
-    self->count = 0;
+    self->PlanesA_pScrapHeap = 0;
+    self->PlanesA_pBuffer = 0;
+    self->PlanesA_uiAllocSize = 0;
     BSTArrayBase_ctor(&self->base);
-    self->target = target;
+    self->spRoot = target;
     if (target != 0)
-        _InterlockedIncrement(&target->refCount);
+        _InterlockedIncrement(&target->m_uiRefCount);
     return self;
 }
 }   // namespace ns_CurrentPlaneCollector_ctor
 
 // @f4 0x1404259b0
 namespace ns_FindEquippedObjectFunctor_ctor {
-struct Object;
+struct FindEquippedObjectFunctor;
 
-struct Object
+struct FindEquippedObjectFunctor
 {
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
+	unsigned __int64 pObject;
+	unsigned int eBodyPart;
+	unsigned int eFormType;
 	Member10_Object k10;
 };
 
 void BGSObjectInstance_ctor_TESForm(void*, unsigned int, unsigned int);
 
-Object* FindEquippedObjectFunctor_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned int auiArg3)
+FindEquippedObjectFunctor* FindEquippedObjectFunctor_ctor(FindEquippedObjectFunctor* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned int auiArg3)
 {
-	apThis->u0 = auiArg1;
-	apThis->u8 = (unsigned int)auiArg2;
-	apThis->uc = (unsigned int)auiArg3;
+	apThis->pObject = auiArg1;
+	apThis->eBodyPart = (unsigned int)auiArg2;
+	apThis->eFormType = (unsigned int)auiArg3;
 	BGSObjectInstance_ctor_TESForm(&apThis->k10, 0, 0);
 	return apThis;
 }
@@ -22068,23 +22068,23 @@ extern "C" void* InventoryScoringFunctor_vftable;
 extern "C" void* GetBestLightFunctor_vftable;
 extern "C" void BGSObjectInstance_ctor_TESForm(void* self, uint64_t a, uint64_t b);
 
-struct GetBestLightFunctor_ctor_Struct {
+struct GetBestLightFunctor {
     void* vtable;
-    void* unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
+    void* pUser;
+    uint64_t BestCandidate_pObject;
+    uint64_t BestCandidate_spInstanceData;
+    uint32_t uiBestCandidateCount;
+    uint32_t fBestScore;
 };
 
-extern "C" GetBestLightFunctor_ctor_Struct* GetBestLightFunctor_ctor(GetBestLightFunctor_ctor_Struct* self, void* arg)
+extern "C" GetBestLightFunctor* GetBestLightFunctor_ctor(GetBestLightFunctor* self, void* arg)
 {
-    self->unk08 = arg;
+    self->pUser = arg;
     self->vtable = &InventoryScoringFunctor_vftable;
     BGSObjectInstance_ctor_TESForm(reinterpret_cast<uint8_t*>(self) + 0x10, 0, 0);
-    self->unk20 = 0;
+    self->uiBestCandidateCount = 0;
     self->vtable = &GetBestLightFunctor_vftable;
-    self->unk24 = 0xFF7FFFFF;
+    self->fBestScore = 0xFF7FFFFF;
     return self;
 }
 }   // namespace ns_GetBestLightFunctor_ctor
@@ -22193,32 +22193,32 @@ TESObjectREFR::HandleOutfitItemsFunctor::HandleOutfitItemsFunctor(unsigned int a
 
 // @f4 0x140425dd0
 namespace ns_InventoryScoringFunctor_ctor {
-struct Object;
+struct InventoryScoringFunctor;
 
-struct Member10_Object
+struct BGSObjectInstance
 {
 	char data[0x10];
 };
 
-struct Object
+struct InventoryScoringFunctor
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	Member10_Object k10;
-	unsigned int u20;
-	unsigned int u24;
+	unsigned __int64 pUser;
+	BGSObjectInstance BestCandidate;
+	unsigned int uiBestCandidateCount;
+	unsigned int fBestScore;
 };
 
 extern void* InventoryScoringFunctor_vftable[];
 void BGSObjectInstance_ctor_TESForm(void*, unsigned int, unsigned int);
 
-Object* InventoryScoringFunctor_ctor(Object* apThis, unsigned __int64 auiArg1)
+InventoryScoringFunctor* InventoryScoringFunctor_ctor(InventoryScoringFunctor* apThis, unsigned __int64 auiArg1)
 {
-	apThis->u8 = auiArg1;
+	apThis->pUser = auiArg1;
 	apThis->pVtable = InventoryScoringFunctor_vftable;
-	BGSObjectInstance_ctor_TESForm(&apThis->k10, 0, 0);
-	apThis->u20 = 0;
-	apThis->u24 = 0xff7fffff;
+	BGSObjectInstance_ctor_TESForm(&apThis->BestCandidate, 0, 0);
+	apThis->uiBestCandidateCount = 0;
+	apThis->fBestScore = 0xff7fffff;
 	return apThis;
 }
 }   // namespace ns_InventoryScoringFunctor_ctor
@@ -22528,16 +22528,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 // Shared heap block whose first field is its reference count.
-struct SharedBlock
+struct RefrLoopingSoundEntry
 {
-    long refCount;
+    long uiRefCount;
 };
 
 // Holder of a reference to a shared block.
 struct SharedBlockHolder
 {
     uint64_t header;
-    SharedBlock* block;  // 0x08
+    RefrLoopingSoundEntry* block;  // 0x08
 
     void HandleDetail_AsKeyStorage_dtor_RefrAudioUtils();
 };
@@ -22545,8 +22545,8 @@ struct SharedBlockHolder
 // Drops the reference; the last one returns the block to the game heap.
 void SharedBlockHolder::HandleDetail_AsKeyStorage_dtor_RefrAudioUtils()
 {
-    SharedBlock* shared = block;
-    if (shared && _InterlockedDecrement(&shared->refCount) == 0)
+    RefrLoopingSoundEntry* shared = block;
+    if (shared && _InterlockedDecrement(&shared->uiRefCount) == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

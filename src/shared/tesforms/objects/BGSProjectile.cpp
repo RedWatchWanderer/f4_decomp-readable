@@ -160,22 +160,22 @@ uint32_t Callback::BGSProjectile_lambda_8070c6ed_operator_call(void* a_key, Item
 
 // @f4 0x1402f9850
 namespace ns_BGSProjectileData_LoadFrom {
-struct SavedRecordReader {
-    const unsigned char* bufferStart;
+struct ScrapStreamer {
+    const unsigned char* BufferA;
     const unsigned char* bufferEnd;
-    const unsigned char* cursor;
-    uint16_t version;
+    const unsigned char* pLoc;
+    uint16_t usVersion;
 
     void ReadBytes(void* buffer, uint32_t size) {
         unsigned char* destination = static_cast<unsigned char*>(buffer);
         for (uint32_t index = 0; index < size; ++index) {
-            destination[index] = *cursor;
-            ++cursor;
+            destination[index] = *pLoc;
+            ++pLoc;
         }
     }
 };
 
-struct SavedRecord {
+struct BGSProjectileData {
     uint32_t headerWords[4];
     uint64_t headerForms[2];
     uint32_t typeWords[2];
@@ -184,12 +184,12 @@ struct SavedRecord {
     uint64_t attributeForms[3];
     uint32_t stateWords[4];
     uint64_t stateForms[3];
-    unsigned char flags;
+    unsigned char ucTracerFrequency;
 
-    void BGSProjectileData_LoadFrom(SavedRecordReader* reader);
+    void BGSProjectileData_LoadFrom(ScrapStreamer* reader);
 };
 
-void SavedRecord::BGSProjectileData_LoadFrom(SavedRecordReader* reader) {
+void BGSProjectileData::BGSProjectileData_LoadFrom(ScrapStreamer* reader) {
     uint32_t headerFormID1 = 0;
     uint32_t headerFormID2 = 0;
     uint32_t typeFormID1 = 0;
@@ -223,8 +223,8 @@ void SavedRecord::BGSProjectileData_LoadFrom(SavedRecordReader* reader) {
     reader->ReadBytes(&stateWords[3], 4);
     reader->ReadBytes(&stateFormID1, 4);
     reader->ReadBytes(&stateFormID2, 4);
-    reader->ReadBytes(&flags, 1);
-    if (reader->version >= 64)
+    reader->ReadBytes(&ucTracerFrequency, 1);
+    if (reader->usVersion >= 64)
         reader->ReadBytes(&stateFormID3, 4);
 
     headerForms[0] = headerFormID1;
@@ -375,9 +375,9 @@ struct ContextSave
     uint32_t old;
 };
 
-struct ScrapBuffer
+struct AutoScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
 struct ChunkStream
@@ -417,35 +417,35 @@ struct ProjectileDataOld
     uint64_t q80;
 };
 
-struct ProjectileData
+struct BGSProjectileData
 {
-    uint32_t flags;              // +0x00
-    float    f04;
-    float    f08;
-    float    f0c;
-    uint64_t q10;
-    uint64_t q18;
-    float    f20;
-    float    f24;
-    uint64_t q28;
-    uint64_t q30;
-    float    f38;
-    float    f3c;
-    float    f40;
-    uint64_t q48;
-    uint64_t q50;
-    uint64_t q58;
-    float    f60;
-    float    f64;
-    float    f68;
-    float    f6c;
-    uint64_t q70;
-    uint64_t q78;
-    uint64_t q80;
-    uint8_t  count;              // +0x88
+    uint32_t iFlags;              // +0x00
+    float    fGravity;
+    float    fSpeed;
+    float    fRange;
+    uint64_t pLight;
+    uint64_t pMuzzleFlashLight;
+    float    fExplosionProximity;
+    float    fExplosionTimer;
+    uint64_t pExplosionType;
+    uint64_t pActiveSoundLoop;
+    float    fMuzzleFlashDuration;
+    float    fFadeOutTime;
+    float    fForce;
+    uint64_t pCountdownSound;
+    uint64_t pDeactivateSound;
+    uint64_t pDefaultWeaponSource;
+    float    fConeSpread;
+    float    fCollisionRadius;
+    float    fLifetime;
+    float    fRelaunchInterval;
+    uint64_t pDecalData;
+    uint64_t pCollisionLayer;
+    uint64_t pVATSProjectile;
+    uint8_t  ucTracerFrequency;              // +0x88
 };
 
-class ProjectileModel
+class TESModel
 {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
@@ -476,8 +476,8 @@ public:
     uint8_t  fullName[0x10];     // +0x68
     uint8_t  model[0x38];        // +0x78
     uint8_t  destructible[0x10]; // +0xb0
-    ProjectileData data;         // +0xc0
-    ProjectileModel muzzleFlash; // +0x150
+    BGSProjectileData data;         // +0xc0
+    TESModel muzzleFlash; // +0x150
     uint64_t unk158[5];
     uint32_t soundLevel;         // +0x180
 };
@@ -492,16 +492,16 @@ void    TESFile_GetChunkData_char(TESFile* file, char* buffer);
 void    TESForm_LoadData(BGSProjectile* form, TESFile* file, void* buffer, uint32_t size);
 void    TESForm_LoadVMData(BGSProjectile* form, TESFile* file);
 void    TESForm_LoadSoundTagComponent(BGSProjectile* form, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint64_t size, uint32_t align);
-void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint64_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 void    TESFullName_LoadFullNameChunk(void* fullName, TESFile* file);
 void    TESModel_LoadModelChunk(void* model, TESFile* file);
-void    TESModel_LoadModelChildDataChunk(ProjectileModel* model, TESFile* file);
+void    TESModel_LoadModelChildDataChunk(TESModel* model, TESFile* file);
 void    BGSDestructibleObjectForm_LoadChunk(void* destructible, TESFile* file);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    BSStreamer_ScrapAllocator_Allocate(ChunkStream* stream);
 void    BSStreamer_ScrapAllocator_Free(ChunkStream* stream);
-void    BGSProjectileData_LoadFrom(ProjectileData* data, ChunkStream* stream);
+void    BGSProjectileData_LoadFrom(BGSProjectileData* data, ChunkStream* stream);
 
 bool BGSProjectile::Load(TESFile* file)
 {
@@ -518,29 +518,29 @@ bool BGSProjectile::Load(TESFile* file)
                 if (file->version < 0x2f) {
                     ProjectileDataOld old;
                     TESForm_LoadData(this, file, &old, 0x88);
-                    data.flags = old.flags;
-                    data.f04 = old.f04;
-                    data.f08 = old.f08;
-                    data.f0c = old.f0c;
-                    data.q10 = old.q10;
-                    data.q18 = old.q18;
-                    data.f20 = old.f24;
-                    data.f24 = old.f28;
-                    data.q28 = old.q30;
-                    data.q30 = old.q38;
-                    data.f38 = old.f40;
-                    data.f3c = old.f44;
-                    data.f40 = old.f48;
-                    data.q48 = old.q50;
-                    data.q50 = old.q58;
-                    data.q58 = old.q60;
-                    data.f60 = old.f68;
-                    data.f64 = old.f6c;
-                    data.f68 = old.f70;
-                    data.f6c = old.f74;
-                    data.q70 = old.q78;
-                    data.q78 = old.q80;
-                    data.count = old.rate > 0.0f ? (uint8_t)(1.0f / old.rate) : 0;
+                    data.iFlags = old.flags;
+                    data.fGravity = old.f04;
+                    data.fSpeed = old.f08;
+                    data.fRange = old.f0c;
+                    data.pLight = old.q10;
+                    data.pMuzzleFlashLight = old.q18;
+                    data.fExplosionProximity = old.f24;
+                    data.fExplosionTimer = old.f28;
+                    data.pExplosionType = old.q30;
+                    data.pActiveSoundLoop = old.q38;
+                    data.fMuzzleFlashDuration = old.f40;
+                    data.fFadeOutTime = old.f44;
+                    data.fForce = old.f48;
+                    data.pCountdownSound = old.q50;
+                    data.pDeactivateSound = old.q58;
+                    data.pDefaultWeaponSource = old.q60;
+                    data.fConeSpread = old.f68;
+                    data.fCollisionRadius = old.f6c;
+                    data.fLifetime = old.f70;
+                    data.fRelaunchInterval = old.f74;
+                    data.pDecalData = old.q78;
+                    data.pCollisionLayer = old.q80;
+                    data.ucTracerFrequency = old.rate > 0.0f ? (uint8_t)(1.0f / old.rate) : 0;
                 } else if (file->version < 0x3e) {
                     TESForm_LoadData(this, file, &data, 0x90);
                 } else {
@@ -555,9 +555,9 @@ bool BGSProjectile::Load(TESFile* file)
                 {
                     uint32_t size = file->chunkSize;
                     if (size) {
-                        ScrapBuffer buffer;
+                        AutoScrapBuffer buffer;
                         MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, 8);
-                        char* text = buffer.data;
+                        char* text = buffer.pPtr;
                         TESFile_GetChunkData_char(file, text);
                         muzzleFlash.SetModel(text);
                         MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -570,9 +570,9 @@ bool BGSProjectile::Load(TESFile* file)
             case 'DIDE':
                 {
                     ContextSave context(0x62);
-                    ScrapBuffer buffer;
+                    AutoScrapBuffer buffer;
                     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-                    char* text = buffer.data;
+                    char* text = buffer.pPtr;
                     TESFile_GetChunkData_uint(file, text, file->chunkSize);
                     SetFormEditorID(text);
                     MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -721,24 +721,24 @@ void BGSProjectile::InitItemImpl() {
 
 // @f4 0x1402faa10
 namespace ns_BGSProjectile_ClearData {
-struct Base {
+struct TESModel {
     virtual void a0();
     virtual void a1();
     virtual void a2();
     virtual void target();
 };
-struct Obj {
+struct BGSProjectile {
     char m_pad_0[0x150];
-    Base m_base;
+    TESModel MuzzleFlashModel;
 };
 
-void BGSProjectile_ClearData(Obj* self) { self->m_base.target(); }
+void BGSProjectile_ClearData(BGSProjectile* self) { self->MuzzleFlashModel.target(); }
 }   // namespace ns_BGSProjectile_ClearData
 
 // @f4 0x1402faa30
 namespace ns_BGSProjectile_Clone3D {
 struct Object;
-struct Object2;
+struct NiAVObject;
 struct BGSProjectile;
 struct TESObjectREFR;
 struct Object5;
@@ -746,10 +746,10 @@ struct Object6;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    NiAVObject* m0; // +0x0
 };
 
-struct Object2
+struct NiAVObject
 {
     virtual void vf0();
     virtual void* vf1(void*, Object*, unsigned char);
@@ -758,7 +758,7 @@ struct Object2
     virtual void vf4();
     virtual void vf5();
     virtual Object6* vf6();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0xfc];
     int m108; // +0x108
 };
@@ -1086,7 +1086,7 @@ void* TESBoundObject_CloneLoadedGraphics(void*, void*, void*, Object*, unsigned 
 
 void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Object* arsp3d, unsigned char aDeepCopy)
 {
-    Object2* value;
+    NiAVObject* value;
     void* result;
     void* result2;
     unsigned char result3;
@@ -1098,7 +1098,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ob
     {
         value = arsp3d->m0;
         arsp3d->m0 = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             result = value->vf1(apRequester, arsp3d, aDeepCopy);
@@ -1175,17 +1175,17 @@ void* BGSProjectile_GetRicochetSound()
 namespace ns_BGSProjectile_GetRelaunchInterval {
 extern float fDefaultRelaunchInterval_uValue_str; // the default value
 
-struct BGSProjectile_GetRelaunchInterval_Object
+struct BGSProjectile
 {
     uint8_t unk000[0x12c];
-    float   value; // 0x12c
+    float   Data_fRelaunchInterval; // 0x12c
 };
 
 // Reasoned: the object's value, or the default without an object.
-float BGSProjectile_GetRelaunchInterval(const BGSProjectile_GetRelaunchInterval_Object* object)
+float BGSProjectile_GetRelaunchInterval(const BGSProjectile* object)
 {
     if (object)
-        return object->value;
+        return object->Data_fRelaunchInterval;
     return fDefaultRelaunchInterval_uValue_str;
 }
 }   // namespace ns_BGSProjectile_GetRelaunchInterval
@@ -1264,15 +1264,15 @@ void BGSProjectile_SetFlag_Object::BGSProjectile_SetFlag(uint32_t mask, bool on)
 
 // @f4 0x1402fac60
 namespace ns_BGSProjectile_GetProjectileRefFormType {
-struct Object
+struct BGSProjectile
 {
     uint8_t unk00[0xc0];
-    uint32_t flags;
+    uint32_t Data_iFlags;
 };
 
-int BGSProjectile_GetProjectileRefFormType(Object* object)
+int BGSProjectile_GetProjectileRefFormType(BGSProjectile* object)
 {
-    int value = object->flags & 0x7f0000;
+    int value = object->Data_iFlags & 0x7f0000;
     int result;
 
     switch (value)
@@ -1328,19 +1328,19 @@ unsigned char BGSProjectile_UsesCollisionRadius(unsigned int auiArg0)
 
 // @f4 0x1402fad10
 namespace ns_BGSProjectile_GetSoundLevelValue {
-struct Object;
+struct BGSProjectile;
 
-struct Object
+struct BGSProjectile
 {
 	char pad00[0x180];
-	unsigned int u180;
+	unsigned int eSoundLevel;
 };
 
 void AiFormulas_GetSoundLevelValue(unsigned int, float);
 
-void BGSProjectile_GetSoundLevelValue(Object* apThis)
+void BGSProjectile_GetSoundLevelValue(BGSProjectile* apThis)
 {
-	AiFormulas_GetSoundLevelValue(apThis->u180, 1.0f);
+	AiFormulas_GetSoundLevelValue(apThis->eSoundLevel, 1.0f);
 }
 }   // namespace ns_BGSProjectile_GetSoundLevelValue
 
@@ -2103,7 +2103,7 @@ bool BGSProjectile_GetHasExplosion_Object::BGSProjectile_GetHasExplosion() const
 
 // @f4 0x1402fbb40
 namespace ns_BGSProjectile_GetHitScan {
-struct Record
+struct BGSProjectile
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -2131,7 +2131,7 @@ struct Record
     unsigned char unk17;
     unsigned char unk18;
     unsigned char unk19;
-    unsigned char unk1a;
+    unsigned char cFormType;
     unsigned char unk1b;
     unsigned char unk1c;
     unsigned char unk1d;
@@ -2265,11 +2265,11 @@ struct Record
     unsigned char unk9d;
     unsigned char unk9e;
     unsigned char unk9f;
-    unsigned char unka0;
-    unsigned char unka1;
-    unsigned char unka2;
-    unsigned char unka3;
-    unsigned char unka4;
+    unsigned char uiNumTextures;
+    unsigned char uiNumTexturesSRGB;
+    unsigned char uiNumAddons;
+    unsigned char NumMaterials;
+    unsigned char cFlags;
     unsigned char unka5;
     unsigned char unka6;
     unsigned char unka7;
@@ -2299,7 +2299,7 @@ struct Record
     unsigned char unkbf;
     bool flag : 1;
 };
-bool BGSProjectile_GetHitScan(const Record* record)
+bool BGSProjectile_GetHitScan(const BGSProjectile* record)
 {
     return record->flag;
 }
@@ -2307,27 +2307,27 @@ bool BGSProjectile_GetHitScan(const Record* record)
 
 // @f4 0x1402fbb50
 namespace ns_TESObjectWEAP_GetNumProjectiles {
-struct Arg1;
-struct Type1_98;
-struct Object;
+struct InstanceData;
+struct RangedData;
+struct TESObjectWEAP;
 struct Type3_230;
 
-struct Arg1
+struct InstanceData
 {
 	char pad00[0x98];
-	Type1_98* p98;
+	RangedData* pRangedData;
 };
 
-struct Type1_98
+struct RangedData
 {
 	char pad00[0x2c];
-	unsigned char u2c;
+	unsigned char cNumProjectiles;
 };
 
-struct Object
+struct TESObjectWEAP
 {
 	char pad00[0x230];
-	Type3_230* p230;
+	Type3_230* WeaponData_pRangedData;
 };
 
 struct Type3_230
@@ -2338,19 +2338,19 @@ struct Type3_230
 
 extern unsigned char TESObjectWEAP_ucDefaultNumProjectiles;
 
-unsigned int TESObjectWEAP_GetNumProjectiles(Object* apThis, Arg1* apArg1)
+unsigned int TESObjectWEAP_GetNumProjectiles(TESObjectWEAP* apThis, InstanceData* apArg1)
 {
 	if (apArg1)
 	{
-	Type1_98* p982 = apArg1->p98;
+	RangedData* p982 = apArg1->pRangedData;
 	if (p982)
 	{
-	return p982->u2c;
+	return p982->cNumProjectiles;
 	}
 	}
-	if (apThis->p230)
+	if (apThis->WeaponData_pRangedData)
 	{
-	return apThis->p230->u2c;
+	return apThis->WeaponData_pRangedData->u2c;
 	}
 	return TESObjectWEAP_ucDefaultNumProjectiles;
 }
@@ -2392,49 +2392,49 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObject
 
 // @f4 0x1402fbbb0
 namespace ns_BGSProjectile_GetPassThroughSmTransp {
-struct Record
+struct BGSProjectile
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
     unsigned __int64 unk30;
-    unsigned __int64 unk38;
+    unsigned __int64 ObjectTemplate_ItemA_pBuffer;
     unsigned __int64 unk40;
     unsigned __int64 unk48;
     unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
+    unsigned __int64 PreviewTransform_pTransform;
+    unsigned __int64 SoundTagComponent;
     unsigned __int64 unk68;
-    unsigned __int64 unk70;
+    unsigned __int64 strFullName;
     unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
+    unsigned __int64 cModel;
+    unsigned __int64 pTexturesA;
+    unsigned __int64 pMaterialsA;
+    unsigned __int64 pAddonsA;
     unsigned __int64 unka0;
     unsigned __int64 unka8;
     unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned int flags;
+    unsigned __int64 pData;
+    unsigned int Data_iFlags;
 };
-unsigned char BGSProjectile_GetPassThroughSmTransp(const Record* record)
+unsigned char BGSProjectile_GetPassThroughSmTransp(const BGSProjectile* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 9);
+    unsigned char bits = static_cast<unsigned char>(record->Data_iFlags >> 9);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSProjectile_GetPassThroughSmTransp
 
 // @f4 0x1402fbbc0
 namespace ns_BGSProjectile_GetSoundLevel {
-struct Obj {
+struct BGSProjectile {
     char m_pad[0x180];
-    int m_value;
+    int eSoundLevel;
 };
 
-int BGSProjectile_GetSoundLevel(Obj* self) { return self->m_value; }
+int BGSProjectile_GetSoundLevel(BGSProjectile* self) { return self->eSoundLevel; }
 }   // namespace ns_BGSProjectile_GetSoundLevel
 
 // @f4 0x1402fbbd0
@@ -2446,12 +2446,12 @@ bool Projectile_IsFlagSet(char* self, uint64_t mask)
 
 // @f4 0x1402fbbe0
 namespace ns_Projectile_QAmmoSource {
-struct Obj {
+struct Projectile {
     char m_pad_0x0[0x248];
-    void* m_value;
+    void* pAmmoSource;
 };
 
-void* Projectile_QAmmoSource(Obj* self) { return self->m_value; }
+void* Projectile_QAmmoSource(Projectile* self) { return self->pAmmoSource; }
 }   // namespace ns_Projectile_QAmmoSource
 
 // @f4 0x1402fbbf0
@@ -2480,42 +2480,42 @@ uintptr_t BGSProjectile_QCollisionLayer(const void* record)
 
 // @f4 0x1402fbc10
 namespace ns_BGSProjectile_QRelaunchInterval {
-struct Obj {
+struct BGSProjectile {
     char m_pad_0x0[0x12c];
-    float m_value;
+    float Data_fRelaunchInterval;
 };
 
-float BGSProjectile_QRelaunchInterval(Obj* self) { return self->m_value; }
+float BGSProjectile_QRelaunchInterval(BGSProjectile* self) { return self->Data_fRelaunchInterval; }
 }   // namespace ns_BGSProjectile_QRelaunchInterval
 
 // @f4 0x1402fbc20
 namespace ns_Projectile_QSpell {
-struct Obj {
+struct Projectile {
     char m_pad_0x0[0x1c8];
-    void* m_value;
+    void* pSpell;
 };
 
-void* Projectile_QSpell(Obj* self) { return self->m_value; }
+void* Projectile_QSpell(Projectile* self) { return self->pSpell; }
 }   // namespace ns_Projectile_QSpell
 
 // @f4 0x1402fbc30
 namespace ns_Projectile_SetClonePoolKey {
-struct Obj {
+struct Projectile {
     char m_pad_0x0[0x210];
-    void* m_value;
+    void* pClonePoolKey;
 };
 
-void Projectile_SetClonePoolKey(Obj* self, void* v) { self->m_value = v; }
+void Projectile_SetClonePoolKey(Projectile* self, void* v) { self->pClonePoolKey = v; }
 }   // namespace ns_Projectile_SetClonePoolKey
 
 // @f4 0x1402fbc40
 namespace ns_BGSProjectile_SetExplosion {
-struct Obj {
+struct BGSProjectile {
     char m_pad_0x0[0xe8];
-    void* m_value;
+    void* Data_pExplosionType;
 };
 
-void BGSProjectile_SetExplosion(Obj* self, void* v) { self->m_value = v; }
+void BGSProjectile_SetExplosion(BGSProjectile* self, void* v) { self->Data_pExplosionType = v; }
 }   // namespace ns_BGSProjectile_SetExplosion
 
 // @f4 0x1429c22e0

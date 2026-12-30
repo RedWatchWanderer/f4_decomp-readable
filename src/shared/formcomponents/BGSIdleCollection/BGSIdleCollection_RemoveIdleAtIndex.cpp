@@ -33,39 +33,39 @@ struct Unknown_ContextScope {
 
 class Unknown_Item;
 
-class Unknown {
+class BGSIdleCollection {
 public:
     void* unk00;
-    uint8_t unk08;
-    uint8_t unk09;
-    Unknown_Item** unk10;
+    uint8_t cIdleFlags;
+    uint8_t cIdleCount;
+    Unknown_Item** pIdleArray;
 
     void BGSIdleCollection_RemoveIdleAtIndex(uint32_t index);
 };
 
 // Removes the entry at index from the pointer array, reallocating the array one smaller.
-void Unknown::BGSIdleCollection_RemoveIdleAtIndex(uint32_t index)
+void BGSIdleCollection::BGSIdleCollection_RemoveIdleAtIndex(uint32_t index)
 {
     Unknown_ContextScope context(0x62);
-    if (index < unk09) {
-        if (unk09 == 1) {
-            Unknown_Item** old = unk10;
-            unk09 = 0;
+    if (index < cIdleCount) {
+        if (cIdleCount == 1) {
+            Unknown_Item** old = pIdleArray;
+            cIdleCount = 0;
             operator delete[](old, MemoryManager_Instance_cbuffer);
-            unk10 = nullptr;
+            pIdleArray = nullptr;
         } else {
-            --unk09;
-            Unknown_Item** items = new (MemoryManager_Instance_cbuffer) Unknown_Item*[unk09];
+            --cIdleCount;
+            Unknown_Item** items = new (MemoryManager_Instance_cbuffer) Unknown_Item*[cIdleCount];
             int32_t before = index;
             if (before > 0) {
-                memcpy(items, unk10, before * sizeof(Unknown_Item*));
+                memcpy(items, pIdleArray, before * sizeof(Unknown_Item*));
             }
-            int32_t after = unk09 - index;
+            int32_t after = cIdleCount - index;
             if (after > 0) {
-                memcpy(&items[index], &unk10[index + 1], after * sizeof(Unknown_Item*));
+                memcpy(&items[index], &pIdleArray[index + 1], after * sizeof(Unknown_Item*));
             }
-            operator delete[](unk10, MemoryManager_Instance_cbuffer);
-            unk10 = items;
+            operator delete[](pIdleArray, MemoryManager_Instance_cbuffer);
+            pIdleArray = items;
         }
     }
 }

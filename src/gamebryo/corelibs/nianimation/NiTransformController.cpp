@@ -433,7 +433,7 @@ bool NiTransformController::InterpTargetIsCorrectType(const NiObjectNET* target)
 namespace ns_NiTransformController_InterpolatorIsCorrectType {
 // NiTransformController_InterpolatorIsCorrectType: calls virtual function 51 of the given object (this object is not used).
 // src: reasoned (name unknown)
-class Inner {
+class NiInterpolator {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -489,13 +489,13 @@ public:
     virtual void Unk33();  // 198
 };
 
-struct Object {
+struct NiTransformController {
     uint64_t unk00;  // 00
 
-    void NiTransformController_InterpolatorIsCorrectType(Inner* a_object);
+    void NiTransformController_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void Object::NiTransformController_InterpolatorIsCorrectType(Inner* a_object)
+void NiTransformController::NiTransformController_InterpolatorIsCorrectType(NiInterpolator* a_object)
 {
     a_object->Unk33();
 }
@@ -812,26 +812,26 @@ namespace ns_NiTransformInterpolator_SetPoseRotate {
 extern "C" void NiTransformData_ReplaceRotAnim(void* self, void* a, int32_t b, int32_t c);
 
 // A four-word vector stored at 0x24 and a target pointer at 0x38.  src: reasoned name
-struct Target {
+struct NiTransformInterpolator {
     uint8_t pad000[0x24];
-    uint32_t x;      // 0x24
-    uint32_t y;      // 0x28
-    uint32_t z;      // 0x2c
-    uint32_t w;      // 0x30
-    uint32_t pad34;  // 0x34
-    void* target;    // 0x38
+    uint32_t m_kTransformValue_m_kRotate_m_fW;      // 0x24
+    uint32_t m_kTransformValue_m_kRotate_m_fX;      // 0x28
+    uint32_t m_kTransformValue_m_kRotate_m_fY;      // 0x2c
+    uint32_t m_kTransformValue_m_kRotate_m_fZ;      // 0x30
+    uint32_t m_kTransformValue_m_fScale;  // 0x34
+    void* m_spData;    // 0x38
 };
 
 // Copies the four words and refreshes the target when one is set.  src: reasoned name
-void NiTransformInterpolator_SetPoseRotate(Target* self, const uint32_t* words)
+void NiTransformInterpolator_SetPoseRotate(NiTransformInterpolator* self, const uint32_t* words)
 {
-    self->x = words[0];
-    self->y = words[1];
-    self->z = words[2];
-    self->w = words[3];
+    self->m_kTransformValue_m_kRotate_m_fW = words[0];
+    self->m_kTransformValue_m_kRotate_m_fX = words[1];
+    self->m_kTransformValue_m_kRotate_m_fY = words[2];
+    self->m_kTransformValue_m_kRotate_m_fZ = words[3];
 
-    if (self->target != NULL)
-        NiTransformData_ReplaceRotAnim(self->target, NULL, 0, 0);
+    if (self->m_spData != NULL)
+        NiTransformData_ReplaceRotAnim(self->m_spData, NULL, 0, 0);
 }
 }   // namespace ns_NiTransformInterpolator_SetPoseRotate
 

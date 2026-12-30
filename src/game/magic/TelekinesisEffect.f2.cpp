@@ -9,19 +9,19 @@ extern float fMagicTelekinesisMoveBase_uValue_str;
 extern float fMagicTelekinesisMoveAccelerate_uValue_str;
 extern float fMagicTelekinesisMoveMax_uValue_str;
 
-struct State
+struct TelekinesisEffect
 {
     char pad00[0x98];
     float value;        // 0x98
-    float level;        // 0x9c
+    float fThrowVelocity;        // 0x9c
     char padA0[4];
     uint32_t state;     // 0xa4
-    bool active;        // 0xa8
+    bool bThrow;        // 0xa8
 
     void TelekinesisEffect_AdjustMoveVelocity(float dt);
 };
 
-void State::TelekinesisEffect_AdjustMoveVelocity(float dt)
+void TelekinesisEffect::TelekinesisEffect_AdjustMoveVelocity(float dt)
 {
     switch (state) {
     case 0:
@@ -33,10 +33,10 @@ void State::TelekinesisEffect_AdjustMoveVelocity(float dt)
         break;
     case 1: {
         value = 0.0f;
-        if (level < fMagicTelekinesisThrowMax_uValue_str) {
-            level = fMagicTelekinesisThrowAccelerate_uValue_str * dt + level;
-            if (!active)
-                active = level > 0.0f;
+        if (fThrowVelocity < fMagicTelekinesisThrowMax_uValue_str) {
+            fThrowVelocity = fMagicTelekinesisThrowAccelerate_uValue_str * dt + fThrowVelocity;
+            if (!bThrow)
+                bThrow = fThrowVelocity > 0.0f;
         }
         break;
     }
@@ -84,7 +84,7 @@ extern "C" bool TelekinesisEffect_CheckCastFunction(Cls* self, uint32_t a2, uint
 }
 
 // @f4 0x140c8a230
-struct Object
+struct MagicCaster
 {
     bool MagicCaster_GetIsReRelease() const;
 
@@ -93,7 +93,7 @@ struct Object
 };
 
 // Whether the value is non-zero.
-bool Object::MagicCaster_GetIsReRelease() const
+bool MagicCaster::MagicCaster_GetIsReRelease() const
 {
     return value != 0.0f;
 }

@@ -379,10 +379,10 @@ void WaterShaderData_LoadFrom(WaterVisualData* water, WaterRecordReader& reader)
 // @f4 0x140489cd0
 namespace ns_TESWaterForm_dtor {
 struct TESWaterForm;
-struct Object2;
+struct NiTexture;
 struct Object3;
 struct Object4;
-struct Object5;
+struct TESObjectACTI;
 struct Object6;
 
 struct TESWaterForm
@@ -398,18 +398,18 @@ struct TESWaterForm
     uint8_t pad79[0xf];
     unsigned char m88; // +0x88
     uint8_t pad89[0x147];
-    Object2* spNoiseTexture0_m_pObject; // +0x1d0
+    NiTexture* spNoiseTexture0_m_pObject; // +0x1d0
     Object3* spNoiseTexture1_m_pObject; // +0x1d8
     Object4* spNoiseTexture2_m_pObject; // +0x1e0
-    Object5* pPlaceableAutoWater; // +0x1e8
+    TESObjectACTI* pPlaceableAutoWater; // +0x1e8
     Object6* pPlaceableLODWater; // +0x1f0
 };
 
-struct Object2
+struct NiTexture
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
@@ -426,7 +426,7 @@ struct Object4
     int m8; // +0x8
 };
 
-struct Object5
+struct TESObjectACTI
 {
     virtual void* vf0(int);
 };
@@ -450,9 +450,9 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
     apThis->m20 = TESWaterForm_vftable_TESFullName;
     if (apThis->spNoiseTexture0_m_pObject != 0)
     {
-        Object2* value = apThis->spNoiseTexture0_m_pObject;
+        NiTexture* value = apThis->spNoiseTexture0_m_pObject;
         apThis->spNoiseTexture0_m_pObject = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
@@ -505,8 +505,8 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
     }
     if (apThis->spNoiseTexture0_m_pObject != 0)
     {
-        Object2* value14 = apThis->spNoiseTexture0_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spNoiseTexture0_m_pObject->m8) == 0)
+        NiTexture* value14 = apThis->spNoiseTexture0_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spNoiseTexture0_m_pObject->m_uiRefCount) == 0)
         {
             value14->vf1();
         }
@@ -584,14 +584,14 @@ struct Sub
     float posZ;
 };
 
-struct Object
+struct TESWaterForm
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -600,36 +600,36 @@ struct Object
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t NoiseTexture0_TextureName;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t NoiseTexture1_TextureName;
     uint64_t unk88;
-    uint64_t unk90;
-    uint8_t unk98;
-    uint8_t unk98_hi;
+    uint64_t NoiseTexture2_TextureName;
+    uint8_t cAlpha;
+    uint8_t cFlags;
     uint16_t unk9a;
     uint32_t unk9c;
-    uint64_t unka0;
-    uint64_t unka8;
-    Sub sub;
+    uint64_t pMaterialType;
+    uint64_t pWaterSound;
+    Sub Data;
 };
 
-void TESWaterForm_InitializeData(Object* object)
+void TESWaterForm_InitializeData(TESWaterForm* object)
 {
-    object->unk98 = 0x4b; object->unk98_hi = 0x0;
-    object->unka8 = 0;
-    object->unka0 = 0;
-    object->sub.unk158 = 0;
-    object->sub.posX = NiPoint3_ZERO;
-    object->sub.posY = NiPoint3_ZERO_y;
-    object->sub.posZ = NiPoint3_ZERO_z;
-    (&object->sub.rawX)[0] = *(uint32_t*)&object->sub.posX;
-    object->sub.rawY = *(uint32_t*)&object->sub.posY;
-    object->sub.rawZ = *(uint32_t*)&object->sub.posZ;
-    WaterShaderData_Initialize(&object->sub);
-    object->sub.unkd0 = 0;
-    object->sub.unkd8 = 0;
-    object->sub.unke0 = 0;
+    object->cAlpha = 0x4b; object->cFlags = 0x0;
+    object->pWaterSound = 0;
+    object->pMaterialType = 0;
+    object->Data.unk158 = 0;
+    object->Data.posX = NiPoint3_ZERO;
+    object->Data.posY = NiPoint3_ZERO_y;
+    object->Data.posZ = NiPoint3_ZERO_z;
+    (&object->Data.rawX)[0] = *(uint32_t*)&object->Data.posX;
+    object->Data.rawY = *(uint32_t*)&object->Data.posY;
+    object->Data.rawZ = *(uint32_t*)&object->Data.posZ;
+    WaterShaderData_Initialize(&object->Data);
+    object->Data.unkd0 = 0;
+    object->Data.unkd8 = 0;
+    object->Data.unke0 = 0;
 }
 }   // namespace ns_TESWaterForm_InitializeData
 
@@ -682,28 +682,28 @@ struct ObjectForm
     uint64_t formMetadata;
 };
 
-struct WaterTexture
+struct TESTexture
 {
     void* textureClass;
-    const char* textureName;
+    const char* TextureName;
 };
 
-struct WaterVisuals
+struct WaterShaderData
 {
-    float depth;
-    uint32_t shallowColor;
-    uint32_t deepColor;
+    float MaxDepth;
+    uint32_t ShallowWaterColor;
+    uint32_t DeepWaterColor;
     float colorRanges[2];
     float depthAlphas[2];
     float alphaRanges[2];
-    uint32_t underwaterColor;
+    uint32_t UnderwaterFogColor;
     float underwaterFog[3];
     float normalMagnitudes[3];
-    float reflectivity;
-    float fresnel;
-    float surfaceFalloff;
+    float ReflectionAmount;
+    float FresnelAmount;
+    float SurfaceEffectFalloff;
     float displacement[5];
-    uint32_t reflectionColor;
+    uint32_t ReflectionWaterColor;
     float sunSpecular[2];
     float sunSparkle[2];
     float interiorSpecular[3];
@@ -712,9 +712,9 @@ struct WaterVisuals
     float noiseAmplitudes[3];
     float noiseScales[3];
     float noiseFalloffs[3];
-    float silt;
-    uint32_t lightSilt;
-    uint32_t darkSilt;
+    float SiltAmount;
+    uint32_t LightSiltColor;
+    uint32_t DarkSiltColor;
 };
 
 struct FullName
@@ -723,12 +723,12 @@ struct FullName
     const char* name;
 };
 
-struct WaterVelocity
+struct NiPoint3
 {
     float x, y, z;
 };
 
-struct Water : ObjectForm, FullName
+struct TESWaterForm : ObjectForm, FullName
 {
     bool TESWaterForm_Load(TESFile* file);
     uint64_t waterState30;
@@ -738,12 +738,12 @@ struct Water : ObjectForm, FullName
     uint64_t waterState50;
     uint64_t waterState58;
     uint64_t waterState60;
-    WaterTexture noiseTextures[3];
+    TESTexture noiseTextures[3];
     unsigned char opacity, flags;
 
-    uint64_t material;
-    uint64_t ambientSound;
-    WaterVisuals visuals;
+    uint64_t pMaterialType;
+    uint64_t pWaterSound;
+    WaterShaderData Data;
     uint64_t waterState178;
     uint64_t variations[3];
     uint64_t waterState198;
@@ -751,35 +751,35 @@ struct Water : ObjectForm, FullName
     uint64_t waterState1A8;
     uint64_t waterState1B0;
     uint64_t waterState1B8;
-    uint64_t consumeSpell;
-    uint64_t contactSpell;
-    uint64_t waterState1D0;
-    uint64_t waterState1D8;
-    uint64_t waterState1E0;
-    uint64_t waterState1E8;
-    uint64_t waterState1F0;
-    uint64_t waterState1F8;
+    uint64_t pConsumeSpell;
+    uint64_t pContactSpell;
+    uint64_t spNoiseTexture0;
+    uint64_t spNoiseTexture1;
+    uint64_t spNoiseTexture2;
+    uint64_t pPlaceableAutoWater;
+    uint64_t pPlaceableLODWater;
+    uint64_t pWaterShaderMaterial;
     uint64_t waterState200;
-    uint64_t imageSpace;
-    WaterVelocity linearVelocity, angularVelocity;
+    uint64_t pImageSpace;
+    NiPoint3 linearVelocity, angularVelocity;
 };
 
 extern __declspec(thread) int32_t etMemContextS;
-void TESForm_LoadForm(Water*, TESFile*);
+void TESForm_LoadForm(TESWaterForm*, TESFile*);
 int32_t TESFile_GetTESChunk(TESFile*);
 bool TESFile_NextChunk(TESFile*);
 bool TESFile_GetChunkData_uint(TESFile*, void*, uint32_t);
-void TESForm_LoadVMData(Water*, TESFile*);
+void TESForm_LoadVMData(TESWaterForm*, TESFile*);
 void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*, uint64_t, uint64_t);
 void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
 void BGSMod_Template_Items_Load(void*, TESFile*);
-void TESForm_LoadSoundTagComponent(Water*, TESFile*);
+void TESForm_LoadSoundTagComponent(TESWaterForm*, TESFile*);
 
 unsigned char TESFile_GetTESForm(TESFile*);
-void TESForm_SetInitialized(Water*, bool);
+void TESForm_SetInitialized(TESWaterForm*, bool);
 void TESFullName_LoadFullNameChunk(FullName*, TESFile*);
-void TESTexture_LoadTextureChunk(WaterTexture*, TESFile*);
-bool TESFile_GetChunkDataStructStream_WaterShaderData(TESFile*, WaterVisuals*);
+void TESTexture_LoadTextureChunk(TESTexture*, TESFile*);
+bool TESFile_GetChunkDataStructStream_WaterShaderData(TESFile*, WaterShaderData*);
 enum SubrecordType
 {
     kVMAD = 0x44414d56,
@@ -819,16 +819,16 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-bool Water::TESWaterForm_Load(TESFile* file)
+bool TESWaterForm::TESWaterForm_Load(TESFile* file)
 {
     if (TESFile_GetTESForm(file) != 87)
         return false;
     TESForm_LoadForm(this, file);
     TESForm_SetInitialized(this, false);
     int32_t chunk = TESFile_GetTESChunk(file);
-    typedef void (*ReadComponent)(Water*, TESFile*);
-    typedef void (*SetEditorID)(Water*, const char*);
-    typedef void* (*GetObjectTemplate)(Water*);
+    typedef void (*ReadComponent)(TESWaterForm*, TESFile*);
+    typedef void (*SetEditorID)(TESWaterForm*, const char*);
+    typedef void* (*GetObjectTemplate)(TESWaterForm*);
     while (chunk) {
         switch (chunk) {
         case kVMAD:
@@ -870,7 +870,7 @@ bool Water::TESWaterForm_Load(TESFile* file)
         case kDATA:
         case kDNAM:
             if (file->chunkSize > 2)
-                TESFile_GetChunkDataStructStream_WaterShaderData(file, &visuals);
+                TESFile_GetChunkDataStructStream_WaterShaderData(file, &Data);
             break;
         case kNNAM:
             TESTexture_LoadTextureChunk(&noiseTextures[0], file);
@@ -887,7 +887,7 @@ bool Water::TESWaterForm_Load(TESFile* file)
             TESTexture_LoadTextureChunk(&noiseTextures[2], file);
             break;
         case kNAM0: {
-            WaterVelocity velocity;
+            NiPoint3 velocity;
             TESFile_GetChunkData_uint(file, &velocity, sizeof(velocity));
             linearVelocity.x = velocity.x;
             linearVelocity.y = velocity.y;
@@ -895,7 +895,7 @@ bool Water::TESWaterForm_Load(TESFile* file)
             break;
         }
         case kNAM1: {
-            WaterVelocity velocity;
+            NiPoint3 velocity;
             TESFile_GetChunkData_uint(file, &velocity, sizeof(velocity));
             angularVelocity.x = velocity.x;
             angularVelocity.y = velocity.y;
@@ -911,31 +911,31 @@ bool Water::TESWaterForm_Load(TESFile* file)
         case kTNAM: {
             uint32_t formID = 0;
             TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
-            material = formID;
+            pMaterialType = formID;
             break;
         }
         case kSNAM: {
             uint32_t formID = 0;
             TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
-            ambientSound = formID;
+            pWaterSound = formID;
             break;
         }
         case kINAM: {
             uint32_t formID = 0;
             TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
-            imageSpace = formID;
+            pImageSpace = formID;
             break;
         }
         case kXNAM: {
             uint32_t formID = 0;
             TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
-            consumeSpell = formID;
+            pConsumeSpell = formID;
             break;
         }
         case kYNAM: {
             uint32_t formID = 0;
             TESFile_GetChunkData_uint(file, &formID, sizeof(formID));
-            contactSpell = formID;
+            pContactSpell = formID;
             break;
         }
         case kGNAM: {
@@ -1037,28 +1037,28 @@ union FormLink
     }
 };
 
-struct WaterTexture
+struct TESTexture
 {
     void* textureClass;
-    const char* textureName;
+    const char* TextureName;
 };
 
-struct WaterVisuals
+struct WaterShaderData
 {
-    float depth;
-    uint32_t shallowColor;
-    uint32_t deepColor;
+    float MaxDepth;
+    uint32_t ShallowWaterColor;
+    uint32_t DeepWaterColor;
     float colorRanges[2];
     float depthAlphas[2];
     float alphaRanges[2];
-    uint32_t underwaterColor;
+    uint32_t UnderwaterFogColor;
     float underwaterFog[3];
     float normalMagnitudes[3];
-    float reflectivity;
-    float fresnel;
-    float surfaceFalloff;
+    float ReflectionAmount;
+    float FresnelAmount;
+    float SurfaceEffectFalloff;
     float displacement[5];
-    uint32_t reflectionColor;
+    uint32_t ReflectionWaterColor;
     float sunSpecular[2];
     float sunSparkle[2];
     float interiorSpecular[3];
@@ -1067,9 +1067,9 @@ struct WaterVisuals
     float noiseAmplitudes[3];
     float noiseScales[3];
     float noiseFalloffs[3];
-    float silt;
-    uint32_t lightSilt;
-    uint32_t darkSilt;
+    float SiltAmount;
+    uint32_t LightSiltColor;
+    uint32_t DarkSiltColor;
 };
 
 class TESWaterForm : public TESForm
@@ -1086,12 +1086,12 @@ public:
     uint64_t waterState50;
     uint64_t waterState58;
     uint64_t waterState60;
-    WaterTexture noiseTextures[3];
+    TESTexture noiseTextures[3];
     uint32_t opacity;
     uint32_t surfaceFlags;
     FormLink<BGSMaterialType> material;
     FormLink<SoundDescriptor> ambientSound;
-    WaterVisuals visuals;
+    WaterShaderData visuals;
     uint64_t waterState178;
     FormLink<TESWaterForm> variations[3];
     uint64_t waterState198;
@@ -1293,17 +1293,17 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct AttachedObject;
-struct AttachedData;
+struct TESWaterForm;
+struct TESObjectACTI;
 
-AttachedData* TESObjectACTI_ctor(AttachedData* data);
-void TESForm_SetTemporary(AttachedData* data);
+TESObjectACTI* TESObjectACTI_ctor(TESObjectACTI* data);
+void TESForm_SetTemporary(TESObjectACTI* data);
 
 // Data block created on demand for an object (0x148 bytes, game heap).
-struct AttachedData
+struct TESObjectACTI
 {
     uint8_t pad000[0x138];
-    AttachedObject* owner;  // 0x138
+    TESWaterForm* owner;  // 0x138
     uint16_t flags;         // 0x140
     uint8_t pad142[6];
 
@@ -1317,26 +1317,26 @@ inline void* GameHeapAllocate(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-struct AttachedObject
+struct TESWaterForm
 {
     uint8_t pad000[0x1e8];
-    AttachedData* data;  // 0x1e8
+    TESObjectACTI* pPlaceableAutoWater;  // 0x1e8
 
-    AttachedData* TESWaterForm_GetProceduralWater();
+    TESObjectACTI* TESWaterForm_GetProceduralWater();
 };
 
 // Returns the object's attached data, creating and initializing it on first use.
-AttachedData* AttachedObject::TESWaterForm_GetProceduralWater()
+TESObjectACTI* TESWaterForm::TESWaterForm_GetProceduralWater()
 {
-    if (!data)
+    if (!pPlaceableAutoWater)
     {
-        AttachedData* memory = (AttachedData*)GameHeapAllocate(sizeof(AttachedData));
-        data = memory ? TESObjectACTI_ctor(memory) : 0;
-        TESForm_SetTemporary(data);
-        data->flags |= 4;
-        data->owner = this;
+        TESObjectACTI* memory = (TESObjectACTI*)GameHeapAllocate(sizeof(TESObjectACTI));
+        pPlaceableAutoWater = memory ? TESObjectACTI_ctor(memory) : 0;
+        TESForm_SetTemporary(pPlaceableAutoWater);
+        pPlaceableAutoWater->flags |= 4;
+        pPlaceableAutoWater->owner = this;
     }
-    return data;
+    return pPlaceableAutoWater;
 }
 }   // namespace ns_TESWaterForm_GetProceduralWater
 
@@ -1382,29 +1382,29 @@ struct WaterShaderData
     uint8_t waterMode;
 };
 
-struct WaterVector4
+struct NiColorA
 {
     float x, y, z, w;
 
-    WaterVector4(float aX, float aY, float aZ, float aW)
+    NiColorA(float aX, float aY, float aZ, float aW)
         : x(aX), y(aY), z(aZ), w(aW)
     {
     }
 
-    static WaterVector4 FromPacked(uint32_t color, float alpha)
+    static NiColorA FromPacked(uint32_t color, float alpha)
     {
         const float byteToUnit = 1.0f / 255.0f;
-        return WaterVector4(static_cast<uint8_t>(color) * byteToUnit,
+        return NiColorA(static_cast<uint8_t>(color) * byteToUnit,
                             static_cast<uint8_t>(static_cast<uint16_t>(color) >> 8) * byteToUnit,
                             static_cast<uint8_t>(color >> 16) * byteToUnit, alpha);
     }
 
-    WaterVector4 Linearize() const
+    NiColorA Linearize() const
     {
         const float red = powf(x, 2.2f);
         const float green = powf(y, 2.2f);
         const float blue = powf(z, 2.2f);
-        return WaterVector4(red, green, blue, w);
+        return NiColorA(red, green, blue, w);
     }
 };
 
@@ -1437,20 +1437,20 @@ class BSWaterShaderMaterial
 {
 public:
     unsigned char baseMaterial[0x58];
-    WaterVector4 shallowColor;
-    WaterVector4 deepColor;
-    WaterVector4 specularColor;
-    WaterVector4 reflectionColor;
-    WaterVector4 underwaterColor;
-    WaterVector4 underwaterFogColor;
-    WaterVector4 surfaceParams;
-    WaterVector4 specularParams;
-    WaterVector4 displacementParams;
-    WaterVector4 reflectionParams;
-    WaterVector4 surfaceNoiseParams;
+    NiColorA shallowColor;
+    NiColorA deepColor;
+    NiColorA specularColor;
+    NiColorA reflectionColor;
+    NiColorA underwaterColor;
+    NiColorA underwaterFogColor;
+    NiColorA surfaceParams;
+    NiColorA specularParams;
+    NiColorA displacementParams;
+    NiColorA reflectionParams;
+    NiColorA surfaceNoiseParams;
     unsigned char otherShaderParams[0x20];
-    WaterVector4 noiseLayerAmplitude;
-    WaterVector4 noiseLayerScale;
+    NiColorA noiseLayerAmplitude;
+    NiColorA noiseLayerScale;
     unsigned char otherLayerParams[0x1a];
     uint8_t waterMode;
 };
@@ -1470,31 +1470,31 @@ private:
 // src: PC_PDB_2019 0x14048aad0
 void TESWaterForm::UpdateWaterMaterial(BSWaterShaderMaterial* material) const
 {
-    material->shallowColor = WaterVector4::FromPacked(shader.shallowColor, shader.shallowColorScale).Linearize();
-    material->deepColor = WaterVector4::FromPacked(shader.deepColor, shader.deepColorScale).Linearize();
-    material->specularColor = WaterVector4::FromPacked(shader.specularColor, 0.0f).Linearize();
-    material->reflectionColor = WaterVector4::FromPacked(shader.reflectionColor, 0.0f).Linearize();
+    material->shallowColor = NiColorA::FromPacked(shader.shallowColor, shader.shallowColorScale).Linearize();
+    material->deepColor = NiColorA::FromPacked(shader.deepColor, shader.deepColorScale).Linearize();
+    material->specularColor = NiColorA::FromPacked(shader.specularColor, 0.0f).Linearize();
+    material->reflectionColor = NiColorA::FromPacked(shader.reflectionColor, 0.0f).Linearize();
     material->underwaterColor =
-        WaterVector4::FromPacked(shader.underwaterColor, shader.underwaterColorScale).Linearize();
-    material->underwaterFogColor = WaterVector4::FromPacked(shader.underwaterFogColor, 0.0f).Linearize();
+        NiColorA::FromPacked(shader.underwaterColor, shader.underwaterColorScale).Linearize();
+    material->underwaterFogColor = NiColorA::FromPacked(shader.underwaterFogColor, 0.0f).Linearize();
 
-    material->surfaceParams = WaterVector4(shader.specularAmount, shader.depthOffset, opacity * 0.01f, 250.0f);
+    material->surfaceParams = NiColorA(shader.specularAmount, shader.depthOffset, opacity * 0.01f, 250.0f);
 
     const float specularPower = AtLeast(shader.specularPower, 1.0f);
     const float surfaceSpecularStrength = shader.surfaceSpecularStrength;
     const float sparklePower = Clamp(shader.sparklePower, 1.0f, 8191.0f);
-    material->specularParams = WaterVector4(sparklePower, 0.5f, surfaceSpecularStrength, specularPower);
+    material->specularParams = NiColorA(sparklePower, 0.5f, surfaceSpecularStrength, specularPower);
 
-    material->displacementParams = WaterVector4(shader.noiseScale, shader.displacementVelocity,
+    material->displacementParams = NiColorA(shader.noiseScale, shader.displacementVelocity,
                                                shader.displacementFalloff, shader.fresnelAmount);
-    material->reflectionParams = WaterVector4(shader.surfaceRefraction, shader.reflectionStrength,
+    material->reflectionParams = NiColorA(shader.surfaceRefraction, shader.reflectionStrength,
                                              shader.reflectionFalloff, shader.surfaceFalloff);
-    material->surfaceNoiseParams = WaterVector4(shader.depthBlendShallow, shader.depthBlendDeep,
+    material->surfaceNoiseParams = NiColorA(shader.depthBlendShallow, shader.depthBlendDeep,
                                                shader.noiseFalloff, shader.fogNearDistance);
     material->noiseLayerScale =
-        WaterVector4(shader.noiseUVScale[0], shader.noiseUVScale[1], shader.noiseUVScale[2], shader.noiseAmplitude);
+        NiColorA(shader.noiseUVScale[0], shader.noiseUVScale[1], shader.noiseUVScale[2], shader.noiseAmplitude);
     material->noiseLayerAmplitude =
-        WaterVector4(shader.noiseLayerAmplitude[0], shader.noiseLayerAmplitude[1], shader.noiseLayerAmplitude[2], 0.0f);
+        NiColorA(shader.noiseLayerAmplitude[0], shader.noiseLayerAmplitude[1], shader.noiseLayerAmplitude[2], 0.0f);
     material->waterMode = shader.waterMode;
 }
 }   // namespace ns_TESWaterForm_UpdateWaterMaterial
@@ -1524,17 +1524,17 @@ namespace ns_TESWaterForm_TryReleaseWaterMaterial {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern "C" void BSMaterialManager_UnregisterMaterial(void* self, void* ptr);
 
-struct Target {
+struct TESWaterForm {
     uint8_t unk00[0x1f8];
-    void* unk1f8;
+    void* pWaterShaderMaterial;
 };
 
-extern "C" void TESWaterForm_TryReleaseWaterMaterial(Target* self)
+extern "C" void TESWaterForm_TryReleaseWaterMaterial(TESWaterForm* self)
 {
-    void* ptr = self->unk1f8;
+    void* ptr = self->pWaterShaderMaterial;
     if (ptr != nullptr && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(ptr) + 8) == 1) {
         BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, ptr);
-        self->unk1f8 = nullptr;
+        self->pWaterShaderMaterial = nullptr;
     }
 }
 }   // namespace ns_TESWaterForm_TryReleaseWaterMaterial

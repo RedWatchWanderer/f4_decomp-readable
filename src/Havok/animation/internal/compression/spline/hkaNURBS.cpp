@@ -541,7 +541,7 @@ hkaNURBS::Point hkaNURBS::CurvePoint(int n, int p, const hkArray<float, hkContai
 
 // @f4 0x141fc1e80
 namespace ns_hkaNURBS_CurvePoint_2 {
-struct SplineValue
+struct Point
 {
     float x;
     float y;
@@ -551,7 +551,7 @@ struct SplineValue
 
 struct SplineValueArray
 {
-    SplineValue* values;
+    Point* values;
 };
 
 struct SplineTimeArray
@@ -559,8 +559,8 @@ struct SplineTimeArray
     const float* times;
 };
 
-SplineValue* hkaNURBS_CurvePoint(SplineValue* result, int degree, int lastControlPoint, const SplineTimeArray* knots, const SplineValueArray* controlPoints, float time);
-SplineValue* hkaNURBS_Point_operator_assign(SplineValue* destination, const SplineValue* source);
+Point* hkaNURBS_CurvePoint(Point* result, int degree, int lastControlPoint, const SplineTimeArray* knots, const SplineValueArray* controlPoints, float time);
+Point* hkaNURBS_Point_operator_assign(Point* destination, const Point* source);
 
 void hkaNURBS_CurvePoint_2(int degree, int lastControlPoint, const SplineTimeArray* knots,
                   const SplineValueArray* controlPoints, int lastSample,
@@ -573,7 +573,7 @@ void hkaNURBS_CurvePoint_2(int degree, int lastControlPoint, const SplineTimeArr
         size_t sampleIndex = 0;
         do
         {
-            SplineValue value;
+            Point value;
             hkaNURBS_Point_operator_assign(&samples->values[sampleIndex],
                 hkaNURBS_CurvePoint(&value, degree, lastControlPoint, knots, controlPoints, *reinterpret_cast<const float*>(reinterpret_cast<const char*>(sampleTimes->times) + timeOffset)));
             ++sampleIndex;
@@ -1085,7 +1085,7 @@ unsigned __int64 operator_div(unsigned __int64 auiArg0, float afArg1, unsigned _
 namespace ns_hkMemoryAllocator_bufAlloc_hkaNURBS_Point {
 typedef __m128 Element;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -1095,7 +1095,7 @@ struct Allocator
 };
 
 // src: New Vegas Havok buffer allocation reference.
-Element* Allocator::hkMemoryAllocator_bufAlloc_hkaNURBS_Point(int& count)
+Element* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_hkaNURBS_Point(int& count)
 {
     const int stride = sizeof(Element);
     int bytes = count * stride;
@@ -2183,13 +2183,13 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct LocalItem {
+struct Point {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    LocalItem* data;  // 00
+    Point* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
@@ -2202,7 +2202,7 @@ void HavokArray::hkArray_hkaNURBS_Point_hkContainerHeapAllocator_clearAndDealloc
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Point)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);

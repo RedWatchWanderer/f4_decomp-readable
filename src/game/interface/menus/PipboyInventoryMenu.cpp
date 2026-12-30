@@ -124,7 +124,7 @@ struct InterfaceOwner {
     uint8_t inventory3D[1];
 };
 
-struct LocalPipboyInventoryMenu {
+struct PipboyInventoryMenu {
     uint8_t pad00[0x18];
     void PipboyInventoryMenu_UpdateItem3D(uint32_t aSelectedIndex);
 };
@@ -132,7 +132,7 @@ struct LocalPipboyInventoryMenu {
 // BGSInventoryInterface::RequestInventoryItem
 extern "C" const BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(LocalBGSInventoryInterface* self, const uint32_t& handle);
 // PipboyInventoryMenu::LoadCurrentItem3D
-extern "C" void PipboyInventoryMenu_LoadCurrentItem3D(LocalPipboyInventoryMenu* self, const PipboyObject* item);
+extern "C" void PipboyInventoryMenu_LoadCurrentItem3D(PipboyInventoryMenu* self, const PipboyObject* item);
 // InterfaceStrings::QInventoryMenu
 extern "C" const BSFixedString& InterfaceStrings_QInventoryMenu();
 // Inventory3DManager::DisableRendering
@@ -143,7 +143,7 @@ extern LocalBGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryIn
 extern InterfaceOwner* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern uint64_t PipboyInventoryData_HandleIDKeySC;
 
-void LocalPipboyInventoryMenu::PipboyInventoryMenu_UpdateItem3D(uint32_t aSelectedIndex)
+void PipboyInventoryMenu::PipboyInventoryMenu_UpdateItem3D(uint32_t aSelectedIndex)
 {
     PipboyObject* obj = 0;
     uint32_t index = 0;
@@ -280,27 +280,27 @@ void PipboyInventoryMenu_ClearStoredSelections()
 namespace ns_PipboyInventoryMenu_HandleInventoryUpdate {
 // The engine's global object; the member at +0x300 is the one this code drives.
 // src: reasoned name
-struct EngineObject
+struct Actor
 {
     uint8_t m_unknown000[0x300];
-    void* m_pSubsystem;     // +0x300
+    void* pCurrentProcess;     // +0x300
 };
 
-extern "C" EngineObject* pPlayer_2;
+extern "C" Actor* pPlayer_2;
 
 extern "C" uint16_t AIProcess_GetAll3DUpdateFlags(void* subsystem);
 extern "C" void AIProcess_Set3DUpdateFlag(void* subsystem, uint32_t mode);
-extern "C" void AIProcess_Update3dModel(void* subsystem, EngineObject* owner, bool flag);
+extern "C" void AIProcess_Update3dModel(void* subsystem, Actor* owner, bool flag);
 
 // Flushes the subsystem when it still has pending work.  src: reasoned name
 void PipboyInventoryMenu_HandleInventoryUpdate()
 {
-    void* subsystem = pPlayer_2->m_pSubsystem;
+    void* subsystem = pPlayer_2->pCurrentProcess;
     if (AIProcess_GetAll3DUpdateFlags(subsystem) == 0)
         return;
 
-    AIProcess_Set3DUpdateFlag(pPlayer_2->m_pSubsystem, 0x10);
-    AIProcess_Update3dModel(pPlayer_2->m_pSubsystem, pPlayer_2, true);
+    AIProcess_Set3DUpdateFlag(pPlayer_2->pCurrentProcess, 0x10);
+    AIProcess_Update3dModel(pPlayer_2->pCurrentProcess, pPlayer_2, true);
 }
 }   // namespace ns_PipboyInventoryMenu_HandleInventoryUpdate
 
@@ -555,78 +555,78 @@ void PipboyInventoryMenu_SortItems(uint32_t arg)
 
 // @f4 0x140b8f5b0
 namespace ns_PipboyInventoryMenu_PopulateItemcard {
-struct FixedString { const char* text; };
-struct MovieValue;
-struct MovieInterface { void* dispatch; void* movie; };
-struct MovieValue {
-    MovieInterface* objectInterface;
+struct BSFixedString { const char* text; };
+struct Value;
+struct ObjectInterface { void* dispatch; void* movie; };
+struct Value {
+    ObjectInterface* objectInterface;
     enum Kind { Undefined, Boolean = 2, Int = 3, String = 6, UInt = 4, Number = 5, Display = 10, Managed = 0x40, Mask = 0x8f } type;
     union { void* object; bool boolean; const char* text; double number; uint32_t integer; } data;
     void* auxiliary;
-    MovieValue() : objectInterface(0), type(Undefined) {}
-    MovieValue(double number) : objectInterface(0), type(Number) { data.number = number; }
-    MovieValue(uint32_t number) : objectInterface(0), type(UInt) { data.integer = number; }
-    MovieValue(bool value) : objectInterface(0), type(Boolean) { data.boolean = value; }
-    MovieValue(int value) : objectInterface(0), type(Int) { data.integer = value; }
-    MovieValue(const char* value) : objectInterface(0), type(String) { data.text = value; }
+    Value() : objectInterface(0), type(Undefined) {}
+    Value(double number) : objectInterface(0), type(Number) { data.number = number; }
+    Value(uint32_t number) : objectInterface(0), type(UInt) { data.integer = number; }
+    Value(bool value) : objectInterface(0), type(Boolean) { data.boolean = value; }
+    Value(int value) : objectInterface(0), type(Int) { data.integer = value; }
+    Value(const char* value) : objectInterface(0), type(String) { data.text = value; }
     bool IsManaged() const { return (type & Managed) != 0; }
     bool IsDisplay() const { return (type & Mask) == Display; }
     void Release();
-    void Set(FixedString& name, MovieValue& input);
-    bool Read(const char* name, MovieValue& output);
+    void Set(BSFixedString& name, Value& input);
+    bool Read(const char* name, Value& output);
     void ClearElements();
-    void Append(MovieValue& item);
+    void Append(Value& item);
 };
-const char* BSFixedStringCS_QString(FixedString*);
-void Scaleform_GFx_Value_ObjectInterface_SetMember(MovieInterface*, void*, const char*, MovieValue*, bool);
-bool Scaleform_GFx_Value_ObjectInterface_GetMember(MovieInterface*, void*, const char*, MovieValue*, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieInterface*, MovieValue*, void*);
-void Scaleform_GFx_Value_ObjectInterface_RemoveElements(MovieInterface*, void*, unsigned, int);
-void Scaleform_GFx_Value_ObjectInterface_PushBack(MovieInterface*, void*, MovieValue*);
-void Scaleform_GFx_Movie_CreateObject(void*, MovieValue*, const char*, MovieValue*, unsigned);
-void Scaleform_GFx_Movie_CreateArray(void*, MovieValue*);
+const char* BSFixedStringCS_QString(BSFixedString*);
+void Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, Value*, bool);
+bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, const char*, Value*, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
+void Scaleform_GFx_Value_ObjectInterface_RemoveElements(ObjectInterface*, void*, unsigned, int);
+void Scaleform_GFx_Value_ObjectInterface_PushBack(ObjectInterface*, void*, Value*);
+void Scaleform_GFx_Movie_CreateObject(void*, Value*, const char*, Value*, unsigned);
+void Scaleform_GFx_Movie_CreateArray(void*, Value*);
 
-inline void MovieValue::Release() {
+inline void Value::Release() {
     if (IsManaged()) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
         objectInterface = 0;
     }
     type = Undefined;
 }
-inline void MovieValue::Set(FixedString& name, MovieValue& input) {
+inline void Value::Set(BSFixedString& name, Value& input) {
     const char* text = BSFixedStringCS_QString(&name);
     Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, text, &input, IsDisplay());
 }
-inline bool MovieValue::Read(const char* name, MovieValue& output) {
+inline bool Value::Read(const char* name, Value& output) {
     return Scaleform_GFx_Value_ObjectInterface_GetMember(objectInterface, data.object, name, &output, IsDisplay());
 }
-inline void MovieValue::ClearElements() { Scaleform_GFx_Value_ObjectInterface_RemoveElements(objectInterface, data.object, 0, -1); }
-inline void MovieValue::Append(MovieValue& item) { Scaleform_GFx_Value_ObjectInterface_PushBack(objectInterface, data.object, &item); }
+inline void Value::ClearElements() { Scaleform_GFx_Value_ObjectInterface_RemoveElements(objectInterface, data.object, 0, -1); }
+inline void Value::Append(Value& item) { Scaleform_GFx_Value_ObjectInterface_PushBack(objectInterface, data.object, &item); }
 
 struct PipValue {
     void* dispatch;
     uint32_t id, flags;
     void* owner;
-    union { float floating; uint32_t integer; bool boolean; int32_t signedInteger; FixedString string; } data;
+    union { float floating; uint32_t integer; bool boolean; int32_t signedInteger; BSFixedString string; } data;
 };
 struct PipCollection;
-struct PipObject;
-struct HashEntry { FixedString key; PipValue* value; HashEntry* next; };
+struct PipboyObject;
+struct HashEntry { BSFixedString key; PipValue* value; HashEntry* next; };
 void BSCRC32_GenerateCRC_uint64(uint32_t*, const char*, unsigned);
-struct PipObject {
+struct PipboyObject {
     PipValue base;
     uint32_t freeCount, capacity;
     uint32_t count, freeIndex;
-    HashEntry* sentinel;
+    HashEntry* MemberMap_pTerminator;
     void* allocator;
-    HashEntry* entries;
+    HashEntry* MemberMap_pTable;
 
-    HashEntry* Find(const FixedString& key) const {
+    HashEntry* Find(const BSFixedString& key) const {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key.text, 0);
         HashEntry* found = 0;
-        if (entries) {
-            HashEntry* entry = entries + (hash & (capacity - 1));
+        if (MemberMap_pTable) {
+            HashEntry* entry = MemberMap_pTable + (hash & (capacity - 1));
             if (entry && entry->next) {
                 do {
                     if (entry->key.text == key.text) {
@@ -635,12 +635,12 @@ struct PipObject {
                     }
                     entry = entry->next;
                     if (!entry) break;
-                } while (entry != sentinel);
+                } while (entry != MemberMap_pTerminator);
             }
         }
         return found;
     }
-    PipValue* Get(const FixedString& key) const {
+    PipValue* Get(const BSFixedString& key) const {
         PipValue* value = 0;
         HashEntry* entry = Find(key);
         if (entry) value = entry->value;
@@ -650,61 +650,61 @@ struct PipObject {
 struct PipCollection {
     void* dispatch;
     uint64_t id, owner;
-    union { PipObject** objects; PipCollection** groups; } children;
+    union { PipboyObject** objects; PipCollection** groups; } children;
 };
 
-void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(MovieInterface*, MovieValue*, void*);
+void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(ObjectInterface*, Value*, void*);
 void Scaleform_RefCountImpl_AddRef(void*);
 void Scaleform_GFx_Movie_Release(void*);
-bool Scaleform_GFx_Value_ObjectInterface_HasMember(MovieInterface*, void*, const char*, bool);
-PipCollection* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipObject*, FixedString*);
+bool Scaleform_GFx_Value_ObjectInterface_HasMember(ObjectInterface*, void*, const char*, bool);
+PipCollection* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipboyObject*, BSFixedString*);
 unsigned PipboyArray_GetSize(PipCollection*);
-void PipboySubMenu_UpdateCSStringDataEntry(PipObject*, FixedString*, FixedString*, MovieValue*);
-void PipboySubMenu_UpdateCSStringDataEntryIfPresent(PipObject*, FixedString*, FixedString*, MovieValue*);
-FixedString* BSFixedStringCS_ctor_2(FixedString*, const FixedString*);
-FixedString* BSFixedStringCS_ctor_3(FixedString*, const FixedString*);
-void BSFixedStringCS_dtor(FixedString*);
-extern FixedString PipboyInventoryMenu_ScaleformTextKeySC;
-extern FixedString PipboyInventoryMenu_ScaleformCountKeySC;
-extern FixedString PipboyInventoryMenu_ScaleformTaggedForSearchKeySC;
-extern FixedString PipboyInventoryMenu_ScaleformDifferenceKeySC;
-extern FixedString PipboyInventoryMenu_ScaleformDiffRatingKeySC;
-extern FixedString PipboyInventoryMenu_ScaleformDurationKeySC;
-extern FixedString PipboyInventoryMenu_ScaleformValueKeySC;
-extern FixedString PipboyInventoryMenu_ScaleformPrecisionKeySC;
-extern FixedString PipboyInventoryMenu_ScaleformDamageTypeKeySC;
-extern FixedString PipboyInventoryMenu_ScaleformComponentsKeySC;
-extern FixedString PipboyInventoryMenu_ScaleformShowAsPercentKeySC;
-extern FixedString PipboyInventoryMenu_ScaleformScaleWithDurationKeySC;
-extern FixedString PipboyInventoryMenu_ScaleformShowAsDescriptionKeySC;
-extern FixedString PipboyInventoryData_TextKeySC;
-extern FixedString PipboyInventoryData_CountKeySC;
-extern FixedString PipboyInventoryData_TaggedForSearchKeySC;
-extern FixedString PipboyInventoryData_ItemCardInfoKeySC;
-extern FixedString PipboyInventoryData_DifferenceKeySC;
-extern FixedString PipboyInventoryData_DiffRatingKeySC;
-extern FixedString PipboyInventoryData_DurationKeySC;
-extern FixedString PipboyInventoryData_ValueKeySC;
-extern FixedString PipboyInventoryData_PrecisionKeySC;
-extern FixedString PipboyInventoryData_DamageTypeKeySC;
-extern FixedString PipboyInventoryData_ComponentsKeySC;
-extern FixedString PipboyInventoryData_ValueTypeKeySC;
-extern FixedString PipboyInventoryData_ShowAsPercentKeySC;
-extern FixedString PipboyInventoryData_ScaleWithDurationKeySC;
-extern FixedString PipboyInventoryData_ShowAsDescriptionKeySC;
+void PipboySubMenu_UpdateCSStringDataEntry(PipboyObject*, BSFixedString*, BSFixedString*, Value*);
+void PipboySubMenu_UpdateCSStringDataEntryIfPresent(PipboyObject*, BSFixedString*, BSFixedString*, Value*);
+BSFixedString* BSFixedStringCS_ctor_2(BSFixedString*, const BSFixedString*);
+BSFixedString* BSFixedStringCS_ctor_3(BSFixedString*, const BSFixedString*);
+void BSFixedStringCS_dtor(BSFixedString*);
+extern BSFixedString PipboyInventoryMenu_ScaleformTextKeySC;
+extern BSFixedString PipboyInventoryMenu_ScaleformCountKeySC;
+extern BSFixedString PipboyInventoryMenu_ScaleformTaggedForSearchKeySC;
+extern BSFixedString PipboyInventoryMenu_ScaleformDifferenceKeySC;
+extern BSFixedString PipboyInventoryMenu_ScaleformDiffRatingKeySC;
+extern BSFixedString PipboyInventoryMenu_ScaleformDurationKeySC;
+extern BSFixedString PipboyInventoryMenu_ScaleformValueKeySC;
+extern BSFixedString PipboyInventoryMenu_ScaleformPrecisionKeySC;
+extern BSFixedString PipboyInventoryMenu_ScaleformDamageTypeKeySC;
+extern BSFixedString PipboyInventoryMenu_ScaleformComponentsKeySC;
+extern BSFixedString PipboyInventoryMenu_ScaleformShowAsPercentKeySC;
+extern BSFixedString PipboyInventoryMenu_ScaleformScaleWithDurationKeySC;
+extern BSFixedString PipboyInventoryMenu_ScaleformShowAsDescriptionKeySC;
+extern BSFixedString PipboyInventoryData_TextKeySC;
+extern BSFixedString PipboyInventoryData_CountKeySC;
+extern BSFixedString PipboyInventoryData_TaggedForSearchKeySC;
+extern BSFixedString PipboyInventoryData_ItemCardInfoKeySC;
+extern BSFixedString PipboyInventoryData_DifferenceKeySC;
+extern BSFixedString PipboyInventoryData_DiffRatingKeySC;
+extern BSFixedString PipboyInventoryData_DurationKeySC;
+extern BSFixedString PipboyInventoryData_ValueKeySC;
+extern BSFixedString PipboyInventoryData_PrecisionKeySC;
+extern BSFixedString PipboyInventoryData_DamageTypeKeySC;
+extern BSFixedString PipboyInventoryData_ComponentsKeySC;
+extern BSFixedString PipboyInventoryData_ValueTypeKeySC;
+extern BSFixedString PipboyInventoryData_ShowAsPercentKeySC;
+extern BSFixedString PipboyInventoryData_ScaleWithDurationKeySC;
+extern BSFixedString PipboyInventoryData_ShowAsDescriptionKeySC;
 
 template<class T>
-inline void SetProperty(MovieValue& object, FixedString& key, T input) {
-    MovieValue value(input);
+inline void SetProperty(Value& object, BSFixedString& key, T input) {
+    Value value(input);
     object.Set(key, value);
     value.Release();
 }
 
 struct ItemView;
-void PipboyInventoryMenu_PopulateItemcard(ItemView* view, PipObject* info, MovieValue* output) {
+void PipboyInventoryMenu_PopulateItemcard(ItemView* view, PipboyObject* info, Value* output) {
     void* movie = output->objectInterface->movie;
     if (movie) Scaleform_RefCountImpl_AddRef(movie);
-    MovieValue array;
+    Value array;
     array.type = output->type;
     array.data = output->data;
     array.auxiliary = output->auxiliary;
@@ -717,20 +717,20 @@ void PipboyInventoryMenu_PopulateItemcard(ItemView* view, PipObject* info, Movie
         PipCollection* entries = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(info, &PipboyInventoryData_ItemCardInfoKeySC);
         PipCollection* components = PipboyObject_GetMember_PipboyArray_PipboyLogMenu(info, &PipboyInventoryData_ComponentsKeySC);
         if (components) {
-            MovieValue group;
+            Value group;
             if (output->Read(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformComponentsKeySC), group))
                 group.ClearElements();
             else
                 Scaleform_GFx_Movie_CreateArray(movie, &group);
             for (unsigned i = 0; i < PipboyArray_GetSize(components); ++i) {
-                PipObject* record = components->children.objects[i];
-                MovieValue item;
+                PipboyObject* record = components->children.objects[i];
+                Value item;
                 Scaleform_GFx_Movie_CreateObject(movie, &item, 0, 0, 0);
                 {
-                    FixedString label, copy;
+                    BSFixedString label, copy;
                     BSFixedStringCS_ctor_2(&label, &record->Get(PipboyInventoryData_TextKeySC)->data.string);
                     const char* text = BSFixedStringCS_QString(BSFixedStringCS_ctor_3(&copy, &label));
-                    MovieValue labelValue(text);
+                    Value labelValue(text);
                     item.Set(PipboyInventoryMenu_ScaleformTextKeySC, labelValue);
                     labelValue.Release();
                     BSFixedStringCS_dtor(&copy);
@@ -748,7 +748,7 @@ void PipboyInventoryMenu_PopulateItemcard(ItemView* view, PipObject* info, Movie
             if (Scaleform_GFx_Value_ObjectInterface_HasMember(output->objectInterface, output->data.object, groupName, output->IsDisplay()))
                 output->Set(PipboyInventoryMenu_ScaleformComponentsKeySC, group);
             else {
-                MovieValue item;
+                Value item;
                 Scaleform_GFx_Movie_CreateObject(movie, &item, 0, 0, 0);
                 SetProperty(item, PipboyInventoryMenu_ScaleformDifferenceKeySC, 0.0);
                 SetProperty(item, PipboyInventoryMenu_ScaleformTextKeySC, "");
@@ -760,8 +760,8 @@ void PipboyInventoryMenu_PopulateItemcard(ItemView* view, PipObject* info, Movie
             group.Release();
         }
         for (unsigned i = 0; i < PipboyArray_GetSize(entries); ++i) {
-            PipObject* record = entries->children.objects[i];
-            MovieValue item;
+            PipboyObject* record = entries->children.objects[i];
+            Value item;
             Scaleform_GFx_Movie_CreateObject(movie, &item, 0, 0, 0);
             if (PipValue* property = record->Get(PipboyInventoryData_DamageTypeKeySC))
                 SetProperty(item, PipboyInventoryMenu_ScaleformDamageTypeKeySC, property->data.integer);
@@ -1253,7 +1253,7 @@ int PipboyInventoryMenu_lambda_566e73e7_operator_call(Target** slot)
 namespace ns_PipboyInventoryMenu_lambda_c6399665_operator_call {
 struct MovieInterface;
 
-struct MovieValue
+struct Value
 {
     enum Type
     {
@@ -1363,7 +1363,7 @@ struct BindingRequest
     ResponseState* response;
 
     int* insertIndex;
-    MovieValue* items;
+    Value* items;
 
     uint32_t PipboyInventoryMenu_lambda_c6399665_operator_call(ArgumentTable* arguments);
 };
@@ -1383,38 +1383,38 @@ extern FixedString PipboyInventoryData_ValueTypeKeySC;
 extern FixedString PipboyInventoryData_ValueKeySC;
 extern FixedString PipboyInventoryMenu_ScaleformAmmoCountKeySC;
 
-void Scaleform_GFx_Movie_CreateObject(Movie* movie, MovieValue* result, const char* className,
-                   const MovieValue* arguments, uint32_t argumentCount);
+void Scaleform_GFx_Movie_CreateObject(Movie* movie, Value* result, const char* className,
+                   const Value* arguments, uint32_t argumentCount);
 FixedString* BSFixedStringCS_ctor_2(FixedString* destination, const FixedString* source);
 FixedString* BSFixedStringCS_ctor_3(FixedString* destination, FixedString* source);
 void BSFixedStringCS_dtor(FixedString* string);
 const char* BSFixedStringCS_QString(const FixedString* string);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(MovieInterface* objectInterface, void* object, const char* name,
-                   MovieValue* value, bool displayObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieInterface* objectInterface, MovieValue* value, void* object);
+                   Value* value, bool displayObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieInterface* objectInterface, Value* value, void* object);
 ArgumentValue* PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryMenu(ArgumentTable* table, const FixedString* key);
 ArgumentValue* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(ArgumentTable* table, const FixedString* key);
 uint32_t PipboyArray_GetSize(ArgumentValue* list);
 void PipboySubMenu_UpdateCSStringDataEntry(ArgumentTable* table, const FixedString* source, const FixedString* destination,
-                   MovieValue* value);
-void Scaleform_GFx_Value_ObjectInterface_SetElement(ResponseTransport* transport, void* handler, int32_t requestID, MovieValue* value);
+                   Value* value);
+void Scaleform_GFx_Value_ObjectInterface_SetElement(ResponseTransport* transport, void* handler, int32_t requestID, Value* value);
 
-inline void SetMember(const MovieValue& object, const FixedString& member, MovieValue& result)
+inline void SetMember(const Value& object, const FixedString& member, Value& result)
 {
     const char* name = BSFixedStringCS_QString(&member);
     Scaleform_GFx_Value_ObjectInterface_SetMember(object.objectInterface, object.data.object, name, &result, object.IsDisplayObject());
 }
 
-inline void ReleaseManaged(MovieValue& value)
+inline void ReleaseManaged(Value& value)
 {
     if (static_cast<uint8_t>(value.type >> 6) & 1)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.objectInterface, &value, value.data.object);
 }
 
-void PipboySubMenu_UpdateCSStringDataEntryIfPresent(ArgumentTable*,const FixedString*,const FixedString*,MovieValue*);
+void PipboySubMenu_UpdateCSStringDataEntryIfPresent(ArgumentTable*,const FixedString*,const FixedString*,Value*);
 unsigned PipboyValue_GetId(ArgumentTable*);
-void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(MovieInterface*,MovieValue*,void*);
-bool Scaleform_GFx_Value_ObjectInterface_Invoke(MovieInterface*,void*,MovieValue*,const char*,MovieValue*,size_t,bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(MovieInterface*,Value*,void*);
+bool Scaleform_GFx_Value_ObjectInterface_Invoke(MovieInterface*,void*,Value*,const char*,Value*,size_t,bool);
 extern FixedString PipboyInventoryData_FormIDKeySC;
 extern FixedString PipboyInventoryData_EquipStateKeySC;
 extern FixedString PipboyInventoryData_CanFavoriteKeySC;
@@ -1431,8 +1431,8 @@ extern FixedString PipboyInventoryMenu_ScaleformFavoriteKeySC;
 
 uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(ArgumentTable* arguments)
 {
-    MovieValue value;
-    MovieValue item;
+    Value value;
+    Value item;
     item.objectInterface=0;
     item.type=0;
     Scaleform_GFx_Movie_CreateObject(owner->movie,&item,0,0,0);
@@ -1506,12 +1506,12 @@ uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(Argum
         FixedString name;
         BSFixedStringCS_ctor_2(&nameCopy, &nameArgument->data.string);
         FixedString* nameSource = BSFixedStringCS_ctor_3(&name, &nameCopy);
-        MovieValue nameValue;
+        Value nameValue;
         {
             const char* text = BSFixedStringCS_QString(nameSource);
             nameValue.objectInterface = 0;
             nameValue.data.string = text;
-            nameValue.type = MovieValue::String;
+            nameValue.type = Value::String;
             SetMember(item, PipboyInventoryMenu_ScaleformTextKeySC, nameValue);
             if (static_cast<uint8_t>(nameValue.type >> 6) & 1)
             {
@@ -1543,7 +1543,7 @@ uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(Argum
             ReleaseManaged(value);
         }
         if(requestID>=0) {
-            MovieValue result;
+            Value result;
             result.objectInterface = 0;
             result.type = 0;
             Scaleform_GFx_Movie_CreateObject(owner->movie, &result, 0, 0, 0);
@@ -1559,7 +1559,7 @@ uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(Argum
                     const char* text = BSFixedStringCS_QString(nameSource);
                     value.objectInterface = 0;
                     value.data.string = text;
-                    value.type = MovieValue::String;
+                    value.type = Value::String;
                     SetMember(result, PipboyInventoryMenu_ScaleformTextKeySC, value);
                     if (static_cast<uint8_t>(value.type >> 6) & 1)
                     {
@@ -1577,7 +1577,7 @@ uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(Argum
                 uint32_t field = argument->data.integer;
                 value.objectInterface = 0;
                 value.data.integer = field;
-                value.type = MovieValue::UnsignedInteger;
+                value.type = Value::UnsignedInteger;
                 SetMember(result, PipboyInventoryMenu_ScaleformCountKeySC, value);
                 ReleaseManaged(value);
             }
@@ -1586,7 +1586,7 @@ uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(Argum
                 uint32_t field = argument->data.integer;
                 value.objectInterface = 0;
                 value.data.integer = field;
-                value.type = MovieValue::UnsignedInteger;
+                value.type = Value::UnsignedInteger;
                 SetMember(result, PipboyInventoryMenu_ScaleformFavIconTypeKeySC, value);
                 ReleaseManaged(value);
             }
@@ -1643,7 +1643,7 @@ uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(Argum
         }
     }
 
-    MovieValue args[3];
+    Value args[3];
     int position=*insertIndex;
     args[0].objectInterface=0;
     args[0].data.integer=position;
@@ -1661,10 +1661,10 @@ uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(Argum
     }
     Scaleform_GFx_Value_ObjectInterface_Invoke(items->objectInterface,items->data.object,0,"splice",args,3,items->IsDisplayObject());
     ++*insertIndex;
-    MovieValue* end=args+3;
+    Value* end=args+3;
     int remaining=2;
     do {
-        MovieValue* value=--end;
+        Value* value=--end;
         if(static_cast<uint8_t>(value->type>>6)&1) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value->objectInterface,value,value->data.object);
             value->objectInterface=0;
@@ -2214,21 +2214,21 @@ public:
     uint32_t PipboyInventoryMenu_lambda_c6399665_operator_call(Item* item);
 };
 
-class ItemArray
+class PipboyInventoryData
 {
 public:
     void PipboyInventoryData_ForEachItem_lambda_c6399665(ItemVisitor* visitor);
 
     uint8_t unknown000[0x150];
-    Item** items;
+    Item** SortedItems_pBuffer;
     uint8_t unknown158[0x8];
-    uint32_t count;
+    uint32_t SortedItems_iSize;
 };
 
-void ItemArray::PipboyInventoryData_ForEachItem_lambda_c6399665(ItemVisitor* visitor)
+void PipboyInventoryData::PipboyInventoryData_ForEachItem_lambda_c6399665(ItemVisitor* visitor)
 {
-    Item** begin = count == 0 ? 0 : items;
-    Item** end = count == 0 ? 0 : items + count;
+    Item** begin = SortedItems_iSize == 0 ? 0 : SortedItems_pBuffer;
+    Item** end = SortedItems_iSize == 0 ? 0 : SortedItems_pBuffer + SortedItems_iSize;
     for (Item** element = begin; element != end; ++element)
     {
         uint32_t result = visitor->PipboyInventoryMenu_lambda_c6399665_operator_call(*element);
@@ -2381,18 +2381,18 @@ void* ScalarDeletingDestructor(PipboyInventoryMenu* object, unsigned int flags)
 
 // @f4 0x140b92cf0
 namespace ns_PipboySubMenu_UpdateCSStringDataEntry {
-struct String {
-    void* data;
+struct BSFixedStringCS {
+    void* pData;
 };
 
 struct Source {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    String field18;
+    BSFixedStringCS field18;
 };
 
-struct MenuState {
+struct Value {
     void* movie;
     uint32_t flags;
     uint32_t unk0c;
@@ -2409,22 +2409,22 @@ struct MovieValue {
 };
 
 Source* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu(void* context, void* key);
-void BSFixedStringCS_ctor_2(String* destination, const String* source);
-String* BSFixedStringCS_ctor_3(String* destination, const String* source);
-const char* BSFixedStringCS_QString(const String* value);
-void BSFixedStringCS_dtor(String* value);
+void BSFixedStringCS_ctor_2(BSFixedStringCS* destination, const BSFixedStringCS* source);
+BSFixedStringCS* BSFixedStringCS_ctor_3(BSFixedStringCS* destination, const BSFixedStringCS* source);
+const char* BSFixedStringCS_QString(const BSFixedStringCS* value);
+void BSFixedStringCS_dtor(BSFixedStringCS* value);
 void Scaleform_GFx_Value_ObjectInterface_SetMember(void* movie, void* root, const char* name, MovieValue* value, bool isDisplayObject);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, MovieValue* value, const char* data);
 
-void PipboySubMenu_UpdateCSStringDataEntry(void* context, void* key, const String* name, MenuState* menu)
+void PipboySubMenu_UpdateCSStringDataEntry(void* context, void* key, const BSFixedStringCS* name, Value* menu)
 {
     Source* source = PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu(context, key);
 
-    String first;
+    BSFixedStringCS first;
     BSFixedStringCS_ctor_2(&first, &source->field18);
 
-    String second;
-    String* constructed = BSFixedStringCS_ctor_3(&second, &first);
+    BSFixedStringCS second;
+    BSFixedStringCS* constructed = BSFixedStringCS_ctor_3(&second, &first);
     const char* valueString = BSFixedStringCS_QString(constructed);
 
     MovieValue value;

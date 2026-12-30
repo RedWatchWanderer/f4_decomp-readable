@@ -726,51 +726,51 @@ struct NameArray_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor : Sm
     ~NameArray_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor() { this->Destroy(); }
 };
 
-struct Entry_SubGraphData_ctor_BGSAnimationSubGraphDataSingleton {
-    Entry_SubGraphData_ctor_BGSAnimationSubGraphDataSingleton();
+struct SubGraphData {
+    SubGraphData();
 
-    void* unk00;
+    void* Identifier;
     PodArray_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor<uint64_t> listA;
     PodArray_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor<uint64_t> listB;
     NameArray_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor<BSFixedString> names;
-    uint32_t value50;
+    uint32_t eRole;
     uint32_t unk54;
-    BSFixedString name;
+    BSFixedString GraphName;
     void* unk60;
     uint8_t unk68[2];
-    bool flag6A;
+    bool bFirst;
     uint8_t unk6B[5];
 };
 
-void SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(Entry_SubGraphData_ctor_BGSAnimationSubGraphDataSingleton* slot, Entry_SubGraphData_ctor_BGSAnimationSubGraphDataSingleton* source);
+void SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(SubGraphData* slot, SubGraphData* source);
 
 struct EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
-    Entry_SubGraphData_ctor_BGSAnimationSubGraphDataSingleton entries[32];
+    SubGraphData entries[32];
     EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* next;
 };
 
-struct PoolAllocator_BSTObjectArenaScrapAllocBase_ctor {
-    PoolAllocator_BSTObjectArenaScrapAllocBase_ctor();
-    void* unk00;
+struct BSTObjectArenaScrapAlloc {
+    BSTObjectArenaScrapAlloc();
+    void* pScrapHeap;
 };
 
-EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* BSTObjectArenaScrapAlloc_Allocate(PoolAllocator_BSTObjectArenaScrapAllocBase_ctor* allocator, size_t size);
-void BSTObjectArenaScrapAllocBase_dtor(PoolAllocator_BSTObjectArenaScrapAllocBase_ctor* allocator);
+EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArenaScrapAlloc* allocator, size_t size);
+void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArenaScrapAlloc* allocator);
 
 struct EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
-    PoolAllocator_BSTObjectArenaScrapAllocBase_ctor allocator;
+    BSTObjectArenaScrapAlloc allocator;
     EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* head;
     EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor** tail;
     EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* current;
     EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* freeBlocks;
-    Entry_SubGraphData_ctor_BGSAnimationSubGraphDataSingleton* nextSlot;
+    SubGraphData* nextSlot;
     EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* first;
     uint32_t count;
 
     EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor() : head(0), tail(&head), current(0), freeBlocks(0), nextSlot(0), first(0), count(0) {}
     ~EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor();
 
-    void Add(Entry_SubGraphData_ctor_BGSAnimationSubGraphDataSingleton* entry)
+    void Add(SubGraphData* entry)
     {
         if (!current || nextSlot == current->entries + 32) {
             EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* block = freeBlocks;
@@ -792,7 +792,7 @@ struct EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
             nextSlot = block->entries;
         }
         ++count;
-        Entry_SubGraphData_ctor_BGSAnimationSubGraphDataSingleton* placed = nextSlot++;
+        SubGraphData* placed = nextSlot++;
         if (placed)
             SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(placed, entry);
     }
@@ -805,32 +805,32 @@ inline EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor::~En
     BSTObjectArenaScrapAllocBase_dtor(&allocator);
 }
 
-struct LoadBuffer_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
+struct BGSLoadGameBuffer {
     virtual void Unk00();
     virtual uint8_t GetVersion();
 };
 
-void BGSLoadGameBuffer_LoadDataEndian(LoadBuffer_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* buffer, void* out, uint32_t size, uint32_t elementSize);
-void BGSLoadGameBuffer_LoadStringA_BSFixedString(LoadBuffer_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* buffer, BSFixedString* out);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* out, uint32_t size, uint32_t elementSize);
+void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* buffer, BSFixedString* out);
 void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(SmallArray_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor<BSFixedString>* names, uint32_t count);
 int BSFixedString_QLength(BSFixedString* name);
 void ExtraDataList_SetSavedUnrecoverableSubgraphs(void* owner, EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* first, EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* second);
 
 struct Owner_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
-    void LoadGame(LoadBuffer_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* buffer);
+    void LoadGame(BGSLoadGameBuffer* buffer);
 
     uint8_t unk000[0x100];
     void* target;
 };
 
-void Owner_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor::LoadGame(LoadBuffer_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* buffer)
+void Owner_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor::LoadGame(BGSLoadGameBuffer* buffer)
 {
     uint32_t count = 0;
     BGSLoadGameBuffer_LoadDataEndian(buffer, &count, 4, 4);
     EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor first;
     for (uint32_t i = 0; i < count; ++i) {
-        Entry_SubGraphData_ctor_BGSAnimationSubGraphDataSingleton entry;
-        BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &entry.name);
+        SubGraphData entry;
+        BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &entry.GraphName);
         uint32_t nameCount = 0;
         BGSLoadGameBuffer_LoadDataEndian(buffer, &nameCount, 4, 4);
         BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(&entry.names, nameCount);
@@ -839,8 +839,8 @@ void Owner_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor::LoadGame(
             BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &entry.names.Items()[j]);
             valid = valid && BSFixedString_QLength(&entry.names.Items()[j]) != 0;
         }
-        BGSLoadGameBuffer_LoadDataEndian(buffer, &entry.flag6A, 1, 1);
-        if (BSFixedString_QLength(&entry.name) && entry.names.size && valid)
+        BGSLoadGameBuffer_LoadDataEndian(buffer, &entry.bFirst, 1, 1);
+        if (BSFixedString_QLength(&entry.GraphName) && entry.names.size && valid)
             first.Add(&entry);
     }
     uint32_t secondCount = 0;
@@ -848,11 +848,11 @@ void Owner_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor::LoadGame(
     if (buffer->GetVersion() >= 0x27) {
         BGSLoadGameBuffer_LoadDataEndian(buffer, &secondCount, 4, 4);
         for (uint32_t i = 0; i < secondCount; ++i) {
-            Entry_SubGraphData_ctor_BGSAnimationSubGraphDataSingleton entry;
+            SubGraphData entry;
             uint32_t value = 0;
             BGSLoadGameBuffer_LoadDataEndian(buffer, &value, 4, 4);
-            entry.value50 = value;
-            BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &entry.name);
+            entry.eRole = value;
+            BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &entry.GraphName);
             uint32_t nameCount = 0;
             BGSLoadGameBuffer_LoadDataEndian(buffer, &nameCount, 4, 4);
             BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(&entry.names, nameCount);
@@ -861,8 +861,8 @@ void Owner_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor::LoadGame(
                 BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &entry.names.Items()[j]);
                 valid = valid && BSFixedString_QLength(&entry.names.Items()[j]) != 0;
             }
-            BGSLoadGameBuffer_LoadDataEndian(buffer, &entry.flag6A, 1, 1);
-            if (BSFixedString_QLength(&entry.name) && entry.names.size && valid)
+            BGSLoadGameBuffer_LoadDataEndian(buffer, &entry.bFirst, 1, 1);
+            if (BSFixedString_QLength(&entry.GraphName) && entry.names.size && valid)
                 second.Add(&entry);
         }
     }
@@ -1378,12 +1378,12 @@ struct Arg
     uint32_t count;                 // 0x18
 };
 
-struct Owner;
+struct Actor;
 
 struct Visitor
 {
     Arg* arg;
-    Owner* owner;
+    Actor* owner;
     bool flag;
 };
 
@@ -1394,7 +1394,7 @@ struct Callback
 
 void BSAnimationGraphManager_ForEachAnimationGraph_BGSAnimationSystemUtils(Target* target, Callback* callback) throw();
 
-struct Owner
+struct Actor
 {
     char pad00[0x48];
     Provider provider;    // 0x48
@@ -1415,7 +1415,7 @@ struct TargetPtr
     Target* object;
 };
 
-void Owner::BGSAnimationSystemUtils_ReleaseSubGraph(Arg* arg, bool flag)
+void Actor::BGSAnimationSystemUtils_ReleaseSubGraph(Arg* arg, bool flag)
 {
     Callback callback;
     TargetPtr target;
@@ -3387,40 +3387,40 @@ extern __declspec(thread) uint32_t etMemContextS;
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 void AnimationSystemUtils_VisithkbGraphFunctor_lambda_27d4e7fb_operator_call(void* target, uint64_t* entry);
 
-struct Owner {
+struct BSAnimationGraphManager {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spBoundChannelA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t spBumpedChannelA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
     uint32_t capacityAndFlags;
     uint32_t unk44;
     union {
-        uint64_t* heapEntries;
+        uint64_t* spGraphA_ExtendedBuffer_Core_Buffer;
         uint64_t localEntries[1];
     };
-    uint32_t entryCount;
+    uint32_t spGraphA_iSize;
     uint32_t unk54;
-    uint64_t unk58;
+    uint64_t spSubManagersA_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t EventQueueA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t VariableCache_VariableCacheA_pBuffer;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t VariableCache_VariableQuickLookupA_pBuffer;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t VariableCache_rLock;
+    uint64_t VariableCache_spGraphToCacheFor;
     BSSpinLock lock;
-    uint64_t unkD0;
-    uint32_t currentIndex;
+    uint64_t slDependentManagerLock;
+    uint32_t uiActiveGraph;
 };
 
 struct ContextScope {
@@ -3448,13 +3448,13 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_lambda_27d4e7fb(Owner* self, void* target)
+void BSAnimationGraphManager_VisitActiveGraph_lambda_27d4e7fb(BSAnimationGraphManager* self, void* target)
 {
     ContextScope context(0x73);
     Locker locker(&self->lock);
-    uint32_t index = self->currentIndex;
-    if (index < self->entryCount) {
-        uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->heapEntries;
+    uint32_t index = self->uiActiveGraph;
+    if (index < self->spGraphA_iSize) {
+        uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->spGraphA_ExtendedBuffer_Core_Buffer;
         AnimationSystemUtils_VisithkbGraphFunctor_lambda_27d4e7fb_operator_call(target, &entries[index]);
     }
 }

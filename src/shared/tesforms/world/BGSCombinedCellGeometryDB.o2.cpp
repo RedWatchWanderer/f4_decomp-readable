@@ -284,21 +284,21 @@ template struct PageBasics<BGSCombinedCellGeometryDB::CDXInfoKey, 4096>;
 
 // @f4 0x140371070
 namespace ns_BGSCombinedCellGeometryDB_Unpacker_Thread_Start {
-struct Object;
+struct Thread;
 
-struct Object
+struct Thread
 {
 	char pad00[0x50];
-	unsigned __int64 u50;
+	unsigned __int64 pData;
 };
 
 extern char str_UnpackTrishapeThread[];
-void BSThread_Initialize(Object*, unsigned int, void*);
-void BSThread_SetThreadPriority(Object*, unsigned int);
+void BSThread_Initialize(Thread*, unsigned int, void*);
+void BSThread_SetThreadPriority(Thread*, unsigned int);
 
-void BGSCombinedCellGeometryDB_Unpacker_Thread_Start(Object* apThis, unsigned __int64 auiArg1)
+void BGSCombinedCellGeometryDB_Unpacker_Thread_Start(Thread* apThis, unsigned __int64 auiArg1)
 {
-	apThis->u50 = auiArg1;
+	apThis->pData = auiArg1;
 	BSThread_Initialize(apThis, 0x10000, str_UnpackTrishapeThread);
 	BSThread_SetThreadPriority(apThis, 0);
 }
@@ -796,14 +796,14 @@ bool Node::Insert(const Key* key, uint64_t value, uint32_t index)
 
 // @f4 0x1403719a0
 namespace ns_BSBTreeFile_PageBasics_TryOverflowLeft {
-struct TreeEntry {
+struct CDXInfoKey {
   unsigned __int64 first, second;
-  TreeEntry(const TreeEntry &entry)
+  CDXInfoKey(const CDXInfoKey &entry)
       : first(entry.first), second(entry.second) {}
 };
 struct InteriorPage {
   enum { capacity = 170 };
-  TreeEntry keys[capacity];
+  CDXInfoKey keys[capacity];
   InteriorPage *children[capacity + 1];
   unsigned pageMetadata, count;
 };
@@ -811,7 +811,7 @@ void BSBTreeFile_PageBasics_MoveToNode(InteriorPage *, unsigned, InteriorPage *,
                    unsigned);
 void BSBTreeFile_PageBasics_MoveLeft(InteriorPage *, unsigned, unsigned, unsigned);
 bool BSBTreeFile_PageBasics_TryOverflowLeft(InteriorPage *left, InteriorPage *full,
-                   const TreeEntry &entry, InteriorPage *child, unsigned index,
+                   const CDXInfoKey &entry, InteriorPage *child, unsigned index,
                    InteriorPage *parent, unsigned parentIndex) {
   unsigned leftSize = left->count;
   unsigned capacity = InteriorPage::capacity;
@@ -820,38 +820,38 @@ bool BSBTreeFile_PageBasics_TryOverflowLeft(InteriorPage *left, InteriorPage *fu
     unsigned middle = (leftSize + capacity) / 2;
     unsigned transfer = capacity - middle;
     unsigned pivot = transfer - 1;
-    TreeEntry *separator = parent->keys + parentIndex - 1;
-    memcpy_s(left->keys + leftSize, sizeof(TreeEntry), separator,
-             sizeof(TreeEntry));
+    CDXInfoKey *separator = parent->keys + parentIndex - 1;
+    memcpy_s(left->keys + leftSize, sizeof(CDXInfoKey), separator,
+             sizeof(CDXInfoKey));
     left->children[leftSize + 1] = full->children[0];
     if (pivot < index) {
       BSBTreeFile_PageBasics_MoveToNode(left, leftSize + 1, full, 0, pivot);
-      memcpy_s(separator, sizeof(TreeEntry), full->keys + pivot,
-               sizeof(TreeEntry));
+      memcpy_s(separator, sizeof(CDXInfoKey), full->keys + pivot,
+               sizeof(CDXInfoKey));
       full->children[0] = full->children[pivot + 1];
       size_t dest = index - transfer;
       BSBTreeFile_PageBasics_MoveLeft(full, 0, transfer, static_cast<unsigned>(dest));
-      new (full->keys + dest) TreeEntry(entry);
+      new (full->keys + dest) CDXInfoKey(entry);
       full->children[static_cast<unsigned>(dest) + 1] = child;
       BSBTreeFile_PageBasics_MoveLeft(full, static_cast<unsigned>(dest) + 1, index,
                     capacity - index);
       full->count = middle + 1;
       left->count = leftSize + transfer;
     } else if (pivot == index) {
-      new (separator) TreeEntry(entry);
+      new (separator) CDXInfoKey(entry);
       full->children[0] = child;
       BSBTreeFile_PageBasics_MoveToNode(left, leftSize + 1, full, 0, pivot);
       BSBTreeFile_PageBasics_MoveLeft(full, 0, pivot, capacity - pivot);
       full->count = middle + 1;
       left->count = leftSize + transfer;
     } else {
-      memcpy_s(separator, sizeof(TreeEntry), full->keys + pivot,
-               sizeof(TreeEntry));
+      memcpy_s(separator, sizeof(CDXInfoKey), full->keys + pivot,
+               sizeof(CDXInfoKey));
       full->children[0] = full->children[pivot + 1];
       unsigned dest = leftSize + 1;
       BSBTreeFile_PageBasics_MoveToNode(left, dest, full, 0, index);
       dest += index;
-      new (left->keys + dest) TreeEntry(entry);
+      new (left->keys + dest) CDXInfoKey(entry);
       left->children[dest + 1] = child;
       BSBTreeFile_PageBasics_MoveToNode(left, dest + 1, full, index, pivot - index);
       BSBTreeFile_PageBasics_MoveLeft(full, 0, transfer, middle);
@@ -978,13 +978,13 @@ struct Item {
     void* unk10;
 };
 
-struct Dst {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+struct PreloadRequest {
+    void* CellKey_HighBits;
+    void* CellKey_LowBits;
+    void* spLoadTask;
 };
 
-extern "C" bool BSTCommonStaticMessageQueue_TryPop_PreloadTask(Cls* self, Dst* dst)
+extern "C" bool BSTCommonStaticMessageQueue_TryPop_PreloadTask(Cls* self, PreloadRequest* dst)
 {
     void* rbx;
     void* queue = self->unk_e480;
@@ -998,15 +998,15 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_PreloadTask(Cls* self, Dst* d
         Item* item = reinterpret_cast<Item*>(rbx);
         void* v0 = item->unk00;
         long dec = -1;
-        dst->unk00 = v0;
-        dst->unk08 = item->unk08;
-        void* old = (&dst->unk10)[0];
+        dst->CellKey_HighBits = v0;
+        dst->CellKey_LowBits = item->unk08;
+        void* old = (&dst->spLoadTask)[0];
         void* nw = item->unk10;
         if (old != nw) {
             if (nw != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted*>(nw)->refCount);
             }
-            (&dst->unk10)[0] = nw;
+            (&dst->spLoadTask)[0] = nw;
             if (old != nullptr) {
                 long val = _InterlockedExchangeAdd(&reinterpret_cast<RefCounted*>(old)->refCount, dec) + dec;
                 if (val == 0) {
@@ -1096,10 +1096,10 @@ struct Cls {
     uint8_t* unk_e480;
 };
 
-struct Item {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+struct PreloadRequest {
+    void* CellKey_HighBits;
+    void* CellKey_LowBits;
+    void* spLoadTask;
 };
 
 struct RefCounted {
@@ -1107,22 +1107,22 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" bool BSTCommonStaticMessageQueue_TryPush_PreloadTask(Cls* self, Item* src)
+extern "C" bool BSTCommonStaticMessageQueue_TryPush_PreloadTask(Cls* self, PreloadRequest* src)
 {
     void* ptr = BSTLocklessQueue_PtrMultiProdCons_Next_PreloadTask(self->unk_e480 + 0xa200);
     bool result = ptr != nullptr;
     if (result) {
         void* dst = ptr;
         if (ptr != nullptr) {
-            Item* d = static_cast<Item*>(dst);
-            d->unk00 = src->unk00;
-            d->unk08 = src->unk08;
-            d->unk10 = src->unk10;
-            void* ref = src->unk10;
+            PreloadRequest* d = static_cast<PreloadRequest*>(dst);
+            d->CellKey_HighBits = src->CellKey_HighBits;
+            d->CellKey_LowBits = src->CellKey_LowBits;
+            d->spLoadTask = src->spLoadTask;
+            void* ref = src->spLoadTask;
             if (ref != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted*>(ref)->refCount);
             }
-            d->unk10 = ref;
+            d->spLoadTask = ref;
         } else {
             dst = nullptr;
         }
@@ -1147,28 +1147,28 @@ struct RefCounted2 {
     volatile long refCount;
 };
 
-struct Pair {
-    void* first;
-    void* second;
+struct StorageType {
+    void* spNode;
+    void* spOwner;
 };
 
-extern "C" bool BSTCommonStaticMessageQueue_TryPush_ModelDB(Cls* self, Pair* src)
+extern "C" bool BSTCommonStaticMessageQueue_TryPush_ModelDB(Cls* self, StorageType* src)
 {
     void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384(reinterpret_cast<uint8_t*>(self->unk60480) + 0x40200);
     void* rdx = rax;
     bool dil = (rax != nullptr);
     if (dil) {
         if (rax != nullptr) {
-            void* a = src->first;
+            void* a = src->spNode;
             *reinterpret_cast<void**>(rdx) = a;
-            void* b = src->first;
+            void* b = src->spNode;
             if (b != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted*>(b)->refCount);
             }
             *reinterpret_cast<void**>(rdx) = b;
-            void* c = src->second;
+            void* c = src->spOwner;
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdx) + 8) = c;
-            void* d = src->second;
+            void* d = src->spOwner;
             if (d != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted2*>(d)->refCount);
             }

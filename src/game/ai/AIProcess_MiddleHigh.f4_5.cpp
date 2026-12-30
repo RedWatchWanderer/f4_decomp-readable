@@ -50,9 +50,9 @@ namespace ns_DoGetUp {
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_AIProcess_MiddleHigh
 
-class ActorX;
-class AIProcessX;
-class TESObjectREFRX;
+class Actor;
+class AIProcess;
+class TESObjectREFR;
 class TESRace;
 class TESObjectCELL;
 class NiCamera;
@@ -359,7 +359,7 @@ private:
 
 // src: PDB 1.10.155 (base, Get3D in slots 139 and 140 and IsDead in slot 192, its parameter unnamed there,
 // member pParentCell; the size, 0x110); its other slots by their offset
-class TESObjectREFRX : public TESFormX, public BSHandleRefObjectX, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+class TESObjectREFR : public TESFormX, public BSHandleRefObjectX, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
     public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
     public IAnimationGraphManagerHolderX, public IKeywordFormBase, public ActorValueOwner,
     public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
@@ -603,7 +603,7 @@ public:
 
 // src: PDB 1.10.155 (members pCurrentProcess and pRace, CanKnockDown, GetCharController, GetRoot3D,
 // GetCollisionFilter, StopInteractingQuick, IsImmobile and Stagger with their parameters; the size, 0x490)
-class ActorX : public TESObjectREFRX, public MagicTargetX, public ActorStateX
+class Actor : public TESObjectREFR, public MagicTargetX, public ActorStateX
 {
 public:
     bool CanKnockDown(bool abAllowDeadActors);
@@ -620,9 +620,9 @@ public:
     bool IsPointSubmergedMoreThan(const NiPoint3& arPoint, TESObjectCELL* apCell, float afDepth) const;
 
     uint8_t unknown138[0x2d0 - 0x138];
-    NiTFlags<unsigned int, ActorX> m_uFlags;
+    NiTFlags<unsigned int, Actor> m_uFlags;
     uint8_t unknown2d4[0x300 - 0x2d4];
-    AIProcessX* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     uint8_t unknown308[0x418 - 0x308];
     TESRace* pRace;
     uint8_t unknown420[0x490 - 0x420];
@@ -632,7 +632,7 @@ public:
 // `anonymous namespace'::DoKnockAction (src: PC_PDB_2019 0x140e86550, function and parameter names)
 namespace
 {
-    void DoKnockAction(ActorX& arActor);
+    void DoKnockAction(Actor& arActor);
 }
 
 // src: PDB 1.10.155 (GetCollisionFilterInfo; the base of the character controller)
@@ -940,12 +940,12 @@ struct HighProcessData;
 // src: PDB 1.10.155 (members pMiddleLow, pMiddleHigh and pHigh, DoKnockExplosion, ComputeLastTimeProcessed
 // and the member template ForEachEquippedItem with their parameters; the size, 0xE8)
 
-class AIProcessX
+class AIProcess
 {
 public:
-    void DoKnockExplosion(ActorX* apActor, const NiPoint3& aSourceLocation, float afMagnitude);
+    void DoKnockExplosion(Actor* apActor, const NiPoint3& aSourceLocation, float afMagnitude);
     void ComputeLastTimeProcessed();
-    BSFaceGenAnimationData* GetFaceAnimationData(ActorX& arActor);
+    BSFaceGenAnimationData* GetFaceAnimationData(Actor& arActor);
 
     template <class Filter>
     BSContainer::ForEachResult ForEachEquippedItem(unsigned char aeFormType, const Filter& arFunctor) const;
@@ -1046,7 +1046,7 @@ struct hknpCollisionQuery
 };
 
 // src: Havok 2014.1.0 SDK, Geometry/Internal/Types/hkcdRayX.h (its data members and setEndPoints)
-struct hkcdRayX
+struct hkcdRay
 {
     // Q14: forced inline as the SDK declares it (HK_FORCE_INLINE setEndPoints, hkcdRayX.h)
     __forceinline void setEndPoints(const hkVector4f& aStart, const hkVector4f& aEnd, const hkSimdFloat32& aFraction)
@@ -1092,7 +1092,7 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
     hkPadSpu<const hknpShape*> m_shape;
     uint8_t unknown028[8];
-    hkcdRayX m_ray;
+    hkcdRay m_ray;
     hkPadSpu<float> m_accuracy;
     hkPadSpu<float> m_startTolerance;
     hkPadSpu<float> m_hitTolerance;
@@ -1156,7 +1156,7 @@ extern const float fHk2BSScaleSC_AIProcess_MiddleHigh;
 
 namespace
 {
-    void DoGetUpAction(ActorX& arActor);
+    void DoGetUpAction(Actor& arActor);
 }
 
 namespace
@@ -1171,20 +1171,20 @@ namespace
     }
 }
 
-extern void Actor_TakeRagdollFallDamage(ActorX* self);
-extern NiAVObject* TESObjectREFR_Get3D(TESObjectREFRX* self);
-extern bool Actor_GetKillQueued(const ActorX* self);
-extern BSFaceGenAnimationData* AIProcess_GetFaceAnimationData(AIProcessX* self, ActorX& arActor);
-extern bhkCharacterController* Actor_GetCharController(const ActorX* self);
-extern void Actor_GetUnderWaterLocationOnReference(const ActorX* self, NiPoint3A* pResult);
-extern float Actor_GetHeight(const ActorX* self);
-extern bool Actor_IsPointSubmergedMoreThan(const ActorX* self, const NiPoint3& arPoint, TESObjectCELL* apCell, float afDepth);
-extern void DoGetUpAction_Actor(ActorX& arActor);
+extern void Actor_TakeRagdollFallDamage(Actor* self);
+extern NiAVObject* TESObjectREFR_Get3D(TESObjectREFR* self);
+extern bool Actor_GetKillQueued(const Actor* self);
+extern BSFaceGenAnimationData* AIProcess_GetFaceAnimationData(AIProcess* self, Actor& arActor);
+extern bhkCharacterController* Actor_GetCharController(const Actor* self);
+extern void Actor_GetUnderWaterLocationOnReference(const Actor* self, NiPoint3A* pResult);
+extern float Actor_GetHeight(const Actor* self);
+extern bool Actor_IsPointSubmergedMoreThan(const Actor* self, const NiPoint3& arPoint, TESObjectCELL* apCell, float afDepth);
+extern void DoGetUpAction_Actor(Actor& arActor);
 
 // `anonymous namespace'::DoGetUp (src: PC_PDB_2019 0x140e86810, function, parameter and local names)
 namespace
 {
-    void DoGetUp(ActorX& arActor, bool abUsingGraphRagdoll)
+    void DoGetUp(Actor& arActor, bool abUsingGraphRagdoll)
     {
         Actor_TakeRagdollFallDamage(&arActor);
         int iGetUpType = 1;

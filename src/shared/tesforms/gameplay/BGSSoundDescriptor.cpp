@@ -47,16 +47,16 @@ struct RecordReader;
 uint32_t TESFile_GetTESChunk(RecordReader* reader);
 bool TESFile_GetChunkData_uint(RecordReader* reader, void* destination, uint32_t bytes);
 
-struct MovementSettings
+struct BGSSoundDescriptor
 {
     void* dispatch;
-    uint64_t managerId;
+    uint64_t pCategory;
     uint32_t state;
 
     void BGSSoundDescriptor_Load(RecordReader* reader);
 };
 
-void MovementSettings::BGSSoundDescriptor_Load(RecordReader* reader)
+void BGSSoundDescriptor::BGSSoundDescriptor_Load(RecordReader* reader)
 {
     if (reader)
     {
@@ -66,7 +66,7 @@ void MovementSettings::BGSSoundDescriptor_Load(RecordReader* reader)
         {
             savedManagerId = 0;
             TESFile_GetChunkData_uint(reader, &savedManagerId, sizeof(savedManagerId));
-            managerId = savedManagerId;
+            pCategory = savedManagerId;
         }
         else if (tag == 'MANS')
         {

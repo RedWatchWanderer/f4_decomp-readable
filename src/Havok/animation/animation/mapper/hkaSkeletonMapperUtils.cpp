@@ -596,7 +596,7 @@ int updatePartitionMappingRangesAndGetIndexInternal( int partitionIndexA, hkArra
 
 // @f4 0x1419a98c0
 namespace ns_updatePartitionMappingRangesAndGetIndex {
-struct hkaSkeletonPartition {
+struct Partition {
     void* m_name;
     int16_t m_startBoneIndex;
     int16_t m_numBones;
@@ -605,7 +605,7 @@ struct hkaSkeletonPartition {
 
 struct hkaSkeleton {
     unsigned char pad00[0x78];
-    hkaSkeletonPartition* m_partitions;
+    Partition* m_partitions;
     int32_t m_numPartitions;
 };
 
@@ -625,10 +625,10 @@ int _updatePartitionMappingRangesAndGetIndex(int16_t boneA, void* partitionMappi
     int16_t index = 0;
 
     if (count > 0) {
-        hkaSkeletonPartition* partitions = skeletonA->m_partitions;
+        Partition* partitions = skeletonA->m_partitions;
         int32_t bone = boneA;
         do {
-            hkaSkeletonPartition& partition = partitions[index];
+            Partition& partition = partitions[index];
             int32_t start = partition.m_startBoneIndex;
             int32_t end = start + partition.m_numBones;
             if ((bone < end) & (start <= bone))
@@ -837,12 +837,12 @@ template void hkArrayUtil::constructWithArray<hkaSkeletonMapperData::ChainMappin
 
 // @f4 0x1419a9c30
 namespace ns_hkArrayUtil_constructWithArray_hkaSkeletonMapperData_SimpleMapping {
-struct hkQsTransform {
+struct hkQsTransformf {
     __m128 m_translation;  // 00
     __m128 m_rotation;     // 10
     __m128 m_scale;        // 20
 
-    hkQsTransform& operator=(const hkQsTransform& other)
+    hkQsTransformf& operator=(const hkQsTransformf& other)
     {
         m_translation = other.m_translation;
         m_rotation = other.m_rotation;
@@ -851,12 +851,12 @@ struct hkQsTransform {
     }
 };
 
-struct LocalSimpleMapping {
+struct SimpleMapping {
     short m_boneA;                               // 00
     short m_boneB;                               // 02
-    hkQsTransform m_aFromBTransform;   // 10
+    hkQsTransformf m_aFromBTransform;   // 10
 
-    LocalSimpleMapping& operator=(const LocalSimpleMapping& other)
+    SimpleMapping& operator=(const SimpleMapping& other)
     {
         m_boneA = other.m_boneA;
         m_boneB = other.m_boneB;
@@ -867,7 +867,7 @@ struct LocalSimpleMapping {
 
 // src: PC_PDB_2019 0x1419a9c30 (hkArrayUtil::constructWithArray<hkaSkeletonMapperData::SimpleMapping>)
 // Copy-constructs n mappings at t from tcopy.
-void hkArrayUtil_constructWithArray_hkaSkeletonMapperData_SimpleMapping(LocalSimpleMapping* t, int n, const LocalSimpleMapping* tcopy)
+void hkArrayUtil_constructWithArray_hkaSkeletonMapperData_SimpleMapping(SimpleMapping* t, int n, const SimpleMapping* tcopy)
 {
     for (int i = 0; i < n; i++) {
         t[i] = tcopy[i];
@@ -918,18 +918,18 @@ template void hkArrayUtil::constructWithArray<hkaSkeletonMapperUtils::UserChain>
 
 // @f4 0x1419a9cb0
 namespace ns_hkArrayUtil_constructWithArray_hkaSkeletonMapperUtils_UserMapping {
-struct Elem
+struct UserMapping
 {
-    Elem() {}
-    Elem(const Elem& o) : a(o.a), b(o.b) {}
+    UserMapping() {}
+    UserMapping(const UserMapping& o) : a(o.a), b(o.b) {}
     uint64_t a;
     uint64_t b;
 };
 
-void hkArrayUtil_constructWithArray_hkaSkeletonMapperUtils_UserMapping(Elem* dst, int n, const Elem* src)
+void hkArrayUtil_constructWithArray_hkaSkeletonMapperUtils_UserMapping(UserMapping* dst, int n, const UserMapping* src)
 {
     for (int i = 0; i < n; i++)
-        ::new (dst + i) Elem(src[i]);
+        ::new (dst + i) UserMapping(src[i]);
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hkaSkeletonMapperUtils_UserMapping
 
@@ -1211,12 +1211,12 @@ struct List {
     uint32_t capacity;
 };
 
-struct Container {
+struct Params {
     uint8_t unk00[0x20];
-    List list20;
-    List list30;
-    List list40;
-    List list50;
+    List m_userPartitionMappingsAtoB;
+    List m_userChains;
+    List m_userMappingsAtoB;
+    List m_userMappingsBtoA;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
@@ -1236,12 +1236,12 @@ static inline void FreeList(List& list)
     list.capacity = 0x80000000;
 }
 
-void hkaSkeletonMapperUtils_Params_dtor(Container* container)
+void hkaSkeletonMapperUtils_Params_dtor(Params* container)
 {
-    FreeList(container->list50);
-    FreeList(container->list40);
-    FreeList(container->list30);
-    FreeList(container->list20);
+    FreeList(container->m_userMappingsBtoA);
+    FreeList(container->m_userMappingsAtoB);
+    FreeList(container->m_userChains);
+    FreeList(container->m_userPartitionMappingsAtoB);
 }
 }   // namespace ns_hkaSkeletonMapperUtils_Params_dtor
 
@@ -1394,7 +1394,7 @@ namespace ns_hkArrayBase_Match_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1403,7 +1403,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_Match_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_Match_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1652,7 +1652,7 @@ template void hkArrayBase<hkaSkeletonMapperData::SimpleMapping>::_insertAt(hkMem
 namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_pushBack {
 struct QwordArray;
 
-struct Object
+struct ChainMapping
 {
     uint16_t unk00;
     uint16_t unk02;
@@ -1669,7 +1669,7 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    ChainMapping* data;
     int32_t size;
     uint32_t capacity;
 };
@@ -1677,12 +1677,12 @@ struct EntryArray
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArrayBase_hkaSkeletonMapperData_ChainMapping_pushBack(EntryArray* array, void* allocator, const Object* entry)
+void hkArrayBase_hkaSkeletonMapperData_ChainMapping_pushBack(EntryArray* array, void* allocator, const ChainMapping* entry)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(allocator, (QwordArray*)array, 0x70);
 
-    Object* slot = array->data + array->size;
+    ChainMapping* slot = array->data + array->size;
     slot->unk00 = entry->unk00;
     slot->unk02 = entry->unk02;
     slot->unk04 = entry->unk04;
@@ -2382,18 +2382,18 @@ uint64_t* hkArray_Match_hkContainerHeapAllocator_expandOne(QwordArray* array)
 namespace ns_hkaSkeleton_getPartitionIndexForBone {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct BonePartition
+struct Partition
 {
     uint8_t unknown000[0x8];
-    short startBone;
-    short boneCount;
+    short m_startBoneIndex;
+    short m_numBones;
     uint8_t unknown00c[0x4];
 };
 
 struct hkaSkeleton
 {
     uint8_t unknown000[0x78];
-    BonePartition* partitions;
+    Partition* partitions;
     int partitionCount;
 };
 
@@ -2404,15 +2404,15 @@ short hkaSkeleton_getPartitionIndexForBone(const hkaSkeleton* object, short bone
     int count = object->partitionCount;
     if (count > 0)
     {
-        BonePartition* partitions = object->partitions;
+        Partition* partitions = object->partitions;
         int target = boneIndex;
         for (; (int)index < count; ++index)
         {
-            const BonePartition& partition = partitions[index];
+            const Partition& partition = partitions[index];
             int before = zero;
             int after = zero;
-            before = target < partition.startBone + partition.boneCount;
-            after = partition.startBone <= target;
+            before = target < partition.m_startBoneIndex + partition.m_numBones;
+            after = partition.m_startBoneIndex <= target;
             if (before & after)
                 return index;
         }
@@ -2425,12 +2425,12 @@ short hkaSkeleton_getPartitionIndexForBone(const hkaSkeleton* object, short bone
 namespace ns_hkArray_pushBack_hkaSkeletonMapperData {
 struct QwordArray;
 
-struct Object
+struct ChainMapping
 {
-    uint16_t unk00;
-    uint16_t unk02;
-    uint16_t unk04;
-    uint16_t unk06;
+    uint16_t m_startBoneA;
+    uint16_t m_endBoneA;
+    uint16_t m_startBoneB;
+    uint16_t m_endBoneB;
     uint64_t unk08;
     __m128 unk10;
     __m128 unk20;
@@ -2442,7 +2442,7 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    ChainMapping* data;
     int32_t size;
     uint32_t capacity;
 };
@@ -2450,16 +2450,16 @@ struct EntryArray
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArray_pushBack_hkaSkeletonMapperData(EntryArray* array, const Object* entry)
+void hkArray_pushBack_hkaSkeletonMapperData(EntryArray* array, const ChainMapping* entry)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x70);
 
-    Object* slot = array->data + array->size;
-    slot->unk00 = entry->unk00;
-    slot->unk02 = entry->unk02;
-    slot->unk04 = entry->unk04;
-    slot->unk06 = entry->unk06;
+    ChainMapping* slot = array->data + array->size;
+    slot->m_startBoneA = entry->m_startBoneA;
+    slot->m_endBoneA = entry->m_endBoneA;
+    slot->m_startBoneB = entry->m_startBoneB;
+    slot->m_endBoneB = entry->m_endBoneB;
     slot->unk10 = entry->unk10;
     slot->unk20 = entry->unk20;
     slot->unk30 = entry->unk30;

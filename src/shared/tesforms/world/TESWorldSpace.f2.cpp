@@ -112,16 +112,16 @@ bool TESWorldSpace::LoadPartial(TESFile* apFile)
 namespace ns_TESWorldSpace_GetMinimumCellCoord {
 extern float real_3f800000;
 
-struct FloatPairSource
+struct TESWorldSpace
 {
     uint8_t unk000[0x1d8];
-    float x;
-    float y;
+    float MinimumCoords_x;
+    float MinimumCoords_y;
 };
 
-void TESWorldSpace_GetMinimumCellCoord(const FloatPairSource* source, int32_t* outX, int32_t* outY)
+void TESWorldSpace_GetMinimumCellCoord(const TESWorldSpace* source, int32_t* outX, int32_t* outY)
 {
-    float value = source->x;
+    float value = source->MinimumCoords_x;
     float one = real_3f800000;
     float zero = 0.0f;
     float whole = (float)(int32_t)value;
@@ -130,7 +130,7 @@ void TESWorldSpace_GetMinimumCellCoord(const FloatPairSource* source, int32_t* o
         whole -= one;
     *outX = (int32_t)whole >> 12;
 
-    value = source->y;
+    value = source->MinimumCoords_y;
     whole = (float)(int32_t)value;
     fraction = value - whole;
     if (fraction < zero)
@@ -143,16 +143,16 @@ void TESWorldSpace_GetMinimumCellCoord(const FloatPairSource* source, int32_t* o
 namespace ns_TESWorldSpace_GetMaximumCellCoord {
 extern float real_3f800000;
 
-struct FixedPointSource
+struct TESWorldSpace
 {
     uint8_t unk000[0x1e0];
-    float xPos;
-    float yPos;
+    float MaximumCoords_x;
+    float MaximumCoords_y;
 };
 
-void TESWorldSpace_GetMaximumCellCoord(FixedPointSource* source, int32_t* outX, int32_t* outY)
+void TESWorldSpace_GetMaximumCellCoord(TESWorldSpace* source, int32_t* outX, int32_t* outY)
 {
-    float value = source->xPos;
+    float value = source->MaximumCoords_x;
     float one = real_3f800000;
     int32_t truncated = (int32_t)value;
     float fraction = value - (float)truncated;
@@ -161,7 +161,7 @@ void TESWorldSpace_GetMaximumCellCoord(FixedPointSource* source, int32_t* outX, 
         whole = whole - one;
     *outX = (int32_t)whole >> 12;
 
-    value = source->yPos;
+    value = source->MaximumCoords_y;
     truncated = (int32_t)value;
     fraction = value - (float)truncated;
     whole = (float)truncated;

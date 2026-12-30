@@ -64,17 +64,17 @@ public:
 };
 } // namespace CombatMathUtilities
 
-struct CombatRanges {
+struct CombatInventory {
   char state[0x1b0];
-  float maximum;
+  float fMaxRange;
   float rangeState[2];
-  float minimum;
+  float fActorExtents;
 };
 class CombatController {
 public:
   char controllerState[0x48];
   CombatState *state;
-  CombatRanges *ranges;
+  CombatInventory *ranges;
 };
 class ActorState;
 struct ActorStateMethods {
@@ -121,8 +121,8 @@ bool CombatPositionMap::CreateLOF(Actor *apActor, const NiPoint3 &arLocation,
     range = CombatUtilities_CalculateAttackRange(apActor, 0);
   else if (apActor->combatController &&
            CombatController_IsFighting(apActor->combatController)) {
-    CombatRanges *ranges = apActor->combatController->ranges;
-    range = ranges->maximum - ranges->minimum;
+    CombatInventory *ranges = apActor->combatController->ranges;
+    range = ranges->fMaxRange - ranges->fActorExtents;
   } else
     range = 0;
   if (range < fCombatPositionLOFMinimumRange_uValue_str)

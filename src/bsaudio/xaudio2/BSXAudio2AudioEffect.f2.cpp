@@ -3,28 +3,28 @@
 #include <math.h>
 
 // @f4 0x141b04da0
-struct ProcessBuffer {
-  float *samples;
-  unsigned flags;
-  unsigned frames;
+struct XAPO_PROCESS_BUFFER_PARAMETERS {
+  float *pBuffer;
+  unsigned BufferFlags;
+  unsigned ValidFrameCount;
 };
 
 struct BSOverdrive_XAPO {
   void *effectState[6];
   unsigned channels;
   float inputGain, outputGain, lower, upper, curvature, linearGain;
-  void Process(unsigned inputs, const ProcessBuffer *input, unsigned outputs,
-               ProcessBuffer *output, int enabled);
+  void Process(unsigned inputs, const XAPO_PROCESS_BUFFER_PARAMETERS *input, unsigned outputs,
+               XAPO_PROCESS_BUFFER_PARAMETERS *output, int enabled);
 };
 
 // src: RTTI BSOverdrive_XAPO and its XAPO processing slot
-void BSOverdrive_XAPO::Process(unsigned inputs, const ProcessBuffer *input,
-                               unsigned outputs, ProcessBuffer *output,
+void BSOverdrive_XAPO::Process(unsigned inputs, const XAPO_PROCESS_BUFFER_PARAMETERS *input,
+                               unsigned outputs, XAPO_PROCESS_BUFFER_PARAMETERS *output,
                                int enabled) {
-  if (!enabled || !inputs || !input || input->flags != 1)
+  if (!enabled || !inputs || !input || input->BufferFlags != 1)
     return;
-  float *sample = input->samples;
-  unsigned count = input->frames * channels;
+  float *sample = input->pBuffer;
+  unsigned count = input->ValidFrameCount * channels;
   for (unsigned i = 0; i < count; ++i, ++sample) {
     float &current = *sample;
     float x = *sample; x *= inputGain;

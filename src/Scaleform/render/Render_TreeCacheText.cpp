@@ -7,7 +7,7 @@
 
 // @f4 0x142457370
 namespace ns_Scaleform_Render_TreeCacheText_ctor {
-struct Object {
+struct TreeCacheText {
     void* vtable;
     uint8_t unk08[0x20];
     void* owner;
@@ -21,20 +21,20 @@ struct Owner {
     void* field_dd8;
 };
 
-struct Temp {
+struct SortKey {
     void* unk00;
     void* unk08;
 };
 
 extern uint8_t Scaleform_Render_TreeCacheText_vftable;
 
-void* Scaleform_Render_SortKey_ctor_SortKeyTextType(Temp* temp, int zero, uint8_t flag);
-void Scaleform_Render_TreeCacheMeshBase_ctor(Object* object, void* arg, void* temp, void* r9, uint32_t size);
+void* Scaleform_Render_SortKey_ctor_SortKeyTextType(SortKey* temp, int zero, uint8_t flag);
+void Scaleform_Render_TreeCacheMeshBase_ctor(TreeCacheText* object, void* arg, void* temp, void* r9, uint32_t size);
 void Scaleform_Render_TextMeshProvider_ctor(void* dest, void* src);
 
-Object* Scaleform_Render_TreeCacheText_ctor(Object* object, void* arg, void* r8, uint32_t flags)
+TreeCacheText* Scaleform_Render_TreeCacheText_ctor(TreeCacheText* object, void* arg, void* r8, uint32_t flags)
 {
-    Temp temp;
+    SortKey temp;
     uint8_t flag = (uint8_t)((flags >> 9) & 1);
     void* result = Scaleform_Render_SortKey_ctor_SortKeyTextType(&temp, 0, flag);
 
@@ -57,22 +57,22 @@ Object* Scaleform_Render_TreeCacheText_ctor(Object* object, void* arg, void* r8,
 
 // @f4 0x142457420
 namespace ns_Scaleform_Render_TreeCacheText_dtor {
-struct Memberc0
+struct TextMeshProvider
 {
 	char data[0x8];
 };
 
-struct Object
+struct TreeCacheText
 {
 	void** pVtable;
 	char pad08[0xb8];
-	Memberc0 kc0;
+	TextMeshProvider kc0;
 };
 extern void* Scaleform_Render_TreeCacheText_vftable[];
 void Scaleform_Render_TextMeshProvider_dtor(void* apThis);
-void Scaleform_Render_TreeCacheMeshBase_dtor(Object* apThis);
+void Scaleform_Render_TreeCacheMeshBase_dtor(TreeCacheText* apThis);
 
-void Scaleform_Render_TreeCacheText_dtor(Object* apThis)
+void Scaleform_Render_TreeCacheText_dtor(TreeCacheText* apThis)
 {
 	apThis->pVtable = Scaleform_Render_TreeCacheText_vftable;
 	Scaleform_Render_TextMeshProvider_dtor(&apThis->kc0);
@@ -87,13 +87,13 @@ extern "C" void Scaleform_Render_TextMeshProvider_dtor(void* self);
 extern "C" void Scaleform_Render_TreeCacheMeshBase_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Cls {
+struct TreeCacheText {
     void* vtable;
     uint8_t unk08[0xb8];
     void* fieldC0;
 };
 
-extern "C" Cls* Scaleform_Render_TreeCacheText_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" TreeCacheText* Scaleform_Render_TreeCacheText_scalar_deleting_dtor(TreeCacheText* self, uint32_t flags)
 {
     self->vtable = &Scaleform_Render_TreeCacheText_vftable;
     Scaleform_Render_TextMeshProvider_dtor(&self->fieldC0);
@@ -135,7 +135,7 @@ void* Scaleform_Render_TreeCacheText_GetMeshProvider_Object::Scaleform_Render_Tr
 
 // @f4 0x142457850
 namespace ns_Scaleform_Render_TreeCacheText_GetNode {
-struct UnkObject {
+struct TreeCacheText {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -143,7 +143,7 @@ struct UnkObject {
     void* unk20;
 };
 
-void* Scaleform_Render_TreeCacheText_GetNode(UnkObject* self) {
+void* Scaleform_Render_TreeCacheText_GetNode(TreeCacheText* self) {
     return self->unk20;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheText_GetNode
@@ -160,13 +160,13 @@ uintptr_t ReadPageEntryHandleAt20(const uintptr_t* fields) {
 
 // @f4 0x1424578a0
 namespace ns_Scaleform_Render_TextLayout_GetParam {
-struct UnkObject {
+struct TextLayout {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* Scaleform_Render_TextLayout_GetParam(UnkObject* self) {
+void* Scaleform_Render_TextLayout_GetParam(TextLayout* self) {
     return &self->unk10;
 }
 }   // namespace ns_Scaleform_Render_TextLayout_GetParam
@@ -227,10 +227,10 @@ void Scaleform_Render_TreeCacheText_RemoveMesh()
 
 // @f4 0x1424579c0
 namespace ns_Scaleform_Render_TreeCacheText_UpdateCache {
-struct Object;
-struct Arg1;
+struct TreeCacheText;
+struct TreeCacheContainer;
 
-struct Object
+struct TreeCacheText
 {
 	char pad00[0x18];
 	unsigned __int64 u18;
@@ -238,16 +238,16 @@ struct Object
 	unsigned short u48;
 };
 
-struct Arg1
+struct TreeCacheContainer
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
+	unsigned __int64 pRoot;
 };
 
-void Scaleform_Render_TreeCacheText_UpdateCache(Object* apThis, Arg1* apArg1, unsigned short auiArg2)
+void Scaleform_Render_TreeCacheText_UpdateCache(TreeCacheText* apThis, TreeCacheContainer* apArg1, unsigned short auiArg2)
 {
 	apThis->u48 = (unsigned short)auiArg2;
-	unsigned __int64 u182 = apArg1->u18;
+	unsigned __int64 u182 = apArg1->pRoot;
 	apThis->u18 = u182;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheText_UpdateCache
@@ -319,9 +319,9 @@ void TreeCacheText::UpdateChildSubtree(TreeNode::NodeData const* data, unsigned 
 
 // @f4 0x142458340
 namespace ns_Scaleform_Render_TreeCacheText_forceUpdateImages {
-class Object;
+class TreeCacheText;
 
-class Object
+class TreeCacheText
 {
 
 public:
@@ -329,7 +329,7 @@ public:
 	virtual void V1(unsigned int);
 };
 
-void Scaleform_Render_TreeCacheText_forceUpdateImages(Object* apThis)
+void Scaleform_Render_TreeCacheText_forceUpdateImages(TreeCacheText* apThis)
 {
 	apThis->V1(0x400);
 }

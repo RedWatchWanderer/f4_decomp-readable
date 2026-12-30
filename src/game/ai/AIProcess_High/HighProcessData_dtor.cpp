@@ -232,17 +232,17 @@ public:
 struct DetectionEvent {
     static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 };
-struct AvoidArea {
+struct AvoidAreaStruct {
     static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
     char data[0x30];
-    AvoidArea* pNext;
+    AvoidAreaStruct* pNext;
 };
 
-inline void DeleteAvoidAreas(AvoidArea*& arpHead)
+inline void DeleteAvoidAreas(AvoidAreaStruct*& arpHead)
 {
-    AvoidArea* pArea = arpHead;
+    AvoidAreaStruct* pArea = arpHead;
     while (pArea) {
-        AvoidArea* pCurrent = pArea;
+        AvoidAreaStruct* pCurrent = pArea;
         pArea = pArea->pNext;
         delete pCurrent;
     }
@@ -335,7 +335,7 @@ struct HighProcessData {
     char pad270[0x8];
     BSPathingLocation CachedPathingLocation;   // 0x278
     char pad2a8[0x28];
-    AvoidArea* pAvoidAreas;   // 0x2d0
+    AvoidAreaStruct* pAvoidAreas;   // 0x2d0
     char pad2d8[0x8];
     BSFixedStringCS strVoiceSubtitle;   // 0x2e0
     BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge> > > KnowledgeArray;   // 0x2e8

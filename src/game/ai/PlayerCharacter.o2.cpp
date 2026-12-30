@@ -1072,14 +1072,14 @@ void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-struct ArrayHolder {
+struct QuestTargetArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
 struct TableEntry {
     uint64_t field_00;
-    ArrayHolder* holder;
+    QuestTargetArray* holder;
     void* field_10;
 };
 
@@ -1103,7 +1103,7 @@ void BSTScatterTableBase_KillTable_TESQuest_QuestTargetArray_BSContainer(Table* 
             do {
                 --remaining;
                 if (entry->field_10) {
-                    ArrayHolder* holder = entry->holder;
+                    QuestTargetArray* holder = entry->holder;
                     if (holder) {
                         if (holder->allocator.data) {
                             holder->allocator.Deallocate();
@@ -1290,30 +1290,30 @@ void BSTGlobalEvent_Notify_PlayerAutoAimActorEvent(Item* item)
 // @f4 0x140ed3db0
 namespace ns_MemoryLevelManager_OnMemoryFree_lambda_7cb54840 {
 // The object reinitialised here.  src: reasoned name
-struct Object
+struct MemoryLevelManager
 {
     uint8_t pad000[8];
 };
 
 // The status block shared by the setup and teardown calls.  src: reasoned name
-struct Status
+struct MEM_FREE_DATA
 {
-    uint8_t first;
-    uint8_t second;
+    uint8_t bLockedRenderer;
+    uint8_t bPausedIOManager;
 };
 
-extern "C" void MemoryLevelManager_BeginMemoryFree(Object* self, Status* status, bool a, bool b);
+extern "C" void MemoryLevelManager_BeginMemoryFree(MemoryLevelManager* self, MEM_FREE_DATA* status, bool a, bool b);
 extern "C" void TES_ClearAllCells(void* object, bool a, bool b);
-extern "C" void MemoryLevelManager_FreeReleasedObjects(Object* self);
-extern "C" void MemoryLevelManager_EndMemoryFree(Object* self, Status* status);
+extern "C" void MemoryLevelManager_FreeReleasedObjects(MemoryLevelManager* self);
+extern "C" void MemoryLevelManager_EndMemoryFree(MemoryLevelManager* self, MEM_FREE_DATA* status);
 
 // The global whose subsystem is reinitialised.  src: reasoned name
 extern "C" void* tes_2;
 
 // Reinitialises the subsystem and its status block.  src: reasoned name
-void MemoryLevelManager_OnMemoryFree_lambda_7cb54840(Object* self, void* unused)
+void MemoryLevelManager_OnMemoryFree_lambda_7cb54840(MemoryLevelManager* self, void* unused)
 {
-    Status status;
+    MEM_FREE_DATA status;
     MemoryLevelManager_BeginMemoryFree(self, &status, false, true);
     TES_ClearAllCells(tes_2, false, true);
     MemoryLevelManager_FreeReleasedObjects(self);
@@ -1428,14 +1428,14 @@ extern "C" bool RemoveFirstEqual_NiLight(Cls* self, void* key)
 
 // @f4 0x140ed3fc0
 namespace ns_BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor {
-struct Val8 { uint32_t lo; uint32_t hi; };
+struct SayOnceTimeStampStruct { uint32_t lo; uint32_t hi; };
 
 struct ScatterEntry {
     uint32_t key;
-    Val8 value;
+    SayOnceTimeStampStruct value;
     ScatterEntry* next;
 
-    void Set(const uint32_t& newKey, const Val8& newValue, ScatterEntry* nextEntry) {
+    void Set(const uint32_t& newKey, const SayOnceTimeStampStruct& newValue, ScatterEntry* nextEntry) {
         key = newKey;
         value = newValue;
         next = nextEntry;
@@ -1454,10 +1454,10 @@ struct ScatterTable {
     ScatterEntry* sentinel;
 
     // src: reasoned name (insert key-value entry into scatter table without growing)
-    bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const Val8* value);
+    bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const SayOnceTimeStampStruct* value);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const Val8* value) {
+bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const SayOnceTimeStampStruct* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
@@ -1691,7 +1691,7 @@ bool BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEff
 
 // @f4 0x140ed49a0
 namespace ns_BSTScatterTableKernel_SetAt_PlayerCharacter_2 {
-struct RefCounted {
+struct VatsEffectTarget {
     volatile long refCount;
 };
 
@@ -1699,15 +1699,15 @@ extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* state);
-void VatsEffectTarget_dtor(RefCounted* obj);
+void VatsEffectTarget_dtor(VatsEffectTarget* obj);
 }
 
 struct SmartPtr {
-    RefCounted* ptr;
+    VatsEffectTarget* ptr;
 
     __forceinline SmartPtr& operator=(const SmartPtr& other) {
-        RefCounted* old = ptr;
-        RefCounted* p = other.ptr;
+        VatsEffectTarget* old = ptr;
+        VatsEffectTarget* p = other.ptr;
         if (p != old) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
@@ -1970,7 +1970,7 @@ extern "C" int32_t SortedInsert_TESObjectREFR_lambda_2a26719a_BSScrapArrayAlloca
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_06eeb997 {
 struct Node;
 
-class Object {
+class NiAVObject {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -2022,7 +2022,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;
+    NiAVObject** children;
     uint16_t capacity;
     uint16_t count;
 };
@@ -2031,7 +2031,7 @@ struct Visitor {
     uint8_t* bytePtr;
 };
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_06eeb997(Object* object, Visitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_06eeb997(NiAVObject* object, Visitor* visitor)
 {
     int result = 0;
     if (object) {
@@ -2043,7 +2043,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_06eeb997(Object* object, Visitor*
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_06eeb997(child, visitor);
             }
         }
@@ -2057,20 +2057,20 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_505fc073 {
 // addr: 0x140ed5070
 // src: public symbol name, PC_PDB_2019 0x140ed5070
 
-struct NPColl
+struct bhkNPCollisionObject
 {
     virtual void v00();
 };
 
 struct Lambda
 {
-    NPColl** m_best;
+    bhkNPCollisionObject** m_best;
     float* m_mass;
 };
 
 struct Node;
 
-struct AVObj
+struct NiAVObject
 {
     virtual void v00();
     virtual void v01();
@@ -2079,36 +2079,36 @@ struct AVObj
     virtual Node* IsNode();
 };
 
-struct Node : AVObj
+struct Node : NiAVObject
 {
 };
 
 struct Obj
 {
     char pad[0x100];
-    NPColl* m_coll;
+    bhkNPCollisionObject* m_coll;
 };
 
 struct Node2
 {
     char pad[0x128];
-    AVObj** m_data;
+    NiAVObject** m_data;
     char pad2[0x132 - 0x130];
     unsigned short m_count;
 };
 
-extern "C" float bhkNPCollisionObject_GetMass(NPColl* c);
+extern "C" float bhkNPCollisionObject_GetMass(bhkNPCollisionObject* c);
 
-int BSVisit_TraverseScenegraphNPCollision_lambda_505fc073(AVObj* o, const Lambda& v)
+int BSVisit_TraverseScenegraphNPCollision_lambda_505fc073(NiAVObject* o, const Lambda& v)
 {
     unsigned int i = 0;
     int r = i;
     if (o)
     {
-        NPColl* c = ((Obj*)o)->m_coll;
+        bhkNPCollisionObject* c = ((Obj*)o)->m_coll;
         if (c)
         {
-            if (((void* (*)(NPColl*))(*(void***)c)[25])(c))
+            if (((void* (*)(bhkNPCollisionObject*))(*(void***)c)[25])(c))
             {
                 float m = bhkNPCollisionObject_GetMass(c);
                 if (m > *v.m_mass)
@@ -2129,7 +2129,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_505fc073(AVObj* o, const Lambda
                 {
                     if (r == 1)
                         break;
-                    AVObj* ch = *(AVObj**)(off + (unsigned long long)n->m_data);
+                    NiAVObject* ch = *(NiAVObject**)(off + (unsigned long long)n->m_data);
                     r = BSVisit_TraverseScenegraphNPCollision_lambda_505fc073(ch, v);
                     ++i;
                     off += 8;
@@ -2227,7 +2227,7 @@ public:
 
 void BSAnimationGraphManager_VisitActiveGraph_ResetGraphJigglerModifiersFunctor(Result* a_result, void* a_arg);
 
-class Object {
+class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -2238,7 +2238,7 @@ public:
     void IAnimationGraphManagerHolder_VisitActiveGraph(void* a_arg);
 };
 
-void Object::IAnimationGraphManagerHolder_VisitActiveGraph(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_VisitActiveGraph(void* a_arg)
 {
     Result* result = 0;
     if (Unk04(&result)) {
@@ -3927,7 +3927,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -3940,7 +3940,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_FatmanDeaths_Event_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -4326,7 +4326,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -4339,7 +4339,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_ItemSteal_Event_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -5112,7 +5112,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -5125,7 +5125,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_SpeechChallengeSucceeded_Event_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -5210,7 +5210,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -5223,7 +5223,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_TravelMarkerStateChange_Event_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -5649,19 +5649,19 @@ MapStub *MapStub::NiTMapBase_ctor_uchar(unsigned int buckets_)
 namespace ns_CheckForQuestTargetsUpdateFunctor_ctor {
 void ConditionCheckParams_ctor_TESCondition(void* self) throw();
 
-struct Holder
+struct CheckForQuestTargetsUpdateFunctor
 {
-    void* object;       // 0x00
-    uint32_t valid;     // 0x08
+    void* pMovingRef;       // 0x00
+    uint32_t eResult;     // 0x08
     uint32_t pad0c;
     char member[0x20];  // 0x10
 };
 
-Holder* CheckForQuestTargetsUpdateFunctor_ctor(Holder* self, void* object)
+CheckForQuestTargetsUpdateFunctor* CheckForQuestTargetsUpdateFunctor_ctor(CheckForQuestTargetsUpdateFunctor* self, void* object)
 {
-    self->object = object;
+    self->pMovingRef = object;
     ConditionCheckParams_ctor_TESCondition(&self->member);
-    self->valid = self->object != 0;
+    self->eResult = self->pMovingRef != 0;
     return self;
 }
 }   // namespace ns_CheckForQuestTargetsUpdateFunctor_ctor
@@ -5674,20 +5674,20 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-struct RefCountedData {
+struct VatsEffectTarget {
     volatile long refCount;
 };
 
-void VatsEffectTarget_dtor(RefCountedData* data);
+void VatsEffectTarget_dtor(VatsEffectTarget* data);
 
 struct RefHolder {
     uint64_t unk00;
-    RefCountedData* data;
+    VatsEffectTarget* data;
 };
 
 void HandleDetail_AsKeyStorage_dtor_VatsEffectTarget(RefHolder* holder)
 {
-    RefCountedData* data = holder->data;
+    VatsEffectTarget* data = holder->data;
     if (data && _InterlockedDecrement(&data->refCount) == 0) {
         VatsEffectTarget_dtor(data);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -9571,20 +9571,20 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-struct RefCountedData {
+struct VatsEffectTarget {
     volatile long refCount;
 };
 
-void VatsEffectTarget_dtor(RefCountedData* data);
+void VatsEffectTarget_dtor(VatsEffectTarget* data);
 
 struct RefHolder {
     uint64_t unk00;
-    RefCountedData* data;
+    VatsEffectTarget* data;
 };
 
 void BSTScatterTableDefaultKVStorage_dtor_VatsEffectTarget(RefHolder* holder)
 {
-    RefCountedData* data = holder->data;
+    VatsEffectTarget* data = holder->data;
     if (data && _InterlockedDecrement(&data->refCount) == 0) {
         VatsEffectTarget_dtor(data);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -9597,15 +9597,15 @@ void BSTScatterTableDefaultKVStorage_dtor_VatsEffectTarget(RefHolder* holder)
 
 // @f4 0x140edc340
 namespace ns_BSTScatterTableEntry_dtor_VatsEffectTarget {
-struct RefCounted
+struct VatsEffectTarget
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct Reference
 {
     uint8_t unknown000[8];
-    RefCounted* object;
+    VatsEffectTarget* object;
     uint64_t unknown010;
 };
 
@@ -9614,17 +9614,17 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 
 extern "C" long _InterlockedDecrement(long* addend);
 
-void VatsEffectTarget_dtor(RefCounted* object);
+void VatsEffectTarget_dtor(VatsEffectTarget* object);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
 void BSTScatterTableEntry_dtor_VatsEffectTarget(Reference* reference)
 {
-    RefCounted* object = reference->object;
+    VatsEffectTarget* object = reference->object;
     reference->unknown010 = 0;
     if (object != NULL)
     {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
         {
             VatsEffectTarget_dtor(object);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -9950,24 +9950,24 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 namespace ns_BSStreamer_BGSFormStreamer_dtor {
 // BSStreamer_BGSFormStreamer_dtor: runs TESFileCollection_dtor on its part at +0x20, then BSStreamer_ScrapAllocator_Free on itself.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
+struct TESFileCollection {
+    uint64_t FileA_pBuffer;  // 00
 
     void TESFileCollection_dtor();
 };
 
-struct Object {
-    uint64_t unk00;  // 00
+struct BGSFormStreamer {
+    uint64_t Streamer_BufferA;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t Streamer_pLoc;  // 10
     uint64_t unk18;  // 18
-    Inner part;  // 20
+    TESFileCollection part;  // 20
 
     void BSStreamer_ScrapAllocator_Free();
     void BSStreamer_BGSFormStreamer_dtor();
 };
 
-void Object::BSStreamer_BGSFormStreamer_dtor()
+void BGSFormStreamer::BSStreamer_BGSFormStreamer_dtor()
 {
     part.TESFileCollection_dtor();
     BSStreamer_ScrapAllocator_Free();
@@ -9996,25 +9996,25 @@ struct BSBezierCurve_dtor_Array {
 };
 
 // Two BSTArrays side by side.
-struct BSBezierCurve_dtor_ArrayPair {
-    BSBezierCurve_dtor_Array first;
-    BSBezierCurve_dtor_Array second;
+struct BSBezierCurve {
+    BSBezierCurve_dtor_Array PointsA;
+    BSBezierCurve_dtor_Array SamplesA;
 };
 
-void BSBezierCurve_dtor(BSBezierCurve_dtor_ArrayPair* pair)
+void BSBezierCurve_dtor(BSBezierCurve* pair)
 {
-    pair->second.~BSBezierCurve_dtor_Array();
-    pair->first.~BSBezierCurve_dtor_Array();
+    pair->SamplesA.~BSBezierCurve_dtor_Array();
+    pair->PointsA.~BSBezierCurve_dtor_Array();
 }
 }   // namespace ns_BSBezierCurve_dtor
 
 // @f4 0x140edc8c0
 namespace ns_QuestTargetArray_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct QuestTargetArray : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(QuestTargetArray* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void QuestTargetArray_dtor(Arr* self)
+void QuestTargetArray_dtor(QuestTargetArray* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -10381,15 +10381,15 @@ bool AdjustFirstPersonLightMagicCasterVisitor_operator_call(void* object, void* 
 
 // @f4 0x140eddfa0
 namespace ns_CheckForQuestTargetsUpdateFunctor_operator_call {
-struct Item_TESQuestTarget_UpdateTargetRef {
+struct TESQuestTarget {
     uint8_t unk00[8];
 };
 
 struct ItemArray_CheckForQuestTargetsUpdateFunctor_operator_call {
-    Item_TESQuestTarget_UpdateTargetRef** begin() { return size == 0 ? 0 : data; }
-    Item_TESQuestTarget_UpdateTargetRef** end() { return size == 0 ? 0 : data + size; }
+    TESQuestTarget** begin() { return size == 0 ? 0 : data; }
+    TESQuestTarget** end() { return size == 0 ? 0 : data + size; }
 
-    Item_TESQuestTarget_UpdateTargetRef** data;  // +0x00
+    TESQuestTarget** data;  // +0x00
     uint64_t capacity;
     uint32_t size;              // +0x10
 };
@@ -10402,15 +10402,15 @@ struct Owner_CheckForQuestTargetsUpdateFunctor_operator_call {
 };
 
 void ConditionCheckParams_InitFromForm(void* part);
-void TESQuestTarget_UpdateTargetRef(Item_TESQuestTarget_UpdateTargetRef* item, void* context);
+void TESQuestTarget_UpdateTargetRef(TESQuestTarget* item, void* context);
 
 uint32_t CheckForQuestTargetsUpdateFunctor_operator_call(Owner_CheckForQuestTargetsUpdateFunctor_operator_call* owner, void* unused, ItemArray_CheckForQuestTargetsUpdateFunctor_operator_call* items)
 {
     ConditionCheckParams_InitFromForm(owner->part);
-    Item_TESQuestTarget_UpdateTargetRef** it = items->begin();
-    Item_TESQuestTarget_UpdateTargetRef** last = items->end();
+    TESQuestTarget** it = items->begin();
+    TESQuestTarget** last = items->end();
     for (; it != last; ++it) {
-        Item_TESQuestTarget_UpdateTargetRef* item = *it;
+        TESQuestTarget* item = *it;
         if (item)
             TESQuestTarget_UpdateTargetRef(item, owner->context);
     }
@@ -11650,20 +11650,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct QuestTargetArray {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* QuestTargetArray_scalar_deleting_dtor(ArrayObject* object, uint32_t flags)
+void* QuestTargetArray_scalar_deleting_dtor(QuestTargetArray* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -12637,7 +12637,7 @@ namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add 
 struct Object;
 struct Arg1;
 struct Elem2_0;
-struct Type3_0;
+struct NiLight;
 
 struct Object
 {
@@ -12647,18 +12647,18 @@ struct Object
 
 struct Arg1
 {
-	Type3_0* p0;
+	NiLight* p0;
 	unsigned char u8;
 };
 
 struct Elem2_0
 {
-	Type3_0* p0;
+	NiLight* p0;
 	unsigned char u8;
 	char pad09[0x7];
 };
 
-struct Type3_0
+struct NiLight
 {
 	char pad00[0x8];
 	volatile long u8;
@@ -12676,7 +12676,7 @@ unsigned int BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	Type3_0* v3 = apArg1->p0;
+	NiLight* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u8);

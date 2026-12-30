@@ -201,37 +201,37 @@ struct ObjectRefCount {
     }
 };
 
-struct ObjectReference {
+struct TESObjectREFR {
     std::aligned_storage<0x1a, 2>::type formState;
-    uint8_t formType;
+    uint8_t cFormType;
     ObjectRefCount reference;
 };
 
 struct ObjectPtr {
-    ObjectReference* object;
+    TESObjectREFR* object;
 
     void Release() const { object->reference.Release(); }
 };
 
-struct Actor : ObjectReference {
+struct Actor : TESObjectREFR {
     std::aligned_storage<0xf8, 8>::type actorState;
     ShapeQuery shape;
 };
 
-struct QuerySettings {
-    virtual ~QuerySettings();
+struct IMovementParameters {
+    virtual ~IMovementParameters();
     virtual float GetScale();
 };
 
-struct ActorQueryState {
+struct PathingRequestFly {
     uint64_t queryState[32];
-    QuerySettings* settings;
+    IMovementParameters* spDefaultParameters;
     uint64_t handleState[7];
-    uint32_t actorHandle;
+    uint32_t hRef;
 };
 
 struct ActorQuery {
-    ActorQueryState* state;
+    PathingRequestFly* state;
     void PathBuilderFlight_GetMaxSpeeds(float& height, float& offset);
 };
 
@@ -245,12 +245,12 @@ void ActorQuery::PathBuilderFlight_GetMaxSpeeds(float& height, float& offset)
     height = 0.0f;
     offset = 0.0f;
     ObjectPtr reference = { 0 };
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&state->actorHandle, &reference);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&state->hRef, &reference);
     Actor* actor = 0;
     if (reference.object) {
         ObjectPtr retained = reference;
-        QuerySettings* settings = state->settings;
-        if (retained.object->formType == 0x41)
+        IMovementParameters* settings = state->spDefaultParameters;
+        if (retained.object->cFormType == 0x41)
             actor = static_cast<Actor*>(retained.object);
         ShapeQuery* shape = &actor->shape;
         const float actorHeight = settings ? IMovementState_DenormalizeSpeed(shape, settings->GetScale())
@@ -1245,7 +1245,7 @@ namespace ns_BSPathingAvoidNodeArray_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-struct HandleList {
+struct BSPathingAvoidNodeArray {
     void BSPathingAvoidNodeArray_dtor();
 
     void Clear() {
@@ -1260,7 +1260,7 @@ struct HandleList {
 };
 
 // Destroys the list.
-void HandleList::BSPathingAvoidNodeArray_dtor() {
+void BSPathingAvoidNodeArray::BSPathingAvoidNodeArray_dtor() {
     Clear();
     Clear();
     BSTArrayBase_dtor(&base);
@@ -1528,7 +1528,7 @@ struct LinkNode
 };
 
 // An entry of the list.  src: reasoned name
-struct LinkEntry
+struct ActionPathData
 {
     LinkNode m_kNode;        // 0x00
 };
@@ -1540,7 +1540,7 @@ struct LinkList
 };
 
 // src: reasoned name — appends the new entry before the head.
-bool BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_AddBack(LinkList* self, LinkEntry* value)
+bool BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_AddBack(LinkList* self, ActionPathData* value)
 {
     if (self->m_pHead || BSTList_CreateList_PathBuilderFlight(self))
     {
@@ -1728,26 +1728,26 @@ struct Element {
     uint8_t unk00[0x48];
 };
 
-struct Owner {
+struct BSPathingSolution {
     uint8_t unk00[0x88];
     uint64_t unk88;
     BSTArrayHeapAllocator allocator;
-    uint32_t count;
+    uint32_t CurrentPathingNodes_iSize;
 };
 
 void BSPathingNode_dtor(Element* element);
 void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* allocator);
 
-void BSPathingSolution_ClearCurrentDetailedPath(Owner* owner)
+void BSPathingSolution_ClearCurrentDetailedPath(BSPathingSolution* owner)
 {
     Element* data = (Element*)owner->allocator.data;
     if (data != 0)
     {
-        uint32_t count = owner->count;
+        uint32_t count = owner->CurrentPathingNodes_iSize;
         for (uint32_t i = 0; i < count; i++)
             BSPathingNode_dtor(&data[i]);
         BSTArrayHeapAllocator_Deallocate(&owner->allocator);
-        owner->count = 0;
+        owner->CurrentPathingNodes_iSize = 0;
     }
     owner->unk88 = 0xffffffffffffffff;
 }
@@ -2114,17 +2114,17 @@ struct SmallArray : public BSTSmallArrayHeapAllocator<0x70>
     BSTArrayBase base;          // 0x78
 };
 
-struct Owner
+struct BSPathingSolution
 {
     char pad00[8];
-    SmallArray array; // 0x08
+    SmallArray VirtualPathingNodes; // 0x08
 
     void BSPathingSolution_PresizeVirtualPathingNodes(uint32_t newSize);
 };
 
-void Owner::BSPathingSolution_PresizeVirtualPathingNodes(uint32_t newSize)
+void BSPathingSolution::BSPathingSolution_PresizeVirtualPathingNodes(uint32_t newSize)
 {
-    SmallArray* self = &array;
+    SmallArray* self = &VirtualPathingNodes;
     uint32_t capacity = self->capacity & ~0x80000000;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x70> > functor(self);
     BSTArrayBase_SetAllocSize(&self->base, functor, capacity, newSize, 0x38);

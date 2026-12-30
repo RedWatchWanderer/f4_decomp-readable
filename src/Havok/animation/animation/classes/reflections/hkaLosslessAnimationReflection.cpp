@@ -76,16 +76,16 @@ void* Obj::hkArrayBase_hkQuaternionf_ctor()
 
 // @f4 0x141e133d0
 namespace ns_hkaLosslessCompressedAnimation_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkaLosslessCompressedAnimation;
 
-struct Object
+struct hkaLosslessCompressedAnimation
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkaLosslessCompressedAnimation_vftable[];
 
-Object* hkaLosslessCompressedAnimation_ctor(Object* apArg1)
+hkaLosslessCompressedAnimation* hkaLosslessCompressedAnimation_ctor(hkaLosslessCompressedAnimation* apArg1)
 {
     apArg1->m0 = hkaLosslessCompressedAnimation_vftable;
     return apArg1;

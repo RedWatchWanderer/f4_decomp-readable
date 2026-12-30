@@ -29,19 +29,19 @@ struct Triple
     void* b;
     void* c;
 };
-struct TripleArray : public BSTArrayHeapAllocator
+struct JobListLocal : public BSTArrayHeapAllocator
 {
     BSTArrayBase base;                  // 0x10
 };
-struct Holder
+struct JobList
 {
-    TripleArray* array;
+    JobListLocal* pJob;
     void BSJobs_JobList_AddJob(void* a, void* b, void* c);
 };
-void Holder::BSJobs_JobList_AddJob(void* a, void* b, void* c)
+void JobList::BSJobs_JobList_AddJob(void* a, void* b, void* c)
 {
 //@@BODY
-    TripleArray* self = array;
+    JobListLocal* self = pJob;
     ScopedMemoryContext scope(0x56);
     uint32_t cap = self->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(self);
@@ -206,12 +206,12 @@ struct Triple
     void* b;
     void* c;
 };
-struct TripleArray : public BSTArrayHeapAllocator
+struct JobListLocal : public BSTArrayHeapAllocator
 {
     BSTArrayBase base;                  // 0x10
     void BSJobs_JobListLocal_AddJob(void* a, void* b, void* c);
 };
-void TripleArray::BSJobs_JobListLocal_AddJob(void* a, void* b, void* c)
+void JobListLocal::BSJobs_JobListLocal_AddJob(void* a, void* b, void* c)
 {
     ScopedMemoryContext scope(0x56);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);

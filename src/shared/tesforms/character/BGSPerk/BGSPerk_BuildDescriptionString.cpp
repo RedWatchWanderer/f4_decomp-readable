@@ -28,13 +28,13 @@ struct Player {
   unsigned short Actor_GetLevel() const;
 };
 extern Player *pPlayer_2;
-struct Condition {
-  Condition *next;
+struct TESConditionItem {
+  TESConditionItem *pNext;
   unsigned char comparisonAndRunOn[16];
-  unsigned short function;
+  unsigned short Data_FunctionData_iFunction;
   ActorValueInfo *value;
   void *secondParameter;
-  unsigned char flags;
+  unsigned char Data_iFlags;
   float TESConditionItem_GetComparisonValue() const;
 };
 struct Description {
@@ -45,7 +45,7 @@ struct BGSPerk {
   Description description;
   unsigned char perkData[0x28];
   signed char requiredLevel;
-  Condition *conditions;
+  TESConditionItem *conditions;
   void BuildDescriptionString(BSString &) const;
 };
 enum { GetBaseAV = 277, GetPermanentAV = 494 };
@@ -54,7 +54,7 @@ enum { GetBaseAV = 277, GetPermanentAV = 494 };
 void BGSPerk::BuildDescriptionString(BSString &out) const {
   static const FixedString gray("<font color='#888888'>");
   static const FixedString close("</font>");
-  Condition *condition = conditions;
+  TESConditionItem *condition = conditions;
   char level[64] = "";
   char requirement[64] = "";
   out.BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0);
@@ -70,11 +70,11 @@ void BGSPerk::BuildDescriptionString(BSString &out) const {
                     sLevelAbbrev_uValue_str, displayLevel, suffix);
     }
   }
-  for (; condition; condition = condition->next) {
-    if (condition->function != GetBaseAV &&
-        condition->function != GetPermanentAV)
+  for (; condition; condition = condition->pNext) {
+    if (condition->Data_FunctionData_iFunction != GetBaseAV &&
+        condition->Data_FunctionData_iFunction != GetPermanentAV)
       continue;
-    unsigned char op = condition->flags >> 5;
+    unsigned char op = condition->Data_iFlags >> 5;
     if (static_cast<unsigned char>(op - 2) > 1)
       continue;
     ActorValueInfo *value = condition->value;
@@ -83,10 +83,10 @@ void BGSPerk::BuildDescriptionString(BSString &out) const {
     const char *name = value->QAbbreviation();
     if (!name)
       continue;
-    bool met = (condition->function == GetBaseAV &&
+    bool met = (condition->Data_FunctionData_iFunction == GetBaseAV &&
                 pPlayer_2->values.GetBaseActorValue(*value) >=
                     condition->TESConditionItem_GetComparisonValue()) ||
-               (condition->function == GetPermanentAV &&
+               (condition->Data_FunctionData_iFunction == GetPermanentAV &&
                 pPlayer_2->values.GetPermanentActorValue(*value) >=
                     condition->TESConditionItem_GetComparisonValue());
     int amount = static_cast<int>(condition->TESConditionItem_GetComparisonValue());

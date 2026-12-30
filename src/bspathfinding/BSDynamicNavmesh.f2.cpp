@@ -99,21 +99,21 @@ struct NavmeshEntry {
 };
 
 // Reasoned layout: the dynamic navmesh owner with its entry array at +0xA8.
-struct NavmeshOwner {
+struct OperationRecord {
     uint8_t pad00[0xa8];
     BSTArray<NavmeshEntry*, BSTArrayHeapAllocator> Entries;  // A8
 };
 
 // Reasoned layout: the closure (captures the owner).
-struct MinDistanceClosure {
-    NavmeshOwner* pOwner;
+struct NavmeshInjection {
+    OperationRecord* pParentRecord;
 };
 
 // src: inferred 0x1424e0880 (BSDynamicNavmesh.cpp, no symbol): the smallest entry distance.
-float DynamicNavmesh_BuildThread_InjectNewNavmeshes_NavmeshInjection_GetMinHeight(const MinDistanceClosure* apClosure)
+float DynamicNavmesh_BuildThread_InjectNewNavmeshes_NavmeshInjection_GetMinHeight(const NavmeshInjection* apClosure)
 {
     float fMin = real_7f7fffff;
-    BSTArray<NavmeshEntry*, BSTArrayHeapAllocator>& rEntries = apClosure->pOwner->Entries;
+    BSTArray<NavmeshEntry*, BSTArrayHeapAllocator>& rEntries = apClosure->pParentRecord->Entries;
     auto current = rEntries.begin();
     const auto last = rEntries.end();
     for (; current != last; ++current) {

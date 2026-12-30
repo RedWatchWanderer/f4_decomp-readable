@@ -19,87 +19,87 @@ extern void* hclUpdateSomeVertexFramesOperator_vftable[];
 void hkStringPtr_ctor_char(void*, int);
 void hkStringPtr_operator_assign_char(void*, const char*);
 
-struct Object
+struct hclUpdateSomeVertexFramesOperator
 {
     void* m0;
-    uint32_t m8;
+    uint32_t m_memSizeAndRefCount;
     uint8_t padc[0x4];
     uint8_t m10;
     uint8_t pad11[0x7];
-    int m18;
+    int m_type;
     uint8_t pad1c[0x4];
-    void* m20;
-    int m28;
-    uint32_t m2c;
-    void* m30;
-    int m38;
-    uint32_t m3c;
-    void* m40;
-    int m48;
-    uint32_t m4c;
-    void* m50;
-    int m58;
-    uint32_t m5c;
-    void* m60;
-    int m68;
-    uint32_t m6c;
-    void* m70;
-    int m78;
-    uint32_t m7c;
-    void* m80;
-    int m88;
-    uint32_t m8c;
-    void* m90;
-    int m98;
-    uint32_t m9c;
-    void* ma0;
-    int ma8;
-    uint32_t mac;
-    int mb0;
+    void* m_involvedTriangles_m_data;
+    int m_involvedTriangles_m_size;
+    uint32_t m_involvedTriangles_m_capacityAndFlags;
+    void* m_involvedVertices_m_data;
+    int m_involvedVertices_m_size;
+    uint32_t m_involvedVertices_m_capacityAndFlags;
+    void* m_selectionVertexToInvolvedVertex_m_data;
+    int m_selectionVertexToInvolvedVertex_m_size;
+    uint32_t m_selectionVertexToInvolvedVertex_m_capacityAndFlags;
+    void* m_involvedVertexToNormalID_m_data;
+    int m_involvedVertexToNormalID_m_size;
+    uint32_t m_involvedVertexToNormalID_m_capacityAndFlags;
+    void* m_triangleFlips_m_data;
+    int m_triangleFlips_m_size;
+    uint32_t m_triangleFlips_m_capacityAndFlags;
+    void* m_referenceVertices_m_data;
+    int m_referenceVertices_m_size;
+    uint32_t m_referenceVertices_m_capacityAndFlags;
+    void* m_tangentEdgeCosAngle_m_data;
+    int m_tangentEdgeCosAngle_m_size;
+    uint32_t m_tangentEdgeCosAngle_m_capacityAndFlags;
+    void* m_tangentEdgeSinAngle_m_data;
+    int m_tangentEdgeSinAngle_m_size;
+    uint32_t m_tangentEdgeSinAngle_m_capacityAndFlags;
+    void* m_biTangentFlip_m_data;
+    int m_biTangentFlip_m_size;
+    uint32_t m_biTangentFlip_m_capacityAndFlags;
+    int m_bufferIdx;
     uint8_t padb4[0x4];
-    uint8_t mb8;
-    uint8_t mb8_hi;
-    uint8_t mba;
+    uint8_t m_updateNormals;
+    uint8_t m_updateTangents;
+    uint8_t m_updateBiTangents;
 };
 
-void* hclUpdateSomeVertexFramesOperator_ctor(Object* apArg1)
+void* hclUpdateSomeVertexFramesOperator_ctor(hclUpdateSomeVertexFramesOperator* apArg1)
 {
-    apArg1->m8 = 0xffff0001u;
+    apArg1->m_memSizeAndRefCount = 0xffff0001u;
     apArg1->m0 = hclOperator_vftable;
     hkStringPtr_ctor_char(&apArg1->m10, 0);
-    apArg1->m18 = 0xd;
+    apArg1->m_type = 0xd;
     apArg1->m0 = hclUpdateSomeVertexFramesOperator_vftable;
-    (&apArg1->m2c)[0] = 0x80000000u;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
-    apArg1->m30 = 0;
-    apArg1->m38 = 0;
-    (&apArg1->m3c)[0] = 0x80000000u;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    (&apArg1->m4c)[0] = 0x80000000u;
-    apArg1->m50 = 0;
-    apArg1->m58 = 0;
-    (&apArg1->m5c)[0] = 0x80000000u;
-    apArg1->m60 = 0;
-    apArg1->m68 = 0;
-    (&apArg1->m6c)[0] = 0x80000000u;
-    apArg1->m70 = 0;
-    apArg1->m78 = 0;
-    (&apArg1->m7c)[0] = 0x80000000u;
-    apArg1->m80 = 0;
-    apArg1->m88 = 0;
-    (&apArg1->m8c)[0] = 0x80000000u;
-    apArg1->m90 = 0;
-    apArg1->m98 = 0;
-    (&apArg1->m9c)[0] = 0x80000000u;
-    apArg1->ma0 = 0;
-    apArg1->ma8 = 0;
-    (&apArg1->mac)[0] = 0x80000000u;
-    apArg1->mb0 = 0;
-    (&apArg1->mb8)[0] = 1;
-    (&apArg1->mb8_hi)[0] = 1;
-    apArg1->mba = 1;
+    (&apArg1->m_involvedTriangles_m_capacityAndFlags)[0] = 0x80000000u;
+    apArg1->m_involvedTriangles_m_data = 0;
+    apArg1->m_involvedTriangles_m_size = 0;
+    apArg1->m_involvedVertices_m_data = 0;
+    apArg1->m_involvedVertices_m_size = 0;
+    (&apArg1->m_involvedVertices_m_capacityAndFlags)[0] = 0x80000000u;
+    apArg1->m_selectionVertexToInvolvedVertex_m_data = 0;
+    apArg1->m_selectionVertexToInvolvedVertex_m_size = 0;
+    (&apArg1->m_selectionVertexToInvolvedVertex_m_capacityAndFlags)[0] = 0x80000000u;
+    apArg1->m_involvedVertexToNormalID_m_data = 0;
+    apArg1->m_involvedVertexToNormalID_m_size = 0;
+    (&apArg1->m_involvedVertexToNormalID_m_capacityAndFlags)[0] = 0x80000000u;
+    apArg1->m_triangleFlips_m_data = 0;
+    apArg1->m_triangleFlips_m_size = 0;
+    (&apArg1->m_triangleFlips_m_capacityAndFlags)[0] = 0x80000000u;
+    apArg1->m_referenceVertices_m_data = 0;
+    apArg1->m_referenceVertices_m_size = 0;
+    (&apArg1->m_referenceVertices_m_capacityAndFlags)[0] = 0x80000000u;
+    apArg1->m_tangentEdgeCosAngle_m_data = 0;
+    apArg1->m_tangentEdgeCosAngle_m_size = 0;
+    (&apArg1->m_tangentEdgeCosAngle_m_capacityAndFlags)[0] = 0x80000000u;
+    apArg1->m_tangentEdgeSinAngle_m_data = 0;
+    apArg1->m_tangentEdgeSinAngle_m_size = 0;
+    (&apArg1->m_tangentEdgeSinAngle_m_capacityAndFlags)[0] = 0x80000000u;
+    apArg1->m_biTangentFlip_m_data = 0;
+    apArg1->m_biTangentFlip_m_size = 0;
+    (&apArg1->m_biTangentFlip_m_capacityAndFlags)[0] = 0x80000000u;
+    apArg1->m_bufferIdx = 0;
+    (&apArg1->m_updateNormals)[0] = 1;
+    (&apArg1->m_updateTangents)[0] = 1;
+    apArg1->m_updateBiTangents = 1;
     hkStringPtr_operator_assign_char(&apArg1->m10, "Update Some Vertex Frames");
     return apArg1;
 }
@@ -177,81 +177,81 @@ hkBool hclUpdateSomeVertexFramesOperator::spuSupported(const hclClothInstance*) 
 
 // @f4 0x141e2fa30
 namespace ns_hclUpdateSomeVertexFramesOperator_getBufferUsage {
-struct Object;
+struct hclUpdateSomeVertexFramesOperator;
 
-struct Object
+struct hclUpdateSomeVertexFramesOperator
 {
     uint8_t pad0[0x20];
-    void* m20;
-    int m28;
+    void* m_involvedTriangles_m_data;
+    int m_involvedTriangles_m_size;
     uint8_t pad2c[0x4];
-    void* m30;
+    void* m_involvedVertices_m_data;
     uint8_t pad38[0x8];
-    void* m40;
-    int m48;
+    void* m_selectionVertexToInvolvedVertex_m_data;
+    int m_selectionVertexToInvolvedVertex_m_size;
     uint8_t pad4c[0x64];
-    int mb0;
+    int m_bufferIdx;
     uint8_t padb4[0x4];
-    unsigned char mb8;
-    unsigned char mb9;
-    unsigned char mba;
+    unsigned char m_updateNormals;
+    unsigned char m_updateTangents;
+    unsigned char m_updateBiTangents;
 };
 
 void* hclBufferUsageTracker_flagVertexRead(void*, int, int, int);
 void* hclBufferUsageTracker_flagVertexWritten(void*, int, int, int);
 
-void hclUpdateSomeVertexFramesOperator_getBufferUsage(Object* apArg1, void* apArg2)
+void hclUpdateSomeVertexFramesOperator_getBufferUsage(hclUpdateSomeVertexFramesOperator* apArg1, void* apArg2)
 {
-    if (apArg1->mb8 != 0)
+    if (apArg1->m_updateNormals != 0)
     {
         int index = 0;
-        if (apArg1->m28 > 0)
+        if (apArg1->m_involvedTriangles_m_size > 0)
         {
             __int64 cur = 0;
             do
             {
-                void* value3 = (uint8_t*)apArg1->m20 + cur;
+                void* value3 = (uint8_t*)apArg1->m_involvedTriangles_m_data + cur;
                 __int64 cur3 = 0;
                 do
                 {
-                    hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->mb0, ((unsigned short*)value3)[cur3], 0);
+                    hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->m_bufferIdx, ((unsigned short*)value3)[cur3], 0);
                     cur3 = cur3 + 1;
                 } while (cur3 < 3);
                 cur = cur + 6;
                 index = index + 1;
-            } while (index < apArg1->m28);
+            } while (index < apArg1->m_involvedTriangles_m_size);
         }
     }
     int value18 = 0;
-    if (apArg1->m48 > 0)
+    if (apArg1->m_selectionVertexToInvolvedVertex_m_size > 0)
     {
         int cur4 = 0;
         __int64 cur5 = 0;
         int value11;
         do
         {
-            value11 = ((unsigned short*)apArg1->m30)[(unsigned int)(*(unsigned short*)((uint8_t*)apArg1->m40 + cur5))];
-            if (apArg1->mb8 != 0)
+            value11 = ((unsigned short*)apArg1->m_involvedVertices_m_data)[(unsigned int)(*(unsigned short*)((uint8_t*)apArg1->m_selectionVertexToInvolvedVertex_m_data + cur5))];
+            if (apArg1->m_updateNormals != 0)
             {
-                int value9 = ((unsigned short*)apArg1->m30)[(unsigned int)(*(unsigned short*)((uint8_t*)apArg1->m40 + cur5))];
-                hclBufferUsageTracker_flagVertexWritten(apArg2, apArg1->mb0, ((unsigned short*)apArg1->m30)[(unsigned int)(*(unsigned short*)((uint8_t*)apArg1->m40 + cur5))], 1);
+                int value9 = ((unsigned short*)apArg1->m_involvedVertices_m_data)[(unsigned int)(*(unsigned short*)((uint8_t*)apArg1->m_selectionVertexToInvolvedVertex_m_data + cur5))];
+                hclBufferUsageTracker_flagVertexWritten(apArg2, apArg1->m_bufferIdx, ((unsigned short*)apArg1->m_involvedVertices_m_data)[(unsigned int)(*(unsigned short*)((uint8_t*)apArg1->m_selectionVertexToInvolvedVertex_m_data + cur5))], 1);
                 value11 = value9;
             }
-            if (apArg1->mb9 != 0)
+            if (apArg1->m_updateTangents != 0)
             {
-                hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->mb0, value11, 0);
-                hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->mb0, value11, 1);
-                hclBufferUsageTracker_flagVertexWritten(apArg2, apArg1->mb0, value11, 2);
+                hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->m_bufferIdx, value11, 0);
+                hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->m_bufferIdx, value11, 1);
+                hclBufferUsageTracker_flagVertexWritten(apArg2, apArg1->m_bufferIdx, value11, 2);
             }
-            if (apArg1->mba != 0)
+            if (apArg1->m_updateBiTangents != 0)
             {
-                hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->mb0, value11, 0);
-                hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->mb0, value11, 1);
-                hclBufferUsageTracker_flagVertexWritten(apArg2, apArg1->mb0, value11, 3);
+                hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->m_bufferIdx, value11, 0);
+                hclBufferUsageTracker_flagVertexRead(apArg2, apArg1->m_bufferIdx, value11, 1);
+                hclBufferUsageTracker_flagVertexWritten(apArg2, apArg1->m_bufferIdx, value11, 3);
             }
             cur4 = cur4 + 1;
             cur5 = cur5 + 2;
-        } while (cur4 < apArg1->m48);
+        } while (cur4 < apArg1->m_selectionVertexToInvolvedVertex_m_size);
         value18 = cur4;
     }
 }
@@ -267,53 +267,53 @@ void hclUpdateSomeVertexFramesOperator_getTransformSetUsage(hclUpdateSomeVertexF
 
 // @f4 0x141e2fbd0
 namespace ns_hclUpdateSomeVertexFramesOperator_executeCpu {
-struct Object
+struct hclBuffer
 {
     uint8_t unk00[0x20];
     uint8_t inputAIsSimd;
     uint8_t unk21[0x27];
     uint8_t inputBIsSimd;
     uint8_t unk49[0x7];
-    void* inputBBuffer;
+    void* m_tangents_m_bufferStart;
     uint8_t unk58[0x8];
     uint8_t outputAIsSimd;
     uint8_t unk61[0x7];
-    void* outputBBuffer;
+    void* m_biTangents_m_bufferStart;
     uint8_t unk70[0x8];
     uint8_t outputBIsSimd;
 };
 
-struct Operator
+struct hclUpdateSomeVertexFramesOperator
 {
     uint8_t unk00[0xb8];
-    uint8_t singleInput;
-    uint8_t dualInput;
-    uint8_t dualOutput;
+    uint8_t m_updateNormals;
+    uint8_t m_updateTangents;
+    uint8_t m_updateBiTangents;
 };
 
-void hclUpdateSomeVertexFramesOperator_execute_N_SimdVertexFrameUpdateInput(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput_SimdVertexFrameUpdateOutput(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_SimdVertexFrameUpdateOutput(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_T_FloatVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateInput(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(Operator* op, Object* buffer);
-void hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateOutput(Operator* op, Object* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_N_SimdVertexFrameUpdateInput(hclUpdateSomeVertexFramesOperator* op, hclBuffer* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput(hclUpdateSomeVertexFramesOperator* op, hclBuffer* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput(hclUpdateSomeVertexFramesOperator* op, hclBuffer* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput(hclUpdateSomeVertexFramesOperator* op, hclBuffer* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_TB_FloatVertexFrameUpdateInput_SimdVertexFrameUpdateOutput(hclUpdateSomeVertexFramesOperator* op, hclBuffer* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(hclUpdateSomeVertexFramesOperator* op, hclBuffer* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_TB_SimdVertexFrameUpdateInput_SimdVertexFrameUpdateOutput(hclUpdateSomeVertexFramesOperator* op, hclBuffer* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_T_FloatVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(hclUpdateSomeVertexFramesOperator* op, hclBuffer* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateInput(hclUpdateSomeVertexFramesOperator* op, hclBuffer* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput(hclUpdateSomeVertexFramesOperator* op, hclBuffer* buffer);
+void hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateOutput(hclUpdateSomeVertexFramesOperator* op, hclBuffer* buffer);
 
 static inline uint8_t AppendFlag(uint8_t index, uint8_t flag)
 {
     return static_cast<uint8_t>(index * 2 + flag);
 }
 
-void hclUpdateSomeVertexFramesOperator_executeCpu(Operator* op, Object* buffer)
+void hclUpdateSomeVertexFramesOperator_executeCpu(hclUpdateSomeVertexFramesOperator* op, hclBuffer* buffer)
 {
     uint8_t simdA = buffer->inputAIsSimd & 1;
     uint8_t simdB = buffer->inputBIsSimd & 1;
 
-    if (op->singleInput)
+    if (op->m_updateNormals)
     {
         uint8_t index = AppendFlag(simdA, simdB);
         switch (index)
@@ -325,12 +325,12 @@ void hclUpdateSomeVertexFramesOperator_executeCpu(Operator* op, Object* buffer)
         }
     }
 
-    if (!op->dualInput || !buffer->inputBBuffer)
+    if (!op->m_updateTangents || !buffer->m_tangents_m_bufferStart)
         return;
 
     uint8_t simdC = buffer->outputAIsSimd & 1;
 
-    if (op->dualOutput && buffer->outputBBuffer)
+    if (op->m_updateBiTangents && buffer->m_biTangents_m_bufferStart)
     {
         uint8_t index = simdA;
         index = AppendFlag(index, simdB);

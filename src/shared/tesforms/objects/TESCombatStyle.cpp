@@ -94,24 +94,24 @@ float TESCombatStyle_QMagicScoreMult(C* self)
 // @f4 0x14030e9b0
 namespace ns_TESCombatStyle_QShoutScoreMult {
 // Owner of a float at 0x38; the class is not identified yet.
-class Unknown {
+class TESCombatStyle {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
     void* unk28;
     void* unk30;
-    float unk38;
+    float GeneralData_fShoutScoreMult;
 
     float TESCombatStyle_QShoutScoreMult() const;
 };
 
 // Returns the float stored at 0x38.
-float Unknown::TESCombatStyle_QShoutScoreMult() const
+float TESCombatStyle::TESCombatStyle_QShoutScoreMult() const
 {
-    return unk38;
+    return GeneralData_fShoutScoreMult;
 }
 }   // namespace ns_TESCombatStyle_QShoutScoreMult
 
@@ -125,35 +125,35 @@ float TESCombatStyle_QUnarmedScoreMult(const void* self)
 // @f4 0x14030e9d0
 namespace ns_TESCombatStyle_QStaffScoreMult {
 // Owner of a float at 0x40; the class is not identified yet.
-class Unknown {
+class TESCombatStyle {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
     void* unk28;
     void* unk30;
     void* unk38;
-    float unk40;
+    float GeneralData_fStaffScoreMult;
 
     float TESCombatStyle_QStaffScoreMult() const;
 };
 
 // Returns the float stored at 0x40.
-float Unknown::TESCombatStyle_QStaffScoreMult() const
+float TESCombatStyle::TESCombatStyle_QStaffScoreMult() const
 {
-    return unk40;
+    return GeneralData_fStaffScoreMult;
 }
 }   // namespace ns_TESCombatStyle_QStaffScoreMult
 
 // @f4 0x14030e9e0
 namespace ns_TESCombatStyle_QAttackIncapacitatedMult {
 // Owner of a float at 0x50; the class is not identified yet.
-class Unknown {
+class TESCombatStyle {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -162,15 +162,15 @@ public:
     void* unk38;
     void* unk40;
     void* unk48;
-    float unk50;
+    float MeleeData_fAttackIncapacitatedMult;
 
     float TESCombatStyle_QAttackIncapacitatedMult() const;
 };
 
 // Returns the float stored at 0x50.
-float Unknown::TESCombatStyle_QAttackIncapacitatedMult() const
+float TESCombatStyle::TESCombatStyle_QAttackIncapacitatedMult() const
 {
-    return unk50;
+    return MeleeData_fAttackIncapacitatedMult;
 }
 }   // namespace ns_TESCombatStyle_QAttackIncapacitatedMult
 
@@ -184,10 +184,10 @@ float TESCombatStyle_QAttackWhenIncapacitatedMult(const void* self)
 // @f4 0x14030ea00
 namespace ns_TESCombatStyle_QPowerAttackIncapacitatedMult {
 // Owner of a float at 0x54; the class is not identified yet.
-class Unknown {
+class TESCombatStyle {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -196,26 +196,26 @@ public:
     void* unk38;
     void* unk40;
     void* unk48;
-    int unk50;
-    float unk54;
+    int MeleeData_fAttackIncapacitatedMult;
+    float MeleeData_fPowerAttackIncapacitatedMult;
 
     float TESCombatStyle_QPowerAttackIncapacitatedMult() const;
 };
 
 // Returns the float stored at 0x54.
-float Unknown::TESCombatStyle_QPowerAttackIncapacitatedMult() const
+float TESCombatStyle::TESCombatStyle_QPowerAttackIncapacitatedMult() const
 {
-    return unk54;
+    return MeleeData_fPowerAttackIncapacitatedMult;
 }
 }   // namespace ns_TESCombatStyle_QPowerAttackIncapacitatedMult
 
 // @f4 0x14030ea10
 namespace ns_TESCombatStyle_QPowerAttackBlockingMult {
 // Owner of a float at 0x58; the class is not identified yet.
-class Unknown {
+class TESCombatStyle {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -225,25 +225,25 @@ public:
     void* unk40;
     void* unk48;
     void* unk50;
-    float unk58;
+    float MeleeData_fPowerAttackBlockingMult;
 
     float TESCombatStyle_QPowerAttackBlockingMult() const;
 };
 
 // Returns the float stored at 0x58.
-float Unknown::TESCombatStyle_QPowerAttackBlockingMult() const
+float TESCombatStyle::TESCombatStyle_QPowerAttackBlockingMult() const
 {
-    return unk58;
+    return MeleeData_fPowerAttackBlockingMult;
 }
 }   // namespace ns_TESCombatStyle_QPowerAttackBlockingMult
 
 // @f4 0x14030ea20
 namespace ns_TESCombatStyle_QBashMult {
 // Owner of a float at 0x5c; the class is not identified yet.
-class Unknown {
+class TESCombatStyle {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -253,26 +253,26 @@ public:
     void* unk40;
     void* unk48;
     void* unk50;
-    int unk58;
-    float unk5c;
+    int MeleeData_fPowerAttackBlockingMult;
+    float MeleeData_fBashMult;
 
     float TESCombatStyle_QBashMult() const;
 };
 
 // Returns the float stored at 0x5c.
-float Unknown::TESCombatStyle_QBashMult() const
+float TESCombatStyle::TESCombatStyle_QBashMult() const
 {
-    return unk5c;
+    return MeleeData_fBashMult;
 }
 }   // namespace ns_TESCombatStyle_QBashMult
 
 // @f4 0x14030ea30
 namespace ns_TESCombatStyle_QBashRecoiledMult {
 // Owner of a float at 0x60; the class is not identified yet.
-class Unknown {
+class TESCombatStyle {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -283,25 +283,25 @@ public:
     void* unk48;
     void* unk50;
     void* unk58;
-    float unk60;
+    float MeleeData_fBashRecoiledMult;
 
     float TESCombatStyle_QBashRecoiledMult() const;
 };
 
 // Returns the float stored at 0x60.
-float Unknown::TESCombatStyle_QBashRecoiledMult() const
+float TESCombatStyle::TESCombatStyle_QBashRecoiledMult() const
 {
-    return unk60;
+    return MeleeData_fBashRecoiledMult;
 }
 }   // namespace ns_TESCombatStyle_QBashRecoiledMult
 
 // @f4 0x14030ea40
 namespace ns_TESCombatStyle_QBashAttackMult {
 // Owner of a float at 0x64; the class is not identified yet.
-class Unknown {
+class TESCombatStyle {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -312,26 +312,26 @@ public:
     void* unk48;
     void* unk50;
     void* unk58;
-    int unk60;
-    float unk64;
+    int MeleeData_fBashRecoiledMult;
+    float MeleeData_fBashAttackMult;
 
     float TESCombatStyle_QBashAttackMult() const;
 };
 
 // Returns the float stored at 0x64.
-float Unknown::TESCombatStyle_QBashAttackMult() const
+float TESCombatStyle::TESCombatStyle_QBashAttackMult() const
 {
-    return unk64;
+    return MeleeData_fBashAttackMult;
 }
 }   // namespace ns_TESCombatStyle_QBashAttackMult
 
 // @f4 0x14030ea50
 namespace ns_TESCombatStyle_QBashPowerAttackMult {
 // Owner of a float at 0x68; the class is not identified yet.
-class Unknown {
+class TESCombatStyle {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -343,25 +343,25 @@ public:
     void* unk50;
     void* unk58;
     void* unk60;
-    float unk68;
+    float MeleeData_fBashPowerAttackMult;
 
     float TESCombatStyle_QBashPowerAttackMult() const;
 };
 
 // Returns the float stored at 0x68.
-float Unknown::TESCombatStyle_QBashPowerAttackMult() const
+float TESCombatStyle::TESCombatStyle_QBashPowerAttackMult() const
 {
-    return unk68;
+    return MeleeData_fBashPowerAttackMult;
 }
 }   // namespace ns_TESCombatStyle_QBashPowerAttackMult
 
 // @f4 0x14030ea60
 namespace ns_TESCombatStyle_QBlockWhenIncapacitatedMult {
 // Owner of a float at 0x70; the class is not identified yet.
-class Unknown {
+class TESCombatStyle {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -374,25 +374,25 @@ public:
     void* unk58;
     void* unk60;
     void* unk68;
-    float unk70;
+    float MeleeData_fBlockWhenIncapacitatedMult;
 
     float TESCombatStyle_QBlockWhenIncapacitatedMult() const;
 };
 
 // Returns the float stored at 0x70.
-float Unknown::TESCombatStyle_QBlockWhenIncapacitatedMult() const
+float TESCombatStyle::TESCombatStyle_QBlockWhenIncapacitatedMult() const
 {
-    return unk70;
+    return MeleeData_fBlockWhenIncapacitatedMult;
 }
 }   // namespace ns_TESCombatStyle_QBlockWhenIncapacitatedMult
 
 // @f4 0x14030ea70
 namespace ns_TESCombatStyle_QSpecialAttackMult {
 // Owner of a float at 0x6c; the class is not identified yet.
-class Unknown {
+class TESCombatStyle {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -404,26 +404,26 @@ public:
     void* unk50;
     void* unk58;
     void* unk60;
-    int unk68;
-    float unk6c;
+    int MeleeData_fBashPowerAttackMult;
+    float MeleeData_fSpecialAttackMult;
 
     float TESCombatStyle_QSpecialAttackMult() const;
 };
 
 // Returns the float stored at 0x6c.
-float Unknown::TESCombatStyle_QSpecialAttackMult() const
+float TESCombatStyle::TESCombatStyle_QSpecialAttackMult() const
 {
-    return unk6c;
+    return MeleeData_fSpecialAttackMult;
 }
 }   // namespace ns_TESCombatStyle_QSpecialAttackMult
 
 // @f4 0x14030ea80
 namespace ns_TESCombatStyle_QAccuracyMult {
 // Owner of a float at 0x78; the class is not identified yet.
-class Unknown {
+class TESCombatStyle {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -437,25 +437,25 @@ public:
     void* unk60;
     void* unk68;
     void* unk70;
-    float unk78;
+    float RangedData;
 
     float TESCombatStyle_QAccuracyMult() const;
 };
 
 // Returns the float stored at 0x78.
-float Unknown::TESCombatStyle_QAccuracyMult() const
+float TESCombatStyle::TESCombatStyle_QAccuracyMult() const
 {
-    return unk78;
+    return RangedData;
 }
 }   // namespace ns_TESCombatStyle_QAccuracyMult
 
 // @f4 0x14030ea90
 namespace ns_TESCombatStyle_QCircleMult {
 // Owner of a float at 0x7c; the class is not identified yet.
-class Unknown {
+class TESCombatStyle {
 public:
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -469,187 +469,187 @@ public:
     void* unk60;
     void* unk68;
     void* unk70;
-    int unk78;
-    float unk7c;
+    int RangedData;
+    float CloseRangeData_fCircleMult;
 
     float TESCombatStyle_QCircleMult() const;
 };
 
 // Returns the float stored at 0x7c.
-float Unknown::TESCombatStyle_QCircleMult() const
+float TESCombatStyle::TESCombatStyle_QCircleMult() const
 {
-    return unk7c;
+    return CloseRangeData_fCircleMult;
 }
 }   // namespace ns_TESCombatStyle_QCircleMult
 
 // @f4 0x14030eaa0
 namespace ns_TESCombatStyle_QFallbackMult {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0x80];
-    float m_value;
+    float CloseRangeData_fFallbackMult;
 };
 
-float TESCombatStyle_QFallbackMult(Obj* self) { return self->m_value; }
+float TESCombatStyle_QFallbackMult(TESCombatStyle* self) { return self->CloseRangeData_fFallbackMult; }
 }   // namespace ns_TESCombatStyle_QFallbackMult
 
 // @f4 0x14030eab0
 namespace ns_TESCombatStyle_QFlankDistanceMult {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0x84];
-    float m_value;
+    float CloseRangeData_fFlankDistanceMult;
 };
 
-float TESCombatStyle_QFlankDistanceMult(Obj* self) { return self->m_value; }
+float TESCombatStyle_QFlankDistanceMult(TESCombatStyle* self) { return self->CloseRangeData_fFlankDistanceMult; }
 }   // namespace ns_TESCombatStyle_QFlankDistanceMult
 
 // @f4 0x14030eac0
 namespace ns_TESCombatStyle_QFlankVarianceMult {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xa4];
-    float m_value;
+    float CloseRangeData_fFlankVarianceMult;
 };
 
-float TESCombatStyle_QFlankVarianceMult(Obj* self) { return self->m_value; }
+float TESCombatStyle_QFlankVarianceMult(TESCombatStyle* self) { return self->CloseRangeData_fFlankVarianceMult; }
 }   // namespace ns_TESCombatStyle_QFlankVarianceMult
 
 // @f4 0x14030ead0
 namespace ns_TESCombatStyle_QStalkTimeMult {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0x88];
-    float m_value;
+    float CloseRangeData_fStalkTimeMult;
 };
 
-float TESCombatStyle_QStalkTimeMult(Obj* self) { return self->m_value; }
+float TESCombatStyle_QStalkTimeMult(TESCombatStyle* self) { return self->CloseRangeData_fStalkTimeMult; }
 }   // namespace ns_TESCombatStyle_QStalkTimeMult
 
 // @f4 0x14030eae0
 namespace ns_TESCombatStyle_QStrafeMult {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xa8];
-    float m_value;
+    float LongRangeData_fStrafeMult;
 };
 
-float TESCombatStyle_QStrafeMult(Obj* self) { return self->m_value; }
+float TESCombatStyle_QStrafeMult(TESCombatStyle* self) { return self->LongRangeData_fStrafeMult; }
 }   // namespace ns_TESCombatStyle_QStrafeMult
 
 // @f4 0x14030eaf0
 namespace ns_TESCombatStyle_QAdjustRangeMult {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xac];
-    float m_value;
+    float LongRangeData_fAdjustRangeMult;
 };
 
-float TESCombatStyle_QAdjustRangeMult(Obj* self) { return self->m_value; }
+float TESCombatStyle_QAdjustRangeMult(TESCombatStyle* self) { return self->LongRangeData_fAdjustRangeMult; }
 }   // namespace ns_TESCombatStyle_QAdjustRangeMult
 
 // @f4 0x14030eb00
 namespace ns_TESCombatStyle_QCrouchMult {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xb0];
-    float m_value;
+    float LongRangeData_fCrouchMult;
 };
 
-float TESCombatStyle_QCrouchMult(Obj* self) { return self->m_value; }
+float TESCombatStyle_QCrouchMult(TESCombatStyle* self) { return self->LongRangeData_fCrouchMult; }
 }   // namespace ns_TESCombatStyle_QCrouchMult
 
 // @f4 0x14030eb10
 namespace ns_TESCombatStyle_QWaitMult {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xb4];
-    float m_value;
+    float LongRangeData_fWaitMult;
 };
 
-float TESCombatStyle_QWaitMult(Obj* self) { return self->m_value; }
+float TESCombatStyle_QWaitMult(TESCombatStyle* self) { return self->LongRangeData_fWaitMult; }
 }   // namespace ns_TESCombatStyle_QWaitMult
 
 // @f4 0x14030eb20
 namespace ns_TESCombatStyle_QRangeMult {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xb8];
-    float m_value;
+    float LongRangeData_fRangeMult;
 };
 
-float TESCombatStyle_QRangeMult(Obj* self) { return self->m_value; }
+float TESCombatStyle_QRangeMult(TESCombatStyle* self) { return self->LongRangeData_fRangeMult; }
 }   // namespace ns_TESCombatStyle_QRangeMult
 
 // @f4 0x14030eb30
 namespace ns_TESCombatStyle_QCoverSearchDistanceMult {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xbc];
-    float m_value;
+    float CoverData;
 };
 
-float TESCombatStyle_QCoverSearchDistanceMult(Obj* self) { return self->m_value; }
+float TESCombatStyle_QCoverSearchDistanceMult(TESCombatStyle* self) { return self->CoverData; }
 }   // namespace ns_TESCombatStyle_QCoverSearchDistanceMult
 
 // @f4 0x14030eb40
 namespace ns_TESCombatStyle_QHoverChance {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xc0];
-    float m_value;
+    float FlightData_fHoverChance;
 };
 
-float TESCombatStyle_QHoverChance(Obj* self) { return self->m_value; }
+float TESCombatStyle_QHoverChance(TESCombatStyle* self) { return self->FlightData_fHoverChance; }
 }   // namespace ns_TESCombatStyle_QHoverChance
 
 // @f4 0x14030eb50
 namespace ns_TESCombatStyle_QDiveBombChance {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xc4];
-    float m_value;
+    float FlightData_fDiveBombChance;
 };
 
-float TESCombatStyle_QDiveBombChance(Obj* self) { return self->m_value; }
+float TESCombatStyle_QDiveBombChance(TESCombatStyle* self) { return self->FlightData_fDiveBombChance; }
 }   // namespace ns_TESCombatStyle_QDiveBombChance
 
 // @f4 0x14030eb60
 namespace ns_TESCombatStyle_QGroundAttackChance {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xc8];
-    float m_value;
+    float FlightData_fGroundAttackChance;
 };
 
-float TESCombatStyle_QGroundAttackChance(Obj* self) { return self->m_value; }
+float TESCombatStyle_QGroundAttackChance(TESCombatStyle* self) { return self->FlightData_fGroundAttackChance; }
 }   // namespace ns_TESCombatStyle_QGroundAttackChance
 
 // @f4 0x14030eb70
 namespace ns_TESCombatStyle_QHoverTimeMult {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xcc];
-    float m_value;
+    float FlightData_fHoverTimeMult;
 };
 
-float TESCombatStyle_QHoverTimeMult(Obj* self) { return self->m_value; }
+float TESCombatStyle_QHoverTimeMult(TESCombatStyle* self) { return self->FlightData_fHoverTimeMult; }
 }   // namespace ns_TESCombatStyle_QHoverTimeMult
 
 // @f4 0x14030eb80
 namespace ns_TESCombatStyle_QGroundAttackTimeMult {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xd0];
-    float m_value;
+    float FlightData_fGroundAttackTimeMult;
 };
 
-float TESCombatStyle_QGroundAttackTimeMult(Obj* self) { return self->m_value; }
+float TESCombatStyle_QGroundAttackTimeMult(TESCombatStyle* self) { return self->FlightData_fGroundAttackTimeMult; }
 }   // namespace ns_TESCombatStyle_QGroundAttackTimeMult
 
 // @f4 0x14030eb90
 namespace ns_TESCombatStyle_QPerchAttackChance {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xd4];
-    float m_value;
+    float FlightData_fPerchAttackChance;
 };
 
-float TESCombatStyle_QPerchAttackChance(Obj* self) { return self->m_value; }
+float TESCombatStyle_QPerchAttackChance(TESCombatStyle* self) { return self->FlightData_fPerchAttackChance; }
 }   // namespace ns_TESCombatStyle_QPerchAttackChance
 
 // @f4 0x14030eba0
 namespace ns_TESCombatStyle_QPerchAttackTimeMult {
-struct Obj {
+struct TESCombatStyle {
     char m_pad_0x0[0xd8];
-    float m_value;
+    float FlightData_fPerchAttackTimeMult;
 };
 
-float TESCombatStyle_QPerchAttackTimeMult(Obj* self) { return self->m_value; }
+float TESCombatStyle_QPerchAttackTimeMult(TESCombatStyle* self) { return self->FlightData_fPerchAttackTimeMult; }
 }   // namespace ns_TESCombatStyle_QPerchAttackTimeMult
 
 // @f4 0x14030ebb0
@@ -700,37 +700,37 @@ bool HolderStub::TESCombatStyle_lambda_3763db3e_operator_call(void **item)
 
 // @f4 0x14030ec20
 namespace ns_CombatStyleGeneralData_ctor {
-struct Object
+struct CombatStyleGeneralData
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
+	unsigned int fOffensiveMult;
+	unsigned int fDefensiveMult;
+	unsigned int fGroupOffensiveMult;
+	unsigned int fMeleeScoreMult;
+	unsigned int fMagicScoreMult;
+	unsigned int fRangedScoreMult;
+	unsigned int fShoutScoreMult;
+	unsigned int fUnarmedScoreMult;
+	unsigned int fStaffScoreMult;
+	unsigned int fAvoidThreatChance;
+	unsigned int fDodgeThreatChance;
+	unsigned int fEvadeThreatChance;
 };
 
 
-Object* CombatStyleGeneralData_ctor(Object* apThis)
+CombatStyleGeneralData* CombatStyleGeneralData_ctor(CombatStyleGeneralData* apThis)
 {
-	apThis->u0 = 0x3f000000;
-	apThis->u4 = 0x3f000000;
-	apThis->u8 = 0x3f800000;
-	apThis->uc = 0x3f800000;
-	apThis->u10 = 0x3f800000;
-	apThis->u14 = 0x3f800000;
-	apThis->u18 = 0x3f800000;
-	apThis->u1c = 0x3f800000;
-	apThis->u20 = 0x3f800000;
-	apThis->u24 = 0x3e4ccccd;
-	apThis->u28 = 0x3e4ccccd;
-	apThis->u2c = 0x3e4ccccd;
+	apThis->fOffensiveMult = 0x3f000000;
+	apThis->fDefensiveMult = 0x3f000000;
+	apThis->fGroupOffensiveMult = 0x3f800000;
+	apThis->fMeleeScoreMult = 0x3f800000;
+	apThis->fMagicScoreMult = 0x3f800000;
+	apThis->fRangedScoreMult = 0x3f800000;
+	apThis->fShoutScoreMult = 0x3f800000;
+	apThis->fUnarmedScoreMult = 0x3f800000;
+	apThis->fStaffScoreMult = 0x3f800000;
+	apThis->fAvoidThreatChance = 0x3e4ccccd;
+	apThis->fDodgeThreatChance = 0x3e4ccccd;
+	apThis->fEvadeThreatChance = 0x3e4ccccd;
 	return apThis;
 }
 }   // namespace ns_CombatStyleGeneralData_ctor
@@ -766,17 +766,17 @@ extern "C" CombatStyleMeleeData_ctor_Struct* CombatStyleMeleeData_ctor(CombatSty
 
 // @f4 0x14030ecd0
 namespace ns_CombatStyleRangedData_ctor {
-struct Object
+struct CombatStyleRangedData
 {
-    Object* CombatStyleRangedData_ctor();
+    CombatStyleRangedData* CombatStyleRangedData_ctor();
 
-    uint32_t value; // 0x00
+    uint32_t fAccuracyMult; // 0x00
 };
 
 // Constructor: sets the field at 0x0 to 0x3f400000.
-Object* Object::CombatStyleRangedData_ctor()
+CombatStyleRangedData* CombatStyleRangedData::CombatStyleRangedData_ctor()
 {
-    value = 0x3f400000;
+    fAccuracyMult = 0x3f400000;
     return this;
 }
 }   // namespace ns_CombatStyleRangedData_ctor
@@ -812,69 +812,69 @@ extern "C" CombatStyleCloseRangeData_ctor_Struct* CombatStyleCloseRangeData_ctor
 
 // @f4 0x14030ed30
 namespace ns_CombatStyleLongRangeData_ctor {
-struct Object
+struct CombatStyleLongRangeData
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
+	unsigned int fStrafeMult;
+	unsigned int fAdjustRangeMult;
+	unsigned int fCrouchMult;
+	unsigned int fWaitMult;
+	unsigned int fRangeMult;
 };
 
 
-Object* CombatStyleLongRangeData_ctor(Object* apThis)
+CombatStyleLongRangeData* CombatStyleLongRangeData_ctor(CombatStyleLongRangeData* apThis)
 {
-	apThis->u0 = 0x3f000000;
-	apThis->u4 = 0x3f000000;
-	apThis->u8 = 0x3f000000;
-	apThis->uc = 0x3f000000;
-	apThis->u10 = 0x3f000000;
+	apThis->fStrafeMult = 0x3f000000;
+	apThis->fAdjustRangeMult = 0x3f000000;
+	apThis->fCrouchMult = 0x3f000000;
+	apThis->fWaitMult = 0x3f000000;
+	apThis->fRangeMult = 0x3f000000;
 	return apThis;
 }
 }   // namespace ns_CombatStyleLongRangeData_ctor
 
 // @f4 0x14030ed60
 namespace ns_CombatStyleCoverData_ctor {
-struct Object
+struct CombatStyleCoverData
 {
-    Object* CombatStyleCoverData_ctor();
+    CombatStyleCoverData* CombatStyleCoverData_ctor();
 
-    uint32_t value; // 0x00
+    uint32_t fCoverSearchDistanceMult; // 0x00
 };
 
 // Constructor: sets the field at 0x0 to 0x3f000000.
-Object* Object::CombatStyleCoverData_ctor()
+CombatStyleCoverData* CombatStyleCoverData::CombatStyleCoverData_ctor()
 {
-    value = 0x3f000000;
+    fCoverSearchDistanceMult = 0x3f000000;
     return this;
 }
 }   // namespace ns_CombatStyleCoverData_ctor
 
 // @f4 0x14030ed70
 namespace ns_CombatStyleFlightData_ctor {
-struct Object
+struct CombatStyleFlightData
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
+	unsigned int fHoverChance;
+	unsigned int fDiveBombChance;
+	unsigned int fGroundAttackChance;
+	unsigned int fHoverTimeMult;
+	unsigned int fGroundAttackTimeMult;
+	unsigned int fPerchAttackChance;
+	unsigned int fPerchAttackTimeMult;
+	unsigned int fFlyingAttackChance;
 };
 
 
-Object* CombatStyleFlightData_ctor(Object* apThis)
+CombatStyleFlightData* CombatStyleFlightData_ctor(CombatStyleFlightData* apThis)
 {
-	apThis->u0 = 0x3f000000;
-	apThis->u4 = 0x3f800000;
-	apThis->u8 = 0x3f000000;
-	apThis->uc = 0x3f000000;
-	apThis->u10 = 0x3f000000;
-	apThis->u14 = 0x3f000000;
-	apThis->u18 = 0x3f000000;
-	apThis->u1c = 0x3f400000;
+	apThis->fHoverChance = 0x3f000000;
+	apThis->fDiveBombChance = 0x3f800000;
+	apThis->fGroundAttackChance = 0x3f000000;
+	apThis->fHoverTimeMult = 0x3f000000;
+	apThis->fGroundAttackTimeMult = 0x3f000000;
+	apThis->fPerchAttackChance = 0x3f000000;
+	apThis->fPerchAttackTimeMult = 0x3f000000;
+	apThis->fFlyingAttackChance = 0x3f400000;
 	return apThis;
 }
 }   // namespace ns_CombatStyleFlightData_ctor
@@ -899,19 +899,19 @@ void *GetInitializedRegistryObject25() {
 
 // @f4 0x14030efe0
 namespace ns_TESCombatStyle_InitializeData {
-struct CombatStyleData20 {
+struct CombatStyleGeneralData {
     uint8_t bytes[0x5C];
 };
 
-struct CombatStyleData7C {
+struct CombatStyleCloseRangeData {
     uint8_t bytes[0x2C];
 };
 
-struct CombatStyleDataA8 {
+struct CombatStyleLongRangeData {
     uint8_t bytes[0x10];
 };
 
-struct CombatStyleDataC0 {
+struct CombatStyleFlightData {
     uint8_t bytes[0x24];
 };
 
@@ -936,12 +936,12 @@ extern "C" DefaultCombatStyleInfo* BSTSingletonImplicit_BGSDefaultObjectManager_
 class TESCombatStyle {
 public:
     uint8_t unk08[0x18];
-    CombatStyleData20 data20;
-    CombatStyleData7C data7C;
-    CombatStyleDataA8 dataA8;
+    CombatStyleGeneralData data20;
+    CombatStyleCloseRangeData data7C;
+    CombatStyleLongRangeData dataA8;
     uint32_t LongRangeData_fRangeMult;
     uint32_t CoverData_fCoverSearchDistanceMult;
-    CombatStyleDataC0 dataC0;
+    CombatStyleFlightData dataC0;
 
     virtual void InitializeData();
 };
@@ -1726,9 +1726,9 @@ unsigned int CombatStyleFormFactory::ConcreteObjectFormFactory_TESCombatStyle_83
 
 // @f4 0x14030fdb0
 namespace ns_TESCombatStyle_QCloseRangeData {
-struct UnkObject {
+struct TESCombatStyle {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -1742,19 +1742,19 @@ struct UnkObject {
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint32_t unk78;
+    uint32_t RangedData;
     uint8_t unk7C;
 };
 
-void* TESCombatStyle_QCloseRangeData(UnkObject* self) {
+void* TESCombatStyle_QCloseRangeData(TESCombatStyle* self) {
     return &self->unk7C;
 }
 }   // namespace ns_TESCombatStyle_QCloseRangeData
 
 // @f4 0x14030fdc0
 namespace ns_TESCombatStyle_QCoverData {
-struct Obj { char m_pad[1]; };
-Obj* TESCombatStyle_QCoverData(Obj* self) { return (Obj*)((char*)self + 0xbc); }
+struct TESCombatStyle { char m_pad[1]; };
+TESCombatStyle* TESCombatStyle_QCoverData(TESCombatStyle* self) { return (TESCombatStyle*)((char*)self + 0xbc); }
 }   // namespace ns_TESCombatStyle_QCoverData
 
 // @f4 0x14030fdd0
@@ -1765,46 +1765,46 @@ bool DwordAtE0HasMaskBits(const uint32_t* fields, uint32_t mask) {
 
 // @f4 0x14030fde0
 namespace ns_TESCombatStyle_QFlags {
-struct Obj {
+struct TESCombatStyle {
     char m_pad[0xe0];
-    int m_value;
+    int uiFlags;
 };
 
-int TESCombatStyle_QFlags(Obj* self) { return self->m_value; }
+int TESCombatStyle_QFlags(TESCombatStyle* self) { return self->uiFlags; }
 }   // namespace ns_TESCombatStyle_QFlags
 
 // @f4 0x14030fdf0
 namespace ns_TESCombatStyle_QFlightData {
-struct Obj { char m_pad[1]; };
-Obj* TESCombatStyle_QFlightData(Obj* self) { return (Obj*)((char*)self + 0xc0); }
+struct TESCombatStyle { char m_pad[1]; };
+TESCombatStyle* TESCombatStyle_QFlightData(TESCombatStyle* self) { return (TESCombatStyle*)((char*)self + 0xc0); }
 }   // namespace ns_TESCombatStyle_QFlightData
 
 // @f4 0x14030fe00
 namespace ns_TESCombatStyle_QGeneralData {
-struct UnkObject {
+struct TESCombatStyle {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint8_t unk20;
 };
 
-void* TESCombatStyle_QGeneralData(UnkObject* self) {
+void* TESCombatStyle_QGeneralData(TESCombatStyle* self) {
     return &self->unk20;
 }
 }   // namespace ns_TESCombatStyle_QGeneralData
 
 // @f4 0x14030fe10
 namespace ns_TESCombatStyle_QLongRangeData {
-struct Obj { char m_pad[1]; };
-Obj* TESCombatStyle_QLongRangeData(Obj* self) { return (Obj*)((char*)self + 0xa8); }
+struct TESCombatStyle { char m_pad[1]; };
+TESCombatStyle* TESCombatStyle_QLongRangeData(TESCombatStyle* self) { return (TESCombatStyle*)((char*)self + 0xa8); }
 }   // namespace ns_TESCombatStyle_QLongRangeData
 
 // @f4 0x14030fe20
 namespace ns_TESCombatStyle_QMeleeData {
-struct UnkObject {
+struct TESCombatStyle {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -1816,16 +1816,16 @@ struct UnkObject {
     uint8_t unk50;
 };
 
-void* TESCombatStyle_QMeleeData(UnkObject* self) {
+void* TESCombatStyle_QMeleeData(TESCombatStyle* self) {
     return &self->unk50;
 }
 }   // namespace ns_TESCombatStyle_QMeleeData
 
 // @f4 0x14030fe30
 namespace ns_TESCombatStyle_QRangedData {
-struct UnkObject {
+struct TESCombatStyle {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -1842,7 +1842,7 @@ struct UnkObject {
     uint8_t unk78;
 };
 
-void* TESCombatStyle_QRangedData(UnkObject* self) {
+void* TESCombatStyle_QRangedData(TESCombatStyle* self) {
     return &self->unk78;
 }
 }   // namespace ns_TESCombatStyle_QRangedData

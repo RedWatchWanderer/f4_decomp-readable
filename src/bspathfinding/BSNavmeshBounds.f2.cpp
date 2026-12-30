@@ -66,24 +66,24 @@ extern bool BSNavmeshMath_IsPointInsideTriangle(const NiPoint3 &, const NiPoint3
                           const NiPoint3 &, float &, float, float);
 extern void BSNavmeshMath_ProjectPointOntoSegment(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &,
                           NiPoint3 &);
-struct Triangle {
+struct NavMeshBoundsTriangle {
   unsigned short index[3];
 };
-struct Bounds {
+struct BSNavmeshBounds {
   NiPoint3 low, high;
-  const Triangle *triangles;
-  const NiPoint3 *vertices;
-  unsigned short count;
+  const NavMeshBoundsTriangle *pTriangles;
+  const NiPoint3 *pVertices;
+  unsigned short uiNumTriangles;
   NiPoint3 BSNavmeshBounds_DistanceFromPointToBounds(const NiPoint3 &point) const;
 };
-NiPoint3 Bounds::BSNavmeshBounds_DistanceFromPointToBounds(const NiPoint3 &point) const {
-  if (vertices) {
+NiPoint3 BSNavmeshBounds::BSNavmeshBounds_DistanceFromPointToBounds(const NiPoint3 &point) const {
+  if (pVertices) {
     NiPoint3 nearest;
     float distance = FLT_MAX;
-    for (unsigned i = 0; i < count; ++i) {
-      const Triangle &tri = triangles[i];
-      NiPoint3 corners[3] = {vertices[tri.index[0]], vertices[tri.index[1]],
-                             vertices[tri.index[2]]};
+    for (unsigned i = 0; i < uiNumTriangles; ++i) {
+      const NavMeshBoundsTriangle &tri = pTriangles[i];
+      NiPoint3 corners[3] = {pVertices[tri.index[0]], pVertices[tri.index[1]],
+                             pVertices[tri.index[2]]};
       float dz;
       float height = high.z - low.z;
       if (BSNavmeshMath_IsPointInsideTriangle(corners[0], corners[1], corners[2], point, dz, height,

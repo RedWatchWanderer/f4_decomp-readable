@@ -965,17 +965,17 @@ struct ActorSmartPointer : BSPointerHandleSmartPointerBase
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* apHandle, ActorSmartPointer* aspOut);
 
-struct ExecContext
+struct WeaponFiredEvent
 {
     char pad00[8];
-    TESObjectREFR* target;                  // 0x08
+    TESObjectREFR* spShooter;                  // 0x08
 };
 
 class BGSProcedureUseWeaponExecState
 {
 public:
     virtual void v00();
-    virtual int ProcessEvent(ExecContext* ctx);
+    virtual int ProcessEvent(WeaponFiredEvent* ctx);
 
     char pad08[0x2c - 8];
     uint32_t handle;                        // 0x2c
@@ -983,7 +983,7 @@ public:
     uint16_t counter;                       // 0x3e
 };
 
-int BGSProcedureUseWeaponExecState::ProcessEvent(ExecContext* ctx)
+int BGSProcedureUseWeaponExecState::ProcessEvent(WeaponFiredEvent* ctx)
 {
     ActorSmartPointer sp;
     sp.m_pObject = 0;
@@ -991,7 +991,7 @@ int BGSProcedureUseWeaponExecState::ProcessEvent(ExecContext* ctx)
     TESObjectREFR* refr = sp.m_pObject;
     if (refr)
     {
-        if (refr == ctx->target)
+        if (refr == ctx->spShooter)
             ++counter;
         refr->handleRefObject.DecRefHandle();
     }
@@ -1121,17 +1121,17 @@ extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer *, TESForm *,
 extern void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer *, const char *, bool);
 struct TypeName;
 extern const char *BSFixedString_QString(const TypeName *);
-struct ProcedureItem {
+struct IAIWorldLocation {
   struct Methods {
     void (*baseMethods[23])();
-    const TypeName *(*type)(ProcedureItem *);
-    void (*save)(ProcedureItem *, BGSSaveFormBuffer *);
+    const TypeName *(*type)(IAIWorldLocation *);
+    void (*save)(IAIWorldLocation *, BGSSaveFormBuffer *);
   } *methods;
 };
-struct ProcedureState {
+struct BGSProcedureTravelExecState {
   struct Methods {
     void (*baseMethods[6])();
-    void (*save)(ProcedureState *, BGSSaveFormBuffer *, void *);
+    void (*save)(BGSProcedureTravelExecState *, BGSSaveFormBuffer *, void *);
   } *methods;
 };
 struct HandleRef {
@@ -1161,8 +1161,8 @@ public:
   void SaveGame(BGSSaveFormBuffer *out, void *context) const;
   void *procedureType;
   void *eventSink;
-  ProcedureItem *target, *location;
-  ProcedureState *child;
+  IAIWorldLocation *target, *location;
+  BGSProcedureTravelExecState *child;
   TESForm *weapon;
   unsigned stage;
   ReferenceHandle targetHandle, sourceHandle;
@@ -1564,18 +1564,18 @@ void BGSProcedureUseWeaponExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffe
 
 // @f4 0x1407121d0
 namespace ns_BGSProcedureUseWeaponExecState_InitLoadGame {
-struct Object;
-class Type1_10;
+struct BGSProcedureUseWeaponExecState;
+class IAIWorldLocation;
 class Type2_18;
 
-struct Object
+struct BGSProcedureUseWeaponExecState
 {
 	char pad00[0x10];
-	Type1_10* p10;
-	Type2_18* p18;
+	IAIWorldLocation* pLocation;
+	Type2_18* pTargetLocation;
 };
 
-class Type1_10
+class IAIWorldLocation
 {
 
 public:
@@ -1641,14 +1641,14 @@ public:
 	virtual void V26(unsigned __int64);
 };
 
-void BGSProcedureUseWeaponExecState_InitLoadGame(Object* apThis, unsigned __int64 auiArg1)
+void BGSProcedureUseWeaponExecState_InitLoadGame(BGSProcedureUseWeaponExecState* apThis, unsigned __int64 auiArg1)
 {
-	Type1_10* p102 = apThis->p10;
+	IAIWorldLocation* p102 = apThis->pLocation;
 	if (p102)
 	{
 	p102->V26();
 	}
-	Type2_18* p182 = apThis->p18;
+	Type2_18* p182 = apThis->pTargetLocation;
 	if (p182)
 	{
 	p182->V26(auiArg1);
@@ -2238,12 +2238,12 @@ struct List
     uint32_t count;
 };
 
-struct Target
+struct BSFixedString
 {
     uint64_t key;
 };
 
-int Find_lambda_462fdddb(List* object, Target* target, uint32_t startIndex)
+int Find_lambda_462fdddb(List* object, BSFixedString* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -2328,16 +2328,16 @@ struct Target {
     Inner* inner;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
@@ -2348,13 +2348,13 @@ struct Holder {
 uint32_t GetObjectbyPackObjTypeFunctor_operator_call(void* owner, Target* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
         Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
+        uint32_t count = record->i_count;
+        target->field_00 = record->pObj;
         if (target->inner)
             target->inner->limit = count < 1 ? 1 : count;
         result = GetObjectbyPackObjTypeFunctor_operator_call(holder->owner, holder->target);
@@ -2362,13 +2362,13 @@ inline uint32_t ApplyRecord(Record* record, Holder* holder)
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_186ccedc(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_186ccedc(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -2613,11 +2613,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -2626,7 +2626,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2724,9 +2724,9 @@ struct BGSProcedureParamInfo
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -2752,7 +2752,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -2800,23 +2800,23 @@ namespace ns_EquippedWeapon_ctor_BGSProcedureUseWeapon {
 extern "C" void BGSObjectInstance_ctor_TESForm(void* aSelf, void* a2, void* a3);
 
 // The object being constructed.  src: reasoned name
-struct Self
+struct EquippedWeapon
 {
     char pad000[0x10];
-    void* m_p10;          // 0x10
-    int m_i18;            // 0x18
+    void* pEquipSlot;          // 0x10
+    int EquipIndex;            // 0x18
     char pad01C[0x04];
-    void* m_p20;          // 0x20
+    void* spData;          // 0x20
 };
 
 // Constructs the object.  src: reasoned name
-Self* EquippedWeapon_ctor_BGSProcedureUseWeapon(Self* self)
+EquippedWeapon* EquippedWeapon_ctor_BGSProcedureUseWeapon(EquippedWeapon* self)
 {
     BGSObjectInstance_ctor_TESForm(self, NULL, NULL);
-    void** p10 = &self->m_p10;
+    void** p10 = &self->pEquipSlot;
     *p10 = NULL;
-    self->m_i18 = -1;
-    void** p20 = &self->m_p20;
+    self->EquipIndex = -1;
+    void** p20 = &self->spData;
     *p20 = NULL;
     return self;
 }
@@ -3196,22 +3196,22 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct RefCounted {
+struct BGSAttackData {
     virtual void Destroy();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct Holder {
-    RefCounted* object;
+    BGSAttackData* object;
 };
 
 // Releases the held object, then frees the holder when the low flag bit is set.
 Holder* BSTTuple_NiPointer_BGSAttackData_float_scalar_deleting_dtor(Holder* holder, uint32_t flags)
 {
-    RefCounted* object = holder->object;
+    BGSAttackData* object = holder->object;
     if (object) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
             object->DeleteThis();
     }
 
@@ -3260,9 +3260,9 @@ void* BGSProcedureUseWeapon::BGSProcedureUseWeapon_scalar_deleting_dtor(unsigned
 
 // @f4 0x140713980
 namespace ns_BGSProcedureUseWeaponExecState_scalar_deleting_dtor {
-struct Object;
+struct BGSProcedureUseWeaponExecState;
 
-struct Object
+struct BGSProcedureUseWeaponExecState
 {
     void* m0; // +0x0
     void* m8; // +0x8
@@ -3275,11 +3275,11 @@ extern unsigned char BGSProcedureUseWeaponExecState_vftable_BGSTypedItem[];
 extern unsigned char BGSProcedureUseWeaponExecState_vftable_BSTEventSink[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESObjectWEAP_UnregisterWeaponFiredEvent(void*);
-void* BGSProcedureUseWeaponExecState_RecycleChildren(Object*, int);
+void* BGSProcedureUseWeaponExecState_RecycleChildren(BGSProcedureUseWeaponExecState*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSProcedureUseWeaponExecState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSProcedureUseWeaponExecState_scalar_deleting_dtor(BGSProcedureUseWeaponExecState* apArg1, int apArg2)
 {
     apArg1->m0 = BGSProcedureUseWeaponExecState_vftable_BGSTypedItem;
     apArg1->m8 = BGSProcedureUseWeaponExecState_vftable_BSTEventSink;

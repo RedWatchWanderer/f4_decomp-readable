@@ -317,7 +317,7 @@ public:
     int m_gridIndex;
 };
 
-class hknpCommandWriter : public hkReferencedObject
+class hkBlockStreamCommandWriter : public hkReferencedObject
 {
 public:
     hkBlockStreamBase::Writer m_writer;
@@ -441,7 +441,7 @@ public:
     hkUint8 m_threadData1[0x280 - 0x38];
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
     hkUint8 m_threadData2[0x3a0 - 0x288];
-    hknpCommandWriter* m_commandWriter;
+    hkBlockStreamCommandWriter* m_commandWriter;
     hkUint8 m_threadData3[0x3e0 - 0x3a8];
 };
 
@@ -905,7 +905,7 @@ public:
     int m_gridIndex;
 };
 
-class hknpCommandWriter : public hkReferencedObject
+class hkBlockStreamCommandWriter : public hkReferencedObject
 {
 public:
     hkBlockStreamBase::Writer m_writer;
@@ -990,7 +990,7 @@ public:
     hkUint8 m_threadData1[0x280 - 0x38];
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
     hkUint8 m_threadData2[0x3a0 - 0x288];
-    hknpCommandWriter* m_commandWriter;
+    hkBlockStreamCommandWriter* m_commandWriter;
     hkUint8 m_threadData3[0x3e0 - 0x3a8];
 };
 
@@ -1636,15 +1636,15 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418f5c40
 namespace ns_hknpCdPairStream_dtor {
-struct Object;
+struct hknpCdPairStream;
 struct Object2;
 
-struct Object
+struct hknpCdPairStream
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
+    void* m_blocks_m_data; // +0x20
+    int m_blocks_m_size; // +0x28
+    int m_blocks_m_capacityAndFlags; // +0x2c
 };
 
 struct Object2
@@ -1658,16 +1658,16 @@ struct Object2
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void hknpCdPairStream_dtor(Object* apArg1)
+void hknpCdPairStream_dtor(hknpCdPairStream* apArg1)
 {
-    int value = apArg1->m2c;
-    apArg1->m28 = 0;
+    int value = apArg1->m_blocks_m_capacityAndFlags;
+    apArg1->m_blocks_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m20, (value & 0x3fffffff) * 8);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_blocks_m_data, (value & 0x3fffffff) * 8);
     }
-    apArg1->m20 = 0;
-    apArg1->m2c = 0x80000000;
+    apArg1->m_blocks_m_data = 0;
+    apArg1->m_blocks_m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hknpCdPairStream_dtor
 

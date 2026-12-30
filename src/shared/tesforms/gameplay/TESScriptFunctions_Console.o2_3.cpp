@@ -50,23 +50,23 @@ void BSTArrayInternal_SwapItems_Swap_BSPointerHandle(Object* apThis, Arg1* apArg
 // @f4 0x1405516f0
 namespace ns_BSTArrayInternal_SwapItems_BSFixedString_8_Swap {
 struct Arg1;
-struct Object;
+struct BSFixedString;
 
 struct Arg1
 {
 	unsigned __int64 u0;
 };
 
-struct Object
+struct BSFixedString
 {
-	unsigned __int64 u0;
+	unsigned __int64 pData;
 };
 
-void BSTArrayInternal_SwapItems_BSFixedString_8_Swap(Object* apThis, Arg1* apArg1)
+void BSTArrayInternal_SwapItems_BSFixedString_8_Swap(BSFixedString* apThis, Arg1* apArg1)
 {
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->pData;
 	unsigned __int64 v1 = apArg1->u0;
-	apThis->u0 = v1;
+	apThis->pData = v1;
 	apArg1->u0 = v0;
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_BSFixedString_8_Swap
@@ -135,13 +135,13 @@ void ShadowSceneNode_ToggleWireframe(uint64_t self)
 // @f4 0x1405517a0
 namespace ns_Atmosphere_UpdateFogDistance {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct Atmosphere {
     uint8_t unknown0[48];
-    bool value;
+    bool bUpdateFogDistance;
 };
 
 // Stores the incoming value into the object's field.
-void Atmosphere_UpdateFogDistance(Owner* p, bool value) { p->value = value; }
+void Atmosphere_UpdateFogDistance(Atmosphere* p, bool value) { p->bUpdateFogDistance = value; }
 }   // namespace ns_Atmosphere_UpdateFogDistance
 
 // @f4 0x1405517b0
@@ -2646,11 +2646,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct BSFixedString
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    BSFixedString() : state(0) {}
+    BSFixedString(const BSFixedString&) {}
+    ~BSFixedString() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -2671,12 +2671,12 @@ struct SetPapyrusVarFunctorFuncImpl
     virtual ~SetPapyrusVarFunctorFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    BSFixedString allocator;
 };
 
 void SetPapyrusVarFunctorFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    BSFixedString al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -2783,18 +2783,18 @@ void std_Func_impl_Do_call_lambda_4ebcbf81(void* rcx, void* rdx)
 
 // @f4 0x140552fb0
 namespace ns_std_Func_impl_Do_call_Interface3D {
-class SubObject
+class BSFixedString
 {
 public:
     const char* BSFixedString_QString();
 };
 
-struct Node
+struct Renderer
 {
     unsigned char unknown000[0x4c];
-    uint8_t enabled;
+    uint8_t bEnabled;
     unsigned char unknown04D[0x1bb];
-    SubObject unknown208;
+    BSFixedString strName;
 };
 
 extern char str_empty[];
@@ -2802,11 +2802,11 @@ extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 void ConsoleLog_PrintLine(void* logger, const char* format, const char* name, const char* status);
 
-void std_Func_impl_Do_call_Interface3D(void* context, Node* const& object)
+void std_Func_impl_Do_call_Interface3D(void* context, Renderer* const& object)
 {
-    Node* node = object;
-    SubObject* sub = &node->unknown208;
-    uint8_t enabled = node->enabled;
+    Renderer* node = object;
+    BSFixedString* sub = &node->strName;
+    uint8_t enabled = node->bEnabled;
     const char* name = sub->BSFixedString_QString();
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "   %s %s", name, enabled ? ": ENABLED" : str_empty);
 }

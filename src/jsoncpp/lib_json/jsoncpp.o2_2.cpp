@@ -11,13 +11,13 @@ bool Json_Value_isInt64(void* value);
 bool Json_Value_isUInt64(void* value);
 
 // src: modding community (jsoncpp Json::Value layout: the type byte at +8)
-struct Value_1414980b0 {
+struct Value {
     void* value;         // 00
     unsigned char type;  // 08
 };
 
 // src: reasoned; true for type 3 (real) or when either test holds (a numeric check). Name unknown.
-bool Json_Value_isDouble(Value_1414980b0* value)
+bool Json_Value_isDouble(Value* value)
 {
     return value->type == 3 || Json_Value_isInt64(value) || Json_Value_isUInt64(value);
 }
@@ -422,7 +422,7 @@ namespace Json
 
 // @f4 0x1414987e0
 namespace ns_Json_Value_isUInt64 {
-struct JsonNumber
+struct Value
 {
     enum Type { SignedInteger = 1, UnsignedInteger, Real };
 
@@ -441,15 +441,15 @@ inline bool IsIntegral(double number)
     return modf(number, &integerPart) == 0.0;
 }
 
-bool Json_Value_isUInt64(const JsonNumber* value)
+bool Json_Value_isUInt64(const Value* value)
 {
     switch (value->type)
     {
-    case JsonNumber::SignedInteger:
+    case Value::SignedInteger:
         return value->signedValue >= 0;
-    case JsonNumber::UnsignedInteger:
+    case Value::UnsignedInteger:
         return true;
-    case JsonNumber::Real:
+    case Value::Real:
         return value->realValue >= 0.0 &&
                value->realValue < 18446744073709551616.0 &&
                IsIntegral(value->realValue);

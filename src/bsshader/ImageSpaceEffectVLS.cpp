@@ -14,19 +14,19 @@ extern "C" void ImageSpaceEffect_ctor(void* self);       // ImageSpaceEffect cto
 extern "C" void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(void* arr, uint32_t count); // NiTArray::SetSize
 extern uint8_t ImageSpaceEffectVLSLight_vftable[];                  // ??_7ImageSpaceEffectVLSLight@@6B@
 
-struct Obj
+struct ImageSpaceEffectVLSLight
 {
     uint64_t         vptr;    // 0x00
     volatile uint8_t f08;     // 0x08
     char             pad[0x37]; // 0x09 .. 0x3f
     char             array[0x70]; // 0x40 .. 0xaf
     volatile uint64_t fB0;    // 0xb0
-    uint64_t fB8;    // 0xb8
+    uint64_t pLight;    // 0xb8
 };
 
-Obj* ImageSpaceEffectVLSLight_ctor(Obj* self)
+ImageSpaceEffectVLSLight* ImageSpaceEffectVLSLight_ctor(ImageSpaceEffectVLSLight* self)
 {
-    uint64_t* tail = &self->fB8;
+    uint64_t* tail = &self->pLight;
     ImageSpaceEffect_ctor(self);
     self->vptr = (uint64_t)ImageSpaceEffectVLSLight_vftable;
     uint64_t z = 0;
@@ -58,39 +58,39 @@ public:
 
 extern unsigned char ImageSpaceEffectVLSLight_vftable[];
 
-struct ObservedLayout1 {
+struct ImageSpaceEffectVLSLight {
     uint64_t field0;
     uint8_t unknown8[40];
-    uint64_t field30;
+    uint64_t pEffectParamList_m_pBase;
     uint8_t unknown38[2];
-    uint16_t field3a;
-    uint16_t field3c;
+    uint16_t pEffectParamList_m_usSize;
+    uint16_t pEffectParamList_m_usESize;
     uint8_t unknown3e[114];
-    uint64_t fieldb0;
+    uint64_t spNoiseLUT;
 };
 
-uint64_t ImageSpaceEffectVLSLight_dtor(ObservedLayout1* typed1)
+uint64_t ImageSpaceEffectVLSLight_dtor(ImageSpaceEffectVLSLight* typed1)
 {
     typed1->field0 = reinterpret_cast<uintptr_t>(ImageSpaceEffectVLSLight_vftable);
-    const uint64_t value191 = typed1->field30;
+    const uint64_t value191 = typed1->pEffectParamList_m_pBase;
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(value191 + 0x38);
     if (!(value231 == 0)) {
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
         reinterpret_cast<DispatchInterface_28*>(value231)->Invoke(1);
-        const uint16_t value471 = typed1->field3a;
+        const uint16_t value471 = typed1->pEffectParamList_m_usSize;
         if (!(static_cast<uint16_t>(7) < value471)) {
-            typed1->field3a = static_cast<uint16_t>(8);
+            typed1->pEffectParamList_m_usSize = static_cast<uint16_t>(8);
         } else {
-            const uint64_t value641 = typed1->field30;
+            const uint64_t value641 = typed1->pEffectParamList_m_pBase;
             const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value641 + 0x38);
             if (!(value681 == 0)) {
-                typed1->field3c = (typed1->field3c + static_cast<uint16_t>(0xffff));
+                typed1->pEffectParamList_m_usESize = (typed1->pEffectParamList_m_usESize + static_cast<uint16_t>(0xffff));
             }
         }
-        const uint64_t value841 = typed1->field30;
+        const uint64_t value841 = typed1->pEffectParamList_m_pBase;
         *reinterpret_cast<uint64_t*>(value841 + 0x38) = 0;
     }
-    const uint64_t value961 = typed1->fieldb0;
+    const uint64_t value961 = typed1->spNoiseLUT;
     if (!(value961 == 0)) {
         const uint32_t atomicValue1081 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value961)->value));
         if (!(atomicValue1081 != 0)) {
@@ -128,7 +128,7 @@ struct ShaderBank {
     char precedingShaders[0x538];
     ShaderInterface *first,*second,*other,*finalShader;
 };
-struct ImageSpaceContext { char renderState[0x18]; ShaderBank* shaders; };
+struct ImageSpaceManager { char renderState[0x18]; ShaderBank* shaders; };
 struct ImageSpaceEffectVLSLight {
     char effectState[0x30];
     LightPass** passes;
@@ -147,7 +147,7 @@ extern void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectVLSLight*,unsigned);
 extern void ImageSpaceShaderParam_ResizeConstantGroup(LightPass*,unsigned,unsigned);
 extern void ImageSpaceEffect_SetEffect(ImageSpaceEffectVLSLight*,unsigned,ShaderInterface*,LightPass*,unsigned);
 extern void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectVLSLight*,unsigned,unsigned,unsigned);
-void ImageSpaceEffectVLSLight_Setup(ImageSpaceEffectVLSLight* effect,ImageSpaceContext* context) {
+void ImageSpaceEffectVLSLight_Setup(ImageSpaceEffectVLSLight* effect,ImageSpaceManager* context) {
     ImageSpaceEffect_SetEffectCount(effect,9);
     LightPass* pass=createLightPass();
     LightShader* shader=static_cast<LightShader*>(context->shaders->first);
@@ -405,9 +405,9 @@ void ImageSpaceEffectVLSLight_SetNewFrame()
 
 // @f4 0x1428d8880
 namespace ns_ImageSpaceEffectVLS_ctor {
-struct Object;
+struct ImageSpaceEffectVLS;
 
-struct Object
+struct ImageSpaceEffectVLS
 {
 	void** pVtable;
 	char pad08[0x38];
@@ -418,7 +418,7 @@ extern void* ImageSpaceEffectVLS_vftable[];
 void ImageSpaceEffect_ctor();
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(void*, unsigned int);
 
-Object* ImageSpaceEffectVLS_ctor(Object* apThis)
+ImageSpaceEffectVLS* ImageSpaceEffectVLS_ctor(ImageSpaceEffectVLS* apThis)
 {
 	ImageSpaceEffect_ctor();
 	apThis->pVtable = ImageSpaceEffectVLS_vftable;

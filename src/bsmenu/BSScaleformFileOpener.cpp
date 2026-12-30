@@ -62,9 +62,9 @@ void BSScaleformFileOpener_dtor(DispatchObject* self)
 
 // @f4 0x1421146b0
 namespace ns_BSScaleformFileOpener_OpenFile {
-struct Object;
+struct BSScaleformFileOpener;
 
-struct Object
+struct BSScaleformFileOpener
 {
     virtual void vf0();
     virtual void vf1();
@@ -74,7 +74,7 @@ struct Object
 
 extern __declspec(thread) int etMemContextS;
 
-void BSScaleformFileOpener_OpenFile(Object* apArg1, void* apArg2, int apArg3, int apArg4)
+void BSScaleformFileOpener_OpenFile(BSScaleformFileOpener* apArg1, void* apArg2, int apArg3, int apArg4)
 {
     int value = etMemContextS;
     etMemContextS = 0x43;
@@ -1772,9 +1772,9 @@ void* BSResource_EntryDBTraits_CArgs_ctor_ScaleformFile(Object* apArg1)
 
 // @f4 0x1421163a0
 namespace ns_ScaleformFile_FileData_ctor {
-struct Object;
+struct FileData;
 
-struct Object
+struct FileData
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
@@ -1783,7 +1783,7 @@ struct Object
 
 void BSFixedString_ctor_2(void*, void*, void*);
 
-Object* ScaleformFile_FileData_ctor(Object* apArg1, int apArg2, void* apArg3)
+FileData* ScaleformFile_FileData_ctor(FileData* apArg1, int apArg2, void* apArg3)
 {
     apArg1->m0 = apArg2;
     BSFixedString_ctor_2(&apArg1->m8, apArg3, apArg3);
@@ -2135,7 +2135,7 @@ struct RefCountedBlock
     uint64_t unk08;
 };
 
-struct Owner
+struct MemoryFile
 {
     uint8_t unk00[0x10];
     uint64_t block;
@@ -2160,9 +2160,9 @@ struct Object
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_RefCountImplCore_dtor(Owner* owner);
+void Scaleform_RefCountImplCore_dtor(MemoryFile* owner);
 
-void Scaleform_MemoryFile_dtor(Owner* owner)
+void Scaleform_MemoryFile_dtor(MemoryFile* owner)
 {
     RefCountedBlock* block = (RefCountedBlock*)(owner->block & 0xfffffffffffffffcu);
     if (_InterlockedDecrement((long*)&block->unk08) == 0)
@@ -2503,10 +2503,10 @@ void* Scaleform_RefCountBase_Scaleform_File_2_scalar_deleting_dtor(void* apArg1,
 
 // @f4 0x142116e50
 namespace ns_BSScaleformFileOpener_scalar_deleting_dtor {
-struct Object;
+struct BSScaleformFileOpener;
 struct Object2;
 
-struct Object
+struct BSScaleformFileOpener
 {
     void* m0; // +0x0
 };
@@ -2530,9 +2530,9 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
+void Scaleform_RefCountImplCore_dtor(BSScaleformFileOpener*, int);
 
-void* BSScaleformFileOpener_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSScaleformFileOpener_scalar_deleting_dtor(BSScaleformFileOpener* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
@@ -2623,7 +2623,7 @@ void* Scaleform_File_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x142116f50
 namespace ns_ScaleformFile_FileData_scalar_deleting_dtor {
 // The owner whose second word is initialized by the reset call.
-struct OwnerBlock
+struct FileData
 {
     uint64_t tag;    // 0x00
     uint64_t body;   // 0x08
@@ -2637,7 +2637,7 @@ void MemoryManager_UpdateInitState(void*, int*);
 void MemoryManager_Deallocate(void*, void*, bool);
 
 // Resets the block and, when asked to, runs the release pass.
-void* ScaleformFile_FileData_scalar_deleting_dtor(OwnerBlock* owner, int flags)
+void* ScaleformFile_FileData_scalar_deleting_dtor(FileData* owner, int flags)
 {
     BSFixedString_dtor(&owner->body);
 
@@ -2653,10 +2653,10 @@ void* ScaleformFile_FileData_scalar_deleting_dtor(OwnerBlock* owner, int flags)
 
 // @f4 0x142116fb0
 namespace ns_Scaleform_GFx_FileOpener_scalar_deleting_dtor {
-struct Object;
+struct FileOpener;
 struct Object2;
 
-struct Object
+struct FileOpener
 {
     void* m0; // +0x0
 };
@@ -2680,9 +2680,9 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
+void Scaleform_RefCountImplCore_dtor(FileOpener*, int);
 
-void* Scaleform_GFx_FileOpener_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_GFx_FileOpener_scalar_deleting_dtor(FileOpener* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
@@ -2696,10 +2696,10 @@ void* Scaleform_GFx_FileOpener_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x142117000
 namespace ns_Scaleform_GFx_FileOpenerBase_scalar_deleting_dtor {
-struct Object;
+struct FileOpenerBase;
 struct Object2;
 
-struct Object
+struct FileOpenerBase
 {
     void* m0; // +0x0
 };
@@ -2723,9 +2723,9 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
+void Scaleform_RefCountImplCore_dtor(FileOpenerBase*, int);
 
-void* Scaleform_GFx_FileOpenerBase_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_GFx_FileOpenerBase_scalar_deleting_dtor(FileOpenerBase* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
@@ -2765,7 +2765,7 @@ struct AllocManager
     virtual void Release(void* object);
 };
 
-struct SmartPtr
+struct MemoryFile
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -2775,7 +2775,7 @@ struct SmartPtr
 extern Object* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(Owner*);
 
-SmartPtr* Scaleform_MemoryFile_scalar_deleting_dtor(SmartPtr* ptr, uint32_t flags)
+MemoryFile* Scaleform_MemoryFile_scalar_deleting_dtor(MemoryFile* ptr, uint32_t flags)
 {
     RefObj* object = (RefObj*)(ptr->object & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&object->refCount) == 0)
@@ -2898,27 +2898,27 @@ void Lock::WithReadLock(void* arg) {
 
 // @f4 0x142117230
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_ScaleformFile {
-struct Key
+struct ID
 {
     uint32_t lo;    // 00
     uint32_t hi;    // 04
     uint32_t extra; // 08
 
     uint64_t Wide() const { return ((uint64_t)hi << 32) | lo; }
-    bool operator==(const Key& a_rhs) const { return (Wide() == a_rhs.Wide()) & (extra == a_rhs.extra); }
+    bool operator==(const ID& a_rhs) const { return (Wide() == a_rhs.Wide()) & (extra == a_rhs.extra); }
 };
 
 struct Entry
 {
-    Key key;                // 00
+    ID key;                // 00
     volatile long refCount; // 0C
 };
 
 extern Entry BSResource_REntryCache_deadbeef_ScaleformFile;
 
-Entry** BSResource_REntryCache_Search_ScaleformFile(void* a_map, const Key* a_key, Entry* a_sentinel);
+Entry** BSResource_REntryCache_Search_ScaleformFile(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_ScaleformFile(void* a_map, const Key* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_ScaleformFile(void* a_map, const ID* a_key)
 {
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_ScaleformFile(a_map, a_key, &BSResource_REntryCache_deadbeef_ScaleformFile);
@@ -4525,14 +4525,14 @@ bool ScaleformFile_DBTraits_IsReleasable()
 
 // @f4 0x142118520
 namespace ns_Scaleform_MemoryFile_IsValid {
-struct Obj
+struct MemoryFile
 {
     char pad[40];
     unsigned char f;
     unsigned char Scaleform_MemoryFile_IsValid();
 };
 
-unsigned char Obj::Scaleform_MemoryFile_IsValid()
+unsigned char MemoryFile::Scaleform_MemoryFile_IsValid()
 {
     return f;
 }
@@ -4547,15 +4547,15 @@ bool Scaleform_MemoryFile_IsWritable()
 
 // @f4 0x142118540
 namespace ns_Scaleform_MemoryFile_LGetLength {
-struct Obj
+struct MemoryFile
 {
     char pad[32];
-    int f;
+    int FileIndex;
 };
 
-__int64 Scaleform_MemoryFile_LGetLength(Obj* p)
+__int64 Scaleform_MemoryFile_LGetLength(MemoryFile* p)
 {
-    return p->f;
+    return p->FileIndex;
 }
 }   // namespace ns_Scaleform_MemoryFile_LGetLength
 
@@ -4574,14 +4574,14 @@ int64_t Scaleform_MemoryFile_LSeek(int64_t *self)
 
 // @f4 0x142118570
 namespace ns_Scaleform_MemoryFile_LTell {
-struct Obj
+struct MemoryFile
 {
     char pad[36];
     int f;
     __int64 Scaleform_MemoryFile_LTell();
 };
 
-__int64 Obj::Scaleform_MemoryFile_LTell()
+__int64 MemoryFile::Scaleform_MemoryFile_LTell()
 {
     return f;
 }
@@ -4973,7 +4973,7 @@ void* ScaleformFile_FileData_QEmptyFileData()
 
 // @f4 0x1421191c0
 namespace ns_Scaleform_MemoryFile_Read {
-struct Object {
+struct MemoryFile {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -4982,7 +4982,7 @@ struct Object {
     uint32_t position;
 };
 
-int Scaleform_MemoryFile_Read(Object* self, void* src, int count)
+int Scaleform_MemoryFile_Read(MemoryFile* self, void* src, int count)
 {
     int position = self->position;
     int capacity = self->capacity;
@@ -6108,9 +6108,9 @@ int Scaleform_MemoryFile_Seek(MemoryFile* object, int offset, int origin)
 
 // @f4 0x14211a2d0
 namespace ns_Scaleform_File_SeekToBegin {
-struct Object;
+struct File;
 
-struct Object
+struct File
 {
     virtual void vf0();
     virtual void vf1();
@@ -6130,7 +6130,7 @@ struct Object
 };
 
 
-void Scaleform_File_SeekToBegin(Object* apArg1)
+void Scaleform_File_SeekToBegin(File* apArg1)
 {
     apArg1->vf14(0, 0);
 }

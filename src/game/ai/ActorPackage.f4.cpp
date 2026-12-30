@@ -33,30 +33,30 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-class Child
+class ActorPackageData
 {
 public:
-    virtual ~Child();
+    virtual ~ActorPackageData();
     virtual void Dummy1();
     virtual void Dummy2();
     virtual void Dummy3();
     virtual void FUN_Slot4();
 };
 
-struct Owner
+struct ActorPackage
 {
     BSSpinLock lock;            // 0x00
     char pad08[8];
-    Child* child;     // 0x10
+    ActorPackageData* child;     // 0x10
 
     void ActorPackage_dtor();
 };
 
-void Owner::ActorPackage_dtor()
+void ActorPackage::ActorPackage_dtor()
 {
     {
         BSAutoLock guard(&lock);
-        Child* old = child;
+        ActorPackageData* old = child;
         if (old)
         {
             child = 0;

@@ -369,14 +369,14 @@ void* BSScript_IComplexType_scalar_deleting_dtor(void** self, uint32_t flags) {
 
 // @f4 0x1426fce40
 namespace ns_BSScript_ObjectTypeInfo_AsThisType {
-class Value {
+class IComplexType {
 public:
     virtual void Unk00();
     virtual int32_t GetType();  // slot 1
 };
 
 // The value when it has type 1, otherwise null.
-Value* BSScript_ObjectTypeInfo_AsThisType(Value* value)
+IComplexType* BSScript_ObjectTypeInfo_AsThisType(IComplexType* value)
 {
     if (value && value->GetType() == 1) {
         return value;
@@ -387,14 +387,14 @@ Value* BSScript_ObjectTypeInfo_AsThisType(Value* value)
 
 // @f4 0x1426fce70
 namespace ns_BSScript_StructTypeInfo_AsThisType {
-class Value {
+class IComplexType {
 public:
     virtual void Unk00();
     virtual int32_t GetType();  // slot 1
 };
 
 // The value when it has type 7, otherwise null.
-Value* BSScript_StructTypeInfo_AsThisType(Value* value)
+IComplexType* BSScript_StructTypeInfo_AsThisType(IComplexType* value)
 {
     if (value && value->GetType() == 7) {
         return value;

@@ -267,10 +267,10 @@ public:
 };
 
 // HUDAmmoCountModel (its destructor is bound under this name)
-class LocalEventSource
+class HUDAmmoCountModel
 {
 public:
-	~LocalEventSource();
+	~HUDAmmoCountModel();
 	char pad00[0xa08 - 0x9e0];
 };
 
@@ -321,7 +321,7 @@ public:
 	HUDRadiationModel RadiationModel;
 	HUDExplosivesDataModel ExplosivesDataModel;
 	HUDDirectionalHitIndicatorDataModel DirectionalHitIndicatorDataModel;
-	LocalEventSource AmmoCountModel;
+	HUDAmmoCountModel AmmoCountModel;
 	HUDMessagesModel MessagesModel;
 	HUDPerkVaultBoyModel PerkVaultBoyModel;
 	HUDNotificationsModel NotificationsModel;
@@ -2761,32 +2761,32 @@ public:
     const char* data;
 };
 
-struct Name;
+struct BSFixedStringCS;
 // Copy constructor of the first name's string type.
-void BSFixedStringCS_ctor_2(Name* name, const Name* source);
+void BSFixedStringCS_ctor_2(BSFixedStringCS* name, const BSFixedStringCS* source);
 
-struct Name {
-    const char* data;
-    Name(const Name& other) { BSFixedStringCS_ctor_2(this, &other); }
+struct BSFixedStringCS {
+    const char* pData;
+    BSFixedStringCS(const BSFixedStringCS& other) { BSFixedStringCS_ctor_2(this, &other); }
 };
 
 // A pair of names.
-struct NamePair {
-    Name first;    // 00
+struct SaveLoadMessageStringData {
+    BSFixedStringCS first;    // 00
     BSFixedString second;   // 08
-    NamePair(const NamePair& other) : first(other.first), second(other.second) {}
+    SaveLoadMessageStringData(const SaveLoadMessageStringData& other) : first(other.first), second(other.second) {}
 };
 
 // An optional pair: storage and a "set" flag.
 struct OptionalPair {
-    NamePair value;   // 00
+    SaveLoadMessageStringData value;   // 00
     bool set;                  // 10
 };
 
 // Copy-construct the pair into the optional's storage and mark it set.
-void BSTOptional_SaveLoadMessageStringData_Create(OptionalPair* optional, const NamePair* source)
+void BSTOptional_SaveLoadMessageStringData_Create(OptionalPair* optional, const SaveLoadMessageStringData* source)
 {
-    new (&optional->value) NamePair(*source);
+    new (&optional->value) SaveLoadMessageStringData(*source);
     optional->set = true;
 }
 }   // namespace ns_BSTOptional_SaveLoadMessageStringData_Create

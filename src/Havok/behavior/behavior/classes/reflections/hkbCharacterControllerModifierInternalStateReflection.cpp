@@ -57,16 +57,16 @@ void* getVtablehkbCharacterControllerModifierInternalState()
 
 // @f4 0x141de0af0
 namespace ns_hkbCharacterControllerModifierInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbCharacterControllerModifierInternalState;
 
-struct Object
+struct hkbCharacterControllerModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbCharacterControllerModifierInternalState_vftable[];
 
-Object* hkbCharacterControllerModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbCharacterControllerModifierInternalState* hkbCharacterControllerModifierInternalState_ctor_hkFinishLoadedObjectFlag(hkbCharacterControllerModifierInternalState* apArg1)
 {
     apArg1->m0 = hkbCharacterControllerModifierInternalState_vftable;
     return apArg1;
@@ -75,16 +75,16 @@ Object* hkbCharacterControllerModifierInternalState_ctor_hkFinishLoadedObjectFla
 
 // @f4 0x141de0b00
 namespace ns_hkbCharacterControllerModifierInternalState_dtor {
-struct Object;
+struct hkbCharacterControllerModifierInternalState;
 
-struct Object
+struct hkbCharacterControllerModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbCharacterControllerModifierInternalState_dtor(Object* apArg1)
+void* hkbCharacterControllerModifierInternalState_dtor(hkbCharacterControllerModifierInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

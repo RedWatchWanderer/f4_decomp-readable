@@ -256,35 +256,35 @@ hkVector4f hkDisplayCone::getAxis()
 
 // @f4 0x141aa9cc0
 namespace ns_hkDisplayCone_getHeight {
-struct Object;
+struct hkDisplayCone;
 
-struct Object
+struct hkDisplayCone
 {
     uint8_t pad0[0x98];
-    float m98; // +0x98
+    float m_coneHeight; // +0x98
 };
 
 
-float hkDisplayCone_getHeight(Object* apArg1)
+float hkDisplayCone_getHeight(hkDisplayCone* apArg1)
 {
-    return apArg1->m98;
+    return apArg1->m_coneHeight;
 }
 }   // namespace ns_hkDisplayCone_getHeight
 
 // @f4 0x141aa9cd0
 namespace ns_hkDisplayCone_getAngle {
-struct Object;
+struct hkDisplayCone;
 
-struct Object
+struct hkDisplayCone
 {
     uint8_t pad0[0x94];
-    float m94; // +0x94
+    float m_coneAngle; // +0x94
 };
 
 
-float hkDisplayCone_getAngle(Object* apArg1)
+float hkDisplayCone_getAngle(hkDisplayCone* apArg1)
 {
-    return apArg1->m94;
+    return apArg1->m_coneAngle;
 }
 }   // namespace ns_hkDisplayCone_getAngle
 

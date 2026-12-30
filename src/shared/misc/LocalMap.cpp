@@ -135,7 +135,7 @@ bool LocalMap_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 namespace ns_LocalMapCamera_Reset {
 // LocalMapCamera_Reset: calls virtual function 9 of the object held at +0x28.
 // src: reasoned (name unknown)
-class Inner {
+class TESCameraState {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -149,18 +149,18 @@ public:
     virtual void Unk09();  // 48
 };
 
-struct Object {
+struct LocalMapCamera {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t RotationInput;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    Inner* inner;  // 28
+    uint64_t spCameraRoot;  // 20
+    TESCameraState* inner;  // 28
 
     void LocalMapCamera_Reset();
 };
 
-void Object::LocalMapCamera_Reset()
+void LocalMapCamera::LocalMapCamera_Reset()
 {
     inner->Unk09();
 }
@@ -171,7 +171,7 @@ namespace ns_LocalMapCamera_SetInitialPosition {
 // Height offset added to the stored z coordinate.
 extern float fMapLocalHeight_G_uValue_str;
 
-struct WorldPoint
+struct DefaultState
 {
     char pad00[0x28];
     float x;
@@ -179,16 +179,16 @@ struct WorldPoint
     float z;
 };
 
-struct PointHolder
+struct LocalMapCamera
 {
     char pad00[0x50];
-    WorldPoint* point;
+    DefaultState* spDefaultState;
 };
 
 // Copies a position onto the holder's point, lifting z by the stored offset.
-void LocalMapCamera_SetInitialPosition(PointHolder* holder, const Point3* source)
+void LocalMapCamera_SetInitialPosition(LocalMapCamera* holder, const Point3* source)
 {
-    WorldPoint* point = holder->point;
+    DefaultState* point = holder->spDefaultState;
     __m128 x = _mm_load_ss(&source->x);
     float z = fMapLocalHeight_G_uValue_str + source->z;
     float y = source->y;
@@ -200,22 +200,22 @@ void LocalMapCamera_SetInitialPosition(PointHolder* holder, const Point3* source
 
 // @f4 0x1401dcb60
 namespace ns_LocalMapCamera_FocusOnPosition {
-struct Offset010
+struct DefaultState
 {
     uint8_t unknown000[0x28];
     Vector3 position;
     Vector3 delta;
 };
 
-struct Object
+struct LocalMapCamera
 {
     uint8_t unknown000[0x50];
-    Offset010* offset010;
+    DefaultState* spDefaultState;
 };
 
-void LocalMapCamera_FocusOnPosition(Object* object, const Vector3* source)
+void LocalMapCamera_FocusOnPosition(LocalMapCamera* object, const Vector3* source)
 {
-    Offset010* offset010 = object->offset010;
+    DefaultState* offset010 = object->spDefaultState;
     float dz = source->z - offset010->position.z;
     float dx = source->x - offset010->position.x;
     float dy = source->y - offset010->position.y;
@@ -407,27 +407,27 @@ uint32_t LocalMapCamera_SetExtents(uint64_t self, uint64_t arMaxExtent, uint64_t
 
 // @f4 0x1401dcda0
 namespace ns_LocalMapCamera_SetMinFrustum {
-struct Object;
-struct Type1_50;
+struct LocalMapCamera;
+struct DefaultState;
 
-struct Object
+struct LocalMapCamera
 {
 	char pad00[0x50];
-	Type1_50* p50;
+	DefaultState* spDefaultState;
 };
 
-struct Type1_50
+struct DefaultState
 {
 	char pad00[0x44];
-	float f44;
-	float f48;
+	float fMinFrustumHalfWidth;
+	float fMinFrustumHalfHeight;
 };
 
-void LocalMapCamera_SetMinFrustum(Object* apThis, float afArg1, float afArg2)
+void LocalMapCamera_SetMinFrustum(LocalMapCamera* apThis, float afArg1, float afArg2)
 {
-	Type1_50* p502 = apThis->p50;
-	apThis->p50->f44 = afArg1 * 0.5f;
-	p502->f48 = afArg2 * 0.5f;
+	DefaultState* p502 = apThis->spDefaultState;
+	apThis->spDefaultState->fMinFrustumHalfWidth = afArg1 * 0.5f;
+	p502->fMinFrustumHalfHeight = afArg2 * 0.5f;
 }
 }   // namespace ns_LocalMapCamera_SetMinFrustum
 
@@ -435,11 +435,11 @@ void LocalMapCamera_SetMinFrustum(Object* apThis, float afArg1, float afArg2)
 namespace ns_LocalMapCamera_SetZoom {
 // LocalMapCamera_SetZoom: sets the float at +0x40 of the object held at +0x50.
 // src: reasoned (name unknown)
-struct Inner {
+struct DefaultState {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t rCamera;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
@@ -447,25 +447,25 @@ struct Inner {
     float    value;  // 40
 };
 
-struct Object {
+struct LocalMapCamera {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t RotationInput;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t spCameraRoot;  // 20
+    uint64_t spCurrentState;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
-    Inner* inner;  // 50
+    DefaultState* spDefaultState;  // 50
 
     void LocalMapCamera_SetZoom(float a_value);
 };
 
-void Object::LocalMapCamera_SetZoom(float a_value)
+void LocalMapCamera::LocalMapCamera_SetZoom(float a_value)
 {
-    inner->value = a_value;
+    spDefaultState->value = a_value;
 }
 }   // namespace ns_LocalMapCamera_SetZoom
 
@@ -1190,32 +1190,32 @@ namespace ns_GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor {
 // before it are passed over). Returns the last answer, 1 when the grid is empty. The grid, its occupants and the
 // visitor are private stand-ins in own words.
 
-struct Occupant
+struct TESObjectCELL
 {
     uint8_t unknown000[0x44];
-    uint8_t kind;
+    uint8_t cCellState;
 };
 
-struct Grid
+struct GridCellArray
 {
     uint8_t unknown000[0x10];
-    uint32_t dimension;
+    uint32_t iDimension;
 };
 
 class Visitor;
 
-Occupant** GridCellArray_Get(Grid* grid, uint32_t column, uint32_t row);
-uint32_t AccumulateSceneFunctor_operator_call(Visitor* visitor, Occupant* occupant);
+TESObjectCELL** GridCellArray_Get(GridCellArray* grid, uint32_t column, uint32_t row);
+uint32_t AccumulateSceneFunctor_operator_call(Visitor* visitor, TESObjectCELL* occupant);
 
-uint32_t GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor(Grid* grid, Visitor* visitor, Occupant* start)
+uint32_t GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor(GridCellArray* grid, Visitor* visitor, TESObjectCELL* start)
 {
     uint32_t result = 1;
-    for (uint32_t column = 0; column < grid->dimension && result == 1; ++column)
+    for (uint32_t column = 0; column < grid->iDimension && result == 1; ++column)
     {
-        for (uint32_t row = 0; row < grid->dimension && result == 1; ++row)
+        for (uint32_t row = 0; row < grid->iDimension && result == 1; ++row)
         {
-            Occupant* occupant = *GridCellArray_Get(grid, column, row);
-            if (occupant && occupant->kind == 8)
+            TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
+            if (occupant && occupant->cCellState == 8)
             {
                 if (start)
                 {
@@ -1238,32 +1238,32 @@ namespace ns_GridCellArray_ForEachAttachedCell_BuildOverlayFunctor {
 // before it are passed over). Returns the last answer, 1 when the grid is empty. The grid, its occupants and the
 // visitor are private stand-ins in own words.
 
-struct Occupant
+struct TESObjectCELL
 {
     uint8_t unknown000[0x44];
-    uint8_t kind;
+    uint8_t cCellState;
 };
 
-struct Grid
+struct GridCellArray
 {
     uint8_t unknown000[0x10];
-    uint32_t dimension;
+    uint32_t iDimension;
 };
 
 class Visitor;
 
-Occupant** GridCellArray_Get(Grid* grid, uint32_t column, uint32_t row);
-uint32_t BuildOverlayFunctor_operator_call(Visitor* visitor, Occupant* occupant);
+TESObjectCELL** GridCellArray_Get(GridCellArray* grid, uint32_t column, uint32_t row);
+uint32_t BuildOverlayFunctor_operator_call(Visitor* visitor, TESObjectCELL* occupant);
 
-uint32_t GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(Grid* grid, Visitor* visitor, Occupant* start)
+uint32_t GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(GridCellArray* grid, Visitor* visitor, TESObjectCELL* start)
 {
     uint32_t result = 1;
-    for (uint32_t column = 0; column < grid->dimension && result == 1; ++column)
+    for (uint32_t column = 0; column < grid->iDimension && result == 1; ++column)
     {
-        for (uint32_t row = 0; row < grid->dimension && result == 1; ++row)
+        for (uint32_t row = 0; row < grid->iDimension && result == 1; ++row)
         {
-            Occupant* occupant = *GridCellArray_Get(grid, column, row);
-            if (occupant && occupant->kind == 8)
+            TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
+            if (occupant && occupant->cCellState == 8)
             {
                 if (start)
                 {
@@ -1288,7 +1288,7 @@ namespace BSContainer
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-struct LoadedCellLambda
+struct AccumulateSceneFunctor
 {
     char data[8];
 };
@@ -1302,13 +1302,13 @@ public:
 };
 
 class LocalGridCellArray;
-BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor(LocalGridCellArray* apGrid, const LoadedCellLambda& arFunc);   // GridCellArray::ForEachAttachedCell
-BSContainer::ForEachResult AccumulateSceneFunctor_operator_call(const LoadedCellLambda& arFunc, TESObjectCELL* apCell);   // lambda operator()
+BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor(LocalGridCellArray* apGrid, const AccumulateSceneFunctor& arFunc);   // GridCellArray::ForEachAttachedCell
+BSContainer::ForEachResult AccumulateSceneFunctor_operator_call(const AccumulateSceneFunctor& arFunc, TESObjectCELL* apCell);   // lambda operator()
 
-class LocalTES
+class TES
 {
 public:
-    BSContainer::ForEachResult TES_ForEachLoadedCell_AccumulateSceneFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const;
+    BSContainer::ForEachResult TES_ForEachLoadedCell_AccumulateSceneFunctor(const AccumulateSceneFunctor& arFunc, TESObjectCELL* apStartCell) const;
 
     char pad00[0x18];
     LocalGridCellArray* pGridCellA;
@@ -1316,11 +1316,11 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern LocalTES* tes_2;
-TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);   // TES::GetSkyCell
+extern TES* tes_2;
+TESObjectCELL* TES_GetSkyCell(const TES* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
-BSContainer::ForEachResult LocalTES::TES_ForEachLoadedCell_AccumulateSceneFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
+BSContainer::ForEachResult TES::TES_ForEachLoadedCell_AccumulateSceneFunctor(const AccumulateSceneFunctor& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
     TESObjectCELL* cell = tes_2->pInteriorCell;
@@ -1349,7 +1349,7 @@ namespace BSContainer
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-struct LoadedCellLambda
+struct BuildOverlayFunctor
 {
     char data[8];
 };
@@ -1363,13 +1363,13 @@ public:
 };
 
 class LocalGridCellArray;
-BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(LocalGridCellArray* apGrid, const LoadedCellLambda& arFunc);   // GridCellArray::ForEachAttachedCell
-BSContainer::ForEachResult BuildOverlayFunctor_operator_call(const LoadedCellLambda& arFunc, TESObjectCELL* apCell);   // lambda operator()
+BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(LocalGridCellArray* apGrid, const BuildOverlayFunctor& arFunc);   // GridCellArray::ForEachAttachedCell
+BSContainer::ForEachResult BuildOverlayFunctor_operator_call(const BuildOverlayFunctor& arFunc, TESObjectCELL* apCell);   // lambda operator()
 
-class LocalTES
+class TES
 {
 public:
-    BSContainer::ForEachResult TES_ForEachLoadedCell_BuildOverlayFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const;
+    BSContainer::ForEachResult TES_ForEachLoadedCell_BuildOverlayFunctor(const BuildOverlayFunctor& arFunc, TESObjectCELL* apStartCell) const;
 
     char pad00[0x18];
     LocalGridCellArray* pGridCellA;
@@ -1377,11 +1377,11 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern LocalTES* tes_2;
-TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);   // TES::GetSkyCell
+extern TES* tes_2;
+TESObjectCELL* TES_GetSkyCell(const TES* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
-BSContainer::ForEachResult LocalTES::TES_ForEachLoadedCell_BuildOverlayFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
+BSContainer::ForEachResult TES::TES_ForEachLoadedCell_BuildOverlayFunctor(const BuildOverlayFunctor& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
     TESObjectCELL* cell = tes_2->pInteriorCell;
@@ -2017,30 +2017,30 @@ void* LocalMapCamera_DefaultState_scalar_deleting_dtor(PolymorphicObject* object
 
 // @f4 0x1401e0150
 namespace ns_LocalMapCamera_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct LocalMapCamera;
+struct NiCamera;
+struct DefaultState;
 
-struct Object
+struct LocalMapCamera
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    Object3* m50; // +0x50
-    Object2* m58; // +0x58
+    DefaultState* spDefaultState; // +0x50
+    NiCamera* spCamera; // +0x58
 };
 
-struct Object2
+struct NiCamera
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct DefaultState
 {
     virtual void* vf0(int);
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int uiRefCount; // +0x10
 };
 
 
@@ -2051,22 +2051,22 @@ void* TESCamera_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* LocalMapCamera_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* LocalMapCamera_scalar_deleting_dtor(LocalMapCamera* apArg1, int apArg2)
 {
     apArg1->m0 = LocalMapCamera_vftable;
-    if (apArg1->m58 != 0)
+    if (apArg1->spCamera != 0)
     {
-        Object2* value = apArg1->m58;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m58->m8);
+        NiCamera* value = apArg1->spCamera;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spCamera->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1(apArg2);
         }
     }
-    if (apArg1->m50 != 0)
+    if (apArg1->spDefaultState != 0)
     {
-        Object3* value3 = apArg1->m50;
-        if (_InterlockedDecrement((long*)&apArg1->m50->m10) == 0)
+        DefaultState* value3 = apArg1->spDefaultState;
+        if (_InterlockedDecrement((long*)&apArg1->spDefaultState->uiRefCount) == 0)
         {
             value3->vf0(1);
         }
@@ -2368,14 +2368,14 @@ void BSGraphics_Renderer_DepthStencilStateSetDepthMode(Renderer*, uint32_t mode)
 
 // @f4 0x1401e0620
 namespace ns_BSDistantObjectInstanceRenderer_Enable {
-struct ByteHolder
+struct BSDistantObjectInstanceRenderer
 {
-    uint64_t unk00;
+    uint64_t ObjectTypes_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pPass;
+    uint64_t pMaterial;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -2384,12 +2384,12 @@ struct ByteHolder
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint8_t unk70;
+    uint8_t bEnabled;
 };
 
-void BSDistantObjectInstanceRenderer_Enable(ByteHolder *self, uint8_t value)
+void BSDistantObjectInstanceRenderer_Enable(BSDistantObjectInstanceRenderer *self, uint8_t value)
 {
-    self->unk70 = value;
+    self->bEnabled = value;
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_Enable
 
@@ -2413,7 +2413,7 @@ void** NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_GetAt(void*
 namespace ns_ShadowSceneNode_GetDisableLightUpdate {
 // Stand-in for the object this getter reads. Only the byte at 0x225 is known;
 // the preceding region is modelled with named fields at their offsets.
-struct Unk {
+struct ShadowSceneNode {
     uintptr_t unk000;
     uintptr_t unk008;
     uintptr_t unk010;
@@ -2482,17 +2482,17 @@ struct Unk {
     uintptr_t unk208;
     uintptr_t unk210;
     uintptr_t unk218;
-    uint32_t unk220;
-    uint8_t unk224;
-    uint8_t unk225;
+    uint32_t AverageLightPos_z;
+    uint8_t cSceneGraphIndex;
+    uint8_t bDisableLightUpdate;
 };
 
-static_assert(offsetof(Unk, unk225) == 0x225, "byte field offset");
+static_assert(offsetof(ShadowSceneNode, bDisableLightUpdate) == 0x225, "byte field offset");
 
 // Returns the byte flag stored at offset 0x225 of the object.
-uint8_t ShadowSceneNode_GetDisableLightUpdate(const Unk* obj)
+uint8_t ShadowSceneNode_GetDisableLightUpdate(const ShadowSceneNode* obj)
 {
-    return obj->unk225;
+    return obj->bDisableLightUpdate;
 }
 }   // namespace ns_ShadowSceneNode_GetDisableLightUpdate
 
@@ -2500,18 +2500,18 @@ uint8_t ShadowSceneNode_GetDisableLightUpdate(const Unk* obj)
 namespace ns_ImageSpaceManager_GetEffect {
 // ImageSpaceManager_GetEffect: returns entry a_index of the pointer array whose data is at +0x18.
 // src: reasoned (name unknown)
-struct Object {
+struct ImageSpaceManager {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    void**   data;  // 18
+    void**   pEffectList_m_pBase;  // 18
 
     void* ImageSpaceManager_GetEffect(uint32_t a_index);
 };
 
-void* Object::ImageSpaceManager_GetEffect(uint32_t a_index)
+void* ImageSpaceManager::ImageSpaceManager_GetEffect(uint32_t a_index)
 {
-    return data[a_index];
+    return pEffectList_m_pBase[a_index];
 }
 }   // namespace ns_ImageSpaceManager_GetEffect
 
@@ -3056,36 +3056,36 @@ uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(uint64_t self, uint64_t aBa
 
 // @f4 0x1401e0e40
 namespace ns_NiCullingProcess_SetCamera {
-struct UnkObject {
+struct NiCullingProcess {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+    uint64_t m_pkVisibleSet;
+    void* m_pkCamera;
 };
 
-void NiCullingProcess_SetCamera(UnkObject* self, void* value) {
-    self->unk18 = value;
+void NiCullingProcess_SetCamera(NiCullingProcess* self, void* value) {
+    self->m_pkCamera = value;
 }
 }   // namespace ns_NiCullingProcess_SetCamera
 
 // @f4 0x1401e0e50
 namespace ns_NiCullingProcess_SetCameraRelatedUpdates {
-struct Obj {
+struct NiCullingProcess {
     char m_pad[0x11c];
-    unsigned char m_value;
+    unsigned char m_bCameraRelatedUpdates;
 };
 
-void NiCullingProcess_SetCameraRelatedUpdates(Obj* self, unsigned char v) { self->m_value = v; }
+void NiCullingProcess_SetCameraRelatedUpdates(NiCullingProcess* self, unsigned char v) { self->m_bCameraRelatedUpdates = v; }
 }   // namespace ns_NiCullingProcess_SetCameraRelatedUpdates
 
 // @f4 0x1401e0e60
 namespace ns_BSCullingProcess_SetCullMode {
-struct Obj {
+struct BSCullingProcess {
     char m_pad[0x158];
-    int m_value;
+    int kCullMode;
 };
 
-void BSCullingProcess_SetCullMode(Obj* self, int v) { self->m_value = v; }
+void BSCullingProcess_SetCullMode(BSCullingProcess* self, int v) { self->kCullMode = v; }
 }   // namespace ns_BSCullingProcess_SetCullMode
 
 // @f4 0x1401e0e70
@@ -3108,46 +3108,46 @@ void SetIndexedFlag(unsigned int* flags, unsigned int index)
 
 // @f4 0x1401e0e90
 namespace ns_ShadowSceneNode_SetDisableLightUpdate {
-struct Obj {
+struct ShadowSceneNode {
     char m_pad[0x225];
-    unsigned char m_value;
+    unsigned char bDisableLightUpdate;
 };
 
-void ShadowSceneNode_SetDisableLightUpdate(Obj* self, unsigned char v) { self->m_value = v; }
+void ShadowSceneNode_SetDisableLightUpdate(ShadowSceneNode* self, unsigned char v) { self->bDisableLightUpdate = v; }
 }   // namespace ns_ShadowSceneNode_SetDisableLightUpdate
 
 // @f4 0x1401e0ea0
 namespace ns_ImageSpaceEffect_SetDynamicResolution {
-struct Obj {
+struct ImageSpaceEffect {
     char m_pad[0xa8];
-    unsigned char m_value;
+    unsigned char bUseDynamicResolution;
 };
 
-void ImageSpaceEffect_SetDynamicResolution(Obj* self, unsigned char v) { self->m_value = v; }
+void ImageSpaceEffect_SetDynamicResolution(ImageSpaceEffect* self, unsigned char v) { self->bUseDynamicResolution = v; }
 }   // namespace ns_ImageSpaceEffect_SetDynamicResolution
 
 // @f4 0x1401e0eb0
 namespace ns_BuildOverlayFunctor_SetExtents {
-struct Arg1;
-struct Object;
+struct NiPoint3;
+struct BuildOverlayFunctor;
 struct Arg2;
 
-struct Arg1
+struct NiPoint3
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int x;
+	unsigned int y;
+	unsigned int z;
 };
 
-struct Object
+struct BuildOverlayFunctor
 {
 	char pad00[0xc];
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
+	unsigned int minExtent_x;
+	unsigned int minExtent_y;
+	unsigned int minExtent_z;
+	unsigned int maxExtent_x;
+	unsigned int maxExtent_y;
+	unsigned int maxExtent_z;
 };
 
 struct Arg2
@@ -3157,30 +3157,30 @@ struct Arg2
 	unsigned int u8;
 };
 
-void BuildOverlayFunctor_SetExtents(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+void BuildOverlayFunctor_SetExtents(BuildOverlayFunctor* apThis, NiPoint3* apArg1, Arg2* apArg2)
 {
-	apThis->uc = apArg1->u0;
-	apThis->u10 = apArg1->u4;
-	apThis->u14 = apArg1->u8;
-	apThis->u18 = apArg2->u0;
-	apThis->u1c = apArg2->u4;
+	apThis->minExtent_x = apArg1->x;
+	apThis->minExtent_y = apArg1->y;
+	apThis->minExtent_z = apArg1->z;
+	apThis->maxExtent_x = apArg2->u0;
+	apThis->maxExtent_y = apArg2->u4;
 	unsigned int v0 = apArg2->u8;
-	apThis->u20 = v0;
+	apThis->maxExtent_z = v0;
 }
 }   // namespace ns_BuildOverlayFunctor_SetExtents
 
 // @f4 0x1401e0ee0
 namespace ns_BSShaderAccumulator_SetEyePosition {
-struct Object {
+struct BSShaderAccumulator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t m_pkCamera;  // 10
+    uint64_t m_kItems_m_pkHead;  // 18
+    uint64_t m_kItems_m_pkTail;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
+    uint64_t m_ppkItems;  // 38
+    uint64_t m_pfDepths;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
@@ -3327,31 +3327,31 @@ struct Object {
     uint64_t unk4C0;  // 4C0
     uint64_t unk4C8;  // 4C8
     uint64_t unk4D0;  // 4D0
-    uint64_t unk4D8;  // 4D8
+    uint64_t BatchRenderer_pAlphaGroup;  // 4D8
     uint64_t unk4E0;  // 4E0
-    uint64_t unk4E8;  // 4E8
-    uint64_t unk4F0;  // 4F0
+    uint64_t BatchRenderer_pGroupingAlphasGroup;  // 4E8
+    uint64_t BatchRenderer_CommandBufferPassesA_pBuffer;  // 4F0
     uint64_t unk4F8;  // 4F8
     uint64_t unk500;  // 500
     uint64_t unk508;  // 508
-    uint64_t unk510;  // 510
+    uint64_t BatchRenderer_CommandBufferPasses_pTableA;  // 510
     uint64_t unk518;  // 518
     uint64_t unk520;  // 520
-    uint64_t unk528;  // 528
-    uint64_t unk530;  // 530
-    uint64_t unk538;  // 538
+    uint64_t BatchRenderer_pBufferPassesCurr;  // 528
+    uint64_t BatchRenderer_pBufferPassesHead;  // 530
+    uint64_t BatchRenderer_ppBufferPassesTail;  // 538
     uint64_t unk540;  // 540
     uint64_t unk548;  // 548
     uint64_t unk550;  // 550
-    uint64_t unk558;  // 558
+    uint64_t pActiveShadowSceneNode;  // 558
     uint64_t unk560;  // 560
-    uint64_t unk568;  // 568
+    uint64_t spShadowLight;  // 568
     Point3 point;  // 570
 
     void BSShaderAccumulator_SetEyePosition(const Point3& a_point);
 };
 
-void Object::BSShaderAccumulator_SetEyePosition(const Point3& a_point)
+void BSShaderAccumulator::BSShaderAccumulator_SetEyePosition(const Point3& a_point)
 {
     point = a_point;
 }
@@ -3374,18 +3374,18 @@ void BSFadeNode_SetFadeEnabled(uint8_t value)
 
 // @f4 0x1401e0f20
 namespace ns_LocalMapCamera_DefaultState_SetInitialPosition {
-struct Object {
+struct DefaultState {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t rCamera;  // 18
     uint64_t unk20;  // 20
     Point3 point;  // 28
 
     void LocalMapCamera_DefaultState_SetInitialPosition(const Point3& a_point);
 };
 
-void Object::LocalMapCamera_DefaultState_SetInitialPosition(const Point3& a_point)
+void DefaultState::LocalMapCamera_DefaultState_SetInitialPosition(const Point3& a_point)
 {
     point = a_point;
 }
@@ -3393,47 +3393,47 @@ void Object::LocalMapCamera_DefaultState_SetInitialPosition(const Point3& a_poin
 
 // @f4 0x1401e0f40
 namespace ns_LocalMapCamera_DefaultState_SetMinFrustum {
-struct Object;
+struct DefaultState;
 
-struct Object
+struct DefaultState
 {
 	char pad00[0x44];
-	float f44;
-	float f48;
+	float fMinFrustumHalfWidth;
+	float fMinFrustumHalfHeight;
 };
 
-void LocalMapCamera_DefaultState_SetMinFrustum(Object* apThis, float afArg1, float afArg2)
+void LocalMapCamera_DefaultState_SetMinFrustum(DefaultState* apThis, float afArg1, float afArg2)
 {
-	apThis->f44 = afArg1 * 0.5f;
-	apThis->f48 = afArg2 * 0.5f;
+	apThis->fMinFrustumHalfWidth = afArg1 * 0.5f;
+	apThis->fMinFrustumHalfHeight = afArg2 * 0.5f;
 }
 }   // namespace ns_LocalMapCamera_DefaultState_SetMinFrustum
 
 // @f4 0x1401e0f60
 namespace ns_BSShaderAccumulator_SetRenderMode {
-struct Obj {
+struct BSShaderAccumulator {
     char m_pad[0x560];
-    int m_value;
+    int eRenderMode;
 };
 
-void BSShaderAccumulator_SetRenderMode(Obj* self, int v) { self->m_value = v; }
+void BSShaderAccumulator_SetRenderMode(BSShaderAccumulator* self, int v) { self->eRenderMode = v; }
 }   // namespace ns_BSShaderAccumulator_SetRenderMode
 
 // @f4 0x1401e0f70
 namespace ns_NiTexture_SetRendererTexture {
-struct UnkObject {
+struct NiTexture {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
+    uint64_t m_pkPrev;
+    uint64_t m_pkNext;
+    uint64_t spStream;
+    void* pRendererTexture;
 };
 
-void NiTexture_SetRendererTexture(UnkObject* self, void* value) {
-    self->unk38 = value;
+void NiTexture_SetRendererTexture(NiTexture* self, void* value) {
+    self->pRendererTexture = value;
 }
 }   // namespace ns_NiTexture_SetRendererTexture
 
@@ -3448,33 +3448,33 @@ void BSShaderAccumulator_SetShadowSceneNode(void* record, uintptr_t value)
 
 // @f4 0x1401e0f90
 namespace ns_BSShaderAccumulator_SetSilhouetteColor {
-struct Arg1;
-struct Object;
+struct NiColorA;
+struct BSShaderAccumulator;
 
-struct Arg1
+struct NiColorA
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
+	unsigned int r;
+	unsigned int g;
+	unsigned int b;
+	unsigned int a;
 };
 
-struct Object
+struct BSShaderAccumulator
 {
 	char pad00[0xb4];
-	unsigned int ub4;
-	unsigned int ub8;
-	unsigned int ubc;
-	unsigned int uc0;
+	unsigned int kSilhouetteColor_r;
+	unsigned int kSilhouetteColor_g;
+	unsigned int kSilhouetteColor_b;
+	unsigned int kSilhouetteColor_a;
 };
 
-void BSShaderAccumulator_SetSilhouetteColor(Object* apThis, Arg1* apArg1)
+void BSShaderAccumulator_SetSilhouetteColor(BSShaderAccumulator* apThis, NiColorA* apArg1)
 {
-	apThis->ub4 = apArg1->u0;
-	apThis->ub8 = apArg1->u4;
-	apThis->ubc = apArg1->u8;
-	unsigned int v0 = apArg1->uc;
-	apThis->uc0 = v0;
+	apThis->kSilhouetteColor_r = apArg1->r;
+	apThis->kSilhouetteColor_g = apArg1->g;
+	apThis->kSilhouetteColor_b = apArg1->b;
+	unsigned int v0 = apArg1->a;
+	apThis->kSilhouetteColor_a = v0;
 }
 }   // namespace ns_BSShaderAccumulator_SetSilhouetteColor
 
@@ -3489,34 +3489,34 @@ void BSShaderAccumulator_SetSimpleWaterMode(char value)
 
 // @f4 0x1401e0fd0
 namespace ns_BSGraphics_RendererShadowState_SetTextureDirty {
-struct Object
+struct RendererShadowState
 {
     uint8_t unknown000[0x14];
-    uint32_t flags;
+    uint32_t uiPSTextureDirty;
 };
 
-void BSGraphics_RendererShadowState_SetTextureDirty(Object* object, uint32_t bit)
+void BSGraphics_RendererShadowState_SetTextureDirty(RendererShadowState* object, uint32_t bit)
 {
-    object->flags |= 1u << bit;
+    object->uiPSTextureDirty |= 1u << bit;
 }
 }   // namespace ns_BSGraphics_RendererShadowState_SetTextureDirty
 
 // @f4 0x1401e0ff0
 namespace ns_LocalMapCamera_DefaultState_SetTranslation {
-struct Object {
+struct DefaultState {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t rCamera;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint32_t unk30;  // 30
+    uint32_t InitialPosition_z;  // 30
     Point3 point;  // 34
 
     void LocalMapCamera_DefaultState_SetTranslation(const Point3& a_point);
 };
 
-void Object::LocalMapCamera_DefaultState_SetTranslation(const Point3& a_point)
+void DefaultState::LocalMapCamera_DefaultState_SetTranslation(const Point3& a_point)
 {
     point = a_point;
 }
@@ -3524,30 +3524,30 @@ void Object::LocalMapCamera_DefaultState_SetTranslation(const Point3& a_point)
 
 // @f4 0x1401e1010
 namespace ns_BSShaderAccumulator_SetZPrePass {
-struct Obj {
+struct BSShaderAccumulator {
     char m_pad[0xb1];
-    unsigned char m_value;
+    unsigned char bZPrePass;
 };
 
-void BSShaderAccumulator_SetZPrePass(Obj* self, unsigned char v) { self->m_value = v; }
+void BSShaderAccumulator_SetZPrePass(BSShaderAccumulator* self, unsigned char v) { self->bZPrePass = v; }
 }   // namespace ns_BSShaderAccumulator_SetZPrePass
 
 // @f4 0x1401e1020
 namespace ns_LocalMapCamera_DefaultState_SetZoom {
 // LocalMapCamera_DefaultState_SetZoom: float setter at offset 0x40.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct DefaultState {
     void* f00;
     void* f08;
     void* f10;
-    void* f18;
+    void* rCamera;
     void* f20;
     void* f28;
     void* f30;
     void* f38;
-    float value;
+    float fZoom;
 };
-void LocalMapCamera_DefaultState_SetZoom(Self* self, float v) { self->value = v; }
+void LocalMapCamera_DefaultState_SetZoom(DefaultState* self, float v) { self->fZoom = v; }
 }   // namespace ns_LocalMapCamera_DefaultState_SetZoom
 
 // @f4 0x1401e1030

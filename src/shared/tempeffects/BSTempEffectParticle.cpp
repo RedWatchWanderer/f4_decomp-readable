@@ -551,14 +551,14 @@ void BSTempEffectParticle_SetDecalImpactData(void *object, void *value) {
 
 // @f4 0x140734ce0
 namespace ns_BSTempEffectParticle_StartSounds {
-struct Inner {
+struct NiAVObject {
     uint8_t unk00[0xa0];
     uint8_t unkA0[8];
 };
 
-struct Owner {
+struct BSTempEffectParticle {
     uint8_t unk00[0x30];
-    Inner* inner;
+    NiAVObject* inner;
     uint8_t unk38[0xa8];
     void* unkE0;
     uint8_t unkE8[8];
@@ -566,41 +566,41 @@ struct Owner {
     uint8_t unkF8[8];
 };
 
-struct Request {
+struct ImpactSoundData {
     void* unkE0;
     void* innerData;
-    Inner* inner;
-    void* dataF0;
-    void* dataF8;
-    bool enabled;
-    bool visible;
-    bool unk4a;
-    uint64_t unk50;
+    NiAVObject* inner;
+    void* pSoundHandle1;
+    void* pSoundHandle2;
+    bool bPlaySound1;
+    bool bPlaySound2;
+    bool bLowPriority;
+    uint64_t pPool;
 };
 
 struct Manager;
 extern Manager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
 
-void BSTempEffectParticle_StopSounds(Owner* owner);
-void BGSImpactManager_PlayImpactDataSounds(Manager* manager, Request* request, uint32_t* result);
+void BSTempEffectParticle_StopSounds(BSTempEffectParticle* owner);
+void BGSImpactManager_PlayImpactDataSounds(Manager* manager, ImpactSoundData* request, uint32_t* result);
 
-void BSTempEffectParticle_StartSounds(Owner* owner)
+void BSTempEffectParticle_StartSounds(BSTempEffectParticle* owner)
 {
     uint32_t result;
     BSTempEffectParticle_StopSounds(owner);
-    Inner* inner = owner->inner;
+    NiAVObject* inner = owner->inner;
     if (inner && owner->unkE0)
     {
-        Request request;
+        ImpactSoundData request;
         request.unkE0 = owner->unkE0;
         request.innerData = inner->unkA0;
         request.inner = inner;
-        request.dataF0 = owner->unkF0;
-        request.dataF8 = owner->unkF8;
-        request.enabled = true;
-        request.visible = true;
-        request.unk4a = false;
-        request.unk50 = 0;
+        request.pSoundHandle1 = owner->unkF0;
+        request.pSoundHandle2 = owner->unkF8;
+        request.bPlaySound1 = true;
+        request.bPlaySound2 = true;
+        request.bLowPriority = false;
+        request.pPool = 0;
         BGSImpactManager_PlayImpactDataSounds(BSTSingletonSDMBase_pinstanceS_BGSImpactManager, &request, &result);
     }
 }
@@ -608,9 +608,9 @@ void BSTempEffectParticle_StartSounds(Owner* owner)
 
 // @f4 0x140734d70
 namespace ns_BSTempEffectParticle_StopSounds {
-struct Object;
+struct BSTempEffectParticle;
 
-struct Memberf0_Object
+struct BSSoundHandle
 {
 	char data[0x8];
 };
@@ -620,37 +620,37 @@ struct Memberf8_Object
 	char data[0x8];
 };
 
-struct Object
+struct BSTempEffectParticle
 {
 	char pad00[0xf0];
-	Memberf0_Object kf0;
-	Memberf8_Object kf8;
+	BSSoundHandle Sound1;
+	Memberf8_Object Sound2;
 };
 
 unsigned char BSSoundHandle_IsValid(void*);
 void BSSoundHandle_Stop(void*);
 void BSSoundHandle_Release(void*, unsigned char);
 
-void BSTempEffectParticle_StopSounds(Object* apThis)
+void BSTempEffectParticle_StopSounds(BSTempEffectParticle* apThis)
 {
-	unsigned char kf02 = BSSoundHandle_IsValid(&apThis->kf0);
+	unsigned char kf02 = BSSoundHandle_IsValid(&apThis->Sound1);
 	if ((unsigned char)kf02)
 	{
-	BSSoundHandle_Stop(&apThis->kf0);
-	unsigned char kf03 = BSSoundHandle_IsValid(&apThis->kf0);
+	BSSoundHandle_Stop(&apThis->Sound1);
+	unsigned char kf03 = BSSoundHandle_IsValid(&apThis->Sound1);
 	if ((unsigned char)kf03)
 	{
-	BSSoundHandle_Release(&apThis->kf0, 1);
+	BSSoundHandle_Release(&apThis->Sound1, 1);
 	}
 	}
-	unsigned char kf82 = BSSoundHandle_IsValid(&apThis->kf8);
+	unsigned char kf82 = BSSoundHandle_IsValid(&apThis->Sound2);
 	if ((unsigned char)kf82)
 	{
-	BSSoundHandle_Stop(&apThis->kf8);
-	unsigned char kf83 = BSSoundHandle_IsValid(&apThis->kf8);
+	BSSoundHandle_Stop(&apThis->Sound2);
+	unsigned char kf83 = BSSoundHandle_IsValid(&apThis->Sound2);
 	if ((unsigned char)kf83)
 	{
-	BSSoundHandle_Release(&apThis->kf8, 1);
+	BSSoundHandle_Release(&apThis->Sound2, 1);
 	}
 	}
 }
@@ -1133,27 +1133,27 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
-struct Object7;
+struct NiMatrix3;
+struct NiPoint3;
 struct NiAVObject;
 
-struct Object6
+struct NiMatrix3
 {
     float m0[4];
     float m10[4];
     float m20[4];
 };
 
-struct Object7
+struct NiPoint3
 {
-    float m0;
-    float m4;
-    float m8;
-    Object7& operator=(const Object7& o)
+    float x;
+    float y;
+    float z;
+    NiPoint3& operator=(const NiPoint3& o)
     {
-        m0 = o.m0;
-        m4 = o.m4;
-        m8 = o.m8;
+        x = o.x;
+        y = o.y;
+        z = o.z;
         return *this;
     }
 };
@@ -1173,7 +1173,7 @@ struct BSTempEffectParticle
     float m50[4];
     float m60[4];
     float m70[4];
-    Object7 Position;
+    NiPoint3 Position;
     float fScale;
     unsigned int uiFlags;
     uint8_t pad94[0x4];
@@ -1226,7 +1226,7 @@ Object3* TESObjectCELL_Get3D(void*);
 void* BSTempEffect_ctor_TESObjectCELL(void*, void*, float);
 void* NiTransform_MakeIdentity(void*);
 
-void* BSTempEffectParticle_ctor(BSTempEffectParticle* apThis, void* apCell, float afLifetime, Object2* arModelHandle, NiAVObject* apFollowObject, const Object6& arRotation, const Object7& arPosition, float afScale, unsigned int auiFlags)
+void* BSTempEffectParticle_ctor(BSTempEffectParticle* apThis, void* apCell, float afLifetime, Object2* arModelHandle, NiAVObject* apFollowObject, const NiMatrix3& arRotation, const NiPoint3& arPosition, float afScale, unsigned int auiFlags)
 {
     BSTempEffect_ctor_TESObjectCELL(apThis, apCell, afLifetime);
     apThis->m0 = BSTempEffectParticle_vftable;
@@ -1420,19 +1420,19 @@ extern "C" unsigned char NiExtraData_ms_RTTI[];
 extern "C" unsigned char str_A0x6f4c581a[];
 
 
-struct SharedObject : public NiRefObject
+struct NiAVObject : public NiRefObject
 {
 };
 
 struct IntrusivePtr
 {
-    SharedObject* object;
+    NiAVObject* object;
 };
 
 struct Holder
 {
     uint8_t unk00[0x20];
-    SharedObject* object;
+    NiAVObject* object;
 };
 
 struct Source
@@ -1440,7 +1440,7 @@ struct Source
     Holder* holder;
 };
 
-uint32_t TES_GetUnusedCachedParticleObject(void* tes, SharedObject* object, IntrusivePtr* ptr);
+uint32_t TES_GetUnusedCachedParticleObject(void* tes, NiAVObject* object, IntrusivePtr* ptr);
 
 struct MapTable
 {
@@ -1468,18 +1468,18 @@ struct SetTable
     uint8_t unk2d[3];
 };
 
-struct CloningProcess
+struct NiCloningProcess
 {
     uint8_t unk00[8];
     MapTable mapTable;
     SetTable setTable;
-    float unk68;
-    float unk6c;
-    float unk70;
+    float Scale_x;
+    float Scale_y;
+    float Scale_z;
 };
 
-SharedObject* NiObject_Clone_NiCloningProcess(SharedObject* object, CloningProcess* process);
-extern "C" IntrusivePtr* NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra(IntrusivePtr* self, SharedObject* object);
+NiAVObject* NiObject_Clone_NiCloningProcess(NiAVObject* object, NiCloningProcess* process);
+extern "C" IntrusivePtr* NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra(IntrusivePtr* self, NiAVObject* object);
 void BSTScatterTableBase_dtor_NiObject_bool_256(SetTable* table);
 void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(MapTable* table);
 
@@ -1487,7 +1487,7 @@ void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(MapTable
 // `anonymous namespace'::CloneFromModelHandle (PDB name; defined at file scope so the checker can bind it)
 void CloneFromModelHandle(IntrusivePtr* self, Source* source, uint32_t flags)
 {
-    SharedObject* object = source->holder->object;
+    NiAVObject* object = source->holder->object;
     if (!object) return;
 
     object->IncRefCount();
@@ -1499,7 +1499,7 @@ void CloneFromModelHandle(IntrusivePtr* self, Source* source, uint32_t flags)
         bool assignDirectly = static_cast<uint32_t>(previous + 1) <= 3;
         if (assignDirectly)
         {
-            SharedObject* old = self->object;
+            NiAVObject* old = self->object;
             if (old != object)
             {
                 object->IncRefCount();
@@ -1510,7 +1510,7 @@ void CloneFromModelHandle(IntrusivePtr* self, Source* source, uint32_t flags)
         }
         if (!assignDirectly && (flags & 2) != 0)
         {
-            CloningProcess process;
+            NiCloningProcess process;
             process.mapTable.unk10 = (str_Resource + 0x10);
             process.mapTable.unk04 = 0;
             process.mapTable.unk08 = 0;
@@ -1523,11 +1523,11 @@ void CloneFromModelHandle(IntrusivePtr* self, Source* source, uint32_t flags)
             process.setTable.unk0c = 0;
             process.setTable.unk20 = 0;
             process.setTable.unk2c = (*(uint8_t*)(str_A0x6f4c581a + 0x10));
-            process.unk70 = 1.0f;
-            process.unk6c = 1.0f;
-            process.unk68 = 1.0f;
+            process.Scale_z = 1.0f;
+            process.Scale_y = 1.0f;
+            process.Scale_x = 1.0f;
 
-            SharedObject* clone = NiObject_Clone_NiCloningProcess(object, &process);
+            NiAVObject* clone = NiObject_Clone_NiCloningProcess(object, &process);
             NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra(self, clone);
             BSTScatterTableBase_dtor_NiObject_bool_256(&process.setTable);
             BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&process.mapTable);
@@ -2625,21 +2625,21 @@ struct Node {
     void* item;
 };
 
-struct Owner {
+struct NiParticleSystem {
     char unk000[0x170];
-    Node* head;
-    Node* tail;
-    uint32_t count;
+    Node* m_kModifierList_m_pkHead;
+    Node* m_kModifierList_m_pkTail;
+    uint32_t m_kModifierList_m_kAllocator;
 };
 
 // Returns the item at the given position in the owner's list, or null.
-void* NiParticleSystem_GetModifierAt(Owner* owner, uint32_t index)
+void* NiParticleSystem_GetModifierAt(NiParticleSystem* owner, uint32_t index)
 {
-    if (index >= owner->count) {
+    if (index >= owner->m_kModifierList_m_kAllocator) {
         return 0;
     }
     uint32_t i = 0;
-    for (Node* node = owner->head; node;) {
+    for (Node* node = owner->m_kModifierList_m_pkHead; node;) {
         void* const& item = (&node->item)[0];
         node = node->next;
         void* value = item;
@@ -2752,18 +2752,18 @@ uint32_t BSTempEffectParticle::GetType()
 
 // @f4 0x140736d40
 namespace ns_BGSParticleObjectCloneTask_MarkAsAddedToBackgroundProcess {
-struct Object
+struct BGSParticleObjectCloneTask
 {
     void BGSParticleObjectCloneTask_MarkAsAddedToBackgroundProcess();
 
     uint8_t unk00[0x58];
-    uint32_t value; // 0x58
+    uint32_t uiAdded; // 0x58
 };
 
 // Sets the field at 0x58 to 1.
-void Object::BGSParticleObjectCloneTask_MarkAsAddedToBackgroundProcess()
+void BGSParticleObjectCloneTask::BGSParticleObjectCloneTask_MarkAsAddedToBackgroundProcess()
 {
-    value = 1;
+    uiAdded = 1;
 }
 }   // namespace ns_BGSParticleObjectCloneTask_MarkAsAddedToBackgroundProcess
 
@@ -2811,13 +2811,13 @@ struct Target {
     char unknown000[1];
 };
 
-struct Object {
+struct BGSParticleObjectCloneTask {
     char unknown000[0x40];
-    Source source;
+    Source ModelHandle;
     char unknown041[7];
-    uint32_t count;
+    uint32_t uiFlags;
     char unknown04c[4];
-    Target target;
+    Target spClone;
 
     bool BGSParticleObjectCloneTask_Process();
 };
@@ -2825,9 +2825,9 @@ struct Object {
 void CloneFromModelHandle(Target* target, Source* source, uint32_t count);
 
 // Copies the source into the target; reports false.
-bool Object::BGSParticleObjectCloneTask_Process()
+bool BGSParticleObjectCloneTask::BGSParticleObjectCloneTask_Process()
 {
-    CloneFromModelHandle(&target, &source, count);
+    CloneFromModelHandle(&spClone, &ModelHandle, uiFlags);
     return false;
 }
 }   // namespace ns_BGSParticleObjectCloneTask_Process

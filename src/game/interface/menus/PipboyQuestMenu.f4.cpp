@@ -21,18 +21,18 @@ public:
     void* data;
 };
 
-struct LocalString;
-void BSFixedStringCS_ctor_2(LocalString* self, const LocalString* other);
-void BSFixedStringCS_dtor(LocalString* self);
+struct BSFixedStringCS;
+void BSFixedStringCS_ctor_2(BSFixedStringCS* self, const BSFixedStringCS* other);
+void BSFixedStringCS_dtor(BSFixedStringCS* self);
 
-struct LocalString {
-    void* data;
+struct BSFixedStringCS {
+    void* pData;
 
-    LocalString(const LocalString& other) {
+    BSFixedStringCS(const BSFixedStringCS& other) {
         BSFixedStringCS_ctor_2(this, &other);
     }
 
-    ~LocalString() {
+    ~BSFixedStringCS() {
         BSFixedStringCS_dtor(this);
     }
 };
@@ -52,8 +52,8 @@ void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* result, const char*
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const GFxValue* val, bool isDisplayObject);
 bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const GFxValue* val);
-LocalString BSFixedStringCS_ctor_3(const LocalString& source);
-const char* BSFixedStringCS_QString(const LocalString& self);
+BSFixedStringCS BSFixedStringCS_ctor_3(const BSFixedStringCS& source);
+const char* BSFixedStringCS_QString(const BSFixedStringCS& self);
 BSFixedString BSFixedString_ctor_3(const BSFixedString& source);
 const char* BSFixedString_QString(const BSFixedString& self);
 
@@ -113,7 +113,7 @@ struct GFxValue {
 
 struct LocalStringValue {
     uint8_t pad00[0x18];
-    LocalString value;
+    BSFixedStringCS value;
 };
 
 struct FixedStringValue {
@@ -205,7 +205,7 @@ uint32_t PipboyQuestMenu_lambda_28924bb7_operator_call(EntryBuilder* self, Value
 
     {
         LocalStringValue* v = map->Get<LocalStringValue>(PipboyQuestData_TextKeySC);
-        entry.SetMember("text", GFxValue(BSFixedStringCS_QString(BSFixedStringCS_ctor_3(LocalString(v->value)))));
+        entry.SetMember("text", GFxValue(BSFixedStringCS_QString(BSFixedStringCS_ctor_3(BSFixedStringCS(v->value)))));
     }
     {
         FixedStringValue* v = map->Get<FixedStringValue>(PipboyQuestData_SWFFileKeySC);
@@ -238,7 +238,7 @@ uint32_t PipboyQuestMenu_lambda_28924bb7_operator_call(EntryBuilder* self, Value
     {
         LocalStringValue* v = map->Get<LocalStringValue>(PipboyQuestData_DescriptionKeySC);
         if (v) {
-            entry.SetMember("description", GFxValue(BSFixedStringCS_QString(BSFixedStringCS_ctor_3(LocalString(v->value)))));
+            entry.SetMember("description", GFxValue(BSFixedStringCS_QString(BSFixedStringCS_ctor_3(BSFixedStringCS(v->value)))));
         }
     }
 

@@ -3947,16 +3947,16 @@ public:
     virtual uint32_t Read(uint32_t bytes, void* out) const; // +0x20
 };
 
-struct RefCountedObj {
+struct IVirtualMachine {
     virtual void DeleteThis(uint32_t freeMemory);
-    long refCount; // +0x08
+    long uiRefCount; // +0x08
 };
 
 struct ScriptWithStage {
     uint8_t flag;         // +0x00
     uint32_t stage;       // +0x04
     uint32_t extra;       // +0x08
-    RefCountedObj* ptr;   // +0x10
+    IVirtualMachine* ptr;   // +0x10
 };
 
 extern "C" bool GameScript_ScriptWithStage_Load(ScriptWithStage* self, const BSStorage& storage);
@@ -3975,12 +3975,12 @@ struct ScriptArray : public BSTArrayHeapAllocator, public BSTArrayBase {
                 dst->flag = item.flag;
                 dst->stage = item.stage;
                 dst->extra = item.extra;
-                RefCountedObj* p = item.ptr;
+                IVirtualMachine* p = item.ptr;
                 dst->ptr = p;
                 if (!p) {
                     return false;
                 }
-                _InterlockedIncrement(&p->refCount);
+                _InterlockedIncrement(&p->uiRefCount);
             }
         }
         return true;
@@ -4022,7 +4022,7 @@ bool WaitingOnProcessEventScripts::Load(const BSStorage& storage) {
             }
         }
 
-        if (item.ptr && _InterlockedDecrement(&item.ptr->refCount) == 0) {
+        if (item.ptr && _InterlockedDecrement(&item.ptr->uiRefCount) == 0) {
             item.ptr->DeleteThis(1);
         }
     }

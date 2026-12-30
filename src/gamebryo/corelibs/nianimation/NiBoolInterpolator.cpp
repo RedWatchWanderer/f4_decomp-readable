@@ -118,20 +118,20 @@ extern "C" bool NiKeyBasedInterpolator_RegisterStreamables(void* self);
 
 typedef void (*FUN_VTABLE_FUNC)(void*, void*);
 
-struct Object {
+struct NiBoolInterpolator {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* m_spBoolData;
 };
 
-extern "C" bool NiBoolInterpolator_RegisterStreamables(Object* self, void* kStream)
+extern "C" bool NiBoolInterpolator_RegisterStreamables(NiBoolInterpolator* self, void* kStream)
 {
     if (!NiKeyBasedInterpolator_RegisterStreamables(self)) {
         return false;
     }
-    void* obj = self->unk20;
+    void* obj = self->m_spBoolData;
     if (obj != nullptr) {
         void** vtable = *reinterpret_cast<void***>(obj);
         FUN_VTABLE_FUNC func =
@@ -145,37 +145,37 @@ extern "C" bool NiBoolInterpolator_RegisterStreamables(Object* self, void* kStre
 // @f4 0x141c33fb0
 namespace ns_NiBoolInterpolator_SaveBinary {
 struct NiBoolInterpolator;
-struct Stream;
-struct LinkWriter;
+struct NiStream;
+struct NiBinaryStream;
 
-struct LinkWriter
+struct NiBinaryStream
 {
     struct Dispatch
     {
         void* streamOperations[6];
-        size_t (*Write)(LinkWriter*, const void*, size_t);
+        size_t (*Write)(NiBinaryStream*, const void*, size_t);
     };
 
     Dispatch* dispatch;
-    size_t bytesWritten;
+    size_t m_uiAbsoluteCurrentPos;
 
     void Write(const void* data, size_t size)
     {
-        bytesWritten += dispatch->Write(this, data, size);
+        m_uiAbsoluteCurrentPos += dispatch->Write(this, data, size);
     }
 };
 
-struct Stream
+struct NiStream
 {
     struct Dispatch
     {
         void* streamOperations[11];
-        void (*SaveLink)(Stream*, const void*);
+        void (*SaveLink)(NiStream*, const void*);
     };
 
     Dispatch* dispatch;
     uint64_t streamState[115];
-    LinkWriter* writer;
+    NiBinaryStream* m_pkOstr;
 };
 
 class NiBoolData;
@@ -186,15 +186,15 @@ struct NiBoolInterpolator
     bool value;
     const NiBoolData* data;
 
-    void SaveBinary(Stream* stream);
+    void SaveBinary(NiStream* stream);
 };
 
-void NiKeyBasedInterpolator_SaveBinary(NiBoolInterpolator* interpolator, Stream* stream);
+void NiKeyBasedInterpolator_SaveBinary(NiBoolInterpolator* interpolator, NiStream* stream);
 
-void NiBoolInterpolator::SaveBinary(Stream* stream)
+void NiBoolInterpolator::SaveBinary(NiStream* stream)
 {
     NiKeyBasedInterpolator_SaveBinary(this, stream);
-    stream->writer->Write(&value, sizeof(value));
+    stream->m_pkOstr->Write(&value, sizeof(value));
     return stream->dispatch->SaveLink(stream, data);
 }
 }   // namespace ns_NiBoolInterpolator_SaveBinary
@@ -425,47 +425,47 @@ unsigned int NiBoolInterpolator_GetKeyChannelCount(const NiBoolInterpolator*)
 
 // @f4 0x141c34350
 namespace ns_NiBoolInterpolator_GetKeyCount {
-struct Data {
+struct NiBoolData {
     char unk00[0x10];
-    unsigned int value;  // 10
+    unsigned int m_uiNumKeys;  // 10
 };
 
-struct Object {
+struct NiBoolInterpolator {
     char unk00[0x20];
-    Data* data;  // 20
+    NiBoolData* m_spBoolData;  // 20
 };
 
 // src: reasoned; the data +0x10 value, or 0 without data. Name unknown.
-unsigned int NiBoolInterpolator_GetKeyCount(const Object* object)
+unsigned int NiBoolInterpolator_GetKeyCount(const NiBoolInterpolator* object)
 {
-    Data* data = object->data;
+    NiBoolData* data = object->m_spBoolData;
     if (!data) {
         return 0;
     }
-    return data->value;
+    return data->m_uiNumKeys;
 }
 }   // namespace ns_NiBoolInterpolator_GetKeyCount
 
 // @f4 0x141c34370
 namespace ns_NiBoolInterpolator_GetKeyType {
-struct Data {
+struct NiBoolData {
     char unk00[0x20];
-    unsigned int value;  // 20
+    unsigned int m_eType;  // 20
 };
 
-struct Object {
+struct NiBoolInterpolator {
     char unk00[0x20];
-    Data* data;  // 20
+    NiBoolData* m_spBoolData;  // 20
 };
 
 // src: reasoned; the data +0x20 value, or 0 without data. Name unknown.
-unsigned int NiBoolInterpolator_GetKeyType(const Object* object)
+unsigned int NiBoolInterpolator_GetKeyType(const NiBoolInterpolator* object)
 {
-    Data* data = object->data;
+    NiBoolData* data = object->m_spBoolData;
     if (!data) {
         return 0;
     }
-    return data->value;
+    return data->m_eType;
 }
 }   // namespace ns_NiBoolInterpolator_GetKeyType
 
@@ -479,47 +479,47 @@ unsigned int NiBoolInterpolator_GetKeyContent(const NiBoolInterpolator*)
 
 // @f4 0x141c343a0
 namespace ns_NiBoolInterpolator_GetKeyArray {
-struct Data {
+struct NiBoolData {
     char unk00[0x18];
-    void* value;  // 18
+    void* m_pkKeys;  // 18
 };
 
-struct Object {
+struct NiBoolInterpolator {
     char unk00[0x20];
-    Data* data;  // 20
+    NiBoolData* m_spBoolData;  // 20
 };
 
 // src: reasoned; the data +0x18 pointer, or null without data. Name unknown.
-void* NiBoolInterpolator_GetKeyArray(const Object* object)
+void* NiBoolInterpolator_GetKeyArray(const NiBoolInterpolator* object)
 {
-    Data* data = object->data;
+    NiBoolData* data = object->m_spBoolData;
     if (!data) {
         return 0;
     }
-    return data->value;
+    return data->m_pkKeys;
 }
 }   // namespace ns_NiBoolInterpolator_GetKeyArray
 
 // @f4 0x141c343c0
 namespace ns_NiBoolInterpolator_GetKeyStride {
-struct Data {
+struct NiBoolData {
     char unk00[0x24];
-    unsigned char value;  // 24
+    unsigned char m_ucKeySize;  // 24
 };
 
-struct Object {
+struct NiBoolInterpolator {
     char unk00[0x20];
-    Data* data;  // 20
+    NiBoolData* m_spBoolData;  // 20
 };
 
 // src: reasoned; the data +0x24 byte, or 0 without data. Name unknown.
-unsigned long long NiBoolInterpolator_GetKeyStride(const Object* object)
+unsigned long long NiBoolInterpolator_GetKeyStride(const NiBoolInterpolator* object)
 {
-    Data* data = object->data;
+    NiBoolData* data = object->m_spBoolData;
     if (!data) {
         return 0;
     }
-    return data->value;
+    return data->m_ucKeySize;
 }
 }   // namespace ns_NiBoolInterpolator_GetKeyStride
 
@@ -679,15 +679,15 @@ void NiBoolInterpolator::Collapse()
 namespace ns_NiBoolInterpolator_GuaranteeTimeRange {
 void NiBoolData_GuaranteeKeysAtStartAndEnd(void* data);
 
-struct Object {
+struct NiBoolInterpolator {
     char unk00[0x20];
-    void* data;  // 20
+    void* m_spBoolData;  // 20
 };
 
 // src: reasoned; NiBoolData_GuaranteeKeysAtStartAndEnd on the data when there is some. Name unknown.
-void NiBoolInterpolator_GuaranteeTimeRange(const Object* object)
+void NiBoolInterpolator_GuaranteeTimeRange(const NiBoolInterpolator* object)
 {
-    void* data = object->data;
+    void* data = object->m_spBoolData;
     if (data) {
         NiBoolData_GuaranteeKeysAtStartAndEnd(data);
     }

@@ -287,19 +287,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 48-byte element
-struct Element {
+struct StructuredError {
     char data[48];
 };
 
 // src: reasoned (std::_Allocate<T> for a 48-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Allocate_Json_OurReader_StructuredError(unsigned long long count)
+StructuredError* std_Allocate_Json_OurReader_StructuredError(unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(StructuredError) < count || (p = operator_new(count * sizeof(StructuredError))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<StructuredError*>(p);
 }
 }   // namespace ns_std_Allocate_Json_OurReader_StructuredError
 
@@ -312,18 +312,18 @@ namespace std
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
-struct Element
+struct StructuredError
 {
     char data[0x30];
 };
 
-Element* std_Allocate_Json_Reader_StructuredError(size_t count)
+StructuredError* std_Allocate_Json_Reader_StructuredError(size_t count)
 {
-    Element* result = 0;
+    StructuredError* result = 0;
     if (count != 0)
     {
         if (count <= 0x555555555555555ULL)
-            result = (Element*)AllocateDefaultAlignedBytes(count * sizeof(Element));
+            result = (StructuredError*)AllocateDefaultAlignedBytes(count * sizeof(StructuredError));
         if (!result)
             std::_Xbad_alloc();
     }
@@ -340,19 +340,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 16-byte element
-struct Element {
+struct _Container_proxy {
     char data[16];
 };
 
 // src: reasoned (std::_Allocate<T> for a 16-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Allocate_std_Container_proxy(unsigned long long count)
+_Container_proxy* std_Allocate_std_Container_proxy(unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(_Container_proxy) < count || (p = operator_new(count * sizeof(_Container_proxy))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<_Container_proxy*>(p);
 }
 }   // namespace ns_std_Allocate_std_Container_proxy
 
@@ -390,19 +390,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 64-byte element
-struct Element {
+struct ErrorInfo {
     char data[64];
 };
 
 // src: reasoned (std::_Allocate<T> for a 64-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Allocate_Json_OurReader_ErrorInfo_jsoncpp_2(unsigned long long count)
+ErrorInfo* std_Allocate_Json_OurReader_ErrorInfo_jsoncpp_2(unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(ErrorInfo) < count || (p = operator_new(count * sizeof(ErrorInfo))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<ErrorInfo*>(p);
 }
 }   // namespace ns_std_Allocate_Json_OurReader_ErrorInfo_jsoncpp_2
 
@@ -415,19 +415,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 64-byte element
-struct Element {
+struct ErrorInfo {
     char data[64];
 };
 
 // src: reasoned (std::_Allocate<T> for a 64-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Allocate_Json_Reader_ErrorInfo_jsoncpp_2(unsigned long long count)
+ErrorInfo* std_Allocate_Json_Reader_ErrorInfo_jsoncpp_2(unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(ErrorInfo) < count || (p = operator_new(count * sizeof(ErrorInfo))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<ErrorInfo*>(p);
 }
 }   // namespace ns_std_Allocate_Json_Reader_ErrorInfo_jsoncpp_2
 
@@ -440,19 +440,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 40-byte element
-struct Element {
+struct PathArgument {
     char data[40];
 };
 
 // src: reasoned (std::_Allocate<T> for a 40-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Allocate_Json_PathArgument_jsoncpp_2(unsigned long long count)
+PathArgument* std_Allocate_Json_PathArgument_jsoncpp_2(unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(PathArgument) < count || (p = operator_new(count * sizeof(PathArgument))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<PathArgument*>(p);
 }
 }   // namespace ns_std_Allocate_Json_PathArgument_jsoncpp_2
 

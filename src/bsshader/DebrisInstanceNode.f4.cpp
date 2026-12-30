@@ -5,7 +5,7 @@
 #include "types/NiRTTI.h"
 
 // @f4 0x142834550
-struct Object;
+struct DebrisInstanceNode;
 
 class BSFixedString
 {
@@ -16,7 +16,7 @@ public:
 	void* data;
 };
 
-struct Object
+struct DebrisInstanceNode
 {
 	void** pVtable;
 	char pad08[0x140];
@@ -30,10 +30,10 @@ struct Object
 
 extern char str_FLEX[];
 extern void* NVFlex_DebrisInstanceNode_vftable[];
-void BSNiNode_ctor_NiNode(Object*, unsigned __int64, unsigned char);
-void NiObjectNET_SetName_2(Object*, const BSFixedString&);
+void BSNiNode_ctor_NiNode(DebrisInstanceNode*, unsigned __int64, unsigned char);
+void NiObjectNET_SetName_2(DebrisInstanceNode*, const BSFixedString&);
 
-Object* NVFlex_DebrisInstanceNode_ctor_NiNode(Object* apThis, unsigned __int64 auiArg1)
+DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor_NiNode(DebrisInstanceNode* apThis, unsigned __int64 auiArg1)
 {
 	BSNiNode_ctor_NiNode(apThis, auiArg1, 1);
 	apThis->pVtable = NVFlex_DebrisInstanceNode_vftable;

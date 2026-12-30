@@ -69,16 +69,16 @@ hkEnum_hkxIndexBuffer_IndexType_signed_char_ctor::hkEnum_hkxIndexBuffer_IndexTyp
 
 // @f4 0x141a977a0
 namespace ns_hkxIndexBuffer_ctor {
-struct Object;
+struct hkxIndexBuffer;
 
-struct Object
+struct hkxIndexBuffer
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkxIndexBuffer_vftable[];
 
-Object* hkxIndexBuffer_ctor(Object* apArg1)
+hkxIndexBuffer* hkxIndexBuffer_ctor(hkxIndexBuffer* apArg1)
 {
     apArg1->m0 = hkxIndexBuffer_vftable;
     return apArg1;

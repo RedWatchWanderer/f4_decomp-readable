@@ -281,18 +281,18 @@ Result1* BSRangeNode_CreateObject()
 
 // @f4 0x141cc0060
 namespace ns_BSRangeNode_ctor {
-struct BSRangeNode_ctor_Object {
+struct BSRangeNode {
     void** vtable;
     uint8_t base[0x138];
     uint32_t flags;
 };
 
-void BSNiNode_ctor(BSRangeNode_ctor_Object* object);
+void BSNiNode_ctor(BSRangeNode* object);
 
 extern void* BSRangeNode_vftable[];
 
 // Constructor: runs the base constructor, installs the vtable and sets the initial flags.
-BSRangeNode_ctor_Object* BSRangeNode_ctor(BSRangeNode_ctor_Object* object)
+BSRangeNode* BSRangeNode_ctor(BSRangeNode* object)
 {
     BSNiNode_ctor(object);
     object->vtable = BSRangeNode_vftable;
@@ -547,18 +547,18 @@ const NiRTTI* BSRangeNode::GetRTTI() const
 
 // @f4 0x141cc0310
 namespace ns_BSRangeNode_QCurrent {
-struct Object
+struct BSRangeNode
 {
     uint8_t BSRangeNode_QCurrent() const;
 
     uint8_t unk00[0x141];
-    uint8_t value; // 0x141
+    uint8_t cCurrent; // 0x141
 };
 
 // Returns the field at 0x141.
-uint8_t Object::BSRangeNode_QCurrent() const
+uint8_t BSRangeNode::BSRangeNode_QCurrent() const
 {
-    return value;
+    return cCurrent;
 }
 }   // namespace ns_BSRangeNode_QCurrent
 
@@ -572,17 +572,17 @@ void BSRangeNode_SetMax(Obj* self, unsigned char v) { self->m_value = v; }
 
 // @f4 0x141cc0330
 namespace ns_BSRangeNode_SetMin {
-struct Object {
+struct BSRangeNode {
     char pad000[0x142];
-    bool flag;  // 142
+    bool cMin;  // 142
 
     void BSRangeNode_SetMin(bool value);
 };
 
 // Set the flag at +0x142.
-void Object::BSRangeNode_SetMin(bool value)
+void BSRangeNode::BSRangeNode_SetMin(bool value)
 {
-    flag = value;
+    cMin = value;
 }
 }   // namespace ns_BSRangeNode_SetMin
 

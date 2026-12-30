@@ -228,7 +228,7 @@ void Owner::Forward()
 
 // @f4 0x142551510
 namespace ns_MovementHandlerAgentStandard_GetTweenerAgentType {
-struct BSTArray
+struct MovementHandlerAgentStandard
 {
     void* vftable;
     uint64_t unk08;
@@ -237,21 +237,21 @@ struct BSTArray
     uint64_t unk20;
 };
 
-void MovementHandlerAgentStandard_GetTweenerAgentType(BSTArray* self)
+void MovementHandlerAgentStandard_GetTweenerAgentType(MovementHandlerAgentStandard* self)
 {
-    BSTArray* other = (BSTArray*)((uint8_t*)self - 0x20);
-    ((void (**)(BSTArray*))other->vftable)[1](other);
+    MovementHandlerAgentStandard* other = (MovementHandlerAgentStandard*)((uint8_t*)self - 0x20);
+    ((void (**)(MovementHandlerAgentStandard*))other->vftable)[1](other);
 }
 }   // namespace ns_MovementHandlerAgentStandard_GetTweenerAgentType
 
 // @f4 0x142551530
 namespace ns_MovementHandlerAgentStandard_RegisterWithController {
-struct Obj {
+struct MovementHandlerAgentStandard {
     char m_pad_0x0[0x80];
     void* m_value;
 };
 
-void MovementHandlerAgentStandard_RegisterWithController(Obj* self, void* v) { self->m_value = v; }
+void MovementHandlerAgentStandard_RegisterWithController(MovementHandlerAgentStandard* self, void* v) { self->m_value = v; }
 }   // namespace ns_MovementHandlerAgentStandard_RegisterWithController
 
 // @f4 0x142551540
@@ -288,10 +288,10 @@ extern "C" void MovementHandlerAgentStandard_UnregisterWithController(BSStaticSt
 namespace ns_MovementHandlerAgentStandard_Init {
 extern char IMovementSelectIdle_TypeString;
 
-class MovementUpdateSource
+class BSPathingStreamRead
 {
 public:
-    virtual ~MovementUpdateSource();
+    virtual ~BSPathingStreamRead();
     virtual void V01();
     virtual void V02();
     virtual void V03();
@@ -361,10 +361,10 @@ public:
     void* unk78;
     MovementInterfaceProvider* provider;
 
-    void Init(MovementUpdateSource* source);
+    void Init(BSPathingStreamRead* source);
 };
 
-void MovementHandlerAgentStandard::Init(MovementUpdateSource* source)
+void MovementHandlerAgentStandard::Init(BSPathingStreamRead* source)
 {
     bool active = true;
     source->GetActive(&active);
@@ -420,7 +420,7 @@ void MovementHandlerAgentStandard_Update(MovementHandlerAgentStandard* object, v
 namespace ns_MovementHandlerAgentStandard_SaveGame {
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, 4 a 32-bit value, 10 a
 // bool)
-class HandlerAgentSaveStream {
+class BSPathingStreamWrite {
 public:
     virtual void v00();
     virtual void WriteFloat(float value);
@@ -432,7 +432,7 @@ public:
 };
 
 // src: RTTI (.?AVMovementHandlerAgentStandard@@); fields from this function
-struct MovementHandlerAgentStandardView {
+struct MovementHandlerAgentStandard {
     uint8_t unk00[0x30];
     uint8_t unk30[0x10];   // 30
     float unk40;           // 40
@@ -451,11 +451,11 @@ struct MovementHandlerAgentStandardView {
     bool unk74;            // 74
 };
 
-void MovementLargeDelta_IdleSelectionData_SaveGame(void* value, HandlerAgentSaveStream* stream);   // saves the member at +0x30
+void MovementLargeDelta_IdleSelectionData_SaveGame(void* value, BSPathingStreamWrite* stream);   // saves the member at +0x30
 
 // src: RTTI (slot 11 of MovementHandlerAgentStandard's vtable); the function's name is not known. Saves the member at
 // +0x30, two points (+0x40 and +0x50), the value at +0x70, a third point (+0x60) and the flag at +0x74.
-void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandardView* agent, HandlerAgentSaveStream* stream)
+void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandard* agent, BSPathingStreamWrite* stream)
 {
     MovementLargeDelta_IdleSelectionData_SaveGame(agent->unk30, stream);
     stream->WriteFloat(agent->unk40);

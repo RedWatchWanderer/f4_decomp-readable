@@ -10,13 +10,13 @@ namespace ns_hknpSparseCompactMapUtil_sort {
 // addr: 0x1418fb330
 // src: reasoned name
 
-struct SubTask
+struct Entry
 {
 };
 
-extern "C" void hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(SubTask* arr, int low, int high, Less comp);
+extern "C" void hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(Entry* arr, int low, int high, Less comp);
 
-void hknpSparseCompactMapUtil_sort(SubTask* arr, int size)
+void hknpSparseCompactMapUtil_sort(Entry* arr, int size)
 {
     Less comp = {};
     if (size > 1)
@@ -29,13 +29,13 @@ namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry {
 // addr: 0x1418fb330
 // src: reasoned name
 
-struct SubTask
+struct Entry
 {
 };
 
-extern "C" void hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(SubTask* arr, int low, int high, Less comp);
+extern "C" void hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(Entry* arr, int low, int high, Less comp);
 
-void hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry(SubTask* arr, int size)
+void hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry(Entry* arr, int size)
 {
     Less comp = {};
     if (size > 1)

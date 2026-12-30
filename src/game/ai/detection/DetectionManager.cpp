@@ -938,19 +938,19 @@ struct Member38
 	char data[0x8];
 };
 
-struct Object
+struct DetectionManager
 {
 	char pad00[0x20];
-	Member20 k20;
-	Member38 k38;
+	Member20 UpdatedDetectionStates;
+	Member38 DetectionStateCache;
 };
 void BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor(void* apThis);
-void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor(Object* apThis);
+void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor(DetectionManager* apThis);
 
-void DetectionManager_dtor(Object* apThis)
+void DetectionManager_dtor(DetectionManager* apThis)
 {
-	BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor(&apThis->k38);
-	BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor(&apThis->k20);
+	BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor(&apThis->DetectionStateCache);
+	BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor(&apThis->UpdatedDetectionStates);
 	BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor(apThis);
 }
 }   // namespace ns_DetectionManager_dtor
@@ -998,22 +998,22 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct RefCounted {
+struct DetectionState {
     virtual void Destroy();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct Holder {
-    RefCounted* object;
+    DetectionState* object;
 };
 
 // Releases the held object, then frees the holder when the low flag bit is set.
 Holder* NiPointer_DetectionState_scalar_deleting_dtor(Holder* holder, uint32_t flags)
 {
-    RefCounted* object = holder->object;
+    DetectionState* object = holder->object;
     if (object) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
             object->DeleteThis();
     }
 
@@ -1043,19 +1043,19 @@ struct Member38
 	char data[0x8];
 };
 
-struct Object
+struct DetectionManager
 {
 	char pad00[0x20];
-	Member20 k20;
-	Member38 k38;
+	Member20 UpdatedDetectionStates;
+	Member38 DetectionStateCache;
 };
 void BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor(void* apThis);
-void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor(Object* apThis);
+void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor(DetectionManager* apThis);
 
-Object* DetectionManager_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+DetectionManager* DetectionManager_scalar_deleting_dtor(DetectionManager* apThis, unsigned int auiFlags)
 {
-	BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor(&apThis->k38);
-	BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor(&apThis->k20);
+	BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor(&apThis->DetectionStateCache);
+	BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor(&apThis->UpdatedDetectionStates);
 	BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -1185,10 +1185,10 @@ public:
 };
 
 // The value the knowledge heap is ordered by.  src: PDB 2019-10-20
-class ActorKnowledgeValue
+class AITimeStamp
 {
 public:
-    float m_fValue; // 0x00
+    float fTimeStamp; // 0x00
 };
 
 // What the detection manager remembers about one actor.  src: PDB 2019-10-20
@@ -1205,7 +1205,7 @@ public:
     uint64_t m_unk38;             // 0x38
     uint64_t m_unk40;             // 0x40
     uint32_t m_unk48;             // 0x48
-    ActorKnowledgeValue m_kValue; // 0x4C
+    AITimeStamp m_kValue; // 0x4C
 };
 
 
@@ -1495,10 +1495,10 @@ namespace ns_BSTBinaryHeap_MoveUp_NiPointer {
 // src: PC_PDB_2019 0x140f61960
 
 // An entry's ordering key, at offset 0x4C of ActorKnowledge.  The heap orders entries by the float value.
-union ActorKnowledgeKey
+union AITimeStamp
 {
     float fValue;
-    unsigned int uBits;
+    unsigned int fTimeStamp;
 };
 
 // One piece of actor knowledge held by the detection manager.
@@ -1506,7 +1506,7 @@ class ActorKnowledge
 {
 public:
     char m_pad[0x4C];
-    ActorKnowledgeKey m_key;
+    AITimeStamp m_key;
 };
 
 // A reference counted pointer to an ActorKnowledge.  Only the raw pointer is modelled.
@@ -1525,10 +1525,10 @@ class ActorKnowledgeCompare
 public:
     bool operator()(const NiPointer<ActorKnowledge>& aLHS, const NiPointer<ActorKnowledge>& aRHS) const
     {
-        ActorKnowledgeKey lhsKey;
-        ActorKnowledgeKey rhsKey;
-        lhsKey.uBits = aLHS->m_key.uBits;
-        rhsKey.uBits = aRHS->m_key.uBits;
+        AITimeStamp lhsKey;
+        AITimeStamp rhsKey;
+        lhsKey.fTimeStamp = aLHS->m_key.fTimeStamp;
+        rhsKey.fTimeStamp = aRHS->m_key.fTimeStamp;
         return lhsKey.fValue > rhsKey.fValue;
     }
 };
@@ -1598,7 +1598,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct ActorKnowledge;
 
 struct Object
 {
@@ -1609,7 +1609,7 @@ struct Object
 
 struct Object2
 {
-    Object5* m0;
+    ActorKnowledge* m0;
 };
 
 struct Object3
@@ -1623,11 +1623,11 @@ struct Object4
     int m8;
 };
 
-struct Object5
+struct ActorKnowledge
 {
     virtual void vf0();
     virtual void vf1(void*, void*);
-    int m8;
+    int m_uiRefCount;
 };
 
 bool BSTPriorityQueue_Peek_NiPointer(Object* arElement, Object2* apArg1)
@@ -1640,19 +1640,19 @@ bool BSTPriorityQueue_Peek_NiPointer(Object* arElement, Object2* apArg1)
     if ((void*)apArg1->m0 != (void*)value3->m0)
     {
         void* value4 = value3->m0;
-        Object5* value5 = apArg1->m0;
+        ActorKnowledge* value5 = apArg1->m0;
         if (value3->m0 != 0)
         {
             void* value2 = apArg1->m0;
             void* value6 = value3->m0;
             _InterlockedIncrement((long*)&value3->m0->m8);
             value4 = value6;
-            value5 = (Object5*)value2;
+            value5 = (ActorKnowledge*)value2;
         }
-        apArg1->m0 = (Object5*)value4;
+        apArg1->m0 = (ActorKnowledge*)value4;
         if (value5 != 0)
         {
-            long result = _InterlockedExchangeAdd((long*)&value5->m8, -1);
+            long result = _InterlockedExchangeAdd((long*)&value5->m_uiRefCount, -1);
             if ((result - 1) == 0)
             {
                 value5->vf1(value4, apArg1);
@@ -1670,7 +1670,7 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct ActorKnowledge;
 
 struct Object
 {
@@ -1681,7 +1681,7 @@ struct Object
 
 struct Object2
 {
-    Object5* m0;
+    ActorKnowledge* m0;
 };
 
 struct Object3
@@ -1695,11 +1695,11 @@ struct Object4
     int m8;
 };
 
-struct Object5
+struct ActorKnowledge
 {
     virtual void vf0();
     virtual void vf1(void*, void*);
-    int m8;
+    int m_uiRefCount;
 };
 
 // BSTBinaryHeap<NiPointer<ActorKnowledge>,ActorKnowledgeCompare,BSTArrayHeapAllocator>::PeekImpl in the 2019 PC symbols; placeholder name kept (template: BSTBinaryHeap<NiPointer<ActorKnowledge>,ActorKnowledgeCompare,BSTArrayHeapAllocator>::PeekImpl)
@@ -1713,19 +1713,19 @@ bool BSTBinaryHeap_PeekImpl_NiPointer(Object* arElement, Object2* apArg1)
     if ((void*)apArg1->m0 != (void*)value3->m0)
     {
         void* value4 = value3->m0;
-        Object5* value5 = apArg1->m0;
+        ActorKnowledge* value5 = apArg1->m0;
         if (value3->m0 != 0)
         {
             void* value2 = apArg1->m0;
             void* value6 = value3->m0;
             _InterlockedIncrement((long*)&value3->m0->m8);
             value4 = value6;
-            value5 = (Object5*)value2;
+            value5 = (ActorKnowledge*)value2;
         }
-        apArg1->m0 = (Object5*)value4;
+        apArg1->m0 = (ActorKnowledge*)value4;
         if (value5 != 0)
         {
-            long result = _InterlockedExchangeAdd((long*)&value5->m8, -1);
+            long result = _InterlockedExchangeAdd((long*)&value5->m_uiRefCount, -1);
             if ((result - 1) == 0)
             {
                 value5->vf1(value4, apArg1);

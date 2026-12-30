@@ -15,7 +15,7 @@
 // @f4 0x141bf3500
 namespace ns_NiBoundingVolume_CreateFromStream {
 // The binary input of a stream.
-struct StreamInput
+struct NiBinaryStream
 {
     virtual void unk00();
     virtual void unk01();
@@ -24,7 +24,7 @@ struct StreamInput
     virtual void unk04();
     virtual uint64_t Read(void* buffer, uint32_t size); // slot 5
 
-    uint64_t position; // 0x08
+    uint64_t m_uiAbsoluteCurrentPos; // 0x08
 };
 
 class NiObject;
@@ -36,7 +36,7 @@ public:
     NiObject* NiBoundingVolume_CreateFromStream();
 
     uint8_t                unk000[0x398];
-    StreamInput* input; // 0x398
+    NiBinaryStream* input; // 0x398
 };
 
 typedef NiObject* (*LoadFunction)(NiStream* stream);
@@ -46,9 +46,9 @@ extern LoadFunction NiBoundingVolume_ms_apfnLoaders[6]; // one loader per stored
 // Reads the kind and calls its loader; unknown kinds give NULL.
 NiObject* NiStream::NiBoundingVolume_CreateFromStream()
 {
-    StreamInput* in = input;
+    NiBinaryStream* in = input;
     int32_t kind;
-    in->position += in->Read(&kind, 4);
+    in->m_uiAbsoluteCurrentPos += in->Read(&kind, 4);
     if (static_cast<uint32_t>(kind) <= 5)
     {
         LoadFunction load = NiBoundingVolume_ms_apfnLoaders[kind];
@@ -218,38 +218,38 @@ bool NiBoundingVolume::FindTriIntersect(float time, const NiBoundingVolume& volu
 
 // @f4 0x141bf38d0
 namespace ns_NiBoundingVolume_ConvertToSphereBV_Fast {
-struct Event {
+struct NiBound {
     char unk00[0xc];
-    float value;  // 0c
+    float m_fRadius;  // 0c
 };
 
-extern void (*NiBoundingVolume_ms_pfnConvertToSphereBV_Fast)(float value, Event* event);
+extern void (*NiBoundingVolume_ms_pfnConvertToSphereBV_Fast)(float value, NiBound* event);
 
 // src: reasoned; passes the event value and the event to the global hook when one is installed. Name unknown.
-void NiBoundingVolume_ConvertToSphereBV_Fast(Event* event)
+void NiBoundingVolume_ConvertToSphereBV_Fast(NiBound* event)
 {
-    void (*hook)(float value, Event* event) = NiBoundingVolume_ms_pfnConvertToSphereBV_Fast;
+    void (*hook)(float value, NiBound* event) = NiBoundingVolume_ms_pfnConvertToSphereBV_Fast;
     if (hook) {
-        hook(event->value, event);
+        hook(event->m_fRadius, event);
     }
 }
 }   // namespace ns_NiBoundingVolume_ConvertToSphereBV_Fast
 
 // @f4 0x141bf38f0
 namespace ns_NiBoundingVolume_ConvertToSphereBV_Safe {
-struct Event {
+struct NiBound {
     char unk00[0xc];
-    float value;  // 0c
+    float m_fRadius;  // 0c
 };
 
-extern void (*NiBoundingVolume_ms_pfnConvertToSphereBV_Safe)(float value, Event* event);
+extern void (*NiBoundingVolume_ms_pfnConvertToSphereBV_Safe)(float value, NiBound* event);
 
 // src: reasoned; passes the event value and the event to the second global hook when one is installed. Name unknown.
-void NiBoundingVolume_ConvertToSphereBV_Safe(Event* event)
+void NiBoundingVolume_ConvertToSphereBV_Safe(NiBound* event)
 {
-    void (*hook)(float value, Event* event) = NiBoundingVolume_ms_pfnConvertToSphereBV_Safe;
+    void (*hook)(float value, NiBound* event) = NiBoundingVolume_ms_pfnConvertToSphereBV_Safe;
     if (hook) {
-        hook(event->value, event);
+        hook(event->m_fRadius, event);
     }
 }
 }   // namespace ns_NiBoundingVolume_ConvertToSphereBV_Safe
@@ -272,7 +272,7 @@ extern "C" void NiBoundingVolume_ConvertToBoxBV()
 
 // @f4 0x141bf3930
 namespace ns_NiBinaryStreamLoadEnum_int {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -281,12 +281,12 @@ struct Stream
 	virtual void F4();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_int(Stream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_int(NiBinaryStream* apThis, void* apValue)
 {
-	apThis->iPos += apThis->Read(apValue, 4);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_int
 

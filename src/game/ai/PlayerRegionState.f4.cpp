@@ -588,13 +588,13 @@ namespace ns_PlayerRegionState_SaveGame {
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
-struct NestedObject
+struct TESRegion
 {
     char pad00[0x38];
-    NestedObject* unk38;
+    TESRegion* pCurrentWeather;
 };
 
-void BGSSaveGameBuffer_SaveFormID_TESForm(void* target, NestedObject* object, int flags);
+void BGSSaveGameBuffer_SaveFormID_TESForm(void* target, TESRegion* object, int flags);
 
 struct ScopedLock
 {
@@ -612,23 +612,23 @@ struct ScopedLock
     void* held;
 };
 
-struct Owner
+struct PlayerRegionState
 {
     char pad00[0x48];
-    NestedObject* unk48;
+    TESRegion* MyData_pLastKnownWeatherRegion;
     char pad50[0x18];
-    void* unk68;
+    void* MyDataLock;
 };
 
-void PlayerRegionState_SaveGame(Owner* self, void* arg)
+void PlayerRegionState_SaveGame(PlayerRegionState* self, void* arg)
 {
-    ScopedLock lock((void*)&self->unk68);
+    ScopedLock lock((void*)&self->MyDataLock);
 
-    BGSSaveGameBuffer_SaveFormID_TESForm(arg, self->unk48, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(arg, self->MyData_pLastKnownWeatherRegion, 0);
 
-    NestedObject* object = self->unk48;
+    TESRegion* object = self->MyData_pLastKnownWeatherRegion;
     if (object != 0)
-        object = object->unk38;
+        object = object->pCurrentWeather;
     BGSSaveGameBuffer_SaveFormID_TESForm(arg, object, 0);
 }
 }   // namespace ns_PlayerRegionState_SaveGame
@@ -638,8 +638,8 @@ namespace ns_PlayerRegionState_LoadGame {
 extern "C" void BSReadWriteLock_LockForWrite(BSSpinLock*);extern "C" void BSReadWriteLock_UnlockWrite(BSSpinLock*);
 struct Guard{BSSpinLock* lock;Guard(BSSpinLock* p):lock(p){BSReadWriteLock_LockForWrite(p);}~Guard(){if(lock)BSReadWriteLock_UnlockWrite(lock);}};
 TESForm* TESForm_GetFormByNumericID(unsigned);
-struct Buffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);};
-template<class T>T* ReadForm(Buffer* b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<T*>(TESForm_GetFormByNumericID(id));}
-struct Object{char fields[0x48];TESRegion* region;char rest50[0x18];BSSpinLock lock;void PlayerRegionState_LoadGame(Buffer*);};
-void Object::PlayerRegionState_LoadGame(Buffer* b){Guard guard(&lock);region=ReadForm<TESRegion>(b);TESWeather* weather=ReadForm<TESWeather>(b);if(region&&weather)region->SetCurrentWeather(weather);}
+struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);};
+template<class T>T* ReadForm(BGSLoadFormBuffer* b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<T*>(TESForm_GetFormByNumericID(id));}
+struct PlayerRegionState{char fields[0x48];TESRegion* region;char rest50[0x18];BSSpinLock lock;void PlayerRegionState_LoadGame(BGSLoadFormBuffer*);};
+void PlayerRegionState::PlayerRegionState_LoadGame(BGSLoadFormBuffer* b){Guard guard(&lock);region=ReadForm<TESRegion>(b);TESWeather* weather=ReadForm<TESWeather>(b);if(region&&weather)region->SetCurrentWeather(weather);}
 }   // namespace ns_PlayerRegionState_LoadGame

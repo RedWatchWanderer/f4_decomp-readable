@@ -27,16 +27,16 @@
 
 // @f4 0x1418c1e10
 namespace ns_hkbWorld_getUp {
-struct Object;
+struct hkbWorld;
 
-struct Object
+struct hkbWorld
 {
     uint8_t pad0[0xe0];
     unsigned char me0; // +0xe0
 };
 
 
-void* hkbWorld_getUp(Object* apArg1)
+void* hkbWorld_getUp(hkbWorld* apArg1)
 {
     return &apArg1->me0;
 }
@@ -253,7 +253,7 @@ struct PtrArray {
     uint32_t capacity;
 };
 
-struct PtrArrayOwner {
+struct hkbWorld {
     uint8_t unk00[0x30];
     PtrArray array;
 };
@@ -262,7 +262,7 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, PtrArray* array, uint32_t allocatorTag);
 
-void hkbWorld_addListener(PtrArrayOwner* owner, void* value)
+void hkbWorld_addListener(hkbWorld* owner, void* value)
 {
     PtrArray* array = &owner->array;
 
@@ -403,16 +403,16 @@ public:
     virtual void postStep();
 };
 
-struct hkbGenerateWorkingData {
+struct GenerateWorkingData {
     char m_pad[0x10];
-    hkbBehaviorGraph *m_behavior;
+    hkbBehaviorGraph *m_behaviorGraph;
     char m_pad2[0x60 - 0x18];
 };
 
-struct hkbStepWorkingData {
+struct StepWorkingData {
     hkbContext *m_contexts;
     hkbGeneratorOutput *m_generatorOutputs;
-    hkbGenerateWorkingData *m_generateWorkingData;
+    GenerateWorkingData *m_generateWorkingData;
     hkInt32 m_numCharacters;
     hkReal m_deltaTime;
 };
@@ -437,7 +437,7 @@ public:
     hkArray<hkbWorldListener *> m_listeners;
     char m_pad[0xf8 - 0x40];
     hkbPhysicsInterface *m_physicsInterface;
-    hkbStepWorkingData *m_workingData;
+    StepWorkingData *m_workingData;
     char m_pad2[0x12c - 0x108];
     hkReal m_deltaTime;
     hkUint8 m_simulationState;
@@ -451,7 +451,7 @@ void hkbWorld::stepSingleThreaded(hkReal deltaTime) {
         allocateWorkingData(deltaTime);
         updateAllCharacters(deltaTime);
         for (int i = 0; i < m_workingData->m_numCharacters; i++) {
-            m_workingData->m_generateWorkingData[i].m_behavior->generate(
+            m_workingData->m_generateWorkingData[i].m_behaviorGraph->generate(
                 m_workingData->m_contexts[i], m_workingData->m_generatorOutputs[i], false, 0.0f, false);
         }
         applySceneModifiers(m_workingData->m_contexts, m_workingData->m_generatorOutputs,
@@ -477,15 +477,15 @@ void hkbWorld::stepSingleThreaded(hkReal deltaTime) {
 
 // @f4 0x1418c2540
 namespace ns_hkbWorld_stepMultithreaded {
-struct Object;
+struct hkbWorld;
 struct Object2;
 struct Object3;
-struct Object4;
+struct hkThreadPool;
 
-struct Object
+struct hkbWorld
 {
     uint8_t pad0[0x12c];
-    float m12c;
+    float m_previousTimestep;
 };
 
 struct Object2
@@ -504,7 +504,7 @@ struct Object3
     void* m10;
 };
 
-struct Object4
+struct hkThreadPool
 {
     virtual void vf0();
     virtual void vf1();
@@ -525,18 +525,18 @@ extern unsigned char str_Ststage2[];
 extern unsigned char str_Ststage3[];
 extern void* imp_TlsGetValue[];
 
-void hkbWorld_beginStepMultithreaded(Object*, float);
-unsigned char hkbWorld_getMoreJobsMultithreaded(Object*, void*);
+void hkbWorld_beginStepMultithreaded(hkbWorld*, float);
+unsigned char hkbWorld_getMoreJobsMultithreaded(hkbWorld*, void*);
 void hkJobQueue_processAllJobs(void*, unsigned char);
 
-void hkbWorld_stepMultithreaded(Object* apArg1, float apArg2, void* apArg3, Object4* apArg4)
+void hkbWorld_stepMultithreaded(hkbWorld* apArg1, float apArg2, void* apArg3, hkThreadPool* apArg4)
 {
     Object2* tls;
     Object3* entry;
     uint64_t stamp;
     unsigned char more;
 
-    apArg1->m12c = apArg2;
+    apArg1->m_previousTimestep = apArg2;
 
     tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
     if ((void*)tls->m8 < (void*)tls->m18)
@@ -615,28 +615,28 @@ void hkbWorld_stepMultithreaded(Object* apArg1, float apArg2, void* apArg3, Obje
 
 // @f4 0x1418c2730
 namespace ns_hkbWorld_beginStepMultithreaded {
-struct Object;
+struct hkbWorld;
 
-struct Object
+struct hkbWorld
 {
     uint8_t pad0[0x118];
-    unsigned char m118; // +0x118
-    unsigned char m119; // +0x119
+    unsigned char m_enableMultithreadedUpdate; // +0x118
+    unsigned char m_multithreadingStage; // +0x119
 };
 
 void hkbWorld_allocateWorkingData(void*);
 void hkbWorld_updateAllCharacters(void*, float);
 
-void hkbWorld_beginStepMultithreaded(Object* apArg1, float apArg2)
+void hkbWorld_beginStepMultithreaded(hkbWorld* apArg1, float apArg2)
 {
     hkbWorld_allocateWorkingData(apArg1);
-    if (apArg1->m118 != 0)
+    if (apArg1->m_enableMultithreadedUpdate != 0)
     {
-        apArg1->m119 = 1;
+        apArg1->m_multithreadingStage = 1;
         return;
     }
     hkbWorld_updateAllCharacters(apArg1, apArg2);
-    apArg1->m119 = 2;
+    apArg1->m_multithreadingStage = 2;
 }
 }   // namespace ns_hkbWorld_beginStepMultithreaded
 
@@ -670,7 +670,7 @@ public:
   hkbCharacter *m_character;
   char state[88];
 };
-struct hkbGenerateWorkingData {
+struct GenerateWorkingData {
   char state[96];
 };
 class hkbBehaviorGraph;
@@ -709,7 +709,7 @@ struct __declspec(align(16)) hkbBehaviorJob {
   unsigned short size;
   short threadAffinity;
   void *internal;
-  hkbGenerateWorkingData *m_behaviorGenerateData;
+  GenerateWorkingData *m_behaviorGenerateData;
   hkbBehaviorJob(unsigned char sub, unsigned short bytes)
       : subType(sub), type(7), spu(2), size(bytes), threadAffinity(-1),
         m_behaviorGenerateData(0) {}
@@ -736,7 +736,7 @@ class hkbWorld {
   struct StepWorkingData {
     hkbContext *m_contexts;
     hkbGeneratorOutput *m_generatorOutputs;
-    hkbGenerateWorkingData *m_generateWorkingData;
+    GenerateWorkingData *m_generateWorkingData;
     int m_numCharacters;
     float m_deltaTime;
   };
@@ -967,9 +967,9 @@ void hkbWorld_unlink(void* unused, Owner* owner)
 
 // @f4 0x1418c2d60
 namespace ns_hkbWorld_getEventId {
-struct Object;
+struct hkbWorld;
 
-struct Object
+struct hkbWorld
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
@@ -977,7 +977,7 @@ struct Object
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, __int64);
 
-void hkbWorld_getEventId(Object* apArg1, void* apArg2)
+void hkbWorld_getEventId(hkbWorld* apArg1, void* apArg2)
 {
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m50, apArg2, -1);
 }
@@ -985,25 +985,25 @@ void hkbWorld_getEventId(Object* apArg1, void* apArg2)
 
 // @f4 0x1418c2d80
 namespace ns_hkbWorld_getEventName {
-struct HandleArray
+struct hkbWorld
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_sceneModifiers_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_characters_m_data;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_listeners_m_data;
     uint64_t unk38;
-    uint64_t* items;
-    int32_t count;
+    uint64_t* m_eventLinker_m_idToNameMap_m_data;
+    int32_t m_eventLinker_m_idToNameMap_m_size;
 };
 
-uint64_t hkbWorld_getEventName(const HandleArray* array, int32_t index)
+uint64_t hkbWorld_getEventName(const hkbWorld* array, int32_t index)
 {
-    if (index < 0 || index >= array->count)
+    if (index < 0 || index >= array->m_eventLinker_m_idToNameMap_m_size)
         return 0;
-    return array->items[index] & 0xfffffffffffffffe;
+    return array->m_eventLinker_m_idToNameMap_m_data[index] & 0xfffffffffffffffe;
 }
 }   // namespace ns_hkbWorld_getEventName
 
@@ -1047,30 +1047,30 @@ int hkbWorld::getVariableId(const char* name) const {
 
 // @f4 0x1418c2dd0
 namespace ns_hkbWorld_getVariableName {
-struct HandleArray
+struct hkbWorld
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_sceneModifiers_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_characters_m_data;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_listeners_m_data;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_eventLinker_m_idToNameMap_m_data;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_eventLinker_m_nameToIdMap_m_map_m_elem;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t* items;
-    int32_t count;
+    uint64_t* m_variableLinker_m_idToNameMap_m_data;
+    int32_t m_variableLinker_m_idToNameMap_m_size;
 };
 
-uint64_t hkbWorld_getVariableName(HandleArray* array, int32_t index)
+uint64_t hkbWorld_getVariableName(hkbWorld* array, int32_t index)
 {
-    if (index < 0 || index >= array->count)
+    if (index < 0 || index >= array->m_variableLinker_m_idToNameMap_m_size)
         return 0;
-    return array->items[index] & 0xfffffffffffffffe;
+    return array->m_variableLinker_m_idToNameMap_m_data[index] & 0xfffffffffffffffe;
 }
 }   // namespace ns_hkbWorld_getVariableName
 
@@ -1166,8 +1166,8 @@ void hkbWorld::updateAllCharacters(float deltaTime)
 namespace ns_hkbWorld_updateCharacter {
 struct Object;
 struct Object2;
-struct Object3;
-struct Object4;
+struct hkbCharacter;
+struct hkbBehaviorGraph;
 
 struct Object
 {
@@ -1185,17 +1185,17 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-struct Object3
+struct hkbCharacter
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* m_ragdollDriver; // +0x40
     uint8_t pad48[0x38];
-    Object4* m80; // +0x80
+    hkbBehaviorGraph* m_behaviorGraph; // +0x80
     uint8_t pad88[0x30];
-    void* mb8; // +0xb8
+    void* m_eventQueue; // +0xb8
 };
 
-struct Object4
+struct hkbBehaviorGraph
 {
     virtual void vf0();
     virtual void vf1();
@@ -1215,7 +1215,7 @@ void* hkbBehaviorGraph_handleEvents(void*, void*, void*);
 void* hkbWorld_notifyListenersOfEvents(void*, void*, void*, unsigned char);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hkbWorld_updateCharacter(float apArg1, void* apArg2, Object3* apArg3, void* apArg4)
+void hkbWorld_updateCharacter(float apArg1, void* apArg2, hkbCharacter* apArg3, void* apArg4)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -1225,14 +1225,14 @@ void hkbWorld_updateCharacter(float apArg1, void* apArg2, Object3* apArg3, void*
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    Object4* value6 = apArg3->m80;
-    void* value7 = apArg3->mb8;
+    hkbBehaviorGraph* value6 = apArg3->m_behaviorGraph;
+    void* value7 = apArg3->m_eventQueue;
     if (apArg4 != 0)
     {
         void* value3 = value6;
         void* value4 = value7;
         hkbWorld_notifyListenersOfEvents(apArg4, apArg3, value7, 0);
-        value6 = (Object4*)value3;
+        value6 = (hkbBehaviorGraph*)value3;
         value7 = value4;
     }
     hkbBehaviorGraph_handleEvents(value6, apArg2, value7);
@@ -1242,9 +1242,9 @@ void hkbWorld_updateCharacter(float apArg1, void* apArg2, Object3* apArg3, void*
         hkbWorld_notifyListenersOfEvents(apArg4, apArg3, value7, 1);
     }
     hkbBehaviorGraph_handleEvents(value6, apArg2, value7);
-    if (apArg3->m40 != 0)
+    if (apArg3->m_ragdollDriver != 0)
     {
-        hkbRagdollDriver_preGenerate(apArg3->m40, apArg2, 0.0f);
+        hkbRagdollDriver_preGenerate(apArg3->m_ragdollDriver, apArg2, 0.0f);
     }
     Object* result8 = TlsGetValue(hkMonitorStream_m_instance);
     if (result8->m8 < result8->m18)
@@ -1975,23 +1975,23 @@ hkLocalPointerMap* hkLocalPointerMap::hkLocalPointerMap_ctor(int numKeys)
 
 // @f4 0x1418c4ce0
 namespace ns_hkbSharedEventQueue_ctor {
-struct Object;
+struct hkbSharedEventQueue;
 
-struct Object
+struct hkbSharedEventQueue
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_queue_m_data; // +0x0
+    int m_queue_m_size; // +0x8
+    unsigned int m_queue_m_capacityAndFlags; // +0xc
     unsigned char m10; // +0x10
 };
 
 void hkCriticalSection_ctor(void*, int);
 
-void* hkbSharedEventQueue_ctor(Object* apArg1)
+void* hkbSharedEventQueue_ctor(hkbSharedEventQueue* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_queue_m_capacityAndFlags = 0x80000000;
+    apArg1->m_queue_m_data = 0;
+    apArg1->m_queue_m_size = 0;
     hkCriticalSection_ctor(&apArg1->m10, 0);
     return apArg1;
 }
@@ -2465,26 +2465,26 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkMapBase_clearAndDeallocate_uint64(void* object, void* allocator);
 void hkMapBase_dtor_uint64(void* object);
 
-struct Object {
-    uint64_t unk00;
+struct hkbSceneCharacters {
+    uint64_t m_characterOutputs_m_map_m_elem;
     uint64_t unk08;
-    void* data;
-    uint32_t unk18;
-    int32_t count;
+    void* m_characterInfos_m_data;
+    uint32_t m_characterInfos_m_size;
+    int32_t m_characterInfos_m_capacityAndFlags;
 };
 
-void hkbSceneCharacters_dtor(Object* buffer)
+void hkbSceneCharacters_dtor(hkbSceneCharacters* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk18 = 0;
+    int32_t count = buffer->m_characterInfos_m_capacityAndFlags;
+    buffer->m_characterInfos_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_characterInfos_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_characterInfos_m_data = 0;
+    buffer->m_characterInfos_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     hkMapBase_clearAndDeallocate_uint64(buffer, &hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(buffer);
 }
@@ -2508,29 +2508,29 @@ extern "C" {
     extern DeleteFn imp_DeleteCriticalSection;
 }
 
-struct LockedBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+struct hkbSharedEventQueue {
+    void* m_queue_m_data;
+    uint32_t m_queue_m_size;
+    int32_t m_queue_m_capacityAndFlags;
     CRITICAL_SECTION criticalSection;
 };
 
-void hkbSharedEventQueue_dtor(LockedBuffer* buffer)
+void hkbSharedEventQueue_dtor(hkbSharedEventQueue* buffer)
 {
     imp_DeleteCriticalSection(&buffer->criticalSection);
 
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_queue_m_capacityAndFlags;
+    buffer->m_queue_m_size = 0;
 
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 40;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_queue_m_data, bytes);
     }
 
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_queue_m_data = 0;
+    buffer->m_queue_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkbSharedEventQueue_dtor
 
@@ -3255,16 +3255,16 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1418c5dc0
 namespace ns_hkbSharedEventQueue_scalar_deleting_dtor {
-struct Object;
+struct hkbSharedEventQueue;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct hkbSharedEventQueue
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_queue_m_data; // +0x0
+    int m_queue_m_size; // +0x8
+    int m_queue_m_capacityAndFlags; // +0xc
     unsigned char m10; // +0x10
 };
 
@@ -3295,17 +3295,17 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*, int);
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
-void* hkbSharedEventQueue_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* hkbSharedEventQueue_scalar_deleting_dtor(hkbSharedEventQueue* apArg1, int apArg2)
 {
     DeleteCriticalSection(&apArg1->m10, apArg2);
-    int value2 = apArg1->mc;
-    apArg1->m8 = 0;
+    int value2 = apArg1->m_queue_m_capacityAndFlags;
+    apArg1->m_queue_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m0, ((value2 & 0x3fffffff) + (value2 & 0x3fffffff) * 4) * 8);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_queue_m_data, ((value2 & 0x3fffffff) + (value2 & 0x3fffffff) * 4) * 8);
     }
-    apArg1->m0 = 0;
-    apArg1->mc = 0x80000000;
+    apArg1->m_queue_m_data = 0;
+    apArg1->m_queue_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
         Object3* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -3349,7 +3349,7 @@ namespace ns_hkArrayBase_hkbSceneCharacters_SceneCharacterInfo_clearAndDeallocat
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -3358,7 +3358,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbSceneCharacters_SceneCharacterInfo_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbSceneCharacters_SceneCharacterInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -3377,7 +3377,7 @@ namespace ns_hkArrayBase_hkbWorldListener_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -3386,7 +3386,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbWorldListener_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbWorldListener_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -3402,7 +3402,7 @@ void hkArrayBase_hkbWorldListener_clearAndDeallocate(ValueBuffer* buffer, Alloca
 
 // @f4 0x1418c5f90
 namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -3417,7 +3417,7 @@ struct Buffer {
     int32_t count;
 };
 
-void hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate(Buffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* allocator)
 {
     buffer->field08 = 0;
     int32_t count = buffer->count;

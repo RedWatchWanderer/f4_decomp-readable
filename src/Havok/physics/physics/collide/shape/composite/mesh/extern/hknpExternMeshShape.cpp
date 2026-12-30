@@ -26,9 +26,9 @@ int hkMath_min2_int_int_hknpExternMeshShape(int apArg1, int apArg2)
 
 // @f4 0x141e25480
 namespace ns_hknpExternMeshShape_ctor_hknpExternMeshShapeData {
-struct Object;
+struct hknpExternMeshShape;
 
-struct Object
+struct hknpExternMeshShape
 {
     void* m0; // +0x0
 };
@@ -37,7 +37,7 @@ extern unsigned char hknpExternMeshShape_vftable[];
 void hknpCompositeShape_ctor(void*, void*, void*);
 void hknpExternMeshShape_init(void*, void*, void*);
 
-void* hknpExternMeshShape_ctor_hknpExternMeshShapeGeometry(Object* apArg1, void* apArg2, void* apArg3)
+void* hknpExternMeshShape_ctor_hknpExternMeshShapeGeometry(hknpExternMeshShape* apArg1, void* apArg2, void* apArg3)
 {
     hknpCompositeShape_ctor(apArg1, apArg2, apArg3);
     apArg1->m0 = hknpExternMeshShape_vftable;

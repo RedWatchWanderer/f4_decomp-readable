@@ -54,16 +54,16 @@ void SettingHandlerMap_SettingUpdated(FreeCameraSetting* setting);              
 void BSInputEnableManager_ForceUserEventEnabled(void* controls, int context, bool enable);  // switches the input context
 
 // src: RTTI (.?AVFreeCameraState@@, a TESCameraState); fields from this function
-struct FreeCameraStateView {
+struct FreeCameraState {
     uint8_t unk00[0x3c];
-    FreeCameraPoint2 rotation;  // 3C
+    FreeCameraPoint2 UpDown;  // 3C
     uint8_t unk44[0x10];
-    uint16_t unk54;             // 54
+    uint16_t iWorldZDirection;             // 54
 };
 
 // src: modding community (TESCameraState::Begin, slot 9, overridden by FreeCameraState) and RTTI. Saves and overrides
 // two camera settings, resets the state's rotation, and switches to input context 3.
-void Begin(FreeCameraStateView* state)
+void Begin(FreeCameraState* state)
 {
     fSavedTriggerDeadzone = fTriggerDeadzone_G.value;
     fTriggerDeadzone_G.value = fFreeCameraTriggerDeadzone_G_uValue_str;
@@ -71,9 +71,9 @@ void Begin(FreeCameraStateView* state)
     fSavedMovementDeadzone = fMovementAxisDeadzone_G.value;
     fMovementAxisDeadzone_G.value = 0.0f;
     SettingHandlerMap_SettingUpdated(&fMovementAxisDeadzone_G);
-    state->unk54 = 0;
-    state->rotation.x = BSTPoint2_float_BSTPointDefaultOps_float_ZERO.x;
-    state->rotation.y = BSTPoint2_float_BSTPointDefaultOps_float_ZERO.y;
+    state->iWorldZDirection = 0;
+    state->UpDown.x = BSTPoint2_float_BSTPointDefaultOps_float_ZERO.x;
+    state->UpDown.y = BSTPoint2_float_BSTPointDefaultOps_float_ZERO.y;
     BSInputEnableManager_ForceUserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 3, true);
 }
 }   // namespace ns_FreeCameraState_Begin
@@ -138,7 +138,7 @@ void CopyDword28To0And2CTo4And30To8(const uint32_t* src, uint32_t* dest) {
 // @f4 0x1412455c0
 namespace ns_FreeCameraState_SetRotation {
 struct Localm38;
-struct Object;
+struct FreeCameraState;
 struct Local8;
 
 struct Localm38
@@ -151,10 +151,10 @@ struct Member34_Object
 	char data[0x4];
 };
 
-struct Object
+struct FreeCameraState
 {
 	char pad00[0x34];
-	Member34_Object k34;
+	Member34_Object Rotation;
 	Member38_Object k38;
 };
 
@@ -166,12 +166,12 @@ struct Local8
 void NiQuaternion_ToRotation(unsigned __int64, void*);
 void NiMatrix3_ToEulerAnglesZXY(void*, void*, void*, void*);
 
-void FreeCameraState_SetRotation(Object* apThis, unsigned __int64 auiArg1)
+void FreeCameraState_SetRotation(FreeCameraState* apThis, unsigned __int64 auiArg1)
 {
 	Localm38 kLocalm38;
 	Local8 kLocal8;
 	NiQuaternion_ToRotation(auiArg1, &kLocalm38);
-	NiMatrix3_ToEulerAnglesZXY(&kLocalm38, &apThis->k38, &apThis->k34, &kLocal8);
+	NiMatrix3_ToEulerAnglesZXY(&kLocalm38, &apThis->k38, &apThis->Rotation, &kLocal8);
 }
 }   // namespace ns_FreeCameraState_SetRotation
 
@@ -198,7 +198,7 @@ extern uint8_t atexit_UserEvents_QRun_RunStr[];
 void BSFixedString_ctor_char(uint64_t* storage, const char* text);
 void atexit_atonexit(void* target);
 
-struct Object;
+struct InputEvent;
 
 struct ResultObject
 {
@@ -209,19 +209,19 @@ struct ObjectVtable
 {
     void* unk00;
     void* unk08;
-    ResultObject* (*unk10)(Object* self);
+    ResultObject* (*unk10)(InputEvent* self);
 };
 
-struct Object
+struct InputEvent
 {
     ObjectVtable* vtable;
     uint8_t unk08[4];
-    uint32_t flags;
+    uint32_t _DeviceID;
 };
 
-bool FreeCameraState_ShouldHandleEvent(void* unused, Object* object)
+bool FreeCameraState_ShouldHandleEvent(void* unused, InputEvent* object)
 {
-    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->flag != 0 && bUseDebugGamepad_uValue_str != 0 && object->flags == 1)
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->flag != 0 && bUseDebugGamepad_uValue_str != 0 && object->_DeviceID == 1)
         return true;
 
     ResultObject* result = object->vtable->unk10(object);
@@ -314,66 +314,66 @@ namespace ns_FreeCameraState_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* self, const void* src, uint32_t a, uint32_t b, uint32_t c);
 
-struct Src {
+struct FreeCameraState {
     uint8_t unk00[0x28];
-    float f28;
-    float f2c;
-    float f30;
+    float Translation_x;
+    float Translation_y;
+    float Translation_z;
     uint8_t unk34[8];
     uint8_t unk3c[0x18];
-    uint16_t u54;
-    uint8_t u56;
-    uint8_t u57;
+    uint16_t iWorldZDirection;
+    uint8_t bRunInput;
+    uint8_t bLockToZPlane;
 };
 
-struct Dst {
+struct BGSSaveFormBuffer {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void FreeCameraState_SaveGame(Src* src, Dst* dst)
+extern "C" void FreeCameraState_SaveGame(FreeCameraState* src, BGSSaveFormBuffer* dst)
 {
-    uint32_t idx = dst->size + 0xc;
-    float f28 = src->f28;
-    float f2c = src->f2c;
-    float f30 = src->f30;
-    if (idx > dst->capacity) {
+    uint32_t idx = dst->iBufferPosition + 0xc;
+    float f28 = src->Translation_x;
+    float f2c = src->Translation_y;
+    float f30 = src->Translation_z;
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    uint8_t* p = dst->data + dst->size;
+    uint8_t* p = dst->Buffer + dst->iBufferPosition;
     *reinterpret_cast<float*>(p) = f28;
     *reinterpret_cast<float*>(p + 4) = f2c;
     *reinterpret_cast<float*>(p + 8) = f30;
-    dst->size = idx;
+    dst->iBufferPosition = idx;
 
     BGSSaveGameBuffer_SaveDataEndian(dst, &src->unk34, 8, 4, 0);
     BGSSaveGameBuffer_SaveDataEndian(dst, &src->unk3c, 8, 4, 0);
 
-    uint32_t idx2 = dst->size + 2;
-    uint16_t u542 = src->u54;
-    if (idx2 > dst->capacity) {
+    uint32_t idx2 = dst->iBufferPosition + 2;
+    uint16_t u542 = src->iWorldZDirection;
+    if (idx2 > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx2);
     }
-    *reinterpret_cast<uint16_t*>(dst->data + dst->size) = u542;
-    dst->size = idx2;
+    *reinterpret_cast<uint16_t*>(dst->Buffer + dst->iBufferPosition) = u542;
+    dst->iBufferPosition = idx2;
 
     uint32_t idx3 = idx2 + 1;
-    uint8_t u562 = src->u56;
-    if (idx3 > dst->capacity) {
+    uint8_t u562 = src->bRunInput;
+    if (idx3 > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx3);
     }
-    *(dst->data + dst->size) = u562;
-    dst->size = idx3;
+    *(dst->Buffer + dst->iBufferPosition) = u562;
+    dst->iBufferPosition = idx3;
 
     uint32_t idx4 = idx3 + 1;
-    uint8_t u572 = src->u57;
-    if (idx4 > dst->capacity) {
+    uint8_t u572 = src->bLockToZPlane;
+    if (idx4 > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx4);
     }
-    *(dst->data + dst->size) = u572;
-    dst->size = idx4;
+    *(dst->Buffer + dst->iBufferPosition) = u572;
+    dst->iBufferPosition = idx4;
 }
 }   // namespace ns_FreeCameraState_SaveGame
 

@@ -356,16 +356,16 @@ __int64 BSInstanceGroup_Add(__int64 self, __int64 apGeom)
 namespace ns_BSInstanceGroup_Remove {
 extern "C" void BSTArrayBase_MoveItems(void* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
 
-struct Cls {
+struct BSInstanceGroup {
     uint8_t unk00[0x160];
-    void** data;
+    void** kGeomArray_pBuffer;
     uint8_t unk168[8];
-    uint32_t size;
+    uint32_t kGeomArray_iSize;
 };
 
-extern "C" void BSInstanceGroup_Remove(Cls* self, void* item)
+extern "C" void BSInstanceGroup_Remove(BSInstanceGroup* self, void* item)
 {
-    uint32_t* pSize = &self->size;
+    uint32_t* pSize = &self->kGeomArray_iSize;
     uint32_t idx = 0xFFFFFFFF;
     uint32_t i = 0;
     uint32_t count = *pSize;
@@ -377,7 +377,7 @@ extern "C" void BSInstanceGroup_Remove(Cls* self, void* item)
         if (idx != 0xFFFFFFFF) {
             break;
         }
-        if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->data) + off) == item) {
+        if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->kGeomArray_pBuffer) + off) == item) {
             idx = i;
         }
         ++i;
@@ -386,7 +386,7 @@ extern "C" void BSInstanceGroup_Remove(Cls* self, void* item)
     if (idx == 0xFFFFFFFF) {
         return;
     }
-    void** data = self->data;
+    void** data = self->kGeomArray_pBuffer;
     uint32_t n = 1;
     uint32_t avail = count - idx - 1;
     if (avail < n) {
@@ -461,15 +461,15 @@ struct MemoryContext {
   MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
   void restore() const { etMemContextS = previous; }
 };
-struct InstanceGroup;
-struct RenderPass;
-struct InstanceData {
-  InstanceGroup *group;
-  RenderPass *pass;
+struct BSInstanceGroup;
+struct BSRenderPass;
+struct BSInstanceGroupPass {
+  BSInstanceGroup *group;
+  BSRenderPass *pass;
   unsigned count, type;
   char bufferHeader[8];
   __declspec(align(16)) float transforms[5400];
-  InstanceData(InstanceGroup *g, unsigned t)
+  BSInstanceGroupPass(BSInstanceGroup *g, unsigned t)
       : group(g), pass(0), count(0), type(t) {
     memset(transforms, 0, sizeof(transforms));
   }
@@ -479,61 +479,61 @@ struct InstanceData {
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
   }
 };
-struct Geometry {
+struct BSGeometry {
   char objectHeader[0x28];
   void *extraData;
   char sceneData[0x108];
   void *renderData;
 };
-struct Shader {
+struct BSShader {
   char shaderHeader[24];
   int type;
 };
-struct RenderPass {
+struct BSRenderPass {
   void *owner;
-  Shader *shader;
+  BSShader *shader;
   void *renderData;
-  Geometry *geometry;
-  InstanceData *instance;
+  BSGeometry *geometry;
+  BSInstanceGroupPass *instance;
   char passState[0x10];
-  RenderPass *next;
+  BSRenderPass *next;
   char sortState[8];
   unsigned flags;
 };
-struct PassList {
-  RenderPass *head;
+struct RenderPassArray {
+  BSRenderPass *head;
 };
 struct RenderProperty;
 struct ShaderMethods {
   void *propertyMethods[43];
-  PassList *(*normal)(RenderProperty *, Geometry *, unsigned, void *);
-  PassList *(*special)(RenderProperty *, Geometry *, unsigned, void *);
+  RenderPassArray *(*normal)(RenderProperty *, BSGeometry *, unsigned, void *);
+  RenderPassArray *(*special)(RenderProperty *, BSGeometry *, unsigned, void *);
 };
 struct RenderProperty {
   const ShaderMethods *methods;
 };
-struct InstanceGroup {
+struct BSInstanceGroup {
   char objectData[0x138];
   RenderProperty *property;
   char groupData[0x20];
-  Geometry **geometries;
+  BSGeometry **geometries;
   char geometryState[16];
   bool filter;
   __declspec(align(16)) float transforms[5400];
   unsigned count;
 };
 // src: instance transform copy and shader pass selection.
-PassList *BSInstanceGroup_GetRenderPasses(InstanceGroup *group, unsigned technique,
+RenderPassArray *BSInstanceGroup_GetRenderPasses(BSInstanceGroup *group, unsigned technique,
                         void *context) {
   MemoryContext memory(30);
-  PassList *result = 0;
+  RenderPassArray *result = 0;
   if (group->count > 0) {
     if (group->filter) {
       unsigned i = 1;
       while (!group->geometries[0] || !group->geometries[0]->extraData)
         group->geometries[1] = group->geometries[i++];
     }
-    Geometry *selected = group->geometries[0];
+    BSGeometry *selected = group->geometries[0];
     if (technique >= 13 && technique <= 17)
       result = group->property->methods->special(group->property, selected,
                                                  technique, context);
@@ -541,7 +541,7 @@ PassList *BSInstanceGroup_GetRenderPasses(InstanceGroup *group, unsigned techniq
       result = group->property->methods->normal(group->property, selected,
                                                 technique, context);
     if (result) {
-      for (RenderPass *p = result->head; p; p = p->next) {
+      for (BSRenderPass *p = result->head; p; p = p->next) {
         int type = p->shader->type;
         unsigned flags = 0;
         switch (type) {
@@ -555,7 +555,7 @@ PassList *BSInstanceGroup_GetRenderPasses(InstanceGroup *group, unsigned techniq
         p->flags |= flags;
         p->geometry = group->geometries[0];
         if (!p->instance) {
-          p->instance = new InstanceData(group, type);
+          p->instance = new BSInstanceGroupPass(group, type);
           p->instance->pass = p;
         }
         p->instance->count = group->count;
@@ -601,29 +601,29 @@ extern "C" void BSGraphics_Renderer_SetInstanceTransformConstants(void* a, void*
 extern "C" void BSBatchRenderer_RenderPassInstanceGroup(void* a, uint32_t b);
 extern "C" char BSGraphics_gRenderer;
 
-struct Cls {
+struct BSInstanceGroupPass {
     uint8_t unk00[0x8];
-    void* ptr08;
-    uint32_t count10;
+    void* pRenderPass;
+    uint32_t uiVisibleCount;
     uint8_t unk14[0xc];
     uint8_t data20[1];
 };
 
-extern "C" void BSInstanceGroupPass_Render_BSShaderAccumulator(Cls* self, uint32_t apAccumulator, uint32_t aeAccumHint)
+extern "C" void BSInstanceGroupPass_Render_BSShaderAccumulator(BSInstanceGroupPass* self, uint32_t apAccumulator, uint32_t aeAccumHint)
 {
-    void* p = self->ptr08;
+    void* p = self->pRenderPass;
     if (p == nullptr) {
         return;
     }
     if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 0x4c) != aeAccumHint) {
         return;
     }
-    uint32_t count = self->count10;
+    uint32_t count = self->uiVisibleCount;
     if (count == 0) {
         return;
     }
     BSGraphics_Renderer_SetInstanceTransformConstants(&BSGraphics_gRenderer, self->data20, count * 0x90);
-    BSBatchRenderer_RenderPassInstanceGroup(self->ptr08, self->count10);
+    BSBatchRenderer_RenderPassInstanceGroup(self->pRenderPass, self->uiVisibleCount);
 }
 }   // namespace ns_BSInstanceGroupPass_Render_BSShaderAccumulator
 
@@ -633,21 +633,21 @@ extern "C" void BSGraphics_Renderer_SetInstanceTransformConstants(void* self, vo
 extern "C" void BSBatchRenderer_RenderPassInstanceGroup(void* data, uint32_t count);
 extern "C" void* BSGraphics_gRenderer;
 
-struct BSInstanceGroupPass_Render_Struct {
-    uint64_t unk00;
-    void* unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+struct BSInstanceGroupPass {
+    uint64_t pGroup;
+    void* pRenderPass;
+    uint32_t uiVisibleCount;
+    uint32_t iShader;
     uint64_t unk18;
     uint8_t unk20;
 };
 
-extern "C" void BSInstanceGroupPass_Render(BSInstanceGroupPass_Render_Struct* self)
+extern "C" void BSInstanceGroupPass_Render(BSInstanceGroupPass* self)
 {
-    if (self->unk08 != nullptr && self->unk10 != 0) {
-        uint32_t size = self->unk10 * 0x90;
+    if (self->pRenderPass != nullptr && self->uiVisibleCount != 0) {
+        uint32_t size = self->uiVisibleCount * 0x90;
         BSGraphics_Renderer_SetInstanceTransformConstants(&BSGraphics_gRenderer, &self->unk20, size);
-        BSBatchRenderer_RenderPassInstanceGroup(self->unk08, self->unk10);
+        BSBatchRenderer_RenderPassInstanceGroup(self->pRenderPass, self->uiVisibleCount);
     }
 }
 }   // namespace ns_BSInstanceGroupPass_Render

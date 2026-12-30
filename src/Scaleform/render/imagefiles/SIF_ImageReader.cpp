@@ -22,7 +22,7 @@ struct GFxBase {
 };
 
 // Derived object: fixed-capacity array with an inline element buffer.
-struct GFxArray : GFxBase {
+struct SIFFileImageSource : GFxBase {
     uint64_t occupied;     // 0x38
     uint32_t capacity;     // 0x40
     uint32_t alignment;    // 0x44
@@ -35,7 +35,7 @@ extern "C" void Scaleform_Render_FileImageSource_ctor(GFxBase* self, void* sourc
 extern "C" char Scaleform_Render_SIF_SIFFileImageSource_vftable;
 
 // Scaleform_Render_SIF_SIFFileImageSource_ctor: constructs a GFxArray, chaining to its base constructor.
-GFxArray* Scaleform_Render_SIF_SIFFileImageSource_ctor(GFxArray* self, void* source, uint32_t handleId)
+SIFFileImageSource* Scaleform_Render_SIF_SIFFileImageSource_ctor(SIFFileImageSource* self, void* source, uint32_t handleId)
 {
     Scaleform_Render_FileImageSource_ctor(self, source, handleId, 0);
     uint32_t* capacity = &self->capacity;
@@ -142,11 +142,11 @@ extern char Scaleform_Render_ImageFileHandler_vftable;
 void FreeDefaultAlignedAllocation(void* memory);
 
 // Stand-in for a heap-allocated object whose first pointer is a table address.
-struct Scaleform_Render_SIF_FileReader_scalar_deleting_dtor_Object {
+struct FileReader {
 	void** table;
 };
 
-void* Scaleform_Render_SIF_FileReader_scalar_deleting_dtor(Scaleform_Render_SIF_FileReader_scalar_deleting_dtor_Object* object, unsigned char flags)
+void* Scaleform_Render_SIF_FileReader_scalar_deleting_dtor(FileReader* object, unsigned char flags)
 {
 	object->table = (void**)&Scaleform_Render_ImageFileHandler_vftable;
 	if (flags & 1)
@@ -400,24 +400,24 @@ int Scaleform_Render_SIF_SIFFileImageSource_GetMipmapCount(TargetState *self)
 
 // @f4 0x142422cc0
 namespace ns_Scaleform_Render_ImageData_GetPitch {
-struct Inner
+struct ImagePlane
 {
     uint8_t unk00[0x8];
     void* value; // 0x08
 };
 
-struct Object
+struct ImageData
 {
     void* Scaleform_Render_ImageData_GetPitch() const;
 
     uint8_t unk00[0x10];
-    Inner* inner; // 0x10
+    ImagePlane* pPlanes; // 0x10
 };
 
 // Returns the inner object's value.
-void* Object::Scaleform_Render_ImageData_GetPitch() const
+void* ImageData::Scaleform_Render_ImageData_GetPitch() const
 {
-    return inner->value;
+    return pPlanes->value;
 }
 }   // namespace ns_Scaleform_Render_ImageData_GetPitch
 
@@ -526,18 +526,18 @@ bool SIFFileImageSource::ReadHeader()
 
 // @f4 0x142422ed0
 namespace ns_Scaleform_Render_SIF_FileReader_ReadImageSource {
-struct Source {
+struct File {
     virtual void v0();
     virtual void v1();
     virtual bool IsValid();
 };
 
-struct Params {
+struct ImageCreateArgs {
     char pad[0x20];
-    uint32_t value;
+    uint32_t Format;
 };
 
-struct Object {
+struct ImageSource {
     virtual void v0();
     virtual void v1();
     virtual void Destroy();
@@ -559,16 +559,16 @@ struct Allocator {
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-Object* Scaleform_Render_SIF_SIFFileImageSource_ctor(void* memory, Source* source, uint32_t value);
-bool Scaleform_Render_SIF_SIFFileImageSource_ReadHeader(Object* object);
+ImageSource* Scaleform_Render_SIF_SIFFileImageSource_ctor(void* memory, File* source, uint32_t value);
+bool Scaleform_Render_SIF_SIFFileImageSource_ReadHeader(ImageSource* object);
 
-Object* Scaleform_Render_SIF_FileReader_ReadImageSource(void* unused, Source* source, Params* params)
+ImageSource* Scaleform_Render_SIF_FileReader_ReadImageSource(void* unused, File* source, ImageCreateArgs* params)
 {
     if (source && source->IsValid()) {
         void* memory = Scaleform_Memory_pGlobalHeap->Allocate(0x90, 0);
-        Object* object;
+        ImageSource* object;
         if (memory)
-            object = Scaleform_Render_SIF_SIFFileImageSource_ctor(memory, source, params->value);
+            object = Scaleform_Render_SIF_SIFFileImageSource_ctor(memory, source, params->Format);
         else
             object = 0;
         if (object && !Scaleform_Render_SIF_SIFFileImageSource_ReadHeader(object)) {

@@ -186,11 +186,11 @@ namespace ns_TESModelDB_Request {
 extern "C" void TESModelDB_QueueTextureSet(void* self, void* a, uint32_t b);
 extern "C" void BSModelDB_Request(void* self, void* a, void* b, uint32_t c);
 
-struct Cls {
+struct TESModel {
     void* vtable;
 };
 
-extern "C" void TESModelDB_Request(Cls* self, void* a, uint8_t* b, void* d)
+extern "C" void TESModelDB_Request(TESModel* self, void* a, uint8_t* b, void* d)
 {
     uint32_t r8d = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(d) + 4);
     TESModelDB_QueueTextureSet(self, b, r8d);
@@ -205,15 +205,15 @@ extern "C" void TESModelDB_Request(Cls* self, void* a, uint8_t* b, void* d)
 namespace ns_TESModelDB_ExistsIn {
 struct FileSystem;
 
-struct FilePath
+struct ID
 {
     void* name;
-    uint32_t hash;
+    uint32_t uiDir;
 };
 
 char* BSResource_PrepareName(char* buffer, uint32_t capacity, const char* path, const char* prefix);
-FilePath* BSResource_ID_ctor_char_BSResourceID(FilePath* result, const char* path);
-bool BSResource_IEntryDB_ExistsIn(FileSystem* fileSystem, const FilePath* path);
+ID* BSResource_ID_ctor_char_BSResourceID(ID* result, const char* path);
+bool BSResource_IEntryDB_ExistsIn(FileSystem* fileSystem, const ID* path);
 extern FileSystem* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 struct RelativeMeshPath
@@ -233,7 +233,7 @@ bool TESModelDB_ExistsIn(const char* source)
 {
     RelativeMeshPath meshPath(source);
     FileSystem* fileSystem = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    FilePath path;
+    ID path;
     return BSResource_IEntryDB_ExistsIn(fileSystem, BSResource_ID_ctor_char_BSResourceID(&path, meshPath.GetPath()));
 }
 }   // namespace ns_TESModelDB_ExistsIn
@@ -370,7 +370,7 @@ uint64_t TESModelDB_KillSDM()
 // @f4 0x1401376b0
 namespace ns_TESModelDB_TESQueuedHandles_AddRequest {
 // Stand-ins (Q5 flagged until include/ has the classes).
-class LocalP2 {
+class TESModel {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -382,18 +382,18 @@ public:
     virtual void* Slot7();
 };
 
-struct LocalP3 {
-    uint32_t u00;       // +0x00
-    uint32_t f4;        // +0x04
+struct ArgsType {
+    uint32_t eLODFadeMult;       // +0x00
+    uint32_t uiLoadLevel;        // +0x04
 };
 
 extern void TESModelDB_QueueTextureSet(void*, void*, uint32_t);
 extern void* BSModelDB_QueuedHandles_AddRequest(void*, void*, void*);
 
-void* TESModelDB_TESQueuedHandles_AddRequest(void* self, LocalP2* apTESModel, LocalP3* arArgs)
+void* TESModelDB_TESQueuedHandles_AddRequest(void* self, TESModel* apTESModel, ArgsType* arArgs)
 {
     void* v = apTESModel->Slot7();
-    TESModelDB_QueueTextureSet(apTESModel, self, arArgs->f4);
+    TESModelDB_QueueTextureSet(apTESModel, self, arArgs->uiLoadLevel);
     return BSModelDB_QueuedHandles_AddRequest(self, v, arArgs);
 }
 }   // namespace ns_TESModelDB_TESQueuedHandles_AddRequest
@@ -510,36 +510,36 @@ bool TESModelDB_lambda_0622fedc_helper_func_cdecl(void** handle)
 
 // @f4 0x140137a50
 namespace ns_TESModelDB_NameContext_ctor {
-struct Object {
+struct NameContext {
     uint8_t unknown000[0x108];
-    void* unknown108;
+    void* pName;
 };
 
-void* BSResource_PrepareName(Object* object, int size, const char* name, const char* directory);
+void* BSResource_PrepareName(NameContext* object, int size, const char* name, const char* directory);
 
-Object* TESModelDB_NameContext_ctor(Object* object, const char* name)
+NameContext* TESModelDB_NameContext_ctor(NameContext* object, const char* name)
 {
-    object->unknown108 = BSResource_PrepareName(object, 0x104, name, "meshes\\");
+    object->pName = BSResource_PrepareName(object, 0x104, name, "meshes\\");
     return object;
 }
 }   // namespace ns_TESModelDB_NameContext_ctor
 
 // @f4 0x140137a80
 namespace ns_BSResource_NameContext_ctor {
-struct Object;
+struct NameContext;
 
-struct Object
+struct NameContext
 {
 	char pad00[0x108];
-	unsigned __int64 u108;
+	unsigned __int64 pName;
 };
 
-unsigned __int64 BSResource_PrepareName(Object*, unsigned int, unsigned __int64, unsigned __int64);
+unsigned __int64 BSResource_PrepareName(NameContext*, unsigned int, unsigned __int64, unsigned __int64);
 
-Object* BSResource_NameContext_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+NameContext* BSResource_NameContext_ctor(NameContext* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	unsigned __int64 prepareName = BSResource_PrepareName(apThis, 0x104, auiArg1, auiArg2);
-	apThis->u108 = prepareName;
+	apThis->pName = prepareName;
 	return apThis;
 }
 }   // namespace ns_BSResource_NameContext_ctor
@@ -713,7 +713,7 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct QueuedHandles {
     virtual void Release(int flag);
     uint8_t unk08[0x28];
     volatile long refCount;
@@ -721,17 +721,17 @@ struct RefCounted {
 
 struct Cls {
     void* vtable;
-    RefCounted* unk08;
+    QueuedHandles* unk08;
 };
 
 extern "C" Cls* BSAutoQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB(Cls* self, uint32_t flags)
 {
     self->vtable = &BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_vftable;
-    RefCounted* p = self->unk08;
+    QueuedHandles* p = self->unk08;
     if (p != nullptr) {
         QueuedFile_QueueMe(p);
     }
-    RefCounted* q = self->unk08;
+    QueuedHandles* q = self->unk08;
     if (q != nullptr) {
         if (_InterlockedDecrement(&q->refCount) == 0) {
             q->Release(1);
@@ -791,15 +791,15 @@ void* TESModelDB_TESProcessor_scalar_deleting_dtor(void* object, unsigned int fl
 namespace ns_TESModelDB_TESProcessor_PostCreate {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiNode;
 struct Object4;
-struct Object5;
+struct ArgsType;
 struct Object6;
 struct Object7;
 
 struct Object
 {
-    Object3* m0; // +0x0
+    NiNode* m0; // +0x0
 };
 
 struct Object2
@@ -808,7 +808,7 @@ struct Object2
     Object4* mc0; // +0xc0
 };
 
-struct Object3
+struct NiNode
 {
     virtual void vf0();
     virtual void* vf1();
@@ -817,7 +817,7 @@ struct Object3
     virtual void vf4();
     virtual void vf5();
     virtual void* vf6();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
 };
@@ -868,9 +868,9 @@ struct Object4
     virtual void* vf41(void*, int);
 };
 
-struct Object5
+struct ArgsType
 {
-    int m0; // +0x0
+    int eLODFadeMult; // +0x0
     uint8_t pad4[0x4];
     unsigned char m8; // +0x8
 };
@@ -911,7 +911,7 @@ void* BSModelDB_BSModelProcessor_PostCreate(void*, void*, void*, Object*, void*)
 Object7* BSFadeNode_ctor_NiNode(void*, void*);
 void* BSFadeNode_SetLODMultType(void*, int);
 
-void TESModelDB_TESProcessor_PostCreate(void* apThis, Object5* arArgs, void* apNameText, Object* arNode, Object6* aruiFlags)
+void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* apNameText, Object* arNode, Object6* aruiFlags)
 {
     StackObj30 tmp;
     void* value18;
@@ -927,7 +927,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, Object5* arArgs, void* apN
     void* result7;
     void* result8;
     Object7* result9;
-    Object3* value15;
+    NiNode* value15;
     void* value14;
     void* result10;
     void* value22;
@@ -986,12 +986,12 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, Object5* arArgs, void* apN
             {
                 value14 = arNode->m0;
                 _InterlockedIncrement((long*)&value13->m8);
-                value15 = (Object3*)value14;
+                value15 = (NiNode*)value14;
             }
-            arNode->m0 = (Object3*)value13;
+            arNode->m0 = (NiNode*)value13;
             if (value15 != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&value15->m8);
+                long count0 = _InterlockedDecrement((long*)&value15->m_uiRefCount);
                 if (count0 == 0)
                 {
                     result10 = value15->vf1();
@@ -1011,7 +1011,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, Object5* arArgs, void* apN
         tmp.m0 = 0.0f;
         result11 = NiAVObject_Update(value18, &tmp);
         result12 = ConfigureFadeNodeRange(value18, (float)((__int64)((unsigned int)uGridsToLoad_uValue_str)), 0);
-        result13 = BSFadeNode_SetLODMultType(value18, arArgs->m0);
+        result13 = BSFadeNode_SetLODMultType(value18, arArgs->eLODFadeMult);
         value22 = value18;
     }
 }

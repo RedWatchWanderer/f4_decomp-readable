@@ -1486,24 +1486,24 @@ public:
     const char* data;
 };
 
-struct StringPair
+struct HolotapeSaveData
 {
-    BSFixedString first;
-    BSFixedString second;
+    BSFixedString strKey;
+    BSFixedString strValue;
 };
 
 struct StringPairArray
 {
-    void BSTArray_ConstructItems_HolotapeSaveData(uint32_t start, uint32_t count, const StringPair& value);
+    void BSTArray_ConstructItems_HolotapeSaveData(uint32_t start, uint32_t count, const HolotapeSaveData& value);
 
-    StringPair* entries;
+    HolotapeSaveData* entries;
 };
 
-void StringPairArray::BSTArray_ConstructItems_HolotapeSaveData(uint32_t start, uint32_t count, const StringPair& value)
+void StringPairArray::BSTArray_ConstructItems_HolotapeSaveData(uint32_t start, uint32_t count, const HolotapeSaveData& value)
 {
-    StringPair* slot = entries + start;
+    HolotapeSaveData* slot = entries + start;
     for (uint32_t i = 0; i < count; ++i)
-        new (&slot[i]) StringPair(value);
+        new (&slot[i]) HolotapeSaveData(value);
 }
 }   // namespace ns_BSTArray_ConstructItems_HolotapeSaveData
 

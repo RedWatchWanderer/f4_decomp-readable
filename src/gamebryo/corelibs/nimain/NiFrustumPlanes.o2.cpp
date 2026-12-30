@@ -7,14 +7,14 @@
 // @f4 0x141bab550
 void* NiFrustumPlanes_Set_NiFrustum(void* a, void* first, void* second);
 
-struct Object {
+struct NiCamera {
     char unk000[0x70];
     char second[0xf0];  // 70
     char first[8];      // 160
 };
 
 // src: reasoned; NiFrustumPlanes_Set_NiFrustum with the object +0x160 and +0x70 parts. Name unknown.
-void* NiFrustumPlanes_Set_NiCamera(void* a, Object* object)
+void* NiFrustumPlanes_Set_NiCamera(void* a, NiCamera* object)
 {
     return NiFrustumPlanes_Set_NiFrustum(a, object->first, object->second);
 }

@@ -17,10 +17,10 @@ void BSFixedString_ctor(BSFixedString* string);                       // BSFixed
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);  // CRC32 of a pointer-sized key
 
 struct SaveBuffer;
-struct Reference;
+struct TESPackage;
 
 class Factory;
-class Handler;
+class IProcedureTreeExecState;
 
 // One entry of the creator table: name key, factory, chain link.
 struct Entry
@@ -65,20 +65,20 @@ class Factory
 {
 public:
     virtual void Unk00();
-    virtual Handler* Create();     // 0x08
+    virtual IProcedureTreeExecState* Create();     // 0x08
 };
 
-struct LoadTarget;
+struct CustomActorPackageData;
 
-class Handler
+class IProcedureTreeExecState
 {
 public:
     virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
     virtual void Unk05(); virtual void Unk06();
-    virtual void Load(SaveBuffer* buffer, LoadTarget* target);   // 0x38
+    virtual void Load(SaveBuffer* buffer, CustomActorPackageData* target);   // 0x38
 };
 
-struct Reference
+struct TESPackage
 {
     virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
     virtual void Unk05(); virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09();
@@ -95,45 +95,45 @@ struct Reference
     virtual const char* GetName();           // 0x1d0
 
     char pad08[0x0c];
-    uint32_t formID;                         // 0x14
+    uint32_t iFormID;                         // 0x14
 };
 
-struct LoadArgs
+struct ActorPackageLoadFormBuffer
 {
-    SaveBuffer* buffer;            // 0x00
-    Reference* reference;          // 0x08
+    SaveBuffer* pBuffer;            // 0x00
+    TESPackage* pPackage;          // 0x08
 };
 
 extern char str_Resetting_out_of_date_exec_state_data_fr;                   // log format
 
-Actor* TESPackage_GetCustomPackageData(Reference* reference);
+Actor* TESPackage_GetCustomPackageData(TESPackage* reference);
 void BGSLoadGameBuffer_LoadDataEndian(SaveBuffer* buffer, void* data, uint32_t size, uint32_t alignment);
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(SaveBuffer* buffer, BSFixedString* string);
 void BGSPackageDataList_LoadGame(void* data, SaveBuffer* buffer);
 Registry* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-bool TESForm_IsCreated(Reference* reference);
+bool TESForm_IsCreated(TESPackage* reference);
 bool TESCustomPackageData_IsVersionCurrent(Actor* actor, uint32_t id);
 void SaveGameWarning_char(void* format, const char* name, uint32_t formID);
-void BGSProcedureTreeExecStateFactory_DestroySafe(Handler* handler);
+void BGSProcedureTreeExecStateFactory_DestroySafe(IProcedureTreeExecState* handler);
 
-struct LoadTarget
+struct CustomActorPackageData
 {
     virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
     virtual void Unk05(); virtual void Unk06(); virtual void Unk07();
-    virtual void Detach(Reference* reference);   // 0x40
+    virtual void Detach(TESPackage* reference);   // 0x40
 
     char data[0x18];                         // 0x08
-    Handler* handler;              // 0x20
+    IProcedureTreeExecState* pProcedureExecState;              // 0x20
 
-    void CustomActorPackageData_LoadGame(LoadArgs* args);
+    void CustomActorPackageData_LoadGame(ActorPackageLoadFormBuffer* args);
 };
 
 // Loads the handler from the save: reads the owner id and the handler's type name, creates it through the registry
 // and lets it load; when the reference is an actor that no longer owns it, the handler is discarded.
-void LoadTarget::CustomActorPackageData_LoadGame(LoadArgs* args)
+void CustomActorPackageData::CustomActorPackageData_LoadGame(ActorPackageLoadFormBuffer* args)
 {
-    Reference* reference = args->reference;
-    SaveBuffer* buffer = args->buffer;
+    TESPackage* reference = args->pPackage;
+    SaveBuffer* buffer = args->pBuffer;
     Actor* actor = 0;
     if (reference)
         actor = TESPackage_GetCustomPackageData(reference);
@@ -143,22 +143,22 @@ void LoadTarget::CustomActorPackageData_LoadGame(LoadArgs* args)
     BSFixedString name;
     BSFixedString_ctor(&name);
     BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &name);
-    Handler* created = 0;
+    IProcedureTreeExecState* created = 0;
     Registry* registry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
     Entry* entry = registry->Find(name.data, hash);
     if (entry && entry->value)
         created = entry->value->Create();
-    handler = created;
+    pProcedureExecState = created;
     if (created)
         created->Load(buffer, this);
     if (actor && !TESForm_IsCreated(reference) && !TESCustomPackageData_IsVersionCurrent(actor, ownerID))
     {
-        uint32_t formID = reference->formID;
+        uint32_t formID = reference->iFormID;
         SaveGameWarning_char(&str_Resetting_out_of_date_exec_state_data_fr, reference->GetName(), formID);
-        BGSProcedureTreeExecStateFactory_DestroySafe(handler);
-        handler = 0;
+        BGSProcedureTreeExecStateFactory_DestroySafe(pProcedureExecState);
+        pProcedureExecState = 0;
         Detach(reference);
     }
 }

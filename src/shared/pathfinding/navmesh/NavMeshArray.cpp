@@ -28,13 +28,13 @@ struct TrackedEntry
     bool IsInactive() const { return (flags >> 5) & 1; }
 };
 
-struct TrackedEntryList : BSTArrayHeapAllocator, BSTArrayBase
+struct NavMeshArray : BSTArrayHeapAllocator, BSTArrayBase
 {
     TrackedEntry* GetAt(uint32_t i) const { return static_cast<TrackedEntry**>(data)[i]; }
     int NavMeshArray_GetNonDeletedNavMeshCount();
 };
 
-int TrackedEntryList::NavMeshArray_GetNonDeletedNavMeshCount()
+int NavMeshArray::NavMeshArray_GetNonDeletedNavMeshCount()
 {
     NavMeshArray_ArrayAccessLock.BSReadWriteLock_LockForRead();
     int count = 0;
@@ -113,7 +113,7 @@ struct Object
 };
 
 // The object holding the registration array.  src: reasoned name
-struct Owner
+struct NavMeshArray
 {
     Object** m_pData;      // 0x00
     uint8_t m_auGap08[8];  // 0x08
@@ -122,7 +122,7 @@ struct Owner
 
 // Finds the index of the object with the given id under the read lock.
 // src: reasoned name
-static __forceinline int32_t FindIndex(Owner* self, int32_t id)
+static __forceinline int32_t FindIndex(NavMeshArray* self, int32_t id)
 {
     BSReadWriteLock_LockForRead(NavMeshArray_ArrayAccessLock);
 
@@ -140,7 +140,7 @@ static __forceinline int32_t FindIndex(Owner* self, int32_t id)
 }
 
 // src: reasoned name — rebinds the object with the given id under the write lock.
-void NavMeshArray_RemoveNavMeshByID(Owner* self, int32_t id)
+void NavMeshArray_RemoveNavMeshByID(NavMeshArray* self, int32_t id)
 {
     int32_t index = FindIndex(self, id);
     if (index != -1)
@@ -311,7 +311,7 @@ struct LocalBSTArray_NavMesh
     }
 };
 
-class LocalNavMeshArray
+class NavMeshArray
 {
 public:
     LocalBSTArray_NavMesh kArray;
@@ -321,7 +321,7 @@ private:
     void RemoveNavMeshByIndexInternal(uint32_t auiIndex) throw();
 };
 
-void LocalNavMeshArray::RemoveMeshPointer(LocalBSTSmartPointer_NavMesh apNavMesh)
+void NavMeshArray::RemoveMeshPointer(LocalBSTSmartPointer_NavMesh apNavMesh)
 {
     NavMeshArray_ArrayAccessLock.LockForWrite();
     uint32_t uiIndex = kArray.GetItemIndex(apNavMesh);
@@ -340,10 +340,10 @@ void LocalNavMeshArray::RemoveMeshPointer(LocalBSTSmartPointer_NavMesh apNavMesh
 namespace ns_NavMeshArray_FindNavmeshForPoint {
 struct SpinLock;
 
-class IndexedEntry
+class NavMesh
 {
 public:
-    virtual ~IndexedEntry();
+    virtual ~NavMesh();
     unsigned char entryState[0x20];
     const char* key;
     volatile long references;
@@ -351,11 +351,11 @@ public:
 
 struct EntryPointer
 {
-    IndexedEntry* entry;
+    NavMesh* entry;
 
-    void Set(IndexedEntry* incoming)
+    void Set(NavMesh* incoming)
     {
-        IndexedEntry* previous = entry;
+        NavMesh* previous = entry;
         if (incoming != previous)
         {
             if (incoming)
@@ -367,9 +367,9 @@ struct EntryPointer
     }
 };
 
-struct EntryArray
+struct NavMeshArray
 {
-    IndexedEntry** entries;
+    NavMesh** entries;
     uint32_t capacity;
     uint32_t growth;
     uint32_t count;
@@ -380,7 +380,7 @@ void BSReadWriteLock_LockForRead(SpinLock* lock);
 void BSReadWriteLock_UnlockRead(SpinLock* lock);
 bool BSNavmesh_IsPointInsideNavmesh(const char* const* key, const char* query);
 
-bool NavMeshArray_FindNavmeshForPoint(EntryArray* array, const char* query, EntryPointer* output)
+bool NavMeshArray_FindNavmeshForPoint(NavMeshArray* array, const char* query, EntryPointer* output)
 {
     BSReadWriteLock_LockForRead(&NavMeshArray_ArrayAccessLock);
     bool found;
@@ -425,18 +425,18 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-struct Sub { char pad[8]; };
+struct BSNavmesh { char pad[8]; };
 
 class Entry
 {
 public:
     virtual void* Delete(uint32_t flags);
     char pad[0x28 - 8];
-    Sub sub;          // 0x28
+    BSNavmesh sub;          // 0x28
     long refCount;              // 0x30
 };
 
-struct EntryArray
+struct NavMeshArray
 {
     void* data;                 // 0x00
     Entry* At(uint32_t i) const { return ((Entry**)data)[i]; }
@@ -444,9 +444,9 @@ struct EntryArray
     uint32_t size;              // 0x10
 };
 
-uint16_t BSNavmesh_FindTriangleForLocation(Sub* sub, void* key);
+uint16_t BSNavmesh_FindTriangleForLocation(BSNavmesh* sub, void* key);
 
-bool NavMeshArray_FindNavmeshAndTriangleForPoint(EntryArray* list, void* key, Entry** out, uint16_t* index)
+bool NavMeshArray_FindNavmeshAndTriangleForPoint(NavMeshArray* list, void* key, Entry** out, uint16_t* index)
 {
     NavMeshArray_ArrayAccessLock.BSReadWriteLock_LockForRead();
     bool found = false;
@@ -485,10 +485,10 @@ void NavMeshArray_FindClosestNavmeshForPoint(void* apA, void* apB, void* apC)
 
 // @f4 0x14074bcd0
 namespace ns_NavMeshArray_RemoveNavMeshByIndexInternal {
-struct Object;
+struct NavMeshArray;
 struct Type1_0;
 
-struct Object
+struct NavMeshArray
 {
 	Type1_0* p0;
 };
@@ -500,11 +500,11 @@ struct Type1_0
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
 unsigned char BSPathing_TryLockExpiredNavMeshesForWrite(unsigned __int64);
-void BSTArray_Remove_NavMesh(Object*, unsigned int, unsigned int);
+void BSTArray_Remove_NavMesh(NavMeshArray*, unsigned int, unsigned int);
 void BSPathing_UnlockExpiredNavMeshesForWrite(unsigned __int64);
 void BSPathing_AddExpiredNavmesh(unsigned __int64, unsigned __int64);
 
-void NavMeshArray_RemoveNavMeshByIndexInternal(Object* apThis, unsigned int auiArg1)
+void NavMeshArray_RemoveNavMeshByIndexInternal(NavMeshArray* apThis, unsigned int auiArg1)
 {
 	unsigned char tryLockExpiredNavMeshesForWrite = BSPathing_TryLockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_Pathing);
 	if ((unsigned char)tryLockExpiredNavMeshesForWrite)

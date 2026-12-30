@@ -175,21 +175,21 @@ int ZeroOverheadHeap_GetPageSize(const ZeroOverheadHeap*)
 
 // @f4 0x141b1abb0
 namespace ns_ZeroOverheadHeap_GetHeapStats {
-struct HeapStatistics
+struct HeapStats
 {
-    size_t baseAddress;
-    size_t reservedBytes;
-    size_t committedBytes;
-    int64_t usedBytes;
-    uint32_t allocationCount;
-    uint32_t freeBlockCount;
-    size_t freeBytes;
-    int64_t peakUsedBytes;
-    size_t largestFreeBlock;
-    size_t smallestFreeBlock;
-    size_t heapOverhead;
-    size_t freeListOverhead;
-    int64_t blockOverhead;
+    size_t pHeapName;
+    size_t MemHeapSize;
+    size_t MemHeapCommitted;
+    int64_t iMemAllocatedToBlocks;
+    uint32_t iNumBlocks;
+    uint32_t iNumFreeBlocks;
+    size_t iMemFreeInBlocks;
+    int64_t iMemUsedInBlocks;
+    size_t iSmallestFreeBlock;
+    size_t iLargestFreeBlock;
+    size_t iHeapOverhead;
+    size_t iFreeListOverhead;
+    int64_t iBlockOverhead;
 };
 
 struct ZeroOverheadHeap
@@ -207,26 +207,26 @@ struct ZeroOverheadHeap
     uint32_t heapFlags;
     void* blockList;
 
-    void ZeroOverheadHeap_GetHeapStats(HeapStatistics* statistics);
+    void ZeroOverheadHeap_GetHeapStats(HeapStats* statistics);
 };
 
-void ZeroOverheadHeap::ZeroOverheadHeap_GetHeapStats(HeapStatistics* statistics)
+void ZeroOverheadHeap::ZeroOverheadHeap_GetHeapStats(HeapStats* statistics)
 {
     if (statistics)
     {
-        statistics->baseAddress = reinterpret_cast<GetBaseMethod>(methods[7])(this);
-        statistics->reservedBytes = capacity;
-        statistics->committedBytes = capacity;
-        statistics->usedBytes = regionEnd - regionStart;
-        statistics->allocationCount = allocationCount;
-        statistics->freeBlockCount = 0;
-        statistics->freeBytes = 0;
-        statistics->peakUsedBytes = regionEnd - regionStart;
-        statistics->largestFreeBlock = 0;
-        statistics->smallestFreeBlock = 0;
-        statistics->heapOverhead = sizeof(ZeroOverheadHeap);
-        statistics->freeListOverhead = 0;
-        statistics->blockOverhead = int64_t(allocationCount) * sizeof(uint32_t);
+        statistics->pHeapName = reinterpret_cast<GetBaseMethod>(methods[7])(this);
+        statistics->MemHeapSize = capacity;
+        statistics->MemHeapCommitted = capacity;
+        statistics->iMemAllocatedToBlocks = regionEnd - regionStart;
+        statistics->iNumBlocks = allocationCount;
+        statistics->iNumFreeBlocks = 0;
+        statistics->iMemFreeInBlocks = 0;
+        statistics->iMemUsedInBlocks = regionEnd - regionStart;
+        statistics->iSmallestFreeBlock = 0;
+        statistics->iLargestFreeBlock = 0;
+        statistics->iHeapOverhead = sizeof(ZeroOverheadHeap);
+        statistics->iFreeListOverhead = 0;
+        statistics->iBlockOverhead = int64_t(allocationCount) * sizeof(uint32_t);
     }
 }
 }   // namespace ns_ZeroOverheadHeap_GetHeapStats
@@ -422,13 +422,13 @@ void* ScalarDeletingDestructor(IMemoryHeap* object, unsigned int flags)
 
 // @f4 0x141b1aec0
 namespace ns_UnitTestZeroOverheadHeap_scalar_deleting_dtor {
-struct Object;
+struct UnitTestZeroOverheadHeap;
 
-struct Object
+struct UnitTestZeroOverheadHeap
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* pHeap; // +0x18
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -439,12 +439,12 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* IMemoryHeap_dtor(void*);
 extern "C" __declspec(dllimport) void* __stdcall VirtualFree(void*, int, int);
 
-void* UnitTestZeroOverheadHeap_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* UnitTestZeroOverheadHeap_scalar_deleting_dtor(UnitTestZeroOverheadHeap* apArg1, int apArg2)
 {
     apArg1->m0 = ZeroOverheadHeap_vftable;
-    if (apArg1->m18 != 0)
+    if (apArg1->pHeap != 0)
     {
-        VirtualFree(apArg1->m18, 0, 0x8000);
+        VirtualFree(apArg1->pHeap, 0, 0x8000);
     }
     IMemoryHeap_dtor(apArg1);
     if ((apArg2 & 1) != 0)

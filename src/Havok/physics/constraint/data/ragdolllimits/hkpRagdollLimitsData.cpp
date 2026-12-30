@@ -204,9 +204,9 @@ int hkpRagdollLimitsData::getType() const { return 19; }
 
 // @f4 0x14192c9b0
 namespace ns_hkpRagdollLimitsData_getConstraintInfo {
-struct Object;
+struct hkpRagdollLimitsData;
 
-struct Object
+struct hkpRagdollLimitsData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -214,7 +214,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpRagdollLimitsData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpRagdollLimitsData_getConstraintInfo(hkpRagdollLimitsData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xd0, apArg2);
 }
@@ -222,19 +222,19 @@ void hkpRagdollLimitsData_getConstraintInfo(Object* apArg1, void* apArg2)
 
 // @f4 0x14192c9d0
 namespace ns_hkpRagdollLimitsData_getRuntimeInfo {
-struct Object;
+struct RuntimeInfo;
 
-struct Object
+struct RuntimeInfo
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int m_sizeOfExternalRuntime; // +0x0
+    int m_numSolverResults; // +0x4
 };
 
 
-void hkpRagdollLimitsData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
+void hkpRagdollLimitsData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
-    apArg3->m4 = 3;
-    apArg3->m0 = 0x1c;
+    apArg3->m_numSolverResults = 3;
+    apArg3->m_sizeOfExternalRuntime = 0x1c;
 }
 }   // namespace ns_hkpRagdollLimitsData_getRuntimeInfo
 
@@ -251,38 +251,38 @@ hkEnum_hkpConeLimitConstraintAtom_MeasurementMode_unsigned_char_ctor::hkEnum_hkp
 
 // @f4 0x14192c9f0
 namespace ns_hkpRagdollLimitsData_Atoms_ctor {
-struct Object;
+struct Atoms;
 
-struct Object
+struct Atoms
 {
-    unsigned short m0; // +0x0
+    unsigned short m_rotations_m_type; // +0x0
     uint8_t pad2[0x6e];
-    unsigned short m70; // +0x70
-    unsigned char m72; // +0x72
+    unsigned short m_twistLimit_m_type; // +0x70
+    unsigned char m_twistLimit_m_isEnabled; // +0x72
     uint8_t pad73[0x1d];
-    unsigned short m90; // +0x90
-    unsigned char m92; // +0x92
+    unsigned short m_coneLimit_m_type; // +0x90
+    unsigned char m_coneLimit_m_isEnabled; // +0x92
     uint8_t pad93[0x3];
-    unsigned char m96; // +0x96
+    unsigned char m_coneLimit_m_memOffsetToAngleOffset; // +0x96
     uint8_t pad97[0x19];
-    unsigned short mb0; // +0xb0
-    unsigned char mb2; // +0xb2
+    unsigned short m_planesLimit_m_type; // +0xb0
+    unsigned char m_planesLimit_m_isEnabled; // +0xb2
     uint8_t padb3[0x3];
-    unsigned char mb6; // +0xb6
+    unsigned char m_planesLimit_m_memOffsetToAngleOffset; // +0xb6
 };
 
 
-Object* hkpRagdollLimitsData_Atoms_ctor(Object* apArg1)
+Atoms* hkpRagdollLimitsData_Atoms_ctor(Atoms* apArg1)
 {
-    apArg1->m0 = 4;
-    apArg1->m70 = 0xf;
-    (&apArg1->m72)[0] = 1;
-    apArg1->m90 = 0x10;
-    apArg1->m92 = 1;
-    apArg1->m96 = 0;
-    (&apArg1->mb0)[0] = 0x10;
-    apArg1->mb2 = 1;
-    apArg1->mb6 = 0;
+    apArg1->m_rotations_m_type = 4;
+    apArg1->m_twistLimit_m_type = 0xf;
+    (&apArg1->m_twistLimit_m_isEnabled)[0] = 1;
+    apArg1->m_coneLimit_m_type = 0x10;
+    apArg1->m_coneLimit_m_isEnabled = 1;
+    apArg1->m_coneLimit_m_memOffsetToAngleOffset = 0;
+    (&apArg1->m_planesLimit_m_type)[0] = 0x10;
+    apArg1->m_planesLimit_m_isEnabled = 1;
+    apArg1->m_planesLimit_m_memOffsetToAngleOffset = 0;
     return apArg1;
 }
 }   // namespace ns_hkpRagdollLimitsData_Atoms_ctor
@@ -340,17 +340,17 @@ hkpConeLimitConstraintAtom::hkpConeLimitConstraintAtom()
 
 // @f4 0x14192ca60
 namespace ns_hkpSetLocalRotationsConstraintAtom_ctor {
-struct Object;
+struct hkpSetLocalRotationsConstraintAtom;
 
-struct Object
+struct hkpSetLocalRotationsConstraintAtom
 {
-    unsigned short m0; // +0x0
+    unsigned short m_type; // +0x0
 };
 
 
-Object* hkpSetLocalRotationsConstraintAtom_ctor(Object* apArg1)
+hkpSetLocalRotationsConstraintAtom* hkpSetLocalRotationsConstraintAtom_ctor(hkpSetLocalRotationsConstraintAtom* apArg1)
 {
-    apArg1->m0 = 4;
+    apArg1->m_type = 4;
     return apArg1;
 }
 }   // namespace ns_hkpSetLocalRotationsConstraintAtom_ctor
@@ -383,16 +383,16 @@ Descriptor::Descriptor()
 
 // @f4 0x14192ca80
 namespace ns_hkpRagdollLimitsData_dtor {
-struct Object;
+struct hkpRagdollLimitsData;
 
-struct Object
+struct hkpRagdollLimitsData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkpRagdollLimitsData_dtor(Object* apArg1)
+void* hkpRagdollLimitsData_dtor(hkpRagdollLimitsData* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

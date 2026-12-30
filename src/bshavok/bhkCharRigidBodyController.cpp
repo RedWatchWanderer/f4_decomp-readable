@@ -62,7 +62,7 @@ extern "C" void* bhkCharRigidBodyControllerCinfo_ctor(void* self)
 
 // @f4 0x141dc9950
 namespace ns_bhkCharRigidBodyControllerCinfo_dtor {
-struct Object
+struct bhkCharRigidBodyControllerCinfo
 {
 	void** pVtable;
 	char pad08[0x98];
@@ -70,9 +70,9 @@ struct Object
 };
 extern void* bhkCharRigidBodyControllerCinfo_vftable[];
 extern void* hkBaseObject_vftable[];
-void bhkCharacterControllerCinfo_dtor(Object* apThis);
+void bhkCharacterControllerCinfo_dtor(bhkCharRigidBodyControllerCinfo* apThis);
 
-void bhkCharRigidBodyControllerCinfo_dtor(Object* apThis)
+void bhkCharRigidBodyControllerCinfo_dtor(bhkCharRigidBodyControllerCinfo* apThis)
 {
 	apThis->pVtable = bhkCharRigidBodyControllerCinfo_vftable;
 	apThis->pVtablea0 = hkBaseObject_vftable;
@@ -153,7 +153,7 @@ struct bhkCharacterRigidBody
 };
 
 // Collector of query hits, built out of line with its capacity.
-struct HitCollector
+struct bhkCharacterPointCollector
 {
     void bhkCharacterPointCollector_ctor(int32_t capacity, void* unk1, void* unk2);
 };
@@ -190,7 +190,7 @@ struct bhkCharRigidBodyController : CharacterControllerBase, ListenerBase
 
     bhkCharacterRigidBody rigidBody;
     uint64_t unk478;
-    HitCollector collector;
+    bhkCharacterPointCollector collector;
 };
 
 // src: RTTI
@@ -346,7 +346,7 @@ void bhkCharRigidBodyController::OnContactImpulseEvent(const hknpEventHandlerInp
 
 // @f4 0x141dca010
 namespace ns_bhkCharRigidBodyController_BeforeWholePhysicsUpdate {
-struct Controller {
+struct bhkCharRigidBodyController {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -422,7 +422,7 @@ struct Controller {
 
 // Keeps the previous velocity (+0x160 into +0x170) and clears the proxy's state (+0x70 of +0x470) when the controller
 // reports no support (its virtual function 70).
-void bhkCharRigidBodyController_BeforeWholePhysicsUpdate(Controller* object)
+void bhkCharRigidBodyController_BeforeWholePhysicsUpdate(bhkCharRigidBodyController* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<__m128*>(bytes + 0x170) = *reinterpret_cast<__m128*>(bytes + 0x160);
@@ -436,7 +436,7 @@ void bhkCharRigidBodyController_BeforeWholePhysicsUpdate(Controller* object)
 namespace ns_bhkCharRigidBodyController_BetweenPhysicsCollideAndSolve {
 struct Object;
 struct Object2;
-struct Object3;
+struct bhkCharRigidBodyController;
 struct Object4;
 struct Object5;
 
@@ -456,7 +456,7 @@ struct Object2
     unsigned char m10;
 };
 
-struct Object3
+struct bhkCharRigidBodyController
 {
     virtual void vf0();
     virtual void vf1();
@@ -524,7 +524,7 @@ struct Object3
     virtual void vf63();
     virtual Object4* vf64();
     uint8_t pad8[0x468];
-    void* m470;
+    void* CharRigidBody_spCharRigidObject;
 };
 
 struct Object4
@@ -557,7 +557,7 @@ extern "C" void* (*imp_TlsGetValue)(int);
 void bhkCharRigidBodyController_PostCollide(void*, void*, void*, void*, void*);
 void* hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(void*, void*, void*, void*);
 
-void bhkCharRigidBodyController_BetweenPhysicsCollideAndSolve(Object3* apArg1, void* apArg2, void* apArg3)
+void bhkCharRigidBodyController_BetweenPhysicsCollideAndSolve(bhkCharRigidBodyController* apArg1, void* apArg2, void* apArg3)
 {
     StackObj30 tmp;
     Object* result = (Object*)imp_TlsGetValue(hkMonitorStream_m_instance);
@@ -575,7 +575,7 @@ void bhkCharRigidBodyController_BetweenPhysicsCollideAndSolve(Object3* apArg1, v
         if (result2->m60 != 0)
         {
             void* value4 = result2->m60;
-            void* value5 = apArg1->m470;
+            void* value5 = apArg1->CharRigidBody_spCharRigidObject;
             tmp.m0 = 0;
             tmp.m8 = 0;
             tmp.mc = 0x80000000;
@@ -604,7 +604,7 @@ void bhkCharRigidBodyController_BetweenPhysicsCollideAndSolve(Object3* apArg1, v
 namespace ns_bhkCharRigidBodyController_AddDynamicBodyContact {
 class Allocator;
 
-struct Record
+struct ContactPointInfo
 {
     __m128 unk00;
     __m128 unk10;
@@ -618,7 +618,7 @@ struct Record
 
 struct Object2
 {
-    Record* items;
+    ContactPointInfo* items;
     int32_t count;
     uint32_t capacity;
 };
@@ -637,7 +637,7 @@ struct ObjectData
     Container* container;
 };
 
-class Object
+class bhkCharRigidBodyController
 {
 public:
     virtual void unk00();
@@ -711,10 +711,10 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-bool bhkWorld_IsCharacterRegisteredForNextUpdate(void* context, Object* object);
+bool bhkWorld_IsCharacterRegisteredForNextUpdate(void* context, bhkCharRigidBodyController* object);
 void hkArrayUtil_reserveMore(void*,void*,int);
 
-void bhkCharRigidBodyController_AddDynamicBodyContact(Object* object, Record* record)
+void bhkCharRigidBodyController_AddDynamicBodyContact(bhkCharRigidBodyController* object, ContactPointInfo* record)
 {
     uint8_t flagBit = (uint8_t)(object->data.flags >> 17);
     if (flagBit & 1)
@@ -731,7 +731,7 @@ void bhkCharRigidBodyController_AddDynamicBodyContact(Object* object, Record* re
     Object2* array = &object->data.container->array;
     if (array->count == (array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc), array, 0x40);
-    Record* dest = array->items + array->count;
+    ContactPointInfo* dest = array->items + array->count;
     if (dest) {
         dest->unk00 = record->unk00;
         dest->unk10 = record->unk10;
@@ -1370,11 +1370,11 @@ void bhkCharRigidBodyController::Init(bhkCharRigidBodyControllerCinfo& arInfo)
 
 // @f4 0x141dca900
 namespace ns_bhkCharRigidBodyController_SyncCharRB {
-class Object;
+class bhkCharRigidBodyController;
 struct Local8;
 struct Type2_470;
 
-class Object
+class bhkCharRigidBodyController
 {
 
 public:
@@ -1445,7 +1445,7 @@ public:
 	virtual void V64();
 	virtual void V65(void*);
 	char pad08[0x468];
-	Type2_470* p470;
+	Type2_470* CharRigidBody_spCharRigidObject;
 };
 
 struct Local8
@@ -1463,15 +1463,15 @@ struct Type2_470
 unsigned __int64 bhkNPCollisionObject_AccessWorld();
 void hknpBSCharacterRigidBody_setWorld(Type2_470*, unsigned __int64);
 
-void bhkCharRigidBodyController_SyncCharRB(Object* apThis)
+void bhkCharRigidBodyController_SyncCharRB(bhkCharRigidBodyController* apThis)
 {
 	Local8 kLocal8;
-	Type2_470* p4702 = apThis->p470;
+	Type2_470* p4702 = apThis->CharRigidBody_spCharRigidObject;
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld();
 	hknpBSCharacterRigidBody_setWorld(p4702, accessWorld);
 	apThis->V65(&kLocal8);
 	unsigned int v1 = kLocal8.u0;
-	apThis->p470->u10 = v1;
+	apThis->CharRigidBody_spCharRigidObject->u10 = v1;
 }
 }   // namespace ns_bhkCharRigidBodyController_SyncCharRB
 
@@ -1495,11 +1495,11 @@ void bhkCharRigidBodyController_GetBodyImpl(void)
 
 // @f4 0x141dcae00
 namespace ns_bhkCharRigidBodyController_SetShapeImpl {
-struct Object;
+struct bhkCharRigidBodyController;
 struct Object2;
 struct Object3;
 
-struct Object
+struct bhkCharRigidBodyController
 {
     virtual void unk0();
     virtual void unk8();
@@ -1569,7 +1569,7 @@ struct Object
     virtual void* unk208(void*);
     virtual Object2* unk210();
     uint8_t pad8[0x468];
-    Object3* m470;
+    Object3* CharRigidBody_spCharRigidObject;
 };
 
 struct Object2
@@ -1596,7 +1596,7 @@ struct StackObj20
 
 void* hkPrimaryCommandDispatcher_exec(void*, void*);
 
-bool bhkCharRigidBodyController_SetShapeImpl(Object* apArg1, void* apArg2)
+bool bhkCharRigidBodyController_SetShapeImpl(bhkCharRigidBodyController* apArg1, void* apArg2)
 {
     int tmp;
     StackObj20 tmp2;
@@ -1607,7 +1607,7 @@ bool bhkCharRigidBodyController_SetShapeImpl(Object* apArg1, void* apArg2)
         if ((void*)result2->m48 != (void*)apArg2)
         {
             apArg1->unk208(&tmp);
-            Object3* value4 = apArg1->m470;
+            Object3* value4 = apArg1->CharRigidBody_spCharRigidObject;
             tmp2.m0 = 0x20;
             *(uint32_t*)tmp2.m2Parts = 0x140100;
             tmp2.m10 = apArg2;
@@ -1914,7 +1914,7 @@ public:
   void SetPosition(const hkVector4f &);
   void SetLinearVelocity(const hkVector4f &, float);
 };
-struct GameStepInfo {
+struct hkStepInfo {
   float m_startTime, m_endTime, m_deltaTime, m_invDeltaTime;
 };
 class bhkCharacterController : public NiRefObject {
@@ -1988,7 +1988,7 @@ public:
   char collisionState[0x20 - sizeof(NiRefObject)];
   bhkPhysicsSystem *pPhysicsSystem;
   char eventState[0x150 - 0x28];
-  GameStepInfo StepInfo;
+  hkStepInfo StepInfo;
   char velocities[0x1a0 - 0x160];
   hkVector4f RotCenter;
   char controllerState[0x300 - 0x1b0];
@@ -2046,7 +2046,7 @@ namespace ns_bhkCharRigidBodyController_GetPredictedPositionImpl {
 extern float bhkWorld_fPhysicsUpdateRemainderS;
 extern "C" float* hknpWorld_getBodyLinearVelocity(void*, int);
 
-struct ResultVec {
+struct hkVector4f {
     __m128 v;
 };
 
@@ -2138,10 +2138,10 @@ public:
     virtual Motion* GetWorldImpl() = 0;
     virtual void GetBodyIdImpl(int* out) = 0;
 
-    void GetPredictedPositionImpl(ResultVec* out);
+    void GetPredictedPositionImpl(hkVector4f* out);
 };
 
-void bhkCharRigidBodyController::GetPredictedPositionImpl(ResultVec* out) {
+void bhkCharRigidBodyController::GetPredictedPositionImpl(hkVector4f* out) {
     GetPositionImpl();
     if (GetWorldImpl()) {
         GetWorldImpl();
@@ -2157,11 +2157,11 @@ void bhkCharRigidBodyController::GetPredictedPositionImpl(ResultVec* out) {
 
 // @f4 0x141dcb440
 namespace ns_bhkCharRigidBodyController_GetTransformImpl {
-struct Transform {
+struct hkTransformf {
     __m128 rows[4];
 };
 
-struct LocalBhkCharRigidBodyController {
+struct bhkCharRigidBodyController {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2228,12 +2228,12 @@ struct LocalBhkCharRigidBodyController {
     virtual void Unused63();
     virtual void Unused64();
     virtual void Unused65();
-    virtual const Transform* GetTransform();
+    virtual const hkTransformf* GetTransform();
 };
 
 // src: RTTI (slot 55 of bhkCharRigidBodyController's vtable); the function's name is not known. Copies the transform
 // its virtual function 66 returns into the output.
-void bhkCharRigidBodyController_GetTransformImpl(LocalBhkCharRigidBodyController* object, Transform* out)
+void bhkCharRigidBodyController_GetTransformImpl(bhkCharRigidBodyController* object, hkTransformf* out)
 {
     *out = *object->GetTransform();
 }
@@ -2279,14 +2279,14 @@ void bhkCharRigidBodyController::SetTransformImpl(void* arg)
 
 // @f4 0x141dcb520
 namespace ns_bhkCharRigidBodyController_GetLinearVelocityImpl {
-struct Vec4
+struct hkVector4f
 {
     __m128 v;
 };
 
-extern Vec4 g_vectorfConstants_2_m128_f32_0;
+extern hkVector4f g_vectorfConstants_2_m128_f32_0;
 
-Vec4* bhkCharacterRigidBody_GethkLinearVelocity(void* container);
+hkVector4f* bhkCharacterRigidBody_GethkLinearVelocity(void* container);
 
 class bhkCharRigidBodyController
 {
@@ -2357,13 +2357,13 @@ public:
     virtual void SetWorldImpl();
     virtual void GetWorldImpl();
     virtual void bhkCharRigidBodyController_GetLinearVelocityImpl_slot41(int* result);       // 0x208
-    void GetLinearVelocityImpl(Vec4* out);
+    void GetLinearVelocityImpl(hkVector4f* out);
 
     char pad08[0x460 - 8];
     char container[0x10];               // 0x460
 };
 
-void bhkCharRigidBodyController::GetLinearVelocityImpl(Vec4* out)
+void bhkCharRigidBodyController::GetLinearVelocityImpl(hkVector4f* out)
 {
     int value;
     bhkCharRigidBodyController_GetLinearVelocityImpl_slot41(&value);
@@ -2378,9 +2378,9 @@ void bhkCharRigidBodyController::GetLinearVelocityImpl(Vec4* out)
 namespace ns_bhkCharRigidBodyController_SetLinearVelocityImpl {
 extern float bhkWorld_fInitialStepTimeSC;
 
-struct SubObject;
+struct bhkCharacterRigidBody;
 
-void bhkCharacterRigidBody_SetLinearVelocity(SubObject* subObject, void* source, float value);
+void bhkCharacterRigidBody_SetLinearVelocity(bhkCharacterRigidBody* subObject, void* source, float value);
 
 class ObjectBase
 {
@@ -2452,32 +2452,32 @@ public:
     virtual void* unknown200();
 };
 
-struct SubObject
+struct bhkCharacterRigidBody
 {
     uint8_t unknown000;
 };
 
-struct GameObject : ObjectBase
+struct bhkCharRigidBodyController : ObjectBase
 {
     uint8_t unknown008[0x150];
-    float unknown158;
+    float StepInfo_m_deltaTime;
     uint8_t unknown15c[0x304];
-    SubObject unknown460;
+    bhkCharacterRigidBody CharRigidBody;
 };
 
-void bhkCharRigidBodyController_SetLinearVelocityImpl(GameObject* object, void* source)
+void bhkCharRigidBodyController_SetLinearVelocityImpl(bhkCharRigidBodyController* object, void* source)
 {
     if (object->unknown200())
     {
-        float value = object->unknown158 > 0.0f ? object->unknown158 : bhkWorld_fInitialStepTimeSC;
-        bhkCharacterRigidBody_SetLinearVelocity(&object->unknown460, source, value);
+        float value = object->StepInfo_m_deltaTime > 0.0f ? object->StepInfo_m_deltaTime : bhkWorld_fInitialStepTimeSC;
+        bhkCharacterRigidBody_SetLinearVelocity(&object->CharRigidBody, source, value);
     }
 }
 }   // namespace ns_bhkCharRigidBodyController_SetLinearVelocityImpl
 
 // @f4 0x141dcb5e0
 namespace ns_bhkCharRigidBodyController_IntegrateStepImpl {
-struct LocalBhkCharRigidBodyController {
+struct bhkCharRigidBodyController {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2541,7 +2541,7 @@ struct LocalBhkCharRigidBodyController {
 
 // src: RTTI (slot 60 of bhkCharRigidBodyController's vtable); the function's name is not known. Applies the member at
 // +0x160 through the controller's virtual function 58 and answers false.
-bool bhkCharRigidBodyController_IntegrateStepImpl(LocalBhkCharRigidBodyController* object)
+bool bhkCharRigidBodyController_IntegrateStepImpl(bhkCharRigidBodyController* object)
 {
     object->Apply(reinterpret_cast<char*>(object) + 0x160);
     return false;
@@ -2550,7 +2550,7 @@ bool bhkCharRigidBodyController_IntegrateStepImpl(LocalBhkCharRigidBodyControlle
 
 // @f4 0x141dcb610
 namespace ns_bhkCharRigidBodyController_FinishMoveImpl {
-struct LocalBhkCharRigidBodyController {
+struct bhkCharRigidBodyController {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2622,7 +2622,7 @@ void bhkWorld_RegisterCharacterForNextUpdate(void* world, void* controller);
 
 // src: RTTI (slot 61 of bhkCharRigidBodyController's vtable); the function's name is not known. Hands the controller
 // to bhkWorld_RegisterCharacterForNextUpdate for the world its virtual function 64 returns, when there is one.
-void bhkCharRigidBodyController_FinishMoveImpl(LocalBhkCharRigidBodyController* object)
+void bhkCharRigidBodyController_FinishMoveImpl(bhkCharRigidBodyController* object)
 {
     void* world = object->GetWorld();
     if (world) {
@@ -2658,7 +2658,7 @@ void bhkCharRigidBodyController_CheckSupportImpl(bhkCharRigidBodyController* obj
 
 // @f4 0x141dcba60
 namespace ns_bhkCharRigidBodyController_CheckPenetrationImpl {
-struct Controller
+struct bhkCharRigidBodyController
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -2774,7 +2774,7 @@ void BSScrapArrayAllocator_Deallocate(ScrapAllocator* allocator);
 bool bhkCharacterController_CheckLayerPenetration(uint32_t layer);
 
 // src: PC_PDB_2019 0x141dcba60
-bool bhkCharRigidBodyController_CheckPenetrationImpl(Controller* controller)
+bool bhkCharRigidBodyController_CheckPenetrationImpl(bhkCharRigidBodyController* controller)
 {
     bool found = false;
     LocalArray array;
@@ -2993,8 +2993,8 @@ uint8_t bhkCharRigidBodyController_HasPhysicsStepSubscriptionsImpl(bhkCharRigidB
 
 // @f4 0x141dcc010
 namespace ns_bhkCharRigidBodyController_AddPhysicsStepSubscriptionsImpl {
-struct Inner { char pad[0xa8]; bool flag; };
-void hknpBSCharacterRigidBody_addWorldSubscriptions(Inner* p);
+struct hknpBSCharacterRigidBody { char pad[0xa8]; bool flag; };
+void hknpBSCharacterRigidBody_addWorldSubscriptions(hknpBSCharacterRigidBody* p);
 
 class bhkCharRigidBodyController
 {
@@ -3072,7 +3072,7 @@ public:
     virtual void HasPhysicsStepSubscriptionsImpl();
     virtual bool AddPhysicsStepSubscriptionsImpl();
     char pad[0x470 - 8];
-    Inner* inner;
+    hknpBSCharacterRigidBody* inner;
 };
 
 bool bhkCharRigidBodyController::AddPhysicsStepSubscriptionsImpl()
@@ -3114,9 +3114,9 @@ void bhkCharRigidBodyController_ApplyMoveImmediately(bhkCharRigidBodyController*
 
 // @f4 0x141dcc080
 namespace ns_bhkCharRigidBodyController_ClearCollectorDataImpl {
-struct Object;
+struct bhkCharRigidBodyController;
 
-struct Object
+struct bhkCharRigidBodyController
 {
     uint8_t pad0[0x480];
     unsigned char m480; // +0x480
@@ -3124,7 +3124,7 @@ struct Object
 
 void bhkCharacterPointCollector_ClearCollisionData(void*);
 
-void bhkCharRigidBodyController_ClearCollectorDataImpl(Object* apArg1)
+void bhkCharRigidBodyController_ClearCollectorDataImpl(bhkCharRigidBodyController* apArg1)
 {
     bhkCharacterPointCollector_ClearCollisionData(&apArg1->m480);
 }
@@ -3348,25 +3348,25 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_ind
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct ThreadBumpAllocator
+struct hkLifoAllocator
 {
     unsigned char pad00[0x10];
-    int limit;
+    int m_slabSize;
     unsigned char pad14[0x4];
-    char* cursor;
-    char* end;
+    char* m_cur;
+    char* m_end;
 };
 
-void* hkLifoAllocator_allocateFromNewSlab(ThreadBumpAllocator* a_allocator, int a_size);
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* a_allocator, int a_size);
 
 void* hkAllocateStack_hknpCharacterRigidBody_ContactPointInfo(int a_count)
 {
-    ThreadBumpAllocator* allocator = static_cast<ThreadBumpAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* allocator = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int size = (a_count * 64 + 0x7f) & ~0x7f;
-    char* block = allocator->cursor;
+    char* block = allocator->m_cur;
     char* next = block + size;
-    if (size <= allocator->limit && next <= allocator->end) {
-        allocator->cursor = next;
+    if (size <= allocator->m_slabSize && next <= allocator->m_end) {
+        allocator->m_cur = next;
         return block;
     }
     return hkLifoAllocator_allocateFromNewSlab(allocator, size);
@@ -3733,7 +3733,7 @@ ConstructedObject* bhkCharacterRigidBodyCinfo_ctor(ConstructedObject* object)
 
 // @f4 0x141dcd1c0
 namespace ns_hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor {
-struct SolverBlock
+struct ContactPointInfo
 {
     float coefficients[16];
 };
@@ -3766,10 +3766,10 @@ void hkLifoAllocator_slowBlockFree(ThreadScratchAllocator* allocator, char* memo
 
 struct SolverBuffer
 {
-    SolverBlock* blocks;
+    ContactPointInfo* blocks;
     int32_t count;
     int32_t capacityAndFlags;
-    SolverBlock* scratchBlocks;
+    ContactPointInfo* scratchBlocks;
     int32_t scratchCount;
 
     void hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor();
@@ -3777,11 +3777,11 @@ struct SolverBuffer
 
 void SolverBuffer::hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor()
 {
-    SolverBlock* scratch = scratchBlocks;
+    ContactPointInfo* scratch = scratchBlocks;
     if (scratch == blocks)
         count = 0;
 
-    const int32_t bytes = (scratchCount * static_cast<int32_t>(sizeof(SolverBlock)) + 127) & ~127;
+    const int32_t bytes = (scratchCount * static_cast<int32_t>(sizeof(ContactPointInfo)) + 127) & ~127;
     ThreadScratchAllocator* allocator = static_cast<ThreadScratchAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     const int32_t alignedBytes = (bytes + 15) & ~15;
     char* memory = reinterpret_cast<char*>(scratch);
@@ -3795,7 +3795,7 @@ void SolverBuffer::hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor()
     if (capacity >= 0)
     {
         HeapAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->BufferFree(blocks, (capacity & 0x3fffffff) * sizeof(SolverBlock));
+        heap->BufferFree(blocks, (capacity & 0x3fffffff) * sizeof(ContactPointInfo));
     }
     blocks = 0;
     capacityAndFlags = INT32_MIN;
@@ -3953,7 +3953,7 @@ void* bhkCharRigidBodyController_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141dcd470
 namespace ns_bhkCharRigidBodyControllerCinfo_scalar_deleting_dtor {
 // A rigid body controller setup with two vtables.  src: RTTI
-struct RigidBodyControllerCinfo {
+struct bhkCharRigidBodyControllerCinfo {
     void* vtbl;             // 0x000
     unsigned char pad008[0x98];  // 0x008
     void* vtblA0;           // 0x0a0
@@ -3961,14 +3961,14 @@ struct RigidBodyControllerCinfo {
 
 extern "C" void* bhkCharRigidBodyControllerCinfo_vftable;  // ??_7bhkCharRigidBodyControllerCinfo@@6B@
 extern "C" void* hkBaseObject_vftable;  // ??_7hkBaseObject@@6B@
-extern "C" void bhkCharacterControllerCinfo_dtor(RigidBodyControllerCinfo* self);
+extern "C" void bhkCharacterControllerCinfo_dtor(bhkCharRigidBodyControllerCinfo* self);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(void* once, void* state);
 extern "C" void MemoryManager_Deallocate(void* manager, void* memory, bool zero);
 
 // Scalar deleting destructor of the controller setup.  src: RTTI
-void* bhkCharRigidBodyControllerCinfo_scalar_deleting_dtor(RigidBodyControllerCinfo* self, unsigned int flags)
+void* bhkCharRigidBodyControllerCinfo_scalar_deleting_dtor(bhkCharRigidBodyControllerCinfo* self, unsigned int flags)
 {
     self->vtbl = &bhkCharRigidBodyControllerCinfo_vftable;
     self->vtblA0 = &hkBaseObject_vftable;
@@ -4086,7 +4086,7 @@ void* hknpCharacterRigidBodyListener::hknpCharacterRigidBodyListener_scalar_dele
 // @f4 0x141dcd610
 namespace ns_BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd {
 struct Object;
-struct Object2;
+struct HandleBumpedCharacterCmd;
 struct Object3;
 
 struct Object
@@ -4097,7 +4097,7 @@ struct Object
     uint8_t m10;
 };
 
-struct Object2
+struct HandleBumpedCharacterCmd
 {
     __m128 m0;
     __m128 m10;
@@ -4122,7 +4122,7 @@ struct StackObj20
 extern unsigned char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 
-uint32_t BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(Object* aValue, Object2* apArg1)
+uint32_t BSTArray_Add_bhkCharRigidBodyManager_HandleBumpedCharacterCmd(Object* aValue, HandleBumpedCharacterCmd* apArg1)
 {
     StackObj20 tmp;
     uint32_t value = aValue->m8;
@@ -4253,13 +4253,13 @@ const hknpBody* bhkCharacterRigidBody::GetSimulatedBody() const
 
 // @f4 0x141dcd7b0
 namespace ns_bhkCharacterRigidBody_GethkLinearVelocity {
-struct Object;
+struct bhkCharacterRigidBody;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct bhkCharacterRigidBody
 {
     uint8_t pad0[0x10];
     Object2* __restrict m10; // +0x10
@@ -4299,7 +4299,7 @@ extern uint8_t g_vectorfConstants_2_m128_f32_0[];
 void hknpThreadSafetyCheck_acquireReadAccess(void*);
 void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
-void* bhkCharacterRigidBody_GethkLinearVelocity(Object* apArg1)
+void* bhkCharacterRigidBody_GethkLinearVelocity(bhkCharacterRigidBody* apArg1)
 {
     if ((&apArg1->m10)[0])
     {
@@ -4403,19 +4403,19 @@ struct bhkWorldBody {
 
 void hknpCharacterRigidBody_setPosition(bhkWorldBody* body, const hkTransform& transform) throw();  // writes the transform into the table
 
-struct bhkWorldBodyHolder {
+struct bhkCharacterRigidBody {
     void bhkCharacterRigidBody_SetPosition(const hkTransform& transform);
 
     void* vtable;        // 00
     void* owner;         // 08
-    bhkWorldBody* body;  // 10
+    bhkWorldBody* spCharRigidObject;  // 10
 };
 
 // src: reasoned; no name is known, so the placeholder stays.
 // Moves the held body to a new transform under the world's write lock and tells the world it moved.
-void bhkWorldBodyHolder::bhkCharacterRigidBody_SetPosition(const hkTransform& transform)
+void bhkCharacterRigidBody::bhkCharacterRigidBody_SetPosition(const hkTransform& transform)
 {
-    bhkWorldBody* body = this->body;
+    bhkWorldBody* body = this->spCharRigidObject;
     if (body) {
         bhkWorldLockScope lock(body->world);
         hknpCharacterRigidBody_setPosition(body, transform);
@@ -4463,12 +4463,12 @@ int hknpCharacterRigidBodyListener_filterContactPoint()
 
 // @f4 0x141dcd9d0
 namespace ns_hknpBSCharacterRigidBody_getDeferredCommandsBuffer {
-struct Obj {
+struct hknpBSCharacterRigidBody {
     char m_pad_0x0[0xb0];
-    void* m_value;
+    void* pDeferredCommands;
 };
 
-void* hknpBSCharacterRigidBody_getDeferredCommandsBuffer(Obj* self) { return self->m_value; }
+void* hknpBSCharacterRigidBody_getDeferredCommandsBuffer(hknpBSCharacterRigidBody* self) { return self->pDeferredCommands; }
 }   // namespace ns_hknpBSCharacterRigidBody_getDeferredCommandsBuffer
 
 // @f4 0x141dcd9e0
@@ -4605,11 +4605,11 @@ void hknpBSCharacterRigidBody_setBodyId::set(int v)
 
 // @f4 0x141dcdab0
 namespace ns_bhkCharacterPointCollector_setCharBody {
-struct Record
+struct bhkCharacterPointCollector
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_hints;
     int unk0c;
     int unk10;
     int unk14;
@@ -4617,8 +4617,8 @@ struct Record
     int unk1c;
     int unk20;
     int unk24;
-    int unk28;
-    int unk2c;
+    int m_hits_m_size;
+    int m_hits_m_capacityAndFlags;
     int unk30;
     int unk34;
     int unk38;
@@ -4859,11 +4859,11 @@ struct Record
     int unk3e4;
     int unk3e8;
     int unk3ec;
-    int unk3f0;
+    int CharBodyId;
 };
-void bhkCharacterPointCollector_setCharBody(Record* record, int value)
+void bhkCharacterPointCollector_setCharBody(bhkCharacterPointCollector* record, int value)
 {
-    record->unk3f0 = value;
+    record->CharBodyId = value;
 }
 }   // namespace ns_bhkCharacterPointCollector_setCharBody
 

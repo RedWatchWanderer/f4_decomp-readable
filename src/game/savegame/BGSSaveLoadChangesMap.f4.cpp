@@ -31,13 +31,13 @@ struct Entry32 {
     void* ptr18;
 };
 
-struct Obj {
+struct BGSSaveLoadChangesMap {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unk18[0x10];
-    Entry32* entries;
+    Entry32* pTable;
     BSReadWriteLock lock30;
 };
 
@@ -47,11 +47,11 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* p);
 }
 
-void BGSSaveLoadChangesMap_RemoveAllChanges(Obj* self) {
+void BGSSaveLoadChangesMap_RemoveAllChanges(BGSSaveLoadChangesMap* self) {
     AutoWriteLock guard(&self->lock30);
-    Entry32* it = self->entries;
+    Entry32* it = self->pTable;
     if (it) {
-        uint32_t n = self->capacity;
+        uint32_t n = self->uiSize;
         while (n != 0) {
             --n;
             if (it->ptr18) {
@@ -66,38 +66,38 @@ void BGSSaveLoadChangesMap_RemoveAllChanges(Obj* self) {
             ++it;
         }
     } else {
-        self->capacity = 0;
+        self->uiSize = 0;
     }
-    uint32_t cap = self->capacity;
-    self->unk10 = cap;
-    self->unk14 = cap;
+    uint32_t cap = self->uiSize;
+    self->uiFree = cap;
+    self->uiLastFree = cap;
 }
 }   // namespace ns_BGSSaveLoadChangesMap_RemoveAllChanges
 
 // @f4 0x140cd80c0
 namespace ns_BGSSaveLoadChangesMap_HasChanges {
 // The two words a slot stores.
-struct SlotValue {
-    uint32_t first;     // 0x00
+struct BGSFormChanges {
+    uint32_t iChangeFlags;     // 0x00
     uint32_t unk04;
-    uint64_t second;    // 0x08
+    uint64_t UnloadedFormBuffer;    // 0x08
 };
 
 // One 32-byte bucket of the table; also the node of a collision chain.
 struct Slot {
     uint32_t key;               // 0x00
     uint32_t unk04;
-    SlotValue value;  // 0x08
+    BGSFormChanges value;  // 0x08
     Slot* next;       // 0x18
 };
 
-struct LockedTable {
+struct BGSSaveLoadChangesMap {
     uint8_t unk00[0xc];
-    uint32_t size;              // 0x0c
+    uint32_t uiSize;              // 0x0c
     uint8_t unk10[8];
-    Slot* end;        // 0x18
+    Slot* pTerminator;        // 0x18
     uint8_t unk20[8];
-    Slot* slots;      // 0x28
+    Slot* pTable;      // 0x28
     uint8_t lock[8];            // 0x30
 };
 
@@ -105,14 +105,14 @@ void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
-static inline bool Find(LockedTable* table, uint32_t key, SlotValue* value)
+static inline bool Find(BGSSaveLoadChangesMap* table, uint32_t key, BGSFormChanges* value)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
 
     Slot* found = 0;
-    if (table->slots) {
-        Slot* slot = &table->slots[hash & (table->size - 1)];
+    if (table->pTable) {
+        Slot* slot = &table->pTable[hash & (table->uiSize - 1)];
         if (slot && slot->next) {
             do {
                 if (slot->key == key) {
@@ -122,7 +122,7 @@ static inline bool Find(LockedTable* table, uint32_t key, SlotValue* value)
                 slot = slot->next;
                 if (!slot)
                     break;
-            } while (slot != table->end);
+            } while (slot != table->pTerminator);
         }
     }
 
@@ -138,10 +138,10 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool BGSSaveLoadChangesMap_HasChanges(LockedTable* table, uint32_t key)
+bool BGSSaveLoadChangesMap_HasChanges(BGSSaveLoadChangesMap* table, uint32_t key)
 {
     ReadGuard guard(table->lock);
-    SlotValue value;
+    BGSFormChanges value;
     return Find(table, key, &value);
 }
 }   // namespace ns_BGSSaveLoadChangesMap_HasChanges
@@ -149,13 +149,13 @@ bool BGSSaveLoadChangesMap_HasChanges(LockedTable* table, uint32_t key)
 // @f4 0x140cd8160
 namespace ns_BGSSaveLoadChangesMap_GetChanges {
 // The two words a slot stores.
-struct SlotValue {
-    uint32_t first;     // 0x00
+struct BGSFormChanges {
+    uint32_t iChangeFlags;     // 0x00
     uint32_t unk04;
-    uint64_t second;    // 0x08
+    uint64_t UnloadedFormBuffer;    // 0x08
 };
 
-struct LockedTable {
+struct BGSSaveLoadChangesMap {
     uint8_t unk00[8];
     uint8_t inner[0x28];
     uint8_t lock[8];            // 0x30
@@ -163,7 +163,7 @@ struct LockedTable {
 
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
-bool BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(void* inner, uint32_t* key, SlotValue* value);
+bool BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(void* inner, uint32_t* key, BGSFormChanges* value);
 
 struct ReadGuard {
     void* lock;
@@ -171,7 +171,7 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool BGSSaveLoadChangesMap_GetChanges(LockedTable* table, uint32_t key, SlotValue* value)
+bool BGSSaveLoadChangesMap_GetChanges(BGSSaveLoadChangesMap* table, uint32_t key, BGSFormChanges* value)
 {
     ReadGuard guard(table->lock);
     return BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(table->inner, &key, value);
@@ -262,27 +262,27 @@ uint32_t* BGSSaveLoadChangesMap_GetChangeFlags(LockedTable* table, uint32_t* __r
 // @f4 0x140cd8290
 namespace ns_BGSSaveLoadChangesMap_CheckChangeFlags {
 // The two words a slot stores.
-struct SlotValue {
-    uint32_t first;     // 0x00
+struct BGSFormChanges {
+    uint32_t iChangeFlags;     // 0x00
     uint32_t unk04;
-    uint64_t second;    // 0x08
+    uint64_t UnloadedFormBuffer;    // 0x08
 };
 
 // One 32-byte bucket of the table; also the node of a collision chain.
 struct Slot {
     uint32_t key;               // 0x00
     uint32_t unk04;
-    SlotValue value;  // 0x08
+    BGSFormChanges value;  // 0x08
     Slot* next;       // 0x18
 };
 
-struct LockedTable {
+struct BGSSaveLoadChangesMap {
     uint8_t unk00[0xc];
-    uint32_t size;              // 0x0c
+    uint32_t uiSize;              // 0x0c
     uint8_t unk10[8];
-    Slot* end;        // 0x18
+    Slot* pTerminator;        // 0x18
     uint8_t unk20[8];
-    Slot* slots;      // 0x28
+    Slot* pTable;      // 0x28
     uint8_t lock[8];            // 0x30
 };
 
@@ -290,14 +290,14 @@ void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
-static inline bool Find(LockedTable* table, uint32_t key, SlotValue* value)
+static inline bool Find(BGSSaveLoadChangesMap* table, uint32_t key, BGSFormChanges* value)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
 
     Slot* found = 0;
-    if (table->slots) {
-        Slot* slot = &table->slots[hash & (table->size - 1)];
+    if (table->pTable) {
+        Slot* slot = &table->pTable[hash & (table->uiSize - 1)];
         if (slot && slot->next) {
             do {
                 if (slot->key == key) {
@@ -307,7 +307,7 @@ static inline bool Find(LockedTable* table, uint32_t key, SlotValue* value)
                 slot = slot->next;
                 if (!slot)
                     break;
-            } while (slot != table->end);
+            } while (slot != table->pTerminator);
         }
     }
 
@@ -323,16 +323,16 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-struct Mask {
-    uint32_t bits;
+struct BGSChangeFlags {
+    uint32_t iFlags;
 };
 
-bool BGSSaveLoadChangesMap_CheckChangeFlags(LockedTable* table, uint32_t key, Mask mask)
+bool BGSSaveLoadChangesMap_CheckChangeFlags(BGSSaveLoadChangesMap* table, uint32_t key, BGSChangeFlags mask)
 {
     ReadGuard guard(table->lock);
-    SlotValue value;
+    BGSFormChanges value;
     if (Find(table, key, &value))
-        return (value.first & mask.bits) != 0;
+        return (value.iChangeFlags & mask.iFlags) != 0;
     return false;
 }
 }   // namespace ns_BGSSaveLoadChangesMap_CheckChangeFlags
@@ -937,24 +937,24 @@ bool BGSSaveLoadChangesMap::RemoveChangeFlags(unsigned aiFormID, BGSChangeFlags 
 namespace ns_BSTScatterTableKernel_SetAt_BGSFormChanges_NoOpPreviousValueFunctor {
 typedef uint32_t ScatterKey;
 
-struct ScatterSubVal {
+struct BGSUnloadedFormBuffer {
     uint64_t ptr;
-    ScatterSubVal() : ptr(0) {}
+    BGSUnloadedFormBuffer() : ptr(0) {}
 };
 
-struct ScatterVal {
+struct BGSFormChanges {
     uint32_t flags;
-    ScatterSubVal data;
-    ScatterVal() : flags(0), data() {}
-    ScatterVal(const ScatterVal& other) : flags(other.flags), data() { data = other.data; }
+    BGSUnloadedFormBuffer data;
+    BGSFormChanges() : flags(0), data() {}
+    BGSFormChanges(const BGSFormChanges& other) : flags(other.flags), data() { data = other.data; }
 };
 
 struct ScatterEntry {
     ScatterKey key;
     uint32_t pad04;
-    ScatterVal val;
+    BGSFormChanges val;
     ScatterEntry* next;
-    ScatterEntry(ScatterKey k, const ScatterVal& v, ScatterEntry* n)
+    ScatterEntry(ScatterKey k, const BGSFormChanges& v, ScatterEntry* n)
         : key(k), val(v), next(n) {}
 };
 
@@ -970,12 +970,12 @@ struct ScatterTable {
     uint32_t pad0c;
     ScatterEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const BGSFormChanges& val, void* functor);
 };
 
 // Inserts or updates a key-value entry in the scatter table, resolving bucket collisions.
 // src: PC_PDB_2019 0x140cd8f10
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const BGSFormChanges& val, void* functor) {
     (void)functor;
     bool inserted = false;
     if (entries) {

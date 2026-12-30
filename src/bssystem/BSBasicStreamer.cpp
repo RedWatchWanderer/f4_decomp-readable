@@ -30,20 +30,20 @@ inline MemoryManager* GetMemoryManager()
 void* ScrapHeap_Allocate(ScrapHeap* heap, uint32_t size, uint32_t alignment);
 
 // Buffer allocated from the thread's scrap heap.
-struct ScrapBuffer
+struct ScrapAllocator
 {
-    void* data;
-    uint32_t size;  // 0x08
+    void* BufferA;
+    uint32_t uiSize;  // 0x08
 
     void BSStreamer_ScrapAllocator_Allocate();
 };
 
 // Allocates the buffer's block (8-byte aligned) from the scrap heap, setting the heap up first if needed.
-void ScrapBuffer::BSStreamer_ScrapAllocator_Allocate()
+void ScrapAllocator::BSStreamer_ScrapAllocator_Allocate()
 {
     MemoryManager* manager = GetMemoryManager();
-    uint32_t count = size;
-    data = ScrapHeap_Allocate(manager->MemoryManager_GetThreadScrapHeap(), count, 8);
+    uint32_t count = uiSize;
+    BufferA = ScrapHeap_Allocate(manager->MemoryManager_GetThreadScrapHeap(), count, 8);
 }
 }   // namespace ns_BSStreamer_ScrapAllocator_Allocate
 
@@ -55,19 +55,19 @@ extern "C" void ScrapHeap_Deallocate(void* self, void* ptr);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* ptr;
+struct ScrapAllocator {
+    void* BufferA;
 };
 
-extern "C" void BSStreamer_ScrapAllocator_Free(Cls* self)
+extern "C" void BSStreamer_ScrapAllocator_Free(ScrapAllocator* self)
 {
-    if (self->ptr == nullptr) {
+    if (self->BufferA == nullptr) {
         return;
     }
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* p = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    ScrapHeap_Deallocate(p, self->ptr);
+    ScrapHeap_Deallocate(p, self->BufferA);
 }
 }   // namespace ns_BSStreamer_ScrapAllocator_Free

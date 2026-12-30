@@ -26,43 +26,43 @@
 
 // @f4 0x141a745f0
 namespace ns_hknpRagdollMotorController_ctor {
-struct Object
+struct hknpRagdollMotorController
 {
 	void** pVtable;
 	char pad08[0x38];
-	unsigned char uiValue;
+	unsigned char m_motorsEnabled;
 };
 extern void* hknpRagdollMotorController_vftable[];
-void hknpRagdollController_ctor(Object* apThis);
+void hknpRagdollController_ctor(hknpRagdollMotorController* apThis);
 
-Object* hknpRagdollMotorController_ctor(Object* apThis)
+hknpRagdollMotorController* hknpRagdollMotorController_ctor(hknpRagdollMotorController* apThis)
 {
 	hknpRagdollController_ctor(apThis);
 	apThis->pVtable = hknpRagdollMotorController_vftable;
-	apThis->uiValue = 1;
+	apThis->m_motorsEnabled = 1;
 	return apThis;
 }
 }   // namespace ns_hknpRagdollMotorController_ctor
 
 // @f4 0x141a74620
 namespace ns_hknpRagdollMotorController_dtor {
-struct Object
+struct hknpRagdollMotorController
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
+	unsigned int m_strength;
 	char pad1c[0x24];
-	unsigned char u40;
+	unsigned char m_motorsEnabled;
 };
 extern void* hknpRagdollMotorController_vftable[];
-void hknpRagdollMotorController_updateMotors(Object* apThis);
-void hknpRagdollController_dtor(Object* apThis);
+void hknpRagdollMotorController_updateMotors(hknpRagdollMotorController* apThis);
+void hknpRagdollController_dtor(hknpRagdollMotorController* apThis);
 
-void hknpRagdollMotorController_dtor(Object* apThis)
+void hknpRagdollMotorController_dtor(hknpRagdollMotorController* apThis)
 {
-	apThis->u18 = 0;
+	apThis->m_strength = 0;
 	apThis->pVtable = hknpRagdollMotorController_vftable;
-	apThis->u40 = 1;
+	apThis->m_motorsEnabled = 1;
 	hknpRagdollMotorController_updateMotors(apThis);
 	hknpRagdollController_dtor(apThis);
 }

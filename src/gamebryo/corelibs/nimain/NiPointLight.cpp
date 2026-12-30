@@ -14,26 +14,26 @@
 namespace ns_NiPointLight_CopyMembers {
 extern "C" void NiLight_CopyMembers(void* self, void* other);
 
-struct Object {
+struct NiPointLight {
     uint8_t unk00[0x170];
-    uint32_t unk170;
-    uint32_t unk174;
-    uint32_t unk178;
+    uint32_t m_fAtten0;
+    uint32_t m_fAtten1;
+    uint32_t m_fAtten2;
 };
 
-extern "C" void NiPointLight_CopyMembers(Object* self, Object* other)
+extern "C" void NiPointLight_CopyMembers(NiPointLight* self, NiPointLight* other)
 {
     NiLight_CopyMembers(self, other);
-    other->unk170 = self->unk170;
-    other->unk174 = self->unk174;
-    other->unk178 = self->unk178;
+    other->m_fAtten0 = self->m_fAtten0;
+    other->m_fAtten1 = self->m_fAtten1;
+    other->m_fAtten2 = self->m_fAtten2;
 }
 }   // namespace ns_NiPointLight_CopyMembers
 
 // @f4 0x141ba8520
 namespace ns_NiPointLight_LoadBinary {
 // The scene-side accumulator stored in the lighting context at +0x398.  src: RTTI (vtable, count at +0x08)
-struct LightCollector
+struct NiBinaryStream
 {
     virtual void Slot00() = 0;
     virtual void Slot01() = 0;
@@ -42,7 +42,7 @@ struct LightCollector
     virtual void Slot04() = 0;
     virtual uint64_t Add(const void* value, uint32_t byteSize) = 0;
 
-    uint64_t count;                                  // +0x08
+    uint64_t m_uiAbsoluteCurrentPos;                                  // +0x08
 };
 
 // The point-light object; only the three trailing parameters are needed here.  src: RTTI
@@ -100,7 +100,7 @@ struct NiPointLight
 };
 
 // The lighting context passed by the caller.  src: reasoned name (member at +0x398)
-struct LightingContext
+struct NiStream
 {
     uint64_t unk000;
     uint64_t unk008;
@@ -161,7 +161,7 @@ struct LightingContext
     uint64_t unk1C0;
     uint64_t unk1C8;
     uint64_t unk1D0;
-    uint64_t unk1D8;
+    uint64_t m_kGroups_ExtendedBuffer_Core_Buffer;
     uint64_t unk1E0;
     uint64_t unk1E8;
     uint64_t unk1F0;
@@ -200,43 +200,43 @@ struct LightingContext
     uint64_t unk2F8;
     uint64_t unk300;
     uint64_t unk308;
-    uint64_t unk310;
+    uint64_t m_pkSearchPath;
     uint64_t unk318;
-    uint64_t unk320;
+    uint64_t m_kObjects_m_pBase;
     uint64_t unk328;
     uint64_t unk330;
     uint64_t unk338;
-    uint64_t unk340;
+    uint64_t m_kObjectSizes_m_pBase;
     uint64_t unk348;
     uint64_t unk350;
     uint64_t unk358;
-    uint64_t unk360;
+    uint64_t m_kTopObjects_m_pBase;
     uint64_t unk368;
     uint64_t unk370;
     uint64_t unk378;
-    uint64_t unk380;
+    uint64_t m_kFixedStrings_m_pBase;
     uint64_t unk388;
     uint64_t unk390;
-    LightCollector* collector;                       // +0x398
+    NiBinaryStream* m_pkIstr;                       // +0x398
 };
 
-extern "C" void NiLight_LoadBinary(NiPointLight* light, LightingContext* context);
+extern "C" void NiLight_LoadBinary(NiPointLight* light, NiStream* context);
 
 // Appends the point light's parameters to the scene accumulator.  src: reasoned name (NiPointLight vtable slot 27)
-void NiPointLight_AppendParameters(NiPointLight* self, LightingContext* context)
+void NiPointLight_AppendParameters(NiPointLight* self, NiStream* context)
 {
     NiLight_LoadBinary(self, context);
     {
-        LightCollector* collector = context->collector;
-        collector->count += collector->Add(&self->m_fAtten0, 4);
+        NiBinaryStream* collector = context->m_pkIstr;
+        collector->m_uiAbsoluteCurrentPos += collector->Add(&self->m_fAtten0, 4);
     }
     {
-        LightCollector* collector = context->collector;
-        collector->count += collector->Add(&self->m_fAtten1, 4);
+        NiBinaryStream* collector = context->m_pkIstr;
+        collector->m_uiAbsoluteCurrentPos += collector->Add(&self->m_fAtten1, 4);
     }
     {
-        LightCollector* collector = context->collector;
-        collector->count += collector->Add(&self->m_fAtten2, 4);
+        NiBinaryStream* collector = context->m_pkIstr;
+        collector->m_uiAbsoluteCurrentPos += collector->Add(&self->m_fAtten2, 4);
     }
 }
 }   // namespace ns_NiPointLight_LoadBinary
@@ -457,24 +457,24 @@ NiPointLight* NiPointLight_CreateObject()
 
 // @f4 0x141ba87c0
 namespace ns_NiPointLight_ctor {
-struct Object
+struct NiPointLight
 {
 	void** pVtable;
 	char pad08[0x168];
-	unsigned int u170;
-	unsigned int u174;
-	unsigned int u178;
+	unsigned int m_fAtten0;
+	unsigned int m_fAtten1;
+	unsigned int m_fAtten2;
 };
 extern void* NiPointLight_vftable[];
-void NiLight_ctor(Object* apThis);
+void NiLight_ctor(NiPointLight* apThis);
 
-Object* NiPointLight_ctor(Object* apThis)
+NiPointLight* NiPointLight_ctor(NiPointLight* apThis)
 {
 	NiLight_ctor(apThis);
 	apThis->pVtable = NiPointLight_vftable;
-	apThis->u170 = 0;
-	apThis->u174 = 0x3f800000;
-	apThis->u178 = 0x40000000;
+	apThis->m_fAtten0 = 0;
+	apThis->m_fAtten1 = 0x3f800000;
+	apThis->m_fAtten2 = 0x40000000;
 	return apThis;
 }
 }   // namespace ns_NiPointLight_ctor

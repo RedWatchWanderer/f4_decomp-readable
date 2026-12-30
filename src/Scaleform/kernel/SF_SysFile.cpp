@@ -77,14 +77,14 @@ extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Scaleform_DelegatedFile_scalar_deleting_dtor_Struct
+struct DelegatedFile
 {
     uint64_t unk00;
     uint64_t unk08;
     void* unk10;
 };
 
-extern "C" Scaleform_DelegatedFile_scalar_deleting_dtor_Struct* Scaleform_DelegatedFile_scalar_deleting_dtor(Scaleform_DelegatedFile_scalar_deleting_dtor_Struct* self, uint32_t flags)
+extern "C" DelegatedFile* Scaleform_DelegatedFile_scalar_deleting_dtor(DelegatedFile* self, uint32_t flags)
 {
     void* ptr = self->unk10;
     if (ptr != nullptr) {
@@ -108,14 +108,14 @@ extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Scaleform_DelegatedFile_scalar_deleting_dtor_Struct
+struct SysFile
 {
     uint64_t unk00;
     uint64_t unk08;
     void* unk10;
 };
 
-extern "C" Scaleform_DelegatedFile_scalar_deleting_dtor_Struct* Scaleform_SysFile_scalar_deleting_dtor(Scaleform_DelegatedFile_scalar_deleting_dtor_Struct* self, uint32_t flags)
+extern "C" SysFile* Scaleform_SysFile_scalar_deleting_dtor(SysFile* self, uint32_t flags)
 {
     void* ptr = self->unk10;
     if (ptr != nullptr) {
@@ -139,11 +139,11 @@ extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_UnopenedFile_vftable;
 
-struct Cls {
+struct UnopenedFile {
     void* vtable;
 };
 
-extern "C" Cls* Scaleform_UnopenedFile_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" UnopenedFile* Scaleform_UnopenedFile_scalar_deleting_dtor(UnopenedFile* self, uint32_t flags)
 {
     self->vtable = &Scaleform_UnopenedFile_vftable;
     Scaleform_RefCountImplCore_dtor(self);
@@ -162,7 +162,7 @@ extern "C" Cls* Scaleform_UnopenedFile_scalar_deleting_dtor(Cls* self, uint32_t 
 namespace ns_Scaleform_DelegatedFile_BytesAvailable {
 // Scaleform_DelegatedFile_BytesAvailable: calls virtual function 12 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class File {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -179,15 +179,15 @@ public:
     virtual void Unk0C();  // 60
 };
 
-struct Object {
+struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    File* inner;  // 10
 
     void Scaleform_DelegatedFile_BytesAvailable();
 };
 
-void Object::Scaleform_DelegatedFile_BytesAvailable()
+void DelegatedFile::Scaleform_DelegatedFile_BytesAvailable()
 {
     inner->Unk0C();
 }
@@ -199,7 +199,7 @@ int Scaleform_UnopenedFile_BytesAvailable() { return 0; }
 
 // @f4 0x14235ea00
 namespace ns_Scaleform_DelegatedFile_ChangeSize {
-struct Base {
+struct File {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -219,12 +219,12 @@ struct Base {
     virtual void a16();
     virtual void target();
 };
-struct Obj {
+struct DelegatedFile {
     char m_pad[0x10];
-    Base* m_obj;
+    File* m_obj;
 };
 
-void Scaleform_DelegatedFile_ChangeSize(Obj* self) { self->m_obj->target(); }
+void Scaleform_DelegatedFile_ChangeSize(DelegatedFile* self) { self->m_obj->target(); }
 }   // namespace ns_Scaleform_DelegatedFile_ChangeSize
 
 // @f4 0x14235ea10
@@ -403,7 +403,7 @@ bool Scaleform_UnopenedFile_CloseCancel()
 
 // @f4 0x14235eae0
 namespace ns_Scaleform_DelegatedFile_CopyFromStream {
-struct Base {
+struct File {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -424,12 +424,12 @@ struct Base {
     virtual void a17();
     virtual void target();
 };
-struct Obj {
+struct DelegatedFile {
     char m_pad[0x10];
-    Base* m_obj;
+    File* pFile;
 };
 
-void Scaleform_DelegatedFile_CopyFromStream(Obj* self) { self->m_obj->target(); }
+void Scaleform_DelegatedFile_CopyFromStream(DelegatedFile* self) { self->pFile->target(); }
 }   // namespace ns_Scaleform_DelegatedFile_CopyFromStream
 
 // @f4 0x14235eaf0
@@ -442,7 +442,7 @@ int Scaleform_UnopenedFile_CopyFromStream()
 namespace ns_Scaleform_DelegatedFile_Flush {
 // Scaleform_DelegatedFile_Flush: calls virtual function 13 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class File {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -460,15 +460,15 @@ public:
     virtual void Unk0D();  // 68
 };
 
-struct Object {
+struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    File* inner;  // 10
 
     void Scaleform_DelegatedFile_Flush();
 };
 
-void Object::Scaleform_DelegatedFile_Flush()
+void DelegatedFile::Scaleform_DelegatedFile_Flush()
 {
     inner->Unk0D();
 }
@@ -485,7 +485,7 @@ bool Scaleform_UnopenedFile_Flush()
 namespace ns_Scaleform_DelegatedFile_GetErrorCode {
 // Scaleform_DelegatedFile_GetErrorCode: calls virtual function 8 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class File {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -498,15 +498,15 @@ public:
     virtual void Unk08();  // 40
 };
 
-struct Object {
+struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    File* inner;  // 10
 
     void Scaleform_DelegatedFile_GetErrorCode();
 };
 
-void Object::Scaleform_DelegatedFile_GetErrorCode()
+void DelegatedFile::Scaleform_DelegatedFile_GetErrorCode()
 {
     inner->Unk08();
 }
@@ -551,21 +551,21 @@ int Scaleform_UnopenedFile_GetErrorCode()
 namespace ns_Scaleform_DelegatedFile_GetFilePath {
 // Scaleform_DelegatedFile_GetFilePath: calls virtual function 1 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class File {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
 };
 
-struct Object {
+struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    File* inner;  // 10
 
     void Scaleform_DelegatedFile_GetFilePath();
 };
 
-void Object::Scaleform_DelegatedFile_GetFilePath()
+void DelegatedFile::Scaleform_DelegatedFile_GetFilePath()
 {
     inner->Unk01();
 }
@@ -582,22 +582,22 @@ int Scaleform_UnopenedFile_GetLength() { return 0; }
 // @f4 0x14235eb90
 namespace ns_Scaleform_DelegatedFile_IsValid {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct File {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual bool Check() = 0;  // vtable +0x10
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct DelegatedFile {
     char unknown000[0x10];
-    Part* part;
+    File* part;
 
     bool Scaleform_DelegatedFile_IsValid() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::Scaleform_DelegatedFile_IsValid() const
+bool DelegatedFile::Scaleform_DelegatedFile_IsValid() const
 {
     return part && part->Check();
 }
@@ -606,22 +606,22 @@ bool Owner::Scaleform_DelegatedFile_IsValid() const
 // @f4 0x14235ebc0
 namespace ns_Scaleform_SysFile_IsValid {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct File {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual bool Check() = 0;  // vtable +0x10
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct SysFile {
     char unknown000[0x10];
-    Part* part;
+    File* part;
 
     bool Scaleform_SysFile_IsValid() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::Scaleform_SysFile_IsValid() const
+bool SysFile::Scaleform_SysFile_IsValid() const
 {
     return part && part->Check();
 }
@@ -638,7 +638,7 @@ bool Scaleform_UnopenedFile_IsValid()
 namespace ns_Scaleform_DelegatedFile_IsWritable {
 // Scaleform_DelegatedFile_IsWritable: calls virtual function 3 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class File {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -646,15 +646,15 @@ public:
     virtual void Unk03();  // 18
 };
 
-struct Object {
+struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    File* inner;  // 10
 
     void Scaleform_DelegatedFile_IsWritable();
 };
 
-void Object::Scaleform_DelegatedFile_IsWritable()
+void DelegatedFile::Scaleform_DelegatedFile_IsWritable()
 {
     inner->Unk03();
 }
@@ -675,7 +675,7 @@ int Scaleform_UnopenedFile_LGetLength() { return 0; }
 namespace ns_Scaleform_DelegatedFile_LSeek {
 // Scaleform_DelegatedFile_LSeek: calls virtual function 15 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class File {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -695,15 +695,15 @@ public:
     virtual void Unk0F();  // 78
 };
 
-struct Object {
+struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    File* inner;  // 10
 
     void Scaleform_DelegatedFile_LSeek();
 };
 
-void Object::Scaleform_DelegatedFile_LSeek()
+void DelegatedFile::Scaleform_DelegatedFile_LSeek()
 {
     inner->Unk0F();
 }
@@ -720,7 +720,7 @@ int64_t Scaleform_UnopenedFile_LSeek(void)
 namespace ns_Scaleform_DelegatedFile_LTell {
 // Scaleform_DelegatedFile_LTell: calls virtual function 5 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class File {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -730,15 +730,15 @@ public:
     virtual void Unk05();  // 28
 };
 
-struct Object {
+struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    File* inner;  // 10
 
     void Scaleform_DelegatedFile_LTell();
 };
 
-void Object::Scaleform_DelegatedFile_LTell()
+void DelegatedFile::Scaleform_DelegatedFile_LTell()
 {
     inner->Unk05();
 }
@@ -787,43 +787,43 @@ public:
 };
 
 // A loaded object: slot 2 reports whether it is usable.
-class Loaded {
+class File {
 public:
     virtual void v00();
     virtual void v01();
     virtual bool IsValid();
 };
 
-Loaded* Scaleform_FileFILEOpen(void* source, uint32_t flags, int mode);
-void Scaleform_RefCountImpl_Release(Loaded* object);
-Loaded* Scaleform_BufferedFile_ctor_File(void* memory, Loaded* inner);
+File* Scaleform_FileFILEOpen(void* source, uint32_t flags, int mode);
+void Scaleform_RefCountImpl_Release(File* object);
+File* Scaleform_BufferedFile_ctor_File(void* memory, File* inner);
 
-struct Loader {
+struct SysFile {
     uint8_t pad[0x10];
-    Loaded* object;
+    File* pFile;
 
-    void Set(Loaded* value)
+    void Set(File* value)
     {
-        if (object)
-            Scaleform_RefCountImpl_Release(object);
-        object = value;
+        if (pFile)
+            Scaleform_RefCountImpl_Release(pFile);
+        pFile = value;
     }
 };
 
 // Loads the object; with flag 0x20 the result is wrapped in a 0x38-byte holder. On failure an empty
 // placeholder is stored and false returned.
-bool Scaleform_SysFile_Open(Loader* self, void* source, uint32_t flags, int mode)
+bool Scaleform_SysFile_Open(SysFile* self, void* source, uint32_t flags, int mode)
 {
     self->Set(Scaleform_FileFILEOpen(source, flags, mode));
-    if (self->object && self->object->IsValid()) {
+    if (self->pFile && self->pFile->IsValid()) {
         if (flags & 0x20) {
             void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x38, 0);
-            self->Set(memory ? Scaleform_BufferedFile_ctor_File(memory, self->object) : 0);
+            self->Set(memory ? Scaleform_BufferedFile_ctor_File(memory, self->pFile) : 0);
         }
         return true;
     }
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x10, 0);
-    self->Set(memory ? (Loaded*)new (memory) EmptyRefCounted : 0);
+    self->Set(memory ? (File*)new (memory) EmptyRefCounted : 0);
     return false;
 }
 }   // namespace ns_Scaleform_SysFile_Open
@@ -838,7 +838,7 @@ int Scaleform_UnopenedFile_Read()
 namespace ns_Scaleform_DelegatedFile_Seek {
 // Scaleform_DelegatedFile_Seek: calls virtual function 14 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class File {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -857,15 +857,15 @@ public:
     virtual void Unk0E();  // 70
 };
 
-struct Object {
+struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    File* inner;  // 10
 
     void Scaleform_DelegatedFile_Seek();
 };
 
-void Object::Scaleform_DelegatedFile_Seek()
+void DelegatedFile::Scaleform_DelegatedFile_Seek()
 {
     inner->Unk0E();
 }
@@ -882,7 +882,7 @@ int32_t Scaleform_UnopenedFile_Seek()
 namespace ns_Scaleform_DelegatedFile_SkipBytes {
 // Scaleform_DelegatedFile_SkipBytes: calls virtual function 11 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class File {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -898,15 +898,15 @@ public:
     virtual void Unk0B();  // 58
 };
 
-struct Object {
+struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    File* inner;  // 10
 
     void Scaleform_DelegatedFile_SkipBytes();
 };
 
-void Object::Scaleform_DelegatedFile_SkipBytes()
+void DelegatedFile::Scaleform_DelegatedFile_SkipBytes()
 {
     inner->Unk0B();
 }
@@ -920,7 +920,7 @@ int Scaleform_UnopenedFile_SkipBytes() { return 0; }
 namespace ns_Scaleform_DelegatedFile_Tell {
 // Scaleform_DelegatedFile_Tell: calls virtual function 4 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class File {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -929,15 +929,15 @@ public:
     virtual void Unk04();  // 20
 };
 
-struct Object {
+struct DelegatedFile {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    File* inner;  // 10
 
     void Scaleform_DelegatedFile_Tell();
 };
 
-void Object::Scaleform_DelegatedFile_Tell()
+void DelegatedFile::Scaleform_DelegatedFile_Tell()
 {
     inner->Unk04();
 }

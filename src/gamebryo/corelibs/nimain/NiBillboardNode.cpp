@@ -81,13 +81,13 @@ NiBillboardNode* NiBillboardNode::NiBillboardNode_CreateClone(NiCloningProcess& 
 
 // @f4 0x141bb7990
 namespace ns_NiBillboardNode_CopyMembers {
-struct Object;
+struct NiBillboardNode;
 struct Arg1;
 
-struct Object
+struct NiBillboardNode
 {
 	char pad00[0x140];
-	unsigned short u140;
+	unsigned short m_uFlags;
 };
 
 struct Arg1
@@ -98,10 +98,10 @@ struct Arg1
 
 void NiNode_CopyMembers();
 
-void NiBillboardNode_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiBillboardNode_CopyMembers(NiBillboardNode* apThis, Arg1* apArg1)
 {
 	NiNode_CopyMembers();
-	unsigned short u1402 = apThis->u140;
+	unsigned short u1402 = apThis->m_uFlags;
 	apArg1->u140 = (unsigned short)u1402;
 }
 }   // namespace ns_NiBillboardNode_CopyMembers
@@ -449,24 +449,24 @@ void NiBillboardNode::UpdateWorldData(NiUpdateData* apData)
 
 // @f4 0x141bb8e20
 namespace ns_NiBillboardNode_OnVisible {
-struct Arg1;
+struct NiCullingProcess;
 
-struct Arg1
+struct NiCullingProcess
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
+	unsigned __int64 m_pkCamera;
 	char pad20[0xfc];
-	unsigned char u11c;
+	unsigned char m_bCameraRelatedUpdates;
 };
 
 void NiBillboardNode_RotateToCamera(unsigned __int64, unsigned __int64);
-void NiNode_OnVisible(unsigned __int64, Arg1*);
+void NiNode_OnVisible(unsigned __int64, NiCullingProcess*);
 
-void NiBillboardNode_OnVisible(unsigned __int64 auiArg0, Arg1* apArg1)
+void NiBillboardNode_OnVisible(unsigned __int64 auiArg0, NiCullingProcess* apArg1)
 {
-	if (apArg1->u11c)
+	if (apArg1->m_bCameraRelatedUpdates)
 	{
-	NiBillboardNode_RotateToCamera(auiArg0, apArg1->u18);
+	NiBillboardNode_RotateToCamera(auiArg0, apArg1->m_pkCamera);
 	}
 	NiNode_OnVisible(auiArg0, apArg1);
 }
@@ -542,7 +542,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiBillboardNode>>(NiBinaryStream& str
 
 // @f4 0x141bb8eb0
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode {
-struct SubObject
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -550,34 +550,34 @@ struct SubObject
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t unknown028(uint64_t value, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x398];
-    SubObject* unknown398;
+    NiBinaryStream* m_pkIstr;
 };
 
-void NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode(Object* object, uint64_t value)
+void NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode(NiStream* object, uint64_t value)
 {
-    SubObject* subObject = object->unknown398;
+    NiBinaryStream* subObject = object->m_pkIstr;
     uint64_t result = subObject->unknown028(value, 2);
-    subObject->total += result;
+    subObject->m_uiAbsoluteCurrentPos += result;
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode
 
 // @f4 0x141bb8ee0
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiBillboardNode {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveBinary_NiTFlags_unsigned_short_NiBillboardNode(Object* object, void* context)
+void NiStreamSaveBinary_NiTFlags_unsigned_short_NiBillboardNode(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 2);
     vo->total += value;
 }

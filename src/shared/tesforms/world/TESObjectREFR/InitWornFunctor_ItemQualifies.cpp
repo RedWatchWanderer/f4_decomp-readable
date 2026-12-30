@@ -14,18 +14,18 @@ public:
 };
 
 // One 0x58-byte biped object; only its item (reasoned).
-struct BIPED_OBJECT {
-    void* pItem;                          // 0x00
+struct BIPOBJECT {
+    void* Parent_pObject;                          // 0x00
     char acUnknown08[0x50];
 };
 
 // src: PC_PDB_2019 (class key); only what this function needs
 class BipedAnim {
 public:
-    BIPED_OBJECT* GetObject(int aiIndex) { return &aObjects[aiIndex]; }
+    BIPOBJECT* GetObject(int aiIndex) { return &aObjects[aiIndex]; }
 
     char acUnknown00[0x10];
-    BIPED_OBJECT aObjects[1];             // 0x10
+    BIPOBJECT aObjects[1];             // 0x10
 };
 
 extern int weaponToBipedObject[];       // the biped object of each weapon equip index
@@ -68,8 +68,8 @@ bool InitWornFunctor::ItemQualifies(const BGSInventoryItem& arItem)
             bool bSlotTaken = false;
             if (arItem.pObject->cFormType == kFormType_WEAP && rspBipedAnim.pPtr) {
                 signed char cIndex = static_cast<TESObjectWEAP*>(arItem.pObject)->cEquipIndex;
-                BIPED_OBJECT* pObject = rspBipedAnim.pPtr->GetObject(weaponToBipedObject[cIndex]);
-                bSlotTaken = (pObject && pObject->pItem) || cIndex == 8;
+                BIPOBJECT* pObject = rspBipedAnim.pPtr->GetObject(weaponToBipedObject[cIndex]);
+                bSlotTaken = (pObject && pObject->Parent_pObject) || cIndex == 8;
             }
             if (!bSlotTaken && arItem.HasExtra(kExtraFavorite))
                 bQualifies = true;

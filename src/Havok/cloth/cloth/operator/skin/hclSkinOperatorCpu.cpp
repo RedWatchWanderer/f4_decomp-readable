@@ -126,34 +126,34 @@ void hclSkinOperator::getBufferUsage(hclBufferUsageTracker& tracker) const
 
 // @f4 0x141e36d80
 namespace ns_hclSkinOperator_getTransformSetUsage {
-struct Owner
+struct hclSkinOperator
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name;
     uint64_t unk18;
-    uint8_t* codes;
-    int count;
-    uint32_t unk2c;
-    uint64_t unk30;
+    uint8_t* m_boneInfluences_m_data;
+    int m_boneInfluences_m_size;
+    uint32_t m_boneInfluences_m_capacityAndFlags;
+    uint64_t m_boneInfluenceStartPerVertex_m_data;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_boneFromSkinMeshTransforms_m_data;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_usedBoneGroupIds_m_data;
     uint64_t unk58;
     uint64_t unk60;
-    uint32_t unk68;
-    uint32_t unk6c;
+    uint32_t m_outputBufferIndex;
+    uint32_t m_transformSetIndex;
 };
 
 void hclTransformSetUsageTracker_flagTransformRead(void* context, uint32_t value, uint32_t code, uint8_t flag);
 
-void hclSkinOperator_getTransformSetUsage(Owner* owner, void* context)
+void hclSkinOperator_getTransformSetUsage(hclSkinOperator* owner, void* context)
 {
-    for (int index = 0; index < owner->count; ++index)
+    for (int index = 0; index < owner->m_boneInfluences_m_size; ++index)
     {
-        uint8_t code = owner->codes[index * 2];
-        hclTransformSetUsageTracker_flagTransformRead(context, owner->unk6c, code, 0);
+        uint8_t code = owner->m_boneInfluences_m_data[index * 2];
+        hclTransformSetUsageTracker_flagTransformRead(context, owner->m_transformSetIndex, code, 0);
     }
 }
 }   // namespace ns_hclSkinOperator_getTransformSetUsage
@@ -721,18 +721,18 @@ struct hkMemoryRouter {
     hkLifoAllocator m_stack;
 };
 
-struct Elem { uint64_t d[4]; };
+struct hclDualQuaternion { uint64_t d[4]; };
 
-Elem* hkAllocateStack_hclDualQuaternion(int numElems) {
+hclDualQuaternion* hkAllocateStack_hclDualQuaternion(int numElems) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((numElems * (int)sizeof(hclDualQuaternion)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
-        return (Elem*)cur;
+        return (hclDualQuaternion*)cur;
     }
-    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (hclDualQuaternion*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hclDualQuaternion
 
@@ -933,23 +933,23 @@ struct Member20
 	char data[0x110];
 };
 
-struct Member130
+struct hclBuffer
 {
 	char data[0x8];
 };
 
-struct Object
+struct hclSkinningParameters
 {
 	char pad00[0x20];
-	Member20 k20;
-	Member130 k130;
+	Member20 m_bufferIn;
+	hclBuffer m_bufferOut;
 };
 void hclBuffer_ctor(void* apThis);
 
-Object* hclSkinningParameters_ctor(Object* apThis)
+hclSkinningParameters* hclSkinningParameters_ctor(hclSkinningParameters* apThis)
 {
-	hclBuffer_ctor(&apThis->k20);
-	hclBuffer_ctor(&apThis->k130);
+	hclBuffer_ctor(&apThis->m_bufferIn);
+	hclBuffer_ctor(&apThis->m_bufferOut);
 	return apThis;
 }
 }   // namespace ns_hclSkinningParameters_ctor
@@ -1053,7 +1053,7 @@ void ScrapBuffer_Release(ScrapBuffer* self)
 // @f4 0x141e5f050
 namespace ns_hclSkinningParameters_dtor {
 // src: reasoned name
-struct First {
+struct hclBuffer {
     char unknown000[1];
 };
 
@@ -1062,23 +1062,23 @@ struct Second {
 };
 
 // An object with members at +0x20 and +0x130.  src: reasoned name
-struct Owner {
+struct hclSkinningParameters {
     char unknown000[0x20];
-    First first;
+    hclBuffer m_bufferIn;
     char unknown021[0x10f];
-    Second second;
+    Second m_bufferOut;
 
     void hclSkinningParameters_dtor();
 };
 
 void hclBuffer_dtor(Second* second);
-void hclBuffer_dtor(First* first);
+void hclBuffer_dtor(hclBuffer* first);
 
 // Tears the members down, last first.
-void Owner::hclSkinningParameters_dtor()
+void hclSkinningParameters::hclSkinningParameters_dtor()
 {
-    hclBuffer_dtor(&second);
-    hclBuffer_dtor(&first);
+    hclBuffer_dtor(&m_bufferOut);
+    hclBuffer_dtor(&m_bufferIn);
 }
 }   // namespace ns_hclSkinningParameters_dtor
 
@@ -1546,10 +1546,10 @@ void hclSkinOperator::buildDualQuaternions(hkArray<hclDualQuaternion, hkContaine
 
 // @f4 0x141e5fad0
 namespace ns_hclBufferUtils_clampBuffer {
-struct Object;
+struct hclBuffer;
 struct Object2;
 
-struct Object
+struct hclBuffer
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
@@ -1564,9 +1564,9 @@ struct Object
     uint8_t pad58[0x4];
     unsigned char m5c; // +0x5c
     uint8_t pad5d[0xb];
-    void* m68; // +0x68
+    void* m_biTangents_m_bufferStart; // +0x68
     uint8_t pad70[0x4];
-    unsigned char m74; // +0x74
+    unsigned char m_biTangents_m_stride; // +0x74
 };
 
 struct Object2
@@ -1587,13 +1587,13 @@ struct Object2
 
 void hclBuffer_operator_assign(void*, void*, int, void*);
 
-void hclBufferUtils_clampBuffer(Object* apArg1, int apArg2, int apArg3, Object2* apArg4)
+void hclBufferUtils_clampBuffer(hclBuffer* apArg1, int apArg2, int apArg3, Object2* apArg4)
 {
     hclBuffer_operator_assign(apArg4, apArg1, apArg3, apArg4);
     apArg4->m10 = ((uint8_t*)apArg1->m10 + ((unsigned __int64)(unsigned int)(apArg1->m1c * apArg2)));
     apArg4->m38 = ((uint8_t*)apArg1->m38 + ((unsigned __int64)(unsigned int)(apArg1->m44 * apArg2)));
     apArg4->m50 = ((uint8_t*)apArg1->m50 + ((unsigned __int64)(unsigned int)(apArg1->m5c * apArg2)));
-    void* value3 = (uint8_t*)apArg1->m68 + ((unsigned __int64)(unsigned int)(apArg1->m74 * apArg2));
+    void* value3 = (uint8_t*)apArg1->m_biTangents_m_bufferStart + ((unsigned __int64)(unsigned int)(apArg1->m_biTangents_m_stride * apArg2));
     apArg4->m18 = apArg3;
     apArg4->m40 = apArg3;
     apArg4->m58 = apArg3;

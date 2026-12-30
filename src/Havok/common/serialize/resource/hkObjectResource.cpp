@@ -131,30 +131,30 @@ void* hkObjectResource_stealContentsPointer(hkObjectResource* self) {
 
 // @f4 0x141940dd0
 namespace ns_hkObjectResource_getContentsTypeName {
-struct Object;
+struct hkObjectResource;
 
-struct Object
+struct hkObjectResource
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_topLevelObject_m_class; // +0x18
 };
 
 void hkClass_getName(void*);
 
-void hkObjectResource_getContentsTypeName(Object* apArg1)
+void hkObjectResource_getContentsTypeName(hkObjectResource* apArg1)
 {
-    hkClass_getName(apArg1->m18);
+    hkClass_getName(apArg1->m_topLevelObject_m_class);
 }
 }   // namespace ns_hkObjectResource_getContentsTypeName
 
 // @f4 0x141940de0
 namespace ns_hkObjectResource_setClassNameRegistry {
-struct Object;
+struct hkObjectResource;
 
-struct Object
+struct hkObjectResource
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_classRegistry; // +0x20
 };
 
 struct HkReferencedObject
@@ -203,29 +203,29 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkObjectResource_setClassNameRegistry(Object* apArg1, void* apArg2)
+void hkObjectResource_setClassNameRegistry(hkObjectResource* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m20)
+    if (apArg1->m_classRegistry)
     {
-        auto t1 = apArg1->m20;
+        auto t1 = apArg1->m_classRegistry;
         HkRemoveReference(t1);
     }
-    apArg1->m20 = apArg2;
+    apArg1->m_classRegistry = apArg2;
 }
 }   // namespace ns_hkObjectResource_setClassNameRegistry
 
 // @f4 0x141940e70
 namespace ns_hkObjectResource_setTypeInfoRegistry {
-struct Object;
+struct hkObjectResource;
 
-struct Object
+struct hkObjectResource
 {
     uint8_t pad0[0x28];
-    void* m28;
+    void* m_typeRegistry;
 };
 
 struct HkReferencedObject
@@ -272,17 +272,17 @@ static inline void HkRemoveReference(void* __restrict p)
     }
 }
 
-void hkObjectResource_setTypeInfoRegistry(Object* apArg1, void* apArg2)
+void hkObjectResource_setTypeInfoRegistry(hkObjectResource* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m28)
+    if (apArg1->m_typeRegistry)
     {
-        HkRemoveReference(apArg1->m28);
+        HkRemoveReference(apArg1->m_typeRegistry);
     }
-    apArg1->m28 = apArg2;
+    apArg1->m_typeRegistry = apArg2;
 }
 }   // namespace ns_hkObjectResource_setTypeInfoRegistry
 

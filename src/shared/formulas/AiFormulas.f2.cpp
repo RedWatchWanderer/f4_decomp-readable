@@ -298,52 +298,52 @@ extern float real_3f800000;
 extern float fSneakDistanceAttenuationExponent_uValue_str;
 extern float real_ff7fffff;
 
-struct ValueRange {
-    uint32_t pad00;
-    uint32_t pad04;
-    uint32_t pad08;
-    uint32_t pad0c;
-    uint32_t pad10;
-    uint32_t pad14;
-    uint32_t pad18;
-    float maxValue;
-    uint32_t pad20;
-    uint32_t pad24;
-    uint32_t pad28;
-    uint32_t pad2c;
-    uint32_t pad30;
-    float minValue;
-    uint32_t pad38;
-    uint32_t pad3c;
-    uint32_t pad40;
-    uint32_t pad44;
-    uint32_t pad48;
-    uint32_t pad4c;
-    uint32_t pad50;
-    float rangeStart;
-    uint32_t pad58;
-    float rangeEnd;
+struct DetectionFormulaData {
+    uint32_t eLOSLocation;
+    uint32_t fTimeStamp;
+    uint32_t iAmbush;
+    uint32_t iTargetRaceSize;
+    uint32_t iTargetActionSound;
+    uint32_t fLightLevel;
+    uint32_t fModifiedLightLevel;
+    float fVisualDetectionDistance;
+    uint32_t fSoundDetectionDistance;
+    uint32_t fPerception;
+    uint32_t fBasePerception;
+    uint32_t fBlindness;
+    uint32_t fDeafness;
+    float fTargetDistance;
+    uint32_t fTargetAngle;
+    uint32_t fTargetVerticalAngle;
+    uint32_t fTargetAgility;
+    uint32_t fTargetSneakSkill;
+    uint32_t fTargetBaseStealth;
+    uint32_t fTargetEquippedWeight;
+    uint32_t fTargetMovementNoiseMult;
+    float fTargetStealth;
+    uint32_t fTargetVisibility;
+    float fVisualDetectionLevel;
 };
 
-float AiFormulas_CalculateDetectionRange(ValueRange* self, float value)
+float AiFormulas_CalculateDetectionRange(DetectionFormulaData* self, float value)
 {
     float threshold = fSneakVisualBaseValue_uValue_str;
-    float rangeEnd = self->rangeEnd;
+    float rangeEnd = self->fVisualDetectionLevel;
     if (rangeEnd > threshold) {
-        float rangeStart = self->rangeStart;
+        float rangeStart = self->fTargetStealth;
         float adjusted = (value - threshold) + rangeStart;
         if (adjusted > 0.0f) {
-            float maxValue = self->maxValue;
+            float maxValue = self->fVisualDetectionDistance;
             float ratio = adjusted / ((rangeEnd - threshold) + rangeStart);
             float exponent = real_3f800000 / fSneakDistanceAttenuationExponent_uValue_str;
             float scaled = (float)powf(ratio, exponent);
-            float result = maxValue - (scaled * (maxValue - self->minValue));
+            float result = maxValue - (scaled * (maxValue - self->fTargetDistance));
             if (result < maxValue) {
                 return result;
             }
             return maxValue;
         }
-        return self->maxValue;
+        return self->fVisualDetectionDistance;
     }
     return real_ff7fffff;
 }
@@ -428,19 +428,19 @@ float AiFormulas_ComputeTimeTillNextIdle(int level)
 
 // @f4 0x14065d800
 namespace ns_AiFormulas_CalcBleedoutHealth {
-struct Source {
+struct TESActorBase {
     uint8_t unk00[0x70];
-    uint32_t flags;
+    uint32_t actorData_iActorBaseFlags;
     uint8_t unk74[0xc];
-    int16_t value;
+    int16_t actorData_sBleedoutOverride;
 };
 
-struct Override {
+struct TESClass {
     uint8_t unk00[0x6c];
-    float scale;
+    float data_fBleedoutDefault;
 };
 
-struct Object {
+struct ActorValueOwner {
     virtual void unk00();
     virtual float unk08();
     virtual float unk10(void* arg);
@@ -448,16 +448,16 @@ struct Object {
 
 extern float fBleedoutDefault_uValue_str;
 
-void* BSTSingletonImplicit_ActorValue_QInstance(Object* object);
+void* BSTSingletonImplicit_ActorValue_QInstance(ActorValueOwner* object);
 
-float AiFormulas_CalcBleedoutHealth(Object* object, Source* source, Override* override)
+float AiFormulas_CalcBleedoutHealth(ActorValueOwner* object, TESActorBase* source, TESClass* override)
 {
-    if (source != 0 && (uint8_t)(source->flags >> 0x12) & 1)
-        return (float)source->value;
+    if (source != 0 && (uint8_t)(source->actorData_iActorBaseFlags >> 0x12) & 1)
+        return (float)source->actorData_sBleedoutOverride;
 
     float scale = fBleedoutDefault_uValue_str;
-    if (override != 0 && override->scale != 0.0f)
-        scale = override->scale;
+    if (override != 0 && override->data_fBleedoutDefault != 0.0f)
+        scale = override->data_fBleedoutDefault;
 
     void* data = BSTSingletonImplicit_ActorValue_QInstance(object);
     float value = object->unk10(*(void**)((uint8_t*)data + 0xd8));

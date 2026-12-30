@@ -222,13 +222,13 @@ struct RefHandle
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const RefHandle* a_handle, TESObjectREFR** a_ref) throw();
 
-struct HandleUser
+struct BGSObjectInstance
 {
     void BGSObjectInstance_LoadGame_BSPointerHandle(void* a_arg, const RefHandle* a_handle);
     void BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(void* a_arg, TESObjectREFR* a_ref) throw();
 };
 
-void HandleUser::BGSObjectInstance_LoadGame_BSPointerHandle(void* a_arg, const RefHandle* a_handle)
+void BGSObjectInstance::BGSObjectInstance_LoadGame_BSPointerHandle(void* a_arg, const RefHandle* a_handle)
 {
     TESObjectREFR* found = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(a_handle, &found);
@@ -354,23 +354,23 @@ uint64_t BGSObjectInstance_SaveGame_BGSSaveFormBuffer(uint64_t self, uint64_t ap
 
 // @f4 0x1402f8100
 namespace ns_BGSObjectInstance_LoadGame_BGSLoadFormBuffer {
-struct Arg1;
+struct BGSLoadFormBuffer;
 
 struct Member28_Arg1
 {
 	char data[0x8];
 };
 
-struct Arg1
+struct BGSLoadFormBuffer
 {
 	char pad00[0x28];
 	Member28_Arg1 k28;
 };
 
 unsigned __int64 BGSLoadFormData_GetReference(void*);
-void BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(unsigned __int64, Arg1*, unsigned __int64);
+void BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(unsigned __int64, BGSLoadFormBuffer*, unsigned __int64);
 
-void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(unsigned __int64 auiArg0, Arg1* apArg1)
+void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(unsigned __int64 auiArg0, BGSLoadFormBuffer* apArg1)
 {
 	unsigned __int64 k282 = BGSLoadFormData_GetReference(&apArg1->k28);
 	BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(auiArg0, apArg1, k282);

@@ -139,18 +139,18 @@ void hkbInternal_hks_HeapAssertions_run(uint8_t* self)
 
 // @f4 0x141a1e200
 namespace ns_hkbInternal_hks_HeapAssertions_ctor {
-struct Object;
+struct HeapAssertions;
 
-struct Object
+struct HeapAssertions
 {
-    void* m0; // +0x0
+    void* state; // +0x0
 };
 
-void hkbInternal_hks_HeapAssertions_run(Object*, void*);
+void hkbInternal_hks_HeapAssertions_run(HeapAssertions*, void*);
 
-void* hkbInternal_hks_HeapAssertions_ctor(Object* apArg1, void* apArg2)
+void* hkbInternal_hks_HeapAssertions_ctor(HeapAssertions* apArg1, void* apArg2)
 {
-    apArg1->m0 = apArg2;
+    apArg1->state = apArg2;
     hkbInternal_hks_HeapAssertions_run(apArg1, apArg2);
     return apArg1;
 }
@@ -820,7 +820,7 @@ int Compiler(lua_State* s, const HksCompilerSettings& options, const char* (*rea
 
 // @f4 0x141a1e5b0
 namespace ns_hkbInternal_hks_HksCharacterBuffer_ctor {
-struct Range {
+struct HksCharacterBuffer {
     void* begin;
     void* current;
     void* end;
@@ -829,7 +829,7 @@ struct Range {
 
 void* hkbInternal_hks_getMemoryNoHeader(void* begin, void* end, uint32_t size);
 
-Range* hkbInternal_hks_HksCharacterBuffer_ctor(Range* self, void* begin, void* end)
+HksCharacterBuffer* hkbInternal_hks_HksCharacterBuffer_ctor(HksCharacterBuffer* self, void* begin, void* end)
 {
     self->begin = begin;
     self->unk18 = 0;
@@ -841,27 +841,27 @@ Range* hkbInternal_hks_HksCharacterBuffer_ctor(Range* self, void* begin, void* e
 
 // @f4 0x141a1e600
 namespace ns_hkbInternal_hks_HksCharacterBuffer_dtor {
-struct Object;
-struct Object2;
+struct HksCharacterBuffer;
+struct lua_State;
 
-struct Object
+struct HksCharacterBuffer
 {
-    Object2* m0; // +0x0
+    lua_State* m0; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
 };
 
-struct Object2
+struct lua_State
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_global; // +0x10
 };
 
 void hkbInternal_hks_MemoryManager_release(void*, void*, void*, int);
 
-int hkbInternal_hks_HksCharacterBuffer_dtor(Object* apArg1)
+int hkbInternal_hks_HksCharacterBuffer_dtor(HksCharacterBuffer* apArg1)
 {
-    hkbInternal_hks_MemoryManager_release(apArg1->m0->m10, apArg1->m8, apArg1->m10, 0xd);
+    hkbInternal_hks_MemoryManager_release(apArg1->m0->m_global, apArg1->m8, apArg1->m10, 0xd);
     apArg1->m10 = 0;
     apArg1->m8 = 0;
     return 0;
@@ -870,16 +870,16 @@ int hkbInternal_hks_HksCharacterBuffer_dtor(Object* apArg1)
 
 // @f4 0x141a1e640
 namespace ns_hkbInternal_hks_HksCharacterBuffer_reset {
-struct Object;
+struct HksCharacterBuffer;
 
-struct Object
+struct HksCharacterBuffer
 {
     uint8_t pad0[0x18];
     void* m18; // +0x18
 };
 
 
-void hkbInternal_hks_HksCharacterBuffer_reset(Object* apArg1)
+void hkbInternal_hks_HksCharacterBuffer_reset(HksCharacterBuffer* apArg1)
 {
     apArg1->m18 = 0;
 }
@@ -890,7 +890,7 @@ namespace ns_hkbInternal_hks_HksCharacterBuffer_push {
 extern "C" void* hkbInternal_hks_getMemoryNoHeader(void* luaState, uint64_t size, uint32_t type);
 extern "C" void hkbInternal_hks_MemoryManager_release(void* manager, void* buffer, uint64_t size, uint32_t type);
 
-struct CharacterBuffer
+struct HksCharacterBuffer
 {
     void* luaState;
     char* data;
@@ -898,7 +898,7 @@ struct CharacterBuffer
     uint64_t size;
 };
 
-int hkbInternal_hks_HksCharacterBuffer_push(CharacterBuffer* self, uint8_t ch)
+int hkbInternal_hks_HksCharacterBuffer_push(HksCharacterBuffer* self, uint8_t ch)
 {
     if (self->size >= self->capacity)
     {
@@ -970,7 +970,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::hkbInternal_hks_HksCharacterBuff
 namespace ns_hkbInternal_hks_HksCharacterBuffer_getDataLen {
 // Accessor for the callback object (RTTI: bnet::Callback<bnet_std::void_t,
 // bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
-class Unk {
+class HksCharacterBuffer {
 public:
     void* unk00;
     void* unk08;
@@ -979,7 +979,7 @@ public:
     void* hkbInternal_hks_HksCharacterBuffer_getDataLen();
 };
 
-void* Unk::hkbInternal_hks_HksCharacterBuffer_getDataLen() {
+void* HksCharacterBuffer::hkbInternal_hks_HksCharacterBuffer_getDataLen() {
     return unk18;
 }
 }   // namespace ns_hkbInternal_hks_HksCharacterBuffer_getDataLen
@@ -1023,28 +1023,28 @@ void hkbInternal_hks_HksCharacterBuffer_replaceChar(ByteBuffer* buffer, uint8_t 
 
 // @f4 0x141a1e770
 namespace ns_hkbInternal_hks_CompilerReader_ctor {
-struct Object;
+struct CompilerReader;
 
-struct Object
+struct CompilerReader
 {
     void* m0; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
     void* m18; // +0x18
-    void* m20; // +0x20
+    void* m_bufferPos; // +0x20
     int m28; // +0x28
 };
 
-void hkbInternal_hks_CompilerReader_advance(Object*, void*, void*, void*);
+void hkbInternal_hks_CompilerReader_advance(CompilerReader*, void*, void*, void*);
 
-void* hkbInternal_hks_CompilerReader_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void* hkbInternal_hks_CompilerReader_ctor(CompilerReader* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     apArg1->m0 = apArg2;
     apArg1->m8 = apArg3;
     apArg1->m10 = apArg4;
     apArg1->m28 = 0;
     apArg1->m18 = 0;
-    apArg1->m20 = 0;
+    apArg1->m_bufferPos = 0;
     hkbInternal_hks_CompilerReader_advance(apArg1, apArg2, apArg3, apArg4);
     return apArg1;
 }
@@ -1092,7 +1092,7 @@ char hkbInternal::hks::CompilerReader::getNext() {
 namespace ns_hkbInternal_hks_CompilerReader_skipNext {
 struct LocalReader;
 
-struct Reader
+struct CompilerReader
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1105,7 +1105,7 @@ struct Reader
 };
 void hkbInternal_hks_CompilerReader_advance(LocalReader*);
 
-void hkbInternal_hks_CompilerReader_skipNext(Reader* reader)
+void hkbInternal_hks_CompilerReader_skipNext(CompilerReader* reader)
 {
     ++reader->cursor;
     if (--reader->remaining == 0)
@@ -1122,10 +1122,10 @@ void hkbInternal_hks_CompilerReader_skipNext(Reader* reader)
 
 // @f4 0x141a1e830
 namespace ns_hkbInternal_hks_CompilerReader_peekNext {
-struct Object;
+struct CompilerReader;
 struct Object2;
 
-struct Object
+struct CompilerReader
 {
     uint8_t pad0[0x20];
     Object2* m20; // +0x20
@@ -1137,7 +1137,7 @@ struct Object2
 };
 
 
-int hkbInternal_hks_CompilerReader_peekNext(Object* apArg1)
+int hkbInternal_hks_CompilerReader_peekNext(CompilerReader* apArg1)
 {
     return apArg1->m20->m0;
 }
@@ -1145,16 +1145,16 @@ int hkbInternal_hks_CompilerReader_peekNext(Object* apArg1)
 
 // @f4 0x141a1e840
 namespace ns_hkbInternal_hks_CompilerReader_hasMore {
-struct Object;
+struct CompilerReader;
 
-struct Object
+struct CompilerReader
 {
     uint8_t pad0[0x28];
     int m28; // +0x28
 };
 
 
-bool hkbInternal_hks_CompilerReader_hasMore(Object* apArg1)
+bool hkbInternal_hks_CompilerReader_hasMore(CompilerReader* apArg1)
 {
     return (apArg1->m28 == 0);
 }
@@ -1180,7 +1180,7 @@ char hkbInternal::hks::CompilerReader::peekLast() const
 
 // @f4 0x141a1e860
 namespace ns_hkbInternal_hks_CompilerReader_advance {
-struct LocalReader
+struct CompilerReader
 {
     void* context;
     void* (*read)(void* context, void* arg, void** out);
@@ -1192,7 +1192,7 @@ struct LocalReader
     uint8_t prevState2d;
 };
 
-void hkbInternal_hks_CompilerReader_advance(LocalReader* reader)
+void hkbInternal_hks_CompilerReader_advance(CompilerReader* reader)
 {
     void* out;
     void* result = reader->read(reader->context, reader->unk10, &out);
@@ -1458,16 +1458,16 @@ void* hkbInternal_hks_CompilerLexer_getCurrentToken(Obj* p)
 
 // @f4 0x141a1ed00
 namespace ns_hkbInternal_hks_CompilerLexer_getSourceName {
-struct Object;
+struct CompilerLexer;
 
-struct Object
+struct CompilerLexer
 {
     uint8_t pad0[0x80];
     void* m80; // +0x80
 };
 
 
-void* hkbInternal_hks_CompilerLexer_getSourceName(Object* apArg1)
+void* hkbInternal_hks_CompilerLexer_getSourceName(CompilerLexer* apArg1)
 {
     return apArg1->m80;
 }
@@ -1490,14 +1490,14 @@ int hkbInternal_hks_CompilerLexer_getLineNumber::get() const
 // @f4 0x141a1ed20
 namespace ns_hkbInternal_hks_CompilerLexer_getCurrentTokBuffer {
 // An object whose second word is handed out by address.
-struct Object
+struct CompilerLexer
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* hkbInternal_hks_CompilerLexer_getCurrentTokBuffer(Object* object)
+uint64_t* hkbInternal_hks_CompilerLexer_getCurrentTokBuffer(CompilerLexer* object)
 {
     return &object->unk08;
 }
@@ -1505,23 +1505,23 @@ uint64_t* hkbInternal_hks_CompilerLexer_getCurrentTokBuffer(Object* object)
 
 // @f4 0x141a1ed30
 namespace ns_hkbInternal_hks_CompilerLexer_signalError {
-struct Object;
-struct Object2;
+struct CompilerLexer;
+struct CompilerStateInterface;
 
-struct Object
+struct CompilerLexer
 {
     uint8_t pad0[0x88];
-    Object2* m88; // +0x88
+    CompilerStateInterface* m88; // +0x88
 };
 
-struct Object2
+struct CompilerStateInterface
 {
     virtual void vf0();
     virtual void vf1();
 };
 
 
-void hkbInternal_hks_CompilerLexer_signalError(Object* apArg1)
+void hkbInternal_hks_CompilerLexer_signalError(CompilerLexer* apArg1)
 {
     apArg1->m88->vf1();
 }
@@ -1529,22 +1529,22 @@ void hkbInternal_hks_CompilerLexer_signalError(Object* apArg1)
 
 // @f4 0x141a1ed50
 namespace ns_hkbInternal_hks_CompilerLexer_peekNextToken {
-struct Object2 {
+struct CompilerToken {
     uint64_t first;
     uint64_t second;
 };
 
-struct Object {
+struct CompilerLexer {
     uint8_t unk00[0x70];
-    Object2 pair;
+    CompilerToken pair;
 };
 
-Object2* hkbInternal_hks_CompilerLexer_getToken(Object* self, Object2* out);
+CompilerToken* hkbInternal_hks_CompilerLexer_getToken(CompilerLexer* self, CompilerToken* out);
 
-Object2* hkbInternal_hks_CompilerLexer_peekNextToken(Object* self)
+CompilerToken* hkbInternal_hks_CompilerLexer_peekNextToken(CompilerLexer* self)
 {
-    Object2 local;
-    Object2* result = hkbInternal_hks_CompilerLexer_getToken(self, &local);
+    CompilerToken local;
+    CompilerToken* result = hkbInternal_hks_CompilerLexer_getToken(self, &local);
     uint64_t* dst = &self->pair.first;
     dst[0] = result->first;
     dst[1] = result->second;
@@ -1668,7 +1668,7 @@ extern "C" __declspec(dllimport) int isalnum(int c);
 
 extern char str_Multi_byte_characters_are_only_supported;
 
-struct CharBuffer
+struct HksCharacterBuffer
 {
     uint8_t unk00[0x20];
 
@@ -1678,7 +1678,7 @@ struct CharBuffer
     const void* hkbInternal_hks_HksCharacterBuffer_getDataLen();
 };
 
-struct Reader
+struct CompilerReader
 {
     uint8_t unk00[0x40];
 
@@ -1688,64 +1688,64 @@ struct Reader
     void hkbInternal_hks_CompilerReader_skipNext();
 };
 
-struct Token;
+struct CompilerToken;
 
-struct Reporter
+struct CompilerStateInterface
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10(const char* message, int* code) = 0;
 };
 
-struct Token
+struct CompilerToken
 {
-    int code;
-    Token() {}
+    int m_id;
+    CompilerToken() {}
 };
 
-struct Lexer
+struct CompilerLexer
 {
-    void* unk00;
-    CharBuffer buffer;
-    Reader reader;
+    void* m_state;
+    HksCharacterBuffer m_currentBuffer;
+    CompilerReader m_reader;
     uint8_t unk68[0x20];
-    Reporter* unk88;
+    CompilerStateInterface* m_compilerState;
     uint8_t unk90[4];
-    int32_t unk94;
+    int32_t m_textMode;
 
     void hkbInternal_hks_CompilerLexer_signalError(const char* message);
     void hkbInternal_hks_CompilerLexer_skipNewline(char c);
     int hkbInternal_hks_CompilerLexer_skipStringSeparator(char delimiter);
     void hkbInternal_hks_CompilerLexer_readLongString(int level, int capture);
     void hkbInternal_hks_CompilerLexer_readString(char c);
-    void hkbInternal_hks_CompilerLexer_readNumeral(Token* token, char c);
-    void hkbInternal_hks_CompilerLexer_readTwoCharToken(Token* token, char first, char second, int code);
+    void hkbInternal_hks_CompilerLexer_readNumeral(CompilerToken* token, char c);
+    void hkbInternal_hks_CompilerLexer_readTwoCharToken(CompilerToken* token, char first, char second, int code);
     void hkbInternal_hks_CompilerLexer_advanceAndSave();
-    Token hkbInternal_hks_CompilerLexer_getToken();
+    CompilerToken hkbInternal_hks_CompilerLexer_getToken();
 };
 
 bool hkbInternal_hks_HighBitIsSet(char ch);
 int hkbInternal_hks_CompilerLexer_isNewline(char c);
 int hkbInternal_hks_TrivialHash_getToken(const void* a, const void* b);
-void hkbInternal_hks_CompilerToken_ctor(Token* token, void* context, int code, CharBuffer* buffer);
+void hkbInternal_hks_CompilerToken_ctor(CompilerToken* token, void* context, int code, HksCharacterBuffer* buffer);
 
 // src: PC_PDB_2019 0x141a1ee40
-Token Lexer::hkbInternal_hks_CompilerLexer_getToken()
+CompilerToken CompilerLexer::hkbInternal_hks_CompilerLexer_getToken()
 {
-    Token result;
-    Token* token = &result;
+    CompilerToken result;
+    CompilerToken* token = &result;
     int errToken[4];
     char c;
-    this->buffer.hkbInternal_hks_HksCharacterBuffer_reset();
+    this->m_currentBuffer.hkbInternal_hks_HksCharacterBuffer_reset();
     for (;;)
     {
-        if (!this->reader.hkbInternal_hks_CompilerReader_hasMore())
+        if (!this->m_reader.hkbInternal_hks_CompilerReader_hasMore())
         {
-            token->code = 0x400024;
+            token->m_id = 0x400024;
             break;
         }
-        c = this->reader.hkbInternal_hks_CompilerReader_getNext();
-        if (hkbInternal_hks_HighBitIsSet(c) && this->unk94 == 1)
+        c = this->m_reader.hkbInternal_hks_CompilerReader_getNext();
+        if (hkbInternal_hks_HighBitIsSet(c) && this->m_textMode == 1)
             this->hkbInternal_hks_CompilerLexer_signalError(&str_Multi_byte_characters_are_only_supported);
 
         switch (c)
@@ -1756,27 +1756,27 @@ Token Lexer::hkbInternal_hks_CompilerLexer_getToken()
             continue;
 
         case '-':
-            if (!this->reader.hkbInternal_hks_CompilerReader_hasMore() || this->reader.hkbInternal_hks_CompilerReader_peekNext() != '-')
+            if (!this->m_reader.hkbInternal_hks_CompilerReader_hasMore() || this->m_reader.hkbInternal_hks_CompilerReader_peekNext() != '-')
             {
-                token->code = '-';
+                token->m_id = '-';
                 return result;
             }
-            this->reader.hkbInternal_hks_CompilerReader_skipNext();
-            if (this->reader.hkbInternal_hks_CompilerReader_hasMore() && this->reader.hkbInternal_hks_CompilerReader_peekNext() == '[')
+            this->m_reader.hkbInternal_hks_CompilerReader_skipNext();
+            if (this->m_reader.hkbInternal_hks_CompilerReader_hasMore() && this->m_reader.hkbInternal_hks_CompilerReader_peekNext() == '[')
             {
-                int level = this->hkbInternal_hks_CompilerLexer_skipStringSeparator(this->reader.hkbInternal_hks_CompilerReader_getNext());
-                if (this->reader.hkbInternal_hks_CompilerReader_hasMore())
-                    this->reader.hkbInternal_hks_CompilerReader_skipNext();
-                this->buffer.hkbInternal_hks_HksCharacterBuffer_reset();
+                int level = this->hkbInternal_hks_CompilerLexer_skipStringSeparator(this->m_reader.hkbInternal_hks_CompilerReader_getNext());
+                if (this->m_reader.hkbInternal_hks_CompilerReader_hasMore())
+                    this->m_reader.hkbInternal_hks_CompilerReader_skipNext();
+                this->m_currentBuffer.hkbInternal_hks_HksCharacterBuffer_reset();
                 if (level >= 0)
                 {
                     this->hkbInternal_hks_CompilerLexer_readLongString(level, 0);
-                    this->buffer.hkbInternal_hks_HksCharacterBuffer_reset();
+                    this->m_currentBuffer.hkbInternal_hks_HksCharacterBuffer_reset();
                     continue;
                 }
             }
-            while (this->reader.hkbInternal_hks_CompilerReader_hasMore() && !hkbInternal_hks_CompilerLexer_isNewline(this->reader.hkbInternal_hks_CompilerReader_peekNext()))
-                this->reader.hkbInternal_hks_CompilerReader_skipNext();
+            while (this->m_reader.hkbInternal_hks_CompilerReader_hasMore() && !hkbInternal_hks_CompilerLexer_isNewline(this->m_reader.hkbInternal_hks_CompilerReader_peekNext()))
+                this->m_reader.hkbInternal_hks_CompilerReader_skipNext();
             continue;
 
         case '[':
@@ -1786,17 +1786,17 @@ Token Lexer::hkbInternal_hks_CompilerLexer_getToken()
             {
                 if (level == -1)
                 {
-                    token->code = '[';
+                    token->m_id = '[';
                     return result;
                 }
                 errToken[0] = 0x400023;
-                this->unk88->unk10("invalid long string delimiter", errToken);
+                this->m_compilerState->unk10("invalid long string delimiter", errToken);
                 continue;
             }
-            this->reader.hkbInternal_hks_CompilerReader_skipNext();
-            this->buffer.hkbInternal_hks_HksCharacterBuffer_reset();
+            this->m_reader.hkbInternal_hks_CompilerReader_skipNext();
+            this->m_currentBuffer.hkbInternal_hks_HksCharacterBuffer_reset();
             this->hkbInternal_hks_CompilerLexer_readLongString(level, 1);
-            hkbInternal_hks_CompilerToken_ctor(token, this->unk00, 0x400023, &this->buffer);
+            hkbInternal_hks_CompilerToken_ctor(token, this->m_state, 0x400023, &this->m_currentBuffer);
             return result;
         }
 
@@ -1816,29 +1816,29 @@ Token Lexer::hkbInternal_hks_CompilerLexer_getToken()
         case '"':
         case '\'':
             this->hkbInternal_hks_CompilerLexer_readString(c);
-            hkbInternal_hks_CompilerToken_ctor(token, this->unk00, 0x400023, &this->buffer);
+            hkbInternal_hks_CompilerToken_ctor(token, this->m_state, 0x400023, &this->m_currentBuffer);
             return result;
 
         case '.':
-            if (this->reader.hkbInternal_hks_CompilerReader_hasMore() && this->reader.hkbInternal_hks_CompilerReader_peekNext() == '.')
+            if (this->m_reader.hkbInternal_hks_CompilerReader_hasMore() && this->m_reader.hkbInternal_hks_CompilerReader_peekNext() == '.')
             {
-                this->reader.hkbInternal_hks_CompilerReader_skipNext();
-                if (this->reader.hkbInternal_hks_CompilerReader_hasMore() && this->reader.hkbInternal_hks_CompilerReader_peekNext() == '.')
+                this->m_reader.hkbInternal_hks_CompilerReader_skipNext();
+                if (this->m_reader.hkbInternal_hks_CompilerReader_hasMore() && this->m_reader.hkbInternal_hks_CompilerReader_peekNext() == '.')
                 {
-                    this->reader.hkbInternal_hks_CompilerReader_skipNext();
-                    token->code = 0x40001a;
+                    this->m_reader.hkbInternal_hks_CompilerReader_skipNext();
+                    token->m_id = 0x40001a;
                     return result;
                 }
-                token->code = 0x400019;
+                token->m_id = 0x400019;
                 return result;
             }
-            if (!this->reader.hkbInternal_hks_CompilerReader_hasMore() ||
-                isdigit(static_cast<unsigned char>(this->reader.hkbInternal_hks_CompilerReader_peekNext())))
+            if (!this->m_reader.hkbInternal_hks_CompilerReader_hasMore() ||
+                isdigit(static_cast<unsigned char>(this->m_reader.hkbInternal_hks_CompilerReader_peekNext())))
             {
                 this->hkbInternal_hks_CompilerLexer_readNumeral(token, '.');
                 return result;
             }
-            token->code = '.';
+            token->m_id = '.';
             return result;
 
         default:
@@ -1846,23 +1846,23 @@ Token Lexer::hkbInternal_hks_CompilerLexer_getToken()
                 continue;
             if (isalpha(static_cast<unsigned char>(c)) || c == '_')
             {
-                this->buffer.hkbInternal_hks_HksCharacterBuffer_push(c);
-                while (this->reader.hkbInternal_hks_CompilerReader_hasMore())
+                this->m_currentBuffer.hkbInternal_hks_HksCharacterBuffer_push(c);
+                while (this->m_reader.hkbInternal_hks_CompilerReader_hasMore())
                 {
-                    if (!isalnum(static_cast<unsigned char>(this->reader.hkbInternal_hks_CompilerReader_peekNext())) &&
-                        this->reader.hkbInternal_hks_CompilerReader_peekNext() != '_')
+                    if (!isalnum(static_cast<unsigned char>(this->m_reader.hkbInternal_hks_CompilerReader_peekNext())) &&
+                        this->m_reader.hkbInternal_hks_CompilerReader_peekNext() != '_')
                         break;
                     this->hkbInternal_hks_CompilerLexer_advanceAndSave();
                 }
-                const void* first = this->buffer.hkbInternal_hks_HksCharacterBuffer_getDataLen();
-                const void* second = this->buffer.hkbInternal_hks_HksCharacterBuffer_getBuffer();
+                const void* first = this->m_currentBuffer.hkbInternal_hks_HksCharacterBuffer_getDataLen();
+                const void* second = this->m_currentBuffer.hkbInternal_hks_HksCharacterBuffer_getBuffer();
                 int keyword = hkbInternal_hks_TrivialHash_getToken(second, first);
                 if (keyword > 0)
                 {
-                    token->code = keyword;
+                    token->m_id = keyword;
                     return result;
                 }
-                hkbInternal_hks_CompilerToken_ctor(token, this->unk00, 0x400022, &this->buffer);
+                hkbInternal_hks_CompilerToken_ctor(token, this->m_state, 0x400022, &this->m_currentBuffer);
                 return result;
             }
             if (isdigit(static_cast<unsigned char>(c)))
@@ -1870,7 +1870,7 @@ Token Lexer::hkbInternal_hks_CompilerLexer_getToken()
                 this->hkbInternal_hks_CompilerLexer_readNumeral(token, c);
                 return result;
             }
-            token->code = c;
+            token->m_id = c;
             return result;
         }
     }

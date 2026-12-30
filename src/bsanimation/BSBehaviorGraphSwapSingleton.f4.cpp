@@ -69,22 +69,22 @@ struct BehaviorGraphSwapData
     uint8_t pad42[6];
 };
 
-struct BehaviorGraphSwapDataArray
+struct BShkbAnimationGraphSwapData
 {
-    BehaviorGraphSwapData* entries;
-    BehaviorGraphSwapData& At(uint32_t i) { return entries[i]; }
+    BehaviorGraphSwapData* SubBehaviorA_pBuffer;
+    BehaviorGraphSwapData& At(uint32_t i) { return SubBehaviorA_pBuffer[i]; }
     uint8_t pad08[8];
-    uint32_t count;
+    uint32_t SubBehaviorA_iSize;
     uint8_t pad14[4];
     uint8_t listData[0x10];
-    BSSpinLock* lock;
+    BSSpinLock* rInstanceDataLock;
 };
 
 class BShkbAnimationGraph
 {
 public:
     uint8_t pad00[0x3a0];
-    BehaviorGraphSwapDataArray* swapData;
+    BShkbAnimationGraphSwapData* swapData;
 };
 
 extern BSSubBehaviorGraphSingleton* BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
@@ -96,17 +96,17 @@ public:
 };
 
 bool BehaviorGraphSwapDataIdentifierComparisonFunctor(BehaviorGraphSwapData* entry, SubgraphHandle const* handle);
-int BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Add_SubgraphHandle(BehaviorGraphSwapDataArray* array, void* object);
-void RelinkGlobalTransitions(BShkbAnimationGraph* animation, BehaviorGraphSwapDataArray* array, void* field);
+int BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Add_SubgraphHandle(BShkbAnimationGraphSwapData* array, void* object);
+void RelinkGlobalTransitions(BShkbAnimationGraph* animation, BShkbAnimationGraphSwapData* array, void* field);
 
-static inline uint32_t FindEntry(BehaviorGraphSwapDataArray* array, uint32_t count, SubgraphHandle const& arHandle)
+static inline uint32_t FindEntry(BShkbAnimationGraphSwapData* array, uint32_t count, SubgraphHandle const& arHandle)
 {
     uint32_t index = 0xffffffffu;
     for (uint32_t i = 0; i < count; ++i)
     {
         if (index != 0xffffffffu)
             break;
-        BehaviorGraphSwapData* base = array->entries;
+        BehaviorGraphSwapData* base = array->SubBehaviorA_pBuffer;
         if (BehaviorGraphSwapDataIdentifierComparisonFunctor(base + i, &arHandle))
             index = i;
     }
@@ -116,7 +116,7 @@ static inline uint32_t FindEntry(BehaviorGraphSwapDataArray* array, uint32_t cou
 // src: PC_PDB_2019 0x1416f3890
 bool BSBehaviorGraphSwapSingleton::InitializeSubGraph(BShkbAnimationGraph& arAnimationGraphC, BSFixedString const& arGraphFilenameC, BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> const& arAnimationPathAC, BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> const& arAddtionalFileToRequestAC, IO_TASK_PRIORITY const& arePriorityC, SubgraphHandle& arHandle)
 {
-    BehaviorGraphSwapDataArray* array = arAnimationGraphC.swapData;
+    BShkbAnimationGraphSwapData* array = arAnimationGraphC.swapData;
     bool result = false;
     bool relink = false;
 
@@ -125,9 +125,9 @@ bool BSBehaviorGraphSwapSingleton::InitializeSubGraph(BShkbAnimationGraph& arAni
         if (BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton->LoadSubGraph(arGraphFilenameC, arAnimationPathAC, arAddtionalFileToRequestAC, arePriorityC, arHandle))
         {
             {
-                BSAutoLock<BSSpinLock> guard(*array->lock);
+                BSAutoLock<BSSpinLock> guard(*array->rInstanceDataLock);
 
-                uint32_t count = array->count;
+                uint32_t count = array->SubBehaviorA_iSize;
                 uint32_t index = FindEntry(array, count, arHandle);
 
                 if (index == 0xffffffffu)
@@ -139,26 +139,26 @@ bool BSBehaviorGraphSwapSingleton::InitializeSubGraph(BShkbAnimationGraph& arAni
                         {
                             if (index != 0xffffffffu)
                                 break;
-                            BehaviorGraphSwapData* entry = &array->entries[j];
+                            BehaviorGraphSwapData* entry = &array->SubBehaviorA_pBuffer[j];
                             if (!(entry->useCount > 0) && entry->removeFlag == 0)
                             {
                                 entry->object = arHandle.ulHandle;
                                 index = j;
                             }
                             ++j;
-                        } while (j < array->count);
+                        } while (j < array->SubBehaviorA_iSize);
                     }
                     if (index == 0xffffffffu)
                         index = BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Add_SubgraphHandle(array, arHandle.ulHandle);
                 }
 
-                if (index < array->count)
+                if (index < array->SubBehaviorA_iSize)
                 {
-                    ++array->entries[index].useCount;
-                    if (array->entries[index].removeFlag != 0)
+                    ++array->SubBehaviorA_pBuffer[index].useCount;
+                    if (array->SubBehaviorA_pBuffer[index].removeFlag != 0)
                     {
                         BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton->RemoveSubGraph(arHandle);
-                        array->entries[index].removeFlag = 0;
+                        array->SubBehaviorA_pBuffer[index].removeFlag = 0;
                         relink = true;
                     }
                     result = true;
@@ -167,7 +167,7 @@ bool BSBehaviorGraphSwapSingleton::InitializeSubGraph(BShkbAnimationGraph& arAni
 
             if (relink)
             {
-                BSAutoLock<BSSpinLock> guard(*array->lock);
+                BSAutoLock<BSSpinLock> guard(*array->rInstanceDataLock);
                 RelinkGlobalTransitions(&arAnimationGraphC, array, &array->listData);
             }
         }
@@ -628,7 +628,7 @@ struct BShkbAnimationGraphSwapData {
 struct BSActiveGraphIfInactiveEvent;
 struct BSTransformDeltaEvent;
 
-class hkbCharacterStub {
+class hkbCharacter {
 public:
     uint64_t fields[27];
 };
@@ -642,7 +642,7 @@ class BShkbAnimationGraph :
     public BSTEventSource<BSSubGraphActivationUpdate>,
     public BSTEventSource<BSTransformDeltaEvent> {
 public:
-    hkbCharacterStub CharacterInstance;
+    hkbCharacter CharacterInstance;
     BSTArray<BSFlattenedBoneRef, BSTArrayHeapAllocator> BoneMappingA;
     BSTArray<BShkNonTransformController*, BSTArrayHeapAllocator> NonTransControllerA;
     BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator> BoneLODA;

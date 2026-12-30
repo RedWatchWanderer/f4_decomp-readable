@@ -39,12 +39,12 @@ void FaceEmotionalIdles_InstanceData_dtor(unsigned* value)
 // @f4 0x1409c1050
 namespace ns_FaceEmotionalIdles_InstanceData_ctor_2 {
 // src: reasoned name. The fields this function touches.
-struct Record {
+struct InstanceData {
     uint32_t value;  // 0
 };
 
 // src: reasoned name. Takes the other's value and leaves -1 behind (a move constructor, written out).
-Record* FaceEmotionalIdles_InstanceData_ctor_2(Record* record, Record* other)
+InstanceData* FaceEmotionalIdles_InstanceData_ctor_2(InstanceData* record, InstanceData* other)
 {
     record->value = other->value;
     other->value = 0xFFFFFFFF;
@@ -91,8 +91,8 @@ struct GraphState {
   unsigned active;
   unsigned stateData[8];
 };
-struct GraphKey {
-  const void *identity;
+struct BSFixedString {
+  const void *pData;
 };
 struct Transition {
   unsigned target;
@@ -116,7 +116,7 @@ typedef void (*TransitionFn)(unsigned, const void *, GraphState *);
 extern TransitionFn pEnterStatesA[8];
 extern void MemoryManager_AutoScrapBuffer_ctor_uint64(Scratch *, size_t, size_t);
 extern void MemoryManager_AutoScrapBuffer_dtor(Scratch *);
-int FaceEmotionalIdles_TransitionToState(const GraphKey &key, const unsigned &stateIndex,
+int FaceEmotionalIdles_TransitionToState(const BSFixedString &key, const unsigned &stateIndex,
                   float duration) {
   GraphTransitions &table = state_2;
   int result = -1;
@@ -124,7 +124,7 @@ int FaceEmotionalIdles_TransitionToState(const GraphKey &key, const unsigned &st
     GraphState &state = pInternalDataA[stateIndex];
     result = -3;
     for (unsigned i = 0; i < table.count; ++i) {
-      if (table.names[i] == key.identity) {
+      if (table.names[i] == key.pData) {
         unsigned target = i;
         i = table.count;
         unsigned active = state.active;
@@ -1243,9 +1243,9 @@ void FaceEmotionalIdles::FillPhonemesAndModifiersFromStates() {
 // @f4 0x1409c2d90
 namespace ns_BSFixedString_vector_deleting_dtor {
 struct StringEntry;
-struct FixedString
+struct BSFixedString
 {
-    StringEntry* entry;
+    StringEntry* pData;
 
     void* BSFixedString_vector_deleting_dtor(uint32_t flags);
 };
@@ -1259,7 +1259,7 @@ struct StringArrayHeader
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSFixedString_dtor(FixedString* string);
+void BSFixedString_dtor(BSFixedString* string);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
@@ -1272,13 +1272,13 @@ inline void FreeStringStorage(void* allocation)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
 }
 
-void* FixedString::BSFixedString_vector_deleting_dtor(uint32_t flags)
+void* BSFixedString::BSFixedString_vector_deleting_dtor(uint32_t flags)
 {
     if (flags & 2)
     {
         StringArrayHeader* header = reinterpret_cast<StringArrayHeader*>(this) - 1;
         int32_t count = header->count;
-        FixedString* end = this + count;
+        BSFixedString* end = this + count;
         while (--count >= 0)
         {
             BSFixedString_dtor(--end);

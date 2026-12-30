@@ -961,10 +961,10 @@ template void hkArrayUtil::destruct<hkVariableTweakingHelper::Vector4VariableInf
 
 // @f4 0x141f56040
 namespace ns_hkVariableTweakingHelper_BoolVariableInfo_ctor {
-struct Object;
+struct BoolVariableInfo;
 struct Object2;
 
-struct Object
+struct BoolVariableInfo
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -980,7 +980,7 @@ struct Object2
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkVariableTweakingHelper_BoolVariableInfo_ctor(Object2* apArg1, Object* apArg2)
+void* hkVariableTweakingHelper_BoolVariableInfo_ctor(Object2* apArg1, BoolVariableInfo* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
     apArg1->m8 = apArg2->m8;
@@ -1000,10 +1000,10 @@ void* hkVariableTweakingHelper_BoolVariableInfo_ctor_2(void* apArg1)
 
 // @f4 0x141f560a0
 namespace ns_hkVariableTweakingHelper_IntVariableInfo_ctor {
-struct Object;
+struct IntVariableInfo;
 struct Object2;
 
-struct Object
+struct IntVariableInfo
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
@@ -1019,7 +1019,7 @@ struct Object2
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkVariableTweakingHelper_IntVariableInfo_ctor(Object2* apArg1, Object* apArg2)
+void* hkVariableTweakingHelper_IntVariableInfo_ctor(Object2* apArg1, IntVariableInfo* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
     apArg1->m8 = apArg2->m8;
@@ -1039,10 +1039,10 @@ void* hkVariableTweakingHelper_IntVariableInfo_ctor_2(void* apArg1)
 
 // @f4 0x141f560f0
 namespace ns_hkVariableTweakingHelper_RealVariableInfo_ctor {
-struct Object;
+struct RealVariableInfo;
 struct Object2;
 
-struct Object
+struct RealVariableInfo
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
@@ -1058,7 +1058,7 @@ struct Object2
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkVariableTweakingHelper_RealVariableInfo_ctor(Object2* apArg1, Object* apArg2)
+void* hkVariableTweakingHelper_RealVariableInfo_ctor(Object2* apArg1, RealVariableInfo* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
     apArg1->m8 = apArg2->m8;
@@ -1078,10 +1078,10 @@ void* hkVariableTweakingHelper_RealVariableInfo_ctor_2(void* apArg1)
 
 // @f4 0x141f56140
 namespace ns_hkVariableTweakingHelper_Vector4VariableInfo_ctor {
-struct Object;
+struct Vector4VariableInfo;
 struct Object2;
 
-struct Object
+struct Vector4VariableInfo
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
@@ -1103,7 +1103,7 @@ struct Object2
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkVariableTweakingHelper_Vector4VariableInfo_ctor(Object2* apArg1, Object* apArg2)
+void* hkVariableTweakingHelper_Vector4VariableInfo_ctor(Object2* apArg1, Vector4VariableInfo* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
     apArg1->m8 = apArg2->m8;
@@ -1386,7 +1386,7 @@ namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_pushBack {
 struct IntArray;
 struct Object;
 
-struct Entry16
+struct BoolVariableInfo
 {
     uint64_t unk00;
     uint8_t unk08;
@@ -1398,19 +1398,19 @@ struct Entry16
 
 struct Entry16Array
 {
-    Entry16* data;
+    BoolVariableInfo* data;
     int32_t size;
     uint32_t capacityBits;
 };
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 void hkStringPtr_ctor_2(Object*,const Object*);
 
-void hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_pushBack(Entry16Array* array, void* lock, const Entry16* entry)
+void hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_pushBack(Entry16Array* array, void* lock, const BoolVariableInfo* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (IntArray*)array, 0x10);
 
-    Entry16* slot = array->data + array->size;
+    BoolVariableInfo* slot = array->data + array->size;
     if (slot != 0)
     {
         hkStringPtr_ctor_2((Object*)slot, (const Object*)entry);
@@ -1426,7 +1426,7 @@ void hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_pushBack(Entry16Array
 namespace ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_pushBack {
 struct IntArray;
 
-struct Object
+struct IntVariableInfo
 {
     uint64_t unk00;
     uint32_t unk08;
@@ -1437,19 +1437,19 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    IntVariableInfo* data;
     int32_t size;
     uint32_t capacityBits;
 };
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
-void hkStringPtr_ctor_2(Object* dest, const Object* src);
+void hkStringPtr_ctor_2(IntVariableInfo* dest, const IntVariableInfo* src);
 
-void hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_pushBack(EntryArray* array, void* lock, const Object* entry)
+void hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_pushBack(EntryArray* array, void* lock, const IntVariableInfo* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (IntArray*)array, 0x10);
 
-    Object* slot = &array->data[array->size];
+    IntVariableInfo* slot = &array->data[array->size];
     if (slot != 0)
     {
         hkStringPtr_ctor_2(slot, entry);
@@ -1464,7 +1464,7 @@ void hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_pushBack(EntryArray* a
 // @f4 0x141f56750
 namespace ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_pushBack {
 struct Object;
-struct Object2;
+struct RealVariableInfo;
 struct Object3;
 
 struct Object
@@ -1474,7 +1474,7 @@ struct Object
     int mc;
 };
 
-struct Object2
+struct RealVariableInfo
 {
     void* m0;
     int m8;
@@ -1491,7 +1491,7 @@ struct Object3
 void hkArrayUtil_reserveMore(void*, Object*, int);
 void hkStringPtr_ctor_2(void*, void*);
 
-void hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_pushBack(Object* apArg1, void* apArg2, Object2* apArg3)
+void hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_pushBack(Object* apArg1, void* apArg2, RealVariableInfo* apArg3)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -1513,7 +1513,7 @@ namespace ns_hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_pushBack {
 struct IntArray;
 struct Object;
 
-struct LocalObject
+struct Vector4VariableInfo
 {
     uint64_t unk00;
     uint32_t unk08;
@@ -1525,19 +1525,19 @@ struct LocalObject
 
 struct EntryArray
 {
-    LocalObject* data;
+    Vector4VariableInfo* data;
     int32_t size;
     uint32_t capacityBits;
 };
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 void hkStringPtr_ctor_2(Object*,const Object*);
 
-void hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_pushBack(EntryArray* array, void* lock, const LocalObject* entry)
+void hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_pushBack(EntryArray* array, void* lock, const Vector4VariableInfo* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (IntArray*)array, 0x20);
 
-    LocalObject* slot = array->data + array->size;
+    Vector4VariableInfo* slot = array->data + array->size;
     if (slot != 0)
     {
         hkStringPtr_ctor_2((Object*)slot, (const Object*)entry);
@@ -1850,11 +1850,11 @@ namespace ns_hkArray_pushBack_BoolVariableInfo {
 struct IntArray;
 struct Object;
 
-struct LocalObject
+struct BoolVariableInfo
 {
-    uint64_t unk00;
-    uint8_t unk08;
-    uint8_t unk09;
+    uint64_t m_name;
+    uint8_t m_value;
+    uint8_t m_tweakOn;
     uint8_t unk0a;
     uint8_t unk0b;
     uint32_t unk0c;
@@ -1862,7 +1862,7 @@ struct LocalObject
 
 struct EntryArray
 {
-    LocalObject* data;
+    BoolVariableInfo* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -1871,17 +1871,17 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 void hkStringPtr_ctor_2(Object*,const Object*);
 
-void hkArray_pushBack_BoolVariableInfo(EntryArray* array, const LocalObject* entry)
+void hkArray_pushBack_BoolVariableInfo(EntryArray* array, const BoolVariableInfo* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 0x10);
 
-    LocalObject* slot = &array->data[array->size];
+    BoolVariableInfo* slot = &array->data[array->size];
     if (slot != 0)
     {
         hkStringPtr_ctor_2((Object*)slot, (const Object*)entry);
-        slot->unk08 = entry->unk08;
-        slot->unk09 = entry->unk09;
+        slot->m_value = entry->m_value;
+        slot->m_tweakOn = entry->m_tweakOn;
     }
 
     array->size++;
@@ -1893,16 +1893,16 @@ namespace ns_hkArray_pushBack_IntVariableInfo {
 struct IntArray;
 struct Object;
 
-struct LocalObject
+struct IntVariableInfo
 {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint8_t unk0c;
+    uint64_t m_name;
+    uint32_t m_value;
+    uint8_t m_tweakOn;
 };
 
 struct EntryArray
 {
-    LocalObject* data;
+    IntVariableInfo* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -1911,17 +1911,17 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, IntArray*, uint32_t);
 void hkStringPtr_ctor_2(Object*, const Object*);
 
-void hkArray_pushBack_IntVariableInfo(EntryArray* array, const LocalObject* entry)
+void hkArray_pushBack_IntVariableInfo(EntryArray* array, const IntVariableInfo* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc), reinterpret_cast<IntArray*>(array), 0x10);
 
-    LocalObject* slot = array->data + array->size;
+    IntVariableInfo* slot = array->data + array->size;
     if (slot != 0)
     {
         hkStringPtr_ctor_2(reinterpret_cast<Object*>(slot), reinterpret_cast<const Object*>(entry));
-        slot->unk08 = entry->unk08;
-        slot->unk0c = entry->unk0c;
+        slot->m_value = entry->m_value;
+        slot->m_tweakOn = entry->m_tweakOn;
     }
 
     array->size++;
@@ -1931,7 +1931,7 @@ void hkArray_pushBack_IntVariableInfo(EntryArray* array, const LocalObject* entr
 // @f4 0x141f56ce0
 namespace ns_hkArray_pushBack_RealVariableInfo {
 struct Object;
-struct Object2;
+struct RealVariableInfo;
 struct Object3;
 
 struct Object
@@ -1941,9 +1941,9 @@ struct Object
     int mc;
 };
 
-struct Object2
+struct RealVariableInfo
 {
-    void* m0;
+    void* m_name;
     int m8;
     unsigned char m10;
 };
@@ -1959,7 +1959,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 void hkStringPtr_ctor_2(void*, void*);
 
-void hkArray_pushBack_RealVariableInfo(Object* apArg1, Object2* apArg2)
+void hkArray_pushBack_RealVariableInfo(Object* apArg1, RealVariableInfo* apArg2)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -1981,19 +1981,19 @@ namespace ns_hkArray_pushBack_Vector4VariableInfo {
 struct IntArray;
 struct Object;
 
-struct LocalObject
+struct Vector4VariableInfo
 {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint8_t unk18;
+    uint64_t m_name;
+    uint32_t m_x;
+    uint32_t m_y;
+    uint32_t m_z;
+    uint32_t m_w;
+    uint8_t m_tweakOn;
 };
 
 struct EntryArray
 {
-    LocalObject* data;
+    Vector4VariableInfo* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -2002,20 +2002,20 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 void hkStringPtr_ctor_2(Object*,const Object*);
 
-void hkArray_pushBack_Vector4VariableInfo(EntryArray* array, const LocalObject* entry)
+void hkArray_pushBack_Vector4VariableInfo(EntryArray* array, const Vector4VariableInfo* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 0x20);
 
-    LocalObject* slot = array->data + array->size;
+    Vector4VariableInfo* slot = array->data + array->size;
     if (slot != 0)
     {
         hkStringPtr_ctor_2((Object*)slot, (const Object*)entry);
-        slot->unk08 = entry->unk08;
-        slot->unk0c = entry->unk0c;
-        slot->unk10 = entry->unk10;
-        slot->unk14 = entry->unk14;
-        slot->unk18 = entry->unk18;
+        slot->m_x = entry->m_x;
+        slot->m_y = entry->m_y;
+        slot->m_z = entry->m_z;
+        slot->m_w = entry->m_w;
+        slot->m_tweakOn = entry->m_tweakOn;
     }
 
     ++array->size;

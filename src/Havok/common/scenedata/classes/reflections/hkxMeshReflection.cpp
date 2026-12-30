@@ -148,15 +148,15 @@ void* getVtablehkxMesh()
 namespace ns_hkArrayUtil_destruct_hkxAttributeGroup {
 void hkxAttributeGroup_dtor(void* entry);
 
-struct Entry {
+struct hkStringPtr {
     char unk00[0x18];
 };
 
-struct Table {
-    Entry entries[1];
+struct hkxAttributeGroup {
+    hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkxAttributeGroup(Table* table, int count)
+void hkArrayUtil_destruct_hkxAttributeGroup(hkxAttributeGroup* table, int count)
 {
     for (int index = count - 1; index >= 0; --index)
     {
@@ -222,9 +222,9 @@ template hkArray<hkxAttributeGroup, hkContainerHeapAllocator>::~hkArray();
 
 // @f4 0x141a69220
 namespace ns_hkxMesh_UserChannelInfo_dtor {
-struct Object;
+struct UserChannelInfo;
 
-struct Object
+struct UserChannelInfo
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -235,7 +235,7 @@ struct Object
 void hkStringPtr_dtor(void*);
 void hkxAttributeHolder_dtor(void*);
 
-void hkxMesh_UserChannelInfo_dtor(Object* apArg1)
+void hkxMesh_UserChannelInfo_dtor(UserChannelInfo* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m28);
     hkStringPtr_dtor(&apArg1->m20);
@@ -324,11 +324,11 @@ void hkxAttributeHolder_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x141a694d0
 namespace ns_hkxMesh_UserChannelInfo_scalar_deleting_dtor {
-struct Object;
+struct UserChannelInfo;
 struct Object2;
 struct Object3;
 
-struct Object
+struct UserChannelInfo
 {
     uint8_t pad0[0xa];
     unsigned short ma; // +0xa
@@ -356,7 +356,7 @@ void hkStringPtr_dtor(void*);
 void hkxAttributeHolder_dtor(void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkxMesh_UserChannelInfo_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* hkxMesh_UserChannelInfo_scalar_deleting_dtor(UserChannelInfo* apArg1, int apArg2)
 {
     hkStringPtr_dtor(&apArg1->m28);
     hkStringPtr_dtor(&apArg1->m20);
@@ -377,11 +377,11 @@ void* hkxMesh_UserChannelInfo_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141a69540
 namespace ns_hkxAttribute_scalar_deleting_dtor {
-struct Object;
+struct hkxAttribute;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkxAttribute
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -397,11 +397,11 @@ struct Object3
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void vf2(hkxAttribute*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
-void hkStringPtr_dtor(Object*);
+void hkStringPtr_dtor(hkxAttribute*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
 static inline void HkRemoveReference(void* p)
@@ -423,7 +423,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkxAttribute_scalar_deleting_dtor(Object* apArg1, int apArg2)
+hkxAttribute* hkxAttribute_scalar_deleting_dtor(hkxAttribute* apArg1, int apArg2)
 {
     if (apArg1->m8 != 0)
     {

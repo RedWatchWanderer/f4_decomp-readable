@@ -141,7 +141,7 @@ class Actor;
 class BGSProcedureUseMagic;
 
 // The procedure's target as checked here: virtual slot 19 (vtable offset 0x98) says whether it is still usable.
-class UseMagicTargetVirtuals19 {
+class IAIWorldLocation {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -166,10 +166,10 @@ public:
 };
 
 // What runs a procedure: the actor at +0x00 and the package data at +0x10.
-struct UseMagicProcedureOwner {
-    Actor* actor;   // 00
-    void* unk08;    // 08
-    void* package;  // 10
+struct BGSProcessParams {
+    Actor* rProcessingActor;   // 00
+    void* pQuest;    // 08
+    void* PackageData;  // 10
 };
 
 // The use-magic procedure's running state.
@@ -178,7 +178,7 @@ struct UseMagicExecState {
     uint32_t unk10;                     // 10
     uint32_t unk14;                     // 14
     char unk18[0x08];                   // 18
-    UseMagicTargetVirtuals19* target;   // 20
+    IAIWorldLocation* target;   // 20
     char unk28[0x10];                   // 28
     void* unk38;                        // 38
     char unk40[0x10];                   // 40
@@ -188,9 +188,9 @@ struct UseMagicExecState {
 };
 
 // The procedure's execution context.
-struct UseMagicProcedureContext {
-    UseMagicProcedureOwner* owner;  // 00
-    UseMagicExecState* state;       // 08
+struct BGSProcessContext {
+    BGSProcessParams* rParams;  // 00
+    UseMagicExecState* rExecState;       // 08
 };
 
 // An integer package data entry (its value at +0x10).
@@ -201,20 +201,20 @@ struct UseMagicPackageInt {
 
 UseMagicPackageInt* BGSProcedureBase_ParameterArray_GetParam_2(void* data, uint32_t index, void* package);  // a package data entry
 // Finds a target for the procedure.
-void BGSProcedureBase_AllocateLocation(BGSProcedureUseMagic* procedure, UseMagicProcedureContext* context, uint32_t kind,
-                   UseMagicTargetVirtuals19** target);
+void BGSProcedureBase_AllocateLocation(BGSProcedureUseMagic* procedure, BGSProcessContext* context, uint32_t kind,
+                   IAIWorldLocation** target);
 int32_t BSRandom_Int_2(int32_t low, int32_t high);   // a random integer in [low, high]
-void BGSProcessContext_SetNodeFailed(UseMagicProcedureContext* context);  // ends the procedure
+void BGSProcessContext_SetNodeFailed(BGSProcessContext* context);  // ends the procedure
 
 // src: RTTI .?AVBGSProcedureUseMagic@@, virtual function slot 9; the real name is not known yet.
 // Starts a use-magic run when there is no usable target: resets the state, picks how many times to cast from the
 // package's minimum/maximum entries (8 and 9, at least 1), finds a target and ends the procedure when there is none.
-void BGSProcedureUseMagic_InitExecState(BGSProcedureUseMagic* procedure, UseMagicProcedureContext* context)
+void BGSProcedureUseMagic_InitExecState(BGSProcedureUseMagic* procedure, BGSProcessContext* context)
 {
-    if (!*reinterpret_cast<void**>(reinterpret_cast<char*>(context->owner->actor) + 0x300)) {
+    if (!*reinterpret_cast<void**>(reinterpret_cast<char*>(context->rParams->rProcessingActor) + 0x300)) {
         return;
     }
-    UseMagicExecState* state = context->state;
+    UseMagicExecState* state = context->rExecState;
     if (state->target && state->target->IsUsable()) {
         return;
     }
@@ -222,7 +222,7 @@ void BGSProcedureUseMagic_InitExecState(BGSProcedureUseMagic* procedure, UseMagi
     state->unk14 = 2;
     state->unk38 = NULL;
     state->unk58 = 0;
-    void* package = context->owner->package;
+    void* package = context->rParams->PackageData;
     UseMagicPackageInt* minimum = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<char*>(procedure) + 8, 8, package);
     UseMagicPackageInt* maximum = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<char*>(procedure) + 8, 9, package);
     int32_t high = maximum->value;
@@ -249,7 +249,7 @@ void BGSProcedureUseMagic_InitExecState(BGSProcedureUseMagic* procedure, UseMagi
 
 // @f4 0x14070ba70
 namespace ns_BGSProcedureUseMagic_InitActorLocation {
-class CheckTarget
+class IAIWorldLocation
 {
 public:
     virtual void unk00();
@@ -280,16 +280,16 @@ struct Holder
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    CheckTarget* target;
+    IAIWorldLocation* target;
 };
 
-struct Arg2
+struct BGSProcessContext
 {
-    uint64_t unk00;
-    Holder* holder;
+    uint64_t rParams;
+    Holder* rExecState;
 };
 
-class Source
+class BGSProcedureUseMagic
 {
 public:
     virtual void unk00();
@@ -304,11 +304,11 @@ public:
     virtual void unk48(void* arg);
 };
 
-void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* context, CheckTarget* target);
+void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* context, IAIWorldLocation* target);
 
-void BGSProcedureUseMagic_InitActorLocation(Source* source, Arg2* arContext, void* context)
+void BGSProcedureUseMagic_InitActorLocation(BGSProcedureUseMagic* source, BGSProcessContext* arContext, void* context)
 {
-    Holder* holder = arContext->holder;
+    Holder* holder = arContext->rExecState;
     if (holder->target == 0 || !holder->target->unk98())
     {
         source->unk48(arContext);
@@ -643,7 +643,7 @@ struct SpellCastSink
     const void* dispatch;
 };
 
-struct UseMagicExecutionState
+struct BGSProcedureUseMagicExecState
 {
     const void* dispatch;
     SpellCastSink spellCastSink;
@@ -651,10 +651,10 @@ struct UseMagicExecutionState
     void BGSProcedureUseMagicExecState_dtor();
 };
 
-void BGSProcedureUseMagicExecState_RecycleChildren(UseMagicExecutionState* state);
+void BGSProcedureUseMagicExecState_RecycleChildren(BGSProcedureUseMagicExecState* state);
 void TESObjectREFR_Events_UnregisterForSpellCast(SpellCastSink* sink);
 
-void UseMagicExecutionState::BGSProcedureUseMagicExecState_dtor()
+void BGSProcedureUseMagicExecState::BGSProcedureUseMagicExecState_dtor()
 {
     dispatch = BGSProcedureUseMagicExecState_vftable_BGSTypedItem;
     spellCastSink.dispatch = BGSProcedureUseMagicExecState_vftable_BSTEventSink;
@@ -688,7 +688,7 @@ public:
 };
 
 // src: RTTI (TESObjectREFR : TESForm, BSHandleRefObject, ...)
-struct LocalTESObjectREFR
+struct TESObjectREFR
 {
     char formPart[0x20];
     LocalBSHandleRefObject handleRefObject;   // 20
@@ -704,7 +704,7 @@ struct RefPtr
             object->handleRefObject.DecRefHandle();
     }
 
-    LocalTESObjectREFR* object;
+    TESObjectREFR* object;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, RefPtr& out) throw();   // look up a reference by handle
@@ -715,10 +715,10 @@ struct MagicItem
     uint32_t id;   // 14
 };
 
-struct SpellEvent
+struct TESSpellCastEvent
 {
-    LocalTESObjectREFR* caster;   // 00
-    uint32_t spellID;                 // 08
+    TESObjectREFR* hCaster;   // 00
+    uint32_t uiSpellFormID;                 // 08
 };
 
 // src: RTTI (BGSProcedureUseMagicExecState)
@@ -726,7 +726,7 @@ class BGSProcedureUseMagicExecState
 {
 public:
     virtual ~BGSProcedureUseMagicExecState();
-    virtual int ProcessEvent(const SpellEvent& event, void* source);   // slot 1
+    virtual int ProcessEvent(const TESSpellCastEvent& event, void* source);   // slot 1
 
     char unk08[0x0c - 0x08];
     int32_t state;                 // 0c
@@ -738,12 +738,12 @@ public:
     int16_t castsLeft;             // 48
 };
 
-int BGSProcedureUseMagicExecState::ProcessEvent(const SpellEvent& event, void* source)
+int BGSProcedureUseMagicExecState::ProcessEvent(const TESSpellCastEvent& event, void* source)
 {
     RefPtr target;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&targetHandle, target);
     if (target.object) {
-        if (spell && target.object == event.caster && event.spellID == spell->id && state == 6) {
+        if (spell && target.object == event.hCaster && event.uiSpellFormID == spell->id && state == 6) {
             --castsLeft;
             state = 5;
         }
@@ -756,7 +756,7 @@ int BGSProcedureUseMagicExecState::ProcessEvent(const SpellEvent& event, void* s
 namespace ns_BGSProcedureUseMagicExecState_CleanUp {
 struct ActorStuff;
 
-struct Ref {
+struct MagicCaster {
 	virtual void v0();
 	virtual void v1();
 	virtual void v2();
@@ -789,46 +789,46 @@ struct Process {
 	void* high;
 };
 
-struct LocalActor : Ref {
+struct Actor : MagicCaster {
 	uint8_t pad[0x130 - sizeof(void*)];
 	uint32_t flags;
 	uint8_t pad2[0x300 - 0x134];
-	void* high;
+	void* pCurrentProcess;
 };
 
-struct Exec {
+struct BGSProcedureUseMagicExecState {
 	virtual void v0();
 	uint8_t pad[0x38 - 8];
-	void* item;
+	void* pMagic;
 	uint8_t pad2[0x4c - 0x40];
-	uint32_t index;
-	void BGSProcedureUseMagicExecState_CleanUp(LocalActor** pActor);
+	uint32_t eCastingSource;
+	void BGSProcedureUseMagicExecState_CleanUp(Actor** pActor);
 };
 
-void Actor_ClearLookAtTarget(LocalActor* a);
-void Actor_SetLooking(LocalActor* a, float f);
-Ref* Actor_GetMagicCasterAt(LocalActor* a, uint32_t idx);
-void MagicCaster_InterruptCast(Ref* r, int z);
-void AIProcess_ClearProcedureHeadTrackTarget(void* h, LocalActor* a, bool b);
+void Actor_ClearLookAtTarget(Actor* a);
+void Actor_SetLooking(Actor* a, float f);
+MagicCaster* Actor_GetMagicCasterAt(Actor* a, uint32_t idx);
+void MagicCaster_InterruptCast(MagicCaster* r, int z);
+void AIProcess_ClearProcedureHeadTrackTarget(void* h, Actor* a, bool b);
 void AIProcess_SetAlwaysHit(void* h, int z);
 void AIProcess_SetDoNoDamage(void* h, int z);
 void AIProcess_SetDetectAlert(void* h, int z);
 void AIProcess_SetProcedureDoesEquip(void* h, int z);
 
-void Exec::BGSProcedureUseMagicExecState_CleanUp(LocalActor** pActor)
+void BGSProcedureUseMagicExecState::BGSProcedureUseMagicExecState_CleanUp(Actor** pActor)
 {
-	LocalActor* actor = *pActor;
+	Actor* actor = *pActor;
 	Actor_ClearLookAtTarget(actor);
 	Actor_SetLooking(actor, 0.0f);
 	actor->flags &= 0xbfffffff;
-	if (item) {
-		Ref* r = Actor_GetMagicCasterAt(actor, index);
+	if (pMagic) {
+		MagicCaster* r = Actor_GetMagicCasterAt(actor, eCastingSource);
 		if (r) {
 			MagicCaster_InterruptCast(r, 0);
 			r->v24(0);
 		}
 	}
-	void* h = actor->high;
+	void* h = actor->pCurrentProcess;
 	if (h) {
 		AIProcess_ClearProcedureHeadTrackTarget(h, actor, true);
 		AIProcess_SetAlwaysHit(h, 0);
@@ -2037,7 +2037,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -2048,7 +2048,7 @@ struct Collection {
 void BSTArray_ForEach_GetObjectbyPackObjTypeFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_GetObjectbyPackObjTypeFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_GetObjectbyPackObjTypeFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_GetObjectbyPackObjTypeFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_GetObjectbyPackObjTypeFunctor(items, argument);
@@ -2057,7 +2057,7 @@ void Collection::BGSInventoryList_ForEach_GetObjectbyPackObjTypeFunctor(void* ar
 
 // @f4 0x14070e270
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_4f5e9e35_lambda_e66c4802 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -2065,27 +2065,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_4f5e9e35_lambda_e66c4802(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_4f5e9e35_lambda_e66c4802(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_4f5e9e35_lambda_e66c4802(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -2094,63 +2094,63 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_4f5e9e35_lambda_e66c4802(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_4f5e9e35_lambda_e66c4802
 
 // @f4 0x14070e340
 namespace ns_TESContainer_ForEachContainerObject_lambda_53eb7f7a {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
-    uint32_t limit;
+    uint32_t uiCount;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t GetObjectbyPackObjTypeFunctor_operator_call(void* owner, Target* target);
+uint32_t GetObjectbyPackObjTypeFunctor_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->uiCount = count < 1 ? 1 : count;
         result = GetObjectbyPackObjTypeFunctor_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_53eb7f7a(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_53eb7f7a(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -2346,11 +2346,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -2359,7 +2359,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2394,9 +2394,9 @@ struct BGSProcedureParamInfo
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -2422,7 +2422,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -2644,9 +2644,9 @@ BGSProcedureUseMagic* BGSProcedureUseMagic_ScalarDeletingDestructor(BGSProcedure
 
 // @f4 0x14070ea40
 namespace ns_BGSProcedureUseMagicExecState_scalar_deleting_dtor {
-struct Object;
+struct BGSProcedureUseMagicExecState;
 
-struct Object
+struct BGSProcedureUseMagicExecState
 {
     void* m0; // +0x0
     void* m8; // +0x8
@@ -2659,11 +2659,11 @@ extern unsigned char BGSProcedureUseMagicExecState_vftable_BGSTypedItem[];
 extern unsigned char BGSProcedureUseMagicExecState_vftable_BSTEventSink[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESObjectREFR_Events_UnregisterForSpellCast(void*);
-void* BGSProcedureUseMagicExecState_RecycleChildren(Object*, int);
+void* BGSProcedureUseMagicExecState_RecycleChildren(BGSProcedureUseMagicExecState*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSProcedureUseMagicExecState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSProcedureUseMagicExecState_scalar_deleting_dtor(BGSProcedureUseMagicExecState* apArg1, int apArg2)
 {
     apArg1->m0 = BGSProcedureUseMagicExecState_vftable_BGSTypedItem;
     apArg1->m8 = BGSProcedureUseMagicExecState_vftable_BSTEventSink;
@@ -2789,35 +2789,35 @@ void* GetObjectbyPackObjTypeFunctor_QFoundObj(UnkObject* self) {
 namespace ns_MagicCaster_QIsCasting {
 // MagicCaster_QIsCasting: whether the pointer at +0x28 is set.
 // src: reasoned (name unknown)
-struct Object {
+struct MagicCaster {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t hSounds_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    void*    value;  // 28
+    void*    pCurrentSpell;  // 28
 
     bool MagicCaster_QIsCasting();
 };
 
-bool Object::MagicCaster_QIsCasting()
+bool MagicCaster::MagicCaster_QIsCasting()
 {
-    return value != 0;
+    return pCurrentSpell != 0;
 }
 }   // namespace ns_MagicCaster_QIsCasting
 
 // @f4 0x14070ec70
 namespace ns_MagicCaster_QMagicCasterState {
-struct Object
+struct MagicCaster
 {
     uint8_t unk00[0x30];
-    uint32_t value; // 0x30
+    uint32_t eState; // 0x30
 };
 
 // Returns the 32-bit field at offset 0x30.
-uint32_t MagicCaster_QMagicCasterState(const Object* object)
+uint32_t MagicCaster_QMagicCasterState(const MagicCaster* object)
 {
-    return object->value;
+    return object->eState;
 }
 }   // namespace ns_MagicCaster_QMagicCasterState
 
@@ -2825,19 +2825,19 @@ uint32_t MagicCaster_QMagicCasterState(const Object* object)
 namespace ns_BGSEquipSlot_QParent {
 // BGSEquipSlot_QParent: returns entry a_index of the pointer array whose data is at +0x20.
 // src: reasoned (name unknown)
-struct Object {
+struct BGSEquipSlot {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    void**   data;  // 20
+    void**   ParentSlotA_pBuffer;  // 20
 
     void* BGSEquipSlot_QParent(uint32_t a_index);
 };
 
-void* Object::BGSEquipSlot_QParent(uint32_t a_index)
+void* BGSEquipSlot::BGSEquipSlot_QParent(uint32_t a_index)
 {
-    return data[a_index];
+    return ParentSlotA_pBuffer[a_index];
 }
 }   // namespace ns_BGSEquipSlot_QParent
 

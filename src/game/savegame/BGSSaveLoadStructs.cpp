@@ -501,43 +501,43 @@ extern "C" void* memset_2(void* dest, int value, uint64_t count);
 extern "C" void* NiTMapBase_vftable_ENUM_FORM_ID;
 extern "C" void* BGSSaveLoadStatsMap_vftable;
 
-struct Cls {
+struct BGSSaveLoadStatsMap {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_uiHashSize;
     uint32_t unk0c;
-    void* unk10;
-    uint32_t unk18;
+    void* m_ppkHashTable;
+    uint32_t m_kAllocator;
     uint8_t unk1c[4];
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    uint32_t unk38;
+    void* MiscSaveStats_m_item;
+    void* MiscSaveStats_m_pkNext;
+    void* pFile;
+    uint32_t uiOutputStats;
 };
 
-extern "C" Cls* BGSSaveLoadStatsMap_ctor(Cls* self, uint32_t flags)
+extern "C" BGSSaveLoadStatsMap* BGSSaveLoadStatsMap_ctor(BGSSaveLoadStatsMap* self, uint32_t flags)
 {
     void* vtbl1 = &NiTMapBase_vftable_ENUM_FORM_ID;
     void* vtbl2 = &BGSSaveLoadStatsMap_vftable;
     self->vtable = vtbl1;
-    self->unk08 = 0x25;
-    self->unk18 = 0;
+    self->m_uiHashSize = 0x25;
+    self->m_kAllocator = 0;
     void* mem = NiMalloc_uint64(0x128);
-    uint64_t size = static_cast<uint64_t>(self->unk08) << 3;
-    self->unk10 = mem;
+    uint64_t size = static_cast<uint64_t>(self->m_uiHashSize) << 3;
+    self->m_ppkHashTable = mem;
     memset_2(mem, 0, size);
     self->vtable = vtbl2;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk20 = nullptr;
-    self->unk28 = nullptr;
-    self->unk30 = nullptr;
-    self->unk38 = flags;
+    self->MiscSaveStats_m_item = nullptr;
+    self->MiscSaveStats_m_pkNext = nullptr;
+    self->pFile = nullptr;
+    self->uiOutputStats = flags;
     return self;
 }
 }   // namespace ns_BGSSaveLoadStatsMap_ctor
 
 // @f4 0x140cffae0
 namespace ns_BGSSaveLoadStatsMap_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}void NiFree_NiMemoryDefines(void*);extern void* BGSSaveLoadStatsMap_vftable[];extern void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];extern void* NiTMapBase_vftable_ENUM_FORM_ID[];struct List{void* data;List* next;void FreeData(){for(List* p=this;p;p=p->next)Free(p->data);}void BSSimpleList_MiscSaveStat_dtor();};struct Item{Item* next;unsigned key;List* value;};struct Owned{virtual ~Owned();};struct Map;struct MapVtable{void* slot0;unsigned (*Hash)(const Map*,unsigned);};struct Map{MapVtable* vtable;unsigned count,field0c;Item** buckets;void* field18;List list;Owned* owned;Item* First()const{for(unsigned i=0;i<count;++i)if(buckets[i])return buckets[i];return 0;}void Next(Item*& pos,unsigned& key,List*& value)const{Item* item=pos;key=item->key;value=item->value;if(item->next){pos=item->next;return;}unsigned i=vtable->Hash(this,item->key);for(++i;i<count;++i){item=buckets[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_ENUM_FORM_ID();void BGSSaveLoadStatsMap_dtor();};void Map::BGSSaveLoadStatsMap_dtor(){vtable=(MapVtable*)BGSSaveLoadStatsMap_vftable;delete owned;Item* pos=First();while(pos){unsigned key;List* value;Next(pos,key,value);if(value)value->FreeData();}list.FreeData();list.BSSimpleList_MiscSaveStat_dtor();vtable=(MapVtable*)NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;NiTMapBase_RemoveAll_ENUM_FORM_ID();vtable=(MapVtable*)NiTMapBase_vftable_ENUM_FORM_ID;NiTMapBase_RemoveAll_ENUM_FORM_ID();NiFree_NiMemoryDefines(buckets);}
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}void NiFree_NiMemoryDefines(void*);extern void* BGSSaveLoadStatsMap_vftable[];extern void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];extern void* NiTMapBase_vftable_ENUM_FORM_ID[];struct List{void* data;List* next;void FreeData(){for(List* p=this;p;p=p->next)Free(p->data);}void BSSimpleList_MiscSaveStat_dtor();};struct Item{Item* next;unsigned key;List* value;};struct Owned{virtual ~Owned();};struct BGSSaveLoadStatsMap;struct MapVtable{void* slot0;unsigned (*Hash)(const BGSSaveLoadStatsMap*,unsigned);};struct BGSSaveLoadStatsMap{MapVtable* vtable;unsigned count,field0c;Item** buckets;void* field18;List list;Owned* owned;Item* First()const{for(unsigned i=0;i<count;++i)if(buckets[i])return buckets[i];return 0;}void Next(Item*& pos,unsigned& key,List*& value)const{Item* item=pos;key=item->key;value=item->value;if(item->next){pos=item->next;return;}unsigned i=vtable->Hash(this,item->key);for(++i;i<count;++i){item=buckets[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_ENUM_FORM_ID();void BGSSaveLoadStatsMap_dtor();};void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_dtor(){vtable=(MapVtable*)BGSSaveLoadStatsMap_vftable;delete owned;Item* pos=First();while(pos){unsigned key;List* value;Next(pos,key,value);if(value)value->FreeData();}list.FreeData();list.BSSimpleList_MiscSaveStat_dtor();vtable=(MapVtable*)NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;NiTMapBase_RemoveAll_ENUM_FORM_ID();vtable=(MapVtable*)NiTMapBase_vftable_ENUM_FORM_ID;NiTMapBase_RemoveAll_ENUM_FORM_ID();NiFree_NiMemoryDefines(buckets);}
 }   // namespace ns_BGSSaveLoadStatsMap_dtor
 
 // @f4 0x140cffc70
@@ -679,9 +679,9 @@ template <class T> struct PackedField {
     return *this;
   }
 };
-struct ChangeFlags {
-  unsigned bits;
-  operator unsigned() const { return bits; }
+struct BGSChangeFlags {
+  unsigned iFlags;
+  operator unsigned() const { return iFlags; }
 };
 struct SavedFormData {
   PackedField<unsigned> id, changeFlags, length, source, offset, extra;
@@ -704,27 +704,27 @@ struct SavedFormList {
   SavedFormList(SavedFormData *item = 0) : item(item), next(0) {}
   static void *operator new(size_t n) throw() { return allocateRecord(n); }
 };
-struct SavedFormMap;
-extern void NiTMapBase_SetAt_ENUM_FORM_ID(SavedFormMap *, unsigned, SavedFormList *);
-struct SavedFormMap {
+struct BGSSaveLoadStatsMap;
+extern void NiTMapBase_SetAt_ENUM_FORM_ID(BGSSaveLoadStatsMap *, unsigned, SavedFormList *);
+struct BGSSaveLoadStatsMap {
   struct Entry {
     Entry *next;
     unsigned formType;
     SavedFormList *value;
   };
-  virtual ~SavedFormMap();
+  virtual ~BGSSaveLoadStatsMap();
   virtual unsigned bucket(unsigned) const;
   virtual bool equal(unsigned, unsigned) const;
-  unsigned bucketCount;
-  Entry **buckets;
+  unsigned m_uiHashSize;
+  Entry **m_ppkHashTable;
   void BGSSaveLoadStatsMap_AddForm(unsigned id, struct TESForm *data, unsigned formType,
-                     ChangeFlags changes, unsigned length, unsigned source,
+                     BGSChangeFlags changes, unsigned length, unsigned source,
                      unsigned offset, unsigned extra, unsigned char version,
                      unsigned char flags);
 };
 
-void SavedFormMap::BGSSaveLoadStatsMap_AddForm(unsigned id, struct TESForm *data,
-                                 unsigned formType, ChangeFlags changes,
+void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_AddForm(unsigned id, struct TESForm *data,
+                                 unsigned formType, BGSChangeFlags changes,
                                  unsigned length, unsigned source,
                                  unsigned offset, unsigned extra,
                                  unsigned char version, unsigned char flags) {
@@ -739,7 +739,7 @@ void SavedFormMap::BGSSaveLoadStatsMap_AddForm(unsigned id, struct TESForm *data
   record->version = version;
   record->flags = flags;
 
-  Entry *entry = buckets[bucket(formType)];
+  Entry *entry = m_ppkHashTable[bucket(formType)];
   while (entry && !equal(formType, entry->formType))
     entry = entry->next;
   SavedFormList *list;
@@ -784,7 +784,7 @@ namespace ns_BGSSaveLoadStatsMap_SaveForm {
 // addr: 0x140d01d70
 // src: reasoned; PC_PDB_2019 0x140d01d70 (BGSSaveLoadStatsMap::SaveForm; apForm, aiChangeFlags, apSaveFormBuffer)
 
-class LocalBGSSaveFormBuffer;
+class BGSSaveFormBuffer;
 
 
 class TESFileArray;
@@ -807,7 +807,7 @@ public:
     virtual void RemoveChange();
     virtual void FindInFileFast();
     virtual void CheckSaveGame();
-    virtual void SaveGame(LocalBGSSaveFormBuffer* apSaveFormBuffer);
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveFormBuffer);
     TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
@@ -816,10 +816,10 @@ public:
 };
 
 
-class LocalBGSSaveFormBuffer {
+class BGSSaveFormBuffer {
 public:
     char pad00[0x14];
-    uint32_t uiPosition;
+    uint32_t iBufferPosition;
     char pad18[0x10];
     TESForm* pForm;
 };
@@ -832,13 +832,13 @@ extern LocalBGSSaveLoadManager* pSaveLoadManager;
 // BGSSaveLoadManager::GetMinorVersion
 uint8_t BGSSaveLoadManager_GetMinorVersion(LocalBGSSaveLoadManager* apThis);
 // BGSSaveFormBuffer::SetHeader
-void BGSSaveFormBuffer_SetHeader(LocalBGSSaveFormBuffer* apThis, uint32_t aiFormID, BGSChangeFlags aiChangeFlags, ENUM_FORM_ID aeFormType, uint8_t acVersion);
+void BGSSaveFormBuffer_SetHeader(BGSSaveFormBuffer* apThis, uint32_t aiFormID, BGSChangeFlags aiChangeFlags, ENUM_FORM_ID aeFormType, uint8_t acVersion);
 // BGSSaveLoadInitialData::SaveInitialData
-int BGSSaveLoadInitialData_SaveInitialData(LocalBGSSaveFormBuffer* apSaveFormBuffer, TESForm* apForm, BGSChangeFlags aiChangeFlags);
+int BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuffer* apSaveFormBuffer, TESForm* apForm, BGSChangeFlags aiChangeFlags);
 
-void BGSSaveLoadStatsMap_SaveForm(LocalBGSSaveLoadStatsMap* apThis, TESForm* apForm, BGSChangeFlags aiChangeFlags, LocalBGSSaveFormBuffer* apSaveFormBuffer)
+void BGSSaveLoadStatsMap_SaveForm(LocalBGSSaveLoadStatsMap* apThis, TESForm* apForm, BGSChangeFlags aiChangeFlags, BGSSaveFormBuffer* apSaveFormBuffer)
 {
-    apSaveFormBuffer->uiPosition = 0;
+    apSaveFormBuffer->iBufferPosition = 0;
     ENUM_FORM_ID eFormType = static_cast<ENUM_FORM_ID>(apForm->cFormType);
     uint32_t iFormID = apForm->iFormID;
     BGSSaveFormBuffer_SetHeader(apSaveFormBuffer, iFormID, aiChangeFlags, eFormType, BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager));
@@ -850,7 +850,7 @@ void BGSSaveLoadStatsMap_SaveForm(LocalBGSSaveLoadStatsMap* apThis, TESForm* apF
 
 // @f4 0x140d01f10
 namespace ns_BGSSaveLoadStatsMap_WriteFile {
-struct Stream
+struct BSFile
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -859,23 +859,23 @@ struct Stream
     virtual void unknown020();
     virtual void unknown028();
     virtual uint64_t unknown030(const char* source, uint32_t length);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Owner
+struct BGSSaveLoadStatsMap
 {
     uint8_t unknown000[0x30];
-    Stream* stream;
+    BSFile* pFile;
 };
 
-void BGSSaveLoadStatsMap_WriteFile(Owner* object, const char* source)
+void BGSSaveLoadStatsMap_WriteFile(BGSSaveLoadStatsMap* object, const char* source)
 {
-    Stream* stream = object->stream;
+    BSFile* stream = object->pFile;
     if (stream == NULL)
         return;
     size_t length = strlen(source);
     uint64_t written = stream->unknown030(source, (uint32_t)length);
-    stream->total += written;
+    stream->m_uiAbsoluteCurrentPos += written;
 }
 }   // namespace ns_BGSSaveLoadStatsMap_WriteFile
 
@@ -893,11 +893,11 @@ static inline void* allocate(size_t size) {
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-struct FileEntry {
+struct MiscSaveStat {
     char path[260];
     unsigned first, second;
     unsigned total() const { return first + second; }
-    static int compare(const FileEntry& a, const FileEntry& b) {
+    static int compare(const MiscSaveStat& a, const MiscSaveStat& b) {
         const unsigned left = a.total();
         const unsigned right = b.total();
         if (left > right)
@@ -907,23 +907,23 @@ struct FileEntry {
 };
 
 struct EntryNode {
-    FileEntry* entry;
+    MiscSaveStat* entry;
     EntryNode* next;
     static void* operator new(size_t size) { return allocate(size); }
-    explicit EntryNode(FileEntry* value) : entry(value), next(0) {}
+    explicit EntryNode(MiscSaveStat* value) : entry(value), next(0) {}
 };
 
-struct FileList {
+struct BGSSaveLoadStatsMap {
     char header[32];
-    EntryNode head;
+    EntryNode MiscSaveStats;
 };
 
-void BGSSaveLoadStatsMap_AddMiscSaveStat(FileList* list, const char* name, unsigned first, unsigned second) {
-    FileEntry* entry = static_cast<FileEntry*>(allocate(sizeof(FileEntry)));
+void BGSSaveLoadStatsMap_AddMiscSaveStat(BGSSaveLoadStatsMap* list, const char* name, unsigned first, unsigned second) {
+    MiscSaveStat* entry = static_cast<MiscSaveStat*>(allocate(sizeof(MiscSaveStat)));
     strcpy_s(entry->path, sizeof(entry->path), name);
     entry->first = first;
     entry->second = second;
-    EntryNode* firstNode = &list->head;
+    EntryNode* firstNode = &list->MiscSaveStats;
     bool inserted = false;
     EntryNode* node = firstNode;
     EntryNode* previous = 0;
@@ -931,7 +931,7 @@ void BGSSaveLoadStatsMap_AddMiscSaveStat(FileList* list, const char* name, unsig
         if (!node->entry) {
             node->entry = entry;
             inserted = true;
-        } else if (FileEntry::compare(*entry, *node->entry) > 0) {
+        } else if (MiscSaveStat::compare(*entry, *node->entry) > 0) {
             if (!node->next) {
                 node->next = new EntryNode(entry);
                 inserted = true;
@@ -2152,12 +2152,12 @@ extern "C" void* ScrapHeap_Allocate(void* self, uint32_t count, uint32_t size);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* data;
+struct ZLibDeflateAllocator {
+    void* pBuffer;
     uint64_t count;
 };
 
-extern "C" Cls* BGSSaveLoadUtilities_ZLibDeflateAllocator_ctor(Cls* self)
+extern "C" ZLibDeflateAllocator* BGSSaveLoadUtilities_ZLibDeflateAllocator_ctor(ZLibDeflateAllocator* self)
 {
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2165,7 +2165,7 @@ extern "C" Cls* BGSSaveLoadUtilities_ZLibDeflateAllocator_ctor(Cls* self)
     void* alloc = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     void* mem = ScrapHeap_Allocate(alloc, 0x41720, 8);
     self->count = 0x41720;
-    self->data = mem;
+    self->pBuffer = mem;
     return self;
 }
 }   // namespace ns_BGSSaveLoadUtilities_ZLibDeflateAllocator_ctor
@@ -2178,12 +2178,12 @@ extern "C" void* ScrapHeap_Allocate(void* self, uint32_t count, uint32_t size);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* data;
+struct ZLibInflateAllocator {
+    void* pBuffer;
     uint64_t count;
 };
 
-extern "C" Cls* BGSSaveLoadUtilities_ZLibInflateAllocator_ctor(Cls* self)
+extern "C" ZLibInflateAllocator* BGSSaveLoadUtilities_ZLibInflateAllocator_ctor(ZLibInflateAllocator* self)
 {
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2191,7 +2191,7 @@ extern "C" Cls* BGSSaveLoadUtilities_ZLibInflateAllocator_ctor(Cls* self)
     void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     void* result = ScrapHeap_Allocate(heap, 0x9be8, 8);
     self->count = 0x9be8;
-    self->data = result;
+    self->pBuffer = result;
     return self;
 }
 }   // namespace ns_BGSSaveLoadUtilities_ZLibInflateAllocator_ctor
@@ -2695,30 +2695,30 @@ namespace ns_BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_Add {
 extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
 extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 
-struct Element {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+struct BGSChangeFlagStats {
+    uint32_t uiFlag;
+    uint32_t uiCount;
+    uint32_t uiSize;
 };
 
 struct Array {
-    Element* data;
+    BGSChangeFlagStats* data;
     uint32_t capacity;
     uint32_t pad0c;
     BSTArrayBase base;
 };
 
-extern "C" uint32_t BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_Add(Array* self, Element* item)
+extern "C" uint32_t BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_Add(Array* self, BGSChangeFlagStats* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     *reinterpret_cast<void**>(&functor) = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     uint32_t index = BSTArrayBase_AddUninitialized(&self->base, functor, self->capacity, 0xc);
-    Element* dest = reinterpret_cast<Element*>(
+    BGSChangeFlagStats* dest = reinterpret_cast<BGSChangeFlagStats*>(
         reinterpret_cast<uint8_t*>(self->data) + static_cast<uint64_t>(index) * 0xc);
     if (dest != nullptr) {
-        dest->unk00 = item->unk00;
-        dest->unk04 = item->unk04;
-        dest->unk08 = item->unk08;
+        dest->uiFlag = item->uiFlag;
+        dest->uiCount = item->uiCount;
+        dest->uiSize = item->uiSize;
     }
     return index;
 }

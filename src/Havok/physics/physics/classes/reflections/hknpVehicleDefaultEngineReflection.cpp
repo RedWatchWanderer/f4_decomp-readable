@@ -51,16 +51,16 @@ void* getVtablehknpVehicleDefaultEngine()
 
 // @f4 0x141e08740
 namespace ns_hknpVehicleDefaultEngine_ctor {
-struct Object;
+struct hknpVehicleDefaultEngine;
 
-struct Object
+struct hknpVehicleDefaultEngine
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleDefaultEngine_vftable[];
 
-Object* hknpVehicleDefaultEngine_ctor(Object* apArg1)
+hknpVehicleDefaultEngine* hknpVehicleDefaultEngine_ctor(hknpVehicleDefaultEngine* apArg1)
 {
     apArg1->m0 = hknpVehicleDefaultEngine_vftable;
     return apArg1;
@@ -69,16 +69,16 @@ Object* hknpVehicleDefaultEngine_ctor(Object* apArg1)
 
 // @f4 0x141e08750
 namespace ns_hknpVehicleEngine_ctor {
-struct Object;
+struct hknpVehicleEngine;
 
-struct Object
+struct hknpVehicleEngine
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleEngine_vftable[];
 
-Object* hknpVehicleEngine_ctor(Object* apArg1)
+hknpVehicleEngine* hknpVehicleEngine_ctor(hknpVehicleEngine* apArg1)
 {
     apArg1->m0 = hknpVehicleEngine_vftable;
     return apArg1;
@@ -87,16 +87,16 @@ Object* hknpVehicleEngine_ctor(Object* apArg1)
 
 // @f4 0x141e08760
 namespace ns_hknpVehicleDefaultEngine_dtor {
-struct Object;
+struct hknpVehicleDefaultEngine;
 
-struct Object
+struct hknpVehicleDefaultEngine
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpVehicleDefaultEngine_dtor(Object* apArg1)
+void* hknpVehicleDefaultEngine_dtor(hknpVehicleDefaultEngine* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -105,16 +105,16 @@ void* hknpVehicleDefaultEngine_dtor(Object* apArg1)
 
 // @f4 0x141e08770
 namespace ns_hknpVehicleEngine_dtor {
-struct Object;
+struct hknpVehicleEngine;
 
-struct Object
+struct hknpVehicleEngine
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpVehicleEngine_dtor(Object* apArg1)
+void* hknpVehicleEngine_dtor(hknpVehicleEngine* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

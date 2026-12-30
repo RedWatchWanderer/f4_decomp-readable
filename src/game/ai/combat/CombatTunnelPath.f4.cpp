@@ -1139,18 +1139,18 @@ struct CombatDelegate
     void (*pFunction)();
 };
 
-struct PathingStream;
+struct PathingStreamLoadGame;
 
-typedef void (*PathingStreamEntry)(PathingStream*, PathingSolutionRef*);
+typedef void (*PathingStreamEntry)(PathingStreamLoadGame*, PathingSolutionRef*);
 
-void PathingStreamLoadGame_dtor(PathingStream* stream);
+void PathingStreamLoadGame_dtor(PathingStreamLoadGame* stream);
 
-struct PathingStream
+struct PathingStreamLoadGame
 {
     PathingStreamEntry* vftable;
-    void* loadGameBuffer;
+    void* apLoadGameBuffer;
 
-    ~PathingStream()
+    ~PathingStreamLoadGame()
     {
         PathingStreamLoadGame_dtor(this);
     }
@@ -1198,8 +1198,8 @@ void CombatPathController_LoadGame(CombatTunnelPathController* controller, BGSLo
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* buffer, uint32_t* handle);
 void AITimer_LoadGame(uint64_t* timer, BGSLoadGameBuffer* buffer);
 void CombatFlagsT_int_LoadGame(CombatFlagsObj* flags, BGSLoadGameBuffer* buffer);
-void PathingStreamLoadGame_ctor(PathingStream* stream, BGSLoadGameBuffer* buffer);
-void PathingStreamLoadGame_dtor(PathingStream* stream);
+void PathingStreamLoadGame_ctor(PathingStreamLoadGame* stream, BGSLoadGameBuffer* buffer);
+void PathingStreamLoadGame_dtor(PathingStreamLoadGame* stream);
 CombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* buffer);
 void CombatPtr_ctor(CombatDelegate* delegate, void* controller);
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent();
@@ -1220,7 +1220,7 @@ void CombatTunnelPathController::LoadGame(BGSLoadGameBuffer* buffer)
     else
         Flags.flags |= 1;
 
-    PathingStream pathStream;
+    PathingStreamLoadGame pathStream;
     PathingStreamLoadGame_ctor(&pathStream, stream);
     pathStream.vftable[14](&pathStream, &spPath);
 

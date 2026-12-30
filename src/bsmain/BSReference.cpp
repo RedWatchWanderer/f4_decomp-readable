@@ -151,23 +151,23 @@ inline MemoryManager& GetMemoryManager() {
     return MemoryManager_Instance_cbuffer;
 }
 
-struct NamedBlock {
+struct BSReference {
     void BSReference_SetName(const char* text);
 
     uint8_t unk00[0x10];
-    char* name;
+    char* pName;
 };
 
 // Replaces the block's name with a heap copy of text.
-void NamedBlock::BSReference_SetName(const char* text) {
-    char* old = name;
+void BSReference::BSReference_SetName(const char* text) {
+    char* old = pName;
     GetMemoryManager().Deallocate(old, false);
-    name = 0;
+    pName = 0;
     if (text) {
         size_t length = strlen(text);
-        name = static_cast<char*>(GetMemoryManager().Allocate(length + 1, 0, false));
-        if (name) {
-            strcpy_s(name, length + 1, text);
+        pName = static_cast<char*>(GetMemoryManager().Allocate(length + 1, 0, false));
+        if (pName) {
+            strcpy_s(pName, length + 1, text);
         }
     }
 }
@@ -203,27 +203,27 @@ struct NodeReferenceStorage
     uint32_t capacity;
 };
 
-struct NodeReferences
+struct BSNodeReferences
 {
     void* dispatch;
-    uint32_t referenceCount;
-    NodeReferenceStorage references;
+    uint32_t m_uiRefCount;
+    NodeReferenceStorage RefNodeA;
 
     void BSNodeReferences_LinkObject(ObjectStream* stream);
 };
 
-void NiObject_LinkObject(NodeReferences* references, ObjectStream* stream);
+void NiObject_LinkObject(BSNodeReferences* references, ObjectStream* stream);
 uint32_t NiStream_GetNumberOfLinkIDs(ObjectStream* stream);
 void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(NodeReferenceStorage* references, uint32_t count);
 void* NiStream_GetObjectFromLinkID(ObjectStream* stream);
 
-void NodeReferences::BSNodeReferences_LinkObject(ObjectStream* stream)
+void BSNodeReferences::BSNodeReferences_LinkObject(ObjectStream* stream)
 {
     NiObject_LinkObject(this, stream);
     const uint32_t linkCount = NiStream_GetNumberOfLinkIDs(stream);
     if (linkCount)
     {
-        NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(&references, linkCount);
+        NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(&RefNodeA, linkCount);
         const uint32_t pairs = linkCount >> 1;
         if (pairs)
         {
@@ -280,9 +280,9 @@ public:
     unsigned char pad08[0x8];
 };
 
-struct BSNodeReferenceEntry : public NiObject {
+struct NiAVObject : public NiObject {
     unsigned char pad10[0x18];
-    NiObject* pTarget;
+    NiObject* m_pkParent;
 };
 
 class BSNodeReferences : public NiObject {
@@ -290,7 +290,7 @@ public:
     virtual void SaveBinary(NiStream& arStream);
 
     void* pUnk10;
-    BSNodeReferenceEntry** ppEntries;
+    NiAVObject** ppEntries;
     uint32_t uiPad20;
     uint16_t usCount;
 };
@@ -304,9 +304,9 @@ void BSNodeReferences::SaveBinary(NiStream& arStream)
     unsigned int uiLinks = uiCount * 2;
     pOstr->uiAbsoluteCurrentPos += pOstr->Write(&uiLinks, 4);
     for (unsigned int i = 0; i < uiCount; ++i) {
-        BSNodeReferenceEntry* pEntry = ppEntries[i];
+        NiAVObject* pEntry = ppEntries[i];
         if (pEntry) {
-            arStream.SaveLinkID(pEntry->pTarget);
+            arStream.SaveLinkID(pEntry->m_pkParent);
             arStream.SaveLinkID(pEntry);
         }
     }

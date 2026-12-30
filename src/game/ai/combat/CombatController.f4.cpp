@@ -5566,7 +5566,7 @@ extern uint32_t CombatEventT_CombatActorHitEvent_uiEventID;
 
 bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
-struct LockedTable
+struct CombatEventSource
 {
     bool CombatEventSource_IsRegistered_CombatActorHitEvent(Argument* argument);
 
@@ -5575,7 +5575,7 @@ struct LockedTable
     BSSpinLock lock;
 };
 
-bool LockedTable::CombatEventSource_IsRegistered_CombatActorHitEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatActorHitEvent(Argument* argument)
 {
     AutoLock guard(lock);
     bool result = false;
@@ -5629,15 +5629,15 @@ struct HashEntry {
 };
 
 // A hash table keyed by a 32-bit value, guarded by a spin lock.
-struct LockedHashTable {
+struct CombatEventSource {
     uint64_t header;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    HashEntry* endOfChain;
+    uint32_t Map_uiSize;
+    uint32_t Map_uiFree;
+    uint32_t Map_uiLastFree;
+    HashEntry* Map_pTerminator;
     uint64_t unk20;
-    HashEntry* entries;
+    HashEntry* Map_pTable;
     BSSpinLock lock;
 
     bool GetAt(uint32_t key, void*& value)
@@ -5645,8 +5645,8 @@ struct LockedHashTable {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
         HashEntry* result = 0;
-        if (entries) {
-            HashEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            HashEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -5654,7 +5654,7 @@ struct LockedHashTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != endOfChain);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         bool found = result != 0;
@@ -5665,7 +5665,7 @@ struct LockedHashTable {
     }
 };
 
-bool CombatEventSource_IsRegistered_CombatAreaChangedEvent(LockedHashTable* table, void* argument)
+bool CombatEventSource_IsRegistered_CombatAreaChangedEvent(CombatEventSource* table, void* argument)
 {
     ScopedSpinLock guard(&table->lock);
     uint32_t key = CombatEventT_CombatAreaChangedEvent_uiEventID;
@@ -5780,7 +5780,7 @@ extern uint32_t CombatEventT_CombatMeleeAttackEvent_uiEventID;
 
 bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
-struct LockedTable
+struct CombatEventSource
 {
     bool CombatEventSource_IsRegistered_CombatMeleeAttackEvent(Argument* argument);
 
@@ -5789,7 +5789,7 @@ struct LockedTable
     BSSpinLock lock;
 };
 
-bool LockedTable::CombatEventSource_IsRegistered_CombatMeleeAttackEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatMeleeAttackEvent(Argument* argument)
 {
     AutoLock guard(lock);
     bool result = false;
@@ -5903,7 +5903,7 @@ extern uint32_t CombatEventT_CombatProjectileFiredEvent_uiEventID;
 
 bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
-struct LockedTable
+struct CombatEventSource
 {
     bool CombatEventSource_IsRegistered_CombatProjectileFiredEvent(Argument* argument);
 
@@ -5912,7 +5912,7 @@ struct LockedTable
     BSSpinLock lock;
 };
 
-bool LockedTable::CombatEventSource_IsRegistered_CombatProjectileFiredEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatProjectileFiredEvent(Argument* argument)
 {
     AutoLock guard(lock);
     bool result = false;

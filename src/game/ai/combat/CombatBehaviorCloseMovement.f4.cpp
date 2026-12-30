@@ -3049,24 +3049,24 @@ struct SharedRef_141101050 {
 };
 
 // The 0xB0-byte request object, reference counted at 0x00.
-struct Request_141101050 {
-    uint32_t unk00;                 // 0x00  reference count
+struct BSPathingSolution {
+    uint32_t uiRefCount;                 // 0x00  reference count
 };
 
-Request_141101050* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
-void BSPathingSolution_dtor(Request_141101050* request);         // destroys the request
+BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
+void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
 
 // Owning reference to a request; the last one destroys and frees it.
 struct RequestRef_141101050 {
-    RequestRef_141101050(Request_141101050* target) : request(target)
+    RequestRef_141101050(BSPathingSolution* target) : request(target)
     {
         if (request)
-            _InterlockedIncrement(reinterpret_cast<long*>(&request->unk00));
+            _InterlockedIncrement(reinterpret_cast<long*>(&request->uiRefCount));
     }
     ~RequestRef_141101050()
     {
-        Request_141101050* held = request;
-        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->unk00)) == 0) {
+        BSPathingSolution* held = request;
+        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3074,7 +3074,7 @@ struct RequestRef_141101050 {
         }
     }
 
-    Request_141101050* request;
+    BSPathingSolution* request;
 };
 
 // The object whose first field the request is made for.

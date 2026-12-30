@@ -12,37 +12,37 @@
 
 // @f4 0x1401463e0
 namespace ns_BGSPerkRankArray_ctor {
-struct Object
+struct BGSPerkRankArray
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 pPerksA;
+	unsigned int uiPerkCount;
 };
 extern void* BGSPerkRankArray_vftable[];
 
-Object* BGSPerkRankArray_ctor(Object* apThis)
+BGSPerkRankArray* BGSPerkRankArray_ctor(BGSPerkRankArray* apThis)
 {
 	apThis->pVtable = BGSPerkRankArray_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->pPerksA = 0;
+	apThis->uiPerkCount = 0;
 	return apThis;
 }
 }   // namespace ns_BGSPerkRankArray_ctor
 
 // @f4 0x140146400
 namespace ns_BGSPerkRankArray_dtor {
-struct Object;
+struct BGSPerkRankArray;
 
-struct Object
+struct BGSPerkRankArray
 {
 	void** pVtable;
 };
 
 extern void* BGSPerkRankArray_vftable[];
 extern void* BaseFormComponent_vftable[];
-void BGSPerkRankArray_ClearPerks(Object*, unsigned int);
+void BGSPerkRankArray_ClearPerks(BGSPerkRankArray*, unsigned int);
 
-void BGSPerkRankArray_dtor(Object* apThis)
+void BGSPerkRankArray_dtor(BGSPerkRankArray* apThis)
 {
 	apThis->pVtable = BGSPerkRankArray_vftable;
 	BGSPerkRankArray_ClearPerks(apThis, 0);
@@ -60,13 +60,13 @@ void BGSPerkRankArray_InitializeDataComponent()
 namespace ns_BGSPerkRankArray_ClearDataComponent {
 // Forwards to BGSPerkRankArray_ClearPerks with a null second argument.
 
-struct Object
+struct BGSPerkRankArray
 {
 	void BGSPerkRankArray_ClearDataComponent();
 	void BGSPerkRankArray_ClearPerks(void* a_arg);
 };
 
-void Object::BGSPerkRankArray_ClearDataComponent()
+void BGSPerkRankArray::BGSPerkRankArray_ClearDataComponent()
 {
 	BGSPerkRankArray_ClearPerks(0);
 }

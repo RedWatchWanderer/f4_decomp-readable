@@ -176,14 +176,14 @@ struct hknpBodyTagEntry {
     unsigned char m_pad2[80 - 0x11];
 };
 
-struct hknpDispatchTable {
+struct hknpMaterialLibrary {
     unsigned char m_pad[0x28];
-    hknpBodyTagEntry* m_bodyTags;                // 0x28
+    hknpBodyTagEntry* m_entries_m_elements_m_data;                // 0x28
 };
 
 struct hknpWorld {
     unsigned char m_pad0[0x5c8];
-    hknpDispatchTable* m_dispatchTable;          // 0x5c8
+    hknpMaterialLibrary* m_dispatchTable;          // 0x5c8
     unsigned char m_pad1[0x690 - 0x5d0];
     hknpThreadSafetyCheck m_threadSafetyCheck;   // 0x690
 };
@@ -251,10 +251,10 @@ Projectile::ImpactCreation::ImpactCreation(TESObjectREFR* apCollidee, hknpCollis
             if (pInternalWorld != nullptr) {
                 hknpThreadSafetyCheck& check = pInternalWorld->m_threadSafetyCheck;
                 check.acquireReadAccess();
-                hknpDispatchTable* pTable = pInternalWorld->m_dispatchTable;
+                hknpMaterialLibrary* pTable = pInternalWorld->m_dispatchTable;
                 check.releaseReadAccess();
                 unsigned short bodyIndex = arResult.m_hitBodyInfo.m_triggerBodyIndex;
-                if (pTable->m_bodyTags[bodyIndex].m_isTrigger)
+                if (pTable->m_entries_m_elements_m_data[bodyIndex].m_isTrigger)
                     bTriggerHit = 1;
             }
         }
@@ -297,14 +297,14 @@ public:
 };
 uint64_t bhkCollisionQuery_CancelQuery(uint64_t);
 
-struct ObservedLayout1 {
+struct ImpactData {
     uint8_t unknown0[40];
     uint64_t field28;
     uint8_t unknown30[16];
     uint64_t field40;
 };
 
-void Projectile_ImpactData_dtor(const ObservedLayout1* typed1)
+void Projectile_ImpactData_dtor(const ImpactData* typed1)
 {
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0x18));
     if (!(value171 == 0xffffffffffffffffULL)) {
@@ -430,7 +430,7 @@ struct Point3
 };
 
 // One tracked point: an id and a position.
-struct TrackedPoint
+struct NiMatrix3
 {
     uint32_t id;
     Point3 position;  // 0x04
@@ -443,7 +443,7 @@ struct TrackedPoint
         position.z = z;
     }
 
-    TrackedPoint& operator=(const TrackedPoint& other)
+    NiMatrix3& operator=(const NiMatrix3& other)
     {
         Set(other.id, other.position.x, other.position.y, other.position.z);
         return *this;
@@ -454,7 +454,7 @@ struct TrackedPoint
 struct TrackedPoints
 {
     uint8_t pad00[0x30];
-    TrackedPoint points[3];  // 0x30
+    NiMatrix3 points[3];  // 0x30
 };
 
 // Placed reference; slot 140 returns its tracked points, and the handle count sits at 0x28.
@@ -615,18 +615,18 @@ inline ReferenceHandle::ReferenceHandle(TESObjectREFR* reference)
         BSPointerHandleManagerInterface_Projectile_HandleManager_CreateHandle(this, reference);
 }
 
-class TrackedPointsCache
+class WobbleControl
 {
 public:
-    TrackedPoint points[3];
+    NiMatrix3 points[3];
     ReferenceHandle reference;  // 0x30
     uint32_t pad34;
 
-    TrackedPointsCache* Projectile_WobbleControl_ctor(TESObjectREFR* source);
+    WobbleControl* Projectile_WobbleControl_ctor(TESObjectREFR* source);
 };
 
 // Constructor: records a handle to the source and copies its tracked points.
-TrackedPointsCache* TrackedPointsCache::Projectile_WobbleControl_ctor(TESObjectREFR* source)
+WobbleControl* WobbleControl::Projectile_WobbleControl_ctor(TESObjectREFR* source)
 {
     reference.value = 0;
     pad34 = 0;
@@ -841,7 +841,7 @@ struct Tail {
     ~Tail() throw() { BSTEventSource_ProjectileBeginUpdateEvent_dtor(this); }
 };
 
-struct Owner {
+struct Manager {
     unsigned char pad[8];
     Part a;               // 0x08
     Part b;               // 0x20
@@ -853,7 +853,7 @@ struct Owner {
     void Projectile_Manager_dtor();
 };
 
-void Owner::Projectile_Manager_dtor()
+void Manager::Projectile_Manager_dtor()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSClonePools) {
         BSClonePools_dtor(BSTSingletonSDMBase_pinstanceS_BSClonePools);
@@ -872,35 +872,35 @@ void Owner::Projectile_Manager_dtor()
 // @f4 0x140fc91c0
 namespace ns_Projectile_Manager_IsProjectileCellAttached {
 struct Object;
-struct Type1_0;
-struct Type2_b8;
+struct Projectile;
+struct TESObjectCELL;
 
 struct Object
 {
-	Type1_0* p0;
+	Projectile* p0;
 };
 
-struct Type1_0
+struct Projectile
 {
 	char pad00[0xb8];
-	Type2_b8* pb8;
+	TESObjectCELL* pParentCell;
 };
 
-struct Type2_b8
+struct TESObjectCELL
 {
 	char pad00[0x44];
-	unsigned char u44;
+	unsigned char cCellState;
 };
 
 unsigned char Projectile_Manager_IsProjectileCellAttached(Object* apThis)
 {
-	Type1_0* v0 = apThis->p0;
+	Projectile* v0 = apThis->p0;
 	if (v0)
 	{
-	Type2_b8* pb82 = v0->pb8;
+	TESObjectCELL* pb82 = v0->pParentCell;
 	if (pb82)
 	{
-	if (pb82->u44 == 8)
+	if (pb82->cCellState == 8)
 	{
 	return 1;
 	}
@@ -924,14 +924,14 @@ void Projectile_Manager_Update_float(void* self, float value) {
 
 // @f4 0x140fc9700
 namespace ns_Projectile_Manager_AddWobbleControl {
-struct Object {
+struct Manager {
     char pad00[0x58];
     char member[1];  // 58
 };
 void BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile(void* member, void* argument);
 
 // Calls BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile on the member at +0x58 when an argument is given.
-void Projectile_Manager_AddWobbleControl(Object* object, void* argument)
+void Projectile_Manager_AddWobbleControl(Manager* object, void* argument)
 {
     if (argument) {
         BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Add_Projectile(object->member, argument);
@@ -941,9 +941,9 @@ void Projectile_Manager_AddWobbleControl(Object* object, void* argument)
 
 // @f4 0x140fc9720
 namespace ns_Projectile_Manager_RegisterForProjectileCreated {
-struct Object;
+struct Manager;
 
-struct Object
+struct Manager
 {
     uint8_t pad0[0x70];
     unsigned char m70; // +0x70
@@ -951,7 +951,7 @@ struct Object
 
 void BSTEventSource_ProjectileBeginUpdateEvent_RegisterSink(void*);
 
-void Projectile_Manager_RegisterForProjectileCreated(Object* apArg1)
+void Projectile_Manager_RegisterForProjectileCreated(Manager* apArg1)
 {
     BSTEventSource_ProjectileBeginUpdateEvent_RegisterSink(&apArg1->m70);
 }
@@ -959,9 +959,9 @@ void Projectile_Manager_RegisterForProjectileCreated(Object* apArg1)
 
 // @f4 0x140fc9730
 namespace ns_Projectile_Manager_UnregisterForProjectileCreated {
-struct Object;
+struct Manager;
 
-struct Object
+struct Manager
 {
     uint8_t pad0[0x70];
     unsigned char m70; // +0x70
@@ -969,7 +969,7 @@ struct Object
 
 void BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink(void*);
 
-void Projectile_Manager_UnregisterForProjectileCreated(Object* apArg1)
+void Projectile_Manager_UnregisterForProjectileCreated(Manager* apArg1)
 {
     BSTEventSource_ProjectileBeginUpdateEvent_UnregisterSink(&apArg1->m70);
 }
@@ -980,30 +980,30 @@ namespace ns_Projectile_Manager_DeleteProjectile {
 struct Mgr;
 struct Tmp { void* p; };
 
-struct Obj
+struct Projectile
 {
     char pad00[0x14];
-    uint32_t id;            // 0x14
+    uint32_t iFormID;            // 0x14
     char pad18[0xb8 - 0x18];
-    void* child;            // 0xb8
+    void* pParentCell;            // 0xb8
 };
 
 extern Mgr* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void* TaskQueueInterface_pInstance;
 
 bool TESDataHandler_IsFormIDCreated(Mgr* mgr, uint32_t id);
-bool TESObjectREFR_GetRefPersists(Obj* obj);
-void TESObjectCELL_RemoveReference(void* child, Obj* obj);
-void TaskQueueInterface_QueueSet3DNull(void* mgr, Obj* obj);
-void* TESObjectREFR_GetHandle(Obj* obj, Tmp* tmp);
+bool TESObjectREFR_GetRefPersists(Projectile* obj);
+void TESObjectCELL_RemoveReference(void* child, Projectile* obj);
+void TaskQueueInterface_QueueSet3DNull(void* mgr, Projectile* obj);
+void* TESObjectREFR_GetHandle(Projectile* obj, Tmp* tmp);
 void DeferredDeleter_Add_BSPointerHandle(void* p);
 
-void Projectile_Manager_DeleteProjectile(void* unused, Obj* obj)
+void Projectile_Manager_DeleteProjectile(void* unused, Projectile* obj)
 {
-    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, obj->id) && !TESObjectREFR_GetRefPersists(obj))
+    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, obj->iFormID) && !TESObjectREFR_GetRefPersists(obj))
     {
-        if (obj->child)
-            TESObjectCELL_RemoveReference(obj->child, obj);
+        if (obj->pParentCell)
+            TESObjectCELL_RemoveReference(obj->pParentCell, obj);
         TaskQueueInterface_QueueSet3DNull(TaskQueueInterface_pInstance, obj);
         Tmp tmp;
         DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(obj, &tmp));
@@ -1133,7 +1133,7 @@ void TESObjectREFR_RemoveMasterParticleAddonNodes(Node* n);
 bool TESDataHandler_IsFormIDCreated(void* mgr, uint32_t id);
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-struct Obj
+struct Projectile
 {
     virtual void V0();
     virtual void V1();
@@ -1341,15 +1341,15 @@ struct Obj
     virtual void V203();
     virtual void Fin660();
     char pad[0x14 - 8];
-    uint32_t id;
+    uint32_t iFormID;
     char pad18[0x1b0 - 0x18];
     char sub[0xb0];
-    uint64_t flags;
+    uint64_t uiFlags;
 };
 
-void Projectile_Kill(Obj* self)
+void Projectile_Kill(Projectile* self)
 {
-    bool b = (self->flags >> 25) & 1;
+    bool b = (self->uiFlags >> 25) & 1;
     if (!b)
     {
         BSSoundHandle_ClearFollowedObject(self->sub);
@@ -1361,9 +1361,9 @@ void Projectile_Kill(Obj* self)
                 TESObjectREFR_RemoveMasterParticleAddonNodes(n);
         }
         self->Func140(true);
-        if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, self->id))
+        if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, self->iFormID))
             self->V580();
-        self->flags |= 0x2000000;
+        self->uiFlags |= 0x2000000;
         self->Fin660();
     }
 }
@@ -1391,17 +1391,17 @@ void Projectile_MoveHavok(ArrowProjectile* object)
 
 // @f4 0x140fcbea0
 namespace ns_Projectile_DetachHavok {
-struct Object;
-class Type1_170;
+struct Projectile;
+class bhkNPCollisionObject;
 
-struct Object
+struct Projectile
 {
 	char pad00[0x170];
-	Type1_170* p170;
-	unsigned __int64 u178;
+	bhkNPCollisionObject* spCollisionObject;
+	unsigned __int64 spDroppedRefr;
 };
 
-class Type1_170
+class bhkNPCollisionObject
 {
 
 public:
@@ -1456,18 +1456,18 @@ public:
 };
 
 void Projectile_DropRef();
-void TESObjectREFR_DetachHavok(Object*, unsigned __int64);
+void TESObjectREFR_DetachHavok(Projectile*, unsigned __int64);
 
-void Projectile_DetachHavok(Object* apThis, unsigned __int64 auiArg1)
+void Projectile_DetachHavok(Projectile* apThis, unsigned __int64 auiArg1)
 {
-	if (apThis->p170)
+	if (apThis->spCollisionObject)
 	{
-	if (apThis->u178)
+	if (apThis->spDroppedRefr)
 	{
 	Projectile_DropRef();
 	}
 	}
-	Type1_170* p1702 = apThis->p170;
+	bhkNPCollisionObject* p1702 = apThis->spCollisionObject;
 	if (p1702)
 	{
 	p1702->V47();
@@ -1522,22 +1522,22 @@ struct Interface
     virtual bool unknown008(uint32_t value, void* pointer);
 };
 
-struct Node
+struct TESObjectREFR
 {
     uint8_t unknown000[0x80];
-    Interface unknown080;
+    Interface pPendingRegistersA;
 };
 
-struct Object
+struct Projectile
 {
     uint8_t unknown000[0x178];
-    Node* unknown178;
+    TESObjectREFR* spDroppedRefr;
 };
 
-bool Projectile_HasKeyword(Object* object, uint32_t value)
+bool Projectile_HasKeyword(Projectile* object, uint32_t value)
 {
-    Node* node = object->unknown178;
-    if (node != NULL && node->unknown080.unknown008(value, NULL))
+    TESObjectREFR* node = object->spDroppedRefr;
+    if (node != NULL && node->pPendingRegistersA.unknown008(value, NULL))
         return true;
     return false;
 }
@@ -1545,16 +1545,16 @@ bool Projectile_HasKeyword(Object* object, uint32_t value)
 
 // @f4 0x140fcc180
 namespace ns_Projectile_GetTESModel {
-struct Object;
-class Type1_178;
+struct Projectile;
+class TESObjectREFR;
 
-struct Object
+struct Projectile
 {
 	char pad00[0x178];
-	Type1_178* p178;
+	TESObjectREFR* spDroppedRefr;
 };
 
-class Type1_178
+class TESObjectREFR
 {
 
 public:
@@ -1705,11 +1705,11 @@ public:
 	virtual void V144();
 };
 
-void TESObjectREFR_GetTESModel(Object*);
+void TESObjectREFR_GetTESModel(Projectile*);
 
-void Projectile_GetTESModel(Object* apThis)
+void Projectile_GetTESModel(Projectile* apThis)
 {
-	Type1_178* p1782 = apThis->p178;
+	TESObjectREFR* p1782 = apThis->spDroppedRefr;
 	if (p1782)
 	{
 	p1782->V144();
@@ -2084,13 +2084,13 @@ struct Vtable {
     void (*unk6d8)(void* self);
 };
 
-struct Object {
+struct Projectile {
     Vtable* vtable;
     uint8_t pad1[0x258];
     uint8_t flag;
 };
 
-void Projectile_UpdateInstant(Object* self) {
+void Projectile_UpdateInstant(Projectile* self) {
     if (self->flag & 1)
         self->vtable->unk6d8(self);
 }
@@ -2225,9 +2225,9 @@ void Projectile::Update3D(CELLJobs::AnimatedRefJobData& arData)
 
 // @f4 0x140fcd540
 namespace ns_Projectile_Reset {
-struct Obj { uint8_t unknown0[0x230]; uint32_t f230; uint8_t unknown234[0x2c]; uint64_t f260; };
+struct Projectile { uint8_t unknown0[0x230]; uint32_t f230; uint8_t unknown234[0x2c]; uint64_t f260; };
 // Clears the flag bits and resets the limit field.
-void Projectile_Reset(Obj* self)
+void Projectile_Reset(Projectile* self)
 {
     self->f260 &= 0xfffffffffdfffdffULL;
     self->f230 = 0x7f7fffff;
@@ -2255,57 +2255,57 @@ void Projectile_Load(void)
 
 // @f4 0x140fcdf10
 namespace ns_Projectile_InitLoadGame {
-struct Object;
-struct Type1_f0;
+struct Projectile;
+struct LOADED_REF_DATA;
 
-struct Object
+struct Projectile
 {
 	char pad00[0xf0];
-	Type1_f0* pf0;
+	LOADED_REF_DATA* pLoadedData;
 	char padf8[0xd0];
-	unsigned __int64 u1c8;
+	unsigned __int64 pSpell;
 	char pad1d0[0x8];
-	unsigned __int64 u1d8;
+	unsigned __int64 pAVEffect;
 };
 
-struct Type1_f0
+struct LOADED_REF_DATA
 {
 	char pad00[0x20];
-	unsigned short u20;
+	unsigned short iFlags;
 };
 
-unsigned __int64 TESObjectREFR_InitLoadGame(Object*);
+unsigned __int64 TESObjectREFR_InitLoadGame(Projectile*);
 unsigned __int64 MagicItem_GetAVEffect(unsigned __int64);
 
-void Projectile_InitLoadGame(Object* apThis)
+void Projectile_InitLoadGame(Projectile* apThis)
 {
-	Type1_f0* pf02 = apThis->pf0;
+	LOADED_REF_DATA* pf02 = apThis->pLoadedData;
 	if (pf02)
 	{
-	pf02->u20 = pf02->u20 & 0xfffe;
+	pf02->iFlags = pf02->iFlags & 0xfffe;
 	}
 	unsigned __int64 initLoadGame = TESObjectREFR_InitLoadGame(apThis);
-	unsigned __int64 u1c82 = apThis->u1c8;
+	unsigned __int64 u1c82 = apThis->pSpell;
 	if (u1c82)
 	{
 	unsigned __int64 aVEffect = MagicItem_GetAVEffect(u1c82);
 	unsigned __int64 v2 = aVEffect;
-	apThis->u1d8 = v2;
+	apThis->pAVEffect = v2;
 	return;
 	}
 	unsigned __int64 v3 = initLoadGame;
-	apThis->u1d8 = 0;
+	apThis->pAVEffect = 0;
 }
 }   // namespace ns_Projectile_InitLoadGame
 
 // @f4 0x140fcdf70
 namespace ns_Projectile_FinishLoadGame {
-struct Entry { char pad[0x60]; };
+struct ImpactData { char pad[0x60]; };
 struct Manager;
 
 class Projectile;
 void TESObjectREFR_FinishLoadGame(Projectile* self, void* arg);
-void Projectile_ImpactData_FinishLoadGame(Entry* entry, void* arg);
+void Projectile_ImpactData_FinishLoadGame(ImpactData* entry, void* arg);
 bool Projectile_Manager_ContainsProjectile(Manager* mgr, Projectile* p);
 void Projectile_Manager_Add(Manager* mgr, Projectile* p);
 extern Manager* BSTSingletonSDMBase_pinstanceS_Projectile;
@@ -2456,21 +2456,21 @@ public:
     virtual void* Slot140();
 
     char pad08[0x110 - 0x08];
-    Entry* entries;   // 0x110
+    ImpactData* entries;   // 0x110
     char pad118[8];
     uint32_t count;             // 0x120
     char pad124[0x260 - 0x124];
     uint64_t flags;             // 0x260
-    Entry* begin() const { return count == 0 ? 0 : entries; }
-    Entry* end() const { return count == 0 ? 0 : entries + count; }
+    ImpactData* begin() const { return count == 0 ? 0 : entries; }
+    ImpactData* end() const { return count == 0 ? 0 : entries + count; }
     bool IsBit16() const { return (flags >> 16) & 1; }
 };
 
 void Projectile::FinishLoadGame(void* arg)
 {
     TESObjectREFR_FinishLoadGame(this, arg);
-    Entry* it = begin();
-    Entry* last = end();
+    ImpactData* it = begin();
+    ImpactData* last = end();
     for (; it != last; ++it)
         Projectile_ImpactData_FinishLoadGame(it, arg);
     if (!Slot140())
@@ -2662,21 +2662,21 @@ struct ScaleSource
     float scale;
 };
 
-struct ScaledObject
+struct Projectile
 {
     void** vtable;
     uint8_t unk08[0xe0 - 0x08];
-    ScaleSource* source;
+    ScaleSource* data_pObjectReference;
     uint8_t unkE8[0x21c - 0xe8];
-    float multiplier;
+    float fSpeedMult;
 };
 
-float Projectile_GetSpeed(ScaledObject* object)
+float Projectile_GetSpeed(Projectile* object)
 {
-    float sourceScale = object->source->scale;
-    typedef float (*GetBaseScaleFn)(ScaledObject*);
+    float sourceScale = object->data_pObjectReference->scale;
+    typedef float (*GetBaseScaleFn)(Projectile*);
     float baseScale = ((GetBaseScaleFn)object->vtable[0x6a0 / sizeof(void*)])(object);
-    return baseScale * sourceScale * object->multiplier;
+    return baseScale * sourceScale * object->fSpeedMult;
 }
 }   // namespace ns_Projectile_GetSpeed
 
@@ -3395,9 +3395,9 @@ void Projectile_TurnOffTracer(FlagOwner* self)
 
 // @f4 0x140fceb40
 namespace ns_Projectile_TurnOffParticles {
-struct Inner;
+struct NiNode;
 
-struct Outer
+struct Projectile
 {
     virtual void unk00();
     virtual void unk08();
@@ -3539,28 +3539,28 @@ struct Outer
     virtual void unk448();
     virtual void unk450();
     virtual void unk458();
-    virtual Inner* unk460();
+    virtual NiNode* unk460();
 };
 
-struct Inner
+struct NiNode
 {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual Inner* unk20();
+    virtual NiNode* unk20();
 };
 
-bool TESObjectREFR_HasAddonFlags(Inner* object);
-void TESObjectREFR_DetachAddonNodes(Inner* object);
-void TESObjectREFR_RemoveMasterParticleAddonNodes(Inner* object);
+bool TESObjectREFR_HasAddonFlags(NiNode* object);
+void TESObjectREFR_DetachAddonNodes(NiNode* object);
+void TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* object);
 
-void Projectile_TurnOffParticles(Outer* owner, bool flag)
+void Projectile_TurnOffParticles(Projectile* owner, bool flag)
 {
-    Inner* outer = owner->unk460();
+    NiNode* outer = owner->unk460();
     if (outer)
     {
-        Inner* inner = outer->unk20();
+        NiNode* inner = outer->unk20();
         if (inner && TESObjectREFR_HasAddonFlags(inner))
         {
             if (flag)
@@ -3591,34 +3591,34 @@ struct Data {
 	void* target;   // 110
 };
 
-struct Object {
+struct Projectile {
 	uint8_t unk000[0xd0];
 	uint8_t unkd0[0x10];
-	Data* data; // e0
+	Data* data_pObjectReference; // e0
 	uint8_t unke8[0xd0];
 	uint8_t unk1b8[0xa8];
-	uint64_t state;       // 260
+	uint64_t uiFlags;       // 260
 };
 
 extern void* TESObjectREFR_pPlayerRefr;
 
 void BSSoundHandle_Stop(void* member);
 void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(void* target, uint32_t a, void* b, uint32_t c);
-void TESObjectREFR_SetOwner(Object* object, uint32_t arg);
+void TESObjectREFR_SetOwner(Projectile* object, uint32_t arg);
 void MineDisarmed_NotifyOfMineDisarmed();
 
-bool Projectile_TurnOff(Object* self, void* other, uint8_t skip)
+bool Projectile_TurnOff(Projectile* self, void* other, uint8_t skip)
 {
-	uint8_t deathBit = (uint8_t)(self->data->flags >> 5);
-	uint8_t stateBit = (uint8_t)(self->state >> 9);
+	uint8_t deathBit = (uint8_t)(self->data_pObjectReference->flags >> 5);
+	uint8_t stateBit = (uint8_t)(self->uiFlags >> 9);
 	if ((deathBit & 1) && !(stateBit & 1)) {
 		BSSoundHandle_Stop(self->unk1b8);
 		if (!skip) {
-			void* target = self->data->target;
+			void* target = self->data_pObjectReference->target;
 			if (target)
 				BGSAudio_PlayOneShot_BGSSoundDescriptorForm(target, 0, self->unkd0, 0);
 		}
-		self->state |= 0x200;
+		self->uiFlags |= 0x200;
 		TESObjectREFR_SetOwner(self, 0);
 		if (other && other == TESObjectREFR_pPlayerRefr)
 			MineDisarmed_NotifyOfMineDisarmed();
@@ -3768,24 +3768,24 @@ float Projectile::GetGravity() const
 
 // @f4 0x140fceef0
 namespace ns_Projectile_PickSceneGraph_bhkPickData {
-struct SceneNode;
+struct bhkPickData;
 
 struct VisitContext {
     bool* force;
-    SceneNode* node;
+    bhkPickData* node;
     bool* changed;
 };
 
 struct NodeList;
 void BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(NodeList* list, VisitContext* context);
-void bhkPickData_SortAllCollectorHits(SceneNode* node);
+void bhkPickData_SortAllCollectorHits(bhkPickData* node);
 
-struct SceneNode {
+struct bhkPickData {
     bool Projectile_PickSceneGraph(NodeList* list, bool force, bool update);
 };
 
 // Visits the list with this node; updates afterwards when asked. Returns whether anything changed.
-bool SceneNode::Projectile_PickSceneGraph(NodeList* list, bool force, bool update) {
+bool bhkPickData::Projectile_PickSceneGraph(NodeList* list, bool force, bool update) {
     bool changed = false;
     VisitContext context = { &force, this, &changed };
     BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(list, &context);
@@ -3969,18 +3969,18 @@ namespace ns_Projectile_GetPosition {
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
 extern "C" __m128 vHk2BSScaleSC_Projectile;
 
-struct Cls {
+struct Projectile {
     uint8_t unk00[0x170];
-    void* ptr170;
+    void* spCollisionObject;
 };
 
-extern "C" void Projectile_GetPosition(Cls* self, __m128* out)
+extern "C" void Projectile_GetPosition(Projectile* self, __m128* out)
 {
-    void* p = self->ptr170;
+    void* p = self->spCollisionObject;
     if (p != nullptr) {
         void* r = bhkNPCollisionObject_GetBody(p);
         if (r != nullptr) {
-            void* ptr1702 = bhkNPCollisionObject_GetBody(self->ptr170);
+            void* ptr1702 = bhkNPCollisionObject_GetBody(self->spCollisionObject);
             __m128 v = _mm_load_ps(reinterpret_cast<const float*>(reinterpret_cast<uint8_t*>(ptr1702) + 0x30));
             v = _mm_mul_ps(v, vHk2BSScaleSC_Projectile);
             _mm_store_ps(reinterpret_cast<float*>(out), v);
@@ -4083,22 +4083,22 @@ bool Projectile_TargetsWholeBody(const ArrowProjectile*)
 
 // @f4 0x140fd0ca0
 namespace ns_Projectile_GetAllowMovement {
-struct Object;
+struct Projectile;
 
-struct Object
+struct Projectile
 {
 	char pad00[0x120];
-	unsigned int u120;
+	unsigned int ImpactsA_iSize;
 	char pad124[0x13c];
-	unsigned __int64 u260;
+	unsigned __int64 uiFlags;
 };
 
-unsigned char Projectile_GetAllowMovement(Object* apThis)
+unsigned char Projectile_GetAllowMovement(Projectile* apThis)
 {
-	unsigned int u1202 = apThis->u120;
+	unsigned int u1202 = apThis->ImpactsA_iSize;
 	if (u1202)
 	{
-	unsigned __int64 v1 = apThis->u260 >> 0x26;
+	unsigned __int64 v1 = apThis->uiFlags >> 0x26;
 	if (!((unsigned char)(v1) & 1) || u1202 >= 3)
 	{
 	return 0;
@@ -4110,22 +4110,22 @@ unsigned char Projectile_GetAllowMovement(Object* apThis)
 
 // @f4 0x140fd0cd0
 namespace ns_Projectile_ShouldBeRemoved {
-struct Object
+struct Projectile
 {
     bool Projectile_ShouldBeRemoved();
 
     uint8_t  unk000[0xb8];
-    void*    unkB8; // 0xb8
+    void*    pParentCell; // 0xb8
     uint8_t  unkC0[0x60];
-    uint32_t unk120; // 0x120
+    uint32_t ImpactsA_iSize; // 0x120
     uint8_t  unk124[0x13c];
-    uint64_t flags; // 0x260
+    uint64_t uiFlags; // 0x260
 };
 
-bool Object::Projectile_ShouldBeRemoved()
+bool Projectile::Projectile_ShouldBeRemoved()
 {
     uint64_t f;
-    return !unkB8 || ((f = flags, (uint8_t)(f >> 25) & 1) && (!unk120 || ((uint8_t)(f >> 22) & 1)));
+    return !pParentCell || ((f = uiFlags, (uint8_t)(f >> 25) & 1) && (!ImpactsA_iSize || ((uint8_t)(f >> 22) & 1)));
 }
 }   // namespace ns_Projectile_ShouldBeRemoved
 
@@ -4143,38 +4143,38 @@ extern "C" float cosf_2(float x);
 extern "C" float sinf_2(float x);
 extern "C" const __m128 xmm_80000000800000008000000080000000;
 
-struct Cls {
+struct Projectile {
     uint8_t unk00[0xc0];
-    float unk_c0;
+    float data_Angle_x;
     uint8_t unk_c4[4];
-    float unk_c8;
+    float data_Angle_z;
     uint8_t unk_cc[0xc0];
-    float unk_18c;
-    float unk_190;
-    float unk_194;
+    float Velocity_x;
+    float Velocity_y;
+    float Velocity_z;
     uint8_t unk_198[0x84];
-    float unk_21c;
+    float fSpeedMult;
 };
 
-extern "C" void Projectile_CalcVelocityVector(Cls* self)
+extern "C" void Projectile_CalcVelocityVector(Projectile* self)
 {
     float* p = *reinterpret_cast<float**>(reinterpret_cast<uint8_t*>(self) + 0xe0);
     float f6 = p[0x32];
     void** vtbl = *reinterpret_cast<void***>(self);
     float v = reinterpret_cast<float(*)(void*)>(vtbl[0xd4])(self);
-    __m128 x8 = _mm_load_ss(&self->unk_c0);
+    __m128 x8 = _mm_load_ss(&self->data_Angle_x);
     x8 = _mm_xor_ps(x8, xmm_80000000800000008000000080000000);
     float x9 = v * f6;
-    x9 = x9 * self->unk_21c;
+    x9 = x9 * self->fSpeedMult;
     float c = cosf_2(_mm_cvtss_f32(x8));
-    float f6b = self->unk_c8;
+    float f6b = self->data_Angle_z;
     float x7 = c * x9;
     float s = sinf_2(f6b);
-    self->unk_18c = s * x7;
+    self->Velocity_x = s * x7;
     float c2 = cosf_2(f6b);
-    self->unk_190 = c2 * x7;
+    self->Velocity_y = c2 * x7;
     float s2 = sinf_2(_mm_cvtss_f32(x8));
-    self->unk_194 = s2 * x9;
+    self->Velocity_z = s2 * x9;
 }
 }   // namespace ns_Projectile_CalcVelocityVector
 
@@ -4408,18 +4408,18 @@ BGSMaterialType* Projectile::GetMaterialAtImpact(TESObjectREFR* apTargetRef, con
 namespace ns_Projectile_GetCollisionFilter {
 extern "C" uint32_t BGSProjectile_GetCollisionLayer(void* self);
 
-struct Cls {
+struct Projectile {
     uint8_t unk00[0xe0];
-    void* ptr0e0;
+    void* data_pObjectReference;
 };
 
-extern "C" void Projectile_GetCollisionFilter(Cls* self, uint32_t* out)
+extern "C" void Projectile_GetCollisionFilter(Projectile* self, uint32_t* out)
 {
     *out = 0;
-    uint32_t v = BGSProjectile_GetCollisionLayer(self->ptr0e0);
+    uint32_t v = BGSProjectile_GetCollisionLayer(self->data_pObjectReference);
     *out = (*out & 0xffffff80U) | (v & 0x7fU);
     void** vtable = *reinterpret_cast<void***>(self);
-    typedef uint32_t (__fastcall *Fn)(Cls*);
+    typedef uint32_t (__fastcall *Fn)(Projectile*);
     uint32_t r = reinterpret_cast<Fn>(vtable[0xe0])(self);
     *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(out) + 2) = 0;
     *out |= r << 16;
@@ -4430,15 +4430,15 @@ extern "C" void Projectile_GetCollisionFilter(Cls* self, uint32_t* out)
 namespace ns_Projectile_GetCollisionLayer {
 // Projectile_GetCollisionLayer: passes the call on to the object held at +0xE0.
 // src: reasoned (name unknown)
-struct Inner {
+struct TESBoundObject {
     uint64_t unk00;  // 00
 
     void BGSProjectile_GetCollisionLayer();
 };
 
-struct Object {
+struct Projectile {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -4449,28 +4449,28 @@ struct Object {
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
+    uint64_t mLock;  // 60
+    uint64_t pSinksA_pBuffer;  // 68
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
+    uint64_t pPendingRegistersA_pBuffer;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t pPendingUnregistersA_pBuffer;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pParentCell;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
-    Inner* inner;  // E0
+    TESBoundObject* inner;  // E0
 
     void Projectile_GetCollisionLayer();
 };
 
-void Object::Projectile_GetCollisionLayer()
+void Projectile::Projectile_GetCollisionLayer()
 {
     inner->BGSProjectile_GetCollisionLayer();
 }
@@ -4851,7 +4851,7 @@ struct HandleRefCount
 
 struct Reference;
 struct Event;
-struct Action;
+struct Projectile;
 
 struct ReferenceDispatch
 {
@@ -4871,12 +4871,12 @@ struct Reference
 
 struct Actor : Reference {};
 
-struct Action
+struct Projectile
 {
     uint8_t actionState[0x1a8];
-    uint32_t targetHandle;
+    uint32_t hShooter;
     uint8_t eventState[0xa4];
-    uint32_t eventId;
+    uint32_t EquipIndex;
     uint32_t eventArguments[3];
     uint64_t flags : 32;
 };
@@ -4893,11 +4893,11 @@ struct ReferencePointer
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t& handle, Reference*& result);
-void Actor_CombatHit(Actor* actor, Event* event, uint32_t eventId, Action* action);
+void Actor_CombatHit(Actor* actor, Event* event, uint32_t eventId, Projectile* action);
 
-void Projectile_CombatHit(Action* action, Event* event)
+void Projectile_CombatHit(Projectile* action, Event* event)
 {
-    uint32_t target = action->targetHandle;
+    uint32_t target = action->hShooter;
     ReferencePointer resolved = {0};
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(target, resolved.object);
     ReferencePointer reference = resolved;
@@ -4906,7 +4906,7 @@ void Projectile_CombatHit(Action* action, Event* event)
         if (actor && actor->dispatch->acceptsEvent(actor, event) &&
             (!(static_cast<uint8_t>(action->flags >> 19) & 1) ||
              actor->dispatch->canPerformAction(actor))) {
-            Actor_CombatHit(actor, event, action->eventId, action);
+            Actor_CombatHit(actor, event, action->EquipIndex, action);
         }
     }
     reference.Release();
@@ -4928,16 +4928,16 @@ struct NiPoint3
     float z;
 };
 
-struct RefCounted
+struct TBO_InstanceData
 {
     virtual void Release(int flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct BGSObjectInstance
 {
     TESForm* pObject;
-    RefCounted* reference;
+    TBO_InstanceData* reference;
 };
 
 struct TESForm
@@ -5017,12 +5017,12 @@ struct Projectile
     };
 };
 
-struct ModelAttachArgs
+struct NiUpdateData
 {
-    float value;
-    uint64_t unk08;
+    float fTime;
+    uint64_t pCamera;
     uint64_t unk10;
-    uint32_t unk18;
+    uint32_t FadeNodeDepth;
 };
 
 extern GlobalSettings* pSaveLoadGame;
@@ -5042,7 +5042,7 @@ void TES_AttachModel(void* cell, void* refr, void* queued, void* unused, bool fl
 MagicCaster* Projectile_DetermineMagicCaster(Projectile* self);
 void TESObjectREFR_SetLocationOnReference(Projectile* self, const NiPoint3& position);
 void Projectile_Sync3DWithReference(Projectile* self, bool flag, int mode, void* model);
-void NiAVObject_UpdateSelected(void* node, const ModelAttachArgs& args);
+void NiAVObject_UpdateSelected(void* node, const NiUpdateData& args);
 void Projectile_SpawnMuzzleFlash(Projectile* self);
 void Projectile_TestProjectileInTriggerZone(Projectile* self);
 void Projectile_AimProjectile(Projectile* self);
@@ -5071,10 +5071,10 @@ void Projectile::Do3DLoaded()
         BGSObjectInstance instance;
         BGSObjectInstance_ctor_TESForm(&instance, this->form->unk118, 0);
         BGSObjectInstance_operator_assign(&this->object238, &instance);
-        RefCounted* reference = (&instance)[0].reference;
+        TBO_InstanceData* reference = (&instance)[0].reference;
         if (reference)
         {
-            if (_InterlockedDecrement(&reference->refCount) == 0)
+            if (_InterlockedDecrement(&reference->uiRefCount) == 0)
                 reference->Release(1);
         }
     }
@@ -5149,11 +5149,11 @@ void Projectile::Do3DLoaded()
             }
         }
 
-        ModelAttachArgs args;
-        args.value = fCellAppTime;
-        args.unk08 = 0;
+        NiUpdateData args;
+        args.fTime = fCellAppTime;
+        args.pCamera = 0;
         args.unk10 = 0x201;
-        args.unk18 = 0;
+        args.FadeNodeDepth = 0;
         NiAVObject_UpdateSelected(model, args);
     }
 
@@ -5246,7 +5246,7 @@ public:
 };
 
 // src: reasoned from the weapon projectile-count lookup
-struct RangedWeaponData {
+struct RangedData {
     std::aligned_storage<0x2c, 4>::type firingParameters;
     unsigned char cNumProjectiles;
 };
@@ -5365,7 +5365,7 @@ class TESObjectWEAP {
 public:
     struct InstanceData {
         std::aligned_storage<0x98, 8>::type instanceProperties;
-        RangedWeaponData* pRangedData;
+        RangedData* pRangedData;
     };
     virtual void UnmappedVirtual000(); virtual void UnmappedVirtual001(); virtual void UnmappedVirtual002(); virtual void UnmappedVirtual003(); virtual void UnmappedVirtual004();
     virtual void UnmappedVirtual005(); virtual void UnmappedVirtual006(); virtual void UnmappedVirtual007(); virtual void UnmappedVirtual008(); virtual void UnmappedVirtual009();
@@ -5388,7 +5388,7 @@ public:
     virtual InstanceData* GetBaseInstanceData(); // src: reasoned from the weapon instance fallback
 
     std::aligned_storage<0x228, 8>::type weaponProperties;
-    RangedWeaponData* pRangedData;
+    RangedData* pRangedData;
 };
 
 // src: PC_PDB_2019
@@ -5552,12 +5552,12 @@ inline unsigned char GetWeaponProjectileCount(const TESObjectWEAP::InstanceData*
 {
     unsigned char count = TESObjectWEAP_ucDefaultNumProjectiles;
     if (instance) {
-        const RangedWeaponData* overrideData = instance->pRangedData;
+        const RangedData* overrideData = instance->pRangedData;
         if (overrideData) {
             return overrideData->cNumProjectiles;
         }
     }
-    const RangedWeaponData* baseData = weapon->pRangedData;
+    const RangedData* baseData = weapon->pRangedData;
     if (baseData) {
         count = baseData->cNumProjectiles;
     }
@@ -5627,28 +5627,28 @@ void Projectile_Relaunch(ArrowProjectile* object)
 // @f4 0x140fd3a20
 namespace ns_Projectile_DropRef {
 struct Tag {};
-struct Object;
-struct Object2;
+struct Projectile;
+struct TESObjectREFR;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct Projectile
 {
     uint8_t pad0[0xc0];
     unsigned char mc0; // +0xc0
     uint8_t padc1[0xf];
     unsigned char md0; // +0xd0
     uint8_t padd1[0xa7];
-    Object2* m178; // +0x178
+    TESObjectREFR* spDroppedRefr; // +0x178
     uint8_t pad180[0x28];
     unsigned char m1a8; // +0x1a8
 };
 
-struct Object2
+struct TESObjectREFR
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int iFormFlags; // +0x10
     uint8_t pad14[0xc];
     unsigned char m20; // +0x20
 };
@@ -5681,30 +5681,30 @@ void* TESObjectREFR_Enable(void*, unsigned char);
 void* TESObjectREFR_SetOwner(void*, void*);
 
 // src: PC_PDB_2019 0x140fd3a20
-void Projectile_DropRef(Object* apArg1, Tag)
+void Projectile_DropRef(Projectile* apArg1, Tag)
 {
     void* tmp;
-    if (apArg1->m178 != 0)
+    if (apArg1->spDroppedRefr != 0)
     {
-        TESObjectREFR_Enable(apArg1->m178, 1);
-        TESObjectREFR_SetLocationOnReference(apArg1->m178, &apArg1->md0);
-        TESObjectREFR_SetAngleOnReference(apArg1->m178, &apArg1->mc0);
-        Object2* value4 = apArg1->m178;
-        apArg1->m178->m10 |= 0x8000000;
+        TESObjectREFR_Enable(apArg1->spDroppedRefr, 1);
+        TESObjectREFR_SetLocationOnReference(apArg1->spDroppedRefr, &apArg1->md0);
+        TESObjectREFR_SetAngleOnReference(apArg1->spDroppedRefr, &apArg1->mc0);
+        TESObjectREFR* value4 = apArg1->spDroppedRefr;
+        apArg1->spDroppedRefr->iFormFlags |= 0x8000000;
         tmp = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&apArg1->m1a8, &tmp);
         void* value8 = tmp;
         if (tmp != 0)
         {
             void* value6 = tmp;
-            TESObjectREFR_SetOwner(apArg1->m178, tmp);
+            TESObjectREFR_SetOwner(apArg1->spDroppedRefr, tmp);
             value8 = value6;
         }
         Object4* value12 = (Object4*)value8;
-        Object2* value9 = apArg1->m178;
+        TESObjectREFR* value9 = apArg1->spDroppedRefr;
         if (value9 != 0)
         {
-            apArg1->m178 = 0;
+            apArg1->spDroppedRefr = 0;
             Object3* sub = (Object3*)((char*)value9 + 0x20);
             long result6 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
             if (((result6 - 1) & 0x3ff) == 0)
@@ -5850,20 +5850,20 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocati
 extern "C" bool Actor_IsKnockedOut(void* self);
 extern "C" void MuzzleFlash_SpawnMuzzleFlash(void* self, void* owner);
 
-struct Cls {
+struct Projectile {
     uint8_t unk00[0x1a8];
-    uint32_t unk_1a8;
+    uint32_t hShooter;
     uint8_t unk_1ac[0x44];
-    void* unk_1f0;
+    void* spMuzzleFlashArt;
 };
 
-extern "C" void Projectile_SpawnMuzzleFlash(Cls* self)
+extern "C" void Projectile_SpawnMuzzleFlash(Projectile* self)
 {
-    if (self->unk_1f0 == nullptr) {
+    if (self->spMuzzleFlashArt == nullptr) {
         return;
     }
 
-    uint32_t handle = self->unk_1a8;
+    uint32_t handle = self->hShooter;
     void* result = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &result);
     void* ptr = result;
@@ -5909,31 +5909,31 @@ extern "C" void* tes_2;
 extern "C" void* TaskQueueInterface_pInstance;
 
 // The object that owns the sound state.  src: reasoned name
-struct Object {
+struct Projectile {
     uint8_t m_pad00[0x10];
-    uint32_t m_uFlags10;        // +0x10
+    uint32_t iFormFlags;        // +0x10
     uint8_t m_pad14[0xa4];
-    void* m_pFieldB8;           // +0xb8
+    void* pParentCell;           // +0xb8
     uint8_t m_padC0[0x20];
-    void* m_pFieldE0;           // +0xe0
+    void* data_pObjectReference;           // +0xe0
     uint8_t m_padE8[0x110];
-    void* m_pField1F8;          // +0x1f8
+    void* pParticles;          // +0x1f8
     uint8_t m_pad200[0x60];
-    uint64_t m_uFlags260;       // +0x260
+    uint64_t uiFlags;       // +0x260
 };
 
 // Tells whether the object's sound should start now.  src: reasoned name
-bool Projectile_Check3DLoaded(Object* self)
+bool Projectile_Check3DLoaded(Projectile* self)
 {
-    uint8_t bit8 = (uint8_t)(self->m_uFlags260 >> 8) & 1;
+    uint8_t bit8 = (uint8_t)(self->uiFlags >> 8) & 1;
     if (bit8 != 0)
         return true;
 
-    uint8_t bit0b = (uint8_t)(self->m_uFlags10 >> 0xb) & 1;
+    uint8_t bit0b = (uint8_t)(self->iFormFlags >> 0xb) & 1;
     if (bit0b != 0)
         return false;
 
-    if (self->m_pFieldE0 == NULL)
+    if (self->data_pObjectReference == NULL)
         return false;
 
     if (!Projectile_GetProjectileArtReady(self))
@@ -5942,18 +5942,18 @@ bool Projectile_Check3DLoaded(Object* self)
     if (!Projectile_GetMuzzleFlashReady(self))
         return false;
 
-    if (self->m_pField1F8 != NULL && !BSMagicShaderParticles_QReady(self->m_pField1F8))
+    if (self->pParticles != NULL && !BSMagicShaderParticles_QReady(self->pParticles))
         return false;
 
-    if (!TES_IsCellLoaded(tes_2, self->m_pFieldB8, true))
+    if (!TES_IsCellLoaded(tes_2, self->pParentCell, true))
         return false;
 
-    uint8_t bit2a = (uint8_t)(self->m_uFlags260 >> 0x2a) & 1;
+    uint8_t bit2a = (uint8_t)(self->uiFlags >> 0x2a) & 1;
     if (bit2a != 0)
         return false;
 
     TaskQueueInterface_QueueProjectile3DLoaded(TaskQueueInterface_pInstance, self);
-    self->m_uFlags260 |= 0x40000000000;
+    self->uiFlags |= 0x40000000000;
 
     return false;
 }
@@ -6139,11 +6139,11 @@ bool Projectile::GetProjectileArtReady()
 namespace ns_Projectile_HasMuzzleFlash {
 struct Name { int BSFixedString_QLength(); };
 struct Data { char pad[0xc0]; unsigned int flags; char pad2[0x94]; Name name; };
-struct Obj {
+struct Projectile {
     char pad[0xe0]; Data* data;
     bool Projectile_HasMuzzleFlash();
 };
-bool Obj::Projectile_HasMuzzleFlash() {
+bool Projectile::Projectile_HasMuzzleFlash() {
     Data* d = data;
     return (static_cast<unsigned char>(d->flags >> 3) & 1) && d->name.BSFixedString_QLength() != 0;
 }
@@ -6723,7 +6723,7 @@ namespace ns_hknpClosestPointFuncs_externMeshVsShape_Projectile {
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 // A sub-shape key and the number of bits it uses so far.
-struct KeyPath
+struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
     void Append(int index, int numBits)
@@ -6738,7 +6738,7 @@ struct KeyPath
 };
 
 // The query being run (0x38 bytes).
-struct Query
+struct hknpClosestPointsQuery
 {
     void* unk00;                // 0x00
     void* unk08;                // 0x08
@@ -6750,9 +6750,9 @@ struct Query
 };
 
 // The per-shape context of the query (0x60 bytes).
-struct Context
+struct hknpShapeQueryInfo
 {
-    Context(const Context& other)
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
         : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
           unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
     {
@@ -6763,7 +6763,7 @@ struct Context
     void* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
-    KeyPath path;     // 0x18
+    hknpShapeKeyPath path;     // 0x18
     void* unk20;                // 0x20
     void* unk28;                // 0x28
     int unk30;                  // 0x30
@@ -6775,10 +6775,10 @@ struct Context
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
                    ChildData* out1);
-void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
+void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_Projectile(Walker* walker, const Query* query, const Context* context,
+void hknpClosestPointFuncs_externMeshVsShape_Projectile(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
                    const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
@@ -6792,10 +6792,10 @@ void hknpClosestPointFuncs_externMeshVsShape_Projectile(Walker* walker, const Qu
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        Context childContext(*context);
+        hknpShapeQueryInfo childContext(*context);
         childContext.path.Append(i, shape->keyBits);
 
-        Query childQuery = *query;
+        hknpClosestPointsQuery childQuery = *query;
         childQuery.shape = child;
 
         if (walker->listener)
@@ -6821,15 +6821,15 @@ struct hkVector4 {
 };
 
 // stand-in: hkTransform (rotation columns, then the translation)
-struct hkTransform {
+struct hkTransformf {
     // sets this to the transform from the query space into the instance space (not bound yet)
-    void hkTransformf_setMul(const hkTransform& a, const hkTransform& b);
+    void hkTransformf_setMul(const hkTransformf& a, const hkTransformf& b);
 
     hkVector4 m_col[4];
 };
 
 // aTc = aTb * bTc
-inline void SetMul(hkTransform& out, const hkTransform& aTb, const hkTransform& bTc)
+inline void SetMul(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const __m128 c0 = aTb.m_col[0].m_quad;
     const __m128 c1 = aTb.m_col[1].m_quad;
@@ -6858,7 +6858,7 @@ struct hknpShape {
 
 // stand-in: hknpShapeInstance (0x80 bytes)
 struct hknpShapeInstance {
-    hkTransform m_transform;            // 00 (w of the first column holds flags)
+    hkTransformf m_transform;            // 00 (w of the first column holds flags)
     hkVector4 m_scale;                  // 40
     const hknpShape* m_shape;           // 50
     uint16_t m_shapeTag;                // 58
@@ -6940,7 +6940,7 @@ struct hknpShapeQueryInfo {
     hkPadSpu<const hknpShape*> m_rootShape;       // 08
     hkPadSpu<const hknpShape*> m_parentShape;     // 10
     hknpShapeKeyPath m_shapeKeyPath;    // 18
-    hkPadSpu<const hkTransform*> m_shapeToWorld;  // 20
+    hkPadSpu<const hkTransformf*> m_shapeToWorld;  // 20
     hkPadSpu<const void*> m_shapeAabb;            // 28
     hkPadSpu<float> m_shapeConvexRadius;          // 30
     hkPadSpu<int> m_shapeIsScaled;                // 34
@@ -6955,13 +6955,13 @@ struct hknpQueryFilterData {
     uint64_t q1;
 };
 
-struct QueryTarget {
-    uint64_t q00;                       // 00
+struct hknpClosestPointsQuery {
+    uint64_t m_filter;                       // 00
     hknpQueryFilterData m_filterData;   // 08
     uint64_t q18;                       // 18
     const hknpShape* m_shape;           // 20
     uint64_t q28;                       // 28
-    uint64_t q30;                       // 30
+    uint64_t m_body;                       // 30
 };
 
 // stand-in: hknpShapeTagCodec
@@ -6980,8 +6980,8 @@ struct hknpCollisionQueryContext;
 // stand-in: the dispatcher of shape queries
 struct hknpCollisionQueryDispatcher {
     // runs the query against a shape (not bound yet)
-    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget,
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
+        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget,
         bool swapped, void* collector);
 };
 
@@ -6991,18 +6991,18 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_Projectile(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget, bool swapped,
+void hknpClosestPointFuncs_compoundVsShape_Projectile(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
+    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
     void* collector)
 {
     const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
     for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
         const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
 
-        hkTransform queryToInstance;
+        hkTransformf queryToInstance;
         queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
 
-        hkTransform instanceToWorld;
+        hkTransformf instanceToWorld;
         SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
 
         const hknpShape* childShape = instance.m_shape;
@@ -7022,7 +7022,7 @@ void hknpClosestPointFuncs_compoundVsShape_Projectile(hknpCollisionQueryContext*
             instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        QueryTarget instanceTarget = target;
+        hknpClosestPointsQuery instanceTarget = target;
         instanceTarget.m_shape = childShape;
         if (context->m_shapeTagCodec)
             context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
@@ -7658,18 +7658,18 @@ void InventoryKill_NotifyOfInventoryKill(uint64_t first, uint64_t second, uint64
 // @f4 0x140fd99c0
 namespace ns_SetupActiveSound {
 struct AudioSource;
-struct AudioListener {
+struct BSISoundDescriptor {
     uint64_t unk00;
 };
 struct AudioEmitterBase {
     uint8_t unk00[0x20];
 };
-struct AudioEmitter : public AudioEmitterBase, public AudioListener {
+struct AudioEmitter : public AudioEmitterBase, public BSISoundDescriptor {
 };
 
 struct AudioManager;
 AudioManager* BSAudioManager_QInstance();
-void BSAudioManager_GetSoundHandle(AudioManager* manager, AudioSource* source, AudioListener* listener, float volume, uint32_t flags, void* callback);
+void BSAudioManager_GetSoundHandle(AudioManager* manager, AudioSource* source, BSISoundDescriptor* listener, float volume, uint32_t flags, void* callback);
 bool BSSoundHandle_IsValid(AudioSource* source);
 
 // Plays the source for the emitter unless it is muted.
@@ -7677,7 +7677,7 @@ void SetupActiveSound(AudioSource* source, AudioEmitter* emitter, float volume) 
     if (BSSoundHandle_IsValid(source)) {
         return;
     }
-    AudioListener* listener = emitter;
+    BSISoundDescriptor* listener = emitter;
     BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), source, listener, volume, 0x10, 0);
 }
 }   // namespace ns_SetupActiveSound
@@ -8755,26 +8755,26 @@ namespace ns_Projectile_lambda_cbc23d4a_operator_call {
 class NiAVObject;
 class BGSDecalGroup;
 
-class IntrusiveSharedObject {
+class NiAVObject {
 public:
-    virtual ~IntrusiveSharedObject() throw();
+    virtual ~NiAVObject() throw();
     virtual void DeleteThis() throw();
     volatile long lRefCount;
 };
 
 class IntrusiveObjectPtr {
 public:
-    IntrusiveObjectPtr& operator=(IntrusiveSharedObject* apObject) throw();
+    IntrusiveObjectPtr& operator=(NiAVObject* apObject) throw();
     void Reset() throw()
     {
-        IntrusiveSharedObject* pOld = m_pObject;
+        NiAVObject* pOld = m_pObject;
         if (pOld) {
             m_pObject = 0;
             if (_InterlockedDecrement(&pOld->lRefCount) == 0)
                 pOld->DeleteThis();
         }
     }
-    IntrusiveSharedObject* m_pObject;
+    NiAVObject* m_pObject;
 };
 
 class DECAL_CREATION_DATA {
@@ -8841,7 +8841,7 @@ int Projectile_lambda_cbc23d4a_operator_call(DecalLambda* self, NiAVObject* apNo
                 bDynamic = true;
 
             if (!*self->pbDoneDynamic && bDynamic) {
-                self->pData->spNode = reinterpret_cast<IntrusiveSharedObject*>(apNode);
+                self->pData->spNode = reinterpret_cast<NiAVObject*>(apNode);
                 self->pData->bFlag = true;
                 BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(*self->pData, *self->pbFlag, (BGSDecalGroup*)*self->ppGroup);
                 *self->pbDoneDynamic = true;
@@ -9701,7 +9701,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -9712,7 +9712,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_e1a4d50e(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_e1a4d50e(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e(items, argument);
@@ -9804,19 +9804,19 @@ struct Unknown_Indices {
 };
 
 // The data shared by a stack of items.  src: PC_PDB_2019 (BGSInventoryItem::Stack layout)
-struct Unknown_Stack {
+struct Stack {
     void* vtable;
-    uint32_t refCount;
-    void* next;
-    void* extra;
-    uint32_t count;
+    uint32_t uiRefCount;
+    void* spNextStack;
+    void* spExtra;
+    uint32_t uiCount;
 };
 
 // An object and its stacks.  src: PC_PDB_2019 (BGSInventoryItem)
 class BGSInventoryItem {
 public:
     TESBoundObject* pObject;
-    Unknown_Stack* pStackData;
+    Stack* pStackData;
 };
 
 // One entry of a container.  src: PC_PDB_2019 (ContainerObject layout)
@@ -9881,7 +9881,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const Unknown_Vi
                 if (count < 1) {
                     count = 1;
                 }
-                item.pStackData->count = count;
+                item.pStackData->uiCount = count;
             }
             Visit(arFunc.item, arFunc.match);
         }
@@ -9936,7 +9936,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,
 
 // @f4 0x140fdc120
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337 {
-struct Node {
+struct TBO_InstanceData {
     virtual void* slot_00();
     virtual void* slot_01();
     virtual void* slot_02();
@@ -9947,15 +9947,15 @@ struct Node {
     virtual void* GetTarget();
 };
 
-struct Owner {};
+struct ExtraDataList {};
 
-Node* ExtraDataList_GetInstanceData(Owner* owner);
-void* ExtraDataList_GetEnchantment(Owner* owner);
+TBO_InstanceData* ExtraDataList_GetInstanceData(ExtraDataList* owner);
+void* ExtraDataList_GetEnchantment(ExtraDataList* owner);
 void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_f0055337(void* target, Output* output);
 void Projectile_lambda_f0055337_operator_call(Output* output, void* value);
 
 // Casts the form, passes a target and a value to the output.
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337(TESForm* form, Owner* owner, Node* node, Output* output)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_f0055337(TESForm* form, ExtraDataList* owner, TBO_InstanceData* node, Output* output)
 {
     TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(form);
     if (enchantable) {
@@ -10007,12 +10007,12 @@ struct Table
     void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e(void* item) throw(); // adds the item
 };
 
-struct Process
+struct BGSInventoryList
 {
     uint8_t                   unk00[0x58];
-    Table           table; // 0x58
+    Table           DataA; // 0x58
     uint8_t                   unk59[0x1F];
-    BSReadWriteLock lock;  // 0x78
+    BSReadWriteLock RWLock;  // 0x78
 };
 
 // A queued request for an actor without a process.
@@ -10035,17 +10035,17 @@ struct Actor
     void TESObjectREFR_ForEachInventoryItem_lambda_e1a4d50e(void* item, bool immediateOnly);
 
     uint8_t            unk00[0xF8];
-    Process* process; // 0xF8
+    BGSInventoryList* process; // 0xF8
 };
 
 // Adds the item to the actor's process, or queues it when the actor has none (unless only immediate adds are wanted).
 void Actor::TESObjectREFR_ForEachInventoryItem_lambda_e1a4d50e(void* item, bool immediateOnly)
 {
-    Process* p = process;
+    BGSInventoryList* p = process;
     if (p)
     {
-        ReadLocker locker(&p->lock);
-        p->table.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e(item);
+        ReadLocker locker(&p->RWLock);
+        p->DataA.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e1a4d50e(item);
         return;
     }
     if (!immediateOnly)
@@ -10260,7 +10260,7 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe {
 struct Node;
 struct Leaf;
 
-class Object {
+class NiAVObject {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -10275,7 +10275,7 @@ public:
 
 struct Node {
     uint8_t field00[0x128];
-    Object** children;
+    NiAVObject** children;
     uint16_t capacity;
     uint16_t count;
 };
@@ -10284,7 +10284,7 @@ struct Visitor {
     uint8_t* flag;
 };
 
-int BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(Object* object, Visitor* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(NiAVObject* object, Visitor* visitor)
 {
     int result = 0;
     if (object)
@@ -10305,7 +10305,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(Object* object, Visitor
                 {
                     if (result == 1)
                         break;
-                    Object* child = node->children[index];
+                    NiAVObject* child = node->children[index];
                     result = BSVisit_TraverseScenegraphGeometries_lambda_e365d7fe(child, visitor);
                     ++index;
                 }
@@ -10423,7 +10423,7 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_515f4878 {
 struct Target { uint8_t pad00[0x28]; void* match; uint8_t pad30[0x24]; uint16_t cur; uint16_t found; };
 
 struct NiNode;
-struct ColObj {
+struct NiCollisionObject {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -10459,7 +10459,7 @@ struct NiAVObject {
     virtual void v3();
     virtual NiNode* IsNode();
     uint8_t pad08[0xf8];
-    ColObj* colObj;
+    NiCollisionObject* colObj;
 };
 struct NiNode : public NiAVObject {
     uint8_t pad108[0x20];
@@ -10469,7 +10469,7 @@ struct NiNode : public NiAVObject {
 };
 struct Functor {
     Target* tgt;
-    uint32_t operator()(ColObj* c) const {
+    uint32_t operator()(NiCollisionObject* c) const {
         if (c == tgt->match) {
             tgt->found = tgt->cur;
         }
@@ -10483,7 +10483,7 @@ struct Functor {
 uint32_t Traverse(NiAVObject* obj, Functor& fn) {
     uint32_t res = 0;
     if (obj) {
-        ColObj* col = obj->colObj;
+        NiCollisionObject* col = obj->colObj;
         if (col && col->Check()) {
             res = fn(col);
         }
@@ -10579,11 +10579,11 @@ struct hkVector4
     __m128 m_quad;
 };
 
-struct hkTransform
+struct hkTransformf
 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
+    hkVector4 m_rotation;
+    hkVector4 m_rotation_m_col1;
+    hkVector4 m_rotation_m_col2;
     hkVector4 m_translation;
 };
 
@@ -10618,17 +10618,17 @@ public:
 };
 
 void hknpClosestPointFuncs_compoundVsShape_Projectile(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
-                   const QueryFilterData* queryFilterData, void* targetShape, hkTransform* queryToTarget, bool flipped,
+                   const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
 void hknpClosestPointFuncs_getClosestPointsFlipped_Projectile(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransform* queryToTarget,
+                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
                    bool flipped, hknpCollisionQueryCollector* collector)
 {
-    hkTransform targetToQuery;
-    __m128 c0 = queryToTarget->m_col0.m_quad;
-    __m128 c1 = queryToTarget->m_col1.m_quad;
-    __m128 c2 = queryToTarget->m_col2.m_quad;
+    hkTransformf targetToQuery;
+    __m128 c0 = queryToTarget->m_rotation.m_quad;
+    __m128 c1 = queryToTarget->m_rotation_m_col1.m_quad;
+    __m128 c2 = queryToTarget->m_rotation_m_col2.m_quad;
     __m128 lo = _mm_unpacklo_ps(c0, c1);
     __m128 hi = _mm_unpackhi_ps(c0, c1);
     c0 = _mm_movelh_ps(lo, c2);
@@ -10636,9 +10636,9 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_Projectile(CollisionDetector*
     c1 = _mm_movehl_ps(c0, lo);
     c1 = _mm_shuffle_ps(c1, c2, _MM_SHUFFLE(3, 1, 1, 0));
     c2 = hi;
-    targetToQuery.m_col0.m_quad = c0;
-    targetToQuery.m_col1.m_quad = c1;
-    targetToQuery.m_col2.m_quad = c2;
+    targetToQuery.m_rotation.m_quad = c0;
+    targetToQuery.m_rotation_m_col1.m_quad = c1;
+    targetToQuery.m_rotation_m_col2.m_quad = c2;
 
     __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0));
     __m128 t = _mm_xor_ps(queryToTarget->m_translation.m_quad, signMask);
@@ -11274,20 +11274,20 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
-struct RefCounted {
+struct Projectile {
     void** vtable;
     volatile long refCount;
 };
 
 struct NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct {
-    RefCounted* ptr;
+    Projectile* ptr;
 };
 
 extern "C" NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* BSPointerHandleSmartPointer_scalar_deleting_dtor_Projectile(NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* self, int flags)
 {
-    RefCounted* obj = self->ptr;
+    Projectile* obj = self->ptr;
     if (obj != nullptr) {
-        RefCounted* base = reinterpret_cast<RefCounted*>(
+        Projectile* base = reinterpret_cast<Projectile*>(
             reinterpret_cast<uint8_t*>(obj) + 0x20);
         long prev = _InterlockedExchangeAdd(&base->refCount, -1);
         if (((prev - 1) & 0x3ff) == 0) {
@@ -11815,7 +11815,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Three lists of the same kind of item.
-struct TripleList {
+struct Manager {
     bool Projectile_Manager_ContainsProjectile(void* item);
 
     uint64_t unk00;
@@ -11825,7 +11825,7 @@ struct TripleList {
 };
 
 // Whether the item is in any of the three lists.
-bool TripleList::Projectile_Manager_ContainsProjectile(void* item)
+bool Manager::Projectile_Manager_ContainsProjectile(void* item)
 {
     return first.Find(item) != 0xFFFFFFFF || second.Find(item) != 0xFFFFFFFF || third.Find(item) != 0xFFFFFFFF;
 }

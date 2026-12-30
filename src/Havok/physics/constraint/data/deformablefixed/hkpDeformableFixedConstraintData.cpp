@@ -268,9 +268,9 @@ hkBool hkpDeformableFixedConstraintData::isValid() const
 
 // @f4 0x14192c040
 namespace ns_hkpDeformableFixedConstraintData_getConstraintInfo {
-struct Object;
+struct hkpDeformableFixedConstraintData;
 
-struct Object
+struct hkpDeformableFixedConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -278,7 +278,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpDeformableFixedConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpDeformableFixedConstraintData_getConstraintInfo(hkpDeformableFixedConstraintData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x150, apArg2);
 }
@@ -307,27 +307,27 @@ void hkpDeformableFixedConstraintData_getRuntimeInfo(void* unused, uint8_t flag,
 
 // @f4 0x14192c080
 namespace ns_hkpDeformableFixedConstraintData_Atoms_ctor {
-struct InitObject
+struct Atoms
 {
-    uint16_t unk00;
+    uint16_t m_transforms_m_type;
     uint8_t unk02[0x8e];
-    uint16_t unk90;
+    uint16_t m_lin_m_type;
     uint8_t unk92[0xe];
     __m128 unka0;
     uint8_t unkb0[0x40];
-    uint16_t unkf0;
+    uint16_t m_ang_m_type;
     uint8_t unkf2[0xe];
     __m128 unk100;
 };
 
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 
-InitObject* hkpDeformableFixedConstraintData_Atoms_ctor(InitObject* object)
+Atoms* hkpDeformableFixedConstraintData_Atoms_ctor(Atoms* object)
 {
-    object->unk00 = 2;
-    object->unk90 = 0x19;
+    object->m_transforms_m_type = 2;
+    object->m_lin_m_type = 0x19;
     object->unka0 = _mm_setzero_ps();
-    object->unkf0 = 0x1a;
+    object->m_ang_m_type = 0x1a;
     object->unk100 = g_vectorfConstants_32_m128_f32_0;
     return object;
 }
@@ -400,16 +400,16 @@ hkpDeformableLinConstraintAtom::hkpDeformableLinConstraintAtom()
 
 // @f4 0x14192c100
 namespace ns_hkpDeformableFixedConstraintData_dtor {
-struct Object;
+struct hkpDeformableFixedConstraintData;
 
-struct Object
+struct hkpDeformableFixedConstraintData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkpDeformableFixedConstraintData_dtor(Object* apArg1)
+void* hkpDeformableFixedConstraintData_dtor(hkpDeformableFixedConstraintData* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

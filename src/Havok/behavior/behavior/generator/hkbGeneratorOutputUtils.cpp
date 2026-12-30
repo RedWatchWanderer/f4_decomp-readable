@@ -274,11 +274,11 @@ void hkbGeneratorOutputUtils_copyGeneratorOutput(void* apArg1, void* apArg2)
 // @f4 0x14188b380
 namespace ns_hkbGeneratorOutputUtils_initTrackInfos {
 // src: PC_PDB_2019 0x14188b380 hkbGeneratorOutputUtils::initTrackInfos
-struct hkBitField_x {
-    unsigned int* words;
-    int pad;
-    int pad2;
-    int numBits;
+struct hkBitField {
+    unsigned int* m_storage_m_words_m_data;
+    int m_storage_m_words_m_size;
+    int m_storage_m_words_m_capacityAndFlags;
+    int m_storage_m_numBits;
 };
 
 #pragma pack(push, 1)
@@ -293,7 +293,7 @@ struct TrackInfo {
 namespace hkString { void memCpy(void* dst, const void* value, int numBytes); }
 extern char hkbGeneratorOutputUtils_m_defaultTrackInfos[];   // src: reasoned
 
-void hkbGeneratorOutputUtils_initTrackInfos(int numBones, int numRagdollBones, int numAttributes, int numHands, int numFloatSlots, int numTracks, TrackInfo* trackInfos, const hkBitField_x& enabledTracks)
+void hkbGeneratorOutputUtils_initTrackInfos(int numBones, int numRagdollBones, int numAttributes, int numHands, int numFloatSlots, int numTracks, TrackInfo* trackInfos, const hkBitField& enabledTracks)
 {
     hkString::memCpy(trackInfos, hkbGeneratorOutputUtils_m_defaultTrackInfos, numTracks * 6);
     if (numTracks > 2) trackInfos[2].m_capacity = (short)numBones;
@@ -305,9 +305,9 @@ void hkbGeneratorOutputUtils_initTrackInfos(int numBones, int numRagdollBones, i
     if (numTracks > 6) trackInfos[6].m_capacity = (short)numAttributes;
     if (numTracks > 3) trackInfos[3].m_capacity = (short)(numBones * 2);
     if (numTracks > 4) trackInfos[4].m_capacity = (short)numBones;
-    if (enabledTracks.numBits != 0) {
+    if (enabledTracks.m_storage_m_numBits != 0) {
         for (int i = 0; i < numTracks; ++i) {
-            if (!((enabledTracks.words[(long long)i >> 5] >> (i & 0x1f)) & 1)) {
+            if (!((enabledTracks.m_storage_m_words_m_data[(long long)i >> 5] >> (i & 0x1f)) & 1)) {
                 trackInfos[i].m_flags |= 0x10;
                 trackInfos[i].m_capacity = 0;
             }

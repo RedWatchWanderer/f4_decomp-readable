@@ -17,7 +17,7 @@ inline long AtomicDecrement(volatile long* v)
     return count;
 }
 
-class TransformKeyData {
+class NiObject {
 public:
     virtual void UnusedSlot0();
     virtual void DeleteThis();
@@ -26,18 +26,18 @@ public:
 
 struct TransformStream;
 
-struct TransformPose {
-    float positionMarker;
+struct NiQuatTransform {
+    float m_kTranslate_x;
     char reserved04[0xC];
-    float rotationMarker;
+    float m_kRotate_m_fX;
     char reserved14[8];
-    float scaleMarker;
+    float m_fScale;
 };
 
 struct NiTransformInterpolator {
     char reserved[0x18];
-    TransformPose pose;
-    TransformKeyData* keyData;
+    NiQuatTransform pose;
+    NiObject* keyData;
     char reserved40[6];
     bool poseOnly;
 };
@@ -45,14 +45,14 @@ struct NiTransformInterpolator {
 extern float real_ff7fffff;
 
 void NiKeyBasedInterpolator_LoadBinary(NiTransformInterpolator* transform, TransformStream* stream);
-void NiQuatTransform_LoadBinary(TransformPose* pose, TransformStream* stream);
-TransformKeyData* NiStream_ResolveLinkID(TransformStream* stream);
+void NiQuatTransform_LoadBinary(NiQuatTransform* pose, TransformStream* stream);
+NiObject* NiStream_ResolveLinkID(TransformStream* stream);
 
 void NiTransformInterpolator_LoadBinary(NiTransformInterpolator* transform, TransformStream* stream) {
     NiKeyBasedInterpolator_LoadBinary(transform, stream);
     NiQuatTransform_LoadBinary(&transform->pose, stream);
-    TransformKeyData* next = NiStream_ResolveLinkID(stream);
-    TransformKeyData* previous = transform->keyData;
+    NiObject* next = NiStream_ResolveLinkID(stream);
+    NiObject* previous = transform->keyData;
     if (previous != next) {
         if (next) {
             _InterlockedIncrement(&next->references);
@@ -64,8 +64,8 @@ void NiTransformInterpolator_LoadBinary(NiTransformInterpolator* transform, Tran
     }
 
 
-    if (!transform->keyData && (transform->pose.scaleMarker != real_ff7fffff ||
-        transform->pose.rotationMarker != real_ff7fffff || transform->pose.positionMarker != real_ff7fffff)) {
+    if (!transform->keyData && (transform->pose.m_fScale != real_ff7fffff ||
+        transform->pose.m_kRotate_m_fX != real_ff7fffff || transform->pose.m_kTranslate_x != real_ff7fffff)) {
         transform->poseOnly = true;
     } else {
         transform->poseOnly = false;

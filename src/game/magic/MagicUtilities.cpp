@@ -83,7 +83,7 @@ char MagicUtilities_lambda_4b841932_operator_call(void* aHandle, ResourceEntry**
 
 // @f4 0x140c73650
 namespace ns_MagicUtilities_GetAssociatedResource {
-struct Object {
+struct MagicItem {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -201,7 +201,7 @@ struct Global {
 
 Global* BSTSingletonImplicit_ActorValue_QInstance();
 
-void* MagicUtilities_GetAssociatedResource(Object* object, int index)
+void* MagicUtilities_GetAssociatedResource(MagicItem* object, int index)
 {
     if (object != 0)
     {
@@ -503,10 +503,10 @@ public:
     uint32_t refCount;
 };
 
-struct Target
+struct TESObjectREFR
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Part part;
@@ -514,20 +514,20 @@ struct Target
 
 struct SmartPtr
 {
-    Target* ptr;
+    TESObjectREFR* ptr;
 };
 
 bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
 void TESObjectREFR_Events_SendSwitchRaceCompleteEvent(SmartPtr* target);
 
-class Owner
+class Actor
 {
 public:
     const uint32_t* TESObjectREFR_GetHandle(uint32_t* out);
     void MagicUtilities_SendSwitchRaceComplete();
 
     uint64_t unk0;
-    uint64_t unk8;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -549,19 +549,19 @@ public:
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t data_pObjectReference;
     uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -605,14 +605,14 @@ public:
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk288;
     uint64_t unk290;
-    uint64_t unk298;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk2A0;
     uint64_t unk2A8;
-    uint64_t unk2B0;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk2B8;
     uint64_t unk2C0;
     uint64_t unk2C8;
@@ -620,23 +620,23 @@ public:
     uint64_t unk2D8;
     uint64_t unk2E0;
     uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    uint64_t pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController;
+    uint64_t pInitialPackage;
+    uint64_t pCombatController;
+    uint64_t pVendorFaction;
+    uint64_t AVStorage_BaseValuesA_pBuffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
+    uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
-    uint64_t unk368;
-    uint64_t unk370;
+    uint64_t AVStorage_AVLock;
+    uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
@@ -645,7 +645,7 @@ public:
     uint64_t unk3A0;
     uint64_t unk3A8;
     uint64_t unk3B0;
-    uint64_t unk3B8;
+    uint64_t AddedSpellsA_ExtendedBuffer_Core_Buffer;
     uint64_t unk3C0;
     uint64_t unk3C8;
     uint64_t unk3D0;
@@ -655,11 +655,11 @@ public:
     uint64_t unk3F0;
     uint64_t unk3F8;
     uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
+    uint64_t pCastPowerItems;
+    uint64_t pSelectedPower;
+    uint64_t pRace;
+    uint64_t pPerks;
+    uint64_t spBiped;
     uint64_t unk430;
     uint64_t unk438;
     uint64_t unk440;
@@ -674,7 +674,7 @@ public:
     uint8_t flags488;
 };
 
-void Owner::MagicUtilities_SendSwitchRaceComplete()
+void Actor::MagicUtilities_SendSwitchRaceComplete()
 {
     if (flags488 & 1) {
         uint32_t scratch;
@@ -696,9 +696,9 @@ void Owner::MagicUtilities_SendSwitchRaceComplete()
 
 // @f4 0x140c73be0
 namespace ns_MagicUtilities_GetCooldownTimer {
-class Object;
+class MagicItem;
 
-class Object
+class MagicItem
 {
 
 public:
@@ -811,7 +811,7 @@ public:
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 float Calendar_GetTimeScale(unsigned __int64);
 
-float MagicUtilities_GetCooldownTimer(Object* apThis)
+float MagicUtilities_GetCooldownTimer(MagicItem* apThis)
 {
 	if (apThis)
 	{
@@ -1013,47 +1013,47 @@ struct SubObject {
     ThirdObject* linked1B8;
 };
 
-struct EffectData {
+struct EffectSetting {
     uint64_t unk0;
-    uint64_t unk8;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pMenuDispObject;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t pKeywordsA;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint32_t flags70;
-    uint32_t unk74;
-    SubObject* sub78;
-    uint64_t unk80;
-    uint64_t unk88;
+    uint64_t pFilterValidationFunction;
+    uint64_t pFilterValidationItem;
+    uint32_t data_iFlags;
+    uint32_t data_fBaseCost;
+    SubObject* data_pAssociatedForm;
+    uint64_t data_pAssociatedSkill;
+    uint64_t data_pResistVariable;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t data_pLight;
     uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t data_pEffectShader;
+    uint64_t data_pEnchantEffect;
     uint64_t unkB8;
     uint64_t unkC0;
     uint64_t unkC8;
-    uint32_t typeD0;
+    uint32_t data_eArchetype;
     uint32_t unkD4;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint32_t unkF0;
-    uint32_t typeF4;
+    uint64_t data_pPrimaryAV;
+    uint64_t data_pProjectileBase;
+    uint64_t data_pExplosion;
+    uint32_t data_eCastingType;
+    uint32_t data_eDelivery;
 };
 
 struct EffectItem {
     uint64_t unk00;
     uint64_t unk08;
-    EffectData* data10;
+    EffectSetting* data10;
     int GetArea() const;
 };
 
@@ -1088,8 +1088,8 @@ bool MagicItemDataCollector::MagicItemDataCollector_operator_call(EffectItem* ap
 
         uint8_t flag1 = (uint8_t)(uiFlags >> 1);
         if (!(flag1 & 1)) {
-            EffectData* data = apItem->data10;
-            if (data->typeF4 == 4 && data->unkE0 != 0) {
+            EffectSetting* data = apItem->data10;
+            if (data->data_eDelivery == 4 && data->data_pProjectileBase != 0) {
                 ArrayBlock* block = &block10;
                 BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&block->allocator);
                 uint32_t index = block->array.AddUninitialized(functor, block->allocator.capacity, 8);
@@ -1101,10 +1101,10 @@ bool MagicItemDataCollector::MagicItemDataCollector_operator_call(EffectItem* ap
             }
         }
 
-        EffectData* data2 = apItem->data10;
+        EffectSetting* data2 = apItem->data10;
         if (data2) {
-            if (data2->typeD0 == 0x12) {
-                SubObject* sub = data2->sub78;
+            if (data2->data_eArchetype == 0x12) {
+                SubObject* sub = data2->data_pAssociatedForm;
                 if (sub && sub->marker1A == 0x2d) {
                     ThirdObject* third = sub->linked1B8;
                     if (third && third->type1AC == 3)
@@ -1115,7 +1115,7 @@ bool MagicItemDataCollector::MagicItemDataCollector_operator_call(EffectItem* ap
 
         uint8_t flag2 = (uint8_t)(uiFlags >> 2);
         if (!(flag2 & 1)) {
-            if (((uint8_t)~(uint8_t)(apItem->data10->flags70 >> 0x19)) & 1) {
+            if (((uint8_t)~(uint8_t)(apItem->data10->data_iFlags >> 0x19)) & 1) {
                 float area = (float)EffectItem_GetArea(apItem);
                 if (area > fHighestArea) {
                     fHighestArea = area;
@@ -1561,27 +1561,27 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointe
 // @f4 0x140c74480
 namespace ns_ActiveEffectList_ForEach_CountActorValueEffects {
 struct Entry;
-struct EntrySearch {
-    const void* target;
-    bool found;
+struct CountActorValueEffects {
+    const void* pActorValue;
+    bool bFound;
 };
 
-struct EntryList {
-    Entry** entries;
+struct ActiveEffectList {
+    Entry** DataA_pBuffer;
     uint64_t allocation;
-    uint32_t count;
+    uint32_t DataA_iSize;
     uint32_t pendingChanges;
-    uint8_t traversalDepth;
+    uint8_t ucIterating;
 
-    int BSTArray_ForEach_CountActorValueEffects(EntrySearch& search);
-    int ActiveEffectList_ForEach_CountActorValueEffects(EntrySearch& search);
+    int BSTArray_ForEach_CountActorValueEffects(CountActorValueEffects& search);
+    int ActiveEffectList_ForEach_CountActorValueEffects(CountActorValueEffects& search);
 };
 
-int EntryList::ActiveEffectList_ForEach_CountActorValueEffects(EntrySearch& search)
+int ActiveEffectList::ActiveEffectList_ForEach_CountActorValueEffects(CountActorValueEffects& search)
 {
-    ++traversalDepth;
+    ++ucIterating;
     int result = BSTArray_ForEach_CountActorValueEffects(search);
-    --traversalDepth;
+    --ucIterating;
     return result;
 }
 }   // namespace ns_ActiveEffectList_ForEach_CountActorValueEffects
@@ -1596,7 +1596,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1610,7 +1610,7 @@ struct Source {
 void BSTArray_ForEach_CountActorValueEffects(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_CountActorValueEffects(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_CountActorValueEffects(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -1720,20 +1720,20 @@ struct ItemList {
     BSTArrayBase base;
 };
 
-struct Owner {
-    uint64_t field_00;
-    uint64_t field_08;
+struct TESDataHandler {
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t field_10;
     uint64_t field_18;
-    uint64_t field_20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t field_28;
     uint64_t field_30;
-    uint64_t field_38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t field_40;
     uint64_t field_48;
     uint64_t field_50;
     uint64_t field_58;
-    uint64_t field_60;
+    uint64_t pObjectList;
     ItemList lists[1];
 };
 
@@ -1745,7 +1745,7 @@ struct Query {
 int MagicUtilities_lambda_676bdbe2_operator_call(void* target, Item* item);
 
 // Walks one list and stops at the first matching item the target rejects.
-void TESDataHandler_ForEachFormOfType_lambda_7994efec(Owner* owner, int index, Query* query) {
+void TESDataHandler_ForEachFormOfType_lambda_7994efec(TESDataHandler* owner, int index, Query* query) {
     for (Item* item : owner->lists[index]) {
         if (item) {
             int kind = *query->wanted;

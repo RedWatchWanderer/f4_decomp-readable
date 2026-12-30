@@ -97,12 +97,12 @@ struct BGSLoadFormBuffer {
     uint8_t unk08[0x48];
 };
 
-struct Arg {
+struct TESForm {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
-extern "C" void BGSLoadGameSubBuffer_LoadAnimation(void* self, Arg* arg)
+extern "C" void BGSLoadGameSubBuffer_LoadAnimation(void* self, TESForm* arg)
 {
     BGSLoadFormBuffer buf;
     BGSLoadGameBuffer_ctor(&buf);
@@ -115,7 +115,7 @@ extern "C" void BGSLoadGameSubBuffer_LoadAnimation(void* self, Arg* arg)
         TESObjectREFR_LoadAnimation(r, &buf);
     } else {
         void** vtbl2 = *reinterpret_cast<void***>(arg);
-        uint32_t id = arg->unk14;
+        uint32_t id = arg->iFormID;
         const char* name = reinterpret_cast<const char*(*)(void*)>(vtbl2[0x3a])(arg);
         SaveGameWarning_char(str_Form_s_08X_with_queued_havok_data_is_not, name, id);
     }
@@ -128,7 +128,7 @@ namespace ns_BGSLoadGameSubBuffer_LoadHavokData {
 extern uint8_t BGSLoadFormBuffer_vftable;
 extern const char str_Form_s_08X_with_queued_havok_data_is_not;
 
-struct FlagObject
+struct LOADED_REF_DATA
 {
     uint8_t unk00[0x20];
     uint8_t flag;
@@ -136,34 +136,34 @@ struct FlagObject
 
 struct ExtraList;
 
-struct RefObject
+struct TESObjectREFR
 {
     uint8_t unk00[0xf0];
-    FlagObject* flags;
+    LOADED_REF_DATA* pLoadedData;
     uint8_t unkf8[8];
-    ExtraList* extraData;
+    ExtraList* spExtraList;
 };
 
-struct FormObject;
+struct TESForm;
 
 struct FormVTable
 {
     void* unk00[51];
-    RefObject* (*unk198)(FormObject* form);
+    TESObjectREFR* (*unk198)(TESForm* form);
     void* unk1a0[6];
-    const char* (*unk1d0)(FormObject* form);
+    const char* (*unk1d0)(TESForm* form);
 };
 
-struct FormObject
+struct TESForm
 {
     FormVTable* vptr;
     uint8_t unk08[0xc];
-    uint32_t formId;
+    uint32_t iFormID;
 };
 
-struct SubBuffer
+struct BGSLoadGameSubBuffer
 {
-    uint64_t unk00;
+    uint64_t Buffer;
 };
 
 struct FormData
@@ -171,7 +171,7 @@ struct FormData
     uint8_t unk00[0x28];
 };
 
-struct Object
+struct BGSLoadFormBuffer
 {
     void* vptr;
     uint8_t unk08[0x20];
@@ -182,13 +182,13 @@ extern "C" {
 void BGSLoadGameBuffer_ctor(void* obj);
 void BGSLoadFormData_ctor(void* obj);
 void BGSLoadGameBuffer_dtor(void* obj);
-void BGSLoadGameSubBuffer_CreateLoadFormData(SubBuffer* self, Object* lfb, FormObject* apForm);
-void TESObjectREFR_LoadHavokData(RefObject* ref, Object* lfb);
-void ExtraDataList_SetSavedHavokData(ExtraList* extraData, const SubBuffer* buffer);
+void BGSLoadGameSubBuffer_CreateLoadFormData(BGSLoadGameSubBuffer* self, BGSLoadFormBuffer* lfb, TESForm* apForm);
+void TESObjectREFR_LoadHavokData(TESObjectREFR* ref, BGSLoadFormBuffer* lfb);
+void ExtraDataList_SetSavedHavokData(ExtraList* extraData, const BGSLoadGameSubBuffer* buffer);
 void SaveGameWarning_char(const char* format, ...);
 }
 
-static inline bool FlagsEnabled(FlagObject* flags)
+static inline bool FlagsEnabled(LOADED_REF_DATA* flags)
 {
     if (!flags)
         return false;
@@ -197,26 +197,26 @@ static inline bool FlagsEnabled(FlagObject* flags)
 }
 
 // src: PC_PDB_2019 0x140d07420
-void BGSLoadGameSubBuffer_LoadHavokData(SubBuffer* self, FormObject* apForm)
+void BGSLoadGameSubBuffer_LoadHavokData(BGSLoadGameSubBuffer* self, TESForm* apForm)
 {
-    Object lfb;
+    BGSLoadFormBuffer lfb;
     BGSLoadGameBuffer_ctor(&lfb);
     BGSLoadFormData_ctor(&lfb.data);
     lfb.vptr = &BGSLoadFormBuffer_vftable;
 
     BGSLoadGameSubBuffer_CreateLoadFormData(self, &lfb, apForm);
 
-    RefObject* ref = apForm->vptr->unk198(apForm);
+    TESObjectREFR* ref = apForm->vptr->unk198(apForm);
     if (ref)
     {
-        if (FlagsEnabled(ref->flags))
+        if (FlagsEnabled(ref->pLoadedData))
             TESObjectREFR_LoadHavokData(ref, &lfb);
         else
-            ExtraDataList_SetSavedHavokData(ref->extraData, self);
+            ExtraDataList_SetSavedHavokData(ref->spExtraList, self);
     }
     else
     {
-        uint32_t formId = apForm->formId;
+        uint32_t formId = apForm->iFormID;
         const char* name = apForm->vptr->unk1d0(apForm);
         SaveGameWarning_char(&str_Form_s_08X_with_queued_havok_data_is_not, name, formId);
     }
@@ -238,7 +238,7 @@ public:
 
 struct Target { };
 
-struct Form
+struct TESForm
 {
     virtual void v00();
     virtual void v01();
@@ -300,14 +300,14 @@ struct Form
     virtual void w57();
     virtual const char* GetName();
     char pad[0x14 - 8];
-    uint32_t formID;
+    uint32_t iFormID;
     char pad18[2];
-    uint8_t flag;
+    uint8_t cFormType;
 };
 
-struct Saver
+struct BGSLoadGameSubBuffer
 {
-    void BGSLoadGameSubBuffer_SaveAnimation(Form* form);
+    void BGSLoadGameSubBuffer_SaveAnimation(TESForm* form);
 };
 
 void BGSSaveFormBuffer_ctor(void* buffer);
@@ -319,7 +319,7 @@ void SaveGameWarning_char(void* log, const char* name, uint32_t id);
 extern void* pSaveLoadManager;
 extern char str_Form_s_08X_passed_to_BGSLoadGameSubBuffe;
 
-void Saver::BGSLoadGameSubBuffer_SaveAnimation(Form* form)
+void BGSLoadGameSubBuffer::BGSLoadGameSubBuffer_SaveAnimation(TESForm* form)
 {
     Target* target = form->GetTarget();
     if (target)
@@ -327,8 +327,8 @@ void Saver::BGSLoadGameSubBuffer_SaveAnimation(Form* form)
         char storage[0x30];
         BGSSaveGameBuffer* buffer = (BGSSaveGameBuffer*)storage;
         BGSSaveFormBuffer_ctor(buffer);
-        uint8_t flag = form->flag;
-        uint32_t id = form->formID;
+        uint8_t flag = form->cFormType;
+        uint32_t id = form->iFormID;
         bool extra = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
         BGSSaveFormBuffer_SetHeader(buffer, id, 0x10000000, flag, extra);
         buffer->form = form;
@@ -338,7 +338,7 @@ void Saver::BGSLoadGameSubBuffer_SaveAnimation(Form* form)
     }
     else
     {
-        uint32_t id = form->formID;
+        uint32_t id = form->iFormID;
         SaveGameWarning_char(&str_Form_s_08X_passed_to_BGSLoadGameSubBuffe, form->GetName(), id);
     }
 }
@@ -395,19 +395,19 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, __int64 obj)
 
 // @f4 0x140d076b0
 namespace ns_BGSLoadGameSubBuffer_SaveGame {
-struct ByteBufferWriter {
+struct BGSSaveGameBuffer {
     void* vtable;
-    char* data;
-    uint32_t size;
-    uint32_t position;
+    char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 uint32_t LoadVariableSizedValueFromBuffer(const char* data, uint32_t* outLength);
-void BGSSaveGameBuffer_ExpandBuffer(ByteBufferWriter* buffer, uint32_t newSize);
-void BGSSaveGameBuffer_SaveVariableSizedValue(ByteBufferWriter* buffer, uint32_t length);
-void BGSSaveGameBuffer_SaveDataToBuffer(ByteBufferWriter* buffer, const char* data, uint32_t length, uint32_t position, uint8_t flag);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
+void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buffer, uint32_t length);
+void BGSSaveGameBuffer_SaveDataToBuffer(BGSSaveGameBuffer* buffer, const char* data, uint32_t length, uint32_t position, uint8_t flag);
 
-void BGSLoadGameSubBuffer_SaveGame(ByteBufferWriter** source, ByteBufferWriter* buffer)
+void BGSLoadGameSubBuffer_SaveGame(BGSSaveGameBuffer** source, BGSSaveGameBuffer* buffer)
 {
     const char* data = (const char*)*source;
     uint32_t length = 0;
@@ -416,15 +416,15 @@ void BGSLoadGameSubBuffer_SaveGame(ByteBufferWriter** source, ByteBufferWriter* 
     uint8_t tag = (uint8_t)data[0];
     payload += consumed;
 
-    uint32_t newPosition = buffer->position + 1;
-    if (newPosition > buffer->size)
+    uint32_t newPosition = buffer->iBufferPosition + 1;
+    if (newPosition > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    buffer->data[buffer->position] = tag;
-    buffer->position = newPosition;
+    buffer->Buffer[buffer->iBufferPosition] = tag;
+    buffer->iBufferPosition = newPosition;
 
     BGSSaveGameBuffer_SaveVariableSizedValue(buffer, length);
 
-    uint32_t position = buffer->position;
+    uint32_t position = buffer->iBufferPosition;
     uint32_t len = length;
     BGSSaveGameBuffer_SaveDataToBuffer(buffer, payload, len, position, 1);
 }
@@ -439,14 +439,14 @@ extern "C" void BGSSaveLoadBuffer_AllocateBuffer(void* self, uint32_t count);
 extern "C" void SaveVariableSizedValueToBuffer(void* dst, uint32_t value);
 extern "C" void* memcpy_2(void* dst, const void* src, size_t count);
 
-struct Cls {
+struct BGSLoadGameBuffer {
     uint8_t unk00[8];
-    uint8_t* data;
+    uint8_t* Buffer_pBuffer;
     uint8_t unk10[0x14];
-    uint32_t unk24;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void BGSLoadGameSubBuffer_LoadGame(void** out, Cls* self)
+extern "C" void BGSLoadGameSubBuffer_LoadGame(void** out, BGSLoadGameBuffer* self)
 {
     uint8_t tag;
     BGSLoadGameBuffer_LoadDataEndian(self, &tag, 1, 1);
@@ -458,8 +458,8 @@ extern "C" void BGSLoadGameSubBuffer_LoadGame(void** out, Cls* self)
         *dst = tag;
         ++dst;
         SaveVariableSizedValueToBuffer(dst, len);
-        memcpy_2(dst + sz, self->data + self->unk24, len);
-        self->unk24 += len;
+        memcpy_2(dst + sz, self->Buffer_pBuffer + self->iBufferPosition, len);
+        self->iBufferPosition += len;
     }
 }
 }   // namespace ns_BGSLoadGameSubBuffer_LoadGame
@@ -470,17 +470,17 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 int GetPackedUIntSize(unsigned int value);
 
-struct Buffer_BGSLoadGameSubBuffer_CopyBuffer {
-    uint8_t* data;
+struct BGSLoadGameSubBuffer {
+    uint8_t* Buffer;
 };
 
-struct Blob_BGSLoadGameSubBuffer_CopyBuffer {
+struct BGSSaveFormBuffer {
     void* unk00;
-    void* bytes;
-    uint32_t unk10;
-    uint32_t size;
+    void* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
     void* unk18;
-    uint8_t type;
+    uint8_t Header_cVersion;
 };
 
 struct ContextSave {
@@ -489,20 +489,20 @@ struct ContextSave {
     uint32_t old;
 };
 
-void BGSSaveLoadBuffer_AllocateBuffer(Buffer_BGSLoadGameSubBuffer_CopyBuffer* buffer, uint32_t size);
+void BGSSaveLoadBuffer_AllocateBuffer(BGSLoadGameSubBuffer* buffer, uint32_t size);
 void SaveVariableSizedValueToBuffer(uint8_t* dest, uint32_t value);
 
-void BGSLoadGameSubBuffer_CopyBuffer(Buffer_BGSLoadGameSubBuffer_CopyBuffer* buffer, Blob_BGSLoadGameSubBuffer_CopyBuffer* blob) {
+void BGSLoadGameSubBuffer_CopyBuffer(BGSLoadGameSubBuffer* buffer, BGSSaveFormBuffer* blob) {
     ContextSave context(0x58);
-    uint32_t size = blob->size;
+    uint32_t size = blob->iBufferPosition;
     if (size) {
         uint32_t packed = GetPackedUIntSize(size);
         BGSSaveLoadBuffer_AllocateBuffer(buffer, size + 1 + packed);
-        uint8_t* p = buffer->data;
-        *p = blob->type;
+        uint8_t* p = buffer->Buffer;
+        *p = blob->Header_cVersion;
         ++p;
         SaveVariableSizedValueToBuffer(p, size);
-        memcpy(p + packed, blob->bytes, size);
+        memcpy(p + packed, blob->Buffer, size);
     }
     context.Restore();
 }
@@ -765,14 +765,14 @@ struct PendingBucket {
     PendingEntry* entries;
 };
 
-struct PendingTable {
+struct BGSSaveLoadQueuedSubBufferMap {
     PendingBucket buckets[1];
 };
 
 void QueuedSubBufferLoadFunctor_operator_call(int32_t* bucket, void* first, void* second);
 
 // Flushes every pending entry in the bucket and resets its counters to the entry count.
-void BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(PendingTable* table, int32_t bucket) {
+void BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(BGSSaveLoadQueuedSubBufferMap* table, int32_t bucket) {
     int32_t key = bucket;
     PendingBucket* slot = &table->buckets[bucket];
     PendingEntry* entry = slot->entries;

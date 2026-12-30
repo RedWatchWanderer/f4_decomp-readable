@@ -243,10 +243,10 @@ struct CombatState
     bool bInCover;
 };
 
-struct CombatCoverSettings
+struct CombatAimController
 {
     uint8_t pad00[0x34];
-    uint32_t uiFlags;
+    uint32_t Flags;
 };
 
 class CombatController
@@ -259,7 +259,7 @@ public:
     uint8_t pad60[0x08];
     ActorHandle hAttackerHandle;
     uint8_t pad6C[0x44];
-    CombatCoverSettings* pCoverSettings;
+    CombatAimController* pCoverSettings;
     uint8_t padB8[0xC0];
     Actor* pCachedAttacker;
 
@@ -271,7 +271,7 @@ public:
     }
 };
 
-struct CombatBehaviorControl
+struct CombatBehaviorController
 {
     uint8_t pad00[0x68];
     CombatController* pCombatController;
@@ -280,7 +280,7 @@ struct CombatBehaviorControl
 struct CombatBehaviorThread
 {
     uint8_t pad00[0x158];
-    CombatBehaviorControl* pControl;
+    CombatBehaviorController* pControl;
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -328,7 +328,7 @@ void CombatBehaviorContextCover::Enter()
     {
         CombatHandlePtr spattacker(GetAttacker());
         if (pController->pCoverSettings &&
-            (pController->pCoverSettings->uiFlags & 0xC) == 0xC &&
+            (pController->pCoverSettings->Flags & 0xC) == 0xC &&
             spattacker->CanUseCover())
         {
             UpdateTimer.Start(fCombatCoverUpdateTime_uValue_str);

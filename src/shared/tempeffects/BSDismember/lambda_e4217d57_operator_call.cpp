@@ -178,14 +178,14 @@ struct BoneNode : NiRefObject {
     uint64_t unk18[11];
     NiTransform world;   // 0x70
 };
-struct SkinInstance {
+struct Instance {
     uint64_t unk00;
     uint64_t unk08;
-    BoneNode **bones;   // 0x10
+    BoneNode **BoneA_pBuffer;   // 0x10
     uint64_t unk18;
-    unsigned boneCount;   // 0x20
+    unsigned BoneA_iSize;   // 0x20
     int32_t unk24;
-    NiTransform **boneWorlds;   // 0x28
+    NiTransform **BoneTransA_pBuffer;   // 0x28
 };
 class NiObjectNET : public NiRefObject {
 protected:
@@ -266,7 +266,7 @@ public:
     uint32_t kModelBound_m_iRadiusAsInt;
     uint64_t unk130;
     NiPointer<BSShaderProperty> property;   // 0x138
-    SkinInstance *skin;   // 0x140
+    Instance *skin;   // 0x140
 };
 class BSSubIndexTriShape : public BSGeometry {};
 struct BoneReference {
@@ -679,7 +679,7 @@ struct BuildContext {
 extern const __m128 xmm_3f0000003f0000003f0000003f000000;
 extern char BSGraphics_gRenderer;
 extern bool NiMatrix3_Inverse_Workshop(const NiMatrix3 *, NiMatrix3 *);
-extern void BSSkin_Instance_GetFlattenedBoneReference(SkinInstance *, unsigned, BoneReference *);
+extern void BSSkin_Instance_GetFlattenedBoneReference(Instance *, unsigned, BoneReference *);
 extern BoneNode *BSFlattenedBoneTree_GetOrCreateBoneNode_int(BoneNode *, int, bool *);
 extern void BSDismember_DismemberCSData_DeleteBuffers(DismemberCSData *);
 extern void BSDismember_DismemberCSData_scalar_deleting_dtor(DismemberCSData *, int);
@@ -689,7 +689,7 @@ extern BSSubIndexTriShape *BSSubIndexTriShape_ctor_uint64(void *, void *, void *
 extern void NiBound_ComputeFromData(NiPoint3 *, unsigned, const NiPoint3 *);
 extern void BSSubIndexTriShape_AdjustSegmentData(BSSubIndexTriShape *, unsigned, unsigned, unsigned, bool);
 extern void BSGeometrySegmentData_EnableAllSegments(BSGeometrySegmentData *);
-extern void BSGeometry_SetSkinInstance(BSSubIndexTriShape *, SkinInstance *);
+extern void BSGeometry_SetSkinInstance(BSSubIndexTriShape *, Instance *);
 extern NiRefObject *NiObject_Clone_NiCloningProcess(NiRefObject *, NiCloningProcess *);
 extern void NiObjectNET_SetName_2(BSSubIndexTriShape *, BSFixedString &&);
 extern void BSSubIndexTriShape_SetCustomIndexBuffer(BSSubIndexTriShape *, unsigned, void *);
@@ -732,7 +732,7 @@ int BuildContext::operator()(DismemberCSData *task) const {
     NiPointer<BSSubIndexTriShape> &source = task->geometry;
     {
       BSSubIndexTriShape *geometry = source;
-      SkinInstance *skin = geometry->skin;
+      Instance *skin = geometry->skin;
       if (geometry->parent) {
           // Compute the cut bounds before connecting the selected skin bones.
           AlignedPoint3 cutPosition(task->cutPos);
@@ -754,7 +754,7 @@ int BuildContext::operator()(DismemberCSData *task) const {
               *center = Apply(task->worldTransform, *center);
           }
           for (unsigned bone = 0; bone < 256; bone++) {
-              if (!(task->boneMask[bone >> 5] & (1u << (bone & 31))) || bone >= skin->boneCount)
+              if (!(task->boneMask[bone >> 5] & (1u << (bone & 31))) || bone >= skin->BoneA_iSize)
                   continue;
               BoneReference reference;
               BSSkin_Instance_GetFlattenedBoneReference(skin, bone, &reference);
@@ -764,8 +764,8 @@ int BuildContext::operator()(DismemberCSData *task) const {
                   found = BSFlattenedBoneTree_GetOrCreateBoneNode_int(found, reference.index, &created);
               }
               NiPointer<BoneNode> node(found);
-              skin->bones[bone] = node;
-              skin->boneWorlds[bone] = node ? &node->world : 0;
+              skin->BoneA_pBuffer[bone] = node;
+              skin->BoneTransA_pBuffer[bone] = node ? &node->world : 0;
               boneNames->SetAtIfNotPresent(node->name, 0);
           }
           // Build the skinned geometry used as the source for the detached pieces.

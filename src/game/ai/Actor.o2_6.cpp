@@ -118,22 +118,22 @@ template <class T, uint32_t N>
 class BSTSmallArray : public LocalBSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {
 };
 
-class LocalActor {
+class Actor {
 public:
     int Actor_GetFactionMinorCrime();
 private:
     char reserved0[0xe0];
-    char* baseForm;
+    char* data_pObjectReference;
     char reserved1[0x18];
-    ExtraDataList* extraDataList;
+    ExtraDataList* spExtraList;
 };
 
-int LocalActor::Actor_GetFactionMinorCrime()
+int Actor::Actor_GetFactionMinorCrime()
 {
     int result = 0;
     BSTSmallArray<TESFaction*, 128> factionsA;
-    char* npc = baseForm;
-    BSExtraData* changes = ExtraDataList_GetFactionChangesExtra(extraDataList);
+    char* npc = data_pObjectReference;
+    BSExtraData* changes = ExtraDataList_GetFactionChangesExtra(spExtraList);
     if (changes) {
         FactionUtil_IntegrateFactionArrays(&factionsA, npc + 0xb8, (char*)changes + 0x20);
     } else {
@@ -215,22 +215,22 @@ template <class T, uint32_t N>
 class BSTSmallArray : public LocalBSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {
 };
 
-class LocalActor {
+class Actor {
 public:
     int Actor_GetFactionMajorCrime();
 private:
     char reserved0[0xe0];
-    char* baseForm;
+    char* data_pObjectReference;
     char reserved1[0x18];
-    ExtraDataList* extraDataList;
+    ExtraDataList* spExtraList;
 };
 
-int LocalActor::Actor_GetFactionMajorCrime()
+int Actor::Actor_GetFactionMajorCrime()
 {
     int result = 0;
     BSTSmallArray<TESFaction*, 128> factionsA;
-    char* npc = baseForm;
-    BSExtraData* changes = ExtraDataList_GetFactionChangesExtra(extraDataList);
+    char* npc = data_pObjectReference;
+    BSExtraData* changes = ExtraDataList_GetFactionChangesExtra(spExtraList);
     if (changes) {
         FactionUtil_IntegrateFactionArrays(&factionsA, npc + 0xb8, (char*)changes + 0x20);
     } else {

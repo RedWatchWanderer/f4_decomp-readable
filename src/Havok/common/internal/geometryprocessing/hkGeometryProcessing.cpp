@@ -1093,39 +1093,39 @@ void hkGeometryProcessing_weldVertices(void* target)
 
 // @f4 0x141806550
 namespace ns_hkGeometryProcessing_isGeometryClosed {
-struct Parser
+struct hkgpIndexedMesh
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_vertices_m_allocator;
+    uint64_t m_vertices_m_used;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_triangles_m_allocator;
+    uint64_t m_triangles_m_used;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_vMap_m_map_m_elem;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_eMap_m_buckets_m_data;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t m_invalidTriangles_m_data;
     uint64_t unk70;
-    uint32_t unk78;
+    uint32_t m_nakedEdges;
     uint32_t unk7c;
-    uint64_t unk80;
+    uint64_t m_sets_m_data;
     uint64_t unk88;
 };
 
-void hkgpIndexedMesh_ctor(Parser* parser, void* arg);
-void hkgpIndexedMesh_appendFromGeometry(Parser* parser, void* arg);
-void hkgpIndexedMesh_dtor(Parser* parser);
+void hkgpIndexedMesh_ctor(hkgpIndexedMesh* parser, void* arg);
+void hkgpIndexedMesh_appendFromGeometry(hkgpIndexedMesh* parser, void* arg);
+void hkgpIndexedMesh_dtor(hkgpIndexedMesh* parser);
 
 bool* hkGeometryProcessing_isGeometryClosed(bool* output, void* arg)
 {
-    Parser parser;
+    hkgpIndexedMesh parser;
     hkgpIndexedMesh_ctor(&parser, arg);
     hkgpIndexedMesh_appendFromGeometry(&parser, arg);
-    *output = (parser.unk78 == 0);
+    *output = (parser.m_nakedEdges == 0);
     hkgpIndexedMesh_dtor(&parser);
     return output;
 }
@@ -1809,23 +1809,23 @@ namespace ns_hkDeallocateStack_unsigned_int64 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_unsigned_int64(void* ptr, int n) {
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -2439,15 +2439,15 @@ namespace ns_hkcdTreeQueriesStacks_Dynamic_64_unsigned_int_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct LifoAlloc {
+struct hkLifoAllocator {
     uint8_t pad00[0x10];
-    int32_t m_elemCap;
+    int32_t m_slabSize;
     uint32_t pad14;
     uint8_t* m_cur;
     uint8_t* m_end;
 };
 
-extern "C" void* hkLifoAllocator_allocateFromNewSlab(LifoAlloc* alloc, int32_t size);
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* alloc, int32_t size);
 
 struct hkLocalArray {
     int32_t* m_data;
@@ -2465,11 +2465,11 @@ hkLocalArray* hkcdTreeQueriesStacks_Dynamic_64_unsigned_int_ctor(hkLocalArray* s
     self->m_initialCapacity = cap;
     int32_t* mem = nullptr;
     if (cap != 0) {
-        auto* alloc = static_cast<LifoAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        auto* alloc = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         int32_t bytes = (cap * 4 + 0x7f) & ~0x7f;
         uint8_t* cur = alloc->m_cur;
         uint8_t* nxt = cur + static_cast<int64_t>(bytes);
-        if (bytes <= alloc->m_elemCap && nxt <= alloc->m_end) {
+        if (bytes <= alloc->m_slabSize && nxt <= alloc->m_end) {
             alloc->m_cur = nxt;
             mem = reinterpret_cast<int32_t*>(cur);
         } else {
@@ -3671,17 +3671,17 @@ static inline Allocator* alloc()
     return (Allocator*)hkContainerHeapAllocator_s_alloc;
 }
 
-struct Mesh {
+struct hkgpIndexedMesh {
     void** vptr;            // 0x00
     uint8_t pad08[8];       // 0x08
     uint8_t m10[0x18];      // 0x10
     uint8_t m28[0x18];      // 0x28
-    Arr m40;      // 0x40
-    Arr m50;      // 0x50
+    Arr m_vMap;      // 0x40
+    Arr m_eMap;      // 0x50
     uint8_t pad60[8];       // 0x60
-    Vec m68;      // 0x68
+    Vec m_invalidTriangles;      // 0x68
     uint8_t pad78[8];       // 0x78
-    Arr m80;      // 0x80
+    Arr m_sets;      // 0x80
 };
 
 void hkMapBase_clearAndDeallocate_uint64(void* map, void* allocator);
@@ -3692,10 +3692,10 @@ void hkgpAbstractMeshDefinitions_List_reset_hkgpIndexedMeshDefinitions_VertexBas
 void hkGeometryProcessing_PoolAllocator_dtor_hkgpIndexedMeshDefinitions_Vertex(void* pool);
 
 // src: PC_PDB_2019 0x14180cdf0
-void hkgpIndexedMesh_dtor(Mesh* mesh)
+void hkgpIndexedMesh_dtor(hkgpIndexedMesh* mesh)
 {
-    Arr* a80 = &mesh->m80;
-    Arr* a50 = &mesh->m50;
+    Arr* a80 = &mesh->m_sets;
+    Arr* a50 = &mesh->m_eMap;
     Item* items = a80->data;
     for (int i = (int)a80->size - 1; i >= 0; --i) {
         Item& it = items[i];
@@ -3713,12 +3713,12 @@ void hkgpIndexedMesh_dtor(Mesh* mesh)
     a80->data = 0;
     a80->capacity = 0x80000000;
 
-    cap = mesh->m68.capacity;
-    mesh->m68.size = 0;
+    cap = mesh->m_invalidTriangles.capacity;
+    mesh->m_invalidTriangles.size = 0;
     if ((int)cap >= 0)
-        alloc()->Free(mesh->m68.data, (cap & 0x3fffffff) * 8);
-    mesh->m68.data = 0;
-    mesh->m68.capacity = 0x80000000;
+        alloc()->Free(mesh->m_invalidTriangles.data, (cap & 0x3fffffff) * 8);
+    mesh->m_invalidTriangles.data = 0;
+    mesh->m_invalidTriangles.capacity = 0x80000000;
 
     items = a50->data;
     for (int i = (int)a50->size - 1; i >= 0; --i) {
@@ -3737,8 +3737,8 @@ void hkgpIndexedMesh_dtor(Mesh* mesh)
     a50->data = 0;
     a50->capacity = 0x80000000;
 
-    hkMapBase_clearAndDeallocate_uint64(&mesh->m40, hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor_uint64(&mesh->m40);
+    hkMapBase_clearAndDeallocate_uint64(&mesh->m_vMap, hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_uint64(&mesh->m_vMap);
     mesh->vptr = (void**)hkgpAbstractMesh_vftable_hkgpIndexedMeshDefinitions;
     hkgpAbstractMeshDefinitions_List_reset_hkgpIndexedMeshDefinitions_Triangle(&mesh->m28);
     hkGeometryProcessing_PoolAllocator_dtor_hkgpIndexedMeshDefinitions_Triangle(&mesh->m28);
@@ -4279,7 +4279,7 @@ void call(hkArrayBase* a, hkMemoryAllocator& alloc) {
 
 // @f4 0x14180d690
 namespace ns_hkArrayBase_clearAndDeallocate_hkgpIndexedMesh {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -4302,12 +4302,12 @@ struct ListArray {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline Allocator* GlobalAllocator()
+static inline hkMemoryAllocator* GlobalAllocator()
 {
-    return reinterpret_cast<Allocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
-void hkArrayBase_clearAndDeallocate_hkgpIndexedMesh(ListArray* array, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkgpIndexedMesh(ListArray* array, hkMemoryAllocator* allocator)
 {
     ItemList* lists = array->data;
     for (int index = (int)array->size - 1; index >= 0; --index) {
@@ -5621,7 +5621,7 @@ hkArray::~hkArray() {
 
 // @f4 0x14180e850
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_collectLeaves {
-struct TreeNode_80e850 {
+struct CodecRawUint {
     char pad[0x20];
     hkUint32 m_parent;
     hkUint32 m_left;
@@ -5630,7 +5630,7 @@ struct TreeNode_80e850 {
 };
 
 struct Tree {
-    TreeNode_80e850* m_nodes;
+    CodecRawUint* m_nodes;
 
     hkUint32 nextNode(hkUint32 root, hkUint32 cur) const {
         if (!cur) return 0;
@@ -6521,14 +6521,14 @@ HashTable<hkGeometryProcessingInternals::HashedEdgeValue, hkContainerHeapAllocat
 namespace ns_hkGeometryProcessing_HashTable_insert_hkGeometryProcessingInternals_HashedEdgeValue_int {
 struct QwordArray;
 
-struct Object {
+struct HashedEdgeValue {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
 };
 
 struct Bucket {
-    Object* items;
+    HashedEdgeValue* items;
     int32_t size;
     uint32_t sizeAndFlags;
 };
@@ -6543,7 +6543,7 @@ struct Map {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, QwordArray*, uint32_t);
 
-Object* hkGeometryProcessing_HashTable_insert_hkGeometryProcessingInternals(Map* map, uint32_t key, const Object* entry)
+HashedEdgeValue* hkGeometryProcessing_HashTable_insert_hkGeometryProcessingInternals(Map* map, uint32_t key, const HashedEdgeValue* entry)
 {
     ++map->count;
     uint32_t index = key % map->bucketCount;
@@ -6552,7 +6552,7 @@ Object* hkGeometryProcessing_HashTable_insert_hkGeometryProcessingInternals(Map*
     if (bucket->size == (int32_t)(bucket->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(reinterpret_cast<uint8_t*>(hkContainerHeapAllocator_s_alloc), reinterpret_cast<QwordArray*>(bucket), 0xc);
 
-    Object* slot = &bucket->items[bucket->size];
+    HashedEdgeValue* slot = &bucket->items[bucket->size];
     if (slot != 0)
     {
         slot->unk00 = 0xffffffff;
@@ -6561,7 +6561,7 @@ Object* hkGeometryProcessing_HashTable_insert_hkGeometryProcessingInternals(Map*
     }
 
     int32_t newIndex = bucket->size;
-    Object* dest = &bucket->items[newIndex];
+    HashedEdgeValue* dest = &bucket->items[newIndex];
     bucket->size = newIndex + 1;
 
     dest->unk00 = entry->unk00;

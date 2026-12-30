@@ -111,14 +111,14 @@ void BSTArrayBase_dtor(BSTArrayBase* base);               // destructor
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // destructor
 
 // src: modding community (NiRefObject: reference count at 0x08)
-struct LocalNiRefObject
+struct BSPathingCell
 {
     virtual void DeleteThis(uint32_t flags); // slot 0, deleting destructor
 
     volatile long refCount; // 0x08
 };
 
-struct Owned
+struct BSCompressedNavmeshBounds
 {
     void BSCompressedNavmeshBounds_dtor(); // destructor
 };
@@ -141,27 +141,27 @@ struct Array
     BSTArrayBase          base;
 };
 
-struct Object
+struct BSNavmeshInfo
 {
     void BSNavmeshInfo_dtor();
 
     uint8_t                unk00[0x20];
     Array        items;  // 0x20
     uint8_t                unk38[0x10];
-    Owned*       owned;  // 0x48
-    LocalNiRefObject* shared; // 0x50
+    BSCompressedNavmeshBounds*       pBounds;  // 0x48
+    BSPathingCell* spCell; // 0x50
 };
 
 // Destructor: deletes the owned object, releases the shared one and frees the array.
-void Object::BSNavmeshInfo_dtor()
+void BSNavmeshInfo::BSNavmeshInfo_dtor()
 {
-    Owned* object = owned;
+    BSCompressedNavmeshBounds* object = pBounds;
     if (object)
     {
         object->BSCompressedNavmeshBounds_dtor();
         MemoryManager_Deallocate(&MemoryManager::GetSingleton(), object, false);
     }
-    LocalNiRefObject* reference = shared;
+    BSPathingCell* reference = spCell;
     if (reference && _InterlockedDecrement(&reference->refCount) == 0)
     {
         reference->DeleteThis(1);
@@ -172,7 +172,7 @@ void Object::BSNavmeshInfo_dtor()
 
 // @f4 0x14250ed10
 namespace ns_BSNavmeshInfo_FixupNumericIDs {
-class Visitor
+class BSPathingNumericIDVisitor
 {
 public:
     virtual void unk00();
@@ -194,39 +194,39 @@ public:
     virtual void unk28(void* context);
 };
 
-struct Owner
+struct BSNavmeshInfo
 {
     uint8_t unk00[0x10];
-    Item** items;
-    uint32_t* values;
+    Item** pConnectedDoorsA;
+    uint32_t* pAdjacentMeshesA;
     uint8_t unk20[0x18];
-    uint16_t itemCount;
-    uint16_t valueCount;
+    uint16_t usConnectedDoorCount;
+    uint16_t usAdjacentMeshCount;
     uint8_t unk3e[0x12];
-    Visitor* tail;
+    BSPathingNumericIDVisitor* spCell;
 };
 
-void BSNavmeshInfo_FixupNumericIDs(Owner* owner, Visitor* visitor)
+void BSNavmeshInfo_FixupNumericIDs(BSNavmeshInfo* owner, BSPathingNumericIDVisitor* visitor)
 {
     visitor->unk08(owner);
 
-    uint32_t valueCount = owner->valueCount;
-    uint32_t* value = owner->values;
+    uint32_t valueCount = owner->usAdjacentMeshCount;
+    uint32_t* value = owner->pAdjacentMeshesA;
     for (uint32_t i = 0; i < valueCount; ++i)
     {
         visitor->unk08(value);
         ++value;
     }
 
-    uint32_t itemCount = owner->itemCount;
-    Item** item = owner->items;
+    uint32_t itemCount = owner->usConnectedDoorCount;
+    Item** item = owner->pConnectedDoorsA;
     for (uint32_t i = 0; i < itemCount; ++i)
     {
         (*item)->unk28(visitor);
         ++item;
     }
 
-    owner->tail->unk20(visitor);
+    owner->spCell->unk20(visitor);
 }
 }   // namespace ns_BSNavmeshInfo_FixupNumericIDs
 
@@ -555,7 +555,7 @@ struct Destination
 };
 
 // The source object; virtual slot +0x20 reports the entry count.  src: reasoned name
-struct Source
+struct BSPathingStreamRead
 {
     virtual void slot00();
     virtual void slot08();
@@ -565,10 +565,10 @@ struct Source
 };
 
 extern "C" void BSTArray_SetSize_BSPathingDoor(Destination* dest, uint32_t count);
-extern "C" void BSTPathingFactoryManager_Read_BSPathingDoor(Source* self, void** item);
+extern "C" void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead* self, void** item);
 
 // Copies every entry of the source into the destination list.  src: reasoned name
-bool BSPathingStreamRead_Read_BSPathingDoor(Source* self, Destination* dest)
+bool BSPathingStreamRead_Read_BSPathingDoor(BSPathingStreamRead* self, Destination* dest)
 {
     uint32_t count;
     self->getCount(&count);
@@ -586,7 +586,7 @@ bool BSPathingStreamRead_Read_BSPathingDoor(Source* self, Destination* dest)
 namespace ns_BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator {
 extern "C" void BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize(void* self, uint32_t count);
 
-struct Cls {
+struct BSPathingStreamRead {
     void** vtable;
 };
 
@@ -595,17 +595,17 @@ struct Cls_arg {
     uint32_t* data;
 };
 
-extern "C" bool BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator(Cls* self, Cls_arg* arg)
+extern "C" bool BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator(BSPathingStreamRead* self, Cls_arg* arg)
 {
     uint32_t count;
-    reinterpret_cast<void(*)(Cls*, uint32_t*)>(self->vtable[4])(self, &count);
+    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &count);
     BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize(arg, count);
     uint32_t i = 0;
     if (count > 0) {
         do {
             uint32_t* elem = arg->data + i;
             void** vtbl = self->vtable;
-            reinterpret_cast<void(*)(Cls*, uint32_t*)>(vtbl[12])(self, elem);
+            reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(vtbl[12])(self, elem);
             ++i;
         } while (i < count);
     }
@@ -929,22 +929,22 @@ bool AttenIndexArrayInitialSetup(AttenIndexArray* this_, uint32_t aiReserveSize,
 
 // @f4 0x14250f7f0
 namespace ns_BSTPathingFactoryManager_Read_BSPathingDoor {
-struct PathingObj {
+struct BSPathingDoor {
     void (**vtbl)(void);
     volatile long refCount;
 
     __forceinline void Read(BSStream* stream) {
-        ((void (*)(PathingObj*, BSStream*))vtbl[4])(this, stream);
+        ((void (*)(BSPathingDoor*, BSStream*))vtbl[4])(this, stream);
     }
     __forceinline void Delete() {
-        ((void (*)(PathingObj*, int32_t))vtbl[0])(this, 1);
+        ((void (*)(BSPathingDoor*, int32_t))vtbl[0])(this, 1);
     }
 };
 
 struct Creator {
     void (**vtbl)(void);
-    __forceinline PathingObj* Create() {
-        return ((PathingObj* (*)(Creator*))vtbl[1])(this);
+    __forceinline BSPathingDoor* Create() {
+        return ((BSPathingDoor* (*)(Creator*))vtbl[1])(this);
     }
 };
 
@@ -982,10 +982,10 @@ struct FactoryManager {
 };
 
 struct SmartPtr {
-    PathingObj* ptr;
+    BSPathingDoor* ptr;
 
-    __forceinline void Assign(PathingObj* p) {
-        PathingObj* old = ptr;
+    __forceinline void Assign(BSPathingDoor* p) {
+        BSPathingDoor* old = ptr;
         if (p != old) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
@@ -1001,7 +1001,7 @@ struct SmartPtr {
 
     __forceinline void Clear() {
         if (ptr != 0) {
-            PathingObj* old = ptr;
+            BSPathingDoor* old = ptr;
             ptr = 0;
             if (old && (_InterlockedExchangeAdd(&old->refCount, -1) - 1) == 0) {
                 old->Delete();
@@ -1020,7 +1020,7 @@ bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
     uint32_t typeId;
     stream->ReadU32(typeId);
     if (typeId != 0) {
-        PathingObj* created = 0;
+        BSPathingDoor* created = 0;
         FactoryManager& mgr = BSTSingletonImplicit_QInstance_BSPathingDoor();
         uint32_t crc;
         BSCRC32_GenerateCRC_2(crc, typeId, 0);
@@ -1042,7 +1042,7 @@ namespace ns_BSPathingStream_Trait_Read_BSPathingDoor {
 extern "C" void BSTArray_SetSize_BSPathingDoor(void* self, uint32_t count);
 extern "C" void BSTPathingFactoryManager_Read_BSPathingDoor(void* self, void* item);
 
-struct Cls {
+struct BSPathingStreamRead {
     void* vtable;
 };
 
@@ -1051,7 +1051,7 @@ struct Cls_arg {
     void** data;
 };
 
-extern "C" bool BSPathingStream_Trait_Read_BSPathingDoor(Cls* self, Cls_arg* arg)
+extern "C" bool BSPathingStream_Trait_Read_BSPathingDoor(BSPathingStreamRead* self, Cls_arg* arg)
 {
     uint32_t count;
     void** vtbl = *reinterpret_cast<void***>(self);

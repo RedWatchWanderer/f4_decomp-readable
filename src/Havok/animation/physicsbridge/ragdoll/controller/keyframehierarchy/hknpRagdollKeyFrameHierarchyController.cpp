@@ -258,44 +258,44 @@ namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_bool {
 
 extern "C" char hknpRagdollKeyFrameHierarchyController_vftable[];
 
-struct Self
+struct hknpRagdollKeyFrameHierarchyController
 {
     void* m_vtbl;
     char m_pad0[0x40 - 8];
-    void* m_p40;
-    int m_i48;
+    void* m_controlDatas_m_data;
+    int m_controlDatas_m_size;
     volatile int m_i4c;
     char m_pad1[0x68 - 0x50];
-    void* m_p68;
-    void* m_p70;
+    void* m_ragdollControl_m_boneIndexToDataIndexMap;
+    void* m_ragdollControl_m_boneWeights;
     char m_pad2[0xc0 - 0x78];
-    void* m_pc0;
-    int m_ic8;
+    void* m_buffer_m_data;
+    int m_buffer_m_size;
     volatile int m_icc;
-    void* m_pd0;
-    int m_id8;
+    void* m_latestOutput_m_data;
+    int m_latestOutput_m_size;
     volatile int m_idc;
 };
 
 void hknpRagdollController_ctor(void* self, void* arg, bool flag);
 void hknpRagdollKeyFrameHierarchyController_init(void* self, void* a, void* b, bool flag);
 
-Self* hknpRagdollKeyFrameHierarchyController_ctor_bool(Self* self, void* ragdoll, void* world, bool flag)
+hknpRagdollKeyFrameHierarchyController* hknpRagdollKeyFrameHierarchyController_ctor_bool(hknpRagdollKeyFrameHierarchyController* self, void* ragdoll, void* world, bool flag)
 {
     hknpRagdollController_ctor(self, ragdoll, flag);
 
     self->m_vtbl = hknpRagdollKeyFrameHierarchyController_vftable;
     self->m_i4c = 0x80000000;
-    self->m_p40 = 0;
-    self->m_i48 = 0;
-    self->m_p68 = 0;
-    self->m_p70 = 0;
-    self->m_pc0 = 0;
-    self->m_ic8 = 0;
+    self->m_controlDatas_m_data = 0;
+    self->m_controlDatas_m_size = 0;
+    self->m_ragdollControl_m_boneIndexToDataIndexMap = 0;
+    self->m_ragdollControl_m_boneWeights = 0;
+    self->m_buffer_m_data = 0;
+    self->m_buffer_m_size = 0;
     self->m_icc = 0x80000000;
     self->m_idc = 0x80000000;
-    self->m_pd0 = 0;
-    self->m_id8 = 0;
+    self->m_latestOutput_m_data = 0;
+    self->m_latestOutput_m_size = 0;
 
     hknpRagdollKeyFrameHierarchyController_init(self, ragdoll, world, flag);
     return self;

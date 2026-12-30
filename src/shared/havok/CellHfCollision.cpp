@@ -251,9 +251,9 @@ void CellHfCollision::CalcAabb(hkAabb& arAabb) const {
 
 // @f4 0x14005cb90
 namespace ns_CellHfCollision_LoadChunkData {
-struct RecordReader {
+struct TESFile {
     unsigned char header[0x2b8];
-    unsigned int chunkSize;
+    unsigned int m_actualChunkSize;
 };
 
 struct PoolEntry {
@@ -266,7 +266,7 @@ struct PoolEntry {
 
 void MemoryManager_AutoScrapBuffer_ctor_uint64(char**, unsigned int, unsigned int);
 void MemoryManager_AutoScrapBuffer_dtor(char**);
-bool TESFile_GetChunkData_uint(RecordReader*, void*, unsigned int);
+bool TESFile_GetChunkData_uint(TESFile*, void*, unsigned int);
 PoolEntry* hkSerializeUtil_loadObject_hknpShape(char*, unsigned int, int);
 void BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Add_hkRefPtr_hknpShape(Sink*, PoolEntry**);
 
@@ -294,9 +294,9 @@ static void Release(PoolEntry* p)
     }
 }
 
-void CellHfCollision_LoadChunkData(RecordReader* reader, Sink* sink)
+void CellHfCollision_LoadChunkData(TESFile* reader, Sink* sink)
 {
-    unsigned int size = reader->chunkSize;
+    unsigned int size = reader->m_actualChunkSize;
     char* buffer;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, 8);
     TESFile_GetChunkData_uint(reader, buffer, size);
@@ -525,7 +525,7 @@ int CellHfCollision_lambda_c751aa84_operator_call(void* a, I* p)
 
 // @f4 0x14005cd90
 namespace ns_CellHfCollision_lambda_c751aa84_helper_func_cdecl {
-struct I {
+struct bhkNPCollisionObject {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -576,7 +576,7 @@ struct I {
     virtual void f47();
 };
 
-int CellHfCollision_lambda_c751aa84_helper_func_cdecl(I* p)
+int CellHfCollision_lambda_c751aa84_helper_func_cdecl(bhkNPCollisionObject* p)
 {
     p->f47();
     return 1;
@@ -1547,12 +1547,12 @@ hknpBodyCinfo::hknpBodyCinfo(const hknpBodyCinfo& other) :
 
 // @f4 0x14005de80
 namespace ns_hknpPhysicsSystemData_ctor_CellHfCollision {
-struct Member70
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct hknpPhysicsSystemData
 {
 	void** pVtable;
 	volatile unsigned int u8;
@@ -1575,12 +1575,12 @@ struct Object
 	volatile unsigned __int64 u60;
 	volatile unsigned int u68;
 	volatile unsigned int u6c;
-	Member70 k70;
+	hkStringPtr m_name;
 };
 extern void* hknpPhysicsSystemData_vftable[];
 void hkStringPtr_ctor(void* apThis);
 
-Object* hknpPhysicsSystemData_ctor_CellHfCollision(Object* apThis)
+hknpPhysicsSystemData* hknpPhysicsSystemData_ctor_CellHfCollision(hknpPhysicsSystemData* apThis)
 {
 	apThis->u8 = 0xffff0001;
 	apThis->pVtable = hknpPhysicsSystemData_vftable;
@@ -1602,7 +1602,7 @@ Object* hknpPhysicsSystemData_ctor_CellHfCollision(Object* apThis)
 	apThis->u60 = 0;
 	apThis->u68 = 0;
 	apThis->u6c = 0x80000000;
-	hkStringPtr_ctor(&apThis->k70);
+	hkStringPtr_ctor(&apThis->m_name);
 	return apThis;
 }
 }   // namespace ns_hknpPhysicsSystemData_ctor_CellHfCollision
@@ -1793,7 +1793,7 @@ void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_dtor(Arr* self)
 // @f4 0x14005e280
 namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_dtor_CellHfCollision {
 // A reference-counted object: the low 16 bits of the counter word count references.
-struct Referenced
+struct hkReferencedObject
 {
     virtual void unk00();
     virtual void unk01();
@@ -1857,7 +1857,7 @@ struct RefPtr
         object = NULL;
     }
 
-    Referenced* object;
+    hkReferencedObject* object;
 };
 
 struct Array
@@ -2002,15 +2002,15 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct Element
+struct hknpMaterial
 {
-    ~Element() throw();
+    ~hknpMaterial() throw();
     char data[0x50];
 };
 
-void hkStringPtr_dtor(Element* self) throw();
+void hkStringPtr_dtor(hknpMaterial* self) throw();
 
-Element::~Element() throw()
+hknpMaterial::~hknpMaterial() throw()
 {
     hkStringPtr_dtor(this);
 }
@@ -2021,21 +2021,21 @@ struct hkArray
 
     void hkArray_hknpMaterial_hkContainerHeapAllocator_dtor();
 
-    Element* m_data;      // 0x00
+    hknpMaterial* m_data;      // 0x00
     int m_size;                     // 0x08
     int m_capacityAndFlags;         // 0x0c
 };
 
 void hkArray::hkArray_hknpMaterial_hkContainerHeapAllocator_dtor()
 {
-    Element* data = m_data;
+    hknpMaterial* data = m_data;
     for (int i = m_size - 1; i >= 0; --i)
-        data[i].~Element();
+        data[i].~hknpMaterial();
     m_size = 0;
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
     {
         hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-        allocator.Free(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(Element));
+        allocator.Free(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hknpMaterial));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
@@ -2066,7 +2066,7 @@ inline hkMemoryAllocator& ContainerAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element64
+struct hknpMotionProperties
 {
     unsigned char unknown000[0x40];
 };
@@ -2083,7 +2083,7 @@ public:
 
     void hkArray_hknpMotionProperties_hkContainerHeapAllocator_dtor();
 
-    Element64* _data;
+    hknpMotionProperties* _data;
     int32_t _size;
     int32_t _capacityAndFlags;
 };
@@ -2092,7 +2092,7 @@ void hkArray::hkArray_hknpMotionProperties_hkContainerHeapAllocator_dtor()
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
-        ContainerAllocator().BufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(Element64));
+        ContainerAllocator().BufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(hknpMotionProperties));
     _data = 0;
     _capacityAndFlags = kDontDeallocate;
 }
@@ -2363,24 +2363,24 @@ struct Member30
 	char data[0x80];
 };
 
-struct Memberb0
+struct hknpMinMaxQuadTree
 {
 	char data[0x8];
 };
 
-struct Object
+struct hknpBSHeightFieldShape
 {
 	void** pVtable;
 	char pad08[0x28];
 	Member30 k30;
-	Memberb0 kb0;
+	hknpMinMaxQuadTree kb0;
 };
 extern void* hknpBSHeightFieldShape_vftable[];
 void hknpMinMaxQuadTree_dtor(void* apThis);
 void hknpSparseCompactMap_unsigned_short_dtor(void* apThis);
-void hknpShape_dtor(Object* apThis);
+void hknpShape_dtor(hknpBSHeightFieldShape* apThis);
 
-void hknpBSHeightFieldShape_dtor(Object* apThis)
+void hknpBSHeightFieldShape_dtor(hknpBSHeightFieldShape* apThis)
 {
 	apThis->pVtable = hknpBSHeightFieldShape_vftable;
 	hknpMinMaxQuadTree_dtor(&apThis->kb0);
@@ -2519,26 +2519,26 @@ struct ValueArray
 };
 
 // An entry that owns a value array.
-struct ArrayEntry
+struct MinMaxLevel
 {
     ValueArray values;
     uint64_t reserved;
 };
 
-struct EntryArray
+struct hknpMinMaxQuadTree
 {
-    ArrayEntry* data;
-    uint32_t size;
-    int32_t capacity;
+    MinMaxLevel* m_coarseTreeData_m_data;
+    uint32_t m_coarseTreeData_m_size;
+    int32_t m_coarseTreeData_m_capacityAndFlags;
 
     void hknpMinMaxQuadTree_dtor();
 };
 
 // Releases every entry's values, then the entry storage itself, leaving the array empty.
-void EntryArray::hknpMinMaxQuadTree_dtor()
+void hknpMinMaxQuadTree::hknpMinMaxQuadTree_dtor()
 {
-    ArrayEntry* entries = data;
-    for (int64_t index = (int32_t)(size - 1); index >= 0; --index)
+    MinMaxLevel* entries = m_coarseTreeData_m_data;
+    for (int64_t index = (int32_t)(m_coarseTreeData_m_size - 1); index >= 0; --index)
     {
         ValueArray& values = entries[index].values;
         int32_t valueCapacity = values.capacity;
@@ -2550,14 +2550,14 @@ void EntryArray::hknpMinMaxQuadTree_dtor()
         values.data = 0;
         values.capacity = (int32_t)0x80000000;
     }
-    int32_t entryCapacity = capacity;
-    size = 0;
+    int32_t entryCapacity = m_coarseTreeData_m_capacityAndFlags;
+    m_coarseTreeData_m_size = 0;
     if (entryCapacity >= 0)
     {
-        ReleaseMemory(data, (entryCapacity & 0x3fffffff) * 24);
+        ReleaseMemory(m_coarseTreeData_m_data, (entryCapacity & 0x3fffffff) * 24);
     }
-    data = 0;
-    capacity = (int32_t)0x80000000;
+    m_coarseTreeData_m_data = 0;
+    m_coarseTreeData_m_capacityAndFlags = (int32_t)0x80000000;
 }
 }   // namespace ns_hknpMinMaxQuadTree_dtor
 
@@ -2922,14 +2922,14 @@ extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
 extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class NiRefObject {
 public:
     void* vtbl;         // +0x00
 
-    Cls* NiRefObject_scalar_deleting_dtor(int flags);
+    NiRefObject* NiRefObject_scalar_deleting_dtor(int flags);
 };
 
-Cls* Cls::NiRefObject_scalar_deleting_dtor(int flags)
+NiRefObject* NiRefObject::NiRefObject_scalar_deleting_dtor(int flags)
 {
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -2959,7 +2959,7 @@ struct TlsBlock {
     Vtable* unk58;
 };
 
-struct Object {
+struct hknpBSHeightFieldShape {
     void* vtable;
     uint16_t unk08;
     uint16_t unk0a;
@@ -2972,7 +2972,7 @@ void hknpMinMaxQuadTree_dtor(void* object);
 void hknpSparseCompactMap_unsigned_short_dtor(void* object);
 void hknpShape_dtor(void* object);
 
-Object* hknpBSHeightFieldShape_scalar_deleting_dtor(Object* object, uint32_t flags)
+hknpBSHeightFieldShape* hknpBSHeightFieldShape_scalar_deleting_dtor(hknpBSHeightFieldShape* object, uint32_t flags)
 {
     object->vtable = (void*)&hknpBSHeightFieldShape_vftable;
     hknpMinMaxQuadTree_dtor(object->unkB0);
@@ -3247,20 +3247,20 @@ namespace ns_NiQuaternion_FromAngleAxisX {
 extern "C" float sinf(float angle);
 extern "C" float cosf(float angle);
 
-struct Quaternion {
-    float w;
-    float x;
-    float y;
-    float z;
+struct NiQuaternion {
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
-void NiQuaternion_FromAngleAxisX(Quaternion* quaternion, float angle)
+void NiQuaternion_FromAngleAxisX(NiQuaternion* quaternion, float angle)
 {
     float halfAngle = angle * 0.5f;
-    quaternion->x = sinf(halfAngle);
-    quaternion->w = cosf(halfAngle);
-    quaternion->y = 0.0f;
-    quaternion->z = 0.0f;
+    quaternion->m_fX = sinf(halfAngle);
+    quaternion->m_fW = cosf(halfAngle);
+    quaternion->m_fY = 0.0f;
+    quaternion->m_fZ = 0.0f;
 }
 }   // namespace ns_NiQuaternion_FromAngleAxisX
 
@@ -3706,30 +3706,30 @@ template struct hkArrayBase<Elem>;
 namespace ns_hkArrayBase_hknpMaterial_expandOne {
 struct LocalObject;
 
-struct Object
+struct hknpMaterial
 {
     uint8_t unk00[0x50];
 };
 
 struct EntryArray
 {
-    Object* data;
+    hknpMaterial* data;
     int32_t size;
     uint32_t capacityBits;
 };
 void hkArrayUtil_reserveMore(void*,LocalObject*,int);
-void hknpMaterial_ctor(Object* entry);
+void hknpMaterial_ctor(hknpMaterial* entry);
 
-Object* hkArrayBase_hknpMaterial_expandOne(EntryArray* array, void* lock)
+hknpMaterial* hkArrayBase_hknpMaterial_expandOne(EntryArray* array, void* lock)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (LocalObject*)array, 0x50);
 
-    Object* slot = array->data + array->size;
+    hknpMaterial* slot = array->data + array->size;
     if (slot != 0)
         hknpMaterial_ctor(slot);
 
-    Object* result = array->data + array->size;
+    hknpMaterial* result = array->data + array->size;
     array->size = array->size + 1;
     return result;
 }
@@ -3737,27 +3737,27 @@ Object* hkArrayBase_hknpMaterial_expandOne(EntryArray* array, void* lock)
 
 // @f4 0x14005fc30
 namespace ns_hkArrayBase_hknpBodyCinfo_pushBack {
-struct Element
+struct hknpBodyCinfo
 {
     uint8_t unk00[0x60];
 };
 
 struct LocalObject
 {
-    Element* data;
+    hknpBodyCinfo* data;
     int32_t size;
     uint32_t capacityBits;
 };
 
 void hkArrayUtil_reserveMore(void* lock, LocalObject* array, int itemSize);
-void hknpBodyCinfo_ctor_CellHfCollision(Element* dest, const void* source);
+void hknpBodyCinfo_ctor_CellHfCollision(hknpBodyCinfo* dest, const void* source);
 
 void hkArrayBase_hknpBodyCinfo_pushBack(LocalObject* array, void* lock, const void* source)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0x60);
 
-    Element* slot = array->data + array->size;
+    hknpBodyCinfo* slot = array->data + array->size;
     if (slot != 0)
         hknpBodyCinfo_ctor_CellHfCollision(slot, source);
 
@@ -3814,35 +3814,35 @@ template class hkArrayBase<hkRefPtr<const hkReferencedObject>>;
 namespace ns_hkArrayBase_hknpMaterial_pushBack {
 struct LocalObject;
 
-struct Object
+struct hknpMaterial
 {
-    uint64_t unk00;
+    uint64_t m_name;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_surfaceVelocity;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_userData;
     uint64_t unk48;
 };
 
 struct EntryArray
 {
-    Object* data;
+    hknpMaterial* data;
     int32_t size;
     uint32_t capacityBits;
 };
 void hkArrayUtil_reserveMore(void*,LocalObject*,int);
-void hknpMaterial_ctor_2(Object* dest, const void* source);
+void hknpMaterial_ctor_2(hknpMaterial* dest, const void* source);
 
 void hkArrayBase_hknpMaterial_pushBack(EntryArray* array, void* lock, const void* source)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (LocalObject*)array, 0x50);
 
-    Object* slot = &array->data[array->size];
+    hknpMaterial* slot = &array->data[array->size];
     if (slot != 0)
         hknpMaterial_ctor_2(slot, source);
 
@@ -3852,12 +3852,12 @@ void hkArrayBase_hknpMaterial_pushBack(EntryArray* array, void* lock, const void
 
 // @f4 0x14005fdd0
 namespace ns_hknpBSHeightFieldShape_calcSize {
-struct Obj
+struct hknpBSHeightFieldShape
 {
     int hknpBSHeightFieldShape_calcSize();
 };
 
-int Obj::hknpBSHeightFieldShape_calcSize()
+int hknpBSHeightFieldShape::hknpBSHeightFieldShape_calcSize()
 {
     return 0x110;
 }
@@ -4346,7 +4346,7 @@ void hkArray<hkRefPtr<const hkReferencedObject>, hkContainerHeapAllocator>::clea
 // @f4 0x1400604d0
 namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400604d0
-class Referenced
+class hkpConstraintData
 {
 public:
 	virtual void Unknown00();
@@ -4385,7 +4385,7 @@ public:
 class hknpConstraintCinfo
 {
 public:
-	Referenced* m_pntr;
+	hkpConstraintData* m_pntr;
 	char m_pad[16];
 
 	~hknpConstraintCinfo()
@@ -4727,14 +4727,14 @@ void hkRefPtrArray::pushBack(const hkRefPtr<const hkReferencedObject>& value)
 namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack {
 class Object;
 
-struct LocalObject
+struct hknpMaterial
 {
     uint8_t data[0x50];
 };
 
 struct EntryArray
 {
-    LocalObject* data;
+    hknpMaterial* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -4742,14 +4742,14 @@ struct EntryArray
 extern Object hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
-void hknpMaterial_ctor_2(LocalObject* dest, const LocalObject* src);
+void hknpMaterial_ctor_2(hknpMaterial* dest, const hknpMaterial* src);
 
-void hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack(EntryArray* array, const LocalObject* entry)
+void hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpMaterial* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x50);
 
-    LocalObject* slot = array->data + array->size;
+    hknpMaterial* slot = array->data + array->size;
     if (slot != 0)
         hknpMaterial_ctor_2(slot, entry);
 

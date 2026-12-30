@@ -37,28 +37,28 @@ __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_4294967295_0_0()
 // @f4 0x14235ee30
 namespace ns_Scaleform_Render_CacheEffectChain_GetEffectOfType_BlendModeEffect {
 // A node of a singly linked list of typed entries: the type comes from the second virtual function.
-struct ListEntry
+struct BlendModeEffect
 {
-	virtual ~ListEntry();
+	virtual ~BlendModeEffect();
 	virtual int GetType() const;
 
-	ListEntry* m_next;  // 08
+	BlendModeEffect* pNext;  // 08
 };
 
 // The list: its first entry.
-struct EntryList
+struct CacheEffectChain
 {
-	ListEntry* m_head;  // 00
+	BlendModeEffect* m_head;  // 00
 
-	ListEntry* Scaleform_Render_CacheEffectChain_GetEffectOfType_BlendModeEffect() const;
+	BlendModeEffect* Scaleform_Render_CacheEffectChain_GetEffectOfType_BlendModeEffect() const;
 };
 
 // Returns the first entry of type 1, or none.
-ListEntry* EntryList::Scaleform_Render_CacheEffectChain_GetEffectOfType_BlendModeEffect() const
+BlendModeEffect* CacheEffectChain::Scaleform_Render_CacheEffectChain_GetEffectOfType_BlendModeEffect() const
 {
-	ListEntry* entry = m_head;
+	BlendModeEffect* entry = m_head;
 	while (entry && entry->GetType() != 1)
-		entry = entry->m_next;
+		entry = entry->pNext;
 	return entry;
 }
 }   // namespace ns_Scaleform_Render_CacheEffectChain_GetEffectOfType_BlendModeEffect
@@ -66,56 +66,56 @@ ListEntry* EntryList::Scaleform_Render_CacheEffectChain_GetEffectOfType_BlendMod
 // @f4 0x14235ee60
 namespace ns_Scaleform_Render_CacheEffectChain_GetEffectOfType_FilterEffect {
 // A node of a singly linked list of typed entries: the type comes from the second virtual function.
-struct ListEntry
+struct FilterEffect
 {
-	virtual ~ListEntry();
+	virtual ~FilterEffect();
 	virtual int GetType() const;
 
-	ListEntry* m_next;  // 08
+	FilterEffect* pNext;  // 08
 };
 
 // The list: its first entry.
-struct EntryList
+struct CacheEffectChain
 {
-	ListEntry* m_head;  // 00
+	FilterEffect* m_head;  // 00
 
-	ListEntry* Scaleform_Render_CacheEffectChain_GetEffectOfType_FilterEffect() const;
+	FilterEffect* Scaleform_Render_CacheEffectChain_GetEffectOfType_FilterEffect() const;
 };
 
 // Returns the first entry of type 3, or none.
-ListEntry* EntryList::Scaleform_Render_CacheEffectChain_GetEffectOfType_FilterEffect() const
+FilterEffect* CacheEffectChain::Scaleform_Render_CacheEffectChain_GetEffectOfType_FilterEffect() const
 {
-	ListEntry* entry = m_head;
+	FilterEffect* entry = m_head;
 	while (entry && entry->GetType() != 3)
-		entry = entry->m_next;
+		entry = entry->pNext;
 	return entry;
 }
 }   // namespace ns_Scaleform_Render_CacheEffectChain_GetEffectOfType_FilterEffect
 
 // @f4 0x14235ee90
 namespace ns_Scaleform_Render_CacheEffectChain_GetEffectOfType_MaskEffect {
-class ListNode
+class MaskEffect
 {
 public:
 	virtual void Unk00();
 	virtual int32_t GetType() const;  // 08
 
-	ListNode* next;  // 08
+	MaskEffect* pNext;  // 08
 };
 
 // src: reasoned - first node of type 4 in the list, or null.
-struct NodeList
+struct CacheEffectChain
 {
-	ListNode* Scaleform_Render_CacheEffectChain_GetEffectOfType_MaskEffect() const;
+	MaskEffect* Scaleform_Render_CacheEffectChain_GetEffectOfType_MaskEffect() const;
 
-	ListNode* head;  // 00
+	MaskEffect* head;  // 00
 };
 
-ListNode* NodeList::Scaleform_Render_CacheEffectChain_GetEffectOfType_MaskEffect() const
+MaskEffect* CacheEffectChain::Scaleform_Render_CacheEffectChain_GetEffectOfType_MaskEffect() const
 {
-	ListNode* node = head;
+	MaskEffect* node = head;
 	while (node && node->GetType() != 4)
-		node = node->next;
+		node = node->pNext;
 	return node;
 }
 }   // namespace ns_Scaleform_Render_CacheEffectChain_GetEffectOfType_MaskEffect
@@ -374,86 +374,86 @@ TransformArgs::TransformArgs(const RectF& cullRect, const Matrix2F& mat, const M
 
 // @f4 0x14235f4c0
 namespace ns_Scaleform_Render_TreeCacheMeshBase_ctor {
-struct Object;
-struct Object2;
-struct Object3;
+struct TreeCacheMeshBase;
+struct SortKey;
+struct SortKeyInterface;
 
-struct Object
+struct TreeCacheMeshBase
 {
     void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    void* m28; // +0x28
-    void* m30; // +0x30
-    void* m38; // +0x38
-    void* m40; // +0x40
-    unsigned short m48; // +0x48
-    unsigned short m4a; // +0x4a
-    int m4c; // +0x4c
-    void* m50; // +0x50
+    void* pPrev; // +0x8
+    void* pNext; // +0x10
+    void* pRoot; // +0x18
+    void* pNode; // +0x20
+    void* pRenderer2D; // +0x28
+    void* pParent; // +0x30
+    void* Effects; // +0x38
+    void* pMask; // +0x40
+    unsigned short Depth; // +0x48
+    unsigned short Flags; // +0x4a
+    int UpdateFlags; // +0x4c
+    void* pNextUpdate; // +0x50
     uint8_t pad58[0x8];
     void* m60; // +0x60
     void* m68; // +0x68
-    void* m70; // +0x70
-    void* m78; // +0x78
+    void* SorterShapeNode_pNextPattern; // +0x70
+    void* SorterShapeNode_pChain; // +0x78
     int m80; // +0x80
     uint8_t pad84[0x4];
-    void* m88; // +0x88
-    void* m90; // +0x90
-    void* m98; // +0x98
-    unsigned char ma0; // +0xa0
+    void* SorterShapeNode_Key_pImpl; // +0x88
+    void* SorterShapeNode_Key_Data; // +0x90
+    void* SorterShapeNode_pBundle; // +0x98
+    unsigned char SorterShapeNode_Removed; // +0xa0
     uint8_t pada1[0x7];
-    void* ma8; // +0xa8
-    void* mb0; // +0xb0
+    void* SorterShapeNode_pSourceNode; // +0xa8
+    void* M; // +0xb0
 };
 
-struct Object2
+struct SortKey
 {
-    Object3* m0; // +0x0
-    void* m8; // +0x8
+    SortKeyInterface* pImpl; // +0x0
+    void* Data; // +0x8
 };
 
-struct Object3
+struct SortKeyInterface
 {
     virtual void vf0();
-    virtual void vf1(void*, Object2*, void*);
+    virtual void vf1(void*, SortKey*, void*);
 };
 
 extern unsigned char Scaleform_Render_TreeCacheMeshBase_vftable[];
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
-Object* Scaleform_Render_TreeCacheMeshBase_ctor(Object* apArg1, void* apArg2, Object2* apArg3, void* apArg4, unsigned short apArg5)
+TreeCacheMeshBase* Scaleform_Render_TreeCacheMeshBase_ctor(TreeCacheMeshBase* apArg1, void* apArg2, SortKey* apArg3, void* apArg4, unsigned short apArg5)
 {
-    apArg1->m20 = apArg2;
-    apArg1->m18 = 0;
-    apArg1->m28 = apArg4;
-    apArg1->m30 = 0;
-    apArg1->m38 = 0;
-    (&apArg1->m4a)[0] = apArg5;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    apArg1->m4c = 0x7e0000;
-    apArg1->m50 = 0;
+    apArg1->pNode = apArg2;
+    apArg1->pRoot = 0;
+    apArg1->pRenderer2D = apArg4;
+    apArg1->pParent = 0;
+    apArg1->Effects = 0;
+    (&apArg1->Flags)[0] = apArg5;
+    apArg1->pMask = 0;
+    apArg1->Depth = 0;
+    apArg1->UpdateFlags = 0x7e0000;
+    apArg1->pNextUpdate = 0;
     apArg1->m60 = 0;
     apArg1->m68 = 0;
-    apArg1->m10 = 0;
-    apArg1->m8 = 0;
+    apArg1->pNext = 0;
+    apArg1->pPrev = 0;
     (&apArg1->m0)[0] = Scaleform_Render_TreeCacheMeshBase_vftable;
-    apArg1->m70 = 0;
-    apArg1->m78 = 0;
+    apArg1->SorterShapeNode_pNextPattern = 0;
+    apArg1->SorterShapeNode_pChain = 0;
     apArg1->m80 = 0;
-    Object3* hoist1 = apArg3->m0;
-    apArg1->m88 = hoist1;
-    Object3* value = hoist1;
-    void* hoist0 = apArg3->m8;
-    apArg1->m90 = hoist0;
+    SortKeyInterface* hoist1 = apArg3->pImpl;
+    apArg1->SorterShapeNode_Key_pImpl = hoist1;
+    SortKeyInterface* value = hoist1;
+    void* hoist0 = apArg3->Data;
+    apArg1->SorterShapeNode_Key_Data = hoist0;
     value->vf1(hoist0, apArg3, apArg4);
-    (&apArg1->m98)[0] = 0;
-    apArg1->ma8 = apArg1;
-    apArg1->ma0 = 0;
-    (&apArg1->mb0)[0] = Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
+    (&apArg1->SorterShapeNode_pBundle)[0] = 0;
+    apArg1->SorterShapeNode_pSourceNode = apArg1;
+    apArg1->SorterShapeNode_Removed = 0;
+    (&apArg1->M)[0] = Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheMeshBase_ctor
@@ -607,7 +607,7 @@ extern "C" void* Scaleform_Render_TreeCacheNode_vftable;
 extern "C" void Scaleform_Render_TreeCacheNode_RemoveFromParent(void* self);
 extern "C" void Scaleform_Render_CacheEffectChain_dtor(void* self);
 
-struct Cls {
+struct TreeCacheNode {
     void* vtable;
     void* unk08;
     void* unk10;
@@ -617,7 +617,7 @@ struct Cls {
     void* unk40;
 };
 
-extern "C" void Scaleform_Render_TreeCacheNode_dtor(Cls* self)
+extern "C" void Scaleform_Render_TreeCacheNode_dtor(TreeCacheNode* self)
 {
     self->vtable = &Scaleform_Render_TreeCacheNode_vftable;
     void* p = self->unk08;
@@ -793,13 +793,13 @@ void DirtyList::Scaleform_Render_TreeCacheRoot_AddToUpdate(DirtyNode* node, uint
 
 // @f4 0x14235f9d0
 namespace ns_Scaleform_Render_BundleEntryRange_Append {
-struct List {
+struct BundleEntryRange {
     void* head;
     void* tail;
     uint32_t count;
 };
 
-extern "C" void Scaleform_Render_BundleEntryRange_Append(List* self, List* other)
+extern "C" void Scaleform_Render_BundleEntryRange_Append(BundleEntryRange* self, BundleEntryRange* other)
 {
     void* head = other->head;
     if (head != nullptr) {
@@ -818,9 +818,9 @@ extern "C" void Scaleform_Render_BundleEntryRange_Append(List* self, List* other
 
 // @f4 0x14235fa10
 namespace ns_Scaleform_Render_TransformArgs_AppendMatrix3D {
-struct Object;
+struct TransformArgs;
 
-struct Object
+struct TransformArgs
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -828,7 +828,7 @@ struct Object
 
 void Scaleform_Render_Matrix3x4_float_Append_GFx_PlayerImpl(void*);
 
-void Scaleform_Render_TransformArgs_AppendMatrix3D(Object* apArg1)
+void Scaleform_Render_TransformArgs_AppendMatrix3D(TransformArgs* apArg1)
 {
     Scaleform_Render_Matrix3x4_float_Append_GFx_PlayerImpl(&apArg1->m10);
 }
@@ -971,40 +971,40 @@ void Scaleform_Render_TreeCacheNode_CalcViewMatrix(int64_t self,uint32_t *pviewM
 
 // @f4 0x142360920
 namespace ns_Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth {
-struct PoolNode {
+struct TreeCacheNode {
     uint8_t unk00[0x48];
     uint16_t index;
     uint8_t unk4a[6];
-    PoolNode* next;
+    TreeCacheNode* next;
 };
 
 struct NodeTable {
-    PoolNode** data;
+    TreeCacheNode** data;
     uint32_t count;
     uint32_t capacity;
 };
 
 bool Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_grow(NodeTable* table, uint32_t capacity);
 
-struct NodeManager {
+struct TreeCacheRoot {
     void Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth();
 
     uint8_t unk00[0xb8];
-    PoolNode* pending;
+    TreeCacheNode* pending;
     bool dirty;
     uint8_t unkc1[7];
     NodeTable table;
 };
 
 // Moves every pending node into its table slot.
-void NodeManager::Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth() {
-    PoolNode* node = pending;
+void TreeCacheRoot::Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth() {
+    TreeCacheNode* node = pending;
     pending = 0;
     if (node) {
         NodeTable* nodes = &table;
         do {
             uint32_t index = node->index;
-            PoolNode* following = node->next;
+            TreeCacheNode* following = node->next;
             if (index < nodes->capacity || Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_grow(nodes, index + 1)) {
                 node->next = nodes->data[index];
                 nodes->data[index] = node;
@@ -1113,24 +1113,24 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
 
 // @f4 0x142360de0
 namespace ns_Scaleform_Render_TreeCacheNode_GetHAL {
-struct Inner
+struct Renderer2DImpl
 {
     uint8_t unk00[0x50];
-    void* value; // 0x50
+    void* pHal; // 0x50
 };
 
-struct Object
+struct TreeCacheNode
 {
     void* Scaleform_Render_TreeCacheNode_GetHAL() const;
 
     uint8_t unk00[0x28];
-    Inner* inner; // 0x28
+    Renderer2DImpl* inner; // 0x28
 };
 
 // Returns the inner object's value.
-void* Object::Scaleform_Render_TreeCacheNode_GetHAL() const
+void* TreeCacheNode::Scaleform_Render_TreeCacheNode_GetHAL() const
 {
-    return inner->value;
+    return inner->pHal;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_GetHAL
 
@@ -1236,12 +1236,12 @@ void MatrixState::GetMatrix3D(unsigned char flags, Matrix3x4<float>* out) const 
 
 // @f4 0x142360fa0
 namespace ns_Scaleform_Render_TreeCacheNode_GetMatrixPool {
-struct Owner {
+struct TreeCacheNode {
     char pad[0x28];
     char* block;     // 0x28
 };
 
-void* Scaleform_Render_TreeCacheNode_GetMatrixPool(Owner* self)
+void* Scaleform_Render_TreeCacheNode_GetMatrixPool(TreeCacheNode* self)
 {
     return self->block + 0xd48;
 }
@@ -1562,332 +1562,332 @@ void Scaleform_Render_TreeCacheNode_GetPatternChain(void* a_unused, PairAndCount
 // @f4 0x142361250
 namespace ns_Scaleform_Render_TreeCacheNode_GetPrimitiveFillManager {
 
-struct Inner {
+struct Renderer2DImpl {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t ActiveContextSet_Root_pPrev;  // 08
+    uint64_t ActiveContextSet_Root_pNext;  // 10
+    uint64_t pRTCommandQueue;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t ServiceCommandInstance_pNotify;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
+    uint64_t pPrev;  // 40
+    uint64_t pNext;  // 48
+    uint64_t pHal;  // 50
+    uint64_t MeshGen_Heap1_pHeap;  // 58
+    uint64_t MeshGen_Heap1_Granularity;  // 60
+    uint64_t MeshGen_Heap1_pPagePool;  // 68
+    uint64_t MeshGen_Heap1_pLastPage;  // 70
+    uint64_t MeshGen_Heap1_MaxPages;  // 78
+    uint64_t MeshGen_Heap2_pHeap;  // 80
+    uint64_t MeshGen_Heap2_Granularity;  // 88
+    uint64_t MeshGen_Heap2_pPagePool;  // 90
+    uint64_t MeshGen_Heap2_pLastPage;  // 98
+    uint64_t MeshGen_Heap2_MaxPages;  // A0
+    uint64_t MeshGen_Heap3_pHeap;  // A8
+    uint64_t MeshGen_Heap3_Granularity;  // B0
+    uint64_t MeshGen_Heap3_pPagePool;  // B8
+    uint64_t MeshGen_Heap3_pLastPage;  // C0
+    uint64_t MeshGen_Heap3_MaxPages;  // C8
+    uint64_t MeshGen_Heap4_pHeap;  // D0
+    uint64_t MeshGen_Heap4_Granularity;  // D8
+    uint64_t MeshGen_Heap4_pPagePool;  // E0
+    uint64_t MeshGen_Heap4_pLastPage;  // E8
+    uint64_t MeshGen_Heap4_MaxPages;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t MeshGen_mTess_pHeap1;  // 100
+    uint64_t MeshGen_mTess_pHeap2;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
+    uint64_t MeshGen_mTess_ComplexFlags_pHeap;  // 120
+    uint64_t MeshGen_mTess_ComplexFlags_Size;  // 128
+    uint64_t MeshGen_mTess_ComplexFlags_Array;  // 130
     uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MeshGen_mTess_Paths_pHeap;  // 140
+    uint64_t MeshGen_mTess_Paths_Size;  // 148
+    uint64_t MeshGen_mTess_Paths_NumPages;  // 150
+    uint64_t MeshGen_mTess_Paths_MaxPages;  // 158
+    uint64_t MeshGen_mTess_Paths_Pages;  // 160
+    uint64_t MeshGen_mTess_SrcVertices_pHeap;  // 168
+    uint64_t MeshGen_mTess_SrcVertices_Size;  // 170
+    uint64_t MeshGen_mTess_SrcVertices_NumPages;  // 178
+    uint64_t MeshGen_mTess_SrcVertices_MaxPages;  // 180
+    uint64_t MeshGen_mTess_SrcVertices_Pages;  // 188
     uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
+    uint64_t MeshGen_mTess_Edges_pHeap;  // 198
+    uint64_t MeshGen_mTess_Edges_Size;  // 1A0
+    uint64_t MeshGen_mTess_Edges_NumPages;  // 1A8
+    uint64_t MeshGen_mTess_Edges_MaxPages;  // 1B0
+    uint64_t MeshGen_mTess_Edges_Pages;  // 1B8
+    uint64_t MeshGen_mTess_MonoChains_pHeap;  // 1C0
+    uint64_t MeshGen_mTess_MonoChains_Size;  // 1C8
+    uint64_t MeshGen_mTess_MonoChains_NumPages;  // 1D0
+    uint64_t MeshGen_mTess_MonoChains_MaxPages;  // 1D8
+    uint64_t MeshGen_mTess_MonoChains_Pages;  // 1E0
+    uint64_t MeshGen_mTess_MonoChainsSorted_pHeap;  // 1E8
+    uint64_t MeshGen_mTess_MonoChainsSorted_Size;  // 1F0
+    uint64_t MeshGen_mTess_MonoChainsSorted_Array;  // 1F8
+    uint64_t MeshGen_mTess_Scanbeams_pHeap;  // 200
+    uint64_t MeshGen_mTess_Scanbeams_Size;  // 208
+    uint64_t MeshGen_mTess_Scanbeams_NumPages;  // 210
+    uint64_t MeshGen_mTess_Scanbeams_MaxPages;  // 218
+    uint64_t MeshGen_mTess_Scanbeams_Pages;  // 220
+    uint64_t MeshGen_mTess_ActiveChains_pHeap;  // 228
+    uint64_t MeshGen_mTess_ActiveChains_Size;  // 230
+    uint64_t MeshGen_mTess_ActiveChains_NumPages;  // 238
+    uint64_t MeshGen_mTess_ActiveChains_MaxPages;  // 240
+    uint64_t MeshGen_mTess_ActiveChains_Pages;  // 248
+    uint64_t MeshGen_mTess_InteriorChains_pHeap;  // 250
+    uint64_t MeshGen_mTess_InteriorChains_Size;  // 258
+    uint64_t MeshGen_mTess_InteriorChains_NumPages;  // 260
+    uint64_t MeshGen_mTess_InteriorChains_MaxPages;  // 268
+    uint64_t MeshGen_mTess_InteriorChains_Pages;  // 270
+    uint64_t MeshGen_mTess_ValidChains_pHeap;  // 278
+    uint64_t MeshGen_mTess_ValidChains_Size;  // 280
+    uint64_t MeshGen_mTess_ValidChains_NumPages;  // 288
+    uint64_t MeshGen_mTess_ValidChains_MaxPages;  // 290
+    uint64_t MeshGen_mTess_ValidChains_Pages;  // 298
+    uint64_t MeshGen_mTess_InteriorOrder_pHeap;  // 2A0
+    uint64_t MeshGen_mTess_InteriorOrder_Size;  // 2A8
+    uint64_t MeshGen_mTess_InteriorOrder_NumPages;  // 2B0
+    uint64_t MeshGen_mTess_InteriorOrder_MaxPages;  // 2B8
+    uint64_t MeshGen_mTess_InteriorOrder_Pages;  // 2C0
+    uint64_t MeshGen_mTess_Intersections_pHeap;  // 2C8
+    uint64_t MeshGen_mTess_Intersections_Size;  // 2D0
+    uint64_t MeshGen_mTess_Intersections_NumPages;  // 2D8
+    uint64_t MeshGen_mTess_Intersections_MaxPages;  // 2E0
+    uint64_t MeshGen_mTess_Intersections_Pages;  // 2E8
+    uint64_t MeshGen_mTess_StyleCounts_pHeap;  // 2F0
+    uint64_t MeshGen_mTess_StyleCounts_Size;  // 2F8
+    uint64_t MeshGen_mTess_StyleCounts_Array;  // 300
     uint64_t unk308;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
-    uint64_t unk340;  // 340
-    uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
-    uint64_t unk360;  // 360
-    uint64_t unk368;  // 368
-    uint64_t unk370;  // 370
-    uint64_t unk378;  // 378
-    uint64_t unk380;  // 380
-    uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
-    uint64_t unk398;  // 398
-    uint64_t unk3A0;  // 3A0
-    uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
-    uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
-    uint64_t unk428;  // 428
-    uint64_t unk430;  // 430
-    uint64_t unk438;  // 438
-    uint64_t unk440;  // 440
-    uint64_t unk448;  // 448
-    uint64_t unk450;  // 450
-    uint64_t unk458;  // 458
-    uint64_t unk460;  // 460
-    uint64_t unk468;  // 468
-    uint64_t unk470;  // 470
-    uint64_t unk478;  // 478
-    uint64_t unk480;  // 480
-    uint64_t unk488;  // 488
-    uint64_t unk490;  // 490
+    uint64_t MeshGen_mTess_ChainsBelow_pHeap;  // 320
+    uint64_t MeshGen_mTess_ChainsBelow_Size;  // 328
+    uint64_t MeshGen_mTess_ChainsBelow_NumPages;  // 330
+    uint64_t MeshGen_mTess_ChainsBelow_MaxPages;  // 338
+    uint64_t MeshGen_mTess_ChainsBelow_Pages;  // 340
+    uint64_t MeshGen_mTess_ChainsAbove_pHeap;  // 348
+    uint64_t MeshGen_mTess_ChainsAbove_Size;  // 350
+    uint64_t MeshGen_mTess_ChainsAbove_NumPages;  // 358
+    uint64_t MeshGen_mTess_ChainsAbove_MaxPages;  // 360
+    uint64_t MeshGen_mTess_ChainsAbove_Pages;  // 368
+    uint64_t MeshGen_mTess_BaseLines_pHeap;  // 370
+    uint64_t MeshGen_mTess_BaseLines_Size;  // 378
+    uint64_t MeshGen_mTess_BaseLines_NumPages;  // 380
+    uint64_t MeshGen_mTess_BaseLines_MaxPages;  // 388
+    uint64_t MeshGen_mTess_BaseLines_Pages;  // 390
+    uint64_t MeshGen_mTess_PendingEnds_pHeap;  // 398
+    uint64_t MeshGen_mTess_PendingEnds_Size;  // 3A0
+    uint64_t MeshGen_mTess_PendingEnds_NumPages;  // 3A8
+    uint64_t MeshGen_mTess_PendingEnds_MaxPages;  // 3B0
+    uint64_t MeshGen_mTess_PendingEnds_Pages;  // 3B8
+    uint64_t MeshGen_mTess_Monotones_pHeap;  // 3C0
+    uint64_t MeshGen_mTess_Monotones_Size;  // 3C8
+    uint64_t MeshGen_mTess_Monotones_NumPages;  // 3D0
+    uint64_t MeshGen_mTess_Monotones_MaxPages;  // 3D8
+    uint64_t MeshGen_mTess_Monotones_Pages;  // 3E0
+    uint64_t MeshGen_mTess_MonoVertices_pHeap;  // 3E8
+    uint64_t MeshGen_mTess_MonoVertices_Size;  // 3F0
+    uint64_t MeshGen_mTess_MonoVertices_NumPages;  // 3F8
+    uint64_t MeshGen_mTess_MonoVertices_MaxPages;  // 400
+    uint64_t MeshGen_mTess_MonoVertices_Pages;  // 408
+    uint64_t MeshGen_mTess_MeshVertices_pHeap;  // 410
+    uint64_t MeshGen_mTess_MeshVertices_Size;  // 418
+    uint64_t MeshGen_mTess_MeshVertices_NumPages;  // 420
+    uint64_t MeshGen_mTess_MeshVertices_MaxPages;  // 428
+    uint64_t MeshGen_mTess_MeshVertices_Pages;  // 430
+    uint64_t MeshGen_mTess_StyleMatrix_pHeap;  // 438
+    uint64_t MeshGen_mTess_StyleMatrix_Size;  // 440
+    uint64_t MeshGen_mTess_StyleMatrix_Array;  // 448
+    uint64_t MeshGen_mTess_Meshes_pHeap;  // 450
+    uint64_t MeshGen_mTess_Meshes_Size;  // 458
+    uint64_t MeshGen_mTess_Meshes_NumPages;  // 460
+    uint64_t MeshGen_mTess_Meshes_MaxPages;  // 468
+    uint64_t MeshGen_mTess_Meshes_Pages;  // 470
+    uint64_t MeshGen_mTess_MeshTriangles_pHeap;  // 478
+    uint64_t MeshGen_mTess_MeshTriangles_Arrays;  // 480
+    uint64_t MeshGen_mTess_MeshTriangles_NumArrays;  // 488
+    uint64_t MeshGen_mTess_MeshTriangles_MaxArrays;  // 490
     uint64_t unk498;  // 498
     uint64_t unk4A0;  // 4A0
     uint64_t unk4A8;  // 4A8
-    uint64_t unk4B0;  // 4B0
-    uint64_t unk4B8;  // 4B8
-    uint64_t unk4C0;  // 4C0
-    uint64_t unk4C8;  // 4C8
-    uint64_t unk4D0;  // 4D0
-    uint64_t unk4D8;  // 4D8
-    uint64_t unk4E0;  // 4E0
-    uint64_t unk4E8;  // 4E8
-    uint64_t unk4F0;  // 4F0
-    uint64_t unk4F8;  // 4F8
-    uint64_t unk500;  // 500
-    uint64_t unk508;  // 508
-    uint64_t unk510;  // 510
-    uint64_t unk518;  // 518
-    uint64_t unk520;  // 520
-    uint64_t unk528;  // 528
-    uint64_t unk530;  // 530
-    uint64_t unk538;  // 538
-    uint64_t unk540;  // 540
-    uint64_t unk548;  // 548
-    uint64_t unk550;  // 550
-    uint64_t unk558;  // 558
-    uint64_t unk560;  // 560
-    uint64_t unk568;  // 568
-    uint64_t unk570;  // 570
-    uint64_t unk578;  // 578
-    uint64_t unk580;  // 580
-    uint64_t unk588;  // 588
-    uint64_t unk590;  // 590
-    uint64_t unk598;  // 598
-    uint64_t unk5A0;  // 5A0
-    uint64_t unk5A8;  // 5A8
-    uint64_t unk5B0;  // 5B0
-    uint64_t unk5B8;  // 5B8
-    uint64_t unk5C0;  // 5C0
-    uint64_t unk5C8;  // 5C8
-    uint64_t unk5D0;  // 5D0
-    uint64_t unk5D8;  // 5D8
-    uint64_t unk5E0;  // 5E0
-    uint64_t unk5E8;  // 5E8
-    uint64_t unk5F0;  // 5F0
-    uint64_t unk5F8;  // 5F8
-    uint64_t unk600;  // 600
-    uint64_t unk608;  // 608
-    uint64_t unk610;  // 610
-    uint64_t unk618;  // 618
-    uint64_t unk620;  // 620
-    uint64_t unk628;  // 628
-    uint64_t unk630;  // 630
-    uint64_t unk638;  // 638
-    uint64_t unk640;  // 640
-    uint64_t unk648;  // 648
-    uint64_t unk650;  // 650
+    uint64_t MeshGen_mTess_LeftChain_pHeap;  // 4B0
+    uint64_t MeshGen_mTess_LeftChain_Size;  // 4B8
+    uint64_t MeshGen_mTess_LeftChain_NumPages;  // 4C0
+    uint64_t MeshGen_mTess_LeftChain_MaxPages;  // 4C8
+    uint64_t MeshGen_mTess_LeftChain_Pages;  // 4D0
+    uint64_t MeshGen_mTess_RightChain_pHeap;  // 4D8
+    uint64_t MeshGen_mTess_RightChain_Size;  // 4E0
+    uint64_t MeshGen_mTess_RightChain_NumPages;  // 4E8
+    uint64_t MeshGen_mTess_RightChain_MaxPages;  // 4F0
+    uint64_t MeshGen_mTess_RightChain_Pages;  // 4F8
+    uint64_t MeshGen_mTess_TmpEdgeFan_pHeap;  // 500
+    uint64_t MeshGen_mTess_TmpEdgeFan_Size;  // 508
+    uint64_t MeshGen_mTess_TmpEdgeFan_NumPages;  // 510
+    uint64_t MeshGen_mTess_TmpEdgeFan_MaxPages;  // 518
+    uint64_t MeshGen_mTess_TmpEdgeFan_Pages;  // 520
+    uint64_t MeshGen_mTess_EdgeFans_pHeap;  // 528
+    uint64_t MeshGen_mTess_EdgeFans_Size;  // 530
+    uint64_t MeshGen_mTess_EdgeFans_Array;  // 538
+    uint64_t MeshGen_mTess_StartFan_pHeap;  // 540
+    uint64_t MeshGen_mTess_StartFan_Size;  // 548
+    uint64_t MeshGen_mTess_StartFan_NumPages;  // 550
+    uint64_t MeshGen_mTess_StartFan_MaxPages;  // 558
+    uint64_t MeshGen_mTess_StartFan_Pages;  // 560
+    uint64_t MeshGen_mTess_EndFan_pHeap;  // 568
+    uint64_t MeshGen_mTess_EndFan_Size;  // 570
+    uint64_t MeshGen_mTess_EndFan_NumPages;  // 578
+    uint64_t MeshGen_mTess_EndFan_MaxPages;  // 580
+    uint64_t MeshGen_mTess_EndFan_Pages;  // 588
+    uint64_t MeshGen_mTess_OuterEdges_pHeap;  // 590
+    uint64_t MeshGen_mTess_OuterEdges_Size;  // 598
+    uint64_t MeshGen_mTess_OuterEdges_NumPages;  // 5A0
+    uint64_t MeshGen_mTess_OuterEdges_MaxPages;  // 5A8
+    uint64_t MeshGen_mTess_OuterEdges_Pages;  // 5B0
+    uint64_t MeshGen_mTess_StrokerEdges_pHeap;  // 5B8
+    uint64_t MeshGen_mTess_StrokerEdges_Size;  // 5C0
+    uint64_t MeshGen_mTess_StrokerEdges_NumPages;  // 5C8
+    uint64_t MeshGen_mTess_StrokerEdges_MaxPages;  // 5D0
+    uint64_t MeshGen_mTess_StrokerEdges_Pages;  // 5D8
+    uint64_t MeshGen_mTess_MonoStack_pHeap;  // 5E0
+    uint64_t MeshGen_mTess_MonoStack_Size;  // 5E8
+    uint64_t MeshGen_mTess_MonoStack_NumPages;  // 5F0
+    uint64_t MeshGen_mTess_MonoStack_MaxPages;  // 5F8
+    uint64_t MeshGen_mTess_MonoStack_Pages;  // 600
+    uint64_t MeshGen_mTess_InnerQuads_pHeap;  // 608
+    uint64_t MeshGen_mTess_InnerQuads_Size;  // 610
+    uint64_t MeshGen_mTess_InnerQuads_NumPages;  // 618
+    uint64_t MeshGen_mTess_InnerQuads_MaxPages;  // 620
+    uint64_t MeshGen_mTess_InnerQuads_Pages;  // 628
+    uint64_t MeshGen_mTess_StarVertices_pHeap;  // 630
+    uint64_t MeshGen_mTess_StarVertices_Size;  // 638
+    uint64_t MeshGen_mTess_StarVertices_NumPages;  // 640
+    uint64_t MeshGen_mTess_StarVertices_MaxPages;  // 648
+    uint64_t MeshGen_mTess_StarVertices_Pages;  // 650
     uint64_t unk658;  // 658
     uint64_t unk660;  // 660
-    uint64_t unk668;  // 668
-    uint64_t unk670;  // 670
-    uint64_t unk678;  // 678
-    uint64_t unk680;  // 680
-    uint64_t unk688;  // 688
-    uint64_t unk690;  // 690
+    uint64_t MeshGen_mStroker_pHeap;  // 668
+    uint64_t MeshGen_mStroker_Path_Path_pHeap;  // 670
+    uint64_t MeshGen_mStroker_Path_Path_Size;  // 678
+    uint64_t MeshGen_mStroker_Path_Path_NumPages;  // 680
+    uint64_t MeshGen_mStroker_Path_Path_MaxPages;  // 688
+    uint64_t MeshGen_mStroker_Path_Path_Pages;  // 690
     uint64_t unk698;  // 698
     uint64_t unk6A0;  // 6A0
     uint64_t unk6A8;  // 6A8
     uint64_t unk6B0;  // 6B0
     uint64_t unk6B8;  // 6B8
-    uint64_t unk6C0;  // 6C0
-    uint64_t unk6C8;  // 6C8
-    uint64_t unk6D0;  // 6D0
-    uint64_t unk6D8;  // 6D8
-    uint64_t unk6E0;  // 6E0
-    uint64_t unk6E8;  // 6E8
-    uint64_t unk6F0;  // 6F0
-    uint64_t unk6F8;  // 6F8
-    uint64_t unk700;  // 700
-    uint64_t unk708;  // 708
-    uint64_t unk710;  // 710
-    uint64_t unk718;  // 718
-    uint64_t unk720;  // 720
-    uint64_t unk728;  // 728
-    uint64_t unk730;  // 730
-    uint64_t unk738;  // 738
-    uint64_t unk740;  // 740
-    uint64_t unk748;  // 748
-    uint64_t unk750;  // 750
-    uint64_t unk758;  // 758
-    uint64_t unk760;  // 760
-    uint64_t unk768;  // 768
-    uint64_t unk770;  // 770
-    uint64_t unk778;  // 778
+    uint64_t MeshGen_mStrokeSorter_pHeap;  // 6C0
+    uint64_t MeshGen_mStrokeSorter_SrcVertices_pHeap;  // 6C8
+    uint64_t MeshGen_mStrokeSorter_SrcVertices_Size;  // 6D0
+    uint64_t MeshGen_mStrokeSorter_SrcVertices_NumPages;  // 6D8
+    uint64_t MeshGen_mStrokeSorter_SrcVertices_MaxPages;  // 6E0
+    uint64_t MeshGen_mStrokeSorter_SrcVertices_Pages;  // 6E8
+    uint64_t MeshGen_mStrokeSorter_SrcPaths_pHeap;  // 6F0
+    uint64_t MeshGen_mStrokeSorter_SrcPaths_Size;  // 6F8
+    uint64_t MeshGen_mStrokeSorter_SrcPaths_NumPages;  // 700
+    uint64_t MeshGen_mStrokeSorter_SrcPaths_MaxPages;  // 708
+    uint64_t MeshGen_mStrokeSorter_SrcPaths_Pages;  // 710
+    uint64_t MeshGen_mStrokeSorter_SortedPaths_pHeap;  // 718
+    uint64_t MeshGen_mStrokeSorter_SortedPaths_Size;  // 720
+    uint64_t MeshGen_mStrokeSorter_SortedPaths_Array;  // 728
+    uint64_t MeshGen_mStrokeSorter_OutVertices_pHeap;  // 730
+    uint64_t MeshGen_mStrokeSorter_OutVertices_Size;  // 738
+    uint64_t MeshGen_mStrokeSorter_OutVertices_NumPages;  // 740
+    uint64_t MeshGen_mStrokeSorter_OutVertices_MaxPages;  // 748
+    uint64_t MeshGen_mStrokeSorter_OutVertices_Pages;  // 750
+    uint64_t MeshGen_mStrokeSorter_OutPaths_pHeap;  // 758
+    uint64_t MeshGen_mStrokeSorter_OutPaths_Size;  // 760
+    uint64_t MeshGen_mStrokeSorter_OutPaths_NumPages;  // 768
+    uint64_t MeshGen_mStrokeSorter_OutPaths_MaxPages;  // 770
+    uint64_t MeshGen_mStrokeSorter_OutPaths_Pages;  // 778
     uint64_t unk780;  // 780
     uint64_t unk788;  // 788
-    uint64_t unk790;  // 790
+    uint64_t MeshGen_mHairliner_pHeap;  // 790
     uint64_t unk798;  // 798
     uint64_t unk7A0;  // 7A0
-    uint64_t unk7A8;  // 7A8
-    uint64_t unk7B0;  // 7B0
-    uint64_t unk7B8;  // 7B8
-    uint64_t unk7C0;  // 7C0
-    uint64_t unk7C8;  // 7C8
-    uint64_t unk7D0;  // 7D0
-    uint64_t unk7D8;  // 7D8
-    uint64_t unk7E0;  // 7E0
-    uint64_t unk7E8;  // 7E8
-    uint64_t unk7F0;  // 7F0
-    uint64_t unk7F8;  // 7F8
-    uint64_t unk800;  // 800
-    uint64_t unk808;  // 808
-    uint64_t unk810;  // 810
-    uint64_t unk818;  // 818
-    uint64_t unk820;  // 820
-    uint64_t unk828;  // 828
-    uint64_t unk830;  // 830
-    uint64_t unk838;  // 838
-    uint64_t unk840;  // 840
+    uint64_t MeshGen_mHairliner_Paths_pHeap;  // 7A8
+    uint64_t MeshGen_mHairliner_Paths_Size;  // 7B0
+    uint64_t MeshGen_mHairliner_Paths_NumPages;  // 7B8
+    uint64_t MeshGen_mHairliner_Paths_MaxPages;  // 7C0
+    uint64_t MeshGen_mHairliner_Paths_Pages;  // 7C8
+    uint64_t MeshGen_mHairliner_SrcVertices_pHeap;  // 7D0
+    uint64_t MeshGen_mHairliner_SrcVertices_Size;  // 7D8
+    uint64_t MeshGen_mHairliner_SrcVertices_NumPages;  // 7E0
+    uint64_t MeshGen_mHairliner_SrcVertices_MaxPages;  // 7E8
+    uint64_t MeshGen_mHairliner_SrcVertices_Pages;  // 7F0
+    uint64_t MeshGen_mHairliner_OutVertices_pHeap;  // 7F8
+    uint64_t MeshGen_mHairliner_OutVertices_Size;  // 800
+    uint64_t MeshGen_mHairliner_OutVertices_NumPages;  // 808
+    uint64_t MeshGen_mHairliner_OutVertices_MaxPages;  // 810
+    uint64_t MeshGen_mHairliner_OutVertices_Pages;  // 818
+    uint64_t MeshGen_mHairliner_Triangles_pHeap;  // 820
+    uint64_t MeshGen_mHairliner_Triangles_Size;  // 828
+    uint64_t MeshGen_mHairliner_Triangles_NumPages;  // 830
+    uint64_t MeshGen_mHairliner_Triangles_MaxPages;  // 838
+    uint64_t MeshGen_mHairliner_Triangles_Pages;  // 840
     uint64_t unk848;  // 848
-    uint64_t unk850;  // 850
-    uint64_t unk858;  // 858
-    uint64_t unk860;  // 860
-    uint64_t unk868;  // 868
-    uint64_t unk870;  // 870
-    uint64_t unk878;  // 878
-    uint64_t unk880;  // 880
-    uint64_t unk888;  // 888
-    uint64_t unk890;  // 890
-    uint64_t unk898;  // 898
-    uint64_t unk8A0;  // 8A0
-    uint64_t unk8A8;  // 8A8
-    uint64_t unk8B0;  // 8B0
-    uint64_t unk8B8;  // 8B8
-    uint64_t unk8C0;  // 8C0
-    uint64_t unk8C8;  // 8C8
-    uint64_t unk8D0;  // 8D0
-    uint64_t unk8D8;  // 8D8
-    uint64_t unk8E0;  // 8E0
-    uint64_t unk8E8;  // 8E8
-    uint64_t unk8F0;  // 8F0
-    uint64_t unk8F8;  // 8F8
-    uint64_t unk900;  // 900
-    uint64_t unk908;  // 908
-    uint64_t unk910;  // 910
+    uint64_t MeshGen_mHairliner_SrcEdges_pHeap;  // 850
+    uint64_t MeshGen_mHairliner_SrcEdges_Size;  // 858
+    uint64_t MeshGen_mHairliner_SrcEdges_NumPages;  // 860
+    uint64_t MeshGen_mHairliner_SrcEdges_MaxPages;  // 868
+    uint64_t MeshGen_mHairliner_SrcEdges_Pages;  // 870
+    uint64_t MeshGen_mHairliner_MonoChains_pHeap;  // 878
+    uint64_t MeshGen_mHairliner_MonoChains_Size;  // 880
+    uint64_t MeshGen_mHairliner_MonoChains_NumPages;  // 888
+    uint64_t MeshGen_mHairliner_MonoChains_MaxPages;  // 890
+    uint64_t MeshGen_mHairliner_MonoChains_Pages;  // 898
+    uint64_t MeshGen_mHairliner_MonoChainsSorted_pHeap;  // 8A0
+    uint64_t MeshGen_mHairliner_MonoChainsSorted_Size;  // 8A8
+    uint64_t MeshGen_mHairliner_MonoChainsSorted_NumPages;  // 8B0
+    uint64_t MeshGen_mHairliner_MonoChainsSorted_MaxPages;  // 8B8
+    uint64_t MeshGen_mHairliner_MonoChainsSorted_Pages;  // 8C0
+    uint64_t MeshGen_mHairliner_Scanbeams_pHeap;  // 8C8
+    uint64_t MeshGen_mHairliner_Scanbeams_Size;  // 8D0
+    uint64_t MeshGen_mHairliner_Scanbeams_NumPages;  // 8D8
+    uint64_t MeshGen_mHairliner_Scanbeams_MaxPages;  // 8E0
+    uint64_t MeshGen_mHairliner_Scanbeams_Pages;  // 8E8
+    uint64_t MeshGen_mHairliner_HorizontalEdges_pHeap;  // 8F0
+    uint64_t MeshGen_mHairliner_HorizontalEdges_Size;  // 8F8
+    uint64_t MeshGen_mHairliner_HorizontalEdges_NumPages;  // 900
+    uint64_t MeshGen_mHairliner_HorizontalEdges_MaxPages;  // 908
+    uint64_t MeshGen_mHairliner_HorizontalEdges_Pages;  // 910
     uint64_t unk918;  // 918
     uint64_t unk920;  // 920
     uint64_t unk928;  // 928
     uint64_t unk930;  // 930
-    uint64_t unk938;  // 938
-    uint64_t unk940;  // 940
-    uint64_t unk948;  // 948
-    uint64_t unk950;  // 950
-    uint64_t unk958;  // 958
-    uint64_t unk960;  // 960
-    uint64_t unk968;  // 968
-    uint64_t unk970;  // 970
-    uint64_t unk978;  // 978
-    uint64_t unk980;  // 980
-    uint64_t unk988;  // 988
-    uint64_t unk990;  // 990
-    uint64_t unk998;  // 998
-    uint64_t unk9A0;  // 9A0
-    uint64_t unk9A8;  // 9A8
-    uint64_t unk9B0;  // 9B0
-    uint64_t unk9B8;  // 9B8
-    uint64_t unk9C0;  // 9C0
-    uint64_t unk9C8;  // 9C8
-    uint64_t unk9D0;  // 9D0
-    uint64_t unk9D8;  // 9D8
-    uint64_t unk9E0;  // 9E0
-    uint64_t unk9E8;  // 9E8
-    uint64_t unk9F0;  // 9F0
-    uint64_t unk9F8;  // 9F8
-    uint64_t unkA00;  // A00
-    uint64_t unkA08;  // A08
-    uint64_t unkA10;  // A10
-    uint64_t unkA18;  // A18
-    uint64_t unkA20;  // A20
+    uint64_t MeshGen_mHairliner_ActiveChains_pHeap;  // 938
+    uint64_t MeshGen_mHairliner_ActiveChains_Size;  // 940
+    uint64_t MeshGen_mHairliner_ActiveChains_NumPages;  // 948
+    uint64_t MeshGen_mHairliner_ActiveChains_MaxPages;  // 950
+    uint64_t MeshGen_mHairliner_ActiveChains_Pages;  // 958
+    uint64_t MeshGen_mHairliner_ChainsAtBottom_pHeap;  // 960
+    uint64_t MeshGen_mHairliner_ChainsAtBottom_Size;  // 968
+    uint64_t MeshGen_mHairliner_ChainsAtBottom_NumPages;  // 970
+    uint64_t MeshGen_mHairliner_ChainsAtBottom_MaxPages;  // 978
+    uint64_t MeshGen_mHairliner_ChainsAtBottom_Pages;  // 980
+    uint64_t MeshGen_mHairliner_ValidChains_pHeap;  // 988
+    uint64_t MeshGen_mHairliner_ValidChains_Size;  // 990
+    uint64_t MeshGen_mHairliner_ValidChains_NumPages;  // 998
+    uint64_t MeshGen_mHairliner_ValidChains_MaxPages;  // 9A0
+    uint64_t MeshGen_mHairliner_ValidChains_Pages;  // 9A8
+    uint64_t MeshGen_mHairliner_Intersections_pHeap;  // 9B0
+    uint64_t MeshGen_mHairliner_Intersections_Size;  // 9B8
+    uint64_t MeshGen_mHairliner_Intersections_NumPages;  // 9C0
+    uint64_t MeshGen_mHairliner_Intersections_MaxPages;  // 9C8
+    uint64_t MeshGen_mHairliner_Intersections_Pages;  // 9D0
+    uint64_t MeshGen_mHairliner_ContourNodes_pHeap;  // 9D8
+    uint64_t MeshGen_mHairliner_ContourNodes_Size;  // 9E0
+    uint64_t MeshGen_mHairliner_ContourNodes_NumPages;  // 9E8
+    uint64_t MeshGen_mHairliner_ContourNodes_MaxPages;  // 9F0
+    uint64_t MeshGen_mHairliner_ContourNodes_Pages;  // 9F8
+    uint64_t MeshGen_mHairliner_FanEdges_pHeap;  // A00
+    uint64_t MeshGen_mHairliner_FanEdges_Size;  // A08
+    uint64_t MeshGen_mHairliner_FanEdges_NumPages;  // A10
+    uint64_t MeshGen_mHairliner_FanEdges_MaxPages;  // A18
+    uint64_t MeshGen_mHairliner_FanEdges_Pages;  // A20
     uint64_t unkA28;  // A28
     uint64_t unkA30;  // A30
     uint64_t unkA38;  // A38
@@ -1896,83 +1896,83 @@ struct Inner {
     uint64_t unkA50;  // A50
     uint64_t unkA58;  // A58
     uint64_t unkA60;  // A60
-    uint64_t unkA68;  // A68
-    uint64_t unkA70;  // A70
-    uint64_t unkA78;  // A78
-    uint64_t unkA80;  // A80
-    uint64_t unkA88;  // A88
-    uint64_t unkA90;  // A90
-    uint64_t unkA98;  // A98
-    uint64_t unkAA0;  // AA0
-    uint64_t unkAA8;  // AA8
-    uint64_t unkAB0;  // AB0
-    uint64_t unkAB8;  // AB8
-    uint64_t unkAC0;  // AC0
-    uint64_t unkAC8;  // AC8
-    uint64_t unkAD0;  // AD0
-    uint64_t unkAD8;  // AD8
+    uint64_t MeshGen_mStrokerAA_Path_Path_pHeap;  // A68
+    uint64_t MeshGen_mStrokerAA_Path_Path_Size;  // A70
+    uint64_t MeshGen_mStrokerAA_Path_Path_NumPages;  // A78
+    uint64_t MeshGen_mStrokerAA_Path_Path_MaxPages;  // A80
+    uint64_t MeshGen_mStrokerAA_Path_Path_Pages;  // A88
+    uint64_t MeshGen_mStrokerAA_Vertices_pHeap;  // A90
+    uint64_t MeshGen_mStrokerAA_Vertices_Size;  // A98
+    uint64_t MeshGen_mStrokerAA_Vertices_NumPages;  // AA0
+    uint64_t MeshGen_mStrokerAA_Vertices_MaxPages;  // AA8
+    uint64_t MeshGen_mStrokerAA_Vertices_Pages;  // AB0
+    uint64_t MeshGen_mStrokerAA_Triangles_pHeap;  // AB8
+    uint64_t MeshGen_mStrokerAA_Triangles_Size;  // AC0
+    uint64_t MeshGen_mStrokerAA_Triangles_NumPages;  // AC8
+    uint64_t MeshGen_mStrokerAA_Triangles_MaxPages;  // AD0
+    uint64_t MeshGen_mStrokerAA_Triangles_Pages;  // AD8
     uint64_t unkAE0;  // AE0
     uint64_t unkAE8;  // AE8
     uint64_t unkAF0;  // AF0
     uint64_t unkAF8;  // AF8
-    uint64_t unkB00;  // B00
-    uint64_t unkB08;  // B08
-    uint64_t unkB10;  // B10
-    uint64_t unkB18;  // B18
-    uint64_t unkB20;  // B20
-    uint64_t unkB28;  // B28
-    uint64_t unkB30;  // B30
-    uint64_t unkB38;  // B38
-    uint64_t unkB40;  // B40
-    uint64_t unkB48;  // B48
+    uint64_t StrokeGen_Heap1_pHeap;  // B00
+    uint64_t StrokeGen_Heap1_Granularity;  // B08
+    uint64_t StrokeGen_Heap1_pPagePool;  // B10
+    uint64_t StrokeGen_Heap1_pLastPage;  // B18
+    uint64_t StrokeGen_Heap1_MaxPages;  // B20
+    uint64_t StrokeGen_Heap2_pHeap;  // B28
+    uint64_t StrokeGen_Heap2_Granularity;  // B30
+    uint64_t StrokeGen_Heap2_pPagePool;  // B38
+    uint64_t StrokeGen_Heap2_pLastPage;  // B40
+    uint64_t StrokeGen_Heap2_MaxPages;  // B48
     uint64_t unkB50;  // B50
-    uint64_t unkB58;  // B58
-    uint64_t unkB60;  // B60
-    uint64_t unkB68;  // B68
-    uint64_t unkB70;  // B70
-    uint64_t unkB78;  // B78
-    uint64_t unkB80;  // B80
+    uint64_t StrokeGen_mStroker_pHeap;  // B58
+    uint64_t StrokeGen_mStroker_Path_Path_pHeap;  // B60
+    uint64_t StrokeGen_mStroker_Path_Path_Size;  // B68
+    uint64_t StrokeGen_mStroker_Path_Path_NumPages;  // B70
+    uint64_t StrokeGen_mStroker_Path_Path_MaxPages;  // B78
+    uint64_t StrokeGen_mStroker_Path_Path_Pages;  // B80
     uint64_t unkB88;  // B88
     uint64_t unkB90;  // B90
     uint64_t unkB98;  // B98
     uint64_t unkBA0;  // BA0
     uint64_t unkBA8;  // BA8
-    uint64_t unkBB0;  // BB0
-    uint64_t unkBB8;  // BB8
-    uint64_t unkBC0;  // BC0
-    uint64_t unkBC8;  // BC8
-    uint64_t unkBD0;  // BD0
-    uint64_t unkBD8;  // BD8
-    uint64_t unkBE0;  // BE0
-    uint64_t unkBE8;  // BE8
-    uint64_t unkBF0;  // BF0
-    uint64_t unkBF8;  // BF8
-    uint64_t unkC00;  // C00
-    uint64_t unkC08;  // C08
-    uint64_t unkC10;  // C10
-    uint64_t unkC18;  // C18
-    uint64_t unkC20;  // C20
-    uint64_t unkC28;  // C28
-    uint64_t unkC30;  // C30
-    uint64_t unkC38;  // C38
-    uint64_t unkC40;  // C40
-    uint64_t unkC48;  // C48
-    uint64_t unkC50;  // C50
-    uint64_t unkC58;  // C58
-    uint64_t unkC60;  // C60
-    uint64_t unkC68;  // C68
+    uint64_t StrokeGen_mStrokeSorter_pHeap;  // BB0
+    uint64_t StrokeGen_mStrokeSorter_SrcVertices_pHeap;  // BB8
+    uint64_t StrokeGen_mStrokeSorter_SrcVertices_Size;  // BC0
+    uint64_t StrokeGen_mStrokeSorter_SrcVertices_NumPages;  // BC8
+    uint64_t StrokeGen_mStrokeSorter_SrcVertices_MaxPages;  // BD0
+    uint64_t StrokeGen_mStrokeSorter_SrcVertices_Pages;  // BD8
+    uint64_t StrokeGen_mStrokeSorter_SrcPaths_pHeap;  // BE0
+    uint64_t StrokeGen_mStrokeSorter_SrcPaths_Size;  // BE8
+    uint64_t StrokeGen_mStrokeSorter_SrcPaths_NumPages;  // BF0
+    uint64_t StrokeGen_mStrokeSorter_SrcPaths_MaxPages;  // BF8
+    uint64_t StrokeGen_mStrokeSorter_SrcPaths_Pages;  // C00
+    uint64_t StrokeGen_mStrokeSorter_SortedPaths_pHeap;  // C08
+    uint64_t StrokeGen_mStrokeSorter_SortedPaths_Size;  // C10
+    uint64_t StrokeGen_mStrokeSorter_SortedPaths_Array;  // C18
+    uint64_t StrokeGen_mStrokeSorter_OutVertices_pHeap;  // C20
+    uint64_t StrokeGen_mStrokeSorter_OutVertices_Size;  // C28
+    uint64_t StrokeGen_mStrokeSorter_OutVertices_NumPages;  // C30
+    uint64_t StrokeGen_mStrokeSorter_OutVertices_MaxPages;  // C38
+    uint64_t StrokeGen_mStrokeSorter_OutVertices_Pages;  // C40
+    uint64_t StrokeGen_mStrokeSorter_OutPaths_pHeap;  // C48
+    uint64_t StrokeGen_mStrokeSorter_OutPaths_Size;  // C50
+    uint64_t StrokeGen_mStrokeSorter_OutPaths_NumPages;  // C58
+    uint64_t StrokeGen_mStrokeSorter_OutPaths_MaxPages;  // C60
+    uint64_t StrokeGen_mStrokeSorter_OutPaths_Pages;  // C68
     uint64_t unkC70;  // C70
     uint64_t unkC78;  // C78
-    uint64_t unkC80;  // C80
-    uint64_t unkC88;  // C88
-    uint64_t unkC90;  // C90
-    uint64_t unkC98;  // C98
-    uint64_t unkCA0;  // CA0
-    uint64_t unkCA8;  // CA8
-    uint64_t unkCB0;  // CB0
-    uint64_t unkCB8;  // CB8
-    uint64_t unkCC0;  // CC0
-    uint64_t unkCC8;  // CC8
+    uint64_t StrokeGen_mPath_Vertices_pHeap;  // C80
+    uint64_t StrokeGen_mPath_Vertices_Size;  // C88
+    uint64_t StrokeGen_mPath_Vertices_NumPages;  // C90
+    uint64_t StrokeGen_mPath_Vertices_MaxPages;  // C98
+    uint64_t StrokeGen_mPath_Vertices_Pages;  // CA0
+    uint64_t StrokeGen_mPath_Paths_pHeap;  // CA8
+    uint64_t StrokeGen_mPath_Paths_Size;  // CB0
+    uint64_t StrokeGen_mPath_Paths_NumPages;  // CB8
+    uint64_t StrokeGen_mPath_Paths_MaxPages;  // CC0
+    uint64_t StrokeGen_mPath_Paths_Pages;  // CC8
     uint64_t unkCD0;  // CD0
     uint64_t unkCD8;  // CD8
     uint64_t unkCE0;  // CE0
@@ -1986,18 +1986,18 @@ struct Inner {
     Part part;  // D20
 };
 
-struct Object {
+struct TreeCacheNode {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    Inner* inner;  // 28
+    Renderer2DImpl* inner;  // 28
 
     Part* Scaleform_Render_TreeCacheNode_GetPrimitiveFillManager();
 };
 
-Part* Object::Scaleform_Render_TreeCacheNode_GetPrimitiveFillManager()
+Part* TreeCacheNode::Scaleform_Render_TreeCacheNode_GetPrimitiveFillManager()
 {
     return &inner->part;
 }
@@ -2372,7 +2372,7 @@ void TreeCacheRoot::HandleChanges(unsigned changeBits) // src: PC_PDB_2019 0x142
 
 // @f4 0x142361ac0
 namespace ns_Scaleform_Render_TreeCacheContainer_HandleRemoveNode {
-struct Notifier {
+struct TreeCacheNode {
     void** vtable;
 };
 
@@ -2387,7 +2387,7 @@ struct ListLink {
     ListNode* first;
 };
 
-struct Owner {
+struct TreeCacheContainer {
     void* word0;
     void* word1;
     void* word2;
@@ -2396,7 +2396,7 @@ struct Owner {
     void* word5;
     void* word6;
     void* word7;
-    Notifier* notifier;
+    TreeCacheNode* notifier;
     void* word9;
     void* word10;
     void* word11;
@@ -2416,11 +2416,11 @@ struct ListIter {
 };
 
 // Scaleform_Render_TreeCacheContainer_HandleRemoveNode: releases the notifier and destroys every list node.
-void Scaleform_Render_TreeCacheContainer_HandleRemoveNode(Owner* self)
+void Scaleform_Render_TreeCacheContainer_HandleRemoveNode(TreeCacheContainer* self)
 {
     self->cleared = 0;
     if (self->notifier)
-        ((void (*)(Notifier*))self->notifier->vtable[3])(self->notifier);
+        ((void (*)(TreeCacheNode*))self->notifier->vtable[3])(self->notifier);
     self->size = 0;
     self->data = 0;
     self->capacity = 0x80000000;
@@ -2453,7 +2453,7 @@ void Scaleform_Render_TreeCacheNode_HandleRemoveNode(uint64_t self)
 
 // @f4 0x142361b60
 namespace ns_Scaleform_Render_TreeCacheNode_HasMask {
-struct Object
+struct TreeCacheNode
 {
     bool Scaleform_Render_TreeCacheNode_HasMask() const;
 
@@ -2462,7 +2462,7 @@ struct Object
 };
 
 // Compares the field with zero.
-bool Object::Scaleform_Render_TreeCacheNode_HasMask() const
+bool TreeCacheNode::Scaleform_Render_TreeCacheNode_HasMask() const
 {
     return value != NULL;
 }
@@ -2762,19 +2762,19 @@ struct Target
     uint32_t unknown00c;
 };
 
-struct Entry
+struct SortKey
 {
-    Target* unknown000;
-    uint64_t unknown008;
+    Target* pImpl;
+    uint64_t Data;
 };
 
-bool Scaleform_Render_SortKey_MatchSingleItemOverlap(Entry* left, Entry* right)
+bool Scaleform_Render_SortKey_MatchSingleItemOverlap(SortKey* left, SortKey* right)
 {
-    Target* target = left->unknown000;
+    Target* target = left->pImpl;
     uint32_t flags = target->unknown00c;
     if (flags & 0x8000)
         return false;
-    return left->unknown008 == right->unknown008 && target == right->unknown000 && (flags & 0x4000) != 0;
+    return left->Data == right->Data && target == right->pImpl && (flags & 0x4000) != 0;
 }
 }   // namespace ns_Scaleform_Render_SortKey_MatchSingleItemOverlap
 
@@ -2860,7 +2860,7 @@ void Scaleform::Render::FixedSizeArrayRect2F::PushBack(Scaleform::Render::Rect<f
 
 // @f4 0x142362020
 namespace ns_Scaleform_Render_TreeCacheNode_RemoveFromParent {
-struct Node
+struct TreeCacheNode
 {
     virtual void unk00();
     virtual void unk08();
@@ -2870,31 +2870,31 @@ struct Node
     virtual void unk28(int arg);
     virtual void unk30(int arg);
 
-    Node* prev;
-    Node* next;
+    TreeCacheNode* prev;
+    TreeCacheNode* pNext;
     uint64_t field18;
     uint64_t field20;
     uint64_t field28;
-    Node* owner;
+    TreeCacheNode* owner;
     uint64_t unk38;
     uint64_t unk40;
     uint16_t unk48;
     uint16_t flags;
 };
 
-void Scaleform_Render_TreeCacheNode_RemoveFromParent(Node* node)
+void Scaleform_Render_TreeCacheNode_RemoveFromParent(TreeCacheNode* node)
 {
-    Node* prev = node->prev;
+    TreeCacheNode* prev = node->prev;
     if (prev != 0)
     {
-        prev->next = node->next;
-        node->next->prev = node->prev;
-        node->prev = (Node*)-1;
-        node->next = (Node*)-1;
+        prev->pNext = node->pNext;
+        node->pNext->prev = node->prev;
+        node->prev = (TreeCacheNode*)-1;
+        node->pNext = (TreeCacheNode*)-1;
     }
     else
     {
-        Node* owner = node->owner;
+        TreeCacheNode* owner = node->owner;
         if (owner != 0)
         {
             owner->unk40 = 0;
@@ -2904,7 +2904,7 @@ void Scaleform_Render_TreeCacheNode_RemoveFromParent(Node* node)
     }
 
     node->prev = 0;
-    node->next = 0;
+    node->pNext = 0;
     node->owner = 0;
     node->unk48 = 0;
 
@@ -3174,7 +3174,7 @@ struct Options
 
 class Handler;
 
-class Target
+class TreeCacheNode
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -3183,11 +3183,11 @@ public:
     virtual void Collect(Selection* out, int flags);   // 0x50
 };
 
-struct Owner
+struct TreeCacheMeshBase
 {
     char pad00[0x38];
     Handler* handler;     // 0x38
-    Target* target;       // 0x40
+    TreeCacheNode* target;       // 0x40
     char pad48[0x28];
     char optionsSource[8];          // 0x70
 
@@ -3196,7 +3196,7 @@ struct Owner
 
 void Scaleform_Render_CacheEffectChain_updateBundleChain(Handler** self, Handler* handler, Options* options, Selection* selection) throw();
 
-void Owner::Scaleform_Render_TreeCacheMeshBase_UpdateBundlePattern()
+void TreeCacheMeshBase::Scaleform_Render_TreeCacheMeshBase_UpdateBundlePattern()
 {
     if (target && handler)
     {
@@ -3629,25 +3629,25 @@ struct NodeBase
     virtual void unknown060();
 };
 
-struct Node : NodeBase
+struct TreeCacheNode : NodeBase
 {
     uint8_t unknown008[8];
-    Node* next;
+    TreeCacheNode* next;
 };
 
-struct Object
+struct TreeCacheContainer
 {
     uint8_t unknown000[0x68];
-    Node* unknown068;
-    Node* unknown070;
-    Node* first;
+    TreeCacheNode* unknown068;
+    TreeCacheNode* unknown070;
+    TreeCacheNode* first;
 };
 
-void Scaleform_Render_TreeCacheContainer_forceUpdateImages(Object* object)
+void Scaleform_Render_TreeCacheContainer_forceUpdateImages(TreeCacheContainer* object)
 {
-    Node* current = object->first;
-    Node** endSlot = &object->unknown070;
-    while (current != (Node*)(endSlot ? endSlot - 1 : nullptr))
+    TreeCacheNode* current = object->first;
+    TreeCacheNode** endSlot = &object->unknown070;
+    while (current != (TreeCacheNode*)(endSlot ? endSlot - 1 : nullptr))
     {
         current->unknown060();
         current = current->next;
@@ -3663,7 +3663,7 @@ void Scaleform_Render_TreeCacheNode_forceUpdateImages()
 
 // @f4 0x142364970
 namespace ns_Scaleform_Render_DepthUpdateArrayPOD_Scaleform_Render_TreeCacheNode_grow {
-class Allocator
+class MemoryHeap
 {
 public:
     virtual void Slot0();
@@ -3706,7 +3706,7 @@ struct SmallArray
     uint64_t* data;             // 0x00
     uint32_t size;              // 0x08
     uint32_t capacity;          // 0x0c
-    Allocator* allocator; // 0x10
+    MemoryHeap* allocator; // 0x10
     uint64_t fill;              // 0x18
     uint64_t inlineData[4];     // 0x20
 
@@ -3801,15 +3801,15 @@ template bool FixedSizeArray<Rect2F>::grow(uint64_t);
 
 // @f4 0x142364ad0
 namespace ns_Scaleform_Render_TreeCacheContainer_propagate3DFlag {
-struct Listener;
+struct TreeCacheNode;
 
 struct Link
 {
     void* prev;
-    Listener* next;
+    TreeCacheNode* next;
 };
 
-struct Listener
+struct TreeCacheNode
 {
     virtual void v0();
     virtual void v1();
@@ -3823,13 +3823,13 @@ struct Listener
 
     Link link;
 
-    static Listener* FromLink(Link* l)
+    static TreeCacheNode* FromLink(Link* l)
     {
-        return l ? (Listener*)((char*)l - 8) : 0;
+        return l ? (TreeCacheNode*)((char*)l - 8) : 0;
     }
 };
 
-struct Owner
+struct TreeCacheContainer
 {
     char pad[0x4a];
     uint16_t flags;
@@ -3839,13 +3839,13 @@ struct Owner
     void Scaleform_Render_TreeCacheContainer_propagate3DFlag(uint32_t mask);
 };
 
-void Owner::Scaleform_Render_TreeCacheContainer_propagate3DFlag(uint32_t mask)
+void TreeCacheContainer::Scaleform_Render_TreeCacheContainer_propagate3DFlag(uint32_t mask)
 {
     uint32_t bit = flags & 0x200;
     if (mask == 0x200 && bit)
         return;
     mask |= bit;
-    for (Listener* n = head.next; n != Listener::FromLink(&head); n = n->link.next)
+    for (TreeCacheNode* n = head.next; n != TreeCacheNode::FromLink(&head); n = n->link.next)
         n->Notify(mask);
 }
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_propagate3DFlag
@@ -4911,7 +4911,7 @@ struct HeapRegion
     ChunkTable* table;
 };
 
-struct State
+struct TreeCacheNode
 {
     uint8_t unk00[0x20];
     void* chunk;
@@ -4921,7 +4921,7 @@ struct State
 
 void* Scaleform_Render_StateBag_GetState(uintptr_t ptr, uint32_t arg);
 
-void Scaleform_Render_TreeCacheNode_propagateScale9Flag(State* state, uint32_t flags)
+void Scaleform_Render_TreeCacheNode_propagateScale9Flag(TreeCacheNode* state, uint32_t flags)
 {
     uintptr_t address = (uintptr_t)state->chunk;
     HeapRegion* region = (HeapRegion*)(address & 0xfffffffffffff000ULL);
@@ -5227,11 +5227,11 @@ struct EntryPage {
     PageEntry entries[1];  // +0x38
 };
 
-struct RenderState {
+struct TransformArgs {
     uint8_t unk00[0x10];
-    Matrix3F matrix3D;  // +0x10
+    Matrix3F Mat3D;  // +0x10
     uint8_t unk40[0x60];
-    Matrix2F matrix2D;  // +0xa0
+    Matrix2F Mat;  // +0xa0
 };
 
 struct TreeNode {
@@ -5239,7 +5239,7 @@ struct TreeNode {
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual void Draw(NodeData* data, RenderState* state, uint32_t flags);
+    virtual void Draw(NodeData* data, TransformArgs* state, uint32_t flags);
 
     uint8_t unk08[0x18];
     PageEntry* entry;  // +0x20
@@ -5251,20 +5251,20 @@ struct TreeNode {
     }
 };
 
-struct NodeOwner {
+struct TreeCacheNode {
     uint8_t unk00[0x40];
     TreeNode* node;  // +0x40
 
-    void Scaleform_Render_TreeCacheNode_updateMaskTransform(RenderState* state, uint32_t flags);
+    void Scaleform_Render_TreeCacheNode_updateMaskTransform(TransformArgs* state, uint32_t flags);
 };
 
-void NodeOwner::Scaleform_Render_TreeCacheNode_updateMaskTransform(RenderState* state, uint32_t flags) {
+void TreeCacheNode::Scaleform_Render_TreeCacheNode_updateMaskTransform(TransformArgs* state, uint32_t flags) {
     if (node) {
         NodeData* data = node->GetData();
         if ((flags & 0x80) == 0)
-            state->matrix2D.Scaleform_Render_Matrix2x4_float_Prepend(data->m2);
+            state->Mat.Scaleform_Render_Matrix2x4_float_Prepend(data->m2);
         else
-            state->matrix3D.Scaleform_Render_Matrix3x4_float_Prepend_GFx_PlayerImpl(data->m3);
+            state->Mat3D.Scaleform_Render_Matrix3x4_float_Prepend_GFx_PlayerImpl(data->m3);
         node->Draw(data, state, flags);
     }
 }

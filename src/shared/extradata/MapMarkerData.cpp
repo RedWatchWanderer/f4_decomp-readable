@@ -9,24 +9,24 @@
 
 // @f4 0x1400de7f0
 namespace ns_MapMarkerData_ctor {
-struct Member8
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct MapMarkerData
 {
 	void** pVtable;
-	Member8 k8;
+	BGSLocalizedString LocationName_strFullName;
 	unsigned int u10;
 };
 extern void* TESFullName_vftable[];
 void BGSLocalizedString_ctor(void* apThis);
 
-Object* MapMarkerData_ctor(Object* apThis)
+MapMarkerData* MapMarkerData_ctor(MapMarkerData* apThis)
 {
 	apThis->pVtable = TESFullName_vftable;
-	BGSLocalizedString_ctor(&apThis->k8);
+	BGSLocalizedString_ctor(&apThis->LocationName_strFullName);
 	apThis->u10 = 0;
 	return apThis;
 }
@@ -34,20 +34,20 @@ Object* MapMarkerData_ctor(Object* apThis)
 
 // @f4 0x1400de830
 namespace ns_MapMarkerData_dtor {
-struct Member8
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct MapMarkerData
 {
 	void** pVtable;
-	Member8 k8;
+	BGSLocalizedString k8;
 };
 void BSFixedStringCS_dtor(void* apThis);
 extern void* BaseFormComponent_vftable[];
 
-void MapMarkerData_dtor(Object* apThis)
+void MapMarkerData_dtor(MapMarkerData* apThis)
 {
 	BSFixedStringCS_dtor(&apThis->k8);
 	apThis->pVtable = BaseFormComponent_vftable;
@@ -101,10 +101,10 @@ bool MapMarkerData_Load(MarkerData* marker, RecordReader* reader)
 
 // @f4 0x1400de950
 namespace ns_MapMarkerData_Copy {
-class Object;
+class MapMarkerData;
 struct Arg1;
 
-class Object
+class MapMarkerData
 {
 
 public:
@@ -129,7 +129,7 @@ struct Arg1
 	unsigned short u12;
 };
 
-void MapMarkerData_Copy(Object* apThis, Arg1* apArg1)
+void MapMarkerData_Copy(MapMarkerData* apThis, Arg1* apArg1)
 {
 	apThis->V6();
 	apThis->u10 = (unsigned char)apArg1->u10;
@@ -225,14 +225,14 @@ void MapMarkerData::SetVisible(bool set)
 
 // @f4 0x1400dea70
 namespace ns_MapMarkerData_GetTravelLoc {
-struct Flags
+struct MapMarkerData
 {
 	char pad00[0x10];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
 };
 
-bool MapMarkerData_GetTravelLoc(const Flags* apThis)
+bool MapMarkerData_GetTravelLoc(const MapMarkerData* apThis)
 {
 	return apThis->ucField;
 }
@@ -262,14 +262,14 @@ void MapMarkerData::SetTravelLoc(bool set)
 
 // @f4 0x1400deaa0
 namespace ns_MapMarkerData_GetHidden {
-struct Flags
+struct MapMarkerData
 {
 	char pad00[0x10];
 	unsigned char ucLow : 2;
 	unsigned char ucField : 1;
 };
 
-bool MapMarkerData_GetHidden(const Flags* apThis)
+bool MapMarkerData_GetHidden(const MapMarkerData* apThis)
 {
 	return apThis->ucField;
 }

@@ -335,24 +335,24 @@ bool BSTScatterTableBase_GetAtImpl_BSPointerHandle_char(LookupTable* tableObj, L
 namespace ns_BGSStoryManagerBranchNode_GetChild {
 // BGSStoryManagerBranchNode_GetChild: returns entry a_index of the pointer array whose data is at +0x48.
 // src: reasoned (name unknown)
-struct Object {
+struct BGSStoryManagerBranchNode {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t pParent;  // 28
+    uint64_t pPrevSibling;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    void**   data;  // 48
+    uint64_t Conditions;  // 40
+    void**   Children_pBuffer;  // 48
 
     void* BGSStoryManagerBranchNode_GetChild(uint32_t a_index);
 };
 
-void* Object::BGSStoryManagerBranchNode_GetChild(uint32_t a_index)
+void* BGSStoryManagerBranchNode::BGSStoryManagerBranchNode_GetChild(uint32_t a_index)
 {
-    return data[a_index];
+    return Children_pBuffer[a_index];
 }
 }   // namespace ns_BGSStoryManagerBranchNode_GetChild
 
@@ -369,18 +369,18 @@ extern "C" BGSStoryManagerTreeForm* BGSStoryManagerTreeForm_GetChild(const BGSSt
 
 // @f4 0x140128b80
 namespace ns_TESDataHandler_GetClearingData {
-struct Object
+struct TESDataHandler
 {
     uint8_t TESDataHandler_GetClearingData() const;
 
     uint8_t unk00[0x100D];
-    uint8_t value; // 0x100D
+    uint8_t bClearingData; // 0x100D
 };
 
 // Returns the field at 0x100D.
-uint8_t Object::TESDataHandler_GetClearingData() const
+uint8_t TESDataHandler::TESDataHandler_GetClearingData() const
 {
-    return value;
+    return bClearingData;
 }
 }   // namespace ns_TESDataHandler_GetClearingData
 
@@ -401,32 +401,32 @@ uint16_t NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_GetEffectiveSiz
 
 // @f4 0x140128ba0
 namespace ns_TESFile_GetFileData {
-struct Obj { char m_pad[1]; };
-Obj* TESFile_GetFileData(Obj* self) { return (Obj*)(self + 0x308); }
+struct TESFile { char m_pad[1]; };
+TESFile* TESFile_GetFileData(TESFile* self) { return (TESFile*)(self + 0x308); }
 }   // namespace ns_TESFile_GetFileData
 
 // @f4 0x140128bb0
 namespace ns_TESFileCollection_GetFileForID {
-struct TESFileCollection_GetFileForID_Struct {
-    uint64_t* unk00;
+struct TESFileCollection {
+    uint64_t* FileA_pBuffer;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t FileA_iSize;
     uint32_t unk14;
-    uint64_t* unk18;
+    uint64_t* SmallFileA_pBuffer;
     uint64_t unk20;
-    uint32_t unk28;
+    uint32_t SmallFileA_iSize;
 };
 
-extern "C" void* TESFileCollection_GetFileForID(TESFileCollection_GetFileForID_Struct* self, uint32_t handle)
+extern "C" void* TESFileCollection_GetFileForID(TESFileCollection* self, uint32_t handle)
 {
     uint32_t high = handle >> 0x18;
     if (high == 0xFE) {
         uint32_t idx = (handle >> 0xC) & 0xFFF;
-        if (idx < self->unk28) {
-            return reinterpret_cast<void*>(self->unk18[idx]);
+        if (idx < self->SmallFileA_iSize) {
+            return reinterpret_cast<void*>(self->SmallFileA_pBuffer[idx]);
         }
-    } else if (high < self->unk10) {
-        return reinterpret_cast<void*>(self->unk00[high]);
+    } else if (high < self->FileA_iSize) {
+        return reinterpret_cast<void*>(self->FileA_pBuffer[high]);
     }
     return nullptr;
 }
@@ -434,13 +434,13 @@ extern "C" void* TESFileCollection_GetFileForID(TESFileCollection_GetFileForID_S
 
 // @f4 0x140128bf0
 namespace ns_TESDataHandler_GetFileList {
-struct Obj { char m_pad[1]; };
-Obj* TESDataHandler_GetFileList(Obj* self) { return (Obj*)((char*)self + 0xfb0); }
+struct TESDataHandler { char m_pad[1]; };
+TESDataHandler* TESDataHandler_GetFileList(TESDataHandler* self) { return (TESDataHandler*)((char*)self + 0xfb0); }
 }   // namespace ns_TESDataHandler_GetFileList
 
 // @f4 0x140128c00
 namespace ns_TESFile_GetFileSize {
-struct C {
+struct TESFile {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -532,12 +532,12 @@ struct C {
     unsigned char pad2b9;
     unsigned char pad2ba;
     unsigned char pad2bb;
-    unsigned int unk2bc;
+    unsigned int m_filesize;
 };
 
-unsigned int TESFile_GetFileSize(C* self)
+unsigned int TESFile_GetFileSize(TESFile* self)
 {
-    return self->unk2bc;
+    return self->m_filesize;
 }
 }   // namespace ns_TESFile_GetFileSize
 
@@ -554,7 +554,7 @@ bool TESActorBaseData_GetFlagBit(LocalS* self, int mask) { return (self->flags &
 
 // @f4 0x140128c20
 namespace ns_TESFile_GetFormCount {
-struct C {
+struct TESFile {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -660,19 +660,19 @@ struct C {
     unsigned char pad329;
     unsigned char pad32a;
     unsigned char pad32b;
-    unsigned int unk32c;
+    unsigned int fileHeaderInfo_iFormCount;
 };
 
-unsigned int TESFile_GetFormCount(C* self)
+unsigned int TESFile_GetFormCount(TESFile* self)
 {
-    return self->unk32c;
+    return self->fileHeaderInfo_iFormCount;
 }
 }   // namespace ns_TESFile_GetFormCount
 
 // @f4 0x140128c30
 namespace ns_TESFile_GetFormData {
-struct Obj { char m_pad[1]; };
-Obj* TESFile_GetFormData(Obj* self) { return (Obj*)((char*)self + 0x29c); }
+struct TESFile { char m_pad[1]; };
+TESFile* TESFile_GetFormData(TESFile* self) { return (TESFile*)((char*)self + 0x29c); }
 }   // namespace ns_TESFile_GetFormData
 
 // @f4 0x140128c40
@@ -688,7 +688,7 @@ uint64_t NiTListBase_DFALL_NiTListItem_TESForm_TESForm_GetHeadPos(Owner* p) { re
 
 // @f4 0x140128c50
 namespace ns_TESFile_GetID {
-struct C {
+struct TESFile {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -774,23 +774,23 @@ struct C {
     long long unk290;
     long long unk298;
     long long unk2a0;
-    unsigned int unk2a8;
+    unsigned int m_currentform_iFormID;
 };
 
-unsigned int TESFile_GetID(C* self)
+unsigned int TESFile_GetID(TESFile* self)
 {
-    return self->unk2a8;
+    return self->m_currentform_iFormID;
 }
 }   // namespace ns_TESFile_GetID
 
 // @f4 0x140128c60
 namespace ns_BGSAddonNode_GetIndex {
-struct Obj {
+struct BGSAddonNode {
     char m_pad[0xa8];
-    int m_value;
+    int iIndex;
 };
 
-int BGSAddonNode_GetIndex(Obj* self) { return self->m_value; }
+int BGSAddonNode_GetIndex(BGSAddonNode* self) { return self->iIndex; }
 }   // namespace ns_BGSAddonNode_GetIndex
 
 // @f4 0x140128c70
@@ -1129,12 +1129,12 @@ extern "C" void NEW_REFR_DATA_HandlePre3D(NEW_REFR_DATA*, TESObjectREFR*)
 
 // @f4 0x140129220
 namespace ns_TESObjectREFR_HasInventoryChanges {
-struct Obj {
+struct TESObjectREFR {
     char m_pad_0x0[0xf8];
-    void* m_value;
+    void* pInventoryList;
 };
 
-bool TESObjectREFR_HasInventoryChanges(Obj* self) { return self->m_value != 0; }
+bool TESObjectREFR_HasInventoryChanges(TESObjectREFR* self) { return self->pInventoryList != 0; }
 }   // namespace ns_TESObjectREFR_HasInventoryChanges
 
 // @f4 0x140129230
@@ -1327,15 +1327,15 @@ unsigned int BSTScatterTableKernel_HashToIndex_Stream(unsigned int* ring, unsign
 namespace ns_BSResource_StreamBase_IncRef {
 extern "C" long _InterlockedCompareExchange(long* destination, long exchange, long comparand);
 
-struct RefCounted
+struct StreamBase
 {
     uint8_t unknown000[0xc];
-    long refCount;
+    long uiFlags;
 };
 
-long BSResource_StreamBase_IncRef(RefCounted* object)
+long BSResource_StreamBase_IncRef(StreamBase* object)
 {
-    long value = object->refCount;
+    long value = object->uiFlags;
     long comparand;
     long newRef;
     long result;
@@ -1343,7 +1343,7 @@ long BSResource_StreamBase_IncRef(RefCounted* object)
     {
         comparand = value;
         newRef = comparand + 0x1000;
-        result = _InterlockedCompareExchange(&object->refCount, newRef, comparand);
+        result = _InterlockedCompareExchange(&object->uiFlags, newRef, comparand);
         value = result;
     } while (result != comparand);
     return newRef & 0xfffff000;
@@ -1484,12 +1484,12 @@ bool NiTListBase_DFALL_NiTListItem_TESForm_TESForm_IsEmpty(Self* self)
 
 // @f4 0x1401297e0
 namespace ns_BaseExtraList_IsExtraListEmpty {
-struct Self {
+struct BaseExtraList {
     long long value;
 };
 
 // src: reasoned — bool test of a qword field at offset 0
-bool BaseExtraList_IsExtraListEmpty(Self* self)
+bool BaseExtraList_IsExtraListEmpty(BaseExtraList* self)
 {
     return self->value == 0;
 }
@@ -1497,18 +1497,18 @@ bool BaseExtraList_IsExtraListEmpty(Self* self)
 
 // @f4 0x1401297f0
 namespace ns_ExtraDataList_IsExtraListEmpty {
-struct Object
+struct ExtraDataList
 {
     bool ExtraDataList_IsExtraListEmpty() const;
 
     uint8_t unk00[0x8];
-    void* value; // 0x08
+    void* ExtraData_pHead; // 0x08
 };
 
 // Compares the field with zero.
-bool Object::ExtraDataList_IsExtraListEmpty() const
+bool ExtraDataList::ExtraDataList_IsExtraListEmpty() const
 {
-    return value == NULL;
+    return ExtraData_pHead == NULL;
 }
 }   // namespace ns_ExtraDataList_IsExtraListEmpty
 
@@ -1518,14 +1518,14 @@ extern "C" {
     int32_t TESFileArray_IndexInArray(void* param);
 }
 
-struct TESFileArray_IsInArray_Param {
+struct TESFileArray {
     uint8_t unk00[8];
-    int32_t targetValue;
+    int32_t uiNumElements;
     uint8_t unk1c[3];
 };
 
-bool TESFileArray_IsInArray(TESFileArray_IsInArray_Param* param) {
-    int32_t target = param->targetValue;
+bool TESFileArray_IsInArray(TESFileArray* param) {
+    int32_t target = param->uiNumElements;
     int32_t result = TESFileArray_IndexInArray(param);
     return (result != target);
 }
@@ -2563,13 +2563,13 @@ BSEventNotifyControl ArchiveClearRegistrationListener::ProcessEvent(const BSReso
 // @f4 0x14012aa10
 namespace ns_BGSStoryManagerBranchNode_QChildCount {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct BGSStoryManagerBranchNode {
     uint8_t unknown0[88];
-    int value;
+    int Children_iSize;
 };
 
 // Reads the value through argument 1.
-int BGSStoryManagerBranchNode_QChildCount(Owner* p) { return p->value; }
+int BGSStoryManagerBranchNode_QChildCount(BGSStoryManagerBranchNode* p) { return p->Children_iSize; }
 }   // namespace ns_BGSStoryManagerBranchNode_QChildCount
 
 // @f4 0x14012aa20
@@ -2948,13 +2948,13 @@ uint32_t BSSystemDir_QSeparator()
 // @f4 0x14012b130
 namespace ns_TESFileCollection_QSmallFileCount {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct TESFileCollection {
     uint8_t unknown0[40];
-    int value;
+    int SmallFileA_iSize;
 };
 
 // Reads the value through argument 1.
-int TESFileCollection_QSmallFileCount(Owner* p) { return p->value; }
+int TESFileCollection_QSmallFileCount(TESFileCollection* p) { return p->SmallFileA_iSize; }
 }   // namespace ns_TESFileCollection_QSmallFileCount
 
 // @f4 0x14012b140
@@ -3000,13 +3000,13 @@ void* BSTScatterTableKernel_QTerminatorAddr_Stream()
 // @f4 0x14012b180
 namespace ns_BSResource_StreamBase_QTotalSize {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct StreamBase {
     uint8_t unknown0[8];
-    int value;
+    int uiTotalSize;
 };
 
 // Reads the value through argument 1.
-int BSResource_StreamBase_QTotalSize(Owner* p) { return p->value; }
+int BSResource_StreamBase_QTotalSize(StreamBase* p) { return p->uiTotalSize; }
 }   // namespace ns_BSResource_StreamBase_QTotalSize
 
 // @f4 0x14012b190
@@ -3170,53 +3170,53 @@ void* BSTScatterTableEntry_QValue_BGSRelationship(UnkObject* self) {
 
 // @f4 0x14012b290
 namespace ns_Actor_QVendorFaction {
-struct Obj {
+struct Actor {
     char m_pad_0x0[0x330];
-    void* m_value;
+    void* pVendorFaction;
 };
 
-void* Actor_QVendorFaction(Obj* self) { return self->m_value; }
+void* Actor_QVendorFaction(Actor* self) { return self->pVendorFaction; }
 }   // namespace ns_Actor_QVendorFaction
 
 // @f4 0x14012b2a0
 namespace ns_TESQuest_QWaitingOnPromote {
-struct Obj {
+struct TESQuest {
     char m_pad_0x0[0x2d0];
-    void* m_value;
+    void* spPromoteTask;
 };
 
-bool TESQuest_QWaitingOnPromote(Obj* self) { return self->m_value != 0; }
+bool TESQuest_QWaitingOnPromote(TESQuest* self) { return self->spPromoteTask != 0; }
 }   // namespace ns_TESQuest_QWaitingOnPromote
 
 // @f4 0x14012b2b0
 namespace ns_TESQuest_QWaitingOnStage {
 // An object with packed flags at +0xf4.  src: reasoned name
-struct Flags {
+struct TESQuest {
     char unknown000[0xf4];
-    uint16_t bits;
+    uint16_t data_usFlags;
 
     uint32_t TESQuest_QWaitingOnStage() const;
 };
 
 // The 1-bit field at bit 7.
-uint32_t Flags::TESQuest_QWaitingOnStage() const
+uint32_t TESQuest::TESQuest_QWaitingOnStage() const
 {
-    return (bits >> 7) & 1;
+    return (data_usFlags >> 7) & 1;
 }
 }   // namespace ns_TESQuest_QWaitingOnStage
 
 // @f4 0x14012b2c0
 namespace ns_BSResource_StreamBase_QWritable {
-struct Record
+struct StreamBase
 {
     unsigned int unk00;
     unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
+    unsigned int uiTotalSize;
+    unsigned int uiFlags;
 };
-unsigned int BSResource_StreamBase_QWritable(const Record* record)
+unsigned int BSResource_StreamBase_QWritable(const StreamBase* record)
 {
-    return record->unk0c & 0x1u;
+    return record->uiFlags & 0x1u;
 }
 }   // namespace ns_BSResource_StreamBase_QWritable
 
@@ -4586,7 +4586,7 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct TESObjectREFR {
     uint8_t unk00[0x100];
 };
 
@@ -4594,7 +4594,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void TESObjectREFR_SetExtra(Cls* self, void** ptr)
+extern "C" void TESObjectREFR_SetExtra(TESObjectREFR* self, void** ptr)
 {
     BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler(reinterpret_cast<uint8_t*>(self) + 0x100);
     RefCounted* obj = static_cast<RefCounted*>(*ptr);

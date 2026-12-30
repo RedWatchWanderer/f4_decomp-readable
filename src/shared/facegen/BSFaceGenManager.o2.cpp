@@ -47,24 +47,24 @@ void BGSCharacterTint_Entries_CopyFrom(TintArray* dst, TintArray* src);
 void* TESNPC_GetTintingTemplate(Actor* actor);
 void BGSCharacterTint_Entries_MakeContiguous(TintArray* dst, void* src);
 
-struct RequestOwner {
+struct BSFaceGenPendingHeadData {
     uint8_t unk00[0x83];
-    bool active;                     // +0x83
+    bool bCustomizationPending;                     // +0x83
 };
 
-struct Request {
+struct PendingCustomizationData {
     Actor* actor;                    // +0x00
     void* unk08;                     // +0x08
-    RequestOwner* owner;             // +0x10
+    BSFaceGenPendingHeadData* owner;             // +0x10
     void (*callback)(void* arg);     // +0x18
     void* callbackArg;               // +0x20
     uint16_t unk28;                  // +0x28
     bool merged;                     // +0x2a
     void* builder;                   // +0x30
-    Request() : actor(0), unk08(0), owner(0), callback(0), callbackArg(0), unk28(0), merged(false), builder(0) {}
+    PendingCustomizationData() : actor(0), unk08(0), owner(0), callback(0), callbackArg(0), unk28(0), merged(false), builder(0) {}
 };
-void BSFaceGenManager_PendingCustomizationData_operator_assign(Request* dst, Request* src);
-void BSFaceGenManager_PendingCustomizationData_dtor(Request* p);
+void BSFaceGenManager_PendingCustomizationData_operator_assign(PendingCustomizationData* dst, PendingCustomizationData* src);
+void BSFaceGenManager_PendingCustomizationData_dtor(PendingCustomizationData* p);
 
 bool BSFaceGenUtils_PollFaceCustomizationLoads(void* builder);
 void BSFaceGenUtils_RenderFaceCustomizationTextures(void* builder, void* target);
@@ -73,36 +73,36 @@ bool BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(Actor* actor, TintArr
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t unk);
 void BSFaceGenUtils_FaceGenData_Reset(void* p);
 
-struct AppearanceManager;
+struct BSFaceGenManager;
 struct ManagerRef {
-    AppearanceManager* manager;
+    BSFaceGenManager* manager;
 };
-bool BSFaceGenManager_lambda_dbaf74d6_operator_call(ManagerRef* ref, Request* request);
+bool BSFaceGenManager_lambda_dbaf74d6_operator_call(ManagerRef* ref, PendingCustomizationData* request);
 
-struct AppearanceManager {
+struct BSFaceGenManager {
     uint8_t unk0000[0x80];
     uint8_t unk0080[0x3130];         // +0x80
-    uint32_t extraCount;             // +0x31b0
+    uint32_t PendingCustomizationOverflowA_Size;             // +0x31b0
     uint32_t unk31b4;
-    Request current;                 // +0x31b8
-    Request next;                    // +0x31f0
+    PendingCustomizationData current;                 // +0x31b8
+    PendingCustomizationData next;                    // +0x31f0
     BSSpinLock lock;                 // +0x3228
     void* target;                    // +0x3230
     uint8_t unk3238[0x240];          // +0x3238
     void* listBuilder;               // +0x3478
-    Actor** actors;                  // +0x3480
+    Actor** CachedNPCsA_pBuffer;                  // +0x3480
     uint8_t unk3488[0x10];
-    int32_t index;                   // +0x3498
-    uint32_t unk349c;
+    int32_t uiCurrentPresetPreloading;                   // +0x3498
+    uint32_t uiPresetPreloadingPivot;
     uint32_t state;                  // +0x34a0
     uint8_t unk34a4[0x55];
     bool isPlayer;                   // +0x34f9
 
     void BSFaceGenManager_UpdatePendingCustomizationTextures();
 };
-bool BSFaceGenManager_HasNextPendingCustomization(AppearanceManager* p);
-void BSFaceGenManager_OnFinishUpdateCustomization(AppearanceManager* p, Request* request);
-int32_t BSFaceGenManager_GetNextPreloadingIndex(AppearanceManager* p, int32_t index);
+bool BSFaceGenManager_HasNextPendingCustomization(BSFaceGenManager* p);
+void BSFaceGenManager_OnFinishUpdateCustomization(BSFaceGenManager* p, PendingCustomizationData* request);
+int32_t BSFaceGenManager_GetNextPreloadingIndex(BSFaceGenManager* p, int32_t index);
 uint32_t BSTCommonStaticMessageQueue_QCount(void* p);
 
 struct ContextSave {
@@ -142,15 +142,15 @@ static inline void GatherTints(TintArray* tints, Actor* actor)
     BGSCharacterTint_Entries_MakeContiguous(tints, TESNPC_GetTintingTemplate(actor));
 }
 
-static inline void CancelRequest(Request* r)
+static inline void CancelRequest(PendingCustomizationData* r)
 {
     if (r->owner)
-        r->owner->active = false;
+        r->owner->bCustomizationPending = false;
     if (r->callback)
         r->callback(r->callbackArg);
 }
 
-void AppearanceManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
+void BSFaceGenManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
 {
     ContextSave context(0x4e);
 
@@ -173,7 +173,7 @@ void AppearanceManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
         ManagerRef ref = { this };
         if (next.actor && next.unk08) {
             BSFaceGenManager_PendingCustomizationData_operator_assign(&current, &next);
-            Request empty;
+            PendingCustomizationData empty;
             BSFaceGenManager_PendingCustomizationData_operator_assign(&next, &empty);
             BSFaceGenManager_PendingCustomizationData_dtor(&empty);
         } else if (!BSFaceGenManager_lambda_dbaf74d6_operator_call(&ref, &current)) {
@@ -181,14 +181,14 @@ void AppearanceManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
         }
         if (current.actor && current.unk08) {
             if (current.merged) {
-                uint32_t extra = extraCount;
+                uint32_t extra = PendingCustomizationOverflowA_Size;
                 for (uint32_t n = BSTCommonStaticMessageQueue_QCount(unk0080) + extra; n; --n) {
                     if (!BSFaceGenManager_lambda_dbaf74d6_operator_call(&ref, &next))
                         break;
                     if (next.actor != current.actor)
                         break;
                     BSFaceGenManager_PendingCustomizationData_operator_assign(&current, &next);
-                    Request empty;
+                    PendingCustomizationData empty;
                     BSFaceGenManager_PendingCustomizationData_operator_assign(&next, &empty);
                     BSFaceGenManager_PendingCustomizationData_dtor(&empty);
                     current.merged = true;
@@ -201,7 +201,7 @@ void AppearanceManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
             if (current.merged) {
                 BSFaceGenUtils_GenerateFaceCustomizationForNPC(current.actor, &tints, 0, 0);
                 BSFaceGenManager_OnFinishUpdateCustomization(this, &current);
-                Request empty;
+                PendingCustomizationData empty;
                 BSFaceGenManager_PendingCustomizationData_operator_assign(&current, &empty);
                 BSFaceGenManager_PendingCustomizationData_dtor(&empty);
             } else if (BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(current.actor, &tints, current.builder, target, 0, false)) {
@@ -209,7 +209,7 @@ void AppearanceManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
                 isPlayer = current.actor == Actor_GetNPC(pPlayer_2);
             } else {
                 CancelRequest(&current);
-                Request empty;
+                PendingCustomizationData empty;
                 BSFaceGenManager_PendingCustomizationData_operator_assign(&current, &empty);
                 BSFaceGenManager_PendingCustomizationData_dtor(&empty);
             }
@@ -230,10 +230,10 @@ void AppearanceManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
             break;
         }
     list:
-        if (index != -1) {
-            index = BSFaceGenManager_GetNextPreloadingIndex(this, index);
-            if (index != -1) {
-                Actor* actor = actors[(uint32_t)index];
+        if (uiCurrentPresetPreloading != -1) {
+            uiCurrentPresetPreloading = BSFaceGenManager_GetNextPreloadingIndex(this, uiCurrentPresetPreloading);
+            if (uiCurrentPresetPreloading != -1) {
+                Actor* actor = CachedNPCsA_pBuffer[(uint32_t)uiCurrentPresetPreloading];
                 TintArray tints;
                 InitTints(&tints);
                 GatherTints(&tints, actor);
@@ -274,7 +274,7 @@ void AppearanceManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
         } else {
             CancelRequest(&current);
         }
-        Request empty;
+        PendingCustomizationData empty;
         BSFaceGenManager_PendingCustomizationData_operator_assign(&current, &empty);
         BSFaceGenManager_PendingCustomizationData_dtor(&empty);
         state = 0;
@@ -318,13 +318,13 @@ struct EntryIterator {
     bool operator!=(BGSCharacterTint::Entry **end) const { return ptr != end; }
 };
 
-struct TintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    TintArray() {
+struct Entries : BSTArrayHeapAllocator, BSTArrayBase {
+    Entries() {
         BSTArrayHeapAllocator_ctor(this);
         BSTArrayBase_ctor(this);
         size = 0;
     }
-    ~TintArray() throw() {
+    ~Entries() throw() {
         if (data) {
             Free();
             size = 0;
@@ -351,19 +351,19 @@ struct TintArray : BSTArrayHeapAllocator, BSTArrayBase {
 class TESNPC {
     char formState[0x300];
 public:
-    TintArray *pTintingEntries;
+    Entries *pTintingEntries;
 };
 class Actor {
     char actorState[0xd00];
 public:
-    TintArray *pTintingEntries;
+    Entries *pTintingEntries;
 };
 
 extern TESNPC *Actor_GetNPC(const Actor *self) throw();
-extern void BGSCharacterTint_Entries_CopyFrom(TintArray *self, TintArray *arEntries) throw();
+extern void BGSCharacterTint_Entries_CopyFrom(Entries *self, Entries *arEntries) throw();
 extern void *TESNPC_GetTintingTemplate(const TESNPC *self) throw();
-extern void BGSCharacterTint_Entries_MakeContiguous(TintArray *self, void *apGroups) throw();
-extern bool BSFaceGenUtils_GenerateFaceCustomizationForNPC(TESNPC &arNPC, const TintArray &arData, BSFaceGenUtils::FaceGenData *apFaceGenData, bool abForceMaxLayers) throw();
+extern void BGSCharacterTint_Entries_MakeContiguous(Entries *self, void *apGroups) throw();
+extern bool BSFaceGenUtils_GenerateFaceCustomizationForNPC(TESNPC &arNPC, const Entries &arData, BSFaceGenUtils::FaceGenData *apFaceGenData, bool abForceMaxLayers) throw();
 
 extern Actor *pPlayer_2;
 extern __declspec(thread) bool BSFaceGenManager_bForceCustomizationIsBlocking;
@@ -405,8 +405,8 @@ private:
 void BSFaceGenManager::UpdateCustomizationTexturesForNPC(TESNPC *apNPC, NiAVObject *ap3D, bool abUpdateBodyTint, bool abInitialize) {
     if (!apNPC || !ap3D)
         return;
-    TintArray tintingArray;
-    TintArray *source = apNPC == Actor_GetNPC(pPlayer_2) ? pPlayer_2->pTintingEntries : apNPC->pTintingEntries;
+    Entries tintingArray;
+    Entries *source = apNPC == Actor_GetNPC(pPlayer_2) ? pPlayer_2->pTintingEntries : apNPC->pTintingEntries;
     if (source)
         BGSCharacterTint_Entries_CopyFrom(&tintingArray, source);
     BGSCharacterTint_Entries_MakeContiguous(&tintingArray, TESNPC_GetTintingTemplate(apNPC));

@@ -363,22 +363,22 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 
 // src: modding community (NiPoint3)
-struct SpherePoint3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 
-    SpherePoint3(const SpherePoint3& other) : x(other.x), y(other.y), z(other.z) {}
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
 };
 
-extern SpherePoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
 // src: modding community (Gamebryo NiSphere: center and radius)
-struct SphereShape {
-    SpherePoint3 center;  // 00
+struct NiSphere {
+    NiPoint3 center;  // 00
     float radius;         // 0C
 
-    SphereShape() : center(NiPoint3_ZERO), radius(0.0f) {}
+    NiSphere() : center(NiPoint3_ZERO), radius(0.0f) {}
 };
 
 // src: RTTI (.?AVNiSphereBV@@); its sphere at +8 (modding community: Gamebryo NiSphereBV)
@@ -396,7 +396,7 @@ public:
     NiSphereBV() {}
     virtual ~NiSphereBV();
 
-    SphereShape sphere;  // 08
+    NiSphere sphere;  // 08
 };
 
 // src: modding community (NiBoundingVolume::Clone, slot 7, here NiSphereBV's) and RTTI. A new sphere volume on the

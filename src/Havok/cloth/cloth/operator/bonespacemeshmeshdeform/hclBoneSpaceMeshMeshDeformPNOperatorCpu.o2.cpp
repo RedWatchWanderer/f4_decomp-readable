@@ -69,11 +69,11 @@ struct HeapArray {
     uint32_t capacity;      // 0x0c
 };
 
-struct LocalOperator {
+struct hclBoneSpaceMeshMeshDeformPNOperator {
     const void* vtable;     // 0x00
     uint8_t unk08[0x90];
-    HeapArray second;   // 0x98
-    HeapArray first;    // 0xa8
+    HeapArray m_localPNs;   // 0x98
+    HeapArray m_localUnpackedPNs;    // 0xa8
 };
 
 extern const char hclBoneSpaceMeshMeshDeformPNOperator_vftable;
@@ -95,11 +95,11 @@ static inline void Release(HeapArray* array, uint32_t stride)
     array->capacity = 0x80000000;
 }
 
-void hclBoneSpaceMeshMeshDeformPNOperator_dtor(LocalOperator* self)
+void hclBoneSpaceMeshMeshDeformPNOperator_dtor(hclBoneSpaceMeshMeshDeformPNOperator* self)
 {
     self->vtable = &hclBoneSpaceMeshMeshDeformPNOperator_vftable;
-    Release(&self->first, 512);
-    Release(&self->second, 384);
+    Release(&self->m_localUnpackedPNs, 512);
+    Release(&self->m_localPNs, 384);
     hclBoneSpaceMeshMeshDeformOperator_dtor((Operator*)self);
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNOperator_dtor

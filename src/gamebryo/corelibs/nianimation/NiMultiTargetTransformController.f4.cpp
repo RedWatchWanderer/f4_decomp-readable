@@ -85,17 +85,17 @@ void* MemoryManager_Allocate(void*, size_t, uint32_t, uint32_t);
 void NiBlendTransformInterpolator_ctor(void*);
 void* NiMalloc_uint64(size_t);
 
-struct BlendTransform
+struct NiBlendTransformInterpolator
 {
     uint64_t mVtable;
-    long mRefCount;
+    long m_uiRefCount;
     uint8_t padC[0x3C];
 
-    BlendTransform()
+    NiBlendTransformInterpolator()
     {
         NiBlendTransformInterpolator_ctor(this);
     }
-    ~BlendTransform() {}
+    ~NiBlendTransformInterpolator() {}
 
     static void* operator new[](size_t aSize)
     {
@@ -110,7 +110,7 @@ struct BlendTransform
 struct NiMultiTargetTransformController
 {
     uint8_t pad0[0x48];
-    BlendTransform* mTransforms;
+    NiBlendTransformInterpolator* mTransforms;
     void** mTargets;
     uint16_t mCount;
 
@@ -123,10 +123,10 @@ void NiMultiTargetTransformController::AllocateStorage(uint16_t usCount)
     mCount = usCount;
     if (usCount != 0)
     {
-        mTransforms = new BlendTransform[usCount];
+        mTransforms = new NiBlendTransformInterpolator[usCount];
         for (uint16_t i = 0; i < usCount; ++i)
         {
-            _InterlockedIncrement(&mTransforms[i].mRefCount);
+            _InterlockedIncrement(&mTransforms[i].m_uiRefCount);
         }
         size_t bytes = (size_t)usCount * 8;
         mTargets = (void**)NiMalloc_uint64(bytes);

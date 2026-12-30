@@ -15,7 +15,7 @@
 
 // @f4 0x140d56b70
 namespace ns_SeenData_ctor {
-struct Object
+struct SeenData
 {
 	void** pVtable;
 	unsigned __int64 u8;
@@ -25,7 +25,7 @@ struct Object
 };
 extern void* SeenData_vftable[];
 
-Object* SeenData_ctor(Object* apThis)
+SeenData* SeenData_ctor(SeenData* apThis)
 {
 	apThis->pVtable = SeenData_vftable;
 	apThis->u8 = 0;
@@ -69,13 +69,13 @@ bool SeenData_IsSeenBitTrue(Bits* object, uint32_t index, uint32_t slot)
 
 // @f4 0x140d56bf0
 namespace ns_SeenData_IsSeenBitTrue_2 {
-struct Bitset {
+struct SeenData {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t words[1];
 };
 
-bool SeenData_IsSeenBitTrue_2(Bitset* bitset, int index)
+bool SeenData_IsSeenBitTrue_2(SeenData* bitset, int index)
 {
     int wordIndex = (int)((uint32_t)index >> 5);
     int bitIndex = (int)(index - ((uint32_t)wordIndex << 5));
@@ -113,7 +113,7 @@ bool SeenData::SetSeenBit(unsigned int aiX, unsigned int aiY, bool abVal)
 
 // @f4 0x140d56c70
 namespace ns_SeenData_SetSeenBit_2 {
-struct Bitset
+struct SeenData
 {
     char pad00[8];
     uint32_t words[1];      // 0x08
@@ -121,7 +121,7 @@ struct Bitset
     bool SeenData_SetSeenBit(uint32_t index, bool value);
 };
 
-bool Bitset::SeenData_SetSeenBit(uint32_t index, bool value)
+bool SeenData::SeenData_SetSeenBit(uint32_t index, bool value)
 {
     uint32_t word = index >> 5;
     uint32_t bit = index - (word << 5);
@@ -284,25 +284,25 @@ void IntSeenData::IntSeenData_dtor()
 
 // @f4 0x140d57190
 namespace ns_IntSeenData_SaveGame {
-struct ByteWriter
+struct BGSSaveFormBuffer
 {
     char pad00[8];
-    uint8_t* data;              // 0x08
-    uint32_t capacity;          // 0x10
-    uint32_t size;              // 0x14
+    uint8_t* Buffer;              // 0x08
+    uint32_t iBufferSize;          // 0x10
+    uint32_t iBufferPosition;              // 0x14
 };
 
-int BGSSaveGameBuffer_StartVariableSizedValue(ByteWriter* writer);
-void BGSSaveGameBuffer_SaveVariableSizedValue_2(ByteWriter* writer, uint32_t count, int marker);
-void BGSSaveGameBuffer_SaveDataEndian(ByteWriter* writer, const void* src, uint32_t elemSize, uint32_t count, int flags);
-void BGSSaveGameBuffer_ExpandBuffer(ByteWriter* writer, uint32_t newCapacity);
+int BGSSaveGameBuffer_StartVariableSizedValue(BGSSaveFormBuffer* writer);
+void BGSSaveGameBuffer_SaveVariableSizedValue_2(BGSSaveFormBuffer* writer, uint32_t count, int marker);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveFormBuffer* writer, const void* src, uint32_t elemSize, uint32_t count, int flags);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* writer, uint32_t newCapacity);
 
 // src: RTTI (class name; virtual slot 1)
 class IntSeenData
 {
 public:
     virtual ~IntSeenData();
-    virtual void SaveGame(ByteWriter* writer);
+    virtual void SaveGame(BGSSaveFormBuffer* writer);
 
     char pad08[0x28 - 0x8];
     uint8_t flag28;             // 0x28
@@ -311,24 +311,24 @@ public:
     IntSeenData* next;          // 0x30
 };
 
-void IntSeenData::SaveGame(ByteWriter* writer)
+void IntSeenData::SaveGame(BGSSaveFormBuffer* writer)
 {
     uint32_t count = 0;
     int marker = BGSSaveGameBuffer_StartVariableSizedValue(writer);
     for (IntSeenData* node = this; node; node = node->next)
     {
         uint8_t value = node->flag28;
-        uint32_t newSize = writer->size + 1;
-        if (newSize > writer->capacity)
+        uint32_t newSize = writer->iBufferPosition + 1;
+        if (newSize > writer->iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-        writer->data[writer->size] = value;
-        writer->size = newSize;
+        writer->Buffer[writer->iBufferPosition] = value;
+        writer->iBufferPosition = newSize;
         value = node->flag29;
-        newSize = writer->size + 1;
-        if (newSize > writer->capacity)
+        newSize = writer->iBufferPosition + 1;
+        if (newSize > writer->iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-        writer->data[writer->size] = value;
-        writer->size = newSize;
+        writer->Buffer[writer->iBufferPosition] = value;
+        writer->iBufferPosition = newSize;
         BGSSaveGameBuffer_SaveDataEndian(writer, &node->pad08, 0x20, 4, 0);
         ++count;
     }
@@ -338,14 +338,14 @@ void IntSeenData::SaveGame(ByteWriter* writer)
 
 // @f4 0x140d573f0
 namespace ns_IntSeenData_scalar_deleting_dtor {
-struct Object;
+struct IntSeenData;
 struct Object2;
 
-struct Object
+struct IntSeenData
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    Object2* m30; // +0x30
+    Object2* pNextSection; // +0x30
 };
 
 struct Object2
@@ -360,12 +360,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* IntSeenData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* IntSeenData_scalar_deleting_dtor(IntSeenData* apArg1, int apArg2)
 {
     apArg1->m0 = IntSeenData_vftable;
-    if (apArg1->m30 != 0)
+    if (apArg1->pNextSection != 0)
     {
-        apArg1->m30->vf0(1);
+        apArg1->pNextSection->vf0(1);
     }
     apArg1->m0 = SeenData_vftable;
     if ((apArg2 & 1) != 0)

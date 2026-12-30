@@ -196,27 +196,27 @@ bool RefrInteraction_operator_eq(Object* object, Object* const& source)
 // @f4 0x140f1c7d0
 namespace ns_RefrInteraction_IsInteractionTarget_BSPointerHandle {
 struct Arg1;
-struct Object;
+struct RefrInteraction;
 
 struct Arg1
 {
 	unsigned int u0;
 };
 
-struct Object
+struct RefrInteraction
 {
 	char pad00[0x14];
-	unsigned int u14;
+	unsigned int hTargetRefr;
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
-unsigned char RefrInteraction_IsInteractionTarget_BSPointerHandle(Object* apThis, Arg1* apArg1)
+unsigned char RefrInteraction_IsInteractionTarget_BSPointerHandle(RefrInteraction* apThis, Arg1* apArg1)
 {
 	unsigned int v0 = apArg1->u0;
 	if (v0 != BSUntypedPointerHandle_21_5_hNull)
 	{
-	if (v0 == apThis->u14)
+	if (v0 == apThis->hTargetRefr)
 	{
 	return 1;
 	}
@@ -449,14 +449,14 @@ void RefrInteraction_Revert(void* obj)
 
 // @f4 0x140f1ca40
 namespace ns_RefrInteraction_GetActor {
-struct Object;
+struct RefrInteraction;
 struct Object2;
 struct Object3;
-struct Object4;
+struct Actor;
 struct Object5;
 struct Object6;
 
-struct Object
+struct RefrInteraction
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -464,7 +464,7 @@ struct Object
 
 struct Object2
 {
-    Object4* m0; // +0x0
+    Actor* m0; // +0x0
 };
 
 struct Object3
@@ -475,7 +475,7 @@ struct Object3
     int m28; // +0x28
 };
 
-struct Object4
+struct Actor
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -498,21 +498,21 @@ struct Object6
 
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*, void*);
 
-bool RefrInteraction_GetActor(Object* apArg1, Object2* apArg2)
+bool RefrInteraction_GetActor(RefrInteraction* apArg1, Object2* apArg2)
 {
     Object3* tmp;
     tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&apArg1->m10, &tmp);
     if ((void*)apArg2->m0 != (void*)tmp)
     {
-        Object4* value3 = apArg2->m0;
+        Actor* value3 = apArg2->m0;
         if (tmp != 0)
         {
             void* value2 = apArg2->m0;
             _InterlockedIncrement((long*)&tmp->m28);
-            value3 = (Object4*)value2;
+            value3 = (Actor*)value2;
         }
-        apArg2->m0 = (Object4*)tmp;
+        apArg2->m0 = (Actor*)tmp;
         if (value3 != 0)
         {
             Object5* sub = (Object5*)&value3->m20;
@@ -1149,50 +1149,50 @@ struct EventSource
 };
 
 
-struct ExtraDataRecords
+struct BaseExtraList
 {
-    ExtraData* head;
-    ExtraData** tail;
-    const uint8_t* presenceBits;
+    ExtraData* pHead;
+    ExtraData** ppTail;
+    const uint8_t* pFlags;
 };
 
 struct ExtraDataList
 {
     uint32_t referenceCount;
-    ExtraDataRecords records;
+    BaseExtraList records;
     ReadWriteLock lock;
 };
 
-struct ObjectReference
+struct TESObjectREFR
 {
     void* formVtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t formRevision;
-    uint8_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     void* referenceCountVtable;
-    uint32_t referenceCount;
+    uint32_t m_uiRefCount;
     void* graphInactiveSink;
     void* animationGraphSink;
     void* inventoryListSink;
     void* animationGraphHolder;
     void* keywordInterface;
     void* actorValueInterface;
-    EventSource actorValueEvents;
-    void* parentCell;
+    EventSource mLock;
+    void* pParentCell;
     float pitch, roll, yaw;
     uint32_t angleAlignment;
     float x, y, z;
     uint32_t locationAlignment;
-    Form* baseForm;
+    Form* data_pObjectReference;
     uint64_t transformAlignment;
-    LoadedReference* loadedData;
-    InventoryList* inventory;
-    ExtraDataList* extraData;
+    LoadedReference* pLoadedData;
+    InventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
 };
 
-bool BaseExtraList_HasExtra(const ExtraDataRecords* records, uint8_t type);
+bool BaseExtraList_HasExtra(const BaseExtraList* records, uint8_t type);
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);
 
@@ -1213,7 +1213,7 @@ struct ExtraDataReadScope
     }
 };
 
-static_assert(offsetof(ObjectReference, extraData) == 0x100, "extra data offset");
+static_assert(offsetof(TESObjectREFR, spExtraList) == 0x100, "extra data offset");
 static_assert(offsetof(ExtraDataList, lock) == 0x20, "extra data lock offset");
 
 
@@ -1238,11 +1238,11 @@ struct ReferenceAttachment
     }
 };
 
-bool TESObjectREFR_GetInteraction(ObjectReference* reference, ReferenceAttachment** attachment);
+bool TESObjectREFR_GetInteraction(TESObjectREFR* reference, ReferenceAttachment** attachment);
 
-void RefrInteraction_Sync(ObjectReference* reference)
+void RefrInteraction_Sync(TESObjectREFR* reference)
 {
-    ExtraDataList* extras = reference->extraData;
+    ExtraDataList* extras = reference->spExtraList;
     ExtraDataReadScope scope;
     scope.Enter(extras->lock);
     const bool present = BaseExtraList_HasExtra(&extras->records, 0xa9);
@@ -1751,14 +1751,14 @@ bool RefrInteraction::CanBeginInteraction(Actor* apInitiator) const throw()
 namespace ns_RefrInteraction_BeginInteractionHelper {
 extern "C" void RefrInteraction_AssignHelper(void* self, bool flag);
 
-struct Cls {
+struct RefrInteraction {
     void** vtable;
 };
 
-extern "C" bool RefrInteraction_BeginInteractionHelper(Cls* self, uint32_t unused, uint8_t flag)
+extern "C" bool RefrInteraction_BeginInteractionHelper(RefrInteraction* self, uint32_t unused, uint8_t flag)
 {
-    typedef uint32_t (__fastcall *Fn88)(Cls*);
-    typedef void (__fastcall *Fn70)(Cls*);
+    typedef uint32_t (__fastcall *Fn88)(RefrInteraction*);
+    typedef void (__fastcall *Fn70)(RefrInteraction*);
     uint32_t result = reinterpret_cast<Fn88>(self->vtable[0x88 / 8])(self);
     if (result != 2) {
         RefrInteraction_AssignHelper(self, true);
@@ -2202,7 +2202,7 @@ struct BSAutoLock
 };
 
 
-struct Owner
+struct ExtraInteraction
 {
     char pad00[0x18];
     char member[8];
@@ -2210,7 +2210,7 @@ struct Owner
 
 void BSTArray_ForEach_lambda_e333792d(void* member, void* arg) throw();
 
-void ExtraInteraction_ForEach_lambda_e333792d(Owner* self, void* arg)
+void ExtraInteraction_ForEach_lambda_e333792d(ExtraInteraction* self, void* arg)
 {
     BSAutoLock guard(&ExtraInteraction_Lock);
     BSTArray_ForEach_lambda_e333792d(self->member, arg);

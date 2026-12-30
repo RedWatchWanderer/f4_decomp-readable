@@ -386,7 +386,7 @@ public:
     hkResult getIntAttribute(const char* name, int& out) const;
 };
 
-class XmlTagfileReader : public hkXmlStreamParser {
+class Reader : public hkXmlStreamParser {
 public:
     hkUint8 m_pad0[0xb8];
     hkDataWorld* m_world;
@@ -394,18 +394,18 @@ public:
     hkResult readClass();
 };
 
-extern "C" void Reader_pushBlock(XmlTagfileReader* self);
-extern "C" const char* Reader_getAttribute(XmlTagfileReader* self, const char* attr);
-extern "C" hkTypeManager::Type* Reader_getType(XmlTagfileReader* self, const char* typeName, const char* className);
-extern "C" hkBool* Reader_getBoolAttribute(XmlTagfileReader* self, hkBool* out, const char* attr, int def);
-extern "C" hkResult* Reader_popBlock(XmlTagfileReader* self, hkResult* out);
+extern "C" void Reader_pushBlock(Reader* self);
+extern "C" const char* Reader_getAttribute(Reader* self, const char* attr);
+extern "C" hkTypeManager::Type* Reader_getType(Reader* self, const char* typeName, const char* className);
+extern "C" hkBool* Reader_getBoolAttribute(Reader* self, hkBool* out, const char* attr, int def);
+extern "C" hkResult* Reader_popBlock(Reader* self, hkResult* out);
 
-static __forceinline hkResult callEnd(XmlTagfileReader* self) {
+static __forceinline hkResult callEnd(Reader* self) {
     hkResult r;
     return *Reader_popBlock(self, &r);
 }
 
-hkResult XmlTagfileReader::readClass() {
+hkResult Reader::readClass() {
     Reader_pushBlock(this);
     const char* name = Reader_getAttribute(this, "name");
     if (!name) {

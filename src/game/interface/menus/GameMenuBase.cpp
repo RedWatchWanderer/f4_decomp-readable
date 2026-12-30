@@ -87,27 +87,27 @@ struct ShaderFXArray {
     BSTArrayBase base;
 };
 
-struct LocalGameMenuBase {
+struct GameMenuBase {
     char pad00[0x58];
     uint32_t uiMenuFlags;
     char pad5C[0x14];
-    ShaderFXArray ShaderFXObjects;
-    void* spFilterHolder;
-    ButtonHintBar* spButtonBar;
+    ShaderFXArray ShaderFXObjectsA;
+    void* pFilterHolder;
+    ButtonHintBar* pButtonHintBar_mc;
 };
 
 // IMenu::IsMenuDisplayEnabled
-bool IMenu_IsMenuDisplayEnabled(const LocalGameMenuBase* apMenu);
+bool IMenu_IsMenuDisplayEnabled(const GameMenuBase* apMenu);
 
-void GameMenuBase_SetUpButtonBar(LocalGameMenuBase* self, BSGFxShaderFXTarget& arParentObject, const char* apButtonBarPath, int aeColorType)
+void GameMenuBase_SetUpButtonBar(GameMenuBase* self, BSGFxShaderFXTarget& arParentObject, const char* apButtonBarPath, int aeColorType)
 {
     self->uiMenuFlags |= 0x40000;
-    BSGFxObject_make_unique_ptr_ButtonHintBar_BSGFxShaderFXTarget_char(self->spButtonBar, arParentObject, apButtonBarPath);
+    BSGFxObject_make_unique_ptr_ButtonHintBar_BSGFxShaderFXTarget_char(self->pButtonHintBar_mc, arParentObject, apButtonBarPath);
     if (aeColorType != 0) {
-        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(self->spButtonBar, aeColorType, real_3f800000);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(self->pButtonHintBar_mc, aeColorType, real_3f800000);
     }
-    BSGFxShaderFXTarget* target = reinterpret_cast<BSGFxShaderFXTarget*>(self->spButtonBar);
-    ShaderFXArray* arr = &self->ShaderFXObjects;
+    BSGFxShaderFXTarget* target = reinterpret_cast<BSGFxShaderFXTarget*>(self->pButtonHintBar_mc);
+    ShaderFXArray* arr = &self->ShaderFXObjectsA;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(arr));
     uint32_t index = arr->base.AddUninitialized(functor, arr->capacity, 8);
     if (index != 0xffffffff) {
@@ -116,8 +116,8 @@ void GameMenuBase_SetUpButtonBar(LocalGameMenuBase* self, BSGFxShaderFXTarget& a
             *slot = target;
         }
     }
-    if (self->spButtonBar != NULL) {
-        ButtonHintBar_SetIsTopButtonBar(self->spButtonBar, (self->uiMenuFlags & 0x80000) > 0 && (self->uiMenuFlags & 0x40) > 0 && IMenu_IsMenuDisplayEnabled(self));
+    if (self->pButtonHintBar_mc != NULL) {
+        ButtonHintBar_SetIsTopButtonBar(self->pButtonHintBar_mc, (self->uiMenuFlags & 0x80000) > 0 && (self->uiMenuFlags & 0x40) > 0 && IMenu_IsMenuDisplayEnabled(self));
     }
 }
 }   // namespace ns_GameMenuBase_SetUpButtonBar
@@ -128,15 +128,15 @@ extern "C" void BSFixedString_operator_assign(void* self, void* other);
 extern "C" void BSFixedString_ctor_2(void* self);
 extern "C" void SendHUDMessage_PushHudMode(void* self);
 
-struct Cls {
+struct GameMenuBase {
     uint8_t unk00[0x58];
     uint8_t flags58;
     uint8_t unk59[0x77];
     uint8_t unkD0[8];
-    uint8_t initialized;
+    uint8_t MenuHUDMode_hasValue;
 };
 
-extern "C" void GameMenuBase_SetMenuHUDMode(Cls* self, void* other)
+extern "C" void GameMenuBase_SetMenuHUDMode(GameMenuBase* self, void* other)
 {
     uint8_t* sub = self->unkD0;
     if (sub[8] != 0) {
@@ -355,25 +355,25 @@ extern "C" void IMenu_UpdateFlag(void* self, uint32_t flags, uint8_t arg);
 extern "C" bool IMenu_IsMenuDisplayEnabled(void* self);
 extern "C" void ButtonHintBar_SetIsTopButtonBar(void* self, bool flag);
 
-struct Cls {
+struct GameMenuBase {
     uint8_t unk00[0x58];
-    uint32_t unk58;
+    uint32_t uiMenuFlags;
     uint8_t unk5c[0x34];
-    void* unk90;
+    void* pButtonHintBar_mc;
 };
 
-extern "C" void GameMenuBase_SetIsTopButtonBar(Cls* self, uint8_t arg)
+extern "C" void GameMenuBase_SetIsTopButtonBar(GameMenuBase* self, uint8_t arg)
 {
     IMenu_UpdateFlag(self, 0x80000U, arg);
-    if (self->unk90 == nullptr) {
+    if (self->pButtonHintBar_mc == nullptr) {
         return;
     }
-    uint32_t eax = self->unk58;
+    uint32_t eax = self->uiMenuFlags;
     if ((eax & 0x80000U) > 0 && (eax & 0x40U) > 0 && IMenu_IsMenuDisplayEnabled(self)) {
-        ButtonHintBar_SetIsTopButtonBar(self->unk90, true);
+        ButtonHintBar_SetIsTopButtonBar(self->pButtonHintBar_mc, true);
         return;
     }
-    ButtonHintBar_SetIsTopButtonBar(self->unk90, false);
+    ButtonHintBar_SetIsTopButtonBar(self->pButtonHintBar_mc, false);
 }
 }   // namespace ns_GameMenuBase_SetIsTopButtonBar
 
@@ -407,26 +407,26 @@ void GameMenuBase::OnMenuDisplayStateChanged()
 
 // @f4 0x140b32b20
 namespace ns_GameMenuBase_UpdateButtonBarVisibility {
-struct Object {
+struct GameMenuBase {
     uint8_t unknown000[0x58];
-    uint32_t flags;
+    uint32_t uiMenuFlags;
     uint8_t unknown05c[0x34];
-    void* target;
+    void* pButtonHintBar_mc;
 };
 
 uint8_t IMenu_IsMenuDisplayEnabled();
 void ButtonHintBar_SetIsTopButtonBar(void* target, uint8_t value);
 
-void GameMenuBase_UpdateButtonBarVisibility(Object* object)
+void GameMenuBase_UpdateButtonBarVisibility(GameMenuBase* object)
 {
-    if (object->target == NULL)
+    if (object->pButtonHintBar_mc == NULL)
         return;
 
-    uint32_t flags = object->flags;
+    uint32_t flags = object->uiMenuFlags;
     if ((flags & 0x80000) > 0 && (flags & 0x40) > 0 && IMenu_IsMenuDisplayEnabled())
-        ButtonHintBar_SetIsTopButtonBar(object->target, 1);
+        ButtonHintBar_SetIsTopButtonBar(object->pButtonHintBar_mc, 1);
     else
-        ButtonHintBar_SetIsTopButtonBar(object->target, 0);
+        ButtonHintBar_SetIsTopButtonBar(object->pButtonHintBar_mc, 0);
 }
 }   // namespace ns_GameMenuBase_UpdateButtonBarVisibility
 
@@ -620,13 +620,13 @@ extern "C" void GameMenuBase_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct GameMenuBase
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *GameMenuBase_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::GameMenuBase_scalar_deleting_dtor(unsigned int flag)
+void *GameMenuBase::GameMenuBase_scalar_deleting_dtor(unsigned int flag)
 {
     GameMenuBase_dtor(this);
 

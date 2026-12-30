@@ -584,13 +584,13 @@ struct ListenerArray {
 
 
 };
-struct ListenerGroup {
+struct HUDMenu {
     unsigned char groupState[0xf0];
     ListenerArray listeners;
     void HUDMenu_UpdateHUD();
 };
 
-void ListenerGroup::HUDMenu_UpdateHUD()
+void HUDMenu::HUDMenu_UpdateHUD()
 {
     PowerArmorGeometry_UpdatePowerArmorHUD(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry);
     const uint32_t count = listeners.count;
@@ -647,21 +647,21 @@ struct ColorUpdateEventSource {
     uint8_t pad00[0x10];
 };
 
-class HUDMenu_2790b0;
+class HUDMenu;
 
-extern void HUDMenu_OnHUDMessage_SetMode(HUDMenu_2790b0* thisPtr, const HUDData& arHUDData);
+extern void HUDMenu_OnHUDMessage_SetMode(HUDMenu* thisPtr, const HUDData& arHUDData);
 extern const HUDModeType& HUDMode_QPowerArmor();
 extern ColorUpdateEventSource* BSTGlobalEvent_EventSource_ColorUpdateEvent_ctor(void* a1, void* a2);
 extern void BSTEventSource_ColorUpdateEvent_Notify(ColorUpdateEventSource* source, const ColorUpdateEvent& event);
 extern void* Interface3D_Renderer_GetByName(const BSFixedString& name);
 
-class HUDMenu_2790b0 {
+class HUDMenu {
 public:
     bool OnHUDMessage(const HUDData& arHUDData);
 };
 
 // src: PC_PDB_2019 0x1412790b0
-bool HUDMenu_2790b0::OnHUDMessage(const HUDData& arHUDData)
+bool HUDMenu::OnHUDMessage(const HUDData& arHUDData)
 {
     void* messageType = arHUDData.base.MessageType;
 
@@ -743,7 +743,7 @@ struct ListenerArray
     uint32_t size;
 };
 
-struct ListenerOwner
+struct HUDMenu
 {
     bool HUDMenu_CheckHudMode(Listener* const& listener) const;
 
@@ -754,7 +754,7 @@ struct ListenerOwner
     }
 };
 
-bool ListenerOwner::HUDMenu_CheckHudMode(Listener* const& listener) const
+bool HUDMenu::HUDMenu_CheckHudMode(Listener* const& listener) const
 {
     const uint32_t count = Listeners().size;
     uint32_t match = UINT32_MAX;
@@ -827,40 +827,40 @@ struct Buffer
     uint64_t unk08;
 };
 
-struct Owner
+struct HUDMenu
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pFilterHolder;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
-    SmallArray array;
-    Buffer buffer;
+    SmallArray HUDObjectsA;
+    Buffer HUDModesA;
 };
 
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
@@ -877,13 +877,13 @@ extern "C" void* BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(void* 
 extern "C" void BSTEventSource_PickRefStateChangedEvent_Notify(void* sink, uint16_t* flags);
 
 // src: PC_PDB_2019 0x141279770
-void HUDMenu_OnHUDModeChanged(Owner* self)
+void HUDMenu_OnHUDModeChanged(HUDMenu* self)
 {
-    Buffer* buffer = &self->buffer;
+    Buffer* buffer = &self->HUDModesA;
     HUDModes_OnHUDModesChanged(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry + 0x140, buffer);
 
-    Node** it = self->array.begin();
-    Node** end = self->array.end();
+    Node** it = self->HUDObjectsA.begin();
+    Node** end = self->HUDObjectsA.end();
     for (; it != end; ++it)
         (*it)->unk28(buffer);
 
@@ -1527,7 +1527,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
 // @f4 0x14127aa80
 namespace ns_PowerArmorGeometry_GetPowerArmorShouldBeVisible {
 class Type;
-struct Object;
+struct PowerArmorGeometry;
 
 class Type
 {
@@ -1681,16 +1681,16 @@ public:
 	virtual unsigned __int64 V145();
 };
 
-struct Object
+struct PowerArmorGeometry
 {
 	char pad00[0x15c];
-	unsigned char u15c;
+	unsigned char ValidHUDModes_bCanBeVisible;
 };
 
 extern Type* pPlayer_2;
 unsigned __int64 PowerArmor_GetPowerArmorRace();
 
-unsigned char PowerArmorGeometry_GetPowerArmorShouldBeVisible(Object* apThis)
+unsigned char PowerArmorGeometry_GetPowerArmorShouldBeVisible(PowerArmorGeometry* apThis)
 {
 	unsigned __int64 r0 = pPlayer_2->V145();
 	unsigned __int64 v0 = r0;
@@ -1698,7 +1698,7 @@ unsigned char PowerArmorGeometry_GetPowerArmorShouldBeVisible(Object* apThis)
 	unsigned __int64 v1 = powerArmorRace;
 	if (v0 == v1)
 	{
-	if (apThis->u15c)
+	if (apThis->ValidHUDModes_bCanBeVisible)
 	{
 	return 1;
 	}
@@ -1709,7 +1709,7 @@ unsigned char PowerArmorGeometry_GetPowerArmorShouldBeVisible(Object* apThis)
 
 // @f4 0x14127aae0
 namespace ns_PowerArmorGeometry_ShowPipboyPAGeometry {
-struct RefCountedObject
+struct BSAnimationGraphManager
 {
     virtual void Delete(uint32_t flags);
     volatile long references;
@@ -1717,11 +1717,11 @@ struct RefCountedObject
 
 struct ObjectReference
 {
-    RefCountedObject* object;
+    BSAnimationGraphManager* object;
 
     void Release()
     {
-        RefCountedObject* target = object;
+        BSAnimationGraphManager* target = object;
         if (target && !_InterlockedDecrement(&target->references))
             target->Delete(1);
     }
@@ -1752,7 +1752,7 @@ struct RenderController
     }
 };
 
-struct RenderView : QueryObject
+struct PowerArmorGeometry : QueryObject
 {
     RenderState* GetState()
     {
@@ -1775,9 +1775,9 @@ struct ViewService
 
 extern ViewService* pPlayer_2;
 void ImageSpaceModifierInstanceForm_Trigger(RenderState* state, float scale, void* options);
-void BSAnimationGraphManager_AddDependentManager(RefCountedObject* service, ObjectReference* view, bool enabled);
+void BSAnimationGraphManager_AddDependentManager(BSAnimationGraphManager* service, ObjectReference* view, bool enabled);
 
-void PowerArmorGeometry_ShowPipboyPAGeometry(RenderView* view)
+void PowerArmorGeometry_ShowPipboyPAGeometry(PowerArmorGeometry* view)
 {
     if (RenderController* controller = view->GetController())
         controller->SetEnabled(false);
@@ -1795,15 +1795,15 @@ void PowerArmorGeometry_ShowPipboyPAGeometry(RenderView* view)
 
 // @f4 0x14127abb0
 namespace ns_PowerArmorGeometry_HidePipboyPAGeometry {
-class Object;
-class Type1_f0;
+class PowerArmorGeometry;
+class NiNode;
 struct Type;
 struct Local10;
 class Type4_0;
 struct Local8;
 class Type6_0;
 
-class Object
+class PowerArmorGeometry
 {
 
 public:
@@ -1813,12 +1813,12 @@ public:
 	virtual void V3();
 	virtual unsigned char V4(void*);
 	char pad08[0xd8];
-	unsigned __int64 ue0;
+	unsigned __int64 pPAPipboyEffect;
 	char pade8[0x8];
-	Type1_f0* pf0;
+	NiNode* spPipboyPAGlass;
 };
 
-class Type1_f0
+class NiNode
 {
 
 public:
@@ -1916,16 +1916,16 @@ extern Type* pPlayer_2;
 void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(unsigned __int64);
 void BSAnimationGraphManager_RemoveDependentManager(Type4_0*, void*);
 
-void PowerArmorGeometry_HidePipboyPAGeometry(Object* apThis)
+void PowerArmorGeometry_HidePipboyPAGeometry(PowerArmorGeometry* apThis)
 {
 	Local8 kLocal8;
 	Local10 kLocal10;
-	Type1_f0* pf02 = (Type1_f0*)apThis->pf0;
+	NiNode* pf02 = (NiNode*)apThis->spPipboyPAGlass;
 	if (pf02)
 	{
 	pf02->V45(1);
 	}
-	ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(apThis->ue0);
+	ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(apThis->pPAPipboyEffect);
 	kLocal10.p0 = 0;
 	kLocal8.p0 = 0;
 	unsigned char r2 = pPlayer_2->k48.V4(&kLocal10);
@@ -1958,8 +1958,8 @@ void PowerArmorGeometry_HidePipboyPAGeometry(Object* apThis)
 
 // @f4 0x14127ac70
 namespace ns_PowerArmorGeometry_GetPipboyPAGeometry {
-struct Obj { char m_pad[1]; };
-Obj* PowerArmorGeometry_GetPipboyPAGeometry(Obj* self) { return (Obj*)((char*)self + 0xf0); }
+struct PowerArmorGeometry { char m_pad[1]; };
+PowerArmorGeometry* PowerArmorGeometry_GetPipboyPAGeometry(PowerArmorGeometry* self) { return (PowerArmorGeometry*)((char*)self + 0xf0); }
 }   // namespace ns_PowerArmorGeometry_GetPipboyPAGeometry
 
 // @f4 0x14127ac80
@@ -2208,27 +2208,27 @@ void* Interface3D_Renderer_GetByName(Object* o);
 void* Interface3D_Renderer_Create(Object* o, uint32_t id, float f, uint32_t flags);
 void Interface3D_Renderer_Disable(void* p);
 
-struct Menu
+struct PowerArmorGeometry
 {
     char pad00[0xe8];
-    void* member_e8;                    // 0xe8
+    void* spPADashDials;                    // 0xe8
     char pad_f0[0x110 - 0xf0];
     Widget* widget110;        // 0x110
     Widget* widget118;        // 0x118
     char pad120[0x168 - 0x120];
     Widget* widget168;        // 0x168
     char pad170[3];
-    uint8_t flag173;                    // 0x173
-    uint8_t flag174;                    // 0x174
+    uint8_t bQueueInit;                    // 0x173
+    uint8_t bPrevIsFirstPerson;                    // 0x174
 
     void PowerArmorGeometry_HidePowerArmorGeometry();
 };
 
-void Menu::PowerArmorGeometry_HidePowerArmorGeometry()
+void PowerArmorGeometry::PowerArmorGeometry_HidePowerArmorGeometry()
 {
-    if (!flag173 && member_e8)
+    if (!bQueueInit && spPADashDials)
     {
-        flag174 = 0;
+        bPrevIsFirstPerson = 0;
         if (widget110)
             widget110->SetVisible(true);
         if (widget118)
@@ -2477,7 +2477,7 @@ struct PowerArmorLightSink
     const RuntimeVTable* dispatch;
 };
 
-struct DisplayObject {};
+struct BSGFxDisplayObject {};
 struct PowerArmorLightEventSource {};
 
 struct PowerArmorHud
@@ -2487,22 +2487,22 @@ struct PowerArmorHud
     PowerArmorLightEventSource powerLightEvents;
 };
 
-struct LowBatteryWarningText
+struct HUDPowerArmorLowBatterWarningText
 {
     const RuntimeVTable* dispatch;
     std::aligned_storage<0x48, 8>::type textData;
     const RuntimeVTable* navigationDispatch;
     std::aligned_storage<0xa0, 8>::type navigationData;
     PowerArmorLightSink lightSink;
-    DisplayObject warningDisplay;
+    BSGFxDisplayObject WarningText_mc;
 };
 
 extern PowerArmorHud* BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
 void BSTEventSource_PowerArmorLightData_UnregisterSink(PowerArmorLightEventSource* source, PowerArmorLightSink* sink);
-void BSGFxDisplayObject_dtor(DisplayObject* display);
-void HUDComponentBase_dtor(LowBatteryWarningText* warning);
+void BSGFxDisplayObject_dtor(BSGFxDisplayObject* display);
+void HUDComponentBase_dtor(HUDPowerArmorLowBatterWarningText* warning);
 
-void HUDPowerArmorLowBatterWarningText_dtor(LowBatteryWarningText* warning)
+void HUDPowerArmorLowBatterWarningText_dtor(HUDPowerArmorLowBatterWarningText* warning)
 {
     warning->dispatch = &HUDPowerArmorLowBatterWarningText_vftable_BSGFxDisplayObject;
     warning->navigationDispatch = &HUDPowerArmorLowBatterWarningText_vftable_BSTEventSink;
@@ -2511,7 +2511,7 @@ void HUDPowerArmorLowBatterWarningText_dtor(LowBatteryWarningText* warning)
     if (BSTSingletonSDMBase_pinstanceS_PowerArmorLightData)
         BSTEventSource_PowerArmorLightData_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_PowerArmorLightData->powerLightEvents, &warning->lightSink);
 
-    BSGFxDisplayObject_dtor(&warning->warningDisplay);
+    BSGFxDisplayObject_dtor(&warning->WarningText_mc);
     warning->lightSink.dispatch = &BSTEventSink_PowerArmorLightData_vftable;
     HUDComponentBase_dtor(warning);
 }
@@ -2558,7 +2558,7 @@ void HUDPowerArmorLowBatterWarningText::UpdateDisplayObject()
 
 // @f4 0x14127c640
 namespace ns_HUDPowerArmorLowBatterWarningText_ProcessEvent {
-struct Object
+struct HUDPowerArmorLowBatterWarningText
 {
     uint32_t HUDPowerArmorLowBatterWarningText_ProcessEvent(const bool* value);
 
@@ -2567,7 +2567,7 @@ struct Object
 };
 
 // Sets the flag from the value; always returns 0.
-uint32_t Object::HUDPowerArmorLowBatterWarningText_ProcessEvent(const bool* value)
+uint32_t HUDPowerArmorLowBatterWarningText::HUDPowerArmorLowBatterWarningText_ProcessEvent(const bool* value)
 {
     flag = *value;
     return 0;
@@ -2576,23 +2576,23 @@ uint32_t Object::HUDPowerArmorLowBatterWarningText_ProcessEvent(const bool* valu
 
 // @f4 0x14127c650
 namespace ns_HUDStealthMeter_ctor {
-struct Object
+struct HUDStealthMeter
 {
 	void** pVtable;
 	char pad08[0x48];
 	void** pVtable50;
 	char pad58[0xa0];
-	unsigned int uf8;
+	unsigned int LastTextCRC;
 };
 extern void* HUDStealthMeter_vftable_BSGFxDisplayObject[];
-void FlashStealth_ctor(Object* apThis);
+void FlashStealth_ctor(HUDStealthMeter* apThis);
 extern void* HUDStealthMeter_vftable_BSTEventSink[];
 
-Object* HUDStealthMeter_ctor(Object* apThis)
+HUDStealthMeter* HUDStealthMeter_ctor(HUDStealthMeter* apThis)
 {
 	FlashStealth_ctor(apThis);
 	apThis->pVtable = HUDStealthMeter_vftable_BSGFxDisplayObject;
-	apThis->uf8 = 0;
+	apThis->LastTextCRC = 0;
 	apThis->pVtable50 = HUDStealthMeter_vftable_BSTEventSink;
 	return apThis;
 }
@@ -2832,70 +2832,70 @@ struct Member110
 	char data[0x8];
 };
 
-struct Object
+struct DirectionalHitIndicators
 {
 	void** pVtable;
 	char pad08[0x48];
 	void** pVtable50;
 	char pad58[0xb8];
-	Member110 k110;
+	Member110 CurrentDirectionalHitIndicatorResultEvent;
 };
-void FlashDirectionalHitIndicators_ctor(Object* apThis);
+void FlashDirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis);
 extern void* DirectionalHitIndicators_vftable_BSGFxDisplayObject[];
 extern void* DirectionalHitIndicators_vftable_BSTEventSink[];
 void BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor(void* apThis);
 
-Object* DirectionalHitIndicators_ctor(Object* apThis)
+DirectionalHitIndicators* DirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis)
 {
 	FlashDirectionalHitIndicators_ctor(apThis);
 	apThis->pVtable = DirectionalHitIndicators_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = DirectionalHitIndicators_vftable_BSTEventSink;
-	BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor(&apThis->k110);
+	BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor(&apThis->CurrentDirectionalHitIndicatorResultEvent);
 	return apThis;
 }
 }   // namespace ns_DirectionalHitIndicators_ctor
 
 // @f4 0x14127cd30
 namespace ns_HUDFlashLightWidget_ctor {
-struct Object;
+struct HUDFlashLightWidget;
 
 struct Memberf8_Object
 {
 	char data[0x8];
 };
 
-struct Object
+struct HUDFlashLightWidget
 {
 	void** pVtable;
 	char pad08[0x48];
 	void** pVtable50;
 	char pad58[0xa0];
-	Memberf8_Object kf8;
+	Memberf8_Object ShowPipboyLightIndicator;
 };
 
 extern void* HUDFlashLightWidget_vftable_BSGFxDisplayObject[];
 extern void* HUDFlashLightWidget_vftable_BSTEventSink[];
 unsigned __int64 nsHUDModes_QFlashLightWidgetModesA();
-void HUDComponentBase_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64);
+void HUDComponentBase_ctor(HUDFlashLightWidget*, unsigned __int64, unsigned __int64, unsigned __int64);
 void BSTValueEventSink_PipboyLightEvent_ctor(void*);
 
-Object* HUDFlashLightWidget_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+HUDFlashLightWidget* HUDFlashLightWidget_ctor(HUDFlashLightWidget* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	unsigned __int64 flashLightWidgetModesA = nsHUDModes_QFlashLightWidgetModesA();
 	unsigned __int64 v0 = flashLightWidgetModesA;
 	HUDComponentBase_ctor(apThis, auiArg1, auiArg2, v0);
 	apThis->pVtable = HUDFlashLightWidget_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDFlashLightWidget_vftable_BSTEventSink;
-	BSTValueEventSink_PipboyLightEvent_ctor(&apThis->kf8);
+	BSTValueEventSink_PipboyLightEvent_ctor(&apThis->ShowPipboyLightIndicator);
 	return apThis;
 }
 }   // namespace ns_HUDFlashLightWidget_ctor
 
 // @f4 0x14127cda0
 namespace ns_HUDFlashLightWidget_UpdateDisplayObject {
-struct EventLock
+struct BSSpinLock
 {
-    long ownerThread;
+    long OwningThread;
     volatile long depth;
 
     void Unlock()
@@ -2904,7 +2904,7 @@ struct EventLock
         const long remaining = held - 1;
         if (remaining == 0)
         {
-            ownerThread = remaining;
+            OwningThread = remaining;
             _mm_mfence();
             _InterlockedCompareExchange(&depth, remaining, held);
         }
@@ -2915,13 +2915,13 @@ struct EventLock
     }
 };
 
-void BSSpinLock_Lock(EventLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
 struct LockScope
 {
-    EventLock* lock;
+    BSSpinLock* lock;
 
-    void Enter(EventLock* stateLock)
+    void Enter(BSSpinLock* stateLock)
     {
         lock = stateLock;
         BSSpinLock_Lock(lock, 0);
@@ -2954,7 +2954,7 @@ struct HUDPerkVaultBoy
     uint8_t menuState[0x100];
     OptionalFlag visibility;
     bool visibilityChanged;
-    EventLock lock;
+    BSSpinLock lock;
 
     void HUDFlashLightWidget_UpdateDisplayObject();
 };
@@ -4124,32 +4124,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -4158,7 +4158,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_FlashVaultBoyCondition(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_FlashVaultBoyCondition(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_FlashVaultBoyCondition(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4211,7 +4211,7 @@ public:
     void* Data() { return (capacity & 0x80000000) ? &data : data; }
 };
 
-struct HitIndicatorParent {
+struct BSGFxShaderFXTarget {
     char field_00[8];
     char field_08[1];
 };
@@ -4233,24 +4233,24 @@ struct ActiveArray {
     BSTArrayBase base;
 };
 
-struct HitIndicatorOwner {
+struct HUDMenu {
     char field_00[0x70];
-    ActiveArray active;
-    HitIndicatorParent* parent;
+    ActiveArray ShaderFXObjectsA;
+    BSGFxShaderFXTarget* pFilterHolder;
     char field_90[0x60];
-    IndicatorArray indicators;
+    IndicatorArray HUDObjectsA;
 };
 
-void HUDMenu_AddHUDObject_HUDActionPointMeter(HitIndicatorOwner* owner, void* arg)
+void HUDMenu_AddHUDObject_HUDActionPointMeter(HUDMenu* owner, void* arg)
 {
-    void* parentField = owner->parent->field_08;
+    void* parentField = owner->pFilterHolder->field_08;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x4e0, 0, false);
     HitIndicator* indicator = memory ? HUDActionPointMeter_ctor(memory, parentField, arg) : 0;
 
-    IndicatorArray& list = owner->indicators;
+    IndicatorArray& list = owner->HUDObjectsA;
     uint32_t index = list.base.AddUninitialized(BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256> >(&list.allocator), list.allocator.capacity & 0x7fffffff, 8);
     HitIndicator** slot = &static_cast<HitIndicator**>(list.allocator.Data())[index];
     if (slot) {
@@ -4260,7 +4260,7 @@ void HUDMenu_AddHUDObject_HUDActionPointMeter(HitIndicatorOwner* owner, void* ar
     }
     HitIndicator* last = static_cast<HitIndicator**>(list.allocator.Data())[list.base.size - 1];
 
-    ActiveArray& active = owner->active;
+    ActiveArray& active = owner->ShaderFXObjectsA;
     uint32_t activeIndex = active.base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&active.allocator), active.allocator.capacity, 8);
     if (activeIndex != 0xFFFFFFFF) {
         HitIndicator** activeSlot = &static_cast<HitIndicator**>(active.allocator.data)[activeIndex];
@@ -4308,32 +4308,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -4342,7 +4342,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDActiveEffectsDisplay(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDActiveEffectsDisplay(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDActiveEffectsDisplay(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4413,32 +4413,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -4447,7 +4447,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDAmmoCounter(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDAmmoCounter(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDAmmoCounter(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4518,32 +4518,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -4552,7 +4552,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDCompass(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDCompass(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDCompass(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4623,32 +4623,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -4657,7 +4657,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDCriticalMeter(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDCriticalMeter(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDCriticalMeter(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4728,32 +4728,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -4762,7 +4762,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDCrosshair(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDCrosshair(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDCrosshair(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4833,32 +4833,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -4867,7 +4867,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDEnemyHealthMeter(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDEnemyHealthMeter(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDEnemyHealthMeter(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4938,32 +4938,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -4972,7 +4972,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDExperienceMeter(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDExperienceMeter(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDExperienceMeter(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5043,32 +5043,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -5077,7 +5077,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDExplosiveAmmoCounter(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDExplosiveAmmoCounter(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDExplosiveAmmoCounter(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5148,32 +5148,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -5182,7 +5182,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDFatigueWarning(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDFatigueWarning(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDFatigueWarning(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5232,9 +5232,9 @@ struct InitParams {
     uint8_t unk00;
 };
 
-struct HudValueHolder {
+struct BSGFxShaderFXTarget {
     uint64_t unk00;
-    uint64_t value;
+    uint64_t pObjectInterface;
 };
 
 struct Widget {
@@ -5291,7 +5291,7 @@ class HUDMenu {
 public:
     uint8_t m_00[0x70];
     HeapArray m_HUDObjects;          // +0x70
-    HudValueHolder* m_pValue;        // +0x88
+    BSGFxShaderFXTarget* m_pValue;        // +0x88
     uint8_t m_90[0x60];
     SmallArray m_HUDObjects2;        // +0xf0
 };
@@ -5302,7 +5302,7 @@ class HUDFlashLightWidget;
 template <class T>
 void HUDMenu::AddHUDObject(char const* apMemberName)
 {
-    uint64_t* pValue = &m_pValue->value;
+    uint64_t* pValue = &m_pValue->pObjectInterface;
     const char* objectName = apMemberName;
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -5390,32 +5390,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -5424,7 +5424,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDFloatingQuestMarkers(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDFloatingQuestMarkers(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDFloatingQuestMarkers(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5495,32 +5495,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -5529,7 +5529,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDMessages(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDMessages(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDMessages(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5600,32 +5600,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -5634,7 +5634,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDObjectiveUpdates(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDObjectiveUpdates(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDObjectiveUpdates(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5705,32 +5705,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -5739,7 +5739,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDPerkVaultBoy(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDPerkVaultBoy(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDPerkVaultBoy(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5810,32 +5810,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -5844,7 +5844,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDPlayerHealthMeter(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDPlayerHealthMeter(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDPlayerHealthMeter(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5915,32 +5915,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -5949,7 +5949,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDPowerArmorLowBatterWarningText(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDPowerArmorLowBatterWarningText(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDPowerArmorLowBatterWarningText(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6020,32 +6020,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -6054,7 +6054,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDQuestUpdates(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDQuestUpdates(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDQuestUpdates(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6125,32 +6125,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -6159,7 +6159,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDQuestVaultBoy(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDQuestVaultBoy(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDQuestVaultBoy(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6230,32 +6230,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -6264,7 +6264,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDQuickContainer(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDQuickContainer(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDQuickContainer(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6335,32 +6335,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -6369,7 +6369,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDRadiationMeter(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDRadiationMeter(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDRadiationMeter(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6440,32 +6440,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -6474,7 +6474,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDRollover(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDRollover(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDRollover(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6545,32 +6545,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -6579,7 +6579,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDSubtitleText(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDSubtitleText(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDSubtitleText(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6650,32 +6650,32 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct ContainerObj {
+struct HUDMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<ItemBase*> arr70;
     OwnerObj* owner;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -6684,7 +6684,7 @@ struct ContainerObj {
     void HUDMenu_AddHUDObject_HUDTutorialText(void* arg); // src: reasoned name (BSTSmallArray/BSTArray item append)
 };
 
-void ContainerObj::HUDMenu_AddHUDObject_HUDTutorialText(void* arg) {
+void HUDMenu::HUDMenu_AddHUDObject_HUDTutorialText(void* arg) {
     void* ownerSub = &owner->sub;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7882,7 +7882,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -7895,7 +7895,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_PowerArmorLightData_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -7937,7 +7937,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -7950,7 +7950,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_RequestHUDModesEvent_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -9057,20 +9057,20 @@ struct Member110
 	char data[0x8];
 };
 
-struct Object
+struct DirectionalHitIndicators
 {
 	char pad00[0xf8];
-	Memberf8 kf8;
-	Member110 k110;
+	Memberf8 DirectionalHitIndicatorsA;
+	Member110 CurrentDirectionalHitIndicatorResultEvent;
 };
 void BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(void* apThis);
 void BSTArray_dtor_FlashDirectionalHitIndicators(void* apThis);
-void HUDComponentBase_dtor(Object* apThis);
+void HUDComponentBase_dtor(DirectionalHitIndicators* apThis);
 
-void DirectionalHitIndicators_dtor(Object* apThis)
+void DirectionalHitIndicators_dtor(DirectionalHitIndicators* apThis)
 {
-	BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(&apThis->k110);
-	BSTArray_dtor_FlashDirectionalHitIndicators(&apThis->kf8);
+	BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(&apThis->CurrentDirectionalHitIndicatorResultEvent);
+	BSTArray_dtor_FlashDirectionalHitIndicators(&apThis->DirectionalHitIndicatorsA);
 	HUDComponentBase_dtor(apThis);
 }
 }   // namespace ns_DirectionalHitIndicators_dtor
@@ -9087,20 +9087,20 @@ struct Member110
 	char data[0x8];
 };
 
-struct Object
+struct ExplosiveIndicators
 {
 	char pad00[0xf8];
-	Memberf8 kf8;
-	Member110 k110;
+	Memberf8 ExplosiveIndicatorsA;
+	Member110 CurrentExplosiveIndicatorResultEvent;
 };
 void BSTValueEventSink_ExplosiveIndicatorResultEvent_dtor(void* apThis);
 void BSTArray_dtor_FlashExplosiveIndicators(void* apThis);
-void HUDComponentBase_dtor(Object* apThis);
+void HUDComponentBase_dtor(ExplosiveIndicators* apThis);
 
-void ExplosiveIndicators_dtor(Object* apThis)
+void ExplosiveIndicators_dtor(ExplosiveIndicators* apThis)
 {
-	BSTValueEventSink_ExplosiveIndicatorResultEvent_dtor(&apThis->k110);
-	BSTArray_dtor_FlashExplosiveIndicators(&apThis->kf8);
+	BSTValueEventSink_ExplosiveIndicatorResultEvent_dtor(&apThis->CurrentExplosiveIndicatorResultEvent);
+	BSTArray_dtor_FlashExplosiveIndicators(&apThis->ExplosiveIndicatorsA);
 	HUDComponentBase_dtor(apThis);
 }
 }   // namespace ns_ExplosiveIndicators_dtor
@@ -9196,23 +9196,23 @@ struct OwnedMember
 };
 
 // Object with a string name at 0x108 and a member object at 0x110, built on a base at 0x00.
-struct NamedObject
+struct HUDLocationText
 {
     uint8_t base[0x108];
     FixedString name;     // 0x108
-    OwnedMember member;   // 0x110
+    OwnedMember ThrottleA;   // 0x110
 
     void HUDLocationText_dtor();
 };
 
 void BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_dtor(OwnedMember* member);
 void BSFixedString_dtor(FixedString* string);
-void HUDComponentBase_dtor(NamedObject* object);
+void HUDComponentBase_dtor(HUDLocationText* object);
 
 // Destructor body: destroys the members in reverse order, then the base.
-void NamedObject::HUDLocationText_dtor()
+void HUDLocationText::HUDLocationText_dtor()
 {
-    BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_dtor(&member);
+    BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_dtor(&ThrottleA);
     BSFixedString_dtor(&name);
     HUDComponentBase_dtor(this);
 }
@@ -9820,14 +9820,14 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPipboyLightEvent(void* 
 
 // @f4 0x1412842a0
 namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDComponentBase {
-struct OwnedObject
+struct HUDComponentBase
 {
-    virtual ~OwnedObject();
+    virtual ~HUDComponentBase();
 };
 
 struct ObjectOwner
 {
-    OwnedObject* object;
+    HUDComponentBase* object;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -9864,20 +9864,20 @@ struct Member110
 	char data[0x8];
 };
 
-struct Object
+struct DirectionalHitIndicators
 {
 	char pad00[0xf8];
-	Memberf8 kf8;
-	Member110 k110;
+	Memberf8 DirectionalHitIndicatorsA;
+	Member110 CurrentDirectionalHitIndicatorResultEvent;
 };
 void BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(void* apThis);
 void BSTArray_dtor_FlashDirectionalHitIndicators(void* apThis);
-void HUDComponentBase_dtor(Object* apThis);
+void HUDComponentBase_dtor(DirectionalHitIndicators* apThis);
 
-Object* DirectionalHitIndicators_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+DirectionalHitIndicators* DirectionalHitIndicators_scalar_deleting_dtor(DirectionalHitIndicators* apThis, unsigned int auiFlags)
 {
-	BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(&apThis->k110);
-	BSTArray_dtor_FlashDirectionalHitIndicators(&apThis->kf8);
+	BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor(&apThis->CurrentDirectionalHitIndicatorResultEvent);
+	BSTArray_dtor_FlashDirectionalHitIndicators(&apThis->DirectionalHitIndicatorsA);
 	HUDComponentBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -10031,13 +10031,13 @@ extern "C" void HUDMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct HUDMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *HUDMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::HUDMenu_scalar_deleting_dtor(unsigned int flag)
+void *HUDMenu::HUDMenu_scalar_deleting_dtor(unsigned int flag)
 {
     HUDMenu_dtor(this);
 
@@ -10163,13 +10163,13 @@ extern "C" void PowerArmorHUDMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct PowerArmorHUDMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *PowerArmorHUDMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::PowerArmorHUDMenu_scalar_deleting_dtor(unsigned int flag)
+void *PowerArmorHUDMenu::PowerArmorHUDMenu_scalar_deleting_dtor(unsigned int flag)
 {
     PowerArmorHUDMenu_dtor(this);
 

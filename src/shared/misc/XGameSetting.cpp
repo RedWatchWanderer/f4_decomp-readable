@@ -12,17 +12,17 @@ namespace ns_GameSettingCollection_ReadSetting_Setting {
 extern void (*GameSettingCollection_RWPolicy)(void* handle); // an imported function, called through its pointer
 
 // Reasoned: passes the handle at 0x110 to the import.
-struct GameSettingCollection_ReadSetting_Owner
+struct GameSettingCollection
 {
     void GameSettingCollection_ReadSetting();
 
     uint8_t unk000[0x110];
-    void*   handle; // 0x110
+    void*   pHandle; // 0x110
 };
 
-void GameSettingCollection_ReadSetting_Owner::GameSettingCollection_ReadSetting()
+void GameSettingCollection::GameSettingCollection_ReadSetting()
 {
-    GameSettingCollection_RWPolicy(handle);
+    GameSettingCollection_RWPolicy(pHandle);
 }
 }   // namespace ns_GameSettingCollection_ReadSetting_Setting
 
@@ -37,17 +37,17 @@ bool GameSettingCollection_Open(Obj* self) { return self->m_value != 0; }
 // @f4 0x140254bf0
 namespace ns_GameSettingCollection_Close {
 // Stand-in for INISettingCollection.
-struct SettingCollection {
+struct GameSettingCollection {
     char pad000[0x110];
-    void* handle;  // 110
+    void* pHandle;  // 110
 
     bool GameSettingCollection_Close();
 };
 
 // src: RTTI - INISettingCollection, virtual function slot 6: close (forget the file handle); always succeeds.
-bool SettingCollection::GameSettingCollection_Close()
+bool GameSettingCollection::GameSettingCollection_Close()
 {
-    handle = NULL;
+    pHandle = NULL;
     return true;
 }
 }   // namespace ns_GameSettingCollection_Close

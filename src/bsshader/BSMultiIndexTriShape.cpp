@@ -6,39 +6,39 @@
 
 // @f4 0x1428bde10
 namespace ns_BSMultiIndexTriShape_CopyMembers {
-struct Obj;
+struct BSMultiIndexTriShape;
 struct Pool;
 extern Pool BSGraphics_gRenderer;
 
-void BSTriShape_CopyMembers(Obj* self, Obj* dest);
+void BSTriShape_CopyMembers(BSMultiIndexTriShape* self, BSMultiIndexTriShape* dest);
 void BSGraphics_Renderer_IncRef_IndexBuffer(Pool* pool, void* handle);
 void BSGraphics_Renderer_DecRef_IndexBuffer(Pool* pool, void* handle);
 
-struct Obj
+struct BSMultiIndexTriShape
 {
     char pad00[0x170];
-    void* handle;               // 0x170
+    void* pAltIndexBuffer;               // 0x170
     char pad178[0x54];
-    uint32_t v1cc;
-    uint32_t v1d0;
-    uint32_t v1d4;
-    uint32_t v1d8;
+    uint32_t fMaterialParams_r;
+    uint32_t fMaterialParams_g;
+    uint32_t fMaterialParams_b;
+    uint32_t fMaterialParams_a;
 
-    void BSMultiIndexTriShape_CopyMembers(Obj* dest);
+    void BSMultiIndexTriShape_CopyMembers(BSMultiIndexTriShape* dest);
 };
 
-void Obj::BSMultiIndexTriShape_CopyMembers(Obj* dest)
+void BSMultiIndexTriShape::BSMultiIndexTriShape_CopyMembers(BSMultiIndexTriShape* dest)
 {
     BSTriShape_CopyMembers(this, dest);
-    if (dest->handle)
-        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, dest->handle);
-    if (handle)
-        BSGraphics_Renderer_IncRef_IndexBuffer(&BSGraphics_gRenderer, handle);
-    dest->handle = handle;
-    dest->v1cc = v1cc;
-    dest->v1d0 = v1d0;
-    dest->v1d4 = v1d4;
-    dest->v1d8 = v1d8;
+    if (dest->pAltIndexBuffer)
+        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, dest->pAltIndexBuffer);
+    if (pAltIndexBuffer)
+        BSGraphics_Renderer_IncRef_IndexBuffer(&BSGraphics_gRenderer, pAltIndexBuffer);
+    dest->pAltIndexBuffer = pAltIndexBuffer;
+    dest->fMaterialParams_r = fMaterialParams_r;
+    dest->fMaterialParams_g = fMaterialParams_g;
+    dest->fMaterialParams_b = fMaterialParams_b;
+    dest->fMaterialParams_a = fMaterialParams_a;
 }
 }   // namespace ns_BSMultiIndexTriShape_CopyMembers
 
@@ -82,29 +82,29 @@ extern "C" char BSGraphics_gRenderer;
 extern "C" void BSGraphics_Renderer_DecRef_IndexBuffer(void* a, void* b);
 extern "C" void BSTriShape_dtor(void* self);
 
-struct Ref {
+struct BSShaderProperty {
     virtual void Unk00();
     virtual void Unk08();
     volatile long refCount;
 };
 
-struct Cls {
+struct BSMultiIndexTriShape {
     void* vtable;
     uint8_t unk08[0x168];
-    void* ptr170;
+    void* pAltIndexBuffer;
     uint8_t unk178[0x48];
-    Ref* ptr1c0;
+    BSShaderProperty* spAdditionalShaderProperty;
 };
 
-extern "C" void BSMultiIndexTriShape_dtor(Cls* self)
+extern "C" void BSMultiIndexTriShape_dtor(BSMultiIndexTriShape* self)
 {
-    void* p = self->ptr170;
+    void* p = self->pAltIndexBuffer;
     self->vtable = &BSMultiIndexTriShape_vftable;
     if (p != nullptr) {
         BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, p);
-        self->ptr170 = nullptr;
+        self->pAltIndexBuffer = nullptr;
     }
-    Ref* ref = self->ptr1c0;
+    BSShaderProperty* ref = self->spAdditionalShaderProperty;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             ref->Unk08();
@@ -121,46 +121,46 @@ extern Pool BSGraphics_gRenderer;
 void BSGraphics_Renderer_IncRef_IndexBuffer(Pool* pool, void* obj);
 void BSGraphics_Renderer_DecRef_IndexBuffer(Pool* pool, void* obj);
 
-struct Owner {
+struct BSMultiIndexTriShape {
     char pad[0x170];
-    void* object;
-    uint32_t value;
+    void* pAltIndexBuffer;
+    uint32_t uiAltPrimCount;
 };
 
-void BSMultiIndexTriShape_AddAdditionalTriList(Owner* self, uint32_t value, void* object)
+void BSMultiIndexTriShape_AddAdditionalTriList(BSMultiIndexTriShape* self, uint32_t value, void* object)
 {
-    if (self->object)
-        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, self->object);
+    if (self->pAltIndexBuffer)
+        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, self->pAltIndexBuffer);
     BSGraphics_Renderer_IncRef_IndexBuffer(&BSGraphics_gRenderer, object);
-    self->value = value;
-    self->object = object;
+    self->uiAltPrimCount = value;
+    self->pAltIndexBuffer = object;
 }
 }   // namespace ns_BSMultiIndexTriShape_AddAdditionalTriList
 
 // @f4 0x1428be180
 namespace ns_BSMultiIndexTriShape_RemoveAdditionalTriList {
 extern char BSGraphics_gRenderer[];
-struct Object {
+struct BSMultiIndexTriShape {
     char pad00[0x170];
-    void* entry;  // 170
+    void* pAltIndexBuffer;  // 170
 };
 void BSGraphics_Renderer_DecRef_IndexBuffer(void* table, void* entry);
 
 // Removes the object's entry (+0x170) from the table at 0x1461e0900 and clears it.
-void BSMultiIndexTriShape_RemoveAdditionalTriList(Object* object)
+void BSMultiIndexTriShape_RemoveAdditionalTriList(BSMultiIndexTriShape* object)
 {
-    if (object->entry) {
-        BSGraphics_Renderer_DecRef_IndexBuffer(BSGraphics_gRenderer, object->entry);
-        object->entry = 0;
+    if (object->pAltIndexBuffer) {
+        BSGraphics_Renderer_DecRef_IndexBuffer(BSGraphics_gRenderer, object->pAltIndexBuffer);
+        object->pAltIndexBuffer = 0;
     }
 }
 }   // namespace ns_BSMultiIndexTriShape_RemoveAdditionalTriList
 
 // @f4 0x1428be1c0
 namespace ns_BSMultiIndexTriShape_CloneAdditionalShaderProperty {
-struct Object;
+struct BSShaderProperty;
 struct Object2;
-struct Object3;
+struct BSMultiIndexTriShape;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -168,11 +168,11 @@ struct Object7;
 struct Object8;
 struct Object9;
 
-struct Object
+struct BSShaderProperty
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void* vf2(Object*);
+    virtual void* vf2(BSShaderProperty*);
 };
 
 struct Object2
@@ -225,12 +225,12 @@ struct Object2
     Object6* m58; // +0x58
 };
 
-struct Object3
+struct BSMultiIndexTriShape
 {
     uint8_t pad0[0x138];
     Object4* m138; // +0x138
     uint8_t pad140[0x80];
-    Object9* m1c0; // +0x1c0
+    Object9* spAdditionalShaderProperty; // +0x1c0
 };
 
 struct Object4
@@ -278,11 +278,11 @@ struct Object9
 
 
 extern unsigned char BSLightingShaderProperty_ms_RTTI[];
-Object2* NiObject_Clone(Object*);
+Object2* NiObject_Clone(BSShaderProperty*);
 void* BSShaderProperty_SetFlag(Object2*, int, bool);
 void* BSShaderProperty_SetMaterial(Object2*, void*, unsigned char);
 
-void BSMultiIndexTriShape_CloneAdditionalShaderProperty(Object3* apArg1, Object* apArg2)
+void BSMultiIndexTriShape_CloneAdditionalShaderProperty(BSMultiIndexTriShape* apArg1, BSShaderProperty* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -322,11 +322,11 @@ void BSMultiIndexTriShape_CloneAdditionalShaderProperty(Object3* apArg1, Object*
                 value12 = value11;
             }
             result2->vf42(apArg1);
-            if ((void*)apArg1->m1c0 != (void*)result2)
+            if ((void*)apArg1->spAdditionalShaderProperty != (void*)result2)
             {
-                Object9* value14 = apArg1->m1c0;
+                Object9* value14 = apArg1->spAdditionalShaderProperty;
                 _InterlockedIncrement((long*)&result2->m8);
-                apArg1->m1c0 = (Object9*)result2;
+                apArg1->spAdditionalShaderProperty = (Object9*)result2;
                 if (value14 != 0)
                 {
                     if (_InterlockedDecrement((long*)&value14->m8) == 0)
@@ -354,28 +354,28 @@ BSMultiIndexTriShape* BSMultiIndexTriShape_IsMultiIndexTriShape(BSMultiIndexTriS
 // @f4 0x1428be2f0
 namespace ns_BSMultiIndexTriShape_SetAdditionalShaderProperty {
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct BSShaderProperty {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long refCount;
 };
 
 // An object holding a counted pointer at +0x1c0.  src: reasoned name
-struct Holder {
+struct BSMultiIndexTriShape {
     char unknown000[0x1c0];
-    RefObject* object;
+    BSShaderProperty* spAdditionalShaderProperty;
 
-    void BSMultiIndexTriShape_SetAdditionalShaderProperty(RefObject* other);
+    void BSMultiIndexTriShape_SetAdditionalShaderProperty(BSShaderProperty* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BSMultiIndexTriShape_SetAdditionalShaderProperty(RefObject* other)
+void BSMultiIndexTriShape::BSMultiIndexTriShape_SetAdditionalShaderProperty(BSShaderProperty* other)
 {
-    RefObject* old = object;
+    BSShaderProperty* old = spAdditionalShaderProperty;
     if (old != other) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        spAdditionalShaderProperty = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -385,24 +385,24 @@ void Holder::BSMultiIndexTriShape_SetAdditionalShaderProperty(RefObject* other)
 // @f4 0x1428be330
 namespace ns_BSMultiIndexTriShape_SetFadeNode {
 // The part's setting at +0x48.  src: reasoned name
-struct Part {
+struct BSShaderProperty {
     char unknown000[0x48];
     void* setting;
 };
 
 // An object with an optional part at +0x1c0.  src: reasoned name
-struct Owner {
+struct BSMultiIndexTriShape {
     char unknown000[0x1c0];
-    Part* part;
+    BSShaderProperty* spAdditionalShaderProperty;
 
     void BSMultiIndexTriShape_SetFadeNode(void* value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::BSMultiIndexTriShape_SetFadeNode(void* value)
+void BSMultiIndexTriShape::BSMultiIndexTriShape_SetFadeNode(void* value)
 {
-    if (part)
-        part->setting = value;
+    if (spAdditionalShaderProperty)
+        spAdditionalShaderProperty->setting = value;
 }
 }   // namespace ns_BSMultiIndexTriShape_SetFadeNode
 
@@ -481,7 +481,7 @@ ResourcePointer& ResourcePointer::NiPointer_BSShaderProperty_operator_assign(Ref
 
 // @f4 0x1428be4b0
 namespace ns_BSMultiIndexTriShape_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* BSMultiIndexTriShape_vftable[];struct Manager{void BSGraphics_Renderer_DecRef_IndexBuffer(void*);};extern Manager BSGraphics_gRenderer;struct Ref{virtual void v0();virtual void DeleteThis();long count;};struct Object{void* vtable;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* handle;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;Ref* reference;void BSTriShape_dtor();Object* BSMultiIndexTriShape_scalar_deleting_dtor(unsigned);};Object* Object::BSMultiIndexTriShape_scalar_deleting_dtor(unsigned flags){void* h=handle;vtable=BSMultiIndexTriShape_vftable;if(h){BSGraphics_gRenderer.BSGraphics_Renderer_DecRef_IndexBuffer(h);handle=0;}Ref* r=reference;if(r && !_InterlockedDecrement(&r->count))r->DeleteThis();BSTriShape_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,true);}return this;}
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* BSMultiIndexTriShape_vftable[];struct Manager{void BSGraphics_Renderer_DecRef_IndexBuffer(void*);};extern Manager BSGraphics_gRenderer;struct Ref{virtual void v0();virtual void DeleteThis();long count;};struct BSMultiIndexTriShape{void* vtable;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* handle;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;Ref* reference;void BSTriShape_dtor();BSMultiIndexTriShape* BSMultiIndexTriShape_scalar_deleting_dtor(unsigned);};BSMultiIndexTriShape* BSMultiIndexTriShape::BSMultiIndexTriShape_scalar_deleting_dtor(unsigned flags){void* h=handle;vtable=BSMultiIndexTriShape_vftable;if(h){BSGraphics_gRenderer.BSGraphics_Renderer_DecRef_IndexBuffer(h);handle=0;}Ref* r=reference;if(r && !_InterlockedDecrement(&r->count))r->DeleteThis();BSTriShape_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,true);}return this;}
 }   // namespace ns_BSMultiIndexTriShape_scalar_deleting_dtor
 
 // @f4 0x1428be560
@@ -502,7 +502,7 @@ namespace ns_NiPointer_BSShaderProperty_Release {
 // NiPointer_BSShaderProperty_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class BSShaderProperty {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -513,10 +513,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_BSShaderProperty_Release(Inner* a_object);
+    void NiPointer_BSShaderProperty_Release(BSShaderProperty* a_object);
 };
 
-void Object::NiPointer_BSShaderProperty_Release(Inner* a_object)
+void Object::NiPointer_BSShaderProperty_Release(BSShaderProperty* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();
@@ -526,7 +526,7 @@ void Object::NiPointer_BSShaderProperty_Release(Inner* a_object)
 
 // @f4 0x1428be590
 namespace ns_BSLightingShaderProperty_SetNormalTexture {
-class RefObject {
+class NiTexture {
 public:
     virtual void Unk00();
     virtual void DeleteThis();  // slot 1
@@ -534,18 +534,18 @@ public:
 };
 struct Data {
     char pad00[0x50];
-    RefObject* object;  // 50
+    NiTexture* object;  // 50
 };
-struct Owner {
+struct BSLightingShaderProperty {
     char pad00[0x58];
-    Data* data;  // 58
+    Data* pMaterial;  // 58
 };
 
 // Sets the reference-counted object at +0x50 of the data.
-void BSLightingShaderProperty_SetNormalTexture(Owner* owner, RefObject* object)
+void BSLightingShaderProperty_SetNormalTexture(BSLightingShaderProperty* owner, NiTexture* object)
 {
-    Data* data = owner->data;
-    RefObject* old = data->object;
+    Data* data = owner->pMaterial;
+    NiTexture* old = data->object;
     if (old != object) {
         if (object) {
             _InterlockedIncrement(&object->refCount);

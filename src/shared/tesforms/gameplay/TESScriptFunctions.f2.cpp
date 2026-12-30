@@ -1199,33 +1199,33 @@ public:
 };
 
 // Sets the result to one when the form has the action flag in the script locals.
-struct LocalCheckFlagFunctor
+struct CheckFlagFunctor
 {
-    void* pScript;          // 0x00
-    ScriptLocals* pLocals;  // 0x08
-    float* pResult;         // 0x10
+    void* rRefObject;          // 0x00
+    ScriptLocals* rScriptLocals;  // 0x08
+    float* rReturnValue;         // 0x10
 
     bool operator()(TESForm* apForm)
     {
         TESForm* pObject = apForm->IsBoundObject() ? apForm : 0;
-        ScriptLocals* pLoc = pLocals;
-        float* pRes = pResult;
+        ScriptLocals* pLoc = rScriptLocals;
+        float* pRes = rReturnValue;
         *pRes = 0.0f;
-        if (pScript && pLoc && pLoc->ScriptLocals_CheckActionFlag(pObject, 0x100))
+        if (rRefObject && pLoc && pLoc->ScriptLocals_CheckActionFlag(pObject, 0x100))
             *pRes = 1.0f;
-        return *pResult == 0.0f;
+        return *rReturnValue == 0.0f;
     }
 };
 
 // A form holding a list of other forms.
-class LocalBGSListForm
+class BGSListForm
 {
 public:
     uint8_t pad00[0x20];
-    TESForm** pForms;       // 0x20 array data
-    uint32_t uiCapacity;    // 0x28
+    TESForm** ArrayOfForms_pBuffer;       // 0x20 array data
+    uint32_t ArrayOfForms_iAllocSize;    // 0x28
     uint32_t pad2C;
-    uint32_t uiSize;        // 0x30
+    uint32_t ArrayOfForms_iSize;        // 0x30
 
     // Forward iterator over the form pointers.
     struct Iter
@@ -1240,16 +1240,16 @@ public:
     Iter begin()
     {
         TESForm** p = 0;
-        if (uiSize)
-            p = pForms;
+        if (ArrayOfForms_iSize)
+            p = ArrayOfForms_pBuffer;
         return Iter(p);
     }
-    Iter end() { return Iter(!uiSize ? 0 : pForms + uiSize); }
+    Iter end() { return Iter(!ArrayOfForms_iSize ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize); }
 
-    void BGSListForm_ForEachInList_CheckFlagFunctor(LocalCheckFlagFunctor& arFunc);
+    void BGSListForm_ForEachInList_CheckFlagFunctor(CheckFlagFunctor& arFunc);
 };
 
-void LocalBGSListForm::BGSListForm_ForEachInList_CheckFlagFunctor(LocalCheckFlagFunctor& arFunc)
+void BGSListForm::BGSListForm_ForEachInList_CheckFlagFunctor(CheckFlagFunctor& arFunc)
 {
     Iter kIter = begin();
     Iter kEnd = end();

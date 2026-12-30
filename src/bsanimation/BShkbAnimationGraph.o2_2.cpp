@@ -631,7 +631,7 @@ struct TableEntry
 	TableEntry* next;         // 70 (nullptr = empty slot)
 };
 
-struct TableAllocator
+struct ScrapHeap
 {
 	void* ScrapHeap_Allocate(uint64_t a_size, uint32_t a_alignment);  // allocate
 	void ScrapHeap_Deallocate(void* a_block);                           // free
@@ -648,7 +648,7 @@ struct GrowableTable
 	uint32_t        freeCount;  // 08
 	uint32_t        goodSize;   // 0C
 	uint64_t        unk10;      // 10
-	TableAllocator* allocator;  // 18
+	ScrapHeap* allocator;  // 18
 	TableEntry*     entries;    // 20
 };
 
@@ -3347,25 +3347,25 @@ bool Item0FCScrapArray::resize(uint32_t newSize)
 
 // @f4 0x141647640
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_ClipGeneratorSaveData {
-struct Inner
+struct ClipGeneratorSaveData
 {
     uint8_t unknown000[8];
-    uint32_t value;
+    uint32_t fClipLocalTime;
 };
 
 struct Object
 {
     uint8_t unknown000[8];
-    Inner inner;
+    ClipGeneratorSaveData inner;
 };
 
-void BSFixedString_operator_assign(Inner* inner);
+void BSFixedString_operator_assign(ClipGeneratorSaveData* inner);
 
-void BSTScatterTableDefaultKVStorage_SetValue_ClipGeneratorSaveData(Object* object, const Inner* source)
+void BSTScatterTableDefaultKVStorage_SetValue_ClipGeneratorSaveData(Object* object, const ClipGeneratorSaveData* source)
 {
-    Inner* nested = &object->inner;
+    ClipGeneratorSaveData* nested = &object->inner;
     BSFixedString_operator_assign(nested);
-    nested->value = source->value;
+    nested->fClipLocalTime = source->fClipLocalTime;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_ClipGeneratorSaveData
 
@@ -3384,33 +3384,33 @@ struct SettingsRecordArray
 
 void BSTArray_CopyTo_BShkbUtils(const SettingsRecordArray* source, SettingsRecordArray* destination);
 
-struct Settings
+struct SavedLookAtModifierData
 {
-    uint8_t enabled;
-    uint8_t mode;
-    uint8_t quality;
-    uint32_t options;
-    uint8_t filter;
-    SettingsRecordArray primaryRecords;
-    SettingsRecordArray secondaryRecords;
+    uint8_t bPrevLookAtTarget;
+    uint8_t bTargetOutsideLimitsPrev;
+    uint8_t bUseCustomRefPose;
+    uint32_t fRefPoseGain;
+    uint8_t bSnapToTarget;
+    SettingsRecordArray bonesA;
+    SettingsRecordArray eyeBonesA;
 };
 
 struct SettingsObject
 {
     virtual ~SettingsObject();
-    Settings settings;
-    void BSTScatterTableDefaultKVStorage_SetValue_SavedLookAtModifierData(const Settings& source);
+    SavedLookAtModifierData settings;
+    void BSTScatterTableDefaultKVStorage_SetValue_SavedLookAtModifierData(const SavedLookAtModifierData& source);
 };
 
-void SettingsObject::BSTScatterTableDefaultKVStorage_SetValue_SavedLookAtModifierData(const Settings& source)
+void SettingsObject::BSTScatterTableDefaultKVStorage_SetValue_SavedLookAtModifierData(const SavedLookAtModifierData& source)
 {
-    settings.enabled = source.enabled;
-    settings.mode = source.mode;
-    settings.quality = source.quality;
-    settings.options = source.options;
-    settings.filter = source.filter;
-    BSTArray_CopyTo_BShkbUtils(&source.primaryRecords, &settings.primaryRecords);
-    return BSTArray_CopyTo_BShkbUtils(&source.secondaryRecords, &settings.secondaryRecords);
+    settings.bPrevLookAtTarget = source.bPrevLookAtTarget;
+    settings.bTargetOutsideLimitsPrev = source.bTargetOutsideLimitsPrev;
+    settings.bUseCustomRefPose = source.bUseCustomRefPose;
+    settings.fRefPoseGain = source.fRefPoseGain;
+    settings.bSnapToTarget = source.bSnapToTarget;
+    BSTArray_CopyTo_BShkbUtils(&source.bonesA, &settings.bonesA);
+    return BSTArray_CopyTo_BShkbUtils(&source.eyeBonesA, &settings.eyeBonesA);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_SavedLookAtModifierData
 
@@ -3421,12 +3421,12 @@ extern "C" void BSFixedString_operator_assign(void* aDestination, const void* aS
 
 // The record body: an 8-byte base followed by three 16-bit fields.
 // src: reasoned name
-struct RecordBody
+struct SavedManualSelectorGeneratorData
 {
     char m_base[0x08];           // +0x00
-    unsigned short m_usField08;  // +0x08
-    unsigned short m_usField0A;  // +0x0A
-    unsigned short m_usField0C;  // +0x0C
+    unsigned short CurrentGeneratorIndex;  // +0x08
+    unsigned short ActiveTransitionInfoArrayIndex;  // +0x0A
+    unsigned short NumActiveTransitions;  // +0x0C
 };
 
 // The destination record: an 8-byte pad then the body.
@@ -3434,82 +3434,82 @@ struct RecordBody
 struct RecordDestination
 {
     char pad0[0x08];
-    RecordBody m_body;  // +0x08
+    SavedManualSelectorGeneratorData m_body;  // +0x08
 };
 
 // Copies the record body into the destination.
 // src: reasoned name
-void BSTScatterTableDefaultKVStorage_SetValue_SavedManualSelectorGeneratorData(RecordDestination* self, const RecordBody* src)
+void BSTScatterTableDefaultKVStorage_SetValue_SavedManualSelectorGeneratorData(RecordDestination* self, const SavedManualSelectorGeneratorData* src)
 {
-    RecordBody* body = &self->m_body;
+    SavedManualSelectorGeneratorData* body = &self->m_body;
     BSFixedString_operator_assign(body, src);
-    body->m_usField08 = src->m_usField08;
-    body->m_usField0A = src->m_usField0A;
-    body->m_usField0C = src->m_usField0C;
+    body->CurrentGeneratorIndex = src->CurrentGeneratorIndex;
+    body->ActiveTransitionInfoArrayIndex = src->ActiveTransitionInfoArrayIndex;
+    body->NumActiveTransitions = src->NumActiveTransitions;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_SavedManualSelectorGeneratorData
 
 // @f4 0x1416477c0
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_SavedStateMachineData {
-struct Object
+struct SavedStateMachineData
 {
     uint8_t unknown000[8];
-    uint64_t field008;
-    uint32_t field010;
-    uint16_t field014;
-    uint16_t field016;
-    uint16_t field018;
-    uint16_t field01a;
+    uint64_t ActiveSubgraphIdentifier;
+    uint32_t iActiveStateID;
+    uint16_t usActiveTransitionInfoArrayIndex;
+    uint16_t usNumActiveTransitions;
+    uint16_t usIntervalTransitionInfoArrayIndex;
+    uint16_t usNumIntervalTransitions;
 };
 
 struct Container
 {
     uint8_t unknown000[8];
-    Object object;
+    SavedStateMachineData object;
 };
 
-void BSFixedString_operator_assign(Object* object);
+void BSFixedString_operator_assign(SavedStateMachineData* object);
 
-void BSTScatterTableDefaultKVStorage_SetValue_SavedStateMachineData(Container* container, const Object* source)
+void BSTScatterTableDefaultKVStorage_SetValue_SavedStateMachineData(Container* container, const SavedStateMachineData* source)
 {
-    Object* target = &container->object;
+    SavedStateMachineData* target = &container->object;
     BSFixedString_operator_assign(target);
-    target->field008 = source->field008;
-    target->field010 = source->field010;
-    target->field014 = source->field014;
-    target->field016 = source->field016;
-    target->field018 = source->field018;
-    target->field01a = source->field01a;
+    target->ActiveSubgraphIdentifier = source->ActiveSubgraphIdentifier;
+    target->iActiveStateID = source->iActiveStateID;
+    target->usActiveTransitionInfoArrayIndex = source->usActiveTransitionInfoArrayIndex;
+    target->usNumActiveTransitions = source->usNumActiveTransitions;
+    target->usIntervalTransitionInfoArrayIndex = source->usIntervalTransitionInfoArrayIndex;
+    target->usNumIntervalTransitions = source->usNumIntervalTransitions;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_SetValue_SavedStateMachineData
 
 // @f4 0x141647990
 namespace ns_BSTScatterTableEntry_SetValue_ClipGeneratorSaveData {
-struct Inner
+struct ClipGeneratorSaveData
 {
     uint8_t unknown000[8];
-    uint32_t value;
+    uint32_t fClipLocalTime;
 };
 
 struct Object
 {
     uint8_t unknown000[8];
-    Inner inner;
+    ClipGeneratorSaveData inner;
 };
 
-void BSFixedString_operator_assign(Inner* inner);
+void BSFixedString_operator_assign(ClipGeneratorSaveData* inner);
 
-void BSTScatterTableEntry_SetValue_ClipGeneratorSaveData(Object* object, const Inner* source)
+void BSTScatterTableEntry_SetValue_ClipGeneratorSaveData(Object* object, const ClipGeneratorSaveData* source)
 {
-    Inner* nested = &object->inner;
+    ClipGeneratorSaveData* nested = &object->inner;
     BSFixedString_operator_assign(nested);
-    nested->value = source->value;
+    nested->fClipLocalTime = source->fClipLocalTime;
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_ClipGeneratorSaveData
 
 // @f4 0x141647a50
 namespace ns_BSTScatterTableEntry_SetValue_SavedLookAtModifierData {
-struct Arg1;
+struct SavedLookAtModifierData;
 struct Object;
 
 struct Member10_Arg1
@@ -3522,17 +3522,17 @@ struct Member30_Arg1
 	char data[0x8];
 };
 
-struct Arg1
+struct SavedLookAtModifierData
 {
-	unsigned char u0;
-	unsigned char u1;
-	unsigned char u2;
+	unsigned char bPrevLookAtTarget;
+	unsigned char bTargetOutsideLimitsPrev;
+	unsigned char bUseCustomRefPose;
 	char pad03[0x1];
-	unsigned int u4;
-	unsigned char u8;
+	unsigned int fRefPoseGain;
+	unsigned char bSnapToTarget;
 	char pad09[0x7];
-	Member10_Arg1 k10;
-	Member30_Arg1 k30;
+	Member10_Arg1 bonesA;
+	Member30_Arg1 eyeBonesA;
 };
 
 struct Member18_Object
@@ -3556,79 +3556,79 @@ struct Object
 
 void BSTArray_CopyTo_BShkbUtils(void*, void*);
 
-void BSTScatterTableEntry_SetValue_SavedLookAtModifierData(Object* apThis, Arg1* apArg1)
+void BSTScatterTableEntry_SetValue_SavedLookAtModifierData(Object* apThis, SavedLookAtModifierData* apArg1)
 {
-	apThis->u8 = (unsigned char)apArg1->u0;
-	apThis->u9 = (unsigned char)apArg1->u1;
-	apThis->ua = (unsigned char)apArg1->u2;
-	apThis->uc = apArg1->u4;
-	apThis->u10 = (unsigned char)apArg1->u8;
-	BSTArray_CopyTo_BShkbUtils(&apArg1->k10, &apThis->k18);
-	BSTArray_CopyTo_BShkbUtils(&apArg1->k30, &apThis->k38);
+	apThis->u8 = (unsigned char)apArg1->bPrevLookAtTarget;
+	apThis->u9 = (unsigned char)apArg1->bTargetOutsideLimitsPrev;
+	apThis->ua = (unsigned char)apArg1->bUseCustomRefPose;
+	apThis->uc = apArg1->fRefPoseGain;
+	apThis->u10 = (unsigned char)apArg1->bSnapToTarget;
+	BSTArray_CopyTo_BShkbUtils(&apArg1->bonesA, &apThis->k18);
+	BSTArray_CopyTo_BShkbUtils(&apArg1->eyeBonesA, &apThis->k38);
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_SavedLookAtModifierData
 
 // @f4 0x141647ab0
 namespace ns_BSTScatterTableEntry_SetValue_SavedManualSelectorGeneratorData {
-struct NameHandle {
-    const char* data;
+struct BSFixedString {
+    const char* pData;
 };
 
-struct Settings {
-    NameHandle name;      // 0x00
-    uint16_t first;                 // 0x08
-    uint16_t second;                // 0x0a
-    uint16_t third;                 // 0x0c
+struct SavedManualSelectorGeneratorData {
+    BSFixedString CurrentGeneratorName;      // 0x00
+    uint16_t CurrentGeneratorIndex;                 // 0x08
+    uint16_t ActiveTransitionInfoArrayIndex;                // 0x0a
+    uint16_t NumActiveTransitions;                 // 0x0c
 };
 
 struct Owner {
     char pad00[8];
-    Settings settings;    // 0x08
+    SavedManualSelectorGeneratorData settings;    // 0x08
 };
 
-NameHandle* BSFixedString_operator_assign(NameHandle* dst, const NameHandle* src) throw();
+BSFixedString* BSFixedString_operator_assign(BSFixedString* dst, const BSFixedString* src) throw();
 
-void BSTScatterTableEntry_SetValue_SavedManualSelectorGeneratorData(Owner* self, const Settings* src)
+void BSTScatterTableEntry_SetValue_SavedManualSelectorGeneratorData(Owner* self, const SavedManualSelectorGeneratorData* src)
 {
-    Settings* dst = &self->settings;
-    BSFixedString_operator_assign(&dst->name, &src->name);
-    dst->first = src->first;
-    dst->second = src->second;
-    dst->third = src->third;
+    SavedManualSelectorGeneratorData* dst = &self->settings;
+    BSFixedString_operator_assign(&dst->CurrentGeneratorName, &src->CurrentGeneratorName);
+    dst->CurrentGeneratorIndex = src->CurrentGeneratorIndex;
+    dst->ActiveTransitionInfoArrayIndex = src->ActiveTransitionInfoArrayIndex;
+    dst->NumActiveTransitions = src->NumActiveTransitions;
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_SavedManualSelectorGeneratorData
 
 // @f4 0x141647b10
 namespace ns_BSTScatterTableEntry_SetValue_SavedStateMachineData {
-struct Object
+struct SavedStateMachineData
 {
     uint8_t unknown000[8];
-    uint64_t field008;
-    uint32_t field010;
-    uint16_t field014;
-    uint16_t field016;
-    uint16_t field018;
-    uint16_t field01a;
+    uint64_t ActiveSubgraphIdentifier;
+    uint32_t iActiveStateID;
+    uint16_t usActiveTransitionInfoArrayIndex;
+    uint16_t usNumActiveTransitions;
+    uint16_t usIntervalTransitionInfoArrayIndex;
+    uint16_t usNumIntervalTransitions;
 };
 
 struct Container
 {
     uint8_t unknown000[8];
-    Object object;
+    SavedStateMachineData object;
 };
 
-void BSFixedString_operator_assign(Object* object);
+void BSFixedString_operator_assign(SavedStateMachineData* object);
 
-void BSTScatterTableEntry_SetValue_SavedStateMachineData(Container* container, const Object* source)
+void BSTScatterTableEntry_SetValue_SavedStateMachineData(Container* container, const SavedStateMachineData* source)
 {
-    Object* target = &container->object;
+    SavedStateMachineData* target = &container->object;
     BSFixedString_operator_assign(target);
-    target->field008 = source->field008;
-    target->field010 = source->field010;
-    target->field014 = source->field014;
-    target->field016 = source->field016;
-    target->field018 = source->field018;
-    target->field01a = source->field01a;
+    target->ActiveSubgraphIdentifier = source->ActiveSubgraphIdentifier;
+    target->iActiveStateID = source->iActiveStateID;
+    target->usActiveTransitionInfoArrayIndex = source->usActiveTransitionInfoArrayIndex;
+    target->usNumActiveTransitions = source->usNumActiveTransitions;
+    target->usIntervalTransitionInfoArrayIndex = source->usIntervalTransitionInfoArrayIndex;
+    target->usNumIntervalTransitions = source->usNumIntervalTransitions;
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_SavedStateMachineData
 
@@ -3985,29 +3985,29 @@ struct AllocatorVtable
 };
 
 // src: reasoned name
-struct Allocator
+struct hkMemoryAllocator
 {
     AllocatorVtable* m_pVtable;  // 0x00
 };
 
 // One 8-byte element.  src: reasoned name
-struct Element
+struct hkStringPtr
 {
-    uint64_t m_uField00;
+    uint64_t m_stringAndFlag;
 };
 
 // src: reasoned name — an array that owns its elements and block.
 struct Container
 {
-    Element* m_pData;      // 0x00
+    hkStringPtr* m_pData;      // 0x00
     int32_t m_iSize;       // 0x08
     uint32_t m_uCapacity;  // 0x0c
 };
 
 // src: reasoned name — destroys every element and frees the block.
-void hkArrayBase_hkStringPtr_clearAndDeallocate(Container* self, Allocator* allocator)
+void hkArrayBase_hkStringPtr_clearAndDeallocate(Container* self, hkMemoryAllocator* allocator)
 {
-    Element* data = self->m_pData;
+    hkStringPtr* data = self->m_pData;
     for (int32_t i = self->m_iSize - 1; i >= 0; --i)
         hkStringPtr_dtor(&data[i]);
 
@@ -4742,7 +4742,7 @@ inline hkMemoryAllocator& getAllocator()
 }
 
 
-struct Entry
+struct LocalFrameOnBone
 {
     hkReferencedObject* object;
     unsigned long long value;
@@ -4750,14 +4750,14 @@ struct Entry
 
 struct EntryArray
 {
-    Entry* m_data;
+    LocalFrameOnBone* m_data;
     int m_size;
     int m_capacityAndFlags;
 };
 
 void hkArray_clearAndDeallocate_hkaSkeleton(EntryArray* array)
 {
-    Entry* data = array->m_data;
+    LocalFrameOnBone* data = array->m_data;
     for (long long i = array->m_size - 1; i >= 0; --i)
     {
         hkReferencedObject* object = data[i].object;
@@ -4902,18 +4902,18 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct Element
+struct hkStringPtr
 {
-	void* value;
+	void* m_stringAndFlag;
 };
 
-void hkStringPtr_dtor(Element* element) throw();
+void hkStringPtr_dtor(hkStringPtr* element) throw();
 
 struct hkArray
 {
 	enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
 
-	Element* m_data;      // 0x00
+	hkStringPtr* m_data;      // 0x00
 	int m_size;                     // 0x08
 	int m_capacityAndFlags;         // 0x0c
 
@@ -4922,7 +4922,7 @@ struct hkArray
 
 void hkArray::hkArray_hkStringPtr_hkContainerHeapAllocator_clearAndDeallocate()
 {
-	Element* data = m_data;
+	hkStringPtr* data = m_data;
 	for (int i = m_size - 1; i >= 0; --i)
 		hkStringPtr_dtor(&data[i]);
 	int flags = m_capacityAndFlags;
@@ -4930,7 +4930,7 @@ void hkArray::hkArray_hkStringPtr_hkContainerHeapAllocator_clearAndDeallocate()
 	if (flags >= 0)
 	{
 		hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-		allocator.Free(m_data, (flags & CAPACITY_MASK) * sizeof(Element));
+		allocator.Free(m_data, (flags & CAPACITY_MASK) * sizeof(hkStringPtr));
 	}
 	m_data = 0;
 	m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
@@ -4947,7 +4947,7 @@ void hkArrayBase_float_copy(float* destination, const float* source, int count)
 
 // @f4 0x141649330
 namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_copy {
-class Shared
+class hkLocalFrame
 {
 public:
     virtual void v0();
@@ -4994,17 +4994,17 @@ public:
     }
 };
 
-struct Entry
+struct LocalFrameOnBone
 {
-    Shared* ptr;
+    hkLocalFrame* ptr;
     uint16_t value;
 
-    Entry& operator=(const Entry& other) throw()
+    LocalFrameOnBone& operator=(const LocalFrameOnBone& other) throw()
     {
-        Shared* p = other.ptr;
+        hkLocalFrame* p = other.ptr;
         if (p)
             p->AddRef();
-        Shared* old = ptr;
+        hkLocalFrame* old = ptr;
         if (old)
             old->Release();
         ptr = other.ptr;
@@ -5013,7 +5013,7 @@ struct Entry
     }
 };
 
-void hkArrayBase_hkaSkeleton_LocalFrameOnBone_copy(Entry* dst, Entry* src, int count)
+void hkArrayBase_hkaSkeleton_LocalFrameOnBone_copy(LocalFrameOnBone* dst, LocalFrameOnBone* src, int count)
 {
     for (int i = 0; i < count; ++i)
         dst[i] = src[i];
@@ -5026,23 +5026,23 @@ namespace ns_hkArrayBase_hkaSkeleton_Partition_copy {
 void hkStringPtr_operator_assign(void** destination, void* const* source);
 
 // A 16-byte element: a reference member, then two 16-bit values.
-struct Element {
-    Element& operator=(const Element& other)
+struct Partition {
+    Partition& operator=(const Partition& other)
     {
-        hkStringPtr_operator_assign(&reference, &other.reference);
+        hkStringPtr_operator_assign(&m_name, &other.m_name);
         first = other.first;
         second = other.second;
         return *this;
     }
 
-    void* reference;  // 00
+    void* m_name;  // 00
     uint16_t first;   // 08
     uint16_t second;  // 0A
     char pad0c[4];
 };
 
 // Copy `count` elements from `source` to `destination` (hkArrayUtil-style element copy).
-void hkArrayBase_hkaSkeleton_Partition_copy(Element* destination, const Element* source, int32_t count)
+void hkArrayBase_hkaSkeleton_Partition_copy(Partition* destination, const Partition* source, int32_t count)
 {
     for (int32_t i = 0; i < count; ++i)
     {
@@ -5053,14 +5053,14 @@ void hkArrayBase_hkaSkeleton_Partition_copy(Element* destination, const Element*
 
 // @f4 0x1416494b0
 namespace ns_hkArrayBase_hkStringPtr_copy {
-struct Element
+struct hkStringPtr
 {
     char data[8];
 };
 
-void hkStringPtr_operator_assign(Element* dst, const Element* src);
+void hkStringPtr_operator_assign(hkStringPtr* dst, const hkStringPtr* src);
 
-void hkArrayBase_hkStringPtr_copy(Element* dst, const Element* src, int count)
+void hkArrayBase_hkStringPtr_copy(hkStringPtr* dst, const hkStringPtr* src, int count)
 {
     for (int i = 0; i < count; ++i)
         hkStringPtr_operator_assign(&dst[i], &src[i]);
@@ -5069,31 +5069,31 @@ void hkArrayBase_hkStringPtr_copy(Element* dst, const Element* src, int count)
 
 // @f4 0x141649500
 namespace ns_hkArrayBase_hkaBone_copy {
-struct Payload
+struct hkStringPtr
 {
     char data[8];
 };
 
-void hkStringPtr_operator_assign(Payload* dst, const Payload* src);
+void hkStringPtr_operator_assign(hkStringPtr* dst, const hkStringPtr* src);
 
-struct Element
+struct hkaBone
 {
-    Payload payload;      // 0x00
-    uint8_t flag;                   // 0x08
+    hkStringPtr m_name;      // 0x00
+    uint8_t m_lockTranslation;                   // 0x08
     char pad09[7];
 
-    Element& operator=(const Element& other)
+    hkaBone& operator=(const hkaBone& other)
     {
         if (this != &other)
         {
-            hkStringPtr_operator_assign(&payload, &other.payload);
-            flag = other.flag;
+            hkStringPtr_operator_assign(&m_name, &other.m_name);
+            m_lockTranslation = other.m_lockTranslation;
         }
         return *this;
     }
 };
 
-void hkArrayBase_hkaBone_copy(Element* dst, const Element* src, int count)
+void hkArrayBase_hkaBone_copy(hkaBone* dst, const hkaBone* src, int count)
 {
     for (int i = 0; i < count; ++i)
         dst[i] = src[i];
@@ -5297,7 +5297,7 @@ hkArrayBase<short>& hkArrayBase<short>::copyFromArray(hkMemoryAllocator& alloc, 
 
 // @f4 0x141649620
 namespace ns_hkArrayBase_float_copyFromArray {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -5312,7 +5312,7 @@ struct IntArray {
     int32_t capacity;
 };
 
-IntArray* hkArrayBase_float_copyFromArray(IntArray* self, Allocator* allocator, const IntArray* source)
+IntArray* hkArrayBase_float_copyFromArray(IntArray* self, hkMemoryAllocator* allocator, const IntArray* source)
 {
     int32_t capacity = self->capacity;
     if ((capacity & 0x3fffffff) < source->size) {
@@ -5533,10 +5533,10 @@ int hkbGeneratorOutput_getNumBoneWeights(const hkbGeneratorOutput* object)
 
 // @f4 0x14164a290
 namespace ns_hkbRagdollInterface_getNumBones {
-struct Object;
+struct hkbRagdollInterface;
 struct Object2;
 
-struct Object
+struct hkbRagdollInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -5558,7 +5558,7 @@ struct Object2
 };
 
 
-int hkbRagdollInterface_getNumBones(Object* apArg1)
+int hkbRagdollInterface_getNumBones(hkbRagdollInterface* apArg1)
 {
     return apArg1->vf10()->m30;
 }
@@ -5650,17 +5650,17 @@ struct hkMemoryRouter {
     hkMemoryAllocator* heap;
 };
 
-struct Elem { char b[24]; };
+struct hkbEvent { char b[24]; };
 
 struct Array {
-    Elem* data;
+    hkbEvent* data;
     int size;
 };
 
 void hkQueue_hkbEvent_releaseMemory(Array* self) {
     int n = self->size;
     if (n != 0) {
-        Elem* data = self->data;
+        hkbEvent* data = self->data;
         static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockFree(data, n * 24);
     }
 }
@@ -5670,17 +5670,17 @@ void hkQueue_hkbEvent_releaseMemory(Array* self) {
 namespace ns_hkRefPtr_hkaSkeleton_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkaSkeleton
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkaSkeleton();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -5689,18 +5689,18 @@ public:
     };
 };
 
-void hkRefPtr_hkaSkeleton_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkaSkeleton_setAndDontIncrementRefCount(hkaSkeleton** slot, hkaSkeleton* object)
 {
-    RefCountedObject* old = *slot;
+    hkaSkeleton* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -5712,17 +5712,17 @@ void hkRefPtr_hkaSkeleton_setAndDontIncrementRefCount(RefCountedObject** slot, R
 namespace ns_hkRefPtr_hkaSkeletonMapper_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkaSkeletonMapper
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkaSkeletonMapper();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -5731,18 +5731,18 @@ public:
     };
 };
 
-void hkRefPtr_hkaSkeletonMapper_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkaSkeletonMapper_setAndDontIncrementRefCount(hkaSkeletonMapper** slot, hkaSkeletonMapper* object)
 {
-    RefCountedObject* old = *slot;
+    hkaSkeletonMapper* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -5754,17 +5754,17 @@ void hkRefPtr_hkaSkeletonMapper_setAndDontIncrementRefCount(RefCountedObject** s
 namespace ns_hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount_BShkbAnimationGraph {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkbCharacterSetup
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkbCharacterSetup();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -5773,18 +5773,18 @@ public:
     };
 };
 
-void hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount(hkbCharacterSetup** slot, hkbCharacterSetup* object)
 {
-    RefCountedObject* old = *slot;
+    hkbCharacterSetup* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -5796,17 +5796,17 @@ void hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount(RefCountedObject** s
 namespace ns_hkRefPtr_hkTask_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkTask
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkTask();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -5815,18 +5815,18 @@ public:
     };
 };
 
-void hkRefPtr_hkTask_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkTask_setAndDontIncrementRefCount(hkTask** slot, hkTask* object)
 {
-    RefCountedObject* old = *slot;
+    hkTask* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -5838,17 +5838,17 @@ void hkRefPtr_hkTask_setAndDontIncrementRefCount(RefCountedObject** slot, RefCou
 namespace ns_hkRefPtr_hkbAnimationBindingSet_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkbAnimationBindingSet
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkbAnimationBindingSet();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -5857,18 +5857,18 @@ public:
     };
 };
 
-void hkRefPtr_hkbAnimationBindingSet_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkbAnimationBindingSet_setAndDontIncrementRefCount(hkbAnimationBindingSet** slot, hkbAnimationBindingSet* object)
 {
-    RefCountedObject* old = *slot;
+    hkbAnimationBindingSet* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -5880,17 +5880,17 @@ void hkRefPtr_hkbAnimationBindingSet_setAndDontIncrementRefCount(RefCountedObjec
 namespace ns_hkRefPtr_hkbBehaviorGraph_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkbBehaviorGraph
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkbBehaviorGraph();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -5899,18 +5899,18 @@ public:
     };
 };
 
-void hkRefPtr_hkbBehaviorGraph_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkbBehaviorGraph_setAndDontIncrementRefCount(hkbBehaviorGraph** slot, hkbBehaviorGraph* object)
 {
-    RefCountedObject* old = *slot;
+    hkbBehaviorGraph* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -5976,17 +5976,17 @@ void hkRefPtr_hkbEventPayload_setAndDontIncrementRefCount(ResourceReference* ref
 namespace ns_hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkbSymbolIdMap
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkbSymbolIdMap();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -5995,18 +5995,18 @@ public:
     };
 };
 
-void hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount(hkbSymbolIdMap** slot, hkbSymbolIdMap* object)
 {
-    RefCountedObject* old = *slot;
+    hkbSymbolIdMap* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -6016,7 +6016,7 @@ void hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount(RefCountedObject** slot
 
 // @f4 0x14164a9d0
 namespace ns_hkQueue_hkbEvent_setCapacity {
-struct Object {
+struct hkbEvent {
     void* unk00;
     void* unk08;
     void* unk10;
@@ -6034,7 +6034,7 @@ struct ThreadContext {
 };
 
 struct RingBuffer {
-    Object* entries;
+    hkbEvent* entries;
     int capacity;
     int start;
     int end;
@@ -6070,7 +6070,7 @@ void hkQueue_hkbEvent_setCapacity(RingBuffer* buffer, int requested)
 
     void* newData = Allocate(newCapacity * EntrySize);
     if (newData) {
-        Object* oldData = buffer->entries;
+        hkbEvent* oldData = buffer->entries;
         if (oldData) {
             int count = buffer->count;
             if (count) {
@@ -6079,7 +6079,7 @@ void hkQueue_hkbEvent_setCapacity(RingBuffer* buffer, int requested)
                 if (end <= start) {
                     int first = buffer->capacity - start;
                     hkString_memCpy(newData, oldData + start, first * EntrySize);
-                    hkString_memCpy((Object*)newData + first, buffer->entries, end * EntrySize);
+                    hkString_memCpy((hkbEvent*)newData + first, buffer->entries, end * EntrySize);
                 } else {
                     hkString_memCpy(newData, oldData + start, count * EntrySize);
                 }
@@ -6093,7 +6093,7 @@ void hkQueue_hkbEvent_setCapacity(RingBuffer* buffer, int requested)
     if (oldCapacity)
         Deallocate(buffer->entries, oldCapacity * EntrySize);
 
-    buffer->entries = (Object*)newData;
+    buffer->entries = (hkbEvent*)newData;
     buffer->capacity = newCapacity;
 }
 }   // namespace ns_hkQueue_hkbEvent_setCapacity

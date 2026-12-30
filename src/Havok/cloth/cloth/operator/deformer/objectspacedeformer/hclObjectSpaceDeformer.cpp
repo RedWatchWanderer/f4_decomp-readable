@@ -17,7 +17,7 @@ public:
     void flagVertexWritten(unsigned int bufferIndex, unsigned int vertexIndex, hclBufferUsage::Component component);
 };
 
-struct Entry4 {
+struct FourBlendEntryBlock {
     unsigned short m_vertexIndices[16];
     char m_rest[0xe0 - 32];
 };
@@ -41,7 +41,7 @@ class hclObjectSpaceDeformer {
 public:
     void flagVerticesWritten(hclBufferUsageTracker& tracker, unsigned int bufferIndex, hclBufferUsage::Component component) const;
 
-    Entry4* m_entries4Data;
+    FourBlendEntryBlock* m_entries4Data;
     int m_entries4Size;
     int m_entries4Cap;
     Entry5* m_entries5Data;

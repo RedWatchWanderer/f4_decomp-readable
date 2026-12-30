@@ -1861,8 +1861,8 @@ public:
     };
 };
 
-struct Object {
-    virtual ~Object();
+struct UIMessage {
+    virtual ~UIMessage();
 };
 
 struct SmallArray {
@@ -1870,14 +1870,14 @@ struct SmallArray {
     BSTArrayBase base;
 };
 
-struct Container {
+struct UIMessageQueue {
     char field_000[8];
-    SmallArray array;
+    SmallArray MessagesA;
     BSSpinLock lock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spin);
-void UIMessage_SetMenuAndType(Object* object, void* source, int count);
+void UIMessage_SetMenuAndType(UIMessage* object, void* source, int count);
 
 struct SpinLockGuard {
     BSSpinLock* lock;
@@ -1891,17 +1891,17 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue_AddMessage_HUDActionPointData(Container* self, void* source, int count, Object** objectSlot)
+void UIMessageQueue_AddMessage_HUDActionPointData(UIMessageQueue* self, void* source, int count, UIMessage** objectSlot)
 {
     SpinLockGuard guard(&self->lock);
     UIMessage_SetMenuAndType(*objectSlot, source, count);
-    Object* object = *objectSlot;
+    UIMessage* object = *objectSlot;
     *objectSlot = 0;
-    SmallArray* array = &self->array;
+    SmallArray* array = &self->MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
-    Object** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<Object**>(&array->allocator.localData) : static_cast<Object**>(array->allocator.heapData);
-    Object** slot = &data[index];
+    UIMessage** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<UIMessage**>(&array->allocator.localData) : static_cast<UIMessage**>(array->allocator.heapData);
+    UIMessage** slot = &data[index];
     if (slot)
         *slot = object;
     else if (object)
@@ -2047,11 +2047,11 @@ struct ItemList {
     void* data[3];
 };
 
-struct ItemContainer {
+struct Manager {
     void* vftable;
-    ItemList list1;
-    ItemList list2;
-    ItemList list3;
+    ItemList UnlimitedA;
+    ItemList LimitedA;
+    ItemList PendingA;
     BSSpinLock lock;
 };
 
@@ -2072,19 +2072,19 @@ struct LockGuard {
     }
 };
 
-void Projectile_Manager_ForEachProjectile_lambda_0e8115cd(ItemContainer* self, void* item, bool flag1, bool flag2, bool flag3) {
+void Projectile_Manager_ForEachProjectile_lambda_0e8115cd(Manager* self, void* item, bool flag1, bool flag2, bool flag3) {
     LockGuard guard(&self->lock);
 
     void* value = item;
 
     if (flag1) {
-        BSTArray_ForEach_lambda_95bba1a9(&self->list1, &value);
+        BSTArray_ForEach_lambda_95bba1a9(&self->UnlimitedA, &value);
     }
     if (flag2) {
-        BSTArray_ForEach_lambda_95bba1a9(&self->list2, &value);
+        BSTArray_ForEach_lambda_95bba1a9(&self->LimitedA, &value);
     }
     if (flag3) {
-        BSTArray_ForEach_lambda_95bba1a9(&self->list3, &value);
+        BSTArray_ForEach_lambda_95bba1a9(&self->PendingA, &value);
     }
 }
 }   // namespace ns_Projectile_Manager_ForEachProjectile_lambda_0e8115cd
@@ -2098,7 +2098,7 @@ struct ItemList {
     void* data[3];
 };
 
-struct ItemContainer {
+struct Manager {
     void* vftable;
     ItemList list1;
     ItemList list2;
@@ -2123,7 +2123,7 @@ struct LockGuard {
     }
 };
 
-void Projectile_Manager_ForEachProjectile_lambda_e70009a0(ItemContainer* self, void* item, bool flag1, bool flag2, bool flag3) {
+void Projectile_Manager_ForEachProjectile_lambda_e70009a0(Manager* self, void* item, bool flag1, bool flag2, bool flag3) {
     LockGuard guard(&self->lock);
 
     void* value = item;

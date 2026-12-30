@@ -1551,16 +1551,16 @@ struct NiRefObject
     long referenceCount;
 };
 
-struct ReferenceOwner : NiRefObject
+struct CombatPathController : NiRefObject
 {
-    NiRefObject* object;
+    NiRefObject* spNextController;
 };
 
 void CombatObjectBase_dtor(NiRefObject* owner);
 
-void CombatPathController_dtor(ReferenceOwner* owner)
+void CombatPathController_dtor(CombatPathController* owner)
 {
-    NiRefObject* object = owner->object;
+    NiRefObject* object = owner->spNextController;
     if (object && !_InterlockedDecrement(&object->referenceCount))
     {
         object->DeleteThis();
@@ -1741,18 +1741,18 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: reasoned name. An object that holds a counted reference at +0x10 on top of its base part.
-struct CountedRefMemberHolder10 {
+struct CombatPathController {
     char base[0x10];          // 00 (destroyed by the base destructor)
-    CountedRefObject* member;  // 10
+    CountedRefObject* spNextController;  // 10
 };
 
 void CombatObjectBase_dtor(void* object);  // the base part's destructor
 
 // src: reasoned name (the scalar deleting destructor of such an object, written out). Drops the counted
 // reference, runs the base destructor, and returns the memory to the engine heap when bit 0 of flags is set.
-CountedRefMemberHolder10* CombatPathController_scalar_deleting_dtor(CountedRefMemberHolder10* object, uint32_t flags)
+CombatPathController* CombatPathController_scalar_deleting_dtor(CombatPathController* object, uint32_t flags)
 {
-    CountedRefObject* member = object->member;
+    CountedRefObject* member = object->spNextController;
     if (member && _InterlockedDecrement(&member->refCount) == 0) {
         member->DeleteThis();
     }
@@ -1867,8 +1867,8 @@ struct Timestamp {
 };
 
 // A pair of floats that start at the lowest float.  src: reasoned
-struct FloatRange {
-    FloatRange() : low(-3.402823466e+38f), high(-3.402823466e+38f) {}
+struct AITimer {
+    AITimer() : low(-3.402823466e+38f), high(-3.402823466e+38f) {}
 
     float low;
     float high;
@@ -1902,8 +1902,8 @@ public:
     uint32_t unknown1c;
     NiPointer<void> entry;
     NiPointer<void> exit;
-    FloatRange enterTime;
-    FloatRange exitTime;
+    AITimer enterTime;
+    AITimer exitTime;
     Counter count;
 };
 
@@ -2083,7 +2083,7 @@ void CombatPathController_Init()
 
 // @f4 0x1409bbbb0
 namespace ns_BSPathingNode_IsWaypointNode {
-struct Object
+struct BSPathingNode
 {
     uint32_t BSPathingNode_IsWaypointNode() const;
 
@@ -2093,7 +2093,7 @@ struct Object
 };
 
 // Returns flag bit 3.
-uint32_t Object::BSPathingNode_IsWaypointNode() const
+uint32_t BSPathingNode::BSPathingNode_IsWaypointNode() const
 {
     return flag;
 }
@@ -2124,7 +2124,7 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_MergeObjects(void
 
 // @f4 0x1409bbc00
 namespace ns_BGSMaterialType_QCanTunnel {
-struct Object
+struct BGSMaterialType
 {
     uint32_t BGSMaterialType_QCanTunnel() const;
 
@@ -2134,7 +2134,7 @@ struct Object
 };
 
 // Returns flag bit 2.
-uint32_t Object::BGSMaterialType_QCanTunnel() const
+uint32_t BGSMaterialType::BGSMaterialType_QCanTunnel() const
 {
     return flag;
 }
@@ -2227,20 +2227,20 @@ void FlaggedObject144::CombatPathingRequest_SetFlag(uint32_t mask, bool set)
 // @f4 0x1409bbc90
 namespace ns_CombatTunnelPathController_SetFlag {
 // An object with 32-bit flags at +0x40.  src: reasoned name
-struct Flags {
+struct CombatTunnelPathController {
     char unknown000[0x40];
-    uint32_t bits;
+    uint32_t Flags;
 
     void CombatTunnelPathController_SetFlag(uint32_t mask, bool on);
 };
 
 // Sets or clears the masked flags.
-void Flags::CombatTunnelPathController_SetFlag(uint32_t mask, bool on)
+void CombatTunnelPathController::CombatTunnelPathController_SetFlag(uint32_t mask, bool on)
 {
     if (on)
-        bits |= mask;
+        Flags |= mask;
     else
-        bits &= ~mask;
+        Flags &= ~mask;
 }
 }   // namespace ns_CombatTunnelPathController_SetFlag
 

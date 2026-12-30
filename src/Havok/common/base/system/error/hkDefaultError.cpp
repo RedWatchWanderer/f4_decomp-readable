@@ -87,9 +87,9 @@ hkDefaultError* hkDefaultError_ctor(hkDefaultError* self, void (__cdecl* f)(char
 
 // @f4 0x141997240
 namespace ns_hkDefaultError_setEnabled {
-struct Object;
+struct hkDefaultError;
 
-struct Object
+struct hkDefaultError
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -99,7 +99,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(void*, void*, __int64, int);
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*, __int64);
 
-void hkDefaultError_setEnabled(Object* apArg1, int apArg2, unsigned char apArg3)
+void hkDefaultError_setEnabled(hkDefaultError* apArg1, int apArg2, unsigned char apArg3)
 {
     __int64 tmp;
     if (apArg3 != 0)
@@ -139,21 +139,21 @@ hkBool hkDefaultError::isEnabled(int id)
 
 // @f4 0x1419972b0
 namespace ns_hkDefaultError_enableAll {
-struct Object;
+struct hkDefaultError;
 
-struct Object
+struct hkDefaultError
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0x2f];
-    int m40; // +0x40
+    int m_minimumMessageLevel; // +0x40
 };
 
 void hkMapBase_clear_uint64(void*);
 
-void hkDefaultError_enableAll(Object* apArg1)
+void hkDefaultError_enableAll(hkDefaultError* apArg1)
 {
-    apArg1->m40 = 0;
+    apArg1->m_minimumMessageLevel = 0;
     hkMapBase_clear_uint64(&apArg1->m10);
 }
 }   // namespace ns_hkDefaultError_enableAll
@@ -278,25 +278,25 @@ struct IntArray {
     uint32_t unk0c;
 };
 
-struct IntArrayOwner {
+struct hkDefaultError {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    IntArray array;
+    uint32_t m_disabledAssertIds_m_map_m_numElems;
+    uint32_t m_disabledAssertIds_m_map_m_hashMod;
+    IntArray m_sectionIds;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, IntArray* array, uint32_t allocatorTag);
 
-void hkDefaultError_sectionBegin(IntArrayOwner* owner, int32_t value)
+void hkDefaultError_sectionBegin(hkDefaultError* owner, int32_t value)
 {
-    IntArray* array = &owner->array;
+    IntArray* array = &owner->m_sectionIds;
 
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
@@ -322,18 +322,18 @@ void hkDefaultError_sectionEnd::dec()
 
 // @f4 0x1419975a0
 namespace ns_hkDefaultError_dtor {
-struct Object;
+struct hkDefaultError;
 struct Object2;
 
-struct Object
+struct hkDefaultError
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
-    void* m20; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
+    void* m_sectionIds_m_data; // +0x20
+    int m_sectionIds_m_size; // +0x28
+    int m_sectionIds_m_capacityAndFlags; // +0x2c
 };
 
 struct Object2
@@ -350,16 +350,16 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
-void* hkDefaultError_dtor(Object* apArg1)
+void* hkDefaultError_dtor(hkDefaultError* apArg1)
 {
-    int value = apArg1->m2c;
-    apArg1->m28 = 0;
+    int value = apArg1->m_sectionIds_m_capacityAndFlags;
+    apArg1->m_sectionIds_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m20, (value & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_sectionIds_m_data, (value & 0x3fffffff) * 4);
     }
-    apArg1->m20 = 0;
-    apArg1->m2c = 0x80000000;
+    apArg1->m_sectionIds_m_data = 0;
+    apArg1->m_sectionIds_m_capacityAndFlags = 0x80000000;
     hkMapBase_clearAndDeallocate_uint64(&apArg1->m10, &hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;

@@ -38,18 +38,18 @@ void BGSMod_Attachment_Instance_Init(S* self, void* p)
 
 // @f4 0x14004a1f0
 namespace ns_BGSMod_Attachment_Instance_Save {
-struct Src {
+struct Instance {
     void* ptr;
     uint8_t b8;
     uint8_t b9;
 };
 
-struct Stream {
+struct ScrapStreamer {
     uint8_t unk00[0x10];
     uint8_t* pos;
 };
 
-void BGSMod_Attachment_Instance_Save(Src* self, Stream* s)
+void BGSMod_Attachment_Instance_Save(Instance* self, ScrapStreamer* s)
 {
     if (!self->ptr)
         return;
@@ -67,7 +67,7 @@ void BGSMod_Attachment_Instance_Save(Src* self, Stream* s)
 
 // @f4 0x14004a280
 namespace ns_BGSMod_Attachment_Instance_Load {
-struct SaveReader
+struct ScrapStreamer
 {
     const uint8_t* start;
     const uint8_t* limit;
@@ -85,7 +85,7 @@ struct SaveReader
     }
 };
 
-struct SavedReference
+struct Instance
 {
     uint64_t referenceId;
     uint8_t state;
@@ -93,7 +93,7 @@ struct SavedReference
     uint8_t visible : 1;
 };
 
-void BGSMod_Attachment_Instance_Load(SavedReference* reference, SaveReader* reader)
+void BGSMod_Attachment_Instance_Load(Instance* reference, ScrapStreamer* reader)
 {
     reference->referenceId = reader->Read<uint32_t>();
     if (reader->version > 0x30)
@@ -241,8 +241,8 @@ void Data::Load(ScrapStreamer& arStream)
 // @f4 0x14004a490
 namespace ns_BGSMod_Container_Data_GetSaveSize {
 extern "C" void BGSMod_Container_Data_ForEachAttachment_lambda_cb3a2497(void*, void**);
-struct S { char pad[8]; void* f8; char pad2[4]; uint32_t f14; };
-uint32_t BGSMod_Container_Data_GetSaveSize(S* self)
+struct Data { char pad[8]; void* f8; char pad2[4]; uint32_t f14; };
+uint32_t BGSMod_Container_Data_GetSaveSize(Data* self)
 {
     uint32_t v = 8;
     void* p = &v;
@@ -257,14 +257,14 @@ uint32_t BGSMod_Container_Data_GetSaveSize(S* self)
 
 // @f4 0x14004a580
 namespace ns_BGSMod_Container_ctor {
-struct S { void* f0; uint32_t f8; };
-struct Tmp { uint64_t a, b, c; };
-extern "C" void BGSMod_Container_GetData(void* p, Tmp* t);
-extern "C" void BGSMod_Container_Set(S* self, Tmp* t);
-S* BGSMod_Container_ctor(S* self, void* p) {
+struct Container { void* f0; uint32_t f8; };
+struct Data { uint64_t a, b, c; };
+extern "C" void BGSMod_Container_GetData(void* p, Data* t);
+extern "C" void BGSMod_Container_Set(Container* self, Data* t);
+Container* BGSMod_Container_ctor(Container* self, void* p) {
     self->f0 = nullptr;
     self->f8 = 0;
-    Tmp t = {0, 0, 0};
+    Data t = {0, 0, 0};
     BGSMod_Container_GetData(p, &t);
     BGSMod_Container_Set(self, &t);
     return self;
@@ -1840,9 +1840,9 @@ struct Instance
     uint64_t unk08;
 };
 
-struct LocalContainer
+struct Container
 {
-    const uint8_t* data;
+    const uint8_t* pBuffer;
     uint32_t chunkOffset;
     uint32_t unk0C;
 };
@@ -1853,12 +1853,12 @@ struct Functor
     Instance** ppCursor;
 };
 
-ForEachResult BGSMod_Container_ForEachAttachment_lambda_505f0c71(const LocalContainer* apThis, Functor& arFunctor)
+ForEachResult BGSMod_Container_ForEachAttachment_lambda_505f0c71(const Container* apThis, Functor& arFunctor)
 {
     // Locate the attachment chunk (type 0) in the chunk header table.
     const uint32_t* header = 0;
     uint32_t offset;
-    const uint8_t* data = apThis->data;
+    const uint8_t* data = apThis->pBuffer;
     if (data != 0)
     {
         const uint8_t* chunk = data + apThis->chunkOffset;
@@ -1886,7 +1886,7 @@ ForEachResult BGSMod_Container_ForEachAttachment_lambda_505f0c71(const LocalCont
     uint32_t count;
     if (header != 0)
     {
-        instances = (Instance*)(apThis->data + offset);
+        instances = (Instance*)(apThis->pBuffer + offset);
         count = (*header >> 4) & 0xFFFFF;
     }
     else
@@ -2427,7 +2427,7 @@ struct SectionRange {
 };
 
 // A block of packed sections with a section table at headerOffset.
-struct SectionBlock {
+struct Container {
     uint8_t* data;
     uint32_t headerOffset;
 
@@ -2456,7 +2456,7 @@ struct SectionBlock {
 };
 
 // Runs the fixup over every record of the type-1 section, stopping when it returns 0.
-int SectionBlock::BGSMod_Container_ForEachPropertyMod_lambda_37a9abd6(RecordFixup& fixup)
+int Container::BGSMod_Container_ForEachPropertyMod_lambda_37a9abd6(RecordFixup& fixup)
 {
     SectionRange range = GetRecords();
     int result = 1;
@@ -3204,7 +3204,7 @@ Setting::Setting(void* a2, uint32_t a3)
 
 // @f4 0x14004dca0
 namespace ns_BGSMod_Property_Mod_ctor {
-struct Obj
+struct Mod
 {
     char pad00[8];
     uint32_t index : 11;    // 0x08
@@ -3213,9 +3213,9 @@ struct Obj
     uint16_t word0c;        // 0x0c
 };
 
-void BGSMod_Property_Mod_ClearData(Obj* self);
+void BGSMod_Property_Mod_ClearData(Mod* self);
 
-Obj* BGSMod_Property_Mod_ctor(Obj* self, uint32_t value)
+Mod* BGSMod_Property_Mod_ctor(Mod* self, uint32_t value)
 {
     self->index = value;
     self->extra = 0;
@@ -3459,25 +3459,25 @@ uint32_t BSTTupleBGSKeywordUintArrayScrap::BSTArray_BSTTuple_BGSKeyword_unsigned
 // @f4 0x14004e140
 namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add {
 // BGSMod::Attachment::Instance
-struct BGSMod_Attachment_Instance {
-    uint64_t value0;
+struct Instance {
+    uint64_t pMod;
     uint64_t value1;
 };
 class ScrapHeap;
 
 // BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>
 struct BGSMod_Attachment_InstanceArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const BGSMod_Attachment_Instance& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const Instance& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BGSMod_Attachment_InstanceArrayScrap::Add(const BGSMod_Attachment_Instance& item)
+uint32_t BGSMod_Attachment_InstanceArrayScrap::Add(const Instance& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSMod_Attachment_Instance));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Instance));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BGSMod_Attachment_Instance*>(data)[index]) BGSMod_Attachment_Instance(item);
+        new (&static_cast<Instance*>(data)[index]) Instance(item);
     }
     return index;
 }
@@ -3818,18 +3818,18 @@ struct Data
     uint32_t uiPropertyModCount;    // 0x14
 };
 
-struct LocalContainer
+struct Container
 {
-    uint8_t* pData;                 // 0x00
-    uint32_t uiHeaderOffset;        // 0x08
+    uint8_t* pBuffer;                 // 0x00
+    uint32_t uiSize;        // 0x08
 
     void* FindSection(uint8_t type, uint32_t& count) const
     {
         void* result;
-        uint8_t* base = pData;
+        uint8_t* base = pBuffer;
         if (base)
         {
-            const SectionHeader* hdr = (const SectionHeader*)(base + uiHeaderOffset);
+            const SectionHeader* hdr = (const SectionHeader*)(base + uiSize);
             if (hdr)
             {
                 uint32_t offset = 0;
@@ -3857,7 +3857,7 @@ struct LocalContainer
     Data& BGSMod_Container_GetData(Data& arDest) const;
 };
 
-Data& LocalContainer::BGSMod_Container_GetData(Data& arDest) const
+Data& Container::BGSMod_Container_GetData(Data& arDest) const
 {
     arDest.AttachmentA = FindSection(0, arDest.uiAttachmentCount);
     arDest.PropertyModA = FindSection(1, arDest.uiPropertyModCount);

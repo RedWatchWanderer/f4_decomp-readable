@@ -182,42 +182,42 @@ struct NiPoint3
 extern NiPoint3 NiPoint3_ZERO;
 
 // The object reset here. Its first 0x30 bytes are not touched by this function.
-struct VectorSetOwner
+struct MovementTweenerAgentFixedDelta
 {
 	void* unk00;          // 00
 	void* unk08;          // 08
-	void* unk10;          // 10
+	void* pMovementState;          // 10
 	void* unk18;          // 18
 	void* unk20;          // 20
 	void* unk28;          // 28
-	int m_count;          // 30
-	int unk34;            // 34
-	NiPoint3 m_vector38;  // 38
-	NiPoint3 m_vector44;  // 44
-	NiPoint3 m_vector50;  // 50
-	NiPoint3 m_vector5C;  // 5C
-	NiPoint3 m_vector68;  // 68
-	NiPoint3 m_vector74;  // 74
+	int State;          // 30
+	int MyID;            // 34
+	NiPoint3 NormalizedTranslation;  // 38
+	NiPoint3 StartVelocity;  // 44
+	NiPoint3 EndVelocity;  // 50
+	NiPoint3 NormalizedRotation;  // 5C
+	NiPoint3 StartRotSpeed;  // 68
+	NiPoint3 EndRotSpeed;  // 74
 	void* m_pointer80;    // 80
 	void* m_pointer88;    // 88
-	int m_value90;        // 90
+	int fClipTime;        // 90
 
 	void MovementTweenerAgentFixedDelta_Init();
 };
 
 // Clears the count, sets the six vectors to the global point and clears the trailing fields.
-void VectorSetOwner::MovementTweenerAgentFixedDelta_Init()
+void MovementTweenerAgentFixedDelta::MovementTweenerAgentFixedDelta_Init()
 {
-	m_count = 0;
-	m_vector5C = NiPoint3_ZERO;
-	m_vector38 = NiPoint3_ZERO;
-	m_vector44 = NiPoint3_ZERO;
-	m_vector50 = NiPoint3_ZERO;
-	m_vector68 = NiPoint3_ZERO;
-	m_vector74 = NiPoint3_ZERO;
+	State = 0;
+	NormalizedRotation = NiPoint3_ZERO;
+	NormalizedTranslation = NiPoint3_ZERO;
+	StartVelocity = NiPoint3_ZERO;
+	EndVelocity = NiPoint3_ZERO;
+	StartRotSpeed = NiPoint3_ZERO;
+	EndRotSpeed = NiPoint3_ZERO;
 	m_pointer80 = 0;
 	m_pointer88 = 0;
-	m_value90 = 0;
+	fClipTime = 0;
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_Init
 
@@ -231,19 +231,19 @@ struct VTable {
     void (*func08)(void*, void*, void*);
 };
 
-struct Obj {
+struct MovementTweenerAgentFixedDelta {
     uint8_t unk00[0x20];
     uint8_t unk20[0x08];
     uint8_t unk28[0x70];
-    void* unk98;
+    void* pRegisterInterface;
 };
 
-extern "C" void MovementTweenerAgentFixedDelta_RegisterWithController(Obj* self, void* arg)
+extern "C" void MovementTweenerAgentFixedDelta_RegisterWithController(MovementTweenerAgentFixedDelta* self, void* arg)
 {
-    self->unk98 = arg;
+    self->pRegisterInterface = arg;
     VTable* vt = *reinterpret_cast<VTable**>(arg);
     vt->func08(arg, &IMovementSetCorrectionData_TypeString, self->unk20);
-    void* p = self->unk98;
+    void* p = self->pRegisterInterface;
     VTable* vt2 = *reinterpret_cast<VTable**>(p);
     vt2->func08(p, &IMovementQueryTweenerState_TypeString, self->unk28);
 }
@@ -254,22 +254,22 @@ namespace ns_MovementTweenerAgentFixedDelta_UnregisterWithController {
 extern "C" void* IMovementSetCorrectionData_TypeString;
 extern "C" void* IMovementQueryTweenerState_TypeString;
 
-struct MovementTweenerAgentFixedDelta_UnregisterWithController_Struct {
+struct MovementTweenerAgentFixedDelta {
     uint8_t unk00[0x98];
-    void* unk98;
+    void* pRegisterInterface;
 };
 
-extern "C" void MovementTweenerAgentFixedDelta_UnregisterWithController(MovementTweenerAgentFixedDelta_UnregisterWithController_Struct* self)
+extern "C" void MovementTweenerAgentFixedDelta_UnregisterWithController(MovementTweenerAgentFixedDelta* self)
 {
-    void* obj = self->unk98;
+    void* obj = self->pRegisterInterface;
     if (obj != nullptr) {
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*VFunc)(void*, void*);
         reinterpret_cast<VFunc>(vtable[4])(obj, &IMovementSetCorrectionData_TypeString);
-        void* obj2 = self->unk98;
+        void* obj2 = self->pRegisterInterface;
         void** vtable2 = *reinterpret_cast<void***>(obj2);
         reinterpret_cast<VFunc>(vtable2[4])(obj2, &IMovementQueryTweenerState_TypeString);
-        self->unk98 = nullptr;
+        self->pRegisterInterface = nullptr;
     }
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_UnregisterWithController
@@ -955,11 +955,11 @@ void BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_Destroy(void
 
 // @f4 0x1424f92f0
 namespace ns_MovementTweenerAgentFixedDelta_StateData_Init {
-struct Obj {
-    int m_value;
+struct StateData {
+    int fCurrentTime;
 };
 
-void MovementTweenerAgentFixedDelta_StateData_Init(Obj* self) { self->m_value = 0; }
+void MovementTweenerAgentFixedDelta_StateData_Init(StateData* self) { self->fCurrentTime = 0; }
 }   // namespace ns_MovementTweenerAgentFixedDelta_StateData_Init
 
 // @f4 0x142b3a2e0

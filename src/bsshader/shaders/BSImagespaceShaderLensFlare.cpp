@@ -18,7 +18,7 @@
 
 // @f4 0x142818510
 namespace ns_BSLensFlareSpriteRenderData_StartTextureLoad {
-struct Object {
+struct BSLensFlareSpriteRenderData {
     char pad00[0x38];
     char name[8];     // 38
     char target[8];   // 40
@@ -27,7 +27,7 @@ const char* BSFixedString_QString(void* name);
 void BSTextureDB_Request_char(const char* name, void* target, bool a, void* b, uint32_t c, uint32_t d, bool e, bool f, bool g);
 
 // Runs BSTextureDB_Request_char for the object's name and target.
-void BSLensFlareSpriteRenderData_StartTextureLoad(Object* object)
+void BSLensFlareSpriteRenderData_StartTextureLoad(BSLensFlareSpriteRenderData* object)
 {
     BSTextureDB_Request_char(BSFixedString_QString(object->name), object->target, true, 0, 0, 0, false, true, false);
 }
@@ -497,9 +497,9 @@ void BSImagespaceShaderLensFlare::RestoreRenderState()
 
 // @f4 0x14281a100
 namespace ns_BSImagespaceShaderLensFlareVisibility_ctor {
-struct Object;
+struct BSImagespaceShaderLensFlareVisibility;
 
-struct Object
+struct BSImagespaceShaderLensFlareVisibility
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -518,10 +518,10 @@ extern char str_LensFlareVis[];
 extern void* BSImagespaceShaderLensFlareVisibility_vftable_NiRefObject[];
 extern void* BSImagespaceShaderLensFlareVisibility_vftable_BSReloadShaderI[];
 extern void* BSImagespaceShaderLensFlareVisibility_vftable[];
-void BSImagespaceShader_ctor(Object*, void*);
-void BSImagespaceShader_Initialize(Object*);
+void BSImagespaceShader_ctor(BSImagespaceShaderLensFlareVisibility*, void*);
+void BSImagespaceShader_Initialize(BSImagespaceShaderLensFlareVisibility*);
 
-Object* BSImagespaceShaderLensFlareVisibility_ctor(Object* apThis)
+BSImagespaceShaderLensFlareVisibility* BSImagespaceShaderLensFlareVisibility_ctor(BSImagespaceShaderLensFlareVisibility* apThis)
 {
 	BSImagespaceShader_ctor(apThis, str_LensFlareVis);
 	apThis->pVtable = BSImagespaceShaderLensFlareVisibility_vftable_NiRefObject;
@@ -806,12 +806,12 @@ bool BSImagespaceShaderLensFlare_lambda_5e9e5dc8_helper_func_cdecl(void* apArg)
 
 // @f4 0x14281a5a0
 namespace ns_BSImagespaceShaderLensFlare_dtor {
-struct Member240
+struct ImageSpaceShaderParam
 {
 	char data[0x90];
 };
 
-struct Member2d0
+struct ImageSpaceTexture
 {
 	char data[0x28];
 };
@@ -826,24 +826,24 @@ struct Member320
 	char data[0x8];
 };
 
-struct Object
+struct BSImagespaceShaderLensFlare
 {
 	char pad00[0x240];
-	Member240 k240;
-	Member2d0 k2d0;
-	Member2f8 k2f8;
-	Member320 k320;
+	ImageSpaceShaderParam Param;
+	ImageSpaceTexture RenderTarget;
+	Member2f8 LensFlareSampler;
+	Member320 DepthSampler;
 };
 void ImageSpaceTexture_dtor(void* apThis);
 void ImageSpaceShaderParam_dtor(void* apThis);
-void BSImagespaceShader_dtor(Object* apThis);
+void BSImagespaceShader_dtor(BSImagespaceShaderLensFlare* apThis);
 
-void BSImagespaceShaderLensFlare_dtor(Object* apThis)
+void BSImagespaceShaderLensFlare_dtor(BSImagespaceShaderLensFlare* apThis)
 {
-	ImageSpaceTexture_dtor(&apThis->k320);
-	ImageSpaceTexture_dtor(&apThis->k2f8);
-	ImageSpaceTexture_dtor(&apThis->k2d0);
-	ImageSpaceShaderParam_dtor(&apThis->k240);
+	ImageSpaceTexture_dtor(&apThis->DepthSampler);
+	ImageSpaceTexture_dtor(&apThis->LensFlareSampler);
+	ImageSpaceTexture_dtor(&apThis->RenderTarget);
+	ImageSpaceShaderParam_dtor(&apThis->Param);
 	BSImagespaceShader_dtor(apThis);
 }
 }   // namespace ns_BSImagespaceShaderLensFlare_dtor
@@ -867,13 +867,13 @@ inline void GameHeapFree(void* memory)
 }
 
 // A render target slot held by the shader (0x28 bytes).
-struct RenderTargetSlot
+struct ImageSpaceTexture
 {
     uint8_t data[0x28];
 };
 
 // The shader's parameter table.
-struct ShaderParameters
+struct ImageSpaceShaderParam
 {
     uint8_t data[0x90];
 };
@@ -882,16 +882,16 @@ struct ShaderParameters
 struct BSImagespaceShaderLensFlare
 {
     uint8_t base[0x240];
-    ShaderParameters parameters;   // 0x240
-    RenderTargetSlot target0;  // 0x2d0
-    RenderTargetSlot target1;  // 0x2f8
-    RenderTargetSlot target2;   // 0x320
+    ImageSpaceShaderParam parameters;   // 0x240
+    ImageSpaceTexture target0;  // 0x2d0
+    ImageSpaceTexture target1;  // 0x2f8
+    ImageSpaceTexture target2;   // 0x320
 
     BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare_scalar_deleting_dtor(uint32_t flags);
 };
 
-void ImageSpaceTexture_dtor(RenderTargetSlot* slot);
-void ImageSpaceShaderParam_dtor(ShaderParameters* parameters);
+void ImageSpaceTexture_dtor(ImageSpaceTexture* slot);
+void ImageSpaceShaderParam_dtor(ImageSpaceShaderParam* parameters);
 void BSImagespaceShader_dtor(BSImagespaceShaderLensFlare* shader);
 
 // Deleting destructor: destroys the members in reverse order, then the base, and frees the object when asked to.
@@ -957,16 +957,16 @@ Descriptor* BSImagespaceShaderLensFlareVisibility_GetImagespaceFXMacros(Describe
 
 // @f4 0x14281a770
 namespace ns_BSLensFlareSpriteRenderData_GetLoadedTexture {
-struct Object;
+struct BSLensFlareSpriteRenderData;
 struct Object2;
-struct Object3;
+struct NiTexture;
 struct Object4;
 
-struct Object
+struct BSLensFlareSpriteRenderData
 {
     bool pad0[0x40];
-    Object2* m40;
-    Object4* m48;
+    Object2* hTexture;
+    Object4* spLoadedTexture;
 };
 
 struct Object2
@@ -974,13 +974,13 @@ struct Object2
     uint8_t pad0[0xc];
     volatile int mc;
     uint8_t pad10[0x10];
-    Object3* m20;
+    NiTexture* m20;
 };
 
-struct Object3
+struct NiTexture
 {
     bool pad0[0x8];
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object4
@@ -992,28 +992,28 @@ struct Object4
     int m18;
 };
 
-void* BSLensFlareSpriteRenderData_GetLoadedTexture(Object* apArg1)
+void* BSLensFlareSpriteRenderData_GetLoadedTexture(BSLensFlareSpriteRenderData* apArg1)
 {
-    if (apArg1->m40 != 0)
+    if (apArg1->hTexture != 0)
     {
-        int hoist0 = apArg1->m40->mc & 0x70000000;
+        int hoist0 = apArg1->hTexture->mc & 0x70000000;
         hoist0 = hoist0 + 0xd0000000;
         if ((hoist0 & 0xefffffff) == 0)
         {
-            Object3* hoist1 = apArg1->m40->m20;
-            if ((void*)apArg1->m48 != (void*)hoist1)
+            NiTexture* hoist1 = apArg1->hTexture->m20;
+            if ((void*)apArg1->spLoadedTexture != (void*)hoist1)
             {
                 void* value4 = hoist1;
-                __declspec(align(16)) Object4* value5 = apArg1->m48;
+                __declspec(align(16)) Object4* value5 = apArg1->spLoadedTexture;
                 if (hoist1 != 0)
                 {
-                    void* value2 = (&apArg1->m48)[0];
-                    void* value3 = (&apArg1->m40->m20)[0];
-                    _InterlockedIncrement((long*)&apArg1->m40->m20->m8);
+                    void* value2 = (&apArg1->spLoadedTexture)[0];
+                    void* value3 = (&apArg1->hTexture->m20)[0];
+                    _InterlockedIncrement((long*)&apArg1->hTexture->m20->m_uiRefCount);
                     value5 = (Object4*)value2;
                     value4 = value3;
                 }
-                (&apArg1->m48)[0] = (Object4*)value4;
+                (&apArg1->spLoadedTexture)[0] = (Object4*)value4;
                 if (value5 != 0)
                 {
                     if (_InterlockedDecrement((long*)&value5->m8) == 0)
@@ -1022,12 +1022,12 @@ void* BSLensFlareSpriteRenderData_GetLoadedTexture(Object* apArg1)
                     }
                 }
             }
-            (apArg1->m48->m18) &= -0x41;
+            (apArg1->spLoadedTexture->m18) &= -0x41;
             goto tail_p2;
         }
     }
     tail_p2:
-    return &apArg1->m48;
+    return &apArg1->spLoadedTexture;
 }
 }   // namespace ns_BSLensFlareSpriteRenderData_GetLoadedTexture
 

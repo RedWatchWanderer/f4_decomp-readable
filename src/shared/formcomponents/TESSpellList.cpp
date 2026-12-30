@@ -116,21 +116,21 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct TESSpellList {
     uint64_t unk00;
-    void* ptr08;
+    void* pSpellData;
 };
 
-extern "C" void TESSpellList_ClearDataComponent(Cls* self)
+extern "C" void TESSpellList_ClearDataComponent(TESSpellList* self)
 {
-    void* p = self->ptr08;
+    void* p = self->pSpellData;
     if (p != nullptr) {
         TESSpellList_SpellData_dtor(p);
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
-        self->ptr08 = nullptr;
+        self->pSpellData = nullptr;
     }
 }
 }   // namespace ns_TESSpellList_ClearDataComponent
@@ -143,21 +143,21 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct TESSpellList {
     uint64_t unk00;
-    void* ptr08;
+    void* pSpellData;
 };
 
-extern "C" void TESSpellList_FreeSpellList(Cls* self)
+extern "C" void TESSpellList_FreeSpellList(TESSpellList* self)
 {
-    void* p = self->ptr08;
+    void* p = self->pSpellData;
     if (p != nullptr) {
         TESSpellList_SpellData_dtor(p);
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
-        self->ptr08 = nullptr;
+        self->pSpellData = nullptr;
     }
 }
 }   // namespace ns_TESSpellList_FreeSpellList
@@ -328,11 +328,11 @@ namespace ns_TESSpellList_RemoveSpell_TESShout {
 class LocalTESShout;
 
 // TESSpellList::SpellData
-struct LocalSpellData
+struct SpellData
 {
     void** pSpellItems;                  // 0x00
-    void** pLevSpells;                   // 0x08
-    LocalTESShout** pShouts;        // 0x10
+    void** pLevSpellsA;                   // 0x08
+    LocalTESShout** pShoutsA;        // 0x10
     uint32_t uiSpellItemCount;           // 0x18
     uint32_t uiLevSpellCount;            // 0x1C
     uint32_t uiShoutCount;               // 0x20
@@ -340,31 +340,31 @@ struct LocalSpellData
 };
 
 // TESSpellList
-struct LocalTESSpellList
+struct TESSpellList
 {
     void* pVtable;                       // 0x00
-    LocalSpellData* pSpellData;     // 0x08
+    SpellData* pSpellData;     // 0x08
 
     void TESSpellList_RemoveSpell_TESShout(LocalTESShout* apSpell, bool abMaintainOrder);
 };
 
-void LocalTESSpellList::TESSpellList_RemoveSpell_TESShout(LocalTESShout* apSpell, bool abMaintainOrder)
+void TESSpellList::TESSpellList_RemoveSpell_TESShout(LocalTESShout* apSpell, bool abMaintainOrder)
 {
     if (!pSpellData)
         return;
 
     for (uint32_t i = 0; i < pSpellData->uiShoutCount; ++i)
     {
-        if (pSpellData->pShouts[i] == apSpell)
+        if (pSpellData->pShoutsA[i] == apSpell)
         {
             if (abMaintainOrder)
             {
                 for (uint32_t j = i; j < pSpellData->uiShoutCount - 1; ++j)
-                    pSpellData->pShouts[j] = pSpellData->pShouts[j + 1];
+                    pSpellData->pShoutsA[j] = pSpellData->pShoutsA[j + 1];
             }
             else
             {
-                pSpellData->pShouts[i] = pSpellData->pShouts[pSpellData->uiShoutCount - 1];
+                pSpellData->pShoutsA[i] = pSpellData->pShoutsA[pSpellData->uiShoutCount - 1];
             }
 
             i = pSpellData->uiShoutCount--;
@@ -1116,27 +1116,27 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+struct SpellData {
+    void* pSpellsA;
+    void* pLevSpellsA;
+    void* pShoutsA;
 };
 
-extern "C" void TESSpellList_SpellData_dtor(Cls* self)
+extern "C" void TESSpellList_SpellData_dtor(SpellData* self)
 {
-    void* p0 = self->unk00;
+    void* p0 = self->pSpellsA;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p0, false);
 
-    void* p1 = self->unk08;
+    void* p1 = self->pLevSpellsA;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p1, false);
 
-    void* p2 = self->unk10;
+    void* p2 = self->pShoutsA;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }

@@ -145,7 +145,7 @@ public:
 
 extern unsigned PathingRequestFlyLand_GetClassType();
 
-struct LandAction {
+struct TESIdleForm {
   char actionRecord[0x50];
   BSFixedString animEvent;
 };
@@ -155,7 +155,7 @@ public:
   char requestState[0x48 - 0x10];
   BSPathingGoal Goal;
   char landingState[0x148 - 0x48 - sizeof(BSPathingGoal)];
-  LandAction *pLandAction;
+  TESIdleForm *pLandAction;
   char approachState[0x164 - 0x150];
   NiPoint3 TargetLocation;
 };

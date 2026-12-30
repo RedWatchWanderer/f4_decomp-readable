@@ -862,7 +862,7 @@ namespace ns_BGSEntryPointFunctionData_Load {
 uint32_t TESFile_GetTESChunk(void* stream);
 void TESFile_GetChunkData_uint(void* stream, void* buf, uint32_t size);
 
-struct Rec
+struct BGSEntryPointFunctionData
 {
     virtual void v0();
     virtual void v1();
@@ -877,7 +877,7 @@ struct Rec
     bool BGSEntryPointFunctionData_Load(void* stream);
 };
 
-bool Rec::BGSEntryPointFunctionData_Load(void* stream)
+bool BGSEntryPointFunctionData::BGSEntryPointFunctionData_Load(void* stream)
 {
     bool result = true;
     if (TESFile_GetTESChunk(stream) != 0x42465045)
@@ -906,37 +906,37 @@ void BGSEntryPointFunctionData::ApplyOnAdd()
 
 // @f4 0x1405620e0
 namespace ns_BGSEntryPointFunctionData_GetID {
-struct UnkObject {
+struct BGSEntryPointFunctionData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pParent;
     uint16_t unk10;
 };
 
-unsigned int BGSEntryPointFunctionData_GetID(UnkObject* self) {
+unsigned int BGSEntryPointFunctionData_GetID(BGSEntryPointFunctionData* self) {
     return self->unk10;
 }
 }   // namespace ns_BGSEntryPointFunctionData_GetID
 
 // @f4 0x1405620f0
 namespace ns_BGSEntryPointFunctionData_SetParentPerk {
-struct UnkObject {
+struct BGSEntryPointFunctionData {
     uint64_t unk00;
-    void* unk08;
+    void* pParent;
 };
 
-void BGSEntryPointFunctionData_SetParentPerk(UnkObject* self, void* value) {
-    self->unk08 = value;
+void BGSEntryPointFunctionData_SetParentPerk(BGSEntryPointFunctionData* self, void* value) {
+    self->pParent = value;
 }
 }   // namespace ns_BGSEntryPointFunctionData_SetParentPerk
 
 // @f4 0x140562100
 namespace ns_BGSEntryPointFunctionData_GetParentPerk {
-struct UnkObject {
+struct BGSEntryPointFunctionData {
     uint64_t unk00;
     void* unk08;
 };
 
-void* BGSEntryPointFunctionData_GetParentPerk(UnkObject* self) {
+void* BGSEntryPointFunctionData_GetParentPerk(BGSEntryPointFunctionData* self) {
     return self->unk08;
 }
 }   // namespace ns_BGSEntryPointFunctionData_GetParentPerk
@@ -1048,25 +1048,25 @@ BGSEntryPointFunctionData *BGSEntryPointFunctionData_CreateFunctionDataOfType(in
 
 // @f4 0x140562380
 namespace ns_BGSEntryPointFunctionDataOneValue_LoadImpl {
-struct Source
+struct TESFile
 {
     char unk000[0x2B8];
-    uint32_t mode;
+    uint32_t m_actualChunkSize;
 };
 
-struct Target
+struct BGSEntryPointFunctionDataOneValue
 {
     char unk00[0x18];
-    uint32_t value;
+    uint32_t fValue;
 };
 
-bool TESFile_GetChunkData_uint(Source* source, void* destination, uint32_t size);
+bool TESFile_GetChunkData_uint(TESFile* source, void* destination, uint32_t size);
 
-bool BGSEntryPointFunctionDataOneValue_LoadImpl(Target* target, Source* source)
+bool BGSEntryPointFunctionDataOneValue_LoadImpl(BGSEntryPointFunctionDataOneValue* target, TESFile* source)
 {
-    bool matched = source->mode == 4;
+    bool matched = source->m_actualChunkSize == 4;
     if (matched)
-        TESFile_GetChunkData_uint(source, &target->value, 4);
+        TESFile_GetChunkData_uint(source, &target->fValue, 4);
     return matched;
 }
 }   // namespace ns_BGSEntryPointFunctionDataOneValue_LoadImpl
@@ -1143,12 +1143,12 @@ BGSEntryPointFunctionData* BGSEntryPointFunctionDataTwoValue::CheckConvert(unsig
 namespace ns_BGSEntryPointFunctionDataTwoValue_LoadImpl {
 extern "C" bool TESFile_GetChunkData_uint(void* source, void* destination, uint32_t size);
 
-struct ConvertibleNode {
+struct TESFile {
     uint8_t unk00[0x2b8];
-    uint32_t kind;
+    uint32_t m_actualChunkSize;
 };
 
-struct NodeOutput {
+struct BGSEntryPointFunctionDataTwoValue {
     uint8_t unk00[0x18];
     float x;
     float y;
@@ -1159,9 +1159,9 @@ struct PointPair {
     float y;
 };
 
-bool BGSEntryPointFunctionDataTwoValue_LoadImpl(NodeOutput* output, ConvertibleNode* node)
+bool BGSEntryPointFunctionDataTwoValue_LoadImpl(BGSEntryPointFunctionDataTwoValue* output, TESFile* node)
 {
-    bool matches = node->kind == 8;
+    bool matches = node->m_actualChunkSize == 8;
     if (matches) {
         PointPair point;
         TESFile_GetChunkData_uint(node, &point, 8);
@@ -1204,13 +1204,13 @@ void BGSEntryPointFunctionDataAVAndValue_InitItem(uint64_t self, uint64_t apOwne
 namespace ns_BGSEntryPointFunctionDataAVAndValue_LoadImpl {
 extern "C" void TESFile_GetChunkData_uint(void* self, void* out, uint32_t count);
 
-struct Cls {
+struct BGSEntryPointFunctionDataAVAndValue {
     uint8_t unk00[0x18];
     uint64_t unk18;
     float unk20;
 };
 
-extern "C" bool BGSEntryPointFunctionDataAVAndValue_LoadImpl(Cls* self, void* other)
+extern "C" bool BGSEntryPointFunctionDataAVAndValue_LoadImpl(BGSEntryPointFunctionDataAVAndValue* self, void* other)
 {
     bool bl = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(other) + 0x2b8) == 8;
     if (bl) {
@@ -1301,7 +1301,7 @@ union CompiledRef
     unsigned int id;
 };
 
-struct Holder
+struct BGSEntryPointFunctionDataLeveledList
 {
     char unk00[0x18];
     CompiledRef ref;
@@ -1316,7 +1316,7 @@ extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* from,
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int a_id);
 
 // Resolves the holder's compiled reference; if it does not resolve, the form fixes it up.
-void BGSEntryPointFunctionDataLeveledList_InitItem(Holder* a_self, TESForm* a_form)
+void BGSEntryPointFunctionDataLeveledList_InitItem(BGSEntryPointFunctionDataLeveledList* a_self, TESForm* a_form)
 {
     if (a_self->ref.item != nullptr) {
         unsigned int id = a_self->ref.id;
@@ -1469,13 +1469,13 @@ struct Data
     uint8_t value; // 0x10
 };
 
-struct Handler
+struct BGSEntryPointFunctionDataBooleanGraphVariable
 {
     void BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd(Actor* reference, const Data* data);
 };
 
 // For an actor with data: finds its object and hands it the actor and the value.
-void Handler::BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd(Actor* reference, const Data* data)
+void BGSEntryPointFunctionDataBooleanGraphVariable::BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd(Actor* reference, const Data* data)
 {
     if (reference)
     {
@@ -1770,18 +1770,18 @@ struct RefBase {
     long refCount;
 };
 
-struct TargetObj {
+struct TESObjectREFR {
     uint64_t a;
-    uint64_t b;
+    uint64_t SourceFiles;
     uint64_t c;
     uint64_t d;
     RefBase refBase;
 };
 
 struct SmartPtr {
-    TargetObj* ptr;
+    TESObjectREFR* ptr;
 
-    SmartPtr(TargetObj* p) throw() : ptr(p) {
+    SmartPtr(TESObjectREFR* p) throw() : ptr(p) {
         if (p) {
             _InterlockedIncrement(&p->refBase.refCount);
         }
@@ -1806,7 +1806,7 @@ struct Owner {
 
 class Holder {
 public:
-    void Run(TargetObj* a, TargetObj* b);
+    void Run(TESObjectREFR* a, TESObjectREFR* b);
 
     uint64_t a;
     Owner* owner;
@@ -1815,7 +1815,7 @@ public:
 
 extern "C" void TESObjectREFR_Events_SendPerkEntryRun(uint32_t id, uint16_t index, const SmartPtr& a, const SmartPtr& b);
 
-void Holder::Run(TargetObj* a, TargetObj* b)
+void Holder::Run(TESObjectREFR* a, TESObjectREFR* b)
 {
     uint16_t idx = index;
     Owner* o = owner;
@@ -2004,7 +2004,7 @@ public:
 
 void BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(Result* a_result, void* a_arg);
 
-class Object {
+class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -2015,7 +2015,7 @@ public:
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(void* a_arg);
 };
 
-void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor(void* a_arg)
 {
     Result* result = 0;
     if (Unk04(&result)) {
@@ -2071,9 +2071,9 @@ BGSEntryPointFunctionDataActivateChoice* BGSEntryPointFunctionDataActivateChoice
 
 // @f4 0x140563270
 namespace ns_BGSEntryPointFunctionDataText_ctor {
-struct Object;
+struct BGSEntryPointFunctionDataText;
 
-struct Object
+struct BGSEntryPointFunctionDataText
 {
 	void** pVtable;
 	unsigned __int64 u8;
@@ -2085,7 +2085,7 @@ struct Object
 extern void* BGSEntryPointFunctionDataText_vftable[];
 void BGSLocalizedString_ctor(void*);
 
-Object* BGSEntryPointFunctionDataText_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned short auiArg2)
+BGSEntryPointFunctionDataText* BGSEntryPointFunctionDataText_ctor(BGSEntryPointFunctionDataText* apThis, unsigned __int64 auiArg1, unsigned short auiArg2)
 {
 	apThis->u8 = auiArg1;
 	apThis->u10 = (unsigned short)auiArg2;
@@ -2097,25 +2097,25 @@ Object* BGSEntryPointFunctionDataText_ctor(Object* apThis, unsigned __int64 auiA
 
 // @f4 0x1405632e0
 namespace ns_BGSEntryPointFunctionDataActivateChoice_dtor {
-struct Member18
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSEntryPointFunctionDataActivateChoice
 {
 	void** pVtable;
 	char pad08[0x10];
-	Member18 k18;
+	BGSLocalizedString ActivateChoiceLabel;
 };
 extern void* BGSEntryPointFunctionDataActivateChoice_vftable[];
 void BSFixedStringCS_dtor(void* apThis);
 extern void* BGSEntryPointFunctionData_vftable[];
 
-void BGSEntryPointFunctionDataActivateChoice_dtor(Object* apThis)
+void BGSEntryPointFunctionDataActivateChoice_dtor(BGSEntryPointFunctionDataActivateChoice* apThis)
 {
 	apThis->pVtable = BGSEntryPointFunctionDataActivateChoice_vftable;
-	BSFixedStringCS_dtor(&apThis->k18);
+	BSFixedStringCS_dtor(&apThis->ActivateChoiceLabel);
 	apThis->pVtable = BGSEntryPointFunctionData_vftable;
 }
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_dtor
@@ -2132,23 +2132,23 @@ extern "C" char BGSEntryPointFunctionData_vftable[];
 
 // An object owning one pointer that is released during teardown.
 // src: reasoned name
-struct Payload {
+struct BGSEntryPointFunctionDataBooleanGraphVariable {
     void*   vtable;    // +0x00
     uint8_t pad08[0x10];
-    void*   field18;   // +0x18
+    void*   cVariable_pString;   // +0x18
 };
 
 // Releases the owned pointer and restores the vtable.
 // src: reasoned name
-void BGSEntryPointFunctionDataBooleanGraphVariable_dtor(Payload* self)
+void BGSEntryPointFunctionDataBooleanGraphVariable_dtor(BGSEntryPointFunctionDataBooleanGraphVariable* self)
 {
-    void* owned = self->field18;
+    void* owned = self->cVariable_pString;
     if (owned != NULL)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(owned, false);
-        self->field18 = NULL;
+        self->cVariable_pString = NULL;
     }
 
     self->vtable = BGSEntryPointFunctionData_vftable;
@@ -2157,23 +2157,23 @@ void BGSEntryPointFunctionDataBooleanGraphVariable_dtor(Payload* self)
 
 // @f4 0x1405633c0
 namespace ns_BGSEntryPointFunctionDataText_dtor {
-struct Member18
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSEntryPointFunctionDataText
 {
 	void** pVtable;
 	char pad08[0x10];
-	Member18 k18;
+	BGSLocalizedString cText;
 };
 void BSFixedStringCS_dtor(void* apThis);
 extern void* BGSEntryPointFunctionData_vftable[];
 
-void BGSEntryPointFunctionDataText_dtor(Object* apThis)
+void BGSEntryPointFunctionDataText_dtor(BGSEntryPointFunctionDataText* apThis)
 {
-	BSFixedStringCS_dtor(&apThis->k18);
+	BSFixedStringCS_dtor(&apThis->cText);
 	apThis->pVtable = BGSEntryPointFunctionData_vftable;
 }
 }   // namespace ns_BGSEntryPointFunctionDataText_dtor
@@ -2257,22 +2257,22 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member18
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSEntryPointFunctionDataActivateChoice
 {
 	void** pVtable;
 	char pad08[0x10];
-	Member18 k18;
+	BGSLocalizedString k18;
 };
 extern void* BGSEntryPointFunctionDataActivateChoice_vftable[];
 void BSFixedStringCS_dtor(void* apThis);
 extern void* BGSEntryPointFunctionData_vftable[];
 
-Object* BGSEntryPointFunctionDataActivateChoice_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BGSEntryPointFunctionDataActivateChoice* BGSEntryPointFunctionDataActivateChoice_scalar_deleting_dtor(BGSEntryPointFunctionDataActivateChoice* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = BGSEntryPointFunctionDataActivateChoice_vftable;
 	BSFixedStringCS_dtor(&apThis->k18);
@@ -2404,21 +2404,21 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member18
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSEntryPointFunctionDataText
 {
 	void** pVtable;
 	char pad08[0x10];
-	Member18 k18;
+	BGSLocalizedString k18;
 };
 void BSFixedStringCS_dtor(void* apThis);
 extern void* BGSEntryPointFunctionData_vftable[];
 
-Object* BGSEntryPointFunctionDataText_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BGSEntryPointFunctionDataText* BGSEntryPointFunctionDataText_scalar_deleting_dtor(BGSEntryPointFunctionDataText* apThis, unsigned int auiFlags)
 {
 	BSFixedStringCS_dtor(&apThis->k18);
 	apThis->pVtable = BGSEntryPointFunctionData_vftable;
@@ -2546,42 +2546,42 @@ int BGSEntryPointFunctionData_CheckConvert(const BGSEntryPointFunctionData*)
 
 // @f4 0x140563820
 namespace ns_BGSEntryPointPerkEntry_GetEntryPoint {
-struct UnkObject {
+struct BGSEntryPointPerkEntry {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    uint8_t Data_cEntryPoint;
 };
 
-unsigned int BGSEntryPointPerkEntry_GetEntryPoint(UnkObject* self) {
-    return self->unk10;
+unsigned int BGSEntryPointPerkEntry_GetEntryPoint(BGSEntryPointPerkEntry* self) {
+    return self->Data_cEntryPoint;
 }
 }   // namespace ns_BGSEntryPointPerkEntry_GetEntryPoint
 
 // @f4 0x140563830
 namespace ns_BGSEntryPointFunctionDataLeveledList_GetLeveledList {
-struct UnkObject {
+struct BGSEntryPointFunctionDataLeveledList {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     void* unk18;
 };
 
-void* BGSEntryPointFunctionDataLeveledList_GetLeveledList(UnkObject* self) {
+void* BGSEntryPointFunctionDataLeveledList_GetLeveledList(BGSEntryPointFunctionDataLeveledList* self) {
     return self->unk18;
 }
 }   // namespace ns_BGSEntryPointFunctionDataLeveledList_GetLeveledList
 
 // @f4 0x140563840
 namespace ns_BGSEntryPointFunctionDataActivateChoice_GetReplaceDefault {
-struct Object;
+struct BGSEntryPointFunctionDataActivateChoice;
 
-struct Object
+struct BGSEntryPointFunctionDataActivateChoice
 {
 	char pad00[0x28];
 	unsigned short u28;
 };
 
-unsigned int BGSEntryPointFunctionDataActivateChoice_GetReplaceDefault(Object* apThis)
+unsigned int BGSEntryPointFunctionDataActivateChoice_GetReplaceDefault(BGSEntryPointFunctionDataActivateChoice* apThis)
 {
 
 	return (apThis->u28 >> 1) & 1;
@@ -2590,7 +2590,7 @@ unsigned int BGSEntryPointFunctionDataActivateChoice_GetReplaceDefault(Object* a
 
 // @f4 0x140563850
 namespace ns_BGSEntryPointFunctionDataActivateChoice_GetRunImmediately {
-struct Record
+struct BGSEntryPointFunctionDataActivateChoice
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
@@ -2599,7 +2599,7 @@ struct Record
     unsigned __int64 unk20;
     unsigned short flags;
 };
-unsigned int BGSEntryPointFunctionDataActivateChoice_GetRunImmediately(const Record* record)
+unsigned int BGSEntryPointFunctionDataActivateChoice_GetRunImmediately(const BGSEntryPointFunctionDataActivateChoice* record)
 {
     return record->flags & 0x1u;
 }
@@ -2749,7 +2749,7 @@ float BGSEntryPointFunctionDataTwoValue_GetValue2(C* self)
 // @f4 0x140563900
 namespace ns_BGSEntryPointFunctionDataOneValue_GetValue {
 // Reads the float stored at offset 0x18 and returns it.
-struct BGSEntryPointFunctionDataOneValue_GetValue_Owner
+struct BGSEntryPointFunctionDataOneValue
 {
     int unk00;
     int unk04;
@@ -2757,14 +2757,14 @@ struct BGSEntryPointFunctionDataOneValue_GetValue_Owner
     int unk0C;
     int unk10;
     int unk14;
-    float f18;
+    float fValue;
 };
 
-static_assert(offsetof(BGSEntryPointFunctionDataOneValue_GetValue_Owner, f18) == 0x18, "");
+static_assert(offsetof(BGSEntryPointFunctionDataOneValue, fValue) == 0x18, "");
 
-float BGSEntryPointFunctionDataOneValue_GetValue(BGSEntryPointFunctionDataOneValue_GetValue_Owner* a)
+float BGSEntryPointFunctionDataOneValue_GetValue(BGSEntryPointFunctionDataOneValue* a)
 {
-    return a->f18;
+    return a->fValue;
 }
 }   // namespace ns_BGSEntryPointFunctionDataOneValue_GetValue
 
@@ -2784,52 +2784,52 @@ void BGSEntryPointFunctionData::InitItem()
 
 // @f4 0x140563920
 namespace ns_BGSEntryPointFunctionDataAVAndValue_QActorValue {
-struct UnkObject {
+struct BGSEntryPointFunctionDataAVAndValue {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pParent;
     uint64_t unk10;
-    void* unk18;
+    void* pActorValue;
 };
 
-void* BGSEntryPointFunctionDataAVAndValue_QActorValue(UnkObject* self) {
-    return self->unk18;
+void* BGSEntryPointFunctionDataAVAndValue_QActorValue(BGSEntryPointFunctionDataAVAndValue* self) {
+    return self->pActorValue;
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_QActorValue
 
 // @f4 0x140563930
 namespace ns_BGSEntryPointFunctionDataActivateChoice_QSpell {
-struct UnkObject {
+struct BGSEntryPointFunctionDataActivateChoice {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pParent;
     uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t ActivateChoiceLabel;
+    void* pSpell;
 };
 
-void* BGSEntryPointFunctionDataActivateChoice_QSpell(UnkObject* self) {
-    return self->unk20;
+void* BGSEntryPointFunctionDataActivateChoice_QSpell(BGSEntryPointFunctionDataActivateChoice* self) {
+    return self->pSpell;
 }
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_QSpell
 
 // @f4 0x140563940
 namespace ns_BGSEntryPointFunctionDataSpellItem_QSpell {
-struct UnkObject {
+struct BGSEntryPointFunctionDataSpellItem {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pParent;
     uint64_t unk10;
-    void* unk18;
+    void* pSpell;
 };
 
-void* BGSEntryPointFunctionDataSpellItem_QSpell(UnkObject* self) {
-    return self->unk18;
+void* BGSEntryPointFunctionDataSpellItem_QSpell(BGSEntryPointFunctionDataSpellItem* self) {
+    return self->pSpell;
 }
 }   // namespace ns_BGSEntryPointFunctionDataSpellItem_QSpell
 
 // @f4 0x140563950
 namespace ns_BGSEntryPointFunctionDataText_QText {
-struct Object;
+struct BGSEntryPointFunctionDataText;
 
-struct Object
+struct BGSEntryPointFunctionDataText
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -2837,7 +2837,7 @@ struct Object
 
 void BGSLocalizedString_QString(void*);
 
-void BGSEntryPointFunctionDataText_QText(Object* apArg1)
+void BGSEntryPointFunctionDataText_QText(BGSEntryPointFunctionDataText* apArg1)
 {
     BGSLocalizedString_QString(&apArg1->m18);
 }
@@ -2865,49 +2865,49 @@ float BGSEntryPointFunctionDataAVAndValue_QValue(Unk* object)
 
 // @f4 0x140563970
 namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_QVariable {
-struct UnkObject {
+struct BGSEntryPointFunctionDataBooleanGraphVariable {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pParent;
     uint64_t unk10;
     uint8_t unk18;
 };
 
-void* BGSEntryPointFunctionDataBooleanGraphVariable_QVariable(UnkObject* self) {
+void* BGSEntryPointFunctionDataBooleanGraphVariable_QVariable(BGSEntryPointFunctionDataBooleanGraphVariable* self) {
     return &self->unk18;
 }
 }   // namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_QVariable
 
 // @f4 0x140563980
 namespace ns_BGSEntryPointFunctionDataAVAndValue_SetActorValue {
-struct UnkObject {
+struct BGSEntryPointFunctionDataAVAndValue {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pParent;
     uint64_t unk10;
-    void* unk18;
+    void* pActorValue;
 };
 
-void BGSEntryPointFunctionDataAVAndValue_SetActorValue(UnkObject* self, void* value) {
-    self->unk18 = value;
+void BGSEntryPointFunctionDataAVAndValue_SetActorValue(BGSEntryPointFunctionDataAVAndValue* self, void* value) {
+    self->pActorValue = value;
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_SetActorValue
 
 // @f4 0x140563990
 namespace ns_BGSEntryPointFunctionDataAVAndValue_SetValue {
 // Object touched by this setter; only the field at offset 0x20 is known.
-struct Unk563990 {
+struct BGSEntryPointFunctionDataAVAndValue {
     void* unk00;
-    void* unk08;
+    void* pParent;
     void* unk10;
-    void* unk18;
-    float unk20;
+    void* pActorValue;
+    float fValue;
 };
 
-static_assert(offsetof(Unk563990, unk20) == 0x20, "field offset");
+static_assert(offsetof(BGSEntryPointFunctionDataAVAndValue, fValue) == 0x20, "field offset");
 
 // Stores the float argument into the object's field at offset 0x20.
-void BGSEntryPointFunctionDataAVAndValue_SetValue(Unk563990* obj, float value)
+void BGSEntryPointFunctionDataAVAndValue_SetValue(BGSEntryPointFunctionDataAVAndValue* obj, float value)
 {
-    obj->unk20 = value;
+    obj->fValue = value;
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_SetValue
 

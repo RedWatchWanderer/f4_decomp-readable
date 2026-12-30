@@ -32,7 +32,7 @@ void TESImageSpaceModifiableForm_ClearDataComponent()
 // @f4 0x14015afb0
 struct File;
 
-struct Form {
+struct TESForm {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -101,11 +101,11 @@ struct Object {
 extern "C" uint8_t TESForm_RTTI_Type_Descriptor;
 extern "C" uint8_t TESImageSpaceModifier_RTTI_Type_Descriptor;
 
-File* TESForm_GetFile(Form* form, int index);
+File* TESForm_GetFile(TESForm* form, int index);
 void TESForm_AddCompileIndex(uint32_t& formId, File* file);
 void* TESForm_GetFormByNumericID(uint32_t formId);
 
-void TESImageSpaceModifiableForm_InitComponent(Object* obj, Form* form)
+void TESImageSpaceModifiableForm_InitComponent(Object* obj, TESForm* form)
 {
     if (obj->formRef != 0)
     {

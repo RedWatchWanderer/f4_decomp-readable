@@ -157,7 +157,7 @@ public:
 };
 
 // Saved look-at modifier state: two arrays of saved values.
-struct SavedLookAtData {
+struct SavedLookAtModifierData {
     uint8_t unk00[0x10];
     ScrapArray<uint32_t> First;
     ScrapArray<uint32_t> Second;
@@ -166,11 +166,11 @@ struct SavedLookAtData {
 // One slot: key, value and the chain link (null when the slot is empty).
 struct Entry {
     BSFixedString key;
-    SavedLookAtData value;
+    SavedLookAtModifierData value;
     Entry* pNext;
 };
 
-typedef void Visitor(const BSFixedString&, const SavedLookAtData&);
+typedef void Visitor(const BSFixedString&, const SavedLookAtModifierData&);
 
 // A scatter table of saved look-at data on the scrap heap.
 struct Table {

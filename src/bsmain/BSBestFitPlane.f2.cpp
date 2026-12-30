@@ -3,13 +3,13 @@
 #include <math.h>
 
 // @f4 0x141cd4150
-struct EigenSystem3 {
+struct Eigen {
     float vectors[3][3];
     float diagonal[3];
     float subdiagonal[3];
 };
 
-bool SinglePrecision_Eigen_QLAlgorithm(EigenSystem3* system)
+bool SinglePrecision_Eigen_QLAlgorithm(Eigen* system)
 {
     for (int root = 0; root < 3; ++root) {
         int iteration;

@@ -63,7 +63,7 @@ VtableObject* PipboyQuestMenu_ctor(VtableObject* object)
 // @f4 0x140b99570
 namespace ns_PipboyQuestMenu_UpdateData {
 struct PipboyQuestMenu;
-struct Object2;
+struct Value;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -71,15 +71,15 @@ struct Object5;
 struct PipboyQuestMenu
 {
     uint8_t pad0[0x8];
-    Object2* rDataObj;
+    Value* rDataObj;
 };
 
-struct Object2
+struct Value
 {
-    void* m0;
+    void* pObjectInterface;
     volatile uint32_t m8;
     int8_t padc[0x4];
-    void* m10;
+    void* mValue;
 };
 
 struct Object3
@@ -127,10 +127,10 @@ void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
     StackObj40 tmp;
     void* tmp2;
     StackObj30 tmp3;
-    Object2* value = apThis->rDataObj;
+    Value* value = apThis->rDataObj;
     tmp.m0 = 0;
     tmp.m8 = 0;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(value->m0, value->m10, &str_QuestsList, &tmp, (unsigned char)((value->m8 & 0x8f) == 0xau));
+    Scaleform_GFx_Value_ObjectInterface_GetMember(value->pObjectInterface, value->mValue, &str_QuestsList, &tmp, (unsigned char)((value->m8 & 0x8f) == 0xau));
     uint32_t value11 = 0;
     if ((0x8f & tmp.m8) == 9)
     {
@@ -166,13 +166,13 @@ void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
 
 // @f4 0x140b99680
 namespace ns_PipboyQuestMenu_PopulateObjectivesData {
-struct Object;
+struct Value;
 struct Object2;
-struct Object3;
+struct ObjectInterface;
 struct Object4;
 struct Object5;
 
-struct Object
+struct Value
 {
     void* m0; // +0x0
     uint32_t m8; // +0x8
@@ -182,12 +182,12 @@ struct Object
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    ObjectInterface* m0; // +0x0
     uint8_t pad8[0x8];
     void* m10; // +0x10
 };
 
-struct Object3
+struct ObjectInterface
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -236,7 +236,7 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(void*, void*, void*, const char*
 void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
 void* Scaleform_GFx_Value_ObjectInterface_RemoveElements(void*, void*, int, int);
 
-void PipboyQuestMenu_PopulateObjectivesData(void* apThis, Object2* arObjectiveArray, Object* arSelectedQuest, Object5* arQuestMenu)
+void PipboyQuestMenu_PopulateObjectivesData(void* apThis, Object2* arObjectiveArray, Value* arSelectedQuest, Object5* arQuestMenu)
 {
     uint32_t questFlags = arSelectedQuest->m8 & 0x8f;
     if ((uint32_t)(questFlags - 8) <= 3)
@@ -777,29 +777,29 @@ void PipboyQuestData_ForEachObjective_lambda_bc6a57aa(void* self, int first, int
 
 // @f4 0x140b9ac50
 namespace ns_PipboyQuestData_ForEachQuest_lambda_28924bb7 {
-struct ObjectWithValue28
+struct PipboyArray
 {
     char pad00[0x18];
     void** items;           // 0x18
 };
 
-uint32_t ReadValue28(const ObjectWithValue28* object) throw();
+uint32_t ReadValue28(const PipboyArray* object) throw();
 
 void PipboyQuestMenu_lambda_28924bb7_operator_call(void* target, void* item) throw();
 
-class Menu
+class PipboyQuestData
 {
 public:
     void PipboyQuestData_ForEachQuest_lambda_28924bb7(void* target);
 
     char pad00[0xb0];
-    ObjectWithValue28* list;    // 0xb0
+    PipboyArray* rQuestArray;    // 0xb0
 };
 
-void Menu::PipboyQuestData_ForEachQuest_lambda_28924bb7(void* target)
+void PipboyQuestData::PipboyQuestData_ForEachQuest_lambda_28924bb7(void* target)
 {
-    for (uint32_t i = 0; i < ReadValue28(list); ++i)
-        PipboyQuestMenu_lambda_28924bb7_operator_call(target, list->items[i]);
+    for (uint32_t i = 0; i < ReadValue28(rQuestArray); ++i)
+        PipboyQuestMenu_lambda_28924bb7_operator_call(target, rQuestArray->items[i]);
 }
 }   // namespace ns_PipboyQuestData_ForEachQuest_lambda_28924bb7
 

@@ -467,41 +467,41 @@ extern "C" uint8_t BSOverdrive_XAPO_RegPropC[];
 extern "C" uint8_t BSOverdrive_XAPO_vftable[];
 
 // One overdrive XAPO element.  src: reasoned name
-struct Element
+struct BSOverdrive_XAPO
 {
     void* m_pVtable;       // 0x00
     uint8_t m_auGap08[0x28];
     uint32_t m_uField30;   // 0x30
     float m_fField34;      // 0x34
-    float m_fField38;      // 0x38
+    float fOutputGain;      // 0x38
     float m_fField3c;      // 0x3c
-    float m_fField40;      // 0x40
-    float m_fField44;      // 0x44
-    float m_fField48;      // 0x48
+    float fHighThreshold;      // 0x40
+    float fInverseThresholdDelta;      // 0x44
+    float fThresholdRatio;      // 0x48
     uint8_t m_auGap4c[4];
 };
 
 // src: reasoned name
 struct Self
 {
-    Element m_kElements[16];
+    BSOverdrive_XAPO m_kElements[16];
 };
 
 // src: reasoned name — constructs the sixteen XAPO elements.
 Self* BSCXAPOCache_BSOverdrive_XAPO_16_ctor(Self* self)
 {
-    Element* element = self->m_kElements;
+    BSOverdrive_XAPO* element = self->m_kElements;
     for (int i = 15; i >= 0; --i)
     {
         CXAPOBase_ctor(element, BSOverdrive_XAPO_RegPropC);
         element->m_pVtable = BSOverdrive_XAPO_vftable;
         element->m_uField30 = 0;
         element->m_fField34 = 1.0f;
-        element->m_fField38 = 1.0f;
+        element->fOutputGain = 1.0f;
         element->m_fField3c = 0.25f;
-        element->m_fField40 = 0.75f;
-        element->m_fField44 = 2.0f;
-        element->m_fField48 = 3.0f;
+        element->fHighThreshold = 0.75f;
+        element->fInverseThresholdDelta = 2.0f;
+        element->fThresholdRatio = 3.0f;
         ++element;
     }
 
@@ -625,9 +625,9 @@ void* BSOverdrive_XAPO_ctor(BSOverdrive_XAPO* self)
 
 // @f4 0x141b040e0
 namespace ns_BSStateVariableFilter_XAPO_ctor {
-struct Object;
+struct BSStateVariableFilter_XAPO;
 
-struct Object
+struct BSStateVariableFilter_XAPO
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
@@ -650,7 +650,7 @@ extern unsigned char BSStateVariableFilter_XAPO_RegPropC[];
 void CXAPOBase_ctor(void*, void*);
 float sinf_2(float);
 
-void* BSStateVariableFilter_XAPO_ctor(Object* apArg1)
+void* BSStateVariableFilter_XAPO_ctor(BSStateVariableFilter_XAPO* apArg1)
 {
     CXAPOBase_ctor(apArg1, BSStateVariableFilter_XAPO_RegPropC);
     apArg1->m78 = 0x3f800000;
@@ -844,22 +844,22 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct AudioProcessorWrapper
+struct BSDelayEffect_XAPO
 {
     const void* dispatch;
 };
 
 extern const void* BSCXAPOWrapper_vftable;
-void CXAPOBase_dtor(AudioProcessorWrapper* wrapper);
+void CXAPOBase_dtor(BSDelayEffect_XAPO* wrapper);
 
-inline void FreeWrapper(AudioProcessorWrapper* wrapper)
+inline void FreeWrapper(BSDelayEffect_XAPO* wrapper)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, wrapper, false);
 }
 
-AudioProcessorWrapper* BSDelayEffect_XAPO_scalar_deleting_dtor(AudioProcessorWrapper* wrapper, uint32_t flags)
+BSDelayEffect_XAPO* BSDelayEffect_XAPO_scalar_deleting_dtor(BSDelayEffect_XAPO* wrapper, uint32_t flags)
 {
     wrapper->dispatch = &BSCXAPOWrapper_vftable;
     CXAPOBase_dtor(wrapper);
@@ -1036,7 +1036,7 @@ void BSOverdrive_XAPO_DoApplyParams(RangeTarget* target, const RangeSource* sour
 // @f4 0x141b046e0
 namespace ns_BSStateVariableFilter_XAPO_DoApplyParams {
 struct Arg1;
-struct Object;
+struct BSStateVariableFilter_XAPO;
 
 struct Arg1
 {
@@ -1046,7 +1046,7 @@ struct Arg1
 	unsigned int u10;
 };
 
-struct Object
+struct BSStateVariableFilter_XAPO
 {
 	char pad00[0x70];
 	unsigned int u70;
@@ -1056,7 +1056,7 @@ struct Object
 	unsigned int u80;
 };
 
-void BSStateVariableFilter_XAPO_DoApplyParams(Object* apThis, Arg1* apArg1)
+void BSStateVariableFilter_XAPO_DoApplyParams(BSStateVariableFilter_XAPO* apThis, Arg1* apArg1)
 {
 	apThis->u70 = apArg1->u8;
 	float v0 = 1.0f / apArg1->fc;
@@ -1295,14 +1295,14 @@ BSCXFactoryMapEntry* BSCXFactoryMapKernel::BSTScatterTableKernel_GetNewEntry_BSC
 
 // @f4 0x141b04940
 namespace ns_BSDelayEffect_XAPO_LockForProcess {
-struct BufferHolder
+struct BSDelayEffect_XAPO
 {
     uint32_t buffer[0x258c];
-    uint32_t* bufferPtr;
-    uint64_t unk9638;
+    uint32_t* pBufEnd;
+    uint64_t pBufCur;
     uint64_t unk9640;
-    uint32_t count;
-    uint32_t mode;
+    uint32_t DelayMS;
+    uint32_t ChannelCount;
 };
 
 struct AudioInfo
@@ -1313,22 +1313,22 @@ struct AudioInfo
     uint32_t sampleRate;
 };
 
-void CXAPOBase_LockForProcess(BufferHolder* holder, uint32_t arg2, AudioInfo** info, uint32_t arg4, uint32_t arg5);
+void CXAPOBase_LockForProcess(BSDelayEffect_XAPO* holder, uint32_t arg2, AudioInfo** info, uint32_t arg4, uint32_t arg5);
 
-void BSDelayEffect_XAPO_LockForProcess(BufferHolder* holder, uint32_t auiInputParamCount, AudioInfo** info, uint32_t auiOutputParamCount, uint32_t apOutputParams)
+void BSDelayEffect_XAPO_LockForProcess(BSDelayEffect_XAPO* holder, uint32_t auiInputParamCount, AudioInfo** info, uint32_t auiOutputParamCount, uint32_t apOutputParams)
 {
     AudioInfo* audio;
     if (auiInputParamCount != 0 && info != 0 && (audio = *info) != 0 &&
-        audio->channels <= 2 && audio->sampleRate <= 48000 && holder->count != 0)
+        audio->channels <= 2 && audio->sampleRate <= 48000 && holder->DelayMS != 0)
     {
-        size_t pos = audio->channels * holder->count * audio->sampleRate / 1000;
-        holder->bufferPtr = &holder->buffer[pos + 12];
-        holder->mode = audio->channels;
+        size_t pos = audio->channels * holder->DelayMS * audio->sampleRate / 1000;
+        holder->pBufEnd = &holder->buffer[pos + 12];
+        holder->ChannelCount = audio->channels;
     }
     else
     {
-        holder->mode = 0;
-        holder->bufferPtr = &holder->buffer[12];
+        holder->ChannelCount = 0;
+        holder->pBufEnd = &holder->buffer[12];
     }
     CXAPOBase_LockForProcess(holder, auiInputParamCount, info, auiOutputParamCount, apOutputParams);
 }
@@ -1805,21 +1805,21 @@ void BSTScatterTableBase_Rehash_BSCXAPOWrapper(Table_BSTScatterTableBase_Rehash_
 namespace ns_BSDelayEffect_XAPO_ResetState {
 extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
 
-struct Pool {
+struct BSDelayEffect_XAPO {
     char unk0000[0x30];
     char storage[0x9600];  // 30
     char unk9630[8];
-    char* next;            // 9638
+    char* pBufCur;            // 9638
     char unk9640[0xc];
-    unsigned int used;     // 964c
+    unsigned int ChannelCount;     // 964c
 };
 
 // src: reasoned; clears the pool storage and resets the allocation cursor. Name unknown.
-void BSDelayEffect_XAPO_ResetState(Pool* pool)
+void BSDelayEffect_XAPO_ResetState(BSDelayEffect_XAPO* pool)
 {
     memset(pool->storage, 0, 0x9600);
-    pool->next = pool->storage;
-    pool->used = 0;
+    pool->pBufCur = pool->storage;
+    pool->ChannelCount = 0;
 }
 }   // namespace ns_BSDelayEffect_XAPO_ResetState
 
@@ -1917,17 +1917,17 @@ namespace ns_BSStateVariableFilter_XAPO_SetFrequencyControl {
 extern "C" float sinf(float aValue);
 
 // The object being updated.  src: reasoned name
-struct Self
+struct BSStateVariableFilter_XAPO
 {
     char pad000[0x74];
-    float m_f74;  // 0x74
+    float fFrequencyControl;  // 0x74
 };
 
 // Stores the scaled sine of the ratio.
 // src: reasoned name
-void BSStateVariableFilter_XAPO_SetFrequencyControl(Self* self, float afCenterFreq, float afSampleRate)
+void BSStateVariableFilter_XAPO_SetFrequencyControl(BSStateVariableFilter_XAPO* self, float afCenterFreq, float afSampleRate)
 {
-    self->m_f74 = sinf(afCenterFreq * 3.14159274f / afSampleRate) * 2.0f;
+    self->fFrequencyControl = sinf(afCenterFreq * 3.14159274f / afSampleRate) * 2.0f;
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_SetFrequencyControl
 

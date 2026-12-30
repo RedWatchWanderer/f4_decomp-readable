@@ -1253,7 +1253,7 @@ void hknpWorld_setBodyVelocityAt(hknpWorld* world, hknpBodyId bodyId, const void
 // @f4 0x1414b3e60
 namespace ns_hknpWorld_applyBodyLinearImpulse {
 struct Tag {};
-struct Object;
+struct hknpWorld;
 struct Object2;
 struct Object3;
 
@@ -1262,12 +1262,12 @@ struct hknpBodyId
     int value;
 };
 
-struct Object
+struct hknpWorld
 {
     uint8_t pad0[0x20];
-    void* m20;
+    void* m_bodyManager_m_bodies_m_data;
     uint8_t pad28[0xb8];
-    void* me0;
+    void* m_motionManager_m_motions_m_data;
     uint8_t pade8[0x450];
     uint8_t m538;
     uint8_t pad539[0x157];
@@ -1294,18 +1294,18 @@ void* hknpThreadSafetyCheck_acquireReadAccess(void*);
 void* hknpThreadSafetyCheck_releaseReadAccess(void*);
 void* hknpThreadSafetyCheck_acquireWriteAccess(void*);
 void* hknpThreadSafetyCheck_releaseWriteAccess(void*);
-void* hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId(Object*, hknpBodyId, const Object3&);
-void* hkSignal2_hknpWorld_hknpBodyId_fire(void*, Object*, hknpBodyId);
-void* hknpWorld_activateBody(Object*, hknpBodyId);
+void* hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId(hknpWorld*, hknpBodyId, const Object3&);
+void* hkSignal2_hknpWorld_hknpBodyId_fire(void*, hknpWorld*, hknpBodyId);
+void* hknpWorld_activateBody(hknpWorld*, hknpBodyId);
 
-void hknpWorld_applyBodyLinearImpulse(Object* apArg1, hknpBodyId bodyId, const void* apArg3, Tag)
+void hknpWorld_applyBodyLinearImpulse(hknpWorld* apArg1, hknpBodyId bodyId, const void* apArg3, Tag)
 {
     unsigned char* check = &apArg1->m690;
     hknpThreadSafetyCheck_acquireWriteAccess(check);
     hknpThreadSafetyCheck_acquireReadAccess(check);
     hknpThreadSafetyCheck_releaseReadAccess(check);
     hknpThreadSafetyCheck_acquireReadAccess(check);
-    Object2* value5 = (Object2*)((uint8_t*)apArg1->m20 + (int64_t)bodyId.value * 144);
+    Object2* value5 = (Object2*)((uint8_t*)apArg1->m_bodyManager_m_bodies_m_data + (int64_t)bodyId.value * 144);
     hknpThreadSafetyCheck_releaseReadAccess(check);
     if (((&value5->m40)[0] & 2) != 0)
     {
@@ -1316,7 +1316,7 @@ void hknpWorld_applyBodyLinearImpulse(Object* apArg1, hknpBodyId bodyId, const v
         auto t1 = (&value5->m68)[0];
         hknpThreadSafetyCheck_acquireWriteAccess(check);
         __int64 value8 = (__int64)t1;
-        auto t3 = (uint8_t*)apArg1->me0;
+        auto t3 = (uint8_t*)apArg1->m_motionManager_m_motions_m_data;
         Object3* value10 = (Object3*)(t3 + (value8 << 7));
         hknpThreadSafetyCheck_releaseWriteAccess(check);
         __m128i xmm0 = _mm_castpd_si128(_mm_load_sd(&value10->m20));
@@ -3683,29 +3683,29 @@ void hknpMotion::_applyPointImpulse(const hkVector4f& impulse, const hkVector4f&
 
 // @f4 0x1414b7df0
 namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_expandOne {
-struct Element
+struct ScheduledBodyChange
 {
-    uint32_t unk00;
+    uint32_t m_bodyId;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_pendingAddIndex;
 };
 
 struct Object
 {
-    Element* data;
+    ScheduledBodyChange* data;
     int32_t size;
     uint32_t flags;
 };
 
 void hkArrayUtil_reserveMore(void* lockBase, Object* array, uint32_t allocatorTag);
 
-Element* hkArrayBase_hknpBodyManager_ScheduledBodyChange_expandOne(Object* array, void* lockBase)
+ScheduledBodyChange* hkArrayBase_hknpBodyManager_ScheduledBodyChange_expandOne(Object* array, void* lockBase)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(lockBase, array, 0xc);
 
     int64_t index = array->size;
-    Element* element = array->data + index;
+    ScheduledBodyChange* element = array->data + index;
     ++array->size;
     return element;
 }
@@ -4190,7 +4190,7 @@ LocalHashSlot* hkArrayBase_hknpBodyIdPair_reserve(LocalHashTable* table, LocalHa
 
 // @f4 0x1414b8200
 namespace ns_hkQuaternionf_set_hknpWorldBodyCommands {
-struct Vec4f {
+struct hkVector4f {
     float x;
     float y;
     float z;
@@ -4198,10 +4198,10 @@ struct Vec4f {
 };
 
 // src: Havok 2014.1.0 SDK
-struct Rot3f {
-    Vec4f column0;
-    Vec4f column1;
-    Vec4f column2;
+struct hkRotationf {
+    hkVector4f column0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
 
     float operator()(int row, int col) const
     {
@@ -4225,7 +4225,7 @@ static float hkSqrt(const float r)
 
 // Sets the quaternion from an orthonormal rotation matrix.
 // src: Havok 2014.1.0 SDK (hkQuaternion_setFromRotationFpu)
-void hkQuaternionf_set(Quat4f* quaternion, const Rot3f* r)
+void hkQuaternionf_set(Quat4f* quaternion, const hkRotationf* r)
 {
     const float trace = (*r)(0, 0) + (*r)(1, 1) + (*r)(2, 2);
     const float half = 0.5f;
@@ -4420,9 +4420,9 @@ hknpMotion& hknpWorld::accessMotionUnchecked(hknpMotionId motionId)
 
 // @f4 0x1414b8740
 namespace ns_hknpWorld_areConsistencyChecksEnabled {
-struct Object;
+struct hknpWorld;
 
-struct Object
+struct hknpWorld
 {
     uint8_t pad0[0x690];
     unsigned char m690; // +0x690
@@ -4431,7 +4431,7 @@ struct Object
 void hknpThreadSafetyCheck_acquireReadAccess(void*);
 void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
-int hknpWorld_areConsistencyChecksEnabled(Object* apArg1)
+int hknpWorld_areConsistencyChecksEnabled(hknpWorld* apArg1)
 {
     hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m690);
     hknpThreadSafetyCheck_releaseReadAccess(&apArg1->m690);
@@ -4444,7 +4444,7 @@ namespace ns_hknpMotionUtil_calcStaticBodyAabb {
 // addr: 0x1414b8780
 // src: reasoned name
 
-class Provider
+class hknpShape
 {
 public:
     virtual void unk00();
@@ -4456,17 +4456,17 @@ public:
     virtual void Prepare(void* arg);
 };
 
-struct Object
+struct hknpBody
 {
     char pad[0x48];
-    Provider* provider;
+    hknpShape* m_shape;
 };
 
 extern "C" __m128 g_vectorfConstants_18_m128_f32_0;
 
-void hknpMotionUtil_calcStaticBodyAabb(Object* object, const __m128* source, __m128* target)
+void hknpMotionUtil_calcStaticBodyAabb(hknpBody* object, const __m128* source, __m128* target)
 {
-    object->provider->Prepare(object);
+    object->m_shape->Prepare(object);
     __m128 delta = _mm_mul_ps(*source, g_vectorfConstants_18_m128_f32_0);
     __m128 upper = _mm_add_ps(target[1], delta);
     __m128 lower = _mm_sub_ps(target[0], delta);
@@ -4480,14 +4480,14 @@ namespace ns_hkArray_expandOne_hknpBodyManager {
 // addr: 0x1414b88f0
 // src: reasoned
 
-struct Elem12
+struct ScheduledBodyChange
 {
     float v[3];
 };
 
 struct Array
 {
-    Elem12* m_data;
+    ScheduledBodyChange* m_data;
     int m_size;
     int m_capacityAndFlags;
 };
@@ -4496,10 +4496,10 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(uint8_t& alloc, void* array, int sizeElem);
 
-Elem12* hkArray_expandOne_hknpBodyManager(Array* array)
+ScheduledBodyChange* hkArray_expandOne_hknpBodyManager(Array* array)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Elem12));
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(ScheduledBodyChange));
     return &array->m_data[array->m_size++];
 }
 }   // namespace ns_hkArray_expandOne_hknpBodyManager
@@ -4915,9 +4915,9 @@ unsigned int hknpWorld::isDeactivationEnabled() const
 
 // @f4 0x1414b9200
 namespace ns_hknpShape_isMutable {
-struct Object;
+struct hknpShape;
 
-struct Object
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -4930,7 +4930,7 @@ struct Object
 };
 
 
-bool hknpShape_isMutable(Object* apArg1)
+bool hknpShape_isMutable(hknpShape* apArg1)
 {
     return (apArg1->vf7() != 0);
 }
@@ -5716,22 +5716,22 @@ struct hkFlags_ScheduledBodyFlagsEnum
     uint16_t value;
 };
 
-struct hknpBodyManager_ScheduledBodyChange
+struct ScheduledBodyChange
 {
-    uint32_t bodyId;
-    uint16_t flags;
+    uint32_t m_bodyId;
+    uint16_t m_scheduledBodyFlags;
     uint8_t pad06[2];
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 extern "C" void hkArrayUtil_reserveMore(void*, void*, int);
-extern "C" void hknpBodyManager_ScheduledBodyChange_clear(hknpBodyManager_ScheduledBodyChange*);
+extern "C" void hknpBodyManager_ScheduledBodyChange_clear(ScheduledBodyChange*);
 
 struct hknpBodyManager
 {
     uint8_t pad00[0x88];
-    hknpBodyManager_ScheduledBodyChange* m_scheduledBodyChanges;
+    ScheduledBodyChange* m_scheduledBodyChanges;
     uint32_t m_scheduledBodyChangesCount;
     uint32_t m_scheduledBodyChangesCapacityAndFlags;
     uint32_t m_peakBodyIndex;
@@ -5752,14 +5752,14 @@ void hknpBodyManager::setScheduledBodyFlags(hknpBodyId bodyId, hkFlags_Scheduled
     if (changeIndex != 0x7fffffff)
     {
         int64_t scaled = (int64_t)changeIndex + (int64_t)changeIndex * 2;
-        hknpBodyManager_ScheduledBodyChange* changes = *(hknpBodyManager_ScheduledBodyChange**)((uint8_t*)this + 0x88);
-        ((hknpBodyManager_ScheduledBodyChange*)((uint8_t*)changes + scaled * 4))->flags |= flags.value;
+        ScheduledBodyChange* changes = *(ScheduledBodyChange**)((uint8_t*)this + 0x88);
+        ((ScheduledBodyChange*)((uint8_t*)changes + scaled * 4))->m_scheduledBodyFlags |= flags.value;
         return;
     }
 
     entry->value = *(uint32_t*)((uint8_t*)this + 0x90);
 
-    hknpBodyManager_ScheduledBodyChange* changes = (hknpBodyManager_ScheduledBodyChange*)((uint8_t*)this + 0x88);
+    ScheduledBodyChange* changes = (ScheduledBodyChange*)((uint8_t*)this + 0x88);
     int32_t count = *(int32_t*)((uint8_t*)changes + 8);
 
     if (count == (*(uint32_t*)((uint8_t*)changes + 12) & 0x3fffffff))
@@ -5767,11 +5767,11 @@ void hknpBodyManager::setScheduledBodyFlags(hknpBodyId bodyId, hkFlags_Scheduled
 
     int64_t count64 = (int64_t)(int32_t)*(int32_t*)((uint8_t*)changes + 8);
     int64_t scaled = count64 + count64 * 2;
-    hknpBodyManager_ScheduledBodyChange* change = (hknpBodyManager_ScheduledBodyChange*)((uint8_t*)*(hknpBodyManager_ScheduledBodyChange**)changes + scaled * 4);
+    ScheduledBodyChange* change = (ScheduledBodyChange*)((uint8_t*)*(ScheduledBodyChange**)changes + scaled * 4);
     *(int32_t*)((uint8_t*)changes + 8) = (int32_t)(count64 + 1);
     hknpBodyManager_ScheduledBodyChange_clear(change);
-    change->bodyId = bodyId.value;
-    change->flags |= flags.value;
+    change->m_bodyId = bodyId.value;
+    change->m_scheduledBodyFlags |= flags.value;
 }
 }   // namespace ns_hknpBodyManager_setScheduledBodyFlags
 

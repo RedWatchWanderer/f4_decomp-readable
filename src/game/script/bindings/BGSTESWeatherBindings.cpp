@@ -817,7 +817,7 @@ struct PayloadLink {
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
-struct PayloadResolver {
+struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool vm01(int id, void* payload);   // +0x08
     virtual void vm02();
@@ -830,7 +830,7 @@ struct PayloadResolver {
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
 // slot 53 returns the service the dispatch is forwarded to.
-struct PayloadSource {
+struct IVirtualMachine {
     virtual void vm00();
     virtual void vm01();
     virtual void vm02();
@@ -891,8 +891,8 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_TESWeather(PayloadLink** self, void* key, PayloadResolver* resolver,
-                   PayloadSource* source)
+void BSScript_Internal_BindCObject_TESWeather(PayloadLink** self, void* key, IObjectHandlePolicy* resolver,
+                   IVirtualMachine* source)
 {
     int id = 0;
     Payload* held = 0;
@@ -919,16 +919,16 @@ namespace ns_BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int_ct
 struct StaticFunctionTag;
 typedef uint32_t (*StaticUIntCallback)(StaticFunctionTag*);
 
-union ScriptType
+union TypeInfo
 {
     void* complexType;
-    uint32_t rawType;
+    uint32_t uData_eRawType;
 
-    ScriptType() : complexType(0) {}
+    TypeInfo() : complexType(0) {}
 
     void SetUnsigned()
     {
-        rawType = 3;
+        uData_eRawType = 3;
     }
 };
 
@@ -941,7 +941,7 @@ struct NativeFunction
     const char* functionName;
     const char* className;
     const char* stateName;
-    ScriptType resultType;
+    TypeInfo resultType;
     NativeArgument* arguments;
     uint32_t argumentCapacity;
     uint32_t argumentCount;
@@ -983,7 +983,7 @@ NativeFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_unsigned_int
 
     AllocationScope scope;
     scope.Enter();
-    ScriptType result;
+    TypeInfo result;
     result.SetUnsigned();
     function->resultType = result;
     scope.Leave();
@@ -1012,17 +1012,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1046,32 +1046,32 @@ extern char BSScript_NativeFunction1_TESWeather_void_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
-    uint64_t raw;
+union TypeInfo {
+    uint64_t uData;
 
     struct {
         uint32_t type;
         uint32_t reserved;
     } value;
 
-    explicit TypeDesc(uint32_t code) {
-        raw = 0;
+    explicit TypeInfo(uint32_t code) {
+        uData = 0;
         value.type = code;
     }
 
-    ~TypeDesc() { raw = 0; }
-    TypeDesc& operator=(const TypeDesc& other) { raw = other.raw; return *this; }
+    ~TypeInfo() { uData = 0; }
+    TypeInfo& operator=(const TypeInfo& other) { uData = other.uData; return *this; }
 };
 
 struct SlotOwner {
     uint64_t field_00;
-    TypeDesc type;
+    TypeInfo type;
 };
 
 struct ScopeObject {
     void* vtable;
     uint8_t field_08[0x20];
-    TypeDesc field_28;
+    TypeInfo field_28;
     SlotOwner* field_30;
     uint8_t field_38[0x18];
     void* field_50;
@@ -1095,9 +1095,9 @@ ScopeObject* BSScript_NativeFunction1_TESWeather_void_bool_ctor(ScopeObject* obj
     object->vtable = &BSScript_NativeFunction1_TESWeather_void_bool_vftable;
     object->field_50 = extra;
     AllocationTagScope scope(0x12);
-    object->field_28 = TypeDesc(0);
+    object->field_28 = TypeInfo(0);
     SlotOwner* owner = object->field_30;
-    owner->type = TypeDesc(5);
+    owner->type = TypeInfo(5);
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction1_TESWeather_void_bool_ctor
@@ -1123,17 +1123,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1146,7 +1146,7 @@ NativeFunction* BSScript_NativeFunction2_TESWeather_void_bool_bool_ctor(NativeFu
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(5);
 		kArray[1].kType = TypeInfo(5);
 	}
@@ -1311,14 +1311,14 @@ void BSScript_Variable_Cleanup(Variant* v);
 
 typedef int (*Callback)(void* obj, uint32_t arg, uint32_t zero);
 
-struct Out { uint64_t type; int64_t value; };
+struct Variable { uint64_t type; int64_t value; };
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESWeatherBindings(void* unused, Callback fn, void* obj, uint32_t arg, Out* out)
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESWeatherBindings(void* unused, Callback fn, void* obj, uint32_t arg, Variable* out)
 {
     int result = fn(obj, arg, 0);
     Variant v(TypeInfo(3));
     if (BSScript_TypeInfo_GetRawType(&v) == 3) v.value = (uint32_t)result;
-    Out* o = out;
+    Variable* o = out;
     uint64_t t = o->type; uint64_t nt = v.info.raw; int64_t nv = v.value;
     o->type = nt; v.info.raw = t; v.value = o->value; o->value = nv;
     BSScript_Variable_Cleanup(&v);
@@ -1388,41 +1388,41 @@ namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool {
 // callback it registers.  src: reasoned name (script value)
 extern "C" uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 extern "C" char atexit_BSScript_Variable_QNoneValue_noneVar;
-extern "C" struct BSScriptVariable BSScript_Variable_QNoneValue_noneVar;
+extern "C" struct Variable BSScript_Variable_QNoneValue_noneVar;
 
 // The engine's exit registration, called with a callback pointer.
 extern "C" int atexit_atonexit(void (__cdecl* function)(void));
 
 // Copies one script value over another, with the reference counting its type needs.
-extern "C" void BSScript_Variable_Assign(struct BSScriptVariable* target, const struct BSScriptVariable* source);
+extern "C" void BSScript_Variable_Assign(struct Variable* target, const struct Variable* source);
 
 // Releases a script value's payload.
-extern "C" void BSScript_Variable_Cleanup(struct BSScriptVariable* self);
+extern "C" void BSScript_Variable_Cleanup(struct Variable* self);
 
 // Looks up the value an entry asked for; null when there is none.
 extern "C" void* BSScript_TypeTraits_TESWeather_ExtractFromVariable(void* owner, void* entry);
 
 // A 16-byte script value: a tag word and an 8-byte payload holding an object, an array,
 // a number or a string.  src: reasoned name (script value)
-struct BSScriptVariable {
+struct Variable {
     union {
         uint64_t typeAndFlags;   // +0x00  the whole tag, padding included
         struct {
-            uint32_t type;   // +0x00  value type plus flag bits
+            uint32_t VarType_uData_eRawType;   // +0x00  value type plus flag bits
             uint32_t pad;    // +0x04
         };
     };
     void* value;   // +0x08  the payload
 
     // An unset value.
-    BSScriptVariable() {
+    Variable() {
         typeAndFlags = 0;
-        type = 0;
+        VarType_uData_eRawType = 0;
         value = 0;
     }
 
     // Exchanges two values without touching the payload's reference count.
-    void Swap(BSScriptVariable& other) {
+    void Swap(Variable& other) {
         uint64_t tag = typeAndFlags;
         typeAndFlags = other.typeAndFlags;
         other.typeAndFlags = tag;
@@ -1432,8 +1432,8 @@ struct BSScriptVariable {
     }
 
     // Replaces this value with a copy of another one, releasing the old payload.
-    BSScriptVariable& Assign(const BSScriptVariable& source) {
-        BSScriptVariable temp;
+    Variable& Assign(const Variable& source) {
+        Variable temp;
         BSScript_Variable_Assign(&temp, &source);
         Swap(temp);
         BSScript_Variable_Cleanup(&temp);
@@ -1447,7 +1447,7 @@ typedef void (*BSScriptVisitor)(void* entry, int32_t index, void* found, bool fl
 
 // Visits one entry's value and stores the empty script value in the caller's result.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool(void* owner, BSScriptVisitor visit, bool flag, void* entry, int32_t index,
-                   BSScriptVariable* result)
+                   Variable* result)
 {
     bool visited = true;
     void* found = BSScript_TypeTraits_TESWeather_ExtractFromVariable(owner, entry);
@@ -1461,7 +1461,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool(void* owner, 
     if ((BSScript_Variable_QNoneValue_local_static_guard & 1) == 0) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.typeAndFlags = 0;
-        BSScript_Variable_QNoneValue_noneVar.type = 0;
+        BSScript_Variable_QNoneValue_noneVar.VarType_uData_eRawType = 0;
         BSScript_Variable_QNoneValue_noneVar.value = 0;
         atexit_atonexit(reinterpret_cast<void (__cdecl*)(void)>(&atexit_BSScript_Variable_QNoneValue_noneVar));
     }

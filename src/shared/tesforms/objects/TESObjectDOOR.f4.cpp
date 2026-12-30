@@ -194,13 +194,13 @@ void TESObjectDOOR::ClearData()
 namespace ns_TESObjectDOOR_InitItemImpl {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
-struct Form_TESObjectDOOR_InitItemImpl;
-struct LinkFunctor_TESObjectDOOR_InitItemImpl { Form_TESObjectDOOR_InitItemImpl* owner;unsigned* id; };
+struct TESObjectDOOR;
+struct LinkFunctor_TESObjectDOOR_InitItemImpl { TESObjectDOOR* owner;unsigned* id; };
 struct Container_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6 { void BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6(LinkFunctor_TESObjectDOOR_InitItemImpl*,bool); };
 void TESForm_AddCompileIndex(unsigned&,void*);void* BGSAudio_GetSoundDescriptor_uint(unsigned);
-struct Form_TESObjectDOOR_InitItemImpl { char first[16];unsigned flags;char rest[0x104];void* sound1;void* sound2;void* sound3;void* p130;Container_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6 links;
+struct TESObjectDOOR { char first[16];unsigned flags;char rest[0x104];void* sound1;void* sound2;void* sound3;void* p130;Container_BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6 links;
  bool IsDeleted()const{return(flags>>3)&1;}void* TESForm_GetFile(int);void TESForm_SetInitialized(bool);void TESObjectDOOR_InitItemImpl(); };
-void Form_TESObjectDOOR_InitItemImpl::TESObjectDOOR_InitItemImpl(){Context context(0x62);if(!IsDeleted()){unsigned id=0;LinkFunctor_TESObjectDOOR_InitItemImpl linker={this,&id};links.BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6(&linker,true);
+void TESObjectDOOR::TESObjectDOOR_InitItemImpl(){Context context(0x62);if(!IsDeleted()){unsigned id=0;LinkFunctor_TESObjectDOOR_InitItemImpl linker={this,&id};links.BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lambda_2be1e6d6(&linker,true);
  id=(unsigned)(size_t)sound1;if(id){TESForm_AddCompileIndex(id,TESForm_GetFile(-1));sound1=BGSAudio_GetSoundDescriptor_uint(id);}
  id=(unsigned)(size_t)sound2;if(id){TESForm_AddCompileIndex(id,TESForm_GetFile(-1));sound2=BGSAudio_GetSoundDescriptor_uint(id);}
  id=(unsigned)(size_t)sound3;if(id){TESForm_AddCompileIndex(id,TESForm_GetFile(-1));sound3=BGSAudio_GetSoundDescriptor_uint(id);}
@@ -2961,11 +2961,11 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Self {
+struct TESObjectCELL {
     uint8_t unk0[0x70];
-    void** arr;
+    void** ReferencesA_pBuffer;
     uint64_t unk78;
-    uint32_t count;
+    uint32_t ReferencesA_iSize;
     uint8_t unk84[0xc0 - 0x84];
     BSSpinLock lock;
 };
@@ -2981,10 +2981,10 @@ extern bool ShouldRefMoveWithTransCell(void* item);
 extern bool TESObjectDOOR_IsRefInTransitionCell(void* item, void* a);
 extern void MoveRefToLinkedCell(void* a, void* b, void* c, void* item);
 
-int TESObjectCELL_ForEachReference_lambda_789b5c97(Self* self, Arg* aFunc) {
+int TESObjectCELL_ForEachReference_lambda_789b5c97(TESObjectCELL* self, Arg* aFunc) {
     LockGuard guard(&self->lock);
-    for (int64_t i = static_cast<int32_t>(self->count) - 1; i >= 0; --i) {
-        void* item = self->arr[i];
+    for (int64_t i = static_cast<int32_t>(self->ReferencesA_iSize) - 1; i >= 0; --i) {
+        void* item = self->ReferencesA_pBuffer[i];
         if (item && item != TESObjectREFR_pPlayerRefr && ShouldRefMoveWithTransCell(item) && TESObjectDOOR_IsRefInTransitionCell(item, *aFunc->p0)) {
             MoveRefToLinkedCell(aFunc->p8, *aFunc->p0, *aFunc->p10, item);
         }
@@ -3026,28 +3026,28 @@ inline MemoryManager& GetMemoryManager()
 struct Entry;
 void* BSXFlags_ctor(void* memory);
 
-struct Map
+struct NiExtraDataContainer
 {
-    Entry** entries;  // 00
+    Entry** ExtraA_pBuffer;  // 00
     uint64_t capacity;          // 08
-    uint32_t size;              // 10
+    uint32_t ExtraA_iSize;              // 10
     uint32_t flags;             // 14
     BSReadWriteLock lock;       // 18
 
     Entry* NiExtraDataContainer_GetOrCreate_lambda_8cce1953(const void* key);
 };
 
-int NiExtraDataContainer_FindIndex(Map* map, const void* key);
-void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(Map* map, Entry* entry);
-void NiExtraDataContainer_CheckLargeSize(Map* map);
+int NiExtraDataContainer_FindIndex(NiExtraDataContainer* map, const void* key);
+void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtraDataContainer* map, Entry* entry);
+void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* map);
 
-Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_8cce1953(const void* key)
+Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_8cce1953(const void* key)
 {
     BSAutoWriteLock locker(&lock);
     Entry* result;
     int index = NiExtraDataContainer_FindIndex(this, key);
     if (index >= 0) {
-        result = entries[(uint32_t)index];
+        result = ExtraA_pBuffer[(uint32_t)index];
     } else {
         void* memory = GetMemoryManager().Allocate(0x20, 0, false);
         result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;

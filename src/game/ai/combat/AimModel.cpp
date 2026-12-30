@@ -208,21 +208,21 @@ void AimModel_dtor()
 // @f4 0x1408429a0
 namespace ns_AimModel_ApplyShotRecoil {
 enum GunState { Sighted = 6, FireSighted = 8 };
-struct ActorAimState {
+struct Actor {
   char actorState[0x134];
   unsigned stanceFlags : 14;
   unsigned gunState : 4;
   unsigned interactingFlags : 14;
   unsigned gunStateValue() const { return gunState; }
 };
-extern unsigned CombatFormulas_GetNumCrippledAttackConditions(const ActorAimState *);
+extern unsigned CombatFormulas_GetNumCrippledAttackConditions(const Actor *);
 extern float BSRandom_Float(float low, float high);
 
 extern float fAimModelRecoilArcDegMultipleCrippledLimbMult_uValue_str, fAimModelRecoilArcDegSingleCrippledLimbMult_uValue_str, fAimModelRecoilMinDegMultipleCrippledLimbMult_uValue_str, fAimModelRecoilMinDegSingleCrippledLimbMult_uValue_str,
     fAimModelRecoilMaxDegMultipleCrippledLimbMult_uValue_str, fAimModelRecoilMaxDegSingleCrippledLimbMult_uValue_str;
 extern float DEG_TO_RAD_AimModel, fAimModelRecoilRunawayExp_uValue_str, fAimModelRecoilMaxYawDeg_uValue_str;
 
-struct AimOffset {
+struct NiPoint2 {
   float yaw, pitch;
 };
 struct AimModel {
@@ -236,9 +236,9 @@ struct AimModel {
   float arcDeg, rotationDeg;
   float coneSightMultiplier, baseStability;
   char recoilSpring[0x14], diminishSpring[0x14];
-  AimOffset targetRecoilHead;
-  AimOffset currentRecoilHead, previousRecoil, preShotAim;
-  ActorAimState *actor;
+  NiPoint2 targetRecoilHead;
+  NiPoint2 currentRecoilHead, previousRecoil, preShotAim;
+  Actor *actor;
   float cone, sinceShot;
   unsigned shots;
   void ApplyShotRecoil();
@@ -263,7 +263,7 @@ void AimModel::ApplyShotRecoil() {
   float angle =
       BSRandom_Float(-0.5f * DEG_TO_RAD_AimModel * arc, 0.5f * DEG_TO_RAD_AimModel * arc) +
       rotationDeg * DEG_TO_RAD_AimModel;
-  AimOffset impulse = {sinf(angle), cosf(angle)};
+  NiPoint2 impulse = {sinf(angle), cosf(angle)};
   float ratio = 1.0f - (high > 0 ? low / high : 1.0f);
   float t = runawayShots ? float(shots) / float(runawayShots) : 1.0f;
   float ramp = powf(t, fAimModelRecoilRunawayExp_uValue_str);
@@ -273,7 +273,7 @@ void AimModel::ApplyShotRecoil() {
   if (actor->gunStateValue() != Sighted &&
       actor->gunStateValue() != FireSighted)
     amount *= hipFireMultiplier;
-  AimOffset offset = targetRecoilHead;
+  NiPoint2 offset = targetRecoilHead;
   float radians = amount * DEG_TO_RAD_AimModel;
   impulse.yaw *= radians;
   impulse.pitch *= radians;
@@ -293,24 +293,24 @@ void AimModel::ApplyShotRecoil() {
 // @f4 0x140842c40
 namespace ns_AimModel_GetFireConeRadiusExtents {
 enum GunState { Sighted = 6, FireSighted = 8 };
-struct ActorAimState;
+struct Actor;
 struct AimFlagTable {
   void (*baseMethods[267])();
-  bool (*isSet)(ActorAimState *, unsigned char);
+  bool (*isSet)(Actor *, unsigned char);
 };
-struct ActorAimState {
+struct Actor {
   AimFlagTable *methods;
   char actorState[0x12c];
   unsigned stanceFlags : 14;
   unsigned gunState : 4;
   unsigned interactingFlags : 14;
   char processState[0x1c8];
-  void *process;
+  void *pCurrentProcess;
   unsigned gunStateValue() const { return gunState; }
 };
-extern unsigned CombatFormulas_GetNumCrippledAttackConditions(const ActorAimState *);
+extern unsigned CombatFormulas_GetNumCrippledAttackConditions(const Actor *);
 
-struct AimOffset {
+struct NiPoint2 {
   float yaw, pitch;
 };
 struct AimModel {
@@ -324,15 +324,15 @@ struct AimModel {
   float arcDeg, rotationDeg;
   float coneSightMultiplier, baseStability;
   char recoilSpring[0x14], diminishSpring[0x14];
-  AimOffset targetRecoilHead;
-  AimOffset currentRecoilHead, previousRecoil, preShotAim;
-  ActorAimState *actor;
+  NiPoint2 targetRecoilHead;
+  NiPoint2 currentRecoilHead, previousRecoil, preShotAim;
+  Actor *actor;
   float cone, sinceShot;
   unsigned shots;
   void AimModel_GetFireConeRadiusExtents(float &maximum, float &minimum) const;
 };
 
-extern ActorAimState *TESObjectREFR_pPlayerRefr;
+extern Actor *TESObjectREFR_pPlayerRefr;
 struct CameraState {
   char data[0x20];
   unsigned id;
@@ -358,8 +358,8 @@ struct AimConditions {
   void *keyword;
 };
 extern AimConditions *BSTSingletonImplicit_ActorValue_QInstance();
-extern bool CombatFormulas_IsConditionCrippled(ActorAimState *, void *);
-extern float CombatFormulas_CalculateActorAccuracyMult(ActorAimState *);
+extern bool CombatFormulas_IsConditionCrippled(Actor *, void *);
+extern float CombatFormulas_CalculateActorAccuracyMult(Actor *);
 struct ConeAdjustment {
   const AimModel *model;
   float *multiplier;
@@ -400,7 +400,7 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &maximum, float &minimum)
     maxOffset = fAimModelAIAccuracyConeMaxExtentOffsetMin_uValue_str + (fAimModelAIAccuracyConeMaxExtentOffsetMax_uValue_str - fAimModelAIAccuracyConeMaxExtentOffsetMin_uValue_str) * t;
   }
   float multiplier = 1.0f;
-  void *process = actor->process;
+  void *process = actor->pCurrentProcess;
   if (process && actor->methods->isSet(actor, 0x86)) {
     ConeAdjustment args = {this, &multiplier};
     AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(process, args);
@@ -967,7 +967,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_2024637e(void* object, FlagValue f
 // @f4 0x140843920
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8 {
 // Stand-in (Q5 flagged until include/ has the class).
-class Rel {
+class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
@@ -978,11 +978,11 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_40d6f3c0(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(Rel* self, void* arFunctor)
+int AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(AIProcess* self, void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }

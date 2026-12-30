@@ -5,11 +5,11 @@
 
 // @f4 0x141af40f0
 // The input/output buffer description of an audio processing object.
-struct ProcessBuffer
+struct XAPO_PROCESS_BUFFER_PARAMETERS
 {
-    const float* buffer;
-    uint32_t flags;
-    uint32_t validFrameCount;
+    const float* pBuffer;
+    uint32_t BufferFlags;
+    uint32_t ValidFrameCount;
 };
 
 // src: RTTI (MonitorAPO, an audio processing object; slot 10 of its vtable is Process)
@@ -27,20 +27,20 @@ struct MonitorAPO
     float peak;
     float decay;
 
-    void Process(uint32_t inputCount, const ProcessBuffer* inputs, uint32_t outputCount, ProcessBuffer* outputs,
+    void Process(uint32_t inputCount, const XAPO_PROCESS_BUFFER_PARAMETERS* inputs, uint32_t outputCount, XAPO_PROCESS_BUFFER_PARAMETERS* outputs,
                        int32_t enabled);
 };
 
 // Tracks the peak magnitude of the valid input samples; the stored peak falls off
 // by the decay factor and drops to zero once it is under 0.001.
-void MonitorAPO::Process(uint32_t inputCount, const ProcessBuffer* inputs, uint32_t outputCount,
-                               ProcessBuffer* outputs, int32_t enabled)
+void MonitorAPO::Process(uint32_t inputCount, const XAPO_PROCESS_BUFFER_PARAMETERS* inputs, uint32_t outputCount,
+                               XAPO_PROCESS_BUFFER_PARAMETERS* outputs, int32_t enabled)
 {
     float current = 0.0f;
-    if (enabled && inputCount && inputs && inputs->flags == 1)
+    if (enabled && inputCount && inputs && inputs->BufferFlags == 1)
     {
-        const float* samples = inputs->buffer;
-        uint32_t sampleCount = inputs->validFrameCount * channelCount;
+        const float* samples = inputs->pBuffer;
+        uint32_t sampleCount = inputs->ValidFrameCount * channelCount;
         for (uint32_t i = 0; i < sampleCount; ++i)
         {
             float magnitude = fabsf(*samples);

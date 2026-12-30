@@ -277,14 +277,14 @@ bool SuspendedScript::Save(BSStorage& arkStorage) const
 namespace ns_GameScript_SuspendedScript_Load {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_GameVM;
 
-struct RefCounted {
+struct IVirtualMachine {
     void** vtable;
     volatile long refCount;
 };
 
-struct Cls {
+struct SuspendedScript {
     uint32_t unk00;
-    RefCounted* unk08;
+    IVirtualMachine* unk08;
 };
 
 struct Vtbl {
@@ -292,11 +292,11 @@ struct Vtbl {
     int (*unk20)(void* self, int a, void* out);
 };
 
-extern "C" bool GameScript_SuspendedScript_Load(Cls* self, void* arg)
+extern "C" bool GameScript_SuspendedScript_Load(SuspendedScript* self, void* arg)
 {
     void* rax = BSTSingletonSDMBase_pinstanceS_GameVM;
-    RefCounted* rcx = self->unk08;
-    RefCounted* r8 = *reinterpret_cast<RefCounted**>(
+    IVirtualMachine* rcx = self->unk08;
+    IVirtualMachine* r8 = *reinterpret_cast<IVirtualMachine**>(
         reinterpret_cast<uint8_t*>(rax) + 0xb0);
     if (r8 != rcx) {
         if (r8 != nullptr) {
@@ -513,7 +513,7 @@ struct Vtable {
     void (*unk1e0)(void* self, void* message, uint32_t stackId, uint32_t severity);
 };
 
-struct Object2 {
+struct IVirtualMachine {
     Vtable* vtable;
 };
 
@@ -541,14 +541,14 @@ struct CombinedFrame {
 
 extern "C" {
     extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_vftable;
-    void GameScript_LogFormError_TESForm(const Object* form, const char* error, Object2* vm, uint32_t stackId, uint32_t severity);
+    void GameScript_LogFormError_TESForm(const Object* form, const char* error, IVirtualMachine* vm, uint32_t stackId, uint32_t severity);
     void BSScript_ICachedErrorMessage_ctor(Object4* message);
     void BSFixedString_ctor(Object3* text);
     void BSFixedString_dtor(Object3* text);
     void BSScript_ICachedErrorMessage_dtor(Object4* message);
 }
 
-void GameScript_LogFormError_ushort(const Object* form, uint16_t uniqueId, const char* error, Object2* vm, uint32_t stackId, uint32_t severity)
+void GameScript_LogFormError_ushort(const Object* form, uint16_t uniqueId, const char* error, IVirtualMachine* vm, uint32_t stackId, uint32_t severity)
 {
     if (uniqueId == 0)
         GameScript_LogFormError_TESForm(form, error, vm, stackId, severity);
@@ -577,20 +577,20 @@ namespace ns_GameScript_LogFormError_RefrOrInventoryObj {
 extern "C" void GameScript_LogFormError_TESForm(void* self, void* a, void* b, uint32_t c, uint32_t d);
 extern "C" void GameScript_LogFormError_ushort(void* a, uint16_t b, void* c, void* d, uint32_t e, uint32_t f);
 
-struct Obj {
-    void* unk00;
-    void* unk08;
-    uint16_t unk10;
+struct RefrOrInventoryObj {
+    void* pRef;
+    void* pContainer;
+    uint16_t usUniqueID;
 };
 
-extern "C" void GameScript_LogFormError_RefrOrInventoryObj(Obj* self, void* a, void* b, uint32_t c, uint32_t d)
+extern "C" void GameScript_LogFormError_RefrOrInventoryObj(RefrOrInventoryObj* self, void* a, void* b, uint32_t c, uint32_t d)
 {
-    void* p = self->unk00;
+    void* p = self->pRef;
     if (p != nullptr) {
         GameScript_LogFormError_TESForm(p, a, b, c, d);
         return;
     }
-    GameScript_LogFormError_ushort(self->unk08, self->unk10, a, b, c, d);
+    GameScript_LogFormError_ushort(self->pContainer, self->usUniqueID, a, b, c, d);
 }
 }   // namespace ns_GameScript_LogFormError_RefrOrInventoryObj
 
@@ -798,7 +798,7 @@ struct Result
     uint8_t unknown002;
 };
 
-class Object
+class BSStorage
 {
 public:
     virtual void unknown000();
@@ -811,7 +811,7 @@ public:
 
 void BGSNumericIDIndex_SetNumericID(Result* result);
 
-bool GameScript_WriteFormIDToSave(Object* object)
+bool GameScript_WriteFormIDToSave(BSStorage* object)
 {
     Result result = {0, 0, 0};
     BGSNumericIDIndex_SetNumericID(&result);
@@ -914,28 +914,28 @@ bool LoadStream::GameScript_ReadFormIDFromSaveNoRemap(uint32_t* a_out)
 // @f4 0x14135b680
 namespace ns_GameScript_DetectionLOSToTarget {
 
-struct Form
+struct TESObjectREFR
 {
     void* dispatch;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t runtimeFlags;
-    uint8_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 
     Actor* AsActor()
     {
-        return formType == 0x41 ? reinterpret_cast<Actor*>(this) : 0;
+        return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0;
     }
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern Actor* pPlayer_2;
 
-bool PlayerCharacter_HasLOSToTarget(Actor* actor, Form* target, bool& valid);
+bool PlayerCharacter_HasLOSToTarget(Actor* actor, TESObjectREFR* target, bool& valid);
 bool Actor_RequestLOS(Actor* actor, Actor* target, uint32_t interaction);
 
-bool GameScript_DetectionLOSToTarget(Actor* actor, Form* target, bool& valid)
+bool GameScript_DetectionLOSToTarget(Actor* actor, TESObjectREFR* target, bool& valid)
 {
     valid = false;
     if (actor && target)
@@ -1099,13 +1099,13 @@ int GameScript_SortBySaveIDFunctor_operator_call(Object2* apArg1, Object* apArg2
 
 // @f4 0x14135bf30
 namespace ns_GameScript_SaveEmptyMap {
-struct WriteBuffer
+struct StreamBuffer
 {
     uint8_t unknown000[0x10];
-    int* writePointer;
+    int* pHead;
 };
 
-class Object
+class BSStorage
 {
 public:
     virtual void unknown000();
@@ -1116,24 +1116,24 @@ public:
     virtual int unknown028(int count, int* value);
 
     uint8_t unknown008Bytes[0x8];
-    WriteBuffer* buffer;
-    uint8_t flag;
+    StreamBuffer* upStreamBuffer;
+    uint8_t UseStreamBuffer;
 };
 
-int BSStorage_PrepareStreamBuffer(Object* object, int count);
+int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_SaveEmptyMap(Object* object)
+bool GameScript_SaveEmptyMap(BSStorage* object)
 {
     int value = 0;
-    if (object->flag == 0 || object->buffer == 0)
+    if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
         return object->unknown028(4, &value) == 0;
 
     int result = BSStorage_PrepareStreamBuffer(object, 4);
     if (result == 0)
     {
-        WriteBuffer* buffer = object->buffer;
-        *buffer->writePointer = value;
-        ++buffer->writePointer;
+        StreamBuffer* buffer = object->upStreamBuffer;
+        *buffer->pHead = value;
+        ++buffer->pHead;
     }
     return result == 0;
 }
@@ -1147,7 +1147,7 @@ struct WriteBuffer
     int* writePointer;
 };
 
-class Object
+class BSStorage
 {
 public:
     virtual void unknown000();
@@ -1158,22 +1158,22 @@ public:
     virtual int unknown028(int count, int* value);
 
     uint8_t unknown008Bytes[0x8];
-    WriteBuffer* buffer;
-    uint8_t flag;
+    WriteBuffer* upStreamBuffer;
+    uint8_t UseStreamBuffer;
 };
 
-int BSStorage_PrepareStreamBuffer(Object* object, int count);
+int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_SaveEmptySet(Object* object)
+bool GameScript_SaveEmptySet(BSStorage* object)
 {
     int value = 0;
-    if (object->flag == 0 || object->buffer == 0)
+    if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
         return object->unknown028(4, &value) == 0;
 
     int result = BSStorage_PrepareStreamBuffer(object, 4);
     if (result == 0)
     {
-        WriteBuffer* buffer = object->buffer;
+        WriteBuffer* buffer = object->upStreamBuffer;
         *buffer->writePointer = value;
         ++buffer->writePointer;
     }
@@ -2128,7 +2128,7 @@ struct Factory {
     virtual void* slot_07(uint32_t code, void* name);
 };
 
-struct Context {
+struct IVirtualMachine {
     virtual void slot_00();
     virtual void slot_01();
     virtual void slot_02();
@@ -2189,7 +2189,7 @@ extern char MemoryManager_Instance_cbuffer;
 TypeDesc* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeDesc* result, RefCounted** object, int flag);
 Info* BSScript_TypeInfo_GetObjectTypeInfo(TypeDesc* type);
 void* BSFixedString_QString(void* key);
-void BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptUtils(RefCounted** object, void* name, Factory* factory, Context* context);
+void BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptUtils(RefCounted** object, void* name, Factory* factory, IVirtualMachine* context);
 TypeDesc* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeDesc* result, Info* info, int flag);
 void BSScript_Variable_Cleanup(VariableValue* variable);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, RefCounted** object);
@@ -2211,7 +2211,7 @@ inline void ReleaseObject(RefCounted* object)
     }
 }
 // Finds or builds an object for a name and stores it in a variable.
-Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(void* name, Context* context)
+Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(void* name, IVirtualMachine* context)
 {
     Variable result;
     if (name != 0) {
@@ -2411,26 +2411,26 @@ void BGSGameScriptUtils_lambda_7294799d_operator_call(Captures* self, BSFixedStr
 
 // @f4 0x14135d5b0
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptUtils {
-struct Shared
+struct ObjectTypeInfo
 {
     virtual void* destroy(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
     uint8_t field_10;
 };
 
-struct Node
+struct Object
 {
     void* field_00;
-    Shared* shared;
+    ObjectTypeInfo* shared;
 };
 
 struct Wrapper
 {
-    Node* node;
+    Object* node;
 };
 
-struct Allocator
+struct IObjectHandlePolicy
 {
     virtual void slot_00();
     virtual bool slot_08(uint32_t value, void* item);
@@ -2445,7 +2445,7 @@ struct Allocator
 struct Registry;
 extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner, void* item);
 
-struct Query
+struct IVirtualMachine
 {
     virtual void slot_00();
     virtual void slot_08();
@@ -2504,13 +2504,13 @@ struct Query
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptUtils(Wrapper* wrapper, void* owner, Allocator* allocator, Query* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptUtils(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
 {
-    Shared* shared = 0;
+    ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
     if (wrapper->node->shared) {
         shared = wrapper->node->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
+        _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (query->slot_60(&shared->field_10, &value)) {
         void* item = allocator->slot_38(0x40, owner);
@@ -2519,7 +2519,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptUtils(Wrapper* wra
         }
     }
     if (shared) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->uiRefCount)) == 0) {
             shared->destroy(1);
         }
     }
@@ -2531,12 +2531,12 @@ namespace ns_BSScript_Internal_BindCObject_TESForm_BGSGameScriptUtils {
 // Binds a script object to the handle of a native object: if the virtual machine knows the object's script type
 // and the handle is of that type (or empty), the bind policy attaches the object to the handle.
 
-class ScriptTypeInfo
+class ObjectTypeInfo
 {
 public:
-	virtual ~ScriptTypeInfo();
+	virtual ~ObjectTypeInfo();
 
-	long refCount;       // 08
+	long uiRefCount;       // 08
 	BSFixedString name;  // 10
 };
 
@@ -2547,20 +2547,20 @@ struct ScriptTypeInfoRef
 	{
 		if (a_rhs.ptr) {
 			ptr = a_rhs.ptr;
-			_InterlockedIncrement(&ptr->refCount);
+			_InterlockedIncrement(&ptr->uiRefCount);
 		}
 	}
 
 	void Release()
 	{
-		if (ptr && _InterlockedDecrement(&ptr->refCount) == 0)
+		if (ptr && _InterlockedDecrement(&ptr->uiRefCount) == 0)
 			delete ptr;
 	}
 
-	ScriptTypeInfo* ptr;
+	ObjectTypeInfo* ptr;
 };
 
-struct ScriptObject
+struct Object
 {
 	uint64_t unk00;          // 00
 	ScriptTypeInfoRef type;  // 08
@@ -2568,7 +2568,7 @@ struct ScriptObject
 
 struct ScriptObjectPtr
 {
-	ScriptObject* ptr;  // 00
+	Object* ptr;  // 00
 };
 
 class IObjectHandlePolicy
@@ -2787,7 +2787,7 @@ public:
     void BSScript_ObjectBindPolicy_BindObject(void* self, uint64_t value);
 };
 
-class Stream
+class IObjectHandlePolicy
 {
 public:
     virtual void d0();
@@ -2800,7 +2800,7 @@ public:
     virtual uint64_t Seek(uint32_t count, uint64_t pos);
 };
 
-class Owner
+class IVirtualMachine
 {
 public:
     virtual void d0();
@@ -2859,36 +2859,36 @@ public:
     virtual Target* GetTarget();
 };
 
-class Counted
+class ObjectTypeInfo
 {
 public:
     virtual void* Destroy(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t pad0c;
     char key[1];
 };
 
-struct Inner
+struct Object
 {
     uint64_t pad;
-    Counted* counted;
+    ObjectTypeInfo* pType;
 };
 
 struct Holder
 {
-    Inner* inner;
+    Object* inner;
 
-    void BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(uint64_t pos, Stream* stream, Owner* owner);
+    void BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(uint64_t pos, IObjectHandlePolicy* stream, IVirtualMachine* owner);
 };
 
-void Holder::BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(uint64_t pos, Stream* stream, Owner* owner)
+void Holder::BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(uint64_t pos, IObjectHandlePolicy* stream, IVirtualMachine* owner)
 {
-    Counted* c = 0;
+    ObjectTypeInfo* c = 0;
     uint32_t value = 0;
-    if (inner->counted)
+    if (inner->pType)
     {
-        c = inner->counted;
-        _InterlockedIncrement((long*)&c->refCount);
+        c = inner->pType;
+        _InterlockedIncrement((long*)&c->uiRefCount);
     }
     if (owner->Lookup(c->key, &value))
     {
@@ -2896,7 +2896,7 @@ void Holder::BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils(uint64_
         if (stream->Check(value, p) || p == stream->GetEnd())
             owner->GetTarget()->BSScript_ObjectBindPolicy_BindObject(this, p);
     }
-    if (c && _InterlockedDecrement((long*)&c->refCount) == 0)
+    if (c && _InterlockedDecrement((long*)&c->uiRefCount) == 0)
         c->Destroy(1);
 }
 }   // namespace ns_BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptUtils
@@ -5401,7 +5401,7 @@ public:
 };
 }
 
-struct SaveFunctor {
+struct SaveSuspendedScriptArrayFunctor {
     int operator()(const GameScript::SuspendedScript& arScript)
     {
         bOK = bOK && arScript.Save(*pStorage);
@@ -5419,7 +5419,7 @@ struct ScriptArray {
 };
 
 // src: PC_PDB_2019 0x141361b90
-int BSTArray_ForEach_SuspendedScript(ScriptArray* apArray, SaveFunctor* apFunctor)
+int BSTArray_ForEach_SuspendedScript(ScriptArray* apArray, SaveSuspendedScriptArrayFunctor* apFunctor)
 {
     GameScript::SuspendedScript* pIter = !apArray->uiSize ? 0 : apArray->pData;
     GameScript::SuspendedScript* pEnd = !apArray->uiSize ? 0 : apArray->pData + apArray->uiSize;
@@ -5625,7 +5625,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -5698,7 +5698,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_336031de(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_336031de(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -5720,7 +5720,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -5793,7 +5793,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_3f05b228(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_3f05b228(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -5815,7 +5815,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -5888,7 +5888,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_b3124df4(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_b3124df4(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -5904,7 +5904,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_b3124df4(Target* target, 
 // @f4 0x141362280
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_d523c09a {
 struct ErrorContext;
-struct ScriptMachine;
+struct IVirtualMachine;
 
 
 struct CachedErrorMessage
@@ -5921,16 +5921,16 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
 void BSFixedString_ctor(FixedString* text);
 void BSFixedString_dtor(FixedString* text);
 
-struct ScriptMachine
+struct IVirtualMachine
 {
-    typedef void (*ReportError)(ScriptMachine*, CachedErrorMessage*, uint32_t, uint32_t);
+    typedef void (*ReportError)(IVirtualMachine*, CachedErrorMessage*, uint32_t, uint32_t);
     static const size_t reportErrorSlot = 60;
     const ReportError* dispatch;
 
     void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d523c09a(const ErrorContext* context, uint32_t severity, uint32_t stackId);
 };
 
-void ScriptMachine::BSScript_IVirtualMachine_PostErrorToLogger_lambda_d523c09a(const ErrorContext* context, uint32_t severity, uint32_t stackId)
+void IVirtualMachine::BSScript_IVirtualMachine_PostErrorToLogger_lambda_d523c09a(const ErrorContext* context, uint32_t severity, uint32_t stackId)
 {
     CachedErrorMessage message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -6111,10 +6111,10 @@ struct IndexTable;
 IndexTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 int BGSStoryEventManager_GetEventMemberIndex(IndexTable* table, uint32_t index, int value);
 
-struct Source
+struct BGSStoryEvent
 {
-    uint32_t unk00;
-    uint32_t index;
+    uint32_t uiID;
+    uint32_t uiIndex;
 };
 
 struct Result
@@ -6122,14 +6122,14 @@ struct Result
     int value;
     uint32_t unk04;
     uint64_t unk08;
-    Source* source;
+    BGSStoryEvent* source;
     void* context;
     uint32_t valid;
 };
 
-Result* GameScript_StoryEventArguments_ctor_FormStoryEventArgConverter(Result* out, Source* source, void* context, const int8_t* bytes)
+Result* GameScript_StoryEventArguments_ctor_FormStoryEventArgConverter(Result* out, BGSStoryEvent* source, void* context, const int8_t* bytes)
 {
-    uint32_t index = source->index;
+    uint32_t index = source->uiIndex;
     int key = (bytes[1] << 8) + bytes[0];
     int& slot = out->value;
     slot = BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), index, key);
@@ -6256,7 +6256,7 @@ StoryEventArguments<KeywordStoryEventArgConverter, LocationStoryEventArgConverte
 // @f4 0x141365090
 namespace ns_GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_EmptyStoryEventArgConverter {
 struct Object;
-struct Object2;
+struct BGSStoryEvent;
 struct Object3;
 
 struct Object
@@ -6265,10 +6265,10 @@ struct Object
     signed char m1; // +0x1
 };
 
-struct Object2
+struct BGSStoryEvent
 {
     char pad0[0x4];
-    int m4; // +0x4
+    int uiIndex; // +0x4
 };
 
 struct Object3
@@ -6280,13 +6280,13 @@ struct Object3
     int m20; // +0x20
 };
 
-void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(void*, Object2*, void*, Object*);
+void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(void*, BGSStoryEvent*, void*, Object*);
 int BGSStoryEventManager_GetEventMemberIndex(void*, int, int);
 
-void* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_BGSGameScriptUtils(Object3* __restrict aEvent, Object2* __restrict arVM, void* asArg1Name, Object* asArg2Name)
+void* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_BGSGameScriptUtils(Object3* __restrict aEvent, BGSStoryEvent* __restrict arVM, void* asArg1Name, Object* asArg2Name)
 {
     auto t1 = asArg2Name->m0;
-    int32_t value2 = arVM->m4;
+    int32_t value2 = arVM->uiIndex;
     int value = t1 + (asArg2Name->m1 << 8);
     void* result;
     result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
@@ -6348,10 +6348,10 @@ Result::Result(Context* inContext, void* inExtra, const char* low, const char* h
 // @f4 0x141365280
 namespace ns_GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_FormStoryEventArgConverter_UIntStoryEventArgConverter {
 // The object whose id the four channels are resolved against.
-struct ChannelSource
+struct BGSStoryEvent
 {
-    uint32_t unk00;                  // 0x00
-    uint32_t id;                     // 0x04
+    uint32_t uiID;                  // 0x00
+    uint32_t uiIndex;                     // 0x04
 };
 
 struct ChannelTable;
@@ -6365,14 +6365,14 @@ struct ChannelSet
     // Where the channels came from.
     struct Binding
     {
-        void Set(ChannelSource* newSource, ChannelOwner* newOwner, uint32_t count)
+        void Set(BGSStoryEvent* newSource, ChannelOwner* newOwner, uint32_t count)
         {
             source = newSource;
             owner = newOwner;
             channelCount = count;
         }
 
-        ChannelSource* source; // 0x18
+        BGSStoryEvent* source; // 0x18
         ChannelOwner* owner;   // 0x20
         uint32_t channelCount;           // 0x28
     } binding;
@@ -6394,14 +6394,14 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_FormStoryEventArgConverter_UIntStoryEventArgConverter(ChannelSet* self, ChannelSource* source,
+ChannelSet* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_FormStoryEventArgConverter_UIntStoryEventArgConverter(ChannelSet* self, BGSStoryEvent* source,
                                     ChannelOwner* owner, const char* tag0, const char* tag1,
                                     const char* tag2, const char* tag3)
 {
-    self->channels[0] = ResolveChannel(source->id, tag0);
-    self->channels[1] = ResolveChannel(source->id, tag1);
-    self->channels[2] = ResolveChannel(source->id, tag2);
-    self->channels[3] = ResolveChannel(source->id, tag3);
+    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
+    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
+    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
+    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
     self->binding.Set(source, owner, 4);
     return self;
 }
@@ -6508,10 +6508,10 @@ struct BytePair
     int8_t high;
 };
 
-struct Source
+struct BGSStoryEvent
 {
-    uint32_t unk00;
-    uint32_t code;
+    uint32_t uiID;
+    uint32_t uiIndex;
 };
 
 struct Result
@@ -6519,7 +6519,7 @@ struct Result
     int32_t first;
     int32_t second;
     uint64_t unk08;
-    Source* source;
+    BGSStoryEvent* source;
     void* extra;
     int32_t count;
 };
@@ -6533,13 +6533,13 @@ static inline int ReadPair(const BytePair* pair)
     return (high << 8) + low;
 }
 
-Result* GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_BGSGameScriptUtils(Result* result, Source* source, void* extra, const BytePair* firstPair, const BytePair* secondPair)
+Result* GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_BGSGameScriptUtils(Result* result, BGSStoryEvent* source, void* extra, const BytePair* firstPair, const BytePair* secondPair)
 {
-    uint32_t code = source->code;
+    uint32_t code = source->uiIndex;
     const int firstValue = ReadPair(firstPair);
     result->first = BGSStoryEventManager_GetEventMemberIndex(reinterpret_cast<ChannelTable*>(reinterpret_cast<void*>(BSTSingletonImplicit_BGSStoryEventManager_QInstance())), code, firstValue);
 
-    code = source->code;
+    code = source->uiIndex;
     const int secondValue = (secondPair->high << 8) + secondPair->low;
     (&result->second)[0] = BGSStoryEventManager_GetEventMemberIndex(reinterpret_cast<ChannelTable*>(reinterpret_cast<void*>(BSTSingletonImplicit_BGSStoryEventManager_QInstance())), code, secondValue);
 
@@ -6555,9 +6555,9 @@ namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_4 {
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern "C" uint32_t BGSStoryEventManager_GetEventMemberIndex(void* self, uint32_t a, uint32_t b);
 
-struct Src {
+struct BGSStoryEvent {
     uint8_t unk00[4];
-    uint32_t unk04;
+    uint32_t uiIndex;
 };
 
 struct Dst {
@@ -6567,14 +6567,14 @@ struct Dst {
     uint32_t unk0c;
     uint32_t unk10;
     uint8_t unk14[4];
-    Src* unk18;
+    BGSStoryEvent* unk18;
     void* unk20;
     uint32_t unk28;
 };
 
-extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils(Dst* self, Src* src, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
+extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils(Dst* self, BGSStoryEvent* src, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
 {
-    uint32_t v = src->unk04;
+    uint32_t v = src->uiIndex;
 
     int b0 = asArg1Name[1];
     int b1 = asArg1Name[0];
@@ -6582,28 +6582,28 @@ extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils(Dst* self
     void* h0 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk00 = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
 
-    uint32_t v1 = src->unk04;
+    uint32_t v1 = src->uiIndex;
     int c0 = asArg2Name[1];
     int c1 = asArg2Name[0];
     uint32_t key1 = (uint32_t)((c0 << 8) + c1);
     void* h1 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk04 = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
 
-    uint32_t v2 = src->unk04;
+    uint32_t v2 = src->uiIndex;
     int d0 = asArg3Name[1];
     int d1 = asArg3Name[0];
     uint32_t key2 = (uint32_t)((d0 << 8) + d1);
     void* h2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk08 = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
 
-    uint32_t v3 = src->unk04;
+    uint32_t v3 = src->uiIndex;
     int e0 = asArg4Name[1];
     int e1 = asArg4Name[0];
     uint32_t key3 = (uint32_t)((e0 << 8) + e1);
     void* h3 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk0c = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
 
-    uint32_t v4 = src->unk04;
+    uint32_t v4 = src->uiIndex;
     int f0 = asArg5Name[1];
     int f1 = asArg5Name[0];
     uint32_t key4 = (uint32_t)((f0 << 8) + f1);
@@ -6622,10 +6622,10 @@ namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5 {
 struct ChannelTable;
 
 // The object whose id the four channels are resolved against.
-struct ChannelSource
+struct BGSStoryEvent
 {
-    uint32_t unk00;                  // 0x00
-    uint32_t id;                     // 0x04
+    uint32_t uiID;                  // 0x00
+    uint32_t uiIndex;                     // 0x04
 };
 
 struct LocalChannelTable;
@@ -6639,14 +6639,14 @@ struct ChannelSet
     // Where the channels came from.
     struct Binding
     {
-        void Set(ChannelSource* newSource, ChannelOwner* newOwner, uint32_t count)
+        void Set(BGSStoryEvent* newSource, ChannelOwner* newOwner, uint32_t count)
         {
             source = newSource;
             owner = newOwner;
             channelCount = count;
         }
 
-        ChannelSource* source; // 0x18
+        BGSStoryEvent* source; // 0x18
         ChannelOwner* owner;   // 0x20
         uint32_t channelCount;           // 0x28
     } binding;
@@ -6667,14 +6667,14 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_2(ChannelSet* self, ChannelSource* source,
+ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_2(ChannelSet* self, BGSStoryEvent* source,
                                     ChannelOwner* owner, const char* tag0, const char* tag1,
                                     const char* tag2, const char* tag3)
 {
-    self->channels[0] = ResolveChannel(source->id, tag0);
-    self->channels[1] = ResolveChannel(source->id, tag1);
-    self->channels[2] = ResolveChannel(source->id, tag2);
-    self->channels[3] = ResolveChannel(source->id, tag3);
+    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
+    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
+    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
+    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
     self->binding.Set(source, owner, 4);
     return self;
 }
@@ -6685,10 +6685,10 @@ namespace ns_GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_
 struct ChannelTable;
 
 // The object whose id the four channels are resolved against.
-struct ChannelSource
+struct BGSStoryEvent
 {
-    uint32_t unk00;                  // 0x00
-    uint32_t id;                     // 0x04
+    uint32_t uiID;                  // 0x00
+    uint32_t uiIndex;                     // 0x04
 };
 
 struct LocalChannelTable;
@@ -6702,14 +6702,14 @@ struct ChannelSet
     // Where the channels came from.
     struct Binding
     {
-        void Set(ChannelSource* newSource, ChannelOwner* newOwner, uint32_t count)
+        void Set(BGSStoryEvent* newSource, ChannelOwner* newOwner, uint32_t count)
         {
             source = newSource;
             owner = newOwner;
             channelCount = count;
         }
 
-        ChannelSource* source; // 0x18
+        BGSStoryEvent* source; // 0x18
         ChannelOwner* owner;   // 0x20
         uint32_t channelCount;           // 0x28
     } binding;
@@ -6730,14 +6730,14 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_BoolStoryEventArgConverter(ChannelSet* self, ChannelSource* source,
+ChannelSet* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_BoolStoryEventArgConverter(ChannelSet* self, BGSStoryEvent* source,
                                     ChannelOwner* owner, const char* tag0, const char* tag1,
                                     const char* tag2, const char* tag3)
 {
-    self->channels[0] = ResolveChannel(source->id, tag0);
-    self->channels[1] = ResolveChannel(source->id, tag1);
-    self->channels[2] = ResolveChannel(source->id, tag2);
-    self->channels[3] = ResolveChannel(source->id, tag3);
+    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
+    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
+    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
+    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
     self->binding.Set(source, owner, 4);
     return self;
 }
@@ -6788,10 +6788,10 @@ namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_7 {
 struct ChannelTable;
 
 // The object whose id the four channels are resolved against.
-struct ChannelSource
+struct BGSStoryEvent
 {
-    uint32_t unk00;                  // 0x00
-    uint32_t id;                     // 0x04
+    uint32_t uiID;                  // 0x00
+    uint32_t uiIndex;                     // 0x04
 };
 
 struct LocalChannelTable;
@@ -6805,14 +6805,14 @@ struct ChannelSet
     // Where the channels came from.
     struct Binding
     {
-        void Set(ChannelSource* newSource, ChannelOwner* newOwner, uint32_t count)
+        void Set(BGSStoryEvent* newSource, ChannelOwner* newOwner, uint32_t count)
         {
             source = newSource;
             owner = newOwner;
             channelCount = count;
         }
 
-        ChannelSource* source; // 0x18
+        BGSStoryEvent* source; // 0x18
         ChannelOwner* owner;   // 0x20
         uint32_t channelCount;           // 0x28
     } binding;
@@ -6833,14 +6833,14 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_4(ChannelSet* self, ChannelSource* source,
+ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_4(ChannelSet* self, BGSStoryEvent* source,
                                     ChannelOwner* owner, const char* tag0, const char* tag1,
                                     const char* tag2, const char* tag3)
 {
-    self->channels[0] = ResolveChannel(source->id, tag0);
-    self->channels[1] = ResolveChannel(source->id, tag1);
-    self->channels[2] = ResolveChannel(source->id, tag2);
-    self->channels[3] = ResolveChannel(source->id, tag3);
+    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
+    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
+    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
+    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
     self->binding.Set(source, owner, 4);
     return self;
 }
@@ -6851,9 +6851,9 @@ namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_8 {
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern "C" uint32_t BGSStoryEventManager_GetEventMemberIndex(void* self, uint32_t a, uint32_t b);
 
-struct Src {
+struct BGSStoryEvent {
     uint8_t unk00[4];
-    uint32_t unk04;
+    uint32_t uiIndex;
 };
 
 struct Dst {
@@ -6863,14 +6863,14 @@ struct Dst {
     uint32_t unk0c;
     uint32_t unk10;
     uint8_t unk14[4];
-    Src* unk18;
+    BGSStoryEvent* unk18;
     void* unk20;
     uint32_t unk28;
 };
 
-extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5(Dst* self, Src* src, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
+extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5(Dst* self, BGSStoryEvent* src, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
 {
-    uint32_t v = src->unk04;
+    uint32_t v = src->uiIndex;
 
     int b0 = asArg1Name[1];
     int b1 = asArg1Name[0];
@@ -6878,28 +6878,28 @@ extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5(Dst* se
     void* h0 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk00 = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
 
-    uint32_t v1 = src->unk04;
+    uint32_t v1 = src->uiIndex;
     int c0 = asArg2Name[1];
     int c1 = asArg2Name[0];
     uint32_t key1 = (uint32_t)((c0 << 8) + c1);
     void* h1 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk04 = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
 
-    uint32_t v2 = src->unk04;
+    uint32_t v2 = src->uiIndex;
     int d0 = asArg3Name[1];
     int d1 = asArg3Name[0];
     uint32_t key2 = (uint32_t)((d0 << 8) + d1);
     void* h2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk08 = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
 
-    uint32_t v3 = src->unk04;
+    uint32_t v3 = src->uiIndex;
     int e0 = asArg4Name[1];
     int e1 = asArg4Name[0];
     uint32_t key3 = (uint32_t)((e0 << 8) + e1);
     void* h3 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk0c = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
 
-    uint32_t v4 = src->unk04;
+    uint32_t v4 = src->uiIndex;
     int f0 = asArg5Name[1];
     int f1 = asArg5Name[0];
     uint32_t key4 = (uint32_t)((f0 << 8) + f1);
@@ -6918,9 +6918,9 @@ namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_9 {
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern "C" uint32_t BGSStoryEventManager_GetEventMemberIndex(void* self, uint32_t a, uint32_t b);
 
-struct Src {
+struct BGSStoryEvent {
     uint8_t unk00[4];
-    uint32_t unk04;
+    uint32_t uiIndex;
 };
 
 struct Dst {
@@ -6930,14 +6930,14 @@ struct Dst {
     uint32_t unk0c;
     uint32_t unk10;
     uint8_t unk14[4];
-    Src* unk18;
+    BGSStoryEvent* unk18;
     void* unk20;
     uint32_t unk28;
 };
 
-extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_6(Dst* self, Src* src, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
+extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_6(Dst* self, BGSStoryEvent* src, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
 {
-    uint32_t v = src->unk04;
+    uint32_t v = src->uiIndex;
 
     int b0 = asArg1Name[1];
     int b1 = asArg1Name[0];
@@ -6945,28 +6945,28 @@ extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_6(Dst* se
     void* h0 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk00 = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
 
-    uint32_t v1 = src->unk04;
+    uint32_t v1 = src->uiIndex;
     int c0 = asArg2Name[1];
     int c1 = asArg2Name[0];
     uint32_t key1 = (uint32_t)((c0 << 8) + c1);
     void* h1 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk04 = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
 
-    uint32_t v2 = src->unk04;
+    uint32_t v2 = src->uiIndex;
     int d0 = asArg3Name[1];
     int d1 = asArg3Name[0];
     uint32_t key2 = (uint32_t)((d0 << 8) + d1);
     void* h2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk08 = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
 
-    uint32_t v3 = src->unk04;
+    uint32_t v3 = src->uiIndex;
     int e0 = asArg4Name[1];
     int e1 = asArg4Name[0];
     uint32_t key3 = (uint32_t)((e0 << 8) + e1);
     void* h3 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk0c = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
 
-    uint32_t v4 = src->unk04;
+    uint32_t v4 = src->uiIndex;
     int f0 = asArg5Name[1];
     int f1 = asArg5Name[0];
     uint32_t key4 = (uint32_t)((f0 << 8) + f1);
@@ -6985,10 +6985,10 @@ namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_10 {
 struct ChannelTable;
 
 // The object whose id the four channels are resolved against.
-struct ChannelSource
+struct BGSStoryEvent
 {
-    uint32_t unk00;                  // 0x00
-    uint32_t id;                     // 0x04
+    uint32_t uiID;                  // 0x00
+    uint32_t uiIndex;                     // 0x04
 };
 
 struct LocalChannelTable;
@@ -7002,14 +7002,14 @@ struct ChannelSet
     // Where the channels came from.
     struct Binding
     {
-        void Set(ChannelSource* newSource, ChannelOwner* newOwner, uint32_t count)
+        void Set(BGSStoryEvent* newSource, ChannelOwner* newOwner, uint32_t count)
         {
             source = newSource;
             owner = newOwner;
             channelCount = count;
         }
 
-        ChannelSource* source; // 0x18
+        BGSStoryEvent* source; // 0x18
         ChannelOwner* owner;   // 0x20
         uint32_t channelCount;           // 0x28
     } binding;
@@ -7030,14 +7030,14 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_7(ChannelSet* self, ChannelSource* source,
+ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_7(ChannelSet* self, BGSStoryEvent* source,
                                     ChannelOwner* owner, const char* tag0, const char* tag1,
                                     const char* tag2, const char* tag3)
 {
-    self->channels[0] = ResolveChannel(source->id, tag0);
-    self->channels[1] = ResolveChannel(source->id, tag1);
-    self->channels[2] = ResolveChannel(source->id, tag2);
-    self->channels[3] = ResolveChannel(source->id, tag3);
+    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
+    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
+    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
+    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
     self->binding.Set(source, owner, 4);
     return self;
 }
@@ -7048,10 +7048,10 @@ namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_11 {
 struct ChannelTable;
 
 // The object whose id the four channels are resolved against.
-struct ChannelSource
+struct BGSStoryEvent
 {
-    uint32_t unk00;                  // 0x00
-    uint32_t id;                     // 0x04
+    uint32_t uiID;                  // 0x00
+    uint32_t uiIndex;                     // 0x04
 };
 
 struct LocalChannelTable;
@@ -7065,14 +7065,14 @@ struct ChannelSet
     // Where the channels came from.
     struct Binding
     {
-        void Set(ChannelSource* newSource, ChannelOwner* newOwner, uint32_t count)
+        void Set(BGSStoryEvent* newSource, ChannelOwner* newOwner, uint32_t count)
         {
             source = newSource;
             owner = newOwner;
             channelCount = count;
         }
 
-        ChannelSource* source; // 0x18
+        BGSStoryEvent* source; // 0x18
         ChannelOwner* owner;   // 0x20
         uint32_t channelCount;           // 0x28
     } binding;
@@ -7093,14 +7093,14 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_8(ChannelSet* self, ChannelSource* source,
+ChannelSet* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_8(ChannelSet* self, BGSStoryEvent* source,
                                     ChannelOwner* owner, const char* tag0, const char* tag1,
                                     const char* tag2, const char* tag3)
 {
-    self->channels[0] = ResolveChannel(source->id, tag0);
-    self->channels[1] = ResolveChannel(source->id, tag1);
-    self->channels[2] = ResolveChannel(source->id, tag2);
-    self->channels[3] = ResolveChannel(source->id, tag3);
+    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
+    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
+    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
+    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
     self->binding.Set(source, owner, 4);
     return self;
 }
@@ -7155,7 +7155,7 @@ CodePair::CodePair(CodeSource* source, void* context, const char* firstCode, con
 // @f4 0x141366510
 namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_12 {
 struct Object;
-struct Object2;
+struct BGSStoryEvent;
 struct Object3;
 
 struct Object
@@ -7164,10 +7164,10 @@ struct Object
     signed char m1; // +0x1
 };
 
-struct Object2
+struct BGSStoryEvent
 {
     char pad0[0x4];
-    int m4; // +0x4
+    int uiIndex; // +0x4
 };
 
 struct Object3
@@ -7179,13 +7179,13 @@ struct Object3
     int m20; // +0x20
 };
 
-void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(void*, Object2*, void*, Object*);
+void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(void*, BGSStoryEvent*, void*, Object*);
 int BGSStoryEventManager_GetEventMemberIndex(void*, int, int);
 
-void* GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_BGSGameScriptUtils_2(Object3* __restrict aEvent, Object2* __restrict arVM, void* asArg1Name, Object* asArg2Name)
+void* GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_BGSGameScriptUtils_2(Object3* __restrict aEvent, BGSStoryEvent* __restrict arVM, void* asArg1Name, Object* asArg2Name)
 {
     auto t1 = asArg2Name->m0;
-    int32_t value2 = arVM->m4;
+    int32_t value2 = arVM->uiIndex;
     int value = t1 + (asArg2Name->m1 << 8);
     void* result;
     result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
@@ -7249,10 +7249,10 @@ namespace ns_GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_FormS
 struct ChannelTable;
 
 // The object whose id the four channels are resolved against.
-struct ChannelSource
+struct BGSStoryEvent
 {
-    uint32_t unk00;                  // 0x00
-    uint32_t id;                     // 0x04
+    uint32_t uiID;                  // 0x00
+    uint32_t uiIndex;                     // 0x04
 };
 
 struct LocalChannelTable;
@@ -7266,14 +7266,14 @@ struct ChannelSet
     // Where the channels came from.
     struct Binding
     {
-        void Set(ChannelSource* newSource, ChannelOwner* newOwner, uint32_t count)
+        void Set(BGSStoryEvent* newSource, ChannelOwner* newOwner, uint32_t count)
         {
             source = newSource;
             owner = newOwner;
             channelCount = count;
         }
 
-        ChannelSource* source; // 0x18
+        BGSStoryEvent* source; // 0x18
         ChannelOwner* owner;   // 0x20
         uint32_t channelCount;           // 0x28
     } binding;
@@ -7294,14 +7294,14 @@ static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 }
 
 // Resolves the four tagged channels of source.
-ChannelSet* GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_FormStoryEventArgConverter_LocationStoryEventArgConverter(ChannelSet* self, ChannelSource* source,
+ChannelSet* GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_FormStoryEventArgConverter_LocationStoryEventArgConverter(ChannelSet* self, BGSStoryEvent* source,
                                     ChannelOwner* owner, const char* tag0, const char* tag1,
                                     const char* tag2, const char* tag3)
 {
-    self->channels[0] = ResolveChannel(source->id, tag0);
-    self->channels[1] = ResolveChannel(source->id, tag1);
-    self->channels[2] = ResolveChannel(source->id, tag2);
-    self->channels[3] = ResolveChannel(source->id, tag3);
+    self->channels[0] = ResolveChannel(source->uiIndex, tag0);
+    self->channels[1] = ResolveChannel(source->uiIndex, tag1);
+    self->channels[2] = ResolveChannel(source->uiIndex, tag2);
+    self->channels[3] = ResolveChannel(source->uiIndex, tag3);
     self->binding.Set(source, owner, 4);
     return self;
 }
@@ -7400,8 +7400,8 @@ CodePair::CodePair(CodeSource* source, void* context, const char* firstCode, con
 
 // @f4 0x141366aa0
 namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_15 {
-struct Source {
-    uint32_t unk00;
+struct BGSStoryEvent {
+    uint32_t uiID;
     uint32_t unk04;
 };
 
@@ -7410,7 +7410,7 @@ struct Result {
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
-    Source* source;
+    BGSStoryEvent* source;
     void* unk18;
     uint32_t unk20;
 };
@@ -7427,7 +7427,7 @@ static inline int Lookup(const uint8_t* pair, uint32_t index)
 }
 
 // src: PC_PDB_2019 0x141366aa0
-Result* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_11(Result* result, Source* source, void* arg, const uint8_t* pair0, const uint8_t* pair1, const uint8_t* pair2)
+Result* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_11(Result* result, BGSStoryEvent* source, void* arg, const uint8_t* pair0, const uint8_t* pair1, const uint8_t* pair2)
 {
     result->unk00 = Lookup(pair0, source->unk04);
     result->unk04 = Lookup(pair1, source->unk04);
@@ -7488,7 +7488,7 @@ CodePair::CodePair(CodeSource* source, void* context, const char* firstCode, con
 // @f4 0x141366cc0
 namespace ns_GameScript_StoryEventArguments_ctor_UIntStoryEventArgConverter_EmptyStoryEventArgConverter {
 struct Object;
-struct Object2;
+struct BGSStoryEvent;
 struct Object3;
 
 struct Object
@@ -7497,10 +7497,10 @@ struct Object
     signed char m1; // +0x1
 };
 
-struct Object2
+struct BGSStoryEvent
 {
     char pad0[0x4];
-    int m4; // +0x4
+    int uiIndex; // +0x4
 };
 
 struct Object3
@@ -7512,13 +7512,13 @@ struct Object3
     int m20; // +0x20
 };
 
-void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(void*, Object2*, void*, Object*);
+void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(void*, BGSStoryEvent*, void*, Object*);
 int BGSStoryEventManager_GetEventMemberIndex(void*, int, int);
 
-void* GameScript_StoryEventArguments_ctor_UIntStoryEventArgConverter(Object3* __restrict aEvent, Object2* __restrict arVM, void* asArg1Name, Object* asArg2Name)
+void* GameScript_StoryEventArguments_ctor_UIntStoryEventArgConverter(Object3* __restrict aEvent, BGSStoryEvent* __restrict arVM, void* asArg1Name, Object* asArg2Name)
 {
     auto t1 = asArg2Name->m0;
-    int32_t value2 = arVM->m4;
+    int32_t value2 = arVM->uiIndex;
     int value = t1 + (asArg2Name->m1 << 8);
     void* result;
     result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
@@ -7533,9 +7533,9 @@ void* GameScript_StoryEventArguments_ctor_UIntStoryEventArgConverter(Object3* __
 
 // @f4 0x141367710
 namespace ns_GameScript_BoolStoryEventArgConverter_ctor {
-struct Result
+struct BoolStoryEventArgConverter
 {
-    uint32_t unknown000;
+    uint32_t uiVarIndex;
 };
 
 struct Source
@@ -7544,21 +7544,21 @@ struct Source
     int8_t unknown001;
 };
 
-void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(Result* result, uint32_t value, const Source* source);
+void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(BoolStoryEventArgConverter* result, uint32_t value, const Source* source);
 uint32_t BGSStoryEventManager_GetEventMemberIndex(void* object, uint32_t value, int32_t combined);
 
-Result* GameScript_BoolStoryEventArgConverter_ctor(Result* result, uint32_t value, const Source* source)
+BoolStoryEventArgConverter* GameScript_BoolStoryEventArgConverter_ctor(BoolStoryEventArgConverter* result, uint32_t value, const Source* source)
 {
     int32_t combined = (source->unknown001 << 8) + source->unknown000;
     void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, value, source);
-    result->unknown000 = BGSStoryEventManager_GetEventMemberIndex(object, value, combined);
+    result->uiVarIndex = BGSStoryEventManager_GetEventMemberIndex(object, value, combined);
     return result;
 }
 }   // namespace ns_GameScript_BoolStoryEventArgConverter_ctor
 
 // @f4 0x141367790
 namespace ns_GameScript_FormStoryEventArgConverter_ctor {
-struct Result
+struct FormStoryEventArgConverter
 {
     uint32_t unknown000;
 };
@@ -7569,10 +7569,10 @@ struct Source
     int8_t unknown001;
 };
 
-void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(Result* result, uint32_t value, const Source* source);
+void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(FormStoryEventArgConverter* result, uint32_t value, const Source* source);
 uint32_t BGSStoryEventManager_GetEventMemberIndex(void* object, uint32_t value, int32_t combined);
 
-Result* GameScript_FormStoryEventArgConverter_ctor(Result* result, uint32_t value, const Source* source)
+FormStoryEventArgConverter* GameScript_FormStoryEventArgConverter_ctor(FormStoryEventArgConverter* result, uint32_t value, const Source* source)
 {
     int32_t combined = (source->unknown001 << 8) + source->unknown000;
     void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, value, source);
@@ -7583,9 +7583,9 @@ Result* GameScript_FormStoryEventArgConverter_ctor(Result* result, uint32_t valu
 
 // @f4 0x1413677f0
 namespace ns_GameScript_KeywordStoryEventArgConverter_ctor {
-struct Result
+struct KeywordStoryEventArgConverter
 {
-    uint32_t unknown000;
+    uint32_t uiVarIndex;
 };
 
 struct Source
@@ -7594,14 +7594,14 @@ struct Source
     int8_t unknown001;
 };
 
-void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(Result* result, uint32_t value, const Source* source);
+void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(KeywordStoryEventArgConverter* result, uint32_t value, const Source* source);
 uint32_t BGSStoryEventManager_GetEventMemberIndex(void* object, uint32_t value, int32_t combined);
 
-Result* GameScript_KeywordStoryEventArgConverter_ctor(Result* result, uint32_t value, const Source* source)
+KeywordStoryEventArgConverter* GameScript_KeywordStoryEventArgConverter_ctor(KeywordStoryEventArgConverter* result, uint32_t value, const Source* source)
 {
     int32_t combined = (source->unknown001 << 8) + source->unknown000;
     void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, value, source);
-    result->unknown000 = BGSStoryEventManager_GetEventMemberIndex(object, value, combined);
+    result->uiVarIndex = BGSStoryEventManager_GetEventMemberIndex(object, value, combined);
     return result;
 }
 }   // namespace ns_GameScript_KeywordStoryEventArgConverter_ctor
@@ -7613,12 +7613,12 @@ struct LookupTable;
 LookupTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 int32_t BGSStoryEventManager_GetEventMemberIndex(LookupTable* table, uint32_t category, int32_t key);
 
-struct LookupResult
+struct LocationStoryEventArgConverter
 {
     int32_t index;
 };
 
-LookupResult* GameScript_LocationStoryEventArgConverter_ctor(LookupResult* result, uint32_t category, const int8_t* encodedKey)
+LocationStoryEventArgConverter* GameScript_LocationStoryEventArgConverter_ctor(LocationStoryEventArgConverter* result, uint32_t category, const int8_t* encodedKey)
 {
     int32_t key = encodedKey[1] * 256 + encodedKey[0];
     LookupTable* table = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
@@ -7629,7 +7629,7 @@ LookupResult* GameScript_LocationStoryEventArgConverter_ctor(LookupResult* resul
 
 // @f4 0x1413678b0
 namespace ns_GameScript_RefStoryEventArgConverter_ctor {
-struct Result
+struct RefStoryEventArgConverter
 {
     uint32_t unknown000;
 };
@@ -7640,10 +7640,10 @@ struct Source
     int8_t unknown001;
 };
 
-void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(Result* result, uint32_t value, const Source* source);
+void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(RefStoryEventArgConverter* result, uint32_t value, const Source* source);
 uint32_t BGSStoryEventManager_GetEventMemberIndex(void* object, uint32_t value, int32_t combined);
 
-Result* GameScript_RefStoryEventArgConverter_ctor(Result* result, uint32_t value, const Source* source)
+RefStoryEventArgConverter* GameScript_RefStoryEventArgConverter_ctor(RefStoryEventArgConverter* result, uint32_t value, const Source* source)
 {
     int32_t combined = (source->unknown001 << 8) + source->unknown000;
     void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, value, source);
@@ -7654,9 +7654,9 @@ Result* GameScript_RefStoryEventArgConverter_ctor(Result* result, uint32_t value
 
 // @f4 0x141367920
 namespace ns_GameScript_StoryEventArgConverterBase_ctor {
-struct Result
+struct StoryEventArgConverterBase
 {
-    uint32_t unknown000;
+    uint32_t uiVarIndex;
 };
 
 struct Source
@@ -7665,14 +7665,14 @@ struct Source
     int8_t unknown001;
 };
 
-void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(Result* result, uint32_t value, const Source* source);
+void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(StoryEventArgConverterBase* result, uint32_t value, const Source* source);
 uint32_t BGSStoryEventManager_GetEventMemberIndex(void* object, uint32_t value, int32_t combined);
 
-Result* GameScript_StoryEventArgConverterBase_ctor(Result* result, uint32_t value, const Source* source)
+StoryEventArgConverterBase* GameScript_StoryEventArgConverterBase_ctor(StoryEventArgConverterBase* result, uint32_t value, const Source* source)
 {
     int32_t combined = (source->unknown001 << 8) + source->unknown000;
     void* object = BSTSingletonImplicit_BGSStoryEventManager_QInstance(result, value, source);
-    result->unknown000 = BGSStoryEventManager_GetEventMemberIndex(object, value, combined);
+    result->uiVarIndex = BGSStoryEventManager_GetEventMemberIndex(object, value, combined);
     return result;
 }
 }   // namespace ns_GameScript_StoryEventArgConverterBase_ctor
@@ -7701,18 +7701,18 @@ Handle GameScript_UIntStoryEventArgConverter_ctor(uint32_t id, const char* code)
 // @f4 0x141367bd0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -7726,18 +7726,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_dtor()
 // @f4 0x141367bf0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -7751,18 +7751,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_dtor()
 // @f4 0x141367c10
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -7776,18 +7776,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_7294799d_dtor()
 // @f4 0x141367c30
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -7801,18 +7801,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4ae70dc3_dtor()
 // @f4 0x141367c50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -7826,18 +7826,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_d523c09a_dtor()
 // @f4 0x141367c70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b3124df4_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_b3124df4_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -7851,18 +7851,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_b3124df4_dtor()
 // @f4 0x141367c90
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d889a3e5_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_d889a3e5_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -10783,9 +10783,9 @@ ScriptCallback* ScriptCallback::std_Func_impl_scalar_deleting_dtor_UIntStoryEven
 // @f4 0x14136bc40
 namespace ns_BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGameScriptUtils {
 struct Object;
-struct Arg1;
+struct SuspendedScript;
 struct Elem2_0;
-struct Type3_8;
+struct IVirtualMachine;
 
 struct Object
 {
@@ -10793,27 +10793,27 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct SuspendedScript
 {
 	unsigned int u0;
 	char pad04[0x4];
-	Type3_8* p8;
+	IVirtualMachine* p8;
 };
 
 struct Elem2_0
 {
 	unsigned int u0;
 	char pad04[0x4];
-	Type3_8* p8;
+	IVirtualMachine* p8;
 };
 
-struct Type3_8
+struct IVirtualMachine
 {
 	char pad00[0x8];
 	volatile long u8;
 };
 
-unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGameScriptUtils(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGameScriptUtils(Object* apThis, SuspendedScript* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -10825,7 +10825,7 @@ unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGa
 	{
 	v1->u0 = apArg1->u0;
 	v1->p8 = apArg1->p8;
-	Type3_8* v2 = apArg1->p8;
+	IVirtualMachine* v2 = apArg1->p8;
 	if (v2)
 	{
 	_InterlockedIncrement(&v2->u8);
@@ -10886,9 +10886,9 @@ struct Variable
 
 struct LocalVM;
 
-struct Context
+struct FormStoryEventArgConverter
 {
-    uint32_t type;
+    uint32_t uiVarIndex;
 };
 
 void* BGSStoryEvent_QForm(void* object, uint32_t type);
@@ -10907,10 +10907,10 @@ static inline void SwapVariable(Variable& left, Variable& right)
     left.second = second;
 }
 
-void GameScript_FormStoryEventArgConverter_ConvertVariable(Context* context, void* object, LocalVM* vm, Variable* result)
+void GameScript_FormStoryEventArgConverter_ConvertVariable(FormStoryEventArgConverter* context, void* object, LocalVM* vm, Variable* result)
 {
     Variable value;
-    BindScriptObject(&value, BGSStoryEvent_QForm(object, context->type), vm);
+    BindScriptObject(&value, BGSStoryEvent_QForm(object, context->uiVarIndex), vm);
     SwapVariable(*result, value);
     BSScript_Variable_Cleanup(&value);
 }
@@ -10954,17 +10954,17 @@ namespace BSScript
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(TESForm* apValue, BSScript::IVirtualMachine& arVM) throw();
 
-struct LocalLocationStoryEventArgConverter
+struct LocationStoryEventArgConverter
 {
-    uint32_t uiIndex;
+    uint32_t uiVarIndex;
 
     void GameScript_LocationStoryEventArgConverter_ConvertVariable(const BGSStoryEvent& aEvent, BSScript::IVirtualMachine& arVM, BSScript::Variable& arVariable) const;
 };
 
 // GameScript::`anonymous namespace'::LocationStoryEventArgConverter::ConvertVariable (PC_PDB_2019 0x14136bea0)
-void LocalLocationStoryEventArgConverter::GameScript_LocationStoryEventArgConverter_ConvertVariable(const BGSStoryEvent& aEvent, BSScript::IVirtualMachine& arVM, BSScript::Variable& arVariable) const
+void LocationStoryEventArgConverter::GameScript_LocationStoryEventArgConverter_ConvertVariable(const BGSStoryEvent& aEvent, BSScript::IVirtualMachine& arVM, BSScript::Variable& arVariable) const
 {
-    BSScript::Variable var(BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(aEvent.QForm(uiIndex), arVM));
+    BSScript::Variable var(BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(aEvent.QForm(uiVarIndex), arVM));
     var.Swap(arVariable);
 }
 }   // namespace ns_GameScript_LocationStoryEventArgConverter_ConvertVariable
@@ -11975,11 +11975,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct EmptyStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    EmptyStoryEventArgConverter() : state(0) {}
+    EmptyStoryEventArgConverter(const EmptyStoryEventArgConverter&) {}
+    ~EmptyStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12000,12 +12000,12 @@ struct FormStoryEventArgumentsFuncImpl
     virtual ~FormStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    EmptyStoryEventArgConverter allocator;
 };
 
 void FormStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12025,11 +12025,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct RefStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    RefStoryEventArgConverter() : state(0) {}
+    RefStoryEventArgConverter(const RefStoryEventArgConverter&) {}
+    ~RefStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12050,12 +12050,12 @@ struct KeywordStoryEventArgumentsFuncImpl
     virtual ~KeywordStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    RefStoryEventArgConverter allocator;
 };
 
 void KeywordStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    RefStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12111,11 +12111,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct EmptyStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    EmptyStoryEventArgConverter() : state(0) {}
+    EmptyStoryEventArgConverter(const EmptyStoryEventArgConverter&) {}
+    ~EmptyStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12136,12 +12136,12 @@ struct LocationFormStoryEventArgumentsFuncImpl
     virtual ~LocationFormStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    EmptyStoryEventArgConverter allocator;
 };
 
 void LocationFormStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12161,11 +12161,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct UIntStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    UIntStoryEventArgConverter() : state(0) {}
+    UIntStoryEventArgConverter(const UIntStoryEventArgConverter&) {}
+    ~UIntStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12186,12 +12186,12 @@ struct LocationFormUIntUIntStoryEventArgumentsFuncImpl
     virtual ~LocationFormUIntUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    UIntStoryEventArgConverter allocator;
 };
 
 void LocationFormUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    UIntStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12211,11 +12211,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct RefStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    RefStoryEventArgConverter() : state(0) {}
+    RefStoryEventArgConverter(const RefStoryEventArgConverter&) {}
+    ~RefStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12236,12 +12236,12 @@ struct LocationRefRefStoryEventArgumentsFuncImpl
     virtual ~LocationRefRefStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    RefStoryEventArgConverter allocator;
 };
 
 void LocationRefRefStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    RefStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12261,11 +12261,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct EmptyStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    EmptyStoryEventArgConverter() : state(0) {}
+    EmptyStoryEventArgConverter(const EmptyStoryEventArgConverter&) {}
+    ~EmptyStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12286,12 +12286,12 @@ struct LocationRefStoryEventArgumentsFuncImpl
     virtual ~LocationRefStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    EmptyStoryEventArgConverter allocator;
 };
 
 void LocationRefStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12311,11 +12311,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct EmptyStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    EmptyStoryEventArgConverter() : state(0) {}
+    EmptyStoryEventArgConverter(const EmptyStoryEventArgConverter&) {}
+    ~EmptyStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12336,12 +12336,12 @@ struct RefRefStoryEventArgumentsFuncImpl
     virtual ~RefRefStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    EmptyStoryEventArgConverter allocator;
 };
 
 void RefRefStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12361,11 +12361,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct FormStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    FormStoryEventArgConverter() : state(0) {}
+    FormStoryEventArgConverter(const FormStoryEventArgConverter&) {}
+    ~FormStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12386,12 +12386,12 @@ struct RefRefFormUIntUIntStoryEventArgumentsFuncImpl
     virtual ~RefRefFormUIntUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    FormStoryEventArgConverter allocator;
 };
 
 void RefRefFormUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    FormStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12411,11 +12411,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct FormStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    FormStoryEventArgConverter() : state(0) {}
+    FormStoryEventArgConverter(const FormStoryEventArgConverter&) {}
+    ~FormStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12436,12 +12436,12 @@ struct RefRefFormUIntStoryEventArgumentsFuncImpl
     virtual ~RefRefFormUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    FormStoryEventArgConverter allocator;
 };
 
 void RefRefFormUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    FormStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12461,11 +12461,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct LocationStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    LocationStoryEventArgConverter() : state(0) {}
+    LocationStoryEventArgConverter(const LocationStoryEventArgConverter&) {}
+    ~LocationStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12486,12 +12486,12 @@ struct RefRefLocationBoolStoryEventArgumentsFuncImpl
     virtual ~RefRefLocationBoolStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    LocationStoryEventArgConverter allocator;
 };
 
 void RefRefLocationBoolStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12511,11 +12511,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct LocationStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    LocationStoryEventArgConverter() : state(0) {}
+    LocationStoryEventArgConverter(const LocationStoryEventArgConverter&) {}
+    ~LocationStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12536,12 +12536,12 @@ struct RefRefLocationStoryEventArgumentsFuncImpl
     virtual ~RefRefLocationStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    LocationStoryEventArgConverter allocator;
 };
 
 void RefRefLocationStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12561,11 +12561,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct LocationStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    LocationStoryEventArgConverter() : state(0) {}
+    LocationStoryEventArgConverter(const LocationStoryEventArgConverter&) {}
+    ~LocationStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12586,12 +12586,12 @@ struct RefRefLocationFormStoryEventArgumentsFuncImpl
     virtual ~RefRefLocationFormStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    LocationStoryEventArgConverter allocator;
 };
 
 void RefRefLocationFormStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12611,11 +12611,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct LocationStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    LocationStoryEventArgConverter() : state(0) {}
+    LocationStoryEventArgConverter(const LocationStoryEventArgConverter&) {}
+    ~LocationStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12636,12 +12636,12 @@ struct RefRefLocationFormUIntStoryEventArgumentsFuncImpl
     virtual ~RefRefLocationFormUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    LocationStoryEventArgConverter allocator;
 };
 
 void RefRefLocationFormUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12661,11 +12661,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct LocationStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    LocationStoryEventArgConverter() : state(0) {}
+    LocationStoryEventArgConverter(const LocationStoryEventArgConverter&) {}
+    ~LocationStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12686,12 +12686,12 @@ struct RefRefLocationUIntUIntStoryEventArgumentsFuncImpl
     virtual ~RefRefLocationUIntUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    LocationStoryEventArgConverter allocator;
 };
 
 void RefRefLocationUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12711,11 +12711,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct LocationStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    LocationStoryEventArgConverter() : state(0) {}
+    LocationStoryEventArgConverter(const LocationStoryEventArgConverter&) {}
+    ~LocationStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12736,12 +12736,12 @@ struct RefRefLocationUIntStoryEventArgumentsFuncImpl
     virtual ~RefRefLocationUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    LocationStoryEventArgConverter allocator;
 };
 
 void RefRefLocationUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12761,11 +12761,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct UIntStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    UIntStoryEventArgConverter() : state(0) {}
+    UIntStoryEventArgConverter(const UIntStoryEventArgConverter&) {}
+    ~UIntStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12786,12 +12786,12 @@ struct RefRefUIntUIntStoryEventArgumentsFuncImpl
     virtual ~RefRefUIntUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    UIntStoryEventArgConverter allocator;
 };
 
 void RefRefUIntUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    UIntStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12811,11 +12811,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct EmptyStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    EmptyStoryEventArgConverter() : state(0) {}
+    EmptyStoryEventArgConverter(const EmptyStoryEventArgConverter&) {}
+    ~EmptyStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12836,12 +12836,12 @@ struct RefBoolStoryEventArgumentsFuncImpl
     virtual ~RefBoolStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    EmptyStoryEventArgConverter allocator;
 };
 
 void RefBoolStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12861,11 +12861,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct EmptyStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    EmptyStoryEventArgConverter() : state(0) {}
+    EmptyStoryEventArgConverter(const EmptyStoryEventArgConverter&) {}
+    ~EmptyStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12886,12 +12886,12 @@ struct RefStoryEventArgumentsFuncImpl
     virtual ~RefStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    EmptyStoryEventArgConverter allocator;
 };
 
 void RefStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12911,11 +12911,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct EmptyStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    EmptyStoryEventArgConverter() : state(0) {}
+    EmptyStoryEventArgConverter(const EmptyStoryEventArgConverter&) {}
+    ~EmptyStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12936,12 +12936,12 @@ struct RefFormStoryEventArgumentsFuncImpl
     virtual ~RefFormStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    EmptyStoryEventArgConverter allocator;
 };
 
 void RefFormStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -12961,11 +12961,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct LocationStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    LocationStoryEventArgConverter() : state(0) {}
+    LocationStoryEventArgConverter(const LocationStoryEventArgConverter&) {}
+    ~LocationStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -12986,12 +12986,12 @@ struct RefFormLocationUIntStoryEventArgumentsFuncImpl
     virtual ~RefFormLocationUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    LocationStoryEventArgConverter allocator;
 };
 
 void RefFormLocationUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -13011,11 +13011,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct LocationStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    LocationStoryEventArgConverter() : state(0) {}
+    LocationStoryEventArgConverter(const LocationStoryEventArgConverter&) {}
+    ~LocationStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -13036,12 +13036,12 @@ struct RefLocationLocationStoryEventArgumentsFuncImpl
     virtual ~RefLocationLocationStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    LocationStoryEventArgConverter allocator;
 };
 
 void RefLocationLocationStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    LocationStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -13061,11 +13061,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct EmptyStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    EmptyStoryEventArgConverter() : state(0) {}
+    EmptyStoryEventArgConverter(const EmptyStoryEventArgConverter&) {}
+    ~EmptyStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -13086,12 +13086,12 @@ struct RefLocationStoryEventArgumentsFuncImpl
     virtual ~RefLocationStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    EmptyStoryEventArgConverter allocator;
 };
 
 void RefLocationStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -13111,11 +13111,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct FormStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    FormStoryEventArgConverter() : state(0) {}
+    FormStoryEventArgConverter(const FormStoryEventArgConverter&) {}
+    ~FormStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -13136,12 +13136,12 @@ struct RefLocationFormStoryEventArgumentsFuncImpl
     virtual ~RefLocationFormStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    FormStoryEventArgConverter allocator;
 };
 
 void RefLocationFormStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    FormStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -13161,11 +13161,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct EmptyStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    EmptyStoryEventArgConverter() : state(0) {}
+    EmptyStoryEventArgConverter(const EmptyStoryEventArgConverter&) {}
+    ~EmptyStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -13186,12 +13186,12 @@ struct RefUIntStoryEventArgumentsFuncImpl
     virtual ~RefUIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    EmptyStoryEventArgConverter allocator;
 };
 
 void RefUIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);
@@ -13211,11 +13211,11 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-struct BSTThreadScrapSTLAllocator
+struct EmptyStoryEventArgConverter
 {
-    BSTThreadScrapSTLAllocator() : state(0) {}
-    BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator&) {}
-    ~BSTThreadScrapSTLAllocator() {}
+    EmptyStoryEventArgConverter() : state(0) {}
+    EmptyStoryEventArgConverter(const EmptyStoryEventArgConverter&) {}
+    ~EmptyStoryEventArgConverter() {}
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
@@ -13236,12 +13236,12 @@ struct UIntStoryEventArgumentsFuncImpl
     virtual ~UIntStoryEventArgumentsFuncImpl() {}
 
     void* callee;
-    BSTThreadScrapSTLAllocator allocator;
+    EmptyStoryEventArgConverter allocator;
 };
 
 void UIntStoryEventArgumentsFuncImpl::_Delete_this(bool deallocate)
 {
-    BSTThreadScrapSTLAllocator al = allocator;
+    EmptyStoryEventArgConverter al = allocator;
     al.destroy(this);
     if (deallocate)
         al.deallocate(this, 1);

@@ -12,15 +12,15 @@ struct Point3
 };
 static const float zero = 0.0f;
 static const float noResult = FLT_MAX;
-struct CollisionSolver
+struct NiIntersector
 {
-    float m_fMaxX;     // 04
-    float m_fStep;     // 08
-    float m_fInvStep;  // 0C
-    float m_fMinX;     // 10
-    int m_iMaxIter;    // 14
-    int m_iResult;     // 18
-    float m_fResult;   // 1C
+    float m_fMaxTime;     // 04
+    float m_fDerivativeTimeStep;     // 08
+    float m_fInvDerivativeTimeStep;  // 0C
+    float m_fPseudodistanceThreshold;     // 10
+    int m_iMaxIterations;    // 14
+    int m_eIntersectionType;     // 18
+    float m_fContactTime;   // 1C
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -28,78 +28,78 @@ struct CollisionSolver
     virtual void Finish(const Point3& a, const Point3& b);
     void NiIntersector_Find(const Point3& a, const Point3& b);
 };
-void CollisionSolver::NiIntersector_Find(const Point3& apPointA, const Point3& apPointB)
+void NiIntersector::NiIntersector_Find(const Point3& apPointA, const Point3& apPointB)
 {
     const float origin = 0.0f;
     float x = origin;
     float fValue = Evaluate(apPointA, apPointB, x);
-    if (fValue <= -m_fMinX)
+    if (fValue <= -m_fPseudodistanceThreshold)
     {
-        m_fResult = x;
-        m_iResult = 3;
+        m_fContactTime = x;
+        m_eIntersectionType = 3;
         Finish(apPointA, apPointB);
         return;
     }
     if (fValue <= FLT_EPSILON)
     {
-        m_fResult = x;
-        m_iResult = 2;
+        m_fContactTime = x;
+        m_eIntersectionType = 2;
         Finish(apPointA, apPointB);
         return;
     }
     if (apPointB == apPointA)
     {
-        m_iResult = 1;
-        m_fResult = noResult;
+        m_eIntersectionType = 1;
+        m_fContactTime = noResult;
         return;
     }
-    float fPrevValue = Evaluate(apPointA, apPointB, x - m_fStep);
-    float slope = (fValue - fPrevValue) * m_fInvStep;
+    float fPrevValue = Evaluate(apPointA, apPointB, x - m_fDerivativeTimeStep);
+    float slope = (fValue - fPrevValue) * m_fInvDerivativeTimeStep;
     if (slope >= origin)
     {
-        m_iResult = 1;
-        m_fResult = noResult;
+        m_eIntersectionType = 1;
+        m_fContactTime = noResult;
         return;
     }
-    float fMaxValue = Evaluate(apPointA, apPointB, m_fMaxX);
+    float fMaxValue = Evaluate(apPointA, apPointB, m_fMaxTime);
     if (fMaxValue > origin)
     {
-        fPrevValue = Evaluate(apPointA, apPointB, m_fMaxX - m_fStep);
-        float maxSlope = (fMaxValue - fPrevValue) * m_fInvStep;
+        fPrevValue = Evaluate(apPointA, apPointB, m_fMaxTime - m_fDerivativeTimeStep);
+        float maxSlope = (fMaxValue - fPrevValue) * m_fInvDerivativeTimeStep;
         if (maxSlope < origin)
         {
-            m_iResult = 1;
-        m_fResult = noResult;
+            m_eIntersectionType = 1;
+        m_fContactTime = noResult;
             return;
         }
     }
-    for (int iIter = 1; iIter <= m_iMaxIter; iIter++)
+    for (int iIter = 1; iIter <= m_iMaxIterations; iIter++)
     {
         x = x - fValue / slope;
-        if (x > m_fMaxX)
+        if (x > m_fMaxTime)
         {
-            m_iResult = 1;
-        m_fResult = noResult;
+            m_eIntersectionType = 1;
+        m_fContactTime = noResult;
             return;
         }
         fValue = Evaluate(apPointA, apPointB, x);
-        if (fValue <= m_fMinX)
+        if (fValue <= m_fPseudodistanceThreshold)
         {
-            m_fResult = x;
-            m_iResult = 2;
+            m_fContactTime = x;
+            m_eIntersectionType = 2;
             Finish(apPointA, apPointB);
             return;
         }
-        fPrevValue = Evaluate(apPointA, apPointB, x - m_fStep);
-        slope = (fValue - fPrevValue) * m_fInvStep;
+        fPrevValue = Evaluate(apPointA, apPointB, x - m_fDerivativeTimeStep);
+        slope = (fValue - fPrevValue) * m_fInvDerivativeTimeStep;
         if (slope >= origin)
         {
-            m_iResult = 1;
-        m_fResult = noResult;
+            m_eIntersectionType = 1;
+        m_fContactTime = noResult;
             return;
         }
     }
-    m_fResult = x;
-    m_iResult = 2;
+    m_fContactTime = x;
+    m_eIntersectionType = 2;
     Finish(apPointA, apPointB);
 }

@@ -41,20 +41,20 @@ void TESWeatherList_dtor(void* apArg1)
 namespace ns_TESWeatherList_GetRandomWeather {
 uint32_t BSRandom_UnsignedInt_uint(uint32_t count) throw();
 
-struct Weight
+struct TESGlobal
 {
     char pad00[0x30];
     float value;                // 0x30
 };
 
-struct Item
+struct WeatherEntry
 {
-    void* first;                // 0x00
-    uint32_t weight;            // 0x08
+    void* pWeather;                // 0x00
+    uint32_t uiChance;            // 0x08
     uint32_t pad0c;
-    Weight* override; // 0x10
+    TESGlobal* pChanceVar; // 0x10
 
-    static uint32_t GetWeight(const Item* item)
+    static uint32_t GetWeight(const WeatherEntry* item)
     {
         if (!item)
             return 0;
@@ -63,25 +63,25 @@ struct Item
 
     uint32_t GetWeightOf() const
     {
-        if (override)
-            return (uint32_t)(int64_t)override->value;
-        return weight;
+        if (pChanceVar)
+            return (uint32_t)(int64_t)pChanceVar->value;
+        return uiChance;
     }
 };
 
-struct Node
+struct TESWeatherList
 {
-    Item* item;
-    Node* next;
+    WeatherEntry* m_item;
+    TESWeatherList* m_pkNext;
 };
 
-void* TESWeatherList_GetRandomWeather(Node* list)
+void* TESWeatherList_GetRandomWeather(TESWeatherList* list)
 {
     uint32_t total = 0;
-    for (Node* n = list; n; n = n->next)
+    for (TESWeatherList* n = list; n; n = n->m_pkNext)
     {
-        if (n->item)
-            total += n->item->GetWeightOf();
+        if (n->m_item)
+            total += n->m_item->GetWeightOf();
     }
     if (!list || total == 0)
         return 0;
@@ -89,11 +89,11 @@ void* TESWeatherList_GetRandomWeather(Node* list)
     uint32_t roll = BSRandom_UnsignedInt_uint(0xffffffff) % total;
     uint32_t low = 0;
     uint32_t high = 0xffffffff;
-    Item* item;
-    for (Node* n = list; n; n = n->next)
+    WeatherEntry* item;
+    for (TESWeatherList* n = list; n; n = n->m_pkNext)
     {
-        item = n->item;
-        uint32_t w = Item::GetWeight(item);
+        item = n->m_item;
+        uint32_t w = WeatherEntry::GetWeight(item);
         if (w)
         {
             high += w;
@@ -103,7 +103,7 @@ void* TESWeatherList_GetRandomWeather(Node* list)
         }
     }
     if (item)
-        return item->first;
+        return item->pWeather;
     return 0;
 }
 }   // namespace ns_TESWeatherList_GetRandomWeather
@@ -166,33 +166,33 @@ TESWeather* TESWeatherList_GetWeatherOfType(TESWeatherList* pList, int auiFlagNu
 
 // @f4 0x14048f7a0
 namespace ns_TESWeatherList_UsesWeather {
-struct Owner {
+struct TESGlobal {
     uint8_t unk00[0x30];
     float value;
 };
 
-struct Item {
+struct WeatherEntry {
     __forceinline uint32_t GetValue() const {
         return owner ? static_cast<uint32_t>(owner->value) : value;
     }
 
-    void* key;
+    void* pWeather;
     uint32_t value;
     uint32_t pad0c;
-    Owner* owner;
+    TESGlobal* owner;
 };
 
-struct Node {
-    Item* item;
-    Node* next;
+struct TESWeatherList {
+    WeatherEntry* m_item;
+    TESWeatherList* m_pkNext;
 };
 
 // Returns whether the list holds a nonzero entry for key.
-uint32_t TESWeatherList_UsesWeather(Node* node, void* key) {
+uint32_t TESWeatherList_UsesWeather(TESWeatherList* node, void* key) {
     bool found = false;
-    for (; !found && node && node->item; node = node->next) {
-        Item* item = node->item;
-        if (item->key == key && item->GetValue() != 0) {
+    for (; !found && node && node->m_item; node = node->m_pkNext) {
+        WeatherEntry* item = node->m_item;
+        if (item->pWeather == key && item->GetValue() != 0) {
             found = true;
         } else {
             found = false;
@@ -584,9 +584,9 @@ void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apC
 
 // @f4 0x1404900d0
 namespace ns_TESWeatherList_SortCompare {
-struct Record { unsigned char unknown[8]; unsigned key; };
+struct WeatherEntry { unsigned char unknown[8]; unsigned key; };
 
-int TESWeatherList_SortCompare(const Record* left, const Record* right)
+int TESWeatherList_SortCompare(const WeatherEntry* left, const WeatherEntry* right)
 {
     if (left->key > right->key) return -1;
     return left->key < right->key;

@@ -139,15 +139,15 @@ uint32_t BGSProcedureLock::GetNumParamsExpected()
 namespace ns_BGSProcedureLock_InitActorLocation {
 // src: RTTI - BGSProcedureLock, virtual function slot 10 (vtable offset 0x48)
 
-struct Object;
+struct IAIWorldLocation;
 
 struct ObjectVtbl
 {
     char unknown[0x98];
-    bool (*is_usable)(Object *self);
+    bool (*is_usable)(IAIWorldLocation *self);
 };
 
-struct Object
+struct IAIWorldLocation
 {
     ObjectVtbl *vtbl;
 };
@@ -158,7 +158,7 @@ struct LockVtbl
     void (*run)(void *self, void *argument);
 };
 
-struct Lock
+struct BGSProcedureLock
 {
     LockVtbl *vtbl;
 };
@@ -166,26 +166,26 @@ struct Lock
 struct Holder
 {
     char unknown[0x08];
-    Object *object;
+    IAIWorldLocation *object;
 };
 
-struct LockArgument
+struct BGSProcessContext
 {
     char unknown[0x08];
-    Holder *holder;
+    Holder *rExecState;
 };
 
-struct LockResult
+struct BGSVisitProceduresInitActorLocation
 {
     char unknown[0x1c];
-    bool finished;
+    bool bRandomizeLocationInInterior;
 };
 
-void BGSVisitProceduresInitActorLocation_SetInitialLocation(LockResult *result, Object *object);
+void BGSVisitProceduresInitActorLocation_SetInitialLocation(BGSVisitProceduresInitActorLocation *result, IAIWorldLocation *object);
 
-void BGSProcedureLock_InitActorLocation(Lock *self, LockArgument *argument, LockResult *result)
+void BGSProcedureLock_InitActorLocation(BGSProcedureLock *self, BGSProcessContext *argument, BGSVisitProceduresInitActorLocation *result)
 {
-    Holder *holder = argument->holder;
+    Holder *holder = argument->rExecState;
     if (holder->object == 0 || !holder->object->vtbl->is_usable(holder->object))
     {
         self->vtbl->run(self, argument);
@@ -194,7 +194,7 @@ void BGSProcedureLock_InitActorLocation(Lock *self, LockArgument *argument, Lock
     if (holder->object != 0 && holder->object->vtbl->is_usable(holder->object))
     {
         BGSVisitProceduresInitActorLocation_SetInitialLocation(result, holder->object);
-        result->finished = true;
+        result->bRandomizeLocationInInterior = true;
     }
 }
 }   // namespace ns_BGSProcedureLock_InitActorLocation
@@ -233,24 +233,24 @@ struct VTable {
     bool (*func98)(void* self);
 };
 
-struct Obj {
+struct BGSProcedureLock {
     VTable* vtable;
 };
 
 struct Inner {
     uint64_t unk_field_3;
-    Obj* obj;
+    BGSProcedureLock* obj;
 };
 
-struct Arg {
-    uint64_t unk_field_4;
-    Inner* inner;
+struct BGSProcessContext {
+    uint64_t rParams;
+    Inner* rExecState;
 };
 
-extern "C" void BGSProcedureLock_Process(Obj* self, Arg* arg)
+extern "C" void BGSProcedureLock_Process(BGSProcedureLock* self, BGSProcessContext* arg)
 {
-    Inner* inner = arg->inner;
-    Obj* obj = inner->obj;
+    Inner* inner = arg->rExecState;
+    BGSProcedureLock* obj = inner->obj;
     if (obj == nullptr || !obj->vtable->func98(obj)) {
         self->vtable->func48(self, arg);
         obj = inner->obj;
@@ -269,7 +269,7 @@ namespace ns_BGSProcedureLock_CreateExecState {
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
-class LocalIProcedureTreeExecState;
+class IProcedureTreeExecState;
 
 // BSFixedString::BSFixedString
 void BSFixedString_ctor(void* apString) throw();
@@ -291,7 +291,7 @@ public:
     const char* m_pData;
 };
 
-class LocalIProcedureTreeExecState
+class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
@@ -307,7 +307,7 @@ public:
 struct LocalIBSTCreator
 {
     virtual void Unk00();
-    virtual LocalIProcedureTreeExecState* Create() const throw();
+    virtual IProcedureTreeExecState* Create() const throw();
 };
 
 struct FactoryEntry
@@ -363,11 +363,11 @@ LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState()
 
 extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureLockUnlockExecState;
 
-struct LocalBGSProcedureLock { void* pad[7]; LocalIProcedureTreeExecState* BGSProcedureLock_CreateExecState(); };
-LocalIProcedureTreeExecState* LocalBGSProcedureLock::BGSProcedureLock_CreateExecState()
+struct BGSProcedureLock { void* pad[7]; IProcedureTreeExecState* BGSProcedureLock_CreateExecState(); };
+IProcedureTreeExecState* BGSProcedureLock::BGSProcedureLock_CreateExecState()
 {
     unsigned int uiHash;
-    LocalIProcedureTreeExecState* pState = 0;
+    IProcedureTreeExecState* pState = 0;
     const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().FindEntry(BGSTypedItem_TypeName_BGSProcedureLockUnlockExecState, uiHash);
     if (pEntry)
     {
@@ -520,24 +520,24 @@ struct VTable {
     bool (*func98)(void* self);
 };
 
-struct Obj {
+struct BGSProcedureUnlock {
     VTable* vtable;
 };
 
 struct Inner {
     uint64_t unk_field_3;
-    Obj* obj;
+    BGSProcedureUnlock* obj;
 };
 
-struct Arg {
-    uint64_t unk_field_4;
-    Inner* inner;
+struct BGSProcessContext {
+    uint64_t rParams;
+    Inner* rExecState;
 };
 
-extern "C" void BGSProcedureUnlock_Process(Obj* self, Arg* arg)
+extern "C" void BGSProcedureUnlock_Process(BGSProcedureUnlock* self, BGSProcessContext* arg)
 {
-    Inner* inner = arg->inner;
-    Obj* obj = inner->obj;
+    Inner* inner = arg->rExecState;
+    BGSProcedureUnlock* obj = inner->obj;
     if (obj == nullptr || !obj->vtable->func98(obj)) {
         self->vtable->func48(self, arg);
         obj = inner->obj;
@@ -556,7 +556,7 @@ namespace ns_BGSProcedureUnlock_CreateExecState {
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
-class LocalIProcedureTreeExecState;
+class IProcedureTreeExecState;
 
 // BSFixedString::BSFixedString
 void BSFixedString_ctor(void* apString) throw();
@@ -578,7 +578,7 @@ public:
     const char* m_pData;
 };
 
-class LocalIProcedureTreeExecState
+class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
@@ -594,7 +594,7 @@ public:
 struct LocalIBSTCreator
 {
     virtual void Unk00();
-    virtual LocalIProcedureTreeExecState* Create() const throw();
+    virtual IProcedureTreeExecState* Create() const throw();
 };
 
 struct FactoryEntry
@@ -650,11 +650,11 @@ LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState()
 
 extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureLockUnlockExecState;
 
-struct LocalBGSProcedureLock { void* pad[7]; LocalIProcedureTreeExecState* BGSProcedureUnlock_CreateExecState(); };
-LocalIProcedureTreeExecState* LocalBGSProcedureLock::BGSProcedureUnlock_CreateExecState()
+struct BGSProcedureUnlock { void* pad[7]; IProcedureTreeExecState* BGSProcedureUnlock_CreateExecState(); };
+IProcedureTreeExecState* BGSProcedureUnlock::BGSProcedureUnlock_CreateExecState()
 {
     unsigned int uiHash;
-    LocalIProcedureTreeExecState* pState = 0;
+    IProcedureTreeExecState* pState = 0;
     const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().FindEntry(BGSTypedItem_TypeName_BGSProcedureLockUnlockExecState, uiHash);
     if (pEntry)
     {
@@ -812,14 +812,14 @@ namespace ns_BGSProcedureLockUnlockExecState_RecycleChildren {
 extern "C" void* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 extern "C" void* BSTFactoryManager_GetFactory_IAIWorldLocation(void* a, void* b);
 
-struct Obj {
+struct BGSProcedureLockUnlockExecState {
     uint64_t unk00;
-    void* unk08;
+    void* pLocation;
 };
 
-extern "C" void BGSProcedureLockUnlockExecState_RecycleChildren(Obj* self)
+extern "C" void BGSProcedureLockUnlockExecState_RecycleChildren(BGSProcedureLockUnlockExecState* self)
 {
-    void* p = self->unk08;
+    void* p = self->pLocation;
     if (p != nullptr) {
         void** vtable = *reinterpret_cast<void***>(p);
         typedef void* (*FnB8)(void*);
@@ -831,9 +831,9 @@ extern "C" void BGSProcedureLockUnlockExecState_RecycleChildren(Obj* self)
             typedef void (*Fn10)(void*, void*);
             reinterpret_cast<Fn10>(vt[2])(b, p);
         }
-        self->unk08 = nullptr;
+        self->pLocation = nullptr;
     } else {
-        self->unk08 = nullptr;
+        self->pLocation = nullptr;
     }
 }
 }   // namespace ns_BGSProcedureLockUnlockExecState_RecycleChildren
@@ -1099,7 +1099,7 @@ void BGSProcedureLockUnlockExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuff
 namespace ns_BGSProcedureLockUnlockExecState_InitLoadGame {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct Part {
+struct IAIWorldLocation {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1130,15 +1130,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct BGSProcedureLockUnlockExecState {
     char unknown000[0x8];
-    Part* part;
+    IAIWorldLocation* part;
 
     void BGSProcedureLockUnlockExecState_InitLoadGame(Arg* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BGSProcedureLockUnlockExecState_InitLoadGame(Arg* arg)
+void BGSProcedureLockUnlockExecState::BGSProcedureLockUnlockExecState_InitLoadGame(Arg* arg)
 {
     if (part)
         part->Handle(arg);
@@ -1476,7 +1476,7 @@ struct KnowledgePtr
     ActorKnowledge* m_pObject;
 };
 
-struct LocalFindActorToWarn
+struct FindActorToWarn
 {
     Actor* pActor;
     Actor* pActorToWarn;
@@ -1510,15 +1510,15 @@ struct KnowledgeArray
     KnowledgeIter end() { return KnowledgeIter(size == 0 ? 0 : data + size); }
 };
 
-class LocalAIProcess;
+class AIProcess;
 
 BSReadWriteLock* AIProcess_QKnowledgeLock() throw();
-KnowledgeArray* AIProcess_QKnowledgeArray(LocalAIProcess* apProcess) throw();
+KnowledgeArray* AIProcess_QKnowledgeArray(AIProcess* apProcess) throw();
 
-class LocalAIProcess
+class AIProcess
 {
 public:
-    void AIProcess_ForEachActorKnowledge_LockUtils_FindActorToWarn(LocalFindActorToWarn& arFunctor);   // ForEachActorKnowledge<LockUtils::FindActorToWarn>
+    void AIProcess_ForEachActorKnowledge_LockUtils_FindActorToWarn(FindActorToWarn& arFunctor);   // ForEachActorKnowledge<LockUtils::FindActorToWarn>
 
     void* pMiddleLow;
     void* pMiddleHigh;
@@ -1527,7 +1527,7 @@ public:
 
 // addr: 0x1406e93f0
 // src: reasoned from PC_PDB_2019 0x1406e93f0 (AIProcess::ForEachActorKnowledge<LockUtils::FindActorToWarn>)
-void LocalAIProcess::AIProcess_ForEachActorKnowledge_LockUtils_FindActorToWarn(LocalFindActorToWarn& arFunctor)
+void AIProcess::AIProcess_ForEachActorKnowledge_LockUtils_FindActorToWarn(FindActorToWarn& arFunctor)
 {
     if (pHigh)
     {
@@ -1698,11 +1698,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1711,7 +1711,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1758,11 +1758,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1771,7 +1771,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1801,9 +1801,9 @@ namespace ns_BGSProcedureLock_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1829,7 +1829,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -1851,11 +1851,11 @@ namespace ns_BGSProcedureUnlock_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
 
-struct ProcedureArrayStorage {
+struct ParameterArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase elements;
 
-    ProcedureArrayStorage() {
+    ParameterArray() {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&elements);
     }
@@ -1872,7 +1872,7 @@ public:
     BGSProcedureBase() : enabled(false) {}
     virtual ~BGSProcedureBase();
 
-    ProcedureArrayStorage storage;
+    ParameterArray storage;
     bool enabled;
     ProcedureRuntimeState runtime;
 };
@@ -2312,13 +2312,13 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureUnlockParamTypes(const void
 
 // @f4 0x1406e9fc0
 namespace ns_LockUtils_FindActorToWarn_QActorToWarn {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+struct FindActorToWarn {
+    uint64_t pActor;
+    void* pActorToWarn;
 };
 
-void* LockUtils_FindActorToWarn_QActorToWarn(UnkObject* self) {
-    return self->unk08;
+void* LockUtils_FindActorToWarn_QActorToWarn(FindActorToWarn* self) {
+    return self->pActorToWarn;
 }
 }   // namespace ns_LockUtils_FindActorToWarn_QActorToWarn
 
@@ -2424,14 +2424,14 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUnlockParamTypes
 
 // @f4 0x1406ea090
 namespace ns_LockUtils_FindActorToWarn_QNeedToRepeat {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+struct FindActorToWarn {
+    uint64_t pActor;
+    uint64_t pActorToWarn;
+    uint8_t bNeedToRepeat;
 };
 
-unsigned int LockUtils_FindActorToWarn_QNeedToRepeat(UnkObject* self) {
-    return self->unk10;
+unsigned int LockUtils_FindActorToWarn_QNeedToRepeat(FindActorToWarn* self) {
+    return self->bNeedToRepeat;
 }
 }   // namespace ns_LockUtils_FindActorToWarn_QNeedToRepeat
 

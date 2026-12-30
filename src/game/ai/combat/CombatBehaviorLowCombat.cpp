@@ -146,25 +146,25 @@ void CombatBehaviorPursueTarget_Update(CombatBehaviorPursueTarget* self)
 // @f4 0x14115c0c0
 namespace ns_CombatBehaviorPursueTarget_LoadGame {
 // src: reasoned — BSAutoQueuedResource-style shared-pointer assignment (lock inc/dec + virtual release slot 1)
-struct Res {
+struct BGSLoadFormBuffer {
     virtual void slot0() {}
     virtual void slot1() {}
     volatile long ref;   // +0x08
 };
 
-struct Holder {
-    Res* ptr;       // +0x00
+struct CombatBehaviorPursueTarget {
+    BGSLoadFormBuffer* spPath;       // +0x00
 };
 
-extern "C" Res* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(Res*);
+extern "C" BGSLoadFormBuffer* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer*);
 
-void CombatBehaviorPursueTarget_LoadGame(Holder* self, Res* p)
+void CombatBehaviorPursueTarget_LoadGame(CombatBehaviorPursueTarget* self, BGSLoadFormBuffer* p)
 {
-    Res* np = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(p);
-    Res* old = self->ptr;
+    BGSLoadFormBuffer* np = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(p);
+    BGSLoadFormBuffer* old = self->spPath;
     if (old == np) return;
     if (np) _InterlockedIncrement(&np->ref);
-    self->ptr = np;
+    self->spPath = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
             old->slot1();
@@ -1035,18 +1035,18 @@ struct PopStackElement8 {
 };
 
 // src: reasoned layout from this function: a byte stack (data, capacity, used size)
-struct PopStack8 {
-    uint8_t* data;       // 00
-    uint32_t capacity;   // 08
-    uint32_t size;       // 0C
+struct CombatBehaviorStack {
+    uint8_t* pBuffer;       // 00
+    uint32_t uiBufferSize;   // 08
+    uint32_t uiSize;       // 0C
 };
 
 // src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorStack_Deallocate_CombatBehaviorPursueTarget(PopStack8* stack)
+void CombatBehaviorStack_Deallocate_CombatBehaviorPursueTarget(CombatBehaviorStack* stack)
 {
-    reinterpret_cast<PopStackElement8*>(stack->data + static_cast<uint32_t>(stack->size - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
-    stack->size -= sizeof(PopStackElement8);
+    reinterpret_cast<PopStackElement8*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    stack->uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorPursueTarget
 
@@ -1657,25 +1657,25 @@ namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorPursueTarget_Enter {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 extern "C" void CombatBehaviorPursueTarget_Enter(void* self);
 
-struct Target {
-    uint8_t* data;
-    uint32_t unk08;
-    uint32_t size;
+struct CombatBehaviorThread {
+    uint8_t* Stack_pBuffer;
+    uint32_t Stack_uiBufferSize;
+    uint32_t Stack_uiSize;
     uint8_t unk10[0x110];
-    uint32_t unk120;
+    uint32_t uiStackPosition;
 };
 
-extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorPursueTarget_Enter(void* unused_rcx, Target* self)
+extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorPursueTarget_Enter(void* unused_rcx, CombatBehaviorThread* self)
 {
-    uint32_t newSize = self->size + 8;
+    uint32_t newSize = self->Stack_uiSize + 8;
     CombatBehaviorStack_CheckBuffer(self, newSize);
-    uint32_t oldSize = self->size;
-    self->size = newSize;
-    uint8_t* slot = self->data + oldSize;
+    uint32_t oldSize = self->Stack_uiSize;
+    self->Stack_uiSize = newSize;
+    uint8_t* slot = self->Stack_pBuffer + oldSize;
     if (slot != nullptr) {
         *reinterpret_cast<uint64_t*>(slot) = 0;
     }
-    void* tail = self->data + self->unk120;
+    void* tail = self->Stack_pBuffer + self->uiStackPosition;
     CombatBehaviorPursueTarget_Enter(tail);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorPursueTarget_Enter
@@ -1718,18 +1718,18 @@ struct PopStackElement8 {
 };
 
 // src: reasoned layout from this function: a byte stack (data, capacity, used size)
-struct PopStack8 {
-    uint8_t* data;       // 00
-    uint32_t capacity;   // 08
-    uint32_t size;       // 0C
+struct CombatBehaviorThread {
+    uint8_t* Stack_pBuffer;       // 00
+    uint32_t Stack_uiBufferSize;   // 08
+    uint32_t Stack_uiSize;       // 0C
 };
 
 // src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_Exit(void* owner, PopStack8* stack)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_Exit(void* owner, CombatBehaviorThread* stack)
 {
-    reinterpret_cast<PopStackElement8*>(stack->data + static_cast<uint32_t>(stack->size - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
-    stack->size -= sizeof(PopStackElement8);
+    reinterpret_cast<PopStackElement8*>(stack->Stack_pBuffer + static_cast<uint32_t>(stack->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    stack->Stack_uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_Exit
 

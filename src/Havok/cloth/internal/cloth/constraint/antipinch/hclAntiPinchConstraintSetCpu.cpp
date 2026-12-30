@@ -41,13 +41,13 @@ __m128 hkMath_quadReciprocalSquareRoot_hclAntiPinchConstraintSetCpu(__m128 input
 
 // @f4 0x141f78520
 namespace ns_hclAntiPinchConstraintInstanceData_step {
-struct hclAntiPinchConstraintData
+struct hclAntiPinchConstraintSet
 {
 	uint8_t unk00[0x28];
-	int m_numParticles;       // 28
-	uint32_t unk2C;           // 2C
-	float m_enterThreshold;   // 30
-	float m_exitThreshold;    // 34
+	int m_perParticleData_m_size;       // 28
+	uint32_t m_perParticleData_m_capacityAndFlags;           // 2C
+	float m_toAnimPeriod;   // 30
+	float m_toSimPeriod;    // 34
 };
 
 class hclAntiPinchConstraintInstanceData
@@ -62,22 +62,22 @@ public:
 	uint64_t unk28;                           // 28
 	uint8_t* m_states;                        // 30
 	uint64_t unk38;                           // 38
-	const hclAntiPinchConstraintData* m_data; // 40
+	const hclAntiPinchConstraintSet* m_data; // 40
 };
 
 // src: PC_PDB_2019 0x141f78520
 void hclAntiPinchConstraintInstanceData::step(float timeStep)
 {
-	for (int i = 0; i < m_data->m_numParticles; ++i) {
+	for (int i = 0; i < m_data->m_perParticleData_m_size; ++i) {
 		switch (m_states[i]) {
 		case STATE_ENTERING:
 			m_timers[i] += timeStep;
-			if (m_timers[i] > m_data->m_enterThreshold)
+			if (m_timers[i] > m_data->m_toAnimPeriod)
 				m_states[i] = STATE_PINCHED;
 			break;
 		case STATE_EXITING:
 			m_timers[i] += timeStep;
-			if (m_timers[i] > m_data->m_exitThreshold)
+			if (m_timers[i] > m_data->m_toSimPeriod)
 				m_states[i] = STATE_FREE;
 			break;
 		}
@@ -155,7 +155,7 @@ int hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_spuElfsSupported() cons
 // @f4 0x141f786e0
 namespace ns_hclAntiPinchConstraintSet_getBufferUsage {
 // hclAntiPinchConstraintSet_getBufferUsage: hclAntiPinchConstraintSet, virtual function slot 7.
-struct TransitionEntry_141f786e0 {
+struct PerParticle {
     uint16_t a;
     uint16_t index;
 };
@@ -174,7 +174,7 @@ public:
     virtual void hclAntiPinchConstraintSet_getBufferUsage(void* target);
 
     char pad8[0x18];
-    TransitionEntry_141f786e0* entries;
+    PerParticle* entries;
     int count;
     char pad2c[0x10];
     int value;
@@ -1100,8 +1100,8 @@ namespace ns_hclAntiPinchConstraintInstanceData_dtor {
 // Reference: FNV hkxsparselyanimatedenumclass.cpp array destruction. Target contains three arrays; final base type from target vtable binding.
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,int);};extern Allocator hkContainerHeapAllocator_s_alloc;
 template<class T>struct Array {T* data;int count,capacity;void Clear(Allocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
-struct Object:hkBaseObject {unsigned __int64 field8;Array<int> first,second;Array<char> third;void hclAntiPinchConstraintInstanceData_dtor();};
-void Object::hclAntiPinchConstraintInstanceData_dtor(){third.Clear(hkContainerHeapAllocator_s_alloc);second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);hkBaseObject::~hkBaseObject();}
+struct hclAntiPinchConstraintInstanceData:hkBaseObject {unsigned __int64 field8;Array<int> first,second;Array<char> third;void hclAntiPinchConstraintInstanceData_dtor();};
+void hclAntiPinchConstraintInstanceData::hclAntiPinchConstraintInstanceData_dtor(){third.Clear(hkContainerHeapAllocator_s_alloc);second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);hkBaseObject::~hkBaseObject();}
 }   // namespace ns_hclAntiPinchConstraintInstanceData_dtor
 
 // @f4 0x141f79440
@@ -1321,23 +1321,23 @@ extern "C" void* hclAntiPinchConstraintSet_vftable[];
 extern "C" void hclConstraintSet_ctor_hclConstraintSetType(void* self, uint32_t type);
 
 // The anti-pinch constraint set.  src: RTTI (hclAntiPinchConstraintSet)
-struct Object
+struct hclAntiPinchConstraintSet
 {
     void*    m_pVTable;    // +0x00
     uint8_t  m_pad08[0x18];
-    uint64_t m_uField20;   // +0x20
-    uint32_t m_uField28;   // +0x28
+    uint64_t m_perParticleData_m_data;   // +0x20
+    uint32_t m_perParticleData_m_size;   // +0x28
     volatile uint32_t m_uField2c;   // +0x2c
 };
 
 // Initialises the constraint set and its defaults.  src: RTTI
-Object* hclAntiPinchConstraintSet_ctor(Object* self)
+hclAntiPinchConstraintSet* hclAntiPinchConstraintSet_ctor(hclAntiPinchConstraintSet* self)
 {
     hclConstraintSet_ctor_hclConstraintSetType(self, 0x13);
     self->m_pVTable = hclAntiPinchConstraintSet_vftable;
     self->m_uField2c = 0x80000000;
-    self->m_uField20 = 0;
-    self->m_uField28 = 0;
+    self->m_perParticleData_m_data = 0;
+    self->m_perParticleData_m_size = 0;
     return self;
 }
 }   // namespace ns_hclAntiPinchConstraintSet_ctor_hclAntiPinchConstraintSetCpu

@@ -48,16 +48,16 @@ void* getVtablehkbPoseMatchingGeneratorInternalState()
 
 // @f4 0x141de5cc0
 namespace ns_hkbPoseMatchingGeneratorInternalState_ctor {
-struct Object;
+struct hkbPoseMatchingGeneratorInternalState;
 
-struct Object
+struct hkbPoseMatchingGeneratorInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbPoseMatchingGeneratorInternalState_vftable[];
 
-Object* hkbPoseMatchingGeneratorInternalState_ctor(Object* apArg1)
+hkbPoseMatchingGeneratorInternalState* hkbPoseMatchingGeneratorInternalState_ctor(hkbPoseMatchingGeneratorInternalState* apArg1)
 {
     apArg1->m0 = hkbPoseMatchingGeneratorInternalState_vftable;
     return apArg1;

@@ -24,16 +24,16 @@ int hkMath_max2_int(int apArg1, int apArg2)
 
 // @f4 0x1419c8290
 namespace ns_hkpConstraintData_ctor {
-struct Object;
+struct hkpConstraintData;
 
-struct Object
+struct hkpConstraintData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkpConstraintData_vftable[];
 
-Object* hkpConstraintData_ctor(Object* apArg1)
+hkpConstraintData* hkpConstraintData_ctor(hkpConstraintData* apArg1)
 {
     apArg1->m0 = hkpConstraintData_vftable;
     return apArg1;
@@ -42,24 +42,24 @@ Object* hkpConstraintData_ctor(Object* apArg1)
 
 // @f4 0x1419c82b0
 namespace ns_hkpConstraintData_setMaximumLinearImpulse {
-struct Obj
+struct hkpConstraintData
 {
     void hkpConstraintData_setMaximumLinearImpulse();
 };
 
-void Obj::hkpConstraintData_setMaximumLinearImpulse()
+void hkpConstraintData::hkpConstraintData_setMaximumLinearImpulse()
 {
 }
 }   // namespace ns_hkpConstraintData_setMaximumLinearImpulse
 
 // @f4 0x1419c82c0
 namespace ns_hkpConstraintData_setMaximumAngularImpulse {
-struct Obj
+struct hkpConstraintData
 {
     void hkpConstraintData_setMaximumAngularImpulse();
 };
 
-void Obj::hkpConstraintData_setMaximumAngularImpulse()
+void hkpConstraintData::hkpConstraintData_setMaximumAngularImpulse()
 {
 }
 }   // namespace ns_hkpConstraintData_setMaximumAngularImpulse
@@ -144,12 +144,12 @@ float hkpConstraintData::getBreachImpulse() const
 
 // @f4 0x1419c8310
 namespace ns_hkpConstraintData_setBodyToNotify {
-struct Obj
+struct hkpConstraintData
 {
     void hkpConstraintData_setBodyToNotify();
 };
 
-void Obj::hkpConstraintData_setBodyToNotify()
+void hkpConstraintData::hkpConstraintData_setBodyToNotify()
 {
 }
 }   // namespace ns_hkpConstraintData_setBodyToNotify
@@ -162,12 +162,12 @@ unsigned char hkpConstraintData_getNotifiedBodyIndex()
 
 // @f4 0x1419c8330
 namespace ns_hkpConstraintData_setSolvingMethod {
-struct Obj
+struct hkpConstraintData
 {
     void hkpConstraintData_setSolvingMethod();
 };
 
-void Obj::hkpConstraintData_setSolvingMethod()
+void hkpConstraintData::hkpConstraintData_setSolvingMethod()
 {
 }
 }   // namespace ns_hkpConstraintData_setSolvingMethod
@@ -478,91 +478,91 @@ void hkpConstraintInfo::add<hkpJacobianSchemaInfo::BilateralUserTau1D>() {
 
 // @f4 0x1419c8640
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_BilateralUserTau1D {
-struct Counter
+struct hkpConstraintInfo
 {
-    uint32_t unk00;
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
+    uint32_t m_maxSizeOfSchema;
+    uint32_t m_sizeOfSchemas;
+    uint32_t m_numSolverResults;
+    uint32_t m_numSolverElemTemps;
 };
 
-void hkpConstraintInfo_add_hkpJacobianSchemaInfo_BilateralUserTau1D(Counter* counter)
+void hkpConstraintInfo_add_hkpJacobianSchemaInfo_BilateralUserTau1D(hkpConstraintInfo* counter)
 {
-    counter->a += 0x40;
-    counter->b++;
-    counter->c++;
+    counter->m_sizeOfSchemas += 0x40;
+    counter->m_numSolverResults++;
+    counter->m_numSolverElemTemps++;
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_BilateralUserTau1D
 
 // @f4 0x1419c8650
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableAngular3D {
-struct Counter
+struct hkpConstraintInfo
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t m_maxSizeOfSchema;
+    uint32_t m_sizeOfSchemas;
+    uint32_t m_numSolverResults;
+    uint32_t m_numSolverElemTemps;
 };
 
-void hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableAngular3D(Counter* counter)
+void hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableAngular3D(hkpConstraintInfo* counter)
 {
-    counter->unk04 -= 0xFFFFFF80;
-    counter->unk08 += 3;
-    counter->unk0c += 3;
+    counter->m_sizeOfSchemas -= 0xFFFFFF80;
+    counter->m_numSolverResults += 3;
+    counter->m_numSolverElemTemps += 3;
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableAngular3D
 
 // @f4 0x1419c8660
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableLinear3D {
-struct Counter
+struct hkpConstraintInfo
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t m_maxSizeOfSchema;
+    uint32_t m_sizeOfSchemas;
+    uint32_t m_numSolverResults;
+    uint32_t m_numSolverElemTemps;
 };
 
-void hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableLinear3D(Counter* counter)
+void hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableLinear3D(hkpConstraintInfo* counter)
 {
-    counter->unk04 -= 0xFFFFFF80;
-    counter->unk08 += 3;
-    counter->unk0c += 3;
+    counter->m_sizeOfSchemas -= 0xFFFFFF80;
+    counter->m_numSolverResults += 3;
+    counter->m_numSolverElemTemps += 3;
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_DeformableLinear3D
 
 // @f4 0x1419c8670
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_LinearMotor1D {
-struct Counter
+struct hkpConstraintInfo
 {
-    uint32_t unk00;
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
+    uint32_t m_maxSizeOfSchema;
+    uint32_t m_sizeOfSchemas;
+    uint32_t m_numSolverResults;
+    uint32_t m_numSolverElemTemps;
 };
 
-void hkpConstraintInfo_add_hkpJacobianSchemaInfo_LinearMotor1D(Counter* counter)
+void hkpConstraintInfo_add_hkpJacobianSchemaInfo_LinearMotor1D(hkpConstraintInfo* counter)
 {
-    counter->a += 0x50;
-    counter->b += 2;
-    counter->c += 2;
+    counter->m_sizeOfSchemas += 0x50;
+    counter->m_numSolverResults += 2;
+    counter->m_numSolverElemTemps += 2;
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_LinearMotor1D
 
 // @f4 0x1419c8680
 namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_Pulley1D {
-struct Counter
+struct hkpConstraintInfo
 {
-    uint32_t unk00;
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
+    uint32_t m_maxSizeOfSchema;
+    uint32_t m_sizeOfSchemas;
+    uint32_t m_numSolverResults;
+    uint32_t m_numSolverElemTemps;
 };
 
-void hkpConstraintInfo_add_hkpJacobianSchemaInfo_Pulley1D(Counter* counter)
+void hkpConstraintInfo_add_hkpJacobianSchemaInfo_Pulley1D(hkpConstraintInfo* counter)
 {
-    counter->a += 0x40;
-    counter->b++;
-    counter->c++;
+    counter->m_sizeOfSchemas += 0x40;
+    counter->m_numSolverResults++;
+    counter->m_numSolverElemTemps++;
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_Pulley1D
 
@@ -756,19 +756,19 @@ void hkp2dAngConstraintAtom_addToConstraintInfo(void*, AllocationStats* stats) {
 
 // @f4 0x1419c8740
 namespace ns_hkp3dAngConstraintAtom_addToConstraintInfo {
-struct Counter
+struct hkpConstraintInfo
 {
-    uint32_t unk00;
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
+    uint32_t m_maxSizeOfSchema;
+    uint32_t m_sizeOfSchemas;
+    uint32_t m_numSolverResults;
+    uint32_t m_numSolverElemTemps;
 };
 
-void hkp3dAngConstraintAtom_addToConstraintInfo(void* unused, Counter* counters)
+void hkp3dAngConstraintAtom_addToConstraintInfo(void* unused, hkpConstraintInfo* counters)
 {
-    counters->a += 0x30;
-    counters->b += 3;
-    counters->c += 3;
+    counters->m_sizeOfSchemas += 0x30;
+    counters->m_numSolverResults += 3;
+    counters->m_numSolverElemTemps += 3;
 }
 }   // namespace ns_hkp3dAngConstraintAtom_addToConstraintInfo
 
@@ -991,19 +991,19 @@ void hkpLinLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 
 // @f4 0x1419c8830
 namespace ns_hkpLinMotorConstraintAtom_addToConstraintInfo {
-struct Stats
+struct hkpConstraintInfo
 {
-    uint32_t unk00;
-    uint32_t field04;
-    uint32_t field08;
-    uint32_t field0c;
+    uint32_t m_maxSizeOfSchema;
+    uint32_t m_sizeOfSchemas;
+    uint32_t m_numSolverResults;
+    uint32_t m_numSolverElemTemps;
 };
 
-void hkpLinMotorConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
+void hkpLinMotorConstraintAtom_addToConstraintInfo(void* unused, hkpConstraintInfo* stats)
 {
-    stats->field04 += 0x50;
-    stats->field08 += 2;
-    stats->field0c += 2;
+    stats->m_sizeOfSchemas += 0x50;
+    stats->m_numSolverResults += 2;
+    stats->m_numSolverElemTemps += 2;
 }
 }   // namespace ns_hkpLinMotorConstraintAtom_addToConstraintInfo
 

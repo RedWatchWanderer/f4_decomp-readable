@@ -20,16 +20,16 @@
 
 // @f4 0x140c79800
 namespace ns_PeakValueModifierEffect_ctor {
-struct Object
+struct PeakValueModifierEffect
 {
 	void** pVtable;
 	char pad08[0xa0];
 	volatile unsigned __int64 uiValue;
 };
 extern void* PeakValueModifierEffect_vftable[];
-void ValueModifierEffect_ctor(Object* apThis);
+void ValueModifierEffect_ctor(PeakValueModifierEffect* apThis);
 
-Object* PeakValueModifierEffect_ctor(Object* apThis)
+PeakValueModifierEffect* PeakValueModifierEffect_ctor(PeakValueModifierEffect* apThis)
 {
 	ValueModifierEffect_ctor(apThis);
 	apThis->pVtable = PeakValueModifierEffect_vftable;
@@ -41,7 +41,7 @@ Object* PeakValueModifierEffect_ctor(Object* apThis)
 // @f4 0x140c79840
 namespace ns_PeakValueModifierEffect_dtor {
 // A reference-counted engine object: the vtable, then the shared count.  src: reasoned name
-class RefObject {
+class ActiveEffect {
 public:
     virtual void Destroy(int32_t flag);
 
@@ -50,11 +50,11 @@ public:
 
 // A strong reference that releases the object when the last reference goes away.  src: reasoned name
 struct SmartRef {
-    RefObject* object;
+    ActiveEffect* object;
 
     ~SmartRef()
     {
-        RefObject* obj = object;
+        ActiveEffect* obj = object;
         if (obj && _InterlockedDecrement(&obj->refCount) == 0)
             obj->Destroy(1);
     }
@@ -580,18 +580,18 @@ namespace ns_PeakValueModifierEffect_IsPeakValueMatch {
 extern "C" void* ActiveEffect_QEffectSetting(void* self);
 extern "C" void* EffectSetting_GetAssociatedKeyword(void* self);
 
-struct Cls {
+struct PeakValueModifierEffect {
     uint8_t unk00[0x98];
-    void* unk98;
+    void* pWhichActorValue;
 };
 
-extern "C" bool PeakValueModifierEffect_IsPeakValueMatch(Cls* self, Cls* other)
+extern "C" bool PeakValueModifierEffect_IsPeakValueMatch(PeakValueModifierEffect* self, PeakValueModifierEffect* other)
 {
     if (other != nullptr) {
         void* rsi = EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(other));
         if (rsi != nullptr) {
             void* rax = EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(self));
-            if (rsi == rax && self->unk98 == other->unk98) {
+            if (rsi == rax && self->pWhichActorValue == other->pWhichActorValue) {
                 return true;
             }
         }
@@ -1233,7 +1233,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1247,7 +1247,7 @@ struct Source {
 void BSTArray_ForEach_lambda_0ee65758(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_0ee65758(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_lambda_0ee65758(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -1267,7 +1267,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1281,7 +1281,7 @@ struct Source {
 void BSTArray_ForEach_lambda_3101fc7c(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_3101fc7c(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_lambda_3101fc7c(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -1301,7 +1301,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1315,7 +1315,7 @@ struct Source {
 void BSTArray_ForEach_lambda_6dce7675(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_6dce7675(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_lambda_6dce7675(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -1327,20 +1327,20 @@ void MagicTarget_ForEachActiveEffect_lambda_6dce7675(Source* source, Arg* arg)
 
 // @f4 0x140c7a9e0
 namespace ns_PeakValueModifierEffect_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct PeakValueModifierEffect;
+struct ActiveEffect;
 
-struct Object
+struct PeakValueModifierEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0xa0];
-    Object2* ma8; // +0xa8
+    ActiveEffect* spNext; // +0xa8
 };
 
-struct Object2
+struct ActiveEffect
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -1348,18 +1348,18 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char PeakValueModifierEffect_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ActiveEffect_dtor(void*);
-void* ActiveEffect_ClearTarget(Object*, int);
+void* ActiveEffect_ClearTarget(PeakValueModifierEffect*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* PeakValueModifierEffect_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* PeakValueModifierEffect_scalar_deleting_dtor(PeakValueModifierEffect* apArg1, int apArg2)
 {
     apArg1->m0 = PeakValueModifierEffect_vftable;
     ActiveEffect_ClearTarget(apArg1, apArg2);
-    if (apArg1->ma8 != 0)
+    if (apArg1->spNext != 0)
     {
-        Object2* value2 = apArg1->ma8;
-        if (_InterlockedDecrement((long*)&apArg1->ma8->m8) == 0)
+        ActiveEffect* value2 = apArg1->spNext;
+        if (_InterlockedDecrement((long*)&apArg1->spNext->uiRefCount) == 0)
         {
             value2->vf0(1);
         }

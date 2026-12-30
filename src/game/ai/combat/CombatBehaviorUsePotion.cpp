@@ -108,9 +108,9 @@ namespace ns_CombatBehaviorContextUsePotion_ctor_CombatInventoryItem {
 extern "C" void CombatBehaviorContextMagic_ctor_CombatInventoryItem(void* self);
 extern "C" void BGSObjectInstance_ctor(void* result, void* src);
 
-struct Cls {
+struct CombatBehaviorContextUsePotion {
     uint8_t unk00[0x20];
-    void* ptr20;
+    void* pPotion;
 };
 
 struct Ref {
@@ -118,13 +118,13 @@ struct Ref {
     volatile long refCount;
 };
 
-extern "C" Cls* CombatBehaviorContextUsePotion_ctor_CombatInventoryItem(Cls* self, uint8_t* src)
+extern "C" CombatBehaviorContextUsePotion* CombatBehaviorContextUsePotion_ctor_CombatInventoryItem(CombatBehaviorContextUsePotion* self, uint8_t* src)
 {
     CombatBehaviorContextMagic_ctor_CombatInventoryItem(self);
     void* result[2];
     BGSObjectInstance_ctor(result, src + 0x10);
     Ref* ref = static_cast<Ref*>(result[1]);
-    self->ptr20 = result[0];
+    self->pPotion = result[0];
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             void** vt = ref->vtable;
@@ -224,17 +224,17 @@ public:
 };
 
 // src: PC_PDB_2019 (the behavior tree's current context; its controller at 0x68)
-struct CombatBehaviorTreeContext
+struct CombatBehaviorController
 {
     char cData[0x68];
-    CombatController* pController;          // 0x68
+    CombatController* pCombatController;          // 0x68
 };
 
 // src: PC_PDB_2019 (CombatBehaviorThread: the tree context at 0x158)
 struct CombatBehaviorThread
 {
     char cData[0x158];
-    CombatBehaviorTreeContext* pContext;    // 0x158
+    CombatBehaviorController* pContext;    // 0x158
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;   // the thread's current combat behavior thread
@@ -255,28 +255,28 @@ public:
 // src: PC_PDB_2019 0x1411d7400
 bool CombatBehaviorContextUsePotion::CheckUsePotion() const
 {
-    CombatTargetPtr spattacker(CombatBehaviorController_pCurrentThread->pContext->pController->GetAttacker());
+    CombatTargetPtr spattacker(CombatBehaviorController_pCurrentThread->pContext->pCombatController->GetAttacker());
     return !spattacker->IsStartingAction() && !spattacker->IsMovementAnimationDriven();
 }
 }   // namespace ns_CombatBehaviorContextUsePotion_CheckUsePotion
 
 // @f4 0x1411d74e0
 namespace ns_CombatBehaviorContextUsePotion_SaveGame {
-struct Object;
+struct CombatBehaviorContextUsePotion;
 
-struct Object
+struct CombatBehaviorContextUsePotion
 {
 	char pad00[0x20];
-	unsigned __int64 u20;
+	unsigned __int64 pPotion;
 };
 
 void CombatBehaviorContextMagic_SaveGame();
 void BGSSaveGameBuffer_SaveFormID_TESForm(unsigned __int64, unsigned __int64, unsigned int);
 
-void CombatBehaviorContextUsePotion_SaveGame(Object* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorContextUsePotion_SaveGame(CombatBehaviorContextUsePotion* apThis, unsigned __int64 auiArg1)
 {
 	CombatBehaviorContextMagic_SaveGame();
-	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->u20, 0);
+	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->pPotion, 0);
 }
 }   // namespace ns_CombatBehaviorContextUsePotion_SaveGame
 
@@ -865,36 +865,36 @@ struct Record {
     void CombatBehaviorContextMagic_ctor_CombatInventoryItem(Source* source);
 };
 
-struct Buffer;
+struct CombatBehaviorStack;
 
 // Where a reserved record lives: the buffer and the offset inside it.
 struct Placement {
-    Buffer* buffer;
+    CombatBehaviorStack* buffer;
     uint32_t offset;
 };
 
 // A growable byte buffer: data, capacity and the used size.
-struct Buffer {
+struct CombatBehaviorStack {
     Header* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
     void CombatBehaviorStack_CheckBuffer(uint32_t size);
     Placement CombatBehaviorStack_Allocate_CombatBehaviorContextUsePotion(Getter* getter);
 
-    char* data;
-    uint32_t capacity;
-    uint32_t used;
+    char* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
 };
 
 // Reserves room for a record (header plus extra bytes, 4-byte aligned) and fills it from the current thread's slot.
-Placement Buffer::CombatBehaviorStack_Allocate_CombatBehaviorContextUsePotion(Getter* getter)
+Placement CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContextUsePotion(Getter* getter)
 {
-    uint32_t size = ((((BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic()->extraSize + 3) & ~3u) + 0x28) & ~3u) + used;
+    uint32_t size = ((((BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic()->extraSize + 3) & ~3u) + 0x28) & ~3u) + uiSize;
     CombatBehaviorStack_CheckBuffer(size);
     Placement placement;
-    uint32_t offset = used;
+    uint32_t offset = uiSize;
     placement.buffer = this;
     placement.offset = offset;
-    used = size;
-    Record* record = (Record*)(data + offset);
+    uiSize = size;
+    Record* record = (Record*)(pBuffer + offset);
     if (record) {
         ThreadContext* context = CombatBehaviorController_pCurrentThread;
         SlotTable* table = context->table;
@@ -1027,11 +1027,11 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorUseP
 
 // @f4 0x1411d8260
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextUsePotion {
-struct Buffer
+struct CombatBehaviorStack
 {
-    uint64_t data;
+    uint64_t pBuffer;
     uint8_t unknown008[4];
-    uint32_t used;
+    uint32_t uiSize;
 };
 
 struct AllocationInfo
@@ -1044,15 +1044,15 @@ const AllocationInfo* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(
 
 void CombatBehaviorContextMagic_dtor(uint64_t destination);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorContextUsePotion(Buffer* object)
+void CombatBehaviorStack_Deallocate_CombatBehaviorContextUsePotion(CombatBehaviorStack* object)
 {
     const AllocationInfo* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
     uint32_t block = (info->blockSize + 3) & 0xfffffffc;
     block += 0x28;
-    uint64_t destination = object->data + (object->used - block);
+    uint64_t destination = object->pBuffer + (object->uiSize - block);
     CombatBehaviorContextMagic_dtor(destination);
     uint32_t shrink = (block + 3) & 0xfffffffc;
-    object->used -= shrink;
+    object->uiSize -= shrink;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextUsePotion
 
@@ -1444,50 +1444,50 @@ struct Index
     uint32_t extra;
 };
 
-struct Frame
+struct ObjectPtr
 {
-    Frame() {}
-    Frame(void* o, uint32_t i) : owner(o), index(i) {}
+    ObjectPtr() {}
+    ObjectPtr(void* o, uint32_t i) : owner(o), index(i) {}
     void* owner;
     Index index;
 };
 
-struct Stack
+struct CombatBehaviorStack
 {
-    char* data;                 // 0x00
-    uint32_t capacity;          // 0x08
-    uint32_t top;               // 0x0C
+    char* pBuffer;                 // 0x00
+    uint32_t uiBufferSize;          // 0x08
+    uint32_t uiSize;               // 0x0C
 
     void* Allocate(uint32_t size)
     {
-        uint32_t newTop = top + size;
+        uint32_t newTop = uiSize + size;
         CombatBehaviorStack_CheckBuffer(this, newTop);
-        char* result = data + top;
-        top = newTop;
+        char* result = pBuffer + uiSize;
+        uiSize = newTop;
         return result;
     }
-    static void CombatBehaviorStack_CheckBuffer(Stack* stack, uint32_t size);
+    static void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* stack, uint32_t size);
 };
 
-struct Ctx
+struct CombatBehaviorThread
 {
-    Stack stack;      // 0x000
+    CombatBehaviorStack Stack;      // 0x000
     char pad10[0x118 - 0x10];
-    uint32_t count;             // 0x118
+    uint32_t StackFrameArray_iSize;             // 0x118
     char pad11c[0x128 - 0x11c];
-    Frame current;    // 0x128
+    ObjectPtr ContextPtr;    // 0x128
     char pad138[0x148 - 0x138];
-    int state;                  // 0x148
+    int eStatus;                  // 0x148
 };
 
-void CombatBehaviorThread_Descend_uint(Ctx* ctx, int arg);
+void CombatBehaviorThread_Descend_uint(CombatBehaviorThread* ctx, int arg);
 
-void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextUsePotion(void* node, Ctx* ctx)
+void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextUsePotion(void* node, CombatBehaviorThread* ctx)
 {
-    Frame* saved = (Frame*)ctx->stack.Allocate(sizeof(Frame));
-    *saved = ctx->current;
-    ctx->current = Frame(ctx, ctx->count - 1);
-    if (ctx->state != 1)
+    ObjectPtr* saved = (ObjectPtr*)ctx->Stack.Allocate(sizeof(ObjectPtr));
+    *saved = ctx->ContextPtr;
+    ctx->ContextPtr = ObjectPtr(ctx, ctx->StackFrameArray_iSize - 1);
+    if (ctx->eStatus != 1)
         CombatBehaviorThread_Descend_uint(ctx, 0);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextUsePotion
@@ -1495,9 +1495,9 @@ void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextUsePo
 // @f4 0x1411d8920
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Exit {
 // The context a node replaces while it runs.
-struct BehaviorContextRef
+struct ObjectPtr
 {
-    void* context;
+    void* pThread;
     void* owner;
 };
 
@@ -1514,13 +1514,13 @@ BehaviorContextType* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic()
 void CombatBehaviorContextMagic_dtor(UsePotionContext* context);
 
 // Behavior tree execution stack: frames live at base + offset, growing upwards.
-struct BehaviorTreeStack
+struct CombatBehaviorThread
 {
-    uint8_t* base;
-    uint32_t unk08;
+    uint8_t* Stack_pBuffer;
+    uint32_t Stack_uiBufferSize;
     volatile uint32_t top;  // 0x0c
     uint8_t pad10[0x118];
-    BehaviorContextRef currentContext;  // 0x128
+    ObjectPtr ContextPtr;  // 0x128
 
     // Removes the most recently pushed value of type T and returns it.
     template <class T>
@@ -1528,7 +1528,7 @@ struct BehaviorTreeStack
     {
         uint32_t offset = top;
         offset += (uint32_t)-(int32_t)sizeof(T);
-        T* slot = (T*)(base + offset);
+        T* slot = (T*)(Stack_pBuffer + offset);
         T value = *slot;
         top = offset;
         return value;
@@ -1547,18 +1547,18 @@ struct CreateUsePotionContextNode
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Exit(BehaviorTreeStack* stack);
+    virtual void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Exit(CombatBehaviorThread* stack);
 };
 
 // Leaves the node: pops the saved context reference, destroys the context it created, and restores the saved one.
 // Real name: CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Exit  // src: PDB 1.10.155
-void CreateUsePotionContextNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Exit(BehaviorTreeStack* stack)
+void CreateUsePotionContextNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Exit(CombatBehaviorThread* stack)
 {
-    BehaviorContextRef saved = stack->Pop<BehaviorContextRef>();
+    ObjectPtr saved = stack->Pop<ObjectPtr>();
     uint32_t size = ((BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic()->size + 3) & ~3u) + 0x28;
-    CombatBehaviorContextMagic_dtor((UsePotionContext*)(stack->base + (stack->top - size)));
+    CombatBehaviorContextMagic_dtor((UsePotionContext*)(stack->Stack_pBuffer + (stack->top - size)));
     stack->Discard(size);
-    stack->currentContext = saved;
+    stack->ContextPtr = saved;
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Exit
 

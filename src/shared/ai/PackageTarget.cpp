@@ -342,46 +342,46 @@ struct T93F0Handle {
 };
 
 // A form as this code reads it: flags at +0x28.
-struct T93F0Form {
+struct TESObjectREFR {
     char unk00[0x28];   // 00
-    uint32_t flags;     // 28
+    uint32_t m_uiRefCount;     // 28
 };
 
 // What a target is resolved against: the subject reference and the package data.
-struct T93F0Context {
-    void* subject;      // 00
-    void* package;      // 08
+struct AITargetContext {
+    void* rUser;      // 00
+    void* pQuest;      // 08
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the invalid handle
 
-T93F0Form* TESObjectREFR_GetLinkedRef(void* subject, void* form);                              // the subject's matching form
-T93F0Handle* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(T93F0Handle* handle, T93F0Form* form);                  // the handle of a form
+TESObjectREFR* TESObjectREFR_GetLinkedRef(void* subject, void* form);                              // the subject's matching form
+T93F0Handle* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(T93F0Handle* handle, TESObjectREFR* form);                  // the handle of a form
 T93F0Handle* TESQuest_GetAliasedRef(void* package, T93F0Handle* handle, uint32_t index);    // a package target's handle
 T93F0Handle* TESQuest_GetAliasCollectionRef(void* package, T93F0Handle* handle, uint32_t index, uint32_t unk);  // a package target's handle
 T93F0Handle* TESObjectREFR_GetHandle(void* reference, T93F0Handle* handle);                 // a reference's handle
 
 // src: reasoned name (a procedure target; the real name is not known yet).
 // A target: its kind (0-8) and what it names.
-class T93F0Target {
+class PackageTarget {
 public:
     uint8_t kind;        // 00
     char unk01[0x07];    // 01
-    void* data;          // 08
-    uint32_t extra;      // 10
+    void* pObject;          // 08
+    uint32_t iValue;      // 10
 
-    T93F0Handle PackageTarget_GetRef(T93F0Context* context);
+    T93F0Handle PackageTarget_GetRef(AITargetContext* context);
 };
 
-inline void* T93F0FormOf(const T93F0Target* target)
+inline void* T93F0FormOf(const PackageTarget* target)
 {
-    return target->kind == 3 ? target->data : NULL;
+    return target->kind == 3 ? target->pObject : NULL;
 }
 
 // The reference handle the target names in the context: a stored handle (kind 0), the subject's matching form
 // (kind 3, invalid when that form has none of the low ten flag bits set), a package target (kinds 4 and 8) or the
 // subject (kinds 5 and 6); any other kind gives the invalid handle.
-T93F0Handle T93F0Target::PackageTarget_GetRef(T93F0Context* context)
+T93F0Handle PackageTarget::PackageTarget_GetRef(AITargetContext* context)
 {
     T93F0Handle made;
     T93F0Handle found4;
@@ -392,11 +392,11 @@ T93F0Handle T93F0Target::PackageTarget_GetRef(T93F0Context* context)
     handle.value = BSUntypedPointerHandle_21_5_hNull;
     switch (kind) {
     case 0:
-        handle.value = *reinterpret_cast<uint32_t*>(&data);
+        handle.value = *reinterpret_cast<uint32_t*>(&pObject);
         return handle;
     case 3: {
-        T93F0Form* form = TESObjectREFR_GetLinkedRef(context->subject, T93F0FormOf(this));
-        if (form && !(form->flags & 0x3FF)) {
+        TESObjectREFR* form = TESObjectREFR_GetLinkedRef(context->rUser, T93F0FormOf(this));
+        if (form && !(form->m_uiRefCount & 0x3FF)) {
             handle.value = BSUntypedPointerHandle_21_5_hNull;
             return handle;
         }
@@ -405,22 +405,22 @@ T93F0Handle T93F0Target::PackageTarget_GetRef(T93F0Context* context)
         return handle;
     }
     case 4:
-        if (context->package) {
-            handle = *TESQuest_GetAliasedRef(context->package, &found4, *reinterpret_cast<uint32_t*>(&data));
+        if (context->pQuest) {
+            handle = *TESQuest_GetAliasedRef(context->pQuest, &found4, *reinterpret_cast<uint32_t*>(&pObject));
             return handle;
         }
         break;
     case 8:
-        if (context->package) {
-            handle = *TESQuest_GetAliasCollectionRef(context->package, &found8, *reinterpret_cast<uint32_t*>(&data), extra);
+        if (context->pQuest) {
+            handle = *TESQuest_GetAliasCollectionRef(context->pQuest, &found8, *reinterpret_cast<uint32_t*>(&pObject), iValue);
             return handle;
         }
         break;
     case 5:
-        handle = *TESObjectREFR_GetHandle(context->subject, &subject5);
+        handle = *TESObjectREFR_GetHandle(context->rUser, &subject5);
         break;
     case 6:
-        handle = *TESObjectREFR_GetHandle(context->subject, &subject6);
+        handle = *TESObjectREFR_GetHandle(context->rUser, &subject6);
         break;
     }
     return handle;
@@ -430,25 +430,25 @@ T93F0Handle T93F0Target::PackageTarget_GetRef(T93F0Context* context)
 // @f4 0x140729520
 namespace ns_PackageTarget_GetTargType {
 // Stand-in for the object whose byte field at 0x0 is read.
-struct UnkObject {
-    uint8_t unk00;
+struct PackageTarget {
+    uint8_t eTargType;
 };
 
-uint8_t PackageTarget_GetTargType(UnkObject* self)
+uint8_t PackageTarget_GetTargType(PackageTarget* self)
 {
-    return self->unk00;
+    return self->eTargType;
 }
 }   // namespace ns_PackageTarget_GetTargType
 
 // @f4 0x140729530
 namespace ns_PackageTarget_GetTargObject {
-struct Obj {
-    unsigned char m_type;
+struct PackageTarget {
+    unsigned char eTargType;
     char m_pad_0x1[0x7];
-    void* m_value;
+    void* pObject;
 };
 
-void* PackageTarget_GetTargObject(Obj* self) { return self->m_type == 1 ? self->m_value : 0; }
+void* PackageTarget_GetTargObject(PackageTarget* self) { return self->eTargType == 1 ? self->pObject : 0; }
 }   // namespace ns_PackageTarget_GetTargObject
 
 // @f4 0x140729550
@@ -532,24 +532,24 @@ uint32_t PackageTarget_GetTargValue(Holder* self)
 
 // @f4 0x1407295e0
 namespace ns_PackageTarget_GetTargLinkedRefKeyword {
-struct Obj {
-    unsigned char m_type;
+struct PackageTarget {
+    unsigned char eTargType;
     char m_pad_0x1[0x7];
-    void* m_value;
+    void* pObject;
 };
 
-void* PackageTarget_GetTargLinkedRefKeyword(Obj* self) { return self->m_type == 3 ? self->m_value : 0; }
+void* PackageTarget_GetTargLinkedRefKeyword(PackageTarget* self) { return self->eTargType == 3 ? self->pObject : 0; }
 }   // namespace ns_PackageTarget_GetTargLinkedRefKeyword
 
 // @f4 0x140729600
 namespace ns_PackageTarget_GetTargKeyword {
-struct Obj {
-    unsigned char m_type;
+struct PackageTarget {
+    unsigned char eTargType;
     char m_pad_0x1[0x7];
-    void* m_value;
+    void* pObject;
 };
 
-void* PackageTarget_GetTargKeyword(Obj* self) { return self->m_type == 7 ? self->m_value : 0; }
+void* PackageTarget_GetTargKeyword(PackageTarget* self) { return self->eTargType == 7 ? self->pObject : 0; }
 }   // namespace ns_PackageTarget_GetTargKeyword
 
 // @f4 0x140729620
@@ -627,15 +627,15 @@ namespace ns_PackageTarget_SetTargReference {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* out);
 
-struct Param {
+struct TESObjectREFR {
     uint8_t unk00[0x28];
-    uint32_t flags;
+    uint32_t m_uiRefCount;
 };
 
-extern "C" void PackageTarget_SetTargReference(uint8_t* self, Param* param)
+extern "C" void PackageTarget_SetTargReference(uint8_t* self, TESObjectREFR* param)
 {
     uint32_t value;
-    if (param != nullptr && (param->flags & 0x3FF) == 0) {
+    if (param != nullptr && (param->m_uiRefCount & 0x3FF) == 0) {
         value = BSUntypedPointerHandle_21_5_hNull;
     } else {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&value);
@@ -682,40 +682,40 @@ void PackageTarget_SetTargObject_Value::PackageTarget_SetTargObject(void* v)
 // @f4 0x140729730
 namespace ns_PackageTarget_SetTargObjectType {
 // A tagged value: an 8-bit kind at +0x0 and a 32-bit value at +0x8.
-struct TaggedValue
+struct PackageTarget
 {
-	unsigned char m_kind;  // 00
+	unsigned char eTargType;  // 00
 	int unk04;             // 04
-	int m_value;           // 08
+	int iRefHandle;           // 08
 
 	void PackageTarget_SetTargObjectType(int a_value);
 };
 
 // Stores the value only when the kind is 2.
-void TaggedValue::PackageTarget_SetTargObjectType(int a_value)
+void PackageTarget::PackageTarget_SetTargObjectType(int a_value)
 {
-	if (m_kind == 2)
-		m_value = a_value;
+	if (eTargType == 2)
+		iRefHandle = a_value;
 }
 }   // namespace ns_PackageTarget_SetTargObjectType
 
 // @f4 0x140729740
 namespace ns_PackageTarget_SetTargRefAlias {
 // A tagged value: an 8-bit kind at +0x0 and a 32-bit value at +0x8.
-struct TaggedValue
+struct PackageTarget
 {
-	unsigned char m_kind;  // 00
+	unsigned char eTargType;  // 00
 	int unk04;             // 04
-	int m_value;           // 08
+	int iRefHandle;           // 08
 
 	void PackageTarget_SetTargRefAlias(int a_value);
 };
 
 // Stores the value only when the kind is 4.
-void TaggedValue::PackageTarget_SetTargRefAlias(int a_value)
+void PackageTarget::PackageTarget_SetTargRefAlias(int a_value)
 {
-	if (m_kind == 4)
-		m_value = a_value;
+	if (eTargType == 4)
+		iRefHandle = a_value;
 }
 }   // namespace ns_PackageTarget_SetTargRefAlias
 
@@ -744,35 +744,35 @@ void PackageTarget_SetTargRefCollectionAlias_Value::PackageTarget_SetTargRefColl
 // @f4 0x140729770
 namespace ns_PackageTarget_SetTargInterruptData {
 // A tagged value: an 8-bit kind at +0x0 and a 32-bit value at +0x8.
-struct TaggedValue
+struct PackageTarget
 {
-	unsigned char m_kind;  // 00
+	unsigned char eTargType;  // 00
 	int unk04;             // 04
-	int m_value;           // 08
+	int iRefHandle;           // 08
 
 	void PackageTarget_SetTargInterruptData(int a_value);
 };
 
 // Stores the value only when the kind is 5.
-void TaggedValue::PackageTarget_SetTargInterruptData(int a_value)
+void PackageTarget::PackageTarget_SetTargInterruptData(int a_value)
 {
-	if (m_kind == 5)
-		m_value = a_value;
+	if (eTargType == 5)
+		iRefHandle = a_value;
 }
 }   // namespace ns_PackageTarget_SetTargInterruptData
 
 // @f4 0x140729780
 namespace ns_PackageTarget_SetTargValue {
 // Stand-in for the object whose int field at 0x10 is written.
-struct UnkObject {
+struct PackageTarget {
     uint64_t unk00;
-    uint64_t unk08;
-    int unk10;
+    uint64_t pObject;
+    int iValue;
 };
 
-void PackageTarget_SetTargValue(UnkObject* self, int value)
+void PackageTarget_SetTargValue(PackageTarget* self, int value)
 {
-    self->unk10 = value;
+    self->iValue = value;
 }
 }   // namespace ns_PackageTarget_SetTargValue
 

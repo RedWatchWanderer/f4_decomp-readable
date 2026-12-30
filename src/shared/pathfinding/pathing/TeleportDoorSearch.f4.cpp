@@ -45,10 +45,10 @@ public:
     T* pPtr;
 };
 
-class TeleportDoorChecker
+class BSPathingLockData
 {
 public:
-    virtual ~TeleportDoorChecker();
+    virtual ~BSPathingLockData();
     virtual void Unk08();
     virtual void Unk10();
     virtual void Unk18();
@@ -58,7 +58,7 @@ public:
 struct TeleportDoorSearch
 {
     uint8_t pad000[0x1C0];
-    TeleportDoorChecker* pChecker;
+    BSPathingLockData* pChecker;
 };
 
 struct TeleportDoorSearchClosure

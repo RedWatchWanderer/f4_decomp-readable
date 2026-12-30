@@ -86,7 +86,7 @@ public:
   T *operator->() const throw() { return pObject; }
 };
 
-class RangeMovement {
+class BSPathingRequest {
 public:
   char pad0[0x100];
   BSTSmartPointer<RangeSpeed> spSpeed;
@@ -95,24 +95,24 @@ public:
 class BGSProcedureRangeExecState {
 public:
   char pad0[0xa0];
-  RangeMovement *pMovement;
+  BSPathingRequest *pMovement;
   BSTSmartPointer<RangeSpeed> spSpeed;
   char padB0[0xc8 - 0xb0];
   BSPathingSolution *pSolution;
 };
 
-struct PackageContext {
-  Actor *actor;
-  void *package;
-  void *data;
+struct BGSProcessParams {
+  Actor *rProcessingActor;
+  void *pQuest;
+  void *PackageData;
   char pad18[0x28 - 0x18];
-  float fDeltaTime;
+  float fSeconds;
 };
 class BGSProcessContext {
 public:
-  PackageContext *package;
+  BGSProcessParams *package;
   BGSProcedureRangeExecState *state;
-  float GetDeltaTime() const { return package->fDeltaTime; }
+  float GetDeltaTime() const { return package->fSeconds; }
 };
 
 extern const float real_3f800000;
@@ -134,7 +134,7 @@ void BGSProcedureRange::UpdateSpeed(BGSProcessContext &arContext,
                                     float afdistToIdealLocSqr,
                                     bool aActorWasVisible) const {
   BGSProcedureRangeExecState *pState = arContext.state;
-  Actor &actor = *arContext.package->actor;
+  Actor &actor = *arContext.package->rProcessingActor;
   if (pState->pMovement) {
     if (Actor_IsPathing(&actor)) {
       float fdist;

@@ -189,22 +189,22 @@ struct hknpBodyId
     unsigned int m_value;
 };
 
-struct hknpBodyHit
+struct BodyInfo
 {
-    hknpBodyId bodyId;
-    unsigned short materialId;
+    hknpBodyId m_bodyId;
+    unsigned short m_shapeMaterialId;
     unsigned short unk06;
-    unsigned int shapeKey;
+    unsigned int m_shapeKey;
     union
     {
-        unsigned int filterInfo;
+        unsigned int m_shapeCollisionFilterInfo;
         struct
         {
             unsigned short filterFlags;
             unsigned short layer;
         } filter;
     };
-    uint64_t userData;
+    uint64_t m_shapeUserData;
 };
 
 struct hknpCollisionResult
@@ -216,22 +216,22 @@ struct hknpCollisionResult
         normal = _mm_setzero_ps();
         hitFlags = 0;
         fraction = 3.40282e+38f;
-        queryBody.bodyId.m_value = 0x7fffffff;
-        queryBody.shapeKey = 0xffffffffU;
-        queryBody.materialId = 0xffff;
-        queryBody.filterInfo = 0;
-        queryBody.userData = 0;
-        hitBody.bodyId.m_value = 0x7fffffff;
-        hitBody.shapeKey = 0xffffffffU;
-        hitBody.materialId = 0xffff;
-        hitBody.filterInfo = 0;
-        hitBody.userData = 0;
+        queryBody.m_bodyId.m_value = 0x7fffffff;
+        queryBody.m_shapeKey = 0xffffffffU;
+        queryBody.m_shapeMaterialId = 0xffff;
+        queryBody.m_shapeCollisionFilterInfo = 0;
+        queryBody.m_shapeUserData = 0;
+        hitBody.m_bodyId.m_value = 0x7fffffff;
+        hitBody.m_shapeKey = 0xffffffffU;
+        hitBody.m_shapeMaterialId = 0xffff;
+        hitBody.m_shapeCollisionFilterInfo = 0;
+        hitBody.m_shapeUserData = 0;
     }
     __m128 position;
     __m128 normal;
     float fraction;
-    hknpBodyHit queryBody;
-    hknpBodyHit hitBody;
+    BodyInfo queryBody;
+    BodyInfo hitBody;
     unsigned int hitResult;
     unsigned int hitFlags;
 };
@@ -531,7 +531,7 @@ bool HeightFieldCaster::operator()(NiPoint3A& arPoint, NiPointer<TESObjectREFR>&
                     if (!result)
                     {
                         hknpWorld* world = havokWorld->world;
-                        bhkCollisionObject* collisionObject = world->getBody(hit.hitBody.bodyId).collisionObject;
+                        bhkCollisionObject* collisionObject = world->getBody(hit.hitBody.m_bodyId).collisionObject;
                         if (!collisionObject)
                             continue;
 
@@ -603,10 +603,10 @@ bool HeightFieldCaster::operator()(NiPoint3A& arPoint, NiPointer<TESObjectREFR>&
                     }
 
                     hknpWorld* world = havokWorld->world;
-                    if (world->isBodyValid(hit.hitBody.bodyId))
+                    if (world->isBodyValid(hit.hitBody.m_bodyId))
                     {
                         const unsigned int material = bhkUtilFunctions::GetMaterialForShape(
-                            world->getBody(hit.hitBody.bodyId).shape, hit.hitBody.shapeKey);
+                            world->getBody(hit.hitBody.m_bodyId).shape, hit.hitBody.m_shapeKey);
                         aMaterialID = bhkUtilFunctions::AddTagForMaterial(pMaterialProperties, material);
                     }
 

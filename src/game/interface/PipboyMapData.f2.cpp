@@ -483,15 +483,15 @@ void PipboyMapData::UpdateMarkerPosition(PipboyObject& marker, const NiPoint3& p
 
 // @f4 0x140c27de0
 namespace ns_PipboyMapData_UpdateMapExtents {
-struct CRITICAL_SECTION {
-    void* debugInfo;
+struct BSCriticalSection {
+    void* CriticalSection_DebugInfo;
     long lockCount, recursionCount;
-    void* owningThread;
-    void* semaphore;
-    unsigned __int64 spinCount;
+    void* CriticalSection_OwningThread;
+    void* CriticalSection_LockSemaphore;
+    unsigned __int64 CriticalSection_SpinCount;
 };
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(BSCriticalSection*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalSection*);
 
 struct PipboyFloat {
     virtual ~PipboyFloat();
@@ -554,11 +554,11 @@ struct PipboyMembers {
 };
 struct PipboyDataGroup {
     void* groupState[12];
-    CRITICAL_SECTION lock;
+    BSCriticalSection lock;
 };
 struct BSCriticalSectionGuard {
-    CRITICAL_SECTION* section;
-    explicit BSCriticalSectionGuard(CRITICAL_SECTION& s) : section(&s) { EnterCriticalSection(section); }
+    BSCriticalSection* section;
+    explicit BSCriticalSectionGuard(BSCriticalSection& s) : section(&s) { EnterCriticalSection(section); }
     ~BSCriticalSectionGuard() { if (section) LeaveCriticalSection(section); }
 };
 struct MapPoint {
@@ -867,11 +867,11 @@ extern float BSPrecisionTimer_fFrequencyMS;
 // BSPrecisionTimer::GetTimer
 extern __int64 BSPrecisionTimer_GetTimer();
 
-class LocalBSPrecisionTimer
+class BSPrecisionTimer
 {
 public:
-    __int64 iStart;
-    __int64 iDelay;
+    __int64 iStartTime;
+    __int64 iTargetTime;
 };
 
 
@@ -929,7 +929,7 @@ public:
 
     PipboyThrottleManager* rManager;
     bool LastCleanValue;
-    LocalBSPrecisionTimer LastUpdateTimer;
+    BSPrecisionTimer LastUpdateTimer;
     float DelayMs;
     BoolPredicate Predicate;
 };
@@ -937,10 +937,10 @@ public:
 class TimerHelper
 {
 public:
-    static void Start(LocalBSPrecisionTimer& t, float fDelay)
+    static void Start(BSPrecisionTimer& t, float fDelay)
     {
-        t.iStart = BSPrecisionTimer_GetTimer();
-        t.iDelay = (__int64)(BSPrecisionTimer_fFrequencyMS * fDelay);
+        t.iStartTime = BSPrecisionTimer_GetTimer();
+        t.iTargetTime = (__int64)(BSPrecisionTimer_fFrequencyMS * fDelay);
     }
 };
 
@@ -948,7 +948,7 @@ void PipboyPrimitiveThrottledValueBool::PipboyPrimitiveThrottledValue_unsigned_c
 {
     bool bValue;
     if (DelayMs != real_bf800000
-        && BSPrecisionTimer_GetTimer() - LastUpdateTimer.iStart > LastUpdateTimer.iDelay
+        && BSPrecisionTimer_GetTimer() - LastUpdateTimer.iStartTime > LastUpdateTimer.iTargetTime
         && LastCleanValue != Value) {
         LastCleanValue = Value;
         TimerHelper::Start(LastUpdateTimer, DelayMs);
@@ -1046,11 +1046,11 @@ extern float BSPrecisionTimer_fFrequencyMS;
 // BSPrecisionTimer::GetTimer
 extern __int64 BSPrecisionTimer_GetTimer();
 
-class LocalBSPrecisionTimer
+class BSPrecisionTimer
 {
 public:
-    __int64 iStart;
-    __int64 iDelay;
+    __int64 iStartTime;
+    __int64 iTargetTime;
 };
 
 
@@ -1108,7 +1108,7 @@ public:
 
     PipboyThrottleManager* rManager;
     bool LastCleanValue;
-    LocalBSPrecisionTimer LastUpdateTimer;
+    BSPrecisionTimer LastUpdateTimer;
     float DelayMs;
     BoolPredicate Predicate;
 };
@@ -1116,10 +1116,10 @@ public:
 class TimerHelper
 {
 public:
-    static void Start(LocalBSPrecisionTimer& t, float fDelay)
+    static void Start(BSPrecisionTimer& t, float fDelay)
     {
-        t.iStart = BSPrecisionTimer_GetTimer();
-        t.iDelay = (__int64)(BSPrecisionTimer_fFrequencyMS * fDelay);
+        t.iStartTime = BSPrecisionTimer_GetTimer();
+        t.iTargetTime = (__int64)(BSPrecisionTimer_fFrequencyMS * fDelay);
     }
 };
 
@@ -1127,7 +1127,7 @@ void PipboyPrimitiveThrottledValueBool::PipboyPrimitiveThrottledValue_bool_Updat
 {
     bool bValue;
     if (DelayMs != real_bf800000
-        && BSPrecisionTimer_GetTimer() - LastUpdateTimer.iStart > LastUpdateTimer.iDelay
+        && BSPrecisionTimer_GetTimer() - LastUpdateTimer.iStartTime > LastUpdateTimer.iTargetTime
         && LastCleanValue != Value) {
         LastCleanValue = Value;
         TimerHelper::Start(LastUpdateTimer, DelayMs);

@@ -7,44 +7,44 @@
 
 // @f4 0x141bfbc10
 namespace ns_NiIntersector_ctor {
-struct Object;
+struct NiIntersector;
 
-struct Object
+struct NiIntersector
 {
     void* m0; // +0x0
-    float m8; // +0x8
-    float mc; // +0xc
-    float m10; // +0x10
-    float m14; // +0x14
-    int m18; // +0x18
-    int m1c; // +0x1c
-    int m20; // +0x20
-    int m24; // +0x24
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
+    float m_fMaxTime; // +0x8
+    float m_fDerivativeTimeStep; // +0xc
+    float m_fInvDerivativeTimeStep; // +0x10
+    float m_fPseudodistanceThreshold; // +0x14
+    int m_iMaxIterations; // +0x18
+    int m_eIntersectionType; // +0x1c
+    int m_fContactTime; // +0x20
+    int m_kContactPoint_x; // +0x24
+    int m_kContactPoint_y; // +0x28
+    int m_kContactPoint_z; // +0x2c
+    int m_kContactNormal_x; // +0x30
+    int m_kContactNormal_y; // +0x34
+    int m_kContactNormal_z; // +0x38
 };
 
 extern unsigned char NiIntersector_vftable[];
 
-Object* NiIntersector_ctor(Object* apArg1, float apArg2, float apArg3, float apArg4, int apArg5)
+NiIntersector* NiIntersector_ctor(NiIntersector* apArg1, float apArg2, float apArg3, float apArg4, int apArg5)
 {
     apArg1->m0 = NiIntersector_vftable;
-    (&apArg1->m24)[0] = 0x7f7fffff;
-    apArg1->m28 = 0x7f7fffff;
-    apArg1->m2c = 0x7f7fffff;
-    apArg1->m30 = 0x7f7fffff;
-    apArg1->m34 = 0x7f7fffff;
-    apArg1->m38 = 0x7f7fffff;
-    (&apArg1->m18)[0] = apArg5;
-    apArg1->m10 = 1.0f / apArg3;
-    apArg1->m8 = apArg2;
-    apArg1->mc = apArg3;
-    apArg1->m1c = 0;
-    apArg1->m20 = 0x7f7fffff;
-    apArg1->m14 = apArg4;
+    (&apArg1->m_kContactPoint_x)[0] = 0x7f7fffff;
+    apArg1->m_kContactPoint_y = 0x7f7fffff;
+    apArg1->m_kContactPoint_z = 0x7f7fffff;
+    apArg1->m_kContactNormal_x = 0x7f7fffff;
+    apArg1->m_kContactNormal_y = 0x7f7fffff;
+    apArg1->m_kContactNormal_z = 0x7f7fffff;
+    (&apArg1->m_iMaxIterations)[0] = apArg5;
+    apArg1->m_fInvDerivativeTimeStep = 1.0f / apArg3;
+    apArg1->m_fMaxTime = apArg2;
+    apArg1->m_fDerivativeTimeStep = apArg3;
+    apArg1->m_eIntersectionType = 0;
+    apArg1->m_fContactTime = 0x7f7fffff;
+    apArg1->m_fPseudodistanceThreshold = apArg4;
     return apArg1;
 }
 }   // namespace ns_NiIntersector_ctor
@@ -74,16 +74,16 @@ void NiIntersector_Test(__int64 self)
 
 // @f4 0x141bfbf10
 namespace ns_NiIntersector_GetIntersectionType {
-struct Object
+struct NiIntersector
 {
     uint8_t unk00[0x1C];
-    uint32_t value; // 0x1C
+    uint32_t m_eIntersectionType; // 0x1C
 };
 
 // Returns the 32-bit field at offset 0x1C.
-uint32_t NiIntersector_GetIntersectionType(const Object* object)
+uint32_t NiIntersector_GetIntersectionType(const NiIntersector* object)
 {
-    return object->value;
+    return object->m_eIntersectionType;
 }
 }   // namespace ns_NiIntersector_GetIntersectionType
 
@@ -101,23 +101,23 @@ float NiIntersector_GetContactTime(Self* self)
 
 // @f4 0x141bfbf30
 namespace ns_NiIntersector_GetContactPoint {
-struct UnkObject {
+struct NiIntersector {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t unk20;
+    uint32_t m_fContactTime;
     uint8_t unk24;
 };
 
-void* NiIntersector_GetContactPoint(UnkObject* self) {
+void* NiIntersector_GetContactPoint(NiIntersector* self) {
     return &self->unk24;
 }
 }   // namespace ns_NiIntersector_GetContactPoint
 
 // @f4 0x141bfbf40
 namespace ns_NiIntersector_GetContactNormal {
-struct UnkObject {
+struct NiIntersector {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -127,7 +127,7 @@ struct UnkObject {
     uint8_t unk30;
 };
 
-void* NiIntersector_GetContactNormal(UnkObject* self) {
+void* NiIntersector_GetContactNormal(NiIntersector* self) {
     return &self->unk30;
 }
 }   // namespace ns_NiIntersector_GetContactNormal

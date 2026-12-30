@@ -38,18 +38,18 @@ void BSSysInfoSystemUtility_Initialize(__int64 self)
 
 // @f4 0x14292cfa0
 namespace ns_BSSysInfoSystemUtility_Destroy {
-class Object {
+class BSSysInfoSystemUtility {
 public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Notify();  // slot 2
-    uint32_t state;  // 08
+    uint32_t eLanguage;  // 08
 };
 
 // Sets the state to 20 and calls slot 2.
-void BSSysInfoSystemUtility_Destroy(Object* object)
+void BSSysInfoSystemUtility_Destroy(BSSysInfoSystemUtility* object)
 {
-    object->state = 20;
+    object->eLanguage = 20;
     object->Notify();
 }
 }   // namespace ns_BSSysInfoSystemUtility_Destroy
@@ -84,16 +84,16 @@ int32_t BSSysInfoSystemUtility_GetEFIGSLanguage(int32_t value)
 
 // @f4 0x14292d050
 namespace ns_BSSysInfoSystemUtility_ctor {
-struct Object
+struct BSSysInfoSystemUtility
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int eLanguage;
 };
 extern void* BSSysInfoSystemUtility_vftable[];
 
-Object* BSSysInfoSystemUtility_ctor(Object* apThis)
+BSSysInfoSystemUtility* BSSysInfoSystemUtility_ctor(BSSysInfoSystemUtility* apThis)
 {
-	apThis->u8 = 0x14;
+	apThis->eLanguage = 0x14;
 	apThis->pVtable = BSSysInfoSystemUtility_vftable;
 	return apThis;
 }

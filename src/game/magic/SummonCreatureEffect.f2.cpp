@@ -65,14 +65,14 @@ struct NiMatrix3 {
     }
 };
 extern NiMatrix3 NiMatrix3_IDENTITY;
-struct DirectionalSource {
+struct Actor {
     char state[0xc8];
     float heading, pitch;
-    NiPoint3 position;
+    NiPoint3 data_Location;
 };
-float SummonCreatureEffect_computeDesirability(const DirectionalSource* source, const NiPoint3& sample) {
-    NiPoint3 delta = {sample.x - source->position.x, sample.y - source->position.y,
-                      sample.z - source->position.z};
+float SummonCreatureEffect_computeDesirability(const Actor* source, const NiPoint3& sample) {
+    NiPoint3 delta = {sample.x - source->data_Location.x, sample.y - source->data_Location.y,
+                      sample.z - source->data_Location.z};
     float distance = delta.length();
     float weight;
     if (distance < 250.0f) weight = distance * 0.004f;

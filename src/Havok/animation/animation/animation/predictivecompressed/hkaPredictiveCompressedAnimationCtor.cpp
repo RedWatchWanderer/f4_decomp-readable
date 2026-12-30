@@ -19,29 +19,29 @@
 
 // @f4 0x141fa3a80
 namespace ns_hkaPredictiveCompressedAnimation_ctor_hkaAnimationBinding_hkaSkeleton {
-struct Object;
-struct Object2;
+struct hkaAnimationBinding;
+struct hkaPredictiveCompressedAnimation;
 
-struct Object
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_animation; // +0x18
 };
 
-struct Object2
+struct hkaPredictiveCompressedAnimation
 {
     void* m0; // +0x0
     uint8_t pad8[0x30];
-    void* m38; // +0x38
-    int m40; // +0x40
-    unsigned int m44; // +0x44
-    void* m48; // +0x48
-    int m50; // +0x50
-    unsigned int m54; // +0x54
+    void* m_compressedData_m_data; // +0x38
+    int m_compressedData_m_size; // +0x40
+    unsigned int m_compressedData_m_capacityAndFlags; // +0x44
+    void* m_intData_m_data; // +0x48
+    int m_intData_m_size; // +0x50
+    unsigned int m_intData_m_capacityAndFlags; // +0x54
     uint8_t pad58[0x28];
-    void* m80; // +0x80
-    int m88; // +0x88
-    unsigned int m8c; // +0x8c
+    void* m_floatData_m_data; // +0x80
+    int m_floatData_m_size; // +0x88
+    unsigned int m_floatData_m_capacityAndFlags; // +0x8c
 };
 
 extern unsigned char hkaPredictiveCompressedAnimation_vftable[];
@@ -50,20 +50,20 @@ void hkaPredictiveCompressedAnimation_build(void*, void*, void*, void*);
 void hkaPredictiveCompressedAnimation_CompressionParams_dtor(void*);
 void hkaPredictiveCompressedAnimation_CompressionParams_ctor(void*);
 
-void* hkaPredictiveCompressedAnimation_ctor_hkaAnimationBinding(Object2* apArg1, Object* apArg2, void* apArg3)
+void* hkaPredictiveCompressedAnimation_ctor_hkaAnimationBinding(hkaPredictiveCompressedAnimation* apArg1, hkaAnimationBinding* apArg2, void* apArg3)
 {
     unsigned char tmp[48];
-    hkaAnimation_ctor(apArg1, apArg2->m18, apArg3);
+    hkaAnimation_ctor(apArg1, apArg2->m_animation, apArg3);
     apArg1->m0 = hkaPredictiveCompressedAnimation_vftable;
-    apArg1->m44 = 0x80000000;
-    apArg1->m38 = 0;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    apArg1->m50 = 0;
-    (&apArg1->m54)[0] = 0x80000000;
-    apArg1->m80 = 0;
-    apArg1->m88 = 0;
-    apArg1->m8c = 0x80000000;
+    apArg1->m_compressedData_m_capacityAndFlags = 0x80000000;
+    apArg1->m_compressedData_m_data = 0;
+    apArg1->m_compressedData_m_size = 0;
+    apArg1->m_intData_m_data = 0;
+    apArg1->m_intData_m_size = 0;
+    (&apArg1->m_intData_m_capacityAndFlags)[0] = 0x80000000;
+    apArg1->m_floatData_m_data = 0;
+    apArg1->m_floatData_m_size = 0;
+    apArg1->m_floatData_m_capacityAndFlags = 0x80000000;
     hkaPredictiveCompressedAnimation_CompressionParams_ctor(tmp);
     hkaPredictiveCompressedAnimation_build(apArg1, apArg2, apArg3, tmp);
     hkaPredictiveCompressedAnimation_CompressionParams_dtor(tmp);
@@ -129,17 +129,17 @@ hkaPredictiveCompressedAnimation::hkaPredictiveCompressedAnimation(const hkaAnim
 
 // @f4 0x141fa3bc0
 namespace ns_hkaPredictiveCompressedAnimation_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkaPredictiveCompressedAnimation;
 
-struct Object
+struct hkaPredictiveCompressedAnimation
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkaPredictiveCompressedAnimation_vftable[];
-void hkaPredictiveCompressedAnimation_computeMaxCompressedBytesPerFrame(Object*, int);
+void hkaPredictiveCompressedAnimation_computeMaxCompressedBytesPerFrame(hkaPredictiveCompressedAnimation*, int);
 
-void* hkaPredictiveCompressedAnimation_ctor_hkFinishLoadedObjectFlag(Object* apArg1, int apArg2)
+void* hkaPredictiveCompressedAnimation_ctor_hkFinishLoadedObjectFlag(hkaPredictiveCompressedAnimation* apArg1, int apArg2)
 {
     apArg1->m0 = hkaPredictiveCompressedAnimation_vftable;
     if (apArg2 != 0)
@@ -289,14 +289,14 @@ int hkMath_min2_int_int_hkaPredictiveCompressedAnimationCtor(int apArg1, int apA
 
 // @f4 0x141fa5ef0
 namespace ns_hkMemoryAllocator_bufAlloc_hkEnum {
-struct Object {
+struct hkMemoryAllocator {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
     virtual void* unknown018(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkEnum(Object* object, int& value)
+void* hkMemoryAllocator_bufAlloc_hkEnum(hkMemoryAllocator* object, int& value)
 {
     int scaled = value * 4;
     void* result = object->unknown018(&scaled);
@@ -1787,51 +1787,51 @@ float IndexedValueTable::hkaPredictiveCompressedAnimation_CompressionParams_getS
 
 // @f4 0x141fa7800
 namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticRotationTolerance {
-struct Element
+struct TrackCompressionParams
 {
     uint8_t unk00[4];
     float value04;
     uint8_t unk08[0x20 - 0x08];
 };
 
-struct Container
+struct CompressionParams
 {
-    Element* elements;
+    TrackCompressionParams* m_parameterPalette_m_data;
     uint8_t unk08[0x10 - 0x08];
-    int32_t* indices;
-    int32_t count;
+    int32_t* m_trackIndexToPaletteIndex_m_data;
+    int32_t m_trackIndexToPaletteIndex_m_size;
 };
 
-float hkaPredictiveCompressedAnimation_CompressionParams_getStaticRotationTolerance(Container* container, int32_t index)
+float hkaPredictiveCompressedAnimation_CompressionParams_getStaticRotationTolerance(CompressionParams* container, int32_t index)
 {
     int32_t elementIndex;
-    if (container->count > index)
-        elementIndex = container->indices[index];
+    if (container->m_trackIndexToPaletteIndex_m_size > index)
+        elementIndex = container->m_trackIndexToPaletteIndex_m_data[index];
     else
         elementIndex = 0;
 
-    return container->elements[elementIndex].value04;
+    return container->m_parameterPalette_m_data[elementIndex].value04;
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticRotationTolerance
 
 // @f4 0x141fa7840
 namespace ns_hkaPredictiveCompressedAnimation_CompressionParams_getStaticScaleTolerance {
-struct Element
+struct TrackCompressionParams
 {
     uint8_t unk00[8];
     float value;
     uint8_t unk0C[0x20 - 0x0C];
 };
 
-struct Container
+struct CompressionParams
 {
-    Element* elements;
+    TrackCompressionParams* elements;
     uint8_t unk08[0x10 - 0x08];
     int32_t* indices;
     int32_t count;
 };
 
-float hkaPredictiveCompressedAnimation_CompressionParams_getStaticScaleTolerance(Container* container, int32_t index)
+float hkaPredictiveCompressedAnimation_CompressionParams_getStaticScaleTolerance(CompressionParams* container, int32_t index)
 {
     int32_t elementIndex;
     if (container->count > index)

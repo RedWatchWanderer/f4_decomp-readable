@@ -20,9 +20,9 @@ struct CoordMatrix {
     data.resize(count);
   }
 };
-class BinaryFile {
+class FutBinaryFileC {
 public:
-  virtual ~BinaryFile();
+  virtual ~FutBinaryFileC();
   virtual void open();
   virtual void close();
   virtual void seek();
@@ -33,7 +33,7 @@ public:
   virtual bool read(void *, unsigned, unsigned);
 };
 // src: PC_PDB_2019 0x142931720
-bool readCoordData(BinaryFile &bfile, unsigned &egmKey, unsigned &egtKey,
+bool readCoordData(FutBinaryFileC &bfile, unsigned &egmKey, unsigned &egtKey,
                    unsigned &numResiduals, unsigned &detailTexture,
                    CoordMatrix &coordGs, CoordMatrix &coordGa,
                    CoordMatrix &coordTs, CoordMatrix &coordTa) {

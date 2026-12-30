@@ -294,7 +294,7 @@ ErrorCode Demand(const char *apNameText, RHandle &arResult, bool abForceReload) 
 namespace ns_BSMaterialDB_QueuedHandles_ctor {
 // BSMaterialDB::QueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2> (primary vtable at +0,
 // BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
-struct BSMaterialDB_QueuedHandles {
+struct QueuedHandles {
     const void* const* vtable;
     uint8_t unk08[0x58];
     const void* const* postFlushNotifyVtable;
@@ -312,12 +312,12 @@ extern const void* const BSQueuedResourceCollection_vftable_BSMaterialDB_IEntryD
 extern const void* const BSMaterialDB_QueuedHandles_vftable_QueuedFile[];
 extern const void* const BSMaterialDB_QueuedHandles_vftable_BSResource[];
 // base-class constructor
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSMaterialDB_QueuedHandles* collection, void* arg1, void* arg2, bool arg3);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(QueuedHandles* collection, void* arg1, void* arg2, bool arg3);
 // BSTArrayBase constructor
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSMaterialDB::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-BSMaterialDB_QueuedHandles* ConstructBSMaterialDB_QueuedHandles(BSMaterialDB_QueuedHandles* handles, void* aePriority, void* apParent)
+QueuedHandles* ConstructBSMaterialDB_QueuedHandles(QueuedHandles* handles, void* aePriority, void* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, false);
     handles->vtable = BSQueuedResourceCollection_vftable_BSMaterialDB_QueuedFile;
@@ -883,7 +883,7 @@ namespace ns_BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-struct ResourceID {
+struct ID {
     uint32_t uiFile;
     uint32_t uiExt;
     uint32_t uiDir;
@@ -900,20 +900,20 @@ void MemoryManager_UpdateInitState(void* manager, uint32_t* initFence);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 void* BSResource_DAP_Allocate(uint32_t size);
 void BSResource_DAP_Deallocate(void* memory);
-void BSResource_EntryBase_ctor_BSResourceEntryDB(ShaderEntry* entry, const ResourceID& id);
-ShaderEntry** BSResource_REntryCache_Search_BSShaderData(const ShaderEntryCache* cache, const ResourceID& id, const ShaderEntry* tombstone);
-ShaderEntry* BSResource_REntryCache_Create_BSShaderData(ShaderEntryCache* cache, const ResourceID& id);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(ShaderEntry* entry, const ID& id);
+ShaderEntry** BSResource_REntryCache_Search_BSShaderData(const ShaderEntryCache* cache, const ID& id, const ShaderEntry* tombstone);
+ShaderEntry* BSResource_REntryCache_Create_BSShaderData(ShaderEntryCache* cache, const ID& id);
 void BSResource_REntryCache_RemoveTombstones_BSShaderData(ShaderEntryCache* cache);
 
 struct ShaderEntry {
-    ResourceID id;
+    ID id;
     volatile long refCount;
     uint64_t cacheLink;
     uint64_t shaderData;
     uint64_t loadState;
     uint32_t flags;
 
-    ShaderEntry* Construct(const ResourceID& arID)
+    ShaderEntry* Construct(const ID& arID)
     {
         BSResource_EntryBase_ctor_BSResourceEntryDB(this, arID);
         shaderData = 0;
@@ -1019,10 +1019,10 @@ struct ShaderEntryCache {
     }
     void UnlockWrite() { Ctrl.Exchange(0); }
 
-    ShaderEntry* BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(const ResourceID& arID, void (&arFunctor)(const ShaderEntry&));
+    ShaderEntry* BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(const ID& arID, void (&arFunctor)(const ShaderEntry&));
 };
 
-ShaderEntry* ShaderEntryCache::BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(const ResourceID& arID, void (&arFunctor)(const ShaderEntry&))
+ShaderEntry* ShaderEntryCache::BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(const ID& arID, void (&arFunctor)(const ShaderEntry&))
 {
     ShaderEntry* pEntry = 0;
     SpinWait kWait = { 0 };
@@ -2609,7 +2609,7 @@ struct ObjectPool;
 struct ReleaseManager;
 
 // The holder's second member; only its destructor is called here.
-struct Member
+struct BSFixedString
 {
     void* unk00;
 };
@@ -2624,7 +2624,7 @@ struct ReleaseQueue
 
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(RefObject* obj);
 void BSResource_EntryQueue_Push_BSShaderData(ReleaseQueue* queue, RefObject* obj);
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void MemoryManager_UpdateInitState(ObjectPool* pool, int* state);
 void MemoryManager_Deallocate(ObjectPool* pool, void* mem, int flags);
 
@@ -2635,7 +2635,7 @@ extern int MemoryManager_Instance_uiinitFence;
 struct Holder
 {
     RefObject* obj;
-    Member member;
+    BSFixedString member;
     Holder* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_2(unsigned int flags);
 };
 

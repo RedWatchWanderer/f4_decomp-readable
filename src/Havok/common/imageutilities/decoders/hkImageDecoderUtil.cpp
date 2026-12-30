@@ -2,10 +2,10 @@
 #include "f4_common.h"
 
 // @f4 0x141fffff0
-struct Inner {
-    void* item;
-    uint32_t unk08;
-    int32_t index;
+struct hkStringBuf {
+    void* m_string_m_data;
+    uint32_t m_string_m_size;
+    int32_t m_string_m_capacityAndFlags;
 };
 
 struct Context {
@@ -13,7 +13,7 @@ struct Context {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    Inner inner;
+    hkStringBuf inner;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -57,9 +57,9 @@ extern Global hkContainerTempAllocator_s_alloc;
 
 extern "C" void hkIstream_ctor_char(Context* context, void* input);
 extern "C" Token* hkIstream_isOk(Context* context, Output* output);
-extern "C" void hkStringBuf_ctor_char(Inner* inner, void* input);
-extern "C" void hkStringBuf_lowerCase(Inner* inner);
-extern "C" int hkStringBuf_endsWith(Inner* inner, void* data);
+extern "C" void hkStringBuf_ctor_char(hkStringBuf* inner, void* input);
+extern "C" void hkStringBuf_lowerCase(hkStringBuf* inner);
+extern "C" int hkStringBuf_endsWith(hkStringBuf* inner, void* data);
 extern "C" void* hkTgaImageDecoder_load(Context* context);
 extern "C" void hkIstream_dtor(Context* context);
 
@@ -78,12 +78,12 @@ void* hkImageDecoderUtil_loadFromFile(void* input)
         if (hkStringBuf_endsWith(&context.inner, &str_tga))
             result = hkTgaImageDecoder_load(&context);
 
-        int32_t index = context.inner.index;
-        context.inner.unk08 = 0;
+        int32_t index = context.inner.m_string_m_capacityAndFlags;
+        context.inner.m_string_m_size = 0;
         if (index >= 0)
-            hkContainerTempAllocator_s_alloc.table->unk20(&hkContainerTempAllocator_s_alloc, context.inner.item, index & 0x3fffffff);
-        context.inner.item = 0;
-        context.inner.index = 0x80000000;
+            hkContainerTempAllocator_s_alloc.table->unk20(&hkContainerTempAllocator_s_alloc, context.inner.m_string_m_data, index & 0x3fffffff);
+        context.inner.m_string_m_data = 0;
+        context.inner.m_string_m_capacityAndFlags = 0x80000000;
     }
     hkIstream_dtor(&context);
     return result;

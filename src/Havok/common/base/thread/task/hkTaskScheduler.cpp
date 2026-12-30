@@ -399,23 +399,23 @@ namespace ns_hkDeallocateStack_hkTaskScheduler_TaskDepth {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hkTaskScheduler_TaskDepth(void* ptr, int n) {
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -524,7 +524,7 @@ namespace ns_hkArrayBase_hkTaskScheduler_TaskDepth_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -533,7 +533,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkTaskScheduler_TaskDepth_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkTaskScheduler_TaskDepth_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -977,9 +977,9 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418e6ff0
 namespace ns_hkTaskScheduler_TaskDepth_lessBreadthFirst {
-struct Entry { unsigned char unknown[4]; int key; };
+struct TaskDepth { unsigned char unknown[4]; int key; };
 
-bool hkTaskScheduler_TaskDepth_lessBreadthFirst(const Entry* left, const Entry* right)
+bool hkTaskScheduler_TaskDepth_lessBreadthFirst(const TaskDepth* left, const TaskDepth* right)
 {
     return left->key < right->key;
 }
@@ -987,9 +987,9 @@ bool hkTaskScheduler_TaskDepth_lessBreadthFirst(const Entry* left, const Entry* 
 
 // @f4 0x1418e7000
 namespace ns_hkTaskScheduler_TaskDepth_lessDepthFirst {
-struct Entry { unsigned char unknown[4]; int key; };
+struct TaskDepth { unsigned char unknown[4]; int key; };
 
-bool hkTaskScheduler_TaskDepth_lessDepthFirst(const Entry* left, const Entry* right)
+bool hkTaskScheduler_TaskDepth_lessDepthFirst(const TaskDepth* left, const TaskDepth* right)
 {
     return right->key < left->key;
 }

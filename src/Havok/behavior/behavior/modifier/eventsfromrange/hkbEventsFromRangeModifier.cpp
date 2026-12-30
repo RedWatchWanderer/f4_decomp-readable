@@ -124,10 +124,10 @@ hkbEventsFromRangeModifier::hkbEventsFromRangeModifier(const hkbEventsFromRangeM
 
 // @f4 0x141ed4000
 namespace ns_hkbEventsFromRangeModifier_dtor {
-struct Object;
+struct hkbEventsFromRangeModifier;
 struct Object2;
 
-struct Object
+struct hkbEventsFromRangeModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x58];
@@ -169,7 +169,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbEventsFromRangeModifier_dtor(Object* apArg1)
+void hkbEventsFromRangeModifier_dtor(hkbEventsFromRangeModifier* apArg1)
 {
     apArg1->m0 = hkbEventsFromRangeModifier_vftable;
     int value = (&apArg1->m74)[0];

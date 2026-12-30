@@ -46,14 +46,14 @@ bool BGSBipedObjectForm_lambda_4b841932_operator_call(void* context, ManagedObje
 
 // @f4 0x1401389d0
 namespace ns_BGSBipedObjectForm_ctor {
-struct Object
+struct BGSBipedObjectForm
 {
 	void** pVtable;
 	volatile unsigned int u8;
 };
 extern void* BGSBipedObjectForm_vftable[];
 
-Object* BGSBipedObjectForm_ctor(Object* apThis)
+BGSBipedObjectForm* BGSBipedObjectForm_ctor(BGSBipedObjectForm* apThis)
 {
 	apThis->pVtable = BGSBipedObjectForm_vftable;
 	apThis->u8 = 0;
@@ -80,18 +80,18 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 
 // @f4 0x140138a10
 namespace ns_BGSBipedObjectForm_InitializeDataComponent {
-struct Object
+struct BGSBipedObjectForm
 {
     void BGSBipedObjectForm_InitializeDataComponent();
 
     uint8_t unk00[0x8];
-    uint32_t value; // 0x08
+    uint32_t bipedModelData; // 0x08
 };
 
 // Sets the field at 0x8 to 0.
-void Object::BGSBipedObjectForm_InitializeDataComponent()
+void BGSBipedObjectForm::BGSBipedObjectForm_InitializeDataComponent()
 {
-    value = 0;
+    bipedModelData = 0;
 }
 }   // namespace ns_BGSBipedObjectForm_InitializeDataComponent
 

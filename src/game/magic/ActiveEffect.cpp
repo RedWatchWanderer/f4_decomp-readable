@@ -100,27 +100,27 @@ struct SoundHandle {
     uint64_t unk08;
 };
 
-struct EffectList;
-void ActiveEffectReferenceEffectController_dtor(EffectList* list) throw();
+struct ActiveEffectReferenceEffectController;
+void ActiveEffectReferenceEffectController_dtor(ActiveEffectReferenceEffectController* list) throw();
 
 // The member at 0x10, destroyed by ActiveEffectReferenceEffectController_dtor.
-struct EffectList {
-    ~EffectList() throw() { ActiveEffectReferenceEffectController_dtor(this); }
+struct ActiveEffectReferenceEffectController {
+    ~ActiveEffectReferenceEffectController() throw() { ActiveEffectReferenceEffectController_dtor(this); }
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pEffect;
     uint64_t unk10;
     uint64_t unk18;
 };
 
-struct EffectSource {
+struct MagicItem {
     bool TESForm_IsCreated() throw();
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 struct PlayerState {
@@ -241,7 +241,7 @@ struct PlayerState {
 extern PlayerState* pSaveLoadGame;
 
 struct SourceTracker {
-    void BGSCreatedObjectManager_DecrementRef(EffectSource* source) throw();
+    void BGSCreatedObjectManager_DecrementRef(MagicItem* source) throw();
 };
 
 extern SourceTracker* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
@@ -255,10 +255,10 @@ public:
     void ActiveEffect_StopHitEffects() throw();
 
     uint64_t unk08;
-    EffectList unk10;
+    ActiveEffectReferenceEffectController unk10;
     SoundHandle sound;
     NiPointer<NiRefObject> unk40;
-    EffectSource* source;
+    MagicItem* source;
     uint64_t pEffect;
     MagicTarget* pTarget;
 };
@@ -273,7 +273,7 @@ ActiveEffect::~ActiveEffect() throw()
         sound.BSSoundHandle_Stop();
         sound.BSSoundHandle_Release(true);
     }
-    if (source && source->formType == 0x30 && source->TESForm_IsCreated()) {
+    if (source && source->cFormType == 0x30 && source->TESForm_IsCreated()) {
         if (!(pSaveLoadGame && pSaveLoadGame->HasFlag1())) {
             BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->BGSCreatedObjectManager_DecrementRef(source);
         }
@@ -331,33 +331,33 @@ inline void Unknown_Visit(Unknown_Node* node, StopHitEffectsVisitor& visitor)
     }
 }
 
-class Unknown {
+class ActiveEffect {
 public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t HitEffectController_pEffect;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t PersistentSound;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    Unknown_Node* unk68;
+    uint64_t spSourceNode;
+    uint64_t pSpell;
+    uint64_t pEffect;
+    uint64_t pTarget;
+    uint64_t pSource;
+    Unknown_Node* pHitEffects;
 
     void ActiveEffect_StopHitEffects();
 };
 
 // Stops the hit effects of every item in the list at 0x68, then frees the list.
-void Unknown::ActiveEffect_StopHitEffects()
+void ActiveEffect::ActiveEffect_StopHitEffects()
 {
     StopHitEffectsVisitor visitor;
     visitor.vtable = StopHitEffectsVisitor_vftable;
-    Unknown_Visit(unk68, visitor);
-    Unknown_Node* list = unk68;
+    Unknown_Visit(pHitEffects, visitor);
+    Unknown_Node* list = pHitEffects;
     if (list) {
         if (list->next) {
             Unknown_Node* next;
@@ -372,28 +372,28 @@ void Unknown::ActiveEffect_StopHitEffects()
             } while (next);
         }
         list->item = nullptr;
-        if (unk68) {
-            Unknown_Delete(unk68);
+        if (pHitEffects) {
+            Unknown_Delete(pHitEffects);
         }
-        unk68 = nullptr;
+        pHitEffects = nullptr;
     }
 }
 }   // namespace ns_ActiveEffect_StopHitEffects
 
 // @f4 0x140c4e750
 namespace ns_ActiveEffect_CheckTargetActorsOnly {
-struct Object;
+struct CheckTargetArgs;
 
-struct Object
+struct CheckTargetArgs
 {
-	unsigned __int64 u0;
+	unsigned __int64 pTarget;
 };
 
 unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
-unsigned char ActiveEffect_CheckTargetActorsOnly(Object* apThis)
+unsigned char ActiveEffect_CheckTargetActorsOnly(CheckTargetArgs* apThis)
 {
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->pTarget;
 	if (v0)
 	{
 	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
@@ -506,22 +506,22 @@ void ActiveEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
 // @f4 0x140c4eb60
 namespace ns_ActiveEffect_GetVisualsTarget {
 // Hands out a value.  src: reasoned name
-struct Part {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void* Get() = 0;  // vtable +0x10
 };
 
 // An object with an optional part at +0x58.  src: reasoned name
-struct Owner {
+struct ActiveEffect {
     char unknown000[0x58];
-    Part* part;
+    MagicTarget* part;
 
     void* ActiveEffect_GetVisualsTarget();
 };
 
 // The part's value, or null when there is no part.
-void* Owner::ActiveEffect_GetVisualsTarget()
+void* ActiveEffect::ActiveEffect_GetVisualsTarget()
 {
     return part ? part->Get() : 0;
 }
@@ -531,31 +531,31 @@ void* Owner::ActiveEffect_GetVisualsTarget()
 namespace ns_ActiveEffect_QEffectSetting {
 // ActiveEffect_QEffectSetting: returns the pointer at +0x10 of the object held at +0x50.
 // src: reasoned (name unknown)
-struct Inner {
+struct EffectItem {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     void*    value;  // 10
 };
 
-struct Object {
+struct ActiveEffect {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t HitEffectController_pEffect;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t PersistentSound;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    Inner* inner;  // 50
+    uint64_t spSourceNode;  // 40
+    uint64_t pSpell;  // 48
+    EffectItem* pEffect;  // 50
 
     void* ActiveEffect_QEffectSetting();
 };
 
-void* Object::ActiveEffect_QEffectSetting()
+void* ActiveEffect::ActiveEffect_QEffectSetting()
 {
-    return inner->value;
+    return pEffect->value;
 }
 }   // namespace ns_ActiveEffect_QEffectSetting
 
@@ -622,7 +622,7 @@ struct Result {
     uint8_t counter;
 };
 
-struct Node {
+struct MagicTarget {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -633,13 +633,13 @@ struct Node {
     virtual Result* unk38() = 0;
 };
 
-struct Owner {
+struct ActiveEffect {
     uint8_t unk00[0x48];
-    void* unk48;
+    void* pSpell;
     uint8_t unk50[0x8];
-    Node* unk58;
+    MagicTarget* pTarget;
     uint8_t unk60[0x10];
-    void* unk70;
+    void* pDisplacementSpell;
 };
 
 struct Local {
@@ -650,14 +650,14 @@ struct Local {
 
 void BSTArray_ForEach_FindAppropriateDisplaceEffect(Result* result, Local* local);
 
-bool ActiveEffect_CheckDisplacementSpellOnTarget(Owner* owner)
+bool ActiveEffect_CheckDisplacementSpellOnTarget(ActiveEffect* owner)
 {
-    Node* node = owner->unk58;
+    MagicTarget* node = owner->pTarget;
     if (node)
     {
         Local local;
-        local.unk00 = owner->unk70;
-        local.unk08 = owner->unk48;
+        local.unk00 = owner->pDisplacementSpell;
+        local.unk08 = owner->pSpell;
         bool flag = false;
         local.unk10 = flag;
 
@@ -702,7 +702,7 @@ void ActiveEffect_Dispel(ActiveEffect *pEffect, char abForceNow) // src: PDB 1.1
 
 // @f4 0x140c4f010
 namespace ns_ActiveEffect_EvaluateActiveStatus {
-class Listener
+class MagicTarget
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -725,7 +725,7 @@ public:
     bool IsBit18() const { return (flags >> 18) & 1; }
 
     char pad08[0x50];
-    Listener* listener;   // 0x58
+    MagicTarget* listener;   // 0x58
     char pad60[0x84 - 0x60];
     uint32_t flags;                 // 0x84
     uint32_t count;                 // 0x88
@@ -954,12 +954,12 @@ struct Flags {
     void Clear(uint32_t mask) { value &= mask; }
 };
 
-struct Cls {
+struct ActiveEffect {
     uint8_t unk00[0x84];
     Flags flags;
 };
 
-extern "C" void ActiveEffect_SetLoadCasting(Cls* self, bool enable)
+extern "C" void ActiveEffect_SetLoadCasting(ActiveEffect* self, bool enable)
 {
     if (enable) {
         self->flags.Set(4);
@@ -1112,27 +1112,27 @@ void ActiveEffect::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const
 
 // @f4 0x140c4fa00
 namespace ns_ActiveEffect_FinishLoadGame {
-class Node;
+class BSTempEffect;
 
-struct Inner
+struct EffectSetting
 {
     uint8_t unk00[0x70];
-    uint32_t flags;
+    uint32_t data_iFlags;
 };
 
-struct Middle
+struct EffectItem
 {
     uint8_t unk00[0x10];
-    Inner* inner;
+    EffectSetting* pEffectSetting;
 };
 
 struct ListEntry
 {
-    Node* node;
+    BSTempEffect* node;
     ListEntry* next;
 };
 
-class Node
+class BSTempEffect
 {
 public:
     virtual void unk00();
@@ -1188,29 +1188,29 @@ public:
     virtual void unk190(void* arg);
 };
 
-struct Root
+struct ActiveEffect
 {
     uint8_t unk00[0x50];
-    Middle* middle;
+    EffectItem* pEffect;
     uint8_t unk58[0x10];
-    ListEntry* list;
+    ListEntry* pHitEffects;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-void ActiveEffect_StartSound(Root* root, void* arg);
-void ProcessLists_AddTempEffect(void* manager, Node* node);
+void ActiveEffect_StartSound(ActiveEffect* root, void* arg);
+void ProcessLists_AddTempEffect(void* manager, BSTempEffect* node);
 
-void ActiveEffect_FinishLoadGame(Root* root, void* arg)
+void ActiveEffect_FinishLoadGame(ActiveEffect* root, void* arg)
 {
-    Inner* inner = root->middle->inner;
-    uint32_t flags = inner->flags;
+    EffectSetting* inner = root->pEffect->pEffectSetting;
+    uint32_t flags = inner->data_iFlags;
     if ((uint8_t)(flags >> 0xc) & 1)
         ActiveEffect_StartSound(root, arg);
 
-    for (ListEntry* entry = root->list; entry != 0; entry = entry->next)
+    for (ListEntry* entry = root->pHitEffects; entry != 0; entry = entry->next)
     {
-        Node* node = entry->node;
+        BSTempEffect* node = entry->node;
         if (node != 0)
         {
             node->unk190(arg);
@@ -1828,7 +1828,7 @@ namespace ns_ActiveEffect_CanFinish {
 // Private stand-ins until include/ has the types.
 
 // The object at +0x48 of an active effect (its type is not named by an allowed source)
-class ActiveEffectObject048
+class MagicItem
 {
 public:
     bool MagicItem_IsPermanent() const;
@@ -1844,7 +1844,7 @@ public:
     bool CanFinish() const;
 
     unsigned char unknown008[0x40];
-    ActiveEffectObject048* pSpell;   // 048
+    MagicItem* pSpell;   // 048
     unsigned char unknown050[0x34];
     uint32_t uiFlags;                 // 084 (flags)
 };
@@ -1931,7 +1931,7 @@ void ActiveEffect::StartSound() {
 
 // @f4 0x140c50990
 namespace ns_ActiveEffect_StartHitEffects {
-class EffectHandle {
+class ActiveEffectReferenceEffectController {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1949,7 +1949,7 @@ public:
     virtual void* GetSecondary();
 };
 
-class Owner {
+class ActiveEffect {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1958,19 +1958,19 @@ public:
     virtual void* GetTarget();
 
     uint64_t unk08;
-    EffectHandle handle;
+    ActiveEffectReferenceEffectController HitEffectController;
 };
 
-bool PlayerCharacter_AllowHitEffects(Owner* owner);
-void ActiveEffectReferenceEffectController_SetTarget(EffectHandle* handle, void* target);
-void TaskQueueInterface_QueueMHEInstantiateHitEffects(void* manager, Owner* owner);
+bool PlayerCharacter_AllowHitEffects(ActiveEffect* owner);
+void ActiveEffectReferenceEffectController_SetTarget(ActiveEffectReferenceEffectController* handle, void* target);
+void TaskQueueInterface_QueueMHEInstantiateHitEffects(void* manager, ActiveEffect* owner);
 extern void* TaskQueueInterface_pInstance;
 
 // When the handle holds something and the owner is ready, rebinds the handle to the owner's target and notifies the manager.
-void ActiveEffect_StartHitEffects(Owner* owner) {
-    if (owner->handle.GetPrimary() || owner->handle.GetSecondary()) {
+void ActiveEffect_StartHitEffects(ActiveEffect* owner) {
+    if (owner->HitEffectController.GetPrimary() || owner->HitEffectController.GetSecondary()) {
         if (PlayerCharacter_AllowHitEffects(owner)) {
-            ActiveEffectReferenceEffectController_SetTarget(&owner->handle, owner->GetTarget());
+            ActiveEffectReferenceEffectController_SetTarget(&owner->HitEffectController, owner->GetTarget());
             TaskQueueInterface_QueueMHEInstantiateHitEffects(TaskQueueInterface_pInstance, owner);
         }
     }
@@ -2014,21 +2014,21 @@ extern "C" float EffectItem_GetMagnitude(void* self);
 extern "C" void ActiveEffect_Adjust(void* self, float a, uint32_t b);
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* a, void* b);
 
-struct Cls {
+struct ActiveEffect {
     void** vtbl;
     uint8_t unk08[0x30];
-    uint32_t unk38;
+    uint32_t hCaster;
     uint8_t unk3c[0x14];
-    void* unk50;
-    void* unk58;
+    void* pEffect;
+    void* pTarget;
     uint8_t unk60[0x20];
-    float unk80;
+    float fMagnitude;
 };
 
-extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(Cls* self, float a, void* r8, void* r9)
+extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(ActiveEffect* self, float a, void* r8, void* r9)
 {
-    float f = EffectItem_GetMagnitude(self->unk50);
-    self->unk80 = f;
+    float f = EffectItem_GetMagnitude(self->pEffect);
+    self->fMagnitude = f;
     if (r9 != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(r9);
         reinterpret_cast<void(*)(void*, void*)>(vtbl[1])(r9, self);
@@ -2036,7 +2036,7 @@ extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModificatio
     ActiveEffect_Adjust(self, a, 0);
     void* rdi = r8;
     if (rdi == nullptr) {
-        uint32_t v = self->unk38;
+        uint32_t v = self->hCaster;
         void* out = nullptr;
         uint32_t key = v;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&key, &out);
@@ -2052,9 +2052,9 @@ extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModificatio
         }
     }
     void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(void*, void*, void*)>(vtbl[1])(self, rdi, self->unk58);
+    reinterpret_cast<void(*)(void*, void*, void*)>(vtbl[1])(self, rdi, self->pTarget);
     void** vtbl3 = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(void*, void*)>(vtbl3[2])(self, self->unk58);
+    reinterpret_cast<void(*)(void*, void*)>(vtbl3[2])(self, self->pTarget);
 }
 }   // namespace ns_ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification
 
@@ -2408,7 +2408,7 @@ enum Unknown_Result {
 };
 
 // Collects the unique ids of the effects.  src: PC_PDB_2019 (anonymous namespace)::CollectUsedUniqueIDsFunctor
-struct Unknown_Collect {
+struct CollectUsedUniqueIDsFunctor {
     Unknown_Result operator()(const Unknown_Ptr& effect)
     {
         if (effect.pObject) {
@@ -2471,10 +2471,10 @@ public:
     }
 
     // Visits every effect until the functor stops.  src: PC_PDB_2019 0x140c512f0 (BSTArray::ForEach)
-    Unknown_Result BSTArray_ForEach_CollectUsedUniqueIDsFunctor(Unknown_Collect& functor);
+    Unknown_Result BSTArray_ForEach_CollectUsedUniqueIDsFunctor(CollectUsedUniqueIDsFunctor& functor);
 };
 
-Unknown_Result Unknown_Array::BSTArray_ForEach_CollectUsedUniqueIDsFunctor(Unknown_Collect& functor)
+Unknown_Result Unknown_Array::BSTArray_ForEach_CollectUsedUniqueIDsFunctor(CollectUsedUniqueIDsFunctor& functor)
 {
     Unknown_Result result = kContinue;
     for (auto& item : *this) {
@@ -2529,13 +2529,13 @@ struct GetterVtbl
 };
 
 // The object the getter is called on.  src: reasoned name
-struct GetterHost
+struct MagicTarget
 {
     GetterVtbl* m_pVtable;  // 0x00
 };
 
 // src: reasoned name — calls the getter and applies the argument to a live result.
-void MagicTarget_ForEachActiveEffect_FindAppropriateDisplaceEffect(GetterHost* self, void* argument)
+void MagicTarget_ForEachActiveEffect_FindAppropriateDisplaceEffect(MagicTarget* self, void* argument)
 {
     RefCounted18* result = self->m_pVtable->m_pfnGet(self);
     if (result)
@@ -3383,49 +3383,49 @@ void ActiveEffect_Finish(ActiveEffect* object)
 
 // @f4 0x140c52080
 namespace ns_ActiveEffect_FromWornEnchantment {
-struct Obj {
+struct ActiveEffect {
     char m_pad_0x0[0x84];
-    unsigned m_value;
+    unsigned uiFlags;
 };
 
-unsigned ActiveEffect_FromWornEnchantment(Obj* self) { return (self->m_value >> 8) & 1; }
+unsigned ActiveEffect_FromWornEnchantment(ActiveEffect* self) { return (self->uiFlags >> 8) & 1; }
 }   // namespace ns_ActiveEffect_FromWornEnchantment
 
 // @f4 0x140c52090
 namespace ns_MagicItem_GetEffect_int {
 // MagicItem_GetEffect_int: entry a_index of the pointer array at +0x98, or null when a_index is not below the count at +0xA8.
 // src: reasoned (name unknown)
-struct Object {
+struct MagicItem {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t ObjectTemplate_ItemA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t PreviewTransform_pTransform;  // 58
+    uint64_t SoundTagComponent;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t strFullName;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
+    uint64_t pKeywordsA;  // 88
     uint64_t unk90;  // 90
-    void**   data;  // 98
-    uint32_t capacity;  // A0
+    void**   listOfEffects_pBuffer;  // 98
+    uint32_t listOfEffects_iAllocSize;  // A0
     uint32_t unkA4;  // A4
-    uint32_t count;  // A8
+    uint32_t listOfEffects_iSize;  // A8
 
     void* MagicItem_GetEffect_int(uint32_t a_index);
 };
 
-void* Object::MagicItem_GetEffect_int(uint32_t a_index)
+void* MagicItem::MagicItem_GetEffect_int(uint32_t a_index)
 {
-    return a_index < count ? data[a_index] : 0;
+    return a_index < listOfEffects_iSize ? listOfEffects_pBuffer[a_index] : 0;
 }
 }   // namespace ns_MagicItem_GetEffect_int
 
@@ -3433,37 +3433,37 @@ void* Object::MagicItem_GetEffect_int(uint32_t a_index)
 namespace ns_MagicItem_GetEffect_uint {
 // MagicItem_GetEffect_uint: entry a_index of the pointer array at +0x98, or null when a_index is not below the count at +0xA8.
 // src: reasoned (name unknown)
-struct Object {
+struct MagicItem {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t ObjectTemplate_ItemA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t PreviewTransform_pTransform;  // 58
+    uint64_t SoundTagComponent;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t strFullName;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
+    uint64_t pKeywordsA;  // 88
     uint64_t unk90;  // 90
-    void**   data;  // 98
-    uint32_t capacity;  // A0
+    void**   listOfEffects_pBuffer;  // 98
+    uint32_t listOfEffects_iAllocSize;  // A0
     uint32_t unkA4;  // A4
-    uint32_t count;  // A8
+    uint32_t listOfEffects_iSize;  // A8
 
     void* MagicItem_GetEffect_uint(uint32_t a_index);
 };
 
-void* Object::MagicItem_GetEffect_uint(uint32_t a_index)
+void* MagicItem::MagicItem_GetEffect_uint(uint32_t a_index)
 {
-    return a_index < count ? data[a_index] : 0;
+    return a_index < listOfEffects_iSize ? listOfEffects_pBuffer[a_index] : 0;
 }
 }   // namespace ns_MagicItem_GetEffect_uint
 
@@ -3482,31 +3482,31 @@ namespace ns_CollectUsedUniqueIDsFunctor_GetUnusedID {
 extern "C" void QuickSort_unsigned_short_BSScrapArrayAllocator(void* object);
 
 // A sorted table of 16-bit ids with one spare slot.  src: reasoned name
-struct HandleTable
+struct CollectUsedUniqueIDsFunctor
 {
     uint8_t m_auGap00[8];
-    uint16_t* m_pIds;       // 0x08
+    uint16_t* kUsedIDs_pBuffer;       // 0x08
     uint8_t m_auGap10[8];
-    uint32_t m_uiCount;     // 0x18
+    uint32_t kUsedIDs_iSize;     // 0x18
 };
 
 // src: reasoned name — returns the first id that the table does not contain.
-uint16_t CollectUsedUniqueIDsFunctor_GetUnusedID(HandleTable* self)
+uint16_t CollectUsedUniqueIDsFunctor_GetUnusedID(CollectUsedUniqueIDsFunctor* self)
 {
     QuickSort_unsigned_short_BSScrapArrayAllocator(self);
 
     uint16_t result = 0;
     uint16_t highest = 0;
 
-    for (uint32_t i = 0; i < self->m_uiCount; ++i)
+    for (uint32_t i = 0; i < self->kUsedIDs_iSize; ++i)
     {
         if (result != 0)
             break;
 
-        if (self->m_pIds[i] > highest + 1)
+        if (self->kUsedIDs_pBuffer[i] > highest + 1)
             result = highest + 1;
         else
-            highest = self->m_pIds[i];
+            highest = self->kUsedIDs_pBuffer[i];
     }
 
     if (result == 0 && highest < 0xffff)

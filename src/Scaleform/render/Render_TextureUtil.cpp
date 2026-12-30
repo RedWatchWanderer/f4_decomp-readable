@@ -544,7 +544,7 @@ void ConvertImageData(ImageData& dest, ImageData& src, ConvertImageDataCallback 
 
 // @f4 0x142322650
 namespace ns_Scaleform_Render_ConvertImagePlane {
-struct Image
+struct ImagePlane
 {
     uint32_t pixelBits;     // 0x00
     uint32_t height;        // 0x04
@@ -558,7 +558,7 @@ size_t Scaleform_Render_ImageData_GetFormatScanlineCount(uint32_t x, uint32_t he
 
 typedef void (*RowFunc)(unsigned char* dst, unsigned char* src, size_t bytes, void* arg1, void* arg2);
 
-void Scaleform_Render_ConvertImagePlane(Image* dest, Image* source, uint32_t x, uint32_t y,
+void Scaleform_Render_ConvertImagePlane(ImagePlane* dest, ImagePlane* source, uint32_t x, uint32_t y,
                    RowFunc func, void* pcolorMap, void* scanlineArg)
 {
     uint64_t width = Scaleform_Render_ImageData_GetFormatBitsPerPixel(x, y);

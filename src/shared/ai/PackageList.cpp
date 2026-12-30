@@ -35,16 +35,16 @@ void PackageList_dtor(void* apArg1)
 
 // @f4 0x1407253f0
 namespace ns_PackageList_HasPackage {
-struct Node
+struct PackageList
 {
-    uint64_t value;
-    Node* next;
+    uint64_t listPackages_m_item;
+    PackageList* listPackages_m_pkNext;
 };
 
-bool PackageList_HasPackage(Node* node, uint64_t value)
+bool PackageList_HasPackage(PackageList* node, uint64_t value)
 {
-    while (node != NULL && node->value != value)
-        node = node->next;
+    while (node != NULL && node->listPackages_m_item != value)
+        node = node->listPackages_m_pkNext;
     return node != NULL;
 }
 }   // namespace ns_PackageList_HasPackage
@@ -52,8 +52,8 @@ bool PackageList_HasPackage(Node* node, uint64_t value)
 // @f4 0x140725410
 namespace ns_PackageList_AddPackage {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-struct Node{void* item;Node* next;Node(void* p):item(p),next(0){}static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void PackageList_AddPackage(void*);};
-void Node::PackageList_AddPackage(void* value){if(!value)return;Node* last=this;while(last->next)last=last->next;if(last->item)last->next=new Node(value);else last->item=value;}
+struct PackageList{void* item;PackageList* next;PackageList(void* p):item(p),next(0){}static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void PackageList_AddPackage(void*);};
+void PackageList::PackageList_AddPackage(void* value){if(!value)return;PackageList* last=this;while(last->next)last=last->next;if(last->item)last->next=new PackageList(value);else last->item=value;}
 }   // namespace ns_PackageList_AddPackage
 
 // @f4 0x1407254d0
@@ -244,12 +244,12 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* heap, int32_t* state);
 
-struct ListNode {
-    ListNode* head;
-    ListNode* next;
+struct PackageList {
+    PackageList* listPackages_m_item;
+    PackageList* listPackages_m_pkNext;
 };
 
-void BSSimpleList_TESPackage_RemoveAll(ListNode* list, void* callback, void* context);
+void BSSimpleList_TESPackage_RemoveAll(PackageList* list, void* callback, void* context);
 
 static inline void HeapFree(void* p)
 {
@@ -258,23 +258,23 @@ static inline void HeapFree(void* p)
     MemoryManager_Instance_cbuffer.Deallocate(p, false);
 }
 
-void PackageList_FreePackageList(ListNode* list)
+void PackageList_FreePackageList(PackageList* list)
 {
-    if (list->next) {
-        ListNode* rest;
+    if (list->listPackages_m_pkNext) {
+        PackageList* rest;
         do {
-            ListNode* first = list->next;
-            rest = first->next;
-            first->next = 0;
-            ListNode* dead = list->next;
+            PackageList* first = list->listPackages_m_pkNext;
+            rest = first->listPackages_m_pkNext;
+            first->listPackages_m_pkNext = 0;
+            PackageList* dead = list->listPackages_m_pkNext;
             if (dead) {
                 BSSimpleList_TESPackage_RemoveAll(dead, 0, 0);
                 HeapFree(dead);
             }
-            list->next = rest;
+            list->listPackages_m_pkNext = rest;
         } while (rest);
     }
-    list->head = 0;
+    list->listPackages_m_item = 0;
 }
 }   // namespace ns_PackageList_FreePackageList
 
@@ -425,18 +425,18 @@ namespace ns_PackageList_Copy {
 extern "C" void PackageList_FreePackageList(void* self);
 extern "C" void PackageList_AddPackage(void* self, void* item);
 
-struct Node {
-    void* unk00;
-    Node* unk08;
+struct PackageList {
+    void* listPackages_m_item;
+    PackageList* listPackages_m_pkNext;
 };
 
-extern "C" void PackageList_Copy(void* self, Node* node)
+extern "C" void PackageList_Copy(void* self, PackageList* node)
 {
     PackageList_FreePackageList(self);
-    if (node->unk08 != nullptr || node->unk00 != nullptr) {
+    if (node->listPackages_m_pkNext != nullptr || node->listPackages_m_item != nullptr) {
         do {
-            PackageList_AddPackage(self, node->unk00);
-            node = node->unk08;
+            PackageList_AddPackage(self, node->listPackages_m_item);
+            node = node->listPackages_m_pkNext;
         } while (node != nullptr);
     }
 }
@@ -512,7 +512,7 @@ public:
 };
 
 // A reference's virtual functions up to slot 26 (vtable offset 0xD0), which writes its display name.
-class PackageCheckRefVirtuals26 {
+class TESForm {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -559,7 +559,7 @@ inline uint32_t PackageCheckFormID(const void* form)
 // Whether a package can be run: a missing package, a template package (procedure type 0x13), a combat override
 // package (type 4) or a quest-owned package (+0x70) is not, and the reason is written to the message, followed by
 // " on <reference name>" when a reference is given and a final ".".
-bool PackageList_GetIsValidPackage(TESPackage* package, BSString* message, PackageCheckRefVirtuals26* ref)
+bool PackageList_GetIsValidPackage(TESPackage* package, BSString* message, TESForm* ref)
 {
     if (!package) {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(message, "Package is null.", 0);

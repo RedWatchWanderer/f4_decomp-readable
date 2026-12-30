@@ -22,24 +22,24 @@ bool ImageSpaceEffectRadialBlur_IsActive()
 }
 
 // @f4 0x14289a0b0
-struct ScreenPoint {
+struct NiPoint2 {
     float x, y;
-    ScreenPoint operator+(const ScreenPoint &p) const {
-        ScreenPoint v = {x + p.x, y + p.y};
+    NiPoint2 operator+(const NiPoint2 &p) const {
+        NiPoint2 v = {x + p.x, y + p.y};
         return v;
     }
-    ScreenPoint operator*(const ScreenPoint &p) const {
-        ScreenPoint v = {x * p.x, y * p.y};
+    NiPoint2 operator*(const NiPoint2 &p) const {
+        NiPoint2 v = {x * p.x, y * p.y};
         return v;
     }
-    ScreenPoint operator-(const ScreenPoint &other) const {
-        ScreenPoint d = *this;
+    NiPoint2 operator-(const NiPoint2 &other) const {
+        NiPoint2 d = *this;
         d.x -= other.x;
         d.y -= other.y;
         return d;
     }
 };
-struct WorldSphere {
+struct NiBound {
     float x, y, z, radius;
 };
 struct ProjectionMatrix {
@@ -66,7 +66,7 @@ struct ProjectionCamera {
 };
 extern ProjectionCamera *ImageSpaceEffectRadialBlur_pWorldCamera;
 
-void ImageSpaceEffectRadialBlur_GetBoundParams(const WorldSphere &sphere, ScreenPoint &result, float &screenRadius) {
+void ImageSpaceEffectRadialBlur_GetBoundParams(const NiBound &sphere, NiPoint2 &result, float &screenRadius) {
     float x = sphere.x, y = sphere.y, z = sphere.z;
     bool behind = false;
     ProjectionMatrix matrix = ImageSpaceEffectRadialBlur_pWorldCamera->getTransform();
@@ -81,21 +81,21 @@ void ImageSpaceEffectRadialBlur_GetBoundParams(const WorldSphere &sphere, Screen
         float upper = z + sphere.radius;
         float upperW = matrix.projectRow(3, x, y, upper);
         float scale = 1.0f / upperW;
-        ScreenPoint center = {sx, 1.0f - sy};
+        NiPoint2 center = {sx, 1.0f - sy};
         float upperX = matrix.projectRow(0, x, y, upper) * scale;
         float upperY = matrix.projectRow(1, x, y, upper) * scale;
-        ScreenPoint edge = {upperX, 1.0f - upperY};
-        ScreenPoint distance = center - edge;
+        NiPoint2 edge = {upperX, 1.0f - upperY};
+        NiPoint2 distance = center - edge;
         screenRadius = sqrtf(distance.x * distance.x + distance.y * distance.y) * 0.5f;
         if (screenRadius > 0.5f)
             screenRadius = 0.5f;
     } else {
         screenRadius = 0.3f;
     }
-    ScreenPoint normalized = {sx, sy};
-    ScreenPoint halfExtent = {(view.right - view.left) * 0.5f, (view.top - view.bottom) * 0.5f};
-    ScreenPoint midpoint = {(view.left + view.right) * 0.5f, (view.top + view.bottom) * 0.5f};
-    ScreenPoint screen = normalized * halfExtent + midpoint;
+    NiPoint2 normalized = {sx, sy};
+    NiPoint2 halfExtent = {(view.right - view.left) * 0.5f, (view.top - view.bottom) * 0.5f};
+    NiPoint2 midpoint = {(view.left + view.right) * 0.5f, (view.top + view.bottom) * 0.5f};
+    NiPoint2 screen = normalized * halfExtent + midpoint;
     screen.y = 1.0f - screen.y;
     if (screen.x > 1.0f)
         screen.x = 1.0f;

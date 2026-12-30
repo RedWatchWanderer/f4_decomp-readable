@@ -402,25 +402,25 @@ struct FollowBase {
   MovementState *agent;
   char agentState[0x10];
 };
-struct FollowQuery {
+struct MovementAgentPathFollowerStandard {
   char queryHeader[0x168];
   float parameter;
   char followData[0x14];
-  unsigned mode;
+  unsigned LastPointOnPath_x;
   void *request;
   SamplePath *path;
   bool canSample() const {
-    return mode == 1 || mode == 2 || mode == 3 || mode == 4 || mode == 6 ||
-           mode == 7 || mode == 8 || mode == 13 || mode == 15 || mode == 16 ||
-           mode == 17;
+    return LastPointOnPath_x == 1 || LastPointOnPath_x == 2 || LastPointOnPath_x == 3 || LastPointOnPath_x == 4 || LastPointOnPath_x == 6 ||
+           LastPointOnPath_x == 7 || LastPointOnPath_x == 8 || LastPointOnPath_x == 13 || LastPointOnPath_x == 15 || LastPointOnPath_x == 16 ||
+           LastPointOnPath_x == 17;
   }
 };
-struct PathFollowerStandard : FollowBase, FollowQuery {};
+struct PathFollowerStandard : FollowBase, MovementAgentPathFollowerStandard {};
 void MovementUtils_ComputeTimeAndDistanceToStop(float, float, float *, float *);
 float NiPoint3_GetZAngleFromVector(const FollowVector *);
 // src: MovementAgentPathFollowerStandard virtual table and IMovementState
 // interface
-bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(FollowQuery *query, float requestedSpeed, float turn,
+bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(MovementAgentPathFollowerStandard *query, float requestedSpeed, float turn,
                    float turnSpeed, float acceleration, float limit,
                    float maxDistance, float *result) {
   bool success;
@@ -871,53 +871,53 @@ MovementAgentPathFollowerStandard::StopMoving(
 // @f4 0x142507e30
 namespace ns_MovementAgentPathFollowerStandard_StartMovingTowardsGoal {
 extern const Point3 NiPoint3_ZERO;
-struct __declspec(align(16)) PathVector {
+struct __declspec(align(16)) PathFollowerStateUpdateData {
     float x, y, z, w;
-    PathVector(const Point3& p) : x(p.x), y(p.y), z(p.z) {}
+    PathFollowerStateUpdateData(const Point3& p) : x(p.x), y(p.y), z(p.z) {}
     __m128 packed() const { return _mm_load_ps(&x); }
 };
-struct MovementPath {
+struct BSPathingSolution {
     char pathState[0xa0];
-    unsigned count;
+    unsigned CurrentPathingNodes_iSize;
     bool BSPathingSolution_FindPointOnPath(float parameter, float distance, bool forward, float* sampledParameter,
-                       PathVector* position, float scale);
+                       PathFollowerStateUpdateData* position, float scale);
 };
-struct PathRequest {
+struct BSPathingRequest {
     char requestState[0x83];
-    unsigned char flags;
-    bool isDirect() const { return (flags & 3) == 1; }
+    unsigned char Goal_Location_uiClientData;
+    bool isDirect() const { return (Goal_Location_uiClientData & 3) == 1; }
 };
 struct Endpoint;
 struct EndpointOps {
     void* baseMethods[8];
-    bool (*get)(Endpoint*, PathVector&, float&);
+    bool (*get)(Endpoint*, PathFollowerStateUpdateData&, float&);
 };
 struct Endpoint { EndpointOps* ops; };
-struct PathParameters {
+struct CheckGoalReachedFunctor {
     char state[8];
     float parameter;
 };
-struct PathFollower {
+struct MovementAgentPathFollowerStandard {
     char baseState[0x10];
-    void* agent;
+    void* pMovementState;
     char movementState[0x10];
     Endpoint endpoint;
     char queryState[0x90-0x30];
     char step[0x138-0x90];
-    PathParameters parameters;
+    CheckGoalReachedFunctor GoalReachedFunctor;
     char followState[0x1a8-0x144];
-    unsigned mode;
-    PathRequest* request;
-    MovementPath* path;
+    unsigned eState;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spPath;
     char cache[0x18];
-    void* activeStep;
+    void* pCurrentState;
     char stepState[4];
     float parameter, speed;
     char speeds[0xc];
-    bool enabled;
+    bool bNextActionNormalized;
 };
 extern bool IMovementState_IsCharacterStateGroundBased(void*);
-extern void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float(void*, const PathVector&, float, bool, float, PathParameters*, bool);
+extern void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float(void*, const PathFollowerStateUpdateData&, float, bool, float, CheckGoalReachedFunctor*, bool);
 
 static float distanceSquared(__m128 difference) {
     __m128 squares = _mm_mul_ps(difference, difference);
@@ -928,17 +928,17 @@ static float distanceSquared(__m128 difference) {
     return _mm_cvtss_f32(_mm_shuffle_ps(squares, squares, 0));
 }
 
-void MovementAgentPathFollowerStandard_StartMovingTowardsGoal(PathFollower* follower, const PathVector& position) {
+void MovementAgentPathFollowerStandard_StartMovingTowardsGoal(MovementAgentPathFollowerStandard* follower, const PathFollowerStateUpdateData& position) {
     float parameter = follower->parameter;
-    if (follower->request && follower->path && !follower->request->isDirect()) {
-        PathVector sampled(NiPoint3_ZERO), end(NiPoint3_ZERO);
+    if (follower->spRequest && follower->spPath && !follower->spRequest->isDirect()) {
+        PathFollowerStateUpdateData sampled(NiPoint3_ZERO), end(NiPoint3_ZERO);
         float tolerance = 10.f;
         float result = parameter;
-        if (follower->path->BSPathingSolution_FindPointOnPath(parameter, 10.f, false, &result, &sampled, 1.f)) {
+        if (follower->spPath->BSPathingSolution_FindPointOnPath(parameter, 10.f, false, &result, &sampled, 1.f)) {
             parameter = result;
         } else if (follower->endpoint.ops->get(&follower->endpoint, end, tolerance)) {
             float distance;
-            if (IMovementState_IsCharacterStateGroundBased(follower->agent)) {
+            if (IMovementState_IsCharacterStateGroundBased(follower->pMovementState)) {
                 __m128 delta = _mm_sub_ps(end.packed(), position.packed());
                 float y = delta.m128_f32[1];
                 float x = delta.m128_f32[0];
@@ -950,13 +950,13 @@ void MovementAgentPathFollowerStandard_StartMovingTowardsGoal(PathFollower* foll
                 parameter = 0.f;
         }
     }
-    follower->parameters.parameter = parameter;
-    float limit = float(follower->path->count - 1);
-    if (follower->request && !follower->request->isDirect())
+    follower->GoalReachedFunctor.parameter = parameter;
+    float limit = float(follower->spPath->CurrentPathingNodes_iSize - 1);
+    if (follower->spRequest && !follower->spRequest->isDirect())
         limit = follower->parameter;
-    PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float(follower->step, position, follower->speed, follower->enabled, limit, &follower->parameters, true);
-    follower->activeStep = follower->step;
-    follower->mode = 13;
+    PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float(follower->step, position, follower->speed, follower->bNextActionNormalized, limit, &follower->GoalReachedFunctor, true);
+    follower->pCurrentState = follower->step;
+    follower->eState = 13;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartMovingTowardsGoal
 
@@ -1726,18 +1726,18 @@ float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() con
 
 // @f4 0x14250aeb0
 namespace ns_MovementAgentPathFollowerStandard_ResetLastMovementEuler {
-struct Object;
-struct Object2;
+struct MovementAgentPathFollowerStandard;
+struct IMovementState;
 
-struct Object
+struct MovementAgentPathFollowerStandard
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    IMovementState* pMovementState; // +0x10
     uint8_t pad18[0x160];
-    float m178; // +0x178
+    float LastMovementEuler_z; // +0x178
 };
 
-struct Object2
+struct IMovementState
 {
     virtual void vf0();
     virtual void vf1();
@@ -1771,11 +1771,11 @@ extern float NiPoint3_ZERO_z;
 unsigned char IMovementState_RequestedMoving(void*);
 float fmodf_2(float, float);
 
-void MovementAgentPathFollowerStandard_ResetLastMovementEuler(Object* apArg1)
+void MovementAgentPathFollowerStandard_ResetLastMovementEuler(MovementAgentPathFollowerStandard* apArg1)
 {
     StackObj20 tmp;
     StackObj30 tmp2;
-    Object2* value = apArg1->m10;
+    IMovementState* value = apArg1->pMovementState;
     tmp.m0 = NiPoint3_ZERO;
     tmp.m4 = NiPoint3_ZERO_y;
     tmp.m8 = NiPoint3_ZERO_z;
@@ -1783,8 +1783,8 @@ void MovementAgentPathFollowerStandard_ResetLastMovementEuler(Object* apArg1)
     tmp2.m4 = NiPoint3_ZERO_y;
     tmp2.m8 = NiPoint3_ZERO_z;
     value->vf9(&tmp, NiPoint3_ZERO);
-    apArg1->m10->vf4(&tmp2);
-    unsigned char result3 = IMovementState_RequestedMoving(apArg1->m10);
+    apArg1->pMovementState->vf4(&tmp2);
+    unsigned char result3 = IMovementState_RequestedMoving(apArg1->pMovementState);
     float value5;
     if (result3 != 0)
     {
@@ -1794,17 +1794,17 @@ void MovementAgentPathFollowerStandard_ResetLastMovementEuler(Object* apArg1)
     {
         value5 = 0.0f;
     }
-    apArg1->m178 = value5 + tmp2.m8;
+    apArg1->LastMovementEuler_z = value5 + tmp2.m8;
     if ((value5 + tmp2.m8) > 3.1415927f)
     {
         float result4 = fmodf_2((value5 + tmp2.m8) - -3.1415927f, 6.2831855f);
-        apArg1->m178 = result4 - 3.1415927f;
+        apArg1->LastMovementEuler_z = result4 - 3.1415927f;
         return;
     }
     if ((value5 + tmp2.m8) < -3.1415927f)
     {
         float result5 = fmodf_2((value5 + tmp2.m8) - -3.1415927f, 6.2831855f);
-        apArg1->m178 = result5 + 3.1415927f;
+        apArg1->LastMovementEuler_z = result5 + 3.1415927f;
     }
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_ResetLastMovementEuler

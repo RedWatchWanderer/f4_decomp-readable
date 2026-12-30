@@ -151,26 +151,26 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BSPathingSearchRayCast {
     uint8_t unk00[0xa0];
-    void* unk_a0;
+    void* pPickData;
 };
 
-extern "C" void BSPathingSearchRayCast_CleanUpRayCasts(Cls* self)
+extern "C" void BSPathingSearchRayCast_CleanUpRayCasts(BSPathingSearchRayCast* self)
 {
-    void* ptr = self->unk_a0;
+    void* ptr = self->pPickData;
     if (ptr == nullptr) {
         return;
     }
     bhkPickData_dtor(ptr);
-    void* p = self->unk_a0;
+    void* p = self->pPickData;
     if (p != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, true);
     }
-    self->unk_a0 = nullptr;
+    self->pPickData = nullptr;
 }
 }   // namespace ns_BSPathingSearchRayCast_CleanUpRayCasts
 
@@ -353,18 +353,18 @@ extern "C" void bhkPickData_Reset(void* self);
 extern "C" void bhkPickData_SetStartEnd(void* self, void* a, void* b);
 extern "C" bool bhkWorld_PickObject(void* self, void* a);
 
-struct Cls {
+struct BSPathingSearchRayCast {
     uint8_t unk00[0x98];
-    void* unk98;
-    void* unka0;
+    void* pHavokWorld;
+    void* pPickData;
 };
 
-extern "C" bool BSPathingSearchRayCast_UnderWaterRayCast(Cls* self, void* a, void* b)
+extern "C" bool BSPathingSearchRayCast_UnderWaterRayCast(BSPathingSearchRayCast* self, void* a, void* b)
 {
-    bhkPickData_Reset(self->unka0);
-    bhkPickData_SetStartEnd(self->unka0, a, b);
-    bool result = !bhkWorld_PickObject(self->unk98, self->unka0);
-    bhkPickData_Reset(self->unka0);
+    bhkPickData_Reset(self->pPickData);
+    bhkPickData_SetStartEnd(self->pPickData, a, b);
+    bool result = !bhkWorld_PickObject(self->pHavokWorld, self->pPickData);
+    bhkPickData_Reset(self->pPickData);
     return result;
 }
 }   // namespace ns_BSPathingSearchRayCast_UnderWaterRayCast
@@ -990,23 +990,23 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_5
 
 // @f4 0x142557660
 namespace ns_BSPathingSearchRayCast_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct BSPathingSearchRayCast;
+struct BSPathingRequest;
 
-struct Object
+struct BSPathingSearchRayCast
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x2f];
     unsigned char m38; // +0x38
     uint8_t pad39[0x2f];
-    Object2* m68; // +0x68
+    BSPathingRequest* spRequest; // +0x68
 };
 
-struct Object2
+struct BSPathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -1017,13 +1017,13 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_dtor(void*);
 
-void* BSPathingSearchRayCast_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSPathingSearchRayCast_scalar_deleting_dtor(BSPathingSearchRayCast* apArg1, int apArg2)
 {
     apArg1->m0 = BSPathingSearchRayCast_vftable;
-    if (apArg1->m68 != 0)
+    if (apArg1->spRequest != 0)
     {
-        Object2* value = apArg1->m68;
-        if (_InterlockedDecrement((long*)&apArg1->m68->m8) == 0)
+        BSPathingRequest* value = apArg1->spRequest;
+        if (_InterlockedDecrement((long*)&apArg1->spRequest->uiRefCount) == 0)
         {
             value->vf0(1);
         }

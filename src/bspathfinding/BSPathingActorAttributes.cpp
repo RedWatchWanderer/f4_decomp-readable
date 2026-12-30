@@ -7,7 +7,7 @@
 #include <new>
 
 // @f4 0x142562110
-class SaveStream {
+class BSPathingStreamWrite {
 public:
     virtual void v00();
     virtual void WriteFloat(float value);
@@ -23,35 +23,35 @@ public:
     virtual void EndBlock(uint32_t flags);
 };
 
-class Saveable {
+class BSPathingLockData {
 public:
     virtual void v00();
     virtual uint32_t GetType();
     virtual void v02();
     virtual void v03();
     virtual void v04();
-    virtual void Save(SaveStream* stream);
+    virtual void Save(BSPathingStreamWrite* stream);
 };
 
-struct PointRecord {
-    void BSPathingActorAttributes_Write(SaveStream* stream);
+struct BSPathingActorAttributes {
+    void BSPathingActorAttributes_Write(BSPathingStreamWrite* stream);
 
-    float x;
-    float y;
-    float z;
+    float fRadius;
+    float fHeight;
+    float fFloatHeight;
     uint32_t unk0c;
-    Saveable* attachment;
-    uint32_t flags;
-    bool active;
+    BSPathingLockData* attachment;
+    uint32_t uiData;
+    bool ucTraversalFlags;
 };
 
 // Writes the record to the stream.
-void PointRecord::BSPathingActorAttributes_Write(SaveStream* stream) {
-    stream->WriteFloat(x);
-    stream->WriteFloat(y);
-    stream->WriteFloat(z);
-    stream->WriteUInt32(flags);
-    stream->WriteBool(active);
+void BSPathingActorAttributes::BSPathingActorAttributes_Write(BSPathingStreamWrite* stream) {
+    stream->WriteFloat(fRadius);
+    stream->WriteFloat(fHeight);
+    stream->WriteFloat(fFloatHeight);
+    stream->WriteUInt32(uiData);
+    stream->WriteBool(ucTraversalFlags);
     if (attachment) {
         uint32_t type = attachment->GetType();
         stream->WriteUInt32(type);

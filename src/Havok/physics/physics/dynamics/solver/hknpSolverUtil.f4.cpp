@@ -199,7 +199,7 @@ public:
         const hknpIdxRange& motionEntryA, const hknpIdxRange& motionEntryB);
 };
 
-struct hknpSolverManager
+struct hknpModifierManager
 {
     hkUint64 m_unk000;
     hkUint64 m_unk008;
@@ -408,7 +408,7 @@ struct hkIntSpaceUtil
 class hknpWorld
 {
 public:
-    __forceinline hknpSolverManager* getSolverManager()
+    __forceinline hknpModifierManager* getSolverManager()
     {
         hknpWriteAccess access(m_threadSafetyCheck);
         return m_solverManager;
@@ -468,7 +468,7 @@ public:
     hkUint64 m_unk138;
     hkUint64 m_unk140;
     hkUint64 m_unk148;
-    hknpSolverManager* m_solverManager;
+    hknpModifierManager* m_solverManager;
     hkUint64 m_unk158;
     hkUint64 m_unk160;
     hkUint64 m_unk168;
@@ -720,7 +720,7 @@ void hknpSolverUtil::solveSt(hknpSimulationContext& simulationContext, hknpSimul
 {
     hknpWorld* world = tl.m_world;
     const hknpSolverInfo& solverInfo = world->m_solverInfo;
-    hknpSolverManager* solverManager = world->getSolverManager();
+    hknpModifierManager* solverManager = world->getSolverManager();
     // Q14: the solver table address as its own local (the original computes it once, before the timer)
     hknpConstraintSolver** solvers = solverManager->m_solvers;
     hkMonitorStream& timerStream = hkMonitorStream::getInstance();

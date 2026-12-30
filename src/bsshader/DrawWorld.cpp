@@ -415,13 +415,13 @@ struct NiAVObjectVTable {
     void (*setAppCulled)(NiAVObject*, bool);
 };
 
-struct RotationAxis {
+struct NiMatrix3 {
     NiPoint3 direction;
     float padding;
 };
 
 struct NiTransform {
-    RotationAxis rotate[3];
+    NiMatrix3 rotate[3];
     NiPoint3 translate;
     float scale;
 };
@@ -1982,12 +1982,12 @@ void DrawWorld_ImagespaceSAO()
 
 // @f4 0x142851760
 namespace ns_DrawWorld_DrawPointLight {
-struct C { uint8_t unknown0[0x48]; uint32_t f48; };
+struct BSRenderPass { uint8_t unknown0[0x48]; uint32_t f48; };
 void BSDFLightShader_SetupPointLightGeometryStencil(void* a, void* b);
-void BSBatchRenderer_Draw(C* c);
+void BSBatchRenderer_Draw(BSRenderPass* c);
 void BSDFLightShader_SetupPointLightGeometry(void* a, void* b, uint32_t v, bool flag);
 // Swaps the pair into the target, applies the update, and releases it.
-void DrawWorld_DrawPointLight(void* a, void* b, C* c)
+void DrawWorld_DrawPointLight(void* a, void* b, BSRenderPass* c)
 {
     BSDFLightShader_SetupPointLightGeometryStencil(b, a);
     BSBatchRenderer_Draw(c);
@@ -1998,17 +1998,17 @@ void DrawWorld_DrawPointLight(void* a, void* b, C* c)
 
 // @f4 0x1428517c0
 namespace ns_DrawWorld_DrawPointLightNoStencil {
-struct Object {
+struct BSRenderPass {
     char pad00[0x48];
-    uint32_t id;  // 48
+    uint32_t uiPassEnum;  // 48
 };
 void BSDFLightShader_SetupPointLightGeometry(void* b, void* a, uint32_t id);
-void BSBatchRenderer_Draw(Object* object);
+void BSBatchRenderer_Draw(BSRenderPass* object);
 
 // Runs BSDFLightShader_SetupPointLightGeometry with the object's id, then BSBatchRenderer_Draw on the object.
-void DrawWorld_DrawPointLightNoStencil(void* a, void* b, Object* object)
+void DrawWorld_DrawPointLightNoStencil(void* a, void* b, BSRenderPass* object)
 {
-    BSDFLightShader_SetupPointLightGeometry(b, a, object->id);
+    BSDFLightShader_SetupPointLightGeometry(b, a, object->uiPassEnum);
     BSBatchRenderer_Draw(object);
 }
 }   // namespace ns_DrawWorld_DrawPointLightNoStencil
@@ -2844,13 +2844,13 @@ public:
     }
 };
 
-struct NiMatrix3Row {
+struct NiPoint4 {
     NiPoint3 v;
-    float w;
+    float v_w;
 };
 
 struct NiMatrix3 {
-    NiMatrix3Row entry[3];
+    NiPoint4 entry[3];
 };
 
 struct NiTransform {
@@ -2904,22 +2904,22 @@ namespace NVGodrays {
     void ApplyLighting(NiCamera* apCamera, PostprocessSettings* apSettings, NiColor* apColor);
 }
 
-class SkyLightingColors {
+class NiLight {
 public:
     NiColor aColors[25];
     NiColor kFogLightColor;
 };
 
-class SkyData {
+class BSShadowDirectionalLight {
 public:
     void* apSkyNodes[23];
-    SkyLightingColors* pLightingColors;
+    NiLight* spLight;
 };
 
 class ShadowSceneNode {
 public:
     void* apSceneSlots[65];
-    SkyData* pSky;
+    BSShadowDirectionalLight* pSky;
     uint64_t uiRenderFlags0;
     uint64_t uiRenderFlags1;
     uint32_t uiRenderFlags2;
@@ -3067,7 +3067,7 @@ void DrawWorld::Render_PreUI() {
     if (DrawWorld_bRenderGodrays && DrawWorld_bHasGodrays) {
         BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
         NiColorA fogLightColor;
-        static_cast<NiColor&>(fogLightColor) = BSShaderManager_St->pSky->pLightingColors->kFogLightColor;
+        static_cast<NiColor&>(fogLightColor) = BSShaderManager_St->pSky->spLight->kFogLightColor;
         NVGodrays::ApplyLighting(DrawWorld_pCamera, &DrawWorld_kGodrayPostSettings, &fogLightColor);
         BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
     }
@@ -3601,13 +3601,13 @@ extern "C" int DrawWorld_SetGodraySettings(void* src, void* src2)
 
 // @f4 0x142857ae0
 namespace ns_DrawWorld_SetSunShadowFocusTarget {
-struct Tex { char pad[0x108]; unsigned long long flags; };
-struct Slot { char pad[0x208]; Tex* bound; };
+struct BSFadeNode { char pad[0x108]; unsigned long long flags; };
+struct Slot { char pad[0x208]; BSFadeNode* bound; };
 extern Slot** DrawWorld_spFocusLight;
 extern unsigned int DrawWorld_uiMaxFocusLightCount;
 extern unsigned int DrawWorld_uiMaxFocusLightCountDialogue;
 extern unsigned int DrawWorld_uiCurrentFocusLightCount;
-bool DrawWorld_SetSunShadowFocusTarget(Tex* tex, bool alt) {
+bool DrawWorld_SetSunShadowFocusTarget(BSFadeNode* tex, bool alt) {
     if (DrawWorld_uiCurrentFocusLightCount < (alt ? DrawWorld_uiMaxFocusLightCountDialogue : DrawWorld_uiMaxFocusLightCount)) {
         Slot** slots = DrawWorld_spFocusLight;
         unsigned int i;
@@ -3617,7 +3617,7 @@ bool DrawWorld_SetSunShadowFocusTarget(Tex* tex, bool alt) {
         {
             unsigned int idx = DrawWorld_uiCurrentFocusLightCount++;
             Slot* s = slots[idx];
-            Tex* old = s->bound;
+            BSFadeNode* old = s->bound;
             if (old && old != tex) old->flags &= 0xfffffeffffffffffULL;
             s->bound = tex;
             if (tex) tex->flags |= 0x10000000000ULL;
@@ -4172,19 +4172,19 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
 extern "C" void BSTArray_ForEach_lambda_013b46da(void* a, void* b);
 
-class Manager {
+class ShadowSceneNode {
 public:
     uint8_t pad0[0x1d8];
     uint8_t data;
     uint8_t pad1d9[0x17];
-    long lockWord;
+    long DecalListLock;
 
     void ShadowSceneNode_ForEachDecal_lambda_013b46da(void* value);
 };
 
-void Manager::ShadowSceneNode_ForEachDecal_lambda_013b46da(void* value)
+void ShadowSceneNode::ShadowSceneNode_ForEachDecal_lambda_013b46da(void* value)
 {
-    long* lock = &lockWord;
+    long* lock = &DecalListLock;
     uint32_t spins = 0;
     while (_InterlockedCompareExchange(lock, 1, 0) != 0) {
         if (spins < 10000) {
@@ -4454,7 +4454,7 @@ extern Point3 NiTransform_PlayerAdjust;
 struct Node;
 struct Leaf;
 
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -4469,7 +4469,7 @@ public:
 
 struct Node {
     uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120;
-    Object** children;
+    NiAVObject** children;
     uint16_t capacity;
     uint16_t count;
 };
@@ -4479,7 +4479,7 @@ struct Leaf {
     Point3 translate;
 };
 
-int BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -4490,7 +4490,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(child, visitor);
             }
         }

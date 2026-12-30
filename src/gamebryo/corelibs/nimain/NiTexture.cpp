@@ -22,12 +22,12 @@ extern "C" void* NiRefObject_vftable;
 extern "C" void* IRendererResourceManager_pInstance;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-struct Cls_141ba4af0 {
+struct NiTexture {
     void* vtable;
     uint8_t unk08[8];
     uint8_t unk10[0x20];
-    void* unk30;
-    void* unk38;
+    void* spStream;
+    void* pRendererTexture;
 };
 
 struct RefCounted_141ba4af0 {
@@ -35,18 +35,18 @@ struct RefCounted_141ba4af0 {
     volatile long refCount;
 };
 
-extern "C" void NiTexture_dtor(Cls_141ba4af0* self)
+extern "C" void NiTexture_dtor(NiTexture* self)
 {
-    void* rdx = self->unk38;
+    void* rdx = self->pRendererTexture;
     self->vtable = &NiTexture_vftable;
     if (rdx != nullptr) {
         void* rcx = IRendererResourceManager_pInstance;
         void** vtbl = *reinterpret_cast<void***>(rcx);
         reinterpret_cast<void(*)(void*, void*)>(vtbl[0x21])(rcx, rdx);
-        self->unk38 = nullptr;
+        self->pRendererTexture = nullptr;
     }
     NiTexture_RemoveTextureFromList(self);
-    void* rcx = self->unk30;
+    void* rcx = self->spStream;
     if (rcx != nullptr) {
         RefCounted_141ba4af0* rc = reinterpret_cast<RefCounted_141ba4af0*>(rcx);
         long eax = rc->refCount;
@@ -230,18 +230,18 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t NiTexture_vftable[];
 
-struct Texture {
+struct NiTexture {
     void* vptr;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t flags;
+    uint64_t m_kName;
+    uint32_t uiFlags;
     uint32_t unk1c;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint8_t unk40;
-    uint8_t unk40_hi;
+    uint64_t m_pkPrev;
+    uint64_t m_pkNext;
+    uint64_t spStream;
+    uint64_t pRendererTexture;
+    uint8_t DesiredDegradeLevel;
+    uint8_t SavedDegradeLevel;
     uint8_t state;
 };
 
@@ -249,33 +249,33 @@ void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void NiObject_ctor(void* object);
 void BSFixedString_ctor(void* subobject);
 void BSFixedString_operator_assign(void* subobject, void* source);
-void NiTexture_AddTextureToList(Texture* texture);
+void NiTexture_AddTextureToList(NiTexture* texture);
 
-Texture* NiTexture_CreateEmpty(void* source, uint8_t flag)
+NiTexture* NiTexture_CreateEmpty(void* source, uint8_t flag)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    Texture* texture = (Texture*)((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x48, 0, false);
+    NiTexture* texture = (NiTexture*)((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x48, 0, false);
 
     if (texture) {
         NiObject_ctor(texture);
         texture->vptr = NiTexture_vftable;
-        BSFixedString_ctor(&texture->unk10);
-        texture->flags = 0x400;
-        (&texture->unk30)[0] = 0;
+        BSFixedString_ctor(&texture->m_kName);
+        texture->uiFlags = 0x400;
+        (&texture->spStream)[0] = 0;
         texture->state |= 3;
-        texture->unk38 = 0;
-        texture->unk40 = 0x0; texture->unk40_hi = 0x0;
+        texture->pRendererTexture = 0;
+        texture->DesiredDegradeLevel = 0x0; texture->SavedDegradeLevel = 0x0;
         NiTexture_AddTextureToList(texture);
     } else {
         texture = 0;
     }
 
-    BSFixedString_operator_assign(&texture->unk10, source);
+    BSFixedString_operator_assign(&texture->m_kName, source);
     texture->state &= 0xfd;
     texture->state |= (uint8_t)((flag & 1) << 1);
-    texture->flags &= 0xfffffbff;
+    texture->uiFlags &= 0xfffffbff;
     return texture;
 }
 }   // namespace ns_NiTexture_CreateEmpty
@@ -296,15 +296,15 @@ extern char BSGraphics_gRenderer;
 
 void* BSGraphics_Renderer_GetTextureDataSize(void* table, void* key);
 
-struct Object {
+struct NiTexture {
     char unk00[0x38];
-    void* key;  // 38
+    void* pRendererTexture;  // 38
 };
 
 // src: reasoned; BSGraphics_Renderer_GetTextureDataSize in the global table for the object key, or null without a key. Name unknown.
-void* NiTexture_GetMemorySize(const Object* object)
+void* NiTexture_GetMemorySize(const NiTexture* object)
 {
-    void* key = object->key;
+    void* key = object->pRendererTexture;
     if (key) {
         return BSGraphics_Renderer_GetTextureDataSize(&BSGraphics_gRenderer, key);
     }
@@ -318,15 +318,15 @@ extern char BSGraphics_gRenderer;
 
 void* BSGraphics_Renderer_GetTextureTotalSize(void* table, void* key);
 
-struct Object {
+struct NiTexture {
     char unk00[0x38];
-    void* key;  // 38
+    void* pRendererTexture;  // 38
 };
 
 // src: reasoned; BSGraphics_Renderer_GetTextureTotalSize in the global table for the object key, or null without a key. Name unknown.
-void* NiTexture_GetTotalSize(const Object* object)
+void* NiTexture_GetTotalSize(const NiTexture* object)
 {
-    void* key = object->key;
+    void* key = object->pRendererTexture;
     if (key) {
         return BSGraphics_Renderer_GetTextureTotalSize(&BSGraphics_gRenderer, key);
     }
@@ -437,10 +437,10 @@ namespace ns_NiTexture_GetDimensions_2 {
 struct RenderResource;
 struct RenderDevice;
 
-struct Texture
+struct NiTexture
 {
     uint8_t textureState[0x38];
-    RenderResource* resource;
+    RenderResource* pRendererTexture;
 };
 
 extern RenderDevice BSGraphics_gRenderer;
@@ -448,10 +448,10 @@ extern RenderDevice BSGraphics_gRenderer;
 void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_3(RenderDevice* device, RenderResource* resource,
                    uint32_t* width, uint32_t* height, uint32_t* depth, uint32_t* mipLevels);
 
-void NiTexture_GetDimensions_2(const Texture* texture, uint32_t* width, uint32_t* height,
+void NiTexture_GetDimensions_2(const NiTexture* texture, uint32_t* width, uint32_t* height,
                    uint32_t* depth, uint32_t* mipLevels)
 {
-    RenderResource* resource = texture->resource;
+    RenderResource* resource = texture->pRendererTexture;
     if (resource)
         BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_3(&BSGraphics_gRenderer, resource, width, height, depth, mipLevels);
     else
@@ -668,33 +668,33 @@ extern unsigned char NiTexture_ms_kTextureListCriticalSection[];
 extern uint64_t NiTexture_ms_pkHead;
 extern uint64_t NiTexture_ms_pkTail;
 
-struct ObservedLayout1 {
+struct NiTexture {
     uint8_t unknown0[32];
-    uint64_t field20;
-    uint64_t field28;
+    uint64_t m_pkPrev;
+    uint64_t m_pkNext;
 };
 
-void NiTexture_RemoveTextureFromList(const ObservedLayout1* typed1)
+void NiTexture_RemoveTextureFromList(const NiTexture* typed1)
 {
     EnterCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
     const uint64_t value221 = NiTexture_ms_pkHead;
     if (!(value221 != reinterpret_cast<uintptr_t>(typed1))) {
-        const uint64_t value311 = typed1->field28;
+        const uint64_t value311 = typed1->m_pkNext;
         NiTexture_ms_pkHead = value311;
     }
     const uint64_t value421 = NiTexture_ms_pkTail;
     if (!(value421 != reinterpret_cast<uintptr_t>(typed1))) {
-        const uint64_t value511 = typed1->field20;
+        const uint64_t value511 = typed1->m_pkPrev;
         NiTexture_ms_pkTail = value511;
     }
-    const uint64_t value621 = typed1->field20;
+    const uint64_t value621 = typed1->m_pkPrev;
     if (!(value621 == 0)) {
-        const uint64_t value711 = typed1->field28;
+        const uint64_t value711 = typed1->m_pkNext;
         *reinterpret_cast<uint64_t*>(value621 + 0x28) = value711;
     }
-    const uint64_t value791 = typed1->field28;
+    const uint64_t value791 = typed1->m_pkNext;
     if (!(value791 == 0)) {
-        const uint64_t value881 = typed1->field20;
+        const uint64_t value881 = typed1->m_pkPrev;
         *reinterpret_cast<uint64_t*>(value791 + 0x20) = value881;
     }
     LeaveCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));

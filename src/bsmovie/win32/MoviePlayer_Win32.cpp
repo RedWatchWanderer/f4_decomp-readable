@@ -335,7 +335,7 @@ public:
 
 extern Main* pMoviePlayer;
 
-class BinkMoviePlayer {
+class Movie {
 public:
     bool Movie_Update(bool forceContinue, bool skipClear);
 
@@ -343,12 +343,12 @@ public:
     BINK* bink;                 // 0x08
     MovieTexture* texture;    // 0x10
     uint32_t frameCount;        // 0x18
-    uint32_t skippedFrames;     // 0x1c
+    uint32_t uiNumFramesSkipped;     // 0x1c
     char pad20[0x30 - 0x20];
-    uint32_t state;             // 0x30
+    uint32_t ePlayingState;             // 0x30
 };
 
-bool BinkMoviePlayer::Movie_Update(bool forceContinue, bool skipClear) {
+bool Movie::Movie_Update(bool forceContinue, bool skipClear) {
     bool result = pMoviePlayer->quitting == false;
     if (result) {
         BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
@@ -356,11 +356,11 @@ bool BinkMoviePlayer::Movie_Update(bool forceContinue, bool skipClear) {
         if (frameReady) {
             int32_t skipped = Decompress_frame(bink, texture, true);
             if (skipped)
-                skippedFrames += skipped;
+                uiNumFramesSkipped += skipped;
             BinkNextFrame(bink);
             frameCount += skipped + 1;
         }
-        if (state == 2 || frameReady) {
+        if (ePlayingState == 2 || frameReady) {
             if (!skipClear && BSGraphics_gState_bLetterbox) {
                 NiColorA color(BSShaderManager_kFramebufferViewport, BSShaderManager_kFramebufferViewport_m_right, BSShaderManager_kFramebufferViewport_m_top, BSShaderManager_kFramebufferViewport_m_bottom);
                 BSGraphics_State_SetCameraViewPort(&BSGraphics_gState, &color, 0.0f, 1.0f);
@@ -378,7 +378,7 @@ bool BinkMoviePlayer::Movie_Update(bool forceContinue, bool skipClear) {
         }
         BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
         result = frameCount < bink->frames || forceContinue;
-        if (state != 2)
+        if (ePlayingState != 2)
             Sleep(1);
     }
     return result;
@@ -428,15 +428,15 @@ void MoviePlayer_Shutdown()
 namespace ns_MoviePlayer_GetPlayingSequence {
 extern "C" __declspec(dllimport) int __stdcall GetExitCodeThread(void* handle, uint32_t* exitCode);
 
-struct MoviePlayer_GetPlayingSequence_Struct {
+struct MoviePlayer {
     uint64_t unk00;
-    uint64_t unk08;
-    void* threadHandle;
+    uint64_t hMovieLoadingThreadHandle;
+    void* hSequenceThreadHandle;
 };
 
-extern "C" bool MoviePlayer_GetPlayingSequence(MoviePlayer_GetPlayingSequence_Struct* self)
+extern "C" bool MoviePlayer_GetPlayingSequence(MoviePlayer* self)
 {
-    void* handle = self->threadHandle;
+    void* handle = self->hSequenceThreadHandle;
     if (handle == nullptr) {
         return false;
     }
@@ -514,26 +514,26 @@ void MoviePlayer::StartSequence(char const* apString, bool abLetterBoxed, int ai
 namespace ns_MoviePlayer_WaitForSequenceToEnd {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void* handle, uint32_t milliseconds);
 
-struct MoviePlayer_WaitForSequenceToEnd_Struct {
+struct MoviePlayer {
     uint64_t unk00;
-    uint64_t unk08;
-    void* handle;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t hMovieLoadingThreadHandle;
+    void* hSequenceThreadHandle;
+    uint64_t pCurrentMovie;
+    uint64_t pPausedMovie;
+    uint64_t pThreadLoadedMovie;
     uint64_t unk30;
-    uint64_t unk38;
-    uint8_t unk40;
+    uint64_t fpThreadLoadCallback;
+    uint8_t bWaitingForSequenceToEnd;
 };
 
-extern "C" void MoviePlayer_WaitForSequenceToEnd(MoviePlayer_WaitForSequenceToEnd_Struct* self)
+extern "C" void MoviePlayer_WaitForSequenceToEnd(MoviePlayer* self)
 {
-    void* handle = self->handle;
+    void* handle = self->hSequenceThreadHandle;
     if (handle != nullptr) {
-        self->unk40 = 1;
+        self->bWaitingForSequenceToEnd = 1;
         WaitForSingleObject(handle, 0xFFFFFFFF);
-        self->handle = nullptr;
-        self->unk40 = 0;
+        self->hSequenceThreadHandle = nullptr;
+        self->bWaitingForSequenceToEnd = 0;
     }
 }
 }   // namespace ns_MoviePlayer_WaitForSequenceToEnd
@@ -634,21 +634,21 @@ extern "C" const char str_MovieLoader[];
 extern "C" void SetThreadName_ulong_char(uint32_t id, const char* name);
 extern "C" uint32_t MoviePlayer_MovieLoadingThreadWithSettings(void* param);
 
-struct Cls {
+struct MoviePlayer {
     uint8_t unk00[8];
-    void* thread;
+    void* hMovieLoadingThreadHandle;
     uint8_t unk10[0x28];
-    void* unk38;
+    void* fpThreadLoadCallback;
 };
 
-extern "C" void MoviePlayer_ThreadLoadMovieWithSettings(Cls* self, void* param, void* arg)
+extern "C" void MoviePlayer_ThreadLoadMovieWithSettings(MoviePlayer* self, void* param, void* arg)
 {
-    self->unk38 = arg;
+    self->fpThreadLoadCallback = arg;
     uint32_t threadId;
     void* h = reinterpret_cast<void*(*)(void*, size_t, void*, void*, uint32_t, uint32_t*)>(__imp_CreateThread)(nullptr, 0, &MoviePlayer_MovieLoadingThreadWithSettings, param, 4, &threadId);
-    self->thread = h;
+    self->hMovieLoadingThreadHandle = h;
     SetThreadName_ulong_char(threadId, str_MovieLoader);
-    reinterpret_cast<uint32_t(*)(void*)>(__imp_ResumeThread)(self->thread);
+    reinterpret_cast<uint32_t(*)(void*)>(__imp_ResumeThread)(self->hMovieLoadingThreadHandle);
 }
 }   // namespace ns_MoviePlayer_ThreadLoadMovieWithSettings
 
@@ -1153,35 +1153,35 @@ extern "C" __declspec(dllimport) uint32_t BinkCopyToBufferRect(void* bink, void*
 
 extern uint8_t BSGraphics_gRenderer;
 
-struct BinkHandle {
-    uint32_t unk00;
-    uint32_t height;
+struct BINK {
+    uint32_t Width;
+    uint32_t Height;
 };
 
-struct FrameState {
+struct BINKTEXTURESET {
     uint8_t unk00[0xc];
-    uint32_t frame;
+    uint32_t texture_count;
     uint8_t unk10[8];
-    uint32_t frameCount;
-    uint32_t columns;
-    uint32_t rows;
-    uint32_t partialWidth;
-    uint32_t partialHeight;
+    uint32_t total_textures;
+    uint32_t textures_across;
+    uint32_t textures_down;
+    uint32_t remnant_width;
+    uint32_t remnant_height;
     uint8_t unk2c[8];
-    uint32_t tileSize;
-    void** frames;
+    uint32_t maximum_texture_size;
+    void** d3d_textures;
 };
 
-struct BufferInfo {
-    void* data;
-    uint32_t pitch;
+struct TextureAccess {
+    void* MappedResource_pData;
+    uint32_t MappedResource_RowPitch;
 };
 
-bool BSGraphics_Renderer_MapTexture(void* context, void* frameData, uint32_t mode, BufferInfo* out);
+bool BSGraphics_Renderer_MapTexture(void* context, void* frameData, uint32_t mode, TextureAccess* out);
 void BSGraphics_Renderer_UnmapTexture(void* context, void* frameData);
 
 // src: PC_PDB_2019 0x142486970
-uint32_t Decompress_frame(BinkHandle* bink, FrameState* state, bool enable)
+uint32_t Decompress_frame(BINK* bink, BINKTEXTURESET* state, bool enable)
 {
     uint32_t flags = (enable ? 0x80000000u : 0u) | 3u;
     uint32_t skipped = 0;
@@ -1194,31 +1194,31 @@ uint32_t Decompress_frame(BinkHandle* bink, FrameState* state, bool enable)
     }
 
     uint32_t zero = 0;
-    while (state->frame < state->frameCount) {
-        BufferInfo buffer;
-        if (!BSGraphics_Renderer_MapTexture(&BSGraphics_gRenderer, state->frames[state->frame], 4, &buffer))
+    while (state->texture_count < state->total_textures) {
+        TextureAccess buffer;
+        if (!BSGraphics_Renderer_MapTexture(&BSGraphics_gRenderer, state->d3d_textures[state->texture_count], 4, &buffer))
             break;
 
-        uint32_t frame = state->frame;
-        uint32_t divisor = state->columns + (state->partialWidth != 0);
+        uint32_t frame = state->texture_count;
+        uint32_t divisor = state->textures_across + (state->remnant_width != 0);
         uint32_t row = frame / divisor;
         uint32_t column = frame - row * divisor;
-        uint32_t tile = state->tileSize;
+        uint32_t tile = state->maximum_texture_size;
         uint32_t srcX = column * tile;
         uint32_t srcY = row * tile;
-        uint32_t srcW = column >= state->columns ? state->partialWidth : tile;
-        uint32_t srcH = row < state->rows ? tile : state->partialHeight;
+        uint32_t srcW = column >= state->textures_across ? state->remnant_width : tile;
+        uint32_t srcH = row < state->textures_down ? tile : state->remnant_height;
 
-        state->frame = frame + 1;
-        bool succeeded = BinkCopyToBufferRect(bink, buffer.data, buffer.pitch, bink->height,
+        state->texture_count = frame + 1;
+        bool succeeded = BinkCopyToBufferRect(bink, buffer.MappedResource_pData, buffer.MappedResource_RowPitch, bink->Height,
                                               zero, zero, srcX, srcY, srcW, srcH, flags) != 0;
-        BSGraphics_Renderer_UnmapTexture(&BSGraphics_gRenderer, state->frames[state->frame - 1]);
+        BSGraphics_Renderer_UnmapTexture(&BSGraphics_gRenderer, state->d3d_textures[state->texture_count - 1]);
         if (!succeeded)
             continue;
         return skipped;
     }
 
-    state->frame = zero;
+    state->texture_count = zero;
     return skipped;
 }
 }   // namespace ns_Decompress_frame

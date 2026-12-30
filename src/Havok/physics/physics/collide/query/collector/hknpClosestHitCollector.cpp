@@ -21,26 +21,26 @@ struct BlockPair
     __m128 second;
 };
 
-struct Source
+struct hknpCollisionResult
 {
     BlockPair blocks;
     ExtentValue extent;
     uint32_t unk24;
-    uint32_t unk28;
-    uint16_t unk2C;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint64_t unk38;
-    uint32_t unk40;
-    uint16_t unk44;
-    uint32_t unk48;
-    uint32_t unk4C;
-    uint64_t unk50;
-    uint32_t unk58;
-    uint32_t unk5C;
+    uint32_t m_queryBodyInfo_m_bodyId;
+    uint16_t m_queryBodyInfo_m_shapeMaterialId;
+    uint32_t m_queryBodyInfo_m_shapeKey;
+    uint32_t m_queryBodyInfo_m_shapeCollisionFilterInfo;
+    uint64_t m_queryBodyInfo_m_shapeUserData;
+    uint32_t m_hitBodyInfo_m_bodyId;
+    uint16_t m_hitBodyInfo_m_shapeMaterialId;
+    uint32_t m_hitBodyInfo_m_shapeKey;
+    uint32_t m_hitBodyInfo_m_shapeCollisionFilterInfo;
+    uint64_t m_hitBodyInfo_m_shapeUserData;
+    uint32_t m_queryType;
+    uint32_t m_hitResult;
 };
 
-struct Dest
+struct hknpClosestHitCollector
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -48,40 +48,40 @@ struct Dest
     BlockPair blocks;
     ExtentValue extent;
     uint32_t unk44;
-    uint32_t unk48;
-    uint16_t unk4C;
-    uint32_t unk50;
-    uint32_t unk54;
-    uint64_t unk58;
-    uint32_t unk60;
-    uint16_t unk64;
-    uint32_t unk68;
-    uint32_t unk6C;
-    uint64_t unk70;
-    uint32_t unk78;
-    uint32_t unk7C;
-    uint8_t flag;
+    uint32_t m_hit_m_queryBodyInfo_m_bodyId;
+    uint16_t m_hit_m_queryBodyInfo_m_shapeMaterialId;
+    uint32_t m_hit_m_queryBodyInfo_m_shapeKey;
+    uint32_t m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo;
+    uint64_t m_hit_m_queryBodyInfo_m_shapeUserData;
+    uint32_t m_hit_m_hitBodyInfo_m_bodyId;
+    uint16_t m_hit_m_hitBodyInfo_m_shapeMaterialId;
+    uint32_t m_hit_m_hitBodyInfo_m_shapeKey;
+    uint32_t m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo;
+    uint64_t m_hit_m_hitBodyInfo_m_shapeUserData;
+    uint32_t m_hit_m_queryType;
+    uint32_t m_hit_m_hitResult;
+    uint8_t m_hasHit;
 };
 
-void hknpClosestHitCollector_addHit(Dest* dest, const Source* source)
+void hknpClosestHitCollector_addHit(hknpClosestHitCollector* dest, const hknpCollisionResult* source)
 {
     if (dest->extent.value > source->extent.value)
     {
         dest->blocks = source->blocks;
         dest->extent.bits = source->extent.bits;
-        dest->unk48 = source->unk28;
-        dest->unk4C = source->unk2C;
-        dest->unk50 = source->unk30;
-        dest->unk54 = source->unk34;
-        dest->unk58 = source->unk38;
-        dest->unk60 = source->unk40;
-        dest->unk64 = source->unk44;
-        dest->unk68 = source->unk48;
-        dest->unk6C = source->unk4C;
-        dest->unk70 = source->unk50;
-        dest->unk78 = source->unk58;
-        dest->unk7C = source->unk5C;
-        (&dest->flag)[0] = 1;
+        dest->m_hit_m_queryBodyInfo_m_bodyId = source->m_queryBodyInfo_m_bodyId;
+        dest->m_hit_m_queryBodyInfo_m_shapeMaterialId = source->m_queryBodyInfo_m_shapeMaterialId;
+        dest->m_hit_m_queryBodyInfo_m_shapeKey = source->m_queryBodyInfo_m_shapeKey;
+        dest->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo = source->m_queryBodyInfo_m_shapeCollisionFilterInfo;
+        dest->m_hit_m_queryBodyInfo_m_shapeUserData = source->m_queryBodyInfo_m_shapeUserData;
+        dest->m_hit_m_hitBodyInfo_m_bodyId = source->m_hitBodyInfo_m_bodyId;
+        dest->m_hit_m_hitBodyInfo_m_shapeMaterialId = source->m_hitBodyInfo_m_shapeMaterialId;
+        dest->m_hit_m_hitBodyInfo_m_shapeKey = source->m_hitBodyInfo_m_shapeKey;
+        dest->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo = source->m_hitBodyInfo_m_shapeCollisionFilterInfo;
+        dest->m_hit_m_hitBodyInfo_m_shapeUserData = source->m_hitBodyInfo_m_shapeUserData;
+        dest->m_hit_m_queryType = source->m_queryType;
+        dest->m_hit_m_hitResult = source->m_hitResult;
+        (&dest->m_hasHit)[0] = 1;
         dest->broadcast = _mm_set1_ps(source->extent.value);
     }
 }

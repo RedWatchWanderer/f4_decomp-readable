@@ -84,16 +84,16 @@ public:
     unsigned short capacity;
 };
 
-struct QuestStageData {
+struct QUEST_STAGE_DATA {
     unsigned short index;
     unsigned char flags;
-    QuestStageData() : index(0), flags(0) {}
+    QUEST_STAGE_DATA() : index(0), flags(0) {}
 };
 
 class TESQuestStage {
 public:
     unsigned char pad_0000[0x18];
-    QuestStageData data;
+    QUEST_STAGE_DATA data;
 };
 
 class TESQuestStageItem {
@@ -147,7 +147,7 @@ const char* TESQuestStageItem::GetLogEntry(const TESQuest* apOwnerQuest) const
                 while (chunk && !done) {
                     switch (static_cast<unsigned int>(chunk)) {
                     case 0x58444e49: { // INDX
-                        QuestStageData stagedata;
+                        QUEST_STAGE_DATA stagedata;
                         reader->GetChunkData(&stagedata, sizeof(stagedata));
                         if (stagedata.index == pOwningStage->data.index)
                             inStage = true;

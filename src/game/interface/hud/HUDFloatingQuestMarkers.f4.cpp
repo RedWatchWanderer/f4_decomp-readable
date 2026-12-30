@@ -783,10 +783,10 @@ private:
     const void* entry;
 };
 
-struct MarkerWorldPoint {
+struct NiPoint3 {
     float x, y, z;
 
-    MarkerWorldPoint& operator=(const MarkerWorldPoint& other) {
+    NiPoint3& operator=(const NiPoint3& other) {
         x = other.x;
         y = other.y;
         z = other.z;
@@ -794,7 +794,7 @@ struct MarkerWorldPoint {
     }
 };
 
-struct MarkerScreenPoint {
+struct NiPoint2 {
     float x, y;
 };
 
@@ -804,8 +804,8 @@ public:
     float CalculateFloatingQuestMarkerAlpha() const;
 
     uint32_t referenceHandle;
-    MarkerWorldPoint worldPosition;
-    MarkerScreenPoint screenPosition;
+    NiPoint3 worldPosition;
+    NiPoint2 screenPosition;
     float bearing;
     float distanceSquared;
     float distance;

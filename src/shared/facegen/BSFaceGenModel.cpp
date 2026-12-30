@@ -100,9 +100,9 @@ uint64_t * BSFaceGenModel_ctor(uint64_t *self)
 
 // @f4 0x14067ea90
 namespace ns_BSFaceGenModel_ctor_2 {
-struct RefCounted
+struct BSFaceGenModelMeshData
 {
-    long refCount;
+    long uiRefCount;
 };
 
 // src: RTTI
@@ -111,7 +111,7 @@ struct BSFaceGenModel
     void* vtable;
     uint32_t m_uiRefCount;
     uint32_t unk0c;
-    RefCounted* spMeshData_pPtr;
+    BSFaceGenModelMeshData* spMeshData_pPtr;
     uint32_t MeshProtect_uiLock;
 };
 
@@ -128,9 +128,9 @@ BSFaceGenModel* BSFaceGenModel_ctor_2(BSFaceGenModel* self, BSFaceGenModel* sour
     self->vtable = &BSFaceGenModel_vftable;
 
     self->spMeshData_pPtr = source->spMeshData_pPtr;
-    RefCounted* ref = source->spMeshData_pPtr;
+    BSFaceGenModelMeshData* ref = source->spMeshData_pPtr;
     if (ref)
-        _InterlockedIncrement(&ref->refCount);
+        _InterlockedIncrement(&ref->uiRefCount);
 
     self->MeshProtect_uiLock = 0;
     return self;
@@ -1071,16 +1071,16 @@ struct Inner {
     Part part;  // 20
 };
 
-struct Object {
+struct BSFaceGenModelMeshData {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t spModelRoot;  // 08
+    uint64_t spModel;  // 10
     Inner* inner;  // 18
 
     Part* BSFaceGenModelMeshData_GetTri();
 };
 
-Part* Object::BSFaceGenModelMeshData_GetTri()
+Part* BSFaceGenModelMeshData::BSFaceGenModelMeshData_GetTri()
 {
     return &inner->part;
 }
@@ -1131,13 +1131,13 @@ extern "C" uint64_t BSFaceGenModelMeshData_QMorphData(TargetStruct* self)
 
 // @f4 0x14067fd60
 namespace ns_BSFaceGenModelMeshData_QTriData {
-struct Object;
+struct BSFaceGenModelMeshData;
 struct Type1_18;
 
-struct Object
+struct BSFaceGenModelMeshData
 {
 	char pad00[0x18];
-	Type1_18* p18;
+	Type1_18* hTri;
 };
 
 struct Type1_18
@@ -1146,10 +1146,10 @@ struct Type1_18
 	unsigned __int64 u20;
 };
 
-unsigned __int64 BSFaceGenModelMeshData_QTriData(Object* apThis)
+unsigned __int64 BSFaceGenModelMeshData_QTriData(BSFaceGenModelMeshData* apThis)
 {
 
-	return apThis->p18->u20 + 0x10;
+	return apThis->hTri->u20 + 0x10;
 }
 }   // namespace ns_BSFaceGenModelMeshData_QTriData
 
@@ -1157,19 +1157,19 @@ unsigned __int64 BSFaceGenModelMeshData_QTriData(Object* apThis)
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenModelMeshData_Release {
 class MemoryManager;
 
-struct ReferencedResourceStorage {
+struct BSFaceGenModelMeshData {
     volatile long referenceCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void BSFaceGenModelMeshData_dtor(ReferencedResourceStorage* resource);
+void BSFaceGenModelMeshData_dtor(BSFaceGenModelMeshData* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ReferencedResourceStorage* resource)
+void ReleaseReferencedResourceStorage(BSFaceGenModelMeshData* resource)
 {
     if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
         BSFaceGenModelMeshData_dtor(resource);

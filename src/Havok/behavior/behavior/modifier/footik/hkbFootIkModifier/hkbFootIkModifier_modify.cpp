@@ -283,7 +283,7 @@ public:
     hkArray<hkStringPtr, hkContainerHeapAllocator> m_floatSlots;   // 0x58
 };
 
-struct hkaFootPlacementIkSolverSetup
+struct Setup
 {
     const hkaSkeleton* m_skeleton;
     short m_hipIndex;
@@ -335,7 +335,7 @@ public:
         bool m_hitSomething;
     };
 
-    hkaFootPlacementIkSolverSetup m_setup;
+    Setup m_setup;
 };
 
 class hkaPose

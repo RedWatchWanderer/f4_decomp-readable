@@ -75,22 +75,22 @@ struct Member10
 	char data[0x8];
 };
 
-struct Object
+struct TESQuestStage
 {
 	char pad00[0x10];
 	Member10 k10;
-	unsigned short u18;
-	unsigned char u1a;
+	unsigned short m_Data_usIndex;
+	unsigned char m_Data_ucFlags;
 };
-void BSTArrayHeapAllocator_ctor(Object* apThis);
+void BSTArrayHeapAllocator_ctor(TESQuestStage* apThis);
 void BSTArrayBase_ctor(void* apThis);
 
-Object* TESQuestStage_ctor(Object* apThis)
+TESQuestStage* TESQuestStage_ctor(TESQuestStage* apThis)
 {
 	BSTArrayHeapAllocator_ctor(apThis);
 	BSTArrayBase_ctor(&apThis->k10);
-	apThis->u18 = 0;
-	apThis->u1a = 0;
+	apThis->m_Data_usIndex = 0;
+	apThis->m_Data_ucFlags = 0;
 	return apThis;
 }
 }   // namespace ns_TESQuestStage_ctor
@@ -102,21 +102,21 @@ extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 
-struct Container {
+struct TESQuestStage {
     BSTArrayHeapAllocator allocator;
-    uint32_t unk10;
+    uint32_t ListStageItemsA_iSize;
     uint32_t unk14;
     BSTArrayBase base;
 };
 
-extern "C" void TESQuestStage_dtor(Container* self)
+extern "C" void TESQuestStage_dtor(TESQuestStage* self)
 {
     ClearArray_TESQuestStageItem_BSTArrayHeapAllocator(self, 1);
     if (self->allocator.data != nullptr) {
         BSTArrayHeapAllocator_Deallocate(&self->allocator);
-        self->unk10 = 0;
+        self->ListStageItemsA_iSize = 0;
     }
-    BSTArrayBase_dtor(&self->unk10);
+    BSTArrayBase_dtor(&self->ListStageItemsA_iSize);
     BSTArrayHeapAllocator_dtor(self);
 }
 }   // namespace ns_TESQuestStage_dtor
@@ -124,14 +124,14 @@ extern "C" void TESQuestStage_dtor(Container* self)
 // @f4 0x1405f8e90
 namespace ns_TESQuestStage_AddStageItem {
 // The array object: the heap block and its capacity, followed by the element count.
-struct PointerArray
+struct TESQuestStage
 {
     BSTArrayHeapAllocator storage;  // 0x00
     BSTArrayBase base;              // 0x10
 };
 
 // Appends one pointer, growing the array first when it is full.
-void TESQuestStage_AddStageItem(PointerArray* array, void* value)
+void TESQuestStage_AddStageItem(TESQuestStage* array, void* value)
 {
     const uint32_t capacity = array->storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
@@ -197,7 +197,7 @@ TESQuestStageItem* TESQuestStage::GetStageItem(unsigned char acIndex) const
 
 // @f4 0x1405f8f80
 namespace ns_TESQuestStage_Load {
-struct PluginFile
+struct TESFile
 {
     uint16_t FormatVersion() const
     {
@@ -206,28 +206,28 @@ struct PluginFile
     }
 };
 
-struct IndexRecord
+struct QUEST_STAGE_DATA
 {
     uint16_t index;
     uint8_t variation;
     uint8_t flags;
 };
 
-struct IndexedForm
+struct TESQuestStage
 {
-    void* formDispatch;
+    void* ListStageItemsA_pBuffer;
     void* formOwner;
-    uint32_t formFlags;
+    uint32_t ListStageItemsA_iSize;
     uint32_t formId;
-    IndexRecord indexRecord;
+    QUEST_STAGE_DATA indexRecord;
 
-    void TESQuestStage_Load(PluginFile* file);
+    void TESQuestStage_Load(TESFile* file);
 };
 
-uint32_t TESFile_GetTESChunk(PluginFile* file);
-bool TESFile_GetChunkData_uint(PluginFile* file, void* data, uint32_t size);
+uint32_t TESFile_GetTESChunk(TESFile* file);
+bool TESFile_GetChunkData_uint(TESFile* file, void* data, uint32_t size);
 
-void IndexedForm::TESQuestStage_Load(PluginFile* file)
+void TESQuestStage::TESQuestStage_Load(TESFile* file)
 {
     const uint32_t indexChunk = 0x58444e49; // INDX
     if (file && TESFile_GetTESChunk(file) == indexChunk)
@@ -268,8 +268,8 @@ extern "C" void TESQuestStage_InitItem(void* self, void* apOwner)
 // @f4 0x1405f9050
 namespace ns_TESQuestStage_RemoveStageItem {
 // Reference: saved FNV ReleaseObject/FindOrAdd wrapper. Target passes its copied node pointer parameter by reference.
-struct Node;struct Object {void RemoveFirstEqual_TESQuestStageItem(Node* const&);void TESQuestStage_RemoveStageItem(Node*);};
-void Object::TESQuestStage_RemoveStageItem(Node* node){RemoveFirstEqual_TESQuestStageItem(node);}
+struct Node;struct TESQuestStage {void RemoveFirstEqual_TESQuestStageItem(Node* const&);void TESQuestStage_RemoveStageItem(Node*);};
+void TESQuestStage::TESQuestStage_RemoveStageItem(Node* node){RemoveFirstEqual_TESQuestStageItem(node);}
 }   // namespace ns_TESQuestStage_RemoveStageItem
 
 // @f4 0x1405f9070
@@ -496,7 +496,7 @@ void* TESQuestStageItem::TESQuestStageItem_ctor()
 
 // @f4 0x1405f9210
 namespace ns_TESQuestStageItem_Load {
-struct Object;
+struct TESQuestStageItem;
 struct Local10;
 
 struct Member14_Object
@@ -504,10 +504,10 @@ struct Member14_Object
 	char data[0x8];
 };
 
-struct Object
+struct TESQuestStageItem
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 m_pNextQuest;
 	char pad10[0x4];
 	Member14_Object k14;
 };
@@ -522,7 +522,7 @@ unsigned int TESFile_GetTESChunk(unsigned __int64);
 void TESFile_GetChunkData_uint(unsigned __int64, void*, unsigned int);
 unsigned char TESFile_NextChunk(unsigned __int64);
 
-unsigned char TESQuestStageItem_Load(Object* apThis, unsigned __int64 auiArg1)
+unsigned char TESQuestStageItem_Load(TESQuestStageItem* apThis, unsigned __int64 auiArg1)
 {
 	Local10 kLocal10;
 	if (!auiArg1)
@@ -545,7 +545,7 @@ unsigned char TESQuestStageItem_Load(Object* apThis, unsigned __int64 auiArg1)
 	if ((unsigned int)tESChunk2 == 0x304d414e)
 	{
 	TESFile_GetChunkData_uint(auiArg1, &kLocal10, 4);
-	apThis->u8 = (unsigned __int64)kLocal10.u0;
+	apThis->m_pNextQuest = (unsigned __int64)kLocal10.u0;
 	unsigned char nextChunk2 = TESFile_NextChunk(auiArg1);
 	if (!(unsigned char)nextChunk2)
 	{
@@ -559,9 +559,9 @@ unsigned char TESQuestStageItem_Load(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x1405f92b0
 namespace ns_TESQuestStageItem_LoadLogEntry {
-struct Object;
+struct TESQuestStageItem;
 
-struct Object
+struct TESQuestStageItem
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -569,7 +569,7 @@ struct Object
 
 void BGSLocalizedStringDL_LoadChunk(void*);
 
-void TESQuestStageItem_LoadLogEntry(Object* apArg1)
+void TESQuestStageItem_LoadLogEntry(TESQuestStageItem* apArg1)
 {
     BGSLocalizedStringDL_LoadChunk(&apArg1->m10);
 }
@@ -618,20 +618,20 @@ extern "C" void TESCondition_Copy(void* aOut, const void* aIn, int aFlags);
 extern "C" void TESCondition_dtor(void* aValue);
 
 // The 8-byte value.  src: reasoned name
-struct Local
+struct TESCondition
 {
-    void* m_p0;   // 0x00
+    void* pHead;   // 0x00
 };
 
 // The object.  src: reasoned name
-struct Self
+struct TESQuestStageItem
 {
     char pad000[0x50];
 };
 
 // Assigns the value, defaulting it when absent.
 // src: reasoned name
-void TESQuestStageItem_SetConditions(Self* self, const Local* apCond)
+void TESQuestStageItem_SetConditions(TESQuestStageItem* self, const TESCondition* apCond)
 {
     if (apCond != NULL)
     {
@@ -639,7 +639,7 @@ void TESQuestStageItem_SetConditions(Self* self, const Local* apCond)
     }
     else
     {
-        Local local;
+        TESCondition local;
         TESCondition_ctor(&local);
         TESCondition_Copy(self, &local, 0);
         TESCondition_dtor(&local);
@@ -1262,13 +1262,13 @@ BSContainer::ForEachResult BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>::
 
 // @f4 0x1405fa010
 namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76 {
-struct Inner18 { char pad[0x18]; unsigned short v; };
-struct Inner14 { char pad[0x14]; unsigned int v; };
+struct TESQuestStage { char pad[0x18]; unsigned short v; };
+struct TESQuest { char pad[0x14]; unsigned int v; };
 struct Item15 { char pad[0x15]; unsigned char b; };
 
 struct Args {
-    Inner18* a;
-    Inner14* b;
+    TESQuestStage* a;
+    TESQuest* b;
     unsigned char flag;
     unsigned char arg;
 };
@@ -1381,7 +1381,7 @@ bool RemoveFirstEqual_TESQuestStageItem(PointerArray* array, void** target)
 // @f4 0x1405fa290
 namespace ns_BSStorage_Write_unsigned_char {
 // src: PDB 1.10.155
-struct BSStorageDefs_StreamBuffer
+struct StreamBuffer
 {
     char pad0[0x10];
     unsigned char* pHead;
@@ -1392,7 +1392,7 @@ struct BSStorage
 {
     void** vftable;
     unsigned int refCount;
-    BSStorageDefs_StreamBuffer* upStreamBuffer;
+    StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
 };
 
@@ -1410,7 +1410,7 @@ int BSStorage_Write_unsigned_char(BSStorage* self, unsigned char akValue)
     int result = BSStorage_PrepareStreamBuffer(self, 1u);
     if (result == 0)
     {
-        BSStorageDefs_StreamBuffer* buffer = self->upStreamBuffer;
+        StreamBuffer* buffer = self->upStreamBuffer;
         *buffer->pHead++ = akValue;
     }
     return result;
@@ -1796,7 +1796,7 @@ void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_StageItemF
 
 // @f4 0x1405fa810
 namespace ns_TESQuestStageItem_GetFailQuest {
-struct Object
+struct TESQuestStageItem
 {
     uint32_t TESQuestStageItem_GetFailQuest() const;
 
@@ -1806,7 +1806,7 @@ struct Object
 };
 
 // Returns flag bit 1.
-uint32_t Object::TESQuestStageItem_GetFailQuest() const
+uint32_t TESQuestStageItem::TESQuestStageItem_GetFailQuest() const
 {
     return flag;
 }
@@ -1847,10 +1847,10 @@ void* StageItemFinishedCallback_GetType()
 
 // @f4 0x1405fa840
 namespace ns_StageItemFinishedCallback_Load {
-struct Object;
+struct BSStorage;
 struct StageItemFinishedCallback;
 
-struct Object
+struct BSStorage
 {
     virtual void vf0();
     virtual void vf1();
@@ -1877,7 +1877,7 @@ struct StackObj40
 unsigned char REFREventCallbacks_IEventCallback_Load(void*, void*);
 int BGSNumericIDIndex_GetNumericID(void*);
 
-bool StageItemFinishedCallback_Load(StageItemFinishedCallback* apThis, Object* akStorage)
+bool StageItemFinishedCallback_Load(StageItemFinishedCallback* apThis, BSStorage* akStorage)
 {
     StackObj40 tmp;
     unsigned short tmp2;
@@ -1961,26 +1961,26 @@ void BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Remove(void* storage, uint
 
 // @f4 0x1405fa990
 namespace ns_StageItemFinishedCallback_Save {
-struct SourcePacket {
+struct StageItemFinishedCallback {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t count;
+    uint32_t uiQuestFormID;
     uint16_t shortValue;
     uint8_t byteValue;
 };
 
-struct HeaderBuffer {
+struct BGSNumericIDIndex {
     uint16_t unk00;
-    uint8_t unk02;
+    uint8_t cData3;
 };
 
-struct WriteBuffer {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t* current;
+struct StreamBuffer {
+    uint64_t Capacity;
+    uint64_t Buffer;
+    uint8_t* pHead;
 };
 
-struct StreamWriter {
+struct BSStorage {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1989,8 +1989,8 @@ struct StreamWriter {
     virtual int write(uint32_t size, void* data);
 
     uint64_t unk08Pad;
-    WriteBuffer* buffer;
-    uint8_t directWrite;
+    StreamBuffer* upStreamBuffer;
+    uint8_t UseStreamBuffer;
 };
 
 union ValueLocal {
@@ -1998,20 +1998,20 @@ union ValueLocal {
     uint8_t byteValue;
 };
 
-extern "C" bool REFREventCallbacks_IEventCallback_Save(SourcePacket* source, StreamWriter* writer);
-extern "C" void BGSNumericIDIndex_SetNumericID(HeaderBuffer* header, uint32_t count);
-extern "C" int BSStorage_PrepareStreamBuffer(StreamWriter* writer, uint32_t size);
+extern "C" bool REFREventCallbacks_IEventCallback_Save(StageItemFinishedCallback* source, BSStorage* writer);
+extern "C" void BGSNumericIDIndex_SetNumericID(BGSNumericIDIndex* header, uint32_t count);
+extern "C" int BSStorage_PrepareStreamBuffer(BSStorage* writer, uint32_t size);
 
 template <class T>
-static inline bool writeInline(StreamWriter* writer, T& value)
+static inline bool writeInline(BSStorage* writer, T& value)
 {
     const uint32_t size = (uint32_t)sizeof(T);
-    if (writer->directWrite && writer->buffer != 0) {
+    if (writer->UseStreamBuffer && writer->upStreamBuffer != 0) {
         if (BSStorage_PrepareStreamBuffer(writer, size) != 0)
             return false;
-        WriteBuffer* buffer = writer->buffer;
-        *(T*)buffer->current = value;
-        buffer->current += size;
+        StreamBuffer* buffer = writer->upStreamBuffer;
+        *(T*)buffer->pHead = value;
+        buffer->pHead += size;
     } else {
         if (writer->write(size, &value) != 0)
             return false;
@@ -2019,14 +2019,14 @@ static inline bool writeInline(StreamWriter* writer, T& value)
     return true;
 }
 
-bool StageItemFinishedCallback_Save(SourcePacket* source, StreamWriter* writer)
+bool StageItemFinishedCallback_Save(StageItemFinishedCallback* source, BSStorage* writer)
 {
     bool valid = REFREventCallbacks_IEventCallback_Save(source, writer);
-    HeaderBuffer header;
+    BGSNumericIDIndex header;
     *(uint8_t*)&header = 0;
     *(uint8_t*)((char*)&header + 1) = 0;
     *(uint8_t*)((char*)&header + 2) = 0;
-    BGSNumericIDIndex_SetNumericID(&header, source->count);
+    BGSNumericIDIndex_SetNumericID(&header, source->uiQuestFormID);
 
     if (valid) {
         if (writer->write(3, &header) != 0)

@@ -215,7 +215,7 @@ union D3D11_SRV_Head
     D3D11_SRV_Header Fields;
     unsigned __int64 Qword;
 };
-union D3D11_SRV_Body
+union D3D11_BUFFER_SRV
 {
     unsigned int Texture3D[4];   // 00
     unsigned __int64 Qword[2];   // 00
@@ -223,7 +223,7 @@ union D3D11_SRV_Body
 struct D3D11_SHADER_RESOURCE_VIEW_DESC
 {
     D3D11_SRV_Head Head;         // 00
-    D3D11_SRV_Body Body;         // 08
+    D3D11_BUFFER_SRV Body;         // 08
 };
 
 struct UnknownVtbl
@@ -575,20 +575,20 @@ void BSTextureStreamer_GetAvailableMipsFromStream(Source* source, uint32_t* firs
 void BSTextureStreamer_GetChunkUncompressedSizesFromStream(Source* source, uint32_t** sizes, uint32_t* count);
 void BSTextureStreamer_ReadMipsToTexture(Source* source, void* buffer);
 
-struct Target
+struct Texture
 {
     char pad00[0x2c];
     uint8_t levelCount;         // 0x2c
 };
 
-void BSGraphics_LoadTextureDataToArraySlice(Target* target, void* data, uint32_t size, uint32_t flags);
+void BSGraphics_LoadTextureDataToArraySlice(Texture* target, void* data, uint32_t size, uint32_t flags);
 
-struct Loader
+struct Renderer
 {
-    bool BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(Target* target, Source* source, uint32_t flags);
+    bool BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(Texture* target, Source* source, uint32_t flags);
 };
 
-bool Loader::BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(Target* target, Source* source, uint32_t flags)
+bool Renderer::BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(Texture* target, Source* source, uint32_t flags)
 {
     uint32_t first = 0;
     uint32_t last = 0;
@@ -637,7 +637,7 @@ struct StreamInfo
     }
 };
 
-struct Stream
+struct BSResourceNiBinaryStream
 {
     virtual void unk00();
     virtual void unk08();
@@ -646,20 +646,20 @@ struct Stream
     virtual void GetInfo(StreamInfo* info);
     virtual uint64_t ReadBytes(void* buffer, uint64_t size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // DDS pixel format block.
-struct DDSPixelFormat
+struct DDS_PIXELFORMAT
 {
     uint32_t size;
     uint32_t flags;
     uint32_t fourCC;
-    uint32_t bitCount;
-    uint32_t redMask;
-    uint32_t greenMask;
-    uint32_t blueMask;
-    uint32_t alphaMask;
+    uint32_t RGBBitCount;
+    uint32_t RBitMask;
+    uint32_t GBitMask;
+    uint32_t BBitMask;
+    uint32_t ABitMask;
 };
 
 // A DDS file as it sits in memory: the magic number followed by the header.
@@ -674,13 +674,13 @@ struct DDSFile
     uint32_t depth;
     uint32_t mipMapCount;
     uint32_t reserved1[11];
-    DDSPixelFormat pixelFormat;
+    DDS_PIXELFORMAT pixelFormat;
     uint32_t caps;
     uint32_t caps2;
 };
 
 // Compact texture description.
-struct TextureDesc
+struct TextureHeader
 {
     uint16_t height;
     uint16_t width;
@@ -690,23 +690,23 @@ struct TextureDesc
     uint8_t unk07;
 };
 
-struct TextureTarget
+struct Texture
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    TextureDesc desc;
+    TextureHeader desc;
 };
 
-uint8_t BSGraphics_GetDXGIFormat(const DDSPixelFormat* pixelFormat);
+uint8_t BSGraphics_GetDXGIFormat(const DDS_PIXELFORMAT* pixelFormat);
 uint8_t DirectX_IsSRGB(uint8_t format);
-void BSGraphics_Renderer_SetSRGB(TextureDesc* desc, uint8_t format);
-bool BSGraphics_LoadTextureDataToArraySlice(TextureTarget* target, const uint8_t* data, uint32_t size, uint32_t flags);
+void BSGraphics_Renderer_SetSRGB(TextureHeader* desc, uint8_t format);
+bool BSGraphics_LoadTextureDataToArraySlice(Texture* target, const uint8_t* data, uint32_t size, uint32_t flags);
 
 // Reads a whole DDS stream, checks it against the target's description and loads its pixel data.
-bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, Stream* stream, TextureTarget* target, uint32_t flags, TextureDesc* fileDesc)
+bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiBinaryStream* stream, Texture* target, uint32_t flags, TextureHeader* fileDesc)
 {
     StreamInfo info;
     stream->GetInfo(&info);
@@ -714,7 +714,7 @@ bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, Stream* strea
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     uint8_t* buffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    stream->position += stream->ReadBytes(buffer, size);
+    stream->m_uiAbsoluteCurrentPos += stream->ReadBytes(buffer, size);
 
     const DDSFile* file = (const DDSFile*)buffer;
     const bool isDX10 = (file->pixelFormat.flags & 4) && file->pixelFormat.fourCC == 0x30315844;
@@ -725,7 +725,7 @@ bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, Stream* strea
     const uint8_t format = BSGraphics_GetDXGIFormat(&file->pixelFormat);
 
     const uint32_t height = file->height;
-    TextureDesc desc;
+    TextureHeader desc;
     desc.width = (uint16_t)file->width;
     desc.format = format;
     desc.height = (uint16_t)height;
@@ -781,13 +781,13 @@ bool BSGraphics_Renderer_CanTextureDegrade(const void *unused, const void *objec
 namespace ns_BSGraphics_Renderer_SetDegradesEnabled {
 extern uint8_t BSGraphics_bEnableDegrades;
 
-struct Object
+struct Renderer
 {
     void BSGraphics_Renderer_SetDegradesEnabled(uint8_t value);
 };
 
 // Sets the global value.
-void Object::BSGraphics_Renderer_SetDegradesEnabled(uint8_t value)
+void Renderer::BSGraphics_Renderer_SetDegradesEnabled(uint8_t value)
 {
     BSGraphics_bEnableDegrades = value;
 }
@@ -1385,7 +1385,7 @@ void GetSurfaceInfo(unsigned int auiWidth, unsigned int auiHeight, DXGI_FORMAT a
 // @f4 0x141d36d00
 namespace ns_BSGraphics_FillInitData {
 // stand-in: the texture description stored with a texture archive record
-struct BSTextureHeader {
+struct TextureHeader {
     uint16_t height;
     uint16_t width;
     uint8_t mipCount;
@@ -1394,16 +1394,16 @@ struct BSTextureHeader {
 };
 
 // stand-in: same layout as D3D11_SUBRESOURCE_DATA
-struct BSTextureSubresource {
-    const void* sysMem;
-    uint32_t sysMemPitch;
-    uint32_t sysMemSlicePitch;
+struct D3D11_SUBRESOURCE_DATA {
+    const void* pSysMem;
+    uint32_t SysMemPitch;
+    uint32_t SysMemSlicePitch;
 };
 
 uint32_t BSGraphics_BitsPerPixel(uint32_t format);
 
 // fills one subresource record per face and mip level, starting at the given mip level
-void BSGraphics_FillInitData(const BSTextureHeader* header, uint32_t firstMip, const uint8_t* data, uint32_t size, BSTextureSubresource* initData)
+void BSGraphics_FillInitData(const TextureHeader* header, uint32_t firstMip, const uint8_t* data, uint32_t size, D3D11_SUBRESOURCE_DATA* initData)
 {
     uint32_t width = header->width >> firstMip;
     uint32_t height = header->height >> firstMip;
@@ -1453,9 +1453,9 @@ void BSGraphics_FillInitData(const BSTextureHeader* header, uint32_t firstMip, c
                 numRows = h;
             }
             uint32_t numBytes = rowBytes * numRows;
-            initData[index].sysMem = srcBits;
-            initData[index].sysMemPitch = rowBytes;
-            initData[index].sysMemSlicePitch = numBytes;
+            initData[index].pSysMem = srcBits;
+            initData[index].SysMemPitch = rowBytes;
+            initData[index].SysMemSlicePitch = numBytes;
             index++;
             srcBits = srcBits + numBytes <= end ? srcBits + numBytes : data;
             w >>= 1;
@@ -1494,7 +1494,7 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_64_BSGraphics(NodePool
 uint8_t BSGraphics_MakeSRGB(uint8_t flags);
 
 // Key a node is created for.
-struct NodeKey
+struct TextureHeader
 {
     uint32_t id;
     uint8_t type;      // 0x04
@@ -1502,18 +1502,18 @@ struct NodeKey
     uint8_t extra;     // 0x06
     uint8_t pending;   // 0x07
 
-    NodeKey() : id(0), type(0), flags(0), extra(0), pending(0) {}
+    TextureHeader() : id(0), type(0), flags(0), extra(0), pending(0) {}
 };
 
 // Pooled node.
-struct Node
+struct Texture
 {
-    Node* next;
-    Node* previous;   // 0x08
+    Texture* next;
+    Texture* previous;   // 0x08
     uint64_t data10;
     uint64_t data18;
     uint64_t data20;
-    NodeKey key;      // 0x28
+    TextureHeader key;      // 0x28
     uint32_t count30;
     uint32_t state;   // 0x34
     uint32_t serial;  // 0x38
@@ -1527,17 +1527,17 @@ struct Node
         };
     };
 
-    Node()
+    Texture()
         : next(0), previous(0), data10(0), data18(0), data20(0), key(), count30(0), state(0), serial(BSGraphics_gState_uiFrameCount), status(0)
     {
     }
 };
 
 // Creates a node from the pool for the key, optionally adjusting its flags.
-Node* BSGraphics_CreateTexture(const NodeKey* key, bool adjustFlags)
+Texture* BSGraphics_CreateTexture(const TextureHeader* key, bool adjustFlags)
 {
     void* memory = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_64_BSGraphics(BSGraphics_pData->owner->pool);
-    Node* node = memory ? new (memory) Node() : 0;
+    Texture* node = memory ? new (memory) Texture() : 0;
     node->state = 1;
     node->active = 0;
     node->type = key->type;

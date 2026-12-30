@@ -10,32 +10,32 @@
 
 // @f4 0x14175b850
 namespace ns_hkStringBuf_ctor_char {
-struct String
+struct hkStringBuf
 {
-    char* data;
-    uint32_t size;
-    uint32_t capacity;
+    char* m_string_m_data;
+    uint32_t m_string_m_size;
+    uint32_t m_string_m_capacityAndFlags;
     char inlineBuffer[8];
 };
 uint32_t hkString_strLen(const void*);
-void hkStringBuf_setLength(String* str, int length);
+void hkStringBuf_setLength(hkStringBuf* str, int length);
 void hkString_memCpy(char* dest, const void* source, int length);
 
-String* hkStringBuf_ctor_char(String* str, const void* source)
+hkStringBuf* hkStringBuf_ctor_char(hkStringBuf* str, const void* source)
 {
-    str->data = str->inlineBuffer;
-    str->size = 0;
-    str->capacity = 0x80000080;
+    str->m_string_m_data = str->inlineBuffer;
+    str->m_string_m_size = 0;
+    str->m_string_m_capacityAndFlags = 0x80000080;
 
     if (source != 0)
     {
         int length = hkString_strLen(source);
         hkStringBuf_setLength(str, length);
-        hkString_memCpy(str->data, source, length);
+        hkString_memCpy(str->m_string_m_data, source, length);
     }
     else
     {
-        str->size = 1;
+        str->m_string_m_size = 1;
         str->inlineBuffer[0] = 0;
     }
 
@@ -45,19 +45,19 @@ String* hkStringBuf_ctor_char(String* str, const void* source)
 
 // @f4 0x14175b8e0
 namespace ns_hkStringBuf_ctor_hkStringPtr {
-struct Node {
-    Node* link;
-    uint32_t unk08;
-    uint32_t unk0c;
+struct hkStringBuf {
+    hkStringBuf* m_string_m_data;
+    uint32_t m_string_m_size;
+    uint32_t m_string_m_capacityAndFlags;
 };
 
-void hkStringBuf_operator_assign_char(Node* self, uint64_t flags);
+void hkStringBuf_operator_assign_char(hkStringBuf* self, uint64_t flags);
 
-Node* hkStringBuf_ctor_hkStringPtr(Node* self, uint64_t* source)
+hkStringBuf* hkStringBuf_ctor_hkStringPtr(hkStringBuf* self, uint64_t* source)
 {
-    self->link = self + 1;
-    self->unk08 = 0;
-    self->unk0c = 0x80000080;
+    self->m_string_m_data = self + 1;
+    self->m_string_m_size = 0;
+    self->m_string_m_capacityAndFlags = 0x80000080;
     uint64_t flags = *source & 0xfffffffffffffffe;
     hkStringBuf_operator_assign_char(self, flags);
     return self;
@@ -66,24 +66,24 @@ Node* hkStringBuf_ctor_hkStringPtr(Node* self, uint64_t* source)
 
 // @f4 0x14175b920
 namespace ns_hkStringBuf_ctor_char_2 {
-struct StringState
+struct hkStringBuf
 {
-    char* data;
-    uint32_t refCount;
-    uint32_t capacity;
+    char* m_string_m_data;
+    uint32_t m_string_m_size;
+    uint32_t m_string_m_capacityAndFlags;
     char buffer[0x10];
 };
 
-void hkStringBuf_appendJoin(StringState* self, void* arg2, void* arg3, void* arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7);
+void hkStringBuf_appendJoin(hkStringBuf* self, void* arg2, void* arg3, void* arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7);
 
-StringState* hkStringBuf_ctor_char_2(StringState* self, void* s0, void* s1, void* s2, uint64_t s3, uint64_t s4, uint64_t s5)
+hkStringBuf* hkStringBuf_ctor_char_2(hkStringBuf* self, void* s0, void* s1, void* s2, uint64_t s3, uint64_t s4, uint64_t s5)
 {
     char* buffer = self->buffer;
-    self->refCount = 0;
-    self->capacity = 0x80000080;
-    self->data = buffer;
+    self->m_string_m_size = 0;
+    self->m_string_m_capacityAndFlags = 0x80000080;
+    self->m_string_m_data = buffer;
     *buffer = 0;
-    ++self->refCount;
+    ++self->m_string_m_size;
     hkStringBuf_appendJoin(self, s0, s1, s2, s3, s4, s5);
     return self;
 }
@@ -91,33 +91,33 @@ StringState* hkStringBuf_ctor_char_2(StringState* self, void* s0, void* s1, void
 
 // @f4 0x14175b980
 namespace ns_hkStringBuf_ctor_int {
-struct Object;
+struct hkStringBuf;
 
-struct Object
+struct hkStringBuf
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_string_m_data; // +0x0
+    int m_string_m_size; // +0x8
+    unsigned int m_string_m_capacityAndFlags; // +0xc
     unsigned char m10; // +0x10
 };
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
-void* hkArrayUtil_reserve(void*, void*, Object*, int, int);
+void* hkArrayUtil_reserve(void*, void*, hkStringBuf*, int, int);
 void* hkString_memCpy(void*, void*, int);
 
-Object* hkStringBuf_ctor_int(Object* apArg1, void* apArg2, int apArg3)
+hkStringBuf* hkStringBuf_ctor_int(hkStringBuf* apArg1, void* apArg2, int apArg3)
 {
     int tmp;
-    apArg1->m8 = 0;
-    apArg1->m0 = &apArg1->m10;
-    apArg1->mc = 0x80000080;
+    apArg1->m_string_m_size = 0;
+    apArg1->m_string_m_data = &apArg1->m10;
+    apArg1->m_string_m_capacityAndFlags = 0x80000080;
     if ((apArg3 + 1) > 0x80)
     {
         hkArrayUtil_reserve(&tmp, hkContainerTempAllocator_s_alloc, apArg1, ((apArg3 + 1) < 0x100 ? 0x100 : apArg3 + 1), 1);
     }
-    (&apArg1->m8)[0] = apArg3 + 1;
-    ((unsigned char*)apArg1->m0)[(__int64)apArg3] = 0;
-    hkString_memCpy(apArg1->m0, apArg2, apArg3);
+    (&apArg1->m_string_m_size)[0] = apArg3 + 1;
+    ((unsigned char*)apArg1->m_string_m_data)[(__int64)apArg3] = 0;
+    hkString_memCpy(apArg1->m_string_m_data, apArg2, apArg3);
     return apArg1;
 }
 }   // namespace ns_hkStringBuf_ctor_int
@@ -130,11 +130,11 @@ struct StringSource
     int length;
 };
 
-struct StringDest
+struct hkStringBuf
 {
-    char* data;
-    int length;
-    int capacity;
+    char* m_string_m_data;
+    int m_string_m_size;
+    int m_string_m_capacityAndFlags;
 };
 
 struct AllocatorVtbl
@@ -147,24 +147,24 @@ struct AllocatorVtbl
 
 extern uint8_t hkContainerTempAllocator_s_alloc;
 
-StringDest* hkStringBuf_ctor(StringDest* dest, StringSource* source)
+hkStringBuf* hkStringBuf_ctor(hkStringBuf* dest, StringSource* source)
 {
-    dest->data = (char*)(dest + 1);
-    dest->length = 0;
-    dest->capacity = 0x80000080;
+    dest->m_string_m_data = (char*)(dest + 1);
+    dest->m_string_m_size = 0;
+    dest->m_string_m_capacityAndFlags = 0x80000080;
 
     int length = source->length;
     if (length > 0x80)
     {
         int requested = length;
-        dest->data = (char*)(*reinterpret_cast<AllocatorVtbl**>(&hkContainerTempAllocator_s_alloc))->unk18(reinterpret_cast<AllocatorVtbl**>(&hkContainerTempAllocator_s_alloc), &requested);
-        dest->capacity = requested;
+        dest->m_string_m_data = (char*)(*reinterpret_cast<AllocatorVtbl**>(&hkContainerTempAllocator_s_alloc))->unk18(reinterpret_cast<AllocatorVtbl**>(&hkContainerTempAllocator_s_alloc), &requested);
+        dest->m_string_m_capacityAndFlags = requested;
     }
 
     int count = source->length;
-    dest->length = count;
+    dest->m_string_m_size = count;
     char* src = source->data;
-    char* dst = dest->data;
+    char* dst = dest->m_string_m_data;
     for (int i = 0; i < count; ++i)
         dst[i] = src[i];
 
@@ -275,18 +275,18 @@ int32_t hkStringBuf_indexOf(ByteBuffer* buffer, uint8_t value, int32_t start, in
 
 // @f4 0x14175bc60
 namespace ns_hkStringBuf_indexOf_2 {
-struct Object
+struct hkStringBuf
 {
-    char* data;
+    char* m_string_m_data;
 };
 
 void* hkString_strStr(char* ptr);
 
-int hkStringBuf_indexOf_2(Object* buffer, int unused, int offset)
+int hkStringBuf_indexOf_2(hkStringBuf* buffer, int unused, int offset)
 {
-    char* result = (char*)hkString_strStr(buffer->data + offset);
+    char* result = (char*)hkString_strStr(buffer->m_string_m_data + offset);
     if (result != 0)
-        return (int)(result - buffer->data);
+        return (int)(result - buffer->m_string_m_data);
     return -1;
 }
 }   // namespace ns_hkStringBuf_indexOf_2
@@ -356,35 +356,35 @@ int hkStringBuf::lastIndexOf(const char* needle, int startIndex, int endIndex) c
 
 // @f4 0x14175be00
 namespace ns_hkStringBuf_compareTo {
-struct Object;
+struct hkStringBuf;
 
-struct Object
+struct hkStringBuf
 {
-    void* m0; // +0x0
+    void* m_string_m_data; // +0x0
 };
 
 void hkString_strCmp(void*);
 
-void hkStringBuf_compareTo(Object* apArg1)
+void hkStringBuf_compareTo(hkStringBuf* apArg1)
 {
-    hkString_strCmp(apArg1->m0);
+    hkString_strCmp(apArg1->m_string_m_data);
 }
 }   // namespace ns_hkStringBuf_compareTo
 
 // @f4 0x14175be10
 namespace ns_hkStringBuf_compareToIgnoreCase {
-struct Object;
+struct hkStringBuf;
 
-struct Object
+struct hkStringBuf
 {
-    void* m0; // +0x0
+    void* m_string_m_data; // +0x0
 };
 
 void hkString_strCasecmp(void*);
 
-void hkStringBuf_compareToIgnoreCase(Object* apArg1)
+void hkStringBuf_compareToIgnoreCase(hkStringBuf* apArg1)
 {
-    hkString_strCasecmp(apArg1->m0);
+    hkString_strCasecmp(apArg1->m_string_m_data);
 }
 }   // namespace ns_hkStringBuf_compareToIgnoreCase
 
@@ -540,9 +540,9 @@ hkBool32 hkStringBuf::endsWith(const char* s) const
 
 // @f4 0x14175bf90
 namespace ns_hkStringBuf_endsWithCase {
-struct String {
-    char* data;
-    int32_t length;
+struct hkStringBuf {
+    char* m_string_m_data;
+    int32_t m_string_m_size;
 };
 uint32_t hkString_strLen(const void*);
 
@@ -553,10 +553,10 @@ static inline int lower(char c)
     return (int)(int8_t)c;
 }
 
-int hkStringBuf_endsWithCase(String* str, const char* text)
+int hkStringBuf_endsWithCase(hkStringBuf* str, const char* text)
 {
     int start = hkString_strLen(text);
-    int length = str->length;
+    int length = str->m_string_m_size;
     if (start > length - 1)
         return 0;
 
@@ -566,7 +566,7 @@ int hkStringBuf_endsWithCase(String* str, const char* text)
 
     for (int64_t i = 0; i < limit; ++i)
     {
-        if ((char)lower(str->data[skip + i]) != (char)lower(text[i]))
+        if ((char)lower(str->m_string_m_data[skip + i]) != (char)lower(text[i]))
             return 0;
     }
     return 1;
@@ -1498,7 +1498,7 @@ namespace ns_hkArrayBase_char_clearAndDeallocate_hkStringBuf {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1507,7 +1507,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_char_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_char_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

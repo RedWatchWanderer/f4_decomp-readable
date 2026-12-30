@@ -62,20 +62,20 @@ struct Member10
 	char data[0x8];
 };
 
-struct Object
+struct MovementMessageWarpToMultiple
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
+	Member10 LocationsA;
 };
 extern void* MovementMessageWarpToMultiple_vftable[];
 void BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_dtor(void* apThis);
-void MovementMessage_dtor(Object* apThis);
+void MovementMessage_dtor(MovementMessageWarpToMultiple* apThis);
 
-void MovementMessageWarpToMultiple_dtor(Object* apThis)
+void MovementMessageWarpToMultiple_dtor(MovementMessageWarpToMultiple* apThis)
 {
 	apThis->pVtable = MovementMessageWarpToMultiple_vftable;
-	BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_dtor(&apThis->k10);
+	BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_dtor(&apThis->LocationsA);
 	MovementMessage_dtor(apThis);
 }
 }   // namespace ns_MovementMessageWarpToMultiple_dtor
@@ -113,7 +113,7 @@ namespace ns_MovementMessageWarpToMultiple_Write {
 // src: RTTI (MovementMessageWarpToMultiple, virtual slot 3) and a reasoned name: writes the number of warp targets to
 // the stream, then lets each 0x50-byte target write itself through the same slot.
 
-class MessageStream
+class BSPathingStreamWrite
 {
 public:
     virtual void Unk00();
@@ -129,7 +129,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void Write(MessageStream& stream);
+    virtual void Write(BSPathingStreamWrite& stream);
 
     char unk08[0x50 - 0x08];
 };
@@ -141,7 +141,7 @@ public:
     virtual ~MovementMessage();
     virtual void GetMessageType();
     virtual void GetType();
-    virtual void Write(MessageStream& stream);
+    virtual void Write(BSPathingStreamWrite& stream);
 
     void* unk08;   // 08
 };
@@ -150,13 +150,13 @@ public:
 class MovementMessageWarpToMultiple : public MovementMessage
 {
 public:
-    void Write(MessageStream& stream);
+    void Write(BSPathingStreamWrite& stream);
 
     BSTArrayHeapAllocator targets;   // 10: WarpTarget block
     BSTArrayBase targetCount;        // 20
 };
 
-void MovementMessageWarpToMultiple::Write(MessageStream& stream)
+void MovementMessageWarpToMultiple::Write(BSPathingStreamWrite& stream)
 {
     uint32_t count = targetCount.size;
     stream.WriteCount(count);
@@ -169,13 +169,13 @@ void MovementMessageWarpToMultiple::Write(MessageStream& stream)
 
 // @f4 0x142535ee0
 namespace ns_MovementMessageWarpToMultiple_Read {
-struct Obj {
+struct MovementMessageWarpToMultiple {
     char m_pad_0[0x10];
     char m_arr[1];
 };
 
 extern "C" void BSPathingStream_Trait_Read_MovementMessageWarpToLocation(unsigned __int64, void*);
-void MovementMessageWarpToMultiple_Read(Obj* self, unsigned __int64 a) { BSPathingStream_Trait_Read_MovementMessageWarpToLocation(a, self->m_arr); }
+void MovementMessageWarpToMultiple_Read(MovementMessageWarpToMultiple* self, unsigned __int64 a) { BSPathingStream_Trait_Read_MovementMessageWarpToLocation(a, self->m_arr); }
 }   // namespace ns_MovementMessageWarpToMultiple_Read
 
 // @f4 0x142535f00
@@ -723,7 +723,7 @@ void BSTArray_DestructItems_MovementMessageWarpToLocation(ElementArray* array, u
 namespace ns_BSPathingStream_Trait_Read_MovementMessageWarpToLocation {
 extern "C" void BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 
-struct Cls {
+struct BSPathingStreamRead {
     void* vtable;
 };
 
@@ -735,11 +735,11 @@ struct Arr {
     Elem* data;
 };
 
-extern "C" bool BSPathingStream_Trait_Read_MovementMessageWarpToLocation(Cls* self, Arr* arr)
+extern "C" bool BSPathingStream_Trait_Read_MovementMessageWarpToLocation(BSPathingStreamRead* self, Arr* arr)
 {
     uint32_t count;
     void** vtbl = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(Cls*, uint32_t*)>(vtbl[4])(self, &count);
+    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(vtbl[4])(self, &count);
     BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(arr, count);
     uint32_t i = 0;
     if (count > 0) {
@@ -747,7 +747,7 @@ extern "C" bool BSPathingStream_Trait_Read_MovementMessageWarpToLocation(Cls* se
             Elem* elem = reinterpret_cast<Elem*>(
                 reinterpret_cast<uint8_t*>(arr->data) + static_cast<uint64_t>(i) * 0x50);
             void** evtbl = *reinterpret_cast<void***>(elem);
-            reinterpret_cast<void(*)(Elem*, Cls*)>(evtbl[4])(elem, self);
+            reinterpret_cast<void(*)(Elem*, BSPathingStreamRead*)>(evtbl[4])(elem, self);
             ++i;
         } while (i < count);
     }
@@ -757,7 +757,7 @@ extern "C" bool BSPathingStream_Trait_Read_MovementMessageWarpToLocation(Cls* se
 
 // @f4 0x1425366d0
 namespace ns_BSPathingStream_Trait_MovementMessageWarpToLocation_Read {
-struct Visitor {
+struct MovementMessageWarpToLocation {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -766,7 +766,7 @@ struct Visitor {
 };
 
 // Lets the visitor it is given visit the object (the visitor's virtual function 4) and answers true.
-bool BSPathingStream_Trait_MovementMessageWarpToLocation_Read(void* object, Visitor* visitor)
+bool BSPathingStream_Trait_MovementMessageWarpToLocation_Read(void* object, MovementMessageWarpToLocation* visitor)
 {
     visitor->Visit(object);
     return true;
@@ -862,14 +862,14 @@ struct Element {
 };
 
 // Owner of the elements.  src: reasoned name
-struct Owner;
+struct BSPathingStreamWrite;
 
 struct OwnerVtbl {
     void* pad000[4];                                    // +0x00 .. +0x1f
-    void (*reserve)(Owner* self, uint32_t count);       // +0x20
+    void (*reserve)(BSPathingStreamWrite* self, uint32_t count);       // +0x20
 };
 
-struct Owner {
+struct BSPathingStreamWrite {
     OwnerVtbl* vtable;
 };
 
@@ -882,7 +882,7 @@ struct ElementArray {
 };
 
 // Applies every element of the array.  src: reasoned name
-bool BSPathingStream_Trait_Write_MovementMessageWarpToLocation(Owner* self, ElementArray* array)
+bool BSPathingStream_Trait_Write_MovementMessageWarpToLocation(BSPathingStreamWrite* self, ElementArray* array)
 {
     uint32_t count = array->count;
     self->vtable->reserve(self, count);
@@ -902,7 +902,7 @@ bool BSPathingStream_Trait_Write_MovementMessageWarpToLocation(Owner* self, Elem
 
 // @f4 0x142536840
 namespace ns_BSPathingStream_Trait_MovementMessageWarpToLocation_Write {
-struct Visitor {
+struct MovementMessageWarpToLocation {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -910,7 +910,7 @@ struct Visitor {
 };
 
 // Lets the visitor it is given visit the object (the visitor's virtual function 3) and answers true.
-bool BSPathingStream_Trait_MovementMessageWarpToLocation_Write(void* object, Visitor* visitor)
+bool BSPathingStream_Trait_MovementMessageWarpToLocation_Write(void* object, MovementMessageWarpToLocation* visitor)
 {
     visitor->Visit(object);
     return true;

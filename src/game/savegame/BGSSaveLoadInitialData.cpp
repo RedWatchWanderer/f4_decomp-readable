@@ -63,20 +63,20 @@ bool BGSSaveLoadInitialData_lambda_4b841932_operator_call(void* context, Managed
 
 // @f4 0x140cea730
 namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataChar {
-struct Src
+struct ExteriorCellInitialDataChar
 {
-    uint16_t id;
+    uint16_t sWorldSpaceIDIndex;
     int8_t a;
     int8_t b;
-    int32_t c;
+    int32_t iDetachTime;
 };
 
-struct Dst
+struct CellInitialData
 {
-    int32_t result;
+    int32_t iWorldSpaceID;
     int32_t a;
     int32_t b;
-    int32_t c;
+    int32_t iDetachTime;
 };
 
 struct Mgr { char pad[0x30]; char table[1]; };
@@ -84,12 +84,12 @@ extern Mgr* pSaveLoadGame;
 
 int BGSSaveLoadFormIDMap_GetFormID(void* table, uint32_t id);
 
-void CellInitialData_Initialize_ExteriorCellInitialDataChar(Dst* dst, const Src* src)
+void CellInitialData_Initialize_ExteriorCellInitialDataChar(CellInitialData* dst, const ExteriorCellInitialDataChar* src)
 {
     dst->a = src->a;
     dst->b = src->b;
-    dst->c = src->c;
-    dst->result = BGSSaveLoadFormIDMap_GetFormID(pSaveLoadGame->table, src->id);
+    dst->iDetachTime = src->iDetachTime;
+    dst->iWorldSpaceID = BGSSaveLoadFormIDMap_GetFormID(pSaveLoadGame->table, src->sWorldSpaceIDIndex);
 }
 }   // namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataChar
 
@@ -919,7 +919,7 @@ public:
   TESForm *pWorldSpace;
   TESForm *GetWorldSpace() const { return cCellFlags & 1 ? 0 : pWorldSpace; }
 };
-struct LoadedRefData {
+struct LOADED_REF_DATA {
   char state[0x20];
   unsigned char flags;
   bool HasHavok() const { return flags & 1; }
@@ -1002,7 +1002,7 @@ public:
   unsigned locAlignment;
   TESForm *pBaseObject;
   void *renderState;
-  LoadedRefData *pLoadedData;
+  LOADED_REF_DATA *pLoadedData;
   BGSInventoryList* refState;
   ExtraDataList *pExtraList;
 };

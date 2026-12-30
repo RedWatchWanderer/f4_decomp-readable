@@ -101,21 +101,21 @@ extern "C" void nsButtonBarMenu_HideButtons(void* self)
 
 // @f4 0x140b04d90
 namespace ns_ButtonHintData_ReadValues {
-struct Object;
+struct ButtonHintData;
 
-struct Member40_Object
+struct BSFixedStringCS
 {
 	char data[0x51];
 };
 
-struct Object
+struct ButtonHintData
 {
 	char pad00[0x40];
-	Member40_Object k40;
-	unsigned char u91;
-	unsigned char u92;
-	unsigned char u93;
-	unsigned char u94;
+	BSFixedStringCS ButtonText;
+	unsigned char bButtonDisabled;
+	unsigned char bSecondaryButtonDisabled;
+	unsigned char bButtonVisible;
+	unsigned char bButtonFlashing;
 };
 
 extern char str_ButtonText[];
@@ -123,27 +123,27 @@ extern char str_ButtonDisabled[];
 extern char str_SecondaryButtonDisabled[];
 extern char str_ButtonVisible[];
 extern char str_ButtonFlashing[];
-unsigned __int64 BSGFxObject_GetMemberString(Object*, void*);
+unsigned __int64 BSGFxObject_GetMemberString(ButtonHintData*, void*);
 unsigned __int64 BSFixedStringCS_operator_shl(void*, unsigned __int64);
-unsigned char BSGFxObject_GetMemberBool(Object*, void*);
+unsigned char BSGFxObject_GetMemberBool(ButtonHintData*, void*);
 
-void ButtonHintData_ReadValues(Object* apThis)
+void ButtonHintData_ReadValues(ButtonHintData* apThis)
 {
 	unsigned __int64 memberString = BSGFxObject_GetMemberString(apThis, str_ButtonText);
-	unsigned __int64 r1 = BSFixedStringCS_operator_shl(&apThis->k40, memberString);
+	unsigned __int64 r1 = BSFixedStringCS_operator_shl(&apThis->ButtonText, memberString);
 	unsigned __int64 v0 = r1;
 	unsigned char memberBool = BSGFxObject_GetMemberBool(apThis, str_ButtonDisabled);
-	apThis->u91 = (unsigned char)memberBool;
+	apThis->bButtonDisabled = (unsigned char)memberBool;
 	unsigned __int64 v1 = memberBool;
 	unsigned char memberBool2 = BSGFxObject_GetMemberBool(apThis, str_SecondaryButtonDisabled);
-	apThis->u92 = (unsigned char)memberBool2;
+	apThis->bSecondaryButtonDisabled = (unsigned char)memberBool2;
 	unsigned __int64 v2 = memberBool2;
 	unsigned char memberBool3 = BSGFxObject_GetMemberBool(apThis, str_ButtonVisible);
-	apThis->u93 = (unsigned char)memberBool3;
+	apThis->bButtonVisible = (unsigned char)memberBool3;
 	unsigned __int64 v3 = memberBool3;
 	unsigned char memberBool4 = BSGFxObject_GetMemberBool(apThis, str_ButtonFlashing);
 	unsigned __int64 v4 = memberBool4;
-	apThis->u94 = (unsigned char)v4;
+	apThis->bButtonFlashing = (unsigned char)v4;
 }
 }   // namespace ns_ButtonHintData_ReadValues
 
@@ -196,57 +196,57 @@ char* ButtonHintData_ctor(char* self)
 
 // @f4 0x140b04fb0
 namespace ns_ButtonHintData_ImportValues {
-struct ButtonInfo {
-    uint64_t unk00;
+struct ButtonHintData {
+    uint64_t pObjectInterface;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t mValue;
+    uint64_t DataAux;
+    uint64_t pFunctionsA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    void* text;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t PCKey;
+    void* ButtonText;
+    uint64_t XenonButton;
+    uint64_t PSNButton;
+    uint64_t SecondaryPCKey;
+    uint64_t SecondaryXenonButton;
+    uint64_t SecondaryPSNButton;
     uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint8_t unk90;
-    uint8_t buttonDisabled;
-    uint8_t secondaryDisabled;
-    uint8_t buttonVisible;
-    uint8_t buttonFlashing;
+    uint64_t CallbackFunction;
+    uint64_t SecondaryCallbackFunction;
+    uint64_t DynamicMovieClipName;
+    uint8_t HasSecondaryButton;
+    uint8_t bButtonDisabled;
+    uint8_t bSecondaryButtonDisabled;
+    uint8_t bButtonVisible;
+    uint8_t bButtonFlashing;
 };
 
 void BSFixedStringCS_operator_assign(void** dest, void** source);
 const char* BSFixedStringCS_QString(void** text);
-void BSGFxObject_SetMemberString(ButtonInfo* info, const char* name, const char* value);
-void BSGFxObject_SetMemberBool(ButtonInfo* info, const char* name, uint8_t value);
+void BSGFxObject_SetMemberString(ButtonHintData* info, const char* name, const char* value);
+void BSGFxObject_SetMemberBool(ButtonHintData* info, const char* name, uint8_t value);
 
-void ButtonHintData_ImportValues(ButtonInfo* dest, ButtonInfo* source)
+void ButtonHintData_ImportValues(ButtonHintData* dest, ButtonHintData* source)
 {
-    BSFixedStringCS_operator_assign(&dest->text, &source->text);
-    BSGFxObject_SetMemberString(dest, "ButtonText", BSFixedStringCS_QString(&dest->text));
-    dest->buttonDisabled = source->buttonDisabled;
-    BSGFxObject_SetMemberBool(dest, "ButtonDisabled", dest->buttonDisabled);
-    dest->secondaryDisabled = source->secondaryDisabled;
-    BSGFxObject_SetMemberBool(dest, "SecondaryButtonDisabled", dest->secondaryDisabled);
-    dest->buttonVisible = source->buttonVisible;
-    BSGFxObject_SetMemberBool(dest, "ButtonVisible", dest->buttonVisible);
-    dest->buttonFlashing = source->buttonFlashing;
-    BSGFxObject_SetMemberBool(dest, "ButtonFlashing", dest->buttonFlashing);
+    BSFixedStringCS_operator_assign(&dest->ButtonText, &source->ButtonText);
+    BSGFxObject_SetMemberString(dest, "ButtonText", BSFixedStringCS_QString(&dest->ButtonText));
+    dest->bButtonDisabled = source->bButtonDisabled;
+    BSGFxObject_SetMemberBool(dest, "ButtonDisabled", dest->bButtonDisabled);
+    dest->bSecondaryButtonDisabled = source->bSecondaryButtonDisabled;
+    BSGFxObject_SetMemberBool(dest, "SecondaryButtonDisabled", dest->bSecondaryButtonDisabled);
+    dest->bButtonVisible = source->bButtonVisible;
+    BSGFxObject_SetMemberBool(dest, "ButtonVisible", dest->bButtonVisible);
+    dest->bButtonFlashing = source->bButtonFlashing;
+    BSGFxObject_SetMemberBool(dest, "ButtonFlashing", dest->bButtonFlashing);
 }
 }   // namespace ns_ButtonHintData_ImportValues
 
 // @f4 0x140b05080
 namespace ns_ButtonHintData_SetButtonText {
-struct Object;
+struct ButtonHintData;
 
-struct Object
+struct ButtonHintData
 {
 	char pad00[0x40];
 	Member40_Object k40;
@@ -255,9 +255,9 @@ struct Object
 extern char str_ButtonText[];
 unsigned __int64 BSFixedStringCS_operator_assign(void*);
 unsigned __int64 BSFixedStringCS_QString(void*);
-void BSGFxObject_SetMemberString(Object*, void*, unsigned __int64);
+void BSGFxObject_SetMemberString(ButtonHintData*, void*, unsigned __int64);
 
-void ButtonHintData_SetButtonText(Object* apThis)
+void ButtonHintData_SetButtonText(ButtonHintData* apThis)
 {
 	unsigned __int64 k402 = BSFixedStringCS_operator_assign(&apThis->k40);
 	unsigned __int64 v0 = k402;
@@ -365,7 +365,7 @@ void ButtonHintDataWithClone::onTextClick(const Scaleform::GFx::FunctionHandler:
 // @f4 0x140b056d0
 namespace ns_ButtonHintDataVector_ctor {
 struct Localm28;
-struct Object;
+struct ButtonHintDataVector;
 
 struct Localm28
 {
@@ -382,32 +382,32 @@ struct Member68_Object
 	char data[0x8];
 };
 
-struct Object
+struct ButtonHintDataVector
 {
 	char pad00[0x38];
-	unsigned __int64 u38;
-	unsigned int u40;
+	unsigned __int64 SourceButtons_pObjectInterface;
+	unsigned int SourceButtons_Type;
 	char pad44[0x14];
-	Member58_Object k58;
+	Member58_Object LocalButtonA;
 	Member68_Object k68;
 };
 
 extern char str_Vector_Shared_AS3_BSButtonHintData[];
 unsigned __int64 BSGFxObject_BSGFxObjectInit_ctor(void*, void*, unsigned int, unsigned int);
-void BSGFxObject_ctor_BSGFxObjectInit(Object*, unsigned __int64, unsigned __int64);
+void BSGFxObject_ctor_BSGFxObjectInit(ButtonHintDataVector*, unsigned __int64, unsigned __int64);
 void BSFixedStringCS_dtor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
 
-Object* ButtonHintDataVector_ctor(Object* apThis, unsigned __int64 auiArg1)
+ButtonHintDataVector* ButtonHintDataVector_ctor(ButtonHintDataVector* apThis, unsigned __int64 auiArg1)
 {
 	Localm28 kLocalm28;
 	unsigned __int64 r0 = BSGFxObject_BSGFxObjectInit_ctor(&kLocalm28, str_Vector_Shared_AS3_BSButtonHintData, 0, 0);
 	BSGFxObject_ctor_BSGFxObjectInit(apThis, auiArg1, r0);
 	BSFixedStringCS_dtor(&kLocalm28);
-	apThis->u38 = 0;
-	apThis->u40 = 0;
-	BSTArrayHeapAllocator_ctor(&apThis->k58);
+	apThis->SourceButtons_pObjectInterface = 0;
+	apThis->SourceButtons_Type = 0;
+	BSTArrayHeapAllocator_ctor(&apThis->LocalButtonA);
 	BSTArrayBase_ctor(&apThis->k68);
 	return apThis;
 }
@@ -925,26 +925,26 @@ bool ButtonBarMenu_ShouldHandleEvent(Self* self, A2* apEvent)
 
 // @f4 0x140b06030
 namespace ns_ButtonBarMenu_ProcessMessage {
-struct Event
+struct UIMessage
 {
     uint8_t  unk00[0x10];
-    uint32_t type; // 0x10
+    uint32_t eType; // 0x10
 };
 
-struct Object;
-int IMenu_ProcessMessage(Object* object, const Event* event);
+struct ButtonBarMenu;
+int IMenu_ProcessMessage(ButtonBarMenu* object, const UIMessage* event);
 
-struct Object
+struct ButtonBarMenu
 {
-    int ButtonBarMenu_ProcessMessage(const Event* event);
+    int ButtonBarMenu_ProcessMessage(const UIMessage* event);
 
     uint8_t unk00[0x58];
     uint8_t flags; // 0x58
 };
 
-int Object::ButtonBarMenu_ProcessMessage(const Event* event)
+int ButtonBarMenu::ButtonBarMenu_ProcessMessage(const UIMessage* event)
 {
-    switch (event->type)
+    switch (event->eType)
     {
     case 1:
     case 3:
@@ -969,29 +969,29 @@ void ButtonBarMenu_SetButtonHintData(LocalOwner* owner, void* data); // kind 0
 void ButtonBarMenu_HideButtons(LocalOwner* owner, void* data); // kind 1
 
 
-struct Event
+struct ButtonBarMenuUpdateEvent
 {
-    void*    data; // 0x00
-    uint32_t kind; // 0x08
+    void*    pSourceButtonBar; // 0x00
+    uint32_t eEventType; // 0x08
 };
 
 // The owner's event sink, embedded at 0xe0.
-struct Sink
+struct ButtonBarMenu
 {
-    int ButtonBarMenu_ProcessEvent(const Event* event);
+    int ButtonBarMenu_ProcessEvent(const ButtonBarMenuUpdateEvent* event);
 
     LocalOwner* Owner() { return (LocalOwner*)(this - 0xe0); }
 };
 
-int Sink::ButtonBarMenu_ProcessEvent(const Event* event)
+int ButtonBarMenu::ButtonBarMenu_ProcessEvent(const ButtonBarMenuUpdateEvent* event)
 {
-    switch (event->kind)
+    switch (event->eEventType)
     {
     case 0:
-        ButtonBarMenu_SetButtonHintData(Owner(), event->data);
+        ButtonBarMenu_SetButtonHintData(Owner(), event->pSourceButtonBar);
         break;
     case 1:
-        ButtonBarMenu_HideButtons(Owner(), event->data);
+        ButtonBarMenu_HideButtons(Owner(), event->pSourceButtonBar);
         break;
     }
     return 0;
@@ -1282,12 +1282,12 @@ struct HintPrimaryBase {
 };
 
 // Second base of the hint at +0x20; the callback base keeps a pointer to it.
-struct HintCallbackTarget {
-    uint64_t unk00;
+struct UsesBSGFXFunctionHandler {
+    uint64_t pFunctionsA_pBuffer;
 };
 
 // src: RTTI
-class ButtonHintDataWithClone : public HintPrimaryBase, public HintCallbackTarget {
+class ButtonHintDataWithClone : public HintPrimaryBase, public UsesBSGFXFunctionHandler {
 };
 
 // Shared part of every bound callback; built by its own constructor.
@@ -1295,7 +1295,7 @@ struct FunctionBase {
     uint8_t unk08[0x18];
 };
 
-void BSGFxFunctionBase_ctor(void* function, HintCallbackTarget* target, void* arg1, void* arg2);
+void BSGFxFunctionBase_ctor(void* function, UsesBSGFXFunctionHandler* target, void* arg1, void* arg2);
 
 // A member function of an object, called back later.  src: RTTI (class key)
 template <class T>

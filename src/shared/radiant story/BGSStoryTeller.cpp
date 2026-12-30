@@ -180,18 +180,18 @@ namespace ns_BGSStoryTeller_ProcessEvent {
 struct Object;
 
 // A packed key.  src: reasoned name
-struct Key {
-    uint32_t id;
-    uint16_t index;
-    uint8_t kind;
+struct TESQuestStageItemDoneEvent {
+    uint32_t uiQuestFormID;
+    uint16_t usStageID;
+    uint8_t ucItemID;
 };
 
 void BGSStoryTeller_RemoveWaitingStageForQuest(Object* object, uint32_t id, uint16_t index, uint8_t kind);
 
 // Unpacks the key for the call; continues with 0.
-int BGSStoryTeller_ProcessEvent(Object* object, const Key* key)
+int BGSStoryTeller_ProcessEvent(Object* object, const TESQuestStageItemDoneEvent* key)
 {
-    BGSStoryTeller_RemoveWaitingStageForQuest(object, key->id, key->index, key->kind);
+    BGSStoryTeller_RemoveWaitingStageForQuest(object, key->uiQuestFormID, key->usStageID, key->ucItemID);
     return 0;
 }
 }   // namespace ns_BGSStoryTeller_ProcessEvent
@@ -222,23 +222,23 @@ extern "C" void BGSStoryEventManager_ProcessEvents(void* value);
 extern "C" void BGSStoryTeller_FindQuestsForEvents(void* self);
 
 // Layout stand-in: only the fields the function reads are given real names.
-struct ResetOwner {
+struct BGSStoryTeller {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ImmediateEventsA_pBuffer;
     uint64_t unk18;
-    uint32_t unk20;
+    uint32_t ImmediateEventsA_iSize;
     uint32_t unk24;
-    uint64_t unk28;
+    uint64_t StoryEventQueueA_pBuffer;
     uint64_t unk30;
-    uint32_t unk38;
+    uint32_t StoryEventQueueA_iSize;
     uint32_t unk3c;
 };
 
 // BGSStoryTeller_FindQuestsForAllEventsInQueue: 79 bytes. Runs the deferred reset when the owner is marked.
-void BGSStoryTeller_FindQuestsForAllEventsInQueue(ResetOwner* self)
+void BGSStoryTeller_FindQuestsForAllEventsInQueue(BGSStoryTeller* self)
 {
-    if (self->unk20 != 0 || self->unk38 != 0)
+    if (self->ImmediateEventsA_iSize != 0 || self->StoryEventQueueA_iSize != 0)
     {
         BGSStoryManager_Revert(BSTSingletonSDMBase_pinstanceS_BGSStoryManager);
         TESQuest_ClearPartialQuestData();
@@ -317,10 +317,10 @@ struct SaveVisitor {
   BGSSaveFormBuffer **output;
   int BGSStoryTeller_lambda_c8d321f0_operator_call(const unsigned &, void *const &);
 };
-struct RecordCollection;
+struct BGSStoryTeller;
 struct Iterator {
   enum Position { First, End };
-  Iterator(const RecordCollection &table, Position position);
+  Iterator(const BGSStoryTeller &table, Position position);
   Entry *entry;
   Entry *limit;
   ~Iterator() {}
@@ -340,32 +340,32 @@ struct Iterator {
   bool operator!=(const Iterator &other) const { return entry != other.entry; }
 };
 
-struct RecordCollection {
+struct BGSStoryTeller {
   char header[0x10];
   SaveArray<SavedRecord> records, previousRecords;
   SaveArray<TESForm *> forms, added, removed;
   char details[0xd0 - 0x88];
-  unsigned char flags;
+  unsigned char bStartUpQuestsInitted;
   char mapState[0xe4 - 0xd1];
   unsigned capacity, freeCount;
   char allocator[0x100 - 0xec];
-  Entry *entries;
+  Entry *QuestStageWaitMap_pTable;
 };
-inline Iterator::Iterator(const RecordCollection &t, Position position)
+inline Iterator::Iterator(const BGSStoryTeller &t, Position position)
     : entry(0), limit(0) {
   if (position == First) {
-    if (t.entries) {
-      limit = t.entries + t.capacity;
-      entry = t.entries;
+    if (t.QuestStageWaitMap_pTable) {
+      limit = t.QuestStageWaitMap_pTable + t.capacity;
+      entry = t.QuestStageWaitMap_pTable;
       skip();
     }
   } else {
-    entry = t.entries ? t.entries + t.capacity : 0;
+    entry = t.QuestStageWaitMap_pTable ? t.QuestStageWaitMap_pTable + t.capacity : 0;
     limit = entry;
   }
 }
 
-void BGSStoryTeller_SaveGame(RecordCollection *records, BGSSaveFormBuffer *output) {
+void BGSStoryTeller_SaveGame(BGSStoryTeller *records, BGSSaveFormBuffer *output) {
   unsigned count = records->records.count;
   output->SaveData(&count, sizeof(count));
   for (unsigned i = 0; i < count; ++i)
@@ -395,7 +395,7 @@ void BGSStoryTeller_SaveGame(RecordCollection *records, BGSSaveFormBuffer *outpu
     action = visitor.BGSStoryTeller_lambda_c8d321f0_operator_call(it->key, it->value);
     ++it;
   }
-  output->SaveData(&records->flags, sizeof(records->flags));
+  output->SaveData(&records->bStartUpQuestsInitted, sizeof(records->bStartUpQuestsInitted));
 }
 }   // namespace ns_BGSStoryTeller_SaveGame
 
@@ -452,44 +452,44 @@ struct Object2
     uint64_t unk10;
 };
 
-struct StoryTeller
+struct BGSStoryTeller
 {
     uint8_t unk00[0x10];
-    Object array1;
-    Object array2;
-    Object array3;
-    Object array4;
-    Object array5;
-    Object array6;
-    Object array7;
-    Object array8;
-    uint8_t changed;
+    Object ImmediateEventsA;
+    Object StoryEventQueueA;
+    Object QueuedStartQuestsA;
+    Object RunningQuestsA;
+    Object QueuedStopQuestsA;
+    Object InfoClearQuestsA;
+    Object HelloTopicQuestsA;
+    Object GreetingTopicQuestsA;
+    uint8_t bStartUpQuestsInitted;
     uint8_t unkD1[0x13];
-    uint32_t count;
-    uint32_t countCopy1;
-    uint32_t countCopy2;
+    uint32_t QuestStageWaitMap_uiSize;
+    uint32_t QuestStageWaitMap_uiFree;
+    uint32_t QuestStageWaitMap_uiLastFree;
     uint8_t unkF0[0x10];
-    Object2* entries;
+    Object2* QuestStageWaitMap_pTable;
 };
 
-void BGSStoryTeller_Revert(StoryTeller* storyTeller, void* buffer)
+void BGSStoryTeller_Revert(BGSStoryTeller* storyTeller, void* buffer)
 {
     AllocationContextScope scope;
     scope.Enter(0x6c);
 
-    ClearArray(&storyTeller->array1);
-    ClearArray(&storyTeller->array2);
-    ClearArray(&storyTeller->array3);
-    ClearArray(&storyTeller->array4);
-    ClearArray(&storyTeller->array5);
-    ClearArray(&storyTeller->array6);
+    ClearArray(&storyTeller->ImmediateEventsA);
+    ClearArray(&storyTeller->StoryEventQueueA);
+    ClearArray(&storyTeller->QueuedStartQuestsA);
+    ClearArray(&storyTeller->RunningQuestsA);
+    ClearArray(&storyTeller->QueuedStopQuestsA);
+    ClearArray(&storyTeller->InfoClearQuestsA);
 
-    if (storyTeller->entries != 0)
+    if (storyTeller->QuestStageWaitMap_pTable != 0)
     {
-        uint32_t remaining = storyTeller->count;
+        uint32_t remaining = storyTeller->QuestStageWaitMap_uiSize;
         if (remaining != 0)
         {
-            Object2* entry = storyTeller->entries;
+            Object2* entry = storyTeller->QuestStageWaitMap_pTable;
             while (remaining--)
             {
                 if (entry->unk10 != 0)
@@ -512,16 +512,16 @@ void BGSStoryTeller_Revert(StoryTeller* storyTeller, void* buffer)
     }
     else
     {
-        storyTeller->count = 0;
+        storyTeller->QuestStageWaitMap_uiSize = 0;
     }
 
-    uint32_t finalCount = storyTeller->count;
-    storyTeller->countCopy1 = finalCount;
-    storyTeller->countCopy2 = finalCount;
-    storyTeller->changed = 0;
+    uint32_t finalCount = storyTeller->QuestStageWaitMap_uiSize;
+    storyTeller->QuestStageWaitMap_uiFree = finalCount;
+    storyTeller->QuestStageWaitMap_uiLastFree = finalCount;
+    storyTeller->bStartUpQuestsInitted = 0;
 
-    ClearArray(&storyTeller->array7);
-    ClearArray(&storyTeller->array8);
+    ClearArray(&storyTeller->HelloTopicQuestsA);
+    ClearArray(&storyTeller->GreetingTopicQuestsA);
 
     BGSStoryManager_Revert((*&BSTSingletonSDMBase_pinstanceS_BGSStoryManager));
     scope.Leave();
@@ -530,13 +530,13 @@ void BGSStoryTeller_Revert(StoryTeller* storyTeller, void* buffer)
 
 // @f4 0x1407fa810
 namespace ns_BGSStoryTeller_MakeSureStartUpQuestsRunning {
-struct Object;
+struct BGSStoryTeller;
 struct Local8;
 
-struct Object
+struct BGSStoryTeller
 {
 	char pad00[0xd0];
-	unsigned char ud0;
+	unsigned char bStartUpQuestsInitted;
 };
 
 struct Local8
@@ -547,12 +547,12 @@ struct Local8
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESDataHandler_ForEachFormOfType_StartUpStartUpQuestsFunctor(unsigned __int64, unsigned int, void*);
 
-void BGSStoryTeller_MakeSureStartUpQuestsRunning(Object* apThis)
+void BGSStoryTeller_MakeSureStartUpQuestsRunning(BGSStoryTeller* apThis)
 {
 	Local8 kLocal8;
-	apThis->ud0 = 0;
+	apThis->bStartUpQuestsInitted = 0;
 	TESDataHandler_ForEachFormOfType_StartUpStartUpQuestsFunctor(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x50, &kLocal8);
-	apThis->ud0 = 1;
+	apThis->bStartUpQuestsInitted = 1;
 }
 }   // namespace ns_BGSStoryTeller_MakeSureStartUpQuestsRunning
 
@@ -767,8 +767,8 @@ void BGSStoryTeller::ShutDownQuestHelper(TESQuest& arQuest)
 
 // @f4 0x1407faf20
 namespace ns_BGSStoryTeller_IsQuestWaitingOnStage {
-struct Arg1;
-struct Object;
+struct TESQuest;
+struct BGSStoryTeller;
 struct Value2;
 
 void BSCRC32_GenerateCRC_2(unsigned int*, unsigned int, unsigned int);
@@ -832,17 +832,17 @@ inline bool Get(HashTable0& aTable, const unsigned int& arKey, Value2*& arValue)
 	return found;
 }
 
-struct Arg1
+struct TESQuest
 {
 	char pad00[0x14];
-	unsigned int u14;
+	unsigned int iFormID;
 };
 
 #pragma pack(push, 1)
-struct Object
+struct BGSStoryTeller
 {
 	char pad00[0xd8];
-	HashTable0 kd8;
+	HashTable0 QuestStageWaitMap;
 };
 #pragma pack(pop)
 
@@ -852,11 +852,11 @@ struct Value2
 	unsigned int u10;
 };
 
-unsigned char BGSStoryTeller_IsQuestWaitingOnStage(Object* apThis, Arg1* apArg1)
+unsigned char BGSStoryTeller_IsQuestWaitingOnStage(BGSStoryTeller* apThis, TESQuest* apArg1)
 {
-	unsigned int u142 = apArg1->u14;
+	unsigned int u142 = apArg1->iFormID;
 	Value2* hv0;
-	bool r0 = Get(apThis->kd8, u142, hv0);
+	bool r0 = Get(apThis->QuestStageWaitMap, u142, hv0);
 	if (r0)
 	{
 	if (hv0)
@@ -2452,53 +2452,53 @@ PointerEntryArray* BSTArray_BSTTuple_unsigned_int_unsigned_int_BSTArrayHeapAlloc
 
 // @f4 0x1407fca50
 namespace ns_GetRunningQuestTopicInfoFunctor_ctor {
-struct Object;
+struct GetRunningQuestTopicInfoFunctor;
 
-struct Object
+struct GetRunningQuestTopicInfoFunctor
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    void* m18; // +0x18
-    void* m20; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
-    unsigned char m30; // +0x30
+    void* pTopicInfo; // +0x18
+    void* Matcher_pDialogueTopicInfoArray; // +0x20
+    int Matcher_hActor; // +0x28
+    int Matcher_hTarget; // +0x2c
+    unsigned char Matcher_bIsConversation; // +0x30
     uint8_t pad31[0x7];
-    void* m38; // +0x38
-    void* m40; // +0x40
-    unsigned char m48; // +0x48
+    void* Matcher_pPrevTopic; // +0x38
+    void* Matcher_pInfo; // +0x40
+    unsigned char Matcher_bDipFailure; // +0x48
     uint8_t pad49[0x3];
-    int m4c; // +0x4c
-    int m50; // +0x50
+    int Matcher_eType; // +0x4c
+    int Matcher_eSubtype; // +0x50
     uint8_t pad54[0x4];
-    void* m58; // +0x58
-    void* m60; // +0x60
-    unsigned char m68; // +0x68
+    void* Matcher_pBranch; // +0x58
+    void* Matcher_pKeyword; // +0x60
+    unsigned char Matcher_bDone; // +0x68
 };
 
 extern int BSUntypedPointerHandle_21_5_hNull;
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 
-void* GetRunningQuestTopicInfoFunctor_ctor(Object* apArg1)
+void* GetRunningQuestTopicInfoFunctor_ctor(GetRunningQuestTopicInfoFunctor* apArg1)
 {
     BSTArrayHeapAllocator_ctor(apArg1);
     BSTArrayBase_ctor(&apArg1->m10);
-    apArg1->m18 = 0;
-    (&apArg1->m20)[0] = 0;
-    apArg1->m28 = BSUntypedPointerHandle_21_5_hNull;
-    apArg1->m2c = BSUntypedPointerHandle_21_5_hNull;
-    (&apArg1->m30)[0] = 0;
-    apArg1->m38 = 0;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    apArg1->m4c = 8;
-    apArg1->m50 = 0x7d;
-    apArg1->m58 = 0;
-    apArg1->m60 = 0;
-    apArg1->m68 = 0;
-    (&apArg1->m20)[0] = apArg1;
+    apArg1->pTopicInfo = 0;
+    (&apArg1->Matcher_pDialogueTopicInfoArray)[0] = 0;
+    apArg1->Matcher_hActor = BSUntypedPointerHandle_21_5_hNull;
+    apArg1->Matcher_hTarget = BSUntypedPointerHandle_21_5_hNull;
+    (&apArg1->Matcher_bIsConversation)[0] = 0;
+    apArg1->Matcher_pPrevTopic = 0;
+    apArg1->Matcher_pInfo = 0;
+    apArg1->Matcher_bDipFailure = 0;
+    apArg1->Matcher_eType = 8;
+    apArg1->Matcher_eSubtype = 0x7d;
+    apArg1->Matcher_pBranch = 0;
+    apArg1->Matcher_pKeyword = 0;
+    apArg1->Matcher_bDone = 0;
+    (&apArg1->Matcher_pDialogueTopicInfoArray)[0] = apArg1;
     return apArg1;
 }
 }   // namespace ns_GetRunningQuestTopicInfoFunctor_ctor
@@ -2530,11 +2530,11 @@ void TESTopicInfoPtrArray::BSTArray_TESTopicInfo_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x1407fcb70
 namespace ns_GetRunningQuestTopicInfoFunctor_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct GetRunningQuestTopicInfoFunctor : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(GetRunningQuestTopicInfoFunctor* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void GetRunningQuestTopicInfoFunctor_dtor(Arr* self)
+void GetRunningQuestTopicInfoFunctor_dtor(GetRunningQuestTopicInfoFunctor* self)
 {
     if (self->data) {
         self->Deallocate();

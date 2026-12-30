@@ -1404,13 +1404,13 @@ public:
     void Unlock();
 };
 
-struct ResourceHandle {
+struct WaitCondition {
     void* object;
 
     void Scaleform_WaitCondition_NotifyAll();
 };
 
-struct ResourceSlot {
+struct DICommandQueue {
     void* unk00;
     void* unk08;
     void* unk10;
@@ -1420,13 +1420,13 @@ struct ResourceSlot {
     void* unk30;
     void* unk38;
     void* unk40;
-    ResourceHandle handle;
+    WaitCondition handle;
 
     void Scaleform_Render_DICommandQueue_notifyCommandSetFinished(void** result);
 };
 
 // Clears the result and releases the held resource under the slot lock.
-void ResourceSlot::Scaleform_Render_DICommandQueue_notifyCommandSetFinished(void** result)
+void DICommandQueue::Scaleform_Render_DICommandQueue_notifyCommandSetFinished(void** result)
 {
     Mutex::Locker locker(&lock);
     *result = 0;

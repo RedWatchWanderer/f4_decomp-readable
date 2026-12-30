@@ -64,7 +64,7 @@ extern float BSShadowParabolicLight_fCurrentRenderRadius;  // the parabolic shad
 extern float BSShadowParabolicLight_fCurrentDir;  // the facing of the parabolic map being drawn (+1 front, -1 back)
 
 // src: reasoned layout. One shadow map of the light (0xF0 bytes).
-struct ParabolicShadowMap {
+struct ShadowMapData {
     void* unk000;
     void* unk008;
     void* unk010;
@@ -73,8 +73,8 @@ struct ParabolicShadowMap {
     void* unk028;
     void* unk030;
     void* unk038;
-    void* unk040;
-    void* unk048;
+    void* spCamera;
+    void* spAccumulator;
     void* unk050;
     void* unk058;
     void* unk060;
@@ -89,22 +89,22 @@ struct ParabolicShadowMap {
     void* unk0A8;
     void* unk0B0;
     void* unk0B8;
-    void* unk0C0;
+    void* kClipPlanes_m_Pad;
     void* unk0C8;
     void* unk0D0;
     void* unk0D8;
-    void* unk0E0;
+    void* pCullingProcess;
     void* unk0E8;
 };
 
 // src: reasoned layout. The light's shadow parameters (the range at +0x138).
-struct ParabolicShadowParams {
+struct NiLight {
     void* unk000;
     void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -131,14 +131,14 @@ struct ParabolicShadowParams {
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject;
+    void* m_uFlags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
     void* unk128;
     void* unk130;
-    float range;  // 138
+    float m_kSpec_r;  // 138
 };
 
 // src: RTTI (.?AVBSShadowParabolicLight@@); fields from this function
@@ -174,7 +174,7 @@ public:
     void* fSpotParam;
     void* unk0A8;
     void* unk0B0;
-    ParabolicShadowParams* params;   // B8
+    NiLight* params;   // B8
     void* lFadeNodeList_m_pkHead;
     void* lFadeNodeList_m_pkTail;
     void* unk0D0;
@@ -203,10 +203,10 @@ public:
     BSLensFlareRenderData* pLensFlare;
     uint32_t mapCount;               // 190
     uint32_t unk194;
-    ParabolicShadowMap* maps;        // 198
+    ShadowMapData* maps;        // 198
 };
 
-void BSShadowLight_RenderShadowMap(BSShadowParabolicLight* light, ParabolicShadowMap* map);  // renders one shadow map
+void BSShadowLight_RenderShadowMap(BSShadowParabolicLight* light, ShadowMapData* map);  // renders one shadow map
 
 // src: RTTI (slot 10 of BSShadowParabolicLight's vtable) and a reasoned name. Renders the shadow maps selected in mask,
 // the second facing backwards, with the light's range published for the shaders while each is drawn.
@@ -218,7 +218,7 @@ void RenderShadowMaps(BSShadowParabolicLight* light, uint32_t mask)
             if (i != 1) {
                 BSShadowParabolicLight_fCurrentDir = 1.0f;
             }
-            BSShadowParabolicLight_fCurrentRenderRadius = light->params->range;
+            BSShadowParabolicLight_fCurrentRenderRadius = light->params->m_kSpec_r;
             BSShadowLight_RenderShadowMap(light, &light->maps[i]);
             BSShadowParabolicLight_fCurrentRenderRadius = -1.0f;
         }

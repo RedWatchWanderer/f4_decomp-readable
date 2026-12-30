@@ -678,16 +678,16 @@ void ArchiveManager::AddToFileList(BSSimpleList<char const *> *apFileNameList,
 
 // @f4 0x141b5bc50
 namespace ns_ArchiveManager_GetRandomFileNameForDirectory {
-struct CRITICAL_SECTION {
-  void *debugInfo;
+struct BSCriticalSection {
+  void *CriticalSection_DebugInfo;
   long lockCount, recursionCount;
-  void *owningThread, *lockSemaphore;
-  size_t spinCount;
+  void *owningThread, *CriticalSection_LockSemaphore;
+  size_t CriticalSection_SpinCount;
 };
 extern "C" __declspec(dllimport) void __stdcall
-EnterCriticalSection(CRITICAL_SECTION *);
+EnterCriticalSection(BSCriticalSection *);
 extern "C" __declspec(dllimport) void __stdcall
-LeaveCriticalSection(CRITICAL_SECTION *);
+LeaveCriticalSection(BSCriticalSection *);
 
 enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
 class BSHash {
@@ -709,7 +709,7 @@ class Archive : public BSFile, public NiRefObject, public BSArchive {
 public:
   __int64 ArchiveFileTime;
   size_t uiFileNameArrayOffset, uiLastDirectoryIndex, uiLastFileIndex;
-  CRITICAL_SECTION ArchiveCriticalSection;
+  BSCriticalSection ArchiveCriticalSection;
   unsigned char cArchiveFlags;
   bool FindDirectory(BSHash &, size_t &, const char *);
   char *GetFileString(size_t, size_t);
@@ -1049,21 +1049,21 @@ struct ArchiveRef {
   }
 };
 
-struct FileRecord {
+struct BSFileEntry {
   BSHash name;
-  unsigned int size;
-  unsigned int uiSizeAndFlags;               // +0x0c
-  bool alternate() const { return (uiSizeAndFlags >> 31) != 0; }
+  unsigned int iSize;
+  unsigned int iOffset;               // +0x0c
+  bool alternate() const { return (iOffset >> 31) != 0; }
   bool available(unsigned char flags, bool includeBoth) const {
     return (includeBoth || alternate() == bool((flags >> 3) & 1)) &&
-           (uiSizeAndFlags & 0x7fffffff) != 0;
+           (iOffset & 0x7fffffff) != 0;
   }
 };
 
-struct DirectoryRecord {
+struct BSDirectoryEntry {
   BSHash name;
-  unsigned int count;
-  FileRecord *pFiles;                        // +0x10
+  unsigned int uiFiles;
+  BSFileEntry *pFiles;                        // +0x10
 };
 
 extern bool ArchiveManager_bCheckRuntimeCollisions;
@@ -1076,14 +1076,14 @@ public:
   unsigned int archiveFlags;                 // +0x1cc
   char folderIndex[0x10];                    // +0x1d0..+0x1e0
   unsigned short usArchiveTypes;             // +0x1e0
-  DirectoryRecord *pDirectories;             // +0x1e8
+  BSDirectoryEntry *pDirectories;             // +0x1e8
   char lookupState[0x18];                    // +0x1f0..+0x208
   ArchiveIndex lastFile;                     // +0x208
   char directoryState[0x28];                 // +0x210..+0x238
   unsigned char flags;                       // +0x238
 
   bool hasNames() const { return ((archiveFlags >> 1) & 1) != 0; }
-  bool Archive_CheckInvalidateFile(const FileRecord *, const char *) const;
+  bool Archive_CheckInvalidateFile(const BSFileEntry *, const char *) const;
   const char *Archive_GetFileString(ArchiveIndex, ArchiveIndex) const;
 };
 
@@ -1098,10 +1098,10 @@ bool Archive_FindFileInDirectory(Archive *archive, ArchiveIndex folderIndex,
   if (archive->flags & 1)
     return false;
   bool found = false;
-  DirectoryRecord &folder = archive->pDirectories[folderIndex];
+  BSDirectoryEntry &folder = archive->pDirectories[folderIndex];
   ArchiveIndex index = archive->lastFile;
-  if (index < folder.count) {
-    const FileRecord &file = folder.pFiles[index];
+  if (index < folder.uiFiles) {
+    const BSFileEntry &file = folder.pFiles[index];
     if (file.available(archive->flags, includeBoth) &&
         name.compare(file.name) == 0) {
       if (!archive->Archive_CheckInvalidateFile(&file, path)) {
@@ -1114,9 +1114,9 @@ bool Archive_FindFileInDirectory(Archive *archive, ArchiveIndex folderIndex,
     }
   }
   {
-    ArchiveIndex high = folder.count;
-    if (folder.count) {
-      const FileRecord *entry;
+    ArchiveIndex high = folder.uiFiles;
+    if (folder.uiFiles) {
+      const BSFileEntry *entry;
       ArchiveIndex low = 0, half;
       int order;
       do {
@@ -1131,7 +1131,7 @@ bool Archive_FindFileInDirectory(Archive *archive, ArchiveIndex folderIndex,
         else
           break;
       } while (half);
-      const FileRecord &file = *entry;
+      const BSFileEntry &file = *entry;
       if (!order && file.available(archive->flags, includeBoth) &&
           !archive->Archive_CheckInvalidateFile(&file, path)) {
         result = index;
@@ -1211,8 +1211,8 @@ void ArchiveManager::InvalidateFileInArchives(BSHash &arDirectoryHash, BSHash &a
       if (Archive_FindDirectory(archive.ptr, arDirectoryHash, uiDirectoryIndex, 0)) {
         unsigned __int64 uiDirectory = uiDirectoryIndex;
         if (Archive_FindFileInDirectory(archive.ptr, uiDirectory, arFileHash, uiFileIndex, 0, false)) {
-          FileRecord *pFile = archive.ptr->pDirectories[uiDirectory].pFiles + uiFileIndex;
-          pFile->uiSizeAndFlags &= 0x80000000;
+          BSFileEntry *pFile = archive.ptr->pDirectories[uiDirectory].pFiles + uiFileIndex;
+          pFile->iOffset &= 0x80000000;
         }
       }
     }

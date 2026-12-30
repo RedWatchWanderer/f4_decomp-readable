@@ -397,9 +397,9 @@ void BSTSmallArrayHeapAllocator_120_Allocate(void* apArg1, void* apArg2, void* a
 
 // @f4 0x140aa0e00
 namespace ns_BSTValueEventSource_BlockPipboyOpeningEvent_BroadcastEvent {
-struct Request {
-    uint8_t value;
-    uint8_t hasValue;
+struct BlockPipboyOpeningEvent {
+    uint8_t OptionalValue_AlignedBuffer;
+    uint8_t OptionalValue_hasValue;
 };
 
 struct Registry {
@@ -425,7 +425,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStat
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 Manager* BSTGlobalEvent_EventSource_BlockPipboyOpeningEvent_ctor(void* table, char* name);
-void BSTEventSource_BlockPipboyOpeningEvent_Notify(Registry* registry, Request* request);
+void BSTEventSource_BlockPipboyOpeningEvent_Notify(Registry* registry, BlockPipboyOpeningEvent* request);
 
 inline void Release(BSSpinLock* lock)
 {
@@ -440,15 +440,15 @@ void BSTValueEventSource_BlockPipboyOpeningEvent_BroadcastEvent(LockedObject* ob
     BSSpinLock* lock = &object->lock;
     BSSpinLock_Lock(lock, 0);
     if (object->hasValue) {
-        Request request;
-        request.value = object->value;
-        request.hasValue = 1;
+        BlockPipboyOpeningEvent request;
+        request.OptionalValue_AlignedBuffer = object->value;
+        request.OptionalValue_hasValue = 1;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent = BSTGlobalEvent_EventSource_BlockPipboyOpeningEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_BlockPipboyOpeningEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTEventSource_BlockPipboyOpeningEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent->registry, &request);
     } else {
-        Request request;
-        request.hasValue = 0;
+        BlockPipboyOpeningEvent request;
+        request.OptionalValue_hasValue = 0;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent = BSTGlobalEvent_EventSource_BlockPipboyOpeningEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_BlockPipboyOpeningEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTEventSource_BlockPipboyOpeningEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent->registry, &request);
@@ -459,9 +459,9 @@ void BSTValueEventSource_BlockPipboyOpeningEvent_BroadcastEvent(LockedObject* ob
 
 // @f4 0x140aa1050
 namespace ns_BSTValueEventSource_RolloverSuppressedEvent_BroadcastEvent {
-struct Request {
-    uint8_t value;
-    uint8_t hasValue;
+struct RolloverSuppressedEvent {
+    uint8_t OptionalValue_AlignedBuffer;
+    uint8_t OptionalValue_hasValue;
 };
 
 struct Registry {
@@ -487,7 +487,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStat
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 Manager* BSTGlobalEvent_EventSource_RolloverSuppressedEvent_ctor(void* table, char* name);
-void BSTEventSource_RolloverSuppressedEvent_Notify(Registry* registry, Request* request);
+void BSTEventSource_RolloverSuppressedEvent_Notify(Registry* registry, RolloverSuppressedEvent* request);
 
 inline void Release(BSSpinLock* lock)
 {
@@ -502,15 +502,15 @@ void BSTValueEventSource_RolloverSuppressedEvent_BroadcastEvent(LockedObject* ob
     BSSpinLock* lock = &object->lock;
     BSSpinLock_Lock(lock, 0);
     if (object->hasValue) {
-        Request request;
-        request.value = object->value;
-        request.hasValue = 1;
+        RolloverSuppressedEvent request;
+        request.OptionalValue_AlignedBuffer = object->value;
+        request.OptionalValue_hasValue = 1;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent = BSTGlobalEvent_EventSource_RolloverSuppressedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_RolloverSuppressedEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTEventSource_RolloverSuppressedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent->registry, &request);
     } else {
-        Request request;
-        request.hasValue = 0;
+        RolloverSuppressedEvent request;
+        request.OptionalValue_hasValue = 0;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent = BSTGlobalEvent_EventSource_RolloverSuppressedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_RolloverSuppressedEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTEventSource_RolloverSuppressedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent->registry, &request);

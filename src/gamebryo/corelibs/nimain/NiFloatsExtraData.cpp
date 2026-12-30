@@ -50,7 +50,7 @@ void NiFloatsExtraData::CopyMembers(NiFloatsExtraData* pDest, NiCloningProcess& 
 // @f4 0x141bd1740
 namespace ns_NiFloatsExtraData_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -60,57 +60,57 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 void* NiMalloc_uint64(size_t size);  // NiMalloc (engine heap)
 
 // src: RTTI (.?AVNiFloatsExtraData@@); the array this function loads (count and data)
-struct NiFloatsExtraDataLoadView {
+struct NiFloatsExtraData {
     void* vtable;
     void* unk08;
-    void* unk10;
-    uint32_t count;  // 18
+    void* m_kName;
+    uint32_t m_uiSize;  // 18
     uint32_t unk1C;
-    float* data;     // 20
+    float* m_pfValue;     // 20
 };
 
-void NiExtraData_LoadBinary(NiFloatsExtraDataLoadView* data, PairStream& stream);  // NiExtraData::LoadBinary
+void NiExtraData_LoadBinary(NiFloatsExtraData* data, NiStream& stream);  // NiExtraData::LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by NiFloatsExtraData) and RTTI. Loads the base part and
 // the element count, then allocates and reads the elements (no block for an empty array).
-void LoadBinary(NiFloatsExtraDataLoadView* data, PairStream& stream)
+void LoadBinary(NiFloatsExtraData* data, NiStream& stream)
 {
     NiExtraData_LoadBinary(data, stream);
-    PairLoadBinary(stream, data->count);
-    if (data->count) {
-        data->data = static_cast<float*>(NiMalloc_uint64(data->count * sizeof(float)));
-        PairBinaryStream* input = stream.input;
-        input->bytesDone += input->Read(data->data, data->count * sizeof(float));
+    PairLoadBinary(stream, data->m_uiSize);
+    if (data->m_uiSize) {
+        data->m_pfValue = static_cast<float*>(NiMalloc_uint64(data->m_uiSize * sizeof(float)));
+        NiBinaryStream* input = stream.m_pkIstr;
+        input->m_uiAbsoluteCurrentPos += input->Read(data->m_pfValue, data->m_uiSize * sizeof(float));
     } else {
-        data->data = 0;
+        data->m_pfValue = 0;
     }
 }
 }   // namespace ns_NiFloatsExtraData_LoadBinary
@@ -136,7 +136,7 @@ void NiFloatsExtraData_RegisterStreamables(void)
 // @f4 0x141bd1800
 namespace ns_NiFloatsExtraData_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -146,58 +146,58 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: modding community (NiStreamSaveBinary for an array, inlined: one Write of the whole block)
 template <class T>
-inline void PairSaveBinaryArray(PairStream& stream, const T* values, uint32_t count)
+inline void PairSaveBinaryArray(NiStream& stream, const T* values, uint32_t count)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(values, static_cast<uint32_t>(sizeof(T)) * count);
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(values, static_cast<uint32_t>(sizeof(T)) * count);
 }
 
 // src: RTTI (.?AVNiFloatsExtraData@@); the array this function saves (count and data)
-struct NiFloatsExtraDataArrayView {
+struct NiFloatsExtraData {
     void* vtable;
     void* unk08;
-    void* unk10;
-    uint32_t count;  // 18
+    void* m_kName;
+    uint32_t m_uiSize;  // 18
     uint32_t unk1C;
-    float* data;     // 20
+    float* m_pfValue;     // 20
 };
 
-void NiExtraData_SaveBinary(NiFloatsExtraDataArrayView* data, PairStream& stream);  // NiExtraData::SaveBinary
+void NiExtraData_SaveBinary(NiFloatsExtraData* data, NiStream& stream);  // NiExtraData::SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiFloatsExtraData) and RTTI. Saves the base part, the
 // element count, then the elements in one block.
-void SaveBinary(NiFloatsExtraDataArrayView* data, PairStream& stream)
+void SaveBinary(NiFloatsExtraData* data, NiStream& stream)
 {
     NiExtraData_SaveBinary(data, stream);
-    PairSaveBinary(stream, data->count);
-    PairSaveBinaryArray(stream, data->data, data->count);
+    PairSaveBinary(stream, data->m_uiSize);
+    PairSaveBinaryArray(stream, data->m_pfValue, data->m_uiSize);
 }
 }   // namespace ns_NiFloatsExtraData_SaveBinary
 
@@ -259,23 +259,23 @@ NiFloatsExtraData* NiFloatsExtraData_CreateObject()
 
 // @f4 0x141bd19b0
 namespace ns_NiFloatsExtraData_ctor_uint {
-struct Object;
+struct NiFloatsExtraData;
 
-struct Object
+struct NiFloatsExtraData
 {
 	void** pVtable;
 	char pad08[0x18];
-	unsigned __int64 u20;
+	unsigned __int64 m_pfValue;
 };
 
 extern void* NiFloatsExtraData_vftable[];
 void NiExtraData_ctor();
-void NiFloatsExtraData_SetArray(Object*, unsigned int, unsigned __int64);
+void NiFloatsExtraData_SetArray(NiFloatsExtraData*, unsigned int, unsigned __int64);
 
-Object* NiFloatsExtraData_ctor_uint(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+NiFloatsExtraData* NiFloatsExtraData_ctor_uint(NiFloatsExtraData* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
 	NiExtraData_ctor();
-	apThis->u20 = 0;
+	apThis->m_pfValue = 0;
 	apThis->pVtable = NiFloatsExtraData_vftable;
 	NiFloatsExtraData_SetArray(apThis, (unsigned int)auiArg1, auiArg2);
 	return apThis;
@@ -316,18 +316,18 @@ void NiFloatsExtraData::SetArray(uint32_t uiSize, const float* pfValue) {
 
 // @f4 0x141bd1b50
 namespace ns_NiFloatsExtraData_SetValue {
-struct Array {
+struct NiFloatsExtraData {
     char unk00[0x18];
-    unsigned int count;  // 18
+    unsigned int m_uiSize;  // 18
     unsigned int unk1c;  // 1c
-    float* values;       // 20
+    float* m_pfValue;       // 20
 };
 
 // src: reasoned; stores value i when it is in range; true on success. Name unknown.
-bool NiFloatsExtraData_SetValue(Array* array, unsigned int i, float value)
+bool NiFloatsExtraData_SetValue(NiFloatsExtraData* array, unsigned int i, float value)
 {
-    if (i < array->count) {
-        array->values[i] = value;
+    if (i < array->m_uiSize) {
+        array->m_pfValue[i] = value;
         return true;
     }
     return false;
@@ -336,18 +336,18 @@ bool NiFloatsExtraData_SetValue(Array* array, unsigned int i, float value)
 
 // @f4 0x141bd1b70
 namespace ns_NiFloatsExtraData_GetValue {
-struct Array {
+struct NiFloatsExtraData {
     char unk00[0x18];
-    unsigned int count;  // 18
+    unsigned int m_uiSize;  // 18
     unsigned int unk1c;  // 1c
-    float* values;       // 20
+    float* m_pfValue;       // 20
 };
 
 // src: reasoned; value i, or 0 out of range. Name unknown.
-float NiFloatsExtraData_GetValue(const Array* array, unsigned int i)
+float NiFloatsExtraData_GetValue(const NiFloatsExtraData* array, unsigned int i)
 {
-    if (i < array->count) {
-        return array->values[i];
+    if (i < array->m_uiSize) {
+        return array->m_pfValue[i];
     }
     return 0.0f;
 }
@@ -364,7 +364,7 @@ void CreateNS_NiFloatsExtraData_Create(void)
 
 // @f4 0x141bd1ba0
 namespace ns_NiFloatsExtraData_ctor {
-extern void* NiFloatsExtraData_vftable[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();Object* NiFloatsExtraData_ctor();};Object* Object::NiFloatsExtraData_ctor(){NiExtraData_ctor();vtable=NiFloatsExtraData_vftable;data=0;count=0;return this;}
+extern void* NiFloatsExtraData_vftable[];struct NiFloatsExtraData{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();NiFloatsExtraData* NiFloatsExtraData_ctor();};NiFloatsExtraData* NiFloatsExtraData::NiFloatsExtraData_ctor(){NiExtraData_ctor();vtable=NiFloatsExtraData_vftable;data=0;count=0;return this;}
 }   // namespace ns_NiFloatsExtraData_ctor
 
 // @f4 0x141bd1bd0
@@ -384,13 +384,13 @@ uint64_t NiFloatsExtraData_dtor(uint64_t self)
 
 // @f4 0x141bd1c10
 namespace ns_NiFloatsExtraData_scalar_deleting_dtor {
-struct Object;
+struct NiFloatsExtraData;
 
-struct Object
+struct NiFloatsExtraData
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* m_pfValue; // +0x20
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -401,11 +401,11 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 void* NiExtraData_dtor(void*);
 
-void* NiFloatsExtraData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiFloatsExtraData_scalar_deleting_dtor(NiFloatsExtraData* apArg1, int apArg2)
 {
     apArg1->m0 = NiFloatsExtraData_vftable;
-    NiFree_NiMemoryDefines(apArg1->m20, apArg2);
-    apArg1->m20 = 0;
+    NiFree_NiMemoryDefines(apArg1->m_pfValue, apArg2);
+    apArg1->m_pfValue = 0;
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

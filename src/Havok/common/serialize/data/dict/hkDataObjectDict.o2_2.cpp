@@ -6,23 +6,23 @@
 
 // @f4 0x1417d1ea0
 namespace ns_VariableIntArrayImplementation_asInt64 {
-struct View {
+struct VariableIntArrayImplementation {
     char unk00[0x18];
-    int kind;           // 18
+    int m_arrayType;           // 18
     int unk1c;          // 1c
-    int* small;         // 20
+    int* m_int32Array_m_data;         // 20
     void* unk28;        // 28
-    long long* large;   // 30
+    long long* m_int64Array_m_data;   // 30
 };
 
 // src: reasoned; element i of the 32-bit table (kind 0, widened) or the 64-bit table (kind 1), else 0. Name unknown.
-long long VariableIntArrayImplementation_asInt64(const View* view, int i)
+long long VariableIntArrayImplementation_asInt64(const VariableIntArrayImplementation* view, int i)
 {
-    switch (view->kind) {
+    switch (view->m_arrayType) {
     case 0:
-        return view->small[i];
+        return view->m_int32Array_m_data[i];
     case 1:
-        return view->large[i];
+        return view->m_int64Array_m_data[i];
     }
     return 0;
 }
@@ -30,23 +30,23 @@ long long VariableIntArrayImplementation_asInt64(const View* view, int i)
 
 // @f4 0x1417d1f50
 namespace ns_VariableIntArrayImplementation_asInt {
-struct View {
+struct VariableIntArrayImplementation {
     char unk00[0x18];
-    int kind;           // 18
+    int m_arrayType;           // 18
     int unk1c;          // 1c
-    int* small;         // 20
+    int* m_int32Array_m_data;         // 20
     void* unk28;        // 28
-    long long* large;   // 30
+    long long* m_int64Array_m_data;   // 30
 };
 
 // src: reasoned; element i as 32 bits from the 32-bit table (kind 0) or the 64-bit table (kind 1), else 0. Name unknown.
-int VariableIntArrayImplementation_asInt(const View* view, int i)
+int VariableIntArrayImplementation_asInt(const VariableIntArrayImplementation* view, int i)
 {
-    switch (view->kind) {
+    switch (view->m_arrayType) {
     case 0:
-        return view->small[i];
+        return view->m_int32Array_m_data[i];
     case 1:
-        return (int)view->large[i];
+        return (int)view->m_int64Array_m_data[i];
     }
     return 0;
 }

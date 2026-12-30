@@ -424,13 +424,13 @@ void BGSTerrainNode_UnloadDataRecurse(uint8_t* self, int32_t aeDataToUnload)
 
 // @f4 0x1407c5fa0
 namespace ns_BGSTerrainNode_CheckIntersectsLoadedRange {
-struct Source {
+struct BGSTerrainManager {
     uint8_t unk00[8];
     void* key;
 };
 
 struct Holder {
-    Source* source;
+    BGSTerrainManager* source;
 };
 
 struct View {
@@ -441,13 +441,13 @@ struct View {
     void* blocker;
 };
 
-struct Item {
-    Source* source;
+struct BGSTerrainNode {
+    BGSTerrainManager* pManager;
     uint8_t unk08[0x38];
-    uint32_t flags;
+    uint32_t uiNodeState;
     uint8_t unk44[4];
-    int16_t x;
-    int16_t y;
+    int16_t sBaseCellX;
+    int16_t sBaseCellY;
 };
 
 extern View* tes_2;
@@ -455,26 +455,26 @@ extern uint32_t BGSTerrainNode_Settings_uGridsToLoad;
 extern int32_t uGridsToLoad_uValue_str;
 void* TES_GetWorldSpace(View* view);
 
-void BGSTerrainNode_CheckIntersectsLoadedRange(Item* item)
+void BGSTerrainNode_CheckIntersectsLoadedRange(BGSTerrainNode* item)
 {
-    void* key = item->source->key;
+    void* key = item->pManager->key;
     if (key != TES_GetWorldSpace(tes_2) || tes_2->blocker != 0) {
-        item->flags &= 0xffffbfff;
+        item->uiNodeState &= 0xffffbfff;
         return;
     }
     View* view = tes_2;
     int32_t left = view->extent;
     int32_t top = view->origin;
-    uint32_t flags = item->flags;
+    uint32_t flags = item->uiNodeState;
     int32_t margin = BGSTerrainNode_Settings_uGridsToLoad >> 1;
     int32_t span = (flags >> 0x15) & 0x3fc;
     left -= margin;
     top -= margin;
-    if (uGridsToLoad_uValue_str + left < item->x || left > item->x + span || uGridsToLoad_uValue_str + top < item->y || top > item->y + span)
+    if (uGridsToLoad_uValue_str + left < item->sBaseCellX || left > item->sBaseCellX + span || uGridsToLoad_uValue_str + top < item->sBaseCellY || top > item->sBaseCellY + span)
         flags &= ~0x4000u;
     else
         flags |= 0x4000;
-    item->flags = flags;
+    item->uiNodeState = flags;
 }
 }   // namespace ns_BGSTerrainNode_CheckIntersectsLoadedRange
 
@@ -1662,7 +1662,7 @@ bool BGSTerrainNode_ShouldLoadBlock(void* a)
 namespace ns_BGSTerrainNode_ShouldLoadTrees {
 extern float BGSTerrainNode_Settings_fTreeLoadDistanceSq;  // threshold
 
-struct ThresholdSubject
+struct BGSTerrainNode
 {
 	float BGSTerrainNode_GetRangeSq();  // current value
 
@@ -1670,7 +1670,7 @@ struct ThresholdSubject
 };
 
 // src: reasoned - true while the subject's value is below the threshold.
-bool ThresholdSubject::BGSTerrainNode_ShouldLoadTrees()
+bool BGSTerrainNode::BGSTerrainNode_ShouldLoadTrees()
 {
 	return BGSTerrainNode_GetRangeSq() < BGSTerrainNode_Settings_fTreeLoadDistanceSq;
 }
@@ -2047,7 +2047,7 @@ struct ObjectPointerArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Owner of an object list at 0x68.
-struct ObjectListOwner
+struct BGSTerrainManager
 {
     uint8_t unk00[0x68];
     ObjectPointerArray objects;  // 0x68
@@ -2056,7 +2056,7 @@ struct ObjectListOwner
 };
 
 // Appends an object to the list.
-void ObjectListOwner::BGSTerrainManager_AddUpdateNode(ListedObject* object)
+void BGSTerrainManager::BGSTerrainManager_AddUpdateNode(ListedObject* object)
 {
     objects.PushBack(object);
 }

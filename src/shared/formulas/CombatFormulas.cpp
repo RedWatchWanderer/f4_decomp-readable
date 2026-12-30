@@ -362,16 +362,16 @@ struct Object
     int32_t unk2a0;
 };
 
-struct Object3;
+struct BGSObjectInstance;
 
-void BGSObjectInstance_ctor(Object3* dest, const Object3* src);
-void BGSObjectInstance_ctor_TESForm(Object3* dest, Object* form, InstanceData* data);
+void BGSObjectInstance_ctor(BGSObjectInstance* dest, const BGSObjectInstance* src);
+void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* dest, Object* form, InstanceData* data);
 
-struct Object3
+struct BGSObjectInstance
 {
-    Object3(const Object3& other) { BGSObjectInstance_ctor(this, &other); }
-    Object3(Object* form, InstanceData* data) { BGSObjectInstance_ctor_TESForm(this, form, data); }
-    ~Object3()
+    BGSObjectInstance(const BGSObjectInstance& other) { BGSObjectInstance_ctor(this, &other); }
+    BGSObjectInstance(Object* form, InstanceData* data) { BGSObjectInstance_ctor_TESForm(this, form, data); }
+    ~BGSObjectInstance()
     {
         InstanceData* value = data;
         if (value)
@@ -431,7 +431,7 @@ struct AttackDataRef
     AttackData* ptr;
 };
 
-struct Object4
+struct ActorValueOwner
 {
     uint64_t unk00;
 };
@@ -441,31 +441,31 @@ struct Base
     uint8_t unk00[0x58];
 };
 
-struct Object5 : Base, Object4
+struct Actor : Base, ActorValueOwner
 {
 };
 
-const Object2& Actor_GetCurrentAttackData(const Object5* actor);
-int32_t CombatFormulas_CalcStagger(Object4* victim, Object4* attacker, int32_t damage);
+const Object2& Actor_GetCurrentAttackData(const Actor* actor);
+int32_t CombatFormulas_CalcStagger(ActorValueOwner* victim, ActorValueOwner* attacker, int32_t damage);
 
-int32_t CombatFormulas_CalcAttackStagger(Object4* victim, Object4* attacker,
-                      const Object3& weapon)
+int32_t CombatFormulas_CalcAttackStagger(ActorValueOwner* victim, ActorValueOwner* attacker,
+                      const BGSObjectInstance& weapon)
 {
     Object* form = weapon.form;
     int32_t attackDamage = 0;
 
-    Object3 instance =
+    BGSObjectInstance instance =
         (form != 0 && form->formType == 0x2b)
-        ? Object3(weapon)
-        : Object3(0, 0);
+        ? BGSObjectInstance(weapon)
+        : BGSObjectInstance(0, 0);
 
     int32_t weaponDamage = instance.form
         ? (instance.data ? instance.data->unk108 : instance.form->unk2a0)
         : 0;
 
     AttackDataRef attack =
-        (static_cast<Object5*>(victim) != 0)
-        ? AttackDataRef(Actor_GetCurrentAttackData(static_cast<Object5*>(victim)))
+        (static_cast<Actor*>(victim) != 0)
+        ? AttackDataRef(Actor_GetCurrentAttackData(static_cast<Actor*>(victim)))
         : AttackDataRef();
 
     if (attack.ptr)
@@ -517,14 +517,14 @@ struct BGSObjectInstance {
     }
 };
 
-struct WeaponChargeState {
+struct AimModel {
     uint8_t pad00[0x94];
-    float chargeElapsedMs;
+    float fLastShotDeltaMs;
 };
 
 struct EquippedWeaponData {
     uint8_t pad00[0x20];
-    WeaponChargeState* chargeState;
+    AimModel* chargeState;
 };
 
 struct EquippedItem {
@@ -577,9 +577,9 @@ float GetEquippedWeaponChargeProgress(const EquippedItem* equippedItem, const Ac
                 }
             }
         } else {
-            WeaponChargeState* chargeState = equippedItem->data->chargeState;
+            AimModel* chargeState = equippedItem->data->chargeState;
             if (chargeState && chargeTime > 0.0f) {
-                chargeProgress = chargeState->chargeElapsedMs / (chargeTime * 1000.0f);
+                chargeProgress = chargeState->fLastShotDeltaMs / (chargeTime * 1000.0f);
             }
         }
     }
@@ -658,16 +658,16 @@ public:
     uint8_t ucFormType;  // +0x1A
 };
 
-class Unknown_Data {
+class AimModel {
 public:
     uint8_t auiData00[0x3C];
-    float fData3C;  // +0x3C
+    float AimModelData_fAimModelBaseStability;  // +0x3C
 };
 
 class EquippedWeaponData {
 public:
     uint8_t auiData00[0x20];
-    Unknown_Data* pData20;  // +0x20
+    AimModel* pData20;  // +0x20
 };
 
 class EquippedItem {
@@ -680,10 +680,10 @@ public:
 struct Unknown_Lambda {
     BSContainer::ForEachResult operator()(const EquippedItem& arItem) const
     {
-        Unknown_Data* pData = arItem.pData->pData20;
+        AimModel* pData = arItem.pData->pData20;
         if (pData) {
             float& rfValue = ***pppfValue;
-            rfValue = !(rfValue >= pData->fData3C) ? rfValue : pData->fData3C;
+            rfValue = !(rfValue >= pData->AimModelData_fAimModelBaseStability) ? rfValue : pData->AimModelData_fAimModelBaseStability;
         }
         return BSContainer::kContinue;
     }

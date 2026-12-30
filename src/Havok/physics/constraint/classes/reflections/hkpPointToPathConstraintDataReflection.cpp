@@ -94,21 +94,21 @@ const void* getVtablehkpPointToPathConstraintData()
 
 // @f4 0x141de0f20
 namespace ns_hkpBridgeAtoms_ctor {
-struct Object;
+struct hkpBridgeAtoms;
 
-struct Object
+struct hkpBridgeAtoms
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_bridgeAtom_m_constraintData; // +0x10
 };
 
-void hkpBridgeConstraintAtom_init(Object*, void*);
+void hkpBridgeConstraintAtom_init(hkpBridgeAtoms*, void*);
 
-void* hkpBridgeAtoms_ctor(Object* apArg1, int apArg2)
+void* hkpBridgeAtoms_ctor(hkpBridgeAtoms* apArg1, int apArg2)
 {
     if (apArg2 != 0)
     {
-        hkpBridgeConstraintAtom_init(apArg1, apArg1->m10);
+        hkpBridgeConstraintAtom_init(apArg1, apArg1->m_bridgeAtom_m_constraintData);
     }
     return apArg1;
 }
@@ -116,21 +116,21 @@ void* hkpBridgeAtoms_ctor(Object* apArg1, int apArg2)
 
 // @f4 0x141de0f40
 namespace ns_hkpBridgeConstraintAtom_ctor {
-struct Object;
+struct hkpBridgeConstraintAtom;
 
-struct Object
+struct hkpBridgeConstraintAtom
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_constraintData; // +0x10
 };
 
-void hkpBridgeConstraintAtom_init(Object*, void*);
+void hkpBridgeConstraintAtom_init(hkpBridgeConstraintAtom*, void*);
 
-void* hkpBridgeConstraintAtom_ctor(Object* apArg1, int apArg2)
+void* hkpBridgeConstraintAtom_ctor(hkpBridgeConstraintAtom* apArg1, int apArg2)
 {
     if (apArg2 != 0)
     {
-        hkpBridgeConstraintAtom_init(apArg1, apArg1->m10);
+        hkpBridgeConstraintAtom_init(apArg1, apArg1->m_constraintData);
     }
     return apArg1;
 }

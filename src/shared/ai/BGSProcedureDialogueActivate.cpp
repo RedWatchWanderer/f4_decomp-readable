@@ -303,16 +303,16 @@ public:
   bool bHeadTrackTarget;
   ActorHandle GetActorToSpeakTo() const { return hActorToSpeakTo; }
 };
-struct PackageContext {
+struct BGSProcessParams {
   Actor *actor;
   TESPackage *package;
-  BGSPackageDataList *data;
+  BGSPackageDataList *PackageData;
 };
 class BGSProcessContext {
 public:
-  PackageContext *package;
+  BGSProcessParams *package;
   BGSProcedureDialogueActivateExecState *state;
-  BGSPackageDataList &Data() const { return *package->data; }
+  BGSPackageDataList &Data() const { return *package->PackageData; }
 };
 class BGSProcedureBase {
 public:
@@ -384,7 +384,7 @@ struct VTable {
     void* (__fastcall* func48)(void* self);
 };
 
-struct Obj {
+struct BGSProcedureDialogueActivate {
     VTable* vtable;
 };
 
@@ -393,14 +393,14 @@ struct Inner {
     void* ptr;
 };
 
-struct Arg {
-    uint64_t unk_field_3;
-    Inner* inner;
+struct BGSProcessContext {
+    uint64_t rParams;
+    Inner* rExecState;
 };
 
-extern "C" void BGSProcedureDialogueActivate_InitActorLocation(Obj* self, Arg* arg, void* out)
+extern "C" void BGSProcedureDialogueActivate_InitActorLocation(BGSProcedureDialogueActivate* self, BGSProcessContext* arg, void* out)
 {
-    Inner* inner = arg->inner;
+    Inner* inner = arg->rExecState;
     if (inner->ptr == nullptr) {
         self->vtable->func48(self);
     }
@@ -1261,11 +1261,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1274,7 +1274,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1314,16 +1314,16 @@ struct ConditionArray
     uint32_t count;
 };
 
-struct ProcedureConditions
+struct ParameterArray
 {
     ConditionArray array;
-    bool active;
+    bool bPointerMode;
 
-    ProcedureConditions()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&array.storage);
         BSTArrayBase_ctor(&array.count);
-        active = false;
+        bPointerMode = false;
     }
 };
 
@@ -1334,7 +1334,7 @@ public:
 
     virtual void Execute();
 
-    ProcedureConditions conditions;
+    ParameterArray conditions;
     uint32_t procedureFlags;
     BGSProcedureBase* parent;
 };
@@ -1562,22 +1562,22 @@ void* BGSProcedureDialogueActivate::BGSProcedureDialogueActivate_scalar_deleting
 
 // @f4 0x1406cb7b0
 namespace ns_BGSProcedureDialogueActivateExecState_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct BGSProcedureDialogueActivateExecState;
+struct BSPathingRequest;
 
-struct Object
+struct BGSProcedureDialogueActivateExecState
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    Object2* m18; // +0x18
+    BSPathingRequest* spPathRequest; // +0x18
     uint8_t pad20[0x8];
     unsigned char m28; // +0x28
 };
 
-struct Object2
+struct BSPathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -1586,19 +1586,19 @@ extern unsigned char IProcedureTreeExecState_vftable[];
 extern unsigned char BGSProcedureDialogueActivateExecState_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BGSTopicSubtypeUnion_dtor(void*);
-void* BGSProcedureDialogueActivateExecState_RecycleChildren(Object*, int);
+void* BGSProcedureDialogueActivateExecState_RecycleChildren(BGSProcedureDialogueActivateExecState*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSProcedureDialogueActivateExecState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSProcedureDialogueActivateExecState_scalar_deleting_dtor(BGSProcedureDialogueActivateExecState* apArg1, int apArg2)
 {
     apArg1->m0 = BGSProcedureDialogueActivateExecState_vftable;
     BGSProcedureDialogueActivateExecState_RecycleChildren(apArg1, apArg2);
     BGSTopicSubtypeUnion_dtor(&apArg1->m28);
-    if (apArg1->m18 != 0)
+    if (apArg1->spPathRequest != 0)
     {
-        Object2* value3 = apArg1->m18;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m8) == 0)
+        BSPathingRequest* value3 = apArg1->spPathRequest;
+        if (_InterlockedDecrement((long*)&apArg1->spPathRequest->uiRefCount) == 0)
         {
             value3->vf0(1);
         }
@@ -1656,17 +1656,17 @@ void* BGSProcedureDialogueActivateExecState_GetDialogueTopicSelection(UnkObject*
 
 // @f4 0x1406cb920
 namespace ns_TESPackage_GetDialogueWait {
-struct Record
+struct TESPackage
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
-    unsigned int flags;
+    unsigned int PackData_iPackFlags;
 };
-unsigned char TESPackage_GetDialogueWait(const Record* record)
+unsigned char TESPackage_GetDialogueWait(const TESPackage* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 5);
+    unsigned char bits = static_cast<unsigned char>(record->PackData_iPackFlags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESPackage_GetDialogueWait

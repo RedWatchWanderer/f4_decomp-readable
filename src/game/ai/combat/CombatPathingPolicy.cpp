@@ -195,25 +195,25 @@ struct CombatPathingGoalPolicyStandard_Setup_Shared
     CombatPathingGoalPolicyStandard_Setup_Part part; // 0x80
 };
 
-struct CombatPathingGoalPolicyStandard_Setup_Owner
+struct CombatNavmeshSearch
 {
     uint8_t               unk000[0x168];
-    CombatPathingGoalPolicyStandard_Setup_Shared* shared; // 0x168
+    CombatPathingGoalPolicyStandard_Setup_Shared* pBuilder; // 0x168
 };
 
 // Reasoned: a view bound to an owner; copies the owner's shared part into itself.
-struct CombatPathingGoalPolicyStandard_Setup_View
+struct CombatPathingGoalPolicyStandard
 {
-    void CombatPathingGoalPolicyStandard_Setup(CombatPathingGoalPolicyStandard_Setup_Owner* owner);
+    void CombatPathingGoalPolicyStandard_Setup(CombatNavmeshSearch* owner);
 
-    CombatPathingGoalPolicyStandard_Setup_Owner* owner; // 0x00
+    CombatNavmeshSearch* pSearch; // 0x00
     uint8_t              data[8]; // 0x08
 };
 
-void CombatPathingGoalPolicyStandard_Setup_View::CombatPathingGoalPolicyStandard_Setup(CombatPathingGoalPolicyStandard_Setup_Owner* o)
+void CombatPathingGoalPolicyStandard::CombatPathingGoalPolicyStandard_Setup(CombatNavmeshSearch* o)
 {
-    owner = o;
-    BSPathingLocation_GetFastNavMeshTriLocation(&o->shared->part, data);
+    pSearch = o;
+    BSPathingLocation_GetFastNavMeshTriLocation(&o->pBuilder->part, data);
 }
 }   // namespace ns_CombatPathingGoalPolicyStandard_Setup
 
@@ -373,7 +373,7 @@ bool CombatPathingSearchPolicyStandard::CanCrossEdge(const BSFastNavmeshEdgeHand
 // @f4 0x1411ecd60
 namespace ns_CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch {
 // src: reasoned (flags at 0xDC)
-struct Data
+struct CombatPathingRequest
 {
     uint8_t unk000[0xDC];
     bool    flag0 : 1; // 0xDC
@@ -383,22 +383,22 @@ struct Data
 };
 
 // src: reasoned
-struct Source
+struct CombatNavmeshSearch
 {
     uint8_t         unk000[0x170];
-    Data* data; // 0x170
+    CombatPathingRequest* data; // 0x170
 };
 
-bool BSPathingRequest_GetLargeCreature(Data* data);
+bool BSPathingRequest_GetLargeCreature(CombatPathingRequest* data);
 
 // src: reasoned
-struct State
+struct CombatPathingSearchPolicyStandard
 {
-    void CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(Source* source);
+    void CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(CombatNavmeshSearch* source);
 
-    Source* source; // 0x00
-    Data*   data;   // 0x08
-    uint8_t           unk10;
+    CombatNavmeshSearch* pSearch; // 0x00
+    CombatPathingRequest*   data;   // 0x08
+    uint8_t           bBackwardSearch;
     bool              valid;  // 0x11
     bool              flag0;  // 0x12
     bool              flag1;  // 0x13
@@ -406,9 +406,9 @@ struct State
 };
 
 // Captures the source, its data and the data's flags.
-void State::CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(Source* s)
+void CombatPathingSearchPolicyStandard::CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(CombatNavmeshSearch* s)
 {
-    source = s;
+    pSearch = s;
     data = s->data;
     valid = BSPathingRequest_GetLargeCreature(data);
     flag0 = data->flag0;

@@ -203,9 +203,9 @@ void* hkpPointToPlaneConstraintData_isValid(Object* apArg1, Object2* apArg2)
 
 // @f4 0x141930c90
 namespace ns_hkpPointToPlaneConstraintData_getConstraintInfo {
-struct Object;
+struct hkpPointToPlaneConstraintData;
 
-struct Object
+struct hkpPointToPlaneConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -213,7 +213,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpPointToPlaneConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpPointToPlaneConstraintData_getConstraintInfo(hkpPointToPlaneConstraintData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xa0, apArg2);
 }
@@ -256,36 +256,36 @@ void hkpPointToPlaneConstraintData::getRuntimeInfo(hkBool wantRuntime, RuntimeIn
 
 // @f4 0x141930cd0
 namespace ns_hkpPointToPlaneConstraintData_Atoms_ctor {
-struct Object;
+struct Atoms;
 
-struct Object
+struct Atoms
 {
-    unsigned short m0; // +0x0
+    unsigned short m_transforms_m_type; // +0x0
     uint8_t pad2[0x8e];
-    unsigned short m90; // +0x90
+    unsigned short m_lin_m_type; // +0x90
 };
 
 
-Object* hkpPointToPlaneConstraintData_Atoms_ctor(Object* apArg1)
+Atoms* hkpPointToPlaneConstraintData_Atoms_ctor(Atoms* apArg1)
 {
-    apArg1->m0 = 2;
-    apArg1->m90 = 7;
+    apArg1->m_transforms_m_type = 2;
+    apArg1->m_lin_m_type = 7;
     return apArg1;
 }
 }   // namespace ns_hkpPointToPlaneConstraintData_Atoms_ctor
 
 // @f4 0x141930cf0
 namespace ns_hkpPointToPlaneConstraintData_dtor {
-struct Object;
+struct hkpPointToPlaneConstraintData;
 
-struct Object
+struct hkpPointToPlaneConstraintData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkpPointToPlaneConstraintData_dtor(Object* apArg1)
+void* hkpPointToPlaneConstraintData_dtor(hkpPointToPlaneConstraintData* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

@@ -162,19 +162,19 @@ struct RotationMatrix
     __m128 columns[4];
 };
 
-struct CameraAimState
+struct bhkCharacterController
 {
-    typedef void (*GetRotation)(CameraAimState*, RotationMatrix*);
+    typedef void (*GetRotation)(bhkCharacterController*, RotationMatrix*);
 
     GetRotation* dispatch;
     uint8_t inheritedState[0x1d8];
     __m128 direction;
     uint8_t motionState[0x110];
-    uint32_t flags;
+    uint32_t iFlags;
     uint8_t angularState[0x30];
-    float yaw;
-    float pitch;
-    float interpolation;
+    float fPitchAngle;
+    float fRollAngle;
+    float fPitchMult;
 };
 
 extern float bhkCharacterController_fMaxSlopeDefaultS;
@@ -200,14 +200,14 @@ inline float ClampAngle(float angle, float limit)
     return angle;
 }
 
-void bhkBipedOrientationController_CalculatePitchAndRollImpl(void* cameraController, CameraAimState* state)
+void bhkBipedOrientationController_CalculatePitchAndRollImpl(void* cameraController, bhkCharacterController* state)
 {
     RotationMatrix rotation;
-    state->dispatch[0x1b8 / sizeof(CameraAimState::GetRotation)](state, &rotation);
+    state->dispatch[0x1b8 / sizeof(bhkCharacterController::GetRotation)](state, &rotation);
     __m128 direction;
     hkVector4f_setRotatedInverseDir_hkMatrix3f(&direction, &rotation, &state->direction);
 
-    const uint32_t flags = state->flags;
+    const uint32_t flags = state->iFlags;
     const bool holdAngles = static_cast<uint8_t>(flags >> 17) & 1;
     const float maximumDegrees = bhkCharacterController_fMaxSlopeDefaultS;
     const __m128 aimDirection = _mm_load_ps(direction.m128_f32);
@@ -216,24 +216,24 @@ void bhkBipedOrientationController_CalculatePitchAndRollImpl(void* cameraControl
     if (static_cast<uint8_t>(flags >> 26) & 1)
     {
         float target = ClampAngle(ProjectAxis(aimDirection, hkVector4fComparison_maskToComparison_4_bhkBipedOrientationController) * -1.0f, limit);
-        float difference = target - state->pitch;
+        float difference = target - state->fRollAngle;
         if (difference != 0.0f)
-            state->pitch = difference * state->interpolation + state->pitch;
+            state->fRollAngle = difference * state->fPitchMult + state->fRollAngle;
     }
-    else if (!holdAngles && state->pitch != 0.0f)
+    else if (!holdAngles && state->fRollAngle != 0.0f)
     {
-        state->pitch -= state->pitch * state->interpolation;
+        state->fRollAngle -= state->fRollAngle * state->fPitchMult;
     }
 
     if (static_cast<uint8_t>(flags >> 25) & 1)
     {
         float target = ClampAngle(ProjectAxis(aimDirection, hkVector4fComparison_maskToComparison_8_bhkBipedOrientationController), limit);
-        float difference = target - state->yaw;
+        float difference = target - state->fPitchAngle;
         if (difference != 0.0f)
-            state->yaw = difference * state->interpolation + state->yaw;
+            state->fPitchAngle = difference * state->fPitchMult + state->fPitchAngle;
     }
-    else if (!holdAngles && state->yaw != 0.0f)
+    else if (!holdAngles && state->fPitchAngle != 0.0f)
     {
-        state->yaw -= state->yaw * state->interpolation;
+        state->fPitchAngle -= state->fPitchAngle * state->fPitchMult;
     }
 }

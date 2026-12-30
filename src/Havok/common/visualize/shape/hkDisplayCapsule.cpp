@@ -16,7 +16,7 @@
 // @f4 0x141928e60
 namespace ns_hkDisplayCapsule_ctor {
 struct hkDisplayCapsule;
-struct Object2;
+struct hkVector4f;
 struct Object3;
 
 struct hkDisplayCapsule
@@ -39,7 +39,7 @@ struct hkDisplayCapsule
     int m_numHeightSegments; // +0x98
 };
 
-struct Object2
+struct hkVector4f
 {
     __m128 m0; // +0x0
 };
@@ -56,7 +56,7 @@ extern __m128 g_vectorfConstants_31_m128_f32_0;
 extern unsigned char hkDisplayGeometry_vftable[];
 extern unsigned char hkDisplayCapsule_vftable[];
 
-hkDisplayCapsule* hkDisplayCapsule_ctor(hkDisplayCapsule* apThis, Object2* top, Object3* bottom, float radius, int numSides, int numHeightSegments)
+hkDisplayCapsule* hkDisplayCapsule_ctor(hkDisplayCapsule* apThis, hkVector4f* top, Object3* bottom, float radius, int numSides, int numHeightSegments)
 {
     apThis->m_memSizeAndRefCount = 0xffff0001;
     apThis->m_geometry = 0;
@@ -82,7 +82,7 @@ namespace ns_hkDisplayCapsule_buildGeometry {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct hkDisplayCapsule;
 
 struct Object
 {
@@ -109,18 +109,18 @@ struct Object3
     int m2c;
 };
 
-struct Object4
+struct hkDisplayCapsule
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* m_geometry;
     uint8_t pad18[0x58];
     uint8_t m70;
     uint8_t pad71[0xf];
     uint8_t m80;
     uint8_t pad81[0xf];
-    float m90;
-    int m98;
-    int m94;
+    float m_radius;
+    int m_numSides;
+    int m_numHeightSegments;
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -129,7 +129,7 @@ extern unsigned char g_vectorfConstants_29_m128_f32_0[];
 void hkGeometryUtils_createCapsuleGeometry(void*, void*, float, int, int, void*, Object3*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hkDisplayCapsule_buildGeometry(Object4* apArg1)
+void hkDisplayCapsule_buildGeometry(hkDisplayCapsule* apArg1)
 {
     Object3* __restrict value3;
     Object3* __restrict result2 = (Object3*)(TlsGetValue(hkMemoryRouter_s_memoryRouter))->m58->vf1(0x30);
@@ -146,10 +146,10 @@ void hkDisplayCapsule_buildGeometry(Object4* apArg1)
     } else {
         value3 = 0;
     }
-    int value4 = apArg1->m98;
-    float value5 = apArg1->m90;
-    apArg1->m10 = value3;
-    hkGeometryUtils_createCapsuleGeometry(&apArg1->m70, &apArg1->m80, value5, (apArg1->m94), value4, (g_vectorfConstants_29_m128_f32_0), value3);
+    int value4 = apArg1->m_numSides;
+    float value5 = apArg1->m_radius;
+    apArg1->m_geometry = value3;
+    hkGeometryUtils_createCapsuleGeometry(&apArg1->m70, &apArg1->m80, value5, (apArg1->m_numHeightSegments), value4, (g_vectorfConstants_29_m128_f32_0), value3);
 }
 }   // namespace ns_hkDisplayCapsule_buildGeometry
 

@@ -56,20 +56,20 @@ namespace ns_hkpLinearClearanceConstraintData_ctor_hkFinishLoadedObjectFlag {
 // addr: 0x141de8820
 // src: reasoned from disassembly of prismatic constraint data construction
 
-struct Flag { int v; };
+struct hkFinishLoadedObjectFlag { int v; };
 
 extern "C" {
-void hkpConstraintData_ctor(void* self, Flag flag);
-void hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(void* self, Flag flag);
+void hkpConstraintData_ctor(void* self, hkFinishLoadedObjectFlag flag);
+void hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(void* self, hkFinishLoadedObjectFlag flag);
 extern char hkpLinearClearanceConstraintData_vftable[];
 }
 
-struct Obj {
+struct hkpLinearClearanceConstraintData {
     char base[0x20];
     char atoms[1];
 };
 
-Obj* hkpLinearClearanceConstraintData_ctor_hkFinishLoadedObjectFlag(Obj* self, Flag flag)
+hkpLinearClearanceConstraintData* hkpLinearClearanceConstraintData_ctor_hkFinishLoadedObjectFlag(hkpLinearClearanceConstraintData* self, hkFinishLoadedObjectFlag flag)
 {
     hkpConstraintData_ctor(self, flag);
     *(void**)self = hkpLinearClearanceConstraintData_vftable;

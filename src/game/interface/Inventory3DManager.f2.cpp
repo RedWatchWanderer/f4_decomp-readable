@@ -861,17 +861,17 @@ int Closure::Inventory3DManager_lambda_cf545824_operator_call(BSGeometry *apGeom
 
 // @f4 0x141290790
 namespace ns_BinarySearch_lambda_21a0c683 {
-struct InventoryPreviewBounds {
+struct LoadedInventoryModel {
     unsigned char boundsState[0x30];
-    float offsetX;
+    float HorizontalBound;
 };
 extern float fInventory3DMinScreenThreshold_uValue_str;
 struct InventoryScreenX {
     const NiPoint3& origin;
-    const InventoryPreviewBounds& bounds;
+    const LoadedInventoryModel& bounds;
     NiCamera* const& camera;
     int operator()(float offset) const {
-        NiPoint3 point = NiPoint3(offset + bounds.offsetX, 0, 0) + origin;
+        NiPoint3 point = NiPoint3(offset + bounds.HorizontalBound, 0, 0) + origin;
         float screenX = 0, screenY = 0;
         camera->WorldPtToScreenPtNoClip(point, screenX, screenY, 1e-5f);
         return screenX >= fInventory3DMinScreenThreshold_uValue_str ? int(screenX > fInventory3DMinScreenThreshold_uValue_str) : -1;
@@ -953,14 +953,14 @@ float BinarySearch(float aMin, float aMax, float aGranularity, const ScreenHeigh
 
 // @f4 0x141290bb0
 namespace ns_BinarySearch_lambda_ef5de1e7 {
-struct InventoryPreviewVerticalBounds {
+struct LoadedInventoryModel {
     unsigned char boundsState[0x34];
     float halfHeight, centerZ;
 };
 extern float fInventory3DMaxScreenThreshold_uValue_str;
 struct InventoryScreenBottomEdge {
     const NiPoint3& origin;
-    const InventoryPreviewVerticalBounds& bounds;
+    const LoadedInventoryModel& bounds;
     NiCamera* const& camera;
     int operator()(float offset) const {
         NiPoint3 point = NiPoint3(0, 0, offset - bounds.halfHeight + bounds.centerZ) + origin;

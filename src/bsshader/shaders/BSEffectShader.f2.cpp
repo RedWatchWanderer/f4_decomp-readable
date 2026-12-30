@@ -20,9 +20,9 @@ namespace ns_BSEffectShader_SetupTechnique {
 // pass constants (screen scale, a few optional vectors and arrays), sets blend and sampler
 // state for the technique and uploads the constant buffers.
 
-struct EffectPass {
+struct BSEffectShader {
     uint8_t unk00[0x118];
-    uint32_t technique;
+    uint32_t uiCurrentTechniqueID;
 };
 
 struct PixelLayout {
@@ -172,7 +172,7 @@ void BSGraphics_CheckCurrentThread();
 
 #define WITH_STATE(call) { RenderState* st; if (BSGraphics_pCurContext) st = &BSGraphics_pCurContext->state; else st = &BSGraphics_pDefaultContext->state; st->call; }
 
-bool BSEffectShader_SetupTechnique(EffectPass* pass, uint32_t technique)
+bool BSEffectShader_SetupTechnique(BSEffectShader* pass, uint32_t technique)
 {
     uint32_t vertexShader = BSEffectShaderMacros_GetVertexShaderID(technique);
     uint32_t pixelShader = BSEffectShaderMacros_GetPixelShaderID(technique);
@@ -181,10 +181,10 @@ bool BSEffectShader_SetupTechnique(EffectPass* pass, uint32_t technique)
         return false;
     bool ready = BSShader_BeginTechnique(pass, vertexShader, 0, 0, pixelShader);
     if (ready) {
-        pass->technique = technique;
+        pass->uiCurrentTechniqueID = technique;
         ConstantGroup* vertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, 0);
         ConstantGroup* pixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, 0);
-        uint8_t flag = !((pass->technique >> 29) & 1);
+        uint8_t flag = !((pass->uiCurrentTechniqueID >> 29) & 1);
         WITH_STATE(SetFlagA(flag))
         if (BSShader_pCurrentVertexShader->scaleSlot != 0xff) {
             float w = (float)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth;
@@ -234,7 +234,7 @@ bool BSEffectShader_SetupTechnique(EffectPass* pass, uint32_t technique)
             st->SetAddressMode(3, 0);
             st->SetFilterMode(3, 0);
         }
-        uint32_t current = pass->technique;
+        uint32_t current = pass->uiCurrentTechniqueID;
         if (current & 4)
             WITH_STATE(SetFilterMode(0, 3))
         else if (!(current & 0x1000))
@@ -282,8 +282,8 @@ static inline Field& RenderField(Object* object, size_t offset)
     return *reinterpret_cast<Field*>(reinterpret_cast<uint8_t*>(object) + offset);
 }
 
-struct TextureBinding {
-    TextureView* view;
+struct Texture {
+    TextureView* pSRView;
 
     uint8_t GetFormat()
     {
@@ -294,15 +294,15 @@ struct TextureBinding {
 
 // A texture of a material: the renderer's binding sits at +0x38.
 struct MaterialTexture {
-    TextureBinding* GetBinding()
+    Texture* GetBinding()
     {
         const size_t bindingOffset = 0x38;
-        return RenderField<TextureBinding*>(this, bindingOffset);
+        return RenderField<Texture*>(this, bindingOffset);
     }
 };
 
 struct TextureStage {
-    void BindTexture(uint32_t slot, TextureBinding* binding, TextureView* view)
+    void BindTexture(uint32_t slot, Texture* binding, TextureView* view)
     {
         const size_t viewOffset = 0x3e0;
         const size_t formatOffset = 0x460;
@@ -494,15 +494,15 @@ extern int32_t BSShaderManager_St_uiPipboyScreenTarget;
 extern float real_400ccccd;
 extern float real_3b808081;
 
-void BSGraphics_Renderer_SetTexture_Interface3DRenderer(Renderer* renderer, uint32_t slot, TextureBinding* binding);
-void BSGraphics_Renderer_SetTexture_BSEffectShader(Renderer* renderer, uint32_t slot, TextureBinding* binding, uint8_t addressMode);
+void BSGraphics_Renderer_SetTexture_Interface3DRenderer(Renderer* renderer, uint32_t slot, Texture* binding);
+void BSGraphics_Renderer_SetTexture_BSEffectShader(Renderer* renderer, uint32_t slot, Texture* binding, uint8_t addressMode);
 ShaderBufferSlot* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(Renderer* renderer, ShaderBufferLayout* layout, int32_t bank);
 ShaderBufferSlot* BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(Renderer* renderer, ShaderBufferLayout* layout, int32_t bank);
 void BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(ShaderState* state, uint32_t slot, uint32_t target);
 void BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(ShaderState* state, uint32_t slot, int32_t target, int32_t face);
 void BSGraphics_CheckCurrentThread();
 
-static inline TextureBinding* BindingOf(MaterialTexture* texture)
+static inline Texture* BindingOf(MaterialTexture* texture)
 {
     return texture ? texture->GetBinding() : 0;
 }
@@ -533,9 +533,9 @@ void BSEffectShader::SetupMaterial(EffectMaterial* material)
     float* vertexFallback = &BSGraphics_Renderer_GetShaderConstantPointer_tmp.x;
     if (GetFlags() & 4) {
         if (MaterialTexture* base = material->GetTexture(0x58)) {
-            TextureBinding* binding = base->GetBinding();
+            Texture* binding = base->GetBinding();
             uint32_t mode = material->GetBaseAddressMode();
-            GetTextureStage().BindTexture(0, binding, binding ? binding->view : 0);
+            GetTextureStage().BindTexture(0, binding, binding ? binding->pSRView : 0);
             GetTextureStage().SetAddressMode(0, mode);
         }
         float* texCoords = vertex->GetParameter(BSShader_pCurrentVertexShader->GetParameterIndex(0x17), vertexFallback);
@@ -547,11 +547,11 @@ void BSEffectShader::SetupMaterial(EffectMaterial* material)
     flags = GetFlags();
     if ((flags & 0x2000) || (flags & 0x4000)) {
         MaterialTexture* greyscale = material->GetTexture(0x60);
-        TextureBinding* binding;
+        Texture* binding;
         TextureView* view;
         if (greyscale) {
             binding = greyscale->GetBinding();
-            view = binding ? binding->view : 0;
+            view = binding ? binding->pSRView : 0;
         } else {
             binding = 0;
             view = 0;

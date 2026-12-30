@@ -104,19 +104,19 @@ extern float fCombatActiveOptimalRangeMaxRangeOffset_uValue_str;
 
 float CombatAIFormulas_Interpolate_3(float value, float a, float b, float c);
 
-struct Unknown_Point {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct Unknown_Range {
-    float low;
-    float high;
+struct CombatRange {
+    float fMinRange;
+    float fMaxRange;
 };
 
-struct Unknown_Data {
-    uint64_t unk00;
+struct CombatInventory {
+    uint64_t pCombatController;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -138,62 +138,62 @@ struct Unknown_Data {
     uint64_t unk98;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t PrimaryItemArray_pBuffer;
     uint64_t unkB8;
     uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t SecondaryItemArray_pBuffer;
     uint64_t unkD0;
     uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t pEquipSlotArray;
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t ItemDataMap_Map_pTerminator;
     uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
+    uint64_t ItemDataMap_Map_pTable;
+    uint64_t DefaultEquipmentArray_pBuffer;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t DesiredEquipment_ItemArray_pBuffer;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
-    uint64_t unk160;
+    uint64_t CurrentEquipment_ItemArray_pBuffer;
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t EquippedItemArray_pBuffer;
     uint64_t unk198;
     uint64_t unk1A0;
-    uint64_t unk1A8;
-    float unk1B0;
-    float unk1B4;
-    float unk1B8;
-    float unk1BC;
-    float unk1C0;
-    uint32_t unk1C4;
+    uint64_t UpdateTimer;
+    float fMaxRange;
+    float fOptimalMinRange;
+    float fOptimalMaxRange;
+    float fActorExtents;
+    float fActorCollisionExtents;
+    uint32_t fEffectiveDistanceMin;
     uint64_t unk1C8;
     uint64_t unk1D0;
-    uint32_t unk1D8;
-    float unk1DC;
+    uint32_t fOptimalRangeMult;
+    float fDetectionRange;
 };
 
-struct Unknown_Holder {
+struct CombatController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Map_pTerminator;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Map_pTable;
+    uint64_t Lock;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    Unknown_Data* unk50;
+    uint64_t pCombatGroup;
+    uint64_t pCombatState;
+    CombatInventory* unk50;
 };
 
 inline float Unknown_Max(float a, float b)
@@ -206,23 +206,23 @@ inline float Unknown_Min(float a, float b)
     return a < b ? a : b;
 }
 
-class Unknown {
+class Actor {
 public:
     float CombatAIFormulas_CalcOffensiveMultOffset();
 
     float GetLimit() const
     {
         if (unk328) {
-            Unknown_Data* data = unk328->unk50;
-            return Unknown_Min(data->unk1B0, data->unk1DC);
+            CombatInventory* data = unk328->unk50;
+            return Unknown_Min(data->fMaxRange, data->fDetectionRange);
         }
         return FLT_MAX;
     }
 
-    void CombatAIFormulas_CalcActiveOptimalRanges(const Unknown_Point* point, Unknown_Range* range);
+    void CombatAIFormulas_CalcActiveOptimalRanges(const NiPoint3* point, CombatRange* range);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -244,20 +244,20 @@ public:
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
-    float unkD8;
+    float data_Location_z;
     uint32_t unkDC;
-    uint64_t unkE0;
+    uint64_t data_pObjectReference;
     uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -301,14 +301,14 @@ public:
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk288;
     uint64_t unk290;
-    uint64_t unk298;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk2A0;
     uint64_t unk2A8;
-    uint64_t unk2B0;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk2B8;
     uint64_t unk2C0;
     uint64_t unk2C8;
@@ -316,34 +316,34 @@ public:
     uint64_t unk2D8;
     uint64_t unk2E0;
     uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    Unknown_Holder* unk328;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    uint64_t pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController;
+    uint64_t pInitialPackage;
+    CombatController* unk328;
 };
 
 // Works out the height range from the holder's data and the point's height, then clamps it to the limit.
-void Unknown::CombatAIFormulas_CalcActiveOptimalRanges(const Unknown_Point* point, Unknown_Range* range)
+void Actor::CombatAIFormulas_CalcActiveOptimalRanges(const NiPoint3* point, CombatRange* range)
 {
     if (unk328) {
-        Unknown_Data* data = unk328->unk50;
+        CombatInventory* data = unk328->unk50;
         float low = CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcOffensiveMultOffset(), fCombatOptimalActiveMinimumRangeMin_uValue_str, fCombatOptimalActiveMinimumRangeMid_uValue_str, fCombatOptimalActiveMinimumRangeMax_uValue_str);
-        low = Unknown_Max(low, Unknown_Max(fCombatOptimalActiveRangeActorOffset_uValue_str + data->unk1BC, data->unk1C0));
-        float top = Unknown_Max(data->unk1B0 - fCombatActiveOptimalRangeMaxRangeOffset_uValue_str, data->unk1C0);
-        low = Unknown_Max(low, (point->z - unkD8) * fCombatActiveOptimalRangeTargetHeightMult_uValue_str);
+        low = Unknown_Max(low, Unknown_Max(fCombatOptimalActiveRangeActorOffset_uValue_str + data->fActorExtents, data->fActorCollisionExtents));
+        float top = Unknown_Max(data->fMaxRange - fCombatActiveOptimalRangeMaxRangeOffset_uValue_str, data->fActorCollisionExtents);
+        low = Unknown_Max(low, (point->z - data_Location_z) * fCombatActiveOptimalRangeTargetHeightMult_uValue_str);
         low = Unknown_Min(low, top);
-        float high = Unknown_Min(fCombatOptimalActiveMaxRangeOffset_uValue_str + data->unk1B8, fCombatOptimalActiveMaxRangeMax_uValue_str);
-        range->high = high;
-        float value = Unknown_Max(data->unk1B4 - fCombatOptimalActiveMinRangeOffset_uValue_str - low, 0.0f) * fCombatOptimalActiveMinRangeMult_uValue_str + low;
+        float high = Unknown_Min(fCombatOptimalActiveMaxRangeOffset_uValue_str + data->fOptimalMaxRange, fCombatOptimalActiveMaxRangeMax_uValue_str);
+        range->fMaxRange = high;
+        float value = Unknown_Max(data->fOptimalMinRange - fCombatOptimalActiveMinRangeOffset_uValue_str - low, 0.0f) * fCombatOptimalActiveMinRangeMult_uValue_str + low;
         value = Unknown_Min(value, high);
-        range->low = value;
+        range->fMinRange = value;
         high = Unknown_Min(high, GetLimit());
-        range->high = high;
-        range->low = Unknown_Min(value, high);
+        range->fMaxRange = high;
+        range->fMinRange = Unknown_Min(value, high);
     }
 }
 }   // namespace ns_CombatAIFormulas_CalcActiveOptimalRanges

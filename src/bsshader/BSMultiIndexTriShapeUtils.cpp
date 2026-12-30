@@ -114,11 +114,11 @@ namespace ns_BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty {
 extern "C" void* BSFadeNode_FindParentFadeNode(void* self);
 extern "C" void BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(void* self, void* pair);
 
-struct Cls {
+struct NiNode {
     uint8_t unk00[0x10];
 };
 
-extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty(Cls* self, void* arg)
+extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty(NiNode* self, void* arg)
 {
     void* res = BSFadeNode_FindParentFadeNode(self);
     if (res != nullptr) {
@@ -297,15 +297,15 @@ public:
     void* extra;                // 0x48
 };
 
-struct Geometry
+struct BSMultiIndexTriShape
 {
     char pad00[0x1c0];
     BSShaderProperty* property; // 0x1c0
 };
 
-struct Context
+struct DoSetShaderProperty
 {
-    Geometry* geometry;   // 0x00
+    BSMultiIndexTriShape* geometry;   // 0x00
     void* extra;                    // 0x08
 };
 
@@ -318,7 +318,7 @@ public:
 };
 
 extern char BSLightingShaderProperty_ms_RTTI[];
-void BSMultiIndexTriShape_CloneAdditionalShaderProperty(Geometry* geometry, Item* item);
+void BSMultiIndexTriShape_CloneAdditionalShaderProperty(BSMultiIndexTriShape* geometry, Item* item);
 
 struct ItemArray
 {
@@ -330,10 +330,10 @@ struct ItemArray
     Item** begin() { return size == 0 ? 0 : data; }
     Item** end() { return size == 0 ? 0 : data + size; }
 
-    int BSTArray_ForEach_NiProperty(Context* ctx);
+    int BSTArray_ForEach_NiProperty(DoSetShaderProperty* ctx);
 };
 
-int ItemArray::BSTArray_ForEach_NiProperty(Context* ctx)
+int ItemArray::BSTArray_ForEach_NiProperty(DoSetShaderProperty* ctx)
 {
     Item** it = begin();
     Item** last = end();
@@ -353,9 +353,9 @@ int ItemArray::BSTArray_ForEach_NiProperty(Context* ctx)
 
 // @f4 0x142841cf0
 namespace ns_BSMaterialObject_ForEachProperty {
-class Object;
+class BSMaterialObject;
 
-class Object
+class BSMaterialObject
 {
 
 public:
@@ -367,7 +367,7 @@ public:
 
 void BSTArray_ForEach_NiProperty(void*, unsigned __int64);
 
-void BSMaterialObject_ForEachProperty(Object* apThis, unsigned __int64 auiArg1)
+void BSMaterialObject_ForEachProperty(BSMaterialObject* apThis, unsigned __int64 auiArg1)
 {
 	apThis->V1();
 	BSTArray_ForEach_NiProperty(&apThis->k38, auiArg1);
@@ -431,7 +431,7 @@ struct BSTriShape : NiAVObject {
 };
 
 enum VisitResult { Continue, Stop };
-struct GeometryVisit {
+struct DoProcessMultiIndexGeometry {
   float direction[3], cosine;
   bool *found;
   VisitResult operator()(NiAVObject *object) const {
@@ -461,7 +461,7 @@ struct GeometryVisit {
   }
 };
 // src: the geometry RTTI tests and the scene traversal virtuals.
-VisitResult BSVisit_TraverseScenegraphAVObjectsPostOrder_BSMultiIndexTriShapeUtils(NiAVObject *object, GeometryVisit &visitor) {
+VisitResult BSVisit_TraverseScenegraphAVObjectsPostOrder_BSMultiIndexTriShapeUtils(NiAVObject *object, DoProcessMultiIndexGeometry &visitor) {
   VisitResult result = Continue;
   if (object) {
     NiNode *node = object->AsNode();
@@ -606,7 +606,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -621,7 +621,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -630,7 +630,7 @@ struct Node {
 int BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_DoProcessMultiIndexProjection(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_DoProcessMultiIndexProjection(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -641,7 +641,7 @@ int BSVisit_TraverseScenegraphGeometries_DoProcessMultiIndexProjection(Object* o
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_DoProcessMultiIndexProjection(child, visitor);
             }
         }
@@ -656,7 +656,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -671,7 +671,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -680,7 +680,7 @@ struct Node {
 int BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -691,7 +691,7 @@ int BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(Object* object,
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(child, visitor);
             }
         }

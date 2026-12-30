@@ -351,24 +351,24 @@ void hkbBlenderGenerator::deactivate(const hkbContext& context) {
 
 // @f4 0x1418cbbf0
 namespace ns_hkbBlenderGenerator_getMaxNumChildren {
-struct Object;
+struct hkbBlenderGenerator;
 
-struct Object
+struct hkbBlenderGenerator
 {
     uint8_t pad0[0xa8];
-    int ma8; // +0xa8
+    int m_children_m_size; // +0xa8
     uint8_t padac[0x28];
-    int md4; // +0xd4
+    int m_numActiveChildren; // +0xd4
 };
 
 
-int hkbBlenderGenerator_getMaxNumChildren(Object* apArg1, unsigned char apArg2)
+int hkbBlenderGenerator_getMaxNumChildren(hkbBlenderGenerator* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        return apArg1->md4;
+        return apArg1->m_numActiveChildren;
     }
-    return apArg1->ma8;
+    return apArg1->m_children_m_size;
 }
 }   // namespace ns_hkbBlenderGenerator_getMaxNumChildren
 
@@ -494,29 +494,29 @@ struct TrackHeader {
     int16_t dataOffset;
 };
 
-struct Tracks {
-    TrackHeader* header;
+struct hkbGeneratorOutput {
+    TrackHeader* m_tracks;
 };
 
-struct Rig {
+struct hkaSkeleton {
     char pad00[0x38];
-    const hkQsTransformf* referencePose;
+    const hkQsTransformf* m_referencePose_m_data;
 };
 
-struct Setup {
+struct hkbCharacterSetup {
     char pad00[0x20];
-    Rig* skeleton;
+    hkaSkeleton* m_animationSkeleton;
 };
 
-struct ContextData {
+struct hkbCharacter {
     char pad00[0x30];
-    Tracks* tracks;
+    hkbGeneratorOutput* m_generatorOutput;
     char pad38[0x40];
-    Setup* setup;
+    hkbCharacterSetup* m_setup;
 };
 
-struct Context {
-    ContextData* data;
+struct hkbContext {
+    hkbCharacter* m_character;
 };
 
 class UtilsBase {
@@ -528,20 +528,20 @@ public:
     static void generateInternal(const hkbBlenderGenerator& gen, const hkbGeneratorOutput** childOutputs, hkbGeneratorOutput& output, const hkQsTransformf& worldFromModel, const hkaSkeleton* skeleton, const hkQsTransformf* referencePose);
 };
 
-void hkbBlenderGenerator_generate(const hkbBlenderGenerator& gen, const Context& context, const hkbGeneratorOutput** childOutputs, hkbGeneratorOutput& output)
+void hkbBlenderGenerator_generate(const hkbBlenderGenerator& gen, const hkbContext& context, const hkbGeneratorOutput** childOutputs, hkbGeneratorOutput& output)
 {
-    ContextData* data = context.data;
-    Tracks* tracks = data->tracks;
-    Rig* skeleton = data->setup->skeleton;
-    hkbBlenderGeneratorUtils::generateInternal(gen, childOutputs, output, *(const hkQsTransformf*)((char*)tracks->header + tracks->header->dataOffset), (const hkaSkeleton*)skeleton, skeleton->referencePose);
+    hkbCharacter* data = context.m_character;
+    hkbGeneratorOutput* tracks = data->m_generatorOutput;
+    hkaSkeleton* skeleton = data->m_setup->m_animationSkeleton;
+    hkbBlenderGeneratorUtils::generateInternal(gen, childOutputs, output, *(const hkQsTransformf*)((char*)tracks->m_tracks + tracks->m_tracks->dataOffset), (const hkaSkeleton*)skeleton, skeleton->m_referencePose_m_data);
 }
 }   // namespace ns_hkbBlenderGenerator_generate
 
 // @f4 0x1418ccc80
 namespace ns_hkbBlenderGenerator_setLocalTime {
-struct Object;
+struct hkbBlenderGenerator;
 
-struct Object
+struct hkbBlenderGenerator
 {
     virtual void vf0();
     virtual void vf1();
@@ -572,7 +572,7 @@ struct Object
 };
 
 
-void hkbBlenderGenerator_setLocalTime(Object* apArg1)
+void hkbBlenderGenerator_setLocalTime(hkbBlenderGenerator* apArg1)
 {
     apArg1->vf25();
 }
@@ -900,23 +900,23 @@ namespace ns_hkDeallocateStack_hkbGenerator {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hkbGenerator(void* ptr, int n) {
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -930,23 +930,23 @@ namespace ns_hkDeallocateStack_hkbGeneratorSyncInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hkbGeneratorSyncInfo(void* ptr, int n) {
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -1182,32 +1182,32 @@ public:
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-struct ValueBufferOwner {
+struct hkbBoneWeightArray {
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_variableBindingSet;
+    void* m_cachedBindables_m_data;
     void* unk20;
     void* unk28;
-    void* data;
-    uint32_t unk38;
-    int32_t count;
+    void* m_boneWeights_m_data;
+    uint32_t m_boneWeights_m_size;
+    int32_t m_boneWeights_m_capacityAndFlags;
 };
 
-void hkbBindable_dtor(ValueBufferOwner* buffer);
+void hkbBindable_dtor(hkbBoneWeightArray* buffer);
 
-void hkbBoneWeightArray_dtor(ValueBufferOwner* buffer)
+void hkbBoneWeightArray_dtor(hkbBoneWeightArray* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk38 = 0;
+    int32_t count = buffer->m_boneWeights_m_capacityAndFlags;
+    buffer->m_boneWeights_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->Deallocate(buffer->m_boneWeights_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_boneWeights_m_data = 0;
+    buffer->m_boneWeights_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     hkbBindable_dtor(buffer);
 }
 }   // namespace ns_hkbBoneWeightArray_dtor
@@ -1411,19 +1411,19 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1418ce440
 namespace ns_hkbBoneWeightArray_scalar_deleting_dtor {
-struct Object;
+struct hkbBoneWeightArray;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct hkbBoneWeightArray
 {
     uint8_t pad0[0xa];
     unsigned short ma; // +0xa
     uint8_t padc[0x24];
-    void* m30; // +0x30
-    int m38; // +0x38
-    int m3c; // +0x3c
+    void* m_boneWeights_m_data; // +0x30
+    int m_boneWeights_m_size; // +0x38
+    int m_boneWeights_m_capacityAndFlags; // +0x3c
 };
 
 struct Object2
@@ -1445,24 +1445,24 @@ struct Object4
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void vf2(hkbBoneWeightArray*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkbBindable_dtor(Object*);
+void hkbBindable_dtor(hkbBoneWeightArray*);
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
-Object* hkbBoneWeightArray_scalar_deleting_dtor(Object* apArg1, int apArg2)
+hkbBoneWeightArray* hkbBoneWeightArray_scalar_deleting_dtor(hkbBoneWeightArray* apArg1, int apArg2)
 {
-    int value = apArg1->m3c;
-    apArg1->m38 = 0;
+    int value = apArg1->m_boneWeights_m_capacityAndFlags;
+    apArg1->m_boneWeights_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m30, (value & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_boneWeights_m_data, (value & 0x3fffffff) * 4);
     }
-    apArg1->m30 = 0;
-    apArg1->m3c = 0x80000000;
+    apArg1->m_boneWeights_m_data = 0;
+    apArg1->m_boneWeights_m_capacityAndFlags = 0x80000000;
     hkbBindable_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -1483,7 +1483,7 @@ namespace ns_hkArrayBase_hkbBlenderGeneratorChild_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1492,7 +1492,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbBlenderGeneratorChild_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbBlenderGeneratorChild_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1511,7 +1511,7 @@ namespace ns_hkArrayBase_hkbGenerator_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1520,7 +1520,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbGenerator_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbGenerator_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1539,7 +1539,7 @@ namespace ns_hkArrayBase_hkbGeneratorSyncInfo_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1548,7 +1548,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbGeneratorSyncInfo_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbGeneratorSyncInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

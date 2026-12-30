@@ -18,26 +18,26 @@ struct KeyedValueEntry {
 };
 
 // The owner of the value map: the map's capacity, sentinel and entries.
-struct KeyedValueOwner {
+struct BGSStoryManagerQuestNode {
     char unk00[0x9C];             // 00
-    uint32_t capacity;            // 9C
+    uint32_t PerQuestHoursUntilReset_uiSize;            // 9C
     char unkA0[0x08];             // A0
-    KeyedValueEntry* sentinel;    // A8
+    KeyedValueEntry* PerQuestHoursUntilReset_pTerminator;    // A8
     char unkB0[0x08];             // B0
-    KeyedValueEntry* entries;     // B8
+    KeyedValueEntry* PerQuestHoursUntilReset_pTable;     // B8
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);  // hashes a key
 
 // The map entry filed under a key, or NULL.
-__forceinline KeyedValueEntry* KeyedValueFind(KeyedValueOwner* owner, const void* key)
+__forceinline KeyedValueEntry* KeyedValueFind(BGSStoryManagerQuestNode* owner, const void* key)
 {
     KeyedValueEntry* found = NULL;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-    KeyedValueEntry* entries = owner->entries;
+    KeyedValueEntry* entries = owner->PerQuestHoursUntilReset_pTable;
     if (entries) {
-        KeyedValueEntry* entry = &entries[hash & (owner->capacity - 1)];
+        KeyedValueEntry* entry = &entries[hash & (owner->PerQuestHoursUntilReset_uiSize - 1)];
         if (entry && entry->next) {
             do {
                 if (entry->key == key) {
@@ -45,7 +45,7 @@ __forceinline KeyedValueEntry* KeyedValueFind(KeyedValueOwner* owner, const void
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != owner->sentinel);
+            } while (entry && entry != owner->PerQuestHoursUntilReset_pTerminator);
         }
     }
     return found;
@@ -53,7 +53,7 @@ __forceinline KeyedValueEntry* KeyedValueFind(KeyedValueOwner* owner, const void
 
 // src: reasoned name (a keyed value with a default; the real name is not known yet).
 // The value filed under the key; when there is none (or it is zero), the value filed under no key, else zero.
-float BGSStoryManagerQuestNode_GetQuestHoursUntilReset(KeyedValueOwner* owner, const void* key)
+float BGSStoryManagerQuestNode_GetQuestHoursUntilReset(BGSStoryManagerQuestNode* owner, const void* key)
 {
     float value = 0.0f;
     KeyedValueEntry* entry = KeyedValueFind(owner, key);
@@ -391,37 +391,37 @@ struct UnkSlotEntry
 };
 
 // The object that owns the slots: a list of entries and, per slot, a stored time.
-struct UnkSlotOwner
+struct BGSStoryManagerQuestNode
 {
     void* vtable;                 // 00
-    uint64_t unk08;               // 08
+    uint64_t SourceFiles;               // 08
     uint64_t unk10;               // 10
     uint64_t unk18;               // 18
     uint64_t unk20;               // 20
-    uint64_t unk28;               // 28
-    uint64_t unk30;               // 30
-    uint32_t unk38;               // 38
+    uint64_t pParent;               // 28
+    uint64_t pPrevSibling;               // 30
+    uint32_t iMaxQuests;               // 38
     uint16_t unk3C;               // 3C
     uint8_t unk3E;                // 3E: bit 0 tested below
     uint8_t unk3F;                // 3F
-    uint64_t unk40;               // 40
-    UnkSlotEntry** entries;  // 48
+    uint64_t Conditions;               // 40
+    UnkSlotEntry** Children_pBuffer;  // 48
     uint64_t unk50;               // 50
     uint64_t unk58;               // 58
     uint64_t unk60;               // 60
     uint64_t unk68;               // 68
     uint64_t unk70;               // 70
-    uint64_t unk78;               // 78
+    uint64_t PerQuestFlags_pTerminator;               // 78
     uint64_t unk80;               // 80
-    uint64_t unk88;               // 88
+    uint64_t PerQuestFlags_pTable;               // 88
     uint64_t unk90;               // 90
     uint64_t unk98;               // 98
     uint64_t unkA0;               // A0
-    uint64_t unkA8;               // A8
+    uint64_t PerQuestHoursUntilReset_pTerminator;               // A8
     uint64_t unkB0;               // B0
-    uint64_t unkB8;               // B8
+    uint64_t PerQuestHoursUntilReset_pTable;               // B8
     uint64_t unkC0;               // C0
-    float* slotTimes;             // C8
+    float* ChildrenLastRunA_pBuffer;             // C8
 };
 
 struct UnkFilter;
@@ -434,14 +434,14 @@ extern UnkEventQueue* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
 extern const float real_3d2aaaab;
 
 bool BGSStoryTeller_GetIsQuestStarted(UnkFilter* filter, UnkSlotEntry* entry);
-float BGSStoryManagerQuestNode_GetQuestHoursUntilReset(UnkSlotOwner* owner, UnkSlotEntry* entry);
+float BGSStoryManagerQuestNode_GetQuestHoursUntilReset(BGSStoryManagerQuestNode* owner, UnkSlotEntry* entry);
 float Calendar_GetDaysPassedExact(UnkTimer* timer);
 void BGSStoryManager_AddLogEntry(UnkEventQueue* queue, int32_t eventType, int32_t flags, UnkSlotEntry* entry,
-                   UnkSlotOwner* owner, bool immediate, float elapsed, float duration);
+                   BGSStoryManagerQuestNode* owner, bool immediate, float elapsed, float duration);
 
-bool BGSStoryManagerQuestNode_ShouldRunQuest(UnkSlotOwner* owner, int32_t value, uint32_t slot)
+bool BGSStoryManagerQuestNode_ShouldRunQuest(BGSStoryManagerQuestNode* owner, int32_t value, uint32_t slot)
 {
-    UnkSlotEntry* entry = owner->entries[slot];
+    UnkSlotEntry* entry = owner->Children_pBuffer[slot];
     if (entry->unk20 == value)
     {
         return false;
@@ -453,7 +453,7 @@ bool BGSStoryManagerQuestNode_ShouldRunQuest(UnkSlotOwner* owner, int32_t value,
 
     if (BGSStoryManagerQuestNode_GetQuestHoursUntilReset(owner, entry) * real_3d2aaaab > 0.0f)
     {
-        float startTime = owner->slotTimes[slot];
+        float startTime = owner->ChildrenLastRunA_pBuffer[slot];
         if (startTime != 0.0f)
         {
             UnkTimer* timer = BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -468,7 +468,7 @@ bool BGSStoryManagerQuestNode_ShouldRunQuest(UnkSlotOwner* owner, int32_t value,
             }
         }
     }
-    else if ((entry->unkF5 & 1) != 0 && owner->slotTimes[slot] > 0.0f)
+    else if ((entry->unkF5 & 1) != 0 && owner->ChildrenLastRunA_pBuffer[slot] > 0.0f)
     {
         BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 8, 0, entry, owner, false, 0.0f, 0.0f);
         return false;
@@ -476,7 +476,7 @@ bool BGSStoryManagerQuestNode_ShouldRunQuest(UnkSlotOwner* owner, int32_t value,
 
     if ((owner->unk3E & 1) != 0)
     {
-        float startTime = owner->slotTimes[slot];
+        float startTime = owner->ChildrenLastRunA_pBuffer[slot];
         if (startTime > 0.0f)
         {
             UnkTimer* clock = BSTSingletonSDMBase_pinstanceS_Calendar;

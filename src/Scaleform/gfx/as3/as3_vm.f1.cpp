@@ -3234,7 +3234,7 @@ namespace ns_Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct String;
 struct Object6;
 struct Object7;
 
@@ -3255,9 +3255,9 @@ struct Object3
     void* m0;
 };
 
-struct Object4
+struct String
 {
-    void* m0;
+    void* pData;
 };
 
 struct Object5
@@ -3306,7 +3306,7 @@ unsigned char Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingVariables(vo
 void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetTextString(void*, unsigned __int64);
 void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetVariablesDataString(void*, unsigned __int64);
 
-void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* apArg2, void* apArg3, Object4* apArg4, unsigned __int64 apArg5, unsigned char apArg6)
+void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* apArg2, void* apArg3, String* apArg4, unsigned __int64 apArg5, unsigned char apArg6)
 {
 
     void* tmp2;
@@ -3321,7 +3321,7 @@ void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* apArg2,
     if ((Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingVariables(apArg2->m30)) != 0)
     {
         Scaleform_String_ctor_SF_String_2(&tmp2);
-        Object5* sub = (Object5*)(((unsigned __int64)apArg4->m0) & 0xfffffffffffffffc);
+        Object5* sub = (Object5*)(((unsigned __int64)apArg4->pData) & 0xfffffffffffffffc);
         Scaleform_GFx_ASUtils_Unescape(&sub->mc, sub->m0 & 0x7fffffffffffffff, &tmp2);
         Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetVariablesDataString(apArg2->m30, (((unsigned __int64)tmp2) & 0xfffffffffffffffc) + 0xc);
         Object6* sub2 = (Object6*)(((unsigned __int64)tmp2) & 0xfffffffffffffffc);
@@ -3336,7 +3336,7 @@ void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* apArg2,
     {
         if (Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingText(apArg2->m30) != 0)
         {
-            Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetTextString(apArg2->m30, (((unsigned __int64)apArg4->m0) & 0xfffffffffffffffc) + 0xc);
+            Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetTextString(apArg2->m30, (((unsigned __int64)apArg4->pData) & 0xfffffffffffffffc) + 0xc);
         }
         else
         {

@@ -15,37 +15,37 @@
 
 // @f4 0x142870e60
 namespace ns_ImageSpaceEffectSunbeams_ctor {
-struct Object
+struct ImageSpaceEffectSunbeams
 {
 	void** pVtable;
-	unsigned char uiValue;
+	unsigned char bIsActive;
 };
 extern void* ImageSpaceEffectSunbeams_vftable[];
-void ImageSpaceEffect_ctor(Object* apThis);
+void ImageSpaceEffect_ctor(ImageSpaceEffectSunbeams* apThis);
 
-Object* ImageSpaceEffectSunbeams_ctor(Object* apThis)
+ImageSpaceEffectSunbeams* ImageSpaceEffectSunbeams_ctor(ImageSpaceEffectSunbeams* apThis)
 {
 	ImageSpaceEffect_ctor(apThis);
 	apThis->pVtable = ImageSpaceEffectSunbeams_vftable;
-	apThis->uiValue = 0;
+	apThis->bIsActive = 0;
 	return apThis;
 }
 }   // namespace ns_ImageSpaceEffectSunbeams_ctor
 
 // @f4 0x142870e90
 namespace ns_ImageSpaceEffectSunbeams_dtor {
-struct Object;
+struct ImageSpaceEffectSunbeams;
 struct Type1_30;
 class Type2_8;
 
-struct Object
+struct ImageSpaceEffectSunbeams
 {
 	void** pVtable;
 	char pad08[0x28];
-	Type1_30* p30;
+	Type1_30* pEffectParamList_m_pBase;
 	char pad38[0x2];
-	unsigned short u3a;
-	unsigned short u3c;
+	unsigned short pEffectParamList_m_usSize;
+	unsigned short pEffectParamList_m_usESize;
 };
 
 struct Type1_30
@@ -62,27 +62,27 @@ public:
 };
 
 extern void* ImageSpaceEffectSunbeams_vftable[];
-void ImageSpaceEffect_dtor(Object*);
+void ImageSpaceEffect_dtor(ImageSpaceEffectSunbeams*);
 
-void ImageSpaceEffectSunbeams_dtor(Object* apThis)
+void ImageSpaceEffectSunbeams_dtor(ImageSpaceEffectSunbeams* apThis)
 {
 	apThis->pVtable = ImageSpaceEffectSunbeams_vftable;
-	Type2_8* v0 = apThis->p30->p8;
+	Type2_8* v0 = apThis->pEffectParamList_m_pBase->p8;
 	if (v0)
 	{
 	v0->V0(1);
-	if (1 >= apThis->u3a)
+	if (1 >= apThis->pEffectParamList_m_usSize)
 	{
-	apThis->u3a = 2;
+	apThis->pEffectParamList_m_usSize = 2;
 	}
 	else
 	{
-	if (apThis->p30->p8)
+	if (apThis->pEffectParamList_m_pBase->p8)
 	{
-	apThis->u3c = apThis->u3c + 0xffff;
+	apThis->pEffectParamList_m_usESize = apThis->pEffectParamList_m_usESize + 0xffff;
 	}
 	}
-	apThis->p30->p8 = 0;
+	apThis->pEffectParamList_m_pBase->p8 = 0;
 	}
 	ImageSpaceEffect_dtor(apThis);
 }
@@ -243,14 +243,14 @@ void* ImageSpaceEffectSunbeams_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x142871570
 namespace ns_ImageSpaceEffectSunbeams_IsActive {
 extern bool ImageSpaceEffectSunbeams_bEnabled;
-struct Object {
+struct ImageSpaceEffectSunbeams {
     char pad00[8];
-    bool enabled;  // 08
+    bool bIsActive;  // 08
 };
 
 // True when both the object's flag and the global flag at 0x146732914 are set.
-bool ImageSpaceEffectSunbeams_IsActive(Object* object)
+bool ImageSpaceEffectSunbeams_IsActive(ImageSpaceEffectSunbeams* object)
 {
-    return object->enabled && ImageSpaceEffectSunbeams_bEnabled;
+    return object->bIsActive && ImageSpaceEffectSunbeams_bEnabled;
 }
 }   // namespace ns_ImageSpaceEffectSunbeams_IsActive

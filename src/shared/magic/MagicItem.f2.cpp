@@ -13,20 +13,20 @@ struct WeightedEntry {
     float value;
 };
 
-struct EntryList {
+struct MagicItem {
     uint8_t unk00[0x98];
-    WeightedEntry **items;
+    WeightedEntry **listOfEffects_pBuffer;
     uint8_t unkA0[0x8];
-    uint32_t count;
+    uint32_t listOfEffects_iSize;
 };
 
 // Sums the weights of the entries whose owner does not have bit 0 set,
 // then returns the floored whole part of the sum, never below 0.
-float MagicItem_GetRawCost(EntryList *list)
+float MagicItem_GetRawCost(MagicItem *list)
 {
     float total = 0.0f;
-    for (uint32_t i = 0; i < list->count; ++i) {
-        WeightedEntry *entry = list->items[i];
+    for (uint32_t i = 0; i < list->listOfEffects_iSize; ++i) {
+        WeightedEntry *entry = list->listOfEffects_pBuffer[i];
         if ((entry->owner->flags & 1) == 0)
             total += entry->value;
     }

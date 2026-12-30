@@ -48,34 +48,34 @@ namespace ns_PathingRequestFlyLand_ctor_2 {
 extern "C" void PathingRequestFly_ctor_2(void* self, void* other);
 extern "C" uint8_t PathingRequestFlyLand_vftable[];
 
-struct Cls {
+struct PathingRequestFlyLand {
     uint8_t unk00[0x160];
-    uint32_t unk160;
-    uint32_t unk164;
-    uint32_t unk168;
-    uint32_t unk16c;
-    uint32_t unk170;
-    uint32_t unk174;
-    uint32_t unk178;
-    uint16_t unk17c;
-    uint8_t unk17e;
+    uint32_t hLandingRef;
+    uint32_t GroundLocation_x;
+    uint32_t GroundLocation_y;
+    uint32_t GroundLocation_z;
+    uint32_t eLandingType;
+    uint32_t SearchRadius;
+    uint32_t SphereRadius;
+    uint16_t MaxSearchAttempts;
+    uint8_t bSearchOverrideGoalAngle;
 };
 
-extern "C" Cls* PathingRequestFlyLand_ctor_2(Cls* self, Cls* other)
+extern "C" PathingRequestFlyLand* PathingRequestFlyLand_ctor_2(PathingRequestFlyLand* self, PathingRequestFlyLand* other)
 {
     PathingRequestFly_ctor_2(self, other);
     void* vtbl = PathingRequestFlyLand_vftable;
     *reinterpret_cast<void**>(self) = vtbl;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk160 = 0;
-    self->unk164 = other->unk164;
-    self->unk168 = other->unk168;
-    self->unk16c = other->unk16c;
-    self->unk170 = other->unk170;
-    self->unk174 = other->unk174;
-    self->unk178 = other->unk178;
-    self->unk17c = other->unk17c;
-    self->unk17e = other->unk17e;
+    self->hLandingRef = 0;
+    self->GroundLocation_x = other->GroundLocation_x;
+    self->GroundLocation_y = other->GroundLocation_y;
+    self->GroundLocation_z = other->GroundLocation_z;
+    self->eLandingType = other->eLandingType;
+    self->SearchRadius = other->SearchRadius;
+    self->SphereRadius = other->SphereRadius;
+    self->MaxSearchAttempts = other->MaxSearchAttempts;
+    self->bSearchOverrideGoalAngle = other->bSearchOverrideGoalAngle;
     return self;
 }
 }   // namespace ns_PathingRequestFlyLand_ctor_2

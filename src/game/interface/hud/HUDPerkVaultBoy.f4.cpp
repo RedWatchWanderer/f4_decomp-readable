@@ -423,12 +423,12 @@ public:
     void* pData;
 };
 
-class LocalUsesBSGFXFunctionHandler;
+class UsesBSGFXFunctionHandler;
 
 class LocalBSGFxFunctionBase
 {
 public:
-    LocalBSGFxFunctionBase(LocalUsesBSGFXFunctionHandler& arHandler, const LocalBSFixedStringCS& arName, const Scaleform::GFx::LocalValue& arValue);
+    LocalBSGFxFunctionBase(UsesBSGFXFunctionHandler& arHandler, const LocalBSFixedStringCS& arName, const Scaleform::GFx::LocalValue& arValue);
     virtual ~LocalBSGFxFunctionBase();
     virtual void Call(const Scaleform::GFx::LocalFunctionHandler::LocalParams& arParams);
 
@@ -449,7 +449,7 @@ struct UniquePtr
     T* pPtr;
 };
 
-class LocalUsesBSGFXFunctionHandler
+class UsesBSGFXFunctionHandler
 {
 public:
     template <class T>
@@ -481,7 +481,7 @@ public:
     char pad20[0x8];
 };
 
-class LocalHUDPerkVaultBoy : public HUDPerkVaultBoyBase, public LocalUsesBSGFXFunctionHandler
+class LocalHUDPerkVaultBoy : public HUDPerkVaultBoyBase, public UsesBSGFXFunctionHandler
 {
 };
 
@@ -505,13 +505,13 @@ public:
 };
 
 template <class T>
-void LocalUsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy(T& arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::LocalFunctionHandler::LocalParams&), const LocalBSFixedStringCS& arFuncName)
+void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy(T& arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::LocalFunctionHandler::LocalParams&), const LocalBSFixedStringCS& arFuncName)
 {
     LocalBSGFxFunctionBase* pFunction = new LocalBSTFunction<T>(&arOwner, pMemberFunc, arFuncName);
     PushFunction(pFunction);
 }
 
-template void LocalUsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy<LocalHUDPerkVaultBoy>(LocalHUDPerkVaultBoy&, void (LocalHUDPerkVaultBoy::*)(const Scaleform::GFx::LocalFunctionHandler::LocalParams&), const LocalBSFixedStringCS&);
+template void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy<LocalHUDPerkVaultBoy>(LocalHUDPerkVaultBoy&, void (LocalHUDPerkVaultBoy::*)(const Scaleform::GFx::LocalFunctionHandler::LocalParams&), const LocalBSFixedStringCS&);
 }   // namespace ns_UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy
 #pragma pop_macro("LocalBSFixedStringCS")
 #pragma pop_macro("LocalBSGFxFunctionBase")

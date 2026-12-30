@@ -2,10 +2,10 @@
 #include "f4_common.h"
 
 // @f4 0x141c46c00
-struct TextKey
+struct NiTextKey
 {
-    float    time; // 0x00
-    uint64_t text; // 0x08, a BSFixedString
+    float    m_fTime; // 0x00
+    uint64_t m_kText; // 0x08, a BSFixedString
 };
 
 // src: RTTI
@@ -17,7 +17,7 @@ public:
 
     uint8_t            unk00[0x18];
     uint32_t           keyCount; // 0x18
-    TextKey* keys;     // 0x20
+    NiTextKey* keys;     // 0x20
 };
 
 // IsEqual: the same number of keys, with the same times and texts.
@@ -37,7 +37,7 @@ bool NiTextKeyExtraData::IsEqual(NiTextKeyExtraData* other)
     }
     for (uint32_t i = 0; i < keyCount; ++i)
     {
-        if (keys[i].time != other->keys[i].time || keys[i].text != other->keys[i].text)
+        if (keys[i].m_fTime != other->keys[i].m_fTime || keys[i].m_kText != other->keys[i].m_kText)
         {
             return false;
         }

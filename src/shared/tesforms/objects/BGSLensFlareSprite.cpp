@@ -44,35 +44,35 @@ void ReadNineByteQuartets(record_detail::Quartet* out, record_detail::Reader* re
 
 // @f4 0x1402f04c0
 namespace ns_BGSLensFlareSprite_ctor {
-struct Member50
+struct TESTexture
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSLensFlareSprite
 {
 	void** pVtable;
 	char pad08[0x48];
-	Member50 k50;
+	TESTexture SpriteTexture;
 };
-void BSLensFlareSpriteRenderData_ctor(Object* apThis);
+void BSLensFlareSpriteRenderData_ctor(BGSLensFlareSprite* apThis);
 extern void* BGSLensFlareSprite_vftable[];
 void TESTexture_ctor(void* apThis);
 
-Object* BGSLensFlareSprite_ctor(Object* apThis)
+BGSLensFlareSprite* BGSLensFlareSprite_ctor(BGSLensFlareSprite* apThis)
 {
 	BSLensFlareSpriteRenderData_ctor(apThis);
 	apThis->pVtable = BGSLensFlareSprite_vftable;
-	TESTexture_ctor(&apThis->k50);
+	TESTexture_ctor(&apThis->SpriteTexture);
 	return apThis;
 }
 }   // namespace ns_BGSLensFlareSprite_ctor
 
 // @f4 0x1402f04f0
 namespace ns_BGSLensFlareSprite_StartTextureLoad {
-struct Object;
+struct BGSLensFlareSprite;
 
-struct Member38_Object
+struct BSFixedString
 {
 	char data[0x20];
 };
@@ -82,42 +82,42 @@ struct Member58_Object
 	char data[0x8];
 };
 
-struct Object
+struct BGSLensFlareSprite
 {
 	char pad00[0x38];
-	Member38_Object k38;
-	Member58_Object k58;
+	BSFixedString TextureName;
+	Member58_Object SpriteTexture_TextureName;
 };
 
 void BSFixedString_operator_assign(void*, void*);
-void BSLensFlareSpriteRenderData_StartTextureLoad(Object*);
+void BSLensFlareSpriteRenderData_StartTextureLoad(BGSLensFlareSprite*);
 
-void BGSLensFlareSprite_StartTextureLoad(Object* apThis)
+void BGSLensFlareSprite_StartTextureLoad(BGSLensFlareSprite* apThis)
 {
-	BSFixedString_operator_assign(&apThis->k38, &apThis->k58);
+	BSFixedString_operator_assign(&apThis->TextureName, &apThis->SpriteTexture_TextureName);
 	BSLensFlareSpriteRenderData_StartTextureLoad(apThis);
 }
 }   // namespace ns_BGSLensFlareSprite_StartTextureLoad
 
 // @f4 0x1402f0520
 namespace ns_BGSLensFlareSprite_Load {
-struct Object;
+struct BGSLensFlareSprite;
 
-struct Member10_Object
+struct BSLensFlareSpriteData
 {
 	char data[0x40];
 };
 
-struct Member50_Object
+struct TESTexture
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSLensFlareSprite
 {
 	char pad00[0x10];
-	Member10_Object k10;
-	Member50_Object k50;
+	BSLensFlareSpriteData Data;
+	TESTexture SpriteTexture;
 };
 
 unsigned int TESFile_GetTESChunk(unsigned __int64);
@@ -125,7 +125,7 @@ void TESFile_NextChunk(unsigned __int64);
 void TESTexture_LoadTextureChunk(void*, unsigned __int64);
 void TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(unsigned __int64, void*);
 
-unsigned char BGSLensFlareSprite_Load(Object* apThis, unsigned __int64 auiArg1)
+unsigned char BGSLensFlareSprite_Load(BGSLensFlareSprite* apThis, unsigned __int64 auiArg1)
 {
 	unsigned int tESChunk = TESFile_GetTESChunk(auiArg1);
 	if ((unsigned int)tESChunk == 0x4d414e44)
@@ -135,13 +135,13 @@ unsigned char BGSLensFlareSprite_Load(Object* apThis, unsigned __int64 auiArg1)
 	unsigned int tESChunk2 = TESFile_GetTESChunk(auiArg1);
 	if ((unsigned int)tESChunk2 == 0x4d414e46)
 	{
-	TESTexture_LoadTextureChunk(&apThis->k50, auiArg1);
+	TESTexture_LoadTextureChunk(&apThis->SpriteTexture, auiArg1);
 	TESFile_NextChunk(auiArg1);
 	}
 	unsigned int tESChunk3 = TESFile_GetTESChunk(auiArg1);
 	if ((unsigned int)tESChunk3 == 0x4453464c)
 	{
-	TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(auiArg1, &apThis->k10);
+	TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(auiArg1, &apThis->Data);
 	TESFile_NextChunk(auiArg1);
 	}
 	return 1;
@@ -150,14 +150,14 @@ unsigned char BGSLensFlareSprite_Load(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x1402f05f0
 namespace ns_TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData {
-struct Object;
+struct TESFile;
 
-struct Object
+struct TESFile
 {
     uint8_t pad0[0x2b0];
-    unsigned short m2b0; // +0x2b0
+    unsigned short m_currentform_sFormVersion; // +0x2b0
     uint8_t pad2b2[0x6];
-    int m2b8; // +0x2b8
+    int m_actualChunkSize; // +0x2b8
 };
 
 struct StackObj20
@@ -169,17 +169,17 @@ struct StackObj20
     unsigned short m18; // +0x18
 };
 
-unsigned char TESFile_GetChunkData_uint(Object*, void*, int);
+unsigned char TESFile_GetChunkData_uint(TESFile*, void*, int);
 void* BGSLensFlareSpriteData_LoadFrom(void*, void*);
 void* BSStreamer_ScrapAllocator_Allocate(void*, void*);
 void* BSStreamer_ScrapAllocator_Free(void*);
 
-int TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(Object* apArg1, void* apArg2)
+int TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(TESFile* apArg1, void* apArg2)
 {
     StackObj20 tmp;
-    tmp.m8 = apArg1->m2b8;
+    tmp.m8 = apArg1->m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&tmp, apArg2);
-    int value2 = apArg1->m2b0;
+    int value2 = apArg1->m_currentform_sFormVersion;
     tmp.m10 = tmp.m0;
     tmp.m18 = value2;
     unsigned char result2 = TESFile_GetChunkData_uint(apArg1, tmp.m0, tmp.m8);
@@ -196,13 +196,13 @@ int TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(Object* apArg1, void
 namespace ns_BGSLensFlareSprite_dtor {
 // BGSLensFlareSprite_dtor: runs TESTexture_dtor on its part at +0x50, then BSLensFlareSpriteRenderData_dtor on itself.
 // src: reasoned (name unknown)
-struct Inner {
+struct TESTexture {
     uint64_t unk00;  // 00
 
     void TESTexture_dtor();
 };
 
-struct Object {
+struct BGSLensFlareSprite {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -210,16 +210,16 @@ struct Object {
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    Inner part;  // 50
+    uint64_t TextureName;  // 38
+    uint64_t hTexture;  // 40
+    uint64_t spLoadedTexture;  // 48
+    TESTexture part;  // 50
 
     void BSLensFlareSpriteRenderData_dtor();
     void BGSLensFlareSprite_dtor();
 };
 
-void Object::BGSLensFlareSprite_dtor()
+void BGSLensFlareSprite::BGSLensFlareSprite_dtor()
 {
     part.TESTexture_dtor();
     BSLensFlareSpriteRenderData_dtor();

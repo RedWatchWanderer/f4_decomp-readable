@@ -48,16 +48,16 @@ void* getVtablehkbDetectCloseToGroundModifierInternalState()
 
 // @f4 0x141de1aa0
 namespace ns_hkbDetectCloseToGroundModifierInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbDetectCloseToGroundModifierInternalState;
 
-struct Object
+struct hkbDetectCloseToGroundModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbDetectCloseToGroundModifierInternalState_vftable[];
 
-Object* hkbDetectCloseToGroundModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbDetectCloseToGroundModifierInternalState* hkbDetectCloseToGroundModifierInternalState_ctor_hkFinishLoadedObjectFlag(hkbDetectCloseToGroundModifierInternalState* apArg1)
 {
     apArg1->m0 = hkbDetectCloseToGroundModifierInternalState_vftable;
     return apArg1;
@@ -66,16 +66,16 @@ Object* hkbDetectCloseToGroundModifierInternalState_ctor_hkFinishLoadedObjectFla
 
 // @f4 0x141de1ab0
 namespace ns_hkbDetectCloseToGroundModifierInternalState_dtor {
-struct Object;
+struct hkbDetectCloseToGroundModifierInternalState;
 
-struct Object
+struct hkbDetectCloseToGroundModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbDetectCloseToGroundModifierInternalState_dtor(Object* apArg1)
+void* hkbDetectCloseToGroundModifierInternalState_dtor(hkbDetectCloseToGroundModifierInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

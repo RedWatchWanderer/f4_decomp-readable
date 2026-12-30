@@ -72,12 +72,12 @@ void BGSUnloadedFormBuffer_Save(FormBuffer* self, BGSSaveLoadFile* file, uint32_
 namespace ns_BGSUnloadedFormBuffer_Load {
 struct Object;
 
-struct Object2 {
-    uint8_t* data;
+struct BGSSaveLoadBuffer {
+    uint8_t* pBuffer;
 };
 
-struct Object3 {
-    Object2 Buffer;
+struct BGSUnloadedFormBuffer {
+    BGSSaveLoadBuffer Buffer;
 };
 
 struct Header {
@@ -90,11 +90,11 @@ struct Header {
 
 uint64_t BGSSaveLoadFile_Read(Object* file, void* dest, uint64_t size);
 uint32_t LoadGameSizeFromFile(Object* file, uint32_t& size, uint32_t sizeType);
-void BGSSaveLoadBuffer_AllocateBuffer(Object2* buffer, uint32_t size);
+void BGSSaveLoadBuffer_AllocateBuffer(BGSSaveLoadBuffer* buffer, uint32_t size);
 void SaveGameSizeToBuffer(uint8_t* dest, uint32_t size, uint32_t sizeType);
 
 // src: PC_PDB_2019 0x140d0aa30
-void BGSUnloadedFormBuffer_Load(Object3* buffer, Object* file)
+void BGSUnloadedFormBuffer_Load(BGSUnloadedFormBuffer* buffer, Object* file)
 {
     Header header;
     header.unk00 = 0;
@@ -113,7 +113,7 @@ void BGSUnloadedFormBuffer_Load(Object3* buffer, Object* file)
 
     BGSSaveLoadBuffer_AllocateBuffer(&buffer->Buffer, uidataSize + 2 + width * 2);
 
-    uint8_t* cursor = buffer->Buffer.data;
+    uint8_t* cursor = buffer->Buffer.pBuffer;
     cursor[1] = header.unk07[1];
     cursor[0] = header.unk07[0];
     cursor += 2;
@@ -173,8 +173,8 @@ uint32_t BGSUnloadedFormBuffer_GetDataSize(char* self)
 // @f4 0x140d0aff0
 namespace ns_BGSUnloadedFormBuffer_GetUncompressedSize {
 // The reader: the packed-data pointer at +0x00.  src: reasoned name
-struct Reader {
-    uint8_t* m_pData;   // +0x00
+struct BGSUnloadedFormBuffer {
+    uint8_t* Buffer;   // +0x00
 };
 
 // Reads one typed value at the pointer, returning the number of bytes used and
@@ -183,9 +183,9 @@ extern "C" int32_t LoadGameSizeFromBuffer_char_uint(const uint8_t* pData, int32_
 
 // Reads the pair of typed values and returns the second when set, else the
 // first.  src: reasoned name
-int32_t BGSUnloadedFormBuffer_GetUncompressedSize(Reader* pReader)
+int32_t BGSUnloadedFormBuffer_GetUncompressedSize(BGSUnloadedFormBuffer* pReader)
 {
-    uint8_t* pData = pReader->m_pData;
+    uint8_t* pData = pReader->Buffer;
     if (pData == NULL)
         return 0;
 
@@ -221,19 +221,19 @@ int BGSUnloadedFormBuffer_QBufferOffset()
 
 // @f4 0x140d0b0c0
 namespace ns_BGSSaveFormBuffer_GetFormType {
-struct Object;
+struct BGSSaveFormBuffer;
 
-struct Object
+struct BGSSaveFormBuffer
 {
     uint8_t pad0[0x1f];
-    unsigned char m8; // +0x8
+    unsigned char Header_FormInfo; // +0x8
 };
 
 void BGSSaveLoadFormInfo_GetFormType(void*);
 
-void BGSSaveFormBuffer_GetFormType(Object* apArg1)
+void BGSSaveFormBuffer_GetFormType(BGSSaveFormBuffer* apArg1)
 {
-    BGSSaveLoadFormInfo_GetFormType(&apArg1->m8);
+    BGSSaveLoadFormInfo_GetFormType(&apArg1->Header_FormInfo);
 }
 }   // namespace ns_BGSSaveFormBuffer_GetFormType
 

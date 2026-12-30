@@ -171,7 +171,7 @@ public:
 };
 
 // A render object whose virtual method at vtable slot 0x1e8 applies a geometry.
-class RenderObject {
+class NiNode {
 public:
     virtual void Unk00() = 0;
     virtual void Unk01() = 0;
@@ -238,17 +238,17 @@ public:
 };
 
 // src: modding community (BSTriShape-derived render state container layout).
-struct Owner {
+struct UI3DSceneManager {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t p3dInterfaceCullingProcess;
+    uint64_t sp3dInterfaceAccum;
+    uint64_t spUICamera;
     BSSpinLock lock;              // 0x20
-    uint64_t unk28;
-    RenderObject* objects[8];     // 0x30
+    uint64_t pShadowNode;
+    NiNode* objects[8];     // 0x30
 };
 
-void UI3DSceneManager_DetachChild(Owner* self, BSGeometry* geometry, int index)
+void UI3DSceneManager_DetachChild(UI3DSceneManager* self, BSGeometry* geometry, int index)
 {
     BSSpinLock* lock = &self->lock;
     BSSpinLock_Lock(lock, 0);
@@ -256,7 +256,7 @@ void UI3DSceneManager_DetachChild(Owner* self, BSGeometry* geometry, int index)
     geometry->UpdateShaderProperty();
 
     if (index >= 1 && index <= 7) {
-        RenderObject* object = self->objects[index];
+        NiNode* object = self->objects[index];
         object->ApplyGeometry(geometry);
     }
 
@@ -431,30 +431,30 @@ void UI3DSceneManager_RestoreCamera(uint8_t* self)
 
 // @f4 0x1412b6d20
 namespace ns_UI3DSceneManager_SetCameraPosition {
-struct Object;
-struct Arg1;
-struct Type2_18;
+struct UI3DSceneManager;
+struct NiPoint3;
+struct NiCamera;
 struct Localm28;
 
-struct Object
+struct UI3DSceneManager
 {
 	char pad00[0x18];
-	Type2_18* p18;
+	NiCamera* spUICamera;
 };
 
-struct Arg1
+struct NiPoint3
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int x;
+	unsigned int y;
+	unsigned int z;
 };
 
-struct Type2_18
+struct NiCamera
 {
 	char pad00[0x60];
-	unsigned int u60;
-	unsigned int u64;
-	unsigned int u68;
+	unsigned int m_kLocal_m_Translate_x;
+	unsigned int m_kLocal_m_Translate_y;
+	unsigned int m_kLocal_m_Translate_z;
 };
 
 struct Localm28
@@ -466,18 +466,18 @@ struct Localm28
 	unsigned int u18;
 };
 
-void NiAVObject_Update(Type2_18*, void*);
+void NiAVObject_Update(NiCamera*, void*);
 
-void UI3DSceneManager_SetCameraPosition(Object* apThis, Arg1* apArg1)
+void UI3DSceneManager_SetCameraPosition(UI3DSceneManager* apThis, NiPoint3* apArg1)
 {
 	Localm28 kLocalm28;
-	Type2_18* p182 = apThis->p18;
+	NiCamera* p182 = apThis->spUICamera;
 	if (p182)
 	{
-	p182->u60 = apArg1->u0;
-	p182->u64 = apArg1->u4;
-	unsigned int v1 = apArg1->u8;
-	p182->u68 = v1;
+	p182->m_kLocal_m_Translate_x = apArg1->x;
+	p182->m_kLocal_m_Translate_y = apArg1->y;
+	unsigned int v1 = apArg1->z;
+	p182->m_kLocal_m_Translate_z = v1;
 	kLocalm28.u8 = 0;
 	kLocalm28.u10 = 0;
 	kLocalm28.u18 = 0;
@@ -787,18 +787,18 @@ struct SceneCamera;
 struct WorldPosition;
 struct WorldDirection;
 
-struct ScreenPoint
+struct NiPoint2
 {
     float x;
     float y;
 };
 
-struct CameraView
+struct UI3DSceneManager
 {
     void* dispatch;
-    void* owner;
-    void* viewport;
-    SceneCamera* camera;
+    void* p3dInterfaceCullingProcess;
+    void* sp3dInterfaceAccum;
+    SceneCamera* spUICamera;
 };
 
 extern uint32_t BSGraphics_gState_uiBackBufferWidth;
@@ -807,9 +807,9 @@ extern uint32_t BSGraphics_gState_uiBackBufferHeight;
 bool NiCamera_WindowPointToRay(SceneCamera* camera, int32_t x, int32_t y, WorldDirection* direction,
                    WorldPosition* origin, float viewportWidth, float viewportHeight);
 
-bool UI3DSceneManager_GetRayFromScreenPoint(CameraView* view, WorldPosition* origin, WorldDirection* direction, const ScreenPoint& point)
+bool UI3DSceneManager_GetRayFromScreenPoint(UI3DSceneManager* view, WorldPosition* origin, WorldDirection* direction, const NiPoint2& point)
 {
-    return NiCamera_WindowPointToRay(view->camera, static_cast<int32_t>(point.x), static_cast<int32_t>(point.y),
+    return NiCamera_WindowPointToRay(view->spUICamera, static_cast<int32_t>(point.x), static_cast<int32_t>(point.y),
                          direction, origin, static_cast<float>(BSGraphics_gState_uiBackBufferWidth), static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
 }
 }   // namespace ns_UI3DSceneManager_GetRayFromScreenPoint
@@ -824,22 +824,22 @@ extern "C" void NiCamera_WorldPtToScreenPt3(void* pTarget, void* pSource, void* 
                               void* pField4, void* pField8, float fConstant);
 
 // The three-word record.  src: reasoned name
-struct Record {
-    uint32_t m_uField0;   // +0x00
-    uint32_t m_uField4;   // +0x04
-    uint32_t m_uField8;   // +0x08
+struct NiPoint3 {
+    uint32_t x;   // +0x00
+    uint32_t y;   // +0x04
+    uint32_t z;   // +0x08
 };
 
 // The owner holding the target.  src: reasoned name
-struct Owner {
+struct UI3DSceneManager {
     uint8_t m_pad00[0x18];
-    void* m_pField18;   // +0x18
+    void* spUICamera;   // +0x18
 };
 
 // Forwards the record to the interpolation routine.  src: reasoned name
-void UI3DSceneManager_GetScreenPointFromWorldPoint(Owner* self, Record* pRecord, void* pSource)
+void UI3DSceneManager_GetScreenPointFromWorldPoint(UI3DSceneManager* self, NiPoint3* pRecord, void* pSource)
 {
-    NiCamera_WorldPtToScreenPt3(self->m_pField18, pSource, pRecord,
+    NiCamera_WorldPtToScreenPt3(self->spUICamera, pSource, pRecord,
                   (char*)pRecord + 4, (char*)pRecord + 8, real_3727c5ac);
 }
 }   // namespace ns_UI3DSceneManager_GetScreenPointFromWorldPoint
@@ -868,20 +868,20 @@ struct PointerArray
     }
 };
 
-struct Owner
+struct UI3DSceneManager
 {
     char pad000[0xa8];
-    PointerArray items;   // 0xA8
+    PointerArray ImageSpaceMods;   // 0xA8
 };
 
 void BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add(PointerArray* array, void** item);
 
 // Appends the item to the owner's list unless it is null or already present.
-void UI3DSceneManager_AddImageSpaceMod(Owner* owner, void** item)
+void UI3DSceneManager_AddImageSpaceMod(UI3DSceneManager* owner, void** item)
 {
     if (*item)
     {
-        PointerArray* items = &owner->items;
+        PointerArray* items = &owner->ImageSpaceMods;
         if (items->Find(*item) == -1)
             BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add(items, item);
     }
@@ -897,31 +897,31 @@ extern "C" void MenuLight_ClearLights(void* aSub);
 extern "C" void ShadowSceneNode_ProcessQueuedLights(void* a28, void* a8);
 
 // The owner.  src: reasoned name
-struct Self
+struct UI3DSceneManager
 {
     char pad000[0x08];
-    void* m_p8;           // 0x08
+    void* p3dInterfaceCullingProcess;           // 0x08
     char pad010[0x18];
-    void* m_p28;          // 0x28
+    void* pShadowNode;          // 0x28
     char pad030[0x40];
-    void** m_p70;         // 0x70
+    void** LightingSchemes_pBuffer;         // 0x70
     char pad078[0x10];
-    unsigned int m_u88;   // 0x88
+    unsigned int eLightScheme;   // 0x88
 };
 
 // Updates the active sub-object and runs the shared update.
 // src: reasoned name
-void UI3DSceneManager_RefreshSchemeLights(Self* self)
+void UI3DSceneManager_RefreshSchemeLights(UI3DSceneManager* self)
 {
-    unsigned int n = self->m_u88;
+    unsigned int n = self->eLightScheme;
     if (n != 0)
     {
-        void* sub = self->m_p70[n];
+        void* sub = self->LightingSchemes_pBuffer[n];
         if (sub != NULL)
             MenuLight_ClearLights(sub);
     }
 
-    ShadowSceneNode_ProcessQueuedLights(self->m_p28, self->m_p8);
+    ShadowSceneNode_ProcessQueuedLights(self->pShadowNode, self->p3dInterfaceCullingProcess);
 }
 }   // namespace ns_UI3DSceneManager_RefreshSchemeLights
 
@@ -1014,12 +1014,12 @@ void UI3DSceneManager::InitLightingSchemes()
 
 // @f4 0x1412b7560
 namespace ns_MenuLight_ClearLights {
-struct Handle
+struct BSLight
 {
     virtual void unk00();
     virtual void unk08();
 
-    long refCount;
+    long m_uiRefCount;
     uint32_t unk0c;
     uint64_t unk10;
     uint64_t unk18;
@@ -1039,13 +1039,13 @@ struct Handle
     uint64_t unk88;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unka0;
+    uint64_t fSpotParam;
     uint64_t unka8;
     uint64_t unkb0;
     void* unkb8;
 };
 
-struct Manager
+struct ShadowSceneNode
 {
     virtual void unk00();
     virtual void unk08();
@@ -1111,16 +1111,16 @@ struct Manager
     virtual void unk1e8(void* arg);
 };
 
-struct Object
+struct MenuLight
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    Handle* unk20;
-    Object* unk28;
-    Manager* unk30;
-    uint8_t unk38;
+    BSLight* spLight;
+    MenuLight* pNext;
+    ShadowSceneNode* pNode;
+    uint8_t bAttachedToNode;
 };
 
 struct Global
@@ -1130,43 +1130,43 @@ struct Global
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    Manager* unk28;
+    ShadowSceneNode* unk28;
 };
 
 extern Global* BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
 
-void ShadowSceneNode_RemoveLight_NiPointer(Manager* manager, Handle** handle);
+void ShadowSceneNode_RemoveLight_NiPointer(ShadowSceneNode* manager, BSLight** handle);
 
-void MenuLight_ClearLights(Object* object)
+void MenuLight_ClearLights(MenuLight* object)
 {
-    if (object->unk28)
-        MenuLight_ClearLights(object->unk28);
+    if (object->pNext)
+        MenuLight_ClearLights(object->pNext);
 
-    if (object->unk20)
+    if (object->spLight)
     {
         Global* global = BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
-        ShadowSceneNode_RemoveLight_NiPointer(global->unk28, &object->unk20);
+        ShadowSceneNode_RemoveLight_NiPointer(global->unk28, &object->spLight);
 
-        Manager* manager;
-        if (object->unk38 && object->unk30)
-            manager = object->unk30;
+        ShadowSceneNode* manager;
+        if (object->bAttachedToNode && object->pNode)
+            manager = object->pNode;
         else
             manager = BSTSingletonSDMBase_pinstanceS_UI3DSceneManager->unk28;
 
-        manager->unk1e8(object->unk20->unkb8);
+        manager->unk1e8(object->spLight->unkb8);
 
-        (&object->unk30)[0] = 0;
+        (&object->pNode)[0] = 0;
 
-        Handle* handle = object->unk20;
+        BSLight* handle = object->spLight;
         if (handle)
         {
-            object->unk20 = 0;
-            long count0 = _InterlockedDecrement(&handle->refCount);
+            object->spLight = 0;
+            long count0 = _InterlockedDecrement(&handle->m_uiRefCount);
             if (count0 == 0)
                 handle->unk08();
         }
 
-        object->unk38 = 0;
+        object->bAttachedToNode = 0;
     }
 }
 }   // namespace ns_MenuLight_ClearLights
@@ -1289,18 +1289,18 @@ void MenuLight_DeleteChildren(uint8_t* self)
 
 // @f4 0x1412b7720
 namespace ns_MenuLight_SetLast {
-struct Owner
+struct MenuLight
 {
     uint8_t unknown000[0x28];
-    void* child;
+    void* pNext;
 };
 
-void MenuLight_SetLast(Owner* object, void* child)
+void MenuLight_SetLast(MenuLight* object, void* child)
 {
-    void* previous = object->child;
+    void* previous = object->pNext;
     if (previous)
-        MenuLight_SetLast((Owner*)previous, child);
-    object->child = child;
+        MenuLight_SetLast((MenuLight*)previous, child);
+    object->pNext = child;
 }
 }   // namespace ns_MenuLight_SetLast
 
@@ -1514,16 +1514,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct MenuLight
 {
 	char pad00[0x20];
-	NiRefObject* p20;
+	NiRefObject* spLight;
 };
 
 
-Object* MenuLight_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+MenuLight* MenuLight_scalar_deleting_dtor(MenuLight* apThis, unsigned int auiFlags)
 {
-	if (NiRefObject* p20 = apThis->p20)
+	if (NiRefObject* p20 = apThis->spLight)
 	{
 		if (_InterlockedDecrement(&p20->m_uiRefCount) == 0)
 			p20->DeleteThis();

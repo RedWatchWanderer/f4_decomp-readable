@@ -3,31 +3,31 @@
 
 // @f4 0x1402f08e0
 namespace ns_BGSMod_Property_CompareEQ_float {
-struct FloatHolder
+struct Value
 {
-    int unk00;
+    int eOP;
     int unk04;
-    float component;
+    float uValue_f;
 };
 
-bool BGSMod_Property_CompareEQ_float(FloatHolder* a, FloatHolder* b)
+bool BGSMod_Property_CompareEQ_float(Value* a, Value* b)
 {
-    return b->component == a->component;
+    return b->uValue_f == a->uValue_f;
 }
 }   // namespace ns_BGSMod_Property_CompareEQ_float
 
 // @f4 0x1402f0900
 namespace ns_BGSMod_Property_CompareNE_float {
-struct FloatHolder
+struct Value
 {
-    int unk00;
+    int eOP;
     int unk04;
-    float component;
+    float uValue_f;
 };
 
-bool BGSMod_Property_CompareNE_float(FloatHolder* a, FloatHolder* b)
+bool BGSMod_Property_CompareNE_float(Value* a, Value* b)
 {
-    return b->component != a->component;
+    return b->uValue_f != a->uValue_f;
 }
 }   // namespace ns_BGSMod_Property_CompareNE_float
 

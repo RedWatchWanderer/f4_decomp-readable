@@ -264,13 +264,13 @@ void hkSkinnedMeshShape_BoneSection_operator_delete(void* p, uint64_t __formal)
 
 // @f4 0x141deffb0
 namespace ns_hkSkinnedMeshShape_BoneSection_scalar_deleting_dtor {
-struct Object;
+struct BoneSection;
 struct Object2;
 struct Object3;
 
-struct Object
+struct BoneSection
 {
-    void* m0; // +0x0
+    void* m_meshBuffer; // +0x0
 };
 
 struct Object2
@@ -283,7 +283,7 @@ struct Object3
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void vf2(BoneSection*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -308,13 +308,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkSkinnedMeshShape_BoneSection_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BoneSection* hkSkinnedMeshShape_BoneSection_scalar_deleting_dtor(BoneSection* apArg1, int apArg2)
 {
-    if (apArg1->m0 != 0)
+    if (apArg1->m_meshBuffer != 0)
     {
-        HkRemoveReference(apArg1->m0);
+        HkRemoveReference(apArg1->m_meshBuffer);
     }
-    apArg1->m0 = 0;
+    apArg1->m_meshBuffer = 0;
     if ((apArg2 & 1) != 0)
     {
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(apArg1, 0x10);

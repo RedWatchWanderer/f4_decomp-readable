@@ -27,41 +27,41 @@
 
 // @f4 0x14049f320
 namespace ns_BGSCameraPath_ctor {
-struct Object;
+struct BGSCameraPath;
 
-struct Object
+struct BGSCameraPath
 {
     void* m0; // +0x0
     uint8_t pad8[0x12];
-    unsigned char m1a; // +0x1a
+    unsigned char cFormType; // +0x1a
     uint8_t pad1b[0x5];
     unsigned char m20; // +0x20
     uint8_t pad21[0x7];
-    void* m28; // +0x28
-    void* m30; // +0x30
-    unsigned char m38; // +0x38
+    void* ShotList_m_item; // +0x28
+    void* ShotList_m_pkNext; // +0x30
+    unsigned char data; // +0x38
     uint8_t pad39[0x7];
-    void* m40; // +0x40
-    void* m48; // +0x48
-    void* m50; // +0x50
+    void* pChildPaths; // +0x40
+    void* pParentPath; // +0x48
+    void* pPrevPath; // +0x50
 };
 
 extern unsigned char BGSCameraPath_vftable[];
 void TESForm_ctor(void*);
 void TESCondition_ctor(void*);
 
-void* BGSCameraPath_ctor(Object* apArg1)
+void* BGSCameraPath_ctor(BGSCameraPath* apArg1)
 {
     TESForm_ctor(apArg1);
     apArg1->m0 = BGSCameraPath_vftable;
     TESCondition_ctor(&apArg1->m20);
-    apArg1->m28 = 0;
-    apArg1->m30 = 0;
-    apArg1->m40 = 0;
-    apArg1->m38 = 0;
-    (&apArg1->m48)[0] = 0;
-    apArg1->m50 = 0;
-    apArg1->m1a = 0x64;
+    apArg1->ShotList_m_item = 0;
+    apArg1->ShotList_m_pkNext = 0;
+    apArg1->pChildPaths = 0;
+    apArg1->data = 0;
+    (&apArg1->pParentPath)[0] = 0;
+    apArg1->pPrevPath = 0;
+    apArg1->cFormType = 0x64;
     return apArg1;
 }
 }   // namespace ns_BGSCameraPath_ctor
@@ -940,22 +940,22 @@ public:
 	static void operator delete(void* a_memory);
 };
 
-class FormArrayOwner
+class BGSCameraPath
 {
 public:
 	NiFormArray* BGSCameraPath_CreateChildArray();
 
 	uint8_t      unk00[0x40];
-	NiFormArray* forms;  // 40
+	NiFormArray* pChildPaths;  // 40
 };
 
-NiFormArray* FormArrayOwner::BGSCameraPath_CreateChildArray()
+NiFormArray* BGSCameraPath::BGSCameraPath_CreateChildArray()
 {
 	AllocContext context(7);
-	NiFormArray* result = forms;
+	NiFormArray* result = pChildPaths;
 	if (!result) {
 		result = new NiFormArray();
-		forms = result;
+		pChildPaths = result;
 	}
 	context.Restore();
 	return result;
@@ -988,14 +988,14 @@ void SetByteBitAt38Mask80(uint8_t* fields, bool enabled) {
 
 // @f4 0x1404a0370
 namespace ns_BGSCameraPath_GetRandomPaths {
-struct Flags
+struct BGSCameraPath
 {
 	char pad00[0x38];
 	unsigned char ucLow : 6;
 	unsigned char ucField : 1;
 };
 
-bool BGSCameraPath_GetRandomPaths(const Flags* apThis)
+bool BGSCameraPath_GetRandomPaths(const BGSCameraPath* apThis)
 {
 	return apThis->ucField;
 }
@@ -1013,15 +1013,15 @@ void SetByteBitAt38Mask40(uint8_t* fields, bool enabled) {
 
 // @f4 0x1404a03a0
 namespace ns_BGSCameraPath_GetZoomDefault {
-struct Object {
+struct BGSCameraPath {
     uint8_t unk00[0x38];
-    uint8_t flags;
+    uint8_t data;
 };
 
 // True when neither of the two low flag bits is set.
-bool BGSCameraPath_GetZoomDefault(Object* object)
+bool BGSCameraPath_GetZoomDefault(BGSCameraPath* object)
 {
-    return !(object->flags & 1) && !(object->flags & 2);
+    return !(object->data & 1) && !(object->data & 2);
 }
 }   // namespace ns_BGSCameraPath_GetZoomDefault
 
@@ -1035,7 +1035,7 @@ void BGSCameraPath_SetZoomDefault(void* self)
 
 // @f4 0x1404a03d0
 namespace ns_BGSCameraPath_GetZoomDisable {
-struct Record
+struct BGSCameraPath
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -1063,7 +1063,7 @@ struct Record
     unsigned char unk17;
     unsigned char unk18;
     unsigned char unk19;
-    unsigned char unk1a;
+    unsigned char cFormType;
     unsigned char unk1b;
     unsigned char unk1c;
     unsigned char unk1d;
@@ -1095,7 +1095,7 @@ struct Record
     unsigned char unk37;
     bool flag : 1;
 };
-bool BGSCameraPath_GetZoomDisable(const Record* record)
+bool BGSCameraPath_GetZoomDisable(const BGSCameraPath* record)
 {
     return record->flag;
 }
@@ -1121,14 +1121,14 @@ void BGSCameraPath_SetZoomDisable_Object::BGSCameraPath_SetZoomDisable()
 
 // @f4 0x1404a0400
 namespace ns_BGSCameraPath_GetZoomShotList {
-struct Flags
+struct BGSCameraPath
 {
 	char pad00[0x38];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
 };
 
-bool BGSCameraPath_GetZoomShotList(const Flags* apThis)
+bool BGSCameraPath_GetZoomShotList(const BGSCameraPath* apThis)
 {
 	return apThis->ucField;
 }
@@ -1155,18 +1155,18 @@ namespace ns_BGSCameraPath_GetChildByIndex {
 
 TESForm* NiFormArray_GetFormAt(void* p);
 
-struct Owner
+struct BGSCameraPath
 {
     char pad[0x40];
-    void* source;
+    void* pChildPaths;
 
     BGSCameraPath* BGSCameraPath_GetChildByIndex();
 };
 
-BGSCameraPath* Owner::BGSCameraPath_GetChildByIndex()
+BGSCameraPath* BGSCameraPath::BGSCameraPath_GetChildByIndex()
 {
-    if (source)
-        return dynamic_cast<BGSCameraPath*>(NiFormArray_GetFormAt(source));
+    if (pChildPaths)
+        return dynamic_cast<BGSCameraPath*>(NiFormArray_GetFormAt(pChildPaths));
     return 0;
 }
 }   // namespace ns_BGSCameraPath_GetChildByIndex
@@ -1283,16 +1283,16 @@ struct Entry;
 
 int NiFormArray_GetIndexForForm(ItemList* list, Item* item);
 
-struct ItemContainer
+struct BGSCameraPath
 {
     uint8_t unk00[0x40];
-    ItemList* items;  // 0x40
+    ItemList* pChildPaths;  // 0x40
 
     int IndexOf(Item* item) const
     {
         int index = -1;
-        if (items)
-            index = NiFormArray_GetIndexForForm(items, item);
+        if (pChildPaths)
+            index = NiFormArray_GetIndexForForm(pChildPaths, item);
         return index;
     }
 
@@ -1301,7 +1301,7 @@ struct ItemContainer
 };
 
 // Inserts the entry just after the given item (at the front when there is none).
-void ItemContainer::BGSCameraPath_InsertChildAfterPath(Item* after, Entry* entry)
+void BGSCameraPath::BGSCameraPath_InsertChildAfterPath(Item* after, Entry* entry)
 {
     if (entry)
     {
@@ -1325,9 +1325,9 @@ extern "C" void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(void* s
 extern "C" void* BGSCameraPath_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 
-struct Cls {
+struct BGSCameraPath {
     uint8_t unk00[0x40];
-    void* unk40;
+    void* pChildPaths;
 };
 
 struct Array {
@@ -1343,9 +1343,9 @@ struct CameraPath {
     void* unk50;
 };
 
-extern "C" void BGSCameraPath_RemoveChildAtIndex(Cls* self, uint32_t index)
+extern "C" void BGSCameraPath_RemoveChildAtIndex(BGSCameraPath* self, uint32_t index)
 {
-    void* arr = self->unk40;
+    void* arr = self->pChildPaths;
     if (arr == nullptr) {
         return;
     }
@@ -1354,7 +1354,7 @@ extern "C" void BGSCameraPath_RemoveChildAtIndex(Cls* self, uint32_t index)
     CameraPath* path1 = static_cast<CameraPath*>(
         RTDynamicCast(obj1, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSCameraPath_RTTI_Type_Descriptor, 0));
 
-    void* arr2 = self->unk40;
+    void* arr2 = self->pChildPaths;
     void* obj2 = nullptr;
     void* path2raw = nullptr;
     if (arr2 != nullptr) {
@@ -1367,7 +1367,7 @@ extern "C" void BGSCameraPath_RemoveChildAtIndex(Cls* self, uint32_t index)
         path1->unk50 = path2;
     }
 
-    Array* a = static_cast<Array*>(self->unk40);
+    Array* a = static_cast<Array*>(self->pChildPaths);
     if (index < a->size) {
         void* old = a->data[index];
         a->data[index] = nullptr;
@@ -1380,7 +1380,7 @@ extern "C" void BGSCameraPath_RemoveChildAtIndex(Cls* self, uint32_t index)
         }
     }
 
-    NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(self->unk40);
+    NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(self->pChildPaths);
 }
 }   // namespace ns_BGSCameraPath_RemoveChildAtIndex
 
@@ -1411,14 +1411,14 @@ public:
     virtual ~TESForm();
 };
 
-class CameraPathList;
-TESForm* NiFormArray_GetFormAt(CameraPathList* list, uint32_t index);   // GetAt (null past the end)
+class NiFormArray;
+TESForm* NiFormArray_GetFormAt(NiFormArray* list, uint32_t index);   // GetAt (null past the end)
 
-class CameraPathList
+class NiFormArray
 {
 public:
     char unk00[0x14];
-    uint32_t count;   // 14
+    uint32_t m_uiSize;   // 14
 };
 
 // src: RTTI (BGSCameraPath)
@@ -1428,7 +1428,7 @@ public:
     bool ContainsPath(BGSCameraPath* path);
 
     char unk08[0x40 - 0x08];
-    CameraPathList* children;   // 40
+    NiFormArray* children;   // 40
 };
 
 bool BGSCameraPath::ContainsPath(BGSCameraPath* path)
@@ -1438,7 +1438,7 @@ bool BGSCameraPath::ContainsPath(BGSCameraPath* path)
             return true;
         uint32_t count = 0;
         if (children)
-            count = children->count;
+            count = children->m_uiSize;
         for (uint32_t i = 0; i < count; i++) {
             BGSCameraPath* child = children ? dynamic_cast<BGSCameraPath*>(NiFormArray_GetFormAt(children, i)) : 0;
             if (child && child->ContainsPath(path))
@@ -1545,11 +1545,11 @@ template <class T> struct BSSimpleList {
 };
 struct Entry;
 typedef BSSimpleList<Entry *> EntryList;
-struct Collection {
+struct BGSCameraPath {
   char recordState[0x28];
   EntryList entries;
 };
-void BGSCameraPath_InsertShotAfter(Collection *collection, Entry *item, Entry *after) {
+void BGSCameraPath_InsertShotAfter(BGSCameraPath *collection, Entry *item, Entry *after) {
   if (!item)
     return;
   if (!after) {
@@ -2325,57 +2325,57 @@ void* BSSimpleList_BGSCameraShot_GetNext(UnkObject* self) {
 
 // @f4 0x1404a1900
 namespace ns_BGSCameraPath_GetParentPath {
-struct UnkObject {
+struct BGSCameraPath {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Conditions;
+    uint64_t ShotList_m_item;
+    uint64_t ShotList_m_pkNext;
     uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
+    uint64_t pChildPaths;
+    void* pParentPath;
 };
 
-void* BGSCameraPath_GetParentPath(UnkObject* self) {
-    return self->unk48;
+void* BGSCameraPath_GetParentPath(BGSCameraPath* self) {
+    return self->pParentPath;
 }
 }   // namespace ns_BGSCameraPath_GetParentPath
 
 // @f4 0x1404a1910
 namespace ns_BGSCameraPath_GetPrevPath {
-struct UnkObject {
+struct BGSCameraPath {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Conditions;
+    uint64_t ShotList_m_item;
+    uint64_t ShotList_m_pkNext;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
+    uint64_t pChildPaths;
+    uint64_t pParentPath;
+    void* pPrevPath;
 };
 
-void* BGSCameraPath_GetPrevPath(UnkObject* self) {
-    return self->unk50;
+void* BGSCameraPath_GetPrevPath(BGSCameraPath* self) {
+    return self->pPrevPath;
 }
 }   // namespace ns_BGSCameraPath_GetPrevPath
 
 // @f4 0x1404a1920
 namespace ns_BGSCameraPath_GetShotList {
-struct UnkObject {
+struct BGSCameraPath {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Conditions;
     uint8_t unk28;
 };
 
-void* BGSCameraPath_GetShotList(UnkObject* self) {
+void* BGSCameraPath_GetShotList(BGSCameraPath* self) {
     return &self->unk28;
 }
 }   // namespace ns_BGSCameraPath_GetShotList

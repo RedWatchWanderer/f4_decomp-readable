@@ -76,9 +76,9 @@ const void* getVtablehkbModifierWrapper()
 
 // @f4 0x141de58a0
 namespace ns_hkbModifierWrapper_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbModifierWrapper;
 
-struct Object
+struct hkbModifierWrapper
 {
     void* m0; // +0x0
 };
@@ -86,7 +86,7 @@ struct Object
 extern unsigned char hkbModifierWrapper_vftable[];
 void hkbNode_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkbModifierWrapper_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkbModifierWrapper_ctor_hkFinishLoadedObjectFlag(hkbModifierWrapper* apArg1)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(apArg1);
     apArg1->m0 = hkbModifierWrapper_vftable;

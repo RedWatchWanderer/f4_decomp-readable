@@ -206,22 +206,22 @@ namespace ns_NiBoolKey_GenInterpDefault {
 // key time and the last key after the last key time; otherwise interpolates through the general
 // key search. With no keys it returns the default value.
 
-struct BoolKey
+struct NiBoolKey
 {
-    float time;
-    bool value;
+    float m_fTime;
+    bool m_bBool;
 };
 
 extern bool NiBoolKey_ms_bDefault;
 
-bool NiBoolKey_GenInterp(float a_time, BoolKey* a_keys, uint32_t a_keyType, uint32_t a_numKeys, uint32_t* a_lastIndex,
+bool NiBoolKey_GenInterp(float a_time, NiBoolKey* a_keys, uint32_t a_keyType, uint32_t a_numKeys, uint32_t* a_lastIndex,
                    uint8_t a_stride);
 
-bool NiBoolKey_GenInterpDefault(float a_time, BoolKey* a_keys, uint32_t a_keyType, uint32_t a_numKeys, uint8_t a_stride)
+bool NiBoolKey_GenInterpDefault(float a_time, NiBoolKey* a_keys, uint32_t a_keyType, uint32_t a_numKeys, uint8_t a_stride)
 {
     if (a_numKeys != 0) {
-        if (!(a_time >= a_keys->time)) {
-            return a_keys->value;
+        if (!(a_time >= a_keys->m_fTime)) {
+            return a_keys->m_bBool;
         }
         uint32_t lastOffset = (a_numKeys - 1) * a_stride;
         char* keyBytes = reinterpret_cast<char*>(a_keys);

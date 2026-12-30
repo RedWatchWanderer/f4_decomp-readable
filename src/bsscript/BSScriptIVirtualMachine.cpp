@@ -227,14 +227,14 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
-struct EventSink {
+struct IVMDebugInterface {
     const void* const* vftable;
 
-    EventSink* BSScript_IVMDebugInterface_scalar_deleting_dtor(uint32_t flags);
+    IVMDebugInterface* BSScript_IVMDebugInterface_scalar_deleting_dtor(uint32_t flags);
 };
 
 // src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
-EventSink* EventSink::BSScript_IVMDebugInterface_scalar_deleting_dtor(uint32_t flags)
+IVMDebugInterface* IVMDebugInterface::BSScript_IVMDebugInterface_scalar_deleting_dtor(uint32_t flags)
 {
     vftable = BSScript_IVMDebugInterface_vftable;
     if (flags & 1)

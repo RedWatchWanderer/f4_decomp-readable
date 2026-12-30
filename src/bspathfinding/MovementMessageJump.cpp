@@ -130,7 +130,7 @@ MovementMessageJump::MovementMessageJump(float jumpHeight, unsigned char flags)
 
 // @f4 0x142538a80
 namespace ns_MovementMessageJump_dtor {
-struct Object
+struct MovementMessageJump
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -139,9 +139,9 @@ struct Object
 extern void* MovementMessageJump_vftable_MovementMessage[];
 extern void* MovementMessageJump_vftable_IPathFollowerAction[];
 void IPathFollowerAction_dtor(void* apThis);
-void MovementMessage_dtor(Object* apThis);
+void MovementMessage_dtor(MovementMessageJump* apThis);
 
-void MovementMessageJump_dtor(Object* apThis)
+void MovementMessageJump_dtor(MovementMessageJump* apThis)
 {
 	apThis->pVtable = MovementMessageJump_vftable_MovementMessage;
 	apThis->pVtable10 = MovementMessageJump_vftable_IPathFollowerAction;

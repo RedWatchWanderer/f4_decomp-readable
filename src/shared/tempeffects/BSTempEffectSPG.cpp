@@ -65,29 +65,29 @@ bool BSTempEffectSPG_lambda_4b841932_operator_call(void* context, ManagedObject*
 
 // @f4 0x140737210
 namespace ns_BSTempEffectSPG_ctor {
-struct Object;
+struct BSTempEffectSPG;
 
-struct Object
+struct BSTempEffectSPG
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned __int64 u30;
-	unsigned __int64 u38;
+	unsigned __int64 pSPGData;
+	unsigned __int64 spGeometry;
 	unsigned __int64 u40;
-	unsigned char u48;
+	unsigned char bFadeIn;
 };
 
 extern void* BSTempEffectSPG_vftable[];
-void BSTempEffect_ctor_TESObjectCELL(Object*, unsigned int, float);
+void BSTempEffect_ctor_TESObjectCELL(BSTempEffectSPG*, unsigned int, float);
 
-Object* BSTempEffectSPG_ctor(Object* apThis)
+BSTempEffectSPG* BSTempEffectSPG_ctor(BSTempEffectSPG* apThis)
 {
 	BSTempEffect_ctor_TESObjectCELL(apThis, 0, 0.0f);
 	apThis->pVtable = BSTempEffectSPG_vftable;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
+	apThis->pSPGData = 0;
+	apThis->spGeometry = 0;
 	apThis->u40 = 0;
-	apThis->u48 = 0;
+	apThis->bFadeIn = 0;
 	return apThis;
 }
 }   // namespace ns_BSTempEffectSPG_ctor
@@ -95,7 +95,7 @@ Object* BSTempEffectSPG_ctor(Object* apThis)
 // @f4 0x140737250
 namespace ns_BSTempEffectSPG_dtor {
 // A reference-counted object: refcount at +0x08, deletion through vtable slot 1.  src: reasoned name
-struct TempEffectObject
+struct BSGeometry
 {
     virtual void Unknown00();
     virtual void DeleteThis();  // slot 1
@@ -125,7 +125,7 @@ public:
 
     uint8_t m_uiUnk008[0x28];
     uint64_t m_uiKey;             // 0x30
-    TempEffectObject* m_pTarget;  // 0x38
+    BSGeometry* m_pTarget;  // 0x38
 };
 
 // Removes the effect's key from the map and releases its target.  src: reasoned name
@@ -139,7 +139,7 @@ BSTempEffectSPG::~BSTempEffectSPG() throw()
     uint8_t bRemoved;
     BSTScatterTableKernel_ConditionalRemoveAt_BGSShaderParticleGeometryData(BSTempEffectSPG_AllEffectsMap_at_8, BSTempEffectSPG_AllEffectsMap_pTable, uiHash, &ruiKey, &bRemoved);
 
-    TempEffectObject* pTarget = m_pTarget;
+    BSGeometry* pTarget = m_pTarget;
     if (pTarget != NULL)
     {
         if (_InterlockedDecrement((long*)&pTarget->m_uiRefCount) == 0)
@@ -501,24 +501,24 @@ inline TESForm* ReadForm(Reader* reader)
     return TESForm_GetFormByNumericID(formID);
 }
 
-struct ParticleLoadData
+struct BSTempEffectSPG
 {
     uint8_t unk00[0x30];
-    BGSShaderParticleGeometryData* data;
+    BGSShaderParticleGeometryData* pSPGData;
     uint32_t unk38;
     uint32_t unk3c;
-    uint32_t unk40;
-    uint32_t unk44;
-    uint8_t unk48;
+    uint32_t fTotalFadeTime;
+    uint32_t fFadeTime;
+    uint8_t bFadeIn;
 };
 
-void BSTempEffectSPG_LoadGame(ParticleLoadData* output, Reader* reader)
+void BSTempEffectSPG_LoadGame(BSTempEffectSPG* output, Reader* reader)
 {
     BSTempEffect_LoadGame();
-    output->data = dynamic_cast<BGSShaderParticleGeometryData*>(ReadForm(reader));
-    BGSLoadGameBuffer_LoadDataEndian(reader, &output->unk40, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &output->unk44, 4, 4);
-    return BGSLoadGameBuffer_LoadDataEndian(reader, &output->unk48, 1, 1);
+    output->pSPGData = dynamic_cast<BGSShaderParticleGeometryData*>(ReadForm(reader));
+    BGSLoadGameBuffer_LoadDataEndian(reader, &output->fTotalFadeTime, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &output->fFadeTime, 4, 4);
+    return BGSLoadGameBuffer_LoadDataEndian(reader, &output->bFadeIn, 1, 1);
 }
 }   // namespace ns_BSTempEffectSPG_LoadGame
 

@@ -75,18 +75,18 @@ bool ActorEquipManager_lambda_4b841932_operator_call(void* context, Entry** item
 
 // @f4 0x140e1ba50
 namespace ns_ObjectEquipParams_SaveGame {
-struct Object
+struct ObjectEquipParams
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    void*    unk08;
-    void*    unk10;
-    uint8_t  unk18;
-    uint8_t  unk19;
-    uint8_t  unk1a;
-    uint8_t  unk1b;
-    uint8_t  unk1c;
-    uint8_t  unk1d;
+    uint32_t uiStackID;
+    uint32_t uiNumber;
+    void*    pEquipSlot;
+    void*    pSlotBeingReplaced;
+    uint8_t  bQueueEquip;
+    uint8_t  bForceEquip;
+    uint8_t  bPlayEquipSounds;
+    uint8_t  bApplyNow;
+    uint8_t  bLocked;
+    uint8_t  bExtraWasDeleted;
 };
 
 void BGSSaveGameBuffer_SaveFormID_TESForm(void* writer, const void* value, bool flag);
@@ -112,24 +112,24 @@ inline void WriterByte(Writer* writer, uint8_t value)
     writer->used = end;
 }
 
-void ObjectEquipParams_SaveGame(Object* location, Writer* writer)
+void ObjectEquipParams_SaveGame(ObjectEquipParams* location, Writer* writer)
 {
-    WriterU32(writer, location->unk04);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, location->unk08, false);
-    BGSSaveGameBuffer_SaveFormID_TESForm(writer, location->unk10, false);
-    WriterByte(writer, location->unk18);
-    WriterByte(writer, location->unk19);
-    WriterByte(writer, location->unk1a);
-    WriterByte(writer, location->unk1b);
-    WriterByte(writer, location->unk1d);
+    WriterU32(writer, location->uiNumber);
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, location->pEquipSlot, false);
+    BGSSaveGameBuffer_SaveFormID_TESForm(writer, location->pSlotBeingReplaced, false);
+    WriterByte(writer, location->bQueueEquip);
+    WriterByte(writer, location->bForceEquip);
+    WriterByte(writer, location->bPlayEquipSounds);
+    WriterByte(writer, location->bApplyNow);
+    WriterByte(writer, location->bExtraWasDeleted);
 }
 }   // namespace ns_ObjectEquipParams_SaveGame
 
 // @f4 0x140e1bb80
 namespace ns_ObjectEquipParams_LoadGame {
-TESForm* TESForm_GetFormByNumericID(unsigned);struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};struct Object{unsigned f0,f4;BGSEquipSlot* p8;BGSEquipSlot* p10;unsigned char f18,f19,f1a,f1b,f1c,f1d;void ObjectEquipParams_LoadGame(Buffer*);};
-BGSEquipSlot* ReadSlot(Buffer*b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(id));}
-void Object::ObjectEquipParams_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);p8=ReadSlot(b);p10=ReadSlot(b);b->BGSLoadGameBuffer_LoadDataEndian(&f18,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f19,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1a,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1b,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1d,1,1);}
+TESForm* TESForm_GetFormByNumericID(unsigned);struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};struct ObjectEquipParams{unsigned f0,f4;BGSEquipSlot* p8;BGSEquipSlot* p10;unsigned char f18,f19,f1a,f1b,f1c,f1d;void ObjectEquipParams_LoadGame(BGSLoadFormBuffer*);};
+BGSEquipSlot* ReadSlot(BGSLoadFormBuffer*b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(id));}
+void ObjectEquipParams::ObjectEquipParams_LoadGame(BGSLoadFormBuffer*b){b->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);p8=ReadSlot(b);p10=ReadSlot(b);b->BGSLoadGameBuffer_LoadDataEndian(&f18,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f19,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1a,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1b,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f1d,1,1);}
 }   // namespace ns_ObjectEquipParams_LoadGame
 
 // @f4 0x140e1bf80
@@ -224,38 +224,38 @@ extern "C" void ActorEquipManager_UnequipSpell_MagicSystem(void* self, void* rdx
 
 // @f4 0x140e1c5e0
 namespace ns_ActorEquipManager_UnequipItem {
-struct Arg2;
-struct Type1_0;
+struct EquippedItem;
+struct TESForm;
 
-struct Arg2
+struct EquippedItem
 {
-	Type1_0* p0;
+	TESForm* Item_pObject;
 	char pad08[0x8];
-	unsigned __int64 u10;
+	unsigned __int64 pEquipSlot;
 };
 
-struct Type1_0
+struct TESForm
 {
 	char pad00[0x1a];
-	unsigned char u1a;
+	unsigned char cFormType;
 };
 
-void ActorEquipManager_UnequipSpell_BGSEquipSlot(unsigned __int64, unsigned __int64, Type1_0*, unsigned __int64);
-void ActorEquipManager_UnequipObject(unsigned __int64, unsigned __int64, Arg2*, unsigned int, unsigned __int64, unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned __int64);
+void ActorEquipManager_UnequipSpell_BGSEquipSlot(unsigned __int64, unsigned __int64, TESForm*, unsigned __int64);
+void ActorEquipManager_UnequipObject(unsigned __int64, unsigned __int64, EquippedItem*, unsigned int, unsigned __int64, unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned __int64);
 
-void ActorEquipManager_UnequipItem(unsigned __int64 auiArg0, unsigned __int64 auiArg1, Arg2* apArg2, unsigned int auiArg3)
+void ActorEquipManager_UnequipItem(unsigned __int64 auiArg0, unsigned __int64 auiArg1, EquippedItem* apArg2, unsigned int auiArg3)
 {
 	if (auiArg1)
 	{
-	Type1_0* v0 = apArg2->p0;
-	if (apArg2->p0->u1a == 0x19)
+	TESForm* v0 = apArg2->Item_pObject;
+	if (apArg2->Item_pObject->cFormType == 0x19)
 	{
-	unsigned __int64 u102 = apArg2->u10;
-	ActorEquipManager_UnequipSpell_BGSEquipSlot(auiArg0, auiArg1, v0, apArg2->u10);
+	unsigned __int64 u102 = apArg2->pEquipSlot;
+	ActorEquipManager_UnequipSpell_BGSEquipSlot(auiArg0, auiArg1, v0, apArg2->pEquipSlot);
 	return;
 	}
-	unsigned __int64 u103 = apArg2->u10;
-	ActorEquipManager_UnequipObject(auiArg0, auiArg1, apArg2, (unsigned int)auiArg3 | 0xffffffff, apArg2->u10, 0xffffffff, (unsigned char)auiArg3, 1, 0, 0, 0);
+	unsigned __int64 u103 = apArg2->pEquipSlot;
+	ActorEquipManager_UnequipObject(auiArg0, auiArg1, apArg2, (unsigned int)auiArg3 | 0xffffffff, apArg2->pEquipSlot, 0xffffffff, (unsigned char)auiArg3, 1, 0, 0, 0);
 	}
 }
 }   // namespace ns_ActorEquipManager_UnequipItem
@@ -274,11 +274,11 @@ extern "C" void ActorEquipManager_UnequipItems(void* self, void* apActor, void* 
 
 // @f4 0x140e1cbc0
 namespace ns_ActorEquipManager_ToggleEquipSpell {
-struct Arg1;
+struct Actor;
 struct Localm18;
 class Type2_8;
 
-struct Arg1
+struct Actor
 {
 	char pad00[0x3e8];
 	unsigned __int64 a3e8[1];
@@ -299,13 +299,13 @@ public:
 };
 
 void BGSObjectInstance_ctor_TESForm(void*, unsigned __int64, unsigned int);
-unsigned __int64 ActorEquipManager_GetDesiredEquipSlot(unsigned __int64, Arg1*, void*);
-unsigned int Actor_GetMagicCastingSource_BGSEquipSlot(Arg1*, unsigned __int64);
-unsigned __int64 Actor_GetSelectedSpellPower(Arg1*);
-void ActorEquipManager_EquipSpell_BGSEquipSlot(unsigned __int64, Arg1*, unsigned __int64, unsigned __int64);
-void ActorEquipManager_UnequipSpell_BGSEquipSlot(unsigned __int64, Arg1*, unsigned __int64, unsigned __int64);
+unsigned __int64 ActorEquipManager_GetDesiredEquipSlot(unsigned __int64, Actor*, void*);
+unsigned int Actor_GetMagicCastingSource_BGSEquipSlot(Actor*, unsigned __int64);
+unsigned __int64 Actor_GetSelectedSpellPower(Actor*);
+void ActorEquipManager_EquipSpell_BGSEquipSlot(unsigned __int64, Actor*, unsigned __int64, unsigned __int64);
+void ActorEquipManager_UnequipSpell_BGSEquipSlot(unsigned __int64, Actor*, unsigned __int64, unsigned __int64);
 
-void ActorEquipManager_ToggleEquipSpell(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void ActorEquipManager_ToggleEquipSpell(unsigned __int64 auiArg0, Actor* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
 	Localm18 kLocalm18;
 	unsigned __int64 v1;
@@ -2446,7 +2446,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -2457,7 +2457,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_66e60d31(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_66e60d31(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31(items, argument);
@@ -2637,7 +2637,7 @@ struct Elem {
     void* extra;
 };
 
-struct Target {
+struct Actor {
     virtual void v0() {}
     virtual void v1() {}
     virtual void v2() {}
@@ -2757,7 +2757,7 @@ struct Target {
 
 struct Ctx {
     void** match;
-    Target** target;
+    Actor** target;
     uint8_t* flag;
 };
 
@@ -2807,7 +2807,7 @@ struct Inner {
     void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(void* arg) throw();
 };
 
-struct Owner {
+struct BGSInventoryList {
     void BGSInventoryList_ForEach_lambda_cc268e97(void* arg);
 
     char pad00[0x58];
@@ -2816,7 +2816,7 @@ struct Owner {
     BSSpinLock lock;            // 0x78
 };
 
-void Owner::BGSInventoryList_ForEach_lambda_cc268e97(void* arg)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_cc268e97(void* arg)
 {
     AutoLock guard(&lock);
     inner.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(arg);
@@ -2825,7 +2825,7 @@ void Owner::BGSInventoryList_ForEach_lambda_cc268e97(void* arg)
 
 // @f4 0x140e1f8e0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -2833,27 +2833,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -2862,7 +2862,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_2bab6d5d_lambda_e19f0b35
 
@@ -3291,7 +3291,7 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject<lambda_
 
 // @f4 0x140e1fc90
 namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d {
-struct Source_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d {
+struct BGSEquipSlot {
     void* unk00;
 };
 
@@ -3300,11 +3300,11 @@ struct Context_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d {
     void** second;
     void* third;
     uint32_t* count;
-    Source_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d** source;
+    BGSEquipSlot** source;
     uint8_t* mode;
 };
 
-void* BGSEquipSlot_GetBaseSlot(Source_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d* source, uint32_t index);
+void* BGSEquipSlot_GetBaseSlot(BGSEquipSlot* source, uint32_t index);
 void ActorEquipManager_UnequipObject(void* target, void* second, void* third, uint32_t count, void* item, int32_t slot, uint8_t mode, uint8_t flagA, uint8_t flagB, uint8_t flagC, void* extra);
 
 int BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d(uint32_t* flags, Context_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d* ctx) {
@@ -3416,11 +3416,11 @@ void BGSEquipSlot_ForEachRequiredBaseSlot_lambda_5a997000(void* a, void* b)
 
 // @f4 0x140e1ff60
 namespace ns_BGSInventoryItem_ForEachStack_lambda_33b29fcc {
-struct SearchNode
+struct Stack
 {
     void* value;
     void* unknown08;
-    SearchNode* next;
+    Stack* spNextStack;
 };
 
 struct SearchData
@@ -3429,17 +3429,17 @@ struct SearchData
     int* count;
 };
 
-struct SearchList
+struct BGSInventoryItem
 {
-    void* unknown00;
-    SearchNode* head;
+    void* pObject;
+    Stack* spStackData;
 };
 
-extern bool BGSInventoryItem_Stack_operator_eq(SearchNode* node, void* value);
+extern bool BGSInventoryItem_Stack_operator_eq(Stack* node, void* value);
 
-int BGSInventoryItem_ForEachStack_lambda_33b29fcc(SearchList* list, SearchData* search)
+int BGSInventoryItem_ForEachStack_lambda_33b29fcc(BGSInventoryItem* list, SearchData* search)
 {
-    SearchNode* node = list->head;
+    Stack* node = list->spStackData;
     int missing = 1;
     while (missing == 1 && node)
     {
@@ -3449,7 +3449,7 @@ int BGSInventoryItem_ForEachStack_lambda_33b29fcc(SearchList* list, SearchData* 
         {
             ++*search->count;
         }
-        node = node->next;
+        node = node->spNextStack;
         missing = !found;
     }
     return missing;

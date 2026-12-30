@@ -86,7 +86,7 @@ extern const void* const CreationClubMenu_vftable_BSInputEventUser[];   // its i
 extern const void* const CreationClubMenu_vftable[];   // its event-sink vtable
 
 // The value a menu keeps for its root ActionScript object.
-struct MenuRootObject
+struct Value
 {
     void* unk00;
     void* unk08;
@@ -133,38 +133,38 @@ struct MenuEventSinkPart
 };
 
 // The menu's layout as this constructor writes it.
-struct CreationClubMenuLayout
+struct CreationClubMenu
 {
     const void* const* vtable;            // 0x00
     void* unk08;
     MenuVtablePart inputUser;             // 0x10
-    MenuRootObject menuObject;            // 0x20
-    void* uiMovie;                        // 0x40
-    void* unk48;
-    void* unk50;
-    uint32_t menuFlags;                   // 0x58
-    uint32_t unk5c;
+    Value MenuObj;            // 0x20
+    void* pUIMovie;                        // 0x40
+    void* CustomRendererName;
+    void* MenuName;
+    uint32_t uiMenuFlags;                   // 0x58
+    uint32_t AdvanceWithoutRenderCount;
     uint32_t unk60;
-    uint8_t depthPriority;                // 0x64
-    uint32_t inputContext;                // 0x68
-    MenuPanelArray panels;                // 0x70
-    void* buttonHintBar;                  // 0x88
-    void* unk90;
-    void* unk98;
+    uint8_t ucDepthPriority;                // 0x64
+    uint32_t eInputContext;                // 0x68
+    MenuPanelArray ShaderFXObjectsA;                // 0x70
+    void* pFilterHolder;                  // 0x88
+    void* pButtonHintBar_mc;
+    void* CachedColorFXInfosA_pBuffer;
     void* unka0;
     void* unka8;
-    void* unkb0;
+    void* CachedBackgroundFXInfosA_pBuffer;
     void* unkb8;
     void* unkc0;
-    void* unkc8;
-    void* unkd0;
+    void* CachedQuadsLock;
+    void* MenuHUDMode_AlignedBuffer;
     void* unkd8;
     MenuEventSinkPart eventSink;          // 0xe0
-    void* header;                         // 0xe8
-    void* wallet;                         // 0xf0
-    void* categoryList;                   // 0xf8
-    void* details;                        // 0x100
-    void* buttons;                        // 0x108
+    void* pHeaderPanel;                         // 0xe8
+    void* pWalletPanel;                         // 0xf0
+    void* pCategoryListPanel;                   // 0xf8
+    void* pDetailsPanel;                        // 0x100
+    void* pCCButtons;                        // 0x108
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
@@ -176,21 +176,21 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern char NiColor_WHITE;
 
-void GameMenuBase_ctor(CreationClubMenuLayout* menu);
+void GameMenuBase_ctor(CreationClubMenu* menu);
 void ControlMap_PushInputContext(void* manager, int flags);
 void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* source, void* sink);
-bool BSScaleformManager_LoadMovie(void* scaleformManager, CreationClubMenuLayout* menu, void** movie, const char* fileName, const char* rootPath, int scaleMode, float backgroundAlpha);
+bool BSScaleformManager_LoadMovie(void* scaleformManager, CreationClubMenu* menu, void** movie, const char* fileName, const char* rootPath, int scaleMode, float backgroundAlpha);
 void BSGFxObject_make_unique_ptr_Movie_22(void** out, void* movie, const char* path);
-void BSGFxObject_make_unique_ptr_Value_10(void** out, MenuRootObject* root, const char* name);
-void BSGFxObject_make_unique_ptr_Value_16(void** out, MenuRootObject* root, const char* name);
-void BSGFxObject_make_unique_ptr_Value_11(void** out, MenuRootObject* root, const char* name);
-void BSGFxObject_make_unique_ptr_Value_13(void** out, MenuRootObject* root, const char* name);
-void GameMenuBase_SetUpButtonBar(CreationClubMenuLayout* menu, void* buttonHintBar, const char* name, int count);
+void BSGFxObject_make_unique_ptr_Value_10(void** out, Value* root, const char* name);
+void BSGFxObject_make_unique_ptr_Value_16(void** out, Value* root, const char* name);
+void BSGFxObject_make_unique_ptr_Value_11(void** out, Value* root, const char* name);
+void BSGFxObject_make_unique_ptr_Value_13(void** out, Value* root, const char* name);
+void GameMenuBase_SetUpButtonBar(CreationClubMenu* menu, void* buttonHintBar, const char* name, int count);
 void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(void* clip, const void* key, float value);
 void* InterfaceStrings_QCreationClubMenu();
 void UIMessageQueue_AddMessage(void* manager, void* message, int type);
 
-CreationClubMenuLayout* CreationClubMenu_ctor(CreationClubMenuLayout* menu)
+CreationClubMenu* CreationClubMenu_ctor(CreationClubMenu* menu)
 {
     GameMenuBase_ctor(menu);
     menu->vtable = CreationClubMenu_vftable_SWFToCodeFunctionHandler;
@@ -198,15 +198,15 @@ CreationClubMenuLayout* CreationClubMenu_ctor(CreationClubMenuLayout* menu)
     inputUser->vtable = CreationClubMenu_vftable_BSInputEventUser;
     MenuEventSinkPart* eventSink = &menu->eventSink;
     eventSink->vtable = CreationClubMenu_vftable;
-    menu->header = 0;
-    menu->wallet = 0;
-    menu->categoryList = 0;
-    menu->details = 0;
-    menu->buttons = 0;
-    menu->inputContext = 0x18;
+    menu->pHeaderPanel = 0;
+    menu->pWalletPanel = 0;
+    menu->pCategoryListPanel = 0;
+    menu->pDetailsPanel = 0;
+    menu->pCCButtons = 0;
+    menu->eInputContext = 0x18;
     ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x20);
-    menu->menuFlags |= 0x8008409;
-    menu->depthPriority = 14;
+    menu->uiMenuFlags |= 0x8008409;
+    menu->ucDepthPriority = 14;
     CreationClub_bHasInitPurchaseCallback = CreationClub_bHasInitPurchaseCallback ? CreationClub_bHasInitPurchaseCallback : 1;
     BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &menu->eventSink);
 
@@ -219,25 +219,25 @@ CreationClubMenuLayout* CreationClubMenu_ctor(CreationClubMenuLayout* menu)
     else if (!(fSteamPollDuration_uValue_str >= 0.0f))
         fSteamPollDuration_uValue_str = 0.0f;
 
-    if (BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, menu, &menu->uiMovie, "Main_CreationClub", "root1.CreationClub_mc", 1, 0.0f))
+    if (BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, menu, &menu->pUIMovie, "Main_CreationClub", "root1.CreationClub_mc", 1, 0.0f))
     {
-        BSGFxObject_make_unique_ptr_Movie_22(&menu->buttonHintBar, menu->uiMovie, "root1.CreationClub_mc");
-        BSGFxObject_make_unique_ptr_Value_10(&menu->header, &menu->menuObject, "Header_mc");
-        menu->panels.Push(menu->header);
-        BSGFxObject_make_unique_ptr_Value_10(&menu->wallet, &menu->menuObject, "Wallet_mc");
-        menu->panels.Push(menu->wallet);
-        BSGFxObject_make_unique_ptr_Value_16(&menu->categoryList, &menu->menuObject, "CategoryList_mc");
-        menu->panels.Push(menu->categoryList);
-        BSGFxObject_make_unique_ptr_Value_11(&menu->details, &menu->menuObject, "Details_mc");
-        menu->panels.Push(menu->details);
-        BSGFxObject_make_unique_ptr_Value_13(&menu->buttons, &menu->menuObject, "CCButtons_mc");
-        menu->panels.Push(menu->buttons);
-        GameMenuBase_SetUpButtonBar(menu, menu->buttonHintBar, "ButtonHintBar_mc", 3);
-        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(menu->header, &NiColor_WHITE, 1.0f);
-        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(menu->wallet, &NiColor_WHITE, 1.0f);
-        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(menu->categoryList, &NiColor_WHITE, 1.0f);
-        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(menu->details, &NiColor_WHITE, 1.0f);
-        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(menu->buttons, &NiColor_WHITE, 1.0f);
+        BSGFxObject_make_unique_ptr_Movie_22(&menu->pFilterHolder, menu->pUIMovie, "root1.CreationClub_mc");
+        BSGFxObject_make_unique_ptr_Value_10(&menu->pHeaderPanel, &menu->MenuObj, "Header_mc");
+        menu->ShaderFXObjectsA.Push(menu->pHeaderPanel);
+        BSGFxObject_make_unique_ptr_Value_10(&menu->pWalletPanel, &menu->MenuObj, "Wallet_mc");
+        menu->ShaderFXObjectsA.Push(menu->pWalletPanel);
+        BSGFxObject_make_unique_ptr_Value_16(&menu->pCategoryListPanel, &menu->MenuObj, "CategoryList_mc");
+        menu->ShaderFXObjectsA.Push(menu->pCategoryListPanel);
+        BSGFxObject_make_unique_ptr_Value_11(&menu->pDetailsPanel, &menu->MenuObj, "Details_mc");
+        menu->ShaderFXObjectsA.Push(menu->pDetailsPanel);
+        BSGFxObject_make_unique_ptr_Value_13(&menu->pCCButtons, &menu->MenuObj, "CCButtons_mc");
+        menu->ShaderFXObjectsA.Push(menu->pCCButtons);
+        GameMenuBase_SetUpButtonBar(menu, menu->pFilterHolder, "ButtonHintBar_mc", 3);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(menu->pHeaderPanel, &NiColor_WHITE, 1.0f);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(menu->pWalletPanel, &NiColor_WHITE, 1.0f);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(menu->pCategoryListPanel, &NiColor_WHITE, 1.0f);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(menu->pDetailsPanel, &NiColor_WHITE, 1.0f);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(menu->pCCButtons, &NiColor_WHITE, 1.0f);
     }
     else
     {
@@ -250,26 +250,26 @@ CreationClubMenuLayout* CreationClubMenu_ctor(CreationClubMenuLayout* menu)
 
 // @f4 0x140b464e0
 namespace ns_CreationClubMenu_dtor {
-struct Object;
+struct CreationClubMenu;
 struct Object2;
-struct Object3;
+struct BSGFxShaderFXTarget;
 struct Object4;
 struct Object5;
 struct Object6;
 struct Object7;
 
-struct Object
+struct CreationClubMenu
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
     void* m10; // +0x10
     uint8_t pad18[0xc8];
     void* me0; // +0xe0
-    Object7* me8; // +0xe8
-    Object6* mf0; // +0xf0
-    Object5* mf8; // +0xf8
-    Object4* m100; // +0x100
-    Object3* m108; // +0x108
+    Object7* pHeaderPanel; // +0xe8
+    Object6* pWalletPanel; // +0xf0
+    Object5* pCategoryListPanel; // +0xf8
+    Object4* pDetailsPanel; // +0x100
+    BSGFxShaderFXTarget* pCCButtons; // +0x108
 };
 
 struct Object2
@@ -278,7 +278,7 @@ struct Object2
     unsigned char m18; // +0x18
 };
 
-struct Object3
+struct BSGFxShaderFXTarget
 {
     virtual void* vf0(int);
 };
@@ -321,7 +321,7 @@ void* CreationClub_CleanupTextureData();
 void* ControlMap_PopInputContext(void*, int);
 void* Scaleform_GFx_Value_ObjectInterface_Invoke(void*, void*, int, const char*, __int64, __int64, unsigned char);
 
-void CreationClubMenu_dtor(Object* apArg1)
+void CreationClubMenu_dtor(CreationClubMenu* apArg1)
 {
     apArg1->m0 = CreationClubMenu_vftable_SWFToCodeFunctionHandler;
     apArg1->m10 = CreationClubMenu_vftable_BSInputEventUser;
@@ -336,25 +336,25 @@ void CreationClubMenu_dtor(Object* apArg1)
         CreationClub_CleanupTextureData();
     }
     CreationClub_bIsClosing = 0;
-    if (apArg1->m108 != 0)
+    if (apArg1->pCCButtons != 0)
     {
-        apArg1->m108->vf0(1);
+        apArg1->pCCButtons->vf0(1);
     }
-    if (apArg1->m100 != 0)
+    if (apArg1->pDetailsPanel != 0)
     {
-        apArg1->m100->vf0(1);
+        apArg1->pDetailsPanel->vf0(1);
     }
-    if (apArg1->mf8 != 0)
+    if (apArg1->pCategoryListPanel != 0)
     {
-        apArg1->mf8->vf0(1);
+        apArg1->pCategoryListPanel->vf0(1);
     }
-    if (apArg1->mf0 != 0)
+    if (apArg1->pWalletPanel != 0)
     {
-        apArg1->mf0->vf0(1);
+        apArg1->pWalletPanel->vf0(1);
     }
-    if (apArg1->me8 != 0)
+    if (apArg1->pHeaderPanel != 0)
     {
-        apArg1->me8->vf0(1);
+        apArg1->pHeaderPanel->vf0(1);
     }
     apArg1->me0 = BSTEventSink_MenuOpenCloseEvent_vftable;
     GameMenuBase_dtor(apArg1);
@@ -2572,17 +2572,17 @@ uint8_t* stbi_do_png_CreationClubMenu(stbi__png* p, int* x, int* y, int* n, int 
 
 // @f4 0x140b4af20
 namespace ns_CreationClubPluginUtility_GetManifestFilepath {
-struct GFxValue;
+struct Value;
 
-struct GFxObjectInterface
+struct ObjectInterface
 {
-    bool Scaleform_GFx_Value_ObjectInterface_GetMember(void* object, const char* name, GFxValue* value, bool isDisplayObject) const throw();
-    void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GFxValue* value, void* object) throw();
+    bool Scaleform_GFx_Value_ObjectInterface_GetMember(void* object, const char* name, Value* value, bool isDisplayObject) const throw();
+    void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* value, void* object) throw();
 };
 
-struct GFxValue
+struct Value
 {
-    GFxObjectInterface* objectInterface;
+    ObjectInterface* objectInterface;
     uint32_t type;
     union
     {
@@ -2593,11 +2593,11 @@ struct GFxValue
     };
     uint64_t dataAux;
 
-    GFxValue() : objectInterface(0), type(0)
+    Value() : objectInterface(0), type(0)
     {
     }
 
-    ~GFxValue()
+    ~Value()
     {
         if (IsManaged())
         {
@@ -2632,7 +2632,7 @@ struct GFxValue
         return IsManaged() ? *managedString : string;
     }
 
-    bool GetMember(const char* name, GFxValue* value) const
+    bool GetMember(const char* name, Value* value) const
     {
         return objectInterface->Scaleform_GFx_Value_ObjectInterface_GetMember(object, name, value, IsDisplayObject());
     }
@@ -2640,8 +2640,8 @@ struct GFxValue
 
 struct ManifestMembers
 {
-    GFxValue contentId;
-    GFxValue version;
+    Value contentId;
+    Value version;
 };
 
 struct BSFixedString
@@ -2818,7 +2818,7 @@ BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance() throw();
 extern const char* sCreationsDownloadDirectory_uValue_str;
 
 // Builds the manifest path of a Creation Club entry from its contentId and version members.
-void CreationClubPluginUtility_GetManifestFilepath(const GFxValue* entry, BSFixedString* manifestPath)
+void CreationClubPluginUtility_GetManifestFilepath(const Value* entry, BSFixedString* manifestPath)
 {
     ManifestPathString path;
     ManifestMembers members;
@@ -3831,7 +3831,7 @@ public:
     static ErrorCode DeleteFileA(const char* apPath) throw();
 };
 
-struct Win32FindDataA
+struct _WIN32_FIND_DATAA
 {
     unsigned int dwFileAttributes;
     unsigned int ftCreationTime[2];
@@ -3854,7 +3854,7 @@ struct BSSystemDir
 
     char DirPath_[260];
     void* Handle_;
-    Win32FindDataA FindData_;
+    _WIN32_FIND_DATAA FindData_;
     bool bFirstFile;
     BSSystemFile::ErrorCode eLastError;
     unsigned __int64 uiEntryPos;
@@ -4396,12 +4396,12 @@ CreationClub::DownloadedTextureData* CreationClub::GetFreeDownloadedTexture()
 
 // @f4 0x140b4fea0
 namespace ns_CreationClub_GetDownloadedTexture {
-struct Entry {
+struct DownloadedTextureData {
     uint8_t data[0x28];
 };
 
-extern Entry* CreationClub_DownloadedTexturesA;
-const char* BSScaleformExternalTexture_GetTextureName(Entry* entry);
+extern DownloadedTextureData* CreationClub_DownloadedTexturesA;
+const char* BSScaleformExternalTexture_GetTextureName(DownloadedTextureData* entry);
 extern "C" __declspec(dllimport) int __stdcall _stricmp(const char* str1, const char* str2);
 
 static inline bool IsEmpty(const char* s)
@@ -4409,11 +4409,11 @@ static inline bool IsEmpty(const char* s)
     return !s || !*s;
 }
 
-Entry* CreationClub_GetDownloadedTexture(const char* str)
+DownloadedTextureData* CreationClub_GetDownloadedTexture(const char* str)
 {
-    Entry* result = nullptr;
+    DownloadedTextureData* result = nullptr;
     for (uint32_t i = 0; !result && i < 0x7d; ++i) {
-        Entry* entry = &CreationClub_DownloadedTexturesA[i];
+        DownloadedTextureData* entry = &CreationClub_DownloadedTexturesA[i];
         if ((!IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && _stricmp(BSScaleformExternalTexture_GetTextureName(entry), str) == 0) ||
             (IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && (!str || !*str)))
         {
@@ -4435,14 +4435,14 @@ struct MovieValue {
     } data;
 };
 
-struct MenuState {
+struct Value {
     void* movie;
     uint32_t flags;
     uint32_t unk0c;
     void* root;
 };
 
-struct TextureEntry {
+struct DownloadedTextureData {
     uint8_t unk00[0x18];
     uint32_t unk18;
     uint32_t unk1c;
@@ -4453,9 +4453,9 @@ extern int CreationClub_DownloadedTextureData_AgeCounter_S;
 
 void Scaleform_GFx_Value_ObjectInterface_GetMember(void* movie, void* root, const char* name, MovieValue* value, bool isDisplayObject);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, MovieValue* value, const char* data);
-TextureEntry* CreationClub_GetDownloadedTexture(const char* name);
+DownloadedTextureData* CreationClub_GetDownloadedTexture(const char* name);
 
-void CreationClub_OnDisplayImage(MenuState* menu)
+void CreationClub_OnDisplayImage(Value* menu)
 {
     MovieValue value;
     value.objectInterface = 0;
@@ -4470,7 +4470,7 @@ void CreationClub_OnDisplayImage(MenuState* menu)
         else
             name = value.data.string;
 
-        TextureEntry* entry = CreationClub_GetDownloadedTexture(name);
+        DownloadedTextureData* entry = CreationClub_GetDownloadedTexture(name);
         if (entry != 0)
         {
             entry->unk18 = 0;
@@ -4487,17 +4487,17 @@ void CreationClub_OnDisplayImage(MenuState* menu)
 // @f4 0x140b50550
 namespace ns_CreationClub_QueueBundleDownload {
 struct Movie;
-struct MovieValue;
+struct Value;
 struct ObjectInterface { void* methods; Movie* movie; };
-bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, const char*, MovieValue*, bool);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const MovieValue*, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, MovieValue*, void*);
+bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, const char*, Value*, bool);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Value*, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
 uint32_t Scaleform_GFx_Value_ObjectInterface_GetArraySize(ObjectInterface*, void*);
-bool Scaleform_GFx_Value_ObjectInterface_GetElement(ObjectInterface*, void*, uint32_t, MovieValue*);
-void UIUtils_CreateManagedString(Movie*, MovieValue*, const char*);
-void CreationClub_QueueCreationDownload(MovieValue* item);
+bool Scaleform_GFx_Value_ObjectInterface_GetElement(ObjectInterface*, void*, uint32_t, Value*);
+void UIUtils_CreateManagedString(Movie*, Value*, const char*);
+void CreationClub_QueueCreationDownload(Value* item);
 
-struct MovieValue {
+struct Value {
     ObjectInterface* objectInterface;
     enum ValueType { Undefined, Boolean = 2, UInt = 4, Number = 5, DisplayObject = 10, Mask = 0x8f };
     ValueType type;
@@ -4511,16 +4511,16 @@ struct MovieValue {
     } data;
     void* movieState;
 
-    MovieValue() : objectInterface(0), type(Undefined) {}
-    explicit MovieValue(bool value) : objectInterface(0), type(Boolean) { data.boolean = value; }
-    explicit MovieValue(uint32_t value) : objectInterface(0), type(UInt) { data.integer = value; }
+    Value() : objectInterface(0), type(Undefined) {}
+    explicit Value(bool value) : objectInterface(0), type(Boolean) { data.boolean = value; }
+    explicit Value(uint32_t value) : objectInterface(0), type(UInt) { data.integer = value; }
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     ValueType Type() const { return static_cast<ValueType>(type & Mask); }
     const char* String() const { return IsManaged() ? *data.managedString : data.string; }
-    bool Get(const char* member, MovieValue& result) const {
+    bool Get(const char* member, Value& result) const {
         return Scaleform_GFx_Value_ObjectInterface_GetMember(objectInterface, data.object, member, &result, (type & Mask) == DisplayObject);
     }
-    void Set(const char* member, MovieValue& value) {
+    void Set(const char* member, Value& value) {
         Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, member, &value, Type() == DisplayObject);
     }
     void Release() {
@@ -4534,15 +4534,15 @@ struct MovieValue {
         type = Undefined;
     }
     uint32_t Size() const { return Scaleform_GFx_Value_ObjectInterface_GetArraySize(objectInterface, data.object); }
-    void At(uint32_t index, MovieValue& value) const { Scaleform_GFx_Value_ObjectInterface_GetElement(objectInterface, data.object, index, &value); }
+    void At(uint32_t index, Value& value) const { Scaleform_GFx_Value_ObjectInterface_GetElement(objectInterface, data.object, index, &value); }
 };
-extern MovieValue CreationClub_CreationDataMap;
-extern MovieValue CreationClub_ManagerObj;
+extern Value CreationClub_CreationDataMap;
+extern Value CreationClub_ManagerObj;
 
-void CreationClub_QueueBundleDownload(MovieValue* bundle) {
-    MovieValue ownerID, item, completed, version, localVersion, ids, contentID;
+void CreationClub_QueueBundleDownload(Value* bundle) {
+    Value ownerID, item, completed, version, localVersion, ids, contentID;
     {
-        MovieValue zero(0u);
+        Value zero(0u);
         bundle->Set("bundleDownloadsFinished", zero);
         zero.Release();
     }
@@ -4551,18 +4551,18 @@ void CreationClub_QueueBundleDownload(MovieValue* bundle) {
         ids.At(index, item);
         CreationClub_CreationDataMap.Get(item.String(), item);
         {
-            MovieValue owned(true);
+            Value owned(true);
             item.Set("owned", owned);
             owned.Release();
         }
         bundle->Get("contentId", contentID);
         UIUtils_CreateManagedString(CreationClub_ManagerObj.objectInterface->movie, &ownerID, contentID.String());
         item.Set("bundleDownloadOwnerID", ownerID);
-        if (item.Get("localVersion", localVersion) && localVersion.Type() == MovieValue::Number &&
-            item.Get("version", version) && version.Type() == MovieValue::Number &&
+        if (item.Get("localVersion", localVersion) && localVersion.Type() == Value::Number &&
+            item.Get("version", version) && version.Type() == Value::Number &&
             static_cast<int32_t>(localVersion.data.number) == static_cast<int32_t>(version.data.number)) {
             bundle->Get("bundleDownloadsFinished", completed);
-            MovieValue count(completed.data.integer + 1);
+            Value count(completed.data.integer + 1);
             bundle->Set("bundleDownloadsFinished", count);
             count.Release();
         } else {
@@ -4627,7 +4627,7 @@ struct SomeObj {
     uint64_t unk[8];
 };
 
-struct TargetObj {
+struct Value {
     void* p0;
     uint32_t flags;
     uint32_t padc;
@@ -4641,7 +4641,7 @@ extern uint8_t CreationClub_bDeletingMod;
 
 void BSFixedString_ctor(BSFixedString*) throw();
 const char* BSFixedString_QString(BSFixedString*) throw();
-void CreationClubPluginUtility_GetManifestFilepath(TargetObj*, BSFixedString*) throw();
+void CreationClubPluginUtility_GetManifestFilepath(Value*, BSFixedString*) throw();
 void BSSystemFileStorage_ctor(SomeObj*, const char*, int, int) throw();
 bool BSSystemFileStorage_IsGood(SomeObj*) throw();
 void BSSystemFileStorage_dtor(SomeObj*) throw();
@@ -4683,7 +4683,7 @@ GFxValue::~GFxValue() {
     type = 0;
 }
 
-void TargetObj::CreationClub_UninstallCreation_NoUpdate() {
+void Value::CreationClub_UninstallCreation_NoUpdate() {
     BSFixedString str;
     CreationClubPluginUtility_GetManifestFilepath(this, &str);
     SomeObj obj;
@@ -4796,62 +4796,62 @@ void CreationClub_ShowDetailsPageError(const char* astrErrorText, int aErrorType
 // @f4 0x140b51d80
 namespace ns_CreationClub_AddCreationDataToPluginArray {
 // Generic value record: object handle, type word with flags, and a data word.
-struct GenericValue {
+struct Value {
     void* obj;              // +0x00
-    unsigned int type;      // +0x08 (low 5 bits: kind, bit 6: refcounted)
+    unsigned int Type;      // +0x08 (low 5 bits: kind, bit 6: refcounted)
     unsigned int pad;       // +0x0c
     void* data;             // +0x10
     char tail[8];           // +0x18
 };
 
-extern GenericValue CreationClub_LibraryPluginArray;
+extern Value CreationClub_LibraryPluginArray;
 
 static inline bool IsObjectKind(unsigned int t) { return (t & 0x8f) == 0xa; }
 static inline bool IsRefcounted(unsigned int t) { return ((t >> 6) & 1) != 0; }
 
 unsigned int Scaleform_GFx_Value_ObjectInterface_GetArraySize(void* obj, void* data);
-void Scaleform_GFx_Value_ObjectInterface_GetElement(void* obj, void* data, unsigned int index, GenericValue* out);
-void Scaleform_GFx_Value_ObjectInterface_GetMember(void* obj, void* data, const char* name, GenericValue* out, bool isObject);
-void Scaleform_GFx_Value_ObjectInterface_SetMember(void* obj, void* data, const char* name, GenericValue* in, bool isObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* obj, GenericValue* value, void* data);
+void Scaleform_GFx_Value_ObjectInterface_GetElement(void* obj, void* data, unsigned int index, Value* out);
+void Scaleform_GFx_Value_ObjectInterface_GetMember(void* obj, void* data, const char* name, Value* out, bool isObject);
+void Scaleform_GFx_Value_ObjectInterface_SetMember(void* obj, void* data, const char* name, Value* in, bool isObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* obj, Value* value, void* data);
 
 // Walks a generic array; for each element whose filename matches, stores the source value into its dataObj member.
-void CreationClub_AddCreationDataToPluginArray(const char* name, GenericValue* source)
+void CreationClub_AddCreationDataToPluginArray(const char* name, Value* source)
 {
     unsigned int count;
-    if ((CreationClub_LibraryPluginArray.type & 0x8f) == 9)
+    if ((CreationClub_LibraryPluginArray.Type & 0x8f) == 9)
         count = Scaleform_GFx_Value_ObjectInterface_GetArraySize(CreationClub_LibraryPluginArray.obj, CreationClub_LibraryPluginArray.data);
     else
         count = 0;
 
     for (unsigned int i = 0; i < count; ++i) {
-        GenericValue elem;
-        GenericValue field;
-        GenericValue member;
-        elem.obj = nullptr; elem.type = 0;
-        field.obj = nullptr; field.type = 0;
-        member.obj = nullptr; member.type = 0;
+        Value elem;
+        Value field;
+        Value member;
+        elem.obj = nullptr; elem.Type = 0;
+        field.obj = nullptr; field.Type = 0;
+        member.obj = nullptr; member.Type = 0;
 
         Scaleform_GFx_Value_ObjectInterface_GetElement(CreationClub_LibraryPluginArray.obj, CreationClub_LibraryPluginArray.data, i, &elem);
-        Scaleform_GFx_Value_ObjectInterface_GetMember(elem.obj, elem.data, "filename", &field, IsObjectKind(elem.type));
-        void* fieldData = IsRefcounted(field.type) ? *static_cast<void**>(field.data) : field.data;
+        Scaleform_GFx_Value_ObjectInterface_GetMember(elem.obj, elem.data, "filename", &field, IsObjectKind(elem.Type));
+        void* fieldData = IsRefcounted(field.Type) ? *static_cast<void**>(field.data) : field.data;
         if (_stricmp(name, static_cast<const char*>(fieldData)) == 0) {
-            Scaleform_GFx_Value_ObjectInterface_GetMember(source->obj, source->data, "text", &member, IsObjectKind(source->type));
-            Scaleform_GFx_Value_ObjectInterface_SetMember(elem.obj, elem.data, "text", &member, IsObjectKind(elem.type));
-            Scaleform_GFx_Value_ObjectInterface_SetMember(elem.obj, elem.data, "dataObj", source, IsObjectKind(elem.type));
+            Scaleform_GFx_Value_ObjectInterface_GetMember(source->obj, source->data, "text", &member, IsObjectKind(source->Type));
+            Scaleform_GFx_Value_ObjectInterface_SetMember(elem.obj, elem.data, "text", &member, IsObjectKind(elem.Type));
+            Scaleform_GFx_Value_ObjectInterface_SetMember(elem.obj, elem.data, "dataObj", source, IsObjectKind(elem.Type));
         }
-        if (IsRefcounted(member.type)) {
+        if (IsRefcounted(member.Type)) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(member.obj, &member, member.data);
             member.obj = nullptr;
         }
-        bool fieldRef = IsRefcounted(field.type);
-        member.type = 0;
+        bool fieldRef = IsRefcounted(field.Type);
+        member.Type = 0;
         if (fieldRef) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(field.obj, &field, field.data);
             field.obj = nullptr;
         }
-        bool elemRef = IsRefcounted(elem.type);
-        field.type = 0;
+        bool elemRef = IsRefcounted(elem.Type);
+        field.Type = 0;
         if (elemRef) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(elem.obj, &elem, elem.data);
             elem.obj = nullptr;
@@ -5072,7 +5072,7 @@ struct TextureRenderer;
 struct RendererTexture;
 
 // src: reasoned name from the renderer texture stored in this object.
-struct LoadedTexture {
+struct NiTexture {
     const void* vtable;
     uintptr_t reservedTextureHeader1;
     uintptr_t reservedTextureHeader2;
@@ -5080,7 +5080,7 @@ struct LoadedTexture {
     uintptr_t reservedTextureHeader4;
     uintptr_t reservedTextureHeader5;
     uintptr_t reservedTextureHeader6;
-    RendererTexture* rendererTexture;
+    RendererTexture* pRendererTexture;
 };
 
 // src: reasoned names from the decoder's memory stream and PNG work buffers.
@@ -5137,10 +5137,10 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 FixedStringStorage* BSFixedString_ctor_char(FixedStringStorage* name, const char* text);
 void BSFixedString_dtor(FixedStringStorage* name);
-LoadedTexture* NiTexture_CreateEmpty(const FixedStringStorage* name, void* source, bool dynamic);
+NiTexture* NiTexture_CreateEmpty(const FixedStringStorage* name, void* source, bool dynamic);
 RendererTexture* BSGraphics_Renderer_CreateTextureFromBuffer(TextureRenderer* renderer, int width, int height, const void* pixels,
                               bool generateMipmaps, bool renderTarget, int mipLevels, int format, bool dynamic);
-void BSScaleformExternalTexture_SetTexture(ImageReceiver* receiver, LoadedTexture* texture);
+void BSScaleformExternalTexture_SetTexture(ImageReceiver* receiver, NiTexture* texture);
 void BSScaleformExternalTexture_QGamebryoTexture(ImageReceiver* receiver);
 
 // src: reasoned name from the decoder's row count and pixel component count.
@@ -5230,7 +5230,7 @@ void LoadDownloadedPngForImageReceiver(ImageDownloadRequest* request, ImageRecei
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pixels, false);
 
-    LoadedTexture* texture;
+    NiTexture* texture;
     {
         FixedStringStorage name;
         const char* textureName = request->name ? request->name : str_empty;
@@ -5241,7 +5241,7 @@ void LoadDownloadedPngForImageReceiver(ImageDownloadRequest* request, ImageRecei
     const int rgbaComponents = 4;
     const int rgba8UnormFormat = 28;
     if (components == rgbaComponents) {
-        texture->rendererTexture =
+        texture->pRendererTexture =
             BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, buffer, false, false, 0, rgba8UnormFormat, false);
     }
 
@@ -7199,14 +7199,14 @@ Item* std_Allocate_Callable_fun_char(size_t a_count)
 
 // @f4 0x140b597b0
 namespace ns_BSGFxObject_make_unique_ptr_Value_10 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -7227,7 +7227,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_10(Holder* target, void* first, void* second)
@@ -7241,14 +7241,14 @@ void BSGFxObject_make_unique_ptr_Value_10(Holder* target, void* first, void* sec
 
 // @f4 0x140b59870
 namespace ns_BSGFxObject_make_unique_ptr_Value_16 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -7269,7 +7269,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_16(Holder* target, void* first, void* second)
@@ -7330,14 +7330,14 @@ void BSGFxObject_make_unique_ptr_Value_11(GfxTarget** out, void* arParam1, const
 
 // @f4 0x140b599f0
 namespace ns_BSGFxObject_make_unique_ptr_Value_13 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -7358,7 +7358,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_13(Holder* target, void* first, void* second)
@@ -7539,14 +7539,14 @@ namespace ns_BSPlatform_BNetImage_ctor_CreationClubMenu {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, uint32_t flags);
 extern "C" const char str_empty;
 
-struct BSPlatform_BNetImage_ctor_CreationClubMenu_Struct {
+struct BNetImage {
     uint64_t unk00;
     uint32_t unk08;
     uint32_t unk0c;
     uint64_t unk10;
 };
 
-extern "C" BSPlatform_BNetImage_ctor_CreationClubMenu_Struct* BSPlatform_BNetImage_ctor_CreationClubMenu(BSPlatform_BNetImage_ctor_CreationClubMenu_Struct* self, BSPlatform_BNetImage_ctor_CreationClubMenu_Struct* src)
+extern "C" BNetImage* BSPlatform_BNetImage_ctor_CreationClubMenu(BNetImage* self, BNetImage* src)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -7843,9 +7843,9 @@ extern void* CreationClub_GetCreationRequest_vftable[]; // ??_7GetCreationReques
 void BSPlatform_BSCreation_ctor(void* member); // constructor
 
 // src: RTTI (CreationClub::GetCreationRequest)
-struct LocalGetCreationRequest
+struct GetCreationRequest
 {
-    LocalGetCreationRequest* CreationClub_GetCreationRequest_ctor(uint32_t id, void* a, void* b); // constructor
+    GetCreationRequest* CreationClub_GetCreationRequest_ctor(uint32_t id, void* a, void* b); // constructor
 
     void**   vtable; // 0x00
     struct Request
@@ -7862,17 +7862,17 @@ struct LocalGetCreationRequest
         uint32_t tag; // 0x14
         void*    b;   // 0x18
     } request;
-    void*    unk20;  // 0x20
+    void*    _CreationID_pString;  // 0x20
     uint32_t unk28;  // 0x28
     uint8_t  unk2C[4];
     uint8_t  member[8]; // 0x30
 };
 
-LocalGetCreationRequest* LocalGetCreationRequest::CreationClub_GetCreationRequest_ctor(uint32_t i, void* x, void* y)
+GetCreationRequest* GetCreationRequest::CreationClub_GetCreationRequest_ctor(uint32_t i, void* x, void* y)
 {
     request.Init(i, x, y);
     vtable = CreationClub_GetCreationRequest_vftable;
-    unk20 = NULL;
+    _CreationID_pString = NULL;
     unk28 = 0;
     BSPlatform_BSCreation_ctor(member);
     return this;
@@ -8671,7 +8671,7 @@ void BSTArray_dtor_CreationClubMenu(UnkMemberB* member);
 void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_dtor(UnkMemberA* member);
 
 // The object being torn down: its heap blocks and two members with their own release.
-struct UnkOwner
+struct BSCreation
 {
     uint64_t unk00;                    // 00
     UnkHeapBlock block08;    // 08
@@ -8696,7 +8696,7 @@ struct UnkOwner
     UnkHeapBlock blockC8;    // C8
 };
 
-void BSPlatform_BSCreation_dtor(UnkOwner* owner)
+void BSPlatform_BSCreation_dtor(BSCreation* owner)
 {
     owner->blockC8.Release();
     owner->blockB0.Release();
@@ -8807,17 +8807,17 @@ struct Member20
 	char data[0x18];
 };
 
-struct Member38
+struct BSCreation
 {
 	char data[0x8];
 };
 
-struct Object
+struct BundleChildrenRequest
 {
 	void** pVtable;
 	char pad08[0x18];
-	Member20 k20;
-	Member38 k38;
+	Member20 _ReturnedContentList;
+	BSCreation _Owner;
 };
 extern void* CreationClub_BundleChildrenRequest_vftable[];
 void BSPlatform_BSCreation_dtor(void* apThis);
@@ -8825,12 +8825,12 @@ extern void* CreationClub_CreationListRequest_vftable[];
 void BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_dtor(void* apThis);
 extern void* CreationClub_AsyncModRequest_vftable[];
 
-void CreationClub_BundleChildrenRequest_dtor(Object* apThis)
+void CreationClub_BundleChildrenRequest_dtor(BundleChildrenRequest* apThis)
 {
 	apThis->pVtable = CreationClub_BundleChildrenRequest_vftable;
-	BSPlatform_BSCreation_dtor(&apThis->k38);
+	BSPlatform_BSCreation_dtor(&apThis->_Owner);
 	apThis->pVtable = CreationClub_CreationListRequest_vftable;
-	BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_dtor(&apThis->k20);
+	BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_dtor(&apThis->_ReturnedContentList);
 	apThis->pVtable = CreationClub_AsyncModRequest_vftable;
 }
 }   // namespace ns_CreationClub_BundleChildrenRequest_dtor
@@ -8871,14 +8871,14 @@ void CreationClub_CreationListRequest_dtor(void** object)
 namespace ns_CreationClub_DownloadCreationData_dtor {
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* ptr, void* self, void* arg);
 
-struct Scaleform_GFx_Value_SetUndefined_Struct {
+struct DownloadCreationData {
     void* unk00;
     uint32_t unk08;
     uint32_t unk0c;
     void* unk10;
 };
 
-extern "C" void CreationClub_DownloadCreationData_dtor(Scaleform_GFx_Value_SetUndefined_Struct* self)
+extern "C" void CreationClub_DownloadCreationData_dtor(DownloadCreationData* self)
 {
     uint32_t bits = self->unk08;
     uint8_t shifted = static_cast<uint8_t>(bits >> 6);
@@ -8962,20 +8962,20 @@ void CreationClub_DownloadImageRequest_dtor(uint64_t *self)
 
 // @f4 0x140b5b7f0
 namespace ns_CreationClub_GetCreationRequest_dtor {
-struct Object;
+struct GetCreationRequest;
 
-struct Member30_Object
+struct BSCreation
 {
 	char data[0x8];
 };
 
-struct Object
+struct GetCreationRequest
 {
 	void** pVtable;
 	char pad08[0x18];
-	unsigned __int64 u20;
+	unsigned __int64 _CreationID_pString;
 	char pad28[0x8];
-	Member30_Object k30;
+	BSCreation _Creation;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -8985,11 +8985,11 @@ extern void* CreationClub_AsyncModRequest_vftable[];
 void BSPlatform_BSCreation_dtor(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void CreationClub_GetCreationRequest_dtor(Object* apThis)
+void CreationClub_GetCreationRequest_dtor(GetCreationRequest* apThis)
 {
 	apThis->pVtable = CreationClub_GetCreationRequest_vftable;
-	BSPlatform_BSCreation_dtor(&apThis->k30);
-	unsigned __int64 u202 = apThis->u20;
+	BSPlatform_BSCreation_dtor(&apThis->_Creation);
+	unsigned __int64 u202 = apThis->_CreationID_pString;
 	if (u202)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -8997,7 +8997,7 @@ void CreationClub_GetCreationRequest_dtor(Object* apThis)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u202, false);
-	apThis->u20 = 0;
+	apThis->_CreationID_pString = 0;
 	}
 	apThis->pVtable = CreationClub_AsyncModRequest_vftable;
 }
@@ -9733,11 +9733,11 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BNetImage {
     void* head;
 };
 
-extern "C" Cls* BSPlatform_BNetImage_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" BNetImage* BSPlatform_BNetImage_scalar_deleting_dtor(BNetImage* self, uint32_t flags)
 {
     void* node = self->head;
     if (node != nullptr) {
@@ -9814,17 +9814,17 @@ struct Member20
 	char data[0x18];
 };
 
-struct Member38
+struct BSCreation
 {
 	char data[0x8];
 };
 
-struct Object
+struct BundleChildrenRequest
 {
 	void** pVtable;
 	char pad08[0x18];
-	Member20 k20;
-	Member38 k38;
+	Member20 _ReturnedContentList;
+	BSCreation _Owner;
 };
 extern void* CreationClub_BundleChildrenRequest_vftable[];
 void BSPlatform_BSCreation_dtor(void* apThis);
@@ -9832,12 +9832,12 @@ extern void* CreationClub_CreationListRequest_vftable[];
 void BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_dtor(void* apThis);
 extern void* CreationClub_AsyncModRequest_vftable[];
 
-Object* CreationClub_BundleChildrenRequest_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BundleChildrenRequest* CreationClub_BundleChildrenRequest_scalar_deleting_dtor(BundleChildrenRequest* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = CreationClub_BundleChildrenRequest_vftable;
-	BSPlatform_BSCreation_dtor(&apThis->k38);
+	BSPlatform_BSCreation_dtor(&apThis->_Owner);
 	apThis->pVtable = CreationClub_CreationListRequest_vftable;
-	BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_dtor(&apThis->k20);
+	BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_dtor(&apThis->_ReturnedContentList);
 	apThis->pVtable = CreationClub_AsyncModRequest_vftable;
 	if (auiFlags & 1)
 	{
@@ -9860,20 +9860,20 @@ struct Member20
 	char data[0x8];
 };
 
-struct Object
+struct CategorySearchRequest
 {
 	void** pVtable;
 	char pad08[0x18];
-	Member20 k20;
+	Member20 _ReturnedContentList;
 };
 extern void* CreationClub_CreationListRequest_vftable[];
 void BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_dtor(void* apThis);
 extern void* CreationClub_AsyncModRequest_vftable[];
 
-Object* CreationClub_CategorySearchRequest_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+CategorySearchRequest* CreationClub_CategorySearchRequest_scalar_deleting_dtor(CategorySearchRequest* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = CreationClub_CreationListRequest_vftable;
-	BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_dtor(&apThis->k20);
+	BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_dtor(&apThis->_ReturnedContentList);
 	apThis->pVtable = CreationClub_AsyncModRequest_vftable;
 	if (auiFlags & 1)
 	{
@@ -9928,13 +9928,13 @@ extern "C" void CreationClubMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct CreationClubMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *CreationClubMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::CreationClubMenu_scalar_deleting_dtor(unsigned int flag)
+void *CreationClubMenu::CreationClubMenu_scalar_deleting_dtor(unsigned int flag)
 {
     CreationClubMenu_dtor(this);
 
@@ -9956,20 +9956,20 @@ struct Member20
 	char data[0x8];
 };
 
-struct Object
+struct CreationListRequest
 {
 	void** pVtable;
 	char pad08[0x18];
-	Member20 k20;
+	Member20 _ReturnedContentList;
 };
 extern void* CreationClub_CreationListRequest_vftable[];
 void BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_dtor(void* apThis);
 extern void* CreationClub_AsyncModRequest_vftable[];
 
-Object* CreationClub_CreationListRequest_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+CreationListRequest* CreationClub_CreationListRequest_scalar_deleting_dtor(CreationListRequest* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = CreationClub_CreationListRequest_vftable;
-	BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_dtor(&apThis->k20);
+	BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_dtor(&apThis->_ReturnedContentList);
 	apThis->pVtable = CreationClub_AsyncModRequest_vftable;
 	if (auiFlags & 1)
 	{

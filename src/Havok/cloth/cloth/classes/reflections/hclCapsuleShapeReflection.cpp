@@ -71,7 +71,7 @@ void* hkEnum_hclShapeType_int_ctor_hclCapsuleShapeReflection(void* value)
 
 // @f4 0x141df8220
 namespace ns_hclCapsuleShape_ctor_hkFinishLoadedObjectFlag {
-struct Object
+struct hclCapsuleShape
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -79,7 +79,7 @@ struct Object
 };
 extern void* hclCapsuleShape_vftable[];
 
-Object* hclCapsuleShape_ctor_hkFinishLoadedObjectFlag(Object* apThis)
+hclCapsuleShape* hclCapsuleShape_ctor_hkFinishLoadedObjectFlag(hclCapsuleShape* apThis)
 {
 	apThis->u10 = 2;
 	apThis->pVtable = hclCapsuleShape_vftable;

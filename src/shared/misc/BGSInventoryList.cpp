@@ -317,34 +317,34 @@ struct InventoryItem
     ItemForm* form;
     InventoryStack* stack;
 };
-struct InventoryWriteLock
+struct BSReadWriteLock
 {
-    uint32_t ownerThread;
-    uint32_t lockState;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
-struct Inventory
+struct BGSInventoryList
 {
-    InventoryEventSource events;
-    InventoryItem* items;
-    uint32_t capacity;
+    InventoryEventSource mLock;
+    InventoryItem* DataA_pBuffer;
+    uint32_t DataA_iAllocSize;
     uint32_t allocatorState;
-    uint32_t size;
+    uint32_t DataA_iSize;
     uint32_t flags;
-    float cachedWeight;
-    uint32_t ownerHandle;
-    InventoryWriteLock writeLock;
+    float fCachedWeight;
+    uint32_t hOwner;
+    BSReadWriteLock RWLock;
 };
 
-bool BSReadWriteLock_IsWritingThread(InventoryWriteLock* lock);
-void BSReadWriteLock_LockForWrite(InventoryWriteLock* lock);
-void BSReadWriteLock_UnlockWrite(InventoryWriteLock* lock);
-void BGSInventoryList_AddItem_PostLock(Inventory* inventory, ItemForm* form, InventoryStack* stack,
+bool BSReadWriteLock_IsWritingThread(BSReadWriteLock* lock);
+void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
+void BGSInventoryList_AddItem_PostLock(BGSInventoryList* inventory, ItemForm* form, InventoryStack* stack,
                    uint32_t* oldCount, uint32_t* newCount);
 
-void BGSInventoryList_AddItem_Stack(Inventory* inventory, ItemForm* form, InventoryStack* stack,
+void BGSInventoryList_AddItem_Stack(BGSInventoryList* inventory, ItemForm* form, InventoryStack* stack,
                    uint32_t* oldCount, uint32_t* newCount)
 {
-    InventoryWriteLock* lock = &inventory->writeLock;
+    BSReadWriteLock* lock = &inventory->RWLock;
     if (BSReadWriteLock_IsWritingThread(lock))
     {
         BGSInventoryList_AddItem_PostLock(inventory, form, stack, oldCount, newCount);
@@ -500,19 +500,19 @@ struct InventoryItem {
     BoundObject* object;
     void* stack;
 };
-struct InventoryReadLock {
-    uint32_t writer;
-    uint32_t state;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
-void BSReadWriteLock_LockForRead(InventoryReadLock*);
-void BSReadWriteLock_UnlockRead(InventoryReadLock*);
+void BSReadWriteLock_LockForRead(BSReadWriteLock*);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock*);
 void BGSInventoryItem_SetEquipStateLocked(InventoryItem*, bool);
 
 struct ReadAccess {
-    InventoryReadLock* lock;
+    BSReadWriteLock* lock;
 
-    void Enter(InventoryReadLock& target)
+    void Enter(BSReadWriteLock& target)
     {
         lock = &target;
         BSReadWriteLock_LockForRead(lock);
@@ -525,33 +525,33 @@ struct ReadAccess {
     }
 };
 
-struct InventoryList {
+struct BGSInventoryList {
     uint8_t eventState[0x58];
-    InventoryItem* items;
-    uint32_t capacity;
+    InventoryItem* DataA_pBuffer;
+    uint32_t DataA_iAllocSize;
     uint32_t allocation;
-    uint32_t count;
+    uint32_t DataA_iSize;
     uint32_t revision;
-    float cachedWeight;
-    uint32_t owner;
-    InventoryReadLock lock;
+    float fCachedWeight;
+    uint32_t hOwner;
+    BSReadWriteLock RWLock;
 
     InventoryItem* Iterator(uint32_t index, uint32_t itemCount)
     {
         InventoryItem* result = 0;
         if (itemCount)
-            result = items + index;
+            result = DataA_pBuffer + index;
         return result;
     }
 
     void BGSInventoryList_SetEquipStateLocked(BoundObject* object, bool locked);
 };
 
-void InventoryList::BGSInventoryList_SetEquipStateLocked(BoundObject* object, bool locked)
+void BGSInventoryList::BGSInventoryList_SetEquipStateLocked(BoundObject* object, bool locked)
 {
     ReadAccess access;
-    access.Enter(lock);
-    const uint32_t itemCount = count;
+    access.Enter(RWLock);
+    const uint32_t itemCount = DataA_iSize;
     InventoryItem* current = Iterator(0, itemCount);
     InventoryItem* end = Iterator(itemCount, itemCount);
     for (; current != end; ++current) {
@@ -831,7 +831,7 @@ public:
     LocalBGSInventoryItem* ptr;
 };
 
-class LocalBGSInventoryList {
+class BGSInventoryList {
 public:
     void BGSInventoryList_FindAndWriteStackDataForItem(StackDataCompareFunctor& arCompareFunc, StackDataWriteFunctor& arWriteFunc, bool abAlwaysContinue) throw();
 
@@ -840,7 +840,7 @@ public:
 
     uint8_t pad00[0x58];
     LocalBGSInventoryItem* data;
-    uint32_t capacity;
+    uint32_t DataA_iAllocSize;
     uint32_t pad64;
     uint32_t size;
     uint32_t pad6c;
@@ -849,7 +849,7 @@ public:
     LocalBSReadWriteLock RWLock;
 };
 
-void LocalBGSInventoryList::BGSInventoryList_FindAndWriteStackDataForItem(StackDataCompareFunctor& arCompareFunc, StackDataWriteFunctor& arWriteFunc, bool abAlwaysContinue) throw()
+void BGSInventoryList::BGSInventoryList_FindAndWriteStackDataForItem(StackDataCompareFunctor& arCompareFunc, StackDataWriteFunctor& arWriteFunc, bool abAlwaysContinue) throw()
 {
     BSPointerHandle owner;
     owner.m_value = (hOwner.m_value == hPlayer_2) ? hPlayer_2 : BSUntypedPointerHandle_21_5_hNull;
@@ -940,18 +940,18 @@ struct Items
     void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_90944fee(StackRequest* request) throw(); // applies the change to matching stacks
 };
 
-struct InventoryList
+struct BGSInventoryList
 {
     void BGSInventoryList_SetItemOwnership(TESBoundObject* item, uint32_t stackID, TESForm* owner);
 
     uint8_t                   unk00[0x58];
     Items           items; // 0x58
     uint8_t                   unk59[0x1F];
-    BSReadWriteLock lock;  // 0x78
+    BSReadWriteLock RWLock;  // 0x78
 };
 
 // Sets the owner of the item's stack with the ID, under the read lock.
-void InventoryList::BGSInventoryList_SetItemOwnership(TESBoundObject* item, uint32_t stackID, TESForm* owner)
+void BGSInventoryList::BGSInventoryList_SetItemOwnership(TESBoundObject* item, uint32_t stackID, TESForm* owner)
 {
     BGSInventoryItem::CheckStackIDFunctor check(stackID);
     SetItemOwnershipFunctor change(owner);
@@ -959,7 +959,7 @@ void InventoryList::BGSInventoryList_SetItemOwnership(TESBoundObject* item, uint
     request.item = &item;
     request.check = &check;
     request.change = &change;
-    ReadLocker locker(&lock);
+    ReadLocker locker(&RWLock);
     items.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_90944fee(&request);
 }
 }   // namespace ns_BGSInventoryList_SetItemOwnership
@@ -1563,13 +1563,13 @@ int BGSInventoryList_lambda_0a80f8ba_operator_call(const PairRef* pair, void* ta
 
 // @f4 0x1401adec0
 namespace ns_StackConditionFunctions_IsTemporary {
-struct Record
+struct Stack
 {
     unsigned char unknown[0x24];
     unsigned short value;
 };
 
-unsigned StackConditionFunctions_IsTemporary(const Record* self)
+unsigned StackConditionFunctions_IsTemporary(const Stack* self)
 {
     return (self->value >> 5) & 1;
 }
@@ -1579,9 +1579,9 @@ unsigned StackConditionFunctions_IsTemporary(const Record* self)
 namespace ns_StackConditionFunctions_IsLeveledItem {
 // Same code as 0x141736de0 (matched). Original name unknown.
 
-struct Object;
+struct Stack;
 
-struct Object
+struct Stack
 {
     uint8_t pad0[0x18];
     void* m18;
@@ -1589,7 +1589,7 @@ struct Object
 
 void ExtraDataList_HasLeveledItem(void*);
 
-void StackConditionFunctions_IsLeveledItem(Object* apArg1)
+void StackConditionFunctions_IsLeveledItem(Stack* apArg1)
 {
     ExtraDataList_HasLeveledItem(apArg1->m18);
 }
@@ -2224,11 +2224,11 @@ unsigned int BSTArray_Add_BSTTuple_uint_BSScrapArrayAllocator(Object* apThis, un
 namespace ns_BSTArray_Add_BGSInventoryList {
 struct InventoryForm;
 struct ExtraDataList;
-struct InventoryStack
+struct Stack
 {
     const void* vtable;
     uint32_t references;
-    InventoryStack* next;
+    Stack* next;
     ExtraDataList* extraData;
     uint32_t count;
     uint16_t flags;
@@ -2237,7 +2237,7 @@ struct InventoryStack
 struct InventoryItem
 {
     InventoryForm* form;
-    InventoryStack* stack;
+    Stack* stack;
 };
 
 struct InventoryStorage
@@ -2263,11 +2263,11 @@ extern const char BSTArrayBase_IAllocatorFunctor_vftable;
 
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* size, InventoryAllocation* allocation,
                        uint32_t capacity, uint32_t stride);
-InventoryStack* BGSInventoryItem_Stack_ctor(InventoryStack* destination, const InventoryStack* source);
-void BGSInventoryItem_Stack_dtor(InventoryStack* stack);
-InventoryItem* BGSInventoryItem_ctor_Stack(InventoryItem* item, InventoryForm* form, InventoryStack* stack);
+Stack* BGSInventoryItem_Stack_ctor(Stack* destination, const Stack* source);
+void BGSInventoryItem_Stack_dtor(Stack* stack);
+InventoryItem* BGSInventoryItem_ctor_Stack(InventoryItem* item, InventoryForm* form, Stack* stack);
 
-uint32_t BSTArray_Add_BGSInventoryList(InventoryArray* inventory, InventoryForm* form, InventoryStack* stack)
+uint32_t BSTArray_Add_BGSInventoryList(InventoryArray* inventory, InventoryForm* form, Stack* stack)
 {
     InventoryAllocation allocation = {&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &inventory->storage};
     uint32_t index = BSTArrayBase_AddUninitialized(&inventory->size, &allocation,
@@ -2275,8 +2275,8 @@ uint32_t BSTArray_Add_BGSInventoryList(InventoryArray* inventory, InventoryForm*
     allocation.vtable = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != uint32_t(-1))
     {
-        InventoryStack copy;
-        InventoryStack* copiedStack = BGSInventoryItem_Stack_ctor(&copy, stack);
+        Stack copy;
+        Stack* copiedStack = BGSInventoryItem_Stack_ctor(&copy, stack);
         InventoryItem* item = inventory->storage.entries + index;
         if (item)
             BGSInventoryItem_ctor_Stack(item, form, copiedStack);
@@ -2485,7 +2485,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -2496,7 +2496,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0a80f8ba(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0a80f8ba on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_0a80f8ba(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_0a80f8ba(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0a80f8ba(items, argument);
@@ -2624,7 +2624,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -2635,7 +2635,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0b3ad501(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0b3ad501 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_0b3ad501(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_0b3ad501(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0b3ad501(items, argument);
@@ -2710,7 +2710,7 @@ struct EntryVisitor;
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_338a4e1f(void* entries, EntryVisitor* visitor) throw();
 
 // Table of entries at 0x58 guarded by the lock at 0x78.
-struct LockedTable
+struct BGSInventoryList
 {
     uint8_t header[0x58];
     uint8_t entries[0x20];  // 0x58
@@ -2720,7 +2720,7 @@ struct LockedTable
 };
 
 // Visits the entries under the read lock.
-void LockedTable::BGSInventoryList_ForEach_lambda_338a4e1f(EntryVisitor* visitor)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_338a4e1f(EntryVisitor* visitor)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_338a4e1f(entries, visitor);
@@ -2944,7 +2944,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -2955,7 +2955,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6314cda7(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6314cda7 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_6314cda7(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_6314cda7(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6314cda7(items, argument);
@@ -3022,7 +3022,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3033,7 +3033,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6706c004(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6706c004 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_6706c004(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_6706c004(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6706c004(items, argument);
@@ -3108,7 +3108,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3119,7 +3119,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6bdac0a9(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6bdac0a9 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_6bdac0a9(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_6bdac0a9(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6bdac0a9(items, argument);
@@ -3170,7 +3170,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3181,7 +3181,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_7e8b8629(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_7e8b8629 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_7e8b8629(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_7e8b8629(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_7e8b8629(items, argument);
@@ -3263,10 +3263,10 @@ struct InventoryStack;
 struct InventoryEventSink;
 struct Form;
 
-struct InventoryLock
+struct BSReadWriteLock
 {
-    uint32_t ownerThread;
-    uint32_t depth;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
 struct SinkArray
@@ -3279,7 +3279,7 @@ struct SinkArray
 
 struct InventoryEventSource
 {
-    InventoryLock lock;
+    BSReadWriteLock lock;
     SinkArray sinks;
     SinkArray pendingAdditions;
     SinkArray pendingRemovals;
@@ -3294,11 +3294,11 @@ struct InventoryItems
     void* allocator;
 };
 
-struct InventoryList
+struct BGSInventoryList
 {
-    InventoryEventSource events;
-    InventoryItems items;
-    InventoryLock lock;
+    InventoryEventSource mLock;
+    InventoryItems DataA;
+    BSReadWriteLock RWLock;
 };
 
 struct FindStack
@@ -3308,15 +3308,15 @@ struct FindStack
     const Form* form;
 };
 
-void BSReadWriteLock_LockForRead(InventoryLock* lock);
-void BSReadWriteLock_UnlockRead(InventoryLock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_85cc04d3(InventoryItems* items, const FindStack* find);
 
 struct InventoryReadScope
 {
-    InventoryLock* lock;
+    BSReadWriteLock* lock;
 
-    void Enter(InventoryLock* target)
+    void Enter(BSReadWriteLock* target)
     {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
@@ -3329,11 +3329,11 @@ struct InventoryReadScope
     }
 };
 
-void BGSInventoryList_ForEach_lambda_85cc04d3(InventoryList* inventory, const FindStack* find)
+void BGSInventoryList_ForEach_lambda_85cc04d3(BGSInventoryList* inventory, const FindStack* find)
 {
     InventoryReadScope scope;
-    scope.Enter(&inventory->lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_85cc04d3(&inventory->items, find);
+    scope.Enter(&inventory->RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_85cc04d3(&inventory->DataA, find);
     scope.Leave();
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_85cc04d3
@@ -3404,7 +3404,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3415,7 +3415,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_90944fee(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_90944fee on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_90944fee(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_90944fee(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_90944fee(items, argument);
@@ -3466,7 +3466,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3477,7 +3477,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ae86b58a(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ae86b58a on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_ae86b58a(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_ae86b58a(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ae86b58a(items, argument);
@@ -3563,7 +3563,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3574,7 +3574,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_c1fb6ff5(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_c1fb6ff5 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_c1fb6ff5(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_c1fb6ff5(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_c1fb6ff5(items, argument);
@@ -3628,7 +3628,7 @@ public:
     unsigned int m_uiUnk24;
 };
 
-class StackDataWriteFunctor
+class SetItemOriginalReferenceFunctor
 {
 public:
     void BGSInventoryItem_StackDataWriteFunctor_WriteData(TESBoundObject& arObject, InventoryStack& arStack);
@@ -3646,7 +3646,7 @@ struct WriteStacksLambda
 {
     TESBoundObject** m_ppObject;
     bool* m_pbAll;
-    StackDataWriteFunctor* m_pWriter;
+    SetItemOriginalReferenceFunctor* m_pWriter;
 
     BSContainer::ForEachResult operator()(InventoryItem& arItem) const
     {
@@ -3724,7 +3724,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3735,7 +3735,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e03788c3(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e03788c3 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_e03788c3(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_e03788c3(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e03788c3(items, argument);
@@ -3867,7 +3867,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3878,7 +3878,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e0581ae2(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e0581ae2 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_e0581ae2(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_e0581ae2(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e0581ae2(items, argument);
@@ -4059,7 +4059,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -4070,7 +4070,7 @@ struct Collection {
 void BSTArray_ForEach_InventoryWeightFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_InventoryWeightFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_BGSInventoryList_InventoryWeightFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_BGSInventoryList_InventoryWeightFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_InventoryWeightFunctor(items, argument);
@@ -4229,7 +4229,7 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
 namespace ns_BGSInventoryItem_ForEachStack_lambda_b62d4203 {
 struct Stack;
 struct Functor;
-struct InventoryItem;
+struct BGSInventoryItem;
 
 struct Stack
 {
@@ -4243,7 +4243,7 @@ struct Functor
     void** m8;
 };
 
-struct InventoryItem
+struct BGSInventoryItem
 {
     void* pObject;      // +0x0
     Stack* spStackData; // +0x8
@@ -4256,7 +4256,7 @@ static inline bool HasStack(Stack* p, Stack* q)
     return p != 0 && q != 0;
 }
 
-uint32_t BGSInventoryItem_ForEachStack_lambda_b62d4203(const InventoryItem* apItem, const Functor& arFunctor)
+uint32_t BGSInventoryItem_ForEachStack_lambda_b62d4203(const BGSInventoryItem* apItem, const Functor& arFunctor)
 {
     uint64_t* pCount = 0;
     Stack* stack = apItem->spStackData;
@@ -4991,32 +4991,32 @@ namespace ns_ProcessWeaponStrikeMagicFunctor_CompareData {
 class AlchemyItem;
 class ExtraDataList;
 
-struct Source {
+struct Stack {
     void* unk00;
     void* unk08;
-    void* unk10;
-    ExtraDataList* extra;
+    void* spNextStack;
+    ExtraDataList* spExtra;
 };
 
-struct Cached {
+struct ProcessWeaponStrikeMagicFunctor {
     void* unk00;
     void* unk08;
     void* unk10;
-    void* first;
-    AlchemyItem* poison;
+    void* pEnchantmentOUT;
+    AlchemyItem* pPoisonOUT;
 };
 
 void* ExtraDataList_GetEnchantment(ExtraDataList* list);
 AlchemyItem* GetAppliedPoison(const ExtraDataList* list);
 
-bool ProcessWeaponStrikeMagicFunctor_CompareData(Cached* self, Source* source)
+bool ProcessWeaponStrikeMagicFunctor_CompareData(ProcessWeaponStrikeMagicFunctor* self, Stack* source)
 {
     bool result = false;
-    if (!self->first)
-        self->first = ExtraDataList_GetEnchantment(source->extra);
-    if (!self->poison) {
-        self->poison = GetAppliedPoison(source->extra);
-        if (self->poison)
+    if (!self->pEnchantmentOUT)
+        self->pEnchantmentOUT = ExtraDataList_GetEnchantment(source->spExtra);
+    if (!self->pPoisonOUT) {
+        self->pPoisonOUT = GetAppliedPoison(source->spExtra);
+        if (self->pPoisonOUT)
             result = true;
     }
     return result;
@@ -5358,30 +5358,30 @@ unsigned long long BGSRefAlias_QDisplayName(unsigned long long key)
 
 // @f4 0x1401b0f20
 namespace ns_ProcessWeaponStrikeMagicFunctor_QFoundEnchantment {
-struct UnkObject {
+struct ProcessWeaponStrikeMagicFunctor {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* unk18;
+    void* pEnchantmentOUT;
 };
 
-void* ProcessWeaponStrikeMagicFunctor_QFoundEnchantment(UnkObject* self) {
-    return self->unk18;
+void* ProcessWeaponStrikeMagicFunctor_QFoundEnchantment(ProcessWeaponStrikeMagicFunctor* self) {
+    return self->pEnchantmentOUT;
 }
 }   // namespace ns_ProcessWeaponStrikeMagicFunctor_QFoundEnchantment
 
 // @f4 0x1401b0f30
 namespace ns_ProcessWeaponStrikeMagicFunctor_QFoundPoison {
-struct UnkObject {
+struct ProcessWeaponStrikeMagicFunctor {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t pEnchantmentOUT;
+    void* pPoisonOUT;
 };
 
-void* ProcessWeaponStrikeMagicFunctor_QFoundPoison(UnkObject* self) {
-    return self->unk20;
+void* ProcessWeaponStrikeMagicFunctor_QFoundPoison(ProcessWeaponStrikeMagicFunctor* self) {
+    return self->pPoisonOUT;
 }
 }   // namespace ns_ProcessWeaponStrikeMagicFunctor_QFoundPoison
 
@@ -5529,49 +5529,49 @@ void ProcessWeaponStrikeMagicFunctor_WriteDataImpl(const void*, const void*, con
 
 // @f4 0x1401b1140
 namespace ns_RemoveQuestAliasFunctor_WriteDataImpl {
-struct Object;
-struct Arg2;
-struct Type2_10;
+struct RemoveQuestAliasFunctor;
+struct Stack;
+struct BGSRefAlias;
 
-struct Object
+struct RemoveQuestAliasFunctor
 {
 	char pad00[0x10];
-	Type2_10* p10;
+	BGSRefAlias* rRefAlias;
 };
 
-struct Arg2
+struct Stack
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
+	unsigned __int64 spExtra;
 };
 
-struct Type2_10
+struct BGSRefAlias
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pOwningQuest;
 	char pad18[0x4];
-	unsigned int u1c;
+	unsigned int uiFlags;
 };
 
-void ExtraDataList_RemoveAliasFromExtraInstanceArray(unsigned __int64, Type2_10*);
-unsigned __int64 BGSRefAlias_QDisplayName(Type2_10*);
+void ExtraDataList_RemoveAliasFromExtraInstanceArray(unsigned __int64, BGSRefAlias*);
+unsigned __int64 BGSRefAlias_QDisplayName(BGSRefAlias*);
 void ExtraDataList_ClearMatchingTextData(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void RemoveQuestAliasFunctor_WriteDataImpl(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
+void RemoveQuestAliasFunctor_WriteDataImpl(RemoveQuestAliasFunctor* apThis, unsigned __int64 auiArg1, Stack* apArg2)
 {
-	Type2_10* p102 = apThis->p10;
-	ExtraDataList_RemoveAliasFromExtraInstanceArray(apArg2->u18, p102);
-	Type2_10* p103 = apThis->p10;
-	if (((unsigned char)(p103->u1c >> 0x11) & 1))
+	BGSRefAlias* p102 = apThis->rRefAlias;
+	ExtraDataList_RemoveAliasFromExtraInstanceArray(apArg2->spExtra, p102);
+	BGSRefAlias* p103 = apThis->rRefAlias;
+	if (((unsigned char)(p103->uiFlags >> 0x11) & 1))
 	{
-	unsigned int v2 = p103->u1c >> 0x11;
+	unsigned int v2 = p103->uiFlags >> 0x11;
 	unsigned __int64 displayName = BGSRefAlias_QDisplayName(p103);
 	if (displayName)
 	{
 	unsigned __int64 v3 = displayName;
 	unsigned __int64 displayName2 = BGSRefAlias_QDisplayName(p103);
 	unsigned __int64 v4 = displayName2;
-	ExtraDataList_ClearMatchingTextData(apArg2->u18, displayName2, p103->u10, auiArg1);
+	ExtraDataList_ClearMatchingTextData(apArg2->spExtra, displayName2, p103->pOwningQuest, auiArg1);
 	}
 	}
 }
@@ -5583,24 +5583,24 @@ struct Unused;
 struct Target;
 
 // A source with a 32-bit value at +0x10.  src: reasoned name
-struct Source {
+struct SetItemOriginalReferenceFunctor {
     char unknown000[0x10];
-    uint32_t value;
+    uint32_t hRef;
 };
 
 // An object whose target sits at +0x18.  src: reasoned name
-struct Holder {
+struct Stack {
     char unknown000[0x18];
-    Target* target;
+    Target* spExtra;
 };
 
 void ExtraDataList_SetOriginalReferenceExtra(Target* target, uint32_t* value);
 
 // Hands the source's value to the holder's target.
-void SetItemOriginalReferenceFunctor_WriteDataImpl(const Source* source, Unused* unused, Holder* holder)
+void SetItemOriginalReferenceFunctor_WriteDataImpl(const SetItemOriginalReferenceFunctor* source, Unused* unused, Stack* holder)
 {
-    uint32_t value = source->value;
-    ExtraDataList_SetOriginalReferenceExtra(holder->target, &value);
+    uint32_t value = source->hRef;
+    ExtraDataList_SetOriginalReferenceExtra(holder->spExtra, &value);
 }
 }   // namespace ns_SetItemOriginalReferenceFunctor_WriteDataImpl
 

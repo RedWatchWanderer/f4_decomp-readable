@@ -240,12 +240,12 @@ struct BSAutoReadLock
     }
 };
 
-struct BGSInventoryItemStack
+struct Stack
 {
     uint64_t uiHeader00;
     uint64_t uiExtraData08;
-    BGSInventoryItemStack* pNextStack;
-    uint64_t uiFlags18;
+    Stack* spNextStack;
+    uint64_t spExtra;
     uint32_t uiCount;
 };
 
@@ -255,7 +255,7 @@ bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* apItem, uint32_t a
 struct BGSInventoryItem
 {
     TESBoundObject* pObject;
-    BGSInventoryItemStack* pStackData;
+    Stack* pStackData;
 
     bool IsEquipped(uint32_t auiStackIndex = 0) const
     {
@@ -265,14 +265,14 @@ struct BGSInventoryItem
     template <class F>
     void ForEachStack(const F& arFunc) const
     {
-        const BGSInventoryItemStack* pStack = pStackData;
+        const Stack* pStack = pStackData;
         bool bContinue = true;
         while (bContinue)
         {
             if (pStack)
             {
                 arFunc(*pStack);
-                pStack = pStack->pNextStack;
+                pStack = pStack->spNextStack;
             }
             else
             {
@@ -335,7 +335,7 @@ struct AddStackCountFunctor
 
     AddStackCountFunctor(HUDAmmoCountState* apState) : pState(apState) {}
 
-    void operator()(const BGSInventoryItemStack& arStack) const
+    void operator()(const Stack& arStack) const
     {
         pState->uiTotalCount += arStack.uiCount;
     }

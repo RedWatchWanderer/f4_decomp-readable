@@ -44,24 +44,24 @@ struct RaceData {
     uint8_t type;
 };
 
-struct ActorData {
-    void* unk00;
+struct BGSQuestObjective {
+    void* strDisplayText;
     RaceData* race;
 };
 
-struct StateCheck {
+struct BGSInstancedQuestObjective {
     bool QuestMenuUtils_IsValidForJournal();
 
-    ActorData* actor;
-    uint32_t unk08;
-    uint32_t state;
+    BGSQuestObjective* pObjective;
+    uint32_t uiInstanceID;
+    uint32_t eInstanceState;
 };
 
 // True for the odd states the actor's race allows.
-bool StateCheck::QuestMenuUtils_IsValidForJournal() {
-    uint32_t current = state;
+bool BGSInstancedQuestObjective::QuestMenuUtils_IsValidForJournal() {
+    uint32_t current = eInstanceState;
     if ((current == 1 || current == 3 || current == 5 || current == 7) && current != 7) {
-        if (actor->race->type == 6 && current - 2 <= 3) {
+        if (pObjective->race->type == 6 && current - 2 <= 3) {
             return false;
         }
         return true;

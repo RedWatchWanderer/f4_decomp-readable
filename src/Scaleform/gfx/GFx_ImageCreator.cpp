@@ -36,14 +36,14 @@ template void InstantiateVtable<Scaleform::GFx::ImageFileHandlerRegistry>();
 
 // @f4 0x1422fcdc0
 namespace ns_Scaleform_GFx_ImageCreator_scalar_deleting_dtor {
-struct Object;
+struct ImageCreator;
 struct Object2;
 
-struct Object
+struct ImageCreator
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* pTextureManager; // +0x18
 };
 
 struct Object2
@@ -68,11 +68,11 @@ extern unsigned char Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 
-void* Scaleform_GFx_ImageCreator_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_GFx_ImageCreator_scalar_deleting_dtor(ImageCreator* apArg1, int apArg2)
 {
-    if (apArg1->m18 != 0)
+    if (apArg1->pTextureManager != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m18, apArg2);
+        Scaleform_RefCountImpl_Release(apArg1->pTextureManager, apArg2);
     }
     apArg1->m0 = Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1);
@@ -86,15 +86,15 @@ void* Scaleform_GFx_ImageCreator_scalar_deleting_dtor(Object* apArg1, int apArg2
 
 // @f4 0x1422fce20
 namespace ns_Scaleform_GFx_ImageFileHandlerRegistry_scalar_deleting_dtor {
-struct Object;
+struct ImageFileHandlerRegistry;
 struct Object2;
 
-struct Object
+struct ImageFileHandlerRegistry
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
-    void* m20; // +0x20
+    void* Handlers_Data_Data; // +0x20
     void* Scaleform_GFx_ImageFileHandlerRegistry_scalar_deleting_dtor(int apArg2);
 };
 
@@ -120,12 +120,12 @@ extern unsigned char Scaleform_GFx_State_vftable[];
 extern unsigned char Scaleform_Render_ImageFileHandlerRegistry_vftable[];
 void* Scaleform_RefCountImplCore_dtor(void*);
 
-void* Object::Scaleform_GFx_ImageFileHandlerRegistry_scalar_deleting_dtor(int apArg2)
+void* ImageFileHandlerRegistry::Scaleform_GFx_ImageFileHandlerRegistry_scalar_deleting_dtor(int apArg2)
 {
     this->m18 = Scaleform_Render_ImageFileHandlerRegistry_vftable;
-    if ((&this->m20)[0] != 0)
+    if ((&this->Handlers_Data_Data)[0] != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12((this->m20));
+        Scaleform_Memory_pGlobalHeap->vf12((this->Handlers_Data_Data));
     }
     this->m0 = Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(this);

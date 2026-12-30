@@ -11,7 +11,7 @@ struct DisplayObject
     void BSGFxObject_SetMemberFloat(const char* member, float value);
 };
 
-class Meter
+class HUDMeter
 {
 public:
     virtual void v00();
@@ -33,17 +33,17 @@ public:
     uint8_t unk008[0x1b0 - 0x08];
     DisplayObject clip;
     uint8_t unk1b1[0x320 - 0x1b1];
-    float oldPercent;
-    uint32_t displayTime;
+    float fOldPercent;
+    uint32_t uiDisplayTime;
 };
 
-void Meter::HUDMeter_SetPercent(bool force)
+void HUDMeter::HUDMeter_SetPercent(bool force)
 {
     float percent = CalculatePercent();
-    if (percent != oldPercent || force)
+    if (percent != fOldPercent || force)
     {
-        oldPercent = percent;
+        fOldPercent = percent;
         clip.BSGFxObject_SetMemberFloat("Percent", percent / 100.0f);
-        HUDComponentBase_EnableWidgetDisplayMS(displayTime);
+        HUDComponentBase_EnableWidgetDisplayMS(uiDisplayTime);
     }
 }

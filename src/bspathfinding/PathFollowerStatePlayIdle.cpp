@@ -95,21 +95,21 @@ void PathIdleData_Read(PathIdleData* self, BSPathingStreamRead* arStream) { // P
 
 // @f4 0x142567b20
 namespace ns_PathFollowerStatePlayIdle_ctor {
-struct Object
+struct PathFollowerStatePlayIdle
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 spIdleData;
+	unsigned int eState;
 };
 extern void* PathFollowerStatePlayIdle_vftable[];
-void IPathFollowerState_ctor(Object* apThis);
+void IPathFollowerState_ctor(PathFollowerStatePlayIdle* apThis);
 
-Object* PathFollowerStatePlayIdle_ctor(Object* apThis)
+PathFollowerStatePlayIdle* PathFollowerStatePlayIdle_ctor(PathFollowerStatePlayIdle* apThis)
 {
 	IPathFollowerState_ctor(apThis);
 	apThis->pVtable = PathFollowerStatePlayIdle_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->spIdleData = 0;
+	apThis->eState = 0;
 	return apThis;
 }
 }   // namespace ns_PathFollowerStatePlayIdle_ctor
@@ -125,14 +125,14 @@ extern "C" void* PathFollowerStatePlayIdle_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" int MemoryManager_Instance_cbuffer;
 
-struct PathFollowerStatePlayIdle_142567b50 {
+struct PathFollowerStatePlayIdle {
     void* vtable;
-    long* ref;
+    long* spIdleData;
 };
 
-extern "C" void PathFollowerStatePlayIdle_dtor(PathFollowerStatePlayIdle_142567b50* self)
+extern "C" void PathFollowerStatePlayIdle_dtor(PathFollowerStatePlayIdle* self)
 {
-    long* ref = self->ref;
+    long* ref = self->spIdleData;
     self->vtable = &PathFollowerStatePlayIdle_vftable;
     if (ref != nullptr) {
         if (_InterlockedDecrement(ref) == 0) {
@@ -199,7 +199,7 @@ public:
 extern char IMovementSelectIdle_TypeString;  // the identifier of the interface asked for
 
 // src: reasoned layout: an object that hands out interfaces by identifier (slot 3)
-class PlayIdleInterfaceSource {
+class IMovementControllerRegisterInterface {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -208,23 +208,23 @@ public:
 };
 
 // src: reasoned layout from this function: the path-following context, its idle source at +0x38
-struct PlayIdleContextView {
+struct PathFollowerStateUpdateData {
     uint8_t unk00[0x38];
-    PlayIdleInterfaceSource* idleSource;  // 38
+    IMovementControllerRegisterInterface* pRegisterInterface;  // 38
 };
 
 // src: RTTI (.?AVPathFollowerStatePlayIdle@@); fields from this function
-struct PathFollowerStatePlayIdleView {
+struct PathFollowerStatePlayIdle {
     void* vtable;
-    void* unk08;
-    int state;  // 10
+    void* spIdleData;
+    int eState;  // 10
 };
 
 // src: RTTI (slot 1 of PathFollowerStatePlayIdle's vtable); the function's name is not known. Steps the idle
 // state: 5 moves to 3; 3 waits while the context's idle still plays, then moves to 2; 2 reports 1.
-int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdleView* follower, PlayIdleContextView* context)
+int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFollowerStateUpdateData* context)
 {
-    switch (follower->state) {
+    switch (follower->eState) {
     case 0:
         return 0;
     case 1:
@@ -232,16 +232,16 @@ int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdleView* follower, Pl
     case 2:
         return 1;
     case 3:
-        if (context->idleSource) {
-            PlayIdleInterface* idle = context->idleSource->GetInterface(&IMovementSelectIdle_TypeString);
+        if (context->pRegisterInterface) {
+            PlayIdleInterface* idle = context->pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
             if (idle && idle->IsPlaying()) {
                 return 0;
             }
         }
-        follower->state = 2;
+        follower->eState = 2;
         return 1;
     case 5:
-        follower->state = 3;
+        follower->eState = 3;
         return 0;
     }
     return 0;
@@ -282,27 +282,27 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 
-struct TargetData_142567f20;
+struct PathIdleData;
 
-TargetData_142567f20* MemoryManager_Allocate(uint64_t* manager, uint64_t size, uint32_t alignment, bool aligned);
-TargetData_142567f20* PathIdleData_ctor(TargetData_142567f20* data);
-void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(TargetData_142567f20* data);
+PathIdleData* MemoryManager_Allocate(uint64_t* manager, uint64_t size, uint32_t alignment, bool aligned);
+PathIdleData* PathIdleData_ctor(PathIdleData* data);
+void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData* data);
 
-struct TargetData_142567f20
+struct PathIdleData
 {
-    long refCount;
+    long uiRefCount;
     uint8_t unk04[0x174];
     uint8_t unk178;
 };
 
-struct TargetObject_142567f20
+struct PathFollowerStatePlayIdle
 {
     uint8_t unk00[8];
-    TargetData_142567f20* data;
-    uint32_t result;
+    PathIdleData* spIdleData;
+    uint32_t eState;
 };
 
-struct SourceObject_142567f20
+struct BSPathingStreamRead
 {
     virtual void unk00();
     virtual void unk08();
@@ -319,28 +319,28 @@ struct SourceObject_142567f20
     virtual void unk60(void* data);
 };
 
-void PathFollowerStatePlayIdle_LoadGame(TargetObject_142567f20* target, SourceObject_142567f20* source)
+void PathFollowerStatePlayIdle_LoadGame(PathFollowerStatePlayIdle* target, BSPathingStreamRead* source)
 {
     bool needed = false;
     source->unk50(&needed);
     if (needed) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        TargetData_142567f20* fresh = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x190, 0, false);
+        PathIdleData* fresh = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x190, 0, false);
         if (fresh)
             fresh = PathIdleData_ctor(fresh);
-        TargetData_142567f20* old = target->data;
+        PathIdleData* old = target->spIdleData;
         if (fresh != old) {
             if (fresh)
-                _InterlockedIncrement(&fresh->refCount);
-            target->data = fresh;
+                _InterlockedIncrement(&fresh->uiRefCount);
+            target->spIdleData = fresh;
             BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(old);
         }
-        source->unk60(&target->data->unk178);
+        source->unk60(&target->spIdleData->unk178);
     }
     uint32_t value;
     source->unk20(&value);
-    target->result = value;
+    target->eState = value;
 }
 }   // namespace ns_PathFollowerStatePlayIdle_LoadGame
 

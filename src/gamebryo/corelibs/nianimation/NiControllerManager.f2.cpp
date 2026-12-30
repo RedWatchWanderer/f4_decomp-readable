@@ -7,25 +7,25 @@
 void BSCRC32_GenerateCRC_uint64(uint32_t* crc, const void* value, uint32_t seed);
 
 // A node the map holds; the class is not identified yet.
-struct Unknown_Node {
+struct NiControllerSequence {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* m_kName;
     void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_pkInterpArray;
+    void* m_pkIDTagArray;
     float weight;
 };
 
 // A map key: the address of a pooled string.
-struct Unknown_Key {
-    const char* data;
+struct BSFixedString {
+    const char* pData;
 };
 
 // One slot of the map.
 struct Unknown_Entry {
     const char* key;
-    Unknown_Node* value;
+    NiControllerSequence* value;
     Unknown_Entry* next;
 };
 
@@ -40,16 +40,16 @@ struct Unknown_Map {
     void* unk20;
     Unknown_Entry* entries;
 
-    bool Find(const Unknown_Key& key, Unknown_Node*& value)
+    bool Find(const BSFixedString& key, NiControllerSequence*& value)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key.pData, 0);
         Unknown_Entry* found = nullptr;
         if (entries) {
             Unknown_Entry* entry = &entries[hash & (capacity - 1)];
             if (entry && entry->next) {
                 do {
-                    if (entry->key == key.data) {
+                    if (entry->key == key.pData) {
                         found = entry;
                         break;
                     }
@@ -66,7 +66,7 @@ struct Unknown_Map {
 };
 
 // The owner of the map; the class is not identified yet.
-class Unknown {
+class NiControllerManager {
 public:
     void* unk00;
     void* unk08;
@@ -75,23 +75,23 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
+    void* m_pkTarget;
+    void* m_spNext;
     void* unk48;
-    void* unk50;
+    void* m_kSequenceArray_m_pBase;
     void* unk58;
-    void* unk60;
+    void* m_kActiveSequences_m_pBase;
     void* unk68;
     Unknown_Map nodes;
 
-    bool NiControllerManager_SetSumWeight(const Unknown_Key& first, const Unknown_Key& second, float weight);
+    bool NiControllerManager_SetSumWeight(const BSFixedString& first, const BSFixedString& second, float weight);
 };
 
 // Splits a weight between two named nodes: the first gets weight, the second the rest of 1, neither below zero.
-bool Unknown::NiControllerManager_SetSumWeight(const Unknown_Key& first, const Unknown_Key& second, float weight)
+bool NiControllerManager::NiControllerManager_SetSumWeight(const BSFixedString& first, const BSFixedString& second, float weight)
 {
-    Unknown_Node* firstNode;
-    Unknown_Node* secondNode;
+    NiControllerSequence* firstNode;
+    NiControllerSequence* secondNode;
     if (nodes.Find(first, firstNode) && nodes.Find(second, secondNode)) {
         firstNode->weight = weight;
         if (firstNode->weight < 0.0f) {
@@ -110,56 +110,56 @@ bool Unknown::NiControllerManager_SetSumWeight(const Unknown_Key& first, const U
 extern "C" float real_ff7fffff;
 
 // The source values.  src: reasoned name
-struct SourceValues
+struct NiQuatTransform
 {
-    float m_fField00;
-    float m_fField04;
-    float m_fField08;
-    float m_fField0c;
-    float m_fField10;
-    float m_fField14;
-    float m_fField18;
-    float m_fField1c;
+    float m_kTranslate_x;
+    float m_kTranslate_y;
+    float m_kTranslate_z;
+    float m_kRotate_m_fW;
+    float m_kRotate_m_fX;
+    float m_kRotate_m_fY;
+    float m_kRotate_m_fZ;
+    float m_fScale;
 };
 
 // The destination values.  src: reasoned name
-struct DestValues
+struct NiBlendAccumTransformInterpolator
 {
     uint8_t m_auGap00[0x48];
-    float m_fField48;  // 0x48
-    float m_fField4c;  // 0x4c
-    float m_fField50;  // 0x50
-    float m_fField54;  // 0x54
-    float m_fField58;  // 0x58
-    float m_fField5c;  // 0x5c
-    float m_fField60;  // 0x60
-    float m_fField64;  // 0x64
+    float m_kAccumulatedTransformValue_m_kTranslate_x;  // 0x48
+    float m_kAccumulatedTransformValue_m_kTranslate_y;  // 0x4c
+    float m_kAccumulatedTransformValue_m_kTranslate_z;  // 0x50
+    float m_kAccumulatedTransformValue_m_kRotate_m_fW;  // 0x54
+    float m_kAccumulatedTransformValue_m_kRotate_m_fX;  // 0x58
+    float m_kAccumulatedTransformValue_m_kRotate_m_fY;  // 0x5c
+    float m_kAccumulatedTransformValue_m_kRotate_m_fZ;  // 0x60
+    float m_kAccumulatedTransformValue_m_fScale;  // 0x64
     uint8_t m_auGap68[8];
     volatile uint8_t m_uField70; // 0x70
 };
 
 // src: reasoned name — copies the set values, skipping the unset sentinel.
-void NiBlendAccumTransformInterpolator_SetAccumulatedTransform(DestValues* self, SourceValues* source)
+void NiBlendAccumTransformInterpolator_SetAccumulatedTransform(NiBlendAccumTransformInterpolator* self, NiQuatTransform* source)
 {
-    float fField00 = source->m_fField00;
+    float fField00 = source->m_kTranslate_x;
     float sentinel = real_ff7fffff;
     if (fField00 != sentinel)
     {
-        self->m_fField48 = fField00;
-        self->m_fField4c = source->m_fField04;
-        self->m_fField50 = source->m_fField08;
+        self->m_kAccumulatedTransformValue_m_kTranslate_x = fField00;
+        self->m_kAccumulatedTransformValue_m_kTranslate_y = source->m_kTranslate_y;
+        self->m_kAccumulatedTransformValue_m_kTranslate_z = source->m_kTranslate_z;
     }
 
-    if (source->m_fField10 != sentinel)
+    if (source->m_kRotate_m_fX != sentinel)
     {
-        self->m_fField54 = source->m_fField0c;
-        self->m_fField58 = source->m_fField10;
-        self->m_fField5c = source->m_fField14;
-        self->m_fField60 = source->m_fField18;
+        self->m_kAccumulatedTransformValue_m_kRotate_m_fW = source->m_kRotate_m_fW;
+        self->m_kAccumulatedTransformValue_m_kRotate_m_fX = source->m_kRotate_m_fX;
+        self->m_kAccumulatedTransformValue_m_kRotate_m_fY = source->m_kRotate_m_fY;
+        self->m_kAccumulatedTransformValue_m_kRotate_m_fZ = source->m_kRotate_m_fZ;
     }
 
-    if (source->m_fField1c != sentinel)
-        self->m_fField64 = source->m_fField1c;
+    if (source->m_fScale != sentinel)
+        self->m_kAccumulatedTransformValue_m_fScale = source->m_fScale;
 
     self->m_uField70 = 1;
 }

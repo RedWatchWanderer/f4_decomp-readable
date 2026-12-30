@@ -314,32 +314,32 @@ bool BSShadowDirectionalLight_GetNeedsClipPlanes(const BSShadowDirectionalLight*
 
 // @f4 0x1428cd250
 namespace ns_BSShaderAccumulator_SetDepthPassIndex {
-struct Obj {
+struct BSShaderAccumulator {
     char m_pad_0x0[0x580];
-    int m_value;
+    int uiDepthPassIndex;
 };
 
-void BSShaderAccumulator_SetDepthPassIndex(Obj* self, int v) { self->m_value = v; }
+void BSShaderAccumulator_SetDepthPassIndex(BSShaderAccumulator* self, int v) { self->uiDepthPassIndex = v; }
 }   // namespace ns_BSShaderAccumulator_SetDepthPassIndex
 
 // @f4 0x1428cd260
 namespace ns_NiCullingProcess_SetIgnorePreprocess {
-struct Obj {
+struct NiCullingProcess {
     char m_pad_0x0[0x11e];
-    unsigned char m_value;
+    unsigned char bIgnorePreprocess;
 };
 
-void NiCullingProcess_SetIgnorePreprocess(Obj* self, unsigned char v) { self->m_value = v; }
+void NiCullingProcess_SetIgnorePreprocess(NiCullingProcess* self, unsigned char v) { self->bIgnorePreprocess = v; }
 }   // namespace ns_NiCullingProcess_SetIgnorePreprocess
 
 // @f4 0x1428cd270
 namespace ns_BSCullingProcess_SetRecurseToGeometry {
-struct Obj {
+struct BSCullingProcess {
     char m_pad_0x0[0x198];
-    unsigned char m_value;
+    unsigned char bRecurseToGeometry;
 };
 
-void BSCullingProcess_SetRecurseToGeometry(Obj* self, unsigned char v) { self->m_value = v; }
+void BSCullingProcess_SetRecurseToGeometry(BSCullingProcess* self, unsigned char v) { self->bRecurseToGeometry = v; }
 }   // namespace ns_BSCullingProcess_SetRecurseToGeometry
 
 // @f4 0x1428cd280

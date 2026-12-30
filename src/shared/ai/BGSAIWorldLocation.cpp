@@ -1490,27 +1490,27 @@ void BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(TreeN
 
 // @f4 0x140002410
 namespace ns_BGSSaveGameBuffer_SaveSimpleData_bool {
-class ByteWriter
+class BGSSaveGameBuffer
 {
 public:
     void BGSSaveGameBuffer_SaveSimpleData_bool(uint8_t value);
 
     char pad00[8];
-    uint8_t* data;              // 0x08
-    uint32_t capacity;          // 0x10
-    uint32_t size;              // 0x14
+    uint8_t* Buffer;              // 0x08
+    uint32_t iBufferSize;          // 0x10
+    uint32_t iBufferPosition;              // 0x14
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(ByteWriter* writer, uint32_t newCapacity);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* writer, uint32_t newCapacity);
 
 // Appends one byte, growing the buffer when it is full.
-void ByteWriter::BGSSaveGameBuffer_SaveSimpleData_bool(uint8_t value)
+void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveSimpleData_bool(uint8_t value)
 {
-    uint32_t newSize = size + 1;
-    if (newSize > capacity)
+    uint32_t newSize = iBufferPosition + 1;
+    if (newSize > iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(this, newSize);
-    data[size] = value;
-    size = newSize;
+    Buffer[iBufferPosition] = value;
+    iBufferPosition = newSize;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_bool
 
@@ -1543,26 +1543,26 @@ long** AcquireSleepLock(long** guard, long* lock)
 // @f4 0x140002b00
 namespace ns_BShkbHkxDB_DBTraits_ArgsType_ctor_BGSAIWorldLocation {
 // Slot filled from a shared text body.
-struct TextSlotBody
+struct BSFixedString
 {
-    void* data;   // +0x00
+    void* pData;   // +0x00
 };
 
 // Object whose text slot sits at +0x08.
-struct TextSlotOwner
+struct ArgsType
 {
-    void*       unk00;   // +0x00
-    TextSlotBody text;   // +0x08
+    void*       pLoadedToken;   // +0x00
+    BSFixedString DBDataType;   // +0x08
 };
 
 void* BShkbHkxDBUtils_QhkxDBDataName();
-void BSFixedString_ctor_2(TextSlotBody* slot, void* source);
+void BSFixedString_ctor_2(BSFixedString* slot, void* source);
 
 // Points the object's text slot at the shared body and hands the object back.
-TextSlotOwner* BShkbHkxDB_DBTraits_ArgsType_ctor_BGSAIWorldLocation(TextSlotOwner* self)
+ArgsType* BShkbHkxDB_DBTraits_ArgsType_ctor_BGSAIWorldLocation(ArgsType* self)
 {
-    self->unk00 = 0;
-    BSFixedString_ctor_2(&self->text, BShkbHkxDBUtils_QhkxDBDataName());
+    self->pLoadedToken = 0;
+    BSFixedString_ctor_2(&self->DBDataType, BShkbHkxDBUtils_QhkxDBDataName());
     return self;
 }
 }   // namespace ns_BShkbHkxDB_DBTraits_ArgsType_ctor_BGSAIWorldLocation
@@ -1570,9 +1570,9 @@ TextSlotOwner* BShkbHkxDB_DBTraits_ArgsType_ctor_BGSAIWorldLocation(TextSlotOwne
 // @f4 0x140002b50
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSStaticTriShapeDB_BGSAIWorldLocation {
 // Shared string body: the constructor points this at the interned text.
-struct InternedText
+struct BSFixedString
 {
-    void* data;   // +0x00
+    void* pData;   // +0x00
 };
 
 // Object whose name is the shared text at +0x18.
@@ -1581,10 +1581,10 @@ struct NamedTextOwner
     void*        unk00;   // +0x00
     void*        unk08;   // +0x08
     void*        unk10;   // +0x10
-    InternedText name;    // +0x18
+    BSFixedString name;    // +0x18
 };
 
-void BSFixedString_ctor(InternedText* text, const char* source);
+void BSFixedString_ctor(BSFixedString* text, const char* source);
 
 // Names the object with the given text and hands it back.
 NamedTextOwner* BSResource_EntryDBTraits_CArgs_ctor_BGSAIWorldLocation(NamedTextOwner* self, const char* name)
@@ -1931,20 +1931,20 @@ void BSResource_RHandleType_dtor_BSAnimationDBData(BlockLink* link) {
 // @f4 0x140003060
 namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BShkbHkxDB {
 // Reference slot released by the shared ref-counted release routine.
-struct RefSlot
+struct BSFixedString
 {
-    void* pointer;   // +0x00
+    void* pData;   // +0x00
 };
 
 // Object holding two released slots at +0x08 and +0x10.
 struct RefSlotHolder
 {
     void*   unk00;    // +0x00
-    RefSlot first;    // +0x08
-    RefSlot second;   // +0x10
+    BSFixedString first;    // +0x08
+    BSFixedString second;   // +0x10
 };
 
-void BSFixedString_dtor(RefSlot* slot);
+void BSFixedString_dtor(BSFixedString* slot);
 
 // Releases both held references, the second one in tail position.
 void BSResource_EntryDBTraits_CArgs_dtor_BShkbHkxDB(RefSlotHolder* self)
@@ -3331,13 +3331,13 @@ void* MemoryManager_Instance()
 namespace ns_BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Lock {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct ResourceLock {
+struct BSNonReentrantSpinLock {
     volatile long lockWord;
 
     void BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Lock();
 };
 
-void ResourceLock::BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Lock()
+void BSNonReentrantSpinLock::BSAutoLockDefaultPolicy_BSNonReentrantSpinLock_Lock()
 {
     uint32_t attempts = 0;
     while (_InterlockedCompareExchange(&lockWord, 1, 0) != 0) {

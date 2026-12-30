@@ -10,9 +10,9 @@
 
 // @f4 0x141f63b90
 namespace ns_BSCyclicBlendTransitionGenerator_ctor {
-struct Object;
+struct BSCyclicBlendTransitionGenerator;
 
-struct Object
+struct BSCyclicBlendTransitionGenerator
 {
     void* m0; // +0x0
     char pad8[0x48];
@@ -20,31 +20,31 @@ struct Object
     uint8_t pad51[0x27];
     void* __restrict m78; // +0x78
     uint8_t pad80[0x10];
-    void* m90; // +0x90
-    unsigned int m98; // +0x98
+    void* m_pBlenderGenerator; // +0x90
+    unsigned int m_EventToFreezeBlendValue_m_id; // +0x98
     uint8_t pad9c[0x4];
-    void* ma0; // +0xa0
-    unsigned int ma8; // +0xa8
+    void* m_EventToFreezeBlendValue_m_payload; // +0xa0
+    unsigned int m_EventToCrossBlend_m_id; // +0xa8
     uint8_t padac[0x4];
-    void* mb0; // +0xb0
-    unsigned int mb8; // +0xb8
+    void* m_EventToCrossBlend_m_payload; // +0xb0
+    unsigned int m_TransitionOutEvent_m_id; // +0xb8
     uint8_t padbc[0x4];
-    void* mc0; // +0xc0
-    unsigned int mc8; // +0xc8
+    void* m_TransitionOutEvent_m_payload; // +0xc0
+    unsigned int m_TransitionInEvent_m_id; // +0xc8
     uint8_t padcc[0x4];
-    void* md0; // +0xd0
-    int md8; // +0xd8
-    int mdc; // +0xdc
-    unsigned char me0; // +0xe0
+    void* m_TransitionInEvent_m_payload; // +0xd0
+    int m_fBlendParameter; // +0xd8
+    int m_fTransitionDuration; // +0xdc
+    unsigned char m_eBlendCurve; // +0xe0
     uint8_t pade1[0x7];
-    void* me8; // +0xe8
-    int mf0; // +0xf0
-    unsigned int mf4; // +0xf4
-    void* mf8; // +0xf8
-    int m100; // +0x100
-    unsigned int m104; // +0x104
-    void* m108; // +0x108
-    unsigned char m110; // +0x110
+    void* m_pTransitionBlenderGeneratorsA_m_data; // +0xe8
+    int m_pTransitionBlenderGeneratorsA_m_size; // +0xf0
+    unsigned int m_pTransitionBlenderGeneratorsA_m_capacityAndFlags; // +0xf4
+    void* m_sortedChildren_m_data; // +0xf8
+    int m_sortedChildren_m_size; // +0x100
+    unsigned int m_sortedChildren_m_capacityAndFlags; // +0x104
+    void* m_pTempOutput; // +0x108
+    unsigned char m_currentMode; // +0x110
 };
 
 extern unsigned char hkbGenerator_vftable[];
@@ -52,33 +52,33 @@ extern unsigned char BSCyclicBlendTransitionGenerator_vftable[];
 void hkbGeneratorPartitionInfo_ctor(void*);
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* BSCyclicBlendTransitionGenerator_ctor(Object* apArg1)
+void* BSCyclicBlendTransitionGenerator_ctor(BSCyclicBlendTransitionGenerator* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x10);
     apArg1->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m78 = 0;
     apArg1->m0 = BSCyclicBlendTransitionGenerator_vftable;
-    apArg1->m90 = 0;
-    (&apArg1->m98)[0] = 0xffffffff;
-    apArg1->ma0 = 0;
-    (&apArg1->ma8)[0] = 0xffffffff;
-    apArg1->mb0 = 0;
-    apArg1->mb8 = 0xffffffff;
-    apArg1->mc0 = 0;
-    apArg1->mc8 = 0xffffffff;
-    apArg1->md0 = 0;
-    apArg1->md8 = 0;
-    apArg1->mdc = 0x3e4ccccd;
-    apArg1->me0 = 0;
-    apArg1->me8 = 0;
-    apArg1->mf0 = 0;
-    apArg1->mf4 = 0x80000000;
-    apArg1->mf8 = 0;
-    apArg1->m100 = 0;
-    apArg1->m104 = 0x80000000;
-    (&apArg1->m108)[0] = 0;
-    apArg1->m110 = 0xff;
+    apArg1->m_pBlenderGenerator = 0;
+    (&apArg1->m_EventToFreezeBlendValue_m_id)[0] = 0xffffffff;
+    apArg1->m_EventToFreezeBlendValue_m_payload = 0;
+    (&apArg1->m_EventToCrossBlend_m_id)[0] = 0xffffffff;
+    apArg1->m_EventToCrossBlend_m_payload = 0;
+    apArg1->m_TransitionOutEvent_m_id = 0xffffffff;
+    apArg1->m_TransitionOutEvent_m_payload = 0;
+    apArg1->m_TransitionInEvent_m_id = 0xffffffff;
+    apArg1->m_TransitionInEvent_m_payload = 0;
+    apArg1->m_fBlendParameter = 0;
+    apArg1->m_fTransitionDuration = 0x3e4ccccd;
+    apArg1->m_eBlendCurve = 0;
+    apArg1->m_pTransitionBlenderGeneratorsA_m_data = 0;
+    apArg1->m_pTransitionBlenderGeneratorsA_m_size = 0;
+    apArg1->m_pTransitionBlenderGeneratorsA_m_capacityAndFlags = 0x80000000;
+    apArg1->m_sortedChildren_m_data = 0;
+    apArg1->m_sortedChildren_m_size = 0;
+    apArg1->m_sortedChildren_m_capacityAndFlags = 0x80000000;
+    (&apArg1->m_pTempOutput)[0] = 0;
+    apArg1->m_currentMode = 0xff;
     return apArg1;
 }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_ctor
@@ -433,16 +433,16 @@ struct BlenderGenerator;
 extern BehaviorAllocator hkContainerHeapAllocator_s_alloc;
 void hkMapBase_insert_uint64(EventIdMap* events, BehaviorAllocator* allocator, intptr_t eventId, size_t value);
 
-struct BehaviorEvent
+struct hkbEventProperty
 {
-    int32_t id;
-    EventPayload* payload;
+    int32_t m_id;
+    EventPayload* m_payload;
 
     void Collect(EventIdMap* events) const
     {
-        if (id >= 0)
+        if (m_id >= 0)
         {
-            hkMapBase_insert_uint64(events, &hkContainerHeapAllocator_s_alloc, id, 1);
+            hkMapBase_insert_uint64(events, &hkContainerHeapAllocator_s_alloc, m_id, 1);
         }
     }
 };
@@ -477,7 +477,7 @@ struct BehaviorGenerator : BehaviorNode
 struct BSCyclicBlendTransitionGenerator : BehaviorGenerator
 {
     BlenderGenerator* blender;
-    BehaviorEvent events[4];
+    hkbEventProperty events[4];
 
     void getActiveEvents(EventIdMap* usedEvents) const;
 };
@@ -524,53 +524,53 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-struct SubObj {
+struct hkbGeneratorSyncInfo {
     uint64_t unk00[15];
     void* unk78;
     uint64_t unk80;
-    uint32_t unk88;
+    uint32_t m_playbackSpeed;
     uint16_t unk8c;
-    uint8_t flag8e;
+    uint8_t m_isMirrored;
 };
 
-struct ArgVtbl {
+struct hkbCharacter {
     void* fn[16];
-    void* fn80;
+    void* m_behaviorGraph;
 };
 
-struct Arg2 {
-    ArgVtbl* vtbl;
-    void* cached;
+struct hkbContext {
+    hkbCharacter* m_character;
+    void* m_rootBehavior;
 };
 
-struct Host {
+struct BSCyclicBlendTransitionGenerator {
     uint64_t unk00[15];
-    SubObj* obj78;
+    hkbGeneratorSyncInfo* m_syncInfo;
     uint64_t unk80[2];
-    void* unk90;
+    void* m_pBlenderGenerator;
 };
 
-extern "C" SubObj* hkbBehaviorGraph_getNodeClone(void* a, void* b);
-extern "C" SubObj* hkbGeneratorSyncInfo_ctor(void* mem);
-extern "C" void hkString_memCpy(SubObj* dst, void* src, uint32_t sz);
-extern "C" void hkbGenerator_updateSync(Host* self);
+extern "C" hkbGeneratorSyncInfo* hkbBehaviorGraph_getNodeClone(void* a, void* b);
+extern "C" hkbGeneratorSyncInfo* hkbGeneratorSyncInfo_ctor(void* mem);
+extern "C" void hkString_memCpy(hkbGeneratorSyncInfo* dst, void* src, uint32_t sz);
+extern "C" void hkbGenerator_updateSync(BSCyclicBlendTransitionGenerator* self);
 
-void BSCyclicBlendTransitionGenerator_updateSync(Host* self, Arg2* arContext) {
-    void* p90 = self->unk90;
+void BSCyclicBlendTransitionGenerator_updateSync(BSCyclicBlendTransitionGenerator* self, hkbContext* arContext) {
+    void* p90 = self->m_pBlenderGenerator;
     if (p90) {
-        void* key = arContext->cached;
+        void* key = arContext->m_rootBehavior;
         if (!key) {
-            key = arContext->vtbl->fn80;
+            key = arContext->m_character->m_behaviorGraph;
         }
         void* src = hkbBehaviorGraph_getNodeClone(key, p90)->unk78;
-        if (!self->obj78) {
+        if (!self->m_syncInfo) {
             hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mem = r->m_heap->blockAlloc(0xa8);
-            self->obj78 = mem ? hkbGeneratorSyncInfo_ctor(mem) : 0;
+            self->m_syncInfo = mem ? hkbGeneratorSyncInfo_ctor(mem) : 0;
         }
-        SubObj* dst = self->obj78;
+        hkbGeneratorSyncInfo* dst = self->m_syncInfo;
         hkString_memCpy(dst, src, 0xa8);
-        dst->flag8e = 0;
+        dst->m_isMirrored = 0;
     } else {
         hkbGenerator_updateSync(self);
     }
@@ -581,12 +581,12 @@ void BSCyclicBlendTransitionGenerator_updateSync(Host* self, Arg2* arContext) {
 namespace ns_BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate {
 extern "C" void* hkbBehaviorGraph_getNodeClone(void* self, void* arg);
 
-struct Obj {
+struct hkbGenerator {
     uint8_t unk00[0x43];
-    uint8_t unk43;
+    uint8_t m_type;
 };
 
-extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(void* self, void* arContext, Obj* apGenerator)
+extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(void* self, void* arContext, hkbGenerator* apGenerator)
 {
     void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arContext) + 8);
     if (rcx == nullptr) {
@@ -599,7 +599,7 @@ extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(v
     if (apGenerator == nullptr) {
         goto fail;
     }
-    if (apGenerator->unk43 != 3) {
+    if (apGenerator->m_type != 3) {
         goto fail;
     }
     {
@@ -616,12 +616,12 @@ fail:
 
 // @f4 0x141f647d0
 namespace ns_BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren {
-struct Obj {
+struct BSCyclicBlendTransitionGenerator {
     char m_pad_0x0[0x90];
-    void* m_value;
+    void* m_pBlenderGenerator;
 };
 
-bool BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren(Obj* self) { return self->m_value != 0; }
+bool BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren(BSCyclicBlendTransitionGenerator* self) { return self->m_pBlenderGenerator != 0; }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren
 
 // @f4 0x141f64b60
@@ -657,8 +657,8 @@ struct Ref {virtual void Delete(unsigned);virtual void v1();virtual void v2();vi
 inline void Reset(Ref*& p){if(p)p->Drop();p=0;}
 struct Pool {virtual void v0();virtual void v1();virtual void Free(void*,unsigned);};struct TLS {void* fields[11];Pool* pool;};
 inline void PoolFree(void* p,unsigned bytes){((TLS*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->pool->Free(p,bytes);}
-struct Object{char fields0[0xa0];Ref* pa0;void* pa8;Ref* pb0;void* pb8;Ref* pc0;void* pc8;Ref* pd0;void* pd8;void* pe0;Array ae8,af8;void hkbGenerator_dtor();void BSCyclicBlendTransitionGenerator_dtor();};
-void Object::BSCyclicBlendTransitionGenerator_dtor(){af8.Clear(2);ae8.Clear(8);Reset(pd0);Reset(pc0);Reset(pb0);Reset(pa0);hkbGenerator_dtor();}
+struct BSCyclicBlendTransitionGenerator{char fields0[0xa0];Ref* pa0;void* pa8;Ref* pb0;void* pb8;Ref* pc0;void* pc8;Ref* pd0;void* pd8;void* pe0;Array ae8,af8;void hkbGenerator_dtor();void BSCyclicBlendTransitionGenerator_dtor();};
+void BSCyclicBlendTransitionGenerator::BSCyclicBlendTransitionGenerator_dtor(){af8.Clear(2);ae8.Clear(8);Reset(pd0);Reset(pc0);Reset(pb0);Reset(pa0);hkbGenerator_dtor();}
 }   // namespace ns_BSCyclicBlendTransitionGenerator_dtor
 
 // @f4 0x141f64db0
@@ -766,7 +766,7 @@ BSCyclicBlendTransitionGenerator* BSCyclicBlendTransitionGenerator::Reset(unsign
 // @f4 0x141f64ec0
 namespace ns_hkArrayBase_hkbBlenderGenerator_clearAndDeallocate {
 typedef void* Element;
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -777,10 +777,10 @@ struct Array {
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hkbBlenderGenerator_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hkbBlenderGenerator_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkbBlenderGenerator_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hkbBlenderGenerator_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
         allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));

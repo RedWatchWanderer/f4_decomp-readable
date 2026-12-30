@@ -168,15 +168,15 @@ extern char BSTSingletonSDMOpStaticBuffer_BSInputEnableManager_QBuffer_cBuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern char BSTSingletonSDMOpStaticBuffer_ControlMap_QBuffer_cBuffer;
 
-struct GameMain_FUN {
+struct Main {
     char unk00[0x28];
-    bool running;
+    bool bOnIdle;
     char unk29[0x40 - 0x29];
-    int unk40;
+    int iThreadID;
     char unk44[0x1c8 - 0x44];
-    void* unk1c8;
+    void* pPageCache;
 };
-extern GameMain_FUN* appMain;
+extern Main* appMain;
 extern void* hInst;
 extern int uESMPageCacheMaxPageCount_uValue_str;
 extern char BSGraphics_gRenderer;
@@ -211,11 +211,11 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;
 extern bool bSkipStreamInstall_uValue_str;
 
-struct Renderer_FUN {
+struct MoviePlayer {
     char unk00[0x51];
-    bool unk51;
+    bool StreamingInstallComplete;
 };
-extern Renderer_FUN* pMoviePlayer;
+extern MoviePlayer* pMoviePlayer;
 extern bool Main_bGameDataLoaded;
 extern float real_bf800000;
 extern const char* sStartingConsoleCommand_uValue_str;
@@ -236,11 +236,11 @@ struct Input_FUN {
     virtual void Enable(bool flag);
 };
 
-struct Settings_FUN {
+struct BSSystemUtility {
     char unk00[0x98];
-    void* unk98;
+    void* pEventNotificationCallback;
     char unkA0[0xb0 - 0xa0];
-    int unkB0;
+    int MainThreadID;
 };
 
 struct Hook8_FUN {
@@ -274,8 +274,8 @@ void GameMovementAgentSaveLoadCompatibility_InitSDM();
 void BSRandom_Init(__int64 t);
 void NiStaticDataManager_Init(int a);
 void HavokSystem_Init();
-Settings_FUN* BSSystemUtility_QInstance();
-void BSSystemUtility_Initialize(Settings_FUN* s, void* a, void* b, void* c, bool d, bool e, void* f, void* g);
+BSSystemUtility* BSSystemUtility_QInstance();
+void BSSystemUtility_Initialize(BSSystemUtility* s, void* a, void* b, void* c, bool d, bool e, void* f, void* g);
 void SettingT_RegSettingCollection_InitCollection();
 void SettingCollection_Setting_ReadSettingsFromFile(void* p, const char* key);
 void SettingT_INISettingCollection_InitCollection();
@@ -336,7 +336,7 @@ void Rumble_InitSDM();
 void Rumble_SetRumble(bool a);
 void* BSInputEnableManager_ctor(void* p, bool a);
 void* ControlMap_ctor(void* p);
-GameMain_FUN* Main_ctor(void* p, void* a, void* b);
+Main* Main_ctor(void* p, void* a, void* b);
 void HavokSystem_HavokStackFunc();
 void BSJobs_SetCallback(void (*f)());
 void ThreadEntryFunc();
@@ -351,7 +351,7 @@ void* TESPageCache_ctor(void* p, int a);
 void BSGraphics_Renderer_Lock(void* p);
 void ShaderTimer();
 void ShaderGarbageCollectorAdd();
-void Main_InitSceneGraph(GameMain_FUN* m);
+void Main_InitSceneGraph(Main* m);
 void Main_Init_UI_Systems();
 void* BSThreadStagesManager_ctor(void* p, int a);
 void JobListManager_Init();
@@ -359,7 +359,7 @@ void BSDynamicObjectQueryManager_InitSDM();
 void BSDynamicObjectQueryManager_SetEnabled(bool a);
 void BSMTAManager_InitSDM();
 void BSMTAManager_SetEnabled(bool a);
-void Main_SetActive(GameMain_FUN* m, bool a);
+void Main_SetActive(Main* m, bool a);
 void TES_ShowLoadingMenu(void* p, void* a, void* b, bool c);
 void nsButtonBarMenu_ShowMenu();
 void BSGraphics_Renderer_Unlock(void* p);
@@ -378,7 +378,7 @@ void InitGameDataThread_Start();
 void MainMenu_OpenMainMenu(bool a);
 void StreamingInstallMenu_OpenStreamingInstallMenu();
 void TES_HideLoadingMenu(void* p, void* a, void* b, float c, bool d);
-void MoviePlayer_WaitForSequenceToEnd(Renderer_FUN* r);
+void MoviePlayer_WaitForSequenceToEnd(MoviePlayer* r);
 void NVFlex_Initialize();
 void Console_ExecuteCommand();
 
@@ -533,7 +533,7 @@ bool Main_StartUp()
     BSSoundHandle_pfnAddMovingSoundCallback = BSFadeNode_AddMovingSoundCallback;
     RegisterBethesdaSceneObjectFactories();
     NiSearchPath_spSearchPathCreateCallback = BSSearchPath_GetBSSearchPath;
-    BSSystemUtility_QInstance()->unk98 = SystemUtilityEventNotificationCallback;
+    BSSystemUtility_QInstance()->pEventNotificationCallback = SystemUtilityEventNotificationCallback;
     BSSystemUtility_QInstance();
     BSSaveDataSystemUtility_QInstance()->unk08 = SystemUtilitySaveDataEventCallback;
     BSSystemUtility_QInstance();
@@ -599,8 +599,8 @@ bool Main_StartUp()
     BSProceduralLightningController_InitSDM(&Main_lambda_ae04aed5_helper_func_cdecl, Main_lambda_499c699e_helper_func_cdecl);
     SendState(0);
 
-    int value = appMain->unk40;
-    BSSystemUtility_QInstance()->unkB0 = value;
+    int value = appMain->iThreadID;
+    BSSystemUtility_QInstance()->MainThreadID = value;
     BSSystemUtility_QInstance();
     if (uESMPageCacheMaxPageCount_uValue_str) {
         mem = HeapAlloc_FUN(8);
@@ -610,7 +610,7 @@ bool Main_StartUp()
         } else {
             obj = 0;
         }
-        appMain->unk1c8 = obj;
+        appMain->pPageCache = obj;
     }
     BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
     BSFadeNode_fActorAlphaFadeSeconds = fActorAlphaFadeSeconds_uValue_str;
@@ -673,11 +673,11 @@ bool Main_StartUp()
             }
         }
     }
-    appMain->running = true;
+    appMain->bOnIdle = true;
     bool windowed = bSkipStreamInstall_uValue_str;
     BSGameStreamUtility_QInstance()->Setup(windowed, 0, 0, 0, 0, false, false);
     bool ready = BSGameStreamUtility_QInstance()->IsReady();
-    pMoviePlayer->unk51 = ready;
+    pMoviePlayer->StreamingInstallComplete = ready;
     if (!Main_bGameDataLoaded && ready) {
         InitGameDataThread_Start();
     }
@@ -789,7 +789,7 @@ struct EngineGlobals {
 
 
 
-struct Manager {
+struct BSSceneGraph {
     uint8_t unknown00[0x140];
     NiPointer<NiCamera> unk140;
 };
@@ -813,7 +813,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern uint8_t BSGraphics_gRenderTargetManager;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuControls;
 extern Provider* pPlayer_2;
-extern NiPointer<Manager> Main_spWorldRoot;
+extern NiPointer<BSSceneGraph> Main_spWorldRoot;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern FloatTriple NiPoint3_ZERO;
 extern float NiTransform_PlayerAdjust;
@@ -878,7 +878,7 @@ bool MenuControls_IsMultiScreenshotQueued(void* manager);
 void SettingHandlerMap_SettingUpdated(void* path);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 void BSThreadStagesManager_SetThreadStage(uint32_t stage);
-void BSSceneGraph_SetCameraScene(Manager* manager);
+void BSSceneGraph_SetCameraScene(BSSceneGraph* manager);
 void BSGraphics_Renderer_End(void* renderer);
 
 // src: PC_PDB_2019 0x140d38700
@@ -988,14 +988,14 @@ void Main::Swap()
 
 // @f4 0x140d38af0
 namespace ns_Main_PostSwapProcess {
-struct Object;
+struct Main;
 
-struct Object
+struct Main
 {
 	char pad00[0x2a];
-	unsigned char u2a;
+	unsigned char bFreezeTime;
 	char pad2b[0x1a5];
-	unsigned char u1d0;
+	unsigned char bInMenuMode;
 };
 
 extern float appTimer_fDelta;
@@ -1003,11 +1003,11 @@ void EyeTrackingService_UpdateEyeTracking(float);
 unsigned __int64 PendingHeadTrackQueue_Update(float);
 void NonMorphFaceManagement_Update(float);
 
-void Main_PostSwapProcess(Object* apThis)
+void Main_PostSwapProcess(Main* apThis)
 {
-	if (!apThis->u1d0)
+	if (!apThis->bInMenuMode)
 	{
-	if (!apThis->u2a)
+	if (!apThis->bFreezeTime)
 	{
 	float v0 = appTimer_fDelta;
 	EyeTrackingService_UpdateEyeTracking(v0);
@@ -1085,10 +1085,10 @@ struct Main
 };
 extern Main* appMain;
 
-struct Cell
+struct TESObjectCELL
 {
     uint8_t  unk00[0x14];
-    uint32_t formID;             // +0x14
+    uint32_t iFormID;             // +0x14
     uint8_t  unk18[0x28];
     uint8_t  cellFlags;          // +0x40
 };
@@ -1097,12 +1097,12 @@ struct Player
 {
     void**  vtbl;
     uint8_t unk08[0xb0];
-    Cell*   parentCell;          // +0xb8
+    TESObjectCELL*   parentCell;          // +0xb8
     uint8_t unkC0[0x10];
     float   position[3];         // +0xd0
 };
 extern Player* pPlayer_2;
-extern Cell* plastchecked;
+extern TESObjectCELL* plastchecked;
 
 struct RenderCamera
 {
@@ -1214,7 +1214,7 @@ bool Actor_IsOnFlyingMount(Player* player);
 void TES_ShowLoadingMenu(TES* tes, int a, bool b, bool c);
 void IOManager_LoadQueuedPriority(IOManager* a, int b);
 void TES_HideLoadingMenu(TES* tes, int a, int b, float c, bool d);
-bool TESObjectCELL_HasLoadedCombinedObjects(Cell* cell);
+bool TESObjectCELL_HasLoadedCombinedObjects(TESObjectCELL* cell);
 bool BSPreCulledObjects_QTempDisabled();
 bool BSPrecomputedVisibility_MultiCellVisibilityData_IsCellVisibilityActive(void* a, uint32_t id);
 void BGSDynamicPersistenceManager_DemoteQueuedActors(void* a);
@@ -1344,10 +1344,10 @@ void Main::OnIdle()
             }
             else
             {
-                Cell* cell = pPlayer_2->parentCell;
+                TESObjectCELL* cell = pPlayer_2->parentCell;
                 if (cell && cell != plastchecked && !(cell->cellFlags & 1))
                 {
-                    if (!TESObjectCELL_HasLoadedCombinedObjects(cell) || (!BSPreCulledObjects_QTempDisabled() && !BSPrecomputedVisibility_MultiCellVisibilityData_IsCellVisibilityActive(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, cell->formID)))
+                    if (!TESObjectCELL_HasLoadedCombinedObjects(cell) || (!BSPreCulledObjects_QTempDisabled() && !BSPrecomputedVisibility_MultiCellVisibilityData_IsCellVisibilityActive(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, cell->iFormID)))
                     {
                         bwaitingonfreezeframe = true;
                         bFreezeFrameForced = true;
@@ -2041,19 +2041,19 @@ extern "C" bool Main_GetCanLoad()
 
 // @f4 0x140d3c5a0
 namespace ns_Main_SetActive {
-struct DebugOutput {
+struct Main {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t sortedVisibleHighActorsA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
-    uint8_t unk25;
-    uint8_t unk26;
-    uint8_t enabled;
+    uint32_t uiLocalMapRenderDelay;
+    uint8_t bQuitGame;
+    uint8_t bResetGame;
+    uint8_t bFullReset;
+    uint8_t bGameActive;
 };
 
-struct DebugHolder {
+struct BSInputDeviceManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -2061,19 +2061,19 @@ struct DebugHolder {
     uint64_t unk20;
     uint64_t unk28;
     uint32_t unk30;
-    uint8_t unk34;
-    uint8_t flag35;
+    uint8_t bValueQueued;
+    uint8_t bPollingEnabled;
 };
 
 extern uint8_t bAlwaysActive_uValue_str;
 extern uint8_t bPauseOnAltTab_uValue_str;
-extern DebugHolder* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuControls;
 extern uint64_t appTimer;
 extern uint64_t BSTimer_uiFrequency;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
-void BSInputDeviceManager_ClearInputState(DebugHolder* holder);
+void BSInputDeviceManager_ClearInputState(BSInputDeviceManager* holder);
 void Rumble_PauseRumble();
 void MenuControls_ForceResumeGame(void* context);
 void MenuControls_ForcePauseGame(void* context);
@@ -2084,12 +2084,12 @@ void BSTimer_Disable(uint64_t* counter);
 void PlayerControls_ForceReleaseHeldStateHandlers(void* target);
 void PlayerControls_SetupHeldStatesForForceRelease(void* target);
 
-void Main_SetActive(DebugOutput* output, uint8_t value)
+void Main_SetActive(Main* output, uint8_t value)
 {
     uint8_t enable = bAlwaysActive_uValue_str != 0 ? 1 : value;
 
     if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager != 0) {
-        BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->flag35 = enable;
+        BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->bPollingEnabled = enable;
         BSInputDeviceManager_ClearInputState(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
     }
     Rumble_PauseRumble();
@@ -2114,7 +2114,7 @@ void Main_SetActive(DebugOutput* output, uint8_t value)
         BSTimer_Disable(&appTimer);
     }
 
-    output->enabled = enable;
+    output->bGameActive = enable;
 }
 }   // namespace ns_Main_SetActive
 
@@ -2337,22 +2337,22 @@ struct Functor {
     void* m_o8;
 };
 
-struct RefObj {
+struct TESObjectREFR {
     uint8_t m_o0[0x28];
-    long m_o28;
+    long m_uiRefCount;
 };
 
-void __fastcall Main_AddLoadedComplexSceneObject(RefObj* pItem) {
+void __fastcall Main_AddLoadedComplexSceneObject(TESObjectREFR* pItem) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = &ComplexWatchRefsA;
     uint32_t idx = BSTArrayBase_AddUninitialized(&ComplexWatchRefsA_iSize, &functor, ComplexWatchRefsA_iAllocSize, 8);
     if (idx != 0xFFFFFFFF) {
-        RefObj** pDst = (RefObj**)ComplexWatchRefsA + idx;
+        TESObjectREFR** pDst = (TESObjectREFR**)ComplexWatchRefsA + idx;
         if (pDst) {
             *pDst = pItem;
             if (pItem) {
-                _InterlockedIncrement(&pItem->m_o28);
+                _InterlockedIncrement(&pItem->m_uiRefCount);
             }
         }
     }
@@ -2365,10 +2365,10 @@ namespace ns_Main_UpdateComplexCount {
 // src: public symbol name, PC_PDB_2019 0x140d3c920
 // Main::UpdateComplexCount
 
-struct WatchData
+struct TESObjectCELL
 {
     uint8_t pad[0x44];
-    uint8_t ucType;     // 44
+    uint8_t cCellState;     // 44
 };
 
 class TESObjectREFR
@@ -2517,7 +2517,7 @@ public:
     virtual void* Unk140();     // 140
 
     uint8_t pad08[0xb8 - 0x08];
-    WatchData* pData;     // b8
+    TESObjectCELL* pData;     // b8
     uint8_t padC0[0x10a - 0xc0];
     uint8_t ucFlag;                 // 10a
 };
@@ -2571,7 +2571,7 @@ void LocalMain::Main_UpdateComplexCount()
         TESObjectREFR* pRef = iter->m_pObject;
         if (pRef && (pRef->Unk140() || iter->m_pObject->ucFlag == 1) && iter->m_pObject->pData)
         {
-            if (iter->m_pObject->pData->ucType == 8)
+            if (iter->m_pObject->pData->cCellState == 8)
                 ++Main_iSceneIsComplex;
             ++iter;
         }

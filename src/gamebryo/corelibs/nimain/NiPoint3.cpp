@@ -97,30 +97,30 @@ void NiPoint3::TransformPoint(const NiTransform& aTran, NiPoint3& aTransformedPo
 
 // @f4 0x141b8f960
 namespace ns_NiPoint3_LoadBinary {
-struct Stream {
+struct NiBinaryStream {
     void** vtable;
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 
-struct Context {
+struct NiStream {
     uint8_t unk00[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
-extern "C" uint64_t NiPoint3_LoadBinary(Writer* self, Context* ctx)
+extern "C" uint64_t NiPoint3_LoadBinary(Writer* self, NiStream* ctx)
 {
-    Stream* stream = ctx->stream;
-    uint64_t n = reinterpret_cast<uint64_t(*)(Stream*, void*, uint32_t)>(stream->vtable[5])(stream, self, 4);
-    stream->unk08 += n;
+    NiBinaryStream* stream = ctx->m_pkIstr;
+    uint64_t n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, void*, uint32_t)>(stream->vtable[5])(stream, self, 4);
+    stream->m_uiAbsoluteCurrentPos += n;
 
-    stream = ctx->stream;
-    n = reinterpret_cast<uint64_t(*)(Stream*, void*, uint32_t)>(stream->vtable[5])(stream, reinterpret_cast<uint8_t*>(self) + 4, 4);
-    stream->unk08 += n;
+    stream = ctx->m_pkIstr;
+    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, void*, uint32_t)>(stream->vtable[5])(stream, reinterpret_cast<uint8_t*>(self) + 4, 4);
+    stream->m_uiAbsoluteCurrentPos += n;
 
-    stream = ctx->stream;
-    n = reinterpret_cast<uint64_t(*)(Stream*, void*, uint32_t)>(stream->vtable[5])(stream, reinterpret_cast<uint8_t*>(self) + 8, 4);
-    stream->unk08 += n;
+    stream = ctx->m_pkIstr;
+    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, void*, uint32_t)>(stream->vtable[5])(stream, reinterpret_cast<uint8_t*>(self) + 8, 4);
+    stream->m_uiAbsoluteCurrentPos += n;
     return n;
 }
 }   // namespace ns_NiPoint3_LoadBinary

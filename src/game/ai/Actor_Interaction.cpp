@@ -469,17 +469,17 @@ struct Condition {
     virtual bool Evaluate(void* subject, void* extra);
 };
 
-struct Ref {
+struct Actor {
     char pad[0x50];
     Condition condition;
 };
 
 
-bool Actor_IsBeingRidden(Ref* ref);
+bool Actor_IsBeingRidden(Actor* ref);
 void* InteractionUtils_GetPassengerMountKeyword();
-bool PassengerInteraction_SeatIsAvailable(Handler* handler, Ref* ref, int flags);
+bool PassengerInteraction_SeatIsAvailable(Handler* handler, Actor* ref, int flags);
 
-bool Actor_SeatAvailableOnMount(Handler* handler, Ref* ref)
+bool Actor_SeatAvailableOnMount(Handler* handler, Actor* ref)
 {
     if (Actor_IsBeingRidden(ref)) {
         void* subject = InteractionUtils_GetPassengerMountKeyword();
@@ -509,18 +509,18 @@ struct Capture {
     bool* resultp;
 };
 
-struct Owner {
+struct Actor {
     char pad00[0x50];
     Provider provider;    // 0x50
 
     bool Actor_IsSeatOccupied(void* arg);
 };
 
-void* InteractionUtils_GetPassengerMountKeyword(Owner* self);
-Node* PassengerInteraction_GetInteractionExtra(Owner* self);
+void* InteractionUtils_GetPassengerMountKeyword(Actor* self);
+Node* PassengerInteraction_GetInteractionExtra(Actor* self);
 void BSTArray_ForEach_lambda_7d285814(void* list, Capture** fn);
 
-bool Owner::Actor_IsSeatOccupied(void* arg) {
+bool Actor::Actor_IsSeatOccupied(void* arg) {
     bool result = false;
     if (arg) {
         void* key = InteractionUtils_GetPassengerMountKeyword(this);
@@ -843,7 +843,7 @@ public:
 extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 
 // src: reasoned name. The object whose part at +0x18 is worked on under the lock.
-struct LockedPartOwner {
+struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
 };
@@ -852,7 +852,7 @@ void BSTArray_ForEach_lambda_7d285814(void* part, void* argument) throw();  // t
 
 // src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_7d285814(LockedPartOwner* owner, void* argument)
+void ExtraInteraction_ForEach_lambda_7d285814(ExtraInteraction* owner, void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
     BSTArray_ForEach_lambda_7d285814(owner->part, argument);

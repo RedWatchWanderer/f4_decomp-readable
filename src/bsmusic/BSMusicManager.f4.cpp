@@ -221,13 +221,13 @@ extern BSSpinLock MusicLock;
 extern Unknown_MusicArray MusicQueue;
 
 // The music manager's event sink.  src: PC_PDB_2019 (anonymous namespace)::MusicEventSink
-class Unknown {
+class MusicEventSink {
 public:
     BSEventNotifyControl MusicEventSink_ProcessEvent(const BSMusicEvent& aEvt, BSTEventSource<BSMusicEvent>* apSource);
 };
 
 // Adds, removes, pauses or resumes music types as the events ask.  src: PC_PDB_2019 0x142487220
-BSEventNotifyControl Unknown::MusicEventSink_ProcessEvent(const BSMusicEvent& aEvt, BSTEventSource<BSMusicEvent>* apSource)
+BSEventNotifyControl MusicEventSink::MusicEventSink_ProcessEvent(const BSMusicEvent& aEvt, BSTEventSource<BSMusicEvent>* apSource)
 {
     BSEventNotifyControl result = BSEventNotifyControl_Continue;
     Unknown_ContextScope context(0x31);

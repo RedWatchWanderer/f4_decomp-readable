@@ -6,14 +6,14 @@
 
 // @f4 0x140658b80
 namespace ns_SkyObject_ctor {
-struct Object
+struct SkyObject
 {
 	void** pVtable;
 	volatile unsigned __int64 u8;
 };
 extern void* SkyObject_vftable[];
 
-Object* SkyObject_ctor(Object* apThis)
+SkyObject* SkyObject_ctor(SkyObject* apThis)
 {
 	apThis->pVtable = SkyObject_vftable;
 	apThis->u8 = 0;
@@ -75,15 +75,15 @@ void* SkyObject_GetRoot(UnkObject* self) {
 
 // @f4 0x140658c10
 namespace ns_SkyObject_InitSkyObj {
-struct Object;
+struct SkyObject;
 struct Object2;
-struct Object3;
+struct NiNode;
 struct Object4;
 
-struct Object
+struct SkyObject
 {
     uint8_t pad0[0x8];
-    Object3* m8; // +0x8
+    NiNode* m8; // +0x8
 };
 
 struct Object2
@@ -92,13 +92,13 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct NiNode
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0xfc];
-    __int64 m108; // +0x108
+    __int64 m_uFlags; // +0x108
 };
 
 struct Object4
@@ -171,7 +171,7 @@ void* MemoryManager_Allocate(void*, int, int, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 Object2* NiNode_ctor(void*, int);
 
-void SkyObject_InitSkyObj(Object* apArg1, Object4* apArg2)
+void SkyObject_InitSkyObj(SkyObject* apArg1, Object4* apArg2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -186,25 +186,25 @@ void SkyObject_InitSkyObj(Object* apArg1, Object4* apArg2)
     }
     if ((void*)apArg1->m8 != (void*)value4)
     {
-        Object3* value6 = apArg1->m8;
+        NiNode* value6 = apArg1->m8;
         if (value4 != 0)
         {
             void* value5 = apArg1->m8;
             _InterlockedIncrement((long*)&value4->m8);
-            value6 = (Object3*)value5;
+            value6 = (NiNode*)value5;
         }
-        apArg1->m8 = (Object3*)value4;
+        apArg1->m8 = (NiNode*)value4;
         if (value6 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value6->m8);
+            long count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
             if (count0 == 0)
             {
                 value6->vf1();
             }
         }
     }
-    apArg1->m8->m108 |= 2;
-    apArg1->m8->m108 |= 0x20;
+    apArg1->m8->m_uFlags |= 2;
+    apArg1->m8->m_uFlags |= 0x20;
     if (apArg2 != 0)
     {
         apArg2->vf58(apArg1->m8, 1);
@@ -258,12 +258,12 @@ extern "C" const void* const SkyObject_vftable[];
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint64_t MemoryManager_Instance_cbuffer;
 
-struct RefCountedHandle
+struct NiNode
 {
     virtual void unk00();
     virtual void unk08();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
@@ -274,7 +274,7 @@ class SkyObject
 {
 public:
     const void* const* vtable;
-    RefCountedHandle* spRoot_m_pObject;
+    NiNode* spRoot_m_pObject;
 
     void* SkyObject_scalar_deleting_dtor(uint32_t flags);
 };
@@ -283,17 +283,17 @@ void* SkyObject::SkyObject_scalar_deleting_dtor(uint32_t flags)
 {
     vtable = SkyObject_vftable;
 
-    RefCountedHandle* old = spRoot_m_pObject;
+    NiNode* old = spRoot_m_pObject;
     if (old) {
         spRoot_m_pObject = 0;
-        long count0 = _InterlockedDecrement(&old->refCount);
+        long count0 = _InterlockedDecrement(&old->m_uiRefCount);
         if (count0 == 0)
             old->unk08();
     }
 
-    RefCountedHandle* current = spRoot_m_pObject;
+    NiNode* current = spRoot_m_pObject;
     if (current) {
-        if (_InterlockedDecrement(&current->refCount) == 0)
+        if (_InterlockedDecrement(&current->m_uiRefCount) == 0)
             current->unk08();
     }
 

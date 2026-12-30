@@ -72,21 +72,21 @@ NiObject* NiPSysBoundUpdateModifier_CreateClone(NiPSysBoundUpdateModifier* self,
 
 // @f4 0x141c6b630
 namespace ns_NiPSysBoundUpdateModifier_CopyMembers {
-struct Object;
+struct NiPSysBoundUpdateModifier;
 
-struct Object
+struct NiPSysBoundUpdateModifier
 {
 	char pad00[0x30];
-	unsigned short u30;
+	unsigned short m_sUpdateSkip;
 };
 
 void NiPSysModifier_CopyMembers();
 void NiPSysBoundUpdateModifier_SetUpdateSkip(unsigned __int64, unsigned int);
 
-void NiPSysBoundUpdateModifier_CopyMembers(Object* apThis, unsigned __int64 auiArg1)
+void NiPSysBoundUpdateModifier_CopyMembers(NiPSysBoundUpdateModifier* apThis, unsigned __int64 auiArg1)
 {
 	NiPSysModifier_CopyMembers();
-	NiPSysBoundUpdateModifier_SetUpdateSkip(auiArg1, apThis->u30);
+	NiPSysBoundUpdateModifier_SetUpdateSkip(auiArg1, apThis->m_sUpdateSkip);
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_CopyMembers
 
@@ -403,23 +403,23 @@ void NiPSysBoundUpdateModifier::SetSystemPointer(NiParticleSystem* system)
 
 // @f4 0x141c6be20
 namespace ns_NiPSysBoundUpdateModifier_ctor {
-struct Object
+struct NiPSysBoundUpdateModifier
 {
 	void** pVtable;
 	char pad08[0x28];
 	unsigned int u30;
 	char pad34[0x4];
-	unsigned __int64 u38;
+	unsigned __int64 m_pkSkipBounds;
 };
 extern void* NiPSysBoundUpdateModifier_vftable[];
-void NiPSysModifier_ctor(Object* apThis);
+void NiPSysModifier_ctor(NiPSysBoundUpdateModifier* apThis);
 
-Object* NiPSysBoundUpdateModifier_ctor(Object* apThis)
+NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier_ctor(NiPSysBoundUpdateModifier* apThis)
 {
 	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = NiPSysBoundUpdateModifier_vftable;
 	apThis->u30 = 0;
-	apThis->u38 = 0;
+	apThis->m_pkSkipBounds = 0;
 	return apThis;
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_ctor

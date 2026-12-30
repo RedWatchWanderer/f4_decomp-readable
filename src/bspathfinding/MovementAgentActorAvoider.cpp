@@ -29,13 +29,13 @@
 
 // @f4 0x142543b50
 namespace ns_IMovementQueryActorAvoidance_dtor {
-struct Obj {
+struct IMovementQueryActorAvoidance {
     void* m_value;
 };
 
 extern "C" char IMovementQueryActorAvoidance_vftable;
-extern "C" void IMovementInterface_dtor(Obj*);
-void IMovementQueryActorAvoidance_dtor(Obj* self) { self->m_value = &IMovementQueryActorAvoidance_vftable; IMovementInterface_dtor(self); }
+extern "C" void IMovementInterface_dtor(IMovementQueryActorAvoidance*);
+void IMovementQueryActorAvoidance_dtor(IMovementQueryActorAvoidance* self) { self->m_value = &IMovementQueryActorAvoidance_vftable; IMovementInterface_dtor(self); }
 }   // namespace ns_IMovementQueryActorAvoidance_dtor
 
 // @f4 0x142543d00
@@ -66,17 +66,17 @@ class MovementAgentActorAvoider;
 
 extern const void* IMovementQueryActorAvoidance_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Find(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementAgentActorAvoider's vtable); the function's name is not known. Keeps the registry it is given at +0x38 and
 // asks it (its second virtual function) for the interface IMovementQueryActorAvoidance_TypeString, stored at +0x28.
-void MovementAgentActorAvoider_RegisterWithController(MovementAgentActorAvoider* object, Registry* registry)
+void MovementAgentActorAvoider_RegisterWithController(MovementAgentActorAvoider* object, IMovementControllerRegisterInterface* registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<Registry**>(bytes + 0x38) = registry;
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38) = registry;
     registry->Find(&IMovementQueryActorAvoidance_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementAgentActorAvoider_RegisterWithController
@@ -88,7 +88,7 @@ extern "C" char IMovementQueryActorAvoidance_TypeString[];
 
 // An avoidance object with a virtual release entry.  src: reasoned name
 // (0x142543d70 is MovementAgentActorAvoider, virtual function slot 10)
-struct AvoidanceObject
+struct IMovementControllerRegisterInterface
 {
     virtual void unused00();
     virtual void unused08();
@@ -102,7 +102,7 @@ struct AvoidanceObject
 struct MovementAgentActorAvoider
 {
     uint8_t unknown000[0x38];   // 0x00
-    AvoidanceObject* target;    // 0x38
+    IMovementControllerRegisterInterface* target;    // 0x38
 
     void Reset();
 };
@@ -516,14 +516,14 @@ void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdat
 
 // @f4 0x142544610
 namespace ns_MovementAgentActorAvoider_OnPathComplete {
-struct Obj {
+struct MovementAgentActorAvoider {
     char m_pad_0x0[0x28];
     void* m_guard;
     char m_pad_0x30[0x8];
     int m_value;
 };
 
-void MovementAgentActorAvoider_OnPathComplete(Obj* self) { if (self->m_guard) self->m_value = 0; }
+void MovementAgentActorAvoider_OnPathComplete(MovementAgentActorAvoider* self) { if (self->m_guard) self->m_value = 0; }
 }   // namespace ns_MovementAgentActorAvoider_OnPathComplete
 
 // @f4 0x142544630
@@ -536,7 +536,7 @@ struct RefObject {
 
 // The owning object: the released reference, the array data and its size.
 // src: reasoned name
-struct Owner {
+struct MovementAgentActorAvoider {
     unsigned char unknown000[0x20];
     RefObject* object;        // 0x20
     void* arrayData;          // 0x28
@@ -552,7 +552,7 @@ struct RefVtbl {
 
 // Drops the owned reference and empties the array bookkeeping.
 // src: reasoned name
-void MovementAgentActorAvoider_ClearPath(Owner* self)
+void MovementAgentActorAvoider_ClearPath(MovementAgentActorAvoider* self)
 {
     RefObject* object = self->object;
     if (object != NULL) {
@@ -575,14 +575,14 @@ struct Point {
     return dx * dx + dy * dy + dz * dz;
   }
 };
-struct ActorMotion;
+struct IMovementState;
 struct MotionQueries {
   void (*baseMethods[3])();
-  void (*getPosition)(ActorMotion *, Point &);
+  void (*getPosition)(IMovementState *, Point &);
   void (*movementMethods[7])();
-  float (*getRadius)(ActorMotion *);
+  float (*getRadius)(IMovementState *);
 };
-struct ActorMotion {
+struct IMovementState {
   MotionQueries *queries;
 };
 struct AvoidanceObstacle {
@@ -603,7 +603,7 @@ struct AvoidanceQuery {
 struct MovementAgentActorAvoider {
   void *dispatch;
   void *movementState;
-  ActorMotion *actor;
+  IMovementState *actor;
   void *agentState[2];
   AvoidanceQuery query;
 };
@@ -703,9 +703,9 @@ void MovementAgentActorAvoider_SaveGame(MovementAgentActorAvoider* thisPtr, BSPa
 
 // @f4 0x142544c20
 namespace ns_MovementAgentActorAvoider_LoadGame {
-struct Stream
+struct BSPathingStreamRead
 {
-    typedef void (*Read)(Stream* stream, void* value);
+    typedef void (*Read)(BSPathingStreamRead* stream, void* value);
     enum ReadSlot { ReadCount = 4, ReadIdentifier = 13 };
     const Read* dispatch;
 };
@@ -723,38 +723,38 @@ struct RecordArray
     uint32_t count;
 };
 
-struct RecordBounds
+struct MovementAvoidancePriority
 {
-    uint32_t first;
-    uint32_t last;
+    uint32_t iPriority;
+    uint32_t iTieBreaker;
 };
 
 void BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(RecordArray* records, uint32_t count);
-void AvoidActorInfo_Read(Record* record, Stream* input);
-void MovementAvoidancePriority_Read(RecordBounds* bounds, Stream* input);
+void AvoidActorInfo_Read(Record* record, BSPathingStreamRead* input);
+void MovementAvoidancePriority_Read(MovementAvoidancePriority* bounds, BSPathingStreamRead* input);
 
-struct RecordCollection
+struct MovementAgentActorAvoider
 {
     uint8_t collectionState[0x40];
-    uint64_t identifier;
+    uint64_t spRequest;
     RecordArray records;
-    RecordBounds bounds;
-    uint32_t revision;
+    MovementAvoidancePriority Priority;
+    uint32_t eState;
 
-    void MovementAgentActorAvoider_LoadGame(Stream* input);
+    void MovementAgentActorAvoider_LoadGame(BSPathingStreamRead* input);
 };
 
-void RecordCollection::MovementAgentActorAvoider_LoadGame(Stream* input)
+void MovementAgentActorAvoider::MovementAgentActorAvoider_LoadGame(BSPathingStreamRead* input)
 {
-    input->dispatch[Stream::ReadIdentifier](input, &identifier);
+    input->dispatch[BSPathingStreamRead::ReadIdentifier](input, &spRequest);
     uint32_t count;
-    input->dispatch[Stream::ReadCount](input, &count);
+    input->dispatch[BSPathingStreamRead::ReadCount](input, &count);
     BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(&records, count);
     for (uint32_t index = 0; index < count; ++index)
         AvoidActorInfo_Read(&records.entries[index], input);
-    MovementAvoidancePriority_Read(&bounds, input);
-    input->dispatch[Stream::ReadCount](input, &count);
-    revision = count;
+    MovementAvoidancePriority_Read(&Priority, input);
+    input->dispatch[BSPathingStreamRead::ReadCount](input, &count);
+    eState = count;
 }
 }   // namespace ns_MovementAgentActorAvoider_LoadGame
 
@@ -930,7 +930,7 @@ bool BSPathingStreamRead_Read_MovementAvoidancePriority(char* rcx, char* rdx)
 // @f4 0x142545d10
 namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentActorAvoider_STATE {
 // An object; slot 4 writes a 32-bit value and returns a status.
-struct Source {
+struct BSPathingStreamRead {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -939,7 +939,7 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementAgentActorAvoider_STATE(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementAgentActorAvoider_STATE(BSPathingStreamRead* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);
@@ -963,7 +963,7 @@ struct Array
     uint32_t size;              // 0x10
 };
 
-class Stream
+class BSPathingStreamWrite
 {
 public:
     virtual void v0();
@@ -973,9 +973,9 @@ public:
     virtual void Reserve(uint32_t count);
 };
 
-void AvoidActorInfo_Write(Elem* element, Stream* stream);
+void AvoidActorInfo_Write(Elem* element, BSPathingStreamWrite* stream);
 
-bool BSPathingStreamWrite_Write_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(Stream* stream, Array* array)
+bool BSPathingStreamWrite_Write_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(BSPathingStreamWrite* stream, Array* array)
 {
     uint32_t count = array->size;
     stream->Reserve(count);
@@ -1480,22 +1480,22 @@ namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Add {
 class ScrapHeap;
 
 
-struct Item
+struct AvoidActorInfo
 {
     uint8_t unk00[0x40];
 };
 
 struct Array : BSScrapArrayAllocator, BSTArrayBase
 {
-    void     BSTArray_ConstructItems_AvoidActorInfo_BSScrapArrayAllocator(uint32_t index, uint32_t count, const Item& item);
-    uint32_t BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Add(const Item& item);
+    void     BSTArray_ConstructItems_AvoidActorInfo_BSScrapArrayAllocator(uint32_t index, uint32_t count, const AvoidActorInfo& item);
+    uint32_t BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Add(const AvoidActorInfo& item);
 };
 
 // Appends a copy of the item and returns its index, or 0xFFFFFFFF when the array could not grow.
-uint32_t Array::BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Add(const Item& item)
+uint32_t Array::BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Add(const AvoidActorInfo& item)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, sizeof(Item));
+    uint32_t index = AddUninitialized(functor, capacity, sizeof(AvoidActorInfo));
     if (index != 0xFFFFFFFF)
     {
         BSTArray_ConstructItems_AvoidActorInfo_BSScrapArrayAllocator(index, 1, item);
@@ -2296,10 +2296,10 @@ bool BSPathingStream_Trait_MovementAvoidancePriority_Write(char* rcx, char* rdx)
 
 // @f4 0x142546e40
 namespace ns_AvoidActorInfo_Write {
-class Arg1;
-struct Object;
+class BSPathingStreamWrite;
+struct AvoidActorInfo;
 
-class Arg1
+class BSPathingStreamWrite
 {
 
 public:
@@ -2317,49 +2317,49 @@ public:
 	virtual void V11(unsigned int);
 };
 
-struct Member24_Object
+struct MovementAvoidancePriority
 {
 	char data[0x8];
 };
 
-struct Object
+struct AvoidActorInfo
 {
-	float f0;
-	float f4;
-	float f8;
-	float fc;
-	float f10;
-	float f14;
-	float f18;
-	float f1c;
-	float f20;
-	Member24_Object k24;
-	unsigned int u2c;
-	float f30;
-	float f34;
-	float f38;
-	unsigned char u3c;
+	float CurrentLocation_x;
+	float CurrentLocation_y;
+	float CurrentLocation_z;
+	float AvoidNodeLocation_x;
+	float AvoidNodeLocation_y;
+	float AvoidNodeLocation_z;
+	float MovementDirection_x;
+	float MovementDirection_y;
+	float MovementDirection_z;
+	MovementAvoidancePriority Priority;
+	unsigned int iActorID;
+	float fActorRadius;
+	float fTimeSinceLastCheck;
+	float fMovementSpeed;
+	unsigned char bTriggerRepath;
 };
 
-void MovementAvoidancePriority_Write(void*, Arg1*);
+void MovementAvoidancePriority_Write(void*, BSPathingStreamWrite*);
 
-void AvoidActorInfo_Write(Object* apThis, Arg1* apArg1)
+void AvoidActorInfo_Write(AvoidActorInfo* apThis, BSPathingStreamWrite* apArg1)
 {
-	apArg1->V11(apThis->u2c);
-	apArg1->V1(apThis->f0);
-	apArg1->V1(apThis->f4);
-	apArg1->V1(apThis->f8);
-	apArg1->V1(apThis->fc);
-	apArg1->V1(apThis->f10);
-	apArg1->V1(apThis->f14);
-	apArg1->V1(apThis->f30);
-	apArg1->V1(apThis->f34);
-	apArg1->V1(apThis->f18);
-	apArg1->V1(apThis->f1c);
-	apArg1->V1(apThis->f20);
-	apArg1->V1(apThis->f38);
-	MovementAvoidancePriority_Write(&apThis->k24, apArg1);
-	apArg1->V10(apThis->u3c);
+	apArg1->V11(apThis->iActorID);
+	apArg1->V1(apThis->CurrentLocation_x);
+	apArg1->V1(apThis->CurrentLocation_y);
+	apArg1->V1(apThis->CurrentLocation_z);
+	apArg1->V1(apThis->AvoidNodeLocation_x);
+	apArg1->V1(apThis->AvoidNodeLocation_y);
+	apArg1->V1(apThis->AvoidNodeLocation_z);
+	apArg1->V1(apThis->fActorRadius);
+	apArg1->V1(apThis->fTimeSinceLastCheck);
+	apArg1->V1(apThis->MovementDirection_x);
+	apArg1->V1(apThis->MovementDirection_y);
+	apArg1->V1(apThis->MovementDirection_z);
+	apArg1->V1(apThis->fMovementSpeed);
+	MovementAvoidancePriority_Write(&apThis->Priority, apArg1);
+	apArg1->V10(apThis->bTriggerRepath);
 }
 }   // namespace ns_AvoidActorInfo_Write
 

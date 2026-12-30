@@ -426,16 +426,16 @@ struct BNetState {
   bool logErrors;
 };
 extern BNetState *BSTSingletonSDMBase_pinstanceS_BSPlatform;
-struct BNetError {
-  unsigned type;
-  __int64 id;
-  unsigned code;
-  __int64 timestamp;
+struct BSErrorLogInfo {
+  unsigned eErrorType;
+  __int64 iErrorTypeParam;
+  unsigned uCallNameCrc32;
+  __int64 iOperationTimestamp;
   int result, detail;
   unsigned service;
   unsigned requestInfo;
-  unsigned request;
-  unsigned __int64 identifier;
+  unsigned eBdkResult;
+  unsigned __int64 uBdkOperationId;
   unsigned __int64 parameters[5];
 };
 struct LogRequest {
@@ -448,27 +448,27 @@ extern void bnet_impl_Observer_Release(LogRequest *);
 extern void WriteLocalLogMessage_char_bool(const char *, bool);
 
 // src: LogErrorToBNet diagnostic and serialized error formats
-void BSPlatform_LogErrorToBNet(const BNetError &error, const char *message) {
+void BSPlatform_LogErrorToBNet(const BSErrorLogInfo &error, const char *message) {
   if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->initialized)
     BSPlatform_LogLocalOnlyMessage("LogErrorToBNet: BNet not initialized");
   if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->logErrors)
     return;
   char report[1280] = "";
   __int64 timestamp =
-      error.timestamp ? error.timestamp : _Xtime_get_ticks() / 10000;
-  switch (error.type) {
+      error.iOperationTimestamp ? error.iOperationTimestamp : _Xtime_get_ticks() / 10000;
+  switch (error.eErrorType) {
   case 1:
   case 2:
   case 3:
     BSsprintf_char_uint64(report, sizeof(report),
-                  "%u.%u.%I64i.%u.%d.%d.%u.%u.%I64u.%I64i", 1u, error.type,
-                  error.id, error.code, error.result, error.detail,
-                  error.service, error.request, error.identifier, timestamp);
+                  "%u.%u.%I64i.%u.%d.%d.%u.%u.%I64u.%I64i", 1u, error.eErrorType,
+                  error.iErrorTypeParam, error.uCallNameCrc32, error.result, error.detail,
+                  error.service, error.eBdkResult, error.uBdkOperationId, timestamp);
     break;
   case 99:
     BSsprintf_char_uint64(report, sizeof(report),
                   "%u.%u.%I64i.%u.%I64u.%I64u.%I64u.%I64u.%I64u.%I64i", 1u,
-                  error.type, error.id, error.code, error.parameters[0],
+                  error.eErrorType, error.iErrorTypeParam, error.uCallNameCrc32, error.parameters[0],
                   error.parameters[1], error.parameters[2], error.parameters[3],
                   error.parameters[4], timestamp);
     break;

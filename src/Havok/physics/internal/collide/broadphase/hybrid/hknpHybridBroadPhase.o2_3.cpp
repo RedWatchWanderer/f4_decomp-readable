@@ -431,41 +431,41 @@ ClosestPointVisitor* ClosestPointVisitor::ClosestPointVisitor_ctor(void* query, 
 
 // @f4 0x1417987b0
 namespace ns_PointQueryVisitor_ctor {
-struct Object;
+struct PointQueryVisitor;
 
-struct Object
+struct PointQueryVisitor
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0xef];
     unsigned char m100; // +0x100
     char pad101[0xef];
-    void* m1f0; // +0x1f0
-    void* m1f8; // +0x1f8
-    void* m200; // +0x200
-    void* m208; // +0x208
-    int m210; // +0x210
+    void* m_queryContext_m_dispatcher; // +0x1f0
+    void* m_queryContext_m_shapeTagCodec; // +0x1f8
+    void* m_queryContext_m_queryTriangle; // +0x200
+    void* m_queryContext_m_targetTriangle; // +0x208
+    int m_queryContext_m_externallyAllocatedTriangles; // +0x210
     uint8_t pad214[0x4];
-    void* m218; // +0x218
-    void* m220; // +0x220
-    void* m228; // +0x228
-    void* m230; // +0x230
+    void* m_query; // +0x218
+    void* m_bodies; // +0x220
+    void* m_collector; // +0x228
+    void* m_intSpaceUtil; // +0x230
 };
 
 void hknpInplaceTriangleShape_ctor(void*, float) throw();
-Object* PointQueryVisitor_ctor(Object* __restrict apArg1, void* apArg2, void* apArg3, void* apArg4, void* __restrict apArg5)
+PointQueryVisitor* PointQueryVisitor_ctor(PointQueryVisitor* __restrict apArg1, void* apArg2, void* apArg3, void* apArg4, void* __restrict apArg5)
 {
     hknpInplaceTriangleShape_ctor(&apArg1->m10, 0.0f);
     hknpInplaceTriangleShape_ctor(&apArg1->m100, 0.0f);
-    apArg1->m208 = &apArg1->m100;
-    apArg1->m200 = &apArg1->m10;
-    (&apArg1->m210)[0] = 1;
-    apArg1->m1f0 = 0;
-    (&apArg1->m1f8)[0] = 0;
-    (&apArg1->m218)[0] = apArg2;
-    (&apArg1->m220)[0] = apArg3;
-    apArg1->m228 = apArg5;
-    apArg1->m230 = apArg4;
+    apArg1->m_queryContext_m_targetTriangle = &apArg1->m100;
+    apArg1->m_queryContext_m_queryTriangle = &apArg1->m10;
+    (&apArg1->m_queryContext_m_externallyAllocatedTriangles)[0] = 1;
+    apArg1->m_queryContext_m_dispatcher = 0;
+    (&apArg1->m_queryContext_m_shapeTagCodec)[0] = 0;
+    (&apArg1->m_query)[0] = apArg2;
+    (&apArg1->m_bodies)[0] = apArg3;
+    apArg1->m_collector = apArg5;
+    apArg1->m_intSpaceUtil = apArg4;
     return apArg1;
 }
 }   // namespace ns_PointQueryVisitor_ctor
@@ -504,7 +504,7 @@ extern uint32_t hkContainerTempAllocator_s_alloc;
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-struct Entry16
+struct hkAabb16
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -541,19 +541,19 @@ struct Array8
 
 struct Array16
 {
-    Entry16* data;
+    hkAabb16* data;
     int32_t count;
     uint32_t flags;
     uint64_t unk10;
     uint64_t unk18;
-    Entry16 storage[64];
+    hkAabb16 storage[64];
 };
 
-struct BufferObject
+struct UpdateHelper
 {
-    Array32 words;
-    Array8 bytes;
-    Array16 entries;
+    Array32 m_idxMap;
+    Array8 m_leafOpened;
+    Array16 m_leafSpace;
 };
 
 static inline int32_t ExpandedCapacity(int32_t capacity, int32_t requested)
@@ -562,13 +562,13 @@ static inline int32_t ExpandedCapacity(int32_t capacity, int32_t requested)
     return requested < doubled ? doubled : requested;
 }
 
-BufferObject* UpdateHelper_ctor(BufferObject* object, int32_t byteCount, int32_t itemCount, ItemList* list)
+UpdateHelper* UpdateHelper_ctor(UpdateHelper* object, int32_t byteCount, int32_t itemCount, ItemList* list)
 {
-    object->words.flags = 0x80000080;
-    Array8* bytes = &object->bytes;
-    Array16* entries = &object->entries;
-    object->words.data = object->words.storage;
-    object->words.count = 0;
+    object->m_idxMap.flags = 0x80000080;
+    Array8* bytes = &object->m_leafOpened;
+    Array16* entries = &object->m_leafSpace;
+    object->m_idxMap.data = object->m_idxMap.storage;
+    object->m_idxMap.count = 0;
     bytes->count = 0;
     bytes->flags = 0x80000400;
     bytes->data = bytes->storage;
@@ -577,10 +577,10 @@ BufferObject* UpdateHelper_ctor(BufferObject* object, int32_t byteCount, int32_t
     entries->flags = 0x80000040;
 
     char context;
-    int32_t capacity = (int32_t)(object->words.flags & 0x3fffffff);
+    int32_t capacity = (int32_t)(object->m_idxMap.flags & 0x3fffffff);
     if (capacity < itemCount)
         hkArrayUtil_reserve((HashSlot*)&context, reinterpret_cast<uint8_t*>(&hkContainerTempAllocator_s_alloc), (HashTable*)object, ExpandedCapacity(capacity, itemCount), 4);
-    object->words.count = itemCount;
+    object->m_idxMap.count = itemCount;
 
     capacity = (int32_t)(entries->flags & 0x3fffffff);
     if (capacity < byteCount)
@@ -593,7 +593,7 @@ BufferObject* UpdateHelper_ctor(BufferObject* object, int32_t byteCount, int32_t
     bytes->count = byteCount;
 
     for (int32_t i = 0; i < list->count; ++i)
-        object->words.data[list->items[i]->index] = i;
+        object->m_idxMap.data[list->items[i]->index] = i;
 
     for (int64_t i = 0; i < byteCount; ++i)
         bytes->data[i] = 0;

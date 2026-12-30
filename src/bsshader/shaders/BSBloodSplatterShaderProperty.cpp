@@ -43,29 +43,29 @@ void BSBloodSplatterShaderProperty::CopyMembers(BSBloodSplatterShaderProperty* a
 
 // @f4 0x142832760
 namespace ns_BSBloodSplatterShaderProperty_ctor {
-struct Object
+struct BSBloodSplatterShaderProperty
 {
 	void** pVtable;
 	char pad08[0x68];
 	unsigned __int64 u70;
 	unsigned __int64 u78;
 	unsigned __int64 u80;
-	unsigned int u88;
+	unsigned int eTextureClampMode;
 	char pad8c[0x4];
-	unsigned __int64 u90;
+	unsigned __int64 pfFadeAlpha;
 };
 extern void* BSBloodSplatterShaderProperty_vftable[];
-void BSShaderProperty_ctor(Object* apThis);
+void BSShaderProperty_ctor(BSBloodSplatterShaderProperty* apThis);
 
-Object* BSBloodSplatterShaderProperty_ctor(Object* apThis)
+BSBloodSplatterShaderProperty* BSBloodSplatterShaderProperty_ctor(BSBloodSplatterShaderProperty* apThis)
 {
 	BSShaderProperty_ctor(apThis);
 	apThis->pVtable = BSBloodSplatterShaderProperty_vftable;
 	apThis->u70 = 0;
 	apThis->u78 = 0;
 	apThis->u80 = 0;
-	apThis->u88 = 0;
-	apThis->u90 = 0;
+	apThis->eTextureClampMode = 0;
+	apThis->pfFadeAlpha = 0;
 	return apThis;
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_ctor
@@ -138,7 +138,7 @@ BloodSplatterPassList* GetRenderPasses(BloodSplatterShaderPropertyView* property
 namespace ns_BSBloodSplatterShaderProperty_ForEachTexture {
 struct BloodSplatterTexture;
 
-struct TextureVisitor {
+struct ForEachVisitor {
     virtual void Slot0();
     virtual int Visit(BloodSplatterTexture* texture);
 };
@@ -147,10 +147,10 @@ struct BSBloodSplatterShaderProperty {
     char unknown[0x70];
     BloodSplatterTexture* textures[3];
 
-    int ForEachTexture(TextureVisitor* visitor);
+    int ForEachTexture(ForEachVisitor* visitor);
 };
 
-int BSBloodSplatterShaderProperty::ForEachTexture(TextureVisitor* visitor)
+int BSBloodSplatterShaderProperty::ForEachTexture(ForEachVisitor* visitor)
 {
     unsigned index = 0;
     BloodSplatterTexture* const* texture = textures;
@@ -256,7 +256,7 @@ const NiRTTI* BSBloodSplatterShaderProperty::GetRTTI() const
 
 // @f4 0x142832b00
 namespace ns_BSBloodSplatterShaderProperty_QTexture {
-struct Object
+struct BSBloodSplatterShaderProperty
 {
     void* BSBloodSplatterShaderProperty_QTexture(uint32_t index) const;
 
@@ -265,7 +265,7 @@ struct Object
 };
 
 // Returns the item at the index.
-void* Object::BSBloodSplatterShaderProperty_QTexture(uint32_t index) const
+void* BSBloodSplatterShaderProperty::BSBloodSplatterShaderProperty_QTexture(uint32_t index) const
 {
     return items[index];
 }

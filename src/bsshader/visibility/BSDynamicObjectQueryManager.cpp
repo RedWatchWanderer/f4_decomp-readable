@@ -491,7 +491,7 @@ struct TaskBlock
     TaskBlock* next;
 };
 
-class BSDynamicObjectQueryManager
+class DeferredTasks
 {
 public:
     void ProcessDeferredAddFadeNodeToLightTasks();
@@ -507,7 +507,7 @@ private:
 };
 
 // src: PDB 1.10.155
-void BSDynamicObjectQueryManager::ProcessDeferredAddFadeNodeToLightTasks()
+void DeferredTasks::ProcessDeferredAddFadeNodeToLightTasks()
 {
     TaskBlock* block = m_blocks;
     unsigned int count = m_count;
@@ -554,14 +554,14 @@ uint32_t BSDynamicObjectQueryManager_lambda_2672f6ee_operator_call(void* unused,
 // @f4 0x14286ed70
 namespace ns_BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl {
 // BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl
-struct Pair {
+struct AddFadeNodeToLightTask {
     void* first;
     void* second;
 };
 
 void BSLight_AddFadeNode(void* a, void* b);
 
-int BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl(Pair* p)
+int BSDynamicObjectQueryManager_lambda_2672f6ee_helper_func_cdecl(AddFadeNodeToLightTask* p)
 {
     BSLight_AddFadeNode(p->first, p->second);
     return 1;
@@ -640,30 +640,30 @@ uint32_t BSDynamicObjectQueryManager_lambda_3f31a65d_operator_call(void* unused,
 
 // @f4 0x14286ee50
 namespace ns_BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl {
-struct Object;
-struct Type1_0;
+struct RemoveFencedLightsTask;
+struct BSFadeNode;
 
-struct Object
+struct RemoveFencedLightsTask
 {
-	Type1_0* p0;
+	BSFadeNode* p0;
 };
 
-struct Member140_Type1_0
+struct BSShaderPropertyLightData
 {
 	char data[0x8];
 };
 
-struct Type1_0
+struct BSFadeNode
 {
 	char pad00[0x140];
-	Member140_Type1_0 k140;
+	BSShaderPropertyLightData kLightData;
 };
 
-void BSShaderPropertyLightData_RemoveFencedLights(void*, Type1_0*);
+void BSShaderPropertyLightData_RemoveFencedLights(void*, BSFadeNode*);
 
-unsigned int BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl(Object* apThis)
+unsigned int BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl(RemoveFencedLightsTask* apThis)
 {
-	BSShaderPropertyLightData_RemoveFencedLights(&apThis->p0->k140, apThis->p0);
+	BSShaderPropertyLightData_RemoveFencedLights(&apThis->p0->kLightData, apThis->p0);
 	return 1;
 }
 }   // namespace ns_BSDynamicObjectQueryManager_lambda_3f31a65d_helper_func_cdecl
@@ -2076,7 +2076,7 @@ struct Inner {
     void BSTObjectArena_dtor_RemoveFencedLightsTask();
 };
 
-struct Object {
+struct DeferredTasks {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -2090,7 +2090,7 @@ struct Object {
     void BSDynamicObjectQueryManager_DeferredTasks_dtor();
 };
 
-void Object::BSDynamicObjectQueryManager_DeferredTasks_dtor()
+void DeferredTasks::BSDynamicObjectQueryManager_DeferredTasks_dtor()
 {
     part.BSTObjectArena_dtor_RemoveFencedLightsTask();
     BSTObjectArena_dtor_AddFadeNodeToLightTask();
@@ -2128,26 +2128,26 @@ void BSDynamicObjectQueryManager_JobData_dtor(uint8_t* self)
 
 // @f4 0x142870180
 namespace ns_BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add {
-struct ScrapEntry
+struct QueryData
 {
-    uint64_t unk00;
+    uint64_t p3d;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pOwner;
     uint64_t unk18;
     uint64_t unk20;
 };
 
 struct ScrapEntryArray : BSScrapArrayAllocator, BSTArrayBase
 {
-    uint32_t BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add(const ScrapEntry& item);
+    uint32_t BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add(const QueryData& item);
 };
 
-uint32_t ScrapEntryArray::BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add(const ScrapEntry& item)
+uint32_t ScrapEntryArray::BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add(const QueryData& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, currentCapacity, sizeof(ScrapEntry));
-    new (static_cast<ScrapEntry*>(data) + index) ScrapEntry(item);
+    uint32_t index = AddUninitialized(functor, currentCapacity, sizeof(QueryData));
+    new (static_cast<QueryData*>(data) + index) QueryData(item);
     return index;
 }
 }   // namespace ns_BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add
@@ -2541,14 +2541,14 @@ void BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x142870690
 namespace ns_BSDynamicObjectQueryManager_AddFadeNodeToLightTask_Execute {
-struct Object {
+struct AddFadeNodeToLightTask {
     void* first;   // 00
     void* second;  // 08
 };
 void BSLight_AddFadeNode(void* first, void* second);
 
 // Calls BSLight_AddFadeNode with the object's two pointers.
-void BSDynamicObjectQueryManager_AddFadeNodeToLightTask_Execute(Object* object)
+void BSDynamicObjectQueryManager_AddFadeNodeToLightTask_Execute(AddFadeNodeToLightTask* object)
 {
     BSLight_AddFadeNode(object->first, object->second);
 }
@@ -2694,18 +2694,18 @@ struct HeapArray {
 };
 
 // The object that owns two record arrays.  src: reasoned name
-struct CleanupObject {
+struct JobData {
     char pad00[0x70];
-    HeapArray primary;    // +0x70
-    HeapArray secondary;  // +0x88
+    HeapArray DynamicObjectA;    // +0x70
+    HeapArray DynamicBoundsA;  // +0x88
 };
 
 extern "C" void BSDynamicObjectQueryManager_DeferredTasks_Kill(void* self);
 
 // Frees the owner's record arrays.  src: reasoned name
-void BSDynamicObjectQueryManager_JobData_Kill(CleanupObject* self)
+void BSDynamicObjectQueryManager_JobData_Kill(JobData* self)
 {
-    HeapArray* primary = &self->primary;
+    HeapArray* primary = &self->DynamicObjectA;
     BSDynamicObjectQueryManager_DeferredTasks_Kill(self);
 
     if (primary->allocator.data != NULL) {
@@ -2713,7 +2713,7 @@ void BSDynamicObjectQueryManager_JobData_Kill(CleanupObject* self)
         primary->base.size = 0;
     }
 
-    HeapArray* secondary = &self->secondary;
+    HeapArray* secondary = &self->DynamicBoundsA;
     if (secondary->allocator.data != NULL) {
         secondary->allocator.Deallocate();
         secondary->base.size = 0;
@@ -3022,27 +3022,27 @@ void BSDynamicObjectQueryManager::DeferredTasks::Reset()
 
 // @f4 0x142870d60
 namespace ns_BSDynamicObjectQueryManager_JobData_Reset {
-struct Object {
+struct JobData {
     char pad00[0x70];
-    void* first;          // 70
+    void* DynamicObjectA_pBuffer;          // 70
     char pad78[8];
-    uint32_t firstCount;  // 80
+    uint32_t DynamicObjectA_iSize;  // 80
     char pad84[4];
-    void* second;         // 88
+    void* DynamicBoundsA_pBuffer;         // 88
     char pad90[8];
-    uint32_t secondCount; // 98
+    uint32_t DynamicBoundsA_iSize; // 98
 };
-void BSDynamicObjectQueryManager_DeferredTasks_Reset(Object* object);
+void BSDynamicObjectQueryManager_DeferredTasks_Reset(JobData* object);
 
 // Runs BSDynamicObjectQueryManager_DeferredTasks_Reset, then zeroes the counts of the arrays that exist.
-void BSDynamicObjectQueryManager_JobData_Reset(Object* object)
+void BSDynamicObjectQueryManager_JobData_Reset(JobData* object)
 {
     BSDynamicObjectQueryManager_DeferredTasks_Reset(object);
-    if (object->first) {
-        object->firstCount = 0;
+    if (object->DynamicObjectA_pBuffer) {
+        object->DynamicObjectA_iSize = 0;
     }
-    if (object->second) {
-        object->secondCount = 0;
+    if (object->DynamicBoundsA_pBuffer) {
+        object->DynamicBoundsA_iSize = 0;
     }
 }
 }   // namespace ns_BSDynamicObjectQueryManager_JobData_Reset

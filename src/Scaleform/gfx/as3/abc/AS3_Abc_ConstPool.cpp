@@ -5,9 +5,9 @@
 
 // @f4 0x1421afe90
 namespace ns_Scaleform_GFx_AS3_Abc_ConstPool_ctor {
-struct Object;
+struct ConstPool;
 
-struct Object
+struct ConstPool
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
@@ -36,7 +36,7 @@ struct Object
 
 extern unsigned char str_empty[];
 
-Object* Scaleform_GFx_AS3_Abc_ConstPool_ctor(Object* apArg1)
+ConstPool* Scaleform_GFx_AS3_Abc_ConstPool_ctor(ConstPool* apArg1)
 {
     apArg1->m10 = 0;
     apArg1->m18 = 0;
@@ -65,10 +65,10 @@ Object* Scaleform_GFx_AS3_Abc_ConstPool_ctor(Object* apArg1)
 
 // @f4 0x1421aff10
 namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind {
-struct Object;
-struct Object2;
+struct NamespaceInfo;
+struct StringDataPtr;
 
-struct Object
+struct NamespaceInfo
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
@@ -76,14 +76,14 @@ struct Object
     void* m10; // +0x10
 };
 
-struct Object2
+struct StringDataPtr
 {
     void* m0; // +0x0
     void* m8; // +0x8
 };
 
 
-Object* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind(Object* apArg1, int apArg2, Object2* apArg3)
+NamespaceInfo* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_NamespaceKind(NamespaceInfo* apArg1, int apArg2, StringDataPtr* apArg3)
 {
     apArg1->m0 = apArg2;
     apArg1->m8 = apArg3->m0;

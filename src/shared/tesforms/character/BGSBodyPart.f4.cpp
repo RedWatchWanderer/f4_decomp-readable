@@ -97,7 +97,7 @@ struct TESFile
     uint32_t chunkSize;          // +0x2b8
 };
 
-struct ScrapBuffer
+struct AutoScrapBuffer
 {
     char* data;
 };
@@ -112,9 +112,9 @@ public:
 
 extern Point3 NiPoint3_ZERO;
 
-struct OldPartData
+struct OLD_PART_DATA
 {
-    OldPartData()
+    OLD_PART_DATA()
         : damageMult(1.0f), unk08(0), unk10(0), scale18(1.0f), unk20(0), unk28(0), scale30(1.0f),
           translate(NiPoint3_ZERO), rotate(NiPoint3_ZERO), unk50(0), unk58(0), scale60(1.0f),
           flags(0), partType(0xff), healthPercent(5), actorValue(0xff), toHitChance(100),
@@ -147,7 +147,7 @@ struct OldPartData
     uint8_t unk6e;
 };
 
-class PartModel
+class TESModel
 {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
@@ -161,22 +161,22 @@ bool    TESFile_NextChunk(TESFile* file);
 bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void    TESFile_GetChunkData_char(TESFile* file, char* buffer);
 void    BGSLocalizedString_LoadChunk(void* list, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, size_t size, size_t align);
-void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, size_t size, size_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 void    BSFixedString_operator_assign_2(BSFixedString* dst, const BSFixedString& src);
 const char* BSFixedString_QString(BSFixedString* text);
 int     BSFixedString_QLength(BSFixedString* text);
-void    TESFile_GetChunkDataStructStream_OLD_PART_DATA(TESFile* file, OldPartData* data);
-void    OLD_PART_DATA_CopyTo(OldPartData* from, void* to);
+void    TESFile_GetChunkDataStructStream_OLD_PART_DATA(TESFile* file, OLD_PART_DATA* data);
+void    OLD_PART_DATA_CopyTo(OLD_PART_DATA* from, void* to);
 void    TESFile_GetChunkDataStructStream_PART_DATA(TESFile* file, void* data);
-void    TESModel_LoadModelChildDataChunk(PartModel* model, TESFile* file);
+void    TESModel_LoadModelChildDataChunk(TESModel* model, TESFile* file);
 int     FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 
 extern BSFixedString FixedStrings_strHitReactionXChainTwist;
 extern BSFixedString FixedStrings_strHitReactionYChainTwist;
 extern BSFixedString FixedStrings_strHitReactionZChainTwist;
 
-struct BodyPart
+struct BGSBodyPart
 {
     bool BGSBodyPart_Load(TESFile* file);
 
@@ -190,7 +190,7 @@ struct BodyPart
     BSFixedString goreName3;     // +0x38
     uint64_t      unk40;         // +0x40
     BSFixedString limbName;      // +0x48
-    PartModel     model;         // +0x50
+    TESModel     model;         // +0x50
     uint8_t       data[0xa8];    // +0x80
     uint64_t      unk128;
     uint64_t      unk130;
@@ -199,7 +199,7 @@ struct BodyPart
     uint64_t      unk148;
 };
 
-bool BodyPart::BGSBodyPart_Load(TESFile* file)
+bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
 {
     if (!file)
         return false;
@@ -219,7 +219,7 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
         return false;
 
     {
-        ScrapBuffer buffer;
+        AutoScrapBuffer buffer;
         MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
         char* text = buffer.data;
         TESFile_GetChunkData_char(file, text);
@@ -233,7 +233,7 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
         return false;
 
     {
-        ScrapBuffer buffer;
+        AutoScrapBuffer buffer;
         MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
         char* text = buffer.data;
         TESFile_GetChunkData_char(file, text);
@@ -253,7 +253,7 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
 
     if (file->version < 0x4e)
     {
-        OldPartData old;
+        OLD_PART_DATA old;
         TESFile_GetChunkDataStructStream_OLD_PART_DATA(file, &old);
         OLD_PART_DATA_CopyTo(&old, data);
     }
@@ -269,7 +269,7 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
 
     if (file->chunkSize)
     {
-        ScrapBuffer buffer;
+        AutoScrapBuffer buffer;
         MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
         char* text = buffer.data;
         TESFile_GetChunkData_char(file, text);
@@ -283,7 +283,7 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
             return file->version < 2;
         if (file->chunkSize)
         {
-            ScrapBuffer buffer;
+            AutoScrapBuffer buffer;
             MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
             TESFile_GetChunkData_char(file, buffer.data);
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -292,7 +292,7 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
             return file->version < 2;
         if (file->chunkSize)
         {
-            ScrapBuffer buffer;
+            AutoScrapBuffer buffer;
             MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
             TESFile_GetChunkData_char(file, buffer.data);
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -304,7 +304,7 @@ bool BodyPart::BGSBodyPart_Load(TESFile* file)
 
     if (file->chunkSize)
     {
-        ScrapBuffer buffer;
+        AutoScrapBuffer buffer;
         MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
         char* text = buffer.data;
         TESFile_GetChunkData_char(file, text);
@@ -411,24 +411,24 @@ struct ScrapBuffer
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
-struct VersionedBuffer
+struct ScrapStreamer
 {
-    VersionedBuffer(uint32_t a_size) :
+    ScrapStreamer(uint32_t a_size) :
         buffer(a_size)
     {}
 
     ScrapBuffer buffer;   // 00
-    void* current;        // 10
+    void* pLoc;        // 10
     uint16_t version;     // 18
 };
 
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
-void OLD_PART_DATA_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
+void OLD_PART_DATA_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 
 bool TESFile_GetChunkDataStructStream_OLD_PART_DATA(SaveSource* a_source, void* a_target)
 {
-    VersionedBuffer buffer(a_source->dataSize);
-    buffer.current = buffer.buffer.data;
+    ScrapStreamer buffer(a_source->dataSize);
+    buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
     const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
@@ -458,24 +458,24 @@ struct ScrapBuffer
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
-struct VersionedBuffer
+struct ScrapStreamer
 {
-    VersionedBuffer(uint32_t a_size) :
+    ScrapStreamer(uint32_t a_size) :
         buffer(a_size)
     {}
 
     ScrapBuffer buffer;   // 00
-    void* current;        // 10
+    void* pLoc;        // 10
     uint16_t version;     // 18
 };
 
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
-void PART_DATA_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
+void PART_DATA_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 
 bool TESFile_GetChunkDataStructStream_PART_DATA(SaveSource* a_source, void* a_target)
 {
-    VersionedBuffer buffer(a_source->dataSize);
-    buffer.current = buffer.buffer.data;
+    ScrapStreamer buffer(a_source->dataSize);
+    buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
     const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {

@@ -143,18 +143,18 @@ public:
 }
 
 // The player's perk list (src: symbol map name ReadValue28 / ObjectWithValue28).
-struct ObjectWithValue28
+struct TESPackage
 {
     char pad00[0x18];
     void** perks;           // 0x18
 };
 
-uint32_t ReadValue28(const ObjectWithValue28* object) throw();     // perk count
+uint32_t ReadValue28(const TESPackage* object) throw();     // perk count
 
 struct PlayerCharacter
 {
     char pad000[0x320];
-    ObjectWithValue28* perkList;        // 0x320
+    TESPackage* perkList;        // 0x320
 };
 
 extern PlayerCharacter* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;   // the player
@@ -294,9 +294,9 @@ namespace ns_PipboyPerksData_ForEachPerkChain_lambda_9e60007a {
 extern "C" uint32_t PipboyArray_GetSize(const void* obj);
 extern "C" void PipboyPerksMenu_lambda_9e60007a_operator_call(void* self, void* item);
 
-struct ObjectWithValue28 {
+struct PipboyPerksData {
     uint64_t unk00[20];
-    void* unkA0;
+    void* rPerkChains;
 };
 
 struct SubObject {
@@ -304,17 +304,17 @@ struct SubObject {
     void** unk18;
 };
 
-extern "C" void PipboyPerksData_ForEachPerkChain_lambda_9e60007a(ObjectWithValue28* self, void* arFunc)
+extern "C" void PipboyPerksData_ForEachPerkChain_lambda_9e60007a(PipboyPerksData* self, void* arFunc)
 {
-    uint32_t count = PipboyArray_GetSize(self->unkA0);
+    uint32_t count = PipboyArray_GetSize(self->rPerkChains);
     uint32_t i = 0;
     if (count != 0) {
         do {
-            SubObject* obj = static_cast<SubObject*>(self->unkA0);
+            SubObject* obj = static_cast<SubObject*>(self->rPerkChains);
             void* item = obj->unk18[i];
             PipboyPerksMenu_lambda_9e60007a_operator_call(arFunc, item);
             ++i;
-        } while (i < PipboyArray_GetSize(self->unkA0));
+        } while (i < PipboyArray_GetSize(self->rPerkChains));
     }
 }
 }   // namespace ns_PipboyPerksData_ForEachPerkChain_lambda_9e60007a

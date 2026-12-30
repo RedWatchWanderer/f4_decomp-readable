@@ -41,10 +41,10 @@ public:
 };
 
 // src: reasoned (the text's on-screen object; slot 3 (+0x18) takes the new text and its length, -1 = to the terminator)
-class DebugTextDisplay
+class DrawText
 {
 public:
-    virtual ~DebugTextDisplay();
+    virtual ~DrawText();
     virtual void unknown_1();
     virtual void unknown_2();
     virtual void SetText(const char* apText, __int64 aiLength);
@@ -59,7 +59,7 @@ struct DebugTextData
     unsigned char pad0c[0x0c];
     BSStringT<char, -1, DynamicMemoryManagementPol> sText;   // 0x18
     unsigned char pad28[0x18];
-    DebugTextDisplay* pDisplay;     // 0x40
+    DrawText* pDisplay;     // 0x40
 };
 
 // src: modding community, typed view of the array allocator

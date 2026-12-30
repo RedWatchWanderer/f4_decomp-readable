@@ -225,32 +225,32 @@ uint32_t Callback::BipedAnim_lambda_8070c6ed_operator_call(void* a_key, Item* a_
 namespace ns_BIPOBJECT_ctor {
 extern "C" void BGSObjectInstance_ctor_TESForm(void* self, uint32_t a, uint32_t b);
 
-struct Cls {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint8_t unk50;
+struct BIPOBJECT {
+    uint64_t Parent_pObject;
+    uint64_t Parent_spInstanceData;
+    uint64_t pModExtra;
+    uint64_t pArmorAddon;
+    uint64_t pPart;
+    uint64_t pSkinTexture;
+    uint64_t spPartClone;
+    uint64_t HandleList;
+    uint64_t spObjectGraphManager;
+    uint64_t spHitEffect;
+    uint8_t bSkinned;
 };
 
-extern "C" Cls* BIPOBJECT_ctor(Cls* self)
+extern "C" BIPOBJECT* BIPOBJECT_ctor(BIPOBJECT* self)
 {
     BGSObjectInstance_ctor_TESForm(self, 0, 0);
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
-    self->unk38 = 0;
-    self->unk40 = 0;
-    self->unk48 = 0;
-    self->unk50 = 0;
+    self->pModExtra = 0;
+    self->pArmorAddon = 0;
+    self->pPart = 0;
+    self->pSkinTexture = 0;
+    self->spPartClone = 0;
+    self->HandleList = 0;
+    self->spObjectGraphManager = 0;
+    self->spHitEffect = 0;
+    self->bSkinned = 0;
     return self;
 }
 }   // namespace ns_BIPOBJECT_ctor
@@ -259,25 +259,25 @@ extern "C" Cls* BIPOBJECT_ctor(Cls* self)
 namespace ns_BIPOBJECT_SetModExtra {
 extern "C" void* BGSObjectInstanceExtra_MakeCopy(void* param);
 
-struct BIPOBJECT_SetModExtra_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+struct BIPOBJECT {
+    uint64_t Parent_pObject;
+    uint64_t Parent_spInstanceData;
+    void* pModExtra;
 };
 
-extern "C" void BIPOBJECT_SetModExtra(BIPOBJECT_SetModExtra_Struct* self, void* param)
+extern "C" void BIPOBJECT_SetModExtra(BIPOBJECT* self, void* param)
 {
-    void* obj = self->unk10;
+    void* obj = self->pModExtra;
     if (obj != nullptr) {
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*ReleaseFunc)(void*, int);
         ReleaseFunc release = reinterpret_cast<ReleaseFunc>(vtable[0]);
         release(obj, 1);
-        self->unk10 = nullptr;
+        self->pModExtra = nullptr;
     }
     if (param != nullptr) {
         void* result = BGSObjectInstanceExtra_MakeCopy(param);
-        self->unk10 = result;
+        self->pModExtra = result;
     }
 }
 }   // namespace ns_BIPOBJECT_SetModExtra
@@ -539,14 +539,14 @@ namespace ns_BipedAnim_dtor {
 extern "C" void BipedAnim_RemoveAllParts(void* self);
 extern "C" void BIPOBJECT_dtor(void* self);
 
-struct Cls {
+struct BipedAnim {
     uint8_t unk00[8];
-    void* unk08;
+    void* pRoot;
 };
 
-extern "C" void BipedAnim_dtor(Cls* self)
+extern "C" void BipedAnim_dtor(BipedAnim* self)
 {
-    self->unk08 = nullptr;
+    self->pRoot = nullptr;
     BipedAnim_RemoveAllParts(self);
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 0x1e50;
     int esi = 0x2b;
@@ -658,33 +658,33 @@ struct EquipmentForm;
 struct EquipmentAttachment;
 struct EquipmentEffect;
 
-struct EquipmentSlot
+struct BIPOBJECT
 {
-    EquipmentForm* form;
-    EquipmentForm* replacement;
-    EquipmentAttachment* attachment;
-    uint64_t attachmentHandle;
-    uint64_t attachmentFlags;
-    uint64_t modelState;
-    SceneNode* model;
-    SceneNode* parent;
-    SceneNode* overlay;
-    EquipmentEffect* effect;
+    EquipmentForm* Parent_pObject;
+    EquipmentForm* Parent_spInstanceData;
+    EquipmentAttachment* pModExtra;
+    uint64_t pArmorAddon;
+    uint64_t pPart;
+    uint64_t pSkinTexture;
+    SceneNode* spPartClone;
+    SceneNode* HandleList;
+    SceneNode* spObjectGraphManager;
+    EquipmentEffect* spHitEffect;
     uint64_t effectFlags;
 };
 
-struct EquipmentModel
+struct BipedAnim
 {
     void* dispatch;
-    void* owner;
+    void* pRoot;
 
     enum { SlotCount = 44 };
-    EquipmentSlot slots[2 * SlotCount];
+    BIPOBJECT slots[2 * SlotCount];
 };
 
-struct EquipmentLock
+struct BSSpinLock
 {
-    uint32_t ownerThread;
+    uint32_t OwningThread;
     volatile long depth;
 
     void Release()
@@ -693,7 +693,7 @@ struct EquipmentLock
         const long remaining = previous - 1;
         if (remaining == 0)
         {
-            ownerThread = remaining;
+            OwningThread = remaining;
             _mm_mfence();
             _InterlockedCompareExchange(&depth, remaining, previous);
         }
@@ -704,22 +704,22 @@ struct EquipmentLock
     }
 };
 
-extern EquipmentLock sPartsCriticalSection;
+extern BSSpinLock sPartsCriticalSection;
 extern bool bSkipRemovePart;
 
-void BSSpinLock_Lock(EquipmentLock* lock, uint32_t retries);
-void BipedAnim_RemovePart_BIPOBJECT(EquipmentModel* model, EquipmentSlot* slot, bool reset);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t retries);
+void BipedAnim_RemovePart_BIPOBJECT(BipedAnim* model, BIPOBJECT* slot, bool reset);
 
-void BipedAnim_RemoveAllParts(EquipmentModel* model)
+void BipedAnim_RemoveAllParts(BipedAnim* model)
 {
     BSSpinLock_Lock(&sPartsCriticalSection, 0);
 
-    EquipmentSlot* slot = model->slots + EquipmentModel::SlotCount;
-    size_t remaining = EquipmentModel::SlotCount;
+    BIPOBJECT* slot = model->slots + BipedAnim::SlotCount;
+    size_t remaining = BipedAnim::SlotCount;
     do
     {
         if (!bSkipRemovePart)
-            BipedAnim_RemovePart_BIPOBJECT(model, slot - EquipmentModel::SlotCount, true);
+            BipedAnim_RemovePart_BIPOBJECT(model, slot - BipedAnim::SlotCount, true);
         BipedAnim_RemovePart_BIPOBJECT(model, slot, true);
         ++slot;
     } while (--remaining);
@@ -746,30 +746,30 @@ void ProcessIndexedRecordUnlessBypassed(void *owner, int32_t index) {
 namespace ns_BipedAnim_RemovePart_TESModel {
 extern bool bSkipRemovePart;
 
-struct Entry
+struct BIPOBJECT
 {
     char pad00[0x20];
-    void* key;          // 0x20
+    void* pPart;          // 0x20
     char pad28[0x58 - 0x28];
 };
 
-class Owner
+class BipedAnim
 {
 public:
     void BipedAnim_RemovePart_BIPOBJECT(void* entry, bool flag);
     void BipedAnim_RemovePart_TESModel(void* key, bool flag);
 
     char pad00[0x10];
-    Entry entries[0x2c];  // 0x10
+    BIPOBJECT entries[0x2c];  // 0x10
 };
 
-void Owner::BipedAnim_RemovePart_TESModel(void* target, bool flag)
+void BipedAnim::BipedAnim_RemovePart_TESModel(void* target, bool flag)
 {
     if (!bSkipRemovePart && target)
     {
         for (int i = 0; i < 0x2c; ++i)
         {
-            if (entries[i].key == target && !bSkipRemovePart)
+            if (entries[i].pPart == target && !bSkipRemovePart)
                 BipedAnim_RemovePart_BIPOBJECT(&entries[i], flag);
         }
     }
@@ -875,7 +875,7 @@ bool BipedAnim::FadeNodeOrParentCulled(NiAVObject* apObj)
 
 // @f4 0x1401c08e0
 namespace ns_BipedAnim_GetGearedUpWeaponCount {
-struct SlotHolder
+struct BipedAnim
 {
     uint8_t unk0000[0xb40];
     void* slot0;
@@ -895,7 +895,7 @@ struct SlotHolder
     void* slot7;
 };
 
-uint8_t BipedAnim_GetGearedUpWeaponCount(SlotHolder* holder)
+uint8_t BipedAnim_GetGearedUpWeaponCount(BipedAnim* holder)
 {
     uint8_t count = 0;
     if (holder->slot0 != 0)
@@ -971,11 +971,11 @@ struct BIPOBJECT {
     char pad08[0x50];
 };
 
-struct LocalBipedAnim {
+struct BipedAnim {
     char pad00[0x10];
     BIPOBJECT object[44];
     char pad1e50[0x1e50 - 0x10 - 44 * 0x58];
-    uint32_t actorRef;
+    uint32_t hActorRef;
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer
@@ -983,10 +983,10 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 // TESObjectREFR::GetBodyObject
 int TESObjectREFR_GetShieldObject(LocalTESObjectREFR* ref) throw();
 
-BIPOBJECT* BipedAnim_GetShieldObject(LocalBipedAnim* self) {
+BIPOBJECT* BipedAnim_GetShieldObject(BipedAnim* self) {
     BIPOBJECT* result = 0;
     LocalTESObjectREFR* pRef = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->actorRef, pRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hActorRef, pRef);
     LocalNiPointer<LocalTESObjectREFR> spactorRef;
     spactorRef.m_pObject = pRef;
     int index = spactorRef.m_pObject ? TESObjectREFR_GetShieldObject(spactorRef.m_pObject) : -1;
@@ -1036,11 +1036,11 @@ struct BIPOBJECT {
     char pad08[0x50];
 };
 
-struct LocalBipedAnim {
+struct BipedAnim {
     char pad00[0x10];
     BIPOBJECT object[44];
     char pad1e50[0x1e50 - 0x10 - 44 * 0x58];
-    uint32_t actorRef;
+    uint32_t hActorRef;
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer
@@ -1048,10 +1048,10 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 // TESObjectREFR::GetBodyObject
 int TESObjectREFR_GetBodyObject(LocalTESObjectREFR* ref) throw();
 
-BIPOBJECT* BipedAnim_GetBodyObject(LocalBipedAnim* self) {
+BIPOBJECT* BipedAnim_GetBodyObject(BipedAnim* self) {
     BIPOBJECT* result = 0;
     LocalTESObjectREFR* pRef = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->actorRef, pRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hActorRef, pRef);
     LocalNiPointer<LocalTESObjectREFR> spactorRef;
     spactorRef.m_pObject = pRef;
     int index = spactorRef.m_pObject ? TESObjectREFR_GetBodyObject(spactorRef.m_pObject) : -1;
@@ -1108,10 +1108,10 @@ struct ModelDatabase {
 extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *) throw();
 
-struct ModelHandle {
+struct HandleList {
   ModelEntry *entry;
-  ModelHandle() : entry(0) {}
-  ~ModelHandle() throw() {
+  HandleList() : entry(0) {}
+  ~HandleList() throw() {
     ModelEntry *current = entry;
     if (current) {
       ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1138,7 +1138,7 @@ extern int BSModelDB_Demand_BSResource(const char *, void *, void *) throw();
 
 extern BSSpinLock sPartsCriticalSection;
 extern const char str_empty[];
-struct ModelHandleList { ModelHandle* head; };
+struct HandleListHead { HandleList* head; };
 class BGSTextureSet;
 struct BIPOBJECT {
     char parentAndInstanceData[0x18];
@@ -1146,7 +1146,7 @@ struct BIPOBJECT {
     TESModel* part;
     BGSTextureSet* skinTexture;
     NiNode* partClone;
-    ModelHandleList modelHandles;
+    HandleListHead modelHandles;
     char bufferedState[0x18];
 };
 enum BIPED_OBJECT : int;
@@ -1217,7 +1217,7 @@ void BipedAnim::LoadFaceBonesModel(BIPED_OBJECT aBipedObject, NiPointer<NiNode>&
                     fullFaceBonesPath.length = fullFaceBonesPath.capacity = 0;
                     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&fullFaceBonesPath, "Meshes\\", 0);
                     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(&fullFaceBonesPath, model->GetModel());
-                    ModelHandle hres;
+                    HandleList hres;
                     ModelArgs args;
                     if (!BSModelDB_Demand_BSResource(fullFaceBonesPath.text ? fullFaceBonesPath.text : str_empty, &hres, &args)) {
                         NiPointer_NiNode_operator_assign_BipedAnim(&aspModel, &hres.entry->model);
@@ -1238,26 +1238,26 @@ struct Target;
 bool IAnimationGraphManagerHolder_SetGraphVariable_int(Target* target, void* argument, uint32_t flags);
 
 // One 0x58-byte slot; its target at +0x40.
-struct Slot {
+struct BIPOBJECT {
     char pad00[0x40];
-    Target* target;  // 40
+    Target* spObjectGraphManager;  // 40
     char pad48[0x10];
 };
 
-struct Slots {
+struct BipedAnim {
     char pad00[0x10];
-    Slot slots[1];  // 10
+    BIPOBJECT slots[1];  // 10
 
     bool BipedAnim_SetBipObjectGraphVar_int(int32_t index, void* argument, uint32_t flags);
 };
 
 // Forward to slot `index`'s target, or false when it has none.
-bool Slots::BipedAnim_SetBipObjectGraphVar_int(int32_t index, void* argument, uint32_t flags)
+bool BipedAnim::BipedAnim_SetBipObjectGraphVar_int(int32_t index, void* argument, uint32_t flags)
 {
-    Slot* slot = &slots[index];
-    if (slot != NULL && slot->target != NULL)
+    BIPOBJECT* slot = &slots[index];
+    if (slot != NULL && slot->spObjectGraphManager != NULL)
     {
-        return IAnimationGraphManagerHolder_SetGraphVariable_int(slot->target, argument, flags);
+        return IAnimationGraphManagerHolder_SetGraphVariable_int(slot->spObjectGraphManager, argument, flags);
     }
     return false;
 }
@@ -1266,34 +1266,34 @@ bool Slots::BipedAnim_SetBipObjectGraphVar_int(int32_t index, void* argument, ui
 // @f4 0x1401c19b0
 namespace ns_BipedAnim_SetBipObjectGraphVar_float {
 // An 0x58-byte entry with a target at +0x40.
-struct Entry {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* target;
-    uint64_t unk48;
+struct BIPOBJECT {
+    uint64_t Parent_pObject;
+    uint64_t Parent_spInstanceData;
+    uint64_t pModExtra;
+    uint64_t pArmorAddon;
+    uint64_t pPart;
+    uint64_t pSkinTexture;
+    uint64_t spPartClone;
+    uint64_t HandleList;
+    void* spObjectGraphManager;
+    uint64_t spHitEffect;
     uint64_t unk50;
 };
 
-struct EntryTable {
+struct BipedAnim {
     uint64_t unk00;
-    uint64_t unk08;
-    Entry entries[1];
+    uint64_t pRoot;
+    BIPOBJECT entries[1];
 };
 
 bool IAnimationGraphManagerHolder_SetGraphVariable_float(void* target, void* argument, float value);
 
 // BipedAnim_SetBipObjectGraphVar_float: forwards to the target of an indexed entry, or fails when there is none.  src: reasoned name (placeholder kept)
-bool BipedAnim_SetBipObjectGraphVar_float(EntryTable* table, int index, void* argument, float value)
+bool BipedAnim_SetBipObjectGraphVar_float(BipedAnim* table, int index, void* argument, float value)
 {
-    Entry* entry = &table->entries[index];
-    if (entry && entry->target)
-        return IAnimationGraphManagerHolder_SetGraphVariable_float(entry->target, argument, value);
+    BIPOBJECT* entry = &table->entries[index];
+    if (entry && entry->spObjectGraphManager)
+        return IAnimationGraphManagerHolder_SetGraphVariable_float(entry->spObjectGraphManager, argument, value);
     return false;
 }
 }   // namespace ns_BipedAnim_SetBipObjectGraphVar_float
@@ -1420,7 +1420,7 @@ public:
       children;
 };
 
-struct SkinInstance {
+struct Instance {
   void *dispatch;
   void *referenceData;
   NiAVObject **bones;
@@ -1436,11 +1436,11 @@ struct SkinInstance {
 class BSGeometry : public NiAVObject {
 public:
   char geometryState[0x20];
-  SkinInstance *skinInstance;
+  Instance *skinInstance;
 };
 struct BoneVisitor {
   NiNode *&skeleton;
-  SkinInstance *&skin;
+  Instance *&skin;
   unsigned &index;
 };
 extern int BipedAnim_lambda_85d514ab_operator_call(BoneVisitor *, NiAVObject **);
@@ -1467,7 +1467,7 @@ void BipedAnim::AttachToSkeleton(NiNode *apSkeleton, NiAVObject *apSkin,
     return;
   NiNode *node = apSkin->AsNode();
   if (apSkin->AsGeometry()) {
-    SkinInstance *pskin = static_cast<BSGeometry *>(apSkin)->skinInstance;
+    Instance *pskin = static_cast<BSGeometry *>(apSkin)->skinInstance;
     if (pskin) {
       unsigned m = 0;
       BoneVisitor visitor = {apSkeleton, pskin, m};
@@ -2168,22 +2168,22 @@ struct TESNPC {  // src: RTTI
     int8_t unk2cf;
 };
 
-struct ArgTag {  // src: reasoned
-    int32_t value;
+struct BGSEquipIndex {  // src: reasoned
+    int32_t uiIndex;
 };
 
 extern int32_t weaponToBipedObject[];
 
-int32_t TESObjectREFR_GetShieldObject(void* ctx, const TESNPC* npc, ArgTag flag);
+int32_t TESObjectREFR_GetShieldObject(void* ctx, const TESNPC* npc, BGSEquipIndex flag);
 
-int32_t BipedAnim_GetBipedObject(void* ctx, const TESNPC* npc, ArgTag flag) {  // src: reasoned
+int32_t BipedAnim_GetBipedObject(void* ctx, const TESNPC* npc, BGSEquipIndex flag) {  // src: reasoned
     if (npc && npc->formType == 0x2b) {
-        if (flag.value != 0) {
+        if (flag.uiIndex != 0) {
             return TESObjectREFR_GetShieldObject(ctx, npc, flag);
         }
         return weaponToBipedObject[npc->unk2cf];
     }
-    if (flag.value != 0) {
+    if (flag.uiIndex != 0) {
         return TESObjectREFR_GetShieldObject(ctx, npc, flag);
     }
     return 0x20;
@@ -2312,7 +2312,7 @@ void BipedAnim::BuildObjectArray(BSTArray<BGSObjectInstance, BSTArrayHeapAllocat
 namespace ns_BipedAnim_HideShowBufferedSkin {
 struct Node;
 
-class Object
+class NiAVObject
 {
 public:
     virtual void unk00();
@@ -2331,14 +2331,14 @@ public:
 struct Node
 {
     uint8_t unk00[0x128];
-    Object** children;
+    NiAVObject** children;
     uint8_t unk130[2];
     uint16_t childCount;
 };
 
 void BipedAnim_HideShowSkinParts(void* ctx, void* leaf, uint32_t flags, uint8_t mode);
 
-void BipedAnim_HideShowBufferedSkin(void* ctx, Object* object, uint32_t flags, uint8_t mode)
+void BipedAnim_HideShowBufferedSkin(void* ctx, NiAVObject* object, uint32_t flags, uint8_t mode)
 {
     if (object == 0)
         return;
@@ -2348,7 +2348,7 @@ void BipedAnim_HideShowBufferedSkin(void* ctx, Object* object, uint32_t flags, u
     {
         for (uint32_t i = 0; i < node->childCount; ++i)
         {
-            Object* child = node->children[i];
+            NiAVObject* child = node->children[i];
             BipedAnim_HideShowBufferedSkin(ctx, child, flags, mode);
         }
     }
@@ -2388,7 +2388,7 @@ enum BIPED_OBJECT
     BIPED_OBJECT_FIRST = 0
 };
 
-struct BipedObjects
+struct BIPOBJECT
 {
     uint8_t data[3872];
 };
@@ -2405,13 +2405,13 @@ struct Handle
 
 struct Functor
 {
-    Functor(BIPED_OBJECT object, BipedObjects* objects, Handle handle)
+    Functor(BIPED_OBJECT object, BIPOBJECT* objects, Handle handle)
         : eObject(object), pObjects(objects), actorHandle(handle)
     {
     }
 
     BIPED_OBJECT eObject;
-    BipedObjects* pObjects;
+    BIPOBJECT* pObjects;
     Handle actorHandle;
 };
 
@@ -2422,8 +2422,8 @@ protected:
     void AdjustSkinComplexion(NiAVObject* apObj, BIPED_OBJECT aeBipedObject);
 
     uint8_t base[16];
-    BipedObjects object;
-    BipedObjects bufferedObjects;
+    BIPOBJECT object;
+    BIPOBJECT bufferedObjects;
     Handle hActorRef;
 };
 
@@ -2464,9 +2464,9 @@ int BipedAnim_lambda_b43830f0_operator_call(Target** slot)
 // @f4 0x1401c4740
 namespace ns_StripFaceBonesName {
 
-struct ScratchBuffer
+struct AutoScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
 extern size_t FaceBonesSuffixLenC;
@@ -2475,8 +2475,8 @@ void BSFixedString_ctor_2(FixedString* destination, const FixedString* source);
 const char* BSFixedString_QString(const FixedString* text);
 uint32_t BSFixedString_QLength(const FixedString* text);
 void BSFixedString_operator_shl(FixedString* text, const char* replacement);
-void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchBuffer* buffer, size_t size, size_t alignment);
-void MemoryManager_AutoScrapBuffer_dtor(ScratchBuffer* buffer);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, size_t size, size_t alignment);
+void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 const char* BSstristr_BGSModelMaterialSwap(const char* text, const char* substring);
 
 FixedString* StripFaceBonesName(FixedString* result, const FixedString* name)
@@ -2487,9 +2487,9 @@ FixedString* StripFaceBonesName(FixedString* result, const FixedString* name)
     {
         const size_t markerOffset = marker - BSFixedString_QString(name);
         const uint32_t bufferSize = BSFixedString_QLength(name) + 1;
-        ScratchBuffer scratch;
+        AutoScrapBuffer scratch;
         MemoryManager_AutoScrapBuffer_ctor_uint64(&scratch, bufferSize, 8);
-        char* buffer = scratch.data;
+        char* buffer = scratch.pPtr;
         memcpy_s(buffer, bufferSize, BSFixedString_QString(name), bufferSize);
 
         const size_t suffixOffset = markerOffset + FaceBonesSuffixLenC;
@@ -2992,7 +2992,7 @@ namespace ns_BipedAnim_lambda_1de7ca08_operator_call {
 // trailer. Always reports success (0).
 // src: reasoned name unknown; kept as the placeholder.
 
-struct Stream {
+struct bhkNPCollisionObject {
     virtual void unk000();
     virtual void unk008();
     virtual void unk010();
@@ -3049,9 +3049,9 @@ struct Record {
     uint32_t value;
 };
 
-void bhkNPCollisionObject_SetMotionType(Stream* stream, uint32_t kind);
+void bhkNPCollisionObject_SetMotionType(bhkNPCollisionObject* stream, uint32_t kind);
 
-uint32_t BipedAnim_lambda_1de7ca08_operator_call(Record* record, Stream* stream)
+uint32_t BipedAnim_lambda_1de7ca08_operator_call(Record* record, bhkNPCollisionObject* stream)
 {
     stream->WritePointer(record->pointer);
     stream->WriteUInt(record->value);
@@ -3422,19 +3422,19 @@ int BipedAnim_lambda_a72887d3_operator_call(void** object, uint32_t* source)
 // @f4 0x1401c5ee0
 namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Add_NiAVObject {
 // A reference-counted object the array keeps pointers to.
-struct ReferencedObject {
+struct NiAVObject {
     void* dispatch;
-    long referenceCount;
+    long m_uiRefCount;
 };
 
 // The array's element: keeps its object alive for as long as it is stored.
 struct ObjectPointer {
-    ReferencedObject* object;
+    NiAVObject* object;
 
-    explicit ObjectPointer(ReferencedObject* value) : object(value)
+    explicit ObjectPointer(NiAVObject* value) : object(value)
     {
         if (value)
-            _InterlockedIncrement(&value->referenceCount);
+            _InterlockedIncrement(&value->m_uiRefCount);
     }
 };
 
@@ -3454,7 +3454,7 @@ struct ObjectPointerArray {
 };
 
 // Appends an object pointer, growing the block when needed; returns its index, or -1.
-uint32_t BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Add_NiAVObject(ObjectPointerArray* array, ReferencedObject* object)
+uint32_t BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Add_NiAVObject(ObjectPointerArray* array, NiAVObject* object)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array->allocator);
     uint32_t index = array->base.AddUninitialized(allocator, array->allocator.capacity,
@@ -3565,13 +3565,13 @@ struct Container
     uint32_t count;
 };
 
-struct SearchValue
+struct BGSObjectInstance
 {
-    uint64_t first;
-    uint64_t second;
+    uint64_t pObject;
+    uint64_t spInstanceData;
 };
 
-int Find_BGSObjectInstance_ArrayEqualFunctor(Container* object, SearchValue* target, uint32_t startIndex)
+int Find_BGSObjectInstance_ArrayEqualFunctor(Container* object, BGSObjectInstance* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -3579,8 +3579,8 @@ int Find_BGSObjectInstance_ArrayEqualFunctor(Container* object, SearchValue* tar
     {
         if (result != -1)
             break;
-        if (target->first == object->entries[startIndex].first &&
-            target->second == object->entries[startIndex].second)
+        if (target->pObject == object->entries[startIndex].first &&
+            target->spInstanceData == object->entries[startIndex].second)
             result = startIndex;
     }
     return result;
@@ -3884,11 +3884,11 @@ public:
     virtual void* GetTarget();
 };
 
-struct Owner {
+struct NiNode {
     char pad000[0x128];
-    Child** children;     // 0x128
+    Child** m_kChildren_m_pBase;     // 0x128
     char pad130[2];
-    uint16_t childCount;            // 0x132
+    uint16_t m_kChildren_m_usSize;            // 0x132
 };
 
 struct Closure {
@@ -3900,17 +3900,17 @@ struct Closure {
 
 void* BipedAnim_AttachSkinnedObject(void* context, void* target, void* zero, uint32_t mode, uint8_t flag);
 
-int NiNode_ForEachChild_lambda_8a2b0c07(Owner* owner, Closure* closure)
+int NiNode_ForEachChild_lambda_8a2b0c07(NiNode* owner, Closure* closure)
 {
     uint32_t i = 0;
     bool done = false;
     while (!done)
     {
-        if (i >= owner->childCount)
+        if (i >= owner->m_kChildren_m_usSize)
             done = true;
         else
         {
-            Child* child = owner->children[i];
+            Child* child = owner->m_kChildren_m_pBase[i];
             if (child)
             {
                 void* target = child->GetTarget();
@@ -4158,7 +4158,7 @@ struct ModIndexData
 
 struct ModIndexFunctor;
 
-class LocalBGSObjectInstanceExtra
+class BGSObjectInstanceExtra
 {
 public:
     char m_pad00[0x18];
@@ -4231,7 +4231,7 @@ struct ModIndexFunctor
 };
 
 // src: public PC_PDB_2019 0x1401c6590 BGSObjectInstanceExtra::ForEachModIndexData
-void LocalBGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_a72887d3(ModIndexFunctor& arFunctor) const
+void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_a72887d3(ModIndexFunctor& arFunctor) const
 {
     if (pData)
     {
@@ -4248,26 +4248,26 @@ void LocalBGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lam
 // @f4 0x1401c6870
 namespace ns_IsInArray_BGSObjectInstance_ArrayEqualFunctor {
 // An entry of the local form ID table: two 64-bit words compared as a unit.
-struct ScopeEntry {
-    uint64_t low;
-    uint64_t high;
+struct BGSObjectInstance {
+    uint64_t pObject;
+    uint64_t spInstanceData;
 };
 
 // Table of scope entries with the element count in the functor vtable slot
 // that follows the allocator pointer.
 struct ScopeTable {
-    ScopeEntry* entries;
+    BGSObjectInstance* entries;
     uint64_t unused;
     uint32_t size;
 };
 
 // Returns true when no entry of the table matches the given 16-byte key.
-bool IsInArray_BGSObjectInstance_ArrayEqualFunctor(ScopeTable* table, const ScopeEntry* key) {
+bool IsInArray_BGSObjectInstance_ArrayEqualFunctor(ScopeTable* table, const BGSObjectInstance* key) {
     uint32_t index = 0;
     uint32_t found = 0xFFFFFFFF;
     for (; index < table->size && found == 0xFFFFFFFF; ++index) {
-        const ScopeEntry& entry = table->entries[index];
-        if (key->low == entry.low && key->high == entry.high) {
+        const BGSObjectInstance& entry = table->entries[index];
+        if (key->pObject == entry.pObject && key->spInstanceData == entry.spInstanceData) {
             found = index;
         }
     }
@@ -4277,25 +4277,25 @@ bool IsInArray_BGSObjectInstance_ArrayEqualFunctor(ScopeTable* table, const Scop
 
 // @f4 0x1401c68d0
 namespace ns_IsInArray_BGSObjectInstance_BSTArrayHeapAllocator_BGSObjectInstance {
-struct BindingKey
+struct BGSObjectInstance
 {
-    const void* handler;
-    const void* context;
+    const void* pObject;
+    const void* spInstanceData;
 
-    bool operator==(const BindingKey& other) const
+    bool operator==(const BGSObjectInstance& other) const
     {
-        return handler == other.handler && context == other.context;
+        return pObject == other.pObject && spInstanceData == other.spInstanceData;
     }
 };
 
 struct BindingArray
 {
-    const BindingKey* entries;
+    const BGSObjectInstance* entries;
     void* allocator;
     uint32_t count;
 };
 
-bool IsInArray_BGSObjectInstance_BSTArrayHeapAllocator_BGSObjectInstance(const BindingArray* bindings, const BindingKey& key)
+bool IsInArray_BGSObjectInstance_BSTArrayHeapAllocator_BGSObjectInstance(const BindingArray* bindings, const BGSObjectInstance& key)
 {
     uint32_t index = 0;
     uint32_t found = uint32_t(-1);
@@ -4307,12 +4307,12 @@ bool IsInArray_BGSObjectInstance_BSTArrayHeapAllocator_BGSObjectInstance(const B
         {
             if (found != uint32_t(-1))
                 break;
-            const BindingKey* entry = reinterpret_cast<const BindingKey*>(
+            const BGSObjectInstance* entry = reinterpret_cast<const BGSObjectInstance*>(
                 reinterpret_cast<const uint8_t*>(bindings->entries) + byteOffset);
             if (key == *entry)
                 found = index;
             ++index;
-            byteOffset += sizeof(BindingKey);
+            byteOffset += sizeof(BGSObjectInstance);
         } while (index < count);
     }
     return found != uint32_t(-1);
@@ -4324,7 +4324,7 @@ namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_170789d2 {
 extern void* NiObjectNET_GetExtraData(void*, void*);
 extern unsigned char FixedStrings_strPrn[];
 
-struct Object {
+struct NiAVObject {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -4350,7 +4350,7 @@ struct Object {
     int BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void*** arg);
 };
 
-int Object::BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void*** arg)
+int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void*** arg)
 {
     uint32_t i = 0;
     int result = 0;
@@ -4368,7 +4368,7 @@ int Object::BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void*** arg)
                         if (result == 1) {
                             break;
                         }
-                        Object* child = *(Object**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
+                        NiAVObject* child = *(NiAVObject**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
                         result = child->BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(arg);
                         ++i;
                     } while (i < count);
@@ -4418,7 +4418,7 @@ struct Visitor {
     uint8_t* pFlag;
 };
 
-class Object {
+class NiAVObject {
 public:
     virtual void vf0();
     virtual void vf1();
@@ -4429,12 +4429,12 @@ public:
 
 struct Node {
     uint8_t pad0[0x128];
-    Object** objects;
+    NiAVObject** objects;
     uint8_t pad1[0x2];
     uint16_t count;
 };
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_ba6f0b0c(Object* apAVObject, const Visitor& visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_ba6f0b0c(NiAVObject* apAVObject, const Visitor& visitor)
 {
     uint32_t i = 0;
     int result = 0;
@@ -4452,7 +4452,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_ba6f0b0c(Object* apAVObject, cons
                     do {
                         if (result == 1)
                             break;
-                        Object* child = node->objects[i];
+                        NiAVObject* child = node->objects[i];
                         result = BSVisit_TraverseScenegraphAVObjects_lambda_ba6f0b0c(child, visitor);
                         ++i;
                     } while (i < count);
@@ -4506,7 +4506,7 @@ struct Geometry
     void* skinInstance;  // +0x140
 };
 
-struct Object2
+struct NiAVObject
 {
     virtual void unk00();
     virtual void unk08();
@@ -4519,14 +4519,14 @@ struct Object2
     virtual Geometry* unk40();  // +0x40
 };
 
-struct Object3 : Object2
+struct Object3 : NiAVObject
 {
     char pad8[0x120];
-    Object2** children;  // +0x128
+    NiAVObject** children;  // +0x128
     unsigned short capacity;          // +0x130
     unsigned short count;             // +0x132
 
-    Object2* GetAt(unsigned int index) const { return children[index]; }
+    NiAVObject* GetAt(unsigned int index) const { return children[index]; }
 };
 
 enum BSVisitControl
@@ -4540,7 +4540,7 @@ struct Visitor
 {
     bool* found;
 
-    BSVisitControl operator()(Object2* obj) const
+    BSVisitControl operator()(NiAVObject* obj) const
     {
         Geometry* geom = obj->unk40();
         if (geom)
@@ -4550,7 +4550,7 @@ struct Visitor
 };
 
 // src: PC_PDB_2019 0x1401c6c50
-BSVisitControl BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(Object2* apAVObject, const Visitor& visitor)
+BSVisitControl BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(NiAVObject* apAVObject, const Visitor& visitor)
 {
     BSVisitControl result = kContinue;
     if (apAVObject) {
@@ -4636,7 +4636,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -4651,7 +4651,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -4660,7 +4660,7 @@ struct Node {
 int BipedAnim_lambda_79cae000_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_79cae000(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_79cae000(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -4671,7 +4671,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_79cae000(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_79cae000(child, visitor);
             }
         }
@@ -4752,7 +4752,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -4767,7 +4767,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -4776,7 +4776,7 @@ struct Node {
 int DoAdjustSkinComplexion_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_DoAdjustSkinComplexion(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_DoAdjustSkinComplexion(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -4787,7 +4787,7 @@ int BSVisit_TraverseScenegraphGeometries_DoAdjustSkinComplexion(Object* object, 
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_DoAdjustSkinComplexion(child, visitor);
             }
         }
@@ -4801,7 +4801,7 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor {
 struct Node;
 struct Leaf;
 
-class Object {
+class NiAVObject {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -4816,7 +4816,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;
+    NiAVObject** children;
     uint16_t capacity;
     uint16_t count;
 };
@@ -4825,7 +4825,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 
 void BGSDecalManager_RemoveAllDecalsFrom3D(void* manager, Leaf* leaf);
 
-int BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -4836,7 +4836,7 @@ int BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor(Object* object, voi
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor(child, visitor);
             }
         }
@@ -4909,19 +4909,19 @@ void* BGSObjectInstanceT_TESObjectARMO_ctor_TBO_InstanceData(void* apThis)
 
 // @f4 0x1401c7250
 namespace ns_BGSObjectInstanceT_TESObjectWEAP_ctor_BGSObjectInstance {
-struct Arg1;
+struct BGSObjectInstance;
 
-struct Arg1
+struct BGSObjectInstance
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 pObject;
+	unsigned __int64 spInstanceData;
 };
 
 void BGSObjectInstance_ctor_TESForm(unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned __int64 BGSObjectInstanceT_TESObjectWEAP_ctor_BGSObjectInstance(unsigned __int64 auiArg0, Arg1* apArg1)
+unsigned __int64 BGSObjectInstanceT_TESObjectWEAP_ctor_BGSObjectInstance(unsigned __int64 auiArg0, BGSObjectInstance* apArg1)
 {
-	BGSObjectInstance_ctor_TESForm(auiArg0, apArg1->u0, apArg1->u8);
+	BGSObjectInstance_ctor_TESForm(auiArg0, apArg1->pObject, apArg1->spInstanceData);
 	return auiArg0;
 }
 }   // namespace ns_BGSObjectInstanceT_TESObjectWEAP_ctor_BGSObjectInstance
@@ -5212,16 +5212,16 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct OwnedController
 {
 	char pad00[0x18];
-	NiRefObject* p18;
+	NiRefObject* spAttachRootOverride;
 };
-void ReferenceEffectController_dtor(Object* apThis);
+void ReferenceEffectController_dtor(OwnedController* apThis);
 
-void OwnedController_dtor(Object* apThis)
+void OwnedController_dtor(OwnedController* apThis)
 {
-	if (NiRefObject* p18 = apThis->p18)
+	if (NiRefObject* p18 = apThis->spAttachRootOverride)
 	{
 		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
 			p18->DeleteThis();
@@ -5531,10 +5531,10 @@ struct HandleRegistry
     unsigned uiStep;
 };
 
-struct LocalHandleList
+struct HandleList
 {
     void* hHandle;
-    LocalHandleList* pNext;
+    HandleList* pNext;
 };
 
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);
@@ -5543,7 +5543,7 @@ void MemoryManager_UpdateInitState(void* cbuffer, unsigned* fence);
 void MemoryManager_Deallocate(void* cbuffer, void* object, bool freeMemory);
 
 // BSModelDB::HandleListHead::HandleList::`scalar deleting destructor'  // src: PC_PDB_2019 0x1401c7e90
-void* BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor(LocalHandleList* object, unsigned int flags)
+void* BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor(HandleList* object, unsigned int flags)
 {
     void* entry = object->hHandle;
     if (entry != nullptr)
@@ -5739,13 +5739,13 @@ struct HandleList
     HandleList(LocalHandle& aHandle) : Handle(aHandle), pNext(0) {}
 };
 
-struct LocalHandleListHead
+struct HandleListHead
 {
     HandleList* pHead;
     void Add(LocalHandle& aHandle);
 };
 
-void BSModelDB_HandleListHead_Add(LocalHandleListHead* self, LocalHandle& aHandle)
+void BSModelDB_HandleListHead_Add(HandleListHead* self, LocalHandle& aHandle)
 {
     HandleList* pHead = self->pHead;
     void* pMem = LocalMemoryManager::Alloc(sizeof(HandleList));
@@ -5847,20 +5847,20 @@ struct ItemPtr
     ItemPtr(ItemPtr& other) throw() : ptr(other.release()) {}
 };
 
-struct Node
+struct HandleList
 {
-    Node(ItemPtr& s) throw() : value(s), next(0) {}
+    HandleList(ItemPtr& s) throw() : value(s), next(0) {}
     static void* operator new(size_t size) { return Allocate(size); }
     ItemPtr value;
-    Node* next;
+    HandleList* next;
 };
 
-Node* BSModelDB_HandleListHead_HandleList_AddTo(Node* where, ItemPtr& source)
+HandleList* BSModelDB_HandleListHead_HandleList_AddTo(HandleList* where, ItemPtr& source)
 {
-    Node* node = new Node(source);
+    HandleList* node = new HandleList(source);
     if (where)
     {
-        Node* old = where->next;
+        HandleList* old = where->next;
         where->next = node;
         node->next = old;
         return where;
@@ -6251,18 +6251,18 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(RefCounted** items)
 
 // @f4 0x1401c88a0
 namespace ns_BSFlattenedBoneRef_DemandBoneNode {
-struct Object
+struct BSFlattenedBoneRef
 {
-    void* unknown000;
-    int32_t unknown008;
+    void* spBaseObj;
+    int32_t iBone;
 };
 
 void BSFlattenedBoneTree_GetOrCreateBoneNode_int(void* target, int32_t index, bool* flag);
 
-void BSFlattenedBoneRef_DemandBoneNode(Object* object)
+void BSFlattenedBoneRef_DemandBoneNode(BSFlattenedBoneRef* object)
 {
-    void* target = object->unknown000;
-    int32_t index = object->unknown008;
+    void* target = object->spBaseObj;
+    int32_t index = object->iBone;
     if (index >= 0 && target != nullptr)
     {
         bool flag = false;
@@ -6280,22 +6280,22 @@ void RefPtrArray::ReleaseRange(uint32_t index, uint32_t count) { RefCounted** p 
 
 // @f4 0x1401c8930
 namespace ns_NiObject_DynamicCast_BipedAnim {
-struct TypeInfo
+struct NiRTTI
 {
-    const char* name;
-    const TypeInfo* base;
+    const char* m_pcName;
+    const NiRTTI* m_pkBaseRTTI;
 };
 
-struct TypedObject
+struct NiObject
 {
     virtual void slot0();
     virtual void slot1();
-    virtual const TypeInfo* GetType() const;
-    TypedObject* NiObject_DynamicCast_BipedAnim(const TypeInfo* wanted);
+    virtual const NiRTTI* GetType() const;
+    NiObject* NiObject_DynamicCast_BipedAnim(const NiRTTI* wanted);
 
-    bool IsKindOfType(const TypeInfo* wanted) const
+    bool IsKindOfType(const NiRTTI* wanted) const
     {
-        for (const TypeInfo* type = GetType(); type; type = type->base)
+        for (const NiRTTI* type = GetType(); type; type = type->m_pkBaseRTTI)
             if (type == wanted)
                 return true;
         return false;
@@ -6303,7 +6303,7 @@ struct TypedObject
 };
 
 // src: New Vegas Gamebryo RTTI chain test.
-TypedObject* TypedObject::NiObject_DynamicCast_BipedAnim(const TypeInfo* wanted)
+NiObject* NiObject::NiObject_DynamicCast_BipedAnim(const NiRTTI* wanted)
 {
     return IsKindOfType(wanted) ? this : 0;
 }
@@ -6458,41 +6458,41 @@ void NiAVObject::SetLocalTransform(const NiTransform& arTrans)
 
 // @f4 0x1401c8eb0
 namespace ns_BSSkin_Instance_SetRootParent {
-struct UnkObject {
+struct Instance {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t BoneA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t BoneTransA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
+    uint64_t spBoneData;
+    void* pRootParent;
 };
 
-void BSSkin_Instance_SetRootParent(UnkObject* self, void* value) {
-    self->unk48 = value;
+void BSSkin_Instance_SetRootParent(Instance* self, void* value) {
+    self->pRootParent = value;
 }
 }   // namespace ns_BSSkin_Instance_SetRootParent
 
 // @f4 0x1401c8ec0
 namespace ns_NiCloningProcess_SetScale {
-struct Object;
+struct NiCloningProcess;
 
-struct Object
+struct NiCloningProcess
 {
 	char pad00[0x68];
-	float f68;
-	float f6c;
-	float f70;
+	float Scale_x;
+	float Scale_y;
+	float Scale_z;
 };
 
-void NiCloningProcess_SetScale(Object* apThis, float afArg1)
+void NiCloningProcess_SetScale(NiCloningProcess* apThis, float afArg1)
 {
-	apThis->f70 = afArg1;
-	apThis->f6c = afArg1;
-	apThis->f68 = afArg1;
+	apThis->Scale_z = afArg1;
+	apThis->Scale_y = afArg1;
+	apThis->Scale_x = afArg1;
 }
 }   // namespace ns_NiCloningProcess_SetScale
 
@@ -6547,7 +6547,7 @@ public:
 };
 
 // Reasoned: forwards to the interface member at 0x68.
-struct TESRace_UseBipedObjectFor1stPerson_Owner
+struct TESRace
 {
     void TESRace_UseBipedObjectFor1stPerson();
 
@@ -6555,7 +6555,7 @@ struct TESRace_UseBipedObjectFor1stPerson_Owner
     TESRace_UseBipedObjectFor1stPerson_Interface part; // 0x68
 };
 
-void TESRace_UseBipedObjectFor1stPerson_Owner::TESRace_UseBipedObjectFor1stPerson()
+void TESRace::TESRace_UseBipedObjectFor1stPerson()
 {
     part.Run();
 }

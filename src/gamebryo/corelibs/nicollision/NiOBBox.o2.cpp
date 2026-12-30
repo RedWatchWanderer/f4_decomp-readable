@@ -3,20 +3,20 @@
 #include <xmmintrin.h>
 
 // @f4 0x141c07eb0
-struct BoxVector
+struct NiPoint3
 {
     float x, y, z;
 
-    BoxVector() {}
-    BoxVector(const BoxVector& other)
+    NiPoint3() {}
+    NiPoint3(const NiPoint3& other)
     {
         y = other.y;
         x = other.x;
         z = other.z;
     }
-    BoxVector(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
 
-    BoxVector& operator=(const BoxVector& p)
+    NiPoint3& operator=(const NiPoint3& p)
     {
         x = p.x;
         y = p.y;
@@ -50,60 +50,60 @@ struct __declspec(align(16)) PackedBoxVector {
     }
 };
 
-struct BoxRotation
+struct NiMatrix3
 {
     float entry[3][4];
-    BoxVector rotate(const BoxVector& point) const
+    NiPoint3 rotate(const NiPoint3& point) const
     {
         const float xFromX = entry[0][0] * point.x;
-        return BoxVector(xFromX + entry[1][0] * point.y + entry[2][0] * point.z,
+        return NiPoint3(xFromX + entry[1][0] * point.y + entry[2][0] * point.z,
                          entry[0][1] * point.x + entry[1][1] * point.y + entry[2][1] * point.z,
                          entry[0][2] * point.x + entry[1][2] * point.y + entry[2][2] * point.z);
     }
 };
 
-struct BoxTransform
+struct NiTransform
 {
-    BoxRotation rotation;
-    BoxVector translation;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 struct BoxFrame
 {
-    BoxVector center;
-    BoxVector axis[3];
+    NiPoint3 center;
+    NiPoint3 axis[3];
     float extent[3];
 };
 
-struct OrientedBoxFrames
+struct NiOBBox
 {
     BoxFrame model, world;
 };
 
-void NiOBBox_Transform(OrientedBoxFrames& box, const BoxTransform& transform)
+void NiOBBox_Transform(NiOBBox& box, const NiTransform& transform)
 {
     PackedBoxVector offset;
-    offset.coordinates[0] = transform.translation.x;
-    offset.coordinates[1] = transform.translation.y;
-    offset.coordinates[2] = transform.translation.z;
+    offset.coordinates[0] = transform.m_Translate.x;
+    offset.coordinates[1] = transform.m_Translate.y;
+    offset.coordinates[2] = transform.m_Translate.z;
     PackedBoxVector rotated;
-    const BoxVector point = box.model.center;
+    const NiPoint3 point = box.model.center;
     rotated.coordinates[0] =
-        transform.rotation.entry[0][0] * point.x + transform.rotation.entry[1][0] * point.y +
-        transform.rotation.entry[2][0] * point.z;
+        transform.m_Rotate.entry[0][0] * point.x + transform.m_Rotate.entry[1][0] * point.y +
+        transform.m_Rotate.entry[2][0] * point.z;
     rotated.coordinates[1] =
-        transform.rotation.entry[0][1] * point.x + transform.rotation.entry[1][1] * point.y +
-        transform.rotation.entry[2][1] * point.z;
+        transform.m_Rotate.entry[0][1] * point.x + transform.m_Rotate.entry[1][1] * point.y +
+        transform.m_Rotate.entry[2][1] * point.z;
     rotated.coordinates[2] =
-        transform.rotation.entry[0][2] * point.x + transform.rotation.entry[1][2] * point.y +
-        transform.rotation.entry[2][2] * point.z;
-    PackedBoxVector result = offset + rotated * transform.scale;
+        transform.m_Rotate.entry[0][2] * point.x + transform.m_Rotate.entry[1][2] * point.y +
+        transform.m_Rotate.entry[2][2] * point.z;
+    PackedBoxVector result = offset + rotated * transform.m_fScale;
     __m128 center = result.packed;
-    box.world.center = BoxVector(center.m128_f32[0], center.m128_f32[1], center.m128_f32[2]);
-    box.world.axis[0] = transform.rotation.rotate(box.model.axis[0]);
-    box.world.axis[1] = transform.rotation.rotate(box.model.axis[1]);
-    box.world.axis[2] = transform.rotation.rotate(box.model.axis[2]);
+    box.world.center = NiPoint3(center.m128_f32[0], center.m128_f32[1], center.m128_f32[2]);
+    box.world.axis[0] = transform.m_Rotate.rotate(box.model.axis[0]);
+    box.world.axis[1] = transform.m_Rotate.rotate(box.model.axis[1]);
+    box.world.axis[2] = transform.m_Rotate.rotate(box.model.axis[2]);
     for (int axis = 0; axis < 3; ++axis)
-        box.world.extent[axis] = box.model.extent[axis] * transform.scale;
+        box.world.extent[axis] = box.model.extent[axis] * transform.m_fScale;
 }

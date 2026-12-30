@@ -327,15 +327,15 @@ void TESObjectREFR::Predestroy() {
 
 // @f4 0x1403edd80
 namespace ns_TESObjectREFR_GetEditorLocation_NiPoint3 {
-struct Lock
+struct BSReadWriteLock
 {
 };
 
-struct Manager
+struct ExtraDataList
 {
     void* unk00;
     uint8_t lookup[0x18];
-    Lock lock;
+    BSReadWriteLock ExtraRWLock;
 };
 
 struct Record
@@ -359,53 +359,53 @@ struct Object
     void* related;
 };
 
-struct Object2
+struct NiPoint3
 {
     uint32_t x;
     uint32_t y;
     uint32_t z;
 };
 
-struct Source
+struct TESObjectREFR
 {
     void** vtbl;
     uint8_t unk08[0xb0];
-    Object* unkB8;
-    uint32_t unkC0;
-    uint32_t unkC4;
-    uint32_t unkC8;
+    Object* pParentCell;
+    uint32_t data_Angle_x;
+    uint32_t data_Angle_y;
+    uint32_t data_Angle_z;
     uint32_t unkCC;
-    uint32_t unkD0;
-    uint32_t unkD4;
-    uint32_t unkD8;
+    uint32_t data_Location_x;
+    uint32_t data_Location_y;
+    uint32_t data_Location_z;
     uint8_t unkDC[0x24];
-    Manager* unk100;
+    ExtraDataList* spExtraList;
 };
 
-typedef Object* (*GetObjectFn)(Source*);
+typedef Object* (*GetObjectFn)(TESObjectREFR*);
 
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
-Object* ExtraDataList_GetStartingWorldOrCell(Manager* manager);
+Object* ExtraDataList_GetStartingWorldOrCell(ExtraDataList* manager);
 void* BaseExtraList_GetExtraData(void* lookup, uint8_t kind);
 
 struct ScopeLock
 {
-    explicit ScopeLock(Lock* lock) : ptr(lock) { BSReadWriteLock_LockForRead(ptr); }
+    explicit ScopeLock(BSReadWriteLock* lock) : ptr(lock) { BSReadWriteLock_LockForRead(ptr); }
     ~ScopeLock() { if (ptr) BSReadWriteLock_UnlockRead(ptr); }
 
-    Lock* ptr;
+    BSReadWriteLock* ptr;
 };
 
-bool TESObjectREFR_GetEditorLocation(Source* self, Object2* outA, Object2* outB, Object** outHandle, Object* fallback)
+bool TESObjectREFR_GetEditorLocation(TESObjectREFR* self, NiPoint3* outA, NiPoint3* outB, Object** outHandle, Object* fallback)
 {
-    Object* found = ExtraDataList_GetStartingWorldOrCell(self->unk100);
+    Object* found = ExtraDataList_GetStartingWorldOrCell(self->spExtraList);
     *outHandle = found;
     if (found != 0)
         goto LocalFound;
 
     Object* candidate = 0;
-    Object* parent = self->unkB8;
+    Object* parent = self->pParentCell;
     if (parent == 0)
         parent = ((GetObjectFn)self->vtbl[0xbe])(self);
 
@@ -416,7 +416,7 @@ bool TESObjectREFR_GetEditorLocation(Source* self, Object2* outA, Object2* outB,
     if (candidate != 0)
         goto LocalFound;
 
-    Object* value = self->unkB8;
+    Object* value = self->pParentCell;
     if (value == 0)
     {
         value = fallback;
@@ -433,8 +433,8 @@ check:
     return false;
 
 LocalFound:
-    Manager* manager = self->unk100;
-    Lock* lock = &manager->lock;
+    ExtraDataList* manager = self->spExtraList;
+    BSReadWriteLock* lock = &manager->ExtraRWLock;
     Record* record;
     {
         ScopeLock guard(lock);
@@ -452,12 +452,12 @@ LocalFound:
     }
     else
     {
-        outA->x = self->unkD0;
-        outA->y = self->unkD4;
-        outA->z = self->unkD8;
-        outB->x = self->unkC0;
-        outB->y = self->unkC4;
-        outB->z = self->unkC8;
+        outA->x = self->data_Location_x;
+        outA->y = self->data_Location_y;
+        outA->z = self->data_Location_z;
+        outB->x = self->data_Angle_x;
+        outB->y = self->data_Angle_y;
+        outB->z = self->data_Angle_z;
     }
 
     return true;
@@ -1499,13 +1499,13 @@ public:
 
 void* BSUtilities_GetObjectByName(void* node, const BSFixedString& name, bool a, bool b);
 
-struct Object
+struct TESObjectREFR
 {
     void* TESObjectREFR_GetActorBone(void* node, const char* name);
 };
 
 // Looks the name up under the node.
-void* Object::TESObjectREFR_GetActorBone(void* node, const char* name)
+void* TESObjectREFR::TESObjectREFR_GetActorBone(void* node, const char* name)
 {
     return BSUtilities_GetObjectByName(node, BSFixedString(name), true, true);
 }
@@ -6135,9 +6135,9 @@ struct Entry4006e0 {
     uint8_t sub18[8];
 };
 
-struct Arg4006e0 {
+struct ActorValueInfo {
     uint8_t unk00[0x184];
-    float f184;
+    float fDefaultValue;
 };
 
 struct Obj4006e0 {
@@ -6148,13 +6148,13 @@ struct Obj4006e0 {
 };
 
 extern Entry4006e0* BaseExtraList_GetExtraData(void* sub, uint8_t key);
-extern float ActorValueStorage_GetBaseActorValue(void* sub18, Arg4006e0* arg);
+extern float ActorValueStorage_GetBaseActorValue(void* sub18, ActorValueInfo* arg);
 extern void* TESForm_GetFormComponent_2(void* ptr88, uint32_t tag);
-extern float BGSPropertySheet_GetPropertyValue(void* p, Arg4006e0* arg);
+extern float BGSPropertySheet_GetPropertyValue(void* p, ActorValueInfo* arg);
 
 // src: PC_PDB_2019 0x1404006e0
-float LocalFn(Obj4006e0* self, Arg4006e0* arg) {
-    float val = arg->f184;
+float LocalFn(Obj4006e0* self, ActorValueInfo* arg) {
+    float val = arg->fDefaultValue;
     InnerA8* inner = self->innerA8;
     Entry4006e0* e;
     {
@@ -6207,7 +6207,7 @@ struct ExtraDataList {
     BSReadWriteLock lock;
 };
 
-struct ValueOwner {
+struct TESObjectREFR {
     float TESObjectREFR_GetModifier(int32_t index, ValueKey* key);
 
     uint8_t unk00[0xa8];
@@ -6215,7 +6215,7 @@ struct ValueOwner {
 };
 
 // Reads value index of the key's table in extra data 0xC2.
-float ValueOwner::TESObjectREFR_GetModifier(int32_t index, ValueKey* key) {
+float TESObjectREFR::TESObjectREFR_GetModifier(int32_t index, ValueKey* key) {
     ExtraDataList* extras = extraList;
     ValueExtra* extra;
     {
@@ -7747,12 +7747,12 @@ public:
     void GetAttachRef(NiPointer<TESObjectREFR>&) const;
 };
 
-struct LoadedRefData {
+struct LOADED_REF_DATA {
     uint8_t sceneData[0x20];
-    uint16_t flags;
+    uint16_t iFlags;
 
-    bool IsHavokInitialized() const { return (static_cast<uint8_t>(flags) & 1) == 1; }
-    void MarkHavokInitialized() { flags |= 1; }
+    bool IsHavokInitialized() const { return (static_cast<uint8_t>(iFlags) & 1) == 1; }
+    void MarkHavokInitialized() { iFlags |= 1; }
 };
 
 class BGSLargeRefData {
@@ -7901,7 +7901,7 @@ public:
     NiPoint3 position;
     TESForm* baseObject;
     uint8_t referenceData[8];
-    LoadedRefData* loadedData;
+    LOADED_REF_DATA* loadedData;
     uint8_t loadedDataState[8];
     ExtraDataList* extraList;
 };
@@ -8829,12 +8829,12 @@ public:
     uint8_t  formType;           // +0x1a
 };
 
-class BaseForm
+class TESObjectCELL
 {
 public:
     virtual void V00();
-    uint64_t unk08;
-    uint32_t flags;              // +0x10
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;              // +0x10
 };
 
 struct LoadedData
@@ -8846,7 +8846,7 @@ struct LoadedData
 };
 
 
-struct ExtraList
+struct ExtraDataList
 {
     uint64_t  unk00;
     uint64_t  data[3];           // +0x08
@@ -8933,25 +8933,25 @@ public:
     uint8_t      unk1b[5];
     HandleObject handle;         // +0x20
     uint64_t     unk30[17];
-    BaseForm*    baseForm;       // +0xb8
+    TESObjectCELL*    baseForm;       // +0xb8
     uint64_t     unkc0[4];
     ParentCell*  parentCell;     // +0xe0
     uint64_t     unke8;
     LoadedData*  loadedData;     // +0xf0
     uint64_t     unkf8;
-    ExtraList*   extraList;      // +0x100
+    ExtraDataList*   extraList;      // +0x100
     uint64_t     unk108[4];
     AIProcess    process;        // +0x128
     uint64_t     unk130[58];
     void*        combatGroup;    // +0x300
 };
 
-struct AnimUpdate
+struct NiUpdateData
 {
-    float    time;
-    void*    unk08;
+    float    fTime;
+    void*    pCamera;
     uint64_t unk10;
-    uint32_t unk18;
+    uint32_t FadeNodeDepth;
 };
 
 class RefManager
@@ -8970,7 +8970,7 @@ public:
 class CellGrid
 {
 public:
-    uint32_t TES_GetCellPriority(BaseForm* base, uint32_t unused);
+    uint32_t TES_GetCellPriority(TESObjectCELL* base, uint32_t unused);
 };
 
 struct SettingsBlock
@@ -8992,17 +8992,17 @@ extern ActorManager* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern CellGrid* tes_2;
 extern SettingsBlock* pSaveLoadGame;
 
-bool TESObjectCELL_CheckRefWants3D(BaseForm* base, ObjectRef* ref);
+bool TESObjectCELL_CheckRefWants3D(TESObjectCELL* base, ObjectRef* ref);
 void Actor_MovetoHigh(ObjectRef* actor);
 void BSReadWriteLock_LockForRead(ExtraLock* lock);
 void BSReadWriteLock_UnlockRead(ExtraLock* lock);
 bool BaseExtraList_HasExtra(uint64_t* data, uint8_t type);
 void TESObjectREFR_RestoreRagDollData(ObjectRef* ref, bool force);
-void NiAVObject_Update(void* root, AnimUpdate* update);
+void NiAVObject_Update(void* root, NiUpdateData* update);
 bool Workshop_IsSelectedWorkshopItem(ObjectRef* ref);
 void Actor_CreateDismemberedLimbs(ObjectRef* actor);
 void Actor_RestoreDismembermentData(ObjectRef* actor);
-void ExtraDataList_RestoreSavedHavokData(ExtraList* extra, ObjectRef* ref);
+void ExtraDataList_RestoreSavedHavokData(ExtraDataList* extra, ObjectRef* ref);
 void Actor_ApplyCriticalStage(ObjectRef* actor);
 void Actor_UpdateDismemberedLimbVel(ObjectRef* actor);
 bool Actor_DoesFly(ObjectRef* actor);
@@ -9011,7 +9011,7 @@ void Actor_ClearPath(ObjectRef* actor);
 void AIProcess_InitActorAnimPose(void* group, ObjectRef* actor);
 bool Actor_HasRequestedFlight(ObjectRef* actor);
 void Actor_StartFlight(ObjectRef* actor, uint32_t state);
-void* ExtraDataList_GetPrimitive(ExtraList* extra);
+void* ExtraDataList_GetPrimitive(ExtraDataList* extra);
 
 struct ReadLocker
 {
@@ -9020,7 +9020,7 @@ struct ReadLocker
     ExtraLock* lock;
 };
 
-static inline bool HasExtra(ExtraList* extra, uint8_t type)
+static inline bool HasExtra(ExtraDataList* extra, uint8_t type)
 {
     ReadLocker guard(&extra->lock);
     return BaseExtraList_HasExtra(extra->data, type);
@@ -9085,11 +9085,11 @@ void TESObjectREFR_UpdateReference3D(ObjectRef* ref)
         if (!has)
             TESObjectREFR_RestoreRagDollData(ref, false);
 
-        AnimUpdate update;
-        update.time = 0.0f;
-        update.unk08 = 0;
+        NiUpdateData update;
+        update.fTime = 0.0f;
+        update.pCamera = 0;
         update.unk10 = 0;
-        update.unk18 = 0;
+        update.FadeNodeDepth = 0;
         NiAVObject_Update(Get3D(ref), &update);
 
         if (!Workshop_IsSelectedWorkshopItem(ref))
@@ -9106,7 +9106,7 @@ void TESObjectREFR_UpdateReference3D(ObjectRef* ref)
                 Actor_UpdateDismemberedLimbVel(actor);
             }
             if (Actor_DoesFly(actor) && actor->combatGroup && ref->baseForm
-                && (bool)((ref->baseForm->flags >> 13) & 1)
+                && (bool)((ref->baseForm->iFormFlags >> 13) & 1)
                 && !(bool)((pSaveLoadGame->flags >> 1) & 1)
                 && !AIProcess_Get3DUpdateFlag(actor->combatGroup, 0x80)) {
                 int32_t state = actor->process.GetState();
@@ -9631,9 +9631,9 @@ struct ReferenceMethods {
   void *actorMethods[88];
   void (*RefreshEquipment)(Actor *);
 };
-struct LoadedRefData {
-  void *handle;
-  NiAVObject *root;
+struct LOADED_REF_DATA {
+  void *HandleList;
+  NiAVObject *m_spData3D;
 };
 extern __declspec(thread) TESObjectREFR *TESObjectREFR_pBackgroundLoadingRef;
 extern __declspec(thread) NiAVObject *TESObjectREFR_pBackgroundLoading3D;
@@ -9644,11 +9644,11 @@ public:
   char formRecord[18];
   unsigned char formType;
   char components[213];
-  LoadedRefData *pLoadedData;
+  LOADED_REF_DATA *pLoadedData;
   NiAVObject *Get3D() const {
     if (this == TESObjectREFR_pBackgroundLoadingRef)
       return TESObjectREFR_pBackgroundLoading3D;
-    return pLoadedData ? pLoadedData->root : 0;
+    return pLoadedData ? pLoadedData->m_spData3D : 0;
   }
   void AttachAmmo(TESAmmo *, BGSEquipIndex);
 };
@@ -9701,7 +9701,7 @@ struct ScopedReadLock {
     }
 };
 
-struct Inner100 {
+struct ExtraDataList {
     uint8_t unk00[8];
     uint8_t sub8[0x18];
     BSReadWriteLock lock20;
@@ -9723,8 +9723,8 @@ struct Entry40bb30 {
     Sub18* sub18;
 };
 
-struct Obj40bb30;
-struct SubE0 {
+struct TESObjectREFR;
+struct TESBoundObject {
     // 0x300 / 8 = 96
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
@@ -9736,24 +9736,24 @@ struct SubE0 {
     virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
     virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
     virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94(); virtual void v95();
-    virtual bool vfn300(Obj40bb30* obj, void* arg2);
+    virtual bool vfn300(TESObjectREFR* obj, void* arg2);
 };
 
-struct Obj40bb30 {
+struct TESObjectREFR {
     uint8_t unk00[0xe0];
-    SubE0* subE0;
+    TESBoundObject* data_pObjectReference;
     uint8_t unkE8[0x18];
-    Inner100* inner100;
+    ExtraDataList* spExtraList;
 };
 
 extern char str_s_s_2[];
 extern Entry40bb30* BaseExtraList_GetExtraData(void* sub, uint8_t key);
-extern void* TESObjectREFR_GetDisplayFullName(Obj40bb30* self);
+extern void* TESObjectREFR_GetDisplayFullName(TESObjectREFR* self);
 extern void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(void* arg2, const char* fmt, void* s, void* r);
 
 // src: PC_PDB_2019 0x14040bb30
-bool LocalFn(Obj40bb30* self, void* arg2) {
-    Inner100* inner = self->inner100;
+bool LocalFn(TESObjectREFR* self, void* arg2) {
+    ExtraDataList* inner = self->spExtraList;
     Entry40bb30* e;
     {
         ScopedReadLock guard(&inner->lock20);
@@ -9765,7 +9765,7 @@ bool LocalFn(Obj40bb30* self, void* arg2) {
         BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arg2, str_s_s_2, s, r);
         return true;
     }
-    return self->subE0->vfn300(self, arg2);
+    return self->data_pObjectReference->vfn300(self, arg2);
 }
 }   // namespace ns_TESObjectREFR_GetActivateText
 
@@ -11265,18 +11265,18 @@ struct ExtraDataList {
     BSReadWriteLock lock;
 };
 
-struct Reference {
+struct TESObjectREFR {
     void TESObjectREFR_SetAngleOnReference(void* value);
     void TESObjectREFR_SetLocationOnReference(void* value);
     void TESObjectREFR_MoveToStartingLocation();
 
     uint8_t unk000[0x100];
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
 };
 
 // Applies the reference's type-0xe extra data.
-void Reference::TESObjectREFR_MoveToStartingLocation() {
-    ExtraDataList* list = extraList;
+void TESObjectREFR::TESObjectREFR_MoveToStartingLocation() {
+    ExtraDataList* list = spExtraList;
     ExtraData* extra;
     {
         AutoReadLock locker(&list->lock);
@@ -11632,7 +11632,7 @@ uint8_t AnimationUtils_CullBoneHelper(void* self, void* id, uint8_t flag, BSFixe
 void ExtraDataList_AddCulledBone(Registry* reg, void* id, BSFixedString_dtor_* name) throw();
 void ExtraDataList_RemoveCulledBone(Registry* reg, void* id) throw();
 
-class Owner
+class TESObjectREFR
 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -11642,12 +11642,12 @@ public:
     virtual void Notify(uint32_t flags);      // 0x68
 
     char pad[0x100 - 8];
-    Registry* registry;             // 0x100
+    Registry* spExtraList;             // 0x100
 
     uint8_t TESObjectREFR_SetBoneCulled(void* id, uint8_t flag);
 };
 
-uint8_t Owner::TESObjectREFR_SetBoneCulled(void* id, uint8_t flag)
+uint8_t TESObjectREFR::TESObjectREFR_SetBoneCulled(void* id, uint8_t flag)
 {
     BSFixedString_dtor_ name;
     BSFixedString_ctor(&name);
@@ -11656,11 +11656,11 @@ uint8_t Owner::TESObjectREFR_SetBoneCulled(void* id, uint8_t flag)
     {
         if (flag)
         {
-            ExtraDataList_AddCulledBone(registry, id, &name);
+            ExtraDataList_AddCulledBone(spExtraList, id, &name);
             Notify(0x80000000);
         }
         else
-            ExtraDataList_RemoveCulledBone(registry, id);
+            ExtraDataList_RemoveCulledBone(spExtraList, id);
     }
     return result;
 }
@@ -13463,9 +13463,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -13494,14 +13494,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor
@@ -13676,9 +13676,9 @@ struct Unknown_Array {
 };
 
 // The data shared by a stack of items.  src: PC_PDB_2019 (BGSInventoryItem::Stack layout)
-struct Unknown_Stack {
+struct Stack {
     void* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     void* next;
     void* extra;
     uint32_t count;
@@ -13695,7 +13695,7 @@ public:
     bool HasExtra(EXTRA_DATA_TYPE aeType) const;
 
     TESBoundObject* pObject;
-    Unknown_Stack* pStackData;
+    Stack* pStackData;
 };
 
 // One entry of a container.  src: PC_PDB_2019 (ContainerObject layout)
@@ -14514,28 +14514,28 @@ inline MemoryManager& GetMemoryManager()
 struct Entry;
 void* BSXFlags_ctor(void* memory);
 
-struct Map
+struct NiExtraDataContainer
 {
-    Entry** entries;  // 00
+    Entry** ExtraA_pBuffer;  // 00
     uint64_t capacity;          // 08
-    uint32_t size;              // 10
+    uint32_t ExtraA_iSize;              // 10
     uint32_t flags;             // 14
     BSReadWriteLock lock;       // 18
 
     Entry* NiExtraDataContainer_GetOrCreate_lambda_be24b7a4(const void* key);
 };
 
-int NiExtraDataContainer_FindIndex(Map* map, const void* key);
-void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(Map* map, Entry* entry);
-void NiExtraDataContainer_CheckLargeSize(Map* map);
+int NiExtraDataContainer_FindIndex(NiExtraDataContainer* map, const void* key);
+void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtraDataContainer* map, Entry* entry);
+void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* map);
 
-Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_be24b7a4(const void* key)
+Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_be24b7a4(const void* key)
 {
     BSAutoWriteLock locker(&lock);
     Entry* result;
     int index = NiExtraDataContainer_FindIndex(this, key);
     if (index >= 0) {
-        result = entries[(uint32_t)index];
+        result = ExtraA_pBuffer[(uint32_t)index];
     } else {
         void* memory = GetMemoryManager().Allocate(0x20, 0, false);
         result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;

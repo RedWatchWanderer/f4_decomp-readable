@@ -17,19 +17,19 @@
 
 // @f4 0x141c64e00
 namespace ns_NiPSysModifier_CopyMembers {
-struct Object;
+struct NiPSysModifier;
 struct Arg1;
 
-struct Object
+struct NiPSysModifier
 {
 	char pad00[0x10];
 	Member10_Object k10;
 	unsigned int u18;
 	char pad1c[0xc];
-	unsigned char u28;
+	unsigned char m_bActive;
 };
 
-struct Member10_Arg1
+struct BSFixedString
 {
 	char data[0x8];
 };
@@ -37,7 +37,7 @@ struct Member10_Arg1
 struct Arg1
 {
 	char pad00[0x10];
-	Member10_Arg1 k10;
+	BSFixedString k10;
 	unsigned int u18;
 	char pad1c[0xc];
 	unsigned char u28;
@@ -46,12 +46,12 @@ struct Arg1
 void NiObject_CopyMembers();
 void BSFixedString_operator_assign(void*, void*);
 
-void NiPSysModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiPSysModifier_CopyMembers(NiPSysModifier* apThis, Arg1* apArg1)
 {
 	NiObject_CopyMembers();
 	BSFixedString_operator_assign(&apArg1->k10, &apThis->k10);
 	apArg1->u18 = apThis->u18;
-	unsigned char u282 = apThis->u28;
+	unsigned char u282 = apThis->m_bActive;
 	apArg1->u28 = (unsigned char)u282;
 }
 }   // namespace ns_NiPSysModifier_CopyMembers
@@ -88,23 +88,23 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 
 void NiStream_ReadLinkID(NiStream* stream);
 void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
-struct NiFixedString
+struct BSFixedString
 {
-	const char* data;
+	const char* pData;
 };
 
 struct NiPSysModifier
 {
 	char pad00[0x10];
-	NiFixedString name;  // +0x10
+	BSFixedString name;  // +0x10
 	uint32_t order;      // +0x18
 	char pad1C[0x28 - 0x1C];
 	bool active;         // +0x28
 };
 
 void NiObject_LoadBinary(NiPSysModifier* self, NiStream* stream);
-void NiStream_LoadFixedString(NiStream* stream, NiFixedString* str);
-void NiStream_LoadCStringAsFixedString(NiStream* stream, NiFixedString* str);
+void NiStream_LoadFixedString(NiStream* stream, BSFixedString* str);
+void NiStream_LoadCStringAsFixedString(NiStream* stream, BSFixedString* str);
 
 void NiPSysModifier_LoadBinary(NiPSysModifier* self, NiStream* stream)
 {
@@ -251,10 +251,10 @@ bool NiPSysModifier::NiPSysModifier_RegisterStreamables(NiStream& stream)
 namespace ns_NiPSysModifier_SaveBinary {
 struct LinkedObject;
 struct BinaryOutput;
-struct ObjectWriter;
+struct NiStream;
 
 typedef size_t (*WriteBytes)(BinaryOutput*, const void*, uint32_t);
-typedef void (*WriteLink)(ObjectWriter*, LinkedObject*);
+typedef void (*WriteLink)(NiStream*, LinkedObject*);
 
 struct BinaryOutput
 {
@@ -267,7 +267,7 @@ struct BinaryOutput
     }
 };
 
-struct ObjectWriter
+struct NiStream
 {
     const char* dispatch;
 
@@ -282,35 +282,35 @@ struct ObjectWriter
     }
 };
 
-struct InternedName
+struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 };
 
-struct LinkedRecord
+struct NiPSysModifier
 {
     void* dispatch;
-    uint32_t references;
+    uint32_t m_uiRefCount;
     uint32_t objectFlags;
-    InternedName name;
-    uint32_t index;
-    LinkedObject* link;
-    bool enabled;
+    BSFixedString m_kName;
+    uint32_t m_uiOrder;
+    LinkedObject* m_pkTarget;
+    bool m_bActive;
 };
 
-void NiObject_SaveBinary(LinkedRecord* record, ObjectWriter* writer);
-void NiStream_SaveFixedString(ObjectWriter* writer, InternedName* name);
+void NiObject_SaveBinary(NiPSysModifier* record, NiStream* writer);
+void NiStream_SaveFixedString(NiStream* writer, BSFixedString* name);
 
-void NiPSysModifier_SaveBinary(LinkedRecord* record, ObjectWriter* writer)
+void NiPSysModifier_SaveBinary(NiPSysModifier* record, NiStream* writer)
 {
     NiObject_SaveBinary(record, writer);
-    NiStream_SaveFixedString(writer, &record->name);
+    NiStream_SaveFixedString(writer, &record->m_kName);
 
     BinaryOutput* output = writer->Output();
-    output->bytesWritten += output->Write(&record->index, sizeof(record->index));
-    writer->Link(record->link);
+    output->bytesWritten += output->Write(&record->m_uiOrder, sizeof(record->m_uiOrder));
+    writer->Link(record->m_pkTarget);
 
-    const bool enabled = record->enabled;
+    const bool enabled = record->m_bActive;
     output = writer->Output();
     output->bytesWritten += output->Write(&enabled, sizeof(enabled));
 }
@@ -496,33 +496,33 @@ void NiPSysEmitter::NiPSysModifier_ProcessClone(CloningProcess* cloning)
 
 // @f4 0x141c65180
 namespace ns_NiPSysModifier_ctor {
-struct Member10
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct NiPSysModifier
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
-	unsigned int u18;
+	BSFixedString m_kName;
+	unsigned int m_uiOrder;
 	char pad1c[0x4];
-	unsigned __int64 u20;
-	unsigned char u28;
+	unsigned __int64 m_pkTarget;
+	unsigned char m_bActive;
 };
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(NiPSysModifier* apThis);
 extern void* NiPSysModifier_vftable[];
 void BSFixedString_ctor(void* apThis);
 
-Object* NiPSysModifier_ctor(Object* apThis)
+NiPSysModifier* NiPSysModifier_ctor(NiPSysModifier* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiPSysModifier_vftable;
-	BSFixedString_ctor(&apThis->k10);
-	apThis->u18 = 0xbb8;
-	apThis->u20 = 0;
-	apThis->u28 = 1;
+	BSFixedString_ctor(&apThis->m_kName);
+	apThis->m_uiOrder = 0xbb8;
+	apThis->m_pkTarget = 0;
+	apThis->m_bActive = 1;
 	return apThis;
 }
 }   // namespace ns_NiPSysModifier_ctor
@@ -537,29 +537,29 @@ void BSFixedString_ctor(FixedString* string);
 void BSFixedString_operator_assign(FixedString* string, const char* text);
 
 // Stand-in for NiPSysModifier.
-struct ParticleModifier {
+struct NiPSysModifier {
     const void* const* vftable;  // 00
     char pad08[8];
     FixedString name;   // 10
-    uint32_t order;              // 18
+    uint32_t m_uiOrder;              // 18
     char pad1c[4];
-    void* target;                // 20
-    bool active;                 // 28
+    void* m_pkTarget;                // 20
+    bool m_bActive;                 // 28
 
-    ParticleModifier* NiPSysModifier_ctor_BSFixedString(const char* name, uint32_t order);
+    NiPSysModifier* NiPSysModifier_ctor_BSFixedString(const char* name, uint32_t order);
 };
 // NiObject constructor.
-void NiObject_ctor(ParticleModifier* object);
+void NiObject_ctor(NiPSysModifier* object);
 
 // src: RTTI - NiPSysModifier constructor (name, order).
-ParticleModifier* ParticleModifier::NiPSysModifier_ctor_BSFixedString(const char* modifierName, uint32_t modifierOrder)
+NiPSysModifier* NiPSysModifier::NiPSysModifier_ctor_BSFixedString(const char* modifierName, uint32_t modifierOrder)
 {
     NiObject_ctor(this);
     vftable = NiPSysModifier_vftable;
     BSFixedString_ctor(&name);
-    order = modifierOrder;
-    target = NULL;
-    active = true;
+    m_uiOrder = modifierOrder;
+    m_pkTarget = NULL;
+    m_bActive = true;
     BSFixedString_operator_assign(&name, modifierName);
     return this;
 }
@@ -583,9 +583,9 @@ uint64_t NiPSysModifier_dtor(uint64_t self)
 
 // @f4 0x141c65290
 namespace ns_NiPSysModifier_scalar_deleting_dtor {
-struct Object;
+struct NiPSysModifier;
 
-struct Object
+struct NiPSysModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -602,7 +602,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 
-void* NiPSysModifier_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiPSysModifier_scalar_deleting_dtor(NiPSysModifier* apArg1, int apArg2)
 {
     apArg1->m0 = NiPSysModifier_vftable;
     BSFixedString_dtor(&apArg1->m10, apArg2);
@@ -638,9 +638,9 @@ const NiRTTI* NiPSysModifier::GetRTTI() const
 
 // @f4 0x141c65320
 namespace ns_NiPSysModifier_SetName {
-struct Object;
+struct NiPSysModifier;
 
-struct Object
+struct NiPSysModifier
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -648,7 +648,7 @@ struct Object
 
 void BSFixedString_operator_assign(void*);
 
-void NiPSysModifier_SetName(Object* apArg1)
+void NiPSysModifier_SetName(NiPSysModifier* apArg1)
 {
     BSFixedString_operator_assign(&apArg1->m10);
 }

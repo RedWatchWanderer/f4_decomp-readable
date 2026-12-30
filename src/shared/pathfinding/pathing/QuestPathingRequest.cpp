@@ -41,25 +41,25 @@ extern "C" void* QuestPathingRequest_ctor(void* self)
 
 // @f4 0x140288970
 namespace ns_QuestPathingRequest_dtor {
-struct Member140
+struct TeleportPath
 {
 	char data[0x8];
 };
 
-struct Object
+struct QuestPathingRequest
 {
 	void** pVtable;
 	char pad08[0x138];
-	Member140 k140;
+	TeleportPath TelPath;
 };
 extern void* QuestPathingRequest_vftable[];
 void TeleportPath_dtor(void* apThis);
-void BSPathingRequest_dtor(Object* apThis);
+void BSPathingRequest_dtor(QuestPathingRequest* apThis);
 
-void QuestPathingRequest_dtor(Object* apThis)
+void QuestPathingRequest_dtor(QuestPathingRequest* apThis)
 {
 	apThis->pVtable = QuestPathingRequest_vftable;
-	TeleportPath_dtor(&apThis->k140);
+	TeleportPath_dtor(&apThis->TelPath);
 	BSPathingRequest_dtor(apThis);
 }
 }   // namespace ns_QuestPathingRequest_dtor
@@ -96,12 +96,12 @@ int QuestPathingRequest_GetClassType()
 
 // @f4 0x140288a30
 namespace ns_QuestPathingRequest_SetStraightLinePath {
-struct Obj {
+struct QuestPathingRequest {
     char m_pad[0x139];
-    unsigned char m_value;
+    unsigned char bRequiresPathStartIdle;
 };
 
-void QuestPathingRequest_SetStraightLinePath(Obj* self, unsigned char v) { self->m_value = v; }
+void QuestPathingRequest_SetStraightLinePath(QuestPathingRequest* self, unsigned char v) { self->bRequiresPathStartIdle = v; }
 }   // namespace ns_QuestPathingRequest_SetStraightLinePath
 
 // @f4 0x140288a40
@@ -1226,14 +1226,14 @@ uint32_t Array::BSTArray_AddUninitialized_BSVirtualPathingNode()
 // @f4 0x140289f80
 namespace ns_BSPathingSolution_AddVirtualPathingNode_BSPathingLocation {
 struct Localm38;
-struct Object;
+struct BSPathingSolution;
 
 struct Localm38
 {
 	char pad00[0x30];
 };
 
-struct Object
+struct BSPathingSolution
 {
 	char pad00[0x8];
 	Member8_Object k8;
@@ -1242,7 +1242,7 @@ struct Object
 unsigned __int64 BSPathingLocation_ctor_2(void*);
 void BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(void*, unsigned __int64);
 
-void BSPathingSolution_AddVirtualPathingNode_BSPathingLocation(Object* apThis)
+void BSPathingSolution_AddVirtualPathingNode_BSPathingLocation(BSPathingSolution* apThis)
 {
 	Localm38 kLocalm38;
 	unsigned __int64 r0 = BSPathingLocation_ctor_2(&kLocalm38);
@@ -1402,8 +1402,8 @@ void BSTScatterTableKernel_DestructEntry_IPathBuilderFactoryBase(void* rcx)
 
 // @f4 0x14028a210
 namespace ns_BSPathingRequest_GetActorLockData {
-struct Obj { char m_pad[1]; };
-Obj* BSPathingRequest_GetActorLockData(Obj* self) { return (Obj*)((char*)self + 0xd0); }
+struct BSPathingRequest { char m_pad[1]; };
+BSPathingRequest* BSPathingRequest_GetActorLockData(BSPathingRequest* self) { return (BSPathingRequest*)((char*)self + 0xd0); }
 }   // namespace ns_BSPathingRequest_GetActorLockData
 
 // @f4 0x14028a220

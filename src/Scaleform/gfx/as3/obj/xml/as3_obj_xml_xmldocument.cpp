@@ -409,27 +409,27 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_xm
 
 // @f4 0x142417b70
 namespace ns_Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_ctor {
-struct Object
+struct XMLDocument
 {
 	void** pVtable;
 	char pad08[0x78];
-	unsigned __int64 u80;
-	unsigned __int64 u88;
-	unsigned char u90;
+	unsigned __int64 docTypeDecl;
+	unsigned __int64 idMap;
+	unsigned char ignoreWhite;
 	char pad91[0x7];
-	unsigned __int64 u98;
+	unsigned __int64 xmlDecl;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(XMLDocument* apThis);
 
-Object* Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_ctor(Object* apThis)
+XMLDocument* Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_ctor(XMLDocument* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_vftable;
-	apThis->u80 = 0;
-	apThis->u88 = 0;
-	apThis->u90 = 0;
-	apThis->u98 = 0;
+	apThis->docTypeDecl = 0;
+	apThis->idMap = 0;
+	apThis->ignoreWhite = 0;
+	apThis->xmlDecl = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_ctor
@@ -480,14 +480,14 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_xm
 
 // @f4 0x142417c10
 namespace ns_Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor {
-struct Object;
+struct XMLNode;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
 
-struct Object
+struct XMLNode
 {
     void* m0; // +0x0
     uint8_t pad8[0x20]; // +0x8
@@ -535,9 +535,9 @@ struct Object6
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object*, void*, void*, void*);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(XMLNode*, void*, void*, void*);
 
-void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(XMLNode* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1, apArg2, apArg3, apArg4);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_vftable;
@@ -581,22 +581,22 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_xml_X
 
 // @f4 0x142417cc0
 namespace ns_Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_ctor {
-struct Object
+struct XMLNodeType
 {
 	void** pVtable;
 	char pad08[0x48];
-	unsigned int u50;
-	unsigned int u54;
+	unsigned int ELEMENT_NODE;
+	unsigned int TEXT_NODE;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(Object* apThis);
+void Scaleform_GFx_AS3_Class_ctor(XMLNodeType* apThis);
 
-Object* Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_ctor(Object* apThis)
+XMLNodeType* Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_ctor(XMLNodeType* apThis)
 {
 	Scaleform_GFx_AS3_Class_ctor(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_vftable;
-	apThis->u50 = 1;
-	apThis->u54 = 3;
+	apThis->ELEMENT_NODE = 1;
+	apThis->TEXT_NODE = 3;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_ctor
@@ -604,16 +604,16 @@ Object* Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_ctor(Object* apThis)
 // @f4 0x142417d20
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_dtor {
 // Object that holds a tagged handle at offset 0xc8.
-struct HandleOwner {
+struct XMLDocument {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
+void Scaleform_GFx_AS3_Traits_dtor(XMLDocument* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
 // Releases the handle held by the object, then runs the object's follow-up routine.
-void Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_dtor(HandleOwner* object) {
+void Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_dtor(XMLDocument* object) {
     uintptr_t handle = object->handle;
     if (handle != 0) {
         if (handle & 1) {
@@ -656,7 +656,7 @@ static inline void Release(uintptr_t* slot)
     }
 }
 
-class Owner
+class XMLDocument
 {
 public:
     void Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_dtor();
@@ -669,7 +669,7 @@ public:
     uintptr_t c98;
 };
 
-void Owner::Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_dtor()
+void XMLDocument::Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_dtor()
 {
     Release(&c98);
     Release(&c88);
@@ -681,16 +681,16 @@ void Owner::Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_dtor()
 // @f4 0x142417e50
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_dtor {
 // Object that holds a tagged handle at offset 0xc8.
-struct HandleOwner {
+struct XMLNode {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
+void Scaleform_GFx_AS3_Traits_dtor(XMLNode* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
 // Releases the handle held by the object, then runs the object's follow-up routine.
-void Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_dtor(HandleOwner* object) {
+void Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_dtor(XMLNode* object) {
     uintptr_t handle = object->handle;
     if (handle != 0) {
         if (handle & 1) {
@@ -814,16 +814,16 @@ void Scaleform::GFx::AS3::Instances::fl_xml::XMLNode::Scaleform_GFx_AS3_Instance
 // @f4 0x142417fe0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_dtor {
 // Object that holds a tagged handle at offset 0xc8.
-struct HandleOwner {
+struct XMLNodeType {
     uint8_t leadingBytes[0xc8];
     uintptr_t handle;
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(HandleOwner* object);
+void Scaleform_GFx_AS3_Traits_dtor(XMLNodeType* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleTarget* target);
 
 // Releases the handle held by the object, then runs the object's follow-up routine.
-void Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_dtor(HandleOwner* object) {
+void Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_dtor(XMLNodeType* object) {
     uintptr_t handle = object->handle;
     if (handle != 0) {
         if (handle & 1) {
@@ -843,9 +843,9 @@ void Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_dtor(HandleOwner* object) 
 
 // @f4 0x142418050
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_scalar_deleting_dtor {
-struct Object {
+struct XMLDocument {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -864,17 +864,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(XMLDocument* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_scalar_deleting_dtor(Object* object, uint32_t flags)
+XMLDocument* Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_scalar_deleting_dtor(XMLDocument* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -962,9 +962,9 @@ void* Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_scalar_deleting_dtor(void* 
 
 // @f4 0x142418140
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_scalar_deleting_dtor {
-struct Object {
+struct XMLNode {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -983,17 +983,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(XMLNode* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_scalar_deleting_dtor(Object* object, uint32_t flags)
+XMLNode* Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_scalar_deleting_dtor(XMLNode* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -1082,7 +1082,7 @@ void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_scalar_deleting_dtor(void* apTh
 // @f4 0x142418230
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_scalar_deleting_dtor {
 // A garbage-collected script object: the low 22 bits of the word at 0x20 count its references.
-struct CollectedObject {
+struct Traits {
     void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
 
     void Release()
@@ -1094,9 +1094,9 @@ struct CollectedObject {
     }
 
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
     uint32_t refCount;
 };
 
@@ -1106,62 +1106,62 @@ struct CollectedPointer {
     {
         if (object) {
             if (reinterpret_cast<uintptr_t>(object) & 1) {
-                object = reinterpret_cast<CollectedObject*>(reinterpret_cast<uintptr_t>(object) - 1);
+                object = reinterpret_cast<Traits*>(reinterpret_cast<uintptr_t>(object) - 1);
             } else {
                 object->Release();
             }
         }
     }
 
-    CollectedObject* object;
+    Traits* object;
 };
 
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-struct ScriptInstance {
-    ~ScriptInstance()
+struct XMLNodeType {
+    ~XMLNodeType()
     {
         reference.Release();
         Scaleform_GFx_AS3_Traits_dtor();
     }
 
     void Scaleform_GFx_AS3_Traits_dtor();
-    ScriptInstance* Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_scalar_deleting_dtor(uint32_t flags);
+    XMLNodeType* Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_scalar_deleting_dtor(uint32_t flags);
 
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t FirstOwnSlotNum;
+    uint64_t Parent;
+    uint64_t VArray_Data_Data;
+    uint64_t VArray_Data_Size;
+    uint64_t VArray_Data_Policy;
+    uint64_t Set;
+    uint64_t FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t Flags;
     uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pVM;
+    uint64_t pConstructor;
+    uint64_t pParent;
+    uint64_t pVTable_pObject;
     uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t InitScope_Data_Data;
+    uint64_t InitScope_Data_Size;
+    uint64_t InitScope_Data_Policy;
+    uint64_t InitScope_Data_pHeap;
     CollectedPointer reference;
 };
 
 // Destroys the instance (its reference at 0xC8, then the base class's teardown) and, when bit 0 of `flags` is set,
 // returns its memory to the global heap; returns the instance's address.
-ScriptInstance* ScriptInstance::Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_scalar_deleting_dtor(uint32_t flags)
+XMLNodeType* XMLNodeType::Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNodeType_scalar_deleting_dtor(uint32_t flags)
 {
-    this->~ScriptInstance();
+    this->~XMLNodeType();
     if (flags & 1) {
         Scaleform_Memory_pGlobalHeap->Free(this);
     }

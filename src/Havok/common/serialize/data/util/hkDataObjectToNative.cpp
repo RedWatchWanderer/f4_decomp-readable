@@ -183,14 +183,14 @@ signed char* hkMemoryAllocator_bufAlloc_signed_char(hkMemoryAllocator* object, i
 
 // @f4 0x14193b450
 namespace ns_hkMemoryAllocator_bufAlloc_char_hkDataObjectToNative {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_char_hkDataObjectToNative(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_char_hkDataObjectToNative(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);
@@ -201,14 +201,14 @@ void* hkMemoryAllocator_bufAlloc_char_hkDataObjectToNative(Allocator* allocator,
 
 // @f4 0x14193b490
 namespace ns_hkMemoryAllocator_bufAlloc_void {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_void(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_void(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);
@@ -344,14 +344,14 @@ hkMatrix3f* hkMemoryAllocator_bufAlloc_hkRotationf(hkMemoryAllocator* object, in
 
 // @f4 0x14193b6a0
 namespace ns_hkMemoryAllocator_bufAlloc_hkStringPtr {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkStringPtr(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkStringPtr(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);
@@ -382,14 +382,14 @@ hkaSkeletonMapperData::SimpleMapping* hkMemoryAllocator_bufAlloc_hkTransformf(hk
 
 // @f4 0x14193b720
 namespace ns_hkMemoryAllocator_bufAlloc_int64 {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_int64(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_int64(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);
@@ -1286,7 +1286,7 @@ hkVector4f& hkArrayBase_hkDataObjectToNative_Alloc_expandOne(hkArrayBase* array,
 
 // @f4 0x14193c860
 namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne {
-struct Object
+struct PointerInfo
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1296,14 +1296,14 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    PointerInfo* data;
     int32_t size;
     uint32_t flags;
 };
 
 void hkArrayUtil_reserveMore(void* lock, EntryArray* array, uint32_t itemSize);
 
-Object* hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne(EntryArray* array, void* lock)
+PointerInfo* hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne(EntryArray* array, void* lock)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0x20);
@@ -1316,7 +1316,7 @@ Object* hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne(EntryArray* array
 namespace ns_hkDataObjectToNative_CopyInfoOut_addAlloc {
 struct EntryArray;
 
-struct Object
+struct Alloc
 {
     void* unk00;
     uint32_t unk08;
@@ -1325,12 +1325,12 @@ struct Object
 
 struct LocalEntryArray
 {
-    Object* data;
+    Alloc* data;
     int32_t size;
     uint32_t flags;
 };
 
-struct Owner
+struct CopyInfoOut
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1340,14 +1340,14 @@ struct Owner
 extern uint8_t hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, EntryArray*, uint32_t);
 
-void hkDataObjectToNative_CopyInfoOut_addAlloc(Owner* owner, void* ptr, uint32_t value)
+void hkDataObjectToNative_CopyInfoOut_addAlloc(CopyInfoOut* owner, void* ptr, uint32_t value)
 {
     LocalEntryArray* array = &owner->array;
 
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, reinterpret_cast<EntryArray*>(array), 0x10);
 
-    Object* entry = array->data + array->size;
+    Alloc* entry = array->data + array->size;
     array->size++;
     entry->unk00 = ptr;
     entry->unk08 = value;
@@ -1441,26 +1441,26 @@ struct Object;
 extern unsigned char hkContainerTempAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-struct Variant
+struct hkDataObject_Handle
 {
-    void* m_object;
-    void* m_class;
+    void* p0;
+    void* p1;
 };
 
-struct DataObjectImpl
+struct hkDataObjectImpl
 {
     virtual void vf0();
-    virtual Variant getVariant();
+    virtual hkDataObject_Handle getVariant();
 };
 
 struct hkDataObject
 {
-    DataObjectImpl* m_impl;
+    hkDataObjectImpl* m_impl;
 };
 
 struct PointerInfo
 {
-    Variant var;
+    hkDataObject_Handle var;
     void* addr;
     hkBool isVariant;
     hkBool isOwning;
@@ -1477,9 +1477,9 @@ struct CopyInfoOut
 
 void CopyInfoOut::addVariant(const hkDataObject& obj, void* addr, unsigned int isOwning)
 {
-    Variant v = { 0, 0 };
-    Variant res = (obj.m_impl != 0) ? obj.m_impl->getVariant() : v;
-    if (res.m_object != 0 || res.m_class != 0)
+    hkDataObject_Handle v = { 0, 0 };
+    hkDataObject_Handle res = (obj.m_impl != 0) ? obj.m_impl->getVariant() : v;
+    if (res.p0 != 0 || res.p1 != 0)
     {
         if (m_size == (m_capacityAndFlags & 0x3fffffff))
         {
@@ -1532,17 +1532,17 @@ hkDataObjectToNative::Alloc& hkArray<hkDataObjectToNative::Alloc, hkContainerTem
 namespace ns_hkArray_expandOne_hkDataObjectToNative {
 struct EntryArray;
 
-struct Object
+struct PointerInfo
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_handle_p0;
+    uint64_t m_handle_p1;
+    uint64_t m_addr;
     uint64_t unk18;
 };
 
 struct LocalEntryArray
 {
-    Object* data;
+    PointerInfo* data;
     int32_t size;
     uint32_t flags;
 };
@@ -1550,7 +1550,7 @@ struct LocalEntryArray
 extern uint8_t hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,EntryArray*,uint32_t);
 
-Object* hkArray_expandOne_hkDataObjectToNative(LocalEntryArray* array)
+PointerInfo* hkArray_expandOne_hkDataObjectToNative(LocalEntryArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, (EntryArray*)array, 0x20);
@@ -1561,16 +1561,16 @@ Object* hkArray_expandOne_hkDataObjectToNative(LocalEntryArray* array)
 
 // @f4 0x14193cce0
 namespace ns_hkDataObject_Value_isSet {
-struct Object;
-struct Object2;
+struct hkDataObject_Value;
+struct hkDataObjectImpl;
 
-struct Object
+struct hkDataObject_Value
 {
-    Object2* m0; // +0x0
-    void* m8; // +0x8
+    hkDataObjectImpl* m_impl; // +0x0
+    void* m_handle; // +0x8
 };
 
-struct Object2
+struct hkDataObjectImpl
 {
     virtual void vf0();
     virtual void vf1();
@@ -1602,11 +1602,11 @@ struct Object2
 };
 
 
-int hkDataObject_Value_isSet(Object* apArg1)
+int hkDataObject_Value_isSet(hkDataObject_Value* apArg1)
 {
-    if (apArg1->m0 != 0)
+    if (apArg1->m_impl != 0)
     {
-        if (apArg1->m0->vf26(apArg1->m8) != 0)
+        if (apArg1->m_impl->vf26(apArg1->m_handle) != 0)
         {
             return 1;
         }

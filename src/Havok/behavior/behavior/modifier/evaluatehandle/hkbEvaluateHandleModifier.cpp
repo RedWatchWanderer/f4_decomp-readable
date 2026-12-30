@@ -18,27 +18,27 @@
 
 // @f4 0x141ed2ad0
 namespace ns_hkbEvaluateHandleModifier_ctor {
-struct Object;
+struct hkbEvaluateHandleModifier;
 
-struct Object
+struct hkbEvaluateHandleModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    void* m58; // +0x58
+    void* m_handle; // +0x58
     __m128 m60; // +0x60
     __m128 m70; // +0x70
-    unsigned char m80; // +0x80
+    unsigned char m_isValidOut; // +0x80
     uint8_t pad81[0x3];
-    int m84; // +0x84
-    int m88; // +0x88
-    unsigned char m8c; // +0x8c
+    int m_extrapolationTimeStep; // +0x84
+    int m_handleChangeSpeed; // +0x88
+    unsigned char m_handleChangeMode; // +0x8c
     uint8_t pad8d[0x3];
     void* m90; // +0x90
-    unsigned int m98; // +0x98
+    unsigned int m_oldHandle_m_memSizeAndRefCount; // +0x98
     uint8_t pad9c[0xc];
-    void* ma8; // +0xa8
+    void* m_oldHandle_m_rigidBody; // +0xa8
 };
 
 
@@ -48,21 +48,21 @@ extern unsigned char hkbHandle_vftable[];
 extern unsigned char hkbEvaluateHandleModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbEvaluateHandleModifier_ctor(Object* apArg1)
+void* hkbEvaluateHandleModifier_ctor(hkbEvaluateHandleModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x5d);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     apArg1->m0 = hkbEvaluateHandleModifier_vftable;
-    (&apArg1->m58)[0] = 0;
+    (&apArg1->m_handle)[0] = 0;
     apArg1->m60 = g_vectorfConstants_2_m128_f32_0;
     (&apArg1->m70)[0] = g_vectorfConstants_32_m128_f32_0;
-    apArg1->m80 = 0;
-    (&apArg1->m84)[0] = 0;
-    apArg1->m88 = 0x3f800000;
-    apArg1->m8c = 0;
+    apArg1->m_isValidOut = 0;
+    (&apArg1->m_extrapolationTimeStep)[0] = 0;
+    apArg1->m_handleChangeSpeed = 0x3f800000;
+    apArg1->m_handleChangeMode = 0;
     (&apArg1->m90)[0] = hkbHandle_vftable;
-    apArg1->m98 = 0xffff0001;
-    apArg1->ma8 = 0;
+    apArg1->m_oldHandle_m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_oldHandle_m_rigidBody = 0;
     return apArg1;
 }
 }   // namespace ns_hkbEvaluateHandleModifier_ctor

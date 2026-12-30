@@ -24,9 +24,9 @@ void hkMath_pow(void)
 
 // @f4 0x141837e40
 namespace ns_hkcdSimdTree_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkcdSimdTree;
 
-struct Object
+struct hkcdSimdTree
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -34,9 +34,9 @@ struct Object
 };
 
 extern unsigned char hkcdSimdTree_vftable[];
-void hkcdSimdTree_clear(Object*, int);
+void hkcdSimdTree_clear(hkcdSimdTree*, int);
 
-void* hkcdSimdTree_ctor(Object* apArg1, int apArg2)
+void* hkcdSimdTree_ctor(hkcdSimdTree* apArg1, int apArg2)
 {
     apArg1->m0 = hkcdSimdTree_vftable;
     if (apArg2 != 0)
@@ -270,9 +270,9 @@ struct hkArray
     int m_capacityAndFlags;     // 0x0c
 };
 
-struct hkcdSimdTreeNodes { char pad[0x70]; };
+struct Node { char pad[0x70]; };
 
-int hkcdSimdTreeUtils_countLeavesRecurse(const hkcdSimdTreeNodes* nodes, int nodeIndex, int* counters);   // hkcdSimdTreeUtils::countLeavesRecurse
+int hkcdSimdTreeUtils_countLeavesRecurse(const Node* nodes, int nodeIndex, int* counters);   // hkcdSimdTreeUtils::countLeavesRecurse
 
 
 class hkcdSimdTree : public hkBaseObject
@@ -280,7 +280,7 @@ class hkcdSimdTree : public hkBaseObject
 public:
     void countLeaves(hkArray<int>& counters) const;
 
-    hkArray<hkcdSimdTreeNodes> m_nodes;     // 0x08
+    hkArray<Node> m_nodes;     // 0x08
 };
 
 // src: PC_PDB_2019 0x141838770
@@ -305,7 +305,7 @@ struct State {
     int32_t flags;
 };
 
-struct Owner {
+struct hkcdDynamicSimdTree {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -394,10 +394,10 @@ struct Owner {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-void hkcdSimdTree_clear(Owner* owner);
+void hkcdSimdTree_clear(hkcdDynamicSimdTree* owner);
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-void hkcdDynamicSimdTree_clear(Owner* owner, bool flag)
+void hkcdDynamicSimdTree_clear(hkcdDynamicSimdTree* owner, bool flag)
 {
     hkcdSimdTree_clear(owner);
 
@@ -892,15 +892,15 @@ struct Object
     uint32_t unk6c;
 };
 
-struct Table
+struct Node
 {
     uint8_t unk00[0x60];
     Object entries[1];
 };
 
-int hkcdSimdTreeUtils_countLeavesRecurse(Table* table, int index, int* out);
+int hkcdSimdTreeUtils_countLeavesRecurse(Node* table, int index, int* out);
 
-int hkcdSimdTreeUtils_countLeavesRecurse(Table* table, int index, int* out)
+int hkcdSimdTreeUtils_countLeavesRecurse(Node* table, int index, int* out)
 {
     int total = 0;
     Object* entry = &table->entries[index];
@@ -933,11 +933,11 @@ struct Node {
 };
 }
 
-struct hkcdSimdTreeUtils {
+struct Node {
     static int getMaxDepth(hkcdSimdTree::Node const* nodes, int nodeIndex, int depth);
 };
 
-int hkcdSimdTreeUtils::getMaxDepth(hkcdSimdTree::Node const* nodes, int nodeIndex, int depth)
+int Node::getMaxDepth(hkcdSimdTree::Node const* nodes, int nodeIndex, int depth)
 {
     hkcdSimdTree::Node const* node = nodes + nodeIndex;
     int32_t maxDepth = depth;
@@ -5026,17 +5026,17 @@ uint64_t * hkcdSimdTreeUtils_Build_EmptyRunnable_scalar_deleting_dtor(uint64_t *
 
 // @f4 0x141845280
 namespace ns_hkcdSimdTreeUtils_Build_IRefit_scalar_deleting_dtor {
-struct Object;
+struct IRefit;
 
-struct Object
+struct IRefit
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkcdSimdTreeUtils_Build_IRefit_vftable[];
-void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(IRefit*, unsigned char);
 
-void* hkcdSimdTreeUtils_Build_IRefit_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* hkcdSimdTreeUtils_Build_IRefit_scalar_deleting_dtor(IRefit* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = hkcdSimdTreeUtils_Build_IRefit_vftable;
     if ((apArg2 & 1) != 0)
@@ -5662,12 +5662,12 @@ namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expan
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkElemStub { char bytes[4]; };
+struct Location { char bytes[4]; };
 struct hkArrayStub {
-    hkElemStub *data; int size; int capacityAndFlags;
-    hkElemStub *hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy(int n);
+    Location *data; int size; int capacityAndFlags;
+    Location *hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy(int n);
 };
-hkElemStub *hkArrayStub::hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy(int n)
+Location *hkArrayStub::hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy(int n)
 {
     int oldSize = size;
     int newSize = oldSize + n;
@@ -5676,7 +5676,7 @@ hkElemStub *hkArrayStub::hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAll
         int want = cap * 2;
         hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize < want ? want : newSize, 4);
     }
-    hkElemStub *p = data + oldSize;
+    Location *p = data + oldSize;
     size += n;
     return p;
 }

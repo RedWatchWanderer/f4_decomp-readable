@@ -1830,13 +1830,13 @@ public:
 
 
 
-struct CRITICAL_SECTION_STANDIN {
+struct hkCriticalSection {
     void* data[5];
 };
 
 extern "C" {
-__declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_STANDIN*);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_STANDIN*);
+__declspec(dllimport) void __stdcall EnterCriticalSection(hkCriticalSection*);
+__declspec(dllimport) void __stdcall LeaveCriticalSection(hkCriticalSection*);
 }
 
 class hkOArchive {
@@ -1859,7 +1859,7 @@ public:
     char m_padding0[0x28];                       // +0x00..+0x27
     hkDisplaySerializeOStream* m_outstream;      // +0x28
     char m_padding1[0x18];                       // +0x30..+0x47
-    CRITICAL_SECTION_STANDIN* m_outstreamLock;   // +0x48
+    hkCriticalSection* m_outstreamLock;   // +0x48
 
 protected:
     void sendGeometryData(hkArrayBase<hkDisplayGeometry*> const& geometries);

@@ -678,7 +678,7 @@ extern __declspec(thread) int32_t etMemContextS;
 NativeReferencePredicate* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeReferencePredicate* function, const char* name,
                                    const char* scriptClass, bool isStatic, uint32_t parameterCount);
 
-struct ScriptType
+struct TypeInfo
 {
     enum PrimitiveKind { kBoolean = 5 };
 
@@ -694,7 +694,7 @@ struct ScriptType
         Primitive primitive;
     };
 
-    explicit ScriptType(PrimitiveKind kind)
+    explicit TypeInfo(PrimitiveKind kind)
         : encoding(0)
     {
         primitive.kind = kind;
@@ -716,7 +716,7 @@ struct NativeReferencePredicate
     const char* name;
     const char* scriptClass;
     const char* stateName;
-    ScriptType returnType;
+    TypeInfo returnType;
     void* parameters;
     uint32_t parameterCount;
     uint32_t parameterCapacity;
@@ -737,7 +737,7 @@ NativeReferencePredicate* NativeReferencePredicate::BSScript_NativeFunction0_Gam
 
     AllocationContextScope scope;
     scope.Enter();
-    returnType = ScriptType(ScriptType::kBoolean);
+    returnType = TypeInfo(TypeInfo::kBoolean);
     scope.Leave();
     return this;
 }
@@ -764,17 +764,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -813,17 +813,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -862,17 +862,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1034,12 +1034,12 @@ extern char BSScript_NativeFunction0_TESObjectREFR_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
 
-struct TypeCode {
+struct TypeInfo {
     struct Fields {
         uint32_t type;
         uint32_t field_04;
     };
-    TypeCode() { raw = 0; }
+    TypeInfo() { raw = 0; }
     union {
         uint64_t raw;
         Fields fields;
@@ -1058,7 +1058,7 @@ struct ScopedTag {
 struct Function {
     void* vtable;
     char field_08[0x20];
-    TypeCode returnType;
+    TypeInfo returnType;
     char field_30[0x20];
     void* callback;
 };
@@ -1068,7 +1068,7 @@ Function* BSScript_NativeFunction0_TESObjectREFR_bool_ctor(Function* object, voi
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_TESObjectREFR_bool_vftable;
-    TypeCode code;
+    TypeInfo code;
     code.fields.type = 5;
     ScopedTag scope(5);
     object->returnType = code;
@@ -1272,7 +1272,7 @@ extern char BSScript_NativeFunction1_GameScript_RefrOrInventoryObj_void_bool_vft
 extern __declspec(thread) int etMemContextS;
 
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
+union TypeInfo {
     uint64_t raw;
 
     struct {
@@ -1280,24 +1280,24 @@ union TypeDesc {
         uint32_t reserved;
     } value;
 
-    explicit TypeDesc(uint32_t code) {
+    explicit TypeInfo(uint32_t code) {
         raw = 0;
         value.type = code;
     }
 
-    ~TypeDesc() { raw = 0; }
-    TypeDesc& operator=(const TypeDesc& other) { raw = other.raw; return *this; }
+    ~TypeInfo() { raw = 0; }
+    TypeInfo& operator=(const TypeInfo& other) { raw = other.raw; return *this; }
 };
 
 struct SlotOwner {
     uint64_t field_00;
-    TypeDesc type;
+    TypeInfo type;
 };
 
 struct ScopeObject {
     void* vtable;
     uint8_t field_08[0x20];
-    TypeDesc field_28;
+    TypeInfo field_28;
     SlotOwner* field_30;
     uint8_t field_38[0x18];
     void* field_50;
@@ -1321,9 +1321,9 @@ ScopeObject* BSScript_NativeFunction1_GameScript_RefrOrInventoryObj_void_bool_ct
     object->vtable = &BSScript_NativeFunction1_GameScript_RefrOrInventoryObj_void_bool_vftable;
     object->field_50 = extra;
     AllocationTagScope scope(0x12);
-    object->field_28 = TypeDesc(0);
+    object->field_28 = TypeInfo(0);
     SlotOwner* owner = object->field_30;
-    owner->type = TypeDesc(5);
+    owner->type = TypeInfo(5);
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction1_GameScript_RefrOrInventoryObj_void_bool_ctor
@@ -1427,17 +1427,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1450,7 +1450,7 @@ NativeFunction* BSScript_NativeFunction1_TESObjectREFR_int_BSFixedString_ctor(Na
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(3);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 	}
 	return apThis;
@@ -1478,17 +1478,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1501,7 +1501,7 @@ NativeFunction* BSScript_NativeFunction1_TESObjectREFR_unsigned_int_unsigned_int
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(3);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(3);
 	}
 	return apThis;
@@ -1529,17 +1529,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1552,7 +1552,7 @@ NativeFunction* BSScript_NativeFunction1_TESObjectREFR_float_BSFixedString_ctor(
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(4);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 	}
 	return apThis;
@@ -1733,17 +1733,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1756,7 +1756,7 @@ NativeFunction* BSScript_NativeFunction1_TESObjectREFR_void_unsigned_int_ctor(Na
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(3);
 	}
 	return apThis;
@@ -1784,17 +1784,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1807,7 +1807,7 @@ NativeFunction* BSScript_NativeFunction1_TESObjectREFR_void_float_ctor(NativeFun
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(4);
 	}
 	return apThis;
@@ -1820,32 +1820,32 @@ extern char BSScript_NativeFunction1_TESObjectREFR_void_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
-    uint64_t raw;
+union TypeInfo {
+    uint64_t uData;
 
     struct {
         uint32_t type;
         uint32_t reserved;
     } value;
 
-    explicit TypeDesc(uint32_t code) {
-        raw = 0;
+    explicit TypeInfo(uint32_t code) {
+        uData = 0;
         value.type = code;
     }
 
-    ~TypeDesc() { raw = 0; }
-    TypeDesc& operator=(const TypeDesc& other) { raw = other.raw; return *this; }
+    ~TypeInfo() { uData = 0; }
+    TypeInfo& operator=(const TypeInfo& other) { uData = other.uData; return *this; }
 };
 
 struct SlotOwner {
     uint64_t field_00;
-    TypeDesc type;
+    TypeInfo type;
 };
 
 struct ScopeObject {
     void* vtable;
     uint8_t field_08[0x20];
-    TypeDesc field_28;
+    TypeInfo field_28;
     SlotOwner* field_30;
     uint8_t field_38[0x18];
     void* field_50;
@@ -1869,9 +1869,9 @@ ScopeObject* BSScript_NativeFunction1_TESObjectREFR_void_bool_ctor(ScopeObject* 
     object->vtable = &BSScript_NativeFunction1_TESObjectREFR_void_bool_vftable;
     object->field_50 = extra;
     AllocationTagScope scope(0x12);
-    object->field_28 = TypeDesc(0);
+    object->field_28 = TypeInfo(0);
     SlotOwner* owner = object->field_30;
-    owner->type = TypeDesc(5);
+    owner->type = TypeInfo(5);
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectREFR_void_bool_ctor
@@ -1897,17 +1897,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1920,7 +1920,7 @@ NativeFunction* BSScript_NativeFunction1_TESObjectREFR_bool_BSFixedString_ctor(N
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(5);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 	}
 	return apThis;
@@ -1948,17 +1948,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1971,7 +1971,7 @@ NativeFunction* BSScript_NativeFunction1_TESObjectREFR_bool_float_ctor(NativeFun
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(5);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(4);
 	}
 	return apThis;
@@ -2255,17 +2255,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -2278,7 +2278,7 @@ NativeFunction* BSScript_NativeFunction2_ctor_TESObjectREFR_BSFixedString(Native
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 		kArray[1].kType = TypeInfo(2);
 	}
@@ -2307,17 +2307,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -2330,7 +2330,7 @@ NativeFunction* BSScript_NativeFunction2_TESObjectREFR_void_BSFixedString_int_ct
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 		kArray[1].kType = TypeInfo(3);
 	}
@@ -2359,17 +2359,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -2382,7 +2382,7 @@ NativeFunction* BSScript_NativeFunction2_TESObjectREFR_void_BSFixedString_float_
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 		kArray[1].kType = TypeInfo(4);
 	}
@@ -2411,17 +2411,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -2434,7 +2434,7 @@ NativeFunction* BSScript_NativeFunction2_TESObjectREFR_void_BSFixedString_bool_c
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 		kArray[1].kType = TypeInfo(5);
 	}
@@ -2453,7 +2453,7 @@ struct NativeReferenceFunction;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeReferenceFunction* function, const char* name,
                     const char* scriptClass, bool isStatic, uint32_t parameterCount);
 
-struct ScriptType
+struct TypeInfo
 {
     enum Kind { kNone = 0, kFloat = 4 };
 
@@ -2469,13 +2469,13 @@ struct ScriptType
         Primitive primitive;
     };
 
-    ScriptType& operator=(const ScriptType& other)
+    TypeInfo& operator=(const TypeInfo& other)
     {
         encoding = other.encoding;
         return *this;
     }
 
-    explicit ScriptType(Kind kind) : encoding(0)
+    explicit TypeInfo(Kind kind) : encoding(0)
     {
         primitive.kind = kind;
     }
@@ -2484,7 +2484,7 @@ struct ScriptType
 struct ScriptParameter
 {
     const char* name;
-    ScriptType type;
+    TypeInfo type;
 };
 
 struct AllocationContextScope
@@ -2510,7 +2510,7 @@ struct NativeReferenceFunction
     const char* name;
     const char* scriptClass;
     const char* stateName;
-    ScriptType returnType;
+    TypeInfo returnType;
     ScriptParameter* parameters;
     uint32_t parameterCount;
     uint32_t parameterCapacity;
@@ -2531,9 +2531,9 @@ NativeReferenceFunction* NativeReferenceFunction::BSScript_NativeFunction2_TESOb
 
     AllocationContextScope scope;
     scope.Enter(0x12);
-    returnType = ScriptType(ScriptType::kNone);
-    parameters[0].type = ScriptType(ScriptType::kFloat);
-    parameters[1].type = ScriptType(ScriptType::kFloat);
+    returnType = TypeInfo(TypeInfo::kNone);
+    parameters[0].type = TypeInfo(TypeInfo::kFloat);
+    parameters[1].type = TypeInfo(TypeInfo::kFloat);
     scope.Leave();
     return this;
 }
@@ -2560,17 +2560,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -2583,7 +2583,7 @@ NativeFunction* BSScript_NativeFunction2_TESObjectREFR_void_bool_bool_ctor(Nativ
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(5);
 		kArray[1].kType = TypeInfo(5);
 	}
@@ -3466,17 +3466,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -3489,7 +3489,7 @@ NativeFunction* BSScript_NativeFunction6_ctor_TESObjectREFR_BSFixedString_float_
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 		kArray[1].kType = TypeInfo(4);
 		kArray[2].kType = TypeInfo(4);
@@ -3522,17 +3522,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -3545,7 +3545,7 @@ NativeFunction* BSScript_NativeFunction6_ctor_TESObjectREFR_BSFixedString_float_
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 		kArray[1].kType = TypeInfo(4);
 		kArray[2].kType = TypeInfo(4);
@@ -5240,30 +5240,30 @@ GameScript_EnableFunctor_ctor(uint64_t *self,int64_t arRef,char abWaitToFade,cha
 // @f4 0x14142b490
 namespace ns_GameScript_WaitFor3DFunctor_ctor {
 
-struct WaitFunctor {
+struct WaitFor3DFunctor {
     void* vtable;
     long refCount;
-    int unk0c;
+    int uiStackID;
     uint64_t unk10;
-    RefCounted* object;
-    uint8_t unk20;
+    RefCounted* pVM;
+    uint8_t bDone;
 };
 
 extern char GameScript_WaitFor3DFunctor_vftable;
 
 void TESObjectREFR_GetHandle(void* arg2, void* field, void* arg3);
 
-WaitFunctor* GameScript_WaitFor3DFunctor_ctor(WaitFunctor* self, void* arRef, RefCounted* apVM, int value)
+WaitFor3DFunctor* GameScript_WaitFor3DFunctor_ctor(WaitFor3DFunctor* self, void* arRef, RefCounted* apVM, int value)
 {
     long* refSlot = &self->refCount;
     *refSlot = 0;
-    self->unk0c = value;
+    self->uiStackID = value;
     self->vtable = &GameScript_WaitFor3DFunctor_vftable;
     TESObjectREFR_GetHandle(arRef, &self->unk10, apVM);
-    self->object = apVM;
+    self->pVM = apVM;
     if (apVM)
         _InterlockedIncrement(&apVM->refCount);
-    self->unk20 = 0;
+    self->bDone = 0;
     return self;
 }
 }   // namespace ns_GameScript_WaitFor3DFunctor_ctor
@@ -5472,18 +5472,18 @@ void ObjectStub::BSTThreadScrapFunction_void_cdecl_ExtraDataList_dtor()
 // @f4 0x14142b8c0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9b68ddba_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_9b68ddba_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -5497,18 +5497,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_9b68ddba_dtor()
 // @f4 0x14142b8e0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7e875a23_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_7e875a23_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -6109,19 +6109,19 @@ void ObjectStub::std_function_void_cdecl_ExtraDataList_dtor()
 // @f4 0x14142c770
 namespace ns_GameScript_AddItemFunctor_dtor {
 // An object holding a counted pointer at +0x20.  src: reasoned name
-struct Holder {
+struct AddItemFunctor {
     char unknown000[0x20];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_AddItemFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(AddItemFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_AddItemFunctor_dtor()
+void AddItemFunctor::GameScript_AddItemFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6149,19 +6149,19 @@ void GameScript_AnimCallbackMgr_dtor(void* self)
 // @f4 0x14142c7d0
 namespace ns_GameScript_ApplyHavokImpulseFunctor_dtor {
 // An object holding a counted pointer at +0x28.  src: reasoned name
-struct Holder {
+struct ApplyHavokImpulseFunctor {
     char unknown000[0x28];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_ApplyHavokImpulseFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(ApplyHavokImpulseFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_ApplyHavokImpulseFunctor_dtor()
+void ApplyHavokImpulseFunctor::GameScript_ApplyHavokImpulseFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6172,19 +6172,19 @@ void Holder::GameScript_ApplyHavokImpulseFunctor_dtor()
 // @f4 0x14142c800
 namespace ns_GameScript_ClearDestructionFunctor_dtor {
 // An object holding a counted pointer at +0x18.  src: reasoned name
-struct Holder {
+struct ClearDestructionFunctor {
     char unknown000[0x18];
-    RefObject* object;
+    RefObject* spVM;
 
     void GameScript_ClearDestructionFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(ClearDestructionFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_ClearDestructionFunctor_dtor()
+void ClearDestructionFunctor::GameScript_ClearDestructionFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = spVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6195,19 +6195,19 @@ void Holder::GameScript_ClearDestructionFunctor_dtor()
 // @f4 0x14142c830
 namespace ns_GameScript_DamageObjectFunctor_dtor {
 // An object holding a counted pointer at +0x18.  src: reasoned name
-struct Holder {
+struct DamageObjectFunctor {
     char unknown000[0x18];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_DamageObjectFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(DamageObjectFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_DamageObjectFunctor_dtor()
+void DamageObjectFunctor::GameScript_DamageObjectFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6218,19 +6218,19 @@ void Holder::GameScript_DamageObjectFunctor_dtor()
 // @f4 0x14142c860
 namespace ns_GameScript_DeleteFunctor_dtor {
 // An object holding a counted pointer at +0x18.  src: reasoned name
-struct Holder {
+struct DeleteFunctor {
     char unknown000[0x18];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_DeleteFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(DeleteFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_DeleteFunctor_dtor()
+void DeleteFunctor::GameScript_DeleteFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6241,19 +6241,19 @@ void Holder::GameScript_DeleteFunctor_dtor()
 // @f4 0x14142c890
 namespace ns_GameScript_DisableFunctor_dtor {
 // An object holding a counted pointer at +0x20.  src: reasoned name
-struct Holder {
+struct DisableFunctor {
     char unknown000[0x20];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_DisableFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(DisableFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_DisableFunctor_dtor()
+void DisableFunctor::GameScript_DisableFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6264,19 +6264,19 @@ void Holder::GameScript_DisableFunctor_dtor()
 // @f4 0x14142c8c0
 namespace ns_GameScript_DropObjectFunctor_dtor {
 // An object holding a counted pointer at +0x20.  src: reasoned name
-struct Holder {
+struct DropObjectFunctor {
     char unknown000[0x20];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_DropObjectFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(DropObjectFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_DropObjectFunctor_dtor()
+void DropObjectFunctor::GameScript_DropObjectFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6288,24 +6288,24 @@ void Holder::GameScript_DropObjectFunctor_dtor()
 namespace ns_GameScript_DropRefFunctor_dtor {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct RefCounted
+struct IVirtualMachine
 {
     virtual void unknown000(int value);
-    long refCount;
+    long uiRefCount;
 };
 
-struct Owner
+struct DropRefFunctor
 {
     uint8_t unknown000[0x10];
-    RefCounted* refCounted;
+    IVirtualMachine* spVM;
 };
 
-void GameScript_DelayFunctor_dtor(Owner* object);
+void GameScript_DelayFunctor_dtor(DropRefFunctor* object);
 
-void GameScript_DropRefFunctor_dtor(Owner* object)
+void GameScript_DropRefFunctor_dtor(DropRefFunctor* object)
 {
-    RefCounted* refCounted = object->refCounted;
-    if (refCounted != NULL && _InterlockedDecrement(&refCounted->refCount) == 0)
+    IVirtualMachine* refCounted = object->spVM;
+    if (refCounted != NULL && _InterlockedDecrement(&refCounted->uiRefCount) == 0)
         refCounted->unknown000(1);
     GameScript_DelayFunctor_dtor(object);
 }
@@ -6314,19 +6314,19 @@ void GameScript_DropRefFunctor_dtor(Owner* object)
 // @f4 0x14142c920
 namespace ns_GameScript_EnableFunctor_dtor {
 // An object holding a counted pointer at +0x10.  src: reasoned name
-struct Holder {
+struct EnableFunctor {
     char unknown000[0x10];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_EnableFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(EnableFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_EnableFunctor_dtor()
+void EnableFunctor::GameScript_EnableFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6337,19 +6337,19 @@ void Holder::GameScript_EnableFunctor_dtor()
 // @f4 0x14142c950
 namespace ns_GameScript_ForceAddRemoveRagdollFunctor_dtor {
 // An object holding a counted pointer at +0x18.  src: reasoned name
-struct Holder {
+struct ForceAddRemoveRagdollFunctor {
     char unknown000[0x18];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_ForceAddRemoveRagdollFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(ForceAddRemoveRagdollFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_ForceAddRemoveRagdollFunctor_dtor()
+void ForceAddRemoveRagdollFunctor::GameScript_ForceAddRemoveRagdollFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6360,19 +6360,19 @@ void Holder::GameScript_ForceAddRemoveRagdollFunctor_dtor()
 // @f4 0x14142c980
 namespace ns_GameScript_MoveToBaseFunctor_dtor {
 // An object holding a counted pointer at +0x10.  src: reasoned name
-struct Holder {
+struct MoveToBaseFunctor {
     char unknown000[0x10];
-    RefObject* object;
+    RefObject* spVM;
 
     void GameScript_MoveToBaseFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(MoveToBaseFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_MoveToBaseFunctor_dtor()
+void MoveToBaseFunctor::GameScript_MoveToBaseFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = spVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6384,27 +6384,27 @@ void Holder::GameScript_MoveToBaseFunctor_dtor()
 namespace ns_GameScript_MoveToFunctor_dtor {
 extern "C" void GameScript_DelayFunctor_dtor(void* self);
 
-struct RefCounted {
+struct IVirtualMachine {
     virtual void Release(uint32_t flags);
     volatile long refCount;
 };
 
-struct Cls {
+struct MoveToFunctor {
     uint8_t unk00[0x10];
-    RefCounted* ptr10;
+    IVirtualMachine* spVM;
     uint8_t unk18[0x8];
-    RefCounted* ptr20;
+    IVirtualMachine* pVM;
 };
 
-extern "C" void GameScript_MoveToFunctor_dtor(Cls* self)
+extern "C" void GameScript_MoveToFunctor_dtor(MoveToFunctor* self)
 {
-    RefCounted* p = self->ptr20;
+    IVirtualMachine* p = self->pVM;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
             p->Release(1);
         }
     }
-    RefCounted* q = self->ptr10;
+    IVirtualMachine* q = self->spVM;
     if (q != nullptr) {
         if (_InterlockedDecrement(&q->refCount) == 0) {
             q->Release(1);
@@ -6417,19 +6417,19 @@ extern "C" void GameScript_MoveToFunctor_dtor(Cls* self)
 // @f4 0x14142ca10
 namespace ns_GameScript_MoveToNearestNavmeshLocFunctor_dtor {
 // An object holding a counted pointer at +0x10.  src: reasoned name
-struct Holder {
+struct MoveToNearestNavmeshLocFunctor {
     char unknown000[0x10];
-    RefObject* object;
+    RefObject* spVM;
 
     void GameScript_MoveToNearestNavmeshLocFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(MoveToNearestNavmeshLocFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_MoveToNearestNavmeshLocFunctor_dtor()
+void MoveToNearestNavmeshLocFunctor::GameScript_MoveToNearestNavmeshLocFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = spVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6440,19 +6440,19 @@ void Holder::GameScript_MoveToNearestNavmeshLocFunctor_dtor()
 // @f4 0x14142ca40
 namespace ns_GameScript_MoveToOwnEditorLocFunctor_dtor {
 // An object holding a counted pointer at +0x10.  src: reasoned name
-struct Holder {
+struct MoveToOwnEditorLocFunctor {
     char unknown000[0x10];
-    RefObject* object;
+    RefObject* spVM;
 
     void GameScript_MoveToOwnEditorLocFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(MoveToOwnEditorLocFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_MoveToOwnEditorLocFunctor_dtor()
+void MoveToOwnEditorLocFunctor::GameScript_MoveToOwnEditorLocFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = spVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6463,19 +6463,19 @@ void Holder::GameScript_MoveToOwnEditorLocFunctor_dtor()
 // @f4 0x14142ca70
 namespace ns_GameScript_NonLatentDeleteFunctor_dtor {
 // An object holding a counted pointer at +0x18.  src: reasoned name
-struct Holder {
+struct NonLatentDeleteFunctor {
     char unknown000[0x18];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_NonLatentDeleteFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(NonLatentDeleteFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_NonLatentDeleteFunctor_dtor()
+void NonLatentDeleteFunctor::GameScript_NonLatentDeleteFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6486,19 +6486,19 @@ void Holder::GameScript_NonLatentDeleteFunctor_dtor()
 // @f4 0x14142caa0
 namespace ns_GameScript_RemoveComponentFunctor_dtor {
 // An object holding a counted pointer at +0x10.  src: reasoned name
-struct Holder {
+struct RemoveComponentFunctor {
     char unknown000[0x10];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_RemoveComponentFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(RemoveComponentFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_RemoveComponentFunctor_dtor()
+void RemoveComponentFunctor::GameScript_RemoveComponentFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6509,19 +6509,19 @@ void Holder::GameScript_RemoveComponentFunctor_dtor()
 // @f4 0x14142cad0
 namespace ns_GameScript_RemoveItemFunctor_dtor {
 // An object holding a counted pointer at +0x10.  src: reasoned name
-struct Holder {
+struct RemoveItemFunctor {
     char unknown000[0x10];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_RemoveItemFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(RemoveItemFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_RemoveItemFunctor_dtor()
+void RemoveItemFunctor::GameScript_RemoveItemFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6532,19 +6532,19 @@ void Holder::GameScript_RemoveItemFunctor_dtor()
 // @f4 0x14142cb00
 namespace ns_GameScript_ResetFunctor_dtor {
 // An object holding a counted pointer at +0x18.  src: reasoned name
-struct Holder {
+struct ResetFunctor {
     char unknown000[0x18];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_ResetFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(ResetFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_ResetFunctor_dtor()
+void ResetFunctor::GameScript_ResetFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6555,19 +6555,19 @@ void Holder::GameScript_ResetFunctor_dtor()
 // @f4 0x14142cb30
 namespace ns_GameScript_SetAngleFunctor_dtor {
 // An object holding a counted pointer at +0x10.  src: reasoned name
-struct Holder {
+struct SetAngleFunctor {
     char unknown000[0x10];
-    RefObject* object;
+    RefObject* spVM;
 
     void GameScript_SetAngleFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(SetAngleFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_SetAngleFunctor_dtor()
+void SetAngleFunctor::GameScript_SetAngleFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = spVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6578,19 +6578,19 @@ void Holder::GameScript_SetAngleFunctor_dtor()
 // @f4 0x14142cb60
 namespace ns_GameScript_SetMotionTypeFunctor_dtor {
 // An object holding a counted pointer at +0x18.  src: reasoned name
-struct Holder {
+struct SetMotionTypeFunctor {
     char unknown000[0x18];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_SetMotionTypeFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(SetMotionTypeFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_SetMotionTypeFunctor_dtor()
+void SetMotionTypeFunctor::GameScript_SetMotionTypeFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6601,19 +6601,19 @@ void Holder::GameScript_SetMotionTypeFunctor_dtor()
 // @f4 0x14142cb90
 namespace ns_GameScript_SetPositionFunctor_dtor {
 // An object holding a counted pointer at +0x10.  src: reasoned name
-struct Holder {
+struct SetPositionFunctor {
     char unknown000[0x10];
-    RefObject* object;
+    RefObject* spVM;
 
     void GameScript_SetPositionFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(SetPositionFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_SetPositionFunctor_dtor()
+void SetPositionFunctor::GameScript_SetPositionFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = spVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6624,19 +6624,19 @@ void Holder::GameScript_SetPositionFunctor_dtor()
 // @f4 0x14142cbc0
 namespace ns_GameScript_SetScaleFunctor_dtor {
 // An object holding a counted pointer at +0x18.  src: reasoned name
-struct Holder {
+struct SetScaleFunctor {
     char unknown000[0x18];
-    RefObject* object;
+    RefObject* spVM;
 
     void GameScript_SetScaleFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(SetScaleFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_SetScaleFunctor_dtor()
+void SetScaleFunctor::GameScript_SetScaleFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = spVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6647,19 +6647,19 @@ void Holder::GameScript_SetScaleFunctor_dtor()
 // @f4 0x14142cbf0
 namespace ns_GameScript_WaitFor3DFunctor_dtor {
 // An object holding a counted pointer at +0x18.  src: reasoned name
-struct Holder {
+struct WaitFor3DFunctor {
     char unknown000[0x18];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_WaitFor3DFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(WaitFor3DFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_WaitFor3DFunctor_dtor()
+void WaitFor3DFunctor::GameScript_WaitFor3DFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6670,19 +6670,19 @@ void Holder::GameScript_WaitFor3DFunctor_dtor()
 // @f4 0x14142cc20
 namespace ns_GameScript_WaitForResourceRecalcFunctor_dtor {
 // An object holding a counted pointer at +0x18.  src: reasoned name
-struct Holder {
+struct WaitForResourceRecalcFunctor {
     char unknown000[0x18];
-    RefObject* object;
+    RefObject* spVM;
 
     void GameScript_WaitForResourceRecalcFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(WaitForResourceRecalcFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_WaitForResourceRecalcFunctor_dtor()
+void WaitForResourceRecalcFunctor::GameScript_WaitForResourceRecalcFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = spVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -6692,16 +6692,16 @@ void Holder::GameScript_WaitForResourceRecalcFunctor_dtor()
 
 // @f4 0x14142cc50
 namespace ns_GameScript_WriteStackWrapper_dtor {
-struct Cls {
+struct WriteStackWrapper {
     uint8_t unk00[0x10];
     uint8_t unk10[0x18];
-    void* ptr28;
+    void* ScrapFunctor_Functor__Impl;
 };
 
-extern "C" void GameScript_WriteStackWrapper_dtor(Cls* self)
+extern "C" void GameScript_WriteStackWrapper_dtor(WriteStackWrapper* self)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x10;
-    void* p = self->ptr28;
+    void* p = self->ScrapFunctor_Functor__Impl;
     if (p != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(p);
         bool flag = (p != base);
@@ -11464,18 +11464,18 @@ void* GameScript_ApplyHavokImpulseFunctor_scalar_deleting_dtor(void** self, uint
 
 // @f4 0x141431920
 namespace ns_GameScript_ClearDestructionFunctor_scalar_deleting_dtor {
-struct RefCounted
+struct IVirtualMachine
 {
     void** vtable;
-    long   count;
+    long   uiRefCount;
 };
 
-struct ManagedObject
+struct ClearDestructionFunctor
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    RefCounted* ref;
+    IVirtualMachine* spVM;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -11483,15 +11483,15 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 
 void MemoryManager_UpdateInitState(void*, int*);
 void MemoryManager_Deallocate(void*, void*, bool);
-void GameScript_DelayFunctor_dtor(ManagedObject*);
+void GameScript_DelayFunctor_dtor(ClearDestructionFunctor*);
 
-ManagedObject* GameScript_ClearDestructionFunctor_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
+ClearDestructionFunctor* GameScript_ClearDestructionFunctor_scalar_deleting_dtor(ClearDestructionFunctor* object, uint32_t flags)
 {
-    RefCounted* ref = object->ref;
+    IVirtualMachine* ref = object->spVM;
     if (ref != nullptr)
     {
-        if (_InterlockedDecrement(&ref->count) == 0)
-            ((void (*)(RefCounted*, int))ref->vtable[0])(ref, 1);
+        if (_InterlockedDecrement(&ref->uiRefCount) == 0)
+            ((void (*)(IVirtualMachine*, int))ref->vtable[0])(ref, 1);
     }
 
     GameScript_DelayFunctor_dtor(object);
@@ -11766,22 +11766,22 @@ void* GameScript_MoveToBaseFunctor_scalar_deleting_dtor(void** self, uint32_t fl
 
 // @f4 0x141431da0
 namespace ns_GameScript_MoveToFunctor_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct MoveToFunctor;
+struct IVirtualMachine;
 struct Object3;
 
-struct Object
+struct MoveToFunctor
 {
     uint8_t pad0[0x10];
-    Object3* m10; // +0x10
+    Object3* spVM; // +0x10
     uint8_t pad18[0x8];
-    Object2* m20; // +0x20
+    IVirtualMachine* pVM; // +0x20
 };
 
-struct Object2
+struct IVirtualMachine
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 struct Object3
@@ -11797,20 +11797,20 @@ void* GameScript_DelayFunctor_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* GameScript_MoveToFunctor_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* GameScript_MoveToFunctor_scalar_deleting_dtor(MoveToFunctor* apArg1, int apArg2)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->pVM != 0)
     {
-        Object2* value = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->m8) == 0)
+        IVirtualMachine* value = apArg1->pVM;
+        if (_InterlockedDecrement((long*)&apArg1->pVM->uiRefCount) == 0)
         {
             value->vf0(1);
         }
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->spVM != 0)
     {
-        Object3* value3 = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
+        Object3* value3 = apArg1->spVM;
+        if (_InterlockedDecrement((long*)&apArg1->spVM->m8) == 0)
         {
             value3->vf0(1);
         }
@@ -12051,11 +12051,11 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
-struct FunctorRefObject
+struct IVirtualMachine
 {
     virtual void DeleteThis(unsigned int a_flags);
 
-    long refCount;
+    long uiRefCount;
 };
 
 struct SetAngleFunctor
@@ -12064,13 +12064,13 @@ struct SetAngleFunctor
     void GameScript_DelayFunctor_dtor();
 
     unsigned char pad00[0x10];
-    FunctorRefObject* target;
+    IVirtualMachine* target;
 };
 
 SetAngleFunctor* SetAngleFunctor::GameScript_SetAngleFunctor_scalar_deleting_dtor(unsigned int a_flags)
 {
-    FunctorRefObject* ref = target;
-    if (ref && _InterlockedDecrement(&ref->refCount) == 0) {
+    IVirtualMachine* ref = target;
+    if (ref && _InterlockedDecrement(&ref->uiRefCount) == 0) {
         ref->DeleteThis(1);
     }
     GameScript_DelayFunctor_dtor();
@@ -12302,14 +12302,14 @@ struct Functor {
     void* m_o08;
 };
 
-struct Elem {
-    uint32_t m_o00;
+struct AnimEvent {
+    uint32_t uiFormID;
     uint32_t m_o04;
-    void* m_o08;
+    void* sEventName;
 };
 
 struct Array {
-    Elem* m_o00;
+    AnimEvent* m_o00;
     uint32_t m_o08;
     uint32_t m_o0c;
     uint8_t m_o10[1];
@@ -12318,16 +12318,16 @@ struct Array {
 extern uint32_t BSTArrayBase_AddUninitialized(void* a1, Functor* a2, uint32_t a3, uint32_t a4);
 extern void BSFixedString_ctor_2(void* a1, const void* a2);
 
-uint32_t BSTArray_GameScript_AnimCallbackMgr_AnimEvent_BSTArrayHeapAllocator_Add_BGSTESObjectREFRBindings(Array* self, const Elem* amValue) {
+uint32_t BSTArray_GameScript_AnimCallbackMgr_AnimEvent_BSTArrayHeapAllocator_Add_BGSTESObjectREFRBindings(Array* self, const AnimEvent* amValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o08 = self;
     uint32_t idx = BSTArrayBase_AddUninitialized(self->m_o10, &functor, self->m_o08, 0x10);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    Elem* dst = self->m_o00 + idx;
+    AnimEvent* dst = self->m_o00 + idx;
     if (dst) {
-        dst->m_o00 = amValue->m_o00;
-        BSFixedString_ctor_2(&dst->m_o08, &amValue->m_o08);
+        dst->uiFormID = amValue->uiFormID;
+        BSFixedString_ctor_2(&dst->sEventName, &amValue->sEventName);
     }
     return idx;
 }
@@ -12437,11 +12437,11 @@ uint32_t GameScript_Anonymous_namespace_FadeStatusArray::AddUninitialized()
 
 // @f4 0x141432810
 namespace ns_GameScript_MoveToBaseFunctor_BaseDataLoaded {
-struct Ref;
+struct IVirtualMachine;
 struct RefVtbl;
 
 // A reference-counted object.  src: reasoned name
-struct Ref
+struct IVirtualMachine
 {
     RefVtbl* m_pVtable;      // 0x00
     volatile long m_uRefCount;  // 0x08
@@ -12450,40 +12450,40 @@ struct Ref
 // The release slot of a reference-counted object.  src: reasoned name
 struct RefVtbl
 {
-    void (*DeleteThis)(Ref* self, uint32_t flag);
+    void (*DeleteThis)(IVirtualMachine* self, uint32_t flag);
 };
 
 // The global store the reference comes from.  src: reasoned name
 struct RefStore
 {
     uint8_t m_auGap00[0xb0];
-    Ref* m_pRef;             // 0xb0
+    IVirtualMachine* m_pRef;             // 0xb0
 };
 extern "C" RefStore* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // The object that holds the reference.  src: reasoned name
-struct RefHolder
+struct MoveToBaseFunctor
 {
     uint8_t m_auGap00[0x10];
-    Ref* m_pRef;             // 0x10
-    uint32_t m_uType;        // 0x18
-    uint16_t m_uFlags;       // 0x1c
-    uint8_t m_uField1e;      // 0x1e
+    IVirtualMachine* spVM;             // 0x10
+    uint32_t RefOrContainer;        // 0x18
+    uint16_t UniqueID;       // 0x1c
+    uint8_t DoneRunning;      // 0x1e
 };
 
 // src: reasoned name — assigns the shared reference and clears the dirty byte.
-void GameScript_MoveToBaseFunctor_BaseDataLoaded(RefHolder* self, uint32_t type, uint16_t flags)
+void GameScript_MoveToBaseFunctor_BaseDataLoaded(MoveToBaseFunctor* self, uint32_t type, uint16_t flags)
 {
-    self->m_uType = type;
-    self->m_uFlags = flags;
+    self->RefOrContainer = type;
+    self->UniqueID = flags;
 
-    Ref* old = self->m_pRef;
-    Ref* next = BSTSingletonSDMBase_pinstanceS_GameVM->m_pRef;
+    IVirtualMachine* old = self->spVM;
+    IVirtualMachine* next = BSTSingletonSDMBase_pinstanceS_GameVM->m_pRef;
     if (next != old)
     {
         if (next)
             _InterlockedIncrement(&next->m_uRefCount);
-        self->m_pRef = next;
+        self->spVM = next;
         if (old)
         {
             if (_InterlockedDecrement(&old->m_uRefCount) == 0)
@@ -12491,7 +12491,7 @@ void GameScript_MoveToBaseFunctor_BaseDataLoaded(RefHolder* self, uint32_t type,
         }
     }
 
-    self->m_uField1e = 0;
+    self->DoneRunning = 0;
 }
 }   // namespace ns_GameScript_MoveToBaseFunctor_BaseDataLoaded
 
@@ -12501,9 +12501,9 @@ struct Variable {
     uint64_t type;
     uint64_t raw;
 };
-struct RefrOrInv {
-    void* refr;
-    void* extra;
+struct RefrOrInventoryObj {
+    void* pRef;
+    void* pContainer;
     uint64_t f10;
 };
 
@@ -12514,12 +12514,12 @@ struct Policy {
 
 extern "C" {
     extern Policy* BSScript_Object_pHandlePolicy;
-    void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInv* self);
+    void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInventoryObj* self);
     uint32_t BSScript_TypeInfo_GetRawType(const Variable* var);
     void** BSScript_Variable_AsObjectReference(const Variable* var);
     uint64_t BSScript_Object_GetHandle(void* obj);
-    RefrOrInv* GameScript_RefrOrInventoryObj_ctor_uint64(RefrOrInv* out, uint64_t handle);
-    bool GameScript_IsInContainer_RefrOrInventoryObj(const RefrOrInv* self);
+    RefrOrInventoryObj* GameScript_RefrOrInventoryObj_ctor_uint64(RefrOrInventoryObj* out, uint64_t handle);
+    bool GameScript_IsInContainer_RefrOrInventoryObj(const RefrOrInventoryObj* self);
     extern Variable BSScript_Variable_QNoneValue_noneVar;
     extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
     extern void (*atexit_BSScript_Variable_QNoneValue_noneVar_address)();
@@ -12554,13 +12554,13 @@ static __forceinline void ResetToEmpty(Variable& outResult) {
 // src: PC_PDB_2019 0x141434af0
 bool CallStub(
     Variable& self,
-    void (*fn)(void*, uint32_t, RefrOrInv*),
+    void (*fn)(void*, uint32_t, RefrOrInventoryObj*),
     void* vm,
     uint32_t stackId,
     Variable& outResult)
 {
     bool ok = true;
-    RefrOrInv obj;
+    RefrOrInventoryObj obj;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&obj);
     bool valid = (BSScript_TypeInfo_GetRawType(&self) == 1);
     if (valid) {
@@ -12570,11 +12570,11 @@ bool CallStub(
     if (valid) {
         void* ptr2 = *BSScript_Variable_AsObjectReference(&self);
         if (ptr2) {
-            RefrOrInv tmp;
+            RefrOrInventoryObj tmp;
             obj = *GameScript_RefrOrInventoryObj_ctor_uint64(&tmp, BSScript_Object_GetHandle(ptr2));
         }
     }
-    if (obj.refr || GameScript_IsInContainer_RefrOrInventoryObj(&obj)) {
+    if (obj.pRef || GameScript_IsInContainer_RefrOrInventoryObj(&obj)) {
         fn(vm, stackId, &obj);
     } else {
         ok = false;
@@ -13044,9 +13044,9 @@ struct Variable {
     uint64_t type;
     uint64_t raw;
 };
-struct RefrOrInv {
-    void* refr;
-    void* extra;
+struct RefrOrInventoryObj {
+    void* pRef;
+    void* pContainer;
     uint64_t f10;
 };
 
@@ -13057,12 +13057,12 @@ struct Policy {
 
 extern "C" {
     extern Policy* BSScript_Object_pHandlePolicy;
-    void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInv* self);
+    void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInventoryObj* self);
     uint32_t BSScript_TypeInfo_GetRawType(const Variable* var);
     void** BSScript_Variable_AsObjectReference(const Variable* var);
     uint64_t BSScript_Object_GetHandle(void* obj);
-    RefrOrInv* GameScript_RefrOrInventoryObj_ctor_uint64(RefrOrInv* out, uint64_t handle);
-    bool GameScript_IsInContainer_RefrOrInventoryObj(const RefrOrInv* self);
+    RefrOrInventoryObj* GameScript_RefrOrInventoryObj_ctor_uint64(RefrOrInventoryObj* out, uint64_t handle);
+    bool GameScript_IsInContainer_RefrOrInventoryObj(const RefrOrInventoryObj* self);
     extern Variable BSScript_Variable_QNoneValue_noneVar;
     extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
     extern void (*atexit_BSScript_Variable_QNoneValue_noneVar_address)();
@@ -13097,7 +13097,7 @@ static __forceinline void ResetToEmpty(Variable& outResult) {
 // src: PC_PDB_2019 0x1414352e0
 bool CallStub(
     Variable& self,
-    void (*fn)(void*, uint32_t, RefrOrInv*, const void*, void*),
+    void (*fn)(void*, uint32_t, RefrOrInventoryObj*, const void*, void*),
     const void* a1,
     void* a2,
     void* vm,
@@ -13105,7 +13105,7 @@ bool CallStub(
     Variable& outResult)
 {
     bool ok = true;
-    RefrOrInv obj;
+    RefrOrInventoryObj obj;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&obj);
     bool valid = (BSScript_TypeInfo_GetRawType(&self) == 1);
     if (valid) {
@@ -13115,11 +13115,11 @@ bool CallStub(
     if (valid) {
         void* ptr2 = *BSScript_Variable_AsObjectReference(&self);
         if (ptr2) {
-            RefrOrInv tmp;
+            RefrOrInventoryObj tmp;
             obj = *GameScript_RefrOrInventoryObj_ctor_uint64(&tmp, BSScript_Object_GetHandle(ptr2));
         }
     }
-    if (obj.refr || GameScript_IsInContainer_RefrOrInventoryObj(&obj)) {
+    if (obj.pRef || GameScript_IsInContainer_RefrOrInventoryObj(&obj)) {
         fn(vm, stackId, &obj, a1, a2);
     } else {
         ok = false;
@@ -13132,23 +13132,23 @@ bool CallStub(
 // @f4 0x141435480
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BSFixedString_bool {
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
-    uint64_t raw;
+union TypeInfo {
+    uint64_t uData;
 
     struct {
         uint32_t type;
         uint32_t reserved;
     } value;
 
-    explicit TypeDesc(uint32_t code) {
-        raw = 0;
+    explicit TypeInfo(uint32_t code) {
+        uData = 0;
         value.type = code;
     }
 };
 
 // A script variable: type descriptor and an eight byte value.
 struct Variable {
-    TypeDesc type;
+    TypeInfo type;
     uint64_t data;
 
     Variable() : type(0) { data = 0; }
@@ -13189,7 +13189,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BSFixedString_bool(Context* c
     }
     if ((BSScript_Variable_QNoneValue_local_static_guard & 1) == 0) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        BSScript_Variable_QNoneValue_noneVar.type.raw = 0;
+        BSScript_Variable_QNoneValue_noneVar.type.uData = 0;
         BSScript_Variable_QNoneValue_noneVar.type.value.type = 0;
         BSScript_Variable_QNoneValue_noneVar.data = 0;
         atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar_address);
@@ -13696,27 +13696,27 @@ extern "C" uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 
 // A 16-byte script value: an 8-byte type tag and an 8-byte payload holding an
 // object, an array, a number or a string.  src: reasoned name (BSScript value)
-struct BSScriptVariable {
+struct Variable {
     union {
         uint64_t typeAndFlags;   // +0x00  the whole tag, padding included
         struct {
-            uint32_t type;   // +0x00  value type plus flag bits
+            uint32_t VarType_uData_eRawType;   // +0x00  value type plus flag bits
             uint32_t pad;    // +0x04
         };
     };
     void* value;   // +0x08  the payload
 
     // An unset value.
-    BSScriptVariable() {
+    Variable() {
         typeAndFlags = 0;
-        type = 0;
+        VarType_uData_eRawType = 0;
         value = 0;
     }
 
     // Copies the two words without touching the payload's reference count.
-    BSScriptVariable(const BSScriptVariable& other) : typeAndFlags(other.typeAndFlags), value(other.value) {}
+    Variable(const Variable& other) : typeAndFlags(other.typeAndFlags), value(other.value) {}
 
-    BSScriptVariable& operator=(const BSScriptVariable& other) {
+    Variable& operator=(const Variable& other) {
         typeAndFlags = other.typeAndFlags;
         value = other.value;
         return *this;
@@ -13724,13 +13724,13 @@ struct BSScriptVariable {
 };
 
 // The process-wide empty value the VM hands out when nothing else applies.
-extern "C" BSScriptVariable BSScript_Variable_QNoneValue_noneVar;
+extern "C" Variable BSScript_Variable_QNoneValue_noneVar;
 
 // Copies one script value, with the reference counting its type needs.
-extern "C" void BSScript_Variable_Assign(BSScriptVariable* target, const BSScriptVariable* source);
+extern "C" void BSScript_Variable_Assign(Variable* target, const Variable* source);
 
 // Releases the payload of one script value.
-extern "C" void BSScript_Variable_Cleanup(BSScriptVariable* self);
+extern "C" void BSScript_Variable_Cleanup(Variable* self);
 
 // Looks a handle up in the owner's tables and returns the object behind it.
 extern "C" void* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(void* owner, void* handle);
@@ -13742,7 +13742,7 @@ typedef void (__cdecl* ScriptCallback)(void* handle, int32_t index, void* object
 // result receives the shared empty value either way; the return value says
 // whether the handle resolved.
 bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_Actor(void* owner, ScriptCallback callback, void* context, uint32_t flags,
-                   void* handle, int32_t index, BSScriptVariable* result)
+                   void* handle, int32_t index, Variable* result)
 {
     bool found = true;
     void* object = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(owner, handle);
@@ -13757,14 +13757,14 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_Actor(void* own
     if ((BSScript_Variable_QNoneValue_local_static_guard & 1) == 0) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.typeAndFlags = 0;
-        BSScript_Variable_QNoneValue_noneVar.type = 0;
+        BSScript_Variable_QNoneValue_noneVar.VarType_uData_eRawType = 0;
         BSScript_Variable_QNoneValue_noneVar.value = 0;
         atexit_atonexit(reinterpret_cast<void (__cdecl*)(void)>(&atexit_BSScript_Variable_QNoneValue_noneVar_address));
     }
 
     // Start from the empty value and exchange it with the caller's result, so
     // the caller's previous contents are released below.
-    BSScriptVariable value;
+    Variable value;
     BSScript_Variable_Assign(&value, &BSScript_Variable_QNoneValue_noneVar);
     std::swap(result->typeAndFlags, value.typeAndFlags);
     std::swap(value.value, result->value);
@@ -13779,9 +13779,9 @@ struct Variable {
     uint64_t type;
     uint64_t raw;
 };
-struct RefrOrInv {
-    void* refr;
-    void* extra;
+struct RefrOrInventoryObj {
+    void* pRef;
+    void* pContainer;
     uint64_t f10;
 };
 
@@ -13792,12 +13792,12 @@ struct Policy {
 
 extern "C" {
     extern Policy* BSScript_Object_pHandlePolicy;
-    void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInv* self);
+    void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInventoryObj* self);
     uint32_t BSScript_TypeInfo_GetRawType(const Variable* var);
     void** BSScript_Variable_AsObjectReference(const Variable* var);
     uint64_t BSScript_Object_GetHandle(void* obj);
-    RefrOrInv* GameScript_RefrOrInventoryObj_ctor_uint64(RefrOrInv* out, uint64_t handle);
-    bool GameScript_IsInContainer_RefrOrInventoryObj(const RefrOrInv* self);
+    RefrOrInventoryObj* GameScript_RefrOrInventoryObj_ctor_uint64(RefrOrInventoryObj* out, uint64_t handle);
+    bool GameScript_IsInContainer_RefrOrInventoryObj(const RefrOrInventoryObj* self);
     extern Variable BSScript_Variable_QNoneValue_noneVar;
     extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
     extern void (*atexit_BSScript_Variable_QNoneValue_noneVar_address)();
@@ -13832,7 +13832,7 @@ static __forceinline void ResetToEmpty(Variable& outResult) {
 // src: PC_PDB_2019 0x141435f30
 bool CallStub(
     Variable& self,
-    void (*fn)(void*, uint32_t, RefrOrInv*, void*, float),
+    void (*fn)(void*, uint32_t, RefrOrInventoryObj*, void*, float),
     void* a1,
     float a2,
     void* vm,
@@ -13840,7 +13840,7 @@ bool CallStub(
     Variable& outResult)
 {
     bool ok = true;
-    RefrOrInv obj;
+    RefrOrInventoryObj obj;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&obj);
     bool valid = (BSScript_TypeInfo_GetRawType(&self) == 1);
     if (valid) {
@@ -13850,11 +13850,11 @@ bool CallStub(
     if (valid) {
         void* ptr2 = *BSScript_Variable_AsObjectReference(&self);
         if (ptr2) {
-            RefrOrInv tmp;
+            RefrOrInventoryObj tmp;
             obj = *GameScript_RefrOrInventoryObj_ctor_uint64(&tmp, BSScript_Object_GetHandle(ptr2));
         }
     }
-    if (obj.refr || GameScript_IsInContainer_RefrOrInventoryObj(&obj)) {
+    if (obj.pRef || GameScript_IsInContainer_RefrOrInventoryObj(&obj)) {
         fn(vm, stackId, &obj, a1, a2);
     } else {
         ok = false;
@@ -13999,23 +13999,23 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* first, void*
 // @f4 0x1414363a0
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSKeyword_bool {
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
-    uint64_t raw;
+union TypeInfo {
+    uint64_t uData;
 
     struct {
         uint32_t type;
         uint32_t reserved;
     } value;
 
-    explicit TypeDesc(uint32_t code) {
-        raw = 0;
+    explicit TypeInfo(uint32_t code) {
+        uData = 0;
         value.type = code;
     }
 };
 
 // A script variable: type descriptor and an eight byte value.
 struct Variable {
-    TypeDesc type;
+    TypeInfo type;
     uint64_t data;
 
     Variable() : type(0) { data = 0; }
@@ -14056,7 +14056,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSKeyword_bool(Context* cont
     }
     if ((BSScript_Variable_QNoneValue_local_static_guard & 1) == 0) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        BSScript_Variable_QNoneValue_noneVar.type.raw = 0;
+        BSScript_Variable_QNoneValue_noneVar.type.uData = 0;
         BSScript_Variable_QNoneValue_noneVar.type.value.type = 0;
         BSScript_Variable_QNoneValue_noneVar.data = 0;
         atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar_address);
@@ -14169,20 +14169,20 @@ void BSScript_Variable_Cleanup(void* a);
 
 extern char atexit_BSScript_Variable_QNoneValue_noneVar_address;
 
-struct Node {
+struct Variable {
     union {
-        void* head;
-        uint32_t tag;
+        void* VarType;
+        uint32_t VarType_uData_eRawType;
     };
-    void* tail;
+    void* uiValue;
 };
 
-extern Node BSScript_Variable_QNoneValue_noneVar;
+extern Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 
 typedef void (*Callback)(void*, uint32_t, void*, void*, void*);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocationRefType(void* arSelf, Callback cb, void* p1, void* p2, void* apVM, uint32_t auiStackID, Node* arRetValue)
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocationRefType(void* arSelf, Callback cb, void* p1, void* p2, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool ok = true;
     void* p = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(arSelf, apVM);
@@ -14193,26 +14193,26 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocationRefType(void* arSe
 
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        BSScript_Variable_QNoneValue_noneVar.head = nullptr;
-        BSScript_Variable_QNoneValue_noneVar.tag = 0;
-        BSScript_Variable_QNoneValue_noneVar.tail = nullptr;
+        BSScript_Variable_QNoneValue_noneVar.VarType = nullptr;
+        BSScript_Variable_QNoneValue_noneVar.VarType_uData_eRawType = 0;
+        BSScript_Variable_QNoneValue_noneVar.uiValue = nullptr;
         atexit_atonexit(&atexit_BSScript_Variable_QNoneValue_noneVar_address);
     }
 
-    Node local;
-    local.head = nullptr;
-    local.tag = 0;
-    local.tail = nullptr;
+    Variable local;
+    local.VarType = nullptr;
+    local.VarType_uData_eRawType = 0;
+    local.uiValue = nullptr;
     BSScript_Variable_Assign(&local, &BSScript_Variable_QNoneValue_noneVar);
 
-    void* h = local.head;
-    void* o = arRetValue->head;
-    void* o2 = arRetValue->tail;
-    arRetValue->head = h;
-    local.head = o;
-    void* t = local.tail;
-    local.tail = o2;
-    arRetValue->tail = t;
+    void* h = local.VarType;
+    void* o = arRetValue->VarType;
+    void* o2 = arRetValue->uiValue;
+    arRetValue->VarType = h;
+    local.VarType = o;
+    void* t = local.uiValue;
+    local.uiValue = o2;
+    arRetValue->uiValue = t;
     BSScript_Variable_Cleanup(&local);
     return ok;
 }
@@ -14312,9 +14312,9 @@ struct Variable {
     uint64_t type;
     uint64_t raw;
 };
-struct RefrOrInv {
-    void* refr;
-    void* extra;
+struct RefrOrInventoryObj {
+    void* pRef;
+    void* pContainer;
     uint64_t f10;
 };
 
@@ -14325,12 +14325,12 @@ struct Policy {
 
 extern "C" {
     extern Policy* BSScript_Object_pHandlePolicy;
-    void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInv* self);
+    void GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(RefrOrInventoryObj* self);
     uint32_t BSScript_TypeInfo_GetRawType(const Variable* var);
     void** BSScript_Variable_AsObjectReference(const Variable* var);
     uint64_t BSScript_Object_GetHandle(void* obj);
-    RefrOrInv* GameScript_RefrOrInventoryObj_ctor_uint64(RefrOrInv* out, uint64_t handle);
-    bool GameScript_IsInContainer_RefrOrInventoryObj(const RefrOrInv* self);
+    RefrOrInventoryObj* GameScript_RefrOrInventoryObj_ctor_uint64(RefrOrInventoryObj* out, uint64_t handle);
+    bool GameScript_IsInContainer_RefrOrInventoryObj(const RefrOrInventoryObj* self);
     extern Variable BSScript_Variable_QNoneValue_noneVar;
     extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
     extern void (*atexit_BSScript_Variable_QNoneValue_noneVar_address)();
@@ -14365,14 +14365,14 @@ static __forceinline void ResetToEmpty(Variable& outResult) {
 // src: PC_PDB_2019 0x141436760
 bool CallStub(
     Variable& self,
-    void (*fn)(void*, uint32_t, RefrOrInv*, void*),
+    void (*fn)(void*, uint32_t, RefrOrInventoryObj*, void*),
     void* a1,
     void* vm,
     uint32_t stackId,
     Variable& outResult)
 {
     bool ok = true;
-    RefrOrInv obj;
+    RefrOrInventoryObj obj;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&obj);
     bool valid = (BSScript_TypeInfo_GetRawType(&self) == 1);
     if (valid) {
@@ -14382,11 +14382,11 @@ bool CallStub(
     if (valid) {
         void* ptr2 = *BSScript_Variable_AsObjectReference(&self);
         if (ptr2) {
-            RefrOrInv tmp;
+            RefrOrInventoryObj tmp;
             obj = *GameScript_RefrOrInventoryObj_ctor_uint64(&tmp, BSScript_Object_GetHandle(ptr2));
         }
     }
-    if (obj.refr || GameScript_IsInContainer_RefrOrInventoryObj(&obj)) {
+    if (obj.pRef || GameScript_IsInContainer_RefrOrInventoryObj(&obj)) {
         fn(vm, stackId, &obj, a1);
     } else {
         ok = false;

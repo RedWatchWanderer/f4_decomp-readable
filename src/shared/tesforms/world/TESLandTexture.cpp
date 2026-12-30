@@ -73,7 +73,7 @@ extern void TESForm_ctor(void* self);
 extern void TESForm_SetInitialized(void* self, bool initialized);
 extern void* TESLandTexture_vftable[];
 
-struct LocalTESLandTexture
+struct TESLandTexture
 {
     void* vtable;
     uint8_t pad08[0x12];
@@ -90,7 +90,7 @@ struct LocalTESLandTexture
     BSSimpleList<void*> textureGrassList;
 };
 
-LocalTESLandTexture* TESLandTexture_ctor(LocalTESLandTexture* self)
+TESLandTexture* TESLandTexture_ctor(TESLandTexture* self)
 {
     TESForm_ctor(self);
     self->vtable = TESLandTexture_vftable;
@@ -116,18 +116,18 @@ struct Member40
 	char data[0x8];
 };
 
-struct Object
+struct TESLandTexture
 {
 	void** pVtable;
 	char pad08[0x38];
 	Member40 k40;
 };
 extern void* TESLandTexture_vftable[];
-void TESLandTexture_ClearData(Object* apThis);
+void TESLandTexture_ClearData(TESLandTexture* apThis);
 void BSSimpleList_TESGrass_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(TESLandTexture* apThis);
 
-void TESLandTexture_dtor(Object* apThis)
+void TESLandTexture_dtor(TESLandTexture* apThis)
 {
 	apThis->pVtable = TESLandTexture_vftable;
 	TESLandTexture_ClearData(apThis);
@@ -563,19 +563,19 @@ void TESLandTexture_QueueTexture_Owner::TESLandTexture_QueueTexture(void* a, voi
 
 // @f4 0x1403ab480
 namespace ns_TESLandTexture_GetGrassList {
-struct UnkObject {
+struct TESLandTexture {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pTextureSet;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pMaterialType;
     uint64_t unk38;
     uint8_t unk40;
 };
 
-void* TESLandTexture_GetGrassList(UnkObject* self) {
+void* TESLandTexture_GetGrassList(TESLandTexture* self) {
     return &self->unk40;
 }
 }   // namespace ns_TESLandTexture_GetGrassList
@@ -607,7 +607,7 @@ struct Node : public BSSimpleList<void*>
     explicit Node(const BSSimpleList<void*>* o) throw() { m_item = o->m_item; m_pkNext = 0; }
 };
 
-struct Owner
+struct TESLandTexture
 {
     char pad00[0x40];
     BSSimpleList<void*> list;       // 0x40
@@ -615,7 +615,7 @@ struct Owner
     void TESLandTexture_AddGrass(void* item);
 };
 
-void Owner::TESLandTexture_AddGrass(void* item)
+void TESLandTexture::TESLandTexture_AddGrass(void* item)
 {
     ScopedMemoryContext scope(0x62);
     if (item)
@@ -756,17 +756,17 @@ extern float real_3f800000;
 extern float real_3c23d70a;
 
 // Reasoned: the byte level (0x28) scaled, capped at the limit.
-struct TESLandTexture_GetHavokFrictionValue_Object
+struct TESLandTexture
 {
     float TESLandTexture_GetHavokFrictionValue() const;
 
     uint8_t unk00[0x28];
-    uint8_t level; // 0x28
+    uint8_t HavokData_cFriction; // 0x28
 };
 
-float TESLandTexture_GetHavokFrictionValue_Object::TESLandTexture_GetHavokFrictionValue() const
+float TESLandTexture::TESLandTexture_GetHavokFrictionValue() const
 {
-    float v = level * real_3c23d70a;
+    float v = HavokData_cFriction * real_3c23d70a;
     if (v > real_3f800000)
         v = real_3f800000;
     return v;
@@ -775,19 +775,19 @@ float TESLandTexture_GetHavokFrictionValue_Object::TESLandTexture_GetHavokFricti
 
 // @f4 0x1403ab6e0
 namespace ns_TESLandTexture_GetHavokRestitutionValue {
-struct Object {
+struct TESLandTexture {
     uint8_t unk00[0x29];
-    uint8_t level;
+    uint8_t HavokData_cRestitution;
 };
 
 extern const float real_3ffeb852;
 extern const float real_3c23d70a;
 
 // The level scaled by a constant, capped at the maximum.
-float TESLandTexture_GetHavokRestitutionValue(Object* object)
+float TESLandTexture_GetHavokRestitutionValue(TESLandTexture* object)
 {
     float maximum = real_3ffeb852;
-    float value = object->level * real_3c23d70a;
+    float value = object->HavokData_cRestitution * real_3c23d70a;
     if (value > maximum)
         return maximum;
     return value;
@@ -796,32 +796,32 @@ float TESLandTexture_GetHavokRestitutionValue(Object* object)
 
 // @f4 0x1403ab710
 namespace ns_TESLandTexture_GetSpecularExponent {
-struct UnkObject {
+struct TESLandTexture {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pTextureSet;
     uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
+    uint64_t pMaterialType;
+    uint8_t cSpecularExponent;
 };
 
-unsigned int TESLandTexture_GetSpecularExponent(UnkObject* self) {
-    return self->unk38;
+unsigned int TESLandTexture_GetSpecularExponent(TESLandTexture* self) {
+    return self->cSpecularExponent;
 }
 }   // namespace ns_TESLandTexture_GetSpecularExponent
 
 // @f4 0x1403ab720
 namespace ns_TESLandTexture_SetSpecularExponent {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct TESLandTexture {
     uint8_t unknown0[56];
-    bool value;
+    bool cSpecularExponent;
 };
 
 // Stores the incoming value into the object's field.
-void TESLandTexture_SetSpecularExponent(Owner* p, bool value) { p->value = value; }
+void TESLandTexture_SetSpecularExponent(TESLandTexture* p, bool value) { p->cSpecularExponent = value; }
 }   // namespace ns_TESLandTexture_SetSpecularExponent
 
 // @f4 0x1403ab730
@@ -1086,22 +1086,22 @@ struct Member40
 	char data[0x8];
 };
 
-struct Object
+struct TESLandTexture
 {
 	void** pVtable;
 	char pad08[0x38];
-	Member40 k40;
+	Member40 TextureGrassList;
 };
 extern void* TESLandTexture_vftable[];
-void TESLandTexture_ClearData(Object* apThis);
+void TESLandTexture_ClearData(TESLandTexture* apThis);
 void BSSimpleList_TESGrass_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(TESLandTexture* apThis);
 
-Object* TESLandTexture_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+TESLandTexture* TESLandTexture_scalar_deleting_dtor(TESLandTexture* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = TESLandTexture_vftable;
 	TESLandTexture_ClearData(apThis);
-	BSSimpleList_TESGrass_dtor(&apThis->k40);
+	BSSimpleList_TESGrass_dtor(&apThis->TextureGrassList);
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{

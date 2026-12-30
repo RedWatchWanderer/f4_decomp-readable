@@ -279,7 +279,7 @@ extern "C" void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apInitFe
 
 extern "C" BSFixedString BSSegmentDataStorage_TagS;
 
-class BSSegmentData : public NiRefObject
+class BSGeometrySegmentData : public NiRefObject
 {
 public:
     void IncRefCount()
@@ -307,7 +307,7 @@ public:
         return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(aSize, 0, false);
     }
 
-    BSSegmentDataStorage(BSSegmentData* apSegmentData)
+    BSSegmentDataStorage(BSGeometrySegmentData* apSegmentData)
         : NiExtraData(BSSegmentDataStorage_TagS)
         , m_spSegmentData(apSegmentData)
     {
@@ -315,7 +315,7 @@ public:
 
     virtual ~BSSegmentDataStorage();
 
-    NiPointer<BSSegmentData> m_spSegmentData;
+    NiPointer<BSGeometrySegmentData> m_spSegmentData;
 };
 
 class BSSubIndexTriShape
@@ -333,7 +333,7 @@ public:
     uint64_t m_kField120; uint64_t m_kField128; uint64_t m_kField130; uint64_t m_kField138;
     uint64_t m_kField140; uint64_t m_kField148; uint64_t m_kField150; uint64_t m_kField158;
     uint64_t m_kField160; uint64_t m_kField168;
-    BSSegmentData* m_pSegmentData;
+    BSGeometrySegmentData* m_pSegmentData;
 };
 
 struct SegmentStorageCreator
@@ -368,29 +368,29 @@ public:
     BSReadWriteLock* lock;
 };
 
-struct SortedEntryList
+struct NiExtraDataContainer
 {
-    void** entries;
-    uint32_t capacity;
+    void** ExtraA_pBuffer;
+    uint32_t ExtraA_iAllocSize;
     uint32_t unk0C;
-    uint32_t count;
+    uint32_t ExtraA_iSize;
     uint32_t unk14;
     BSReadWriteLock lock;
 };
 
-int NiExtraDataContainer_FindIndex(SortedEntryList* list, void* key);
-void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(SortedEntryList* list, void* entry);
-void NiExtraDataContainer_CheckLargeSize(SortedEntryList* list);
+int NiExtraDataContainer_FindIndex(NiExtraDataContainer* list, void* key);
+void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtraDataContainer* list, void* entry);
+void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* list);
 void* BSSubIndexTriShape_lambda_015c1785_operator_call(void* data);
 
-void* NiExtraDataContainer_GetOrCreate_lambda_015c1785(SortedEntryList* list, void* key, void* data)
+void* NiExtraDataContainer_GetOrCreate_lambda_015c1785(NiExtraDataContainer* list, void* key, void* data)
 {
     BSAutoWriteLock guard(&list->lock);
     void* entry;
     int index = NiExtraDataContainer_FindIndex(list, key);
     if (index >= 0)
     {
-        entry = list->entries[(uint32_t)index];
+        entry = list->ExtraA_pBuffer[(uint32_t)index];
     }
     else
     {

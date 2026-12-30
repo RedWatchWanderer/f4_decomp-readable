@@ -156,13 +156,13 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x141de9500
 namespace ns_hkcdPlanarEntity_dtor {
-struct Object;
+struct hkcdPlanarEntity;
 
-struct Object
+struct hkcdPlanarEntity
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_debugger; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -186,13 +186,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkcdPlanarEntity_dtor(Object* apArg1)
+void* hkcdPlanarEntity_dtor(hkcdPlanarEntity* apArg1)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->m_debugger != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_debugger);
     }
-    apArg1->m10 = 0;
+    apArg1->m_debugger = 0;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

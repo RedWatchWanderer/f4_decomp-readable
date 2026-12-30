@@ -16,17 +16,17 @@ struct Vector3
 };
 
 // The object the reference position comes from.  src: reasoned name
-struct PositionHolder
+struct BSAudio
 {
     char pad0[0x08];
-    void* m_pNode;  // +0x08
+    void* pListener;  // +0x08
 };
 
 // The global position holder.  src: reasoned name
-extern "C" PositionHolder* tPlatformInstanceS;
+extern "C" BSAudio* tPlatformInstanceS;
 
 // Returns the 3-float position the distance is measured from.  src: reasoned name
-extern "C" Vector3* BSAudio_GetListenerPosition(PositionHolder* aHolder);
+extern "C" Vector3* BSAudio_GetListenerPosition(BSAudio* aHolder);
 
 // Returns the distance between the point and the holder's position.
 // src: reasoned name
@@ -296,24 +296,24 @@ int BSAudioManager_lambda_0d8edc28_operator_call(AudioUpdate *update, unsigned i
 }
 
 // @f4 0x141ae1ea0
-struct Range
+struct CategoryFadeDesc
 {
-    float unk00;
-    float low;
-    float high;
-    float current;
-    float max;
+    float uiRefCount;
+    float fStartAtten;
+    float fTargetAtten;
+    float fElapsedMS;
+    float fFadeEndMS;
 };
 
-int64_t CategoryFadeDesc_CalcCurrentAtten(Range* range)
+int64_t CategoryFadeDesc_CalcCurrentAtten(CategoryFadeDesc* range)
 {
-    if (range->current < range->max)
+    if (range->fElapsedMS < range->fFadeEndMS)
     {
-        float t = range->current / range->max;
-        float v = (range->high - range->low) * t + range->low;
+        float t = range->fElapsedMS / range->fFadeEndMS;
+        float v = (range->fTargetAtten - range->fStartAtten) * t + range->fStartAtten;
         return (int64_t)v;
     }
-    return (int64_t)range->high;
+    return (int64_t)range->fTargetAtten;
 }
 
 // @f4 0x141ae41d0
@@ -325,15 +325,15 @@ struct Segment {
     uint64_t end;       // 0x18
 };
 
-struct Interpolator {
-    Segment* segment;
+struct FadeMessageInterface {
+    Segment* rMsg;
 
     int64_t FadeMessageInterface_GetAttenuationAt(uint64_t time);
 };
 
-int64_t Interpolator::FadeMessageInterface_GetAttenuationAt(uint64_t time)
+int64_t FadeMessageInterface::FadeMessageInterface_GetAttenuationAt(uint64_t time)
 {
-    Segment* s = segment;
+    Segment* s = rMsg;
     float start = (float)s->start;
     float end = (float)s->end;
     if (end == start)

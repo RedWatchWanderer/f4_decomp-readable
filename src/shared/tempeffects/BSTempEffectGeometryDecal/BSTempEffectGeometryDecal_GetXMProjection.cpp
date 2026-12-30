@@ -55,31 +55,31 @@ inline XMMATRIX DirectX_XMMatrixAffineTransformation2D(FXMVECTOR Scaling, FXMVEC
     return M;
 }
 
-struct ProjectionBasis {
+struct NiMatrix3 {
     XMVECTOR axes[3];
     XMMATRIX matrix() const {
         return XMMATRIX(axes[0], axes[1], axes[2], g_XMIdentityR3);
     }
 };
-struct ProjectionNode {
+struct BSTriShape {
     char sceneObject[0x70];
-    ProjectionBasis world;
+    NiMatrix3 m_kWorld;
 };
 class BSTempEffectGeometryDecal {
 public:
     void GetXMProjection(XMMATRIX& output, XMVECTOR& direction, XMVECTOR& opposite);
 
     char object[0x48];
-    ProjectionNode* node;
+    BSTriShape* node;
     char transformData[0x20];
-    ProjectionBasis basis;
+    NiMatrix3 basis;
     XMFLOAT3 origin, direction;
     float width, height, depth, angle;
 };
 // src: PC_PDB_2019 0x1407322e0
 void BSTempEffectGeometryDecal::GetXMProjection(XMMATRIX& output, XMVECTOR& direction, XMVECTOR& opposite) {
     const BSTempEffectGeometryDecal& projection = *this;
-    XMMATRIX world = projection.node->world.matrix();
+    XMMATRIX world = projection.node->m_kWorld.matrix();
     XMVECTOR axis = XMVector3Transform(XMLoadFloat3(&projection.direction), world);
     direction = axis;
     opposite = XMVectorNegate(axis);

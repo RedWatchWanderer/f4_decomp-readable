@@ -79,7 +79,7 @@ BSBNetAccountManager::~BSBNetAccountManager()
 
 // @f4 0x1425b2810
 namespace ns_BSPlatform_BSBNetAccountManager_Initialize {
-struct Holder
+struct BSBNetAccountManager
 {
     uint8_t unknown000[8];
     uint32_t value;
@@ -88,7 +88,7 @@ struct Holder
     void (*release)(void*);
 };
 
-void BSPlatform_BSBNetAccountManager_Initialize(Holder* holder, uint32_t value)
+void BSPlatform_BSBNetAccountManager_Initialize(BSBNetAccountManager* holder, uint32_t value)
 {
     uint32_t* valueField = &holder->value;
     *valueField = value;
@@ -3067,12 +3067,12 @@ namespace ns_BSPlatform_BSBNetAccountManager_IsValidPasswordCharacters {
 // C3 xx, or the Latin Extended-A letters OE/oe, S/s with caron, Y with diaeresis and Z/z with caron (C5 92, 93, A0,
 // A1, B8, BD, BE).
 
-struct NameValidator
+struct BSBNetAccountManager
 {
 	bool BSPlatform_BSBNetAccountManager_IsValidPasswordCharacters(const char* a_text);
 };
 
-bool NameValidator::BSPlatform_BSBNetAccountManager_IsValidPasswordCharacters(const char* a_text)
+bool BSBNetAccountManager::BSPlatform_BSBNetAccountManager_IsValidPasswordCharacters(const char* a_text)
 {
 	if (!a_text || !*a_text)
 		return false;
@@ -3612,12 +3612,12 @@ struct LinkingRequest : BSAsyncRequestBase
     std::function<void(int, uint64_t)> callback;
 };
 
-struct Manager
+struct BSBNetAccountManager
 {
     void* pParent;
     int iEntitlementsProductId;
     uint8_t padc[0x4];
-    void* upUser;
+    void* upUser_m_ptr;
 };
 
 struct CallbackArg
@@ -3636,7 +3636,7 @@ void* BSPlatform_BSBethesdaPlatform_GetRequest(void*, uint64_t);
 int BSPlatform_GetBNetResult(void*);
 void BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(uint64_t, void*, void*);
 
-void BSPlatform_BSBNetAccountManager_OnLinkAccount(Manager* apThis, uint64_t aOperationId, void* aspResult, uint64_t aeErrorCode, void* arHttpResponseInfo)
+void BSPlatform_BSBNetAccountManager_OnLinkAccount(BSBNetAccountManager* apThis, uint64_t aOperationId, void* aspResult, uint64_t aeErrorCode, void* arHttpResponseInfo)
 {
     CallbackArg callbackArg;
 
@@ -3648,7 +3648,7 @@ void BSPlatform_BSBNetAccountManager_OnLinkAccount(Manager* apThis, uint64_t aOp
         if (linking != 0)
         {
             int result = BSPlatform_GetBNetResult((void*)(uintptr_t)aeErrorCode);
-            if (apThis->upUser != 0)
+            if (apThis->upUser_m_ptr != 0)
             {
                 callbackArg.impl = 0;
                 BSPlatform_BSBethesdaPlatform_RefreshFirstPartyEntitlementsAsync(apThis->pParent, &callbackArg);
@@ -3696,18 +3696,18 @@ extern "C" LocalBSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(voi
 extern "C" BSPlatform::BNetResult BSPlatform_GetBNetResult(void* response);
 extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsigned long long id);
 
-struct RequestOwner
+struct BSBNetAccountManager
 {
-    void* manager;
+    void* pParent;
 };
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSPlatform_BSBNetAccountManager_OnUnlinkAccount(RequestOwner* a_self, unsigned long long a_id, void* a_unused,
+void BSPlatform_BSBNetAccountManager_OnUnlinkAccount(BSBNetAccountManager* a_self, unsigned long long a_id, void* a_unused,
                  void* a_response, void* a_extra)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -3717,7 +3717,7 @@ void BSPlatform_BSBNetAccountManager_OnUnlinkAccount(RequestOwner* a_self, unsig
                 request->callback(result, a_id);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->manager, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, a_id);
     }
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_OnUnlinkAccount
@@ -3753,7 +3753,7 @@ typedef BSPlatform::BSAsyncRequest<std::function<void(BSPlatform::BNetResult, un
 
 struct BNetError;
 
-struct AsyncRequestManager
+struct BSBethesdaPlatform
 {
     BSPlatform::BSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(unsigned __int64 requestID);
     void BSPlatform_BSBethesdaPlatform_DeleteRequest(unsigned __int64 requestID);
@@ -3762,14 +3762,14 @@ struct AsyncRequestManager
 void BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(unsigned __int64 requestID, BNetError* error, void* response);
 BSPlatform::BNetResult BSPlatform_GetBNetResult(BNetError* error);
 
-struct AsyncRequestOwner
+struct BSBNetAccountManager
 {
-    AsyncRequestManager* manager;
+    BSBethesdaPlatform* manager;
 
     void BSPlatform_BSBNetAccountManager_OnVerifyLink(unsigned __int64 requestID, bool succeeded, BNetError* error, void* response);
 };
 
-void AsyncRequestOwner::BSPlatform_BSBNetAccountManager_OnVerifyLink(unsigned __int64 requestID, bool succeeded, BNetError* error, void* response)
+void BSBNetAccountManager::BSPlatform_BSBNetAccountManager_OnVerifyLink(unsigned __int64 requestID, bool succeeded, BNetError* error, void* response)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(requestID, error, response);
     BSPlatform::BSAsyncRequestBase* base = manager->BSPlatform_BSBethesdaPlatform_GetRequest(requestID);
@@ -3825,18 +3825,18 @@ extern "C" LocalBSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(voi
 extern "C" BSPlatform::BNetResult BSPlatform_GetBNetResult(void* response);
 extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsigned long long id);
 
-struct RequestOwner
+struct BSBNetAccountManager
 {
-    void* manager;
+    void* pParent;
 };
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSPlatform_BSBNetAccountManager_OnAddFingerprint(RequestOwner* a_self, unsigned long long a_id, void* a_unused,
+void BSPlatform_BSBNetAccountManager_OnAddFingerprint(BSBNetAccountManager* a_self, unsigned long long a_id, void* a_unused,
                  void* a_response, void* a_extra)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -3846,7 +3846,7 @@ void BSPlatform_BSBNetAccountManager_OnAddFingerprint(RequestOwner* a_self, unsi
                 request->callback(result, a_id);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->manager, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, a_id);
     }
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_OnAddFingerprint

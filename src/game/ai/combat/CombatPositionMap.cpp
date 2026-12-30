@@ -84,20 +84,20 @@ bool CombatPositionMap_lambda_4b841932_operator_call(void* context, ManagedObjec
 
 // @f4 0x1408bf8a0
 namespace ns_CombatPosition_SaveGame {
-struct Vector4 {
-    float x;
-    float y;
-    float z;
-    float w;
+struct CombatPosition {
+    float Location_x;
+    float Location_y;
+    float Location_z;
+    float fRadius;
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(void* writer, uint32_t size);
 
-void CombatPosition_SaveGame(Vector4* value, Writer* writer)
+void CombatPosition_SaveGame(CombatPosition* value, Writer* writer)
 {
-    float x = value->x;
-    float y = value->y;
-    float z = value->z;
+    float x = value->Location_x;
+    float y = value->Location_y;
+    float z = value->Location_z;
 
     uint32_t end = writer->used + 12;
     if (end > writer->capacity)
@@ -109,7 +109,7 @@ void CombatPosition_SaveGame(Vector4* value, Writer* writer)
     at[2] = z;
     writer->used = end;
 
-    float w = value->w;
+    float w = value->fRadius;
     end = writer->used + 4;
     if (end > writer->capacity)
         BGSSaveGameBuffer_ExpandBuffer(writer, end);
@@ -798,13 +798,13 @@ struct Actor
 
 
 struct SaveWriter;
-struct PositionTracker;
+struct CombatPositionTracker;
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const ActorHandle* handle, Actor** actor);
 void BGSSaveGameBuffer_SaveFormID_TESForm(SaveWriter* writer, Actor* actor, unsigned flags);
-void CombatObjectT_SaveGame_CombatObject(PositionTracker* tracker, SaveWriter* writer);
+void CombatObjectT_SaveGame_CombatObject(CombatPositionTracker* tracker, SaveWriter* writer);
 
-struct PositionTracker
+struct CombatPositionTracker
 {
     void* dispatch;
     uint64_t trackerState;
@@ -813,7 +813,7 @@ struct PositionTracker
     void CombatPositionTracker_SaveGame(SaveWriter* writer);
 };
 
-void PositionTracker::CombatPositionTracker_SaveGame(SaveWriter* writer)
+void CombatPositionTracker::CombatPositionTracker_SaveGame(SaveWriter* writer)
 {
     CombatObjectT_SaveGame_CombatObject(this, writer);
     ActorHandle handle = actorHandle;
@@ -1320,7 +1320,7 @@ uint32_t BSCRC32_CRC_CombatPositionMap_Key_BSIntToType(uint64_t* source, uint32_
 
 // @f4 0x1408c2780
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap {
-struct ScatterKey
+struct Key
 {
     uint32_t low;   // 00
     uint32_t high;  // 04
@@ -1328,7 +1328,7 @@ struct ScatterKey
 
 struct ScatterEntry
 {
-    ScatterKey key;       // 00
+    Key key;       // 00
     uint64_t value;       // 08
     uint64_t extra;       // 10
     ScatterEntry* next;   // 18
@@ -1342,11 +1342,11 @@ struct ScatterTable
     uint32_t unk0C;           // 0C
     ScatterEntry* sentinel;   // 10
 
-    bool BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(ScatterEntry* entries, uint32_t hash, const ScatterKey& key);
+    bool BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(ScatterEntry* entries, uint32_t hash, const Key& key);
 };
 
 // Removes the entry with the given key from its bucket chain; returns whether one was found.
-bool ScatterTable::BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(ScatterEntry* entries, uint32_t hash, const ScatterKey& key)
+bool ScatterTable::BSTScatterTableKernel_ConditionalRemoveAt_CombatPositionMap(ScatterEntry* entries, uint32_t hash, const Key& key)
 {
     bool removed = false;
     if (entries) {
@@ -2323,38 +2323,38 @@ ScatterIterator20 ScatterTable20Ends::BSTScatterTableBase_EndImpl_CombatPosition
 
 // @f4 0x1408c3ad0
 namespace ns_BSTHashMapBase_GetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator {
-struct Vec2 {
-    uint32_t x;
-    uint32_t y;
+struct Key {
+    uint32_t First;
+    uint32_t Second;
 };
 
-struct Vec4 {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
-    uint32_t w;
+struct CombatPosition {
+    uint32_t Location_x;
+    uint32_t Location_y;
+    uint32_t Location_z;
+    uint32_t fRadius;
 };
 
 struct Src {
-    Vec2 a;
-    Vec4 b;
+    Key a;
+    CombatPosition b;
 };
 
-extern "C" void BSTHashMapBase_GetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(void* unused, Src** srcPtr, Vec2* outA, Vec4* outB)
+extern "C" void BSTHashMapBase_GetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(void* unused, Src** srcPtr, Key* outA, CombatPosition* outB)
 {
     Src* src = *srcPtr;
     if (src == nullptr) {
         return;
     }
     if (src != reinterpret_cast<Src*>(outA)) {
-        outA->x = src->a.x;
-        outA->y = src->a.y;
+        outA->First = src->a.First;
+        outA->Second = src->a.Second;
     }
     Src* src2 = *srcPtr;
-    outB->x = src2->b.x;
-    outB->y = src2->b.y;
-    outB->z = src2->b.z;
-    outB->w = src2->b.w;
+    outB->Location_x = src2->b.Location_x;
+    outB->Location_y = src2->b.Location_y;
+    outB->Location_z = src2->b.Location_z;
+    outB->fRadius = src2->b.fRadius;
 }
 }   // namespace ns_BSTHashMapBase_GetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator
 
@@ -2535,30 +2535,30 @@ struct Value
     uint32_t value;
 };
 
-struct Object
+struct Key
 {
     Value CombatPositionMap_Key_QActor() const;
 
-    Value value; // 0x00
+    Value First; // 0x00
 };
 
 // Returns a copy of the value.
-Value Object::CombatPositionMap_Key_QActor() const
+Value Key::CombatPositionMap_Key_QActor() const
 {
-    return value;
+    return First;
 }
 }   // namespace ns_CombatPositionMap_Key_QActor
 
 // @f4 0x1408c3dd0
 namespace ns_PlayerCharacter_QBulletAutoAim {
 // src: reasoned name. An owner with an embedded member at +0x720.
-struct MemberOwner720 {
+struct PlayerCharacter {
     char unk00[0x720];
     char member[1];  // 720
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* PlayerCharacter_QBulletAutoAim(MemberOwner720* owner)
+void* PlayerCharacter_QBulletAutoAim(PlayerCharacter* owner)
 {
     return owner->member;
 }
@@ -2669,9 +2669,9 @@ char BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap(HashMap* map, Key* k
 
 // @f4 0x1408c3f30
 namespace ns_CombatInventory_QRawMaxRange {
-struct Record { unsigned char unknown[0x1b0]; float first; float unknown2[2]; float second; };
+struct CombatInventory { unsigned char unknown[0x1b0]; float first; float unknown2[2]; float second; };
 
-float CombatInventory_QRawMaxRange(const Record* self)
+float CombatInventory_QRawMaxRange(const CombatInventory* self)
 {
     return self->first - self->second;
 }

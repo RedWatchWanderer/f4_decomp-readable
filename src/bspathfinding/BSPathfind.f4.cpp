@@ -196,14 +196,14 @@ struct ContextScope {
     uint32_t saved;
 };
 
-class Unknown {
+class BSPathing {
 public:
     uint32_t BSPathing_FindClosestEdges_BSPathfind(Unknown_Object* object, bool flag, uint32_t value, Unknown_Extra* extra);
 };
 
 // Returns 1 when the object is handled directly, otherwise collects a query around it and returns 2 when that query
 // is handled, 0 when not.
-uint32_t Unknown::BSPathing_FindClosestEdges_BSPathfind(Unknown_Object* object, bool flag, uint32_t value, Unknown_Extra* extra)
+uint32_t BSPathing::BSPathing_FindClosestEdges_BSPathfind(Unknown_Object* object, bool flag, uint32_t value, Unknown_Extra* extra)
 {
     ContextScope context(0x47);
     BSPathingLocation_ResolveNavMeshInfo(object);
@@ -894,16 +894,16 @@ struct BSPathingRestrictions
 };
 
 
-struct BSPathingMovementParameters
+struct BSPathingActorAttributes
 {
     uint64_t uiReserved00;
     uint64_t uiReserved08;
-    uint64_t uiReserved10;
-    uint32_t uiFlags;
+    uint64_t spLockData;
+    uint32_t uiData;
 
     void SetFlag(uint32_t auiFlag)
     {
-        uiFlags |= auiFlag;
+        uiData |= auiFlag;
     }
 };
 
@@ -923,7 +923,7 @@ public:
     BSPathingGoal Goal;
     BSPathingRestrictions Restrictions;
     BSPathingSearchParameters SearchParameters;
-    BSPathingMovementParameters MovementParameters;
+    BSPathingActorAttributes MovementParameters;
     BSPathingActorAttributes ActorAttributes;
     uint64_t aTrailingData[8];
 
@@ -986,22 +986,22 @@ bool BSPathing::MakeSimpleRequestFromPath(
 
 // @f4 0x142492800
 namespace ns_BSPathing_PiecewiseSmoothPath_BSPathfind {
-struct RefCountedObj
+struct BSPathingLockData
 {
-    virtual ~RefCountedObj();
+    virtual ~BSPathingLockData();
     volatile long refCount;
 };
 
 struct BSPathSmootherRayCastParams
 {
     uint64_t field00;
-    RefCountedObj* ptr;
+    BSPathingLockData* ptr;
     uint64_t field10;
 
     BSPathSmootherRayCastParams() : ptr(0) {}
     ~BSPathSmootherRayCastParams()
     {
-        RefCountedObj* p = ptr;
+        BSPathingLockData* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
         {
             delete p;

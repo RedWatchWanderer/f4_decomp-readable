@@ -222,22 +222,22 @@ public:
     void* data;
 };
 
-struct MenuModeEvent {
-    MenuModeEvent(const BSFixedString& text) : name(text), arg(0) {}
+struct TutorialEvent {
+    TutorialEvent(const BSFixedString& text) : name(text), arg(0) {}
     BSFixedString name;
     void* arg;
 };
 
-struct MovieValue;
+struct Value;
 struct MovieObjects;
-bool Scaleform_GFx_Value_ObjectInterface_Invoke(MovieObjects* objects, void* data, MovieValue* result, const char* name, const MovieValue* args, size_t count, bool isDisplay);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieObjects* objects, MovieValue* value, void* data);
+bool Scaleform_GFx_Value_ObjectInterface_Invoke(MovieObjects* objects, void* data, Value* result, const char* name, const Value* args, size_t count, bool isDisplay);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieObjects* objects, Value* value, void* data);
 
-struct MovieValue {
-    MovieValue() : objects(0), type(0) {}
-    MovieValue(const char* text) : objects(0), type(6) { value.text = text; }
-    MovieValue(uint32_t number) : objects(0), type(4) { value.number = number; }
-    ~MovieValue()
+struct Value {
+    Value() : objects(0), type(0) {}
+    Value(const char* text) : objects(0), type(6) { value.text = text; }
+    Value(uint32_t number) : objects(0), type(4) { value.number = number; }
+    ~Value()
     {
         if ((bool)((type >> 6) & 1)) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objects, this, value.data);
@@ -247,7 +247,7 @@ struct MovieValue {
     }
     void SetString(const char* text) { type = 6; value.text = text; }
     void SetUInt(uint32_t number) { type = 4; value.number = number; }
-    bool Invoke(const char* name, MovieValue* result, const MovieValue* args, size_t count)
+    bool Invoke(const char* name, Value* result, const Value* args, size_t count)
     {
         return Scaleform_GFx_Value_ObjectInterface_Invoke(objects, value.data, result, name, args, count, (type & 0x8f) == 10);
     }
@@ -306,12 +306,12 @@ struct ReferencePtr {
     Reference* ref;
 };
 
-struct MenuMessage {
+struct UIMessage {
     virtual void Unk00();
     virtual void Unk01();
     virtual void* GetData();
-    void* menuName;
-    uint32_t type;
+    void* Menu;
+    uint32_t eType;
 };
 
 struct ObjectHandle {
@@ -343,10 +343,10 @@ struct PlayerObject {
     void* unk300;
 };
 
-struct Interface {
+struct UI {
     uint8_t unk00[0x120];
     uint8_t eventSource[0xc0];
-    uint32_t unk1E0;
+    uint32_t uiMenuMode;
 };
 
 struct ItemSet {
@@ -356,7 +356,7 @@ struct ItemSet {
 struct ContainerMenu {
     void* vtable;
     uint8_t unk08[0x18];
-    MovieValue menuObject;
+    Value menuObject;
     uint8_t unk40[0x18];
     uint32_t flags;
     uint8_t unk5C[0x11c];
@@ -375,11 +375,11 @@ struct ContainerMenu {
     bool ContainerIsAnimatingOpen;
 };
 
-struct FadeParams {
-    float unk00;
+struct NiUpdateData {
+    float fTime;
     uint64_t unk08;
     uint64_t unk10;
-    uint32_t unk18;
+    uint32_t FadeNodeDepth;
 };
 
 struct ContextSave {
@@ -409,7 +409,7 @@ void AIProcess_Update3dModel(void* a, PlayerObject* player, bool b);
 void ContainerMenu_TakeAllItems(ContainerMenu* menu);
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, Reference** out);
 void* PowerArmor_GetFurnitureKeyword();
-void BSTEventSource_TutorialEvent_Notify(void* source, MenuModeEvent* event);
+void BSTEventSource_TutorialEvent_Notify(void* source, TutorialEvent* event);
 void ContainerMenu_RemoveTempItems(ContainerMenu* menu);
 int BGSOpenCloseForm_GetOpenState(Reference* ref);
 void BGSOpenCloseForm_HandleActivate(Reference* ref, PlayerObject* player);
@@ -430,13 +430,13 @@ void ContainerMenu_AddTempFusionCore(ContainerMenu* menu);
 void BSGFxShaderFXTarget_SetToHUDColor(void* a, bool b);
 void ContainerMenuBase_UpdatePlayerHasJunk(ContainerMenu* menu);
 void* InterfaceStrings_QContainerMenu();
-void UI_UpdateMenuMode(Interface* ui, void* a, bool b);
-void NiAVObject_UpdateSelected(void* a, FadeParams* params);
+void UI_UpdateMenuMode(UI* ui, void* a, bool b);
+void NiAVObject_UpdateSelected(void* a, NiUpdateData* params);
 
 extern ObjectHandle hPlayer_2;
 extern PlayerObject* pPlayer_2;
 extern void* strTakeAllTheThings;
-extern Interface* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 static inline void* GetInventory(PlayerObject* player)
 {
@@ -478,30 +478,30 @@ static inline void RefreshPlayer(ItemMessageData* data)
     }
 }
 
-uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, MenuMessage* message)
+uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage* message)
 {
     uint32_t result = 0;
     uint32_t value; // one scratch number: the menu mode on close, the sender handle on item changes
     ContextSave context(0x42);
 
-    switch (message->type) {
+    switch (message->eType) {
     case 0:
         if (menu->ContainerIsAnimatingOpen) {
             ReferencePtr container(Lookup(&menu->containerHandle.id));
             if (!container.ref || BGSOpenCloseForm_GetOpenState(container.ref) != 2) {
-                Interface* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+                UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
                 UI_UpdateMenuMode(ui, InterfaceStrings_QContainerMenu(), true);
                 menu->ContainerIsAnimatingOpen = false;
             }
         }
-        if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk1E0 > 0) && !menu->bMenuOpening) {
+        if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0) && !menu->bMenuOpening) {
             void* target = (*(void* (**)(PlayerObject*, bool))(*(uint8_t**)pPlayer_2 + 0x458))(pPlayer_2, true);
             if (target) {
-                FadeParams params;
+                NiUpdateData params;
                 params.unk08 = 0;
                 params.unk10 = 0x200;
-                params.unk18 = 0;
-                params.unk00 = 0.0f;
+                params.FadeNodeDepth = 0;
+                params.fTime = 0.0f;
                 NiAVObject_UpdateSelected(target, &params);
             }
         }
@@ -519,7 +519,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, MenuMessage* message)
         }
         ReferencePtr container(Lookup(&menu->containerHandle.id));
         if (container.ref && container.ref->keywords.HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
-            BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &MenuModeEvent(BSFixedString("PowerArmorTransferEntered")));
+            BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &TutorialEvent(BSFixedString("PowerArmorTransferEntered")));
 
         const char* title = "$CONTAINER";
         if (menu->mode == 5) {
@@ -532,12 +532,12 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, MenuMessage* message)
                 title = TESObjectREFR_GetDisplayFullName(container.ref);
         }
 
-        MovieValue args[2] = { MovieValue(title), MovieValue(menu->mode) };
+        Value args[2] = { Value(title), Value(menu->mode) };
         menu->menuObject.Invoke("SetContainerInfo", 0, args, 2);
         ContainerMenu_AddTempDroppedItems(menu);
 
         if (menu->mode == 2) {
-            BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &MenuModeEvent(BSFixedString("PickpocketingEntered")));
+            BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &TutorialEvent(BSFixedString("PickpocketingEntered")));
             if (container.ref) {
                 Reference* actor = container.ref->formType == 0x41 ? container.ref : 0;
                 if (actor && PowerArmor_QActorInPowerArmor(actor) && !TESObjectREFR_WornHasKeyword(container.ref, PowerArmor_GetPreventCoreStealingKeyword())) {
@@ -562,9 +562,9 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, MenuMessage* message)
     case 3: {
         ReferencePtr container(Lookup(&menu->containerHandle.id));
         if (container.ref && container.ref->keywords.HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
-            BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &MenuModeEvent(BSFixedString("PowerArmorTransferExited")));
+            BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &TutorialEvent(BSFixedString("PowerArmorTransferExited")));
         if (menu->mode == 2)
-            BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &MenuModeEvent(BSFixedString("PickpocketingExited")));
+            BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &TutorialEvent(BSFixedString("PickpocketingExited")));
         ContainerMenu_RemoveTempItems(menu);
         if (container.ref) {
             if (BGSOpenCloseForm_GetOpenState(container.ref) == 1)
@@ -4213,7 +4213,7 @@ struct BGSInventoryItem // src: PDB 1.10.155
 };
 
 // The id an inventory item is looked up by.  src: PDB 1.10.155
-struct InventoryInterfaceHandle
+struct Handle
 {
     unsigned int uiID; // 0x00
 };
@@ -4237,7 +4237,7 @@ struct StackIndexArray : StackIndexAllocator, BSTArrayBase // src: PDB 1.10.155
 // One row of an inventory list.  src: PDB 1.10.155
 struct InventoryUserUIInterfaceEntry
 {
-    InventoryInterfaceHandle hInvHandle; // 0x00
+    Handle hInvHandle; // 0x00
     StackIndexArray usStackIndexA;       // 0x08
 };
 
@@ -4288,7 +4288,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 const BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(const BGSInventoryInterface* apInterface, const unsigned int& aruiHandleID);
 bool ActorEquipManager_ToggleEquipItem(void* apManager,
                    PlayerCharacter* apActor,
-                   const InventoryInterfaceHandle& arHandle,
+                   const Handle& arHandle,
                    unsigned int auiStackIndex,
                    const TESBoundObject* apEquipSlot,
                    bool abPlaySound,
@@ -4380,9 +4380,9 @@ void ContainerMenu::ToggleItemEquipped(int aItemIndex, bool aInContainer)
 
 // @f4 0x141267580
 namespace ns_ContainerMenu_lambda_f62d03b7_operator_call {
-struct GFxValue;
-struct InventoryHandle;
-struct InspectedForm;
+struct Value;
+struct Handle;
+struct BGSKeywordForm;
 
 extern uint32_t hPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
@@ -4390,21 +4390,21 @@ extern void* pPlayer_2;
 extern void* BobbleheadKeyword_DO_pForm;
 
 void** InterfaceStrings_QContainerMenu();
-void InventoryInterface_Handle_ctor_TESBoundObject(InventoryHandle* handle, uint32_t* refHandle, void* form);
-bool BGSInventoryInterface_IsValidHandle(InventoryHandle* handle);
-uint32_t BGSInventoryInterface_FindFeaturedItemStack(void* mgr, InventoryHandle* handle);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const GFxValue* val, bool isDisplayObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
+void InventoryInterface_Handle_ctor_TESBoundObject(Handle* handle, uint32_t* refHandle, void* form);
+bool BGSInventoryInterface_IsValidHandle(Handle* handle);
+uint32_t BGSInventoryInterface_FindFeaturedItemStack(void* mgr, Handle* handle);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const Value* val, bool isDisplayObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Value* val, void* data);
 void BSGFxShaderFXTarget_SetBackgroundEnabled(void* target, bool visible);
 void Inventory3DManager_DisableRendering(void* component, void** menuName);
 void* TESObjectREFR_GetHandle(void* mgr, uint32_t* refHandle);
-void ExamineMenu_ShowInspectMenu(void* mgr, InventoryHandle* handle, uint32_t index, bool arg4, bool arg5, bool arg6);
-void BGSInventoryInterface_SetPlayerHasTakenStack(void* mgr, InventoryHandle* handle, uint32_t index);
-InspectedForm* BGSKeywordForm_GetFormAsKeywordForm(void* form);
+void ExamineMenu_ShowInspectMenu(void* mgr, Handle* handle, uint32_t index, bool arg4, bool arg5, bool arg6);
+void BGSInventoryInterface_SetPlayerHasTakenStack(void* mgr, Handle* handle, uint32_t index);
+BGSKeywordForm* BGSKeywordForm_GetFormAsKeywordForm(void* form);
 void BobbleheadCollected_NotifyOfBobbleheadCollected();
-void InventoryInterface_Handle_dtor(InventoryHandle* handle);
+void InventoryInterface_Handle_dtor(Handle* handle);
 
-struct GFxValue {
+struct Value {
     enum ValueTypeControl {
         VTC_ConvertBit = 0x80,
         VTC_ManagedBit = 0x40,
@@ -4418,11 +4418,11 @@ struct GFxValue {
         void* pData;
     } value;
 
-    GFxValue(bool b) : pObjectInterface(0), type(2) {
+    Value(bool b) : pObjectInterface(0), type(2) {
         value.bValue = b;
     }
 
-    ~GFxValue() {
+    ~Value() {
         if (IsManagedValue()) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
         }
@@ -4436,17 +4436,17 @@ struct GFxValue {
         return (type & VTC_TypeMask) == 0x0A;
     }
 
-    bool SetMember(const char* name, const GFxValue& val) {
+    bool SetMember(const char* name, const Value& val) {
         return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
     }
 };
 
-struct InventoryHandle {
-    uint32_t handleData;
+struct Handle {
+    uint32_t uiID;
 
-    InventoryHandle() {}
+    Handle() {}
 
-    ~InventoryHandle() {
+    ~Handle() {
         InventoryInterface_Handle_dtor(this);
     }
 };
@@ -4456,14 +4456,14 @@ struct KeywordFormInterface {
     virtual bool HasKeyword(void* keyword, uint32_t unused);
 };
 
-struct InspectedForm {
+struct BGSKeywordForm {
     void* primaryBase;
     KeywordFormInterface keywordForm;
 };
 
 struct FeaturedItemMenu {
     uint8_t pad00[0x20];
-    GFxValue menuObj;
+    Value menuObj;
     uint8_t pad38[0x18];
     void* menuName;
     uint8_t pad58[0x110];
@@ -4494,7 +4494,7 @@ void InspectFeaturedItem(InspectFeaturedItemContext* ctx) {
         return;
     }
 
-    InventoryHandle invHandle;
+    Handle invHandle;
     uint32_t refHandle = hPlayer_2;
     InventoryInterface_Handle_ctor_TESBoundObject(&invHandle, &refHandle, *ctx->itemForm);
 
@@ -4511,7 +4511,7 @@ void InspectFeaturedItem(InspectFeaturedItemContext* ctx) {
             ExamineMenu_ShowInspectMenu(target, &invHandle, index, true, true, true);
             BGSInventoryInterface_SetPlayerHasTakenStack(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &invHandle, index);
 
-            InspectedForm* form = BGSKeywordForm_GetFormAsKeywordForm(*ctx->itemForm);
+            BGSKeywordForm* form = BGSKeywordForm_GetFormAsKeywordForm(*ctx->itemForm);
             if (form && form->keywordForm.HasKeyword(BobbleheadKeyword_DO_pForm, 0)) {
                 BobbleheadCollected_NotifyOfBobbleheadCollected();
             }
@@ -4927,29 +4927,29 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerObjectV
 // @f4 0x141268950
 namespace ns_TESObjectREFR_ForEachInventoryItem_nsContainerMenu_BatteryCollector {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_nsContainerMenu(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -4957,8 +4957,8 @@ void TESContainer_ForEachContainerObject_lambda_32e381ea(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -4968,11 +4968,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_nsContainerMenu_BatteryCollector(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_nsContainerMenu_BatteryCollector(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_nsContainerMenu(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_nsContainerMenu(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {

@@ -60,9 +60,9 @@ __m128 hkMath_quadReciprocal_hkbnpPhysicsInterface(const __m128* values)
 
 // @f4 0x1418d4200
 namespace ns_hkbnpPhysicsInterface_ctor_hknpWorld {
-struct Object;
+struct hkbnpPhysicsInterface;
 
-struct Object
+struct hkbnpPhysicsInterface
 {
     void* m0; // +0x0
     unsigned int m8; // +0x8
@@ -97,7 +97,7 @@ extern unsigned char hkbnpPhysicsInterface_vftable_hkReferencedObject[];
 extern unsigned char hkbnpPhysicsInterface_vftable_hkbSpatialQueryInterface[];
 void hkbnpPhysicsInterface_init(void*, void*, void*, void*, void*);
 
-void* hkbnpPhysicsInterface_ctor_hknpWorld(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
+void* hkbnpPhysicsInterface_ctor_hknpWorld(hkbnpPhysicsInterface* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkbnpPhysicsInterface_vftable_hkReferencedObject;
@@ -1837,9 +1837,9 @@ struct ThreadData
     Provider* unk58;
 };
 
-struct Source
+struct hkbRagdollControllerInstanceSetup
 {
-    uint64_t unk00;
+    uint64_t m_context;
     void* unk08;
 };
 
@@ -1851,7 +1851,7 @@ static inline void* Acquire()
     return static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->unk58->unk08(0x18);
 }
 
-void* hkbnpPhysicsInterface_createRagdollController(void* owner, const int8_t* selector, Source* source)
+void* hkbnpPhysicsInterface_createRagdollController(void* owner, const int8_t* selector, hkbRagdollControllerInstanceSetup* source)
 {
     int value = *selector;
     void* item = source->unk08;
@@ -2645,10 +2645,10 @@ void hkbnpPhysicsInterface::getRigidBodyFutureTransformImpl(hkReferencedObject* 
 
 // @f4 0x1418d63e0
 namespace ns_hkbnpPhysicsInterface_getRigidBodyLocalFrameImpl {
-struct Object;
+struct hkbnpPhysicsInterface;
 struct Object2;
 
-struct Object
+struct hkbnpPhysicsInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -2685,7 +2685,7 @@ struct Object2
 };
 
 
-void* hkbnpPhysicsInterface_getRigidBodyLocalFrameImpl(Object* apArg1, void* apArg2)
+void* hkbnpPhysicsInterface_getRigidBodyLocalFrameImpl(hkbnpPhysicsInterface* apArg1, void* apArg2)
 {
     __int64 tmp;
     return (apArg1->vf26(&tmp, apArg2, 0x1404))->m0;
@@ -3788,59 +3788,59 @@ void hkbnpPhysicsInterface::setRigidBodyCollisionFilterInfoImpl(hkReferencedObje
 
 // @f4 0x1418d78d0
 namespace ns_hkbnpPhysicsInterface_removeConstraintImpl {
-struct Element
+struct hknpConstraint
 {
     uint32_t index;
-    uint32_t unk04;
-    uint64_t unk08;
+    uint32_t m_bodyIdB;
+    uint64_t m_data;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_atoms;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_runtime;
+    uint64_t m_userData;
 };
 
-struct Manager
+struct hknpWorld
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_bodyManager_m_world;
+    uint64_t m_bodyManager_m_motionManager;
+    uint64_t m_bodyManager_m_bodies_m_data;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_bodyManager_m_previousAabbs_m_data;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_bodyManager_m_bodyNames_m_data;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_bodyManager_m_propertyMap_m_elem;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_bodyManager_m_activeBodyIds_m_data;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t m_bodyManager_m_bodyIdToCellIndexMap_m_data;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t m_bodyManager_m_scheduledBodyChanges_m_data;
     uint64_t unkA0;
-    uint64_t unkA8;
+    uint64_t m_bodyManager_m_scheduledBodyChangeIndices_m_data;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t m_bodyManager_m_bodiesToAddAsActive_m_data;
     uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t m_bodyManager_m_bodiesToAddAsInactive_m_data;
     uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t m_motionManager_m_bodyManager;
+    uint64_t m_motionManager_m_motions_m_data;
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t m_motionManager_m_activeMotionGrid_m_data;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
-    Element* elements;
-    uint32_t count;
+    uint64_t m_constraintManager_m_world;
+    hknpConstraint* elements;
+    uint32_t m_constraintManager_m_capacity;
 };
 
 struct Request
@@ -3850,19 +3850,19 @@ struct Request
     uint32_t index;
 };
 
-struct Source
+struct hkbnpPhysicsInterface
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    Manager* manager;
+    hknpWorld* manager;
 };
 
-void hknpWorld_destroyConstraints(Manager* manager, uint32_t* index, int flag);
+void hknpWorld_destroyConstraints(hknpWorld* manager, uint32_t* index, int flag);
 
-void hkbnpPhysicsInterface_removeConstraintImpl(Source* source, const Request* request)
+void hkbnpPhysicsInterface_removeConstraintImpl(hkbnpPhysicsInterface* source, const Request* request)
 {
-    Manager* manager = source->manager;
+    hknpWorld* manager = source->manager;
     if (manager == 0)
         return;
 
@@ -3870,7 +3870,7 @@ void hkbnpPhysicsInterface_removeConstraintImpl(Source* source, const Request* r
     if (index == 0x7fffffff)
         return;
 
-    if (index >= manager->count)
+    if (index >= manager->m_constraintManager_m_capacity)
         return;
 
     if (manager->elements[index].index == 0x7fffffff)
@@ -4625,19 +4625,19 @@ struct LoadOptions {
     uint64_t unk10;
 };
 
-struct ObjectResource;
+struct hkObjectResource;
 
 struct ResourceVTable {
     void* unk00;
     void* unk08;
     void* unk10;
-    void (*unk18)(ObjectResource* resource);
+    void (*unk18)(hkObjectResource* resource);
     void* unk20;
     void* unk28;
     void* unk30;
     void* unk38;
     void* unk40;
-    LocalFrame* (*unk48)(ObjectResource* resource, const char* name, void* context);
+    LocalFrame* (*unk48)(hkObjectResource* resource, const char* name, void* context);
 };
 
 struct RefCount {
@@ -4645,7 +4645,7 @@ struct RefCount {
     uint16_t flags;
 };
 
-struct ObjectResource {
+struct hkObjectResource {
     ResourceVTable* vtable;
     RefCount refCount;
 };
@@ -4666,7 +4666,7 @@ struct GlobalObject {
 
 extern GlobalObject* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
-ObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(StreamReader* reader, ErrorDetails* errorOut, LoadOptions options);
+hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(StreamReader* reader, ErrorDetails* errorOut, LoadOptions options);
 Class const& hkLocalFrame_staticClass();
 char const* hkClass_getName(Class const* cls);
 
@@ -4679,7 +4679,7 @@ LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(StreamReader* reader, ErrorD
     options.unk08 = 0;
     options.unk10 = 0;
 
-    ObjectResource* resource = hkSerializeUtil_loadOnHeap_hkStreamReader(reader, errorOut, options);
+    hkObjectResource* resource = hkSerializeUtil_loadOnHeap_hkStreamReader(reader, errorOut, options);
     if (resource != 0) {
         GlobalObject* global = hkSingleton_hkBuiltinTypeRegistry_s_instance;
         void* context = global->vtable->unk20(global);
@@ -4708,40 +4708,40 @@ namespace ns_hknpWorld_setBodyProperty_hkSimplePropertyValue {
 // addr: 0x14063fbd0
 // src: public symbol names, PC_PDB_2019 0x14063fbd0
 
-struct BodyId {
-    unsigned int value;
-    BodyId() {}
+struct hknpBodyId {
+    unsigned int m_value;
+    hknpBodyId() {}
 };
 
-struct ThreadSafetyCheck {
+struct hknpThreadSafetyCheck {
     uint8_t unk00[8];
 };
 
-struct BodyManager {
+struct hknpBodyManager {
     uint8_t unk00[0x680];
 };
 
-void hknpThreadSafetyCheck_acquireWriteAccess(ThreadSafetyCheck* check) throw();
-void hknpThreadSafetyCheck_releaseWriteAccess(ThreadSafetyCheck* check) throw();
-void hknpBodyManager_setProperty_hkSimplePropertyValue(BodyManager* manager, BodyId id, unsigned short key, const float& value) throw();
+void hknpThreadSafetyCheck_acquireWriteAccess(hknpThreadSafetyCheck* check) throw();
+void hknpThreadSafetyCheck_releaseWriteAccess(hknpThreadSafetyCheck* check) throw();
+void hknpBodyManager_setProperty_hkSimplePropertyValue(hknpBodyManager* manager, hknpBodyId id, unsigned short key, const float& value) throw();
 
-struct World {
+struct hknpWorld {
     uint8_t unk00[0x10];
-    BodyManager bodyManager;
-    ThreadSafetyCheck threadSafety;
-    void hknpWorld_setBodyProperty_hkSimplePropertyValue(BodyId bodyId, unsigned short key, const float& value);
+    hknpBodyManager m_bodyManager;
+    hknpThreadSafetyCheck m_threadSafetyCheck;
+    void hknpWorld_setBodyProperty_hkSimplePropertyValue(hknpBodyId bodyId, unsigned short key, const float& value);
 };
 
 struct WriteGuard {
-    ThreadSafetyCheck& check;
-    WriteGuard(ThreadSafetyCheck& c) : check(c) { hknpThreadSafetyCheck_acquireWriteAccess(&check); }
+    hknpThreadSafetyCheck& check;
+    WriteGuard(hknpThreadSafetyCheck& c) : check(c) { hknpThreadSafetyCheck_acquireWriteAccess(&check); }
     ~WriteGuard() { hknpThreadSafetyCheck_releaseWriteAccess(&check); }
 };
 
-void World::hknpWorld_setBodyProperty_hkSimplePropertyValue(BodyId bodyId, unsigned short key, const float& value)
+void hknpWorld::hknpWorld_setBodyProperty_hkSimplePropertyValue(hknpBodyId bodyId, unsigned short key, const float& value)
 {
-    WriteGuard guard(threadSafety);
-    hknpBodyManager_setProperty_hkSimplePropertyValue(&bodyManager, bodyId, key, value);
+    WriteGuard guard(m_threadSafetyCheck);
+    hknpBodyManager_setProperty_hkSimplePropertyValue(&m_bodyManager, bodyId, key, value);
 }
 }   // namespace ns_hknpWorld_setBodyProperty_hkSimplePropertyValue
 
@@ -4750,40 +4750,40 @@ namespace ns_hknpWorld_setBodyProperty_hkbnpStoredMotionInfo {
 // addr: 0x14063fbd0
 // src: public symbol names, PC_PDB_2019 0x14063fbd0
 
-struct BodyId {
-    unsigned int value;
-    BodyId() {}
+struct hknpBodyId {
+    unsigned int m_value;
+    hknpBodyId() {}
 };
 
-struct ThreadSafetyCheck {
+struct hknpThreadSafetyCheck {
     uint8_t unk00[8];
 };
 
-struct BodyManager {
+struct hknpBodyManager {
     uint8_t unk00[0x680];
 };
 
-void hknpThreadSafetyCheck_acquireWriteAccess(ThreadSafetyCheck* check) throw();
-void hknpThreadSafetyCheck_releaseWriteAccess(ThreadSafetyCheck* check) throw();
-void hknpBodyManager_setProperty_hkbnpStoredMotionInfo(BodyManager* manager, BodyId id, unsigned short key, const float& value) throw();
+void hknpThreadSafetyCheck_acquireWriteAccess(hknpThreadSafetyCheck* check) throw();
+void hknpThreadSafetyCheck_releaseWriteAccess(hknpThreadSafetyCheck* check) throw();
+void hknpBodyManager_setProperty_hkbnpStoredMotionInfo(hknpBodyManager* manager, hknpBodyId id, unsigned short key, const float& value) throw();
 
-struct World {
+struct hknpWorld {
     uint8_t unk00[0x10];
-    BodyManager bodyManager;
-    ThreadSafetyCheck threadSafety;
-    void hknpWorld_setBodyProperty_hkbnpStoredMotionInfo(BodyId bodyId, unsigned short key, const float& value);
+    hknpBodyManager m_bodyManager;
+    hknpThreadSafetyCheck m_threadSafetyCheck;
+    void hknpWorld_setBodyProperty_hkbnpStoredMotionInfo(hknpBodyId bodyId, unsigned short key, const float& value);
 };
 
 struct WriteGuard {
-    ThreadSafetyCheck& check;
-    WriteGuard(ThreadSafetyCheck& c) : check(c) { hknpThreadSafetyCheck_acquireWriteAccess(&check); }
+    hknpThreadSafetyCheck& check;
+    WriteGuard(hknpThreadSafetyCheck& c) : check(c) { hknpThreadSafetyCheck_acquireWriteAccess(&check); }
     ~WriteGuard() { hknpThreadSafetyCheck_releaseWriteAccess(&check); }
 };
 
-void World::hknpWorld_setBodyProperty_hkbnpStoredMotionInfo(BodyId bodyId, unsigned short key, const float& value)
+void hknpWorld::hknpWorld_setBodyProperty_hkbnpStoredMotionInfo(hknpBodyId bodyId, unsigned short key, const float& value)
 {
-    WriteGuard guard(threadSafety);
-    hknpBodyManager_setProperty_hkbnpStoredMotionInfo(&bodyManager, bodyId, key, value);
+    WriteGuard guard(m_threadSafetyCheck);
+    hknpBodyManager_setProperty_hkbnpStoredMotionInfo(&m_bodyManager, bodyId, key, value);
 }
 }   // namespace ns_hknpWorld_setBodyProperty_hkbnpStoredMotionInfo
 
@@ -5104,7 +5104,7 @@ void hknpBodyManager_setProperty_hkbnpStoredMotionInfo(hknpBodyManager* self, hk
 // @f4 0x1418d8ed0
 namespace ns_hkObjectResource_stealContents_hkLocalFrame {
 struct Object;
-struct Object2;
+struct hkObjectResource;
 struct Object3;
 
 struct Object
@@ -5116,7 +5116,7 @@ struct Object
     virtual void* vf4();
 };
 
-struct Object2
+struct hkObjectResource
 {
     Object3* m0; // +0x0
 };
@@ -5131,7 +5131,7 @@ extern Object* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 void* hkClass_getName(void*);
 void* hkLocalFrame_staticClass();
 
-void hkObjectResource_stealContents_hkLocalFrame(Object2* apArg1)
+void hkObjectResource_stealContents_hkLocalFrame(hkObjectResource* apArg1)
 {
     void* result = hkSingleton_hkBuiltinTypeRegistry_s_instance->vf4();
     Object3* value2 = apArg1->m0;
@@ -5417,23 +5417,23 @@ Cinfo* hknpCharacterRigidBodyCinfo_ctor_hkbnpPhysicsInterface(Cinfo* self, const
 
 // @f4 0x1418d9550
 namespace ns_hknpGroupCollisionFilter_ctor_hkbnpPhysicsInterface {
-struct Object;
+struct hknpGroupCollisionFilter;
 
-struct Object
+struct hknpGroupCollisionFilter
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_type; // +0x10
 };
 
 extern unsigned char hknpGroupCollisionFilter_vftable[];
 void hknpGroupCollisionFilterBase_ctor_hkbnpPhysicsInterface(void*);
 
-void* hknpGroupCollisionFilter_ctor_hkbnpPhysicsInterface(Object* apArg1)
+void* hknpGroupCollisionFilter_ctor_hkbnpPhysicsInterface(hknpGroupCollisionFilter* apArg1)
 {
     hknpGroupCollisionFilterBase_ctor_hkbnpPhysicsInterface(apArg1);
     apArg1->m0 = hknpGroupCollisionFilter_vftable;
-    apArg1->m10 = 2;
+    apArg1->m_type = 2;
     return apArg1;
 }
 }   // namespace ns_hknpGroupCollisionFilter_ctor_hkbnpPhysicsInterface
@@ -6466,7 +6466,7 @@ struct TlsData
     Object2* allocator58;
 };
 
-struct Object
+struct hkbPhysicsInterface
 {
     void* vtable00;
     uint16_t unk08;
@@ -6475,7 +6475,7 @@ struct Object
     void* vtable10;
 };
 
-Object* hkbPhysicsInterface_scalar_deleting_dtor(Object* object, uint8_t shouldFree)
+hkbPhysicsInterface* hkbPhysicsInterface_scalar_deleting_dtor(hkbPhysicsInterface* object, uint8_t shouldFree)
 {
     object->vtable10 = &hkaRaycastInterface_vftable;
     object->vtable00 = &hkBaseObject_vftable;
@@ -7032,9 +7032,9 @@ void hkbPhysicsInterface::endFrame()
 
 // @f4 0x1418dab00
 namespace ns_hkbPhysicsInterface_getRigidBodyFutureTransformImpl {
-struct Object;
+struct hkbPhysicsInterface;
 
-struct Object
+struct hkbPhysicsInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -7054,7 +7054,7 @@ struct Object
 };
 
 
-void hkbPhysicsInterface_getRigidBodyFutureTransformImpl(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void hkbPhysicsInterface_getRigidBodyFutureTransformImpl(hkbPhysicsInterface* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     apArg1->vf14(apArg2, apArg4, apArg4);
 }
@@ -7285,20 +7285,20 @@ namespace ns_hkTaskQueue_open {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
 
-struct Cls {
+struct hkTaskQueue {
     uint8_t unk00[0x88];
     uint8_t critSection[0x50];
-    uint8_t unkD8;
-    uint8_t flagD9;
+    uint8_t m_isWaitingSpu;
+    uint8_t m_isQueueOpen;
 };
 
-extern "C" bool hkTaskQueue_open(Cls* self)
+extern "C" bool hkTaskQueue_open(hkTaskQueue* self)
 {
     EnterCriticalSection(&self->critSection);
-    uint8_t v = self->flagD9;
+    uint8_t v = self->m_isQueueOpen;
     bool result = (v == 0);
     if (v == 0) {
-        self->flagD9 = 1;
+        self->m_isQueueOpen = 1;
     }
     LeaveCriticalSection(&self->critSection);
     return result;
@@ -7437,17 +7437,17 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 namespace ns_hkRefPtr_hknpShape_setAndDontIncrementRefCount_hkbnpPhysicsInterface {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hknpShape
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hknpShape();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -7456,18 +7456,18 @@ public:
     };
 };
 
-void hkRefPtr_hknpShape_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hknpShape_setAndDontIncrementRefCount(hknpShape** slot, hknpShape* object)
 {
-    RefCountedObject* old = *slot;
+    hknpShape* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -7479,17 +7479,17 @@ void hkRefPtr_hknpShape_setAndDontIncrementRefCount(RefCountedObject** slot, Ref
 namespace ns_hkRefPtr_hkBlockStreamAllocator_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkBlockStreamAllocator
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkBlockStreamAllocator();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -7498,18 +7498,18 @@ public:
     };
 };
 
-void hkRefPtr_hkBlockStreamAllocator_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkBlockStreamAllocator_setAndDontIncrementRefCount(hkBlockStreamAllocator** slot, hkBlockStreamAllocator* object)
 {
-    RefCountedObject* old = *slot;
+    hkBlockStreamAllocator* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -7521,17 +7521,17 @@ void hkRefPtr_hkBlockStreamAllocator_setAndDontIncrementRefCount(RefCountedObjec
 namespace ns_hkRefPtr_hknpGroupCollisionFilter_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hknpGroupCollisionFilter
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hknpGroupCollisionFilter();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -7540,18 +7540,18 @@ public:
     };
 };
 
-void hkRefPtr_hknpGroupCollisionFilter_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hknpGroupCollisionFilter_setAndDontIncrementRefCount(hknpGroupCollisionFilter** slot, hknpGroupCollisionFilter* object)
 {
-    RefCountedObject* old = *slot;
+    hknpGroupCollisionFilter* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }

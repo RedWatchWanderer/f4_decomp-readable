@@ -304,10 +304,10 @@ hknpSolverData *hknpMultithreadedSimulation::collideStage2(
 namespace ns_hknpMultithreadedSimulation_collideStage3 {
 struct Object;
 struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
-struct Object6;
+struct hknpSimulationThreadContext;
+struct hknpMultithreadedSimulation;
+struct hknpWorld;
+struct hknpCollisionCacheManager;
 struct Object7;
 
 struct Object
@@ -327,39 +327,39 @@ struct Object2
     unsigned char m18; // +0x18
 };
 
-struct Object3
+struct hknpSimulationThreadContext
 {
-    Object5* m0; // +0x0
+    hknpWorld* m_world; // +0x0
     uint8_t pad8[0x270];
-    void* m278; // +0x278
+    void* m_heapAllocator; // +0x278
 };
 
-struct Object4
+struct hknpMultithreadedSimulation
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_nextStage; // +0x8
     uint8_t padc[0x104];
     unsigned char m110; // +0x110
     uint8_t pad111[0x17];
-    void* m128; // +0x128
-    int m130; // +0x130
-    int m134; // +0x134
-    void* m138; // +0x138
-    int m140; // +0x140
-    int m144; // +0x144
+    void* m_activeConstraintGroups_m_data; // +0x128
+    int m_activeConstraintGroups_m_size; // +0x130
+    int m_activeConstraintGroups_m_capacityAndFlags; // +0x134
+    void* m_reactivatedConstraintGroups_m_data; // +0x138
+    int m_reactivatedConstraintGroups_m_size; // +0x140
+    int m_reactivatedConstraintGroups_m_capacityAndFlags; // +0x144
     uint8_t pad148[0x8];
     void* m150; // +0x150
 };
 
-struct Object5
+struct hknpWorld
 {
     uint8_t pad0[0x1f0];
-    Object6* m1f0; // +0x1f0
+    hknpCollisionCacheManager* m1f0; // +0x1f0
     uint8_t pad1f8[0x498];
     unsigned char m690; // +0x690
 };
 
-struct Object6
+struct hknpCollisionCacheManager
 {
     uint8_t pad0[0x400];
     unsigned char m400; // +0x400
@@ -368,7 +368,7 @@ struct Object6
     uint8_t pad501[0x4ff];
     unsigned char ma00; // +0xa00
     uint8_t pada01[0x7];
-    int ma08; // +0xa08
+    int m_crossGridCacheStream_m_numTotalElements; // +0xa08
     uint8_t pada0c[0xf4];
     unsigned char mb00; // +0xb00
 };
@@ -394,7 +394,7 @@ void* hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults(void*, void*
 void* hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void* hknpMultithreadedSimulation_collideStage3(Object4* apArg1, Object3* apArg2, void* apArg3)
+void* hknpMultithreadedSimulation_collideStage3(hknpMultithreadedSimulation* apArg1, hknpSimulationThreadContext* apArg2, void* apArg3)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -405,37 +405,37 @@ void* hknpMultithreadedSimulation_collideStage3(Object4* apArg1, Object3* apArg2
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m18;
     }
-    Object5* value3 = apArg2->m0;
-    Object6* value4 = apArg2->m0->m1f0;
-    hknpMultithreadedSimulation_processNarrowPhaseResults(apArg1, apArg3, apArg2->m0->m1f0, apArg1->m150);
+    hknpWorld* value3 = apArg2->m_world;
+    hknpCollisionCacheManager* value4 = apArg2->m_world->m1f0;
+    hknpMultithreadedSimulation_processNarrowPhaseResults(apArg1, apArg3, apArg2->m_world->m1f0, apArg1->m150);
     hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults(apArg1, apArg3, value4, apArg1->m150);
     hknpThreadSafetyCheck_acquireReadAccess(&value3->m690);
     hknpThreadSafetyCheck_releaseReadAccess(&value3->m690);
-    if (value4->ma08 != 0)
+    if (value4->m_crossGridCacheStream_m_numTotalElements != 0)
     {
-        hkBlockStreamBase_Stream_append(&value4->m400, apArg2->m278, &value4->ma00);
-        hkBlockStreamBase_Stream_append(&value4->m500, apArg2->m278, &value4->mb00);
-        hkBlockStreamBase_Stream_reset(&value4->ma00, apArg2->m278);
-        hkBlockStreamBase_Stream_reset(&value4->mb00, apArg2->m278);
+        hkBlockStreamBase_Stream_append(&value4->m400, apArg2->m_heapAllocator, &value4->ma00);
+        hkBlockStreamBase_Stream_append(&value4->m500, apArg2->m_heapAllocator, &value4->mb00);
+        hkBlockStreamBase_Stream_reset(&value4->ma00, apArg2->m_heapAllocator);
+        hkBlockStreamBase_Stream_reset(&value4->mb00, apArg2->m_heapAllocator);
     }
     hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate(&apArg1->m110);
-    int value14 = apArg1->m134;
-    apArg1->m130 = 0;
+    int value14 = apArg1->m_activeConstraintGroups_m_capacityAndFlags;
+    apArg1->m_activeConstraintGroups_m_size = 0;
     if (value14 >= 0)
     {
-        ((Object7*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m128, ((value14 & 0x3fffffff) + (value14 & 0x3fffffff) * 2) * 4);
+        ((Object7*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_activeConstraintGroups_m_data, ((value14 & 0x3fffffff) + (value14 & 0x3fffffff) * 2) * 4);
     }
-    apArg1->m128 = 0;
-    apArg1->m134 = 0x80000000;
-    int value16 = (&apArg1->m144)[0];
-    apArg1->m140 = 0;
+    apArg1->m_activeConstraintGroups_m_data = 0;
+    apArg1->m_activeConstraintGroups_m_capacityAndFlags = 0x80000000;
+    int value16 = (&apArg1->m_reactivatedConstraintGroups_m_capacityAndFlags)[0];
+    apArg1->m_reactivatedConstraintGroups_m_size = 0;
     if (value16 >= 0)
     {
-        ((Object7*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m138, ((value16 & 0x3fffffff) + (value16 & 0x3fffffff) * 2) * 4);
+        ((Object7*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_reactivatedConstraintGroups_m_data, ((value16 & 0x3fffffff) + (value16 & 0x3fffffff) * 2) * 4);
     }
-    apArg1->m138 = 0;
-    apArg1->m144 = 0x80000000;
-    apArg1->m8 = 3;
+    apArg1->m_reactivatedConstraintGroups_m_data = 0;
+    apArg1->m_reactivatedConstraintGroups_m_capacityAndFlags = 0x80000000;
+    apArg1->m_nextStage = 3;
     if (result->m8 < result->m18)
     {
         Object2* value18 = result->m8;
@@ -452,7 +452,7 @@ namespace ns_hknpMultithreadedSimulation_solveStage1 {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct hknpMultithreadedSimulation;
 
 struct Object
 {
@@ -478,12 +478,12 @@ struct Object3
     virtual void* vf1(int);
 };
 
-struct Object4
+struct hknpMultithreadedSimulation
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_nextStage; // +0x8
     uint8_t padc[0x184];
-    void* m190; // +0x190
+    void* m_solverTask; // +0x190
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -510,7 +510,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpMultithreadedSimulation_solveStage1(Object4* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void hknpMultithreadedSimulation_solveStage1(hknpMultithreadedSimulation* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -532,12 +532,12 @@ void hknpMultithreadedSimulation_solveStage1(Object4* apArg1, void* apArg2, void
     {
         value7 = 0;
     }
-    if (apArg1->m190 != 0 && apArg1->m190 != value7)
+    if (apArg1->m_solverTask != 0 && apArg1->m_solverTask != value7)
     {
-        HkRemoveReference(apArg1->m190);
+        HkRemoveReference(apArg1->m_solverTask);
     }
-    apArg1->m190 = value7;
-    apArg1->m8 = 4;
+    apArg1->m_solverTask = value7;
+    apArg1->m_nextStage = 4;
     if (result->m8 < result->m18)
     {
         Object2* value8 = result->m8;
@@ -684,23 +684,23 @@ namespace ns_hkDeallocateStack_hkBlockStreamBase_Range {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hkBlockStreamBase_Range(void* ptr, int n) {
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -714,23 +714,23 @@ namespace ns_hkDeallocateStack_hknpCsContactJacRange {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hknpCsContactJacRange(void* ptr, int n) {
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -1900,7 +1900,7 @@ namespace ns_hkArrayBase_hkBlockStreamBase_Range_clearAndDeallocate_hknpMultithr
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1909,7 +1909,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkBlockStreamBase_Range_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkBlockStreamBase_Range_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1928,7 +1928,7 @@ namespace ns_hkArrayBase_hknpCsContactJacRange_clearAndDeallocate_hknpMultithrea
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1937,7 +1937,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hknpCsContactJacRange_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hknpCsContactJacRange_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1984,7 +1984,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_ConstraintState {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1993,7 +1993,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hknpConstraintAtomSolverSetup(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hknpConstraintAtomSolverSetup(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

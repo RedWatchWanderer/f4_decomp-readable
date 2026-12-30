@@ -10,22 +10,22 @@ struct IntArray {
     uint32_t unk0c;
 };
 
-struct IntArrayOwner {
+struct hkaAnimationPreviewColorContainer {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
+    uint32_t m_previewColor_m_size;
+    uint32_t m_previewColor_m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, IntArray* array, uint32_t allocatorTag);
 
-void hkaAnimationPreviewColorContainer_newPreviewColor(IntArrayOwner* owner, int32_t value)
+void hkaAnimationPreviewColorContainer_newPreviewColor(hkaAnimationPreviewColorContainer* owner, int32_t value)
 {
     IntArray* array = (IntArray*)&owner->unk10;
 

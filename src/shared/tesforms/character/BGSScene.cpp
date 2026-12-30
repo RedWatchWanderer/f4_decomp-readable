@@ -101,20 +101,20 @@ bool BGSScene_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
 
 // @f4 0x14058a540
 namespace ns_SCENE_QUESTSTAGEDATA_ctor {
-struct Object;
+struct SCENE_QUESTSTAGEDATA;
 
-struct Object
+struct SCENE_QUESTSTAGEDATA
 {
-	unsigned short u0;
-	unsigned short u2;
+	unsigned short usBeginStageID;
+	unsigned short usEndStageID;
 };
 
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 
-Object* SCENE_QUESTSTAGEDATA_ctor(Object* apThis)
+SCENE_QUESTSTAGEDATA* SCENE_QUESTSTAGEDATA_ctor(SCENE_QUESTSTAGEDATA* apThis)
 {
-	apThis->u0 = (unsigned short)TESQuestStage_usInvalidStageIndexC;
-	apThis->u2 = (unsigned short)TESQuestStage_usInvalidStageIndexC;
+	apThis->usBeginStageID = (unsigned short)TESQuestStage_usInvalidStageIndexC;
+	apThis->usEndStageID = (unsigned short)TESQuestStage_usInvalidStageIndexC;
 	return apThis;
 }
 }   // namespace ns_SCENE_QUESTSTAGEDATA_ctor
@@ -516,29 +516,29 @@ void BGSScene::AddPhase(BGSScenePhase* apPhase, unsigned int auiIndex)
 
 // @f4 0x14058ae00
 namespace ns_BGSScene_RemovePhase {
-struct Holder {
+struct BGSScene {
     uint8_t unk00[0x30];
-    uint64_t* data;
-    uint32_t capacity;
+    uint64_t* PhasesA_pBuffer;
+    uint32_t PhasesA_iAllocSize;
     uint32_t unk3C;
     BSTArrayBase base;
 };
 
-void BGSScene_RemovePhase(Holder* obj, uint64_t val) {
+void BGSScene_RemovePhase(BGSScene* obj, uint64_t val) {
     uint32_t size = obj->base.size;
     int32_t idx = -1;
     for (uint32_t i = 0; i < size && idx == -1; ++i) {
-        if (obj->data[i] == val) {
+        if (obj->PhasesA_pBuffer[i] == val) {
             idx = (int32_t)i;
         }
     }
     if (idx != -1) {
         if (size == 1) {
-            if (obj->data) {
+            if (obj->PhasesA_pBuffer) {
                 obj->base.size = 0;
             }
         } else {
-            obj->base.MoveItems(obj->data, (uint32_t)idx, (uint32_t)(idx + 1), size - (uint32_t)idx - 1, sizeof(uint64_t));
+            obj->base.MoveItems(obj->PhasesA_pBuffer, (uint32_t)idx, (uint32_t)(idx + 1), size - (uint32_t)idx - 1, sizeof(uint64_t));
             obj->base.size--;
         }
     }
@@ -564,20 +564,20 @@ struct Array
     uint32_t m_o10;
 };
 
-struct This
+struct BGSScene
 {
     uint8_t m_o0[0x90];
-    Array m_o90;
+    Array ActionsA;
 };
 
-void BGSScene_AddAction(This* pThis, uint64_t ullVal)
+void BGSScene_AddAction(BGSScene* pThis, uint64_t ullVal)
 {
     if (ullVal == 0)
     {
         return;
     }
 
-    Array* pArr = &pThis->m_o90;
+    Array* pArr = &pThis->ActionsA;
     uint32_t uiFound = 0xFFFFFFFF;
     uint32_t uiCount = pArr->m_o10;
     for (uint32_t i = 0; i < uiCount && uiFound == 0xFFFFFFFF; ++i)
@@ -1308,15 +1308,15 @@ namespace ns_BGSScene_BelongsInGroup {
 // addr: 0x140560680
 // src: public PC_PDB_2019 0x140560680 BGSDialogueBranch::BelongsInGroup
 
-struct GroupForm
+struct FORM
 {
     unsigned int form;
     unsigned int length;
-    unsigned int label;
-    unsigned int groupType;
+    unsigned int flags;
+    unsigned int iFormID;
 };
 
-struct Quest
+struct TESForm
 {
     virtual void v0();
     virtual void v1();
@@ -1373,38 +1373,38 @@ struct Quest
     virtual void v52();
     virtual void v53();
     virtual void v54();
-    virtual bool BelongsInGroup(GroupForm* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
+    virtual bool BelongsInGroup(FORM* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
 };
 
-struct Branch
+struct BGSScene
 {
     char pad00[0x20];
     unsigned int uiFlags;
     char pad24[4];
     uint8_t gap1[0x80];
-    Quest* pQuest;
+    TESForm* pParentQuest;
 };
 
 extern unsigned int formEnumString_2_iFormString;
 extern unsigned int formEnumString_126_iFormString;
 
-bool TESForm_FormIDMatchesWithoutIndex(const Quest* apForm, unsigned int aiFormID);
+bool TESForm_FormIDMatchesWithoutIndex(const TESForm* apForm, unsigned int aiFormID);
 
-bool BGSScene_BelongsInGroup(Branch* self, GroupForm* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
+bool BGSScene_BelongsInGroup(BGSScene* self, FORM* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
 {
     bool result = false;
     if (apGroupFORM && apGroupFORM->form == formEnumString_2_iFormString)
     {
-        Quest* quest = self->pQuest;
+        TESForm* quest = self->pParentQuest;
         if (quest)
         {
             if (abAllowParentGroups)
                 result = quest->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
             if (!result)
             {
-                if (apGroupFORM->groupType == 10 && TESForm_FormIDMatchesWithoutIndex(quest, apGroupFORM->label))
+                if (apGroupFORM->iFormID == 10 && TESForm_FormIDMatchesWithoutIndex(quest, apGroupFORM->flags))
                     result = true;
-                else if (apGroupFORM->groupType == 0 && apGroupFORM->label == formEnumString_126_iFormString)
+                else if (apGroupFORM->iFormID == 0 && apGroupFORM->flags == formEnumString_126_iFormString)
                     result = true;
             }
         }
@@ -1509,11 +1509,11 @@ struct LayerData
     uint32_t Find(uint32_t id) const;
 };
 
-struct LayerState
+struct BGSScene
 {
     uint8_t objectState[0x48];
     LayerData layerIds;
-    void* layerIdAllocator;
+    void* ActorFlagsA_pBuffer;
     void* flagsAllocator;
     void* flagsStorage;
     LayerData layerFlags;
@@ -1530,7 +1530,7 @@ inline uint32_t LayerData::Find(uint32_t id) const
     return index;
 }
 
-void LayerState::BGSScene_SetSceneProgressionType(uint32_t layerId, uint32_t channel, uint32_t mode)
+void BGSScene::BGSScene_SetSceneProgressionType(uint32_t layerId, uint32_t channel, uint32_t mode)
 {
     const uint32_t bit = channel * 2;
     uint32_t index = layerIds.Find(layerId);
@@ -1564,14 +1564,14 @@ struct IdArray
 
 // The object this function belongs to: two inline id arrays and the pointer to
 // the shared owner that holds the live ones.  src: reasoned name
-struct SlotObject
+struct BGSScene
 {
     uint8_t pad00[0x48];  // 0x00
-    IdArray ids;          // 0x48
+    IdArray ActorsA;          // 0x48
     uint8_t pad60[0x18];  // 0x60
-    IdArray flags;        // 0x78
+    IdArray ActorProgressionFlagsA;        // 0x78
     uint8_t pad90[0x20];  // 0x90
-    void* owner;          // 0xb0
+    void* pTemplateScene;          // 0xb0
 };
 
 // Returns the live id array of the owner.  src: reasoned name
@@ -1582,11 +1582,11 @@ extern "C" IdArray* BGSScene_GetActorProgressionFlags(void* owner);
 // Finds the key's position in the id array, then reads the two flag bits that
 // belong to the slot and returns 1 for the first set bit, 2 for the second, or
 // 0 when neither is set.  src: reasoned name
-uint32_t BGSScene_GetSceneProgressionType(SlotObject* self, uint32_t key, uint32_t slot)
+uint32_t BGSScene_GetSceneProgressionType(BGSScene* self, uint32_t key, uint32_t slot)
 {
-    void* owner = self->owner;
+    void* owner = self->pTemplateScene;
     uint32_t result = 0;
-    IdArray* ids = owner ? BGSScene_GetActors(owner) : &self->ids;
+    IdArray* ids = owner ? BGSScene_GetActors(owner) : &self->ActorsA;
     uint32_t count = ids->base.size;
     uint32_t bitBase = slot * 2;
     uint32_t found = 0xffffffff;
@@ -1594,7 +1594,7 @@ uint32_t BGSScene_GetSceneProgressionType(SlotObject* self, uint32_t key, uint32
         if (((uint32_t*)ids->allocator.data)[i] == key)
             found = i;
     }
-    IdArray* flags = owner ? BGSScene_GetActorProgressionFlags(owner) : &self->flags;
+    IdArray* flags = owner ? BGSScene_GetActorProgressionFlags(owner) : &self->ActorProgressionFlagsA;
     if (found < flags->base.size) {
         uint32_t bits = ((uint32_t*)flags->allocator.data)[found];
         uint32_t i = 1;
@@ -1756,10 +1756,10 @@ void BGSScene::SetSceneActorFlagValue(unsigned int aiAliasID, SCENE_ACTOR_FLAG a
 namespace ns_BGSScene_GetUsesAlias {
 extern "C" void* BGSScene_GetActors(void* self);
 
-struct Cls {
+struct BGSScene {
     uint8_t unk00[0x48];
     uint8_t unk48[0x68];
-    void* ptrB0;
+    void* pTemplateScene;
 };
 
 struct Table {
@@ -1769,9 +1769,9 @@ struct Table {
     uint32_t count;
 };
 
-extern "C" bool BGSScene_GetUsesAlias(Cls* self, uint32_t value)
+extern "C" bool BGSScene_GetUsesAlias(BGSScene* self, uint32_t value)
 {
-    void* p = self->ptrB0;
+    void* p = self->pTemplateScene;
     Table* table;
     if (p != nullptr) {
         table = static_cast<Table*>(BGSScene_GetActors(p));
@@ -1985,38 +1985,38 @@ char* ParentedRecord_GetRootBlock(ParentedRecord* record)
 // @f4 0x14058cb60
 namespace ns_BGSScene_GetActorCount {
 struct Result { void* field00; void* field08; uint32_t value; };
-struct Node {
+struct BGSScene {
     void* field00;
-    void* field08;
+    void* SourceFiles;
     void* field10;
     void* field18;
     void* field20;
     void* field28;
-    void* field30;
+    void* PhasesA_pBuffer;
     void* field38;
     void* field40;
-    Result embedded;
-    void* field60;
+    Result ActorsA;
+    void* ActorFlagsA_pBuffer;
     void* field68;
     void* field70;
-    void* field78;
+    void* ActorProgressionFlagsA_pBuffer;
     void* field80;
     void* field88;
-    void* field90;
+    void* ActionsA_pBuffer;
     void* field98;
     void* fieldA0;
-    void* fieldA8;
-    Node* parent;
+    void* pParentQuest;
+    BGSScene* pTemplateScene;
 };
-Result* BGSScene_GetActors(Node*);
-uint32_t BGSScene_GetActorCount(Node* node)
+Result* BGSScene_GetActors(BGSScene*);
+uint32_t BGSScene_GetActorCount(BGSScene* node)
 {
-    Node* parent = node->parent;
+    BGSScene* parent = node->pTemplateScene;
     if (parent) {
-        Result* result = parent->parent ? BGSScene_GetActors(parent->parent) : &parent->embedded;
+        Result* result = parent->pTemplateScene ? BGSScene_GetActors(parent->pTemplateScene) : &parent->ActorsA;
         return result->value;
     }
-    return node->embedded.value;
+    return node->ActorsA.value;
 }
 }   // namespace ns_BGSScene_GetActorCount
 
@@ -2338,31 +2338,31 @@ uint64_t BGSScene_CheckforScenePackage(uint64_t self, uint64_t apActor)
 
 // @f4 0x14058d770
 namespace ns_BGSScene_GetDialogueActionPlayerFOV {
-struct Owner;
+struct BGSScene;
 
 struct Accumulator
 {
-    Owner* owner;
+    BGSScene* owner;
     float first;
     float second;
 };
 
 int CalculateDialogueActionPlayerFOVFunctor_operator_call(Accumulator* acc, void* item);
 
-struct Owner
+struct BGSScene
 {
     char pad00[0x90];
-    void** data;            // 0x90
+    void** ActionsA_pBuffer;            // 0x90
     char pad98[0xa0 - 0x98];
-    uint32_t size;          // 0xa0
+    uint32_t ActionsA_iSize;          // 0xa0
 
-    void** begin() { return size == 0 ? 0 : data; }
-    void** end() { return size == 0 ? 0 : data + size; }
+    void** begin() { return ActionsA_iSize == 0 ? 0 : ActionsA_pBuffer; }
+    void** end() { return ActionsA_iSize == 0 ? 0 : ActionsA_pBuffer + ActionsA_iSize; }
 
     float BGSScene_GetDialogueActionPlayerFOV(float* out);
 };
 
-float Owner::BGSScene_GetDialogueActionPlayerFOV(float* out)
+float BGSScene::BGSScene_GetDialogueActionPlayerFOV(float* out)
 {
     Accumulator acc;
     acc.owner = this;
@@ -2381,7 +2381,7 @@ float Owner::BGSScene_GetDialogueActionPlayerFOV(float* out)
 
 // @f4 0x14058d820
 namespace ns_BGSScene_CompleteActionforRef {
-struct Quest;
+struct BGSScene;
 struct QuestAlias;
 struct WorldReference;
 
@@ -2406,13 +2406,13 @@ struct QuestAliasArray
 
 struct ReferenceAliasVisitor
 {
-    Quest* quest;
+    BGSScene* quest;
     WorldReference* reference;
 
     uint32_t CompleteReferenceCurrentActionFunctor_operator_call(QuestAlias* alias);
 };
 
-struct Quest
+struct BGSScene
 {
     QuestAliasArray& Aliases()
     {
@@ -2423,7 +2423,7 @@ struct Quest
     void BGSScene_CompleteActionforRef(WorldReference* reference);
 };
 
-void Quest::BGSScene_CompleteActionforRef(WorldReference* reference)
+void BGSScene::BGSScene_CompleteActionforRef(WorldReference* reference)
 {
     ReferenceAliasVisitor visitor = { this, reference };
     QuestAlias** entry = Aliases().Begin();
@@ -2462,11 +2462,11 @@ void BGSScene_EvaluateOutsideActorAction(void* self, void* pData, uint32_t uiFla
 namespace ns_BGSScene_SetCurrentActionComplete {
 // The list owner: the pointer block at +0x90 and the count at +0xa0.
 // src: reasoned name
-struct ListOwner {
+struct BGSScene {
     uint8_t pad000[0x90];
-    void** m_ppData90;    // +0x90
+    void** ActionsA_pBuffer;    // +0x90
     uint8_t pad098[0x08];
-    uint32_t m_uiCountA0; // +0xa0
+    uint32_t ActionsA_iSize; // +0xa0
 };
 
 // The context handed to each element.  src: reasoned name
@@ -2481,7 +2481,7 @@ extern "C" int32_t BGSScene_SetCurrentActionCompleteFunctor_operator_call(VisitC
 
 // Visits the elements until one of them stops the walk.
 // src: reasoned name
-void BGSScene_SetCurrentActionComplete(ListOwner* self, void* pArg, int32_t iArg)
+void BGSScene_SetCurrentActionComplete(BGSScene* self, void* pArg, int32_t iArg)
 {
     VisitContext context;
     context.m_pOwner = self;
@@ -2490,10 +2490,10 @@ void BGSScene_SetCurrentActionComplete(ListOwner* self, void* pArg, int32_t iArg
 
     void** end = NULL;
     void** it = NULL;
-    if (self->m_uiCountA0)
-        it = self->m_ppData90;
-    if (self->m_uiCountA0)
-        end = self->m_ppData90 + self->m_uiCountA0;
+    if (self->ActionsA_iSize)
+        it = self->ActionsA_pBuffer;
+    if (self->ActionsA_iSize)
+        end = self->ActionsA_pBuffer + self->ActionsA_iSize;
 
     for (; it != end; ++it)
     {
@@ -2513,16 +2513,16 @@ struct BGSScene_GetSceneActionComplete_Data
     uint8_t unkHigh : 6;
 };
 
-struct BGSScene_GetSceneActionComplete_Object;
-BGSScene_GetSceneActionComplete_Data* BGSScene_GetActionFromID(BGSScene_GetSceneActionComplete_Object* object);
+struct BGSScene;
+BGSScene_GetSceneActionComplete_Data* BGSScene_GetActionFromID(BGSScene* object);
 
 // Reasoned: whether the object's data has the flag set (bit 0 at 0x7c).
-struct BGSScene_GetSceneActionComplete_Object
+struct BGSScene
 {
     bool BGSScene_GetSceneActionComplete();
 };
 
-bool BGSScene_GetSceneActionComplete_Object::BGSScene_GetSceneActionComplete()
+bool BGSScene::BGSScene_GetSceneActionComplete()
 {
     BGSScene_GetSceneActionComplete_Data* data = BGSScene_GetActionFromID(this);
     if (data)
@@ -2598,23 +2598,23 @@ struct Result
 
 void TESQuest_GetAliasedRef(void* source, Result* out, int index);
 
-class Holder
+class BGSScene
 {
 public:
     Result* BGSScene_GetLastSpeaker(Result* out);
 
     char pad00[0xa8];
-    void* source;           // 0xa8
+    void* pParentQuest;           // 0xa8
     char padb0[0x18];
-    int index;              // 0xc8
+    int iSpeakerID;              // 0xc8
 };
 
-Result* Holder::BGSScene_GetLastSpeaker(Result* out)
+Result* BGSScene::BGSScene_GetLastSpeaker(Result* out)
 {
-    if (index == -2)
+    if (iSpeakerID == -2)
         out->value = hPlayer_2;
     else
-        TESQuest_GetAliasedRef(source, out, index);
+        TESQuest_GetAliasedRef(pParentQuest, out, iSpeakerID);
     return out;
 }
 }   // namespace ns_BGSScene_GetLastSpeaker
@@ -2623,25 +2623,25 @@ Result* Holder::BGSScene_GetLastSpeaker(Result* out)
 namespace ns_BGSScene_SetLastSpeakerID {
 bool BGSScene_QPlayerDialogueScene(void* object);
 
-struct StateObject
+struct BGSScene
 {
     uint8_t unk00[0xB0];
-    void* owner;
-    uint32_t flags;
+    void* pTemplateScene;
+    uint32_t uiFlags;
     uint8_t unkBC[0xC];
-    uint32_t value;
+    uint32_t iSpeakerID;
 };
 
-void BGSScene_SetLastSpeakerID(StateObject* self, uint32_t value)
+void BGSScene_SetLastSpeakerID(BGSScene* self, uint32_t value)
 {
-    void* owner = self->owner;
+    void* owner = self->pTemplateScene;
     bool flag;
     if (owner != 0)
         flag = BGSScene_QPlayerDialogueScene(owner);
     else
-        flag = ((self->flags >> 5) & 1) != 0;
+        flag = ((self->uiFlags >> 5) & 1) != 0;
 
-    uint32_t bits = self->flags;
+    uint32_t bits = self->uiFlags;
     uint32_t result;
     if (flag)
         result = (uint32_t)(uint8_t)(~(uint8_t)(bits >> 11)) & 1;
@@ -2650,7 +2650,7 @@ void BGSScene_SetLastSpeakerID(StateObject* self, uint32_t value)
 
     if ((uint8_t)result != 0)
     {
-        self->value = value;
+        self->iSpeakerID = value;
         return;
     }
 
@@ -2661,7 +2661,7 @@ void BGSScene_SetLastSpeakerID(StateObject* self, uint32_t value)
         flag2 = ((bits >> 5) & 1) != 0;
 
     if (flag2)
-        self->value = value;
+        self->iSpeakerID = value;
 }
 }   // namespace ns_BGSScene_SetLastSpeakerID
 
@@ -2675,50 +2675,50 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct BGSScene {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t PhasesA_pBuffer;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t ActorsA_pBuffer;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t ActorFlagsA_pBuffer;  // 60
     uint64_t unk68;  // 68
     uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t ActorProgressionFlagsA_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t ActionsA_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t pParentQuest;  // A8
+    uint64_t pTemplateScene;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t RepeatConditions;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
-    uint32_t unkD8;  // D8
-    uint32_t handle;  // DC
+    uint32_t fMaxREFDistanceCenter;  // D8
+    uint32_t hTargetRef;  // DC
 
     Handle BGSScene_GetLastTarget();
 };
 
-Handle Object::BGSScene_GetLastTarget()
+Handle BGSScene::BGSScene_GetLastTarget()
 {
-    return Handle(handle);
+    return Handle(hTargetRef);
 }
 }   // namespace ns_BGSScene_GetLastTarget
 
 // @f4 0x14058e660
 namespace ns_BGSScene_IsScenePackageActionActive {
 class TESPackage;
-class LocalBGSScene;
+class BGSScene;
 
 class BGSSceneAction
 {
@@ -2733,7 +2733,7 @@ public:
     virtual void QFaceHeadTrackTarget();
     virtual void GetActionType();
     virtual void QActionCanEnd();
-    virtual bool IsPackageActive(LocalBGSScene* apScene, TESPackage* apPackage, Actor* apActor);   // slot 10
+    virtual bool IsPackageActive(BGSScene* apScene, TESPackage* apPackage, Actor* apActor);   // slot 10
 
     uint8_t pad08[0x0c];
     uint8_t ucFlags;             // 0x14
@@ -2743,7 +2743,7 @@ template <class T>
 struct SceneArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
-class LocalBGSScene
+class BGSScene
 {
 public:
     bool BGSScene_IsScenePackageActionActive(TESPackage* apPackage, Actor* apActor);
@@ -2754,7 +2754,7 @@ public:
 
 // addr: 0x14058e660
 // src: RTTI, PC_PDB_2019 0x14058e660 (BGSScene::IsScenePackageActionActive)
-bool LocalBGSScene::BGSScene_IsScenePackageActionActive(TESPackage* apPackage, Actor* apActor)
+bool BGSScene::BGSScene_IsScenePackageActionActive(TESPackage* apPackage, Actor* apActor)
 {
     bool bActive = false;
     BGSSceneAction** pLast = 0;
@@ -2922,22 +2922,22 @@ struct Entry {
     uint8_t  flags;  // 0x10
 };
 
-struct Self {
+struct BGSScene {
     uint64_t u00, u08, u10, u18, u20, u28;
-    Entry** entries;   // 0x30
+    Entry** PhasesA_pBuffer;   // 0x30
     uint64_t u38;               // 0x38
-    uint32_t limit;             // 0x40
+    uint32_t PhasesA_iSize;             // 0x40
 };
 
-void BGSScene_StartWalkAway(Self* self)
+void BGSScene_StartWalkAway(BGSScene* self)
 {
     uint32_t* cursor = (uint32_t*)((char*)self + 0xcc);
-    uint32_t limit = self->limit;
+    uint32_t limit = self->PhasesA_iSize;
 
     if (*cursor >= limit)
         return;
 
-    Entry** entries = self->entries;
+    Entry** entries = self->PhasesA_pBuffer;
     do {
         if (entries[*cursor]->flags & 1)
             return;
@@ -3087,7 +3087,7 @@ struct SceneArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 class BGSScenePhase;
-class LocalBGSScene
+class BGSScene
 {
 public:
     void BGSScene_CompleteAllActions(uint32_t auiPhase);   // CompleteAllActions
@@ -3104,7 +3104,7 @@ public:
 
 // addr: 0x14058efa0
 // src: reasoned from PC_PDB_2019 0x14058efa0 (BGSScene::CompleteAllActions)
-void LocalBGSScene::BGSScene_CompleteAllActions(uint32_t auiPhase)
+void BGSScene::BGSScene_CompleteAllActions(uint32_t auiPhase)
 {
     SceneArray<BGSSceneAction*>::iterator it = ActionsA.begin();
     BGSSceneAction** last = ActionsA.end();
@@ -3127,7 +3127,7 @@ namespace ns_BGSScene_EndAllSceneDialogue {
 // addr: 0x14058f050
 // src: public symbol name, PC_PDB_2019 0x14058f050
 
-class LocalBGSScene;
+class BGSScene;
 
 
 
@@ -3230,12 +3230,12 @@ public:
 
 class TESObjectREFR : public LocalTESForm, public BSHandleRefObject {
 public:
-    virtual LocalBGSScene* GetCurrentScene() const;
+    virtual BGSScene* GetCurrentScene() const;
     virtual void Unk5D();
     virtual void Unk5E();
     virtual void Unk5F();
     virtual void Unk60();
-    virtual void SetCurrentScene(LocalBGSScene* apScene);
+    virtual void SetCurrentScene(BGSScene* apScene);
 };
 
 // Receives a strong reference to the object a handle names; the caller releases it.
@@ -3276,8 +3276,8 @@ namespace RadioManager {
 void StopSceneSounds(uint32_t auiSceneID);
 }
 
-class LocalBGSScene;
-const SimpleArray<uint32_t>* BGSScene_GetActors(LocalBGSScene* apScene);  // BGSScene::GetActors
+class BGSScene;
+const SimpleArray<uint32_t>* BGSScene_GetActors(BGSScene* apScene);  // BGSScene::GetActors
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& arHandle, NiPointer<TESObjectREFR>& arSmartPointerOut);  // GetSmartPointer
 
 // Returns the referenced object with one strong reference held for the caller, or null.
@@ -3288,9 +3288,9 @@ inline TESObjectREFR* AcquireReference(const BSPointerHandle<TESObjectREFR>& arH
     return spObject.get();
 }
 
-class LocalBGSScene {
+class BGSScene {
 public:
-    virtual ~LocalBGSScene();
+    virtual ~BGSScene();
     void BGSScene_EndAllSceneDialogue();  // EndAllSceneDialogue
 
     const SimpleArray<uint32_t>& GetActors()
@@ -3299,17 +3299,17 @@ public:
     }
 
     uint8_t unk08[0x0c];
-    uint32_t uiFormID;
+    uint32_t iFormID;
     uint8_t unk18[0x10];
     uint32_t m_uFlags;
     uint8_t unk2C[0x1c];
     SimpleArray<uint32_t> ActorsA;
     uint8_t unk60[0x48];
     TESQuest* pParentQuest;
-    LocalBGSScene* pTemplateScene;
+    BGSScene* pTemplateScene;
 };
 
-void LocalBGSScene::BGSScene_EndAllSceneDialogue()
+void BGSScene::BGSScene_EndAllSceneDialogue()
 {
     if (m_uFlags & 1) {
         const SimpleArray<uint32_t>& actors = GetActors();
@@ -3322,7 +3322,7 @@ void LocalBGSScene::BGSScene_EndAllSceneDialogue()
                 pActor->DecRefCount();
             }
         }
-        RadioManager::StopSceneSounds(uiFormID);
+        RadioManager::StopSceneSounds(iFormID);
     }
 }
 }   // namespace ns_BGSScene_EndAllSceneDialogue
@@ -3339,12 +3339,12 @@ struct ObjectRefHandle {
     bool operator==(const ObjectRefHandle& rhs) const { return iBits == rhs.iBits; }
 };
 
-struct LocalTESObjectREFR {
+struct TESObjectREFR {
     // TESObjectREFR::GetHandle
     ObjectRefHandle TESObjectREFR_GetHandle();
 };
 
-struct LocalTESQuest {
+struct TESQuest {
     // TESQuest::GetAliasedRef
     ObjectRefHandle TESQuest_GetAliasedRef(uint32_t aiAliasID) const;
 };
@@ -3390,21 +3390,21 @@ struct ActionArray {
 struct BGSScene {
     uint8_t pad00[0x90];
     ActionArray Actions;              // 0x90
-    LocalTESQuest* pParentQuest;           // 0xa8
+    TESQuest* pParentQuest;           // 0xa8
 
-    void BGSScene_SetSoundForRadioAction(LocalTESObjectREFR* apRef, BGSSoundDescriptorForm* apSound, uint32_t aiID);
+    void BGSScene_SetSoundForRadioAction(TESObjectREFR* apRef, BGSSoundDescriptorForm* apSound, uint32_t aiID);
 };
 
 struct SetSoundFunctor {
     BGSScene* pScene;
-    LocalTESObjectREFR* pRef;
+    TESObjectREFR* pRef;
     BGSSoundDescriptorForm* pSound;
     uint32_t uiID;
     void operator()(BGSSceneAction* pAction) const
     {
         if (pAction && pAction->GetType() == 6 && (pAction->ucFlags & 1) && !(pAction->ucFlags & 2)) {
             uint32_t uiAlias = pAction->uiAliasID;
-            LocalTESQuest* pQuest = pScene->pParentQuest;
+            TESQuest* pQuest = pScene->pParentQuest;
             if (pQuest->TESQuest_GetAliasedRef(uiAlias) == pRef->TESObjectREFR_GetHandle()) {
                 pAction->pSound = pSound;
                 pAction->uiSoundID = uiID;
@@ -3413,7 +3413,7 @@ struct SetSoundFunctor {
     }
 };
 
-void BGSScene::BGSScene_SetSoundForRadioAction(LocalTESObjectREFR* apRef, BGSSoundDescriptorForm* apSound, uint32_t aiID)
+void BGSScene::BGSScene_SetSoundForRadioAction(TESObjectREFR* apRef, BGSSoundDescriptorForm* apSound, uint32_t aiID)
 {
     SetSoundFunctor kFunctor = { this, apRef, apSound, aiID };
     ActionIter it = Actions.begin();
@@ -3522,38 +3522,38 @@ struct HandleArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct EntrySet;
-HandleArray* BGSScene_GetActors(EntrySet* parent);
+struct BGSScene;
+HandleArray* BGSScene_GetActors(BGSScene* parent);
 
-struct EntrySet {
+struct BGSScene {
     float BGSScene_CalcClosestActorDistSq();
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t PhasesA_pBuffer;
     uint64_t unk38;
     uint64_t unk40;
-    HandleArray handles;
-    uint64_t unk60;
+    HandleArray ActorsA;
+    uint64_t ActorFlagsA_pBuffer;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t ActorProgressionFlagsA_pBuffer;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t ActionsA_pBuffer;
     uint64_t unk98;
     uint64_t unkA0;
-    uint64_t unkA8;
-    EntrySet* parent;
+    uint64_t pParentQuest;
+    BGSScene* pTemplateScene;
 };
 
 // Keeps the smallest value seen while visiting handles.
 struct MinimumVisitor {
-    MinimumVisitor(EntrySet* entrySet, float& result, float initialMinimum)
+    MinimumVisitor(BGSScene* entrySet, float& result, float initialMinimum)
     {
         minimum = &result;
         result = initialMinimum;
@@ -3562,18 +3562,18 @@ struct MinimumVisitor {
 
     uint32_t BGSScene_lambda_ed088ae5_operator_call(uint32_t handle);
 
-    EntrySet* owner;
+    BGSScene* owner;
     float* minimum;
 };
 
 // Walks the handles of the set (its parent's, when it has a parent) and returns the smallest value the visitor
 // finds, or the largest float when there are none. The walk stops early when the visitor asks for it.
-float EntrySet::BGSScene_CalcClosestActorDistSq()
+float BGSScene::BGSScene_CalcClosestActorDistSq()
 {
     const float initialMinimum = real_7f7fffff;
     float minimum;
     MinimumVisitor visitor(this, minimum, initialMinimum);
-    HandleArray* array = parent ? BGSScene_GetActors(parent) : &handles;
+    HandleArray* array = pTemplateScene ? BGSScene_GetActors(pTemplateScene) : &ActorsA;
     const uint32_t count = array->size;
     uint32_t* handle = array->Iterator(0, count);
     uint32_t* last = array->Iterator(count, count);
@@ -3629,23 +3629,23 @@ struct ActorArray
     uint32_t& operator[](uint32_t index) const throw() { return data[index]; }
 };
 
-struct LocalBGSScene;
-ActorArray* BGSScene_GetActors(LocalBGSScene* apScene) throw();
+struct BGSScene;
+ActorArray* BGSScene_GetActors(BGSScene* apScene) throw();
 
-struct LocalBGSScene
+struct BGSScene
 {
     char pad_0000[0x48];
-    ActorArray Actors;            // 0x48
+    ActorArray ActorsA;            // 0x48
     char pad_0060[0x48];
     TESQuest* pParentQuest;       // 0xa8
-    LocalBGSScene* pTemplateScene;     // 0xb0
+    BGSScene* pTemplateScene;     // 0xb0
 
     uint32_t BGSScene_GetReferencesSceneID(const TESObjectREFR* apRef);
 };
 
-uint32_t LocalBGSScene::BGSScene_GetReferencesSceneID(const TESObjectREFR* apRef)
+uint32_t BGSScene::BGSScene_GetReferencesSceneID(const TESObjectREFR* apRef)
 {
-    ActorArray* pActors = pTemplateScene ? BGSScene_GetActors(pTemplateScene) : &Actors;
+    ActorArray* pActors = pTemplateScene ? BGSScene_GetActors(pTemplateScene) : &ActorsA;
 
     uint32_t result = 0xFFFFFFFF;
     for (uint32_t i = 0; i < pActors->size; i++)
@@ -3802,29 +3802,29 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" uint8_t bRandomscenerunning;
 extern "C" float fAnotherRandomSceneTimer;
 
-struct Cls {
+struct BGSSaveGameBuffer {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void BGSScene_SaveGameStaticData(Cls* self)
+extern "C" void BGSScene_SaveGameStaticData(BGSSaveGameBuffer* self)
 {
-    uint32_t edi = self->size + 1;
+    uint32_t edi = self->iBufferPosition + 1;
     uint8_t sil = bRandomscenerunning;
-    if (edi > self->capacity) {
+    if (edi > self->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(self, edi);
     }
-    self->data[self->size] = sil;
-    self->size = edi;
+    self->Buffer[self->iBufferPosition] = sil;
+    self->iBufferPosition = edi;
     edi += 4;
     float xmm6 = fAnotherRandomSceneTimer;
-    if (edi > self->capacity) {
+    if (edi > self->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(self, edi);
     }
-    *reinterpret_cast<float*>(self->data + self->size) = xmm6;
-    self->size = edi;
+    *reinterpret_cast<float*>(self->Buffer + self->iBufferPosition) = xmm6;
+    self->iBufferPosition = edi;
 }
 }   // namespace ns_BGSScene_SaveGameStaticData
 
@@ -4168,11 +4168,11 @@ void BGSScene::RestartAllCurrentPhaseActions()
 
 // @f4 0x14058fac0
 namespace ns_BGSScene_UpdateCurrentPhaseActions {
-struct Node;
+struct BGSScene;
 
 struct Visitor
 {
-    Node* owner;      // 0x00
+    BGSScene* owner;      // 0x00
     uint32_t value;             // 0x08
     bool valid;                 // 0x0c
 };
@@ -4190,10 +4190,10 @@ struct ItemList
     void** end() { return size == 0 ? 0 : data + size; }
 };
 
-struct Node
+struct BGSScene
 {
     char pad00[0x28];
-    uint32_t flags;             // 0x28
+    uint32_t m_uFlags;             // 0x28
     char pad2c[0x64];
     ItemList items;   // 0x90
     char pada8[0x24];
@@ -4202,7 +4202,7 @@ struct Node
     void BGSScene_UpdateCurrentPhaseActions();
 };
 
-void Node::BGSScene_UpdateCurrentPhaseActions()
+void BGSScene::BGSScene_UpdateCurrentPhaseActions()
 {
     Visitor visitor;
     visitor.owner = this;
@@ -4216,10 +4216,10 @@ void Node::BGSScene_UpdateCurrentPhaseActions()
             break;
     }
     if (visitor.valid)
-        flags |= 2;
+        m_uFlags |= 2;
     else
-        flags &= 0xfffffffd;
-    flags &= 0xfffffbff;
+        m_uFlags &= 0xfffffffd;
+    m_uFlags &= 0xfffffbff;
 }
 }   // namespace ns_BGSScene_UpdateCurrentPhaseActions
 
@@ -5125,47 +5125,47 @@ int BGSScene_lambda_bd6029a0_operator_call(Target** slot)
 namespace ns_CalculateActorScenePackageFunctor_operator_call {
 struct ObjectReference;
 struct ReferenceRegistry;
-struct ReferenceEntry;
+struct BGSSceneActionPackage;
 
 struct ReferenceEntryDispatch
 {
     void* baseMethods[8];
-    uint32_t (*GetKind)(ReferenceEntry* entry);
+    uint32_t (*GetKind)(BGSSceneActionPackage* entry);
 };
 
-struct ReferenceEntry
+struct BGSSceneActionPackage
 {
     const ReferenceEntryDispatch* dispatch;
-    uint32_t formId;
+    uint32_t iActorID;
     uint32_t state;
-    uint32_t generation;
+    uint32_t iFlags;
     uint32_t flags;
 };
 
-struct ReferenceOwner
+struct BGSScene
 {
     uint8_t ownerState[0xa8];
-    ReferenceRegistry* registry;
+    ReferenceRegistry* pParentQuest;
 };
 
 void TESQuest_GetAliasedRef(ReferenceRegistry* registry, uint32_t* handle, uint32_t formId);
 const uint32_t* TESObjectREFR_GetHandle(ObjectReference* reference, uint32_t* handle);
-void BGSSceneActionPackage_CalculateCurrentScenePackage(ReferenceEntry* entry, ReferenceOwner* owner, ObjectReference* reference);
+void BGSSceneActionPackage_CalculateCurrentScenePackage(BGSSceneActionPackage* entry, BGSScene* owner, ObjectReference* reference);
 
 struct ReferenceVisitor
 {
-    ReferenceOwner* owner;
+    BGSScene* owner;
     ObjectReference* reference;
 
-    uint32_t CalculateActorScenePackageFunctor_operator_call(ReferenceEntry* entry);
+    uint32_t CalculateActorScenePackageFunctor_operator_call(BGSSceneActionPackage* entry);
 };
 
-uint32_t ReferenceVisitor::CalculateActorScenePackageFunctor_operator_call(ReferenceEntry* entry)
+uint32_t ReferenceVisitor::CalculateActorScenePackageFunctor_operator_call(BGSSceneActionPackage* entry)
 {
     if (entry && (entry->flags & 1))
     {
         uint32_t entryHandle;
-        TESQuest_GetAliasedRef(owner->registry, &entryHandle, entry->formId);
+        TESQuest_GetAliasedRef(owner->pParentQuest, &entryHandle, entry->iActorID);
 
         uint32_t referenceHandle;
         if (entryHandle == *TESObjectREFR_GetHandle(reference, &referenceHandle) &&
@@ -5980,7 +5980,7 @@ uint32_t ValueArray::BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_
 
 // @f4 0x140592750
 namespace ns_BSTArray_ForEach_AddorRemoveSceneOnActorsFunctor {
-class Visitor
+class AddorRemoveSceneOnActorsFunctor
 {
 public:
     uint32_t BGSScene_AddorRemoveSceneOnActorsFunctor_operator_call(uint32_t value);
@@ -5989,14 +5989,14 @@ public:
 class ValueArray
 {
 public:
-    uint32_t BSTArray_ForEach_AddorRemoveSceneOnActorsFunctor(Visitor* visitor);
+    uint32_t BSTArray_ForEach_AddorRemoveSceneOnActorsFunctor(AddorRemoveSceneOnActorsFunctor* visitor);
 
     uint32_t* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_AddorRemoveSceneOnActorsFunctor(Visitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_AddorRemoveSceneOnActorsFunctor(AddorRemoveSceneOnActorsFunctor* visitor)
 {
     uint32_t result = 1;
     uint32_t* begin = count == 0 ? 0 : data;
@@ -6225,7 +6225,7 @@ uint32_t BSTArray_ForEach_CalculateDialogueActionPlayerFOVFunctor(ItemArray* ite
 
 // @f4 0x140592980
 namespace ns_BSTArray_ForEach_CanActorsRunSceneFunctor {
-class Visitor
+class CanActorsRunSceneFunctor
 {
 public:
     uint32_t BGSScene_CanActorsRunSceneFunctor_operator_call(uint32_t value);
@@ -6234,14 +6234,14 @@ public:
 class ValueArray
 {
 public:
-    uint32_t BSTArray_ForEach_CanActorsRunSceneFunctor(Visitor* visitor);
+    uint32_t BSTArray_ForEach_CanActorsRunSceneFunctor(CanActorsRunSceneFunctor* visitor);
 
     uint32_t* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_CanActorsRunSceneFunctor(Visitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_CanActorsRunSceneFunctor(CanActorsRunSceneFunctor* visitor)
 {
     uint32_t result = 1;
     uint32_t* begin = count == 0 ? 0 : data;
@@ -6410,7 +6410,7 @@ uint32_t BSTArray_ForEach_DisplaySpeechChallengeFunctor(ItemArray* items, Contex
 
 // @f4 0x140592b50
 namespace ns_BSTArray_ForEach_FindCenterPointFunctor {
-class Visitor
+class FindCenterPointFunctor
 {
 public:
     uint32_t BGSScene_FindCenterPointFunctor_operator_call(uint32_t value);
@@ -6419,14 +6419,14 @@ public:
 class ValueArray
 {
 public:
-    uint32_t BSTArray_ForEach_FindCenterPointFunctor(Visitor* visitor);
+    uint32_t BSTArray_ForEach_FindCenterPointFunctor(FindCenterPointFunctor* visitor);
 
     uint32_t* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_FindCenterPointFunctor(Visitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_FindCenterPointFunctor(FindCenterPointFunctor* visitor)
 {
     uint32_t result = 1;
     uint32_t* begin = count == 0 ? 0 : data;
@@ -6533,7 +6533,7 @@ template BSContainer::ForEachResult BSTArray<BGSSceneAction*, BSTArrayHeapAlloca
 
 // @f4 0x140592c50
 namespace ns_BSTArray_ForEach_IsDialogueWaitFunctor {
-class Visitor
+class IsDialogueWaitFunctor
 {
 public:
     uint32_t BGSScene_IsDialogueWaitFunctor_operator_call(uint32_t value);
@@ -6542,14 +6542,14 @@ public:
 class ValueArray
 {
 public:
-    uint32_t BSTArray_ForEach_IsDialogueWaitFunctor(Visitor* visitor);
+    uint32_t BSTArray_ForEach_IsDialogueWaitFunctor(IsDialogueWaitFunctor* visitor);
 
     uint32_t* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_IsDialogueWaitFunctor(Visitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_IsDialogueWaitFunctor(IsDialogueWaitFunctor* visitor)
 {
     uint32_t result = 1;
     uint32_t* begin = count == 0 ? 0 : data;
@@ -9431,16 +9431,16 @@ void* SceneResultsCallBack_GetType()
 
 // @f4 0x1405958a0
 namespace ns_BGSScenePhase_HasScriptRun {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-    uint8_t unk12;
-    uint8_t unk13;
+struct BGSScenePhase {
+    uint64_t StartConditions;
+    uint64_t CompletionConditions;
+    uint16_t iPhaseFlags;
+    uint8_t bActive;
+    uint8_t bScriptEndRun;
 };
 
-unsigned int BGSScenePhase_HasScriptRun(UnkObject* self) {
-    return self->unk13;
+unsigned int BGSScenePhase_HasScriptRun(BGSScenePhase* self) {
+    return self->bScriptEndRun;
 }
 }   // namespace ns_BGSScenePhase_HasScriptRun
 
@@ -9614,69 +9614,69 @@ void BSTScatterTableKernel_NoOpFunctor_BGSScene_SCENE_QUESTSTAGEDATA()
 
 // @f4 0x140595c00
 namespace ns_BGSScene_QActions {
-struct Obj { char m_pad[1]; };
-Obj* BGSScene_QActions(Obj* self) { return (Obj*)(self + 0x90); }
+struct BGSScene { char m_pad[1]; };
+BGSScene* BGSScene_QActions(BGSScene* self) { return (BGSScene*)(self + 0x90); }
 }   // namespace ns_BGSScene_QActions
 
 // @f4 0x140595c10
 namespace ns_BGSScenePhase_QActive {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-    uint8_t unk12;
+struct BGSScenePhase {
+    uint64_t StartConditions;
+    uint64_t CompletionConditions;
+    uint16_t iPhaseFlags;
+    uint8_t bActive;
 };
 
-unsigned int BGSScenePhase_QActive(UnkObject* self) {
-    return self->unk12;
+unsigned int BGSScenePhase_QActive(BGSScenePhase* self) {
+    return self->bActive;
 }
 }   // namespace ns_BGSScenePhase_QActive
 
 // @f4 0x140595c20
 namespace ns_Actor_QAddingToOrRemovingFromScene {
-struct Obj { char m_pad[1]; };
-Obj* Actor_QAddingToOrRemovingFromScene(Obj* self) { return (Obj*)(self + 0x430); }
+struct Actor { char m_pad[1]; };
+Actor* Actor_QAddingToOrRemovingFromScene(Actor* self) { return (Actor*)(self + 0x430); }
 }   // namespace ns_Actor_QAddingToOrRemovingFromScene
 
 // @f4 0x140595c30
 namespace ns_BGSScene_QBroadCastScene {
-struct Record
+struct BGSScene
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
-    unsigned __int64 unk30;
+    unsigned __int64 PhasesA_pBuffer;
     unsigned __int64 unk38;
     unsigned __int64 unk40;
-    unsigned __int64 unk48;
+    unsigned __int64 ActorsA_pBuffer;
     unsigned __int64 unk50;
     unsigned __int64 unk58;
-    unsigned __int64 unk60;
+    unsigned __int64 ActorFlagsA_pBuffer;
     unsigned __int64 unk68;
     unsigned __int64 unk70;
-    unsigned __int64 unk78;
+    unsigned __int64 ActorProgressionFlagsA_pBuffer;
     unsigned __int64 unk80;
     unsigned __int64 unk88;
-    unsigned __int64 unk90;
+    unsigned __int64 ActionsA_pBuffer;
     unsigned __int64 unk98;
     unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned int flags;
+    unsigned __int64 pParentQuest;
+    unsigned __int64 pTemplateScene;
+    unsigned int uiFlags;
 };
-unsigned char BGSScene_QBroadCastScene(const Record* record)
+unsigned char BGSScene_QBroadCastScene(const BGSScene* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 8);
+    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 8);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSScene_QBroadCastScene
 
 // @f4 0x140595c40
 namespace ns_BGSScene_QCombatPause {
-struct Object
+struct BGSScene
 {
     uint32_t BGSScene_QCombatPause() const;
 
@@ -9686,7 +9686,7 @@ struct Object
 };
 
 // Returns flag bit 6.
-uint32_t Object::BGSScene_QCombatPause() const
+uint32_t BGSScene::BGSScene_QCombatPause() const
 {
     return flag;
 }
@@ -9694,17 +9694,17 @@ uint32_t Object::BGSScene_QCombatPause() const
 
 // @f4 0x140595c50
 namespace ns_BGSSceneActionConversationBase_QCurrentTopic {
-struct Obj {
+struct BGSSceneActionConversationBase {
     char m_pad_0x0[0x88];
-    void* m_value;
+    void* pCurrentTopic;
 };
 
-void* BGSSceneActionConversationBase_QCurrentTopic(Obj* self) { return self->m_value; }
+void* BGSSceneActionConversationBase_QCurrentTopic(BGSSceneActionConversationBase* self) { return self->pCurrentTopic; }
 }   // namespace ns_BGSSceneActionConversationBase_QCurrentTopic
 
 // @f4 0x140595c60
 namespace ns_BGSScene_QDialoguePause {
-struct Object
+struct BGSScene
 {
     uint32_t BGSScene_QDialoguePause() const;
 
@@ -9714,7 +9714,7 @@ struct Object
 };
 
 // Returns flag bit 7.
-uint32_t Object::BGSScene_QDialoguePause() const
+uint32_t BGSScene::BGSScene_QDialoguePause() const
 {
     return flag;
 }
@@ -9722,10 +9722,10 @@ uint32_t Object::BGSScene_QDialoguePause() const
 
 // @f4 0x140595c70
 namespace ns_Actor_QDisableQueued {
-struct Record
+struct Actor
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
@@ -9747,19 +9747,19 @@ struct Record
     unsigned __int64 unka0;
     unsigned __int64 unka8;
     unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
+    unsigned __int64 pParentCell;
     unsigned __int64 unkc0;
     unsigned __int64 unkc8;
     unsigned __int64 unkd0;
     unsigned __int64 unkd8;
-    unsigned __int64 unke0;
+    unsigned __int64 data_pObjectReference;
     unsigned __int64 unke8;
-    unsigned __int64 unkf0;
-    unsigned __int64 unkf8;
-    unsigned __int64 unk100;
+    unsigned __int64 pLoadedData;
+    unsigned __int64 pInventoryList;
+    unsigned __int64 spExtraList;
     unsigned __int64 unk108;
     unsigned __int64 unk110;
-    unsigned __int64 unk118;
+    unsigned __int64 pPostUpdateDispelList;
     unsigned __int64 unk120;
     unsigned __int64 unk128;
     unsigned __int64 unk130;
@@ -9803,14 +9803,14 @@ struct Record
     unsigned __int64 unk260;
     unsigned __int64 unk268;
     unsigned __int64 unk270;
-    unsigned __int64 unk278;
-    unsigned __int64 unk280;
+    unsigned __int64 mLock;
+    unsigned __int64 pSinksA_pBuffer;
     unsigned __int64 unk288;
     unsigned __int64 unk290;
-    unsigned __int64 unk298;
+    unsigned __int64 pPendingRegistersA_pBuffer;
     unsigned __int64 unk2a0;
     unsigned __int64 unk2a8;
-    unsigned __int64 unk2b0;
+    unsigned __int64 pPendingUnregistersA_pBuffer;
     unsigned __int64 unk2b8;
     unsigned __int64 unk2c0;
     unsigned __int64 unk2c8;
@@ -9818,23 +9818,23 @@ struct Record
     unsigned __int64 unk2d8;
     unsigned __int64 unk2e0;
     unsigned __int64 unk2e8;
-    unsigned __int64 unk2f0;
-    unsigned __int64 unk2f8;
-    unsigned __int64 unk300;
-    unsigned __int64 unk308;
-    unsigned __int64 unk310;
-    unsigned __int64 unk318;
-    unsigned __int64 unk320;
-    unsigned __int64 unk328;
-    unsigned __int64 unk330;
-    unsigned __int64 unk338;
+    unsigned __int64 pEditorLocForm;
+    unsigned __int64 pEditorLocation;
+    unsigned __int64 pCurrentProcess;
+    unsigned __int64 pActorMover;
+    unsigned __int64 pSpeakingAnimArchType;
+    unsigned __int64 spMovementController;
+    unsigned __int64 pInitialPackage;
+    unsigned __int64 pCombatController;
+    unsigned __int64 pVendorFaction;
+    unsigned __int64 AVStorage_BaseValuesA_pBuffer;
     unsigned __int64 unk340;
     unsigned __int64 unk348;
-    unsigned __int64 unk350;
+    unsigned __int64 AVStorage_ModifiersA_pBuffer;
     unsigned __int64 unk358;
     unsigned __int64 unk360;
-    unsigned __int64 unk368;
-    unsigned __int64 unk370;
+    unsigned __int64 AVStorage_AVLock;
+    unsigned __int64 pExclusiveBranch;
     unsigned __int64 unk378;
     unsigned __int64 unk380;
     unsigned __int64 unk388;
@@ -9843,7 +9843,7 @@ struct Record
     unsigned __int64 unk3a0;
     unsigned __int64 unk3a8;
     unsigned __int64 unk3b0;
-    unsigned __int64 unk3b8;
+    unsigned __int64 AddedSpellsA_ExtendedBuffer_Core_Buffer;
     unsigned __int64 unk3c0;
     unsigned __int64 unk3c8;
     unsigned __int64 unk3d0;
@@ -9853,33 +9853,33 @@ struct Record
     unsigned __int64 unk3f0;
     unsigned __int64 unk3f8;
     unsigned __int64 unk400;
-    unsigned __int64 unk408;
-    unsigned __int64 unk410;
-    unsigned __int64 unk418;
-    unsigned __int64 unk420;
-    unsigned __int64 unk428;
+    unsigned __int64 pCastPowerItems;
+    unsigned __int64 pSelectedPower;
+    unsigned __int64 pRace;
+    unsigned __int64 pPerks;
+    unsigned __int64 spBiped;
     unsigned __int64 unk430;
     unsigned __int64 unk438;
-    unsigned int flags;
+    unsigned int uiMoreFlags;
 };
-unsigned char Actor_QDisableQueued(const Record* record)
+unsigned char Actor_QDisableQueued(const Actor* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 10);
+    unsigned char bits = static_cast<unsigned char>(record->uiMoreFlags >> 10);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_Actor_QDisableQueued
 
 // @f4 0x140595c80
 namespace ns_BGSSceneAction_QEndPhase {
-struct UnkObject {
+struct BGSSceneAction {
     uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
-    uint16_t unk0E;
+    uint32_t iActorID;
+    uint16_t iStartPhase;
+    uint16_t iEndPhase;
 };
 
-unsigned int BGSSceneAction_QEndPhase(UnkObject* self) {
-    return self->unk0E;
+unsigned int BGSSceneAction_QEndPhase(BGSSceneAction* self) {
+    return self->iEndPhase;
 }
 }   // namespace ns_BGSSceneAction_QEndPhase
 
@@ -9889,7 +9889,7 @@ void* NiTFlags_unsigned_int_BGSScene_QFlags(void* self) { return self; }
 
 // @f4 0x140595ca0
 namespace ns_BGSScene_QGamePause {
-struct Object
+struct BGSScene
 {
     uint32_t BGSScene_QGamePause() const;
 
@@ -9899,7 +9899,7 @@ struct Object
 };
 
 // Returns flag bit 22.
-uint32_t Object::BGSScene_QGamePause() const
+uint32_t BGSScene::BGSScene_QGamePause() const
 {
     return flag;
 }
@@ -9956,65 +9956,65 @@ void* BSTScatterTableEntry_QKey_BGSScene_SCENE_QUESTSTAGEDATA(void* self) { retu
 
 // @f4 0x140595d40
 namespace ns_MenuTopicManager_QLeaveOpen {
-struct UnkObject {
+struct MenuTopicManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pInputLayer;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint16_t unk50;
-    uint8_t unk52;
+    uint8_t bLeaveMenuOpen;
 };
 
-unsigned int MenuTopicManager_QLeaveOpen(UnkObject* self) {
-    return self->unk52;
+unsigned int MenuTopicManager_QLeaveOpen(MenuTopicManager* self) {
+    return self->bLeaveMenuOpen;
 }
 }   // namespace ns_MenuTopicManager_QLeaveOpen
 
 // @f4 0x140595d50
 namespace ns_BGSScene_QLookAhead {
-struct Record
+struct BGSScene
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
-    unsigned __int64 unk30;
+    unsigned __int64 PhasesA_pBuffer;
     unsigned __int64 unk38;
     unsigned __int64 unk40;
-    unsigned __int64 unk48;
+    unsigned __int64 ActorsA_pBuffer;
     unsigned __int64 unk50;
     unsigned __int64 unk58;
-    unsigned __int64 unk60;
+    unsigned __int64 ActorFlagsA_pBuffer;
     unsigned __int64 unk68;
     unsigned __int64 unk70;
-    unsigned __int64 unk78;
+    unsigned __int64 ActorProgressionFlagsA_pBuffer;
     unsigned __int64 unk80;
     unsigned __int64 unk88;
-    unsigned __int64 unk90;
+    unsigned __int64 ActionsA_pBuffer;
     unsigned __int64 unk98;
     unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned int flags;
+    unsigned __int64 pParentQuest;
+    unsigned __int64 pTemplateScene;
+    unsigned int uiFlags;
 };
-unsigned char BGSScene_QLookAhead(const Record* record)
+unsigned char BGSScene_QLookAhead(const BGSScene* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 10);
+    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 10);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSScene_QLookAhead
 
 // @f4 0x140595d60
 namespace ns_BGSScene_QNeedsToEnd {
-struct Object
+struct BGSScene
 {
     uint32_t BGSScene_QNeedsToEnd() const;
 
@@ -10024,7 +10024,7 @@ struct Object
 };
 
 // Returns flag bit 4.
-uint32_t Object::BGSScene_QNeedsToEnd() const
+uint32_t BGSScene::BGSScene_QNeedsToEnd() const
 {
     return flag;
 }
@@ -10050,7 +10050,7 @@ bool BGSScene_QNoFollowerIdleChatter_Object::BGSScene_QNoFollowerIdleChatter() c
 
 // @f4 0x140595d80
 namespace ns_BGSScene_QNoUpdate {
-struct Object
+struct BGSScene
 {
     uint32_t BGSScene_QNoUpdate() const;
 
@@ -10060,7 +10060,7 @@ struct Object
 };
 
 // Returns flag bit 10.
-uint32_t Object::BGSScene_QNoUpdate() const
+uint32_t BGSScene::BGSScene_QNoUpdate() const
 {
     return flag;
 }
@@ -10068,7 +10068,7 @@ uint32_t Object::BGSScene_QNoUpdate() const
 
 // @f4 0x140595d90
 namespace ns_BGSScene_QObserveCombatPause {
-struct Object
+struct BGSScene
 {
     uint32_t BGSScene_QObserveCombatPause() const;
 
@@ -10078,7 +10078,7 @@ struct Object
 };
 
 // Returns flag bit 8.
-uint32_t Object::BGSScene_QObserveCombatPause() const
+uint32_t BGSScene::BGSScene_QObserveCombatPause() const
 {
     return flag;
 }
@@ -10086,7 +10086,7 @@ uint32_t Object::BGSScene_QObserveCombatPause() const
 
 // @f4 0x140595da0
 namespace ns_BGSScene_QPhaseActionsDone {
-struct Object
+struct BGSScene
 {
     uint32_t BGSScene_QPhaseActionsDone() const;
 
@@ -10096,7 +10096,7 @@ struct Object
 };
 
 // Returns flag bit 1.
-uint32_t Object::BGSScene_QPhaseActionsDone() const
+uint32_t BGSScene::BGSScene_QPhaseActionsDone() const
 {
     return flag;
 }
@@ -10104,9 +10104,9 @@ uint32_t Object::BGSScene_QPhaseActionsDone() const
 
 // @f4 0x140595db0
 namespace ns_BGSScene_QPhases {
-struct UnkObject {
+struct BGSScene {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -10114,14 +10114,14 @@ struct UnkObject {
     uint8_t unk30;
 };
 
-void* BGSScene_QPhases(UnkObject* self) {
+void* BGSScene_QPhases(BGSScene* self) {
     return &self->unk30;
 }
 }   // namespace ns_BGSScene_QPhases
 
 // @f4 0x140595dc0
 namespace ns_BGSScene_QQueueSceneInactive {
-struct Object
+struct BGSScene
 {
     uint32_t BGSScene_QQueueSceneInactive() const;
 
@@ -10131,7 +10131,7 @@ struct Object
 };
 
 // Returns flag bit 20.
-uint32_t Object::BGSScene_QQueueSceneInactive() const
+uint32_t BGSScene::BGSScene_QQueueSceneInactive() const
 {
     return flag;
 }
@@ -10139,15 +10139,15 @@ uint32_t Object::BGSScene_QQueueSceneInactive() const
 
 // @f4 0x140595dd0
 namespace ns_BGSSceneActionStartScene_QRunEndEarly {
-struct Record
+struct BGSSceneActionStartScene
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned int iFlags;
 };
-unsigned char BGSSceneActionStartScene_QRunEndEarly(const Record* record)
+unsigned char BGSSceneActionStartScene_QRunEndEarly(const BGSSceneActionStartScene* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 12);
+    unsigned char bits = static_cast<unsigned char>(record->iFlags >> 12);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSSceneActionStartScene_QRunEndEarly
@@ -10694,16 +10694,16 @@ bool BSTScatterTableBase_RemoveImpl_BGSScene_SCENE_QUESTSTAGEDATA(HashMap* a_map
 
 // @f4 0x140596580
 namespace ns_SceneResultsCallBack_Save {
-struct Object;
-struct Object2;
+struct SceneResultsCallBack;
+struct BSStorage;
 
-struct Object
+struct SceneResultsCallBack
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int uiSceneFormID; // +0x10
 };
 
-struct Object2
+struct BSStorage
 {
     virtual void vf0();
     virtual void vf1();
@@ -10723,11 +10723,11 @@ struct StackObj30
 unsigned char REFREventCallbacks_IEventCallback_Save(void*, void*);
 void* BGSNumericIDIndex_SetNumericID(void*, int);
 
-bool SceneResultsCallBack_Save(Object* apArg1, Object2* apArg2)
+bool SceneResultsCallBack_Save(SceneResultsCallBack* apArg1, BSStorage* apArg2)
 {
     StackObj30 tmp;
     unsigned char result = REFREventCallbacks_IEventCallback_Save(apArg1, apArg2);
-    int value2 = apArg1->m10;
+    int value2 = apArg1->uiSceneFormID;
     tmp.m0 = 0x0; tmp.m0_hi = 0x0;
     tmp.m2 = 0;
     BGSNumericIDIndex_SetNumericID(&tmp, value2);

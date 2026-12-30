@@ -183,7 +183,7 @@ struct Inner
     uint32_t value; // 0x34
 };
 
-struct Object
+struct NiPSysEmitterSpeedCtlr
 {
     void NiPSysEmitterSpeedCtlr_GetTargetFloatValue(uint32_t* value) const;
 
@@ -192,7 +192,7 @@ struct Object
 };
 
 // Copies the inner object's value out.
-void Object::NiPSysEmitterSpeedCtlr_GetTargetFloatValue(uint32_t* value) const
+void NiPSysEmitterSpeedCtlr::NiPSysEmitterSpeedCtlr_GetTargetFloatValue(uint32_t* value) const
 {
     *value = inner->value;
 }
@@ -213,7 +213,7 @@ struct Inner {
     float    value;  // 34
 };
 
-struct Object {
+struct NiPSysEmitterSpeedCtlr {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -221,16 +221,16 @@ struct Object {
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
+    uint64_t m_pkTarget;  // 38
+    uint64_t m_spNext;  // 40
+    uint64_t m_spInterpolator;  // 48
+    uint64_t m_kModifierName;  // 50
     Inner* inner;  // 58
 
     void NiPSysEmitterSpeedCtlr_SetTargetFloatValue(float a_value);
 };
 
-void Object::NiPSysEmitterSpeedCtlr_SetTargetFloatValue(float a_value)
+void NiPSysEmitterSpeedCtlr::NiPSysEmitterSpeedCtlr_SetTargetFloatValue(float a_value)
 {
     inner->value = a_value;
 }

@@ -62,16 +62,16 @@ bool LightEffect_lambda_4b841932_operator_call(void* context, Entry** item)
 
 // @f4 0x140c618d0
 namespace ns_LightEffect_ctor {
-struct Object
+struct LightEffect
 {
 	void** pVtable;
 	char pad08[0x90];
 	volatile unsigned __int64 uiValue;
 };
 extern void* LightEffect_vftable[];
-void ActiveEffect_ctor(Object* apThis);
+void ActiveEffect_ctor(LightEffect* apThis);
 
-Object* LightEffect_ctor(Object* apThis)
+LightEffect* LightEffect_ctor(LightEffect* apThis)
 {
 	ActiveEffect_ctor(apThis);
 	apThis->pVtable = LightEffect_vftable;
@@ -258,24 +258,24 @@ class JetpackActor;
 JetpackActor* MagicTarget_GetTargetAsActor(MagicTarget* target);  // the target's actor (declared as in this unit's other drafts)
 
 // src: RTTI (.?AVLightEffect@@, an ActiveEffect); fields from this function
-struct LightEffectView {
+struct LightEffect {
     uint8_t unk00[0x58];
-    MagicTarget* target;   // 58
+    MagicTarget* pTarget;   // 58
     uint8_t unk60[0x38];
-    BSLight* light;        // 98
+    BSLight* spPointLight;        // 98
 };
 
 // src: RTTI (slot 5 of LightEffect's vtable); the function's name is not known. With a light, adds it to the light
 // manager when the manager lacks it; without one, updates the target actor's +0x110 member.
-void LightEffect_Update(LightEffectView* effect)
+void LightEffect_Update(LightEffect* effect)
 {
-    if (effect->light) {
+    if (effect->spPointLight) {
         LightManager* manager = BSShaderManager_St;
-        if (manager && !ShadowSceneNode_GetLight_NiLight(manager, effect->light)) {
-            ShadowSceneNode_AddLight_NiLight(manager, effect->light, true);
+        if (manager && !ShadowSceneNode_GetLight_NiLight(manager, effect->spPointLight)) {
+            ShadowSceneNode_AddLight_NiLight(manager, effect->spPointLight, true);
         }
-    } else if (effect->target) {
-        LightTargetActor* actor = reinterpret_cast<LightTargetActor*>(MagicTarget_GetTargetAsActor(effect->target));
+    } else if (effect->pTarget) {
+        LightTargetActor* actor = reinterpret_cast<LightTargetActor*>(MagicTarget_GetTargetAsActor(effect->pTarget));
         if (actor) {
             LightEffect_AttachBestLightEffect(actor->unk110);
         }
@@ -295,16 +295,16 @@ void LightEffect_Start(LightEffect* object)
 
 // @f4 0x140c61c00
 namespace ns_LightEffect_Finish {
-struct Object;
+struct LightEffect;
 struct Result1;
-class Type2_48;
+class MagicItem;
 
-struct Object
+struct LightEffect
 {
 	char pad00[0x48];
-	Type2_48* p48;
+	MagicItem* pSpell;
 	char pad50[0x8];
-	unsigned __int64 u58;
+	unsigned __int64 pTarget;
 };
 
 struct Member110_Result1
@@ -318,7 +318,7 @@ struct Result1
 	Member110_Result1 k110;
 };
 
-class Type2_48
+class MagicItem
 {
 
 public:
@@ -438,10 +438,10 @@ Result1* MagicTarget_GetTargetAsActor(unsigned __int64);
 void LightEffect_AttachBestLightEffect(void*);
 void PlayerCharacter_SetLightTarget(unsigned __int64, unsigned int);
 
-void LightEffect_Finish(Object* apThis)
+void LightEffect_Finish(LightEffect* apThis)
 {
 	LightEffect_DetachLight();
-	unsigned __int64 u582 = apThis->u58;
+	unsigned __int64 u582 = apThis->pTarget;
 	if (u582)
 	{
 	Result1* targetAsActor = MagicTarget_GetTargetAsActor(u582);
@@ -451,7 +451,7 @@ void LightEffect_Finish(Object* apThis)
 	LightEffect_AttachBestLightEffect(&targetAsActor->k110);
 	}
 	}
-	unsigned int r3 = apThis->p48->V107();
+	unsigned int r3 = apThis->pSpell->V107();
 	if ((unsigned int)r3)
 	{
 	PlayerCharacter_SetLightTarget(pPlayer_2, 0);
@@ -1138,7 +1138,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1152,7 +1152,7 @@ struct Source {
 void BSTArray_ForEach_LightEffect(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_LightEffect_AttachBestLightVisitor(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_LightEffect_AttachBestLightVisitor(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -1171,16 +1171,16 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct LightEffect
 {
 	char pad00[0x98];
-	NiRefObject* p98;
+	NiRefObject* spPointLight;
 };
-void ActiveEffect_dtor(Object* apThis);
+void ActiveEffect_dtor(LightEffect* apThis);
 
-void LightEffect_dtor(Object* apThis)
+void LightEffect_dtor(LightEffect* apThis)
 {
-	if (NiRefObject* p98 = apThis->p98)
+	if (NiRefObject* p98 = apThis->spPointLight)
 	{
 		if (_InterlockedDecrement(&p98->m_uiRefCount) == 0)
 			p98->DeleteThis();

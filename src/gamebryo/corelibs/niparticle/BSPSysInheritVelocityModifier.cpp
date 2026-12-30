@@ -12,15 +12,15 @@
 
 // @f4 0x141c5c770
 namespace ns_BSPSysInheritVelocityModifier_CopyMembers {
-struct Object;
+struct BSPSysInheritVelocityModifier;
 struct Arg1;
 
-struct Object
+struct BSPSysInheritVelocityModifier
 {
 	char pad00[0x54];
 	unsigned int u54;
 	unsigned int u58;
-	unsigned int u5c;
+	unsigned int fVelocityVariation;
 };
 
 struct Arg1
@@ -33,12 +33,12 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSPSysInheritVelocityModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSPSysInheritVelocityModifier_CopyMembers(BSPSysInheritVelocityModifier* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
 	apArg1->u54 = apThis->u54;
 	apArg1->u58 = apThis->u58;
-	unsigned int u5c2 = apThis->u5c;
+	unsigned int u5c2 = apThis->fVelocityVariation;
 	apArg1->u5c = u5c2;
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_CopyMembers
@@ -92,24 +92,24 @@ uint64_t BSPSysInheritVelocityModifier_LoadBinary(uint64_t self, uint64_t arStre
 
 // @f4 0x141c5c850
 namespace ns_BSPSysInheritVelocityModifier_LinkObject {
-struct Object;
+struct BSPSysInheritVelocityModifier;
 
-struct Object
+struct BSPSysInheritVelocityModifier
 {
 	char pad00[0x30];
-	unsigned __int64 u30;
+	unsigned __int64 pEmitter;
 };
 
 unsigned __int64 NiPSysModifier_LinkObject();
 unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 
-void BSPSysInheritVelocityModifier_LinkObject(Object* apThis, unsigned __int64 auiArg1)
+void BSPSysInheritVelocityModifier_LinkObject(BSPSysInheritVelocityModifier* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
 	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(auiArg1);
 	unsigned __int64 v1 = objectFromLinkID;
-	apThis->u30 = v1;
+	apThis->pEmitter = v1;
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_LinkObject
 
@@ -290,15 +290,15 @@ public:
 };
 
 // src: modding community (NiParticleInfo: velocity first, 0x20 bytes each)
-struct InheritVelocityParticleInfo {
+struct NiParticleInfo {
     NiPoint3 velocity;  // 00
     uint8_t unk0C[0x14];
 };
 
 // src: modding community (NiPSysData: its particle infos at +0x90)
-struct InheritVelocityParticleData {
+struct NiPSysData {
     uint8_t unk00[0x90];
-    InheritVelocityParticleInfo* particleInfo;  // 90
+    NiParticleInfo* m_pkParticleInfo;  // 90
 };
 
 // src: modding community (NiClamp, inlined)
@@ -331,9 +331,9 @@ float BSRandom_Float(float low, float high);  // a random number in [low, high] 
 // src: modding community (NiPSysModifier::Initialize(data, index), slot 41, overridden by BSPSysInheritVelocityModifier)
 // and RTTI. With the chance at +0x54 (percent), adds the velocity at +0x44 times a random factor around +0x58 (varied by
 // the fraction at +0x5C, the low end clamped to [0, FLT_MAX]) to the new particle's velocity.
-void Initialize(BSPSysInheritVelocityModifier* modifier, InheritVelocityParticleData* data, unsigned short index)
+void Initialize(BSPSysInheritVelocityModifier* modifier, NiPSysData* data, unsigned short index)
 {
-    NiPoint3& velocity = data->particleInfo[index].velocity;
+    NiPoint3& velocity = data->m_pkParticleInfo[index].velocity;
     if (!(BSRandom_Float(0.0f, 100.0f) >= modifier->value54)) {
         float variation = modifier->value58 * modifier->value5C;
         float low = modifier->value58 - variation;
@@ -346,28 +346,28 @@ void Initialize(BSPSysInheritVelocityModifier* modifier, InheritVelocityParticle
 
 // @f4 0x141c5cd30
 namespace ns_BSPSysInheritVelocityModifier_HandleReset {
-struct Object;
+struct BSPSysInheritVelocityModifier;
 
-struct Object
+struct BSPSysInheritVelocityModifier
 {
 	char pad00[0x44];
-	float f44;
-	float f48;
-	float f4c;
-	unsigned int u50;
+	float CurrentVelocity_x;
+	float CurrentVelocity_y;
+	float CurrentVelocity_z;
+	unsigned int fPreviousUpdateTime;
 };
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void BSPSysInheritVelocityModifier_HandleReset(Object* apThis)
+void BSPSysInheritVelocityModifier_HandleReset(BSPSysInheritVelocityModifier* apThis)
 {
-	apThis->u50 = 0x7f7fffff;
-	apThis->f44 = NiPoint3_ZERO;
-	apThis->f48 = NiPoint3_ZERO_y;
+	apThis->fPreviousUpdateTime = 0x7f7fffff;
+	apThis->CurrentVelocity_x = NiPoint3_ZERO;
+	apThis->CurrentVelocity_y = NiPoint3_ZERO_y;
 	float v0 = NiPoint3_ZERO_z;
-	apThis->f4c = v0;
+	apThis->CurrentVelocity_z = v0;
 }
 }   // namespace ns_BSPSysInheritVelocityModifier_HandleReset
 

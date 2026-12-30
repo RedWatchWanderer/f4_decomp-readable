@@ -202,15 +202,15 @@ public:
     AIProcess *pCurrentProcess;
 };
 
-struct PackageContext {
+struct BGSProcessParams {
     Actor *pActor;
     TESPackage *pPackage;
-    BGSPackageDataList *pData;
+    BGSPackageDataList *PackageData;
 };
 
 class BGSProcessContext {
 public:
-    PackageContext *pPackageContext;
+    BGSProcessParams *pPackageContext;
 };
 
 extern void BGSVisitProceduresInitActorLocation_SetInitialTarget(BGSVisitProceduresInitActorLocation *self, const IAITarget *apTarg);
@@ -235,7 +235,7 @@ public:
 
 // src: PC_PDB_2019 0x1406ff250
 void BGSProcedureSit::InitActorLocation(BGSProcessContext &arContext, BGSVisitProceduresInitActorLocation &arVisitor) const {
-    BGSPackageDataList &rData = *arContext.pPackageContext->pData;
+    BGSPackageDataList &rData = *arContext.pPackageContext->PackageData;
     Actor *pActor = arContext.pPackageContext->pActor;
     IPackageData *pData = Parameters.GetParam(0, rData);
     if (!pData)
@@ -670,10 +670,10 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandles
 template <> inline NiPointer<TESObjectREFR>::NiPointer(const ObjectHandle &handle) : pObject(0) {
   RefHandles::GetSmartPointer(handle, *this);
 }
-struct TargetContext {
+struct BGSProcessParams {
   Actor *actor;
   void *package;
-  TargetContext(Actor *a, void *p) : actor(a), package(p) {}
+  BGSProcessParams(Actor *a, void *p) : actor(a), package(p) {}
 };
 class IAITarget {
 public:
@@ -681,8 +681,8 @@ public:
   virtual void TargetSlot1();
   virtual void TargetSlot2();
   virtual void TargetSlot3();
-  virtual ObjectHandle GetTarget(TargetContext &);
-  virtual TESBoundObject *GetAcquireObject(TargetContext &);
+  virtual ObjectHandle GetTarget(BGSProcessParams &);
+  virtual TESBoundObject *GetAcquireObject(BGSProcessParams &);
 };
 class AIProcess {
 public:
@@ -693,10 +693,10 @@ public:
 class BGSProcedureActivateExecState : public IProcedureTreeExecState {};
 class BGSProcessContext {
 public:
-  TargetContext *pData;
+  BGSProcessParams *pData;
   IProcedureTreeExecState *pExecState;
   bool bNodeSucceeded, bNodeFailed, bNodeRunning;
-  BGSProcessContext(TargetContext *data, IProcedureTreeExecState *state)
+  BGSProcessContext(BGSProcessParams *data, IProcedureTreeExecState *state)
       : pData(data), pExecState(state), bNodeSucceeded(false), bNodeFailed(false), bNodeRunning(false) {}
 };
 class BGSProcedureSitSleepExecState {
@@ -784,7 +784,7 @@ void BGSProcedureSitSleepExecState::ProcessActivate(BGSProcessContext &arContext
   unsigned interaction = (actor->action >> 18) & 3;
   if (interaction != 0 && interaction != 2)
     return;
-  TargetContext targContext(actor, arContext.pData->package);
+  BGSProcessParams targContext(actor, arContext.pData->package);
   ObjectHandle hfurniture = pFurniture->GetTarget(targContext);
   NiPointer<TESObjectREFR> spfurniture;
   RefHandles::GetSmartPointer(hfurniture, spfurniture);
@@ -841,12 +841,12 @@ struct UnkArray
     BSTArrayBase base;
 };
 
-struct UnkList
+struct ParameterArray
 {
-    UnkList() { unk18 = false; }
+    ParameterArray() { bPointerMode = false; }
 
-    UnkArray unk00;
-    bool unk18;
+    UnkArray ParametersA;
+    bool bPointerMode;
 };
 
 class BGSProcedureBase
@@ -863,7 +863,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList unk08;
+    ParameterArray unk08;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };
@@ -901,12 +901,12 @@ struct UnkArray
     BSTArrayBase base;
 };
 
-struct UnkList
+struct ParameterArray
 {
-    UnkList() { unk18 = false; }
+    ParameterArray() { bPointerMode = false; }
 
-    UnkArray unk00;
-    bool unk18;
+    UnkArray ParametersA;
+    bool bPointerMode;
 };
 
 class BGSProcedureBase
@@ -923,7 +923,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList unk08;
+    ParameterArray unk08;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

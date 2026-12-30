@@ -5352,26 +5352,26 @@ extern int MemoryManager_Instance_uiinitFence;
 
 // A reference-counted object holding two interned strings above its count.
 // src: reasoned name (the count at +0x00 and the two string members)
-struct RefObject {
+struct Fragment {
     volatile long refCount;  // 0x00
     uint32_t pad004;         // 0x04
-    BSFixedString first;     // 0x08
-    BSFixedString second;    // 0x10
+    BSFixedString sObjectName;     // 0x08
+    BSFixedString sFunctionName;    // 0x10
 
     void Release();          // src: reasoned name (reference-counted release)
 
-    ~RefObject()
+    ~Fragment()
     {
     }
 };
 
 // Drops the reference count; on the last reference, destroys the two strings
 // and returns the block to the engine heap.  src: reasoned name
-void RefObject::Release()
+void Fragment::Release()
 {
     if (this != NULL && _InterlockedDecrement(&refCount) == 0)
     {
-        this->~RefObject();
+        this->~Fragment();
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

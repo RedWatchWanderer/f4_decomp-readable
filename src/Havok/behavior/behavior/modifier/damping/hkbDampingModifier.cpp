@@ -130,10 +130,10 @@ hkbDampingModifier::hkbDampingModifier() :
 
 // @f4 0x141ecea70
 namespace ns_hkbDampingModifier_ctor_2 {
-struct Object;
+struct hkbDampingModifier;
 struct Object2;
 
-struct Object
+struct hkbDampingModifier
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
@@ -166,7 +166,7 @@ extern unsigned char hkbDampingModifier_vftable[];
 void hkString_memCpy(void*, void*, int);
 void hkbNode_ctor(void*, void*);
 
-void* hkbDampingModifier_ctor(Object2* apArg1, Object* apArg2)
+void* hkbDampingModifier_ctor(Object2* apArg1, hkbDampingModifier* apArg2)
 {
     hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
@@ -185,10 +185,10 @@ void* hkbDampingModifier_ctor(Object2* apArg1, Object* apArg2)
 
 // @f4 0x141eceb10
 namespace ns_hkbDampingModifier_activate {
-struct Object
+struct hkbDampingModifier
 {
     uint8_t unk00[0x6c];
-    uint32_t unk6c;
+    uint32_t m_dampedValue;
     uint8_t unk70[0x10];
     __m128 unk80;
     __m128 unk90;
@@ -196,9 +196,9 @@ struct Object
     uint64_t unkb0;
 };
 
-void hkbDampingModifier_activate(Object* object)
+void hkbDampingModifier_activate(hkbDampingModifier* object)
 {
-    object->unk6c = 0;
+    object->m_dampedValue = 0;
     object->unkb0 = 0;
     object->unk80 = _mm_setzero_ps();
     object->unk90 = _mm_setzero_ps();
@@ -251,20 +251,20 @@ extern "C" {
     extern const void* const hkbDampingModifier_vftable[];
 }
 
-struct DampingModifier
+struct hkbDampingModifier
 {
     const void* vtable;
     char unk08[0x3b];
-    uint8_t unk43;
-    uint64_t unk48;
+    uint8_t m_type;
+    uint64_t m_nodeInfo;
 };
 
-DampingModifier* hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(DampingModifier* self, hkFinishLoadedObjectFlag flag)
+hkbDampingModifier* hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(hkbDampingModifier* self, hkFinishLoadedObjectFlag flag)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag);
     self->vtable = hkbDampingModifier_vftable;
     if (flag.flag != 0)
-        self->unk43 = 0x47;
+        self->m_type = 0x47;
     *(uint64_t *)&((fields::hkbDampingModifier *)self)->m_userData |= 1;
     return self;
 }

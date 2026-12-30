@@ -847,7 +847,7 @@ struct Renderer {
     char deviceData[0x1b70];
     RendererState kState;
 };
-struct ConstantLayout {
+struct PixelShader {
     unsigned char ucOffsets[0x80];
 };
 struct ConstantGroup {
@@ -873,7 +873,7 @@ extern Renderer *BSGraphics_pDefaultContext;
 extern RendererShadowState BSGraphics_gRenderer;
 extern RenderTargetManager BSGraphics_gRenderTargetManager;
 extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
-extern ConstantLayout *BSShader_pCurrentVertexShader, *BSShader_pCurrentPixelShader;
+extern PixelShader *BSShader_pCurrentVertexShader, *BSShader_pCurrentPixelShader;
 extern float BSGraphics_Renderer_GetShaderConstantPointer_tmp_2[];
 
 class BSDFLightShader : public BSShader {
@@ -885,9 +885,9 @@ public:
 // The PDB gives GetShaderVersion no parameter; the listing loads the technique into ecx before the call.
 extern unsigned int BSDFLightShaderMacros_GetVertexShaderID(unsigned int auiTechnique);
 extern unsigned int BSDFLightShaderMacros_GetPixelShaderID(unsigned int auiID);
-extern ConstantGroup *BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(RendererShadowState *self, ConstantLayout *apShader, int aeLevel);
+extern ConstantGroup *BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(RendererShadowState *self, PixelShader *apShader, int aeLevel);
 extern void BSDFLightShader_SetupPointLightTransforms(BSDFLightShader *self, BSLight *apLight, ConstantGroup *apVertexGroup);
-extern ConstantGroup *BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(RendererShadowState *self, ConstantLayout *apShader, int aeLevel);
+extern ConstantGroup *BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(RendererShadowState *self, PixelShader *apShader, int aeLevel);
 extern unsigned int BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(RenderTargetManager *self);
 extern unsigned int BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(RenderTargetManager *self);
 extern XMMATRIX DirectX_XMMatrixMultiplyTranspose(const XMMATRIX &M1, const XMMATRIX &M2);

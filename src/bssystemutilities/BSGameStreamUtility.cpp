@@ -79,17 +79,17 @@ struct Interface
     virtual float unknown020();
 };
 
-struct Object : Interface
+struct BSGameStreamUtility : Interface
 {
     uint8_t unknown008[1];
-    uint8_t flag009;
+    uint8_t SkipStreamInstall;
 };
 
 extern float real_3f800000;
 
-uint8_t BSGameStreamUtility_doGetAllGameDataAvailable(Object* object)
+uint8_t BSGameStreamUtility_doGetAllGameDataAvailable(BSGameStreamUtility* object)
 {
-    if (object->flag009 != 0)
+    if (object->SkipStreamInstall != 0)
         return 1;
     return object->unknown020() >= real_3f800000;
 }

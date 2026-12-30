@@ -78,18 +78,18 @@ namespace ns_hclConvexPlanesShape_ctor_hkFinishLoadedObjectFlag {
 extern "C" uint8_t hclConvexPlanesShape_vftable[];
 
 // The convex planes shape object being initialised.  src: reasoned name
-struct ConvexPlanesShape
+struct hclConvexPlanesShape
 {
     void* m_pVtable;      // 0x00
     uint8_t m_auGap08[8];
-    int32_t m_iTypeTag;   // 0x10
+    int32_t m_type;   // 0x10
 };
 
 // src: reasoned name — sets the shape up as type 0xb.
-ConvexPlanesShape* hclConvexPlanesShape_ctor_hkFinishLoadedObjectFlag(ConvexPlanesShape* self)
+hclConvexPlanesShape* hclConvexPlanesShape_ctor_hkFinishLoadedObjectFlag(hclConvexPlanesShape* self)
 {
     self->m_pVtable = hclConvexPlanesShape_vftable;
-    self->m_iTypeTag = 0xb;
+    self->m_type = 0xb;
     return self;
 }
 }   // namespace ns_hclConvexPlanesShape_ctor_hkFinishLoadedObjectFlag

@@ -16289,38 +16289,38 @@ struct WorldObjectArray : WorldObjectStorage
     }
 };
 
-struct CollectionLock
+struct BSSpinLock
 {
-    uint32_t owner;
-    long depth;
+    uint32_t OwningThread;
+    long uiLockCount;
 
     void Release()
     {
-        long previous = depth;
+        long previous = uiLockCount;
         long remaining = previous - 1;
         if (!remaining)
         {
-            owner = 0;
+            OwningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange(&depth, 0, previous);
+            _InterlockedCompareExchange(&uiLockCount, 0, previous);
         }
         else
         {
-            _InterlockedDecrement(&depth);
+            _InterlockedDecrement(&uiLockCount);
         }
     }
 };
 
 struct ObjectQueues
 {
-    CollectionLock lock;
+    BSSpinLock lock;
     WorldObjectArray immediate;
     WorldObjectArray deferred;
     WorldObjectArray removed;
     uint8_t useDeferred;
 };
 
-void BSSpinLock_Lock(CollectionLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
 void BSTEventSource_BGSOnPlayerSwimmingEvent_RegisterSink(ObjectQueues* queues, WorldObject* object)
 {
@@ -16601,9 +16601,9 @@ void BSTEventSource_BGSRadiationDamageEvent_RegisterSink(EventSinkLists* source,
 namespace ns_BSTEventSource_HolotapeChatterEvent_RegisterSink {
 struct Entry;
 
-struct SpinLock
+struct BSSpinLock
 {
-    uint32_t owner;
+    uint32_t OwningThread;
     volatile long depth;
 
     void Release()
@@ -16612,7 +16612,7 @@ struct SpinLock
         const long remaining = previousDepth - 1;
         if (remaining == 0)
         {
-            owner = remaining;
+            OwningThread = remaining;
             _mm_mfence();
             _InterlockedCompareExchange(&depth, remaining, previousDepth);
         }
@@ -16623,7 +16623,7 @@ struct SpinLock
     }
 };
 
-void BSSpinLock_Lock(SpinLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
 class BSTArrayHeapAllocator
 {
@@ -16666,7 +16666,7 @@ struct EntryArray : BSTArrayHeapAllocator
 
 struct EntryRegistry
 {
-    SpinLock lock;
+    BSSpinLock lock;
     EntryArray pending;
     EntryArray active;
     EntryArray retained;
@@ -16942,17 +16942,17 @@ struct PointerArray
 	}
 };
 
-struct SpinLock
+struct BSSpinLock
 {
-	uint32_t owningThread;
+	uint32_t OwningThread;
 	volatile long lockCount;
 };
 
-void BSSpinLock_Lock(SpinLock* lock, uint32_t pauseCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
 struct RegistrationLists
 {
-	SpinLock lock;
+	BSSpinLock lock;
 	PointerArray inactive;
 	PointerArray active;
 	PointerArray pending;
@@ -16975,7 +16975,7 @@ void BSTEventSource_TESActiveEffectApplyRemoveEvent_RegisterSink(RegistrationLis
 	long count = lists->lock.lockCount;
 	if (count - 1 == 0)
 	{
-		lists->lock.owningThread = 0;
+		lists->lock.OwningThread = 0;
 		_mm_mfence();
 		_InterlockedCompareExchange(&lists->lock.lockCount, 0, count);
 	}
@@ -18950,9 +18950,9 @@ void BSTEventSource_TESInitScriptEvent_RegisterSink(RegistrationLists* lists, vo
 namespace ns_BSTEventSource_TESLimbCrippleEvent_RegisterSink {
 struct Entry;
 
-struct SpinLock
+struct BSSpinLock
 {
-    uint32_t owner;
+    uint32_t OwningThread;
     volatile long depth;
 
     void Release()
@@ -18961,7 +18961,7 @@ struct SpinLock
         const long remaining = previousDepth - 1;
         if (remaining == 0)
         {
-            owner = remaining;
+            OwningThread = remaining;
             _mm_mfence();
             _InterlockedCompareExchange(&depth, remaining, previousDepth);
         }
@@ -18972,7 +18972,7 @@ struct SpinLock
     }
 };
 
-void BSSpinLock_Lock(SpinLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
 class BSTArrayHeapAllocator
 {
@@ -19015,7 +19015,7 @@ struct EntryArray : BSTArrayHeapAllocator
 
 struct EntryRegistry
 {
-    SpinLock lock;
+    BSSpinLock lock;
     EntryArray pending;
     EntryArray active;
     EntryArray retained;

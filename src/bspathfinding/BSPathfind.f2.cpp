@@ -33,13 +33,13 @@ struct NavmeshTriangle {
     uint32_t flags;
 };
 
-struct Navmesh {
+struct BSNavmesh {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* Vertices_pBuffer;
     void* unk18;
     void* unk20;
-    NavmeshTriangle* triangles;
+    NavmeshTriangle* Triangles_pBuffer;
 };
 
 
@@ -48,14 +48,14 @@ struct FindTriangleForLocationFilterCheckDeltaZ : FindTriangleForLocationFilter 
     float maxDeltaUp;
     float maxDeltaDown;
 
-    bool IsValidTri(const NiPoint3& location, const Navmesh* navmesh, uint16_t triangle, const NiPoint3& point);
+    bool IsValidTri(const NiPoint3& location, const BSNavmesh* navmesh, uint16_t triangle, const NiPoint3& point);
 };
 
 // Accepts the triangle when the height difference to the point is within the allowed range.
-bool FindTriangleForLocationFilterCheckDeltaZ::IsValidTri(const NiPoint3& location, const Navmesh* navmesh, uint16_t triangle, const NiPoint3& point)
+bool FindTriangleForLocationFilterCheckDeltaZ::IsValidTri(const NiPoint3& location, const BSNavmesh* navmesh, uint16_t triangle, const NiPoint3& point)
 {
     float deltaZ = location.z - point.z;
-    float height = navmesh->triangles[triangle].height;
+    float height = navmesh->Triangles_pBuffer[triangle].height;
     float limit = maxDeltaUp > height ? maxDeltaUp : height;
     return (deltaZ >= 0.0f && deltaZ <= limit) || (deltaZ < 0.0f && -deltaZ <= maxDeltaDown);
 }
@@ -353,11 +353,11 @@ struct HeightSourcePointer {
 bool BSPathingLocation_ResolveNavMeshInfo(const NiPoint3& point);
 bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const NiPoint3& point, HeightSourcePointer& source, uint16_t& index);
 
-struct HeightQuery {
+struct BSPathing {
     bool BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float* height);
 };
 
-bool HeightQuery::BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float* height)
+bool BSPathing::BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float* height)
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x47;

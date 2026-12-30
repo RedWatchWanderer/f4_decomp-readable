@@ -38,14 +38,14 @@ struct ModelEntry
         return uState == 0x30000000 || uState == 0x40000000;
     }
 };
-struct ModelHandle
+struct HandleList
 {
-    ModelEntry* pEntry;
-    ModelHandle* pNext;
+    ModelEntry* hHandle;
+    HandleList* pNext;
 };
 struct LOADED_REF_DATA
 {
-    ModelHandle* pHead;
+    HandleList* pHead;
 };
 
 struct RACE_DATA
@@ -172,9 +172,9 @@ void FillCharacterControllerCInfo(const Actor& arActorC, bhkCharacterControllerC
     NiAVObject* oldModel = TESObjectREFR_Get3D(self);
     NiPointer<NiAVObject> sp3D(oldModel);
     LOADED_REF_DATA* loaded = self->pLoadedData;
-    if (loaded && loaded->pHead && loaded->pHead->pEntry && loaded->pHead->pEntry->IsReady())
+    if (loaded && loaded->pHead && loaded->pHead->hHandle && loaded->pHead->hHandle->IsReady())
     {
-        NiAVObject* newModel = loaded->pHead->pEntry->pModel;
+        NiAVObject* newModel = loaded->pHead->hHandle->pModel;
         if (oldModel != newModel)
         {
             if (newModel)

@@ -51,7 +51,7 @@ BGSSoundDescriptorForm::BGSSoundDescriptorForm()
 
 // @f4 0x1404bead0
 namespace ns_BGSSoundDescriptorForm_dtor {
-struct Object
+struct BGSSoundDescriptorForm
 {
 	void** pVtable;
 	char pad08[0x18];
@@ -59,11 +59,11 @@ struct Object
 };
 extern void* BGSSoundDescriptorForm_vftable_TESForm[];
 extern void* BGSSoundDescriptorForm_vftable_BSISoundDescriptor[];
-void BGSSoundDescriptorForm_ClearData(Object* apThis);
+void BGSSoundDescriptorForm_ClearData(BGSSoundDescriptorForm* apThis);
 extern void* BSISoundDescriptor_vftable[];
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSSoundDescriptorForm* apThis);
 
-void BGSSoundDescriptorForm_dtor(Object* apThis)
+void BGSSoundDescriptorForm_dtor(BGSSoundDescriptorForm* apThis)
 {
 	apThis->pVtable = BGSSoundDescriptorForm_vftable_TESForm;
 	apThis->pVtable20 = BGSSoundDescriptorForm_vftable_BSISoundDescriptor;
@@ -244,20 +244,20 @@ static inline uint32_t HashKey(uint32_t key)
     return hash;
 }
 
-class BSSoundDescriptor
+class BGSSoundDescriptor
 {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
     virtual void V05(); virtual void LoadData(TESFile* file);
 
-    uint64_t unk08;
-    uint32_t category;           // +0x10
+    uint64_t pCategory;
+    uint32_t uiAlternateID;           // +0x10
 };
 
 class DescriptorCreator
 {
 public:
-    virtual void V00(); virtual BSSoundDescriptor* Create();
+    virtual void V00(); virtual BGSSoundDescriptor* Create();
 };
 
 struct CreatorEntry
@@ -366,7 +366,7 @@ class BGSSoundDescriptorForm : public SoundFormPart
 public:
     bool Load(TESFile* file);
 
-    BSSoundDescriptor* descriptor;   // +0x28
+    BGSSoundDescriptor* descriptor;   // +0x28
 };
 
 int32_t TESFile_GetTESChunk(TESFile* file);
@@ -421,7 +421,7 @@ bool BGSSoundDescriptorForm::Load(TESFile* file)
             {
                 uint32_t type = 0;
                 TESFile_GetChunkData_uint(file, &type, 4);
-                BSSoundDescriptor* created = 0;
+                BGSSoundDescriptor* created = 0;
                 CreatorEntry* found = BSTSingletonImplicit_QInstance_BGSSoundDescriptor()->Find(type);
                 if (found) {
                     DescriptorCreator* creator = found->creator;
@@ -432,7 +432,7 @@ bool BGSSoundDescriptorForm::Load(TESFile* file)
                 if (created) {
                 if (TESFile_NextChunk(file))
                     descriptor->LoadData(file);
-                uint32_t key = descriptor->category;
+                uint32_t key = descriptor->uiAlternateID;
                 if (!key)
                     break;
                 CategorySet* set = &AlternatesA_at_8;
@@ -540,7 +540,7 @@ float BGSSoundDescriptorForm_GetMaxAudibleDistance_Owner::BGSSoundDescriptorForm
 // @f4 0x1404bf080
 namespace ns_BGSSoundDescriptorForm_GetIsLoop {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct BGSSoundDescriptor {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -554,15 +554,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x28.  src: reasoned name
-struct Owner {
+struct BGSSoundDescriptorForm {
     char unknown000[0x28];
-    Part* part;
+    BGSSoundDescriptor* part;
 
     bool BGSSoundDescriptorForm_GetIsLoop() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::BGSSoundDescriptorForm_GetIsLoop() const
+bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_GetIsLoop() const
 {
     return part && part->Check();
 }
@@ -571,7 +571,7 @@ bool Owner::BGSSoundDescriptorForm_GetIsLoop() const
 // @f4 0x1404bf0b0
 namespace ns_BGSSoundDescriptorForm_HasChildForm {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct BGSSoundDescriptor {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -586,15 +586,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x28.  src: reasoned name
-struct Owner {
+struct BGSSoundDescriptorForm {
     char unknown000[0x28];
-    Part* part;
+    BGSSoundDescriptor* part;
 
     bool BGSSoundDescriptorForm_HasChildForm() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::BGSSoundDescriptorForm_HasChildForm() const
+bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_HasChildForm() const
 {
     return part && part->Check();
 }
@@ -617,7 +617,7 @@ bool SetSoundDescriptorFormEditorID(BGSSoundDescriptorForm* descriptor, const ch
 // @f4 0x1404bf100
 namespace ns_BGSSoundDescriptorForm_DoAudibilityTest {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct TESFileArray {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -625,15 +625,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct BGSSoundDescriptorForm {
     char unknown000[0x8];
-    Part* part;
+    TESFileArray* part;
 
     bool BGSSoundDescriptorForm_DoAudibilityTest() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::BGSSoundDescriptorForm_DoAudibilityTest() const
+bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_DoAudibilityTest() const
 {
     return part && part->Check();
 }
@@ -681,22 +681,22 @@ bool BGSSoundDescriptorForm_DoResolve_Inner::BGSSoundDescriptorForm_DoResolve(BG
 // @f4 0x1404bf160
 namespace ns_BGSSoundDescriptorForm_DoMultiResolve {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct TESFileArray {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual bool Check() = 0;  // vtable +0x10
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct BGSSoundDescriptorForm {
     char unknown000[0x8];
-    Part* part;
+    TESFileArray* part;
 
     bool BGSSoundDescriptorForm_DoMultiResolve() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::BGSSoundDescriptorForm_DoMultiResolve() const
+bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_DoMultiResolve() const
 {
     return part && part->Check();
 }
@@ -705,7 +705,7 @@ bool Owner::BGSSoundDescriptorForm_DoMultiResolve() const
 // @f4 0x1404bf190
 namespace ns_BGSSoundDescriptorForm_DoGetMultiResolves {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct TESFileArray {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -714,15 +714,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct BGSSoundDescriptorForm {
     char unknown000[0x8];
-    Part* part;
+    TESFileArray* part;
 
     bool BGSSoundDescriptorForm_DoGetMultiResolves() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::BGSSoundDescriptorForm_DoGetMultiResolves() const
+bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_DoGetMultiResolves() const
 {
     return part && part->Check();
 }
@@ -1668,14 +1668,14 @@ class BSTEventSource;
 
 // Watches the main loop's stage: when the game has finished loading, drop the set
 // of alternate sound descriptors and give its slots back.
-class LocalAlternatesInitializer
+class AlternatesInitializer
 {
 public:
     virtual BSEventNotifyControl AlternatesInitializer_ProcessEvent(const MainStatus::StageEvent& akEvent,
                                               BSTEventSource<MainStatus::StageEvent>* apSource);
 };
 
-BSEventNotifyControl LocalAlternatesInitializer::AlternatesInitializer_ProcessEvent(const MainStatus::StageEvent& akEvent,
+BSEventNotifyControl AlternatesInitializer::AlternatesInitializer_ProcessEvent(const MainStatus::StageEvent& akEvent,
                                                          BSTEventSource<MainStatus::StageEvent>* apSource)
 {
     StateGuard guard(0x2Fu);

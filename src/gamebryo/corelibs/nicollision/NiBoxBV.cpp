@@ -259,10 +259,10 @@ namespace ns_NiBoxBV_operator_eq {
 
 // Private stand-ins until include/ has the types; the volume types and fields as the NIF format names them
 // (NifTools nif.xml: BoundVolumeType, BoundingVolume), virtual slots no allowed source names by their offset.
-class BoxBV
+class NiBox
 {
 public:
-    bool NiBox_operator_eq(const BoxBV& other) const;   // compares the two boxes
+    bool NiBox_operator_eq(const NiBox& other) const;   // compares the two boxes
 };
 
 // src: RTTI (NiBoundingVolume)
@@ -287,7 +287,7 @@ class NiBoxBV : public NiBoundingVolume
 public:
     bool NiBoxBV_operator_eq(const NiBoundingVolume& volume) const;
 
-    BoxBV box;
+    NiBox box;
 };
 
 bool NiBoxBV::NiBoxBV_operator_eq(const NiBoundingVolume& volume) const
@@ -523,7 +523,7 @@ extern const float NiPoint3_ZERO;
 extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
 
-struct BoxData
+struct NiBox
 {
     NiPoint3 m_kCenter;     // 0x00
     float m_afAxes[8];      // 0x0c
@@ -540,7 +540,7 @@ public:
     virtual void Unused();
 
 private:
-    BoxData m_kData;
+    NiBox m_kData;
 };
 
 NiBoxBV::NiBoxBV(const NiBoxBV& arOther)
@@ -560,31 +560,31 @@ NiBoxBV::NiBoxBV(const NiBoxBV& arOther)
 
 // @f4 0x141bec590
 namespace ns_NiSegment_ctor {
-struct Object;
+struct NiSegment;
 
-struct Object
+struct NiSegment
 {
-	float f0;
-	float f4;
-	float f8;
-	float fc;
-	float f10;
-	float f14;
+	float m_kOrigin_x;
+	float m_kOrigin_y;
+	float m_kOrigin_z;
+	float m_kDirection_x;
+	float m_kDirection_y;
+	float m_kDirection_z;
 };
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-Object* NiSegment_ctor(Object* apThis)
+NiSegment* NiSegment_ctor(NiSegment* apThis)
 {
-	apThis->f0 = NiPoint3_ZERO;
-	apThis->f4 = NiPoint3_ZERO_y;
-	apThis->f8 = NiPoint3_ZERO_z;
-	apThis->fc = NiPoint3_ZERO;
+	apThis->m_kOrigin_x = NiPoint3_ZERO;
+	apThis->m_kOrigin_y = NiPoint3_ZERO_y;
+	apThis->m_kOrigin_z = NiPoint3_ZERO_z;
+	apThis->m_kDirection_x = NiPoint3_ZERO;
 	float v0 = NiPoint3_ZERO_y;
-	apThis->f10 = v0;
-	apThis->f14 = NiPoint3_ZERO_z;
+	apThis->m_kDirection_y = v0;
+	apThis->m_kDirection_z = NiPoint3_ZERO_z;
 	return apThis;
 }
 }   // namespace ns_NiSegment_ctor

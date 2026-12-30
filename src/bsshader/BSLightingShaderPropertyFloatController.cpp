@@ -127,7 +127,7 @@ void BSLightingShaderPropertyFloatController_CopyMembers(TargetObject* self, Tar
 
 // @f4 0x1428c4820
 namespace ns_BSLightingShaderPropertyFloatController_LoadBinary {
-struct Source {
+struct BSLightingShaderPropertyFloatController {
     uint8_t unknown000[0x50];
     uint8_t unknown050;
 };
@@ -141,22 +141,22 @@ struct VirtualObjectBase {
     virtual uint64_t unknown028(void* source, int count);
 };
 
-struct VirtualObject : VirtualObjectBase {
-    uint64_t unknown008;
+struct NiBinaryStream : VirtualObjectBase {
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Container {
+struct NiStream {
     uint8_t unknown000[0x398];
-    VirtualObject* unknown398;
+    NiBinaryStream* m_pkIstr;
 };
 
 void NiFloatInterpController_LoadBinary(void* source, void* container);
 
-void BSLightingShaderPropertyFloatController_LoadBinary(Source* source, Container* container)
+void BSLightingShaderPropertyFloatController_LoadBinary(BSLightingShaderPropertyFloatController* source, NiStream* container)
 {
     NiFloatInterpController_LoadBinary(source, container);
-    VirtualObject* object = container->unknown398;
-    object->unknown008 += object->unknown028(&source->unknown050, 4);
+    NiBinaryStream* object = container->m_pkIstr;
+    object->m_uiAbsoluteCurrentPos += object->unknown028(&source->unknown050, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_LoadBinary
 
@@ -198,29 +198,29 @@ struct AccumulatorBase {
     virtual uint64_t unknown030(void* buffer, int count);
 };
 
-struct Accumulator : AccumulatorBase {
-    uint64_t unknown008;
+struct NiBinaryStream : AccumulatorBase {
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Source {
+struct BSLightingShaderPropertyFloatController {
     uint8_t unknown000[0x50];
     uint8_t unknown050;
 };
 
-struct Holder {
+struct NiStream {
     uint8_t unknown000[0x3a0];
-    Accumulator* unknown3a0;
+    NiBinaryStream* m_pkOstr;
 };
 
-void NiFloatInterpController_SaveBinary(Source* object, Holder* holder);
+void NiFloatInterpController_SaveBinary(BSLightingShaderPropertyFloatController* object, NiStream* holder);
 
-void BSLightingShaderPropertyFloatController_SaveBinary(Source* object, Holder* holder)
+void BSLightingShaderPropertyFloatController_SaveBinary(BSLightingShaderPropertyFloatController* object, NiStream* holder)
 {
     NiFloatInterpController_SaveBinary(object, holder);
-    Accumulator* accumulator = holder->unknown3a0;
+    NiBinaryStream* accumulator = holder->m_pkOstr;
     void* buffer = &object->unknown050;
     uint64_t amount = accumulator->unknown030(buffer, 4);
-    accumulator->unknown008 += amount;
+    accumulator->m_uiAbsoluteCurrentPos += amount;
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_SaveBinary
 
@@ -481,17 +481,17 @@ void BSLightingShaderPropertyFloatController_InitSDM()
 namespace ns_BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; const TypeInfo* base; };
 extern TypeInfo BSLightingShaderProperty_ms_RTTI;
-struct Object
+struct NiObjectNET
 {
     virtual void slot0();
     virtual void slot1();
     virtual TypeInfo* GetType();
 };
-struct Controller
+struct BSLightingShaderPropertyFloatController
 {
-    bool BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType(Object* target) const;
+    bool BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType(NiObjectNET* target) const;
 };
-bool Controller::BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType(Object* target) const
+bool BSLightingShaderPropertyFloatController::BSLightingShaderPropertyFloatController_InterpTargetIsCorrectType(NiObjectNET* target) const
 {
     if (target)
     {
@@ -611,22 +611,22 @@ bool BSLightingShaderPropertyFloatController_lambda_63340f6c_helper_func_cdecl(R
 
 // @f4 0x1428c4de0
 namespace ns_BSLightingShaderPropertyFloatController_dtor {
-struct RefCounted
+struct NiInterpolator
 {
-	virtual ~RefCounted() {}
+	virtual ~NiInterpolator() {}
 	virtual void DeleteThis() {}
-	long refCount;
+	long m_uiRefCount;
 
 	void DecRef()
 	{
-		if ( _InterlockedDecrement( &refCount ) == 0 )
+		if ( _InterlockedDecrement( &m_uiRefCount ) == 0 )
 		{
 			DeleteThis();
 		}
 	}
 };
 
-struct Container
+struct BSLightingShaderPropertyFloatController
 {
 	uint64_t unk_field_1;
 	uint64_t unk_field_2;
@@ -635,16 +635,16 @@ struct Container
 	uint64_t unk_field_5;
 	uint64_t unk_field_6;
 	uint64_t unk_field_7;
-	uint64_t unk_field_8;
-	uint64_t unk_field_9;
-	RefCounted* refCountedPtr;
+	uint64_t m_pkTarget;
+	uint64_t m_spNext;
+	NiInterpolator* m_spInterpolator;
 };
 
 extern "C" void NiTimeController_dtor(void* param);
 
-void BSLightingShaderPropertyFloatController_dtor(Container* container)
+void BSLightingShaderPropertyFloatController_dtor(BSLightingShaderPropertyFloatController* container)
 {
-	RefCounted* ptr = container->refCountedPtr;
+	NiInterpolator* ptr = container->m_spInterpolator;
 	if ( ptr )
 	{
 		ptr->DecRef();
@@ -740,7 +740,7 @@ struct FloatBlock {
 };
 
 // The controller that names a block and a value type inside it.
-struct FloatController {
+struct BSLightingShaderPropertyFloatController {
     void* unk00;
     void* unk08;
     void* unk10;
@@ -748,18 +748,18 @@ struct FloatController {
     void* unk20;
     void* unk28;
     void* unk30;
-    FloatBlock* target;
-    void* unk40;
-    void* unk48;
-    uint32_t type;
+    FloatBlock* m_pkTarget;
+    void* m_spNext;
+    void* m_spInterpolator;
+    uint32_t uiType;
 };
 
 extern uint32_t BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[];
 
 // The value of this controller's type inside its target's value block.
-float* BSLightingShaderPropertyFloatController_QTarget(FloatController* self)
+float* BSLightingShaderPropertyFloatController_QTarget(BSLightingShaderPropertyFloatController* self)
 {
-    return self->target->values + BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[self->type];
+    return self->m_pkTarget->values + BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[self->uiType];
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_QTarget
 
@@ -775,21 +775,21 @@ int BSShaderManager_QTextureTransformFlipMode(void)
 
 // @f4 0x1428c4ed0
 namespace ns_BSLightingShaderPropertyFloatController_QType {
-struct Holder
+struct BSLightingShaderPropertyFloatController
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_uiRefCount;
     int unk0C;
     int unk10;
-    int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2C;
-    int unk30;
+    int m_fFrequency;
+    int m_fPhase;
+    int m_fLoKeyTime;
+    int m_fHiKeyTime;
+    int m_fStartTime;
+    int m_fLastTime;
+    int m_fWeightedLastTime;
+    int m_fScaledTime;
     int unk34;
     int unk38;
     int unk3C;
@@ -797,13 +797,13 @@ struct Holder
     int unk44;
     int unk48;
     int unk4C;
-    int unk50;
+    int uiType;
 };
 
 // Returns the integer held at offset 0x50.
-int BSLightingShaderPropertyFloatController_QType(Holder* self)
+int BSLightingShaderPropertyFloatController_QType(BSLightingShaderPropertyFloatController* self)
 {
-    return self->unk50;
+    return self->uiType;
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_QType
 

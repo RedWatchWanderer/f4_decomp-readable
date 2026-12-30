@@ -425,25 +425,25 @@ BGSMod::Attachment::Mod::Mod() throw()
 // @f4 0x1402f1920
 namespace ns_BGSMod_Attachment_Mod_ctor_Data {
 struct AttachmentConfig;
-struct Form
+struct TESForm
 {
     const void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadState;
-    uint8_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 struct FullName
 {
     const void* vtable;
     const char* name;
 };
-struct Description
+struct TESDescription
 {
     const void* vtable;
     uint64_t textLocation;
-    uint32_t descriptionId;
+    uint32_t DescriptionText;
 };
 struct Model
 {
@@ -458,11 +458,11 @@ struct Model
     void* materialSwaps;
     uint32_t materialSwapCount;
 };
-struct AttachParents
+struct BGSAttachParentArray
 {
     const void* vtable;
-    void* entries;
-    uint32_t count;
+    void* pArray;
+    uint32_t uiSize;
 };
 struct AttachmentData
 {
@@ -480,13 +480,13 @@ struct AttachmentData
     }
 };
 
-struct AttachmentMod
+struct Mod
 {
-    Form form;
+    TESForm form;
     FullName fullName;
-    Description description;
+    TESDescription description;
     Model model;
-    AttachParents attachParents;
+    BGSAttachParentArray attachParents;
     AttachmentData data;
 };
 
@@ -496,12 +496,12 @@ extern const void* BGSMod_Attachment_Mod_vftable_TESFullName[];
 extern const void* BGSMod_Attachment_Mod_vftable_TESDescription[];
 extern const void* BGSMod_Attachment_Mod_vftable_BGSModelMaterialSwap[];
 
-void TESForm_ctor(Form* form);
+void TESForm_ctor(TESForm* form);
 void BGSLocalizedString_ctor(const char** name);
-void TESDescription_ctor(Description* description);
+void TESDescription_ctor(TESDescription* description);
 void BGSModelMaterialSwap_ctor(Model* model);
-void BGSAttachParentArray_ctor(AttachParents* parents);
-void BGSMod_Attachment_Mod_Set(AttachmentMod* mod, const AttachmentConfig* config);
+void BGSAttachParentArray_ctor(BGSAttachParentArray* parents);
+void BGSMod_Attachment_Mod_Set(Mod* mod, const AttachmentConfig* config);
 
 inline void InitializeModel(Model* model)
 {
@@ -510,14 +510,14 @@ inline void InitializeModel(Model* model)
     model->materialSwapCount = 0;
 }
 
-inline void ApplyConfig(AttachmentMod* mod, const AttachmentConfig* config)
+inline void ApplyConfig(Mod* mod, const AttachmentConfig* config)
 {
     mod->data.rank = 0;
-    mod->form.formType = 0x90;
+    mod->form.cFormType = 0x90;
     BGSMod_Attachment_Mod_Set(mod, config);
 }
 
-AttachmentMod* BGSMod_Attachment_Mod_ctor_Data(AttachmentMod* mod, const AttachmentConfig* config)
+Mod* BGSMod_Attachment_Mod_ctor_Data(Mod* mod, const AttachmentConfig* config)
 {
     TESForm_ctor(&mod->form);
     mod->fullName.vtable = TESFullName_vftable;
@@ -554,7 +554,7 @@ extern "C" uint8_t BaseFormComponent_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct Mod {
     void* vtbl00;
     uint8_t unk08[0x18];
     void* vtbl20;
@@ -569,7 +569,7 @@ struct Cls {
     uint32_t unk_b8;
 };
 
-extern "C" void BGSMod_Attachment_Mod_dtor(Cls* self)
+extern "C" void BGSMod_Attachment_Mod_dtor(Mod* self)
 {
     self->vtbl00 = &BGSMod_Attachment_Mod_vftable_TESForm;
     self->vtbl20 = &BGSMod_Attachment_Mod_vftable_TESFullName;
@@ -596,16 +596,16 @@ extern "C" void BGSMod_Attachment_Mod_dtor(Cls* self)
 
 // @f4 0x1402f1af0
 namespace ns_BGSMod_Attachment_Mod_Set {
-struct Arg {
+struct Data {
     uint8_t unk00[0x18];
-    uint8_t b18;
-    uint8_t b19;
-    uint8_t b1A;
-    uint8_t b1B;
-    uint8_t b1C;
+    uint8_t cTargetFormType;
+    uint8_t cMaxRank;
+    uint8_t cLvlsPerTierScaledOffset;
+    uint8_t bOptional;
+    uint8_t bChildrenExclusive;
 };
 
-struct Obj {
+struct Mod {
     uint8_t unk00[0x88];
     uint8_t sub88[0x3A];
     uint8_t bC2;
@@ -616,16 +616,16 @@ struct Obj {
     uint8_t bit1 : 1;
 };
 
-extern void BGSMod_Container_Set(void* sub88, Arg* arg);
+extern void BGSMod_Container_Set(void* sub88, Data* arg);
 
 // src: reasoned from disassembly
-void BGSMod_Attachment_Mod_Set(Obj* obj, Arg* arg) {
+void BGSMod_Attachment_Mod_Set(Mod* obj, Data* arg) {
     BGSMod_Container_Set(obj->sub88, arg);
-    obj->bit0 = arg->b1B;
-    obj->bit1 = arg->b1C;
-    obj->bC2 = arg->b18;
-    obj->bC3 = arg->b19;
-    obj->bC4 = arg->b1A;
+    obj->bit0 = arg->bOptional;
+    obj->bit1 = arg->bChildrenExclusive;
+    obj->bC2 = arg->cTargetFormType;
+    obj->bC3 = arg->cMaxRank;
+    obj->bC4 = arg->cLvlsPerTierScaledOffset;
 }
 }   // namespace ns_BGSMod_Attachment_Mod_Set
 
@@ -1482,10 +1482,10 @@ char BGSMod::Attachment::Mod::GetFirstPersonModel(char* asBuffer, unsigned int a
 
 // @f4 0x1402f2270
 namespace ns_BGSMod_Attachment_Mod_InitializeData {
-struct Object;
+struct Mod;
 
 #pragma pack(push, 1)
-struct Object
+struct Mod
 {
 	char pad00[0xc2];
 	unsigned int uc2;
@@ -1493,7 +1493,7 @@ struct Object
 };
 #pragma pack(pop)
 
-void BGSMod_Attachment_Mod_InitializeData(Object* apThis)
+void BGSMod_Attachment_Mod_InitializeData(Mod* apThis)
 {
 	apThis->uc6 = apThis->uc6 & 0xfc;
 	apThis->uc2 = 0;
@@ -1626,34 +1626,34 @@ void Mod::ClearData()
 
 // @f4 0x1402f23b0
 namespace ns_BGSMod_Attachment_Mod_Load {
-struct PluginFile
+struct TESFile
 {
-    int32_t lastError;
-    PluginFile* parent;
+    int32_t m_lastError;
+    TESFile* pThreadSafeParent;
     unsigned char threadFileMap[0x30];
-    void* pageCache;
-    void* lockedFile;
-    void* file;
-    void* formUserDataBits;
-    void* formVersionBits;
-    void* formIDBits;
+    void* spPageCache;
+    void* m_pLockedFile;
+    void* m_pFile;
+    void* pFormUserDataBitArray;
+    void* pFormVersionBitArray;
+    void* pFormIDBitArray;
     char filename[260];
     char directory[260];
-    char* buffer;
-    uint32_t bufferCapacity;
-    uint32_t firstCellOffset;
-    uint32_t currentCellOffset;
-    void* currentCell;
-    uint32_t currentReferenceOffset;
-    uint32_t formType;
-    uint32_t formSize;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t versionControlRevision;
-    uint32_t chunkType;
-    uint32_t chunkSize;
+    char* m_pBuffer;
+    uint32_t m_uiBufferAllocSize;
+    uint32_t m_firstCellOffset;
+    uint32_t m_currCellOffset;
+    void* m_pCurrCell;
+    uint32_t m_currRefOffset;
+    uint32_t m_currentform_form;
+    uint32_t m_currentform_length;
+    uint32_t m_currentform_flags;
+    uint32_t m_currentform_iFormID;
+    uint32_t m_currentform_iVersionControl;
+    uint16_t m_currentform_sFormVersion;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
+    uint32_t m_actualChunkSize;
 };
 
 struct FormDataBuffer
@@ -1724,7 +1724,7 @@ struct KeywordData
     uint32_t count;
 };
 
-struct AttachParentData
+struct BGSAttachParentArray
 {
     void* parents;
     uint32_t count;
@@ -1749,45 +1749,45 @@ struct ObjectData
     uint8_t stateFlags;
 };
 
-struct LoadableObject : ObjectForm, FullNameComponent, DescriptionComponent, ModelComponent
+struct Mod : ObjectForm, FullNameComponent, DescriptionComponent, ModelComponent
 {
     KeywordData keywords;
-    AttachParentData attachParents;
+    BGSAttachParentArray attachParents;
     TemplateData templates;
     ObjectData objectData;
 
-    bool BGSMod_Attachment_Mod_Load(PluginFile* file);
+    bool BGSMod_Attachment_Mod_Load(TESFile* file);
 };
 
 extern __declspec(thread) int32_t etMemContextS;
 
-void TESForm_LoadForm(LoadableObject*, PluginFile*);
-void TESForm_SetInitialized(LoadableObject*, bool);
-int32_t TESFile_GetTESChunk(PluginFile*);
-bool TESFile_NextChunk(PluginFile*);
-bool TESFile_GetChunkData_uint(PluginFile*, void*, uint32_t);
-void TESForm_LoadVMData(LoadableObject*, PluginFile*);
-void TESDescription_LoadDescriptionData(DescriptionComponent*, PluginFile*);
+void TESForm_LoadForm(Mod*, TESFile*);
+void TESForm_SetInitialized(Mod*, bool);
+int32_t TESFile_GetTESChunk(TESFile*);
+bool TESFile_NextChunk(TESFile*);
+bool TESFile_GetChunkData_uint(TESFile*, void*, uint32_t);
+void TESForm_LoadVMData(Mod*, TESFile*);
+void TESDescription_LoadDescriptionData(DescriptionComponent*, TESFile*);
 void BSStreamer_ScrapAllocator_Allocate(FormDataBuffer*);
 void BSStreamer_ScrapAllocator_Free(FormDataBuffer*);
 void BSTDataBuffer_2_BSDataBufferHeapAllocator_FreeBuffer(KeywordData*);
 void BGSMod_Attachment_Mod_Data_Load(FormConfig*, FormDataBuffer*);
-void BGSMod_Attachment_Mod_Set(LoadableObject*, FormConfig*);
-void BGSTypedKeywordValue_2_Load_BSStreamer(ObjectData*, FormDataBuffer*, LoadableObject*);
-void BGSAttachParentArray_Load_BSStreamer(AttachParentData*, FormDataBuffer*, LoadableObject*);
+void BGSMod_Attachment_Mod_Set(Mod*, FormConfig*);
+void BGSTypedKeywordValue_2_Load_BSStreamer(ObjectData*, FormDataBuffer*, Mod*);
+void BGSAttachParentArray_Load_BSStreamer(BGSAttachParentArray*, FormDataBuffer*, Mod*);
 void BGSMod_Container_LoadMods(KeywordData*, FormDataBuffer*);
-void TESModel_LoadModelChunk(ModelComponent*, PluginFile*);
+void TESModel_LoadModelChunk(ModelComponent*, TESFile*);
 void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*, uint64_t, uint64_t);
 void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
-void TESFullName_LoadFullNameChunk(FullNameComponent*, PluginFile*);
-void* BGSMod_Attachment_Mod_AddModAssociationArray(LoadableObject*);
-void BGSTypedKeywordValueArray_5_LoadData(void*, PluginFile*, LoadableObject*);
-void BGSMod_Attachment_Mod_SetLooseMod(LoadableObject*, uint64_t);
-void BGSTypedKeywordValueArray_4_LoadData(TemplateData*, PluginFile*, LoadableObject*);
-void BGSTypedKeywordValue_2_Load_uint(ObjectData*, uint32_t, LoadableObject*);
-void BGSAttachParentArray_Load_TESFile(AttachParentData*, PluginFile*, LoadableObject*);
-void BGSMod_Template_Items_Load(void*, PluginFile*);
-void TESForm_LoadSoundTagComponent(LoadableObject*, PluginFile*);
+void TESFullName_LoadFullNameChunk(FullNameComponent*, TESFile*);
+void* BGSMod_Attachment_Mod_AddModAssociationArray(Mod*);
+void BGSTypedKeywordValueArray_5_LoadData(void*, TESFile*, Mod*);
+void BGSMod_Attachment_Mod_SetLooseMod(Mod*, uint64_t);
+void BGSTypedKeywordValueArray_4_LoadData(TemplateData*, TESFile*, Mod*);
+void BGSTypedKeywordValue_2_Load_uint(ObjectData*, uint32_t, Mod*);
+void BGSAttachParentArray_Load_TESFile(BGSAttachParentArray*, TESFile*, Mod*);
+void BGSMod_Template_Items_Load(void*, TESFile*);
+void TESForm_LoadSoundTagComponent(Mod*, TESFile*);
 
 enum SubrecordType
 {
@@ -1827,7 +1827,7 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-bool LoadableObject::BGSMod_Attachment_Mod_Load(PluginFile* file)
+bool Mod::BGSMod_Attachment_Mod_Load(TESFile* file)
 {
     TESForm_LoadForm(this, file);
     TESForm_SetInitialized(this, false);
@@ -1835,9 +1835,9 @@ bool LoadableObject::BGSMod_Attachment_Mod_Load(PluginFile* file)
     int32_t chunk = TESFile_GetTESChunk(file);
 
 
-    typedef void (*ReadComponent)(LoadableObject*, PluginFile*);
-    typedef void (*SetEditorID)(LoadableObject*, const char*);
-    typedef void* (*GetObjectTemplate)(LoadableObject*);
+    typedef void (*ReadComponent)(Mod*, TESFile*);
+    typedef void (*SetEditorID)(Mod*, const char*);
+    typedef void* (*GetObjectTemplate)(Mod*);
     while (chunk) {
         switch (chunk) {
         case kVMAD:
@@ -1853,15 +1853,15 @@ bool LoadableObject::BGSMod_Attachment_Mod_Load(PluginFile* file)
             break;
         }
         case kDATA: {
-            const uint32_t size = file->chunkSize;
+            const uint32_t size = file->m_actualChunkSize;
             if (size > 4) {
                 FormDataBuffer buffer;
                 buffer.size = size;
                 BSStreamer_ScrapAllocator_Allocate(&buffer);
                 buffer.cursor = buffer.data;
-                buffer.version = file->formVersion;
+                buffer.version = file->m_currentform_sFormVersion;
                 TESFile_GetChunkData_uint(file, buffer.data, buffer.size);
-                if (file->formVersion < 53)
+                if (file->m_currentform_sFormVersion < 53)
                     buffer.cursor += 4;
                 BSTDataBuffer_2_BSDataBufferHeapAllocator_FreeBuffer(&keywords);
                 FormConfig config = {0, 0, FormConfig::Attachments(), 43, 0, 0, 0, 0};
@@ -1890,9 +1890,9 @@ bool LoadableObject::BGSMod_Attachment_Mod_Load(PluginFile* file)
             AllocationContext context;
             context.Enter(98);
             ScratchChunk text;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, file->chunkSize, 8);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, file->m_actualChunkSize, 8);
             char* name = static_cast<char*>(text.data);
-            TESFile_GetChunkData_uint(file, name, file->chunkSize);
+            TESFile_GetChunkData_uint(file, name, file->m_actualChunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
             MemoryManager_AutoScrapBuffer_dtor(&text);
             context.Leave();
@@ -2463,14 +2463,14 @@ struct TESModel : BaseFormComponent
 // BGSModelMaterialSwap  // src: PDB 1.10.155
 
 // BGSMod::Attachment::Mod  // src: PDB 1.10.155
-struct BGSModAttachmentMod
+struct Mod
 {
     char pad0[0x48];
     BGSModelMaterialSwap materialSwap;
 };
 
 // BSModelDB::DBTraits::ArgsType  // src: PDB 1.10.155
-struct ModelArgs
+struct ArgsType
 {
     int eLODFadeMult;
     unsigned int uiLoadLevel;
@@ -2480,16 +2480,16 @@ struct ModelArgs
 int BSFixedString_QLength(BSFixedString* apString);
 
 // TESModelDB::TESQueuedHandles::AddRequest  // src: PDB 1.10.155
-void TESModelDB_TESQueuedHandles_AddRequest(void* apQueue, void* apModel, ModelArgs* apArgs);
+void TESModelDB_TESQueuedHandles_AddRequest(void* apQueue, void* apModel, ArgsType* apArgs);
 
 // TESModel::QueueAddons  // src: PDB 1.10.155
 void TESModel_QueueAddons(void* apModel, void* apQueue, unsigned int auiLoadLevel);
 
 // BGSMod::Attachment::Mod::GetFirstPersonModel  // src: PDB 1.10.155
-bool BGSMod_Attachment_Mod_GetFirstPersonModel(BGSModAttachmentMod* apMod, char* apName, unsigned int auiSize);
+bool BGSMod_Attachment_Mod_GetFirstPersonModel(Mod* apMod, char* apName, unsigned int auiSize);
 
 // BGSMod::Attachment::Mod::GetHighResLODModel  // src: PDB 1.10.155
-bool BGSMod_Attachment_Mod_GetHighResLODModel(BGSModAttachmentMod* apMod, char* apName, unsigned int auiSize);
+bool BGSMod_Attachment_Mod_GetHighResLODModel(Mod* apMod, char* apName, unsigned int auiSize);
 
 // TESModelDB::ExistsIn  // src: PDB 1.10.155
 bool TESModelDB_ExistsIn(const char* apName);
@@ -2504,7 +2504,7 @@ void TESModel_SetModel(TESModel* apModel, const char* apName);
 void TESModel_dtor(TESModel* apModel);
 
 // BGSMod::Attachment::Mod::Queue  // src: PDB 1.10.155
-int BGSMod_Attachment_Mod_Queue_BGSMod_Object(BGSModAttachmentMod* this_, void* arQueue, ModelArgs* arArgs, bool aForPlayer)
+int BGSMod_Attachment_Mod_Queue_BGSMod_Object(Mod* this_, void* arQueue, ArgsType* arArgs, bool aForPlayer)
 {
     TESModel model;
     char name[0x110];
@@ -2771,7 +2771,7 @@ extern "C" char TESObjectREFR_HasAddonFlags(void* self);
 extern "C" char BSConnectPoint_Connect(void* self);
 extern "C" void TESObjectREFR_AddAddonNodes(void* self);
 
-struct Cls {
+struct Mod {
     uint8_t unk00[0x14];
     uint32_t unk14;
     uint8_t unk18[0x38];
@@ -2785,7 +2785,7 @@ struct Stack {
     uint8_t unk1c;
 };
 
-extern "C" int BGSMod_Attachment_Mod_Attach3D_NiNode(Cls* self, void* a, void* b, void* c)
+extern "C" int BGSMod_Attachment_Mod_Attach3D_NiNode(Mod* self, void* a, void* b, void* c)
 {
     int result;
     if (BSFixedString_QLength(&self->unk18[0x38]) != 0) {
@@ -4108,10 +4108,10 @@ struct PointerArray
 	ArrayElement** end() { if (!m_size) return 0; return static_cast<ArrayElement**>(m_block.data) + m_size; }
 };
 
-struct ArrayOwner
+struct BGSListForm
 {
 	void* m_unk00;
-	void* m_unk08;
+	void* SourceFiles;
 	void* m_unk10;
 	void* m_unk18;
 	PointerArray m_elements;   // 20
@@ -4120,7 +4120,7 @@ struct ArrayOwner
 };
 
 // Offers every element to the visitor (BGSMod_Object_lambda_85304ea4_operator_call) in order, stopping at the first one it declines.
-void ArrayOwner::BGSListForm_ForEachInList_lambda_85304ea4(Visitor* a_visitor)
+void BGSListForm::BGSListForm_ForEachInList_lambda_85304ea4(Visitor* a_visitor)
 {
 	ArrayElement** it = m_elements.begin();
 	ArrayElement** last = m_elements.end();
@@ -4259,17 +4259,17 @@ struct BSScrapArray : BSScrapArrayAllocator, BSTArrayBase {
     const T& operator[](uint32_t i) const { return ((T*)pData)[i]; }
 };
 
-struct KeywordOwner {
+struct Mod {
     char unmodelled[0xb0];  // owner fields before its keyword array (type unknown)
     BGSTypedKeywordValueArray<4> Keywords;
 };
 
 // Closure of the BGSMod_Object.cpp lambda (captures by reference).
 struct KeywordChanceLambda {
-    KeywordOwner& rObject;
+    Mod& rObject;
     uint32_t& rChance;
     bool& rDone;
-    KeywordOwner*& rpOther;
+    Mod*& rpOther;
 
     void operator()(BGSKeyword* apKeyword, uint32_t auiChance) const {
         if (auiChance == 0) {
@@ -4363,18 +4363,18 @@ struct Object {
     uint32_t flags;
 };
 
-struct Owner {
+struct BGSObjectInstanceExtra {
     uint8_t pad[0x18];
-    Source* source;
+    Source* pValues;
 };
 
 extern Object* BGSObjectInstanceExtra_GetModFromID(uint32_t id);
 extern int BGSMod_Object_lambda_abce3312_operator_call(void* target, Object* object, uint8_t arg);
 
 // Visits each item of a packed table until a visitor stops it.
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_93c84ac3(Owner* self, Context** context)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_93c84ac3(BGSObjectInstanceExtra* self, Context** context)
 {
-    Source* source = self->source;
+    Source* source = self->pValues;
     if (!source)
         return;
     uint8_t* data = source->data;
@@ -6175,9 +6175,9 @@ OBJECT_TYPE GetObjectType(const ModObjectFactory*)
 
 // @f4 0x1402f6780
 namespace ns_BGSMod_Attachment_Mod_HasFilterKeyword {
-struct Object;
+struct Mod;
 
-struct Object
+struct Mod
 {
     uint8_t pad0[0xb0];
     unsigned char mb0; // +0xb0
@@ -6185,7 +6185,7 @@ struct Object
 
 void BGSTypedKeywordValueArray_4_HasKeyword(void*);
 
-void BGSMod_Attachment_Mod_HasFilterKeyword(Object* apArg1)
+void BGSMod_Attachment_Mod_HasFilterKeyword(Mod* apArg1)
 {
     BGSTypedKeywordValueArray_4_HasKeyword(&apArg1->mb0);
 }
@@ -6467,56 +6467,56 @@ void* BSTScatterTableEntry_QKey_TESObjectMISC(void* value)
 
 // @f4 0x1402f6f60
 namespace ns_BGSMod_Attachment_Mod_QLvlsPerTierScaledOffset {
-struct Record
+struct Mod
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
-    unsigned __int64 unk28;
+    unsigned __int64 strFullName;
     unsigned __int64 unk30;
     unsigned __int64 unk38;
     unsigned __int64 unk40;
     unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
+    unsigned __int64 cModel;
+    unsigned __int64 pTexturesA;
+    unsigned __int64 pMaterialsA;
+    unsigned __int64 pAddonsA;
     unsigned __int64 unk70;
-    unsigned __int64 unk78;
+    unsigned __int64 pSwapForm;
     unsigned __int64 unk80;
-    unsigned __int64 unk88;
+    unsigned __int64 pBuffer;
     unsigned __int64 unk90;
     unsigned __int64 unk98;
-    unsigned __int64 unka0;
+    unsigned __int64 AttachParents_pArray;
     unsigned __int64 unka8;
-    unsigned __int64 unkb0;
+    unsigned __int64 FilterKeywords_pArray;
     unsigned __int64 unkb8;
     unsigned int unkc0;
-    unsigned char value;
+    unsigned char cLvlsPerTierScaledOffset;
 };
 
-unsigned char BGSMod_Attachment_Mod_QLvlsPerTierScaledOffset(const Record* record)
+unsigned char BGSMod_Attachment_Mod_QLvlsPerTierScaledOffset(const Mod* record)
 {
-    return record->value;
+    return record->cLvlsPerTierScaledOffset;
 }
 }   // namespace ns_BGSMod_Attachment_Mod_QLvlsPerTierScaledOffset
 
 // @f4 0x1402f6f70
 namespace ns_BGSMod_Attachment_Mod_QMaxRank {
 // An object with a byte flag at offset 0xC3.
-struct Object {
+struct Mod {
     uint8_t unk000[0xC3];
-    bool unkC3;
+    bool cMaxRank;
 
     bool BGSMod_Attachment_Mod_QMaxRank();
 };
 
 // Returns the byte flag at 0xC3.
-bool Object::BGSMod_Attachment_Mod_QMaxRank()
+bool Mod::BGSMod_Attachment_Mod_QMaxRank()
 {
-    return unkC3;
+    return cMaxRank;
 }
 }   // namespace ns_BGSMod_Attachment_Mod_QMaxRank
 
@@ -6538,21 +6538,21 @@ Obj* BGSMod_Attachment_LoadDataT_100_QParent(Obj* self) { return (Obj*)(self + 0
 
 // @f4 0x1402f6fa0
 namespace ns_BSQueuedResourceCollectionBase_QParent {
-struct UnkObject {
+struct BSQueuedResourceCollectionBase {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* unk48;
+    void* spParent;
 };
 
-void* BSQueuedResourceCollectionBase_QParent(UnkObject* self) {
-    return self->unk48;
+void* BSQueuedResourceCollectionBase_QParent(BSQueuedResourceCollectionBase* self) {
+    return self->spParent;
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_QParent
 

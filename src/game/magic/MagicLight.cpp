@@ -19,7 +19,7 @@ struct HeldObject {
     uint32_t refCount; // +8
 };
 
-struct SourceObject {
+struct TESObjectREFR {
     void** vtable;
 };
 
@@ -32,7 +32,7 @@ static inline void ReleaseRef(HeldObject*& ref) {
     }
 }
 
-struct HolderRecord {
+struct MagicLight {
     void* field00;
     void* field08;
     HeldObject* first;   // +0x10
@@ -43,9 +43,9 @@ struct HolderRecord {
     uint8_t flag30;
 };
 
-extern void MagicLight_Init(HolderRecord* self, uint32_t id, void* target);
+extern void MagicLight_Init(MagicLight* self, uint32_t id, void* target);
 
-HolderRecord* MagicLight_ctor(HolderRecord* self, uint32_t id, SourceObject* source)
+MagicLight* MagicLight_ctor(MagicLight* self, uint32_t id, TESObjectREFR* source)
 {
     HeldObject** slots = &self->first;
     self->field00 = 0;
@@ -57,7 +57,7 @@ HolderRecord* MagicLight_ctor(HolderRecord* self, uint32_t id, SourceObject* sou
     self->scale = 1.0f;
     self->flag30 = 0;
     self->field28 = 0;
-    typedef void* (*GetTarget)(SourceObject*);
+    typedef void* (*GetTarget)(TESObjectREFR*);
     if (((GetTarget)source->vtable[0x460 / 8])(source))
         MagicLight_Init(self, id, ((GetTarget)source->vtable[0x460 / 8])(source));
     return self;
@@ -292,27 +292,27 @@ void MagicLight_dtor(MagicLight* apThis)
 
 // @f4 0x140c6a550
 namespace ns_MagicLight_Transfer_TESObjectREFR {
-struct Cls {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+struct MagicLight {
+    void* pParent;
+    void* pLightObject;
+    void* LightData_spLight;
 };
 
 
-extern "C" void MagicLight_Transfer_TESObjectREFR(Cls* self, void* arg)
+extern "C" void MagicLight_Transfer_TESObjectREFR(MagicLight* self, void* arg)
 {
     void** vtbl = *reinterpret_cast<void***>(arg);
     void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(arg);
     if (rax != nullptr) {
         void** vtbl2 = *reinterpret_cast<void***>(arg);
         void* rax2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x8c])(arg);
-        if (self->unk08 != nullptr) {
-            void* rcx = self->unk00;
+        if (self->pLightObject != nullptr) {
+            void* rcx = self->pParent;
             if (rcx != rax2) {
                 if (rax2 != nullptr) {
                     _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax2)->refCount);
                 }
-                self->unk00 = rax2;
+                self->pParent = rax2;
                 if (rcx != nullptr) {
                     if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rcx)->refCount) == 0) {
                         void** vtbl3 = *reinterpret_cast<void***>(rcx);
@@ -320,8 +320,8 @@ extern "C" void MagicLight_Transfer_TESObjectREFR(Cls* self, void* arg)
                     }
                 }
             }
-            void* rcx2 = self->unk00;
-            void* rdx = self->unk10;
+            void* rcx2 = self->pParent;
+            void* rdx = self->LightData_spLight;
             void** vtbl4 = *reinterpret_cast<void***>(rcx2);
             reinterpret_cast<void(*)(void*, void*, bool)>(vtbl4[0x3a])(rcx2, rdx, true);
         }
@@ -332,23 +332,23 @@ extern "C" void MagicLight_Transfer_TESObjectREFR(Cls* self, void* arg)
 // @f4 0x140c6a5d0
 namespace ns_MagicLight_Transfer_NiAVObject {
 
-struct Cls {
-    RefCounted* ptr;
-    void* unk08;
-    void* unk10;
+struct MagicLight {
+    RefCounted* pParent;
+    void* pLightObject;
+    void* LightData_spLight;
 };
 
-extern "C" void MagicLight_Transfer_NiAVObject(Cls* self, RefCounted* ptr)
+extern "C" void MagicLight_Transfer_NiAVObject(MagicLight* self, RefCounted* ptr)
 {
-    if (self->unk08 == nullptr) {
+    if (self->pLightObject == nullptr) {
         return;
     }
-    RefCounted* old = self->ptr;
+    RefCounted* old = self->pParent;
     if (old != ptr) {
         if (ptr != nullptr) {
             _InterlockedIncrement(&ptr->refCount);
         }
-        self->ptr = ptr;
+        self->pParent = ptr;
         if (old != nullptr) {
             if (_InterlockedDecrement(&old->refCount) == 0) {
                 void** vtbl = *reinterpret_cast<void***>(old);
@@ -356,8 +356,8 @@ extern "C" void MagicLight_Transfer_NiAVObject(Cls* self, RefCounted* ptr)
             }
         }
     }
-    RefCounted* p = self->ptr;
-    void* arg = self->unk10;
+    RefCounted* p = self->pParent;
+    void* arg = self->LightData_spLight;
     void** vtbl = *reinterpret_cast<void***>(p);
     reinterpret_cast<void(*)(RefCounted*, void*, bool)>(vtbl[0x3a])(p, arg, true);
 }

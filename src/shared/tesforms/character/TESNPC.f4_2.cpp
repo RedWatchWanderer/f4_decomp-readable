@@ -45,8 +45,8 @@ struct PlainArray : HeapObject, BSTArrayHeapAllocator, BSTArrayBase {
 
 void BGSCharacterTint_Entries_Clear(void* list);
 
-struct ClearedArray : PlainArray {
-    ~ClearedArray() { BGSCharacterTint_Entries_Clear(this); }
+struct Entries : PlainArray {
+    ~Entries() { BGSCharacterTint_Entries_Clear(this); }
 };
 
 struct Part1 {
@@ -102,41 +102,41 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
 void TESNPC_ClearHeadParts(void* npc);
 void TESNPC_ResetMorphSliderValues(void* npc);
 
-struct NPC_TESNPC_ClearData {
+struct TESNPC {
     char pad00[0x14];
-    uint32_t formID;            // +0x14
+    uint32_t iFormID;            // +0x14
     char pad18[0x70 - 0x18];
-    uint32_t flags;             // +0x70
+    uint32_t actorData_iActorBaseFlags;             // +0x70
     char pad74[0x248 - 0x74];
-    void* block248;             // +0x248
+    void* pHeadRelatedData;             // +0x248
     char pad250[0x290 - 0x250];
-    PlainArray* array290;       // +0x290
+    PlainArray* pSoundCreature;       // +0x290
     char pad298[0x2d8 - 0x298];
-    PlainArray* array2d8;       // +0x2d8
-    Block2* block2e0;           // +0x2e0
-    bool flag2e8;               // +0x2e8
+    PlainArray* pMorphRegionSliderValuesA;       // +0x2d8
+    Block2* pFacialBoneRegionSliderValues;           // +0x2e0
+    bool uiNumHeadParts;               // +0x2e8
     char pad2e9[0x2f0 - 0x2e9];
-    PlainArray* array2f0;       // +0x2f0
-    Block1* block2f8;           // +0x2f8
-    ClearedArray* array300;     // +0x300
+    PlainArray* pRelationshipA;       // +0x2f0
+    Block1* pMorphSliderValues;           // +0x2f8
+    Entries* pTintingData;     // +0x300
 };
 
-void TESNPC_ClearData(NPC_TESNPC_ClearData* npc)
+void TESNPC_ClearData(TESNPC* npc)
 {
-    void* block = npc->block248;
+    void* block = npc->pHeadRelatedData;
     if (block) {
         HeapObject::operator delete(block);
-        npc->block248 = 0;
+        npc->pHeadRelatedData = 0;
     }
     TESNPC_ClearHeadParts(npc);
-    npc->flag2e8 = false;
-    if ((bool)((npc->flags >> 8) & 1)) {
-        delete npc->array290;
-        npc->array290 = 0;
+    npc->uiNumHeadParts = false;
+    if ((bool)((npc->actorData_iActorBaseFlags >> 8) & 1)) {
+        delete npc->pSoundCreature;
+        npc->pSoundCreature = 0;
     }
 
     {
-        uint32_t key = npc->formID;
+        uint32_t key = npc->iFormID;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
         ScatterTable<FormIDEntry>& table = AltActivateTextMap_2;
@@ -170,19 +170,19 @@ void TESNPC_ClearData(NPC_TESNPC_ClearData* npc)
     done1:;
     }
 
-    PlainArray* a = npc->array2f0;
+    PlainArray* a = npc->pRelationshipA;
     if (a) {
         delete a;
-        npc->array2f0 = 0;
+        npc->pRelationshipA = 0;
     }
-    delete npc->array300;
-    npc->array300 = 0;
-    delete npc->block2f8;
-    npc->block2f8 = 0;
-    delete npc->array2d8;
-    npc->array2d8 = 0;
-    delete npc->block2e0;
-    npc->block2e0 = 0;
+    delete npc->pTintingData;
+    npc->pTintingData = 0;
+    delete npc->pMorphSliderValues;
+    npc->pMorphSliderValues = 0;
+    delete npc->pMorphRegionSliderValuesA;
+    npc->pMorphRegionSliderValuesA = 0;
+    delete npc->pFacialBoneRegionSliderValues;
+    npc->pFacialBoneRegionSliderValues = 0;
     TESNPC_ResetMorphSliderValues(npc);
 
     {
@@ -284,11 +284,11 @@ public:
 
 void CopyCharacterTints(BSTArray<BGSCharacterTint::Entry*>* dst, BSTArray<BGSCharacterTint::Entry*>* src);
 
-struct Block24 : HeapObject {
+struct HeadRelatedData : HeapObject {
     uint64_t a;
     uint64_t b;
     uint64_t c;
-    Block24() : a(0), b(0), c(0) {}
+    HeadRelatedData() : a(0), b(0), c(0) {}
 };
 
 struct ListEntry {
@@ -368,79 +368,79 @@ void BSTHashMapBase_CopyTo_BGSCharacterMorph(Block2* src, Block2* dst);
 
 extern char* pPlayer_2;
 
-struct NPC_TESNPC_CopyHeadData {
+struct TESNPC {
     char pad00[0x248];
-    Block24* block248;          // +0x248
+    HeadRelatedData* pHeadRelatedData;          // +0x248
     char pad250[0x270 - 0x250];
-    NPC_TESNPC_CopyHeadData* source;  // +0x270
+    TESNPC* pFaceNPC;  // +0x270
     char pad278[0x2d0 - 0x278];
-    Pointer8* list2d0;          // +0x2d0
-    void* array2d8;             // +0x2d8
-    Block2* block2e0;           // +0x2e0
-    uint8_t count2e8;           // +0x2e8
-    uint8_t pad2e9;
-    uint8_t byte2ea;            // +0x2ea
-    uint8_t byte2eb;            // +0x2eb
-    uint8_t byte2ec;            // +0x2ec
-    uint8_t byte2ed;            // +0x2ed
+    Pointer8* pHeadPartsA;          // +0x2d0
+    void* pMorphRegionSliderValuesA;             // +0x2d8
+    Block2* pFacialBoneRegionSliderValues;           // +0x2e0
+    uint8_t uiNumHeadParts;           // +0x2e8
+    uint8_t ucSoundLevel;
+    uint8_t uiBodyTintColorR;            // +0x2ea
+    uint8_t uiBodyTintColorG;            // +0x2eb
+    uint8_t uiBodyTintColorB;            // +0x2ec
+    uint8_t uiBodyTintColorA;            // +0x2ed
     char pad2ee[0x2f8 - 0x2ee];
-    Block1* block2f8;           // +0x2f8
-    BSTArray<BGSCharacterTint::Entry*>* tints;  // +0x300
+    Block1* pMorphSliderValues;           // +0x2f8
+    BSTArray<BGSCharacterTint::Entry*>* pTintingData;  // +0x300
 };
 
-void TESNPC_CopyHeadData(NPC_TESNPC_CopyHeadData* npc, NPC_TESNPC_CopyHeadData* other, bool setSource)
+void TESNPC_CopyHeadData(TESNPC* npc, TESNPC* other, bool setSource)
 {
     TESNPC_ClearHeadParts(npc);
 
-    Block24* src = other->block248;
+    HeadRelatedData* src = other->pHeadRelatedData;
     if (src && (src->a || src->b || src->c)) {
-        if (!npc->block248)
-            npc->block248 = new Block24;
-        *npc->block248 = *other->block248;
+        if (!npc->pHeadRelatedData)
+            npc->pHeadRelatedData = new HeadRelatedData;
+        *npc->pHeadRelatedData = *other->pHeadRelatedData;
     } else {
-        Block24* block = npc->block248;
+        HeadRelatedData* block = npc->pHeadRelatedData;
         if (block) {
             delete block;
-            npc->block248 = 0;
+            npc->pHeadRelatedData = 0;
         }
     }
 
-    npc->byte2ea = other->byte2ea;
-    npc->byte2eb = other->byte2eb;
-    npc->byte2ec = other->byte2ec;
-    npc->byte2ed = other->byte2ed;
-    npc->count2e8 = other->count2e8;
-    if (npc->count2e8) {
-        npc->list2d0 = new Pointer8[npc->count2e8];
-        for (uint32_t i = 0; i < npc->count2e8; ++i)
-            npc->list2d0[i] = other->list2d0[i];
+    npc->uiBodyTintColorR = other->uiBodyTintColorR;
+    npc->uiBodyTintColorG = other->uiBodyTintColorG;
+    npc->uiBodyTintColorB = other->uiBodyTintColorB;
+    npc->uiBodyTintColorA = other->uiBodyTintColorA;
+    npc->uiNumHeadParts = other->uiNumHeadParts;
+    if (npc->uiNumHeadParts) {
+        npc->pHeadPartsA = new Pointer8[npc->uiNumHeadParts];
+        for (uint32_t i = 0; i < npc->uiNumHeadParts; ++i)
+            npc->pHeadPartsA[i] = other->pHeadPartsA[i];
     }
 
-    if (other->block2f8) {
-        if (!npc->block2f8)
-            npc->block2f8 = new Block1;
-        BSTHashMapBase_CopyTo_float(other->block2f8, npc->block2f8);
+    if (other->pMorphSliderValues) {
+        if (!npc->pMorphSliderValues)
+            npc->pMorphSliderValues = new Block1;
+        BSTHashMapBase_CopyTo_float(other->pMorphSliderValues, npc->pMorphSliderValues);
     } else {
-        Block1* block = npc->block2f8;
+        Block1* block = npc->pMorphSliderValues;
         if (block) {
             delete block;
-            npc->block2f8 = 0;
+            npc->pMorphSliderValues = 0;
         }
     }
 
-    if (other->tints) {
-        if (!npc->tints)
-            npc->tints = new BSTArray<BGSCharacterTint::Entry*>;
-        CopyCharacterTints(npc->tints, other->tints);
+    if (other->pTintingData) {
+        if (!npc->pTintingData)
+            npc->pTintingData = new BSTArray<BGSCharacterTint::Entry*>;
+        CopyCharacterTints(npc->pTintingData, other->pTintingData);
     } else {
-        delete npc->tints;
-        npc->tints = 0;
+        delete npc->pTintingData;
+        npc->pTintingData = 0;
     }
 
-    if (other->block2e0) {
-        Block2* block = npc->block2e0;
+    if (other->pFacialBoneRegionSliderValues) {
+        Block2* block = npc->pFacialBoneRegionSliderValues;
         if (!block)
-            npc->block2e0 = new Block2;
+            npc->pFacialBoneRegionSliderValues = new Block2;
         else {
             ListEntry* entry = block->entries;
             if (entry) {
@@ -459,16 +459,16 @@ void TESNPC_CopyHeadData(NPC_TESNPC_CopyHeadData* npc, NPC_TESNPC_CopyHeadData* 
             block->free = block->capacity;
             block->good = block->capacity;
         }
-        BSTHashMapBase_CopyTo_BGSCharacterMorph(other->block2e0, npc->block2e0);
+        BSTHashMapBase_CopyTo_BGSCharacterMorph(other->pFacialBoneRegionSliderValues, npc->pFacialBoneRegionSliderValues);
     } else {
-        delete npc->block2e0;
-        npc->block2e0 = 0;
+        delete npc->pFacialBoneRegionSliderValues;
+        npc->pFacialBoneRegionSliderValues = 0;
     }
 
     if (setSource) {
         char* player = pPlayer_2;
-        if (!player || npc != *(NPC_TESNPC_CopyHeadData**)(player + 0xe0))
-            npc->source = other;
+        if (!player || npc != *(TESNPC**)(player + 0xe0))
+            npc->pFaceNPC = other;
     }
 }
 }   // namespace ns_TESNPC_CopyHeadData

@@ -12,26 +12,26 @@
 
 // @f4 0x141f63330
 namespace ns_hkSkinnedRefMeshShape_ctor_short {
-struct Ref { virtual void Delete(unsigned);virtual void slot1();virtual void slot2();virtual void Release();
+struct hkSkinnedMeshShape { virtual void Delete(unsigned);virtual void slot1();virtual void slot2();virtual void Release();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
  void Add(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old+1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);}}
  void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}
 };
 
 extern void* hkSkinnedRefMeshShape_vftable[];extern char hkContainerHeapAllocator_s_alloc[];
-struct Vector{__m128 value;};
-struct Bones{short* data;int size,capacity;void Init(){data=0;size=0;capacity=0x80000000;}void hkArrayBase_short_append(void*,const short*,int);};struct Vectors{Vector* data;int size,capacity;void Init(){data=0;size=0;capacity=0x80000000;}};struct Name{const char* text;void hkStringPtr_ctor_char(const char*);};void hkArrayUtil_reserve(int*,void*,void*,int,int);
-struct Object{void** vtable;unsigned refs,unk0c;Ref* skin;Bones bones;Vectors transforms;Name name;Object* hkSkinnedRefMeshShape_ctor_short(Ref*,const short*,const Vector*,int);};
+struct hkQTransformf{__m128 value;};
+struct Bones{short* data;int size,capacity;void Init(){data=0;size=0;capacity=0x80000000;}void hkArrayBase_short_append(void*,const short*,int);};struct Vectors{hkQTransformf* data;int size,capacity;void Init(){data=0;size=0;capacity=0x80000000;}};struct Name{const char* text;void hkStringPtr_ctor_char(const char*);};void hkArrayUtil_reserve(int*,void*,void*,int,int);
+struct hkSkinnedRefMeshShape{void** vtable;unsigned refs,unk0c;hkSkinnedMeshShape* skin;Bones bones;Vectors transforms;Name name;hkSkinnedRefMeshShape* hkSkinnedRefMeshShape_ctor_short(hkSkinnedMeshShape*,const short*,const hkQTransformf*,int);};
 // src: PC_PDB_2019 0x141f63330
-Object* Object::hkSkinnedRefMeshShape_ctor_short(Ref* full,const short* boneIds,const Vector* values,int count){refs=0xffff0001;vtable=hkSkinnedRefMeshShape_vftable;if(full)full->Add();skin=full;bones.Init();transforms.Init();name.hkStringPtr_ctor_char(0);bones.hkArrayBase_short_append(hkContainerHeapAllocator_s_alloc,boneIds,count);int added=count*2;int old=transforms.size;int next=old+added;int cap=transforms.capacity&0x3fffffff;if(cap<next){int twice=cap*2;int requested=next<twice?twice:next;int status;hkArrayUtil_reserve(&status,hkContainerHeapAllocator_s_alloc,&transforms,requested,16);}transforms.size+=added;Vector* dst=transforms.data+old;if(added>0){size_t remaining=(unsigned)added;do{Vector* item=dst++;item->value=values++->value;}while(--remaining);}return this;}
+hkSkinnedRefMeshShape* hkSkinnedRefMeshShape::hkSkinnedRefMeshShape_ctor_short(hkSkinnedMeshShape* full,const short* boneIds,const hkQTransformf* values,int count){refs=0xffff0001;vtable=hkSkinnedRefMeshShape_vftable;if(full)full->Add();skin=full;bones.Init();transforms.Init();name.hkStringPtr_ctor_char(0);bones.hkArrayBase_short_append(hkContainerHeapAllocator_s_alloc,boneIds,count);int added=count*2;int old=transforms.size;int next=old+added;int cap=transforms.capacity&0x3fffffff;if(cap<next){int twice=cap*2;int requested=next<twice?twice:next;int status;hkArrayUtil_reserve(&status,hkContainerHeapAllocator_s_alloc,&transforms,requested,16);}transforms.size+=added;hkQTransformf* dst=transforms.data+old;if(added>0){size_t remaining=(unsigned)added;do{hkQTransformf* item=dst++;item->value=values++->value;}while(--remaining);}return this;}
 }   // namespace ns_hkSkinnedRefMeshShape_ctor_short
 
 // @f4 0x141f63480
 namespace ns_hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape {
 struct Tag {};
-struct Object;
+struct hkSkinnedRefMeshShape;
 
-struct Object
+struct hkSkinnedRefMeshShape
 {
     void* m0; // +0x0
     unsigned int m8; // +0x8
@@ -64,7 +64,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape(Object* apArg1, void* apArg2, Tag)
+void* hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape(hkSkinnedRefMeshShape* apArg1, void* apArg2, Tag)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkSkinnedRefMeshShape_vftable;
@@ -86,21 +86,21 @@ void* hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape(Object* apArg1, void* apArg2
 
 // @f4 0x141f63510
 namespace ns_hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag {
-struct Member38
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct hkSkinnedRefMeshShape
 {
 	void** pVtable;
 	char pad08[0x30];
-	Member38 k38;
+	hkStringPtr k38;
 };
 extern void* hkSkinnedRefMeshShape_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-Object* hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(Object* apThis)
+hkSkinnedRefMeshShape* hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(hkSkinnedRefMeshShape* apThis)
 {
 	apThis->pVtable = hkSkinnedRefMeshShape_vftable;
 	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->k38);
@@ -159,9 +159,9 @@ uintptr_t hkSkinnedRefMeshShape::getName() const
 
 // @f4 0x141f63920
 namespace ns_hkSkinnedRefMeshShape_setName {
-struct Object;
+struct hkSkinnedRefMeshShape;
 
-struct Object
+struct hkSkinnedRefMeshShape
 {
     uint8_t pad0[0x38];
     unsigned char m38; // +0x38
@@ -169,7 +169,7 @@ struct Object
 
 void hkStringPtr_operator_assign_char(void*);
 
-void hkSkinnedRefMeshShape_setName(Object* apArg1)
+void hkSkinnedRefMeshShape_setName(hkSkinnedRefMeshShape* apArg1)
 {
     hkStringPtr_operator_assign_char(&apArg1->m38);
 }

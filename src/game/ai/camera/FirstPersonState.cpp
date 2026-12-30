@@ -142,7 +142,7 @@ struct Point3
     }
 };
 
-struct Player
+struct PlayerCharacter
 {
     uint8_t referenceState[0xd0];
     Point3 position;
@@ -150,13 +150,13 @@ struct Player
 
 struct CameraEffects;
 extern CameraEffects* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern Player* pPlayer_2;
+extern PlayerCharacter* pPlayer_2;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 void PlayerCamera_RestoreCollidedActorFade(CameraEffects* effects);
-void PlayerCharacter_Show1stPerson(Player* player, bool enabled);
+void PlayerCharacter_Show1stPerson(PlayerCharacter* player, bool enabled);
 
 struct FreeCameraState
 {
@@ -185,19 +185,19 @@ void FreeCameraState::FirstPersonState_Begin()
 
 // @f4 0x141243200
 namespace ns_FirstPersonState_End {
-struct Object;
+struct FirstPersonState;
 
-struct Object
+struct FirstPersonState
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
+	unsigned __int64 rCamera;
 };
 
 void PlayerCamera_SetFOVAdjust(unsigned __int64, float, float);
 
-void FirstPersonState_End(Object* apThis)
+void FirstPersonState_End(FirstPersonState* apThis)
 {
-	PlayerCamera_SetFOVAdjust(apThis->u18, 0.0f, 0.0f);
+	PlayerCamera_SetFOVAdjust(apThis->rCamera, 0.0f, 0.0f);
 }
 }   // namespace ns_FirstPersonState_End
 
@@ -286,13 +286,13 @@ struct NiPoint3 {
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
 // A scene graph object; only its world position is used here.  src: modding community (NiAVObject's world transform)
-struct LocalNiAVObject {
+struct NiAVObject {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -307,7 +307,7 @@ struct LocalNiAVObject {
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
-    NiPoint3 worldTranslate;  // A0
+    NiPoint3 m_kWorld_m_Translate;  // A0
 };
 
 // The first-person camera state.  src: RTTI
@@ -326,13 +326,13 @@ public:
     uint64_t              unk38;         // 38
     uint64_t              unk40;         // 40
     uint64_t              unk48;         // 48
-    LocalNiAVObject* cameraNode;    // 50
+    NiAVObject* cameraNode;    // 50
 };
 
 void FirstPersonState::GetTranslation(NiPoint3& a_translation) const
 {
     if (cameraNode) {
-        a_translation = cameraNode->worldTranslate;
+        a_translation = cameraNode->m_kWorld_m_Translate;
         NiPoint3 offset;
         GetGeometryOffset(offset);
         a_translation -= offset;
@@ -528,11 +528,11 @@ void FirstPersonState_Clear3D(Record* self)
 
 // @f4 0x141243e00
 namespace ns_FirstPersonState_ShouldHandleEvent {
-struct Object;
+struct InputEvent;
 struct Object2;
 struct Object3;
 
-struct Object
+struct InputEvent
 {
     virtual void vf0();
     virtual void vf1();
@@ -558,7 +558,7 @@ void* BSFixedString_ctor_char(void*, const char*);
 void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QTogglePOV_TogglePOVStr();
 
-bool FirstPersonState_ShouldHandleEvent(void* apArg1, Object* apArg2)
+bool FirstPersonState_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
 {
     unsigned char result = PlayerControls_QAllowChangePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls, apArg2);
     if (result != 0)

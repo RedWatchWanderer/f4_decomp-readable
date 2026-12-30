@@ -79,7 +79,7 @@ Object::Object(void* owner, void* first, void* second, void* third, float value,
 
 // @f4 0x142557d20
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_operator_call {
-struct Position
+struct NiPoint3
 {
     float x, y, z;
 };
@@ -101,7 +101,7 @@ struct Element
     uint32_t pad0c;
     uint32_t count;             // 0x10
     uint32_t pad14;
-    Position pos;     // 0x18
+    NiPoint3 pos;     // 0x18
 };
 
 typedef Element Request;
@@ -123,11 +123,11 @@ public:
     bool PathSmootherAddNodeForLargeZDeltaFunctor_operator_call(const Request* request);
 };
 
-void BSNavmesh_ComputeTriangleZForLocation(void* target, uint16_t id, const Position* pos, float* z);
+void BSNavmesh_ComputeTriangleZForLocation(void* target, uint16_t id, const NiPoint3* pos, float* z);
 
 bool ScrapArray::PathSmootherAddNodeForLargeZDeltaFunctor_operator_call(const Request* request)
 {
-    const Position* pp = &request->pos;
+    const NiPoint3* pp = &request->pos;
     Element element(request->target, request->id, request->count, pp->x, pp->y, pp->z);
     BSNavmesh_ComputeTriangleZForLocation(element.target, element.id, pp, &element.pos.z);
     uint32_t cap = capacity;

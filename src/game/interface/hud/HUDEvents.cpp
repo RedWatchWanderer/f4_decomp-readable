@@ -35,29 +35,29 @@ extern "C" Cls* ShowHUDMessageEvent_ctor_char(Cls* self, const char* a, const ch
 // @f4 0x140a2df60
 namespace ns_ThrottleMessageData_ctor_BSFixedString {
 // src: modding community (BSFixedString: one pooled string handle).
-struct PooledStringHandle {
-    void* handle;  // 00
+struct BSFixedString {
+    void* pData;  // 00
 };
 
-void BSFixedString_ctor_2(PooledStringHandle* string, const char* text);  // BSFixedString's constructor from text
+void BSFixedString_ctor_2(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
 extern uint32_t uHUDMessageThrottleTimeMS_uValue_str;  // the current tick count, in milliseconds
 
 // src: reasoned name. A named timer: its name, two times in seconds and a started flag.
-struct NamedTimer {
-    PooledStringHandle name;  // 00
-    float start;              // 08
-    float last;               // 0C
-    bool started;             // 10
+struct ThrottleMessageData {
+    BSFixedString MessageText;  // 00
+    float ThrottleTimer_TimeRemaining;              // 08
+    float ThrottleTimer_CountdownDuration;               // 0C
+    bool ThrottleTimer_IsActive;             // 10
 };
 
 // src: reasoned name. Names the timer and starts it at the current time.
-NamedTimer* ThrottleMessageData_ctor_BSFixedString(NamedTimer* timer, const char* name)
+ThrottleMessageData* ThrottleMessageData_ctor_BSFixedString(ThrottleMessageData* timer, const char* name)
 {
-    BSFixedString_ctor_2(&timer->name, name);
+    BSFixedString_ctor_2(&timer->MessageText, name);
     float now = (float)(uint64_t)uHUDMessageThrottleTimeMS_uValue_str * 0.001f;
-    timer->started = true;
-    timer->start = now;
-    timer->last = now;
+    timer->ThrottleTimer_IsActive = true;
+    timer->ThrottleTimer_TimeRemaining = now;
+    timer->ThrottleTimer_CountdownDuration = now;
     return timer;
 }
 }   // namespace ns_ThrottleMessageData_ctor_BSFixedString
@@ -65,11 +65,11 @@ NamedTimer* ThrottleMessageData_ctor_BSFixedString(NamedTimer* timer, const char
 // @f4 0x140a2dfb0
 namespace ns_ThrottleMessageData_ctor_uint {
 // src: reasoned name. A name with a pair of equal floats and a flag.
-struct NamedScale {
-    void* name;     // 00
-    float first;    // 08
-    float second;   // 0C
-    bool present;   // 10
+struct ThrottleMessageData {
+    void* MessageText;     // 00
+    float ThrottleTimer_TimeRemaining;    // 08
+    float ThrottleTimer_CountdownDuration;   // 0C
+    bool ThrottleTimer_IsActive;   // 10
 };
 
 extern float real_3a83126f;  // the scale per unit
@@ -78,13 +78,13 @@ void BSFixedString_ctor_2(void* name, const void* source);  // builds the name
 
 // src: reasoned name (a constructor, written out). Builds the name, scales the count into both floats and marks
 // the value present; returns the object.
-NamedScale* ThrottleMessageData_ctor_uint(NamedScale* object, const void* source, uint32_t count)
+ThrottleMessageData* ThrottleMessageData_ctor_uint(ThrottleMessageData* object, const void* source, uint32_t count)
 {
-    BSFixedString_ctor_2(&object->name, source);
-    object->present = true;
+    BSFixedString_ctor_2(&object->MessageText, source);
+    object->ThrottleTimer_IsActive = true;
     float scaled = static_cast<float>(count) * real_3a83126f;
-    object->first = scaled;
-    object->second = scaled;
+    object->ThrottleTimer_TimeRemaining = scaled;
+    object->ThrottleTimer_CountdownDuration = scaled;
     return object;
 }
 }   // namespace ns_ThrottleMessageData_ctor_uint

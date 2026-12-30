@@ -28,7 +28,7 @@ struct StoredArray
 };
 
 // The owner of the array.  src: reasoned name
-struct ArrayOwner
+struct Array
 {
     char pad0[0x18];
     StoredArray m_array;  // +0x18
@@ -44,7 +44,7 @@ void BSTArrayBase_dtor(BSTArrayBase* aBase);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* aAllocator);
 
 // Destroys the array and its elements.  src: reasoned name
-void BSScript_Array_dtor(ArrayOwner* self)
+void BSScript_Array_dtor(Array* self)
 {
     StoredArray* array = &self->m_array;
     if (array->m_allocator.data)
@@ -647,7 +647,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -720,7 +720,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_abf18b61(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_abf18b61(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -741,7 +741,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -814,7 +814,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_b13012d6(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_b13012d6(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -907,18 +907,18 @@ void BSTArray_BSScript_Variable_BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator
 // @f4 0x142719470
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -932,18 +932,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_dtor()
 // @f4 0x142719490
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -1138,7 +1138,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMs
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct IVMSaveLoadInterface;
 struct Object5;
 struct Object6;
 
@@ -1156,12 +1156,12 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    IVMSaveLoadInterface* m0; // +0x0
     Object5* m8; // +0x8
     Object6* m10; // +0x10
 };
 
-struct Object4
+struct IVMSaveLoadInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -1231,7 +1231,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_GetErrorMs
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct IVMSaveLoadInterface;
 struct Object5;
 
 struct Object
@@ -1248,12 +1248,12 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    IVMSaveLoadInterface* m0; // +0x0
     void* m8; // +0x8
     Object5* m10; // +0x10
 };
 
-struct Object4
+struct IVMSaveLoadInterface
 {
     virtual void vf0();
     virtual void vf1();

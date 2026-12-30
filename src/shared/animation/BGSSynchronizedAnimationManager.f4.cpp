@@ -1419,7 +1419,7 @@ struct ExtraArray
     uint32_t unk14;
 };
 
-class LoadedRefList
+class BGSSynchronizedAnimationInstance
 {
 public:
     void BGSSynchronizedAnimationInstance_LoadGame(void* a_stream);
@@ -1432,8 +1432,8 @@ public:
     uint64_t unk08;
     EntryArray entries;
     ExtraArray extra;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t CharacterALock;
+    uint64_t pLeadCharacter;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
@@ -1442,16 +1442,16 @@ public:
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    uint32_t unk90;
-    uint32_t unk94;
-    uint32_t unk98;
+    uint32_t fSceneLocalTimeOffset;
+    uint32_t fTotalSyncTime;
+    uint32_t uiFramesSinceProcessed;
     uint32_t savedCount;
     uint32_t loadedCount;
 };
 
-void LoadedRefList::BGSSynchronizedAnimationInstance_LoadGame(void* a_stream)
+void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_LoadGame(void* a_stream)
 {
-    BGSLoadGameBuffer_LoadDataEndian(a_stream, &unk90, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(a_stream, &fSceneLocalTimeOffset, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(a_stream, &loadedCount, 4, 4);
     entries.BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(true);
     extra.Clear();
@@ -3999,7 +3999,7 @@ public:
 };
 
 // The object the instance's lead pointer refers to: only its reference handle (+0x108) is known.
-struct SyncAnimLead
+struct CharacterData
 {
 	char pad00[0x108];
 	BSPointerHandle<TESObjectREFR> hRef;   // 0x108
@@ -4015,7 +4015,7 @@ public:
 	}
 
 	char pad00[0x48];
-	SyncAnimLead* pLead;   // 0x48
+	CharacterData* pLead;   // 0x48
 };
 
 struct AnimationDataSetupEvent;

@@ -14626,9 +14626,9 @@ void BGSProcedureRangeCreator::BSWin32TaskletManager_DestroyTaskGroupData(BGSPro
 namespace ns_BSWin32TaskletManager_QueueTaskData {
 // src: FNV BSConsoleFileCache priority-bucket insertion; target uses semaphore without extra counter increment.
 struct Inner{unsigned field0;unsigned field4;unsigned field8;unsigned fieldc;unsigned field10;unsigned field14;unsigned field18;unsigned field1c;unsigned field20;unsigned field24;unsigned field28;unsigned field2c;unsigned field30;unsigned field34;unsigned field38;unsigned field3c;unsigned field40;unsigned priority;};
-struct Item{void* field0;unsigned char state;Inner* inner;void* field18;Item* next;};
-struct Queue{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;CRITICAL_SECTION lock;Item* heads[64];Item** tails[64];HANDLE semaphore;bool BSWin32TaskletManager_QueueTaskData(Item*);};
-bool Queue::BSWin32TaskletManager_QueueTaskData(Item* item){Inner* initial=item->inner;bool result;if(initial){EnterCriticalSection(&lock);Inner* inner=item->inner;unsigned index=inner->priority;if(index>=64)index=63;if(!heads[index])tails[index]=&heads[index];*tails[index]=item;tails[index]=&item->next;item->next=0;item->state=0;LeaveCriticalSection(&lock);ReleaseSemaphore(semaphore,1,0);result=true;}else result=false;return result;}
+struct BSWin32TaskletData{void* field0;unsigned char state;Inner* inner;void* field18;BSWin32TaskletData* next;};
+struct BSWin32TaskletManager{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;CRITICAL_SECTION lock;BSWin32TaskletData* heads[64];BSWin32TaskletData** tails[64];HANDLE semaphore;bool BSWin32TaskletManager_QueueTaskData(BSWin32TaskletData*);};
+bool BSWin32TaskletManager::BSWin32TaskletManager_QueueTaskData(BSWin32TaskletData* item){Inner* initial=item->inner;bool result;if(initial){EnterCriticalSection(&lock);Inner* inner=item->inner;unsigned index=inner->priority;if(index>=64)index=63;if(!heads[index])tails[index]=&heads[index];*tails[index]=item;tails[index]=&item->next;item->next=0;item->state=0;LeaveCriticalSection(&lock);ReleaseSemaphore(semaphore,1,0);result=true;}else result=false;return result;}
 }   // namespace ns_BSWin32TaskletManager_QueueTaskData
 
 // @f4 0x141b6c1d0
@@ -14763,16 +14763,16 @@ void BSWin32TaskletManager::ProcessQueue()
 namespace ns_BSWin32TaskletManager_ResumeTaskletThreads {
 extern "C" __declspec(dllimport) unsigned long __stdcall ResumeThread(void* thread);
 
-struct Manager {
+struct BSWin32TaskletManager {
     char unk00[0x2c];
-    unsigned int count;   // 2c
+    unsigned int uiNumThreadsCreated;   // 2c
     void* threads[1];     // 30
 };
 
 // src: Windows import (ResumeThread); resumes every worker thread. Name unknown.
-void BSWin32TaskletManager_ResumeTaskletThreads(Manager* manager)
+void BSWin32TaskletManager_ResumeTaskletThreads(BSWin32TaskletManager* manager)
 {
-    for (unsigned int i = 0; i < manager->count; ++i) {
+    for (unsigned int i = 0; i < manager->uiNumThreadsCreated; ++i) {
         ResumeThread(manager->threads[i]);
     }
 }
@@ -14784,20 +14784,20 @@ extern "C" __declspec(dllimport) unsigned long __stdcall ResumeThread(void*);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
 extern "C" __declspec(dllimport) __declspec(noreturn) void __stdcall ExitThread(unsigned long);
 
-struct ThreadStarter {
+struct BSWin32TaskletManager {
     char pad0[0x10];
-    void* startEvent;           // 0x10
+    void* InstanceSema_hSemaphore;           // 0x10
     volatile long pending;      // 0x18
     char pad1[0x2c - 0x1c];
-    uint32_t count;             // 0x2c
+    uint32_t uiNumThreadsCreated;             // 0x2c
     void* threads[1];           // 0x30
 };
 
-void BSWin32TaskletManager_ThreadInitProc(ThreadStarter* self)
+void BSWin32TaskletManager_ThreadInitProc(BSWin32TaskletManager* self)
 {
-    if (WaitForSingleObject(self->startEvent, 0xffffffff) == 0)
+    if (WaitForSingleObject(self->InstanceSema_hSemaphore, 0xffffffff) == 0)
         _InterlockedDecrement(&self->pending);
-    for (uint32_t i = 0; i < self->count; ++i)
+    for (uint32_t i = 0; i < self->uiNumThreadsCreated; ++i)
         ResumeThread(self->threads[i]);
     ExitThread(0);
 }
@@ -14908,15 +14908,15 @@ void* ScalarDeletingDestructor(BSTaskletManager* object, unsigned int flags)
 
 // @f4 0x141b6c520
 namespace ns_BSWin32TaskletManager_scalar_deleting_dtor {
-struct Object;
+struct BSWin32TaskletManager;
 
-struct Object
+struct BSWin32TaskletManager
 {
     void* m0; // +0x0
     uint8_t pad8[0x78];
     unsigned char m80; // +0x80
     uint8_t pad81[0x427];
-    void* m4a8; // +0x4a8
+    void* StartSemaphore; // +0x4a8
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -14928,10 +14928,10 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTaskletManager_dtor(void*);
 
-void* BSWin32TaskletManager_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSWin32TaskletManager_scalar_deleting_dtor(BSWin32TaskletManager* apArg1, int apArg2)
 {
     apArg1->m0 = BSWin32TaskletManager_vftable;
-    CloseHandle(apArg1->m4a8);
+    CloseHandle(apArg1->StartSemaphore);
     DeleteCriticalSection(&apArg1->m80);
     BSTaskletManager_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -14955,15 +14955,15 @@ void Completion::BSWin32TaskletGroupData_SignalTaskCompletion(){EnterCriticalSec
 namespace ns_BSCountedSemaphore_Wait {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 
-struct Semaphore {
-    void* handle;             // 00
+struct BSCountedSemaphore {
+    void* hSemaphore;             // 00
     volatile long count;      // 08
 };
 
 // src: Windows import (WaitForSingleObject, INFINITE); takes one unit of the semaphore and counts it. Name unknown.
-void BSCountedSemaphore_Wait(Semaphore* semaphore)
+void BSCountedSemaphore_Wait(BSCountedSemaphore* semaphore)
 {
-    if (WaitForSingleObject(semaphore->handle, 0xffffffff) == 0) {
+    if (WaitForSingleObject(semaphore->hSemaphore, 0xffffffff) == 0) {
         _InterlockedDecrement(&semaphore->count);
     }
 }

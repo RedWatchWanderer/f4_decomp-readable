@@ -161,9 +161,9 @@ struct HandlerListB
     void* list;          // 108
 };
 
-struct Registry;
+struct LoadedSetForHighActorWithFlightDescription;
 
-extern Registry* BSTSingletonExplicit_pInstanceS_LoadedSetForHighActorWithFlightDescription;
+extern LoadedSetForHighActorWithFlightDescription* BSTSingletonExplicit_pInstanceS_LoadedSetForHighActorWithFlightDescription;
 
 // The base that makes a registry reachable as the global instance.
 template <class T>
@@ -171,7 +171,7 @@ struct Singleton
 {
 };
 
-struct Registry : HandlerListA, HandlerListB, Singleton<Registry>
+struct LoadedSetForHighActorWithFlightDescription : HandlerListA, HandlerListB, Singleton<LoadedSetForHighActorWithFlightDescription>
 {
 };
 
@@ -212,14 +212,14 @@ Handler* MovementTweenerAgentTargetPosAndVel_QClassAgentType();
 Handler* MovementHandlerAgentStorePlannerOutput_QClassAgentType();
 Handler* MovementHandlerAgentStandard_QClassAgentType();
 
-Registry* LoadedSetForHighActorWithFlightDescription_ctor(Registry* registry)
+LoadedSetForHighActorWithFlightDescription* LoadedSetForHighActorWithFlightDescription_ctor(LoadedSetForHighActorWithFlightDescription* registry)
 {
     registry->HandlerListA::flags = 0x80000000;
     BSTArrayBase_ctor(&registry->HandlerListA::list);
     registry->HandlerListB::flags = 0x80000000;
     BSTArrayBase_ctor(&registry->HandlerListB::list);
-    Singleton<Registry>& singleton = *registry;
-    BSTSingletonExplicit_pInstanceS_LoadedSetForHighActorWithFlightDescription = static_cast<Registry*>(&singleton);
+    Singleton<LoadedSetForHighActorWithFlightDescription>& singleton = *registry;
+    BSTSingletonExplicit_pInstanceS_LoadedSetForHighActorWithFlightDescription = static_cast<LoadedSetForHighActorWithFlightDescription*>(&singleton);
 
     BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Add(registry, MovementPathManagerArbiter_QClassArbiterType());
     BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_64_Add(registry, MovementPlannerArbiter_QClassArbiterType());
@@ -454,13 +454,13 @@ struct RegistryArrays {
     uint64_t bindingStorage[128];
     BSTArrayBase bindings;
 };
-struct Registry;
-extern Registry* BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription;
+struct ActiveSetForMotionDrivenActorDescription;
+extern ActiveSetForMotionDrivenActorDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription;
 struct RegistryDefaults {
     char names[256];
     char firstValue[8], secondValue[8], thirdValue[8], fourthValue[8], flagValue[8];
 };
-struct Registry : RegistryArrays, RegistryDefaults {};
+struct ActiveSetForMotionDrivenActorDescription : RegistryArrays, RegistryDefaults {};
 extern const BSFixedString MovementManager_CurrentMovementStateInterfaceName;
 extern const char EmptyInitBuffer[];
 const BSFixedString* MovementHandlerAgentSprintActionTrigger_QClassAgentType();
@@ -480,18 +480,18 @@ const BSFixedString* MovementPlannerAgentNavmeshBounds_QClassAgentType();
 const BSFixedString* MovementPathManagerAgentAvoidBox_QClassAgentType();
 const BSFixedString* MovementHandlerAgentStorePlannerOutput_QClassAgentType();
 const BSFixedString* MovementHandlerAgentStandard_QClassAgentType();
-void MovementControllerActiveSetDescription_AddAgent_4(Registry*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
-void MovementControllerActiveSetDescription_AddAgent_8(Registry*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
-void MovementControllerActiveSetDescription_AddArbiter_4(Registry*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
-void MovementControllerActiveSetDescription_AddArbiter_256(Registry*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
-Registry* ActiveSetForMotionDrivenActorDescription_ctor(Registry* registry)
+void MovementControllerActiveSetDescription_AddAgent_4(ActiveSetForMotionDrivenActorDescription*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
+void MovementControllerActiveSetDescription_AddAgent_8(ActiveSetForMotionDrivenActorDescription*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
+void MovementControllerActiveSetDescription_AddArbiter_4(ActiveSetForMotionDrivenActorDescription*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
+void MovementControllerActiveSetDescription_AddArbiter_256(ActiveSetForMotionDrivenActorDescription*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
+ActiveSetForMotionDrivenActorDescription* ActiveSetForMotionDrivenActorDescription_ctor(ActiveSetForMotionDrivenActorDescription* registry)
 {
     registry->propertyCapacity = 0x80000000u;
     BSTArrayBase_ctor(&registry->properties);
     registry->bindingCapacity = 0x80000000u;
     BSTArrayBase_ctor(&registry->bindings);
     RegistryDefaults* defaults = registry;
-    BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription = static_cast<Registry*>(defaults);
+    BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription = static_cast<ActiveSetForMotionDrivenActorDescription*>(defaults);
 
     NameArray names;
     names.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
@@ -1280,13 +1280,13 @@ struct RegistryArrays {
     uint64_t bindingStorage[128];
     BSTArrayBase bindings;
 };
-struct Registry;
-extern Registry* BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription;
+struct ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription;
+extern ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription;
 struct RegistryDefaults {
     char names[256];
     char firstValue[8], secondValue[8], thirdValue[8], fourthValue[8], flagValue[8];
 };
-struct Registry : RegistryArrays, RegistryDefaults {};
+struct ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription : RegistryArrays, RegistryDefaults {};
 extern const BSFixedString MovementManager_CurrentMovementStateInterfaceName;
 extern const char EmptyInitBuffer[];
 const BSFixedString* MovementHandlerAgentStorePlannerOutput_QClassAgentType();
@@ -1306,18 +1306,18 @@ const BSFixedString* MovementPathManagerAgentLoadedAreaMonitor_QClassAgentType()
 const BSFixedString* MovementPathManagerAgentAvoidBox_QClassAgentType();
 const BSFixedString* MovementStateTweener_QClassAgentType();
 const BSFixedString* MovementPlannerAgentWarp_QClassAgentType();
-void MovementControllerActiveSetDescription_AddAgent_4(Registry*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
-void MovementControllerActiveSetDescription_AddAgent_8(Registry*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
-void MovementControllerActiveSetDescription_AddArbiter_4(Registry*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
-void MovementControllerActiveSetDescription_AddArbiter_256(Registry*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
-Registry* ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription_ctor(Registry* registry)
+void MovementControllerActiveSetDescription_AddAgent_4(ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
+void MovementControllerActiveSetDescription_AddAgent_8(ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
+void MovementControllerActiveSetDescription_AddArbiter_4(ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
+void MovementControllerActiveSetDescription_AddArbiter_256(ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
+ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription* ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription_ctor(ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription* registry)
 {
     registry->propertyCapacity = 0x80000000u;
     BSTArrayBase_ctor(&registry->properties);
     registry->bindingCapacity = 0x80000000u;
     BSTArrayBase_ctor(&registry->bindings);
     RegistryDefaults* defaults = registry;
-    BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription = static_cast<Registry*>(defaults);
+    BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription = static_cast<ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription*>(defaults);
 
     NameArray names;
     names.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
@@ -1451,13 +1451,13 @@ struct RegistryArrays {
     uint64_t bindingStorage[128];
     BSTArrayBase bindings;
 };
-struct Registry;
-extern Registry* BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription;
+struct ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription;
+extern ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription;
 struct RegistryDefaults {
     char names[256];
     char firstValue[8], secondValue[8], thirdValue[8], fourthValue[8], flagValue[8];
 };
-struct Registry : RegistryArrays, RegistryDefaults {};
+struct ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription : RegistryArrays, RegistryDefaults {};
 extern const BSFixedString MovementManager_CurrentMovementStateInterfaceName;
 extern const char EmptyInitBuffer[];
 const BSFixedString* MovementHandlerAgentStorePlannerOutput_QClassAgentType();
@@ -1477,18 +1477,18 @@ const BSFixedString* MovementPathManagerAgentLoadedAreaMonitor_QClassAgentType()
 const BSFixedString* MovementPathManagerAgentAvoidBox_QClassAgentType();
 const BSFixedString* MovementStateTweener_QClassAgentType();
 const BSFixedString* MovementPlannerAgentWarp_QClassAgentType();
-void MovementControllerActiveSetDescription_AddAgent_4(Registry*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
-void MovementControllerActiveSetDescription_AddAgent_8(Registry*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
-void MovementControllerActiveSetDescription_AddArbiter_4(Registry*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
-void MovementControllerActiveSetDescription_AddArbiter_256(Registry*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
-Registry* ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription_ctor(Registry* registry)
+void MovementControllerActiveSetDescription_AddAgent_4(ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
+void MovementControllerActiveSetDescription_AddAgent_8(ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
+void MovementControllerActiveSetDescription_AddArbiter_4(ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
+void MovementControllerActiveSetDescription_AddArbiter_256(ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription*, const BSFixedString* name, const BSFixedString* type, const void* initialValue);
+ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription* ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription_ctor(ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription* registry)
 {
     registry->propertyCapacity = 0x80000000u;
     BSTArrayBase_ctor(&registry->properties);
     registry->bindingCapacity = 0x80000000u;
     BSTArrayBase_ctor(&registry->bindings);
     RegistryDefaults* defaults = registry;
-    BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription = static_cast<Registry*>(defaults);
+    BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription = static_cast<ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription*>(defaults);
 
     NameArray names;
     names.Append(MovementHandlerAgentStorePlannerOutput_QClassAgentType());
@@ -1545,17 +1545,17 @@ extern "C" void* BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenLandLow
 extern "C" void* EmptyInitBuffer;
 extern "C" void* MovementManager_CurrentMovementStateInterfaceName;
 
-struct Cls {
+struct ActiveSetForMotionDrivenLandLowActorDescription {
     uint32_t unk00;
     uint8_t unk04[0x104];
-    uint32_t unk108;
+    uint32_t Arbiters_iSize;
     uint32_t unk10c;
     uint32_t unk110;
     uint8_t unk114[0x404];
     uint8_t unk518;
 };
 
-extern "C" Cls* ActiveSetForMotionDrivenLandLowActorDescription_ctor(Cls* self)
+extern "C" ActiveSetForMotionDrivenLandLowActorDescription* ActiveSetForMotionDrivenLandLowActorDescription_ctor(ActiveSetForMotionDrivenLandLowActorDescription* self)
 {
     self->unk00 = 0x80000000U;
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(self) + 0x108);
@@ -1586,17 +1586,17 @@ extern "C" void* BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightL
 extern "C" void* EmptyInitBuffer;
 extern "C" void* MovementManager_CurrentMovementStateInterfaceName;
 
-struct Cls {
+struct ActiveSetForMotionDrivenFlightLowActorDescription {
     uint32_t unk00;
     uint8_t unk04[0x104];
-    uint32_t unk108;
+    uint32_t Arbiters_iSize;
     uint32_t unk10c;
     uint32_t unk110;
     uint8_t unk114[0x404];
     uint8_t unk518;
 };
 
-extern "C" Cls* ActiveSetForMotionDrivenFlightLowActorDescription_ctor(Cls* self)
+extern "C" ActiveSetForMotionDrivenFlightLowActorDescription* ActiveSetForMotionDrivenFlightLowActorDescription_ctor(ActiveSetForMotionDrivenFlightLowActorDescription* self)
 {
     self->unk00 = 0x80000000U;
     BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(self) + 0x108);
@@ -1620,19 +1620,19 @@ namespace ns_MovementControllerActiveSetDescription_Description_ctor_4_BSFixedSt
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 
-struct Result {
+struct Description {
     BSFixedString str0;
     BSFixedString str1;
-    void* unk10;
-    uint32_t unk18;
+    void* pInitBuffer;
+    uint32_t uiInitBufferSize;
 };
 
-extern "C" Result* MovementControllerActiveSetDescription_Description_ctor_4_BSFixedString(Result* self, const BSFixedString* a, const BSFixedString* b, void* ptr)
+extern "C" Description* MovementControllerActiveSetDescription_Description_ctor_4_BSFixedString(Description* self, const BSFixedString* a, const BSFixedString* b, void* ptr)
 {
     BSFixedString_ctor_2(&self->str0, a);
     BSFixedString_ctor_2(&self->str1, b);
-    self->unk10 = ptr;
-    self->unk18 = 4;
+    self->pInitBuffer = ptr;
+    self->uiInitBufferSize = 4;
     return self;
 }
 }   // namespace ns_MovementControllerActiveSetDescription_Description_ctor_4_BSFixedString
@@ -1641,29 +1641,29 @@ extern "C" Result* MovementControllerActiveSetDescription_Description_ctor_4_BSF
 namespace ns_MovementControllerActiveSetDescription_Description_ctor_8_BSFixedString {
 // MovementControllerActiveSetDescription_Description_ctor_8_BSFixedString: initialises a record from two names, a value and a fixed kind of 8.
 
-struct RecordName
+struct BSFixedString
 {
-    void* data;
+    void* pData;
 };
 
-void BSFixedString_ctor_2(RecordName* a_name, const char* a_text);
+void BSFixedString_ctor_2(BSFixedString* a_name, const char* a_text);
 
-struct NamedRecord
+struct Description
 {
-    NamedRecord* MovementControllerActiveSetDescription_Description_ctor_8_BSFixedString(const char* a_first, const char* a_second, void* a_value);
+    Description* MovementControllerActiveSetDescription_Description_ctor_8_BSFixedString(const char* a_first, const char* a_second, void* a_value);
 
-    RecordName first;
-    RecordName second;
-    void* value;
-    unsigned int kind;
+    BSFixedString Identifier;
+    BSFixedString MovementState;
+    void* pInitBuffer;
+    unsigned int uiInitBufferSize;
 };
 
-NamedRecord* NamedRecord::MovementControllerActiveSetDescription_Description_ctor_8_BSFixedString(const char* a_first, const char* a_second, void* a_value)
+Description* Description::MovementControllerActiveSetDescription_Description_ctor_8_BSFixedString(const char* a_first, const char* a_second, void* a_value)
 {
-    BSFixedString_ctor_2(&first, a_first);
-    BSFixedString_ctor_2(&second, a_second);
-    value = a_value;
-    kind = 8;
+    BSFixedString_ctor_2(&Identifier, a_first);
+    BSFixedString_ctor_2(&MovementState, a_second);
+    pInitBuffer = a_value;
+    uiInitBufferSize = 8;
     return this;
 }
 }   // namespace ns_MovementControllerActiveSetDescription_Description_ctor_8_BSFixedString
@@ -1672,19 +1672,19 @@ NamedRecord* NamedRecord::MovementControllerActiveSetDescription_Description_cto
 namespace ns_MovementControllerActiveSetDescription_Description_ctor_256_BSFixedString {
 extern "C" void BSFixedString_ctor_2(void* self, void* src);
 
-struct Cls {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* ptr10;
-    uint32_t unk18;
+struct Description {
+    uint64_t Identifier;
+    uint64_t MovementState;
+    void* pInitBuffer;
+    uint32_t uiInitBufferSize;
 };
 
-extern "C" Cls* MovementControllerActiveSetDescription_Description_ctor_256_BSFixedString(Cls* self, void* a, void* b, void* c)
+extern "C" Description* MovementControllerActiveSetDescription_Description_ctor_256_BSFixedString(Description* self, void* a, void* b, void* c)
 {
     BSFixedString_ctor_2(self, a);
-    BSFixedString_ctor_2(&self->unk08, b);
-    self->ptr10 = c;
-    self->unk18 = 0x100;
+    BSFixedString_ctor_2(&self->MovementState, b);
+    self->pInitBuffer = c;
+    self->uiInitBufferSize = 0x100;
     return self;
 }
 }   // namespace ns_MovementControllerActiveSetDescription_Description_ctor_256_BSFixedString
@@ -2053,27 +2053,27 @@ void* BSTSmallArray_BSFixedString_32_ctor(void* apArg1)
 
 // @f4 0x140f36b70
 namespace ns_MovementControllerActiveSetDescription_Description_ctor_MovementControllerNPCSetDescriptions {
-struct Part
+struct BSFixedString
 {
-    void* a;
+    void* pData;
 };
 
-Part* BSFixedString_ctor_2(Part* self, const Part* src);
+BSFixedString* BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* src);
 
-struct Pair
+struct Description
 {
-    Part first;   // 0x00
-    Part second;  // 0x08
-    void* field10;          // 0x10
-    uint32_t field18;       // 0x18
+    BSFixedString Identifier;   // 0x00
+    BSFixedString MovementState;  // 0x08
+    void* pInitBuffer;          // 0x10
+    uint32_t uiInitBufferSize;       // 0x18
 };
 
-Pair* MovementControllerActiveSetDescription_Description_ctor_MovementControllerNPCSetDescriptions(Pair* self, const Pair* src)
+Description* MovementControllerActiveSetDescription_Description_ctor_MovementControllerNPCSetDescriptions(Description* self, const Description* src)
 {
-    BSFixedString_ctor_2(&self->first, &src->first);
-    BSFixedString_ctor_2(&self->second, &src->second);
-    self->field10 = src->field10;
-    self->field18 = src->field18;
+    BSFixedString_ctor_2(&self->Identifier, &src->Identifier);
+    BSFixedString_ctor_2(&self->MovementState, &src->MovementState);
+    self->pInitBuffer = src->pInitBuffer;
+    self->uiInitBufferSize = src->uiInitBufferSize;
     return self;
 }
 }   // namespace ns_MovementControllerActiveSetDescription_Description_ctor_MovementControllerNPCSetDescriptions
@@ -2086,7 +2086,7 @@ struct ArraySlot {
 };
 
 // Object built by MovementControllerActiveSetDescription_ctor; stand-in fields are named at their byte offsets.
-struct TargetObject {
+struct MovementControllerActiveSetDescription {
     uint32_t indexA;   // +0x000
     uint64_t unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;  // +0x008..+0x0ff
     uint64_t unk100;   // +0x100
@@ -2105,7 +2105,7 @@ struct TargetObject {
 
 void BSTArrayBase_ctor(ArraySlot* slot);
 
-TargetObject* MovementControllerActiveSetDescription_ctor(TargetObject* self) {
+MovementControllerActiveSetDescription* MovementControllerActiveSetDescription_ctor(MovementControllerActiveSetDescription* self) {
     self->indexA = 0x80000000u;
     BSTArrayBase_ctor(&self->slotA);
     self->indexB = 0x80000000u;
@@ -2126,7 +2126,7 @@ struct Member158
 	char data[0x8];
 };
 
-struct Object
+struct MovementControllerLoadedSetDescription
 {
 	unsigned int u0;
 	char pad04[0x44];
@@ -2137,7 +2137,7 @@ struct Object
 };
 void BSTArrayBase_ctor(void* apThis);
 
-Object* MovementControllerLoadedSetDescription_ctor(Object* apThis)
+MovementControllerLoadedSetDescription* MovementControllerLoadedSetDescription_ctor(MovementControllerLoadedSetDescription* apThis)
 {
 	apThis->u0 = 0x80000000;
 	BSTArrayBase_ctor(&apThis->k48);
@@ -2937,7 +2937,7 @@ struct Source {
     uint32_t unk10;
 };
 
-struct Writer {
+struct BSPathingStreamWrite {
     virtual void unk00(void* data) = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -2945,7 +2945,7 @@ struct Writer {
     virtual void unk20(uint32_t count) = 0;
 };
 
-bool BSPathingStream_Trait_Write_BSFixedString_8(Writer* writer, Source* source)
+bool BSPathingStream_Trait_Write_BSFixedString_8(BSPathingStreamWrite* writer, Source* source)
 {
     uint32_t count = source->unk10;
     writer->unk20(count);
@@ -3055,7 +3055,7 @@ namespace ns_BSPathingStream_Trait_Write_BSFixedString_32 {
 // src: public symbol name, PC_PDB_2019 0x140f37a50
 
 
-class BSPathingStream
+class BSPathingStreamWrite
 {
 public:
     virtual bool Write(const BSFixedString& arVal);
@@ -3077,7 +3077,7 @@ public:
     unsigned int uiSize;
 };
 
-bool BSPathingStream_Trait_Write_BSFixedString_32(BSPathingStream& arStream, const SmallArray& arVal)
+bool BSPathingStream_Trait_Write_BSFixedString_32(BSPathingStreamWrite& arStream, const SmallArray& arVal)
 {
     unsigned int uiCount = arVal.uiSize;
     arStream.WriteCount(uiCount);
@@ -3095,7 +3095,7 @@ namespace ns_BSPathingStream_Trait_Write_BSFixedString_40 {
 // src: reasoned name unknown; kept as the placeholder.
 // Hands every element of a small array to a visitor, after telling it how many there are.
 
-class Visitor
+class BSPathingStreamWrite
 {
 public:
     virtual void Visit(void* element);
@@ -3117,7 +3117,7 @@ struct SmallArray
     uint64_t* Data() { return (flags & 0x80000000) ? (uint64_t*)&heapData : heapData; }
 };
 
-bool BSPathingStream_Trait_Write_BSFixedString_40(Visitor* visitor, SmallArray* array)
+bool BSPathingStream_Trait_Write_BSFixedString_40(BSPathingStreamWrite* visitor, SmallArray* array)
 {
     uint32_t count = array->size;
     visitor->Begin(count);

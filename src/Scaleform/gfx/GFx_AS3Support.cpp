@@ -19,18 +19,18 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_AS3Support(ObjectS
 
 // @f4 0x1422ed7b0
 namespace ns_Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_AS3_DoAbc {
-struct Object;
-struct Object2;
+struct LoadProcess;
+struct LoadTaskData;
 struct Object3;
 struct Object4;
 
-struct Object
+struct LoadProcess
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    LoadTaskData* m38; // +0x38
 };
 
-struct Object2
+struct LoadTaskData
 {
     uint8_t pad0[0x10];
     Object3* m10; // +0x10
@@ -52,12 +52,12 @@ struct Object4
 extern unsigned char Scaleform_GFx_AS3_DoAbc_vftable[];
 void* Scaleform_GFx_DataAllocator_OverflowAlloc(void*, int, void*);
 
-void* Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_AS3_DoAbc(Object* apArg1)
+void* Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_AS3_DoAbc(LoadProcess* apArg1)
 {
     Object4* value6;
     if ((unsigned __int64)((unsigned __int64)apArg1->m38->m18) >= 0x10)
     {
-        Object2* value = apArg1->m38;
+        LoadTaskData* value = apArg1->m38;
         void* value2 = apArg1->m38->m18;
         void* value3 = apArg1->m38->m10;
         apArg1->m38->m10 = (Object3*)&apArg1->m38->m10->m10;
@@ -81,9 +81,9 @@ void* Scaleform_GFx_LoadProcess_AllocTag_Scaleform_GFx_AS3_DoAbc(Object* apArg1)
 
 // @f4 0x1422ed9f0
 namespace ns_Scaleform_GFx_AS3_AvmMovieClip_ctor {
-struct Object;
+struct AvmMovieClip;
 
-struct Object
+struct AvmMovieClip
 {
     void* m0; // +0x0
     uint8_t pad8[0x30];
@@ -99,7 +99,7 @@ extern unsigned char Scaleform_GFx_AS3_AvmMovieClip_vftable_AvmDisplayObjContain
 extern unsigned char Scaleform_GFx_AS3_AvmMovieClip_vftable_AvmSpriteBase[];
 void Scaleform_GFx_AS3_AvmSprite_ctor(void*);
 
-void* Scaleform_GFx_AS3_AvmMovieClip_ctor(Object* apArg1)
+void* Scaleform_GFx_AS3_AvmMovieClip_ctor(AvmMovieClip* apArg1)
 {
     Scaleform_GFx_AS3_AvmSprite_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_AvmMovieClip_vftable_AvmDisplayObj;
@@ -112,19 +112,19 @@ void* Scaleform_GFx_AS3_AvmMovieClip_ctor(Object* apArg1)
 
 // @f4 0x1422edba0
 namespace ns_Scaleform_GFx_AS3_AbcDataBuffer_dtor {
-struct RefCountedBlock
+struct DataDesc
 {
     uint32_t unk00;
     uint32_t unk04;
     long refCount;
 };
 
-struct Owner
+struct AbcDataBuffer
 {
     uint8_t unk00[0x10];
-    RefCountedBlock* block10;
+    DataDesc* block10;
     uint8_t unk18[0x08];
-    RefCountedBlock* block20;
+    DataDesc* block20;
 };
 
 struct Allocator
@@ -147,13 +147,13 @@ struct Allocator
 extern void* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*);
 
-void Scaleform_GFx_AS3_AbcDataBuffer_dtor(Owner* owner)
+void Scaleform_GFx_AS3_AbcDataBuffer_dtor(AbcDataBuffer* owner)
 {
-    RefCountedBlock* block20 = (RefCountedBlock*)((uintptr_t)owner->block20 & ~(uintptr_t)3);
+    DataDesc* block20 = (DataDesc*)((uintptr_t)owner->block20 & ~(uintptr_t)3);
     if (_InterlockedDecrement(&block20->refCount) == 0)
         (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk60(block20);
 
-    RefCountedBlock* block10 = (RefCountedBlock*)((uintptr_t)owner->block10 & ~(uintptr_t)3);
+    DataDesc* block10 = (DataDesc*)((uintptr_t)owner->block10 & ~(uintptr_t)3);
     if (_InterlockedDecrement(&block10->refCount) == 0)
         (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk60(block10);
 
@@ -163,22 +163,22 @@ void Scaleform_GFx_AS3_AbcDataBuffer_dtor(Owner* owner)
 
 // @f4 0x1422edc00
 namespace ns_Scaleform_GFx_AS3_DoAbc_dtor {
-struct Object;
+struct DoAbc;
 
-struct Object
+struct DoAbc
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* pAbc; // +0x8
 };
 
 extern unsigned char Scaleform_GFx_ExecuteTag_vftable[];
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_GFx_AS3_DoAbc_dtor(Object* apArg1)
+void* Scaleform_GFx_AS3_DoAbc_dtor(DoAbc* apArg1)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->pAbc != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m8);
+        Scaleform_RefCountImpl_Release(apArg1->pAbc);
     }
     apArg1->m0 = Scaleform_GFx_ExecuteTag_vftable;
     return Scaleform_GFx_ExecuteTag_vftable;
@@ -195,7 +195,7 @@ void Scaleform_RefCountNTSImpl_Release(void* object);
 void* Scaleform_RefCountImpl_Release(void*);
 void Scaleform_RefCountImplCore_dtor(void* object);
 
-struct Interface
+struct MemoryHeap
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -205,18 +205,18 @@ struct Interface
     virtual void unk28(int arg) = 0;
 };
 
-struct State
+struct MemoryContextImpl
 {
     void* unk00;
     void* unk08;
-    Interface* unk10;
-    void* unk18;
-    void* unk20;
+    MemoryHeap* unk10;
+    void* StringMgr;
+    void* ASGC;
     void* unk28;
     void* unk30;
 };
 
-void Scaleform_GFx_AS3_MemoryContextImpl_dtor(State* state)
+void Scaleform_GFx_AS3_MemoryContextImpl_dtor(MemoryContextImpl* state)
 {
     state->unk00 = &Scaleform_GFx_AS3_MemoryContextImpl_vftable;
     state->unk10->unk28(0);
@@ -226,10 +226,10 @@ void Scaleform_GFx_AS3_MemoryContextImpl_dtor(State* state)
 
     if (state->unk28)
         Scaleform_RefCountNTSImpl_Release(state->unk28);
-    if (state->unk20)
-        Scaleform_RefCountImpl_Release(state->unk20);
-    if (state->unk18)
-        Scaleform_RefCountImpl_Release(state->unk18);
+    if (state->ASGC)
+        Scaleform_RefCountImpl_Release(state->ASGC);
+    if (state->StringMgr)
+        Scaleform_RefCountImpl_Release(state->StringMgr);
 
     state->unk00 = &Scaleform_GFx_MemoryContext_vftable;
     return Scaleform_RefCountImplCore_dtor(state);
@@ -436,10 +436,10 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_263(void*
 
 // @f4 0x1422edf90
 namespace ns_Scaleform_GFx_AS3Support_scalar_deleting_dtor {
-struct Object;
+struct AS3Support;
 struct Object2;
 
-struct Object
+struct AS3Support
 {
     void* m0; // +0x0
 };
@@ -463,9 +463,9 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
+void Scaleform_RefCountImplCore_dtor(AS3Support*, int);
 
-void* Scaleform_GFx_AS3Support_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_GFx_AS3Support_scalar_deleting_dtor(AS3Support* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
@@ -479,10 +479,10 @@ void* Scaleform_GFx_AS3Support_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x1422edfe0
 namespace ns_Scaleform_GFx_ASSupport_scalar_deleting_dtor {
-struct Object;
+struct ASSupport;
 struct Object2;
 
-struct Object
+struct ASSupport
 {
     void* m0; // +0x0
 };
@@ -506,9 +506,9 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
+void Scaleform_RefCountImplCore_dtor(ASSupport*, int);
 
-void* Scaleform_GFx_ASSupport_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_GFx_ASSupport_scalar_deleting_dtor(ASSupport* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
@@ -733,12 +733,12 @@ void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_MemoryHeap_LimitHandler_vftable;
 
-struct UnkObject {
+struct HeapLimit {
     void *vftable;   // 00
 };
 
 // Releases the object when the delete flag is set.
-UnkObject *Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_scalar_deleting_dtor(UnkObject *object, unsigned char flags)
+HeapLimit *Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_scalar_deleting_dtor(HeapLimit *object, unsigned char flags)
 {
     object->vftable = &Scaleform_MemoryHeap_LimitHandler_vftable;
     if (flags & 1)
@@ -749,17 +749,17 @@ UnkObject *Scaleform_GFx_AS3_MemoryContextImpl_HeapLimit_scalar_deleting_dtor(Un
 
 // @f4 0x1422ee130
 namespace ns_Scaleform_MemoryHeap_LimitHandler_scalar_deleting_dtor {
-struct Object;
+struct LimitHandler;
 
-struct Object
+struct LimitHandler
 {
     void* m0; // +0x0
 };
 
 extern unsigned char Scaleform_MemoryHeap_LimitHandler_vftable[];
-void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(LimitHandler*, unsigned char);
 
-void* Scaleform_MemoryHeap_LimitHandler_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_MemoryHeap_LimitHandler_scalar_deleting_dtor(LimitHandler* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_MemoryHeap_LimitHandler_vftable;
     if ((apArg2 & 1) != 0)
@@ -772,10 +772,10 @@ void* Scaleform_MemoryHeap_LimitHandler_scalar_deleting_dtor(Object* apArg1, uns
 
 // @f4 0x1422ee160
 namespace ns_Scaleform_GFx_MemoryContext_scalar_deleting_dtor {
-struct Object;
+struct MemoryContext;
 struct Object2;
 
-struct Object
+struct MemoryContext
 {
     void* m0; // +0x0
 };
@@ -799,9 +799,9 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_MemoryContext_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
+void Scaleform_RefCountImplCore_dtor(MemoryContext*, int);
 
-void* Scaleform_GFx_MemoryContext_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_GFx_MemoryContext_scalar_deleting_dtor(MemoryContext* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_MemoryContext_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
@@ -1000,31 +1000,31 @@ PlaceObject3Tag* AS3Support::AllocPlaceObject3Tag(LoadProcess* p, unsigned __int
 namespace ns_Scaleform_GFx_AS3Support_AllocRemoveObject2Tag {
 extern void* Scaleform_GFx_RemoveObject2Tag_vftable;
 
-struct Object
+struct LoadTaskData
 {
     uint8_t unk00[0x10];
-    uint8_t* cursor;
-    uint64_t remaining;
+    uint8_t* TagMemAllocator_pCurrent;
+    uint64_t TagMemAllocator_BytesLeft;
 };
 
-struct Source
+struct LoadProcess
 {
     uint8_t unk00[0x38];
-    Object* buffer;
+    LoadTaskData* buffer;
 };
 
 void* Scaleform_GFx_DataAllocator_OverflowAlloc(uint8_t* buffer, uint32_t size);
 
-void* Scaleform_GFx_AS3Support_AllocRemoveObject2Tag(void* unused, Source* source)
+void* Scaleform_GFx_AS3Support_AllocRemoveObject2Tag(void* unused, LoadProcess* source)
 {
-    Object* buffer = source->buffer;
+    LoadTaskData* buffer = source->buffer;
     uint8_t* result;
 
-    if (buffer->remaining >= 0x10)
+    if (buffer->TagMemAllocator_BytesLeft >= 0x10)
     {
-        result = buffer->cursor;
-        buffer->cursor = result + 0x10;
-        buffer->remaining -= 0x10;
+        result = buffer->TagMemAllocator_pCurrent;
+        buffer->TagMemAllocator_pCurrent = result + 0x10;
+        buffer->TagMemAllocator_BytesLeft -= 0x10;
     }
     else
     {
@@ -1045,33 +1045,33 @@ namespace ns_Scaleform_GFx_AS3Support_AllocRemoveObjectTag {
 extern uint8_t Scaleform_GFx_RemoveObjectTag_vftable;
 void* Scaleform_GFx_DataAllocator_OverflowAlloc(uint8_t*,uint32_t);
 
-struct Object
+struct LoadTaskData
 {
     uint8_t unk00[0x10];
-    uint8_t* cursor;
-    uint64_t remaining;
+    uint8_t* TagMemAllocator_pCurrent;
+    uint64_t TagMemAllocator_BytesLeft;
 };
 
-struct Context
+struct LoadProcess
 {
     uint8_t unk00[0x38];
-    Object* allocator;
+    LoadTaskData* allocator;
 };
 
-void* Scaleform_GFx_AS3Support_AllocRemoveObjectTag(void* unused, Context* context)
+void* Scaleform_GFx_AS3Support_AllocRemoveObjectTag(void* unused, LoadProcess* context)
 {
-    Object* allocator = context->allocator;
+    LoadTaskData* allocator = context->allocator;
     void* result;
 
-    if (allocator->remaining >= 0x18)
+    if (allocator->TagMemAllocator_BytesLeft >= 0x18)
     {
-        result = allocator->cursor;
-        allocator->cursor += 0x18;
-        allocator->remaining -= 0x18;
+        result = allocator->TagMemAllocator_pCurrent;
+        allocator->TagMemAllocator_pCurrent += 0x18;
+        allocator->TagMemAllocator_BytesLeft -= 0x18;
     }
     else
     {
-        result = Scaleform_GFx_DataAllocator_OverflowAlloc((uint8_t*)&allocator->cursor, 0x18);
+        result = Scaleform_GFx_DataAllocator_OverflowAlloc((uint8_t*)&allocator->TagMemAllocator_pCurrent, 0x18);
     }
 
     if (result != 0)
@@ -1127,7 +1127,7 @@ void* Scaleform_GFx_AS3Support_CreateASIMEManager(void* apArg1, Object2* apArg2)
 
 // @f4 0x1422ee910
 namespace ns_Scaleform_GFx_AS3Support_CreateMovie {
-struct Component
+struct MemoryHeap
 {
     virtual void* unk00();
     virtual void* unk08();
@@ -1146,16 +1146,16 @@ struct Holder
 {
     uint64_t unk00;
     uint64_t unk08;
-    Component* component;
+    MemoryHeap* component;
 };
 
-void* Scaleform_GFx_MovieImpl_ctor(void* component, Component* owner);
+void* Scaleform_GFx_MovieImpl_ctor(void* component, MemoryHeap* owner);
 void* Scaleform_GFx_AS3_MovieRoot_ctor(void* object, Holder* holder, void* arg, void* self);
 void* Scaleform_RefCountImpl_Release(void*);
 
 void* Scaleform_GFx_AS3Support_CreateMovie(void* self, Holder* holder)
 {
-    Component* component = holder->component;
+    MemoryHeap* component = holder->component;
 
     void* first = component->unk50(0x3140, 0);
     void* intermediate;
@@ -1164,7 +1164,7 @@ void* Scaleform_GFx_AS3Support_CreateMovie(void* self, Holder* holder)
     else
         intermediate = 0;
 
-    Component* second = (Component*)component->unk50(0x4a8, 0);
+    MemoryHeap* second = (MemoryHeap*)component->unk50(0x4a8, 0);
     if (second)
     {
         void* result = Scaleform_GFx_AS3_MovieRoot_ctor(second, holder, intermediate, self);

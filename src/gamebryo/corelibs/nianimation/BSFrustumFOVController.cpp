@@ -242,7 +242,7 @@ struct Rtti {
     Rtti* base;
 };
 
-struct Obj {
+struct NiObjectNET {
     virtual void vf0() = 0;
     virtual void vf1() = 0;
     virtual Rtti* rtti() = 0;
@@ -250,7 +250,7 @@ struct Obj {
 
 extern Rtti NiCamera_ms_RTTI;
 
-bool BSFrustumFOVController_InterpTargetIsCorrectType(void* self, Obj* obj)
+bool BSFrustumFOVController_InterpTargetIsCorrectType(void* self, NiObjectNET* obj)
 {
     if (!obj)
         return false;

@@ -3,7 +3,7 @@
 
 // @f4 0x141c70770
 
-struct Object {
+struct NiObject {
     void* vtable;
 };
 
@@ -13,7 +13,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char NiPSysEmitterDeclinationVarCtlr_vftable;
 void MemoryManager_UpdateInitState(char* manager, int* state);
 void* MemoryManager_Allocate(char* manager, size_t size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor(Object* object);
+void NiPSysModifierFloatCtlr_ctor(NiObject* object);
 
 // Sets the thread allocation tag for the scope and restores it on exit.
 struct AllocationTagScope {
@@ -23,13 +23,13 @@ struct AllocationTagScope {
 };
 
 // Allocates and constructs an object under a temporary allocation tag.
-Object* NiPSysEmitterDeclinationVarCtlr_CreateObject()
+NiObject* NiPSysEmitterDeclinationVarCtlr_CreateObject()
 {
     AllocationTagScope scope(0x3e);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object* object = static_cast<Object*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false));    Object* result = 0;
+    NiObject* object = static_cast<NiObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false));    NiObject* result = 0;
     if (object) {
         NiPSysModifierFloatCtlr_ctor(object);
         object->vtable = &NiPSysEmitterDeclinationVarCtlr_vftable;

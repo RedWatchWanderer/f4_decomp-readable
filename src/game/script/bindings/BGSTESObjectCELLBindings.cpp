@@ -519,7 +519,7 @@ struct PayloadLink {
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
-struct PayloadResolver {
+struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool vm01(int id, void* payload);   // +0x08
     virtual void vm02();
@@ -532,7 +532,7 @@ struct PayloadResolver {
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
 // slot 53 returns the service the dispatch is forwarded to.
-struct PayloadSource {
+struct IVirtualMachine {
     virtual void vm00();
     virtual void vm01();
     virtual void vm02();
@@ -593,8 +593,8 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(PayloadLink** self, void* key, PayloadResolver* resolver,
-                   PayloadSource* source)
+void BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(PayloadLink** self, void* key, IObjectHandlePolicy* resolver,
+                   IVirtualMachine* source)
 {
     int id = 0;
     Payload* held = 0;
@@ -635,7 +635,7 @@ struct PayloadLink {
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
-struct PayloadResolver {
+struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool vm01(int id, void* payload);   // +0x08
     virtual void vm02();
@@ -648,7 +648,7 @@ struct PayloadResolver {
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
 // slot 53 returns the service the dispatch is forwarded to.
-struct PayloadSource {
+struct IVirtualMachine {
     virtual void vm00();
     virtual void vm01();
     virtual void vm02();
@@ -709,8 +709,8 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings(PayloadLink** self, void* key, PayloadResolver* resolver,
-                   PayloadSource* source)
+void BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings(PayloadLink** self, void* key, IObjectHandlePolicy* resolver,
+                   IVirtualMachine* source)
 {
     int id = 0;
     Payload* held = 0;
@@ -753,17 +753,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -787,12 +787,12 @@ extern char BSScript_NativeFunction0_TESObjectCELL_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
 
-struct TypeCode {
+struct TypeInfo {
     struct Fields {
         uint32_t type;
         uint32_t field_04;
     };
-    TypeCode() { raw = 0; }
+    TypeInfo() { raw = 0; }
     union {
         uint64_t raw;
         Fields fields;
@@ -811,7 +811,7 @@ struct ScopedTag {
 struct Function {
     void* vtable;
     char field_08[0x20];
-    TypeCode returnType;
+    TypeInfo returnType;
     char field_30[0x20];
     void* callback;
 };
@@ -821,7 +821,7 @@ Function* BSScript_NativeFunction0_TESObjectCELL_bool_ctor(Function* object, voi
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_TESObjectCELL_bool_vftable;
-    TypeCode code;
+    TypeInfo code;
     code.fields.type = 5;
     ScopedTag scope(5);
     object->returnType = code;
@@ -850,17 +850,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -873,7 +873,7 @@ NativeFunction* BSScript_NativeFunction1_TESObjectCELL_void_float_ctor(NativeFun
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(4);
 	}
 	return apThis;
@@ -886,7 +886,7 @@ extern char BSScript_NativeFunction1_TESObjectCELL_void_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
+union TypeInfo {
     uint64_t raw;
 
     struct {
@@ -894,24 +894,24 @@ union TypeDesc {
         uint32_t reserved;
     } value;
 
-    explicit TypeDesc(uint32_t code) {
+    explicit TypeInfo(uint32_t code) {
         raw = 0;
         value.type = code;
     }
 
-    ~TypeDesc() { raw = 0; }
-    TypeDesc& operator=(const TypeDesc& other) { raw = other.raw; return *this; }
+    ~TypeInfo() { raw = 0; }
+    TypeInfo& operator=(const TypeInfo& other) { raw = other.raw; return *this; }
 };
 
 struct SlotOwner {
     uint64_t field_00;
-    TypeDesc type;
+    TypeInfo type;
 };
 
 struct ScopeObject {
     void* vtable;
     uint8_t field_08[0x20];
-    TypeDesc field_28;
+    TypeInfo field_28;
     SlotOwner* field_30;
     uint8_t field_38[0x18];
     void* field_50;
@@ -935,9 +935,9 @@ ScopeObject* BSScript_NativeFunction1_TESObjectCELL_void_bool_ctor(ScopeObject* 
     object->vtable = &BSScript_NativeFunction1_TESObjectCELL_void_bool_vftable;
     object->field_50 = extra;
     AllocationTagScope scope(0x12);
-    object->field_28 = TypeDesc(0);
+    object->field_28 = TypeInfo(0);
     SlotOwner* owner = object->field_30;
-    owner->type = TypeDesc(5);
+    owner->type = TypeInfo(5);
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_bool_ctor
@@ -963,17 +963,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -986,7 +986,7 @@ NativeFunction* BSScript_NativeFunction2_TESObjectCELL_void_float_float_ctor(Nat
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(4);
 		kArray[1].kType = TypeInfo(4);
 	}
@@ -1015,17 +1015,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1038,7 +1038,7 @@ NativeFunction* BSScript_NativeFunction6_ctor_TESObjectCELL(NativeFunction* apTh
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(3);
 		kArray[1].kType = TypeInfo(3);
 		kArray[2].kType = TypeInfo(3);
@@ -1976,7 +1976,7 @@ void* ValidationTarget_Validate(ValidationTarget* target)
 namespace ns_BSScript_TypeTraits_TESNPC_GetFromStackFrame {
 struct Entry;
 
-struct Owner
+struct StackFrame
 {
     void* vm;               // 0x00
     char pad08[0x38 - 0x8];
@@ -1985,10 +1985,10 @@ struct Owner
     void* BSScript_TypeTraits_TESNPC_GetFromStackFrame(uint32_t index, uint32_t a, void* b);
 };
 
-Entry* BSScript_Stack_GetStackFrameVariable(void* vm, Owner* owner, uint32_t index, uint32_t a);
+Entry* BSScript_Stack_GetStackFrameVariable(void* vm, StackFrame* owner, uint32_t index, uint32_t a);
 void* BSScript_TypeTraits_TESNPC_ExtractFromVariable(Entry* entry, void* b);
 
-void* Owner::BSScript_TypeTraits_TESNPC_GetFromStackFrame(uint32_t index, uint32_t a, void* b)
+void* StackFrame::BSScript_TypeTraits_TESNPC_GetFromStackFrame(uint32_t index, uint32_t a, void* b)
 {
     if (index < count)
         return BSScript_TypeTraits_TESNPC_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(vm, this, index, a), b);
@@ -2409,17 +2409,17 @@ struct NativeTarget {
     NativeCallback callback;
 };
 
-struct ScriptArguments {
+struct StackFrame {
     ScriptStack* stack;
 };
 
 extern "C" {
-    uint32_t BSScript_Stack_GetPageForFrame(ScriptStack*, ScriptArguments*);
+    uint32_t BSScript_Stack_GetPageForFrame(ScriptStack*, StackFrame*);
     bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_bool(CallContext*, NativeCallback, VirtualMachine*, uint32_t, ScriptValue*);
 }
 
 bool BSScript_NativeFunction0_TESObjectCELL_bool_MarshallAndDispatch(const NativeTarget* target, CallContext* context, VirtualMachine* machine,
-                   uint32_t stackId, ScriptValue* result, ScriptArguments* arguments)
+                   uint32_t stackId, ScriptValue* result, StackFrame* arguments)
 {
     BSScript_Stack_GetPageForFrame(arguments->stack, arguments);
     return BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_bool(context, target->callback, machine, stackId, result);
@@ -2534,7 +2534,7 @@ struct CallTarget
     void* binding;
 };
 
-struct ScriptArguments
+struct StackFrame
 {
     void* storage;
     void* owner;
@@ -2546,14 +2546,14 @@ struct ScriptArguments
     uint32_t count;
 };
 
-uint32_t BSScript_Stack_GetPageForFrame(void* storage, ScriptArguments* arguments);
-ScriptValue* BSScript_Stack_GetStackFrameVariable(void* storage, ScriptArguments* arguments, uint32_t index, uint32_t cursor);
+uint32_t BSScript_Stack_GetPageForFrame(void* storage, StackFrame* arguments);
+ScriptValue* BSScript_Stack_GetStackFrameVariable(void* storage, StackFrame* arguments, uint32_t index, uint32_t cursor);
 ScriptObject* BSScript_TypeTraits_TESFaction_ExtractFromVariable(ScriptValue* value, VirtualMachine* machine);
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESFaction(CallContext* context, void* binding, ScriptObject* object,
     VirtualMachine* machine, uint32_t stackId, ScriptValue* result);
 
 bool BSScript_NativeFunction1_MarshallAndDispatch_TESObjectCELL(CallTarget* target, CallContext* context, VirtualMachine* machine,
-    uint32_t stackId, ScriptValue* result, ScriptArguments* arguments)
+    uint32_t stackId, ScriptValue* result, StackFrame* arguments)
 {
     const uint32_t cursor = BSScript_Stack_GetPageForFrame(arguments->storage, arguments);
     ScriptObject* object;

@@ -34,11 +34,11 @@
 namespace ns_CombatSearchLocation_GetModifiedScore {
 struct Entry { char pad[8]; float value; };
 
-struct Obj
+struct CombatSearchLocation
 {
     char pad[0x1c];
     int index;
-    float amount;
+    float fTimeStamp;
 
     float CombatSearchLocation_GetModifiedScore(void* other);
 };
@@ -51,11 +51,11 @@ extern float fCombatSearchLocationScoreMaxRadius_uValue_str;
 extern float fCombatSearchLocationScoreRadius_uValue_str;
 extern Entry* pCombatSearchLocationScoreArray[];
 
-float BGSWorldLocation_GetDistanceSquared(void* a, Obj* b);
+float BGSWorldLocation_GetDistanceSquared(void* a, CombatSearchLocation* b);
 
-float Obj::CombatSearchLocation_GetModifiedScore(void* other)
+float CombatSearchLocation::CombatSearchLocation_GetModifiedScore(void* other)
 {
-    float a = amount;
+    float a = fTimeStamp;
     float base;
     if (a > real_ff7fffff && a < real_7f7fffff)
         base = pCombatSearchLocationScoreArray[index]->value - (AITimer_fTimer - a);
@@ -697,14 +697,14 @@ struct Entry
 struct Source;
 void* Actor_GetActorHandle(Source* source, uint32_t* out);
 
-class Owner
+class CombatGroup
 {
 public:
     Entry* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(void* key);
     bool CombatGroup_GetTargetIdentified(Source* source);
 };
 
-bool Owner::CombatGroup_GetTargetIdentified(Source* source)
+bool CombatGroup::CombatGroup_GetTargetIdentified(Source* source)
 {
     if (source)
     {
@@ -749,34 +749,34 @@ namespace ns_CombatGroup_GetTargetObserved {
 // src: PC_PDB_2019 0x1410287b0
 // src: public symbol name, PC_PDB_2019 0x1410287b0
 
-class LocalBSReadWriteLock;
+class BSReadWriteLock;
 class LocalActor;
 class CombatTarget;
-class LocalCombatGroup;
+class CombatGroup;
 
 struct BSPointerHandle {
     uint32_t m_uiHandle;
 };
 
 // BSReadWriteLock::LockForRead, UnlockRead, Actor::GetActorHandle, CombatGroup::GetCombatTargetForActor
-extern void BSReadWriteLock_LockForRead(LocalBSReadWriteLock* self) throw();
-extern void BSReadWriteLock_UnlockRead(LocalBSReadWriteLock* self) throw();
+extern void BSReadWriteLock_LockForRead(BSReadWriteLock* self) throw();
+extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* self) throw();
 extern BSPointerHandle* Actor_GetActorHandle(LocalActor* self, BSPointerHandle* result) throw();
-extern const CombatTarget* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(const LocalCombatGroup* self, BSPointerHandle* ahActor) throw();
+extern const CombatTarget* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(const CombatGroup* self, BSPointerHandle* ahActor) throw();
 
-class LocalBSReadWriteLock {
+class BSReadWriteLock {
 public:
     void LockForRead() { BSReadWriteLock_LockForRead(this); }
     void UnlockRead() { BSReadWriteLock_UnlockRead(this); }
 
     uint32_t uiWriterThread;
-    int32_t iLock;
+    int32_t uiLock;
 };
 
 // Holds a read lock for the lifetime of the scope.
 class BSAutoReadLock {
 public:
-    explicit BSAutoReadLock(LocalBSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
+    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
     ~BSAutoReadLock() {
         if (pLock) {
             pLock->UnlockRead();
@@ -784,7 +784,7 @@ public:
     }
 
 private:
-    LocalBSReadWriteLock* pLock;
+    BSReadWriteLock* pLock;
 };
 
 // A combat group's record of one target; the two floats hold -FLT_MAX until set.
@@ -796,16 +796,16 @@ public:
     float fUnknownB4;
 };
 
-class LocalCombatGroup {
+class CombatGroup {
 public:
     bool CombatGroup_GetTargetObserved(LocalActor* apTarget) const;
 
     uint8_t ucUnknown000[0x120];
-    mutable LocalBSReadWriteLock Lock;
+    mutable BSReadWriteLock Lock;
 };
 
 // CombatGroup::GetTargetObserved
-bool LocalCombatGroup::CombatGroup_GetTargetObserved(LocalActor* apTarget) const {
+bool CombatGroup::CombatGroup_GetTargetObserved(LocalActor* apTarget) const {
     BSAutoReadLock lock(&Lock);
     if (apTarget) {
         BSPointerHandle hTarget;
@@ -847,32 +847,32 @@ struct KnownPosition
     float timestamp;
 };
 
-struct KnownPositionOut
+struct BGSWorldLocation
 {
-    float x;
-    float y;
-    float z;
+    float Point_x;
+    float Point_y;
+    float Point_z;
     uint32_t pad0c;
-    void* cell;
+    void* pSpace;
 };
 
 extern float AITimer_fTimer;
 
-struct PositionMemory
+struct CombatGroup
 {
-    bool CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* a_ref, KnownPositionOut* a_out, float a_maxAge);
+    bool CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* a_ref, BGSWorldLocation* a_out, float a_maxAge);
     KnownPosition* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(const RefHandle& a_handle);
 };
 
-bool PositionMemory::CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* a_ref, KnownPositionOut* a_out, float a_maxAge)
+bool CombatGroup::CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* a_ref, BGSWorldLocation* a_out, float a_maxAge)
 {
     KnownPosition* known;
     if (a_ref && (known = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(a_ref->Actor_GetActorHandle())) != 0 &&
         AITimer_fTimer - known->timestamp < a_maxAge) {
-        a_out->x = known->x;
-        a_out->y = known->y;
-        a_out->z = known->z;
-        a_out->cell = known->cell;
+        a_out->Point_x = known->x;
+        a_out->Point_y = known->y;
+        a_out->Point_z = known->z;
+        a_out->pSpace = known->cell;
     } else {
         known = 0;
     }
@@ -1321,15 +1321,15 @@ void CombatGroup::UpdateSearchLocations()
 
 // @f4 0x14102cf50
 namespace ns_CombatGroup_UpdateSearchArea {
-struct Object
+struct CombatGroup
 {
     uint8_t pad0[0xc0];
-    float mc0;
-    float mc4;
-    float mc8;
+    float SearchCenter_Point_x;
+    float SearchCenter_Point_y;
+    float SearchCenter_Point_z;
     uint8_t padcc[0x4];
-    void* md0;
-    float md8;
+    void* SearchCenter_pSpace;
+    float fSearchRadius;
 };
 
 struct StackObj20
@@ -1344,28 +1344,28 @@ struct StackObj20
 extern float real_43000000;
 extern float real_45800000;
 
-void CombatGroup_UpdateSearchLocations(Object*);
-void CombatGroup_ComputeSearchArea(Object*);
-float BGSWorldLocation_GetDistanceSquared(StackObj20*, Object*, float);
-void CombatGroup_BuildSearchTeleportDoorArray(Object*);
+void CombatGroup_UpdateSearchLocations(CombatGroup*);
+void CombatGroup_ComputeSearchArea(CombatGroup*);
+float BGSWorldLocation_GetDistanceSquared(StackObj20*, CombatGroup*, float);
+void CombatGroup_BuildSearchTeleportDoorArray(CombatGroup*);
 
-bool CombatGroup_UpdateSearchArea(Object* apArg1)
+bool CombatGroup_UpdateSearchArea(CombatGroup* apArg1)
 {
     StackObj20 oldCenter;
     CombatGroup_UpdateSearchLocations(apArg1);
-    float value2 = apArg1->mc0;
-    void* value3 = apArg1->md0;
-    float value4 = apArg1->mc8;
+    float value2 = apArg1->SearchCenter_Point_x;
+    void* value3 = apArg1->SearchCenter_pSpace;
+    float value4 = apArg1->SearchCenter_Point_z;
     oldCenter.m10 = value3;
-    float value5 = apArg1->md8;
+    float value5 = apArg1->fSearchRadius;
     oldCenter.m0 = value2;
-    float value6 = apArg1->mc4;
+    float value6 = apArg1->SearchCenter_Point_y;
     oldCenter.m4 = value6;
     oldCenter.m8 = value4;
     CombatGroup_ComputeSearchArea(apArg1);
-    if (value5 > apArg1->md8 + real_43000000 ||
-        value5 < apArg1->md8 - real_43000000 ||
-        BGSWorldLocation_GetDistanceSquared(&oldCenter, (Object*)(&apArg1->mc0), real_43000000) > real_45800000)
+    if (value5 > apArg1->fSearchRadius + real_43000000 ||
+        value5 < apArg1->fSearchRadius - real_43000000 ||
+        BGSWorldLocation_GetDistanceSquared(&oldCenter, (CombatGroup*)(&apArg1->SearchCenter_Point_x), real_43000000) > real_45800000)
     {
         CombatGroup_BuildSearchTeleportDoorArray(apArg1);
         return true;
@@ -2233,9 +2233,9 @@ struct CombatSearchLocation
     uint8_t pad29[0x07];
 };
 
-struct CombatTargetHandle
+struct CombatTarget
 {
-    uint32_t handle;
+    uint32_t hActor;
 };
 
 static inline int GetLocationPriority(float afScore)
@@ -2250,11 +2250,11 @@ static inline int GetLocationPriority(float afScore)
 
 struct CombatSearchLocationFunctor
 {
-    CombatTargetHandle** ppTarget;
+    CombatTarget** ppTarget;
 
     bool operator()(const CombatSearchLocation& arLocation, const int&) const
     {
-        if (arLocation.actorHandle != (*ppTarget)->handle)
+        if (arLocation.actorHandle != (*ppTarget)->hActor)
             return false;
 
         float fScore = pCombatSearchLocationScoreArray[arLocation.typeIndex]->uValue.f;

@@ -116,35 +116,35 @@ extern "C" uint8_t MovementPlannerAgentWarp_vftable_IMovementPlannerAgent[];
 extern "C" uint8_t MovementPlannerAgentWarp_vftable[];
 extern "C" uint8_t IMovementSetWarp_vftable[];
 
-struct Cls {
+struct MovementPlannerAgentWarp {
     void* vtbl00;
     uint8_t unk08[0x10];
     void* vtbl18;
     void* vtbl20;
     uint8_t unk28[0x70];
-    void* unk98;
-    void* unka0;
-    void* unka8;
+    void* spBackwardPathQueue;
+    void* spForwardPathQueue;
+    void* pRegisterInterface;
 };
 
 struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void MovementPlannerAgentWarp_dtor(Cls* self)
+extern "C" void MovementPlannerAgentWarp_dtor(MovementPlannerAgentWarp* self)
 {
     self->vtbl00 = MovementPlannerAgentWarp_vftable_MovementAgent;
     self->vtbl18 = MovementPlannerAgentWarp_vftable_IMovementPlannerAgent;
     self->vtbl20 = MovementPlannerAgentWarp_vftable;
 
-    void* p = self->unka8;
+    void* p = self->pRegisterInterface;
     if (p != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(*)(void*, void*)>(vtbl[4])(p, IMovementSetWarp_TypeString);
-        self->unka8 = nullptr;
+        self->pRegisterInterface = nullptr;
     }
 
-    void* pa0 = self->unka0;
+    void* pa0 = self->spForwardPathQueue;
     if (pa0 != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(pa0);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
@@ -152,7 +152,7 @@ extern "C" void MovementPlannerAgentWarp_dtor(Cls* self)
         }
     }
 
-    void* p98 = self->unk98;
+    void* p98 = self->spBackwardPathQueue;
     if (p98 != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(p98);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
@@ -176,17 +176,17 @@ class MovementPlannerArbiter;
 
 extern const void* IMovementSetWarp_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Find(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementPlannerArbiter's vtable); the function's name is not known. Keeps the registry it is given at +0xa8 and
 // asks it (its second virtual function) for the interface IMovementSetWarp_TypeString, stored at +0x20.
-void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerArbiter* object, Registry* registry)
+void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerArbiter* object, IMovementControllerRegisterInterface* registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<Registry**>(bytes + 0xa8) = registry;
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xa8) = registry;
     registry->Find(&IMovementSetWarp_TypeString, bytes + 0x20);
 }
 }   // namespace ns_MovementPlannerAgentWarp_RegisterWithController
@@ -420,7 +420,7 @@ inline void ReleaseWarpLock(BSSpinLock* lock) throw()
 }
 
 // src: reasoned layout from this function: an object whose slot 1 gives a 32-bit kind
-class WarpEventSource {
+class BSPathingRequest {
 public:
     virtual void v00();
     virtual uint32_t GetKind();
@@ -428,13 +428,13 @@ public:
 
 // src: reasoned layout from this function: the event, its source first
 struct WarpEvent {
-    WarpEventSource* source;
+    BSPathingRequest* source;
 };
 
 uint32_t PathingRequestStopMoving_GetClassType();  // the kind this agent waits for
 
 // src: RTTI (.?AVMovementPlannerAgentWarp@@); fields from this function
-class MovementPlannerAgentWarpLockView {
+class MovementPlannerAgentWarp {
 public:
     virtual void v00();
     virtual void v01();
@@ -455,7 +455,7 @@ struct WarpLockHolder {
 
 // src: RTTI (slot 3 of MovementPlannerAgentWarp's vtable); the function's name is not known. Under the lock at
 // +0x98, calls slot 6 when the event's source kind differs from PathingRequestStopMoving_GetClassType's.
-void MovementPlannerAgentWarp_OnPathComplete(MovementPlannerAgentWarpLockView* agent, WarpEvent* event)
+void MovementPlannerAgentWarp_OnPathComplete(MovementPlannerAgentWarp* agent, WarpEvent* event)
 {
     WarpLockHolder holder;
     holder.lock = &agent->lock;
@@ -528,25 +528,25 @@ void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, Warp
 namespace ns_MovementPlannerAgentWarp_LoadGame {
 struct EffectTransform;
 
-struct LoadBuffer
+struct BSPathingStreamRead
 {
     const void* const* dispatch;
 
     void ReadFloat(float& value)
     {
-        typedef void (*Read)(LoadBuffer*, float*);
+        typedef void (*Read)(BSPathingStreamRead*, float*);
         reinterpret_cast<Read>(dispatch[1])(this, &value);
     }
 
     void ReadWord(uint32_t& value)
     {
-        typedef void (*Read)(LoadBuffer*, uint32_t*);
+        typedef void (*Read)(BSPathingStreamRead*, uint32_t*);
         reinterpret_cast<Read>(dispatch[4])(this, &value);
     }
 
     void ReadFormId(uint32_t& id)
     {
-        typedef void (*Read)(LoadBuffer*, uint32_t*);
+        typedef void (*Read)(BSPathingStreamRead*, uint32_t*);
         reinterpret_cast<Read>(dispatch[12])(this, &id);
     }
 };
@@ -563,9 +563,9 @@ struct Form
 
 Form* TESForm_GetFormByNumericID(uint32_t id);
 bool Actor_CanWarpOnPathFailure(Form* actor);
-void BSPathingLocation_Read(EffectTransform* transform, LoadBuffer* buffer);
+void BSPathingLocation_Read(EffectTransform* transform, BSPathingStreamRead* buffer);
 
-struct EffectState
+struct MovementPlannerAgentWarp
 {
     template <class T>
     T& FieldAt(size_t offset)
@@ -573,19 +573,19 @@ struct EffectState
         return *reinterpret_cast<T*>(reinterpret_cast<char*>(this) + offset);
     }
 
-    void LoadBase(LoadBuffer* buffer)
+    void LoadBase(BSPathingStreamRead* buffer)
     {
         struct BaseState
         {
             const void* const* dispatch;
         };
         BaseState& base = FieldAt<BaseState>(0x20);
-        typedef void (*Load)(BaseState*, LoadBuffer*);
+        typedef void (*Load)(BaseState*, BSPathingStreamRead*);
         reinterpret_cast<Load>(base.dispatch[6])(&base, buffer);
     }
 };
 
-void MovementPlannerAgentWarp_LoadGame(EffectState* state, LoadBuffer* buffer)
+void MovementPlannerAgentWarp_LoadGame(MovementPlannerAgentWarp* state, BSPathingStreamRead* buffer)
 {
     state->LoadBase(buffer);
     BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x28), buffer);
@@ -905,7 +905,7 @@ bool MovementPlannerAgentWarp_lambda_e0d9fdf6_helper_func_cdecl(ManagedObject* c
 // @f4 0x140f3e6a0
 namespace ns_BSTArray_Add_AVOID_NODE_TYPE {
 struct Object;
-struct Arg1;
+struct NiPoint3;
 struct Elem2_0;
 
 struct Object
@@ -914,7 +914,7 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct NiPoint3
 {
 	unsigned int u0;
 	unsigned int u4;
@@ -932,7 +932,7 @@ struct Elem2_0
 	unsigned int u20;
 };
 
-unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, Arg1* apArg1, float afArg2, float afArg3, unsigned int auiArg4)
+unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, NiPoint3* apArg1, float afArg2, float afArg3, unsigned int auiArg4)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm38(&apThis->k0);
@@ -1460,12 +1460,12 @@ void* ScalarDeletingDestructor(MovementPlannerAgentWarp* object, unsigned int fl
 
 // @f4 0x140f3ecc0
 namespace ns_MovementPlannerAgentWarp_AllowPlayerDialogueWarping {
-struct Obj {
+struct MovementPlannerAgentWarp {
     char m_pad[0xa0];
     unsigned char m_value;
 };
 
-void MovementPlannerAgentWarp_AllowPlayerDialogueWarping(Obj* self, unsigned char v) { self->m_value = v; }
+void MovementPlannerAgentWarp_AllowPlayerDialogueWarping(MovementPlannerAgentWarp* self, unsigned char v) { self->m_value = v; }
 }   // namespace ns_MovementPlannerAgentWarp_AllowPlayerDialogueWarping
 
 // @f4 0x140f3ecd0
@@ -1621,7 +1621,7 @@ void* BSVirtualPathingNode_GetLocation_MovementPlannerAgentWarp(void* value)
 
 // @f4 0x140f3edb0
 namespace ns_BSPathingActorAttributes_QAllowWarpOnConsecutiveFailure {
-struct Object
+struct BSPathingActorAttributes
 {
     uint32_t BSPathingActorAttributes_QAllowWarpOnConsecutiveFailure() const;
 
@@ -1631,7 +1631,7 @@ struct Object
 };
 
 // Returns flag bit 10.
-uint32_t Object::BSPathingActorAttributes_QAllowWarpOnConsecutiveFailure() const
+uint32_t BSPathingActorAttributes::BSPathingActorAttributes_QAllowWarpOnConsecutiveFailure() const
 {
     return flag;
 }
@@ -1639,12 +1639,12 @@ uint32_t Object::BSPathingActorAttributes_QAllowWarpOnConsecutiveFailure() const
 
 // @f4 0x140f3edc0
 namespace ns_BSPathingRequest_QAllowWarpOnConsecutiveFailure {
-struct Obj {
+struct BSPathingRequest {
     char m_pad_0x0[0xd8];
-    unsigned m_value;
+    unsigned ActorAttributes_uiData;
 };
 
-unsigned BSPathingRequest_QAllowWarpOnConsecutiveFailure(Obj* self) { return (self->m_value >> 10) & 1; }
+unsigned BSPathingRequest_QAllowWarpOnConsecutiveFailure(BSPathingRequest* self) { return (self->ActorAttributes_uiData >> 10) & 1; }
 }   // namespace ns_BSPathingRequest_QAllowWarpOnConsecutiveFailure
 
 // @f4 0x142aaf880

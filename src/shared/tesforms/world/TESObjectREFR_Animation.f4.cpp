@@ -718,7 +718,7 @@ public:
     unsigned char unknown8[0x28];
 };
 
-class AnimationGraphOwner : public AnimationGraphOwnerBase, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent> {
+class TESObjectREFR : public AnimationGraphOwnerBase, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent> {
 };
 
 // The lambda's closure: the owner, captured by value.
@@ -730,7 +730,7 @@ struct ReleaseGraphFunctor {
         aspGraph->Deactivate();
     }
 
-    AnimationGraphOwner* pOwner;
+    TESObjectREFR* pOwner;
 };
 
 // BSTSmallArray<T, 1>: one item stored inline until it grows.

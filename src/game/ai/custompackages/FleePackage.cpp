@@ -147,20 +147,20 @@ bool TESObjectREFR_GetRefPersists(TESObjectREFR* ref);
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, TESObjectREFR* ref);
 bool FleePackage_EvaluateReferenceforTeleportDoor(TESObjectREFR* ref, void* data);
 
-struct Stand
+struct FleePackage
 {
     uint8_t unk00[0xF0];
-    uint32_t targetHandle;  // F0
-    uint32_t unkF4;         // F4
-    bool enabled;           // F8
+    uint32_t hTeleportDoor;  // F0
+    uint32_t hRefFleeTo;         // F4
+    bool bEvaluatePoint;           // F8
 
     bool FleePackage_FindTeleportDoor(TESObjectREFR* ref, void* context);
 };
 
 // Searches around the reference for the best candidate and stores its handle; returns whether one was found.
-bool Stand::FleePackage_FindTeleportDoor(TESObjectREFR* ref, void* context)
+bool FleePackage::FleePackage_FindTeleportDoor(TESObjectREFR* ref, void* context)
 {
-    if (!enabled)
+    if (!bEvaluatePoint)
         return false;
     if (!context)
         return false;
@@ -174,7 +174,7 @@ bool Stand::FleePackage_FindTeleportDoor(TESObjectREFR* ref, void* context)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&handle, best);
-    targetHandle = handle;
+    hTeleportDoor = handle;
     TESObjectREFR* found = spstaticTeleportDoor_FleePackage;
     bool result = found != 0;
     pcombatActor_FleePackage = 0;
@@ -189,9 +189,9 @@ bool Stand::FleePackage_FindTeleportDoor(TESObjectREFR* ref, void* context)
 
 // @f4 0x140f54d30
 namespace ns_FleePackage_AddAvoidedRef {
-struct Object;
+struct FleePackage;
 
-struct Object
+struct FleePackage
 {
     uint8_t pad0[0xc8];
     unsigned char mc8; // +0xc8
@@ -199,7 +199,7 @@ struct Object
 
 void AddUnique_BSPointerHandle_TESObjectREFR(void*);
 
-void FleePackage_AddAvoidedRef(Object* apArg1)
+void FleePackage_AddAvoidedRef(FleePackage* apArg1)
 {
     AddUnique_BSPointerHandle_TESObjectREFR(&apArg1->mc8);
 }
@@ -416,32 +416,32 @@ struct Handle {
 };
 
 // An object with flag bits at +0x28.  src: reasoned name
-struct Target {
+struct TESObjectREFR {
     char unknown000[0x28];
-    uint32_t flags;
+    uint32_t m_uiRefCount;
 };
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, Target* target);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
 // An object holding a handle at +0xf4.  src: reasoned name
-struct HandleHolder {
+struct FleePackage {
     char unknown000[0xf4];
-    Handle handle;
+    Handle hRefFleeTo;
 
-    void FleePackage_SetRefFleeTo(Target* target);
+    void FleePackage_SetRefFleeTo(TESObjectREFR* target);
 };
 
 // Stores the target's handle, or the null handle for a target with none of flag bits 0x3ff.
-void HandleHolder::FleePackage_SetRefFleeTo(Target* target)
+void FleePackage::FleePackage_SetRefFleeTo(TESObjectREFR* target)
 {
-    HandleHolder* self = this;
-    if (target && !(target->flags & 0x3ff)) {
-        self->handle = BSUntypedPointerHandle_21_5_hNull;
+    FleePackage* self = this;
+    if (target && !(target->m_uiRefCount & 0x3ff)) {
+        self->hRefFleeTo = BSUntypedPointerHandle_21_5_hNull;
     } else {
         Handle made;
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&made, target);
-        self->handle = made;
+        self->hRefFleeTo = made;
     }
 }
 }   // namespace ns_FleePackage_SetRefFleeTo
@@ -543,24 +543,24 @@ namespace ns_FleePackage_SetTeleportDoor {
 extern int BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(int* out);
 
-struct Obj {
+struct TESObjectREFR {
     char pad[0x28];
-    uint32_t flags;
+    uint32_t m_uiRefCount;
 };
 
-struct Holder {
+struct FleePackage {
     char pad[0xF0];
-    int value;
-    void FleePackage_SetTeleportDoor(Obj* obj);
+    int hTeleportDoor;
+    void FleePackage_SetTeleportDoor(TESObjectREFR* obj);
 };
-void Holder::FleePackage_SetTeleportDoor(Obj* obj) {
+void FleePackage::FleePackage_SetTeleportDoor(TESObjectREFR* obj) {
     int v;
-    if (obj && (obj->flags & 0x3ff) == 0) {
+    if (obj && (obj->m_uiRefCount & 0x3ff) == 0) {
         v = BSUntypedPointerHandle_21_5_hNull;
     } else {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&v);
     }
-    value = v;
+    hTeleportDoor = v;
 }
 }   // namespace ns_FleePackage_SetTeleportDoor
 
@@ -717,9 +717,9 @@ void FleePackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 // @f4 0x140f55820
 namespace ns_FleePackage_LoadGame {
 // src: checked FO4 Buffer field serialization reference; target offsets, array resize and element loop independently recovered.
-struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);unsigned BGSLoadGameBuffer_LoadVariableSizedValue();};struct Point{float x,y,z;};struct Array{unsigned* data;unsigned count,capacity;void BSTArray_SetSize_BGSProcedureStayAway(unsigned);};
-struct Object{void* unk00;void* unk08;void* unk10;void* unk18;void* unk20;void* unk28;void* unk30;void* unk38;void* unk40;void* unk48;void* unk50;void* unk58;void* unk60;void* unk68;void* unk70;void* unk78;void* unk80;void* unk88;void* unk90;void* unk98;void* unka0;void* unka8;void* unkb0;void* unkb8;void* unkc0;Array array;void* unkD8;Point fieldE0;unsigned fieldEC,fieldF0,fieldF4;unsigned char fieldF8,fieldF9,fieldFA,fieldFB,fieldFC;void TESPackage_LoadGame(Buffer*);void FleePackage_LoadGame(Buffer*);};
-void Object::FleePackage_LoadGame(Buffer* buffer){TESPackage_LoadGame(buffer);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF8,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF9,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldE0,12,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldEC,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFA,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFB,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFC,1,1);buffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF0);buffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF4);unsigned n=buffer->BGSLoadGameBuffer_LoadVariableSizedValue();array.BSTArray_SetSize_BGSProcedureStayAway(n);for(unsigned i=0;i<n;++i)buffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&array.data[i]);}
+struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);unsigned BGSLoadGameBuffer_LoadVariableSizedValue();};struct Point{float x,y,z;};struct Array{unsigned* data;unsigned count,capacity;void BSTArray_SetSize_BGSProcedureStayAway(unsigned);};
+struct FleePackage{void* unk00;void* unk08;void* unk10;void* unk18;void* unk20;void* unk28;void* unk30;void* unk38;void* unk40;void* unk48;void* unk50;void* unk58;void* unk60;void* unk68;void* unk70;void* unk78;void* unk80;void* unk88;void* unk90;void* unk98;void* unka0;void* unka8;void* unkb0;void* unkb8;void* unkc0;Array array;void* unkD8;Point fieldE0;unsigned fieldEC,fieldF0,fieldF4;unsigned char fieldF8,fieldF9,fieldFA,fieldFB,fieldFC;void TESPackage_LoadGame(BGSLoadFormBuffer*);void FleePackage_LoadGame(BGSLoadFormBuffer*);};
+void FleePackage::FleePackage_LoadGame(BGSLoadFormBuffer* buffer){TESPackage_LoadGame(buffer);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF8,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF9,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldE0,12,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldEC,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFA,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFB,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFC,1,1);buffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF0);buffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF4);unsigned n=buffer->BGSLoadGameBuffer_LoadVariableSizedValue();array.BSTArray_SetSize_BGSProcedureStayAway(n);for(unsigned i=0;i<n;++i)buffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&array.data[i]);}
 }   // namespace ns_FleePackage_LoadGame
 
 // @f4 0x140f55980
@@ -976,7 +976,7 @@ struct Timestamp {
     float seconds;
 };
 
-struct TrackedData {
+struct DetectionState {
     Timestamp GetLastSeen() const { return *reinterpret_cast<const Timestamp*>(reinterpret_cast<const uint8_t*>(this) + 0x44); }
 };
 
@@ -988,7 +988,7 @@ struct Tracker;
 
 extern float AITimer_fTimer;
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t& handle, RefPointer& reference);
-TrackedData* Actor_RequestDetectionState(Tracker* tracker, TESObjectREFR* actor, uint32_t kind);
+DetectionState* Actor_RequestDetectionState(Tracker* tracker, TESObjectREFR* actor, uint32_t kind);
 
 struct StaleActorCheck {
     ActorOwner* owner;
@@ -1007,7 +1007,7 @@ int StaleActorCheck::FleePackage_lambda_741ba3c7_operator_call(const uint32_t& h
     if (!stale && owner->IsEnabled()) {
         TESObjectREFR* actor = ref->formType == 0x41 ? ref : 0;
         if (actor) {
-            TrackedData* data = Actor_RequestDetectionState(tracker, actor, 3);
+            DetectionState* data = Actor_RequestDetectionState(tracker, actor, 3);
             if (data) {
                 Timestamp lastSeen = data->GetLastSeen();
                 stale = AITimer_fTimer - lastSeen.seconds > *maxAge;

@@ -65,30 +65,30 @@ uint64_t hknpDeactivatedIsland_ctor(uint8_t* self)
 
 // @f4 0x141754e90
 namespace ns_hknpDeactivatedIsland_deleteAllCaches {
-struct Object;
+struct hknpDeactivatedIsland;
 
-struct Object
+struct hknpDeactivatedIsland
 {
-    void* m0; // +0x0
+    void* m_inactiveCaches_m_startBlock; // +0x0
     uint8_t pad8[0x4];
-    int mc; // +0xc
+    int m_inactiveCaches_m_numElements; // +0xc
     uint8_t pad10[0x38];
-    int m48; // +0x48
+    int m_bodyPairsWithoutCache_m_size; // +0x48
 };
 
 
-int hknpDeactivatedIsland_deleteAllCaches(Object* apArg1)
+int hknpDeactivatedIsland_deleteAllCaches(hknpDeactivatedIsland* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->mc = 0;
-    apArg1->m48 = 0;
+    apArg1->m_inactiveCaches_m_startBlock = 0;
+    apArg1->m_inactiveCaches_m_numElements = 0;
+    apArg1->m_bodyPairsWithoutCache_m_size = 0;
     return 0;
 }
 }   // namespace ns_hknpDeactivatedIsland_deleteAllCaches
 
 // @f4 0x141754eb0
 namespace ns_hknpDeactivatedIsland_findActivationInfo {
-struct Object
+struct ActivationInfo
 {
     uint64_t first;
     uint64_t second;
@@ -100,25 +100,25 @@ struct Key
     uint64_t second;
 };
 
-struct Object2
+struct hknpDeactivatedIsland
 {
-    uint64_t unk00;
+    uint64_t m_inactiveCaches_m_startBlock;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_inactiveChildCaches_m_startBlock;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_bodyIds_m_data;
     uint64_t unk28;
-    Object* elements;
-    int32_t count;
+    ActivationInfo* m_activationListeners_m_data;
+    int32_t m_activationListeners_m_size;
 };
 
-uint32_t hknpDeactivatedIsland_findActivationInfo(Object2* array, const Key* key)
+uint32_t hknpDeactivatedIsland_findActivationInfo(hknpDeactivatedIsland* array, const Key* key)
 {
-    int64_t count = array->count;
+    int64_t count = array->m_activationListeners_m_size;
     uint32_t index = 0;
     for (int64_t i = 0; i < count; ++i)
     {
-        if (array->elements[i].first == key->first && array->elements[i].second == key->second)
+        if (array->m_activationListeners_m_data[i].first == key->first && array->m_activationListeners_m_data[i].second == key->second)
             return index;
         ++index;
     }
@@ -8916,25 +8916,25 @@ void hknpDeactivationStepInfo::addAllBodyLinksSt(hknpWorld const & world, hkPoin
 
 // @f4 0x141757d70
 namespace ns_hknpDeactivationStepInfo_addActiveBodyPairsBegin {
-struct Object;
-struct Object2;
+struct hknpDeactivationStepInfo;
+struct hkUnionFind;
 
-struct Object
+struct hknpDeactivationStepInfo
 {
-    Object2* m0; // +0x0
+    hkUnionFind* m_unionFind; // +0x0
 };
 
-struct Object2
+struct hkUnionFind
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_isCollapsed; // +0xc
 };
 
 
-void* hknpDeactivationStepInfo_addActiveBodyPairsBegin(Object* apArg1)
+void* hknpDeactivationStepInfo_addActiveBodyPairsBegin(hknpDeactivationStepInfo* apArg1)
 {
-    void* value = apArg1->m0;
-    apArg1->m0->mc = 0;
+    void* value = apArg1->m_unionFind;
+    apArg1->m_unionFind->m_isCollapsed = 0;
     return value;
 }
 }   // namespace ns_hknpDeactivationStepInfo_addActiveBodyPairsBegin
@@ -8942,7 +8942,7 @@ void* hknpDeactivationStepInfo_addActiveBodyPairsBegin(Object* apArg1)
 // @f4 0x141757d90
 namespace ns_hknpDeactivationStepInfo_addActiveBodyPairs_hknpDeactivationManager {
 struct Object;
-struct Object2;
+struct hknpDeactivationStepInfo;
 struct Object3;
 
 struct Object
@@ -8951,7 +8951,7 @@ struct Object
     uint32_t m4;
 };
 
-struct Object2
+struct hknpDeactivationStepInfo
 {
     void* __restrict m0;
     Object* hknpDeactivationStepInfo_addActiveBodyPairs_hknpDeactivationManager();
@@ -8975,7 +8975,7 @@ void* hkBlockStreamBase_Reader_setToStartOfStream(void*);
 void* hkBlockStreamBase_Reader_advanceToNewBlock(void*);
 void* hkUnionFind_addEdge(void*, unsigned int, int);
 
-Object* Object2::hknpDeactivationStepInfo_addActiveBodyPairs_hknpDeactivationManager()
+Object* hknpDeactivationStepInfo::hknpDeactivationStepInfo_addActiveBodyPairs_hknpDeactivationManager()
 {
     StackObj20 tmp;
     hkBlockStreamBase_Reader_setToStartOfStream(&tmp);
@@ -9041,18 +9041,18 @@ __int64 hknpDeactivationStepInfo_addActiveBodyPairs_hknpGrid(__int64 obj, __int6
 
 // @f4 0x141757e90
 namespace ns_hknpDeactivationStepInfo_addActiveBodyPairsEnd {
-struct Object;
+struct hknpDeactivationStepInfo;
 
-struct Object
+struct hknpDeactivationStepInfo
 {
     uint8_t pad0[0x198];
-    unsigned char m198; // +0x198
+    unsigned char m_canAddEdges; // +0x198
 };
 
 
-void hknpDeactivationStepInfo_addActiveBodyPairsEnd(Object* apArg1)
+void hknpDeactivationStepInfo_addActiveBodyPairsEnd(hknpDeactivationStepInfo* apArg1)
 {
-    apArg1->m198 = 0;
+    apArg1->m_canAddEdges = 0;
 }
 }   // namespace ns_hknpDeactivationStepInfo_addActiveBodyPairsEnd
 
@@ -10026,7 +10026,7 @@ struct Elem4 { uint8_t d[4]; };
 struct Elem16 { uint8_t d[16]; };
 struct Elem8 { uint8_t d[8]; };
 
-struct Object {
+struct hknpDeactivatedIsland {
     uint8_t pad0[0x20];
     hkArray<Elem4> a20;
     hkArray<Elem16> a30;
@@ -10035,7 +10035,7 @@ struct Object {
     void hknpDeactivatedIsland_dtor();
 };
 
-void Object::hknpDeactivatedIsland_dtor()
+void hknpDeactivatedIsland::hknpDeactivatedIsland_dtor()
 {
     a40.clearAndDeallocate();
     a30.clearAndDeallocate();
@@ -10258,7 +10258,7 @@ namespace ns_hkArrayBase_hknpDeactivatedIsland_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -10267,7 +10267,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hknpDeactivatedIsland_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hknpDeactivatedIsland_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -10481,29 +10481,29 @@ template class hkArrayBase<hknpBodyIdPair>;
 namespace ns_hkArrayBase_hknpCollisionCacheRange_expandOne {
 struct QwordArray;
 
-struct Object
+struct hknpCollisionCacheRange
 {
-    uint64_t unk00;
+    uint64_t m_startBlock;
     uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t m_numElements;
 };
 
 struct EntryArray
 {
-    Object* data;
+    hknpCollisionCacheRange* data;
     int32_t size;
     uint32_t flags;
 };
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-Object* hkArrayBase_hknpCollisionCacheRange_expandOne(EntryArray* array, void* lock)
+hknpCollisionCacheRange* hkArrayBase_hknpCollisionCacheRange_expandOne(EntryArray* array, void* lock)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (QwordArray*)array, 0x10);
 
-    Object* entry = array->data + array->size;
+    hknpCollisionCacheRange* entry = array->data + array->size;
     if (entry != 0)
-        entry->unk0c = 0;
+        entry->m_numElements = 0;
 
     return array->data + array->size++;
 }
@@ -10934,16 +10934,16 @@ uint64_t* hkArray_hknpBodyIdPair_hkContainerHeapAllocator_expandOne(QwordArray* 
 namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_expandOne {
 struct QwordArray;
 
-struct Object
+struct hknpCollisionCacheRange
 {
-    uint64_t unk00;
+    uint64_t m_startBlock;
     uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t m_numElements;
 };
 
 struct EntryArray
 {
-    Object* data;
+    hknpCollisionCacheRange* data;
     int32_t size;
     uint32_t flags;
 };
@@ -10951,14 +10951,14 @@ struct EntryArray
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-Object* hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_expandOne(EntryArray* array)
+hknpCollisionCacheRange* hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_expandOne(EntryArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x10);
 
-    Object* entry = array->data + array->size;
+    hknpCollisionCacheRange* entry = array->data + array->size;
     if (entry != 0)
-        entry->unk0c = 0;
+        entry->m_numElements = 0;
 
     return array->data + array->size++;
 }

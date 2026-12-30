@@ -61,17 +61,17 @@ void* getVtablehclTaperedCapsuleShape()
 
 // @f4 0x141e038b0
 namespace ns_hclTaperedCapsuleShape_ctor_hkFinishLoadedObjectFlag {
-struct Object
+struct hclTaperedCapsuleShape
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int m_type;
 };
 extern void* hclTaperedCapsuleShape_vftable[];
 
-Object* hclTaperedCapsuleShape_ctor(Object* apThis)
+hclTaperedCapsuleShape* hclTaperedCapsuleShape_ctor(hclTaperedCapsuleShape* apThis)
 {
-	apThis->u10 = 3;
+	apThis->m_type = 3;
 	apThis->pVtable = hclTaperedCapsuleShape_vftable;
 	return apThis;
 }

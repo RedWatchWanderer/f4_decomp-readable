@@ -48,21 +48,21 @@ bool IsEqual(BSMultiBoundAABB* bound, BSMultiBoundAABB* other)
 
 // @f4 0x141cabe70
 namespace ns_BSMultiBoundAABB_CheckBound_BSMultiBound {
-struct Point3 {
+struct NiPoint3 {
   float x, y, z;
-  Point3() {}
-  Point3(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point3 operator-(const Point3 &v) const {
-    return Point3(x - v.x, y - v.y, z - v.z);
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3 operator-(const NiPoint3 &v) const {
+    return NiPoint3(x - v.x, y - v.y, z - v.z);
   }
 };
-extern const Point3 NiPoint3_ZERO;
+extern const NiPoint3 NiPoint3_ZERO;
 struct __declspec(align(16)) BoundVector {
   float x, y, z, w;
   __m128 packed() const { return _mm_load_ps(&x); }
 };
 struct NiBound {
-  Point3 center;
+  NiPoint3 center;
   union {
     float radius;
     int radiusBits;
@@ -85,15 +85,15 @@ struct BSMultiBoundShape {
   char shapeState[0x18];
   BoundVector center;
   BoundVector extents;
-  void BSMultiBoundOBB_GetVertices(Point3 *corners) const;
+  void BSMultiBoundOBB_GetVertices(NiPoint3 *corners) const;
 };
 struct BSMultiBound {
   char boundState[0x18];
   BSMultiBoundShape *shape;
 };
 struct BSMultiBoundAABB : BSMultiBoundShape {
-  bool containsPoint(const Point3 &point) const {
-    Point3 delta = point - Point3(center.x, center.y, center.z);
+  bool containsPoint(const NiPoint3 &point) const {
+    NiPoint3 delta = point - NiPoint3(center.x, center.y, center.z);
     return !(fabsf(delta.x) - extents.x > 0.01f ||
              fabsf(delta.y) - extents.y > 0.01f ||
              fabsf(delta.z) - extents.z > 0.01f);
@@ -105,10 +105,10 @@ int BSMultiBoundAABB::CheckBound(const BSMultiBound &bound) const {
   unsigned type = bound.shape->methods->type(bound.shape);
   if (type == 2) {
     const BSMultiBoundShape *other = bound.shape;
-    Point3 middle(other->center.x, other->center.y, other->center.z);
+    NiPoint3 middle(other->center.x, other->center.y, other->center.z);
     if (!containsPoint(middle))
       return 0;
-    Point3 corners[8];
+    NiPoint3 corners[8];
     other->BSMultiBoundOBB_GetVertices(corners);
     for (int i = 0; i < 8; ++i)
       if (!containsPoint(corners[i]))
@@ -211,14 +211,14 @@ bool BSMultiBoundAABB::CompletelyWithinFrustum(const NiFrustumPlanes& aPlanes) c
 
 // @f4 0x141cac550
 namespace ns_BSMultiBoundAABB_IntersectPlane {
-struct P3 { float x, y, z;
-    P3() {}
-    P3(float a, float b, float c) : x(a), y(b), z(c) {}
-    P3& operator=(const P3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+struct NiPoint3 { float x, y, z;
+    NiPoint3() {}
+    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-struct NiPlane { P3 m_kNormal; float m_fConstant; };
+struct NiPlane { NiPoint3 m_kNormal; float m_fConstant; };
 struct P3A { float x, y, z; uint32_t pad; };
-struct AABBShape { uint8_t unk00[32]; P3A Center; P3A HalfExtents; };
+struct BSMultiBoundAABB { uint8_t unk00[32]; P3A Center; P3A HalfExtents; };
 static int classify(float d)
 {
     if (d < 0.0f)
@@ -226,7 +226,7 @@ static int classify(float d)
     return d > 0.0f ? 1 : 0;
 }
 // src: PC_PDB_2019 0x141cac550
-bool BSMultiBoundAABB_IntersectPlane(const AABBShape* self, const NiPlane& aPlane)
+bool BSMultiBoundAABB_IntersectPlane(const BSMultiBoundAABB* self, const NiPlane& aPlane)
 {
     float xp = self->Center.x + self->HalfExtents.x;
     float xm = self->Center.x - self->HalfExtents.x;
@@ -234,19 +234,19 @@ bool BSMultiBoundAABB_IntersectPlane(const AABBShape* self, const NiPlane& aPlan
     float ym = self->Center.y - self->HalfExtents.y;
     float zp = self->Center.z + self->HalfExtents.z;
     float zm = self->Center.z - self->HalfExtents.z;
-    P3 kboxpoints[8];
-    kboxpoints[0] = P3( xp, yp, zp );
-    kboxpoints[1] = P3( xp, yp, zm );
-    kboxpoints[2] = P3( xp, ym, zp );
-    kboxpoints[3] = P3( xp, ym, zm );
-    kboxpoints[4] = P3( xm, yp, zp );
-    kboxpoints[5] = P3( xm, yp, zm );
-    kboxpoints[6] = P3( xm, ym, zp );
-    kboxpoints[7] = P3( xm, ym, zm );
+    NiPoint3 kboxpoints[8];
+    kboxpoints[0] = NiPoint3( xp, yp, zp );
+    kboxpoints[1] = NiPoint3( xp, yp, zm );
+    kboxpoints[2] = NiPoint3( xp, ym, zp );
+    kboxpoints[3] = NiPoint3( xp, ym, zm );
+    kboxpoints[4] = NiPoint3( xm, yp, zp );
+    kboxpoints[5] = NiPoint3( xm, yp, zm );
+    kboxpoints[6] = NiPoint3( xm, ym, zp );
+    kboxpoints[7] = NiPoint3( xm, ym, zm );
     int first = classify(aPlane.m_kNormal.x * kboxpoints[0].x + aPlane.m_kNormal.y * kboxpoints[0].y
                        + aPlane.m_kNormal.z * kboxpoints[0].z - aPlane.m_fConstant);
     for (int i = 0; i < 8; ++i) {
-        P3* p = kboxpoints + i;
+        NiPoint3* p = kboxpoints + i;
         int s = classify(aPlane.m_kNormal.x * p->x + aPlane.m_kNormal.y * p->y
                        + aPlane.m_kNormal.z * p->z - aPlane.m_fConstant);
         if (s != first)

@@ -126,7 +126,7 @@ uint64_t NiBezFloatKey_LoadBinary(uint64_t self, uint64_t stream)
 
 // @f4 0x141c4aea0
 namespace ns_NiBezFloatKey_SaveToStream {
-class Stream {
+class NiBinaryStream {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -136,12 +136,12 @@ public:
     virtual void unk28();
     virtual uint64_t unk30(void* destination, uint32_t size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Loader {
+struct NiStream {
     uint8_t field00[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 struct Record {
@@ -150,18 +150,18 @@ struct Record {
     uint32_t second;
 };
 
-void NiFloatKey_SaveBinary(Loader* loader, Record* record);
+void NiFloatKey_SaveBinary(NiStream* loader, Record* record);
 
-void NiBezFloatKey_SaveToStream(Loader* loader, Record* records, uint32_t count)
+void NiBezFloatKey_SaveToStream(NiStream* loader, Record* records, uint32_t count)
 {
     for (uint32_t i = 0; i < count; i++)
     {
         Record* record = &records[i];
         NiFloatKey_SaveBinary(loader, record);
-        Stream* stream = loader->stream;
-        stream->position += stream->unk30(&record->first, 4);
-        stream = loader->stream;
-        stream->position += stream->unk30(&record->second, 4);
+        NiBinaryStream* stream = loader->m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->unk30(&record->first, 4);
+        stream = loader->m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->unk30(&record->second, 4);
     }
 }
 }   // namespace ns_NiBezFloatKey_SaveToStream

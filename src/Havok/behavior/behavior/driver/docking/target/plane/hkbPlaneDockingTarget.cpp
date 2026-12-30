@@ -85,16 +85,16 @@ void hkbPlaneDockingTarget::getDockedTransform(const hkQsTransformf& undockedTra
 
 // @f4 0x141a7f530
 namespace ns_hkbPlaneDockingTarget_dtor {
-struct Object;
+struct hkbPlaneDockingTarget;
 
-struct Object
+struct hkbPlaneDockingTarget
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbPlaneDockingTarget_dtor(Object* apArg1)
+void* hkbPlaneDockingTarget_dtor(hkbPlaneDockingTarget* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

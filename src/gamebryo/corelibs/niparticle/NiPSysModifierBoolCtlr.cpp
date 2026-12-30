@@ -20,19 +20,19 @@ void NiPSysModifierBoolCtlr_CopyMembers(void)
 
 // @f4 0x141c80820
 namespace ns_NiPSysModifierBoolCtlr_LoadBinary {
-struct Stream
+struct NiStream
 {
     uint8_t streamState[0x200];
-    uint32_t version;
+    uint32_t m_uiNifFileVersion;
 };
 
-void NiPSysModifierCtlr_LoadBinary(void* record, Stream* stream);
-void NiStream_ReadLinkID(Stream* stream);
+void NiPSysModifierCtlr_LoadBinary(void* record, NiStream* stream);
+void NiStream_ReadLinkID(NiStream* stream);
 
-void NiPSysModifierBoolCtlr_LoadBinary(void* record, Stream* stream)
+void NiPSysModifierBoolCtlr_LoadBinary(void* record, NiStream* stream)
 {
     NiPSysModifierCtlr_LoadBinary(record, stream);
-    if (stream->version < 0x0a010068)
+    if (stream->m_uiNifFileVersion < 0x0a010068)
         return NiStream_ReadLinkID(stream);
 }
 }   // namespace ns_NiPSysModifierBoolCtlr_LoadBinary
@@ -41,7 +41,7 @@ void NiPSysModifierBoolCtlr_LoadBinary(void* record, Stream* stream)
 namespace ns_NiPSysModifierBoolCtlr_LinkObject {
 // Reference: saved FNV nipsysmodifieractivectlr.cpp; sibling worker-1 task-0865 retained separately read-only as sibling-0865-reference.cpp. Target allocation/constructor independently checked.
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-struct Ref{virtual void v0();virtual void DeleteThis();long count;Ref* NiBoolTimelineInterpolator_ctor_NiBoolData(void*);};struct Stream{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;unsigned version;void* NiStream_GetObjectFromLinkID();};struct Object{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;Ref* reference;void NiPSysModifierCtlr_LinkObject(Stream*);void NiPSysModifierBoolCtlr_LinkObject(Stream*);};void Object::NiPSysModifierBoolCtlr_LinkObject(Stream* stream){NiPSysModifierCtlr_LinkObject(stream);if(stream->version>=0xa010068)return;void* source=stream->NiStream_GetObjectFromLinkID();if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);Ref* result=(Ref*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x38,0,false);if(result)result=result->NiBoolTimelineInterpolator_ctor_NiBoolData(source);Ref* old=reference;if(old!=result){if(result)_InterlockedIncrement(&result->count);reference=result;if(old && !_InterlockedDecrement(&old->count))old->DeleteThis();}}
+struct Ref{virtual void v0();virtual void DeleteThis();long count;Ref* NiBoolTimelineInterpolator_ctor_NiBoolData(void*);};struct NiStream{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;unsigned version;void* NiStream_GetObjectFromLinkID();};struct NiPSysModifierBoolCtlr{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;Ref* reference;void NiPSysModifierCtlr_LinkObject(NiStream*);void NiPSysModifierBoolCtlr_LinkObject(NiStream*);};void NiPSysModifierBoolCtlr::NiPSysModifierBoolCtlr_LinkObject(NiStream* stream){NiPSysModifierCtlr_LinkObject(stream);if(stream->version>=0xa010068)return;void* source=stream->NiStream_GetObjectFromLinkID();if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);Ref* result=(Ref*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x38,0,false);if(result)result=result->NiBoolTimelineInterpolator_ctor_NiBoolData(source);Ref* old=reference;if(old!=result){if(result)_InterlockedIncrement(&result->count);reference=result;if(old && !_InterlockedDecrement(&old->count))old->DeleteThis();}}
 }   // namespace ns_NiPSysModifierBoolCtlr_LinkObject
 
 // @f4 0x141c80910
@@ -121,14 +121,14 @@ extern "C" void* NiBoolInterpolator_ctor_bool(void* self, uint8_t flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct NiPSysModifierBoolCtlr {
     void** vtable;
 };
 
-extern "C" void* NiPSysModifierBoolCtlr_CreatePoseInterpolator(Cls* self)
+extern "C" void* NiPSysModifierBoolCtlr_CreatePoseInterpolator(NiPSysModifierBoolCtlr* self)
 {
     uint8_t local;
-    reinterpret_cast<void(*)(Cls*, uint8_t*)>(self->vtable[0x41])(self, &local);
+    reinterpret_cast<void(*)(NiPSysModifierBoolCtlr*, uint8_t*)>(self->vtable[0x41])(self, &local);
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -204,7 +204,7 @@ void NiPSysModifierBoolCtlr_CreateBlendInterpolator(void* object, uint32_t index
 // @f4 0x141c80b40
 namespace ns_NiPSysModifierBoolCtlr_ctor_char {
 
-struct ParticleModifierController
+struct NiPSysModifierBoolCtlr
 {
     const void* dispatch;
 };
@@ -213,9 +213,9 @@ extern const void* NiPSysModifierBoolCtlr_vftable[];
 
 FixedString* BSFixedString_ctor_char(FixedString* copy, const FixedString& name);
 void BSFixedString_dtor(FixedString* name);
-void NiPSysModifierCtlr_ctor_BSFixedString(ParticleModifierController* controller, FixedString* name);
+void NiPSysModifierCtlr_ctor_BSFixedString(NiPSysModifierBoolCtlr* controller, FixedString* name);
 
-ParticleModifierController* NiPSysModifierBoolCtlr_ctor_char(ParticleModifierController* controller, const FixedString& modifierName)
+NiPSysModifierBoolCtlr* NiPSysModifierBoolCtlr_ctor_char(NiPSysModifierBoolCtlr* controller, const FixedString& modifierName)
 {
     FixedString name;
     NiPSysModifierCtlr_ctor_BSFixedString(controller, BSFixedString_ctor_char(&name, modifierName));
@@ -251,7 +251,7 @@ CombatInventoryItem* CombatInventoryItem::NiPSysModifierBoolCtlr_ctor()
 namespace ns_NiPSysModifierBoolCtlr_InterpolatorIsCorrectType {
 // NiPSysModifierBoolCtlr_InterpolatorIsCorrectType: calls virtual function 46 of the given object (this object is not used).
 // src: reasoned (name unknown)
-class Inner {
+class NiInterpolator {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -302,13 +302,13 @@ public:
     virtual void Unk2E();  // 170
 };
 
-struct Object {
+struct NiPSysModifierBoolCtlr {
     uint64_t unk00;  // 00
 
-    void NiPSysModifierBoolCtlr_InterpolatorIsCorrectType(Inner* a_object);
+    void NiPSysModifierBoolCtlr_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void Object::NiPSysModifierBoolCtlr_InterpolatorIsCorrectType(Inner* a_object)
+void NiPSysModifierBoolCtlr::NiPSysModifierBoolCtlr_InterpolatorIsCorrectType(NiInterpolator* a_object)
 {
     a_object->Unk2E();
 }

@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1416dcf50
-class Stream
+class hkStreamReader
 {
 public:
     virtual void unk00();
@@ -14,7 +14,7 @@ public:
     virtual int unk28(void* buffer, int count);
 };
 
-int hkStreamReader_skip(Stream* stream, int total)
+int hkStreamReader_skip(hkStreamReader* stream, int total)
 {
     int remaining = total;
     if (total != 0)

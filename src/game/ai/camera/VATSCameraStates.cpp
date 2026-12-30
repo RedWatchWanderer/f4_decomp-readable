@@ -216,7 +216,7 @@ struct DampedPosition
     float timeStep;
 };
 
-struct PositionController
+struct StateOutput
 {
     uint8_t controllerState[0x3c];
     float position;
@@ -224,7 +224,7 @@ struct PositionController
 
 void BSSpring_SpringState_float_Simulate(DampedPosition* spring, float timeStep, const float* target);
 
-void VATSCamera_ModFuncFOVSpring_Execute(PositionController* controller, DampedPosition* spring)
+void VATSCamera_ModFuncFOVSpring_Execute(StateOutput* controller, DampedPosition* spring)
 {
     float& position = controller->position;
     BSSpring_SpringState_float_Simulate(spring, spring->timeStep, &position);
@@ -320,7 +320,7 @@ struct HeapArray {
 extern void* VATSCamera_BaseState_vftable[];
 
 // src: RTTI VATSCamera::BaseState
-struct VATSCameraBaseState {
+struct BaseState {
     void** vtable;
     HeapArray array;
 
@@ -328,7 +328,7 @@ struct VATSCameraBaseState {
 };
 
 // The visitor's destructor body: back to its own vtable, then the array is torn down.
-void VATSCameraBaseState::VATSCamera_BaseState_dtor()
+void BaseState::VATSCamera_BaseState_dtor()
 {
     vtable = VATSCamera_BaseState_vftable;
     array.Destroy();
@@ -349,7 +349,7 @@ public:
     virtual void unknown000(void* object);
 };
 
-class Collection
+class BaseState
 {
 public:
     void VATSCamera_BaseState_Update(void* object);
@@ -360,7 +360,7 @@ public:
     uint32_t count;
 };
 
-void Collection::VATSCamera_BaseState_Update(void* object)
+void BaseState::VATSCamera_BaseState_Update(void* object)
 {
     Element** begin = count == 0 ? 0 : items;
     Element** end = count == 0 ? 0 : items + count;
@@ -605,30 +605,30 @@ VATSCamera::LookAtCameraState::Data::~Data()
 
 // @f4 0x14083f2f0
 namespace ns_VATSCamera_LookAtCameraState_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct LookAtCameraState;
+struct NiAVObject;
+struct TESObjectREFR;
 struct Object4;
 
-struct Object
+struct LookAtCameraState
 {
     void* m0; // +0x0
     void* m8; // +0x8
     uint8_t pad10[0x8];
     int m18; // +0x18
     uint8_t pad1c[0x4];
-    Object3* m20; // +0x20
-    Object2* __restrict m28; // +0x28
+    TESObjectREFR* m20; // +0x20
+    NiAVObject* __restrict m28; // +0x28
 };
 
-struct Object2
+struct NiAVObject
 {
     virtual void vf0();
     virtual void* vf1();
-    uint32_t m8; // +0x8
+    uint32_t m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct TESObjectREFR
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -648,14 +648,14 @@ void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 
-void VATSCamera_LookAtCameraState_dtor(Object* apArg1)
+void VATSCamera_LookAtCameraState_dtor(LookAtCameraState* apArg1)
 {
     apArg1->m0 = VATSCamera_LookAtCameraState_vftable;
     if (apArg1->m28 != 0)
     {
-        Object2* value;
+        NiAVObject* value;
         value = apArg1->m28;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m28->m8);
+        long count0 = _InterlockedDecrement((long*)&apArg1->m28->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
@@ -724,25 +724,25 @@ struct NiTransform {
 };
 extern const NiPoint3 NiPoint3_ZERO;
 
-struct CameraRef {
-    virtual ~CameraRef();
+struct NiAVObject {
+    virtual ~NiAVObject();
     virtual void deleteThis();
-    long refs;
-    void retain() { _InterlockedIncrement(&refs); }
+    long m_uiRefCount;
+    void retain() { _InterlockedIncrement(&m_uiRefCount); }
     long release() {
-        const long remaining = _InterlockedDecrement(&refs);
+        const long remaining = _InterlockedDecrement(&m_uiRefCount);
         if (!remaining)
             deleteThis();
         return remaining;
     }
 };
-struct HandleRef : CameraRef {
+struct HandleRef : NiAVObject {
     void release() {
-        if ((_InterlockedDecrement(&refs) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             deleteThis();
     }
 };
-struct CameraTarget {
+struct TESObjectREFR {
     unsigned char form[32];
     HandleRef handle;
     void retain() { handle.retain(); }
@@ -761,10 +761,10 @@ template <class T> struct CameraPointer {
         }
     }
 };
-bool VATSCamera_GetBoundValues(CameraTarget *, NiPoint3 &, float &);
-struct LookAtInput {
-    CameraTarget *target;
-    CameraRef *node;
+bool VATSCamera_GetBoundValues(TESObjectREFR *, NiPoint3 &, float &);
+struct Data {
+    TESObjectREFR *target;
+    NiAVObject *node;
     const NiTransform *transform;
 };
 template <class T> struct CameraSpring {
@@ -778,10 +778,10 @@ class VATSCamera {
 
 // src: RTTI LookAtCameraState and its camera modifier types
 struct VATSCamera::LookAtCameraState {
-    void Activate(const LookAtInput &input);
+    void Activate(const Data &input);
     unsigned char baseState[32];
-    CameraPointer<CameraTarget> target;
-    CameraPointer<CameraRef> node;
+    CameraPointer<TESObjectREFR> target;
+    CameraPointer<NiAVObject> node;
     CameraSpring<NiPoint3> angles;
     CameraSpring<float> fov;
     unsigned char modifierData[32];
@@ -790,7 +790,7 @@ struct VATSCamera::LookAtCameraState {
     float targetScale, radius, speed, targetWeight;
 };
 
-void VATSCamera::LookAtCameraState::Activate(const LookAtInput &input) {
+void VATSCamera::LookAtCameraState::Activate(const Data &input) {
     angles.position = NiPoint3_ZERO;
     angles.velocity = NiPoint3_ZERO;
     angles.stiffness = 1;
@@ -828,15 +828,15 @@ struct CameraAngles {
     float third;
 };
 
-struct CameraTransform {
+struct StateOutput {
     float rotation[3][4];
     float translation[3];
     float scale;
     void GetAngles(CameraAngles& output) const;
 };
 
-void NiMatrix3_ToEulerAnglesZYX(const CameraTransform* transform, float& third, float& second, float& first);
-inline void CameraTransform::GetAngles(CameraAngles& output) const
+void NiMatrix3_ToEulerAnglesZYX(const StateOutput* transform, float& third, float& second, float& first);
+inline void StateOutput::GetAngles(CameraAngles& output) const
 {
     NiMatrix3_ToEulerAnglesZYX(this, output.third, output.second, output.first);
 }
@@ -865,10 +865,10 @@ struct LookAtCameraState {
     char unknown5[8];
     float secondSetting;
 
-    void PreUpdate(const CameraTransform* transform, float duration);
+    void PreUpdate(const StateOutput* transform, float duration);
 };
 
-void LookAtCameraState::PreUpdate(const CameraTransform* transform, float duration)
+void LookAtCameraState::PreUpdate(const StateOutput* transform, float duration)
 {
     firstSetting = fVATSLookAtPositionSpring_uValue_str;
     secondSetting = fVATSLookAtExtentSpring_uValue_str;
@@ -1038,7 +1038,7 @@ void VATSCamera::ActorLookCameraState::Activate(const Data& arData)
 
 // @f4 0x14083fa20
 namespace ns_VATSCamera_ActorLookCameraState_PreUpdate {
-class CameraActor {
+class Actor {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -1247,10 +1247,10 @@ struct ActorLookCameraState {
     float heading;
     char reserved[4];
     float pitch;
-    CameraActor* actor;
+    Actor* actor;
 };
 
-extern float Actor_GetLooking(CameraActor*);
+extern float Actor_GetLooking(Actor*);
 
 void VATSCamera_ActorLookCameraState_PreUpdate(ActorLookCameraState* state)
 {
@@ -1732,14 +1732,14 @@ void* VATSCamera_ActorLookCameraState_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x140840720
 namespace ns_VATSCamera_BaseState_scalar_deleting_dtor {
-struct Object;
+struct BaseState;
 
-struct Object
+struct BaseState
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* Mods_pBuffer; // +0x8
     uint8_t pad10[0x8];
-    int m18; // +0x18
+    int Mods_iSize; // +0x18
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1751,16 +1751,16 @@ void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-void* VATSCamera_BaseState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* VATSCamera_BaseState_scalar_deleting_dtor(BaseState* apArg1, int apArg2)
 {
     apArg1->m0 = VATSCamera_BaseState_vftable;
-    if ((&apArg1->m8)[0] != 0)
+    if ((&apArg1->Mods_pBuffer)[0] != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m8, apArg2);
-        apArg1->m18 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->Mods_pBuffer, apArg2);
+        apArg1->Mods_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m18);
-    BSTArrayHeapAllocator_dtor(&apArg1->m8);
+    BSTArrayBase_dtor(&apArg1->Mods_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->Mods_pBuffer);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1822,12 +1822,12 @@ struct ItemArray : BSTArrayHeapAllocator {
     }
 };
 
-struct CameraState {
+struct StationaryCameraState {
     void* vtable;
     ItemArray items;
 };
 
-CameraState* VATSCamera_StationaryCameraState_scalar_deleting_dtor(CameraState* object, int flags)
+StationaryCameraState* VATSCamera_StationaryCameraState_scalar_deleting_dtor(StationaryCameraState* object, int flags)
 {
     object->vtable = VATSCamera_BaseState_vftable;
     object->items.Destroy();
@@ -1888,18 +1888,18 @@ struct FOVSpringModifier {
 };
 
 // The object whose field receives the spring output.
-struct FOVSpringOutput {
+struct StateOutput {
     char unknown[0x3c];
-    float value;
+    float fFOV;
 };
 
 void BSSpring_SpringState_float_Simulate(FOVSpringState* spring, float target, float* out);
 
 // Advances the spring toward its target and copies the current value into the output field.
-void VATSCamera_Modifier_Call_ModFuncFOVSpring(FOVSpringModifier* self, FOVSpringOutput* output) {
+void VATSCamera_Modifier_Call_ModFuncFOVSpring(FOVSpringModifier* self, StateOutput* output) {
     FOVSpringState* spring = self->spring;
-    BSSpring_SpringState_float_Simulate(spring, spring->target, &output->value);
-    output->value = spring->current;
+    BSSpring_SpringState_float_Simulate(spring, spring->target, &output->fFOV);
+    output->fFOV = spring->current;
 }
 }   // namespace ns_VATSCamera_Modifier_Call_ModFuncFOVSpring
 

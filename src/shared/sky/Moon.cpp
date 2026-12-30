@@ -129,32 +129,32 @@ Moon::Moon(const char* name,
 // @f4 0x140647230
 namespace ns_Moon_dtor {
 struct Moon;
-struct Object2;
+struct BSTriShape;
 struct Object3;
-struct Object4;
+struct NiNode;
 struct Object5;
 struct Object6;
 struct Object7;
-struct Object10;
+struct NiBillboardNode;
 
 struct Moon
 {
     void* m0;
     Object6* spRoot_m_pObject;
-    Object10* spMoonBaseNode_m_pObject;
+    NiBillboardNode* spMoonBaseNode_m_pObject;
     Object5* spMoonNode_m_pObject;
-    Object4* spShadowNode_m_pObject;
+    NiNode* spShadowNode_m_pObject;
     Object3* spMoonMesh_m_pObject;
-    Object2* spShadowMesh_m_pObject;
+    BSTriShape* spShadowMesh_m_pObject;
     uint8_t pad38[0x80];
     uint8_t* strTextures;
 };
 
-struct Object2
+struct BSTriShape
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object3
@@ -164,11 +164,11 @@ struct Object3
     int m8;
 };
 
-struct Object4
+struct NiNode
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object5
@@ -253,7 +253,7 @@ struct Object7
     virtual void* vf61(void*);
 };
 
-struct Object10
+struct NiBillboardNode
 {
     virtual void vf0();
     virtual void* vf1();
@@ -272,9 +272,9 @@ void Moon_dtor(Moon* apThis)
     apThis->m0 = Moon_vftable;
     if (apThis->spShadowMesh_m_pObject != 0)
     {
-        Object2* value = apThis->spShadowMesh_m_pObject;
+        BSTriShape* value = apThis->spShadowMesh_m_pObject;
         apThis->spShadowMesh_m_pObject = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
@@ -291,9 +291,9 @@ void Moon_dtor(Moon* apThis)
     }
     if (apThis->spShadowNode_m_pObject != 0)
     {
-        Object4* value5 = apThis->spShadowNode_m_pObject;
+        NiNode* value5 = apThis->spShadowNode_m_pObject;
         apThis->spShadowNode_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value5->m8) == 0)
+        if (_InterlockedDecrement((long*)&value5->m_uiRefCount) == 0)
         {
             value5->vf1();
         }
@@ -340,8 +340,8 @@ void Moon_dtor(Moon* apThis)
     } while (count >= 0);
     if (apThis->spShadowMesh_m_pObject != 0)
     {
-        Object2* value21 = apThis->spShadowMesh_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spShadowMesh_m_pObject->m8) == 0)
+        BSTriShape* value21 = apThis->spShadowMesh_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spShadowMesh_m_pObject->m_uiRefCount) == 0)
         {
             value21->vf1();
         }
@@ -356,8 +356,8 @@ void Moon_dtor(Moon* apThis)
     }
     if (apThis->spShadowNode_m_pObject != 0)
     {
-        Object4* value25 = apThis->spShadowNode_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spShadowNode_m_pObject->m8) == 0)
+        NiNode* value25 = apThis->spShadowNode_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spShadowNode_m_pObject->m_uiRefCount) == 0)
         {
             value25->vf1();
         }
@@ -372,7 +372,7 @@ void Moon_dtor(Moon* apThis)
     }
     if (apThis->spMoonBaseNode_m_pObject != 0)
     {
-        Object10* value29 = apThis->spMoonBaseNode_m_pObject;
+        NiBillboardNode* value29 = apThis->spMoonBaseNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spMoonBaseNode_m_pObject->m8) == 0)
         {
             value29->vf1();
@@ -424,16 +424,16 @@ struct Holder {
     uint64_t unk98;
 };
 
-struct Intermediate {
+struct BSTriShape {
     uint8_t unk00[0x138];
     Holder* target;
 };
 
-struct Object {
+struct Moon {
     uint8_t unk00[0x20];
     uint8_t pad20[0x8];
-    Intermediate* primary;
-    Intermediate* secondary;
+    BSTriShape* spMoonMesh;
+    BSTriShape* spShadowMesh;
 };
 
 static __forceinline bool IsMatchingType(Holder* holder)
@@ -473,10 +473,10 @@ static __forceinline void ProcessHolder(Holder* holder)
 }
 
 // src: PC_PDB_2019 0x1406483a0
-void Moon_RemoveTextures(Object* object)
+void Moon_RemoveTextures(Moon* object)
 {
-    ProcessHolder(object->primary->target);
-    ProcessHolder(object->secondary->target);
+    ProcessHolder(object->spMoonMesh->target);
+    ProcessHolder(object->spShadowMesh->target);
 }
 }   // namespace ns_Moon_RemoveTextures
 
@@ -582,9 +582,9 @@ bool Moon_lambda_4dbb3a10_helper_func_cdecl(void* const& item)
 
 // @f4 0x1406487b0
 namespace ns_NiBillboardNode_ctor {
-struct Object;
+struct NiBillboardNode;
 
-struct Object
+struct NiBillboardNode
 {
 	void** pVtable;
 	char pad08[0x138];
@@ -592,9 +592,9 @@ struct Object
 };
 
 extern void* NiBillboardNode_vftable[];
-void NiNode_ctor(Object*, unsigned int);
+void NiNode_ctor(NiBillboardNode*, unsigned int);
 
-Object* NiBillboardNode_ctor(Object* apThis)
+NiBillboardNode* NiBillboardNode_ctor(NiBillboardNode* apThis)
 {
 	NiNode_ctor(apThis, 0);
 	apThis->pVtable = NiBillboardNode_vftable;
@@ -765,21 +765,21 @@ namespace ns_Sky_GetSunriseBegin {
 extern "C" float Sky_GetSunriseBegin_fcache;
 extern "C" const float real_3e2aaaab;
 
-struct Sky_GetSunriseBegin_Struct {
+struct Sky {
     uint8_t unk00[0x40];
-    uint8_t* unk40;
+    uint8_t* pCurrentClimate;
     uint8_t unk48[0x394 - 0x48];
-    uint32_t unk394;
+    uint32_t uiFlags;
 };
 
-extern "C" float Sky_GetSunriseBegin(Sky_GetSunriseBegin_Struct* self)
+extern "C" float Sky_GetSunriseBegin(Sky* self)
 {
-    if ((self->unk394 & 0x200) != 0) {
-        uint8_t* p = self->unk40;
+    if ((self->uiFlags & 0x200) != 0) {
+        uint8_t* p = self->pCurrentClimate;
         if (p != nullptr) {
             int32_t v = p[0x80];
             Sky_GetSunriseBegin_fcache = static_cast<float>(v) * real_3e2aaaab;
-            self->unk394 &= 0xFFFFFDFF;
+            self->uiFlags &= 0xFFFFFDFF;
         }
     }
     return Sky_GetSunriseBegin_fcache;
@@ -936,7 +936,7 @@ namespace ns_NiPointer_NiBillboardNode_Release {
 // NiPointer_NiBillboardNode_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiBillboardNode {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -947,10 +947,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiBillboardNode_Release(Inner* a_object);
+    void NiPointer_NiBillboardNode_Release(NiBillboardNode* a_object);
 };
 
-void Object::NiPointer_NiBillboardNode_Release(Inner* a_object)
+void Object::NiPointer_NiBillboardNode_Release(NiBillboardNode* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();
@@ -998,18 +998,18 @@ uint64_t NiBillboardNode_SetField(uint64_t self, uint64_t uVal, uint64_t uMask, 
 
 // @f4 0x140648c80
 namespace ns_NiBillboardNode_SetMode {
-struct Object;
+struct NiBillboardNode;
 
-struct Object
+struct NiBillboardNode
 {
 	char pad00[0x140];
-	unsigned short u140;
+	unsigned short m_uFlags;
 };
 
-void NiBillboardNode_SetMode(Object* apThis, unsigned short auiArg1)
+void NiBillboardNode_SetMode(NiBillboardNode* apThis, unsigned short auiArg1)
 {
-	apThis->u140 = apThis->u140 & 0xfff8;
-	apThis->u140 = apThis->u140 | (unsigned short)auiArg1;
+	apThis->m_uFlags = apThis->m_uFlags & 0xfff8;
+	apThis->m_uFlags = apThis->m_uFlags | (unsigned short)auiArg1;
 }
 }   // namespace ns_NiBillboardNode_SetMode
 
@@ -1017,23 +1017,23 @@ void NiBillboardNode_SetMode(Object* apThis, unsigned short auiArg1)
 namespace ns_NiAlphaProperty_SetNoSorter {
 // NiAlphaProperty_SetNoSorter: sets or clears flag 0x2000 of the 16-bit flags at +0x28.
 // src: reasoned (name unknown)
-struct Object {
+struct NiAlphaProperty {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint16_t flags;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint16_t m_uFlags;  // 28
 
     void NiAlphaProperty_SetNoSorter(bool a_set);
 };
 
-void Object::NiAlphaProperty_SetNoSorter(bool a_set)
+void NiAlphaProperty::NiAlphaProperty_SetNoSorter(bool a_set)
 {
     if (a_set) {
-        flags |= 0x2000;
+        m_uFlags |= 0x2000;
     } else {
-        flags &= ~0x2000;
+        m_uFlags &= ~0x2000;
     }
 }
 }   // namespace ns_NiAlphaProperty_SetNoSorter

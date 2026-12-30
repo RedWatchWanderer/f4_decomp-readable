@@ -417,7 +417,7 @@ struct hkbEvent
 
 void hkQueue_hkbEvent_enqueue(hkbEventQueue* queue, const hkbEvent* event);
 
-class hkbCharacterOwner
+class hkbSymbolIdMap
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -427,7 +427,7 @@ public:
 struct hkbBehaviorHolder
 {
     char pad00[0xf0];
-    hkbCharacterOwner* m_owner;         // 0xf0
+    hkbSymbolIdMap* m_owner;         // 0xf0
 };
 
 struct hkbCharacter
@@ -447,7 +447,7 @@ struct hkbContext
     hkbEventQueue* m_eventQueue;        // 0x20
 };
 
-struct hkbFootIkLeg
+struct Leg
 {
     char pad00[0x50];
     int m_footIkEventId;                // 0x50
@@ -473,7 +473,7 @@ class hkbFootIkModifier : public hkbModifier
 public:
     virtual void update(const hkbContext& context, float timestep);
 
-    hkbFootIkLeg* m_legsData;           // 0x88
+    Leg* m_legsData;           // 0x88
     int m_legsSize;                     // 0x90
 };
 
@@ -486,11 +486,11 @@ void hkbFootIkModifier::update(const hkbContext& context, float timestep)
     const int numLegs = m_legsSize;
     for (int i = 0; i < numLegs; i++)
     {
-        hkbFootIkLeg& leg = m_legsData[i];
+        Leg& leg = m_legsData[i];
         if (leg.m_isTrackingOn && !leg.m_isTrackingOff && leg.m_footIkEventId != -1)
         {
             hkbBehaviorHolder* holder = context.m_behavior;
-            hkbCharacterOwner* owner = holder->m_owner;
+            hkbSymbolIdMap* owner = holder->m_owner;
             hkbBehaviorGraph* root = context.m_rootBehavior;
             if (!root)
                 root = context.m_character->m_behavior;
@@ -934,10 +934,10 @@ template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> 
 
 // @f4 0x141edcad0
 namespace ns_hkbFootIkModifier_Leg_ctor {
-struct Object;
+struct Leg;
 struct Object2;
 
-struct Object
+struct Leg
 {
     __m128 m0; // +0x0
     __m128 m10; // +0x10
@@ -1021,7 +1021,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbFootIkModifier_Leg_ctor(Object2* apArg1, Object* apArg2)
+void* hkbFootIkModifier_Leg_ctor(Object2* apArg1, Leg* apArg2)
 {
     apArg1->m0 = apArg2->m0;
     apArg1->m10 = apArg2->m10;

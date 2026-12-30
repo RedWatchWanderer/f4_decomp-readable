@@ -42,14 +42,14 @@ struct ContextSave
     uint32_t old;
 };
 
-struct ScrapBuffer
+struct AutoScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
-struct FullNameText
+struct BGSLocalizedString
 {
-    void* text;
+    void* StringData;
 };
 
 class TESObjectLIGH
@@ -112,13 +112,13 @@ bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void    TESForm_LoadData(TESObjectLIGH* form, TESFile* file, void* buffer, uint32_t size);
 void    TESTexture_LoadTextureChunk(void* texture, TESFile* file);
 void    TESForm_LoadVMData(TESObjectLIGH* form, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
-void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
-void    BGSLocalizedString_ctor(FullNameText* text);
-void    BGSLocalizedString_LoadChunk(FullNameText* text, TESFile* file);
-void    TESFullName_SetSparseFullName(TESObjectLIGH* form, FullNameText* text);
-void    BSFixedStringCS_dtor(FullNameText* text);
+void    BGSLocalizedString_ctor(BGSLocalizedString* text);
+void    BGSLocalizedString_LoadChunk(BGSLocalizedString* text, TESFile* file);
+void    TESFullName_SetSparseFullName(TESObjectLIGH* form, BGSLocalizedString* text);
+void    BSFixedStringCS_dtor(BGSLocalizedString* text);
 void    BGSMessageIcon_LoadMessageIcon(void* icon, TESFile* file);
 void    TESForm_LoadSoundTagComponent(TESObjectLIGH* form, TESFile* file);
 void    TESModel_LoadModelChunk(void* model, TESFile* file);
@@ -153,9 +153,9 @@ bool TESObjectLIGH::Load(TESFile* file)
         case 0x44494445:
             {
                 ContextSave context(0x62);
-                ScrapBuffer buffer;
+                AutoScrapBuffer buffer;
                 MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-                char* text = buffer.data;
+                char* text = buffer.pPtr;
                 TESFile_GetChunkData_uint(file, text, file->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -179,7 +179,7 @@ bool TESObjectLIGH::Load(TESFile* file)
             break;
         case 0x4c4c5546:
             {
-                FullNameText name;
+                BGSLocalizedString name;
                 BGSLocalizedString_ctor(&name);
                 BGSLocalizedString_LoadChunk(&name, file);
                 TESFullName_SetSparseFullName(this, &name);

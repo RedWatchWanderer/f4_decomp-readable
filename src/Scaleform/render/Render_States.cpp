@@ -11,15 +11,15 @@ namespace ns_Scaleform_Render_FilterState_ctor {
 extern "C" void* Scaleform_Render_FilterState_InterfaceImpl;
 extern "C" void Scaleform_Render_FilterSet_Freeze(void* self);
 
-struct Scaleform_Render_FilterState_ctor_Struct {
-    void* vtable;
-    void* unk08;
+struct FilterState {
+    void* pInterface;
+    void* pData;
 };
 
-extern "C" Scaleform_Render_FilterState_ctor_Struct* Scaleform_Render_FilterState_ctor(Scaleform_Render_FilterState_ctor_Struct* self, void* arg)
+extern "C" FilterState* Scaleform_Render_FilterState_ctor(FilterState* self, void* arg)
 {
-    self->vtable = &Scaleform_Render_FilterState_InterfaceImpl;
-    self->unk08 = arg;
+    self->pInterface = &Scaleform_Render_FilterState_InterfaceImpl;
+    self->pData = arg;
     void** vtbl = reinterpret_cast<void**>(Scaleform_Render_FilterState_InterfaceImpl);
     typedef void (*VFunc)(void*, void*, void*);
     VFunc func = reinterpret_cast<VFunc>(vtbl[1]);
@@ -31,17 +31,17 @@ extern "C" Scaleform_Render_FilterState_ctor_Struct* Scaleform_Render_FilterStat
 
 // @f4 0x142326270
 namespace ns_Scaleform_Render_MaskNodeState_Interface_ctor {
-struct Object;
+struct Interface;
 
-struct Object
+struct Interface
 {
 	char* p0;
 };
 
 extern char Scaleform_Render_MaskNodeState_Interface_vftable[];
-void Scaleform_Render_StateData_Interface_ctor(Object*, unsigned int);
+void Scaleform_Render_StateData_Interface_ctor(Interface*, unsigned int);
 
-Object* Scaleform_Render_MaskNodeState_Interface_ctor(Object* apThis)
+Interface* Scaleform_Render_MaskNodeState_Interface_ctor(Interface* apThis)
 {
 	Scaleform_Render_StateData_Interface_ctor(apThis, 4);
 	apThis->p0 = Scaleform_Render_MaskNodeState_Interface_vftable;
@@ -51,17 +51,17 @@ Object* Scaleform_Render_MaskNodeState_Interface_ctor(Object* apThis)
 
 // @f4 0x1423262a0
 namespace ns_Scaleform_Render_OrigScale9ParentState_Interface_ctor {
-struct Object;
+struct Interface;
 
-struct Object
+struct Interface
 {
 	char* p0;
 };
 
 extern char Scaleform_Render_OrigScale9ParentState_Interface_vftable[];
-void Scaleform_Render_StateData_Interface_ctor(Object*, unsigned int);
+void Scaleform_Render_StateData_Interface_ctor(Interface*, unsigned int);
 
-Object* Scaleform_Render_OrigScale9ParentState_Interface_ctor(Object* apThis)
+Interface* Scaleform_Render_OrigScale9ParentState_Interface_ctor(Interface* apThis)
 {
 	Scaleform_Render_StateData_Interface_ctor(apThis, 8);
 	apThis->p0 = Scaleform_Render_OrigScale9ParentState_Interface_vftable;

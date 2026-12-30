@@ -40,7 +40,7 @@ struct Inner {
     uint64_t unk88;
 };
 
-struct Obj {
+struct bhkNPCollisionObject {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -48,7 +48,7 @@ struct Obj {
     void* unk20;
 };
 
-extern "C" int bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl(Obj* self)
+extern "C" int bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl(bhkNPCollisionObject* self)
 {
     void* p = self->unk20;
     if (p != nullptr && *(void**)((uint8_t*)p + 0x18) != nullptr) {
@@ -88,17 +88,17 @@ uint32_t BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_BSIntToType(uint64_t
 
 // @f4 0x141d820e0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked {
-struct RefObj {
-    virtual ~RefObj();
+struct bhkNPCollisionObjectUnlinked {
+    virtual ~bhkNPCollisionObjectUnlinked();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct NiPtr {
-    RefObj* ptr;
+    bhkNPCollisionObjectUnlinked* ptr;
 
     __forceinline ~NiPtr() {
-        RefObj* p = ptr;
+        bhkNPCollisionObjectUnlinked* p = ptr;
         if (p) {
             long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
             if (c == 0) {
@@ -349,7 +349,7 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(Object* apArg1, 
 
 // @f4 0x141d824c0
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -357,12 +357,12 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase
 
@@ -478,15 +478,15 @@ void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase
 
 // @f4 0x141d82560
 namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject {
-struct NiGeom {
+struct bhkNPCollisionObjectUnlinked {
     uint64_t unk00;
     volatile long refCount;
 };
 
 struct NiPtr {
-    NiGeom* ptr;
+    bhkNPCollisionObjectUnlinked* ptr;
     NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        NiGeom* p = other.ptr;
+        bhkNPCollisionObjectUnlinked* p = other.ptr;
         if (p) {
             _InterlockedIncrement(&p->refCount);
         }
@@ -503,7 +503,7 @@ struct ScatterEntry {
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, NiGeom* key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, bhkNPCollisionObjectUnlinked* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -739,8 +739,8 @@ bhkNPCollisionObject::bhkNPCollisionObject()
 namespace ns_bhkNPCollisionObjectBase_ctor {
 // Reference: saved FNV base-constructor/derived-vtable/zero-word constructor pattern; reference names are not target identities.
 extern const unsigned char bhkNPCollisionObjectBase_vftable[];
-struct Object {const void* vtable;void* field8;void* field10;unsigned short flags;void NiCollisionObject_ctor();Object* bhkNPCollisionObjectBase_ctor();};
-Object* Object::bhkNPCollisionObjectBase_ctor(){NiCollisionObject_ctor();vtable=bhkNPCollisionObjectBase_vftable;flags=0;return this;}
+struct bhkNPCollisionObjectBase {const void* vtable;void* field8;void* field10;unsigned short flags;void NiCollisionObject_ctor();bhkNPCollisionObjectBase* bhkNPCollisionObjectBase_ctor();};
+bhkNPCollisionObjectBase* bhkNPCollisionObjectBase::bhkNPCollisionObjectBase_ctor(){NiCollisionObject_ctor();vtable=bhkNPCollisionObjectBase_vftable;flags=0;return this;}
 }   // namespace ns_bhkNPCollisionObjectBase_ctor
 
 // @f4 0x141d82a40
@@ -831,16 +831,16 @@ struct RefCountedVTable {
     void (*Release)(RefCounted* self);
 };
 
-struct TargetObject {
+struct bhkNPCollisionProxyObject {
     uint64_t unk_field_1;
     uint64_t unk_field_2;
-    uint64_t unk_field_3;
+    uint64_t m_pkSceneObject;
     uint64_t unk_field_4;
-    RefCounted* refCounted;
+    RefCounted* spCollisionObject;
 };
 
-void bhkNPCollisionProxyObject_dtor(TargetObject* self) {
-    RefCounted* rc = self->refCounted;
+void bhkNPCollisionProxyObject_dtor(bhkNPCollisionProxyObject* self) {
+    RefCounted* rc = self->spCollisionObject;
     if (rc != nullptr) {
         if (_InterlockedDecrement((long*)&rc->refCount) == 0) {
             RefCountedVTable* vtable = *(RefCountedVTable**)rc;

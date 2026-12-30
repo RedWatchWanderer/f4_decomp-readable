@@ -17,22 +17,22 @@
 namespace ns_hkbAnimationBindingWithTriggers_ctor {
 extern void* hkbAnimationBindingWithTriggers_vftable;
 
-struct Object
+struct hkbAnimationBindingWithTriggers
 {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
+    uint64_t m_binding;
+    uint64_t m_triggers_m_data;
+    uint32_t m_triggers_m_size;
+    uint32_t m_triggers_m_capacityAndFlags;
 };
 
 void hkStringPtr_ctor(void* arg);
 
-Object* hkbAnimationBindingWithTriggers_ctor(Object* object)
+hkbAnimationBindingWithTriggers* hkbAnimationBindingWithTriggers_ctor(hkbAnimationBindingWithTriggers* object)
 {
-    object->unk08 = 0xffff0001;
+    object->m_memSizeAndRefCount = 0xffff0001;
     object->vtable = &hkbAnimationBindingWithTriggers_vftable;
     uint8_t* base = (uint8_t*)object;
     uint64_t* p10 = (uint64_t*)(base + 0x10);
@@ -249,15 +249,15 @@ void hkbAnimationBindingWithTriggers_operator_delete(GameObject* object, uint64_
 
 // @f4 0x141878b50
 namespace ns_hkbAnimationBindingWithTriggers_Trigger_scalar_deleting_dtor {
-struct Object;
+struct Trigger;
 
-struct Object
+struct Trigger
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
 };
 
-void operator_delete_BGSAIWorldLocation(Object*);
+void operator_delete_BGSAIWorldLocation(Trigger*);
 
 static inline void HkRemoveReference(void* p)
 {
@@ -278,7 +278,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkbAnimationBindingWithTriggers_Trigger_scalar_deleting_dtor(Object* apArg1, int apArg2)
+Trigger* hkbAnimationBindingWithTriggers_Trigger_scalar_deleting_dtor(Trigger* apArg1, int apArg2)
 {
     if (apArg1->m10 != 0)
     {

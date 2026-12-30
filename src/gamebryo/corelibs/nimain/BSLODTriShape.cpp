@@ -26,12 +26,12 @@ extern "C" void BSLODTriShape_CopyMembers(Obj* self, Obj* other)
 
 // @f4 0x141bd8940
 namespace ns_BSLODTriShape_LoadBinary {
-struct Binary {
+struct NiBinaryStream {
     virtual void Slot00(); virtual void Slot08(); virtual void Slot10(); virtual void Slot18(); virtual void Slot20();
     virtual unsigned __int64 Transfer(void*, unsigned int);
-    unsigned __int64 position;
+    unsigned __int64 m_uiAbsoluteCurrentPos;
 };
-struct Stream {
+struct NiStream {
     unsigned __int64 unk000;
     unsigned __int64 unk008;
     unsigned __int64 unk010;
@@ -91,7 +91,7 @@ struct Stream {
     unsigned __int64 unk1c0;
     unsigned __int64 unk1c8;
     unsigned __int64 unk1d0;
-    unsigned __int64 unk1d8;
+    unsigned __int64 m_kGroups_ExtendedBuffer_Core_Buffer;
     unsigned __int64 unk1e0;
     unsigned __int64 unk1e8;
     unsigned __int64 unk1f0;
@@ -130,24 +130,24 @@ struct Stream {
     unsigned __int64 unk2f8;
     unsigned __int64 unk300;
     unsigned __int64 unk308;
-    unsigned __int64 unk310;
+    unsigned __int64 m_pkSearchPath;
     unsigned __int64 unk318;
-    unsigned __int64 unk320;
+    unsigned __int64 m_kObjects_m_pBase;
     unsigned __int64 unk328;
     unsigned __int64 unk330;
     unsigned __int64 unk338;
-    unsigned __int64 unk340;
+    unsigned __int64 m_kObjectSizes_m_pBase;
     unsigned __int64 unk348;
     unsigned __int64 unk350;
     unsigned __int64 unk358;
-    unsigned __int64 unk360;
+    unsigned __int64 m_kTopObjects_m_pBase;
     unsigned __int64 unk368;
     unsigned __int64 unk370;
     unsigned __int64 unk378;
-    unsigned __int64 unk380;
+    unsigned __int64 m_kFixedStrings_m_pBase;
     unsigned __int64 unk388;
     unsigned __int64 unk390;
-    Binary* binary;
+    NiBinaryStream* m_pkIstr;
 };
 struct BSLODTriShape {
     unsigned __int64 unk000;
@@ -193,13 +193,13 @@ struct BSLODTriShape {
     unsigned __int64 pRendererData;
     unsigned __int64 unk148;
     unsigned int value150, value154, value158;
-    void NiTriShape_LoadBinary(Stream*);
-    void LoadBinary(Stream*);
+    void NiTriShape_LoadBinary(NiStream*);
+    void LoadBinary(NiStream*);
 };
-void BSLODTriShape::LoadBinary(Stream* stream) {
+void BSLODTriShape::LoadBinary(NiStream* stream) {
     NiTriShape_LoadBinary(stream);
-    Binary* binary=stream->binary;
-    binary->position += binary->Transfer(&value150, 12);
+    NiBinaryStream* binary=stream->m_pkIstr;
+    binary->m_uiAbsoluteCurrentPos += binary->Transfer(&value150, 12);
 }
 }   // namespace ns_BSLODTriShape_LoadBinary
 
@@ -223,13 +223,13 @@ void BSLODTriShape_RegisterStreamables(void)
 
 // @f4 0x141bd89b0
 namespace ns_BSLODTriShape_SaveBinary {
-struct Binary {
+struct NiBinaryStream {
     virtual void Slot00(); virtual void Slot08(); virtual void Slot10(); virtual void Slot18(); virtual void Slot20();
     virtual void Slot28();
     virtual unsigned __int64 Transfer(void*, unsigned int);
-    unsigned __int64 position;
+    unsigned __int64 m_uiAbsoluteCurrentPos;
 };
-struct Stream {
+struct NiStream {
     unsigned __int64 unk000;
     unsigned __int64 unk008;
     unsigned __int64 unk010;
@@ -289,7 +289,7 @@ struct Stream {
     unsigned __int64 unk1c0;
     unsigned __int64 unk1c8;
     unsigned __int64 unk1d0;
-    unsigned __int64 unk1d8;
+    unsigned __int64 m_kGroups_ExtendedBuffer_Core_Buffer;
     unsigned __int64 unk1e0;
     unsigned __int64 unk1e8;
     unsigned __int64 unk1f0;
@@ -328,25 +328,25 @@ struct Stream {
     unsigned __int64 unk2f8;
     unsigned __int64 unk300;
     unsigned __int64 unk308;
-    unsigned __int64 unk310;
+    unsigned __int64 m_pkSearchPath;
     unsigned __int64 unk318;
-    unsigned __int64 unk320;
+    unsigned __int64 m_kObjects_m_pBase;
     unsigned __int64 unk328;
     unsigned __int64 unk330;
     unsigned __int64 unk338;
-    unsigned __int64 unk340;
+    unsigned __int64 m_kObjectSizes_m_pBase;
     unsigned __int64 unk348;
     unsigned __int64 unk350;
     unsigned __int64 unk358;
-    unsigned __int64 unk360;
+    unsigned __int64 m_kTopObjects_m_pBase;
     unsigned __int64 unk368;
     unsigned __int64 unk370;
     unsigned __int64 unk378;
-    unsigned __int64 unk380;
+    unsigned __int64 m_kFixedStrings_m_pBase;
     unsigned __int64 unk388;
     unsigned __int64 unk390;
-    unsigned __int64 unk398;
-    Binary* binary;
+    unsigned __int64 m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 struct BSLODTriShape {
     unsigned __int64 unk000;
@@ -392,13 +392,13 @@ struct BSLODTriShape {
     unsigned __int64 pRendererData;
     unsigned __int64 unk148;
     unsigned int value150, value154, value158;
-    void NiTriShape_SaveBinary(Stream*);
-    void SaveBinary(Stream*);
+    void NiTriShape_SaveBinary(NiStream*);
+    void SaveBinary(NiStream*);
 };
-void BSLODTriShape::SaveBinary(Stream* stream) {
+void BSLODTriShape::SaveBinary(NiStream* stream) {
     NiTriShape_SaveBinary(stream);
-    Binary* binary=stream->binary;
-    binary->position += binary->Transfer(&value150, 12);
+    NiBinaryStream* binary=stream->m_pkOstr;
+    binary->m_uiAbsoluteCurrentPos += binary->Transfer(&value150, 12);
 }
 }   // namespace ns_BSLODTriShape_SaveBinary
 

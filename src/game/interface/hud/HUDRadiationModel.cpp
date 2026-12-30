@@ -73,13 +73,13 @@ bool HUDRadiationModel_lambda_4b841932_operator_call(void* context, ManagedObjec
 
 // @f4 0x140aa9f70
 namespace ns_PlayerRadiationDamageData_IsRadsEffect {
-struct Object;
+struct PlayerRadiationDamageData;
 struct Object2;
 struct Object3;
 
-struct Object
+struct PlayerRadiationDamageData
 {
-    void* m0; // +0x0
+    void* spEffect; // +0x0
 };
 
 struct Object2
@@ -99,11 +99,11 @@ struct Object3
 Object3* BSTSingletonImplicit_ActorValue_QInstance();
 Object2* ActiveEffect_QEffectSetting(void*);
 
-bool PlayerRadiationDamageData_IsRadsEffect(Object* apArg1)
+bool PlayerRadiationDamageData_IsRadsEffect(PlayerRadiationDamageData* apArg1)
 {
-    if (apArg1->m0 != 0)
+    if (apArg1->spEffect != 0)
     {
-        Object2* result = ActiveEffect_QEffectSetting(apArg1->m0);
+        Object2* result = ActiveEffect_QEffectSetting(apArg1->spEffect);
         void* value2 = result->md8;
         Object3* result2 = BSTSingletonImplicit_ActorValue_QInstance();
         void* value6 = value2;
@@ -505,7 +505,7 @@ struct AutoScrapBuffer {
 };
 
 // HUDRadiationModel  // src: PDB 1.10.155
-struct RadModel {
+struct HUDRadiationModel {
     char pad0[0x38];
     struct Thresholds {
         unsigned int uiAllocSize : 31;
@@ -519,17 +519,17 @@ struct RadModel {
     } thresholds;
 };
 
-typedef RadModel::Thresholds Thresholds;
+typedef HUDRadiationModel::Thresholds Thresholds;
 
 // Stand-in for the allocator functor built on the stack for one insertion.
 struct ThresholdFunctor {
     const unsigned char* vtable;
-    RadModel::Thresholds* allocator;
+    HUDRadiationModel::Thresholds* allocator;
 };
 
 // Initializes the rad-sound tier thresholds from the comma-separated setting.
 // HUDRadiationModel::InitializeRadSoundTierThreshholds  // src: PDB 1.10.155
-void InitializeRadSoundTierThreshholds(RadModel* self)
+void InitializeRadSoundTierThreshholds(HUDRadiationModel* self)
 {
     const char* setting = (const char*)sRadSoundTierThresholds_uValue_str;
     if (setting == nullptr)
@@ -1816,7 +1816,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1830,7 +1830,7 @@ struct Source {
 void BSTArray_ForEach_lambda_5cc831d3(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_5cc831d3(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_lambda_5cc831d3(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -3619,16 +3619,16 @@ void* HUDRadiationModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_PlayerRadiationDamageData_scalar_deleting_dtor {
 // src: modding community (BSIntrusiveRefCounted: a reference count at +8 of an object deleted through its virtual
 // destructor when the count reaches zero)
-class IntrusiveCountedObject {
+class ActiveEffect {
 public:
-    virtual ~IntrusiveCountedObject();
+    virtual ~ActiveEffect();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // src: modding community (BSTSmartPointer with the intrusive reference count: one counted reference)
-struct IntrusiveCountedPointer {
-    IntrusiveCountedObject* object;
+struct PlayerRadiationDamageData {
+    ActiveEffect* spEffect;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -3639,10 +3639,10 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
-IntrusiveCountedPointer* PlayerRadiationDamageData_scalar_deleting_dtor(IntrusiveCountedPointer* holder, uint32_t flags)
+PlayerRadiationDamageData* PlayerRadiationDamageData_scalar_deleting_dtor(PlayerRadiationDamageData* holder, uint32_t flags)
 {
-    IntrusiveCountedObject* object = holder->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    ActiveEffect* object = holder->spEffect;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         delete object;
     }
     if (flags & 1) {

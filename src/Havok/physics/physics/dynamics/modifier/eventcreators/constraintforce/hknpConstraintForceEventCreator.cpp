@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // @f4 0x141789080
-struct CommandTarget
+struct hkBlockStreamCommandWriter
 {
     virtual void unk00();
     virtual void unk08();
@@ -22,16 +22,16 @@ struct Object
     uint32_t value;
 };
 
-struct Context
+struct hknpSimulationThreadContext
 {
-    void* unk000;
-    void* unk008;
+    void* m_world;
+    void* m_qualities;
     void* unk010;
-    void* unk018;
+    void* m_materials;
     void* unk020;
-    void* unk028;
-    void* unk030;
-    void* unk038;
+    void* m_motionProperties;
+    void* m_modifierManager;
+    void* m_shapeTagCodec;
     void* unk040;
     void* unk048;
     void* unk050;
@@ -96,23 +96,23 @@ struct Context
     void* unk228;
     void* unk230;
     void* unk238;
-    void* unk240;
-    void* unk248;
-    void* unk250;
-    void* unk258;
-    void* unk260;
+    void* m_deactivationData;
+    void* m_solverStepInfo;
+    void* m_deactivationStepInfo;
+    void* m_cellIdxToGlobalSolverId;
+    void* m_spaceSplitterData;
     void* unk268;
-    void* unk270;
-    void* unk278;
-    void* unk280;
+    void* m_tempAllocator;
+    void* m_heapAllocator;
+    void* m_jacobianAllocator;
     void* unk288;
     void* unk290;
     void* unk298;
-    void* unk2a0;
+    void* m_commandBlockStream_m_allocator;
     void* unk2a8;
-    void* unk2b0;
+    void* m_commandBlockStream_m_blockStreamPpu;
     void* unk2b8;
-    void* unk2c0;
+    void* m_commandBlockStream_m_blocks_m_data;
     void* unk2c8;
     void* unk2d0;
     void* unk2d8;
@@ -140,12 +140,12 @@ struct Context
     void* unk388;
     void* unk390;
     void* unk398;
-    CommandTarget* target;
+    hkBlockStreamCommandWriter* m_commandWriter;
 };
 
-void hknpConstraintForceEventCreator_postConstraintExport(void* unused, Context* context, uint32_t* valuePtr)
+void hknpConstraintForceEventCreator_postConstraintExport(void* unused, hknpSimulationThreadContext* context, uint32_t* valuePtr)
 {
-    CommandTarget* target = context->target;
+    hkBlockStreamCommandWriter* target = context->m_commandWriter;
     Object command;
     command.unk02 = 0x0300;
     command.unk04 = 0x0015;

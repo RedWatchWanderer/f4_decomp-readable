@@ -102,25 +102,25 @@ void* PipboyMapData_GetPlayerMarker_Object::PipboyMapData_GetPlayerMarker(int32_
 
 // @f4 0x140c23670
 namespace ns_PipboyMapData_GetCustomMarker {
-struct Object;
+struct PipboyMapData;
 
-struct Object
+struct PipboyMapData
 {
 	char pad00[0x208];
-	unsigned __int64 u208;
-	unsigned __int64 u210;
+	unsigned __int64 pLocalCustomMarker;
+	unsigned __int64 pWorldCustomMarker;
 };
 
-unsigned __int64 PipboyMapData_GetCustomMarker(Object* apThis, unsigned int auiArg1)
+unsigned __int64 PipboyMapData_GetCustomMarker(PipboyMapData* apThis, unsigned int auiArg1)
 {
 	unsigned __int64 uResult = 0;
 	switch (auiArg1)
 	{
 	case 0:
-		uResult = apThis->u210;
+		uResult = apThis->pWorldCustomMarker;
 		break;
 	case 1:
-		uResult = apThis->u208;
+		uResult = apThis->pLocalCustomMarker;
 		break;
 	}
 	return uResult;
@@ -165,26 +165,26 @@ struct Result {
     uint32_t value;
 };
 
-struct TableOwner {
+struct PipboyMapData {
     uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk030;
     uint64_t unk038;
-    uint64_t unk040;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;
     uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
+    uint64_t PipboyDataMutex_CriticalSection_OwningThread;
+    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;
+    uint64_t PipboyDataMutex_CriticalSection_SpinCount;
+    uint64_t rThrottleManager;
+    uint64_t rRootValue;
     uint64_t unk098;
     uint64_t unk0A0;
     uint64_t unk0A8;
@@ -195,20 +195,20 @@ struct TableOwner {
     uint64_t unk0D0;
     uint64_t unk0D8;
     uint64_t unk0E0;
-    uint64_t unk0E8;
+    uint64_t rMapObject;
     uint64_t unk0F0;
     uint64_t unk0F8;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t TravelLocationsMarkers_pTerminator;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t TravelLocationsMarkers_pTable;
     uint64_t unk120;
     uint32_t unk128;
-    uint32_t capacity;
+    uint32_t TravelLocationRefrHandles_uiSize;
     uint64_t unk130;
-    HashEntry* sentinel;
+    HashEntry* TravelLocationRefrHandles_pTerminator;
     uint64_t unk140;
-    HashEntry* entries;
+    HashEntry* TravelLocationRefrHandles_pTable;
 
     Result* PipboyMapData_GetTravelLocationRefr(Result* out, uint32_t key);
 };
@@ -216,14 +216,14 @@ struct TableOwner {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-Result* TableOwner::PipboyMapData_GetTravelLocationRefr(Result* out, uint32_t key)
+Result* PipboyMapData::PipboyMapData_GetTravelLocationRefr(Result* out, uint32_t key)
 {
     out->value = BSUntypedPointerHandle_21_5_hNull;
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     HashEntry* found = 0;
-    if (entries) {
-        HashEntry* e = entries + ((uint64_t)(capacity - 1) & hash);
+    if (TravelLocationRefrHandles_pTable) {
+        HashEntry* e = TravelLocationRefrHandles_pTable + ((uint64_t)(TravelLocationRefrHandles_uiSize - 1) & hash);
         if (e && e->next) {
             do {
                 if (e->key == key) {
@@ -231,7 +231,7 @@ Result* TableOwner::PipboyMapData_GetTravelLocationRefr(Result* out, uint32_t ke
                     break;
                 }
                 e = e->next;
-            } while (e && e != sentinel);
+            } while (e && e != TravelLocationRefrHandles_pTerminator);
         }
     }
     HashEntry* t = 0;
@@ -735,16 +735,16 @@ struct RecordArray
     }
 };
 
-struct MapData
+struct PipboyMapData
 {
     uint8_t unk000[0xE8];                // 000
-    void* unkE8;                         // 0E8
+    void* rMapObject;                         // 0E8
     uint64_t unkF0;                      // 0F0
     HashTable<MarkerEntry> markers;      // 0F8
     uint64_t unk120;                     // 120
     HashTable<SmallEntry> unk128;        // 128
-    RecordArray unk150;                  // 150
-    RecordArray unk168;                  // 168
+    RecordArray DoorMarkers;                  // 150
+    RecordArray DoorRefrHandles;                  // 168
     uint64_t unk180;                     // 180
     HashTable<KeyedEntry> unk188;        // 188
     uint64_t unk1B0;                     // 1B0
@@ -753,9 +753,9 @@ struct MapData
     void* unk1F8[8];                     // 1F8
 };
 
-void PipboyMapData_DoClearData(MapData* data)
+void PipboyMapData_DoClearData(PipboyMapData* data)
 {
-    PipboyObject_Clear(data->unkE8);
+    PipboyObject_Clear(data->rMapObject);
     {
         HashTable<MarkerEntry>* table = &data->markers;
         if (table->entries) {
@@ -794,8 +794,8 @@ void PipboyMapData_DoClearData(MapData* data)
         table->freeCount = table->capacity;
         table->goodCount = table->capacity;
     }
-    data->unk150.Clear();
-    data->unk168.Clear();
+    data->DoorMarkers.Clear();
+    data->DoorRefrHandles.Clear();
     {
         HashTable<KeyedEntry>* table = &data->unk188;
         if (table->entries) {
@@ -1138,12 +1138,12 @@ ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(PipboyObje
 void PipboyMapData_PopulateTravelLocations(PipboyMapData*, PipboyArray*);
 void PipboyMapData_UpdateWorldMapExtents(PipboyMapData*);
 
-struct Object {
+struct PipboyMapData {
     uint8_t pad0[0x20];
     PipboyObject* rMapObject;
     uint8_t pad28[0xc];
     uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t pPendingRegistersA_iSize;
     uint32_t freeIndex;
     uint8_t pad40[0x10];
     Entry* entries;
@@ -1153,7 +1153,7 @@ struct Object {
         BSTEventSource<LocationMarkerArrayUpdate::Event>*);
 };
 
-BSEventNotifyControl Object::PipboyMapData_ProcessEvent_LocationMarkerArrayUpdate(
+BSEventNotifyControl PipboyMapData::PipboyMapData_ProcessEvent_LocationMarkerArrayUpdate(
     const LocationMarkerArrayUpdate::Event& arEvent,
     BSTEventSource<LocationMarkerArrayUpdate::Event>*)
 {
@@ -1177,11 +1177,11 @@ BSEventNotifyControl Object::PipboyMapData_ProcessEvent_LocationMarkerArrayUpdat
 
     done:
         uint32_t value = capacity;
-        freeCount = value;
+        pPendingRegistersA_iSize = value;
         freeIndex = value;
     }
 
-    uint32_t size = capacity - freeCount;
+    uint32_t size = capacity - pPendingRegistersA_iSize;
     if (size == 0) {
         PipboyMapData_PopulateTravelLocations(
             reinterpret_cast<PipboyMapData*>(reinterpret_cast<uint8_t*>(this) - 0xc8),
@@ -1474,7 +1474,7 @@ struct Weighted {               // a weight plus a small-buffer callable (40 byt
 };
 struct Frame { Weighted a; Weighted b; };
 
-struct Owner { char pad[136]; __int64 world; };   // +0x88
+struct PipboyMapData { char pad[136]; __int64 world; };   // +0x88
 
 extern unsigned char std_Func_impl_vftable_lambda_c0f98d04[];
 extern unsigned char std_Func_impl_vftable_lambda_b1f3e94a[];
@@ -1505,7 +1505,7 @@ static inline void Destroy(Weighted* w)
         impl->vtbl->Destroy(impl, impl != (Impl*)w->storage);
 }
 
-__int64 PipboyMapData_CreatePlayerMarker(Owner* self, __int64 parent, float value)
+__int64 PipboyMapData_CreatePlayerMarker(PipboyMapData* self, __int64 parent, float value)
 {
     Frame f;
     void* mem = Allocate(152);
@@ -1745,21 +1745,21 @@ extern char PipboyPrimitiveValue_bool_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
-struct PipboyValue_PipboyMapData_CreateCustomMarker
+struct PipboyObject
 {
 	void* vtbl;
 	uint8_t pad08[0x10];
 };
 
 template <class T>
-struct PipboyPrimitive_PipboyMapData_CreateCustomMarker : PipboyValue_PipboyMapData_CreateCustomMarker
+struct PipboyPrimitive_PipboyMapData_CreateCustomMarker : PipboyObject
 {
 	T value; // 0x18
 };
 
-PipboyValue_PipboyMapData_CreateCustomMarker* PipboyObject_ctor(void* memory, PipboyValue_PipboyMapData_CreateCustomMarker* parent);
-void PipboyValue_ctor(void* memory, PipboyValue_PipboyMapData_CreateCustomMarker* parent);
-void PipboyObject_AddMember(PipboyValue_PipboyMapData_CreateCustomMarker* object, void* name, PipboyValue_PipboyMapData_CreateCustomMarker* value);
+PipboyObject* PipboyObject_ctor(void* memory, PipboyObject* parent);
+void PipboyValue_ctor(void* memory, PipboyObject* parent);
+void PipboyObject_AddMember(PipboyObject* object, void* name, PipboyObject* value);
 
 static void* HeapAllocate(unsigned int size)
 {
@@ -1769,7 +1769,7 @@ static void* HeapAllocate(unsigned int size)
 }
 
 template <class T>
-static PipboyValue_PipboyMapData_CreateCustomMarker* NewPrimitive(PipboyValue_PipboyMapData_CreateCustomMarker* parent, void* vtbl)
+static PipboyObject* NewPrimitive(PipboyObject* parent, void* vtbl)
 {
 	PipboyPrimitive_PipboyMapData_CreateCustomMarker<T>* value = (PipboyPrimitive_PipboyMapData_CreateCustomMarker<T>*)HeapAllocate(0x20);
 	if (value)
@@ -1783,10 +1783,10 @@ static PipboyValue_PipboyMapData_CreateCustomMarker* NewPrimitive(PipboyValue_Pi
 	return value;
 }
 
-PipboyValue_PipboyMapData_CreateCustomMarker* PipboyMapData_CreateCustomMarker(PipboyValue_PipboyMapData_CreateCustomMarker* parent)
+PipboyObject* PipboyMapData_CreateCustomMarker(PipboyObject* parent)
 {
 	void* memory = HeapAllocate(0x98);
-	PipboyValue_PipboyMapData_CreateCustomMarker* object = memory ? PipboyObject_ctor(memory, parent) : 0;
+	PipboyObject* object = memory ? PipboyObject_ctor(memory, parent) : 0;
 	PipboyObject_AddMember(parent, &PipboyMapData_CustomMarkerKeySC, object);
 	PipboyObject_AddMember(object, &PipboyMapData_MarkerPositionXKeySC, NewPrimitive<float>(object, &PipboyPrimitiveValue_float_vftable));
 	PipboyObject_AddMember(object, &PipboyMapData_MarkerPositionYKeySC, NewPrimitive<float>(object, &PipboyPrimitiveValue_float_vftable));
@@ -1817,21 +1817,21 @@ extern char PipboyPrimitiveValue_bool_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
-struct PipboyValue_PipboyMapData_CreatePowerArmorMarker
+struct PipboyObject
 {
 	void* vtbl;
 	uint8_t pad08[0x10];
 };
 
 template <class T>
-struct PipboyPrimitive_PipboyMapData_CreatePowerArmorMarker : PipboyValue_PipboyMapData_CreatePowerArmorMarker
+struct PipboyPrimitive_PipboyMapData_CreatePowerArmorMarker : PipboyObject
 {
 	T value; // 0x18
 };
 
-PipboyValue_PipboyMapData_CreatePowerArmorMarker* PipboyObject_ctor(void* memory, PipboyValue_PipboyMapData_CreatePowerArmorMarker* parent);
-void PipboyValue_ctor(void* memory, PipboyValue_PipboyMapData_CreatePowerArmorMarker* parent);
-void PipboyObject_AddMember(PipboyValue_PipboyMapData_CreatePowerArmorMarker* object, void* name, PipboyValue_PipboyMapData_CreatePowerArmorMarker* value);
+PipboyObject* PipboyObject_ctor(void* memory, PipboyObject* parent);
+void PipboyValue_ctor(void* memory, PipboyObject* parent);
+void PipboyObject_AddMember(PipboyObject* object, void* name, PipboyObject* value);
 
 static void* HeapAllocate(unsigned int size)
 {
@@ -1841,7 +1841,7 @@ static void* HeapAllocate(unsigned int size)
 }
 
 template <class T>
-static PipboyValue_PipboyMapData_CreatePowerArmorMarker* NewPrimitive(PipboyValue_PipboyMapData_CreatePowerArmorMarker* parent, void* vtbl)
+static PipboyObject* NewPrimitive(PipboyObject* parent, void* vtbl)
 {
 	PipboyPrimitive_PipboyMapData_CreatePowerArmorMarker<T>* value = (PipboyPrimitive_PipboyMapData_CreatePowerArmorMarker<T>*)HeapAllocate(0x20);
 	if (value)
@@ -1855,10 +1855,10 @@ static PipboyValue_PipboyMapData_CreatePowerArmorMarker* NewPrimitive(PipboyValu
 	return value;
 }
 
-PipboyValue_PipboyMapData_CreatePowerArmorMarker* PipboyMapData_CreatePowerArmorMarker(PipboyValue_PipboyMapData_CreatePowerArmorMarker* parent)
+PipboyObject* PipboyMapData_CreatePowerArmorMarker(PipboyObject* parent)
 {
 	void* memory = HeapAllocate(0x98);
-	PipboyValue_PipboyMapData_CreatePowerArmorMarker* object = memory ? PipboyObject_ctor(memory, parent) : 0;
+	PipboyObject* object = memory ? PipboyObject_ctor(memory, parent) : 0;
 	PipboyObject_AddMember(parent, &PipboyMapData_PowerArmorMarkerKeySC, object);
 	PipboyObject_AddMember(object, &PipboyMapData_MarkerPositionXKeySC, NewPrimitive<float>(object, &PipboyPrimitiveValue_float_vftable));
 	PipboyObject_AddMember(object, &PipboyMapData_MarkerPositionYKeySC, NewPrimitive<float>(object, &PipboyPrimitiveValue_float_vftable));
@@ -1975,21 +1975,21 @@ extern char PipboyPrimitiveValue_float_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
-struct PipboyValue_PipboyMapData_CreateMapExtents
+struct PipboyObject
 {
 	void* vtbl;
 	uint8_t pad08[0x10];
 };
 
 template <class T>
-struct PipboyPrimitive_PipboyMapData_CreateMapExtents : PipboyValue_PipboyMapData_CreateMapExtents
+struct PipboyPrimitive_PipboyMapData_CreateMapExtents : PipboyObject
 {
 	T value; // 0x18
 };
 
-PipboyValue_PipboyMapData_CreateMapExtents* PipboyObject_ctor(void* memory, PipboyValue_PipboyMapData_CreateMapExtents* parent);
-void PipboyValue_ctor(void* memory, PipboyValue_PipboyMapData_CreateMapExtents* parent);
-void PipboyObject_AddMember(PipboyValue_PipboyMapData_CreateMapExtents* object, void* name, PipboyValue_PipboyMapData_CreateMapExtents* value);
+PipboyObject* PipboyObject_ctor(void* memory, PipboyObject* parent);
+void PipboyValue_ctor(void* memory, PipboyObject* parent);
+void PipboyObject_AddMember(PipboyObject* object, void* name, PipboyObject* value);
 
 static void* HeapAllocate(unsigned int size)
 {
@@ -1999,7 +1999,7 @@ static void* HeapAllocate(unsigned int size)
 }
 
 template <class T>
-static PipboyValue_PipboyMapData_CreateMapExtents* NewPrimitive(PipboyValue_PipboyMapData_CreateMapExtents* parent, void* vtbl)
+static PipboyObject* NewPrimitive(PipboyObject* parent, void* vtbl)
 {
 	PipboyPrimitive_PipboyMapData_CreateMapExtents<T>* value = (PipboyPrimitive_PipboyMapData_CreateMapExtents<T>*)HeapAllocate(0x20);
 	if (value)
@@ -2013,10 +2013,10 @@ static PipboyValue_PipboyMapData_CreateMapExtents* NewPrimitive(PipboyValue_Pipb
 	return value;
 }
 
-PipboyValue_PipboyMapData_CreateMapExtents* PipboyMapData_CreateMapExtents(PipboyValue_PipboyMapData_CreateMapExtents* parent)
+PipboyObject* PipboyMapData_CreateMapExtents(PipboyObject* parent)
 {
 	void* memory = HeapAllocate(0x98);
-	PipboyValue_PipboyMapData_CreateMapExtents* object = memory ? PipboyObject_ctor(memory, parent) : 0;
+	PipboyObject* object = memory ? PipboyObject_ctor(memory, parent) : 0;
 	PipboyObject_AddMember(parent, &PipboyMapData_MapExtentsKeySC, object);
 	PipboyObject_AddMember(object, &PipboyMapData_MapExtentsNorthWestXKeySC, NewPrimitive<float>(object, &PipboyPrimitiveValue_float_vftable));
 	PipboyObject_AddMember(object, &PipboyMapData_MapExtentsNorthWestYKeySC, NewPrimitive<float>(object, &PipboyPrimitiveValue_float_vftable));
@@ -2047,17 +2047,17 @@ struct MapCell {
     int16_t bottom;             // 0x0e
 };
 
-struct PipboyMapOwner {
+struct PipboyMapData {
     char pad00[0x228];
-    PipboyMembers* members;     // 0x228
+    PipboyMembers* pWorldMapExtents;     // 0x228
     void PipboyMapData_UpdateWorldMapExtents();
 };
 
-void* WorldCameraMode_DetermineMapWorld(PipboyMapOwner* owner) throw();
+void* WorldCameraMode_DetermineMapWorld(PipboyMapData* owner) throw();
 MapCell* TESWorldSpace_GetWorldMapData(void* world) throw();
 void UpdatePipboyMapCorners(PipboyDataGroup* group, PipboyMembers* members, const MapPoint& a, const MapPoint& b, const MapPoint& c);
 
-void PipboyMapOwner::PipboyMapData_UpdateWorldMapExtents()
+void PipboyMapData::PipboyMapData_UpdateWorldMapExtents()
 {
     void* world = WorldCameraMode_DetermineMapWorld(this);
     if (world)
@@ -2065,7 +2065,7 @@ void PipboyMapOwner::PipboyMapData_UpdateWorldMapExtents()
         MapCell* cell = TESWorldSpace_GetWorldMapData(world);
         if (cell)
         {
-            UpdatePipboyMapCorners((PipboyDataGroup*)this, members,
+            UpdatePipboyMapCorners((PipboyDataGroup*)this, pWorldMapExtents,
                 MapPoint(cell->left, cell->top),
                 MapPoint(cell->right, cell->top),
                 MapPoint(cell->left, cell->bottom));
@@ -2077,36 +2077,36 @@ void PipboyMapOwner::PipboyMapData_UpdateWorldMapExtents()
 // @f4 0x140c27d40
 namespace ns_PipboyMapData_UpdateLocalMapExtents {
 // A 3D point returned by the first helper.  src: reasoned name
-struct Vec3 {
+struct NiPoint3 {
     float x, y, z;
 };
 
 // A 2D point handed to the second helper.  src: reasoned name
-struct Vec2 {
+struct NiPoint2 {
     float x, y;
 };
 
 // The object holding the target pointer at +0x230.  src: reasoned name
-struct Source {
+struct PipboyMapData {
     uint8_t pad000[0x230];
-    void*   field230;  // +0x230
+    void*   pLocalMapExtents;  // +0x230
 };
 
-extern "C" void nsPipboy_LocalMap_GetLocalMapCameraExtents(Vec3* c, Vec3* b, Vec3* a);
-extern "C" void PipboyMapData_UpdateMapExtents(Source* self, void* target, Vec2* c, Vec2* b, Vec2* a);
+extern "C" void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3* c, NiPoint3* b, NiPoint3* a);
+extern "C" void PipboyMapData_UpdateMapExtents(PipboyMapData* self, void* target, NiPoint2* c, NiPoint2* b, NiPoint2* a);
 
 // Projects the three helper points to 2D and forwards them.
 // src: reasoned name
-void PipboyMapData_UpdateLocalMapExtents(Source* self)
+void PipboyMapData_UpdateLocalMapExtents(PipboyMapData* self)
 {
-    Vec3 a, b, c;
+    NiPoint3 a, b, c;
     nsPipboy_LocalMap_GetLocalMapCameraExtents(&c, &b, &a);
 
-    Vec2 pa = { a.x, a.y };
-    Vec2 pb = { b.x, b.y };
-    Vec2 pc = { c.x, c.y };
+    NiPoint2 pa = { a.x, a.y };
+    NiPoint2 pb = { b.x, b.y };
+    NiPoint2 pc = { c.x, c.y };
 
-    PipboyMapData_UpdateMapExtents(self, self->field230, &pc, &pb, &pa);
+    PipboyMapData_UpdateMapExtents(self, self->pLocalMapExtents, &pc, &pb, &pa);
 }
 }   // namespace ns_PipboyMapData_UpdateLocalMapExtents
 
@@ -2838,7 +2838,7 @@ Result1* PipboyObject_CreateMember_unsigned_char_PipboyMapData(unsigned __int64 
 
 // @f4 0x140c29890
 namespace ns_PipboyObject_CreateMember_unsigned_char_PipboyThrottleManager {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;struct Owner;struct Object{Object* PipboyPrimitiveThrottledValue_unsigned_char_ctor(void*,unsigned char,Owner*,void*);};struct Owner{void PipboyObject_AddMember(void*,Object*);Object* PipboyObject_CreateMember_unsigned_char_PipboyThrottleManager(void*,const unsigned char&,void*,void*);};Object* Owner::PipboyObject_CreateMember_unsigned_char_PipboyThrottleManager(void* key,const unsigned char& kind,void* arg,void* last){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);Object* memory=(Object*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x70,0,false);Object* result;if(memory)result=memory->PipboyPrimitiveThrottledValue_unsigned_char_ctor(arg,kind,this,last);else result=0;PipboyObject_AddMember(key,result);return result;}
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;struct PipboyObject;struct Object{Object* PipboyPrimitiveThrottledValue_unsigned_char_ctor(void*,unsigned char,PipboyObject*,void*);};struct PipboyObject{void PipboyObject_AddMember(void*,Object*);Object* PipboyObject_CreateMember_unsigned_char_PipboyThrottleManager(void*,const unsigned char&,void*,void*);};Object* PipboyObject::PipboyObject_CreateMember_unsigned_char_PipboyThrottleManager(void* key,const unsigned char& kind,void* arg,void* last){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);Object* memory=(Object*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x70,0,false);Object* result;if(memory)result=memory->PipboyPrimitiveThrottledValue_unsigned_char_ctor(arg,kind,this,last);else result=0;PipboyObject_AddMember(key,result);return result;}
 }   // namespace ns_PipboyObject_CreateMember_unsigned_char_PipboyThrottleManager
 
 // @f4 0x140c299f0
@@ -2982,7 +2982,7 @@ PipboyPrimitiveValue_BGSLocalizedString* PipboyObject_CreateMember_BGSLocalizedS
 
 // @f4 0x140c29b80
 namespace ns_PipboyObject_CreateMember_bool_PipboyThrottleManager {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;struct Owner;struct Object{Object* PipboyPrimitiveThrottledValue_bool_ctor(void*,unsigned char,Owner*,void*);};struct Owner{void PipboyObject_AddMember(void*,Object*);Object* PipboyObject_CreateMember_bool_PipboyThrottleManager(void*,const unsigned char&,void*,void*);};Object* Owner::PipboyObject_CreateMember_bool_PipboyThrottleManager(void* key,const unsigned char& kind,void* arg,void* last){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);Object* memory=(Object*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x70,0,false);Object* result;if(memory)result=memory->PipboyPrimitiveThrottledValue_bool_ctor(arg,kind,this,last);else result=0;PipboyObject_AddMember(key,result);return result;}
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;struct PipboyObject;struct Object{Object* PipboyPrimitiveThrottledValue_bool_ctor(void*,unsigned char,PipboyObject*,void*);};struct PipboyObject{void PipboyObject_AddMember(void*,Object*);Object* PipboyObject_CreateMember_bool_PipboyThrottleManager(void*,const unsigned char&,void*,void*);};Object* PipboyObject::PipboyObject_CreateMember_bool_PipboyThrottleManager(void* key,const unsigned char& kind,void* arg,void* last){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);Object* memory=(Object*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x70,0,false);Object* result;if(memory)result=memory->PipboyPrimitiveThrottledValue_bool_ctor(arg,kind,this,last);else result=0;PipboyObject_AddMember(key,result);return result;}
 }   // namespace ns_PipboyObject_CreateMember_bool_PipboyThrottleManager
 
 // @f4 0x140c29c30
@@ -3065,24 +3065,24 @@ int32_t Find_BSTEventSink_PlayerUpdateEvent(PointerArray* array, void* const& it
 namespace ns_PipboyArray_FindElement_PipboyObject {
 extern "C" int PipboyValue_GetId(void* self);
 
-struct Cls {
+struct PipboyArray {
     uint8_t unk00[0x18];
-    void** data;
+    void** Elements_pBuffer;
     uint8_t unk20[8];
-    uint32_t count;
+    uint32_t Elements_iSize;
 };
 
-extern "C" int PipboyArray_FindElement_PipboyObject(Cls* self, void* key)
+extern "C" int PipboyArray_FindElement_PipboyObject(PipboyArray* self, void* key)
 {
     uint32_t i = 0;
-    if (i < self->count) {
+    if (i < self->Elements_iSize) {
         do {
-            void** data = self->data;
+            void** data = self->Elements_pBuffer;
             if (PipboyValue_GetId(data[i]) == PipboyValue_GetId(key)) {
                 return static_cast<int>(i);
             }
             ++i;
-        } while (i < self->count);
+        } while (i < self->Elements_iSize);
     }
     return -1;
 }
@@ -3090,38 +3090,38 @@ extern "C" int PipboyArray_FindElement_PipboyObject(Cls* self, void* key)
 
 // @f4 0x140c29dd0
 namespace ns_BSTArray_ForEach_lambda_1bc76ee0 {
-struct Entry {
-    uint64_t first;
-    uint32_t second;
+struct SpecialRefData {
+    uint64_t pType;
+    uint32_t RefData_iRefID;
 };
 
 struct EntryArray {
-    Entry* entries;
+    SpecialRefData* entries;
     uint32_t pad8;
     uint32_t padc;
     uint32_t count;
 };
 
 struct Out {
-    Entry* cur;
+    SpecialRefData* cur;
     int* result;
     void* target;
 };
 
-extern "C" int PipboyMapData_lambda_ab494eda_operator_call(void* target, Entry* e);
+extern "C" int PipboyMapData_lambda_ab494eda_operator_call(void* target, SpecialRefData* e);
 
 int BSTArray_ForEach_lambda_1bc76ee0(EntryArray* arr, Out* holder)
 {
-    Entry* end = nullptr;
-    Entry* it = nullptr;
+    SpecialRefData* end = nullptr;
+    SpecialRefData* it = nullptr;
     if (arr->count != 0) {
         it = arr->entries;
         end = it + arr->count;
     }
     int r = 1;
     while (it != end) {
-        holder->cur->first = it->first;
-        holder->cur->second = it->second;
+        holder->cur->pType = it->pType;
+        holder->cur->RefData_iRefID = it->RefData_iRefID;
         *holder->result = PipboyMapData_lambda_ab494eda_operator_call(holder->target, holder->cur);
         r = *holder->result;
         if (r != 1)
@@ -3148,9 +3148,9 @@ struct Elem {
 };
 
 // Copied element.  src: reasoned name
-struct A {
-    void* p0;           // +0
-    uint32_t f8;        // +8
+struct SpecialRefData {
+    void* pType;           // +0
+    uint32_t RefData_iRefID;        // +8
     char pad00c[4];
 };
 
@@ -3162,7 +3162,7 @@ struct C {
 
 // Output block.  src: reasoned name
 struct Out {
-    A* a;               // +0
+    SpecialRefData* a;               // +0
     uint32_t* b;        // +8
     C* c;               // +0x10
 };
@@ -3195,14 +3195,14 @@ int BSTArray_ForEach_lambda_4d0a7437(Arr* self, Out* out)
     for (Elem* it = first; it != last; ++it) {
         uint32_t b = 1;
         void* elemP0 = it->p0;
-        out->a->p0 = elemP0;
-        out->a->f8 = it->f8;
+        out->a->pType = elemP0;
+        out->a->RefData_iRefID = it->f8;
 
         void* special = WorkshopLocRefType_DO_pForm;
-        A* pa = out->a;
+        SpecialRefData* pa = out->a;
         C* c = out->c;
-        if (special && pa->p0 == special) {
-            Form* form = (Form*)TESForm_GetFormByNumericID(pa->f8);
+        if (special && pa->pType == special) {
+            Form* form = (Form*)TESForm_GetFormByNumericID(pa->RefData_iRefID);
             if (form && form->type == 0x40) {
                 void* sub = (char*)form + 0x50;
                 void** vtbl = *(void***)sub;
@@ -3257,38 +3257,38 @@ uint32_t BSTArray_ForEach_lambda_c0c602dd(ItemArray* items, Context* context)
 
 // @f4 0x140c29fd0
 namespace ns_BSTArray_ForEach_lambda_ed30ce91 {
-struct Entry {
-    uint64_t first;
-    uint32_t second;
+struct SpecialRefData {
+    uint64_t pType;
+    uint32_t RefData_iRefID;
 };
 
 struct EntryArray {
-    Entry* entries;
+    SpecialRefData* entries;
     uint32_t pad8;
     uint32_t padc;
     uint32_t count;
 };
 
 struct Out {
-    Entry* cur;
+    SpecialRefData* cur;
     int* result;
     void* target;
 };
 
-extern "C" int PipboyMapData_lambda_dce3c2e4_operator_call(void* target, Entry* e);
+extern "C" int PipboyMapData_lambda_dce3c2e4_operator_call(void* target, SpecialRefData* e);
 
 int BSTArray_ForEach_lambda_ed30ce91(EntryArray* arr, Out* holder)
 {
-    Entry* end = nullptr;
-    Entry* it = nullptr;
+    SpecialRefData* end = nullptr;
+    SpecialRefData* it = nullptr;
     if (arr->count != 0) {
         it = arr->entries;
         end = it + arr->count;
     }
     int r = 1;
     while (it != end) {
-        holder->cur->first = it->first;
-        holder->cur->second = it->second;
+        holder->cur->pType = it->pType;
+        holder->cur->RefData_iRefID = it->RefData_iRefID;
         *holder->result = PipboyMapData_lambda_dce3c2e4_operator_call(holder->target, holder->cur);
         r = *holder->result;
         if (r != 1)
@@ -3331,14 +3331,14 @@ namespace ns_GridCellArray_ForEachAttachedCell_PipboyMapData_AddDoorFunctor {
 extern "C" void* GridCellArray_Get(void* self, uint32_t a, uint32_t b);
 extern "C" void TESObjectCELL_BuildLocalMapDoorList(void* self, void* a);
 
-struct Cls {
+struct GridCellArray {
     uint8_t unk00[0x10];
-    uint32_t count;
+    uint32_t iDimension;
 };
 
-extern "C" int GridCellArray_ForEachAttachedCell_PipboyMapData_AddDoorFunctor(Cls* self, void** a, void* b)
+extern "C" int GridCellArray_ForEachAttachedCell_PipboyMapData_AddDoorFunctor(GridCellArray* self, void** a, void* b)
 {
-    uint32_t eax = self->count;
+    uint32_t eax = self->iDimension;
     uint32_t ebp = 0;
     if (eax != 0) {
         do {
@@ -3358,9 +3358,9 @@ extern "C" int GridCellArray_ForEachAttachedCell_PipboyMapData_AddDoorFunctor(Cl
                     }
                 next:
                     ++ebx;
-                } while (ebx < self->count);
+                } while (ebx < self->iDimension);
             }
-            eax = self->count;
+            eax = self->iDimension;
             ++ebp;
         } while (ebp < eax);
     }
@@ -3464,28 +3464,28 @@ struct PairList
     Pair* end() const { return base.size == 0 ? 0 : static_cast<Pair*>(allocator.data) + base.size; }
 };
 
-struct Container
+struct BGSLocation
 {
     uint8_t gap0[0x80];
-    ItemList items;
+    ItemList SpecialRefsA;
     uint8_t gap1[0x38];
-    PairList pairs;
+    PairList NewSpecialRefsA;
 };
 
 extern int PipboyMapData_lambda_ab494eda_operator_call(void* context, const void* item);
 
 // Passes every element of two lists to a callee, stopping at the first result that is not 1.
-int BGSLocation_ForEachSpecialRef_lambda_ab494eda(Container* container, void* context)
+int BGSLocation_ForEachSpecialRef_lambda_ab494eda(BGSLocation* container, void* context)
 {
     int result = 1;
-    uint32_t count = container->items.base.size;
+    uint32_t count = container->SpecialRefsA.base.size;
     for (uint32_t index = 0; index < count && result == 1; ++index) {
-        Item* entries = static_cast<Item*>(container->items.allocator.data);
+        Item* entries = static_cast<Item*>(container->SpecialRefsA.allocator.data);
         result = PipboyMapData_lambda_ab494eda_operator_call(context, entries + index);
     }
     if (result == 1) {
         Item item = { 0, 0, 0, 0x7fff7fff };
-        for (Pair* pair = container->pairs.begin(), *end = container->pairs.end(); pair != end; ++pair) {
+        for (Pair* pair = container->NewSpecialRefsA.begin(), *end = container->NewSpecialRefsA.end(); pair != end; ++pair) {
             item.first = pair->first;
             item.second = pair->second;
             result = PipboyMapData_lambda_ab494eda_operator_call(context, &item);
@@ -3529,28 +3529,28 @@ struct PairList
     Pair* end() const { return base.size == 0 ? 0 : static_cast<Pair*>(allocator.data) + base.size; }
 };
 
-struct Container
+struct BGSLocation
 {
     uint8_t gap0[0x80];
-    ItemList items;
+    ItemList SpecialRefsA;
     uint8_t gap1[0x38];
-    PairList pairs;
+    PairList NewSpecialRefsA;
 };
 
 extern int PipboyMapData_lambda_dce3c2e4_operator_call(void* context, const void* item);
 
 // Passes every element of two lists to a callee, stopping at the first result that is not 1.
-int BGSLocation_ForEachSpecialRef_lambda_dce3c2e4(Container* container, void* context)
+int BGSLocation_ForEachSpecialRef_lambda_dce3c2e4(BGSLocation* container, void* context)
 {
     int result = 1;
-    uint32_t count = container->items.base.size;
+    uint32_t count = container->SpecialRefsA.base.size;
     for (uint32_t index = 0; index < count && result == 1; ++index) {
-        Item* entries = static_cast<Item*>(container->items.allocator.data);
+        Item* entries = static_cast<Item*>(container->SpecialRefsA.allocator.data);
         result = PipboyMapData_lambda_dce3c2e4_operator_call(context, entries + index);
     }
     if (result == 1) {
         Item item = { 0, 0, 0, 0x7fff7fff };
-        for (Pair* pair = container->pairs.begin(), *end = container->pairs.end(); pair != end; ++pair) {
+        for (Pair* pair = container->NewSpecialRefsA.begin(), *end = container->NewSpecialRefsA.end(); pair != end; ++pair) {
             item.first = pair->first;
             item.second = pair->second;
             result = PipboyMapData_lambda_dce3c2e4_operator_call(context, &item);
@@ -3633,46 +3633,46 @@ static inline uint32_t VisitEntry(const Entry& entry, VisitContext* context)
     return result;
 }
 
-struct Owner {
+struct BGSLocation {
     void* vtable;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pKeywordsA;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pParentLoc;
+    uint64_t pUnreportedCrimeFaction;
+    uint64_t pMusicType;
+    uint64_t pZone;
     uint64_t unk70;
     uint64_t unk78;
-    Entry* entries;
-    uint32_t entryCapacity;
+    Entry* SpecialRefsA_pBuffer;
+    uint32_t SpecialRefsA_iAllocSize;
     uint32_t pad8C;
-    uint32_t entryCount;
+    uint32_t SpecialRefsA_iSize;
     uint32_t pad94;
-    uint64_t unk98;
+    uint64_t UniqueNPCsA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pOverrideData;
+    uint64_t NewUnloadedRefsA_pBuffer;
     uint64_t unkC0;
     uint64_t unkC8;
-    EntryList list;
+    EntryList NewSpecialRefsA;
 
     uint32_t BGSLocation_ForEachSpecialRef_lambda_f6114e88(VisitContext* context);
 };
 
-uint32_t Owner::BGSLocation_ForEachSpecialRef_lambda_f6114e88(VisitContext* context)
+uint32_t BGSLocation::BGSLocation_ForEachSpecialRef_lambda_f6114e88(VisitContext* context)
 {
     uint32_t result = 1;
-    uint32_t count = entryCount;
+    uint32_t count = SpecialRefsA_iSize;
     for (uint32_t i = 0; i < count && result == 1; ++i) {
-        result = VisitEntry(entries[i], context);
+        result = VisitEntry(SpecialRefsA_pBuffer[i], context);
     }
     if (result == 1) {
         Entry temp;
@@ -3685,7 +3685,7 @@ uint32_t Owner::BGSLocation_ForEachSpecialRef_lambda_f6114e88(VisitContext* cont
         visitor.entry = &temp;
         visitor.result = &result;
         visitor.context = context;
-        BSTArray_ForEach_lambda_4d0a7437(&list, &visitor);
+        BSTArray_ForEach_lambda_4d0a7437(&NewSpecialRefsA, &visitor);
     }
     return result;
 }
@@ -5642,7 +5642,7 @@ namespace ns_PipboyMapData_UpdateQuestTargetFunctor_dtor {
 typedef std::function<void()> Callback;
 
 // Object holding four callbacks from +0x38.
-class CallbackSet {
+class UpdateQuestTargetFunctor {
 public:
     void PipboyMapData_UpdateQuestTargetFunctor_dtor();
 
@@ -5657,7 +5657,7 @@ public:
 };
 
 // Destroys the four callbacks, last member first (the member-destruction part of the owner's destructor).
-void CallbackSet::PipboyMapData_UpdateQuestTargetFunctor_dtor()
+void UpdateQuestTargetFunctor::PipboyMapData_UpdateQuestTargetFunctor_dtor()
 {
     fourth.~Callback();
     third.~Callback();
@@ -7420,14 +7420,14 @@ struct PlayerUpdateSinkArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // BSSpinLock  // src: PDB 1.10.155
-struct PlayerUpdateSpinLock {
+struct BSSpinLock {
     unsigned int OwningThread;
     volatile long uiLockCount;
 };
 
 // BSTEventSource<PlayerUpdateEvent>  // src: PDB 1.10.155
 struct PlayerUpdateEventSource {
-    PlayerUpdateSpinLock mLock;                  // +0x00
+    BSSpinLock mLock;                  // +0x00
     PlayerUpdateSinkArray pSinksA;               // +0x08
     PlayerUpdateSinkArray pPendingRegistersA;    // +0x20
     PlayerUpdateSinkArray pPendingUnregistersA;  // +0x38

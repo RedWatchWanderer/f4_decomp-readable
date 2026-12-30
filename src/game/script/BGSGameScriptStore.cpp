@@ -17,7 +17,7 @@ extern "C" void BSStorage_dtor(void* self);
 extern "C" void* GameScript_Store_vftable;
 extern "C" void* BSScript_IStore_vftable;
 
-struct Cls {
+struct Store {
     void* vtable;
     uint8_t unk08[0x20];
     void* unk28;
@@ -29,7 +29,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void GameScript_Store_dtor(Cls* self)
+extern "C" void GameScript_Store_dtor(Store* self)
 {
     self->vtable = &GameScript_Store_vftable;
     GameScript_Store_Close(self);
@@ -433,7 +433,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -506,7 +506,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_65_BGSGameScriptStore(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_65_BGSGameScriptStore(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -578,54 +578,54 @@ void* GameScript_Store_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141358b70
 namespace ns_GameScript_Store_GetIsGood {
-struct UnkObject {
+struct Store {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t upStreamBuffer;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
-    uint8_t unk39;
+    uint64_t ulCurPos;
+    uint64_t spStream;
+    uint64_t sResourceName;
+    uint8_t bOpen;
+    uint8_t bGood;
 };
 
-unsigned int GameScript_Store_GetIsGood(UnkObject* self) {
-    return self->unk39;
+unsigned int GameScript_Store_GetIsGood(Store* self) {
+    return self->bGood;
 }
 }   // namespace ns_GameScript_Store_GetIsGood
 
 // @f4 0x141358b80
 namespace ns_GameScript_Store_GetIsOpen {
-struct UnkObject {
+struct Store {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t upStreamBuffer;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
+    uint64_t ulCurPos;
+    uint64_t spStream;
+    uint64_t sResourceName;
+    uint8_t bOpen;
 };
 
-unsigned int GameScript_Store_GetIsOpen(UnkObject* self) {
-    return self->unk38;
+unsigned int GameScript_Store_GetIsOpen(Store* self) {
+    return self->bOpen;
 }
 }   // namespace ns_GameScript_Store_GetIsOpen
 
 // @f4 0x141358b90
 namespace ns_GameScript_Store_StoreName {
-struct UnkObject {
+struct Store {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t upStreamBuffer;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t ulCurPos;
+    uint64_t spStream;
     uint8_t unk30;
 };
 
-void* GameScript_Store_StoreName(UnkObject* self) {
+void* GameScript_Store_StoreName(Store* self) {
     return &self->unk30;
 }
 }   // namespace ns_GameScript_Store_StoreName

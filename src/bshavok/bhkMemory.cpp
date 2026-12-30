@@ -107,7 +107,7 @@ namespace hkBaseSystem
     hkResult initThread(hkMemoryRouter* memoryRouter);
 }
 
-class hkThreadMemoryLocal
+class hkThreadMemory
 {
 public:
     char m_pad[0x1b8];
@@ -125,7 +125,7 @@ public:
     void Init();
 
     void* m_refCount;
-    hkThreadMemoryLocal ThreadMemory;
+    hkThreadMemory ThreadMemory;
     hkMemoryRouter Router;
     hkMemorySystem::FlagBits eMemFlags;
     BSFixedString Name;
@@ -411,12 +411,12 @@ struct HeapPool
 extern HeapPool MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-struct PooledAllocator
+struct bhkMemoryAllocator
 {
 	void* bhkMemoryAllocator_getAllocatedSize(size_t a_size);
 };
 
-void* PooledAllocator::bhkMemoryAllocator_getAllocatedSize(size_t a_size)
+void* bhkMemoryAllocator::bhkMemoryAllocator_getAllocatedSize(size_t a_size)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
@@ -426,42 +426,42 @@ void* PooledAllocator::bhkMemoryAllocator_getAllocatedSize(size_t a_size)
 
 // @f4 0x141dd67c0
 namespace ns_bhkMemorySystem_ctor {
-struct Object;
+struct bhkMemorySystem;
 
-struct Member10_Object
+struct bhkThreadMemorySource
 {
 	char data[0xe0];
 };
 
-struct Memberf0_Object
+struct hkSolverAllocator
 {
 	char data[0x470];
 };
 
-struct Member560_Object
+struct hkThreadMemory
 {
 	char data[0x1c0];
 };
 
-struct Member720_Object
+struct hkMemoryRouter
 {
 	char data[0x80];
 };
 
-struct Member7a0_Object
+struct FrameInfo
 {
 	char data[0x8];
 };
 
-struct Object
+struct bhkMemorySystem
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10_Object k10;
-	Memberf0_Object kf0;
-	Member560_Object k560;
-	Member720_Object k720;
-	Member7a0_Object k7a0;
+	bhkThreadMemorySource ThreadMemorySource;
+	hkSolverAllocator SolverAllocator;
+	hkThreadMemory MainThreadMemory;
+	hkMemoryRouter MainRouter;
+	FrameInfo FrameInfoData;
 };
 
 extern void* bhkMemorySystem_vftable[];
@@ -471,39 +471,39 @@ void hkThreadMemory_ctor(void*);
 void hkMemoryRouter_ctor(void*);
 void hkMemorySystem_FrameInfo_ctor(void*, unsigned int);
 
-Object* bhkMemorySystem_ctor(Object* apThis)
+bhkMemorySystem* bhkMemorySystem_ctor(bhkMemorySystem* apThis)
 {
 	apThis->pVtable = bhkMemorySystem_vftable;
-	bhkThreadMemorySource_ctor(&apThis->k10, 0x20000000);
-	hkSolverAllocator_ctor(&apThis->kf0);
-	hkThreadMemory_ctor(&apThis->k560);
-	hkMemoryRouter_ctor(&apThis->k720);
-	hkMemorySystem_FrameInfo_ctor(&apThis->k7a0, 0);
+	bhkThreadMemorySource_ctor(&apThis->ThreadMemorySource, 0x20000000);
+	hkSolverAllocator_ctor(&apThis->SolverAllocator);
+	hkThreadMemory_ctor(&apThis->MainThreadMemory);
+	hkMemoryRouter_ctor(&apThis->MainRouter);
+	hkMemorySystem_FrameInfo_ctor(&apThis->FrameInfoData, 0);
 	return apThis;
 }
 }   // namespace ns_bhkMemorySystem_ctor
 
 // @f4 0x141dd6830
 namespace ns_bhkMemorySystem_dtor {
-struct MemBase_hkMemoryAllocator_dtor
+struct hkMemoryRouter
 {
-    ~MemBase_hkMemoryAllocator_dtor() throw();
+    ~hkMemoryRouter() throw();
     virtual void v0();
 };
 
-struct Part_hkSolverAllocator_dtor
+struct hkSolverAllocator
 {
-    ~Part_hkSolverAllocator_dtor() throw();
+    ~hkSolverAllocator() throw();
     char data[0x560 - 0xf0];
 };
 
-struct Part_bhkThreadMemorySource_dtor
+struct bhkThreadMemorySource
 {
-    ~Part_bhkThreadMemorySource_dtor() throw();
+    ~bhkThreadMemorySource() throw();
     char data[0xe0];
 };
 
-class hkThreadMemory : public MemBase_hkMemoryAllocator_dtor
+class hkThreadMemory : public hkMemoryRouter
 {
 public:
     virtual ~hkThreadMemory() throw();
@@ -528,10 +528,10 @@ class bhkMemorySystem : public Base_hkMemorySystem_dtor
 public:
     virtual ~bhkMemorySystem() throw();
 
-    Part_bhkThreadMemorySource_dtor part10;          // 0x10
-    Part_hkSolverAllocator_dtor partf0;          // 0xf0
+    bhkThreadMemorySource part10;          // 0x10
+    hkSolverAllocator partf0;          // 0xf0
     hkThreadMemory threadMemory;        // 0x560
-    MemBase_hkMemoryAllocator_dtor member720;    // 0x720
+    hkMemoryRouter member720;    // 0x720
 };
 
 bhkMemorySystem::~bhkMemorySystem() throw()
@@ -691,29 +691,29 @@ void hkThreadMemory_setMemory(void* a, void* b, uint32_t n);
 void hkLifoAllocator_init(void* obj, void* a, void* b, void* c);
 
 struct Opts { uint32_t v; };
-struct Target {
+struct hkMemoryRouter {
     char pad0[0x50];
-    void* f50;
-    void* f58;
-    void* f60;
-    void* f68;
-    void* f70;
+    void* m_temp;
+    void* m_heap;
+    void* m_debug;
+    void* m_solver;
+    void* m_userData;
 };
 
 struct bhkMemorySystem {
     virtual void s0();
     virtual void s1();
     virtual void s2();
-    virtual void threadInit(Target* obj, void* unused, Opts o);
+    virtual void threadInit(hkMemoryRouter* obj, void* unused, Opts o);
     char pad[0x08];
     char f10[0xe0];
     char ff0[1];
 };
 
-void bhkMemorySystem::threadInit(Target* obj, void* unused, Opts o)
+void bhkMemorySystem::threadInit(hkMemoryRouter* obj, void* unused, Opts o)
 {
     uint32_t flags;
-    void* a = obj->f70;
+    void* a = obj->m_userData;
     void* x = f10;
     if (a) {
         hkThreadMemory_setMemory(a, x, 8);
@@ -721,15 +721,15 @@ void bhkMemorySystem::threadInit(Target* obj, void* unused, Opts o)
     }
     flags = o.v;
     if (flags & 1) {
-        obj->f58 = x;
-        obj->f60 = x;
-        obj->f50 = 0;
-        obj->f68 = 0;
+        obj->m_heap = x;
+        obj->m_debug = x;
+        obj->m_temp = 0;
+        obj->m_solver = 0;
     }
     if (flags & 2) {
         hkLifoAllocator_init(obj, &tempAlloc, &tempAlloc, x);
-        obj->f50 = &tempAlloc;
-        obj->f68 = ff0;
+        obj->m_temp = &tempAlloc;
+        obj->m_solver = ff0;
     }
 }
 }   // namespace ns_bhkMemorySystem_threadInit
@@ -825,13 +825,13 @@ struct Result
     uint32_t value;
 };
 
-struct Object
+struct bhkMemorySystem
 {
     Result bhkMemorySystem_walkMemory();
 };
 
 // Always returns 1.
-Result Object::bhkMemorySystem_walkMemory()
+Result bhkMemorySystem::bhkMemorySystem_walkMemory()
 {
     return Result(1);
 }
@@ -867,9 +867,9 @@ void* bhkMemorySystem_getUncachedLockedHeapAllocator(void* self)
 
 // @f4 0x141dd6ba0
 namespace ns_bhkMemorySystem_solverCanAllocSingleBlock {
-struct Object;
+struct bhkMemorySystem;
 
-struct Object
+struct bhkMemorySystem
 {
     uint8_t pad0[0xf0];
     unsigned char mf0; // +0xf0
@@ -877,7 +877,7 @@ struct Object
 
 void hkSolverAllocator_canAllocSingleBlock(void*);
 
-void bhkMemorySystem_solverCanAllocSingleBlock(Object* apArg1)
+void bhkMemorySystem_solverCanAllocSingleBlock(bhkMemorySystem* apArg1)
 {
     hkSolverAllocator_canAllocSingleBlock(&apArg1->mf0);
 }
@@ -926,9 +926,9 @@ void bhkMemorySystem_garbageCollectThread(bhkMemorySystem* object, const char* c
 
 // @f4 0x141dd6bf0
 namespace ns_bhkMemorySystem_garbageCollectShared {
-struct Object;
+struct bhkMemorySystem;
 
-struct Object
+struct bhkMemorySystem
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -936,7 +936,7 @@ struct Object
 
 void bhkThreadMemorySource_AttemptMergeAndDecommit(void*);
 
-void bhkMemorySystem_garbageCollectShared(Object* apArg1)
+void bhkMemorySystem_garbageCollectShared(bhkMemorySystem* apArg1)
 {
     bhkThreadMemorySource_AttemptMergeAndDecommit(&apArg1->m10);
 }
@@ -1012,18 +1012,18 @@ void* bhkMemorySystem_scalar_deleting_dtor(void* apThis)
 
 // @f4 0x141dd6cc0
 namespace ns_hkThreadMemory_scalar_deleting_dtor {
-struct Object;
+struct hkThreadMemory;
 
-struct Object
+struct hkThreadMemory
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkThreadMemory_vftable[];
 void hkMemoryAllocator_dtor(void*);
-void hkThreadMemory_releaseCachedMemory(Object*);
+void hkThreadMemory_releaseCachedMemory(hkThreadMemory*);
 
-void* hkThreadMemory_scalar_deleting_dtor(Object* apArg1)
+void* hkThreadMemory_scalar_deleting_dtor(hkThreadMemory* apArg1)
 {
     apArg1->m0 = hkThreadMemory_vftable;
     hkThreadMemory_releaseCachedMemory(apArg1);
@@ -1162,7 +1162,7 @@ void hkMemoryRouter_setTemp(C* self, void* value)
 
 // @f4 0x141dd6e60
 namespace ns_hkMemoryRouter_setUserData {
-struct C {
+struct hkMemoryRouter {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -1177,12 +1177,12 @@ struct C {
     long long unk58;
     long long unk60;
     long long unk68;
-    void* unk70;
+    void* m_userData;
 };
 
-void hkMemoryRouter_setUserData(C* self, void* value)
+void hkMemoryRouter_setUserData(hkMemoryRouter* self, void* value)
 {
-    self->unk70 = value;
+    self->m_userData = value;
 }
 }   // namespace ns_hkMemoryRouter_setUserData
 

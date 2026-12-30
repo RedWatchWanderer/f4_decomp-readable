@@ -16,75 +16,75 @@
 namespace ns_PathingRequestHide_ctor {
 extern const void* const PathingRequestHide_vftable[];
 
-struct RequestPart
+struct BSPathingLocation
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pNavMesh;
+    uint64_t pNavMeshes;
+    uint64_t spCell;
     uint64_t unk28;
 };
 
-struct HideRequestState
+struct PathingRequestHide
 {
     const void* const* vtable;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Start_Location_pNavMesh;
+    uint64_t Start_Location_pNavMeshes;
+    uint64_t Start_Location_spCell;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint16_t unk80;
-    uint8_t flags;
-    uint8_t unk83;
+    uint64_t Goal_Location_pNavMesh;
+    uint64_t Goal_Location_pNavMeshes;
+    uint64_t Goal_Location_spCell;
+    uint16_t Goal_Location_usTriangle;
+    uint8_t Goal_Location_uiFlags;
+    uint8_t Goal_Location_uiClientData;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t Restrictions_spAvoidNodeArray;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
     uint64_t unkB8;
     uint64_t unkC0;
     uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t ActorAttributes_spLockData;
     uint64_t unkD8;
     uint64_t unkE0;
-    uint64_t unkE8;
+    uint64_t ActorAvoidanceParameters_Actors_ExtendedBuffer_Core_Buffer;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t spDefaultParameters;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t OptionalStartArray_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
-    RequestPart part;
-    uint32_t value;
+    BSPathingLocation ThreatLocation;
+    uint32_t fMinHideDistance;
 };
 
-void PathingRequest_ctor(HideRequestState* object);
-void BSPathingLocation_ctor(RequestPart* part);
+void PathingRequest_ctor(PathingRequestHide* object);
+void BSPathingLocation_ctor(BSPathingLocation* part);
 
-HideRequestState* PathingRequestHide_ctor(HideRequestState* object)
+PathingRequestHide* PathingRequestHide_ctor(PathingRequestHide* object)
 {
     PathingRequest_ctor(object);
     object->vtable = PathingRequestHide_vftable;
-    BSPathingLocation_ctor(&object->part);
-    uint32_t* valueSlot = &object->value;
+    BSPathingLocation_ctor(&object->ThreatLocation);
+    uint32_t* valueSlot = &object->fMinHideDistance;
     *valueSlot = 0x43000000;
-    object->flags |= 2;
+    object->Goal_Location_uiFlags |= 2;
     return object;
 }
 }   // namespace ns_PathingRequestHide_ctor
@@ -103,13 +103,13 @@ public:
     char pad83[0x140 - 0x83];
 };
 
-struct PathingLocation_BSPathingLocation_ctor
+struct BSPathingLocation
 {
-    PathingLocation_BSPathingLocation_ctor() throw();
+    BSPathingLocation() throw();
     char data[0x30];
 };
 
-void BSPathingLocation_operator_assign(PathingLocation_BSPathingLocation_ctor* dst, const PathingLocation_BSPathingLocation_ctor& src) throw();
+void BSPathingLocation_operator_assign(BSPathingLocation* dst, const BSPathingLocation& src) throw();
 
 class PathingRequestHide : public PathingRequestBase_PathingRequest_ctor_2
 {
@@ -117,7 +117,7 @@ public:
     PathingRequestHide(const PathingRequestHide& other);
     virtual void Dummy1();
 
-    PathingLocation_BSPathingLocation_ctor location;     // 0x140
+    BSPathingLocation location;     // 0x140
     uint32_t extra;                             // 0x170
 };
 
@@ -147,19 +147,19 @@ void* PathingRequestHide_operator_assign(void* apOut, Virtual3* apObject)
 
 // @f4 0x1407966c0
 namespace ns_PathingRequestHide_CopyTo {
-struct Object;
+struct PathingRequestHide;
 struct Arg1;
 
-struct Member140_Object
+struct BSPathingLocation
 {
 	char data[0x30];
 };
 
-struct Object
+struct PathingRequestHide
 {
 	char pad00[0x140];
-	Member140_Object k140;
-	unsigned int u170;
+	BSPathingLocation k140;
+	unsigned int fMinHideDistance;
 };
 
 struct Member140_Arg1
@@ -177,11 +177,11 @@ struct Arg1
 void BSPathingRequest_CopyTo();
 void BSPathingLocation_operator_assign(void*, void*);
 
-void PathingRequestHide_CopyTo(Object* apThis, Arg1* apArg1)
+void PathingRequestHide_CopyTo(PathingRequestHide* apThis, Arg1* apArg1)
 {
 	BSPathingRequest_CopyTo();
 	BSPathingLocation_operator_assign(&apArg1->k140, &apThis->k140);
-	unsigned int u1702 = apThis->u170;
+	unsigned int u1702 = apThis->fMinHideDistance;
 	apArg1->u170 = u1702;
 }
 }   // namespace ns_PathingRequestHide_CopyTo
@@ -218,22 +218,22 @@ int PathingRequestHide_GetClassType()
 
 // @f4 0x140796790
 namespace ns_PathingRequestHide_Write {
-struct Object;
-class Arg1;
+struct PathingRequestHide;
+class BSPathingStreamWrite;
 
-struct Member140_Object
+struct BSPathingLocation
 {
 	char data[0x30];
 };
 
-struct Object
+struct PathingRequestHide
 {
 	char pad00[0x140];
-	Member140_Object k140;
-	float f170;
+	BSPathingLocation ThreatLocation;
+	float fMinHideDistance;
 };
 
-class Arg1
+class BSPathingStreamWrite
 {
 
 public:
@@ -242,22 +242,22 @@ public:
 };
 
 void PathingRequest_Write();
-void BSPathingLocation_Write(void*, Arg1*);
+void BSPathingLocation_Write(void*, BSPathingStreamWrite*);
 
-void PathingRequestHide_Write(Object* apThis, Arg1* apArg1)
+void PathingRequestHide_Write(PathingRequestHide* apThis, BSPathingStreamWrite* apArg1)
 {
 	PathingRequest_Write();
-	BSPathingLocation_Write(&apThis->k140, apArg1);
-	apArg1->V1(apThis->f170);
+	BSPathingLocation_Write(&apThis->ThreatLocation, apArg1);
+	apArg1->V1(apThis->fMinHideDistance);
 }
 }   // namespace ns_PathingRequestHide_Write
 
 // @f4 0x1407967e0
 namespace ns_PathingRequestHide_Read {
-struct Object;
-class Arg1;
+struct PathingRequestHide;
+class BSPathingStreamRead;
 
-struct Member140_Object
+struct BSPathingLocation
 {
 	char data[0x30];
 };
@@ -267,14 +267,14 @@ struct Member170_Object
 	char data[0x8];
 };
 
-struct Object
+struct PathingRequestHide
 {
 	char pad00[0x140];
-	Member140_Object k140;
+	BSPathingLocation ThreatLocation;
 	Member170_Object k170;
 };
 
-class Arg1
+class BSPathingStreamRead
 {
 
 public:
@@ -283,12 +283,12 @@ public:
 };
 
 void PathingRequest_Read();
-void BSPathingLocation_Read(void*, Arg1*);
+void BSPathingLocation_Read(void*, BSPathingStreamRead*);
 
-void PathingRequestHide_Read(Object* apThis, Arg1* apArg1)
+void PathingRequestHide_Read(PathingRequestHide* apThis, BSPathingStreamRead* apArg1)
 {
 	PathingRequest_Read();
-	BSPathingLocation_Read(&apThis->k140, apArg1);
+	BSPathingLocation_Read(&apThis->ThreatLocation, apArg1);
 	apArg1->V1(&apThis->k170);
 }
 }   // namespace ns_PathingRequestHide_Read
@@ -424,60 +424,60 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestHide(Factory*
 namespace ns_PathingRequestHide_dtor {
 // PathingRequestHide_dtor: runs BSPathingLocation_dtor on its part at +0x140, then PathingRequest_dtor on itself.
 // src: reasoned (name unknown)
-struct Inner {
+struct BSPathingLocation {
     uint64_t unk00;  // 00
 
     void BSPathingLocation_dtor();
 };
 
-struct Object {
+struct PathingRequestHide {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t Start_Location_pNavMesh;  // 20
+    uint64_t Start_Location_pNavMeshes;  // 28
+    uint64_t Start_Location_spCell;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t Goal_Location_pNavMesh;  // 68
+    uint64_t Goal_Location_pNavMeshes;  // 70
+    uint64_t Goal_Location_spCell;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t Restrictions_spAvoidNodeArray;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
+    uint64_t ActorAttributes_spLockData;  // D0
     uint64_t unkD8;  // D8
     uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
+    uint64_t ActorAvoidanceParameters_Actors_ExtendedBuffer_Core_Buffer;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
+    uint64_t spDefaultParameters;  // 100
     uint64_t unk108;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
+    uint64_t OptionalStartArray_pBuffer;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
-    Inner part;  // 140
+    BSPathingLocation part;  // 140
 
     void PathingRequest_dtor();
     void PathingRequestHide_dtor();
 };
 
-void Object::PathingRequestHide_dtor()
+void PathingRequestHide::PathingRequestHide_dtor()
 {
     part.BSPathingLocation_dtor();
     PathingRequest_dtor();

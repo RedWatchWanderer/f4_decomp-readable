@@ -373,16 +373,16 @@ hkbEventSequencedData_SequencedEvent_ctor::hkbEventSequencedData_SequencedEvent_
 
 // @f4 0x1419cc2b0
 namespace ns_hkbBoolVariableSequencedData_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbBoolVariableSequencedData;
 
-struct Object
+struct hkbBoolVariableSequencedData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbBoolVariableSequencedData_vftable[];
 
-Object* hkbBoolVariableSequencedData_ctor(Object* apArg1)
+hkbBoolVariableSequencedData* hkbBoolVariableSequencedData_ctor(hkbBoolVariableSequencedData* apArg1)
 {
     apArg1->m0 = hkbBoolVariableSequencedData_vftable;
     return apArg1;
@@ -391,16 +391,16 @@ Object* hkbBoolVariableSequencedData_ctor(Object* apArg1)
 
 // @f4 0x1419cc2c0
 namespace ns_hkbEventSequencedData_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbEventSequencedData;
 
-struct Object
+struct hkbEventSequencedData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbEventSequencedData_vftable[];
 
-Object* hkbEventSequencedData_ctor(Object* apArg1)
+hkbEventSequencedData* hkbEventSequencedData_ctor(hkbEventSequencedData* apArg1)
 {
     apArg1->m0 = hkbEventSequencedData_vftable;
     return apArg1;
@@ -409,16 +409,16 @@ Object* hkbEventSequencedData_ctor(Object* apArg1)
 
 // @f4 0x1419cc2d0
 namespace ns_hkbIntVariableSequencedData_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbIntVariableSequencedData;
 
-struct Object
+struct hkbIntVariableSequencedData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbIntVariableSequencedData_vftable[];
 
-Object* hkbIntVariableSequencedData_ctor(Object* apArg1)
+hkbIntVariableSequencedData* hkbIntVariableSequencedData_ctor(hkbIntVariableSequencedData* apArg1)
 {
     apArg1->m0 = hkbIntVariableSequencedData_vftable;
     return apArg1;
@@ -427,16 +427,16 @@ Object* hkbIntVariableSequencedData_ctor(Object* apArg1)
 
 // @f4 0x1419cc2e0
 namespace ns_hkbRealVariableSequencedData_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbRealVariableSequencedData;
 
-struct Object
+struct hkbRealVariableSequencedData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbRealVariableSequencedData_vftable[];
 
-Object* hkbRealVariableSequencedData_ctor(Object* apArg1)
+hkbRealVariableSequencedData* hkbRealVariableSequencedData_ctor(hkbRealVariableSequencedData* apArg1)
 {
     apArg1->m0 = hkbRealVariableSequencedData_vftable;
     return apArg1;
@@ -445,16 +445,16 @@ Object* hkbRealVariableSequencedData_ctor(Object* apArg1)
 
 // @f4 0x1419cc2f0
 namespace ns_hkbSequencedData_ctor {
-struct Object;
+struct hkbSequencedData;
 
-struct Object
+struct hkbSequencedData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbSequencedData_vftable[];
 
-Object* hkbSequencedData_ctor(Object* apArg1)
+hkbSequencedData* hkbSequencedData_ctor(hkbSequencedData* apArg1)
 {
     apArg1->m0 = hkbSequencedData_vftable;
     return apArg1;
@@ -627,42 +627,42 @@ public:
 extern Allocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
-struct Object {
+struct hkbBoolVariableSequencedData {
     const void* const* vtable;
     uint64_t unk08;
-    void* data;
-    uint32_t unk18;
-    int32_t count;
+    void* m_samples_m_data;
+    uint32_t m_samples_m_size;
+    int32_t m_samples_m_capacityAndFlags;
 };
 
-void hkbBoolVariableSequencedData_dtor(Object* buffer)
+void hkbBoolVariableSequencedData_dtor(hkbBoolVariableSequencedData* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk18 = 0;
+    int32_t count = buffer->m_samples_m_capacityAndFlags;
+    buffer->m_samples_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_samples_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_samples_m_data = 0;
+    buffer->m_samples_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     buffer->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hkbBoolVariableSequencedData_dtor
 
 // @f4 0x1419cc520
 namespace ns_hkbEventSequencedData_dtor {
-struct Object;
+struct hkbEventSequencedData;
 struct Object2;
 
-struct Object
+struct hkbEventSequencedData
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
+    void* m_events_m_data; // +0x10
+    int m_events_m_size; // +0x18
+    int m_events_m_capacityAndFlags; // +0x1c
 };
 
 struct Object2
@@ -677,16 +677,16 @@ struct Object2
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hkbEventSequencedData_dtor(Object* apArg1)
+void* hkbEventSequencedData_dtor(hkbEventSequencedData* apArg1)
 {
-    int value = apArg1->m1c;
-    apArg1->m18 = 0;
+    int value = apArg1->m_events_m_capacityAndFlags;
+    apArg1->m_events_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m10, (value & 0x3fffffff) * 0x20);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_events_m_data, (value & 0x3fffffff) * 0x20);
     }
-    apArg1->m10 = 0;
-    apArg1->m1c = 0x80000000;
+    apArg1->m_events_m_data = 0;
+    apArg1->m_events_m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -732,16 +732,16 @@ hkbIntVariableSequencedData::~hkbIntVariableSequencedData()
 
 // @f4 0x1419cc5e0
 namespace ns_hkbRealVariableSequencedData_dtor {
-struct Object;
+struct hkbRealVariableSequencedData;
 struct Object2;
 
-struct Object
+struct hkbRealVariableSequencedData
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
+    void* m_samples_m_data; // +0x10
+    int m_samples_m_size; // +0x18
+    int m_samples_m_capacityAndFlags; // +0x1c
 };
 
 struct Object2
@@ -756,16 +756,16 @@ struct Object2
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hkbRealVariableSequencedData_dtor(Object* apArg1)
+void* hkbRealVariableSequencedData_dtor(hkbRealVariableSequencedData* apArg1)
 {
-    int value = apArg1->m1c;
-    apArg1->m18 = 0;
+    int value = apArg1->m_samples_m_capacityAndFlags;
+    apArg1->m_samples_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m10, (value & 0x3fffffff) * 8);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_samples_m_data, (value & 0x3fffffff) * 8);
     }
-    apArg1->m10 = 0;
-    apArg1->m1c = 0x80000000;
+    apArg1->m_samples_m_data = 0;
+    apArg1->m_samples_m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -1077,7 +1077,7 @@ namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_clearAndDeallocate 
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1086,7 +1086,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbBoolVariableSequencedData_Sample_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbBoolVariableSequencedData_Sample_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1105,7 +1105,7 @@ namespace ns_hkArrayBase_hkbIntVariableSequencedData_Sample_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1114,7 +1114,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbIntVariableSequencedData_Sample_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbIntVariableSequencedData_Sample_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1133,7 +1133,7 @@ namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_clearAndDeallocate 
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1142,7 +1142,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbRealVariableSequencedData_Sample_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbRealVariableSequencedData_Sample_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

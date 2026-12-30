@@ -165,25 +165,25 @@ struct NiUpdateData
 
 void NiAVObject_Update(NiAVObject* object, NiUpdateData* data); // updates the object's world data
 
-struct AttachedEffect
+struct Renderer
 {
     uint8_t unk00[0x53];
-    bool    unk53;
+    bool    bPostAA;
 };
 
 // Holds the attached effect; its layout is not known yet.
-struct EffectSlot
+struct BSFixedString
 {
-    uint64_t unk00;
+    uint64_t pData;
 };
 
-AttachedEffect* Interface3D_Renderer_GetByName(EffectSlot* slot);
-void            Interface3D_Renderer_MainScreen_SetScreenAttached3D(AttachedEffect* effect, NiNode* target);
-void            Interface3D_Renderer_Offscreen_SetDisplayMode(AttachedEffect* effect, uint32_t unk1, uint32_t unk2, const char* name);
-void            Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(AttachedEffect* effect, const char* first, const char* second);
-void            Interface3D_Renderer_Offscreen_SetPostEffect(AttachedEffect* effect, uint32_t unk);
-void            Interface3D_Renderer_MainScreen_SetBackgroundMode(AttachedEffect* effect, bool unk);
-void            Interface3D_Renderer_Offscreen_SetRenderTargetSize(AttachedEffect* effect, uint32_t unk);
+Renderer* Interface3D_Renderer_GetByName(BSFixedString* slot);
+void            Interface3D_Renderer_MainScreen_SetScreenAttached3D(Renderer* effect, NiNode* target);
+void            Interface3D_Renderer_Offscreen_SetDisplayMode(Renderer* effect, uint32_t unk1, uint32_t unk2, const char* name);
+void            Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(Renderer* effect, const char* first, const char* second);
+void            Interface3D_Renderer_Offscreen_SetPostEffect(Renderer* effect, uint32_t unk);
+void            Interface3D_Renderer_MainScreen_SetBackgroundMode(Renderer* effect, bool unk);
+void            Interface3D_Renderer_Offscreen_SetRenderTargetSize(Renderer* effect, uint32_t unk);
 
 // Setting values (the value fields of consecutive game settings).
 extern float       fUIFlatModel_TranslateX_uValue_str;
@@ -199,17 +199,17 @@ struct EffectRoot
     NiAVObject* object; // 0x20
 };
 
-struct EffectOwner
+struct FlatScreenModel
 {
     void FlatScreenModel_InitModel();
 
     uint8_t     unk00[0x10];
-    EffectSlot  slot;  // 0x10
+    BSFixedString  CustomRendererName;  // 0x10
     EffectRoot* root;  // 0x18
 };
 
 // Positions the root node from the settings and configures the effect attached to it.
-void EffectOwner::FlatScreenModel_InitModel()
+void FlatScreenModel::FlatScreenModel_InitModel()
 {
     NiNode* node = root->object->IsNode();
     if (node)
@@ -220,12 +220,12 @@ void EffectOwner::FlatScreenModel_InitModel()
     NiUpdateData updateData;
     NiAVObject_Update(node, &updateData);
 
-    AttachedEffect* effect = Interface3D_Renderer_GetByName(&slot);
+    Renderer* effect = Interface3D_Renderer_GetByName(&CustomRendererName);
     Interface3D_Renderer_MainScreen_SetScreenAttached3D(effect, node);
     Interface3D_Renderer_Offscreen_SetDisplayMode(effect, 2, 0, sFlatModelMaterial_uValue_str);
     Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(effect, sFlatModelMesh_Shadow_uValue_str, sFlatModelMaterial_Shadow_uValue_str);
     Interface3D_Renderer_Offscreen_SetPostEffect(effect, 2);
-    effect->unk53 = true;
+    effect->bPostAA = true;
     Interface3D_Renderer_MainScreen_SetBackgroundMode(effect, false);
     Interface3D_Renderer_Offscreen_SetRenderTargetSize(effect, 1);
 

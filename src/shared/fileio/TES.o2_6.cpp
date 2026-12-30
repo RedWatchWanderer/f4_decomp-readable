@@ -34,31 +34,31 @@ struct Position_1400fa0a0
     float y;
 };
 
-struct Point_1400fa0a0
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 };
 
-struct CellObject_1400fa0a0
+struct TESObjectCELL
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t strFullName;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
     uint32_t unk40;
-    uint8_t unk44;
+    uint8_t cCellState;
 };
 
 extern "C" {
-CellObject_1400fa0a0* TES_GetGridCellCell(void* context, int gridX, int gridY, void* tag);
-void* TESObjectCELL_GetLand(CellObject_1400fa0a0* cell);
-bool TESObjectLAND_GetLandNormal_TESLand(void* object, Position_1400fa0a0* position, Point_1400fa0a0* point, void* tag);
+TESObjectCELL* TES_GetGridCellCell(void* context, int gridX, int gridY, void* tag);
+void* TESObjectCELL_GetLand(TESObjectCELL* cell);
+bool TESObjectLAND_GetLandNormal_TESLand(void* object, Position_1400fa0a0* position, NiPoint3* point, void* tag);
 }
 
 static inline float floorFloat_1400fa0a0(float value)
@@ -75,7 +75,7 @@ static inline float floorFloat_1400fa0a0(float value)
     return whole;
 }
 
-bool TES_GetLandNormal(void* context, Position_1400fa0a0* position, Point_1400fa0a0* point, void* tag)
+bool TES_GetLandNormal(void* context, Position_1400fa0a0* position, NiPoint3* point, void* tag)
 {
     int gridX = (int)floorFloat_1400fa0a0(position->x) >> 12;
     int gridY = (int)floorFloat_1400fa0a0(position->y) >> 12;
@@ -84,10 +84,10 @@ bool TES_GetLandNormal(void* context, Position_1400fa0a0* position, Point_1400fa
     point->y = NiPoint3_ZERO_y;
     point->z = 1.0f;
 
-    CellObject_1400fa0a0* cell = TES_GetGridCellCell(context, gridX, gridY, tag);
+    TESObjectCELL* cell = TES_GetGridCellCell(context, gridX, gridY, tag);
     if (cell != 0)
     {
-        uint32_t kind = cell->unk44;
+        uint32_t kind = cell->cCellState;
         if (kind >= 3 && kind <= 8)
         {
             void* object = TESObjectCELL_GetLand(cell);
@@ -224,19 +224,19 @@ float QuerySecondaryValueOrDefault(ValueProviderOwner* owner)
 
 // @f4 0x1400fa880
 namespace ns_TES_GetMaterialType {
-struct Database_1400fa880
+struct TESObjectCELL
 {
     uint64_t unk00;
 };
 
-struct Provider_1400fa880
+struct GridCellArray
 {
     uint64_t unk00;
 };
 
-struct Instance_1400fa880
+struct GridCell
 {
-    Database_1400fa880* database;
+    TESObjectCELL* database;
 };
 
 struct GlobalManager_1400fa880
@@ -244,7 +244,7 @@ struct GlobalManager_1400fa880
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    Provider_1400fa880* provider;
+    GridCellArray* provider;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -252,14 +252,14 @@ struct GlobalManager_1400fa880
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    Database_1400fa880* database;
+    TESObjectCELL* database;
 };
 
-struct QueryResult_1400fa880
+struct bhkPickData
 {
-    uint64_t unk00;
+    uint64_t npCastQuery_m_filter;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t npCastQuery_m_filterData_m_userData;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -276,19 +276,19 @@ struct QueryResult_1400fa880
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t npResult_m_queryBodyInfo_m_shapeUserData;
     uint64_t unka0;
-    uint32_t fieldA8;
-    uint32_t fieldAC;
-    uint64_t unkB0;
+    uint32_t npResult_m_hitBodyInfo_m_shapeKey;
+    uint32_t npResult_m_hitBodyInfo_m_shapeCollisionFilterInfo;
+    uint64_t npResult_m_hitBodyInfo_m_shapeUserData;
     uint64_t unkB8;
-    hkReferencedObject* target;
-    uint64_t typeTag;
-    uint64_t padD0;
+    hkReferencedObject* spCastWorld;
+    uint64_t CustomCollideLayers;
+    uint64_t pnpCollector;
     uint64_t padD8;
 };
 
-struct LookupResult_1400fa880
+struct hknpBody
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -299,17 +299,17 @@ struct LookupResult_1400fa880
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* context;
+    void* m_shape;
 };
 
 extern float fGetMaterialPickHeightOffset_uValue_str;
 extern uint32_t uGridsToLoad_uValue_str;
 extern GlobalManager_1400fa880* tes_2;
 
-void bhkPickData_ctor_NiPoint3(QueryResult_1400fa880* result, uint32_t flags, const NiPoint3* upper, const NiPoint3* lower);
-Instance_1400fa880* GridCellArray_Get(Provider_1400fa880* provider, uint32_t first, uint32_t second);
-void* TESObjectCELL_Pick(Database_1400fa880* database, QueryResult_1400fa880* query);
-LookupResult_1400fa880* bhkPickData_GetBody(QueryResult_1400fa880* query);
+void bhkPickData_ctor_NiPoint3(bhkPickData* result, uint32_t flags, const NiPoint3* upper, const NiPoint3* lower);
+GridCell* GridCellArray_Get(GridCellArray* provider, uint32_t first, uint32_t second);
+void* TESObjectCELL_Pick(TESObjectCELL* database, bhkPickData* query);
+hknpBody* bhkPickData_GetBody(bhkPickData* query);
 uint32_t bhkUtilFunctions_GetMaterialForShape(void* context, uint32_t value);
 
 class TES
@@ -323,7 +323,7 @@ unsigned int TES::GetMaterialType(const NiPoint3& center)
 {
     uint32_t result = 0;
     NiPoint3 corners[2];
-    QueryResult_1400fa880 query;
+    bhkPickData query;
 
     corners[1].x = center.x;
     corners[1].y = center.y;
@@ -335,25 +335,25 @@ unsigned int TES::GetMaterialType(const NiPoint3& center)
     bhkPickData_ctor_NiPoint3(&query, 0x60000, &corners[0], &corners[1]);
 
     GlobalManager_1400fa880* manager = tes_2;
-    query.typeTag = 0x20006;
+    query.CustomCollideLayers = 0x20006;
 
-    Database_1400fa880* database = manager->database;
+    TESObjectCELL* database = manager->database;
     if (!database)
     {
         uint32_t count = uGridsToLoad_uValue_str >> 1;
-        Instance_1400fa880* instance = GridCellArray_Get(manager->provider, count, count);
+        GridCell* instance = GridCellArray_Get(manager->provider, count, count);
         database = instance->database;
     }
     if (database)
     {
         if (TESObjectCELL_Pick(database, &query))
         {
-            LookupResult_1400fa880* lookup = bhkPickData_GetBody(&query);
-            result = bhkUtilFunctions_GetMaterialForShape(lookup->context, query.fieldA8);
+            hknpBody* lookup = bhkPickData_GetBody(&query);
+            result = bhkUtilFunctions_GetMaterialForShape(lookup->m_shape, query.npResult_m_hitBodyInfo_m_shapeKey);
         }
     }
 
-    hkReferencedObject* target = query.target;
+    hkReferencedObject* target = query.spCastWorld;
     if (target)
         target->removeReference();
 

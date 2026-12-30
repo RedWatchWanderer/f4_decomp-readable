@@ -11569,42 +11569,42 @@ public:
     static __forceinline void advanceOut(char* __restrict&, hkUint32) {}
 };
 
-struct hclSkinBatchParams
+struct hclSkinningParameters
 {
     unsigned char pad00[0x08];
-    const hclDualQuaternion* m_dualQuats;
-    const hclSkinOperator::BoneInfluence* m_boneWeights;
-    const hkUint16* m_vertexStartIndices;
+    const hclDualQuaternion* m_dualQuaternions;
+    const hclSkinOperator::BoneInfluence* m_boneInfluences;
+    const hkUint16* m_startInfluencePerVertex;
     unsigned char pad20[0x10];
-    const char* m_inPos;
+    const char* m_bufferIn_m_positions_m_bufferStart;
     hkUint32 m_numVertices;
     hkUint8 m_inPosStride;
     unsigned char pad3D[0x1B];
-    const char* m_inNorm;
+    const char* m_bufferIn_m_normals_m_bufferStart;
     unsigned char pad60[0x04];
     hkUint8 m_inNormStride;
     unsigned char pad65[0x0B];
-    const char* m_inTan;
+    const char* m_bufferIn_m_tangents_m_bufferStart;
     unsigned char pad78[0x04];
     hkUint8 m_inTanStride;
     unsigned char pad7D[0x0B];
-    const char* m_inBiTan;
+    const char* m_bufferIn_m_biTangents_m_bufferStart;
     unsigned char pad90[0x04];
     hkUint8 m_inBiTanStride;
     unsigned char pad95[0xAB];
-    char* m_outPos;
+    char* m_bufferOut_m_positions_m_bufferStart;
     unsigned char pad148[0x04];
     hkUint8 m_outPosStride;
     unsigned char pad14D[0x1B];
-    char* m_outNorm;
+    char* m_bufferOut_m_normals_m_bufferStart;
     unsigned char pad170[0x04];
     hkUint8 m_outNormStride;
     unsigned char pad175[0x0B];
-    char* m_outTan;
+    char* m_bufferOut_m_tangents_m_bufferStart;
     unsigned char pad188[0x04];
     hkUint8 m_outTanStride;
     unsigned char pad18D[0x0B];
-    char* m_outBiTan;
+    char* m_bufferOut_m_biTangents_m_bufferStart;
     unsigned char pad1A0[0x04];
     hkUint8 m_outBiTanStride;
 };
@@ -11759,40 +11759,40 @@ struct DualQuaternionSkinning
     }
 };
 
-void skinBatch_hclSkinOperatorCpu_12(const hclSkinBatchParams* params)
+void skinBatch_hclSkinOperatorCpu_12(const hclSkinningParameters* params)
 {
     static_cast<hkMonitorStream_local*>(TlsGetValue(hkMonitorStream_m_instance))->addTimer("TtSkinBatch");
 
-    const hkUint16* startInfluencePerVertex = params->m_vertexStartIndices;
+    const hkUint16* startInfluencePerVertex = params->m_startInfluencePerVertex;
     const hkUint16* startIndices = startInfluencePerVertex;
     hkUint16 curStart = *startIndices;
-    const hclSkinOperator::BoneInfluence* boneInfluences = params->m_boneWeights;
+    const hclSkinOperator::BoneInfluence* boneInfluences = params->m_boneInfluences;
     const hclSkinOperator::BoneInfluence* __restrict bw = boneInfluences + curStart;
     _mm_prefetch(reinterpret_cast<const char*>(bw), _MM_HINT_NTA);
 
-    const hclDualQuaternion* __restrict dualQuats = params->m_dualQuats;
+    const hclDualQuaternion* __restrict dualQuats = params->m_dualQuaternions;
     _mm_prefetch(reinterpret_cast<const char*>(dualQuats) + 0x00, _MM_HINT_NTA);
     _mm_prefetch(reinterpret_cast<const char*>(dualQuats) + 0x40, _MM_HINT_NTA);
     _mm_prefetch(reinterpret_cast<const char*>(dualQuats) + 0x80, _MM_HINT_NTA);
     _mm_prefetch(reinterpret_cast<const char*>(dualQuats) + 0xC0, _MM_HINT_NTA);
 
     const hkUint32 numVertices = params->m_numVertices;
-    const hclSkinBatchParams& inputStream = *params;
-    const hclSkinBatchParams& outputStream = *params;
-    const char* inPos = inputStream.m_inPos;
-    char* __restrict outPos = outputStream.m_outPos;
+    const hclSkinningParameters& inputStream = *params;
+    const hclSkinningParameters& outputStream = *params;
+    const char* inPos = inputStream.m_bufferIn_m_positions_m_bufferStart;
+    char* __restrict outPos = outputStream.m_bufferOut_m_positions_m_bufferStart;
     const hkUint32 inPosStride = inputStream.m_inPosStride;
     const hkUint32 outPosStride = outputStream.m_outPosStride;
-    const char* inNorm = inputStream.m_inNorm;
-    char* __restrict outNorm = outputStream.m_outNorm;
+    const char* inNorm = inputStream.m_bufferIn_m_normals_m_bufferStart;
+    char* __restrict outNorm = outputStream.m_bufferOut_m_normals_m_bufferStart;
     const hkUint32 inNormStride = inputStream.m_inNormStride;
     const hkUint32 outNormStride = outputStream.m_outNormStride;
-    const char* inTan = inputStream.m_inTan;
-    char* __restrict outTan = outputStream.m_outTan;
+    const char* inTan = inputStream.m_bufferIn_m_tangents_m_bufferStart;
+    char* __restrict outTan = outputStream.m_bufferOut_m_tangents_m_bufferStart;
     const hkUint32 inTanStride = inputStream.m_inTanStride;
     const hkUint32 outTanStride = outputStream.m_outTanStride;
-    const char* inBiTan = inputStream.m_inBiTan;
-    char* __restrict outBiTan = outputStream.m_outBiTan;
+    const char* inBiTan = inputStream.m_bufferIn_m_biTangents_m_bufferStart;
+    char* __restrict outBiTan = outputStream.m_bufferOut_m_biTangents_m_bufferStart;
     const hkUint32 inBiTanStride = inputStream.m_inBiTanStride;
     const hkUint32 outBiTanStride = outputStream.m_outBiTanStride;
 

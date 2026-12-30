@@ -11,22 +11,22 @@
 
 // @f4 0x141f92890
 namespace ns_hknpDisableCollisionFilter_ctor {
-struct Object;
+struct hknpDisableCollisionFilter;
 
-struct Object
+struct hknpDisableCollisionFilter
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    unsigned char m_type; // +0x10
 };
 
 extern unsigned char hknpDisableCollisionFilter_vftable[];
 
-Object* hknpDisableCollisionFilter_ctor(Object* apArg1)
+hknpDisableCollisionFilter* hknpDisableCollisionFilter_ctor(hknpDisableCollisionFilter* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 0;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_type = 0;
     apArg1->m0 = hknpDisableCollisionFilter_vftable;
     return apArg1;
 }

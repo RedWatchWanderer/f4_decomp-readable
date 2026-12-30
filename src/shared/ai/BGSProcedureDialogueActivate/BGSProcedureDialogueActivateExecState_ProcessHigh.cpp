@@ -202,18 +202,18 @@ class BGSProcedureDialogueExecState : public IProcedureTreeExecState {
     BGSTopicSubtypeUnion TopicSelection;
 };
 
-struct BGSProcessData {
-    Actor *pActor;
+struct BGSProcessParams {
+    Actor *rProcessingActor;
 };
 
 class BGSProcessContext {
   public:
-    BGSProcessData *pData;
+    BGSProcessParams *pData;
     IProcedureTreeExecState *pExecState;
     bool bNodeSucceeded;
     bool bNodeFailed;
     bool bNodeRunning;
-    BGSProcessContext(BGSProcessData *apData, IProcedureTreeExecState *apState)
+    BGSProcessContext(BGSProcessParams *apData, IProcedureTreeExecState *apState)
         : pData(apData), pExecState(apState), bNodeSucceeded(false), bNodeFailed(false), bNodeRunning(false) {
     }
 };
@@ -292,7 +292,7 @@ static __forceinline void WaitForDialogue(Actor *apTarget) {
 
 // src: PC_PDB_2019 0x1406ca460
 void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arContext) {
-    Actor *pActor = arContext.pData->pActor;
+    Actor *pActor = arContext.pData->rProcessingActor;
     if (!pActor->pCurrentProcess)
         return;
     if (pDialogueExecState) {

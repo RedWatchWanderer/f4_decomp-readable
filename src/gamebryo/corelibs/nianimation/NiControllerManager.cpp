@@ -85,23 +85,23 @@ void* NiControllerManager_CreateClone(void* self, void* arg)
 
 // @f4 0x141c0c150
 namespace ns_NiControllerManager_CopyMembers {
-struct Object;
+struct NiControllerManager;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiAVObjectPalette;
 struct Object5;
 struct Object6;
 
-struct Object
+struct NiControllerManager
 {
     uint8_t pad0[0x50];
-    void* m50; // +0x50
+    void* m_kSequenceArray_m_pBase; // +0x50
     uint8_t pad58[0x2];
-    unsigned short m5a; // +0x5a
+    unsigned short m_kSequenceArray_m_usSize; // +0x5a
     uint8_t pad5c[0x4c];
     unsigned char ma8; // +0xa8
     uint8_t pada9[0x17];
-    Object4* mc0; // +0xc0
+    NiAVObjectPalette* mc0; // +0xc0
 };
 
 struct Object2
@@ -143,7 +143,7 @@ struct Object3
     virtual void* vf26(void*);
 };
 
-struct Object4
+struct NiAVObjectPalette
 {
     virtual void vf0();
     virtual void vf1();
@@ -197,19 +197,19 @@ void* NiControllerManager_AddSequence(void*, void*, void*, int);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void NiControllerManager_CopyMembers(Object* apArg1, Object2* apArg2, void* apArg3)
+void NiControllerManager_CopyMembers(NiControllerManager* apArg1, Object2* apArg2, void* apArg3)
 {
     NiTimeController_CopyMembers(apArg1, apArg2, apArg3);
     apArg2->ma8 = apArg1->ma8;
     int value9 = 0;
-    if (0 < apArg1->m5a)
+    if (0 < apArg1->m_kSequenceArray_m_usSize)
     {
         int cur = 0;
         do
         {
-            if ((((void**)apArg1->m50)[(unsigned int)cur]) != 0)
+            if ((((void**)apArg1->m_kSequenceArray_m_pBase)[(unsigned int)cur]) != 0)
             {
-                Object3* sub = (Object3*)(((void**)apArg1->m50)[(unsigned int)cur]);
+                Object3* sub = (Object3*)(((void**)apArg1->m_kSequenceArray_m_pBase)[(unsigned int)cur]);
                 void* result2 = sub->vf26(apArg3);
                 if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                 {
@@ -220,7 +220,7 @@ void NiControllerManager_CopyMembers(Object* apArg1, Object2* apArg2, void* apAr
                 NiControllerManager_AddSequence(apArg2, result2, BSFixedString_QEmptyString_empty, 0);
             }
             cur = cur + 1;
-        } while (((unsigned int)(cur)) < (unsigned int)apArg1->m5a);
+        } while (((unsigned int)(cur)) < (unsigned int)apArg1->m_kSequenceArray_m_usSize);
         value9 = cur;
     }
     if (apArg1->mc0 != 0)
@@ -309,9 +309,9 @@ uint64_t NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
 
 // @f4 0x141c0c310
 namespace ns_NiControllerManager_LinkObject {
-struct Object;
+struct NiControllerManager;
 
-struct Object
+struct NiControllerManager
 {
     uint8_t pad0[0x48];
     unsigned char m48; // +0x48
@@ -329,7 +329,7 @@ void* NiTArray_SetSize_NiControllerSequence(void*, int);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void NiControllerManager_LinkObject(Object* apArg1, void* apArg2)
+void NiControllerManager_LinkObject(NiControllerManager* apArg1, void* apArg2)
 {
     NiTimeController_LinkObject(apArg1, apArg2);
     int result2 = NiStream_GetNumberOfLinkIDs(apArg2);
@@ -567,10 +567,10 @@ void NiControllerManager::Update(NiUpdateData& UpdateData)
 
 // @f4 0x141c0d570
 namespace ns_NiControllerManager_RemoveSequence_BSFixedString {
-struct Arg1;
-struct Object;
+struct BSFixedString;
+struct NiControllerManager;
 struct Arg2;
-class Type3_0;
+class NiControllerSequence;
 
 void BSCRC32_GenerateCRC_uint64(unsigned int*, unsigned __int64, unsigned int);
 
@@ -633,25 +633,25 @@ __forceinline bool Get(HashTable0& aTable, const unsigned __int64& arKey, unsign
 	return found;
 }
 
-struct Arg1
+struct BSFixedString
 {
-	unsigned __int64 u0;
+	unsigned __int64 pData;
 };
 
 #pragma pack(push, 1)
-struct Object
+struct NiControllerManager
 {
 	char pad00[0x70];
-	HashTable0 k70;
+	HashTable0 m_kStringMap;
 };
 #pragma pack(pop)
 
 struct Arg2
 {
-	Type3_0* p0;
+	NiControllerSequence* p0;
 };
 
-class Type3_0
+class NiControllerSequence
 {
 
 public:
@@ -660,18 +660,18 @@ public:
 	volatile long u8;
 };
 
-void NiControllerManager_RemoveSequence_NiPointer(Object*, unsigned __int64, Arg2*);
+void NiControllerManager_RemoveSequence_NiPointer(NiControllerManager*, unsigned __int64, Arg2*);
 
-void NiControllerManager_RemoveSequence_BSFixedString(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+void NiControllerManager_RemoveSequence_BSFixedString(NiControllerManager* apThis, BSFixedString* apArg1, Arg2* apArg2)
 {
 	unsigned __int64 hv0;
-	bool r0 = Get(apThis->k70, apArg1->u0, hv0);
+	bool r0 = Get(apThis->m_kStringMap, apArg1->pData, hv0);
 	if (r0)
 	{
 	NiControllerManager_RemoveSequence_NiPointer(apThis, hv0, apArg2);
 	return;
 	}
-	Type3_0* v0 = (Type3_0*)apArg2->p0;
+	NiControllerSequence* v0 = (NiControllerSequence*)apArg2->p0;
 	if (v0)
 	{
 	apArg2->p0 = 0;
@@ -2386,7 +2386,7 @@ struct ChildNode
 	NiObject* extraOwner;  // 90
 };
 
-struct ParentNode
+struct NiControllerManager
 {
 	void NiControllerManager_SetAccumulatedTransform(void* a_argument);
 
@@ -2397,30 +2397,30 @@ struct ParentNode
 	uint64_t unk20;  // 20
 	uint64_t unk28;  // 28
 	uint64_t unk30;  // 30
-	uint64_t unk38;  // 38
-	uint64_t unk40;  // 40
+	uint64_t m_pkTarget;  // 38
+	uint64_t m_spNext;  // 40
 	uint64_t unk48;  // 48
 	ChildNode** children;   // 50
-	uint16_t unk58;         // 58
-	uint16_t childCount;    // 5A
+	uint16_t m_kSequenceArray_m_usMaxSize;         // 58
+	uint16_t m_kSequenceArray_m_usSize;    // 5A
 	uint32_t unk5C;         // 5C
-	uint64_t unk60;  // 60
+	uint64_t m_kActiveSequences_m_pBase;  // 60
 	uint64_t unk68;  // 68
 	uint64_t unk70;  // 70
 	uint64_t unk78;  // 78
 	uint64_t unk80;  // 80
-	uint64_t unk88;  // 88
+	uint64_t m_kStringMap_pTerminator;  // 88
 	uint64_t unk90;  // 90
-	uint64_t unk98;  // 98
-	uint64_t unkA0;  // A0
-	bool enabled;           // A8
+	uint64_t m_kStringMap_pTable;  // 98
+	uint64_t pListener;  // A0
+	bool m_bCumulative;           // A8
 };
 
-void ParentNode::NiControllerManager_SetAccumulatedTransform(void* a_argument)
+void NiControllerManager::NiControllerManager_SetAccumulatedTransform(void* a_argument)
 {
-	if (!enabled)
+	if (!m_bCumulative)
 		return;
-	for (uint32_t i = 0; i < childCount; ++i) {
+	for (uint32_t i = 0; i < m_kSequenceArray_m_usSize; ++i) {
 		if (children[i]) {
 			NiObject* owner = children[i]->extraOwner;
 			if (!owner)
@@ -2824,23 +2824,23 @@ bool NiControllerManager_BlendFromPose_BSFixedString(void* object, void* entry, 
 
 // @f4 0x141c0ed00
 namespace ns_NiControllerManager_BlendFromPose_NiControllerSequence {
-struct Object;
+struct NiControllerSequence;
 
-struct Object
+struct NiControllerSequence
 {
     uint8_t unknown000[0x68];
-    int unknown068;
+    int m_eState;
 };
 
-void* NiControllerManager_CreateTempBlendSequence(void*, Object*, void*);  // NiControllerManager::CreateTempBlendSequence (src: PDB 1.10.155)
-bool NiControllerSequence_StartBlend(void*, Object*, float, float, int, float, float, void*);  // NiControllerSequence::StartBlend (src: PDB 1.10.155)
+void* NiControllerManager_CreateTempBlendSequence(void*, NiControllerSequence*, void*);  // NiControllerManager::CreateTempBlendSequence (src: PDB 1.10.155)
+bool NiControllerSequence_StartBlend(void*, NiControllerSequence*, float, float, int, float, float, void*);  // NiControllerSequence::StartBlend (src: PDB 1.10.155)
 
-bool NiControllerManager_BlendFromPose(void* object, Object* object2, float amount, float scale, int value, void* entry)
+bool NiControllerManager_BlendFromPose(void* object, NiControllerSequence* object2, float amount, float scale, int value, void* entry)
 {
     bool flag;
     void* node;
 
-    if (object2->unknown068 != 0)
+    if (object2->m_eState != 0)
     {
         return false;
     }
@@ -3221,39 +3221,39 @@ namespace ns_NiControllerManager_PostLinkObject {
 extern "C" void NiObject_PostLinkObject(void* self);
 extern "C" void NiControllerSequence_StoreTargets(void* item, void* arg);
 
-struct Cls {
+struct NiControllerManager {
     uint8_t unk00[0x38];
-    void* f38;
+    void* m_pkTarget;
     uint8_t unk40[0x10];
-    void** f50;
+    void** m_kSequenceArray_m_pBase;
     uint8_t unk58[0x2];
-    uint16_t f5a;
+    uint16_t m_kSequenceArray_m_usSize;
 };
 
-extern "C" void NiControllerManager_PostLinkObject(Cls* self)
+extern "C" void NiControllerManager_PostLinkObject(NiControllerManager* self)
 {
     NiObject_PostLinkObject(self);
-    void* rsi = self->f38;
+    void* rsi = self->m_pkTarget;
     uint32_t i = 0;
-    if (i < self->f5a) {
+    if (i < self->m_kSequenceArray_m_usSize) {
         do {
-            void* item = self->f50[i];
+            void* item = self->m_kSequenceArray_m_pBase[i];
             if (item != nullptr) {
                 NiControllerSequence_StoreTargets(item, rsi);
             }
             i = i + 1;
-        } while (i < self->f5a);
+        } while (i < self->m_kSequenceArray_m_usSize);
     }
 }
 }   // namespace ns_NiControllerManager_PostLinkObject
 
 // @f4 0x141c0f660
 namespace ns_NiControllerManager_FindControllerSequence {
-struct Cls {
+struct NiControllerManager {
     uint8_t unk00[0x50];
-    void** unk50;
+    void** m_kSequenceArray_m_pBase;
     uint8_t unk58[2];
-    uint16_t unk5a;
+    uint16_t m_kSequenceArray_m_usSize;
 };
 
 struct RefCounted {
@@ -3269,12 +3269,12 @@ struct Inner {
     uint32_t unk68;
 };
 
-extern "C" void* NiControllerManager_FindControllerSequence(Cls* self, void* target, uint8_t flag)
+extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager* self, void* target, uint8_t flag)
 {
     uint32_t i = 0;
-    if (i < self->unk5a) {
+    if (i < self->m_kSequenceArray_m_usSize) {
         do {
-            void** arr = self->unk50;
+            void** arr = self->m_kSequenceArray_m_pBase;
             void* rbx = arr[i];
             if (rbx != nullptr) {
                 RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rbx) + 8);
@@ -3316,7 +3316,7 @@ extern "C" void* NiControllerManager_FindControllerSequence(Cls* self, void* tar
                 }
             }
             ++i;
-        } while (i < self->unk5a);
+        } while (i < self->m_kSequenceArray_m_usSize);
     }
     return nullptr;
 }
@@ -3324,11 +3324,11 @@ extern "C" void* NiControllerManager_FindControllerSequence(Cls* self, void* tar
 
 // @f4 0x141c0f730
 namespace ns_NiControllerManager_StopTransSourceSequence {
-struct Cls {
+struct NiControllerManager {
     uint8_t unk00[0x60];
-    void** items;
+    void** m_kActiveSequences_m_pBase;
     uint8_t unk68[0x4];
-    uint32_t count;
+    uint32_t m_kActiveSequences_m_uiUsed;
 };
 
 struct Elem {
@@ -3337,12 +3337,12 @@ struct Elem {
     uint32_t field68;
 };
 
-extern "C" bool NiControllerManager_StopTransSourceSequence(Cls* self, float arg)
+extern "C" bool NiControllerManager_StopTransSourceSequence(NiControllerManager* self, float arg)
 {
     uint32_t i = 0;
-    if (self->count > 0) {
+    if (self->m_kActiveSequences_m_uiUsed > 0) {
         do {
-            Elem* elem = static_cast<Elem*>(self->items[i]);
+            Elem* elem = static_cast<Elem*>(self->m_kActiveSequences_m_pBase[i]);
             if (elem->field68 == 4) {
                 void** vt = static_cast<void**>(elem->vtable);
                 typedef void (*Fn)(Elem*, float, int);
@@ -3350,7 +3350,7 @@ extern "C" bool NiControllerManager_StopTransSourceSequence(Cls* self, float arg
                 fn(elem, arg, 0);
             }
             ++i;
-        } while (i < self->count);
+        } while (i < self->m_kActiveSequences_m_uiUsed);
     }
     return false;
 }
@@ -3671,17 +3671,17 @@ NiControllerManager* __fastcall NiControllerManager_ctor(NiControllerManager* th
 namespace ns_NiControllerManager_TargetIsRequiredType {
 struct Node;
 
-struct Child
+struct NiObjectNET
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual Node* unknown010();
 };
 
-struct Object
+struct NiControllerManager
 {
     uint8_t unknown000[0x38];
-    Child* unknown038;
+    NiObjectNET* m_pkTarget;
 };
 
 struct Node
@@ -3692,9 +3692,9 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool NiControllerManager_TargetIsRequiredType(Object* object)
+bool NiControllerManager_TargetIsRequiredType(NiControllerManager* object)
 {
-    Child* child = object->unknown038;
+    NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
     Node* node = child->unknown010();
@@ -4715,7 +4715,7 @@ namespace ns_NiTSet_Add {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct NiControllerSequence;
 struct Object5;
 
 struct Object
@@ -4732,13 +4732,13 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    NiControllerSequence* m0; // +0x0
 };
 
-struct Object4
+struct NiControllerSequence
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object5
@@ -4770,7 +4770,7 @@ void NiTSet_Add(Object* apArg1, Object3* apArg2)
         {
             void* value5 = value4->m0;
             void* value6 = apArg2->m0;
-            _InterlockedIncrement((long*)&apArg2->m0->m8);
+            _InterlockedIncrement((long*)&apArg2->m0->m_uiRefCount);
             value7 = value6;
             value8 = (Object5*)value5;
         }
@@ -5157,7 +5157,7 @@ int NiTSet_GetSize_NiPointer(const UnknownRecord* record)
 // @f4 0x141c111a0
 namespace ns_NiTimeController_GetTarget {
 // Object whose pointer field at 0x38 is read below; earlier fields are unknown.
-class Unk {
+class NiTimeController {
 public:
     void* unk00;
     void* unk08;
@@ -5166,17 +5166,17 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
+    void* m_pkTarget;
 
     void* NiTimeController_GetTarget();
 };
 
-static_assert(offsetof(Unk, unk38) == 0x38, "field offset");
+static_assert(offsetof(NiTimeController, m_pkTarget) == 0x38, "field offset");
 
 // Returns the pointer stored at offset 0x38.
-void* Unk::NiTimeController_GetTarget()
+void* NiTimeController::NiTimeController_GetTarget()
 {
-    return unk38;
+    return m_pkTarget;
 }
 }   // namespace ns_NiTimeController_GetTarget
 

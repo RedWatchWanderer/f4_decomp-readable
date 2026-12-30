@@ -326,31 +326,31 @@ void hkVector4f::_setTransformedPos(const hkQTransformf& a, const hkVector4f& b)
 namespace ns_hkVector4f_setTransformedPos_hkQsTransformf_2 {
 extern "C" const __m128 g_vectorfConstants_18_m128_f32_0;
 
-struct Vec4f
+struct hkVector4f
 {
     __m128 m_quad;
 
-    __forceinline void mul(const Vec4f& a)
+    __forceinline void mul(const hkVector4f& a)
     {
         m_quad = _mm_mul_ps(m_quad, a.m_quad);
     }
 
-    __forceinline void setMul(const Vec4f& a, __m128 r)
+    __forceinline void setMul(const hkVector4f& a, __m128 r)
     {
         m_quad = _mm_mul_ps(a.m_quad, r);
     }
 
-    __forceinline void addMul(const Vec4f& a, __m128 r)
+    __forceinline void addMul(const hkVector4f& a, __m128 r)
     {
         m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a.m_quad, r));
     }
 
-    __forceinline void setAdd(const Vec4f& a, const Vec4f& b)
+    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_add_ps(a.m_quad, b.m_quad);
     }
 
-    __forceinline __m128 dot3(const Vec4f& a) const
+    __forceinline __m128 dot3(const hkVector4f& a) const
     {
         const __m128 x2 = _mm_mul_ps(m_quad, a.m_quad);
         const __m128 xySum = _mm_add_ps(_mm_shuffle_ps(x2, x2, 0x55), _mm_shuffle_ps(x2, x2, 0x00));
@@ -358,7 +358,7 @@ struct Vec4f
         return _mm_add_ps(z, xySum);
     }
 
-    __forceinline void setCross(const Vec4f& v0, const Vec4f& v1)
+    __forceinline void setCross(const hkVector4f& v0, const hkVector4f& v1)
     {
         const __m128 cross0 = _mm_mul_ps(v0.m_quad, _mm_shuffle_ps(v1.m_quad, v1.m_quad, 0xc9));
         const __m128 cross1 = _mm_mul_ps(v1.m_quad, _mm_shuffle_ps(v0.m_quad, v0.m_quad, 0xc9));
@@ -366,38 +366,38 @@ struct Vec4f
         m_quad = _mm_shuffle_ps(diff, diff, 0xc9);
     }
 
-    __forceinline void _setRotatedDir(const Vec4f& quat, const Vec4f& direction)
+    __forceinline void _setRotatedDir(const hkVector4f& quat, const hkVector4f& direction)
     {
         __m128 qreal = _mm_shuffle_ps(quat.m_quad, quat.m_quad, 0xff);
         __m128 q2minus1 = _mm_sub_ps(_mm_mul_ps(qreal, qreal), g_vectorfConstants_18_m128_f32_0);
 
-        Vec4f ret;
+        hkVector4f ret;
         ret.setMul(direction, q2minus1);
 
         __m128 imagDotDir = quat.dot3(direction);
         ret.addMul(quat, imagDotDir);
 
-        Vec4f imagCrossDir;
+        hkVector4f imagCrossDir;
         imagCrossDir.setCross(quat, direction);
         ret.addMul(imagCrossDir, qreal);
 
         setAdd(ret, ret);
     }
 
-    void _setTransformedPos(const struct QsTransformf& a, const Vec4f& b);
+    void _setTransformedPos(const struct hkQsTransformf& a, const hkVector4f& b);
 };
 
-struct QsTransformf
+struct hkQsTransformf
 {
-    Vec4f m_translation;
-    Vec4f m_rotation;
-    Vec4f m_scale;
+    hkVector4f m_translation;
+    hkVector4f m_rotation;
+    hkVector4f m_scale;
 };
 
 // src: PC_PDB_2019 0x1416546c0
-void Vec4f::_setTransformedPos(const QsTransformf& a, const Vec4f& b)
+void hkVector4f::_setTransformedPos(const hkQsTransformf& a, const hkVector4f& b)
 {
-    Vec4f temp = b;
+    hkVector4f temp = b;
     temp.mul(a.m_scale);
     temp._setRotatedDir(a.m_rotation, temp);
     setAdd(temp, a.m_translation);

@@ -209,7 +209,7 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Owner
+struct LOSEventHandler
 {
     void GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent(void* a, void* b, void* c, void* d, void* e);
     void GameScript_LOSEventHandler_RegisterForDirectLOSEventsImpl(void* a, void* b, void* c, void* d, void* e, bool flag) throw();
@@ -218,7 +218,7 @@ struct Owner
     BSSpinLock lock;            // 0x18
 };
 
-void Owner::GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent(void* a, void* b, void* c, void* d, void* e)
+void LOSEventHandler::GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent(void* a, void* b, void* c, void* d, void* e)
 {
     ScopedMemoryContext memoryContext(0x12);
     BSAutoLock guard(&lock);
@@ -255,7 +255,7 @@ struct SpinLockScope
     BSSpinLock* lock;
 };
 
-struct EntryOwner
+struct LOSEventHandler
 {
     uint8_t unk00[0x18];
     BSSpinLock lock;     // 18
@@ -265,7 +265,7 @@ struct EntryOwner
 };
 
 // Visits the entry list under the owner's spin lock with the memory context set to 0x12.
-void EntryOwner::GameScript_LOSEventHandler_UnregisterForLOSEvents(Entry* const& entry, void* first, void* second)
+void LOSEventHandler::GameScript_LOSEventHandler_UnregisterForLOSEvents(Entry* const& entry, void* first, void* second)
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x12;
@@ -414,32 +414,32 @@ void GameScript_Internal_LOSEventData_PreSave()
 
 // @f4 0x141331370
 namespace ns_GameScript_Internal_LOSEventData_Save {
-struct StorageBuf;
-struct Storage;
-struct SaveLoadIface;
-struct HandleRW;
+struct StreamBuffer;
+struct BSStorage;
+struct IVMSaveLoadInterface;
+struct IHandleReaderWriter;
 struct LOSEventData;
 
-struct StorageBuf
+struct StreamBuffer
 {
     uint8_t pad0[0x10];
-    unsigned char* m10;
+    unsigned char* pHead;
 };
 
-struct Storage
+struct BSStorage
 {
     void** vtbl;
     uint8_t pad8[0x8];
-    StorageBuf* m10;
-    unsigned char m18;
+    StreamBuffer* upStreamBuffer;
+    unsigned char UseStreamBuffer;
 };
 
-struct SaveLoadIface
+struct IVMSaveLoadInterface
 {
     void** vtbl;
 };
 
-struct HandleRW
+struct IHandleReaderWriter
 {
     void** vtbl;
 };
@@ -448,7 +448,7 @@ struct LOSEventData
 {
     void** vtbl;
     uint8_t pad8[0x8];
-    StorageBuf* pObject;
+    StreamBuffer* pObject;
     unsigned __int64 ViewerHandle;
     unsigned __int64 TargetHandle;
     unsigned char eEventType;
@@ -456,7 +456,7 @@ struct LOSEventData
 
 extern "C" int BSStorage_PrepareStreamBuffer(void*, unsigned __int64);
 
-bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, Storage* arStorage, SaveLoadIface* aSaveLoadInterface, HandleRW* aHandleReaderWriter)
+bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage* arStorage, IVMSaveLoadInterface* aSaveLoadInterface, IHandleReaderWriter* aHandleReaderWriter)
 {
     union
     {
@@ -465,64 +465,64 @@ bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, Storage* arStor
     } tmp;
     bool ok;
     tmp.b = ((unsigned char(*)(LOSEventData*))apThis->vtbl[2])(apThis);
-    if (arStorage->m18 != 0 && arStorage->m10 != 0)
+    if (arStorage->UseStreamBuffer != 0 && arStorage->upStreamBuffer != 0)
     {
         if (BSStorage_PrepareStreamBuffer(arStorage, 1) != 0)
         {
             goto fail;
         }
-        StorageBuf* buf = arStorage->m10;
-        *buf->m10 = tmp.b;
-        buf->m10 = buf->m10 + 1;
+        StreamBuffer* buf = arStorage->upStreamBuffer;
+        *buf->pHead = tmp.b;
+        buf->pHead = buf->pHead + 1;
     }
     else
     {
-        if (((int(*)(Storage*, unsigned __int64, unsigned char*))arStorage->vtbl[5])(arStorage, 1, &tmp.b) != 0)
+        if (((int(*)(BSStorage*, unsigned __int64, unsigned char*))arStorage->vtbl[5])(arStorage, 1, &tmp.b) != 0)
         {
             goto fail;
         }
     }
-    tmp.q = ((unsigned __int64(*)(SaveLoadIface*, StorageBuf*))aSaveLoadInterface->vtbl[8])(aSaveLoadInterface, apThis->pObject);
-    if (arStorage->m18 != 0 && arStorage->m10 != 0)
+    tmp.q = ((unsigned __int64(*)(IVMSaveLoadInterface*, StreamBuffer*))aSaveLoadInterface->vtbl[8])(aSaveLoadInterface, apThis->pObject);
+    if (arStorage->UseStreamBuffer != 0 && arStorage->upStreamBuffer != 0)
     {
         if (BSStorage_PrepareStreamBuffer(arStorage, 8) != 0)
         {
             goto fail;
         }
-        StorageBuf* buf = arStorage->m10;
-        *(unsigned __int64*)buf->m10 = tmp.q;
-        buf->m10 = buf->m10 + 8;
+        StreamBuffer* buf = arStorage->upStreamBuffer;
+        *(unsigned __int64*)buf->pHead = tmp.q;
+        buf->pHead = buf->pHead + 8;
     }
     else
     {
-        if (((int(*)(Storage*, unsigned __int64, unsigned __int64*))arStorage->vtbl[5])(arStorage, 8, &tmp.q) != 0)
+        if (((int(*)(BSStorage*, unsigned __int64, unsigned __int64*))arStorage->vtbl[5])(arStorage, 8, &tmp.q) != 0)
         {
             goto fail;
         }
     }
-    if (((bool(*)(HandleRW*, Storage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, arStorage, (void*)apThis->ViewerHandle) == false)
+    if (((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, arStorage, (void*)apThis->ViewerHandle) == false)
     {
         goto fail;
     }
-    if (((bool(*)(HandleRW*, Storage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, arStorage, (void*)apThis->TargetHandle) == false)
+    if (((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, arStorage, (void*)apThis->TargetHandle) == false)
     {
         goto fail;
     }
     tmp.b = apThis->eEventType;
-    if (arStorage->m18 != 0 && arStorage->m10 != 0)
+    if (arStorage->UseStreamBuffer != 0 && arStorage->upStreamBuffer != 0)
     {
         if (BSStorage_PrepareStreamBuffer(arStorage, 1) != 0)
         {
             goto fail;
         }
-        StorageBuf* buf = arStorage->m10;
-        *buf->m10 = tmp.b;
-        buf->m10 = buf->m10 + 1;
+        StreamBuffer* buf = arStorage->upStreamBuffer;
+        *buf->pHead = tmp.b;
+        buf->pHead = buf->pHead + 1;
         ok = true;
     }
     else
     {
-        if (((int(*)(Storage*, unsigned __int64, unsigned char*))arStorage->vtbl[5])(arStorage, 1, &tmp.b) != 0)
+        if (((int(*)(BSStorage*, unsigned __int64, unsigned char*))arStorage->vtbl[5])(arStorage, 1, &tmp.b) != 0)
         {
             goto fail;
         }
@@ -880,17 +880,17 @@ void LOSDirectEventData::PreSave(IVMSaveLoadInterface& arSaveLoadInterface) cons
 
 // @f4 0x141331de0
 namespace ns_GameScript_Internal_LOSDirectEventData_Save {
-struct Context
+struct BSStorage
 {
     uint64_t unk00;
 };
 
-struct Target
+struct WritableStringTable
 {
-    uint64_t unk00;
+    uint64_t spStringTable;
 };
 
-struct Source
+struct IVMSaveLoadInterface
 {
     virtual void unk00();
     virtual void unk08();
@@ -911,10 +911,10 @@ struct Source
     virtual void unk80();
     virtual void unk88();
     virtual void unk90();
-    virtual Target* unk98();
+    virtual WritableStringTable* unk98();
 };
 
-struct Holder
+struct LOSDirectEventData
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -926,10 +926,10 @@ struct Holder
     uint64_t second;
 };
 
-bool GameScript_Internal_LOSEventData_Save(Holder* holder, Context* context, Source* source);
-bool BSScript_Internal_WritableStringTable_WriteString(Target* target, Context* context, void* out);
+bool GameScript_Internal_LOSEventData_Save(LOSDirectEventData* holder, BSStorage* context, IVMSaveLoadInterface* source);
+bool BSScript_Internal_WritableStringTable_WriteString(WritableStringTable* target, BSStorage* context, void* out);
 
-bool GameScript_Internal_LOSDirectEventData_Save(Holder* holder, Context* context, Source* source)
+bool GameScript_Internal_LOSDirectEventData_Save(LOSDirectEventData* holder, BSStorage* context, IVMSaveLoadInterface* source)
 {
     if (GameScript_Internal_LOSEventData_Save(holder, context, source))
     {
@@ -1085,7 +1085,7 @@ void GameScript::Internal::LOSDirectEventData::DumpToLogIfMatches(const char* ap
 // @f4 0x141332100
 namespace ns_GameScript_Internal_LOSDirectEventData_Load {
 // Serialization context that hands out the underlying storage interface.  src: reasoned name
-class StackFrameSaveContext {
+class IVMSaveLoadInterface {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -1112,23 +1112,23 @@ public:
 };
 
 // Object that saves two handles after its base class data.  src: reasoned name
-struct TwoHandleSavedObject {
+struct LOSDirectEventData {
     char base[0x30];
-    uint64_t first;
-    uint64_t second;
+    uint64_t sViewerNode;
+    uint64_t sTargetNode;
 };
 
-bool GameScript_Internal_LOSEventData_Load(TwoHandleSavedObject* object, void* stream, StackFrameSaveContext* context, void* extra,
+bool GameScript_Internal_LOSEventData_Load(LOSDirectEventData* object, void* stream, IVMSaveLoadInterface* context, void* extra,
     uint16_t version, void* owner);
 bool BSScript_Internal_ReadableStringTable_ReadString(void* storage, void* stream, uint64_t* value);
 
 // Saves the base class data, then both handles; fails as soon as one write fails.  src: reasoned name
-bool GameScript_Internal_LOSDirectEventData_Load(TwoHandleSavedObject* object, void* stream, StackFrameSaveContext* context, void* extra,
+bool GameScript_Internal_LOSDirectEventData_Load(LOSDirectEventData* object, void* stream, IVMSaveLoadInterface* context, void* extra,
     uint16_t version, void* owner)
 {
     return GameScript_Internal_LOSEventData_Load(object, stream, context, extra, version, owner)
-        && BSScript_Internal_ReadableStringTable_ReadString(context->GetStorage(), stream, &object->first)
-        && BSScript_Internal_ReadableStringTable_ReadString(context->GetStorage(), stream, &object->second);
+        && BSScript_Internal_ReadableStringTable_ReadString(context->GetStorage(), stream, &object->sViewerNode)
+        && BSScript_Internal_ReadableStringTable_ReadString(context->GetStorage(), stream, &object->sTargetNode);
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_Load
 
@@ -1695,26 +1695,26 @@ bool BGSGameScriptLOSEventHandler_lambda_eabdc631_helper_func_cdecl(void* item)
 
 // @f4 0x141333070
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler {
-struct Shared
+struct ObjectTypeInfo
 {
     virtual void* destroy(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
     uint8_t field_10;
 };
 
-struct Node
+struct Object
 {
     void* field_00;
-    Shared* shared;
+    ObjectTypeInfo* pType;
 };
 
 struct Wrapper
 {
-    Node* node;
+    Object* node;
 };
 
-struct Allocator
+struct IObjectHandlePolicy
 {
     virtual void slot_00();
     virtual bool slot_08(uint32_t value, void* item);
@@ -1729,7 +1729,7 @@ struct Allocator
 struct Registry;
 extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner, void* item);
 
-struct Query
+struct IVirtualMachine
 {
     virtual void slot_00();
     virtual void slot_08();
@@ -1788,13 +1788,13 @@ struct Query
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler(Wrapper* wrapper, void* owner, Allocator* allocator, Query* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
 {
-    Shared* shared = 0;
+    ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->shared) {
-        shared = wrapper->node->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
+    if (wrapper->node->pType) {
+        shared = wrapper->node->pType;
+        _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (query->slot_60(&shared->field_10, &value)) {
         void* item = allocator->slot_38(0x40, owner);
@@ -1803,7 +1803,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler(Wr
         }
     }
     if (shared) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->uiRefCount)) == 0) {
             shared->destroy(1);
         }
     }
@@ -1812,9 +1812,9 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler(Wr
 
 // @f4 0x141333660
 namespace ns_BSTArray_ConditionalRemove_lambda_2dc86873 {
-struct EventString {
-  const char *value;
-  void BSFixedString_operator_assign(const EventString &other);
+struct BSFixedString {
+  const char *pData;
+  void BSFixedString_operator_assign(const BSFixedString &other);
 };
 
 struct LOSEventData {
@@ -1824,8 +1824,8 @@ struct LOSEventData {
   long references;
   unsigned __int64 receiver, observer, target;
   unsigned state;
-  EventString firstName, secondName;
-  void setNames(const EventString &first, const EventString &second) {
+  BSFixedString firstName, secondName;
+  void setNames(const BSFixedString &first, const BSFixedString &second) {
     firstName.BSFixedString_operator_assign(first);
     secondName.BSFixedString_operator_assign(second);
   }
@@ -1864,7 +1864,7 @@ enum VisitAction { Stop, Continue };
 struct LOSVisitor {
   const unsigned __int64 &receiver, &observer, &target;
   const bool &visible;
-  const EventString &firstName, &secondName;
+  const BSFixedString &firstName, &secondName;
   bool &updated;
   VisitAction operator()(LOSEventData *const &entry, bool &remove) const {
     VisitAction result = Continue;
@@ -2105,7 +2105,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2178,7 +2178,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_19(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_19(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -2199,7 +2199,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2272,7 +2272,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4713f507(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4713f507(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -2293,7 +2293,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2366,7 +2366,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_5ae089e4(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_5ae089e4(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -2387,7 +2387,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2460,7 +2460,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_89635543(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_89635543(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -2766,10 +2766,10 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_ctor(CachedErrorM
 
 // @f4 0x141334830
 namespace ns_GameScript_Internal_LOSDetectionEventData_ctor {
-struct Object;
+struct LOSDetectionEventData;
 struct Object2;
 
-struct Object
+struct LOSDetectionEventData
 {
     void* m0; // +0x0
     int m8; // +0x8
@@ -2789,7 +2789,7 @@ extern unsigned char GameScript_Internal_LOSEventData_vftable[];
 extern unsigned char GameScript_Internal_LOSDetectionEventData_vftable[];
 void BSScript_Object_IncRef(void*, Object2*, void*, void*);
 
-Object* GameScript_Internal_LOSDetectionEventData_ctor(Object* apArg1, Object2* apArg2, void* apArg3, void* apArg4, int apArg5)
+LOSDetectionEventData* GameScript_Internal_LOSDetectionEventData_ctor(LOSDetectionEventData* apArg1, Object2* apArg2, void* apArg3, void* apArg4, int apArg5)
 {
     apArg1->m8 = 0;
     (&apArg1->m0)[0] = GameScript_Internal_LOSEventData_vftable;
@@ -2815,32 +2815,32 @@ extern void* GameScript_Internal_LOSDirectEventData_vftable;
 extern "C" void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* src);
 extern "C" void BSScript_Object_IncRef(void* object);
 
-struct EventData {
+struct LOSDirectEventData {
     void*    vtable;
-    uint32_t unk08;
+    uint32_t uiRefCount;
     uint8_t  unk0c[4];
-    void*    source;
-    void*    target;
-    void*    unk20;
-    uint32_t unk28;
+    void*    pObject;
+    void*    ViewerHandle;
+    void*    TargetHandle;
+    uint32_t eEventType;
     uint8_t  unk2c[4];
     BSFixedString name;
     BSFixedString value;
 };
 
-EventData* GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer(EventData* self, void** apObject, void* aViewer, void* aTarget,
+LOSDirectEventData* GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer(LOSDirectEventData* self, void** apObject, void* aViewer, void* aTarget,
                          uint32_t aeEventType, const BSFixedString* asViewerNode, const BSFixedString* asTargetNode)
 {
     uint32_t* p = (uint32_t*)self + 2;
     *p = 0;
     self->vtable = &GameScript_Internal_LOSEventData_vftable;
-    self->source = *apObject;
+    self->pObject = *apObject;
     if (*apObject)
         BSScript_Object_IncRef(*apObject);
-    self->unk28 = aeEventType;
-    self->target = aViewer;
+    self->eEventType = aeEventType;
+    self->ViewerHandle = aViewer;
     self->vtable = &GameScript_Internal_LOSDirectEventData_vftable;
-    self->unk20 = aTarget;
+    self->TargetHandle = aTarget;
     BSFixedString_ctor_2(&self->name, asViewerNode);
     BSFixedString_ctor_2(&self->value, asTargetNode);
     return self;
@@ -3628,9 +3628,9 @@ void* GameScript_Internal_LOSDetectionEventData_scalar_deleting_dtor(void* objec
 
 // @f4 0x1413353d0
 namespace ns_GameScript_Internal_LOSDirectEventData_scalar_deleting_dtor {
-struct Object;
+struct LOSDirectEventData;
 
-struct Object
+struct LOSDirectEventData
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -3645,7 +3645,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-void* GameScript_Internal_LOSDirectEventData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* GameScript_Internal_LOSDirectEventData_scalar_deleting_dtor(LOSDirectEventData* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->m38);
     BSFixedString_dtor(&apArg1->m30);
@@ -3685,22 +3685,22 @@ void* GameScript_Internal_LOSEventData_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x1413354a0
 namespace ns_GameScript_LOSEventHandler_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct LOSEventHandler;
+struct IVirtualMachine;
 
-struct Object
+struct LOSEventHandler
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    IVirtualMachine* pVM; // +0x10
     uint8_t pad18[0x8];
     unsigned char m20; // +0x20
 };
 
-struct Object2
+struct IVirtualMachine
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -3712,14 +3712,14 @@ void* BSTArray_dtor_LOSEventData(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* GameScript_LOSEventHandler_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* GameScript_LOSEventHandler_scalar_deleting_dtor(LOSEventHandler* apArg1, int apArg2)
 {
     apArg1->m0 = GameScript_LOSEventHandler_vftable;
     BSTArray_dtor_LOSEventData(&apArg1->m20, apArg2);
-    if (apArg1->m10 != 0)
+    if (apArg1->pVM != 0)
     {
-        Object2* value2 = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
+        IVirtualMachine* value2 = apArg1->pVM;
+        if (_InterlockedDecrement((long*)&apArg1->pVM->uiRefCount) == 0)
         {
             value2->vf0(1);
         }
@@ -3789,7 +3789,7 @@ namespace ns_GameScript_Internal_LOSDirectEventData_ChangeNodes {
 extern "C" void BSFixedString_operator_assign(void* pDestination, void* pSource);
 
 // The object holding the two fixed strings.  src: reasoned name
-struct Self {
+struct LOSDirectEventData {
     uint8_t m_pad000[0x30];
     uint8_t m_kField30[8];   // +0x30
     uint8_t m_kField38[8];   // +0x38
@@ -3799,7 +3799,7 @@ struct Self {
 //
 // The second source is saved in rdi across the first assignment, and the
 // second assignment becomes the tail `lea rcx,[rbx+0x38]; mov rdx,rdi; jmp`.
-void GameScript_Internal_LOSDirectEventData_ChangeNodes(Self* self, void* pFirst, void* pSecond)
+void GameScript_Internal_LOSDirectEventData_ChangeNodes(LOSDirectEventData* self, void* pFirst, void* pSecond)
 {
     BSFixedString_operator_assign(&self->m_kField30, pFirst);
     BSFixedString_operator_assign(&self->m_kField38, pSecond);
@@ -4215,9 +4215,9 @@ int GameScript_Internal_LOSDirectEventData_LOSType()
 // @f4 0x141335ba0
 namespace ns_GameScript_Internal_LOSEventData_Matches_BGSGameScriptLOSEventHandler {
 // A value holder: the pointer at 0x10.  src: reasoned name
-struct Holder {
+struct LOSEventData {
     uint8_t pad000[0x10];
-    void* value;  // 0x10
+    void* pObject;  // 0x10
 };
 
 // The compared value record: its pointer first.  src: reasoned name
@@ -4226,38 +4226,38 @@ struct ValueRecord {
 };
 
 // Tells whether the holder holds the same pointer as the record.  src: reasoned name
-bool GameScript_Internal_LOSEventData_Matches_BGSGameScriptLOSEventHandler(Holder* self, ValueRecord* other)
+bool GameScript_Internal_LOSEventData_Matches_BGSGameScriptLOSEventHandler(LOSEventData* self, ValueRecord* other)
 {
-    return self->value == other->value;
+    return self->pObject == other->value;
 }
 }   // namespace ns_GameScript_Internal_LOSEventData_Matches_BGSGameScriptLOSEventHandler
 
 // @f4 0x141335bb0
 namespace ns_GameScript_Internal_LOSEventData_Matches_uint64 {
 struct Arg1;
-struct Object;
+struct LOSEventData;
 
 struct Arg1
 {
 	unsigned __int64 u0;
 };
 
-struct Object
+struct LOSEventData
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 pObject;
+	unsigned __int64 ViewerHandle;
+	unsigned __int64 TargetHandle;
 };
 
-unsigned char GameScript_Internal_LOSEventData_Matches_uint64(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+unsigned char GameScript_Internal_LOSEventData_Matches_uint64(LOSEventData* apThis, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
 	unsigned __int64 v0 = apArg1->u0;
-	if (apThis->u10 == v0)
+	if (apThis->pObject == v0)
 	{
-	if (apThis->u18 == auiArg2)
+	if (apThis->ViewerHandle == auiArg2)
 	{
-	if (apThis->u20 == auiArg3)
+	if (apThis->TargetHandle == auiArg3)
 	{
 	return 1;
 	}

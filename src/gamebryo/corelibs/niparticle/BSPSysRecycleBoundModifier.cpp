@@ -51,9 +51,9 @@ extern "C" void BSPSysRecycleBoundModifier_CopyMembers(Obj_141c7eba0* self, Obj_
 
 // @f4 0x141c7ebf0
 namespace ns_BSPSysRecycleBoundModifier_LoadBinary {
-struct Object;
+struct BSPSysRecycleBoundModifier;
 
-struct Member30_Object
+struct NiPoint3
 {
 	char data[0xc];
 };
@@ -63,22 +63,22 @@ struct Member3c_Object
 	char data[0x8];
 };
 
-struct Object
+struct BSPSysRecycleBoundModifier
 {
 	char pad00[0x30];
-	Member30_Object k30;
-	Member3c_Object k3c;
+	NiPoint3 BoundOffset;
+	Member3c_Object BoundExtents;
 };
 
 void NiPSysModifier_LoadBinary();
 void NiPoint3_LoadBinary(void*, unsigned __int64);
 void NiStream_ReadLinkID(unsigned __int64);
 
-void BSPSysRecycleBoundModifier_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
+void BSPSysRecycleBoundModifier_LoadBinary(BSPSysRecycleBoundModifier* apThis, unsigned __int64 auiArg1)
 {
 	NiPSysModifier_LoadBinary();
-	NiPoint3_LoadBinary(&apThis->k30, auiArg1);
-	NiPoint3_LoadBinary(&apThis->k3c, auiArg1);
+	NiPoint3_LoadBinary(&apThis->BoundOffset, auiArg1);
+	NiPoint3_LoadBinary(&apThis->BoundExtents, auiArg1);
 	NiStream_ReadLinkID(auiArg1);
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_LoadBinary
@@ -150,10 +150,10 @@ extern "C" bool BSPSysRecycleBoundModifier_RegisterStreamables(Cls_141c7eca0* se
 
 // @f4 0x141c7ecf0
 namespace ns_BSPSysRecycleBoundModifier_SaveBinary {
-struct Object;
-class Arg1;
+struct BSPSysRecycleBoundModifier;
+class NiStream;
 
-struct Member30_Object
+struct NiPoint3
 {
 	char data[0xc];
 };
@@ -163,15 +163,15 @@ struct Member3c_Object
 	char data[0xc];
 };
 
-struct Object
+struct BSPSysRecycleBoundModifier
 {
 	char pad00[0x30];
-	Member30_Object k30;
-	Member3c_Object k3c;
-	unsigned __int64 u48;
+	NiPoint3 BoundOffset;
+	Member3c_Object BoundExtents;
+	unsigned __int64 spBound;
 };
 
-class Arg1
+class NiStream
 {
 
 public:
@@ -190,14 +190,14 @@ public:
 };
 
 void NiPSysModifier_SaveBinary();
-void NiPoint3_SaveBinary(void*, Arg1*);
+void NiPoint3_SaveBinary(void*, NiStream*);
 
-void BSPSysRecycleBoundModifier_SaveBinary(Object* apThis, Arg1* apArg1)
+void BSPSysRecycleBoundModifier_SaveBinary(BSPSysRecycleBoundModifier* apThis, NiStream* apArg1)
 {
 	NiPSysModifier_SaveBinary();
-	NiPoint3_SaveBinary(&apThis->k30, apArg1);
-	NiPoint3_SaveBinary(&apThis->k3c, apArg1);
-	apArg1->V11(apThis->u48);
+	NiPoint3_SaveBinary(&apThis->BoundOffset, apArg1);
+	NiPoint3_SaveBinary(&apThis->BoundExtents, apArg1);
+	apArg1->V11(apThis->spBound);
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_SaveBinary
 
@@ -217,9 +217,9 @@ struct MemoryManager
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-struct Object141c7ee50
+struct NiObject
 {
-	Object141c7ee50* BSPSysRecycleBoundModifier_ctor() throw();
+	NiObject* BSPSysRecycleBoundModifier_ctor() throw();
 
 };
 
@@ -231,13 +231,13 @@ struct AllocContextGuard
 	int32_t saved;
 };
 
-Object141c7ee50* BSPSysRecycleBoundModifier_CreateObject()
+NiObject* BSPSysRecycleBoundModifier_CreateObject()
 {
 	AllocContextGuard guard(62);
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
 	void* mem = MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x50, 0, false);
-	return mem ? static_cast<Object141c7ee50*>(mem)->BSPSysRecycleBoundModifier_ctor() : 0;
+	return mem ? static_cast<NiObject*>(mem)->BSPSysRecycleBoundModifier_ctor() : 0;
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_CreateObject
 
@@ -300,19 +300,19 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct BSPSysRecycleBoundModifier
 {
 	void** pVtable;
 	char pad08[0x40];
-	NiRefObject* p48;
+	NiRefObject* spBound;
 };
 extern void* BSPSysRecycleBoundModifier_vftable[];
-void NiPSysModifier_dtor(Object* apThis);
+void NiPSysModifier_dtor(BSPSysRecycleBoundModifier* apThis);
 
-void BSPSysRecycleBoundModifier_dtor(Object* apThis)
+void BSPSysRecycleBoundModifier_dtor(BSPSysRecycleBoundModifier* apThis)
 {
 	apThis->pVtable = BSPSysRecycleBoundModifier_vftable;
-	if (NiRefObject* p48 = apThis->p48)
+	if (NiRefObject* p48 = apThis->spBound)
 	{
 		if (_InterlockedDecrement(&p48->m_uiRefCount) == 0)
 			p48->DeleteThis();
@@ -600,19 +600,19 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct BSPSysRecycleBoundModifier
 {
 	void** pVtable;
 	char pad08[0x40];
-	NiRefObject* p48;
+	NiRefObject* spBound;
 };
 extern void* BSPSysRecycleBoundModifier_vftable[];
-void NiPSysModifier_dtor(Object* apThis);
+void NiPSysModifier_dtor(BSPSysRecycleBoundModifier* apThis);
 
-Object* BSPSysRecycleBoundModifier_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier_scalar_deleting_dtor(BSPSysRecycleBoundModifier* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = BSPSysRecycleBoundModifier_vftable;
-	if (NiRefObject* p48 = apThis->p48)
+	if (NiRefObject* p48 = apThis->spBound)
 	{
 		if (_InterlockedDecrement(&p48->m_uiRefCount) == 0)
 			p48->DeleteThis();

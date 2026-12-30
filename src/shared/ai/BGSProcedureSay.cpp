@@ -242,9 +242,9 @@ void BGSProcedureSayExecState_SaveGame(BoolSource* source, ByteBufferWriter* buf
 
 // @f4 0x1406fe2b0
 namespace ns_BGSProcedureSayExecState_LoadGame {
-struct Object;
+struct BGSProcedureSayExecState;
 
-struct Object
+struct BGSProcedureSayExecState
 {
 	char pad00[0x8];
 	Member8_Object k8;
@@ -252,7 +252,7 @@ struct Object
 
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void BGSProcedureSayExecState_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void BGSProcedureSayExecState_LoadGame(BGSProcedureSayExecState* apThis, unsigned __int64 auiArg1)
 {
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 1, 1);
 }
@@ -663,13 +663,13 @@ inline ConditionLock::ConditionLock()
     BSTArrayBase_ctor(this);
 }
 
-struct ProcedureConditions
+struct ParameterArray
 {
-    ConditionList list;
+    ConditionList ParametersA;
     ConditionLock lock;
     bool enabled;
 
-    ProcedureConditions() : enabled(false) {}
+    ParameterArray() : enabled(false) {}
 };
 
 class BGSProcedureBase
@@ -677,7 +677,7 @@ class BGSProcedureBase
 public:
     virtual void Execute();
 
-    ProcedureConditions conditions;
+    ParameterArray conditions;
     uint32_t parameterCount;
     ProcedureParameter* parameters;
 
@@ -713,9 +713,9 @@ namespace ns_BGSProcedureSay_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -741,7 +741,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -950,15 +950,15 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureSayParamTypes(const void*, 
 namespace ns_TESObjectREFR_GetSayToTopic {
 // TESObjectREFR_GetSayToTopic: passes the call on to the object held at +0x100.
 // src: reasoned (name unknown)
-struct Inner {
+struct ExtraDataList {
     uint64_t unk00;  // 00
 
     void ExtraDataList_GetExtraSayToTopic();
 };
 
-struct Object {
+struct TESObjectREFR {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -969,32 +969,32 @@ struct Object {
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
+    uint64_t mLock;  // 60
+    uint64_t pSinksA_pBuffer;  // 68
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
+    uint64_t pPendingRegistersA_pBuffer;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t pPendingUnregistersA_pBuffer;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pParentCell;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
+    uint64_t data_pObjectReference;  // E0
     uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    Inner* inner;  // 100
+    uint64_t pLoadedData;  // F0
+    uint64_t pInventoryList;  // F8
+    ExtraDataList* inner;  // 100
 
     void TESObjectREFR_GetSayToTopic();
 };
 
-void Object::TESObjectREFR_GetSayToTopic()
+void TESObjectREFR::TESObjectREFR_GetSayToTopic()
 {
     inner->ExtraDataList_GetExtraSayToTopic();
 }

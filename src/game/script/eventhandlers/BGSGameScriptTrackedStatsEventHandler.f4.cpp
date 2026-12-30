@@ -22,7 +22,7 @@ struct BSStorage {
     virtual int Read(size_t size, void* out);
 };
 
-struct Obj {
+struct TrackedStatsEventHandler {
     uint64_t unk00[3];
     BSSpinLock lock_18;
     uint64_t sub_20;
@@ -42,7 +42,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-bool __fastcall GameScript_TrackedStatsEventHandler_LoadGame(Obj* self, void* aSaveLoadInterface, void* aHandleReaderWriter, uint16_t ver, BSStorage* storage, void* arDataValid) {
+bool __fastcall GameScript_TrackedStatsEventHandler_LoadGame(TrackedStatsEventHandler* self, void* aSaveLoadInterface, void* aHandleReaderWriter, uint16_t ver, BSStorage* storage, void* arDataValid) {
     LockGuard guard(&self->lock_18);
     if (ver <= 0xb) {
         uint32_t tmpCount;
@@ -902,9 +902,9 @@ namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_StatsEventList {
 extern void BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(void* ptr);
 extern void BSFixedString_dtor(void* str);
 
-struct FixedStr {
-    uint64_t data;
-    __forceinline ~FixedStr() {
+struct BSFixedString {
+    uint64_t pData;
+    __forceinline ~BSFixedString() {
         BSFixedString_dtor(this);
     }
 };
@@ -917,7 +917,7 @@ struct SmartPtr {
 };
 
 struct ScatterEntry {
-    FixedStr key;
+    BSFixedString key;
     SmartPtr value;
     ScatterEntry* next;
 
@@ -933,18 +933,18 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
 
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, AlwaysMatch* pred);
+    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred);
 };
 
 // src: PC_PDB_2019 0x141476c20
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred) {
     bool removed = false;
     if (entries) {
         ScatterEntry* cur = &entries[hash & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key.data == key->data) {
+                if (cur->key.pData == key->pData) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {

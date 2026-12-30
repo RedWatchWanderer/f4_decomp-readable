@@ -281,7 +281,7 @@ void ExamineConfirmMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTim
 // @f4 0x140b14f30
 namespace ns_ExamineConfirmMenu_Call {
 // The event argument.  src: reasoned name
-struct MenuEvent {
+struct Params {
     char pad00[0x30];
     uint32_t state;  // +0x30
 };
@@ -306,7 +306,7 @@ extern "C" void UIMessageQueue_AddMessage(BSFixedString* owner, BSFixedString* n
 
 // Opens either the cancel or the confirm menu depending on the event state.
 // src: reasoned name
-void ExamineConfirmMenu_Call(void* unused, MenuEvent* event)
+void ExamineConfirmMenu_Call(void* unused, Params* event)
 {
     switch (event->state)
     {
@@ -1835,24 +1835,24 @@ extern "C" InitData* ExamineConfirmMenu_InitData_scalar_deleting_dtor(InitData* 
 
 // @f4 0x140b170a0
 namespace ns_ExamineConfirmMenu_InitDataBuild_scalar_deleting_dtor {
-struct Object;
+struct InitDataBuild;
 
-struct Object
+struct InitDataBuild
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
     unsigned char m10; // +0x10
     uint8_t pad11[0x17];
-    void* m28; // +0x28
+    void* ConsumedItemsA_pBuffer; // +0x28
     uint8_t pad30[0x8];
-    int m38; // +0x38
+    int ConsumedItemsA_iSize; // +0x38
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ExamineConfirmMenu_InitData_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, InitDataBuild*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
@@ -1860,15 +1860,15 @@ void* BSTArrayHeapAllocator_dtor(void*);
 void* BSFixedString_dtor(void*);
 void* BSFixedStringCS_dtor(void*);
 
-Object* ExamineConfirmMenu_InitDataBuild_scalar_deleting_dtor(Object* apArg1, int apArg2)
+InitDataBuild* ExamineConfirmMenu_InitDataBuild_scalar_deleting_dtor(InitDataBuild* apArg1, int apArg2)
 {
-    if (apArg1->m28 != 0)
+    if (apArg1->ConsumedItemsA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m28, apArg2);
-        apArg1->m38 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->ConsumedItemsA_pBuffer, apArg2);
+        apArg1->ConsumedItemsA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m38);
-    BSTArrayHeapAllocator_dtor(&apArg1->m28);
+    BSTArrayBase_dtor(&apArg1->ConsumedItemsA_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->ConsumedItemsA_pBuffer);
     apArg1->m0 = ExamineConfirmMenu_InitData_vftable;
     BSFixedStringCS_dtor(&apArg1->m10);
     BSFixedString_dtor(&apArg1->m8);
@@ -1886,9 +1886,9 @@ Object* ExamineConfirmMenu_InitDataBuild_scalar_deleting_dtor(Object* apArg1, in
 
 // @f4 0x140b17140
 namespace ns_ExamineConfirmMenu_InitDataRepairFailure_scalar_deleting_dtor {
-struct Object;
+struct InitDataRepairFailure;
 
-struct Object
+struct InitDataRepairFailure
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -1907,7 +1907,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSFixedStringCS_dtor(void*);
 
-void* ExamineConfirmMenu_InitDataRepairFailure_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ExamineConfirmMenu_InitDataRepairFailure_scalar_deleting_dtor(InitDataRepairFailure* apArg1, int apArg2)
 {
     BSTScatterTableBase_dtor_ExamineConfirmMenu(&apArg1->m30, apArg2);
     apArg1->m0 = ExamineConfirmMenu_InitData_vftable;

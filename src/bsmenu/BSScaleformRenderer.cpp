@@ -4,17 +4,17 @@
 
 // @f4 0x1422e71b0
 namespace ns_SFRenderBufferManager_ctor {
-struct Object;
+struct SFRenderBufferManager;
 
-struct Object
+struct SFRenderBufferManager
 {
 	void** pVtable;
 };
 
 extern void* SFRenderBufferManager_vftable[];
-void Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(Object*, unsigned int, unsigned int, unsigned int);
+void Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(SFRenderBufferManager*, unsigned int, unsigned int, unsigned int);
 
-Object* SFRenderBufferManager_ctor(Object* apThis)
+SFRenderBufferManager* SFRenderBufferManager_ctor(SFRenderBufferManager* apThis)
 {
 	Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(apThis, 0, 0, 0);
 	apThis->pVtable = SFRenderBufferManager_vftable;

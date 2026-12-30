@@ -42,9 +42,9 @@ extern "C" BGSGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGener
 
 // @f4 0x14080aea0
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_dtor {
-struct Object;
+struct BGSGamebryoSequenceGeneratorHolderSingleton;
 
-struct Object
+struct BGSGamebryoSequenceGeneratorHolderSingleton
 {
 	void** pVtable;
 };
@@ -52,7 +52,7 @@ struct Object
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton;
 extern void* IGamebryoSequenceGeneratorHolderSingleton_vftable[];
 
-void BGSGamebryoSequenceGeneratorHolderSingleton_dtor(Object* apThis)
+void BGSGamebryoSequenceGeneratorHolderSingleton_dtor(BGSGamebryoSequenceGeneratorHolderSingleton* apThis)
 {
 	apThis->pVtable = IGamebryoSequenceGeneratorHolderSingleton_vftable;
 	BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton = 0;
@@ -170,21 +170,21 @@ struct NiAVObject
     volatile long refCount; // 0x08
 };
 
-struct Holder
+struct BGSGamebryoSequenceGenerator
 {
     uint8_t               unk00[0x30];
-    NiAVObject* object; // 0x30
+    NiAVObject* m_userData; // 0x30
 };
 
-struct Visitor
+struct BGSGamebryoSequenceGeneratorHolderSingleton
 {
-    bool BGSGamebryoSequenceGeneratorHolderSingleton_DeactivateSequenceImpl(Holder* holder);
+    bool BGSGamebryoSequenceGeneratorHolderSingleton_DeactivateSequenceImpl(BGSGamebryoSequenceGenerator* holder);
 };
 
 // Updates the holder's object and drops the reference it carried; false when there is none.
-bool Visitor::BGSGamebryoSequenceGeneratorHolderSingleton_DeactivateSequenceImpl(Holder* holder)
+bool BGSGamebryoSequenceGeneratorHolderSingleton::BGSGamebryoSequenceGeneratorHolderSingleton_DeactivateSequenceImpl(BGSGamebryoSequenceGenerator* holder)
 {
-    NiAVObject* object = holder->object;
+    NiAVObject* object = holder->m_userData;
     if (object)
     {
         object->Update(0.0f, NULL);
@@ -201,41 +201,41 @@ bool Visitor::BGSGamebryoSequenceGeneratorHolderSingleton_DeactivateSequenceImpl
 // @f4 0x14080b000
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl {
 // The fade entity the alpha is applied to.  src: reasoned name
-struct Entity {
+struct NiControllerSequence {
     char pad00[0x30];
-    float field30;    // +0x30
+    float m_fSeqWeight;    // +0x30
     char pad34[0x10];
-    float field44;    // +0x44
-    float field48;    // +0x48
-    float field4c;    // +0x4c
+    float m_fFrequency;    // +0x44
+    float m_fBeginKeyTime;    // +0x48
+    float m_fEndKeyTime;    // +0x4c
 };
 
 // The fade state passed in.  src: RTTI (FadeState)
-struct FadeState {
+struct BGSGamebryoSequenceGenerator {
     char pad00[0x30];
-    Entity* field30;  // +0x30
+    NiControllerSequence* m_userData;  // +0x30
     char pad38[0x78];
-    float fieldb0;    // +0xb0
+    float m_fTime;    // +0xb0
 };
 
-extern "C" void NiControllerSequence_Update(Entity* entity, float value, bool flag);
+extern "C" void NiControllerSequence_Update(NiControllerSequence* entity, float value, bool flag);
 
 // The fade alpha accessor, bound in the shared symbol map.  src: RTTI
-float GetFadeAlpha(const FadeState* state);
+float GetFadeAlpha(const BGSGamebryoSequenceGenerator* state);
 
 // Applies the fade alpha and reports the fade progress.  src: reasoned name
-bool BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl(void* self, const FadeState* state, float* progress)
+bool BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl(void* self, const BGSGamebryoSequenceGenerator* state, float* progress)
 {
-    Entity* entity = state->field30;
+    NiControllerSequence* entity = state->m_userData;
     if (entity != NULL) {
         float alpha = GetFadeAlpha(state);
-        entity->field30 = alpha;
+        entity->m_fSeqWeight = alpha;
         if (!(alpha >= 0.0f))
-            entity->field30 = 0.0f;
+            entity->m_fSeqWeight = 0.0f;
 
-        NiControllerSequence_Update(entity, state->fieldb0, true);
+        NiControllerSequence_Update(entity, state->m_fTime, true);
 
-        *progress = (entity->field4c - entity->field48) / entity->field44;
+        *progress = (entity->m_fEndKeyTime - entity->m_fBeginKeyTime) / entity->m_fFrequency;
         return true;
     }
 
@@ -376,20 +376,20 @@ struct ItemSource18;
 void BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(void* item, const ItemSource18* source) throw();  // the item's constructor
 
 // src: reasoned name. One 0x18-byte item built from a source.
-struct BuiltItem18 {
-    explicit BuiltItem18(const ItemSource18* source) { BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(this, source); }
+struct BGSGamebryoSequenceTrigger {
+    explicit BGSGamebryoSequenceTrigger(const ItemSource18* source) { BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(this, source); }
 
     char unk[0x18];
 };
 
 // src: reasoned name (one instance of an uninitialized-fill template). Constructs count items in place from the source.
-void hkArrayUtil_constructWithCopy_BGSGamebryoSequenceTrigger(BuiltItem18* items, int32_t count, const ItemSource18* source)
+void hkArrayUtil_constructWithCopy_BGSGamebryoSequenceTrigger(BGSGamebryoSequenceTrigger* items, int32_t count, const ItemSource18* source)
 {
     if (count > 0) {
-        BuiltItem18* item = items;
+        BGSGamebryoSequenceTrigger* item = items;
         uint64_t left = static_cast<uint32_t>(count);
         do {
-            new (item) BuiltItem18(source);
+            new (item) BGSGamebryoSequenceTrigger(source);
             ++item;
         } while (--left);
     }
@@ -400,7 +400,7 @@ void hkArrayUtil_constructWithCopy_BGSGamebryoSequenceTrigger(BuiltItem18* items
 namespace ns_BGSGamebryoSequenceTrigger_dtor {
 // src: reasoned name. An object with a 16-bit use count in the low half of the word at +8 (the high half at +0xA
 // says whether counting is live); virtual slot 3 deletes it.
-class HalfCountedObject {
+class hkbEventPayload {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -417,16 +417,16 @@ public:
 };
 
 // src: reasoned name. An owner holding a counted object at +0x10.
-struct HalfCountedHolder10 {
+struct BGSGamebryoSequenceTrigger {
     char unk00[0x10];
-    HalfCountedObject* object;  // 10
+    hkbEventPayload* m_Event_m_payload;  // 10
 };
 
 // src: reasoned name (one instance of a template). Drops the holder's use of the object (deleting it with the last
 // use) and forgets it.
-void BGSGamebryoSequenceTrigger_dtor(HalfCountedHolder10* holder)
+void BGSGamebryoSequenceTrigger_dtor(BGSGamebryoSequenceTrigger* holder)
 {
-    HalfCountedObject* object = holder->object;
+    hkbEventPayload* object = holder->m_Event_m_payload;
     if (object && object->live) {
         long old;
         long updated;
@@ -438,7 +438,7 @@ void BGSGamebryoSequenceTrigger_dtor(HalfCountedHolder10* holder)
             object->DeleteThis();
         }
     }
-    holder->object = 0;
+    holder->m_Event_m_payload = 0;
 }
 }   // namespace ns_BGSGamebryoSequenceTrigger_dtor
 
@@ -446,7 +446,7 @@ void BGSGamebryoSequenceTrigger_dtor(HalfCountedHolder10* holder)
 namespace ns_hkbEventProperty_dtor {
 // src: reasoned name. An object with a 16-bit use count in the low half of the word at +8 (the high half at +0xA
 // says whether counting is live); virtual slot 3 deletes it.
-class HalfCountedObject {
+class hkbEventPayload {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -463,16 +463,16 @@ public:
 };
 
 // src: reasoned name. An owner holding a counted object at +0x8.
-struct HalfCountedHolder8 {
+struct hkbEventProperty {
     char unk00[0x8];
-    HalfCountedObject* object;  // 8
+    hkbEventPayload* m_payload;  // 8
 };
 
 // src: reasoned name (one instance of a template). Drops the holder's use of the object (deleting it with the last
 // use) and forgets it.
-void hkbEventProperty_dtor(HalfCountedHolder8* holder)
+void hkbEventProperty_dtor(hkbEventProperty* holder)
 {
-    HalfCountedObject* object = holder->object;
+    hkbEventPayload* object = holder->m_payload;
     if (object && object->live) {
         long old;
         long updated;
@@ -484,7 +484,7 @@ void hkbEventProperty_dtor(HalfCountedHolder8* holder)
             object->DeleteThis();
         }
     }
-    holder->object = 0;
+    holder->m_payload = 0;
 }
 }   // namespace ns_hkbEventProperty_dtor
 
@@ -633,8 +633,8 @@ struct ItemSource18;
 void BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(void* item, const ItemSource18* source) throw();  // the item's constructor
 
 // src: reasoned name. One 0x18-byte item built from a source.
-struct BuiltItem18 {
-    explicit BuiltItem18(const ItemSource18* source) { BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(this, source); }
+struct BGSGamebryoSequenceTrigger {
+    explicit BGSGamebryoSequenceTrigger(const ItemSource18* source) { BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(this, source); }
 
     char unk[0x18];
 };
@@ -642,7 +642,7 @@ struct BuiltItem18 {
 // src: reasoned name. A growable array of built items: the block, the count and the capacity (top two bits are
 // flags).
 struct BuiltItemArray {
-    BuiltItem18* items;         // 00
+    BGSGamebryoSequenceTrigger* items;         // 00
     int32_t count;              // 08
     uint32_t capacityAndFlags;  // 0C
 };
@@ -657,9 +657,9 @@ void hkArrayUtil_reserveMore(ArrayHeapGlobal* heap, BuiltItemArray* array, uint3
 void hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBack(BuiltItemArray* array, const ItemSource18* source)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, sizeof(BuiltItem18));
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, sizeof(BGSGamebryoSequenceTrigger));
     }
-    new (&array->items[array->count]) BuiltItem18(source);
+    new (&array->items[array->count]) BGSGamebryoSequenceTrigger(source);
     ++array->count;
 }
 }   // namespace ns_hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBack

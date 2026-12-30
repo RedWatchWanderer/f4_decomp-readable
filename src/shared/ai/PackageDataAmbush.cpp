@@ -19,17 +19,17 @@ void** TESAmbushPackageData_ctor(void** apThis)
 
 // @f4 0x14071fa80
 namespace ns_TESAmbushPackageData_Copy {
-struct Object;
-struct Object2;
+struct TESAmbushPackageData;
+struct PackageLocation;
 struct Object3;
 
-struct Object
+struct TESAmbushPackageData
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    PackageLocation* m8; // +0x8
 };
 
-struct Object2
+struct PackageLocation
 {
     virtual void* vf0(int);
 };
@@ -50,7 +50,7 @@ void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 Object3* RTDynamicCast(void*, int, void*, void*, int);
 
-void TESAmbushPackageData_Copy(Object* apArg1, void* apArg2)
+void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apArg2)
 {
     Object3* result = (Object3*)(RTDynamicCast(apArg2, 0, TESPackageData_RTTI_Type_Descriptor, TESAmbushPackageData_RTTI_Type_Descriptor, 0));
     void* value9 = 0;
@@ -75,7 +75,7 @@ void TESAmbushPackageData_Copy(Object* apArg1, void* apArg2)
                 void* result5 = PackageLocation_ctor(result4);
                 value6 = result5;
             }
-            apArg1->m8 = (Object2*)value6;
+            apArg1->m8 = (PackageLocation*)value6;
             PackageLocation_Copy(value6, result->m8, 0);
             value8 = value6;
         }
@@ -207,14 +207,14 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
 // The object receiving the new element.  src: reasoned name
-struct Holder
+struct TESAmbushPackageData
 {
     uint8_t m_auGap00[8];
-    void* m_pField08;  // 0x08
+    void* pAmbushLocation;  // 0x08
 };
 
 // src: reasoned name — creates the element when the source byte is set.
-void TESAmbushPackageData_LoadGame(Holder* self, void* source)
+void TESAmbushPackageData_LoadGame(TESAmbushPackageData* self, void* source)
 {
     uint8_t value = 0;
     BGSLoadGameBuffer_LoadDataEndian(source, &value, 1, 1);
@@ -229,7 +229,7 @@ void TESAmbushPackageData_LoadGame(Holder* self, void* source)
     if (object)
         object = PackageLocation_ctor(object);
 
-    self->m_pField08 = object;
+    self->pAmbushLocation = object;
     PackageLocation_LoadGame(object, source);
 }
 }   // namespace ns_TESAmbushPackageData_LoadGame
@@ -252,10 +252,10 @@ inline void GameHeapFree(void* memory)
 }
 
 // Polymorphic object owned by the package data.
-class OwnedData
+class PackageLocation
 {
 public:
-    virtual ~OwnedData();
+    virtual ~PackageLocation();
 };
 
 // Base of package data blocks.
@@ -273,7 +273,7 @@ public:
 
     TESAmbushPackageData* TESAmbushPackageData_scalar_deleting_dtor(uint32_t flags);
 
-    OwnedData* data;  // 0x08
+    PackageLocation* data;  // 0x08
 };
 
 // Deleting destructor: destroys the object and frees it when asked to.

@@ -2,7 +2,7 @@
 
 struct HINSTANCE;
 
-struct SHELLEXECUTEINFOW {
+struct _SHELLEXECUTEINFOW {
     unsigned long cbSize;
     unsigned long fMask;
     void* hwnd;
@@ -11,7 +11,7 @@ struct SHELLEXECUTEINFOW {
     const wchar_t* lpParameters;    // 0x20
 };
 
-typedef int (__stdcall* LocalShellExecuteExW)(SHELLEXECUTEINFOW* pExecInfo);
+typedef int (__stdcall* LocalShellExecuteExW)(_SHELLEXECUTEINFOW* pExecInfo);
 
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long dwErrCode);
 extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(HINSTANCE* hModule, const char* lpProcName);
@@ -25,7 +25,7 @@ extern HINSTANCE* hModShell32;               // shell32, loaded on first use
 extern LocalShellExecuteExW pfnShellExecuteExW;          // its ShellExecuteExW
 
 // src: PC_PDB_2019 0x14296c730 (ShellExecuteExW after the secure-load checks)
-extern "C" int __cdecl nvShellExecuteExW(SHELLEXECUTEINFOW* pExecInfo, unsigned long dwSecureFlags)
+extern "C" int __cdecl nvShellExecuteExW(_SHELLEXECUTEINFOW* pExecInfo, unsigned long dwSecureFlags)
 {
     SetLastError(0);
 

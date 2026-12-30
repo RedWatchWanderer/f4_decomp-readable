@@ -45,7 +45,7 @@ void NiPSysModifierFloatCtlr_LoadBinary(NiPSysModifierFloatCtlr* self, NiStream*
 // @f4 0x141c7ff10
 namespace ns_NiPSysModifierFloatCtlr_LinkObject {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-struct Ref{virtual void v0();virtual void DeleteThis();long count;Ref* NiFloatInterpolator_ctor_NiFloatData(void*);};struct Stream{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;unsigned version;void* NiStream_GetObjectFromLinkID();};struct Object{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;Ref* reference;void NiPSysModifierCtlr_LinkObject(Stream*);void NiPSysModifierFloatCtlr_LinkObject(Stream*);};void Object::NiPSysModifierFloatCtlr_LinkObject(Stream* stream){NiPSysModifierCtlr_LinkObject(stream);if(stream->version>=0xa010068)return;void* source=stream->NiStream_GetObjectFromLinkID();if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);Ref* result=(Ref*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x30,0,false);if(result)result=result->NiFloatInterpolator_ctor_NiFloatData(source);Ref* old=reference;if(old!=result){if(result)_InterlockedIncrement(&result->count);reference=result;if(old && !_InterlockedDecrement(&old->count))old->DeleteThis();}}
+struct Ref{virtual void v0();virtual void DeleteThis();long count;Ref* NiFloatInterpolator_ctor_NiFloatData(void*);};struct NiStream{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;unsigned version;void* NiStream_GetObjectFromLinkID();};struct NiPSysModifierFloatCtlr{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;Ref* reference;void NiPSysModifierCtlr_LinkObject(NiStream*);void NiPSysModifierFloatCtlr_LinkObject(NiStream*);};void NiPSysModifierFloatCtlr::NiPSysModifierFloatCtlr_LinkObject(NiStream* stream){NiPSysModifierCtlr_LinkObject(stream);if(stream->version>=0xa010068)return;void* source=stream->NiStream_GetObjectFromLinkID();if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);Ref* result=(Ref*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x30,0,false);if(result)result=result->NiFloatInterpolator_ctor_NiFloatData(source);Ref* old=reference;if(old!=result){if(result)_InterlockedIncrement(&result->count);reference=result;if(old && !_InterlockedDecrement(&old->count))old->DeleteThis();}}
 }   // namespace ns_NiPSysModifierFloatCtlr_LinkObject
 
 // @f4 0x141c7ffc0
@@ -464,7 +464,7 @@ ConstructedObject* NiPSysModifierFloatCtlr_ctor(ConstructedObject* object)
 namespace ns_NiPSysModifierFloatCtlr_InterpolatorIsCorrectType {
 // NiPSysModifierFloatCtlr_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
 // src: reasoned (name unknown)
-class Inner {
+class NiInterpolator {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -516,13 +516,13 @@ public:
     virtual void Unk2F();  // 178
 };
 
-struct Object {
+struct NiPSysModifierFloatCtlr {
     uint64_t unk00;  // 00
 
-    void NiPSysModifierFloatCtlr_InterpolatorIsCorrectType(Inner* a_object);
+    void NiPSysModifierFloatCtlr_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void Object::NiPSysModifierFloatCtlr_InterpolatorIsCorrectType(Inner* a_object)
+void NiPSysModifierFloatCtlr::NiPSysModifierFloatCtlr_InterpolatorIsCorrectType(NiInterpolator* a_object)
 {
     a_object->Unk2F();
 }
@@ -547,15 +547,15 @@ inline void GameHeapFree(void* memory)
 }
 
 // Particle-system modifier float controller (NiPSysModifierFloatCtlr).
-struct ParticleModifierFloatController
+struct NiPSysModifierFloatCtlr
 {
-    ParticleModifierFloatController* NiPSysModifierFloatCtlr_scalar_deleting_dtor(uint32_t flags);
+    NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_scalar_deleting_dtor(uint32_t flags);
 };
 
-void NiPSysModifierCtlr_dtor(ParticleModifierFloatController* controller);
+void NiPSysModifierCtlr_dtor(NiPSysModifierFloatCtlr* controller);
 
 // Deleting destructor: runs the base destructor and frees the object when asked to.
-ParticleModifierFloatController* ParticleModifierFloatController::NiPSysModifierFloatCtlr_scalar_deleting_dtor(uint32_t flags)
+NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr::NiPSysModifierFloatCtlr_scalar_deleting_dtor(uint32_t flags)
 {
     NiPSysModifierCtlr_dtor(this);
     if (flags & 1)

@@ -12,10 +12,10 @@
 
 // @f4 0x14028cc70
 namespace ns_TESRegionDataLandscape_ctor {
-struct Object;
+struct TESRegionDataLandscape;
 struct Object2;
 
-struct Object
+struct TESRegionDataLandscape
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -38,7 +38,7 @@ void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_operator_shl(void*, const char*);
 
-void* TESRegionDataLandscape_ctor(Object* apArg1)
+void* TESRegionDataLandscape_ctor(TESRegionDataLandscape* apArg1)
 {
     TESRegionData_ctor(apArg1);
     apArg1->m0 = TESRegionDataLandscape_vftable;
@@ -71,13 +71,13 @@ namespace ns_TESRegionDataLandscape_dtor {
 extern "C" void* TESRegionDataLandscape_vftable;
 extern "C" void TESRegionData_dtor(void* self);
 
-struct Cls {
+struct TESRegionDataLandscape {
     void* vtable;
     uint64_t unk08;
     void* ptr10;
 };
 
-extern "C" void TESRegionDataLandscape_dtor(Cls* self)
+extern "C" void TESRegionDataLandscape_dtor(TESRegionDataLandscape* self)
 {
     self->vtable = &TESRegionDataLandscape_vftable;
     void* p = self->ptr10;
@@ -340,7 +340,7 @@ inline MemoryManager& MemoryManager::GetSingleton()
 extern void* TESRegionDataLandscape_vftable[]; // ??_7TESRegionDataLandscape@@6B@
 
 // An object deleted through its first virtual (the deleting destructor).
-class TESRegionDataLandscape_scalar_deleting_dtor_Owned
+class TESTexture
 {
 public:
     virtual void DeleteThis(uint32_t flags);
@@ -355,7 +355,7 @@ public:
 
     void**               vtable; // 0x00
     uint64_t             unk08;
-    TESRegionDataLandscape_scalar_deleting_dtor_Owned* data;   // 0x10
+    TESTexture* data;   // 0x10
 };
 
 // The scalar deleting destructor.

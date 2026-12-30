@@ -121,22 +121,22 @@ void LipSynchAnim_dtor(LipSynchAnim *self)
 
 // @f4 0x1401d55b0
 namespace ns_LipSynchAnim_LoadFromFile {
-struct Iter {
+struct BSIStream {
     char pad00[0x10];
-    uint8_t valid;
+    uint8_t bValid;
     char pad11[0x0f];
 };
 
-void* BSIStream_ctor_char(Iter* it, void* key, void* a, void* b);
-void* LipSynchAnim_LoadFromStream(Iter* it);
-void BSIStream_dtor(Iter* it);
+void* BSIStream_ctor_char(BSIStream* it, void* key, void* a, void* b);
+void* LipSynchAnim_LoadFromStream(BSIStream* it);
+void BSIStream_dtor(BSIStream* it);
 
 void* LipSynchAnim_LoadFromFile(void* key)
 {
-    Iter it;
+    BSIStream it;
     BSIStream_ctor_char(&it, key, 0, 0);
     void* result = 0;
-    if (it.valid)
+    if (it.bValid)
         result = LipSynchAnim_LoadFromStream(&it);
     BSIStream_dtor(&it);
     return result;
@@ -146,7 +146,7 @@ void* LipSynchAnim_LoadFromFile(void* key)
 // @f4 0x1401d5ab0
 namespace ns_LipSynchAnim_SaveToFile_char {
 // Resource locator; slot 8 prepares a path for reading.
-class ResourceLocator
+class Location
 {
 public:
     virtual void Unk00();
@@ -176,31 +176,31 @@ struct ResourceStream
 };
 
 const char* BSResource_PrepareName(char* buffer, uint32_t size, const char* name, const char* folder);
-void BSResource_GetLocationRoot(ResourceLocator** locator, uint32_t flags);
-void BSOStream_ctor(ResourceStream* stream, const char* path, ResourceLocator* locator) throw();
+void BSResource_GetLocationRoot(Location** locator, uint32_t flags);
+void BSOStream_ctor(ResourceStream* stream, const char* path, Location* locator) throw();
 void BSOStream_dtor(ResourceStream* stream) throw();
 
 // Owns a ResourceStream for the lifetime of a scope.
 struct ScopedResourceStream : ResourceStream
 {
-    ScopedResourceStream(const char* path, ResourceLocator* locator) { BSOStream_ctor(this, path, locator); }
+    ScopedResourceStream(const char* path, Location* locator) { BSOStream_ctor(this, path, locator); }
     ~ScopedResourceStream() { BSOStream_dtor(this); }
 };
 
-struct SoundLoader
+struct LipSynchAnim
 {
     bool LipSynchAnim_SaveToFile_char(const char* name, uint32_t options, bool streaming, bool looping);
 };
 
-bool LipSynchAnim_SaveToFile_BSOStream(SoundLoader* loader, ResourceStream& stream, bool streaming, uint32_t options, bool looping) throw();
+bool LipSynchAnim_SaveToFile_BSOStream(LipSynchAnim* loader, ResourceStream& stream, bool streaming, uint32_t options, bool looping) throw();
 
 // Opens the named file under the sound folder and loads it; returns false when it cannot be read.
-bool SoundLoader::LipSynchAnim_SaveToFile_char(const char* name, uint32_t options, bool streaming, bool looping)
+bool LipSynchAnim::LipSynchAnim_SaveToFile_char(const char* name, uint32_t options, bool streaming, bool looping)
 {
     bool loaded = false;
     PathBuffer buffer;
     buffer.path = BSResource_PrepareName(buffer.text, 0x104, name, "sound\\");
-    ResourceLocator* locator;
+    Location* locator;
     BSResource_GetLocationRoot(&locator, 0);
     locator->Prepare(buffer.path);
     ScopedResourceStream stream(buffer.path, locator);
@@ -518,21 +518,21 @@ void LipSynchAnimDB_DBTraits_Destroy(void* apArg1)
 
 // @f4 0x1401d6ad0
 namespace ns_LipSynchAnimDB_DBTraits_IsReleasable {
-struct Entry
+struct LipSynchAnim
 {
     uint8_t unknown000[0x30];
-    uint32_t unknown030;
+    uint32_t VoiceData_uiRefCount;
 };
 
-struct Container
+struct ID
 {
-    bool LipSynchAnimDB_DBTraits_IsReleasable(Entry* const& object);
+    bool LipSynchAnimDB_DBTraits_IsReleasable(LipSynchAnim* const& object);
 };
 
-bool Container::LipSynchAnimDB_DBTraits_IsReleasable(Entry* const& object)
+bool ID::LipSynchAnimDB_DBTraits_IsReleasable(LipSynchAnim* const& object)
 {
-    Entry* entry = object;
-    if (entry != NULL && entry->unknown030 != 0)
+    LipSynchAnim* entry = object;
+    if (entry != NULL && entry->VoiceData_uiRefCount != 0)
         return false;
     return true;
 }
@@ -1406,7 +1406,7 @@ struct WorkItem
     WorkItem* next;
 };
 
-struct SpinLock
+struct BSNonReentrantSpinLock
 {
     volatile long state;
 
@@ -1437,7 +1437,7 @@ struct SpinLock
 
 struct WorkQueue
 {
-    SpinLock lock;
+    BSNonReentrantSpinLock lock;
     WorkItem* head;
     WorkItem** tailLink;
 
@@ -1841,7 +1841,7 @@ void Tree::BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft(Tr
 
 // @f4 0x1401d85c0
 namespace ns_BSResource_StreamRequestGetStreamKey_LipSynchAnim {
-struct SubObject
+struct Stream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1852,12 +1852,12 @@ struct SubObject
 struct Object
 {
     uint8_t unknown000[0x10];
-    SubObject* subObject;
+    Stream* subObject;
 };
 
 void* BSResource_StreamRequestGetStreamKey_LipSynchAnim(Object* object)
 {
-    SubObject* subObject = object->subObject;
+    Stream* subObject = object->subObject;
     if (subObject != nullptr)
         return subObject->unknown018();
     return nullptr;
@@ -2930,27 +2930,27 @@ void Lock::WithReadLock(void* arg) {
 
 // @f4 0x1401d9630
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_LipSynchAnim {
-struct Key
+struct ID
 {
-    uint32_t lo;    // 00
-    uint32_t hi;    // 04
-    uint32_t extra; // 08
+    uint32_t uiFile;    // 00
+    uint32_t uiExt;    // 04
+    uint32_t uiDir; // 08
 
-    uint64_t Wide() const { return ((uint64_t)hi << 32) | lo; }
-    bool operator==(const Key& a_rhs) const { return (Wide() == a_rhs.Wide()) & (extra == a_rhs.extra); }
+    uint64_t Wide() const { return ((uint64_t)uiExt << 32) | uiFile; }
+    bool operator==(const ID& a_rhs) const { return (Wide() == a_rhs.Wide()) & (uiDir == a_rhs.uiDir); }
 };
 
 struct Entry
 {
-    Key key;                // 00
+    ID key;                // 00
     volatile long refCount; // 0C
 };
 
 extern Entry BSResource_REntryCache_deadbeef_LipSynchAnim;
 
-Entry** BSResource_REntryCache_Search_LipSynchAnim(void* a_map, const Key* a_key, Entry* a_sentinel);
+Entry** BSResource_REntryCache_Search_LipSynchAnim(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_LipSynchAnim(void* a_map, const Key* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_LipSynchAnim(void* a_map, const ID* a_key)
 {
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_LipSynchAnim(a_map, a_key, &BSResource_REntryCache_deadbeef_LipSynchAnim);
@@ -4720,7 +4720,7 @@ void BSResource_EntryDBBase_Request_LipSynchAnimDB_ID_LipSynchAnim_ArgsType(unsi
 // @f4 0x1401dbaf0
 namespace ns_BSResource_Streamer_Request_LipSynchAnim {
 // Provider with a virtual query in slot 3.
-struct Provider {
+struct Stream {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -4731,7 +4731,7 @@ struct Provider {
 struct Binding {
     uint64_t field_00;
     uint64_t field_08;
-    Provider* provider;
+    Stream* provider;
 };
 
 struct NameSource {

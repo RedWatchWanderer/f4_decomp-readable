@@ -2193,13 +2193,13 @@ enum ForEachResult {
 };
 }
 
-struct QuestChangedEvent {
-    uint32_t type;
-    TESQuest* quest;
+struct Event {
+    uint32_t ChangeType;
+    TESQuest* pQuest;
 };
 
 struct QuestChangedFunctor {
-    const QuestChangedEvent* event;
+    const Event* event;
 };
 
 // The pipboy's quest objects, in pages of 32.
@@ -2228,22 +2228,22 @@ BSContainer::ForEachResult PipboyQuestObjects::BSTObjectArena_ForEach_PipboyObje
     while (remaining) {
         PipboyObject* object = *current;
         --remaining;
-        switch (functor.event->type) {
+        switch (functor.event->ChangeType) {
         case 0: {
             PipboyValue* value = 0;
             object->GetMember(PipboyQuestData_ActiveKeySC, value);
-            static_cast<PipboyPrimitiveValue<bool>*>(value)->SetValue(functor.event->quest->GetActive());
+            static_cast<PipboyPrimitiveValue<bool>*>(value)->SetValue(functor.event->pQuest->GetActive());
             break;
         }
         case 1:
-            if (functor.event->quest->GetFlag(1)) {
+            if (functor.event->pQuest->GetFlag(1)) {
                 PipboyValue* value = 0;
                 object->GetMember(PipboyQuestData_EnableKeySC, value);
                 static_cast<PipboyPrimitiveValue<bool>*>(value)->SetValue(false);
             }
             break;
         case 2: {
-            TESQuest* quest = functor.event->quest;
+            TESQuest* quest = functor.event->pQuest;
             if (!quest || quest->questType != 6) {
                 BSStringT<char, -1, DynamicMemoryManagementPol> text;
                 quest->GetCurrentJournalText(text);

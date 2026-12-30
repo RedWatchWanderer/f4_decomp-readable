@@ -102,7 +102,7 @@ struct WidgetArray
     Widget** end() { return size == 0 ? 0 : data + size; }
 };
 
-struct Compass
+struct HUDCompassBase
 {
     uint8_t pad000[0x3b8];
     WidgetArray markers;      // 0x3b8
@@ -113,7 +113,7 @@ struct Compass
     void HUDCompassBase_SetColor();
 };
 
-void Compass::HUDCompassBase_SetColor()
+void HUDCompassBase::HUDCompassBase_SetColor()
 {
     Widget** it = markers.begin();
     Widget** last = markers.end();
@@ -153,34 +153,34 @@ extern float HUDCompassBase_CompassViewAngle_SC;
 float TESObjectCELL_GetNorthRotation(void* object) throw();
 void HUDCompassMarkerBase_UpdateCompassMarkerDisplay(Child* child, float a, float b, float c) throw();
 
-class Owner
+class HUDCompassBase
 {
 public:
     void HUDCompassBase_UpdateCompassDirection();
 
     char pad00[0x548];
-    Child** children;     // 0x548
-    uint32_t capacity;              // 0x550
+    Child** DirectionMarkersA_pBuffer;     // 0x548
+    uint32_t DirectionMarkersA_iAllocSize;              // 0x550
     uint32_t pad554;
-    uint32_t count;                 // 0x558
+    uint32_t DirectionMarkersA_iSize;                 // 0x558
     uint32_t pad55c;
-    float start;                    // 0x560
-    float elapsed;                  // 0x564
+    float fCompassRadius;                    // 0x560
+    float fCompassDirection;                  // 0x564
 
-    Child** begin() { return count == 0 ? 0 : children; }
-    Child** end() { return count == 0 ? 0 : children + count; }
+    Child** begin() { return DirectionMarkersA_iSize == 0 ? 0 : DirectionMarkersA_pBuffer; }
+    Child** end() { return DirectionMarkersA_iSize == 0 ? 0 : DirectionMarkersA_pBuffer + DirectionMarkersA_iSize; }
 };
 
-void Owner::HUDCompassBase_UpdateCompassDirection()
+void HUDCompassBase::HUDCompassBase_UpdateCompassDirection()
 {
-    elapsed = BSTSingletonSDMBase_pinstanceS_PlayerCamera->value;
+    fCompassDirection = BSTSingletonSDMBase_pinstanceS_PlayerCamera->value;
     void* object = pPlayer_2->object;
     if (object)
-        elapsed += TESObjectCELL_GetNorthRotation(object);
+        fCompassDirection += TESObjectCELL_GetNorthRotation(object);
     Child** it = begin();
     Child** last = end();
     for (; it != last; ++it)
-        HUDCompassMarkerBase_UpdateCompassMarkerDisplay(*it, start, elapsed, HUDCompassBase_CompassViewAngle_SC);
+        HUDCompassMarkerBase_UpdateCompassMarkerDisplay(*it, fCompassRadius, fCompassDirection, HUDCompassBase_CompassViewAngle_SC);
 }
 }   // namespace ns_HUDCompassBase_UpdateCompassDirection
 
@@ -243,7 +243,7 @@ bool LocalHUDCompass::HUDCompass_CanBeVisible()
 // @f4 0x140a1cba0
 namespace ns_HUDCompass_SetColor {
 // src: reasoned name. The fields this function touches.
-struct Record {
+struct HUDCompass {
     char unk0[0xf8];
     void* part;  // f8
 };
@@ -251,10 +251,10 @@ struct Record {
 extern float real_3f800000;  // the value passed
 
 void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(void* part, uint32_t mode, float value);  // sets the part
-void HUDCompassBase_SetColor(Record* record);  // the follow-up
+void HUDCompassBase_SetColor(HUDCompass* record);  // the follow-up
 
 // src: reasoned name. Sets the part at +0xf8 (mode 2, real_3f800000), then runs 0x140a1bd20.
-void HUDCompass_SetColor(Record* record)
+void HUDCompass_SetColor(HUDCompass* record)
 {
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(&record->part, 2, real_3f800000);
     HUDCompassBase_SetColor(record);
@@ -699,7 +699,7 @@ public:
 };
 
 // src: reasoned name. An object with a spin lock at +0x1398 and the part worked on under it at +0x1340.
-struct LockedWorkOwner_1398_1340 {
+struct HUDDataModel {
     char unk000[0x1340];
     char part[8];  // 1340
     char unk1348[0x50];
@@ -710,7 +710,7 @@ void BSTObjectArena_CopyTo_HUDMarkerData(void* part, void* argument) throw();  /
 
 // src: reasoned name (one instance of a template). Runs 0x140a1d620 on the part at +0x1340 with the argument while
 // holding the object's lock.
-void HUDDataModel_CopyOutHUDMarkerData(LockedWorkOwner_1398_1340* owner, void* argument)
+void HUDDataModel_CopyOutHUDMarkerData(HUDDataModel* owner, void* argument)
 {
     BSAutoSpinLock locker(&owner->lock);
     BSTObjectArena_CopyTo_HUDMarkerData(owner->part, argument);
@@ -2050,7 +2050,7 @@ LocalRecord::~LocalRecord()
 // @f4 0x140a1edf0
 namespace ns_HUDCompassBase_dtor {
 // src: reasoned name. The object being torn down, seen as the members its destructor visits.
-struct MemberChain {
+struct HUDCompassBase {
     char unk0[0xf8];  // 0
     char partf8[8];    // f8
     char unk100[0xa8];  // 100
@@ -2074,11 +2074,11 @@ struct MemberChain {
 void BSTArray_dtor_HUDCompassDirectionMarker(void* part);  // destroys one member
 void BSTArray_dtor_HUDCompassMarker(void* part);  // destroys one member
 void BSGFxShaderFXTarget_dtor(void* part);  // destroys one member
-void HUDComponentBase_dtor(MemberChain* object);  // the rest of the teardown (base part)
+void HUDComponentBase_dtor(HUDCompassBase* object);  // the rest of the teardown (base part)
 
 // src: reasoned name (a destructor body, written out as a free function). Destroys the members in reverse order
 // of declaration, then runs the base part's teardown.
-void HUDCompassBase_dtor(MemberChain* object)
+void HUDCompassBase_dtor(HUDCompassBase* object)
 {
     BSTArray_dtor_HUDCompassDirectionMarker(object->part548);
     BSTArray_dtor_HUDCompassMarker(object->part530);
@@ -2255,14 +2255,14 @@ void* DeleteEventSourceOfShowingLongSubtitleEvent(void* object, uint32_t flags) 
 // @f4 0x140a1f300
 namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDCompassDirectionMarker {
 // src: reasoned name. An object owned outright and deleted through its virtual destructor.
-class OwnedPolymorphicObject {
+class HUDCompassDirectionMarker {
 public:
-    virtual ~OwnedPolymorphicObject();
+    virtual ~HUDCompassDirectionMarker();
 };
 
 // src: reasoned name (a unique-pointer holder: one owned object).
 struct OwnedObjectHolder {
-    OwnedPolymorphicObject* object;
+    HUDCompassDirectionMarker* object;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -2290,14 +2290,14 @@ OwnedObjectHolder* std_unique_ptr_scalar_deleting_dtor_HUDCompassDirectionMarker
 // @f4 0x140a1f370
 namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDCompassMarker {
 // src: reasoned name. An object owned outright and deleted through its virtual destructor.
-class OwnedPolymorphicObject {
+class HUDCompassMarker {
 public:
-    virtual ~OwnedPolymorphicObject();
+    virtual ~HUDCompassMarker();
 };
 
 // src: reasoned name (a unique-pointer holder: one owned object).
 struct OwnedObjectHolder {
-    OwnedPolymorphicObject* object;
+    HUDCompassMarker* object;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -2475,18 +2475,18 @@ struct Head {
     uint32_t d;
 };
 
-struct Entry {
-    Head head;
-    uint64_t e;
-    uint32_t f;
-    uint32_t g;
-    uint32_t h;
-    uint32_t i;
-    uint32_t j;
-    uint32_t k;
-    uint32_t l;
-    uint8_t m;
-    uint8_t n;
+struct HUDMarkerData {
+    Head hMarkerTarget;
+    uint64_t MovieCoords;
+    uint32_t fHeading;
+    uint32_t fDistanceToPlayerSqr;
+    uint32_t fMarkerDisplayDistance;
+    uint32_t eMarkerIconType;
+    uint32_t eRelativeMarkerHeight;
+    uint32_t eMapMarkerSubCategories;
+    uint32_t eMapMarkerType;
+    uint8_t bShowFloatingQuestMarker;
+    uint8_t bHostile;
 };
 
 struct Container {
@@ -2494,23 +2494,23 @@ struct Container {
     int32_t count;
 };
 
-Entry* BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Reserve(Container* c);
+HUDMarkerData* BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Reserve(Container* c);
 
-int BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Add(Container* self, Entry* src)
+int BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Add(Container* self, HUDMarkerData* src)
 {
-    Entry* dst = BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Reserve(self);
+    HUDMarkerData* dst = BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Reserve(self);
     if (dst) {
-        dst->head = src->head;
-        dst->e = src->e;
-        dst->f = src->f;
-        dst->g = src->g;
-        dst->h = src->h;
-        dst->i = src->i;
-        dst->j = src->j;
-        dst->k = src->k;
-        dst->l = src->l;
-        dst->m = src->m;
-        dst->n = src->n;
+        dst->hMarkerTarget = src->hMarkerTarget;
+        dst->MovieCoords = src->MovieCoords;
+        dst->fHeading = src->fHeading;
+        dst->fDistanceToPlayerSqr = src->fDistanceToPlayerSqr;
+        dst->fMarkerDisplayDistance = src->fMarkerDisplayDistance;
+        dst->eMarkerIconType = src->eMarkerIconType;
+        dst->eRelativeMarkerHeight = src->eRelativeMarkerHeight;
+        dst->eMapMarkerSubCategories = src->eMapMarkerSubCategories;
+        dst->eMapMarkerType = src->eMapMarkerType;
+        dst->bShowFloatingQuestMarker = src->bShowFloatingQuestMarker;
+        dst->bHostile = src->bHostile;
     }
     return self->count - 1;
 }

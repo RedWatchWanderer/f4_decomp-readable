@@ -170,18 +170,18 @@ extern "C" {
     void BGSAIWorldLocationPrimitive_Resolve(void*);
 }
 
-struct Self {
+struct BGSAIWorldLocationPrimitive {
     char pad0[0x18];
-    float value;      // 0x18
+    float Point_x;      // 0x18
     char pad1[0x70 - 0x1c];
-    uint8_t flag;     // 0x70
+    uint8_t bResolved;     // 0x70
 };
 
-float* BGSAIWorldLocationPrimitive_GetLocationCoord(Self* self)
+float* BGSAIWorldLocationPrimitive_GetLocationCoord(BGSAIWorldLocationPrimitive* self)
 {
-    if (self->flag == 0)
+    if (self->bResolved == 0)
         BGSAIWorldLocationPrimitive_Resolve(self);
-    return &self->value;
+    return &self->Point_x;
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_GetLocationCoord
 
@@ -225,16 +225,16 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct BGSAIWorldLocationPrimitive {
     uint64_t unk00;  // 00
-    uint32_t handle;  // 08
+    uint32_t hRef;  // 08
 
     Handle BGSAIWorldLocationPrimitive_GetAsRef();
 };
 
-Handle Object::BGSAIWorldLocationPrimitive_GetAsRef()
+Handle BGSAIWorldLocationPrimitive::BGSAIWorldLocationPrimitive_GetAsRef()
 {
-    return Handle(handle);
+    return Handle(hRef);
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_GetAsRef
 
@@ -267,16 +267,16 @@ struct Obj {
     Counter counter;
 };
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct Result {
-    Vec3 v;
+struct BGSWorldLocation {
+    NiPoint3 Point;
     uint8_t padc[0x4];
-    void* q;
+    void* pSpace;
 };
 
 struct Ptr {
@@ -293,32 +293,32 @@ struct Ptr {
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, Obj** out) throw();
-Result* TESObjectREFR_GetWorldLocation(Obj* obj, Result* tmp) throw();
+BGSWorldLocation* TESObjectREFR_GetWorldLocation(Obj* obj, BGSWorldLocation* tmp) throw();
 
-class Target {
+class BGSAIWorldLocationPrimitive {
 public:
-    bool BGSAIWorldLocationPrimitive_GetWorldLocation(Result& out);
+    bool BGSAIWorldLocationPrimitive_GetWorldLocation(BGSWorldLocation& out);
 };
 
-bool Target::BGSAIWorldLocationPrimitive_GetWorldLocation(Result& out)
+bool BGSAIWorldLocationPrimitive::BGSAIWorldLocationPrimitive_GetWorldLocation(BGSWorldLocation& out)
 {
     Obj* raw = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(this + 8, &raw);
     Ptr h(raw);
-    Result tmp;
-    Result tmp2;
-    Result* src;
+    BGSWorldLocation tmp;
+    BGSWorldLocation tmp2;
+    BGSWorldLocation* src;
     if (h.ptr) {
         src = TESObjectREFR_GetWorldLocation(h.ptr, &tmp2);
     } else {
-        tmp.v.x = NiPoint3_INFINITY_POINT3;
-        tmp.v.y = NiPoint3_INFINITY_POINT3_y;
-        tmp.v.z = NiPoint3_INFINITY_POINT3_z;
-        tmp.q = nullptr;
+        tmp.Point.x = NiPoint3_INFINITY_POINT3;
+        tmp.Point.y = NiPoint3_INFINITY_POINT3_y;
+        tmp.Point.z = NiPoint3_INFINITY_POINT3_z;
+        tmp.pSpace = nullptr;
         src = &tmp;
     }
-    out.v = src->v;
-    out.q = src->q;
+    out.Point = src->Point;
+    out.pSpace = src->pSpace;
     return h.ptr != nullptr;
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_GetWorldLocation
@@ -474,19 +474,19 @@ public:
 	ObjectRefHandle* GetHandle(ObjectRefHandle* a_out) throw();  // the reference's handle
 };
 
-struct HandleTask
+struct BGSAIWorldLocationPrimitive
 {
 	void BGSAIWorldLocationPrimitive_Setup() throw();  // queue
 
 	uint64_t        unk00;   // 00
-	ObjectRefHandle target;  // 08
+	ObjectRefHandle hRef;  // 08
 };
 
 class ITaskFactory
 {
 public:
 	virtual void Unk00();
-	virtual HandleTask* Create();  // 08
+	virtual BGSAIWorldLocationPrimitive* Create();  // 08
 };
 
 extern ITaskFactory* BGSAIWorldLocationPrimitive_LocFactory;
@@ -494,16 +494,16 @@ extern ITaskFactory* BGSAIWorldLocationPrimitive_LocFactory;
 // src: reasoned - creates a task aimed at the reference and queues it.
 struct TaskRequest
 {
-	HandleTask* BGSAIWorldLocationPrimitive_Allocate();
+	BGSAIWorldLocationPrimitive* BGSAIWorldLocationPrimitive_Allocate();
 
 	TESObjectREFR* ref;  // 00
 };
 
-HandleTask* TaskRequest::BGSAIWorldLocationPrimitive_Allocate()
+BGSAIWorldLocationPrimitive* TaskRequest::BGSAIWorldLocationPrimitive_Allocate()
 {
-	HandleTask* task = BGSAIWorldLocationPrimitive_LocFactory->Create();
+	BGSAIWorldLocationPrimitive* task = BGSAIWorldLocationPrimitive_LocFactory->Create();
 	ObjectRefHandle handle;
-	task->target = *ref->GetHandle(&handle);
+	task->hRef = *ref->GetHandle(&handle);
 	task->BGSAIWorldLocationPrimitive_Setup();
 	return task;
 }
@@ -610,16 +610,16 @@ bool BGSAIWorldLocationPrimitive_lambda_4634837b_helper_func_cdecl(void** handle
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectREFR {
 
 // Stand-in owner of BGSLoadGameBuffer_LoadFormID_TESObjectREFR.  src: reasoned (staging file, no RTTI for it yet)
-class ResolveHelper {
+class BGSLoadGameBuffer {
 public:
     bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR(TESObjectREFR** out);
 };
 
 // Placeholder callees (Q9 debt): bound by address, signatures inferred from this call site.
-extern bool     BGSLoadGameBuffer_LoadFormID(ResolveHelper* helper, uint32_t* outHandle);
+extern bool     BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* helper, uint32_t* outHandle);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t handle);
 
-bool ResolveHelper::BGSLoadGameBuffer_LoadFormID_TESObjectREFR(TESObjectREFR** out)
+bool BGSLoadGameBuffer::BGSLoadGameBuffer_LoadFormID_TESObjectREFR(TESObjectREFR** out)
 {
     uint32_t handle = 0;
     bool ok = BGSLoadGameBuffer_LoadFormID(this, &handle);
@@ -1223,7 +1223,7 @@ struct BSHandleRefObject {
     }
 };
 
-struct Object {
+struct TESObjectREFR {
     uint8_t pad00[0x20];
     BSHandleRefObject kRefObj;
 };
@@ -1247,7 +1247,7 @@ void __fastcall BSReadWriteLock_UnlockWrite(void* lock);
 void __fastcall NiPointer_BSHandleRefObject_operator_assign(void** dst, BSHandleRefObject* obj);
 }
 
-__forceinline BSPointerHandle GetHandle(Object* apObject) {
+__forceinline BSPointerHandle GetHandle(TESObjectREFR* apObject) {
     BSPointerHandle h;
     if (apObject->kRefObj.IsHandleValid()) {
         uint32_t idx = apObject->kRefObj.GetHandleEntryIndex();
@@ -1258,7 +1258,7 @@ __forceinline BSPointerHandle GetHandle(Object* apObject) {
 
 // Acquires or allocates a managed pointer handle for the target handle-ref object.
 // src: PC_PDB_2019 0x14000a8a0
-BSPointerHandle __fastcall CreateHandle(Object* apObject) {
+BSPointerHandle __fastcall CreateHandle(TESObjectREFR* apObject) {
     BSPointerHandle outHandle;
     if (apObject) {
         outHandle = GetHandle(apObject);
@@ -1607,15 +1607,15 @@ void* TESObjectREFR_QExtra_BGSAIWorldLocationPrimitive(void* const* object)
 
 // @f4 0x14000afe0
 namespace ns_BSHandleRefObject_QHandleEntryIndex {
-struct Self {
+struct BSHandleRefObject {
     void* f000;
-    unsigned int value;
+    unsigned int m_uiRefCount;
 };
 
 // src: reasoned - shift of the dword at 0x8
-unsigned int BSHandleRefObject_QHandleEntryIndex(Self* self)
+unsigned int BSHandleRefObject_QHandleEntryIndex(BSHandleRefObject* self)
 {
-    return self->value >> 0xb;
+    return self->m_uiRefCount >> 0xb;
 }
 }   // namespace ns_BSHandleRefObject_QHandleEntryIndex
 
@@ -1666,14 +1666,14 @@ uint32_t BSPointerHandleManager_Entry_QNextFreeEntry(const uint32_t* flags)
 
 // @f4 0x14000b040
 namespace ns_BGSPrimitive_QRadii {
-struct Object
+struct BGSPrimitive
 {
     uint8_t unk00[0xC];
     uint8_t value; // 0x0C
 };
 
 // Returns the address of the member at offset 0xC.
-uint8_t* BGSPrimitive_QRadii(Object* object)
+uint8_t* BGSPrimitive_QRadii(BGSPrimitive* object)
 {
     return &object->value;
 }

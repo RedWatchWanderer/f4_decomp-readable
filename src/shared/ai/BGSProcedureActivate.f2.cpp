@@ -37,7 +37,7 @@ float GetAngleDelta(float a, float b)
 
 // @f4 0x1406c7e70
 // A three-component vector.  src: reasoned name
-struct Vec3
+struct NiPoint3
 {
     float x;  // 0x00
     float y;  // 0x04
@@ -45,61 +45,61 @@ struct Vec3
 };
 
 // A cubic polynomial curve plus a plane constraint.  src: reasoned name
-struct Curve
+struct BSPathingSpline
 {
-    Vec3 m_kC0;    // 0x00
-    Vec3 m_kC1;    // 0x0c
-    Vec3 m_kC2;    // 0x18
-    Vec3 m_kC3;    // 0x24
-    float m_fPlaneX;  // 0x30
-    float m_fPlaneY;  // 0x34
-    float m_fPlaneZ;  // 0x38
-    float m_fLimit;   // 0x3c
+    NiPoint3 c3;    // 0x00
+    NiPoint3 c2;    // 0x0c
+    NiPoint3 c1;    // 0x18
+    NiPoint3 c0;    // 0x24
+    float SplineDelta_x;  // 0x30
+    float SplineDelta_y;  // 0x34
+    float SplineDelta_z;  // 0x38
+    float fOneOverDeltaSqrXYLength;   // 0x3c
 };
 
 // src: reasoned name — evaluates the curve at t and writes the point plus offset.
-void BSPathingSpline_Interpolate(const Curve* self, float t, float* out)
+void BSPathingSpline_Interpolate(const BSPathingSpline* self, float t, float* out)
 {
-    float x = ((self->m_kC0.x * t + self->m_kC1.x) * t + self->m_kC2.x) * t;
-    float y = ((self->m_kC0.y * t + self->m_kC1.y) * t + self->m_kC2.y) * t;
-    float z = ((self->m_kC0.z * t + self->m_kC1.z) * t + self->m_kC2.z) * t;
+    float x = ((self->c3.x * t + self->c2.x) * t + self->c1.x) * t;
+    float y = ((self->c3.y * t + self->c2.y) * t + self->c1.y) * t;
+    float z = ((self->c3.z * t + self->c2.z) * t + self->c1.z) * t;
 
     out[0] = x;
     out[1] = y;
     out[2] = z;
 
-    if (self->m_fLimit != FLT_MAX)
-        out[2] = (y * self->m_fPlaneY + x * self->m_fPlaneX) * self->m_fPlaneZ * self->m_fLimit;
+    if (self->fOneOverDeltaSqrXYLength != FLT_MAX)
+        out[2] = (y * self->SplineDelta_y + x * self->SplineDelta_x) * self->SplineDelta_z * self->fOneOverDeltaSqrXYLength;
 
-    out[0] = x + self->m_kC3.x;
-    out[1] = y + self->m_kC3.y;
-    out[2] = self->m_kC3.z + out[2];
+    out[0] = x + self->c0.x;
+    out[1] = y + self->c0.y;
+    out[2] = self->c0.z + out[2];
 }
 
 // @f4 0x1406c8120
 extern const float real_00800000;  // FLT_MIN, "no value" sentinel
 
-struct TimedValueOwner
+struct BSPathingRequest
 {
     char    pad00[0x48];
-    float   fValue;      // 48
+    float   Goal_TargetPoint_x;      // 48
     char    pad4C[0x8];
-    float   fSecondary;  // 54
+    float   Goal_fTargetAngleTolerance;  // 54
     char    pad58[0x2b];
-    uint8_t ucFlags;     // 83
+    uint8_t Goal_Location_uiClientData;     // 83
 };
 
-void BSPathingRequest_SetGoalAngleToFace(TimedValueOwner* owner, float value, float secondary)
+void BSPathingRequest_SetGoalAngleToFace(BSPathingRequest* owner, float value, float secondary)
 {
-    owner->ucFlags &= ~8;
-    owner->ucFlags |= 4;
+    owner->Goal_Location_uiClientData &= ~8;
+    owner->Goal_Location_uiClientData |= 4;
     if (secondary != real_00800000)
     {
-        owner->fValue = value;
-        owner->fSecondary = secondary;
+        owner->Goal_TargetPoint_x = value;
+        owner->Goal_fTargetAngleTolerance = secondary;
     }
     else
     {
-        owner->fValue = value;
+        owner->Goal_TargetPoint_x = value;
     }
 }

@@ -137,7 +137,7 @@ class hclCollidable : public hkReferencedObject
     }
 };
 
-struct hclPinchedContactData
+struct ContactPoint
 {
     hkVector4f m_contactPoint;
     hkVector4f m_contactNormal;
@@ -150,7 +150,7 @@ class hclPinchedContactHandlerCPU
     hkBool* m_contactEnabledInOut;
     hkBool* m_particlePinchedInOut;
     hkInt8* m_contactPinchPriorityInOut;
-    hclPinchedContactData* m_contactPointsOut;
+    ContactPoint* m_contactPointsOut;
     hkUint16 m_minPinchedParticleIndex;
     inline void pinchedContactLogic(hkUint16 particleIndex, const hkSimdFloat32& signedDistance,
                                     const hkVector4f& contactPoint, const hkVector4f& contactNormal,
@@ -168,7 +168,7 @@ class hclPinchedContactHandlerCPU
             hkSimdFloat32 distance;
             distance.setAdd(signedDistance, pinchRadius);
             const hkVector4fComparison inContact = distance.signBitSet();
-            hclPinchedContactData& data = m_contactPointsOut[localIndex];
+            ContactPoint& data = m_contactPointsOut[localIndex];
             data.m_contactPoint.setSelect(inContact, contactPoint, data.m_contactPoint);
             data.m_contactNormal.setSelect(inContact, contactNormal, data.m_contactNormal);
             data.m_contactVelocity.setSelect(inContact, contactVelocity, data.m_contactVelocity);

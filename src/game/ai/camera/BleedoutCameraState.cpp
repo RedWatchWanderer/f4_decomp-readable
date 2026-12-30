@@ -176,9 +176,9 @@ void BleedoutCameraState::Begin() {
 // @f4 0x141242650
 namespace ns_BleedoutCameraState_End {
 // src: modding community (NiRefObject: reference count at 0x08)
-struct LocalNiRefObject
+struct NiAVObject
 {
-    virtual ~LocalNiRefObject();
+    virtual ~NiAVObject();
     virtual void DeleteThis(); // slot 1
 
     volatile long refCount; // 0x08
@@ -208,14 +208,14 @@ public:
     virtual void End(); // slot 10
 
     uint8_t                unk008[0x178];
-    LocalNiRefObject* target; // 0x180
+    NiAVObject* target; // 0x180
     uint8_t                effect[0x10]; // 0x188
 };
 
 // Virtual slot 10: drops the target, resets the camera offset, stops the effect and resets the camera.
 void BleedoutCameraState::End()
 {
-    LocalNiRefObject* old = target;
+    NiAVObject* old = target;
     if (old)
     {
         target = NULL;

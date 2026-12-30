@@ -99,7 +99,7 @@ struct DisplayArray
 
 void Scaleform_ArrayData_Resize_BundleEntry(DisplayArray* array, size_t count);
 
-struct DisplayList
+struct Bundle
 {
     void* owner;
     void* heap;
@@ -108,7 +108,7 @@ struct DisplayList
     void Scaleform_Render_Bundle_InsertEntry(size_t index, DisplayEntry* entry);
 };
 
-void DisplayList::Scaleform_Render_Bundle_InsertEntry(size_t index, DisplayEntry* entry)
+void Bundle::Scaleform_Render_Bundle_InsertEntry(size_t index, DisplayEntry* entry)
 {
     DisplayArray& array = children;
     Scaleform_ArrayData_Resize_BundleEntry(&array, array.count + 1);
@@ -1097,16 +1097,16 @@ uint8_t Scaleform_Render_BundleEntry_UpdateBundleEntry(uint64_t self, uint64_t t
 
 // @f4 0x14239c5d0
 namespace ns_Scaleform_Render_SortKey_UpdateBundleEntry {
-struct Object;
-class Type1_0;
+struct SortKey;
+class SortKeyInterface;
 
-struct Object
+struct SortKey
 {
-	Type1_0* p0;
-	unsigned __int64 u8;
+	SortKeyInterface* pImpl;
+	unsigned __int64 Data;
 };
 
-class Type1_0
+class SortKeyInterface
 {
 
 public:
@@ -1117,9 +1117,9 @@ public:
 	virtual void V4(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 };
 
-void Scaleform_Render_SortKey_UpdateBundleEntry(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void Scaleform_Render_SortKey_UpdateBundleEntry(SortKey* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	apThis->p0->V4(apThis->u8, auiArg1, auiArg2, auiArg3, auiArg4);
+	apThis->pImpl->V4(apThis->Data, auiArg1, auiArg2, auiArg3, auiArg4);
 }
 }   // namespace ns_Scaleform_Render_SortKey_UpdateBundleEntry
 

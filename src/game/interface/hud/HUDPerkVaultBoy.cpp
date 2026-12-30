@@ -1229,25 +1229,25 @@ BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent::BSTValueEventSink_HUDPerkVault
 // @f4 0x140a78160
 namespace ns_HUDPerkVaultBoyData_ctor {
 // src: reasoned name. A string followed by plain fields.
-struct NamedRecord8_3B {
-    void* name;      // 00  string
-    void* value;     // 08
-    uint8_t flag0;   // 10
-    uint8_t flag1;   // 11
-    uint8_t flag2;   // 12
+struct HUDPerkVaultBoyData {
+    void* SwfName;      // 00  string
+    void* pSoundForm;     // 08
+    uint8_t VATSCritAppliedAnim;   // 10
+    uint8_t VATSCritFilledAnim;   // 11
+    uint8_t DialogueSpeechChallengeAnim;   // 12
 };
 
 void BSFixedString_ctor_2(void* string, const void* other);  // copies the string
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies the string with
 // 0x141b41d70 and the plain fields one by one; returns the copy.
-NamedRecord8_3B* HUDPerkVaultBoyData_ctor(NamedRecord8_3B* record, const NamedRecord8_3B* other)
+HUDPerkVaultBoyData* HUDPerkVaultBoyData_ctor(HUDPerkVaultBoyData* record, const HUDPerkVaultBoyData* other)
 {
-    BSFixedString_ctor_2(&record->name, &other->name);
-    record->value = other->value;
-    record->flag0 = other->flag0;
-    record->flag1 = other->flag1;
-    record->flag2 = other->flag2;
+    BSFixedString_ctor_2(&record->SwfName, &other->SwfName);
+    record->pSoundForm = other->pSoundForm;
+    record->VATSCritAppliedAnim = other->VATSCritAppliedAnim;
+    record->VATSCritFilledAnim = other->VATSCritFilledAnim;
+    record->DialogueSpeechChallengeAnim = other->DialogueSpeechChallengeAnim;
     return record;
 }
 }   // namespace ns_HUDPerkVaultBoyData_ctor
@@ -3752,49 +3752,49 @@ void BSTArray_RemoveFast_BSTEventSink_ShowingPerkVaultBoyState(void* storage, ui
 // @f4 0x140a7a720
 namespace ns_BSTOptional_HUDPerkVaultBoyData_SetValue {
 // src: modding community (BSFixedString: one pooled string handle).
-struct PooledFixedString {
-    void* handle;  // 00
+struct BSFixedString {
+    void* pData;  // 00
 };
 
-void BSFixedString_ctor_2(PooledFixedString* string, const PooledFixedString* other);  // BSFixedString's copy constructor
-void BSFixedString_operator_assign(PooledFixedString* string, const PooledFixedString* other);  // BSFixedString's assignment
+void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
+void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* other);  // BSFixedString's assignment
 
 // src: reasoned name. The value kept by the optional, as its members are copied.
-struct SetValue_s0_88_110_111_112 {
-    PooledFixedString field00;  // 00
-    uint64_t field08;  // 08
-    uint8_t field10;  // 10
-    uint8_t field11;  // 11
-    uint8_t field12;  // 12
+struct HUDPerkVaultBoyData {
+    BSFixedString SwfName;  // 00
+    uint64_t pSoundForm;  // 08
+    uint8_t VATSCritAppliedAnim;  // 10
+    uint8_t VATSCritFilledAnim;  // 11
+    uint8_t DialogueSpeechChallengeAnim;  // 12
     char unk13[0x5];
 };
 
 // Constructs the value in place from the other one, member by member.
-inline void ConstructCopy(SetValue_s0_88_110_111_112* self, const SetValue_s0_88_110_111_112* other)
+inline void ConstructCopy(HUDPerkVaultBoyData* self, const HUDPerkVaultBoyData* other)
 {
-    BSFixedString_ctor_2(&self->field00, &other->field00);
-    self->field08 = other->field08;
-    self->field10 = other->field10;
-    self->field11 = other->field11;
-    self->field12 = other->field12;
+    BSFixedString_ctor_2(&self->SwfName, &other->SwfName);
+    self->pSoundForm = other->pSoundForm;
+    self->VATSCritAppliedAnim = other->VATSCritAppliedAnim;
+    self->VATSCritFilledAnim = other->VATSCritFilledAnim;
+    self->DialogueSpeechChallengeAnim = other->DialogueSpeechChallengeAnim;
 }
 
 // src: reasoned name. An optional value with its flag at +0x18.
 struct Optional_SetValue_s0_88_110_111_112 {
-    SetValue_s0_88_110_111_112 value;  // 00
+    HUDPerkVaultBoyData value;  // 00
     bool present;  // 18
 };
 
 // src: reasoned name (one instance of an optional template, written out). Assigns the value member by member when
 // one is held; otherwise constructs it member by member and marks it held.
-void BSTOptional_HUDPerkVaultBoyData_SetValue(Optional_SetValue_s0_88_110_111_112* optional, const SetValue_s0_88_110_111_112* value)
+void BSTOptional_HUDPerkVaultBoyData_SetValue(Optional_SetValue_s0_88_110_111_112* optional, const HUDPerkVaultBoyData* value)
 {
     if (optional->present) {
-        BSFixedString_operator_assign(&optional->value.field00, &value->field00);
-        optional->value.field08 = value->field08;
-        optional->value.field10 = value->field10;
-        optional->value.field11 = value->field11;
-        optional->value.field12 = value->field12;
+        BSFixedString_operator_assign(&optional->value.SwfName, &value->SwfName);
+        optional->value.pSoundForm = value->pSoundForm;
+        optional->value.VATSCritAppliedAnim = value->VATSCritAppliedAnim;
+        optional->value.VATSCritFilledAnim = value->VATSCritFilledAnim;
+        optional->value.DialogueSpeechChallengeAnim = value->DialogueSpeechChallengeAnim;
     } else {
         ConstructCopy(&optional->value, value);
         optional->present = true;

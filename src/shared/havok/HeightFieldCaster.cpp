@@ -498,7 +498,7 @@ namespace ns_hknpClosestPointFuncs_externMeshVsShape_HeightFieldCaster {
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 // A sub-shape key and the number of bits it uses so far.
-struct KeyPath
+struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
     void Append(int index, int numBits)
@@ -513,7 +513,7 @@ struct KeyPath
 };
 
 // The query being run (0x38 bytes).
-struct Query
+struct hknpClosestPointsQuery
 {
     void* unk00;                // 0x00
     void* unk08;                // 0x08
@@ -525,9 +525,9 @@ struct Query
 };
 
 // The per-shape context of the query (0x60 bytes).
-struct Context
+struct hknpShapeQueryInfo
 {
-    Context(const Context& other)
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
         : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
           unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
     {
@@ -538,7 +538,7 @@ struct Context
     void* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
-    KeyPath path;     // 0x18
+    hknpShapeKeyPath path;     // 0x18
     void* unk20;                // 0x20
     void* unk28;                // 0x28
     int unk30;                  // 0x30
@@ -550,10 +550,10 @@ struct Context
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
                    ChildData* out1);
-void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
+void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_HeightFieldCaster(Walker* walker, const Query* query, const Context* context,
+void hknpClosestPointFuncs_externMeshVsShape_HeightFieldCaster(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
                    const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
@@ -567,10 +567,10 @@ void hknpClosestPointFuncs_externMeshVsShape_HeightFieldCaster(Walker* walker, c
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        Context childContext(*context);
+        hknpShapeQueryInfo childContext(*context);
         childContext.path.Append(i, shape->keyBits);
 
-        Query childQuery = *query;
+        hknpClosestPointsQuery childQuery = *query;
         childQuery.shape = child;
 
         if (walker->listener)
@@ -587,15 +587,15 @@ void hknpClosestPointFuncs_externMeshVsShape_HeightFieldCaster(Walker* walker, c
 // @f4 0x140061c00
 namespace ns_hknpClosestPointFuncs_compoundVsShape_HeightFieldCaster {
 // stand-in: QueryTransform (rotation columns, then the translation)
-struct QueryTransform {
+struct hkTransformf {
     // sets this to the transform from the query space into the instance space (not bound yet)
-    void hkTransformf_setMul(const QueryTransform& a, const QueryTransform& b);
+    void hkTransformf_setMul(const hkTransformf& a, const hkTransformf& b);
 
     hkVector4f m_col[4];
 };
 
 // aTc = aTb * bTc
-inline void SetMul(QueryTransform& out, const QueryTransform& aTb, const QueryTransform& bTc)
+inline void SetMul(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const __m128 c0 = aTb.m_col[0].m_quad;
     const __m128 c1 = aTb.m_col[1].m_quad;
@@ -624,7 +624,7 @@ struct hknpShape {
 
 // stand-in: hknpShapeInstance (0x80 bytes)
 struct hknpShapeInstance {
-    QueryTransform m_transform;            // 00 (w of the first column holds flags)
+    hkTransformf m_transform;            // 00 (w of the first column holds flags)
     hkVector4f m_scale;                  // 40
     const hknpShape* m_shape;           // 50
     uint16_t m_shapeTag;                // 58
@@ -693,7 +693,7 @@ struct hknpShapeQueryInfo {
     hkPadSpu<const hknpShape*> m_rootShape;       // 08
     hkPadSpu<const hknpShape*> m_parentShape;     // 10
     hknpShapeKeyPath m_shapeKeyPath;    // 18
-    hkPadSpu<const QueryTransform*> m_shapeToWorld;  // 20
+    hkPadSpu<const hkTransformf*> m_shapeToWorld;  // 20
     hkPadSpu<const void*> m_shapeAabb;            // 28
     hkPadSpu<float> m_shapeConvexRadius;          // 30
     hkPadSpu<int> m_shapeIsScaled;                // 34
@@ -703,13 +703,13 @@ struct hknpShapeQueryInfo {
 };
 
 
-struct QueryTarget {
-    uint64_t q00;                       // 00
+struct hknpClosestPointsQuery {
+    uint64_t m_filter;                       // 00
     hknpQueryFilterData m_filterData;   // 08
     uint64_t q18;                       // 18
     const hknpShape* m_shape;           // 20
     uint64_t q28;                       // 28
-    uint64_t q30;                       // 30
+    uint64_t m_body;                       // 30
 };
 
 // stand-in: hknpShapeTagCodec
@@ -728,8 +728,8 @@ struct hknpCollisionQueryContext;
 // stand-in: the dispatcher of shape queries
 struct hknpCollisionQueryDispatcher {
     // runs the query against a shape (not bound yet)
-    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-        const void* query, const void* queryInfo, const void* queryFilterData, const QueryTransform& queryToTarget,
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
+        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget,
         bool swapped, void* collector);
 };
 
@@ -739,18 +739,18 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_HeightFieldCaster(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const QueryTransform& queryToTarget, bool swapped,
+void hknpClosestPointFuncs_compoundVsShape_HeightFieldCaster(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
+    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
     void* collector)
 {
     const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
     for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
         const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
 
-        QueryTransform queryToInstance;
+        hkTransformf queryToInstance;
         queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
 
-        QueryTransform instanceToWorld;
+        hkTransformf instanceToWorld;
         SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
 
         const hknpShape* childShape = instance.m_shape;
@@ -770,7 +770,7 @@ void hknpClosestPointFuncs_compoundVsShape_HeightFieldCaster(hknpCollisionQueryC
             instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        QueryTarget instanceTarget = target;
+        hknpClosestPointsQuery instanceTarget = target;
         instanceTarget.m_shape = childShape;
         if (context->m_shapeTagCodec)
             context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
@@ -2573,14 +2573,14 @@ struct BSHandleRefObj {
     volatile long refCount;
 };
 
-struct TESRefr : public BaseForm, public BSHandleRefObj {};
+struct TESObjectREFR : public BaseForm, public BSHandleRefObj {};
 
 struct NiPtr {
-    TESRefr* ptr;
+    TESObjectREFR* ptr;
 
     __forceinline NiPtr& operator=(const NiPtr& other) {
-        TESRefr* old = ptr;
-        TESRefr* p = other.ptr;
+        TESObjectREFR* old = ptr;
+        TESObjectREFR* p = other.ptr;
         if (old != p) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
@@ -2597,7 +2597,7 @@ struct NiPtr {
     }
 
     NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        TESRefr* p = other.ptr;
+        TESObjectREFR* p = other.ptr;
         if (p) {
             _InterlockedIncrement(&p->refCount);
         }
@@ -3217,40 +3217,40 @@ int64_t BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster(int64_t self)
 
 // @f4 0x140064d40
 namespace ns_bhkAutoWorldMark_ctor_bhkWorld {
-struct Object;
-struct Object2;
+struct bhkAutoWorldMark;
+struct bhkWorld;
 
-struct Object
+struct bhkAutoWorldMark
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* pWorld; // +0x0
+    int eMark; // +0x8
 };
 
-struct Object2
+struct bhkWorld
 {
     uint8_t pad0[0x60];
-    void* m60; // +0x60
+    void* spWorldNP; // +0x60
 };
 
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
-void hknpBSWorld_markForWrite(void*, Object2*, int);
-void hknpBSWorld_markForRead(void*, Object2*, int);
+void hknpBSWorld_markForWrite(void*, bhkWorld*, int);
+void hknpBSWorld_markForRead(void*, bhkWorld*, int);
 
-Object* bhkAutoWorldMark_ctor_bhkWorld(Object* apArg1, Object2* apArg2, int apArg3)
+bhkAutoWorldMark* bhkAutoWorldMark_ctor_bhkWorld(bhkAutoWorldMark* apArg1, bhkWorld* apArg2, int apArg3)
 {
-    apArg1->m8 = apArg3;
+    apArg1->eMark = apArg3;
     if (bhkAutoWorldMark_UseEmptyMarks == 0)
     {
         void* value;
         if (apArg2 != 0)
         {
-            value = apArg2->m60;
+            value = apArg2->spWorldNP;
         }
         else
         {
             value = 0;
         }
-        apArg1->m0 = value;
+        apArg1->pWorld = value;
         if (value == 0)
         {
             return apArg1;
@@ -3263,8 +3263,8 @@ Object* bhkAutoWorldMark_ctor_bhkWorld(Object* apArg1, Object2* apArg2, int apAr
         hknpBSWorld_markForWrite(value, apArg2, apArg3);
         return apArg1;
     }
-    apArg1->m8 = 2;
-    apArg1->m0 = 0;
+    apArg1->eMark = 2;
+    apArg1->pWorld = 0;
     return apArg1;
 }
 }   // namespace ns_bhkAutoWorldMark_ctor_bhkWorld
@@ -3658,14 +3658,14 @@ struct hkHitArray
 };
 
 // hknpAllHitsCollector
-struct LocalHknpAllHitsCollector : hknpCollisionQueryCollector
+struct hknpAllHitsCollector : hknpCollisionQueryCollector
 {
     hkHitArray hits;  // 0x20
 
     void hknpAllHitsCollector_dtor();
 };
 
-void LocalHknpAllHitsCollector::hknpAllHitsCollector_dtor()
+void hknpAllHitsCollector::hknpAllHitsCollector_dtor()
 {
     vftable = hknpAllHitsCollector_vftable;
     _mm_store_ps((float*)&earlyOutDistance, g_vectorfConstants_34_m128_f32_0);
@@ -3918,7 +3918,7 @@ struct hkArray
     }
 };
 
-struct LocalHknpAllHitsCollector
+struct hknpAllHitsCollector
 {
     void* vftable;
     uint8_t unk08[0x10 - 0x08];
@@ -3932,10 +3932,10 @@ struct LocalHknpAllHitsCollector
         hits.clear();
     }
 
-    LocalHknpAllHitsCollector* hknpAllHitsCollector_scalar_deleting_dtor(uint32_t flags);
+    hknpAllHitsCollector* hknpAllHitsCollector_scalar_deleting_dtor(uint32_t flags);
 };
 
-LocalHknpAllHitsCollector* LocalHknpAllHitsCollector::hknpAllHitsCollector_scalar_deleting_dtor(uint32_t flags)
+hknpAllHitsCollector* hknpAllHitsCollector::hknpAllHitsCollector_scalar_deleting_dtor(uint32_t flags)
 {
     vftable = hknpAllHitsCollector_vftable;
     reset();
@@ -4037,12 +4037,12 @@ struct MemoryRouter
     MemoryAllocator* heap;
 };
 
-struct BaseObject
+struct hknpFlippedGetClosestPointsQueryCollector
 {
     void* vftable;
 };
 
-BaseObject* hknpFlippedGetClosestPointsQueryCollector_scalar_deleting_dtor(BaseObject* object, uint32_t flags)
+hknpFlippedGetClosestPointsQueryCollector* hknpFlippedGetClosestPointsQueryCollector_scalar_deleting_dtor(hknpFlippedGetClosestPointsQueryCollector* object, uint32_t flags)
 {
     object->vftable = hkBaseObject_vftable;
 
@@ -4402,7 +4402,7 @@ namespace BSCRC32
 }
 
 // TESObjectCELL
-struct LocalTESObjectCELL
+struct TESObjectCELL
 {
     unsigned char pad00[0x10];
     unsigned int iFormFlags;  // +0x10
@@ -4412,7 +4412,7 @@ struct CellMapEntry
 {
     int iKey;                               // +0x00
     unsigned char pad04[4];                 // +0x04
-    LocalTESObjectCELL* pValue;        // +0x08
+    TESObjectCELL* pValue;        // +0x08
     CellMapEntry* pNext;          // +0x10
 };
 
@@ -4432,12 +4432,12 @@ struct CellMapIterator
 };
 
 // TESWorldSpace
-struct LocalTESWorldSpace
+struct TESWorldSpace
 {
     unsigned char pad00[0x40];
     CellMap kCellMap;  // +0x40
 
-    LocalTESObjectCELL* TESWorldSpace_GetCellFromKey(unsigned int auiKey) const;
+    TESObjectCELL* TESWorldSpace_GetCellFromKey(unsigned int auiKey) const;
 };
 
 inline bool TestBit(unsigned int auiFlags, unsigned int auiBit)
@@ -4470,7 +4470,7 @@ inline CellMapIterator Find(const CellMap& arMap, const unsigned int& auiKey)
     return MakeIterator(nullptr);
 }
 
-inline bool GetAt(const CellMap& arMap, unsigned int auiKey, LocalTESObjectCELL*& arpValue)
+inline bool GetAt(const CellMap& arMap, unsigned int auiKey, TESObjectCELL*& arpValue)
 {
     CellMapIterator kIt = Find(arMap, auiKey);
     if (kIt.pEntry == nullptr)
@@ -4479,9 +4479,9 @@ inline bool GetAt(const CellMap& arMap, unsigned int auiKey, LocalTESObjectCELL*
     return true;
 }
 
-LocalTESObjectCELL* LocalTESWorldSpace::TESWorldSpace_GetCellFromKey(unsigned int auiKey) const
+TESObjectCELL* TESWorldSpace::TESWorldSpace_GetCellFromKey(unsigned int auiKey) const
 {
-    LocalTESObjectCELL* pCell = nullptr;
+    TESObjectCELL* pCell = nullptr;
     GetAt(kCellMap, auiKey, pCell);
     if (pCell != nullptr && !TestBit(pCell->iFormFlags, 3) && TESDataHandler_bSaveLoad == 0)
         pCell = nullptr;
@@ -4761,28 +4761,28 @@ RefTreePolicy::Node* RefTreePolicy::NewNode() {
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyValuePolicy {
 class TESObjectCELL;
 
-struct CellSetKernel
+struct TESObjectCELL
 {
     static void BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyValuePolicy(const TESObjectCELL* const& __formal, const TESObjectCELL* const& __formal2);
 };
 
-void CellSetKernel::BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyValuePolicy(const TESObjectCELL* const&, const TESObjectCELL* const&)
+void TESObjectCELL::BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyValuePolicy(const TESObjectCELL* const&, const TESObjectCELL* const&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyValuePolicy
 
 // @f4 0x140066dd0
 namespace ns_HeightFieldCaster_QCastLen {
-struct Obj
+struct HeightFieldCaster
 {
     char pad[64];
-    float f;
+    float fCastLen;
     float HeightFieldCaster_QCastLen();
 };
 
-float Obj::HeightFieldCaster_QCastLen()
+float HeightFieldCaster::HeightFieldCaster_QCastLen()
 {
-    return f;
+    return fCastLen;
 }
 }   // namespace ns_HeightFieldCaster_QCastLen
 
@@ -5655,19 +5655,19 @@ private:
     ReadAccessGuard& operator=(const ReadAccessGuard&);
 };
 
-struct LocalHknpWorld {
+struct hknpWorld {
     char pad000[0x20];
-    hknpBody* bodies;
+    hknpBody* m_bodyManager_m_bodies_m_data;
     char pad028[0x690 - 0x28];
     mutable hknpThreadSafetyCheck safetyCheck;
 
     const hknpBody& hknpWorld_getBody(hknpBodyId bodyId) const;
 };
 
-const hknpBody& LocalHknpWorld::hknpWorld_getBody(hknpBodyId bodyId) const
+const hknpBody& hknpWorld::hknpWorld_getBody(hknpBodyId bodyId) const
 {
     ReadAccessGuard guard(safetyCheck);
-    return bodies[bodyId.value];
+    return m_bodyManager_m_bodies_m_data[bodyId.value];
 }
 }   // namespace ns_hknpWorld_getBody
 
@@ -6179,16 +6179,16 @@ void * Object20::hknpAllHitsCollector_getHits()
 
 // @f4 0x140068f30
 namespace ns_hknpFlippedGetClosestPointsQueryCollector_getHits {
-struct Object;
-struct Object2;
+struct hknpFlippedGetClosestPointsQueryCollector;
+struct hknpCollisionQueryCollector;
 
-struct Object
+struct hknpFlippedGetClosestPointsQueryCollector
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    hknpCollisionQueryCollector* m_childCollector; // +0x20
 };
 
-struct Object2
+struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
@@ -6200,9 +6200,9 @@ struct Object2
 };
 
 
-void hknpFlippedGetClosestPointsQueryCollector_getHits(Object* apArg1)
+void hknpFlippedGetClosestPointsQueryCollector_getHits(hknpFlippedGetClosestPointsQueryCollector* apArg1)
 {
-    apArg1->m20->vf6();
+    apArg1->m_childCollector->vf6();
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_getHits
 
@@ -6240,16 +6240,16 @@ Object2* hkFreeListArray_Iterator_getIndex(Object* apArg1, Object2* apArg2)
 
 // @f4 0x140068f60
 namespace ns_hkVector4f_getInt24W {
-struct Object;
+struct hkVector4f;
 
-struct Object
+struct hkVector4f
 {
     uint8_t pad0[0xc];
     int mc; // +0xc
 };
 
 
-int hkVector4f_getInt24W(Object* apArg1)
+int hkVector4f_getInt24W(hkVector4f* apArg1)
 {
     return apArg1->mc & 0xc0ffffff;
 }
@@ -6291,16 +6291,16 @@ int hknpAllHitsCollector::getNumHits() const
 
 // @f4 0x140068f90
 namespace ns_hknpFlippedGetClosestPointsQueryCollector_getNumHits {
-struct Object;
-struct Object2;
+struct hknpFlippedGetClosestPointsQueryCollector;
+struct hknpCollisionQueryCollector;
 
-struct Object
+struct hknpFlippedGetClosestPointsQueryCollector
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    hknpCollisionQueryCollector* m_childCollector; // +0x20
 };
 
-struct Object2
+struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
@@ -6311,9 +6311,9 @@ struct Object2
 };
 
 
-void hknpFlippedGetClosestPointsQueryCollector_getNumHits(Object* apArg1)
+void hknpFlippedGetClosestPointsQueryCollector_getNumHits(hknpFlippedGetClosestPointsQueryCollector* apArg1)
 {
-    apArg1->m20->vf5();
+    apArg1->m_childCollector->vf5();
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_getNumHits
 
@@ -6410,16 +6410,16 @@ hknpShape::ScaleMode hknpShapeInstance::getScaleMode() const
 
 // @f4 0x140068ff0
 namespace ns_hknpShapeInstance_getShape {
-struct Obj
+struct hknpShapeInstance
 {
     char pad[80];
-    void* f;
+    void* m_shape;
     void* hknpShapeInstance_getShape();
 };
 
-void* Obj::hknpShapeInstance_getShape()
+void* hknpShapeInstance::hknpShapeInstance_getShape()
 {
-    return f;
+    return m_shape;
 }
 }   // namespace ns_hknpShapeInstance_getShape
 
@@ -6472,7 +6472,7 @@ struct Iterator
 };
 
 // hknpCompoundShape
-struct LocalHknpCompoundShape
+struct hknpCompoundShape
 {
     char pad00[0x60];
     LocalHkFreeListArray m_instances;
@@ -6481,7 +6481,7 @@ struct LocalHknpCompoundShape
     Iterator& hknpCompoundShape_getShapeInstanceIterator(Iterator& it) const;
 };
 
-Iterator& LocalHknpCompoundShape::hknpCompoundShape_getShapeInstanceIterator(Iterator& it) const
+Iterator& hknpCompoundShape::hknpCompoundShape_getShapeInstanceIterator(Iterator& it) const
 {
     it.init(m_instances);
     return it;
@@ -6691,16 +6691,16 @@ bool hknpAllHitsCollector::hasHit() const
 
 // @f4 0x140069100
 namespace ns_hknpFlippedGetClosestPointsQueryCollector_hasHit {
-struct Object;
-struct Object2;
+struct hknpFlippedGetClosestPointsQueryCollector;
+struct hknpCollisionQueryCollector;
 
-struct Object
+struct hknpFlippedGetClosestPointsQueryCollector
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    hknpCollisionQueryCollector* m_childCollector; // +0x20
 };
 
-struct Object2
+struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
@@ -6710,9 +6710,9 @@ struct Object2
 };
 
 
-void hknpFlippedGetClosestPointsQueryCollector_hasHit(Object* apArg1)
+void hknpFlippedGetClosestPointsQueryCollector_hasHit(hknpFlippedGetClosestPointsQueryCollector* apArg1)
 {
-    apArg1->m20->vf4();
+    apArg1->m_childCollector->vf4();
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_hasHit
 
@@ -6747,16 +6747,16 @@ void hknpAllHitsCollector::reset() {
 
 // @f4 0x140069640
 namespace ns_hknpFlippedGetClosestPointsQueryCollector_reset {
-struct Object;
-struct Object2;
+struct hknpFlippedGetClosestPointsQueryCollector;
+struct hknpCollisionQueryCollector;
 
-struct Object
+struct hknpFlippedGetClosestPointsQueryCollector
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    hknpCollisionQueryCollector* m_childCollector; // +0x20
 };
 
-struct Object2
+struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
@@ -6764,9 +6764,9 @@ struct Object2
 };
 
 
-void hknpFlippedGetClosestPointsQueryCollector_reset(Object* apArg1)
+void hknpFlippedGetClosestPointsQueryCollector_reset(hknpFlippedGetClosestPointsQueryCollector* apArg1)
 {
-    apArg1->m20->vf2();
+    apArg1->m_childCollector->vf2();
 }
 }   // namespace ns_hknpFlippedGetClosestPointsQueryCollector_reset
 

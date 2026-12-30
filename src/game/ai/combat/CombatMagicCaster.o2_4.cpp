@@ -7388,13 +7388,13 @@ namespace ns_CombatMagicEffectDataManager_GetEffectData {
 struct Member {
     uint64_t value;
 };
-struct Owner {
+struct CombatMagicEffectDataManager {
     uint8_t pad00[0x10];
     Member member;   // 0x10
 };
 void BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(Member* member, void* const* item);
 
-void CombatMagicEffectDataManager_GetEffectData(Owner* owner, void* item)
+void CombatMagicEffectDataManager_GetEffectData(CombatMagicEffectDataManager* owner, void* item)
 {
     BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(&owner->member, &item);
 }

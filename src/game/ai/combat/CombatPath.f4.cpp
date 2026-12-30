@@ -5255,11 +5255,11 @@ struct RecordState {
     uint64_t flags;
 };
 
-struct OutputBuffer;
+struct BGSSaveGameBuffer;
 
 // src: reasoned name, record containing identifier/value pairs.
-struct ValueRecord {
-    void CombatPathDestinationRefs_SaveGame(OutputBuffer* output);
+struct CombatPathDestinationRefs {
+    void CombatPathDestinationRefs_SaveGame(BGSSaveGameBuffer* output);
     RecordState state;
     BSTArrayHeapAllocator values;
     BSTArrayBase valueCount;
@@ -5281,8 +5281,8 @@ struct ResolvedValue {
     ReferenceState reference;
 };
 
-struct OutputBuffer;
-extern void BGSSaveGameBuffer_ExpandBuffer(OutputBuffer* output, uint32_t size);
+struct BGSSaveGameBuffer;
+extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* output, uint32_t size);
 
 // src: reasoned name, scoped ownership of a resolved value.
 struct ValueOwner {
@@ -5299,33 +5299,33 @@ struct ValueOwner {
 };
 
 // src: reasoned name, growable serialization buffer.
-struct OutputBuffer {
+struct BGSSaveGameBuffer {
     void* type;
     unsigned char* data;
-    uint32_t capacity;
+    uint32_t iBufferSize;
     uint32_t size;
 
     // src: reasoned name, appends a floating-point value.
     void WriteFloat(float value)
     {
         uint32_t newSize = size + sizeof(value);
-        if (newSize > capacity)
+        if (newSize > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(this, newSize);
         *reinterpret_cast<float*>(data + size) = value;
         size = newSize;
     }
 };
 
-extern void CombatPathDestinationRef_SaveGame(ValueRecord* record, OutputBuffer* output);
-extern void BGSSaveGameBuffer_SaveVariableSizedValue(OutputBuffer* output, uint32_t count);
+extern void CombatPathDestinationRef_SaveGame(CombatPathDestinationRefs* record, BGSSaveGameBuffer* output);
+extern void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* output, uint32_t count);
 extern void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t* identifier, ResolvedValue** result);
-extern void BGSSaveGameBuffer_SaveFormID_TESForm(OutputBuffer* output, ResolvedValue* value, uint32_t flags);
-extern void BGSSaveGameBuffer_ExpandBuffer(OutputBuffer* output, uint32_t size);
+extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* output, ResolvedValue* value, uint32_t flags);
+extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* output, uint32_t size);
 
 // src: reasoned name, writes the record's resolved values and weights.
-void ValueRecord::CombatPathDestinationRefs_SaveGame(OutputBuffer* output)
+void CombatPathDestinationRefs::CombatPathDestinationRefs_SaveGame(BGSSaveGameBuffer* output)
 {
-    ValueRecord* record = this;
+    CombatPathDestinationRefs* record = this;
     CombatPathDestinationRef_SaveGame(record, output);
     BSTArrayHeapAllocator* values = &record->values;
     uint32_t count = values ? record->valueCount.size : 0;
@@ -6023,35 +6023,35 @@ bool CombatEventSource_IsRegistered_CombatPathStateChangeEvent(LockedHashTable* 
 // @f4 0x1411e1d30
 namespace ns_CombatPathRequest_CombatPathingRequestAdapter_LoadGame {
 
-struct RefCounted;
+struct CombatPathingRequest;
 
 struct RefCountedVtable
 {
-    void* (*destroy)(RefCounted* object, uint32_t flags);
+    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
 };
 
-struct RefCounted
+struct CombatPathingRequest
 {
     const RefCountedVtable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
 };
 
 struct RefPtr
 {
-    RefCounted* object;
+    CombatPathingRequest* object;
 
     RefPtr() : object(0) {}
     RefPtr(const RefPtr& other) : object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     RefPtr& operator=(const RefPtr& other)
     {
         RefPtr copy(other);
-        RefCounted* previous = object;
+        CombatPathingRequest* previous = object;
         if (previous != copy.object) {
             object = copy.object;
             copy.object = previous;
@@ -6060,9 +6060,9 @@ struct RefPtr
     }
     ~RefPtr() { Release(object); }
 
-    static void Release(RefCounted* target)
+    static void Release(CombatPathingRequest* target)
     {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->refCount)) == 0) {
+        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
             target->vtable->destroy(target, 1);
         }
     }
@@ -6106,35 +6106,35 @@ void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(RefPtr* destination)
 // @f4 0x1411e1dd0
 namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame {
 
-struct RefCounted;
+struct CombatPathingRequest;
 
 struct RefCountedVtable
 {
-    void* (*destroy)(RefCounted* object, uint32_t flags);
+    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
 };
 
-struct RefCounted
+struct CombatPathingRequest
 {
     const RefCountedVtable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
 };
 
 struct RefPtr
 {
-    RefCounted* object;
+    CombatPathingRequest* object;
 
     RefPtr() : object(0) {}
     RefPtr(const RefPtr& other) : object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     RefPtr& operator=(const RefPtr& other)
     {
         RefPtr copy(other);
-        RefCounted* previous = object;
+        CombatPathingRequest* previous = object;
         if (previous != copy.object) {
             object = copy.object;
             copy.object = previous;
@@ -6143,9 +6143,9 @@ struct RefPtr
     }
     ~RefPtr() { Release(object); }
 
-    static void Release(RefCounted* target)
+    static void Release(CombatPathingRequest* target)
     {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->refCount)) == 0) {
+        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
             target->vtable->destroy(target, 1);
         }
     }

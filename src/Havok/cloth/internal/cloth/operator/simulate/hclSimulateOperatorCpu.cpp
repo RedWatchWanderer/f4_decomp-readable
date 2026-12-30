@@ -68,7 +68,7 @@ extern "C" uint8_t HK_flyingcolors_cloth_hclSimulateOperatorCpu;
 
 extern "C" void hclProcessFlyingColors(uint8_t* flag);
 
-struct Item;
+struct hclSimClothInstance;
 
 struct BoolResult {
     ~BoolResult() {}
@@ -82,9 +82,9 @@ struct Info {
     uint16_t size;
 };
 
-struct Inner {
+struct hclCollidable {
     uint8_t unk00[0x88];
-    Info* info;
+    Info* m_shape;
 };
 
 static inline bool isOverLimit(const Info* info)
@@ -92,49 +92,49 @@ static inline bool isOverLimit(const Info* info)
     return info->type == 5 && info->size > 0x20;
 }
 
-struct Element {
+struct hclConstraintSet {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual BoolResult unk28(const Item* item);
+    virtual BoolResult unk28(const hclSimClothInstance* item);
 };
 
-struct Provider {
+struct hclSimClothData {
     uint8_t unk00[0xb8];
-    Element** elements;
-    int32_t elementCount;
+    hclConstraintSet** m_staticConstraintSets_m_data;
+    int32_t m_staticConstraintSets_m_size;
 };
 
-struct Item {
+struct hclSimClothInstance {
     uint8_t unk00[0x10];
-    Provider* provider;
+    hclSimClothData* m_simClothData;
     uint8_t unk18[8];
-    int32_t maxValue;
+    int32_t m_particlePositions_m_size;
     uint8_t unk24[0xac];
-    Inner** groupA;
-    int32_t groupACount;
-    Inner** groupB;
-    int32_t groupBCount;
+    hclCollidable** m_instanceCollidables_m_data;
+    int32_t m_instanceCollidables_m_size;
+    hclCollidable** m_worldCollidables_m_data;
+    int32_t m_worldCollidables_m_size;
 };
 
-struct ClothInstance {
+struct hclClothInstance {
     uint8_t unk00[0x20];
-    Item** items;
+    hclSimClothInstance** m_simClothInstances_m_data;
 };
 
-struct Operator {
-    BoolResult hclSimulateOperator_spuSupported(const ClothInstance* cloth) const;
+struct hclSimulateOperator {
+    BoolResult hclSimulateOperator_spuSupported(const hclClothInstance* cloth) const;
 
     uint8_t unk00[0x20];
-    int32_t clothIndex;
+    int32_t m_simClothIndex;
     uint8_t unk24[0xc];
-    const int32_t* indices;
-    int32_t indexCount;
+    const int32_t* m_constraintExecution_m_data;
+    int32_t m_constraintExecution_m_size;
 };
 
-BoolResult Operator::hclSimulateOperator_spuSupported(const ClothInstance* cloth) const
+BoolResult hclSimulateOperator::hclSimulateOperator_spuSupported(const hclClothInstance* cloth) const
 {
     BoolResult result;
 
@@ -148,39 +148,39 @@ BoolResult Operator::hclSimulateOperator_spuSupported(const ClothInstance* cloth
         }
     }
 
-    Item* item = cloth->items[clothIndex];
-    if (item->maxValue > 0x400)
+    hclSimClothInstance* item = cloth->m_simClothInstances_m_data[m_simClothIndex];
+    if (item->m_particlePositions_m_size > 0x400)
     {
         result.value = 0;
         return result;
     }
 
-    for (int32_t i = 0; i < item->groupACount; ++i)
+    for (int32_t i = 0; i < item->m_instanceCollidables_m_size; ++i)
     {
-        if (isOverLimit(item->groupA[i]->info))
+        if (isOverLimit(item->m_instanceCollidables_m_data[i]->m_shape))
         {
             result.value = 0;
             return result;
         }
     }
 
-    for (int32_t i = 0; i < item->groupBCount; ++i)
+    for (int32_t i = 0; i < item->m_worldCollidables_m_size; ++i)
     {
-        if (isOverLimit(item->groupB[i]->info))
+        if (isOverLimit(item->m_worldCollidables_m_data[i]->m_shape))
         {
             result.value = 0;
             return result;
         }
     }
 
-    if (indexCount > 0)
+    if (m_constraintExecution_m_size > 0)
     {
-        for (int32_t i = 0; i < indexCount; ++i)
+        for (int32_t i = 0; i < m_constraintExecution_m_size; ++i)
         {
-            int32_t index = indices[i];
+            int32_t index = m_constraintExecution_m_data[i];
             if (index < 0)
                 continue;
-            Element* element = item->provider->elements[index];
+            hclConstraintSet* element = item->m_simClothData->m_staticConstraintSets_m_data[index];
             if (element->unk28(item).value == 0)
             {
                 result.value = 0;
@@ -190,9 +190,9 @@ BoolResult Operator::hclSimulateOperator_spuSupported(const ClothInstance* cloth
     }
     else
     {
-        for (int32_t i = 0; i < item->provider->elementCount; ++i)
+        for (int32_t i = 0; i < item->m_simClothData->m_staticConstraintSets_m_size; ++i)
         {
-            Element* element = item->provider->elements[i];
+            hclConstraintSet* element = item->m_simClothData->m_staticConstraintSets_m_data[i];
             if (element->unk28(item).value == 0)
             {
                 result.value = 0;
@@ -251,7 +251,7 @@ public:
 	const hclClothData* getClothData() const;
 };
 
-class hclOperatorSubset
+class hclSimulateOperator
 {
 public:
 	void hclSimulateOperator_getBufferUsage(hclBufferUsageTracker& a_tracker);
@@ -262,7 +262,7 @@ public:
 	hkArray<int32_t> m_operatorIndices;   // 30
 };
 
-void hclOperatorSubset::hclSimulateOperator_getBufferUsage(hclBufferUsageTracker& a_tracker)
+void hclSimulateOperator::hclSimulateOperator_getBufferUsage(hclBufferUsageTracker& a_tracker)
 {
 	int32_t simIndex = m_simClothIndex;
 	const hclSimClothData* simCloth = a_tracker.getClothData()->m_simClothDatas.m_data[simIndex];
@@ -281,10 +281,10 @@ void hclOperatorSubset::hclSimulateOperator_getBufferUsage(hclBufferUsageTracker
 
 // @f4 0x141ebd790
 namespace ns_hclSimulateOperator_getTransformSetUsage {
-class Element
+class hclConstraintSet
 {
 public:
-    virtual ~Element();
+    virtual ~hclConstraintSet();
     virtual void Func01();
     virtual void Func02();
     virtual void Func03();
@@ -295,112 +295,112 @@ public:
     virtual void Apply(void* target);
 };
 
-struct Entry
+struct hclSimClothData
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint32_t unk28;
+    uint32_t m_simulationInfo_m_subSteps;
     uint16_t unk2C;
-    bool hasExtra;
+    bool m_simulationInfo_m_transferMotionEnabled;
     uint8_t unk2F;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_name;
+    uint64_t m_particleDatas_m_data;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_fixedParticles_m_data;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_triangleIndices_m_data;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t m_triangleFlips_m_data;
     uint64_t unk70;
     uint64_t unk78;
-    int32_t extraKey;
+    int32_t m_collidableTransformMap_m_transformSetIndex;
     uint32_t unk84;
-    int32_t* extraValues;
-    int32_t extraCount;
+    int32_t* m_collidableTransformMap_m_transformIndices_m_data;
+    int32_t m_collidableTransformMap_m_transformIndices_m_size;
     uint32_t unk94;
-    uint64_t unk98;
+    uint64_t m_collidableTransformMap_m_offsets_m_data;
     uint64_t unkA0;
-    uint64_t unkA8;
+    uint64_t m_perInstanceCollidables_m_data;
     uint64_t unkB0;
-    Element** elements;
-    int32_t elementCount;
-    uint32_t unkC4;
-    uint64_t unkC8;
+    hclConstraintSet** m_staticConstraintSets_m_data;
+    int32_t m_staticConstraintSets_m_size;
+    uint32_t m_staticConstraintSets_m_capacityAndFlags;
+    uint64_t m_antiPinchConstraintSets_m_data;
     uint64_t unkD0;
-    uint64_t unkD8;
+    uint64_t m_simClothPoses_m_data;
     uint64_t unkE0;
-    uint64_t unkE8;
+    uint64_t m_actions_m_data;
     uint64_t unkF0;
-    uint64_t unkF8;
+    uint64_t m_staticCollisionMasks_m_data;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t m_perParticlePinchDetectionEnabledFlags_m_data;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t m_collidablePinchingDatas_m_data;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
-    int32_t finalKey;
-    int32_t finalValue;
+    int32_t m_transferMotionData_m_transformSetIndex;
+    int32_t m_transferMotionData_m_transformIndex;
 };
 
-struct EntryTable
+struct hclClothData
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    Entry** entries;
+    uint64_t m_name;
+    hclSimClothData** m_simClothDatas_m_data;
 };
 
-struct Selector
+struct hclSimulateOperator
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name;
     uint64_t unk18;
-    int32_t entryIndex;
-    uint32_t unk24;
+    int32_t m_simClothIndex;
+    uint32_t m_subSteps;
     uint64_t unk28;
-    int32_t* indices;
-    int32_t indexCount;
+    int32_t* m_constraintExecution_m_data;
+    int32_t m_constraintExecution_m_size;
 };
 
-EntryTable* hclTransformSetUsageTracker_getClothData(void* target);
+hclClothData* hclTransformSetUsageTracker_getClothData(void* target);
 void hclTransformSetUsageTracker_flagTransformRead(void* target, int32_t key, int32_t value, int32_t flags);
 
-void hclSimulateOperator_getTransformSetUsage(Selector* self, void* target)
+void hclSimulateOperator_getTransformSetUsage(hclSimulateOperator* self, void* target)
 {
-    int32_t entryIndex = self->entryIndex;
-    Entry* entry = hclTransformSetUsageTracker_getClothData(target)->entries[entryIndex];
+    int32_t entryIndex = self->m_simClothIndex;
+    hclSimClothData* entry = hclTransformSetUsageTracker_getClothData(target)->m_simClothDatas_m_data[entryIndex];
     int32_t i;
-    if (self->indexCount > 0)
+    if (self->m_constraintExecution_m_size > 0)
     {
-        for (i = 0; i < self->indexCount; ++i)
+        for (i = 0; i < self->m_constraintExecution_m_size; ++i)
         {
-            int32_t index = self->indices[i];
+            int32_t index = self->m_constraintExecution_m_data[i];
             if (index >= 0)
-                entry->elements[index]->Apply(target);
+                entry->m_staticConstraintSets_m_data[index]->Apply(target);
         }
     }
     else
     {
-        for (i = 0; i < entry->elementCount; ++i)
-            entry->elements[i]->Apply(target);
+        for (i = 0; i < entry->m_staticConstraintSets_m_size; ++i)
+            entry->m_staticConstraintSets_m_data[i]->Apply(target);
     }
 
-    if (entry->extraKey > -1)
+    if (entry->m_collidableTransformMap_m_transformSetIndex > -1)
     {
-        for (i = 0; i < entry->extraCount; ++i)
-            hclTransformSetUsageTracker_flagTransformRead(target, entry->extraKey, entry->extraValues[i], 0);
+        for (i = 0; i < entry->m_collidableTransformMap_m_transformIndices_m_size; ++i)
+            hclTransformSetUsageTracker_flagTransformRead(target, entry->m_collidableTransformMap_m_transformSetIndex, entry->m_collidableTransformMap_m_transformIndices_m_data[i], 0);
     }
 
-    if (entry->hasExtra)
-        hclTransformSetUsageTracker_flagTransformRead(target, entry->finalKey, entry->finalValue, 0);
+    if (entry->m_simulationInfo_m_transferMotionEnabled)
+        hclTransformSetUsageTracker_flagTransformRead(target, entry->m_transferMotionData_m_transformSetIndex, entry->m_transferMotionData_m_transformIndex, 0);
 }
 }   // namespace ns_hclSimulateOperator_getTransformSetUsage
 
@@ -422,27 +422,27 @@ int hclSimulateOperator_prepareStepTempMemory(const hclSimulateOperator*)
 
 // @f4 0x141ebd8f0
 namespace ns_hclSimulateOperator_getOperatorTempMemorySize {
-struct Inner {
+struct hclSimClothData {
     uint8_t unk00[0x10];
     void* unk10;
 };
 
-struct Node {
+struct hclSimClothInstance {
     uint8_t unk00[0x10];
-    Inner* unk10;
+    hclSimClothData* m_simClothData;
 };
 
-struct Container {
+struct hclClothInstance {
     uint8_t unk00[0x20];
-    Node** items;
+    hclSimClothInstance** m_simClothInstances_m_data;
 };
 
-struct Owner {
+struct hclSimulateOperator {
     uint8_t unk00[0x20];
-    int index;
+    int m_simClothIndex;
 };
 
-struct Info {
+struct OverridableSimulationInfo {
     uint8_t unk00[0x1c];
     uint8_t flag;
 };
@@ -453,13 +453,13 @@ struct Dims {
     uint16_t b;
 };
 
-Info* hclSimClothInstance_getSimulationInfo(Node* node);
-bool hclSimClothInstance_isPinchDetectionRequired(Node* node);
+OverridableSimulationInfo* hclSimClothInstance_getSimulationInfo(hclSimClothInstance* node);
+bool hclSimClothInstance_isPinchDetectionRequired(hclSimClothInstance* node);
 
-uint32_t hclSimulateOperator_getOperatorTempMemorySize(Owner* owner, Container* container)
+uint32_t hclSimulateOperator_getOperatorTempMemorySize(hclSimulateOperator* owner, hclClothInstance* container)
 {
-    Node* node = container->items[owner->index];
-    Dims* dims = (Dims*)node->unk10;
+    hclSimClothInstance* node = container->m_simClothInstances_m_data[owner->m_simClothIndex];
+    Dims* dims = (Dims*)node->m_simClothData;
 
     if (hclSimClothInstance_getSimulationInfo(node)->flag != 0 && hclSimClothInstance_isPinchDetectionRequired(node))
     {
@@ -1177,18 +1177,18 @@ struct hkMemoryRouter {
     hkLifoAllocator m_stack;
 };
 
-struct Elem { uint64_t d[4]; };
+struct ParticleInterpolation { uint64_t d[4]; };
 
-Elem* hkAllocateStack_hclSimulateOperator_ParticleInterpolation(int numElems) {
+ParticleInterpolation* hkAllocateStack_hclSimulateOperator_ParticleInterpolation(int numElems) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((numElems * (int)sizeof(ParticleInterpolation)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
-        return (Elem*)cur;
+        return (ParticleInterpolation*)cur;
     }
-    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (ParticleInterpolation*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hclSimulateOperator_ParticleInterpolation
 
@@ -1212,14 +1212,14 @@ struct ScrapHeap {
 void hkLifoAllocator_slowBlockFree(ScrapHeap* heap, void* block, int size);
 
 // An entry of 0x20 bytes.  src: reasoned name
-struct Entry20 {
+struct ParticleInterpolation {
     char data[0x20];
 };
 
 // Frees a block of count entries: pops it off the scrap heap when it is the last block, else hands it back.
-void hkDeallocateStack_hclSimulateOperator_ParticleInterpolation(Entry20* block, int count)
+void hkDeallocateStack_hclSimulateOperator_ParticleInterpolation(ParticleInterpolation* block, int count)
 {
-    int size = (count * (int)sizeof(Entry20) + 0x7f) & ~0x7f;
+    int size = (count * (int)sizeof(ParticleInterpolation) + 0x7f) & ~0x7f;
     ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (size + 0xf) & ~0xf;
     if (size <= heap->limit && (char*)block + aligned == heap->top && heap->base != (char*)block)

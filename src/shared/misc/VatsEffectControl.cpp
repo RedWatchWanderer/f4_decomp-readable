@@ -104,11 +104,11 @@ VatsEffectTarget::VatsEffectTarget(NiAVObject* apObject) : bPartiallyLit(false) 
 
 // @f4 0x1401e7e60
 namespace ns_VatsEffectTarget_dtor {
-struct Element
+struct OcclusionQuery
 {
     virtual void vf0();
     virtual void vf1();
-    long refs;
+    long uiInUse;
 };
 
 struct SmallArray
@@ -129,7 +129,7 @@ struct VatsEffectTarget
     uint8_t table[0x28];
     uint8_t fixedString[0x8];
     uint8_t savedStates[0x18];
-    Element* queries[2];
+    OcclusionQuery* queries[2];
     uint32_t results[2];
     uint8_t partiallyLit;
 };
@@ -144,11 +144,11 @@ void BSGraphics_Renderer_DestroyOcclusionQuery(void*, void*);
 
 void VatsEffectTarget_dtor(VatsEffectTarget* apThis)
 {
-    Element** query = apThis->queries;
+    OcclusionQuery** query = apThis->queries;
     __int64 index = 2;
     do
     {
-        Element* q = *query;
+        OcclusionQuery* q = *query;
         if (q != nullptr)
         {
             BSGraphics_Renderer_DestroyOcclusionQuery(BSGraphics_gRenderer, q);
@@ -178,10 +178,10 @@ void VatsEffectTarget_dtor(VatsEffectTarget* apThis)
             uint64_t n = count;
             do
             {
-                Element* e = (Element*)*p;
+                OcclusionQuery* e = (OcclusionQuery*)*p;
                 if (e != nullptr)
                 {
-                    long refs = _InterlockedDecrement(&e->refs);
+                    long refs = _InterlockedDecrement(&e->uiInUse);
                     if (refs == 0)
                         e->vf1();
                 }
@@ -197,9 +197,9 @@ void VatsEffectTarget_dtor(VatsEffectTarget* apThis)
 
 // @f4 0x1401e7f40
 namespace ns_VatsEffectTarget_AddTargetObject {
-struct Object;
+struct VatsEffectTarget;
 
-struct Object
+struct VatsEffectTarget
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -207,7 +207,7 @@ struct Object
 
 void BSTArray_NiPointer_NiAVObject_BSTSmallArrayHeapAllocator_32_Add(void*);
 
-void VatsEffectTarget_AddTargetObject(Object* apArg1)
+void VatsEffectTarget_AddTargetObject(VatsEffectTarget* apArg1)
 {
     BSTArray_NiPointer_NiAVObject_BSTSmallArrayHeapAllocator_32_Add(&apArg1->m8);
 }
@@ -219,14 +219,14 @@ struct SlotPool;
 extern char BSGraphics_gRenderer;
 void* BSGraphics_Renderer_CreateOcclusionQuery(void* table);
 
-struct SlotOwner {
+struct VatsEffectTarget {
     char pad[0x88];
     void* handles[2];
     int indices[2];
     void VatsEffectTarget_CreateOcclusionQueries();
 };
 
-void SlotOwner::VatsEffectTarget_CreateOcclusionQueries()
+void VatsEffectTarget::VatsEffectTarget_CreateOcclusionQueries()
 {
     for (int i = 0; i < 2; i++) {
         handles[i] = BSGraphics_Renderer_CreateOcclusionQuery(&BSGraphics_gRenderer);
@@ -242,14 +242,14 @@ extern uint8_t BSGraphics_gRenderer;
 uint32_t BSGraphics_Renderer_GetOcclusionQueryResults(void* manager, void* object, int a3, int a4);
 void BSGraphics_Renderer_DestroyOcclusionQuery(void* manager, void* object);
 
-struct Entry
+struct VatsEffectTarget
 {
     uint8_t unk00[0x88];
     void* objects[2];
     uint32_t results[2];
 };
 
-void VatsEffectTarget_RetrieveOcclusionResults(Entry* entry)
+void VatsEffectTarget_RetrieveOcclusionResults(VatsEffectTarget* entry)
 {
     void** objectSlot = entry->objects;
     uint32_t* resultSlot = entry->results;
@@ -680,28 +680,28 @@ uint64_t VatsEffectControl_FindAvailableParts(uint64_t auiParts_out, uint64_t ap
 
 // @f4 0x1401e87b0
 namespace ns_VatsEffectControl_SetCustomCamera {
-struct RefObject
+struct NiCamera
 {
     virtual void Unk00();
     virtual void Release();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-extern RefObject* spCustomCamera;
+extern NiCamera* spCustomCamera;
 
-void VatsEffectControl_SetCustomCamera(RefObject* object)
+void VatsEffectControl_SetCustomCamera(NiCamera* object)
 {
-    RefObject* previous = spCustomCamera;
+    NiCamera* previous = spCustomCamera;
     if (previous == object)
         return;
 
     if (object != 0)
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(&object->m_uiRefCount);
 
     spCustomCamera = object;
 
-    if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+    if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
         previous->Release();
 }
 }   // namespace ns_VatsEffectControl_SetCustomCamera
@@ -1097,28 +1097,28 @@ struct Entry
 
 void BSGeometrySegmentFlagData_ApplyTo(void* extra, Item* item);
 
-struct Owner
+struct VatsEffectTarget
 {
     char pad00[0x70];
-    Entry* entries;   // 0x70
+    Entry* SavedSegmentStates_pBuffer;   // 0x70
     char pad78[8];
-    uint32_t size;              // 0x80
+    uint32_t SavedSegmentStates_iSize;              // 0x80
     char pad84[0x20 - 4];
-    bool update;                // 0xa0
+    bool bPartiallyLit;                // 0xa0
 
-    inline Entry* begin() { return size == 0 ? 0 : entries; }
-    inline Entry* end() { return size == 0 ? 0 : entries + size; }
+    inline Entry* begin() { return SavedSegmentStates_iSize == 0 ? 0 : SavedSegmentStates_pBuffer; }
+    inline Entry* end() { return SavedSegmentStates_iSize == 0 ? 0 : SavedSegmentStates_pBuffer + SavedSegmentStates_iSize; }
     uint32_t VatsEffectControl_RestoreOriginalSegments();
 };
 
-uint32_t Owner::VatsEffectControl_RestoreOriginalSegments()
+uint32_t VatsEffectTarget::VatsEffectControl_RestoreOriginalSegments()
 {
     uint32_t total = 0;
     Entry* it = begin();
     Entry* last = end();
     for (; it != last; ++it)
     {
-        if (update)
+        if (bPartiallyLit)
             BSGeometrySegmentFlagData_ApplyTo(it->extra, it->item);
         Item* item = it->item;
         uint32_t n;
@@ -1319,7 +1319,7 @@ struct SceneNode;
 struct SceneOperation;
 struct SceneOperationContext;
 
-struct SceneObject {
+struct NiAVObject {
     virtual void DeleteThis();
     virtual void Dispose();
     virtual const ObjectType* GetType() const;
@@ -1327,18 +1327,18 @@ struct SceneObject {
     virtual SceneNode* AsNode();
 };
 
-struct SceneNode : SceneObject {
+struct SceneNode : NiAVObject {
     unsigned char nodeState[0x120];
-    SceneObject** children;
+    NiAVObject** children;
     uint16_t childCapacity;
     uint16_t childSlots;
 };
 
 extern const ObjectType BGSDecalNode_ms_RTTI;
-void BSShaderUtil_AccumulateScene(SceneOperation* operation, SceneObject* object,
+void BSShaderUtil_AccumulateScene(SceneOperation* operation, NiAVObject* object,
     SceneOperationContext* context, bool includeChildren);
 
-void AccumulateSceneWithoutSkinnedDecals(SceneOperation* operation, SceneObject* object, SceneOperationContext* context)
+void AccumulateSceneWithoutSkinnedDecals(SceneOperation* operation, NiAVObject* object, SceneOperationContext* context)
 {
     if (!object)
         return;
@@ -1353,10 +1353,10 @@ void AccumulateSceneWithoutSkinnedDecals(SceneOperation* operation, SceneObject*
             size_t remaining = childSlots;
             do
             {
-                object = *reinterpret_cast<SceneObject**>(reinterpret_cast<unsigned char*>(node->children) + index);
+                object = *reinterpret_cast<NiAVObject**>(reinterpret_cast<unsigned char*>(node->children) + index);
                 if (!object || object->GetType() != &BGSDecalNode_ms_RTTI)
                     BSShaderUtil_AccumulateScene(operation, object, context, false);
-                index += sizeof(SceneObject*);
+                index += sizeof(NiAVObject*);
             } while (--remaining);
         }
     }
@@ -1663,27 +1663,27 @@ uint32_t GetMaxSubSegmentCount_NiAVObject(void* owner, uint32_t arg)
 
 // @f4 0x1401ea0e0
 namespace ns_VatsEffectControl_lambda_9371c7c0_operator_call {
-struct ShapeKeyTable
+struct BSGeometrySegmentData
 {
     void* vtable;
     void* shape;
-    const void* keyRemap;
-    const void* entries;
-    const void* materialData;
-    uint32_t materialCount;
-    uint32_t keyCount;
-    uint32_t entryCapacity;
-    uint32_t keyMask;
-    uint32_t defaultKey;
-    uint8_t bitsPerKey;
-    bool singleKey;
+    const void* spSharedData;
+    const void* pSegments;
+    const void* pSegmentDrawData;
+    uint32_t uiNumDraws;
+    uint32_t uiNumSegments;
+    uint32_t uiTotalNumSegments;
+    uint32_t uiTotalNumPrimitives;
+    uint32_t uiSegToZeroMap;
+    uint8_t bSegmentsChanged;
+    bool bIgnoreSegments;
 };
 
 struct Shape;
 struct ShapeVtable
 {
     void (*baseMethods[59])();
-    const ShapeKeyTable* (*getShapeKeyTable)(const Shape* shape);
+    const BSGeometrySegmentData* (*getShapeKeyTable)(const Shape* shape);
 };
 
 struct Shape
@@ -1697,16 +1697,16 @@ struct ShapeKeyVisitor
     uint32_t* largestEntry;
 };
 
-uint32_t BSGeometrySegmentData_GetSubSegmentCount(const ShapeKeyTable* table, uint32_t index);
+uint32_t BSGeometrySegmentData_GetSubSegmentCount(const BSGeometrySegmentData* table, uint32_t index);
 
 uint32_t VatsEffectControl_lambda_9371c7c0_operator_call(const ShapeKeyVisitor* visitor, const Shape* shape)
 {
     if (shape)
     {
-        const ShapeKeyTable* table = shape->vtable->getShapeKeyTable(shape);
+        const BSGeometrySegmentData* table = shape->vtable->getShapeKeyTable(shape);
         if (table)
         {
-            const uint32_t keyCount = table->singleKey ? 1 : table->keyCount;
+            const uint32_t keyCount = table->bIgnoreSegments ? 1 : table->uiNumSegments;
             const uint32_t index = *visitor->keyIndex;
             if (index < keyCount)
             {
@@ -2404,19 +2404,19 @@ uint32_t VatsEffectControl_lambda_eeee9c5c_operator_call(void* visitor, SceneObj
 // @f4 0x1401eaf00
 namespace ns_BSTArray_Add_BSGeometrySegmentData {
 // A reference-counted object the array keeps pointers to.
-struct ReferencedObject {
+struct BSGeometrySegmentData {
     void* dispatch;
-    long referenceCount;
+    long m_uiRefCount;
 };
 
 // The array's element: keeps its object alive for as long as it is stored.
 struct ObjectPointer {
-    ReferencedObject* object;
+    BSGeometrySegmentData* object;
 
-    explicit ObjectPointer(ReferencedObject* value) : object(value)
+    explicit ObjectPointer(BSGeometrySegmentData* value) : object(value)
     {
         if (value)
-            _InterlockedIncrement(&value->referenceCount);
+            _InterlockedIncrement(&value->m_uiRefCount);
     }
 };
 
@@ -2437,7 +2437,7 @@ struct ObjectPointerArray {
 };
 
 // Appends an object pointer, growing the block when needed; returns its index, or -1.
-uint32_t BSTArray_Add_BSGeometrySegmentData(ObjectPointerArray* array, ReferencedObject* object)
+uint32_t BSTArray_Add_BSGeometrySegmentData(ObjectPointerArray* array, BSGeometrySegmentData* object)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array->allocator);
     uint32_t index = array->base.AddUninitialized(allocator, array->allocator.capacity,
@@ -2741,19 +2741,19 @@ struct SegmentState {
     BSGeometrySegmentFlagData Flags;
 };
 
-struct Target {
+struct VatsEffectTarget {
     uint8_t unk00[0xa0];
-    bool bApplyFlags;
+    bool bPartiallyLit;
 };
 
 // Applies the segment flags when asked and counts the triangles (a single-segment entry counts once).
 struct CountSegments {
-    Target* pTarget;
+    VatsEffectTarget* pTarget;
     uint32_t* puiCount;
 
     void operator()(SegmentState& arState) const
     {
-        if (pTarget->bApplyFlags)
+        if (pTarget->bPartiallyLit)
             arState.Flags.ApplyTo(*arState.pData);
         BSGeometrySegmentData* pData = arState.pData;
         *puiCount += (pData->bSingle && pData->uiSubSegments > 0) ? 1 : pData->uiTriangles;
@@ -3283,7 +3283,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -3298,7 +3298,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -3307,7 +3307,7 @@ struct Node {
 int VatsEffectControl_lambda_ae99e279_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -3318,7 +3318,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(child, visitor);
             }
         }
@@ -3333,7 +3333,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -3348,7 +3348,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -3357,7 +3357,7 @@ struct Node {
 int VatsEffectControl_lambda_9371c7c0_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -3368,7 +3368,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0(child, visitor);
             }
         }
@@ -3522,31 +3522,31 @@ extern "C" char BSTScatterTableKernel_deadbeef_uint_BSFixedString[];
 extern "C" void* BSFixedString_ctor(void* result);
 extern "C" void BSGeometrySegmentFlagData_operator_assign(void* self, const void* other);
 
-struct HandlerSettings
+struct BSFixedString
 {
     uint8_t m_auPad00[0x40];
 };
 
-struct Handler
+struct BSGeometrySegmentFlagData
 {
     uint8_t m_auPad00[0x0c];
-    int32_t m_i0c;                 // 0x0c
-    int32_t m_i10;                 // 0x10
-    int32_t m_i14;                 // 0x14
-    void* m_p18;                   // 0x18
+    int32_t SegmentDeltas_uiSize;                 // 0x0c
+    int32_t SegmentDeltas_uiFree;                 // 0x10
+    int32_t SegmentDeltas_uiLastFree;                 // 0x14
+    void* SegmentDeltas_pTerminator;                   // 0x18
     uint8_t m_auPad20[0x08];
-    void* m_p28;                   // 0x28
-    HandlerSettings m_settings;    // 0x30
+    void* SegmentDeltas_pTable;                   // 0x28
+    BSFixedString BaseBoneName;    // 0x30
 };
 
-Handler* BSGeometrySegmentFlagData_ctor(Handler* self, const Handler* other)
+BSGeometrySegmentFlagData* BSGeometrySegmentFlagData_ctor(BSGeometrySegmentFlagData* self, const BSGeometrySegmentFlagData* other)
 {
-    self->m_i0c = 0;
-    self->m_i10 = 0;
-    self->m_i14 = 0;
-    self->m_p18 = BSTScatterTableKernel_deadbeef_uint_BSFixedString;
-    self->m_p28 = 0;
-    BSFixedString_ctor(&self->m_settings);
+    self->SegmentDeltas_uiSize = 0;
+    self->SegmentDeltas_uiFree = 0;
+    self->SegmentDeltas_uiLastFree = 0;
+    self->SegmentDeltas_pTerminator = BSTScatterTableKernel_deadbeef_uint_BSFixedString;
+    self->SegmentDeltas_pTable = 0;
+    BSFixedString_ctor(&self->BaseBoneName);
     BSGeometrySegmentFlagData_operator_assign(self, other);
     return self;
 }
@@ -4075,20 +4075,20 @@ extern char MemoryManager_Instance_cbuffer;
 
 extern "C" long _InterlockedDecrement(volatile long* value);
 
-struct RefCounted {
-    long refCount;
+struct VatsEffectTarget {
+    long uiRefCount;
 };
 
 struct ManagedPointer {
-    RefCounted* object;
+    VatsEffectTarget* object;
 
     ManagedPointer* BSTSmartPointer_scalar_deleting_dtor_VatsEffectTarget(unsigned int flags);
 };
 
 ManagedPointer* ManagedPointer::BSTSmartPointer_scalar_deleting_dtor_VatsEffectTarget(unsigned int flags) {
-    RefCounted* object = this->object;
+    VatsEffectTarget* object = this->object;
     if (object) {
-        if (_InterlockedDecrement(&object->refCount) == 0) {
+        if (_InterlockedDecrement(&object->uiRefCount) == 0) {
             VatsEffectTarget_dtor(object);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4143,23 +4143,23 @@ NiRefObject** NiPointer_BSGeometrySegmentData_scalar_deleting_dtor(NiRefObject**
 
 // @f4 0x1401ec960
 namespace ns_VatsEffectTarget_GeometrySegmentState_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct GeometrySegmentState;
+struct BSGeometrySegmentData;
 
-struct Object
+struct GeometrySegmentState
 {
-    Object2* m0; // +0x0
+    BSGeometrySegmentData* m0; // +0x0
     uint8_t pad8[0x8];
     unsigned char m10; // +0x10
     uint8_t pad11[0x27];
     unsigned char m38; // +0x38
 };
 
-struct Object2
+struct BSGeometrySegmentData
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -4170,14 +4170,14 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 
-void* VatsEffectTarget_GeometrySegmentState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* VatsEffectTarget_GeometrySegmentState_scalar_deleting_dtor(GeometrySegmentState* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->m38, apArg2);
     BSTScatterTableBase_dtor_uint_BSFixedString(&apArg1->m10);
     if (apArg1->m0 != 0)
     {
-        Object2* value3 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        BSGeometrySegmentData* value3 = apArg1->m0;
+        if (_InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount) == 0)
         {
             value3->vf1();
         }
@@ -4941,18 +4941,18 @@ void BSGeometrySegmentFlagData_GetEnabled()
 
 // @f4 0x1401ed300
 namespace ns_VatsEffectTarget_HighlightPart_VatsEffectControl {
-struct Object;
+struct VatsEffectTarget;
 
-struct Member38_Object
+struct BSGeometrySegmentFlagData
 {
 	char data[0x68];
 };
 
-struct Object
+struct VatsEffectTarget
 {
 	char pad00[0x38];
-	Member38_Object k38;
-	unsigned char ua0;
+	BSGeometrySegmentFlagData Parts;
+	unsigned char bPartiallyLit;
 };
 
 extern char BSGeometrySegmentFlagData_SegmentBoneDisabledC[];
@@ -4960,15 +4960,15 @@ extern char BSGeometrySegmentFlagData_SegmentBoneDefaultC[];
 void BSGeometrySegmentFlagData_SetAllSegmentBoneNames(void*, void*);
 unsigned __int64 BSGeometrySegmentFlagData_SetSegmentBoneName(void*, unsigned int, void*);
 
-void VatsEffectTarget_HighlightPart_VatsEffectControl(Object* apThis, unsigned int auiArg1, unsigned int auiArg2)
+void VatsEffectTarget_HighlightPart_VatsEffectControl(VatsEffectTarget* apThis, unsigned int auiArg1, unsigned int auiArg2)
 {
-	if (!apThis->ua0)
+	if (!apThis->bPartiallyLit)
 	{
-	BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&apThis->k38, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
+	BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&apThis->Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 	}
-	unsigned __int64 setSegmentBoneName = BSGeometrySegmentFlagData_SetSegmentBoneName(&apThis->k38, (((unsigned char)((unsigned int)auiArg1) << 8) | (unsigned char)((unsigned int)auiArg2)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
+	unsigned __int64 setSegmentBoneName = BSGeometrySegmentFlagData_SetSegmentBoneName(&apThis->Parts, (((unsigned char)((unsigned int)auiArg1) << 8) | (unsigned char)((unsigned int)auiArg2)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
 	unsigned __int64 v0 = setSegmentBoneName;
-	apThis->ua0 = 1;
+	apThis->bPartiallyLit = 1;
 }
 }   // namespace ns_VatsEffectTarget_HighlightPart_VatsEffectControl
 
@@ -5036,20 +5036,20 @@ unsigned int BSTSmallArrayHeapAllocator_32_QAllocSize(const unsigned int* value)
 
 // @f4 0x1401ed410
 namespace ns_BSShaderAccumulator_QBatchRenderer {
-struct Obj { char m_pad[1]; };
-Obj* BSShaderAccumulator_QBatchRenderer(Obj* self) { return (Obj*)(self + 0xc8); }
+struct BSShaderAccumulator { char m_pad[1]; };
+BSShaderAccumulator* BSShaderAccumulator_QBatchRenderer(BSShaderAccumulator* self) { return (BSShaderAccumulator*)(self + 0xc8); }
 }   // namespace ns_BSShaderAccumulator_QBatchRenderer
 
 // @f4 0x1401ed420
 namespace ns_OldScreenEffectControl_QBrightness {
 // OldScreenEffectControl_QBrightness: float getter at offset 0xc.
 // src: reasoned â€” movss getter shape.
-struct Self {
-    void* f00;
-    int f08;
-    float value;
+struct OldScreenEffectControl {
+    void* UVOffset;
+    int fBurstAmount;
+    float fBrightness;
 };
-float OldScreenEffectControl_QBrightness(Self* self) { return self->value; }
+float OldScreenEffectControl_QBrightness(OldScreenEffectControl* self) { return self->fBrightness; }
 }   // namespace ns_OldScreenEffectControl_QBrightness
 
 // @f4 0x1401ed430
@@ -5075,19 +5075,19 @@ void* Cls::BSTSmallArrayHeapAllocator_32_QBuffer()
 namespace ns_OldScreenEffectControl_QBurstAmount {
 // OldScreenEffectControl_QBurstAmount: float getter at offset 8.
 // src: reasoned â€” movss getter shape.
-struct Self {
-    void* f00;
-    float value;
+struct OldScreenEffectControl {
+    void* UVOffset;
+    float fBurstAmount;
 };
-float OldScreenEffectControl_QBurstAmount(Self* self) { return self->value; }
+float OldScreenEffectControl_QBurstAmount(OldScreenEffectControl* self) { return self->fBurstAmount; }
 }   // namespace ns_OldScreenEffectControl_QBurstAmount
 
 // @f4 0x1401ed460
 namespace ns_VatsEffectTarget_QEnabledParts {
-struct UnkObject {
+struct VatsEffectTarget {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Objects_ExtendedBuffer_Core_Buffer;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -5095,21 +5095,21 @@ struct UnkObject {
     uint8_t unk38;
 };
 
-void* VatsEffectTarget_QEnabledParts(UnkObject* self) {
+void* VatsEffectTarget_QEnabledParts(VatsEffectTarget* self) {
     return &self->unk38;
 }
 }   // namespace ns_VatsEffectTarget_QEnabledParts
 
 // @f4 0x1401ed470
 namespace ns_VatsEffectTarget_QHasOcclusionQueries {
-struct Object
+struct VatsEffectTarget
 {
     uint8_t unknown000[0x88];
     uint64_t unknown088;
     uint64_t unknown090;
 };
 
-bool VatsEffectTarget_QHasOcclusionQueries(Object* object)
+bool VatsEffectTarget_QHasOcclusionQueries(VatsEffectTarget* object)
 {
     if (object->unknown088 == 0 && object->unknown090 == 0)
         return false;
@@ -5143,12 +5143,12 @@ uint32_t BSGeometrySegmentData_QNumDraws(uint64_t self)
 
 // @f4 0x1401ed4d0
 namespace ns_VatsEffectTarget_QObjects {
-struct UnkObject {
+struct VatsEffectTarget {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* VatsEffectTarget_QObjects(UnkObject* self) {
+void* VatsEffectTarget_QObjects(VatsEffectTarget* self) {
     return &self->unk08;
 }
 }   // namespace ns_VatsEffectTarget_QObjects
@@ -5176,19 +5176,19 @@ void VatsEffectTarget_QPartLit(unsigned __int64 auiArg0, unsigned char auiArg1)
 namespace ns_BSTSmartPointerIntrusiveRefCount_VatsEffectTarget_Release {
 class MemoryManager;
 
-struct ReferencedResourceStorage {
+struct VatsEffectTarget {
     volatile long referenceCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void VatsEffectTarget_dtor(ReferencedResourceStorage* resource);
+void VatsEffectTarget_dtor(VatsEffectTarget* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ReferencedResourceStorage* resource)
+void ReleaseReferencedResourceStorage(VatsEffectTarget* resource)
 {
     if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
         VatsEffectTarget_dtor(resource);
@@ -5525,28 +5525,28 @@ void BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountArray::SetAl
 
 // @f4 0x1401eda80
 namespace ns_VatsEffectTarget_UnhighlightAll {
-struct Object;
+struct VatsEffectTarget;
 
-struct Member38_Object
+struct BSGeometrySegmentFlagData
 {
 	char data[0x68];
 };
 
-struct Object
+struct VatsEffectTarget
 {
 	char pad00[0x38];
-	Member38_Object k38;
-	unsigned char ua0;
+	BSGeometrySegmentFlagData Parts;
+	unsigned char bPartiallyLit;
 };
 
 extern char BSGeometrySegmentFlagData_SegmentBoneDisabledC[];
 unsigned __int64 BSGeometrySegmentFlagData_SetAllSegmentBoneNames(void*, void*);
 
-void VatsEffectTarget_UnhighlightAll(Object* apThis)
+void VatsEffectTarget_UnhighlightAll(VatsEffectTarget* apThis)
 {
-	unsigned __int64 setAllSegmentBoneNames = BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&apThis->k38, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
+	unsigned __int64 setAllSegmentBoneNames = BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&apThis->Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 	unsigned __int64 v0 = setAllSegmentBoneNames;
-	apThis->ua0 = 0;
+	apThis->bPartiallyLit = 0;
 }
 }   // namespace ns_VatsEffectTarget_UnhighlightAll
 

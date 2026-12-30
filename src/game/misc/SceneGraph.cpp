@@ -75,10 +75,10 @@ public:
     BGSTerrainManager* GetTerrainManager(bool abCreate);
 };
 
-struct TESSkyState
+struct Sky
 {
     char cPad[0x36c];
-    int iMode;
+    int eMode;
 };
 
 class TES
@@ -88,7 +88,7 @@ public:
     char cPad[0x58];
     TESObjectCELL* pInteriorCell;
     char cPad60[0x38];
-    TESSkyState* pSky;
+    Sky* pSky;
 };
 
 extern TES* tes_2;
@@ -137,7 +137,7 @@ float SceneGraph::GetFarDistance()
             fFar = 353840.0f;
             bNoScale = true;
         }
-        if (tes_2 && tes_2->pInteriorCell && tes_2->pSky->iMode == 1)
+        if (tes_2 && tes_2->pInteriorCell && tes_2->pSky->eMode == 1)
         {
             const float fClip = tes_2->pInteriorCell->GetDataClipDist();
             if (fClip > 0.0f && !(fClip >= fFar)) // Q14: negated test keeps the original compare order
@@ -248,9 +248,9 @@ bool SceneGraph_lambda_e0ef25c5_helper_func_cdecl(void* apArg)
 
 // @f4 0x140d561e0
 namespace ns_SceneGraph_scalar_deleting_dtor {
-struct Object;
+struct SceneGraph;
 
-struct Object
+struct SceneGraph
 {
     void* m0; // +0x0
 };
@@ -260,9 +260,9 @@ extern unsigned char SceneGraph_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* BSSceneGraph_dtor(Object*, int);
+void* BSSceneGraph_dtor(SceneGraph*, int);
 
-void* SceneGraph_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* SceneGraph_scalar_deleting_dtor(SceneGraph* apArg1, int apArg2)
 {
     apArg1->m0 = SceneGraph_vftable;
     BSSceneGraph_dtor(apArg1, apArg2);

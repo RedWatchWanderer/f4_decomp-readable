@@ -30,54 +30,54 @@
 
 // @f4 0x141659f80
 namespace ns_hknpCompoundShapeCinfo_ctor {
-struct Object;
+struct hknpCompoundShapeCinfo;
 
-struct Object
+struct hknpCompoundShapeCinfo
 {
-    void* m0; // +0x0
+    void* m_instances; // +0x0
     void* m8; // +0x8
-    unsigned char m10; // +0x10
+    unsigned char m_isMutable; // +0x10
     uint8_t pad11[0x7];
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* m_massConfig; // +0x18
+    void* m_instanceIdsOut; // +0x20
 };
 
 
-Object* hknpCompoundShapeCinfo_ctor(Object* apArg1)
+hknpCompoundShapeCinfo* hknpCompoundShapeCinfo_ctor(hknpCompoundShapeCinfo* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->m_instances = 0;
     apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
+    apArg1->m_isMutable = 0;
+    apArg1->m_massConfig = 0;
+    apArg1->m_instanceIdsOut = 0;
     return apArg1;
 }
 }   // namespace ns_hknpCompoundShapeCinfo_ctor
 
 // @f4 0x141659fa0
 namespace ns_hknpCompoundShapeCinfo_ctor_hknpShapeInstance {
-struct Object;
+struct hknpCompoundShapeCinfo;
 
-struct Object
+struct hknpCompoundShapeCinfo
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-    unsigned char m10; // +0x10
+    void* m_instances; // +0x0
+    int m_numInstances; // +0x8
+    int m_capacity; // +0xc
+    unsigned char m_isMutable; // +0x10
     uint8_t pad11[0x7];
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* m_massConfig; // +0x18
+    void* m_instanceIdsOut; // +0x20
 };
 
 
-Object* hknpCompoundShapeCinfo_ctor_hknpShapeInstance(Object* apArg1, void* apArg2, int apArg3, void* apArg4)
+hknpCompoundShapeCinfo* hknpCompoundShapeCinfo_ctor_hknpShapeInstance(hknpCompoundShapeCinfo* apArg1, void* apArg2, int apArg3, void* apArg4)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3;
-    apArg1->mc = 0;
-    apArg1->m10 = 0;
-    apArg1->m20 = 0;
-    apArg1->m18 = apArg4;
+    apArg1->m_instances = apArg2;
+    apArg1->m_numInstances = apArg3;
+    apArg1->m_capacity = 0;
+    apArg1->m_isMutable = 0;
+    apArg1->m_instanceIdsOut = 0;
+    apArg1->m_massConfig = apArg4;
     return apArg1;
 }
 }   // namespace ns_hknpCompoundShapeCinfo_ctor_hknpShapeInstance
@@ -225,9 +225,9 @@ void hknpCompoundShape_postFinish(Object* apArg1)
 
 // @f4 0x14165a310
 namespace ns_hknpCompoundShape_calcAabb {
-struct Object;
+struct hknpCompoundShape;
 
-struct Object
+struct hknpCompoundShape
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
@@ -235,7 +235,7 @@ struct Object
 
 void hkAabbUtil_calcAabb_hkTransformf(void*, void*);
 
-void hknpCompoundShape_calcAabb(Object* apArg1, void* apArg2)
+void hknpCompoundShape_calcAabb(hknpCompoundShape* apArg1, void* apArg2)
 {
     hkAabbUtil_calcAabb_hkTransformf(apArg2, &apArg1->m80);
 }
@@ -564,20 +564,20 @@ static_assert(sizeof(hknpShapeTagPathEntry)==0x20, "tag stride");
 
 // @f4 0x14165a6c0
 namespace ns_hknpCompoundShape_getMutationSignals {
-struct Object;
+struct hknpCompoundShape;
 
-struct Object
+struct hknpCompoundShape
 {
     uint8_t pad0[0xa0];
-    unsigned char ma0; // +0xa0
+    unsigned char m_isMutable; // +0xa0
     uint8_t pada1[0x7];
     unsigned char ma8; // +0xa8
 };
 
 
-void* hknpCompoundShape_getMutationSignals(Object* apArg1)
+void* hknpCompoundShape_getMutationSignals(hknpCompoundShape* apArg1)
 {
-    if (apArg1->ma0 != 0)
+    if (apArg1->m_isMutable != 0)
     {
         return &apArg1->ma8;
     }
@@ -777,15 +777,15 @@ hknpCompoundShape::hknpCompoundShape(hkFinishLoadedObjectFlag flag)
 namespace ns_hknpCompoundShape_selectLevelOfDetail {
 
 
-struct hknpShapeHeader
+struct hknpBody
 {
     char pad00[0x76];
-    uint16_t m_value;
+    uint16_t m_maxContactDistance;
 };
 
 struct hknpCdBody
 {
-    const hknpShapeHeader* m_shape;
+    const hknpBody* m_shape;
 };
 
 extern const hkSimdFloat32 g_vectorfConstants_18_m128_f32_0;
@@ -810,7 +810,7 @@ int hknpCompoundShape::selectLevelOfDetail(const hknpSolverInfo& si, const hknpC
     comparison.m_real = _mm_load_ss((const float*)&(const float&)0.3f);
     comparison.m_real = _mm_shuffle_ps(comparison.m_real, comparison.m_real, 0);
 
-    factor.m_real = _mm_cvtsi32_ss(factor.m_real, (int)partner.m_shape->m_value);
+    factor.m_real = _mm_cvtsi32_ss(factor.m_real, (int)partner.m_shape->m_maxContactDistance);
     factor.m_real = _mm_shuffle_ps(factor.m_real, factor.m_real, 0);
     factor.m_real = _mm_mul_ps(factor.m_real, si.m_linearTimToDistance.m_real);
     factor.m_real = _mm_mul_ps(factor.m_real, threshold.m_real);
@@ -948,19 +948,19 @@ hknpShapeInstance::hknpShapeInstance(const hknpShapeInstance& other) :
 
 // @f4 0x14165b5e0
 namespace ns_hknpShapeSignals_ctor {
-struct Object;
+struct hknpShapeSignals;
 
-struct Object
+struct hknpShapeSignals
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_shapeMutated; // +0x0
+    void* m_shapeDestroyed; // +0x8
 };
 
 
-Object* hknpShapeSignals_ctor(Object* apArg1)
+hknpShapeSignals* hknpShapeSignals_ctor(hknpShapeSignals* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_shapeMutated = 0;
+    apArg1->m_shapeDestroyed = 0;
     return apArg1;
 }
 }   // namespace ns_hknpShapeSignals_ctor
@@ -1089,9 +1089,9 @@ void hkFreeListArray_dtor_hknpShapeInstance(hkFreeListArray* array)
 
 // @f4 0x14165b840
 namespace ns_hknpShapeSignals_dtor {
-struct Object;
+struct hknpShapeSignals;
 
-struct Object
+struct hknpShapeSignals
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -1099,7 +1099,7 @@ struct Object
 
 void hkSignal_destroy(void*);
 
-void hknpShapeSignals_dtor(Object* apArg1)
+void hknpShapeSignals_dtor(hknpShapeSignals* apArg1)
 {
     hkSignal_destroy(&apArg1->m8);
     hkSignal_destroy(apArg1);
@@ -1521,16 +1521,16 @@ template struct hkArray<Elem>;
 
 // @f4 0x14165be90
 namespace ns_hknpScaledConvexShapeBase_createInPlace {
-struct Object {
+struct hknpScaledConvexShapeBase {
     uint8_t unk00[8];
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
 };
 
-Object* hknpScaledConvexShapeBase_ctor_hknpConvexShape(void* first, void* second, void* third, uint32_t fourth);
+hknpScaledConvexShapeBase* hknpScaledConvexShapeBase_ctor_hknpConvexShape(void* first, void* second, void* third, uint32_t fourth);
 
-Object* hknpScaledConvexShapeBase_createInPlace(void* childShape, void* scale, uint32_t scaleMode, void* buffer)
+hknpScaledConvexShapeBase* hknpScaledConvexShapeBase_createInPlace(void* childShape, void* scale, uint32_t scaleMode, void* buffer)
 {
-    Object* obj;
+    hknpScaledConvexShapeBase* obj;
     if (buffer != 0)
         obj = hknpScaledConvexShapeBase_ctor_hknpConvexShape(buffer, childShape, scale, scaleMode);
     else
@@ -1538,8 +1538,8 @@ Object* hknpScaledConvexShapeBase_createInPlace(void* childShape, void* scale, u
 
     uint32_t oldValue;
     do {
-        oldValue = obj->unk08;
-    } while (_InterlockedCompareExchange((long*)&obj->unk08, (uint16_t)oldValue, oldValue) != oldValue);
+        oldValue = obj->m_memSizeAndRefCount;
+    } while (_InterlockedCompareExchange((long*)&obj->m_memSizeAndRefCount, (uint16_t)oldValue, oldValue) != oldValue);
 
     return obj;
 }

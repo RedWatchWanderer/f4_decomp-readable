@@ -257,24 +257,24 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint8_t BSImagespaceShader_DefaultParam;
 
-struct Cls {
+struct ImageSpaceManager {
     uint8_t unk00[0x78];
-    void* unk78;
+    void* pConsoleBaseData;
     uint8_t unk80[0x134];
-    uint8_t unk1b4;
+    uint8_t bIsReady;
 };
 
-extern "C" void ImageSpaceManager_Shutdown(Cls* self)
+extern "C" void ImageSpaceManager_Shutdown(ImageSpaceManager* self)
 {
-    if (self->unk1b4 == 0) {
+    if (self->bIsReady == 0) {
         return;
     }
     ImageSpaceManager_ShutdownEffects(self);
     ImageSpaceManager_ShutdownGeometry(self);
     ImageSpaceShaderParam_ClearConstantGroup(&BSImagespaceShader_DefaultParam);
     ImageSpaceEffectHUDGlass_KillSDM();
-    self->unk1b4 = 0;
-    void* ptr = self->unk78;
+    self->bIsReady = 0;
+    void* ptr = self->pConsoleBaseData;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -284,37 +284,37 @@ extern "C" void ImageSpaceManager_Shutdown(Cls* self)
 
 // @f4 0x1427d9cf0
 namespace ns_ImageSpaceManager_AddEffect {
-struct SlotTable
+struct ImageSpaceManager
 {
     uint8_t unknown000[0x18];
-    void** slots;
+    void** pEffectList_m_pBase;
     uint8_t unknown020[2];
-    uint16_t usedCount;
-    uint16_t occupied;
+    uint16_t pEffectList_m_usSize;
+    uint16_t pEffectList_m_usESize;
 };
 
-void ImageSpaceManager_AddEffect(SlotTable* table, uint32_t index, void* value)
+void ImageSpaceManager_AddEffect(ImageSpaceManager* table, uint32_t index, void* value)
 {
-    if (index >= table->usedCount)
+    if (index >= table->pEffectList_m_usSize)
     {
-        table->usedCount = (uint16_t)(index + 1);
+        table->pEffectList_m_usSize = (uint16_t)(index + 1);
         if (value)
-            ++table->occupied;
+            ++table->pEffectList_m_usESize;
     }
     else
     {
         if (value)
         {
-            if (table->slots[index] == NULL)
-                ++table->occupied;
+            if (table->pEffectList_m_pBase[index] == NULL)
+                ++table->pEffectList_m_usESize;
         }
         else
         {
-            if (table->slots[index] != NULL)
-                table->occupied = (uint16_t)(table->occupied + 0xFFFF);
+            if (table->pEffectList_m_pBase[index] != NULL)
+                table->pEffectList_m_usESize = (uint16_t)(table->pEffectList_m_usESize + 0xFFFF);
         }
     }
-    table->slots[index] = value;
+    table->pEffectList_m_pBase[index] = value;
 }
 }   // namespace ns_ImageSpaceManager_AddEffect
 
@@ -444,18 +444,18 @@ uint64_t ImageSpaceManager_RenderEndOfFrameEffects(uint64_t self, uint64_t aiSou
 // @f4 0x1427da0d0
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum {
 extern __declspec(thread) uint32_t etMemContextS;
-struct Object {
+struct ImageSpaceManager {
     char pad00[0x18];
-    void** entries;  // 18
+    void** pEffectList_m_pBase;  // 18
 };
-void ImageSpaceManager_RenderEffect_ImageSpaceEffect(Object* object, void* entry, void* a, void* b, void* c);
+void ImageSpaceManager_RenderEffect_ImageSpaceEffect(ImageSpaceManager* object, void* entry, void* a, void* b, void* c);
 
 // Runs ImageSpaceManager_RenderEffect_ImageSpaceEffect on entry index in allocation context 0x1f.
-void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(Object* object, uint32_t index, void* a, void* b, void* c)
+void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager* object, uint32_t index, void* a, void* b, void* c)
 {
     const uint32_t savedContext = etMemContextS;
     etMemContextS = 0x1F;
-    ImageSpaceManager_RenderEffect_ImageSpaceEffect(object, object->entries[index], a, b, c);
+    ImageSpaceManager_RenderEffect_ImageSpaceEffect(object, object->pEffectList_m_pBase[index], a, b, c);
     etMemContextS = savedContext;
 }
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum
@@ -559,18 +559,18 @@ void ImageSpaceManager::RenderEffect(ImageSpaceEffectEnum aiEffect, int aiDestTa
 // @f4 0x1427da560
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture {
 extern __declspec(thread) uint32_t etMemContextS;
-struct Object {
+struct ImageSpaceManager {
     char pad00[0x18];
-    void** entries;  // 18
+    void** pEffectList_m_pBase;  // 18
 };
-void ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(Object* object, void* entry, void* a, void* b, void* c);
+void ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(ImageSpaceManager* object, void* entry, void* a, void* b, void* c);
 
 // Runs ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture on entry index in allocation context 0x1f.
-void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture(Object* object, uint32_t index, void* a, void* b, void* c)
+void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture(ImageSpaceManager* object, uint32_t index, void* a, void* b, void* c)
 {
     const uint32_t savedContext = etMemContextS;
     etMemContextS = 0x1F;
-    ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(object, object->entries[index], a, b, c);
+    ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture(object, object->pEffectList_m_pBase[index], a, b, c);
     etMemContextS = savedContext;
 }
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture
@@ -651,50 +651,50 @@ void ImageSpaceManager_SetBaseData(Self* self, long long value) {
 
 // @f4 0x1427daa80
 namespace ns_ImageSpaceManager_SetOverrideBaseData {
-struct UnkObject {
+struct ImageSpaceManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pEffectList_m_pBase;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t spScreenTriShape;
+    uint64_t spScreenTriShapeColors;
+    uint64_t spDynamicScreenTriShape;
+    uint64_t spPartialScreenTriShape;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
+    uint64_t pBaseData;
+    void* pOverRideBaseData;
 };
 
-void ImageSpaceManager_SetOverrideBaseData(UnkObject* self, void* value) {
-    self->unk68 = value;
+void ImageSpaceManager_SetOverrideBaseData(ImageSpaceManager* self, void* value) {
+    self->pOverRideBaseData = value;
 }
 }   // namespace ns_ImageSpaceManager_SetOverrideBaseData
 
 // @f4 0x1427daa90
 namespace ns_ImageSpaceManager_SetUnderwaterBaseData {
-struct UnkObject {
+struct ImageSpaceManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pEffectList_m_pBase;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t spScreenTriShape;
+    uint64_t spScreenTriShapeColors;
+    uint64_t spDynamicScreenTriShape;
+    uint64_t spPartialScreenTriShape;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+    uint64_t pBaseData;
+    uint64_t pOverRideBaseData;
+    void* pUnderwaterBaseData;
 };
 
-void ImageSpaceManager_SetUnderwaterBaseData(UnkObject* self, void* value) {
-    self->unk70 = value;
+void ImageSpaceManager_SetUnderwaterBaseData(ImageSpaceManager* self, void* value) {
+    self->pUnderwaterBaseData = value;
 }
 }   // namespace ns_ImageSpaceManager_SetUnderwaterBaseData
 
@@ -731,13 +731,13 @@ uint64_t ImageSpaceManager_ResetToBaseData(uint64_t self)
 // @f4 0x1427dac60
 namespace ns_ImageSpaceManager_PushEOFData {
 extern char PushedData[];
-struct Object {
+struct ImageSpaceManager {
     char pad00[0x80];
     char block[0xb0];  // 80
 };
 
 // Copies the 0xb0-byte block at +0x80 into the global at 0x146722150.
-void ImageSpaceManager_PushEOFData(Object* object)
+void ImageSpaceManager_PushEOFData(ImageSpaceManager* object)
 {
     memcpy_s(PushedData, 0xB0, object->block, 0xB0);
 }
@@ -745,9 +745,9 @@ void ImageSpaceManager_PushEOFData(Object* object)
 
 // @f4 0x1427dad40
 namespace ns_ImageSpaceManager_ApplyModData {
-struct Object;
+struct ImageSpaceManager;
 
-struct Object
+struct ImageSpaceManager
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
@@ -755,7 +755,7 @@ struct Object
 
 void ImageSpaceData_ApplyModifierData(void*);
 
-void ImageSpaceManager_ApplyModData(Object* apArg1)
+void ImageSpaceManager_ApplyModData(ImageSpaceManager* apArg1)
 {
     ImageSpaceData_ApplyModifierData(&apArg1->m80);
 }
@@ -763,9 +763,9 @@ void ImageSpaceManager_ApplyModData(Object* apArg1)
 
 // @f4 0x1427dad50
 namespace ns_ImageSpaceManager_ApplyModDataLimited {
-struct Object;
+struct ImageSpaceManager;
 
-struct Object
+struct ImageSpaceManager
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
@@ -773,7 +773,7 @@ struct Object
 
 void ImageSpaceData_ApplyModifierDataLimited(void*);
 
-void ImageSpaceManager_ApplyModDataLimited(Object* apArg1)
+void ImageSpaceManager_ApplyModDataLimited(ImageSpaceManager* apArg1)
 {
     ImageSpaceData_ApplyModifierDataLimited(&apArg1->m80);
 }
@@ -781,9 +781,9 @@ void ImageSpaceManager_ApplyModDataLimited(Object* apArg1)
 
 // @f4 0x1427dad60
 namespace ns_ImageSpaceManager_FinishApplyModifiers {
-struct Object;
+struct ImageSpaceManager;
 
-struct Object
+struct ImageSpaceManager
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
@@ -791,7 +791,7 @@ struct Object
 
 void ImageSpaceData_NormalizeColors(void*);
 
-void ImageSpaceManager_FinishApplyModifiers(Object* apArg1)
+void ImageSpaceManager_FinishApplyModifiers(ImageSpaceManager* apArg1)
 {
     ImageSpaceData_NormalizeColors(&apArg1->m80);
 }
@@ -799,14 +799,14 @@ void ImageSpaceManager_FinishApplyModifiers(Object* apArg1)
 
 // @f4 0x1427dad70
 namespace ns_ImageSpaceManager_SetLUTData {
-struct Object {
+struct ImageSpaceManager {
     char pad00[0x130];
     char member[1];  // 130
 };
 void ImageSpaceManager_UpdateLUTData(void* member, void* argument);
 
 // Calls ImageSpaceManager_UpdateLUTData on the member at +0x130 when an argument is given.
-void ImageSpaceManager_SetLUTData(Object* object, void* argument)
+void ImageSpaceManager_SetLUTData(ImageSpaceManager* object, void* argument)
 {
     if (argument) {
         ImageSpaceManager_UpdateLUTData(object->member, argument);
@@ -820,9 +820,9 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
-struct Handle
+struct BSFixedString
 {
-    void* data;
+    void* pData;
 };
 
 struct Resolved
@@ -839,39 +839,39 @@ struct Resolved
 
 extern void* BSGraphics_gState_pDefaultImagespaceLUT;
 
-void BSFixedString_operator_assign(Handle* a_dst, const Handle* a_src);
-int BSFixedString_QLength(const Handle* a_handle);
-void ImageSpaceManager_GetOrCreateLUTDataTexture(Resolved** a_dst, const Handle* a_src);
+void BSFixedString_operator_assign(BSFixedString* a_dst, const BSFixedString* a_src);
+int BSFixedString_QLength(const BSFixedString* a_handle);
+void ImageSpaceManager_GetOrCreateLUTDataTexture(Resolved** a_dst, const BSFixedString* a_src);
 
-struct SlotSet
+struct ImageSpaceLUTData
 {
-    Handle handles[4];
+    BSFixedString handles[4];
     uint32_t flags[4];
     Resolved* resolved[4];
     void* values[4];
 };
 
-SlotSet* ImageSpaceLUTData_ctor(SlotSet* a_this);
-void ImageSpaceLUTData_dtor(SlotSet* a_this);
+ImageSpaceLUTData* ImageSpaceLUTData_ctor(ImageSpaceLUTData* a_this);
+void ImageSpaceLUTData_dtor(ImageSpaceLUTData* a_this);
 
-struct Owner
+struct ImageSpaceManager
 {
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t pEffectList_m_pBase;
     uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
+    uint64_t spScreenTriShape;
+    uint64_t spScreenTriShapeColors;
+    uint64_t spDynamicScreenTriShape;
+    uint64_t spPartialScreenTriShape;
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
+    uint64_t pBaseData;
+    uint64_t pOverRideBaseData;
+    uint64_t pUnderwaterBaseData;
+    uint64_t pConsoleBaseData;
     uint64_t unk080;
     uint64_t unk088;
     uint64_t unk090;
@@ -908,35 +908,35 @@ struct Owner
     uint64_t unk188;
     uint64_t unk190;
     uint64_t unk198;
-    SlotSet* slots;
+    ImageSpaceLUTData* pOverrideLUTData;
 };
 
-void ImageSpaceManager_UpdateLUTData(SlotSet* a_dst, const SlotSet* a_src);
+void ImageSpaceManager_UpdateLUTData(ImageSpaceLUTData* a_dst, const ImageSpaceLUTData* a_src);
 
-void ImageSpaceManager_SetOverrideLUTData(Owner* a_owner, const SlotSet* a_src)
+void ImageSpaceManager_SetOverrideLUTData(ImageSpaceManager* a_owner, const ImageSpaceLUTData* a_src)
 {
     if (a_src) {
-        if (!a_owner->slots) {
+        if (!a_owner->pOverrideLUTData) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            SlotSet* mem = (SlotSet*)MemoryManager_Instance_cbuffer.Allocate(sizeof(SlotSet), 0, false);
-            a_owner->slots = mem ? ImageSpaceLUTData_ctor(mem) : 0;
+            ImageSpaceLUTData* mem = (ImageSpaceLUTData*)MemoryManager_Instance_cbuffer.Allocate(sizeof(ImageSpaceLUTData), 0, false);
+            a_owner->pOverrideLUTData = mem ? ImageSpaceLUTData_ctor(mem) : 0;
             for (uint32_t i = 0; i < 4; ++i) {
-                a_owner->slots->flags[i] = a_src->flags[i];
-                BSFixedString_operator_assign(&a_owner->slots->handles[i], &a_src->handles[i]);
+                a_owner->pOverrideLUTData->flags[i] = a_src->flags[i];
+                BSFixedString_operator_assign(&a_owner->pOverrideLUTData->handles[i], &a_src->handles[i]);
                 if (BSFixedString_QLength(&a_src->handles[i])) {
-                    ImageSpaceManager_GetOrCreateLUTDataTexture(&a_owner->slots->resolved[i], &a_src->handles[i]);
-                    a_owner->slots->values[i] = a_owner->slots->resolved[i]->value;
+                    ImageSpaceManager_GetOrCreateLUTDataTexture(&a_owner->pOverrideLUTData->resolved[i], &a_src->handles[i]);
+                    a_owner->pOverrideLUTData->values[i] = a_owner->pOverrideLUTData->resolved[i]->value;
                 } else {
-                    a_owner->slots->values[i] = BSGraphics_gState_pDefaultImagespaceLUT;
+                    a_owner->pOverrideLUTData->values[i] = BSGraphics_gState_pDefaultImagespaceLUT;
                 }
             }
         } else {
-            ImageSpaceManager_UpdateLUTData(a_owner->slots, a_src);
+            ImageSpaceManager_UpdateLUTData(a_owner->pOverrideLUTData, a_src);
         }
     } else {
-        SlotSet* old = a_owner->slots;
+        ImageSpaceLUTData* old = a_owner->pOverrideLUTData;
         if (old) {
             ImageSpaceLUTData_dtor(old);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -944,7 +944,7 @@ void ImageSpaceManager_SetOverrideLUTData(Owner* a_owner, const SlotSet* a_src)
             }
             MemoryManager_Instance_cbuffer.Deallocate(old, false);
         }
-        a_owner->slots = 0;
+        a_owner->pOverrideLUTData = 0;
     }
 }
 }   // namespace ns_ImageSpaceManager_SetOverrideLUTData
@@ -1960,37 +1960,37 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-struct ObservedLayout1 {
+struct ImageSpaceManager {
     uint8_t unknown0[40];
-    uint64_t field28;
+    uint64_t spScreenTriShape;
     uint8_t unknown30[8];
-    uint64_t field38;
-    uint64_t field40;
+    uint64_t spDynamicScreenTriShape;
+    uint64_t spPartialScreenTriShape;
 };
 
-void ImageSpaceManager_ShutdownGeometry(ObservedLayout1* typed1)
+void ImageSpaceManager_ShutdownGeometry(ImageSpaceManager* typed1)
 {
-    const uint64_t value131 = typed1->field28;
+    const uint64_t value131 = typed1->spScreenTriShape;
     if (!(value131 == 0)) {
-        typed1->field28 = 0;
+        typed1->spScreenTriShape = 0;
         const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue301 != 0)) {
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface_27*>(value131)->Invoke();
         }
     }
-    const uint64_t value421 = typed1->field40;
+    const uint64_t value421 = typed1->spPartialScreenTriShape;
     if (!(value421 == 0)) {
-        typed1->field40 = 0;
+        typed1->spPartialScreenTriShape = 0;
         const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value));
         if (!(atomicValue591 != 0)) {
             const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value421);
             reinterpret_cast<DispatchInterface_44*>(value421)->Invoke();
         }
     }
-    const uint64_t value711 = typed1->field38;
+    const uint64_t value711 = typed1->spDynamicScreenTriShape;
     if (!(value711 == 0)) {
-        typed1->field38 = 0;
+        typed1->spDynamicScreenTriShape = 0;
         const uint32_t atomicValue881 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value711)->value));
         if (!(atomicValue881 != 0)) {
             const uint64_t value941 = *reinterpret_cast<const uint64_t*>(value711);
@@ -2051,7 +2051,7 @@ namespace ns_ImageSpaceManager_PrepareEffectRange {
 extern int32_t ImageSpaceManager_iLastEffect;
 extern int32_t ImageSpaceManager_iActiveEffectsCount;
 
-class Entry
+class ImageSpaceEffect
 {
 public:
     virtual bool unknown000();
@@ -2065,13 +2065,13 @@ public:
     virtual bool unknown040();
 };
 
-struct Collection
+struct ImageSpaceManager
 {
     uint8_t unknown000[0x18];
-    Entry** entries;
+    ImageSpaceEffect** pEffectList_m_pBase;
 };
 
-void ImageSpaceManager_PrepareEffectRange(Collection* collection, int32_t first, int32_t last)
+void ImageSpaceManager_PrepareEffectRange(ImageSpaceManager* collection, int32_t first, int32_t last)
 {
     ImageSpaceManager_iLastEffect = -1;
     ImageSpaceManager_iActiveEffectsCount = 0;
@@ -2080,7 +2080,7 @@ void ImageSpaceManager_PrepareEffectRange(Collection* collection, int32_t first,
         int32_t index = first;
         do
         {
-            Entry* entry = collection->entries[(uint32_t)index];
+            ImageSpaceEffect* entry = collection->pEffectList_m_pBase[(uint32_t)index];
             if (entry != NULL && entry->unknown040())
             {
                 ++ImageSpaceManager_iActiveEffectsCount;
@@ -2202,21 +2202,21 @@ void ImageSpaceManager::UpdateLUTData(ImageSpaceLUTData& arDest, const ImageSpac
 
 // @f4 0x1427e16d0
 namespace ns_ImageSpaceManager_lambda_f7114b51_operator_call {
-struct Object {
-    const char* unk00;
+struct BSFixedString {
+    const char* pData;
 };
 
-struct Texture {
+struct NiTexture {
     virtual void LocalUnk00() = 0;
     virtual void LocalUnk08() = 0;
-    long refCount;
+    long m_uiRefCount;
     uint32_t unk0c;
-    uint64_t unk10;
+    uint64_t m_kName;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* texture3D;
+    uint64_t m_pkPrev;
+    uint64_t m_pkNext;
+    uint64_t spStream;
+    void* pRendererTexture;
 };
 
 struct Stream {
@@ -2239,43 +2239,43 @@ struct Stream {
     }
 };
 
-struct BinaryStream {
+struct BSResourceNiBinaryStream {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t spStream;
+    uint64_t pBuffer;
+    uint64_t uiStreamPos;
     uint64_t unk28;
 };
 
 struct Lambda {
     int* errorCode;
-    Object* textureName;
+    BSFixedString* textureName;
 };
 
 extern char BSGraphics_gRenderer;
 extern void* BSGraphics_gState_pDefaultImagespaceLUT;
 
-Texture* NiTexture_CreateEmpty(Object* name, bool arg2, bool arg3);
-const char* BSFixedString_QString(Object* name);
+NiTexture* NiTexture_CreateEmpty(BSFixedString* name, bool arg2, bool arg3);
+const char* BSFixedString_QString(BSFixedString* name);
 int BSResource_GetOrCreateStream(const char* filename, Stream** stream, bool arg3, void* location);
-void BSResourceNiBinaryStream_ctor_BSTSmartPointer(BinaryStream* self, Stream** stream, bool arg3, bool arg4);
-void* BSGraphics_Renderer_Create3DTextureFrom2D_BSResourceNiBinaryStream(void* renderer, BinaryStream* stream);
-void BSResourceNiBinaryStream_dtor(BinaryStream* self);
+void BSResourceNiBinaryStream_ctor_BSTSmartPointer(BSResourceNiBinaryStream* self, Stream** stream, bool arg3, bool arg4);
+void* BSGraphics_Renderer_Create3DTextureFrom2D_BSResourceNiBinaryStream(void* renderer, BSResourceNiBinaryStream* stream);
+void BSResourceNiBinaryStream_dtor(BSResourceNiBinaryStream* self);
 void BSGraphics_Renderer_IncRef_Texture(void* renderer, void* texture);
 
 // src: PC_PDB_2019 0x1427e16d0
-void ImageSpaceManager_lambda_f7114b51_operator_call(Lambda* self, Texture** arspTexture)
+void ImageSpaceManager_lambda_f7114b51_operator_call(Lambda* self, NiTexture** arspTexture)
 {
-    Texture* incoming = NiTexture_CreateEmpty(self->textureName, false, false);
+    NiTexture* incoming = NiTexture_CreateEmpty(self->textureName, false, false);
 
-    Texture* previous = *arspTexture;
+    NiTexture* previous = *arspTexture;
     if (previous != incoming) {
         if (incoming)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->m_uiRefCount);
         *arspTexture = incoming;
         if (previous) {
-            long count0 = _InterlockedDecrement(&previous->refCount);
+            long count0 = _InterlockedDecrement(&previous->m_uiRefCount);
             if (count0 == 0)
                 previous->LocalUnk08();
         }
@@ -2286,17 +2286,17 @@ void ImageSpaceManager_lambda_f7114b51_operator_call(Lambda* self, Texture** ars
     int code = BSResource_GetOrCreateStream(filename, &spstream, false, 0);
     *self->errorCode = code;
     if (*self->errorCode == 0) {
-        BinaryStream stream;
+        BSResourceNiBinaryStream stream;
         BSResourceNiBinaryStream_ctor_BSTSmartPointer(&stream, &spstream, false, false);
-        Texture* texture = *arspTexture;
-        texture->texture3D = BSGraphics_Renderer_Create3DTextureFrom2D_BSResourceNiBinaryStream(&BSGraphics_gRenderer, &stream);
+        NiTexture* texture = *arspTexture;
+        texture->pRendererTexture = BSGraphics_Renderer_Create3DTextureFrom2D_BSResourceNiBinaryStream(&BSGraphics_gRenderer, &stream);
         BSResourceNiBinaryStream_dtor(&stream);
     }
 
-    Texture* texture = *arspTexture;
-    if (texture->texture3D == 0) {
+    NiTexture* texture = *arspTexture;
+    if (texture->pRendererTexture == 0) {
         BSGraphics_Renderer_IncRef_Texture(&BSGraphics_gRenderer, BSGraphics_gState_pDefaultImagespaceLUT);
-        (*arspTexture)->texture3D = BSGraphics_gState_pDefaultImagespaceLUT;
+        (*arspTexture)->pRendererTexture = BSGraphics_gState_pDefaultImagespaceLUT;
     }
 
     if (spstream)
@@ -7783,7 +7783,7 @@ struct NameList {
     BSTArrayBase base;
 };
 
-struct Shader {
+struct BSImagespaceShaderCopyShadowMapToArray {
     void* vtable;
     uint8_t unk_08[8];
     void* vtable_10;
@@ -7791,26 +7791,26 @@ struct Shader {
     void* vtable_118;
     uint8_t unk_120[0x38];
     uint8_t member_158[0x70];
-    const char* name_1c8;
-    const char* name_1d0;
-    uint32_t count_1d8;
+    const char* pTechniqueName;
+    const char* pFXFilename;
+    uint32_t uiVersion;
     uint8_t unk_1dc[0x34];
-    NameList names;
+    NameList TextureNamesA;
 };
 
-void BSImagespaceShader_ctor(Shader* shader, const char* name);
+void BSImagespaceShader_ctor(BSImagespaceShaderCopyShadowMapToArray* shader, const char* name);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(void* member, int value);
-void BSImagespaceShader_Initialize(Shader* shader);
+void BSImagespaceShader_Initialize(BSImagespaceShaderCopyShadowMapToArray* shader);
 
-Shader* BSImagespaceShaderCopyShadowMapToArray_ctor(Shader* shader) {
+BSImagespaceShaderCopyShadowMapToArray* BSImagespaceShaderCopyShadowMapToArray_ctor(BSImagespaceShaderCopyShadowMapToArray* shader) {
     BSImagespaceShader_ctor(shader, str_ISCopyShadowMapToArray);
     shader->vtable = &BSImagespaceShaderCopyShadowMapToArray_vftable_NiRefObject;
     shader->vtable_10 = &BSImagespaceShaderCopyShadowMapToArray_vftable_BSReloadShaderI;
     shader->vtable_118 = &BSImagespaceShaderCopyShadowMapToArray_vftable;
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(shader->member_158, 2);
-    NameList* names = &shader->names;
-    shader->name_1c8 = str_BSImagespaceShaderCopyShadowMapToArray;
-    shader->name_1d0 = str_ISCopy;
+    NameList* names = &shader->TextureNamesA;
+    shader->pTechniqueName = str_BSImagespaceShaderCopyShadowMapToArray;
+    shader->pFXFilename = str_ISCopy;
     {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&names->allocator);
         uint32_t index = names->base.AddUninitialized(functor, names->allocator.capacity, 8);
@@ -7829,7 +7829,7 @@ Shader* BSImagespaceShaderCopyShadowMapToArray_ctor(Shader* shader) {
                 *slot = str_Depth;
         }
     }
-    shader->count_1d8 = 2;
+    shader->uiVersion = 2;
     BSImagespaceShader_Initialize(shader);
     return shader;
 }
@@ -7851,7 +7851,7 @@ struct NameList {
     BSTArrayBase base;
 };
 
-struct Shader {
+struct BSImagespaceShaderCopyStencil {
     void* vtable;
     uint8_t unk_08[8];
     void* vtable_10;
@@ -7859,26 +7859,26 @@ struct Shader {
     void* vtable_118;
     uint8_t unk_120[0x38];
     uint8_t member_158[0x70];
-    const char* name_1c8;
-    const char* name_1d0;
-    uint32_t count_1d8;
+    const char* pTechniqueName;
+    const char* pFXFilename;
+    uint32_t uiVersion;
     uint8_t unk_1dc[0x34];
-    NameList names;
+    NameList TextureNamesA;
 };
 
-void BSImagespaceShader_ctor(Shader* shader, const char* name);
+void BSImagespaceShader_ctor(BSImagespaceShaderCopyStencil* shader, const char* name);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(void* member, int value);
-void BSImagespaceShader_Initialize(Shader* shader);
+void BSImagespaceShader_Initialize(BSImagespaceShaderCopyStencil* shader);
 
-Shader* BSImagespaceShaderCopyStencil_ctor(Shader* shader) {
+BSImagespaceShaderCopyStencil* BSImagespaceShaderCopyStencil_ctor(BSImagespaceShaderCopyStencil* shader) {
     BSImagespaceShader_ctor(shader, str_ISCopyStencil);
     shader->vtable = &BSImagespaceShaderCopyStencil_vftable_NiRefObject;
     shader->vtable_10 = &BSImagespaceShaderCopyStencil_vftable_BSReloadShaderI;
     shader->vtable_118 = &BSImagespaceShaderCopyStencil_vftable;
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(shader->member_158, 2);
-    NameList* names = &shader->names;
-    shader->name_1c8 = str_BSImagespaceShaderCopyStencil;
-    shader->name_1d0 = str_ISCopy;
+    NameList* names = &shader->TextureNamesA;
+    shader->pTechniqueName = str_BSImagespaceShaderCopyStencil;
+    shader->pFXFilename = str_ISCopy;
     {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&names->allocator);
         uint32_t index = names->base.AddUninitialized(functor, names->allocator.capacity, 8);
@@ -7897,7 +7897,7 @@ Shader* BSImagespaceShaderCopyStencil_ctor(Shader* shader) {
                 *slot = str_Stencil;
         }
     }
-    shader->count_1d8 = 2;
+    shader->uiVersion = 2;
     BSImagespaceShader_Initialize(shader);
     return shader;
 }
@@ -7920,7 +7920,7 @@ struct NameList {
     BSTArrayBase base;
 };
 
-struct Shader {
+struct BSImagespaceShaderCopyWaterMask {
     void* vtable;
     uint8_t unk_08[8];
     void* vtable_10;
@@ -7928,26 +7928,26 @@ struct Shader {
     void* vtable_118;
     uint8_t unk_120[0x38];
     uint8_t member_158[0x70];
-    const char* name_1c8;
-    const char* name_1d0;
-    uint32_t count_1d8;
+    const char* pTechniqueName;
+    const char* pFXFilename;
+    uint32_t uiVersion;
     uint8_t unk_1dc[0x34];
-    NameList names;
+    NameList TextureNamesA;
 };
 
-void BSImagespaceShader_ctor(Shader* shader, const char* name);
+void BSImagespaceShader_ctor(BSImagespaceShaderCopyWaterMask* shader, const char* name);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(void* member, int value);
-void BSImagespaceShader_Initialize(Shader* shader);
+void BSImagespaceShader_Initialize(BSImagespaceShaderCopyWaterMask* shader);
 
-Shader* BSImagespaceShaderCopyWaterMask_ctor(Shader* shader) {
+BSImagespaceShaderCopyWaterMask* BSImagespaceShaderCopyWaterMask_ctor(BSImagespaceShaderCopyWaterMask* shader) {
     BSImagespaceShader_ctor(shader, str_ISCopyWaterMask);
     shader->vtable = &BSImagespaceShaderCopyWaterMask_vftable_NiRefObject;
     shader->vtable_10 = &BSImagespaceShaderCopyWaterMask_vftable_BSReloadShaderI;
     shader->vtable_118 = &BSImagespaceShaderCopyWaterMask_vftable;
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(shader->member_158, 2);
-    NameList* names = &shader->names;
-    shader->name_1c8 = str_BSImagespaceShaderCopyWaterMask;
-    shader->name_1d0 = str_ISCopy;
+    NameList* names = &shader->TextureNamesA;
+    shader->pTechniqueName = str_BSImagespaceShaderCopyWaterMask;
+    shader->pFXFilename = str_ISCopy;
     {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&names->allocator);
         uint32_t index = names->base.AddUninitialized(functor, names->allocator.capacity, 8);
@@ -7966,7 +7966,7 @@ Shader* BSImagespaceShaderCopyWaterMask_ctor(Shader* shader) {
                 *slot = str_Stencil;
         }
     }
-    shader->count_1d8 = 2;
+    shader->uiVersion = 2;
     BSImagespaceShader_Initialize(shader);
     return shader;
 }
@@ -8527,21 +8527,21 @@ struct PointerArray
     uint8_t unk14[4];
 };
 
-struct ShaderFXAA
+struct BSImagespaceShaderFXAA
 {
     void* unk00;
     uint8_t unk08[8];
     void* unk10;
     uint8_t unk18[0x100];
     void* unk118;
-    uint8_t enabled;
+    uint8_t bIsActive;
     uint8_t unk121[0x37];
     uint8_t textureStorage[0x70];
-    const char* className;
-    const char* shaderName;
+    const char* pTechniqueName;
+    const char* pFXFilename;
     uint8_t unk1d8[0x20];
-    PointerArray offsetArray;
-    PointerArray sourceArray;
+    PointerArray PixelConstantNamesA;
+    PointerArray TextureNamesA;
     uint8_t unk228[0x18];
     uint8_t paramStorage[1];
 };
@@ -8600,7 +8600,7 @@ static inline void AddStringSlot(PointerArray* array, const char* value)
     *slot = value;
 }
 
-ShaderFXAA* BSImagespaceShaderFXAA_ctor(ShaderFXAA* shader)
+BSImagespaceShaderFXAA* BSImagespaceShaderFXAA_ctor(BSImagespaceShaderFXAA* shader)
 {
     const char* shaderName = &str_ISFXAA;
 
@@ -8613,12 +8613,12 @@ ShaderFXAA* BSImagespaceShaderFXAA_ctor(ShaderFXAA* shader)
     ImageSpaceShaderParam_ctor(&shader->paramStorage[0]);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(shader->textureStorage, 4);
 
-    uint32_t countBefore = shader->offsetArray.base.size;
-    shader->className = &str_BSImagespaceShaderFXAA;
-    uint32_t capacityForCompare = shader->offsetArray.allocator.capacity;
-    shader->shaderName = shaderName;
+    uint32_t countBefore = shader->PixelConstantNamesA.base.size;
+    shader->pTechniqueName = &str_BSImagespaceShaderFXAA;
+    uint32_t capacityForCompare = shader->PixelConstantNamesA.allocator.capacity;
+    shader->pFXFilename = shaderName;
 
-    PointerArray* array = &shader->offsetArray;
+    PointerArray* array = &shader->PixelConstantNamesA;
     ReserveStringArray(array, capacityForCompare, countBefore);
 
     AddStringSlot(array, &str_Offsets0);
@@ -8629,12 +8629,12 @@ ShaderFXAA* BSImagespaceShaderFXAA_ctor(ShaderFXAA* shader)
     int group = 0;
     ImageSpaceShaderParam_ResizeConstantGroup(&shader->paramStorage[0], group, group + 4);
 
-    PointerArray* sourceArray = &shader->sourceArray;
+    PointerArray* sourceArray = &shader->TextureNamesA;
     AddStringSlot(sourceArray, "Src0");
     AddStringSlot(sourceArray, "Src1");
     AddStringSlot(sourceArray, "Src2");
 
-    shader->enabled = 1;
+    shader->bIsActive = 1;
     BSImagespaceShader_Initialize(shader);
     return shader;
 }
@@ -11839,32 +11839,32 @@ struct SubObject {
     uint64_t field_00;
 };
 
-struct ShaderObject {
+struct BSImagespaceShaderSAOBlurH {
     void* vtable;
     uint64_t field_08;
     void* vtable_10;
     uint8_t field_18[0x100];
     void* vtable_118;
     uint8_t field_120[0x38];
-    SubObject field_158;
+    SubObject pTextures;
     uint8_t field_160[0x68];
-    const char* name;
-    const char* typeName;
-    uint32_t mode;
-    uint8_t kind;
+    const char* pTechniqueName;
+    const char* pFXFilename;
+    uint32_t uiVersion;
+    uint8_t ucMinTempRegisters;
     uint8_t field_1dd[0x1b];
-    StringArray first;
-    StringArray second;
+    StringArray PixelConstantNamesA;
+    StringArray TextureNamesA;
 };
 
 extern char BSImagespaceShaderSAOBlurH_vftable_NiRefObject;
 extern char BSImagespaceShaderSAOBlurH_vftable_BSReloadShaderI;
 extern char BSImagespaceShaderSAOBlurH_vftable;
 
-void BSImagespaceShader_ctor(ShaderObject* object, const char* name);
+void BSImagespaceShader_ctor(BSImagespaceShaderSAOBlurH* object, const char* name);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(SubObject* object, int value);
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* allocator, uint32_t capacity, uint32_t minimum, uint32_t itemSize);
-void BSImagespaceShader_Initialize(ShaderObject* object);
+void BSImagespaceShader_Initialize(BSImagespaceShaderSAOBlurH* object);
 
 static inline void AppendString(StringArray* array, const char* text)
 {
@@ -11884,24 +11884,24 @@ static inline void Reserve(StringArray* array, uint32_t minimum)
 }
 
 // Constructs an effect object: base constructor, vtables, names and two string arrays.
-ShaderObject* BSImagespaceShaderSAOBlurH_ctor(ShaderObject* object)
+BSImagespaceShaderSAOBlurH* BSImagespaceShaderSAOBlurH_ctor(BSImagespaceShaderSAOBlurH* object)
 {
     BSImagespaceShader_ctor(object, "ISSAOBlurH");
     object->vtable = &BSImagespaceShaderSAOBlurH_vftable_NiRefObject;
     object->vtable_10 = &BSImagespaceShaderSAOBlurH_vftable_BSReloadShaderI;
     object->vtable_118 = &BSImagespaceShaderSAOBlurH_vftable;
-    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&object->field_158, 2);
-    object->name = "BSImagespaceShaderSAOBlurH";
-    object->typeName = "ISSAOBlur";
-    uint32_t minimum = object->first.base.size + 1;
-    if (object->first.allocator.capacity > minimum)
-        minimum = object->first.allocator.capacity;
-    Reserve(&object->first, minimum);
+    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&object->pTextures, 2);
+    object->pTechniqueName = "BSImagespaceShaderSAOBlurH";
+    object->pFXFilename = "ISSAOBlur";
+    uint32_t minimum = object->PixelConstantNamesA.base.size + 1;
+    if (object->PixelConstantNamesA.allocator.capacity > minimum)
+        minimum = object->PixelConstantNamesA.allocator.capacity;
+    Reserve(&object->PixelConstantNamesA, minimum);
 
-    AppendString(&object->first, "g_ScreenInfos");
-    AppendString(&object->second, "source");
-    object->kind = 4;
-    object->mode = 1;
+    AppendString(&object->PixelConstantNamesA, "g_ScreenInfos");
+    AppendString(&object->TextureNamesA, "source");
+    object->ucMinTempRegisters = 4;
+    object->uiVersion = 1;
     BSImagespaceShader_Initialize(object);
     return object;
 }
@@ -13448,14 +13448,14 @@ BSImagespaceShaderWaterDisplacementNormals::BSImagespaceShaderWaterDisplacementN
 
 // @f4 0x1427fbf70
 namespace ns_BSImagespaceShaderWaterDisplacementRainRipple_ctor {
-struct Object;
+struct BSImagespaceShaderWaterDisplacementRainRipple;
 
 struct Member158_Object
 {
 	char data[0x70];
 };
 
-struct Object
+struct BSImagespaceShaderWaterDisplacementRainRipple
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -13463,9 +13463,9 @@ struct Object
 	char pad18[0x100];
 	void** pVtable118;
 	char pad120[0x38];
-	Member158_Object k158;
-	char* p1c8;
-	char* p1d0;
+	Member158_Object pTextures;
+	char* pTechniqueName;
+	char* pFXFilename;
 };
 
 extern char str_BSISWaterDisplacementRainRipple[];
@@ -13474,19 +13474,19 @@ extern char str_ISWaterDisplacementRainRipple[];
 extern void* BSImagespaceShaderWaterDisplacementRainRipple_vftable_NiRefObject[];
 extern void* BSImagespaceShaderWaterDisplacementRainRipple_vftable_BSReloadShaderI[];
 extern void* BSImagespaceShaderWaterDisplacementRainRipple_vftable[];
-void BSImagespaceShader_ctor(Object*, void*);
+void BSImagespaceShader_ctor(BSImagespaceShaderWaterDisplacementRainRipple*, void*);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(void*, unsigned int);
-void BSImagespaceShader_Initialize(Object*);
+void BSImagespaceShader_Initialize(BSImagespaceShaderWaterDisplacementRainRipple*);
 
-Object* BSImagespaceShaderWaterDisplacementRainRipple_ctor(Object* apThis)
+BSImagespaceShaderWaterDisplacementRainRipple* BSImagespaceShaderWaterDisplacementRainRipple_ctor(BSImagespaceShaderWaterDisplacementRainRipple* apThis)
 {
 	BSImagespaceShader_ctor(apThis, str_ISWaterDisplacementRainRipple);
 	apThis->pVtable = BSImagespaceShaderWaterDisplacementRainRipple_vftable_NiRefObject;
 	apThis->pVtable10 = BSImagespaceShaderWaterDisplacementRainRipple_vftable_BSReloadShaderI;
 	apThis->pVtable118 = BSImagespaceShaderWaterDisplacementRainRipple_vftable;
-	NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&apThis->k158, 1);
-	apThis->p1c8 = str_BSISWaterDisplacementRainRipple;
-	apThis->p1d0 = str_ISWaterDisplacement;
+	NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&apThis->pTextures, 1);
+	apThis->pTechniqueName = str_BSISWaterDisplacementRainRipple;
+	apThis->pFXFilename = str_ISWaterDisplacement;
 	BSImagespaceShader_Initialize(apThis);
 	return apThis;
 }
@@ -14251,13 +14251,13 @@ void* ImageSpaceData_ctor(void* apThis)
 namespace ns_BSImagespaceShaderFXAA_dtor {
 // BSImagespaceShaderFXAA_dtor: runs ImageSpaceShaderParam_dtor on its part at +0x240, then BSImagespaceShader_dtor on itself.
 // src: reasoned (name unknown)
-struct Inner {
+struct ImageSpaceShaderParam {
     uint64_t unk00;  // 00
 
     void ImageSpaceShaderParam_dtor();
 };
 
-struct Object {
+struct BSImagespaceShaderFXAA {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -14265,78 +14265,78 @@ struct Object {
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t VertexShaderMap_pTerminator;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t VertexShaderMap_pTable;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
+    uint64_t HullShaderMap_pTerminator;  // 68
     uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t HullShaderMap_pTable;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t DomainShaderMap_pTerminator;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
+    uint64_t DomainShaderMap_pTable;  // A8
     uint64_t unkB0;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
+    uint64_t PixelShaderMap_pTerminator;  // C8
     uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
+    uint64_t PixelShaderMap_pTable;  // D8
     uint64_t unkE0;  // E0
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
+    uint64_t ComputeShaderMap_pTerminator;  // F8
     uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t ComputeShaderMap_pTable;  // 108
+    uint64_t pFXPFilename;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
+    uint64_t pEffectList_m_pBase;  // 130
     uint64_t unk138;  // 138
     uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
+    uint64_t pEffectParamList_m_pBase;  // 148
     uint64_t unk150;  // 150
     uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
+    uint64_t pTextures_m_pBase;  // 160
     uint64_t unk168;  // 168
     uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
+    uint64_t pVSTextures_m_pBase;  // 178
     uint64_t unk180;  // 180
     uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
+    uint64_t pEffectInputs_m_pBase;  // 190
     uint64_t unk198;  // 198
     uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
+    uint64_t pEffectOutput_m_pBase;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
     uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
+    uint64_t pTechniqueName;  // 1C8
+    uint64_t pFXFilename;  // 1D0
     uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
+    uint64_t VertexConstantNamesA_pBuffer;  // 1E0
     uint64_t unk1E8;  // 1E8
     uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
+    uint64_t PixelConstantNamesA_pBuffer;  // 1F8
     uint64_t unk200;  // 200
     uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
+    uint64_t TextureNamesA_pBuffer;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t VSTextureNamesA_pBuffer;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
-    Inner part;  // 240
+    ImageSpaceShaderParam part;  // 240
 
     void BSImagespaceShader_dtor();
     void BSImagespaceShaderFXAA_dtor();
 };
 
-void Object::BSImagespaceShaderFXAA_dtor()
+void BSImagespaceShaderFXAA::BSImagespaceShaderFXAA_dtor()
 {
     part.ImageSpaceShaderParam_dtor();
     BSImagespaceShader_dtor();
@@ -15773,22 +15773,22 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member240
+struct ImageSpaceShaderParam
 {
 	char data[0x8];
 };
 
-struct Object
+struct BSImagespaceShaderFXAA
 {
 	char pad00[0x240];
-	Member240 k240;
+	ImageSpaceShaderParam Param;
 };
 void ImageSpaceShaderParam_dtor(void* apThis);
-void BSImagespaceShader_dtor(Object* apThis);
+void BSImagespaceShader_dtor(BSImagespaceShaderFXAA* apThis);
 
-Object* BSImagespaceShaderFXAA_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BSImagespaceShaderFXAA* BSImagespaceShaderFXAA_scalar_deleting_dtor(BSImagespaceShaderFXAA* apThis, unsigned int auiFlags)
 {
-	ImageSpaceShaderParam_dtor(&apThis->k240);
+	ImageSpaceShaderParam_dtor(&apThis->Param);
 	BSImagespaceShader_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -18555,45 +18555,45 @@ __m128* BSLight_GetDynamicPosition(Object* object, __m128* result)
 
 // @f4 0x142801f20
 namespace ns_BSImagespaceShaderAlphaBlend_GetImagespaceFXMacros {
-struct Pair {
-    void* first;
-    void* second;
+struct ShaderMacro {
+    void* Name;
+    void* Definition;
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair* BSImagespaceShaderAlphaBlend_GetImagespaceFXMacros(void* self, Pair* out)
+ShaderMacro* BSImagespaceShaderAlphaBlend_GetImagespaceFXMacros(void* self, ShaderMacro* out)
 {
-    out->first = 0;
-    out->second = 0;
+    out->Name = 0;
+    out->Definition = 0;
     return out;
 }
 }   // namespace ns_BSImagespaceShaderAlphaBlend_GetImagespaceFXMacros
 
 // @f4 0x142801f30
 namespace ns_BSImagespaceShaderAmbientOcclusion_GetImagespaceFXMacros {
-struct Pair {
-    void* first;
-    void* second;
+struct ShaderMacro {
+    void* Name;
+    void* Definition;
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair* BSImagespaceShaderAmbientOcclusion_GetImagespaceFXMacros(void* self, Pair* out)
+ShaderMacro* BSImagespaceShaderAmbientOcclusion_GetImagespaceFXMacros(void* self, ShaderMacro* out)
 {
-    out->first = 0;
-    out->second = 0;
+    out->Name = 0;
+    out->Definition = 0;
     return out;
 }
 }   // namespace ns_BSImagespaceShaderAmbientOcclusion_GetImagespaceFXMacros
 
 // @f4 0x142801f40
 namespace ns_BSImagespaceShaderAmbientOcclusionBlur_GetImagespaceFXMacros {
-struct Pair {
+struct ShaderMacro {
     void* first;
     void* second;
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair* BSImagespaceShaderAmbientOcclusionBlur_GetImagespaceFXMacros(void* self, Pair* out)
+ShaderMacro* BSImagespaceShaderAmbientOcclusionBlur_GetImagespaceFXMacros(void* self, ShaderMacro* out)
 {
     out->first = 0;
     out->second = 0;
@@ -18677,7 +18677,7 @@ Descriptor* BSImagespaceShaderBlur15_GetImagespaceFXMacros(Describer* describer,
 
 // @f4 0x142801fe0
 namespace ns_BSImagespaceShaderBlur3_GetImagespaceFXMacros {
-struct BSGraphics_ShaderMacro // src: PDB 1.10.155
+struct ShaderMacro // src: PDB 1.10.155
 {
     const char *Name;
     const char *Definition;
@@ -18687,9 +18687,9 @@ extern const char str_TEXTAP[];  // "TEXTAP"
 extern const char str_3[];  // "3"
 
 // BSImagespaceShaderBlur3::GetImagespaceFXMacros  // src: PDB 1.10.155
-BSGraphics_ShaderMacro *BSImagespaceShaderBlur3_GetImagespaceFXMacros(
+ShaderMacro *BSImagespaceShaderBlur3_GetImagespaceFXMacros(
     void *thisPtr,
-    BSGraphics_ShaderMacro *apMacros)
+    ShaderMacro *apMacros)
 {
     apMacros->Name = str_TEXTAP;
     apMacros->Definition = str_3;
@@ -19235,12 +19235,12 @@ struct ShaderMacro {
 };
 
 // Stand-in for BSImagespaceShaderBrightPassBlur3.
-struct BrightPassBlur3Shader {
+struct BSImagespaceShaderBrightPassBlur3 {
     ShaderMacro* BSImagespaceShaderBrightPassBlur3_GetImagespaceFXMacros(ShaderMacro* defines);
 };
 
 // src: RTTI - BSImagespaceShaderBrightPassBlur3, virtual function slot 17: the shader's defines, null-terminated.
-ShaderMacro* BrightPassBlur3Shader::BSImagespaceShaderBrightPassBlur3_GetImagespaceFXMacros(ShaderMacro* defines)
+ShaderMacro* BSImagespaceShaderBrightPassBlur3::BSImagespaceShaderBrightPassBlur3_GetImagespaceFXMacros(ShaderMacro* defines)
 {
     defines[0].name = "TEXTAP";
     defines[0].definition = "3";
@@ -19580,16 +19580,16 @@ ShaderMacroTable BSImagespaceShaderBrightPassHDRBlurY15_270CS::GetImagespaceFXMa
 
 // @f4 0x142802a30
 namespace ns_BSImagespaceShaderCopy_GetImagespaceFXMacros {
-struct Pair {
-    void* first;
-    void* second;
+struct ShaderMacro {
+    void* Name;
+    void* Definition;
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair* BSImagespaceShaderCopy_GetImagespaceFXMacros(void* self, Pair* out)
+ShaderMacro* BSImagespaceShaderCopy_GetImagespaceFXMacros(void* self, ShaderMacro* out)
 {
-    out->first = 0;
-    out->second = 0;
+    out->Name = 0;
+    out->Definition = 0;
     return out;
 }
 }   // namespace ns_BSImagespaceShaderCopy_GetImagespaceFXMacros
@@ -19726,13 +19726,13 @@ Descriptor* BSImagespaceShaderCopyWaterMask_GetImagespaceFXMacros(Describer* des
 
 // @f4 0x142802b30
 namespace ns_BSImagespaceShaderDepthOfField_GetImagespaceFXMacros {
-struct Pair {
+struct ShaderMacro {
     void* first;
     void* second;
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-Pair* BSImagespaceShaderDepthOfField_GetImagespaceFXMacros(void* self, Pair* out)
+ShaderMacro* BSImagespaceShaderDepthOfField_GetImagespaceFXMacros(void* self, ShaderMacro* out)
 {
     out->first = 0;
     out->second = 0;
@@ -19768,10 +19768,10 @@ Descriptor* BSImagespaceShaderDepthOfFieldFogged_GetImagespaceFXMacros(Describer
 
 // @f4 0x142802b70
 namespace ns_BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros {
-struct Obj {
+struct BSImagespaceShaderDepthOfFieldSplitScreen {
     char m_pad[1];
 };
-void* BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros(Obj* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros(BSImagespaceShaderDepthOfFieldSplitScreen* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
 }   // namespace ns_BSImagespaceShaderDepthOfFieldSplitScreen_GetImagespaceFXMacros
 
 // @f4 0x142802b80
@@ -19828,10 +19828,10 @@ ShaderMacroTable BSImagespaceShaderDistantBlurFogged::GetImagespaceFXMacros()
 
 // @f4 0x142802bf0
 namespace ns_BSImagespaceShaderDoubleVision_GetImagespaceFXMacros {
-struct Obj {
+struct BSImagespaceShaderDoubleVision {
     char m_pad[1];
 };
-void* BSImagespaceShaderDoubleVision_GetImagespaceFXMacros(Obj* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderDoubleVision_GetImagespaceFXMacros(BSImagespaceShaderDoubleVision* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
 }   // namespace ns_BSImagespaceShaderDoubleVision_GetImagespaceFXMacros
 
 // @f4 0x142802c00
@@ -19862,26 +19862,26 @@ Descriptor* BSImagespaceShaderDownsampleDepth_GetImagespaceFXMacros(Describer* d
 
 // @f4 0x142802c30
 namespace ns_BSImagespaceShaderFXAA_GetImagespaceFXMacros {
-struct Obj {
+struct BSImagespaceShaderFXAA {
     char m_pad[1];
 };
-void* BSImagespaceShaderFXAA_GetImagespaceFXMacros(Obj* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderFXAA_GetImagespaceFXMacros(BSImagespaceShaderFXAA* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
 }   // namespace ns_BSImagespaceShaderFXAA_GetImagespaceFXMacros
 
 // @f4 0x142802c40
 namespace ns_BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros {
-struct Obj {
+struct BSImagespaceShaderFullScreenColor {
     char m_pad[1];
 };
-void* BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros(Obj* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros(BSImagespaceShaderFullScreenColor* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
 }   // namespace ns_BSImagespaceShaderFullScreenColor_GetImagespaceFXMacros
 
 // @f4 0x142802c50
 namespace ns_BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros {
-struct Obj {
+struct BSImagespaceShaderGammaCorrect {
     char m_pad[1];
 };
-void* BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros(Obj* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros(BSImagespaceShaderGammaCorrect* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
 }   // namespace ns_BSImagespaceShaderGammaCorrect_GetImagespaceFXMacros
 
 // @f4 0x142802c60
@@ -20146,11 +20146,11 @@ extern const char str_16[];
 extern const char str_empty[];
 extern const char str_LUM[];
 
-class ImageSpaceShader {
+class BSImagespaceShaderHDRDownSample16LumClamp {
 public:
     ShaderDefines BSImagespaceShaderHDRDownSample16LumClamp_GetImagespaceFXMacros();
 };
-ShaderDefines ImageSpaceShader::BSImagespaceShaderHDRDownSample16LumClamp_GetImagespaceFXMacros()
+ShaderDefines BSImagespaceShaderHDRDownSample16LumClamp::BSImagespaceShaderHDRDownSample16LumClamp_GetImagespaceFXMacros()
 {
     ShaderDefines result = { {
         ShaderMacro("DOWNSAMPLE", str_16),
@@ -20408,10 +20408,10 @@ const char** BuildStringDescriptor(const void*, const char** fields) {
 
 // @f4 0x1428031e0
 namespace ns_BSImagespaceShaderHUDGlass_GetImagespaceFXMacros {
-struct Obj {
+struct BSImagespaceShaderHUDGlass {
     char m_pad[1];
 };
-void* BSImagespaceShaderHUDGlass_GetImagespaceFXMacros(Obj* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
+void* BSImagespaceShaderHUDGlass_GetImagespaceFXMacros(BSImagespaceShaderHUDGlass* self, void** dst) { dst[0] = 0; dst[1] = 0; return dst; }
 }   // namespace ns_BSImagespaceShaderHUDGlass_GetImagespaceFXMacros
 
 // @f4 0x1428031f0

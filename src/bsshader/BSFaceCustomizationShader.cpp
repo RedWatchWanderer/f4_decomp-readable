@@ -11,36 +11,36 @@
 
 // @f4 0x142883b20
 namespace ns_BSFaceCustomizationShader_dtor {
-class ShaderResource
+class BSTriShape
 {
 public:
-    virtual ~ShaderResource();
+    virtual ~BSTriShape();
     virtual void DeleteThis();
     volatile long references;
 };
 
-struct FaceCustomizationShader
+struct BSFaceCustomizationShader
 {
     const void* const* shaderDispatch;
-    uint32_t references;
+    uint32_t m_uiRefCount;
     const void* const* secondaryDispatch;
     unsigned char shaderState[0x108];
-    ShaderResource* resource;
+    BSTriShape* spScreenTriShape;
 };
 
 extern const void* const BSFaceCustomizationShader_vftable_NiRefObject[];
 extern const void* const BSFaceCustomizationShader_vftable_BSReloadShaderI[];
-extern FaceCustomizationShader* BSFaceCustomizationShader_pInstance;
+extern BSFaceCustomizationShader* BSFaceCustomizationShader_pInstance;
 
-void BSShader_dtor(FaceCustomizationShader* shader);
+void BSShader_dtor(BSFaceCustomizationShader* shader);
 
-void BSFaceCustomizationShader_dtor(FaceCustomizationShader* shader)
+void BSFaceCustomizationShader_dtor(BSFaceCustomizationShader* shader)
 {
     shader->shaderDispatch = BSFaceCustomizationShader_vftable_NiRefObject;
     shader->secondaryDispatch = BSFaceCustomizationShader_vftable_BSReloadShaderI;
     BSFaceCustomizationShader_pInstance = 0;
 
-    ShaderResource* resource = shader->resource;
+    BSTriShape* resource = shader->spScreenTriShape;
     if (resource && !_InterlockedDecrement(&resource->references))
         resource->DeleteThis();
 
@@ -450,5 +450,5 @@ int BSFaceCustomizationShader_GetTechniqueCount(void)
 // @f4 0x142884440
 namespace ns_BSFaceCustomizationShader_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* BSFaceCustomizationShader_vftable_NiRefObject[];extern void* BSFaceCustomizationShader_vftable_BSReloadShaderI[];extern void* BSFaceCustomizationShader_pInstance;struct Ref{virtual void v0();virtual void DeleteThis();long count;};
-struct Object{void* vtable;void* field08;void* secondVtable;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;Ref* ref;void BSShader_dtor();Object* BSFaceCustomizationShader_scalar_deleting_dtor(unsigned);};Object* Object::BSFaceCustomizationShader_scalar_deleting_dtor(unsigned flags){vtable=BSFaceCustomizationShader_vftable_NiRefObject;secondVtable=BSFaceCustomizationShader_vftable_BSReloadShaderI;BSFaceCustomizationShader_pInstance=0;Ref* p=ref;if(p&&!_InterlockedDecrement(&p->count))p->DeleteThis();BSShader_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+struct BSFaceCustomizationShader{void* vtable;void* field08;void* secondVtable;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;Ref* ref;void BSShader_dtor();BSFaceCustomizationShader* BSFaceCustomizationShader_scalar_deleting_dtor(unsigned);};BSFaceCustomizationShader* BSFaceCustomizationShader::BSFaceCustomizationShader_scalar_deleting_dtor(unsigned flags){vtable=BSFaceCustomizationShader_vftable_NiRefObject;secondVtable=BSFaceCustomizationShader_vftable_BSReloadShaderI;BSFaceCustomizationShader_pInstance=0;Ref* p=ref;if(p&&!_InterlockedDecrement(&p->count))p->DeleteThis();BSShader_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_BSFaceCustomizationShader_scalar_deleting_dtor

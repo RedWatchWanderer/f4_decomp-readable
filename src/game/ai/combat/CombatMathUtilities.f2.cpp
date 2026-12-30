@@ -14,7 +14,7 @@
 
 // @f4 0x1408c4e60
 namespace ns_CombatMathUtilities_CheckIntersection_Line_AABB {
-struct Ray
+struct Line
 {
     float origin[3];
     float dir[3];
@@ -31,7 +31,7 @@ extern float real_ff7fffff;
 extern float real_7f7fffff;
 extern float real_3f800000;
 
-bool CombatMathUtilities_CheckIntersection_Line(const Ray* ray, const Box* box)
+bool CombatMathUtilities_CheckIntersection_Line(const Line* ray, const Box* box)
 {
     float tmin = real_ff7fffff;
     float tmax = real_7f7fffff;
@@ -118,18 +118,18 @@ bool CombatMathUtilities::CheckIntersection(LineSegment const& arLineSegment, Pl
 namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_AABB {
 extern float real_3f800000;
 
-struct Ray {
+struct LineSegment {
     float origin[3];
     float direction[3];
 };
 
-struct Bounds {
+struct AABB {
     float unk00;
     float minimum[3];
     float maximum[3];
 };
 
-bool CombatMathUtilities_CheckIntersection_LineSegment_AABB(const Ray* ray, const Bounds* bounds)
+bool CombatMathUtilities_CheckIntersection_LineSegment_AABB(const LineSegment* ray, const AABB* bounds)
 {
     const float one = real_3f800000;
     float upper = 0.0f;
@@ -1233,20 +1233,20 @@ void CreateCapsule(Actor *apActor, const NiPoint3 &arLocation,
 
 // @f4 0x1408cb6d0
 namespace ns_CombatMathUtilities_CalculateIntersectionInternal {
-struct Ray
+struct LineSegment
 {
     float origin[3];
     float direction[3];
 };
 
-struct Bounds
+struct AABB
 {
     uint32_t flags;
     float minimum[3];
     float maximum[3];
 };
 
-bool CombatMathUtilities_CalculateIntersectionInternal(const Ray* ray, const Bounds* bounds, float* nearDistance, float* farDistance)
+bool CombatMathUtilities_CalculateIntersectionInternal(const LineSegment* ray, const AABB* bounds, float* nearDistance, float* farDistance)
 {
     bool intersects = true;
     for (uint32_t axis = 0; axis < 3; ++axis)
@@ -1325,24 +1325,24 @@ NiPoint3 CombatMathUtilities::CalculateSupport(const Sphere& arSphere, const NiP
 
 // @f4 0x1408cb980
 namespace ns_CombatMathUtilities_CalculateSupport_Cone {
-struct ConePoint {
+struct NiPoint3 {
   float x, y, z;
-  ConePoint(float a, float b, float c) : x(a), y(b), z(c) {}
-  ConePoint(const ConePoint &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const ConePoint &rhs) const {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  ConePoint operator*(float scale) const {
-    return ConePoint(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(float scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  ConePoint operator+(const ConePoint &rhs) const {
-    return ConePoint(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  ConePoint operator-(const ConePoint &rhs) const {
-    return ConePoint(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  ConePoint cross(const ConePoint &rhs) const {
-    return ConePoint(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z, x * rhs.y - y * rhs.x);
+  NiPoint3 cross(const NiPoint3 &rhs) const {
+    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z, x * rhs.y - y * rhs.x);
   }
   void normalize() {
     float length = sqrtf(dot(*this));
@@ -1352,68 +1352,68 @@ struct ConePoint {
       y *= inv;
       z *= inv;
     } else {
-      *this = ConePoint(0, 0, 0);
+      *this = NiPoint3(0, 0, 0);
     }
   }
 };
 
-struct ConeAxisSegment {
-  ConePoint origin;
-  ConePoint axis;
-  ConePoint end() const { return origin + axis; }
+struct LineSegment {
+  NiPoint3 origin;
+  NiPoint3 axis;
+  NiPoint3 end() const { return origin + axis; }
 };
 
-struct TruncatedCone {
+struct Cone {
   unsigned shapeType;
-  ConeAxisSegment segment;
+  LineSegment segment;
   float axisLength;
   float baseRadius, topRadius;
 };
 
-ConePoint CombatMathUtilities_CalculateSupport_Cone(const TruncatedCone &cone, const ConePoint &direction) {
-  ConePoint radial = cone.segment.axis.cross(direction).cross(cone.segment.axis);
+NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const Cone &cone, const NiPoint3 &direction) {
+  NiPoint3 radial = cone.segment.axis.cross(direction).cross(cone.segment.axis);
   radial.normalize();
-  const ConePoint base = cone.segment.origin + radial * cone.baseRadius;
-  const ConePoint top = radial * cone.topRadius + cone.segment.end();
+  const NiPoint3 base = cone.segment.origin + radial * cone.baseRadius;
+  const NiPoint3 top = radial * cone.topRadius + cone.segment.end();
   return direction.dot(top - base) < 0.0f ? base : top;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Cone
 
 // @f4 0x1408cbc50
 namespace ns_CombatMathUtilities_CalculateSupport_Box {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point operator*(float scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3 operator*(float scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  float dot(const Point &rhs) const {
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point(const Point &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
 };
-struct BoxAxis {
+struct NiMatrix3 {
   float x, y, z;
   float w;
-  operator Point() const { return Point(x, y, z); }
+  operator NiPoint3() const { return NiPoint3(x, y, z); }
 };
-struct OrientedBox {
-  BoxAxis origin;
-  BoxAxis axes[3];
-  Point center;
+struct Box {
+  NiMatrix3 origin;
+  NiMatrix3 axes[3];
+  NiPoint3 center;
   float extents[3];
 };
 
-Point CombatMathUtilities_CalculateSupport_Box(const OrientedBox &box, const Point &direction) {
-  Point result = box.center;
+NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction) {
+  NiPoint3 result = box.center;
   for (unsigned i = 0; i < 3; ++i) {
-    const Point axis = box.axes[i];
+    const NiPoint3 axis = box.axes[i];
     const float projection = direction.dot(axis);
     const float sign =
         projection > 0.0f ? 1.0f : (projection < 0.0f ? -1.0f : 0.0f);
@@ -41256,41 +41256,41 @@ float CalculateDistance(const Point &arShape1,
 
 // @f4 0x14091df50
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) {
     x = rhs.x;
     y = rhs.y;
     z = rhs.z;
   }
-  float dot(const Point &rhs) const {
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(float scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(float scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -41298,39 +41298,39 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
 struct SweptBox {
   unsigned shapeData[2];
-  Point minimum, maximum, sweep;
+  NiPoint3 minimum, maximum, sweep;
 };
 struct SweptBoundsPair {
   unsigned shapeType;
   SweptBox box;
-  Point sweep;
+  NiPoint3 sweep;
 };
-extern Point CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(const SweptBox &, const Point &);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(const SweptBox &, const NiPoint3 &);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere(const SweptBoundsPair &swept, const RoundedPatch &rounded,
-                    const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(swept.box, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere(const SweptBoundsPair &swept, const RoundedPatch &rounded,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(swept.box, direction);
   if (swept.sweep.dot(direction) > 0.0f)
     first += swept.sweep;
-  Point opposite(direction);
+  NiPoint3 opposite(direction);
   opposite = -opposite;
-  Point second = rounded.origin + opposite.normalized() * rounded.radius;
+  NiPoint3 second = rounded.origin + opposite.normalized() * rounded.radius;
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = rounded.edges[i];
+    const NiPoint3 &edge = rounded.edges[i];
     if (edge.dot(opposite) > 0.0f)
       second += edge;
   }
@@ -41340,37 +41340,37 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere(const SweptBou
 
 // @f4 0x140920070
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const Point &rhs) const {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(float scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(float scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -41378,100 +41378,100 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
-struct BoxAxis {
+struct NiMatrix3 {
   float x, y, z;
   float w;
-  operator Point() const { return Point(x, y, z); }
+  operator NiPoint3() const { return NiPoint3(x, y, z); }
 };
-struct __declspec(align(16)) OrientedBox {
-  BoxAxis origin;
-  BoxAxis axes[3];
-  Point center;
+struct __declspec(align(16)) Box {
+  NiMatrix3 origin;
+  NiMatrix3 axes[3];
+  NiPoint3 center;
   float extents[3];
 };
 
 struct SweptOrientedBox {
-  BoxAxis bounds[2];
-  OrientedBox box;
+  NiMatrix3 bounds[2];
+  Box box;
   struct __declspec(align(16)) Edge {
-    Point value;
+    NiPoint3 value;
   };
   Edge edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_Box(const OrientedBox &box, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere(const SweptOrientedBox &swept, const RoundedPatch &rounded,
-                    const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_Box(swept.box, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere(const SweptOrientedBox &swept, const RoundedPatch &rounded,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = CombatMathUtilities_CalculateSupport_Box(swept.box, direction);
   const float axisY = direction.y;
   const float axisX = direction.x;
   const float axisZ = direction.z;
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = swept.edges[i].value;
+    const NiPoint3 &edge = swept.edges[i].value;
     if (edge.x * axisX + edge.y * axisY + edge.z * axisZ > 0.0f)
       first += edge;
   }
-  const Point opposite = -Point(axisX, axisY, axisZ);
-  Point second = rounded.origin + opposite.normalized() * rounded.radius;
+  const NiPoint3 opposite = -NiPoint3(axisX, axisY, axisZ);
+  NiPoint3 second = rounded.origin + opposite.normalized() * rounded.radius;
   if (rounded.edges[0].dot(opposite) > 0.0f)
     second += rounded.edges[0];
   if (rounded.edges[1].dot(opposite) > 0.0f)
     second += rounded.edges[1];
   first = first - second;
-  return Point(first);
+  return NiPoint3(first);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere
 
 // @f4 0x140922600
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) {
     y = rhs.y;
     x = rhs.x;
     z = rhs.z;
   }
-  float dot(Point rhs) const {
+  float dot(NiPoint3 rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(float scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(float scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -41479,44 +41479,44 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
 struct Capsule {
   unsigned type;
-  Point origin, axis;
+  NiPoint3 origin, axis;
   float axisLengthSquared, radius;
 };
 struct SweptCapsule {
   unsigned shapeData[2];
   Capsule capsule;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere(const SweptCapsule &swept, const RoundedPatch &rounded,
-                    const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere(const SweptCapsule &swept, const RoundedPatch &rounded,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = swept.edges[i];
+    const NiPoint3 &edge = swept.edges[i];
     if (edge.dot(direction) > 0.0f)
       first += edge;
   }
-  Point opposite(direction);
+  NiPoint3 opposite(direction);
   opposite = -opposite;
-  Point second = rounded.origin + opposite.normalized() * rounded.radius;
+  NiPoint3 second = rounded.origin + opposite.normalized() * rounded.radius;
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = rounded.edges[i];
+    const NiPoint3 &edge = rounded.edges[i];
     if (edge.dot(opposite) > 0.0f)
       second += edge;
   }
@@ -41526,41 +41526,41 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere(const Swept
 
 // @f4 0x140924a60
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) {
     y = rhs.y;
     x = rhs.x;
     z = rhs.z;
   }
-  float dot(Point rhs) const {
+  float dot(NiPoint3 rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(float scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(float scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -41568,52 +41568,52 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
-struct ConeAxisSegment {
-  Point origin;
-  Point axis;
-  Point end() const { return origin + axis; }
+struct LineSegment {
+  NiPoint3 Start;
+  NiPoint3 Vector;
+  NiPoint3 end() const { return Start + Vector; }
 };
 
-struct TruncatedCone {
+struct Cone {
   unsigned shapeType;
-  ConeAxisSegment segment;
+  LineSegment segment;
   float axisLength;
   float baseRadius, topRadius;
 };
 
 struct SweptCone {
   unsigned shapeData[2];
-  TruncatedCone cone;
-  Point edges[2];
+  Cone cone;
+  NiPoint3 edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_Cone(const TruncatedCone &cone, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const Cone &cone, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere(const SweptCone &swept, const RoundedPatch &rounded,
-                    const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere(const SweptCone &swept, const RoundedPatch &rounded,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = swept.edges[i];
+    const NiPoint3 &edge = swept.edges[i];
     if (edge.dot(direction) > 0.0f)
       first += edge;
   }
-  Point opposite(direction);
+  NiPoint3 opposite(direction);
   opposite = -opposite;
-  Point second = rounded.origin + opposite.normalized() * rounded.radius;
+  NiPoint3 second = rounded.origin + opposite.normalized() * rounded.radius;
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = rounded.edges[i];
+    const NiPoint3 &edge = rounded.edges[i];
     if (edge.dot(opposite) > 0.0f)
       second += edge;
   }
@@ -41623,41 +41623,41 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere(const SweptCon
 
 // @f4 0x140926ec0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) {
     y = rhs.y;
     x = rhs.x;
     z = rhs.z;
   }
-  float dot(Point rhs) const {
+  float dot(NiPoint3 rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(float scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(float scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -41665,46 +41665,46 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
-struct Plane {
+struct HalfSpace {
   unsigned type;
-  Point normal;
+  NiPoint3 normal;
   float planeConstant;
-  Point origin;
+  NiPoint3 origin;
 };
 struct SweptPlane {
   unsigned shapeData[2];
-  Plane plane;
-  Point edges[2];
+  HalfSpace plane;
+  NiPoint3 edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_HalfSpace(const Plane &plane,
-                                   const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const HalfSpace &plane,
+                                   const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere(const SweptPlane &swept, const RoundedPatch &rounded,
-                    const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere(const SweptPlane &swept, const RoundedPatch &rounded,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = swept.edges[i];
+    const NiPoint3 &edge = swept.edges[i];
     if (edge.dot(direction) > 0.0f)
       first += edge;
   }
-  Point opposite(direction);
+  NiPoint3 opposite(direction);
   opposite = -opposite;
-  Point second = rounded.origin + opposite.normalized() * rounded.radius;
+  NiPoint3 second = rounded.origin + opposite.normalized() * rounded.radius;
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = rounded.edges[i];
+    const NiPoint3 &edge = rounded.edges[i];
     if (edge.dot(opposite) > 0.0f)
       second += edge;
   }
@@ -41857,37 +41857,37 @@ SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Sphere(const Rounde
 
 // @f4 0x14092a8e0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB {
-struct SupportPoint {
+struct NiPoint3 {
   float x, y, z;
-  SupportPoint(float a, float b, float c) : x(a), y(b), z(c) {}
-  SupportPoint(const SupportPoint &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const SupportPoint &rhs) const {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  SupportPoint operator*(const float &scale) const {
-    return SupportPoint(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(const float &scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  SupportPoint operator+(const SupportPoint &rhs) const {
-    return SupportPoint(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  SupportPoint operator-(const SupportPoint &rhs) const {
-    return SupportPoint(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  SupportPoint operator-() const {
-    SupportPoint result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  SupportPoint &operator+=(const SupportPoint &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  SupportPoint normalized() const {
-    SupportPoint unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -41895,32 +41895,32 @@ struct SupportPoint {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = SupportPoint(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  SupportPoint normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  SupportPoint edges[2];
+  NiPoint3 edges[2];
 };
 
 struct SweptBox {
-  SupportPoint normal;
-  SupportPoint minimum, maximum, edges[2];
+  NiPoint3 normal;
+  NiPoint3 minimum, maximum, edges[2];
 };
 
-SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB(const RoundedPatch &rounded, const SweptBox &box,
-                           const SupportPoint &direction) {
-  SupportPoint first = rounded.origin + direction.normalized() * rounded.radius;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB(const RoundedPatch &rounded, const SweptBox &box,
+                           const NiPoint3 &direction) {
+  NiPoint3 first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
     first += rounded.edges[0];
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
-  const SupportPoint opposite = -direction;
-  SupportPoint second(opposite.x > 0.0f ? box.maximum.x : box.minimum.x,
+  const NiPoint3 opposite = -direction;
+  NiPoint3 second(opposite.x > 0.0f ? box.maximum.x : box.minimum.x,
                       opposite.y > 0.0f ? box.maximum.y : box.minimum.y,
                       opposite.z > 0.0f ? box.maximum.z : box.minimum.z);
   if (box.edges[0].dot(opposite) > 0.0f)
@@ -41933,37 +41933,37 @@ SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB(const R
 
 // @f4 0x14092ab90
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const Point &rhs) const {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(const float &scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(const float &scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -41971,52 +41971,52 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
-struct BoxAxis {
+struct NiMatrix3 {
   float x, y, z;
   float w;
-  operator Point() const { return Point(x, y, z); }
+  operator NiPoint3() const { return NiPoint3(x, y, z); }
 };
-struct __declspec(align(16)) OrientedBox {
-  BoxAxis origin;
-  BoxAxis axes[3];
-  Point center;
+struct __declspec(align(16)) Box {
+  NiMatrix3 origin;
+  NiMatrix3 axes[3];
+  NiPoint3 center;
   float extents[3];
 };
 
 struct SweptOrientedBox {
-  BoxAxis bounds[2];
-  OrientedBox box;
+  NiMatrix3 bounds[2];
+  Box box;
   struct __declspec(align(16)) Edge {
-    Point value;
+    NiPoint3 value;
   };
   Edge edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_Box(const OrientedBox &box, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box(const RoundedPatch &rounded, const SweptOrientedBox &swept,
-                    const Point &direction) {
-  Point first = rounded.origin + direction.normalized() * rounded.radius;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box(const RoundedPatch &rounded, const SweptOrientedBox &swept,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
     first += rounded.edges[0];
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
-  const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_Box(swept.box, Point(opposite));
+  const NiPoint3 opposite = -direction;
+  NiPoint3 second = CombatMathUtilities_CalculateSupport_Box(swept.box, NiPoint3(opposite));
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = swept.edges[i].value;
+    const NiPoint3 &edge = swept.edges[i].value;
     if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
       second += edge;
   }
@@ -42026,37 +42026,37 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box(const RoundedPa
 
 // @f4 0x14092ae30
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const Point &rhs) const {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(const float &scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(const float &scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -42064,42 +42064,42 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
 struct Capsule {
   unsigned type;
-  Point origin, axis;
+  NiPoint3 origin, axis;
   float axisLengthSquared, radius;
 };
 struct SweptCapsule {
   unsigned shapeData[2];
   Capsule capsule;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule(const RoundedPatch &rounded, const SweptCapsule &swept,
-                    const Point &direction) {
-  Point first = rounded.origin + direction.normalized() * rounded.radius;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule(const RoundedPatch &rounded, const SweptCapsule &swept,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
     first += rounded.edges[0];
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
-  const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, Point(opposite));
+  const NiPoint3 opposite = -direction;
+  NiPoint3 second = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, NiPoint3(opposite));
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = swept.edges[i];
+    const NiPoint3 &edge = swept.edges[i];
     if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
       second += edge;
   }
@@ -42109,37 +42109,37 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule(const Round
 
 // @f4 0x14092b0b0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const Point &rhs) const {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(const float &scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(const float &scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -42147,50 +42147,50 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
-struct ConeAxisSegment {
-  Point origin;
-  Point axis;
-  Point end() const { return origin + axis; }
+struct LineSegment {
+  NiPoint3 Start;
+  NiPoint3 Vector;
+  NiPoint3 end() const { return Start + Vector; }
 };
 
-struct TruncatedCone {
+struct Cone {
   unsigned shapeType;
-  ConeAxisSegment segment;
+  LineSegment segment;
   float axisLength;
   float baseRadius, topRadius;
 };
 
 struct SweptCone {
   unsigned shapeData[2];
-  TruncatedCone cone;
-  Point edges[2];
+  Cone cone;
+  NiPoint3 edges[2];
 };
 
-extern Point CombatMathUtilities_CalculateSupport_Cone(const TruncatedCone &cone, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const Cone &cone, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone(const RoundedPatch &rounded, const SweptCone &swept,
-                    const Point &direction) {
-  Point first = rounded.origin + direction.normalized() * rounded.radius;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone(const RoundedPatch &rounded, const SweptCone &swept,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
     first += rounded.edges[0];
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
-  const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_Cone(swept.cone, Point(opposite));
+  const NiPoint3 opposite = -direction;
+  NiPoint3 second = CombatMathUtilities_CalculateSupport_Cone(swept.cone, NiPoint3(opposite));
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = swept.edges[i];
+    const NiPoint3 &edge = swept.edges[i];
     if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
       second += edge;
   }
@@ -42379,31 +42379,31 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092b5b0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point {
-struct SupportPoint {
+struct NiPoint3 {
   float x, y, z;
-  SupportPoint(float a, float b, float c) : x(a), y(b), z(c) {}
-  SupportPoint(const SupportPoint &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const SupportPoint &rhs) const {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  SupportPoint operator*(const float &scale) const {
-    return SupportPoint(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(const float &scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  SupportPoint operator+(const SupportPoint &rhs) const {
-    return SupportPoint(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  SupportPoint operator-(const SupportPoint &rhs) const {
-    return SupportPoint(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  SupportPoint operator-() const { return SupportPoint(-x, -y, -z); }
-  SupportPoint &operator+=(const SupportPoint &rhs) {
+  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  SupportPoint normalized() const {
-    SupportPoint unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -42411,29 +42411,29 @@ struct SupportPoint {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = SupportPoint(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 struct RoundedPatch {
-  SupportPoint normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  SupportPoint edges[2];
+  NiPoint3 edges[2];
 };
 struct Patch {
-  SupportPoint normal, origin;
-  SupportPoint edges[2];
+  NiPoint3 normal, origin;
+  NiPoint3 edges[2];
 };
-SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point(const RoundedPatch &rounded, const Patch &patch,
-                           const SupportPoint &direction) {
-  SupportPoint first = rounded.origin + direction.normalized() * rounded.radius;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point(const RoundedPatch &rounded, const Patch &patch,
+                           const NiPoint3 &direction) {
+  NiPoint3 first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
     first += rounded.edges[0];
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
-  const SupportPoint opposite = -direction;
-  SupportPoint second = patch.origin;
+  const NiPoint3 opposite = -direction;
+  NiPoint3 second = patch.origin;
   if (patch.edges[0].dot(opposite) > 0.0f)
     second += patch.edges[0];
   if (patch.edges[1].dot(opposite) > 0.0f)
@@ -42444,37 +42444,37 @@ SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point(const 
 
 // @f4 0x14092b7f0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2 {
-struct SupportPoint {
+struct NiPoint3 {
   float x, y, z;
-  SupportPoint(float a, float b, float c) : x(a), y(b), z(c) {}
-  SupportPoint(const SupportPoint &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const SupportPoint &rhs) const {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  SupportPoint operator*(const float &scale) const {
-    return SupportPoint(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(const float &scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  SupportPoint operator+(const SupportPoint &rhs) const {
-    return SupportPoint(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  SupportPoint operator-(const SupportPoint &rhs) const {
-    return SupportPoint(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  SupportPoint operator-() const {
-    SupportPoint result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  SupportPoint &operator+=(const SupportPoint &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  SupportPoint normalized() const {
-    SupportPoint unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -42482,74 +42482,74 @@ struct SupportPoint {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = SupportPoint(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  SupportPoint normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  SupportPoint edges[2];
+  NiPoint3 edges[2];
 };
 
 struct SweptBox {
   unsigned shapeData[2];
-  SupportPoint minimum, maximum, sweep;
+  NiPoint3 minimum, maximum, sweep;
 };
 
-SupportPoint CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2(const RoundedPatch &rounded, const SweptBox &box,
-                           const SupportPoint &direction) {
-  SupportPoint first = rounded.origin + direction.normalized() * rounded.radius;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2(const RoundedPatch &rounded, const SweptBox &box,
+                           const NiPoint3 &direction) {
+  NiPoint3 first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
     first += rounded.edges[0];
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
-  const SupportPoint opposite = -direction;
-  SupportPoint second(opposite.x > 0.0f ? box.maximum.x : box.minimum.x,
+  const NiPoint3 opposite = -direction;
+  NiPoint3 second(opposite.x > 0.0f ? box.maximum.x : box.minimum.x,
                       opposite.y > 0.0f ? box.maximum.y : box.minimum.y,
                       opposite.z > 0.0f ? box.maximum.z : box.minimum.z);
   if (box.sweep.dot(opposite) > 0.0f)
     second += box.sweep;
   first = first - second;
-  return SupportPoint(first);
+  return NiPoint3(first);
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2
 
 // @f4 0x14092ba60
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2 {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const Point &rhs) const {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(const float &scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(const float &scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -42557,48 +42557,48 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
-struct BoxAxis {
+struct NiMatrix3 {
   float x, y, z;
   float w;
-  operator Point() const { return Point(x, y, z); }
+  operator NiPoint3() const { return NiPoint3(x, y, z); }
 };
-struct __declspec(align(16)) OrientedBox {
-  BoxAxis origin;
-  BoxAxis axes[3];
-  Point center;
+struct __declspec(align(16)) Box {
+  NiMatrix3 origin;
+  NiMatrix3 axes[3];
+  NiPoint3 Center;
   float extents[3];
 };
 
 struct SweptOrientedBox {
-  BoxAxis bounds;
-  OrientedBox box;
-  Point sweep;
+  NiMatrix3 bounds;
+  Box box;
+  NiPoint3 sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_Box(const OrientedBox &box, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2(const RoundedPatch &rounded, const SweptOrientedBox &swept,
-                    const Point &direction) {
-  Point first = rounded.origin + direction.normalized() * rounded.radius;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2(const RoundedPatch &rounded, const SweptOrientedBox &swept,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
     first += rounded.edges[0];
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
-  const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_Box(swept.box, Point(opposite));
-  const Point &edge = swept.sweep;
+  const NiPoint3 opposite = -direction;
+  NiPoint3 second = CombatMathUtilities_CalculateSupport_Box(swept.box, NiPoint3(opposite));
+  const NiPoint3 &edge = swept.sweep;
   if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
     second += edge;
   return first - second;
@@ -42607,37 +42607,37 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2(const Rounded
 
 // @f4 0x14092bca0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2 {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const Point &rhs) const {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(const float &scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(const float &scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -42645,41 +42645,41 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
 struct Capsule {
   unsigned type;
-  Point origin, axis;
+  NiPoint3 origin, axis;
   float axisLengthSquared, radius;
 };
 struct SweptCapsule {
   unsigned shapeType;
   Capsule capsule;
-  Point sweep;
+  NiPoint3 sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2(const RoundedPatch &rounded, const SweptCapsule &swept,
-                    const Point &direction) {
-  Point first = rounded.origin + direction.normalized() * rounded.radius;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2(const RoundedPatch &rounded, const SweptCapsule &swept,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
     first += rounded.edges[0];
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
-  const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, Point(opposite));
-  const Point &edge = swept.sweep;
+  const NiPoint3 opposite = -direction;
+  NiPoint3 second = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, NiPoint3(opposite));
+  const NiPoint3 &edge = swept.sweep;
   if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
     second += edge;
   return first - second;
@@ -42688,37 +42688,37 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2(const Rou
 
 // @f4 0x14092bee0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2 {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const Point &rhs) const {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(const float &scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(const float &scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -42726,48 +42726,48 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
-struct ConeAxisSegment {
-  Point origin;
-  Point axis;
+struct LineSegment {
+  NiPoint3 Start;
+  NiPoint3 Vector;
 };
 
-struct TruncatedCone {
+struct Cone {
   unsigned shapeType;
-  ConeAxisSegment segment;
-  float axisLength;
+  LineSegment Segment;
+  float Segment_fSquaredLength;
   float baseRadius, topRadius;
 };
 
 struct SweptCone {
   unsigned shapeType;
-  TruncatedCone cone;
-  Point sweep;
+  Cone cone;
+  NiPoint3 sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_Cone(const TruncatedCone &cone, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const Cone &cone, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2(const RoundedPatch &rounded, const SweptCone &swept,
-                    const Point &direction) {
-  Point first = rounded.origin + direction.normalized() * rounded.radius;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2(const RoundedPatch &rounded, const SweptCone &swept,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
     first += rounded.edges[0];
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
-  const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_Cone(swept.cone, Point(opposite));
-  const Point &edge = swept.sweep;
+  const NiPoint3 opposite = -direction;
+  NiPoint3 second = CombatMathUtilities_CalculateSupport_Cone(swept.cone, NiPoint3(opposite));
+  const NiPoint3 &edge = swept.sweep;
   if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
     second += edge;
   return first - second;
@@ -42776,37 +42776,37 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2(const Rounde
 
 // @f4 0x14092c120
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2 {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  float dot(const Point &rhs) const {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(const float &scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(const float &scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -42814,42 +42814,42 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
-struct Plane {
+struct HalfSpace {
   unsigned type;
-  Point normal;
-  float planeConstant;
-  Point origin;
+  NiPoint3 m_Plane;
+  float m_Plane_fPosition;
+  NiPoint3 Point;
 };
 struct SweptPlane {
   unsigned shapeType;
-  Plane plane;
-  Point sweep;
+  HalfSpace plane;
+  NiPoint3 sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_HalfSpace(const Plane &plane, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const HalfSpace &plane, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(const RoundedPatch &rounded, const SweptPlane &swept,
-                    const Point &direction) {
-  Point first = rounded.origin + direction.normalized() * rounded.radius;
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(const RoundedPatch &rounded, const SweptPlane &swept,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = rounded.origin + direction.normalized() * rounded.radius;
   if (rounded.edges[0].dot(direction) > 0.0f)
     first += rounded.edges[0];
   if (rounded.edges[1].dot(direction) > 0.0f)
     first += rounded.edges[1];
-  const Point opposite = -direction;
-  Point second = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, Point(opposite));
-  const Point &edge = swept.sweep;
+  const NiPoint3 opposite = -direction;
+  NiPoint3 second = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, NiPoint3(opposite));
+  const NiPoint3 &edge = swept.sweep;
   if (edge.x * opposite.x + edge.y * opposite.y + edge.z * opposite.z > 0.0f)
     second += edge;
   return first - second;
@@ -44085,41 +44085,41 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092f480
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2 {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) {
     x = rhs.x;
     y = rhs.y;
     z = rhs.z;
   }
-  float dot(const Point &rhs) const {
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(float scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(float scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -44127,48 +44127,48 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
-struct BoxAxis {
+struct NiMatrix3 {
   float x, y, z;
   float w;
-  operator Point() const { return Point(x, y, z); }
+  operator NiPoint3() const { return NiPoint3(x, y, z); }
 };
-struct __declspec(align(16)) OrientedBox {
-  BoxAxis origin;
-  BoxAxis axes[3];
-  Point center;
+struct __declspec(align(16)) Box {
+  NiMatrix3 origin;
+  NiMatrix3 axes[3];
+  NiPoint3 center;
   float extents[3];
 };
 
 struct SweptOrientedBox {
-  BoxAxis bounds;
-  OrientedBox box;
-  Point sweep;
+  NiMatrix3 bounds;
+  Box box;
+  NiPoint3 sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_Box(const OrientedBox &box, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const Box &box, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2(const SweptOrientedBox &swept, const RoundedPatch &rounded,
-                    const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_Box(swept.box, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2(const SweptOrientedBox &swept, const RoundedPatch &rounded,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = CombatMathUtilities_CalculateSupport_Box(swept.box, direction);
   if (swept.sweep.dot(direction) > 0.0f)
     first += swept.sweep;
-  Point opposite(direction);
+  NiPoint3 opposite(direction);
   opposite = -opposite;
-  Point second = rounded.origin + opposite.normalized() * rounded.radius;
+  NiPoint3 second = rounded.origin + opposite.normalized() * rounded.radius;
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = rounded.edges[i];
+    const NiPoint3 &edge = rounded.edges[i];
     if (edge.dot(opposite) > 0.0f)
       second += edge;
   }
@@ -44178,41 +44178,41 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2(const SweptOr
 
 // @f4 0x140931410
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2 {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) {
     x = rhs.x;
     y = rhs.y;
     z = rhs.z;
   }
-  float dot(const Point &rhs) const {
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(float scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(float scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -44220,41 +44220,41 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
 struct Capsule {
   unsigned type;
-  Point origin, axis;
+  NiPoint3 origin, axis;
   float axisLengthSquared, radius;
 };
 struct SweptCapsule {
   unsigned shapeType;
   Capsule capsule;
-  Point sweep;
+  NiPoint3 sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const Capsule &capsule, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2(const SweptCapsule &swept, const RoundedPatch &rounded,
-                    const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2(const SweptCapsule &swept, const RoundedPatch &rounded,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = CombatMathUtilities_CalculateSupport_Capsule(swept.capsule, direction);
   if (swept.sweep.dot(direction) > 0.0f)
     first += swept.sweep;
-  Point opposite(direction);
+  NiPoint3 opposite(direction);
   opposite = -opposite;
-  Point second = rounded.origin + opposite.normalized() * rounded.radius;
+  NiPoint3 second = rounded.origin + opposite.normalized() * rounded.radius;
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = rounded.edges[i];
+    const NiPoint3 &edge = rounded.edges[i];
     if (edge.dot(opposite) > 0.0f)
       second += edge;
   }
@@ -44264,41 +44264,41 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2(const Swe
 
 // @f4 0x1409333a0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2 {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) {
     x = rhs.x;
     y = rhs.y;
     z = rhs.z;
   }
-  float dot(const Point &rhs) const {
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(float scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(float scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -44306,48 +44306,48 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
-struct ConeAxisSegment {
-  Point origin;
-  Point axis;
+struct LineSegment {
+  NiPoint3 Start;
+  NiPoint3 Vector;
 };
 
-struct TruncatedCone {
+struct Cone {
   unsigned shapeType;
-  ConeAxisSegment segment;
+  LineSegment segment;
   float axisLength;
   float baseRadius, topRadius;
 };
 
 struct SweptCone {
   unsigned shapeType;
-  TruncatedCone cone;
-  Point sweep;
+  Cone cone;
+  NiPoint3 sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_Cone(const TruncatedCone &cone, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const Cone &cone, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2(const SweptCone &swept, const RoundedPatch &rounded,
-                    const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2(const SweptCone &swept, const RoundedPatch &rounded,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = CombatMathUtilities_CalculateSupport_Cone(swept.cone, direction);
   if (swept.sweep.dot(direction) > 0.0f)
     first += swept.sweep;
-  Point opposite(direction);
+  NiPoint3 opposite(direction);
   opposite = -opposite;
-  Point second = rounded.origin + opposite.normalized() * rounded.radius;
+  NiPoint3 second = rounded.origin + opposite.normalized() * rounded.radius;
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = rounded.edges[i];
+    const NiPoint3 &edge = rounded.edges[i];
     if (edge.dot(opposite) > 0.0f)
       second += edge;
   }
@@ -44357,41 +44357,41 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2(const SweptC
 
 // @f4 0x140935330
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere_2 {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &rhs) {
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &rhs) {
     x = rhs.x;
     y = rhs.y;
     z = rhs.z;
   }
-  float dot(const Point &rhs) const {
+  float dot(const NiPoint3 &rhs) const {
     return x * rhs.x + y * rhs.y + z * rhs.z;
   }
-  Point operator*(float scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(float scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  Point operator+(const Point &rhs) const {
-    return Point(x + rhs.x, y + rhs.y, z + rhs.z);
+  NiPoint3 operator+(const NiPoint3 &rhs) const {
+    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
   }
-  Point operator-(const Point &rhs) const {
-    return Point(x - rhs.x, y - rhs.y, z - rhs.z);
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
   }
-  Point operator-() const {
-    Point result(*this);
+  NiPoint3 operator-() const {
+    NiPoint3 result(*this);
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
     return result;
   }
-  Point &operator+=(const Point &rhs) {
+  NiPoint3 &operator+=(const NiPoint3 &rhs) {
     x += rhs.x;
     y += rhs.y;
     z += rhs.z;
     return *this;
   }
-  Point normalized() const {
-    Point unit(*this);
+  NiPoint3 normalized() const {
+    NiPoint3 unit(*this);
     float length = sqrtf(unit.dot(unit));
     if (length > 0.000001f) {
       float inverse = 1.0f / length;
@@ -44399,42 +44399,42 @@ struct Point {
       unit.y *= inverse;
       unit.z *= inverse;
     } else {
-      unit = Point(0, 0, 0);
+      unit = NiPoint3(0, 0, 0);
     }
     return unit;
   }
 };
 
 struct RoundedPatch {
-  Point normal, origin;
+  NiPoint3 normal, origin;
   float radius;
-  Point edges[2];
+  NiPoint3 edges[2];
 };
 
-struct Plane {
+struct HalfSpace {
   unsigned type;
-  Point normal;
+  NiPoint3 normal;
   float planeConstant;
-  Point origin;
+  NiPoint3 origin;
 };
 struct SweptPlane {
   unsigned shapeType;
-  Plane plane;
-  Point sweep;
+  HalfSpace plane;
+  NiPoint3 sweep;
 };
 
-extern Point CombatMathUtilities_CalculateSupport_HalfSpace(const Plane &plane, const Point &direction);
+extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const HalfSpace &plane, const NiPoint3 &direction);
 
-Point CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere_2(const SweptPlane &swept, const RoundedPatch &rounded,
-                    const Point &direction) {
-  Point first = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
+NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere_2(const SweptPlane &swept, const RoundedPatch &rounded,
+                    const NiPoint3 &direction) {
+  NiPoint3 first = CombatMathUtilities_CalculateSupport_HalfSpace(swept.plane, direction);
   if (swept.sweep.dot(direction) > 0.0f)
     first += swept.sweep;
-  Point opposite(direction);
+  NiPoint3 opposite(direction);
   opposite = -opposite;
-  Point second = rounded.origin + opposite.normalized() * rounded.radius;
+  NiPoint3 second = rounded.origin + opposite.normalized() * rounded.radius;
   for (unsigned i = 0; i < 2; ++i) {
-    const Point &edge = rounded.edges[i];
+    const NiPoint3 &edge = rounded.edges[i];
     if (edge.dot(opposite) > 0.0f)
       second += edge;
   }

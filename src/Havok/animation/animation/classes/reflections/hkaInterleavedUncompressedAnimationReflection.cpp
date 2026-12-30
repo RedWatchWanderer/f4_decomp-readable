@@ -50,16 +50,16 @@ void* getVtablehkaInterleavedUncompressedAnimation()
 
 // @f4 0x141e13200
 namespace ns_hkaInterleavedUncompressedAnimation_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkaInterleavedUncompressedAnimation;
 
-struct Object
+struct hkaInterleavedUncompressedAnimation
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkaInterleavedUncompressedAnimation_vftable[];
 
-Object* hkaInterleavedUncompressedAnimation_ctor(Object* apArg1)
+hkaInterleavedUncompressedAnimation* hkaInterleavedUncompressedAnimation_ctor(hkaInterleavedUncompressedAnimation* apArg1)
 {
     apArg1->m0 = hkaInterleavedUncompressedAnimation_vftable;
     return apArg1;
@@ -87,16 +87,16 @@ struct Object2 {
     int32_t count;
 };
 
-struct Object {
+struct hkaInterleavedUncompressedAnimation {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_annotationTracks_m_data;
     uint64_t unk30;
-    Object2 first;
-    Object2 second;
+    Object2 m_transforms;
+    Object2 m_floats;
 };
 
 static inline void releaseBuffer(LocalAllocator* allocator, Object2* buffer, uint32_t elementSize)
@@ -112,13 +112,13 @@ static inline void releaseBuffer(LocalAllocator* allocator, Object2* buffer, uin
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
 
-void hkaAnimation_dtor(Object* object);
+void hkaAnimation_dtor(hkaInterleavedUncompressedAnimation* object);
 
-void hkaInterleavedUncompressedAnimation_dtor(Object* object)
+void hkaInterleavedUncompressedAnimation_dtor(hkaInterleavedUncompressedAnimation* object)
 {
     LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
-    releaseBuffer(allocator, &object->second, 4);
-    releaseBuffer(allocator, &object->first, 48);
+    releaseBuffer(allocator, &object->m_floats, 4);
+    releaseBuffer(allocator, &object->m_transforms, 48);
     return hkaAnimation_dtor(object);
 }
 }   // namespace ns_hkaInterleavedUncompressedAnimation_dtor

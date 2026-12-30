@@ -62,20 +62,20 @@ void* getVtablehkaParameterizedAnimationReferenceFrame()
 
 // @f4 0x141e13790
 namespace ns_hkaParameterizedAnimationReferenceFrame_ctor {
-struct Object;
+struct hkaParameterizedAnimationReferenceFrame;
 
-struct Object
+struct hkaParameterizedAnimationReferenceFrame
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_frameType; // +0x10
 };
 
 extern unsigned char hkaParameterizedAnimationReferenceFrame_vftable[];
 
-Object* hkaParameterizedAnimationReferenceFrame_ctor(Object* apArg1)
+hkaParameterizedAnimationReferenceFrame* hkaParameterizedAnimationReferenceFrame_ctor(hkaParameterizedAnimationReferenceFrame* apArg1)
 {
-    apArg1->m10 = 1;
+    apArg1->m_frameType = 1;
     apArg1->m0 = hkaParameterizedAnimationReferenceFrame_vftable;
     return apArg1;
 }
@@ -83,23 +83,23 @@ Object* hkaParameterizedAnimationReferenceFrame_ctor(Object* apArg1)
 
 // @f4 0x141e137b0
 namespace ns_hkaParameterizedAnimationReferenceFrame_dtor {
-struct Object;
+struct hkaParameterizedAnimationReferenceFrame;
 struct Object2;
 
-struct Object
+struct hkaParameterizedAnimationReferenceFrame
 {
     void* m0; // +0x0
     uint8_t pad8[0x40];
-    void* m48; // +0x48
-    int m50; // +0x50
-    int m54; // +0x54
+    void* m_referenceFrameSamples_m_data; // +0x48
+    int m_referenceFrameSamples_m_size; // +0x50
+    int m_referenceFrameSamples_m_capacityAndFlags; // +0x54
     uint8_t pad58[0x8];
-    void* m60; // +0x60
-    int m68; // +0x68
-    int m6c; // +0x6c
-    void* m70; // +0x70
-    int m78; // +0x78
-    int m7c; // +0x7c
+    void* m_parameterValues_m_data; // +0x60
+    int m_parameterValues_m_size; // +0x68
+    int m_parameterValues_m_capacityAndFlags; // +0x6c
+    void* m_parameterTypes_m_data; // +0x70
+    int m_parameterTypes_m_size; // +0x78
+    int m_parameterTypes_m_capacityAndFlags; // +0x7c
 };
 
 struct Object2
@@ -114,32 +114,32 @@ struct Object2
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hkaParameterizedAnimationReferenceFrame_dtor(Object* apArg1)
+void* hkaParameterizedAnimationReferenceFrame_dtor(hkaParameterizedAnimationReferenceFrame* apArg1)
 {
-    int value = apArg1->m7c;
-    apArg1->m78 = 0;
+    int value = apArg1->m_parameterTypes_m_capacityAndFlags;
+    apArg1->m_parameterTypes_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m70, (value & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_parameterTypes_m_data, (value & 0x3fffffff) * 4);
     }
-    apArg1->m70 = 0;
-    apArg1->m7c = 0x80000000;
-    int value2 = (&apArg1->m6c)[0];
-    apArg1->m68 = 0;
+    apArg1->m_parameterTypes_m_data = 0;
+    apArg1->m_parameterTypes_m_capacityAndFlags = 0x80000000;
+    int value2 = (&apArg1->m_parameterValues_m_capacityAndFlags)[0];
+    apArg1->m_parameterValues_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m60, (value2 & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_parameterValues_m_data, (value2 & 0x3fffffff) * 4);
     }
-    apArg1->m60 = 0;
-    (&apArg1->m6c)[0] = 0x80000000;
-    int value3 = apArg1->m54;
-    apArg1->m50 = 0;
+    apArg1->m_parameterValues_m_data = 0;
+    (&apArg1->m_parameterValues_m_capacityAndFlags)[0] = 0x80000000;
+    int value3 = apArg1->m_referenceFrameSamples_m_capacityAndFlags;
+    apArg1->m_referenceFrameSamples_m_size = 0;
     if (value3 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m48, (value3 & 0x3fffffff) * 0x10);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_referenceFrameSamples_m_data, (value3 & 0x3fffffff) * 0x10);
     }
-    apArg1->m48 = 0;
-    (&apArg1->m54)[0] = 0x80000000;
+    apArg1->m_referenceFrameSamples_m_data = 0;
+    (&apArg1->m_referenceFrameSamples_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

@@ -37,11 +37,11 @@ struct ContextSlot
     uint32_t  old;
 };
 
-struct GFxValue;
+struct Value;
 
-struct FixedText
+struct BSFixedStringCS
 {
-    const char* data;
+    const char* pData;
 };
 
 template <class T>
@@ -84,13 +84,13 @@ struct PipboyObject
         return result;
     }
 
-    MemberValue* Find(const FixedText& name)
+    MemberValue* Find(const BSFixedStringCS& name)
     {
         MemberValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, name.pData, 0);
         if (entries) {
-            MemberEntry* entry = FindEntry(name.data, hash);
+            MemberEntry* entry = FindEntry(name.pData, hash);
             if (entry)
                 result = entry->value;
         }
@@ -99,7 +99,7 @@ struct PipboyObject
 };
 
 template <class T>
-inline PrimitiveValue<T>* FindMember(PipboyObject* object, const FixedText& name)
+inline PrimitiveValue<T>* FindMember(PipboyObject* object, const BSFixedStringCS& name)
 {
     return (PrimitiveValue<T>*)object->Find(name);
 }
@@ -112,9 +112,9 @@ struct ObjectWithValue28
 
 uint32_t ReadValue28(const ObjectWithValue28* object);
 
-const char* BSFixedStringCS_QString(const FixedText* text);
+const char* BSFixedStringCS_QString(const BSFixedStringCS* text);
 
-struct TextBase_BSFixedStringCS_dtor : FixedText
+struct TextBase_BSFixedStringCS_dtor : BSFixedStringCS
 {
     ~TextBase_BSFixedStringCS_dtor();
 };
@@ -126,7 +126,7 @@ struct TextCopy_BSFixedStringCS_ctor_2 : TextBase_BSFixedStringCS_dtor
 
 struct TextRef_BSFixedStringCS_ctor_3 : TextBase_BSFixedStringCS_dtor
 {
-    TextRef_BSFixedStringCS_ctor_3(const FixedText& source);
+    TextRef_BSFixedStringCS_ctor_3(const BSFixedStringCS& source);
     const char* c_str() const { return BSFixedStringCS_QString(this); }
 };
 
@@ -136,18 +136,18 @@ struct ObjectInterface
     void* movieRoot;             // 08
 };
 
-bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface* objInterface, void* data, const char* name, GFxValue* val, bool isDisplayObject);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface* objInterface, void* data, const char* name, const GFxValue* val, bool isDisplayObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface* objInterface, GFxValue* val, void* data);
-bool Scaleform_GFx_Value_ObjectInterface_PushBack(ObjectInterface* objInterface, void* data, const GFxValue* val);
+bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface* objInterface, void* data, const char* name, Value* val, bool isDisplayObject);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface* objInterface, void* data, const char* name, const Value* val, bool isDisplayObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface* objInterface, Value* val, void* data);
+bool Scaleform_GFx_Value_ObjectInterface_PushBack(ObjectInterface* objInterface, void* data, const Value* val);
 bool Scaleform_GFx_Value_ObjectInterface_RemoveElements(ObjectInterface* objInterface, void* data, uint32_t index, int32_t count);
 bool Scaleform_GFx_Value_ObjectInterface_SetArraySize(ObjectInterface* objInterface, void* data, uint32_t size);
-void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* out, const char* className, const GFxValue* args, uint32_t argCount);
-void Scaleform_GFx_Movie_CreateArray(void* movie, GFxValue* out);
+void Scaleform_GFx_Movie_CreateObject(void* movie, Value* out, const char* className, const Value* args, uint32_t argCount);
+void Scaleform_GFx_Movie_CreateArray(void* movie, Value* out);
 void Scaleform_RefCountImpl_AddRef(void* movie);
 void Scaleform_GFx_Movie_Release(void* movie);
 
-struct GFxValue
+struct Value
 {
     ObjectInterface* pObjectInterface;
     uint32_t         type;
@@ -161,13 +161,13 @@ struct GFxValue
     } value;
     uint64_t dataAux;            // 18
 
-    GFxValue() : pObjectInterface(0), type(0) {}
-    GFxValue(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
-    GFxValue(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
-    GFxValue(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
-    GFxValue(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
+    Value() : pObjectInterface(0), type(0) {}
+    Value(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
+    Value(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
+    Value(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
+    Value(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
 
-    ~GFxValue()
+    ~Value()
     {
         if (IsManagedValue()) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
@@ -179,15 +179,15 @@ struct GFxValue
     bool IsManagedValue() const { return (type & 0x40) != 0; }
     bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
 
-    bool GetMember(const char* name, GFxValue* val)
+    bool GetMember(const char* name, Value* val)
     {
         return Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface, value.pData, name, val, IsDisplayObject());
     }
-    bool SetMember(const char* name, const GFxValue& val)
+    bool SetMember(const char* name, const Value& val)
     {
         return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
     }
-    bool PushBack(const GFxValue& val)
+    bool PushBack(const Value& val)
     {
         return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
     }
@@ -243,9 +243,9 @@ extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 struct InventoryContext
 {
     MoviePtr* movie;
-    GFxValue* lists;
+    Value* lists;
     uint32_t* count;
-    GFxValue* root;
+    Value* root;
 };
 
 int PipboyInventoryMenu_lambda_c6399665_operator_call(InventoryContext* ctx, PipboyObject* list);
@@ -253,45 +253,45 @@ int PipboyInventoryMenu_lambda_c6399665_operator_call(InventoryContext* ctx, Pip
 struct PipboyInventoryMenu
 {
     void*     vtable;
-    GFxValue* menuObj;           // 08
+    Value* menuObj;           // 08
 
     void UpdateData();
 };
 
-extern FixedText PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC;
-extern FixedText PipboyInventoryMenu_ScaleformFavoriteItemsKeySC;
-extern FixedText PipboyInventoryMenu_ScaleformUnderwearKeySC;
-extern FixedText PipboyInventoryMenu_ScaleformHolotapeKeySC;
-extern FixedText PipboyInventoryMenu_ScaleformInvComponentKeySC;
-extern FixedText PipboyInventoryMenu_ScaleformTextKeySC;
-extern FixedText PipboyInventoryMenu_ScaleformTaggedForSearchKeySC;
-extern FixedText PipboyInventoryMenu_ScaleformComponentFormIDKeySC;
-extern FixedText PipboyInventoryMenu_ScaleformCountKeySC;
-extern FixedText PipboyInventoryMenu_ScaleformComponentOwnersKeySC;
-extern FixedText PipboyInventoryMenu_ScaleformSortModeSC;
-extern FixedText PipboyInventoryData_UnderwearTypeKeySC;
-extern FixedText PipboyInventoryData_HolotapeKeySC;
-extern FixedText PipboyInventoryData_InventoryComponentsKeySC;
-extern FixedText PipboyInventoryData_TextKeySC;
-extern FixedText PipboyInventoryData_TaggedForSearchKeySC;
-extern FixedText PipboyInventoryData_ComponentFormIDKeySC;
-extern FixedText PipboyInventoryData_CountKeySC;
-extern FixedText PipboyInventoryData_ComponentOwnersKeySC;
-extern FixedText PipboyInventoryData_SortModeKeySC;
+extern BSFixedStringCS PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC;
+extern BSFixedStringCS PipboyInventoryMenu_ScaleformFavoriteItemsKeySC;
+extern BSFixedStringCS PipboyInventoryMenu_ScaleformUnderwearKeySC;
+extern BSFixedStringCS PipboyInventoryMenu_ScaleformHolotapeKeySC;
+extern BSFixedStringCS PipboyInventoryMenu_ScaleformInvComponentKeySC;
+extern BSFixedStringCS PipboyInventoryMenu_ScaleformTextKeySC;
+extern BSFixedStringCS PipboyInventoryMenu_ScaleformTaggedForSearchKeySC;
+extern BSFixedStringCS PipboyInventoryMenu_ScaleformComponentFormIDKeySC;
+extern BSFixedStringCS PipboyInventoryMenu_ScaleformCountKeySC;
+extern BSFixedStringCS PipboyInventoryMenu_ScaleformComponentOwnersKeySC;
+extern BSFixedStringCS PipboyInventoryMenu_ScaleformSortModeSC;
+extern BSFixedStringCS PipboyInventoryData_UnderwearTypeKeySC;
+extern BSFixedStringCS PipboyInventoryData_HolotapeKeySC;
+extern BSFixedStringCS PipboyInventoryData_InventoryComponentsKeySC;
+extern BSFixedStringCS PipboyInventoryData_TextKeySC;
+extern BSFixedStringCS PipboyInventoryData_TaggedForSearchKeySC;
+extern BSFixedStringCS PipboyInventoryData_ComponentFormIDKeySC;
+extern BSFixedStringCS PipboyInventoryData_CountKeySC;
+extern BSFixedStringCS PipboyInventoryData_ComponentOwnersKeySC;
+extern BSFixedStringCS PipboyInventoryData_SortModeKeySC;
 
 template <class T>
-static inline void SetMemberFrom(GFxValue* target, const FixedText& name, PipboyObject* source, const FixedText& key)
+static inline void SetMemberFrom(Value* target, const BSFixedStringCS& name, PipboyObject* source, const BSFixedStringCS& key)
 {
-    target->SetMember(BSFixedStringCS_QString(&name), GFxValue(FindMember<T>(source, key)->value));
+    target->SetMember(BSFixedStringCS_QString(&name), Value(FindMember<T>(source, key)->value));
 }
 
 void PipboyInventoryMenu::UpdateData()
 {
     ContextSlot context(0x42);
     {
-    GFxValue root;
+    Value root;
     menuObj->GetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC), &root);
-    GFxValue lists;
+    Value lists;
     menuObj->GetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformFavoriteItemsKeySC), &lists);
     MoviePtr movie(root.pObjectInterface->movieRoot);
     root.ClearElements();
@@ -313,22 +313,22 @@ void PipboyInventoryMenu::UpdateData()
     SetMemberFrom<bool>(menuObj, PipboyInventoryMenu_ScaleformHolotapeKeySC, inventory, PipboyInventoryData_HolotapeKeySC);
     ObjectWithValue28* items = (ObjectWithValue28*)inventory->Find(PipboyInventoryData_InventoryComponentsKeySC);
     if (items) {
-        GFxValue list;
+        Value list;
         menuObj->GetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformInvComponentKeySC), &list);
         list.ClearElements();
         for (uint32_t i = 0; i < ReadValue28(items); ++i) {
             PipboyObject* item = items->items[i];
-            GFxValue entry;
+            Value entry;
             Scaleform_GFx_Movie_CreateObject(movie.movie, &entry, 0, 0, 0);
             {
                 TextCopy_BSFixedStringCS_ctor_2 name = FindMember<TextCopy_BSFixedStringCS_ctor_2>(item, PipboyInventoryData_TextKeySC)->value;
-                entry.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformTextKeySC), GFxValue(TextRef_BSFixedStringCS_ctor_3(name).c_str()));
+                entry.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformTextKeySC), Value(TextRef_BSFixedStringCS_ctor_3(name).c_str()));
             }
             SetMemberFrom<bool>(&entry, PipboyInventoryMenu_ScaleformTaggedForSearchKeySC, item, PipboyInventoryData_TaggedForSearchKeySC);
             SetMemberFrom<uint32_t>(&entry, PipboyInventoryMenu_ScaleformComponentFormIDKeySC, item, PipboyInventoryData_ComponentFormIDKeySC);
             SetMemberFrom<uint32_t>(&entry, PipboyInventoryMenu_ScaleformCountKeySC, item, PipboyInventoryData_CountKeySC);
-            GFxValue subList;
-            GFxValue sub;
+            Value subList;
+            Value sub;
             Scaleform_GFx_Movie_CreateArray(movie.movie, &subList);
             ObjectWithValue28* subs = (ObjectWithValue28*)item->Find(PipboyInventoryData_ComponentOwnersKeySC);
             for (uint32_t j = 0; j < ReadValue28(subs); ++j) {
@@ -336,7 +336,7 @@ void PipboyInventoryMenu::UpdateData()
                 Scaleform_GFx_Movie_CreateObject(movie.movie, &sub, 0, 0, 0);
                 {
                     TextCopy_BSFixedStringCS_ctor_2 name = FindMember<TextCopy_BSFixedStringCS_ctor_2>(subItem, PipboyInventoryData_TextKeySC)->value;
-                    sub.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformTextKeySC), GFxValue(TextRef_BSFixedStringCS_ctor_3(name).c_str()));
+                    sub.SetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformTextKeySC), Value(TextRef_BSFixedStringCS_ctor_3(name).c_str()));
                 }
                 subList.PushBack(sub);
             }
@@ -1529,16 +1529,16 @@ void PipboyInventoryMenu::UseItem(unsigned int handleID, unsigned int stackIndex
 // @f4 0x140b90690
 namespace ns_PipboyInventoryMenu_PopulatePaperdollInfo {
 
-class Unknown_Interface;
+class ObjectInterface;
 
 // A script value with a type tag; managed values hold a reference through the interface.
-class Unknown_Value {
+class Value {
 public:
-    Unknown_Value(bool value) : objectInterface(nullptr), type(2) { data.boolValue = value; }
-    ~Unknown_Value();
+    Value(bool value) : objectInterface(nullptr), type(2) { data.boolValue = value; }
+    ~Value();
     bool IsManaged() const { return ((type >> 6) & 1) != 0; }
 
-    Unknown_Interface* objectInterface;
+    ObjectInterface* objectInterface;
     uint32_t type;
     union {
         void* pointer;
@@ -1546,14 +1546,14 @@ public:
     } data;
 };
 
-class Unknown_Interface {
+class ObjectInterface {
 public:
     void Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* data, uint32_t index, int count);
-    void Scaleform_GFx_Value_ObjectInterface_PushBack(void* data, const Unknown_Value& value);
-    void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Unknown_Value* value, void* data);
+    void Scaleform_GFx_Value_ObjectInterface_PushBack(void* data, const Value& value);
+    void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* value, void* data);
 };
 
-inline Unknown_Value::~Unknown_Value()
+inline Value::~Value()
 {
     if (IsManaged()) {
         objectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, data.pointer);
@@ -1594,13 +1594,13 @@ ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(Unknown_Owne
 Unknown_State* PipboyObject_GetMember_PipboyPrimitiveValue_bool_PipboyInventoryMenu(Unknown_Owner* owner, Unknown_Key* key);
 bool PowerArmor_QActorInPowerArmor(Unknown* object);
 
-class LocalUnknown {
+class PipboyInventoryMenu {
 public:
-    void PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owner* owner, Unknown_Value* list);
+    void PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owner* owner, Value* list);
 };
 
 // Refills the list with one flag per entry of the owner's collection.
-void LocalUnknown::PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owner* owner, Unknown_Value* list)
+void PipboyInventoryMenu::PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owner* owner, Value* list)
 {
     list->objectInterface->Scaleform_GFx_Value_ObjectInterface_RemoveElements(list->data.pointer, 0, -1);
     if (owner) {
@@ -1610,7 +1610,7 @@ void LocalUnknown::PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owner* owne
         bool blocked = (!inverted && PowerArmor_QActorInPowerArmor(pPlayer_2)) || (inverted && !PowerArmor_QActorInPowerArmor(pPlayer_2));
         if (entries) {
             for (uint32_t i = 0; i < ReadValue28(entries); ++i) {
-                Unknown_Value value(entries->unk18[i]->unk18 && !blocked);
+                Value value(entries->unk18[i]->unk18 && !blocked);
                 list->objectInterface->Scaleform_GFx_Value_ObjectInterface_PushBack(list->data.pointer, value);
             }
         }

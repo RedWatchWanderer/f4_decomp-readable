@@ -88,9 +88,9 @@ BSModsManager::BSModsManager(BSBethesdaPlatform* apParent, BSBNetAccountManager*
 
 // @f4 0x14257cc20
 namespace ns_BSPlatform_BSModsManager_dtor {
-struct Object;
+struct BSModsManager;
 
-struct Object
+struct BSModsManager
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -98,7 +98,7 @@ struct Object
 
 void* BSTArray_dtor_CreationClubMenu(void*);
 
-void BSPlatform_BSModsManager_dtor(Object* apArg1)
+void BSPlatform_BSModsManager_dtor(BSModsManager* apArg1)
 {
     BSTArray_dtor_CreationClubMenu(&apArg1->m20);
 }
@@ -164,12 +164,12 @@ extern "C" bool BSPlatform_BSModsManager_IsPlatformInitialized(TargetObject* sel
 namespace ns_BSPlatform_BSModsManager_IsLoggedIn {
 extern "C" bool BSPlatform_BSBNetAccountManager_IsLoggedIn(void* self, uint8_t flag);
 
-struct BSPlatform_BSModsManager_IsLoggedIn_Struct {
+struct BSModsManager {
     uint8_t* unk00;
     void* unk08;
 };
 
-extern "C" bool BSPlatform_BSModsManager_IsLoggedIn(BSPlatform_BSModsManager_IsLoggedIn_Struct* self)
+extern "C" bool BSPlatform_BSModsManager_IsLoggedIn(BSModsManager* self)
 {
     uint8_t* p = self->unk00;
     if (p != nullptr && p[0xA] != 0) {
@@ -4962,14 +4962,14 @@ void bnet_impl_Memory_Delete_UgcPagedContentListResult_BSModsManager(RuntimeObje
 
 // @f4 0x1425874f0
 namespace ns_bnet_impl_Memory_Delete_bnet_impl_RefCount {
-class RuntimeObjectForRelease {
+class RefCount {
 public:
     virtual void Destroy(bool releaseStorage);
 };
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_bnet_impl_RefCount(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_bnet_impl_RefCount(RefCount* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
@@ -11634,9 +11634,9 @@ UgcCreationModsManagerCallbackBind* bnet_CallbackBind_ctor_UgcCreationResult_BSM
 
 // @f4 0x14258d890
 namespace ns_bnet_CallbackBind_ctor_UgcListCategoriesResult_BSModsManager {
-struct ModsManager {};
+struct BSModsManager {};
 struct CategoryCallback;
-typedef void (ModsManager::*CategoryHandler)();
+typedef void (BSModsManager::*CategoryHandler)();
 
 struct CategoryCallbackDispatch;
 extern const CategoryCallbackDispatch bnet_CallbackBind_vftable_UgcListCategoriesResult_BSModsManager;
@@ -11650,7 +11650,7 @@ struct CategoryCallbackState
 struct CategoryCallback
 {
     CategoryCallbackState state;
-    ModsManager* manager;
+    BSModsManager* manager;
     CategoryHandler handler;
 
     CategoryCallback* bnet_CallbackBind_ctor_UgcListCategoriesResult_BSModsManager(const CategoryCallback& source);
@@ -13316,23 +13316,23 @@ UgcBrowseInfo::UgcBrowseInfo(UgcType::Sort sort, UgcType::Order order, int page,
 
 // @f4 0x14258fce0
 namespace ns_bnet_UgcBrowseSelfInfo_ctor {
-struct Object
+struct UgcBrowseSelfInfo
 {
     char pad[0x1258];
-    uint32_t a;     // 0x1258
-    uint32_t b;     // 0x125c
-    uint32_t c;     // 0x1260
-    uint32_t d;     // 0x1264
+    uint32_t m_sort;     // 0x1258
+    uint32_t m_order;     // 0x125c
+    uint32_t m_page;     // 0x1260
+    uint32_t m_resultCount;     // 0x1264
 };
 
-void bnet_detail_UgcFilterInfo_ctor(Object* self) throw();
-Object* bnet_UgcBrowseSelfInfo_ctor(Object* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d)
+void bnet_detail_UgcFilterInfo_ctor(UgcBrowseSelfInfo* self) throw();
+UgcBrowseSelfInfo* bnet_UgcBrowseSelfInfo_ctor(UgcBrowseSelfInfo* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d)
 {
     bnet_detail_UgcFilterInfo_ctor(self);
-    self->a = a;
-    self->b = b;
-    self->c = c;
-    self->d = d;
+    self->m_sort = a;
+    self->m_order = b;
+    self->m_page = c;
+    self->m_resultCount = d;
     return self;
 }
 }   // namespace ns_bnet_UgcBrowseSelfInfo_ctor
@@ -15579,22 +15579,22 @@ namespace std
 }
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
 
-struct Vector3P : std::_Container_base0
+struct UgcAuthorFilterInfo : std::_Container_base0
 {
-	void* pFirst;
-	void* pLast;
-	void* pEnd;
+	void* m_authorName_m_dynamicBuffer__Myfirst;
+	void* m_authorName_m_dynamicBuffer__Mylast;
+	void* m_authorName_m_dynamicBuffer__Myend;
 };
 
-void bnet_detail_UgcAuthorFilterInfo_dtor(Vector3P* apThis)
+void bnet_detail_UgcAuthorFilterInfo_dtor(UgcAuthorFilterInfo* apThis)
 {
-	if (apThis->pFirst)
+	if (apThis->m_authorName_m_dynamicBuffer__Myfirst)
 	{
 		apThis->_Orphan_all();
-		bnet_impl_detail_ToValue_ctor_helper(apThis->pFirst);
-		apThis->pFirst = 0;
-		apThis->pLast = 0;
-		apThis->pEnd = 0;
+		bnet_impl_detail_ToValue_ctor_helper(apThis->m_authorName_m_dynamicBuffer__Myfirst);
+		apThis->m_authorName_m_dynamicBuffer__Myfirst = 0;
+		apThis->m_authorName_m_dynamicBuffer__Mylast = 0;
+		apThis->m_authorName_m_dynamicBuffer__Myend = 0;
 	}
 }
 }   // namespace ns_bnet_detail_UgcAuthorFilterInfo_dtor

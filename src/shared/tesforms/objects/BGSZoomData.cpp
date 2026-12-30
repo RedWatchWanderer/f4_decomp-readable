@@ -42,22 +42,22 @@ extern "C" BGSZoomData* BGSZoomData_ctor(BGSZoomData* self)
 
 // @f4 0x140309b00
 namespace ns_BGSZoomData_ctor_2 {
-struct Object;
+struct BGSZoomData;
 struct Arg1;
 
-struct Object
+struct BGSZoomData
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x5];
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned int u30;
-	unsigned int u34;
-	unsigned __int64 u38;
+	unsigned int ZoomData_fFOVMult;
+	unsigned int ZoomData_uiOverlay;
+	unsigned int ZoomData_uiISModFormID;
+	unsigned int ZoomData_CameraOffset_x;
+	unsigned int ZoomData_CameraOffset_y;
+	unsigned int ZoomData_CameraOffset_z;
+	unsigned __int64 pISMod;
 };
 
 struct Arg1
@@ -75,18 +75,18 @@ struct Arg1
 extern void* BGSZoomData_vftable[];
 void TESForm_ctor();
 
-Object* BGSZoomData_ctor_2(Object* apThis, Arg1* apArg1)
+BGSZoomData* BGSZoomData_ctor_2(BGSZoomData* apThis, Arg1* apArg1)
 {
 	TESForm_ctor();
 	apThis->pVtable = BGSZoomData_vftable;
-	apThis->u20 = apArg1->u20;
-	apThis->u24 = apArg1->u24;
-	apThis->u28 = apArg1->u28;
-	apThis->u2c = apArg1->u2c;
-	apThis->u30 = apArg1->u30;
-	apThis->u34 = apArg1->u34;
-	apThis->u38 = apArg1->u38;
-	apThis->u1a = 0x92;
+	apThis->ZoomData_fFOVMult = apArg1->u20;
+	apThis->ZoomData_uiOverlay = apArg1->u24;
+	apThis->ZoomData_uiISModFormID = apArg1->u28;
+	apThis->ZoomData_CameraOffset_x = apArg1->u2c;
+	apThis->ZoomData_CameraOffset_y = apArg1->u30;
+	apThis->ZoomData_CameraOffset_z = apArg1->u34;
+	apThis->pISMod = apArg1->u38;
+	apThis->cFormType = 0x92;
 	return apThis;
 }
 }   // namespace ns_BGSZoomData_ctor_2
@@ -427,7 +427,7 @@ ScaleBlock::ScaleBlock() : scale(1.0f), unk04(0), unk08(0), unk10(0)
 
 // @f4 0x140309e60
 namespace ns_BGSZoomData_Data_ctor_2 {
-struct DataBlock
+struct Data
 {
     uint32_t field00;
     uint32_t field04;
@@ -437,7 +437,7 @@ struct DataBlock
     uint32_t field14;
 };
 
-extern "C" DataBlock* BGSZoomData_Data_ctor_2(DataBlock* dest, DataBlock* src)
+extern "C" Data* BGSZoomData_Data_ctor_2(Data* dest, Data* src)
 {
     dest->field00 = src->field00;
     dest->field04 = src->field04;

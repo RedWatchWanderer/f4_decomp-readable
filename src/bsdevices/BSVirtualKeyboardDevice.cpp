@@ -26,14 +26,14 @@ extern "C" {
     void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
-struct Obj {
+struct BSVirtualKeyboardDevice {
     const void** vptr;
     uint64_t unk08[2];
     uint64_t m18[6];
     uint64_t m48;
 };
 
-Obj* BSVirtualKeyboardDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
+BSVirtualKeyboardDevice* BSVirtualKeyboardDevice_scalar_deleting_dtor(BSVirtualKeyboardDevice* self, uint32_t flags) {
     self->vptr = BSInputDevice_vftable;
     BSInputDevice_ClearButtonMap(self);
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);

@@ -97,16 +97,16 @@ TargetObject* CompactingStore_Accessor_ctor_StoreBlock(TargetObject* self, void*
 namespace ns_CompactingStore_Accessor_ctor_HandleType {
 void* CompactingStore_Accessor_BeginStoreBlockAccess(void* object);
 
-struct Pair {
-    void* object;  // 00
+struct Accessor {
+    void* pStoreBlock;  // 00
     void* extra;   // 08
 };
 
 // src: reasoned; copies the object and derives its companion with CompactingStore_Accessor_BeginStoreBlockAccess (null without one). Name unknown.
-Pair* CompactingStore_Accessor_ctor_HandleType(Pair* pair, void* const* object)
+Accessor* CompactingStore_Accessor_ctor_HandleType(Accessor* pair, void* const* object)
 {
     void* p = *object;
-    pair->object = p;
+    pair->pStoreBlock = p;
     if (p) {
         pair->extra = CompactingStore_Accessor_BeginStoreBlockAccess(p);
         return pair;
@@ -200,29 +200,29 @@ extern "C" CompactingStore_Accessor_operator_assign_HandleType_Struct* Compactin
 
 // @f4 0x141b16d90
 namespace ns_CompactingStore_Accessor_Replicate {
-struct Object
+struct StoreBlock
 {
     void*         vtable;
     volatile long refCount; // 0x08
 };
 
-void* CompactingStore_Accessor_BeginStoreBlockAccess(Object* object);
+void* CompactingStore_Accessor_BeginStoreBlockAccess(StoreBlock* object);
 
 // A handle: the object (counted) and its cached data.
-struct Handle
+struct Accessor
 {
-    Object* object; // 0x00
+    StoreBlock* object; // 0x00
     void*             data;   // 0x08
 };
 
 struct Source
 {
-    void CompactingStore_Accessor_Replicate(Handle* handle) const; // assign into the handle
+    void CompactingStore_Accessor_Replicate(Accessor* handle) const; // assign into the handle
 
-    Object* object; // 0x00
+    StoreBlock* object; // 0x00
 };
 
-void Source::CompactingStore_Accessor_Replicate(Handle* handle) const
+void Source::CompactingStore_Accessor_Replicate(Accessor* handle) const
 {
     if (object != handle->object)
     {
@@ -260,7 +260,7 @@ struct SpinWait
 };
 
 // Pointer guarded by a reader count (low 31 bits) and a writer bit (bit 31).
-struct ReadGuardedPointer
+struct StoreBlock
 {
     void* object;
     uint32_t lockState;
@@ -269,7 +269,7 @@ struct ReadGuardedPointer
 };
 
 // Registers one more reader, spinning while a writer holds the lock, and returns the pointer.
-void* ReadGuardedPointer::CompactingStore_Accessor_BeginStoreBlockAccess()
+void* StoreBlock::CompactingStore_Accessor_BeginStoreBlockAccess()
 {
     SpinWait wait = { 0 };
     uint32_t expected = lockState & 0x7FFFFFFF;
@@ -293,10 +293,10 @@ void* ReadGuardedPointer::CompactingStore_Accessor_BeginStoreBlockAccess()
 
 // @f4 0x141b16e60
 namespace ns_CompactingStore_Store_ctor {
-struct Object;
+struct Store;
 struct Object2;
 
-struct Object
+struct Store
 {
     void* m0;
     int m8;
@@ -339,11 +339,11 @@ extern "C" uint32_t (__stdcall *imp_GetCurrentThreadId)();
 extern "C" uint32_t (__stdcall *imp_TlsAlloc)();
 extern "C" void* (__stdcall *imp_VirtualAlloc)(void*, uintptr_t, uintptr_t, uint32_t);
 
-Object* CompactingStore_Store_ctor(Object* apArg1, void* apArg2, void* apArg3)
+Store* CompactingStore_Store_ctor(Store* apArg1, void* apArg2, void* apArg3)
 {
     void* value3 = apArg3;
     void* value2 = apArg2;
-    Object* value1 = apArg1;
+    Store* value1 = apArg1;
     IMemoryStoreBase_ctor(value1, value2, value3);
     int zero = 0;
     *(void**)value1 = (void*)CompactingStore_Store_vftable;
@@ -455,7 +455,7 @@ struct AllocHeader {
     uint64_t unk08;
 };
 
-struct Context {
+struct Store {
     uint64_t unk00;
     uint32_t lockWord;
     uint32_t unk0c;
@@ -557,7 +557,7 @@ extern void* imp_GetCurrentThreadId;
 
 uint8_t* CompactingStore_Accessor_BeginStoreBlockAccess(Task* task);
 Task** BSTObjectArena_Reserve_CompactingStore(void* tlsValue);
-void CompactingStore_Store_DeallocateBlock(Context* self, void* arg, bool flag, void* task);
+void CompactingStore_Store_DeallocateBlock(Store* self, void* arg, bool flag, void* task);
 
 static inline void* callTlsGetValue(unsigned long index)
 {
@@ -578,7 +578,7 @@ static inline unsigned long callGetCurrentThreadId()
 }
 
 // src: PC_PDB_2019 0x141b175f0
-void CompactingStore_Store_Deallocate(Context* self, void* arg, bool flag, Task** outPtr)
+void CompactingStore_Store_Deallocate(Store* self, void* arg, bool flag, Task** outPtr)
 {
     void* tlsValue = callTlsGetValue(self->tlsIndex);
     if (tlsValue != 0) {
@@ -628,21 +628,21 @@ void CompactingStore_Store_Deallocate(Context* self, void* arg, bool flag, Task*
 namespace ns_CompactingStore_Store_BeginBatchDeallocate {
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long index, void* value);
 
-struct Owner
+struct Store
 {
     char pad000[0x298];
     uint32_t tlsIndex;      // 0x298
 };
 
-struct Context
+struct BatchDeallocateOperation
 {
     char pad00[0x40];
-    Owner* owner; // 0x40
+    Store* owner; // 0x40
     void* target;           // 0x48
     uint8_t flag;           // 0x50
 };
 
-int CompactingStore_Store_BeginBatchDeallocate(Owner* owner, void* target, uint8_t flag, Context* context)
+int CompactingStore_Store_BeginBatchDeallocate(Store* owner, void* target, uint8_t flag, BatchDeallocateOperation* context)
 {
     context->target = target;
     context->owner = owner;
@@ -893,7 +893,7 @@ void Store::DeallocatePinned(IMemoryTracker* apTrack, bool abTrack, void* apPtr)
 namespace ns_CompactingStore_Store_RequestDecommit {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct Heap
+struct Store
 {
     void CompactingStore_Store_RequestDecommit(bool flush);
     void CompactingStore_Store_RequestCompact(uint64_t size);
@@ -913,7 +913,7 @@ struct Heap
     uint64_t committed;     // 0x288
 };
 
-void Heap::CompactingStore_Store_RequestDecommit(bool flush)
+void Store::CompactingStore_Store_RequestDecommit(bool flush)
 {
     bool locked = _InterlockedCompareExchange(&lock, 1, 0) == 0;
     if (locked)
@@ -997,7 +997,7 @@ namespace ns_CompactingStore_Store_RequestCompactForSize {
 extern "C" unsigned long (__stdcall* imp_GetCurrentThreadId)();
 extern "C" void CompactingStore_Store_RequestCompact(void* self, void* ptr);
 
-struct Cls {
+struct Store {
     uint8_t unk00[8];
     volatile long lock;
     uint8_t unk0c[0x264];
@@ -1006,7 +1006,7 @@ struct Cls {
     uint64_t unk288;
 };
 
-extern "C" void CompactingStore_Store_RequestCompactForSize(Cls* self, uint64_t* ptr)
+extern "C" void CompactingStore_Store_RequestCompactForSize(Store* self, uint64_t* ptr)
 {
     uint64_t* rdi = reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(ptr) + 0x10);
     if (self->unk288 < reinterpret_cast<uint64_t>(rdi)) {
@@ -1030,35 +1030,35 @@ extern "C" void CompactingStore_Store_RequestCompactForSize(Cls* self, uint64_t*
 namespace ns_CompactingStore_Store_RequestStepMerge {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct Node
+struct FreeBlock
 {
     char pad00[0x10];
-    Node* next;   // 0x10
+    FreeBlock* next;   // 0x10
 };
 
-struct Heap
+struct Store
 {
     void CompactingStore_Store_RequestStepMerge();
-    void CompactingStore_Store_MergeFrom(Node* node);
+    void CompactingStore_Store_MergeFrom(FreeBlock* node);
     void CompactingStore_Store_TryDecommit();
 
     char pad00[8];
     volatile long lock;     // 0x08
     char pad0c[0x23c];
-    Node* head;   // 0x248
-    Node* current;    // 0x250
+    FreeBlock* head;   // 0x248
+    FreeBlock* current;    // 0x250
     char pad258[0x18];
     uint32_t owner;         // 0x270
 };
 
-void Heap::CompactingStore_Store_RequestStepMerge()
+void Store::CompactingStore_Store_RequestStepMerge()
 {
     bool locked = _InterlockedCompareExchange(&lock, 1, 0) == 0;
     if (locked)
     {
         _mm_mfence();
         owner = GetCurrentThreadId();
-        Node* node = current;
+        FreeBlock* node = current;
         if (!node)
             node = head;
         if (node)
@@ -1082,7 +1082,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 
 // CompactingStore::Store  src: PDB 1.10.155
-struct CompactingStoreStore {
+struct Store {
     unsigned char pad0[8];
     BSNonReentrantSpinLock Lock;  // 0x08
     unsigned char pad1[0x264];
@@ -1090,7 +1090,7 @@ struct CompactingStoreStore {
 };
 
 // CompactingStore::Store::QSizePinned  src: PDB 1.10.155
-unsigned __int64 CompactingStore_Store_QSizePinned(CompactingStoreStore* self, unsigned int* apPtr)
+unsigned __int64 CompactingStore_Store_QSizePinned(Store* self, unsigned int* apPtr)
 {
     unsigned __int64 result = 0;
     if (apPtr != nullptr)
@@ -1154,7 +1154,7 @@ struct MemoryStats
     uint64_t uiFreeSize;
 };
 
-struct CompactingStore
+struct Store
 {
     uint8_t unk00[0x10];
     uint32_t unk10;
@@ -1174,7 +1174,7 @@ struct CompactingStore
 
 extern const char cstoreName_CompactingStore[];
 
-void CompactingStore_Store_GetMemoryStats(CompactingStore* store, MemoryStats* stats)
+void CompactingStore_Store_GetMemoryStats(Store* store, MemoryStats* stats)
 {
     stats->name = cstoreName_CompactingStore;
 
@@ -1391,7 +1391,7 @@ uint64_t Store::RequestCompact(uint64_t auiAmount)
 namespace ns_CompactingStore_Store_TryDecommit {
 extern "C" __declspec(dllimport) int VirtualFree(void* address, size_t size, uint32_t type);
 
-struct Heap
+struct Store
 {
     void CompactingStore_Store_TryDecommit();
     void CompactingStore_Store_RemoveFreeBlock(uint64_t* block, uint64_t size);
@@ -1408,7 +1408,7 @@ struct Heap
     uint64_t committed;     // 0x288
 };
 
-void Heap::CompactingStore_Store_TryDecommit()
+void Store::CompactingStore_Store_TryDecommit()
 {
     uint64_t* block = lastBlock;
     if (!block)
@@ -1443,24 +1443,24 @@ void Heap::CompactingStore_Store_TryDecommit()
 
 // @f4 0x141b18290
 namespace ns_CompactingStore_Store_DeallocateBlock {
-struct BlockHeader
+struct FreeBlock
 {
     union {
         uint32_t size;
         uint64_t aligned;
     };
-    BlockHeader* prev;
-    BlockHeader* next;
+    FreeBlock* prev;
+    FreeBlock* next;
 };
 
-struct Handle
+struct StoreBlock
 {
     uint8_t* userData;
     uint32_t marker;
     uint32_t unk0c;
 };
 
-struct Manager
+struct Store
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1469,12 +1469,12 @@ struct Manager
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    BlockHeader* freeLists[66];
-    BlockHeader* overflowList;
+    FreeBlock* freeLists[66];
+    FreeBlock* overflowList;
     uint64_t unk250;
     uint64_t unk258;
     uint64_t unk260;
-    Handle* pendingHead;
+    StoreBlock* pendingHead;
     uint64_t unk270;
     uint64_t availableBytes;
     uint32_t activeCount;
@@ -1484,23 +1484,23 @@ struct Manager
     uint32_t lastCounter;
 };
 
-void CompactingStore_Store_MergeFrom(Manager* manager, BlockHeader* header);
-void CompactingStore_Store_TryDecommit(Manager* manager);
+void CompactingStore_Store_MergeFrom(Store* manager, FreeBlock* header);
+void CompactingStore_Store_TryDecommit(Store* manager);
 
-void CompactingStore_Store_DeallocateBlock(Manager* manager, void* unused1, void* unused2, Handle* handle)
+void CompactingStore_Store_DeallocateBlock(Store* manager, void* unused1, void* unused2, StoreBlock* handle)
 {
     if (!handle)
         return;
 
     uint8_t* userData = handle->userData;
-    BlockHeader* header = (BlockHeader*)((uint64_t*)userData - 2);
+    FreeBlock* header = (FreeBlock*)((uint64_t*)userData - 2);
     uint32_t size = header->size & 0xfffffffc;
     uint32_t units = (uint32_t)(((uint64_t)size + 7) / 8);
     header->aligned = size;
     manager->allocatedBytes += size;
     uint32_t index = units - 1;
 
-    BlockHeader** bucket;
+    FreeBlock** bucket;
     if (index < 66)
         bucket = &manager->freeLists[index];
     else
@@ -2402,25 +2402,25 @@ unsigned char CompactingStore_Store_QBlockIsValid(__int64 self, __int64 apBlock)
 // @f4 0x141b193c0
 namespace ns_CompactingStore_Store_QNextBlockIsValid {
 // src: reasoned (a heap block: its size in the header word, the low two bits are flags)
-struct Block
+struct BlockHeader
 {
     uint32_t sizeAndFlags; // 0x00
 };
 
 // src: reasoned
-struct Heap
+struct Store
 {
-    bool CompactingStore_Store_QNextBlockIsValid(Block* block);
-    bool CompactingStore_Store_QBlockIsValid(Block* block);
+    bool CompactingStore_Store_QNextBlockIsValid(BlockHeader* block);
+    bool CompactingStore_Store_QBlockIsValid(BlockHeader* block);
 
     uint8_t          unk00[0x20];
-    Block* end; // 0x20
+    BlockHeader* end; // 0x20
 };
 
 // Whether the block after this one is the end of the heap, or passes the check.
-bool Heap::CompactingStore_Store_QNextBlockIsValid(Block* block)
+bool Store::CompactingStore_Store_QNextBlockIsValid(BlockHeader* block)
 {
-    Block* next = reinterpret_cast<Block*>(reinterpret_cast<uint8_t*>(block) + (block->sizeAndFlags & ~3u));
+    BlockHeader* next = reinterpret_cast<BlockHeader*>(reinterpret_cast<uint8_t*>(block) + (block->sizeAndFlags & ~3u));
     if (next == end || CompactingStore_Store_QBlockIsValid(next))
         return true;
     return false;
@@ -2588,31 +2588,31 @@ namespace ns_CompactingStore_BatchDeallocateOperation_dtor {
 // Kernel32 thread-local slot store (the SDK headers are not part of this build).
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long index, void* value);
 
-struct ThreadRecord;
+struct BatchDeallocateOperation;
 
 // Registry of threads: the thread-local slot that points at the calling thread's record.
-struct ThreadRegistry
+struct Store
 {
     uint8_t unk000[0x298];
     unsigned long tlsSlot;  // 0x298
 };
 
 // Per-thread record linked to its registry.
-struct ThreadRecord
+struct BatchDeallocateOperation
 {
     uint8_t unk00[0x40];
-    ThreadRegistry* registry;  // 0x40
+    Store* pStore;  // 0x40
 
     void CompactingStore_BatchDeallocateOperation_dtor();
 };
 
-void CompactingStore_Store_ProcessBatchDeallocate(ThreadRegistry* registry, ThreadRecord* record);
-void BSTObjectArena_dtor_CompactingStore(ThreadRecord* record);
+void CompactingStore_Store_ProcessBatchDeallocate(Store* registry, BatchDeallocateOperation* record);
+void BSTObjectArena_dtor_CompactingStore(BatchDeallocateOperation* record);
 
 // Unregisters the record from its registry and clears the thread's slot, then finishes the teardown.
-void ThreadRecord::CompactingStore_BatchDeallocateOperation_dtor()
+void BatchDeallocateOperation::CompactingStore_BatchDeallocateOperation_dtor()
 {
-    ThreadRegistry* owner = registry;
+    Store* owner = pStore;
     if (owner)
     {
         CompactingStore_Store_ProcessBatchDeallocate(owner, this);
@@ -2775,13 +2775,13 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* ptr;
+struct HandleType {
+    void* pStoreBlock;
 };
 
-extern "C" Cls* CompactingStore_HandleType_scalar_deleting_dtor(Cls* self, uint8_t flags)
+extern "C" HandleType* CompactingStore_HandleType_scalar_deleting_dtor(HandleType* self, uint8_t flags)
 {
-    self->ptr = nullptr;
+    self->pStoreBlock = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

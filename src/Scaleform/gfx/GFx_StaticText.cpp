@@ -256,9 +256,9 @@ struct Color
     uint8_t r, g, b, a;
 };
 
-struct Object
+struct StaticTextSnapshotData
 {
-    Object* Scaleform_GFx_StaticTextSnapshotData_ctor(); // constructor
+    StaticTextSnapshotData* Scaleform_GFx_StaticTextSnapshotData_ctor(); // constructor
 
     void*           unk00; // 0x00
     void*           unk08; // 0x08
@@ -267,7 +267,7 @@ struct Object
     Color color; // 0x20
 };
 
-Object* Object::Scaleform_GFx_StaticTextSnapshotData_ctor()
+StaticTextSnapshotData* StaticTextSnapshotData::Scaleform_GFx_StaticTextSnapshotData_ctor()
 {
     unk00 = NULL;
     unk08 = NULL;
@@ -287,19 +287,19 @@ Object* Object::Scaleform_GFx_StaticTextSnapshotData_ctor()
 namespace ns_Scaleform_ArrayDataBase_dtor_StaticTextSnapshotData {
 struct Obj;
 void Scaleform_RefCountNTSImpl_Release(Obj*);
-struct Elem { Obj* p; void* extra; ~Elem() { if (p) Scaleform_RefCountNTSImpl_Release(p); } };
+struct CharRef { Obj* p; void* extra; ~CharRef() { if (p) Scaleform_RefCountNTSImpl_Release(p); } };
 struct Alloc {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void Free(void*);
 };
 extern Alloc* Scaleform_Memory_pGlobalHeap;
-inline void DestructArray(Elem* p, unsigned __int64 count) {
-    Elem* e = p + count - 1;
-    while (count) { e->~Elem(); --e; --count; }
+inline void DestructArray(CharRef* p, unsigned __int64 count) {
+    CharRef* e = p + count - 1;
+    while (count) { e->~CharRef(); --e; --count; }
 }
 struct ArrayData {
-    Elem* data; unsigned __int64 size;
+    CharRef* data; unsigned __int64 size;
     void Scaleform_ArrayDataBase_dtor_StaticTextSnapshotData();
 };
 void ArrayData::Scaleform_ArrayDataBase_dtor_StaticTextSnapshotData() {
@@ -510,7 +510,7 @@ extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" uint8_t Scaleform_GFx_StaticTextCharacter_vftable_RefCountBaseWeakSupport[];
 extern "C" uint8_t Scaleform_GFx_StaticTextCharacter_vftable_LogBase[];
 
-struct Cls {
+struct StaticTextCharacter {
     void* unk00;
     uint8_t unk08[0x10];
     void* unk18;
@@ -522,7 +522,7 @@ struct Cls {
     void* unk170;
 };
 
-extern "C" void Scaleform_GFx_StaticTextCharacter_dtor(Cls* self)
+extern "C" void Scaleform_GFx_StaticTextCharacter_dtor(StaticTextCharacter* self)
 {
     void* rdi = self->unk170;
     void* rax = Scaleform_GFx_StaticTextCharacter_vftable_RefCountBaseWeakSupport;
@@ -554,17 +554,17 @@ extern "C" void Scaleform_GFx_StaticTextRecordList_Clear(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_GFx_Resource_vftable;
 
-struct Cls {
+struct StaticTextDef {
     void* vtable;
     uint8_t unk08[0x48];
-    void* ptr50;
+    void* TextRecords_Records_Data_Data;
 };
 
-extern "C" void Scaleform_GFx_StaticTextDef_dtor(Cls* self)
+extern "C" void Scaleform_GFx_StaticTextDef_dtor(StaticTextDef* self)
 {
     Scaleform_GFx_StaticTextRecordList_Clear(reinterpret_cast<uint8_t*>(self) + 0x50);
     void* obj = Scaleform_Memory_pGlobalHeap;
-    void* arg = self->ptr50;
+    void* arg = self->TextRecords_Records_Data_Data;
     void** vtbl = *reinterpret_cast<void***>(obj);
     reinterpret_cast<void(*)(void*, void*)>(vtbl[0xC])(obj, arg);
     self->vtable = &Scaleform_GFx_Resource_vftable;
@@ -614,7 +614,7 @@ void ReleasePooledResource(PooledResourceHandle* handle)
 // @f4 0x1422fe6f0
 namespace ns_Scaleform_GFx_StaticTextRecordList_dtor {
 class Type;
-struct Object;
+struct StaticTextRecordList;
 
 class Type
 {
@@ -635,18 +635,18 @@ public:
 	virtual void V12(unsigned __int64);
 };
 
-struct Object
+struct StaticTextRecordList
 {
-	unsigned __int64 u0;
+	unsigned __int64 Records_Data_Data;
 };
 
 extern Type* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_StaticTextRecordList_Clear();
 
-void Scaleform_GFx_StaticTextRecordList_dtor(Object* apThis)
+void Scaleform_GFx_StaticTextRecordList_dtor(StaticTextRecordList* apThis)
 {
 	Scaleform_GFx_StaticTextRecordList_Clear();
-	Scaleform_Memory_pGlobalHeap->V12(apThis->u0);
+	Scaleform_Memory_pGlobalHeap->V12(apThis->Records_Data_Data);
 }
 }   // namespace ns_Scaleform_GFx_StaticTextRecordList_dtor
 
@@ -704,11 +704,11 @@ namespace ns_Scaleform_GFx_StaticTextSnapshotData_CharRef_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* ptr);
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct Cls {
+struct CharRef {
     void* unk00;
 };
 
-extern "C" Cls* Scaleform_GFx_StaticTextSnapshotData_CharRef_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" CharRef* Scaleform_GFx_StaticTextSnapshotData_CharRef_scalar_deleting_dtor(CharRef* self, uint32_t flags)
 {
     if (self->unk00 != nullptr) {
         Scaleform_RefCountNTSImpl_Release(self->unk00);
@@ -726,12 +726,12 @@ extern "C" void* Scaleform_Memory_pGlobalHeap;
 
 typedef void (*FUN_VTABLE_FUNC)(void*, void*);
 
-struct Scaleform_ArrayLH_scalar_deleting_dtor_Accelerometer_Struct
+struct HighlightDesc
 {
     void* unk00;
 };
 
-extern "C" Scaleform_ArrayLH_scalar_deleting_dtor_Accelerometer_Struct* Scaleform_GFx_StaticTextCharacter_HighlightDesc_scalar_deleting_dtor(Scaleform_ArrayLH_scalar_deleting_dtor_Accelerometer_Struct* self, uint32_t flags)
+extern "C" HighlightDesc* Scaleform_GFx_StaticTextCharacter_HighlightDesc_scalar_deleting_dtor(HighlightDesc* self, uint32_t flags)
 {
     void* mgr = Scaleform_Memory_pGlobalHeap;
     FUN_VTABLE_FUNC func = reinterpret_cast<FUN_VTABLE_FUNC>(
@@ -769,14 +769,14 @@ struct Allocator {
 };
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-struct Object {
-    Object* Scaleform_GFx_StaticTextCharacter_scalar_deleting_dtor(uint32_t flags);
+struct StaticTextCharacter {
+    StaticTextCharacter* Scaleform_GFx_StaticTextCharacter_scalar_deleting_dtor(uint32_t flags);
 };
 // The object's destructor.
-void Scaleform_GFx_StaticTextCharacter_dtor(Object* object);
+void Scaleform_GFx_StaticTextCharacter_dtor(StaticTextCharacter* object);
 
 // Scalar deleting destructor: destroy, then free through the allocator when asked.
-Object* Object::Scaleform_GFx_StaticTextCharacter_scalar_deleting_dtor(uint32_t flags)
+StaticTextCharacter* StaticTextCharacter::Scaleform_GFx_StaticTextCharacter_scalar_deleting_dtor(uint32_t flags)
 {
     Scaleform_GFx_StaticTextCharacter_dtor(this);
     if (flags & 1)
@@ -793,17 +793,17 @@ extern "C" void Scaleform_GFx_StaticTextRecordList_Clear(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_GFx_Resource_vftable;
 
-struct Cls {
+struct StaticTextDef {
     void* vtable;
     uint8_t unk08[0x48];
-    void* unk50;
+    void* TextRecords_Records_Data_Data;
 };
 
-extern "C" Cls* Scaleform_GFx_StaticTextDef_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" StaticTextDef* Scaleform_GFx_StaticTextDef_scalar_deleting_dtor(StaticTextDef* self, uint32_t flags)
 {
-    Scaleform_GFx_StaticTextRecordList_Clear(&self->unk50);
+    Scaleform_GFx_StaticTextRecordList_Clear(&self->TextRecords_Records_Data_Data);
     void* mgr = Scaleform_Memory_pGlobalHeap;
-    void* arg = self->unk50;
+    void* arg = self->TextRecords_Records_Data_Data;
     void** vtbl = *reinterpret_cast<void***>(mgr);
     reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, arg);
     self->vtable = &Scaleform_GFx_Resource_vftable;
@@ -821,24 +821,24 @@ namespace ns_Scaleform_GFx_StaticTextRecord_scalar_deleting_dtor {
 extern "C" void Scaleform_GFx_Resource_Release(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Cls {
-    void* unk00;
+struct StaticTextRecord {
+    void* Glyphs_Data_Data;
     uint8_t unk08[0x10];
-    uint32_t unk18;
+    uint32_t pFont_HType;
     uint32_t unk1c;
-    void* unk20;
+    void* pFont_pResource;
 };
 
-extern "C" Cls* Scaleform_GFx_StaticTextRecord_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" StaticTextRecord* Scaleform_GFx_StaticTextRecord_scalar_deleting_dtor(StaticTextRecord* self, uint32_t flags)
 {
-    if (self->unk18 == 0) {
-        void* p = self->unk20;
+    if (self->pFont_HType == 0) {
+        void* p = self->pFont_pResource;
         if (p != nullptr) {
             Scaleform_GFx_Resource_Release(p);
         }
     }
     void* mgr = Scaleform_Memory_pGlobalHeap;
-    void* arg = self->unk00;
+    void* arg = self->Glyphs_Data_Data;
     void** vtbl = *reinterpret_cast<void***>(mgr);
     reinterpret_cast<void(*)(void*, void*)>(vtbl[0xC])(mgr, arg);
     if (flags & 1) {
@@ -878,9 +878,9 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-struct Entry
+struct StaticTextRecord
 {
-	Entry() :
+	StaticTextRecord() :
 		unk00(0),
 		unk08(0),
 		unk10(0),
@@ -917,34 +917,34 @@ struct Entry
 	uint32_t unk3C;  // 3C
 };
 
-struct EntryArray
+struct StaticTextRecordList
 {
 	void Scaleform_ArrayDataBase_Reserve_StaticTextRecord_258(const void* a_heapAddr, uint64_t a_newCapacity);  // reserve
-	Entry* Scaleform_GFx_StaticTextRecordList_AddRecord();
+	StaticTextRecord* Scaleform_GFx_StaticTextRecordList_AddRecord();
 
-	void PushBack(Entry* const& a_value)
+	void PushBack(StaticTextRecord* const& a_value)
 	{
 		uint64_t oldSize = size;
 		uint64_t newSize = oldSize + 1;
 		if (newSize < oldSize) {
-			if (newSize < (capacity >> 1))
+			if (newSize < (Records_Data_Policy >> 1))
 				Scaleform_ArrayDataBase_Reserve_StaticTextRecord_258(this, newSize);
-		} else if (newSize > capacity) {
+		} else if (newSize > Records_Data_Policy) {
 			Scaleform_ArrayDataBase_Reserve_StaticTextRecord_258(this, newSize + (newSize >> 2));
 		}
 		size = newSize;
-		new (&data[size - 1]) Entry*(a_value);
+		new (&Records_Data_Data[size - 1]) StaticTextRecord*(a_value);
 	}
 
-	Entry** data;       // 00
+	StaticTextRecord** Records_Data_Data;       // 00
 	uint64_t size;      // 08
-	uint64_t capacity;  // 10
+	uint64_t Records_Data_Policy;  // 10
 };
 
-Entry* EntryArray::Scaleform_GFx_StaticTextRecordList_AddRecord()
+StaticTextRecord* StaticTextRecordList::Scaleform_GFx_StaticTextRecordList_AddRecord()
 {
 	AllocInfo info = { 0x102 };
-	Entry* entry = new (Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, sizeof(Entry), &info)) Entry();
+	StaticTextRecord* entry = new (Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, sizeof(StaticTextRecord), &info)) StaticTextRecord();
 	if (entry)
 		PushBack(entry);
 	return entry;
@@ -1243,10 +1243,10 @@ namespace ns_Scaleform_GFx_StaticTextRecordList_Clear {
 extern "C" void Scaleform_GFx_Resource_Release(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Cls {
-    void** data;
-    uint64_t size;
-    uint64_t capacity;
+struct StaticTextRecordList {
+    void** Records_Data_Data;
+    uint64_t Records_Data_Size;
+    uint64_t Records_Data_Policy;
 };
 
 struct Elem {
@@ -1256,13 +1256,13 @@ struct Elem {
     void* unk20;
 };
 
-extern "C" void Scaleform_GFx_StaticTextRecordList_Clear(Cls* self)
+extern "C" void Scaleform_GFx_StaticTextRecordList_Clear(StaticTextRecordList* self)
 {
-    uint64_t count = self->size;
+    uint64_t count = self->Records_Data_Size;
     uint64_t i = 0;
     if (count != 0) {
         do {
-            Elem* elem = reinterpret_cast<Elem*>(self->data[i]);
+            Elem* elem = reinterpret_cast<Elem*>(self->Records_Data_Data[i]);
             if (elem != nullptr) {
                 if (elem->unk18 == 0) {
                     void* p = elem->unk20;
@@ -1280,17 +1280,17 @@ extern "C" void Scaleform_GFx_StaticTextRecordList_Clear(Cls* self)
             ++i;
         } while (i < count);
     }
-    if (self->size > 0 && (self->capacity & ~1ULL) > 0) {
-        void* p = self->data;
+    if (self->Records_Data_Size > 0 && (self->Records_Data_Policy & ~1ULL) > 0) {
+        void* p = self->Records_Data_Data;
         if (p != nullptr) {
             void* mgr = Scaleform_Memory_pGlobalHeap;
             void** vtbl = *reinterpret_cast<void***>(mgr);
             reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, p);
-            self->data = nullptr;
+            self->Records_Data_Data = nullptr;
         }
-        self->capacity = 0;
+        self->Records_Data_Policy = 0;
     }
-    self->size = 0;
+    self->Records_Data_Size = 0;
 }
 }   // namespace ns_Scaleform_GFx_StaticTextRecordList_Clear
 
@@ -1515,7 +1515,7 @@ uint8_t* Scaleform_GFx_StaticTextCharacter_CreateTextHighlighter(StaticTextChara
 // @f4 0x1422ff490
 namespace ns_Scaleform_GFx_StaticTextDef_DefPointTestLocal {
 struct Arg1;
-struct Object;
+struct StaticTextDef;
 
 struct Arg1
 {
@@ -1523,27 +1523,27 @@ struct Arg1
 	float f4;
 };
 
-struct Object
+struct StaticTextDef
 {
 	char pad00[0x20];
-	float f20;
-	float f24;
-	float f28;
-	float f2c;
+	float TextRect_x1;
+	float TextRect_y1;
+	float TextRect_x2;
+	float TextRect_y2;
 };
 
-unsigned char Scaleform_GFx_StaticTextDef_DefPointTestLocal(Object* apThis, Arg1* apArg1)
+unsigned char Scaleform_GFx_StaticTextDef_DefPointTestLocal(StaticTextDef* apThis, Arg1* apArg1)
 {
 	float v0 = apArg1->f0;
-	if (apThis->f28 >= v0)
+	if (apThis->TextRect_x2 >= v0)
 	{
-	if (v0 >= apThis->f20)
+	if (v0 >= apThis->TextRect_x1)
 	{
-	float f2c2 = apThis->f2c;
+	float f2c2 = apThis->TextRect_y2;
 	float v2 = apArg1->f4;
 	if (f2c2 >= v2)
 	{
-	if (v2 >= apThis->f24)
+	if (v2 >= apThis->TextRect_y1)
 	{
 	return 1;
 	}
@@ -1566,13 +1566,13 @@ struct Scaleform_ConstructorMov_Destruct_StaticTextSnapshotData_Object;
 void Scaleform_RefCountNTSImpl_Release(Scaleform_ConstructorMov_Destruct_StaticTextSnapshotData_Object* object); // releases a reference
 
 // Reasoned: a smart pointer's release (destructor).
-struct Scaleform_ConstructorMov_Destruct_StaticTextSnapshotData_Ptr
+struct CharRef
 {
     Scaleform_ConstructorMov_Destruct_StaticTextSnapshotData_Object* object;
     void Scaleform_ConstructorMov_Destruct_StaticTextSnapshotData();
 };
 
-void Scaleform_ConstructorMov_Destruct_StaticTextSnapshotData_Ptr::Scaleform_ConstructorMov_Destruct_StaticTextSnapshotData()
+void CharRef::Scaleform_ConstructorMov_Destruct_StaticTextSnapshotData()
 {
     if (object)
         Scaleform_RefCountNTSImpl_Release(object);
@@ -1593,31 +1593,31 @@ void Scaleform_ConstructorMov_Scaleform_GFx_StaticTextRecord_DestructArray()
 
 // @f4 0x1422ff500
 namespace ns_Scaleform_ConstructorMov_DestructArray_StaticTextSnapshotData {
-class RefCounted
+class StaticTextCharacter
 {
 public:
     void Scaleform_RefCountNTSImpl_Release();       // Release
 };
 
 // A 16-byte element holding a counted reference.
-struct Element
+struct CharRef
 {
-    ~Element()
+    ~CharRef()
     {
         if (object)
             object->Scaleform_RefCountNTSImpl_Release();
     }
 
-    RefCounted* object;
+    StaticTextCharacter* object;
     void* extra;
 };
 
 // Destroys count elements, last first (Scaleform DestructArray).
-void Scaleform_ConstructorMov_DestructArray_StaticTextSnapshotData(Element* elements, size_t count)
+void Scaleform_ConstructorMov_DestructArray_StaticTextSnapshotData(CharRef* elements, size_t count)
 {
     elements += count - 1;
     for (size_t i = 0; i < count; ++i, --elements)
-        elements->~Element();
+        elements->~CharRef();
 }
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_StaticTextSnapshotData
 
@@ -2129,22 +2129,22 @@ void* Scaleform_ArrayDataBase_GetCapacity_GlyphEntry(void* self, void* a2)
 
 // @f4 0x1422ff8e0
 namespace ns_Scaleform_GFx_StaticTextSnapshotData_GetCharCount {
-struct Elem {
+struct CharRef {
     uint64_t key;
-    uint64_t value;
+    uint64_t CharCount;
 };
 
-struct Vec {
-    Elem* data;
+struct StaticTextSnapshotData {
+    CharRef* data;
     uint64_t size;
 };
 
-uint64_t Scaleform_GFx_StaticTextSnapshotData_GetCharCount(Vec* v)
+uint64_t Scaleform_GFx_StaticTextSnapshotData_GetCharCount(StaticTextSnapshotData* v)
 {
     uint64_t total = 0;
     for (uint64_t i = 0; i < v->size; i++)
     {
-        total += v->data[i].value;
+        total += v->data[i].CharCount;
     }
     return total;
 }
@@ -2152,12 +2152,12 @@ uint64_t Scaleform_GFx_StaticTextSnapshotData_GetCharCount(Vec* v)
 
 // @f4 0x1422ff970
 namespace ns_Scaleform_GFx_StaticTextCharacter_GetCharacterDef {
-struct Obj {
+struct StaticTextCharacter {
     char m_pad_0x0[0x90];
     void* m_value;
 };
 
-void* Scaleform_GFx_StaticTextCharacter_GetCharacterDef(Obj* self) { return self->m_value; }
+void* Scaleform_GFx_StaticTextCharacter_GetCharacterDef(StaticTextCharacter* self) { return self->m_value; }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetCharacterDef
 
 // @f4 0x1422ff980
@@ -2189,8 +2189,8 @@ void* Scaleform_GFx_StaticTextCharacter_HighlightDesc_GetManager(void* object)
 
 // @f4 0x1422ff9c0
 namespace ns_Scaleform_GFx_StaticTextCharacter_GetMatrix {
-struct Obj { char m_pad[1]; };
-Obj* Scaleform_GFx_StaticTextCharacter_GetMatrix(Obj* self) { return (Obj*)((char*)self + 0xa0); }
+struct StaticTextCharacter { char m_pad[1]; };
+StaticTextCharacter* Scaleform_GFx_StaticTextCharacter_GetMatrix(StaticTextCharacter* self) { return (StaticTextCharacter*)((char*)self + 0xa0); }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetMatrix
 
 // @f4 0x1422ffa30
@@ -2485,25 +2485,25 @@ GString* Scaleform_GFx_StaticTextSnapshotData_GetSubString(GFxStaticTextSnapshot
 // @f4 0x1422ffd10
 namespace ns_Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity {
 // A lookup request: result slot, an opaque handle and a one-byte filter flag.
-struct Request {
-    void*   result;                 // +0x00
+struct TopMostDescr {
+    void*   pResult;                 // +0x00
     uint8_t pad0[0x10 - 0x08];
-    void*   handle;                 // +0x10
+    void*   pIgnoreMC;                 // +0x10
     uint8_t pad1[0x24 - 0x18];
-    uint8_t filter;                 // +0x24
+    uint8_t TestAll;                 // +0x24
 };
 
-struct Context {
+struct StaticTextCharacter {
     uint8_t pad[0x90];
     void*   source;                 // +0x90
 };
 
 extern "C" void* Scaleform_GFx_DisplayObjectBase_GetTopMostMouseEntityDef(void* a1, void* a2, void* a3, uint8_t a4, void* a5);
 
-uint32_t Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity(Context* self, void* pt, Request* pdescr)
+uint32_t Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity(StaticTextCharacter* self, void* pt, TopMostDescr* pdescr)
 {
-    void* found = Scaleform_GFx_DisplayObjectBase_GetTopMostMouseEntityDef(self, self->source, pt, pdescr->filter, pdescr->handle);
-    pdescr->result = found;
+    void* found = Scaleform_GFx_DisplayObjectBase_GetTopMostMouseEntityDef(self, self->source, pt, pdescr->TestAll, pdescr->pIgnoreMC);
+    pdescr->pResult = found;
     return found ? 1 : 2;
 }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity
@@ -2524,7 +2524,7 @@ int Scaleform_GFx_StaticTextDef_GetType()
 
 // @f4 0x1422ffd70
 namespace ns_Scaleform_GFx_StaticTextDef_HasInstances {
-struct Object
+struct StaticTextDef
 {
     uint32_t Scaleform_GFx_StaticTextDef_HasInstances() const;
 
@@ -2534,7 +2534,7 @@ struct Object
 };
 
 // Returns flag bit 1.
-uint32_t Object::Scaleform_GFx_StaticTextDef_HasInstances() const
+uint32_t StaticTextDef::Scaleform_GFx_StaticTextDef_HasInstances() const
 {
     return flag;
 }
@@ -2542,7 +2542,7 @@ uint32_t Object::Scaleform_GFx_StaticTextDef_HasInstances() const
 
 // @f4 0x1422ffd80
 namespace ns_Scaleform_Render_Font_HasLayout {
-struct Object
+struct Font
 {
     uint32_t Scaleform_Render_Font_HasLayout() const;
 
@@ -2552,7 +2552,7 @@ struct Object
 };
 
 // Returns flag bit 13.
-uint32_t Object::Scaleform_Render_Font_HasLayout() const
+uint32_t Font::Scaleform_Render_Font_HasLayout() const
 {
     return flag;
 }
@@ -2599,35 +2599,35 @@ void Scaleform_ArrayBase_PushBack_StaticTextRecord(void)
 
 // @f4 0x142300410
 namespace ns_Scaleform_ArrayBase_PushBack_StaticTextSnapshotData {
-struct Counted
+struct StaticTextCharacter
 {
     uint8_t unknown000[8];
-    uint32_t count;
+    uint32_t RefCount;
 };
 
-struct Element
+struct CharRef
 {
-    Counted* object;
+    StaticTextCharacter* object;
     uint64_t value;
 };
 
 struct Container
 {
-    Element* elements;
+    CharRef* elements;
     uint64_t size;
 };
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_StaticTextSnapshotData(Container* container, Container* other, uint64_t newSize);
 
-void Scaleform_ArrayBase_PushBack_StaticTextSnapshotData(Container* container, Element* element)
+void Scaleform_ArrayBase_PushBack_StaticTextSnapshotData(Container* container, CharRef* element)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_StaticTextSnapshotData(container, container, container->size + 1);
-    Element* slot = &container->elements[container->size - 1];
+    CharRef* slot = &container->elements[container->size - 1];
     if (slot != NULL)
     {
-        Counted* counted = element->object;
+        StaticTextCharacter* counted = element->object;
         if (counted != NULL)
-            ++counted->count;
+            ++counted->RefCount;
         slot->object = element->object;
         slot->value = element->value;
     }
@@ -2668,33 +2668,33 @@ void Scaleform_ArrayData_PushBack_StaticTextRecord(GrowableArray* array, void** 
 
 // @f4 0x1423004f0
 namespace ns_Scaleform_ArrayData_PushBack_StaticTextSnapshotData {
-struct Counted
+struct StaticTextCharacter
 {
     uint8_t unknown000[8];
     uint32_t count;
 };
 
-struct Element
+struct CharRef
 {
-    Counted* object;
+    StaticTextCharacter* object;
     uint64_t value;
 };
 
 struct Container
 {
-    Element* elements;
+    CharRef* elements;
     uint64_t size;
 };
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_StaticTextSnapshotData(Container* container, Container* other, uint64_t newSize);
 
-void Scaleform_ArrayData_PushBack_StaticTextSnapshotData(Container* container, Element* element)
+void Scaleform_ArrayData_PushBack_StaticTextSnapshotData(Container* container, CharRef* element)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_StaticTextSnapshotData(container, container, container->size + 1);
-    Element* slot = &container->elements[container->size - 1];
+    CharRef* slot = &container->elements[container->size - 1];
     if (slot != NULL)
     {
-        Counted* counted = element->object;
+        StaticTextCharacter* counted = element->object;
         if (counted != NULL)
             ++counted->count;
         slot->object = element->object;
@@ -2705,26 +2705,26 @@ void Scaleform_ArrayData_PushBack_StaticTextSnapshotData(Container* container, E
 
 // @f4 0x142300a90
 namespace ns_Scaleform_GFx_StaticTextRecord_Read {
-struct Entry {
+struct GlyphEntry {
     int value;
     float weight;
 };
 
-struct Container {
-    Entry* entries;
+struct StaticTextRecord {
+    GlyphEntry* entries;
 };
 
-void Scaleform_ArrayData_Resize_GlyphEntry(Container* container, int64_t count);
+void Scaleform_ArrayData_Resize_GlyphEntry(StaticTextRecord* container, int64_t count);
 int Scaleform_GFx_Stream_ReadUInt(void* source, int index);
 int Scaleform_GFx_Stream_ReadSInt(void* source, int index);
 
-void Scaleform_GFx_StaticTextRecord_Read(Container* container, void* source, int count, int index, int extra)
+void Scaleform_GFx_StaticTextRecord_Read(StaticTextRecord* container, void* source, int count, int index, int extra)
 {
     Scaleform_ArrayData_Resize_GlyphEntry(container, count);
 
     for (int64_t i = 0; i < count; ++i)
     {
-        Entry* entries = container->entries;
+        GlyphEntry* entries = container->entries;
         entries[i].value = Scaleform_GFx_Stream_ReadUInt(source, index);
 
         entries = container->entries;
@@ -3244,7 +3244,7 @@ namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_StaticTextSnapshotData {
 struct ScaleformResource;
 struct MemoryHeap;
 
-struct ResourceEntry
+struct CharRef
 {
     ScaleformResource* resource;
     void* context;
@@ -3252,22 +3252,22 @@ struct ResourceEntry
 
 void Scaleform_RefCountNTSImpl_Release(ScaleformResource* resource);
 
-inline void ReleaseEntries(ResourceEntry* entries, size_t first, size_t count)
+inline void ReleaseEntries(CharRef* entries, size_t first, size_t count)
 {
-    uintptr_t address = reinterpret_cast<uintptr_t>(entries + first + count) - sizeof(ResourceEntry);
+    uintptr_t address = reinterpret_cast<uintptr_t>(entries + first + count) - sizeof(CharRef);
     while (count)
     {
-        const ResourceEntry& entry = *reinterpret_cast<const ResourceEntry*>(address);
+        const CharRef& entry = *reinterpret_cast<const CharRef*>(address);
         if (entry.resource)
             Scaleform_RefCountNTSImpl_Release(entry.resource);
-        address -= sizeof(ResourceEntry);
+        address -= sizeof(CharRef);
         --count;
     }
 }
 
 struct ResourceArray
 {
-    ResourceEntry* entries;
+    CharRef* entries;
     size_t size;
     size_t capacity;
 

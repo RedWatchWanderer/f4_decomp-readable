@@ -100,7 +100,7 @@ void NiEulerRotKey_RegisterSupportedFunctions(int first, int second)
 
 // @f4 0x141c4d750
 namespace ns_NiEulerRotKey_LoadBinary {
-class StreamReader {
+class NiBinaryStream {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -109,23 +109,23 @@ public:
     virtual void Unk_04();
     virtual uint64_t Read(void* buffer, uint32_t size);
 
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-class Stream {
+class NiStream {
 public:
     uint64_t unk000[115];
-    StreamReader* reader;
+    NiBinaryStream* m_pkIstr;
 };
 
-typedef void* (*MakeFunc)(Stream*, uint32_t);
+typedef void* (*MakeFunc)(NiStream*, uint32_t);
 
 extern uint8_t lambda_1472f570_operator_call_helper[];
 
-struct Value {
+struct NiEulerRotKey {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t m_quat_m_fZ;
     uint32_t count[3];
     uint32_t type[3];
     uint8_t kind[3];
@@ -133,13 +133,13 @@ struct Value {
     void* data[3];
 };
 
-static inline void ReadBytes(Stream* stream, void* buffer, uint32_t size)
+static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
 {
-    StreamReader* r = stream->reader;
-    r->unk08 += r->Read(buffer, size);
+    NiBinaryStream* r = stream->m_pkIstr;
+    r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
 }
 
-void NiEulerRotKey_LoadBinary(Value* self, Stream* stream)
+void NiEulerRotKey_LoadBinary(NiEulerRotKey* self, NiStream* stream)
 {
     for (int i = 0; i < 3; ++i) {
         ReadBytes(stream, &self->count[i], 4);
@@ -218,25 +218,25 @@ void NiEulerRotKey::SaveToStream(NiStream& stream, NiAnimationKey* pkKeys, unsig
 
 // @f4 0x141c4d950
 namespace ns_NiEulerRotKey_SaveBinary {
-struct BinaryOutput {
-    virtual ~BinaryOutput();
+struct NiBinaryStream {
+    virtual ~NiBinaryStream();
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5();
     virtual size_t DoWrite(const void* data, size_t size) = 0;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     void Write(const void* data, size_t size) {
-        position += DoWrite(data, size);
+        m_uiAbsoluteCurrentPos += DoWrite(data, size);
     }
 };
 
 class NiStream {
 public:
     uint8_t unknown00[0x3a0];
-    BinaryOutput* output;
+    NiBinaryStream* output;
 };
 
 

@@ -1678,11 +1678,11 @@ bool CreateVarFromValue(unsigned __int64 ahObjToConvert,
 
 // @f4 0x14135bd00
 namespace ns_GameScript_GetQuestFormIDToTrack {
-struct Node135bd00 {
+struct TESForm {
     uint8_t unk00[0x14];
-    uint32_t id14;
+    uint32_t iFormID;
     uint8_t unk18[2];
-    uint8_t b1a;
+    uint8_t cFormType;
 };
 
 struct Str135bd00 {
@@ -1728,7 +1728,7 @@ extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_vftable;
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_vftable;
 extern void* BSScript_Internal_CachedErrorMessageImpl_lambda_b3124df4_vftable;
 
-extern Node135bd00* TESForm_GetFormByString(const char* name, uint8_t type);
+extern TESForm* TESForm_GetFormByString(const char* name, uint8_t type);
 
 struct Msg1 {
     void* vt;
@@ -1755,16 +1755,16 @@ uint32_t LocalFn(Obj135bd00* self) {
         const char* name = sVMTraceStatusOfQuest_uValue_str;
         converted = 1;
         if (name && *name) {
-            Node135bd00* n = TESForm_GetFormByString(name, 0x2c);
+            TESForm* n = TESForm_GetFormByString(name, 0x2c);
             if (n) {
-                if (n->b1a == 0x50) {
-                    questFormIDToTrack = n->id14;
-                    Node135bd00* s = n;
+                if (n->cFormType == 0x50) {
+                    questFormIDToTrack = n->iFormID;
+                    TESForm* s = n;
                     Msg1 m;
                     m.Init(&BSScript_Internal_CachedErrorMessageImpl_lambda_3f05b228_vftable, &s);
                     self->vfn1e8(&m, 0);
                 } else {
-                    Node135bd00* s = n;
+                    TESForm* s = n;
                     Msg1 m;
                     m.Init(&BSScript_Internal_CachedErrorMessageImpl_lambda_336031de_vftable, &s);
                     self->vfn1e8(&m, 2);
@@ -2747,7 +2747,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2813,7 +2813,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_49_uint(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_49_uint(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -2855,7 +2855,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2921,7 +2921,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -2963,7 +2963,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -3029,7 +3029,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_68(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_68(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -3071,7 +3071,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -3137,7 +3137,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4ae70dc3(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4ae70dc3(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -3179,7 +3179,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -3245,7 +3245,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7294799d(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7294799d(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -3287,7 +3287,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -3353,7 +3353,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d889a3e5(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d889a3e5(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);

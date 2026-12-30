@@ -16,9 +16,9 @@
 
 // @f4 0x141eef6c0
 namespace ns_hkbModifierGenerator_ctor_hkbModifier {
-struct Object;
+struct hkbModifierGenerator;
 
-struct Object
+struct hkbModifierGenerator
 {
     void* m0;
     uint8_t pad8[0x28];
@@ -52,7 +52,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkbModifierGenerator_ctor_hkbModifier(Object* apArg1, void* apArg2, void* apArg3)
+void* hkbModifierGenerator_ctor_hkbModifier(hkbModifierGenerator* apArg1, void* apArg2, void* apArg3)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 6);
     apArg1->m0 = hkbGenerator_vftable;
@@ -129,9 +129,9 @@ hkbModifierGenerator::hkbModifierGenerator(const hkbModifierGenerator& modGen) t
 
 // @f4 0x141eef870
 namespace ns_hkbModifierGenerator_dtor {
-struct Object;
+struct hkbModifierGenerator;
 
-struct Object
+struct hkbModifierGenerator
 {
     void* m0;
     uint8_t pad8[0x80];
@@ -161,7 +161,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbModifierGenerator_dtor(Object* apArg1)
+void hkbModifierGenerator_dtor(hkbModifierGenerator* apArg1)
 {
     apArg1->m0 = hkbModifierGenerator_vftable;
     if ((&apArg1->m90)[0] != 0)
@@ -375,33 +375,33 @@ void hkbModifierGenerator::generate(const hkbContext& context, const hkbGenerato
 
 // @f4 0x141eefd70
 namespace ns_hkbModifierGenerator_updateSync {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbContext;
+struct hkbCharacter;
+struct hkbModifierGenerator;
 struct Object4;
 struct Object5;
 struct Object6;
-struct Object7;
-struct Object8;
+struct hkbGeneratorSyncInfo;
+struct hkbBehaviorGraph;
 
-struct Object
+struct hkbContext
 {
-    Object2* m0;
-    Object8* m8;
+    hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
-struct Object2
+struct hkbCharacter
 {
     uint8_t pad0[0x80];
-    void* m80;
+    void* m_behaviorGraph;
 };
 
-struct Object3
+struct hkbModifierGenerator
 {
     uint8_t pad0[0x78];
-    Object7* m78;
+    hkbGeneratorSyncInfo* m78;
     uint8_t pad80[0x8];
-    void* m88;
+    void* m_modifier;
     void* m90;
 };
 
@@ -444,23 +444,23 @@ struct Object6
     virtual void vf22();
     virtual void vf23();
     virtual void vf24();
-    virtual void* vf25(Object*, void*);
+    virtual void* vf25(hkbContext*, void*);
     uint8_t pad8[0x48];
     unsigned char m50;
     uint8_t pad51[0x27];
     void* m78;
 };
 
-struct Object7
+struct hkbGeneratorSyncInfo
 {
     uint8_t pad0[0x8e];
-    unsigned char m8e;
+    unsigned char m_isMirrored;
 };
 
-struct Object8
+struct hkbBehaviorGraph
 {
     uint8_t pad0[0x1ae];
-    unsigned char m1ae;
+    unsigned char m_checkNodeValidity;
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -471,7 +471,7 @@ void* hkString_memCpy(void*, void*, int);
 Object6* hkbBehaviorGraph_getNodeClone(void*, void*);
 void* hkbGeneratorSyncInfo_ctor(void*);
 
-void hkbModifierGenerator_updateSync(Object3* apArg1, Object* apArg2)
+void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* apArg2)
 {
     __int64 tmp;
     void* value;
@@ -479,22 +479,22 @@ void hkbModifierGenerator_updateSync(Object3* apArg1, Object* apArg2)
     void* result2;
     void* value5;
     void* result3;
-    Object7* value6;
+    hkbGeneratorSyncInfo* value6;
     Object6* result4;
     void* result5;
     void* value16;
     void* value9;
     Object6* result6;
     void* result7;
-    Object8* value12;
+    hkbBehaviorGraph* value12;
     unsigned char result8;
     void* result9;
     void* result10;
 
-    value = apArg2->m8;
-    if (apArg2->m8 == 0)
+    value = apArg2->m_rootBehavior;
+    if (apArg2->m_rootBehavior == 0)
     {
-        value = apArg2->m0->m80;
+        value = apArg2->m_character->m_behaviorGraph;
     }
     if (apArg1->m78 == 0)
     {
@@ -506,28 +506,28 @@ void hkbModifierGenerator_updateSync(Object3* apArg1, Object* apArg2)
             result3 = hkbGeneratorSyncInfo_ctor(result2);
             value5 = result3;
         }
-        apArg1->m78 = (Object7*)value5;
+        apArg1->m78 = (hkbGeneratorSyncInfo*)value5;
     }
     value6 = apArg1->m78;
     result4 = (Object6*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m90));
     result5 = hkString_memCpy(value6, result4->m78, 0xa8);
-    value6->m8e = 0;
+    value6->m_isMirrored = 0;
     value16 = apArg1;
-    if (apArg1->m88 != 0)
+    if (apArg1->m_modifier != 0)
     {
-        value9 = apArg2->m8;
-        if (apArg2->m8 == 0)
+        value9 = apArg2->m_rootBehavior;
+        if (apArg2->m_rootBehavior == 0)
         {
-            value9 = apArg2->m0->m80;
+            value9 = apArg2->m_character->m_behaviorGraph;
         }
-        result6 = (Object6*)(hkbBehaviorGraph_getNodeClone(value9, apArg1->m88));
+        result6 = (Object6*)(hkbBehaviorGraph_getNodeClone(value9, apArg1->m_modifier));
         if (result6->m50 != 0)
         {
             result7 = hkStringPtr_ctor(&tmp);
-            value12 = apArg2->m8 ? apArg2->m8 : (Object8*)apArg2->m0->m80;
-            if (value12->m1ae != 0)
+            value12 = apArg2->m_rootBehavior ? apArg2->m_rootBehavior : (hkbBehaviorGraph*)apArg2->m_character->m_behaviorGraph;
+            if (value12->m_checkNodeValidity != 0)
             {
-                result8 = result6->vf13(apArg2->m0, &tmp);
+                result8 = result6->vf13(apArg2->m_character, &tmp);
                 if (result8 == 0)
                 {
                     goto L_106;
@@ -545,21 +545,21 @@ void hkbModifierGenerator_updateSync(Object3* apArg1, Object* apArg2)
 // @f4 0x141eefea0
 namespace ns_hkbModifierGenerator_computePartitionInfo {
 struct Object;
-struct Object2;
+struct hkbModifierGenerator;
 struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
-struct Object7;
-struct Object8;
-struct Object9;
+struct hkbContext;
+struct hkbCharacter;
+struct hkbBehaviorGraph;
 
 struct Object
 {
     Object3* m0; // +0x0
 };
 
-struct Object2
+struct hkbModifierGenerator
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
@@ -637,28 +637,28 @@ struct Object6
     unsigned char m50; // +0x50
 };
 
-struct Object7
+struct hkbContext
 {
-    Object8* m0; // +0x0
-    Object9* m8; // +0x8
+    hkbCharacter* m_character; // +0x0
+    hkbBehaviorGraph* m_rootBehavior; // +0x8
 };
 
-struct Object8
+struct hkbCharacter
 {
     uint8_t pad0[0x80];
     void* m80; // +0x80
 };
 
-struct Object9
+struct hkbBehaviorGraph
 {
     uint8_t pad0[0x1ae];
-    unsigned char m1ae; // +0x1ae
+    unsigned char m_checkNodeValidity; // +0x1ae
 };
 
 void* hkStringPtr_ctor(void*, Object*, void*, void*);
 void* hkStringPtr_dtor(void*);
 
-void hkbModifierGenerator_computePartitionInfo(Object2* apArg1, Object* apArg2, Object7* apArg3)
+void hkbModifierGenerator_computePartitionInfo(hkbModifierGenerator* apArg1, Object* apArg2, hkbContext* apArg3)
 {
     __int64 tmp;
     Object5* sub;
@@ -666,7 +666,7 @@ void hkbModifierGenerator_computePartitionInfo(Object2* apArg1, Object* apArg2, 
     void* value9;
     Object6* value3;
     void* result;
-    Object9* value5;
+    hkbBehaviorGraph* value5;
     unsigned char result2;
     void* result3;
     void* result4;
@@ -689,14 +689,14 @@ void hkbModifierGenerator_computePartitionInfo(Object2* apArg1, Object* apArg2, 
         {
             value3 = apArg2->m0->m20;
             result = hkStringPtr_ctor(&tmp, apArg2, apArg3, value2);
-            value5 = apArg3->m8;
-            if (apArg3->m8 == 0)
+            value5 = apArg3->m_rootBehavior;
+            if (apArg3->m_rootBehavior == 0)
             {
-                value5 = (Object9*)apArg3->m0->m80;
+                value5 = (hkbBehaviorGraph*)apArg3->m_character->m80;
             }
-            if (value5->m1ae != 0)
+            if (value5->m_checkNodeValidity != 0)
             {
-                result2 = value3->vf13(apArg3->m0, &tmp);
+                result2 = value3->vf13(apArg3->m_character, &tmp);
                 if (result2 == 0)
                 {
                     goto L_c6;

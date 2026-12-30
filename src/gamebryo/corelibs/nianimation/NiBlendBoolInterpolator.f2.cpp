@@ -94,40 +94,40 @@ bool NiBlendBoolInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, b
 // @f4 0x141c316c0
 namespace ns_NiBlendBoolInterpolator_StoreSingleValue {
 // The state object that is asked whether the operation may proceed.
-struct Self
+struct NiBlendBoolInterpolator
 {
     unsigned char pad18[0x18];
-    uint8_t flags;            // 0x18
+    uint8_t m_uFlags;            // 0x18
     unsigned char pad19[0x0f];// 0x19
-    void* object;             // 0x28
+    void* m_pkSingleInterpolator;             // 0x28
     unsigned char pad30[4];   // 0x30
-    float field34;            // 0x34
+    float m_fSingleTime;            // 0x34
     unsigned char pad38[0x10];// 0x38
-    uint8_t result;           // 0x48
+    uint8_t m_bBoolValue;           // 0x48
 };
 
 extern "C" float NiBlendInterpolator_INVALID_TIME;
 extern "C" uint8_t NiInterpolator_INVALID_BOOL;
 
 // Checks the state's flag and object, then records the result.
-extern "C" bool NiBlendBoolInterpolator_StoreSingleValue(Self* self, float value, void* unused, uint8_t* out)
+extern "C" bool NiBlendBoolInterpolator_StoreSingleValue(NiBlendBoolInterpolator* self, float value, void* unused, uint8_t* out)
 {
-    if ((self->flags & 1) != 0)
-        value = self->field34;
+    if ((self->m_uFlags & 1) != 0)
+        value = self->m_fSingleTime;
 
     if (value == NiBlendInterpolator_INVALID_TIME)
         return false;
 
-    void** vtable = *(void***)self->object;
+    void** vtable = *(void***)self->m_pkSingleInterpolator;
     typedef bool (*Check)(void* object);
-    if (reinterpret_cast<Check>(vtable[0x168 / 8])(self->object))
+    if (reinterpret_cast<Check>(vtable[0x168 / 8])(self->m_pkSingleInterpolator))
     {
-        self->result = *out;
+        self->m_bBoolValue = *out;
         return true;
     }
 
     *out = 0;
-    self->result = NiInterpolator_INVALID_BOOL;
+    self->m_bBoolValue = NiInterpolator_INVALID_BOOL;
     return false;
 }
 }   // namespace ns_NiBlendBoolInterpolator_StoreSingleValue

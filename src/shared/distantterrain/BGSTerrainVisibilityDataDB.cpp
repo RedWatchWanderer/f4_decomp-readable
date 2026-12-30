@@ -1178,7 +1178,7 @@ void Tree::BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibili
 
 // @f4 0x1407ccf20
 namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainVisibilityData {
-struct SubObject
+struct Stream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1189,12 +1189,12 @@ struct SubObject
 struct Object
 {
     uint8_t unknown000[0x10];
-    SubObject* subObject;
+    Stream* subObject;
 };
 
 void* BSResource_StreamRequestGetStreamKey_BGSTerrainVisibilityData(Object* object)
 {
-    SubObject* subObject = object->subObject;
+    Stream* subObject = object->subObject;
     if (subObject != nullptr)
         return subObject->unknown018();
     return nullptr;
@@ -1621,7 +1621,7 @@ namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGST
 extern "C" void BSFixedString_ctor(void* string);
 
 // A one-byte flag value.  src: reasoned name
-struct Flag
+struct ArgsType
 {
     uint8_t m_uValue;
 };
@@ -1629,7 +1629,7 @@ struct Flag
 // src: reasoned name
 struct Self
 {
-    Flag    m_kFlag;       // 0x00
+    ArgsType    m_kFlag;       // 0x00
     uint8_t m_auGap01[7];
     void*   m_pString;     // 0x08
 };
@@ -1637,7 +1637,7 @@ struct Self
 // src: reasoned name — clears the flag and default-constructs the interned string.
 Self* BSResource_EntryDBTraits_CArgs_ctor_BGSTerrainVisibilityDataDB_BGSTerrainVisibilityDataDB_2(Self* self)
 {
-    self->m_kFlag = Flag();
+    self->m_kFlag = ArgsType();
     BSFixedString_ctor(&self->m_pString);
     return self;
 }
@@ -2182,27 +2182,27 @@ void Lock::WithReadLock(void* arg) {
 
 // @f4 0x1407cddf0
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainVisibilityData {
-struct Key
+struct ID
 {
-    uint32_t lo;    // 00
-    uint32_t hi;    // 04
-    uint32_t extra; // 08
+    uint32_t uiFile;    // 00
+    uint32_t uiExt;    // 04
+    uint32_t uiDir; // 08
 
-    uint64_t Wide() const { return ((uint64_t)hi << 32) | lo; }
-    bool operator==(const Key& a_rhs) const { return (Wide() == a_rhs.Wide()) & (extra == a_rhs.extra); }
+    uint64_t Wide() const { return ((uint64_t)uiExt << 32) | uiFile; }
+    bool operator==(const ID& a_rhs) const { return (Wide() == a_rhs.Wide()) & (uiDir == a_rhs.uiDir); }
 };
 
 struct Entry
 {
-    Key key;                // 00
+    ID key;                // 00
     volatile long refCount; // 0C
 };
 
 extern Entry BSResource_REntryCache_deadbeef_BGSTerrainVisibilityData;
 
-Entry** BSResource_REntryCache_Search_BGSTerrainVisibilityData(void* a_map, const Key* a_key, Entry* a_sentinel);
+Entry** BSResource_REntryCache_Search_BGSTerrainVisibilityData(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainVisibilityData(void* a_map, const Key* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainVisibilityData(void* a_map, const ID* a_key)
 {
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_BGSTerrainVisibilityData(a_map, a_key, &BSResource_REntryCache_deadbeef_BGSTerrainVisibilityData);
@@ -4086,7 +4086,7 @@ void BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_char_BGSTerrainVi
 // @f4 0x1407d0400
 namespace ns_BSResource_Streamer_Request_BGSTerrainVisibilityData {
 // Provider with a virtual query in slot 3.
-struct Provider {
+struct Stream {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -4097,7 +4097,7 @@ struct Provider {
 struct Binding {
     uint64_t field_00;
     uint64_t field_08;
-    Provider* provider;
+    Stream* provider;
 };
 
 struct NameSource {

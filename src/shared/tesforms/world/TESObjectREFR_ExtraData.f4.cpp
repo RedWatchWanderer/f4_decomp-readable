@@ -753,7 +753,7 @@ struct AutoWriteLock {
     BSReadWriteLock* target;
 };
 
-struct Obj {
+struct TESObjectREFR {
     virtual void v00();
     virtual void v08();
     virtual void v10();
@@ -769,16 +769,16 @@ struct Obj {
     virtual void v60();
     virtual void v68(uint32_t flag);
     uint8_t unk08[0xf8];
-    uint8_t* ptr100;
+    uint8_t* spExtraList;
 };
 
 extern "C" {
-int32_t TESObjectREFR_GetFirstFreeMarkerIndex(Obj* self, void* arg2, bool arg3);
-void TESObjectREFR_SetMarkerUsed(Obj* self, int32_t idx, void* arg2, bool arg4, bool arg5);
+int32_t TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* self, void* arg2, bool arg3);
+void TESObjectREFR_SetMarkerUsed(TESObjectREFR* self, int32_t idx, void* arg2, bool arg4, bool arg5);
 }
 
-int32_t TESObjectREFR_SetFirstFreeMarkerUsed(Obj* self, void* arActor, bool abIgnoreReservations) {
-    AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(self->ptr100 + 0x20));
+int32_t TESObjectREFR_SetFirstFreeMarkerUsed(TESObjectREFR* self, void* arActor, bool abIgnoreReservations) {
+    AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(self->spExtraList + 0x20));
     self->v68(0x80000000u);
     int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(self, arActor, abIgnoreReservations);
     if (idx != -1) {
@@ -805,7 +805,7 @@ struct AutoWriteLock {
     BSReadWriteLock* target;
 };
 
-struct Obj {
+struct TESObjectREFR {
     virtual void v00();
     virtual void v08();
     virtual void v10();
@@ -821,16 +821,16 @@ struct Obj {
     virtual void v60();
     virtual void v68(uint32_t flag);
     uint8_t unk08[0xf8];
-    uint8_t* ptr100;
+    uint8_t* spExtraList;
 };
 
 extern "C" {
-int32_t TESObjectREFR_GetFirstFreeMarkerIndex(Obj* self, void* arg2, bool arg3);
-void TESObjectREFR_SetMarkerReserved(Obj* self, int32_t idx, void* arg2, bool arg4, bool arg5);
+int32_t TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* self, void* arg2, bool arg3);
+void TESObjectREFR_SetMarkerReserved(TESObjectREFR* self, int32_t idx, void* arg2, bool arg4, bool arg5);
 }
 
-int32_t TESObjectREFR_SetFirstFreeMarkerReserved(Obj* self, void* apActor, bool abIgnoreReservations) {
-    AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(self->ptr100 + 0x20));
+int32_t TESObjectREFR_SetFirstFreeMarkerReserved(TESObjectREFR* self, void* apActor, bool abIgnoreReservations) {
+    AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(self->spExtraList + 0x20));
     self->v68(0x80000000u);
     int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(self, apActor, abIgnoreReservations);
     if (idx != -1) {
@@ -999,30 +999,30 @@ struct Found
     float value;                // 0x1c
 };
 
-struct Table
+struct ExtraDataList
 {
     char pad00[8];
     char entries[0x18];         // 0x08
-    BSReadWriteLock lock;     // 0x20
+    BSReadWriteLock ExtraRWLock;     // 0x20
 };
 
 extern const float real_bf800000;
 Found* BaseExtraList_GetExtraData(void* entries, uint8_t kind);
 
-struct Owner
+struct TESObjectREFR
 {
     char pad00[0x100];
-    Table* table;     // 0x100
+    ExtraDataList* spExtraList;     // 0x100
 
     float TESObjectREFR_GetRadioMinWeakSignalDistance();
 };
 
-float Owner::TESObjectREFR_GetRadioMinWeakSignalDistance()
+float TESObjectREFR::TESObjectREFR_GetRadioMinWeakSignalDistance()
 {
-    Table* t = table;
+    ExtraDataList* t = spExtraList;
     Found* found;
     {
-        BSAutoWriteLock guard(&t->lock);
+        BSAutoWriteLock guard(&t->ExtraRWLock);
         found = BaseExtraList_GetExtraData(t->entries, 0x64);
     }
     if (found)
@@ -2115,7 +2115,7 @@ struct BSHandleRefObject {
 };
 
 
-struct LocalTESObjectREFR {
+struct TESObjectREFR {
     virtual void V00() throw();
     virtual void V01() throw();
     virtual void V02() throw();
@@ -2136,11 +2136,11 @@ struct LocalTESObjectREFR {
     char pad08[0x18];                              // +0x08
     BSHandleRefObject handleRefObject;   // +0x20
     char pad30[0x100 - 0x30];                      // +0x30
-    ExtraDataList* extraList;            // +0x100
+    ExtraDataList* spExtraList;            // +0x100
 };
 
 struct NiPointer {
-    LocalTESObjectREFR* m_pObject;
+    TESObjectREFR* m_pObject;
 
     ~NiPointer() throw()
     {
@@ -2159,12 +2159,12 @@ bool ExtraDataList_RemoveLockPtr(ExtraDataList* list) throw();
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(uint32_t* handle, NiPointer* out) throw();
 void TESObjectREFR_Events_SendLockChanged(NiPointer* sp) throw();
 
-void TESObjectREFR_RemoveLock(LocalTESObjectREFR* self)
+void TESObjectREFR_RemoveLock(TESObjectREFR* self)
 {
-    LocalTESObjectREFR* refr = self;
-    if (ExtraDataList_GetLock(refr->extraList))
+    TESObjectREFR* refr = self;
+    if (ExtraDataList_GetLock(refr->spExtraList))
     {
-        ExtraDataList_RemoveLockPtr(refr->extraList);
+        ExtraDataList_RemoveLockPtr(refr->spExtraList);
         refr->SendEvent(0x1000);
         NiPointer spdoor;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2([&](const BSPointerHandle& h) -> uint32_t* {
@@ -2173,7 +2173,7 @@ void TESObjectREFR_RemoveLock(LocalTESObjectREFR* self)
         }(refr->TESObjectREFR_GetHandle()), &spdoor);
         TESObjectREFR_Events_SendLockChanged(&spdoor);
     }
-    DoorTeleportData* teleport = ExtraDataList_GetTeleport(refr->extraList);
+    DoorTeleportData* teleport = ExtraDataList_GetTeleport(refr->spExtraList);
     if (teleport)
     {
         uint32_t handle = teleport->uiHandle;
@@ -2182,7 +2182,7 @@ void TESObjectREFR_RemoveLock(LocalTESObjectREFR* self)
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &spdoor);
         if (spdoor.m_pObject)
         {
-            ExtraDataList_RemoveLockPtr(spdoor.m_pObject->extraList);
+            ExtraDataList_RemoveLockPtr(spdoor.m_pObject->spExtraList);
             spdoor.m_pObject->SendEvent(0x1000);
             TESObjectREFR_Events_SendLockChanged(&spdoor);
         }
@@ -4616,28 +4616,28 @@ inline MemoryManager& GetMemoryManager()
 struct Entry;
 void* BSXFlags_ctor(void* memory);
 
-struct Map
+struct NiExtraDataContainer
 {
-    Entry** entries;  // 00
+    Entry** ExtraA_pBuffer;  // 00
     uint64_t capacity;          // 08
-    uint32_t size;              // 10
+    uint32_t ExtraA_iSize;              // 10
     uint32_t flags;             // 14
     BSReadWriteLock lock;       // 18
 
     Entry* NiExtraDataContainer_GetOrCreate_lambda_24564d09(const void* key);
 };
 
-int NiExtraDataContainer_FindIndex(Map* map, const void* key);
-void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(Map* map, Entry* entry);
-void NiExtraDataContainer_CheckLargeSize(Map* map);
+int NiExtraDataContainer_FindIndex(NiExtraDataContainer* map, const void* key);
+void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtraDataContainer* map, Entry* entry);
+void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* map);
 
-Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_24564d09(const void* key)
+Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_24564d09(const void* key)
 {
     BSAutoWriteLock locker(&lock);
     Entry* result;
     int index = NiExtraDataContainer_FindIndex(this, key);
     if (index >= 0) {
-        result = entries[(uint32_t)index];
+        result = ExtraA_pBuffer[(uint32_t)index];
     } else {
         void* memory = GetMemoryManager().Allocate(0x20, 0, false);
         result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;

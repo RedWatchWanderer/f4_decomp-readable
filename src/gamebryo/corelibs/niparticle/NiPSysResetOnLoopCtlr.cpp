@@ -123,20 +123,20 @@ NiPSysResetOnLoopCtlr* NiPSysResetOnLoopCtlr_CreateObject()
 
 // @f4 0x141c77e10
 namespace ns_NiPSysResetOnLoopCtlr_ctor {
-struct Object
+struct NiPSysResetOnLoopCtlr
 {
 	void** pVtable;
 	char pad08[0x40];
-	unsigned int uiValue;
+	unsigned int m_fLastScaledTime;
 };
 extern void* NiPSysResetOnLoopCtlr_vftable[];
-void NiTimeController_ctor(Object* apThis);
+void NiTimeController_ctor(NiPSysResetOnLoopCtlr* apThis);
 
-Object* NiPSysResetOnLoopCtlr_ctor(Object* apThis)
+NiPSysResetOnLoopCtlr* NiPSysResetOnLoopCtlr_ctor(NiPSysResetOnLoopCtlr* apThis)
 {
 	NiTimeController_ctor(apThis);
 	apThis->pVtable = NiPSysResetOnLoopCtlr_vftable;
-	apThis->uiValue = 0xff7fffff;
+	apThis->m_fLastScaledTime = 0xff7fffff;
 	return apThis;
 }
 }   // namespace ns_NiPSysResetOnLoopCtlr_ctor
@@ -145,17 +145,17 @@ Object* NiPSysResetOnLoopCtlr_ctor(Object* apThis)
 namespace ns_NiPSysResetOnLoopCtlr_TargetIsRequiredType {
 struct Node;
 
-struct Child
+struct NiObjectNET
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual Node* unknown010();
 };
 
-struct Object
+struct NiPSysResetOnLoopCtlr
 {
     uint8_t unknown000[0x38];
-    Child* unknown038;
+    NiObjectNET* m_pkTarget;
 };
 
 struct Node
@@ -166,9 +166,9 @@ struct Node
 
 extern Node NiParticleSystem_ms_RTTI;
 
-bool NiPSysResetOnLoopCtlr_TargetIsRequiredType(Object* object)
+bool NiPSysResetOnLoopCtlr_TargetIsRequiredType(NiPSysResetOnLoopCtlr* object)
 {
-    Child* child = object->unknown038;
+    NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
     Node* node = child->unknown010();

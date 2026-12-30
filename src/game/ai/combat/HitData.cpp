@@ -70,11 +70,11 @@ bool HitData_lambda_4b841932_operator_call(void* context, ManagedObject* const& 
 // @f4 0x140fbde20
 namespace ns_HitData_ctor {
 struct TimerBlock;
-struct TrackedObject;
+struct HitData;
 
-void DamageImpactData_ctor(TrackedObject* object);
+void DamageImpactData_ctor(HitData* object);
 void BGSObjectInstance_ctor_TESForm(TimerBlock* block, void* first, void* second);
-void HitData_ClearData(TrackedObject* object);
+void HitData_ClearData(HitData* object);
 
 // Reference to another object by pointer and ID.
 struct ObjectRef
@@ -103,28 +103,28 @@ struct LinkPair
     }
 };
 
-struct TrackedObject
+struct HitData
 {
     uint8_t base[0x40];
     ObjectRef target;    // 0x40
-    void* source;        // 0x50
+    void* spAttackData;        // 0x50
     uint8_t timer[0x20]; // 0x58
     LinkPair links;      // 0x78
     uint8_t pad90[0x38];
-    int32_t index;       // 0xc8
+    int32_t EquipIndex;       // 0xc8
 
-    TrackedObject* HitData_ctor();
+    HitData* HitData_ctor();
 };
 
 // Constructs the object: base part, cleared references, the timer, no index, then the shared reset.
-TrackedObject* TrackedObject::HitData_ctor()
+HitData* HitData::HitData_ctor()
 {
     DamageImpactData_ctor(this);
     target.Clear();
-    source = 0;
+    spAttackData = 0;
     BGSObjectInstance_ctor_TESForm((TimerBlock*)timer, 0, 0);
     links.Clear();
-    index = -1;
+    EquipIndex = -1;
     HitData_ClearData(this);
     return this;
 }
@@ -132,38 +132,38 @@ TrackedObject* TrackedObject::HitData_ctor()
 
 // @f4 0x140fbde80
 namespace ns_HitData_ctor_2 {
-struct Object;
+struct HitData;
 
-struct Object
+struct HitData
 {
     uint8_t pad0[0x40];
     void* m40; // +0x40
-    int m48; // +0x48
+    int hSourceRef; // +0x48
     uint8_t pad4c[0x4];
-    void* m50; // +0x50
+    void* spAttackData; // +0x50
     unsigned char m58; // +0x58
     uint8_t pad59[0x1f];
-    void* m78; // +0x78
+    void* spVATSCommand; // +0x78
     uint8_t pad80[0x8];
-    void* m88; // +0x88
+    void* pDamageTypesA; // +0x88
     uint8_t pad90[0x38];
-    unsigned int mc8; // +0xc8
+    unsigned int EquipIndex; // +0xc8
 };
 
 void BGSObjectInstance_ctor_TESForm(void*, int, int);
 void HitData_Copy(void*, void*);
 void DamageImpactData_ctor(void*, void*);
 
-void* HitData_ctor_2(Object* apArg1, void* apArg2)
+void* HitData_ctor_2(HitData* apArg1, void* apArg2)
 {
     DamageImpactData_ctor(apArg1, apArg2);
     apArg1->m40 = 0;
-    (&apArg1->m48)[0] = 0;
-    apArg1->m50 = 0;
+    (&apArg1->hSourceRef)[0] = 0;
+    apArg1->spAttackData = 0;
     BGSObjectInstance_ctor_TESForm(&apArg1->m58, 0, 0);
-    apArg1->m78 = 0;
-    (&apArg1->m88)[0] = 0;
-    apArg1->mc8 = 0xffffffff;
+    apArg1->spVATSCommand = 0;
+    (&apArg1->pDamageTypesA)[0] = 0;
+    apArg1->EquipIndex = 0xffffffff;
     HitData_Copy(apArg1, apArg2);
     return apArg1;
 }
@@ -171,22 +171,22 @@ void* HitData_ctor_2(Object* apArg1, void* apArg2)
 
 // @f4 0x140fbdef0
 namespace ns_HitData_dtor {
-struct Object;
+struct HitData;
 struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
+struct TBO_InstanceData;
+struct BGSAttackData;
+struct bhkNPCollisionObject;
 
-struct Object
+struct HitData
 {
     uint8_t pad0[0x30];
-    Object5* m30; // +0x30
+    bhkNPCollisionObject* ImpactData_spColObj; // +0x30
     uint8_t pad38[0x18];
-    Object4* m50; // +0x50
+    BGSAttackData* spAttackData; // +0x50
     uint8_t pad58[0x8];
-    Object3* m60; // +0x60
+    TBO_InstanceData* Weapon_spInstanceData; // +0x60
     uint8_t pad68[0x10];
-    void* m78; // +0x78
+    void* spVATSCommand; // +0x78
     uint8_t pad80[0x8];
     unsigned char m88; // +0x88
 };
@@ -196,58 +196,58 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct Object3
+struct TBO_InstanceData
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
-struct Object4
+struct BGSAttackData
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object5
+struct bhkNPCollisionObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
 void BGSTypedFormValuePair_Clear(Object2*);
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void*);
 
-void HitData_dtor(Object* apArg1)
+void HitData_dtor(HitData* apArg1)
 {
     Object2* sub = (Object2*)&apArg1->m88;
     if (sub->m0 != 0)
     {
         BGSTypedFormValuePair_Clear(sub);
     }
-    BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(apArg1->m78);
-    if (apArg1->m60 != 0)
+    BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(apArg1->spVATSCommand);
+    if (apArg1->Weapon_spInstanceData != 0)
     {
-        Object3* value4 = apArg1->m60;
-        if (_InterlockedDecrement((long*)&apArg1->m60->m8) == 0)
+        TBO_InstanceData* value4 = apArg1->Weapon_spInstanceData;
+        if (_InterlockedDecrement((long*)&apArg1->Weapon_spInstanceData->uiRefCount) == 0)
         {
             value4->vf0(1);
         }
     }
-    if (apArg1->m50 != 0)
+    if (apArg1->spAttackData != 0)
     {
-        Object4* value6 = apArg1->m50;
-        if (_InterlockedDecrement((long*)&apArg1->m50->m8) == 0)
+        BGSAttackData* value6 = apArg1->spAttackData;
+        if (_InterlockedDecrement((long*)&apArg1->spAttackData->m_uiRefCount) == 0)
         {
             value6->vf1();
         }
     }
-    if (apArg1->m30 != 0)
+    if (apArg1->ImpactData_spColObj != 0)
     {
-        Object5* value8 = apArg1->m30;
-        long count2 = _InterlockedDecrement((long*)&apArg1->m30->m8);
+        bhkNPCollisionObject* value8 = apArg1->ImpactData_spColObj;
+        long count2 = _InterlockedDecrement((long*)&apArg1->ImpactData_spColObj->m_uiRefCount);
         if (count2 == 0)
         {
             value8->vf1();
@@ -283,33 +283,33 @@ void BGSObjectInstance_operator_assign(void* out, const Handle& handle) throw();
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* p) throw();
 void BGSTypedFormValuePair_Clear(void* p) throw();
 
-struct Thing
+struct HitData
 {
     char pad00[0x58];
     char field58[0x10];
-    void* p68;                      // 0x68
-    void* p70;                      // 0x70
-    void* p78;                      // 0x78
-    void* p80;                      // 0x80
+    void* pCriticalEffect;                      // 0x68
+    void* pHitEffect;                      // 0x70
+    void* spVATSCommand;                      // 0x78
+    void* pAmmo;                      // 0x80
     char field88[0x8];              // 0x88
     void* p90;                      // 0x90
     void* p98;                      // 0x98
     void* pa0;                      // 0xa0
     void* pa8;                      // 0xa8
-    float fb0;                      // 0xb0
-    float fb4;                      // 0xb4
+    float fSneakAttackBonus;                      // 0xb0
+    float fBonusHealthDamageMult;                      // 0xb4
     uint64_t pb8;                   // 0xb8
     uint64_t pc0;                   // 0xc0
     char padc8[4];
-    uint32_t pcc;                   // 0xcc
-    int32_t pd0;                    // 0xd0
+    uint32_t uiMaterial;                   // 0xcc
+    int32_t eDamageLimb;                    // 0xd0
 
     void HitData_ClearData();
 };
 
-void Thing::HitData_ClearData()
+void HitData::HitData_ClearData()
 {
-    pd0 = -1;
+    eDamageLimb = -1;
     p90 = 0;
     p98 = 0;
     pa0 = 0;
@@ -319,22 +319,22 @@ void Thing::HitData_ClearData()
         BGSObjectInstance_ctor_TESForm(&h, 0, 0);
         BGSObjectInstance_operator_assign(&field58, h);
     }
-    void** q = &p68;
+    void** q = &pCriticalEffect;
     q[0] = 0;
     q[1] = 0;
-    void* p = p78;
+    void* p = spVATSCommand;
     if (p)
     {
-        p78 = 0;
+        spVATSCommand = 0;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(p);
     }
-    p80 = 0;
+    pAmmo = 0;
     BGSTypedFormValuePair_Clear(&field88);
     pb8 = 0;
-    pcc = 0;
+    uiMaterial = 0;
     pc0 = 0x3f800000;
-    fb4 = 1.0f;
-    fb0 = 1.0f;
+    fBonusHealthDamageMult = 1.0f;
+    fSneakAttackBonus = 1.0f;
 }
 }   // namespace ns_HitData_ClearData
 
@@ -949,36 +949,36 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, Projectile*
 
 // @f4 0x140fbed90
 namespace ns_HitData_InitializeHitData_float {
-struct Target {
+struct HitData {
     uint8_t unk00[0x40];
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
+    uint32_t hAggressor;
+    uint32_t hTarget;
+    uint32_t hSourceRef;
     uint8_t unk4c[0x44];
-    float unk90;
-    float unk94;
+    float fHealthDamage;
+    float fTotalDamage;
 };
 
 uint32_t* Actor_GetActorHandle(void* source, void* out);
 uint32_t* TESObjectREFR_GetHandle(void* source, void* out);
-void HitData_ReduceDamage(Target* target, int flag);
-void HitData_DetermineOutcome(Target* target);
+void HitData_ReduceDamage(HitData* target, int flag);
+void HitData_DetermineOutcome(HitData* target);
 
-void HitData_InitializeHitData_float(Target* target, void* sourceA, void* sourceB, float value)
+void HitData_InitializeHitData_float(HitData* target, void* sourceA, void* sourceB, float value)
 {
     if (sourceA != 0) {
         uint32_t scratch;
-        target->unk40 = *Actor_GetActorHandle(sourceA, &scratch);
-        target->unk48 = *TESObjectREFR_GetHandle(sourceA, &scratch);
+        target->hAggressor = *Actor_GetActorHandle(sourceA, &scratch);
+        target->hSourceRef = *TESObjectREFR_GetHandle(sourceA, &scratch);
     }
 
     if (sourceB != 0) {
         uint32_t scratch;
-        target->unk44 = *Actor_GetActorHandle(sourceB, &scratch);
+        target->hTarget = *Actor_GetActorHandle(sourceB, &scratch);
     }
 
-    target->unk90 = value;
-    target->unk94 = value;
+    target->fHealthDamage = value;
+    target->fTotalDamage = value;
     HitData_ReduceDamage(target, 0);
     HitData_DetermineOutcome(target);
 }
@@ -1008,36 +1008,36 @@ public:
 
 extern ObjectHandle BSUntypedPointerHandle_21_5_hNull;
 
-struct SourceObject {
+struct Explosion {
     uint8_t unk000[0x5b0];
-    SharedTarget unk5b0;
+    SharedTarget WeaponSource;
     uint8_t unk5c0[0x38];
-    uint32_t unk5f8;
+    uint32_t uiFlags;
 
-    bool IsFlag7Set() const { return (unk5f8 >> 7) & 1; }
+    bool IsFlag7Set() const { return (uiFlags >> 7) & 1; }
     float Explosion_GetDamage();
     void* Explosion_GetExplosionBase();
     ObjectHandle TESObjectREFR_GetHandle();
 };
 
-struct TargetState {
+struct HitData {
     uint8_t unk00[0x40];
-    ObjectHandle unk40;
-    uint32_t unk44;
-    ObjectHandle unk48;
+    ObjectHandle hAggressor;
+    uint32_t hTarget;
+    ObjectHandle hSourceRef;
 
     void HitData_InitializeExplosionData_BGSObjectInstanceT(void* first, void* second, SharedTarget* target, void* extra, float scale, float value);
-    void HitData_InitializeExplosionData_Explosion(void* first, void* second, SourceObject* source, float value);
+    void HitData_InitializeExplosionData_Explosion(void* first, void* second, Explosion* source, float value);
 };
 
-void TargetState::HitData_InitializeExplosionData_Explosion(void* first, void* second, SourceObject* source, float value) {
+void HitData::HitData_InitializeExplosionData_Explosion(void* first, void* second, Explosion* source, float value) {
     SharedTarget target;
-    target.BGSObjectInstance_ctor(source->unk5b0);
+    target.BGSObjectInstance_ctor(source->WeaponSource);
     HitData_InitializeExplosionData_BGSObjectInstanceT(first, second, &target, source->Explosion_GetExplosionBase(), source->Explosion_GetDamage(), value);
     target.Release();
-    unk48 = source->TESObjectREFR_GetHandle();
+    hSourceRef = source->TESObjectREFR_GetHandle();
     if (source->IsFlag7Set())
-        unk40 = BSUntypedPointerHandle_21_5_hNull;
+        hAggressor = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_HitData_InitializeExplosionData_Explosion
 
@@ -1159,30 +1159,30 @@ void HitData::InitializeExplosionData(
 
 // @f4 0x140fbf360
 namespace ns_HitData_SetAllDamageToZero {
-struct Object;
+struct HitData;
 
 #pragma pack(push, 1)
-struct Object
+struct HitData
 {
 	char pad00[0x90];
 	unsigned __int64 u90;
 	char pad98[0x4];
-	unsigned int u9c;
+	unsigned int fTargetedLimbDamage;
 	char pada0[0x4];
 	unsigned __int64 ua4;
-	unsigned int uac;
+	unsigned int eStagger;
 	char padb0[0x14];
-	unsigned int uc4;
+	unsigned int uiFlags;
 };
 #pragma pack(pop)
 
-void HitData_SetAllDamageToZero(Object* apThis)
+void HitData_SetAllDamageToZero(HitData* apThis)
 {
-	apThis->uc4 = apThis->uc4 & 0xfffffe07;
+	apThis->uiFlags = apThis->uiFlags & 0xfffffe07;
 	apThis->u90 = 0;
-	apThis->u9c = 0;
+	apThis->fTargetedLimbDamage = 0;
 	apThis->ua4 = 0;
-	apThis->uac = 0;
+	apThis->eStagger = 0;
 }
 }   // namespace ns_HitData_SetAllDamageToZero
 
@@ -1299,16 +1299,16 @@ public:
     NiRefObject* object;
 };
 
-struct ObjectSlot {
+struct HitData {
     uint8_t unk00[0x50];
-    NiObjectPointer object;
+    NiObjectPointer spAttackData;
 
     void HitData_SetAttackData(const NiObjectPointer& incoming);
 };
 
 // Replaces the slot's object.
-void ObjectSlot::HitData_SetAttackData(const NiObjectPointer& incoming) {
-    object = incoming;
+void HitData::HitData_SetAttackData(const NiObjectPointer& incoming) {
+    spAttackData = incoming;
 }
 }   // namespace ns_HitData_SetAttackData
 
@@ -2032,7 +2032,7 @@ uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_a2ad2d38(
 
 // @f4 0x140fc2ab0
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_a2ad2d38 {
-struct Node {
+struct TBO_InstanceData {
     virtual void* slot_00();
     virtual void* slot_01();
     virtual void* slot_02();
@@ -2043,15 +2043,15 @@ struct Node {
     virtual void* GetTarget();
 };
 
-struct Owner {};
+struct ExtraDataList {};
 
-Node* ExtraDataList_GetInstanceData(Owner* owner);
-void* ExtraDataList_GetEnchantment(Owner* owner);
+TBO_InstanceData* ExtraDataList_GetInstanceData(ExtraDataList* owner);
+void* ExtraDataList_GetEnchantment(ExtraDataList* owner);
 void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_a2ad2d38(void* target, Output* output);
 void HitData_lambda_a2ad2d38_operator_call(Output* output, void* value);
 
 // Casts the form, passes a target and a value to the output.
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_a2ad2d38(TESForm* form, Owner* owner, Node* node, Output* output)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_a2ad2d38(TESForm* form, ExtraDataList* owner, TBO_InstanceData* node, Output* output)
 {
     TESEnchantableForm* enchantable = dynamic_cast<TESEnchantableForm*>(form);
     if (enchantable) {

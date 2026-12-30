@@ -323,7 +323,7 @@ __forceinline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-class BSFixedStringCopy : public BSFixedString
+class HitReactionData : public BSFixedString
 {
 public:
     void BSFixedString_operator_assign(const BSFixedString& other);               // assigns another string
@@ -338,7 +338,7 @@ public:
     bool Load(TESFile* file);                            // loads the part from its chunks
 
     uint8_t pad000[0x18];
-    BSFixedStringCopy m_names[5];   // 018
+    HitReactionData m_names[5];   // 018
     uint8_t pad040[0x114 - 0x40];
     uint8_t m_flags;                // 114
     uint8_t m_type;                 // 115
@@ -352,7 +352,7 @@ public:
     bool Load(TESFile* file);
 
     BGSBodyPart* m_parts[26];               // 058
-    BSFixedStringCopy m_names[5];           // 128
+    HitReactionData m_names[5];           // 128
 };
 
 // src: RTTI (BGSBodyPartData vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -487,7 +487,7 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 struct Entry;
 void BGSBodyPart_dtor(Entry* entry);
 
-struct Owner
+struct BGSBodyPartData
 {
     char pad00[0x58];
     Entry* entries[26];   // 0x58
@@ -495,7 +495,7 @@ struct Owner
     void BGSBodyPartData_ClearParts();
 };
 
-void Owner::BGSBodyPartData_ClearParts()
+void BGSBodyPartData::BGSBodyPartData_ClearParts()
 {
     for (int i = 0; i < 26; ++i)
     {
@@ -631,34 +631,34 @@ FilterSlot* FilterLookup::BGSBodyPartData_GetBodyPart_BGSEquipSlot(const FilterS
 
 // @f4 0x14055f6d0
 namespace ns_BGSBodyPartData_AddBodyPart {
-struct FormData
+struct BGSBodyPart
 {
     uint8_t formData[0x115];
-    uint8_t category;
+    uint8_t Data_cType;
 };
 
-struct FormDataRegistry
+struct BGSBodyPartData
 {
     uint8_t registryState[0x58];
-    FormData* categories[26];
+    BGSBodyPart* categories[26];
 };
 
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BGSBodyPart_dtor(FormData* data);
+void BGSBodyPart_dtor(BGSBodyPart* data);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-void BGSBodyPartData_AddBodyPart(FormDataRegistry* registry, FormData* data)
+void BGSBodyPartData_AddBodyPart(BGSBodyPartData* registry, BGSBodyPart* data)
 {
     if (data)
     {
-        const uint32_t category = data->category;
+        const uint32_t category = data->Data_cType;
         if (category <= 25)
         {
-            FormData* previous = registry->categories[category];
+            BGSBodyPart* previous = registry->categories[category];
             if (previous)
             {
                 BGSBodyPart_dtor(previous);
@@ -961,7 +961,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b34b2bd4(PointerL
 
 // @f4 0x14055fd70
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -969,27 +969,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -998,7 +998,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd
 
@@ -1258,14 +1258,14 @@ OBJECT_TYPE GetObjectType(const BGSBodyPartDataObjectFactory*)
 
 // @f4 0x1405601c0
 namespace ns_BGSBodyPart_IsHitReactionDefault {
-struct Flags
+struct BGSBodyPart
 {
 	char pad00[0x114];
 	unsigned char ucLow : 2;
 	unsigned char ucField : 1;
 };
 
-bool BGSBodyPart_IsHitReactionDefault(const Flags* apThis)
+bool BGSBodyPart_IsHitReactionDefault(const BGSBodyPart* apThis)
 {
 	return apThis->ucField;
 }
@@ -1273,14 +1273,14 @@ bool BGSBodyPart_IsHitReactionDefault(const Flags* apThis)
 
 // @f4 0x1405601d0
 namespace ns_BGSBodyPart_IsHitReactionEnabled {
-struct Flags
+struct BGSBodyPart
 {
 	char pad00[0x114];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
 };
 
-bool BGSBodyPart_IsHitReactionEnabled(const Flags* apThis)
+bool BGSBodyPart_IsHitReactionEnabled(const BGSBodyPart* apThis)
 {
 	return apThis->ucField;
 }
@@ -1288,14 +1288,14 @@ bool BGSBodyPart_IsHitReactionEnabled(const Flags* apThis)
 
 // @f4 0x1405601e0
 namespace ns_BGSBodyPart_QHitReactionData {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+struct BGSBodyPart {
+    uint64_t NodeName;
+    uint64_t TargetName;
+    uint64_t HitReactionVariablePrefix;
     uint8_t unk18;
 };
 
-void* BGSBodyPart_QHitReactionData(UnkObject* self) {
+void* BGSBodyPart_QHitReactionData(BGSBodyPart* self) {
     return &self->unk18;
 }
 }   // namespace ns_BGSBodyPart_QHitReactionData

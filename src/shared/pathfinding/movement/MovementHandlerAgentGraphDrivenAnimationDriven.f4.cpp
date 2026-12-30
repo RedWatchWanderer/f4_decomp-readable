@@ -83,7 +83,7 @@ public:
 	virtual AnimationGraphControl* QueryInterface(MovementInterfaceId& arId);
 };
 
-class MovementDriver {
+class IMovementState {
 public:
 	virtual void V0();
 	virtual void V1();
@@ -101,7 +101,7 @@ class MovementAgent {
 public:
 	virtual void V0();
 	unsigned int uiRefCount;
-	MovementDriver* driver;
+	IMovementState* driver;
 };
 
 class IMovementHandlerAgent {

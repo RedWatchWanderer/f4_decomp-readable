@@ -76,7 +76,7 @@ void GameScript_Logger_Flush()
 // @f4 0x14131bba0
 namespace ns_GameScript_Logger_PostErrorImpl {
 // A lazy resource owner: resolves its resource on first use.  src: symbol
-class LazyResourceOwner {
+class Logger {
 public:
     void* GetResource();
 };
@@ -100,14 +100,14 @@ struct NameHolder {
 };
 
 // The object that supplies the name.  src: reasoned name
-struct NameProvider {
+struct ICachedErrorMessage {
     virtual void Unknown00();                 // +0x00
     virtual void GetName(NameHolder* pName);  // +0x08
 };
 
 // Applies the object's name to the resource and refreshes the cache at the
 // requested level.  src: reasoned name
-void GameScript_Logger_PostErrorImpl(LazyResourceOwner* self, NameProvider* pObject,
+void GameScript_Logger_PostErrorImpl(Logger* self, ICachedErrorMessage* pObject,
                    int32_t iLevel)
 {
     void* pResource = self->GetResource();

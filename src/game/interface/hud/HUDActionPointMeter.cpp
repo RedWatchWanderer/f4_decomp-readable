@@ -182,33 +182,33 @@ namespace ns_HUDActionPointMeter_CanBeVisible {
 // src: public symbol name, PC_PDB_2019 0x140a03710
 // HUDActionPointMeter::CanBeVisible; the base visibility test is HUDComponentBase::Impl_IsVisible.
 
-class LocalHUDActionPointMeter
+class HUDActionPointMeter
 {
 public:
     bool HUDActionPointMeter_CanBeVisible();
 
     char base[0x418];
     bool showingWideSubtitles;
-    bool subtitlesActive;
+    bool ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue;
     char pad[2];
     BSSpinLock dataLock;
 };
 
-bool HUDComponentBase_CanBeVisible(LocalHUDActionPointMeter* self);
+bool HUDComponentBase_CanBeVisible(HUDActionPointMeter* self);
 
 // Reads the subtitle state under the data lock; expanded in place in the caller.
-static inline bool IsHiddenByWideSubtitles(LocalHUDActionPointMeter* self)
+static inline bool IsHiddenByWideSubtitles(HUDActionPointMeter* self)
 {
     BSAutoLock<BSSpinLock> locker(self->dataLock);
     bool hidden = false;
-    if (self->subtitlesActive)
+    if (self->ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue)
     {
         hidden = self->showingWideSubtitles == true;
     }
     return hidden;
 }
 
-bool LocalHUDActionPointMeter::HUDActionPointMeter_CanBeVisible()
+bool HUDActionPointMeter::HUDActionPointMeter_CanBeVisible()
 {
     return HUDComponentBase_CanBeVisible(this) && !IsHiddenByWideSubtitles(this);
 }
@@ -255,19 +255,19 @@ void HUDActionPointMeter_GetValueInfo()
 
 // @f4 0x140a039b0
 namespace ns_HUDActionPointMeter_CanPlaySoundEffects {
-struct ActionPointMeter {
+struct HUDActionPointMeter {
     char base[0x4d8];
-    bool disabled;
+    bool SuppressLowAPSoundEffect;
 };
 
 struct HudMode;
 extern HudMode* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
-extern bool HUDComponentBase_CanBeVisible(ActionPointMeter*);
+extern bool HUDComponentBase_CanBeVisible(HUDActionPointMeter*);
 extern bool PowerArmorGeometry_GetPowerArmorShouldBeVisible(HudMode*);
 
-bool HUDActionPointMeter_CanPlaySoundEffects(ActionPointMeter* meter)
+bool HUDActionPointMeter_CanPlaySoundEffects(HUDActionPointMeter* meter)
 {
-    if (!meter->disabled && (HUDComponentBase_CanBeVisible(meter) || PowerArmorGeometry_GetPowerArmorShouldBeVisible(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry)))
+    if (!meter->SuppressLowAPSoundEffect && (HUDComponentBase_CanBeVisible(meter) || PowerArmorGeometry_GetPowerArmorShouldBeVisible(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry)))
         return true;
     return false;
 }
@@ -1452,7 +1452,7 @@ void LocalEventSource::BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_dtor(
 // @f4 0x140a04f50
 namespace ns_HUDActorValueMeterBase_dtor {
 // src: reasoned name. The object being torn down, seen as the members its destructor visits.
-struct MemberChain {
+struct HUDActorValueMeterBase {
     char unk0[0x330];  // 0
     char part330[8];    // 330
     char unk338[0xa8];  // 338
@@ -1463,11 +1463,11 @@ struct MemberChain {
 
 void BSFixedString_dtor(void* part);  // destroys one member
 void BSGFxShaderFXTarget_dtor(void* part);  // destroys one member
-void HUDMeterBase_dtor(MemberChain* object);  // the rest of the teardown (base part)
+void HUDMeterBase_dtor(HUDActorValueMeterBase* object);  // the rest of the teardown (base part)
 
 // src: reasoned name (a destructor body, written out as a free function). Destroys the members in reverse order
 // of declaration, then runs the base part's teardown.
-void HUDActorValueMeterBase_dtor(MemberChain* object)
+void HUDActorValueMeterBase_dtor(HUDActorValueMeterBase* object)
 {
     BSFixedString_dtor(object->part3f0);
     BSFixedString_dtor(object->part3e8);
@@ -1479,10 +1479,10 @@ void HUDActorValueMeterBase_dtor(MemberChain* object)
 
 // @f4 0x140a04fa0
 namespace ns_HUDComponentBase_dtor {
-struct Object;
+struct HUDComponentBase;
 struct Object2;
 
-struct Object
+struct HUDComponentBase
 {
     uint8_t pad0[0xc8];
     unsigned char mc8; // +0xc8
@@ -1499,9 +1499,9 @@ void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(Object2*);
 void BSTArrayHeapAllocator_dtor(Object2*);
 void BSFixedString_dtor(void*);
-void BSGFxShaderFXTarget_dtor(Object*);
+void BSGFxShaderFXTarget_dtor(HUDComponentBase*);
 
-void HUDComponentBase_dtor(Object* apArg1)
+void HUDComponentBase_dtor(HUDComponentBase* apArg1)
 {
     Object2* sub = (Object2*)&apArg1->mc8;
     void* value7 = sub->m0;

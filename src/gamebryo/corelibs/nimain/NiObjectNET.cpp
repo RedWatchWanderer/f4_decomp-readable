@@ -22,9 +22,9 @@
 
 // @f4 0x141b974b0
 namespace ns_NiObjectNET_LoadBinary {
-struct Object;
+struct NiObjectNET;
 
-struct Object
+struct NiObjectNET
 {
 	char pad00[0x10];
 	Member10_Object k10;
@@ -35,7 +35,7 @@ void NiStream_LoadFixedString(unsigned __int64, void*);
 void NiStream_ReadMultipleLinkIDs(unsigned __int64);
 void NiStream_ReadLinkID(unsigned __int64);
 
-void NiObjectNET_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
+void NiObjectNET_LoadBinary(NiObjectNET* apThis, unsigned __int64 auiArg1)
 {
 	NiObject_LoadBinary();
 	NiStream_LoadFixedString(auiArg1, &apThis->k10);
@@ -57,30 +57,30 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-struct NiRefObject_141b97500
+struct NiTimeController
 {
     virtual void v0();
     virtual void Destroy();
     volatile long refCount;
 };
 
-struct ExtraData_141b97500 { char pad[0x20]; };
+struct NiExtraDataContainer { char pad[0x20]; };
 
 struct Stream_141b97500;
-struct Object_141b97500
+struct NiObjectNET
 {
     char pad00[0x18];
-    NiRefObject_141b97500* held;    // 0x18
-    ExtraData_141b97500* extra;     // 0x20
+    NiTimeController* held;    // 0x18
+    NiExtraDataContainer* extra;     // 0x20
 };
 
-void NiObject_LinkObject(Object_141b97500* self, Stream_141b97500* stream) throw();
+void NiObject_LinkObject(NiObjectNET* self, Stream_141b97500* stream) throw();
 uint32_t NiStream_GetNumberOfLinkIDs(Stream_141b97500* stream) throw();
-ExtraData_141b97500* NiExtraDataContainer_ctor(void* memory, uint32_t count) throw();
-void NiExtraDataContainer_LinkObject(ExtraData_141b97500* extra, Stream_141b97500* stream, uint32_t count) throw();
-NiRefObject_141b97500* NiStream_GetObjectFromLinkID(Stream_141b97500* stream) throw();
+NiExtraDataContainer* NiExtraDataContainer_ctor(void* memory, uint32_t count) throw();
+void NiExtraDataContainer_LinkObject(NiExtraDataContainer* extra, Stream_141b97500* stream, uint32_t count) throw();
+NiTimeController* NiStream_GetObjectFromLinkID(Stream_141b97500* stream) throw();
 
-void NiObjectNET_LinkObject(Object_141b97500* self, Stream_141b97500* stream)
+void NiObjectNET_LinkObject(NiObjectNET* self, Stream_141b97500* stream)
 {
     NiObject_LinkObject(self, stream);
     uint32_t count = NiStream_GetNumberOfLinkIDs(stream);
@@ -95,8 +95,8 @@ void NiObjectNET_LinkObject(Object_141b97500* self, Stream_141b97500* stream)
         }
         NiExtraDataContainer_LinkObject(self->extra, stream, count);
     }
-    NiRefObject_141b97500* newObj = NiStream_GetObjectFromLinkID(stream);
-    NiRefObject_141b97500* old = self->held;
+    NiTimeController* newObj = NiStream_GetObjectFromLinkID(stream);
+    NiTimeController* old = self->held;
     if (old != newObj)
     {
         if (newObj)
@@ -110,10 +110,10 @@ void NiObjectNET_LinkObject(Object_141b97500* self, Stream_141b97500* stream)
 
 // @f4 0x141b975d0
 namespace ns_NiObjectNET_RegisterStreamables {
-class NiObjectNETStream;
+class NiStream;
 
 // src: Gamebryo (NiObject: RegisterStreamables is vtable slot 29)
-class NiObjectNETExtra {
+class NiTimeController {
 public:
     virtual void v00();
     virtual void v01();
@@ -144,11 +144,11 @@ public:
     virtual void v26();
     virtual void v27();
     virtual void v28();
-    virtual bool v29(NiObjectNETStream& stream);
+    virtual bool v29(NiStream& stream);
 };
 
 // src: Gamebryo (NiStream: slot 7 registers a fixed string)
-class NiObjectNETStream {
+class NiStream {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void v05(); virtual void v06();
@@ -156,19 +156,19 @@ public:
 };
 
 // src: RTTI (.?AVNiObjectNET@@); the fields this function registers
-struct NiObjectNETStreamView {
+struct NiObjectNET {
     uint8_t unk00[0x10];
     uint8_t name[8];               // 10 (a BSFixedString)
-    NiObjectNETExtra* controller;  // 18
-    void* extraData;               // 20
+    NiTimeController* controller;  // 18
+    void* pExtra;               // 20
 };
 
-bool NiObject_RegisterStreamables(NiObjectNETStreamView* object, NiObjectNETStream& stream);   // NiObject::RegisterStreamables
-void NiExtraDataContainer_RegisterStreamables(void* extraData, NiObjectNETStream& stream);                 // registers the extra data
+bool NiObject_RegisterStreamables(NiObjectNET* object, NiStream& stream);   // NiObject::RegisterStreamables
+void NiExtraDataContainer_RegisterStreamables(void* extraData, NiStream& stream);                 // registers the extra data
 
 // src: RTTI (slot 29 of NiObjectNET's vtable) and Gamebryo (NiObjectNET::RegisterStreamables): the base object, the
 // name, the extra data and the controller.
-bool RegisterStreamables(NiObjectNETStreamView* object, NiObjectNETStream& stream)
+bool RegisterStreamables(NiObjectNET* object, NiStream& stream)
 {
     if (!NiObject_RegisterStreamables(object, stream)) {
         return false;
@@ -176,8 +176,8 @@ bool RegisterStreamables(NiObjectNETStreamView* object, NiObjectNETStream& strea
     if (!stream.v07(object->name)) {
         return false;
     }
-    if (object->extraData) {
-        NiExtraDataContainer_RegisterStreamables(object->extraData, stream);
+    if (object->pExtra) {
+        NiExtraDataContainer_RegisterStreamables(object->pExtra, stream);
     }
     if (object->controller) {
         object->controller->v29(stream);
@@ -198,7 +198,7 @@ void NiStream_SaveFixedString(NiStream* stream, void* name);
 void NiExtraDataContainer_SaveBinary(NiExtraDataList* list, NiStream* stream);
 
 // Binary output with a running byte position.
-struct NiBinaryWriter
+struct NiBinaryStream
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -208,7 +208,7 @@ struct NiBinaryWriter
     virtual void Slot5();
     virtual uint64_t Write(const void* data, uint32_t size);  // slot 6
 
-    uint64_t position;  // 0x08
+    uint64_t m_uiAbsoluteCurrentPos;  // 0x08
 };
 
 // Animation controller attached to an object; controllers form a chain.
@@ -285,7 +285,7 @@ struct NiStream
     virtual void SaveLinkID(NiTimeController* object);  // slot 11
 
     uint8_t pad08[0x3a0 - 0x08];
-    NiBinaryWriter* writer;  // 0x3a0
+    NiBinaryStream* writer;  // 0x3a0
 };
 
 // Base of named scene objects.
@@ -313,9 +313,9 @@ void NiObjectNET::NiObjectNET_SaveBinary(NiStream* stream)
     }
     else
     {
-        NiBinaryWriter* writer = stream->writer;
+        NiBinaryStream* writer = stream->writer;
         uint32_t count = 0;
-        writer->position += writer->Write(&count, 4);
+        writer->m_uiAbsoluteCurrentPos += writer->Write(&count, 4);
     }
     NiTimeController* controller = controllers;
     while (controller && !controller->IsStreamable())
@@ -420,9 +420,9 @@ void NiObjectNET_dtor(NiObjectNET* self)
 
 // @f4 0x141b97810
 namespace ns_NiObjectNET_SetName {
-struct Object;
+struct NiObjectNET;
 
-struct Object
+struct NiObjectNET
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -430,7 +430,7 @@ struct Object
 
 void BSFixedString_operator_assign(void*);
 
-void NiObjectNET_SetName(Object* apArg1)
+void NiObjectNET_SetName(NiObjectNET* apArg1)
 {
     BSFixedString_operator_assign(&apArg1->m10);
 }
@@ -438,9 +438,9 @@ void NiObjectNET_SetName(Object* apArg1)
 
 // @f4 0x141b97820
 namespace ns_NiObjectNET_SetName_2 {
-struct Object;
+struct NiObjectNET;
 
-struct Object
+struct NiObjectNET
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -448,7 +448,7 @@ struct Object
 
 void BSFixedString_operator_assign_2(void*);
 
-void NiObjectNET_SetName_2(Object* apArg1)
+void NiObjectNET_SetName_2(NiObjectNET* apArg1)
 {
     BSFixedString_operator_assign_2(&apArg1->m10);
 }
@@ -587,7 +587,7 @@ void* NiExtraDataContainer_FindExtra(void* target, const char* s)
 int NiExtraDataContainer_FindExtra(void* target, const char* s);
 #endif
 
-struct Owner_NiObjectNET_GetExtraData
+struct NiObjectNET
 {
     char pad0[0x20];
     void* target;   // 0x20
@@ -605,7 +605,7 @@ void*
 #else
 int
 #endif
-Owner_NiObjectNET_GetExtraData::NiObjectNET_GetExtraData(const char* name)
+NiObjectNET::NiObjectNET_GetExtraData(const char* name)
 {
     if (BSFixedString_QLength(name) && target)
         return NiExtraDataContainer_FindExtra(target, name);
@@ -652,25 +652,25 @@ struct AutoWriteLock {
     BSReadWriteLock* target;
 };
 
-struct Sub_141b97ae0 {
+struct NiExtraDataContainer {
     uint8_t unk00[0x18];
     BSReadWriteLock lock18;
 };
 
-struct Obj_141b97ae0 {
+struct NiObjectNET {
     uint8_t unk00[0x20];
-    Sub_141b97ae0* ptr20;
+    NiExtraDataContainer* pExtra;
 };
 
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(Sub_141b97ae0* s);
+void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(NiExtraDataContainer* s);
 void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* p);
 }
 
-void NiObjectNET_RemoveAllExtraData(Obj_141b97ae0* self) {
-    Sub_141b97ae0* s = self->ptr20;
+void NiObjectNET_RemoveAllExtraData(NiObjectNET* self) {
+    NiExtraDataContainer* s = self->pExtra;
     if (s) {
         {
             AutoWriteLock guard(&s->lock18);
@@ -680,7 +680,7 @@ void NiObjectNET_RemoveAllExtraData(Obj_141b97ae0* self) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(s, false);
-        self->ptr20 = 0;
+        self->pExtra = 0;
     }
 }
 }   // namespace ns_NiObjectNET_RemoveAllExtraData
@@ -722,25 +722,25 @@ struct RefPtr_141b97b70
     RefObject_141b97b70* object;
 };
 
-struct Child_141b97b70 : public RefObject_141b97b70
+struct NiTimeController : public RefObject_141b97b70
 {
     char pad0C[0x40 - 0x10];
     RefPtr_141b97b70 owner;         // 0x40
 };
 
-struct Parent_141b97b70
+struct NiObjectNET
 {
     char pad00[0x18];
-    RefPtr_141b97b70 child;         // 0x18
-    void NiObjectNET_PrependController(Child_141b97b70* newChild, void* unused);
+    RefPtr_141b97b70 m_spControllers;         // 0x18
+    void NiObjectNET_PrependController(NiTimeController* newChild, void* unused);
 };
 
-void Parent_141b97b70::NiObjectNET_PrependController(Child_141b97b70* newChild, void* unused)
+void NiObjectNET::NiObjectNET_PrependController(NiTimeController* newChild, void* unused)
 {
     if (newChild)
     {
-        newChild->owner = child.object;
-        child = newChild;
+        newChild->owner = m_spControllers.object;
+        m_spControllers = newChild;
     }
 }
 }   // namespace ns_NiObjectNET_PrependController
@@ -748,28 +748,28 @@ void Parent_141b97b70::NiObjectNET_PrependController(Child_141b97b70* newChild, 
 // @f4 0x141b97bf0
 namespace ns_NiObjectNET_SetControllers {
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct NiTimeController {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long refCount;
 };
 
 // An object holding a counted pointer at +0x18.  src: reasoned name
-struct Holder {
+struct NiObjectNET {
     char unknown000[0x18];
-    RefObject* object;
+    NiTimeController* m_spControllers;
 
-    void NiObjectNET_SetControllers(RefObject* other);
+    void NiObjectNET_SetControllers(NiTimeController* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::NiObjectNET_SetControllers(RefObject* other)
+void NiObjectNET::NiObjectNET_SetControllers(NiTimeController* other)
 {
-    RefObject* old = object;
+    NiTimeController* old = m_spControllers;
     if (old != other) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        m_spControllers = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -800,12 +800,12 @@ void NiObjectNET_RemoveAllControllers(uint64_t self)
 
 // @f4 0x141b97d50
 namespace ns_NiObjectNET_InsertExtraData {
-struct Object;
+struct NiObjectNET;
 
-struct Object
+struct NiObjectNET
 {
 	char pad00[0x20];
-	unsigned __int64 u20;
+	unsigned __int64 pExtra;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -814,13 +814,13 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 NiExtraDataContainer_ctor(unsigned __int64, unsigned int);
 void NiExtraDataContainer_Add(unsigned __int64, unsigned __int64);
 
-unsigned char NiObjectNET_InsertExtraData(Object* apThis, unsigned __int64 auiArg1)
+unsigned char NiObjectNET_InsertExtraData(NiObjectNET* apThis, unsigned __int64 auiArg1)
 {
 	if (!auiArg1)
 	{
 	return 0;
 	}
-	if (!apThis->u20)
+	if (!apThis->pExtra)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -834,9 +834,9 @@ unsigned char NiObjectNET_InsertExtraData(Object* apThis, unsigned __int64 auiAr
 	unsigned __int64 r2 = NiExtraDataContainer_ctor(r1, 1);
 	v0 = r2;
 	}
-	apThis->u20 = v0;
+	apThis->pExtra = v0;
 	}
-	NiExtraDataContainer_Add(apThis->u20, auiArg1);
+	NiExtraDataContainer_Add(apThis->pExtra, auiArg1);
 	return 1;
 }
 }   // namespace ns_NiObjectNET_InsertExtraData
@@ -852,7 +852,7 @@ struct NiRTTI
 	const NiRTTI* base;    // 08
 };
 
-class NiObject141b97e00
+class NiTimeController
 {
 public:
 	virtual void Unk00();
@@ -865,23 +865,23 @@ public:
 	uint64_t unk20;       // 20
 	uint64_t unk28;       // 28
 	uint64_t unk30;       // 30
-	uint64_t unk38;       // 38
-	NiObject141b97e00* next;  // 40
+	uint64_t m_pkTarget;       // 38
+	NiTimeController* m_spNext;  // 40
 };
 
-struct Chain141b97e00
+struct NiObjectNET
 {
-	NiObject141b97e00* NiObjectNET_GetController(const NiRTTI* a_type);
+	NiTimeController* NiObjectNET_GetController(const NiRTTI* a_type);
 
 	uint64_t unk00;       // 00
 	uint64_t unk08;       // 08
-	uint64_t unk10;       // 10
-	NiObject141b97e00* first;  // 18
+	uint64_t m_kName;       // 10
+	NiTimeController* m_spControllers;  // 18
 };
 
-NiObject141b97e00* Chain141b97e00::NiObjectNET_GetController(const NiRTTI* a_type)
+NiTimeController* NiObjectNET::NiObjectNET_GetController(const NiRTTI* a_type)
 {
-	for (NiObject141b97e00* object = first; object; object = object->next) {
+	for (NiTimeController* object = m_spControllers; object; object = object->m_spNext) {
 		for (const NiRTTI* rtti = object->GetRTTI(); rtti; rtti = rtti->base) {
 			if (rtti == a_type)
 				return object;
@@ -972,56 +972,56 @@ namespace ns_NiObjectNET_MoveExtraDataFrom {
 extern "C" void NiExtraDataContainer_MoveExtras(void* dst, void* src);
 extern "C" void NiObjectNET_RemoveAllExtraData(void* self);
 
-struct Node_141b97ec0 {
+struct NiObjectNET {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    void* pExtra;
 };
 
-extern "C" void NiObjectNET_MoveExtraDataFrom(Node_141b97ec0* self, Node_141b97ec0* other)
+extern "C" void NiObjectNET_MoveExtraDataFrom(NiObjectNET* self, NiObjectNET* other)
 {
-    void* otherPtr = other->unk20;
+    void* otherPtr = other->pExtra;
     if (otherPtr != nullptr) {
-        void* selfPtr = self->unk20;
+        void* selfPtr = self->pExtra;
         if (selfPtr != nullptr) {
             NiExtraDataContainer_MoveExtras(selfPtr, otherPtr);
             NiObjectNET_RemoveAllExtraData(other);
             return;
         }
-        other->unk20 = nullptr;
-        self->unk20 = otherPtr;
+        other->pExtra = nullptr;
+        self->pExtra = otherPtr;
     }
 }
 }   // namespace ns_NiObjectNET_MoveExtraDataFrom
 
 // @f4 0x141b97f10
 namespace ns_NiObjectNET_ctor {
-struct Member10
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct NiObjectNET
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	BSFixedString m_kName;
+	unsigned __int64 m_spControllers;
+	unsigned __int64 pExtra;
 };
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(NiObjectNET* apThis);
 extern void* NiObjectNET_vftable[];
 void BSFixedString_ctor(void* apThis);
 
-Object* NiObjectNET_ctor(Object* apThis)
+NiObjectNET* NiObjectNET_ctor(NiObjectNET* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiObjectNET_vftable;
-	BSFixedString_ctor(&apThis->k10);
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	BSFixedString_ctor(&apThis->m_kName);
+	apThis->m_spControllers = 0;
+	apThis->pExtra = 0;
 	return apThis;
 }
 }   // namespace ns_NiObjectNET_ctor

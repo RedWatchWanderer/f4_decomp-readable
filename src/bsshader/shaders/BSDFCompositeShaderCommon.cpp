@@ -97,142 +97,142 @@ uint8_t * BSDFCompositeShaderSamplers_GetString(uint32_t auiIndex)
 // @f4 0x1428de8c0
 // One preprocessor define handed to the shader compiler: a name and its value, the list ending with an
 // all-null entry.
-struct ShaderDefine
+struct ShaderMacro
 {
-    const char* name;        // 0x00
-    const char* definition;  // 0x08
+    const char* Name;        // 0x00
+    const char* Definition;  // 0x08
 };
 
 extern bool BSShaderManager_St_bDeferredRGBEmit;   // emissive output goes to its own render target
 extern bool BSShaderManager_St_bDeferredRGBSpec;   // specular output goes to its own render target
 
 // Fills the define list for a deferred lighting shader technique from its flag bits and the output settings, and returns the list.
-ShaderDefine* BSDFCompositeShaderMacros_Get(uint32_t technique, ShaderDefine* defines)
+ShaderMacro* BSDFCompositeShaderMacros_Get(uint32_t technique, ShaderMacro* defines)
 {
     uint32_t count = 0;
 
     if (technique & 0x1)
     {
         count = 1;
-        defines[0].name = "TEXTURE";
-        defines[0].definition = "";
+        defines[0].Name = "TEXTURE";
+        defines[0].Definition = "";
     }
     if (technique & 0x8)
     {
-        defines[count].name = "BASE";
-        defines[count].definition = "";
+        defines[count].Name = "BASE";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x10)
     {
-        defines[count].name = "GEOMETRY";
-        defines[count].definition = "";
+        defines[count].Name = "GEOMETRY";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x20)
     {
-        defines[count].name = "ENVMAP";
-        defines[count].definition = "";
+        defines[count].Name = "ENVMAP";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x40)
     {
-        defines[count].name = "FOG";
-        defines[count].definition = "";
+        defines[count].Name = "FOG";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x800)
     {
-        defines[count].name = "SSLR";
-        defines[count].definition = "";
+        defines[count].Name = "SSLR";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x80)
     {
-        defines[count].name = "SSSSS_FIRST_PASS";
-        defines[count].definition = "";
+        defines[count].Name = "SSSSS_FIRST_PASS";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x100)
     {
-        defines[count].name = "SSSSS_SECOND_PASS";
-        defines[count].definition = "";
+        defines[count].Name = "SSSSS_SECOND_PASS";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x10000)
     {
-        defines[count].name = "TILED_LIGHTS";
-        defines[count].definition = "";
+        defines[count].Name = "TILED_LIGHTS";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x1000)
     {
-        defines[count].name = "DECAL";
-        defines[count].definition = "";
+        defines[count].Name = "DECAL";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x2000)
     {
-        defines[count].name = "DECALPROJ_NORMAL";
-        defines[count].definition = "";
+        defines[count].Name = "DECALPROJ_NORMAL";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x4000)
     {
-        defines[count].name = "DEBUG_SIMPLELIGHTING";
-        defines[count].definition = "";
+        defines[count].Name = "DEBUG_SIMPLELIGHTING";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x20000)
     {
-        defines[count].name = "WETNESS";
-        defines[count].definition = "";
+        defines[count].Name = "WETNESS";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x40000)
     {
-        defines[count].name = "PARALLAX_OCCLUSION_MAPPING";
-        defines[count].definition = "";
+        defines[count].Name = "PARALLAX_OCCLUSION_MAPPING";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x80000)
     {
-        defines[count].name = "PARALLAX_OCCLUSION_MAPPING_SHADOWS";
-        defines[count].definition = "";
+        defines[count].Name = "PARALLAX_OCCLUSION_MAPPING_SHADOWS";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x100000)
     {
-        defines[count].name = "WRITE_ALPHA_MASK";
-        defines[count].definition = "";
+        defines[count].Name = "WRITE_ALPHA_MASK";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x8000)
     {
-        defines[count].name = "UNDERWATER";
-        defines[count].definition = "";
+        defines[count].Name = "UNDERWATER";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x200)
     {
-        defines[count].name = "APPLY_AO";
-        defines[count].definition = "";
+        defines[count].Name = "APPLY_AO";
+        defines[count].Definition = "";
         ++count;
     }
     if (BSShaderManager_St_bDeferredRGBEmit)
     {
-        defines[count].name = "RGBEMIT";
-        defines[count].definition = "";
+        defines[count].Name = "RGBEMIT";
+        defines[count].Definition = "";
         ++count;
     }
     if (BSShaderManager_St_bDeferredRGBSpec)
     {
-        defines[count].name = "RGBSPEC";
-        defines[count].definition = "";
+        defines[count].Name = "RGBSPEC";
+        defines[count].Definition = "";
         ++count;
     }
-    defines[count].name = NULL;
-    defines[count].definition = NULL;
+    defines[count].Name = NULL;
+    defines[count].Definition = NULL;
     return defines;
 }
 

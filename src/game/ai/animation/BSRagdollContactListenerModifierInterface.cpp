@@ -1357,16 +1357,16 @@ unsigned int BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_operator_c
 
 // @f4 0x140f9cb50
 namespace ns_BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_helper_func_cdecl {
-struct Obj
+struct bhkNPCollisionObject
 {
     int BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_helper_func_cdecl();
 };
 
-uint32_t* bhkNPCollisionObject_GetBodyId(Obj* self, uint64_t* param);
-void* bhkNPCollisionObject_AccessWorld(Obj* self);
+uint32_t* bhkNPCollisionObject_GetBodyId(bhkNPCollisionObject* self, uint64_t* param);
+void* bhkNPCollisionObject_AccessWorld(bhkNPCollisionObject* self);
 void UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(uint32_t id, void* target, bool flag);
 
-int Obj::BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_helper_func_cdecl()
+int bhkNPCollisionObject::BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_helper_func_cdecl()
 {
     uint64_t param;
     uint32_t* id = bhkNPCollisionObject_GetBodyId(this, &param);
@@ -2452,14 +2452,14 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
 
-struct RefObj {
+struct bhkPhysicsSystem {
     virtual void v0();
     virtual void Destroy();
-    int refs;
+    int m_uiRefCount;
 };
 
 struct Entry {
-    RefObj* ref;
+    bhkPhysicsSystem* ref;
     void* key;
 };
 
@@ -2484,9 +2484,9 @@ void Table::BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSystem(void (*call
                 --n;
                 if (e->key) {
                     callback(e, e);
-                    RefObj* r = e->ref;
+                    bhkPhysicsSystem* r = e->ref;
                     e->key = 0;
-                    if (r && AtomicDecrement((long*)&r->refs) == 0)
+                    if (r && AtomicDecrement((long*)&r->m_uiRefCount) == 0)
                         r->Destroy();
                 }
                 ++e;
@@ -2510,15 +2510,15 @@ void Table::BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSystem(void (*call
 
 // @f4 0x140f9df90
 namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_NiPointer {
-struct NiObj {
+struct bhkPhysicsSystem {
     uint64_t unk00;
     volatile long refCount;
 };
 
 struct NiPtr {
-    NiObj* ptr;
+    bhkPhysicsSystem* ptr;
     NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        NiObj* p = other.ptr;
+        bhkPhysicsSystem* p = other.ptr;
         if (p) { _InterlockedIncrement(&p->refCount); }
         ptr = p;
     }
@@ -2533,7 +2533,7 @@ struct ScatterEntry {
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiPointer_bhkPhysicsSystem(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, NiObj* key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, bhkPhysicsSystem* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -2643,7 +2643,7 @@ bool KeyedTable::BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsS
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_b2dc7135 {
 class SceneNode;
 
-class CollisionObject
+class NiCollisionObject
 {
 public:
 	virtual void Unk00();
@@ -2679,7 +2679,7 @@ public:
 
 void UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(uint32_t a_value, void* a_body, bool a_flag);
 
-class SceneObject
+class NiAVObject
 {
 public:
 	virtual void Unk00();
@@ -2689,25 +2689,25 @@ public:
 	virtual SceneNode* AsNode();  // 20
 
 	uint8_t          unk008[0xF8];
-	CollisionObject* collision;  // 100
+	NiCollisionObject* m_spCollisionObject;  // 100
 };
 
-class SceneNode : public SceneObject
+class SceneNode : public NiAVObject
 {
 public:
-	SceneObject* GetAt(uint32_t a_index) const { return children[a_index]; }
+	NiAVObject* GetAt(uint32_t a_index) const { return children[a_index]; }
 
 	uint8_t       unk108[0x20];
-	SceneObject** children;    // 128
+	NiAVObject** children;    // 128
 	uint16_t      capacity;    // 130
 	uint16_t      childCount;  // 132
 };
 
-uint32_t BSVisit_TraverseScenegraphNPCollision_lambda_b2dc7135(SceneObject* a_object, void* a_context)
+uint32_t BSVisit_TraverseScenegraphNPCollision_lambda_b2dc7135(NiAVObject* a_object, void* a_context)
 {
 	uint32_t result = 0;
 	if (a_object) {
-		CollisionObject* collision = a_object->collision;
+		NiCollisionObject* collision = a_object->m_spCollisionObject;
 		if (collision && collision->GetBody()) {
 			uint32_t value;
 			const uint32_t* id = collision->bhkNPCollisionObject_GetBodyId(value);
@@ -2861,7 +2861,7 @@ uint32_t Traverse(NiAVObject* obj, Functor& fn) {
 namespace ns_hkMemoryAllocator_bufAlloc_unsigned_int {
 typedef float Element;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -2871,7 +2871,7 @@ struct Allocator
 };
 
 // src: New Vegas Havok buffer allocation reference.
-Element* Allocator::hkMemoryAllocator_bufAlloc_unsigned_int(int& count)
+Element* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_unsigned_int(int& count)
 {
     const int stride = sizeof(Element);
     int bytes = count * stride;
@@ -3176,7 +3176,7 @@ void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class RefCounted
+class bhkPhysicsSystem
 {
 public:
     virtual void v0();
@@ -3186,7 +3186,7 @@ public:
 
 struct Entry
 {
-    RefCounted* ref;      // 0x00
+    bhkPhysicsSystem* ref;      // 0x00
     void* object;                   // 0x08
 };
 
@@ -3218,7 +3218,7 @@ void Table::BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem()
                 if (e->object)
                 {
                     BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem(e, e);
-                    RefCounted* ref = e->ref;
+                    bhkPhysicsSystem* ref = e->ref;
                     e->object = 0;
                     if (ref && AtomicDecrement(&ref->refCount) == 0)
                         ref->DeleteThis();
@@ -3394,29 +3394,29 @@ inline void Reset(Ref_hknpWorldCinfo_dtor*& ptr) { if(ptr)ptr->Drop();ptr=0; }
 struct Heap;struct HeapVtable{void* s0;void* s1;void* s2;void* s3;void(*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int bytes){vtable->Free(this,p,bytes);}};extern Heap hkContainerHeapAllocator_s_alloc;
 struct Array {void* data;int count,capacity;void Clear(){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*4);data=0;capacity=0x80000000u;}};
 struct Part_BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem {char bytes[0x28];void BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem();};
-struct Object_ContactListenerData_dtor {void* first;Part_BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem part;Ref_hknpWorldCinfo_dtor* p30;Ref_hknpWorldCinfo_dtor* p38;Array array;void ContactListenerData_dtor();};
-void Object_ContactListenerData_dtor::ContactListenerData_dtor(){array.Clear();Reset(p38);Reset(p30);part.BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem();}
+struct ContactListenerData {void* first;Part_BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem part;Ref_hknpWorldCinfo_dtor* p30;Ref_hknpWorldCinfo_dtor* p38;Array array;void ContactListenerData_dtor();};
+void ContactListenerData::ContactListenerData_dtor(){array.Clear();Reset(p38);Reset(p30);part.BSTScatterTableBase_dtor_NiPointer_bhkPhysicsSystem();}
 }   // namespace ns_ContactListenerData_dtor
 
 // @f4 0x140f9f050
 namespace ns_hkBitField_dtor {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkBitField {
+    void* m_storage_m_words_m_data;
+    int32_t m_storage_m_words_m_size;
+    int32_t m_storage_m_words_m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkBitField_dtor(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkBitField_dtor(hkBitField* array) {
+    const int32_t capacityAndFlags = array->m_storage_m_words_m_capacityAndFlags;
+    array->m_storage_m_words_m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 4);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_storage_m_words_m_data, (capacityAndFlags & 0x3fffffffu) * 4);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_storage_m_words_m_data = nullptr;
+    array->m_storage_m_words_m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkBitField_dtor
 

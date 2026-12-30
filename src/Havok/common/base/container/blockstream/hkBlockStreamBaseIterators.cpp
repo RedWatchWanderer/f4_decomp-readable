@@ -11,16 +11,16 @@
 
 // @f4 0x14175e520
 namespace ns_hkBlockStreamBase_Reader_setToStartOfStream {
-struct StringSource
+struct Stream
 {
-    uint64_t unk00;
+    uint64_t m_allocator;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     void** unk20;
 };
 
-struct StringResult
+struct Reader
 {
     void* data;
     void* chars;
@@ -28,7 +28,7 @@ struct StringResult
     uint32_t length;
 };
 
-void hkBlockStreamBase_Reader_setToStartOfStream(StringResult* result, StringSource* source)
+void hkBlockStreamBase_Reader_setToStartOfStream(Reader* result, Stream* source)
 {
     void* block = *source->unk20;
     result->data = block;
@@ -47,29 +47,29 @@ void hkBlockStreamBase_Reader_setToStartOfStream(StringResult* result, StringSou
 
 // @f4 0x14175e560
 namespace ns_hkBlockStreamBase_Reader_setToRange {
-struct Source {
-    char* data;
-    uint16_t unk08;
+struct Range {
+    char* m_startBlock;
+    uint16_t m_startByteLocation;
     uint16_t prefix;
-    uint32_t count;
+    uint32_t m_numElements;
 };
 
-struct Dest {
+struct Reader {
     char* base;
     char* region;
     uint32_t remaining;
     uint32_t prefix;
 };
 
-void hkBlockStreamBase_Reader_setToRange(Dest* dest, const Source* source)
+void hkBlockStreamBase_Reader_setToRange(Reader* dest, const Range* source)
 {
-    uint32_t count = source->count;
+    uint32_t count = source->m_numElements;
     if (count == 0) {
         dest->region = 0;
         return;
     }
-    char* data = source->data;
-    uint16_t skip = source->unk08;
+    char* data = source->m_startBlock;
+    uint16_t skip = source->m_startByteLocation;
     char* region = data + 0x20 + skip;
     dest->base = data;
     char* empty = 0;
@@ -259,7 +259,7 @@ struct Object2
     uint64_t unk08;
 };
 
-struct Stream
+struct Writer
 {
     Object* buffer;
     Object2* current;
@@ -270,7 +270,7 @@ struct Stream
 
 void hkBlockStreamBase_Stream_popBack(Object* buffer, void* source);
 
-void hkBlockStreamBase_Writer_finalize(Stream* stream)
+void hkBlockStreamBase_Writer_finalize(Writer* stream)
 {
     uint32_t length = stream->length;
 
@@ -336,16 +336,16 @@ uint64_t* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Cursor* cursor)
 
 // @f4 0x14175e810
 namespace ns_hkBlockStreamBase_Consumer_setToStartOfStream {
-struct Object;
-struct Object2;
+struct Stream;
+struct Consumer;
 
-struct Object
+struct Stream
 {
     uint8_t pad0[0x18];
     uint8_t m18; // +0x18
 };
 
-struct Object2
+struct Consumer
 {
     uint8_t pad0[0x14];
     int m14; // +0x14
@@ -355,9 +355,9 @@ struct Object2
     void* m28; // +0x28
 };
 
-void hkBlockStreamBase_Reader_setToStartOfStream(void*, void*, Object*);
+void hkBlockStreamBase_Reader_setToStartOfStream(void*, void*, Stream*);
 
-int hkBlockStreamBase_Consumer_setToStartOfStream(Object2* apArg1, void* apArg2, Object* apArg3)
+int hkBlockStreamBase_Consumer_setToStartOfStream(Consumer* apArg1, void* apArg2, Stream* apArg3)
 {
     apArg3->m18 = 1;
     hkBlockStreamBase_Reader_setToStartOfStream(apArg1, apArg3, apArg3);
@@ -371,7 +371,7 @@ int hkBlockStreamBase_Consumer_setToStartOfStream(Object2* apArg1, void* apArg2,
 
 // @f4 0x14175e860
 namespace ns_hkBlockStreamBase_Consumer_setToRange {
-struct Result
+struct Consumer
 {
     uint64_t unk00;
     void* object08;
@@ -383,24 +383,24 @@ struct Result
     void* arg28;
 };
 
-struct Source
+struct Range
 {
-    void* first00;
+    void* m_startBlock;
     uint32_t unk08;
-    uint32_t count0c;
+    uint32_t m_numElements;
 };
 
-struct Target
+struct Stream
 {
     uint8_t unk00[0x18];
     uint8_t flag18;
 };
 
-void hkBlockStreamBase_Reader_setToRange(Result* result, Source* source, Target* target, void* arg4);
+void hkBlockStreamBase_Reader_setToRange(Consumer* result, Range* source, Stream* target, void* arg4);
 
-void hkBlockStreamBase_Consumer_setToRange(Result* result, void* allocator, Target* target, void* streamPpu, Source* __restrict source)
+void hkBlockStreamBase_Consumer_setToRange(Consumer* result, void* allocator, Stream* target, void* streamPpu, Range* __restrict source)
 {
-    if (source->count0c == 0)
+    if (source->m_numElements == 0)
     {
         result->object08 = 0;
         return;
@@ -414,19 +414,19 @@ void hkBlockStreamBase_Consumer_setToRange(Result* result, void* allocator, Targ
     result->target18 = target;
     result->arg28 = allocator;
 
-    if (source->first00 == 0 || source->count0c == 0)
+    if (source->m_startBlock == 0 || source->m_numElements == 0)
         result->value20 = 0;
 }
 }   // namespace ns_hkBlockStreamBase_Consumer_setToRange
 
 // @f4 0x14175e8e0
 namespace ns_hkBlockStreamBase_Consumer_freeAndAdvanceToNewBlock {
-struct Object;
-struct Object2;
+struct Consumer;
+struct Block;
 
-struct Object
+struct Consumer
 {
-    Object2* m0; // +0x0
+    Block* m0; // +0x0
     uint8_t pad8[0xc];
     int m14; // +0x14
     void* m18; // +0x18
@@ -435,7 +435,7 @@ struct Object
     void* m28; // +0x28
 };
 
-struct Object2
+struct Block
 {
     unsigned short m0; // +0x0
     uint8_t pad2[0x2];
@@ -444,11 +444,11 @@ struct Object2
 
 
 void hkBlockStreamBase_Stream_freeBlockWithIndex(void*, void*, void*, int);
-void* hkBlockStreamBase_Reader_advanceToNewBlock(Object*);
+void* hkBlockStreamBase_Reader_advanceToNewBlock(Consumer*);
 
-void* hkBlockStreamBase_Consumer_freeAndAdvanceToNewBlock(Object* apArg1)
+void* hkBlockStreamBase_Consumer_freeAndAdvanceToNewBlock(Consumer* apArg1)
 {
-    Object2* value = apArg1->m0;
+    Block* value = apArg1->m0;
     int value2 = apArg1->m20;
     void* result = hkBlockStreamBase_Reader_advanceToNewBlock(apArg1);
     apArg1->m20 = apArg1->m14;
@@ -612,13 +612,13 @@ unsigned int hkCriticalSection::atomicExchangeAdd(unsigned int* var, int increme
 
 // @f4 0x14175ea30
 namespace ns_hkBlockStreamBase_Block_begin {
-struct Obj
+struct Block
 {
     char pad[32];
     char f;
 };
 
-void* hkBlockStreamBase_Block_begin(Obj* p)
+void* hkBlockStreamBase_Block_begin(Block* p)
 {
     return &p->f;
 }
@@ -701,13 +701,13 @@ namespace hkBlockStreamBase
 
 // @f4 0x14175ea60
 namespace ns_hkBlockStreamBase_Block_getBytesUsed {
-struct Obj
+struct Block
 {
     char pad[2];
     unsigned short f;
 };
 
-unsigned short hkBlockStreamBase_Block_getBytesUsed(Obj* p)
+unsigned short hkBlockStreamBase_Block_getBytesUsed(Block* p)
 {
     return p->f;
 }
@@ -750,18 +750,18 @@ void hkBlockStreamBase::Block::setBytesUsed(unsigned short bytesUsed)
 
 // @f4 0x14175ea90
 namespace ns_hkBlockStreamBase_Reader_setEmpty {
-struct Object;
+struct Reader;
 
-struct Object
+struct Reader
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* m_currentByteLocation; // +0x8
 };
 
 
-void hkBlockStreamBase_Reader_setEmpty(Object* apArg1)
+void hkBlockStreamBase_Reader_setEmpty(Reader* apArg1)
 {
-    apArg1->m8 = 0;
+    apArg1->m_currentByteLocation = 0;
 }
 }   // namespace ns_hkBlockStreamBase_Reader_setEmpty
 

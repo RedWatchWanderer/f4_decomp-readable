@@ -180,8 +180,8 @@ public:
     MEM_CONTEXT m_ePreviousContext;
 };
 
-struct TerrainLock {
-    TerrainLock() : owningThread(0), lockCount(0) {}
+struct BSSpinLock {
+    BSSpinLock() : owningThread(0), lockCount(0) {}
 
     uint32_t owningThread;
     volatile uint32_t lockCount;
@@ -231,7 +231,7 @@ public:
     unsigned int uiNextUpdateNode;
     uint8_t unknown084[4];
     BSTArray<BGSTerrainNode*> ImmediateUpdates;
-    TerrainLock ImmediateUpdateLock;
+    BSSpinLock ImmediateUpdateLock;
     bool bLockedLOD;
     uint8_t unknown0a9[3];
     unsigned int uiLockedTerrainLOD;

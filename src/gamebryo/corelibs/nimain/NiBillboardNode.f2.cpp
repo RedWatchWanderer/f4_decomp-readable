@@ -139,26 +139,26 @@ struct NiMatrix3 {
   }
 };
 
-struct CameraPose {
+struct NiCamera {
   char sceneObject[0x70];
   struct Axis {
     NiPoint3 value;
     float alignment;
   } axes[3];
-  NiPoint3 position;
+  NiPoint3 m_kWorld_m_Translate;
   NiPoint3 getAxis(int i) const { return axes[i].value; }
 };
 
 struct NiBillboardNode {
-  bool RotateToCenter(const CameraPose &camera, const NiPoint3 &position,
+  bool RotateToCenter(const NiCamera &camera, const NiPoint3 &position,
                      NiPoint3 &direction, NiPoint3 &up, NiPoint3 &right) const;
 };
 
-bool NiBillboardNode::RotateToCenter(const CameraPose &camera,
+bool NiBillboardNode::RotateToCenter(const NiCamera &camera,
                                     const NiPoint3 &position,
                                     NiPoint3 &direction, NiPoint3 &up,
                                     NiPoint3 &right) const {
-  NiPoint3 line = camera.position - position;
+  NiPoint3 line = camera.m_kWorld_m_Translate - position;
   if (line.squaredLength() < 0.001f)
     return false;
   line.normalize();

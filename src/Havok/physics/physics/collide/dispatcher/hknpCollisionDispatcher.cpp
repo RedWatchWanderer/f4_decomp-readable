@@ -12,12 +12,12 @@
 
 // @f4 0x14176a090
 namespace ns_hknpCollisionDispatcher_ctor {
-struct Object;
+struct hknpCollisionDispatcher;
 struct Object2;
 
-struct Object
+struct hknpCollisionDispatcher
 {
-    int m0; // +0x0
+    int m_keyframeCacheCreationMask; // +0x0
     uint8_t pad4[0x4];
     void* m8; // +0x8
     void* m10; // +0x10
@@ -57,9 +57,9 @@ void hknpCompositeCompositeCollisionCache_construct();
 void hknpGskCollisionCache_construct();
 void hknpSignedDistanceFieldCollisionCache_construct();
 
-Object* hknpCollisionDispatcher_ctor(Object* apArg1)
+hknpCollisionDispatcher* hknpCollisionDispatcher_ctor(hknpCollisionDispatcher* apArg1)
 {
-    apArg1->m0 = 0x70;
+    apArg1->m_keyframeCacheCreationMask = 0x70;
     Object2* cur = (Object2*)&apArg1->m10;
     __int64 cur2 = 5;
     do

@@ -102,31 +102,31 @@ struct Result
     uint8_t flag;               // 0x30
 };
 
-struct Table
+struct ExtraDataList
 {
     char pad00[8];
     char entries[0x18];         // 0x08
-    BSReadWriteLock lock;     // 0x20
+    BSReadWriteLock ExtraRWLock;     // 0x20
 };
 
 struct Found;
 Found* BaseExtraList_GetExtraData(void* entries, uint8_t kind);
 Result* ExtraInitActions_Find(Found* found, int arg);
 
-struct Owner
+struct TESObjectREFR
 {
     char pad00[0x100];
-    Table* table;     // 0x100
+    ExtraDataList* spExtraList;     // 0x100
 
     bool BGSMotorAction_IsOn();
 };
 
-bool Owner::BGSMotorAction_IsOn()
+bool TESObjectREFR::BGSMotorAction_IsOn()
 {
-    Table* t = table;
+    ExtraDataList* t = spExtraList;
     Found* found;
     {
-        BSAutoWriteLock guard(&t->lock);
+        BSAutoWriteLock guard(&t->ExtraRWLock);
         found = BaseExtraList_GetExtraData(t->entries, 0x16);
     }
     if (found)

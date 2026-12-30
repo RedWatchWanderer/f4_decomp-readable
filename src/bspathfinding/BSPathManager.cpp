@@ -102,36 +102,36 @@ extern "C" TargetStruct* BSActorPathingMessage_ctor_BSPathManager(TargetStruct* 
 namespace ns_BSActorPathingMessage_ctor_PATHING_MESSAGE_TYPE {
 extern "C" long _InterlockedIncrement(long* addend);
 
-struct RefCountedFirst
+struct BSPathingRequest
 {
     uint8_t unknown000[8];
-    long unknown008;
+    long uiRefCount;
 };
 
-struct RefCountedSecond
+struct BSPathingSolution
 {
-    long unknown000;
+    long uiRefCount;
 };
 
-struct Object
+struct BSActorPathingMessage
 {
-    uint32_t unknown000;
+    uint32_t msgType;
     uint8_t unknown004[4];
-    RefCountedFirst* unknown008;
-    RefCountedSecond* unknown010;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spSolution;
 };
 
-Object* BSActorPathingMessage_ctor_PATHING_MESSAGE_TYPE(Object* object, uint32_t value, RefCountedFirst** first, RefCountedSecond** second)
+BSActorPathingMessage* BSActorPathingMessage_ctor_PATHING_MESSAGE_TYPE(BSActorPathingMessage* object, uint32_t value, BSPathingRequest** first, BSPathingSolution** second)
 {
-    object->unknown000 = value;
-    object->unknown008 = *first;
-    RefCountedFirst* firstRef = *first;
+    object->msgType = value;
+    object->spRequest = *first;
+    BSPathingRequest* firstRef = *first;
     if (firstRef != NULL)
-        _InterlockedIncrement(&firstRef->unknown008);
-    object->unknown010 = *second;
-    RefCountedSecond* secondRef = *second;
+        _InterlockedIncrement(&firstRef->uiRefCount);
+    object->spSolution = *second;
+    BSPathingSolution* secondRef = *second;
     if (secondRef != NULL)
-        _InterlockedIncrement(&secondRef->unknown000);
+        _InterlockedIncrement(&secondRef->uiRefCount);
     return object;
 }
 }   // namespace ns_BSActorPathingMessage_ctor_PATHING_MESSAGE_TYPE
@@ -227,7 +227,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct BSActorPathingMessageQueue {
     uint8_t unk00[8];
     uint8_t sub8[0x28];
     BSSpinLock lock;
@@ -235,7 +235,7 @@ struct Obj {
 
 extern "C" void BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* sub, void* arg);
 
-bool BSActorPathingMessageQueue_Push(Obj* self, void* arg) {
+bool BSActorPathingMessageQueue_Push(BSActorPathingMessageQueue* self, void* arg) {
     LockGuard guard(&self->lock);
     BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(self->sub8, arg);
     return true;
@@ -291,7 +291,7 @@ struct Inner
     void BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* argument);
 };
 
-struct Owner
+struct BSActorPathingMessageQueue
 {
     void* unk00;
     Inner inner;
@@ -301,7 +301,7 @@ struct Owner
     bool BSActorPathingMessageQueue_TryPush(void* argument);
 };
 
-bool Owner::BSActorPathingMessageQueue_TryPush(void* argument)
+bool BSActorPathingMessageQueue::BSActorPathingMessageQueue_TryPush(void* argument)
 {
     bool locked = TryLock(lock);
     if (locked)
@@ -343,10 +343,10 @@ struct ScopedMemoryContext
 };
 
 // worker thread object (dtor at 0x1424a6cd0)
-class Worker_PathManagerImpl_dtor
+class PathManagerImpl
 {
 public:
-    ~Worker_PathManagerImpl_dtor() throw();
+    ~PathManagerImpl() throw();
 
     static void operator delete(void* memory) throw()
     {
@@ -356,30 +356,30 @@ public:
     }
 
     char pad00[0x60];
-    void* wakeEvent;    // 0x60
-    void* thread;       // 0x68
+    void* Server_HaveWork;    // 0x60
+    void* Server_WorkComplete;       // 0x68
     char pad70[4];
-    bool running;       // 0x74
-    bool quit;          // 0x75
+    bool Server_bOpen;       // 0x74
+    bool Server_bShutdown;          // 0x75
 };
 
-struct WorkerHolder
+struct BSPathManager
 {
-    Worker_PathManagerImpl_dtor* worker;
+    PathManagerImpl* worker;
 
     void BSPathManager_Release();
 };
 
 // Stops the worker thread, waits for it to exit and frees it.
-void WorkerHolder::BSPathManager_Release()
+void BSPathManager::BSPathManager_Release()
 {
     ScopedMemoryContext context(0x4a);
-    Worker_PathManagerImpl_dtor* w = worker;
-    w->running = false;
-    SetEvent(w->wakeEvent);
-    w->quit = true;
-    SetEvent(w->wakeEvent);
-    WaitForSingleObjectEx(w->thread, 0xffffffff, 0);
+    PathManagerImpl* w = worker;
+    w->Server_bOpen = false;
+    SetEvent(w->Server_HaveWork);
+    w->Server_bShutdown = true;
+    SetEvent(w->Server_HaveWork);
+    WaitForSingleObjectEx(w->Server_WorkComplete, 0xffffffff, 0);
     delete worker;
     worker = 0;
 }
@@ -410,7 +410,7 @@ public:
     void ReleaseBlock(void* block) throw() { Release(block); }
 };
 
-struct AllocatorPair
+struct PathManagerImpl
 {
     char unk0000[0x100];
     BlockAllocator first;                     // 0100
@@ -418,14 +418,14 @@ struct AllocatorPair
     BlockAllocator second;                    // 2e00
 };
 
-struct AllocatorOwner
+struct BSPathManager
 {
     bool BSPathManager_DrawPath_NiAVObject(void* block, bool useFirst);
 
-    AllocatorPair* allocators;
+    PathManagerImpl* allocators;
 };
 
-bool AllocatorOwner::BSPathManager_DrawPath_NiAVObject(void* block, bool useFirst)
+bool BSPathManager::BSPathManager_DrawPath_NiAVObject(void* block, bool useFirst)
 {
     MemoryContextScope scope(8);
     BlockAllocator& allocator = useFirst ? allocators->first : allocators->second;
@@ -444,7 +444,7 @@ struct Pool
     virtual void Unk01(void* block);
 };
 
-struct PoolSet
+struct PathManagerImpl
 {
     uint8_t unk0000[0x100];
     Pool primary;
@@ -452,14 +452,14 @@ struct PoolSet
     Pool secondary;
 };
 
-struct PoolOwner
+struct BSPathManager
 {
-    PoolSet* pools;
+    PathManagerImpl* pools;
 
     bool BSPathManager_DrawPath_NiNode(void* block, bool usePrimary);
 };
 
-bool PoolOwner::BSPathManager_DrawPath_NiNode(void* block, bool usePrimary)
+bool BSPathManager::BSPathManager_DrawPath_NiNode(void* block, bool usePrimary)
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 8;
@@ -472,42 +472,42 @@ bool PoolOwner::BSPathManager_DrawPath_NiNode(void* block, bool usePrimary)
 
 // @f4 0x1424a4f70
 namespace ns_BSPathManager_GetRayCastPath {
-struct Object;
+struct BSPathManager;
 
-struct Object
+struct BSPathManager
 {
-	unsigned __int64 u0;
+	unsigned __int64 pImpl;
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
 void PathManagerImpl_GetRayCastPath(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void BSPathManager_GetRayCastPath(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void BSPathManager_GetRayCastPath(BSPathManager* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x4a;
-	PathManagerImpl_GetRayCastPath(apThis->u0, auiArg1, auiArg2, auiArg3, auiArg4);
+	PathManagerImpl_GetRayCastPath(apThis->pImpl, auiArg1, auiArg2, auiArg3, auiArg4);
 	etMemContextS = v0;
 }
 }   // namespace ns_BSPathManager_GetRayCastPath
 
 // @f4 0x1424a4fd0
 namespace ns_BSPathManager_GetRayCastPathToNavMesh {
-struct Object;
+struct BSPathManager;
 
-struct Object
+struct BSPathManager
 {
-	unsigned __int64 u0;
+	unsigned __int64 pImpl;
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
 void PathManagerImpl_GetRayCastPathToNavmesh(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
 
-void BSPathManager_GetRayCastPathToNavMesh(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5)
+void BSPathManager_GetRayCastPathToNavMesh(BSPathManager* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x4a;
-	PathManagerImpl_GetRayCastPathToNavmesh(apThis->u0, auiArg1, auiArg2, auiArg3, auiArg4, (unsigned char)((unsigned char)auiArg5));
+	PathManagerImpl_GetRayCastPathToNavmesh(apThis->pImpl, auiArg1, auiArg2, auiArg3, auiArg4, (unsigned char)((unsigned char)auiArg5));
 	etMemContextS = v0;
 }
 }   // namespace ns_BSPathManager_GetRayCastPathToNavMesh
@@ -745,23 +745,23 @@ PathingTaskData::PathingTaskData(BSTSmartPointer& request, BSTSmartPointer& mess
 
 // @f4 0x1424a5790
 namespace ns_PathingTaskData_Setup {
-class ShaderProperty {
+class BSPathingRequest {
 public:
-    virtual ~ShaderProperty();
+    virtual ~BSPathingRequest();
 
     volatile long refCount;
 };
 
-struct TextureSet {
+struct BSActorPathingMessageQueue {
     volatile long refCount;
 };
 
-void BSActorPathingMessageQueue_scalar_deleting_dtor(TextureSet* set, uint32_t flags);
+void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue* set, uint32_t flags);
 
 struct PropertyPointer {
     PropertyPointer& operator=(const PropertyPointer& other) {
-        ShaderProperty* incoming = other.object;
-        ShaderProperty* old = object;
+        BSPathingRequest* incoming = other.object;
+        BSPathingRequest* old = object;
         if (incoming != old) {
             if (incoming) {
                 _InterlockedIncrement(&incoming->refCount);
@@ -774,13 +774,13 @@ struct PropertyPointer {
         return *this;
     }
 
-    ShaderProperty* object;
+    BSPathingRequest* object;
 };
 
 struct TexturePointer {
     TexturePointer& operator=(const TexturePointer& other) {
-        TextureSet* incoming = other.object;
-        TextureSet* old = object;
+        BSActorPathingMessageQueue* incoming = other.object;
+        BSActorPathingMessageQueue* old = object;
         if (incoming != old) {
             if (incoming) {
                 _InterlockedIncrement(&incoming->refCount);
@@ -793,22 +793,22 @@ struct TexturePointer {
         return *this;
     }
 
-    TextureSet* object;
+    BSActorPathingMessageQueue* object;
 };
 
-struct MaterialBinding {
+struct PathingTaskData {
     void PathingTaskData_Setup(const PropertyPointer& newProperty, const TexturePointer& newTextures);
 
     uint64_t unk00;
-    PropertyPointer property;
+    PropertyPointer spRequest;
     uint8_t unk10[0x50];
-    TexturePointer textures;
+    TexturePointer spMessageQueue;
 };
 
 // Sets both the shader property and the texture set.
-void MaterialBinding::PathingTaskData_Setup(const PropertyPointer& newProperty, const TexturePointer& newTextures) {
-    property = newProperty;
-    textures = newTextures;
+void PathingTaskData::PathingTaskData_Setup(const PropertyPointer& newProperty, const TexturePointer& newTextures) {
+    spRequest = newProperty;
+    spMessageQueue = newTextures;
 }
 }   // namespace ns_PathingTaskData_Setup
 
@@ -932,7 +932,7 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Worker
+struct PathManagerImpl
 {
     void PathManagerImpl_Pause() throw();
     void PathManagerImpl_RequestPause() throw();
@@ -960,7 +960,7 @@ struct Spinner
     uint32_t count;
 };
 
-void Worker::PathManagerImpl_Pause() throw()
+void PathManagerImpl::PathManagerImpl_Pause() throw()
 {
     BSAutoLock guard(&lock);
     PathManagerImpl_RequestPause();
@@ -1012,7 +1012,7 @@ struct SpinWait
     uint32_t spins;
 };
 
-struct Object
+struct PathManagerImpl
 {
     bool PathManagerImpl_Resume();
 
@@ -1020,13 +1020,13 @@ struct Object
     int state;         // 0x98
     char pad9c[0xb0 - 0x9c];
     BSSpinLock lock;            // 0xb0
-    int refCount;               // 0xb8
+    int uiRequestPauseCount;               // 0xb8
 };
 
-bool Object::PathManagerImpl_Resume()
+bool PathManagerImpl::PathManagerImpl_Resume()
 {
     BSAutoLock guard(&lock);
-    bool last = --refCount == 0;
+    bool last = --uiRequestPauseCount == 0;
     if (last)
     {
         switch (state)
@@ -1404,19 +1404,19 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct PathManagerImpl {
     uint8_t unk00[0x98];
-    uint32_t val98;
-    uint32_t unk9c;
+    uint32_t eState;
+    uint32_t iPauseRetryCount;
     BSSpinLock lock;
-    uint32_t count;
+    uint32_t iCurrentTaskCount;
 };
 
-bool PathManagerImpl_TaskTryLock(Obj* self) {
+bool PathManagerImpl_TaskTryLock(PathManagerImpl* self) {
     LockGuard guard(&self->lock);
-    bool empty = (self->val98 == 0);
+    bool empty = (self->eState == 0);
     if (empty) {
-        ++self->count;
+        ++self->iCurrentTaskCount;
     }
     return empty;
 }
@@ -1436,15 +1436,15 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct PathManagerImpl {
     uint8_t unk00[0xa0];
     BSSpinLock lock;
-    int32_t count;
+    int32_t iCurrentTaskCount;
 };
 
-void PathManagerImpl_TaskUnlock(Obj* self) {
+void PathManagerImpl_TaskUnlock(PathManagerImpl* self) {
     LockGuard guard(&self->lock);
-    --self->count;
+    --self->iCurrentTaskCount;
 }
 }   // namespace ns_PathManagerImpl_TaskUnlock
 
@@ -1661,47 +1661,47 @@ namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator {
 struct FormatResource;
 struct FormatName;
 
-struct FormatStyle;
-FormatStyle* BSPathingNode_ctor_2(FormatStyle* destination, const FormatStyle& source) throw();
+struct BSPathingNode;
+BSPathingNode* BSPathingNode_ctor_2(BSPathingNode* destination, const BSPathingNode& source) throw();
 
-struct FormatStyle
+struct BSPathingNode
 {
-    __forceinline FormatStyle(const FormatStyle& source) throw()
+    __forceinline BSPathingNode(const BSPathingNode& source) throw()
     {
         BSPathingNode_ctor_2(this, source);
     }
 
-    uint32_t color;
-    float size;
-    float spacing;
-    const FormatName* name;
-    const FormatName* alternateName;
-    FormatResource* resource;
-    uint16_t attributes;
-    uint8_t alignment;
-    uint8_t styleFlags;
-    FormatResource* overrideResource;
-    uint32_t overrideColor;
-    float overrideSize;
-    uint32_t overrideFlags;
+    uint32_t Location_Location_x;
+    float Location_Location_y;
+    float Location_Location_z;
+    const FormatName* Location_pNavMesh;
+    const FormatName* Location_pNavMeshes;
+    FormatResource* Location_spCell;
+    uint16_t Location_usTriangle;
+    uint8_t Location_uiFlags;
+    uint8_t Location_uiClientData;
+    FormatResource* spActionAtNode;
+    uint32_t Tangent_x;
+    float Tangent_y;
+    uint32_t Tangent_z;
 };
 
 struct StyleArray
 {
     void* heap;
-    FormatStyle* entries;
+    BSPathingNode* entries;
 };
 
 
-void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator(StyleArray* array, uint32_t start, uint32_t count, const FormatStyle& source)
+void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator(StyleArray* array, uint32_t start, uint32_t count, const BSPathingNode& source)
 {
-    FormatStyle* destination = array->entries + start;
+    BSPathingNode* destination = array->entries + start;
     if (count != 0)
     {
         size_t remaining = count;
         do
         {
-            new (destination) FormatStyle(source);
+            new (destination) BSPathingNode(source);
             ++destination;
         }
         while (--remaining != 0);
@@ -2787,21 +2787,21 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_c
 
 // @f4 0x1424a9900
 namespace ns_PathManagerServer_ctor {
-struct Object;
+struct PathManagerServer;
 struct Object2;
 
-struct Object
+struct PathManagerServer
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
     unsigned char m50; // +0x50
     uint8_t pad51[0x7];
-    void* m58; // +0x58
-    void* m60; // +0x60
-    void* m68; // +0x68
-    int m70; // +0x70
-    uint8_t m74;
-    int8_t m74_hi; // +0x74
+    void* ppTail; // +0x58
+    void* HaveWork; // +0x60
+    void* WorkComplete; // +0x68
+    int QueueProtect; // +0x70
+    uint8_t bOpen;
+    int8_t bShutdown; // +0x74
 };
 
 struct Object2
@@ -2813,17 +2813,17 @@ extern unsigned char PathManagerServer_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(int, int, int, int32_t);
 void BSThread_ctor(void*);
 
-void* PathManagerServer_ctor(Object* apArg1)
+void* PathManagerServer_ctor(PathManagerServer* apArg1)
 {
     BSThread_ctor(apArg1);
     apArg1->m0 = PathManagerServer_vftable;
     Object2* __restrict sub = (Object2*)&apArg1->m50;
     sub->m0 = 0;
-    apArg1->m58 = sub;
-    apArg1->m60 = (CreateEventA(0, 0, 0, 0));
-    (&apArg1->m68)[0] = (CreateEventA(0, 0 + 1, 0, 0));
-    apArg1->m70 = 0;
-    (&apArg1->m74)[0] = 0x0; apArg1->m74_hi = 0x0;
+    apArg1->ppTail = sub;
+    apArg1->HaveWork = (CreateEventA(0, 0, 0, 0));
+    (&apArg1->WorkComplete)[0] = (CreateEventA(0, 0 + 1, 0, 0));
+    apArg1->QueueProtect = 0;
+    (&apArg1->bOpen)[0] = 0x0; apArg1->bShutdown = 0x0;
     return apArg1;
 }
 }   // namespace ns_PathManagerServer_ctor

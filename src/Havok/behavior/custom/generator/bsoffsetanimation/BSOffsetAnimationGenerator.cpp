@@ -29,9 +29,9 @@ public:
     char unk38[0x50 - 0x38];
 };
 
-struct Member
+struct hkbGeneratorPartitionInfo
 {
-    Member() { hkbGeneratorPartitionInfo_ctor(); }
+    hkbGeneratorPartitionInfo() { hkbGeneratorPartitionInfo_ctor(); }
     void hkbGeneratorPartitionInfo_ctor() throw();
 
     char unk00[0x28];
@@ -45,7 +45,7 @@ public:
     hkbGenerator(int nodeType) : hkbNode(nodeType), m_syncInfo(0) { flags |= 1; }
     virtual ~hkbGenerator();
 
-    Member unk50;          // 50
+    hkbGeneratorPartitionInfo unk50;          // 50
     hkbGeneratorSyncInfo* m_syncInfo;                    // 78
 };
 
@@ -112,8 +112,8 @@ struct hkFinishLoadedObjectFlag
     int finishing;
 };
 
-struct OffsetAnimationGenerator;
-void hkbNode_ctor_hkFinishLoadedObjectFlag(OffsetAnimationGenerator* generator, hkFinishLoadedObjectFlag flag);
+struct BSOffsetAnimationGenerator;
+void hkbNode_ctor_hkFinishLoadedObjectFlag(BSOffsetAnimationGenerator* generator, hkFinishLoadedObjectFlag flag);
 void hkbGeneratorPartitionInfo_ctor(void* object);
 
 struct GeneratorArray
@@ -130,27 +130,27 @@ struct GeneratorArray
     }
 };
 
-struct OffsetAnimationGenerator
+struct BSOffsetAnimationGenerator
 {
     const void* const* vtable;
     uint8_t unk08[0x28];
-    void* unk30;
+    void* m_userData;
     uint8_t unk38[0xb];
-    uint8_t unk43;
+    uint8_t m_type;
     uint8_t unk44[0xc];
     void* unk50;
     uint8_t unk58[0x60];
     GeneratorArray unkB8;
     GeneratorArray unkC8;
-    uint32_t unkD8;
-    uint32_t unkDC;
-    bool unkE0;
-    bool unkE1;
+    uint32_t m_fCurrentPercentage;
+    uint32_t m_iCurrentFrame;
+    bool m_bZeroOffset;
+    bool m_bOffsetValid;
 
-    OffsetAnimationGenerator* BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag);
+    BSOffsetAnimationGenerator* BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag);
 };
 
-OffsetAnimationGenerator* OffsetAnimationGenerator::BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag)
+BSOffsetAnimationGenerator* BSOffsetAnimationGenerator::BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag);
     vtable = hkbGenerator_vftable;
@@ -158,14 +158,14 @@ OffsetAnimationGenerator* OffsetAnimationGenerator::BSOffsetAnimationGenerator_c
     vtable = BSOffsetAnimationGenerator_vftable;
     unkB8.Init();
     unkC8.Init();
-    unkD8 = 0;
-    unkDC = 0xffffffff;
-    unkE0 = true;
-    unkE1 = false;
-    void** slot = &unk30;
+    m_fCurrentPercentage = 0;
+    m_iCurrentFrame = 0xffffffff;
+    m_bZeroOffset = true;
+    m_bOffsetValid = false;
+    void** slot = &m_userData;
     *slot = 0;
     if (flag.finishing)
-        unk43 = 0x12;
+        m_type = 0x12;
     return this;
 }
 }   // namespace ns_BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag
@@ -362,7 +362,7 @@ namespace ns_BSOffsetAnimationGenerator_generate {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct BSOffsetAnimationGenerator;
 
 struct Object
 {
@@ -385,7 +385,7 @@ struct Object3
     void* m0; // +0x0
 };
 
-struct Object4
+struct BSOffsetAnimationGenerator
 {
     uint8_t pad0[0xb8];
     unsigned char mb8; // +0xb8
@@ -399,7 +399,7 @@ void* hkbGeneratorOutputUtils_copyGeneratorOutput(void*, void*, Object*);
 void* BSOffsetAnimationGeneratorUtils_generateInternal(void*, void*, void*, void*, void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void BSOffsetAnimationGenerator_generate(Object4* apArg1, void* apArg2, Object3* apArg3, void* apArg4)
+void BSOffsetAnimationGenerator_generate(BSOffsetAnimationGenerator* apArg1, void* apArg2, Object3* apArg3, void* apArg4)
 {
     Object* result = (Object*)TlsGetValue(hkMonitorStream_m_instance);
     if ((void*)result->m8 < (void*)result->m18)
@@ -443,53 +443,53 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-struct SubObj {
+struct hkbGeneratorSyncInfo {
     uint64_t unk00[15];
     void* unk78;
     uint64_t unk80;
-    uint32_t unk88;
+    uint32_t m_playbackSpeed;
     uint16_t unk8c;
-    uint8_t flag8e;
+    uint8_t m_isMirrored;
 };
 
-struct ArgVtbl {
+struct hkbCharacter {
     void* fn[16];
-    void* fn80;
+    void* m_behaviorGraph;
 };
 
-struct Arg2 {
-    ArgVtbl* vtbl;
-    void* cached;
+struct hkbContext {
+    hkbCharacter* m_character;
+    void* m_rootBehavior;
 };
 
-struct Host {
+struct BSOffsetAnimationGenerator {
     uint64_t unk00[15];
-    SubObj* obj78;
+    hkbGeneratorSyncInfo* m_syncInfo;
     uint64_t unk80[2];
-    void* unk90;
+    void* m_pDefaultGenerator;
 };
 
-extern "C" SubObj* hkbBehaviorGraph_getNodeClone(void* a, void* b);
-extern "C" SubObj* hkbGeneratorSyncInfo_ctor(void* mem);
-extern "C" void hkString_memCpy(SubObj* dst, void* src, uint32_t sz);
-extern "C" void hkbGenerator_updateSync(Host* self);
+extern "C" hkbGeneratorSyncInfo* hkbBehaviorGraph_getNodeClone(void* a, void* b);
+extern "C" hkbGeneratorSyncInfo* hkbGeneratorSyncInfo_ctor(void* mem);
+extern "C" void hkString_memCpy(hkbGeneratorSyncInfo* dst, void* src, uint32_t sz);
+extern "C" void hkbGenerator_updateSync(BSOffsetAnimationGenerator* self);
 
-void BSOffsetAnimationGenerator_updateSync(Host* self, Arg2* arContext) {
-    void* p90 = self->unk90;
+void BSOffsetAnimationGenerator_updateSync(BSOffsetAnimationGenerator* self, hkbContext* arContext) {
+    void* p90 = self->m_pDefaultGenerator;
     if (p90) {
-        void* key = arContext->cached;
+        void* key = arContext->m_rootBehavior;
         if (!key) {
-            key = arContext->vtbl->fn80;
+            key = arContext->m_character->m_behaviorGraph;
         }
         void* src = hkbBehaviorGraph_getNodeClone(key, p90)->unk78;
-        if (!self->obj78) {
+        if (!self->m_syncInfo) {
             hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mem = r->m_heap->blockAlloc(0xa8);
-            self->obj78 = mem ? hkbGeneratorSyncInfo_ctor(mem) : 0;
+            self->m_syncInfo = mem ? hkbGeneratorSyncInfo_ctor(mem) : 0;
         }
-        SubObj* dst = self->obj78;
+        hkbGeneratorSyncInfo* dst = self->m_syncInfo;
         hkString_memCpy(dst, src, 0xa8);
-        dst->flag8e = 0;
+        dst->m_isMirrored = 0;
     } else {
         hkbGenerator_updateSync(self);
     }
@@ -647,32 +647,32 @@ namespace ns_BSOffsetAnimationGenerator_dtor {
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
 template<class T>struct Array {T* data;int count;unsigned capacity;void Clear(Allocator* allocator){count=0;if((capacity&0x80000000)==0)allocator->ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 struct Entry {unsigned __int64 field0,field8,field10,field18,field20,field28;};
-struct Object {
+struct BSOffsetAnimationGenerator {
 unsigned __int64 field0;
 unsigned __int64 field8;
-unsigned __int64 field10;
-unsigned __int64 field18;
+unsigned __int64 m_variableBindingSet;
+unsigned __int64 m_cachedBindables_m_data;
 unsigned __int64 field20;
 unsigned __int64 field28;
-unsigned __int64 field30;
-unsigned __int64 field38;
+unsigned __int64 m_userData;
+unsigned __int64 m_name;
 unsigned __int64 field40;
-unsigned __int64 field48;
+unsigned __int64 m_nodeInfo;
 unsigned __int64 field50;
 unsigned __int64 field58;
 unsigned __int64 field60;
 unsigned __int64 field68;
 unsigned __int64 field70;
-unsigned __int64 field78;
+unsigned __int64 m_syncInfo;
 unsigned __int64 field80;
 unsigned __int64 field88;
-unsigned __int64 field90;
+unsigned __int64 m_pDefaultGenerator;
 unsigned __int64 field98;
-unsigned __int64 fielda0;
+unsigned __int64 m_pOffsetClipGenerator;
 unsigned __int64 fielda8;
 unsigned __int64 fieldb0;
 Array<Entry> entries;Array<unsigned short> indices;void hkbGenerator_dtor();void BSOffsetAnimationGenerator_dtor();};
-void Object::BSOffsetAnimationGenerator_dtor(){indices.Clear(&hkContainerHeapAllocator_s_alloc);entries.Clear(&hkContainerHeapAllocator_s_alloc);hkbGenerator_dtor();}
+void BSOffsetAnimationGenerator::BSOffsetAnimationGenerator_dtor(){indices.Clear(&hkContainerHeapAllocator_s_alloc);entries.Clear(&hkContainerHeapAllocator_s_alloc);hkbGenerator_dtor();}
 }   // namespace ns_BSOffsetAnimationGenerator_dtor
 
 // @f4 0x141f70c30

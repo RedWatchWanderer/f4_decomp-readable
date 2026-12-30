@@ -36,34 +36,34 @@ bool DetectionLevels::Merge(DetectionLevels aDetectionLevel) {
 // @f4 0x140f5f4a0
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
-struct Cls {
+struct BGSSaveGameBuffer {
     uint32_t unk00;
     uint32_t unk04;
-    uint8_t* data;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void DetectionLevels_SaveGame(uint16_t* src, Cls* dst)
+extern "C" void DetectionLevels_SaveGame(uint16_t* src, BGSSaveGameBuffer* dst)
 {
-    uint32_t edi = dst->unk14 + 2;
+    uint32_t edi = dst->iBufferPosition + 2;
     uint16_t bp = src[0];
-    if (edi > dst->unk10) {
+    if (edi > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, edi);
     }
-    uint32_t ecx = dst->unk14;
-    uint8_t* rax = dst->data;
+    uint32_t ecx = dst->iBufferPosition;
+    uint8_t* rax = dst->Buffer;
     *reinterpret_cast<uint16_t*>(rax + ecx) = bp;
-    dst->unk14 = edi;
+    dst->iBufferPosition = edi;
     uint16_t si = src[1];
     edi += 2;
-    if (edi > dst->unk10) {
+    if (edi > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, edi);
     }
-    uint32_t ecx2 = dst->unk14;
-    uint8_t* rax2 = dst->data;
+    uint32_t ecx2 = dst->iBufferPosition;
+    uint8_t* rax2 = dst->Buffer;
     *reinterpret_cast<uint16_t*>(rax2 + ecx2) = si;
-    dst->unk14 = edi;
+    dst->iBufferPosition = edi;
 }
 
 // @f4 0x140f5f520
@@ -139,42 +139,42 @@ public:
 extern NiPoint3 NiPoint3_ZERO;
 
 // Search record built on the stack by its owner.
-struct TargetRecord
+struct DetectionData
 {
-    uint32_t id;
-    float score;
+    uint32_t eLOSLocation;
+    float fTimeStamp;
     void* links[10];
-    float scale;
-    uint32_t flags;
+    float fTargetVisibility;
+    uint32_t fVisualDetectionLevel;
     void* unk60;
     void* unk68;
-    bool active;
-    bool pending;
-    NiPoint3 position;
-    int16_t minLevel;
-    int16_t maxLevel;
-    uint32_t count;
+    bool bCombatTarget;
+    bool bFlying;
+    NiPoint3 DetectedLocation;
+    int16_t DetectionLevel_sVisualLevel;
+    int16_t DetectionLevel_sSoundLevel;
+    uint32_t eDetectionType;
 
-    TargetRecord* DetectionData_ctor_DetectionDefs();
+    DetectionData* DetectionData_ctor_DetectionDefs();
 };
 
 // Constructor body: clears the record with the lowest score, unit scale, the default position and -1000 levels.
-TargetRecord* TargetRecord::DetectionData_ctor_DetectionDefs()
+DetectionData* DetectionData::DetectionData_ctor_DetectionDefs()
 {
-    id = 0;
-    float* slot = &score;
+    eLOSLocation = 0;
+    float* slot = &fTimeStamp;
     *slot = -FLT_MAX;
     for (int i = 0; i < 10; ++i)
         links[i] = 0;
-    scale = 1.0f;
-    flags = 0;
+    fTargetVisibility = 1.0f;
+    fVisualDetectionLevel = 0;
     unk60 = 0;
     unk68 = 0;
-    active = false;
-    pending = false;
-    position = NiPoint3_ZERO;
-    minLevel = -1000;
-    maxLevel = -1000;
-    count = 0;
+    bCombatTarget = false;
+    bFlying = false;
+    DetectedLocation = NiPoint3_ZERO;
+    DetectionLevel_sVisualLevel = -1000;
+    DetectionLevel_sSoundLevel = -1000;
+    eDetectionType = 0;
     return this;
 }

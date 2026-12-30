@@ -629,17 +629,17 @@ enum ForEachResult
 }
 
 // The commanded actor's AI state; only the priority the search compares is named.
-struct CommandedActorState
+struct ActiveEffect
 {
     char cPad00[0x78];
-    float fPriority;   // 0x78
+    float fElapsedSeconds;   // 0x78
 };
 
 // src: PC_PDB_2019 (CommandedActorData, 16 bytes: the actor's handle, then its state)
 struct CommandedActorData
 {
     unsigned int hCommandedActor;      // 0x00 BSPointerHandle<Actor>
-    CommandedActorState* pState;       // 0x08
+    ActiveEffect* pState;       // 0x08
 };
 
 
@@ -681,7 +681,7 @@ public:
             pBest = 0;
             eResult = BSContainer::kStop;
         }
-        else if (!pBest || !arData.pState || (pBest->pState && arData.pState->fPriority > pBest->pState->fPriority))
+        else if (!pBest || !arData.pState || (pBest->pState && arData.pState->fElapsedSeconds > pBest->pState->fElapsedSeconds))
         {
             pBest = &arData;
         }

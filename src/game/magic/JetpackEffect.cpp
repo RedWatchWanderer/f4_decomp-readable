@@ -47,51 +47,51 @@ bool JetpackEffect_lambda_4b841932_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140c606e0
 namespace ns_JetpackEffect_ctor {
-struct Object;
+struct JetpackEffect;
 
-struct SoundHandle
+struct BSSoundHandle
 {
-    uint32_t low; // +0x0
+    uint32_t iSoundID; // +0x0
     uint32_t high; // +0x4
 };
 
-struct Object
+struct JetpackEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0xa0];
     void* __restrict ma8; // +0xa8
-    unsigned int mb0; // +0xb0
+    unsigned int uiCurrInputTimeCount; // +0xb0
     uint8_t padb4[4u];
     void* __restrict mb8; // +0xb8
-    uint8_t mc0; // +0xc0
+    uint8_t InputEventHandlingEnabled; // +0xc0
     uint8_t padc1[0x7u];
     void* mc8; // +0xc8
-    uint32_t md0; // +0xd0
-    uint32_t md4; // +0xd4
-    uint8_t md8; // +0xd8
+    uint32_t fVelocityModAccumulated; // +0xd0
+    uint32_t fJetpackActiveTime; // +0xd4
+    uint8_t bJetpackThrustActive; // +0xd8
     uint8_t padd9[0x3u];
-    SoundHandle mdc; // +0xdc
+    BSSoundHandle JetpackThrustSound; // +0xdc
 };
 
 extern uint8_t JetpackEffect_vftable_ValueModifierEffect[];
 extern char JetpackEffect_vftable_BSInputEventReceiver[];
 extern unsigned char JetpackEffect_vftable_BSInputEventUser[];
 extern uint32_t JetpackEffect_vftable_BSTEventSink[];
-extern SoundHandle BSSoundHandle_NullHandle;
+extern BSSoundHandle BSSoundHandle_NullHandle;
 void ValueModifierEffect_ctor(void*) throw();
-void* JetpackEffect_ctor(Object* apArg1)
+void* JetpackEffect_ctor(JetpackEffect* apArg1)
 {
     ValueModifierEffect_ctor(apArg1);
-    apArg1->mb0 = 0xffffffff;
+    apArg1->uiCurrInputTimeCount = 0xffffffff;
     (&apArg1->m0)[0] = JetpackEffect_vftable_ValueModifierEffect;
-    (&apArg1->mc0)[0] = 1;
+    (&apArg1->InputEventHandlingEnabled)[0] = 1;
     (&apArg1->ma8)[0] = JetpackEffect_vftable_BSInputEventReceiver;
     (&apArg1->mb8)[0] = JetpackEffect_vftable_BSInputEventUser;
     apArg1->mc8 = JetpackEffect_vftable_BSTEventSink;
-    apArg1->md0 = 0;
-    apArg1->md4 = 0;
-    apArg1->md8 = 0;
-    apArg1->mdc = BSSoundHandle_NullHandle;
+    apArg1->fVelocityModAccumulated = 0;
+    apArg1->fJetpackActiveTime = 0;
+    apArg1->bJetpackThrustActive = 0;
+    apArg1->JetpackThrustSound = BSSoundHandle_NullHandle;
     return apArg1;
 }
 }   // namespace ns_JetpackEffect_ctor
@@ -145,17 +145,17 @@ extern "C" void BSTEventSource_MenuModeChangeEvent_RegisterSink(void* self, void
 extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-struct Cls {
+struct JetpackEffect {
     uint8_t unk00[0x58];
-    void* ptr58;
+    void* pTarget;
     uint8_t unk60[0x68];
     uint8_t unkC8;
 };
 
-extern "C" void JetpackEffect_FinishLoadGame(Cls* self)
+extern "C" void JetpackEffect_FinishLoadGame(JetpackEffect* self)
 {
     ActiveEffect_FinishLoadGame(self);
-    void* p = self->ptr58;
+    void* p = self->pTarget;
     if (p != nullptr) {
         void* r = MagicTarget_GetTargetAsActor(p);
         if (r != nullptr && r == TESObjectREFR_pPlayerRefr) {
@@ -357,18 +357,18 @@ extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
-struct Cls {
+struct JetpackEffect {
     uint8_t unk00[0x58];
-    void* ptr58;
+    void* pTarget;
     uint8_t unk60[0x48];
     uint8_t unkA8[0x20];
     uint8_t unkC8[0x8];
 };
 
-extern "C" void JetpackEffect_Start(Cls* self)
+extern "C" void JetpackEffect_Start(JetpackEffect* self)
 {
     ValueModifierEffect_Start(self);
-    void* p = self->ptr58;
+    void* p = self->pTarget;
     if (p != nullptr) {
         void* r = MagicTarget_GetTargetAsActor(p);
         if (r != nullptr && r == TESObjectREFR_pPlayerRefr) {
@@ -387,28 +387,28 @@ extern JetpackActor* TESObjectREFR_pPlayerRefr;   // the player actor
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;        // the object whose +0x70 member is updated
 
 // src: RTTI (.?AVJetpackEffect@@, an ActiveEffect); fields from this function
-struct JetpackEffectView {
+struct JetpackEffect {
     uint8_t unk00[0x58];
-    MagicTarget* target;     // 58
+    MagicTarget* pTarget;     // 58
     uint8_t unk60[0x68];
     uint8_t unkC8[0x10];     // C8
-    bool unkD8;              // D8
+    bool bJetpackThrustActive;              // D8
 };
 
-void ValueModifierEffect_Finish(JetpackEffectView* effect);                  // the base effect's step
+void ValueModifierEffect_Finish(JetpackEffect* effect);                  // the base effect's step
 JetpackActor* MagicTarget_GetTargetAsActor(MagicTarget* target);              // the target's actor
-void JetpackEffect_JetpackStop(JetpackEffectView* effect);                  // the step when +0xD8 is set
+void JetpackEffect_JetpackStop(JetpackEffect* effect);                  // the step when +0xD8 is set
 void BSTEventSource_MenuModeChangeEvent_UnregisterSink(void* member, void* value);                  // updates the member with the effect's value
 
 // src: RTTI (slot 23 of JetpackEffect's vtable); the function's name is not known. Runs the base step; for a target
 // actor, runs JetpackEffect_JetpackStop when +0xD8 is set and, for the player, updates BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer's +0x70 member with +0xC8.
-void JetpackEffect_Finish(JetpackEffectView* effect)
+void JetpackEffect_Finish(JetpackEffect* effect)
 {
     ValueModifierEffect_Finish(effect);
-    if (effect->target) {
-        JetpackActor* actor = MagicTarget_GetTargetAsActor(effect->target);
+    if (effect->pTarget) {
+        JetpackActor* actor = MagicTarget_GetTargetAsActor(effect->pTarget);
         if (actor) {
-            if (effect->unkD8) {
+            if (effect->bJetpackThrustActive) {
                 JetpackEffect_JetpackStop(effect);
             }
             if (actor == TESObjectREFR_pPlayerRefr) {
@@ -441,7 +441,7 @@ extern "C" void JetpackEffect_RegisterHandlers(void* self)
 
 // @f4 0x140c610a0
 namespace ns_JetpackEffect_UnregisterHandlers {
-struct Object;
+struct JetpackEffect;
 struct Type;
 
 struct Memberc8_Object
@@ -449,13 +449,13 @@ struct Memberc8_Object
 	char data[0x10];
 };
 
-struct Object
+struct JetpackEffect
 {
 	char pad00[0x58];
-	unsigned __int64 u58;
+	unsigned __int64 pTarget;
 	char pad60[0x68];
 	Memberc8_Object kc8;
-	unsigned char ud8;
+	unsigned char bJetpackThrustActive;
 };
 
 struct Member70_Type
@@ -472,18 +472,18 @@ struct Type
 extern unsigned __int64 TESObjectREFR_pPlayerRefr;
 extern Type* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
-void JetpackEffect_JetpackStop(Object*);
+void JetpackEffect_JetpackStop(JetpackEffect*);
 void BSTEventSource_MenuModeChangeEvent_UnregisterSink(void*, void*);
 
-void JetpackEffect_UnregisterHandlers(Object* apThis)
+void JetpackEffect_UnregisterHandlers(JetpackEffect* apThis)
 {
-	unsigned __int64 u582 = apThis->u58;
+	unsigned __int64 u582 = apThis->pTarget;
 	if (u582)
 	{
 	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(u582);
 	if (targetAsActor)
 	{
-	if (apThis->ud8)
+	if (apThis->bJetpackThrustActive)
 	{
 	JetpackEffect_JetpackStop(apThis);
 	}
@@ -597,7 +597,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Object
+struct JetpackEffect
 {
 	char pad00[0xb8];
 	void** pVtableb8;
@@ -606,9 +606,9 @@ struct Object
 };
 extern void* BSTEventSink_MenuModeChangeEvent_vftable[];
 extern void* BSInputEventUser_vftable[];
-void ActiveEffect_dtor(Object* apThis);
+void ActiveEffect_dtor(JetpackEffect* apThis);
 
-Object* JetpackEffect_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+JetpackEffect* JetpackEffect_scalar_deleting_dtor(JetpackEffect* apThis, unsigned int auiFlags)
 {
 	apThis->pVtablec8 = BSTEventSink_MenuModeChangeEvent_vftable;
 	apThis->pVtableb8 = BSInputEventUser_vftable;

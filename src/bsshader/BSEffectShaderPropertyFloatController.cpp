@@ -128,38 +128,38 @@ void BSEffectShaderPropertyFloatController_CopyMembers(TargetObject* self, Targe
 // @f4 0x1428c5c30
 namespace ns_BSEffectShaderPropertyFloatController_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 4-byte field at +0x50.  src: reasoned name
-struct Record {
+struct BSEffectShaderPropertyFloatController {
     char unknown000[0x50];
-    uint32_t value;
+    uint32_t uiType;
 
-    void BSEffectShaderPropertyFloatController_LoadBinary(File* file);
+    void BSEffectShaderPropertyFloatController_LoadBinary(NiStream* file);
 };
 
-void NiFloatInterpController_LoadBinary(Record* record, File* file);
+void NiFloatInterpController_LoadBinary(BSEffectShaderPropertyFloatController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::BSEffectShaderPropertyFloatController_LoadBinary(File* file)
+void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController_LoadBinary(NiStream* file)
 {
     NiFloatInterpController_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_LoadBinary
 
@@ -191,7 +191,7 @@ void BSEffectShaderPropertyFloatController_RegisterStreamables(void)
 
 // @f4 0x1428c5ce0
 namespace ns_BSEffectShaderPropertyFloatController_SaveBinary {
-class BinaryStream
+class NiBinaryStream
 {
 public:
     virtual void v0();
@@ -202,16 +202,16 @@ public:
     virtual void v5();
     virtual size_t Write(const void* data, uint32_t size);
 
-    size_t position;                // 0x08
+    size_t m_uiAbsoluteCurrentPos;                // 0x08
 };
 
-struct Stream
+struct NiStream
 {
     char pad000[0x3a0];
-    BinaryStream* binary; // 0x3a0
+    NiBinaryStream* m_pkOstr; // 0x3a0
 };
 
-class Controller_NiFloatInterpController_SaveBinary
+class BSEffectShaderPropertyFloatController
 {
 public:
     virtual void v0();
@@ -244,19 +244,19 @@ public:
     virtual void v27();
     virtual void v28();
     virtual void v29();
-    virtual void BSEffectShaderPropertyFloatController_SaveBinary(Stream* stream);
+    virtual void BSEffectShaderPropertyFloatController_SaveBinary(NiStream* stream);
 
-    void NiFloatInterpController_SaveBinary(Stream* stream);
+    void NiFloatInterpController_SaveBinary(NiStream* stream);
 
     char pad08[0x50 - 0x8];
-    float value;                    // 0x50
+    float uiType;                    // 0x50
 };
 
-void Controller_NiFloatInterpController_SaveBinary::BSEffectShaderPropertyFloatController_SaveBinary(Stream* stream)
+void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController_SaveBinary(NiStream* stream)
 {
     NiFloatInterpController_SaveBinary(stream);
-    BinaryStream* out = stream->binary;
-    out->position += out->Write(&value, 4);
+    NiBinaryStream* out = stream->m_pkOstr;
+    out->m_uiAbsoluteCurrentPos += out->Write(&uiType, 4);
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_SaveBinary
 
@@ -455,10 +455,10 @@ void BSEffectShaderPropertyFloatController_InitSDM()
 namespace ns_BSEffectShaderPropertyFloatController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; TypeInfo* parent; };
 extern TypeInfo BSEffectShaderProperty_ms_RTTI;
-struct Object { virtual void slot0(); virtual void slot1(); virtual TypeInfo* getType(); };
-struct Controller { bool BSEffectShaderPropertyFloatController_InterpTargetIsCorrectType(Object* object) const; };
+struct NiObjectNET { virtual void slot0(); virtual void slot1(); virtual TypeInfo* getType(); };
+struct BSEffectShaderPropertyFloatController { bool BSEffectShaderPropertyFloatController_InterpTargetIsCorrectType(NiObjectNET* object) const; };
 // Checks the object's runtime type and its ancestors.
-bool Controller::BSEffectShaderPropertyFloatController_InterpTargetIsCorrectType(Object* object) const {
+bool BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController_InterpTargetIsCorrectType(NiObjectNET* object) const {
  if(object) {
   TypeInfo* type=object->getType();
   if(type) { do { if(type==&BSEffectShaderProperty_ms_RTTI) return true; type=type->parent; } while(type); }
@@ -496,22 +496,22 @@ namespace CreateNS_BSEffectShaderPropertyFloatController
 
 // @f4 0x1428c6040
 namespace ns_BSEffectShaderPropertyFloatController_dtor {
-struct RefCounted
+struct NiInterpolator
 {
-	virtual ~RefCounted() {}
+	virtual ~NiInterpolator() {}
 	virtual void DeleteThis() {}
-	long refCount;
+	long m_uiRefCount;
 
 	void DecRef()
 	{
-		if ( _InterlockedDecrement( &refCount ) == 0 )
+		if ( _InterlockedDecrement( &m_uiRefCount ) == 0 )
 		{
 			DeleteThis();
 		}
 	}
 };
 
-struct Container
+struct BSEffectShaderPropertyFloatController
 {
 	uint64_t unk_field_1;
 	uint64_t unk_field_2;
@@ -520,16 +520,16 @@ struct Container
 	uint64_t unk_field_5;
 	uint64_t unk_field_6;
 	uint64_t unk_field_7;
-	uint64_t unk_field_8;
-	uint64_t unk_field_9;
-	RefCounted* refCountedPtr;
+	uint64_t m_pkTarget;
+	uint64_t m_spNext;
+	NiInterpolator* m_spInterpolator;
 };
 
 extern "C" void NiTimeController_dtor(void* param);
 
-void BSEffectShaderPropertyFloatController_dtor(Container* container)
+void BSEffectShaderPropertyFloatController_dtor(BSEffectShaderPropertyFloatController* container)
 {
-	RefCounted* ptr = container->refCountedPtr;
+	NiInterpolator* ptr = container->m_spInterpolator;
 	if ( ptr )
 	{
 		ptr->DecRef();
@@ -570,15 +570,15 @@ void* BSEffectShaderPropertyFloatController_scalar_deleting_dtor(void** self, ui
 // @f4 0x1428c60e0
 namespace ns_BSEffectShaderPropertyFloatController_GetCtlrID {
 extern void* BSEffectShaderPropertyFloatController_GetCtlrID_pID2Str[];
-struct Object {
+struct BSEffectShaderPropertyFloatController {
     char pad00[0x50];
-    uint32_t kind;  // 50
+    uint32_t uiType;  // 50
 };
 
 // Looks up the object's kind (+0x50) in the table at 0x1438cb230.
-void* BSEffectShaderPropertyFloatController_GetCtlrID(Object* object)
+void* BSEffectShaderPropertyFloatController_GetCtlrID(BSEffectShaderPropertyFloatController* object)
 {
-    return BSEffectShaderPropertyFloatController_GetCtlrID_pID2Str[object->kind];
+    return BSEffectShaderPropertyFloatController_GetCtlrID_pID2Str[object->uiType];
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_GetCtlrID
 
@@ -602,24 +602,24 @@ struct Inner {
     char pad00[0x58];
     uint32_t* base;  // 58
 };
-struct Object {
+struct BSEffectShaderPropertyFloatController {
     char pad00[0x38];
-    Inner* inner;  // 38
+    Inner* m_pkTarget;  // 38
     char pad40[0x10];
-    uint32_t kind;           // 50
+    uint32_t uiType;           // 50
 };
 
 // The inner object's 32-bit element the table at 0x1467332a0 gives for the kind.
-uint32_t* BSEffectShaderPropertyFloatController_QTarget(Object* object)
+uint32_t* BSEffectShaderPropertyFloatController_QTarget(BSEffectShaderPropertyFloatController* object)
 {
-    uint32_t index = BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[object->kind];
-    return &object->inner->base[index];
+    uint32_t index = BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[object->uiType];
+    return &object->m_pkTarget->base[index];
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_QTarget
 
 // @f4 0x1428c6120
 namespace ns_BSEffectShaderPropertyFloatController_QType {
-struct UnkObject {
+struct BSEffectShaderPropertyFloatController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -627,20 +627,20 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext;
+    uint64_t m_spInterpolator;
+    int uiType;
 };
 
-int BSEffectShaderPropertyFloatController_QType(UnkObject* self) {
-    return self->unk50;
+int BSEffectShaderPropertyFloatController_QType(BSEffectShaderPropertyFloatController* self) {
+    return self->uiType;
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_QType
 
 // @f4 0x1428c6130
 namespace ns_BSEffectShaderPropertyFloatController_SetType {
-struct UnkObject {
+struct BSEffectShaderPropertyFloatController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -648,14 +648,14 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext;
+    uint64_t m_spInterpolator;
+    int uiType;
 };
 
-void BSEffectShaderPropertyFloatController_SetType(UnkObject* self, int value) {
-    self->unk50 = value;
+void BSEffectShaderPropertyFloatController_SetType(BSEffectShaderPropertyFloatController* self, int value) {
+    self->uiType = value;
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_SetType
 

@@ -17,13 +17,13 @@
 
 // @f4 0x141cf8c00
 namespace ns_BSBoneLODTuple_SaveBinary {
-struct Result
+struct BSBoneLODTuple
 {
     uint8_t unknown000[0x8];
     uint8_t unknown008;
 };
 
-struct Accumulator
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -31,24 +31,24 @@ struct Accumulator
     virtual void unknown018();
     virtual void unknown020();
     virtual void unknown028();
-    virtual uint64_t unknown030(Result* result, int count);
+    virtual uint64_t unknown030(BSBoneLODTuple* result, int count);
 
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Source
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    Accumulator* unknown3a0;
+    NiBinaryStream* m_pkOstr;
 };
 
-void NiStream_SaveFixedString(Source* source, uint8_t* data);
+void NiStream_SaveFixedString(NiStream* source, uint8_t* data);
 
-void BSBoneLODTuple_SaveBinary(Result* result, Source* source)
+void BSBoneLODTuple_SaveBinary(BSBoneLODTuple* result, NiStream* source)
 {
-    Accumulator* accumulator = source->unknown3a0;
+    NiBinaryStream* accumulator = source->m_pkOstr;
     uint64_t added = accumulator->unknown030(result, 4);
-    accumulator->total += added;
+    accumulator->m_uiAbsoluteCurrentPos += added;
     NiStream_SaveFixedString(source, &result->unknown008);
 }
 }   // namespace ns_BSBoneLODTuple_SaveBinary
@@ -69,7 +69,7 @@ struct BinaryInput
     }
 };
 
-struct ObjectReader
+struct NiStream
 {
     BinaryInput* Input()
     {
@@ -77,24 +77,24 @@ struct ObjectReader
     }
 };
 
-struct InternedName
+struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 };
 
-struct NamedRecord
+struct BSBoneLODTuple
 {
-    uint32_t index;
-    InternedName name;
+    uint32_t uiDistance;
+    BSFixedString BoneName;
 };
 
-void NiStream_LoadFixedString(ObjectReader* reader, InternedName* name);
+void NiStream_LoadFixedString(NiStream* reader, BSFixedString* name);
 
-void BSBoneLODTuple_LoadBinary(NamedRecord* record, ObjectReader* reader)
+void BSBoneLODTuple_LoadBinary(BSBoneLODTuple* record, NiStream* reader)
 {
     BinaryInput* input = reader->Input();
-    input->bytesRead += input->Read(&record->index, sizeof(record->index));
-    NiStream_LoadFixedString(reader, &record->name);
+    input->bytesRead += input->Read(&record->uiDistance, sizeof(record->uiDistance));
+    NiStream_LoadFixedString(reader, &record->BoneName);
 }
 }   // namespace ns_BSBoneLODTuple_LoadBinary
 
@@ -866,7 +866,7 @@ const NiRTTI* BSBoneLODExtraData_GetRTTI(const BSBoneLODExtraData*)
 // @f4 0x141cf9880
 namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert {
 struct Object;
-struct Object2;
+struct BSBoneLODTuple;
 struct Object3;
 
 struct Object
@@ -877,7 +877,7 @@ struct Object
     unsigned char m10; // +0x10
 };
 
-struct Object2
+struct BSBoneLODTuple
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
@@ -901,7 +901,7 @@ extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 unsigned char BSTArrayBase_InsertUninitialized(void*, void*, void*, int, int, int);
 void* BSFixedString_ctor_2(void*, void*, Object3*);
 
-int BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert(Object* apArg1, int apArg2, Object2* apArg3)
+int BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert(Object* apArg1, int apArg2, BSBoneLODTuple* apArg3)
 {
     StackObj30 tmp;
     int value = apArg1->m8;
@@ -955,28 +955,28 @@ bool BSBoneLODExtraData_KeepForExport(const BSBoneLODExtraData*)
 // @f4 0x141cf9960
 namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetAt {
 // A 16-byte entry: a 32-bit key and a handle copied through its own assignment routine.
-struct KeyedHandle
+struct BSBoneLODTuple
 {
-	unsigned int m_key;
+	unsigned int uiDistance;
 	unsigned int m_pad04;
-	void* m_handle;
+	void* BoneName;
 };
 
 void BSFixedString_operator_assign(void** a_destination, void* const* a_source);
 
 struct KeyedHandleArray
 {
-	KeyedHandle* m_entries;
+	BSBoneLODTuple* m_entries;
 
-	void BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetAt(unsigned int a_index, const KeyedHandle* a_source);
+	void BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetAt(unsigned int a_index, const BSBoneLODTuple* a_source);
 };
 
 // Sets entry a_index from a_source.
-void KeyedHandleArray::BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetAt(unsigned int a_index, const KeyedHandle* a_source)
+void KeyedHandleArray::BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetAt(unsigned int a_index, const BSBoneLODTuple* a_source)
 {
-	KeyedHandle& entry = m_entries[a_index];
-	entry.m_key = a_source->m_key;
-	BSFixedString_operator_assign(&entry.m_handle, &a_source->m_handle);
+	BSBoneLODTuple& entry = m_entries[a_index];
+	entry.uiDistance = a_source->uiDistance;
+	BSFixedString_operator_assign(&entry.BoneName, &a_source->BoneName);
 }
 }   // namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_SetAt
 

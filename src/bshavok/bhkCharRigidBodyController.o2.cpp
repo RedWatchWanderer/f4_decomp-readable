@@ -124,7 +124,7 @@ public:
 };
 
 // src: reasoned (listener told about each step contact)
-class bhkCharacterStepListener
+class bhkICharOrientationController
 {
 public:
     virtual void v00();
@@ -221,7 +221,7 @@ protected:
 
 public:
     hkUint8 m_unk08[0x260];
-    bhkCharacterStepListener* pStepListener;   // 268  src: reasoned
+    bhkICharOrientationController* pStepListener;   // 268  src: reasoned
     hkUint8 m_unk270[0x90];
     hkUint32 uiFlags;                          // 300  src: reasoned
     hkUint8 m_unk304[0x114];

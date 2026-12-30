@@ -85,8 +85,8 @@ ActorPackage::ActorPackage() : package(0), target(0), state(0), index(-1), start
 namespace ns_ActorPackage_Clear {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-struct Worker {
-    virtual ~Worker();
+struct ActorPackageData {
+    virtual ~ActorPackageData();
     virtual void Slot1();
     virtual void* Acquire();
     virtual void Slot3();
@@ -99,13 +99,13 @@ struct Pair {
     Pair() : a(0), b(0) {}
 };
 
-struct Holder {
+struct ActorPackage {
     BSSpinLock lock;
-    uint64_t reserved08;
-    Worker* worker;
-    uint32_t state;
-    int32_t index;
-    float weight;
+    uint64_t pPackage;
+    ActorPackageData* worker;
+    uint32_t hTarget;
+    int32_t iCurrentProcedureIndex;
+    float fPackageStartTime;
     Pair extra;
 
     void ActorPackage_Clear(void* arg);
@@ -113,17 +113,17 @@ struct Holder {
 
 struct Context {
     void* arg;
-    Holder* holder;
+    ActorPackage* holder;
 };
 
-void ActorPackage_ClearPackage(Holder* holder, void* item, Context* ctx);
+void ActorPackage_ClearPackage(ActorPackage* holder, void* item, Context* ctx);
 
 static void Unlock(BSSpinLock* lock)
 {
     lock->Unlock();
 }
 
-void Holder::ActorPackage_Clear(void* arg)
+void ActorPackage::ActorPackage_Clear(void* arg)
 {
     BSSpinLock_Lock(&lock, 0);
     Context ctx;
@@ -134,17 +134,17 @@ void Holder::ActorPackage_Clear(void* arg)
     if (worker)
         worker->Finish();
     BSSpinLock_Lock(&lock, 0);
-    Worker* w = worker;
+    ActorPackageData* w = worker;
     if (w) {
         worker = 0;
         delete w;
     }
     Unlock(&lock);
-    weight = -1.0f;
-    index = -1;
+    fPackageStartTime = -1.0f;
+    iCurrentProcedureIndex = -1;
     extra.a = 0;
     extra.b = 0;
-    state = 0;
+    hTarget = 0;
     Unlock(&lock);
 }
 }   // namespace ns_ActorPackage_Clear
@@ -256,22 +256,22 @@ void ActorPackage_StealInstanceData(Self* self)
 // @f4 0x140e21bc0
 namespace ns_ActorPackage_GetProcedureExecState {
 // Hands out a value.  src: reasoned name
-struct Part {
+struct ActorPackageData {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void* Get() = 0;  // vtable +0x10
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct ActorPackage {
     char unknown000[0x10];
-    Part* part;
+    ActorPackageData* part;
 
     void* ActorPackage_GetProcedureExecState();
 };
 
 // The part's value, or null when there is no part.
-void* Owner::ActorPackage_GetProcedureExecState()
+void* ActorPackage::ActorPackage_GetProcedureExecState()
 {
     return part ? part->Get() : 0;
 }
@@ -281,7 +281,7 @@ void* Owner::ActorPackage_GetProcedureExecState()
 namespace ns_ActorPackage_SetProcedureExecState {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct Part {
+struct ActorPackageData {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -289,15 +289,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct ActorPackage {
     char unknown000[0x10];
-    Part* part;
+    ActorPackageData* part;
 
     void ActorPackage_SetProcedureExecState(Arg* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::ActorPackage_SetProcedureExecState(Arg* arg)
+void ActorPackage::ActorPackage_SetProcedureExecState(Arg* arg)
 {
     if (part)
         part->Handle(arg);
@@ -308,7 +308,7 @@ void Owner::ActorPackage_SetProcedureExecState(Arg* arg)
 namespace ns_ActorPackage_ClearProcedureExecState {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct Part {
+struct ActorPackageData {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -317,15 +317,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct ActorPackage {
     char unknown000[0x10];
-    Part* part;
+    ActorPackageData* part;
 
     void ActorPackage_ClearProcedureExecState(Arg* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::ActorPackage_ClearProcedureExecState(Arg* arg)
+void ActorPackage::ActorPackage_ClearProcedureExecState(Arg* arg)
 {
     if (part)
         part->Handle(arg);
@@ -334,28 +334,28 @@ void Owner::ActorPackage_ClearProcedureExecState(Arg* arg)
 
 // @f4 0x140e21e90
 namespace ns_ActorPackage_LoadGame {
-struct Buffer {bool BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void*);};
-struct Form;struct LoadContext{void* a;void* b;};
-void ActorPackageLoadFormBuffer_ctor_TESPackage(LoadContext*,Buffer*,Form*);
+struct BGSLoadFormBuffer {bool BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void*);};
+struct TESPackage;struct LoadContext{void* a;void* b;};
+void ActorPackageLoadFormBuffer_ctor_TESPackage(LoadContext*,BGSLoadFormBuffer*,TESPackage*);
 struct Payload{virtual void Delete(unsigned);virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void Load(LoadContext*);};
-struct Form{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void Load(Buffer*);unsigned p8,pc,flags,id;unsigned short s18;unsigned char type;char fields1b[0xa9];long refs;void TESPackage_SetPackType(int);Payload* ActorPackageData_CreateActorPackageData();};
+struct TESPackage{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void Load(BGSLoadFormBuffer*);unsigned p8,pc,flags,id;unsigned short s18;unsigned char type;char fields1b[0xa9];long refs;void TESPackage_SetPackType(int);Payload* ActorPackageData_CreateActorPackageData();};
 struct Manager{bool TESDataHandler_IsFormIDCreated(unsigned);};extern Manager* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 struct Registry{void BGSSaveLoadGame_AddChangedFormID(unsigned,unsigned);};extern Registry* pSaveLoadGame;
-Form* TESPackage_CreatePackage(int);Form* TESForm_GetFormByNumericID(unsigned);Payload* ActorPackageData_CreateActorPackageDataFromType(int);
+TESPackage* TESPackage_CreatePackage(int);TESPackage* TESForm_GetFormByNumericID(unsigned);Payload* ActorPackageData_CreateActorPackageDataFromType(int);
 void BSSpinLock_Lock(BSSpinLock*,unsigned);
-struct Object{BSSpinLock lock;Form* form;Payload* payload;unsigned f18,f1c,f20,f24;unsigned short f28;unsigned char f2a,f2b;
-void ActorPackage_NullOut();void ActorPackage_SetPackageData(Payload*);void ActorPackage_LoadGame(Buffer*);
+struct ActorPackage{BSSpinLock lock;TESPackage* form;Payload* payload;unsigned f18,f1c,f20,f24;unsigned short f28;unsigned char f2a,f2b;
+void ActorPackage_NullOut();void ActorPackage_SetPackageData(Payload*);void ActorPackage_LoadGame(BGSLoadFormBuffer*);
 void ClearPayload(){BSSpinLock_Lock(&lock,0);Payload* p=payload;if(p){payload=0;p->Delete(1);}lock.Unlock();}
 };
 inline bool HasId(unsigned id){return id!=0;}
-void Object::ActorPackage_LoadGame(Buffer* buffer){
+void ActorPackage::ActorPackage_LoadGame(BGSLoadFormBuffer* buffer){
  ActorPackage_NullOut();unsigned id=0;bool error=buffer->BGSLoadGameBuffer_LoadFormID(&id);
  if(HasId(id)||error){bool unresolved=false;
  if(BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_IsFormIDCreated(id)){
  signed char kind=0;buffer->BGSLoadGameBuffer_LoadDataEndian(&kind,1,1);
  if(kind!=-1){form=TESPackage_CreatePackage(kind);pSaveLoadGame->BGSSaveLoadGame_AddChangedFormID(id,form->id);form->Load(buffer);_InterlockedIncrement(&form->refs);}
- else{unresolved=true;form=(Form*)(size_t)id;}
- }else{Form* p=TESForm_GetFormByNumericID(id);if(!p||p->type!=0x52)p=0;form=p;if(p)_InterlockedIncrement(&p->refs);}
+ else{unresolved=true;form=(TESPackage*)(size_t)id;}
+ }else{TESPackage* p=TESForm_GetFormByNumericID(id);if(!p||p->type!=0x52)p=0;form=p;if(p)_InterlockedIncrement(&p->refs);}
  signed char kind=-1;buffer->BGSLoadGameBuffer_LoadDataEndian(&kind,1,1);
  if(kind!=-1){{BSSpinLock_Lock(&lock,0);Payload* p=payload;if(p){payload=0;p->Delete(1);}lock.Unlock();}if(form){form->TESPackage_SetPackType(kind);Payload* p=form->ActorPackageData_CreateActorPackageData();ActorPackage_SetPackageData(p);if(p){LoadContext context;ActorPackageLoadFormBuffer_ctor_TESPackage(&context,buffer,form);p->Load(&context);}}
  else{Payload* p=ActorPackageData_CreateActorPackageDataFromType(kind);ActorPackage_SetPackageData(p);if(p){LoadContext context;ActorPackageLoadFormBuffer_ctor_TESPackage(&context,buffer,form);p->Load(&context);}ActorPackage_SetPackageData(0);}}
@@ -535,15 +535,15 @@ public:
 extern const char* PackageTypeNames[];
 extern char str_Package_s_08X_changed_type_from_s_to_s_s[];
 void SaveGameWarning_char(const char* fmt, ...);
-class LocalActorPackage;
+class ActorPackage;
 ActorPackageData* ActorPackageData_CreateActorPackageData(TESPackage* p);
-void ActorPackage_SetPackageData(LocalActorPackage* self, ActorPackageData* d);
-class LocalActorPackage {
+void ActorPackage_SetPackageData(ActorPackage* self, ActorPackageData* d);
+class ActorPackage {
 public:
   char PackageLock[8]; TESPackage* pPackage; ActorPackageData* pData; char pad[0x2a - 0x18]; unsigned char ucActorPackageFlags;
   void ActorPackage_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
-void LocalActorPackage::ActorPackage_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+void ActorPackage::ActorPackage_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
   if (ucActorPackageFlags & 1) {
     ucActorPackageFlags &= 0xfe;
@@ -620,9 +620,9 @@ void ActorPackage_ApplyFlagOverrides(FlagTarget* target, FlagSource* source)
 namespace ns_ActorPackage_SetPackage {
 extern "C" void ActorPackage_ClearPackage(void* self);
 
-struct ActorPackage_SetPackage_Struct {
-    uint64_t unk00;
-    void* unk08;
+struct ActorPackage {
+    uint64_t PackageLock;
+    void* pPackage;
 };
 
 struct ActorPackage_SetPackage_Ref {
@@ -630,13 +630,13 @@ struct ActorPackage_SetPackage_Ref {
     volatile long refCount;
 };
 
-extern "C" void ActorPackage_SetPackage(ActorPackage_SetPackage_Struct* self, void* rdx, void* r8, void* r9)
+extern "C" void ActorPackage_SetPackage(ActorPackage* self, void* rdx, void* r8, void* r9)
 {
     ActorPackage_SetPackage_Ref* obj = static_cast<ActorPackage_SetPackage_Ref*>(r9);
-    if (obj != self->unk08) {
+    if (obj != self->pPackage) {
         ActorPackage_ClearPackage(self);
         _InterlockedIncrement(&obj->refCount);
-        self->unk08 = obj;
+        self->pPackage = obj;
     }
 }
 }   // namespace ns_ActorPackage_SetPackage
@@ -651,7 +651,7 @@ struct Process {
 };
 extern Process* pPlayer_2;
 
-struct PackageOwner {
+struct IProcedureTreeExecState {
     virtual void dummy0();
     virtual void Notify(void* arg);
 };
@@ -668,10 +668,10 @@ struct ActorPackage {
     BSSpinLock lock;
     TESPackage* pPackage;
 
-    void ActorPackage_ClearPackage(PackageOwner* owner, void* arg);
+    void ActorPackage_ClearPackage(IProcedureTreeExecState* owner, void* arg);
 };
 
-void ActorPackage::ActorPackage_ClearPackage(PackageOwner* owner, void* arg)
+void ActorPackage::ActorPackage_ClearPackage(IProcedureTreeExecState* owner, void* arg)
 {
     if (owner)
         owner->Notify(arg);
@@ -695,20 +695,20 @@ void ActorPackage::ActorPackage_ClearPackage(PackageOwner* owner, void* arg)
 namespace ns_ActorPackage_SetPackageData {
 extern "C" void BSSpinLock_Lock(BSSpinLock* self, uint32_t flag);
 
-struct Cls {
-    uint32_t unk00;
+struct ActorPackage {
+    uint32_t PackageLock_OwningThread;
     volatile long refCount;
     uint8_t unk08[8];
-    void* unk10;
+    void* pData;
 };
 
-extern "C" void ActorPackage_SetPackageData(Cls* self, void* ptr)
+extern "C" void ActorPackage_SetPackageData(ActorPackage* self, void* ptr)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(self);
     BSSpinLock_Lock(lock, 0);
-    void* old = self->unk10;
+    void* old = self->pData;
     if (ptr != old) {
-        self->unk10 = ptr;
+        self->pData = ptr;
         if (old != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(old);
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(old, 1);
@@ -717,7 +717,7 @@ extern "C" void ActorPackage_SetPackageData(Cls* self, void* ptr)
     long count = self->refCount;
     long next = count - 1;
     if (next == 0) {
-        self->unk00 = static_cast<uint32_t>(next);
+        self->PackageLock_OwningThread = static_cast<uint32_t>(next);
         _mm_mfence();
         _InterlockedCompareExchange(&self->refCount, next, count);
     } else {

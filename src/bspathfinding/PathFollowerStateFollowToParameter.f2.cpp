@@ -68,13 +68,13 @@ struct MovementStateMethods {
   float (*GetMaxSpeed)(const IMovementState *);
 };
 
-struct MovementRequest {
+struct BSPathingRequest {
   char requestData[0x83];
-  unsigned char mode;
+  unsigned char Goal_Location_uiClientData;
   char movementOptions[0xc];
-  float fSpeed;
+  float Goal_fNormalizedSpeedAtGoal;
   char pathOptions[0x100 - 0x94];
-  ParameterRef parameters;
+  ParameterRef spDefaultParameters;
 };
 
 struct PathIdleData {
@@ -93,7 +93,7 @@ struct IAgentQuery {
   virtual void vf7();
   virtual void ProjectToEnd(float afSpeed, float afDistance, const float *apParameter, float &arResult);
 };
-struct IAgentContext {
+struct IMovementControllerRegisterInterface {
   virtual void vf0();
   virtual void vf1();
   virtual void vf2();
@@ -104,31 +104,31 @@ struct PathPoints {
   char allocator[0x10];
   unsigned size;
 };
-struct MovementPath {
+struct BSPathingSolution {
   char pathState[0x90];
-  PathPoints points;
+  PathPoints CurrentPathingNodes;
 };
 
 struct PathFollowerStateUpdateData {
   PathVector position;
   PathVector rotation;
-  MovementRequest *request;
-  MovementPath *path;
+  BSPathingRequest *request;
+  BSPathingSolution *path;
   IMovementState *pState;
-  IAgentContext *pContext;
+  IMovementControllerRegisterInterface *pContext;
   PathVector *pActorPosition;
   char pathProgress[4];
   float fDistance;
   float fDeltaTime;
 };
 
-struct Motion {
-  PathVector angles;
+struct MovementVector {
+  PathVector EulerAngles;
   float speed;
 };
 struct WeightedMotion {
   float weight;
-  Motion motion;
+  MovementVector motion;
 };
 struct WeightedParameters {
   float weight;
@@ -220,21 +220,21 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
   PATH_FOLLOWER_STATE_RESULT status;
   if (pEndReachedFunctor && pEndReachedFunctor->IsEndReached())
     status = PFSR_FINISHED;
-  else if (arData.path->points.size > 0) {
+  else if (arData.path->CurrentPathingNodes.size > 0) {
     PathVector movementDirection;
     if (ComputeCurrentMovementDirection(arData, bActorVectorToPathContributing, movementDirection)) {
-      float fsyncSpeedSpeedC = arData.request->parameters.value->speed();
-      Motion desired;
+      float fsyncSpeedSpeedC = arData.request->spDefaultParameters.value->speed();
+      MovementVector desired;
       desired.speed = fsyncSpeedSpeedC;
-      desired.angles.x = -atan2f(movementDirection.z, sqrtf(movementDirection.x * movementDirection.x +
+      desired.EulerAngles.x = -atan2f(movementDirection.z, sqrtf(movementDirection.x * movementDirection.x +
                                                             movementDirection.y * movementDirection.y));
-      desired.angles.y = 0;
-      desired.angles.z = atan2f(movementDirection.x, movementDirection.y);
+      desired.EulerAngles.y = 0;
+      desired.EulerAngles.z = atan2f(movementDirection.x, movementDirection.y);
       WeightedMotion command;
       command.weight = real_3f800000;
       command.motion = desired;
       arReturnPlannerData.movement = command;
-      WeightedParameters weighted(arData.request->parameters, 1.f);
+      WeightedParameters weighted(arData.request->spDefaultParameters, 1.f);
       arReturnPlannerData.motionParameters.weight = weighted.weight;
       arReturnPlannerData.motionParameters.parameters = weighted.parameters;
       weighted.parameters.reset();
@@ -244,7 +244,7 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
         arReturnPlannerData.target = target;
       } else {
         arReturnPlannerData.targetWeight = .5f;
-        arReturnPlannerData.target = NiPoint3(0.f, 0.f, arReturnPlannerData.movement.motion.angles.z);
+        arReturnPlannerData.target = NiPoint3(0.f, 0.f, arReturnPlannerData.movement.motion.EulerAngles.z);
       }
       arReturnPlannerData.steer = true;
       PathVector vectorToGoal;
@@ -257,8 +257,8 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
       else
         distance = arData.fDistance;
       arReturnPlannerData.distance = distance;
-      arReturnPlannerData.stopDistance = IMovementState_DenormalizeSpeed(arData.pState, arData.request->fSpeed);
-      arReturnPlannerData.specialMode = (arData.request->mode & 3) == 1;
+      arReturnPlannerData.stopDistance = IMovementState_DenormalizeSpeed(arData.pState, arData.request->Goal_fNormalizedSpeedAtGoal);
+      arReturnPlannerData.specialMode = (arData.request->Goal_Location_uiClientData & 3) == 1;
       int parameterTarget = !bPassedParameterIsGoal || spAnimationAtEndParameter;
       arReturnPlannerData.parameterTarget = static_cast<unsigned char>(parameterTarget);
       if (arReturnPlannerData.parameterTarget) {

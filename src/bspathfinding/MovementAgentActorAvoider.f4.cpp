@@ -579,7 +579,7 @@ struct AvoidActorInfo {
     uint32_t unk3c;
 };
 
-class IMovementAgentState {
+class IMovementState {
 public:
     virtual void v00();
     virtual void v01();
@@ -600,7 +600,7 @@ class MovementAgent {
 public:
     virtual ~MovementAgent();
     uint32_t uiRefCount;
-    IMovementAgentState* pMovementController;
+    IMovementState* pMovementController;
 };
 
 class IMovementQueryActorAvoidance {

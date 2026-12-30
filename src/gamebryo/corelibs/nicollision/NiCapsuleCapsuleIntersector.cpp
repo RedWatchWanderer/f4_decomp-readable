@@ -4,8 +4,8 @@
 
 // @f4 0x141bfe440
 struct Arg2;
-struct Arg1;
-struct Object;
+struct NiCapsuleBV;
+struct NiCapsuleCapsuleIntersector;
 
 struct Arg2
 {
@@ -13,53 +13,53 @@ struct Arg2
 	float f3c;
 };
 
-struct Arg1
+struct NiCapsuleBV
 {
 	char pad00[0x3c];
-	float f3c;
+	float m_kCapsule_m_fRadius;
 };
 
-struct Object
+struct NiCapsuleCapsuleIntersector
 {
 	void** pVtable;
 	char pad08[0x38];
-	Arg1* p40;
-	Arg2* p48;
-	float f50;
-	unsigned int u54;
-	unsigned int u58;
+	NiCapsuleBV* m_kCapsule0;
+	Arg2* m_kCapsule1;
+	float m_fInvRadiusSumSqr;
+	unsigned int m_fParameter0;
+	unsigned int m_fParameter1;
 };
 
 extern void* NiCapsuleCapsuleIntersector_vftable[];
-void NiIntersector_ctor(Object*, float, float, float, unsigned int);
+void NiIntersector_ctor(NiCapsuleCapsuleIntersector*, float, float, float, unsigned int);
 
-Object* NiCapsuleCapsuleIntersector_ctor(Object* apThis, Arg1* apArg1, Arg2* apArg2, float afArg3, float afArg4, float afArg5, unsigned int auiArg6)
+NiCapsuleCapsuleIntersector* NiCapsuleCapsuleIntersector_ctor(NiCapsuleCapsuleIntersector* apThis, NiCapsuleBV* apArg1, Arg2* apArg2, float afArg3, float afArg4, float afArg5, unsigned int auiArg6)
 {
 	NiIntersector_ctor(apThis, afArg3, afArg4, afArg5, (unsigned int)auiArg6);
-	apThis->p40 = apArg1;
-	apThis->p48 = apArg2;
+	apThis->m_kCapsule0 = apArg1;
+	apThis->m_kCapsule1 = apArg2;
 	apThis->pVtable = NiCapsuleCapsuleIntersector_vftable;
-	float f3c2 = apArg1->f3c + apArg2->f3c;
-	apThis->u54 = 0x7f7fffff;
-	apThis->u58 = 0x7f7fffff;
-	apThis->f50 = 1.0f / (f3c2 * f3c2);
+	float f3c2 = apArg1->m_kCapsule_m_fRadius + apArg2->f3c;
+	apThis->m_fParameter0 = 0x7f7fffff;
+	apThis->m_fParameter1 = 0x7f7fffff;
+	apThis->m_fInvRadiusSumSqr = 1.0f / (f3c2 * f3c2);
 	return apThis;
 }
 
 // @f4 0x141bfe4d0
-struct S_00eaee50_Point3
+struct NiPoint3
 {
     float x, y, z;
-    S_00eaee50_Point3(const S_00eaee50_Point3& p):x(p.x),y(p.y),z(p.z){}
-    S_00eaee50_Point3()
+    NiPoint3(const NiPoint3& p):x(p.x),y(p.y),z(p.z){}
+    NiPoint3()
     {}
-    S_00eaee50_Point3(float fx, float fy, float afDepth) : x(fx), y(fy), z(afDepth)
+    NiPoint3(float fx, float fy, float afDepth) : x(fx), y(fy), z(afDepth)
     {}
-    S_00eaee50_Point3 operator*(float s) const
+    NiPoint3 operator*(float s) const
     {
-        return S_00eaee50_Point3(x * s, y * s, z * s);
+        return NiPoint3(x * s, y * s, z * s);
     }
-    S_00eaee50_Point3& operator+=(const S_00eaee50_Point3& p)
+    NiPoint3& operator+=(const NiPoint3& p)
     {
         x += p.x;
         y += p.y;
@@ -68,10 +68,10 @@ struct S_00eaee50_Point3
     }
 };
 
-struct S_00eaee50_Line
+struct NiCapsule
 {
-    S_00eaee50_Point3 m_kStartPoint;
-    S_00eaee50_Point3 m_kLightVector;
+    NiPoint3 m_kSegment;
+    NiPoint3 m_kSegment_m_kDirection;
 };
 
 struct S_00eaee50_Shape
@@ -85,10 +85,10 @@ struct S_00eaee50_Shape
     int unk18;
     int unk1C;
     int field20;
-    S_00eaee50_Line m_kLine;
+    NiCapsule m_kLine;
 };
 
-float NiSqrDistance_Compute_NiSegment(const S_00eaee50_Line& a, const S_00eaee50_Line& b, float* pS, float* pT);
+float NiSqrDistance_Compute_NiSegment(const NiCapsule& a, const NiCapsule& b, float* pS, float* pT);
 
 struct S_00eaee50
 {
@@ -113,20 +113,20 @@ struct S_00eaee50
     float m_fParamA;
     float m_fParamB;
 
-    float NiCapsuleCapsuleIntersector_Pseudodistance(const S_00eaee50_Point3& kOffsetA, const S_00eaee50_Point3& kOffsetB, float fTime);
+    float NiCapsuleCapsuleIntersector_Pseudodistance(const NiPoint3& kOffsetA, const NiPoint3& kOffsetB, float fTime);
 };
 
-float S_00eaee50::NiCapsuleCapsuleIntersector_Pseudodistance(const S_00eaee50_Point3& kOffsetA, const S_00eaee50_Point3& kOffsetB, float fTime)
+float S_00eaee50::NiCapsuleCapsuleIntersector_Pseudodistance(const NiPoint3& kOffsetA, const NiPoint3& kOffsetB, float fTime)
 
 {
 
-    S_00eaee50_Line kA = m_pkShapeA->m_kLine;
+    NiCapsule kA = m_pkShapeA->m_kLine;
 
-    S_00eaee50_Line kB = m_pkShapeB->m_kLine;
+    NiCapsule kB = m_pkShapeB->m_kLine;
 
-    kA.m_kStartPoint += kOffsetA * fTime;
+    kA.m_kSegment += kOffsetA * fTime;
 
-    kB.m_kStartPoint += kOffsetB * fTime;
+    kB.m_kSegment += kOffsetB * fTime;
 
     return NiSqrDistance_Compute_NiSegment(kA, kB, &m_fParamA, &m_fParamB) * m_fScale - 1.0f;
 

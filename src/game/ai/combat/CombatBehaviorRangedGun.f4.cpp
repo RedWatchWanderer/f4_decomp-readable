@@ -2957,31 +2957,31 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunReloadBe
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunReloadBehindCover>::LoadGame
 
 class LocalBGSLoadGameBuffer;
-class LocalCombatBehaviorStack;
+class CombatBehaviorStack;
 
-class LocalCombatObject
+class CombatObject
 {
 public:
-    virtual ~LocalCombatObject();
+    virtual ~CombatObject();
     virtual void DeleteThis();
 
-    void IncRef() { _InterlockedIncrement(&refCount); }
+    void IncRef() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRef()
     {
-        long lDecremented = _InterlockedDecrement(&refCount);
+        long lDecremented = _InterlockedDecrement(&m_uiRefCount);
         if (lDecremented == 0)
             DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 // CombatBehaviorStack::CheckBuffer
-void CombatBehaviorStack_CheckBuffer(LocalCombatBehaviorStack* apStack, uint32_t auiSize);
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* apStack, uint32_t auiSize);
 // CombatBehaviorEventSink<CombatBehaviorGunReload,CombatAnimationEvent>::CombatBehaviorEventSink
 void CombatBehaviorEventSink_ctor_CombatBehaviorGunReload(void* apSink);
 // CombatObjectT<CombatObject,...>::Load
-LocalCombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LocalBGSLoadGameBuffer* apBuffer);
+CombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LocalBGSLoadGameBuffer* apBuffer);
 // BGSLoadGameBuffer::LoadDataEndian
 void BGSLoadGameBuffer_LoadDataEndian(LocalBGSLoadGameBuffer* apBuffer, void* apData, uint32_t auiSize, uint32_t auiElementSize);
 
@@ -2990,9 +2990,9 @@ class CombatObjectPointer
 public:
     CombatObjectPointer() : pObject(0) {}
 
-    CombatObjectPointer& operator=(LocalCombatObject* apObject)
+    CombatObjectPointer& operator=(CombatObject* apObject)
     {
-        LocalCombatObject* old = pObject;
+        CombatObject* old = pObject;
         if (old != apObject)
         {
             if (apObject)
@@ -3004,7 +3004,7 @@ public:
         return *this;
     }
 
-    LocalCombatObject* pObject;
+    CombatObject* pObject;
 };
 
 
@@ -3037,7 +3037,7 @@ public:
     uint32_t unk1c;
 };
 
-class LocalCombatBehaviorStack
+class CombatBehaviorStack
 {
 public:
     char* Allocate(uint32_t auiSize)
@@ -3050,14 +3050,14 @@ public:
     }
 
     char* pBuffer;
-    uint32_t uiCapacity;
+    uint32_t uiBufferSize;
     uint32_t uiSize;
 };
 
 class CombatBehaviorThread
 {
 public:
-    LocalCombatBehaviorStack kStack;
+    CombatBehaviorStack kStack;
     uint8_t unk10[0x110];
     uint32_t uiCurrent;
 };

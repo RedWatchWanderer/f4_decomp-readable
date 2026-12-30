@@ -1003,15 +1003,15 @@ extern SettingT<INISettingCollection> bAccumulateInstantDamage;
 extern SettingT<INISettingCollection> uInstantRadiationDisplayDurationMS;
 extern uint64_t appTimer_uiLastTime;
 
-struct RadiationDisplayTimer {
-    uint64_t start;
-    uint64_t expiry;
-    bool active;
+struct CountdownTimer {
+    uint64_t StartTime;
+    uint64_t EndTime;
+    bool IsActive;
 
     void Start(uint32_t duration) {
-        start = appTimer_uiLastTime;
-        expiry = appTimer_uiLastTime + duration;
-        active = true;
+        StartTime = appTimer_uiLastTime;
+        EndTime = appTimer_uiLastTime + duration;
+        IsActive = true;
     }
 };
 
@@ -1021,8 +1021,8 @@ class HUDRadiationModel {
     void* modelStorage[0xf8 / sizeof(void*)];
     BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128> > activeEffects;
     BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128> > ingestionEffects;
-    RadiationDisplayTimer otherTimers[2];
-    RadiationDisplayTimer ingestionTimer;
+    CountdownTimer otherTimers[2];
+    CountdownTimer ingestionTimer;
     uint32_t soundState;
     uint32_t displayState;
     uint32_t pendingState;

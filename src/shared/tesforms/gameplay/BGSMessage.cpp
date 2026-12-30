@@ -230,27 +230,27 @@ public:
     uint64_t unk08[3];
 };
 
-class MessageFullName
+class TESFullName
 {
 public:
     virtual void Unk00();
-    uint64_t name;
+    uint64_t strFullName;
 };
 
-class MessageDescription
+class TESDescription
 {
 public:
     virtual void Unk00();
     uint64_t unk08[2];
 };
 
-struct MessageButton
+struct MESSAGEBOX_BUTTON
 {
-    uint64_t text;               // +0x00
-    uint64_t conditions;         // +0x08
+    uint64_t Text;               // +0x00
+    uint64_t Conditions;         // +0x08
 };
 
-class BGSMessage : public MessageFormPart, public MessageFullName, public MessageDescription
+class BGSMessage : public MessageFormPart, public TESFullName, public TESDescription
 {
 public:
     bool Load(TESFile* file);
@@ -269,18 +269,18 @@ void    TESForm_SetInitialized(BGSMessage* form, uint32_t value);
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
 bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
-void    TESDescription_LoadDescriptionData(MessageDescription* description, TESFile* file);
+void    TESDescription_LoadDescriptionData(TESDescription* description, TESFile* file);
 void    TESForm_LoadVMData(BGSMessage* form, TESFile* file);
 void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
 void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void    BGSLocalizedString_LoadChunk(void* text, TESFile* file);
-void    TESFullName_LoadFullNameChunk(MessageFullName* fullName, TESFile* file);
+void    TESFullName_LoadFullNameChunk(TESFullName* fullName, TESFile* file);
 void    TESCondition_Load(uint64_t* conditions, TESFile* file);
 void    BSFixedStringCS_operator_shl(uint64_t* text, const char* value);
 void    MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void    BGSLocalizedString_ctor(void* text);
 void    TESCondition_ctor(uint64_t* conditions);
-void    BGSMessage_AddButton(BGSMessage* form, MessageButton* button);
+void    BGSMessage_AddButton(BGSMessage* form, MESSAGEBOX_BUTTON* button);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    TESForm_LoadSoundTagComponent(BGSMessage* form, TESFile* file);
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -290,7 +290,7 @@ bool BGSMessage::Load(TESFile* file)
 {
     TESForm_LoadForm(this, file);
     TESForm_SetInitialized(this, 0);
-    MessageButton* button = 0;
+    MESSAGEBOX_BUTTON* button = 0;
     int32_t chunk = TESFile_GetTESChunk(file);
     while (chunk) {
         {
@@ -315,7 +315,7 @@ bool BGSMessage::Load(TESFile* file)
                 break;
             case 'ADTC':
                 if (button)
-                    TESCondition_Load(&button->conditions, file);
+                    TESCondition_Load(&button->Conditions, file);
                 break;
             case 'DNBO':
                 LoadBounds(file);
@@ -361,10 +361,10 @@ bool BGSMessage::Load(TESFile* file)
                     ContextSave context(0x57);
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MessageButton* created = (MessageButton*)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+                    MESSAGEBOX_BUTTON* created = (MESSAGEBOX_BUTTON*)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
                     if (created) {
-                        BGSLocalizedString_ctor(&created->text);
-                        TESCondition_ctor(&created->conditions);
+                        BGSLocalizedString_ctor(&created->Text);
+                        TESCondition_ctor(&created->Conditions);
                     } else {
                         created = 0;
                     }
@@ -401,8 +401,8 @@ namespace ns_BGSMessage_InitItemImpl {
 // src: checked FO4 form resolution reference. BGSMenuIcon/TESQuest bindings recovered from target RTTI; embedded list and component offsets independently reconstructed.
 class TESForm{public:virtual ~TESForm();unsigned field8,fieldc,flags,field14;void* GetFile(int);void SetInitialized(bool);bool IsDeleted()const{return (flags>>3)&1;}};class TESQuest:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);void TESForm_AddCompileIndex(unsigned&,void*);
 struct Part{void* value;void TESCondition_InitItem(TESForm*);};struct Element{void* field0;Part component;};struct Node{Element* value;Node* next;};
-struct Object:TESForm{void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;BGSMenuIcon* icon;TESQuest* quest;Node list;void BGSMessage_InitItemImpl();};
-void Object::BGSMessage_InitItemImpl(){if(IsDeleted())return;unsigned id=(unsigned)(size_t)icon;if(id){TESForm_AddCompileIndex(id,GetFile(-1));icon=dynamic_cast<BGSMenuIcon*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)quest;if(id){TESForm_AddCompileIndex(id,GetFile(-1));quest=dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(id));}Node* n=&list;while(n){if(!n->next&&!n->value)break;Element* value=n->value;n=n->next;value->component.TESCondition_InitItem(this);}SetInitialized(true);}
+struct BGSMessage:TESForm{void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;BGSMenuIcon* icon;TESQuest* quest;Node list;void BGSMessage_InitItemImpl();};
+void BGSMessage::BGSMessage_InitItemImpl(){if(IsDeleted())return;unsigned id=(unsigned)(size_t)icon;if(id){TESForm_AddCompileIndex(id,GetFile(-1));icon=dynamic_cast<BGSMenuIcon*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)quest;if(id){TESForm_AddCompileIndex(id,GetFile(-1));quest=dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(id));}Node* n=&list;while(n){if(!n->next&&!n->value)break;Element* value=n->value;n=n->next;value->component.TESCondition_InitItem(this);}SetInitialized(true);}
 }   // namespace ns_BGSMessage_InitItemImpl
 
 // @f4 0x1404b5410
@@ -494,25 +494,25 @@ extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BGSMessage {
     uint8_t unk00[0x58];
-    void* unk58;
-    void* unk60;
+    void* ButtonList_m_item;
+    void* ButtonList_m_pkNext;
 };
 
-extern "C" void BGSMessage_ClearButtonList(Cls* self)
+extern "C" void BGSMessage_ClearButtonList(BGSMessage* self)
 {
     for (;;) {
-        void* rbx = self->unk60;
-        if (rbx == nullptr && self->unk58 == nullptr) {
+        void* rbx = self->ButtonList_m_pkNext;
+        if (rbx == nullptr && self->ButtonList_m_item == nullptr) {
             break;
         }
-        void* rsi = self->unk58;
+        void* rsi = self->ButtonList_m_item;
         if (rbx != nullptr) {
             void* rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8);
-            self->unk60 = rax;
+            self->ButtonList_m_pkNext = rax;
             void* rax2 = *reinterpret_cast<void**>(rbx);
-            self->unk58 = rax2;
+            self->ButtonList_m_item = rax2;
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) = nullptr;
             BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(rbx, nullptr, nullptr);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -520,7 +520,7 @@ extern "C" void BGSMessage_ClearButtonList(Cls* self)
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
         } else {
-            self->unk58 = nullptr;
+            self->ButtonList_m_item = nullptr;
         }
         if (rsi != nullptr) {
             TESCondition_dtor(reinterpret_cast<uint8_t*>(rsi) + 8);
@@ -538,7 +538,7 @@ extern "C" void BGSMessage_ClearButtonList(Cls* self)
 namespace ns_BGSMessage_AddButton {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct List{void* item;List* next;List(void* value):item(value),next(0){}static void* operator new(size_t size) throw(){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.Allocate(size,0,false);}};
-struct Owner{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;List head;void BGSMessage_AddButton(void*);};void Owner::BGSMessage_AddButton(void* item){if(!item)return;List* node=&head;while(node->next)node=node->next;if(node->item)node->next=new List(item);else node->item=item;}
+struct BGSMessage{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;List head;void BGSMessage_AddButton(void*);};void BGSMessage::BGSMessage_AddButton(void* item){if(!item)return;List* node=&head;while(node->next)node=node->next;if(node->item)node->next=new List(item);else node->item=item;}
 }   // namespace ns_BGSMessage_AddButton
 
 // @f4 0x1404b5670
@@ -906,21 +906,21 @@ ConcreteFormFactory<BGSMessage, 108>::ConcreteFormFactory(const char* name)
 namespace ns_MESSAGEBOX_BUTTON_ctor {
 // MESSAGEBOX_BUTTON_ctor: runs BGSLocalizedString_ctor on itself and TESCondition_ctor on its part at +0x08; returns itself.
 // src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
+struct TESCondition {
+    uint64_t pHead;  // 00
 
     void TESCondition_ctor();
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Part part;  // 08
+struct MESSAGEBOX_BUTTON {
+    uint64_t Text;  // 00
+    TESCondition part;  // 08
 
     void BGSLocalizedString_ctor();
-    Object* MESSAGEBOX_BUTTON_ctor();
+    MESSAGEBOX_BUTTON* MESSAGEBOX_BUTTON_ctor();
 };
 
-Object* Object::MESSAGEBOX_BUTTON_ctor()
+MESSAGEBOX_BUTTON* MESSAGEBOX_BUTTON::MESSAGEBOX_BUTTON_ctor()
 {
     BGSLocalizedString_ctor();
     part.TESCondition_ctor();
@@ -988,7 +988,7 @@ void BSFixedStringCS_dtor(FixedString* string);
 void TESCondition_dtor(void* member);
 
 // A named entry: the name, then its data.
-struct NamedEntry {
+struct MESSAGEBOX_BUTTON {
     FixedString name;  // 00
     char data[8];               // 08
 
@@ -996,7 +996,7 @@ struct NamedEntry {
 };
 
 // Destructor: destroy the data, then the name.
-void NamedEntry::MESSAGEBOX_BUTTON_dtor()
+void MESSAGEBOX_BUTTON::MESSAGEBOX_BUTTON_dtor()
 {
     TESCondition_dtor(data);
     BSFixedStringCS_dtor(&name);
@@ -1404,22 +1404,22 @@ size_t BSStringT<char, -1, DynamicMemoryManagementPol>::QByteLengthWithNull() co
 
 // @f4 0x1404b6630
 namespace ns_BGSMessage_QOwnerQuest {
-struct UnkObject {
+struct BGSMessage {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
+    uint64_t pIcon;
+    void* pOwnerQuest;
 };
 
-void* BGSMessage_QOwnerQuest(UnkObject* self) {
-    return self->unk50;
+void* BGSMessage_QOwnerQuest(BGSMessage* self) {
+    return self->pOwnerQuest;
 }
 }   // namespace ns_BGSMessage_QOwnerQuest
 

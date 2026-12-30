@@ -434,32 +434,32 @@ namespace ns_GridCellArray_ForEachAttachedCell_lambda_0ac9e295 {
 // before it are passed over). Returns the last answer, 1 when the grid is empty. The grid, its occupants and the
 // visitor are private stand-ins in own words.
 
-struct Occupant
+struct TESObjectCELL
 {
     uint8_t unknown000[0x44];
-    uint8_t kind;
+    uint8_t cCellState;
 };
 
-struct Grid
+struct GridCellArray
 {
     uint8_t unknown000[0x10];
-    uint32_t dimension;
+    uint32_t iDimension;
 };
 
 class Visitor;
 
-Occupant** GridCellArray_Get(Grid* grid, uint32_t column, uint32_t row);
-uint32_t BSDynamicNavmesh_lambda_0ac9e295_operator_call(Visitor* visitor, Occupant* occupant);
+TESObjectCELL** GridCellArray_Get(GridCellArray* grid, uint32_t column, uint32_t row);
+uint32_t BSDynamicNavmesh_lambda_0ac9e295_operator_call(Visitor* visitor, TESObjectCELL* occupant);
 
-uint32_t GridCellArray_ForEachAttachedCell_lambda_0ac9e295(Grid* grid, Visitor* visitor, Occupant* start)
+uint32_t GridCellArray_ForEachAttachedCell_lambda_0ac9e295(GridCellArray* grid, Visitor* visitor, TESObjectCELL* start)
 {
     uint32_t result = 1;
-    for (uint32_t column = 0; column < grid->dimension && result == 1; ++column)
+    for (uint32_t column = 0; column < grid->iDimension && result == 1; ++column)
     {
-        for (uint32_t row = 0; row < grid->dimension && result == 1; ++row)
+        for (uint32_t row = 0; row < grid->iDimension && result == 1; ++row)
         {
-            Occupant* occupant = *GridCellArray_Get(grid, column, row);
-            if (occupant && occupant->kind == 8)
+            TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
+            if (occupant && occupant->cCellState == 8)
             {
                 if (start)
                 {
@@ -501,7 +501,7 @@ class LocalGridCellArray;
 BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_lambda_0ac9e295(LocalGridCellArray* apGrid, const LoadedCellLambda& arFunc);   // GridCellArray::ForEachAttachedCell
 BSContainer::ForEachResult BSDynamicNavmesh_lambda_0ac9e295_operator_call(const LoadedCellLambda& arFunc, TESObjectCELL* apCell);   // lambda operator()
 
-class LocalTES
+class TES
 {
 public:
     BSContainer::ForEachResult TES_ForEachLoadedCell_lambda_0ac9e295(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const;
@@ -512,11 +512,11 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern LocalTES* tes_2;
-TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);   // TES::GetSkyCell
+extern TES* tes_2;
+TESObjectCELL* TES_GetSkyCell(const TES* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
-BSContainer::ForEachResult LocalTES::TES_ForEachLoadedCell_lambda_0ac9e295(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
+BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_0ac9e295(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
     TESObjectCELL* cell = tes_2->pInteriorCell;
@@ -1256,7 +1256,7 @@ Collection* Collection::DynamicNavmesh_BuildTask_ctor()
 namespace ns_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_ctor_BSDynamicNavmesh {
 extern "C" void BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_ctor_BSDynamicNavmesh(void* dst, void* src);
 
-struct Cls {
+struct NavmeshReplacementRecord {
     void* ptr00;
     void* ptr08;
     void* ptr10;
@@ -1268,7 +1268,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" Cls* DynamicNavmesh_BuildThread_NavmeshReplacementRecord_ctor(Cls* self, Cls* src)
+extern "C" NavmeshReplacementRecord* DynamicNavmesh_BuildThread_NavmeshReplacementRecord_ctor(NavmeshReplacementRecord* self, NavmeshReplacementRecord* src)
 {
     self->ptr00 = src->ptr00;
     self->ptr08 = src->ptr08;
@@ -1370,7 +1370,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     PointerArray* BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_ctor_BSDynamicNavmesh(const PointerArray& other);
 };
 
-struct Entry {
+struct OperationRecord {
     uint32_t unk00;
     uint8_t unk04;
     NiTransform transform;
@@ -1383,11 +1383,11 @@ struct Entry {
     PointerArray unk90;
     PointerArray unkA8;
 
-    Entry* DynamicNavmesh_OperationRecord_ctor(const Entry& other);
+    OperationRecord* DynamicNavmesh_OperationRecord_ctor(const OperationRecord& other);
 };
 
 // Copies every member of other into this entry, taking a reference on the counted object.
-Entry* Entry::DynamicNavmesh_OperationRecord_ctor(const Entry& other)
+OperationRecord* OperationRecord::DynamicNavmesh_OperationRecord_ctor(const OperationRecord& other)
 {
     unk00 = other.unk00;
     unk04 = other.unk04;
@@ -1864,29 +1864,29 @@ void ScatterTable::BSTScatterTableBase_dtor_ushort_BSTScatterTableDefaultKVStora
 // @f4 0x1424e3c50
 namespace ns_BSTSmartPointer_dtor_DynamicNavmesh {
 struct MemoryManager;
-struct PathingData
+struct BuildTask
 {
-    long references;
+    long uiRefCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void DynamicNavmesh_BuildTask_dtor(PathingData* data);
+void DynamicNavmesh_BuildTask_dtor(BuildTask* data);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* buffer, bool aligned);
 
 struct PathingDataReference
 {
-    PathingData* data;
+    BuildTask* data;
 
     void BSTSmartPointer_dtor_DynamicNavmesh();
 };
 
 void PathingDataReference::BSTSmartPointer_dtor_DynamicNavmesh()
 {
-    PathingData* held = data;
-    if (held && !_InterlockedDecrement(&held->references))
+    BuildTask* held = data;
+    if (held && !_InterlockedDecrement(&held->uiRefCount))
     {
         DynamicNavmesh_BuildTask_dtor(held);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1940,7 +1940,7 @@ struct ItemArray
     }
 };
 
-struct ArrayOwner
+struct BuildTask
 {
     const void* const* vtable;
     ItemArray items;
@@ -1951,7 +1951,7 @@ struct ArrayOwner
 };
 
 // Tears the three arrays down in reverse order.
-void ArrayOwner::DynamicNavmesh_BuildTask_dtor()
+void BuildTask::DynamicNavmesh_BuildTask_dtor()
 {
     third.Destroy();
     second.Destroy();
@@ -1961,48 +1961,48 @@ void ArrayOwner::DynamicNavmesh_BuildTask_dtor()
 
 // @f4 0x1424e3d60
 namespace ns_DynamicNavmesh_BuildThread_dtor {
-struct Object;
-struct Type1_a8;
+struct BuildThread;
+struct BuildTask;
 
 struct Member68_Object
 {
 	char data[0x18];
 };
 
-struct Object
+struct BuildThread
 {
 	char pad00[0x50];
 	BSTArrayHeapAllocator k50;
-	unsigned int u60;
+	unsigned int CurrentNavmeshReplacementsA_iSize;
 	char pad64[0x4];
-	Member68_Object k68;
+	Member68_Object InjectedNavmeshesA;
 	BSTArrayHeapAllocator k80;
-	unsigned int u90;
+	unsigned int PreviousInjectedNavmeshesA_iSize;
 	char pad94[0x4];
-	unsigned __int64 u98;
-	unsigned __int64 ua0;
-	Type1_a8* pa8;
+	unsigned __int64 HasWork;
+	unsigned __int64 WorkComplete;
+	BuildTask* spBuildTask;
 };
 
-struct Type1_a8
+struct BuildTask
 {
 	volatile long u0;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-void DynamicNavmesh_BuildTask_dtor(Type1_a8*);
+void DynamicNavmesh_BuildTask_dtor(BuildTask*);
 void MemoryManager_UpdateInitState(void*, void*);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 void BSTArray_dtor_InjectedNavmeshRecord(void*);
 void BSTArray_DestructItems_BuildThread(void*, unsigned int, unsigned int);
-void BSThread_dtor(Object*);
+void BSThread_dtor(BuildThread*);
 
-void DynamicNavmesh_BuildThread_dtor(Object* apThis)
+void DynamicNavmesh_BuildThread_dtor(BuildThread* apThis)
 {
-	Type1_a8* pa82 = apThis->pa8;
+	BuildTask* pa82 = apThis->spBuildTask;
 	if (pa82)
 	{
 	if (!_InterlockedDecrement(&pa82->u0))
@@ -2015,23 +2015,23 @@ void DynamicNavmesh_BuildThread_dtor(Object* apThis)
 	MemoryManager_Instance_cbuffer.Deallocate(pa82, false);
 	}
 	}
-	CloseHandle((void*)apThis->ua0);
-	CloseHandle((void*)apThis->u98);
+	CloseHandle((void*)apThis->WorkComplete);
+	CloseHandle((void*)apThis->HasWork);
 	if (apThis->k80.data)
 	{
 	apThis->k80.Deallocate();
-	apThis->u90 = 0;
+	apThis->PreviousInjectedNavmeshesA_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u90);
+	BSTArrayBase_dtor(&apThis->PreviousInjectedNavmeshesA_iSize);
 	BSTArrayHeapAllocator_dtor(&apThis->k80);
-	BSTArray_dtor_InjectedNavmeshRecord(&apThis->k68);
+	BSTArray_dtor_InjectedNavmeshRecord(&apThis->InjectedNavmeshesA);
 	if (apThis->k50.data)
 	{
-	BSTArray_DestructItems_BuildThread(&apThis->k50, 0, apThis->u60);
+	BSTArray_DestructItems_BuildThread(&apThis->k50, 0, apThis->CurrentNavmeshReplacementsA_iSize);
 	apThis->k50.Deallocate();
-	apThis->u60 = 0;
+	apThis->CurrentNavmeshReplacementsA_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u60);
+	BSTArrayBase_dtor(&apThis->CurrentNavmeshReplacementsA_iSize);
 	BSTArrayHeapAllocator_dtor(&apThis->k50);
 	BSThread_dtor(apThis);
 }
@@ -2039,34 +2039,34 @@ void DynamicNavmesh_BuildThread_dtor(Object* apThis)
 
 // @f4 0x1424e3e60
 namespace ns_DynamicNavmesh_BuildThread_InjectedNavmeshRecord_dtor {
-struct Cls_18 {
+struct NavMesh {
     void* vtable;
     uint8_t unk08[0x28];
     volatile long refCount;
 };
 
-struct Cls_08 {
+struct BSPathingCell {
     void* vtable;
     volatile long refCount;
 };
 
-struct Cls {
+struct InjectedNavmeshRecord {
     uint8_t unk00[0x8];
-    Cls_08* ptr08;
+    BSPathingCell* spParentCell;
     uint8_t unk10[0x8];
-    Cls_18* ptr18;
+    NavMesh* spNavmesh;
 };
 
-extern "C" void DynamicNavmesh_BuildThread_InjectedNavmeshRecord_dtor(Cls* self)
+extern "C" void DynamicNavmesh_BuildThread_InjectedNavmeshRecord_dtor(InjectedNavmeshRecord* self)
 {
-    Cls_18* p18 = self->ptr18;
+    NavMesh* p18 = self->spNavmesh;
     if (p18 != nullptr) {
         if (_InterlockedDecrement(&p18->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(p18);
             reinterpret_cast<void(*)(void*, int)>(vt[0])(p18, 1);
         }
     }
-    Cls_08* p08 = self->ptr08;
+    BSPathingCell* p08 = self->spParentCell;
     if (p08 != nullptr) {
         if (_InterlockedDecrement(&p08->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(p08);
@@ -2080,29 +2080,29 @@ extern "C" void DynamicNavmesh_BuildThread_InjectedNavmeshRecord_dtor(Cls* self)
 namespace ns_DynamicNavmesh_BuildThread_NavmeshReplacementRecord_dtor {
 extern "C" void BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(void* self);
 
-struct RefCounted {
+struct NavMesh {
     virtual void FUN_0000(int flags);
     uint8_t unk08[0x28];
     volatile long refCount;
 };
 
-struct Cls {
+struct NavmeshReplacementRecord {
     uint8_t unk00[0x8];
-    RefCounted* ptr08;
-    RefCounted* ptr10;
+    NavMesh* spNewNavmesh;
+    NavMesh* spOriginalNavmesh;
     uint8_t unk18[0x8];
 };
 
-extern "C" void DynamicNavmesh_BuildThread_NavmeshReplacementRecord_dtor(Cls* self)
+extern "C" void DynamicNavmesh_BuildThread_NavmeshReplacementRecord_dtor(NavmeshReplacementRecord* self)
 {
     BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(self) + 0x18);
-    RefCounted* p10 = self->ptr10;
+    NavMesh* p10 = self->spOriginalNavmesh;
     if (p10 != nullptr) {
         if (_InterlockedDecrement(&p10->refCount) == 0) {
             p10->FUN_0000(1);
         }
     }
-    RefCounted* p08 = self->ptr08;
+    NavMesh* p08 = self->spNewNavmesh;
     if (p08 != nullptr) {
         if (_InterlockedDecrement(&p08->refCount) == 0) {
             p08->FUN_0000(1);
@@ -2115,25 +2115,25 @@ extern "C" void DynamicNavmesh_BuildThread_NavmeshReplacementRecord_dtor(Cls* se
 namespace ns_DynamicNavmesh_OperationRecord_dtor {
 extern "C" void BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(void* self);
 
-struct RefCounted {
+struct NavMesh {
     virtual void Release(uint32_t flags);
     uint32_t unk08[10];
     volatile long refCount;
 };
 
-struct Object {
+struct OperationRecord {
     uint64_t unk00[14];
-    RefCounted* unk70;
+    NavMesh* spNavmeshToInject;
     uint64_t unk78[3];
     uint64_t unk90[3];
     uint64_t unkA8[3];
 };
 
-extern "C" void DynamicNavmesh_OperationRecord_dtor(Object* self)
+extern "C" void DynamicNavmesh_OperationRecord_dtor(OperationRecord* self)
 {
     BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(&self->unkA8);
     BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(&self->unk90);
-    RefCounted* obj = self->unk70;
+    NavMesh* obj = self->spNavmeshToInject;
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             obj->Release(1);

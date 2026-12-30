@@ -285,20 +285,20 @@ struct Object {
     uint32_t unk30;
 };
 
-struct Listener {
+struct AnimationFileListener {
     const void* const* dispatch;
     Secondary base;
     Object entries[3];
 };
 
-static inline Listener* owner(Secondary* base)
+static inline AnimationFileListener* owner(Secondary* base)
 {
-    return base ? reinterpret_cast<Listener*>(reinterpret_cast<char*>(base) - 8) : 0;
+    return base ? reinterpret_cast<AnimationFileListener*>(reinterpret_cast<char*>(base) - 8) : 0;
 }
 
 void BSResource_RegisterArchive2RegisteredEvent(void* listener);
 
-Listener* AnimationFileListener_ctor(Listener* listener)
+AnimationFileListener* AnimationFileListener_ctor(AnimationFileListener* listener)
 {
     uint32_t zero = 0;
     BSTSingletonSDMBase_pinstanceS_AnimationFileListener = owner(&listener->base);
@@ -407,7 +407,7 @@ void LocalBlockQueue::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_
 
 // @f4 0x1414af1e0
 namespace ns_AnimationFileListener_dtor {
-struct Object;
+struct AnimationFileListener;
 
 struct Member10_Object
 {
@@ -424,13 +424,13 @@ struct Member80_Object
 	char data[0x8];
 };
 
-struct Object
+struct AnimationFileListener
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10_Object k10;
-	Member48_Object k48;
-	Member80_Object k80;
+	Member10_Object AnimationOffsetSubgraphsWithFileA;
+	Member48_Object SpeedInfoSubgraphsWithFileA;
+	Member80_Object StanceSubgraphsWithFileA;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
@@ -439,13 +439,13 @@ extern void* BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable[];
 void BSResource_RegisterArchive2RegisteredEvent();
 void BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(void*);
 
-void AnimationFileListener_dtor(Object* apThis)
+void AnimationFileListener_dtor(AnimationFileListener* apThis)
 {
 	apThis->pVtable = AnimationFileListener_vftable;
 	BSResource_RegisterArchive2RegisteredEvent();
-	BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(&apThis->k80);
-	BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(&apThis->k48);
-	BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(&apThis->k10);
+	BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(&apThis->StanceSubgraphsWithFileA);
+	BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(&apThis->SpeedInfoSubgraphsWithFileA);
+	BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(&apThis->AnimationOffsetSubgraphsWithFileA);
 	apThis->pVtable = BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable;
 	BSTSingletonSDMBase_pinstanceS_AnimationFileListener = 0;
 }
@@ -453,9 +453,9 @@ void AnimationFileListener_dtor(Object* apThis)
 
 // @f4 0x1414af2a0
 namespace ns_AnimationFileListener_scalar_deleting_dtor {
-struct Object;
+struct AnimationFileListener;
 
-struct Object
+struct AnimationFileListener
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -474,9 +474,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 void* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* BSResource_RegisterArchive2RegisteredEvent(Object*, int);
+void* BSResource_RegisterArchive2RegisteredEvent(AnimationFileListener*, int);
 
-void* AnimationFileListener_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* AnimationFileListener_scalar_deleting_dtor(AnimationFileListener* apArg1, int apArg2)
 {
     apArg1->m0 = AnimationFileListener_vftable;
     BSResource_RegisterArchive2RegisteredEvent(apArg1, apArg2);

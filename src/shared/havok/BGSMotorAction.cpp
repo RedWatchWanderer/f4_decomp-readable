@@ -149,33 +149,33 @@ namespace ns_BGSMotorAction_Remove {
 struct LockHolder;
 struct Record;
 struct Handle;
-struct Owner;
-struct DataList
+struct TESObjectREFR;
+struct BaseExtraList
 {
-    void* head;
+    void* pHead;
 };
 
-struct LockedObject
+struct ExtraDataList
 {
     void* vtable;
-    DataList list;
-    void* unknown10;
-    void* unknown18;
+    BaseExtraList ExtraData;
+    void* ExtraData_ppTail;
+    void* ExtraData_pFlags;
     uint8_t lock[0x20];
 };
 
-struct Owner
+struct TESObjectREFR
 {
     uint8_t unknown00[0x100];
-    LockedObject* target;
+    ExtraDataList* spExtraList;
 };
 
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
-Record* BaseExtraList_GetExtraData(DataList* list, uint8_t type);
+Record* BaseExtraList_GetExtraData(BaseExtraList* list, uint8_t type);
 Handle* ExtraInitActions_Find(Record* record, uint32_t flags);
-int32_t BGSMotorAction_FanMotor_Remove(Handle* handle, Owner* owner);
-void ExtraInitActions_RemoveAction(Owner* owner, Handle* handle);
+int32_t BGSMotorAction_FanMotor_Remove(Handle* handle, TESObjectREFR* owner);
+void ExtraInitActions_RemoveAction(TESObjectREFR* owner, Handle* handle);
 
 // Holds a lock for the length of a lookup; releases it only when it exists.
 struct LockScope
@@ -196,12 +196,12 @@ struct LockScope
     }
 };
 
-int32_t BGSMotorAction_Remove(Owner* owner)
+int32_t BGSMotorAction_Remove(TESObjectREFR* owner)
 {
-    LockedObject* target = owner->target;
+    ExtraDataList* target = owner->spExtraList;
     LockScope scope;
     scope.Enter(target->lock);
-    Record* record = BaseExtraList_GetExtraData(&target->list, 0x16);
+    Record* record = BaseExtraList_GetExtraData(&target->ExtraData, 0x16);
     scope.Leave();
     if (record)
     {
@@ -295,7 +295,7 @@ void*                BaseExtraList_GetExtraData(void* table, uint8_t type) throw
 ValueNode* ExtraInitActions_Find(void* object, uint32_t index) throw();
 
 // src: reasoned
-struct Data
+struct ExtraDataList
 {
     uint64_t unk00;
     uint8_t  table[0x18]; // 0x08
@@ -303,18 +303,18 @@ struct Data
 };
 
 // src: reasoned
-struct Owner
+struct TESObjectREFR
 {
     bool BGSMotorAction_SetVelForce(const __m128* value);
 
     uint8_t         unk000[0x100];
-    Data* data; // 0x100
+    ExtraDataList* spExtraList; // 0x100
 };
 
 // Sets the value on the type-0x16 entry's first node (and its linked copy); false when there is none.
-bool Owner::BGSMotorAction_SetVelForce(const __m128* value)
+bool TESObjectREFR::BGSMotorAction_SetVelForce(const __m128* value)
 {
-    Data* d = data;
+    ExtraDataList* d = spExtraList;
     void* object;
     {
         ReadLocker locker(d->lock);
@@ -1037,10 +1037,10 @@ extern "C" char hkBaseObject_vftable[];
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* (*__imp_TlsGetValue)(uint32_t index);
 
-struct Self { void* vtbl; char pad[2]; uint16_t idx; };
-struct I { virtual void f1() = 0; virtual void f2() = 0; virtual void f3(Self*, uint32_t) = 0; };
+struct Action { void* vtbl; char pad[2]; uint16_t idx; };
+struct I { virtual void f1() = 0; virtual void f2() = 0; virtual void f3(Action*, uint32_t) = 0; };
 
-Self* BGSMotorAction_Action_scalar_deleting_dtor(Self* self, uint32_t flag)
+Action* BGSMotorAction_Action_scalar_deleting_dtor(Action* self, uint32_t flag)
 {
     self->vtbl = hkBaseObject_vftable;
     if (flag & 1) {
@@ -1625,19 +1625,19 @@ private:
     ReadAccessGuard& operator=(const ReadAccessGuard&);
 };
 
-struct LocalHknpWorld {
+struct hknpWorld {
     char pad000[0x20];
-    hknpBody* bodies;
+    hknpBody* m_bodyManager_m_bodies_m_data;
     char pad028[0x690 - 0x28];
     mutable hknpThreadSafetyCheck safetyCheck;
 
     const hknpBody& hknpWorld_getBodyUnchecked(hknpBodyId bodyId) const;
 };
 
-const hknpBody& LocalHknpWorld::hknpWorld_getBodyUnchecked(hknpBodyId bodyId) const
+const hknpBody& hknpWorld::hknpWorld_getBodyUnchecked(hknpBodyId bodyId) const
 {
     ReadAccessGuard guard(safetyCheck);
-    return bodies[bodyId.value];
+    return m_bodyManager_m_bodies_m_data[bodyId.value];
 }
 }   // namespace ns_hknpWorld_getBodyUnchecked
 

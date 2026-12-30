@@ -13,29 +13,29 @@
 namespace ns_NiIntegersExtraData_CopyMembers {
 void* NiMalloc_uint64(size_t size);
 
-struct IndexedData {
-    void NiIntegersExtraData_CopyMembers(IndexedData* copy);
+struct NiIntegersExtraData {
+    void NiIntegersExtraData_CopyMembers(NiIntegersExtraData* copy);
 
     uint8_t unk00[0x18];
-    uint32_t count;
+    uint32_t m_uiSize;
     uint32_t unk1c;
-    uint32_t* indices;
+    uint32_t* m_piValue;
 };
 
-void NiExtraData_CopyMembers(IndexedData* data, IndexedData* copy);
+void NiExtraData_CopyMembers(NiIntegersExtraData* data, NiIntegersExtraData* copy);
 
 // Copies the base part, then duplicates the index array into copy.
-void IndexedData::NiIntegersExtraData_CopyMembers(IndexedData* copy) {
+void NiIntegersExtraData::NiIntegersExtraData_CopyMembers(NiIntegersExtraData* copy) {
     NiExtraData_CopyMembers(this, copy);
-    if (indices && count) {
-        copy->count = count;
-        copy->indices = static_cast<uint32_t*>(NiMalloc_uint64(static_cast<size_t>(count) * sizeof(uint32_t)));
-        for (uint32_t i = 0; i < count; ++i) {
-            copy->indices[i] = indices[i];
+    if (m_piValue && m_uiSize) {
+        copy->m_uiSize = m_uiSize;
+        copy->m_piValue = static_cast<uint32_t*>(NiMalloc_uint64(static_cast<size_t>(m_uiSize) * sizeof(uint32_t)));
+        for (uint32_t i = 0; i < m_uiSize; ++i) {
+            copy->m_piValue[i] = m_piValue[i];
         }
     } else {
-        copy->indices = 0;
-        copy->count = 0;
+        copy->m_piValue = 0;
+        copy->m_uiSize = 0;
     }
 }
 }   // namespace ns_NiIntegersExtraData_CopyMembers
@@ -43,7 +43,7 @@ void IndexedData::NiIntegersExtraData_CopyMembers(IndexedData* copy) {
 // @f4 0x141bc4530
 namespace ns_NiIntegersExtraData_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -53,57 +53,57 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 void* NiMalloc_uint64(size_t size);  // NiMalloc (engine heap)
 
 // src: RTTI (.?AVNiIntegersExtraData@@); the array this function loads (count and data)
-struct NiIntegersExtraDataLoadView {
+struct NiIntegersExtraData {
     void* vtable;
     void* unk08;
-    void* unk10;
-    uint32_t count;  // 18
+    void* m_kName;
+    uint32_t m_uiSize;  // 18
     uint32_t unk1C;
-    int32_t* data;   // 20
+    int32_t* m_piValue;   // 20
 };
 
-void NiExtraData_LoadBinary(NiIntegersExtraDataLoadView* data, PairStream& stream);  // NiExtraData::LoadBinary
+void NiExtraData_LoadBinary(NiIntegersExtraData* data, NiStream& stream);  // NiExtraData::LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by NiIntegersExtraData) and RTTI. Loads the base part and
 // the element count, then allocates and reads the elements (no block for an empty array).
-void LoadBinary(NiIntegersExtraDataLoadView* data, PairStream& stream)
+void LoadBinary(NiIntegersExtraData* data, NiStream& stream)
 {
     NiExtraData_LoadBinary(data, stream);
-    PairLoadBinary(stream, data->count);
-    if (data->count) {
-        data->data = static_cast<int32_t*>(NiMalloc_uint64(data->count * sizeof(int32_t)));
-        PairBinaryStream* input = stream.input;
-        input->bytesDone += input->Read(data->data, data->count * sizeof(int32_t));
+    PairLoadBinary(stream, data->m_uiSize);
+    if (data->m_uiSize) {
+        data->m_piValue = static_cast<int32_t*>(NiMalloc_uint64(data->m_uiSize * sizeof(int32_t)));
+        NiBinaryStream* input = stream.m_pkIstr;
+        input->m_uiAbsoluteCurrentPos += input->Read(data->m_piValue, data->m_uiSize * sizeof(int32_t));
     } else {
-        data->data = 0;
+        data->m_piValue = 0;
     }
 }
 }   // namespace ns_NiIntegersExtraData_LoadBinary
@@ -129,7 +129,7 @@ void NiIntegersExtraData_RegisterStreamables(void)
 // @f4 0x141bc45f0
 namespace ns_NiIntegersExtraData_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -139,58 +139,58 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: modding community (NiStreamSaveBinary for an array, inlined: one Write of the whole block)
 template <class T>
-inline void PairSaveBinaryArray(PairStream& stream, const T* values, uint32_t count)
+inline void PairSaveBinaryArray(NiStream& stream, const T* values, uint32_t count)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(values, static_cast<uint32_t>(sizeof(T)) * count);
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(values, static_cast<uint32_t>(sizeof(T)) * count);
 }
 
 // src: RTTI (.?AVNiIntegersExtraData@@); the array this function saves (count and data)
-struct NiIntegersExtraDataArrayView {
+struct NiIntegersExtraData {
     void* vtable;
     void* unk08;
-    void* unk10;
-    uint32_t count;  // 18
+    void* m_kName;
+    uint32_t m_uiSize;  // 18
     uint32_t unk1C;
-    int32_t* data;   // 20
+    int32_t* m_piValue;   // 20
 };
 
-void NiExtraData_SaveBinary(NiIntegersExtraDataArrayView* data, PairStream& stream);  // NiExtraData::SaveBinary
+void NiExtraData_SaveBinary(NiIntegersExtraData* data, NiStream& stream);  // NiExtraData::SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiIntegersExtraData) and RTTI. Saves the base part, the
 // element count, then the elements in one block.
-void SaveBinary(NiIntegersExtraDataArrayView* data, PairStream& stream)
+void SaveBinary(NiIntegersExtraData* data, NiStream& stream)
 {
     NiExtraData_SaveBinary(data, stream);
-    PairSaveBinary(stream, data->count);
-    PairSaveBinaryArray(stream, data->data, data->count);
+    PairSaveBinary(stream, data->m_uiSize);
+    PairSaveBinaryArray(stream, data->m_piValue, data->m_uiSize);
 }
 }   // namespace ns_NiIntegersExtraData_SaveBinary
 
@@ -329,23 +329,23 @@ NiIntegersExtraData* NiIntegersExtraData_CreateObject()
 
 // @f4 0x141bc4790
 namespace ns_NiIntegersExtraData_ctor_uint {
-struct Object;
+struct NiIntegersExtraData;
 
-struct Object
+struct NiIntegersExtraData
 {
 	void** pVtable;
 	char pad08[0x18];
-	unsigned __int64 u20;
+	unsigned __int64 m_piValue;
 };
 
 extern void* NiIntegersExtraData_vftable[];
 void NiExtraData_ctor();
-void NiIntegersExtraData_SetArray(Object*, unsigned int, unsigned __int64);
+void NiIntegersExtraData_SetArray(NiIntegersExtraData*, unsigned int, unsigned __int64);
 
-Object* NiIntegersExtraData_ctor_uint(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+NiIntegersExtraData* NiIntegersExtraData_ctor_uint(NiIntegersExtraData* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
 	NiExtraData_ctor();
-	apThis->u20 = 0;
+	apThis->m_piValue = 0;
 	apThis->pVtable = NiIntegersExtraData_vftable;
 	NiIntegersExtraData_SetArray(apThis, (unsigned int)auiArg1, auiArg2);
 	return apThis;
@@ -357,27 +357,27 @@ namespace ns_NiIntegersExtraData_SetArray {
 void NiFree(void* ptr);
 void* NiMalloc_uint64(size_t bytes);
 
-struct TargetArray {
+struct NiIntegersExtraData {
     char reserved0[0x18];
-    uint32_t count;      // +0x18
+    uint32_t m_uiSize;      // +0x18
     char reserved1[4];
-    void* data;          // +0x20
+    void* m_piValue;          // +0x20
 };
 
-void NiIntegersExtraData_SetArray(TargetArray* self, uint32_t count, const int* src)
+void NiIntegersExtraData_SetArray(NiIntegersExtraData* self, uint32_t count, const int* src)
 {
-    NiFree(self->data);
+    NiFree(self->m_piValue);
     if (src != 0 && count != 0) {
         uint32_t n = count;
-        self->count = count;
-        self->data = NiMalloc_uint64((size_t)count * 4);
+        self->m_uiSize = count;
+        self->m_piValue = NiMalloc_uint64((size_t)count * 4);
         if (n != 0) {
             for (uint32_t i = 0; i < n; ++i)
-                ((int*)self->data)[i] = src[i];
+                ((int*)self->m_piValue)[i] = src[i];
         }
     } else {
-        self->count = 0;
-        self->data = 0;
+        self->m_uiSize = 0;
+        self->m_piValue = 0;
     }
 }
 }   // namespace ns_NiIntegersExtraData_SetArray
@@ -496,7 +496,7 @@ void NiStreamSaveBinary<int>(NiStream& stream, int* values, uint32_t count)
 
 // @f4 0x141bc4940
 namespace ns_NiIntegersExtraData_ctor {
-extern void* NiIntegersExtraData_vftable[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();Object* NiIntegersExtraData_ctor();};Object* Object::NiIntegersExtraData_ctor(){NiExtraData_ctor();vtable=NiIntegersExtraData_vftable;data=0;count=0;return this;}
+extern void* NiIntegersExtraData_vftable[];struct NiIntegersExtraData{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();NiIntegersExtraData* NiIntegersExtraData_ctor();};NiIntegersExtraData* NiIntegersExtraData::NiIntegersExtraData_ctor(){NiExtraData_ctor();vtable=NiIntegersExtraData_vftable;data=0;count=0;return this;}
 }   // namespace ns_NiIntegersExtraData_ctor
 
 // @f4 0x141bc4970

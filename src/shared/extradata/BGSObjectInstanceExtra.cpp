@@ -146,9 +146,9 @@ extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, int);
 extern "C" void BSTDataBuffer_1_BSDataBufferHeapAllocator_FreeBuffer(void* p);
 
-struct S { void* vtbl; char pad[0x10]; void* p18; };
+struct BGSObjectInstanceExtra { void* vtbl; char pad[0x10]; void* p18; };
 
-void BGSObjectInstanceExtra_dtor(S* self)
+void BGSObjectInstanceExtra_dtor(BGSObjectInstanceExtra* self)
 {
     void* p = self->p18;
     self->vtbl = BGSObjectInstanceExtra_vftable;
@@ -166,9 +166,9 @@ void BGSObjectInstanceExtra_dtor(S* self)
 
 // @f4 0x14003b950
 namespace ns_BGSObjectInstanceExtra_GetItem {
-struct ObjectIndexOwner {
+struct BGSObjectInstanceExtra {
     uint8_t prefix[0x20];
-    uint16_t objectIndex;
+    uint16_t usItemIndex;
 };
 
 struct ObjectRecord {
@@ -179,12 +179,12 @@ struct ObjectRecord {
 
 extern "C" ObjectRecord* TESForm_GetFormComponent(void* source, uint32_t type);
 
-void* BGSObjectInstanceExtra_GetItem(const ObjectIndexOwner* self, void* source)
+void* BGSObjectInstanceExtra_GetItem(const BGSObjectInstanceExtra* self, void* source)
 {
-    if (self->objectIndex != 0xffff) {
+    if (self->usItemIndex != 0xffff) {
         const ObjectRecord* record = TESForm_GetFormComponent(source, 0x544a424f);
         if (record) {
-            const uint32_t index = self->objectIndex;
+            const uint32_t index = self->usItemIndex;
             if (index < record->objectCount.size)
                 return static_cast<void* const*>(record->objects.data)[index];
         }
@@ -329,16 +329,16 @@ struct ExtraDataList
 };
 
 // Object whose extra-data list sits at 0x100.
-struct ListOwner
+struct TESObjectREFR
 {
     uint8_t headerData[0x100];
-    ExtraDataList* extraList;  // 0x100
+    ExtraDataList* spExtraList;  // 0x100
 };
 
 // The query: the object to inspect and the two values the visitor matches against.
-struct CountQuery
+struct QueueData
 {
-    ListOwner* owner;
+    TESObjectREFR* pRef;
     void* firstKey;   // 0x08
     void* secondKey;  // 0x10
 };
@@ -355,9 +355,9 @@ struct CountVisitor
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(ExtraData* data, CountVisitor** visitor);
 
 // Counts the matching entries of the object's type 0x35 extra data; zero when it has none.
-uint32_t BGSObjectInstanceExtra_TryQueue(CountQuery* query)
+uint32_t BGSObjectInstanceExtra_TryQueue(QueueData* query)
 {
-    ExtraDataList* extraList = query->owner->extraList;
+    ExtraDataList* extraList = query->pRef->spExtraList;
     ExtraData* data;
     {
         ScopedReadLock lock(reinterpret_cast<ReadWriteLock*>(extraList->lock));
@@ -446,12 +446,12 @@ extern __declspec(thread) int etMemContextS;
 void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign, bool aClear);
 void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 
-struct Form {
+struct BSExtraData {
     uint8_t pad_00[0x12];
-    uint8_t formType;
+    uint8_t cEtype;
 };
 
-void* BGSObjectInstanceExtra_ctor(void* aMemory, Form* aForm);
+void* BGSObjectInstanceExtra_ctor(void* aMemory, BSExtraData* aForm);
 
 // Saves the thread-local allocation tag on construction.
 struct AllocationTagScope {
@@ -460,11 +460,11 @@ struct AllocationTagScope {
 };
 
 // BGSObjectInstanceExtra::MakeCopy  // src: PDB 1.10.155
-void* BGSObjectInstanceExtra_MakeCopy(Form* aForm)
+void* BGSObjectInstanceExtra_MakeCopy(BSExtraData* aForm)
 {
     AllocationTagScope scope(0x5e);
 
-    if (aForm->formType == 0x35)
+    if (aForm->cEtype == 0x35)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -566,13 +566,13 @@ public:
 
 extern LocalBSFixedString BSConnectPoint_ChildOrigin_TagS;
 
-class LocalBGSObjectInstanceExtra {
+class BSFadeNode {
 public:
     static char BGSObjectInstanceExtra_AlreadyAttached(const LocalBSFadeNode& arRoot, const LocalMod& arMod, const char* apSuffix);
 };
 
 // The result is carried as a byte narrowed from the predicate's integer result.
-char LocalBGSObjectInstanceExtra::BGSObjectInstanceExtra_AlreadyAttached(const LocalBSFadeNode& arRoot, const LocalMod& arMod, const char* apSuffix)
+char BSFadeNode::BGSObjectInstanceExtra_AlreadyAttached(const LocalBSFadeNode& arRoot, const LocalMod& arMod, const char* apSuffix)
 {
     unsigned int modID = arMod.formID;
     int rank = apSuffix ? *apSuffix - '0' : 0;
@@ -1173,14 +1173,14 @@ void BGSObjectInstanceExtra::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x14003d9b0
 namespace ns_BGSObjectInstanceExtra_InitLoadGame {
-struct SavedForm;
+struct TESObjectREFR;
 struct FormData;
 struct SavedFormDispatch
 {
     void (*inheritedMethods[51])();
-    FormData* (*getData)(SavedForm* form);
+    FormData* (*getData)(TESObjectREFR* form);
 };
-struct SavedForm
+struct TESObjectREFR
 {
     SavedFormDispatch* dispatch;
 };
@@ -1190,27 +1190,27 @@ struct SavedFormReference
     uint32_t formId;
     uint32_t referenceKind;
     void* owningPlugin;
-    SavedForm* resolvedForm;
+    TESObjectREFR* resolvedForm;
 };
 
-struct ImportStream
+struct BGSLoadFormBuffer
 {
     void* operations;
-    const uint8_t* data;
-    uint64_t chunkPosition;
+    const uint8_t* Buffer_pBuffer;
+    uint64_t Buffer_pScrapHeap;
     uint64_t chunkSize;
-    uint32_t bufferSize;
-    uint32_t cursor;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
     SavedFormReference owner;
 };
 
 struct ActorImport;
-SavedForm* BGSLoadFormData_GetForm(SavedFormReference* reference);
-void BGSObjectInstanceExtra_RecreateSubsegmentDamage(ActorImport* importer, SavedForm* form, bool update);
+TESObjectREFR* BGSLoadFormData_GetForm(SavedFormReference* reference);
+void BGSObjectInstanceExtra_RecreateSubsegmentDamage(ActorImport* importer, TESObjectREFR* form, bool update);
 
-void BGSObjectInstanceExtra_InitLoadGame(ActorImport* importer, ImportStream* stream)
+void BGSObjectInstanceExtra_InitLoadGame(ActorImport* importer, BGSLoadFormBuffer* stream)
 {
-    SavedForm* form = BGSLoadFormData_GetForm(&stream->owner);
+    TESObjectREFR* form = BGSLoadFormData_GetForm(&stream->owner);
     if (form && form->dispatch->getData(form))
         BGSObjectInstanceExtra_RecreateSubsegmentDamage(importer, form, true);
 }
@@ -1352,29 +1352,29 @@ bool CompareObjectInstanceExtra(const void* left, const void* right)
 namespace ns_BGSObjectInstanceExtra_CompareImpl {
 struct ModAttachmentData;
 
-struct ExtraData
+struct BSExtraData
 {
-    virtual ~ExtraData();
+    virtual ~BSExtraData();
 
-    ExtraData* next;
-    uint16_t flags;
-    uint8_t type;
+    BSExtraData* pNext;
+    uint16_t usFlags;
+    uint8_t cEtype;
 };
 
-struct BGSObjectInstanceExtra : ExtraData
+struct BGSObjectInstanceExtra : BSExtraData
 {
     ModAttachmentData* attachments;
     uint16_t instanceIndex;
 
-    bool CompareImpl(const ExtraData* other) const;
+    bool CompareImpl(const BSExtraData* other) const;
 };
 
 bool CommonCompare(const BGSObjectInstanceExtra* instance,
     const BGSObjectInstanceExtra* other, uint16_t index, uint16_t otherIndex);
 
-bool BGSObjectInstanceExtra::CompareImpl(const ExtraData* other) const
+bool BGSObjectInstanceExtra::CompareImpl(const BSExtraData* other) const
 {
-    if (other->type == type)
+    if (other->cEtype == cEtype)
     {
         const BGSObjectInstanceExtra* instance = static_cast<const BGSObjectInstanceExtra*>(other);
         return CommonCompare(this, instance, instanceIndex, instance->instanceIndex);
@@ -3550,10 +3550,10 @@ struct ObjectInterface
     const void* dispatch;
 };
 
-struct InterfaceOwner
+struct Item
 {
     const void* dispatch;
-    uint64_t objectState;
+    uint64_t strFullName;
     ObjectInterface interfaceView;
 
     ObjectInterface* GetInterface() { return &interfaceView; }
@@ -3563,7 +3563,7 @@ struct InterfacePointer
 {
     ObjectInterface* value;
 
-    explicit InterfacePointer(InterfaceOwner* owner)
+    explicit InterfacePointer(Item* owner)
         : value(owner ? owner->GetInterface() : 0) {}
 };
 
@@ -3588,10 +3588,10 @@ struct ScrapArray
     uint32_t allocatorFlags;
     uint32_t size;
 
-    uint32_t BSTArray_BGSMod_Container_BSScrapArrayAllocator_Add_BGSMod_Template_Item(InterfaceOwner* owner);
+    uint32_t BSTArray_BGSMod_Container_BSScrapArrayAllocator_Add_BGSMod_Template_Item(Item* owner);
 };
 
-uint32_t ScrapArray::BSTArray_BGSMod_Container_BSScrapArrayAllocator_Add_BGSMod_Template_Item(InterfaceOwner* owner)
+uint32_t ScrapArray::BSTArray_BGSMod_Container_BSScrapArrayAllocator_Add_BGSMod_Template_Item(Item* owner)
 {
     ScrapAllocatorFunctor allocator = { &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this };
     uint32_t index = BSTArrayBase_AddUninitialized(&size, &allocator, capacity, sizeof(InterfacePointer));
@@ -4251,16 +4251,16 @@ struct Entry
     char pad18[8];
 };
 
-struct Holder
+struct BSFadeNode
 {
     char pad00[0x168];
-    Entry* data;      // 0x168
-    uint32_t capacity;          // 0x170
+    Entry* kGeomArray_pBuffer;      // 0x168
+    uint32_t kGeomArray_iAllocSize;          // 0x170
     uint32_t pad174;
-    uint32_t size;              // 0x178
+    uint32_t kGeomArray_iSize;              // 0x178
 
-    Entry* begin() { return size == 0 ? 0 : data; }
-    Entry* end() { return size == 0 ? 0 : data + size; }
+    Entry* begin() { return kGeomArray_iSize == 0 ? 0 : kGeomArray_pBuffer; }
+    Entry* end() { return kGeomArray_iSize == 0 ? 0 : kGeomArray_pBuffer + kGeomArray_iSize; }
 };
 
 struct Info
@@ -4281,7 +4281,7 @@ extern char BSConnectPoint_ChildOrigin_TagS;
 
 Info* NiObjectNET_GetExtraData(void* object, void* type);
 
-void BSFadeNode_ForEachGeometry_lambda_9b2610a0(Holder* self, Captures* c)
+void BSFadeNode_ForEachGeometry_lambda_9b2610a0(BSFadeNode* self, Captures* c)
 {
     Entry* it = self->begin();
     Entry* last = self->end();
@@ -4309,7 +4309,7 @@ struct SceneObject {
     const SceneDispatch* dispatch;
 };
 
-struct Form {
+struct Mod {
     void* dispatch;
     void* sourceFile;
     uint32_t flags;
@@ -4329,7 +4329,7 @@ struct SceneFormLink {
 };
 
 struct FormSelection {
-    Form* const* form;
+    Mod* const* form;
 };
 
 struct SceneEntry {
@@ -4354,7 +4354,7 @@ struct SceneEntryArray {
     }
 };
 
-struct SceneOwner {
+struct BSFadeNode {
     uint8_t sceneState[0x168];
     SceneEntryArray objects;
 
@@ -4363,9 +4363,9 @@ struct SceneOwner {
 
 extern FixedString BSConnectPoint_ChildOrigin_TagS;
 extern SceneFormLink* NiObjectNET_GetExtraData(SceneObject* object, const FixedString* name);
-extern Form* TESForm_GetFormByNumericID(uint32_t formId);
+extern Mod* TESForm_GetFormByNumericID(uint32_t formId);
 
-void SceneOwner::BSFadeNode_ForEachGeometry_lambda_6afe6ea4(const FormSelection& selected) {
+void BSFadeNode::BSFadeNode_ForEachGeometry_lambda_6afe6ea4(const FormSelection& selected) {
     SceneEntry* current = objects.Begin();
     SceneEntry* end = objects.End();
     for (; current != end; ++current) {
@@ -4375,8 +4375,8 @@ void SceneOwner::BSFadeNode_ForEachGeometry_lambda_6afe6ea4(const FormSelection&
         const SceneFormLink* link = NiObjectNET_GetExtraData(object, &BSConnectPoint_ChildOrigin_TagS);
         if (!link || !link->formId)
             continue;
-        Form* form = 0;
-        Form* resolved = TESForm_GetFormByNumericID(link->formId);
+        Mod* form = 0;
+        Mod* resolved = TESForm_GetFormByNumericID(link->formId);
         if (resolved && resolved->type == 0x90)
             form = resolved;
         if (form == *selected.form)
@@ -4840,11 +4840,11 @@ struct FormRecord {
     ExtObject ext;
 };
 
-struct TableOwner {
+struct BGSObjectInstanceExtra {
     void* unk00;
-    void* unk08;
+    void* pNext;
     void* unk10;
-    RecordTable* table;
+    RecordTable* pValues;
 };
 
 struct Context {
@@ -4856,9 +4856,9 @@ struct Context {
 void* TESForm_GetFormByNumericID(uint32_t formId);
 void BGSMod_Attachment_Mod_Demand3D(FormRecord* record, void* arg, uint8_t first, uint8_t second);
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_16ba4b32(TableOwner* object, Context** contextPtr)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_16ba4b32(BGSObjectInstanceExtra* object, Context** contextPtr)
 {
-    RecordTable* table = object->table;
+    RecordTable* table = object->pValues;
     if (table == 0)
         return;
 
@@ -5366,11 +5366,11 @@ struct FormRefEntry {
 };
 
 // src: reasoned
-struct ChunkOwner {
+struct BGSObjectInstanceExtra {
     void* vftable;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    ChunkStorage* storage;
+    ChunkStorage* pValues;
 };
 
 // src: reasoned
@@ -5422,8 +5422,8 @@ static void FindChunk(ChunkStorage* storage,
 }
 
 // src: reasoned
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_5b40e9bd(ChunkOwner* owner, MatchContext** contextPtr) {
-    ChunkStorage* storage = owner->storage;
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_5b40e9bd(BGSObjectInstanceExtra* owner, MatchContext** contextPtr) {
+    ChunkStorage* storage = owner->pValues;
     if (!storage) {
         return;
     }
@@ -5614,16 +5614,16 @@ struct Blob {
     uint32_t offset;
 };
 
-struct Owner {
+struct BGSObjectInstanceExtra {
     uint8_t pad0[0x18];
-    Blob* blob;
+    Blob* pValues;
 };
 
 extern "C" int BGSObjectInstanceExtra_lambda_77bb5691_operator_call(void* a, void* b);
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_77bb5691(Owner* self, void* context)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_77bb5691(BGSObjectInstanceExtra* self, void* context)
 {
-    Blob* b = self->blob;
+    Blob* b = self->pValues;
     if (b) {
         uint8_t* base = b->data;
         uint32_t count;
@@ -5868,9 +5868,9 @@ struct FlagUpdate {
     }
 };
 
-struct EntryOwner {
+struct BGSObjectInstanceExtra {
     void* unk00;
-    void* unk08;
+    void* pNext;
     void* unk10;
     SectionBlock* block;
 
@@ -5878,7 +5878,7 @@ struct EntryOwner {
 };
 
 // Visits the block's entries until the update finds the entry whose key matches and sets its flag byte.
-void EntryOwner::BGSObjectInstanceExtra_ForEachModIndexData_lambda_8f9dde89(const FlagUpdate& update)
+void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_8f9dde89(const FlagUpdate& update)
 {
     if (block) {
         EntryRange range = block->GetEntries();
@@ -6061,19 +6061,19 @@ struct EntryVisitor
 	EntryVisitorState* m_state;  // 00
 };
 
-struct ChunkOwner
+struct BGSObjectInstanceExtra
 {
 	void BGSObjectInstanceExtra_ForEachModIndexData_lambda_32b5a689(EntryVisitor& a_visitor);
 
 	void* unk00;           // 00
-	void* unk08;           // 08
+	void* pNext;           // 08
 	void* unk10;           // 10
-	ChunkBlock* m_chunks;  // 18
+	ChunkBlock* pValues;  // 18
 };
 
-void ChunkOwner::BGSObjectInstanceExtra_ForEachModIndexData_lambda_32b5a689(EntryVisitor& a_visitor)
+void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_32b5a689(EntryVisitor& a_visitor)
 {
-	ChunkBlock* block = m_chunks;
+	ChunkBlock* block = pValues;
 	if (!block) {
 		return;
 	}
@@ -6295,45 +6295,45 @@ bool RemoveFirstEqual_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSObjectInsta
 namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_char {
 void BGSSaveGameBuffer_ExpandBuffer(void*, uint32_t);
 
-struct S {
+struct BGSSaveGameBuffer {
     char pad[8];
-    char* data;
-    uint32_t cap;
-    uint32_t pos;
+    char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-void BGSSaveGameBuffer_SaveSimpleData_unsigned_char(S* self, uint8_t v)
+void BGSSaveGameBuffer_SaveSimpleData_unsigned_char(BGSSaveGameBuffer* self, uint8_t v)
 {
-    uint32_t pos = self->pos;
+    uint32_t pos = self->iBufferPosition;
     uint32_t n = pos + 1;
-    if (n > self->cap)
+    if (n > self->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(self, n);
-    uint32_t p = self->pos;
-    char* data = self->data;
+    uint32_t p = self->iBufferPosition;
+    char* data = self->Buffer;
     *(uint8_t*)(p + data) = v;
-    self->pos = n;
+    self->iBufferPosition = n;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_char
 
 // @f4 0x140041a20
 namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_short {
-struct ByteBuffer
+struct BGSSaveGameBuffer
 {
     void* allocator;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t length;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer* buffer, uint32_t capacity);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t capacity);
 
-void BGSSaveGameBuffer_SaveSimpleData_unsigned_short(ByteBuffer* buffer, uint16_t value)
+void BGSSaveGameBuffer_SaveSimpleData_unsigned_short(BGSSaveGameBuffer* buffer, uint16_t value)
 {
-    const uint32_t newLength = buffer->length + sizeof(value);
-    if (newLength > buffer->capacity)
+    const uint32_t newLength = buffer->iBufferPosition + sizeof(value);
+    if (newLength > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newLength);
-    memcpy(buffer->data + buffer->length, &value, sizeof(value));
-    buffer->length = newLength;
+    memcpy(buffer->Buffer + buffer->iBufferPosition, &value, sizeof(value));
+    buffer->iBufferPosition = newLength;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_short
 
@@ -6342,22 +6342,22 @@ namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_int {
 // A growable byte buffer: makes room for one more 32-bit word and stores it.
 // src: reasoned name (byte buffer writer)
 
-struct ByteBuffer {
+struct BGSSaveGameBuffer {
     void* vtable;        // 0x00
-    char* data;          // 0x08
-    uint32_t size;       // 0x10
-    uint32_t position;   // 0x14
+    char* Buffer;          // 0x08
+    uint32_t iBufferSize;       // 0x10
+    uint32_t iBufferPosition;   // 0x14
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer* buffer, uint32_t newSize);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
 
-void BGSSaveGameBuffer_SaveSimpleData_unsigned_int(ByteBuffer* buffer, uint32_t value)
+void BGSSaveGameBuffer_SaveSimpleData_unsigned_int(BGSSaveGameBuffer* buffer, uint32_t value)
 {
-    uint32_t newPosition = buffer->position + 4;
-    if (newPosition > buffer->size)
+    uint32_t newPosition = buffer->iBufferPosition + 4;
+    if (newPosition > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    *reinterpret_cast<uint32_t*>(buffer->data + buffer->position) = value;
-    buffer->position = newPosition;
+    *reinterpret_cast<uint32_t*>(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = newPosition;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_int
 
@@ -7087,23 +7087,23 @@ void** NiPointer_NiAVObject_ctor(void** self)
 // @f4 0x140042460
 namespace ns_NiPointer_NiNode_ctor {
 // An object with a reference counter.
-struct RefCountedTarget {
+struct NiNode {
     uint32_t unk00;
     uint32_t unk04;
-    long refCount;
+    long m_uiRefCount;
 };
 
 // A pointer cell that keeps its target alive.
 struct PointerCell {
-    RefCountedTarget* target;
+    NiNode* target;
 };
 
 // src: reasoned name - stores the object and adds one reference.
-PointerCell* NiPointer_NiNode_ctor(PointerCell* cell, RefCountedTarget* object)
+PointerCell* NiPointer_NiNode_ctor(PointerCell* cell, NiNode* object)
 {
     cell->target = object;
     if (object)
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(&object->m_uiRefCount);
     return cell;
 }
 }   // namespace ns_NiPointer_NiNode_ctor
@@ -7588,18 +7588,18 @@ public:
 
 // A hundred reference-counted pointers at +8 and one more at +0x338; BGSMod_Attachment_LoadData_dtor releases the single one, then the
 // hundred last to first.
-struct PointerTable429a0
+struct LoadData
 {
-	void*                  unk000;       // 000
+	void*                  Args;       // 000
 	NiPointer<NiRefObject> m_items[100]; // 008
-	void*                  unk328;       // 328
-	void*                  unk330;       // 330
+	void*                  pHandleList;       // 328
+	void*                  pOwner;       // 330
 	NiPointer<NiRefObject> m_extra;      // 338
 
 	void BGSMod_Attachment_LoadData_dtor();
 };
 
-void PointerTable429a0::BGSMod_Attachment_LoadData_dtor()
+void LoadData::BGSMod_Attachment_LoadData_dtor()
 {
 	m_extra.Release();
 	NiPointer<NiRefObject>* item = m_items + 100;
@@ -8215,7 +8215,7 @@ struct Result;
 
 Result* BaseExtraList_AddExtra(void* table, void* key) throw();
 
-struct Registry
+struct ExtraDataList
 {
     uint8_t pad00[8];
     uint8_t table[0x18];        // 0x08
@@ -8224,7 +8224,7 @@ struct Registry
     Result* ExtraDataList_AddExtra(void* key);
 };
 
-Result* Registry::ExtraDataList_AddExtra(void* key)
+Result* ExtraDataList::ExtraDataList_AddExtra(void* key)
 {
     BSAutoWriteLock guard(&lock);
     return BaseExtraList_AddExtra(table, key);
@@ -8593,13 +8593,13 @@ bool BSTScatterTableBase_GetAtImpl_BGSKeyword_BGSAttachParentArray(HashMap* map,
 
 // @f4 0x140043770
 namespace ns_NiObjectNET_GetName {
-struct UnkObject {
+struct NiObjectNET {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* NiObjectNET_GetName(UnkObject* self) {
+void* NiObjectNET_GetName(NiObjectNET* self) {
     return &self->unk10;
 }
 }   // namespace ns_NiObjectNET_GetName
@@ -8644,35 +8644,35 @@ BGSKeywordBGSAttachParentArrayEntry* BGSKeywordBGSAttachParentArrayEntryKernel::
 
 // @f4 0x140043820
 namespace ns_BSGeometrySegmentData_GetNumSegments {
-struct S {
+struct BSGeometrySegmentData {
     uint8_t unk00[0x2c];
-    uint32_t field2c;
+    uint32_t uiNumSegments;
     uint8_t unk30[0xd];
-    uint8_t flag3d;
+    uint8_t bIgnoreSegments;
 };
 
-uint32_t BSGeometrySegmentData_GetNumSegments(S* self)
+uint32_t BSGeometrySegmentData_GetNumSegments(BSGeometrySegmentData* self)
 {
-    if (self->flag3d != 0)
+    if (self->bIgnoreSegments != 0)
         return 1;
-    return self->field2c;
+    return self->uiNumSegments;
 }
 }   // namespace ns_BSGeometrySegmentData_GetNumSegments
 
 // @f4 0x140043830
 namespace ns_BGSBodyPart_GetPartType {
 // Object with a byte-sized flag at +0x115.
-struct Owner {
+struct BGSBodyPart {
     uint8_t unk000[0x115];
-    bool flag115;
+    bool Data_cType;
 
     bool BGSBodyPart_GetPartType();
 };
 
 // Returns the flag stored at +0x115.
-bool Owner::BGSBodyPart_GetPartType()
+bool BGSBodyPart::BGSBodyPart_GetPartType()
 {
-    return flag115;
+    return Data_cType;
 }
 }   // namespace ns_BGSBodyPart_GetPartType
 
@@ -8687,12 +8687,12 @@ void* BSTSmartPointer_TBO_InstanceData_BSTSmartPointerIntrusiveRefCount_GetPtr(v
 
 // @f4 0x140043850
 namespace ns_Actor_GetRace {
-struct Obj {
+struct Actor {
     char m_pad_0x0[0x418];
-    void* m_value;
+    void* pRace;
 };
 
-void* Actor_GetRace(Obj* self) { return self->m_value; }
+void* Actor_GetRace(Actor* self) { return self->pRace; }
 }   // namespace ns_Actor_GetRace
 
 // @f4 0x140043860
@@ -8711,13 +8711,13 @@ unsigned int NiTArray_GetSize_NiAVObject_NiTNewInterface(UnkObject* self) {
 
 // @f4 0x140043870
 namespace ns_NiAVObject_GetWorldTransform {
-struct UnkObject {
+struct NiAVObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -8729,19 +8729,19 @@ struct UnkObject {
     uint8_t unk70;
 };
 
-void* NiAVObject_GetWorldTransform(UnkObject* self) {
+void* NiAVObject_GetWorldTransform(NiAVObject* self) {
     return &self->unk70;
 }
 }   // namespace ns_NiAVObject_GetWorldTransform
 
 // @f4 0x140043880
 namespace ns_TESObjectREFR_Has3D {
-struct Obj {
+struct TESObjectREFR {
     char m_pad_0x0[0xf0];
-    void* m_value;
+    void* pLoadedData;
 };
 
-bool TESObjectREFR_Has3D(Obj* self) { return self->m_value != 0; }
+bool TESObjectREFR_Has3D(TESObjectREFR* self) { return self->pLoadedData != 0; }
 }   // namespace ns_TESObjectREFR_Has3D
 
 // @f4 0x140043890
@@ -8875,32 +8875,32 @@ Property::Mod* Container::PropertyMods(unsigned int& arCount) const
 
 // @f4 0x140043aa0
 namespace ns_BGSMod_Attachment_LoadDataT_100_Push {
-struct RefObj {
+struct NiAVObject {
     virtual void fn0() {}
     virtual void fn1() {}
-    int32_t refcount;
+    int32_t m_uiRefCount;
 };
 
 struct Holder {
     void* pad0;
-    RefObj* slots[103];
+    NiAVObject* slots[103];
     uint32_t index;
 };
 
-void BGSMod_Attachment_LoadDataT_100_Push(Holder* self, RefObj* obj)
+void BGSMod_Attachment_LoadDataT_100_Push(Holder* self, NiAVObject* obj)
 {
     uint32_t idx = self->index;
-    RefObj** slot = &self->slots[idx];
+    NiAVObject** slot = &self->slots[idx];
     ++self->index;
-    RefObj* old = *slot;
+    NiAVObject* old = *slot;
     if (old == obj)
         return;
     if (obj)
-        _InterlockedIncrement((long*)&obj->refcount);
+        _InterlockedIncrement((long*)&obj->m_uiRefCount);
     *slot = obj;
     if (!old)
         return;
-    if (_InterlockedDecrement((long*)&old->refcount) != 0)
+    if (_InterlockedDecrement((long*)&old->m_uiRefCount) != 0)
         return;
     old->fn1();
 }
@@ -8909,17 +8909,17 @@ void BGSMod_Attachment_LoadDataT_100_Push(Holder* self, RefObj* obj)
 // @f4 0x140043ae0
 namespace ns_BGSBodyPart_QActorValue {
 // Object holding a pointer at +0x100.
-struct Owner {
+struct BGSBodyPart {
     uint8_t unk000[0x100];
-    void* pointer100;
+    void* Data_pActorValue;
 
     void* BGSBodyPart_QActorValue();
 };
 
 // Returns the pointer stored at +0x100.
-void* Owner::BGSBodyPart_QActorValue()
+void* BGSBodyPart::BGSBodyPart_QActorValue()
 {
-    return pointer100;
+    return Data_pActorValue;
 }
 }   // namespace ns_BGSBodyPart_QActorValue
 
@@ -8943,27 +8943,27 @@ uint32_t BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_QAllocSize(SlotObj
 
 // @f4 0x140043b00
 namespace ns_BGSMod_Template_Item_QAltLevelsPerTier {
-struct UnkObject {
+struct Item {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t strFullName;
+    uint64_t pBuffer;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pParentTemplate;
+    uint64_t pNameKeywordA;
     uint32_t unk30;
     uint16_t unk34;
-    uint8_t unk36;
+    uint8_t cAltLevelsPerTier;
 };
 
-unsigned int BGSMod_Template_Item_QAltLevelsPerTier(UnkObject* self) {
-    return self->unk36;
+unsigned int BGSMod_Template_Item_QAltLevelsPerTier(Item* self) {
+    return self->cAltLevelsPerTier;
 }
 }   // namespace ns_BGSMod_Template_Item_QAltLevelsPerTier
 
 // @f4 0x140043b10
 namespace ns_BGSMod_Attachment_Mod_QAttachPoint {
-struct Obj { char m_pad[1]; };
-Obj* BGSMod_Attachment_Mod_QAttachPoint(Obj* self) { return (Obj*)(self + 0xc0); }
+struct Mod { char m_pad[1]; };
+Mod* BGSMod_Attachment_Mod_QAttachPoint(Mod* self) { return (Mod*)(self + 0xc0); }
 }   // namespace ns_BGSMod_Attachment_Mod_QAttachPoint
 
 // @f4 0x140043b20
@@ -9009,16 +9009,16 @@ void* BSTDataBuffer_2_BSDataBufferHeapAllocator_QEnd(S* self)
 
 // @f4 0x140043b70
 namespace ns_BGSDefaultObject_QForm {
-struct Object
+struct BGSDefaultObject
 {
     uint8_t unk00[0x20];
-    uint64_t value; // 0x20
+    uint64_t pForm; // 0x20
 };
 
 // Returns the 64-bit field at offset 0x20.
-uint64_t BGSDefaultObject_QForm(const Object* object)
+uint64_t BGSDefaultObject_QForm(const BGSDefaultObject* object)
 {
-    return object->value;
+    return object->pForm;
 }
 }   // namespace ns_BGSDefaultObject_QForm
 
@@ -9026,7 +9026,7 @@ uint64_t BGSDefaultObject_QForm(const Object* object)
 namespace ns_BGSMod_Template_Item_QFullNameEditorOnly {
 // Class carrying a byte of flags at offset 0x37.
 
-class CFlags037
+class Item
 {
 public:
     unsigned char BGSMod_Template_Item_QFullNameEditorOnly();
@@ -9037,21 +9037,21 @@ public:
     int unk0c;
     int unk10;
     int unk14;
-    int unk18;
+    int uiSize;
     int unk1c;
     int unk20;
     int unk24;
     int unk28;
     int unk2c;
     int unk30;
-    char unk34;
-    char unk35;
-    char unk36;
+    char cKeywords;
+    char cTierStartLevel;
+    char cAltLevelsPerTier;
     unsigned char bit37_0 : 1;
     unsigned char bit37_1 : 1;
 };
 
-unsigned char CFlags037::BGSMod_Template_Item_QFullNameEditorOnly()
+unsigned char Item::BGSMod_Template_Item_QFullNameEditorOnly()
 {
     return bit37_1;
 }
@@ -9059,33 +9059,33 @@ unsigned char CFlags037::BGSMod_Template_Item_QFullNameEditorOnly()
 
 // @f4 0x140043b90
 namespace ns_BSFadeNode_FlattenedGeometryData_QGeometry {
-struct UnkObject {
+struct FlattenedGeometryData {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* BSFadeNode_FlattenedGeometryData_QGeometry(UnkObject* self) {
+void* BSFadeNode_FlattenedGeometryData_QGeometry(FlattenedGeometryData* self) {
     return &self->unk10;
 }
 }   // namespace ns_BSFadeNode_FlattenedGeometryData_QGeometry
 
 // @f4 0x140043ba0
 namespace ns_BGSBodyPart_QGoreObjectName {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+struct BGSBodyPart {
+    uint64_t NodeName;
+    uint64_t TargetName;
+    uint64_t HitReactionVariablePrefix;
+    uint64_t RuntimeHitReactionData_ChainStart;
+    uint64_t RuntimeHitReactionData_ChainEnd;
+    uint64_t RuntimeHitReactionData_VariableX;
+    uint64_t RuntimeHitReactionData_VariableY;
+    uint64_t RuntimeHitReactionData_VariableZ;
+    uint64_t PartName;
     uint8_t unk48;
 };
 
-void* BGSBodyPart_QGoreObjectName(UnkObject* self) {
+void* BGSBodyPart_QGoreObjectName(BGSBodyPart* self) {
     return &self->unk48;
 }
 }   // namespace ns_BGSBodyPart_QGoreObjectName
@@ -9126,36 +9126,36 @@ uint8_t BSTDataBuffer_Block_QID_2(FlagByteHolder *self)
 // @f4 0x140043bd0
 namespace ns_BSConnectPoint_ChildOrigin_QID {
 // A read-only word at offset 0x28.
-struct DwordAt28
+struct ChildOrigin
 {
     uint64_t unk00;   // 00
     uint64_t unk08;   // 08
-    uint64_t unk10;   // 10
+    uint64_t m_kName;   // 10
     uint64_t unk18;   // 18
-    uint64_t unk20;   // 20
-    uint32_t unk28;   // 28
+    uint64_t pOrigin;   // 20
+    uint32_t uiID;   // 28
 };
 
-uint32_t BSConnectPoint_ChildOrigin_QID(DwordAt28* self)
+uint32_t BSConnectPoint_ChildOrigin_QID(ChildOrigin* self)
 {
-    return self->unk28;
+    return self->uiID;
 }
 }   // namespace ns_BSConnectPoint_ChildOrigin_QID
 
 // @f4 0x140043be0
 namespace ns_BSConnectPoint_ChildOrigin_QIndex {
-struct UnkObject {
+struct ChildOrigin {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName;
     uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
-    uint8_t unk2C;
+    uint64_t pOrigin;
+    uint32_t uiID;
+    uint8_t cIndex;
 };
 
-unsigned int BSConnectPoint_ChildOrigin_QIndex(UnkObject* self) {
-    return self->unk2C;
+unsigned int BSConnectPoint_ChildOrigin_QIndex(ChildOrigin* self) {
+    return self->cIndex;
 }
 }   // namespace ns_BSConnectPoint_ChildOrigin_QIndex
 
@@ -9203,16 +9203,16 @@ void* BSTSingletonSDMBase_QInstance_ProcessLists()
 
 // @f4 0x140043c30
 namespace ns_BGSInstanceNamingRulesForm_QInstanceNamingRules {
-struct Object
+struct BGSInstanceNamingRulesForm
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pInstanceNamingRules; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
-uint64_t BGSInstanceNamingRulesForm_QInstanceNamingRules(const Object* object)
+uint64_t BGSInstanceNamingRulesForm_QInstanceNamingRules(const BGSInstanceNamingRulesForm* object)
 {
-    return object->value;
+    return object->pInstanceNamingRules;
 }
 }   // namespace ns_BGSInstanceNamingRulesForm_QInstanceNamingRules
 
@@ -9258,38 +9258,38 @@ void* BSTScatterTableEntry_QKey_BGSKeyword_BGSAttachParentArray(void* object)
 
 // @f4 0x140043c80
 namespace ns_BGSMod_Template_Item_QLevelMax {
-struct UnkObject {
+struct Item {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t strFullName;
+    uint64_t pBuffer;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint16_t unk30;
-    uint8_t unk32;
-    uint8_t unk33;
+    uint64_t pParentTemplate;
+    uint64_t pNameKeywordA;
+    uint16_t usParent;
+    uint8_t cLevelMin;
+    uint8_t cLevelMax;
 };
 
-unsigned int BGSMod_Template_Item_QLevelMax(UnkObject* self) {
-    return self->unk33;
+unsigned int BGSMod_Template_Item_QLevelMax(Item* self) {
+    return self->cLevelMax;
 }
 }   // namespace ns_BGSMod_Template_Item_QLevelMax
 
 // @f4 0x140043c90
 namespace ns_BGSMod_Template_Item_QLevelMin {
-struct UnkObject {
+struct Item {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t strFullName;
+    uint64_t pBuffer;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint16_t unk30;
-    uint8_t unk32;
+    uint64_t pParentTemplate;
+    uint64_t pNameKeywordA;
+    uint16_t usParent;
+    uint8_t cLevelMin;
 };
 
-unsigned int BGSMod_Template_Item_QLevelMin(UnkObject* self) {
-    return self->unk32;
+unsigned int BGSMod_Template_Item_QLevelMin(Item* self) {
+    return self->cLevelMin;
 }
 }   // namespace ns_BGSMod_Template_Item_QLevelMin
 
@@ -9309,64 +9309,64 @@ unsigned int BSStringT_char_1_DynamicMemoryManagementPol_QMaxLength(UnkObject* s
 // @f4 0x140043cb0
 namespace ns_BGSMod_Attachment_Mod_QModCollection {
 // Bit 7 of the flag word at offset 0x10, reported as a byte (0 or 1).
-struct FlagWord {
+struct Mod {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
-    uint32_t flags10;
+    uint32_t iFormFlags;
 
     bool BGSMod_Attachment_Mod_QModCollection();
 };
 
-static_assert(sizeof(FlagWord) == 0x14, "");
+static_assert(sizeof(Mod) == 0x14, "");
 
-bool FlagWord::BGSMod_Attachment_Mod_QModCollection() {
-    return (uint8_t)((flags10 & 0x80u) != 0);
+bool Mod::BGSMod_Attachment_Mod_QModCollection() {
+    return (uint8_t)((iFormFlags & 0x80u) != 0);
 }
 }   // namespace ns_BGSMod_Attachment_Mod_QModCollection
 
 // @f4 0x140043cc0
 namespace ns_BSConnectPoint_ChildOrigin_QOrigin {
-struct Object
+struct ChildOrigin
 {
     uint8_t unk00[0x20];
-    uint64_t value; // 0x20
+    uint64_t pOrigin; // 0x20
 };
 
 // Returns the 64-bit field at offset 0x20.
-uint64_t BSConnectPoint_ChildOrigin_QOrigin(const Object* object)
+uint64_t BSConnectPoint_ChildOrigin_QOrigin(const ChildOrigin* object)
 {
-    return object->value;
+    return object->pOrigin;
 }
 }   // namespace ns_BSConnectPoint_ChildOrigin_QOrigin
 
 // @f4 0x140043cd0
 namespace ns_BGSMod_Template_Item_QParentTemplate {
-struct Object
+struct Item
 {
     uint8_t unk00[0x20];
-    uint64_t value; // 0x20
+    uint64_t pParentTemplate; // 0x20
 };
 
 // Returns the 64-bit field at offset 0x20.
-uint64_t BGSMod_Template_Item_QParentTemplate(const Object* object)
+uint64_t BGSMod_Template_Item_QParentTemplate(const Item* object)
 {
-    return object->value;
+    return object->pParentTemplate;
 }
 }   // namespace ns_BGSMod_Template_Item_QParentTemplate
 
 // @f4 0x140043ce0
 namespace ns_ExtraDataList_QReadWriteLock {
-struct UnkObject {
+struct ExtraDataList {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t ExtraData_pHead;
+    uint64_t ExtraData_ppTail;
+    uint64_t ExtraData_pFlags;
     uint8_t unk20;
 };
 
-void* ExtraDataList_QReadWriteLock(UnkObject* self) {
+void* ExtraDataList_QReadWriteLock(ExtraDataList* self) {
     return &self->unk20;
 }
 }   // namespace ns_ExtraDataList_QReadWriteLock
@@ -9423,20 +9423,20 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSKeyword_BGSAttachParentArray()
 
 // @f4 0x140043d40
 namespace ns_BGSMod_Template_Item_QTierStartLevel {
-struct UnkObject {
+struct Item {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t strFullName;
+    uint64_t pBuffer;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pParentTemplate;
+    uint64_t pNameKeywordA;
     uint32_t unk30;
-    uint8_t unk34;
-    uint8_t unk35;
+    uint8_t cKeywords;
+    uint8_t cTierStartLevel;
 };
 
-unsigned int BGSMod_Template_Item_QTierStartLevel(UnkObject* self) {
-    return self->unk35;
+unsigned int BGSMod_Template_Item_QTierStartLevel(Item* self) {
+    return self->cTierStartLevel;
 }
 }   // namespace ns_BGSMod_Template_Item_QTierStartLevel
 
@@ -9479,12 +9479,12 @@ int BSTDataBuffer_2_BSDataBufferHeapAllocator_QTotalSize(Owner* p)
 
 // @f4 0x140043d80
 namespace ns_TESRace_QUseSubsegmentDamage {
-struct Obj {
+struct TESRace {
     char m_pad_0x0[0x1d8];
-    unsigned m_value;
+    unsigned Data_uiFlags2;
 };
 
-unsigned TESRace_QUseSubsegmentDamage(Obj* self) { return (self->m_value >> 12) & 1; }
+unsigned TESRace_QUseSubsegmentDamage(TESRace* self) { return (self->Data_uiFlags2 >> 12) & 1; }
 }   // namespace ns_TESRace_QUseSubsegmentDamage
 
 // @f4 0x140043d90
@@ -9602,18 +9602,18 @@ namespace ns_BGSSaveGameBuffer_SaveData_uchar {
 class BGSSaveGameBuffer;
 
 // Byte block behind a save game stream.
-struct SaveLoadBuffer
+struct BGSSaveLoadBuffer
 {
-    char* data;
+    char* pBuffer;
 };
 
 // Growing save game buffer: the byte block at 8, capacity at 0x10, write position at 0x14.
-struct SaveGameBuffer
+struct BGSSaveGameBuffer
 {
     void* vftable;
-    SaveLoadBuffer buffer;
-    uint32_t size;
-    uint32_t position;
+    BGSSaveLoadBuffer Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 // Grows the buffer to the requested capacity.
@@ -9623,16 +9623,16 @@ void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize)
 void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buffer, char* data, uint32_t size, uint32_t dataType, uint32_t meta);
 
 // Writes one byte directly, or hands a larger block to the typed writer.
-void BGSSaveGameBuffer_SaveData_uchar(SaveGameBuffer* buffer, char* data, uint32_t size, uint32_t meta)
+void BGSSaveGameBuffer_SaveData_uchar(BGSSaveGameBuffer* buffer, char* data, uint32_t size, uint32_t meta)
 {
     if (size == 1)
     {
         char value = *data;
-        uint32_t next = buffer->position + 1;
-        if (next > buffer->size)
+        uint32_t next = buffer->iBufferPosition + 1;
+        if (next > buffer->iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<BGSSaveGameBuffer*>(buffer), next);
-        buffer->buffer.data[buffer->position] = value;
-        buffer->position = next;
+        buffer->Buffer.pBuffer[buffer->iBufferPosition] = value;
+        buffer->iBufferPosition = next;
     }
     else
     {
@@ -9643,12 +9643,12 @@ void BGSSaveGameBuffer_SaveData_uchar(SaveGameBuffer* buffer, char* data, uint32
 
 // @f4 0x140043f70
 namespace ns_BGSSaveGameBuffer_SaveData_ushort {
-struct Arr { char pad[8]; char* data; uint32_t cap; uint32_t pos; };
+struct BGSSaveGameBuffer { char pad[8]; char* data; uint32_t cap; uint32_t pos; };
 
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(Arr* self, uint32_t n);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(Arr* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
+extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* self, uint32_t n);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
 
-void BGSSaveGameBuffer_SaveData_ushort(Arr* self, void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer_SaveData_ushort(BGSSaveGameBuffer* self, void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
 {
     if (type == 2) {
         uint16_t value = *(uint16_t*)apData;
@@ -9665,12 +9665,12 @@ void BGSSaveGameBuffer_SaveData_ushort(Arr* self, void* apData, uint32_t type, u
 
 // @f4 0x140043fe0
 namespace ns_BGSSaveGameBuffer_SaveData_BGSObjectInstanceExtra {
-struct Arr { char pad[8]; char* data; uint32_t cap; uint32_t pos; };
+struct BGSSaveGameBuffer { char pad[8]; char* data; uint32_t cap; uint32_t pos; };
 
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(Arr* self, uint32_t n);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(Arr* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
+extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* self, uint32_t n);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
 
-void BGSSaveGameBuffer_SaveData_BGSObjectInstanceExtra(Arr* self, void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer_SaveData_BGSObjectInstanceExtra(BGSSaveGameBuffer* self, void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
 {
     if (type == 4) {
         uint32_t value = *(uint32_t*)apData;

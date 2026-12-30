@@ -111,7 +111,7 @@ struct Vec {
     float x, y, z, w;
 };
 
-struct Target {
+struct IMovementState {
     virtual void Dummy0();
     virtual void Dummy1();
     virtual void Dummy2();
@@ -119,17 +119,17 @@ struct Target {
     virtual void GetRotation(Vec* out);
 };
 
-struct Limits {
+struct BSPathingFaceTarget {
     char pad00[0x14];
-    float minAngle;             // 0x14
-    float maxAngle;             // 0x18
+    float fAngleToleranceCCW;             // 0x14
+    float fAngleToleranceCW;             // 0x18
 
-    bool BSPathingFaceTarget_IsWithinTolerance(Target* target);
+    bool BSPathingFaceTarget_IsWithinTolerance(IMovementState* target);
 };
 
-void BSPathingFaceTarget_ComputeTargetAngle_IMovementState(Limits* self, Target* target, Vec* out);
+void BSPathingFaceTarget_ComputeTargetAngle_IMovementState(BSPathingFaceTarget* self, IMovementState* target, Vec* out);
 
-bool Limits::BSPathingFaceTarget_IsWithinTolerance(Target* target) {
+bool BSPathingFaceTarget::BSPathingFaceTarget_IsWithinTolerance(IMovementState* target) {
     Vec a;
     Vec b;
     BSPathingFaceTarget_ComputeTargetAngle_IMovementState(this, target, &a);
@@ -139,7 +139,7 @@ bool Limits::BSPathingFaceTarget_IsWithinTolerance(Target* target) {
         d = fmodf(d - real_c0490fdb, real_40c90fdb) - real_40490fdb;
     else if (d < real_c0490fdb)
         d = fmodf(d - real_c0490fdb, real_40c90fdb) + real_40490fdb;
-    if (-minAngle > d || d > maxAngle)
+    if (-fAngleToleranceCCW > d || d > fAngleToleranceCW)
         return false;
     return true;
 }

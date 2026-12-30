@@ -86,13 +86,13 @@ void hknpCollisionCacheManager::filterBodyPairs(hknpWorld* world, hkArray<hknpBo
 
 // @f4 0x14176e450
 namespace ns_hknpCollisionCacheManager_appendBodyPairsToStream {
-struct Object {
-    int32_t x;
-    int32_t y;
+struct hknpBodyIdPair {
+    int32_t m_bodyA;
+    int32_t m_bodyB;
 };
 
 struct PointArray {
-    Object* items;
+    hknpBodyIdPair* items;
     int32_t count;
 };
 
@@ -133,9 +133,9 @@ void hknpCollisionCacheManager_appendBodyPairsToStream(void* source, PointArray*
             dest = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(&buffer);
         }
 
-        Object* src = &points->items[i];
-        *(int32_t*)dest = src->x;
-        *(int32_t*)(dest + 4) = src->y;
+        hknpBodyIdPair* src = &points->items[i];
+        *(int32_t*)dest = src->m_bodyA;
+        *(int32_t*)(dest + 4) = src->m_bodyB;
 
         ++buffer.unk14;
         buffer.unk10 += 8;
@@ -304,9 +304,9 @@ hknpCollisionCacheManager::hknpCollisionCacheManager(hkThreadLocalBlockStreamAll
 
 // @f4 0x14176ed70
 namespace ns_hknpCollisionCacheManager_clear {
-struct Object;
+struct hknpCollisionCacheManager;
 
-struct Object
+struct hknpCollisionCacheManager
 {
     uint8_t pad0[0x100];
     unsigned char m100; // +0x100
@@ -334,7 +334,7 @@ struct Object
 
 void hkBlockStreamBase_Stream_clear(void*, void*);
 
-void hknpCollisionCacheManager_clear(Object* apArg1, void* apArg2)
+void hknpCollisionCacheManager_clear(hknpCollisionCacheManager* apArg1, void* apArg2)
 {
     hkBlockStreamBase_Stream_clear(apArg1, apArg2);
     hkBlockStreamBase_Stream_clear(&apArg1->m400, apArg2);

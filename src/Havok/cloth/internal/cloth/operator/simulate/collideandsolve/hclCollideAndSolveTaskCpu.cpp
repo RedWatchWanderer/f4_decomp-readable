@@ -52,7 +52,7 @@ struct hclSimClothData {
   const hclConstraintSet **m_antiPinchConstraintSets;
   int m_numAntiPinchSets;
 };
-struct hclRuntimeCollidable {
+struct hclCollidable {
   char shapeAndTransforms[128];
   bool m_pinchDetectionEnabled;
   char pinchData[15];
@@ -63,7 +63,7 @@ public:
   hclSimClothData *m_simClothData;
   char simulationState[416];
   int m_runtimeCollidablesSize, m_runtimeCollidablesCapacity;
-  hclRuntimeCollidable *m_runtimeCollidables;
+  hclCollidable *m_runtimeCollidables;
   __forceinline int countPinchCollidables() const {
     int pinchCount = 0;
     for (int i = 0; i < m_runtimeCollidablesSize; ++i)
@@ -664,7 +664,7 @@ class hclCollidable : public hkReferencedObject
     }
 };
 
-struct hclPinchedContactData
+struct ContactPoint
 {
     hkVector4f m_contactPoint;
     hkVector4f m_contactNormal;
@@ -677,7 +677,7 @@ class hclPinchedContactHandlerCPU
     hkBool* m_contactEnabledInOut;
     hkBool* m_particlePinchedInOut;
     hkInt8* m_contactPinchPriorityInOut;
-    hclPinchedContactData* m_contactPointsOut;
+    ContactPoint* m_contactPointsOut;
     hkUint16 m_minPinchedParticleIndex;
     // Q14: In the first lane and scalar remainder, select each vector into a local before storing it.
     inline void pinchedContactLogic(hkUint16 particleIndex, const hkSimdFloat32& signedDistance,
@@ -697,7 +697,7 @@ class hclPinchedContactHandlerCPU
             hkSimdFloat32 distance;
             distance.setAdd(signedDistance, pinchRadius);
             const hkVector4fComparison inContact = distance.signBitSet();
-            hclPinchedContactData& data = m_contactPointsOut[localIndex];
+            ContactPoint& data = m_contactPointsOut[localIndex];
             hkVector4f selectedPoint = contactPoint;
             selectedPoint.setSelect(inContact, selectedPoint, data.m_contactPoint);
             data.m_contactPoint = selectedPoint;
@@ -734,7 +734,7 @@ class hclPinchedContactHandlerCPU
             hkSimdFloat32 distance;
             distance.setAdd(signedDistance, pinchRadius);
             const hkVector4fComparison inContact = distance.signBitSet();
-            hclPinchedContactData& data = m_contactPointsOut[localIndex];
+            ContactPoint& data = m_contactPointsOut[localIndex];
             hkVector4f previousVelocity = data.m_contactVelocity;
             data.m_contactPoint.setSelect(inContact, contactPoint, data.m_contactPoint);
             hkVector4f selectedNormal = contactNormal;
@@ -1401,7 +1401,7 @@ class hclCollidable : public hkReferencedObject
     }
 };
 
-struct hclPinchedContactData
+struct ContactPoint
 {
     hkVector4f m_contactPoint;
     hkVector4f m_contactNormal;
@@ -1414,7 +1414,7 @@ class hclPinchedContactHandlerCPU
     hkBool* m_contactEnabledInOut;
     hkBool* m_particlePinchedInOut;
     hkInt8* m_contactPinchPriorityInOut;
-    hclPinchedContactData* m_contactPointsOut;
+    ContactPoint* m_contactPointsOut;
     hkUint16 m_minPinchedParticleIndex;
     // Q14: In the first lane and scalar remainder, select each vector into a local before storing it.
     inline void pinchedContactLogic(hkUint16 particleIndex, const hkSimdFloat32& signedDistance,
@@ -1434,7 +1434,7 @@ class hclPinchedContactHandlerCPU
             hkSimdFloat32 distance;
             distance.setAdd(signedDistance, pinchRadius);
             const hkVector4fComparison inContact = distance.signBitSet();
-            hclPinchedContactData& data = m_contactPointsOut[localIndex];
+            ContactPoint& data = m_contactPointsOut[localIndex];
             hkVector4f selectedPoint = contactPoint;
             selectedPoint.setSelect(inContact, selectedPoint, data.m_contactPoint);
             data.m_contactPoint = selectedPoint;
@@ -1471,7 +1471,7 @@ class hclPinchedContactHandlerCPU
             hkSimdFloat32 distance;
             distance.setAdd(signedDistance, pinchRadius);
             const hkVector4fComparison inContact = distance.signBitSet();
-            hclPinchedContactData& data = m_contactPointsOut[localIndex];
+            ContactPoint& data = m_contactPointsOut[localIndex];
             hkVector4f previousVelocity = data.m_contactVelocity;
             data.m_contactPoint.setSelect(inContact, contactPoint, data.m_contactPoint);
             hkVector4f selectedNormal = contactNormal;

@@ -673,10 +673,10 @@ void BSLightingShaderProperty_PostLinkObject(BSLightingShaderProperty* property,
 
 // @f4 0x1427cc880
 namespace ns_BSLightingShaderProperty_ctor {
-struct Object;
+struct BSLightingShaderProperty;
 struct Object2;
 
-struct Object
+struct BSLightingShaderProperty
 {
     void* volatile m0;
     uint8_t pad8[0x68];
@@ -725,7 +725,7 @@ void BSShaderProperty_SetFlag(void*, int, unsigned char);
 void BSShaderProperty_SetMaterial(void*, void*, int);
 }
 
-void* BSLightingShaderProperty_ctor(Object* apArg1)
+void* BSLightingShaderProperty_ctor(BSLightingShaderProperty* apArg1)
 {
     BSShaderProperty_ctor(apArg1);
     apArg1->m0 = BSLightingShaderProperty_vftable;
@@ -1141,8 +1141,8 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting_Recurse
 
 // @f4 0x1427cd3e0
 namespace ns_BSLightingShaderProperty_GetRootName {
-struct Obj { char m_pad[1]; };
-Obj* BSLightingShaderProperty_GetRootName(Obj* self) { return (Obj*)(self + 0xc0); }
+struct BSLightingShaderProperty { char m_pad[1]; };
+BSLightingShaderProperty* BSLightingShaderProperty_GetRootName(BSLightingShaderProperty* self) { return (BSLightingShaderProperty*)(self + 0xc0); }
 }   // namespace ns_BSLightingShaderProperty_GetRootName
 
 // @f4 0x1427cd3f0
@@ -1333,33 +1333,33 @@ unsigned int BSLightingShaderProperty::AddToDebugTintTable(NiColor const& aColor
 namespace ns_BSLightingShaderProperty_UpdateStencilRef {
 extern "C" uint64_t BSShaderManager_GetShader(uint32_t id);
 
-struct Node {
-    uint8_t* unk00;
-    uint64_t unk08;
+struct BSRenderPass {
+    uint8_t* pCommandBuffer;
+    uint64_t pShader;
     uint8_t unk10[0x28];
-    Node* unk38;
+    BSRenderPass* pNext;
 };
 
-struct List {
+struct BSLightingShaderProperty {
     uint8_t unk00[0x38];
-    Node* head;
+    BSRenderPass* kRenderPassList;
 };
 
-extern "C" void BSLightingShaderProperty_UpdateStencilRef(List* self, uint16_t value)
+extern "C" void BSLightingShaderProperty_UpdateStencilRef(BSLightingShaderProperty* self, uint16_t value)
 {
-    Node* node = self->head;
+    BSRenderPass* node = self->kRenderPassList;
     if (node == nullptr) {
         return;
     }
     do {
         uint64_t id = BSShaderManager_GetShader(4);
-        if (node->unk08 == id) {
-            uint8_t* p = node->unk00;
+        if (node->pShader == id) {
+            uint8_t* p = node->pCommandBuffer;
             if (p != nullptr) {
                 p[7] = static_cast<uint8_t>(value);
             }
         }
-        node = node->unk38;
+        node = node->pNext;
     } while (node != nullptr);
 }
 }   // namespace ns_BSLightingShaderProperty_UpdateStencilRef
@@ -1834,7 +1834,7 @@ struct Inner
     void* value; // 0x48
 };
 
-struct Object
+struct BSLightingShaderProperty
 {
     void* BSLightingShaderProperty_GetBaseTexture() const;
 
@@ -1843,7 +1843,7 @@ struct Object
 };
 
 // Returns the inner object's value.
-void* Object::BSLightingShaderProperty_GetBaseTexture() const
+void* BSLightingShaderProperty::BSLightingShaderProperty_GetBaseTexture() const
 {
     return inner->value;
 }
@@ -1943,12 +1943,12 @@ uint32_t BSEffectShaderData_QAlpha(const void* self)
 
 // @f4 0x1427d01c0
 namespace ns_BSEffectShaderData_QAlphaDestBlend {
-struct UnkObject {
+struct BSEffectShaderData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pNodeFilterFunction;
+    uint64_t spBaseTexture;
+    uint64_t spPaletteTexture;
+    uint64_t spBlockOutTexture;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
@@ -1958,12 +1958,12 @@ struct UnkObject {
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint32_t unk70;
-    int unk74;
+    uint32_t eSrcBlend;
+    int eDestBlend;
 };
 
-int BSEffectShaderData_QAlphaDestBlend(UnkObject* self) {
-    return self->unk74;
+int BSEffectShaderData_QAlphaDestBlend(BSEffectShaderData* self) {
+    return self->eDestBlend;
 }
 }   // namespace ns_BSEffectShaderData_QAlphaDestBlend
 
@@ -1991,16 +1991,16 @@ uint32_t BSEffectShaderData_QBaseTextureProjectedUVs(const void* self)
 
 // @f4 0x1427d01f0
 namespace ns_BSEffectShaderData_QBlockOutTexture {
-struct UnkObject {
+struct BSEffectShaderData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t pNodeFilterFunction;
+    uint64_t spBaseTexture;
+    uint64_t spPaletteTexture;
+    void* spBlockOutTexture;
 };
 
-void* BSEffectShaderData_QBlockOutTexture(UnkObject* self) {
-    return self->unk20;
+void* BSEffectShaderData_QBlockOutTexture(BSEffectShaderData* self) {
+    return self->spBlockOutTexture;
 }
 }   // namespace ns_BSEffectShaderData_QBlockOutTexture
 
@@ -2018,12 +2018,12 @@ uint32_t BSShaderAccumulator_QDepthPassIndex(const void *object) {
 
 // @f4 0x1427d0220
 namespace ns_BSLightingShaderMaterialEnvmap_QEnvTexture {
-struct Obj {
+struct BSLightingShaderMaterialEnvmap {
     char m_pad_0x0[0xc0];
-    void* m_value;
+    void* spEnvTexture;
 };
 
-void* BSLightingShaderMaterialEnvmap_QEnvTexture(Obj* self) { return self->m_value; }
+void* BSLightingShaderMaterialEnvmap_QEnvTexture(BSLightingShaderMaterialEnvmap* self) { return self->spEnvTexture; }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_QEnvTexture
 
 // @f4 0x1427d0230
@@ -2139,12 +2139,12 @@ uint32_t BSEffectShaderData_QLighting(const void* self)
 
 // @f4 0x1427d0280
 namespace ns_BSShadowLight_QMapCount {
-struct Obj {
+struct BSShadowLight {
     char m_pad_0x0[0x190];
-    int m_value;
+    int uiShadowMapCount;
 };
 
-int BSShadowLight_QMapCount(Obj* self) { return self->m_value; }
+int BSShadowLight_QMapCount(BSShadowLight* self) { return self->uiShadowMapCount; }
 }   // namespace ns_BSShadowLight_QMapCount
 
 // @f4 0x1427d0290
@@ -2154,15 +2154,15 @@ struct Inner {
     float value; // 0x80
 };
 
-struct Self {
+struct BSLightingShaderProperty {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
-    Inner* inner; // 0x58
+    Inner* pMaterial; // 0x58
 };
 
 // src: reasoned - reads a float at +0x80 of the object held at +0x58.
-float BSLightingShaderProperty_QMaterialAlpha(Self* self)
+float BSLightingShaderProperty_QMaterialAlpha(BSLightingShaderProperty* self)
 {
-    return self->inner->value;
+    return self->pMaterial->value;
 }
 }   // namespace ns_BSLightingShaderProperty_QMaterialAlpha
 
@@ -2182,16 +2182,16 @@ float BSFadeNode_QPreviousShaderLODLevel(const void* self)
 // @f4 0x1427d02c0
 namespace ns_BSShaderPropertyLightData_QShadowAccumFlags {
 // Reader of a 32-bit field at offset 4 of the object in rcx.
-class Object
+class BSShaderPropertyLightData
 {
 public:
-    int32_t unk00;
-    int32_t value;
+    int32_t uiLightListFence;
+    int32_t uiShadowAccumFlags;
 };
 
-int32_t BSShaderPropertyLightData_QShadowAccumFlags(Object *self)
+int32_t BSShaderPropertyLightData_QShadowAccumFlags(BSShaderPropertyLightData *self)
 {
-    return self->value;
+    return self->uiShadowAccumFlags;
 }
 }   // namespace ns_BSShaderPropertyLightData_QShadowAccumFlags
 
@@ -2202,15 +2202,15 @@ struct Inner {
     float value; // 0x88
 };
 
-struct Self {
+struct BSLightingShaderProperty {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
-    Inner* inner; // 0x58
+    Inner* pMaterial; // 0x58
 };
 
 // src: reasoned - reads a float at +0x88 of the object held at +0x58.
-float BSLightingShaderProperty_QSmoothness(Self* self)
+float BSLightingShaderProperty_QSmoothness(BSLightingShaderProperty* self)
 {
-    return self->inner->value;
+    return self->pMaterial->value;
 }
 }   // namespace ns_BSLightingShaderProperty_QSmoothness
 
@@ -2222,36 +2222,36 @@ uint32_t BSShaderAccumulator_QZPrePass(const void* self)
 
 // @f4 0x1427d02f0
 namespace ns_BSLightingShaderProperty_ReplaceEmitColor {
-struct Object;
+struct BSLightingShaderProperty;
 
-struct Object
+struct BSLightingShaderProperty
 {
     uint8_t pad0[0x30];
     int m30; // +0x30
     uint8_t pad34[0x84];
-    void* mb8; // +0xb8
+    void* pEmitColor; // +0xb8
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void BSShaderProperty_SetFlag(Object*, int, int);
+void BSShaderProperty_SetFlag(BSLightingShaderProperty*, int, int);
 
-void BSLightingShaderProperty_ReplaceEmitColor(Object* apArg1, void* apArg2)
+void BSLightingShaderProperty_ReplaceEmitColor(BSLightingShaderProperty* apArg1, void* apArg2)
 {
     if ((unsigned __int64)(apArg1->m30 & 0x400000) > 0)
     {
-        void* value3 = apArg1->mb8;
+        void* value3 = apArg1->pEmitColor;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value = apArg1->mb8;
+            void* value = apArg1->pEmitColor;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             value3 = value;
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
     }
-    apArg1->mb8 = apArg2;
+    apArg1->pEmitColor = apArg2;
     BSShaderProperty_SetFlag(apArg1, 0 + 0x16, 0);
 }
 }   // namespace ns_BSLightingShaderProperty_ReplaceEmitColor
@@ -2263,15 +2263,15 @@ struct Inner {
     float value; // 0x80
 };
 
-struct Self {
+struct BSLightingShaderProperty {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
-    Inner* inner; // 0x58
+    Inner* pMaterial; // 0x58
 };
 
 // src: reasoned - writes a float at +0x80 of the object held at +0x58.
-void BSLightingShaderProperty_SetMaterialAlpha(Self* self, float value)
+void BSLightingShaderProperty_SetMaterialAlpha(BSLightingShaderProperty* self, float value)
 {
-    self->inner->value = value;
+    self->pMaterial->value = value;
 }
 }   // namespace ns_BSLightingShaderProperty_SetMaterialAlpha
 

@@ -36,9 +36,9 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 class NiCloningProcess;
 
 // src: RTTI (.?AVBSFadeNode@@); the fields this function copies
-struct BSFadeNodeCloneView {
+struct BSFadeNode {
     uint8_t unk000[0x108];
-    uint64_t flags;      // 108 (NiAVObject flags)
+    uint64_t m_uFlags;      // 108 (NiAVObject flags)
     uint8_t unk110[0xc];
     uint8_t unk11C;      // 11C
     uint8_t unk11D[0x7b];
@@ -46,27 +46,27 @@ struct BSFadeNodeCloneView {
     uint32_t unk19C;     // 19C
 };
 
-BSFadeNodeCloneView* BSFadeNode_ctor(void* memory);   // the constructor; returns the object
-void NiNode_CopyMembers(BSFadeNodeCloneView* object, BSFadeNodeCloneView* clone, NiCloningProcess& process);  // copies the members
+BSFadeNode* BSFadeNode_ctor(void* memory);   // the constructor; returns the object
+void NiNode_CopyMembers(BSFadeNode* object, BSFadeNode* clone, NiCloningProcess& process);  // copies the members
 
 // src: Gamebryo (NiAVObject flag updates on a flags word)
 inline void SetFadeNodeFlags(uint64_t& flags, uint64_t bits) throw() { flags |= bits; }
 inline void ClearFadeNodeFlags(uint64_t& flags, uint64_t bits) throw() { flags &= ~bits; }
 
 // src: RTTI (slot 26 of BSFadeNode's vtable) and Gamebryo (CreateClone): a new BSFadeNode on the engine heap (0x1c0 bytes, 16-byte aligned) with the base members, the +0x198/+0x19C/+0x11C fields copied and flag bits 15, 37 and 49 cleared, then 14 and 29 set.
-BSFadeNodeCloneView* CreateClone(BSFadeNodeCloneView* object, NiCloningProcess& process)
+BSFadeNode* CreateClone(BSFadeNode* object, NiCloningProcess& process)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1c0, 0x10, true);
-    BSFadeNodeCloneView* clone = memory ? BSFadeNode_ctor(memory) : 0;
+    BSFadeNode* clone = memory ? BSFadeNode_ctor(memory) : 0;
     NiNode_CopyMembers(object, clone, process);
-    ClearFadeNodeFlags(clone->flags, 0x0002002000008000ull);
+    ClearFadeNodeFlags(clone->m_uFlags, 0x0002002000008000ull);
     clone->unk198 = object->unk198;
     clone->unk19C = object->unk19C;
     clone->unk11C = object->unk11C;
-    SetFadeNodeFlags(clone->flags, 0x20004000);
+    SetFadeNodeFlags(clone->m_uFlags, 0x20004000);
     return clone;
 }
 }   // namespace ns_BSFadeNode_CreateClone
@@ -76,7 +76,7 @@ namespace ns_BSFadeNode_CopyMembers {
 // src: PC_PDB_2019 0x1427d0450
 void NiNode_CopyMembers(void* self, void* dest, void* clone);
 
-struct Node
+struct BSFadeNode
 {
     uint8_t pad[0x108];
     volatile uint64_t flags;
@@ -85,10 +85,10 @@ struct Node
     uint8_t pad3[0x79];
     uint32_t f198;
     uint32_t f19c;
-    void CopyMembers(Node* dest, void* clone);
+    void CopyMembers(BSFadeNode* dest, void* clone);
 };
 
-void Node::CopyMembers(Node* pDest, void* arCloneData)
+void BSFadeNode::CopyMembers(BSFadeNode* pDest, void* arCloneData)
 {
     NiNode_CopyMembers(this, pDest, arCloneData);
     pDest->flags &= 0xfffdffdfffff7fffULL;
@@ -269,24 +269,24 @@ void ResetSettingsDefaults(Settings* self)
 namespace ns_BSFadeNode_OnVisibleFrameOnly {
 extern "C" int BSFadeNode_iFadeCounter;
 
-struct Self {
+struct BSFadeNode {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1A0, unk1A8;
-    int value; // 0x1B0
+    int iFrameCounter; // 0x1B0
 };
 
 // src: reasoned - copies the global int into the member at +0x1B0.
-void BSFadeNode_OnVisibleFrameOnly(Self* self)
+void BSFadeNode_OnVisibleFrameOnly(BSFadeNode* self)
 {
-    self->value = BSFadeNode_iFadeCounter;
+    self->iFrameCounter = BSFadeNode_iFadeCounter;
 }
 }   // namespace ns_BSFadeNode_OnVisibleFrameOnly
 
 // @f4 0x1427d1310
 namespace ns_BSFadeNode_OnVisibleFadeInOnly {
 extern int BSFadeNode_iFadeCounter;
-struct Object {
+struct BSFadeNode {
     char pad00[0x108];
-    uint64_t flags;  // 108
+    uint64_t m_uFlags;  // 108
     char pad110[0x90];
     float a;         // 1A0
     float b;         // 1A4
@@ -296,14 +296,14 @@ struct Object {
 };
 
 // Unless flag bit 37 is set, when the value is 20 below the limit at 0x1438c4e6c: resets the three weights and sets the flag.
-void BSFadeNode_OnVisibleFadeInOnly(Object* object)
+void BSFadeNode_OnVisibleFadeInOnly(BSFadeNode* object)
 {
-    uint64_t flags = object->flags;
+    uint64_t flags = object->m_uFlags;
     if (!(static_cast<uint8_t>(flags >> 37) & 1) && object->value < BSFadeNode_iFadeCounter - 20) {
         object->c = 1.0f;
         object->b = 1.0f;
         object->a = 1.0f;
-        object->flags = flags | 0x2000000000;
+        object->m_uFlags = flags | 0x2000000000;
     }
 }
 }   // namespace ns_BSFadeNode_OnVisibleFadeInOnly
@@ -321,7 +321,7 @@ extern float BSFadeNode_fInteriorMeshLODLevel2Fade[];
 extern char BSTreeNode_ms_RTTI;
 extern bool BSShaderManager_St_bInterior;
 
-class Object
+class BSFadeNode
 {
 public:
     virtual void v00();
@@ -331,17 +331,17 @@ public:
     char pad08[0xb4];
     float level;                         // 0xbc
     char pad0c0[0x48];
-    uint64_t flags;                      // 0x108
+    uint64_t m_uFlags;                      // 0x108
     char pad110[0xc];
     uint8_t kind;                        // 0x11c
 
     void BSFadeNode_GetMeshLODFadeDistances(float* first, float* second);
 };
 
-void Object::BSFadeNode_GetMeshLODFadeDistances(float* first, float* second)
+void BSFadeNode::BSFadeNode_GetMeshLODFadeDistances(float* first, float* second)
 {
     float scale = real_3f800000;
-    if ((uint8_t)(flags >> 32) & 1)
+    if ((uint8_t)(m_uFlags >> 32) & 1)
         scale = powf(BSFadeNode_fMeshLODFadePercent, logf(level / BSFadeNode_fMeshLODFadeBound) * fInvLog2);
     uint32_t index;
     if (kind == 4 && GetType() == &BSTreeNode_ms_RTTI)
@@ -356,17 +356,17 @@ void Object::BSFadeNode_GetMeshLODFadeDistances(float* first, float* second)
 // @f4 0x1427d1aa0
 namespace ns_BSFadeNode_UpdateDownwardPass {
 // The state shared by one pass over a collection.
-struct VisitState {
-    bool GetChanged() const { return (flags >> 21) & 1; }
+struct NiUpdateData {
+    bool GetChanged() const { return (Flags >> 21) & 1; }
 
     uint8_t unknown00[0x10];
-    uint32_t flags;
-    uint32_t count;
-    int32_t depth;
+    uint32_t Flags;
+    uint32_t RenderObjects;
+    int32_t FadeNodeDepth;
 };
 
 // The root of a static collection.  src: RTTI (BGSStaticCollection::RootFacade)
-struct RootFacade {
+struct BSFadeNode {
     bool GetLocked() const { return (flags >> 29) & 1; }
 
     uint8_t unknown000[0x108];
@@ -374,23 +374,23 @@ struct RootFacade {
     uint8_t unknown110[0x68];
     uint32_t expectedCount;
 
-    void BSFadeNode_UpdateDownwardPass(VisitState* state);
+    void BSFadeNode_UpdateDownwardPass(NiUpdateData* state);
 };
 
-void NiNode_UpdateDownwardPass(RootFacade* root, VisitState* state);
-void BSFadeNode_ComputeGeomArray(RootFacade* root);
-void BSFadeNode_ClearGeomArray(RootFacade* root);
-void BSFadeNode_MergeWorldBounds(RootFacade* root);
+void NiNode_UpdateDownwardPass(BSFadeNode* root, NiUpdateData* state);
+void BSFadeNode_ComputeGeomArray(BSFadeNode* root);
+void BSFadeNode_ClearGeomArray(BSFadeNode* root);
+void BSFadeNode_MergeWorldBounds(BSFadeNode* root);
 
 // Visits the collection; the outermost pass also refreshes it and records whether it changed.
-void RootFacade::BSFadeNode_UpdateDownwardPass(VisitState* state)
+void BSFadeNode::BSFadeNode_UpdateDownwardPass(NiUpdateData* state)
 {
-    if (++state->depth == 1) {
-        state->count = 0;
+    if (++state->FadeNodeDepth == 1) {
+        state->RenderObjects = 0;
         NiNode_UpdateDownwardPass(this, state);
-        if (state->count == expectedCount && !GetLocked()) {
+        if (state->RenderObjects == expectedCount && !GetLocked()) {
             BSFadeNode_MergeWorldBounds(this);
-        } else if (state->count != 0) {
+        } else if (state->RenderObjects != 0) {
             BSFadeNode_ComputeGeomArray(this);
         } else {
             BSFadeNode_ClearGeomArray(this);
@@ -399,15 +399,15 @@ void RootFacade::BSFadeNode_UpdateDownwardPass(VisitState* state)
     } else {
         NiNode_UpdateDownwardPass(this, state);
     }
-    if (state->depth == 1) {
+    if (state->FadeNodeDepth == 1) {
         if (state->GetChanged()) {
             flags |= 0x200000000ull;
         } else {
             flags &= ~0x200000000ull;
         }
-        state->flags &= ~0x200000u;
+        state->Flags &= ~0x200000u;
     }
-    --state->depth;
+    --state->FadeNodeDepth;
 }
 }   // namespace ns_BSFadeNode_UpdateDownwardPass
 
@@ -537,12 +537,12 @@ void BSFadeNode_UpdateUpwardPass_Object::BSFadeNode_UpdateUpwardPass()
 
 // @f4 0x1427d1d40
 namespace ns_BSFadeNode_SetLODMultType {
-struct Obj {
+struct BSFadeNode {
     char m_pad_0x0[0x11c];
     unsigned char m_value;
 };
 
-void BSFadeNode_SetLODMultType(Obj* self, unsigned char v) { self->m_value = v; }
+void BSFadeNode_SetLODMultType(BSFadeNode* self, unsigned char v) { self->m_value = v; }
 }   // namespace ns_BSFadeNode_SetLODMultType
 
 // @f4 0x1427d1f40
@@ -851,7 +851,7 @@ bool BSFadeNode::AtomicUpdateGeomArray(bool abBreak)
 namespace ns_BSFadeNode_UpdateGeomArray {
 struct Entry;
 
-struct EntryOwner
+struct BSFadeNode
 {
     uint8_t ownerState[0x108];
     uint64_t flags : 32;
@@ -862,11 +862,11 @@ struct EntryOwner
     uint32_t count;
 };
 
-void BSFadeNode_ComputeGeomArray(EntryOwner* owner, uint32_t count);
-void BSFadeNode_ClearGeomArray(EntryOwner* owner);
-void BSFadeNode_MergeWorldBounds(EntryOwner* owner);
+void BSFadeNode_ComputeGeomArray(BSFadeNode* owner, uint32_t count);
+void BSFadeNode_ClearGeomArray(BSFadeNode* owner);
+void BSFadeNode_MergeWorldBounds(BSFadeNode* owner);
 
-bool BSFadeNode_UpdateGeomArray(EntryOwner* owner, uint32_t count)
+bool BSFadeNode_UpdateGeomArray(BSFadeNode* owner, uint32_t count)
 {
     if (count == owner->count && !(static_cast<uint8_t>(owner->flags >> 29) & 1))
         return false;
@@ -904,18 +904,18 @@ struct Array {
     uint32_t count;
 };
 
-struct Object {
+struct BSFadeNode {
     uint8_t unk00[0x108];
     uint64_t flags;
     uint8_t unk110[0x58];
     Array array;
 };
 
-void BSFadeNode_ClearGeomArray(Object* object);
-void DoBuildGeomArray_Recurse(Object2* iter, Object* object, uint32_t arg);
-void BSFadeNode_MergeWorldBounds(Object* object);
+void BSFadeNode_ClearGeomArray(BSFadeNode* object);
+void DoBuildGeomArray_Recurse(Object2* iter, BSFadeNode* object, uint32_t arg);
+void BSFadeNode_MergeWorldBounds(BSFadeNode* object);
 
-void BSFadeNode_ComputeGeomArray(Object* object)
+void BSFadeNode_ComputeGeomArray(BSFadeNode* object)
 {
     BSFadeNode_ClearGeomArray(object);
     object->flags |= 0x4000;
@@ -1393,9 +1393,9 @@ struct Array {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10
 };
-struct Object {
+struct BSShaderPropertyLightData {
     char pad00[0x10];
-    Array array;  // 10
+    Array lLightList;  // 10
 };
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -1412,9 +1412,9 @@ inline void DestroyArray(Array* array)
 }
 
 // Destroys the array at +0x10.
-void BSShaderPropertyLightData_dtor(Object* object)
+void BSShaderPropertyLightData_dtor(BSShaderPropertyLightData* object)
 {
-    DestroyArray(&object->array);
+    DestroyArray(&object->lLightList);
 }
 }   // namespace ns_BSShaderPropertyLightData_dtor
 
@@ -1454,14 +1454,14 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct FlattenedGeometryData
 {
 	char pad00[0x10];
 	NiRefObject* p10;
 };
 
 
-Object* BSFadeNode_FlattenedGeometryData_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+FlattenedGeometryData* BSFadeNode_FlattenedGeometryData_scalar_deleting_dtor(FlattenedGeometryData* apThis, unsigned int auiFlags)
 {
 	if (NiRefObject* p10 = apThis->p10)
 	{
@@ -1481,9 +1481,9 @@ Object* BSFadeNode_FlattenedGeometryData_scalar_deleting_dtor(Object* apThis, un
 // @f4 0x1427d2ff0
 namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add {
 struct Object;
-struct Arg1;
+struct FlattenedGeometryData;
 struct Elem2_0;
-struct Type3_10;
+struct BSGeometry;
 
 struct Object
 {
@@ -1491,13 +1491,13 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct FlattenedGeometryData
 {
 	unsigned int u0;
 	unsigned int u4;
 	unsigned int u8;
 	unsigned int uc;
-	Type3_10* p10;
+	BSGeometry* p10;
 	unsigned int u18;
 };
 
@@ -1507,18 +1507,18 @@ struct Elem2_0
 	unsigned int u4;
 	unsigned int u8;
 	unsigned int uc;
-	Type3_10* p10;
+	BSGeometry* p10;
 	unsigned int u18;
 	char pad1c[0x4];
 };
 
-struct Type3_10
+struct BSGeometry
 {
 	char pad00[0x8];
 	volatile long u8;
 };
 
-unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add(Object* apThis, FlattenedGeometryData* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -1535,7 +1535,7 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 	v2->uc = apArg1->uc;
 	v2->uc = apArg1->uc;
 	v2->p10 = apArg1->p10;
-	Type3_10* p102 = apArg1->p10;
+	BSGeometry* p102 = apArg1->p10;
 	if (p102)
 	{
 	_InterlockedIncrement(&p102->u8);
@@ -1717,15 +1717,15 @@ uint32_t ShadowSceneNode_QAlwaysUpdateLights(const void* self)
 
 // @f4 0x1427d32b0
 namespace ns_NiUpdateData_QFadeNodeDepth {
-struct UnkObject {
+struct NiUpdateData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pCamera;
     uint64_t unk10;
-    int unk18;
+    int FadeNodeDepth;
 };
 
-int NiUpdateData_QFadeNodeDepth(UnkObject* self) {
-    return self->unk18;
+int NiUpdateData_QFadeNodeDepth(NiUpdateData* self) {
+    return self->FadeNodeDepth;
 }
 }   // namespace ns_NiUpdateData_QFadeNodeDepth
 
@@ -1742,29 +1742,29 @@ float BSFadeNode_QFadeOutMultiplier(int32_t index)
 
 // @f4 0x1427d32f0
 namespace ns_BSFadeNode_QForceNoLightingUpdate {
-struct Object {
+struct BSFadeNode {
     char pad00[0x108];
-    uint64_t flags;  // 108
+    uint64_t m_uFlags;  // 108
 };
 
 // Bit 51 of the flags at +0x108.
-uint32_t BSFadeNode_QForceNoLightingUpdate(Object* object)
+uint32_t BSFadeNode_QForceNoLightingUpdate(BSFadeNode* object)
 {
-    return (object->flags >> 51) & 1;
+    return (object->m_uFlags >> 51) & 1;
 }
 }   // namespace ns_BSFadeNode_QForceNoLightingUpdate
 
 // @f4 0x1427d3300
 namespace ns_BSFadeNode_QMeshLODUseBoundScale {
-struct Object {
+struct BSFadeNode {
     char pad00[0x108];
-    uint64_t flags;  // 108
+    uint64_t m_uFlags;  // 108
 };
 
 // Bit 32 of the flags at +0x108.
-uint32_t BSFadeNode_QMeshLODUseBoundScale(Object* object)
+uint32_t BSFadeNode_QMeshLODUseBoundScale(BSFadeNode* object)
 {
-    return (object->flags >> 32) & 1;
+    return (object->m_uFlags >> 32) & 1;
 }
 }   // namespace ns_BSFadeNode_QMeshLODUseBoundScale
 
@@ -1780,29 +1780,29 @@ int BSFadeNode_QMinNearDistance(void)
 
 // @f4 0x1427d3320
 namespace ns_BSFadeNode_QNeedsLightingUpdate {
-struct Object {
+struct BSFadeNode {
     char pad00[0x108];
-    uint64_t flags;  // 108
+    uint64_t m_uFlags;  // 108
 };
 
 // Bit 33 of the flags at +0x108.
-uint32_t BSFadeNode_QNeedsLightingUpdate(Object* object)
+uint32_t BSFadeNode_QNeedsLightingUpdate(BSFadeNode* object)
 {
-    return (object->flags >> 33) & 1;
+    return (object->m_uFlags >> 33) & 1;
 }
 }   // namespace ns_BSFadeNode_QNeedsLightingUpdate
 
 // @f4 0x1427d3330
 namespace ns_NiUpdateData_QRenderObjects {
-struct UnkObject {
+struct NiUpdateData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    int unk14;
+    uint64_t pCamera;
+    uint32_t Flags;
+    int RenderObjects;
 };
 
-int NiUpdateData_QRenderObjects(UnkObject* self) {
-    return self->unk14;
+int NiUpdateData_QRenderObjects(NiUpdateData* self) {
+    return self->RenderObjects;
 }
 }   // namespace ns_NiUpdateData_QRenderObjects
 

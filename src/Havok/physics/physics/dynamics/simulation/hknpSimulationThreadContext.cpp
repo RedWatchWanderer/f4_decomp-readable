@@ -162,21 +162,21 @@ Object* hknpSimulationThreadContext_ctor(Object* apThis)
 
 // @f4 0x14176b490
 namespace ns_hknpSimulationThreadContext_appendCommands {
-struct Child
+struct hkBlockStreamCommandWriter
 {
     char pad00[0x10];
     char sub[1];                // 0x10
 };
 
-struct Owner
+struct hknpSimulationThreadContext
 {
     char pad00[0x270];
-    void* field270;             // 0x270
+    void* m_tempAllocator;             // 0x270
     char pad278[0x28];
     char block2a0[8];           // 0x2a0
-    uint32_t count2a8;          // 0x2a8
+    uint32_t m_commandBlockStream_m_numTotalElements;          // 0x2a8
     char pad2ac[0xf4];
-    Child* child;     // 0x3a0
+    hkBlockStreamCommandWriter* child;     // 0x3a0
 
     void hknpSimulationThreadContext_appendCommands(void* arg);
 };
@@ -184,12 +184,12 @@ struct Owner
 void hkBlockStreamBase_Writer_finalize(void* sub);
 void hkBlockStreamBase_Stream_append(void* arg, void* field270, void* block);
 
-void Owner::hknpSimulationThreadContext_appendCommands(void* arg)
+void hknpSimulationThreadContext::hknpSimulationThreadContext_appendCommands(void* arg)
 {
     if (child)
         hkBlockStreamBase_Writer_finalize(child->sub);
-    if (count2a8)
-        hkBlockStreamBase_Stream_append(arg, field270, block2a0);
+    if (m_commandBlockStream_m_numTotalElements)
+        hkBlockStreamBase_Stream_append(arg, m_tempAllocator, block2a0);
 }
 }   // namespace ns_hknpSimulationThreadContext_appendCommands
 
@@ -198,16 +198,16 @@ namespace ns_hknpSimulationThreadContext_dispatchCommands {
 extern "C" void hkBlockStreamBase_Writer_finalize(void* self);
 extern "C" void hknpCommandGrid_dispatchCommands(void* self, void* arg);
 
-struct Cls {
+struct hknpSimulationThreadContext {
     uint8_t unk00[0x3a0];
-    void* ptr3a0;
-    void* ptr3a8;
+    void* m_commandWriter;
+    void* m_commandGrid;
 };
 
-extern "C" void hknpSimulationThreadContext_dispatchCommands(Cls* self, void* arg)
+extern "C" void hknpSimulationThreadContext_dispatchCommands(hknpSimulationThreadContext* self, void* arg)
 {
-    if (self->ptr3a8 != nullptr) {
-        void* p = self->ptr3a0;
+    if (self->m_commandGrid != nullptr) {
+        void* p = self->m_commandWriter;
         if (p != nullptr) {
             hkBlockStreamBase_Writer_finalize(reinterpret_cast<uint8_t*>(p) + 0x10);
         }
@@ -215,7 +215,7 @@ extern "C" void hknpSimulationThreadContext_dispatchCommands(Cls* self, void* ar
             void** vtable = *reinterpret_cast<void***>(self);
             arg = vtable[0x598 / 8];
         }
-        hknpCommandGrid_dispatchCommands(self->ptr3a8, arg);
+        hknpCommandGrid_dispatchCommands(self->m_commandGrid, arg);
     }
 }
 }   // namespace ns_hknpSimulationThreadContext_dispatchCommands
@@ -259,7 +259,7 @@ void hkThreadLocalBlockStreamAllocator_clear(void* item);
 void hkBlockStreamBase_Stream_clear(void* subobject, void* arg);
 
 // src: vtable layout - slot 8 unregisters the tracked list from its owner.
-struct UnregisterInterface {
+struct hknpConstraintSolver {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void slot2() = 0;
@@ -272,27 +272,27 @@ struct UnregisterInterface {
 };
 
 // Owner object referenced through offset 0x30.
-struct Owner {
+struct hknpModifierManager {
     char unk00[0x568];
-    UnregisterInterface* iface;
+    hknpConstraintSolver* iface;
 };
 
 // Polymorphic object owned through offset 0x3a0.  src: RTTI
-struct Owned {
-    virtual ~Owned() {}
+struct hkBlockStreamCommandWriter {
+    virtual ~hkBlockStreamCommandWriter() {}
 };
 
 // Layout of the object this routine tears down.
-struct Target {
+struct hknpSimulationThreadContext {
     char unk00[0x30];
-    Owner* owner;
+    hknpModifierManager* m_modifierManager;
     char unk38[0x238];
-    void* first;
-    void* last;
-    void* capacity;
+    void* m_tempAllocator;
+    void* m_heapAllocator;
+    void* m_jacobianAllocator;
     char listHead[0x18];
     char subobject[0x100];
-    Owned* owned;
+    hkBlockStreamCommandWriter* m_commandWriter;
 };
 
 // Frees a single tracked element through the thread-local allocator.
@@ -303,21 +303,21 @@ static void releaseItem(void* item)
     memory->allocator->deallocate(item, 0x58);
 }
 
-void hknpSimulationThreadContext_shutdownThreadContext(Target* self, void* tempAllocator, void* heapAllocator)
+void hknpSimulationThreadContext_shutdownThreadContext(hknpSimulationThreadContext* self, void* tempAllocator, void* heapAllocator)
 {
-    delete self->owned;
-    self->owned = nullptr;
+    delete self->m_commandWriter;
+    self->m_commandWriter = nullptr;
     hkBlockStreamBase_Stream_clear(self->subobject, heapAllocator);
 
-    if (self->first != self->last && self->first)
-        releaseItem(self->first);
-    if (self->last)
-        releaseItem(self->last);
+    if (self->m_tempAllocator != self->m_heapAllocator && self->m_tempAllocator)
+        releaseItem(self->m_tempAllocator);
+    if (self->m_heapAllocator)
+        releaseItem(self->m_heapAllocator);
 
-    self->first = nullptr;
-    self->last = nullptr;
-    self->capacity = nullptr;
-    self->owner->iface->unregister(&self->listHead, 3);
+    self->m_tempAllocator = nullptr;
+    self->m_heapAllocator = nullptr;
+    self->m_jacobianAllocator = nullptr;
+    self->m_modifierManager->iface->unregister(&self->listHead, 3);
 }
 }   // namespace ns_hknpSimulationThreadContext_shutdownThreadContext
 
@@ -382,7 +382,7 @@ public:
     };
 };
 
-class LocalHkBlockStreamCommandWriter : public hkReferencedObject
+class hkBlockStreamCommandWriter : public hkReferencedObject
 {
 public:
     hkBlockStreamBase::Writer m_writer;   // 10
@@ -400,7 +400,7 @@ public:
     uint8_t unk280[0x2a0 - 0x280];
     hkBlockStreamBase::Stream m_commandBlockStream;       // 2a0
     uint8_t unk2b0[0x3a0 - 0x2b0];
-    LocalHkBlockStreamCommandWriter* m_commandWriter;          // 3a0
+    hkBlockStreamCommandWriter* m_commandWriter;          // 3a0
     uint8_t unk3a8[0x3b0 - 0x3a8];
     hkBlockStreamBase::Range m_commandRange;              // 3b0
 };

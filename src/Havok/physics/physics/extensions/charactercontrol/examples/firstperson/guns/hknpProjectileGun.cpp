@@ -104,7 +104,7 @@ void hknpGunProjectile_dtor(void* self)
 
 // @f4 0x141f8c6b0
 namespace ns_hknpGunProjectile_destroy {
-struct Operator {
+struct hknpGunProjectile {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -113,7 +113,7 @@ struct Operator {
 };
 
 // Activates the operator once: calls its fifth virtual function unless bit 0 of +0x10 is set, then sets the bit.
-void hknpGunProjectile_destroy(Operator* object)
+void hknpGunProjectile_destroy(hknpGunProjectile* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
     if (!(bytes[0x10] & 1)) {
@@ -128,31 +128,31 @@ namespace ns_hknpGunProjectile_setHitListening {
 void hknpWorld_enableBodyFlags(void* context, uint32_t id, uint32_t mask, uint32_t extra);
 void hknpWorld_disableBodyFlags(void* context, uint32_t id, uint32_t mask, uint32_t extra);
 
-struct Object
+struct hknpGunProjectile
 {
-    bool IsEnabled() const { return (flags >> 2) & 1; }
+    bool IsEnabled() const { return (m_flags >> 2) & 1; }
 
     void hknpGunProjectile_setHitListening(void* context, bool enable);
 
     char pad00[0x10];
-    uint8_t flags;      // 0x10
+    uint8_t m_flags;      // 0x10
     char pad11[3];
-    uint32_t id;        // 0x14
+    uint32_t m_bodyId;        // 0x14
 };
 
-void Object::hknpGunProjectile_setHitListening(void* context, bool enable)
+void hknpGunProjectile::hknpGunProjectile_setHitListening(void* context, bool enable)
 {
     if (enable != IsEnabled())
     {
         if (enable)
         {
-            hknpWorld_enableBodyFlags(context, id, 0x80, 0);
-            flags |= 4;
+            hknpWorld_enableBodyFlags(context, m_bodyId, 0x80, 0);
+            m_flags |= 4;
         }
         else
         {
-            hknpWorld_disableBodyFlags(context, id, 0x80, 0);
-            flags &= ~4;
+            hknpWorld_disableBodyFlags(context, m_bodyId, 0x80, 0);
+            m_flags &= ~4;
         }
     }
 }
@@ -188,7 +188,7 @@ void hknpGunProjectile_removeFromWorld(char* object, void* registry)
 
 // @f4 0x141f8c7b0
 namespace ns_hknpGunProjectile_update {
-struct Operator {
+struct hknpGunProjectile {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -200,7 +200,7 @@ struct Operator {
 
 // Unless the operator is disabled (bit 0 of +0x10), advances its time (+0x18) by the step and runs its seventh
 // virtual function with the same arguments.
-void hknpGunProjectile_update(Operator* object, void* first, float delta)
+void hknpGunProjectile_update(hknpGunProjectile* object, void* first, float delta)
 {
     char* bytes = reinterpret_cast<char*>(object);
     if (!(bytes[0x10] & 1)) {
@@ -298,22 +298,22 @@ void hknpGunProjectile::onDestroy(hknpWorld* npWorld)
 
 // @f4 0x141f8caa0
 namespace ns_hknpGunProjectile_destroyBody {
-struct Object;
+struct hknpGunProjectile;
 
-struct Object
+struct hknpGunProjectile
 {
     uint8_t pad0[0x14];
-    int m14; // +0x14
+    int m_bodyId; // +0x14
 };
 
-void hknpGunProjectile_removeFromWorld(Object*);
+void hknpGunProjectile_removeFromWorld(hknpGunProjectile*);
 
-void hknpGunProjectile_destroyBody(Object* apArg1)
+void hknpGunProjectile_destroyBody(hknpGunProjectile* apArg1)
 {
-    if (apArg1->m14 != 0x7fffffff)
+    if (apArg1->m_bodyId != 0x7fffffff)
     {
         hknpGunProjectile_removeFromWorld(apArg1);
-        apArg1->m14 = 0x7fffffff;
+        apArg1->m_bodyId = 0x7fffffff;
     }
 }
 }   // namespace ns_hknpGunProjectile_destroyBody
@@ -374,27 +374,27 @@ hknpProjectileGun::hknpProjectileGun(hknpWorld* npWorld)
 
 // @f4 0x141f8cb50
 namespace ns_hknpProjectileGun_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpProjectileGun;
 
-struct Object
+struct hknpProjectileGun
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    void* m50; // +0x50
-    int m58; // +0x58
-    unsigned int m5c; // +0x5c
+    void* m_projectiles_m_data; // +0x50
+    int m_projectiles_m_size; // +0x58
+    unsigned int m_projectiles_m_capacityAndFlags; // +0x5c
 };
 
 extern unsigned char hknpProjectileGun_vftable[];
 void hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hknpProjectileGun_ctor(Object* apArg1)
+void* hknpProjectileGun_ctor(hknpProjectileGun* apArg1)
 {
     hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag(apArg1);
     apArg1->m0 = hknpProjectileGun_vftable;
-    apArg1->m5c = 0x80000000;
-    apArg1->m50 = 0;
-    apArg1->m58 = 0;
+    apArg1->m_projectiles_m_capacityAndFlags = 0x80000000;
+    apArg1->m_projectiles_m_data = 0;
+    apArg1->m_projectiles_m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hknpProjectileGun_ctor_hkFinishLoadedObjectFlag
@@ -418,42 +418,42 @@ void* hknpWorld_getEventSignal(void* handle, int type);
 void hkSignal_unsubscribeAll(void* target, void* value);
 void hknpFirstPersonGun_dtor(void* self);
 
-struct ProjectileGun {
+struct hknpProjectileGun {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_name;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_listeners_m_data;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    void* data;
-    uint32_t unk58;
-    int32_t count;
-    uint64_t unk60;
+    void* m_projectiles_m_data;
+    uint32_t m_projectiles_m_size;
+    int32_t m_projectiles_m_capacityAndFlags;
+    uint64_t m_npWorld;
 };
 
-void hknpProjectileGun_dtor(ProjectileGun* self)
+void hknpProjectileGun_dtor(hknpProjectileGun* self)
 {
     self->vtable = &hknpProjectileGun_vftable;
     hknpProjectileGun_clearProjectiles(self);
 
-    void* handle = reinterpret_cast<void*>(self->unk60);
+    void* handle = reinterpret_cast<void*>(self->m_npWorld);
     void* result = hknpWorld_getEventSignal(handle, 3);
     hkSignal_unsubscribeAll(result, self);
 
-    int32_t count = self->count;
-    self->unk58 = 0;
+    int32_t count = self->m_projectiles_m_capacityAndFlags;
+    self->m_projectiles_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(self->data, bytes);
+        allocator->unk20(self->m_projectiles_m_data, bytes);
     }
-    self->data = 0;
-    self->count = static_cast<int32_t>(0x80000000u);
+    self->m_projectiles_m_data = 0;
+    self->m_projectiles_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 
     hknpFirstPersonGun_dtor(self);
 }
@@ -826,23 +826,23 @@ struct StepContext;
 void hknpGunProjectile_update(StepItem* item, StepContext* context, float deltaTime);
 
 // Owner of a list of items stepped together with a shared context.
-struct StepGroup
+struct hknpProjectileGun
 {
     uint8_t header[0x50];
-    StepItem** items;      // 0x50
-    int itemCount;         // 0x58
-    int itemCapacity;      // 0x5c
-    StepContext* context;  // 0x60
+    StepItem** m_projectiles_m_data;      // 0x50
+    int m_projectiles_m_size;         // 0x58
+    int m_projectiles_m_capacityAndFlags;      // 0x5c
+    StepContext* m_npWorld;  // 0x60
 
     void hknpProjectileGun_updateProjectiles(float deltaTime);
 };
 
 // Steps every item by the elapsed time.
-void StepGroup::hknpProjectileGun_updateProjectiles(float deltaTime)
+void hknpProjectileGun::hknpProjectileGun_updateProjectiles(float deltaTime)
 {
-    int count = itemCount;
+    int count = m_projectiles_m_size;
     for (int i = 0; i < count; ++i)
-        hknpGunProjectile_update(items[i], context, deltaTime);
+        hknpGunProjectile_update(m_projectiles_m_data[i], m_npWorld, deltaTime);
 }
 }   // namespace ns_hknpProjectileGun_updateProjectiles
 
@@ -901,7 +901,7 @@ __forceinline void hkArray<T>::pushBack(const T& value) {
 struct hkpWorld;
 void hknpGunProjectile_addToWorld(hkReferencedObject* object, hkpWorld* world);
 
-struct hkObjectList {
+struct hknpProjectileGun {
     void hknpProjectileGun_addProjectile(hkpWorld* world, hkReferencedObject* object);
 
     uint8_t unk00[0x50];
@@ -909,7 +909,7 @@ struct hkObjectList {
 };
 
 // Adds a reference to object, stores it and registers it with the world.
-void hkObjectList::hknpProjectileGun_addProjectile(hkpWorld* world, hkReferencedObject* object) {
+void hknpProjectileGun::hknpProjectileGun_addProjectile(hkpWorld* world, hkReferencedObject* object) {
     object->addReference();
     objects.pushBack(object);
     hknpGunProjectile_addToWorld(object, world);
@@ -1271,7 +1271,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hkArrayBase_hknpGunProjectile_clearAndDeallocate {
 typedef void* Element;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -1284,10 +1284,10 @@ struct Array
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hknpGunProjectile_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hknpGunProjectile_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hknpGunProjectile_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hknpGunProjectile_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)

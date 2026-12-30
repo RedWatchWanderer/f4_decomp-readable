@@ -13,12 +13,12 @@
 
 // @f4 0x141ca7d00
 namespace ns_QueuedFile_GetChildCount {
-struct Obj {
+struct QueuedFile {
     char m_pad_0x0[0x50];
     char* m_value;
 };
 
-int QueuedFile_GetChildCount(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x38) : 0; }
+int QueuedFile_GetChildCount(QueuedFile* self) { return self->m_value ? *(int*)(self->m_value + 0x38) : 0; }
 }   // namespace ns_QueuedFile_GetChildCount
 
 // @f4 0x141ca7d20
@@ -54,7 +54,7 @@ namespace ns_QueuedFile_QQueueing {
 // An object whose state is shared: other code claims and releases it while users are still reading
 // it, so the state word is written by operations that must not lose an update. Only that one word
 // is looked at here.
-struct SharedState {
+struct QueuedFile {
     uint8_t unknown00[0x58];   // +0x00  the rest of the object, untouched here
     volatile uint32_t state;   // +0x58  the state itself, changed while readers are looking
 };
@@ -62,7 +62,7 @@ struct SharedState {
 // Whether the object is currently in the one state this question is about. The state takes more
 // than one value; anything else, including a change that lands between the read and the answer,
 // counts as no.
-bool QueuedFile_QQueueing(SharedState* self)
+bool QueuedFile_QQueueing(QueuedFile* self)
 {
     return self->state == 1;
 }
@@ -73,7 +73,7 @@ namespace ns_QueuedFile_QueueMe {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // src: PC_PDB_2019 0x141ca7d50 (QueuedFile, fields read only)
-struct LocalQueuedFile {
+struct QueuedFile {
     virtual void Slot0();  virtual void Slot1();  virtual void Slot2();  virtual void Slot3();
     virtual void Slot4();  virtual void Slot5();  virtual void Slot6();  virtual void Slot7();
     virtual void Slot8();  virtual void Slot9();
@@ -83,10 +83,10 @@ struct LocalQueuedFile {
     void QueuedFile_QueueMe();
 };
 
-void QueuedFile_CheckFinished(LocalQueuedFile* file);  // src: PC_PDB_2019 QueuedFile::CheckFinished
+void QueuedFile_CheckFinished(QueuedFile* file);  // src: PC_PDB_2019 QueuedFile::CheckFinished
 
 // src: PC_PDB_2019 0x141ca7d50 (QueuedFile::QueueMe)
-void LocalQueuedFile::QueuedFile_QueueMe() {
+void QueuedFile::QueuedFile_QueueMe() {
     long current = uiState;
     for (;;) {
         long expected;
@@ -380,15 +380,15 @@ void QueuedFile::Cancel(BS_TASK_STATE aePreviousState, void* apTaskOwner)
 
 // @f4 0x141ca8080
 namespace ns_QueuedFile_AddChild {
-struct Object;
+struct QueuedFile;
 struct Object2;
 struct Object3;
-struct Object4;
+struct QueuedChildren;
 
-struct Object
+struct QueuedFile
 {
     uint8_t pad0[0x50];
-    Object4* m50;
+    QueuedChildren* pChildren;
 };
 
 struct Object2
@@ -407,7 +407,7 @@ struct Object3
     int m30;
 };
 
-struct Object4
+struct QueuedChildren
 {
     uint8_t pad0[0x8];
     unsigned char m8;
@@ -420,10 +420,10 @@ void MemoryManager_UpdateInitState(void*, void*);
 void BSTArrayBase_ctor(void*);
 void BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void*, void*);
 
-void QueuedFile_AddChild(Object* apArg1, Object3* apArg2)
+void QueuedFile_AddChild(QueuedFile* apArg1, Object3* apArg2)
 {
     void* tmp;
-    if (apArg1->m50 == 0)
+    if (apArg1->pChildren == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -442,13 +442,13 @@ void QueuedFile_AddChild(Object* apArg1, Object3* apArg2)
         {
             value5 = 0;
         }
-        apArg1->m50 = (Object4*)value5;
+        apArg1->pChildren = (QueuedChildren*)value5;
     }
     tmp = apArg2;
     if (apArg2 != 0)
     {
         _InterlockedIncrement((long*)&apArg2->m30);
-        BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(&apArg1->m50->m8, &tmp);
+        BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(&apArg1->pChildren->m8, &tmp);
         if (_InterlockedDecrement((long*)&apArg2->m30) == 0)
         {
             apArg2->vf0(1);
@@ -485,42 +485,42 @@ long LockWord::QueuedFile_BeginQueuing()
 
 // @f4 0x141ca8160
 namespace ns_QueuedFile_NotifyChildFinished {
-struct Counter {
+struct QueuedChildren {
     volatile long count;  // 00
 };
 
-struct Object {
+struct QueuedFile {
     char unk00[0x50];
-    Counter* counter;  // 50
+    QueuedChildren* pChildren;  // 50
 };
 
-void QueuedFile_CheckFinished(Object* object);
+void QueuedFile_CheckFinished(QueuedFile* object);
 
 // src: reasoned; counts one more job, then QueuedFile_CheckFinished. Name unknown.
-void QueuedFile_NotifyChildFinished(Object* object)
+void QueuedFile_NotifyChildFinished(QueuedFile* object)
 {
-    _InterlockedIncrement(&object->counter->count);
+    _InterlockedIncrement(&object->pChildren->count);
     QueuedFile_CheckFinished(object);
 }
 }   // namespace ns_QueuedFile_NotifyChildFinished
 
 // @f4 0x141ca8180
 namespace ns_QueuedFile_GetChildCountFinished {
-struct Counter {
-    unsigned int count;  // 00
+struct QueuedChildren {
+    unsigned int iNumChildrenFinished;  // 00
 };
 
-struct Object {
+struct QueuedFile {
     char unk00[0x50];
-    Counter* counter;  // 50
+    QueuedChildren* pChildren;  // 50
 };
 
 // src: reasoned; the counter value, or 0 without a counter. Name unknown.
-unsigned int QueuedFile_GetChildCountFinished(const Object* object)
+unsigned int QueuedFile_GetChildCountFinished(const QueuedFile* object)
 {
-    Counter* counter = object->counter;
+    QueuedChildren* counter = object->pChildren;
     if (counter) {
-        return counter->count;
+        return counter->iNumChildrenFinished;
     }
     return 0;
 }
@@ -1025,8 +1025,8 @@ void BSTArray_DestructItems_QueuedFile(RefHandleArray* array, uint32_t startInde
 
 // @f4 0x141ca87c0
 namespace ns_QueuedFile_SetParent {
-struct Counted {
-    virtual ~Counted();
+struct QueuedFile {
+    virtual ~QueuedFile();
 
     uint8_t unk08[0x28];
     volatile long refCount;
@@ -1034,15 +1034,15 @@ struct Counted {
 
 struct Owner {
     uint8_t unk00[0x48];
-    Counted* object;
+    QueuedFile* object;
 };
 
-void QueuedFile_AddChild(Counted* object, Owner* owner);
+void QueuedFile_AddChild(QueuedFile* object, Owner* owner);
 
 // Replaces the owner's counted object and attaches the new one to the owner.
-void QueuedFile_SetParent(Owner* owner, Counted* object)
+void QueuedFile_SetParent(Owner* owner, QueuedFile* object)
 {
-    Counted* old = owner->object;
+    QueuedFile* old = owner->object;
     if (old != object) {
         if (object)
             _InterlockedIncrement(&object->refCount);

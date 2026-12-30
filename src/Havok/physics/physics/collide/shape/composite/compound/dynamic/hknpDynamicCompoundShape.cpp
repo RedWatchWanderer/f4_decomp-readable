@@ -41,13 +41,13 @@ ConstructedObject* hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag(Constr
 
 // @f4 0x14165c640
 namespace ns_hknpDynamicCompoundShape_dtor {
-struct Object;
+struct hknpDynamicCompoundShape;
 
-struct Object
+struct hknpDynamicCompoundShape
 {
     void* m0; // +0x0
     uint8_t pad8[0xb8];
-    void* mc0; // +0xc0
+    void* m_boundingVolumeData; // +0xc0
 };
 
 extern unsigned char hknpDynamicCompoundShape_vftable[];
@@ -72,13 +72,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpDynamicCompoundShape_dtor(Object* apArg1)
+void hknpDynamicCompoundShape_dtor(hknpDynamicCompoundShape* apArg1)
 {
     apArg1->m0 = hknpDynamicCompoundShape_vftable;
-    if (apArg1->mc0 != 0)
+    if (apArg1->m_boundingVolumeData != 0)
     {
-        HkRemoveReference(apArg1->mc0);
-        apArg1->mc0 = 0;
+        HkRemoveReference(apArg1->m_boundingVolumeData);
+        apArg1->m_boundingVolumeData = 0;
     }
     hknpCompoundShape_dtor(apArg1);
 }

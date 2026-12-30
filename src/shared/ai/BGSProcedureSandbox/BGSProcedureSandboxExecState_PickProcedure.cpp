@@ -17,14 +17,14 @@ class TESIdleForm;
 class BSActorPathingMessageQueue;
 class BGSProcedureSandboxExecState;
 class BGSProcessContext;
-struct PackageContext {
-  Actor *actor;
-  TESQuest *quest;
+struct BGSProcessParams {
+  Actor *rProcessingActor;
+  TESQuest *pQuest;
 };
 class BGSProcessContext {
 public:
-  PackageContext *package;
-  TESQuest *GetQuest() const { return package->quest; }
+  BGSProcessParams *package;
+  TESQuest *GetQuest() const { return package->pQuest; }
 };
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -200,9 +200,9 @@ struct QueuePtr {
     }
   }
 };
-struct PathRequest {
-  virtual ~PathRequest();
-  long refCount;
+struct BSPathingRequest {
+  virtual ~BSPathingRequest();
+  long uiRefCount;
 };
 struct SandBoxTarget {
   ObjectRefHandle hTarget;
@@ -210,17 +210,17 @@ struct SandBoxTarget {
   unsigned iFurnitureIndex;
   int iCachedScore;
 };
-struct EntryData {
+struct EntryPoint {
   NiPoint3 position;
-  const TESIdleForm *idle;
+  const TESIdleForm *pIdle;
   SubgraphIdentifier subgraph;
   float angle, left, right;
-  EntryData() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(&subgraph); }
+  EntryPoint() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(&subgraph); }
 };
 struct SandboxFurnitureInfo {
   unsigned status;
-  PathRequest *path;
-  EntryData entryData;
+  BSPathingRequest *path;
+  EntryPoint entryData;
   unsigned marker;
   char queryState[12];
 };
@@ -237,7 +237,7 @@ public:
   SandboxArray<SandBoxTarget> PotentialTargets;
   SandboxArray<SandboxFurnitureInfo> PotentialFurnitures;
   void *pLocation, *pAllowedTargets;
-  PathRequest *spPathRequest;
+  BSPathingRequest *spPathRequest;
   QueuePtr spPathToFurnitureQueue;
   int iNumPendingPathRequests;
   unsigned uiBitFlag;
@@ -300,10 +300,10 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
                     abInitializingProcedure);
     spPathToFurnitureQueue = new BSActorPathingMessageQueue;
     for (unsigned i = 0; i < PotentialFurnitures.size; ++i) {
-      PathRequest *old = PotentialFurnitures[i].path;
+      BSPathingRequest *old = PotentialFurnitures[i].path;
       if (old) {
         PotentialFurnitures[i].path = 0;
-        if (!_InterlockedDecrement(&old->refCount))
+        if (!_InterlockedDecrement(&old->uiRefCount))
           delete old;
       }
       PotentialFurnitures[i].status = 0;
@@ -335,7 +335,7 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
            (spnewTarget.ptr != spoldTarget.ptr && spoldTarget.ptr)) &&
           (proc != 2 || eProcedure != 3 ||
            (spnewTarget.ptr != spoldTarget.ptr && spnewTarget.ptr))) {
-        Actor *actor = arContext.package->actor;
+        Actor *actor = arContext.package->rProcessingActor;
         AIProcess *process = actor->pCurrentProcess;
         Actor_ClearLookAtTarget(actor);
         AIProcess_SetupNewPackage(process);
@@ -356,7 +356,7 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
         if (abUseFurnitureInfo) {
           SandboxFurnitureInfo &furniture =
               PotentialFurnitures[PotentialTargets[auiNextTargetIndex].iFurnitureIndex];
-          EntryData entryData;
+          EntryPoint entryData;
           entryData = furniture.entryData;
           marker = furniture.marker;
           cCurrentTargetMarker = static_cast<unsigned char>(marker);
@@ -364,7 +364,7 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
           if (process) {
             AIProcess_SetFurniture(process, *actor, ObjectRefHandle(hCurrentTargetObject));
             AIProcess_SetFurnitureMarkerID(process, marker);
-            AIProcess_SetFurnitureIdle(process, entryData.idle);
+            AIProcess_SetFurnitureIdle(process, entryData.pIdle);
             AIProcess_SetFurnitureEntryPosition(process, entryData.position);
             AIProcess_SetFurnitureEntryAngle(process, entryData.angle);
             AIProcess_SetFurnitureSubgraphID(process, entryData.subgraph);

@@ -55,7 +55,7 @@ struct SaveStream
     }
 };
 
-struct SaveContext
+struct NiStream
 {
     SaveStream* GetStream()
     {
@@ -63,14 +63,14 @@ struct SaveContext
     }
 };
 
-struct SavedPair
+struct NiPoint2
 {
-    uint32_t first;
-    uint32_t second;
+    uint32_t x;
+    uint32_t y;
 };
 
-void NiPoint2_SaveBinary(const SavedPair* pair, SaveContext* context)
+void NiPoint2_SaveBinary(const NiPoint2* pair, NiStream* context)
 {
-    context->GetStream()->WriteValue(pair->first);
-    context->GetStream()->WriteValue(pair->second);
+    context->GetStream()->WriteValue(pair->x);
+    context->GetStream()->WriteValue(pair->y);
 }

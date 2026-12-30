@@ -166,18 +166,18 @@ uint32_t BGSMenuDisplayObject_GetMenuDisplayObjectForForm(TESForm* form)
 // @f4 0x140142280
 namespace ns_BGSMenuDisplayObject_GetFormAsMenuDisplayObject {
 // A form-like object whose type byte selects an attachment.  src: reasoned name
-struct FormObject {
+struct TESForm {
     char pad00[0x1a];
-    uint8_t type;   // +0x1a
+    uint8_t cFormType;   // +0x1a
 };
 
-extern "C" bool TESFormUtils_IsSpellForm(FormObject* self);
+extern "C" bool TESFormUtils_IsSpellForm(TESForm* self);
 
 // Returns the attachment selected by the object's type.
-void* BGSMenuDisplayObject_GetFormAsMenuDisplayObject(FormObject* self)
+void* BGSMenuDisplayObject_GetFormAsMenuDisplayObject(TESForm* self)
 {
     if (self != NULL) {
-        uint32_t type = self->type;
+        uint32_t type = self->cFormType;
         if (type == 0x15 || type == 0x7b)
             return (char*)self + 0x30;
 

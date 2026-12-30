@@ -5,20 +5,20 @@
 namespace ns_BSPathingGoal_SetGoalRadius_BGSProcedureEscort {
 extern "C" float real_7f7fffff;
 
-struct BSPathingGoal_SetGoalRadius_BGSProcedureEscort_Param {
+struct BSPathingGoal {
     uint8_t unk00[0x44];
-    float targetField;
+    float fGoalRadius;
 };
 
-void BSPathingGoal_SetGoalRadius_BGSProcedureEscort(BSPathingGoal_SetGoalRadius_BGSProcedureEscort_Param* self, float val)
+void BSPathingGoal_SetGoalRadius_BGSProcedureEscort(BSPathingGoal* self, float val)
 {
     if (val <= 0.0f)
     {
-        self->targetField = real_7f7fffff;
+        self->fGoalRadius = real_7f7fffff;
     }
     else
     {
-        self->targetField = val;
+        self->fGoalRadius = val;
     }
 }
 }   // namespace ns_BSPathingGoal_SetGoalRadius_BGSProcedureEscort
@@ -27,20 +27,20 @@ void BSPathingGoal_SetGoalRadius_BGSProcedureEscort(BSPathingGoal_SetGoalRadius_
 namespace ns_BSPathingRequest_SetTargetRadius {
 extern "C" float real_7f7fffff;
 
-struct BSPathingRequest_SetTargetRadius_Param {
+struct BSPathingRequest {
     uint8_t unk00[0x8c];
-    float targetField;
+    float Goal_fGoalRadius;
 };
 
-void BSPathingRequest_SetTargetRadius(BSPathingRequest_SetTargetRadius_Param* self, float val)
+void BSPathingRequest_SetTargetRadius(BSPathingRequest* self, float val)
 {
     if (val <= 0.0f)
     {
-        self->targetField = real_7f7fffff;
+        self->Goal_fGoalRadius = real_7f7fffff;
     }
     else
     {
-        self->targetField = val;
+        self->Goal_fGoalRadius = val;
     }
 }
 }   // namespace ns_BSPathingRequest_SetTargetRadius

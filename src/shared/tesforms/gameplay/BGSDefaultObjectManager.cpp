@@ -263,7 +263,7 @@ struct DefaultObjectDescription
     const char* displayName;
 };
 
-struct DefaultObjectManager : Form
+struct BGSDefaultObjectManager : Form
 {
     DefaultObjectLink objects[defaultObjectCount];
     bool resolved[defaultObjectCount];
@@ -279,14 +279,14 @@ Form* TESForm_GetFormByEditorID_char(const char* editorId);
 Form* BGSAudio_GetSoundDescriptor_uint(uint32_t formId);
 void TESForm_SetInitialized(Form* form, bool linked);
 DefaultObjectBindings* DefaultObjectsReadyEvent_QEventSource();
-struct BindingChanges
+struct Event
 {
     bool changed;
 };
 
-void BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(DefaultObjectBindings* bindings, BindingChanges* changes);
+void BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(DefaultObjectBindings* bindings, Event* changes);
 
-void DefaultObjectManager::BGSDefaultObjectManager_InitItemImpl()
+void BGSDefaultObjectManager::BGSDefaultObjectManager_InitItemImpl()
 {
     if (!IsLinked())
     {
@@ -317,7 +317,7 @@ void DefaultObjectManager::BGSDefaultObjectManager_InitItemImpl()
         }
 
         TESForm_SetInitialized(this, true);
-        BindingChanges changes = {};
+        Event changes = {};
         BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(DefaultObjectsReadyEvent_QEventSource(), &changes);
     }
 }

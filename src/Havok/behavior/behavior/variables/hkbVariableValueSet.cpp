@@ -14,15 +14,15 @@
 
 // @f4 0x1418dea30
 namespace ns_hkbVariableValueSet_setObject {
-struct Object;
+struct hkbVariableValueSet;
 struct Object2;
 
-struct Object
+struct hkbVariableValueSet
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_wordVariableValues_m_data; // +0x10
     uint8_t pad18[0x18];
-    void* m30; // +0x30
+    void* m_variantVariableValues_m_data; // +0x30
 };
 
 struct Object2
@@ -64,10 +64,10 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbVariableValueSet_setObject(Object* apArg1, int apArg2, void* apArg3)
+void hkbVariableValueSet_setObject(hkbVariableValueSet* apArg1, int apArg2, void* apArg3)
 {
-    Object2* sub = (Object2*)((uint8_t*)apArg1->m30 + (__int64)((int*)apArg1->m10)[(__int64)apArg2] * 8);
-    if ((void*)((void**)apArg1->m30)[(__int64)((int*)apArg1->m10)[(__int64)apArg2]] != (void*)apArg3 && (void*)sub->m0 != (void*)apArg3)
+    Object2* sub = (Object2*)((uint8_t*)apArg1->m_variantVariableValues_m_data + (__int64)((int*)apArg1->m_wordVariableValues_m_data)[(__int64)apArg2] * 8);
+    if ((void*)((void**)apArg1->m_variantVariableValues_m_data)[(__int64)((int*)apArg1->m_wordVariableValues_m_data)[(__int64)apArg2]] != (void*)apArg3 && (void*)sub->m0 != (void*)apArg3)
     {
         if (apArg3 != 0)
         {
@@ -84,14 +84,14 @@ void hkbVariableValueSet_setObject(Object* apArg1, int apArg2, void* apArg3)
 
 // @f4 0x1418def00
 namespace ns_hkMemoryAllocator_bufAlloc_hkbVariableValue {
-struct Object {
+struct hkMemoryAllocator {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
     virtual void* unknown018(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkbVariableValue(Object* object, int& value)
+void* hkMemoryAllocator_bufAlloc_hkbVariableValue(hkMemoryAllocator* object, int& value)
 {
     int scaled = value * 4;
     void* result = object->unknown018(&scaled);

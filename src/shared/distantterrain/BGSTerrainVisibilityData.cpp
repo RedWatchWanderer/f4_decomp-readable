@@ -62,14 +62,14 @@ struct HeapArray {
 };
 
 // The owner of the optional array.  src: reasoned name
-struct ArrayOwner {
-    HeapArray* array;   // +0x00
+struct BGSTerrainVisibilityData {
+    HeapArray* pVisData;   // +0x00
 };
 
 // Frees the owner's array and its storage.
-void BGSTerrainVisibilityData_dtor(ArrayOwner* self)
+void BGSTerrainVisibilityData_dtor(BGSTerrainVisibilityData* self)
 {
-    HeapArray* array = self->array;
+    HeapArray* array = self->pVisData;
     if (array == NULL)
         return;
 

@@ -215,21 +215,21 @@ BSMultiBoundRoom::~BSMultiBoundRoom()
 
 // @f4 0x141caacd0
 namespace ns_BSMultiBoundRoom_OnVisible {
-struct Object;
+struct BSMultiBoundRoom;
 struct Arg1;
 struct Type2_128;
 
-struct Object
+struct BSMultiBoundRoom
 {
 	char pad00[0x128];
-	Type2_128* p128;
+	Type2_128* m_kChildren_m_pBase;
 	char pad130[0x2];
-	unsigned short u132;
-	unsigned short u134;
+	unsigned short m_kChildren_m_usSize;
+	unsigned short m_kChildren_m_usESize;
 	char pad136[0x12];
-	unsigned int u148;
+	unsigned int CullingMode;
 	char pad14c[0x14];
-	unsigned int u160;
+	unsigned int kPortalList_m_kAllocator;
 };
 
 struct Arg1
@@ -246,13 +246,13 @@ struct Type2_128
 	unsigned __int64 a0[1];
 };
 
-unsigned __int64 BSPortalGraphEntry_GetVisibilityFromMap(unsigned __int64, Object*);
+unsigned __int64 BSPortalGraphEntry_GetVisibilityFromMap(unsigned __int64, BSMultiBoundRoom*);
 void BSCompoundFrustum_PrethreadOpList(unsigned __int64);
 void NiAVObject_Cull(unsigned __int64, Arg1*);
 
-void BSMultiBoundRoom_OnVisible(Object* apThis, Arg1* apArg1)
+void BSMultiBoundRoom_OnVisible(BSMultiBoundRoom* apThis, Arg1* apArg1)
 {
-	if (apThis->u134 || apThis->u160)
+	if (apThis->m_kChildren_m_usESize || apThis->kPortalList_m_kAllocator)
 	{
 	unsigned __int64 u1502 = apArg1->u150;
 	unsigned __int64 u1882 = apArg1->u188;
@@ -266,7 +266,7 @@ void BSMultiBoundRoom_OnVisible(Object* apThis, Arg1* apArg1)
 	unsigned int u1582 = apArg1->u158;
 	if (v2 || !((u1582 - 1) & 0xfffffffd))
 	{
-	unsigned int u1482 = apThis->u148;
+	unsigned int u1482 = apThis->CullingMode;
 	if (((u1482 - 1) & 0xfffffffd))
 	{
 	if (v2)
@@ -279,19 +279,19 @@ void BSMultiBoundRoom_OnVisible(Object* apThis, Arg1* apArg1)
 	{
 	apArg1->u158 = u1482;
 	}
-	if (0 < apThis->u132)
+	if (0 < apThis->m_kChildren_m_usSize)
 	{
 	unsigned int index;
 	index = 0;
 	do
 	{
-	unsigned __int64 v6 = apThis->p128->a0[(unsigned __int64)index];
+	unsigned __int64 v6 = apThis->m_kChildren_m_pBase->a0[(unsigned __int64)index];
 	if (v6)
 	{
 	NiAVObject_Cull(v6, apArg1);
 	}
 	index = index + 1;
-	} while ((index) < apThis->u132);
+	} while ((index) < apThis->m_kChildren_m_usSize);
 	}
 	apArg1->u158 = u1582;
 	if (((u1582 - 1) & 0xfffffffd))

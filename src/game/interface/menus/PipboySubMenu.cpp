@@ -96,16 +96,16 @@ struct ActivationState;
 extern ActivationState* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 bool PipboyDataManager_IsDataAvailable(ActivationState* state);
 
-struct Activatable
+struct PipboySubMenu
 {
-    virtual ~Activatable();
+    virtual ~PipboySubMenu();
     virtual void Reset();
     virtual void OnActivate();
 };
 
-void PipboySubMenu_InvalidateData(Activatable* object);
+void PipboySubMenu_InvalidateData(PipboySubMenu* object);
 
-uint32_t PipboySubMenu_ProcessEvent(Activatable* object)
+uint32_t PipboySubMenu_ProcessEvent(PipboySubMenu* object)
 {
     if (PipboyDataManager_IsDataAvailable(BSTSingletonSDMBase_pinstanceS_PipboyDataManager))
     {

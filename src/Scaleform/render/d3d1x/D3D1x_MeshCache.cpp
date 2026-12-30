@@ -52,14 +52,14 @@ template void MeshCache::fillMaskEraseVertexBuffer<VertexXY16fAlpha>(VertexXY16f
 
 // @f4 0x142336b20
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSetImpl_ctor_IndexBuffer {
-struct StreamState
+struct AllocAddr
 {
     void* source;
     uint64_t offset;
     uint64_t limit;
 };
 
-StreamState* Scaleform_AllocAddr_ctor(StreamState* state, void* source);
+AllocAddr* Scaleform_AllocAddr_ctor(AllocAddr* state, void* source);
 extern const void* Scaleform_Render_D3D1x_MeshBufferSet_vftable[];
 extern const void* Scaleform_Render_D3D1x_MeshBufferSetImpl_vftable_IndexBuffer[];
 
@@ -69,7 +69,7 @@ struct BufferedStream
     void* buffer;
     uint64_t position;
     uint64_t size;
-    StreamState stream;
+    AllocAddr stream;
     void* owner;
     void* pendingBuffer;
 
@@ -285,7 +285,7 @@ struct Vtable {
     void (*method)(void* self);
 };
 
-struct Object {
+struct IndexBuffer {
     const Vtable* vtable;
     char unk08[0x38];
     void* unk40;
@@ -293,7 +293,7 @@ struct Object {
 
 extern const char Scaleform_Render_MeshBuffer_vftable;
 
-void Scaleform_Render_D3D1x_IndexBuffer_dtor(Object* self)
+void Scaleform_Render_D3D1x_IndexBuffer_dtor(IndexBuffer* self)
 {
     if (self->unk40 != 0) {
         Vtable* vt = *(Vtable**)self->unk40;
@@ -322,13 +322,13 @@ extern "C" void Scaleform_Render_D3D1x_MeshBufferSet_dtor(void* self)
 
 // @f4 0x142337240
 namespace ns_Scaleform_Render_D3D1x_MeshCache_dtor {
-struct Object;
-class Type1_218;
+struct MeshCache;
+class ID3D11Buffer;
 class Type;
-class Type3_a8;
-class Type4_a0;
+class ID3D11DeviceContext;
+class ID3D11Device;
 
-struct Member170_Object
+struct AllocAddr
 {
 	char data[0x28];
 };
@@ -338,26 +338,26 @@ struct Member1b8_Object
 	char data[0x60];
 };
 
-struct Object
+struct MeshCache
 {
 	char* p0;
 	char* p8;
 	char pad10[0x90];
-	Type4_a0* pa0;
-	Type3_a8* pa8;
+	ID3D11Device* pa0;
+	ID3D11DeviceContext* pa8;
 	char padb0[0xa0];
 	char* p150;
 	unsigned __int64 u158;
 	char pad160[0x10];
-	Member170_Object k170;
+	AllocAddr k170;
 	char* p198;
 	unsigned __int64 u1a0;
 	char pad1a8[0x10];
 	Member1b8_Object k1b8;
-	Type1_218* p218;
+	ID3D11Buffer* p218;
 };
 
-class Type1_218
+class ID3D11Buffer
 {
 
 public:
@@ -385,7 +385,7 @@ public:
 	virtual void V12(unsigned __int64);
 };
 
-class Type3_a8
+class ID3D11DeviceContext
 {
 
 public:
@@ -394,7 +394,7 @@ public:
 	virtual void V2();
 };
 
-class Type4_a0
+class ID3D11Device
 {
 
 public:
@@ -409,14 +409,14 @@ extern char Scaleform_Render_D3D1x_MeshBufferSet_vftable[];
 extern Type* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_D3D1x_MeshCache_Reset();
 void Scaleform_AllocAddr_dtor(void*);
-void Scaleform_Render_MeshCache_dtor(Object*);
+void Scaleform_Render_MeshCache_dtor(MeshCache*);
 
-void Scaleform_Render_D3D1x_MeshCache_dtor(Object* apThis)
+void Scaleform_Render_D3D1x_MeshCache_dtor(MeshCache* apThis)
 {
 	apThis->p0 = Scaleform_Render_D3D1x_MeshCache_vftable_CacheBase;
 	apThis->p8 = Scaleform_Render_D3D1x_MeshCache_vftable_MeshCacheConfig;
 	Scaleform_Render_D3D1x_MeshCache_Reset();
-	Type1_218* p2182 = apThis->p218;
+	ID3D11Buffer* p2182 = apThis->p218;
 	if (p2182)
 	{
 	p2182->V2();
@@ -427,12 +427,12 @@ void Scaleform_Render_D3D1x_MeshCache_dtor(Object* apThis)
 	apThis->p150 = Scaleform_Render_D3D1x_MeshBufferSet_vftable;
 	Scaleform_AllocAddr_dtor(&apThis->k170);
 	Scaleform_Memory_pGlobalHeap->V12(apThis->u158);
-	Type3_a8* pa82 = apThis->pa8;
+	ID3D11DeviceContext* pa82 = apThis->pa8;
 	if (pa82)
 	{
 	pa82->V2();
 	}
-	Type4_a0* pa02 = apThis->pa0;
+	ID3D11Device* pa02 = apThis->pa0;
 	if (pa02)
 	{
 	pa02->V2();
@@ -449,7 +449,7 @@ struct Vtable {
     void (*method)(void* self);
 };
 
-struct Object {
+struct VertexBuffer {
     const Vtable* vtable;
     char unk08[0x38];
     void* unk40;
@@ -457,7 +457,7 @@ struct Object {
 
 extern const char Scaleform_Render_MeshBuffer_vftable;
 
-void Scaleform_Render_D3D1x_VertexBuffer_dtor(Object* self)
+void Scaleform_Render_D3D1x_VertexBuffer_dtor(VertexBuffer* self)
 {
     if (self->unk40 != 0) {
         Vtable* vt = *(Vtable**)self->unk40;
@@ -676,7 +676,7 @@ namespace ns_Scaleform_Render_D3D1x_IndexBuffer_scalar_deleting_dtor {
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_MeshBuffer_vftable;
 
-struct Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_IndexBuffer_Struct
+struct IndexBuffer
 {
     void* vtable;
     uint64_t unk08;
@@ -689,7 +689,7 @@ struct Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_IndexBuffer_St
     void* unk40;
 };
 
-extern "C" Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_IndexBuffer_Struct* Scaleform_Render_D3D1x_IndexBuffer_scalar_deleting_dtor(Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_IndexBuffer_Struct* self, uint32_t flags)
+extern "C" IndexBuffer* Scaleform_Render_D3D1x_IndexBuffer_scalar_deleting_dtor(IndexBuffer* self, uint32_t flags)
 {
     void* obj = self->unk40;
     if (obj != nullptr) {
@@ -744,14 +744,14 @@ extern "C" void Scaleform_AllocAddr_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct Cls {
+struct MeshBufferSet {
     void* vtable;
     void* unk08;
     uint8_t unk10[0x10];
     void* unk20;
 };
 
-extern "C" Cls* Scaleform_Render_D3D1x_MeshBufferSet_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" MeshBufferSet* Scaleform_Render_D3D1x_MeshBufferSet_scalar_deleting_dtor(MeshBufferSet* self, uint32_t flags)
 {
     self->vtable = &Scaleform_Render_D3D1x_MeshBufferSet_vftable;
     Scaleform_AllocAddr_dtor(reinterpret_cast<uint8_t*>(self) + 0x20);
@@ -785,7 +785,7 @@ namespace ns_Scaleform_Render_D3D1x_VertexBuffer_scalar_deleting_dtor {
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_MeshBuffer_vftable;
 
-struct Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_IndexBuffer_Struct
+struct VertexBuffer
 {
     void* vtable;
     uint64_t unk08;
@@ -798,7 +798,7 @@ struct Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_IndexBuffer_St
     void* unk40;
 };
 
-extern "C" Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_IndexBuffer_Struct* Scaleform_Render_D3D1x_VertexBuffer_scalar_deleting_dtor(Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_IndexBuffer_Struct* self, uint32_t flags)
+extern "C" VertexBuffer* Scaleform_Render_D3D1x_VertexBuffer_scalar_deleting_dtor(VertexBuffer* self, uint32_t flags)
 {
     void* obj = self->unk40;
     if (obj != nullptr) {
@@ -1345,7 +1345,7 @@ void Scaleform_List_Clear(Scaleform_List_Clear_Link* link)
 namespace ns_Scaleform_Ptr_ID3D11Buffer_Clear {
 // Scaleform_Ptr_ID3D11Buffer_Clear: tells the object it holds to release itself (virtual function 2) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class ID3D11Buffer {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1353,7 +1353,7 @@ public:
 };
 
 struct Object {
-    Inner* object;  // 00
+    ID3D11Buffer* object;  // 00
 
     void Scaleform_Ptr_ID3D11Buffer_Clear();
 };
@@ -1371,7 +1371,7 @@ void Object::Scaleform_Ptr_ID3D11Buffer_Clear()
 namespace ns_Scaleform_Ptr_ID3D11Device_Clear {
 // Scaleform_Ptr_ID3D11Device_Clear: tells the object it holds to release itself (virtual function 2) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class ID3D11Device {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1379,7 +1379,7 @@ public:
 };
 
 struct Object {
-    Inner* object;  // 00
+    ID3D11Device* object;  // 00
 
     void Scaleform_Ptr_ID3D11Device_Clear();
 };
@@ -1397,7 +1397,7 @@ void Object::Scaleform_Ptr_ID3D11Device_Clear()
 namespace ns_Scaleform_Ptr_ID3D11DeviceContext_Clear {
 // Scaleform_Ptr_ID3D11DeviceContext_Clear: tells the object it holds to release itself (virtual function 2) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class ID3D11DeviceContext {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1405,7 +1405,7 @@ public:
 };
 
 struct Object {
-    Inner* object;  // 00
+    ID3D11DeviceContext* object;  // 00
 
     void Scaleform_Ptr_ID3D11DeviceContext_Clear();
 };
@@ -1590,7 +1590,7 @@ namespace ns_Scaleform_Render_D3D1x_MeshCacheItem_Create {
 struct Context;
 struct ChildList;
 
-struct CompositeShape
+struct MeshCacheItem
 {
     void* dispatch;
     uint64_t referenceState;
@@ -1613,16 +1613,16 @@ struct CompositeShape
     size_t secondarySize;
 };
 
-CompositeShape* Scaleform_Render_MeshCacheItem_Create(uint32_t kind, Context* context, size_t headerSize,
+MeshCacheItem* Scaleform_Render_MeshCacheItem_Create(uint32_t kind, Context* context, size_t headerSize,
                             const ChildList* children, size_t storageSize,
                             uint32_t storageFlags, uint32_t storageGroup);
 
-CompositeShape* Scaleform_Render_D3D1x_MeshCacheItem_Create(uint32_t kind, Context* context, const ChildList* children,
+MeshCacheItem* Scaleform_Render_D3D1x_MeshCacheItem_Create(uint32_t kind, Context* context, const ChildList* children,
                             void* primaryData, void* indexData, void* boundsData,
                             size_t primarySize, uint32_t storageFlags, void* secondaryData,
                             size_t secondarySize, uint32_t storageGroup)
 {
-    CompositeShape* shape = Scaleform_Render_MeshCacheItem_Create(kind, context, sizeof(CompositeShape), children,
+    MeshCacheItem* shape = Scaleform_Render_MeshCacheItem_Create(kind, context, sizeof(MeshCacheItem), children,
                                         primarySize + secondarySize, storageFlags, storageGroup);
     if (shape)
     {
@@ -1777,10 +1777,10 @@ namespace Render {
 
 // @f4 0x1423381d0
 namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_IndexBuffer {
-class Arg1;
+class ID3D11DeviceContext;
 struct Object;
 
-class Arg1
+class ID3D11DeviceContext
 {
 
 public:
@@ -1801,7 +1801,7 @@ public:
 	virtual unsigned int V14(unsigned __int64, unsigned int, unsigned int, unsigned int, void*);
 };
 
-struct Member48_Object
+struct D3D11_MAPPED_SUBRESOURCE
 {
 	char data[0x8];
 };
@@ -1812,10 +1812,10 @@ struct Object
 	unsigned __int64 u28;
 	char pad30[0x10];
 	unsigned __int64 u40;
-	Member48_Object k48;
+	D3D11_MAPPED_SUBRESOURCE k48;
 };
 
-unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_IndexBuffer(Object* apThis, Arg1* apArg1)
+unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_IndexBuffer(Object* apThis, ID3D11DeviceContext* apArg1)
 {
 	unsigned int k482 = apArg1->V14(apThis->u40, 0, 5, 0, &apThis->k48);
 	if ((int)((unsigned int)k482) >= 0)
@@ -1830,10 +1830,10 @@ unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_IndexBuffer(Object* a
 
 // @f4 0x142338230
 namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_VertexBuffer {
-class Arg1;
+class ID3D11DeviceContext;
 struct Object;
 
-class Arg1
+class ID3D11DeviceContext
 {
 
 public:
@@ -1854,7 +1854,7 @@ public:
 	virtual unsigned int V14(unsigned __int64, unsigned int, unsigned int, unsigned int, void*);
 };
 
-struct Member48_Object
+struct D3D11_MAPPED_SUBRESOURCE
 {
 	char data[0x8];
 };
@@ -1865,10 +1865,10 @@ struct Object
 	unsigned __int64 u28;
 	char pad30[0x10];
 	unsigned __int64 u40;
-	Member48_Object k48;
+	D3D11_MAPPED_SUBRESOURCE k48;
 };
 
-unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_VertexBuffer(Object* apThis, Arg1* apArg1)
+unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_VertexBuffer(Object* apThis, ID3D11DeviceContext* apArg1)
 {
 	unsigned int k482 = apArg1->V14(apThis->u40, 0, 5, 0, &apThis->k48);
 	if ((int)((unsigned int)k482) >= 0)
@@ -2164,15 +2164,15 @@ struct GroupList
     Group* prev;  // 08
 };
 
-struct GroupPool
+struct AllocAddr
 {
-    uint64_t unk00;  // 00
+    uint64_t pNodeHeap;  // 00
 };
 
 bool     Scaleform_Render_FenceImpl_IsPending(void* object, bool wait);
-uint64_t Scaleform_AllocAddr_Free(GroupPool* pool, uint64_t key, uint64_t blocks);
+uint64_t Scaleform_AllocAddr_Free(AllocAddr* pool, uint64_t key, uint64_t blocks);
 
-struct GroupManager
+struct MeshCache
 {
     uint64_t  unk000;  // 000
     uint64_t  unk008;  // 008
@@ -2219,7 +2219,7 @@ struct GroupManager
     uint64_t  unk158;       // 158
     uint64_t  unk160;       // 160
     uint64_t  unk168;       // 168
-    GroupPool primaryPool;  // 170
+    AllocAddr primaryPool;  // 170
     uint64_t  unk178;  // 178
     uint64_t  unk180;  // 180
     uint64_t  unk188;  // 188
@@ -2228,7 +2228,7 @@ struct GroupManager
     uint64_t  unk1A0;  // 1A0
     uint64_t  unk1A8;  // 1A8
     uint64_t  unk1B0;  // 1B0
-    GroupPool secondaryPool;  // 1B8
+    AllocAddr secondaryPool;  // 1B8
     uint64_t  unk1C0;  // 1C0
     uint64_t  unk1C8;  // 1C8
     uint64_t  unk1D0;  // 1D0
@@ -2237,12 +2237,12 @@ struct GroupManager
     uint64_t  releasedSize;   // 1E8
 };
 
-inline uint64_t FreeBlocks(GroupPool* pool, GroupResource* resource, uint64_t offset, uint64_t size)
+inline uint64_t FreeBlocks(AllocAddr* pool, GroupResource* resource, uint64_t offset, uint64_t size)
 {
     return Scaleform_AllocAddr_Free(pool, (resource->id << 24) | (offset >> 4), (size + 15) >> 4) << 4;
 }
 
-uint64_t Scaleform_Render_D3D1x_MeshCache_Evict(GroupManager* manager, Group* group, GroupPool* pool, Member* member)
+uint64_t Scaleform_Render_D3D1x_MeshCache_Evict(MeshCache* manager, Group* group, AllocAddr* pool, Member* member)
 {
     GroupHandle* handle = group->handle;
     if (handle && handle->active && handle->object && Scaleform_Render_FenceImpl_IsPending(handle->object, false)) {
@@ -2276,7 +2276,7 @@ uint64_t Scaleform_Render_D3D1x_MeshCache_Evict(GroupManager* manager, Group* gr
 // @f4 0x142338600
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_Free {
 // The descriptor read at +0x30 of the third argument.  src: reasoned name
-struct Descriptor {
+struct MeshBuffer {
     uint8_t  pad00[0x30];
     uint64_t field30;   // +0x30
 };
@@ -2287,7 +2287,7 @@ extern "C" uint64_t Scaleform_AllocAddr_Free(void* owner, uint64_t key, uint64_t
 
 // Builds the key and returns the helper's 16-byte-scaled result.
 // src: reasoned name
-uint64_t Scaleform_Render_D3D1x_MeshBufferSet_Free(void* self, uint64_t size, Descriptor* desc, uint64_t flags)
+uint64_t Scaleform_Render_D3D1x_MeshBufferSet_Free(void* self, uint64_t size, MeshBuffer* desc, uint64_t flags)
 {
     uint64_t hash = desc->field30;
     uint64_t blocks = (size + 15) >> 4;
@@ -2351,7 +2351,7 @@ uintptr_t Scaleform_List_GetFirst_MeshCacheItem(const DataPair* pair)
 
 // @f4 0x1423386a0
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_GetGranularity {
-struct Getter {
+struct MeshBufferSet {
     void* f00;
     void* f08;
     void* f10;
@@ -2362,14 +2362,14 @@ struct Getter {
     void* value38;
 };
 
-void* Scaleform_Render_D3D1x_MeshBufferSet_GetGranularity(Getter* self) {
+void* Scaleform_Render_D3D1x_MeshBufferSet_GetGranularity(MeshBufferSet* self) {
     return self->value38;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_GetGranularity
 
 // @f4 0x1423386b0
 namespace ns_Scaleform_Render_D3D1x_MeshBuffer_GetIndex {
-struct Getter {
+struct MeshBuffer {
     void* f00;
     void* f08;
     void* f10;
@@ -2379,7 +2379,7 @@ struct Getter {
     void* value30;
 };
 
-void* Scaleform_Render_D3D1x_MeshBuffer_GetIndex(Getter* self) {
+void* Scaleform_Render_D3D1x_MeshBuffer_GetIndex(MeshBuffer* self) {
     return self->value30;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBuffer_GetIndex
@@ -2392,13 +2392,13 @@ __int64 Scaleform_List_GetLast_MeshBuffer(const __int64* value)
 
 // @f4 0x1423386d0
 namespace ns_Scaleform_Render_MeshCacheItem_MeshBaseContent_GetMeshCount {
-struct Record
+struct MeshBaseContent
 {
     int unk00;
     int unk04;
     int unk08;
 };
-int Scaleform_Render_MeshCacheItem_MeshBaseContent_GetMeshCount(const Record* record)
+int Scaleform_Render_MeshCacheItem_MeshBaseContent_GetMeshCount(const MeshBaseContent* record)
 {
     return record->unk08;
 }
@@ -2406,46 +2406,46 @@ int Scaleform_Render_MeshCacheItem_MeshBaseContent_GetMeshCount(const Record* re
 
 // @f4 0x1423386e0
 namespace ns_Scaleform_List_GetNext_MeshCacheItem {
-struct Getter {
+struct MeshCacheItem {
     void* f00;
     void* value08;
 };
 
-void* Scaleform_List_GetNext_MeshCacheItem(Getter* self) {
+void* Scaleform_List_GetNext_MeshCacheItem(MeshCacheItem* self) {
     return self->value08;
 }
 }   // namespace ns_Scaleform_List_GetNext_MeshCacheItem
 
 // @f4 0x1423386f0
 namespace ns_Scaleform_Render_MeshCache_GetParams {
-struct Self {
+struct MeshCache {
     void* f00;
     void* f08;
     void* f10;
     char value18;
 };
 
-void* Scaleform_Render_MeshCache_GetParams(Self* self) {
+void* Scaleform_Render_MeshCache_GetParams(MeshCache* self) {
     return &self->value18;
 }
 }   // namespace ns_Scaleform_Render_MeshCache_GetParams
 
 // @f4 0x142338700
 namespace ns_Scaleform_Render_PrimitiveBatch_GetPrimitive {
-struct Getter {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
+struct PrimitiveBatch {
+    void* pPrev;
+    void* pNext;
+    void* MeshNode_pPrev;
+    void* MeshNode_pNext;
+    void* MeshNode_pMeshItem;
     void* f28;
-    void* f30;
+    void* pFormat;
     void* f38;
-    void* value40;
+    void* pPrimitive;
 };
 
-void* Scaleform_Render_PrimitiveBatch_GetPrimitive(Getter* self) {
-    return self->value40;
+void* Scaleform_Render_PrimitiveBatch_GetPrimitive(PrimitiveBatch* self) {
+    return self->pPrimitive;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_GetPrimitive
 
@@ -2488,7 +2488,7 @@ void* Scaleform_Render_StrideArray_Scaleform_Render_MeshBase_GetSize(UnkObj* obj
 
 // @f4 0x142338750
 namespace ns_Scaleform_Render_MeshBuffer_GetSize {
-struct Getter {
+struct MeshBuffer {
     void* f00;
     void* f08;
     void* f10;
@@ -2496,7 +2496,7 @@ struct Getter {
     void* value20;
 };
 
-void* Scaleform_Render_MeshBuffer_GetSize(Getter* self) {
+void* Scaleform_Render_MeshBuffer_GetSize(MeshBuffer* self) {
     return self->value20;
 }
 }   // namespace ns_Scaleform_Render_MeshBuffer_GetSize
@@ -2504,7 +2504,7 @@ void* Scaleform_Render_MeshBuffer_GetSize(Getter* self) {
 // @f4 0x142338760
 namespace ns_Scaleform_Render_MeshCacheListSet_GetSlot {
 // A 24-byte record whose first member is a pointer.
-struct Record24
+struct MeshCacheListSet
 {
 	void* m_object;  // 00
 	void* m_unk08;   // 08
@@ -2512,7 +2512,7 @@ struct Record24
 };
 
 // The address of the second member of the record at the index.
-void** Scaleform_Render_MeshCacheListSet_GetSlot(Record24* a_records, int a_index)
+void** Scaleform_Render_MeshCacheListSet_GetSlot(MeshCacheListSet* a_records, int a_index)
 {
 	return &a_records[a_index].m_unk08;
 }
@@ -2521,7 +2521,7 @@ void** Scaleform_Render_MeshCacheListSet_GetSlot(Record24* a_records, int a_inde
 // @f4 0x142338770
 namespace ns_Scaleform_Render_MeshCacheListSet_GetSlotSize {
 // A 24-byte record whose first member is a pointer.
-struct Record24
+struct MeshCacheListSet
 {
 	void* m_object;  // 00
 	void* m_unk08;   // 08
@@ -2529,7 +2529,7 @@ struct Record24
 };
 
 // The object of the record after the one at the index.
-void* Scaleform_Render_MeshCacheListSet_GetSlotSize(Record24* a_records, int a_index)
+void* Scaleform_Render_MeshCacheListSet_GetSlotSize(MeshCacheListSet* a_records, int a_index)
 {
 	return a_records[a_index + 1].m_object;
 }
@@ -2537,12 +2537,12 @@ void* Scaleform_Render_MeshCacheListSet_GetSlotSize(Record24* a_records, int a_i
 
 // @f4 0x142338780
 namespace ns_Scaleform_Render_MeshCacheListSet_GetSlots {
-struct Self {
+struct MeshCacheListSet {
     void* f00;
     char value08;
 };
 
-void* Scaleform_Render_MeshCacheListSet_GetSlots(Self* self) {
+void* Scaleform_Render_MeshCacheListSet_GetSlots(MeshCacheListSet* self) {
     return &self->value08;
 }
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_GetSlots
@@ -2668,18 +2668,18 @@ struct ChainHandler {
     virtual bool unk10(void* ctx);
 };
 
-struct ChainNode {
+struct MeshBuffer {
     char unk00[0x28];
     void* target;
     char unk30[0x08];
-    ChainNode* next;
+    MeshBuffer* next;
 };
 
-struct ChainHead {
-    ChainNode* head;
+struct LockList {
+    MeshBuffer* head;
 };
 
-void* Scaleform_Render_D3D1x_MeshBuffer_Lock(ChainNode* owner, ChainHead* list, void* ctx)
+void* Scaleform_Render_D3D1x_MeshBuffer_Lock(MeshBuffer* owner, LockList* list, void* ctx)
 {
     if (owner->target == 0) {
         ChainHandler* handler = (ChainHandler*)owner;
@@ -3271,7 +3271,7 @@ struct Object
     uint64_t unknown040;
 };
 
-struct Target
+struct ID3D11DeviceContext
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -3291,7 +3291,7 @@ struct Target
     virtual void unknown078(uint64_t value, int mode);
 };
 
-void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_IndexBuffer(Object* object, Target* target)
+void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_IndexBuffer(Object* object, ID3D11DeviceContext* target)
 {
     target->unknown078(object->unknown040, 0);
     object->unknown028 = 0;
@@ -4217,10 +4217,10 @@ namespace Scaleform
 
 // @f4 0x142339d40
 namespace ns_Scaleform_Render_D3D1x_MeshCache_evictMeshesInBuffer {
-struct Target
+struct MeshBuffer
 {
     char pad00[0x30];
-    uint64_t id;                 // 0x30
+    uint64_t Index;                 // 0x30
 };
 
 // A node of an intrusive circular list; the list head is the sentinel.
@@ -4229,8 +4229,8 @@ struct Node
     Node* prev;        // 0x00
     Node* next;        // 0x08
     char pad10[0x48];
-    Target* first;     // 0x58
-    Target* second;    // 0x60
+    MeshBuffer* first;     // 0x58
+    MeshBuffer* second;    // 0x60
     uint64_t firstOffset;        // 0x68
     uint64_t firstSize;          // 0x70
     uint64_t secondOffset;       // 0x78
@@ -4238,17 +4238,17 @@ struct Node
 };
 
 // 0x18-byte list head.
-struct List
+struct ListSlot
 {
-    Node* prev;        // 0x00
-    Node* next;        // 0x08
-    void* unk10;                 // 0x10
+    Node* Root_pPrev;        // 0x00
+    Node* Root_pNext;        // 0x08
+    void* Size;                 // 0x10
 };
 
 struct Pool;
 void Scaleform_AllocAddr_Free(Pool* pool, uint64_t key, uint64_t blocks);
 
-class Owner
+class MeshCache
 {
 public:
     virtual void Unk00();
@@ -4261,7 +4261,7 @@ public:
     virtual void Unk07();
     virtual void* Unk08(Node* node, void* arg2, void* arg3);
 
-    bool Scaleform_Render_D3D1x_MeshCache_evictMeshesInBuffer(List* lists, uint64_t listCount, Target* target);
+    bool Scaleform_Render_D3D1x_MeshCache_evictMeshesInBuffer(ListSlot* lists, uint64_t listCount, MeshBuffer* target);
 
     char pad08[0x168];
     char firstPool[0x48];        // 0x170
@@ -4269,7 +4269,7 @@ public:
 };
 
 // Releases every block of every node that refers to target; returns true when no node had to be released.
-bool Owner::Scaleform_Render_D3D1x_MeshCache_evictMeshesInBuffer(List* lists, uint64_t listCount, Target* target)
+bool MeshCache::Scaleform_Render_D3D1x_MeshCache_evictMeshesInBuffer(ListSlot* lists, uint64_t listCount, MeshBuffer* target)
 {
     bool released = false;
     for (uint32_t i = 0; i < listCount; ++i)
@@ -4288,12 +4288,12 @@ bool Owner::Scaleform_Render_D3D1x_MeshCache_evictMeshesInBuffer(List* lists, ui
                 released = true;
                 if (node->first == target)
                 {
-                    Scaleform_AllocAddr_Free((Pool*)firstPool, (node->first->id << 24) | (node->firstOffset >> 4), (node->firstSize + 15) >> 4);
+                    Scaleform_AllocAddr_Free((Pool*)firstPool, (node->first->Index << 24) | (node->firstOffset >> 4), (node->firstSize + 15) >> 4);
                     node->first = 0;
                 }
                 if (node->second == target)
                 {
-                    Scaleform_AllocAddr_Free((Pool*)secondPool, (node->second->id << 24) | (node->secondOffset >> 4), (node->secondSize + 15) >> 4);
+                    Scaleform_AllocAddr_Free((Pool*)secondPool, (node->second->Index << 24) | (node->secondOffset >> 4), (node->secondSize + 15) >> 4);
                     node->second = 0;
                 }
             }

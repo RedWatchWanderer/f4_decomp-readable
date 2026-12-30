@@ -210,13 +210,13 @@ extern "C" void GenericMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct GenericMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *GenericMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::GenericMenu_scalar_deleting_dtor(unsigned int flag)
+void *GenericMenu::GenericMenu_scalar_deleting_dtor(unsigned int flag)
 {
     GenericMenu_dtor(this);
 

@@ -246,9 +246,9 @@ hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect(const hkbGeneratorTra
 
 // @f4 0x1418d3130
 namespace ns_hkbGeneratorTransitionEffect_dtor {
-struct Object;
+struct hkbGeneratorTransitionEffect;
 
-struct Object
+struct hkbGeneratorTransitionEffect
 {
     void* m0;
     uint8_t pad8[0x88];
@@ -279,7 +279,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbGeneratorTransitionEffect_dtor(Object* apArg1)
+void hkbGeneratorTransitionEffect_dtor(hkbGeneratorTransitionEffect* apArg1)
 {
     apArg1->m0 = hkbGeneratorTransitionEffect_vftable;
     if ((&apArg1->ma8)[0] != 0)
@@ -341,20 +341,20 @@ void hkbGeneratorTransitionEffect::setTransitionGenerator(hkbGenerator* transiti
 
 // @f4 0x1418d34e0
 namespace ns_hkbGeneratorTransitionEffect_deactivate {
-struct Object;
+struct hkbGeneratorTransitionEffect;
 
-struct Object
+struct hkbGeneratorTransitionEffect
 {
     uint8_t pad0[0xbc];
-    int mbc; // +0xbc
-    int mc0; // +0xc0
+    int m_timeInTransition; // +0xbc
+    int m_duration; // +0xc0
 };
 
 
-int hkbGeneratorTransitionEffect_deactivate(Object* apArg1)
+int hkbGeneratorTransitionEffect_deactivate(hkbGeneratorTransitionEffect* apArg1)
 {
-    apArg1->mbc = apArg1->mc0;
-    return apArg1->mc0;
+    apArg1->m_timeInTransition = apArg1->m_duration;
+    return apArg1->m_duration;
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_deactivate
 
@@ -490,66 +490,66 @@ void hkbGeneratorTransitionEffect_cloneNode(uint64_t self)
 
 // @f4 0x1418d38d0
 namespace ns_hkbGeneratorTransitionEffect_generate {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbContext;
+struct hkbCharacter;
+struct hkbCharacterSetup;
 
-struct Object
+struct hkbContext
 {
-    Object2* m0; // +0x0
+    hkbCharacter* m_character; // +0x0
 };
 
-struct Object2
+struct hkbCharacter
 {
     uint8_t pad0[0x78];
-    Object3* m78; // +0x78
+    hkbCharacterSetup* m_setup; // +0x78
 };
 
-struct Object3
+struct hkbCharacterSetup
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_animationSkeleton; // +0x20
 };
 
 void hkbGeneratorTransitionEffectUtils_generateInternal(void*, void*);
 
-void hkbGeneratorTransitionEffect_generate(void* apArg1, Object* apArg2)
+void hkbGeneratorTransitionEffect_generate(void* apArg1, hkbContext* apArg2)
 {
-    hkbGeneratorTransitionEffectUtils_generateInternal(apArg1, apArg2->m0->m78->m20);
+    hkbGeneratorTransitionEffectUtils_generateInternal(apArg1, apArg2->m_character->m_setup->m_animationSkeleton);
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_generate
 
 // @f4 0x1418d3b90
 namespace ns_hkbGeneratorTransitionEffect_getFromGeneratorBlendOutTime {
-struct Object;
+struct hkbGeneratorTransitionEffect;
 
-struct Object
+struct hkbGeneratorTransitionEffect
 {
     uint8_t pad0[0xc4];
-    float mc4; // +0xc4
+    float m_effectiveBlendInDuration; // +0xc4
 };
 
 
-float hkbGeneratorTransitionEffect_getFromGeneratorBlendOutTime(Object* apArg1)
+float hkbGeneratorTransitionEffect_getFromGeneratorBlendOutTime(hkbGeneratorTransitionEffect* apArg1)
 {
-    return apArg1->mc4;
+    return apArg1->m_effectiveBlendInDuration;
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_getFromGeneratorBlendOutTime
 
 // @f4 0x1418d3ba0
 namespace ns_hkbGeneratorTransitionEffect_getToGeneratorBlendInTime {
-struct Object;
+struct hkbGeneratorTransitionEffect;
 
-struct Object
+struct hkbGeneratorTransitionEffect
 {
     uint8_t pad0[0xc8];
-    float mc8; // +0xc8
+    float m_effectiveBlendOutDuration; // +0xc8
 };
 
 
-float hkbGeneratorTransitionEffect_getToGeneratorBlendInTime(Object* apArg1)
+float hkbGeneratorTransitionEffect_getToGeneratorBlendInTime(hkbGeneratorTransitionEffect* apArg1)
 {
-    return apArg1->mc8;
+    return apArg1->m_effectiveBlendOutDuration;
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_getToGeneratorBlendInTime
 
@@ -686,9 +686,9 @@ HkbTransitionEffect* hkbTransitionEffect_ctor_hkFinishLoadedObjectFlag(HkbTransi
 
 // @f4 0x1418d3e40
 namespace ns_hkbTransitionEffect_dtor {
-struct Object;
+struct hkbTransitionEffect;
 
-struct Object
+struct hkbTransitionEffect
 {
     uint8_t pad0[0x90];
     void* m90; // +0x90
@@ -715,7 +715,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbTransitionEffect_dtor(Object* apArg1)
+void hkbTransitionEffect_dtor(hkbTransitionEffect* apArg1)
 {
     if (apArg1->m90 != 0)
     {
@@ -817,15 +817,15 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1418d41a0
 namespace ns_hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect {
-struct Object;
+struct hkbGenerator;
 struct Object2;
 
-struct Object
+struct hkbGenerator
 {
     uint8_t pad0[0x43];
-    unsigned char m43; // +0x43
+    unsigned char m_type; // +0x43
     uint8_t pad44[0x34];
-    void* m78; // +0x78
+    void* m_syncInfo; // +0x78
 };
 
 struct Object2
@@ -834,13 +834,13 @@ struct Object2
     void* m78; // +0x78
 };
 
-Object2* hkbBehaviorGraph_getNodeClone(void*, Object*);
+Object2* hkbBehaviorGraph_getNodeClone(void*, hkbGenerator*);
 
-void* hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect(void* apArg1, Object* apArg2)
+void* hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect(void* apArg1, hkbGenerator* apArg2)
 {
-    if (((unsigned char)(apArg2->m43 - 0x30)) <= 0xf)
+    if (((unsigned char)(apArg2->m_type - 0x30)) <= 0xf)
     {
-        return apArg2->m78;
+        return apArg2->m_syncInfo;
     }
     return (hkbBehaviorGraph_getNodeClone(apArg1, apArg2))->m78;
 }

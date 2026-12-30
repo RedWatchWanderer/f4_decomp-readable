@@ -61,26 +61,26 @@ bool hkbAttributeModifier_isValid(IndexList* list, void* unused, void* context)
 
 // @f4 0x141ecbed0
 namespace ns_hkbAttributeModifier_modify {
-struct Object;
-struct Object2;
+struct hkbContext;
+struct hkbBehaviorGraph;
 
-struct Object
+struct hkbContext
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkbBehaviorGraph* m_behavior; // +0x10
 };
 
-struct Object2
+struct hkbBehaviorGraph
 {
     uint8_t pad0[0x198];
-    void* m198; // +0x198
+    void* m_internalToRootAttributeIdMap_m_data; // +0x198
 };
 
 void hkbAttributeModifierUtils_modifyInternal(void*, void*);
 
-void hkbAttributeModifier_modify(void* apArg1, Object* apArg2)
+void hkbAttributeModifier_modify(void* apArg1, hkbContext* apArg2)
 {
-    hkbAttributeModifierUtils_modifyInternal(apArg1, apArg2->m10->m198);
+    hkbAttributeModifierUtils_modifyInternal(apArg1, apArg2->m_behavior->m_internalToRootAttributeIdMap_m_data);
 }
 }   // namespace ns_hkbAttributeModifier_modify
 
@@ -193,23 +193,23 @@ extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
 inline hkContainerHeapAllocator& GetAllocator() { return hkContainerHeapAllocator_s_alloc; }
 
-struct Object
+struct hkbAttributeModifier
 {
     char pad00[0x58];
-    void* m_data;               // 0x58
-    int m_size;                 // 0x60
-    int m_capacityAndFlags;     // 0x64
+    void* m_assignments_m_data;               // 0x58
+    int m_assignments_m_size;                 // 0x60
+    int m_assignments_m_capacityAndFlags;     // 0x64
 };
 
-void hkbNode_dtor(Object* self);
+void hkbNode_dtor(hkbAttributeModifier* self);
 
-void hkbAttributeModifier_dtor(Object* self)
+void hkbAttributeModifier_dtor(hkbAttributeModifier* self)
 {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0)
-        GetAllocator().bufFree(self->m_data, 8 * (self->m_capacityAndFlags & 0x3fffffff));
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
+    self->m_assignments_m_size = 0;
+    if (self->m_assignments_m_capacityAndFlags >= 0)
+        GetAllocator().bufFree(self->m_assignments_m_data, 8 * (self->m_assignments_m_capacityAndFlags & 0x3fffffff));
+    self->m_assignments_m_data = 0;
+    self->m_assignments_m_capacityAndFlags = 0x80000000;
     hkbNode_dtor(self);
 }
 }   // namespace ns_hkbAttributeModifier_dtor
@@ -341,7 +341,7 @@ namespace ns_hkArrayBase_hkbAttributeModifier_Assignment_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -350,7 +350,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbAttributeModifier_Assignment_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbAttributeModifier_Assignment_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

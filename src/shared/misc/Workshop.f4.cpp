@@ -1218,27 +1218,27 @@ struct ScopedReadLock {
     }
 };
 
-struct Inner100 {
+struct ExtraDataList {
     uint8_t unk00[8];
     uint8_t sub8[0x18];
     BSReadWriteLock lock20;
 };
 
-struct Obj1f2f60 {
+struct TESObjectREFR {
     uint8_t unk00[0x100];
-    Inner100* inner100;
+    ExtraDataList* spExtraList;
 };
 
 extern void* Workshop_WorkshopItemKeyword_pForm;
-extern Obj1f2f60* ExtraDataList_GetLinkedRef(Inner100* inner, void* key, uint8_t flag);
+extern TESObjectREFR* ExtraDataList_GetLinkedRef(ExtraDataList* inner, void* key, uint8_t flag);
 extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
-extern bool Workshop_ExtraData_IsPowered(void* e, Obj1f2f60* self);
+extern bool Workshop_ExtraData_IsPowered(void* e, TESObjectREFR* self);
 
 // src: PC_PDB_2019 0x1401f2f60
-bool LocalFn(Obj1f2f60* self) {
-    Obj1f2f60* other = ExtraDataList_GetLinkedRef(self->inner100, Workshop_WorkshopItemKeyword_pForm, 1);
+bool LocalFn(TESObjectREFR* self) {
+    TESObjectREFR* other = ExtraDataList_GetLinkedRef(self->spExtraList, Workshop_WorkshopItemKeyword_pForm, 1);
     if (other) {
-        Inner100* inner = other->inner100;
+        ExtraDataList* inner = other->spExtraList;
         void* e;
         {
             ScopedReadLock guard(&inner->lock20);
@@ -1263,7 +1263,7 @@ struct LocalBSHandleRefObject {
     volatile long m_uiRefCount;
 };
 
-struct LocalTESObjectREFR {
+struct TESObjectREFR {
     char pad00[0x20];
     LocalBSHandleRefObject handleRef;
 };
@@ -1285,14 +1285,14 @@ struct LocalNiPointer {
 extern uint32_t Workshop_hPlacementItem;
 
 // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, LocalTESObjectREFR*& out);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, TESObjectREFR*& out);
 // Workshop::IsValidMultiSelectItem
-bool Workshop_IsValidMultiSelectItem(LocalTESObjectREFR* pRef);
+bool Workshop_IsValidMultiSelectItem(TESObjectREFR* pRef);
 
 bool Workshop_IsValidMultiSelectPlacementItem() {
-    LocalTESObjectREFR* raw = 0;
+    TESObjectREFR* raw = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hPlacementItem, raw);
-    LocalNiPointer<LocalTESObjectREFR> spref;
+    LocalNiPointer<TESObjectREFR> spref;
     spref.m_pObject = raw;
     return Workshop_IsValidMultiSelectItem(spref.m_pObject);
 }
@@ -2942,27 +2942,27 @@ struct ScopedReadLock {
     }
 };
 
-struct Inner100 {
+struct ExtraDataList {
     uint8_t unk00[8];
     uint8_t sub8[0x18];
     BSReadWriteLock lock20;
 };
 
-struct Obj1fb7d0 {
+struct TESObjectREFR {
     uint8_t unk00[0x100];
-    Inner100* inner100;
+    ExtraDataList* spExtraList;
 };
 
 extern void* Workshop_WorkshopItemKeyword_pForm;
-extern Obj1fb7d0* ExtraDataList_GetLinkedRef(Inner100* inner, void* key, uint8_t flag);
+extern TESObjectREFR* ExtraDataList_GetLinkedRef(ExtraDataList* inner, void* key, uint8_t flag);
 extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
-extern void* Workshop_ExtraData_GetPowerGrid(void* e, Obj1fb7d0* self);
+extern void* Workshop_ExtraData_GetPowerGrid(void* e, TESObjectREFR* self);
 
 // src: PC_PDB_2019 0x1401fb7d0
-bool LocalFn(Obj1fb7d0* self) {
-    Obj1fb7d0* other = ExtraDataList_GetLinkedRef(self->inner100, Workshop_WorkshopItemKeyword_pForm, 1);
+bool LocalFn(TESObjectREFR* self) {
+    TESObjectREFR* other = ExtraDataList_GetLinkedRef(self->spExtraList, Workshop_WorkshopItemKeyword_pForm, 1);
     if (other) {
-        Inner100* inner = other->inner100;
+        ExtraDataList* inner = other->spExtraList;
         void* e;
         {
             ScopedReadLock guard(&inner->lock20);
@@ -9262,7 +9262,7 @@ private:
     BSReadWriteLock* lock;
 };
 
-struct Entries
+struct BGSInventoryList
 {
     uint8_t unknown000[0x58];
     uint8_t list;
@@ -9270,10 +9270,10 @@ struct Entries
     BSReadWriteLock lock;
 };
 
-struct Owner
+struct TESObjectREFR
 {
     uint8_t unknown000[0xf8];
-    Entries* entries;
+    BGSInventoryList* pInventoryList;
 };
 
 struct Request
@@ -9287,9 +9287,9 @@ void* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_8b423114(void* manager, Request* request);
 
-void TESObjectREFR_ForEachInventoryItem_lambda_b936e10c(Owner* owner, void* item, bool deferred)
+void TESObjectREFR_ForEachInventoryItem_lambda_b936e10c(TESObjectREFR* owner, void* item, bool deferred)
 {
-    Entries* entries = owner->entries;
+    BGSInventoryList* entries = owner->pInventoryList;
     if (entries)
     {
         BSAutoReadLock guard(&entries->lock);
@@ -9357,7 +9357,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -9377,7 +9377,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_IsLocationValidPrimitiveVisitor(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_IsLocationValidPrimitiveVisitor(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -9447,7 +9447,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -9467,7 +9467,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_1e128cbe(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_lambda_1e128cbe(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -9537,7 +9537,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -9557,7 +9557,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -9627,7 +9627,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -9647,7 +9647,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_3425b214(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_lambda_3425b214(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -9714,7 +9714,7 @@ struct FoundObject
     SmallArray entries;
 };
 
-struct Owner
+struct ExtraDataList
 {
     uint64_t unk00;
     uint8_t unk08[0x18];
@@ -9733,7 +9733,7 @@ struct Guard
     ~Guard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-void ExtraDataList_ForEachLinkedRefChild_lambda_62556a53(Owner* owner, void* context, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_lambda_62556a53(ExtraDataList* owner, void* context, uint64_t key)
 {
     FoundObject* found;
     {
@@ -9804,7 +9804,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -9824,7 +9824,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_6cf27b34(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_lambda_6cf27b34(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -9894,7 +9894,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -9914,7 +9914,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_7de2ebf9(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_lambda_7de2ebf9(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -9984,7 +9984,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -10004,7 +10004,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_9b3c5070(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_lambda_9b3c5070(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -10074,7 +10074,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -10094,7 +10094,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_c37305b3(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_lambda_c37305b3(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -10164,7 +10164,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -10184,7 +10184,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_cd295c8a(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_lambda_cd295c8a(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -10254,7 +10254,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -10274,7 +10274,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -10344,7 +10344,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -10364,7 +10364,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_f54552cd(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_lambda_f54552cd(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -10434,7 +10434,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -10454,7 +10454,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_lambda_f7600202(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_lambda_f7600202(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -10524,7 +10524,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -10544,7 +10544,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_RecalculateResourcesLinkedRefChildVisitor(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_RecalculateResourcesLinkedRefChildVisitor(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -10785,7 +10785,7 @@ public:
     uint32_t handle;
 };
 
-struct ItemList
+struct BaseExtraList
 {
     uint8_t unknown000[0x18];
 };
@@ -10812,25 +10812,25 @@ struct Item
     FormEntryArray entries;
 };
 
-struct Owner
+struct ExtraDataList
 {
     uint8_t unknown000[0x8];
-    ItemList items;
+    BaseExtraList ExtraData;
     BSReadWriteLock lock;
 };
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;   // the null handle
-Item* BaseExtraList_GetExtraData(ItemList* items, uint8_t kind);
+Item* BaseExtraList_GetExtraData(BaseExtraList* items, uint8_t kind);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);               // the form with an id
 Handle* TESObjectREFR_GetHandle(TESForm* form, Handle* handle);  // the form's handle
 uint32_t Workshop_lambda_086cbaef_operator_call(Visitor* visitor, Handle* handle, uint32_t value);
 
-void ExtraDataList_ForEachPowerLink_lambda_086cbaef(Owner* owner, Visitor* visitor)
+void ExtraDataList_ForEachPowerLink_lambda_086cbaef(ExtraDataList* owner, Visitor* visitor)
 {
     Item* item;
     {
         ReadLock guard(&owner->lock);
-        item = BaseExtraList_GetExtraData(&owner->items, 0xD0);
+        item = BaseExtraList_GetExtraData(&owner->ExtraData, 0xD0);
     }
     if (item)
     {
@@ -11148,7 +11148,7 @@ public:
     uint32_t handle;
 };
 
-struct ItemList
+struct BaseExtraList
 {
     uint8_t unknown000[0x18];
 };
@@ -11175,25 +11175,25 @@ struct Item
     FormEntryArray entries;
 };
 
-struct Owner
+struct ExtraDataList
 {
     uint8_t unknown000[0x8];
-    ItemList items;
+    BaseExtraList ExtraData;
     BSReadWriteLock lock;
 };
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;   // the null handle
-Item* BaseExtraList_GetExtraData(ItemList* items, uint8_t kind);
+Item* BaseExtraList_GetExtraData(BaseExtraList* items, uint8_t kind);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);               // the form with an id
 Handle* TESObjectREFR_GetHandle(TESForm* form, Handle* handle);  // the form's handle
 uint32_t Workshop_lambda_37f697e8_operator_call(Visitor* visitor, Handle* handle, uint32_t value);
 
-void ExtraDataList_ForEachPowerLink_lambda_37f697e8(Owner* owner, Visitor* visitor)
+void ExtraDataList_ForEachPowerLink_lambda_37f697e8(ExtraDataList* owner, Visitor* visitor)
 {
     Item* item;
     {
         ReadLock guard(&owner->lock);
-        item = BaseExtraList_GetExtraData(&owner->items, 0xD0);
+        item = BaseExtraList_GetExtraData(&owner->ExtraData, 0xD0);
     }
     if (item)
     {
@@ -11340,9 +11340,9 @@ struct ItemArray {
     BSTArrayBase base;
 };
 
-struct LockedContainer {
+struct TESObjectCELL {
     char field_00[0x70];
-    ItemArray items;
+    ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
 };
@@ -11363,12 +11363,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_lambda_3f2169cc(LockedContainer* container, void* context)
+int TESObjectCELL_ForEachReference_lambda_3f2169cc(TESObjectCELL* container, void* context)
 {
     SpinLockGuard guard(&container->lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->items.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->items.allocator.data)[index];
+    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
         result = Workshop_lambda_3f2169cc_operator_call(context, item);
     }
     return result;
@@ -11385,9 +11385,9 @@ struct ItemArray {
     BSTArrayBase base;
 };
 
-struct LockedContainer {
+struct TESObjectCELL {
     char field_00[0x70];
-    ItemArray items;
+    ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
 };
@@ -11408,12 +11408,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_lambda_e6d372fb(LockedContainer* container, void* context)
+int TESObjectCELL_ForEachReference_lambda_e6d372fb(TESObjectCELL* container, void* context)
 {
     SpinLockGuard guard(&container->lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->items.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->items.allocator.data)[index];
+    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
         result = Workshop_lambda_e6d372fb_operator_call(context, item);
     }
     return result;
@@ -11613,26 +11613,26 @@ public:
 };
 
 // A shared pair of names.
-struct SharedNames {
+struct Parent {
     static void operator delete(void* memory) { GetMemoryManager().Deallocate(memory, false); }
 
     volatile long refCount;
-    BSFixedString first;
-    BSFixedString second;
+    BSFixedString ParentName;
+    BSFixedString Name;
 };
 
-struct NamedObject {
+struct hknpCountIntersectingRefsCollector {
     uint8_t unk00[0x408];
     uint8_t members[0x28];
-    SharedNames* names;
+    Parent* spSnappedToPoint;
 };
 
 void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(void* members);
-void hknpUniqueBodyIdHitCollector_dtor(NamedObject* object);
+void hknpUniqueBodyIdHitCollector_dtor(hknpCountIntersectingRefsCollector* object);
 
 // Destroys the object: releases the shared names, the member block, then the base part.
-void Workshop_hknpCountIntersectingRefsCollector_dtor(NamedObject* object) {
-    SharedNames* names = object->names;
+void Workshop_hknpCountIntersectingRefsCollector_dtor(hknpCountIntersectingRefsCollector* object) {
+    Parent* names = object->spSnappedToPoint;
     if (names && _InterlockedDecrement(&names->refCount) == 0) {
         delete names;
     }
@@ -11856,17 +11856,17 @@ struct LocalBSHandleRefObject {
     volatile long m_uiRefCount;
 };
 
-struct LocalNiPoint3 {
+struct NiPoint3 {
     float x, y, z;
 };
 
-struct LocalTESObjectREFR {
+struct TESObjectREFR {
     char pad00[0x10];
-    uint32_t formFlags;
+    uint32_t iFormFlags;
     char pad14[0x20 - 0x14];
     LocalBSHandleRefObject handleRef;
     char pad30[0x100 - 0x30];
-    void* extraList;
+    void* spExtraList;
 };
 
 template <class T>
@@ -11884,26 +11884,26 @@ struct NiPointer {
 };
 
 struct LocalIsLocationValidPrimitiveVisitor {
-    LocalNiPoint3 kLocation;
+    NiPoint3 kLocation;
     uint32_t uiPrimitiveCount;
     bool bValid;
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t& handle, LocalTESObjectREFR*& out);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t& handle, TESObjectREFR*& out);
 // ExtraDataList::GetPrimitive
 void* ExtraDataList_GetPrimitive(void* list);
 // TESObjectREFR::IsLocationInsidePrimitive
-bool TESObjectREFR_IsLocationInsidePrimitive(LocalTESObjectREFR* ref, const LocalNiPoint3& loc);
+bool TESObjectREFR_IsLocationInsidePrimitive(TESObjectREFR* ref, const NiPoint3& loc);
 
 int Workshop_IsLocationValidPrimitiveVisitor_operator_call(LocalIsLocationValidPrimitiveVisitor* self, uint32_t& ahPrimitiveRef) {
-    LocalTESObjectREFR* raw = 0;
+    TESObjectREFR* raw = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahPrimitiveRef, raw);
-    NiPointer<LocalTESObjectREFR> spprimitiveRef;
+    NiPointer<TESObjectREFR> spprimitiveRef;
     spprimitiveRef.m_pObject = raw;
-    if (spprimitiveRef.m_pObject && ExtraDataList_GetPrimitive(spprimitiveRef.m_pObject->extraList)) {
+    if (spprimitiveRef.m_pObject && ExtraDataList_GetPrimitive(spprimitiveRef.m_pObject->spExtraList)) {
         ++self->uiPrimitiveCount;
-        if (!((uint8_t)(spprimitiveRef.m_pObject->formFlags >> 11) & 1)) {
+        if (!((uint8_t)(spprimitiveRef.m_pObject->iFormFlags >> 11) & 1)) {
             self->bValid = TESObjectREFR_IsLocationInsidePrimitive(spprimitiveRef.m_pObject, self->kLocation);
         }
     }

@@ -213,10 +213,10 @@ struct Weather
     float transitionScale;
 };
 
-struct WeatherSource
+struct BGSShaderParticleGeometryData
 {
     uint8_t sourceState[0x20];
-    Weather* weather;
+    Weather* Data_pBuffer;
 };
 
 struct Sky
@@ -248,11 +248,11 @@ extern float fPrecipWindMult_uValue_str;
 extern SelectionListener* Main_spWeatherRoot;
 
 Sky* Sky_GetInstance();
-void BGSShaderParticleGeometryData_CreateShaderGeometry(WeatherSource* source, float radius, float height, Selection* selection);
+void BGSShaderParticleGeometryData_CreateShaderGeometry(BGSShaderParticleGeometryData* source, float radius, float height, Selection* selection);
 
-void Precipitation_CreatePrecip(Selection* selection, WeatherSource* source, float* duration, float* scale)
+void Precipitation_CreatePrecip(Selection* selection, BGSShaderParticleGeometryData* source, float* duration, float* scale)
 {
-    const Weather* weather = source->weather;
+    const Weather* weather = source->Data_pBuffer;
     *duration = static_cast<float>(weather->transitionDuration);
     float transitionScale = weather->transitionScale;
     *scale = transitionScale;

@@ -55,16 +55,16 @@ namespace ns_DarknessEffect_ctor {
 // vftable of DarknessEffect.  src: RTTI
 extern const void* const DarknessEffect_vftable[];
 
-struct Effect {
+struct DarknessEffect {
     const void* const* vftable;
 
-    Effect* DarknessEffect_ctor();
+    DarknessEffect* DarknessEffect_ctor();
 };
 // Base class constructor.
-void ValueModifierEffect_ctor(Effect* effect);
+void ValueModifierEffect_ctor(DarknessEffect* effect);
 
 // src: RTTI - DarknessEffect constructor.
-Effect* Effect::DarknessEffect_ctor()
+DarknessEffect* DarknessEffect::DarknessEffect_ctor()
 {
     ValueModifierEffect_ctor(this);
     vftable = DarknessEffect_vftable;

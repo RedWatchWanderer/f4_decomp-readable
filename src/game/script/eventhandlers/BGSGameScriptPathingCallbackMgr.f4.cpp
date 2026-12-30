@@ -1042,14 +1042,14 @@ namespace GameScript
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback {
 
 
-struct CallbackVal {
+struct LatentPathingCallback {
     uint64_t unk00;
     SmartPtr ptr;
 };
 
 struct ScatterEntry {
     uint32_t key;
-    CallbackVal value;
+    LatentPathingCallback value;
     ScatterEntry* next;
     __forceinline ~ScatterEntry() { next = 0; }
 };

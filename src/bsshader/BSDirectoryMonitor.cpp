@@ -12,18 +12,18 @@ void* BSDirectoryMonitor_ctor(void** self) { *self = NULL; return self; }
 namespace ns_BSDirectoryMonitor_dtor {
 // BSDirectoryMonitor_dtor: deletes the object it holds (through its virtual destructor) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class BSThread {
 public:
-    virtual ~Inner();
+    virtual ~BSThread();
 };
 
-struct Object {
-    Inner* object;  // 00
+struct BSDirectoryMonitor {
+    BSThread* object;  // 00
 
     void BSDirectoryMonitor_dtor();
 };
 
-void Object::BSDirectoryMonitor_dtor()
+void BSDirectoryMonitor::BSDirectoryMonitor_dtor()
 {
     delete object;
     object = 0;
@@ -101,33 +101,33 @@ void BSDirectoryMonitor_StopMonitoring(Object** holder)
 
 // @f4 0x1428e0370
 namespace ns_BSDirectoryMonitorThread_ctor {
-struct Object;
+struct BSDirectoryMonitorThread;
 
-struct Object
+struct BSDirectoryMonitorThread
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    void* m50; // +0x50
-    void* m58; // +0x58
-    void* m60; // +0x60
-    void* m68; // +0x68
-    uint8_t m70;
-    uint8_t m70_hi; // +0x70
+    void* SuspendSema; // +0x50
+    void* SuspendedSema; // +0x58
+    void* pReceiver; // +0x60
+    void* pDirectoryPath; // +0x68
+    uint8_t bExit;
+    uint8_t bSuspended; // +0x70
 };
 
 extern unsigned char BSDirectoryMonitorThread_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(int, int, int, int);
 void BSThread_ctor(void*, void*, void*);
 
-void* BSDirectoryMonitorThread_ctor(Object* apArg1, void* apArg2, void* apArg3)
+void* BSDirectoryMonitorThread_ctor(BSDirectoryMonitorThread* apArg1, void* apArg2, void* apArg3)
 {
     BSThread_ctor(apArg1, apArg2, apArg3);
     apArg1->m0 = BSDirectoryMonitorThread_vftable;
-    apArg1->m50 = CreateSemaphoreA(0, 0, 0 + 1, 0);
-    (&apArg1->m58)[0] = CreateSemaphoreA(0, 0, 0 + 1, 0);
-    apArg1->m60 = apArg3;
-    apArg1->m68 = apArg2;
-    apArg1->m70 = 0x0; apArg1->m70_hi = 0x1;
+    apArg1->SuspendSema = CreateSemaphoreA(0, 0, 0 + 1, 0);
+    (&apArg1->SuspendedSema)[0] = CreateSemaphoreA(0, 0, 0 + 1, 0);
+    apArg1->pReceiver = apArg3;
+    apArg1->pDirectoryPath = apArg2;
+    apArg1->bExit = 0x0; apArg1->bSuspended = 0x1;
     return apArg1;
 }
 }   // namespace ns_BSDirectoryMonitorThread_ctor
@@ -223,21 +223,21 @@ bool BSDirectoryMonitorThread_Init(void* thread)
 
 // @f4 0x1428e0520
 namespace ns_BSDirectoryMonitorThread_Suspend {
-struct Object {
+struct BSDirectoryMonitorThread {
     char pad00[0x50];
     HANDLE done;     // 50
     HANDLE start;    // 58
     char pad60[0x11];
-    bool running;    // 71
+    bool bSuspended;    // 71
 };
 
 // Signals the worker to start and waits until it is done.
-void BSDirectoryMonitorThread_Suspend(Object* object)
+void BSDirectoryMonitorThread_Suspend(BSDirectoryMonitorThread* object)
 {
-    object->running = true;
+    object->bSuspended = true;
     ReleaseSemaphore(object->start, 1, 0);
     WaitForSingleObject(object->done, INFINITE);
-    object->running = false;
+    object->bSuspended = false;
 }
 }   // namespace ns_BSDirectoryMonitorThread_Suspend
 

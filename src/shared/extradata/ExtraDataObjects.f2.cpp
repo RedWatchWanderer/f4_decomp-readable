@@ -198,32 +198,32 @@ struct FadeEntry {
   }
 };
 extern void ExtraAttachedArrows3D_DataItem_ReplaceWithNULL(FadeEntry *);
-struct FadeQueue {
+struct ExtraAttachedArrows3D {
   unsigned char metadata[0x18];
-  FadeEntry *entries;
+  FadeEntry *DataArray_pBuffer;
   unsigned __int64 capacity;
-  unsigned count;
+  unsigned DataArray_iSize;
   unsigned cursorState;
   unsigned short tail, head;
   bool expired(unsigned short i) const {
-    FadeEntry *first = entries;
+    FadeEntry *first = DataArray_pBuffer;
     Tick now = GetTickCount64();
     return float(now - first[i].queued) >= fAttachedArrowAgeMax_uValue_str * 1000.0f;
   }
 };
 
-void ExtraAttachedArrows3D_Update(FadeQueue *queue, bool checkFade) {
+void ExtraAttachedArrows3D_Update(ExtraAttachedArrows3D *queue, bool checkFade) {
   unsigned short index = queue->head;
   const unsigned short start = index;
   while (queue->expired(index)) {
-    if (!checkFade || queue->entries[index].complete()) {
-      ExtraAttachedArrows3D_DataItem_ReplaceWithNULL(&queue->entries[index]);
-      if (++queue->head == queue->count)
+    if (!checkFade || queue->DataArray_pBuffer[index].complete()) {
+      ExtraAttachedArrows3D_DataItem_ReplaceWithNULL(&queue->DataArray_pBuffer[index]);
+      if (++queue->head == queue->DataArray_iSize)
         queue->head = 0;
-    } else if (!queue->entries[index].transitioning()) {
-      queue->entries[index].beginFade();
+    } else if (!queue->DataArray_pBuffer[index].transitioning()) {
+      queue->DataArray_pBuffer[index].beginFade();
     }
-    if (++index == queue->count)
+    if (++index == queue->DataArray_iSize)
       index = 0;
     if (index == start)
       break;
@@ -516,7 +516,7 @@ void ExtraRefrPath::SetTranslation(const NiPoint3& from, const NiPoint3& rotatio
 namespace ns_ExtraRefrPath_SetupSpline {
 extern "C" float fmodf(float value, float divisor);
 
-struct PathPoint {
+struct NiPoint3 {
     float axis[3];
     void SetScaled(const float* direction, float scale) {
         axis[0] = direction[0] * scale;
@@ -525,26 +525,26 @@ struct PathPoint {
     }
 };
 
-struct PathRotation {
+struct NiMatrix3 {
     __declspec(align(16)) float rows[3][4];
 };
 
-extern void NiMatrix3_FromEulerAnglesXYZ(PathRotation* rotation, float x, float y, float z);
+extern void NiMatrix3_FromEulerAnglesXYZ(NiMatrix3* rotation, float x, float y, float z);
 
 struct PathEndpoint {
-    PathPoint position, tangent, angles;
+    NiPoint3 position, tangent, angles;
 };
 
-struct PathSegment {
-    PathPoint controlPoints[2];
+struct ExtraRefrPath {
+    NiPoint3 controlPoints[2];
     PathEndpoint start, end;
     float duration, limit, elapsed;
-    unsigned int state;
+    unsigned int eType;
 };
 
-void ExtraRefrPath_SetupSpline(PathSegment* segment, const PathPoint& startPosition,
-                   const PathPoint& startAngles, const PathPoint& endPosition,
-                   const PathPoint& endAngles, float scale, float duration, float limit) {
+void ExtraRefrPath_SetupSpline(ExtraRefrPath* segment, const NiPoint3& startPosition,
+                   const NiPoint3& startAngles, const NiPoint3& endPosition,
+                   const NiPoint3& endAngles, float scale, float duration, float limit) {
     segment->start.position = startPosition;
     segment->end.position = endPosition;
     segment->start.angles = startAngles;
@@ -583,7 +583,7 @@ void ExtraRefrPath_SetupSpline(PathSegment* segment, const PathPoint& startPosit
     else if (endZ < lower)
         endZ = fmodf(endZ - lower, 2.0f * pi) + pi;
 
-    PathRotation start, end;
+    NiMatrix3 start, end;
     NiMatrix3_FromEulerAnglesXYZ(&start, segment->start.angles.axis[0], segment->start.angles.axis[1], segment->start.angles.axis[2]);
     segment->start.tangent.SetScaled(start.rows[1], scale);
     NiMatrix3_FromEulerAnglesXYZ(&end, segment->end.angles.axis[0], segment->end.angles.axis[1], segment->end.angles.axis[2]);
@@ -591,7 +591,7 @@ void ExtraRefrPath_SetupSpline(PathSegment* segment, const PathPoint& startPosit
     segment->duration = duration;
     segment->limit = limit == 0.0f ? FLT_MAX : limit;
     segment->elapsed = 0.0f;
-    segment->state = 1;
+    segment->eType = 1;
 }
 }   // namespace ns_ExtraRefrPath_SetupSpline
 
@@ -643,25 +643,25 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-struct Object
+struct ExtraBendableSplineParams
 {
     uint8_t unknown000[0x18];
-    float unknown018;
-    float unknown01c;
-    float unknown020;
-    float unknown024;
-    float unknown028;
-    uint8_t unknown02c;
+    float Data_fSlack;
+    float Data_fThickness;
+    float Data_HalfExtents_x;
+    float Data_HalfExtents_y;
+    float Data_HalfExtents_z;
+    uint8_t Data_bEndDetached;
 };
 
-bool ExtraBendableSplineParams_IsDefault(Object* object)
+bool ExtraBendableSplineParams_IsDefault(ExtraBendableSplineParams* object)
 {
-    if (fabsf(object->unknown018) <= real_38d1b717 &&
-        fabsf(object->unknown01c - real_41200000) <= real_38d1b717 &&
-        NiPoint3_ZERO == object->unknown020 &&
-        NiPoint3_ZERO_y == object->unknown024 &&
-        NiPoint3_ZERO_z == object->unknown028 &&
-        object->unknown02c == 0)
+    if (fabsf(object->Data_fSlack) <= real_38d1b717 &&
+        fabsf(object->Data_fThickness - real_41200000) <= real_38d1b717 &&
+        NiPoint3_ZERO == object->Data_HalfExtents_x &&
+        NiPoint3_ZERO_y == object->Data_HalfExtents_y &&
+        NiPoint3_ZERO_z == object->Data_HalfExtents_z &&
+        object->Data_bEndDetached == 0)
         return true;
     return false;
 }

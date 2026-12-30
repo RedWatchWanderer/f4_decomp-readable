@@ -183,12 +183,12 @@ void* Obj::hkArrayBase_hknpTyremarkPoint_ctor()
 
 // @f4 0x141e072a0
 namespace ns_hknpTyremarkPoint_ctor_hkFinishLoadedObjectFlag {
-struct Obj
+struct hknpTyremarkPoint
 {
     void* hknpTyremarkPoint_ctor_hkFinishLoadedObjectFlag();
 };
 
-void* Obj::hknpTyremarkPoint_ctor_hkFinishLoadedObjectFlag()
+void* hknpTyremarkPoint::hknpTyremarkPoint_ctor_hkFinishLoadedObjectFlag()
 {
     return this;
 }
@@ -196,16 +196,16 @@ void* Obj::hknpTyremarkPoint_ctor_hkFinishLoadedObjectFlag()
 
 // @f4 0x141e072b0
 namespace ns_hknpTyremarksInfo_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpTyremarksInfo;
 
-struct Object
+struct hknpTyremarksInfo
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpTyremarksInfo_vftable[];
 
-Object* hknpTyremarksInfo_ctor(Object* apArg1)
+hknpTyremarksInfo* hknpTyremarksInfo_ctor(hknpTyremarksInfo* apArg1)
 {
     apArg1->m0 = hknpTyremarksInfo_vftable;
     return apArg1;
@@ -214,16 +214,16 @@ Object* hknpTyremarksInfo_ctor(Object* apArg1)
 
 // @f4 0x141e072c0
 namespace ns_hknpTyremarksWheel_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpTyremarksWheel;
 
-struct Object
+struct hknpTyremarksWheel
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpTyremarksWheel_vftable[];
 
-Object* hknpTyremarksWheel_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hknpTyremarksWheel* hknpTyremarksWheel_ctor_hkFinishLoadedObjectFlag(hknpTyremarksWheel* apArg1)
 {
     apArg1->m0 = hknpTyremarksWheel_vftable;
     return apArg1;
@@ -308,16 +308,16 @@ template struct hkArray<Elem>;
 
 // @f4 0x141e073b0
 namespace ns_hknpTyremarksWheel_dtor {
-struct Object;
+struct hknpTyremarksWheel;
 struct Object2;
 
-struct Object
+struct hknpTyremarksWheel
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
+    void* m_tyremarkPoints_m_data; // +0x18
+    int m_tyremarkPoints_m_size; // +0x20
+    int m_tyremarkPoints_m_capacityAndFlags; // +0x24
 };
 
 struct Object2
@@ -333,17 +333,17 @@ extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hknpTyremarksWheel_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hknpTyremarksWheel_dtor(Object* apArg1)
+void* hknpTyremarksWheel_dtor(hknpTyremarksWheel* apArg1)
 {
     apArg1->m0 = hknpTyremarksWheel_vftable;
-    int value = (&apArg1->m24)[0];
-    apArg1->m20 = 0;
+    int value = (&apArg1->m_tyremarkPoints_m_capacityAndFlags)[0];
+    apArg1->m_tyremarkPoints_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m18, (value & 0x3fffffff) * 0x20);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_tyremarkPoints_m_data, (value & 0x3fffffff) * 0x20);
     }
-    apArg1->m18 = 0;
-    apArg1->m24 = 0x80000000;
+    apArg1->m_tyremarkPoints_m_data = 0;
+    apArg1->m_tyremarkPoints_m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -415,7 +415,7 @@ namespace ns_hkArrayBase_hknpTyremarksWheel_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -424,7 +424,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hknpTyremarksWheel_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hknpTyremarksWheel_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

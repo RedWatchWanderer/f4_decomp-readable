@@ -715,21 +715,21 @@ hkTaskQueue::GetNextTaskResult hkTaskQueue::finishTaskAndGetNextForSpu(
 
 // @f4 0x141762470
 namespace ns_hkTaskQueue_finishTask {
-struct Object;
-struct Object2;
+struct PrioritizedTask;
+struct hkTaskQueue;
 struct Object3;
 
-struct Object
+struct PrioritizedTask
 {
     unsigned short m0;
     uint8_t pad2[0x2];
     unsigned char m4;
 };
 
-struct Object2
+struct hkTaskQueue
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* m_graphInfos_m_elements_m_data;
     uint8_t pad18[0x10];
     unsigned char m28;
     uint8_t pad29[0x5f];
@@ -748,11 +748,11 @@ void hkTaskQueueEx_addAvailableTasksInGraph(void*, unsigned char, int);
 uint32_t hkTaskScheduler_finishTask(void*, uint16_t);
 void hkSemaphore_release_hkWin32Semaphore(void*, int);
 
-void hkTaskQueue_finishTask(Object2* __restrict apArg1, Object* apArg2)
+void hkTaskQueue_finishTask(hkTaskQueue* __restrict apArg1, PrioritizedTask* apArg2)
 {
     unsigned char graphId = apArg2->m4;
     uint16_t taskId = apArg2->m0;
-    Object3* task = (Object3*)((uint8_t*)apArg1->m10 + ((uint64_t)graphId * 0x58));
+    Object3* task = (Object3*)((uint8_t*)apArg1->m_graphInfos_m_elements_m_data + ((uint64_t)graphId * 0x58));
     ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&apArg1->m88);
     if (hkTaskScheduler_finishTask(task, taskId) != 0)
     {
@@ -1388,7 +1388,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141763680
 namespace ns_hkTaskQueue_dtor {
-struct Object;
+struct hkTaskQueue;
 struct Object2;
 struct Object3;
 struct Object4;
@@ -1400,20 +1400,20 @@ struct Object3
     uint32_t mc;
 };
 
-struct Object
+struct hkTaskQueue
 {
     void* m0;
     uint8_t pad8[0x8];
-    void* m10;
-    int m18;
-    int m1c;
+    void* m_graphInfos_m_elements_m_data;
+    int m_graphInfos_m_elements_m_size;
+    int m_graphInfos_m_elements_m_capacityAndFlags;
     uint8_t pad20[0x48];
     unsigned char m68;
     uint8_t pad69[0x7];
     void* m70;
-    void* m78;
-    int m80;
-    int m84;
+    void* m_queueSpu_m_contents_m_data;
+    int m_queueSpu_m_contents_m_size;
+    int m_queueSpu_m_contents_m_capacityAndFlags;
     bool m88;
     uint8_t pad89[0x27];
     void* mb0;
@@ -1466,15 +1466,15 @@ static inline void clearAndDeallocate(Object3* arr, int elemSize)
     arr->mc = 0x80000000;
 }
 
-void Object::hkTaskQueue_dtor()
+void hkTaskQueue::hkTaskQueue_dtor()
 {
-    Object* apArg1 = this;
+    hkTaskQueue* apArg1 = this;
     hkSemaphore_dtor((uint8_t*)apArg1 + 0xd0);
     hkSemaphore_dtor(&apArg1->mc8);
     void* vtbl = hkBaseObject_vftable;
     (&apArg1->mb0)[0] = vtbl;
     DeleteCriticalSection(&apArg1->m88);
-    clearAndDeallocate((Object3*)&apArg1->m78, 8);
+    clearAndDeallocate((Object3*)&apArg1->m_queueSpu_m_contents_m_data, 8);
     Object3* rdi = (Object3*)((char*)apArg1 + 0x68);
     clearAndDeallocate(rdi, 8);
     int esi = 7;
@@ -1484,16 +1484,16 @@ void Object::hkTaskQueue_dtor()
         hkSemaphore_dtor(rdi);
         --esi;
     } while (esi >= 0);
-    for (int i = 0; i < apArg1->m18; ++i)
+    for (int i = 0; i < apArg1->m_graphInfos_m_elements_m_size; ++i)
     {
-        Object4* sub2 = (Object4*)((uint8_t*)apArg1->m10 + (__int64)i * 0x58);
+        Object4* sub2 = (Object4*)((uint8_t*)apArg1->m_graphInfos_m_elements_m_data + (__int64)i * 0x58);
         if (!sub2->m4c)
         {
             hkTaskScheduler_dtor(sub2);
         }
     }
-    apArg1->m18 = 0;
-    deallocate((Object3*)&apArg1->m10, 0x58);
+    apArg1->m_graphInfos_m_elements_m_size = 0;
+    deallocate((Object3*)&apArg1->m_graphInfos_m_elements_m_data, 0x58);
     (&apArg1->m0)[0] = vtbl;
 }
 }   // namespace ns_hkTaskQueue_dtor
@@ -1720,7 +1720,7 @@ void hkFreeListArray_clear_hkTrait(Container* container)
 
 // @f4 0x141763bf0
 namespace ns_hkArrayBase_clearAndDeallocate_hkTaskQueue {
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -1735,7 +1735,7 @@ struct Object2 {
     int32_t count;
 };
 
-void hkArrayBase_clearAndDeallocate_hkTaskQueue(Object2* buffer, Object* allocator)
+void hkArrayBase_clearAndDeallocate_hkTaskQueue(Object2* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1800,7 +1800,7 @@ namespace ns_hkArrayBase_hkTaskQueue_PrioritizedTask_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1809,7 +1809,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkTaskQueue_PrioritizedTask_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkTaskQueue_PrioritizedTask_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -2663,7 +2663,7 @@ void release(hkFreeListArray* owner, hkHandle index)
 
 // @f4 0x1417645a0
 namespace ns_hkMinHeap_removeEntry {
-struct Element {
+struct PrioritizedTask {
     uint32_t key;
     uint8_t flag4;
     uint8_t flag5;
@@ -2672,7 +2672,7 @@ struct Element {
 };
 
 struct Object {
-    Element* elements;
+    PrioritizedTask* elements;
     uint32_t count;
 };
 
@@ -2686,8 +2686,8 @@ void hkMinHeap_removeEntry(Object* array, int index)
         array->count = lastIndex;
         return;
     }
-    Element* last = &array->elements[lastIndex];
-    Element* slot = &array->elements[index];
+    PrioritizedTask* last = &array->elements[lastIndex];
+    PrioritizedTask* slot = &array->elements[index];
     uint32_t lastKey = last->key;
     uint32_t moveUp = lastKey < slot->key;
     slot->key = lastKey;

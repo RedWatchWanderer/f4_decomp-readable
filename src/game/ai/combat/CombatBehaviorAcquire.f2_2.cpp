@@ -726,7 +726,7 @@ public:
     uint32_t iBits;
 };
 
-class LocalActor {
+class Actor {
 public:
     // Actor::GetActorHandle
     BSPointerHandle Actor_GetActorHandle();
@@ -735,7 +735,7 @@ public:
 class LocalCombatPositionMap {
 public:
     // CombatPositionMap::CheckPosition
-    bool CombatPositionMap_CheckPosition(LocalActor* apActor, const NiPoint3& arPoint) const;
+    bool CombatPositionMap_CheckPosition(Actor* apActor, const NiPoint3& arPoint) const;
 };
 
 class LocalCombatThreatMap {
@@ -754,10 +754,10 @@ extern float fCombatAcquireObjectTargetDistanceCheck_uValue_str;
 extern LocalCombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 extern LocalCombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 
-class LocalSearchData {
+class SearchData {
 public:
     CombatController* pCombatController;
-    LocalActor* pAttacker;
+    Actor* pAttacker;
     float fAttackerRadius;
     float fAttackerSpeed;
     BGSWorldLocation AttackerWorldLocation;
@@ -768,7 +768,7 @@ public:
     int CombatBehaviorFindObject_SearchData_CheckLocation(const BGSWorldLocation& arWorldLocation, float afDistanceSquared);
 };
 
-int LocalSearchData::CombatBehaviorFindObject_SearchData_CheckLocation(const BGSWorldLocation& arWorldLocation, float afDistanceSquared)
+int SearchData::CombatBehaviorFindObject_SearchData_CheckLocation(const BGSWorldLocation& arWorldLocation, float afDistanceSquared)
 {
     int eResult = 13;
     float fRange = fCombatAcquireObjectTargetDistanceCheck_uValue_str;

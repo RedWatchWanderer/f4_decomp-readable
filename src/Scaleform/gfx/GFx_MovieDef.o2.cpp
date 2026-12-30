@@ -24,13 +24,13 @@ void* Scaleform_AtomicOps_Scaleform_GFx_FrameBindData_Load_Acquire(Obj* p)
 
 // @f4 0x1421fc050
 namespace ns_Scaleform_AtomicOps_Scaleform_GFx_ResourceDataNode_Load_Acquire {
-struct Obj
+struct ResourceDataNode
 {
     void* f;
     void* Scaleform_AtomicOps_Scaleform_GFx_ResourceDataNode_Load_Acquire();
 };
 
-void* Obj::Scaleform_AtomicOps_Scaleform_GFx_ResourceDataNode_Load_Acquire()
+void* ResourceDataNode::Scaleform_AtomicOps_Scaleform_GFx_ResourceDataNode_Load_Acquire()
 {
     return f;
 }
@@ -254,16 +254,16 @@ bool Scaleform::Render::Font::MatchSubstituteFont(Font* fd) const {
 
 // @f4 0x1421fc2a0
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_NotifyFrameUpdated {
-struct Object;
-struct Object2;
+struct LoadTaskData;
+struct LoadUpdateSync;
 
-struct Object
+struct LoadTaskData
 {
     uint8_t pad0[0xf8];
-    Object2* mf8; // +0xf8
+    LoadUpdateSync* mf8; // +0xf8
 };
 
-struct Object2
+struct LoadUpdateSync
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -275,12 +275,12 @@ void Scaleform_Mutex_DoLock(void*);
 void Scaleform_WaitCondition_NotifyAll(void*);
 void Scaleform_Mutex_Unlock(void*);
 
-void Scaleform_GFx_MovieDataDef_LoadTaskData_NotifyFrameUpdated(Object* apArg1)
+void Scaleform_GFx_MovieDataDef_LoadTaskData_NotifyFrameUpdated(LoadTaskData* apArg1)
 {
     void* value2 = apArg1->mf8;
     if (apArg1->mf8 != 0)
     {
-        Object2* value = apArg1->mf8;
+        LoadUpdateSync* value = apArg1->mf8;
         Scaleform_Mutex_DoLock(&apArg1->mf8->m10);
         Scaleform_WaitCondition_NotifyAll(&apArg1->mf8->m38);
         Scaleform_Mutex_Unlock(&value->m10);
@@ -291,15 +291,15 @@ void Scaleform_GFx_MovieDataDef_LoadTaskData_NotifyFrameUpdated(Object* apArg1)
 
 // @f4 0x1421fc330
 namespace ns_Scaleform_GFx_MovieBindProcess_OnAbandon {
-struct Object {
+struct MovieBindProcess {
     uint8_t pad0[0x38];
-    uint8_t* unk38;
+    uint8_t* pBindData;
 };
 
 void Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState(void* target, int mode);
 
-void Scaleform_GFx_MovieBindProcess_OnAbandon(Object* self, uint8_t flag) {
-    uint8_t* target = self->unk38;
+void Scaleform_GFx_MovieBindProcess_OnAbandon(MovieBindProcess* self, uint8_t flag) {
+    uint8_t* target = self->pBindData;
     if (target == 0)
         return;
     if (flag) {
@@ -349,14 +349,14 @@ void Scaleform_Mutex_DoLock(void* p);
 void Scaleform_WaitCondition_NotifyAll(void* p);
 void Scaleform_Mutex_Unlock(void* p);
 
-struct Inner {
+struct MovieDataDef {
     uint8_t unk00[0x40];
     void* unk40;
 };
 
-struct Object {
+struct BindTaskData {
     uint8_t unk00[0x18];
-    Inner* unk18;
+    MovieDataDef* unk18;
     uint64_t unk20;
     uint8_t unk28[0x20];
     CRITICAL_SECTION cs48;
@@ -370,7 +370,7 @@ struct Object {
     uint8_t flagF8;
 };
 
-void Scaleform_GFx_MovieDefImpl_BindTaskData_OnMovieDefRelease(Object* object)
+void Scaleform_GFx_MovieDefImpl_BindTaskData_OnMovieDefRelease(BindTaskData* object)
 {
     imp_EnterCriticalSection(&object->cs48);
     object->unk78 = 0;
@@ -383,7 +383,7 @@ void Scaleform_GFx_MovieDefImpl_BindTaskData_OnMovieDefRelease(Object* object)
     if ((object->flagsE0 & 0xf) <= 1)
         object->flagF8 = 1;
 
-    Inner* inner = object->unk18;
+    MovieDataDef* inner = object->unk18;
     void* target = inner->unk40;
     void* block = *(void**)((uint8_t*)target + 0xf8);
     if (block) {
@@ -933,30 +933,30 @@ extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" String* Scaleform_String_ctor_SF_String(String*, const String*, const TagInfo*, bool);
 
-struct Object4
+struct ProgressHandler
 {
     virtual void vf0();
     virtual void vf1();
     virtual void* vf2(String*, bool);
 };
 
-struct Object2
+struct LoadStates
 {
     uint8_t pad0[0x28];
-    Object4* m28;
+    ProgressHandler* pProgressHandler;
 };
 
 struct LoadProcess
 {
     uint8_t pad0[0x18];
-    Object2* m18;
+    LoadStates* m18;
 
     void ReportProgress(const String& fileURL, const TagInfo& tagInfo, bool calledFromDefSprite);
 };
 
 void LoadProcess::ReportProgress(const String& fileURL, const TagInfo& tagInfo, bool calledFromDefSprite)
 {
-    Object4* pBindProcess = this->m18->m28;
+    ProgressHandler* pBindProcess = this->m18->pProgressHandler;
     if (pBindProcess == 0)
         return;
 
@@ -2639,12 +2639,12 @@ struct StringData {
     char data[1];
 };
 
-struct StringRef {
+struct String {
     uintptr_t tagged;
 };
 
 struct KeyValue {
-    const StringRef* key;
+    const String* key;
     const uint8_t* value;
 };
 
@@ -2660,10 +2660,10 @@ struct Container {
 };
 
 extern "C" uint64_t Scaleform_String_BernsteinHashFunctionCIS(const void* text, uint64_t length, uint32_t seed);
-extern "C" int64_t Scaleform_HashSetBase_findIndexCore_bool_NoCaseKey(Container* container, const StringRef* const* key, uint64_t maskedHash);
+extern "C" int64_t Scaleform_HashSetBase_findIndexCore_bool_NoCaseKey(Container* container, const String* const* key, uint64_t maskedHash);
 extern "C" void Scaleform_HashSetBase_add_HashNode_String_bool_GFx_MovieDef_2(Container* container, Container* context, const KeyValue* pair, uint64_t hash);
 
-static inline uint64_t Hash(const StringRef* ref)
+static inline uint64_t Hash(const String* ref)
 {
     StringData* data = (StringData*)(ref->tagged & ~3);
     const char* text = data->data;
@@ -2671,9 +2671,9 @@ static inline uint64_t Hash(const StringRef* ref)
     return Scaleform_String_BernsteinHashFunctionCIS(text, length, 0x1505);
 }
 
-void Scaleform_StringHash_SetCaseInsensitive(Container* container, const StringRef* key, const uint8_t* value)
+void Scaleform_StringHash_SetCaseInsensitive(Container* container, const String* key, const uint8_t* value)
 {
-    const StringRef* keySlot = key;
+    const String* keySlot = key;
     if (container->table != 0) {
         uint64_t hash = Hash(key);
         int64_t index = Scaleform_HashSetBase_findIndexCore_bool_NoCaseKey(container, &keySlot, container->table->indexMask & hash);
@@ -3492,18 +3492,18 @@ const String* MovieDataDef::TranslateNumberToFrameString(
 
 // @f4 0x1421fe760
 namespace ns_Scaleform_GFx_GFxPlaceObjectUnpacked_Unpack {
-struct Object;
-struct Object2;
+struct UnpackedData;
+struct GFxPlaceObjectUnpacked;
 
-struct Object
+struct UnpackedData
 {
     uint8_t pad0[0x70];
-    void* m70; // +0x70
-    void* m78; // +0x78
-    int m80; // +0x80
+    void* pEventHandlers; // +0x70
+    void* Name; // +0x78
+    int PlaceType; // +0x80
 };
 
-struct Object2
+struct GFxPlaceObjectUnpacked
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -3511,31 +3511,31 @@ struct Object2
 
 void Scaleform_GFx_CharPosInfo_operator_assign(void*, void*);
 
-void Scaleform_GFx_GFxPlaceObjectUnpacked_Unpack(Object2* apArg1, Object* apArg2)
+void Scaleform_GFx_GFxPlaceObjectUnpacked_Unpack(GFxPlaceObjectUnpacked* apArg1, UnpackedData* apArg2)
 {
-    apArg2->m78 = 0;
-    apArg2->m70 = 0;
-    apArg2->m80 = 0;
+    apArg2->Name = 0;
+    apArg2->pEventHandlers = 0;
+    apArg2->PlaceType = 0;
     Scaleform_GFx_CharPosInfo_operator_assign(apArg2, &apArg1->m10);
 }
 }   // namespace ns_Scaleform_GFx_GFxPlaceObjectUnpacked_Unpack
 
 // @f4 0x1421fe780
 namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_UpdateBindingFrame {
-struct Object;
+struct BindTaskData;
 
-struct Object
+struct BindTaskData
 {
     uint8_t pad0[0xf0];
-    int mf0; // +0xf0
-    int mf4; // +0xf4
+    int BindingFrame; // +0xf0
+    int BytesLoaded; // +0xf4
 };
 
 
-void Scaleform_GFx_MovieDefImpl_BindTaskData_UpdateBindingFrame(Object* apArg1, int apArg2, int apArg3)
+void Scaleform_GFx_MovieDefImpl_BindTaskData_UpdateBindingFrame(BindTaskData* apArg1, int apArg2, int apArg3)
 {
-    apArg1->mf4 = apArg3;
-    apArg1->mf0 = apArg2;
+    apArg1->BytesLoaded = apArg3;
+    apArg1->BindingFrame = apArg2;
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_UpdateBindingFrame
 
@@ -3629,33 +3629,33 @@ void Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit(__int64
 
 // @f4 0x1421ff110
 namespace ns_Scaleform_GFx_MovieDefImpl_WaitForFrame {
-struct Object;
-struct Object2;
-struct Object3;
+struct MovieDefImpl;
+struct BindTaskData;
+struct MovieDataDef;
 
-struct Object
+struct MovieDefImpl
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    BindTaskData* pBindData; // +0x38
 };
 
-struct Object2
+struct BindTaskData
 {
     uint8_t pad0[0x18];
-    Object3* m18; // +0x18
+    MovieDataDef* pDataDef; // +0x18
 };
 
-struct Object3
+struct MovieDataDef
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* pData; // +0x40
 };
 
 void Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForFrame(void*);
 
-void Scaleform_GFx_MovieDefImpl_WaitForFrame(Object* apArg1)
+void Scaleform_GFx_MovieDefImpl_WaitForFrame(MovieDefImpl* apArg1)
 {
-    Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForFrame(apArg1->m38->m18->m40);
+    Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForFrame(apArg1->pBindData->pDataDef->pData);
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_WaitForFrame
 

@@ -390,9 +390,9 @@ class MagicTarget;
 class MagicItem;
 
 // ActiveEffectReferenceEffectController: the hit effects of an active effect.  src: PC_PDB_2019 (32 bytes)
-struct Unknown_Controller {
+struct ActiveEffectReferenceEffectController {
     void* vtable;
-    void* unk08;
+    void* pEffect;
     void* unk10;
     void* unk18;
 };
@@ -412,7 +412,7 @@ public:
     bool IsInactive() const { return ((uiFlags >> 16) & 1) != 0; }
 
     uint32_t uiRefCount;
-    Unknown_Controller HitEffectController;
+    ActiveEffectReferenceEffectController HitEffectController;
     void* PersistentSound;
     uint32_t hCaster;
     NiNode* spSourceNode;

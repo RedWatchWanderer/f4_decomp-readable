@@ -447,7 +447,7 @@ public:
     }
 };
 
-struct ExteriorCellData {
+struct EXTERIOR_DATA {
     int iCellX;
     int iCellY;
 };
@@ -490,9 +490,9 @@ struct CombinedNodeArray {
     }
 };
 
-struct LoadedCellData {
+struct LOADED_CELL_DATA {
     unsigned char beforeCombined[0xc0];
-    CombinedNodeArray combinedObjectNodes;
+    CombinedNodeArray PreCombinedA;
 };
 
 struct CellRefArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -506,13 +506,13 @@ public:
     unsigned char ucCellFlags;
     unsigned char cellFlagsRest[7];
     ExtraDataList* pExtraList;
-    ExteriorCellData* pExteriorData;
+    EXTERIOR_DATA* pExteriorData;
     unsigned char cellBeforeRefs[0x70 - 0x58];
     CellRefArray ReferencesA;
     unsigned char cellBeforeLock[0xc0 - 0x88];
     BSSpinLock SpinLock;
     TESWorldSpace* pWorldSpace;
-    LoadedCellData* pLoadedData;
+    LOADED_CELL_DATA* pLoadedData;
 
     __forceinline int GetGridX() const { return (!(ucCellFlags & 1) && pExteriorData) ? pExteriorData->iCellX : 0; }
     __forceinline int GetGridY() const { return (!(ucCellFlags & 1) && pExteriorData) ? pExteriorData->iCellY : 0; }
@@ -661,7 +661,7 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
     }
 
     TESObjectCELL_UnregisterCombinedObjectVisibility(this);
-    pLoadedData->combinedObjectNodes.Clear();
+    pLoadedData->PreCombinedA.Clear();
     TESObjectCELL_ReAddCombinedObjectRefs(this);
 
     ExtraCombinedRefs* pextra = static_cast<ExtraCombinedRefs*>(pExtraList->GetByType(0xc5));
@@ -758,7 +758,7 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
             NiObjectNET_SetName_2(spNode, BSFixedString(pname));
             bhkNPCollisionObject_ResetSim(spNode, true);
 
-            pLoadedData->combinedObjectNodes.Add(spNode);
+            pLoadedData->PreCombinedA.Add(spNode);
 
             bhkWorld* pWorld = (ucCellFlags & 1) ? ExtraDataList_GetbhkWorld(pExtraList) : *BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
             bhkWorld_AddObjects(pWorld, spNode, true, false, 7, false, 0);

@@ -34,7 +34,7 @@ struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* fie
 
 // @f4 0x142971ca0
 namespace ns_NiCollisionObject_RegisterStreamables {
-class Child {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -67,20 +67,20 @@ public:
     virtual void Unk28();
     virtual void Notify(void* value);  // slot 29
 };
-struct Object {
+struct NiCollisionObject {
     char pad00[0x10];
-    Child* child;  // 10
+    NiAVObject* m_pkSceneObject;  // 10
 };
-bool NiObject_RegisterStreamables(Object* object, void* value);
+bool NiObject_RegisterStreamables(NiCollisionObject* object, void* value);
 
 // Applies the value (NiObject_RegisterStreamables), then passes it to the child (slot 29); false when it was not applied.
-bool NiCollisionObject_RegisterStreamables(Object* object, void* value)
+bool NiCollisionObject_RegisterStreamables(NiCollisionObject* object, void* value)
 {
     if (!NiObject_RegisterStreamables(object, value)) {
         return false;
     }
-    if (object->child) {
-        object->child->Notify(value);
+    if (object->m_pkSceneObject) {
+        object->m_pkSceneObject->Notify(value);
     }
     return true;
 }
@@ -88,10 +88,10 @@ bool NiCollisionObject_RegisterStreamables(Object* object, void* value)
 
 // @f4 0x142971cf0
 namespace ns_NiCollisionObject_SaveBinary {
-class Arg1;
-struct Object;
+class NiStream;
+struct NiCollisionObject;
 
-class Arg1
+class NiStream
 {
 
 public:
@@ -109,18 +109,18 @@ public:
 	virtual void V11(unsigned __int64);
 };
 
-struct Object
+struct NiCollisionObject
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 m_pkSceneObject;
 };
 
 void NiObject_SaveBinary();
 
-void NiCollisionObject_SaveBinary(Object* apThis, Arg1* apArg1)
+void NiCollisionObject_SaveBinary(NiCollisionObject* apThis, NiStream* apArg1)
 {
 	NiObject_SaveBinary();
-	apArg1->V11(apThis->u10);
+	apArg1->V11(apThis->m_pkSceneObject);
 }
 }   // namespace ns_NiCollisionObject_SaveBinary
 
@@ -259,13 +259,13 @@ NiCollisionObject* NiCollisionObject::NiCollisionObject_ctor_NiAVObject(NiAVObje
 
 // @f4 0x142971e20
 namespace ns_NiCollisionObject_dtor {
-struct Obj {
+struct NiCollisionObject {
     void* m_vt;
 };
 extern "C" char NiRefObject_vftable;
 extern "C" long NiRefObject_ms_uiObjects;
 extern "C" long __cdecl _InterlockedDecrement(long volatile*);
-void NiCollisionObject_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
+void NiCollisionObject_dtor(NiCollisionObject* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace ns_NiCollisionObject_dtor
 
 // @f4 0x142971e40
@@ -318,20 +318,20 @@ void NiCollisionObject_SetSceneGraphObject(SelfObject* self, UserObject* user)
 
 // @f4 0x142971eb0
 namespace ns_NiCollisionObject_ctor {
-struct Object
+struct NiCollisionObject
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned __int64 uiValue;
+	unsigned __int64 m_pkSceneObject;
 };
 extern void* NiCollisionObject_vftable[];
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(NiCollisionObject* apThis);
 
-Object* NiCollisionObject_ctor(Object* apThis)
+NiCollisionObject* NiCollisionObject_ctor(NiCollisionObject* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiCollisionObject_vftable;
-	apThis->uiValue = 0;
+	apThis->m_pkSceneObject = 0;
 	return apThis;
 }
 }   // namespace ns_NiCollisionObject_ctor

@@ -819,10 +819,10 @@ void hkbEvaluateExpressionModifier_copyResultToVariable_short(float variableValu
 
 // @f4 0x141ed2130
 namespace ns_hkbExpressionData_ctor_hkbEvaluateExpressionModifier {
-struct Object;
+struct hkbExpressionData;
 struct Object2;
 
-struct Object
+struct hkbExpressionData
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
@@ -844,7 +844,7 @@ struct Object2
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkbExpressionData_ctor_hkbEvaluateExpressionModifier(Object2* apArg1, Object* apArg2)
+void* hkbExpressionData_ctor_hkbEvaluateExpressionModifier(Object2* apArg1, hkbExpressionData* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
     apArg1->m8 = apArg2->m8;

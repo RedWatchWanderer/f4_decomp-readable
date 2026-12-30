@@ -220,11 +220,11 @@ namespace ns_MovementTweenerArbiter_RegisterWithController {
 extern "C" void* IMovementSetTweener_TypeString;
 extern "C" void* IMovementQueryTweener_TypeString;
 
-struct MovementTweenerArbiter_RegisterWithController_Struct
+struct MovementTweenerArbiter
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -251,21 +251,21 @@ struct MovementTweenerArbiter_RegisterWithController_Struct
     uint64_t unkD0;
     uint64_t unkD8;
     uint64_t unkE0;
-    uint64_t unkE8;
+    uint64_t pAgentsA_pBuffer;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t pRegisterInterface;
 };
 
 typedef void (*FUN_VTABLE_FUNC)(void*, void*, void*);
 
-extern "C" void MovementTweenerArbiter_RegisterWithController(MovementTweenerArbiter_RegisterWithController_Struct* self, void* arRegisterInterface)
+extern "C" void MovementTweenerArbiter_RegisterWithController(MovementTweenerArbiter* self, void* arRegisterInterface)
 {
-    self->unk100 = (uint64_t)arRegisterInterface;
+    self->pRegisterInterface = (uint64_t)arRegisterInterface;
     void** vtable = *(void***)arRegisterInterface;
     FUN_VTABLE_FUNC func = (FUN_VTABLE_FUNC)vtable[1];
     func(arRegisterInterface, &IMovementSetTweener_TypeString, &self->unk18);
-    void* obj = (void*)self->unk100;
+    void* obj = (void*)self->pRegisterInterface;
     void** vtable2 = *(void***)obj;
     FUN_VTABLE_FUNC func2 = (FUN_VTABLE_FUNC)vtable2[1];
     func2(obj, &IMovementQueryTweener_TypeString, &self->unk20);
@@ -324,24 +324,24 @@ extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
-struct Cls {
+struct MovementTweenerArbiter {
     uint8_t unk00[0x28];
-    float f28;
-    float f2c;
-    float f30;
-    float f34;
-    float f38;
-    float f3c;
+    float State_AccumTranslation_x;
+    float State_AccumTranslation_y;
+    float State_AccumTranslation_z;
+    float State_AccumRotation_x;
+    float State_AccumRotation_y;
+    float State_AccumRotation_z;
 };
 
-extern "C" void MovementTweenerArbiter_Init(Cls* self)
+extern "C" void MovementTweenerArbiter_Init(MovementTweenerArbiter* self)
 {
-    self->f28 = NiPoint3_ZERO;
-    self->f2c = NiPoint3_ZERO_y;
-    self->f30 = NiPoint3_ZERO_z;
-    self->f34 = NiPoint3_ZERO;
-    self->f38 = NiPoint3_ZERO_y;
-    self->f3c = NiPoint3_ZERO_z;
+    self->State_AccumTranslation_x = NiPoint3_ZERO;
+    self->State_AccumTranslation_y = NiPoint3_ZERO_y;
+    self->State_AccumTranslation_z = NiPoint3_ZERO_z;
+    self->State_AccumRotation_x = NiPoint3_ZERO;
+    self->State_AccumRotation_y = NiPoint3_ZERO_y;
+    self->State_AccumRotation_z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_MovementTweenerArbiter_Init
 
@@ -385,9 +385,9 @@ bool MovementTweenerArbiter_SetupTweenerForNextAnim(MovementTweenerArbiter* obje
 
 // @f4 0x1424f68f0
 namespace ns_MovementTweenerArbiter_ClearTweenerData {
-struct Object;
+struct MovementTweenerArbiter;
 
-struct Object
+struct MovementTweenerArbiter
 {
     uint8_t pad0[0x38];
     unsigned char m38; // +0x38
@@ -395,7 +395,7 @@ struct Object
 
 void MovementCorrection_ClearCorrection(void*);
 
-void MovementTweenerArbiter_ClearTweenerData(Object* apArg1)
+void MovementTweenerArbiter_ClearTweenerData(MovementTweenerArbiter* apArg1)
 {
     MovementCorrection_ClearCorrection(&apArg1->m38);
 }
@@ -452,9 +452,9 @@ void MovementTweenerArbiter_InitTweeningCorrection(MovementTweenerArbiterView* a
 namespace ns_MovementTweenerArbiter_GetTransform {
 extern "C" void NiMatrix3_FromEulerAnglesZXY(void* self, float xmm1, float xmm2, float xmm3);
 
-struct Src {
+struct MovementTweenerArbiter {
     uint64_t unk00;
-    uint32_t unk08;
+    uint32_t uiRefCount;
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
@@ -462,24 +462,24 @@ struct Src {
     uint32_t unk1c;
 };
 
-struct Dst {
+struct NiTransform {
     uint8_t unk00[0x30];
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3c;
+    uint32_t m_Translate_x;
+    uint32_t m_Translate_y;
+    uint32_t m_Translate_z;
+    uint32_t m_fScale;
 };
 
-extern "C" bool MovementTweenerArbiter_GetTransform(Src* src, Dst* dst)
+extern "C" bool MovementTweenerArbiter_GetTransform(MovementTweenerArbiter* src, NiTransform* dst)
 {
-    dst->unk30 = src->unk08;
-    dst->unk34 = src->unk0c;
-    dst->unk38 = src->unk10;
+    dst->m_Translate_x = src->uiRefCount;
+    dst->m_Translate_y = src->unk0c;
+    dst->m_Translate_z = src->unk10;
     float f18 = *reinterpret_cast<float*>(&src->unk18);
     float f14 = *reinterpret_cast<float*>(&src->unk14);
     float f1c = *reinterpret_cast<float*>(&src->unk1c);
     NiMatrix3_FromEulerAnglesZXY(dst, f1c, f14, f18);
-    dst->unk3c = 0x3F800000;
+    dst->m_fScale = 0x3F800000;
     return true;
 }
 }   // namespace ns_MovementTweenerArbiter_GetTransform
@@ -853,14 +853,14 @@ void MovementTweenerArbiter_RemoveAllAgents(MovementTweenerArbiter* object)
 
 // @f4 0x1424f6cf0
 namespace ns_MovementTweenerArbiter_SaveGame {
-class Stream
+class BSPathingStreamWrite
 {
 public:
     virtual void Unknown00();
     virtual void WriteFloat(float value);   // slot 1
 };
 
-void MovementCorrection_Write(void* self, Stream* stream);
+void MovementCorrection_Write(void* self, BSPathingStreamWrite* stream);
 
 class MovementTweenerArbiter
 {
@@ -878,14 +878,14 @@ public:
     virtual void Kill();
     virtual void Deactivate();
     virtual void UnregisterWithController();
-    virtual void SaveGame(Stream* stream);   // slot 13
+    virtual void SaveGame(BSPathingStreamWrite* stream);   // slot 13
 
     uint8_t pad08[0x20];
     float v0, v1, v2, v3, v4, v5, v6, v7, v8, v9;
     uint8_t pad50[0x10];
 };
 
-void MovementTweenerArbiter::SaveGame(Stream* stream)
+void MovementTweenerArbiter::SaveGame(BSPathingStreamWrite* stream)
 {
     MovementCorrection_Write(pad50, stream);
     stream->WriteFloat(v0);
@@ -1357,12 +1357,12 @@ extern "C" {
     extern const void* IMovementTweenerAgent_StageString;
 }
 
-struct TargetObject
+struct MovementTweenerAgent
 {
     uint8_t unk00[0x18];
 };
 
-extern "C" void* MovementTweenerAgent_GetPipelineStageInterface(TargetObject* self, void* ptr)
+extern "C" void* MovementTweenerAgent_GetPipelineStageInterface(MovementTweenerAgent* self, void* ptr)
 {
     if (*(void**)ptr == IMovementTweenerAgent_StageString)
     {

@@ -134,9 +134,9 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Event
+struct BSSystemMonitorMessage
 {
-    uint32_t pad0;
+    uint32_t uiEndianFlag;
     uint32_t value;     // 0x04
 };
 
@@ -145,27 +145,27 @@ struct Result
     void* data;
 };
 
-class Handler
+class BSSocketServer
 {
 public:
-    virtual void Handle(Result* result, const Event* event, uint32_t value) throw();
+    virtual void Handle(Result* result, const BSSystemMonitorMessage* event, uint32_t value) throw();
 };
 
-struct Owner
+struct BSSystemMonitor
 {
-    void BSSystemMonitor_SendClientMessage(const Event* event);
+    void BSSystemMonitor_SendClientMessage(const BSSystemMonitorMessage* event);
 
     char pad00[0x70];
-    Handler handler;      // 0x70
+    BSSocketServer Socket;      // 0x70
     char pad78[0x88 - 0x78];
     BSSpinLock lock;                // 0x88
 };
 
-void Owner::BSSystemMonitor_SendClientMessage(const Event* event)
+void BSSystemMonitor::BSSystemMonitor_SendClientMessage(const BSSystemMonitorMessage* event)
 {
     BSAutoLock guard(&lock);
     Result result;
-    handler.Handle(&result, event, event->value);
+    Socket.Handle(&result, event, event->value);
 }
 }   // namespace ns_BSSystemMonitor_SendClientMessage
 

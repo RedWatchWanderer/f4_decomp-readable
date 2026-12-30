@@ -816,7 +816,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -827,7 +827,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_d6a1dcb5(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_d6a1dcb5(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5(items, argument);
@@ -953,7 +953,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -964,7 +964,7 @@ struct Collection {
 void BSTArray_ForEach_GetItemCountFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_GetItemCountFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_GetItemCountFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_GetItemCountFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_GetItemCountFunctor(items, argument);
@@ -973,7 +973,7 @@ void Collection::BGSInventoryList_ForEach_GetItemCountFunctor(void* argument)
 
 // @f4 0x1404dc3d0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -981,27 +981,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -1010,71 +1010,71 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_b389c64a_lambda_c8ef73ce
 
 // @f4 0x1404dc4a0
 namespace ns_TESContainer_ForEachContainerObject_lambda_e89c6a3b {
-struct Sub
+struct Stack
 {
     char pad00[0x20];
-    uint32_t field20;               // 0x20
+    uint32_t uiCount;               // 0x20
 };
 
-struct Entry
+struct BGSInventoryItem
 {
     void* head;                     // 0x00
-    Sub* sub;             // 0x08
+    Stack* spStackData;             // 0x08
 };
 
-struct List
+struct GetItemCountFunctor
 {
     char pad00[8];
     void** data;                    // 0x08
     char pad10[8];
     uint32_t count;                 // 0x18
     char pad1c[4];
-    uint32_t total;                 // 0x20
+    uint32_t uiCount;                 // 0x20
 };
 
 struct Context
 {
-    Entry* entry;         // 0x00
-    List* list;           // 0x08
+    BGSInventoryItem* entry;         // 0x00
+    GetItemCountFunctor* list;           // 0x08
 };
 
-struct Item
+struct ContainerObject
 {
-    uint32_t level;                 // 0x00
+    uint32_t i_count;                 // 0x00
     char pad04[4];
     void* head;                     // 0x08
 };
 
-struct Items
+struct TESContainer
 {
     char pad00[8];
-    Item** data;          // 0x08
+    ContainerObject** data;          // 0x08
     uint32_t count;                 // 0x10
 
     int TESContainer_ForEachContainerObject_lambda_e89c6a3b(Context* context);
 };
 
-uint32_t BGSInventoryItem_SumStackCounts(Entry* entry);
+uint32_t BGSInventoryItem_SumStackCounts(BGSInventoryItem* entry);
 
-int Items::TESContainer_ForEachContainerObject_lambda_e89c6a3b(Context* context)
+int TESContainer::TESContainer_ForEachContainerObject_lambda_e89c6a3b(Context* context)
 {
     for (uint32_t i = 0; i < count; ++i)
     {
-        Item* item = data[i];
+        ContainerObject* item = data[i];
         if (!item)
             continue;
-        uint32_t level = item->level;
-        Entry* entry = context->entry;
+        uint32_t level = item->i_count;
+        BGSInventoryItem* entry = context->entry;
         entry->head = item->head;
-        if (entry->sub)
-            entry->sub->field20 = level < 1 ? 1 : level;
-        List* list = context->list;
+        if (entry->spStackData)
+            entry->spStackData->uiCount = level < 1 ? 1 : level;
+        GetItemCountFunctor* list = context->list;
         entry = context->entry;
         void* head = entry->head;
         uint32_t found = 0xffffffff;
@@ -1085,7 +1085,7 @@ int Items::TESContainer_ForEachContainerObject_lambda_e89c6a3b(Context* context)
                 found = j;
         }
         if (found < listCount)
-            list->total += BGSInventoryItem_SumStackCounts(entry);
+            list->uiCount += BGSInventoryItem_SumStackCounts(entry);
     }
     return 1;
 }
@@ -1181,29 +1181,29 @@ struct ItemList
     void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5(void** a_item) throw();
 };
 
-struct SharedData
+struct BGSInventoryList
 {
     unsigned char pad00[0x58];
-    ItemList items;
+    ItemList DataA;
     unsigned char pad59[0x1f];
     ReadWriteLock lock;
 };
 
-struct DataOwner
+struct TESObjectREFR
 {
     void TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99(void* a_item);
 
     unsigned char pad000[0xf8];
-    SharedData* data;
+    BGSInventoryList* pInventoryList;
 };
 
-void DataOwner::TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99(void* a_item)
+void TESObjectREFR::TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99(void* a_item)
 {
-    SharedData* shared = data;
+    BGSInventoryList* shared = pInventoryList;
     if (shared) {
         void* item = a_item;
         ScopedLock locker(&shared->lock);
-        shared->items.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5(&item);
+        shared->DataA.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5(&item);
     }
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99
@@ -1287,7 +1287,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_092a8db5(void* process, const void* c
 // @f4 0x1404dc870
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_4e813d3c {
 // Stand-in (Q5 flagged until include/ has the class).
-class Rel {
+class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
@@ -1298,11 +1298,11 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_4e813d3c(Rel* self, void* arFunctor)
+int AIProcess_ForEachEquippedWeapon_lambda_4e813d3c(AIProcess* self, void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
@@ -1381,33 +1381,33 @@ struct Elem {
     virtual bool Test();
 };
 
-struct Ctx {
-    float value;
+struct CheckIfItemIsEquippedFunctor {
+    float fReturn;
     uint32_t pad;
-    void* target;
+    void* rRef;
 };
 
-struct Holder {
+struct BGSListForm {
     char pad[0x20];
-    Elem** data;
-    uint32_t pad2;
+    Elem** ArrayOfForms_pBuffer;
+    uint32_t ArrayOfForms_iAllocSize;
     uint32_t pad3;
-    uint32_t size;
+    uint32_t ArrayOfForms_iSize;
 
-    Elem** begin() { return size == 0 ? 0 : data; }
-    Elem** end() { return size == 0 ? 0 : data + size; }
+    Elem** begin() { return ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer; }
+    Elem** end() { return ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize; }
 };
 
 bool TESObjectREFR_WearingObject(void* target, Elem* e, int flag);
 
-void BGSListForm_ForEachInList_CheckIfItemIsEquippedFunctor(Holder* self, Ctx* ctx)
+void BGSListForm_ForEachInList_CheckIfItemIsEquippedFunctor(BGSListForm* self, CheckIfItemIsEquippedFunctor* ctx)
 {
     Elem** it = self->begin();
     Elem** last = self->end();
     for (; it != last; ++it) {
         Elem* e = *it;
-        if (e->Test() && TESObjectREFR_WearingObject(ctx->target, e, 0)) {
-            ctx->value = 1.0f;
+        if (e->Test() && TESObjectREFR_WearingObject(ctx->rRef, e, 0)) {
+            ctx->fReturn = 1.0f;
             break;
         }
     }
@@ -1436,25 +1436,25 @@ struct FormEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // The query: the object to look for and the result weight set when it is found.
-struct FormQuery
+struct IsRefAtLocationFunctor
 {
-    void* target;
-    float weight;
+    void* pRefObject;
+    float fReturn;
 };
 
-struct FormEntryOwner
+struct BGSListForm
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     FormEntryArray entries;
 
-    void BGSListForm_ForEachInList_IsRefAtLocationFunctor(FormQuery* query);
+    void BGSListForm_ForEachInList_IsRefAtLocationFunctor(IsRefAtLocationFunctor* query);
 };
 
 // Sets the query's weight to 1.0 when one of the type 0x6b entries matches its target.
-void FormEntryOwner::BGSListForm_ForEachInList_IsRefAtLocationFunctor(FormQuery* query)
+void BGSListForm::BGSListForm_ForEachInList_IsRefAtLocationFunctor(IsRefAtLocationFunctor* query)
 {
     FormEntry** it = NULL;
     if (entries.size)
@@ -1464,8 +1464,8 @@ void FormEntryOwner::BGSListForm_ForEachInList_IsRefAtLocationFunctor(FormQuery*
         end = static_cast<FormEntry**>(entries.data) + entries.size;
     for (; it != end; ++it) {
         FormEntry* entry = *it;
-        if (entry->formType == 0x6b && entry->BGSLocation_IsRefAtLocation(query->target, false)) {
-            query->weight = 1.0f;
+        if (entry->formType == 0x6b && entry->BGSLocation_IsRefAtLocation(query->pRefObject, false)) {
+            query->fReturn = 1.0f;
             return;
         }
     }
@@ -1495,7 +1495,7 @@ struct Unknown_Functor {
 
 
 // The forms a container holds that the condition counts.  src: PC_PDB_2019 (anonymous namespace)::GetItemCountFunctor
-struct Unknown_Count {
+struct GetItemCountFunctor {
     void operator()(TESForm* apForm)
     {
         if (apForm && apForm->IsBoundObject()) {
@@ -1558,12 +1558,12 @@ public:
 class BGSListForm : public TESForm {
 public:
     // Calls arFunc on every form of the list.  src: PC_PDB_2019 0x1404dcb10 (BGSListForm::ForEachInList<GetItemCountFunctor>)
-    void ForEachInList(Unknown_Count& arFunc);
+    void ForEachInList(GetItemCountFunctor& arFunc);
 
     Unknown_Array ArrayOfForms;
 };
 
-void BGSListForm::ForEachInList(Unknown_Count& arFunc)
+void BGSListForm::ForEachInList(GetItemCountFunctor& arFunc)
 {
     for (auto& pForm : ArrayOfForms) {
         arFunc(pForm);
@@ -1659,89 +1659,89 @@ Cls* Cls::BSTArray_EquippedItem_BSScrapArrayAllocator_ctor()
 
 // @f4 0x1404dd010
 namespace ns_FindAliasWithScript_ctor {
-struct Object;
+struct FindAliasWithScript;
 struct Object2;
-struct Object3;
+struct ObjectTypeInfo;
 struct Object4;
-struct Object5;
+struct IVirtualMachine;
 
-struct Object
+struct FindAliasWithScript
 {
     void* m0;
-    void* m8;
-    void* m10;
+    void* pScopeQuest;
+    void* pScriptType;
     unsigned char m18;
     uint8_t pad19[0x7];
-    void* m20;
-    int m28;
-    unsigned char m2c;
+    void* pVM;
+    int fFoundValue;
+    unsigned char bFoundAlias;
 };
 
 struct Object2
 {
-    Object3* m0;
+    ObjectTypeInfo* m0;
 };
 
-struct Object3
+struct ObjectTypeInfo
 {
     uint8_t pad0[0x8];
-    int m8;
+    int uiRefCount;
 };
 
 struct Object4
 {
-    Object5* m0;
+    IVirtualMachine* m0;
 };
 
-struct Object5
+struct IVirtualMachine
 {
     uint8_t pad0[0x8];
-    int m8;
+    int uiRefCount;
 };
 
 extern unsigned char FindAliasWithScript_vftable[];
 void BSFixedString_ctor_2(void*, void*, Object2*, void*);
 
-Object* FindAliasWithScript_ctor(Object* apArg1, void* apArg2, Object2* apArg3, void* apArg4, Object4* apArg5)
+FindAliasWithScript* FindAliasWithScript_ctor(FindAliasWithScript* apArg1, void* apArg2, Object2* apArg3, void* apArg4, Object4* apArg5)
 {
-    apArg1->m8 = apArg2;
+    apArg1->pScopeQuest = apArg2;
     (&apArg1->m0)[0] = &FindAliasWithScript_vftable;
-    apArg1->m10 = apArg3->m0;
+    apArg1->pScriptType = apArg3->m0;
     if (apArg3->m0 != 0)
     {
-        _InterlockedIncrement((long*)&apArg3->m0->m8);
+        _InterlockedIncrement((long*)&apArg3->m0->uiRefCount);
     }
     BSFixedString_ctor_2(&apArg1->m18, apArg4, apArg3, apArg4);
-    apArg1->m20 = apArg5->m0;
+    apArg1->pVM = apArg5->m0;
     if (apArg5->m0 != 0)
     {
-        _InterlockedIncrement((long*)&apArg5->m0->m8);
+        _InterlockedIncrement((long*)&apArg5->m0->uiRefCount);
     }
-    apArg1->m28 = 0;
-    apArg1->m2c = 0;
+    apArg1->fFoundValue = 0;
+    apArg1->bFoundAlias = 0;
     return apArg1;
 }
 }   // namespace ns_FindAliasWithScript_ctor
 
 // @f4 0x1404dd080
 namespace ns_MiscStatManager_FindStatByCRC_ctor {
-struct Object;
+struct FindStatByCRC;
 
-struct Object
+struct FindStatByCRC
 {
 	void** pVtable;
 	Member8_Object k8;
-	unsigned int u10;
+	unsigned int uiTargetCRC;
 };
 
 extern void* MiscStatManager_FindStatByCRC_vftable[];
 void BSFixedString_ctor(void*);
 
-Object* MiscStatManager_FindStatByCRC_ctor(Object* apThis, unsigned int auiArg1)
+FindStatByCRC* MiscStatManager_FindStatByCRC_ctor(FindStatByCRC* apThis, unsigned int auiArg1)
 {
 	apThis->pVtable = MiscStatManager_FindStatByCRC_vftable;
 	BSFixedString_ctor(&apThis->k8);
-	apThis->u10 = (unsigned int)auiArg1;
+	apThis->uiTargetCRC = (unsigned int)auiArg1;
 	return apThis;
 }
 }   // namespace ns_MiscStatManager_FindStatByCRC_ctor
@@ -1753,7 +1753,7 @@ namespace ns_GetItemCountFunctor_ctor {
 void BSTArrayBase_ctor(BSTArrayBase* array);
 
 // A form; slot 46 says whether it stands for itself (else a form list, type 0x5e, is expanded).
-struct Form {
+struct TESForm {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -1802,38 +1802,38 @@ struct Form {
     virtual void Slot45();
     virtual bool IsSingleForm();  // 46
     char pad08[0x12];
-    uint8_t formType;             // 1A
+    uint8_t cFormType;             // 1A
 };
 
 // A BSScrapArray of forms.
-struct FormArray {
+struct GetItemCountFunctor {
     BSScrapArrayAllocator allocator;  // 00
     BSTArrayBase base;                // 18
     char pad1c[4];
-    uint32_t flags;                   // 20
+    uint32_t uiCount;                   // 20
 
-    FormArray* GetItemCountFunctor_ctor(Form* form);
+    GetItemCountFunctor* GetItemCountFunctor_ctor(TESForm* form);
 };
 // Append every form of a form list.
-void BGSListForm_ForEachInList_GetItemCountFunctor(Form* list, FormArray* array);
+void BGSListForm_ForEachInList_GetItemCountFunctor(TESForm* list, GetItemCountFunctor* array);
 
 // Constructor: the forms `form` stands for (itself, or the contents of a form list).
-FormArray* FormArray::GetItemCountFunctor_ctor(Form* form)
+GetItemCountFunctor* GetItemCountFunctor::GetItemCountFunctor_ctor(TESForm* form)
 {
     allocator.heap = NULL;
     allocator.data = NULL;
     allocator.capacity = 0;
     BSTArrayBase_ctor(&base);
-    flags = 0;
+    uiCount = 0;
     if (form != NULL)
     {
         if (form->IsSingleForm())
         {
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-            uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(Form*));
-            new (static_cast<Form**>(allocator.data) + index) Form*(form);
+            uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(TESForm*));
+            new (static_cast<TESForm**>(allocator.data) + index) TESForm*(form);
         }
-        else if (form->formType == 0x5e)
+        else if (form->cFormType == 0x5e)
         {
             BGSListForm_ForEachInList_GetItemCountFunctor(form, this);
         }
@@ -1868,7 +1868,7 @@ class SettingStub : public BSReferredObject
 {
 };
 
-class Form : public BSReferredObject
+class TESForm : public BSReferredObject
 {
 };
 
@@ -1876,7 +1876,7 @@ class Form : public BSReferredObject
 class EquippedItem
 {
 public:
-	Form* pForm;
+	TESForm* pForm;
 	void* pPad0[2];
 	SettingStub* pGameSetting;
 	EquippedItemData* pPad1;
@@ -1923,7 +1923,7 @@ BSTArray<T, Allocator>::~BSTArray()
 						pSetting->Destroy();
 					}
 				}
-				Form* pForm = pItem->pForm;
+				TESForm* pForm = pItem->pForm;
 				if (pForm) {
 					long lFormCount = _InterlockedDecrement((long*)&pForm->uiReferenceCount);
 					if (lFormCount == 0) {
@@ -2074,12 +2074,12 @@ struct FindAliasWithScript_dtor_RefObject {
     volatile long refCount;
 };
 
-struct FindAliasWithScript_dtor_Object {
+struct FindAliasWithScript {
     void** vtable;
-    void* unused;
-    FindAliasWithScript_dtor_RefObject* first;
-    void* name;
-    FindAliasWithScript_dtor_RefObject* second;
+    void* pScopeQuest;
+    FindAliasWithScript_dtor_RefObject* pScriptType;
+    void* sVarName;
+    FindAliasWithScript_dtor_RefObject* pVM;
 };
 
 void BSFixedString_dtor(void* name);
@@ -2087,14 +2087,14 @@ void BSFixedString_dtor(void* name);
 extern void* TESObjectREFRDef_IAliasFunctor_vftable[];
 
 // Destructor: releases the two reference-counted members and the name, then resets the vtable.
-void FindAliasWithScript_dtor(FindAliasWithScript_dtor_Object* object)
+void FindAliasWithScript_dtor(FindAliasWithScript* object)
 {
-    FindAliasWithScript_dtor_RefObject* second = object->second;
+    FindAliasWithScript_dtor_RefObject* second = object->pVM;
     if (second && _InterlockedDecrement(&second->refCount) == 0) {
         second->Destroy(1);
     }
-    BSFixedString_dtor(&object->name);
-    FindAliasWithScript_dtor_RefObject* first = object->first;
+    BSFixedString_dtor(&object->sVarName);
+    FindAliasWithScript_dtor_RefObject* first = object->pScriptType;
     if (first && _InterlockedDecrement(&first->refCount) == 0) {
         first->Destroy(1);
     }
@@ -2104,23 +2104,23 @@ void FindAliasWithScript_dtor(FindAliasWithScript_dtor_Object* object)
 
 // @f4 0x1404dd480
 namespace ns_GetItemCountFunctor_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct GetItemCountFunctor {
+    void* DataA_pScrapHeap;
+    void* DataA_pBuffer;
+    uint32_t DataA_uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void GetItemCountFunctor_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(GetItemCountFunctor* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::GetItemCountFunctor_dtor()
+void GetItemCountFunctor::GetItemCountFunctor_dtor()
 {
-    if (data) {
+    if (DataA_pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -2494,26 +2494,26 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_f95be250(PolymorphicObject* obje
 
 // @f4 0x1404dda60
 namespace ns_EquippedItem_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct EquippedItem;
+struct EquippedItemData;
+struct TBO_InstanceData;
 
-struct Object
+struct EquippedItem
 {
     uint8_t pad0[0x8];
-    Object3* m8; // +0x8
+    TBO_InstanceData* m8; // +0x8
     uint8_t pad10[0x10];
-    Object2* m20; // +0x20
+    EquippedItemData* m20; // +0x20
 };
 
-struct Object2
+struct EquippedItemData
 {
     virtual void vf0();
     virtual void vf1(int);
     int m8; // +0x8
 };
 
-struct Object3
+struct TBO_InstanceData
 {
     virtual void vf0(int);
     int m8; // +0x8
@@ -2525,11 +2525,11 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* EquippedItem_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* EquippedItem_scalar_deleting_dtor(EquippedItem* apArg1, int apArg2)
 {
     if (apArg1->m20 != 0)
     {
-        Object2* value = apArg1->m20;
+        EquippedItemData* value = apArg1->m20;
         long count0 = _InterlockedDecrement((long*)&apArg1->m20->m8);
         if (count0 == 0)
         {
@@ -2538,7 +2538,7 @@ void* EquippedItem_scalar_deleting_dtor(Object* apArg1, int apArg2)
     }
     if (apArg1->m8 != 0)
     {
-        Object3* value2 = apArg1->m8;
+        TBO_InstanceData* value2 = apArg1->m8;
         if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
         {
             value2->vf0(1);
@@ -2558,30 +2558,30 @@ void* EquippedItem_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x1404ddaf0
 namespace ns_FindAliasWithScript_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct FindAliasWithScript;
+struct IVirtualMachine;
+struct ObjectTypeInfo;
 
-struct Object
+struct FindAliasWithScript
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object3* m10; // +0x10
+    ObjectTypeInfo* pScriptType; // +0x10
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
-    Object2* m20; // +0x20
+    IVirtualMachine* pVM; // +0x20
 };
 
-struct Object2
+struct IVirtualMachine
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
-struct Object3
+struct ObjectTypeInfo
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -2592,21 +2592,21 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-void* FindAliasWithScript_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* FindAliasWithScript_scalar_deleting_dtor(FindAliasWithScript* apArg1, int apArg2)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->pVM != 0)
     {
-        Object2* value = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->m8) == 0)
+        IVirtualMachine* value = apArg1->pVM;
+        if (_InterlockedDecrement((long*)&apArg1->pVM->uiRefCount) == 0)
         {
             value->vf0(1);
         }
     }
     BSFixedString_dtor(&apArg1->m18);
-    if (apArg1->m10 != 0)
+    if (apArg1->pScriptType != 0)
     {
-        Object3* value4 = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
+        ObjectTypeInfo* value4 = apArg1->pScriptType;
+        if (_InterlockedDecrement((long*)&apArg1->pScriptType->uiRefCount) == 0)
         {
             value4->vf0(1);
         }
@@ -2681,14 +2681,14 @@ void* BSScript_Object_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1404ddc50
 namespace ns_BSScript_Variable_AsBool {
-struct SomeObject {
+struct Variable {
     void* unk00;
     uint64_t target;
 };
 
-int BSScript_TypeInfo_GetRawType(SomeObject* object);
+int BSScript_TypeInfo_GetRawType(Variable* object);
 
-bool BSScript_Variable_AsBool(SomeObject* object)
+bool BSScript_Variable_AsBool(Variable* object)
 {
     bool result = false;
     if (BSScript_TypeInfo_GetRawType(object) == 5)
@@ -2703,12 +2703,12 @@ extern "C" {
     int32_t BSScript_TypeInfo_GetRawType(void* self);
 }
 
-struct TargetObject {
-    uint64_t unk_field_0;
+struct Variable {
+    uint64_t VarType;
     float unk_field_8;
 };
 
-float BSScript_Variable_AsFloat(TargetObject* self) {
+float BSScript_Variable_AsFloat(Variable* self) {
     if (BSScript_TypeInfo_GetRawType(self) == 4) {
         return self->unk_field_8;
     }
@@ -2912,12 +2912,12 @@ extern "C" {
     int32_t BSScript_TypeInfo_GetRawType(void* self);
 }
 
-struct TargetObject {
+struct Variable {
     uint64_t unk_field_0;
     float unk_field_8;
 };
 
-float BSScript_TypeTraits_float_ExtractFromVariable(TargetObject* self) {
+float BSScript_TypeTraits_float_ExtractFromVariable(Variable* self) {
     if (BSScript_TypeInfo_GetRawType(self) == 4) {
         return self->unk_field_8;
     }
@@ -2993,13 +2993,13 @@ uint32_t AIProcess_GetEquippedItems_uchar(uint64_t self, uint64_t aeFormType, ui
 
 // @f4 0x1404ddf90
 namespace ns_ActorState_GetFlyState {
-struct Record
+struct ActorState
 {
     unsigned char unknown[8];
     unsigned value;
 };
 
-unsigned ActorState_GetFlyState(const Record* self)
+unsigned ActorState_GetFlyState(const ActorState* self)
 {
     return (self->value >> 0xe) & 7;
 }
@@ -3120,24 +3120,24 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
 namespace ns_PlayerCharacter_GetTotalPlayingTime {
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0xc08];
-    uint64_t f0c08;
-    uint64_t f0c10;
+    uint64_t iLastPlayingTimeUpdate;
+    uint64_t iTotalPlayingTime;
     uint8_t unk0c18[0x1ea];
     uint8_t f0e02;
 };
 
-extern "C" uint64_t PlayerCharacter_GetTotalPlayingTime(Cls* self)
+extern "C" uint64_t PlayerCharacter_GetTotalPlayingTime(PlayerCharacter* self)
 {
     if ((self->f0e02 & 0x20) == 0) {
         uint64_t now = GetTickCount64();
-        self->f0c10 += now - self->f0c08;
+        self->iTotalPlayingTime += now - self->iLastPlayingTimeUpdate;
     }
     if ((self->f0e02 & 0x20) == 0) {
-        self->f0c08 = GetTickCount64();
+        self->iLastPlayingTimeUpdate = GetTickCount64();
     }
-    return self->f0c10;
+    return self->iTotalPlayingTime;
 }
 }   // namespace ns_PlayerCharacter_GetTotalPlayingTime
 
@@ -3209,9 +3209,9 @@ bool ByteAtCHasMaskBitsWithC0(const uint8_t* fields) {
 // @f4 0x1404de5e0
 namespace ns_Actor_IsSeatedOnMount {
 // The object owning the block pointer at +0x100.  src: reasoned name
-struct Owner {
+struct Actor {
     char pad00[0x100];
-    void* block;        // +0x100
+    void* spExtraList;        // +0x100
     char pad108[0x2c];
     uint32_t flags;     // +0x134
 };
@@ -3237,10 +3237,10 @@ struct LockGuard {
 };
 
 // Checks the flag and runs the guarded lookup.  src: reasoned name
-bool Actor_IsSeatedOnMount(Owner* self)
+bool Actor_IsSeatedOnMount(Actor* self)
 {
     if ((self->flags & 0xc0000) == 0x80000) {
-        char* block = (char*)self->block;
+        char* block = (char*)self->spExtraList;
         LockGuard guard(block + 0x20);
 
         bool found = BaseExtraList_HasExtra(block + 8, 0xa9);
@@ -3256,7 +3256,7 @@ bool Actor_IsSeatedOnMount(Owner* self)
 
 // @f4 0x1404de6f0
 namespace ns_ActorState_IsStaggered {
-struct Object
+struct ActorState
 {
     uint32_t ActorState_IsStaggered() const;
 
@@ -3266,7 +3266,7 @@ struct Object
 };
 
 // Returns flag bit 9.
-uint32_t Object::ActorState_IsStaggered() const
+uint32_t ActorState::ActorState_IsStaggered() const
 {
     return flag;
 }
@@ -3275,17 +3275,17 @@ uint32_t Object::ActorState_IsStaggered() const
 // @f4 0x1404de700
 namespace ns_TESObjectWEAP_IsTwoHandedWeapon_TESConditionFunctions {
 // The object whose signed state byte sits at +0x2cf.  src: reasoned name
-struct StateOwner {
+struct TESObjectWEAP {
     char unknown000[0x2cf];
-    signed char state;
+    signed char WeaponData_eType;
 
     bool TESObjectWEAP_IsTwoHandedWeapon_TESConditionFunctions();
 };
 
 // True while the state is 5, 6 or 7.
-bool StateOwner::TESObjectWEAP_IsTwoHandedWeapon_TESConditionFunctions()
+bool TESObjectWEAP::TESObjectWEAP_IsTwoHandedWeapon_TESConditionFunctions()
 {
-    int s = state;
+    int s = WeaponData_eType;
     bool result = false;
     switch (s) {
     case 5: case 6: case 7:
@@ -3319,52 +3319,52 @@ void BSScript_TypeInfo_MakeNone(uint64_t* p)
 
 // @f4 0x1404de780
 namespace ns_ActionInput_QActionData {
-struct UnkObject {
+struct ActionInput {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
+    uint64_t spRef;
+    uint64_t spTargetRef;
+    uint64_t pAction;
+    uint32_t ePriority;
     uint8_t unk24;
 };
 
-void* ActionInput_QActionData(UnkObject* self) {
+void* ActionInput_QActionData(ActionInput* self) {
     return &self->unk24;
 }
 }   // namespace ns_ActionInput_QActionData
 
 // @f4 0x1404de790
 namespace ns_BGSRelationship_QAssociationType {
-struct UnkObject {
+struct BGSRelationship {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+    uint64_t pNPC1;
+    uint64_t pNPC2;
+    void* pAssocType;
 };
 
-void* BGSRelationship_QAssociationType(UnkObject* self) {
-    return self->unk30;
+void* BGSRelationship_QAssociationType(BGSRelationship* self) {
+    return self->pAssocType;
 }
 }   // namespace ns_BGSRelationship_QAssociationType
 
 // @f4 0x1404de7a0
 namespace ns_BGSAttackData_QAttackType {
-struct UnkObject {
+struct BGSAttackData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Event;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Data_pAttackSpell;
     uint64_t unk28;
     uint64_t unk30;
-    void* unk38;
+    void* Data_pAttackType;
 };
 
-void* BGSAttackData_QAttackType(UnkObject* self) {
-    return self->unk38;
+void* BGSAttackData_QAttackType(BGSAttackData* self) {
+    return self->Data_pAttackType;
 }
 }   // namespace ns_BGSAttackData_QAttackType
 
@@ -3401,10 +3401,10 @@ void* Cls::BSTSmallArrayHeapAllocator_104_QBuffer()
 
 // @f4 0x1404de7e0
 namespace ns_Actor_QCheckAddEffectDualCast {
-struct Record
+struct Actor
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
@@ -3426,19 +3426,19 @@ struct Record
     unsigned __int64 unka0;
     unsigned __int64 unka8;
     unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
+    unsigned __int64 pParentCell;
     unsigned __int64 unkc0;
     unsigned __int64 unkc8;
     unsigned __int64 unkd0;
     unsigned __int64 unkd8;
-    unsigned __int64 unke0;
+    unsigned __int64 data_pObjectReference;
     unsigned __int64 unke8;
-    unsigned __int64 unkf0;
-    unsigned __int64 unkf8;
-    unsigned __int64 unk100;
+    unsigned __int64 pLoadedData;
+    unsigned __int64 pInventoryList;
+    unsigned __int64 spExtraList;
     unsigned __int64 unk108;
     unsigned __int64 unk110;
-    unsigned __int64 unk118;
+    unsigned __int64 pPostUpdateDispelList;
     unsigned __int64 unk120;
     unsigned __int64 unk128;
     unsigned __int64 unk130;
@@ -3482,14 +3482,14 @@ struct Record
     unsigned __int64 unk260;
     unsigned __int64 unk268;
     unsigned __int64 unk270;
-    unsigned __int64 unk278;
-    unsigned __int64 unk280;
+    unsigned __int64 mLock;
+    unsigned __int64 pSinksA_pBuffer;
     unsigned __int64 unk288;
     unsigned __int64 unk290;
-    unsigned __int64 unk298;
+    unsigned __int64 pPendingRegistersA_pBuffer;
     unsigned __int64 unk2a0;
     unsigned __int64 unk2a8;
-    unsigned __int64 unk2b0;
+    unsigned __int64 pPendingUnregistersA_pBuffer;
     unsigned __int64 unk2b8;
     unsigned __int64 unk2c0;
     unsigned __int64 unk2c8;
@@ -3497,23 +3497,23 @@ struct Record
     unsigned __int64 unk2d8;
     unsigned __int64 unk2e0;
     unsigned __int64 unk2e8;
-    unsigned __int64 unk2f0;
-    unsigned __int64 unk2f8;
-    unsigned __int64 unk300;
-    unsigned __int64 unk308;
-    unsigned __int64 unk310;
-    unsigned __int64 unk318;
-    unsigned __int64 unk320;
-    unsigned __int64 unk328;
-    unsigned __int64 unk330;
-    unsigned __int64 unk338;
+    unsigned __int64 pEditorLocForm;
+    unsigned __int64 pEditorLocation;
+    unsigned __int64 pCurrentProcess;
+    unsigned __int64 pActorMover;
+    unsigned __int64 pSpeakingAnimArchType;
+    unsigned __int64 spMovementController;
+    unsigned __int64 pInitialPackage;
+    unsigned __int64 pCombatController;
+    unsigned __int64 pVendorFaction;
+    unsigned __int64 AVStorage_BaseValuesA_pBuffer;
     unsigned __int64 unk340;
     unsigned __int64 unk348;
-    unsigned __int64 unk350;
+    unsigned __int64 AVStorage_ModifiersA_pBuffer;
     unsigned __int64 unk358;
     unsigned __int64 unk360;
-    unsigned __int64 unk368;
-    unsigned __int64 unk370;
+    unsigned __int64 AVStorage_AVLock;
+    unsigned __int64 pExclusiveBranch;
     unsigned __int64 unk378;
     unsigned __int64 unk380;
     unsigned __int64 unk388;
@@ -3522,7 +3522,7 @@ struct Record
     unsigned __int64 unk3a0;
     unsigned __int64 unk3a8;
     unsigned __int64 unk3b0;
-    unsigned __int64 unk3b8;
+    unsigned __int64 AddedSpellsA_ExtendedBuffer_Core_Buffer;
     unsigned __int64 unk3c0;
     unsigned __int64 unk3c8;
     unsigned __int64 unk3d0;
@@ -3532,18 +3532,18 @@ struct Record
     unsigned __int64 unk3f0;
     unsigned __int64 unk3f8;
     unsigned __int64 unk400;
-    unsigned __int64 unk408;
-    unsigned __int64 unk410;
-    unsigned __int64 unk418;
-    unsigned __int64 unk420;
-    unsigned __int64 unk428;
+    unsigned __int64 pCastPowerItems;
+    unsigned __int64 pSelectedPower;
+    unsigned __int64 pRace;
+    unsigned __int64 pPerks;
+    unsigned __int64 spBiped;
     unsigned __int64 unk430;
-    unsigned int unk438;
-    unsigned int flags;
+    unsigned int PerkArrayLock_uiLock;
+    unsigned int uiFlags;
 };
-unsigned char Actor_QCheckAddEffectDualCast(const Record* record)
+unsigned char Actor_QCheckAddEffectDualCast(const Actor* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 30);
+    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 30);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_Actor_QCheckAddEffectDualCast
@@ -3558,9 +3558,9 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct PlayerCharacter {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -3582,19 +3582,19 @@ struct Object {
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pParentCell;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
+    uint64_t data_pObjectReference;  // E0
     uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
+    uint64_t pLoadedData;  // F0
+    uint64_t pInventoryList;  // F8
+    uint64_t spExtraList;  // 100
     uint64_t unk108;  // 108
     uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t pPostUpdateDispelList;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -3653,23 +3653,23 @@ struct Object {
     uint64_t unk2D8;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pEditorLocForm;  // 2F0
+    uint64_t pEditorLocation;  // 2F8
+    uint64_t pCurrentProcess;  // 300
+    uint64_t pActorMover;  // 308
+    uint64_t pSpeakingAnimArchType;  // 310
+    uint64_t spMovementController;  // 318
+    uint64_t pInitialPackage;  // 320
+    uint64_t pCombatController;  // 328
+    uint64_t pVendorFaction;  // 330
+    uint64_t AVStorage_BaseValuesA_pBuffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
+    uint64_t AVStorage_ModifiersA_pBuffer;  // 350
     uint64_t unk358;  // 358
     uint64_t unk360;  // 360
-    uint64_t unk368;  // 368
-    uint64_t unk370;  // 370
+    uint64_t AVStorage_AVLock;  // 368
+    uint64_t pExclusiveBranch;  // 370
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
@@ -3678,7 +3678,7 @@ struct Object {
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
     uint64_t unk3B0;  // 3B0
-    uint64_t unk3B8;  // 3B8
+    uint64_t AddedSpellsA_ExtendedBuffer_Core_Buffer;  // 3B8
     uint64_t unk3C0;  // 3C0
     uint64_t unk3C8;  // 3C8
     uint64_t unk3D0;  // 3D0
@@ -3688,11 +3688,11 @@ struct Object {
     uint64_t unk3F0;  // 3F0
     uint64_t unk3F8;  // 3F8
     uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
-    uint64_t unk428;  // 428
+    uint64_t pCastPowerItems;  // 408
+    uint64_t pSelectedPower;  // 410
+    uint64_t pRace;  // 418
+    uint64_t pPerks;  // 420
+    uint64_t spBiped;  // 428
     uint64_t unk430;  // 430
     uint64_t unk438;  // 438
     uint64_t unk440;  // 440
@@ -3745,45 +3745,45 @@ struct Object {
     uint64_t unk5B8;  // 5B8
     uint64_t unk5C0;  // 5C0
     uint64_t unk5C8;  // 5C8
-    uint64_t unk5D0;  // 5D0
-    uint64_t unk5D8;  // 5D8
+    uint64_t mLock;  // 5D0
+    uint64_t pSinksA_pBuffer;  // 5D8
     uint64_t unk5E0;  // 5E0
     uint64_t unk5E8;  // 5E8
-    uint64_t unk5F0;  // 5F0
+    uint64_t pPendingRegistersA_pBuffer;  // 5F0
     uint64_t unk5F8;  // 5F8
     uint64_t unk600;  // 600
-    uint64_t unk608;  // 608
+    uint64_t pPendingUnregistersA_pBuffer;  // 608
     uint64_t unk610;  // 610
     uint64_t unk618;  // 618
     uint64_t unk620;  // 620
-    uint64_t unk628;  // 628
-    uint64_t unk630;  // 630
+    uint64_t ActorToDisplayOnHUDLock;  // 628
+    uint64_t QuestTargetLock;  // 630
     uint64_t unk638;  // 638
     uint64_t unk640;  // 640
     uint64_t unk648;  // 648
-    uint64_t unk650;  // 650
+    uint64_t CrimeGoldMap_pTerminator;  // 650
     uint64_t unk658;  // 658
-    uint64_t unk660;  // 660
+    uint64_t CrimeGoldMap_pTable;  // 660
     uint64_t unk668;  // 668
     uint64_t unk670;  // 670
     uint64_t unk678;  // 678
-    uint64_t unk680;  // 680
+    uint64_t StolenItemValueMap_pTerminator;  // 680
     uint64_t unk688;  // 688
-    uint64_t unk690;  // 690
+    uint64_t StolenItemValueMap_pTable;  // 690
     uint64_t unk698;  // 698
     uint64_t unk6A0;  // 6A0
     uint64_t unk6A8;  // 6A8
     uint64_t unk6B0;  // 6B0
     uint64_t unk6B8;  // 6B8
     uint32_t unk6C0;  // 6C0
-    uint32_t handle;  // 6C4
+    uint32_t hCommandWaitMarker;  // 6C4
 
     Handle PlayerCharacter_QCommandWaitMarker();
 };
 
-Handle Object::PlayerCharacter_QCommandWaitMarker()
+Handle PlayerCharacter::PlayerCharacter_QCommandWaitMarker()
 {
-    return Handle(handle);
+    return Handle(hCommandWaitMarker);
 }
 }   // namespace ns_PlayerCharacter_QCommandWaitMarker
 
@@ -3837,13 +3837,13 @@ namespace BSScript
 // @f4 0x1404de830
 namespace ns_GetItemCountFunctor_QCount {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct GetItemCountFunctor {
     uint8_t unknown0[32];
-    int value;
+    int uiCount;
 };
 
 // Reads the value through argument 1.
-int GetItemCountFunctor_QCount(Owner* p) { return p->value; }
+int GetItemCountFunctor_QCount(GetItemCountFunctor* p) { return p->uiCount; }
 }   // namespace ns_GetItemCountFunctor_QCount
 
 // @f4 0x1404de840
@@ -3861,24 +3861,24 @@ void* TESIdleManager_QCurrentActionData()
 
 // @f4 0x1404de860
 namespace ns_PlayerCharacter_QCurrentAlchemyEffect {
-struct Obj {
+struct PlayerCharacter {
     char m_pad_0x0[0xd18];
-    void* m_value;
+    void* pCurrentAlchemyEffect;
 };
 
-void* PlayerCharacter_QCurrentAlchemyEffect(Obj* self) { return self->m_value; }
+void* PlayerCharacter_QCurrentAlchemyEffect(PlayerCharacter* self) { return self->pCurrentAlchemyEffect; }
 }   // namespace ns_PlayerCharacter_QCurrentAlchemyEffect
 
 // @f4 0x1404de870
 namespace ns_PlayerCharacter_QCurrentAlchemyIsPoison {
-struct Flags
+struct PlayerCharacter
 {
 	char pad00[0xdff];
 	unsigned char ucLow : 3;
 	unsigned char ucField : 1;
 };
 
-bool PlayerCharacter_QCurrentAlchemyIsPoison(const Flags* apThis)
+bool PlayerCharacter_QCurrentAlchemyIsPoison(const PlayerCharacter* apThis)
 {
 	return apThis->ucField;
 }
@@ -3886,12 +3886,12 @@ bool PlayerCharacter_QCurrentAlchemyIsPoison(const Flags* apThis)
 
 // @f4 0x1404de880
 namespace ns_HitData_QDamageLimb {
-struct Obj {
+struct HitData {
     char m_pad[0xd0];
-    int m_value;
+    int eDamageLimb;
 };
 
-int HitData_QDamageLimb(Obj* self) { return self->m_value; }
+int HitData_QDamageLimb(HitData* self) { return self->eDamageLimb; }
 }   // namespace ns_HitData_QDamageLimb
 
 // @f4 0x1404de890
@@ -3914,7 +3914,7 @@ bool ActorState_QGunSighted_Object::ActorState_QGunSighted() const
 // @f4 0x1404de8b0
 namespace ns_ActorState_QGunState {
 // An object with packed flags at +0xc.  src: reasoned name
-struct Flags {
+struct ActorState {
     char unknown000[0xc];
     uint32_t bits;
 
@@ -3922,7 +3922,7 @@ struct Flags {
 };
 
 // The 4-bit field at bit 14.
-uint32_t Flags::ActorState_QGunState() const
+uint32_t ActorState::ActorState_QGunState() const
 {
     return (bits >> 14) & 15;
 }
@@ -3930,7 +3930,7 @@ uint32_t Flags::ActorState_QGunState() const
 
 // @f4 0x1404de8c0
 namespace ns_TESObjectWEAP_QHoldInputToPower {
-struct TESObjectWEAP_QHoldInputToPower_Other
+struct InstanceData
 {
     bool IsSet() const { return flag ? true : false; }
     uint8_t  unk00[0x110];
@@ -3940,9 +3940,9 @@ struct TESObjectWEAP_QHoldInputToPower_Other
 };
 
 // Reasoned: the flag of the given object (bit 11 at 0x110), or this object's own (bit 11 at 0x2a8).
-struct TESObjectWEAP_QHoldInputToPower_Object
+struct TESObjectWEAP
 {
-    bool TESObjectWEAP_QHoldInputToPower(const TESObjectWEAP_QHoldInputToPower_Other* other) const;
+    bool TESObjectWEAP_QHoldInputToPower(const InstanceData* other) const;
     bool IsSet() const { return flag ? true : false; }
 
     uint8_t  unk00[0x2a8];
@@ -3951,7 +3951,7 @@ struct TESObjectWEAP_QHoldInputToPower_Object
     uint32_t unkHigh : 20;
 };
 
-bool TESObjectWEAP_QHoldInputToPower_Object::TESObjectWEAP_QHoldInputToPower(const TESObjectWEAP_QHoldInputToPower_Other* other) const
+bool TESObjectWEAP::TESObjectWEAP_QHoldInputToPower(const InstanceData* other) const
 {
     if (other)
         return other->IsSet();
@@ -3962,13 +3962,13 @@ bool TESObjectWEAP_QHoldInputToPower_Object::TESObjectWEAP_QHoldInputToPower(con
 // @f4 0x1404de8e0
 namespace ns_TESCameraState_QID {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct TESCameraState {
     uint8_t unknown0[32];
-    int value;
+    int uiID;
 };
 
 // Reads the value through argument 1.
-int TESCameraState_QID(Owner* p) { return p->value; }
+int TESCameraState_QID(TESCameraState* p) { return p->uiID; }
 }   // namespace ns_TESCameraState_QID
 
 // @f4 0x1404de8f0
@@ -4061,19 +4061,19 @@ bool BSScript_TypeInfo_QIsTypePtr(const unsigned int* value)
 
 // @f4 0x1404de980
 namespace ns_BGSMod_Template_Item_QKeywordCount {
-struct UnkObject {
+struct Item {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t strFullName;
+    uint64_t pBuffer;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pParentTemplate;
+    uint64_t pNameKeywordA;
     uint32_t unk30;
-    uint8_t unk34;
+    uint8_t cKeywords;
 };
 
-unsigned int BGSMod_Template_Item_QKeywordCount(UnkObject* self) {
-    return self->unk34;
+unsigned int BGSMod_Template_Item_QKeywordCount(Item* self) {
+    return self->cKeywords;
 }
 }   // namespace ns_BGSMod_Template_Item_QKeywordCount
 
@@ -4094,23 +4094,23 @@ bool BGSLocation_QLoaded_Object::BGSLocation_QLoaded() const
 
 // @f4 0x1404de9a0
 namespace ns_BSScript_ObjectTypeInfo_QName {
-struct UnkObject {
+struct ObjectTypeInfo {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* BSScript_ObjectTypeInfo_QName(UnkObject* self) {
+void* BSScript_ObjectTypeInfo_QName(ObjectTypeInfo* self) {
     return &self->unk10;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_QName
 
 // @f4 0x1404de9b0
 namespace ns_Actor_QNoBleedoutRecovery {
-struct Record
+struct Actor
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
@@ -4132,19 +4132,19 @@ struct Record
     unsigned __int64 unka0;
     unsigned __int64 unka8;
     unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
+    unsigned __int64 pParentCell;
     unsigned __int64 unkc0;
     unsigned __int64 unkc8;
     unsigned __int64 unkd0;
     unsigned __int64 unkd8;
-    unsigned __int64 unke0;
+    unsigned __int64 data_pObjectReference;
     unsigned __int64 unke8;
-    unsigned __int64 unkf0;
-    unsigned __int64 unkf8;
-    unsigned __int64 unk100;
+    unsigned __int64 pLoadedData;
+    unsigned __int64 pInventoryList;
+    unsigned __int64 spExtraList;
     unsigned __int64 unk108;
     unsigned __int64 unk110;
-    unsigned __int64 unk118;
+    unsigned __int64 pPostUpdateDispelList;
     unsigned __int64 unk120;
     unsigned __int64 unk128;
     unsigned __int64 unk130;
@@ -4188,14 +4188,14 @@ struct Record
     unsigned __int64 unk260;
     unsigned __int64 unk268;
     unsigned __int64 unk270;
-    unsigned __int64 unk278;
-    unsigned __int64 unk280;
+    unsigned __int64 mLock;
+    unsigned __int64 pSinksA_pBuffer;
     unsigned __int64 unk288;
     unsigned __int64 unk290;
-    unsigned __int64 unk298;
+    unsigned __int64 pPendingRegistersA_pBuffer;
     unsigned __int64 unk2a0;
     unsigned __int64 unk2a8;
-    unsigned __int64 unk2b0;
+    unsigned __int64 pPendingUnregistersA_pBuffer;
     unsigned __int64 unk2b8;
     unsigned __int64 unk2c0;
     unsigned __int64 unk2c8;
@@ -4203,23 +4203,23 @@ struct Record
     unsigned __int64 unk2d8;
     unsigned __int64 unk2e0;
     unsigned __int64 unk2e8;
-    unsigned __int64 unk2f0;
-    unsigned __int64 unk2f8;
-    unsigned __int64 unk300;
-    unsigned __int64 unk308;
-    unsigned __int64 unk310;
-    unsigned __int64 unk318;
-    unsigned __int64 unk320;
-    unsigned __int64 unk328;
-    unsigned __int64 unk330;
-    unsigned __int64 unk338;
+    unsigned __int64 pEditorLocForm;
+    unsigned __int64 pEditorLocation;
+    unsigned __int64 pCurrentProcess;
+    unsigned __int64 pActorMover;
+    unsigned __int64 pSpeakingAnimArchType;
+    unsigned __int64 spMovementController;
+    unsigned __int64 pInitialPackage;
+    unsigned __int64 pCombatController;
+    unsigned __int64 pVendorFaction;
+    unsigned __int64 AVStorage_BaseValuesA_pBuffer;
     unsigned __int64 unk340;
     unsigned __int64 unk348;
-    unsigned __int64 unk350;
+    unsigned __int64 AVStorage_ModifiersA_pBuffer;
     unsigned __int64 unk358;
     unsigned __int64 unk360;
-    unsigned __int64 unk368;
-    unsigned __int64 unk370;
+    unsigned __int64 AVStorage_AVLock;
+    unsigned __int64 pExclusiveBranch;
     unsigned __int64 unk378;
     unsigned __int64 unk380;
     unsigned __int64 unk388;
@@ -4228,7 +4228,7 @@ struct Record
     unsigned __int64 unk3a0;
     unsigned __int64 unk3a8;
     unsigned __int64 unk3b0;
-    unsigned __int64 unk3b8;
+    unsigned __int64 AddedSpellsA_ExtendedBuffer_Core_Buffer;
     unsigned __int64 unk3c0;
     unsigned __int64 unk3c8;
     unsigned __int64 unk3d0;
@@ -4238,18 +4238,18 @@ struct Record
     unsigned __int64 unk3f0;
     unsigned __int64 unk3f8;
     unsigned __int64 unk400;
-    unsigned __int64 unk408;
-    unsigned __int64 unk410;
-    unsigned __int64 unk418;
-    unsigned __int64 unk420;
-    unsigned __int64 unk428;
+    unsigned __int64 pCastPowerItems;
+    unsigned __int64 pSelectedPower;
+    unsigned __int64 pRace;
+    unsigned __int64 pPerks;
+    unsigned __int64 spBiped;
     unsigned __int64 unk430;
-    unsigned int unk438;
-    unsigned int flags;
+    unsigned int PerkArrayLock_uiLock;
+    unsigned int uiFlags;
 };
-unsigned char Actor_QNoBleedoutRecovery(const Record* record)
+unsigned char Actor_QNoBleedoutRecovery(const Actor* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 5);
+    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_Actor_QNoBleedoutRecovery
@@ -4288,7 +4288,7 @@ void* bhkCharacterController_QOutVelocity(void* a)
 
 // @f4 0x1404dea00
 namespace ns_BSScript_ObjectTypeInfo_QParent {
-struct RefObject {
+struct ObjectTypeInfo {
     virtual void* Destroy(unsigned int flags);
 
     volatile long refCount;
@@ -4301,12 +4301,12 @@ struct RefObject {
 
 struct Source {
     char pad[0x18];
-    RefObject* target;
+    ObjectTypeInfo* target;
 };
 
-void BSScript_ObjectTypeInfo_QParent(Source* self, RefObject** slot) {
-    RefObject* incoming = self->target;
-    RefObject* old = *slot;
+void BSScript_ObjectTypeInfo_QParent(Source* self, ObjectTypeInfo** slot) {
+    ObjectTypeInfo* incoming = self->target;
+    ObjectTypeInfo* old = *slot;
     if (incoming != old) {
         if (incoming)
             incoming->IncRef();
@@ -4323,20 +4323,20 @@ float GetValue(Source* self) {
 
 // @f4 0x1404dea30
 namespace ns_VATS_QPlaybackTimer {
-struct Obj {
+struct VATS {
     char m_pad_0x0[0xc0];
-    float m_value;
+    float fVATSPlaybackTimer;
 };
 
-float VATS_QPlaybackTimer(Obj* self) { return self->m_value; }
+float VATS_QPlaybackTimer(VATS* self) { return self->fVATSPlaybackTimer; }
 }   // namespace ns_VATS_QPlaybackTimer
 
 // @f4 0x1404dea40
 namespace ns_Actor_QProtected {
-struct Record
+struct Actor
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
@@ -4358,19 +4358,19 @@ struct Record
     unsigned __int64 unka0;
     unsigned __int64 unka8;
     unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
+    unsigned __int64 pParentCell;
     unsigned __int64 unkc0;
     unsigned __int64 unkc8;
     unsigned __int64 unkd0;
     unsigned __int64 unkd8;
-    unsigned __int64 unke0;
+    unsigned __int64 data_pObjectReference;
     unsigned __int64 unke8;
-    unsigned __int64 unkf0;
-    unsigned __int64 unkf8;
-    unsigned __int64 unk100;
+    unsigned __int64 pLoadedData;
+    unsigned __int64 pInventoryList;
+    unsigned __int64 spExtraList;
     unsigned __int64 unk108;
     unsigned __int64 unk110;
-    unsigned __int64 unk118;
+    unsigned __int64 pPostUpdateDispelList;
     unsigned __int64 unk120;
     unsigned __int64 unk128;
     unsigned __int64 unk130;
@@ -4414,14 +4414,14 @@ struct Record
     unsigned __int64 unk260;
     unsigned __int64 unk268;
     unsigned __int64 unk270;
-    unsigned __int64 unk278;
-    unsigned __int64 unk280;
+    unsigned __int64 mLock;
+    unsigned __int64 pSinksA_pBuffer;
     unsigned __int64 unk288;
     unsigned __int64 unk290;
-    unsigned __int64 unk298;
+    unsigned __int64 pPendingRegistersA_pBuffer;
     unsigned __int64 unk2a0;
     unsigned __int64 unk2a8;
-    unsigned __int64 unk2b0;
+    unsigned __int64 pPendingUnregistersA_pBuffer;
     unsigned __int64 unk2b8;
     unsigned __int64 unk2c0;
     unsigned __int64 unk2c8;
@@ -4429,23 +4429,23 @@ struct Record
     unsigned __int64 unk2d8;
     unsigned __int64 unk2e0;
     unsigned __int64 unk2e8;
-    unsigned __int64 unk2f0;
-    unsigned __int64 unk2f8;
-    unsigned __int64 unk300;
-    unsigned __int64 unk308;
-    unsigned __int64 unk310;
-    unsigned __int64 unk318;
-    unsigned __int64 unk320;
-    unsigned __int64 unk328;
-    unsigned __int64 unk330;
-    unsigned __int64 unk338;
+    unsigned __int64 pEditorLocForm;
+    unsigned __int64 pEditorLocation;
+    unsigned __int64 pCurrentProcess;
+    unsigned __int64 pActorMover;
+    unsigned __int64 pSpeakingAnimArchType;
+    unsigned __int64 spMovementController;
+    unsigned __int64 pInitialPackage;
+    unsigned __int64 pCombatController;
+    unsigned __int64 pVendorFaction;
+    unsigned __int64 AVStorage_BaseValuesA_pBuffer;
     unsigned __int64 unk340;
     unsigned __int64 unk348;
-    unsigned __int64 unk350;
+    unsigned __int64 AVStorage_ModifiersA_pBuffer;
     unsigned __int64 unk358;
     unsigned __int64 unk360;
-    unsigned __int64 unk368;
-    unsigned __int64 unk370;
+    unsigned __int64 AVStorage_AVLock;
+    unsigned __int64 pExclusiveBranch;
     unsigned __int64 unk378;
     unsigned __int64 unk380;
     unsigned __int64 unk388;
@@ -4454,7 +4454,7 @@ struct Record
     unsigned __int64 unk3a0;
     unsigned __int64 unk3a8;
     unsigned __int64 unk3b0;
-    unsigned __int64 unk3b8;
+    unsigned __int64 AddedSpellsA_ExtendedBuffer_Core_Buffer;
     unsigned __int64 unk3c0;
     unsigned __int64 unk3c8;
     unsigned __int64 unk3d0;
@@ -4464,67 +4464,67 @@ struct Record
     unsigned __int64 unk3f0;
     unsigned __int64 unk3f8;
     unsigned __int64 unk400;
-    unsigned __int64 unk408;
-    unsigned __int64 unk410;
-    unsigned __int64 unk418;
-    unsigned __int64 unk420;
-    unsigned __int64 unk428;
+    unsigned __int64 pCastPowerItems;
+    unsigned __int64 pSelectedPower;
+    unsigned __int64 pRace;
+    unsigned __int64 pPerks;
+    unsigned __int64 spBiped;
     unsigned __int64 unk430;
-    unsigned int unk438;
-    unsigned int flags;
+    unsigned int PerkArrayLock_uiLock;
+    unsigned int uiFlags;
 };
-unsigned char Actor_QProtected(const Record* record)
+unsigned char Actor_QProtected(const Actor* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 19);
+    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 19);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_Actor_QProtected
 
 // @f4 0x1404dea50
 namespace ns_PipboyManager_QRadioController {
-struct Obj { char m_pad[1]; };
-Obj* PipboyManager_QRadioController(Obj* self) { return (Obj*)((char*)self + 0x1ac); }
+struct PipboyManager { char m_pad[1]; };
+PipboyManager* PipboyManager_QRadioController(PipboyManager* self) { return (PipboyManager*)((char*)self + 0x1ac); }
 }   // namespace ns_PipboyManager_QRadioController
 
 // @f4 0x1404dea60
 namespace ns_PipboyRadioController_QRadioTargetFreq {
-struct UnkObject {
-    float unk00;
+struct PipboyRadioController {
+    float fChaseStation;
 };
 
-float PipboyRadioController_QRadioTargetFreq(UnkObject* self) {
-    return self->unk00;
+float PipboyRadioController_QRadioTargetFreq(PipboyRadioController* self) {
+    return self->fChaseStation;
 }
 }   // namespace ns_PipboyRadioController_QRadioTargetFreq
 
 // @f4 0x1404dea70
 namespace ns_BGSVisitProceduresCheckGuardWarnTarget_QResult {
-struct UnkObject {
+struct BGSVisitProceduresCheckGuardWarnTarget {
     uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+    uint64_t rFormList;
+    uint8_t bResult;
 };
 
-unsigned int BGSVisitProceduresCheckGuardWarnTarget_QResult(UnkObject* self) {
-    return self->unk10;
+unsigned int BGSVisitProceduresCheckGuardWarnTarget_QResult(BGSVisitProceduresCheckGuardWarnTarget* self) {
+    return self->bResult;
 }
 }   // namespace ns_BGSVisitProceduresCheckGuardWarnTarget_QResult
 
 // @f4 0x1404dea80
 namespace ns_MiscStatManager_FindStatByCRC_QResult {
-struct UnkObject {
+struct FindStatByCRC {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* MiscStatManager_FindStatByCRC_QResult(UnkObject* self) {
+void* MiscStatManager_FindStatByCRC_QResult(FindStatByCRC* self) {
     return &self->unk08;
 }
 }   // namespace ns_MiscStatManager_FindStatByCRC_QResult
 
 // @f4 0x1404dea90
 namespace ns_Actor_QRunningScenePackage {
-struct Object
+struct Actor
 {
     bool Actor_QRunningScenePackage() const;
 
@@ -4533,7 +4533,7 @@ struct Object
 };
 
 // Whether flag bit 0 is set.
-bool Object::Actor_QRunningScenePackage() const
+bool Actor::Actor_QRunningScenePackage() const
 {
     return flag;
 }
@@ -4541,19 +4541,19 @@ bool Object::Actor_QRunningScenePackage() const
 
 // @f4 0x1404deaa0
 namespace ns_DetectionLevels_QSoundDetectionLevel {
-struct UnkObject {
-    uint16_t unk00;
-    int16_t unk02;
+struct DetectionLevels {
+    uint16_t sVisualLevel;
+    int16_t sSoundLevel;
 };
 
-int DetectionLevels_QSoundDetectionLevel(UnkObject* self) {
-    return self->unk02;
+int DetectionLevels_QSoundDetectionLevel(DetectionLevels* self) {
+    return self->sSoundLevel;
 }
 }   // namespace ns_DetectionLevels_QSoundDetectionLevel
 
 // @f4 0x1404deab0
 namespace ns_DetectionState_QSoundDetectionLevel {
-struct UnkObject {
+struct DetectionState {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -4563,30 +4563,30 @@ struct UnkObject {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint32_t unk48;
-    uint16_t unk4C;
-    int16_t unk4E;
+    uint32_t fDetectionRunTimeStamp;
+    uint16_t DetectionLevel_sVisualLevel;
+    int16_t DetectionLevel_sSoundLevel;
 };
 
-int DetectionState_QSoundDetectionLevel(UnkObject* self) {
-    return self->unk4E;
+int DetectionState_QSoundDetectionLevel(DetectionState* self) {
+    return self->DetectionLevel_sSoundLevel;
 }
 }   // namespace ns_DetectionState_QSoundDetectionLevel
 
 // @f4 0x1404deac0
 namespace ns_TESCustomPackageData_QTemplateParent {
-struct UnkObject {
+struct TESCustomPackageData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Data_pDataA;
+    uint64_t Data_pUIDsA;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+    uint64_t pProcedureTree;
+    uint64_t spNameMap;
+    void* pTemplateParent;
 };
 
-void* TESCustomPackageData_QTemplateParent(UnkObject* self) {
-    return self->unk30;
+void* TESCustomPackageData_QTemplateParent(TESCustomPackageData* self) {
+    return self->pTemplateParent;
 }
 }   // namespace ns_TESCustomPackageData_QTemplateParent
 
@@ -4596,10 +4596,10 @@ void* BSScript_Variable_QType(void* self) { return self; }
 
 // @f4 0x1404deae0
 namespace ns_Actor_QUnderWater {
-struct Record
+struct Actor
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
@@ -4621,19 +4621,19 @@ struct Record
     unsigned __int64 unka0;
     unsigned __int64 unka8;
     unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
+    unsigned __int64 pParentCell;
     unsigned __int64 unkc0;
     unsigned __int64 unkc8;
     unsigned __int64 unkd0;
     unsigned __int64 unkd8;
-    unsigned __int64 unke0;
+    unsigned __int64 data_pObjectReference;
     unsigned __int64 unke8;
-    unsigned __int64 unkf0;
-    unsigned __int64 unkf8;
-    unsigned __int64 unk100;
+    unsigned __int64 pLoadedData;
+    unsigned __int64 pInventoryList;
+    unsigned __int64 spExtraList;
     unsigned __int64 unk108;
     unsigned __int64 unk110;
-    unsigned __int64 unk118;
+    unsigned __int64 pPostUpdateDispelList;
     unsigned __int64 unk120;
     unsigned __int64 unk128;
     unsigned __int64 unk130;
@@ -4677,14 +4677,14 @@ struct Record
     unsigned __int64 unk260;
     unsigned __int64 unk268;
     unsigned __int64 unk270;
-    unsigned __int64 unk278;
-    unsigned __int64 unk280;
+    unsigned __int64 mLock;
+    unsigned __int64 pSinksA_pBuffer;
     unsigned __int64 unk288;
     unsigned __int64 unk290;
-    unsigned __int64 unk298;
+    unsigned __int64 pPendingRegistersA_pBuffer;
     unsigned __int64 unk2a0;
     unsigned __int64 unk2a8;
-    unsigned __int64 unk2b0;
+    unsigned __int64 pPendingUnregistersA_pBuffer;
     unsigned __int64 unk2b8;
     unsigned __int64 unk2c0;
     unsigned __int64 unk2c8;
@@ -4692,23 +4692,23 @@ struct Record
     unsigned __int64 unk2d8;
     unsigned __int64 unk2e0;
     unsigned __int64 unk2e8;
-    unsigned __int64 unk2f0;
-    unsigned __int64 unk2f8;
-    unsigned __int64 unk300;
-    unsigned __int64 unk308;
-    unsigned __int64 unk310;
-    unsigned __int64 unk318;
-    unsigned __int64 unk320;
-    unsigned __int64 unk328;
-    unsigned __int64 unk330;
-    unsigned __int64 unk338;
+    unsigned __int64 pEditorLocForm;
+    unsigned __int64 pEditorLocation;
+    unsigned __int64 pCurrentProcess;
+    unsigned __int64 pActorMover;
+    unsigned __int64 pSpeakingAnimArchType;
+    unsigned __int64 spMovementController;
+    unsigned __int64 pInitialPackage;
+    unsigned __int64 pCombatController;
+    unsigned __int64 pVendorFaction;
+    unsigned __int64 AVStorage_BaseValuesA_pBuffer;
     unsigned __int64 unk340;
     unsigned __int64 unk348;
-    unsigned __int64 unk350;
+    unsigned __int64 AVStorage_ModifiersA_pBuffer;
     unsigned __int64 unk358;
     unsigned __int64 unk360;
-    unsigned __int64 unk368;
-    unsigned __int64 unk370;
+    unsigned __int64 AVStorage_AVLock;
+    unsigned __int64 pExclusiveBranch;
     unsigned __int64 unk378;
     unsigned __int64 unk380;
     unsigned __int64 unk388;
@@ -4717,7 +4717,7 @@ struct Record
     unsigned __int64 unk3a0;
     unsigned __int64 unk3a8;
     unsigned __int64 unk3b0;
-    unsigned __int64 unk3b8;
+    unsigned __int64 AddedSpellsA_ExtendedBuffer_Core_Buffer;
     unsigned __int64 unk3c0;
     unsigned __int64 unk3c8;
     unsigned __int64 unk3d0;
@@ -4727,32 +4727,32 @@ struct Record
     unsigned __int64 unk3f0;
     unsigned __int64 unk3f8;
     unsigned __int64 unk400;
-    unsigned __int64 unk408;
-    unsigned __int64 unk410;
-    unsigned __int64 unk418;
-    unsigned __int64 unk420;
-    unsigned __int64 unk428;
+    unsigned __int64 pCastPowerItems;
+    unsigned __int64 pSelectedPower;
+    unsigned __int64 pRace;
+    unsigned __int64 pPerks;
+    unsigned __int64 spBiped;
     unsigned __int64 unk430;
-    unsigned int unk438;
-    unsigned int flags;
+    unsigned int PerkArrayLock_uiLock;
+    unsigned int uiFlags;
 };
-unsigned char Actor_QUnderWater(const Record* record)
+unsigned char Actor_QUnderWater(const Actor* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 31);
+    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 31);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_Actor_QUnderWater
 
 // @f4 0x1404deaf0
 namespace ns_TESActorBaseData_QUnique {
-struct Record
+struct TESActorBaseData
 {
     unsigned __int64 unk00;
-    unsigned int flags;
+    unsigned int actorData_iActorBaseFlags;
 };
-unsigned char TESActorBaseData_QUnique(const Record* record)
+unsigned char TESActorBaseData_QUnique(const TESActorBaseData* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 5);
+    unsigned char bits = static_cast<unsigned char>(record->actorData_iActorBaseFlags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESActorBaseData_QUnique
@@ -4760,20 +4760,20 @@ unsigned char TESActorBaseData_QUnique(const Record* record)
 // @f4 0x1404deb00
 namespace ns_DetectionLevels_QVisualDetectionLevel {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
-    int16_t value;
+struct DetectionLevels {
+    int16_t sVisualLevel;
 };
 
 // Reads the object's signed 16-bit field.
-int DetectionLevels_QVisualDetectionLevel(Owner* p)
+int DetectionLevels_QVisualDetectionLevel(DetectionLevels* p)
 {
-    return p->value;
+    return p->sVisualLevel;
 }
 }   // namespace ns_DetectionLevels_QVisualDetectionLevel
 
 // @f4 0x1404deb10
 namespace ns_DetectionState_QVisualDetectionLevel {
-struct UnkObject {
+struct DetectionState {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -4783,12 +4783,12 @@ struct UnkObject {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint32_t unk48;
-    int16_t unk4C;
+    uint32_t fDetectionRunTimeStamp;
+    int16_t DetectionLevel_sVisualLevel;
 };
 
-int DetectionState_QVisualDetectionLevel(UnkObject* self) {
-    return self->unk4C;
+int DetectionState_QVisualDetectionLevel(DetectionState* self) {
+    return self->DetectionLevel_sVisualLevel;
 }
 }   // namespace ns_DetectionState_QVisualDetectionLevel
 
@@ -4970,22 +4970,22 @@ void PlayerCharacter_ResetLastPlayingTimeUpdate(uint64_t self)
 namespace ns_PlayerCharacter_UpdateTotalPlayingTime {
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64(void);
 
-struct PlayerCharacter_UpdateTotalPlayingTime_Struct {
+struct PlayerCharacter {
     uint8_t unk0000[0xc08];
-    uint64_t unk0c08;
-    uint64_t unk0c10;
+    uint64_t iLastPlayingTimeUpdate;
+    uint64_t iTotalPlayingTime;
     uint8_t unk0c18[0x1ea];
     uint8_t unk0e02;
 };
 
-extern "C" void PlayerCharacter_UpdateTotalPlayingTime(PlayerCharacter_UpdateTotalPlayingTime_Struct* self)
+extern "C" void PlayerCharacter_UpdateTotalPlayingTime(PlayerCharacter* self)
 {
     if ((self->unk0e02 & 0x20) == 0) {
         unsigned long long now = GetTickCount64();
-        self->unk0c10 += now - self->unk0c08;
+        self->iTotalPlayingTime += now - self->iLastPlayingTimeUpdate;
     }
     if ((self->unk0e02 & 0x20) == 0) {
-        self->unk0c08 = GetTickCount64();
+        self->iLastPlayingTimeUpdate = GetTickCount64();
     }
 }
 }   // namespace ns_PlayerCharacter_UpdateTotalPlayingTime

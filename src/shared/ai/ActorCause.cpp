@@ -70,23 +70,23 @@ extern uint32_t kCauseList_iAllocSize;
 extern BSTArrayHeapAllocator kCauseList;
 extern BSTArrayBase kCauseList_iSize;
 
-struct Effect
+struct ActorCause
 {
-    uint32_t unk00;
-    float x;
-    float y;
-    float z;
-    uint32_t index;
-    uint32_t unk14;
+    uint32_t hActor;
+    float kOrigin_x;
+    float kOrigin_y;
+    float kOrigin_z;
+    uint32_t iActorCauseID;
+    uint32_t iRefCount;
 };
 
-Effect* ActorCause_ctor(Effect* effect)
+ActorCause* ActorCause_ctor(ActorCause* effect)
 {
-    effect->unk00 = 0;
-    effect->x = NiPoint3_ZERO;
-    effect->y = NiPoint3_ZERO_y;
-    (&effect->z)[0] = NiPoint3_ZERO_z;
-    effect->unk14 = 0;
+    effect->hActor = 0;
+    effect->kOrigin_x = NiPoint3_ZERO;
+    effect->kOrigin_y = NiPoint3_ZERO_y;
+    (&effect->kOrigin_z)[0] = NiPoint3_ZERO_z;
+    effect->iRefCount = 0;
 
     uint32_t spinCount = 0;
     while (_InterlockedCompareExchange((long*)&kCauseLock, 1, 0) != 0) {
@@ -99,12 +99,12 @@ Effect* ActorCause_ctor(Effect* effect)
     }
     _mm_mfence();
 
-    effect->index = iActorCauseIDCounter++;
+    effect->iActorCauseID = iActorCauseIDCounter++;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&kCauseList);
     uint32_t slotIndex = kCauseList_iSize.AddUninitialized(functor, kCauseList_iAllocSize, 8);
     if (slotIndex != (uint32_t)-1) {
-        Effect** elements = (Effect**)kCauseList.data;
-        Effect** slot = &elements[slotIndex];
+        ActorCause** elements = (ActorCause**)kCauseList.data;
+        ActorCause** slot = &elements[slotIndex];
         if (slot != 0) {
             *slot = effect;
         }
@@ -117,11 +117,11 @@ Effect* ActorCause_ctor(Effect* effect)
 
 // @f4 0x1406999d0
 namespace ns_ActorCause_dtor {
-struct TrackedProcedure
+struct ActorCause
 {
     void* dispatch;
     void* registration;
-    int32_t registrationIndex;
+    int32_t iActorCauseID;
 };
 
 struct ProcedureSettings
@@ -137,16 +137,16 @@ struct ProcedureSettings
 
 extern ProcedureSettings* pSaveLoadGame;
 extern volatile long kCauseLock;
-extern TrackedProcedure** kCauseList;
+extern ActorCause** kCauseList;
 extern uint32_t kCauseList_iSize;
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 void BSTArrayBase_MoveItems(uint32_t* count, void* entries, uint32_t destination,
                    uint32_t source, uint32_t moveCount, uint32_t elementSize);
 
-void ActorCause_dtor(TrackedProcedure* procedure)
+void ActorCause_dtor(ActorCause* procedure)
 {
-    if (pSaveLoadGame->ExcludeUnregistered() && procedure->registrationIndex == -1)
+    if (pSaveLoadGame->ExcludeUnregistered() && procedure->iActorCauseID == -1)
         return;
 
     uint32_t retries = 0;
@@ -169,8 +169,8 @@ void ActorCause_dtor(TrackedProcedure* procedure)
     uint32_t index = 0;
     if (count)
     {
-        TrackedProcedure** entries = kCauseList;
-        TrackedProcedure** cursor = entries;
+        ActorCause** entries = kCauseList;
+        ActorCause** cursor = entries;
         do
         {
             if (found != uint32_t(-1))
@@ -198,21 +198,21 @@ void ActorCause_dtor(TrackedProcedure* procedure)
 
 // @f4 0x140699ae0
 namespace ns_ActorCause_ctor_Actor {
-union Bits {
+union NiPoint3 {
     uint32_t integer;
     float number;
 };
 
-struct Result {
-    uint32_t state;
-    Bits first;
-    Bits second;
-    Bits third;
-    uint32_t token;
-    uint32_t count;
+struct ActorCause {
+    uint32_t hActor;
+    NiPoint3 first;
+    NiPoint3 second;
+    NiPoint3 third;
+    uint32_t iActorCauseID;
+    uint32_t iRefCount;
 };
 
-struct Source {
+struct Actor {
     uint8_t unk00[0xd0];
     uint32_t first;
     uint32_t second;
@@ -229,27 +229,27 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-uint32_t* Actor_GetActorHandle(Source* source, uint32_t* out);
+uint32_t* Actor_GetActorHandle(Actor* source, uint32_t* out);
 
-Result* ActorCause_ctor_Actor(Result* output, Source* source)
+ActorCause* ActorCause_ctor_Actor(ActorCause* output, Actor* source)
 {
     uint32_t zero = 0;
-    output->state = zero;
+    output->hActor = zero;
     uint32_t scratch;
 
     if (source != 0) {
         output->first.integer = source->first;
         output->second.integer = source->second;
         output->third.integer = source->third;
-        output->state = *Actor_GetActorHandle(source, &scratch);
+        output->hActor = *Actor_GetActorHandle(source, &scratch);
     } else {
         output->first.number = NiPoint3_ZERO;
         output->second.number = NiPoint3_ZERO_y;
         output->third.number = NiPoint3_ZERO_z;
-        output->state = BSUntypedPointerHandle_21_5_hNull;
+        output->hActor = BSUntypedPointerHandle_21_5_hNull;
     }
 
-    output->count = zero;
+    output->iRefCount = zero;
 
     uint32_t spins = zero;
     while (_InterlockedCompareExchange(&kCauseLock, 1, 0) != 0) {
@@ -263,7 +263,7 @@ Result* ActorCause_ctor_Actor(Result* output, Source* source)
     _mm_mfence();
 
     uint32_t token = iActorCauseIDCounter;
-    output->token = token;
+    output->iActorCauseID = token;
     uint32_t capacity = kCauseList_iAllocSize;
     ++iActorCauseIDCounter;
 
@@ -355,14 +355,14 @@ bool ActorCause::IsValid()
 
 // @f4 0x140699c80
 namespace ns_ActorCause_Invalidate {
-struct Object;
+struct ActorCause;
 
-struct Object
+struct ActorCause
 {
-	unsigned int u0;
-	float f4;
-	float f8;
-	float fc;
+	unsigned int hActor;
+	float kOrigin_x;
+	float kOrigin_y;
+	float kOrigin_z;
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -370,14 +370,14 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void ActorCause_Invalidate(Object* apThis)
+void ActorCause_Invalidate(ActorCause* apThis)
 {
 	unsigned int v0 = BSUntypedPointerHandle_21_5_hNull;
-	apThis->u0 = v0;
-	apThis->f4 = NiPoint3_ZERO;
-	apThis->f8 = NiPoint3_ZERO_y;
+	apThis->hActor = v0;
+	apThis->kOrigin_x = NiPoint3_ZERO;
+	apThis->kOrigin_y = NiPoint3_ZERO_y;
 	float v1 = NiPoint3_ZERO_z;
-	apThis->fc = v1;
+	apThis->kOrigin_z = v1;
 }
 }   // namespace ns_ActorCause_Invalidate
 
@@ -389,12 +389,12 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct ActorCause {
     uint8_t unk00[0x14];
     volatile long refCount;
 };
 
-extern "C" void ActorCause_DecRefCount(Cls* self)
+extern "C" void ActorCause_DecRefCount(ActorCause* self)
 {
     if (_InterlockedDecrement(&self->refCount) == 0 && self != nullptr) {
         ActorCause_dtor(self);

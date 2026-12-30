@@ -52,16 +52,16 @@ void* getVtablehkbGetWorldFromModelModifierInternalState()
 
 // @f4 0x141de4470
 namespace ns_hkbGetWorldFromModelModifierInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbGetWorldFromModelModifierInternalState;
 
-struct Object
+struct hkbGetWorldFromModelModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbGetWorldFromModelModifierInternalState_vftable[];
 
-Object* hkbGetWorldFromModelModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbGetWorldFromModelModifierInternalState* hkbGetWorldFromModelModifierInternalState_ctor_hkFinishLoadedObjectFlag(hkbGetWorldFromModelModifierInternalState* apArg1)
 {
     apArg1->m0 = hkbGetWorldFromModelModifierInternalState_vftable;
     return apArg1;
@@ -70,16 +70,16 @@ Object* hkbGetWorldFromModelModifierInternalState_ctor_hkFinishLoadedObjectFlag(
 
 // @f4 0x141de4480
 namespace ns_hkbGetWorldFromModelModifierInternalState_dtor {
-struct Object;
+struct hkbGetWorldFromModelModifierInternalState;
 
-struct Object
+struct hkbGetWorldFromModelModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbGetWorldFromModelModifierInternalState_dtor(Object* apArg1)
+void* hkbGetWorldFromModelModifierInternalState_dtor(hkbGetWorldFromModelModifierInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

@@ -412,10 +412,10 @@ namespace
 }
 
 
-struct ModelID
+struct ID
 {
     unsigned __int64 uiDataLow;              // 0x00
-    unsigned int uiDataHigh;                 // 0x08
+    unsigned int uiDir;                 // 0x08
 };
 
 struct ModelDataMap
@@ -436,8 +436,8 @@ public:
 
 void TESModel_QueueChildData(BGSModelMaterialSwap* apModel, QueuedFile* apParent, unsigned int auiLevel);
 int TESModelDB_Request(BGSModelMaterialSwap* apModel, ModelHandle* ahCollection, QueuedFile* apParent, BSModelDB::DBTraits::ArgsType* apArgs);
-void BGSStaticCollection_GenerateNIFID(BGSStaticCollection* apCollection, ModelID* apID, bool abCombine);
-ModelEntry* BSResource_REntryCache_Acquire_NiNode_BSModelDB(void* apCache, ModelID* apID, void* apNoOpFunctor);
+void BGSStaticCollection_GenerateNIFID(BGSStaticCollection* apCollection, ID* apID, bool abCombine);
+ModelEntry* BSResource_REntryCache_Acquire_NiNode_BSModelDB(void* apCache, ID* apID, void* apNoOpFunctor);
 void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_bool(TESModelDB::TESQueuedHandles* apCollection, ModelHandle* ahCollection, bool abLoaded, const BSFixedString& arString);
 
 struct QueueFunctor
@@ -469,9 +469,9 @@ void BGSStaticCollection::QueueFiles(IO_TASK_PRIORITY aePriority, QueuedFile* ap
 
     if (!bUsePreCreatedSCOL_uValue_str || TESModelDB_Request(&modelSwap, &hcollection, apParent, &args) == 1)
     {
-        ModelID id;
+        ID id;
         id.uiDataLow = 0;
-        id.uiDataHigh = 0;
+        id.uiDir = 0;
         BGSStaticCollection_GenerateNIFID(this, &id, bCombineStaticCollectionArtOnClone_uValue_str);
         int action = 8;
         ModelEntry* pCachedEntry = BSResource_REntryCache_Acquire_NiNode_BSModelDB(&BSTSingletonSDMBase_pinstanceS_BSModelDB->eCache, &id, (void*)&BSResource_REntryCache_NoOpFunctor_NiNode);

@@ -1050,14 +1050,14 @@ public:
     RouterAllocator* m_allocator;
 };
 
-class TreeElement {
+class CodecRawUint {
 public:
     char m_pad[0x30];
 };
 
 class ElementArray {
 public:
-    TreeElement* m_data;
+    CodecRawUint* m_data;
     int m_size;
     int m_capacityAndFlags;
 
@@ -1069,23 +1069,23 @@ inline void ElementArray::ClearAndDeallocate() {
     if (m_capacityAndFlags >= 0) {
         GlobalAllocator* allocator = reinterpret_cast<GlobalAllocator*>(hkContainerHeapAllocator_s_alloc);
         allocator->Free(m_data,
-            (m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(TreeElement)));
+            (m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(CodecRawUint)));
     }
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }
 
-class Storage {
+class DefaultTree48Storage {
 public:
     ElementArray m_nodes;
     char m_rest[0x18];
 };
 
-void* hkcdDynamicTree_DefaultTree48Storage_scalar_deleting_dtor(Storage* self, unsigned int flags) {
+void* hkcdDynamicTree_DefaultTree48Storage_scalar_deleting_dtor(DefaultTree48Storage* self, unsigned int flags) {
     self->m_nodes.ClearAndDeallocate();
     if (flags & 1) {
         MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->m_allocator->Free(self, static_cast<unsigned int>(sizeof(Storage)));
+        router->m_allocator->Free(self, static_cast<unsigned int>(sizeof(DefaultTree48Storage)));
     }
     return self;
 }

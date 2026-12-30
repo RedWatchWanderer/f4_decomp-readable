@@ -298,22 +298,22 @@ public:
     const char* name;
 };
 
-class ScriptObject
+class Object
 {
 public:
     uint64_t unk00;
-    ObjectTypeInfo* type;
+    ObjectTypeInfo* pType;
 };
 
 struct ScriptObjectPtr
 {
-    ScriptObject* object;
+    Object* object;
 };
 
-class HandlePolicy
+class IObjectHandlePolicy
 {
 public:
-    virtual ~HandlePolicy();
+    virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t typeID, uint64_t handle);
     virtual void Unk02();
     virtual void Unk03();
@@ -329,10 +329,10 @@ public:
     void BSScript_ObjectBindPolicy_BindObject(ScriptObjectPtr& object, uint64_t handle);
 };
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
-    virtual ~VirtualMachine();
+    virtual ~IVirtualMachine();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -401,13 +401,13 @@ struct TypeInfoPtr
 };
 
 // Binds the script object to the handle of the given game object when the handle has the script's type.
-void BSScript_Internal_BindCObject_TESForm_BGSListFormBindings(ScriptObjectPtr& object, const void* gameObject, HandlePolicy* policy, VirtualMachine* vm)
+void BSScript_Internal_BindCObject_TESForm_BGSListFormBindings(ScriptObjectPtr& object, const void* gameObject, IObjectHandlePolicy* policy, IVirtualMachine* vm)
 {
     uint32_t typeID = 0;
     TypeInfoPtr type;
     type.object = 0;
-    if (object.object->type) {
-        type.object = object.object->type;
+    if (object.object->pType) {
+        type.object = object.object->pType;
         _InterlockedIncrement(&type.object->refCount);
     }
     if (vm->GetTypeIDForScriptObject(type.object->name, typeID)) {
@@ -440,17 +440,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -489,17 +489,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };

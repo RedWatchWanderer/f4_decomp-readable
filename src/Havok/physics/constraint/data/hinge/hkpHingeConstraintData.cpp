@@ -243,9 +243,9 @@ bool* hkpHingeConstraintData_isValid(Object* object, bool* result)
 
 // @f4 0x14192ed30
 namespace ns_hkpHingeConstraintData_getConstraintInfo {
-struct Object;
+struct hkpHingeConstraintData;
 
-struct Object
+struct hkpHingeConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -253,7 +253,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpHingeConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpHingeConstraintData_getConstraintInfo(hkpHingeConstraintData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xc0, apArg2);
 }
@@ -295,18 +295,18 @@ void hkpHingeConstraintData::setBreachImpulse(float value)
 
 // @f4 0x14192ed60
 namespace ns_hkpHingeConstraintData_getBreachImpulse {
-struct Object;
+struct hkpHingeConstraintData;
 
-struct Object
+struct hkpHingeConstraintData
 {
     uint8_t pad0[0xd8];
-    float md8; // +0xd8
+    float m_atoms_m_ballSocket_m_breachImpulse; // +0xd8
 };
 
 
-float hkpHingeConstraintData_getBreachImpulse(Object* apArg1)
+float hkpHingeConstraintData_getBreachImpulse(hkpHingeConstraintData* apArg1)
 {
-    return apArg1->md8;
+    return apArg1->m_atoms_m_ballSocket_m_breachImpulse;
 }
 }   // namespace ns_hkpHingeConstraintData_getBreachImpulse
 
@@ -331,15 +331,15 @@ void hkpHingeConstraintData_setBodyToNotify(hkpHingeConstraintData* object, int 
 
 // @f4 0x14192ed90
 namespace ns_hkpHingeConstraintData_getNotifiedBodyIndex {
-struct Object
+struct hkpHingeConstraintData
 {
     uint8_t unk00[0xd3];
-    uint8_t flags;
+    uint8_t m_atoms_m_ballSocket_m_bodiesToNotify;
 };
 
-uint32_t hkpHingeConstraintData_getNotifiedBodyIndex(Object* obj)
+uint32_t hkpHingeConstraintData_getNotifiedBodyIndex(hkpHingeConstraintData* obj)
 {
-    return obj->flags >> 1;
+    return obj->m_atoms_m_ballSocket_m_bodiesToNotify >> 1;
 }
 }   // namespace ns_hkpHingeConstraintData_getNotifiedBodyIndex
 

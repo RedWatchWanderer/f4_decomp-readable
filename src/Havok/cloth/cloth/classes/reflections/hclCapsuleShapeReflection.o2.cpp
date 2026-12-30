@@ -16,7 +16,7 @@ namespace ns_hclCapsuleShape_getClosestPoint4 {
 
 extern "C" const hkVector4f hclShape_s_kEpsilon;
 
-struct hclCapsuleShape_141df8610 : public hkReferencedObject
+struct hclCapsuleShape : public hkReferencedObject
 {
     hkInt32 m_type;
     hkVector4f m_start;
@@ -35,7 +35,7 @@ struct hclCapsuleShape_141df8610 : public hkReferencedObject
         hkVector4f& distancesOut) const;
 };
 
-void hclCapsuleShape_141df8610::getClosestPoint4(
+void hclCapsuleShape::getClosestPoint4(
     const hkVector4f* const vIn,
     const hkVector4f& vInRadius,
     const hkUint16* const indices,
@@ -124,7 +124,7 @@ namespace ns_hclCapsuleShape_getClosestPoint4Virtual {
 
 extern "C" const hkVector4f hclShape_s_kEpsilon;
 
-struct hclCapsuleShape_141df8900 : public hkReferencedObject
+struct hclCapsuleShape : public hkReferencedObject
 {
     hkInt32 m_type;
     hkVector4f m_start;
@@ -143,7 +143,7 @@ struct hclCapsuleShape_141df8900 : public hkReferencedObject
         hkVector4f& distancesOut) const;
 };
 
-void hclCapsuleShape_141df8900::getClosestPoint4Virtual(
+void hclCapsuleShape::getClosestPoint4Virtual(
     const hkVector4f* const vIn,
     const hkVector4f& vInRadius,
     const hkUint16* const indices,

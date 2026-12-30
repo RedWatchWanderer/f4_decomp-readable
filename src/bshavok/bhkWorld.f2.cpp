@@ -110,12 +110,12 @@ public:
     __m128 m_quad;
 };
 
-struct Unknown_Settings {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0C;
-    float unk10;
+struct WindUpdateData {
+    float fWindDirectionX;
+    float fWindDirectionY;
+    float fWindMinSpeed;
+    float fWindMaxSpeed;
+    float fWindFrequency;
 };
 
 struct Unknown_Entry {
@@ -127,35 +127,35 @@ struct Unknown_Entry {
     float unk28;
 };
 
-extern Unknown_Settings bhkWorld_CachedWindValues;
+extern WindUpdateData bhkWorld_CachedWindValues;
 extern uint32_t bhkWorld_uiactionPoolSize;
 extern Unknown_Entry** bhkWorld_WindActionPoolA;
 extern float fHavokWindMultiplier_uValue_str;
 
-class Unknown {
+class bhkWorld {
 public:
-    void bhkWorld_UpdateGlobalWindValues(const Unknown_Settings* settings);
+    void bhkWorld_UpdateGlobalWindValues(const WindUpdateData* settings);
 };
 
 // Applies changed settings to every registered entry and remembers them.
-void Unknown::bhkWorld_UpdateGlobalWindValues(const Unknown_Settings* settings)
+void bhkWorld::bhkWorld_UpdateGlobalWindValues(const WindUpdateData* settings)
 {
-    if (bhkWorld_CachedWindValues.unk00 == settings->unk00 && bhkWorld_CachedWindValues.unk04 == settings->unk04 && bhkWorld_CachedWindValues.unk08 == settings->unk08 &&
-        bhkWorld_CachedWindValues.unk0C == settings->unk0C && bhkWorld_CachedWindValues.unk10 == settings->unk10) {
+    if (bhkWorld_CachedWindValues.fWindDirectionX == settings->fWindDirectionX && bhkWorld_CachedWindValues.fWindDirectionY == settings->fWindDirectionY && bhkWorld_CachedWindValues.fWindMinSpeed == settings->fWindMinSpeed &&
+        bhkWorld_CachedWindValues.fWindMaxSpeed == settings->fWindMaxSpeed && bhkWorld_CachedWindValues.fWindFrequency == settings->fWindFrequency) {
         return;
     }
     for (uint32_t i = 0; i < bhkWorld_uiactionPoolSize; ++i) {
         if (bhkWorld_WindActionPoolA[i]) {
-            bhkWorld_WindActionPoolA[i]->unk10.set(settings->unk00, settings->unk04, 0.0f, 0.0f);
-            bhkWorld_WindActionPoolA[i]->unk20 = fHavokWindMultiplier_uValue_str * settings->unk08;
-            bhkWorld_WindActionPoolA[i]->unk24 = fHavokWindMultiplier_uValue_str * settings->unk0C;
-            bhkWorld_WindActionPoolA[i]->unk28 = settings->unk10;
+            bhkWorld_WindActionPoolA[i]->unk10.set(settings->fWindDirectionX, settings->fWindDirectionY, 0.0f, 0.0f);
+            bhkWorld_WindActionPoolA[i]->unk20 = fHavokWindMultiplier_uValue_str * settings->fWindMinSpeed;
+            bhkWorld_WindActionPoolA[i]->unk24 = fHavokWindMultiplier_uValue_str * settings->fWindMaxSpeed;
+            bhkWorld_WindActionPoolA[i]->unk28 = settings->fWindFrequency;
         }
     }
-    bhkWorld_CachedWindValues.unk00 = settings->unk00;
-    bhkWorld_CachedWindValues.unk04 = settings->unk04;
-    bhkWorld_CachedWindValues.unk08 = settings->unk08;
-    bhkWorld_CachedWindValues.unk0C = settings->unk0C;
-    bhkWorld_CachedWindValues.unk10 = settings->unk10;
+    bhkWorld_CachedWindValues.fWindDirectionX = settings->fWindDirectionX;
+    bhkWorld_CachedWindValues.fWindDirectionY = settings->fWindDirectionY;
+    bhkWorld_CachedWindValues.fWindMinSpeed = settings->fWindMinSpeed;
+    bhkWorld_CachedWindValues.fWindMaxSpeed = settings->fWindMaxSpeed;
+    bhkWorld_CachedWindValues.fWindFrequency = settings->fWindFrequency;
 }
 }   // namespace ns_bhkWorld_UpdateGlobalWindValues

@@ -15,18 +15,18 @@
 
 // @f4 0x141f93370
 namespace ns_hknpBridgeConstraintAtom_ctor {
-struct Object;
+struct hknpBridgeConstraintAtom;
 
-struct Object
+struct hknpBridgeConstraintAtom
 {
-    unsigned short m0;
+    unsigned short m_type;
     uint8_t pad2[0x6];
     unsigned char m8[8];
 };
 
-Object* hknpBridgeConstraintAtom_ctor(Object* apArg1)
+hknpBridgeConstraintAtom* hknpBridgeConstraintAtom_ctor(hknpBridgeConstraintAtom* apArg1)
 {
-    apArg1->m0 = 1;
+    apArg1->m_type = 1;
     apArg1->m8[0] = 0;
     apArg1->m8[1] = 0;
     apArg1->m8[2] = 0;
@@ -41,7 +41,7 @@ Object* hknpBridgeConstraintAtom_ctor(Object* apArg1)
 
 // @f4 0x141f93390
 namespace ns_hknpBridgeConstraintAtom_init {
-struct Target {
+struct hkpConstraintData {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -63,18 +63,18 @@ struct Target {
     virtual void unk90(uint8_t flag, void* out);
 };
 
-struct Holder {
+struct hknpBridgeConstraintAtom {
     uint32_t unk00;
-    uint32_t unk04;
-    Target* target;
+    uint32_t m_numSolverResults;
+    hkpConstraintData* m_constraintData;
 };
 
-void hknpBridgeConstraintAtom_init(Holder* holder, Target* target, uint8_t flag)
+void hknpBridgeConstraintAtom_init(hknpBridgeConstraintAtom* holder, hkpConstraintData* target, uint8_t flag)
 {
-    holder->target = target;
+    holder->m_constraintData = target;
     uint32_t out[2];
     target->unk90(flag, out);
-    holder->unk04 = out[1];
+    holder->m_numSolverResults = out[1];
 }
 }   // namespace ns_hknpBridgeConstraintAtom_init
 
@@ -85,29 +85,29 @@ struct Target;
 
 extern uint64_t hknpMalleableConstraintData_vftable[];
 
-struct ConstraintSub
+struct hknpBridgeConstraintAtom
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_constraintData;
     uint64_t unk10;
 };
 
-struct MalleableConstraint
+struct hknpMalleableConstraintData
 {
     uint64_t* vtable;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    ConstraintSub sub;
+    hknpBridgeConstraintAtom sub;
     uint8_t flag;
     float value;
 };
 
 void hkpWrappedConstraintData_ctor_hkpConstraintData(void* self, void* arg2);
-void hknpBridgeConstraintAtom_ctor(ConstraintSub* sub);
+void hknpBridgeConstraintAtom_ctor(hknpBridgeConstraintAtom* sub);
 void hknpBridgeConstraintAtom_init(Holder*, Target*, uint8_t);
 
-MalleableConstraint* hknpMalleableConstraintData_ctor_hkpConstraintData(MalleableConstraint* self, void* constraintData, bool flag)
+hknpMalleableConstraintData* hknpMalleableConstraintData_ctor_hkpConstraintData(hknpMalleableConstraintData* self, void* constraintData, bool flag)
 {
     bool savedFlag = flag;
     hkpWrappedConstraintData_ctor_hkpConstraintData(self, constraintData);
@@ -122,9 +122,9 @@ MalleableConstraint* hknpMalleableConstraintData_ctor_hkpConstraintData(Malleabl
 
 // @f4 0x141f93490
 namespace ns_hknpMalleableConstraintData_dtor {
-struct Object;
+struct hknpMalleableConstraintData;
 
-struct Object
+struct hknpMalleableConstraintData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -153,7 +153,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hknpMalleableConstraintData_dtor(Object* apArg1)
+void* hknpMalleableConstraintData_dtor(hknpMalleableConstraintData* apArg1)
 {
     apArg1->m0 = hknpMalleableConstraintData_vftable;
     if (apArg1->m18 != 0)
@@ -168,8 +168,8 @@ void* hknpMalleableConstraintData_dtor(Object* apArg1)
 
 // @f4 0x141f93510
 namespace ns_hknpMalleableConstraintData_setStrength {
-struct Record { unsigned int prefix[15]; float value; };
-void hknpMalleableConstraintData_setStrength(Record* record, float value) { record->value = value; }
+struct hknpMalleableConstraintData { unsigned int prefix[15]; float value; };
+void hknpMalleableConstraintData_setStrength(hknpMalleableConstraintData* record, float value) { record->value = value; }
 }   // namespace ns_hknpMalleableConstraintData_setStrength
 
 // @f4 0x141f93520
@@ -209,18 +209,18 @@ int hknpMalleableConstraintData_getType()
 
 // @f4 0x141f93540
 namespace ns_hknpMalleableConstraintData_getConstraintInfo {
-struct Object;
-struct Object2;
-struct Object3;
+struct hknpMalleableConstraintData;
+struct hkpConstraintData;
+struct ConstraintInfo;
 
-struct Object
+struct hknpMalleableConstraintData
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    hkpConstraintData* m18; // +0x18
     unsigned char m20; // +0x20
 };
 
-struct Object2
+struct hkpConstraintData
 {
     virtual void vf0();
     virtual void vf1();
@@ -230,7 +230,7 @@ struct Object2
     virtual void vf5(void*);
 };
 
-struct Object3
+struct ConstraintInfo
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
@@ -238,7 +238,7 @@ struct Object3
 };
 
 
-void* hknpMalleableConstraintData_getConstraintInfo(Object* apArg1, Object3* apArg2)
+void* hknpMalleableConstraintData_getConstraintInfo(hknpMalleableConstraintData* apArg1, ConstraintInfo* apArg2)
 {
     apArg1->m18->vf5(apArg2);
     apArg2->m10 = &apArg1->m20;

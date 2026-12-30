@@ -5,16 +5,16 @@
 #include <xmmintrin.h>
 
 // @f4 0x141e15580
-struct Object
+struct bhkCharacterStateJumping
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 };
 extern void* bhkCharacterStateJumping_vftable[];
 
-Object* bhkCharacterStateJumping_ctor(Object* apThis)
+bhkCharacterStateJumping* bhkCharacterStateJumping_ctor(bhkCharacterStateJumping* apThis)
 {
-	apThis->u8 = 0xffff0001;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = bhkCharacterStateJumping_vftable;
 	return apThis;
 }

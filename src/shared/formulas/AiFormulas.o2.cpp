@@ -225,7 +225,7 @@ float AiFormulas::CalculateDetectionDistanceAttenuation(Actor* apActor, Actor* a
 namespace ns_AiFormulas_GetInDetectionExterior {
 class TESWorldSpace;
 
-struct LoadedData
+struct TESObjectCELL
 {
     uint8_t unk00[0x40];
     uint8_t loaded3D : 1; // 0x40 bit 0
@@ -240,7 +240,7 @@ public:
     bool AiFormulas_GetInDetectionExterior();
 
     uint8_t               unk000[0xb8];
-    LoadedData* loaded; // 0xb8
+    TESObjectCELL* loaded; // 0xb8
 };
 
 struct WorldSpace
@@ -460,36 +460,36 @@ extern float fPickPocketMaxChance_uValue_str;
 extern float fPickPocketPlaceChanceMult_uValue_str;
 extern float real_3f000000;
 
-struct Shared
+struct TBO_InstanceData
 {
     virtual void unk00(uint32_t flags) = 0;
 
-    long refCount;
+    long uiRefCount;
 
     void DecRef()
     {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
+        uint32_t newRefCount = _InterlockedDecrement(&uiRefCount);
         if (newRefCount == 0)
             unk00(1);
     }
 };
 
-struct TrackedRef
+struct BGSObjectInstance
 {
-    void* unk00;
-    Shared* object;
+    void* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
-void BGSObjectInstance_ctor_TESForm(TrackedRef* ref, void* source, bool flag);
-void BGSEntryPoint_HandleEntryPoint(uint32_t code, void* context, TrackedRef* first,
-                   TrackedRef* second, float* result);
+void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* ref, void* source, bool flag);
+void BGSEntryPoint_HandleEntryPoint(uint32_t code, void* context, BGSObjectInstance* first,
+                   BGSObjectInstance* second, float* result);
 
 // src: PC_PDB_2019 0x14065d360
 int AiFormulas_ComputePickpocketSuccess(float first, float second, uint32_t index, float fourth,
                   void* context, void* source1, void* source2, bool flag)
 {
-    TrackedRef ref2;
-    TrackedRef ref1;
+    BGSObjectInstance ref2;
+    BGSObjectInstance ref1;
 
     float value = fPickPocketActorSkillMult_uValue_str * first + fPickPocketActorSkillBase_uValue_str;
     value = value + (fPickPocketTargetSkillMult_uValue_str * second + fPickPocketTargetSkillBase_uValue_str);
@@ -510,8 +510,8 @@ int AiFormulas_ComputePickpocketSuccess(float first, float second, uint32_t inde
     int adjusted = truncated + (value - static_cast<float>(truncated) >= real_3f000000 ? 1 : 0);
     float rounded = static_cast<float>(adjusted);
     int result = static_cast<int>(rounded);
-    if (ref1.object) ref1.object->DecRef();
-    if (ref2.object) ref2.object->DecRef();
+    if (ref1.spInstanceData) ref1.spInstanceData->DecRef();
+    if (ref2.spInstanceData) ref2.spInstanceData->DecRef();
     return result;
 }
 }   // namespace ns_AiFormulas_ComputePickpocketSuccess
@@ -775,7 +775,7 @@ public:
     char pad08[0x50];
 };
 
-class LocalActor : public ActorBase, public ActorValueOwner
+class Actor : public ActorBase, public ActorValueOwner
 {
 };
 
@@ -784,9 +784,9 @@ LocalActorValue& BSTSingletonImplicit_ActorValue_QInstance();
 // ActorValueInfo::ClampActorValue
 float ActorValueInfo_ClampActorValue(const LocalActorValueInfo* apInfo, float afValue);
 // Actor::GetLevel
-uint16_t Actor_GetLevel(const LocalActor* apActor);
+uint16_t Actor_GetLevel(const Actor* apActor);
 
-extern LocalActor* TESObjectREFR_pPlayerRefr;  // player
+extern Actor* TESObjectREFR_pPlayerRefr;  // player
 extern float fHealthEnduranceMult_uValue_str;             // health gained per endurance point per level
 extern float fAVDHealthStartEndMult_uValue_str;             // health gained per endurance point
 extern float fHealthEnduranceOffset_uValue_str;             // health gained per level
@@ -794,7 +794,7 @@ extern float fHealthEnduranceOffset_uValue_str;             // health gained per
 float AiFormulas_AVDeriveHealth(const ActorValueOwner* apOwner, const LocalActorValueInfo& arInfo)
 {
     float fHealth = 0.0f;
-    const LocalActor* pActor = static_cast<const LocalActor*>(apOwner);
+    const Actor* pActor = static_cast<const Actor*>(apOwner);
     if (pActor && pActor == TESObjectREFR_pPlayerRefr)
     {
         const LocalActorValueInfo* pAV = BSTSingletonImplicit_ActorValue_QInstance().pEndurance;

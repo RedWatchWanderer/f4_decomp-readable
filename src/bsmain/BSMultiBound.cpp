@@ -140,10 +140,10 @@ extern "C" bool BSMultiBound_RegisterStreamables(void* self, void* arg)
 
 // @f4 0x141caa750
 namespace ns_BSMultiBound_SaveBinary {
-class Arg1;
-struct Object;
+class NiStream;
+struct BSMultiBound;
 
-class Arg1
+class NiStream
 {
 
 public:
@@ -161,25 +161,25 @@ public:
 	virtual void V11(unsigned __int64);
 };
 
-struct Object
+struct BSMultiBound
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
+	unsigned __int64 spShape;
 };
 
 void NiObject_SaveBinary();
 
-void BSMultiBound_SaveBinary(Object* apThis, Arg1* apArg1)
+void BSMultiBound_SaveBinary(BSMultiBound* apThis, NiStream* apArg1)
 {
 	NiObject_SaveBinary();
-	apArg1->V11(apThis->u18);
+	apArg1->V11(apThis->spShape);
 }
 }   // namespace ns_BSMultiBound_SaveBinary
 
 // @f4 0x141caa790
 namespace ns_BSMultiBound_IsEqual {
 struct Arg1;
-struct Object;
+struct BSMultiBound;
 
 struct Arg1
 {
@@ -189,23 +189,23 @@ struct Arg1
 	unsigned __int64 u18;
 };
 
-struct Object
+struct BSMultiBound
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int uiBoundFrameCount;
 	char pad14[0x4];
-	unsigned __int64 u18;
+	unsigned __int64 spShape;
 };
 
 void NiObject_IsEqual();
 
-unsigned char BSMultiBound_IsEqual(Object* apThis, Arg1* apArg1)
+unsigned char BSMultiBound_IsEqual(BSMultiBound* apThis, Arg1* apArg1)
 {
 	NiObject_IsEqual();
-	if (apThis->u18 == apArg1->u18)
+	if (apThis->spShape == apArg1->u18)
 	{
 	unsigned int u102 = apArg1->u10;
-	if (apThis->u10 == u102)
+	if (apThis->uiBoundFrameCount == u102)
 	{
 	return 1;
 	}
@@ -221,7 +221,7 @@ extern void* BSMultiBound_vftable[]; // ??_7BSMultiBound@@6B@
 void NiObject_ctor(void* object); // base constructor
 
 // A reference-counted object (count at 8; slot 1 destroys it).
-struct RefCounted
+struct BSMultiBoundShape
 {
     virtual void unk00();
     virtual void DeleteThis(); // slot 1
@@ -234,7 +234,7 @@ struct Pointer
 {
     void Reset()
     {
-        RefCounted* old = ptr;
+        BSMultiBoundShape* old = ptr;
         if (old)
         {
             ptr = NULL;
@@ -245,7 +245,7 @@ struct Pointer
         }
     }
 
-    RefCounted* volatile ptr;
+    BSMultiBoundShape* volatile ptr;
 };
 
 // src: RTTI
@@ -320,7 +320,7 @@ uint64_t BSMultiBound_dtor(uint64_t self)
 
 // @f4 0x141caa930
 namespace ns_BSMultiBound_GetPointWithin {
-class Target {
+class BSMultiBoundShape {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -372,15 +372,15 @@ public:
     virtual bool Slot47();
 };
 
-struct Object {
+struct BSMultiBound {
     char unk00[0x18];
-    Target* target;  // 18
+    BSMultiBoundShape* spShape;  // 18
 };
 
 // src: reasoned; slot 47 of the target, or false without one. Name unknown.
-bool BSMultiBound_GetPointWithin(const Object* object)
+bool BSMultiBound_GetPointWithin(const BSMultiBound* object)
 {
-    Target* target = object->target;
+    BSMultiBoundShape* target = object->spShape;
     if (target) {
         return target->Slot47();
     }
@@ -477,16 +477,16 @@ const NiRTTI* BSMultiBound::GetRTTI() const
 
 // @f4 0x141caaa10
 namespace ns_BSMultiBound_QBoundFrameCount {
-struct Object
+struct BSMultiBound
 {
     uint8_t unk00[0x10];
-    uint32_t value; // 0x10
+    uint32_t uiBoundFrameCount; // 0x10
 };
 
 // Returns the 32-bit field at offset 0x10.
-uint32_t BSMultiBound_QBoundFrameCount(const Object* object)
+uint32_t BSMultiBound_QBoundFrameCount(const BSMultiBound* object)
 {
-    return object->value;
+    return object->uiBoundFrameCount;
 }
 }   // namespace ns_BSMultiBound_QBoundFrameCount
 

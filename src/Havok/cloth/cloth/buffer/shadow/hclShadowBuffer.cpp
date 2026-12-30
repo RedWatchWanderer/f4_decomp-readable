@@ -35,17 +35,17 @@ public:
     char pad5c[4];
 };
 
-struct hclShadowChannel {
-    void* m_data;
+struct hclVectorBuffer {
+    void* m_bufferStart;
     uint32_t m_numElements;
     uint8_t m_stride;
     uint8_t pad0d[3];
-    uint32_t m_slot;
+    uint32_t m_flags;
     uint32_t pad14;
 };
 
-struct hclShadowTriangles {
-    uint16_t* m_data;
+struct hclTriangleBuffer {
+    uint16_t* m_bufferStart;
     uint32_t m_numElements;
     volatile uint8_t m_stride;
     volatile uint8_t m_format;
@@ -64,10 +64,10 @@ public:
     uint8_t pad1d[3];
     uint32_t m_positionsSlot;
     uint32_t pad24;
-    hclShadowTriangles m_triangles;
-    hclShadowChannel m_normals;
-    hclShadowChannel m_tangents;
-    hclShadowChannel m_biTangents;
+    hclTriangleBuffer m_triangles;
+    hclVectorBuffer m_normals;
+    hclVectorBuffer m_tangents;
+    hclVectorBuffer m_biTangents;
     char pad80[0x90];
 };
 
@@ -104,44 +104,44 @@ hclShadowBuffer::hclShadowBuffer(const hclShadowBufferDefinition* bufferDefiniti
     }
 
     if (bufferDefinition->m_shadowNormals) {
-        m_normals.m_data = 0;
+        m_normals.m_bufferStart = 0;
         m_normals.m_numElements = numVertices;
         m_normals.m_stride = 16;
-        m_normals.m_slot = 1;
+        m_normals.m_flags = 1;
     } else {
-        m_normals.m_data = 0;
+        m_normals.m_bufferStart = 0;
         m_normals.m_numElements = 0;
     }
 
     if (bufferDefinition->m_shadowTangents) {
-        m_tangents.m_data = 0;
+        m_tangents.m_bufferStart = 0;
         m_tangents.m_numElements = numVertices;
         m_tangents.m_stride = 16;
-        m_tangents.m_slot = 1;
+        m_tangents.m_flags = 1;
     } else {
-        m_tangents.m_data = 0;
+        m_tangents.m_bufferStart = 0;
         m_tangents.m_numElements = 0;
     }
 
     if (bufferDefinition->m_shadowBiTangents) {
-        m_biTangents.m_data = 0;
+        m_biTangents.m_bufferStart = 0;
         m_biTangents.m_numElements = numVertices;
         m_biTangents.m_stride = 16;
-        m_biTangents.m_slot = 1;
+        m_biTangents.m_flags = 1;
     } else {
-        m_biTangents.m_data = 0;
+        m_biTangents.m_bufferStart = 0;
         m_biTangents.m_numElements = 0;
     }
 
     if (bufferDefinition->m_numTriangles > 0) {
         uint16_t* triangleIndices = bufferDefinition->m_triangleIndices;
         m_triangles.m_stride = 6;
-        m_triangles.m_data = triangleIndices;
+        m_triangles.m_bufferStart = triangleIndices;
         m_triangles.m_numElements = bufferDefinition->m_numTriangles;
         m_triangles.m_format = 1;
     } else {
         m_triangles.m_numElements = 0;
-        m_triangles.m_data = 0;
+        m_triangles.m_bufferStart = 0;
     }
 }
 }   // namespace ns_hclShadowBuffer_ctor

@@ -107,13 +107,13 @@ namespace ns_ExtraDataList_SetCreatureAwakeSound {
 struct ExtraDataList;
 
 // Sound settings a creature plays when it wakes up.
-struct AwakeSound
+struct BGSAwakeSoundData
 {
-    int32_t soundFormID;
+    int32_t hSound_iSoundID;
     uint32_t unk04;
-    uint32_t unk08;
-    float volume;
-    uint32_t flags;
+    uint32_t uiSoundFormID;
+    float fVolume;
+    uint32_t eState;
 };
 
 // Common header of every extra-data record.
@@ -130,10 +130,10 @@ struct BSExtraData
 // Extra-data record of type 0x79 holding the creature's awake sound.
 struct ExtraCreatureAwakeSound : BSExtraData
 {
-    ExtraCreatureAwakeSound(const AwakeSound& value) : BSExtraData(0x79), sound(value) {}
+    ExtraCreatureAwakeSound(const BGSAwakeSoundData& value) : BSExtraData(0x79), sound(value) {}
     virtual ~ExtraCreatureAwakeSound();
 
-    AwakeSound sound;
+    BGSAwakeSoundData sound;
 };
 
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
@@ -171,11 +171,11 @@ struct AllocationContextScope
 
 // Stores the awake sound in the list's type-0x79 record, creating the record when missing; a missing or default
 // sound removes it.
-void ExtraDataList_SetCreatureAwakeSound(ExtraDataList* list, const AwakeSound* sound)
+void ExtraDataList_SetCreatureAwakeSound(ExtraDataList* list, const BGSAwakeSoundData* sound)
 {
     AllocationContextScope scope;
     scope.Enter(0x5e);
-    if (sound && (sound->soundFormID != -1 || real_3f800000 != sound->volume || sound->flags != 0))
+    if (sound && (sound->hSound_iSoundID != -1 || real_3f800000 != sound->fVolume || sound->eState != 0))
     {
         ExtraCreatureAwakeSound* extra = ExtraDataList_GetExtraData(list, 0x79);
         if (extra)
@@ -927,7 +927,7 @@ extern float NiPoint3_ZERO_z;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct Vec3
+struct NiPoint3
 {
     float x, y, z;
 };
@@ -948,15 +948,15 @@ public:
     float x, y, z;
 };
 
-class Owner
+class ExtraDataList
 {
 public:
     Node_ExtraWaterCurrentZoneData_ctor* ExtraDataList_GetExtraData(uint8_t type);
     void ExtraDataList_AddExtra(Node_ExtraWaterCurrentZoneData_ctor* node);
-    void ExtraDataList_SetWaterCurrentZoneLinearVelocity(const Vec3* v);
+    void ExtraDataList_SetWaterCurrentZoneLinearVelocity(const NiPoint3* v);
 };
 
-void Owner::ExtraDataList_SetWaterCurrentZoneLinearVelocity(const Vec3* v)
+void ExtraDataList::ExtraDataList_SetWaterCurrentZoneLinearVelocity(const NiPoint3* v)
 {
     Node_ExtraWaterCurrentZoneData_ctor* node = ExtraDataList_GetExtraData(0xab);
     if (!node)
@@ -1241,17 +1241,17 @@ bool NiPoint3_operator_ne(const Vec3Cmp* a, const Vec3Cmp* b)
 
 // @f4 0x1400b32e0
 namespace ns_BGSAwakeSoundData_IsDefault {
-struct Record32e0 {
-    int32_t tag;
+struct BGSAwakeSoundData {
+    int32_t hSound_iSoundID;
     uint32_t unk004;
-    uint32_t unk008;
-    float value;
-    int32_t zero;
+    uint32_t uiSoundFormID;
+    float fVolume;
+    int32_t eState;
 };
 
 extern float real_3f800000;
 
-bool BGSAwakeSoundData_IsDefault(Record32e0* s) { return s->tag == -1 && real_3f800000 == s->value && s->zero == 0; }
+bool BGSAwakeSoundData_IsDefault(BGSAwakeSoundData* s) { return s->hSound_iSoundID == -1 && real_3f800000 == s->fVolume && s->eState == 0; }
 }   // namespace ns_BGSAwakeSoundData_IsDefault
 
 // @f4 0x1400b3300
@@ -1279,7 +1279,7 @@ bool ExtraLightData_IsDefault(ExtraLightData* p)
 
 // @f4 0x1400b3360
 namespace ns_ExtraLightDataStruct_IsDefault {
-struct FloatParameters
+struct ExtraLightDataStruct
 {
     float values[6];
 };
@@ -1291,7 +1291,7 @@ extern float ExtraLightDataStruct_fDefaultShadowDepthBias;
 extern float ExtraLightDataStruct_fDefaultSpotNearClip;
 extern float ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
 
-bool ExtraLightDataStruct_IsDefault(const FloatParameters& parameters)
+bool ExtraLightDataStruct_IsDefault(const ExtraLightDataStruct& parameters)
 {
     return ExtraLightDataStruct_fDefaultFOV == parameters.values[0] &&
            ExtraLightDataStruct_fDefaultFade == parameters.values[1] &&

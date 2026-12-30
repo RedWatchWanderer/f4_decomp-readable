@@ -133,7 +133,7 @@ void NiTCBRotKey_LoadBinary(const SaveRecord* record, SaveWriter* writer)
 
 // @f4 0x141c542f0
 namespace ns_NiTCBRotKey_SaveToStream {
-class Stream {
+class NiBinaryStream {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -143,12 +143,12 @@ public:
     virtual void Unk05();
     virtual uint64_t Read(void* destination, uint32_t size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Loader {
+struct NiStream {
     uint8_t unk00[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 struct Record {
@@ -159,20 +159,20 @@ struct Record {
     uint8_t unk20[0x20];
 };
 
-void NiRotKey_SaveBinary(Loader* loader, Record* record);
+void NiRotKey_SaveBinary(NiStream* loader, Record* record);
 
-void NiTCBRotKey_SaveToStream(Loader* loader, Record* records, uint32_t count)
+void NiTCBRotKey_SaveToStream(NiStream* loader, Record* records, uint32_t count)
 {
     for (uint32_t i = 0; i < count; i++)
     {
         Record* record = &records[i];
         NiRotKey_SaveBinary(loader, record);
-        Stream* stream = loader->stream;
-        stream->position += stream->Read(&record->first, 4);
-        stream = loader->stream;
-        stream->position += stream->Read(&record->second, 4);
-        stream = loader->stream;
-        stream->position += stream->Read(&record->third, 4);
+        NiBinaryStream* stream = loader->m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->Read(&record->first, 4);
+        stream = loader->m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->Read(&record->second, 4);
+        stream = loader->m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->Read(&record->third, 4);
     }
 }
 }   // namespace ns_NiTCBRotKey_SaveToStream

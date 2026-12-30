@@ -11,34 +11,34 @@
 
 // @f4 0x141b677a0
 namespace ns_BSListenSocket_ctor {
-struct Object;
+struct BSListenSocket;
 
-struct Object
+struct BSListenSocket
 {
 	void** pVtable;
 	char pad08[0x8];
 	Member10_Object k10;
-	unsigned short u18;
+	unsigned short Port;
 	char pad1a[0x2];
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
+	unsigned int AcceptTimeoutMs;
+	unsigned int SendTimeoutMs;
+	unsigned int ReceiveTimeoutMs;
 };
 
 extern void* BSListenSocket_vftable[];
 void BSSocket_ctor();
 void BSFixedString_ctor(void*);
-void BSListenSocket_Initialize(Object*);
+void BSListenSocket_Initialize(BSListenSocket*);
 
-Object* BSListenSocket_ctor(Object* apThis, unsigned short auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4)
+BSListenSocket* BSListenSocket_ctor(BSListenSocket* apThis, unsigned short auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4)
 {
 	BSSocket_ctor();
 	apThis->pVtable = BSListenSocket_vftable;
 	BSFixedString_ctor(&apThis->k10);
-	apThis->u18 = (unsigned short)((unsigned short)auiArg1);
-	apThis->u1c = (unsigned int)auiArg2;
-	apThis->u20 = (unsigned int)auiArg3;
-	apThis->u24 = (unsigned int)auiArg4;
+	apThis->Port = (unsigned short)((unsigned short)auiArg1);
+	apThis->AcceptTimeoutMs = (unsigned int)auiArg2;
+	apThis->SendTimeoutMs = (unsigned int)auiArg3;
+	apThis->ReceiveTimeoutMs = (unsigned int)auiArg4;
 	BSListenSocket_Initialize(apThis);
 	return apThis;
 }
@@ -143,22 +143,22 @@ BSSocketError BSListenSocket::Accept(unsigned __int64& arSocket) const
 
 // @f4 0x141b679a0
 namespace ns_BSListenSocket_Initialize {
-struct Object;
+struct BSListenSocket;
 
-struct Object
+struct BSListenSocket
 {
     uint8_t pad0[0x8];
     void* __restrict m8;
     uint8_t pad10[0x10];
-    int m20;
-    int m24;
+    int SendTimeoutMs;
+    int ReceiveTimeoutMs;
 };
 
 extern "C" __declspec(dllimport) void* __stdcall socket(int, int, int);
 extern "C" __declspec(dllimport) void* __stdcall setsockopt(void*, int, int, void*, int);
 extern "C" __declspec(dllimport) void* __stdcall listen(void*, int) throw();
-void BSListenSocket_Bind(Object*) throw();
-void BSListenSocket_Initialize(Object* apArg1)
+void BSListenSocket_Bind(BSListenSocket*) throw();
+void BSListenSocket_Initialize(BSListenSocket* apArg1)
 {
     void* result = socket(1 + 1, 1, 5 + 1);
     {
@@ -166,10 +166,10 @@ void BSListenSocket_Initialize(Object* apArg1)
       apArg1->m8 = result;
       setsockopt(result, 0xffff, 4, &value, 4);
       {
-        value = (&apArg1->m24)[0];
+        value = (&apArg1->ReceiveTimeoutMs)[0];
         setsockopt((apArg1->m8), 0xffff, 0x1006, &value, 4);
       }
-      value = apArg1->m20;
+      value = apArg1->SendTimeoutMs;
       setsockopt(apArg1->m8, 0xffff, 0x1005, &value, 4);
     }
     BSListenSocket_Bind(apArg1);
@@ -182,17 +182,17 @@ namespace ns_BSListenSocket_Create {
 extern "C" __declspec(dllimport) uint64_t __stdcall socket(int af, int type, int protocol);
 
 // Reasoned: creates the TCP socket (0x08).
-struct BSListenSocket_Create_Connection
+struct BSListenSocket
 {
     void BSListenSocket_Create();
 
     uint64_t unk00;
-    uint64_t sock; // 0x08
+    uint64_t Socket; // 0x08
 };
 
-void BSListenSocket_Create_Connection::BSListenSocket_Create()
+void BSListenSocket::BSListenSocket_Create()
 {
-    sock = socket(2, 1, 6);
+    Socket = socket(2, 1, 6);
 }
 }   // namespace ns_BSListenSocket_Create
 
@@ -200,23 +200,23 @@ void BSListenSocket_Create_Connection::BSListenSocket_Create()
 namespace ns_BSListenSocket_SetOptions {
 extern "C" __declspec(dllimport) int __stdcall setsockopt(uintptr_t s, int level, int optname, const char* optval, int optlen);
 
-struct Cls {
+struct BSListenSocket {
     uint8_t unk00[8];
     uintptr_t sock;
     uint8_t unk10[0x10];
-    int unk20;
-    int unk24;
+    int SendTimeoutMs;
+    int ReceiveTimeoutMs;
 };
 
-extern "C" void BSListenSocket_SetOptions(Cls* self)
+extern "C" void BSListenSocket_SetOptions(BSListenSocket* self)
 {
     int optval = 1;
     int optlen = 4;
     setsockopt(self->sock, 0xffff, 4, reinterpret_cast<const char*>(&optval), optlen);
-    optval = self->unk24;
+    optval = self->ReceiveTimeoutMs;
     optlen = 4;
     setsockopt(self->sock, 0xffff, 0x1006, reinterpret_cast<const char*>(&optval), optlen);
-    optval = self->unk20;
+    optval = self->SendTimeoutMs;
     optlen = 4;
     setsockopt(self->sock, 0xffff, 0x1005, reinterpret_cast<const char*>(&optval), optlen);
 }
@@ -245,17 +245,17 @@ extern "C" __declspec(dllimport) int __stdcall GetAddrInfoW(const wchar_t* nodeN
 extern "C" __declspec(dllimport) void __stdcall FreeAddrInfoW(AddrInfoW* addrInfo);
 extern "C" __declspec(dllimport) int __stdcall bind(uint64_t s, const void* name, int nameLength);
 
-struct ListenSocket
+struct BSListenSocket
 {
     void* vtbl;
     uint64_t socket;
-    void* name;
-    uint16_t port;
+    void* Name;
+    uint16_t Port;
 
     void BSListenSocket_Bind();
 };
 
-void ListenSocket::BSListenSocket_Bind()
+void BSListenSocket::BSListenSocket_Bind()
 {
     wchar_t service[10];
     AddrInfoW hints;
@@ -264,7 +264,7 @@ void ListenSocket::BSListenSocket_Bind()
     hints.ai_socktype = 1;   // SOCK_STREAM
     hints.ai_protocol = 6;   // IPPROTO_TCP
     hints.ai_flags = 1;      // AI_PASSIVE
-    _itow_s(port, service, 10, 10);
+    _itow_s(Port, service, 10, 10);
     AddrInfoW* result;
     GetAddrInfoW(0, service, &hints, &result);
     bind(socket, result->ai_addr, (int)result->ai_addrlen);

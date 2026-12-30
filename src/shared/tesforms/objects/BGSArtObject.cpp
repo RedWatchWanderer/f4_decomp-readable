@@ -77,7 +77,7 @@ uint64_t BGSArtObject_ctor(uint64_t self)
 
 // @f4 0x1402e5340
 namespace ns_BGSArtObject_dtor {
-struct Object
+struct BGSArtObject
 {
 	void** pVtable;
 	char pad08[0x60];
@@ -90,12 +90,12 @@ extern void* BGSArtObject_vftable_TESBoundObject[];
 extern void* BGSArtObject_vftable_BaseFormComponent[];
 extern void* BGSArtObject_vftable_IKeywordFormBase[];
 extern void* BGSArtObject_vftable_BGSModelMaterialSwap[];
-void TESForm_ClearData(Object* apThis);
+void TESForm_ClearData(BGSArtObject* apThis);
 void BGSModelMaterialSwap_dtor(void* apThis);
 void BGSKeywordForm_dtor(void* apThis);
-void TESBoundObject_dtor(Object* apThis);
+void TESBoundObject_dtor(BGSArtObject* apThis);
 
-void BGSArtObject_dtor(Object* apThis)
+void BGSArtObject_dtor(BGSArtObject* apThis)
 {
 	apThis->pVtable = BGSArtObject_vftable_TESBoundObject;
 	apThis->pVtable68 = BGSArtObject_vftable_BaseFormComponent;
@@ -111,19 +111,19 @@ void BGSArtObject_dtor(Object* apThis)
 // @f4 0x1402e57d0
 namespace ns_BGSArtObjectCloneTask_PollAvailableState {
 // src: reasoned name
-struct Object {
+struct BGSArtObjectCloneTask {
     char unknown000[0x34];
-    uint32_t state;
+    uint32_t eState;
     char unknown038[0x88];
-    void* owner;
+    void* spClone;
 
     bool BGSArtObjectCloneTask_PollAvailableState() const;
 };
 
 // True when the object has an owner and is in state 5.
-bool Object::BGSArtObjectCloneTask_PollAvailableState() const
+bool BGSArtObjectCloneTask::BGSArtObjectCloneTask_PollAvailableState() const
 {
-    return owner && state == 5;
+    return spClone && eState == 5;
 }
 }   // namespace ns_BGSArtObjectCloneTask_PollAvailableState
 
@@ -131,7 +131,7 @@ bool Object::BGSArtObjectCloneTask_PollAvailableState() const
 namespace ns_BGSArtObjectCloneTask_Create {
 // The clone task created here is a reference-counted engine object whose first virtual
 // slot disposes of it when the last reference goes away.
-struct CloneTask {
+struct BGSArtObjectCloneTask {
     virtual void dispose(int) = 0;
 
     unsigned char reserved[0x28];
@@ -139,7 +139,7 @@ struct CloneTask {
 };
 
 struct CloneTaskSlot {
-    CloneTask* task;
+    BGSArtObjectCloneTask* task;
 };
 
 extern "C" {
@@ -162,11 +162,11 @@ void* BGSArtObjectCloneTask_Create(CloneTaskSlot* slot, void* source)
     if (created)
         created = BGSArtObjectCloneTask_ctor(created, source);
 
-    CloneTask* previous = slot->task;
+    BGSArtObjectCloneTask* previous = slot->task;
     if (previous != created) {
         if (created)
-            _InterlockedIncrement(&reinterpret_cast<CloneTask*>(created)->refCount);
-        slot->task = static_cast<CloneTask*>(created);
+            _InterlockedIncrement(&reinterpret_cast<BGSArtObjectCloneTask*>(created)->refCount);
+        slot->task = static_cast<BGSArtObjectCloneTask*>(created);
         if (previous) {
             long remaining = _InterlockedDecrement(&previous->refCount);
             if (remaining == 0)
@@ -194,7 +194,7 @@ struct ModelDB {
 };
 
 
-struct ModelArgs {
+struct ArgsType {
     uint64_t unknown000;
     uint8_t flags;
 };
@@ -203,32 +203,32 @@ struct ModelHandle {
     EntryBase* entry;
 };
 
-struct ArtObject {
+struct BGSArtObject {
     char unknown000[0x88];
     char model[1];
 };
 
-struct CloneTask;
+struct BGSArtObjectCloneTask;
 
 extern "C" BSFixedString* BSFixedString_ctor(BSFixedString* s);
 extern "C" void BSFixedString_dtor(BSFixedString* s);
 extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-extern "C" int TESModelDB_Request(void* model, ModelHandle* handle, CloneTask* file, const ModelArgs* args);
-extern "C" void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(CloneTask* task, ModelHandle* handle, bool pending, BSFixedString* name);
+extern "C" int TESModelDB_Request(void* model, ModelHandle* handle, BGSArtObjectCloneTask* file, const ArgsType* args);
+extern "C" void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(BGSArtObjectCloneTask* task, ModelHandle* handle, bool pending, BSFixedString* name);
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase* entry);
 
-struct CloneTask {
+struct BGSArtObjectCloneTask {
     char unknown000[0xb8];
-    ArtObject* pArtObject;
+    BGSArtObject* pArtObject;
     void BGSArtObjectCloneTask_DoRequestHandles();
 };
 
-void CloneTask::BGSArtObjectCloneTask_DoRequestHandles()
+void BGSArtObjectCloneTask::BGSArtObjectCloneTask_DoRequestHandles()
 {
     ModelHandle handle;
-    ModelArgs args;
+    ArgsType args;
     handle.entry = 0;
-    ArtObject* art = pArtObject;
+    BGSArtObject* art = pArtObject;
     void* model = art ? art->model : 0;
     args.unknown000 = 0;
     args.flags = (args.flags & 0xfd) | 0x3d;

@@ -3,26 +3,26 @@
 #include "MemoryManager.h"
 
 // @f4 0x141bff460
-struct Point
+struct NiPoint3
 {
     float x, y, z;
 
-    Point() {}
-    Point(float x, float y, float z) : x(x), y(y), z(z) {}
-    Point operator-(const Point& o) const { return Point(x - o.x, y - o.y, z - o.z); }
-    Point operator*(float s) const { return Point(x * s, y * s, z * s); }
-    float Dot(const Point& o) const { return x * o.x + y * o.y + z * o.z; }
+    NiPoint3() {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
+    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
 };
 
 struct Segment
 {
-    Point start;      // 0x00
-    Point dir;        // 0x0c
+    NiPoint3 start;      // 0x00
+    NiPoint3 dir;        // 0x0c
 };
 
-float NiSqrDistance_Compute_NiPoint3_NiSegment(const Point* p, const Segment* s, float* t)
+float NiSqrDistance_Compute_NiPoint3_NiSegment(const NiPoint3* p, const Segment* s, float* t)
 {
-    Point d = *p - s->start;
+    NiPoint3 d = *p - s->start;
     float dot = d.Dot(s->dir);
     *t = dot;
     if (!(dot > 0.0f))

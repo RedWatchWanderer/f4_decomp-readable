@@ -150,9 +150,9 @@ void MovementTweenerAnimationUtils_GetAnimationMovementData_uint(unsigned __int6
 namespace ns_GetSplitAnimationTweenerData {
 struct UnkValueReader;
 // A value name: one pointer-sized handle.
-struct UnkValueKey
+struct BSFixedString
 {
-    const char* name;                  // 00
+    const char* pData;                  // 00
 };
 struct UnkScaledValue;
 
@@ -160,20 +160,20 @@ struct UnkScaledValue;
 struct UnkScaleSource
 {
     uint64_t unk00;                    // 00
-    UnkValueKey key;         // 08
+    BSFixedString key;         // 08
 };
 
-extern UnkValueKey FixedStrings_strTweenStartEvent;
-extern UnkValueKey FixedStrings_strTweenEndEvent;
-extern UnkValueKey FixedStrings_strTweenRotateStartEvent;
-extern UnkValueKey FixedStrings_strTweenRotateEndEvent;
-extern UnkValueKey FixedStrings_strSyncFootLeftEvent;
-extern UnkValueKey FixedStrings_strSyncFootRightEvent;
-extern UnkValueKey FixedStrings_strSecondSyncFootLeftEvent;
-extern UnkValueKey FixedStrings_strSecondSyncFootRightEvent;
+extern BSFixedString FixedStrings_strTweenStartEvent;
+extern BSFixedString FixedStrings_strTweenEndEvent;
+extern BSFixedString FixedStrings_strTweenRotateStartEvent;
+extern BSFixedString FixedStrings_strTweenRotateEndEvent;
+extern BSFixedString FixedStrings_strSyncFootLeftEvent;
+extern BSFixedString FixedStrings_strSyncFootRightEvent;
+extern BSFixedString FixedStrings_strSecondSyncFootLeftEvent;
+extern BSFixedString FixedStrings_strSecondSyncFootRightEvent;
 extern const float fTweenerAnimDurationOffsetS_uValue_str;
 
-bool AnimationSystemUtils_GetEventTimeFromClipData(UnkValueReader* reader, UnkValueKey* key, void* value, int32_t flags);
+bool AnimationSystemUtils_GetEventTimeFromClipData(UnkValueReader* reader, BSFixedString* key, void* value, int32_t flags);
 UnkScaleSource* AnimationSystemUtils_QAllowRotationEvent();
 void AnimationSystemUtils_GetTranslationFromClipData(UnkValueReader* reader, float scale, UnkScaledValue* value);
 void AnimationSystemUtils_GetVelocityFromClipData(UnkValueReader* reader, float scale, UnkScaledValue* value);

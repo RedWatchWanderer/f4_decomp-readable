@@ -80,43 +80,43 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50
 
 // @f4 0x14072a770
 namespace ns_ConditionCheckParams_ctor_TESForm {
-struct SceneRecord {
-    void* unk00;
-    void* unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+struct ConditionCheckParams {
+    void* pActionRef;
+    void* pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint32_t unk60;
-    uint8_t unk64;
+    uint32_t uiExtraFormCount;
+    uint8_t bOutDispFailure;
 };
 
-SceneRecord* ConditionCheckParams_InitFromForm(SceneRecord* record, void* arg);
+ConditionCheckParams* ConditionCheckParams_InitFromForm(ConditionCheckParams* record, void* arg);
 
-SceneRecord* ConditionCheckParams_ctor_TESForm(SceneRecord* record, void* first, void* second, void* arg)
+ConditionCheckParams* ConditionCheckParams_ctor_TESForm(ConditionCheckParams* record, void* first, void* second, void* arg)
 {
-    SceneRecord* self = record;
-    self->unk00 = first;
-    self->unk08 = second;
-    uint64_t* slot = &self->unk10;
+    ConditionCheckParams* self = record;
+    self->pActionRef = first;
+    self->pTargetRef = second;
+    uint64_t* slot = &self->pScopeQuest;
     slot[0] = 0;
     slot[1] = 0;
     slot[2] = 0;
     slot[3] = 0;
     slot[4] = 0;
-    self->unk64 = 0;
+    self->bOutDispFailure = 0;
     slot[5] = 0;
     slot[6] = 0;
     slot[7] = 0;
     slot[8] = 0;
     slot[9] = 0;
-    self->unk60 = 0;
+    self->uiExtraFormCount = 0;
     ConditionCheckParams_InitFromForm(self, arg);
     return self;
 }
@@ -310,17 +310,17 @@ struct BGSScene : TESForm
     TESQuest* parentQuest;
 };
 
-struct UnkQuestContext
+struct ConditionCheckParams
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    TESQuest* quest;
-    uint64_t questValue;
-    uint64_t unk20;
-    uint64_t* customData;
+    uint64_t pActionRef;
+    uint64_t pTargetRef;
+    TESQuest* pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t* pRunningPackageData;
 };
 
-void ConditionCheckParams_InitFromForm(UnkQuestContext* self, TESForm* form)
+void ConditionCheckParams_InitFromForm(ConditionCheckParams* self, TESForm* form)
 {
     if (!form)
         return;
@@ -328,26 +328,26 @@ void ConditionCheckParams_InitFromForm(UnkQuestContext* self, TESForm* form)
     switch (form->formType)
     {
     case 0x4F:
-        self->quest = static_cast<TESTopicInfo*>(form)->parentTopic->ownerQuest;
+        self->pScopeQuest = static_cast<TESTopicInfo*>(form)->parentTopic->ownerQuest;
         break;
     case 0x50:
-        self->quest = static_cast<TESQuest*>(form);
+        self->pScopeQuest = static_cast<TESQuest*>(form);
         break;
     case 0x52:
         {
             TESPackage* package = static_cast<TESPackage*>(form);
             TESCustomPackageData* data = package->GetCustomPackageData();
-            self->quest = package->ownerQuest;
+            self->pScopeQuest = package->ownerQuest;
             if (data)
-                self->customData = &data->Data_pDataA;
+                self->pRunningPackageData = &data->Data_pDataA;
         }
         break;
     case 0x7E:
-        self->quest = static_cast<BGSScene*>(form)->parentQuest;
+        self->pScopeQuest = static_cast<BGSScene*>(form)->parentQuest;
         break;
     }
 
-    self->questValue = self->quest ? self->quest->pStartEventData : 0;
+    self->pScopeEvent = self->pScopeQuest ? self->pScopeQuest->pStartEventData : 0;
 }
 }   // namespace ns_ConditionCheckParams_InitFromForm
 
@@ -494,21 +494,21 @@ namespace ns_TESCondition_Load {
 struct RecordReader;
 struct MemoryManager;
 
-struct ConditionNode
+struct TESConditionItem
 {
-    ConditionNode* next;
-    const void* comparison;
-    uint32_t function;
-    uint32_t runOn;
-    uint16_t flags;
+    TESConditionItem* pNext;
+    const void* Data_pGlobal;
+    uint32_t Data_hRunOnRef;
+    uint32_t Data_uiDataID;
+    uint16_t Data_FunctionData_iFunction;
     const void* firstArgument;
     const void* secondArgument;
     uint16_t dataFlags;
 };
 
-struct ConditionList
+struct TESCondition
 {
-    ConditionNode* head;
+    TESConditionItem* pHead;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -517,23 +517,23 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 uint32_t TESFile_GetTESChunk(RecordReader* reader);
-ConditionNode* TESConditionItem_ctor(void* storage);
-void TESConditionItem_Load(ConditionNode* condition, RecordReader* reader);
+TESConditionItem* TESConditionItem_ctor(void* storage);
+void TESConditionItem_Load(TESConditionItem* condition, RecordReader* reader);
 
-void TESCondition_Load(ConditionList* list, RecordReader* reader)
+void TESCondition_Load(TESCondition* list, RecordReader* reader)
 {
     const uint32_t conditionDataTag = 'ADTC';
     if (reader && TESFile_GetTESChunk(reader) == conditionDataTag)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ConditionNode), 0, false);
-        ConditionNode* condition = storage ? TESConditionItem_ctor(storage) : 0;
+        void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESConditionItem), 0, false);
+        TESConditionItem* condition = storage ? TESConditionItem_ctor(storage) : 0;
         TESConditionItem_Load(condition, reader);
 
-        ConditionNode** link = &list->head;
+        TESConditionItem** link = &list->pHead;
         while (*link)
-            link = &(*link)->next;
+            link = &(*link)->pNext;
         *link = condition;
     }
 }
@@ -654,24 +654,24 @@ void TESCondition_Copy(void** out, Node** source, void* arg)
 
 // @f4 0x14072acd0
 namespace ns_TESCondition_Compare {
-struct Node
+struct TESConditionItem
 {
-    Node* next;
+    TESConditionItem* pNext;
 };
 
-extern bool TESConditionItem_Compare(Node* object, Node* target);
+extern bool TESConditionItem_Compare(TESConditionItem* object, TESConditionItem* target);
 
-bool TESCondition_Compare(Node* const& first, Node* const& second)
+bool TESCondition_Compare(TESConditionItem* const& first, TESConditionItem* const& second)
 {
-    Node* firstNode = first;
-    Node* secondNode = second;
+    TESConditionItem* firstNode = first;
+    TESConditionItem* secondNode = second;
     bool different = false;
     while (secondNode && !different)
     {
         different = !firstNode || TESConditionItem_Compare(secondNode, firstNode);
         if (firstNode)
-            firstNode = firstNode->next;
-        secondNode = secondNode->next;
+            firstNode = firstNode->pNext;
+        secondNode = secondNode->pNext;
     }
     return different || firstNode != nullptr;
 }
@@ -777,39 +777,39 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 
-struct Node
+struct TESConditionItem
 {
-    Node* next;
+    TESConditionItem* pNext;
 };
 
-void TESConditionItem_dtor(Node* node) throw();
+void TESConditionItem_dtor(TESConditionItem* node) throw();
 
-struct List
+struct TESCondition
 {
     void TESCondition_ClearAllConditionItems();
 
-    Node* head;
+    TESConditionItem* pHead;
 };
 
-void List::TESCondition_ClearAllConditionItems()
+void TESCondition::TESCondition_ClearAllConditionItems()
 {
-    Node* node = head;
+    TESConditionItem* node = pHead;
     if (node)
     {
         do
         {
-            Node* current = node;
-            node = node->next;
+            TESConditionItem* current = node;
+            node = node->pNext;
             TESConditionItem_dtor(current);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(current, false);
         } while (node);
-        head = node;
+        pHead = node;
     }
     else
     {
-        head = 0;
+        pHead = 0;
     }
 }
 }   // namespace ns_TESCondition_ClearAllConditionItems
@@ -1041,26 +1041,26 @@ bool TESCondition::IsTrueForAllButFunction(ConditionCheckParams& params, uint32_
 
 // @f4 0x14072b0d0
 namespace ns_TESCondition_GetConditionItem {
-struct Node
+struct TESConditionItem
 {
-    Node* next;
+    TESConditionItem* pNext;
 };
 
-struct List
+struct TESCondition
 {
-    Node* head;
+    TESConditionItem* pHead;
 };
 
-void TESCondition_GetConditionItem(List* list, uint32_t count)
+void TESCondition_GetConditionItem(TESCondition* list, uint32_t count)
 {
-    Node* node = list->head;
+    TESConditionItem* node = list->pHead;
     if (!node)
         return;
     do
     {
         if (!count)
             return;
-        node = node->next;
+        node = node->pNext;
         --count;
     } while (node);
 }
@@ -1080,25 +1080,25 @@ inline MemoryManager* GetMemoryManager() {
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct ListEntry {
-    ListEntry* next;
+struct TESConditionItem {
+    TESConditionItem* pNext;
 };
 
-void TESConditionItem_dtor(ListEntry* entry);
+void TESConditionItem_dtor(TESConditionItem* entry);
 
-struct EntryList {
+struct TESCondition {
     void TESCondition_RemoveConditionItem_int(int32_t index);
 
-    ListEntry* head;
+    TESConditionItem* pHead;
 };
 
 // Removes and frees the entry at index.
-void EntryList::TESCondition_RemoveConditionItem_int(int32_t index) {
-    ListEntry* previous = reinterpret_cast<ListEntry*>(this);
+void TESCondition::TESCondition_RemoveConditionItem_int(int32_t index) {
+    TESConditionItem* previous = reinterpret_cast<TESConditionItem*>(this);
     int32_t i = 0;
-    for (ListEntry* entry = head; entry; entry = entry->next, ++i) {
+    for (TESConditionItem* entry = pHead; entry; entry = entry->pNext, ++i) {
         if (i == index) {
-            previous->next = entry->next;
+            previous->pNext = entry->pNext;
             TESConditionItem_dtor(entry);
             GetMemoryManager()->Deallocate(entry, false);
             return;
@@ -1146,23 +1146,23 @@ extern __declspec(thread) void* Script_pScopeActor;
 extern __declspec(thread) void* Script_pScopePackageDataList;
 
 // src: reasoned (a saved thread context)
-struct SavedContext
+struct ScriptScopeData
 {
     void TESCondition_ScriptScopeData_dtor() const;
 
-    void* a; // 0x00
-    void* b; // 0x08
-    void* c; // 0x10
-    void* d; // 0x18
+    void* pOldQuest; // 0x00
+    void* pOldEvent; // 0x08
+    void* pOldActor; // 0x10
+    void* pOldPackageData; // 0x18
 };
 
 // Restores the thread's context values.
-void SavedContext::TESCondition_ScriptScopeData_dtor() const
+void ScriptScopeData::TESCondition_ScriptScopeData_dtor() const
 {
-    Script_pScopeQuest = a;
-    Script_pScopeEvent = b;
-    Script_pScopeActor = c;
-    Script_pScopePackageDataList = d;
+    Script_pScopeQuest = pOldQuest;
+    Script_pScopeEvent = pOldEvent;
+    Script_pScopeActor = pOldActor;
+    Script_pScopePackageDataList = pOldPackageData;
 }
 }   // namespace ns_TESCondition_ScriptScopeData_dtor
 
@@ -1240,19 +1240,19 @@ int TESCondition_lambda_6d9a2e3a_helper_func_cdecl(Closable221* self)
 // @f4 0x14072b310
 namespace ns_TESCondition_lambda_b348be30_operator_call {
 // The object holding the 16-bit id at +0x18.  src: reasoned name
-struct Object
+struct TESConditionItem
 {
     uint8_t  pad000[0x18];
-    uint16_t field18;   // +0x18
+    uint16_t Data_FunctionData_iFunction;   // +0x18
 };
 
 // Tests the object against the value.  src: reasoned name
-extern "C" bool TESConditionItem_IsTrue_ConditionCheckParams(Object* b, void* c);
+extern "C" bool TESConditionItem_IsTrue_ConditionCheckParams(TESConditionItem* b, void* c);
 
 // Matches the id directly or falls back to the test.  src: reasoned name
-bool TESCondition_lambda_b348be30_operator_call(uint32_t* a, Object* b, void* c)
+bool TESCondition_lambda_b348be30_operator_call(uint32_t* a, TESConditionItem* b, void* c)
 {
-    return (b->field18 == *a) || TESConditionItem_IsTrue_ConditionCheckParams(b, c);
+    return (b->Data_FunctionData_iFunction == *a) || TESConditionItem_IsTrue_ConditionCheckParams(b, c);
 }
 }   // namespace ns_TESCondition_lambda_b348be30_operator_call
 

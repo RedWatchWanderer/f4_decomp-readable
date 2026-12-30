@@ -236,7 +236,7 @@ bool BSValueNode_RegisterStreamables()
 
 // @f4 0x141cae1e0
 namespace ns_BSValueNode_SaveBinary {
-class BinaryStream
+class NiBinaryStream
 {
 public:
     virtual void v0();
@@ -247,16 +247,16 @@ public:
     virtual void v5();
     virtual size_t Write(const void* data, uint32_t size);
 
-    size_t position;                // 0x08
+    size_t m_uiAbsoluteCurrentPos;                // 0x08
 };
 
-struct Stream
+struct NiStream
 {
     char pad000[0x3a0];
-    BinaryStream* binary; // 0x3a0
+    NiBinaryStream* m_pkOstr; // 0x3a0
 };
 
-class BSValueNode_NiNode_SaveBinary
+class BSValueNode
 {
 public:
     virtual void v0();
@@ -289,9 +289,9 @@ public:
     virtual void v27();
     virtual void v28();
     virtual void v29();
-    virtual void BSValueNode_SaveBinary(Stream* stream);
+    virtual void BSValueNode_SaveBinary(NiStream* stream);
 
-    void NiNode_SaveBinary(Stream* stream);
+    void NiNode_SaveBinary(NiStream* stream);
 
     char pad08[0x140 - 0x8];
     uint8_t flag;                   // 0x140
@@ -299,14 +299,14 @@ public:
     uint32_t value;                 // 0x144
 };
 
-void BSValueNode_NiNode_SaveBinary::BSValueNode_SaveBinary(Stream* stream)
+void BSValueNode::BSValueNode_SaveBinary(NiStream* stream)
 {
     NiNode_SaveBinary(stream);
     uint32_t local = value;
-    BinaryStream* out = stream->binary;
-    out->position += out->Write(&local, 4);
-    out = stream->binary;
-    out->position += out->Write(&flag, 1);
+    NiBinaryStream* out = stream->m_pkOstr;
+    out->m_uiAbsoluteCurrentPos += out->Write(&local, 4);
+    out = stream->m_pkOstr;
+    out->m_uiAbsoluteCurrentPos += out->Write(&flag, 1);
 }
 }   // namespace ns_BSValueNode_SaveBinary
 
@@ -396,7 +396,7 @@ BSValueNode* BSValueNode_CreateObject()
 
 // @f4 0x141cae350
 namespace ns_BSValueNode_ctor {
-struct Object
+struct BSValueNode
 {
 	void** pVtable;
 	char pad08[0x138];
@@ -406,9 +406,9 @@ struct Object
 	volatile unsigned __int64 u148;
 };
 extern void* BSValueNode_vftable[];
-void BSNiNode_ctor(Object* apThis);
+void BSNiNode_ctor(BSValueNode* apThis);
 
-Object* BSValueNode_ctor(Object* apThis)
+BSValueNode* BSValueNode_ctor(BSValueNode* apThis)
 {
 	BSNiNode_ctor(apThis);
 	apThis->pVtable = BSValueNode_vftable;
@@ -443,16 +443,16 @@ public:
 
 // The value node being built: the flag byte at +0x140, the count at +0x144 and
 // the pointer at +0x148.  src: reasoned name
-struct ValueNode {
+struct BSValueNode {
     void* m_pVtable;        // +0x00
     char pad08[0x138];      // +0x08
     union {
-        uint8_t m_ucFlags140;          // +0x140
+        uint8_t m_uFlags;          // +0x140
         volatile uint8_t m_ucVolatile; // +0x140
     };
     char pad141[3];         // +0x141
-    uint32_t m_uiField144;  // +0x144
-    void* m_pField148;      // +0x148
+    uint32_t iValue;  // +0x144
+    void* spReservedObject;      // +0x148
 };
 
 // Initialises the common value part.  src: reasoned name
@@ -460,15 +460,15 @@ extern "C" void BSNiNode_ctor_NiNode(void* pNode, ValueObject* pValue, uint32_t 
 
 // Builds a value node and copies the "is special" flag from the source value.
 // src: reasoned name
-ValueNode* BSValueNode_ctor_NiNode(ValueNode* pNode, ValueObject* pValue)
+BSValueNode* BSValueNode_ctor_NiNode(BSValueNode* pNode, ValueObject* pValue)
 {
     BSNiNode_ctor_NiNode(pNode, pValue, 0);
     pNode->m_pVtable = BSValueNode_vftable;
 
     pNode->m_ucVolatile = 0;
-    pNode->m_pField148 = NULL;
-    pNode->m_ucFlags140 = 0;
-    pNode->m_uiField144 = 0;
+    pNode->spReservedObject = NULL;
+    pNode->m_uFlags = 0;
+    pNode->iValue = 0;
 
     if (pValue != NULL)
     {
@@ -480,7 +480,7 @@ ValueNode* BSValueNode_ctor_NiNode(ValueNode* pNode, ValueObject* pValue)
                 if (pInfo == (ValueObject*)NiBillboardNode_ms_RTTI)
                 {
                     if ((pValue->m_ucFlags140 & 7) == 5)
-                        pNode->m_ucFlags140 |= 1;
+                        pNode->m_uFlags |= 1;
                     break;
                 }
                 pInfo = (ValueObject*)*(void**)((char*)pInfo + 8);
@@ -640,32 +640,32 @@ struct Child {
 struct Manager;
 extern Manager* BSParticleSystemManager_spInstance;
 
-struct ValueNode {
+struct BSValueNode {
     char pad[0x128];
-    Child** children;
+    Child** m_kChildren_m_pBase;
     char pad2[2];
-    uint16_t childCount;
+    uint16_t m_kChildren_m_usSize;
     char pad3[0x144 - 0x134];
-    uint32_t id;
+    uint32_t iValue;
 
     void BSValueNode_SetAppCulled(bool flag);
 };
 
-void NiAVObject_SetAppCulled(ValueNode* node);
-void BSParticleSystemManager_AddEmitter(Manager* mgr, uint32_t id, ValueNode* node);
+void NiAVObject_SetAppCulled(BSValueNode* node);
+void BSParticleSystemManager_AddEmitter(Manager* mgr, uint32_t id, BSValueNode* node);
 
-void ValueNode::BSValueNode_SetAppCulled(bool flag)
+void BSValueNode::BSValueNode_SetAppCulled(bool flag)
 {
     NiAVObject_SetAppCulled(this);
     if (!flag)
-        BSParticleSystemManager_AddEmitter(BSParticleSystemManager_spInstance, id, this);
+        BSParticleSystemManager_AddEmitter(BSParticleSystemManager_spInstance, iValue, this);
     uint32_t i = 0;
     bool done = false;
     while (!done) {
-        if (i >= childCount) {
+        if (i >= m_kChildren_m_usSize) {
             done = true;
         } else {
-            Child* child = children[i];
+            Child* child = m_kChildren_m_pBase[i];
             if (child && child->GetObject())
                 child->SetFlag(flag);
             i++;
@@ -677,28 +677,28 @@ void ValueNode::BSValueNode_SetAppCulled(bool flag)
 // @f4 0x141cae580
 namespace ns_BSValueNode_ReserveAssociatedObject {
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct NiObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long refCount;
 };
 
 // An object holding a counted pointer at +0x148.  src: reasoned name
-struct Holder {
+struct BSValueNode {
     char unknown000[0x148];
-    RefObject* object;
+    NiObject* spReservedObject;
 
-    void BSValueNode_ReserveAssociatedObject(RefObject* other);
+    void BSValueNode_ReserveAssociatedObject(NiObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BSValueNode_ReserveAssociatedObject(RefObject* other)
+void BSValueNode::BSValueNode_ReserveAssociatedObject(NiObject* other)
 {
-    RefObject* old = object;
+    NiObject* old = spReservedObject;
     if (old != other) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        spReservedObject = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -878,7 +878,7 @@ struct NiTObjectArray
     uint16_t count;
 };
 
-struct LocalNiNode
+struct NiNode
 {
     NiTObjectArray m_kChildren;
 };
@@ -888,7 +888,7 @@ struct lambda_314b56da7c7a3f16916a0c129823dea9
     uint8_t* bAppCulled;
 };
 
-static bool HasNext(LocalNiNode const* self, uint32_t index)
+static bool HasNext(NiNode const* self, uint32_t index)
 {
     return index < self->m_kChildren.count && self != nullptr;
 }
@@ -896,7 +896,7 @@ static bool HasNext(LocalNiNode const* self, uint32_t index)
 // Real name (symbols of the 2019-10-20 PC development build):
 // NiNode::ForEachChild<<lambda_314b56da7c7a3f16916a0c129823dea9> >
 // src: PC_PDB_2019 0x141cae8c0
-BSContainer::ForEachResult NiNode_ForEachChild_lambda_314b56da(LocalNiNode* self,
+BSContainer::ForEachResult NiNode_ForEachChild_lambda_314b56da(NiNode* self,
                                          lambda_314b56da7c7a3f16916a0c129823dea9 const& aFunctor)
 {
     uint32_t index = 0;
@@ -913,7 +913,7 @@ BSContainer::ForEachResult NiNode_ForEachChild_lambda_314b56da(LocalNiNode* self
 
 // @f4 0x141cae940
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_char_BSValueNode {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -921,18 +921,18 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_char_BSValueNode(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, auiCount);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_char_BSValueNode
 
 // @f4 0x141cae960
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -941,12 +941,12 @@ struct Stream
 	virtual void F4();
 	virtual void F5();
 	virtual __int64 Op(const void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode(Stream* apThis, const void* apValue, unsigned int auiCount)
+void NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* apThis, const void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, auiCount);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode
 
@@ -1018,16 +1018,16 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct BSValueNode
 {
 	char pad00[0x148];
-	NiRefObject* p148;
+	NiRefObject* spReservedObject;
 };
-void BSNiNode_dtor(Object* apThis);
+void BSNiNode_dtor(BSValueNode* apThis);
 
-void BSValueNode_dtor(Object* apThis)
+void BSValueNode_dtor(BSValueNode* apThis)
 {
-	if (NiRefObject* p148 = apThis->p148)
+	if (NiRefObject* p148 = apThis->spReservedObject)
 	{
 		if (_InterlockedDecrement(&p148->m_uiRefCount) == 0)
 			p148->DeleteThis();
@@ -1044,13 +1044,13 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-class RefObject
+class NiObject
 {
 public:
-    virtual ~RefObject();
+    virtual ~NiObject();
     virtual void DeleteThis();
 
-    uint32_t refCount;      // 0x08
+    uint32_t m_uiRefCount;      // 0x08
 };
 
 class Handle
@@ -1058,12 +1058,12 @@ class Handle
 public:
     ~Handle() throw()
     {
-        RefObject* p = object;
-        if (p && _InterlockedDecrement((long*)&p->refCount) == 0)
+        NiObject* p = object;
+        if (p && _InterlockedDecrement((long*)&p->m_uiRefCount) == 0)
             p->DeleteThis();
     }
 
-    RefObject* object;
+    NiObject* object;
 };
 
 class Base_BSNiNode_dtor

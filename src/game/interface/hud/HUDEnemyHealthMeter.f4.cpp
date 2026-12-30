@@ -13,36 +13,36 @@
 
 // @f4 0x140a2b780
 namespace ns_HUDEnemyHealthMeter_ctor {
-class GFxValue;
+class BSGFxObject;
 
 // The Scaleform object interface that owns managed values.
 class ObjectInterface {
 public:
-    void ObjectRelease(GFxValue* value, void* data);
+    void ObjectRelease(BSGFxObject* value, void* data);
 };
 
 // A Scaleform value: the object interface, the type and the data.
-class GFxValue {
+class BSGFxObject {
 public:
-    ~GFxValue()
+    ~BSGFxObject()
     {
         if (IsManaged()) {
             objectInterface->ObjectRelease(this, data);
         }
     }
 
-    bool IsManaged() const { return (type >> 6) & 1; }
+    bool IsManaged() const { return (Type >> 6) & 1; }
 
     ObjectInterface* objectInterface;
-    uint32_t type;
+    uint32_t Type;
     void* data;
 };
 
 // Finds the named child of a display object; the result is written to (and returned from) child.
-GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
+BSGFxObject* GetChildElement(BSGFxObject* parent, BSGFxObject& child, const char* name);
 
-float BSGFxObject_GetMemberFloat(GFxValue* object, const char* member);
-void BSGFxObject_SetMemberString(GFxValue* object, const char* member, const char* text);
+float BSGFxObject_GetMemberFloat(BSGFxObject* object, const char* member);
+void BSGFxObject_SetMemberString(BSGFxObject* object, const char* member, const char* text);
 void* nsHUDModes_QEnemyHealthMeterModesA();
 
 extern const char str_empty_11[];
@@ -67,7 +67,7 @@ class BSGFxDisplayObject {
 public:
     virtual ~BSGFxDisplayObject();
 
-    GFxValue value;
+    BSGFxObject value;
     uint64_t DataAux;
     uint64_t pFunctionsA_pBuffer;
     uint64_t unk30;
@@ -77,10 +77,10 @@ public:
 };
 
 // src: RTTI (BSGFxShaderFXTarget); its constructor from a value is BSGFxShaderFXTarget_ctor_Scaleform_Value.
-class BSGFxShaderFXTarget_ctor_Scaleform_Value_ : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
+class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_(const GFxValue& value);
-    virtual ~BSGFxShaderFXTarget_ctor_Scaleform_Value_();
+    BSGFxShaderFXTarget(const BSGFxObject& value);
+    virtual ~BSGFxShaderFXTarget();
 
     uint64_t unk58;
     uint64_t unk60;
@@ -89,12 +89,12 @@ public:
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    PointerArray<BSGFxShaderFXTarget_ctor_Scaleform_Value_*> shaderTargets;
+    PointerArray<BSGFxShaderFXTarget*> shaderTargets;
     uint64_t unkA8;
 };
 
 // src: RTTI
-class HUDComponentBase : public BSGFxShaderFXTarget_ctor_Scaleform_Value_ {
+class HUDComponentBase : public BSGFxShaderFXTarget {
 public:
     virtual ~HUDComponentBase();
     void HUDComponentBase_DisableWidgetDisplay();
@@ -115,10 +115,10 @@ class HUDMeterBase : public HUDComponentBase {
 public:
     virtual ~HUDMeterBase();
 
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_ displayText;
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_ meterBar;
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_ bracket;
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_* optional;
+    BSGFxShaderFXTarget displayText;
+    BSGFxShaderFXTarget meterBar;
+    BSGFxShaderFXTarget bracket;
+    BSGFxShaderFXTarget* optional;
     uint64_t CurrentLabelText_AlignedBuffer;
     bool CurrentLabelText_hasValue;
 };
@@ -126,7 +126,7 @@ public:
 // src: RTTI (HUDMeter); its constructor is HUDMeter_ctor.
 class HUDMeter_ctor_ : public HUDMeterBase {
 public:
-    HUDMeter_ctor_(const GFxValue& value, void* arg2, void* arg3);
+    HUDMeter_ctor_(const BSGFxObject& value, void* arg2, void* arg3);
     virtual ~HUDMeter_ctor_();
     void HUDMeterBase_SetLabel(const char* name, uint32_t arg);
     void HUDMeterBase_SetBackgroundPercent(float percent);
@@ -154,21 +154,21 @@ public:
 // src: RTTI
 class HUDEnemyHealthMeter : public HUDMeter_ctor_ {
 public:
-    HUDEnemyHealthMeter(const GFxValue& value, void* arg2);
+    HUDEnemyHealthMeter(const BSGFxObject& value, void* arg2);
     virtual ~HUDEnemyHealthMeter();
 
     BSTValueEventSink_HUDEnemyHealthDisplayEvent displayEventSink;
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_ legendaryIcon;
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_ skullIcon;
+    BSGFxShaderFXTarget legendaryIcon;
+    BSGFxShaderFXTarget skullIcon;
     float legendaryIconWidth;
     float skullIconWidth;
 };
 
 // src: RTTI (vtable ??_7HUDEnemyHealthMeter@@6BBSGFxDisplayObject@@@)
-HUDEnemyHealthMeter::HUDEnemyHealthMeter(const GFxValue& value, void* arg2)
+HUDEnemyHealthMeter::HUDEnemyHealthMeter(const BSGFxObject& value, void* arg2)
     : HUDMeter_ctor_(value, arg2, nsHUDModes_QEnemyHealthMeterModesA()),
-      legendaryIcon(*GetChildElement(&this->value, GFxValue(), "LegendaryIcon_mc")),
-      skullIcon(*GetChildElement(&this->value, GFxValue(), "SkullIcon_mc"))
+      legendaryIcon(*GetChildElement(&this->value, BSGFxObject(), "LegendaryIcon_mc")),
+      skullIcon(*GetChildElement(&this->value, BSGFxObject(), "SkullIcon_mc"))
 {
     legendaryIconWidth = BSGFxObject_GetMemberFloat(&legendaryIcon.value, "width");
     skullIconWidth = BSGFxObject_GetMemberFloat(&skullIcon.value, "width");

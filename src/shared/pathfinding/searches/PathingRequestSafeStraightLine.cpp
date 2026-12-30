@@ -10,20 +10,20 @@
 
 // @f4 0x1407985f0
 namespace ns_PathingRequestSafeStraightLine_ctor {
-struct Object
+struct PathingRequestSafeStraightLine
 {
 	void** pVtable;
 	char pad08[0x180];
-	unsigned __int64 uiValue;
+	unsigned __int64 pTarget;
 };
 extern void* PathingRequestSafeStraightLine_vftable[];
-void PathingRequestClosePoint_ctor(Object* apThis);
+void PathingRequestClosePoint_ctor(PathingRequestSafeStraightLine* apThis);
 
-Object* PathingRequestSafeStraightLine_ctor(Object* apThis)
+PathingRequestSafeStraightLine* PathingRequestSafeStraightLine_ctor(PathingRequestSafeStraightLine* apThis)
 {
 	PathingRequestClosePoint_ctor(apThis);
 	apThis->pVtable = PathingRequestSafeStraightLine_vftable;
-	apThis->uiValue = 0;
+	apThis->pTarget = 0;
 	return apThis;
 }
 }   // namespace ns_PathingRequestSafeStraightLine_ctor
@@ -511,22 +511,22 @@ void BSTDerivedCreator_Destroy_PathingRequestSafeStraightLine(void*, BSPathingRe
 
 // @f4 0x140798ba0
 namespace ns_PathingRequestSafeStraightLine_GetTarget {
-struct Obj {
+struct PathingRequestSafeStraightLine {
     char m_pad_0x0[0x188];
-    void* m_value;
+    void* pTarget;
 };
 
-void* PathingRequestSafeStraightLine_GetTarget(Obj* self) { return self->m_value; }
+void* PathingRequestSafeStraightLine_GetTarget(PathingRequestSafeStraightLine* self) { return self->pTarget; }
 }   // namespace ns_PathingRequestSafeStraightLine_GetTarget
 
 // @f4 0x140798bb0
 namespace ns_PathingRequestSafeStraightLine_SetTarget {
-struct Obj {
+struct PathingRequestSafeStraightLine {
     char m_pad_0x0[0x188];
-    void* m_value;
+    void* pTarget;
 };
 
-void PathingRequestSafeStraightLine_SetTarget(Obj* self, void* v) { self->m_value = v; }
+void PathingRequestSafeStraightLine_SetTarget(PathingRequestSafeStraightLine* self, void* v) { self->pTarget = v; }
 }   // namespace ns_PathingRequestSafeStraightLine_SetTarget
 
 // @f4 0x142a665a0

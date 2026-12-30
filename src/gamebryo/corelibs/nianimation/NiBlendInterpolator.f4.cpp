@@ -10,18 +10,18 @@
 
 // @f4 0x141c29a90
 namespace ns_NiBlendInterpolator_LoadBinary {
-struct BinaryInput {
+struct NiBinaryStream {
     struct Methods {
         void* unknown[5];
-        size_t (*read)(BinaryInput*, void*, size_t);
+        size_t (*read)(NiBinaryStream*, void*, size_t);
     };
 
     const Methods* methods;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     template<class T>
     void Read(T& value) {
-        position += methods->read(this, &value, sizeof(value));
+        m_uiAbsoluteCurrentPos += methods->read(this, &value, sizeof(value));
     }
 };
 
@@ -29,7 +29,7 @@ struct NiStream {
     uint8_t unknown00[8];
     uint32_t version;
     uint8_t unknown0C[0x38c];
-    BinaryInput* input;
+    NiBinaryStream* input;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;

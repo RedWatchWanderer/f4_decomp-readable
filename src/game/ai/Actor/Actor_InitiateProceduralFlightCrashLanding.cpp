@@ -26,13 +26,13 @@ class bhkCharacterController;
 class BSPathingRequest;
 
 struct Pathing {};
-struct TESObjectCELL_Access {
+struct TESObjectCELL {
     uint8_t pad00[0x10];
-    uint32_t flags;
+    uint32_t iFormFlags;
 };
-struct bhkWorld_Access {
+struct bhkWorld {
     uint8_t pad00[0x60];
-    bhkCharacterController* character;
+    bhkCharacterController* spWorldNP;
 };
 struct AIProcess_Access {
     uint8_t pad00[0xdf];
@@ -46,9 +46,9 @@ struct TESPackage_Access {
     uint8_t pad2C[0x94];
     uint32_t unkC0;
 };
-struct PathContext_Access {
+struct TESPackage {
     uint8_t pad00[0x2a];
-    uint16_t flags;
+    uint16_t PackData_iPackageSpecificFlags;
 };
 
 class MovementParameters {
@@ -177,9 +177,9 @@ extern BSFixedString IMovementSetGoal_TypeString; // ?TypeString@IMovementSetGoa
 extern NiPoint3 DefaultRotationSpeedMultS_Actor; // DefaultRotationSpeedMultS
 // tls via __declspec(thread)
 
-PathContext_Access* AIProcess_GetPackageThatIsRunning_2(AIProcess_Access* process);
-TESObjectCELL_Access* TES_GetCurrentCell(TES* tes);
-void TESObjectCELL_GetWorldXandY(TESObjectCELL_Access* cell, float& worldX, float& worldY);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess_Access* process);
+TESObjectCELL* TES_GetCurrentCell(TES* tes);
+void TESObjectCELL_GetWorldXandY(TESObjectCELL* cell, float& worldX, float& worldY);
 bool TES_GetLandHeight(TES* tes, const NiPoint3& point, float& height);
 void AIProcess_SetIgnoringCombat(AIProcess_Access* process, bool ignoring);
 TESPackage_Access* TESPackage_CreatePackage(int type);
@@ -212,7 +212,7 @@ void hknpBSWorld_unmarkForRead(bhkCharacterController* character);
 void hknpBSWorld_unmarkForWrite(bhkCharacterController* character);
 NiAVObject* Actor_GetRoot3D(Actor* actor);
 void bhkUtilFunctions_SetLayer(NiAVObject* obj, int layer);
-bhkWorld_Access* TESObjectCELL_GetbhkWorld(TESObjectCELL* cell);
+bhkWorld* TESObjectCELL_GetbhkWorld(TESObjectCELL* cell);
 
 struct AutoPathingLocation : BSPathingLocation {
     __forceinline ~AutoPathingLocation() { BSPathingLocation_dtor(this); }
@@ -238,12 +238,12 @@ bool Actor_InitiateProceduralFlightCrashLanding(Actor* self)
     bool result = false;
     AIProcess_Access* process = reinterpret_cast<AIProcess_Access*>(self->pCurrentProcess);
     if (process) {
-        PathContext_Access* context = AIProcess_GetPackageThatIsRunning_2(process);
-        if (process->processLevel <= 1 && context && !TestFlagBit(context->flags, 13)) {
+        TESPackage* context = AIProcess_GetPackageThatIsRunning_2(process);
+        if (process->processLevel <= 1 && context && !TestFlagBit(context->PackData_iPackageSpecificFlags, 13)) {
             result = true;
 
     NiPoint3 dest = pPlayer_2->pos;
-    TESObjectCELL_Access* currentCell = TES_GetCurrentCell(tes_2);
+    TESObjectCELL* currentCell = TES_GetCurrentCell(tes_2);
     if (currentCell)
         TESObjectCELL_GetWorldXandY(currentCell, dest.x, dest.y);
     TES_GetLandHeight(tes_2, dest, dest.z);
@@ -259,8 +259,8 @@ bool Actor_InitiateProceduralFlightCrashLanding(Actor* self)
 
     AutoPathingLocation locStart;
     AutoPathingLocation locDest;
-    TESObjectCELL_Access* cell = reinterpret_cast<TESObjectCELL_Access*>(self->pParentCell);
-    if (cell && TestFlagBit32(cell->flags, 13)) {
+    TESObjectCELL* cell = reinterpret_cast<TESObjectCELL*>(self->pParentCell);
+    if (cell && TestFlagBit32(cell->iFormFlags, 13)) {
         AIProcess_Access* p = reinterpret_cast<AIProcess_Access*>(self->pCurrentProcess);
         if (p) {
             if (p->processLevel <= 1) {
@@ -350,12 +350,12 @@ bool Actor_InitiateProceduralFlightCrashLanding(Actor* self)
     if (ev)
         ev->Dispatch(&sppath, &sprequest);
 
-    bhkWorld_Access* world = self->pParentCell ? TESObjectCELL_GetbhkWorld(self->pParentCell) : 0;
+    bhkWorld* world = self->pParentCell ? TESObjectCELL_GetbhkWorld(self->pParentCell) : 0;
     bhkCharacterController* character = 0;
     uint32_t mode = 1;
     if (bhkAutoWorldMark_UseEmptyMarks == 0) {
         if (world) {
-            character = world->character;
+            character = world->spWorldNP;
             if (character)
                 hknpBSWorld_markForWrite(character);
         }

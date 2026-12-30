@@ -2452,12 +2452,12 @@ extern "C" void CombatBehaviorTrackTarget_ctor(void* self, float value, bool fla
 extern "C" void CombatBehaviorMovementIdle_Enter(void* self);
 extern "C" float real_7f7fffff;
 
-struct Cls {
-    void* data;
+struct CombatBehaviorThread {
+    void* Stack_pBuffer;
     uint8_t unk08[4];
-    uint32_t unk0c;
+    uint32_t Stack_uiSize;
     uint8_t unk10[0x110];
-    uint32_t unk120;
+    uint32_t uiStackPosition;
 };
 
 struct Cls_b {
@@ -2465,18 +2465,18 @@ struct Cls_b {
     float unk28;
 };
 
-extern "C" void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorTrackTarget(Cls_b* self, Cls* a)
+extern "C" void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorTrackTarget(Cls_b* self, CombatBehaviorThread* a)
 {
-    uint32_t ebx = a->unk0c + 0x10;
+    uint32_t ebx = a->Stack_uiSize + 0x10;
     CombatBehaviorStack_CheckBuffer(a, ebx);
-    uint32_t eax = a->unk0c;
-    a->unk0c = ebx;
-    uint8_t* rbx = reinterpret_cast<uint8_t*>(a->data) + eax;
+    uint32_t eax = a->Stack_uiSize;
+    a->Stack_uiSize = ebx;
+    uint8_t* rbx = reinterpret_cast<uint8_t*>(a->Stack_pBuffer) + eax;
     if (rbx != nullptr) {
         CombatBehaviorIdle_ctor(rbx, self->unk28);
         CombatBehaviorTrackTarget_ctor(rbx + 8, real_7f7fffff, true);
     }
-    CombatBehaviorMovementIdle_Enter(reinterpret_cast<uint8_t*>(a->data) + a->unk120);
+    CombatBehaviorMovementIdle_Enter(reinterpret_cast<uint8_t*>(a->Stack_pBuffer) + a->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorTrackTarget
 
@@ -2937,11 +2937,11 @@ namespace ns_CombatBehaviorTreeValueNodeT_GetValue_uint_CombatBehaviorExpression
 class __single_inheritance CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Target;
 typedef bool (CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Target::*CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Method)();
 
-struct CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Ref
+struct CombatBehaviorAttacker
 {
     uint8_t data[8];
 };
-CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Target* CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Ref* ref);
+CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Target* CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(CombatBehaviorAttacker* ref);
 
 // Reasoned: a bound member call; invokes the method (0x30) on the referenced target (0x38).
 struct CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Call
@@ -2950,7 +2950,7 @@ struct CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorT
 
     uint8_t              unk00[0x30];
     CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Method method; // 0x30
-    CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Ref    target; // 0x38
+    CombatBehaviorAttacker    target; // 0x38
 };
 
 uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree_Call::CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc1_CombatBehaviorTree()
@@ -3064,29 +3064,29 @@ void CombatBehaviorTrackTarget_ctor(void* object, float value, bool flag);
 void CombatBehaviorIdle_LoadGame(void* object, void* data);
 void CombatBehaviorTrackTarget_LoadGame(void* object, void* data);
 
-struct Builder
+struct CombatBehaviorThread
 {
-    uint8_t* base;
+    uint8_t* Stack_pBuffer;
     uint8_t unk08[4];
-    uint32_t count;
+    uint32_t Stack_uiSize;
     uint8_t unk10[0x110];
-    uint32_t otherOffset;
+    uint32_t uiStackPosition;
 };
 
-void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorTrackTarget(void* context, Builder* builder, void* data)
+void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorTrackTarget(void* context, CombatBehaviorThread* builder, void* data)
 {
-    uint32_t newCount = builder->count + 0x10;
+    uint32_t newCount = builder->Stack_uiSize + 0x10;
     CombatBehaviorStack_CheckBuffer(builder, newCount);
-    uint32_t oldCount = builder->count;
-    builder->count = newCount;
+    uint32_t oldCount = builder->Stack_uiSize;
+    builder->Stack_uiSize = newCount;
 
-    uint8_t* slot = oldCount + builder->base;
+    uint8_t* slot = oldCount + builder->Stack_pBuffer;
     if (slot != 0) {
         CombatBehaviorIdle_ctor(slot, real_3e800000);
         CombatBehaviorTrackTarget_ctor(slot + 8, real_7f7fffff, true);
     }
 
-    uint8_t* other = builder->otherOffset + builder->base;
+    uint8_t* other = builder->uiStackPosition + builder->Stack_pBuffer;
     CombatBehaviorIdle_LoadGame(other, data);
     CombatBehaviorTrackTarget_LoadGame(other + 8, data);
 }

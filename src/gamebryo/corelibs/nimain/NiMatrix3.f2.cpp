@@ -216,7 +216,7 @@ bool NiMatrix3::ToEulerAnglesYXZ(float& rfYAngle, float& rfXAngle, float& rfZAng
 
 // @f4 0x141b909b0
 namespace ns_NiMatrix3_ToEulerAnglesYZX {
-struct Mat3
+struct NiMatrix3
 {
 	float m00, m01, m02, pad03;
 	float m10, m11, m12, pad13;
@@ -240,7 +240,7 @@ static inline float ClampedASin(float value, float halfPi)
 	return -halfPi;
 }
 
-bool NiMatrix3_ToEulerAnglesYZX(const Mat3* m, float* a, float* b, float* c)
+bool NiMatrix3_ToEulerAnglesYZX(const NiMatrix3* m, float* a, float* b, float* c)
 {
 	float halfPi = NI_HALF_PI_NiMatrix3;
 	float y = -ClampedASin(m->m01, halfPi);

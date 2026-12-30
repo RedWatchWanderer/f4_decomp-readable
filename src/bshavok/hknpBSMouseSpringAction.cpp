@@ -14,10 +14,10 @@
 
 // @f4 0x141dc1f50
 namespace ns_hknpBSMouseSpringAction_ctor {
-struct Object;
-struct Object2;
+struct Cinfo;
+struct hknpBSMouseSpringAction;
 
-struct Object
+struct Cinfo
 {
     __m128 m0; // +0x0
     __m128 m10; // +0x10
@@ -28,21 +28,21 @@ struct Object
     __m128 m60; // +0x60
     __m128 m70; // +0x70
     __m128 m80; // +0x80
-    int m90; // +0x90
-    int m94; // +0x94
-    int m98; // +0x98
-    int m9c; // +0x9c
-    int ma0; // +0xa0
-    int ma4; // +0xa4
+    int m_bodyId; // +0x90
+    int m_maxRelativeForce; // +0x94
+    int m_springElasticity; // +0x98
+    int m_springDamping; // +0x9c
+    int m_objectDamping; // +0xa0
+    int m_collisionFlags; // +0xa4
 };
 
-struct Object2
+struct hknpBSMouseSpringAction
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    int m18; // +0x18
+    void* m_userData; // +0x10
+    int m_bodyId; // +0x18
     uint8_t pad1c[0x4];
     __m128 m20; // +0x20
     __m128 m30; // +0x30
@@ -54,23 +54,23 @@ struct Object2
     __m128 m90; // +0x90
     __m128 ma0; // +0xa0
     __m128 mb0; // +0xb0
-    int mc0; // +0xc0
-    int mc4; // +0xc4
-    int mc8; // +0xc8
-    int mcc; // +0xcc
-    int md0; // +0xd0
+    int m_maxRelativeForce; // +0xc0
+    int m_springElasticity; // +0xc4
+    int m_springDamping; // +0xc8
+    int m_objectDamping; // +0xcc
+    int m_collisionFlags; // +0xd0
 };
 
 
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 extern unsigned char hknpBSMouseSpringAction_vftable[];
 
-Object2* hknpBSMouseSpringAction_ctor(Object2* apArg1, Object* apArg2)
+hknpBSMouseSpringAction* hknpBSMouseSpringAction_ctor(hknpBSMouseSpringAction* apArg1, Cinfo* apArg2)
 {
-    int value = apArg2->m90;
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 0;
-    apArg1->m18 = value;
+    int value = apArg2->m_bodyId;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_userData = 0;
+    apArg1->m_bodyId = value;
     apArg1->m0 = hknpBSMouseSpringAction_vftable;
     __m128 value2 = apArg2->m10;
     __m128 value3 = apArg2->m20;
@@ -84,11 +84,11 @@ Object2* hknpBSMouseSpringAction_ctor(Object2* apArg1, Object* apArg2)
     apArg1->m80 = apArg2->m60;
     apArg1->m90 = apArg2->m70;
     apArg1->ma0 = apArg2->m80;
-    apArg1->mc0 = apArg2->m94;
-    apArg1->mc4 = apArg2->m98;
-    apArg1->mc8 = apArg2->m9c;
-    apArg1->mcc = apArg2->ma0;
-    apArg1->md0 = apArg2->ma4;
+    apArg1->m_maxRelativeForce = apArg2->m_maxRelativeForce;
+    apArg1->m_springElasticity = apArg2->m_springElasticity;
+    apArg1->m_springDamping = apArg2->m_springDamping;
+    apArg1->m_objectDamping = apArg2->m_objectDamping;
+    apArg1->m_collisionFlags = apArg2->m_collisionFlags;
     apArg1->mb0 = g_vectorfConstants_34_m128_f32_0;
     return apArg1;
 }
@@ -114,13 +114,13 @@ int hknpBSMouseSpringAction_applyActionForPhysicsUpdate(void* apArg1, void* apAr
 
 // @f4 0x141dc2060
 namespace ns_hknpBSMouseSpringAction_setWorldPosition {
-struct Object
+struct hknpBSMouseSpringAction
 {
     uint8_t unk00[0x90];
     __m128 value;
 };
 
-void hknpBSMouseSpringAction_setWorldPosition(Object* object, const __m128* value)
+void hknpBSMouseSpringAction_setWorldPosition(hknpBSMouseSpringAction* object, const __m128* value)
 {
     object->value = *value;
 }
@@ -168,16 +168,16 @@ void hknpBSMouseSpringAction_setGoalRotation(OutputObject* output, void* second,
 
 // @f4 0x141dc20e0
 namespace ns_hknpBSMouseSpringAction_getWorldPosition {
-struct Object;
+struct hknpBSMouseSpringAction;
 
-struct Object
+struct hknpBSMouseSpringAction
 {
     uint8_t pad0[0x90];
     unsigned char m90; // +0x90
 };
 
 
-void* hknpBSMouseSpringAction_getWorldPosition(Object* apArg1)
+void* hknpBSMouseSpringAction_getWorldPosition(hknpBSMouseSpringAction* apArg1)
 {
     return &apArg1->m90;
 }
@@ -185,16 +185,16 @@ void* hknpBSMouseSpringAction_getWorldPosition(Object* apArg1)
 
 // @f4 0x141dc20f0
 namespace ns_hknpBSMouseSpringAction_getLocalPosition {
-struct Object;
+struct hknpBSMouseSpringAction;
 
-struct Object
+struct hknpBSMouseSpringAction
 {
     uint8_t pad0[0xa0];
     unsigned char ma0; // +0xa0
 };
 
 
-void* hknpBSMouseSpringAction_getLocalPosition(Object* apArg1)
+void* hknpBSMouseSpringAction_getLocalPosition(hknpBSMouseSpringAction* apArg1)
 {
     return &apArg1->ma0;
 }

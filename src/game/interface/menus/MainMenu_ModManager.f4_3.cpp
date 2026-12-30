@@ -221,7 +221,7 @@ struct ScrapArray
     }
 };
 
-struct ModManager
+struct BSUserContent
 {
     static void AddModInfoToMap(const BSPlatform::BSUserContent& arModInfo);
 };
@@ -238,7 +238,7 @@ static __forceinline void SetTrue(Value& newObject, const char* name)
     newObject.SetMember(name, value);
 }
 
-void ModManager::AddModInfoToMap(const BSPlatform::BSUserContent& arModInfo)
+void BSUserContent::AddModInfoToMap(const BSPlatform::BSUserContent& arModInfo)
 {
     Value newObject;
     Value newValue;

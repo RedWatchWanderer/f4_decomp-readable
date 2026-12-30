@@ -433,15 +433,15 @@ public:
     BSTArray() { BSTArrayBase_ctor(this); }
 };
 
-struct PathEndpoint {
+struct TrianglePathSplitLocationAndAction {
     unsigned char triangleLocation[32];
     void* pathData;
-    PathEndpoint() : pathData(nullptr) {}
+    TrianglePathSplitLocationAndAction() : pathData(nullptr) {}
 };
 struct SegmentTriangle;
 struct SegmentEdge;
 struct TrianglePathSegment {
-    PathEndpoint start, end;
+    TrianglePathSplitLocationAndAction start, end;
     BSTArray<SegmentTriangle, BSScrapArrayAllocator> triangles;
     BSTArray<SegmentEdge, BSScrapArrayAllocator> edges;
 };

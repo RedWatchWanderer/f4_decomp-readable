@@ -536,7 +536,7 @@ struct Item {
 	uint32_t flags;     // 0x04
 };
 
-struct List {
+struct BSNavmesh {
 	Item* BSNavmesh_QCoverEdge(uint16_t index);
 	uint16_t BSNavmeshCoverUtilities_FindContinuousEdgeExtent(uint16_t index, int direction);
 };
@@ -544,7 +544,7 @@ struct List {
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask;
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK;
 
-uint16_t List::BSNavmeshCoverUtilities_FindContinuousEdgeExtent(uint16_t index, int direction)
+uint16_t BSNavmesh::BSNavmeshCoverUtilities_FindContinuousEdgeExtent(uint16_t index, int direction)
 {
 	switch (direction) {
 	case 0:
@@ -581,14 +581,14 @@ struct Node
     uint32_t flags;                   // 0x04
 };
 
-class Owner
+class BSNavmesh
 {
 public:
     uint16_t BSNavmeshCoverUtilities_FindContinuousConnectedEdgeExtent(uint16_t index, int direction);
     Node* BSNavmesh_QCoverEdge(uint16_t index);
 };
 
-uint16_t Owner::BSNavmeshCoverUtilities_FindContinuousConnectedEdgeExtent(uint16_t index, int direction)
+uint16_t BSNavmesh::BSNavmeshCoverUtilities_FindContinuousConnectedEdgeExtent(uint16_t index, int direction)
 {
     switch (direction)
     {
@@ -698,36 +698,36 @@ void* BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge(void* obje
 
 // @f4 0x1424faa00
 namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2 {
-struct NavPoint {
+struct NiPoint3 {
     float x, y, z;
-    NavPoint(float a, float b, float c) : x(a), y(b), z(c) {}
-    NavPoint(const NavPoint& p) : x(p.x), y(p.y), z(p.z) {}
-    NavPoint operator+(const NavPoint& p) const { return NavPoint(x+p.x,y+p.y,z+p.z); }
-    NavPoint operator-(const NavPoint& p) const { return NavPoint(x-p.x,y-p.y,z-p.z); }
-    NavPoint operator*(float s) const { return NavPoint(x*s,y*s,z*s); }
+    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
+    NiPoint3 operator+(const NiPoint3& p) const { return NiPoint3(x+p.x,y+p.y,z+p.z); }
+    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x-p.x,y-p.y,z-p.z); }
+    NiPoint3 operator*(float s) const { return NiPoint3(x*s,y*s,z*s); }
 };
-extern const NavPoint NiPoint3_ZERO;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const unsigned BSNavmeshCoverEdgeBase_CONTINUOUS_MASK, BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask;
 struct NavEdge {
     unsigned short start, end;
     unsigned flags;
 };
-struct EdgeMesh {
+struct BSNavmesh {
     void* meshHeader[2];
-    NavPoint* vertices;
+    NiPoint3* Vertices_pBuffer;
     unsigned capacity, allocatorState, vertexCount;
-    const NavPoint& vertex(unsigned short index) const {
-        return index < vertexCount ? vertices[index] : NiPoint3_ZERO;
+    const NiPoint3& vertex(unsigned short index) const {
+        return index < vertexCount ? Vertices_pBuffer[index] : NiPoint3_ZERO;
     }
 };
-extern const NavEdge& BSNavmesh_QCoverEdge(const EdgeMesh*, unsigned short);
+extern const NavEdge& BSNavmesh_QCoverEdge(const BSNavmesh*, unsigned short);
 
-void BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(const EdgeMesh* mesh, unsigned short first, unsigned short last,
-                   NavPoint& start, NavPoint& end) {
+void BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(const BSNavmesh* mesh, unsigned short first, unsigned short last,
+                   NiPoint3& start, NiPoint3& end) {
     const NavEdge& firstEdge = BSNavmesh_QCoverEdge(mesh, first);
     const NavEdge& lastEdge = BSNavmesh_QCoverEdge(mesh, last);
-    NavPoint origin = NiPoint3_ZERO;
-    NavPoint span = NiPoint3_ZERO;
+    NiPoint3 origin = NiPoint3_ZERO;
+    NiPoint3 span = NiPoint3_ZERO;
     if ((firstEdge.flags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) || (lastEdge.flags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask)) {
         unsigned short low = first, high = first;
         while (BSNavmesh_QCoverEdge(mesh, low).flags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK)
@@ -775,19 +775,19 @@ float BSNavmeshCoverUtilities_GetVertexPosition(const uint16_t* record, uint32_t
 
 // @f4 0x1424fad80
 namespace ns_GetVertex {
-struct Entry {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-extern Entry NiPoint3_ZERO;  // the entry returned for an index out of range
+extern NiPoint3 NiPoint3_ZERO;  // the entry returned for an index out of range
 
 // Returns entry `index` of the 12-byte entry table at +0x10, or NiPoint3_ZERO past the count at +0x20.
-Entry* GetVertex(char* object, uint16_t index)
+NiPoint3* GetVertex(char* object, uint16_t index)
 {
     if (index < *reinterpret_cast<uint32_t*>(object + 0x20)) {
-        return *reinterpret_cast<Entry**>(object + 0x10) + index;
+        return *reinterpret_cast<NiPoint3**>(object + 0x10) + index;
     }
     return &NiPoint3_ZERO;
 }
@@ -829,18 +829,18 @@ struct BitField
 
 extern const BitField BSNavmeshCoverEdgeBase_CONNECTED_MASK[];
 
-struct PackedFlags
+struct BSNavmeshCoverEdge
 {
-    uint32_t unk00;
-    uint32_t bits;
+    uint32_t usVertexArray;
+    uint32_t uiData;
 
     uint32_t BSNavmeshCoverEdge_QConnectedHeight(uint32_t field) const;
 };
 
 // Extracts one packed bit field using its mask/shift table entry.
-uint32_t PackedFlags::BSNavmeshCoverEdge_QConnectedHeight(uint32_t field) const
+uint32_t BSNavmeshCoverEdge::BSNavmeshCoverEdge_QConnectedHeight(uint32_t field) const
 {
-    return BSNavmeshCoverEdgeBase_CONNECTED_MASK[field].Extract(bits);
+    return BSNavmeshCoverEdgeBase_CONNECTED_MASK[field].Extract(uiData);
 }
 }   // namespace ns_BSNavmeshCoverEdge_QConnectedHeight
 

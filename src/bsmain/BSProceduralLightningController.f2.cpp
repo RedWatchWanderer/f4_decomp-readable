@@ -5,17 +5,17 @@
 #include "shared/Color.h"
 
 // @f4 0x141cf5950
-struct Controller;
+struct BSProceduralLightningController;
 struct Node;
 struct Child;
 struct Track;
-struct Target;
+struct NiObjectNET;
 
 struct NodeVtable { void* base[58]; void (*Attach)(Node*,Child*,bool); };
 struct Node { NodeVtable* methods; };
-struct TargetVtable { void* base[4]; Node* (*GetNode)(Target*); };
-struct Target { TargetVtable* methods; };
-struct ControllerVtable { void* base[46]; float (*ScaledTime)(Controller*,float); };
+struct TargetVtable { void* base[4]; Node* (*GetNode)(NiObjectNET*); };
+struct NiObjectNET { TargetVtable* methods; };
+struct ControllerVtable { void* base[46]; float (*ScaledTime)(BSProceduralLightningController*,float); };
 struct TrackVtable { void* base[45]; bool (*Sample)(Track*,float,void*,bool*); };
 struct Track { TrackVtable* methods; };
 struct ChildVtable {
@@ -25,39 +25,39 @@ struct Appearance { Color color; float alpha;
  void Assign(const Appearance& other) { float opacity=other.alpha; color=other.color; float* pAlpha=&alpha; *pAlpha=opacity; }
  void CopyFrom(const Appearance& other) { float opacity=other.alpha; color=other.color; alpha=opacity; } };
 struct Child { ChildVtable* methods; void* properties[35]; Appearance tint; };
-struct Sequence { void* data; void* channel; void* settings[4]; Appearance tint; };
-struct Pending { virtual ~Pending(); void Release() { if(!_InterlockedDecrement(&references)) delete this; } void* header[3]; Sequence sequence; void* state[11]; unsigned kind; volatile long references; bool ready; };
+struct Instance { void* data; void* channel; void* settings[4]; Appearance tint; };
+struct Pending { virtual ~Pending(); void Release() { if(!_InterlockedDecrement(&references)) delete this; } void* header[3]; Instance sequence; void* state[11]; unsigned kind; volatile long references; bool ready; };
 struct Template { void* properties[38]; void* property; void* material; };
 struct Flags { unsigned short bits; bool active() const { return (bits >> 3) & 1; } bool reset() const { return (bits >> 5) & 1; } bool scaled() const { return (bits >> 6) & 1; } bool dirty() const { return (bits >> 7) & 1; } };
-struct Controller {
+struct BSProceduralLightningController {
     ControllerVtable* methods; void* owner; Flags flags; float frequency,phase,start,stop,previous; float lastTime, delta,time;
-    Target* target; void* next; void* children[11]; Child* child; void* parent;
-    Sequence sequence; void* tracks[7]; Track* visibleTrack; Track* alternateTrack;
+    NiObjectNET* m_pkTarget; void* next; void* children[11]; Child* child; void* parent;
+    Instance sequence; void* tracks[7]; Track* visibleTrack; Track* alternateTrack;
     void* animation[8]; void* state[2]; float weight,ratio; unsigned short mode;
     bool animated,changed; Pending* pending; bool visible,alternate;
 };
 extern const float NiInterpController_INVALID_TIME;
 extern __declspec(thread) int etMemContextS;
-extern void BSProceduralLightningController_UpdateGenerationParams(Controller*,float);
-extern void BSProceduralLightningController_UpdateProcessParams(Controller*,float);
-extern void BSProceduralLightningController_AddTasklet(Controller*);
+extern void BSProceduralLightningController_UpdateGenerationParams(BSProceduralLightningController*,float);
+extern void BSProceduralLightningController_UpdateProcessParams(BSProceduralLightningController*,float);
+extern void BSProceduralLightningController_AddTasklet(BSProceduralLightningController*);
 extern void BSProceduralLightningTasklet_GetShape(Pending*,Child**);
-extern void BSProceduralGeometry_Lightning_Instance_operator_assign(Sequence*,Sequence*);
-extern Template* BSProceduralLightningController_GetPropertyHolder(Controller*);
+extern void BSProceduralGeometry_Lightning_Instance_operator_assign(Instance*,Instance*);
+extern Template* BSProceduralLightningController_GetPropertyHolder(BSProceduralLightningController*);
 extern void BSShaderProperty_ClearRenderPasses(void*);
 extern void BSGeometry_AttachProperty_NiShadeProperty(Child*,void*);
 extern void (*QueueAddGeom)(Child*,Node*);
 extern void BSTEventSource_BSProceduralGeomEvent_Notify(void*,Child**);
-extern void BSProceduralGeometry_Lightning_Process(void*,Sequence*);
+extern void BSProceduralGeometry_Lightning_Process(void*,Instance*);
 extern void BSDynamicTriShape_UpdateDynamicPositions(Child*,void*,unsigned);
 
 struct AllocationContext { int previous; void Enter(int context) { previous=etMemContextS; etMemContextS=context; } void Leave() { etMemContextS=previous; } };
-void BSProceduralLightningController_Update(Controller* controller,const float* clock) {
+void BSProceduralLightningController_Update(BSProceduralLightningController* controller,const float* clock) {
     AllocationContext context;
     context.Enter(92);
     {
     if(controller->flags.reset()) controller->time=NiInterpController_INVALID_TIME;
-    Target* target=controller->target;
+    NiObjectNET* target=controller->m_pkTarget;
     Node* node=0;
     if(target) node=target->methods->GetNode(target);
     float time=*clock;

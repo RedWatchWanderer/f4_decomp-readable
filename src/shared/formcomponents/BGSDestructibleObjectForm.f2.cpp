@@ -748,13 +748,13 @@ public:
 	TESForm* pObjectReference;  // E0
 };
 
-struct DestructionStageData
+struct DestructibleObjectStage
 {
-	uint8_t modelDamageStage;     // 00
-	uint8_t healthPercentage;     // 01
-	uint8_t flags;                // 02
+	uint8_t cModelDamageStage;     // 00
+	uint8_t cHealthPercentage;     // 01
+	uint8_t cFlags;                // 02
 	uint8_t pad03;
-	unsigned int selfDamagePerSecond;  // 04
+	unsigned int iSelfDamagePerSecond;  // 04
 };
 
 struct DestructibleObjectData
@@ -762,7 +762,7 @@ struct DestructibleObjectData
 	unsigned int health;              // 00
 	uint8_t numStages;                // 04
 	uint8_t pad05[3];
-	DestructionStageData** stagesArray;  // 08
+	DestructibleObjectStage** stagesArray;  // 08
 };
 
 inline float NiCeil(float f)
@@ -799,10 +799,10 @@ unsigned int BGSDestructibleObjectForm::GetSelfDamage(TESObjectREFR* apRef, floa
 	const uint8_t ucPercent = (uint8_t)NiCeil(fPercent);
 	unsigned int uiDamage = 0;
 	for (unsigned int i = 0; i < pData->numStages; ++i) {
-		DestructionStageData* pStage = pData->stagesArray[i];
-		if (pStage->healthPercentage < ucPercent)
+		DestructibleObjectStage* pStage = pData->stagesArray[i];
+		if (pStage->cHealthPercentage < ucPercent)
 			break;
-		uiDamage = pStage->selfDamagePerSecond;
+		uiDamage = pStage->iSelfDamagePerSecond;
 	}
 	return uiDamage;
 }
@@ -909,7 +909,7 @@ public:
 
 };
 
-struct LoadedRefData
+struct LOADED_REF_DATA
 {
     char pad00[0x20];
     uint8_t bFlag0 : 1;
@@ -1081,7 +1081,7 @@ public:
     char padc0[0xe0 - 0xc0];
     TESForm* pObjectReference;
     char pade8[0xf0 - 0xe8];
-    LoadedRefData* pLoadedData;
+    LOADED_REF_DATA* pLoadedData;
     char padf8[0x100 - 0xf8];
     ExtraDataList* pExtraList;
 

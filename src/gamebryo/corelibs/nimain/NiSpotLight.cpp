@@ -35,7 +35,7 @@ void NiSpotLight_CopyMembers(CopyTail* src, CopyTail* dst)
 // @f4 0x141bd4770
 namespace ns_NiSpotLight_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -45,39 +45,39 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiSpotLight@@); the fields this function streams
-struct NiSpotLightStreamView {
+struct NiSpotLight {
     void* vtable;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -104,9 +104,9 @@ struct NiSpotLightStreamView {
     void* unkE8;
     void* unkF0;
     void* unkF8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject;
+    void* m_uFlags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
     void* unk128;
@@ -116,29 +116,29 @@ struct NiSpotLightStreamView {
     void* unk148;
     void* unk150;
     void* unk158;
-    void* unk160;
+    void* m_pvRendererData;
     void* unk168;
     void* unk170;
     void* unk178;
     void* unk180;
     void* unk188;
     void* unk190;
-    uint32_t unk198;
-    uint32_t value19C;  // 19C
-    uint32_t value1A0;  // 1A0
-    uint32_t value1A4;  // 1A4
+    uint32_t m_kWorldDir_z;
+    uint32_t m_fOuterSpotAngle;  // 19C
+    uint32_t m_fInnerSpotAngle;  // 1A0
+    uint32_t m_fSpotExponent;  // 1A4
 };
 
-void NiPointLight_LoadBinary(NiSpotLightStreamView* object, PairStream& stream);  // the base class's LoadBinary
+void NiPointLight_LoadBinary(NiSpotLight* object, NiStream& stream);  // the base class's LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by NiSpotLight) and RTTI. Streams the base part, then
 // 3 fields in the order the format keeps them.
-void LoadBinary(NiSpotLightStreamView* object, PairStream& stream)
+void LoadBinary(NiSpotLight* object, NiStream& stream)
 {
     NiPointLight_LoadBinary(object, stream);
-    PairLoadBinary(stream, object->value19C);
-    PairLoadBinary(stream, object->value1A0);
-    PairLoadBinary(stream, object->value1A4);
+    PairLoadBinary(stream, object->m_fOuterSpotAngle);
+    PairLoadBinary(stream, object->m_fInnerSpotAngle);
+    PairLoadBinary(stream, object->m_fSpotExponent);
 }
 }   // namespace ns_NiSpotLight_LoadBinary
 
@@ -163,7 +163,7 @@ void NiSpotLight_RegisterStreamables(void)
 // @f4 0x141bd4830
 namespace ns_NiSpotLight_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -173,39 +173,39 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiSpotLight@@); the fields this function streams
-struct NiSpotLightStreamView {
+struct NiSpotLight {
     void* vtable;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -232,9 +232,9 @@ struct NiSpotLightStreamView {
     void* unkE8;
     void* unkF0;
     void* unkF8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject;
+    void* m_uFlags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
     void* unk128;
@@ -244,29 +244,29 @@ struct NiSpotLightStreamView {
     void* unk148;
     void* unk150;
     void* unk158;
-    void* unk160;
+    void* m_pvRendererData;
     void* unk168;
     void* unk170;
     void* unk178;
     void* unk180;
     void* unk188;
     void* unk190;
-    uint32_t unk198;
-    uint32_t value19C;  // 19C
-    uint32_t value1A0;  // 1A0
-    uint32_t value1A4;  // 1A4
+    uint32_t m_kWorldDir_z;
+    uint32_t m_fOuterSpotAngle;  // 19C
+    uint32_t m_fInnerSpotAngle;  // 1A0
+    uint32_t m_fSpotExponent;  // 1A4
 };
 
-void NiPointLight_SaveBinary(NiSpotLightStreamView* object, PairStream& stream);  // the base class's SaveBinary
+void NiPointLight_SaveBinary(NiSpotLight* object, NiStream& stream);  // the base class's SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiSpotLight) and RTTI. Streams the base part, then
 // 3 fields in the order the format keeps them.
-void SaveBinary(NiSpotLightStreamView* object, PairStream& stream)
+void SaveBinary(NiSpotLight* object, NiStream& stream)
 {
     NiPointLight_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->value19C);
-    PairSaveBinary(stream, object->value1A0);
-    PairSaveBinary(stream, object->value1A4);
+    PairSaveBinary(stream, object->m_fOuterSpotAngle);
+    PairSaveBinary(stream, object->m_fInnerSpotAngle);
+    PairSaveBinary(stream, object->m_fSpotExponent);
 }
 }   // namespace ns_NiSpotLight_SaveBinary
 
@@ -287,10 +287,10 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class Object_NiSpotLight_ctor
+class NiObject
 {
 public:
-    Object_NiSpotLight_ctor() throw();
+    NiObject() throw();
 
     static void* operator new(size_t size) throw()
     {
@@ -302,10 +302,10 @@ public:
     char data[0x1b0];
 };
 
-Object_NiSpotLight_ctor* NiSpotLight_CreateObject()
+NiObject* NiSpotLight_CreateObject()
 {
     ScopedMemoryContext context(0x3b);
-    return new Object_NiSpotLight_ctor;
+    return new NiObject;
 }
 }   // namespace ns_NiSpotLight_CreateObject
 
@@ -315,10 +315,10 @@ extern float NiPoint3_UNIT_X;
 extern float NiPoint3_UNIT_X_y;
 extern float NiPoint3_UNIT_X_z;
 
-struct Vec3
+struct NiPoint3
 {
     float x, y, z;
-    Vec3() throw() : x(NiPoint3_UNIT_X), y(NiPoint3_UNIT_X_y), z(NiPoint3_UNIT_X_z) {}
+    NiPoint3() throw() : x(NiPoint3_UNIT_X), y(NiPoint3_UNIT_X_y), z(NiPoint3_UNIT_X_z) {}
 };
 
 class PointLightBase_NiPointLight_ctor
@@ -337,7 +337,7 @@ public:
     NiSpotLight() throw();
     virtual ~NiSpotLight();
 
-    Vec3 vec190;  // 0x190
+    NiPoint3 vec190;  // 0x190
     uint32_t m_fOuterSpotAngle;  // 0x19c
     uint32_t m_fInnerSpotAngle;  // 0x1a0
     float m_fSpotExponent;     // 0x1a4

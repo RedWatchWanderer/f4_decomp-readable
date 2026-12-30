@@ -50,16 +50,16 @@ void* getVtablehknpVehicleDefaultVelocityDamper()
 
 // @f4 0x141e096d0
 namespace ns_hknpVehicleDefaultVelocityDamper_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpVehicleDefaultVelocityDamper;
 
-struct Object
+struct hknpVehicleDefaultVelocityDamper
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleDefaultVelocityDamper_vftable[];
 
-Object* hknpVehicleDefaultVelocityDamper_ctor(Object* apArg1)
+hknpVehicleDefaultVelocityDamper* hknpVehicleDefaultVelocityDamper_ctor(hknpVehicleDefaultVelocityDamper* apArg1)
 {
     apArg1->m0 = hknpVehicleDefaultVelocityDamper_vftable;
     return apArg1;
@@ -68,16 +68,16 @@ Object* hknpVehicleDefaultVelocityDamper_ctor(Object* apArg1)
 
 // @f4 0x141e096e0
 namespace ns_hknpVehicleVelocityDamper_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpVehicleVelocityDamper;
 
-struct Object
+struct hknpVehicleVelocityDamper
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleVelocityDamper_vftable[];
 
-Object* hknpVehicleVelocityDamper_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hknpVehicleVelocityDamper* hknpVehicleVelocityDamper_ctor_hkFinishLoadedObjectFlag(hknpVehicleVelocityDamper* apArg1)
 {
     apArg1->m0 = hknpVehicleVelocityDamper_vftable;
     return apArg1;
@@ -86,16 +86,16 @@ Object* hknpVehicleVelocityDamper_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 
 // @f4 0x141e096f0
 namespace ns_hknpVehicleDefaultVelocityDamper_dtor {
-struct Object;
+struct hknpVehicleDefaultVelocityDamper;
 
-struct Object
+struct hknpVehicleDefaultVelocityDamper
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpVehicleDefaultVelocityDamper_dtor(Object* apArg1)
+void* hknpVehicleDefaultVelocityDamper_dtor(hknpVehicleDefaultVelocityDamper* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -104,16 +104,16 @@ void* hknpVehicleDefaultVelocityDamper_dtor(Object* apArg1)
 
 // @f4 0x141e09700
 namespace ns_hknpVehicleVelocityDamper_dtor {
-struct Object;
+struct hknpVehicleVelocityDamper;
 
-struct Object
+struct hknpVehicleVelocityDamper
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpVehicleVelocityDamper_dtor(Object* apArg1)
+void* hknpVehicleVelocityDamper_dtor(hknpVehicleVelocityDamper* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

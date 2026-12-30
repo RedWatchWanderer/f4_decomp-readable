@@ -177,15 +177,15 @@ MenuTopicManager::MenuTopicManager()
 
 // @f4 0x140ca2670
 namespace ns_MenuTopicManager_dtor {
-struct Object;
+struct MenuTopicManager;
 struct Type;
 
-struct Object
+struct MenuTopicManager
 {
 	void** pVtable;
 	void** pVtable8;
 	char pad10[0x10];
-	unsigned __int64 u20;
+	unsigned __int64 pInputLayer;
 };
 
 struct Member18_Type
@@ -208,17 +208,17 @@ extern void* MenuTopicManager_vftable_PositionPlayerEvent[];
 extern void* BSTEventSink_PositionPlayerEvent_vftable[];
 extern void* BSTEventSink_MenuOpenCloseEvent_vftable[];
 void MenuTopicManager_ClearData();
-void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(void*, Object*);
+void BSTEventSource_MenuOpenCloseEvent_UnregisterSink(void*, MenuTopicManager*);
 unsigned int BSInputEnableLayer_DecRef(unsigned __int64);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void MenuTopicManager_dtor(Object* apThis)
+void MenuTopicManager_dtor(MenuTopicManager* apThis)
 {
 	apThis->pVtable = MenuTopicManager_vftable_MenuOpenCloseEvent;
 	apThis->pVtable8 = MenuTopicManager_vftable_PositionPlayerEvent;
 	MenuTopicManager_ClearData();
 	BSTEventSource_MenuOpenCloseEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->k18, apThis);
-	unsigned __int64 u202 = apThis->u20;
+	unsigned __int64 u202 = apThis->pInputLayer;
 	if (u202)
 	{
 	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
@@ -425,12 +425,12 @@ namespace ns_MenuTopicManager_ProcessEvent_PositionPlayerEvent {
 extern "C" void* pPlayer_2;
 extern "C" void MenuTopicManager_SpeakerShutMenu(void* self, int edx, void* r8, bool r9);
 
-struct Cls {
+struct MenuTopicManager {
     uint8_t unk00[0x45];
     uint8_t b45;
 };
 
-extern "C" int MenuTopicManager_ProcessEvent_PositionPlayerEvent(Cls* self, int* arg)
+extern "C" int MenuTopicManager_ProcessEvent_PositionPlayerEvent(MenuTopicManager* self, int* arg)
 {
     if (self->b45 == 0 && *arg == 0) {
         void* p = pPlayer_2;
@@ -863,18 +863,18 @@ unsigned char MenuTopicManager_IsCraftingMenuOpen()
 
 // @f4 0x140ca3080
 namespace ns_MenuTopicManager_ResetLookTimer {
-struct Object
+struct MenuTopicManager
 {
     void MenuTopicManager_ResetLookTimer();
 
     uint8_t unk00[0x28];
-    uint32_t value; // 0x28
+    uint32_t fReLookTimer; // 0x28
 };
 
 // Sets the field at 0x28 to 0xc0000000.
-void Object::MenuTopicManager_ResetLookTimer()
+void MenuTopicManager::MenuTopicManager_ResetLookTimer()
 {
-    value = 0xc0000000;
+    fReLookTimer = 0xc0000000;
 }
 }   // namespace ns_MenuTopicManager_ResetLookTimer
 
@@ -892,20 +892,20 @@ void MenuTopicManager_SetOutofDialogueMenuTimer(Self* self, float value)
 
 // @f4 0x140ca30d0
 namespace ns_MenuTopicManager_UpdateOutofDialogueMenuTimer {
-struct Object;
+struct MenuTopicManager;
 
-struct Object
+struct MenuTopicManager
 {
 	char pad00[0x2c];
-	float f2c;
+	float fNotInMenuTimer;
 };
 
 extern float appTimer_fDelta;
 
-void MenuTopicManager_UpdateOutofDialogueMenuTimer(Object* apThis)
+void MenuTopicManager_UpdateOutofDialogueMenuTimer(MenuTopicManager* apThis)
 {
-	float v0 = apThis->f2c - appTimer_fDelta;
-	apThis->f2c = v0;
+	float v0 = apThis->fNotInMenuTimer - appTimer_fDelta;
+	apThis->fNotInMenuTimer = v0;
 }
 }   // namespace ns_MenuTopicManager_UpdateOutofDialogueMenuTimer
 
@@ -925,11 +925,11 @@ void MenuTopicManager_StopCamera()
 namespace ns_MenuTopicManager_GetActorIsInDialogue {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 
-struct Cls {
+struct MenuTopicManager {
     uint8_t unk00[0x14];
 };
 
-extern "C" void* MenuTopicManager_GetActorIsInDialogue(Cls* self)
+extern "C" void* MenuTopicManager_GetActorIsInDialogue(MenuTopicManager* self)
 {
     void* result = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&self->unk00[0x14], &result);
@@ -971,11 +971,11 @@ void MenuTopicManager_SetLastSpeaker(char* self, char* apActor)
 namespace ns_MenuTopicManager_GetSpeakerAsActor {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 
-struct Cls {
+struct MenuTopicManager {
     uint8_t unk00[0x14];
 };
 
-extern "C" bool MenuTopicManager_GetSpeakerAsActor(Cls* self, void** out)
+extern "C" bool MenuTopicManager_GetSpeakerAsActor(MenuTopicManager* self, void** out)
 {
     void* result = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&self->unk00[0x14], &result);
@@ -1007,19 +1007,19 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocati
 extern "C" void* BGSScene_FindSceneCenterPoint(void* self, void* out, uint32_t flags);
 extern "C" uint32_t BGSScene_GetActorCount(void* self);
 
-struct Cls {
+struct MenuTopicManager {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t hSpeaker;
     uint8_t unk18[0x24];
-    uint32_t unk3c;
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
+    uint32_t CenterPoint_x;
+    uint32_t CenterPoint_y;
+    uint32_t CenterPoint_z;
+    uint32_t uiNumRefsInScene;
 };
 
-extern "C" void MenuTopicManager_ComputeCenterPoint(Cls* self)
+extern "C" void MenuTopicManager_ComputeCenterPoint(MenuTopicManager* self)
 {
-    uint32_t handle = self->unk14;
+    uint32_t handle = self->hSpeaker;
     void* result = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &result);
     void* ptr = result;
@@ -1029,10 +1029,10 @@ extern "C" void MenuTopicManager_ComputeCenterPoint(Cls* self)
         if (obj != nullptr) {
             uint32_t tmp[4];
             void* v = BGSScene_FindSceneCenterPoint(obj, tmp, 0);
-            self->unk3c = *reinterpret_cast<uint32_t*>(v);
-            self->unk40 = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(v) + 4);
-            self->unk44 = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(v) + 8);
-            self->unk48 = BGSScene_GetActorCount(obj);
+            self->CenterPoint_x = *reinterpret_cast<uint32_t*>(v);
+            self->CenterPoint_y = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(v) + 4);
+            self->CenterPoint_z = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(v) + 8);
+            self->uiNumRefsInScene = BGSScene_GetActorCount(obj);
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
@@ -1199,8 +1199,8 @@ void MenuTopicManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x140ca4510
 namespace ns_MenuTopicManager_LoadGame {
-struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void*);};struct Point{float x,y,z;};struct Object{unsigned f0;unsigned f4;unsigned f8;unsigned fc;unsigned f10;unsigned f14;unsigned f18;unsigned f1c;unsigned f20;unsigned f24;unsigned f28;unsigned f2c;unsigned f30;unsigned f34;unsigned f38;Point p3c;unsigned f48;unsigned char f4c;unsigned char f4d;unsigned char f4e;unsigned char f4f;unsigned char f50;unsigned char f51;unsigned char f52;unsigned char f53;unsigned char f54;unsigned char f55;unsigned char f56;void MenuTopicManager_LoadGame(Buffer*);};
-void Object::MenuTopicManager_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&f18);b->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&f14);b->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&p3c,12,4);b->BGSLoadGameBuffer_LoadDataEndian(&f48,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f4c,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f4d,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f4e,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f4f,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f50,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f52,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f56,1,1);}
+struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void*);};struct Point{float x,y,z;};struct MenuTopicManager{unsigned f0;unsigned f4;unsigned f8;unsigned fc;unsigned f10;unsigned f14;unsigned f18;unsigned f1c;unsigned f20;unsigned f24;unsigned f28;unsigned f2c;unsigned f30;unsigned f34;unsigned f38;Point p3c;unsigned f48;unsigned char f4c;unsigned char f4d;unsigned char f4e;unsigned char f4f;unsigned char f50;unsigned char f51;unsigned char f52;unsigned char f53;unsigned char f54;unsigned char f55;unsigned char f56;void MenuTopicManager_LoadGame(BGSLoadGameBuffer*);};
+void MenuTopicManager::MenuTopicManager_LoadGame(BGSLoadGameBuffer*b){b->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&f18);b->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&f14);b->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&p3c,12,4);b->BGSLoadGameBuffer_LoadDataEndian(&f48,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f4c,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f4d,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f4e,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f4f,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f50,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f52,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f56,1,1);}
 }   // namespace ns_MenuTopicManager_LoadGame
 
 // @f4 0x140ca4630
@@ -1292,46 +1292,46 @@ extern const LocalObjectRefHandle BSUntypedPointerHandle_21_5_hNull;   // the nu
 
 class BGSLoadGameBuffer;
 
-class LocalMenuTopicManager
+class MenuTopicManager
 {
 public:
     void Revert(BGSLoadGameBuffer* apBuffer);
     void ClearState()
     {
-        bFlag56 = false; bFlag57 = false;
-        bFlag58 = false;
-        fTimeRemaining = 3.402823466e+38F;
-        fElapsed = 0;
-        bFlag4d = false;
-        uiTopicCount = 0;
-        bFlag55 = false;
-        bFlag53 = false;
+        b3rdPersonCameraReady = false; bFlag57 = false;
+        bSpeechChallengeAlwaysFail = false;
+        fRestartMenuOnFocus = 3.402823466e+38F;
+        fMenuStart = 0;
+        bShutMenu = false;
+        fNotInMenuTimer = 0;
+        bAllowInput = false;
+        bShowhelpbutton = false;
     }
 
     uint8_t unk00[0x14];
-    LocalObjectRefHandle hLastSpeaker;
+    LocalObjectRefHandle hSpeaker;
     LocalObjectRefHandle hCurrentSpeaker;
     uint8_t unk1c[0x20 - 0x1c];
     LocalBSTSmartPointer<LocalBSInputEnableLayer> spInputLayer;
     uint8_t unk28[0x2c - 0x28];
-    uint32_t uiTopicCount;
-    float fTimeRemaining;
-    float fElapsed;
+    uint32_t fNotInMenuTimer;
+    float fRestartMenuOnFocus;
+    float fMenuStart;
     uint8_t unk38[0x4d - 0x38];
-    bool bFlag4d;
+    bool bShutMenu;
     uint8_t unk4e[0x53 - 0x4e];
-    bool bFlag53;
-    bool bFlag54;
-    bool bFlag55;
-    bool bFlag56; bool bFlag57;
-    bool bFlag58;
+    bool bShowhelpbutton;
+    bool bNeedEnterDialogueAction;
+    bool bAllowInput;
+    bool b3rdPersonCameraReady; bool bFlag57;
+    bool bSpeechChallengeAlwaysFail;
 };
 
-void LocalMenuTopicManager::Revert(BGSLoadGameBuffer*)
+void MenuTopicManager::Revert(BGSLoadGameBuffer*)
 {
     hCurrentSpeaker = BSUntypedPointerHandle_21_5_hNull;
-    hLastSpeaker = BSUntypedPointerHandle_21_5_hNull;
-    bFlag54 = false;
+    hSpeaker = BSUntypedPointerHandle_21_5_hNull;
+    bNeedEnterDialogueAction = false;
     spInputLayer.reset();
     ClearState();
 }

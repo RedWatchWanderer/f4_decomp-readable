@@ -363,7 +363,7 @@ void StartMenuBase_PrepSaveGameScreenshot(char* self, char* aiSaveIndex, char* a
 // @f4 0x140bbce70
 namespace ns_StartMenuBase_CheckForValidSavedGame {
 // A Scaleform value (type in the low bits of the flags).  src: modding community (GFx::Value)
-struct GFxValue {
+struct Value {
     bool IsObject() const { return (type & 0x8f) == 0xa; }
 
     void* objectInterface;
@@ -384,7 +384,7 @@ void MessageMenuManager_CreateOKMessage(MessageQueue* queue, const char* menu, v
 void Scaleform_GFx_Value_ObjectInterface_Invoke(void* objectInterface, void* data, void* result, const char* method, void* arguments, void* argumentCount, bool isObject);
 
 // Asks the menu to confirm loading the save, or shows the default message when it cannot be loaded.
-void StartMenuBase_CheckForValidSavedGame(void* unused, GFxValue* menu, uint32_t saveId) {
+void StartMenuBase_CheckForValidSavedGame(void* unused, Value* menu, uint32_t saveId) {
     if (!UISaveLoadManager_IsSaveValid(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, saveId)) {
         MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, sSaveGameCorruptMenuMessage_uValue_str, 0, 6, false);
         return;
@@ -395,10 +395,10 @@ void StartMenuBase_CheckForValidSavedGame(void* unused, GFxValue* menu, uint32_t
 
 // @f4 0x140bbcf10
 namespace ns_StartMenuBase_ShouldHandleEvent {
-struct Object;
+struct InputEvent;
 struct Object2;
 
-struct Object
+struct InputEvent
 {
     virtual void vf0();
     virtual void vf1();
@@ -417,7 +417,7 @@ unsigned char IMenu_ShouldHandleEvent(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QRightStick_RightStickStr();
 
-bool StartMenuBase_ShouldHandleEvent(void* apArg1, Object* apArg2)
+bool StartMenuBase_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
 {
     unsigned char result = IMenu_ShouldHandleEvent(apArg1, apArg2);
     if (result == 0)
@@ -889,14 +889,14 @@ void BSTGlobalEvent_Notify_ColorUpdateEvent(Item* item)
 
 // @f4 0x140bbe530
 namespace ns_BSGFxObject_make_unique_ptr_Value_17 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -917,7 +917,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_17(Holder* target, void* first, void* second)
@@ -931,14 +931,14 @@ void BSGFxObject_make_unique_ptr_Value_17(Holder* target, void* first, void* sec
 
 // @f4 0x140bbe5f0
 namespace ns_BSGFxObject_make_unique_ptr_Value_18 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -959,7 +959,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_18(Holder* target, void* first, void* second)
@@ -973,14 +973,14 @@ void BSGFxObject_make_unique_ptr_Value_18(Holder* target, void* first, void* sec
 
 // @f4 0x140bbe6b0
 namespace ns_BSGFxObject_make_unique_ptr_Value_19 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1001,7 +1001,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_19(Holder* target, void* first, void* second)
@@ -1015,14 +1015,14 @@ void BSGFxObject_make_unique_ptr_Value_19(Holder* target, void* first, void* sec
 
 // @f4 0x140bbe770
 namespace ns_BSGFxObject_make_unique_ptr_Value_20 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1043,7 +1043,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_20(Holder* target, void* first, void* second)
@@ -1057,14 +1057,14 @@ void BSGFxObject_make_unique_ptr_Value_20(Holder* target, void* first, void* sec
 
 // @f4 0x140bbe830
 namespace ns_BSGFxObject_make_unique_ptr_Value_23 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1085,7 +1085,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_23(Holder* target, void* first, void* second)
@@ -1099,14 +1099,14 @@ void BSGFxObject_make_unique_ptr_Value_23(Holder* target, void* first, void* sec
 
 // @f4 0x140bbe8f0
 namespace ns_BSGFxObject_make_unique_ptr_Value_27 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1127,7 +1127,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_27(Holder* target, void* first, void* second)
@@ -1141,14 +1141,14 @@ void BSGFxObject_make_unique_ptr_Value_27(Holder* target, void* first, void* sec
 
 // @f4 0x140bbe9b0
 namespace ns_BSGFxObject_make_unique_ptr_Value_28 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1169,7 +1169,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_28(Holder* target, void* first, void* second)
@@ -1183,14 +1183,14 @@ void BSGFxObject_make_unique_ptr_Value_28(Holder* target, void* first, void* sec
 
 // @f4 0x140bbea70
 namespace ns_BSGFxObject_make_unique_ptr_Value_29 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1211,7 +1211,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_29(Holder* target, void* first, void* second)
@@ -1225,14 +1225,14 @@ void BSGFxObject_make_unique_ptr_Value_29(Holder* target, void* first, void* sec
 
 // @f4 0x140bbeb30
 namespace ns_BSGFxObject_make_unique_ptr_Value_35 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1253,7 +1253,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_35(Holder* target, void* first, void* second)
@@ -1267,14 +1267,14 @@ void BSGFxObject_make_unique_ptr_Value_35(Holder* target, void* first, void* sec
 
 // @f4 0x140bbebf0
 namespace ns_BSGFxObject_make_unique_ptr_Value_39 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1295,7 +1295,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_39(Holder* target, void* first, void* second)
@@ -1309,14 +1309,14 @@ void BSGFxObject_make_unique_ptr_Value_39(Holder* target, void* first, void* sec
 
 // @f4 0x140bbecb0
 namespace ns_BSGFxObject_make_unique_ptr_Value_40 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1337,7 +1337,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_40(Holder* target, void* first, void* second)
@@ -1351,14 +1351,14 @@ void BSGFxObject_make_unique_ptr_Value_40(Holder* target, void* first, void* sec
 
 // @f4 0x140bbed70
 namespace ns_BSGFxObject_make_unique_ptr_Value_41 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1379,7 +1379,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_41(Holder* target, void* first, void* second)
@@ -1393,14 +1393,14 @@ void BSGFxObject_make_unique_ptr_Value_41(Holder* target, void* first, void* sec
 
 // @f4 0x140bbee30
 namespace ns_BSGFxObject_make_unique_ptr_Value_47 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1421,7 +1421,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_47(Holder* target, void* first, void* second)
@@ -1435,14 +1435,14 @@ void BSGFxObject_make_unique_ptr_Value_47(Holder* target, void* first, void* sec
 
 // @f4 0x140bbeef0
 namespace ns_BSGFxObject_make_unique_ptr_Value_57 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1463,7 +1463,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_57(Holder* target, void* first, void* second)
@@ -1477,14 +1477,14 @@ void BSGFxObject_make_unique_ptr_Value_57(Holder* target, void* first, void* sec
 
 // @f4 0x140bbefb0
 namespace ns_BSGFxObject_make_unique_ptr_Value_12 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1505,7 +1505,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_12(Holder* target, void* first, void* second)
@@ -1519,14 +1519,14 @@ void BSGFxObject_make_unique_ptr_Value_12(Holder* target, void* first, void* sec
 
 // @f4 0x140bbf070
 namespace ns_BSGFxObject_make_unique_ptr_Value_14 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1547,7 +1547,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_14(Holder* target, void* first, void* second)
@@ -1561,14 +1561,14 @@ void BSGFxObject_make_unique_ptr_Value_14(Holder* target, void* first, void* sec
 
 // @f4 0x140bbf130
 namespace ns_BSGFxObject_make_unique_ptr_Value_15 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -1589,7 +1589,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_15(Holder* target, void* first, void* second)

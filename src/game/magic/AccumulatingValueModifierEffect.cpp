@@ -920,7 +920,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -934,7 +934,7 @@ struct Source {
 void BSTArray_ForEach_FindMaxMagnitudeVisitor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_FindMaxMagnitudeVisitor(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_FindMaxMagnitudeVisitor(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -954,7 +954,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -968,7 +968,7 @@ struct Source {
 void BSTArray_ForEach_FinishActiveEffectVisitor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_FinishActiveEffectVisitor(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_FinishActiveEffectVisitor(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;

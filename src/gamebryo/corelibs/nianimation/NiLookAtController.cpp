@@ -286,9 +286,9 @@ extern "C" void NiLookAtController_SaveBinary(Cls_141c3d440* self, Cls_141c3d440
 // @f4 0x141c3d4a0
 namespace ns_NiLookAtController_IsEqual {
 // src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
-class NiLookAtTarget {
+class NiAVObject {
 public:
-    virtual ~NiLookAtTarget();
+    virtual ~NiAVObject();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -319,7 +319,7 @@ public:
     virtual void Unk28();
     virtual void Unk29();
     virtual void Unk30();
-    virtual bool IsEqual(NiLookAtTarget* other);
+    virtual bool IsEqual(NiAVObject* other);
 };
 
 // src: RTTI (.?AVNiLookAtController@@); fields from this function, names from the modding community (Gamebryo)
@@ -338,7 +338,7 @@ public:
     NiObjectNET* m_pkTarget;
     NiTimeController* m_spNext_m_pObject;
     void* unk48;
-    NiLookAtTarget* lookAtTarget;  // 50
+    NiAVObject* lookAtTarget;  // 50
 };
 
 bool NiTimeController_IsEqual(NiLookAtController* controller, NiLookAtController* other);  // the base IsEqual

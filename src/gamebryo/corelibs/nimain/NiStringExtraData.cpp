@@ -39,16 +39,16 @@
 
 // @f4 0x141ba9ed0
 namespace ns_NiStringExtraData_CopyMembers {
-struct Object;
+struct NiStringExtraData;
 struct Arg1;
 
-struct Object
+struct NiStringExtraData
 {
 	char pad00[0x18];
 	Member18_Object k18;
 };
 
-struct Member18_Arg1
+struct BSFixedString
 {
 	char data[0x8];
 };
@@ -56,13 +56,13 @@ struct Member18_Arg1
 struct Arg1
 {
 	char pad00[0x18];
-	Member18_Arg1 k18;
+	BSFixedString k18;
 };
 
 void NiExtraData_CopyMembers();
 void BSFixedString_operator_assign(void*, void*);
 
-void NiStringExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiStringExtraData_CopyMembers(NiStringExtraData* apThis, Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
 	BSFixedString_operator_assign(&apArg1->k18, &apThis->k18);

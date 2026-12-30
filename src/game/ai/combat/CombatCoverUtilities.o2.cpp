@@ -599,10 +599,10 @@ namespace ns_CombatCoverLocation_HasCoverStance {
 // nothing anywhere refers to either, so both keep a placeholder built from the address.  The structure
 // below is the read and nothing more - the code touches one dword at +0xa8 and writes nothing at all, so
 // everything before that offset stays one opaque block rather than fields invented to fill it.
-struct Holder
+struct CombatCoverLocation
 {
     unsigned char gap_00[0xa8];                 // +0x00: never looked at here
-    unsigned int field_a8;                      // +0xa8: the only storage this function reaches
+    unsigned int eActorStance;                      // +0xa8: the only storage this function reaches
 };
 
 // Asks whether the stored value sits inside the closed range 2 through 5.  The value is read once and the
@@ -615,9 +615,9 @@ struct Holder
 // out by hand instead - even at the same length - lands the load in a different register and subtracts the
 // other way round.  Which side of the range the value comes from is not part of the question: read as a
 // signed number the same two ends fold the same way, so nothing here says how the field was declared.
-bool CombatCoverLocation_HasCoverStance(const Holder *self)
+bool CombatCoverLocation_HasCoverStance(const CombatCoverLocation *self)
 {
-    unsigned int value = self->field_a8;
+    unsigned int value = self->eActorStance;
 
     return value >= 2 && value <= 5;
 }
@@ -990,12 +990,12 @@ void CombatBlackboardMember_MergeObjects_NiPointer(CombatBlackboardMember<Combat
 
 // @f4 0x1410205d0
 namespace ns_CombatCoverLocation_QActive {
-struct Obj {
+struct CombatCoverLocation {
     char m_pad_0x0[0xac];
-    unsigned m_value;
+    unsigned Flags;
 };
 
-unsigned CombatCoverLocation_QActive(Obj* self) { return (self->m_value >> 13) & 1; }
+unsigned CombatCoverLocation_QActive(CombatCoverLocation* self) { return (self->Flags >> 13) & 1; }
 }   // namespace ns_CombatCoverLocation_QActive
 
 // @f4 0x1410205e0
@@ -1141,40 +1141,40 @@ bool StateBitsObject::CombatCoverData_QBothEdgesOpen() const
 // @f4 0x141020680
 namespace ns_CombatCoverSearchData_QCanCrouch {
 // An object with two byte counters at +0x2E and +0x2F (its earlier fields are not known here).
-struct ByteCounterObject
+struct CombatCoverSearchData
 {
 	void* unk00;
-	void* unk08;
-	void* unk10;
+	void* OptimalRange;
+	void* MaximumRange;
 	void* unk18;
 	void* unk20;
 	int unk28;
 	short unk2C;
-	unsigned char m_limit;  // 2E
-	unsigned char m_count;  // 2F
+	unsigned char ucActorStandCoverHeight;  // 2E
+	unsigned char ucActorCrouchCoverHeight;  // 2F
 
 	bool CombatCoverSearchData_QCanCrouch() const;
 };
 
 // Whether the count at +0x2F is below the limit at +0x2E.
-bool ByteCounterObject::CombatCoverSearchData_QCanCrouch() const
+bool CombatCoverSearchData::CombatCoverSearchData_QCanCrouch() const
 {
-	return m_count < m_limit;
+	return ucActorCrouchCoverHeight < ucActorStandCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QCanCrouch
 
 // @f4 0x141020690
 namespace ns_CombatCoverEdgeSegment_QCenter {
-struct Object;
+struct CombatCoverEdgeSegment;
 
-struct Object
+struct CombatCoverEdgeSegment
 {
 	char pad00[0x8];
 	float f8;
 	float fc;
 };
 
-float CombatCoverEdgeSegment_QCenter(Object* apThis)
+float CombatCoverEdgeSegment_QCenter(CombatCoverEdgeSegment* apThis)
 {
 
 	return (apThis->fc + apThis->f8) * 0.5f;
@@ -1186,14 +1186,14 @@ namespace ns_BSNavmeshCoverEdge_QContinuous_CombatCoverUtilities {
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK;
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask;
 
-struct FlagsHolder {
-    int unk00;
-    uint32_t flags;
+struct BSNavmeshCoverEdge {
+    int usVertexArray;
+    uint32_t uiData;
 };
 
-uint32_t BSNavmeshCoverEdge_QContinuous_CombatCoverUtilities(const FlagsHolder* holder)
+uint32_t BSNavmeshCoverEdge_QContinuous_CombatCoverUtilities(const BSNavmeshCoverEdge* holder)
 {
-    return (BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask | BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) & holder->flags;
+    return (BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask | BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) & holder->uiData;
 }
 }   // namespace ns_BSNavmeshCoverEdge_QContinuous_CombatCoverUtilities
 
@@ -1262,32 +1262,32 @@ unsigned short CombatCoverEdgeLocation_QCoverEdgeIndex(const unsigned short* val
 
 // @f4 0x1410206f0
 namespace ns_CombatNavmeshCoverEdge_QCoverEdgeIndex {
-struct UnkObject {
+struct CombatNavmeshCoverEdge {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t hEdge_pNavMesh;
     uint64_t unk20;
     uint64_t unk28;
-    uint32_t unk30;
-    uint16_t unk34;
+    uint32_t uiCoverKey;
+    uint16_t usCoverEdgeIndex;
 };
 
-unsigned int CombatNavmeshCoverEdge_QCoverEdgeIndex(UnkObject* self) {
-    return self->unk34;
+unsigned int CombatNavmeshCoverEdge_QCoverEdgeIndex(CombatNavmeshCoverEdge* self) {
+    return self->usCoverEdgeIndex;
 }
 }   // namespace ns_CombatNavmeshCoverEdge_QCoverEdgeIndex
 
 // @f4 0x141020700
 namespace ns_CombatCoverSearch_QCoverEdgeLocation {
 // An object whose array of pointer-sized entries starts at the pointer held at +0xB8.
-struct EntryArrayOwner
+struct CombatCoverSearch
 {
 	void* unk00;
 	void* unk08;
 	void* unk10;
-	void* unk18;
-	void* unk20;
+	void* SearchData_OptimalRange;
+	void* SearchData_MaximumRange;
 	void* unk28;
 	void* unk30;
 	void* unk38;
@@ -1296,25 +1296,25 @@ struct EntryArrayOwner
 	void* unk50;
 	void* unk58;
 	void* unk60;
-	void* unk68;
+	void* SearchData_SecondaryThreatArray_pBuffer;
 	void* unk70;
 	void* unk78;
-	void* unk80;
-	void* unk88;
+	void* SearchData_spAimController;
+	void* CoverEdgeArray_pBuffer;
 	void* unk90;
 	void* unk98;
-	void* unkA0;
+	void* CoverEdgeSegmentArray_pBuffer;
 	void* unkA8;
 	void* unkB0;
-	void** m_entries;  // B8
+	void** CoverEdgeLocationArray_pBuffer;  // B8
 
 	void** CombatCoverSearch_QCoverEdgeLocation(unsigned int a_index);
 };
 
 // Returns the address of entry a_index.
-void** EntryArrayOwner::CombatCoverSearch_QCoverEdgeLocation(unsigned int a_index)
+void** CombatCoverSearch::CombatCoverSearch_QCoverEdgeLocation(unsigned int a_index)
 {
-	return &m_entries[a_index];
+	return &CoverEdgeLocationArray_pBuffer[a_index];
 }
 }   // namespace ns_CombatCoverSearch_QCoverEdgeLocation
 
@@ -1363,19 +1363,19 @@ const uint64_t* GetQwordArrayEntryAtA0Stride18(const uint64_t* const* fields, ui
 
 // @f4 0x141020740
 namespace ns_CombatCoverEdgeLocation_QCoverEdgeSegmentIndex {
-struct UnkObject {
-    uint16_t unk00;
-    uint16_t unk02;
+struct CombatCoverEdgeLocation {
+    uint16_t usCoverEdgeIndex;
+    uint16_t usCoverEdgeSegmentIndex;
 };
 
-unsigned int CombatCoverEdgeLocation_QCoverEdgeSegmentIndex(UnkObject* self) {
-    return self->unk02;
+unsigned int CombatCoverEdgeLocation_QCoverEdgeSegmentIndex(CombatCoverEdgeLocation* self) {
+    return self->usCoverEdgeSegmentIndex;
 }
 }   // namespace ns_CombatCoverEdgeLocation_QCoverEdgeSegmentIndex
 
 // @f4 0x141020750
 namespace ns_CombatNavmeshCoverEdge_QCoverKey {
-struct UnknownRecord
+struct CombatNavmeshCoverEdge
 {
     int unk00;
     int unk04;
@@ -1387,13 +1387,13 @@ struct UnknownRecord
     int unk1c;
     int unk20;
     int unk24;
-    int unk28;
+    int hEdge_iEdgeIndex;
     int unk2c;
-    int unk30;
+    int uiCoverKey;
 };
-int CombatNavmeshCoverEdge_QCoverKey(const UnknownRecord* record)
+int CombatNavmeshCoverEdge_QCoverKey(const CombatNavmeshCoverEdge* record)
 {
-    return record->unk30;
+    return record->uiCoverKey;
 }
 }   // namespace ns_CombatNavmeshCoverEdge_QCoverKey
 
@@ -1460,20 +1460,20 @@ COVER_TYPE CombatCoverLocation::QCoverType() const
 
 // @f4 0x1410207f0
 namespace ns_CombatCoverSearchData_QCrouchCoverHeight {
-struct UnkObject {
+struct CombatCoverSearchData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t OptimalRange;
+    uint64_t MaximumRange;
     uint64_t unk18;
     uint64_t unk20;
     uint32_t unk28;
     uint16_t unk2C;
-    uint8_t unk2E;
-    uint8_t unk2F;
+    uint8_t ucActorStandCoverHeight;
+    uint8_t ucActorCrouchCoverHeight;
 };
 
-unsigned int CombatCoverSearchData_QCrouchCoverHeight(UnkObject* self) {
-    return self->unk2F;
+unsigned int CombatCoverSearchData_QCrouchCoverHeight(CombatCoverSearchData* self) {
+    return self->ucActorCrouchCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QCrouchCoverHeight
 
@@ -1535,28 +1535,28 @@ void* CombatCoverEdge_QEdge(void* value)
 
 // @f4 0x141020870
 namespace ns_CombatNavmeshCoverEdge_QEdge {
-struct UnkObject {
+struct CombatNavmeshCoverEdge {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint8_t unk18;
 };
 
-void* CombatNavmeshCoverEdge_QEdge(UnkObject* self) {
+void* CombatNavmeshCoverEdge_QEdge(CombatNavmeshCoverEdge* self) {
     return &self->unk18;
 }
 }   // namespace ns_CombatNavmeshCoverEdge_QEdge
 
 // @f4 0x141020880
 namespace ns_CoverSegment_QEndIndex {
-struct UnkObject {
+struct CoverSegment {
     uint64_t unk00;
-    uint16_t unk08;
-    uint16_t unk0A;
+    uint16_t usStartIndex;
+    uint16_t usEndIndex;
 };
 
-unsigned int CoverSegment_QEndIndex(UnkObject* self) {
-    return self->unk0A;
+unsigned int CoverSegment_QEndIndex(CoverSegment* self) {
+    return self->usEndIndex;
 }
 }   // namespace ns_CoverSegment_QEndIndex
 
@@ -1607,17 +1607,17 @@ bool CombatCoverData_QExtendEdge_Object::CombatCoverData_QExtendEdge(int32_t whi
 // @f4 0x1410208e0
 namespace ns_CombatCoverData_QFlags {
 // Reasoned: whether all bits of the mask are set in the 16-bit flags at 0x06.
-struct CombatCoverData_QFlags_Object
+struct CombatCoverData
 {
     bool CombatCoverData_QFlags(uint16_t mask) const;
 
     uint8_t  unk00[6];
-    uint16_t flags; // 0x06
+    uint16_t Flags; // 0x06
 };
 
-bool CombatCoverData_QFlags_Object::CombatCoverData_QFlags(uint16_t mask) const
+bool CombatCoverData::CombatCoverData_QFlags(uint16_t mask) const
 {
-    return (flags & mask) == mask;
+    return (Flags & mask) == mask;
 }
 }   // namespace ns_CombatCoverData_QFlags
 
@@ -1785,17 +1785,17 @@ struct BSNavmeshCoverEdge_QHasLOS_uint_Info
 extern const BSNavmeshCoverEdge_QHasLOS_uint_Info BSNavmeshCoverEdgeBase_LOS_MASK[]; // 16-byte entries
 
 // Reasoned: this object's flags (0x04) under the mask for entry i.
-struct BSNavmeshCoverEdge_QHasLOS_uint_Object
+struct BSNavmeshCoverEdge
 {
     uint32_t BSNavmeshCoverEdge_QHasLOS_uint(uint32_t index) const;
 
-    uint32_t unk00;
-    uint32_t flags; // 0x04
+    uint32_t usVertexArray;
+    uint32_t uiData; // 0x04
 };
 
-uint32_t BSNavmeshCoverEdge_QHasLOS_uint_Object::BSNavmeshCoverEdge_QHasLOS_uint(uint32_t index) const
+uint32_t BSNavmeshCoverEdge::BSNavmeshCoverEdge_QHasLOS_uint(uint32_t index) const
 {
-    return BSNavmeshCoverEdgeBase_LOS_MASK[index].mask & flags;
+    return BSNavmeshCoverEdgeBase_LOS_MASK[index].mask & uiData;
 }
 }   // namespace ns_BSNavmeshCoverEdge_QHasLOS_uint
 
@@ -1804,32 +1804,32 @@ namespace ns_BSNavmeshCoverEdge_QHasLOS_CombatCoverUtilities {
 extern uint32_t BSNavmeshCoverEdgeBase_LOS_MASK;
 extern uint32_t BSNavmeshCoverEdgeBase_LOS_MASK_1_uiMask;
 
-struct FlagsHolder {
-    int unk00;
-    uint32_t flags;
+struct BSNavmeshCoverEdge {
+    int usVertexArray;
+    uint32_t uiData;
 };
 
-uint32_t BSNavmeshCoverEdge_QHasLOS_CombatCoverUtilities(const FlagsHolder* holder)
+uint32_t BSNavmeshCoverEdge_QHasLOS_CombatCoverUtilities(const BSNavmeshCoverEdge* holder)
 {
-    return (BSNavmeshCoverEdgeBase_LOS_MASK_1_uiMask | BSNavmeshCoverEdgeBase_LOS_MASK) & holder->flags;
+    return (BSNavmeshCoverEdgeBase_LOS_MASK_1_uiMask | BSNavmeshCoverEdgeBase_LOS_MASK) & holder->uiData;
 }
 }   // namespace ns_BSNavmeshCoverEdge_QHasLOS_CombatCoverUtilities
 
 // @f4 0x1410209a0
 namespace ns_CombatCoverSearchData_QHighCoverHeight {
-struct UnkObject {
+struct CombatCoverSearchData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t OptimalRange;
+    uint64_t MaximumRange;
     uint64_t unk18;
     uint64_t unk20;
     uint32_t unk28;
-    uint8_t unk2C;
-    uint8_t unk2D;
+    uint8_t ucActorMidCoverHeight;
+    uint8_t ucActorHighCoverHeight;
 };
 
-unsigned int CombatCoverSearchData_QHighCoverHeight(UnkObject* self) {
-    return self->unk2D;
+unsigned int CombatCoverSearchData_QHighCoverHeight(CombatCoverSearchData* self) {
+    return self->ucActorHighCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QHighCoverHeight
 
@@ -1866,36 +1866,36 @@ bool IsLeadingValueOne(const uint32_t* value) {
 
 // @f4 0x1410209f0
 namespace ns_CombatCoverSearchData_QLowCoverHeight {
-struct UnkObject {
+struct CombatCoverSearchData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t OptimalRange;
+    uint64_t MaximumRange;
     uint64_t unk18;
     uint64_t unk20;
     uint16_t unk28;
-    uint8_t unk2A;
+    uint8_t ucActorLowCoverHeight;
 };
 
-unsigned int CombatCoverSearchData_QLowCoverHeight(UnkObject* self) {
-    return self->unk2A;
+unsigned int CombatCoverSearchData_QLowCoverHeight(CombatCoverSearchData* self) {
+    return self->ucActorLowCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QLowCoverHeight
 
 // @f4 0x141020a00
 namespace ns_CombatCoverSearchData_QLowNarrowCoverHeight {
-struct UnkObject {
+struct CombatCoverSearchData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t OptimalRange;
+    uint64_t MaximumRange;
     uint64_t unk18;
     uint64_t unk20;
     uint16_t unk28;
-    uint8_t unk2A;
-    uint8_t unk2B;
+    uint8_t ucActorLowCoverHeight;
+    uint8_t ucActorLowNarrowCoverHeight;
 };
 
-unsigned int CombatCoverSearchData_QLowNarrowCoverHeight(UnkObject* self) {
-    return self->unk2B;
+unsigned int CombatCoverSearchData_QLowNarrowCoverHeight(CombatCoverSearchData* self) {
+    return self->ucActorLowNarrowCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QLowNarrowCoverHeight
 
@@ -1933,14 +1933,14 @@ const void* BGSProcedureRangeExecState::FixedStrings_QMantleHeight() const
 
 // @f4 0x141020a30
 namespace ns_CombatCoverData_QMaxCoverHeight {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
-    uint8_t unk05;
+struct CombatCoverData {
+    uint32_t eCoverType;
+    uint8_t ucMinCoverHeight;
+    uint8_t ucMaxCoverHeight;
 };
 
-unsigned int CombatCoverData_QMaxCoverHeight(UnkObject* self) {
-    return self->unk05;
+unsigned int CombatCoverData_QMaxCoverHeight(CombatCoverData* self) {
+    return self->ucMaxCoverHeight;
 }
 }   // namespace ns_CombatCoverData_QMaxCoverHeight
 
@@ -1953,46 +1953,46 @@ unsigned char CoverHeightArray_QMaxHeight(void* self) { return *(unsigned char*)
 
 // @f4 0x141020a50
 namespace ns_CombatCoverSearchData_QMidCoverHeight {
-struct UnkObject {
+struct CombatCoverSearchData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t OptimalRange;
+    uint64_t MaximumRange;
     uint64_t unk18;
     uint64_t unk20;
     uint32_t unk28;
-    uint8_t unk2C;
+    uint8_t ucActorMidCoverHeight;
 };
 
-unsigned int CombatCoverSearchData_QMidCoverHeight(UnkObject* self) {
-    return self->unk2C;
+unsigned int CombatCoverSearchData_QMidCoverHeight(CombatCoverSearchData* self) {
+    return self->ucActorMidCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QMidCoverHeight
 
 // @f4 0x141020a60
 namespace ns_CombatCoverData_QMinCoverHeight {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
+struct CombatCoverData {
+    uint32_t eCoverType;
+    uint8_t ucMinCoverHeight;
 };
 
-unsigned int CombatCoverData_QMinCoverHeight(UnkObject* self) {
-    return self->unk04;
+unsigned int CombatCoverData_QMinCoverHeight(CombatCoverData* self) {
+    return self->ucMinCoverHeight;
 }
 }   // namespace ns_CombatCoverData_QMinCoverHeight
 
 // @f4 0x141020a70
 namespace ns_CombatCoverSearchData_QMinCoverHeight {
-struct UnkObject {
+struct CombatCoverSearchData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t OptimalRange;
+    uint64_t MaximumRange;
     uint64_t unk18;
     uint64_t unk20;
-    uint8_t unk28;
+    uint8_t ucActorMinCoverHeight;
 };
 
-unsigned int CombatCoverSearchData_QMinCoverHeight(UnkObject* self) {
-    return self->unk28;
+unsigned int CombatCoverSearchData_QMinCoverHeight(CombatCoverSearchData* self) {
+    return self->ucActorMinCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QMinCoverHeight
 
@@ -2004,11 +2004,11 @@ unsigned char CoverHeightArray_QMinHeight(void* self) { return *(unsigned char*)
 // @f4 0x141020a90
 namespace ns_CombatCoverLocation_QNarrowCover {
 // An object with a signed 16-bit flag word at +0x6E (its earlier fields are not known here).
-struct ShortFlagObject
+struct CombatCoverLocation
 {
 	void* unk00;
 	void* unk08;
-	void* unk10;
+	void* CoverEdge_hEdge_pNavMeshInfo;
 	void* unk18;
 	void* unk20;
 	void* unk28;
@@ -2019,17 +2019,17 @@ struct ShortFlagObject
 	void* unk50;
 	void* unk58;
 	void* unk60;
-	int unk68;
+	int CoverEdgeSegment_eCoverType;
 	short unk6C;
-	short m_flags;  // 6E
+	short CoverEdgeSegment_Flags;  // 6E
 
 	unsigned int CombatCoverLocation_QNarrowCover() const;
 };
 
 // Bit 2 of the flag word, as 0 or 1.
-unsigned int ShortFlagObject::CombatCoverLocation_QNarrowCover() const
+unsigned int CombatCoverLocation::CombatCoverLocation_QNarrowCover() const
 {
-	return (m_flags & 4u) >> 2;
+	return (CoverEdgeSegment_Flags & 4u) >> 2;
 }
 }   // namespace ns_CombatCoverLocation_QNarrowCover
 
@@ -2041,22 +2041,22 @@ __int64 CombatCoverEdge_QNavmesh(const __int64* value)
 
 // @f4 0x141020ab0
 namespace ns_CombatNavmeshCoverEdge_QNavmesh {
-struct UnkObject {
+struct CombatNavmeshCoverEdge {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* unk18;
+    void* hEdge_pNavMesh;
 };
 
-void* CombatNavmeshCoverEdge_QNavmesh(UnkObject* self) {
-    return self->unk18;
+void* CombatNavmeshCoverEdge_QNavmesh(CombatNavmeshCoverEdge* self) {
+    return self->hEdge_pNavMesh;
 }
 }   // namespace ns_CombatNavmeshCoverEdge_QNavmesh
 
 // @f4 0x141020ac0
 namespace ns_CombatCoverEdge_QNormal {
-struct UnkObject {
-    uint64_t unk00;
+struct CombatCoverEdge {
+    uint64_t hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -2065,19 +2065,19 @@ struct UnkObject {
     uint8_t unk30;
 };
 
-void* CombatCoverEdge_QNormal(UnkObject* self) {
+void* CombatCoverEdge_QNormal(CombatCoverEdge* self) {
     return &self->unk30;
 }
 }   // namespace ns_CombatCoverEdge_QNormal
 
 // @f4 0x141020ad0
 namespace ns_CombatCoverLocation_QPartialCover {
-struct Obj {
+struct CombatCoverLocation {
     char m_pad_0x0[0xac];
-    unsigned m_value;
+    unsigned Flags;
 };
 
-unsigned CombatCoverLocation_QPartialCover(Obj* self) { return (self->m_value >> 10) & 1; }
+unsigned CombatCoverLocation_QPartialCover(CombatCoverLocation* self) { return (self->Flags >> 10) & 1; }
 }   // namespace ns_CombatCoverLocation_QPartialCover
 
 // @f4 0x141020ae0
@@ -2099,21 +2099,21 @@ const void* BGSProcedureRangeExecState::FixedStrings_QPartialCover() const
 // @f4 0x141020af0
 namespace ns_CombatCoverLocation_QPartialExposedCover {
 // Reasoned: whether flag bit 10 (0xac) is set and the 16-bit flag bit 2 (0x6e) is not set.
-struct CombatCoverLocation_QPartialExposedCover_Object
+struct CombatCoverLocation
 {
     bool CombatCoverLocation_QPartialExposedCover() const;
     bool IsA() const { return a ? true : false; }
-    bool IsB() const { return ((uint32_t)(int32_t)flags6e >> 2) & 1; }
+    bool IsB() const { return ((uint32_t)(int32_t)CoverEdgeSegment_Flags >> 2) & 1; }
 
     uint8_t  unk00[0x6e];
-    int16_t  flags6e; // 0x6e
+    int16_t  CoverEdgeSegment_Flags; // 0x6e
     uint8_t  unk70[0x3c];
     uint32_t unkacLow : 10;
     uint32_t a : 1;
     uint32_t unkacHigh : 21;
 };
 
-bool CombatCoverLocation_QPartialExposedCover_Object::CombatCoverLocation_QPartialExposedCover() const
+bool CombatCoverLocation::CombatCoverLocation_QPartialExposedCover() const
 {
     return IsA() && !IsB();
 }
@@ -2176,10 +2176,10 @@ void* CombatPathingRequestGeneric_QSearchPolicy_CombatPathingGoalPolicyFindCover
 
 // @f4 0x141020b70
 namespace ns_CombatCoverSearchData_QSecondaryThreatArray {
-struct UnkObject {
+struct CombatCoverSearchData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t OptimalRange;
+    uint64_t MaximumRange;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -2191,31 +2191,31 @@ struct UnkObject {
     uint8_t unk58;
 };
 
-void* CombatCoverSearchData_QSecondaryThreatArray(UnkObject* self) {
+void* CombatCoverSearchData_QSecondaryThreatArray(CombatCoverSearchData* self) {
     return &self->unk58;
 }
 }   // namespace ns_CombatCoverSearchData_QSecondaryThreatArray
 
 // @f4 0x141020b80
 namespace ns_CombatController_QStance {
-struct UnknownRecord
+struct CombatController
 {
     int unk00;
     int unk04;
     int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
+    int Map_uiSize;
+    int Map_uiFree;
+    int Map_uiLastFree;
     int unk18;
     int unk1c;
     int unk20;
     int unk24;
     int unk28;
     int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
+    int Lock_OwningThread;
+    int Lock_uiLockCount;
+    int uiRegisteredEvents;
+    int uiModifiedCount;
     int unk40;
     int unk44;
     int unk48;
@@ -2226,35 +2226,35 @@ struct UnknownRecord
     int unk5c;
     int unk60;
     int unk64;
-    int unk68;
-    int unk6c;
-    int unk70;
-    int unk74;
+    int hAttacker;
+    int hTarget;
+    int hLastTarget;
+    int eCurrentStance;
 };
-int CombatController_QStance(const UnknownRecord* record)
+int CombatController_QStance(const CombatController* record)
 {
-    return record->unk74;
+    return record->eCurrentStance;
 }
 }   // namespace ns_CombatController_QStance
 
 // @f4 0x141020b90
 namespace ns_CoverSegment_QStartIndex {
-struct UnkObject {
+struct CoverSegment {
     uint64_t unk00;
-    uint16_t unk08;
+    uint16_t usStartIndex;
 };
 
-unsigned int CoverSegment_QStartIndex(UnkObject* self) {
-    return self->unk08;
+unsigned int CoverSegment_QStartIndex(CoverSegment* self) {
+    return self->usStartIndex;
 }
 }   // namespace ns_CoverSegment_QStartIndex
 
 // @f4 0x141020ba0
 namespace ns_CombatCoverSearchData_QThreatAimLocation {
-struct UnkObject {
+struct CombatCoverSearchData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t OptimalRange;
+    uint64_t MaximumRange;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -2264,7 +2264,7 @@ struct UnkObject {
     uint8_t unk48;
 };
 
-void* CombatCoverSearchData_QThreatAimLocation(UnkObject* self) {
+void* CombatCoverSearchData_QThreatAimLocation(CombatCoverSearchData* self) {
     return &self->unk48;
 }
 }   // namespace ns_CombatCoverSearchData_QThreatAimLocation
@@ -2297,17 +2297,17 @@ extern "C" uint8_t CombatCoverSearch_QTraversalFlags(ContainerStruct* self)
 
 // @f4 0x141020bd0
 namespace ns_CombatNavmeshSearchNode_QUserData {
-struct UnkObject {
-    uint64_t unk00;
+struct CombatNavmeshSearchNode {
+    uint64_t pNavMesh;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t unk20;
-    uint16_t unk24;
+    uint32_t fDistance;
+    uint16_t usUserData;
 };
 
-unsigned int CombatNavmeshSearchNode_QUserData(UnkObject* self) {
-    return self->unk24;
+unsigned int CombatNavmeshSearchNode_QUserData(CombatNavmeshSearchNode* self) {
+    return self->usUserData;
 }
 }   // namespace ns_CombatNavmeshSearchNode_QUserData
 
@@ -2347,18 +2347,18 @@ float BSNavmeshCoverEdge_QVertexPosition(const unsigned short* aTable, unsigned 
 
 // @f4 0x141020c30
 namespace ns_CombatCoverSearchData_QVeryLowCoverHeight {
-struct UnkObject {
+struct CombatCoverSearchData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t OptimalRange;
+    uint64_t MaximumRange;
     uint64_t unk18;
     uint64_t unk20;
-    uint8_t unk28;
-    uint8_t unk29;
+    uint8_t ucActorMinCoverHeight;
+    uint8_t ucActorVeryLowCoverHeight;
 };
 
-unsigned int CombatCoverSearchData_QVeryLowCoverHeight(UnkObject* self) {
-    return self->unk29;
+unsigned int CombatCoverSearchData_QVeryLowCoverHeight(CombatCoverSearchData* self) {
+    return self->ucActorVeryLowCoverHeight;
 }
 }   // namespace ns_CombatCoverSearchData_QVeryLowCoverHeight
 
@@ -2477,7 +2477,7 @@ uint8_t CombatPathT_QueueRequest_CombatPath_CombatPathRequestGeneric_CombatPathi
 
 // @f4 0x141020e10
 namespace ns_BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities {
-struct Source
+struct BSPathingStreamRead
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -2503,7 +2503,7 @@ struct Manager
 
 extern Manager* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(Source* object, void** result)
+uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(BSPathingStreamRead* object, void** result)
 {
     uint32_t value = 0;
     uint8_t success = object->unknown060(&value);
@@ -2651,16 +2651,16 @@ uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, uint64_
 
 // @f4 0x141020fb0
 namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover {
-struct RefCounted {
+struct CombatPathingRequest {
     virtual void* DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, RefCounted** reference);
+    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -2669,7 +2669,7 @@ struct Handler {
 };
 
 struct Holder {
-    RefCounted* reference;
+    CombatPathingRequest* reference;
 };
 
 void PathingStreamSaveGame_ctor(Handler* handler);
@@ -2680,13 +2680,13 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover(Holder* holder)
 {
     Handler handler;
     PathingStreamSaveGame_ctor(&handler);
-    RefCounted* reference = holder->reference;
+    CombatPathingRequest* reference = holder->reference;
     if (reference)
-        _InterlockedIncrement(&reference->refCount);
+        _InterlockedIncrement(&reference->uiRefCount);
     handler.vtable->invoke(&handler, &reference);
-    RefCounted* object = reference;
+    CombatPathingRequest* object = reference;
     if (object) {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
             object->DeleteThis(1);
     }
     PathingStreamSaveGame_dtor(&handler);
@@ -2853,7 +2853,7 @@ void CombatPathT_SaveGame_CombatPathingGoalPolicyFindCover_CombatPathDestination
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover {
 struct Object;
 
-struct Member178_Object
+struct CombatPathingSearchPolicyStandard
 {
 	char data[0x8];
 };
@@ -2862,7 +2862,7 @@ struct Object
 {
 	char pad00[0x170];
 	unsigned __int64 u170;
-	Member178_Object k178;
+	CombatPathingSearchPolicyStandard k178;
 };
 
 void CombatPathingRequest_SaveGame();
@@ -3686,26 +3686,26 @@ void* CombatPathT_StartRequest_CombatPath_CombatPathRequestGeneric_CombatPathing
 namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-struct Counted
+struct CombatCoverLocation
 {
     virtual void v0();
     virtual void DeleteThis();
     volatile long refCount;           // 0x08
 };
 
-struct Slot
+struct CombatCoverSearchResult
 {
     char pad00[0x18];
-    Counted* held;          // 0x18
+    CombatCoverLocation* spCoverLocation;          // 0x18
 };
 
-struct Inner
+struct CombatCoverSearch
 {
     char pad00[0x130];
-    Slot* slot;             // 0x130
+    CombatCoverSearchResult* pCoverSearchResult;             // 0x130
 };
 
-class Checker
+class CombatPathingRequest
 {
 public:
     virtual void v0();
@@ -3725,9 +3725,9 @@ struct Owner
     char pad00[0x118];
     void* flagged;                    // 0x118
     char pad120[0x170 - 0x120];
-    Checker* checker;       // 0x170
+    CombatPathingRequest* checker;       // 0x170
     char pad178[0x1d8 - 0x178];
-    Inner* inner;           // 0x1d8
+    CombatCoverSearch* inner;           // 0x1d8
 
     bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel();
 };
@@ -3738,13 +3738,13 @@ bool Owner::CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindCover_Co
     bool result = flagged != 0;
     if (!result && checker->Check(this))
     {
-        Slot* s = inner->slot;
+        CombatCoverSearchResult* s = inner->pCoverSearchResult;
         if (s)
         {
-            Counted* p = s->held;
+            CombatCoverLocation* p = s->spCoverLocation;
             if (p)
             {
-                s->held = 0;
+                s->spCoverLocation = 0;
                 if (AtomicDecrement(&p->refCount) == 0)
                     p->DeleteThis();
             }
@@ -3761,26 +3761,26 @@ namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindCover_C
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-struct Counted
+struct CombatCoverLocation
 {
     virtual void v0();
     virtual void DeleteThis();
     volatile long refCount;           // 0x08
 };
 
-struct Slot
+struct CombatCoverSearchResult
 {
     char pad00[0x18];
-    Counted* held;          // 0x18
+    CombatCoverLocation* spCoverLocation;          // 0x18
 };
 
-struct Inner
+struct CombatCoverSearch
 {
     char pad00[0x130];
-    Slot* slot;             // 0x130
+    CombatCoverSearchResult* pCoverSearchResult;             // 0x130
 };
 
-class Checker
+class CombatPathingRequest
 {
 public:
     virtual void v0();
@@ -3800,9 +3800,9 @@ struct Owner
     char pad00[0x118];
     void* flagged;                    // 0x118
     char pad120[0x170 - 0x120];
-    Checker* checker;       // 0x170
+    CombatPathingRequest* checker;       // 0x170
     char pad178[0x1d8 - 0x178];
-    Inner* inner;           // 0x1d8
+    CombatCoverSearch* inner;           // 0x1d8
 
     bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard();
 };
@@ -3814,13 +3814,13 @@ bool Owner::CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindCover_Co
     bool result = flagged != 0;
     if (!result && checker->Check(this))
     {
-        Slot* s = inner->slot;
+        CombatCoverSearchResult* s = inner->pCoverSearchResult;
         if (s)
         {
-            Counted* p = s->held;
+            CombatCoverLocation* p = s->spCoverLocation;
             if (p)
             {
-                s->held = 0;
+                s->spCoverLocation = 0;
                 if (AtomicDecrement(&p->refCount) == 0)
                     p->DeleteThis();
             }
@@ -4010,10 +4010,10 @@ void BSPathingStream_Trait_BSNavmeshInfo_Write_Object::BSPathingStream_Trait_BSN
 // @f4 0x1410222e0
 namespace ns_BSPathingStream_Trait_BSNavmeshEdgeHandle_Write {
 // Output stream interface: 32-bit writes at slot 5, 16-bit writes at slot 6, identifier writes at slot 11.
-class SaveStream
+class BSPathingStreamWrite
 {
 public:
-    virtual ~SaveStream();
+    virtual ~BSPathingStreamWrite();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
@@ -4028,37 +4028,37 @@ public:
 };
 
 // Object whose identifier is its first field.
-struct Identified
+struct BSNavmeshInfo
 {
-    uint32_t id;
+    uint32_t NavMeshID;
 };
 
 // A saved record: referenced object, a 16-bit kind and a 32-bit value.
-struct SavedRecord
+struct BSNavmeshEdgeHandle
 {
-    Identified* object;
-    uint16_t kind;   // 0x08
+    BSNavmeshInfo* pNavMeshInfo;
+    uint16_t usTriangle;   // 0x08
     uint8_t pad0a[6];
-    uint32_t value;  // 0x10
+    uint32_t iEdgeIndex;  // 0x10
 };
 
 // Writes the record: the object's identifier (zero when none), the kind, then the value.
-bool BSPathingStream_Trait_BSNavmeshEdgeHandle_Write(SaveStream* stream, const SavedRecord* record)
+bool BSPathingStream_Trait_BSNavmeshEdgeHandle_Write(BSPathingStreamWrite* stream, const BSNavmeshEdgeHandle* record)
 {
-    Identified* object = record->object;
+    BSNavmeshInfo* object = record->pNavMeshInfo;
     uint32_t id = 0;
     if (object)
-        id = object->id;
+        id = object->NavMeshID;
     stream->WriteID(id);
-    stream->WriteUInt16(record->kind);
-    stream->WriteUInt32(record->value);
+    stream->WriteUInt16(record->usTriangle);
+    stream->WriteUInt32(record->iEdgeIndex);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshEdgeHandle_Write
 
 // @f4 0x141022330
 namespace ns_BSPathingStream_Trait_BSNavmeshTriHandle_Write {
-struct Cls {
+struct BSPathingStreamWrite {
     virtual void vf00();
     virtual void vf08();
     virtual void vf10();
@@ -4073,20 +4073,20 @@ struct Cls {
     virtual void vf58(uint32_t value);
 };
 
-struct Param {
-    uint32_t* ptr;
-    uint16_t value;
+struct BSNavmeshTriHandle {
+    uint32_t* pNavMeshInfo;
+    uint16_t usTriangle;
 };
 
-extern "C" bool BSPathingStream_Trait_BSNavmeshTriHandle_Write(Cls* self, Param* param)
+extern "C" bool BSPathingStream_Trait_BSNavmeshTriHandle_Write(BSPathingStreamWrite* self, BSNavmeshTriHandle* param)
 {
-    uint32_t* p = param->ptr;
+    uint32_t* p = param->pNavMeshInfo;
     uint32_t value = 0;
     if (p != nullptr) {
         value = *p;
     }
     self->vf58(value);
-    self->vf30(param->value);
+    self->vf30(param->usTriangle);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriHandle_Write

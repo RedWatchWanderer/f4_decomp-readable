@@ -26,27 +26,27 @@
 
 // @f4 0x1428352a0
 namespace ns_NVFlex_DebrisInstanceGroup_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct DebrisInstanceGroup;
+struct BSGeometry;
+struct DebrisInstanceData;
 
-struct Object
+struct DebrisInstanceGroup
 {
     void* m0; // +0x0
     uint8_t pad8[0x178];
-    Object3* m180; // +0x180
-    Object2* m188; // +0x188
+    DebrisInstanceData* m180; // +0x180
+    BSGeometry* m188; // +0x188
     unsigned char m190; // +0x190
 };
 
-struct Object2
+struct BSGeometry
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct DebrisInstanceData
 {
     virtual void vf0();
     virtual void vf1();
@@ -55,20 +55,20 @@ struct Object3
 
 
 extern unsigned char NVFlex_DebrisInstanceGroup_vftable[];
-void NVFlex_DebrisInstanceGroup_RemoveAll(Object*);
+void NVFlex_DebrisInstanceGroup_RemoveAll(DebrisInstanceGroup*);
 void BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor(void*);
 void NVFlex_DebrisInstanceDataOwner_dtor(void*);
 
-void NVFlex_DebrisInstanceGroup_dtor(Object* apArg1)
+void NVFlex_DebrisInstanceGroup_dtor(DebrisInstanceGroup* apArg1)
 {
     apArg1->m0 = NVFlex_DebrisInstanceGroup_vftable;
     NVFlex_DebrisInstanceGroup_RemoveAll(apArg1);
     BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor(&apArg1->m190);
-    Object2* hoist0 = apArg1->m188;
+    BSGeometry* hoist0 = apArg1->m188;
     if (hoist0 != 0)
     {
-        Object2* value3 = hoist0;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m188->m8);
+        BSGeometry* value3 = hoist0;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m188->m_uiRefCount);
         if (count0 == 0)
         {
             value3->vf1();
@@ -76,7 +76,7 @@ void NVFlex_DebrisInstanceGroup_dtor(Object* apArg1)
     }
     if (apArg1->m180 != 0)
     {
-        Object3* value5 = apArg1->m180;
+        DebrisInstanceData* value5 = apArg1->m180;
         if (_InterlockedDecrement((long*)&apArg1->m180->m8) == 0)
         {
             value5->vf1();
@@ -146,38 +146,38 @@ struct Functor {
     void* m_o8;
 };
 
-struct SubObj {
+struct BSGeometry {
     uint8_t m_o0[0x108];
-    uint64_t m_o108;
+    uint64_t m_uFlags;
 };
 
-struct ElemObj {
+struct DebrisInstanceNode {
     uint8_t m_o0[8];
     long m_o8;
     uint8_t m_oC[0x148 - 0xC];
-    SubObj* m_o148;
+    BSGeometry* m_o148;
 };
 
 struct Array {
-    ElemObj** m_o0;
+    DebrisInstanceNode** m_o0;
     uint32_t m_o8;
     uint32_t m_oC;
     uint8_t m_o10[1];
 };
 
-struct This {
+struct DebrisInstanceGroup {
     uint8_t m_o0[0x190];
     Array m_o190;
 };
 
-void NVFlex_DebrisInstanceGroup_Add(This* self, ElemObj* instance) {
+void NVFlex_DebrisInstanceGroup_Add(DebrisInstanceGroup* self, DebrisInstanceNode* instance) {
     Array* arr = &self->m_o190;
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = arr;
     uint32_t idx = BSTArrayBase_AddUninitialized(&arr->m_o10, &functor, arr->m_o8, 8);
     if (idx != 0xFFFFFFFFu) {
-        ElemObj** elem = &arr->m_o0[idx];
+        DebrisInstanceNode** elem = &arr->m_o0[idx];
         if (elem) {
             *elem = instance;
             if (instance) {
@@ -185,7 +185,7 @@ void NVFlex_DebrisInstanceGroup_Add(This* self, ElemObj* instance) {
             }
         }
     }
-    instance->m_o148->m_o108 |= 0x800000000ULL;
+    instance->m_o148->m_uFlags |= 0x800000000ULL;
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_Add
 
@@ -467,23 +467,23 @@ extern "C" void* NVFlex_DebrisInstanceGroupPass_vftable;
 extern "C" void* NiRefObject_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-struct Ref {
+struct DebrisInstanceData {
     void* vtable;
     volatile long refCount;
     uint32_t unk0c;
 };
 
-struct Cls {
+struct DebrisInstanceGroupPass {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    Ref* ref18;
+    uint64_t m_renderPass;
+    DebrisInstanceData* m_visibleInstances;
 };
 
-extern "C" void NVFlex_DebrisInstanceGroupPass_dtor(Cls* self)
+extern "C" void NVFlex_DebrisInstanceGroupPass_dtor(DebrisInstanceGroupPass* self)
 {
     self->vtable = &NVFlex_DebrisInstanceGroupPass_vftable;
-    Ref* ref = self->ref18;
+    DebrisInstanceData* ref = self->m_visibleInstances;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(ref);
@@ -497,20 +497,20 @@ extern "C" void NVFlex_DebrisInstanceGroupPass_dtor(Cls* self)
 
 // @f4 0x142835b50
 namespace ns_NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator {
-struct Object;
-struct Type1_10;
+struct DebrisInstanceGroupPass;
+struct BSRenderPass;
 struct Localm28;
 
-struct Object
+struct DebrisInstanceGroupPass
 {
 	char pad00[0x10];
-	Type1_10* p10;
+	BSRenderPass* m_renderPass;
 };
 
-struct Type1_10
+struct BSRenderPass
 {
 	char pad00[0x4c];
-	unsigned char u4c;
+	unsigned char eAccumulationHint;
 };
 
 struct Localm28
@@ -522,12 +522,12 @@ struct Localm28
 };
 
 extern void* std_Func_impl_vftable_lambda_2e935399[];
-void NVFlex_DebrisInstanceGroupPass_Render_function(Object*, void*);
+void NVFlex_DebrisInstanceGroupPass_Render_function(DebrisInstanceGroupPass*, void*);
 
-void NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+void NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator(DebrisInstanceGroupPass* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
 	Localm28 kLocalm28;
-	if (apThis->p10->u4c == (unsigned int)auiArg2)
+	if (apThis->m_renderPass->eAccumulationHint == (unsigned int)auiArg2)
 	{
 	kLocalm28.pVtable = std_Func_impl_vftable_lambda_2e935399;
 	kLocalm28.p8 = &auiArg1;
@@ -840,19 +840,19 @@ RenderPassFunction* RenderPassFunction::std_function_BSShaderProperty_RenderPass
 
 // @f4 0x142836900
 namespace ns_BSTArray_Add_DebrisInstanceNode {
-struct RefCounted {
+struct DebrisInstanceNode {
     void* field_00;
     unsigned int refCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(DebrisInstanceNode* source) : object(source)
     {
         if (object) {
             _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
         }
     }
-    RefCounted* object;
+    DebrisInstanceNode* object;
 };
 
 struct RefArray {
@@ -861,7 +861,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_DebrisInstanceNode(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_DebrisInstanceNode(RefArray* array, DebrisInstanceNode* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -2333,17 +2333,17 @@ void* NVFlex_DebrisInstanceGroup_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142838af0
 namespace ns_NVFlex_DebrisInstanceGroupPass_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct DebrisInstanceGroupPass;
+struct DebrisInstanceData;
 
-struct Object
+struct DebrisInstanceGroupPass
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    Object2* m18; // +0x18
+    DebrisInstanceData* m_visibleInstances; // +0x18
 };
 
-struct Object2
+struct DebrisInstanceData
 {
     virtual void vf0();
     virtual void* vf1(int);
@@ -2359,13 +2359,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* NVFlex_DebrisInstanceGroupPass_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NVFlex_DebrisInstanceGroupPass_scalar_deleting_dtor(DebrisInstanceGroupPass* apArg1, int apArg2)
 {
     apArg1->m0 = NVFlex_DebrisInstanceGroupPass_vftable;
-    if (apArg1->m18 != 0)
+    if (apArg1->m_visibleInstances != 0)
     {
-        Object2* value = apArg1->m18;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m8) == 0)
+        DebrisInstanceData* value = apArg1->m_visibleInstances;
+        if (_InterlockedDecrement((long*)&apArg1->m_visibleInstances->m8) == 0)
         {
             value->vf1(apArg2);
         }
@@ -3223,7 +3223,7 @@ namespace NVFlex
 }
 
 // The object the lambda captured.
-class DebrisVisitor
+class BSCullingProcess
 {
 public:
     virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03();
@@ -3239,7 +3239,7 @@ public:
 
 struct Lambda0130c5f5
 {
-    DebrisVisitor* visitor;
+    BSCullingProcess* visitor;
 
     bool operator()(NVFlex::DebrisInstanceNode& node) const
     {
@@ -3383,9 +3383,9 @@ RenderPassArray* std_Func_impl_Do_call_BSShaderProperty(PassCallback* callback) 
 
 // @f4 0x142839640
 namespace ns_std_Func_impl_Do_call_lambda_caa16e10 {
-struct Source {
+struct DebrisInstanceNode {
     char pad00[0x148];
-    void* value;  // 148
+    void* m_geom;  // 148
 };
 struct Object {
     char pad00[8];
@@ -3394,9 +3394,9 @@ struct Object {
 void BSCuller_TestSingle(void* target, void* value);
 
 // Calls BSCuller_TestSingle with the target at +8 and the source's value at +0x148.
-void std_Func_impl_Do_call_DebrisInstanceNode(Object* object, Source* source)
+void std_Func_impl_Do_call_DebrisInstanceNode(Object* object, DebrisInstanceNode* source)
 {
-    BSCuller_TestSingle(object->target, source->value);
+    BSCuller_TestSingle(object->target, source->m_geom);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_caa16e10
 

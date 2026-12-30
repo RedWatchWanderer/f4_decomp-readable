@@ -630,13 +630,13 @@ struct FutBinaryFileC_dtor_String {
     uint64_t capacity;
 };
 
-struct FutBinaryFileC_dtor_Object {
+struct FutBinaryFileC {
     void** vtable;
-    FutBinaryFileC_dtor_String first;
-    FutBinaryFileC_dtor_String second;
+    FutBinaryFileC_dtor_String m_fname;
+    FutBinaryFileC_dtor_String fileId;
 };
 
-void FutBinaryFileC_close(FutBinaryFileC_dtor_Object* object);
+void FutBinaryFileC_close(FutBinaryFileC* object);
 void MemoryManager_UpdateInitState(void* pool, void* flag);
 void MemoryManager_Deallocate(void* pool, void* block, int alignment);
 
@@ -645,30 +645,30 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Destructor: runs the base destructor body, then releases and empties both string members.
-void FutBinaryFileC_dtor(FutBinaryFileC_dtor_Object* object)
+void FutBinaryFileC_dtor(FutBinaryFileC* object)
 {
     object->vtable = FutBinaryFileC_vftable;
     FutBinaryFileC_close(object);
-    if (object->second.capacity >= 0x10) {
-        char* heap = object->second.pointer;
+    if (object->fileId.capacity >= 0x10) {
+        char* heap = object->fileId.pointer;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, heap, 0);
     }
-    object->second.capacity = 0xf;
-    object->second.size = 0;
-    object->second.buffer[0] = 0;
-    if (object->first.capacity >= 0x10) {
-        char* heap = object->first.pointer;
+    object->fileId.capacity = 0xf;
+    object->fileId.size = 0;
+    object->fileId.buffer[0] = 0;
+    if (object->m_fname.capacity >= 0x10) {
+        char* heap = object->m_fname.pointer;
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, heap, 0);
     }
-    object->first.capacity = 0xf;
-    object->first.size = 0;
-    object->first.buffer[0] = 0;
+    object->m_fname.capacity = 0xf;
+    object->m_fname.size = 0;
+    object->m_fname.buffer[0] = 0;
 }
 }   // namespace ns_FutBinaryFileC_dtor
 
@@ -696,7 +696,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 }
 
-struct ReleasedResource {
+struct BSResourceNiBinaryStream {
     virtual void Release(int) = 0;
 };
 
@@ -712,7 +712,7 @@ struct BSResourceFaceGenBinaryFile {
     void* fileId__Mysize;
     void* fileId__Myres;
     _iobuf* fptr;
-    ReleasedResource* resource;
+    BSResourceNiBinaryStream* resource;
 
     BSResourceFaceGenBinaryFile(int flags);
 };
@@ -767,12 +767,12 @@ struct ObjectInterface
     virtual uint64_t unknown028(void* source, uint32_t expected);
 };
 
-struct Object : ObjectInterface
+struct NiBinaryStream : ObjectInterface
 {
-    uint64_t unknown008;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-bool BSFaceGenUtils_Read(Object* object, void* source, uint32_t size, uint32_t count)
+bool BSFaceGenUtils_Read(NiBinaryStream* object, void* source, uint32_t size, uint32_t count)
 {
     uint32_t expected = size * count;
     uint64_t added;
@@ -787,7 +787,7 @@ bool BSFaceGenUtils_Read(Object* object, void* source, uint32_t size, uint32_t c
         added = object->unknown028(source, expected);
         compared = (uint32_t)added;
     }
-    object->unknown008 += added;
+    object->m_uiAbsoluteCurrentPos += added;
     return expected == (uint32_t)compared;
 }
 }   // namespace ns_BSFaceGenUtils_Read
@@ -1074,24 +1074,24 @@ Iter* std_vector_char_std_allocator_char_erase(ByteVec* v, Iter* ret, Iter first
 namespace ns_FutBinaryFileC_valid {
 // FutBinaryFileC_valid: whether the pointer at +0x48 is set.
 // src: reasoned (name unknown)
-struct Object {
+struct FutBinaryFileC {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t m_fname__Bx__Ptr;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_fname__Mysize;  // 18
+    uint64_t m_fname__Myres;  // 20
+    uint64_t fileId__Bx__Ptr;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    void*    value;  // 48
+    uint64_t fileId__Mysize;  // 38
+    uint64_t fileId__Myres;  // 40
+    void*    fptr;  // 48
 
     bool FutBinaryFileC_valid();
 };
 
-bool Object::FutBinaryFileC_valid()
+bool FutBinaryFileC::FutBinaryFileC_valid()
 {
-    return value != 0;
+    return fptr != 0;
 }
 }   // namespace ns_FutBinaryFileC_valid
 

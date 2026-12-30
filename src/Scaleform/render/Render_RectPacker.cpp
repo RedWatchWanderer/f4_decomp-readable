@@ -365,7 +365,7 @@ void RectPacker::Pack()
 
 // @f4 0x142451650
 namespace ns_Scaleform_ArrayPagedBase_PushBack_NodeType {
-struct Item {
+struct NodeType {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
@@ -380,17 +380,17 @@ struct ChunkedList {
     uint64_t count;
     uint64_t chunkCount;
     uint64_t unk18;
-    Item** chunks;
+    NodeType** chunks;
 };
 
 void Scaleform_ArrayPagedBase_allocatePage_NodeType(ChunkedList* list, uint64_t chunk);
 
-void Scaleform_ArrayPagedBase_PushBack_NodeType(ChunkedList* self, const Item* value)
+void Scaleform_ArrayPagedBase_PushBack_NodeType(ChunkedList* self, const NodeType* value)
 {
     uint64_t chunk = self->count >> 8;
     if (chunk >= self->chunkCount)
         Scaleform_ArrayPagedBase_allocatePage_NodeType(self, chunk);
-    Item* slot = self->chunks[chunk] + (uint8_t)self->count;
+    NodeType* slot = self->chunks[chunk] + (uint8_t)self->count;
     *slot = *value;
     ++self->count;
 }

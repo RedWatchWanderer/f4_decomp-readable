@@ -423,19 +423,19 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls_14030afc0 {
+struct ActorLockData {
     uint8_t unk00[0x18];
-    void* ptr18;
+    void* pOtherKeysA;
 };
 
-extern "C" void ActorLockData_dtor(Cls_14030afc0* self)
+extern "C" void ActorLockData_dtor(ActorLockData* self)
 {
-    void* p = self->ptr18;
+    void* p = self->pOtherKeysA;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
-    self->ptr18 = nullptr;
+    self->pOtherKeysA = nullptr;
 }
 }   // namespace ns_ActorLockData_dtor
 
@@ -648,13 +648,13 @@ struct Unknown_Functor {
 };
 
 // Gathers the keys of an inventory, and whether the lock's own key is among them.  src: PC_PDB_2019 GatherKeysFunctor
-struct Unknown_Gather {
+struct GatherKeysFunctor {
     Unknown_Result operator()(BGSInventoryItem& item)
     {
         TESBoundObject* object = item.pObject;
         if (object) {
-            if (object == key) {
-                hasKey = true;
+            if (object == pLockpick) {
+                bHasLockpick = true;
             } else if (object->cFormType == 0x2f) {
                 Unknown_Functor functor;
                 functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -672,8 +672,8 @@ struct Unknown_Gather {
 
     Unknown_Allocator allocator;
     BSTArrayBase base;
-    TESForm* key;
-    bool hasKey;
+    TESForm* pLockpick;
+    bool bHasLockpick;
 };
 // A position in the array.
 class Unknown_Iterator {
@@ -714,10 +714,10 @@ public:
     }
 
     // Visits every item until the functor stops.  src: PC_PDB_2019 0x14030b490 (BSTArray::ForEach)
-    Unknown_Result BSTArray_ForEach_GatherKeysFunctor(Unknown_Gather& functor);
+    Unknown_Result BSTArray_ForEach_GatherKeysFunctor(GatherKeysFunctor& functor);
 };
 
-Unknown_Result Unknown_Array::BSTArray_ForEach_GatherKeysFunctor(Unknown_Gather& functor)
+Unknown_Result Unknown_Array::BSTArray_ForEach_GatherKeysFunctor(GatherKeysFunctor& functor)
 {
     Unknown_Result result = kContinue;
     for (auto& item : *this) {
@@ -842,7 +842,7 @@ struct Unknown_Functor {
 };
 
 // The keys found in a container, and whether the lock's own key is among them.
-struct Unknown_Keys {
+struct GatherKeysFunctor {
     void Add(TESBoundObject* const& key)
     {
         Unknown_Functor functor;
@@ -855,23 +855,23 @@ struct Unknown_Keys {
 
     Unknown_Allocator allocator;
     BSTArrayBase base;
-    TESForm* key;
-    bool hasKey;
+    TESForm* pLockpick;
+    bool bHasLockpick;
 };
 
 // What the visit captures: an item to fill from each entry, and the keys found.
 struct Unknown {
     BGSInventoryItem& item;
-    Unknown_Keys& keys;
+    GatherKeysFunctor& keys;
 
     BSContainer::ForEachResult operator()(const ContainerObject& arObject) const
     {
         item.SetObject(arObject.pObj, arObject.i_count);
         TESBoundObject* object = item.pObject;
-        Unknown_Keys& found = keys;
+        GatherKeysFunctor& found = keys;
         if (object) {
-            if (object == found.key) {
-                found.hasKey = true;
+            if (object == found.pLockpick) {
+                found.bHasLockpick = true;
             } else if (object->cFormType == 0x2f) {
                 found.Add(object);
             }
@@ -1065,23 +1065,23 @@ void AllocatorArray::BSTArray_TESKey_BSScrapArrayAllocator_dtor()
 
 // @f4 0x14030b900
 namespace ns_GatherKeysFunctor_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct GatherKeysFunctor {
+    void* AllKeysA_pScrapHeap;
+    void* AllKeysA_pBuffer;
+    uint32_t AllKeysA_uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void GatherKeysFunctor_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(GatherKeysFunctor* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::GatherKeysFunctor_dtor()
+void GatherKeysFunctor::GatherKeysFunctor_dtor()
 {
-    if (data) {
+    if (AllKeysA_pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }

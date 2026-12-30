@@ -189,7 +189,7 @@ struct LargeRecord
 };
 
 // Object holding two Havok arrays after its base part.
-struct RecordHolder
+struct hclCompressibleLinkConstraintSetMx
 {
     uint8_t base[0x20];
     hkArray<LargeRecord> largeRecords;  // 0x20
@@ -198,10 +198,10 @@ struct RecordHolder
     void hclCompressibleLinkConstraintSetMx_dtor();
 };
 
-void hclConstraintSet_dtor(RecordHolder* holder);
+void hclConstraintSet_dtor(hclCompressibleLinkConstraintSetMx* holder);
 
 // Destructor body: frees both arrays in reverse order, then destroys the base part.
-void RecordHolder::hclCompressibleLinkConstraintSetMx_dtor()
+void hclCompressibleLinkConstraintSetMx::hclCompressibleLinkConstraintSetMx_dtor()
 {
     smallRecords.ClearAndDeallocate();
     largeRecords.ClearAndDeallocate();

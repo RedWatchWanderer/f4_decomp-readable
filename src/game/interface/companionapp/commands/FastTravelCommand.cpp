@@ -61,20 +61,20 @@ bool FastTravelCommand_lambda_4b841932_operator_call(void* context, Entry** item
 
 // @f4 0x1409f8600
 namespace ns_FastTravelCommand_ctor {
-struct Object
+struct FastTravelCommand
 {
 	void** pVtable;
 	char pad08[0x20];
-	unsigned int uiValue;
+	unsigned int uiMarkerId;
 };
 extern void* FastTravelCommand_vftable[];
-void PipboyCommand_ctor(Object* apThis);
+void PipboyCommand_ctor(FastTravelCommand* apThis);
 
-Object* FastTravelCommand_ctor(Object* apThis)
+FastTravelCommand* FastTravelCommand_ctor(FastTravelCommand* apThis)
 {
 	PipboyCommand_ctor(apThis);
 	apThis->pVtable = FastTravelCommand_vftable;
-	apThis->uiValue = 0xffffffff;
+	apThis->uiMarkerId = 0xffffffff;
 	return apThis;
 }
 }   // namespace ns_FastTravelCommand_ctor
@@ -82,18 +82,18 @@ Object* FastTravelCommand_ctor(Object* apThis)
 // @f4 0x1409f8630
 namespace ns_FastTravelCommand_Init {
 // src: reasoned name. The record that keeps the computed value at +0x28.
-struct ComputedAt28 {
+struct FastTravelCommand {
     char unk00[0x28];
-    uint32_t value;  // 28
+    uint32_t uiMarkerId;  // 28
 };
 
 void* Json_Value_operator_index_uint_jsoncpp(void* source, uint32_t index);  // the source's entry
 uint32_t Json_Value_asUInt(void* entry);  // the entry's value
 
 // src: reasoned name (one instance of a template). Stores the value of the source's first entry.
-void FastTravelCommand_Init(ComputedAt28* record, void* source)
+void FastTravelCommand_Init(FastTravelCommand* record, void* source)
 {
-    record->value = Json_Value_asUInt(Json_Value_operator_index_uint_jsoncpp(source, 0));
+    record->uiMarkerId = Json_Value_asUInt(Json_Value_operator_index_uint_jsoncpp(source, 0));
 }
 }   // namespace ns_FastTravelCommand_Init
 
@@ -177,20 +177,20 @@ LAB:
 
 // @f4 0x1409f88b0
 namespace ns_CheckHardcoreFastTravelCommand_ctor {
-struct Object
+struct CheckHardcoreFastTravelCommand
 {
 	void** pVtable;
 	char pad08[0x20];
-	unsigned int uiValue;
+	unsigned int uiMarkerId;
 };
 extern void* CheckHardcoreFastTravelCommand_vftable[];
-void PipboyCommand_ctor(Object* apThis);
+void PipboyCommand_ctor(CheckHardcoreFastTravelCommand* apThis);
 
-Object* CheckHardcoreFastTravelCommand_ctor(Object* apThis)
+CheckHardcoreFastTravelCommand* CheckHardcoreFastTravelCommand_ctor(CheckHardcoreFastTravelCommand* apThis)
 {
 	PipboyCommand_ctor(apThis);
 	apThis->pVtable = CheckHardcoreFastTravelCommand_vftable;
-	apThis->uiValue = 0xffffffff;
+	apThis->uiMarkerId = 0xffffffff;
 	return apThis;
 }
 }   // namespace ns_CheckHardcoreFastTravelCommand_ctor
@@ -198,18 +198,18 @@ Object* CheckHardcoreFastTravelCommand_ctor(Object* apThis)
 // @f4 0x1409f88e0
 namespace ns_CheckHardcoreFastTravelCommand_Init {
 // src: reasoned name. The record that keeps the computed value at +0x28.
-struct ComputedAt28 {
+struct CheckHardcoreFastTravelCommand {
     char unk00[0x28];
-    uint32_t value;  // 28
+    uint32_t uiMarkerId;  // 28
 };
 
 void* Json_Value_operator_index_uint_jsoncpp(void* source, uint32_t index);  // the source's entry
 uint32_t Json_Value_asUInt(void* entry);  // the entry's value
 
 // src: reasoned name (one instance of a template). Stores the value of the source's first entry.
-void CheckHardcoreFastTravelCommand_Init(ComputedAt28* record, void* source)
+void CheckHardcoreFastTravelCommand_Init(CheckHardcoreFastTravelCommand* record, void* source)
 {
-    record->value = Json_Value_asUInt(Json_Value_operator_index_uint_jsoncpp(source, 0));
+    record->uiMarkerId = Json_Value_asUInt(Json_Value_operator_index_uint_jsoncpp(source, 0));
 }
 }   // namespace ns_CheckHardcoreFastTravelCommand_Init
 

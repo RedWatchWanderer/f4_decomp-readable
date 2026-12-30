@@ -228,9 +228,9 @@ void hkPackfileWriter::addImport(const void* object, const char* id)
 
 // @f4 0x1417c69d0
 namespace ns_hkPackfileWriter_addExport {
-struct Object;
+struct hkPackfileWriter;
 
-struct Object
+struct hkPackfileWriter
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
@@ -239,7 +239,7 @@ struct Object
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(void*, void*, void*, void*);
 
-void hkPackfileWriter_addExport(Object* apArg1, void* apArg2, void* apArg3)
+void hkPackfileWriter_addExport(hkPackfileWriter* apArg1, void* apArg2, void* apArg3)
 {
     hkMapBase_insert_uint64(&apArg1->m40, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
 }
@@ -258,50 +258,50 @@ void hkPackfileWriter_addSection(void)
 namespace ns_hkPackfileWriter_setSectionForPointer {
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
-struct Object
+struct hkPackfileWriter
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pendingWrites_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_knownObjects_m_map_m_elem;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_imports_m_map_m_elem;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_exports_m_map_m_elem;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_knownClasses_m_map_m_elem;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t m_replacements_m_map_m_elem;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_knownSections_m_data;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t m_sectionTagToIndex_m_map_m_elem;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t m_objectsWithUnregisteredClass_m_data;
     uint64_t unkA8;
     uint64_t unkB0;
     uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t m_sectionOverrideByPointer_m_map_m_elem;
 };
 
-uint32_t hkPackfileWriter_sectionTagToIndex(Object* self, void* arg);
+uint32_t hkPackfileWriter_sectionTagToIndex(hkPackfileWriter* self, void* arg);
 void hkMapBase_insert_uint64(void* self, void* data, void* arg, uint32_t value);
 
-void hkPackfileWriter_setSectionForPointer(Object* self, void* ptr, void* sectionTag)
+void hkPackfileWriter_setSectionForPointer(hkPackfileWriter* self, void* ptr, void* sectionTag)
 {
     uint32_t value = hkPackfileWriter_sectionTagToIndex(self, sectionTag);
-    hkMapBase_insert_uint64(&self->unkC0, &hkContainerHeapAllocator_s_alloc, ptr, value);
+    hkMapBase_insert_uint64(&self->m_sectionOverrideByPointer_m_map_m_elem, &hkContainerHeapAllocator_s_alloc, ptr, value);
 }
 }   // namespace ns_hkPackfileWriter_setSectionForPointer
 
 // @f4 0x1417c6a50
 namespace ns_hkPackfileWriter_setSectionForClass {
-struct Object;
+struct hkPackfileWriter;
 
-struct Object
+struct hkPackfileWriter
 {
     uint8_t pad0[0xd0];
     unsigned char md0; // +0xd0
@@ -311,7 +311,7 @@ void* hkClass_getName(void*);
 int hkPackfileWriter_sectionTagToIndex(void*, void*, void*);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, void*, int);
 
-void hkPackfileWriter_setSectionForClass(Object* apArg1, void* apArg2, void* apArg3)
+void hkPackfileWriter_setSectionForClass(hkPackfileWriter* apArg1, void* apArg2, void* apArg3)
 {
     int result = hkPackfileWriter_sectionTagToIndex(apArg1, apArg3, apArg3);
     void* result2 = hkClass_getName(apArg2);
@@ -538,14 +538,14 @@ extern const char str_Perhaps_you_have_called_setContents_on_d;
 extern const char str_Packfile_hkPackfileWriter_cpp;
 extern const char hkContainerHeapAllocator_s_alloc;
 
-struct PackfileWriter
+struct hkPackfileWriter
 {
     uint8_t unk00[0x20];
-    void* list20;
+    void* m_knownObjects_m_map_m_elem;
     uint8_t unk28[0x28];
-    void* table50;
+    void* m_knownClasses_m_map_m_elem;
     uint8_t unk58[0x10];
-    void* list68;
+    void* m_replacements_m_map_m_elem;
 };
 
 struct Message
@@ -553,11 +553,11 @@ struct Message
     uint8_t unk00[0x20];
 };
 
-int hkPackfileWriter_notDuplicateMetaData(PackfileWriter* writer, void* metadata, void* candidate)
+int hkPackfileWriter_notDuplicateMetaData(hkPackfileWriter* writer, void* metadata, void* candidate)
 {
     if (!hkString_strCmp(hkClass_getName(candidate), &str_hkClass))
     {
-        void* found = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&writer->table50, hkClass_getName(metadata), 0);
+        void* found = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&writer->m_knownClasses_m_map_m_elem, hkClass_getName(metadata), 0);
         if (found != 0)
         {
             uint32_t existing = hkClass_getSignature(found, 0);
@@ -575,12 +575,12 @@ int hkPackfileWriter_notDuplicateMetaData(PackfileWriter* writer, void* metadata
                     __debugbreak();
                 hkErrStream_dtor(&message);
             }
-            int index = hkMapBase_getWithDefault_uint64(&writer->list20, found, -1);
-            hkMapBase_insert_uint64(&writer->list20, (void *)(&hkContainerHeapAllocator_s_alloc), metadata, (int64_t)index);
-            hkMapBase_insert_uint64(&writer->list68, (void *)(&hkContainerHeapAllocator_s_alloc), metadata, (int64_t)found);
+            int index = hkMapBase_getWithDefault_uint64(&writer->m_knownObjects_m_map_m_elem, found, -1);
+            hkMapBase_insert_uint64(&writer->m_knownObjects_m_map_m_elem, (void *)(&hkContainerHeapAllocator_s_alloc), metadata, (int64_t)index);
+            hkMapBase_insert_uint64(&writer->m_replacements_m_map_m_elem, (void *)(&hkContainerHeapAllocator_s_alloc), metadata, (int64_t)found);
             return 0;
         }
-        hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&writer->table50, hkClass_getName(metadata), metadata);
+        hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&writer->m_knownClasses_m_map_m_elem, hkClass_getName(metadata), metadata);
         return 1;
     }
     return 1;
@@ -765,7 +765,7 @@ public:
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 // A 16-byte array element.
-struct Element
+struct Finish
 {
     float components[4];
 };
@@ -774,7 +774,7 @@ struct Element
 // with the top bit set when the array does not own the block.
 struct Object2
 {
-    Element* data;
+    Finish* data;
     int size;
     int capacityAndFlags;
 };
@@ -786,7 +786,7 @@ void hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_dtor(Object2* arra
     array->size = 0;
     if (capacityAndFlags >= 0)
     {
-        int bytes = (capacityAndFlags & 0x3fffffff) * (int)sizeof(Element);
+        int bytes = (capacityAndFlags & 0x3fffffff) * (int)sizeof(Finish);
         Object* allocator = reinterpret_cast<Object*>(&hkContainerHeapAllocator_s_alloc);
         allocator->unk20(array->data, bytes);
     }
@@ -1156,16 +1156,16 @@ struct TlsDispatcher
     virtual void unk10(void* object, uint32_t value);
 };
 
-struct Object
+struct hkPackfileWriter
 {
     uint64_t unk00;
     uint16_t unk08;
     uint16_t unk0a;
 };
 
-void hkPackfileWriter_dtor(Object* object);
+void hkPackfileWriter_dtor(hkPackfileWriter* object);
 
-Object* hkPackfileWriter_scalar_deleting_dtor(Object* object, uint32_t flag)
+hkPackfileWriter* hkPackfileWriter_scalar_deleting_dtor(hkPackfileWriter* object, uint32_t flag)
 {
     hkPackfileWriter_dtor(object);
 
@@ -1355,7 +1355,7 @@ namespace ns_hkArrayBase_hkRelocationInfo_Local_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1364,7 +1364,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkRelocationInfo_Local_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkRelocationInfo_Local_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1380,7 +1380,7 @@ void hkArrayBase_hkRelocationInfo_Local_clearAndDeallocate(ValueBuffer* buffer, 
 
 // @f4 0x1417c7fc0
 namespace ns_hkArrayBase_hkPackfileWriter_PendingWrite_clearAndDeallocate {
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -1395,7 +1395,7 @@ struct Object2 {
     int32_t count;
 };
 
-void hkArrayBase_hkPackfileWriter_PendingWrite_clearAndDeallocate(Object2* buffer, Object* allocator)
+void hkArrayBase_hkPackfileWriter_PendingWrite_clearAndDeallocate(Object2* buffer, hkMemoryAllocator* allocator)
 {
     buffer->field08 = 0;
     int32_t count = buffer->count;
@@ -1416,7 +1416,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkPackfileWriter {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1425,7 +1425,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hkPackfileWriter(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkPackfileWriter(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1526,7 +1526,7 @@ template void hkArrayBase<char*>::_pushBack(hkMemoryAllocator& alloc, char* cons
 namespace ns_hkArrayBase_hkPackfileWriter_PendingWrite_pushBack {
 struct QwordArray;
 
-struct Object {
+struct PendingWrite {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1535,18 +1535,18 @@ struct Object {
 };
 
 struct EntryArray {
-    Object* items;
+    PendingWrite* items;
     int32_t size;
     uint32_t sizeAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArrayBase_hkPackfileWriter_PendingWrite_pushBack(EntryArray* array, void* lock, const Object* entry)
+void hkArrayBase_hkPackfileWriter_PendingWrite_pushBack(EntryArray* array, void* lock, const PendingWrite* entry)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (QwordArray*)array, 0x28);
 
-    Object* slot = &array->items[array->size];
+    PendingWrite* slot = &array->items[array->size];
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;
@@ -2172,16 +2172,16 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 namespace ns_hkArray_hkPackfileWriter_PendingWrite_hkContainerHeapAllocator_pushBack {
 struct QwordArray;
 
-struct Object {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+struct PendingWrite {
+    uint64_t m_pointer;
+    uint64_t m_klass;
+    uint64_t m_origPointer;
+    uint64_t m_origClass;
     uint64_t unk20;
 };
 
 struct EntryArray {
-    Object* items;
+    PendingWrite* items;
     int32_t size;
     uint32_t sizeAndFlags;
 };
@@ -2189,18 +2189,18 @@ struct EntryArray {
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArray_hkPackfileWriter_PendingWrite_hkContainerHeapAllocator_pushBack(EntryArray* array, const Object* entry)
+void hkArray_hkPackfileWriter_PendingWrite_hkContainerHeapAllocator_pushBack(EntryArray* array, const PendingWrite* entry)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x28);
 
-    Object* slot = &array->items[array->size];
+    PendingWrite* slot = &array->items[array->size];
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk08 = entry->unk08;
-        slot->unk10 = entry->unk10;
-        slot->unk18 = entry->unk18;
+        slot->m_pointer = entry->m_pointer;
+        slot->m_klass = entry->m_klass;
+        slot->m_origPointer = entry->m_origPointer;
+        slot->m_origClass = entry->m_origClass;
         slot->unk20 = entry->unk20;
     }
     ++array->size;

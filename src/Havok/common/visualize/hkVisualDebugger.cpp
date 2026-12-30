@@ -123,28 +123,28 @@ LAB:
 
 // @f4 0x1419c5700
 namespace ns_hkVisualDebugger_endCapture {
-struct Slot {
-    void* unk00;
-    void* unk08;
+struct hkVisualDebuggerClient {
+    void* m_socket;
+    void* m_processHandler;
 };
 
-struct Container {
+struct hkVisualDebugger {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    Slot* slots;
+    hkVisualDebuggerClient* slots;
     uint32_t count;
 };
 
-void hkVisualDebugger_deleteClient(Container* container, int index);
+void hkVisualDebugger_deleteClient(hkVisualDebugger* container, int index);
 
-void hkVisualDebugger_endCapture(Container* container)
+void hkVisualDebugger_endCapture(hkVisualDebugger* container)
 {
     int index = static_cast<int>(container->count) - 1;
     for (; index >= 0; --index)
     {
-        if (container->slots[index].unk00 == 0)
+        if (container->slots[index].m_socket == 0)
             hkVisualDebugger_deleteClient(container, index);
     }
 }
@@ -156,7 +156,7 @@ namespace ns_hkVisualDebugger_shutdown {
 
 struct Object;
 struct hkVisualDebugger;
-struct Object3;
+struct hkSocket;
 
 struct Object
 {
@@ -178,12 +178,12 @@ struct hkVisualDebugger
 {
     void shutdown();
     uint8_t pad0[0x10];
-    Object3* m_server; // +0x10
+    hkSocket* m_server; // +0x10
     uint8_t pad18[0x10];
     int m_clients_m_size; // +0x28
 };
 
-struct Object3
+struct hkSocket
 {
     virtual void* vf0(int);
 };
@@ -269,10 +269,10 @@ void hkVisualDebugger::clearDefaultAndRequiredProcesses() {
 
 // @f4 0x1419c5910
 namespace ns_hkVisualDebugger_addDefaultProcess {
-struct Object;
+struct hkVisualDebugger;
 struct Object2;
 
-struct Object
+struct hkVisualDebugger
 {
     uint8_t pad0[0x78];
     unsigned char m78; // +0x78
@@ -290,7 +290,7 @@ void hkStringPtr_ctor(void*);
 void hkStringPtr_operator_assign_char(void*, void*);
 void hkArrayUtil_reserveMore(void*, Object2*, int);
 
-void hkVisualDebugger_addDefaultProcess(Object* apArg1, void* apArg2)
+void hkVisualDebugger_addDefaultProcess(hkVisualDebugger* apArg1, void* apArg2)
 {
     Object2* sub = (Object2*)&apArg1->m78;
     if (sub->m8 == (sub->mc & 0x3fffffff))
@@ -325,12 +325,12 @@ struct Object {
     uint32_t capacityBits;
 };
 
-struct Owner {
+struct hkVisualDebugger {
     uint8_t unk00[0x88];
     Object array;
 };
 
-void hkVisualDebugger_addRequiredProcess(Owner* owner, void* source)
+void hkVisualDebugger_addRequiredProcess(hkVisualDebugger* owner, void* source)
 {
     Object* array = &owner->array;
 
@@ -988,7 +988,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkClass {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -997,7 +997,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hkClass(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkClass(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1016,7 +1016,7 @@ namespace ns_hkArrayBase_hkProcess_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1025,7 +1025,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkProcess_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkProcess_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1044,7 +1044,7 @@ namespace ns_hkArrayBase_hkProcessContext_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1053,7 +1053,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkProcessContext_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkProcessContext_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1227,25 +1227,25 @@ template class hkArrayBase<hkVisualDebuggerTrackedObject>;
 
 // @f4 0x1419c75b0
 namespace ns_hkArrayBase_hkStringPtr_expandOne {
-struct Element {
-    uint64_t unk00;
+struct hkStringPtr {
+    uint64_t m_stringAndFlag;
 };
 
 struct ElementArray {
-    Element* items;
+    hkStringPtr* items;
     int32_t count;
     uint32_t capacityBits;
 };
 
 void hkArrayUtil_reserveMore(void* lock, ElementArray* array, uint32_t itemSize);
-void hkStringPtr_ctor(Element* element);
+void hkStringPtr_ctor(hkStringPtr* element);
 
-Element* hkArrayBase_hkStringPtr_expandOne(ElementArray* array, void* lock)
+hkStringPtr* hkArrayBase_hkStringPtr_expandOne(ElementArray* array, void* lock)
 {
     if (array->count == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 8);
 
-    Element* slot = &array->items[array->count];
+    hkStringPtr* slot = &array->items[array->count];
     if (slot != 0)
         hkStringPtr_ctor(slot);
 
@@ -1851,22 +1851,22 @@ void hkStopwatch_getElapsedSeconds(int64_t *self)
 
 // @f4 0x1419c7c40
 namespace ns_hkStopwatch_getElapsedTicks {
-struct TimeSource {
-    uint64_t base;
-    uint64_t offset;
+struct hkStopwatch {
+    uint64_t m_ticks_at_start;
+    uint64_t m_ticks_total;
     uint8_t unk10[0x10];
-    uint8_t useExternal;
+    uint8_t m_running_flag;
 };
 
 uint64_t hkStopwatch_getTickCounter();
 
-uint64_t hkStopwatch_getElapsedTicks(TimeSource* source)
+uint64_t hkStopwatch_getElapsedTicks(hkStopwatch* source)
 {
-    uint64_t result = source->offset;
-    if (source->useExternal)
+    uint64_t result = source->m_ticks_total;
+    if (source->m_running_flag)
     {
         uint64_t now = hkStopwatch_getTickCounter();
-        result = now - source->base + result;
+        result = now - source->m_ticks_at_start + result;
     }
     return result;
 }

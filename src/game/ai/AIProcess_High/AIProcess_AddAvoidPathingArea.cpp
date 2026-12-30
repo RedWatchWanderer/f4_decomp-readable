@@ -9,21 +9,21 @@
 
 // The description an area is built from: where to keep away from, that point's offset from the
 // actor, its radius and its height above the point.  // src: reasoned
-struct AvoidAreaData
+struct BSPathingAvoidNode
 {
-    AvoidAreaData() {}
+    BSPathingAvoidNode() {}
 
     NiPoint3 kPoint;                 // 0x00
     NiPoint3 kOffset;                // 0x0c
     float fRadius;                   // 0x18
-    float fHeight;                   // 0x1c
-    float fHeightOffset;             // 0x20
+    float fCost;                   // 0x1c
+    float eType;             // 0x20
 };
 
 // One avoid area of an actor's high process.  // src: PDB 1.10.155
 struct AvoidAreaStruct
 {
-    AvoidAreaData kData;             // 0x00
+    BSPathingAvoidNode kData;             // 0x00
     float fTimeToExpire;             // 0x24
     TESObjectREFR* pRef;             // 0x28  the reference the area is centred on
     AvoidAreaStruct* pNext;          // 0x30  newest area of the chain
@@ -65,11 +65,11 @@ void AIProcess_AddAvoidPathingArea(AIProcess* this_, Actor* apActor, NiPoint3 co
         pArea = nullptr;
     }
 
-    AvoidAreaData kData;
+    BSPathingAvoidNode kData;
     kData.kPoint = aPoint;
     kData.fRadius = afRadius;
-    kData.fHeight = 50.0f;
-    kData.fHeightOffset = 0.0f;
+    kData.fCost = 50.0f;
+    kData.eType = 0.0f;
 
     pArea->kData = kData;
     pArea->pRef = apRef;

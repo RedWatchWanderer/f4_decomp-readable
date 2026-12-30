@@ -44,25 +44,25 @@ hclOperator* hclInputConvertOperator_ctor(hclOperator* self)
 
 // @f4 0x141ec0810
 namespace ns_hclInputConvertOperator_dtor {
-struct Member10
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct hclInputConvertOperator
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
+	hkStringPtr m_name;
 };
 extern void* hclOperator_vftable[];
 void hkStringPtr_dtor(void* apThis);
 extern void* hkBaseObject_vftable[];
 
-void hclInputConvertOperator_dtor(Object* apThis)
+void hclInputConvertOperator_dtor(hclInputConvertOperator* apThis)
 {
 	apThis->pVtable = hclOperator_vftable;
-	hkStringPtr_dtor(&apThis->k10);
+	hkStringPtr_dtor(&apThis->m_name);
 	apThis->pVtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hclInputConvertOperator_dtor

@@ -107,22 +107,22 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-struct Object
+struct BSGameSound
 {
     virtual void v0();
     virtual void* Delete(uint32_t flags);
 };
 
-struct Audio
+struct BSXAudio2Audio
 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void BSXAudio2Audio_ReleaseGameSound(Object* object);
+    virtual void BSXAudio2Audio_ReleaseGameSound(BSGameSound* object);
 };
 
-void Audio::BSXAudio2Audio_ReleaseGameSound(Object* object)
+void BSXAudio2Audio::BSXAudio2Audio_ReleaseGameSound(BSGameSound* object)
 {
     ScopedMemoryContext scope(0x2f);
     if (object)

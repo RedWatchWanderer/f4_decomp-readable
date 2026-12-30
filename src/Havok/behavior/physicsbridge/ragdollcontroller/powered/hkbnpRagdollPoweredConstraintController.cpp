@@ -34,13 +34,13 @@ struct AllocatorVtable
     virtual void* unk08(uint32_t size);
 };
 
-struct SourceObject
+struct hkbnpRagdollInterface
 {
     char pad00[0x18];
-    void* unk18;
+    void* m_ragdoll;
 };
 
-struct ResultObject
+struct hkbnpRagdollPoweredConstraintController
 {
     void* vtable;
     uint32_t unk08;
@@ -48,7 +48,7 @@ struct ResultObject
     void* unk10;
 };
 
-ResultObject* hkbnpRagdollPoweredConstraintController_ctor(ResultObject* result, SourceObject* source)
+hkbnpRagdollPoweredConstraintController* hkbnpRagdollPoweredConstraintController_ctor(hkbnpRagdollPoweredConstraintController* result, hkbnpRagdollInterface* source)
 {
     result->vtable = &hkbnpRagdollPoweredConstraintController_vftable;
     result->unk08 = 0xffff0001;
@@ -58,7 +58,7 @@ ResultObject* hkbnpRagdollPoweredConstraintController_ctor(ResultObject* result,
     void* memory = allocator->unk08(0x48);
 
     if (memory != 0)
-        result->unk10 = hknpRagdollMotorController_ctor(memory, source->unk18, 0);
+        result->unk10 = hknpRagdollMotorController_ctor(memory, source->m_ragdoll, 0);
     else
         result->unk10 = 0;
 
@@ -68,17 +68,17 @@ ResultObject* hkbnpRagdollPoweredConstraintController_ctor(ResultObject* result,
 
 // @f4 0x1419c0b10
 namespace ns_hkbnpRagdollPoweredConstraintController_dtor {
-struct Object;
-struct Object2;
+struct hkbnpRagdollPoweredConstraintController;
+struct hknpRagdollMotorController;
 
-struct Object
+struct hkbnpRagdollPoweredConstraintController
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    hknpRagdollMotorController* m10; // +0x10
 };
 
-struct Object2
+struct hknpRagdollMotorController
 {
     virtual void vf0(int);
 };
@@ -86,7 +86,7 @@ struct Object2
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkbnpRagdollPoweredConstraintController_vftable[];
 
-void* hkbnpRagdollPoweredConstraintController_dtor(Object* apArg1)
+void* hkbnpRagdollPoweredConstraintController_dtor(hkbnpRagdollPoweredConstraintController* apArg1)
 {
     apArg1->m0 = hkbnpRagdollPoweredConstraintController_vftable;
     if (apArg1->m10 != 0)
@@ -244,19 +244,19 @@ void hkbnpRagdollPoweredConstraintController_setMotor(void* unused, Target* targ
 
 // @f4 0x1419c0ec0
 namespace ns_hkbRagdollController_ctor {
-struct Object;
+struct hkbRagdollController;
 
-struct Object
+struct hkbRagdollController
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbRagdollController_vftable[];
 
-Object* hkbRagdollController_ctor(Object* apArg1)
+hkbRagdollController* hkbRagdollController_ctor(hkbRagdollController* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbRagdollController_vftable;
     return apArg1;
 }
@@ -264,16 +264,16 @@ Object* hkbRagdollController_ctor(Object* apArg1)
 
 // @f4 0x1419c0ee0
 namespace ns_hkbRagdollController_dtor {
-struct Object;
+struct hkbRagdollController;
 
-struct Object
+struct hkbRagdollController
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbRagdollController_dtor(Object* apArg1)
+void* hkbRagdollController_dtor(hkbRagdollController* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

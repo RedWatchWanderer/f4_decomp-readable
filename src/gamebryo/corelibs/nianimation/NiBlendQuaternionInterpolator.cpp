@@ -6,7 +6,7 @@
 
 // @f4 0x141c32b60
 namespace ns_NiBlendQuaternionInterpolator_CreateClone {
-struct ColorA {
+struct NiQuaternion {
     float r, g, b, a;
 };
 
@@ -15,7 +15,7 @@ extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void* NiBlendQuaternionInterpolator_vftable[];
-extern ColorA NiInterpolator_INVALID_QUATERNION;
+extern NiQuaternion NiInterpolator_INVALID_QUATERNION;
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
 void NiBlendInterpolator_ctor(void* mem);
@@ -28,51 +28,51 @@ struct TlsGuard {
     ~TlsGuard() { etMemContextS = prev; }
 };
 
-struct Obj {
+struct NiBlendQuaternionInterpolator {
     void* vtbl;
     uint8_t pad08[0x40];
-    ColorA color;
-    Obj() {
+    NiQuaternion m_kQuaternionValue;
+    NiBlendQuaternionInterpolator() {
         NiBlendInterpolator_ctor(this);
         vtbl = NiBlendQuaternionInterpolator_vftable;
-        color = NiInterpolator_INVALID_QUATERNION;
+        m_kQuaternionValue = NiInterpolator_INVALID_QUATERNION;
     }
 };
 
 // Clones the NiObject instance under TLS category 0x74 and copies its color field.
 // src: PC_PDB_2019 0x141c32b60
-Obj* CreateClone(Obj* self, void* arg) {
+NiBlendQuaternionInterpolator* CreateClone(NiBlendQuaternionInterpolator* self, void* arg) {
     TlsGuard guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false);
-    Obj* obj = mem ? new (mem) Obj() : 0;
+    NiBlendQuaternionInterpolator* obj = mem ? new (mem) NiBlendQuaternionInterpolator() : 0;
     NiBlendInterpolator_CopyMembers(self, obj, arg);
-    obj->color = self->color;
+    obj->m_kQuaternionValue = self->m_kQuaternionValue;
     return obj;
 }
 }   // namespace ns_NiBlendQuaternionInterpolator_CreateClone
 
 // @f4 0x141c32c70
 namespace ns_NiBlendQuaternionInterpolator_CopyMembers {
-struct CopyableState {
+struct NiBlendQuaternionInterpolator {
     unsigned char baseState[0x48];
-    float first;
-    float second;
-    float third;
-    float fourth;
+    float m_kQuaternionValue_m_fW;
+    float m_kQuaternionValue_m_fX;
+    float m_kQuaternionValue_m_fY;
+    float m_kQuaternionValue_m_fZ;
 };
 
-extern "C" void NiBlendInterpolator_CopyMembers(const CopyableState*, CopyableState*);
+extern "C" void NiBlendInterpolator_CopyMembers(const NiBlendQuaternionInterpolator*, NiBlendQuaternionInterpolator*);
 
-void NiBlendQuaternionInterpolator_CopyMembers(const CopyableState* source, CopyableState* destination)
+void NiBlendQuaternionInterpolator_CopyMembers(const NiBlendQuaternionInterpolator* source, NiBlendQuaternionInterpolator* destination)
 {
     NiBlendInterpolator_CopyMembers(source, destination);
-    destination->first = source->first;
-    destination->second = source->second;
-    destination->third = source->third;
-    destination->fourth = source->fourth;
+    destination->m_kQuaternionValue_m_fW = source->m_kQuaternionValue_m_fW;
+    destination->m_kQuaternionValue_m_fX = source->m_kQuaternionValue_m_fX;
+    destination->m_kQuaternionValue_m_fY = source->m_kQuaternionValue_m_fY;
+    destination->m_kQuaternionValue_m_fZ = source->m_kQuaternionValue_m_fZ;
 }
 }   // namespace ns_NiBlendQuaternionInterpolator_CopyMembers
 
@@ -80,7 +80,7 @@ void NiBlendQuaternionInterpolator_CopyMembers(const CopyableState* source, Copy
 namespace ns_NiBlendQuaternionInterpolator_LoadBinary {
 struct Stream;
 
-struct Member
+struct NiQuaternion
 {
     void NiQuaternion_LoadBinary(Stream* stream) throw();
 };
@@ -92,7 +92,7 @@ public:
     void NiBlendInterpolator_LoadBinary(Stream* stream) throw();
 
     char pad[0x48];
-    Member member;    // 0x48
+    NiQuaternion member;    // 0x48
 };
 
 void NiBlendQuaternionInterpolator::LoadBinary(Stream* stream) throw()
@@ -244,7 +244,7 @@ extern "C" NiBlendQuaternionInterpolator* NiBlendQuaternionInterpolator_ctor(NiB
 namespace ns_NiBlendQuaternionInterpolator_InterpolatorIsCorrectType {
 // NiBlendQuaternionInterpolator_InterpolatorIsCorrectType: calls virtual function 48 of the given object (this object is not used).
 // src: reasoned (name unknown)
-class Inner {
+class NiInterpolator {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -297,13 +297,13 @@ public:
     virtual void Unk30();  // 180
 };
 
-struct Object {
+struct NiBlendQuaternionInterpolator {
     uint64_t unk00;  // 00
 
-    void NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(Inner* a_object);
+    void NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void Object::NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(Inner* a_object)
+void NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object)
 {
     a_object->Unk30();
 }

@@ -44,7 +44,7 @@ void hkxMaterial::addProperty(int key, int value)
 namespace ns_hkxMaterial_getProperty {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkxMaterialProperty
+struct Property
 {
     int32_t unknown000;
     int32_t unknown004;
@@ -56,7 +56,7 @@ public:
     unsigned int getProperty(int propertyName) const;
 
     uint8_t unknown000[0xc8];
-    hkxMaterialProperty* properties;
+    Property* properties;
     int32_t propertyCount;
 };
 
@@ -67,7 +67,7 @@ unsigned int hkxMaterial::getProperty(int propertyName) const
     if (last < 0)
         return -1;
 
-    hkxMaterialProperty* property = properties + index;
+    Property* property = properties + index;
     do
     {
         if (property->unknown000 == propertyName)
@@ -252,12 +252,12 @@ namespace ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkElemStub { char bytes[8]; };
+struct Property { char bytes[8]; };
 struct hkArrayStub {
-    hkElemStub *data; int size; int capacityAndFlags;
-    hkElemStub *hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy(int n);
+    Property *data; int size; int capacityAndFlags;
+    Property *hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy(int n);
 };
-hkElemStub *hkArrayStub::hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy(int n)
+Property *hkArrayStub::hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy(int n)
 {
     int oldSize = size;
     int newSize = oldSize + n;
@@ -266,7 +266,7 @@ hkElemStub *hkArrayStub::hkArray_hkxMaterial_Property_hkContainerHeapAllocator_e
         int want = cap * 2;
         hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize < want ? want : newSize, 8);
     }
-    hkElemStub *p = data + oldSize;
+    Property *p = data + oldSize;
     size += n;
     return p;
 }

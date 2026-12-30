@@ -312,13 +312,13 @@ struct LockGuard {
     void* held;
 };
 
-struct Node {
+struct MovementControllerAI {
     char unk000[0x48];
     char table[0xc0];
     char unk108[0x08];
 };
 
-bool MovementControllerAI_RegisterInterface(Node* self, void* key, void* value)
+bool MovementControllerAI_RegisterInterface(MovementControllerAI* self, void* key, void* value)
 {
     LockGuard guard(&self->unk108);
     BSTArray_Add_IMovementInterface(&self->table, key, value);
@@ -332,13 +332,13 @@ void BSReadWriteLock_LockForWrite(void*);
 void BSReadWriteLock_UnlockWrite(void*);
 
 // A pooled string handle: equal strings share one entry.
-struct Object {
+struct BSFixedString {
     void* pData;
 };
 
 // One registered interface: its type name and the interface.
 struct InterfaceEntry {
-    Object type;
+    BSFixedString type;
     void* pInterface;
 };
 
@@ -363,8 +363,8 @@ struct WriteLockGuard {
 };
 
 // The movement controller's interface registry.
-struct MovementController {
-    void MovementControllerAI_UnregisterInterface(const Object& arInterfaceType);
+struct MovementControllerAI {
+    void MovementControllerAI_UnregisterInterface(const BSFixedString& arInterfaceType);
 
     uint8_t pad00[0x48];
     InterfaceArray Interfaces;
@@ -373,7 +373,7 @@ struct MovementController {
 
 // src: PC_PDB_2019 0x1424eca50
 // Removes the interface registered under the given type name.
-void MovementController::MovementControllerAI_UnregisterInterface(const Object& arInterfaceType)
+void MovementControllerAI::MovementControllerAI_UnregisterInterface(const BSFixedString& arInterfaceType)
 {
     WriteLockGuard guard(InterfacesLock);
     InterfaceArray& interfaces = Interfaces;

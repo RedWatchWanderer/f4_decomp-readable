@@ -7,16 +7,16 @@
 
 // @f4 0x14182f120
 namespace ns_hkGeometry_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkGeometry;
 
-struct Object
+struct hkGeometry
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkGeometry_vftable[];
 
-Object* hkGeometry_ctor(Object* apArg1)
+hkGeometry* hkGeometry_ctor(hkGeometry* apArg1)
 {
     apArg1->m0 = hkGeometry_vftable;
     return apArg1;
@@ -25,9 +25,9 @@ Object* hkGeometry_ctor(Object* apArg1)
 
 // @f4 0x14182f140
 namespace ns_hkGeometry_clear {
-struct Object;
+struct hkGeometry;
 
-struct Object
+struct hkGeometry
 {
     uint8_t pad0[0x18];
     int m18; // +0x18
@@ -36,7 +36,7 @@ struct Object
 };
 
 
-int hkGeometry_clear(Object* apArg1)
+int hkGeometry_clear(hkGeometry* apArg1)
 {
     apArg1->m28 = 0;
     apArg1->m18 = 0;

@@ -307,18 +307,18 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct BGShkMatFadeController
 {
 	void** pVtable;
 	char pad08[0x8];
-	NiRefObject* p10;
+	NiRefObject* spTarget;
 };
 extern void* BShkNonTransformController_vftable[];
 
-Object* BGShkMatFadeController_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BGShkMatFadeController* BGShkMatFadeController_scalar_deleting_dtor(BGShkMatFadeController* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = BShkNonTransformController_vftable;
-	if (NiRefObject* p10 = apThis->p10)
+	if (NiRefObject* p10 = apThis->spTarget)
 	{
 		if (_InterlockedDecrement(&p10->m_uiRefCount) == 0)
 			p10->DeleteThis();

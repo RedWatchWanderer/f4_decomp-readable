@@ -50,13 +50,13 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // An array whose elements need their own teardown.
-struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
+struct BGSSaveLoadHistory : BSTArrayHeapAllocator, BSTArrayBase {
     void ClearArrayOfArrays_char_BSTArrayHeapAllocator(bool freeMemory);
     void BGSSaveLoadHistory_dtor();
 };
 
 // Destroys every element, frees the block and tears down both array bases.
-void ElementArray::BGSSaveLoadHistory_dtor()
+void BGSSaveLoadHistory::BGSSaveLoadHistory_dtor()
 {
     ClearArrayOfArrays_char_BSTArrayHeapAllocator(true);
     if (data) {

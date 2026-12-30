@@ -18,34 +18,34 @@
 
 // @f4 0x1414e2d40
 namespace ns_hknpCompositeShape_ctor {
-struct Object;
+struct hknpCompositeShape;
 
-struct Object
+struct hknpCompositeShape
 {
     void* m0;
-    unsigned int m8;
+    unsigned int m_memSizeAndRefCount;
     uint8_t padc[0x4];
     __int64 m10;
-    void* m18;
-    void* m20;
+    void* m_userData;
+    void* m_properties;
     uint8_t pad28[0x8];
     unsigned char m30;
     uint8_t pad31[0x27];
-    unsigned int m58;
+    unsigned int m_shapeTagCodecInfo;
 };
 
 extern unsigned char hknpCompositeShape_vftable[];
 void hknpSparseCompactMap_unsigned_short_ctor(void*);
 
-void* hknpCompositeShape_ctor(Object* apArg1)
+void* hknpCompositeShape_ctor(hknpCompositeShape* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m20 = 0;
-    apArg1->m18 = 0;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_properties = 0;
+    apArg1->m_userData = 0;
     apArg1->m10 = 0x2000000;
     apArg1->m0 = hknpCompositeShape_vftable;
     hknpSparseCompactMap_unsigned_short_ctor(&apArg1->m30);
-    (&apArg1->m58)[0] = 0xffffffff;
+    (&apArg1->m_shapeTagCodecInfo)[0] = 0xffffffff;
     (*(unsigned short*)&apArg1->m10) |= 4;
     return apArg1;
 }
@@ -263,7 +263,7 @@ void hknpCompositeShape_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x1414e3270
 namespace ns_hknpCompositeShape_scalar_deleting_dtor {
-struct Object
+struct hknpCompositeShape
 {
     uint64_t unk00;
     uint16_t unk08;
@@ -288,9 +288,9 @@ struct TlsBlock
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hknpSparseCompactMap_unsigned_short_dtor(void* member);
-void hknpShape_dtor(Object* object);
+void hknpShape_dtor(hknpCompositeShape* object);
 
-Object* hknpCompositeShape_scalar_deleting_dtor(Object* object, unsigned int deleteFlags)
+hknpCompositeShape* hknpCompositeShape_scalar_deleting_dtor(hknpCompositeShape* object, unsigned int deleteFlags)
 {
     hknpSparseCompactMap_unsigned_short_dtor(&object->unk30);
     hknpShape_dtor(object);
@@ -311,7 +311,7 @@ Object* hknpCompositeShape_scalar_deleting_dtor(Object* object, unsigned int del
 
 // @f4 0x1414e32e0
 namespace ns_hkArrayBase_hknpSparseCompactMapUtil_Entry_clearAndDeallocate {
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -320,7 +320,7 @@ public:
     virtual void unk20(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hknpSparseCompactMapUtil_Entry_clearAndDeallocate(ValueBuffer* buffer, Object* allocator)
+void hkArrayBase_hknpSparseCompactMapUtil_Entry_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -614,30 +614,30 @@ HashSlot* hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_reserv
 
 // @f4 0x1414e3900
 namespace ns_hkStringBuf_setLength {
-struct Object;
+struct hkStringBuf;
 
-struct Object
+struct hkStringBuf
 {
-    void* m0;
-    int m8;
-    int mc;
+    void* m_string_m_data;
+    int m_string_m_size;
+    int m_string_m_capacityAndFlags;
 };
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
-void hkArrayUtil_reserve(void*, void*, Object*, int, int);
+void hkArrayUtil_reserve(void*, void*, hkStringBuf*, int, int);
 
-void hkStringBuf_setLength(Object* apArg1, int apArg2)
+void hkStringBuf_setLength(hkStringBuf* apArg1, int apArg2)
 {
     int tmp;
     int newSize = apArg2 + 1;
-    int capacity = apArg1->mc & 0x3fffffff;
+    int capacity = apArg1->m_string_m_capacityAndFlags & 0x3fffffff;
     if (capacity < newSize)
     {
         int doubled = capacity + capacity;
         hkArrayUtil_reserve(&tmp, hkContainerTempAllocator_s_alloc, apArg1, (newSize < doubled ? doubled : newSize), 1);
     }
-    (&apArg1->m8)[0] = newSize;
-    void* data = apArg1->m0;
+    (&apArg1->m_string_m_size)[0] = newSize;
+    void* data = apArg1->m_string_m_data;
     ((unsigned char*)data)[(__int64)apArg2] = 0;
 }
 }   // namespace ns_hkStringBuf_setLength

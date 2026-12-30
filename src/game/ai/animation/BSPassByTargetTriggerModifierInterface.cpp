@@ -133,21 +133,21 @@ struct PassByObjectData {
 };
 
 // src: reasoned layout from this function
-struct PassByTriggerObject {
+struct hkbBehaviorGraph {
     uint8_t unk00[0x30];
     PassByObjectData* data;  // 30
 };
 
 // src: reasoned layout from this function
-struct PassByTriggerOwner {
+struct hkbCharacter {
     uint8_t unk00[0x80];
-    PassByTriggerObject* object;  // 80
+    hkbBehaviorGraph* object;  // 80
 };
 
 // src: reasoned layout from this function: the trigger arguments (an owner, and the object that passed by)
-struct PassByTriggerArguments {
-    PassByTriggerOwner* owner;    // 00
-    PassByTriggerObject* object;  // 08
+struct hkbContext {
+    hkbCharacter* owner;    // 00
+    hkbBehaviorGraph* object;  // 08
 };
 
 bool Actor_GetRider(PassByForm* form, PassByReferencePointer& reference) throw();  // the reference the form stands for
@@ -156,10 +156,10 @@ class BSPassByTargetTriggerModifierInterface;
 
 // src: RTTI (slot 1 of BSPassByTargetTriggerModifierInterface's vtable); the function's name is not known. True
 // unless the passing object (or else the owner's) is backed by a type-0x41 form whose reference is the player.
-bool BSPassByTargetTriggerModifierInterface_GetEnabledImpl(BSPassByTargetTriggerModifierInterface* modifier, PassByTriggerArguments* arguments)
+bool BSPassByTargetTriggerModifierInterface_GetEnabledImpl(BSPassByTargetTriggerModifierInterface* modifier, hkbContext* arguments)
 {
     bool result = true;
-    PassByTriggerObject* object = arguments->object ? arguments->object : arguments->owner->object;
+    hkbBehaviorGraph* object = arguments->object ? arguments->object : arguments->owner->object;
     if (object && object->data) {
         PassByForm* form = object->data->form;
         form = form->formType == 0x41 ? form : 0;

@@ -440,7 +440,7 @@ namespace ns_BSDynamicTriShape_dtor {
 struct RenderGeometry;
 struct RenderDevice;
 struct RenderContext;
-struct DynamicBuffer;
+struct BSGeometrySegmentData;
 struct RenderRegistration;
 
 struct RenderDevice {
@@ -453,8 +453,8 @@ struct RenderDevice {
     }
 };
 
-struct DynamicBuffer {
-    virtual ~DynamicBuffer();
+struct BSGeometrySegmentData {
+    virtual ~BSGeometrySegmentData();
     virtual void DeleteThis();
 
     volatile long references;
@@ -466,14 +466,14 @@ struct DynamicBuffer {
     }
 };
 
-struct DynamicTriShape {
+struct BSDynamicTriShape {
     const void* dispatch;
     uint8_t shapeData[0x140];
-    RenderGeometry* renderGeometry;
+    RenderGeometry* pRendererData;
     uint8_t geometryData[0x30];
-    void* dynamicVertices;
-    DynamicBuffer* buffer;
-    uint64_t renderRegistration;
+    void* pDynamicData;
+    BSGeometrySegmentData* spSegments;
+    uint64_t DynamicData_pVB;
 };
 
 extern const void* const BSDynamicTriShape_vftable[];
@@ -481,48 +481,48 @@ extern RenderDevice* IRendererResourceManager_pInstance;
 extern RenderContext BSGraphics_gRenderer;
 
 void NiFree_NiMemoryDefines(void*);
-void BSGeometry_SetRendererData(DynamicTriShape*, RenderGeometry*);
+void BSGeometry_SetRendererData(BSDynamicTriShape*, RenderGeometry*);
 void BSGraphics_Renderer_CleanupDynamicTriShapeData(RenderContext*, uint64_t*);
-void BSTriShape_dtor(DynamicTriShape*);
+void BSTriShape_dtor(BSDynamicTriShape*);
 
-void BSDynamicTriShape_dtor(DynamicTriShape* shape)
+void BSDynamicTriShape_dtor(BSDynamicTriShape* shape)
 {
     shape->dispatch = BSDynamicTriShape_vftable;
-    if (shape->dynamicVertices)
-        NiFree_NiMemoryDefines(shape->dynamicVertices);
-    if (shape->renderGeometry) {
-        IRendererResourceManager_pInstance->ReleaseGeometry(shape->renderGeometry);
+    if (shape->pDynamicData)
+        NiFree_NiMemoryDefines(shape->pDynamicData);
+    if (shape->pRendererData) {
+        IRendererResourceManager_pInstance->ReleaseGeometry(shape->pRendererData);
         BSGeometry_SetRendererData(shape, 0);
     }
-    BSGraphics_Renderer_CleanupDynamicTriShapeData(&BSGraphics_gRenderer, &shape->renderRegistration);
-    if (shape->buffer)
-        shape->buffer->Release();
+    BSGraphics_Renderer_CleanupDynamicTriShapeData(&BSGraphics_gRenderer, &shape->DynamicData_pVB);
+    if (shape->spSegments)
+        shape->spSegments->Release();
     return BSTriShape_dtor(shape);
 }
 }   // namespace ns_BSDynamicTriShape_dtor
 
 // @f4 0x141bc3430
 namespace ns_BSDynamicTriShape_LockDynamicData {
-struct Object;
+struct BSDynamicTriShape;
 
-struct Member178_Object
+struct BSSpinLock
 {
 	char data[0x8];
 };
 
-struct Object
+struct BSDynamicTriShape
 {
 	char pad00[0x178];
-	Member178_Object k178;
-	unsigned __int64 u180;
+	BSSpinLock DynamicDataAccessSpinLock;
+	unsigned __int64 pDynamicData;
 };
 
 void BSSpinLock_Lock(void*, unsigned int);
 
-unsigned __int64 BSDynamicTriShape_LockDynamicData(Object* apThis)
+unsigned __int64 BSDynamicTriShape_LockDynamicData(BSDynamicTriShape* apThis)
 {
-	BSSpinLock_Lock(&apThis->k178, 0);
-	return apThis->u180;
+	BSSpinLock_Lock(&apThis->DynamicDataAccessSpinLock, 0);
+	return apThis->pDynamicData;
 }
 }   // namespace ns_BSDynamicTriShape_LockDynamicData
 
@@ -532,18 +532,18 @@ namespace ns_BSDynamicTriShape_LockDynamicDataForRead {
 extern "C" void BSSpinLock_Lock(void* lock, bool wait);
 
 // The object owning the lock at 0x178 and the value at 0x180.  src: reasoned name
-struct Object {
+struct BSDynamicTriShape {
     uint8_t pad000[0x178];
-    uint32_t lock;       // 0x178
-    uint32_t pad17c;     // 0x17c
-    void* value;         // 0x180
+    uint32_t DynamicDataAccessSpinLock_OwningThread;       // 0x178
+    uint32_t DynamicDataAccessSpinLock_uiLockCount;     // 0x17c
+    void* pDynamicData;         // 0x180
 };
 
 // Takes the object's lock and reads its value.  src: reasoned name
-void* BSDynamicTriShape_LockDynamicDataForRead(Object* self)
+void* BSDynamicTriShape_LockDynamicDataForRead(BSDynamicTriShape* self)
 {
-    BSSpinLock_Lock(&self->lock, false);
-    return self->value;
+    BSSpinLock_Lock(&self->DynamicDataAccessSpinLock_OwningThread, false);
+    return self->pDynamicData;
 }
 }   // namespace ns_BSDynamicTriShape_LockDynamicDataForRead
 
@@ -579,26 +579,26 @@ extern "C" void BSGraphics_Renderer_CleanupDynamicTriShapeData(void* a, void* b)
 extern "C" void BSGraphics_Renderer_BuildDynamicTriShapeData(void* a, void* b, uint32_t c);
 extern "C" char BSGraphics_gRenderer;
 
-struct Cls {
+struct BSDynamicTriShape {
     uint8_t unk00[0x170];
-    uint32_t unk170;
+    uint32_t uiDynamicDataSize;
     uint8_t unk174[0xc];
-    void* unk180;
+    void* pDynamicData;
     uint8_t unk188[8];
     uint8_t unk190;
 };
 
-extern "C" void BSDynamicTriShape_SetDynamicDataSize(Cls* self, uint32_t size)
+extern "C" void BSDynamicTriShape_SetDynamicDataSize(BSDynamicTriShape* self, uint32_t size)
 {
-    if (size == self->unk170) {
+    if (size == self->uiDynamicDataSize) {
         return;
     }
-    NiFree_NiMemoryDefines(self->unk180);
+    NiFree_NiMemoryDefines(self->pDynamicData);
     void* mem = NiMalloc_uint64(size);
-    self->unk180 = mem;
-    self->unk170 = size;
+    self->pDynamicData = mem;
+    self->uiDynamicDataSize = size;
     BSGraphics_Renderer_CleanupDynamicTriShapeData(&BSGraphics_gRenderer, &self->unk190);
-    BSGraphics_Renderer_BuildDynamicTriShapeData(&BSGraphics_gRenderer, &self->unk190, self->unk170);
+    BSGraphics_Renderer_BuildDynamicTriShapeData(&BSGraphics_gRenderer, &self->unk190, self->uiDynamicDataSize);
 }
 }   // namespace ns_BSDynamicTriShape_SetDynamicDataSize
 
@@ -715,15 +715,15 @@ void BSDynamicTriShape_UpdateDynamicPositionsEyeData(BSGeometry* self, const flo
 
 // @f4 0x141bc3820
 namespace ns_BSDynamicTriShape_UpdateDynamicLandPositionsNormalsColors {
-struct Object { float x, y, z; };
-struct ColorA { float r, g, b, a; };
+struct NiPoint3 { float x, y, z; };
+struct NiColorA { float r, g, b, a; };
 
-struct Shape {
+struct BSDynamicTriShape {
     char pad0[0x120];
     char bound[0x30];
-    unsigned __int64 vertexDesc;
+    unsigned __int64 uiVertexDesc;
     char pad1[0x164 - 0x158];
-    unsigned short vertexCount;
+    unsigned short VertexCount;
     char pad2[0x178 - 0x166];
     BSSpinLock lock;
     unsigned char* pDynamicData;
@@ -735,7 +735,7 @@ extern float real_bf800000;
 unsigned short* DirectX_PackedVector_XMConvertFloatToHalfStream(unsigned short*, unsigned __int64, const float*, unsigned __int64, unsigned __int64);
 void BSGraphics_Utility_ConvertFloatToHalfStream(unsigned short*, unsigned int, float*, unsigned int, unsigned int, unsigned short*);
 void BSGraphics_Utility_ConvertFloatToUByteStream(unsigned char*, unsigned int, float*, unsigned int, unsigned int, float, float, unsigned short*);
-void NiBound_ComputeFromData(void*, int, const Object*);
+void NiBound_ComputeFromData(void*, int, const NiPoint3*);
 
 static inline unsigned int AttrOffset(unsigned __int64 desc, unsigned int attr)
 {
@@ -743,69 +743,69 @@ static inline unsigned int AttrOffset(unsigned __int64 desc, unsigned int attr)
 }
 
 // src: PC_PDB_2019 0x141bc3820
-void BSDynamicTriShape_UpdateDynamicLandPositionsNormalsColors(Shape* self, Object* apPositions, Object* apNormals,
-                   Object* apBinormals, Object* apTangents, ColorA* apColors,
+void BSDynamicTriShape_UpdateDynamicLandPositionsNormalsColors(BSDynamicTriShape* self, NiPoint3* apPositions, NiPoint3* apNormals,
+                   NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors,
                    bool abComputeBound)
 {
     self->lock.Lock();
     unsigned char* data = self->pDynamicData;
-    unsigned int posOff = (unsigned int)(self->vertexDesc >> 2) & 0x3c;
+    unsigned int posOff = (unsigned int)(self->uiVertexDesc >> 2) & 0x3c;
 
     if (apPositions) {
-        DirectX_PackedVector_XMConvertFloatToHalfStream((unsigned short*)data, posOff, (const float*)apPositions, 12, self->vertexCount);
-        DirectX_PackedVector_XMConvertFloatToHalfStream((unsigned short*)(data + 2), posOff, (const float*)apPositions + 1, 12, self->vertexCount);
-        DirectX_PackedVector_XMConvertFloatToHalfStream((unsigned short*)(data + 4), posOff, (const float*)apPositions + 2, 12, self->vertexCount);
+        DirectX_PackedVector_XMConvertFloatToHalfStream((unsigned short*)data, posOff, (const float*)apPositions, 12, self->VertexCount);
+        DirectX_PackedVector_XMConvertFloatToHalfStream((unsigned short*)(data + 2), posOff, (const float*)apPositions + 1, 12, self->VertexCount);
+        DirectX_PackedVector_XMConvertFloatToHalfStream((unsigned short*)(data + 4), posOff, (const float*)apPositions + 2, 12, self->VertexCount);
     }
     float hi = real_3f800000;
     float lo = real_bf800000;
     if (apNormals) {
-        unsigned int off = AttrOffset(self->vertexDesc, 3);
+        unsigned int off = AttrOffset(self->uiVertexDesc, 3);
         float* in = (float*)apNormals;
-        BSGraphics_Utility_ConvertFloatToUByteStream(data + off, posOff, in, 12, self->vertexCount, lo, hi, 0);
-        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 1, posOff, in + 1, 12, self->vertexCount, lo, hi, 0);
-        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 2, posOff, in + 2, 12, self->vertexCount, lo, hi, 0);
+        BSGraphics_Utility_ConvertFloatToUByteStream(data + off, posOff, in, 12, self->VertexCount, lo, hi, 0);
+        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 1, posOff, in + 1, 12, self->VertexCount, lo, hi, 0);
+        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 2, posOff, in + 2, 12, self->VertexCount, lo, hi, 0);
     }
     if (apBinormals) {
-        unsigned int off = AttrOffset(self->vertexDesc, 4);
+        unsigned int off = AttrOffset(self->uiVertexDesc, 4);
         float* in = (float*)apBinormals;
-        BSGraphics_Utility_ConvertFloatToUByteStream(data + off, posOff, in, 12, self->vertexCount, lo, hi, 0);
-        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 1, posOff, in + 1, 12, self->vertexCount, lo, hi, 0);
-        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 2, posOff, in + 2, 12, self->vertexCount, lo, hi, 0);
+        BSGraphics_Utility_ConvertFloatToUByteStream(data + off, posOff, in, 12, self->VertexCount, lo, hi, 0);
+        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 1, posOff, in + 1, 12, self->VertexCount, lo, hi, 0);
+        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 2, posOff, in + 2, 12, self->VertexCount, lo, hi, 0);
     }
     if (apTangents) {
-        unsigned int nOff = (unsigned int)(self->vertexDesc >> 0xe) & 0x3c;
-        unsigned int bOff = (unsigned int)(self->vertexDesc >> 0x12) & 0x3c;
+        unsigned int nOff = (unsigned int)(self->uiVertexDesc >> 0xe) & 0x3c;
+        unsigned int bOff = (unsigned int)(self->uiVertexDesc >> 0x12) & 0x3c;
         float* in = (float*)apTangents;
-        BSGraphics_Utility_ConvertFloatToHalfStream((unsigned short*)(data + 6), posOff, in, 12, self->vertexCount, 0);
-        BSGraphics_Utility_ConvertFloatToUByteStream(data + 3 + nOff, posOff, in + 1, 12, self->vertexCount, lo, hi, 0);
-        BSGraphics_Utility_ConvertFloatToUByteStream(data + 3 + bOff, posOff, in + 2, 12, self->vertexCount, lo, hi, 0);
+        BSGraphics_Utility_ConvertFloatToHalfStream((unsigned short*)(data + 6), posOff, in, 12, self->VertexCount, 0);
+        BSGraphics_Utility_ConvertFloatToUByteStream(data + 3 + nOff, posOff, in + 1, 12, self->VertexCount, lo, hi, 0);
+        BSGraphics_Utility_ConvertFloatToUByteStream(data + 3 + bOff, posOff, in + 2, 12, self->VertexCount, lo, hi, 0);
     }
     if (apColors) {
-        unsigned int off = AttrOffset(self->vertexDesc, 5);
+        unsigned int off = AttrOffset(self->uiVertexDesc, 5);
         float* in = (float*)apColors;
-        BSGraphics_Utility_ConvertFloatToUByteStream(data + off, posOff, in, 16, self->vertexCount, 0.0f, hi, 0);
-        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 1, posOff, in + 1, 16, self->vertexCount, 0.0f, hi, 0);
-        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 2, posOff, in + 2, 16, self->vertexCount, 0.0f, hi, 0);
-        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 3, posOff, in + 3, 16, self->vertexCount, 0.0f, hi, 0);
+        BSGraphics_Utility_ConvertFloatToUByteStream(data + off, posOff, in, 16, self->VertexCount, 0.0f, hi, 0);
+        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 1, posOff, in + 1, 16, self->VertexCount, 0.0f, hi, 0);
+        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 2, posOff, in + 2, 16, self->VertexCount, 0.0f, hi, 0);
+        BSGraphics_Utility_ConvertFloatToUByteStream(data + off + 3, posOff, in + 3, 16, self->VertexCount, 0.0f, hi, 0);
     }
     if (apPositions && abComputeBound)
-        NiBound_ComputeFromData(self->bound, self->vertexCount, apPositions);
+        NiBound_ComputeFromData(self->bound, self->VertexCount, apPositions);
     self->lock.Unlock();
 }
 }   // namespace ns_BSDynamicTriShape_UpdateDynamicLandPositionsNormalsColors
 
 // @f4 0x141bc3ca0
 namespace ns_BSDynamicTriShape_UpdateDynamicLandTextureWeights {
-struct VertexChannels {
+struct BSDynamicTriShape {
   char geometry[0x150];
-  unsigned __int64 descriptor;
+  unsigned __int64 uiVertexDesc;
   char skinData[12];
-  unsigned short vertexCount;
+  unsigned short VertexCount;
   char geometryData[18];
   BSSpinLock lock;
-  unsigned char *vertices;
+  unsigned char *pDynamicData;
 };
-struct Color4 { float red, green, blue, alpha; };
+struct NiColorA { float red, green, blue, alpha; };
 extern void BSSpinLock_Lock(BSSpinLock *, const char *);
 extern void BSGraphics_Utility_ConvertFloatToUByteStream(unsigned char *, unsigned, const float *, unsigned,
                          unsigned, float, float, const unsigned short *);
@@ -820,23 +820,23 @@ inline void UnlockVertices(BSSpinLock &spinLock) {
     _InterlockedDecrement(depth);
 }
 
-void BSDynamicTriShape_UpdateDynamicLandTextureWeights(VertexChannels *mesh, const Color4 *first, const Color4 *second) {
+void BSDynamicTriShape_UpdateDynamicLandTextureWeights(BSDynamicTriShape *mesh, const NiColorA *first, const NiColorA *second) {
   BSSpinLock_Lock(&mesh->lock, 0);
-  unsigned char *data = mesh->vertices;
-  unsigned stride = static_cast<unsigned>((mesh->descriptor >> 2) & 60);
-  unsigned offset = static_cast<unsigned>((mesh->descriptor >> 30) & 60);
+  unsigned char *data = mesh->pDynamicData;
+  unsigned stride = static_cast<unsigned>((mesh->uiVertexDesc >> 2) & 60);
+  unsigned offset = static_cast<unsigned>((mesh->uiVertexDesc >> 30) & 60);
   if (first) {
     unsigned char *dest = data + offset;
-    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 0, stride, &first->red, sizeof(Color4), mesh->vertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 1, stride, &first->green, sizeof(Color4), mesh->vertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 2, stride, &first->blue, sizeof(Color4), mesh->vertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 3, stride, &first->alpha, sizeof(Color4), mesh->vertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 0, stride, &first->red, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 1, stride, &first->green, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 2, stride, &first->blue, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 3, stride, &first->alpha, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
   }
   if (second) {
-    BSGraphics_Utility_ConvertFloatToUByteStream(data + 4 + offset, stride, &second->red, sizeof(Color4), mesh->vertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(data + 5 + offset, stride, &second->green, sizeof(Color4), mesh->vertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(data + 6 + offset, stride, &second->blue, sizeof(Color4), mesh->vertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(data + 7 + offset, stride, &second->alpha, sizeof(Color4), mesh->vertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(data + 4 + offset, stride, &second->red, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(data + 5 + offset, stride, &second->green, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(data + 6 + offset, stride, &second->blue, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(data + 7 + offset, stride, &second->alpha, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
   }
   UnlockVertices(mesh->lock);
 }

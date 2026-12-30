@@ -57,14 +57,14 @@ public:
     hknpBSMaterial() : m_uiFilterInfo(0), m_uiMaterialCRC(0) {}
 };
 
-struct Obj {
+struct hknpBSMaterialProperties {
     char pad[0x10];
     hkArray<hknpBSMaterial> m_materials;
 
     hkUint16 bhkUtilFunctions_AddTagForMaterial(int id);
 };
 
-hkUint16 Obj::bhkUtilFunctions_AddTagForMaterial(int id) {
+hkUint16 hknpBSMaterialProperties::bhkUtilFunctions_AddTagForMaterial(int id) {
     hkUint16 found = 0xffff;
     for (hkUint16 i = 0; found == 0xffff && i < m_materials.getSize(); ++i) {
         if (id == m_materials[i].m_uiMaterialCRC) {
@@ -291,23 +291,23 @@ unsigned int bhkUtilFunctions::GetMaterialForShape(const hknpShape* apShape, uns
 namespace ns_bhkUtilFunctions_SyncInstanceTo3d {
 extern __declspec(thread) char bhkAutoWorldMark_UseEmptyMarks;
 
-struct Locked
+struct bhkWorld
 {
     char pad00[0x60];
-    void* lockTarget;               // 0x60
+    void* spWorldNP;               // 0x60
 };
 
 void hknpBSWorld_markForWrite(void* target);
 void hknpBSWorld_unmarkForWrite(void* target);
 void hknpBSWorld_unmarkForRead(void* target);
 
-struct Owner
+struct NiAVObject
 {
-    void BSVisit_TraverseScenegraphNPCollision_lambda_05a06b36(Locked** item);
-    void bhkUtilFunctions_SyncInstanceTo3d(Locked* item);
+    void BSVisit_TraverseScenegraphNPCollision_lambda_05a06b36(bhkWorld** item);
+    void bhkUtilFunctions_SyncInstanceTo3d(bhkWorld* item);
 };
 
-void Owner::bhkUtilFunctions_SyncInstanceTo3d(Locked* item)
+void NiAVObject::bhkUtilFunctions_SyncInstanceTo3d(bhkWorld* item)
 {
     int mode = 1;
     void* target;
@@ -315,7 +315,7 @@ void Owner::bhkUtilFunctions_SyncInstanceTo3d(Locked* item)
     {
         if (item)
         {
-            target = item->lockTarget;
+            target = item->spWorldNP;
             if (target)
                 hknpBSWorld_markForWrite(target);
         }
@@ -327,7 +327,7 @@ void Owner::bhkUtilFunctions_SyncInstanceTo3d(Locked* item)
         mode = 2;
         target = 0;
     }
-    Locked* arg = item;
+    bhkWorld* arg = item;
     BSVisit_TraverseScenegraphNPCollision_lambda_05a06b36(&arg);
     if (target)
     {
@@ -581,10 +581,10 @@ char* bhkUtilFunctions_FindRootCollisionObject(char* node, char* stop)
 
 // @f4 0x141d8d080
 namespace ns_bhkUtilFunctions_MoveCollisionToNewObject {
-struct Object;
+struct NiAVObject;
 struct ShapeArray;
 
-struct CollisionObject
+struct NiCollisionObject
 {
     virtual void LocalUnk00();
     virtual void LocalUnk08();
@@ -611,7 +611,7 @@ struct CollisionObject
     virtual void unkb0();
     virtual void unkb8();
     virtual void unkc0();
-    virtual CollisionObject* unkc8();
+    virtual NiCollisionObject* unkc8();
     virtual void unkd0();
     virtual void unkd8();
     virtual void unke0();
@@ -626,13 +626,13 @@ struct CollisionObject
     virtual void unk128();
     virtual void LocalUnk130();
     virtual void unk138();
-    virtual void unk140(Object* other);
+    virtual void unk140(NiAVObject* other);
 
-    long refCount;
-    Object* unk10;
+    long m_uiRefCount;
+    NiAVObject* m_pkSceneObject;
 };
 
-struct Object
+struct NiAVObject
 {
     virtual void LocalUnk00();
     virtual void LocalUnk08();
@@ -641,58 +641,58 @@ struct Object
     virtual ShapeArray* unk20();
 
     void* unk08;
-    void* unk10;
+    void* m_kName;
     uint8_t unk18[0xe8];
-    CollisionObject* collision;
+    NiCollisionObject* m_spCollisionObject;
 };
 
 struct ShapeArray
 {
     uint8_t unk00[0x128];
-    Object** shapes;
+    NiAVObject** shapes;
     uint16_t unk130;
     uint16_t count;
 };
 
-void bhkUtilFunctions_MoveCollisionToNewObject(Object* from, Object* to)
+void bhkUtilFunctions_MoveCollisionToNewObject(NiAVObject* from, NiAVObject* to)
 {
     if (!from)
         return;
     if (!to)
         return;
 
-    CollisionObject* saved = from->collision;
+    NiCollisionObject* saved = from->m_spCollisionObject;
     if (saved)
-        _InterlockedIncrement(&saved->refCount);
+        _InterlockedIncrement(&saved->m_uiRefCount);
 
-    CollisionObject* previous = from->collision;
+    NiCollisionObject* previous = from->m_spCollisionObject;
     if (previous)
     {
-        from->collision = 0;
-        long count0 = _InterlockedDecrement(&previous->refCount);
+        from->m_spCollisionObject = 0;
+        long count0 = _InterlockedDecrement(&previous->m_uiRefCount);
         if (count0 == 0)
             previous->LocalUnk08();
     }
 
-    CollisionObject* current = from->collision;
-    if (current && current->unk10 != from)
+    NiCollisionObject* current = from->m_spCollisionObject;
+    if (current && current->m_pkSceneObject != from)
         current->unk140(from);
 
-    CollisionObject* previousTo = to->collision;
+    NiCollisionObject* previousTo = to->m_spCollisionObject;
     if (previousTo)
     {
-        to->collision = 0;
-        if (_InterlockedDecrement(&previousTo->refCount) == 0)
+        to->m_spCollisionObject = 0;
+        if (_InterlockedDecrement(&previousTo->m_uiRefCount) == 0)
             previousTo->LocalUnk08();
     }
 
-    CollisionObject* currentTo = to->collision;
-    if (currentTo && currentTo->unk10 != to)
+    NiCollisionObject* currentTo = to->m_spCollisionObject;
+    if (currentTo && currentTo->m_pkSceneObject != to)
         currentTo->unk140(to);
 
-    if (saved && from->unk10 == to->unk10)
+    if (saved && from->m_kName == to->m_kName)
     {
-        CollisionObject* linked = saved->unkc8();
+        NiCollisionObject* linked = saved->unkc8();
         if (linked)
             linked->unk140(to);
     }
@@ -704,14 +704,14 @@ void bhkUtilFunctions_MoveCollisionToNewObject(Object* from, Object* to)
     {
         for (uint32_t index = 0; fromShapes->count > index; ++index)
         {
-            Object* left = fromShapes->count <= index ? 0 : fromShapes->shapes[index];
-            Object* right = toShapes->count <= index ? 0 : toShapes->shapes[index];
+            NiAVObject* left = fromShapes->count <= index ? 0 : fromShapes->shapes[index];
+            NiAVObject* right = toShapes->count <= index ? 0 : toShapes->shapes[index];
             if (left && right)
                 bhkUtilFunctions_MoveCollisionToNewObject(left, right);
         }
     }
 
-    if (saved && _InterlockedDecrement(&saved->refCount) == 0)
+    if (saved && _InterlockedDecrement(&saved->m_uiRefCount) == 0)
         saved->LocalUnk08();
 }
 }   // namespace ns_bhkUtilFunctions_MoveCollisionToNewObject
@@ -1562,27 +1562,27 @@ void bhkUtilFunctions_ScaleDynamicMass(void* object, float value)
 
 // @f4 0x141d8dae0
 namespace ns_bhkUtilFunctions_AttachBodies {
-struct Lock {
+struct hknpThreadSafetyCheck {
     void hknpThreadSafetyCheck_acquireReadAccess() throw();
     void hknpThreadSafetyCheck_releaseReadAccess() throw();
 };
 
 struct Guard {
-    explicit Guard(Lock* l) throw() : lock(l) { lock->hknpThreadSafetyCheck_acquireReadAccess(); }
+    explicit Guard(hknpThreadSafetyCheck* l) throw() : lock(l) { lock->hknpThreadSafetyCheck_acquireReadAccess(); }
     ~Guard() throw() { lock->hknpThreadSafetyCheck_releaseReadAccess(); }
-    Lock* lock;
+    hknpThreadSafetyCheck* lock;
 };
 
-struct Entry {
+struct hknpBody {
     char pad00[0x40];
-    uint32_t flags;             // 0x40
+    uint32_t m_flags;             // 0x40
     char pad44[0x68 - 0x44];
-    uint32_t value;             // 0x68
+    uint32_t m_motionId;             // 0x68
     char pad6c[0x90 - 0x6c];
 };
 
-struct Index {
-    int v;
+struct hknpBodyId {
+    int m_value;
 };
 
 struct Items {
@@ -1590,39 +1590,39 @@ struct Items {
     uint32_t size;
 };
 
-struct World {
+struct hknpBSWorld {
     char pad00[0x20];
-    Entry* entries;   // 0x20
+    hknpBody* m_bodyManager_m_bodies_m_data;   // 0x20
     char pad28[0x690 - 0x28];
-    Lock lock;        // 0x690
+    hknpThreadSafetyCheck m_threadSafetyCheck;        // 0x690
 
-    void bhkUtilFunctions_AttachBodies(Index index, Items* items);
+    void bhkUtilFunctions_AttachBodies(hknpBodyId index, Items* items);
 };
 
-void hknpBSWorld_attachBodies(World* w, int index, void* data, uint32_t size, int mode);
-float bhkUtilFunctions_ComputeAttachedBodySystemMass(World* w, int index);
-void hknpWorld_rebuildMotionMassProperties(World* w, uint32_t value, int arg);
-void hknpBSWorld_setBodyMass(World* w, int index, float v);
+void hknpBSWorld_attachBodies(hknpBSWorld* w, int index, void* data, uint32_t size, int mode);
+float bhkUtilFunctions_ComputeAttachedBodySystemMass(hknpBSWorld* w, int index);
+void hknpWorld_rebuildMotionMassProperties(hknpBSWorld* w, uint32_t value, int arg);
+void hknpBSWorld_setBodyMass(hknpBSWorld* w, int index, float v);
 
-void World::bhkUtilFunctions_AttachBodies(Index idx, Items* items) {
+void hknpBSWorld::bhkUtilFunctions_AttachBodies(hknpBodyId idx, Items* items) {
     if (items->size == 0)
         return;
-    hknpBSWorld_attachBodies(this, idx.v, items->data, items->size, 2);
-    Entry* e;
+    hknpBSWorld_attachBodies(this, idx.m_value, items->data, items->size, 2);
+    hknpBody* e;
     {
-        Guard g(&lock);
-        e = &entries[idx.v];
+        Guard g(&m_threadSafetyCheck);
+        e = &m_bodyManager_m_bodies_m_data[idx.m_value];
     }
-    if (e->flags & 5)
+    if (e->m_flags & 5)
         return;
-    float v = bhkUtilFunctions_ComputeAttachedBodySystemMass(this, idx.v);
-    Entry* e2;
+    float v = bhkUtilFunctions_ComputeAttachedBodySystemMass(this, idx.m_value);
+    hknpBody* e2;
     {
-        Guard g(&lock);
-        e2 = &entries[idx.v];
+        Guard g(&m_threadSafetyCheck);
+        e2 = &m_bodyManager_m_bodies_m_data[idx.m_value];
     }
-    hknpWorld_rebuildMotionMassProperties(this, e2->value, 0);
-    hknpBSWorld_setBodyMass(this, idx.v, v);
+    hknpWorld_rebuildMotionMassProperties(this, e2->m_motionId, 0);
+    hknpBSWorld_setBodyMass(this, idx.m_value, v);
 }
 }   // namespace ns_bhkUtilFunctions_AttachBodies
 
@@ -1731,7 +1731,7 @@ public:
     }
 };
 
-struct __declspec(align(16)) NiRow {
+struct __declspec(align(16)) NiPoint4 {
     float x, y, z, w;
     void Set(float newX, float newY, float newZ, float newW)
     {
@@ -1744,11 +1744,11 @@ struct __declspec(align(16)) NiRow {
 
 class NiMatrix3 {
 public:
-    NiRow row[3];
+    NiPoint4 row[3];
     NiMatrix3& operator=(const NiMatrix3& other)
     {
         for (int i = 0; i < 3; ++i) {
-            const NiRow& source = other.row[i];
+            const NiPoint4& source = other.row[i];
             row[i].Set(source.x, source.y, source.z, source.w);
         }
         return *this;
@@ -2935,9 +2935,9 @@ uint32_t HolderVisitor::bhkUtilFunctions_lambda_a13dde30_operator_call(Holder* h
 
 // @f4 0x141d900a0
 namespace ns_bhkUtilFunctions_lambda_a13dde30_helper_func_cdecl {
-struct Cls;
+struct NiAVObject;
 
-struct RefCounted {
+struct NiCollisionObject {
     virtual void Unk00();
     virtual void Unk08();
     virtual void Unk10();
@@ -2978,29 +2978,29 @@ struct RefCounted {
     virtual void Unk128();
     virtual void Unk130();
     virtual void Unk138();
-    virtual void Unk140(Cls* obj);
+    virtual void Unk140(NiAVObject* obj);
 
     volatile long refCount;
     uint32_t unk0c;
-    Cls* owner;
+    NiAVObject* m_pkSceneObject;
 };
 
-struct Cls {
+struct NiAVObject {
     uint8_t unk00[0x100];
-    RefCounted* ptr100;
+    NiCollisionObject* m_spCollisionObject;
 };
 
-extern "C" uint32_t bhkUtilFunctions_lambda_a13dde30_helper_func_cdecl(Cls* self)
+extern "C" uint32_t bhkUtilFunctions_lambda_a13dde30_helper_func_cdecl(NiAVObject* self)
 {
-    RefCounted* p = self->ptr100;
+    NiCollisionObject* p = self->m_spCollisionObject;
     if (p != nullptr) {
-        self->ptr100 = nullptr;
+        self->m_spCollisionObject = nullptr;
         if (_InterlockedDecrement(&p->refCount) == 0) {
             p->Unk08();
         }
     }
-    RefCounted* q = self->ptr100;
-    if (q != nullptr && q->owner != self) {
+    NiCollisionObject* q = self->m_spCollisionObject;
+    if (q != nullptr && q->m_pkSceneObject != self) {
         q->Unk140(self);
     }
     return 0;
@@ -3730,7 +3730,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_MaterialData_ushort_bhk
 
 // @f4 0x141d91ef0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30 {
-struct SceneObject;
+struct NiAVObject;
 struct SceneNode;
 
 // Reference-counted base: the count follows the vtable and slot 1 frees the object.
@@ -3749,7 +3749,7 @@ struct RefCountedObject
 };
 
 // The object attached to a scene object at 0x100; it points back at its owner.
-struct AttachedObject : RefCountedObject
+struct NiCollisionObject : RefCountedObject
 {
     virtual void Slot10();
     virtual void Slot18();
@@ -3789,12 +3789,12 @@ struct AttachedObject : RefCountedObject
     virtual void Slot128();
     virtual void Slot130();
     virtual void Slot138();
-    virtual void SetOwner(SceneObject* owner);
+    virtual void SetOwner(NiAVObject* owner);
 
-    SceneObject* owner;
+    NiAVObject* m_pkSceneObject;
 };
 
-struct SceneObject : RefCountedObject
+struct NiAVObject : RefCountedObject
 {
     virtual void Slot10();
     virtual void Slot18();
@@ -3802,29 +3802,29 @@ struct SceneObject : RefCountedObject
 
     void ClearAttached()
     {
-        AttachedObject* old = attached;
+        NiCollisionObject* old = attached;
         if (old != NULL)
         {
             attached = NULL;
             old->DecRefCount();
         }
-        if (attached != NULL && attached->owner != this)
+        if (attached != NULL && attached->m_pkSceneObject != this)
             attached->SetOwner(this);
     }
 
     uint8_t unknown010[0xF0];
-    AttachedObject* attached;
+    NiCollisionObject* attached;
 };
 
-struct SceneNode : SceneObject
+struct SceneNode : NiAVObject
 {
     uint8_t unknown108[0x20];
-    SceneObject** children;
+    NiAVObject** children;
     unsigned short capacity;
     unsigned short childCount;
 };
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30(SceneObject* object, void* context)
+int BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30(NiAVObject* object, void* context)
 {
     int result = 0;
     if (object != NULL)
@@ -3837,7 +3837,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30(SceneObject* object, voi
             unsigned int count = node->childCount;
             for (unsigned int i = 0; i < count && result != 1; ++i)
             {
-                SceneObject* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30(child, context);
             }
         }
@@ -5269,9 +5269,9 @@ Collection* ConstructCollection(Collection* self) {
 
 // @f4 0x141d93520
 namespace ns_CombinedData_ctor {
-struct Object;
+struct CombinedData;
 
-struct Object
+struct CombinedData
 {
     void* m0;
     uint32_t m8;
@@ -5303,7 +5303,7 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-Object* CombinedData_ctor(Object* apArg1)
+CombinedData* CombinedData_ctor(CombinedData* apArg1)
 {
     uint32_t zero = 0;
     apArg1->m8 = 0xffff0001;
@@ -5584,13 +5584,13 @@ void BSTScatterTableBase_dtor_MaterialData(Table* table)
 
 // @f4 0x141d93930
 namespace ns_CombinedData_dtor {
-struct RefCounted {
+struct hknpShape {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
     union {
-        uint32_t refCount;
+        uint32_t m_memSizeAndRefCount;
         struct CountHalves {
             uint16_t lowCount;
             uint16_t flag;
@@ -5602,7 +5602,7 @@ struct SubObject {
     uint64_t unk00;
 };
 
-struct Element {
+struct hknpShapeInstance {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -5613,7 +5613,7 @@ struct Element {
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    RefCounted* object;
+    hknpShape* m_shape;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
@@ -5621,14 +5621,14 @@ struct Element {
     uint64_t unk78;
 };
 
-struct Container {
+struct CombinedData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Element* data;
+    hknpShapeInstance* data;
     uint32_t size;
     uint32_t capacity;
     uint64_t unk40;
@@ -5652,28 +5652,28 @@ static inline Allocator* GlobalAllocator()
 }
 
 void BSTScatterTableBase_dtor_MaterialData(SubObject* sub, void* arg);
-void hkGeometry_dtor(Container* container);
+void hkGeometry_dtor(CombinedData* container);
 
-void CombinedData_dtor(Container* container, void* arg)
+void CombinedData_dtor(CombinedData* container, void* arg)
 {
     BSTScatterTableBase_dtor_MaterialData(&container->sub, arg);
 
     int index = (int)container->size - 1;
-    Element* data = container->data;
+    hknpShapeInstance* data = container->data;
     for (; index >= 0; --index) {
-        RefCounted* object = data[index].object;
+        hknpShape* object = data[index].m_shape;
         if (object != 0 && object->halves.flag != 0) {
             uint32_t newCount;
             for (;;) {
-                uint32_t count = object->refCount;
+                uint32_t count = object->m_memSizeAndRefCount;
                 newCount = (((count - 1) ^ count) & 0xffff) ^ count;
-                if (_InterlockedCompareExchange((long*)&object->refCount, (long)newCount, (long)count) == (long)count)
+                if (_InterlockedCompareExchange((long*)&object->m_memSizeAndRefCount, (long)newCount, (long)count) == (long)count)
                     break;
             }
             if ((uint16_t)newCount == 0)
                 object->unk18();
         }
-        data[index].object = 0;
+        data[index].m_shape = 0;
     }
 
     uint32_t capacity = container->capacity;
@@ -6281,16 +6281,16 @@ namespace ns_BSTScatterTableBase_GetAtImpl_MaterialData {
 // src: PC_PDB_2019 0x141d94bc0
 namespace BSCRC32 { void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiStart); }
 
-struct LocalMaterialData
+struct MaterialData
 {
     unsigned int uiA;
     unsigned int uiB;
-    bool operator==(const LocalMaterialData& rhs) const { return uiA == rhs.uiA && uiB == rhs.uiB; }
+    bool operator==(const MaterialData& rhs) const { return uiA == rhs.uiA && uiB == rhs.uiB; }
 };
 
 struct Entry
 {
-    LocalMaterialData key;
+    MaterialData key;
     unsigned short value;
     Entry* pNext;
 };
@@ -6305,13 +6305,13 @@ struct ScatterTable
     void* pAllocator;
     Entry* pEntries;  // +0x20
 
-    unsigned int CalculateHash(const LocalMaterialData& aKey) const
+    unsigned int CalculateHash(const MaterialData& aKey) const
     {
         unsigned int uiHash;
         BSCRC32::GenerateCRC(uiHash, *(const unsigned __int64*)&aKey, 0);
         return uiHash;
     }
-    __forceinline Entry* FindEntry(const LocalMaterialData& aKey) const
+    __forceinline Entry* FindEntry(const MaterialData& aKey) const
     {
         unsigned int uiHash = CalculateHash(aKey);
         Entry* pFound = 0;
@@ -6335,10 +6335,10 @@ struct ScatterTable
         }
         return pFound;
     }
-    bool BSTScatterTableBase_GetAtImpl_MaterialData(const LocalMaterialData& aKey, unsigned short& aValue) const;
+    bool BSTScatterTableBase_GetAtImpl_MaterialData(const MaterialData& aKey, unsigned short& aValue) const;
 };
 
-bool ScatterTable::BSTScatterTableBase_GetAtImpl_MaterialData(const LocalMaterialData& aKey, unsigned short& aValue) const
+bool ScatterTable::BSTScatterTableBase_GetAtImpl_MaterialData(const MaterialData& aKey, unsigned short& aValue) const
 {
     Entry* pEntry = FindEntry(aKey);
     bool bFound = pEntry != 0;
@@ -6482,7 +6482,7 @@ namespace ns_BSTScatterTableKernel_GetNewEntry_MaterialData {
 // link is empty, or null when the table reports no free slot.
 
 // Key of the material table: an 8-byte material identifier.
-struct LocalMaterialData
+struct MaterialData
 {
     unsigned __int64 unk00;    // 0x00
 };
@@ -6491,7 +6491,7 @@ struct LocalMaterialData
 // bucket chain; a zero link marks a slot that was never used or was freed.
 struct LocalBSTScatterTableEntry
 {
-    LocalMaterialData            key;     // 0x00
+    MaterialData            key;     // 0x00
     unsigned short                    value;   // 0x08
     LocalBSTScatterTableEntry*   next;    // 0x10  null while the slot is free
 };
@@ -6645,9 +6645,9 @@ bool BSTArray<AVLevel, BSScrapArrayAllocator>::InitialSetup(unsigned int aiReser
 
 // @f4 0x141d94f90
 namespace ns_BSTArray_AVLevel_BSScrapArrayAllocator_Insert {
-struct Element
+struct AVLevel
 {
-    void* first;
+    void* pObj;
     void* second;
 };
 
@@ -6656,7 +6656,7 @@ class BSScrapArrayAllocator
 {
 public:
     ScrapHeap* heap;
-    Element* data;
+    AVLevel* data;
     uint32_t capacity;
 };
 
@@ -6664,17 +6664,17 @@ class ScrapArray : public BSScrapArrayAllocator
 {
 public:
     BSTArrayBase base;
-    bool Insert(uint32_t aiIndex, const Element& aValue);
+    bool Insert(uint32_t aiIndex, const AVLevel& aValue);
 };
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool ScrapArray::Insert(uint32_t aiIndex, const Element& aValue)
+bool ScrapArray::Insert(uint32_t aiIndex, const AVLevel& aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    bool inserted = BSTArrayBase_InsertUninitialized(&base, functor, data, capacity, aiIndex, sizeof(Element));
+    bool inserted = BSTArrayBase_InsertUninitialized(&base, functor, data, capacity, aiIndex, sizeof(AVLevel));
     if (inserted)
-        new (data + aiIndex) Element(aValue);
+        new (data + aiIndex) AVLevel(aValue);
     return inserted;
 }
 }   // namespace ns_BSTArray_AVLevel_BSScrapArrayAllocator_Insert
@@ -7334,34 +7334,34 @@ namespace ns_hkArray_hknpShapeInstance_hkContainerHeapAllocator_pushBack {
 struct HavokAllocator;
 struct HavokReferencedObject;
 
-struct CollisionEntry
+struct hknpShapeInstance
 {
     __m128 firstTransformColumn;
     __m128 secondTransformColumn;
     __m128 thirdTransformColumn;
     __m128 translation;
     __m128 bounds;
-    HavokReferencedObject* shape;
+    HavokReferencedObject* m_shape;
     std::aligned_storage<0x28, 8>::type shapeState;
 };
 
 struct CollisionEntries
 {
-    CollisionEntry* entries;
+    hknpShapeInstance* entries;
     int32_t count;
     uint32_t capacityAndFlags;
 };
 
 extern HavokAllocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(HavokAllocator* allocator, CollisionEntries* array, int32_t entrySize);
-void hknpShapeInstance_ctor_hknpCompoundShape(CollisionEntry* destination, const CollisionEntry& source);
+void hknpShapeInstance_ctor_hknpCompoundShape(hknpShapeInstance* destination, const hknpShapeInstance& source);
 
-void hkArray_hknpShapeInstance_hkContainerHeapAllocator_pushBack(CollisionEntries* array, const CollisionEntry& source)
+void hkArray_hknpShapeInstance_hkContainerHeapAllocator_pushBack(CollisionEntries* array, const hknpShapeInstance& source)
 {
     if (static_cast<uint32_t>(array->count) == (array->capacityAndFlags & 0x3fffffffu))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, sizeof(CollisionEntry));
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, sizeof(hknpShapeInstance));
 
-    CollisionEntry* destination = array->entries + array->count;
+    hknpShapeInstance* destination = array->entries + array->count;
     if (destination)
         hknpShapeInstance_ctor_hknpCompoundShape(destination, source);
     ++array->count;

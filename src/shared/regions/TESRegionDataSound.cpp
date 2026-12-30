@@ -103,14 +103,14 @@ struct SoundArray {
     BSTArrayBase base;             // +0x10
 };
 
-struct LocalTESRegionDataSound {
+struct TESRegionDataSound {
     void* vtable;                  // +0x00
     uint64_t baseField08;          // +0x08
     void* pMusicType;              // +0x10
     SoundArray SoundsA;  // +0x18
 };
 
-LocalTESRegionDataSound* TESRegionDataSound_ctor_2(LocalTESRegionDataSound* self, const LocalTESRegionDataSound* src) {
+TESRegionDataSound* TESRegionDataSound_ctor_2(TESRegionDataSound* self, const TESRegionDataSound* src) {
     TESRegionData_ctor_2(self, src);
     self->vtable = TESRegionDataSound_vftable;
     SoundArray* pSounds = &self->SoundsA;
@@ -277,18 +277,18 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() { return size == 0 ? 0 : (void**)data + size; }
 };
 
-class PointerHolder_TESRegionDataSound_ClearSoundList {
+class TESRegionDataSound {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    PointerArray items;
+    uint64_t pMusicType;
+    PointerArray SoundsA;
     void TESRegionDataSound_ClearSoundList();
 };
 
-void PointerHolder_TESRegionDataSound_ClearSoundList::TESRegionDataSound_ClearSoundList()
+void TESRegionDataSound::TESRegionDataSound_ClearSoundList()
 {
-    PointerArray* a = &items;
+    PointerArray* a = &SoundsA;
     void** it = a->begin();
     void** last = a->end();
     while (it != last) {
@@ -336,11 +336,11 @@ class LocalBSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ct
 };
 
 // Stand-in for TESRegionData (src: RTTI); its copy constructor is TESRegionData_ctor_2.
-class TESRegionData_ctor_2_
+class TESRegionData
 {
 public:
-    TESRegionData_ctor_2_(const TESRegionData_ctor_2_& other) throw();
-    virtual ~TESRegionData_ctor_2_();
+    TESRegionData(const TESRegionData& other) throw();
+    virtual ~TESRegionData();
 
     static void* operator new(size_t size)
     {
@@ -355,10 +355,10 @@ public:
 
 // src: RTTI (class name)
 class BGSMusicType;
-class TESRegionDataSound : public TESRegionData_ctor_2_
+class TESRegionDataSound : public TESRegionData
 {
 public:
-    TESRegionDataSound(const TESRegionDataSound& other) throw() : TESRegionData_ctor_2_(other)
+    TESRegionDataSound(const TESRegionDataSound& other) throw() : TESRegionData(other)
     {
         SetMusic(other.music);
     }
@@ -370,14 +370,14 @@ public:
             music = newMusic;
     }
 
-    TESRegionData_ctor_2_* Copy() const;
+    TESRegionData* Copy() const;
 
     void* music;                        // 0x10
     LocalBSTArray<void*> sounds;   // 0x18
 };
 
 // Virtual slot 4: a copy of this region data (the sound list starts empty).
-TESRegionData_ctor_2_* TESRegionDataSound::Copy() const
+TESRegionData* TESRegionDataSound::Copy() const
 {
     return new TESRegionDataSound(*this);
 }

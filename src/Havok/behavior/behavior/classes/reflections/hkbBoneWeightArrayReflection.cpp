@@ -51,24 +51,24 @@ void* getVtablehkbBoneWeightArray()
 
 // @f4 0x141a89fd0
 namespace ns_hkbBoneWeightArray_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbBoneWeightArray;
 
-struct Object
+struct hkbBoneWeightArray
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
-    int m20; // +0x20
-    unsigned int m24; // +0x24
+    void* m_cachedBindables_m_data; // +0x18
+    int m_cachedBindables_m_size; // +0x20
+    unsigned int m_cachedBindables_m_capacityAndFlags; // +0x24
 };
 
 extern unsigned char hkbBoneWeightArray_vftable[];
 
-Object* hkbBoneWeightArray_ctor(Object* apArg1)
+hkbBoneWeightArray* hkbBoneWeightArray_ctor(hkbBoneWeightArray* apArg1)
 {
-    apArg1->m24 = 0x80000000;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
+    apArg1->m_cachedBindables_m_capacityAndFlags = 0x80000000;
+    apArg1->m_cachedBindables_m_data = 0;
+    apArg1->m_cachedBindables_m_size = 0;
     apArg1->m0 = hkbBoneWeightArray_vftable;
     return apArg1;
 }

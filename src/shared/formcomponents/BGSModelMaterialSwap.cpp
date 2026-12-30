@@ -23,9 +23,9 @@ extern "C" {
     extern void* BGSModelMaterialSwap_vftable;
 }
 
-struct S { void* vtbl; char pad[0x28]; uint64_t ptr; uint32_t bits; };
+struct BGSModelMaterialSwap { void* vtbl; char pad[0x28]; uint64_t ptr; uint32_t bits; };
 
-S* BGSModelMaterialSwap_ctor(S* self)
+BGSModelMaterialSwap* BGSModelMaterialSwap_ctor(BGSModelMaterialSwap* self)
 {
     TESModel_ctor(self);
     self->vtbl = &BGSModelMaterialSwap_vftable;
@@ -611,7 +611,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -626,7 +626,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -635,7 +635,7 @@ struct Node {
 int BGSModelMaterialSwap_lambda_1124bcae_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -646,7 +646,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(child, visitor);
             }
         }
@@ -661,7 +661,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -676,7 +676,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -685,7 +685,7 @@ struct Node {
 int BGSModelMaterialSwap_lambda_c3b424f4_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -696,7 +696,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(child, visitor);
             }
         }
@@ -879,16 +879,16 @@ BGSModelMaterialSwap* BGSModelMaterialSwap_GetAsModelMaterialSwap(BGSModelMateri
 
 // @f4 0x140054070
 namespace ns_NiRTTI_GetBaseRTTI {
-struct Object
+struct NiRTTI
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t m_pkBaseRTTI; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
-uint64_t NiRTTI_GetBaseRTTI(const Object* object)
+uint64_t NiRTTI_GetBaseRTTI(const NiRTTI* object)
 {
-    return object->value;
+    return object->m_pkBaseRTTI;
 }
 }   // namespace ns_NiRTTI_GetBaseRTTI
 
@@ -949,16 +949,16 @@ unsigned char TESForm_GetTemporary(const Record* record)
 
 // @f4 0x1400540e0
 namespace ns_BSShaderProperty_GetWritableMaterial {
-struct Object
+struct BSShaderProperty
 {
     uint8_t unk00[0x58];
-    uint64_t value; // 0x58
+    uint64_t pMaterial; // 0x58
 };
 
 // Returns the 64-bit field at offset 0x58.
-uint64_t BSShaderProperty_GetWritableMaterial(const Object* object)
+uint64_t BSShaderProperty_GetWritableMaterial(const BSShaderProperty* object)
 {
-    return object->value;
+    return object->pMaterial;
 }
 }   // namespace ns_BSShaderProperty_GetWritableMaterial
 
@@ -1095,16 +1095,16 @@ uintptr_t BSGeometry_QShaderProperty(const void* record)
 
 // @f4 0x140054330
 namespace ns_BSLightingShaderProperty_QWritableLightingShaderMaterial {
-struct Object
+struct BSLightingShaderProperty
 {
     uint8_t unk00[0x58];
-    uint64_t value; // 0x58
+    uint64_t pMaterial; // 0x58
 };
 
 // Returns the 64-bit field at offset 0x58.
-uint64_t BSLightingShaderProperty_QWritableLightingShaderMaterial(const Object* object)
+uint64_t BSLightingShaderProperty_QWritableLightingShaderMaterial(const BSLightingShaderProperty* object)
 {
-    return object->value;
+    return object->pMaterial;
 }
 }   // namespace ns_BSLightingShaderProperty_QWritableLightingShaderMaterial
 

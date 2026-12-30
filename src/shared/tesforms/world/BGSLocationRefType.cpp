@@ -8,20 +8,20 @@
 
 // @f4 0x14038d330
 namespace ns_BGSLocationRefType_ctor {
-struct Object
+struct BGSLocationRefType
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char uiValue;
+	unsigned char cFormType;
 };
 extern void* BGSLocationRefType_vftable[];
-void BGSKeyword_ctor(Object* apThis);
+void BGSKeyword_ctor(BGSLocationRefType* apThis);
 
-Object* BGSLocationRefType_ctor(Object* apThis)
+BGSLocationRefType* BGSLocationRefType_ctor(BGSLocationRefType* apThis)
 {
 	BGSKeyword_ctor(apThis);
 	apThis->pVtable = BGSLocationRefType_vftable;
-	apThis->uiValue = 5;
+	apThis->cFormType = 5;
 	return apThis;
 }
 }   // namespace ns_BGSLocationRefType_ctor
@@ -196,11 +196,11 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for BGSKeyword (src: base of BGSLocationRefType); its constructor is BGSKeyword_ctor.
-class BGSKeyword_ctor_
+class TESForm
 {
 public:
-    BGSKeyword_ctor_() throw();
-    virtual ~BGSKeyword_ctor_();
+    TESForm() throw();
+    virtual ~TESForm();
 
     static void* operator new(size_t size)
     {
@@ -211,17 +211,17 @@ public:
     static void operator delete(void* memory);
 
     char pad08[0x1A - 0x8];
-    uint8_t formType;           // 0x1A
+    uint8_t cFormType;           // 0x1A
     char pad1B[0x28 - 0x1B];
 };
 
 // src: RTTI (class name)
-class BGSLocationRefType : public BGSKeyword_ctor_
+class BGSLocationRefType : public TESForm
 {
 public:
     BGSLocationRefType() throw()
     {
-        formType = 5;
+        cFormType = 5;
     }
     virtual ~BGSLocationRefType();
 };
@@ -230,11 +230,11 @@ template <class T, int TypeID>
 class ConcreteFormFactory
 {
 public:
-    virtual BGSKeyword_ctor_* Create();
+    virtual TESForm* Create();
 };
 
 template <>
-BGSKeyword_ctor_* ConcreteFormFactory<BGSLocationRefType, 5>::Create()
+TESForm* ConcreteFormFactory<BGSLocationRefType, 5>::Create()
 {
     return new BGSLocationRefType;
 }
@@ -242,9 +242,9 @@ BGSKeyword_ctor_* ConcreteFormFactory<BGSLocationRefType, 5>::Create()
 
 // @f4 0x14038d620
 namespace ns_BGSKeyword_GetFormEditorID {
-struct Object;
+struct BGSKeyword;
 
-struct Object
+struct BGSKeyword
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -252,7 +252,7 @@ struct Object
 
 void* BSFixedString_QString(void*);
 
-void BGSKeyword_GetFormEditorID(Object* apArg1)
+void BGSKeyword_GetFormEditorID(BGSKeyword* apArg1)
 {
     BSFixedString_QString(&apArg1->m20);
 }

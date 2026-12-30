@@ -46,14 +46,14 @@ void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
 
 // @f4 0x141cfe2e0
 namespace ns_BSPSysScaleModifier_LoadBinary {
-struct Object;
+struct BSPSysScaleModifier;
 struct Object2;
-struct Object3;
+struct BSTableCurve;
 
-struct Object
+struct BSPSysScaleModifier
 {
     uint8_t pad0[0x30];
-    Object3* m30; // +0x30
+    BSTableCurve* spTableCurve; // +0x30
 };
 
 struct Object2
@@ -62,11 +62,11 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct BSTableCurve
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -78,7 +78,7 @@ void* NiPSysModifier_LoadBinary(void*, void*);
 Object2* BSTableCurve_ctor(void*);
 void BSTableCurve_LoadBinary(void*, void*);
 
-void BSPSysScaleModifier_LoadBinary(Object* apArg1, void* apArg2)
+void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* apArg2)
 {
     NiPSysModifier_LoadBinary(apArg1, apArg2);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -92,26 +92,26 @@ void BSPSysScaleModifier_LoadBinary(Object* apArg1, void* apArg2)
         Object2* result4 = BSTableCurve_ctor(result3);
         value5 = result4;
     }
-    if ((void*)apArg1->m30 != (void*)value5)
+    if ((void*)apArg1->spTableCurve != (void*)value5)
     {
-        Object3* value7 = apArg1->m30;
+        BSTableCurve* value7 = apArg1->spTableCurve;
         if (value5 != 0)
         {
-            void* value6 = apArg1->m30;
+            void* value6 = apArg1->spTableCurve;
             _InterlockedIncrement((long*)&value5->m8);
-            value7 = (Object3*)value6;
+            value7 = (BSTableCurve*)value6;
         }
-        apArg1->m30 = (Object3*)value5;
+        apArg1->spTableCurve = (BSTableCurve*)value5;
         if (value7 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value7->m8);
+            long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
             if (count0 == 0)
             {
                 value7->vf1();
             }
         }
     }
-    BSTableCurve_LoadBinary(apArg1->m30, apArg2);
+    BSTableCurve_LoadBinary(apArg1->spTableCurve, apArg2);
 }
 }   // namespace ns_BSPSysScaleModifier_LoadBinary
 
@@ -298,40 +298,40 @@ void* BSPSysScaleModifier::BSPSysScaleModifier_dtor()
 // @f4 0x141cfe5b0
 namespace ns_BSPSysScaleModifier_Update {
 // src: reasoned layout. One particle of a particle system (32 bytes): its age and life span.
-struct ParticleRecord {
-    float unk00;
-    float unk04;
-    float unk08;
-    float age;       // 0C
-    float lifeSpan;  // 10
-    float unk14;
+struct NiParticleInfo {
+    float m_kVelocity_x;
+    float m_kVelocity_y;
+    float m_kVelocity_z;
+    float m_fAge;       // 0C
+    float m_fLifeSpan;  // 10
+    float m_fLastUpdate;
     float unk18;
     float unk1C;
 };
 
 // src: reasoned layout. The particle data a modifier updates.
-struct ParticleData {
+struct NiPSysData {
     void* unk00;
     void* unk08;
     uint32_t unk10;
-    uint16_t activeCount;       // 14
+    uint16_t m_usActive;       // 14
     uint16_t unk16;
     void* unk018;
     void* unk020;
     void* unk028;
-    void* unk030;
-    void* unk038;
-    void* unk040;
-    void* unk048;
-    float* sizes;               // 50
-    void* unk058;
-    void* unk060;
-    void* unk068;
-    void* unk070;
+    void* m_pkRotations;
+    void* pPositions;
+    void* pColors;
+    void* m_pfRadii;
+    float* m_pfSizes;               // 50
+    void* m_pfRotationAngles;
+    void* m_pkRotationAxes;
+    void* m_pkSubTextureOffsets;
+    void* m_pucTextureIndices;
     void* unk078;
     void* unk080;
     void* unk088;
-    ParticleRecord* particles;  // 90
+    NiParticleInfo* m_pkParticleInfo;  // 90
 };
 
 class BSScaleCurve;
@@ -352,14 +352,14 @@ public:
 
 // src: RTTI (slot 40 of BSPSysScaleModifier's vtable) and a reasoned name. Sets every active particle's size from the
 // scale curve at the particle's relative age.
-bool Update(BSPSysScaleModifier* modifier, float time, ParticleData* data)
+bool Update(BSPSysScaleModifier* modifier, float time, NiPSysData* data)
 {
-    float* sizes = data->sizes;
+    float* sizes = data->m_pfSizes;
     if (sizes) {
-        uint32_t count = data->activeCount;
+        uint32_t count = data->m_usActive;
         for (uint32_t i = 0; i < count; ++i) {
-            const ParticleRecord& particle = data->particles[i];
-            sizes[i] = BSTableCurve_GetSample(modifier->scales, particle.age / particle.lifeSpan);
+            const NiParticleInfo& particle = data->m_pkParticleInfo[i];
+            sizes[i] = BSTableCurve_GetSample(modifier->scales, particle.m_fAge / particle.m_fLifeSpan);
         }
     }
     return true;
@@ -368,16 +368,16 @@ bool Update(BSPSysScaleModifier* modifier, float time, ParticleData* data)
 
 // @f4 0x141cfe650
 namespace ns_BSPSysScaleModifier_ctor {
-struct Object
+struct BSPSysScaleModifier
 {
 	void** pVtable;
 	char pad08[0x28];
 	volatile unsigned __int64 uiValue;
 };
 extern void* BSPSysScaleModifier_vftable[];
-void NiPSysModifier_ctor(Object* apThis);
+void NiPSysModifier_ctor(BSPSysScaleModifier* apThis);
 
-Object* BSPSysScaleModifier_ctor(Object* apThis)
+BSPSysScaleModifier* BSPSysScaleModifier_ctor(BSPSysScaleModifier* apThis)
 {
 	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = BSPSysScaleModifier_vftable;
@@ -454,46 +454,46 @@ extern "C" const void* const BSPSysScaleModifier_vftable[];
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-struct RefCountedHandle
+struct BSTableCurve
 {
     virtual void unk00();
     virtual void unk08();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct ScaleModifier
+struct BSPSysScaleModifier
 {
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_pkTarget;
     uint64_t unk28;
-    RefCountedHandle* unk30;
+    BSTableCurve* spTableCurve;
 };
 
-extern "C" void NiPSysModifier_dtor(ScaleModifier* object);
+extern "C" void NiPSysModifier_dtor(BSPSysScaleModifier* object);
 void MemoryManager_UpdateInitState(void*, int*);
-extern "C" void MemoryManager_Deallocate(uint64_t* heap, ScaleModifier* object, int mode);
+extern "C" void MemoryManager_Deallocate(uint64_t* heap, BSPSysScaleModifier* object, int mode);
 
-void* BSPSysScaleModifier_scalar_deleting_dtor(ScaleModifier* object, uint32_t flags)
+void* BSPSysScaleModifier_scalar_deleting_dtor(BSPSysScaleModifier* object, uint32_t flags)
 {
     object->vtable = BSPSysScaleModifier_vftable;
 
-    RefCountedHandle* handle = object->unk30;
+    BSTableCurve* handle = object->spTableCurve;
     if (handle)
     {
-        object->unk30 = 0;
-        long count0 = _InterlockedDecrement(&handle->refCount);
+        object->spTableCurve = 0;
+        long count0 = _InterlockedDecrement(&handle->m_uiRefCount);
         if (count0 == 0)
             handle->unk08();
     }
 
-    handle = object->unk30;
+    handle = object->spTableCurve;
     if (handle)
     {
-        if (_InterlockedDecrement(&handle->refCount) == 0)
+        if (_InterlockedDecrement(&handle->m_uiRefCount) == 0)
             handle->unk08();
     }
 
@@ -531,7 +531,7 @@ namespace ns_NiPointer_BSTableCurve_Release {
 // NiPointer_BSTableCurve_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class BSTableCurve {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -542,10 +542,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_BSTableCurve_Release(Inner* a_object);
+    void NiPointer_BSTableCurve_Release(BSTableCurve* a_object);
 };
 
-void Object::NiPointer_BSTableCurve_Release(Inner* a_object)
+void Object::NiPointer_BSTableCurve_Release(BSTableCurve* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();

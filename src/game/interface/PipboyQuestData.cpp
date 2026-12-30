@@ -124,14 +124,14 @@ extern "C" void PipboyArray_Clear(void* self);
 extern "C" void BSTScatterTableBase_ForEachImpl_BGSInstancedQuestObjective(void* self, void* out);
 extern "C" void BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective(void* self, void* out);
 
-struct Cls {
+struct PipboyQuestData {
     uint8_t unk00[0xa8];
-    uint32_t unk_a8;
+    uint32_t uiSortIndex;
     uint8_t unk_ac[4];
-    void* unk_b0;
+    void* rQuestArray;
     uint8_t unk_b8[8];
     uint8_t unk_c0[0x20];
-    void* unk_e0;
+    void* ObjectivesByQuest_pTable;
 };
 
 struct Sub {
@@ -149,11 +149,11 @@ struct Node {
     void* unk18;
 };
 
-extern "C" void PipboyQuestData_DoClearData(Cls* self)
+extern "C" void PipboyQuestData_DoClearData(PipboyQuestData* self)
 {
-    PipboyArray_Clear(self->unk_b0);
+    PipboyArray_Clear(self->rQuestArray);
     Sub* sub = reinterpret_cast<Sub*>(reinterpret_cast<uint8_t*>(self) + 0xc0);
-    self->unk_a8 = 0xfffffffeU;
+    self->uiSortIndex = 0xfffffffeU;
     uint8_t out[8];
     BSTScatterTableBase_ForEachImpl_BGSInstancedQuestObjective(sub, out);
     Node* node = static_cast<Node*>(sub->unk20);
@@ -194,19 +194,19 @@ extern "C" void PipboyQuestData_DoClearSink(void* self)
 
 // @f4 0x140c353f0
 namespace ns_PipboyQuestData_GetQuestFromInfo {
-struct PipboyQuestData_GetQuestFromInfo_Form
+struct TESQuest
 {
     uint8_t unk00[0x1a];
-    uint8_t formType; // 0x1a
+    uint8_t cFormType; // 0x1a
 };
 
-PipboyQuestData_GetQuestFromInfo_Form* TESForm_GetFormByNumericID(uint32_t id); // looks a form up by id
+TESQuest* TESForm_GetFormByNumericID(uint32_t id); // looks a form up by id
 
 // Reasoned: the form with the id when it is of type 0x50, else NULL.
-PipboyQuestData_GetQuestFromInfo_Form* PipboyQuestData_GetQuestFromInfo(uint32_t id)
+TESQuest* PipboyQuestData_GetQuestFromInfo(uint32_t id)
 {
-    PipboyQuestData_GetQuestFromInfo_Form* form = TESForm_GetFormByNumericID(id);
-    if (form && form->formType == 0x50)
+    TESQuest* form = TESForm_GetFormByNumericID(id);
+    if (form && form->cFormType == 0x50)
         return form;
     return NULL;
 }
@@ -756,23 +756,23 @@ struct PipboyKey
     uint64_t index;              // 08
 };
 
-struct RefForm
+struct TESQuest
 {
     uint8_t pad00[0xf7];
-    uint8_t formType;            // F7
+    uint8_t data_ucQuestType;            // F7
 };
 
-struct RefHolder
+struct BGSQuestObjective
 {
     uint8_t pad00[0x08];
-    RefForm* form;               // 08
+    TESQuest* pOwnerQuest;               // 08
 };
 
-struct RefEntry
+struct BGSInstancedQuestObjective
 {
-    RefHolder* holder;           // 00
-    uint32_t index;              // 08
-    uint32_t kind;               // 0C
+    BGSQuestObjective* pObjective;           // 00
+    uint32_t uiInstanceID;              // 08
+    uint32_t eInstanceState;               // 0C
 };
 
 struct CountQuery
@@ -782,10 +782,10 @@ struct CountQuery
     int32_t count;               // 0C
 };
 
-struct PipboyChildList
+struct PipboyArray
 {
     uint8_t pad00[0x18];
-    void** children;             // 18
+    void** Elements_pBuffer;             // 18
 };
 
 struct PipboyIntValue
@@ -805,10 +805,10 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void* PipboyQuestData_GetQuest(void* self, PipboyKey key);
-PipboyChildList* PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(void* entry, void* name);
-void PlayerCharacter_GetQuestTargetArray(void* map, RefForm** key, void** item);
-void BGSQuestObjective_VisitTargets_nsQuestMenuUtils(RefHolder* holder, CountQuery* query);
-uint32_t PipboyArray_GetSize(PipboyChildList* list);
+PipboyArray* PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(void* entry, void* name);
+void PlayerCharacter_GetQuestTargetArray(void* map, TESQuest** key, void** item);
+void BGSQuestObjective_VisitTargets_nsQuestMenuUtils(BGSQuestObjective* holder, CountQuery* query);
+uint32_t PipboyArray_GetSize(PipboyArray* list);
 void PipboyValue_ctor(PipboyIntValue* value, void* parent);
 void PipboyObject_AddMember(void* child, void* name, PipboyIntValue* value);
 void PipboyObject_RemoveMember(void* child, void* name);
@@ -820,12 +820,12 @@ inline void* Allocate(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-inline bool GetCount(RefEntry* entry, int32_t& value)
+inline bool GetCount(BGSInstancedQuestObjective* entry, int32_t& value)
 {
-    if (entry->kind - 2 > 3)
+    if (entry->eInstanceState - 2 > 3)
     {
         void* item = 0;
-        RefForm* form = entry->holder->form;
+        TESQuest* form = entry->pObjective->pOwnerQuest;
         PlayerCharacter_GetQuestTargetArray(pPlayer_2, &form, &item);
         if (item)
         {
@@ -833,7 +833,7 @@ inline bool GetCount(RefEntry* entry, int32_t& value)
             query.item = item;
             query.found = false;
             query.count = 0;
-            BGSQuestObjective_VisitTargets_nsQuestMenuUtils(entry->holder, &query);
+            BGSQuestObjective_VisitTargets_nsQuestMenuUtils(entry->pObjective, &query);
             if (query.found)
             {
                 value = query.count;
@@ -844,17 +844,17 @@ inline bool GetCount(RefEntry* entry, int32_t& value)
     return false;
 }
 
-void PipboyQuestData_UpdateQuestTarget(void* self, RefEntry* entry)
+void PipboyQuestData_UpdateQuestTarget(void* self, BGSInstancedQuestObjective* entry)
 {
-    void* found = PipboyQuestData_GetQuest(self, entry && entry->holder->form && entry->holder->form->formType == 6 ? PipboyQuestData_MiscQuestKeySC : PipboyKey(entry->holder->form, entry->index));
+    void* found = PipboyQuestData_GetQuest(self, entry && entry->pObjective->pOwnerQuest && entry->pObjective->pOwnerQuest->data_ucQuestType == 6 ? PipboyQuestData_MiscQuestKeySC : PipboyKey(entry->pObjective->pOwnerQuest, entry->uiInstanceID));
     if (!found)
         return;
-    PipboyChildList* list = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(found, &PipboyQuestData_ObjectiveArrayKeySC);
+    PipboyArray* list = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(found, &PipboyQuestData_ObjectiveArrayKeySC);
     int32_t count;
     bool hasCount = GetCount(entry, count);
     for (uint32_t i = 0; i < PipboyArray_GetSize(list); ++i)
     {
-        void* child = list->children[i];
+        void* child = list->Elements_pBuffer[i];
         if (hasCount)
         {
             PipboyIntValue* value = (PipboyIntValue*)Allocate(0x20);
@@ -2145,9 +2145,9 @@ void* BGSInstancedQuestObjective_scalar_deleting_dtor(void* apArg1, unsigned cha
 
 // @f4 0x140c39d40
 namespace ns_PipboyQuestData_scalar_deleting_dtor {
-struct Object;
+struct PipboyQuestData;
 
-struct Object
+struct PipboyQuestData
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -2171,7 +2171,7 @@ void* BSTScatterTableBase_dtor_BGSInstancedQuestObjective(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* PipboyQuestData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* PipboyQuestData_scalar_deleting_dtor(PipboyQuestData* apArg1, int apArg2)
 {
     BSTScatterTableBase_dtor_BGSInstancedQuestObjective(&apArg1->mc0, apArg2);
     apArg1->ma0 = BSTEventSink_TESQuestEvent_Event_vftable;
@@ -2659,8 +2659,8 @@ namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert {
 // BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert: inserts a 16-byte element at a given index of an engine array.
 // src: RTTI (?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@)
 
-struct ArrayElement {
-    void* first;
+struct BGSInstancedQuestObjective {
+    void* pObjective;
     void* second;
 };
 
@@ -2673,14 +2673,14 @@ public:
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
                    void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert(ElementArray* array, uint32_t index, const ArrayElement& value)
+bool BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert(ElementArray* array, uint32_t index, const BGSInstancedQuestObjective& value)
 {
     void* data = array->allocator.data;
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, index, sizeof(ArrayElement));
+    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, index, sizeof(BGSInstancedQuestObjective));
     if (inserted) {
-        ArrayElement* slot = static_cast<ArrayElement*>(array->allocator.data) + index;
+        BGSInstancedQuestObjective* slot = static_cast<BGSInstancedQuestObjective*>(array->allocator.data) + index;
         if (slot)
             *slot = value;
     }

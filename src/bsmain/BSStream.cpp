@@ -260,7 +260,7 @@ void BSStream::ObjectRefRec(NiObjectNET* apObject, unsigned int aiLevels)
 // @f4 0x141cdfdf0
 namespace ns_BSStream_FreeAllObjects {
 // The object being reset; its spin lock sits at +0x3a8.
-struct Self
+struct BSStream
 {
     unsigned char pad3a8[0x3a8];
     BSSpinLock field3a8;      // 0x3a8
@@ -270,7 +270,7 @@ extern "C" void NiStream_RemoveAllObjects(void* self);
 extern "C" void NiStream_FreeLoadData(void* self);
 
 // Resets the sub-object, clears the lock and tears the rest down.
-extern "C" void BSStream_FreeAllObjects(Self* self)
+extern "C" void BSStream_FreeAllObjects(BSStream* self)
 {
     NiStream_RemoveAllObjects(self);
     memset(&self->field3a8, 0, sizeof(self->field3a8));
@@ -1196,7 +1196,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStre
 
 // @f4 0x141ce1100
 namespace ns_BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_ctor {
-struct Source
+struct NiObjectNET
 {
     uint8_t unk00[0x10];
     uint8_t name[8]; // 0x10
@@ -1206,14 +1206,14 @@ void* BSFixedString_QString(const void* name);
 
 struct Entry
 {
-    Entry* BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_ctor(void* owner, void* unused, Source* source); // constructor
+    Entry* BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_ctor(void* owner, void* unused, NiObjectNET* source); // constructor
 
     void*             name;   // 0x00
-    Source* source; // 0x08
+    NiObjectNET* source; // 0x08
     void*             owner;  // 0x10
 };
 
-Entry* Entry::BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_ctor(void* o, void* unused, Source* s)
+Entry* Entry::BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_ctor(void* o, void* unused, NiObjectNET* s)
 {
     name = BSFixedString_QString(s->name);
     source = s;
@@ -1228,7 +1228,7 @@ namespace ns_BSStreamObjectRefMap_KVSPol_char_NiObjectNET_ctor {
 extern "C" void* BSFixedString_QString(void* aSub);
 
 // The owner of the sub-object.  src: reasoned name
-struct Owner
+struct NiObjectNET
 {
     char pad000[0x10];
     char m_sub[0x10];  // 0x10
@@ -1243,7 +1243,7 @@ struct Result
 
 // Resolves the value and fills the result.
 // src: reasoned name
-Result* BSStreamObjectRefMap_KVSPol_char_NiObjectNET_ctor(Result* result, void* a2, Owner* aValue)
+Result* BSStreamObjectRefMap_KVSPol_char_NiObjectNET_ctor(Result* result, void* a2, NiObjectNET* aValue)
 {
     void* value = BSFixedString_QString(aValue->m_sub);
     result->m_p0 = value;
@@ -1326,11 +1326,11 @@ NiTPrimitiveArray_NiAVObject* ConstructNiTPrimitiveArray_NiAVObject(NiTPrimitive
 // @f4 0x141ce1250
 namespace ns_BSNodeReferences_ctor {
 struct NiAVObject;
-struct NodeReferences;
+struct BSNodeReferences;
 
 extern const void* const BSNodeReferences_vftable[];
 extern const void* const NiTPrimitiveArray_NiAVObject_vftable[];
-void NiObject_ctor(NodeReferences* references);
+void NiObject_ctor(BSNodeReferences* references);
 
 struct NodeArray
 {
@@ -1352,16 +1352,16 @@ struct NodeArray
     }
 };
 
-struct NodeReferences
+struct BSNodeReferences
 {
     const void* dispatch;
-    uint32_t referenceCount;
+    uint32_t m_uiRefCount;
     NodeArray array;
 
-    NodeReferences* BSNodeReferences_ctor();
+    BSNodeReferences* BSNodeReferences_ctor();
 };
 
-NodeReferences* NodeReferences::BSNodeReferences_ctor()
+BSNodeReferences* BSNodeReferences::BSNodeReferences_ctor()
 {
     NiObject_ctor(this);
     dispatch = BSNodeReferences_vftable;
@@ -1372,24 +1372,24 @@ NodeReferences* NodeReferences::BSNodeReferences_ctor()
 
 // @f4 0x141ce1290
 namespace ns_BSReference_ctor_char {
-struct Object;
+struct BSReference;
 
-struct Object
+struct BSReference
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned __int64 u10;
+	unsigned __int64 pName;
 };
 
 extern void* BSReference_vftable[];
 void NiObject_ctor();
-void BSReference_SetName(Object*, unsigned __int64);
+void BSReference_SetName(BSReference*, unsigned __int64);
 
-Object* BSReference_ctor_char(Object* apThis, unsigned __int64 auiArg1)
+BSReference* BSReference_ctor_char(BSReference* apThis, unsigned __int64 auiArg1)
 {
 	NiObject_ctor();
 	apThis->pVtable = BSReference_vftable;
-	apThis->u10 = 0;
+	apThis->pName = 0;
 	BSReference_SetName(apThis, auiArg1);
 	return apThis;
 }
@@ -1404,30 +1404,30 @@ extern void* BSNodeReferences_vftable;
 extern void* NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_vftable;
 extern void* NiRefObject_vftable;
 
-struct NodeReferences {
+struct BSNodeReferences {
     void* vtable;
     uint8_t unk08[0x8];
     void* arrayVtable;
-    void** array;
-    uint16_t unk20;
-    uint16_t count;
-    uint16_t unk24;
+    void** RefNodeA_m_pBase;
+    uint16_t RefNodeA_m_usMaxSize;
+    uint16_t RefNodeA_m_usSize;
+    uint16_t RefNodeA_m_usESize;
 };
 
-void BSNodeReferences_dtor(NodeReferences* object)
+void BSNodeReferences_dtor(BSNodeReferences* object)
 {
     object->vtable = &BSNodeReferences_vftable;
 
     uint16_t index = 0;
-    while (index < object->count) {
-        object->array[index] = 0;
+    while (index < object->RefNodeA_m_usSize) {
+        object->RefNodeA_m_pBase[index] = 0;
         ++index;
     }
 
-    (&object->count)[0] = 0;
-    object->unk24 = 0;
+    (&object->RefNodeA_m_usSize)[0] = 0;
+    object->RefNodeA_m_usESize = 0;
 
-    void** array = object->array;
+    void** array = object->RefNodeA_m_pBase;
     object->arrayVtable = &NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_vftable;
     NiFree_NiMemoryDefines(array);
 
@@ -1626,9 +1626,9 @@ void* BSNodeReferences_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141ce1640
 namespace ns_BSReference_scalar_deleting_dtor {
-struct Object;
+struct BSReference;
 
-struct Object
+struct BSReference
 {
     void* m0; // +0x0
 };
@@ -1639,11 +1639,11 @@ extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char BSReference_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, BSReference*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* BSReference_SetName(Object*, int);
+void* BSReference_SetName(BSReference*, int);
 
-Object* BSReference_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BSReference* BSReference_scalar_deleting_dtor(BSReference* apArg1, int apArg2)
 {
     apArg1->m0 = BSReference_vftable;
     BSReference_SetName(apArg1, 0);
@@ -1844,10 +1844,10 @@ struct Table
     Entry* entries;         // 0x28
 };
 
-struct Owner
+struct BSStream
 {
     char pad[0x6f8];
-    Table* table;           // 0x6f8
+    Table* pObjectRefMap;           // 0x6f8
 
     void* BSStream_GetObjectReference(const char* key);
 };
@@ -1876,10 +1876,10 @@ static Entry* Find(Table* table, uint32_t hash, const char* key)
     return result;
 }
 
-void* Owner::BSStream_GetObjectReference(const char* key)
+void* BSStream::BSStream_GetObjectReference(const char* key)
 {
     void* result = 0;
-    Table* t = table;
+    Table* t = pObjectRefMap;
     if (t && key)
     {
         uint32_t hash;

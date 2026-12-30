@@ -18,7 +18,7 @@
 
 // @f4 0x141cd8fc0
 namespace ns_BSProceduralGeometry_Geometry_Clear {
-struct Object
+struct Geometry
 {
     int m0;
     uint8_t pad4[0x4];
@@ -46,7 +46,7 @@ void NiGeometryData_DeallocateNormals(void*);
 void NiGeometryData_DeallocateColors(void*);
 void NiGeometryData_DeallocateTextures(void*);
 
-int BSProceduralGeometry_Geometry_Clear(Object* apArg1)
+int BSProceduralGeometry_Geometry_Clear(Geometry* apArg1)
 {
     if (apArg1->m40 != 0)
     {
@@ -1002,25 +1002,25 @@ bool BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHea
 // @f4 0x141cdcf20
 namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry {
 // BSProceduralGeometry::Lightning::Instance::BranchInfo
-struct BSProceduralGeometry_Lightning_Instance_BranchInfo {
-    uint32_t value0;
+struct BranchInfo {
+    uint32_t iParentIndex;
     uint32_t value1;
     uint32_t value2;
 };
 
 // BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>
 struct BSProceduralGeometry_Lightning_Instance_BranchInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSProceduralGeometry_Lightning_Instance_BranchInfo& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const BranchInfo& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSProceduralGeometry_Lightning_Instance_BranchInfoArray::Add(const BSProceduralGeometry_Lightning_Instance_BranchInfo& item)
+uint32_t BSProceduralGeometry_Lightning_Instance_BranchInfoArray::Add(const BranchInfo& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSProceduralGeometry_Lightning_Instance_BranchInfo));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BranchInfo));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSProceduralGeometry_Lightning_Instance_BranchInfo*>(data)[index]) BSProceduralGeometry_Lightning_Instance_BranchInfo(item);
+        new (&static_cast<BranchInfo*>(data)[index]) BranchInfo(item);
     }
     return index;
 }
@@ -1149,18 +1149,18 @@ struct Value
     uint64_t value;
 };
 
-struct Object
+struct Geometry
 {
     Value BSProceduralGeometry_Geometry_QNormals() const;
 
     uint8_t unk00[0x28];
-    Value value; // 0x28
+    Value Normals; // 0x28
 };
 
 // Returns a copy of the value.
-Value Object::BSProceduralGeometry_Geometry_QNormals() const
+Value Geometry::BSProceduralGeometry_Geometry_QNormals() const
 {
-    return value;
+    return Normals;
 }
 }   // namespace ns_BSProceduralGeometry_Geometry_QNormals
 
@@ -1184,7 +1184,7 @@ unsigned short BSProceduralGeometry_Geometry_QNumVerts(const unsigned short* val
 
 // @f4 0x141cdd130
 namespace ns_BSProceduralGeometry_Geometry_QTangentSpace {
-struct C {
+struct Geometry {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -1193,13 +1193,13 @@ struct C {
     long long unk28;
     long long unk30;
     long long unk38;
-    unsigned char pad40;
-    unsigned char unk41;
+    unsigned char bFreeResources;
+    unsigned char bTangentSpace;
 };
 
-unsigned char BSProceduralGeometry_Geometry_QTangentSpace(C* self)
+unsigned char BSProceduralGeometry_Geometry_QTangentSpace(Geometry* self)
 {
-    return self->unk41;
+    return self->bTangentSpace;
 }
 }   // namespace ns_BSProceduralGeometry_Geometry_QTangentSpace
 

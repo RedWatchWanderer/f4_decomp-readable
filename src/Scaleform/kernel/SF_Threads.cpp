@@ -159,9 +159,9 @@ namespace Scaleform
 
 // @f4 0x14203b1e0
 namespace ns_Scaleform_Event_ctor {
-struct Object;
+struct Event;
 
-struct Object
+struct Event
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -180,7 +180,7 @@ void Scaleform_Waitable_ctor(void*, int, unsigned char);
 void Scaleform_Mutex_ctor(void*, unsigned char, int);
 void Scaleform_WaitCondition_ctor(void*);
 
-void* Scaleform_Event_ctor(Object* apArg1, unsigned char apArg2, unsigned char apArg3)
+void* Scaleform_Event_ctor(Event* apArg1, unsigned char apArg2, unsigned char apArg3)
 {
     Scaleform_Waitable_ctor(apArg1, apArg3, apArg3);
     apArg1->m0 = Scaleform_Event_vftable_Waitable;
@@ -198,7 +198,7 @@ namespace ns_Scaleform_Waitable_HandlerArray_ctor {
 // addr: 0x14203b250
 // src: reasoned lock initialization
 
-struct Object {
+struct HandlerArray {
     volatile unsigned int state;
     unsigned int unk04;
     unsigned __int64 unk08;
@@ -209,7 +209,7 @@ struct Object {
 
 extern "C" void Scaleform_Lock_ctor(void *data, unsigned int value);
 
-Object* Scaleform_Waitable_HandlerArray_ctor(Object *object) {
+HandlerArray* Scaleform_Waitable_HandlerArray_ctor(HandlerArray *object) {
     object->state;
     object->state;
     object->unk08 = 0;
@@ -223,16 +223,16 @@ Object* Scaleform_Waitable_HandlerArray_ctor(Object *object) {
 
 // @f4 0x14203b2d0
 namespace ns_Scaleform_Mutex_Locker_ctor {
-struct Object;
+struct Locker;
 
-struct Object
+struct Locker
 {
     void* m0; // +0x0
 };
 
 void Scaleform_Mutex_DoLock(void*, void*);
 
-void* Scaleform_Mutex_Locker_ctor(Object* apArg1, void* apArg2)
+void* Scaleform_Mutex_Locker_ctor(Locker* apArg1, void* apArg2)
 {
     apArg1->m0 = apArg2;
     Scaleform_Mutex_DoLock(apArg2, apArg2);
@@ -242,9 +242,9 @@ void* Scaleform_Mutex_Locker_ctor(Object* apArg1, void* apArg2)
 
 // @f4 0x14203b2f0
 namespace ns_Scaleform_Semaphore_ctor {
-struct Object;
+struct Semaphore;
 
-struct Object
+struct Semaphore
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -262,7 +262,7 @@ void Scaleform_Waitable_ctor(void*, int, unsigned char);
 void Scaleform_Mutex_ctor(void*, unsigned char, int);
 void Scaleform_WaitCondition_ctor(void*);
 
-void* Scaleform_Semaphore_ctor(Object* apArg1, int apArg2, unsigned char apArg3)
+void* Scaleform_Semaphore_ctor(Semaphore* apArg1, int apArg2, unsigned char apArg3)
 {
     Scaleform_Waitable_ctor(apArg1, apArg3, apArg3);
     apArg1->m0 = Scaleform_Semaphore_vftable_Waitable;
@@ -428,19 +428,19 @@ Waitable* Scaleform_Waitable_ctor(Waitable* p, bool enable)
 // @f4 0x14203b560
 namespace ns_Scaleform_Ptr_Scaleform_Waitable_HandlerArray_dtor {
 struct Object;
-struct Object2;
+struct HandlerArray;
 struct Object3;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    HandlerArray* m0; // +0x0
 };
 
-struct Object2
+struct HandlerArray
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
+    void* Handlers_Data_Data; // +0x8
     uint8_t pad10[0x10];
     unsigned char m20; // +0x20
 };
@@ -471,13 +471,13 @@ void Scaleform_Ptr_Scaleform_Waitable_HandlerArray_dtor(Object* apArg1)
     void* value4 = apArg1->m0;
     if (apArg1->m0 != 0)
     {
-        Object2* value = apArg1->m0;
+        HandlerArray* value = apArg1->m0;
         if (_InterlockedDecrement((long*)&apArg1->m0->m0) == 0 && value != 0)
         {
             Scaleform_Lock_dtor(&value->m20);
-            if (value->m8 != 0)
+            if (value->Handlers_Data_Data != 0)
             {
-                Scaleform_Memory_pGlobalHeap->vf12(value->m8);
+                Scaleform_Memory_pGlobalHeap->vf12(value->Handlers_Data_Data);
             }
             Scaleform_Memory_pGlobalHeap->vf12(value);
             return;
@@ -489,16 +489,16 @@ void Scaleform_Ptr_Scaleform_Waitable_HandlerArray_dtor(Object* apArg1)
 
 // @f4 0x14203b5f0
 namespace ns_Scaleform_Waitable_CallableHandlers_dtor {
-struct Object;
-struct Object2;
+struct CallableHandlers;
+struct HandlerArray;
 struct Object3;
 
-struct Object
+struct CallableHandlers
 {
-    Object2* m0; // +0x0
+    HandlerArray* m0; // +0x0
 };
 
-struct Object2
+struct HandlerArray
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
@@ -528,12 +528,12 @@ struct Object3
 extern Object3* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Lock_dtor(void*);
 
-void Scaleform_Waitable_CallableHandlers_dtor(Object* apArg1)
+void Scaleform_Waitable_CallableHandlers_dtor(CallableHandlers* apArg1)
 {
     void* value4 = apArg1->m0;
     if (apArg1->m0 != 0)
     {
-        Object2* value = apArg1->m0;
+        HandlerArray* value = apArg1->m0;
         if (_InterlockedDecrement((long*)&apArg1->m0->m0) == 0 && value != 0)
         {
             Scaleform_Lock_dtor(&value->m20);
@@ -560,14 +560,14 @@ void Scaleform_WaitCondition_dtor(Holder*);
 void Scaleform_Mutex_dtor(void* p);
 void Scaleform_Waitable_dtor(void* p);
 
-struct Object {
+struct Event {
     uint8_t unk00[0x18];
     void* vtable18;
     uint8_t unk20[0x08];
     uint8_t unk28[0x28];
 };
 
-void Scaleform_Event_dtor(Object* obj)
+void Scaleform_Event_dtor(Event* obj)
 {
     uint8_t* base = (uint8_t*)obj;
     *(void**)(base + 0x00) = &Scaleform_Event_vftable_Waitable;
@@ -581,7 +581,7 @@ void Scaleform_Event_dtor(Object* obj)
 
 // @f4 0x14203b6a0
 namespace ns_Scaleform_Waitable_HandlerArray_dtor {
-struct Object
+struct HandlerArray
 {
     uint64_t unk00;
     void* unk08;
@@ -611,7 +611,7 @@ extern Manager* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Lock_dtor(void* ptr);
 
-void Scaleform_Waitable_HandlerArray_dtor(Object* object)
+void Scaleform_Waitable_HandlerArray_dtor(HandlerArray* object)
 {
     Scaleform_Lock_dtor((char*)object + 0x20);
 
@@ -632,14 +632,14 @@ void Scaleform_WaitCondition_dtor(Holder*);
 void Scaleform_Mutex_dtor(void* p);
 void Scaleform_Waitable_dtor(void* p);
 
-struct Object {
+struct Semaphore {
     uint8_t unk00[0x18];
     void* vtable18;
     uint8_t unk20[0x08];
     uint8_t unk28[0x28];
 };
 
-void Scaleform_Semaphore_dtor(Object* obj)
+void Scaleform_Semaphore_dtor(Semaphore* obj)
 {
     uint8_t* base = (uint8_t*)obj;
     *(void**)(base + 0x00) = &Scaleform_Semaphore_vftable_Waitable;
@@ -653,9 +653,9 @@ void Scaleform_Semaphore_dtor(Object* obj)
 
 // @f4 0x14203b740
 namespace ns_Scaleform_SemaphoreWaitableIncrement_dtor {
-struct Object;
+struct SemaphoreWaitableIncrement;
 
-struct Object
+struct SemaphoreWaitableIncrement
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -670,7 +670,7 @@ void Scaleform_Waitable_dtor(void*);
 void Scaleform_Waitable_RemoveWaitHandler(void*, void (*)(), void*);
 void Scaleform_SemaphoreWaitableIncrement_SemaphoreWaitHandler();
 
-void Scaleform_SemaphoreWaitableIncrement_dtor(Object* apArg1)
+void Scaleform_SemaphoreWaitableIncrement_dtor(SemaphoreWaitableIncrement* apArg1)
 {
     apArg1->m0 = Scaleform_SemaphoreWaitableIncrement_vftable_Waitable;
     apArg1->m18 = Scaleform_SemaphoreWaitableIncrement_vftable_AcquireInterface;
@@ -775,17 +775,17 @@ void* Scaleform_RefCountBase_Scaleform_Waitable_2_scalar_deleting_dtor(void* apA
 
 // @f4 0x14203bc10
 namespace ns_Scaleform_AcquireInterface_scalar_deleting_dtor {
-struct Object;
+struct AcquireInterface;
 
-struct Object
+struct AcquireInterface
 {
     void* m0; // +0x0
 };
 
 extern unsigned char Scaleform_AcquireInterface_vftable[];
-void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(AcquireInterface*, unsigned char);
 
-void* Scaleform_AcquireInterface_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_AcquireInterface_scalar_deleting_dtor(AcquireInterface* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_AcquireInterface_vftable;
     if ((apArg2 & 1) != 0)
@@ -798,17 +798,17 @@ void* Scaleform_AcquireInterface_scalar_deleting_dtor(Object* apArg1, unsigned c
 
 // @f4 0x14203bc40
 namespace ns_Scaleform_DefaultAcquireInterface_scalar_deleting_dtor {
-struct Object;
+struct DefaultAcquireInterface;
 
-struct Object
+struct DefaultAcquireInterface
 {
     void* m0; // +0x0
 };
 
 extern unsigned char Scaleform_AcquireInterface_vftable[];
-void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(DefaultAcquireInterface*, unsigned char);
 
-void* Scaleform_DefaultAcquireInterface_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_DefaultAcquireInterface_scalar_deleting_dtor(DefaultAcquireInterface* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_AcquireInterface_vftable;
     if ((apArg2 & 1) != 0)
@@ -821,10 +821,10 @@ void* Scaleform_DefaultAcquireInterface_scalar_deleting_dtor(Object* apArg1, uns
 
 // @f4 0x14203bc70
 namespace ns_Scaleform_Event_scalar_deleting_dtor {
-struct Object;
+struct Event;
 struct Object2;
 
-struct Object
+struct Event
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -860,7 +860,7 @@ void* Scaleform_Waitable_dtor(void*);
 void* Scaleform_Mutex_dtor(void*);
 void* Scaleform_WaitCondition_dtor(void*, int);
 
-void* Scaleform_Event_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_Event_scalar_deleting_dtor(Event* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_Event_vftable_Waitable;
     apArg1->m18 = Scaleform_Event_vftable_AcquireInterface;
@@ -878,10 +878,10 @@ void* Scaleform_Event_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x14203bce0
 namespace ns_Scaleform_Waitable_HandlerArray_scalar_deleting_dtor {
-struct Object;
+struct HandlerArray;
 struct Object2;
 
-struct Object
+struct HandlerArray
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -909,7 +909,7 @@ struct Object2
 extern Object2* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Lock_dtor(void*, int);
 
-void* Scaleform_Waitable_HandlerArray_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_Waitable_HandlerArray_scalar_deleting_dtor(HandlerArray* apArg1, int apArg2)
 {
     Scaleform_Lock_dtor(&apArg1->m20, apArg2);
     if (apArg1->m8 != 0)
@@ -940,10 +940,10 @@ void* Scaleform_RefCountImplCore_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14203bd70
 namespace ns_Scaleform_Semaphore_scalar_deleting_dtor {
-struct Object;
+struct Semaphore;
 struct Object2;
 
-struct Object
+struct Semaphore
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -979,7 +979,7 @@ void Scaleform_Waitable_dtor(void*);
 void Scaleform_Mutex_dtor(void*);
 void Scaleform_WaitCondition_dtor(void*, int);
 
-void* Scaleform_Semaphore_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_Semaphore_scalar_deleting_dtor(Semaphore* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_Semaphore_vftable_Waitable;
     apArg1->m18 = Scaleform_Semaphore_vftable_AcquireInterface;
@@ -997,10 +997,10 @@ void* Scaleform_Semaphore_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x14203bde0
 namespace ns_Scaleform_SemaphoreWaitableIncrement_scalar_deleting_dtor {
-struct Object;
+struct SemaphoreWaitableIncrement;
 struct Object2;
 
-struct Object
+struct SemaphoreWaitableIncrement
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -1033,7 +1033,7 @@ void Scaleform_Waitable_dtor(void*);
 void Scaleform_Waitable_RemoveWaitHandler(void*, void (*)(), void*);
 void Scaleform_SemaphoreWaitableIncrement_SemaphoreWaitHandler();
 
-void* Scaleform_SemaphoreWaitableIncrement_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_SemaphoreWaitableIncrement_scalar_deleting_dtor(SemaphoreWaitableIncrement* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_SemaphoreWaitableIncrement_vftable_Waitable;
     apArg1->m18 = Scaleform_SemaphoreWaitableIncrement_vftable_AcquireInterface;
@@ -1463,14 +1463,14 @@ void ArrayData<Waitable::HandlerStruct, AllocatorGH<Waitable::HandlerStruct, 2>,
 
 // @f4 0x14203d400
 namespace ns_Scaleform_Waitable_CallWaitHandlers {
-struct Object {
+struct Waitable {
     char pad00[0x10];
     void* pTarget;
 };
 
 void Scaleform_Waitable_HandlerArray_CallWaitHandlers(void* target);
 
-void Scaleform_Waitable_CallWaitHandlers(Object* object)
+void Scaleform_Waitable_CallWaitHandlers(Waitable* object)
 {
     void* target = object->pTarget;
     if (target != 0)
@@ -1684,16 +1684,16 @@ void* Scaleform_Semaphore_CreateWaitableIncrement(void* apArg1, int apArg2)
 
 // @f4 0x14203d5c0
 namespace ns_Scaleform_Event_GetAcquireInterface {
-struct Object;
+struct Event;
 
-struct Object
+struct Event
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
 };
 
 
-void* Scaleform_Event_GetAcquireInterface(Object* apArg1)
+void* Scaleform_Event_GetAcquireInterface(Event* apArg1)
 {
     if (apArg1 != 0)
     {
@@ -1705,16 +1705,16 @@ void* Scaleform_Event_GetAcquireInterface(Object* apArg1)
 
 // @f4 0x14203d5d0
 namespace ns_Scaleform_Semaphore_GetAcquireInterface {
-struct Object;
+struct Semaphore;
 
-struct Object
+struct Semaphore
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
 };
 
 
-void* Scaleform_Semaphore_GetAcquireInterface(Object* apArg1)
+void* Scaleform_Semaphore_GetAcquireInterface(Semaphore* apArg1)
 {
     if (apArg1 != 0)
     {
@@ -1726,16 +1726,16 @@ void* Scaleform_Semaphore_GetAcquireInterface(Object* apArg1)
 
 // @f4 0x14203d5e0
 namespace ns_Scaleform_SemaphoreWaitableIncrement_GetAcquireInterface {
-struct Object;
+struct SemaphoreWaitableIncrement;
 
-struct Object
+struct SemaphoreWaitableIncrement
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
 };
 
 
-void* Scaleform_SemaphoreWaitableIncrement_GetAcquireInterface(Object* apArg1)
+void* Scaleform_SemaphoreWaitableIncrement_GetAcquireInterface(SemaphoreWaitableIncrement* apArg1)
 {
     if (apArg1 != 0)
     {
@@ -1765,24 +1765,24 @@ void* Scaleform_Waitable_GetAcquireInterface()
 
 // @f4 0x14203d640
 namespace ns_Scaleform_Waitable_GetCallableHandlers {
-struct Object;
-struct Object2;
-struct Object3;
+struct Waitable;
+struct HandlerArray;
+struct CallableHandlers;
 struct Object4;
 struct Object5;
 
-struct Object
+struct Waitable
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    HandlerArray* m10; // +0x10
 };
 
-struct Object2
+struct HandlerArray
 {
     int m0; // +0x0
 };
 
-struct Object3
+struct CallableHandlers
 {
     Object4* m0; // +0x0
 };
@@ -1815,9 +1815,9 @@ struct Object5
 
 
 extern Object5* Scaleform_Memory_pGlobalHeap;
-void Scaleform_Lock_dtor(void*, Object3*);
+void Scaleform_Lock_dtor(void*, CallableHandlers*);
 
-void Scaleform_Waitable_GetCallableHandlers(Object* apArg1, Object3* apArg2)
+void Scaleform_Waitable_GetCallableHandlers(Waitable* apArg1, CallableHandlers* apArg2)
 {
     void* value8 = apArg1->m10;
     if (apArg1->m10 != 0)
@@ -2174,13 +2174,13 @@ struct Recycler
     virtual void unk60(void* object);
 };
 
-struct CountedObject
+struct HandlerArray
 {
     long refCount;
     void* next;
 };
 
-void Scaleform_Waitable_HandlerArray_Release(CountedObject* object)
+void Scaleform_Waitable_HandlerArray_Release(HandlerArray* object)
 {
     if (_InterlockedDecrement(&object->refCount) != 0 || object == 0)
         return;
@@ -2485,9 +2485,9 @@ void ArrayDataBase<Scaleform::Waitable::HandlerStruct, AllocatorGH<Scaleform::Wa
 
 // @f4 0x14203deb0
 namespace ns_Scaleform_Event_ResetEvent {
-struct Object;
+struct Event;
 
-struct Object
+struct Event
 {
     bool pad0[0x20];
     volatile bool State;
@@ -2499,7 +2499,7 @@ struct Object
 extern "C" void Scaleform_Mutex_DoLock(void*);
 extern "C" void Scaleform_Mutex_Unlock(void*);
 
-void Scaleform_Event_ResetEvent(Object* apArg1)
+void Scaleform_Event_ResetEvent(Event* apArg1)
 {
     Scaleform_Mutex_DoLock((uint8_t*)apArg1 + 0x28);
     apArg1->State = false;
@@ -2510,13 +2510,13 @@ void Scaleform_Event_ResetEvent(Object* apArg1)
 
 // @f4 0x14203def0
 namespace ns_Scaleform_ArrayData_Resize_Waitable {
-struct Element {
-    uint64_t unk00;
-    uint64_t unk08;
+struct HandlerStruct {
+    uint64_t Handler;
+    uint64_t pUserData;
 };
 
 struct Object {
-    Element* data;
+    HandlerStruct* data;
     uint64_t size;
     uint64_t capacity;
 };
@@ -2542,14 +2542,14 @@ void Scaleform_ArrayData_Resize_Waitable(Object* array, uint64_t newSize)
 
     if (newSize > oldSize)
     {
-        Element* element = array->data + oldSize;
+        HandlerStruct* element = array->data + oldSize;
         uint64_t count = newSize - oldSize;
         for (; count != 0; --count)
         {
             if (element)
             {
-                element->unk00 = 0;
-                element->unk08 = 0;
+                element->Handler = 0;
+                element->pUserData = 0;
             }
             ++element;
         }

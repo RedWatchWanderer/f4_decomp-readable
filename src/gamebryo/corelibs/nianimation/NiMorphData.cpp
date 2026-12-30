@@ -65,7 +65,7 @@ bool RegisterStreamables(NiMorphData* data, NiStream& stream)
 // @f4 0x141c3f890
 namespace ns_NiMorphData_SaveBinary {
 // Byte sink the stream writes to: slot 6 writes a block, position at 0x08.
-class StreamWriter {
+class NiBinaryStream {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -78,47 +78,47 @@ public:
     uint64_t field08;
 };
 
-class Stream {
+class NiStream {
 public:
     uint64_t unk000[116];
-    StreamWriter* writer;     // 0x3a0
+    NiBinaryStream* m_pkOstr;     // 0x3a0
 };
 
-static inline void WriteBytes(Stream* stream, const void* buffer, uint64_t size)
+static inline void WriteBytes(NiStream* stream, const void* buffer, uint64_t size)
 {
-    StreamWriter* w = stream->writer;
+    NiBinaryStream* w = stream->m_pkOstr;
     w->field08 += w->unk30(buffer, size);
 }
 
-static inline void WriteByte(Stream* stream, uint8_t value)
+static inline void WriteByte(NiStream* stream, uint8_t value)
 {
     WriteBytes(stream, &value, 1);
 }
 
-struct Target {
+struct MorphTarget {
     void* values;
     uint8_t field08[0x18];
 };
 
-struct Object {
+struct NiMorphData {
     uint8_t field00[0x10];
     uint32_t count;             // 0x10
     uint32_t valueCount;        // 0x14
-    Target* targets;  // 0x18
+    MorphTarget* targets;  // 0x18
     uint8_t flag;               // 0x20
 };
 
-void NiObject_SaveBinary(Object* self, Stream* stream);
-void NiStream_SaveFixedString(Stream* stream, void* data);
+void NiObject_SaveBinary(NiMorphData* self, NiStream* stream);
+void NiStream_SaveFixedString(NiStream* stream, void* data);
 
-void NiMorphData_SaveBinary(Object* self, Stream* stream)
+void NiMorphData_SaveBinary(NiMorphData* self, NiStream* stream)
 {
     NiObject_SaveBinary(self, stream);
     WriteBytes(stream, &self->count, 4);
     WriteBytes(stream, &self->valueCount, 4);
     WriteByte(stream, self->flag);
     for (uint32_t i = 0; i < self->count; ++i) {
-        Target* target = &self->targets[i];
+        MorphTarget* target = &self->targets[i];
         uint32_t n = self->valueCount;
         NiStream_SaveFixedString(stream, target->field08);
         if (n != 0)
@@ -256,24 +256,24 @@ NiObject* NiMorphData::CreateObject()
 
 // @f4 0x141c3fb10
 namespace ns_NiMorphData_ctor {
-struct Object
+struct NiMorphData
 {
 	void** pVtable;
 	char pad08[0x8];
 	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned char u20;
+	unsigned __int64 m_aMorphTargets;
+	unsigned char m_bRelativeTargets;
 };
 extern void* NiMorphData_vftable[];
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(NiMorphData* apThis);
 
-Object* NiMorphData_ctor(Object* apThis)
+NiMorphData* NiMorphData_ctor(NiMorphData* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiMorphData_vftable;
 	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->m_aMorphTargets = 0;
+	apThis->m_bRelativeTargets = 0;
 	return apThis;
 }
 }   // namespace ns_NiMorphData_ctor
@@ -306,27 +306,27 @@ extern "C" void NiMorphData_dtor(NiMorphData* self)
 
 // @f4 0x141c3fba0
 namespace ns_NiMorphData_MorphTarget_ctor {
-struct Member8
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct MorphTarget
 {
-	unsigned __int64 u0;
-	Member8 k8;
-	unsigned int u10;
+	unsigned __int64 m_aTargetVerts;
+	BSFixedString m_kName;
+	unsigned int m_fLegacyWeight;
 	char pad14[0x4];
-	unsigned __int64 u18;
+	unsigned __int64 m_spLegacyInterpolator;
 };
 void BSFixedString_ctor(void* apThis);
 
-Object* NiMorphData_MorphTarget_ctor(Object* apThis)
+MorphTarget* NiMorphData_MorphTarget_ctor(MorphTarget* apThis)
 {
-	apThis->u0 = 0;
-	BSFixedString_ctor(&apThis->k8);
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->m_aTargetVerts = 0;
+	BSFixedString_ctor(&apThis->m_kName);
+	apThis->m_fLegacyWeight = 0;
+	apThis->m_spLegacyInterpolator = 0;
 	return apThis;
 }
 }   // namespace ns_NiMorphData_MorphTarget_ctor
@@ -421,14 +421,14 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 // Three floats, allocated from the game heap.
-struct NiMorphData_MorphTarget_LoadBinary_Point
+struct NiPoint3
 {
     float x, y, z;
     static void* operator new[](size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
 };
 
 // The raw stream under a load stream: its read function and running position.
-class NiMorphData_MorphTarget_LoadBinary_RawStream
+class NiBinaryStream
 {
 public:
     virtual void     Unk00();
@@ -438,44 +438,44 @@ public:
     virtual void     Unk04();
     virtual uint64_t Read(void* buffer, uint64_t size); // 0x28
 
-    uint64_t position; // 0x08
+    uint64_t m_uiAbsoluteCurrentPos; // 0x08
 };
 
-struct NiMorphData_MorphTarget_LoadBinary_Stream
+struct NiStream
 {
     void NiStream_LoadFixedString(void* value); // reads one value
 
     uint8_t                  unk000[0x398];
-    NiMorphData_MorphTarget_LoadBinary_RawStream* raw; // 0x398
+    NiBinaryStream* m_pkIstr; // 0x398
 
     void ReadBytes(void* buffer, uint64_t size)
     {
-        NiMorphData_MorphTarget_LoadBinary_RawStream* r = raw;
-        r->position += r->Read(buffer, size);
+        NiBinaryStream* r = m_pkIstr;
+        r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
     }
 };
 
 // Reasoned: a block of points loaded from a stream, with one header value read first.
-struct NiMorphData_MorphTarget_LoadBinary_Points
+struct MorphTarget
 {
-    NiMorphData_MorphTarget_LoadBinary_Point* points; // 0x00
+    NiPoint3* m_aTargetVerts; // 0x00
     uint8_t              header[8]; // 0x08
 
-    void NiMorphData_MorphTarget_LoadBinary(NiMorphData_MorphTarget_LoadBinary_Stream* stream, uint32_t count);
+    void NiMorphData_MorphTarget_LoadBinary(NiStream* stream, uint32_t count);
 };
 
-void NiMorphData_MorphTarget_LoadBinary_Points::NiMorphData_MorphTarget_LoadBinary(NiMorphData_MorphTarget_LoadBinary_Stream* stream, uint32_t count)
+void MorphTarget::NiMorphData_MorphTarget_LoadBinary(NiStream* stream, uint32_t count)
 {
     stream->NiStream_LoadFixedString(header);
-    points = new NiMorphData_MorphTarget_LoadBinary_Point[count];
-    stream->ReadBytes(points, (count * 3) * sizeof(float));
+    m_aTargetVerts = new NiPoint3[count];
+    stream->ReadBytes(m_aTargetVerts, (count * 3) * sizeof(float));
 }
 }   // namespace ns_NiMorphData_MorphTarget_LoadBinary
 
 // @f4 0x141c3fd80
 namespace ns_NiMorphData_MorphTarget_SaveBinary {
 // Binary input stream; Read returns the number of bytes read.
-class InputStream
+class NiBinaryStream
 {
 public:
     virtual void Unk00();
@@ -486,37 +486,37 @@ public:
     virtual void Unk05();
     virtual size_t Read(void* buffer, size_t size);   // 0x30
 
-    uint64_t position;                                // 0x08
+    uint64_t m_uiAbsoluteCurrentPos;                                // 0x08
 };
 
-struct LoadStream
+struct NiStream
 {
     char pad000[0x3A0];
-    InputStream* input;                     // 0x3A0
+    NiBinaryStream* m_pkOstr;                     // 0x3A0
 
     void ReadArray(void* buffer, uint32_t size)
     {
-        InputStream* stream = input;
-        stream->position += stream->Read(buffer, size);
+        NiBinaryStream* stream = m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->Read(buffer, size);
     }
 };
 
-void NiStream_SaveFixedString(LoadStream* stream, void* value);
+void NiStream_SaveFixedString(NiStream* stream, void* value);
 
-struct PointBlock
+struct MorphTarget
 {
-    void NiMorphData_MorphTarget_SaveBinary(LoadStream* stream, uint32_t count);
+    void NiMorphData_MorphTarget_SaveBinary(NiStream* stream, uint32_t count);
 
-    NiPoint3* points;       // 0x00
+    NiPoint3* m_aTargetVerts;       // 0x00
     char value08[0x8];      // 0x08
 };
 
 // Loads the 0x08 value, then count points into the buffer.
-void PointBlock::NiMorphData_MorphTarget_SaveBinary(LoadStream* stream, uint32_t count)
+void MorphTarget::NiMorphData_MorphTarget_SaveBinary(NiStream* stream, uint32_t count)
 {
     NiStream_SaveFixedString(stream, value08);
     if (count)
-        stream->ReadArray(points, count * sizeof(NiPoint3));
+        stream->ReadArray(m_aTargetVerts, count * sizeof(NiPoint3));
 }
 }   // namespace ns_NiMorphData_MorphTarget_SaveBinary
 
@@ -524,22 +524,22 @@ void PointBlock::NiMorphData_MorphTarget_SaveBinary(LoadStream* stream, uint32_t
 namespace ns_NiMorphData_ReplaceTargets {
 extern "C" void NiMorphData_MorphTarget_vector_deleting_dtor(void* self, int mode);
 
-struct Cls {
+struct NiMorphData {
     uint8_t unk00[0x10];
-    uint32_t field10;
-    uint32_t field14;
-    void* field18;
+    uint32_t m_uiNumTargets;
+    uint32_t m_uiNumVertsPerTarget;
+    void* m_aMorphTargets;
 };
 
-extern "C" void NiMorphData_ReplaceTargets(Cls* self, void* ptr, uint32_t a, uint32_t b)
+extern "C" void NiMorphData_ReplaceTargets(NiMorphData* self, void* ptr, uint32_t a, uint32_t b)
 {
-    void* old = self->field18;
+    void* old = self->m_aMorphTargets;
     if (old != nullptr) {
         NiMorphData_MorphTarget_vector_deleting_dtor(old, 3);
     }
-    self->field18 = ptr;
-    self->field10 = a;
-    self->field14 = b;
+    self->m_aMorphTargets = ptr;
+    self->m_uiNumTargets = a;
+    self->m_uiNumVertsPerTarget = b;
 }
 }   // namespace ns_NiMorphData_ReplaceTargets
 
@@ -671,13 +671,13 @@ __int64 NiMorphData_MorphTarget_vector_deleting_dtor(__int64 a0, int a1)
 
 // @f4 0x141c401a0
 namespace ns_NiMorphData_scalar_deleting_dtor {
-struct Object;
+struct NiMorphData;
 
-struct Object
+struct NiMorphData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* m_aMorphTargets; // +0x18
 };
 
 
@@ -690,12 +690,12 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* NiMorphData_MorphTarget_vector_deleting_dtor(void*, int);
 
-void* NiMorphData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiMorphData_scalar_deleting_dtor(NiMorphData* apArg1, int apArg2)
 {
     apArg1->m0 = NiMorphData_vftable;
-    if (apArg1->m18 != 0)
+    if (apArg1->m_aMorphTargets != 0)
     {
-        NiMorphData_MorphTarget_vector_deleting_dtor(apArg1->m18, 3);
+        NiMorphData_MorphTarget_vector_deleting_dtor(apArg1->m_aMorphTargets, 3);
     }
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);

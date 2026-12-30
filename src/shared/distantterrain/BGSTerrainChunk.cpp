@@ -128,7 +128,7 @@ bool BGSTerrainChunk_lambda_4b841932_operator_call(void* context, ManagedObject*
 // @f4 0x1407b87e0
 namespace ns_BGSBtrDB_DBTraits_ArgsType_ctor {
 // The named object a source is for: slot 58 (vtable offset 0x1D0) gives its file name.
-class B87E0Named {
+class TESWorldSpace {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -192,22 +192,22 @@ public:
 };
 
 // What the source points at: the named object at +0x08.
-struct B87E0SourceData {
+struct BGSTerrainManager {
     void* unk00;          // 00
-    B87E0Named* named;    // 08
+    TESWorldSpace* pWorld;    // 08
 };
 
 // The source.
-struct B87E0Source {
-    B87E0SourceData* data;  // 00
+struct BGSTerrainNode {
+    BGSTerrainManager* pManager;  // 00
 };
 
 // A pair of streams opened for a source: the source, two indices and the two streams.
-struct B87E0Streams {
-    B87E0Source* source;   // 00
+struct ArgsType {
+    BGSTerrainNode* source;   // 00
     int32_t index1;        // 08
     int32_t index2;        // 0C
-    void* first;           // 10
+    void* pNode;           // 10
     void* second;          // 18
 };
 
@@ -218,17 +218,17 @@ void BSTextureDB_Request_char(const char* path, void** stream, bool read, void* 
 
 // src: reasoned name (opens a source's two streams; the real name is not known yet).
 // Records the source and indices, then opens the stream for each of the source's two paths.
-B87E0Streams* BGSBtrDB_DBTraits_ArgsType_ctor(B87E0Streams* streams, B87E0Source* source, uint32_t unk, int16_t index1, int16_t index2)
+ArgsType* BGSBtrDB_DBTraits_ArgsType_ctor(ArgsType* streams, BGSTerrainNode* source, uint32_t unk, int16_t index1, int16_t index2)
 {
     streams->source = source;
     streams->index1 = index1;
     streams->index2 = index2;
-    streams->first = NULL;
+    streams->pNode = NULL;
     streams->second = NULL;
-    B87E0Named* named = source->data->named;
+    TESWorldSpace* named = source->pManager->pWorld;
     char path[0x104];
     BGSTerrainUtils_BuildDiffuseTextureFileName(path, sizeof(path), named->GetFileName(), index1, index2, unk);
-    BSTextureDB_Request_char(path, &streams->first, true, NULL, 3, 0, false, true, false);
+    BSTextureDB_Request_char(path, &streams->pNode, true, NULL, 3, 0, false, true, false);
     BGSTerrainUtils_BuildNormalTextureFileName(path, sizeof(path), named->GetFileName(), index1, index2, unk);
     BSTextureDB_Request_char(path, &streams->second, true, NULL, 3, 0, false, false, false);
     return streams;
@@ -637,7 +637,7 @@ namespace ns_BGSBtrDB_Demand {
 
 struct Context;
 
-struct VTableObject
+struct TESWorldSpace
 {
     virtual void unk00() = 0;
     virtual void unk01() = 0;
@@ -700,15 +700,15 @@ struct VTableObject
     virtual void* obtain() = 0;
 };
 
-struct Holder
+struct BGSTerrainManager
 {
     void* unk00;
-    VTableObject* target;
+    TESWorldSpace* pWorld;
 };
 
-struct Request
+struct BGSTerrainNode
 {
-    Holder* holder;
+    BGSTerrainManager* pManager;
 };
 
 struct Global
@@ -762,10 +762,10 @@ struct ParseState
 extern Global* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 
 bool BSResource_IEntryDB_QCanRequestWait();
-int32_t BGSBtrDB_Request(Context* context, Request* request, uint32_t flags, uint16_t arg4, uint16_t arg5);
+int32_t BGSBtrDB_Request(Context* context, BGSTerrainNode* request, uint32_t flags, uint16_t arg4, uint16_t arg5);
 int32_t BSResource_EntryDB_BGSBtrDB_DBTraits_WaitFor(Global* global, Context* context, uint32_t zero, int32_t code);
 void BGSTerrainUtils_BuildMeshFileName(char* buffer, uint32_t size, void* resource, uint16_t arg4, uint16_t arg5, uint32_t flags);
-void* BGSBtrDB_DBTraits_ArgsType_ctor(void* output, Request* request, uint32_t flags, uint16_t arg4, uint16_t arg5);
+void* BGSBtrDB_DBTraits_ArgsType_ctor(void* output, BGSTerrainNode* request, uint32_t flags, uint16_t arg4, uint16_t arg5);
 void* BSResource_ID_ctor_char_BSResourceID(void* output, const char* text);
 int32_t BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk(void* table, const char* text, void* parsed, Context* context, bool flag, void* value);
 void BGSBtrDB_DBTraits_ArgsType_dtor(void* output);
@@ -773,16 +773,16 @@ void BSResource_RHandleType_operator_assign_BGSTerrainChunk(Context* context, ui
 
 struct BGSBtrDB
 {
-    static int32_t Demand(Context* context, Request* request,
+    static int32_t Demand(Context* context, BGSTerrainNode* request,
                           uint32_t flags, uint16_t arg4, uint16_t arg5);
 };
 
-int32_t BGSBtrDB::Demand(Context* context, Request* request,
+int32_t BGSBtrDB::Demand(Context* context, BGSTerrainNode* request,
                         uint32_t flags, uint16_t asCellX, uint16_t asCellY)
 {
     uint16_t a4 = asCellX;
     uint32_t fl = flags;
-    Request* req = request;
+    BGSTerrainNode* req = request;
     Context* ctx = context;
 
     if (BSResource_IEntryDB_QCanRequestWait())
@@ -793,8 +793,8 @@ int32_t BGSBtrDB::Demand(Context* context, Request* request,
         return code;
     }
 
-    Holder* holder = req->holder;
-    VTableObject* target = holder->target;
+    BGSTerrainManager* holder = req->pManager;
+    TESWorldSpace* target = holder->pWorld;
     void* resource = target->obtain();
 
     ParseState state;
@@ -1005,9 +1005,9 @@ struct Request
     uint32_t unk18;
 };
 
-struct Trans
+struct NiPoint3
 {
-    Trans& operator=(const Trans& r)
+    NiPoint3& operator=(const NiPoint3& r)
     {
         x = r.x;
         y = r.y;
@@ -1018,22 +1018,22 @@ struct Trans
 };
 
 struct WaterNode;
-struct BoundNode;
+struct BSMultiBoundNode;
 struct SegmentData;
 struct SegmentSource;
 struct WaterElement;
 
-struct NodeInner
+struct BGSTerrainManager
 {
     uint64_t unk00;
     void* unk08;
 };
 
-struct TerrainNode
+struct BGSTerrainNode
 {
-    NodeInner* unk00;
+    BGSTerrainManager* unk00;
     uint8_t unk08[0x38];
-    uint32_t unk40;
+    uint32_t uiNodeState;
 };
 
 struct ManagerObject
@@ -1096,10 +1096,10 @@ struct ManagerObject
     virtual void unk1b8();
     virtual void unk1c0();
     virtual void unk1c8();
-    virtual void unk1d0(BoundNode* node, bool attach);
+    virtual void unk1d0(BSMultiBoundNode* node, bool attach);
 };
 
-struct LandMesh
+struct BSGeometry
 {
     virtual void unk00();
     virtual void unk08();
@@ -1156,7 +1156,7 @@ struct LandMesh
     virtual void unk1a0(void* node);
 };
 
-struct BoundNode
+struct BSMultiBoundNode
 {
     virtual void unk00();
     virtual void unk08();
@@ -1222,7 +1222,7 @@ struct BoundNode
     virtual void unk1e8(WaterNode* node);
 
     uint8_t data08[0x58];
-    Trans kTrans;
+    NiPoint3 kTrans;
 };
 
 
@@ -1311,14 +1311,14 @@ struct WaterElement
 struct WaterNode
 {
     uint8_t unk00[0x60];
-    Trans kTrans;
+    NiPoint3 kTrans;
     uint8_t unk6c[0xbc];
     WaterElement** unk128;
     uint8_t unk130[4];
     uint16_t unk134;
 };
 
-inline void CopyTranslate(WaterNode* apDest, const BoundNode* apSource)
+inline void CopyTranslate(WaterNode* apDest, const BSMultiBoundNode* apSource)
 {
     apDest->kTrans = apSource->kTrans;
 }
@@ -1333,10 +1333,10 @@ private:
     void Prepare();
 
 public:
-    TerrainNode* pNode;
-    LandMesh* spLandMesh;
+    BGSTerrainNode* pNode;
+    BSGeometry* spLandMesh;
     WaterNode* spWaterNode;
-    BoundNode* spNode;
+    BSMultiBoundNode* spNode;
     bool bDoneLoading;
     bool bAttached;
     bool bWaterAttached;
@@ -1359,7 +1359,7 @@ void BGSTerrainChunk::Attach()
     {
         if (spNode)
         {
-            ManagerObject* manager = BGSTerrainManager_GetLODLandRootForLevel((pNode->unk40 >> 21) & 0x3fc);
+            ManagerObject* manager = BGSTerrainManager_GetLODLandRootForLevel((pNode->uiNodeState >> 21) & 0x3fc);
             manager->unk1d0(spNode, true);
 
             Prepare();
@@ -1392,7 +1392,7 @@ void BGSTerrainChunk::Attach()
             }
 
             ManagerObject* manager2 = BGSTerrainManager_GetLODLandRootForLevel(
-                (pNode->unk40 >> 21) & 0x3fc);
+                (pNode->uiNodeState >> 21) & 0x3fc);
             NiAVObject_Update(manager2, &request);
             bAttached = true;
         }
@@ -1407,16 +1407,16 @@ void BGSTerrainChunk::Attach()
 namespace ns_BGSTerrainChunk_OnLoadFinished {
 extern "C" void BGSTerrainManager_SetNeedsImmediateUpdate(void* self, int* a, int* b);
 
-struct BGSTerrainChunk_OnLoadFinished_Struct {
-    void* unk00;
+struct BGSTerrainChunk {
+    void* pNode;
     uint8_t unk08[0x18];
-    uint8_t unk20;
+    uint8_t bDoneLoading;
 };
 
-extern "C" void BGSTerrainChunk_OnLoadFinished(BGSTerrainChunk_OnLoadFinished_Struct* self)
+extern "C" void BGSTerrainChunk_OnLoadFinished(BGSTerrainChunk* self)
 {
-    self->unk20 = 1;
-    uint8_t* p = reinterpret_cast<uint8_t*>(self->unk00);
+    self->bDoneLoading = 1;
+    uint8_t* p = reinterpret_cast<uint8_t*>(self->pNode);
     int v30 = static_cast<int>(*reinterpret_cast<int16_t*>(p + 0x4A));
     int v38 = static_cast<int>(*reinterpret_cast<int16_t*>(p + 0x48));
     void* inner = *reinterpret_cast<void**>(p);
@@ -1641,8 +1641,8 @@ struct Owner {
     void* field130;
     Entry* entry;
 };
-struct Holder { void* field00; Owner* owner; };
-void* BGSTerrainChunk_GetTexture(Holder* holder, int index)
+struct BGSTerrainChunk { void* field00; Owner* owner; };
+void* BGSTerrainChunk_GetTexture(BGSTerrainChunk* holder, int index)
 {
     Owner* owner = holder->owner;
     if (owner) {
@@ -1996,21 +1996,21 @@ unsigned int BGSTerrainChunk::GetManagerChunkCount(BGSTerrainManager* apManager)
 
 // @f4 0x1407b9c30
 namespace ns_BGSTerrainChunk_Hide {
-struct Obj {
-    void* vtable;
-    void* unk08;
-    void* unk10;
+struct BGSTerrainChunk {
+    void* pNode;
+    void* spLandMesh;
+    void* spWaterNode;
 };
 
-extern "C" void BGSTerrainChunk_Hide(Obj* self)
+extern "C" void BGSTerrainChunk_Hide(BGSTerrainChunk* self)
 {
-    void* p = self->unk08;
+    void* p = self->spLandMesh;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         typedef void (*Fn)(void*, bool);
         reinterpret_cast<Fn>(vt[0x168 / 8])(p, true);
     }
-    void* q = self->unk10;
+    void* q = self->spWaterNode;
     if (q != nullptr) {
         void** vt = *reinterpret_cast<void***>(q);
         typedef void (*Fn)(void*, bool);
@@ -2025,22 +2025,22 @@ struct Obj {
     void* vtable;
 };
 
-struct Self {
-    uint64_t unk00;
-    Obj* ptr08;
-    Obj* ptr10;
+struct BGSTerrainChunk {
+    uint64_t pNode;
+    Obj* spLandMesh;
+    Obj* spWaterNode;
 };
 
-extern "C" void BGSTerrainChunk_Show(Self* self)
+extern "C" void BGSTerrainChunk_Show(BGSTerrainChunk* self)
 {
-    Obj* a = self->ptr08;
+    Obj* a = self->spLandMesh;
     if (a != nullptr) {
         void** vt = *reinterpret_cast<void***>(a);
         typedef void (*Fn)(Obj*, uint32_t);
         Fn fn = reinterpret_cast<Fn>(vt[0x168 / 8]);
         fn(a, 0);
     }
-    Obj* b = self->ptr10;
+    Obj* b = self->spWaterNode;
     if (b != nullptr) {
         void** vt = *reinterpret_cast<void***>(b);
         typedef void (*Fn)(Obj*, uint32_t);
@@ -4076,7 +4076,7 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
 // @f4 0x1407bc0c0
 namespace ns_BSResource_StreamRequestGetStreamKey_BGSTerrainChunk {
 // Hands out a value.  src: reasoned name
-struct Part {
+struct Stream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -4086,7 +4086,7 @@ struct Part {
 // An object with an optional part at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
-    Part* part;
+    Stream* part;
 
     void* BSResource_StreamRequestGetStreamKey_BGSTerrainChunk();
 };
@@ -4449,7 +4449,7 @@ namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_ArgsType {
 
 extern "C" void* BSFixedString_ctor_2(void* destination, const void* source);
 
-struct SourceRecord {
+struct ArgsType {
     void* first;         // +0x00
     uint32_t field08;    // +0x08
     uint32_t field0C;    // +0x0c
@@ -4466,7 +4466,7 @@ struct TargetRecord {
     void* handle;        // +0x20  filled by the handle-copy call
 };
 
-TargetRecord* BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_ArgsType(TargetRecord* self, const void* sourceHandle, SourceRecord* src)
+TargetRecord* BSResource_EntryDBTraits_CArgs_ctor_BGSBtrDB_ArgsType(TargetRecord* self, const void* sourceHandle, ArgsType* src)
 {
     self->first = src->first;
     self->field08 = src->field08;
@@ -5167,8 +5167,8 @@ int Logger2::BGSBtrDB_OutputModelInfoFunctor_operator_call(void* unused, Outer**
 // @f4 0x1407bd250
 namespace ns_BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call {
 // A position in the world.
-struct GeometryRefreshPoint {
-    GeometryRefreshPoint(const GeometryRefreshPoint& other) : x(other.x), y(other.y), z(other.z) {}
+struct NiPoint3 {
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
 
     float x;  // 00
     float y;  // 04
@@ -5198,7 +5198,7 @@ struct GeometryRefreshItem {
 extern void* BSShaderManager_St;  // the shader manager
 
 bool BGSTerrainNode_CheckNodeIntersectsViewFrustum2D(void* owner);                                                       // whether the pieces show
-void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(void* manager, char* geometry, GeometryRefreshPoint* position, void* shader);  // refreshes a piece
+void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(void* manager, char* geometry, NiPoint3* position, void* shader);  // refreshes a piece
 
 // Sets the draw state of a geometry piece (+0x140 -> +0x18 -> +0x10).
 inline void GeometryRefreshSetState(char* geometry, uint32_t state)
@@ -5212,7 +5212,7 @@ inline void GeometryRefreshSetState(char* geometry, uint32_t state)
 // captured object's position; otherwise marks each piece hidden (state 2). Keeps visiting.
 uint32_t BGSBtrDB_UpdateMultiBoundVisibilityFunctor_operator_call(GeometryRefreshCapture* capture, void* unused, GeometryRefreshItem** item)
 {
-    GeometryRefreshPoint position(*reinterpret_cast<GeometryRefreshPoint*>(capture->object + 0xA0));
+    NiPoint3 position(*reinterpret_cast<NiPoint3*>(capture->object + 0xA0));
     GeometryRefreshNode* node = (*item)->node;
     if (node) {
         char* first = node->first;
@@ -5278,13 +5278,13 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
 void MemoryManager_Deallocate(HeapManager* manager, void* block, bool aligned);
 
-struct Object
+struct BGSTerrainChunk
 {
     void BGSTerrainChunk_dtor();
-    Object* BGSTerrainChunk_scalar_deleting_dtor(uint32_t flags);
+    BGSTerrainChunk* BGSTerrainChunk_scalar_deleting_dtor(uint32_t flags);
 };
 
-Object* Object::BGSTerrainChunk_scalar_deleting_dtor(uint32_t flags)
+BGSTerrainChunk* BGSTerrainChunk::BGSTerrainChunk_scalar_deleting_dtor(uint32_t flags)
 {
     BGSTerrainChunk_dtor();
     if (flags & 1)
@@ -5330,7 +5330,7 @@ struct Resource;
 struct Owner;
 struct Request;
 struct ResourceHandle { Resource* resource; };
-struct OwnerHandle { Owner* owner; };
+struct BSFixedString { Owner* owner; };
 
 struct RequestSlot
 {
@@ -5340,7 +5340,7 @@ struct RequestSlot
     void* destination;
     ResourceHandle primary;
     ResourceHandle secondary;
-    OwnerHandle owner;
+    BSFixedString owner;
     Request* request;
 };
 
@@ -5351,7 +5351,7 @@ struct RequestDetails
     uint32_t length;
     ResourceHandle primary;
     ResourceHandle secondary;
-    OwnerHandle owner;
+    BSFixedString owner;
 };
 
 struct RequestPool
@@ -5369,7 +5369,7 @@ struct RequestPool
     }
 };
 ResourceHandle& BSResource_RHandleType_operator_assign_NiPointer_BGSDistantObjectBlock(ResourceHandle& destination, ResourceHandle& source);
-OwnerHandle& BSFixedString_operator_assign(OwnerHandle& destination, const OwnerHandle& source);
+BSFixedString& BSFixedString_operator_assign(BSFixedString& destination, const BSFixedString& source);
 
 Request* BSResource_Streamer_AcquireEntry_BGSTerrainChunk(RequestPool* pool, RequestSlot* slot, RequestDetails* details)
 {
@@ -5437,27 +5437,27 @@ void Lock::WithReadLock(void* arg) {
 
 // @f4 0x1407bd610
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainChunk {
-struct Key
+struct ID
 {
-    uint32_t lo;    // 00
-    uint32_t hi;    // 04
-    uint32_t extra; // 08
+    uint32_t uiFile;    // 00
+    uint32_t uiExt;    // 04
+    uint32_t uiDir; // 08
 
-    uint64_t Wide() const { return ((uint64_t)hi << 32) | lo; }
-    bool operator==(const Key& a_rhs) const { return (Wide() == a_rhs.Wide()) & (extra == a_rhs.extra); }
+    uint64_t Wide() const { return ((uint64_t)uiExt << 32) | uiFile; }
+    bool operator==(const ID& a_rhs) const { return (Wide() == a_rhs.Wide()) & (uiDir == a_rhs.uiDir); }
 };
 
 struct Entry
 {
-    Key key;                // 00
+    ID key;                // 00
     volatile long refCount; // 0C
 };
 
 extern Entry BSResource_REntryCache_deadbeef_BGSTerrainChunk;
 
-Entry** BSResource_REntryCache_Search_BGSTerrainChunk(void* a_map, const Key* a_key, Entry* a_sentinel);
+Entry** BSResource_REntryCache_Search_BGSTerrainChunk(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainChunk(void* a_map, const Key* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainChunk(void* a_map, const ID* a_key)
 {
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_BGSTerrainChunk(a_map, a_key, &BSResource_REntryCache_deadbeef_BGSTerrainChunk);

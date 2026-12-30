@@ -35,33 +35,33 @@
 
 // @f4 0x140280b80
 namespace ns_MovementHandlerAgentAnimationDriven_ctor {
-struct Member20
+struct StateData
 {
 	char data[0x38];
 };
 
-struct Object
+struct MovementHandlerAgentAnimationDriven
 {
 	void** pVtable;
 	char pad08[0x10];
 	void** pVtable18;
-	Member20 k20;
-	unsigned __int64 u58;
-	unsigned int u60;
+	StateData State;
+	unsigned __int64 pRegisterInterface;
+	unsigned int hRefr;
 };
-void MovementHandlerAgent_ctor(Object* apThis);
+void MovementHandlerAgent_ctor(MovementHandlerAgentAnimationDriven* apThis);
 extern void* MovementHandlerAgentAnimationDriven_vftable_MovementAgent[];
 extern void* MovementHandlerAgentAnimationDriven_vftable_IMovementHandlerAgent[];
 void MovementHandlerAgentAnimationDriven_StateData_ctor(void* apThis);
 
-Object* MovementHandlerAgentAnimationDriven_ctor(Object* apThis)
+MovementHandlerAgentAnimationDriven* MovementHandlerAgentAnimationDriven_ctor(MovementHandlerAgentAnimationDriven* apThis)
 {
 	MovementHandlerAgent_ctor(apThis);
 	apThis->pVtable = MovementHandlerAgentAnimationDriven_vftable_MovementAgent;
 	apThis->pVtable18 = MovementHandlerAgentAnimationDriven_vftable_IMovementHandlerAgent;
-	MovementHandlerAgentAnimationDriven_StateData_ctor(&apThis->k20);
-	apThis->u58 = 0;
-	apThis->u60 = 0;
+	MovementHandlerAgentAnimationDriven_StateData_ctor(&apThis->State);
+	apThis->pRegisterInterface = 0;
+	apThis->hRefr = 0;
 	return apThis;
 }
 }   // namespace ns_MovementHandlerAgentAnimationDriven_ctor
@@ -81,19 +81,19 @@ struct RefHandle : Handle
     RefHandle();
 };
 
-struct Form;
+struct TESForm;
 
 struct Ref
 {
     RefHandle TESObjectREFR_GetHandle();
 };
 
-struct Form
+struct TESForm
 {
     virtual void V00();
     virtual void V08();
     virtual void V10();
-    virtual Form* QueryInterface(void* type);
+    virtual TESForm* QueryInterface(void* type);
     virtual void V20();
     virtual void V28();
     virtual void V30();
@@ -113,43 +113,43 @@ struct Form
     virtual Ref* AsReference();
 };
 
-struct Source
+struct IMovementState
 {
     virtual void V00();
     virtual uint32_t GetFormID();
 };
 
-struct Holder
+struct MovementHandlerAgentAnimationDriven
 {
     char pad00[0x10];
-    Source* source;       // 0x10
+    IMovementState* pMovementState;       // 0x10
     char pad18[0x08];
-    uint32_t state;                 // 0x20
+    uint32_t State_eTransitionState;                 // 0x20
     char pad24[0x34];
-    Form* provider;       // 0x58
-    Handle handle;        // 0x60
+    TESForm* pRegisterInterface;       // 0x58
+    Handle hRefr;        // 0x60
 };
 
 extern char IMovementMotionDrivenControl_TypeString;
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 
-Form* TESForm_GetFormByNumericID(uint32_t id);
+TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-void MovementHandlerAgentAnimationDriven_Activate(Holder* holder)
+void MovementHandlerAgentAnimationDriven_Activate(MovementHandlerAgentAnimationDriven* holder)
 {
-    holder->state = 0;
-    if (holder->provider)
+    holder->State_eTransitionState = 0;
+    if (holder->pRegisterInterface)
     {
-        Form* found = holder->provider->QueryInterface(&IMovementMotionDrivenControl_TypeString);
+        TESForm* found = holder->pRegisterInterface->QueryInterface(&IMovementMotionDrivenControl_TypeString);
         if (found)
         {
             found->Notify(0);
-            holder->state = 1;
+            holder->State_eTransitionState = 1;
         }
     }
-    Form* form = TESForm_GetFormByNumericID(holder->source->GetFormID());
+    TESForm* form = TESForm_GetFormByNumericID(holder->pMovementState->GetFormID());
     Ref* ref = form ? form->AsReference() : 0;
-    holder->handle = ref ? ref->TESObjectREFR_GetHandle() : BSUntypedPointerHandle_21_5_hNull;
+    holder->hRefr = ref ? ref->TESObjectREFR_GetHandle() : BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_MovementHandlerAgentAnimationDriven_Activate
 
@@ -171,7 +171,7 @@ public:
     virtual void SetActive(bool active);
 };
 
-class MovementAnimationGraph {
+class IMovementControllerRegisterInterface {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -179,23 +179,23 @@ public:
     virtual MovementAnimationControl* FindControl(const AnimationEventName* name);
 };
 
-struct AnimationMovementHandler {
+struct MovementHandlerAgentAnimationDriven {
     char base[0x20];
-    unsigned int mode;
+    unsigned int State_eTransitionState;
     char reserved[0x34];
-    MovementAnimationGraph* graph;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
-void MovementHandlerAgentAnimationDriven_Deactivate(AnimationMovementHandler* handler)
+void MovementHandlerAgentAnimationDriven_Deactivate(MovementHandlerAgentAnimationDriven* handler)
 {
-    if (handler->mode == 1) {
-        if (handler->graph) {
-            MovementAnimationControl* control = handler->graph->FindControl(&IMovementMotionDrivenControl_TypeString);
+    if (handler->State_eTransitionState == 1) {
+        if (handler->pRegisterInterface) {
+            MovementAnimationControl* control = handler->pRegisterInterface->FindControl(&IMovementMotionDrivenControl_TypeString);
             if (control)
                 control->SetActive(true);
         }
     }
-    handler->mode = 0;
+    handler->State_eTransitionState = 0;
 }
 }   // namespace ns_MovementHandlerAgentAnimationDriven_Deactivate
 
@@ -588,11 +588,11 @@ struct VTable {
     void (*func08)(void* self, void* out);
 };
 
-struct Object {
+struct BSPathingStreamRead {
     VTable* vtable;
 };
 
-extern "C" bool BSPathingStreamRead_Read_NiPoint3(Object* self, uint8_t* out)
+extern "C" bool BSPathingStreamRead_Read_NiPoint3(BSPathingStreamRead* self, uint8_t* out)
 {
     self->vtable->func08(self, out);
     self->vtable->func08(self, out + 4);
@@ -604,7 +604,7 @@ extern "C" bool BSPathingStreamRead_Read_NiPoint3(Object* self, uint8_t* out)
 // @f4 0x1402816c0
 namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentAnimationDriven {
 // An object; slot 4 writes a 32-bit value and returns a status.
-struct Source {
+struct BSPathingStreamRead {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -613,7 +613,7 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentAnimationDriven(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentAnimationDriven(BSPathingStreamRead* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);
@@ -918,45 +918,45 @@ LocalS* MovementVector_ctor(LocalS* self, int type, const LocalV3* v, float spee
 
 // @f4 0x140281cb0
 namespace ns_MovementHandlerAgentAnimationDriven_StateData_ctor {
-struct Object;
+struct StateData;
 
-struct Object
+struct StateData
 {
-	unsigned int u0;
-	float f4;
-	float f8;
-	float fc;
-	float f10;
-	float f14;
-	float f18;
-	float f1c;
-	float f20;
-	float f24;
-	float f28;
-	float f2c;
-	float f30;
+	unsigned int eTransitionState;
+	float vLastDelta_x;
+	float vLastDelta_y;
+	float vLastDelta_z;
+	float vLastRotationDelta_x;
+	float vLastRotationDelta_y;
+	float vLastRotationDelta_z;
+	float vThisDelta_x;
+	float vThisDelta_y;
+	float vThisDelta_z;
+	float vThisRotationDelta_x;
+	float vThisRotationDelta_y;
+	float vThisRotationDelta_z;
 };
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-Object* MovementHandlerAgentAnimationDriven_StateData_ctor(Object* apThis)
+StateData* MovementHandlerAgentAnimationDriven_StateData_ctor(StateData* apThis)
 {
-	apThis->u0 = 0;
-	apThis->f4 = NiPoint3_ZERO;
-	apThis->f8 = NiPoint3_ZERO_y;
-	apThis->fc = NiPoint3_ZERO_z;
-	apThis->f10 = NiPoint3_ZERO;
-	apThis->f14 = NiPoint3_ZERO_y;
-	apThis->f18 = NiPoint3_ZERO_z;
-	apThis->f1c = NiPoint3_ZERO;
-	apThis->f20 = NiPoint3_ZERO_y;
-	apThis->f24 = NiPoint3_ZERO_z;
-	apThis->f28 = NiPoint3_ZERO;
+	apThis->eTransitionState = 0;
+	apThis->vLastDelta_x = NiPoint3_ZERO;
+	apThis->vLastDelta_y = NiPoint3_ZERO_y;
+	apThis->vLastDelta_z = NiPoint3_ZERO_z;
+	apThis->vLastRotationDelta_x = NiPoint3_ZERO;
+	apThis->vLastRotationDelta_y = NiPoint3_ZERO_y;
+	apThis->vLastRotationDelta_z = NiPoint3_ZERO_z;
+	apThis->vThisDelta_x = NiPoint3_ZERO;
+	apThis->vThisDelta_y = NiPoint3_ZERO_y;
+	apThis->vThisDelta_z = NiPoint3_ZERO_z;
+	apThis->vThisRotationDelta_x = NiPoint3_ZERO;
 	float v0 = NiPoint3_ZERO_y;
-	apThis->f2c = v0;
-	apThis->f30 = NiPoint3_ZERO_z;
+	apThis->vThisRotationDelta_y = v0;
+	apThis->vThisRotationDelta_z = NiPoint3_ZERO_z;
 	return apThis;
 }
 }   // namespace ns_MovementHandlerAgentAnimationDriven_StateData_ctor
@@ -1510,17 +1510,17 @@ extern float NiPoint3_ZERO_z;
 
 void MovementUtils_ComputeDirectionFromEulerAngles();
 
-struct Scaler {
+struct MovementVector {
     char unk00[0x10];
-    float scale;
+    float fSpeed;
 };
 
-void MovementVector_MakeVector(Scaler* scaler, Vector3* vector)
+void MovementVector_MakeVector(MovementVector* scaler, Vector3* vector)
 {
-    if (!(0.0f >= scaler->scale))
+    if (!(0.0f >= scaler->fSpeed))
     {
         MovementUtils_ComputeDirectionFromEulerAngles();
-        float s = scaler->scale;
+        float s = scaler->fSpeed;
         vector->x *= s;
         vector->y *= s;
         vector->z *= s;
@@ -1645,11 +1645,11 @@ struct VTable {
     void (*func08)(void* self, void* out);
 };
 
-struct Object {
+struct BSPathingStreamRead {
     VTable* vtable;
 };
 
-extern "C" bool BSPathingStream_Trait_NiPoint3_Read(Object* self, uint8_t* out)
+extern "C" bool BSPathingStream_Trait_NiPoint3_Read(BSPathingStreamRead* self, uint8_t* out)
 {
     self->vtable->func08(self, out);
     self->vtable->func08(self, out + 4);

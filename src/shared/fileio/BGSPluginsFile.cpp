@@ -351,15 +351,15 @@ Setting::Setting(void* a2, void* a3)
 
 // @f4 0x140046a20
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile {
-struct SharedString
+struct BSFixedString
 {
-    const void* entry;
-    SharedString* BSFixedString_ctor_2(const SharedString& source);
+    const void* pData;
+    BSFixedString* BSFixedString_ctor_2(const BSFixedString& source);
 };
 
 struct StringArrayStorage
 {
-    SharedString* entries;
+    BSFixedString* entries;
     uint32_t capacity;
 };
 
@@ -381,15 +381,15 @@ extern const AllocatorOperations BSTArrayBase_IAllocatorFunctor_vftable;
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* size, ArrayAllocator* allocator,
                       uint32_t capacity, uint32_t elementSize);
 
-uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(StringArray* array, const SharedString& value)
+uint32_t BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(StringArray* array, const BSFixedString& value)
 {
     ArrayAllocator allocator = { &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, array };
-    const uint32_t index = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, sizeof(SharedString));
+    const uint32_t index = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, sizeof(BSFixedString));
     allocator.operations = &BSTArrayBase_IAllocatorFunctor_vftable;
 
     if (index != uint32_t(-1))
     {
-        SharedString* slot = array->entries + index;
+        BSFixedString* slot = array->entries + index;
         if (slot)
             slot->BSFixedString_ctor_2(value);
     }
@@ -490,9 +490,9 @@ int BSString::Format(char* fmt, va_list args) {
 namespace ns_BSSystemFile_Write {
 extern "C" uint32_t BSSystemFile_DoWrite();
 
-struct S { uint32_t v; };
+struct BSSystemFile { uint32_t v; };
 
-void BSSystemFile_Write(S* self)
+void BSSystemFile_Write(BSSystemFile* self)
 {
     uint32_t r = BSSystemFile_DoWrite();
     self->v &= 0x80000000;

@@ -590,7 +590,7 @@ public:
     volatile long m_uiRefCount;
 };
 
-struct CriticalSectionBuf {
+struct BSCriticalSection {
     uint64_t f0, f1, f2, f3, f4;
 };
 
@@ -611,7 +611,7 @@ public:
     ArchiveRefCount refCount;
     uint64_t unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8;
     uint64_t unk200, unk208;
-    CriticalSectionBuf criticalSection;
+    BSCriticalSection criticalSection;
 };
 
 enum ARCHIVE_TYPE_INDEX { ARCHIVE_TYPE_INDEX_0 = 0 };
@@ -905,9 +905,9 @@ const char* Archive::DoesFileCollide(BSHash& arDirectoryHash, BSHash& arFileName
 // @f4 0x141b5d3d0
 namespace ns_Archive_FindNewerAndInvalidate {
 struct Hash{unsigned __int64 value;int Compare(unsigned __int64 b)const{if(value<b)return -1;if(value>b)return 1;return 0;}};struct List{Hash** data;void* p8;unsigned count;bool Has(const unsigned __int64& h)const{for(unsigned i=0;i<count;++i)if(data[i]->Compare(h)==0)return true;return false;}};extern List* ArchiveManager_pInvalidateDirectoryHashes;extern List* ArchiveManager_pInvalidateFileNameHashes;extern char str_Data[],str_empty_3[],str_empty[];extern unsigned char ArchiveManager_sMasterFilePath;
-struct Sub{unsigned __int64 hash;unsigned f8,flags;void Clear(){flags&=0x80000000u;}};struct Entry{unsigned __int64 hash;unsigned count;Sub* subs;};struct Object{
+struct Sub{unsigned __int64 hash;unsigned f8,flags;void Clear(){flags&=0x80000000u;}};struct Entry{unsigned __int64 hash;unsigned count;Sub* subs;};struct Archive{
 void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;void* p138;void* p140;void* p148;void* p150;void* p158;void* p160;void* p168;void* p170;void* p178;void* p180;void* p188;void* p190;void* p198;void* p1a0;void* p1a8;void* p1b0;void* p1b8;void* p1c0;unsigned f1c8,flags,count,f1d4;void* p1d8;void* p1e0;Entry* entries;bool Flag1()const{return(flags&1)!=0;}bool Flag2()const{return(flags>>1)&1;}const char* Archive_GetDirectoryString(size_t);const char* Archive_GetFileString(size_t,size_t);void Archive_PlatformGetLastWriteTime(unsigned __int64*);unsigned Archive_InvalidateOlderFilesByPath(void*,const char*,unsigned __int64*);size_t Archive_FindNewerAndInvalidate();};
-size_t Object::Archive_FindNewerAndInvalidate(){size_t result=0;if(Flag1()&&Flag2()){for(size_t i=0;i<count;++i){Entry* e=entries+i;if(ArchiveManager_pInvalidateDirectoryHashes&&ArchiveManager_pInvalidateDirectoryHashes->Has(e->hash)){for(unsigned k=0;k<e->count;++k)e->subs[k].Clear();result+=e->count;continue;}char path[260];strcpy_s(path,260,str_Data);strcat_s(path,260,Archive_GetDirectoryString(i));if(_access(path,0)!=-1){for(unsigned j=0;j<e->count;++j){Sub* sub=e->subs+j;if(ArchiveManager_pInvalidateFileNameHashes&&ArchiveManager_pInvalidateFileNameHashes->Has(sub->hash)){sub->Clear();++result;continue;}char full[260];strcpy_s(full,260,path);strcat_s(full,260,str_empty_3);strcat_s(full,260,Archive_GetFileString(i,j));if(_access(full,0)!=-1){sub->Clear();++result;}}}}}else{unsigned __int64 hash;Archive_PlatformGetLastWriteTime(&hash);result=Archive_InvalidateOlderFilesByPath(&ArchiveManager_sMasterFilePath,str_empty,&hash);}return result;}
+size_t Archive::Archive_FindNewerAndInvalidate(){size_t result=0;if(Flag1()&&Flag2()){for(size_t i=0;i<count;++i){Entry* e=entries+i;if(ArchiveManager_pInvalidateDirectoryHashes&&ArchiveManager_pInvalidateDirectoryHashes->Has(e->hash)){for(unsigned k=0;k<e->count;++k)e->subs[k].Clear();result+=e->count;continue;}char path[260];strcpy_s(path,260,str_Data);strcat_s(path,260,Archive_GetDirectoryString(i));if(_access(path,0)!=-1){for(unsigned j=0;j<e->count;++j){Sub* sub=e->subs+j;if(ArchiveManager_pInvalidateFileNameHashes&&ArchiveManager_pInvalidateFileNameHashes->Has(sub->hash)){sub->Clear();++result;continue;}char full[260];strcpy_s(full,260,path);strcat_s(full,260,str_empty_3);strcat_s(full,260,Archive_GetFileString(i,j));if(_access(full,0)!=-1){sub->Clear();++result;}}}}}else{unsigned __int64 hash;Archive_PlatformGetLastWriteTime(&hash);result=Archive_InvalidateOlderFilesByPath(&ArchiveManager_sMasterFilePath,str_empty,&hash);}return result;}
 }   // namespace ns_Archive_FindNewerAndInvalidate
 
 // @f4 0x141b5d680
@@ -943,8 +943,8 @@ unsigned char Archive_FindFile(unsigned __int64 auiArg0, unsigned __int64 auiArg
 // @f4 0x141b5d700
 namespace ns_Archive_FindDirectory {
 // Reference: saved FO3 archive hash lookup source (read-only), target64-bit indices.
-struct Key {unsigned __int64 value;int Compare(Key* rhs){if(value<rhs->value)return -1;else if(value>rhs->value)return 1;return 0;}};
-struct Entry {Key key;unsigned count;void* files;};extern bool ArchiveManager_bCheckRuntimeCollisions;
+struct BSHash {unsigned __int64 value;int Compare(BSHash* rhs){if(value<rhs->value)return -1;else if(value>rhs->value)return 1;return 0;}};
+struct Entry {BSHash key;unsigned count;void* files;};extern bool ArchiveManager_bCheckRuntimeCollisions;
 struct Archive {
 unsigned int field000;
 unsigned int field004;
@@ -1073,9 +1073,9 @@ unsigned int field22c;
 unsigned int field230;
 unsigned int field234;
 unsigned flags238;
- Key* GetHash(size_t i){return &entries[i].key;}const char* Archive_GetDirectoryString(size_t);bool Archive_FindDirectory(Key*,size_t*,const char*);
+ BSHash* GetHash(size_t i){return &entries[i].key;}const char* Archive_GetDirectoryString(size_t);bool Archive_FindDirectory(BSHash*,size_t*,const char*);
 };
-bool Archive::Archive_FindDirectory(Key* key,size_t* out,const char* path){
+bool Archive::Archive_FindDirectory(BSHash* key,size_t* out,const char* path){
  if(flags238&1)return false;
  bool result=false;
  size_t index=cached;
@@ -1090,9 +1090,9 @@ bool Archive::Archive_FindDirectory(Key* key,size_t* out,const char* path){
 // @f4 0x141b5d8a0
 namespace ns_Archive_FindFileInDirectory {
 typedef unsigned __int64 ArchiveIndex;
-struct FileNameHash {
+struct BSHash {
   unsigned __int64 value;
-  int compare(const FileNameHash &other) const {
+  int compare(const BSHash &other) const {
     if (value < other.value)
       return -1;
     if (value > other.value)
@@ -1101,7 +1101,7 @@ struct FileNameHash {
   }
 };
 struct ArchiveFile {
-  FileNameHash name;
+  BSHash name;
   unsigned size, location;
   bool alternate() const { return (location >> 31) != 0; }
   bool available(unsigned char flags, bool includeBoth) const {
@@ -1109,37 +1109,37 @@ struct ArchiveFile {
            (location & 0x7fffffff) != 0;
   }
 };
-struct ArchiveFolder {
-  FileNameHash name;
-  unsigned count;
-  ArchiveFile *files;
+struct BSDirectoryEntry {
+  BSHash name;
+  unsigned uiFiles;
+  ArchiveFile *pFiles;
 };
 extern bool ArchiveManager_bCheckRuntimeCollisions;
-struct ArchiveDirectory {
+struct Archive {
   char streamState[0x1cc];
-  unsigned archiveFlags;
+  unsigned oFlags;
   char folderIndex[0x18];
-  ArchiveFolder *folders;
+  BSDirectoryEntry *pDirectories;
   char lookupState[0x18];
   ArchiveIndex lastFile;
   char directoryState[0x28];
-  unsigned char flags;
+  unsigned char cArchiveFlags;
 
-  bool hasNames() const { return ((archiveFlags >> 1) & 1) != 0; }
+  bool hasNames() const { return ((oFlags >> 1) & 1) != 0; }
   bool Archive_CheckInvalidateFile(const ArchiveFile *, const char *) const;
   const char *Archive_GetFileString(ArchiveIndex, ArchiveIndex) const;
 };
-bool Archive_FindFileInDirectory(ArchiveDirectory *archive, ArchiveIndex folderIndex,
-                   const FileNameHash &name, ArchiveIndex &result,
+bool Archive_FindFileInDirectory(Archive *archive, ArchiveIndex folderIndex,
+                   const BSHash &name, ArchiveIndex &result,
                    const char *path, bool includeBoth) {
-  if (archive->flags & 1)
+  if (archive->cArchiveFlags & 1)
     return false;
   bool found = false;
-  ArchiveFolder &folder = archive->folders[folderIndex];
+  BSDirectoryEntry &folder = archive->pDirectories[folderIndex];
   ArchiveIndex index = archive->lastFile;
-  if (index < folder.count) {
-    const ArchiveFile &file = folder.files[index];
-    if (file.available(archive->flags, includeBoth) &&
+  if (index < folder.uiFiles) {
+    const ArchiveFile &file = folder.pFiles[index];
+    if (file.available(archive->cArchiveFlags, includeBoth) &&
         name.compare(file.name) == 0) {
       if (!archive->Archive_CheckInvalidateFile(&file, path)) {
         result = index;
@@ -1150,15 +1150,15 @@ bool Archive_FindFileInDirectory(ArchiveDirectory *archive, ArchiveIndex folderI
     }
   }
   {
-    ArchiveIndex high = folder.count;
-    if (folder.count) {
+    ArchiveIndex high = folder.uiFiles;
+    if (folder.uiFiles) {
       const ArchiveFile *entry;
       ArchiveIndex low = 0, half;
       int order;
       do {
         half = (high - low) / 2;
         index = low + half;
-        entry = &folder.files[index];
+        entry = &folder.pFiles[index];
         order = name.compare(entry->name);
         if (order < 0)
           high = index;
@@ -1168,7 +1168,7 @@ bool Archive_FindFileInDirectory(ArchiveDirectory *archive, ArchiveIndex folderI
           break;
       } while (half);
       const ArchiveFile &file = *entry;
-      if (!order && file.available(archive->flags, includeBoth) &&
+      if (!order && file.available(archive->cArchiveFlags, includeBoth) &&
           !archive->Archive_CheckInvalidateFile(&file, path)) {
         result = index;
         found = true;
@@ -1421,17 +1421,17 @@ public:
     uint32_t flags;
 };
 
-struct DirectoryEntry {
+struct BSDirectoryEntry {
     uint64_t directoryIndex;
-    uint32_t fileCount;
+    uint32_t uiFiles;
     uint32_t padC;
-    BSFileEntry* files;
+    BSFileEntry* pFiles;
 };
 
 class Archive {
 public:
     char pad0[0x1e8];
-    DirectoryEntry* directories;
+    BSDirectoryEntry* directories;
 
     bool FindFileInDirectory(unsigned __int64 auiDirectoryIndex, BSHash& arFileNameHash, unsigned __int64& aruiFileIndex, char const* apFileName, bool abCheckUncompressed);
     bool InvalidateFile(unsigned __int64 auiDirectoryIndex, BSHash& arFileNameHash, char const*);
@@ -1441,7 +1441,7 @@ bool Archive::InvalidateFile(unsigned __int64 auiDirectoryIndex, BSHash& arFileN
 {
     unsigned __int64 uifileIndex;
     if (FindFileInDirectory(auiDirectoryIndex, arFileNameHash, uifileIndex, 0, false)) {
-        BSFileEntry* file = &directories[auiDirectoryIndex].files[uifileIndex];
+        BSFileEntry* file = &directories[auiDirectoryIndex].pFiles[uifileIndex];
         file->flags &= 0x80000000;
         return true;
     }
@@ -1620,10 +1620,10 @@ extern void operator_delete_array(void *);
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 
-struct ArchiveFolder {
+struct BSDirectoryEntry {
   unsigned __int64 hash;
-  unsigned count;
-  void *files;
+  unsigned uiFiles;
+  void *pFiles;
 };
 struct Archive;
 struct ArchiveMethods {
@@ -1632,8 +1632,8 @@ struct ArchiveMethods {
   void *write;
   void (*seek)(Archive *, size_t, unsigned);
 };
-union ArchiveFlags {
-  unsigned raw;
+union ArchiveFlag {
+  unsigned uiFlag;
   struct {
     unsigned directoryNames : 1;
     unsigned names : 1;
@@ -1645,9 +1645,9 @@ struct Archive {
   ArchiveMethods *methods;
   size_t position;
   char streamState[0x1bc];
-  ArchiveFlags archiveFlags;
+  ArchiveFlag archiveFlags;
   char folderIndex[0x18];
-  ArchiveFolder *folders;
+  BSDirectoryEntry *folders;
   size_t folderNames, fileNames;
   char directoryState[0x38];
   unsigned char flags;
@@ -1661,7 +1661,7 @@ struct Archive {
     while (byte)
       read(byte);
   }
-  bool hasNames() const { return ((archiveFlags.raw >> 1) & 1) != 0; }
+  bool hasNames() const { return ((archiveFlags.uiFlag >> 1) & 1) != 0; }
   bool checkRetain(bool requested, int mode) const {
     if (mode == 1)
       return requested;
@@ -1691,7 +1691,7 @@ char *Archive::GetFileString(size_t folder, size_t file) {
     } else {
       methods->seek(this, fileNames, NiFile_ms_iSeekSet);
       for (unsigned i = 0; i < folder; ++i)
-        for (unsigned j = 0; j < folders[i].count; ++j)
+        for (unsigned j = 0; j < folders[i].uiFiles; ++j)
           skipName();
       for (unsigned j = 0; j < file; ++j)
         skipName();
@@ -1714,11 +1714,11 @@ namespace ns_Archive_GetFileNameForFileEntry {
 class Archive;
 
 // The chunk's mapped representation: the entry count and the byte offset of the record array.
-struct ArchiveChunk {
+struct BSDirectoryEntry {
     uint64_t unk00;
-    uint32_t count;
+    uint32_t uiFiles;
     uint32_t unk0C;
-    uint64_t begin;
+    uint64_t pFiles;
 };
 
 class Archive {
@@ -1728,7 +1728,7 @@ public:
     uint8_t unk000[0x1D0];
     uint32_t chunkCount;      // +0x1D0
     uint8_t unk1D4[0x14];
-    ArchiveChunk* chunks;     // +0x1E8
+    BSDirectoryEntry* chunks;     // +0x1E8
 };
 
 char* Archive_GetFileNameForFileEntry(Archive* __restrict archive, uint64_t entry)
@@ -1737,16 +1737,16 @@ char* Archive_GetFileNameForFileEntry(Archive* __restrict archive, uint64_t entr
     uint64_t index;
     index = 0xFFFFFFFF;
     for (uint64_t i = 0; i < count; ++i) {
-        ArchiveChunk& chunk = archive->chunks[i];
-        uint64_t b = chunk.begin;
-        if (entry >= b && entry < b + (uint64_t)chunk.count * 16) {
+        BSDirectoryEntry& chunk = archive->chunks[i];
+        uint64_t b = chunk.pFiles;
+        if (entry >= b && entry < b + (uint64_t)chunk.uiFiles * 16) {
             index = i;
             break;
         }
     }
     if (index != 0xFFFFFFFF) {
-        ArchiveChunk& chunk = archive->chunks[index];
-        return archive->GetFileString(index, (uint32_t)((entry - chunk.begin) >> 4));
+        BSDirectoryEntry& chunk = archive->chunks[index];
+        return archive->GetFileString(index, (uint32_t)((entry - chunk.pFiles) >> 4));
     }
     return 0;
 }
@@ -1756,32 +1756,32 @@ char* Archive_GetFileNameForFileEntry(Archive* __restrict archive, uint64_t entr
 namespace ns_Archive_CheckInvalidateFile {
 // src: F03 archive loose-file reference; target imports and entry bits.
 extern bool ArchiveManager_bInvalidateOlderFiles;
-struct Archive_CheckInvalidateFile_entry
+struct BSFileEntry
 {
     unsigned int uiHashLow;
-    unsigned int uiHashHigh;
-    unsigned int uiSizeFlags;
-    unsigned int uiElapsedMilliseconds;
+    unsigned int iCRC;
+    unsigned int iSize;
+    unsigned int iOffset;
 
     bool IsChecked() const
     {
-        return (uiSizeFlags & 0x80000000) ? true : false;
+        return (iSize & 0x80000000) ? true : false;
     }
     void SetChecked(bool b)
     {
-        b ? (uiSizeFlags |= 0x80000000) : (uiSizeFlags &= ~0x80000000);
+        b ? (iSize |= 0x80000000) : (iSize &= ~0x80000000);
     }
     void SetOffset(unsigned int o)
     {
-        uiElapsedMilliseconds = (o & 0x7fffffff) | (uiElapsedMilliseconds & 0x80000000);
+        iOffset = (o & 0x7fffffff) | (iOffset & 0x80000000);
     }
 };
-struct Archive_CheckInvalidateFile_shell
+struct Archive
 {
-    bool Archive_CheckInvalidateFile(Archive_CheckInvalidateFile_entry* entry, const char* name);
+    bool Archive_CheckInvalidateFile(BSFileEntry* entry, const char* name);
 };
 
-bool Archive_CheckInvalidateFile_shell::Archive_CheckInvalidateFile(Archive_CheckInvalidateFile_entry* entry, const char* name)
+bool Archive::Archive_CheckInvalidateFile(BSFileEntry* entry, const char* name)
 {
     char path[0x104];
     if (ArchiveManager_bInvalidateOlderFiles && !entry->IsChecked())
@@ -1876,22 +1876,22 @@ struct Archive{void* field000;void* field008;void* field010;void* field018;void*
 
 // @f4 0x141b5e8c0
 namespace ns_ArchiveFile_dtor {
-struct Object;
-struct Object2;
+struct ArchiveFile;
+struct Archive;
 struct Object3;
 
-struct Object
+struct ArchiveFile
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    void* m30; // +0x30
+    void* m_pBuffer; // +0x30
     uint8_t pad38[0x14];
-    unsigned char m4c; // +0x4c
+    unsigned char m_bGood; // +0x4c
     uint8_t pad4d[0x163];
-    Object2* m1b0; // +0x1b0
+    Archive* spArchive; // +0x1b0
 };
 
-struct Object2
+struct Archive
 {
     uint8_t pad0[0x1b0];
     unsigned char m1b0; // +0x1b0
@@ -1910,11 +1910,11 @@ extern unsigned char ArchiveFile_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void BSFile_dtor(Object*);
+void BSFile_dtor(ArchiveFile*);
 
-void ArchiveFile_dtor(Object* apArg1)
+void ArchiveFile_dtor(ArchiveFile* apArg1)
 {
-    void* value = apArg1->m30;
+    void* value = apArg1->m_pBuffer;
     apArg1->m0 = ArchiveFile_vftable;
     if (value != 0)
     {
@@ -1924,9 +1924,9 @@ void ArchiveFile_dtor(Object* apArg1)
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
     }
-    Object2* value4 = apArg1->m1b0;
-    apArg1->m30 = 0;
-    apArg1->m4c = 0;
+    Archive* value4 = apArg1->spArchive;
+    apArg1->m_pBuffer = 0;
+    apArg1->m_bGood = 0;
     if (value4 != 0)
     {
         Object3* sub = (Object3*)&value4->m1b0;
@@ -1944,30 +1944,30 @@ void ArchiveFile_dtor(Object* apArg1)
 namespace ns_ArchiveFile_Open {
 extern "C" void* operator_new_array(void* self);
 
-struct ArchiveFile_Open_Struct {
+struct ArchiveFile {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_uiAbsoluteCurrentPos;
+    void* m_uiBufferAllocSize;
+    uint64_t m_uiBufferReadSize;
+    uint64_t m_uiPos;
+    uint64_t m_uiCurrentFilePos;
+    uint64_t m_pBuffer;
     uint64_t unk38;
-    uint64_t unk40;
-    uint32_t unk48;
-    uint8_t unk4c;
+    uint64_t m_kSystemFile_hFile;
+    uint32_t m_eMode;
+    uint8_t m_bGood;
 };
 
-extern "C" uint8_t ArchiveFile_Open(ArchiveFile_Open_Struct* self)
+extern "C" uint8_t ArchiveFile_Open(ArchiveFile* self)
 {
-    if (self->unk30 == 0) {
-        self->unk20 = 0;
-        self->unk18 = 0;
-        self->unk30 = 0;
-        if (self->unk10 != nullptr) {
-            self->unk30 = (uint64_t)operator_new_array(self->unk10);
+    if (self->m_pBuffer == 0) {
+        self->m_uiPos = 0;
+        self->m_uiBufferReadSize = 0;
+        self->m_pBuffer = 0;
+        if (self->m_uiBufferAllocSize != nullptr) {
+            self->m_pBuffer = (uint64_t)operator_new_array(self->m_uiBufferAllocSize);
         }
-        self->unk4c = 1;
+        self->m_bGood = 1;
     }
     return 1;
 }
@@ -1975,7 +1975,7 @@ extern "C" uint8_t ArchiveFile_Open(ArchiveFile_Open_Struct* self)
 
 // @f4 0x141b5e9b0
 namespace ns_ArchiveFile_Seek {
-class Stream {
+class ArchiveFile {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -1988,7 +1988,7 @@ public:
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1. Name unknown.
-void* ArchiveFile_Seek(Stream* stream, void* value)
+void* ArchiveFile_Seek(ArchiveFile* stream, void* value)
 {
     return stream->Slot07(value, 1);
 }
@@ -2092,22 +2092,22 @@ void Seek(ArchiveFile* file, int64_t offset, uint32_t mode)
 
 // @f4 0x141b5ea60
 namespace ns_ArchiveFile_GetSize {
-struct Obj {
+struct ArchiveFile {
     char m_pad_0x0[0x188];
-    void* m_value;
+    void* uiFileSize;
 };
 
-void* ArchiveFile_GetSize(Obj* self) { return self->m_value; }
+void* ArchiveFile_GetSize(ArchiveFile* self) { return self->uiFileSize; }
 }   // namespace ns_ArchiveFile_GetSize
 
 // @f4 0x141b5ea70
 namespace ns_ArchiveFile_Exist {
-struct Obj {
+struct ArchiveFile {
     char m_pad_0x0[0x1b0];
-    void* m_value;
+    void* spArchive;
 };
 
-bool ArchiveFile_Exist(Obj* self) { return self->m_value != 0; }
+bool ArchiveFile_Exist(ArchiveFile* self) { return self->spArchive != 0; }
 }   // namespace ns_ArchiveFile_Exist
 
 // @f4 0x141b5ea90
@@ -2536,14 +2536,14 @@ int ArchiveFile_DoWrite(const ArchiveFile*)
 
 // @f4 0x141b5f050
 namespace ns_CompressedArchiveFile_dtor {
-struct Object;
+struct CompressedArchiveFile;
 
-struct Object
+struct CompressedArchiveFile
 {
 	void** pVtable;
 	char pad08[0x1b8];
-	unsigned __int64 u1c0;
-	unsigned __int64 u1c8;
+	unsigned __int64 pZStream;
+	unsigned __int64 pUncompressedBuffer;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -2551,11 +2551,11 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* CompressedArchiveFile_vftable[];
 void inflateEnd_2(unsigned __int64);
 void MemoryManager_UpdateInitState(void*, void*);
-void ArchiveFile_dtor(Object*);
+void ArchiveFile_dtor(CompressedArchiveFile*);
 
-void CompressedArchiveFile_dtor(Object* apThis)
+void CompressedArchiveFile_dtor(CompressedArchiveFile* apThis)
 {
-	unsigned __int64 u1c02 = apThis->u1c0;
+	unsigned __int64 u1c02 = apThis->pZStream;
 	apThis->pVtable = CompressedArchiveFile_vftable;
 	if (u1c02)
 	{
@@ -2566,7 +2566,7 @@ void CompressedArchiveFile_dtor(Object* apThis)
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u1c02, false);
 	}
-	unsigned __int64 u1c82 = apThis->u1c8;
+	unsigned __int64 u1c82 = apThis->pUncompressedBuffer;
 	if (u1c82)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -2583,30 +2583,30 @@ void CompressedArchiveFile_dtor(Object* apThis)
 namespace ns_CompressedArchiveFile_Open {
 extern "C" void* operator_new_array(void* self);
 
-struct ArchiveFile_Open_Struct {
+struct CompressedArchiveFile {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_uiAbsoluteCurrentPos;
+    void* m_uiBufferAllocSize;
+    uint64_t m_uiBufferReadSize;
+    uint64_t m_uiPos;
+    uint64_t m_uiCurrentFilePos;
+    uint64_t m_pBuffer;
     uint64_t unk38;
-    uint64_t unk40;
-    uint32_t unk48;
-    uint8_t unk4c;
+    uint64_t m_kSystemFile_hFile;
+    uint32_t m_eMode;
+    uint8_t m_bGood;
 };
 
-extern "C" uint8_t CompressedArchiveFile_Open(ArchiveFile_Open_Struct* self)
+extern "C" uint8_t CompressedArchiveFile_Open(CompressedArchiveFile* self)
 {
-    if (self->unk30 == 0) {
-        self->unk20 = 0;
-        self->unk18 = 0;
-        self->unk30 = 0;
-        if (self->unk10 != nullptr) {
-            self->unk30 = (uint64_t)operator_new_array(self->unk10);
+    if (self->m_pBuffer == 0) {
+        self->m_uiPos = 0;
+        self->m_uiBufferReadSize = 0;
+        self->m_pBuffer = 0;
+        if (self->m_uiBufferAllocSize != nullptr) {
+            self->m_pBuffer = (uint64_t)operator_new_array(self->m_uiBufferAllocSize);
         }
-        self->unk4c = 1;
+        self->m_bGood = 1;
     }
     return 1;
 }
@@ -2614,7 +2614,7 @@ extern "C" uint8_t CompressedArchiveFile_Open(ArchiveFile_Open_Struct* self)
 
 // @f4 0x141b5f150
 namespace ns_CompressedArchiveFile_Seek {
-class Stream {
+class CompressedArchiveFile {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2627,7 +2627,7 @@ public:
 };
 
 // src: reasoned; vtable slot 7 with the value and a count of 1 (a second stream type). Name unknown.
-void* CompressedArchiveFile_Seek(Stream* stream, void* value)
+void* CompressedArchiveFile_Seek(CompressedArchiveFile* stream, void* value)
 {
     return stream->Slot07(value, 1);
 }
@@ -2658,32 +2658,32 @@ void CompressedArchiveFile::Seek(uint64_t size) {
 
 // @f4 0x141b5f1a0
 namespace ns_CompressedArchiveFile_GetSize {
-struct Obj {
+struct CompressedArchiveFile {
     char m_pad_0x0[0x1d0];
-    void* m_value;
+    void* uiUncompressedFileSize;
 };
 
-void* CompressedArchiveFile_GetSize(Obj* self) { return self->m_value; }
+void* CompressedArchiveFile_GetSize(CompressedArchiveFile* self) { return self->uiUncompressedFileSize; }
 }   // namespace ns_CompressedArchiveFile_GetSize
 
 // @f4 0x141b5f1b0
 namespace ns_CompressedArchiveFile_GetFileSize {
-struct Obj {
+struct CompressedArchiveFile {
     char m_pad_0x0[0x1d0];
-    void* m_value;
+    void* uiUncompressedFileSize;
 };
 
-void* CompressedArchiveFile_GetFileSize(Obj* self) { return self->m_value; }
+void* CompressedArchiveFile_GetFileSize(CompressedArchiveFile* self) { return self->uiUncompressedFileSize; }
 }   // namespace ns_CompressedArchiveFile_GetFileSize
 
 // @f4 0x141b5f1c0
 namespace ns_CompressedArchiveFile_Exist {
-struct Obj {
+struct CompressedArchiveFile {
     char m_pad_0x0[0x1b0];
-    void* m_value;
+    void* spArchive;
 };
 
-bool CompressedArchiveFile_Exist(Obj* self) { return self->m_value != 0; }
+bool CompressedArchiveFile_Exist(CompressedArchiveFile* self) { return self->spArchive != 0; }
 }   // namespace ns_CompressedArchiveFile_Exist
 
 // @f4 0x141b5f1e0
@@ -3005,7 +3005,7 @@ void QuickSortHashArray(BSHash** apHashArray, int aiLeft, int aiRight)
 
 // @f4 0x141b5f790
 namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive {
-struct Object
+struct Archive
 {
     char pad[0x1b8];
     volatile long refCount;     // 0x1b8
@@ -3013,22 +3013,22 @@ struct Object
 
 struct Elem
 {
-    Elem(Object* o) : object(o)
+    Elem(Archive* o) : object(o)
     {
         if (object)
             _InterlockedIncrement(&object->refCount);
     }
-    Object* object;
+    Archive* object;
 };
 class Array : public BSTArrayHeapAllocator
 {
 public:
-    uint32_t BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive(Object* value);
+    uint32_t BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive(Archive* value);
 
     BSTArrayBase base;
 };
 
-uint32_t Array::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive(Object* value)
+uint32_t Array::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Add_Archive(Archive* value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = base.AddUninitialized(functor, capacity, sizeof(Elem));
@@ -3142,17 +3142,17 @@ void* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x141b5fad0
 namespace ns_BSArchive_ctor {
-struct Object
+struct BSArchive
 {
 	char pad00[0x28];
-	unsigned __int64 u28;
+	unsigned __int64 pDirectories;
 };
-void BSArchiveHeader_ctor(Object* apThis);
+void BSArchiveHeader_ctor(BSArchive* apThis);
 
-Object* BSArchive_ctor(Object* apThis)
+BSArchive* BSArchive_ctor(BSArchive* apThis)
 {
 	BSArchiveHeader_ctor(apThis);
-	apThis->u28 = 0;
+	apThis->pDirectories = 0;
 	return apThis;
 }
 }   // namespace ns_BSArchive_ctor
@@ -3404,15 +3404,15 @@ void* BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_scalar_deleting_dtor(void
 // @f4 0x141b5fe50
 namespace ns_NiPointer_Archive_scalar_deleting_dtor {
 struct Object;
-struct Object2;
+struct Archive;
 struct Object3;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    Archive* m0; // +0x0
 };
 
-struct Object2
+struct Archive
 {
     uint8_t pad0[0x1b0];
     unsigned char m1b0; // +0x1b0
@@ -3805,7 +3805,7 @@ const void* BGSProcedureRangeExecState::ArchiveManager_QMasterFilePath() const
 
 // @f4 0x141b60690
 namespace ns_BSArchive_QRetainDirectoryNames {
-struct Object
+struct BSArchive
 {
     uint32_t BSArchive_QRetainDirectoryNames() const;
 
@@ -3815,7 +3815,7 @@ struct Object
 };
 
 // Returns flag bit 3.
-uint32_t Object::BSArchive_QRetainDirectoryNames() const
+uint32_t BSArchive::BSArchive_QRetainDirectoryNames() const
 {
     return flag;
 }
@@ -3843,7 +3843,7 @@ int ArchiveManager_QRetainDirectoryStringTable(void)
 
 // @f4 0x141b606d0
 namespace ns_BSArchive_QRetainFileNameOffsets {
-struct Object
+struct BSArchive
 {
     uint32_t BSArchive_QRetainFileNameOffsets() const;
 
@@ -3853,7 +3853,7 @@ struct Object
 };
 
 // Returns flag bit 5.
-uint32_t Object::BSArchive_QRetainFileNameOffsets() const
+uint32_t BSArchive::BSArchive_QRetainFileNameOffsets() const
 {
     return flag;
 }
@@ -3861,7 +3861,7 @@ uint32_t Object::BSArchive_QRetainFileNameOffsets() const
 
 // @f4 0x141b606e0
 namespace ns_BSArchive_QRetainFileNames {
-struct Object
+struct BSArchive
 {
     uint32_t BSArchive_QRetainFileNames() const;
 
@@ -3871,7 +3871,7 @@ struct Object
 };
 
 // Returns flag bit 4.
-uint32_t Object::BSArchive_QRetainFileNames() const
+uint32_t BSArchive::BSArchive_QRetainFileNames() const
 {
     return flag;
 }
@@ -3932,7 +3932,7 @@ int ArchiveManager_QRetainFilenameStringTable(void)
 
 // @f4 0x141b60750
 namespace ns_BSArchive_QRetainStringsDuringStartup {
-struct Object
+struct BSArchive
 {
     uint32_t BSArchive_QRetainStringsDuringStartup() const;
 
@@ -3942,7 +3942,7 @@ struct Object
 };
 
 // Returns flag bit 7.
-uint32_t Object::BSArchive_QRetainStringsDuringStartup() const
+uint32_t BSArchive::BSArchive_QRetainStringsDuringStartup() const
 {
     return flag;
 }
@@ -3958,13 +3958,13 @@ public:
     volatile long refCount;  // 08
 };
 
-struct Object {
+struct Archive {
     char unk000[0x1b0];
     Part part;  // 1b0
 };
 
 // src: reasoned; drops a reference from the object part and releases it at zero. Name unknown.
-void NiPointer_Archive_Release(void* unused, Object* object)
+void NiPointer_Archive_Release(void* unused, Archive* object)
 {
     if (object) {
         Part* part = &object->part;
@@ -4034,31 +4034,31 @@ void ObjectArray::BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Remove(uint32
 
 // @f4 0x141b60a00
 namespace ns_BSHash_WildCardCompare {
-struct SortKey
+struct BSHash
 {
-    uint8_t b0;
-    uint8_t b1;
-    uint8_t group;           // byte 2
-    uint8_t b3;              // type in low 7 bits
-    uint32_t order;          // +4
+    uint8_t cLast;
+    uint8_t cLast2;
+    uint8_t cLength;           // byte 2
+    uint8_t cFirst;              // type in low 7 bits
+    uint32_t iCRC;          // +4
 
     uint8_t Priority() const
     {
-        uint8_t key = ((b3 >> 5) & 4) + ((b0 >> 6) & 2) + (b1 >> 7);
+        uint8_t key = ((cFirst >> 5) & 4) + ((cLast >> 6) & 2) + (cLast2 >> 7);
         return key;
     }
-    int BSHash_WildCardCompare(const SortKey* other) const;
+    int BSHash_WildCardCompare(const BSHash* other) const;
 };
 
-int SortKey::BSHash_WildCardCompare(const SortKey* other) const
+int BSHash::BSHash_WildCardCompare(const BSHash* other) const
 {
-    if ((b3 & 0x7f) == 0x2a)
+    if ((cFirst & 0x7f) == 0x2a)
         return Priority() != other->Priority();
-    if (order < other->order)
+    if (iCRC < other->iCRC)
         return -1;
-    if (order > other->order)
+    if (iCRC > other->iCRC)
         return 1;
-    if (group != other->group)
+    if (cLength != other->cLength)
         return 1;
     return Priority() != other->Priority();
 }

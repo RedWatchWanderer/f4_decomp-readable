@@ -176,9 +176,9 @@ template void hkArrayUtil::destruct<hkbCharacterStringData::FileNameMeshNamePair
 
 // @f4 0x1419b4920
 namespace ns_hkbCharacterStringData_FileNameMeshNamePair_dtor {
-struct Object;
+struct FileNameMeshNamePair;
 
-struct Object
+struct FileNameMeshNamePair
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -186,7 +186,7 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void hkbCharacterStringData_FileNameMeshNamePair_dtor(Object* apArg1)
+void hkbCharacterStringData_FileNameMeshNamePair_dtor(FileNameMeshNamePair* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m8);
     hkStringPtr_dtor(apArg1);

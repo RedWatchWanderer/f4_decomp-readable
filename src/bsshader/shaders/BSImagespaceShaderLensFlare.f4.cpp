@@ -334,75 +334,75 @@ void BSImagespaceShaderLensFlare::InitLensFlare()
 
 // @f4 0x142819b10
 namespace ns_BSImagespaceShaderLensFlare_SetupLensFlareSprite {
-struct FlareTexture {
-  virtual ~FlareTexture();
+struct NiTexture {
+  virtual ~NiTexture();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
 };
 struct TextureRef {
-  FlareTexture *texture;
+  NiTexture *texture;
   TextureRef(const TextureRef &other) : texture(other.texture) {
     if (texture)
-      _InterlockedIncrement(&texture->references);
+      _InterlockedIncrement(&texture->m_uiRefCount);
   }
   ~TextureRef() {
-    FlareTexture *held = texture;
+    NiTexture *held = texture;
     if (held) {
-      long count = _InterlockedDecrement(&held->references);
+      long count = _InterlockedDecrement(&held->m_uiRefCount);
       if (!count)
         held->DeleteThis();
     }
   }
 };
-struct FlareSprite {
+struct BSLensFlareSpriteData {
   float red, green, blue, width, height, position, falloff, brightness;
-  unsigned flags;
+  unsigned uiFlags;
 };
-struct ShaderTextureSlot {
-  FlareTexture *texture;
+struct ImageSpaceTexture {
+  NiTexture *texture;
 };
 struct ShaderInputs {
   char bindings[0x240 - 0x118];
 };
-struct ShaderConstants {
+struct ImageSpaceShaderParam {
   char values[0x30];
 };
 struct FlareDepth {
   float parameters[7], bias;
 };
-struct LensFlareShader {
+struct BSImagespaceShaderLensFlare {
   char shader[0x118];
   ShaderInputs inputs;
-  ShaderConstants constants;
-  FlareDepth *depth;
+  ImageSpaceShaderParam Param;
+  FlareDepth *Param_pfVertexConstantGroup;
   char state[0x2f8 - 0x278];
-  ShaderTextureSlot slot;
+  ImageSpaceTexture LensFlareSampler;
   char flareState[0x348 - 0x300];
   float rotation, visibility;
 };
 struct FlareVector {
   float x, y, z, w;
 };
-extern void ImageSpaceTexture_SetTexture(ShaderTextureSlot *, FlareTexture *);
-extern void ImageSpaceEffect_SetTexture(ShaderInputs *, unsigned, ShaderTextureSlot *,
+extern void ImageSpaceTexture_SetTexture(ImageSpaceTexture *, NiTexture *);
+extern void ImageSpaceEffect_SetTexture(ShaderInputs *, unsigned, ImageSpaceTexture *,
                           unsigned);
-extern void ImageSpaceShaderParam_SetVertexConstant(ShaderConstants *, unsigned, float, float, float,
+extern void ImageSpaceShaderParam_SetVertexConstant(ImageSpaceShaderParam *, unsigned, float, float, float,
                           float);
-extern void ImageSpaceShaderParam_SetPixelConstant_2(ShaderConstants *, unsigned, float, float, float,
+extern void ImageSpaceShaderParam_SetPixelConstant_2(ImageSpaceShaderParam *, unsigned, float, float, float,
                           float);
-extern void ImageSpaceShaderParam_SetPixelConstant(ShaderConstants *, unsigned, const FlareVector &);
+extern void ImageSpaceShaderParam_SetPixelConstant(ImageSpaceShaderParam *, unsigned, const FlareVector &);
 extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight, WriteMode;
 extern float BSImagespaceShaderLensFlare_WeatherColor, BSImagespaceShaderLensFlare_WeatherColor_g, BSImagespaceShaderLensFlare_WeatherColor_b;
 extern float InfluencedColor, InfluencedColor_g, InfluencedColor_b, fAlpha_2;
 extern FlareVector VisScales[4][4];
 
-void BSImagespaceShaderLensFlare_SetupLensFlareSprite(LensFlareShader *shader, const FlareSprite &sprite,
+void BSImagespaceShaderLensFlare_SetupLensFlareSprite(BSImagespaceShaderLensFlare *shader, const BSLensFlareSpriteData &sprite,
                    TextureRef texture, bool tinted, int element,
                    unsigned mode) {
-  ImageSpaceTexture_SetTexture(&shader->slot, texture.texture);
-  ImageSpaceEffect_SetTexture(&shader->inputs, 1, &shader->slot, 2);
-  shader->depth->bias = 1.0f - sprite.position * 2.0f;
-  float angle = sprite.flags & 1 ? shader->rotation : 0.0f;
+  ImageSpaceTexture_SetTexture(&shader->LensFlareSampler, texture.texture);
+  ImageSpaceEffect_SetTexture(&shader->inputs, 1, &shader->LensFlareSampler, 2);
+  shader->Param_pfVertexConstantGroup->bias = 1.0f - sprite.position * 2.0f;
+  float angle = sprite.uiFlags & 1 ? shader->rotation : 0.0f;
   float sine = sinf(angle), cosine = cosf(angle);
   float w = sprite.width, h = sprite.height;
   float inverse = 1.0f / (float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight));
@@ -413,7 +413,7 @@ void BSImagespaceShaderLensFlare_SetupLensFlareSprite(LensFlareShader *shader, c
   transform.w = h * cosine;
   transform.x *= inverse;
   transform.z = -(transform.z * inverse);
-  ImageSpaceShaderParam_SetVertexConstant(&shader->constants, 0, transform.x, transform.y, transform.z,
+  ImageSpaceShaderParam_SetVertexConstant(&shader->Param, 0, transform.x, transform.y, transform.z,
                 transform.w);
   float gain = powf(shader->visibility, powf(255.0f, sprite.falloff) - 1.0f);
   float red, green, blue;
@@ -432,13 +432,13 @@ void BSImagespaceShaderLensFlare_SetupLensFlareSprite(LensFlareShader *shader, c
                    green * InfluencedColor_g;
   float blueOut = sprite.brightness * sprite.blue * gain * fAlpha_2 *
                   blue * InfluencedColor_b;
-  ImageSpaceShaderParam_SetPixelConstant_2(&shader->constants, 0, redOut, greenOut, blueOut,
-                sprite.flags & 2 ? 1.0f : 0.0f);
-  ImageSpaceShaderParam_SetPixelConstant_2(&shader->constants, 1, float(mode), 0, 0, 0);
+  ImageSpaceShaderParam_SetPixelConstant_2(&shader->Param, 0, redOut, greenOut, blueOut,
+                sprite.uiFlags & 2 ? 1.0f : 0.0f);
+  ImageSpaceShaderParam_SetPixelConstant_2(&shader->Param, 1, float(mode), 0, 0, 0);
   int level = element - 1;
   int upper = level < 3 ? level : 3;
   int index = upper < 0 ? 0 : upper;
-  ImageSpaceShaderParam_SetPixelConstant(&shader->constants, 2, VisScales[index][WriteMode]);
+  ImageSpaceShaderParam_SetPixelConstant(&shader->Param, 2, VisScales[index][WriteMode]);
 }
 }   // namespace ns_BSImagespaceShaderLensFlare_SetupLensFlareSprite
 

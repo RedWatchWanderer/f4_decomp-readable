@@ -81,22 +81,22 @@ void BSResource_SkipPrefix(void* object, void* object2)
 
 // @f4 0x141b7ce90
 namespace ns_BSResource_ArchiveRegisteredEvent_ctor {
-struct Node
+struct Stream
 {
     uint8_t unknown000[0xc];
     long refCount;
 };
 
-struct Wrapper
+struct ArchiveRegisteredEvent
 {
-    Node* node;
-    void* value;
+    Stream* spSource;
+    void* pNameText;
 };
 
-Wrapper* BSResource_ArchiveRegisteredEvent_ctor(Wrapper* result, void* value, Node** source)
+ArchiveRegisteredEvent* BSResource_ArchiveRegisteredEvent_ctor(ArchiveRegisteredEvent* result, void* value, Stream** source)
 {
-    result->node = *source;
-    Node* node = *source;
+    result->spSource = *source;
+    Stream* node = *source;
     if (node != NULL)
     {
         long count = node->refCount;
@@ -110,10 +110,10 @@ Wrapper* BSResource_ArchiveRegisteredEvent_ctor(Wrapper* result, void* value, No
             previous = _InterlockedCompareExchange(&node->refCount, newRef, expected);
             count = previous;
         } while (previous != expected);
-        result->value = value;
+        result->pNameText = value;
         return result;
     }
-    result->value = value;
+    result->pNameText = value;
     return result;
 }
 }   // namespace ns_BSResource_ArchiveRegisteredEvent_ctor
@@ -878,23 +878,23 @@ const char* BSResource::SkipPrefix(const char* apNameText, const char* apPrefix,
 
 // @f4 0x141b7dd00
 namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_ProcessName {
-struct Object;
+struct ReplicateFoundFunctor;
 
-struct Object
+struct ReplicateFoundFunctor
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 rID;
+	unsigned __int64 rTargetID;
 	Member18_Object k18;
 };
 
 void BSResource_SDirectory2_Register(void*, unsigned __int64, unsigned __int64, unsigned __int64);
 void BSResource_SDirectory2_ReplicateTo(void*, unsigned __int64);
 
-void BSResource_ReplicateAt_ReplicateFoundFunctor_ProcessName(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void BSResource_ReplicateAt_ReplicateFoundFunctor_ProcessName(ReplicateFoundFunctor* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	BSResource_SDirectory2_Register(&apThis->k18, apThis->u8, auiArg1, auiArg2);
-	BSResource_SDirectory2_ReplicateTo(&apThis->k18, apThis->u10);
+	BSResource_SDirectory2_Register(&apThis->k18, apThis->rID, auiArg1, auiArg2);
+	BSResource_SDirectory2_ReplicateTo(&apThis->k18, apThis->rTargetID);
 }
 }   // namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_ProcessName
 
@@ -1055,23 +1055,23 @@ struct BSResource_RegisterPrefix_Traverser_ctor_Member
 void* BSTSingletonImplicit_BSResource_RemapTable_QInstance();
 
 // Reasoned: an object holding an owner pointer and a value fetched at construction.
-struct BSResource_RegisterPrefix_Traverser_ctor_Object
+struct Traverser
 {
-    BSResource_RegisterPrefix_Traverser_ctor_Object* BSResource_RegisterPrefix_Traverser_ctor(void* owner);
+    Traverser* BSResource_RegisterPrefix_Traverser_ctor(void* owner);
 
     void**               vtable; // 0x00
     BSResource_RegisterPrefix_Traverser_ctor_Member member; // 0x08
-    void*                owner;  // 0x10
-    void*                value;  // 0x18
+    void*                pPrefixSkip;  // 0x10
+    void*                rTable;  // 0x18
 };
 
 // Constructor.
-BSResource_RegisterPrefix_Traverser_ctor_Object* BSResource_RegisterPrefix_Traverser_ctor_Object::BSResource_RegisterPrefix_Traverser_ctor(void* o)
+Traverser* Traverser::BSResource_RegisterPrefix_Traverser_ctor(void* o)
 {
     vtable = BSResource_RegisterPrefix_Traverser_vftable;
     member.BSResource_SDirectory2_GetWriter();
-    owner = o;
-    value = BSTSingletonImplicit_BSResource_RemapTable_QInstance();
+    pPrefixSkip = o;
+    rTable = BSTSingletonImplicit_BSResource_RemapTable_QInstance();
     return this;
 }
 }   // namespace ns_BSResource_RegisterPrefix_Traverser_ctor
@@ -1097,21 +1097,21 @@ extern "C" uint8_t BSResource_RegisterPrefix_Traverser_vftable[];
 extern "C" void*   BSTSingletonImplicit_BSResource_RemapTable_QInstance(void* self);
 
 // src: reasoned name
-struct Self
+struct Traverser
 {
     void*   m_pVtable;   // 0x00
-    void*   m_pField8;   // 0x08
+    void*   SD2Writer;   // 0x08
     uint8_t m_auGap10[8];
-    void*   m_pField18;  // 0x18
+    void*   rTable;  // 0x18
 };
 
 // src: reasoned name — installs the vtable and the two members.
-Self* BSResource_RegisterPrefix_Traverser_ctor_2(Self* self)
+Traverser* BSResource_RegisterPrefix_Traverser_ctor_2(Traverser* self)
 {
     void** slot = &self->m_pVtable;
     *slot = BSResource_RegisterPrefix_Traverser_vftable;
-    self->m_pField8 = NULL;
-    self->m_pField18 = BSTSingletonImplicit_BSResource_RemapTable_QInstance(self);
+    self->SD2Writer = NULL;
+    self->rTable = BSTSingletonImplicit_BSResource_RemapTable_QInstance(self);
     return self;
 }
 }   // namespace ns_BSResource_RegisterPrefix_Traverser_ctor_2
@@ -1124,20 +1124,20 @@ extern "C" void BSResource_SDirectory2_Register(void* self, void* id, void* a, v
 extern "C" void BSTEventSource_BSResource_NameFoundEvent_Notify(void* self, void* a);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSources;
 
-struct Cls {
+struct Traverser {
     uint8_t unk00[8];
     uint8_t unk08[8];
-    void* unk10;
-    void* unk18;
+    void* pPrefixSkip;
+    void* rTable;
 };
 
 struct LocalID {
     uint8_t unk00[0x10];
 };
 
-extern "C" void BSResource_RegisterPrefix_Traverser_ProcessName(Cls* self, void* a, void* b)
+extern "C" void BSResource_RegisterPrefix_Traverser_ProcessName(Traverser* self, void* a, void* b)
 {
-    void* r = BSResource_SkipPrefix_RemapTable(a, self->unk10, self->unk18);
+    void* r = BSResource_SkipPrefix_RemapTable(a, self->pPrefixSkip, self->rTable);
     LocalID id;
     BSResource_ID_ctor_char_BSResourceID(&id, static_cast<const char*>(r));
     BSResource_SDirectory2_Register(self->unk08, &id, a, b);
@@ -2194,7 +2194,7 @@ struct BSResource_LocationTree_Traverse_AsyncStream_Args
 };
 
 // A handler (Handle is virtual 0x20; 0 means handled).
-class BSResource_LocationTree_Traverse_AsyncStream_Handler
+class Location
 {
 public:
     virtual void    Unk00();
@@ -2205,16 +2205,16 @@ public:
 };
 
 // Reasoned: tries the primary handler, then the fallback; 2 means there was no target.
-struct BSResource_LocationTree_Traverse_AsyncStream_Dispatcher
+struct LocationTree
 {
     int32_t BSResource_LocationTree_Traverse_AsyncStream(void* target, const BSResource_LocationTree_Traverse_AsyncStream_Args& args);
 
     uint8_t                unk00[0x10];
-    BSResource_LocationTree_Traverse_AsyncStream_Handler* primary;  // 0x10
-    BSResource_LocationTree_Traverse_AsyncStream_Handler* fallback; // 0x18
+    Location* primary;  // 0x10
+    Location* fallback; // 0x18
 };
 
-int32_t BSResource_LocationTree_Traverse_AsyncStream_Dispatcher::BSResource_LocationTree_Traverse_AsyncStream(void* target, const BSResource_LocationTree_Traverse_AsyncStream_Args& args)
+int32_t LocationTree::BSResource_LocationTree_Traverse_AsyncStream(void* target, const BSResource_LocationTree_Traverse_AsyncStream_Args& args)
 {
     int32_t result = 0;
     if (primary)
@@ -2317,7 +2317,7 @@ uint32_t GlobalPaths::Traverse(const char* apPath, Functor& arFunctor)
 
 // @f4 0x141b7f2a0
 namespace ns_BSResource_LocationTree_Traverse_Stream {
-struct Target
+struct Location
 {
     virtual void Slot00();
     virtual void Slot01();
@@ -2333,17 +2333,17 @@ struct Request
     uint8_t flag;       // 0x18
 };
 
-class Router
+class LocationTree
 {
 public:
     int BSResource_LocationTree_Traverse_Stream(void* item, Request* request);
 
     char pad00[0x10];
-    Target* primary;      // 0x10
-    Target* secondary;    // 0x18
+    Location* primary;      // 0x10
+    Location* secondary;    // 0x18
 };
 
-int Router::BSResource_LocationTree_Traverse_Stream(void* item, Request* request)
+int LocationTree::BSResource_LocationTree_Traverse_Stream(void* item, Request* request)
 {
     int result = 0;
     if (primary)
@@ -2404,7 +2404,7 @@ struct Guard
 };
 
 // The handler the list nodes point at; Invoke is slot 0x40.  src: reasoned name
-struct ListHandler
+struct Location
 {
     virtual void unused00();
     virtual void unused08();
@@ -2418,32 +2418,32 @@ struct ListHandler
 };
 
 // One node of the handler list.  src: reasoned name
-struct ListNode
+struct Entry
 {
-    ListNode* next;       // 0x00
-    ListHandler* handler; // 0x08
+    Entry* pNext;       // 0x00
+    Location* pLocation; // 0x08
 };
 
 // The object that owns the lock and the list head.  src: reasoned name
-struct ListOwner
+struct GlobalLocations
 {
     uint8_t pad000[0x14];  // 0x000
     BSSpinLock lock;       // 0x014
     uint8_t pad01c[0x04];  // 0x01c
-    ListNode* head;        // 0x020
+    Entry* pHead;        // 0x020
 };
 
 // Runs every handler in the list under the lock until one reports failure.
 // src: reasoned name
-int32_t BSResource_GlobalLocations_Traverse_BSResource_DeleteFunctor(ListOwner* self, void* arg)
+int32_t BSResource_GlobalLocations_Traverse_BSResource_DeleteFunctor(GlobalLocations* self, void* arg)
 {
     Guard guard;
     guard.lock = &self->lock;
     BSSpinLock_Lock(guard.lock, 0);
 
     int32_t result = 1;
-    for (ListNode* node = self->head; node != NULL && result != 0; node = node->next)
-        result = node->handler->Invoke(arg);
+    for (Entry* node = self->pHead; node != NULL && result != 0; node = node->pNext)
+        result = node->pLocation->Invoke(arg);
 
     if (guard.lock != NULL)
         Unlock(guard.lock);
@@ -2524,7 +2524,7 @@ namespace BSResource
 
 // @f4 0x141b7f4a0
 namespace ns_BSResource_LocationTree_Traverse_BSResource_DeleteFunctor {
-class Interface
+class Location
 {
 public:
     virtual void unknown000();
@@ -2538,20 +2538,20 @@ public:
     virtual int unknown040(void* target);
 };
 
-struct Object
+struct LocationTree
 {
     uint8_t unknown000[0x10];
-    Interface* first;
-    Interface* second;
+    Location* first;
+    Location* second;
 };
 
-int BSResource_LocationTree_Traverse_BSResource_DeleteFunctor(Object* object, void* target)
+int BSResource_LocationTree_Traverse_BSResource_DeleteFunctor(LocationTree* object, void* target)
 {
-    Interface* first = object->first;
+    Location* first = object->first;
     int result = 0;
     if (!first || (result = first->unknown040(target)) != 0)
     {
-        Interface* second = object->second;
+        Location* second = object->second;
         if (second)
             result = second->unknown040(target);
     }
@@ -2564,7 +2564,7 @@ namespace ns_BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor {
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char*, size_t, const char*);
 extern "C" __declspec(dllimport) int __cdecl strcat_s(char*, size_t, const char*);
 
-struct CallbackObject {
+struct Location {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -2575,38 +2575,38 @@ struct CallbackObject {
     virtual int unk38(const char* path, void* arg3, void* arg4);
 };
 
-struct Source {
+struct GlobalPaths {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     BSFixedString* elements;
     uint64_t unk20;
-    uint32_t count;
+    uint32_t NamesA_iSize;
     uint32_t unk2c;
-    CallbackObject* callback;
+    Location* callback;
 };
 
-struct ExtraArgs {
-    void* arg3;
-    void* arg4;
+struct GetInfoFunctor {
+    void* rResult;
+    void* pTraverser;
 };
 
 extern "C" const char* BSFixedString_QString(BSFixedString* element);
 
-void BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor(Source* source, const char* suffix, ExtraArgs* extra)
+void BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor(GlobalPaths* source, const char* suffix, GetInfoFunctor* extra)
 {
     int result = 1;
-    for (uint32_t index = 0; index < source->count; ++index) {
+    for (uint32_t index = 0; index < source->NamesA_iSize; ++index) {
         if (!result)
             return;
         char path[0x104];
         BSFixedString* arr = source->elements;
         strcpy_s(path, 0x104, BSFixedString_QString(&arr[index]));
         strcat_s(path, 0x104, suffix);
-        result = source->callback->unk38(path, extra->arg3, extra->arg4);
+        result = source->callback->unk38(path, extra->rResult, extra->pTraverser);
     }
     if (result)
-        source->callback->unk38(suffix, extra->arg3, extra->arg4);
+        source->callback->unk38(suffix, extra->rResult, extra->pTraverser);
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_GetInfoFunctor
 
@@ -2658,19 +2658,19 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor(__int64 obj, 
 namespace ns_BSResource_GlobalLocations_Traverse_BSResource_GetInfoLocationFunctor {
 struct VisitRequest;
 
-struct SpinLockState
+struct BSSpinLock
 {
-    uint32_t owningThread;
-    uint32_t lockCount;
+    uint32_t OwningThread;
+    uint32_t uiLockCount;
 };
 
-struct VisitArguments
+struct GetInfoLocationFunctor
 {
-    void* value;
-    void* context;
+    void* rResult;
+    void* rpLocation;
 };
 
-struct RegisteredVisitor
+struct Location
 {
     virtual void Reserved0();
     virtual void Reserved1();
@@ -2681,49 +2681,49 @@ struct RegisteredVisitor
     virtual uint32_t Visit(const VisitRequest* request, void* value, void* context);
 };
 
-struct VisitorNode
+struct Entry
 {
-    VisitorNode* next;
-    RegisteredVisitor* visitor;
+    Entry* pNext;
+    Location* pLocation;
 };
 
-struct VisitorRegistry
+struct GlobalLocations
 {
     void* dispatch;
     void* allocator;
     uint32_t flags;
-    SpinLockState lock;
-    VisitorNode* head;
+    BSSpinLock Lock;
+    Entry* pHead;
 
-    uint32_t BSResource_GlobalLocations_Traverse_BSResource_GetInfoLocationFunctor(const VisitRequest* request, const VisitArguments& arguments);
+    uint32_t BSResource_GlobalLocations_Traverse_BSResource_GetInfoLocationFunctor(const VisitRequest* request, const GetInfoLocationFunctor& arguments);
 };
 
-void BSSpinLock_Lock(SpinLockState* lock, int32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, int32_t spinCount);
 
-inline void ReleaseLock(SpinLockState* lock)
+inline void ReleaseLock(BSSpinLock* lock)
 {
     if (lock)
     {
-        uint32_t count = lock->lockCount;
+        uint32_t count = lock->uiLockCount;
         uint32_t remaining = count - 1;
         if (remaining == 0)
         {
-            lock->owningThread = remaining;
+            lock->OwningThread = remaining;
             _mm_mfence();
-            _InterlockedCompareExchange(reinterpret_cast<long*>(&lock->lockCount), remaining, count);
+            _InterlockedCompareExchange(reinterpret_cast<long*>(&lock->uiLockCount), remaining, count);
         }
         else
         {
-            _InterlockedDecrement(reinterpret_cast<long*>(&lock->lockCount));
+            _InterlockedDecrement(reinterpret_cast<long*>(&lock->uiLockCount));
         }
     }
 }
 
 struct VisitorLockScope
 {
-    SpinLockState* lock;
+    BSSpinLock* lock;
 
-    void Enter(SpinLockState* source)
+    void Enter(BSSpinLock* source)
     {
         lock = source;
         BSSpinLock_Lock(lock, 0);
@@ -2735,17 +2735,17 @@ struct VisitorLockScope
     }
 };
 
-uint32_t VisitorRegistry::BSResource_GlobalLocations_Traverse_BSResource_GetInfoLocationFunctor(const VisitRequest* request, const VisitArguments& arguments)
+uint32_t GlobalLocations::BSResource_GlobalLocations_Traverse_BSResource_GetInfoLocationFunctor(const VisitRequest* request, const GetInfoLocationFunctor& arguments)
 {
     VisitorLockScope scope;
-    scope.Enter(&lock);
-    VisitorNode* node = head;
+    scope.Enter(&Lock);
+    Entry* node = pHead;
     uint32_t result = 1;
-    for (; node; node = node->next)
+    for (; node; node = node->pNext)
     {
         if (!result)
             break;
-        result = node->visitor->Visit(request, arguments.value, arguments.context);
+        result = node->pLocation->Visit(request, arguments.rResult, arguments.rpLocation);
     }
     scope.Leave();
     return result;
@@ -2762,7 +2762,7 @@ struct Str
 	const char* value;
 };
 
-struct Handler
+struct Location
 {
 	virtual void v00();
 	virtual void v08();
@@ -2773,38 +2773,38 @@ struct Handler
 	virtual int Handle(const char* path, int64_t a, int64_t b);
 };
 
-struct Args
+struct GetInfoLocationFunctor
 {
-	int64_t a;
-	int64_t b;
+	int64_t rResult;
+	int64_t rpLocation;
 };
 
-struct Roots
+struct GlobalPaths
 {
 	char pad00[0x18];
 	Str* roots;		// 0x18
 	char pad20[8];
-	uint32_t count;				// 0x28
+	uint32_t NamesA_iSize;				// 0x28
 	char pad2c[4];
-	Handler* handler;	// 0x30
+	Location* handler;	// 0x30
 };
 
 const char* BSFixedString_QString(Str* s);
 
-int BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor(Roots* self, const char* name, Args* args)
+int BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor(GlobalPaths* self, const char* name, GetInfoLocationFunctor* args)
 {
 	int result = 1;
 	uint32_t i = 0;
-	while (i < self->count && result) {
+	while (i < self->NamesA_iSize && result) {
 		char path[0x104];
 		Str* root = self->roots;
 		strcpy_s(path, sizeof(path), BSFixedString_QString(&root[i]));
 		strcat_s(path, sizeof(path), name);
-		result = self->handler->Handle(path, args->a, args->b);
+		result = self->handler->Handle(path, args->rResult, args->rpLocation);
 		++i;
 	}
 	if (result)
-		result = self->handler->Handle(name, args->a, args->b);
+		result = self->handler->Handle(name, args->rResult, args->rpLocation);
 	return result;
 }
 }   // namespace ns_BSResource_GlobalPaths_Traverse_BSResource_GetInfoLocationFunctor
@@ -2855,7 +2855,7 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int
 namespace ns_BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor {
 const char* BSFixedString_QString(void* p);
 
-class Sink
+class Location
 {
 public:
     virtual void v0();
@@ -2866,7 +2866,7 @@ public:
     virtual int Handle(const char* path, void* arg);
 };
 
-struct Searcher
+struct GlobalPaths
 {
     char pad0[0x18];
     void* prefixes;            // 0x18
@@ -2874,12 +2874,12 @@ struct Searcher
     uint32_t pad24;
     uint32_t count;             // 0x28
     uint32_t pad2c;
-    Sink* sink;       // 0x30
+    Location* sink;       // 0x30
 
     void BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(const char* path, void** arg);
 };
 
-void Searcher::BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(const char* path, void** arg)
+void GlobalPaths::BSResource_GlobalPaths_Traverse_BSResource_TraversePrefixFunctor(const char* path, void** arg)
 {
     char buffer[0x104];
     int result = 1;
@@ -3418,9 +3418,9 @@ void BSTScatterTableBase_dtor_IEntryDB(InlineTable* table)
 
 // @f4 0x141b80a40
 namespace ns_BSResource_EventSources_dtor {
-struct Object;
+struct EventSources;
 
-struct Object
+struct EventSources
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -3431,7 +3431,7 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EventSources;
 extern void* BSResource_EventSources_vftable[];
 unsigned __int64 BSTEventSource_BSResource_NameFoundEvent_dtor(void*);
 
-void BSResource_EventSources_dtor(Object* apThis)
+void BSResource_EventSources_dtor(EventSources* apThis)
 {
 	apThis->pVtable = BSResource_EventSources_vftable;
 	unsigned __int64 k102 = BSTEventSource_BSResource_NameFoundEvent_dtor(&apThis->k10);
@@ -3467,18 +3467,18 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" uint64_t BSTSingletonSDMBase_pinstanceS_GlobalLocations;
 
-struct Cls {
+struct GlobalLocations {
     void* vtable;
-    uint8_t unk08;
+    uint8_t bMounted;
     uint8_t unk09[0x17];
-    void* unk20;
-    void* unk28;
-    void* unk30;
+    void* pHead;
+    void* pPendingMount;
+    void* pFree;
 };
 
-extern "C" void BSResource_GlobalLocations_dtor(Cls* self)
+extern "C" void BSResource_GlobalLocations_dtor(GlobalLocations* self)
 {
-    void* node = self->unk20;
+    void* node = self->pHead;
     self->vtable = &BSResource_GlobalLocations_vftable;
     while (node != nullptr) {
         void* cur = node;
@@ -3488,7 +3488,7 @@ extern "C" void BSResource_GlobalLocations_dtor(Cls* self)
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cur, false);
     }
-    node = self->unk28;
+    node = self->pPendingMount;
     while (node != nullptr) {
         void* cur = node;
         node = *reinterpret_cast<void**>(node);
@@ -3497,7 +3497,7 @@ extern "C" void BSResource_GlobalLocations_dtor(Cls* self)
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cur, false);
     }
-    node = self->unk30;
+    node = self->pFree;
     while (node != nullptr) {
         void* cur = node;
         node = *reinterpret_cast<void**>(node);
@@ -3508,7 +3508,7 @@ extern "C" void BSResource_GlobalLocations_dtor(Cls* self)
     }
     BSTSingletonSDMBase_pinstanceS_GlobalLocations = 0;
     self->vtable = &BSResource_Location_vftable;
-    if (self->unk08 != 0) {
+    if (self->bMounted != 0) {
         reinterpret_cast<void(*)(void*)>(lambda_b53adc36_operator_call_data)(self);
     }
 }
@@ -3516,21 +3516,21 @@ extern "C" void BSResource_GlobalLocations_dtor(Cls* self)
 
 // @f4 0x141b80d10
 namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_dtor {
-struct Object;
+struct ReplicateFoundFunctor;
 
-struct Object
+struct ReplicateFoundFunctor
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned __int64 u18;
+	unsigned __int64 hW;
 };
 
 extern void* BSResource_LocationTraverser_vftable[];
 void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(unsigned __int64);
 
-void BSResource_ReplicateAt_ReplicateFoundFunctor_dtor(Object* apThis)
+void BSResource_ReplicateAt_ReplicateFoundFunctor_dtor(ReplicateFoundFunctor* apThis)
 {
-	BSResource_SDirectory2_HandlePolicy_ReleaseWriter(apThis->u18);
+	BSResource_SDirectory2_HandlePolicy_ReleaseWriter(apThis->hW);
 	apThis->pVtable = BSResource_LocationTraverser_vftable;
 }
 }   // namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_dtor
@@ -3753,9 +3753,9 @@ void* BSResource_DevNull_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141b80ff0
 namespace ns_BSResource_EventSources_scalar_deleting_dtor {
-struct Object;
+struct EventSources;
 
-struct Object
+struct EventSources
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -3770,7 +3770,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTEventSource_BSResource_NameFoundEvent_dtor(void*, int);
 
-void* BSResource_EventSources_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSResource_EventSources_scalar_deleting_dtor(EventSources* apArg1, int apArg2)
 {
     apArg1->m0 = BSResource_EventSources_vftable;
     BSTEventSource_BSResource_NameFoundEvent_dtor(&apArg1->m10, apArg2);
@@ -4026,17 +4026,17 @@ void* BSResource_RegisterFoundStreamTraverser_scalar_deleting_dtor(void** self, 
 
 // @f4 0x141b812f0
 namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor {
-extern void* BSResource_LocationTraverser_vftable[];extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*);struct Object{void* vtable;void* field08;void* field10;void* data;Object* BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned);};Object* Object::BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned flags){BSResource_SDirectory2_HandlePolicy_ReleaseWriter(data);vtable=BSResource_LocationTraverser_vftable;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+extern void* BSResource_LocationTraverser_vftable[];extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*);struct ReplicateFoundFunctor{void* vtable;void* field08;void* field10;void* data;ReplicateFoundFunctor* BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned);};ReplicateFoundFunctor* ReplicateFoundFunctor::BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned flags){BSResource_SDirectory2_HandlePolicy_ReleaseWriter(data);vtable=BSResource_LocationTraverser_vftable;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor
 
 // @f4 0x141b81360
 namespace ns_BSResource_RegisterPrefix_Traverser_scalar_deleting_dtor {
-struct Object;
+struct Traverser;
 
-struct Object
+struct Traverser
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* SD2Writer; // +0x8
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4047,10 +4047,10 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*, int);
 
-void* BSResource_RegisterPrefix_Traverser_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSResource_RegisterPrefix_Traverser_scalar_deleting_dtor(Traverser* apArg1, int apArg2)
 {
     apArg1->m0 = BSResource_RegisterPrefix_Traverser_vftable;
-    BSResource_SDirectory2_HandlePolicy_ReleaseWriter(apArg1->m8, apArg2);
+    BSResource_SDirectory2_HandlePolicy_ReleaseWriter(apArg1->SD2Writer, apArg2);
     apArg1->m0 = BSResource_LocationTraverser_vftable;
     if ((apArg2 & 1) != 0)
     {
@@ -4156,17 +4156,17 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Node {
-    Node* next;
+struct Entry {
+    Entry* pNext;
 };
 
-extern "C" void BSResource_GlobalLocations_ClearList(void* self, Node** head)
+extern "C" void BSResource_GlobalLocations_ClearList(void* self, Entry** head)
 {
-    Node* node = *head;
+    Entry* node = *head;
     if (node != nullptr) {
         do {
-            Node* cur = node;
-            node = node->next;
+            Entry* cur = node;
+            node = node->pNext;
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
@@ -4228,7 +4228,7 @@ void BSTSingletonSDMOpStaticBuffer_BSResource_ExtensionToDB_Destroy(void* apPtr)
 // @f4 0x141b81760
 namespace ns_BSResource_DevNull_NullStream_DoClone {
 struct Result1;
-struct Object;
+struct NullStream;
 
 struct Result1
 {
@@ -4237,7 +4237,7 @@ struct Result1
 	unsigned int uc;
 };
 
-struct Object
+struct NullStream
 {
 	char pad00[0x8];
 	unsigned int u8;
@@ -4251,7 +4251,7 @@ extern void* BSResource_DevNull_NullStream_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 void BSTSmartPointer_operator_assign_BGSLocalizedString(unsigned __int64, Result1*);
 
-void BSResource_DevNull_NullStream_DoClone(Object* apThis, unsigned __int64 auiArg1)
+void BSResource_DevNull_NullStream_DoClone(NullStream* apThis, unsigned __int64 auiArg1)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -4473,7 +4473,7 @@ void BSResource_GlobalPaths_DoDelete(void* self, char* suffix) {
 
 // @f4 0x141b81a90
 namespace ns_BSResource_LocationTree_DoDelete {
-class Interface
+class Location
 {
 public:
     virtual void unknown000();
@@ -4487,20 +4487,20 @@ public:
     virtual int unknown040(void* target);
 };
 
-struct Object
+struct LocationTree
 {
     uint8_t unknown000[0x10];
-    Interface* first;
-    Interface* second;
+    Location* first;
+    Location* second;
 };
 
-int BSResource_LocationTree_DoDelete(Object* object, void* target)
+int BSResource_LocationTree_DoDelete(LocationTree* object, void* target)
 {
-    Interface* first = object->first;
+    Location* first = object->first;
     int result = 0;
     if (!first || (result = first->unknown040(target)) != 0)
     {
-        Interface* second = object->second;
+        Location* second = object->second;
         if (second)
             result = second->unknown040(target);
     }
@@ -4806,7 +4806,7 @@ struct HashNode {
 };
 
 // The hashed table and the lock that guards it.  src: reasoned name
-struct HashTable {
+struct ExtensionToDB {
     uint32_t field00;      // +0x00
     BSSpinLock lock;       // +0x04
     char pad00c[0x10];
@@ -4833,7 +4833,7 @@ public:
 
 // Looks a key up under the table's lock and reports the stored value.
 // src: reasoned name
-bool BSResource_ExtensionToDB_GetDB(HashTable* self, int32_t key, void** out)
+bool BSResource_ExtensionToDB_GetDB(ExtensionToDB* self, int32_t key, void** out)
 {
     LockGuard guard(self->lock);
 
@@ -5919,7 +5919,7 @@ struct Table
 
 bool BSTScatterTableBase_SetAtImpl_IEntryDB(Table* table, int* key, void** value, void** extra) throw();
 
-struct Owner
+struct ExtensionToDB
 {
     char pad00[4];
     BSReadWriteLock lock;           // 4
@@ -5929,7 +5929,7 @@ struct Owner
     bool BSResource_ExtensionToDB_Register(int key, void* value);
 };
 
-bool Owner::BSResource_ExtensionToDB_Register(int key, void* value)
+bool ExtensionToDB::BSResource_ExtensionToDB_Register(int key, void* value)
 {
     BSAutoWriteLock guard(&lock);
     void* extra;
@@ -6208,16 +6208,16 @@ void BSTArray_RemoveFast_NameFoundEvent(void* storage, uint32_t first, uint32_t 
 namespace ns_BSResource_GlobalPaths_RemovePath {
 
 struct NameList;
-struct Registry;
+struct GlobalPaths;
 struct RegistryEntry;
 
 void BSFixedString_ctor(FixedString* name);
 void BSFixedString_dtor(FixedString* name);
-void BSResource_GlobalPaths_MakeName(Registry* registry, FixedString* name, RegistryEntry* entry);
+void BSResource_GlobalPaths_MakeName(GlobalPaths* registry, FixedString* name, RegistryEntry* entry);
 uint32_t SortedFind_BSFixedString_BSTArrayHeapAllocator(NameList* names, const FixedString* name);
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_Remove(NameList* names, uint32_t index, uint32_t count);
 
-struct Registry
+struct GlobalPaths
 {
     NameList* Names()
     {
@@ -6228,7 +6228,7 @@ struct Registry
     void BSResource_GlobalPaths_RemovePath(RegistryEntry* entry);
 };
 
-void Registry::BSResource_GlobalPaths_RemovePath(RegistryEntry* entry)
+void GlobalPaths::BSResource_GlobalPaths_RemovePath(RegistryEntry* entry)
 {
     FixedString name;
     BSFixedString_ctor(&name);

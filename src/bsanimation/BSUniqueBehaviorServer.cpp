@@ -380,10 +380,10 @@ uint32_t __fastcall BSTArray_Add_LoadedBehavior(SmallArray* self, RefObj** aP0) 
 
 // @f4 0x141717d60
 namespace ns_IDDQueueCollection_AddToQueue_BSTSmartPointerHavokRefCount {
-class Object;
+class IDDQueueCollection;
 struct Arg2;
 
-class Object
+class IDDQueueCollection
 {
 
 public:
@@ -405,7 +405,7 @@ extern __declspec(thread) unsigned int etMemContextS;
 void QueueWithOverflow_Push_hkbBehaviorGraph(void*, unsigned __int64);
 void CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(Arg2*, unsigned __int64);
 
-void IDDQueueCollection_AddToQueue_BSTSmartPointerHavokRefCount(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
+void IDDQueueCollection_AddToQueue_BSTSmartPointerHavokRefCount(IDDQueueCollection* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
 {
 	unsigned char r0 = apThis->V0();
 	if ((unsigned char)r0)
@@ -1898,7 +1898,7 @@ void Object::QueueWithOverflow_dtor_hkbBehaviorGraph()
 
 // @f4 0x141719470
 namespace ns_UniqueBehaviorServerHelper_dtor {
-struct Object;
+struct UniqueBehaviorServerHelper;
 
 struct Member18_Object
 {
@@ -1910,7 +1910,7 @@ struct Member48_Object
 	char data[0x8];
 };
 
-struct Object
+struct UniqueBehaviorServerHelper
 {
 	char pad00[0x18];
 	Member18_Object k18;
@@ -1921,7 +1921,7 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelpe
 unsigned __int64 BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(void*);
 unsigned __int64 BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(void*);
 
-void UniqueBehaviorServerHelper_dtor(Object* apThis)
+void UniqueBehaviorServerHelper_dtor(UniqueBehaviorServerHelper* apThis)
 {
 	unsigned __int64 k482 = BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(&apThis->k48);
 	unsigned __int64 v0 = k482;
@@ -3054,7 +3054,7 @@ void BSTScatterTableHeapAllocator_Deallocate_UniqueBehaviorServerHelper(void*, v
 
 // @f4 0x14171a040
 namespace ns_BSTSingletonSDMOpStaticBuffer_UniqueBehaviorServerHelper_Destroy {
-struct Object;
+struct UniqueBehaviorServerHelper;
 
 struct Member18_Object
 {
@@ -3066,7 +3066,7 @@ struct Member48_Object
 	char data[0x8];
 };
 
-struct Object
+struct UniqueBehaviorServerHelper
 {
 	char pad00[0x18];
 	Member18_Object k18;
@@ -3077,7 +3077,7 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelpe
 unsigned __int64 BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(void*);
 unsigned __int64 BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(void*);
 
-void BSTSingletonSDMOpStaticBuffer_UniqueBehaviorServerHelper_Destroy(Object* apThis)
+void BSTSingletonSDMOpStaticBuffer_UniqueBehaviorServerHelper_Destroy(UniqueBehaviorServerHelper* apThis)
 {
 	unsigned __int64 k482 = BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(&apThis->k48);
 	unsigned __int64 v0 = k482;

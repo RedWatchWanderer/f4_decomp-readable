@@ -6,16 +6,16 @@
 
 // @f4 0x14232f770
 namespace ns_Scaleform_Render_RenderQueue_Iterator_ctor {
-struct Object
+struct Iterator
 {
-    Object* Scaleform_Render_RenderQueue_Iterator_ctor(void* pointer, uint32_t value);
+    Iterator* Scaleform_Render_RenderQueue_Iterator_ctor(void* pointer, uint32_t value);
 
     void* pointer; // 0x00
     uint32_t value; // 0x08
 };
 
 // Constructor.
-Object* Object::Scaleform_Render_RenderQueue_Iterator_ctor(void* pointer, uint32_t value)
+Iterator* Iterator::Scaleform_Render_RenderQueue_Iterator_ctor(void* pointer, uint32_t value)
 {
     this->pointer = pointer;
     this->value = value;
@@ -96,21 +96,21 @@ struct VirtualObject
     virtual void unknown060(void* object);
 };
 
-struct ObjectHolder
+struct RenderQueue
 {
     uint8_t unknown000[8];
-    void* unknown008;
+    void* pQueue;
 };
 
 extern VirtualObject* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_RenderQueue_dtor(ObjectHolder* holder)
+void Scaleform_Render_RenderQueue_dtor(RenderQueue* holder)
 {
-    void* object = holder->unknown008;
+    void* object = holder->pQueue;
     if (object != NULL)
     {
         Scaleform_Memory_pGlobalHeap->unknown060(object);
-        holder->unknown008 = NULL;
+        holder->pQueue = NULL;
     }
 }
 }   // namespace ns_Scaleform_Render_RenderQueue_dtor
@@ -202,7 +202,7 @@ void Scaleform_Render_RenderQueue_AdvanceTail(BufferList* object)
 
 // @f4 0x14232f8a0
 namespace ns_Scaleform_Render_RQCacheInterface_AreCachesLocked {
-struct Object
+struct RQCacheInterface
 {
     bool Scaleform_Render_RQCacheInterface_AreCachesLocked() const;
 
@@ -211,7 +211,7 @@ struct Object
 };
 
 // Compares the field with zero.
-bool Object::Scaleform_Render_RQCacheInterface_AreCachesLocked() const
+bool RQCacheInterface::Scaleform_Render_RQCacheInterface_AreCachesLocked() const
 {
     return value != 0;
 }
@@ -320,9 +320,9 @@ void Scaleform_Render_RenderQueueProcessor_BeginFrame(Self* self)
 
 // @f4 0x14232f950
 namespace ns_Scaleform_Render_RenderQueueProcessor_Flush {
-struct Object;
+struct RenderQueueProcessor;
 
-struct Object
+struct RenderQueueProcessor
 {
 	char pad00[0x48];
 	unsigned __int64 u48;
@@ -330,9 +330,9 @@ struct Object
 	unsigned __int64 u108;
 };
 
-void Scaleform_Render_RenderQueueProcessor_ProcessQueue(Object*, unsigned int);
+void Scaleform_Render_RenderQueueProcessor_ProcessQueue(RenderQueueProcessor*, unsigned int);
 
-void Scaleform_Render_RenderQueueProcessor_Flush(Object* apThis)
+void Scaleform_Render_RenderQueueProcessor_Flush(RenderQueueProcessor* apThis)
 {
 	Scaleform_Render_RenderQueueProcessor_ProcessQueue(apThis, 2);
 	apThis->u48 = 0;
@@ -619,7 +619,7 @@ struct VirtualObject
     virtual void unknown060(void* object);
 };
 
-struct ObjectHolder
+struct RenderQueue
 {
     uint8_t unknown000[8];
     void* unknown008;
@@ -627,7 +627,7 @@ struct ObjectHolder
 
 extern VirtualObject* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_RenderQueue_Shutdown(ObjectHolder* holder)
+void Scaleform_Render_RenderQueue_Shutdown(RenderQueue* holder)
 {
     void* object = holder->unknown008;
     if (object != NULL)

@@ -16,7 +16,7 @@
 
 // @f4 0x140073520
 namespace ns_EnchantmentItem_dtor {
-struct Object
+struct EnchantmentItem
 {
 	void** pVtable;
 	char pad08[0x60];
@@ -29,10 +29,10 @@ extern void* EnchantmentItem_vftable_TESBoundObject[];
 extern void* EnchantmentItem_vftable_TESFullName[];
 extern void* EnchantmentItem_vftable_BaseFormComponent[];
 extern void* EnchantmentItem_vftable_IKeywordFormBase[];
-void MagicItem_RemoveAllEffects(Object* apThis);
-void MagicItem_dtor(Object* apThis);
+void MagicItem_RemoveAllEffects(EnchantmentItem* apThis);
+void MagicItem_dtor(EnchantmentItem* apThis);
 
-void EnchantmentItem_dtor(Object* apThis)
+void EnchantmentItem_dtor(EnchantmentItem* apThis)
 {
 	apThis->pVtable = EnchantmentItem_vftable_TESBoundObject;
 	apThis->pVtable68 = EnchantmentItem_vftable_TESFullName;
@@ -238,7 +238,7 @@ bool __fastcall EnchantmentItem_CanAddEffect(EnchantmentItem* a_this, EffectSett
 // @f4 0x1400737f0
 namespace ns_EnchantmentItem_EnchantmentItemFilterValidationFunction {
 // The flag word at +0x70: the 0x40000 bit is bit 18.
-struct UnkFlagWord
+struct EffectSettingData
 {
     uint32_t unkBits : 18;   // bits 00-11
     uint32_t flag40000 : 1;  // bit 12
@@ -246,32 +246,32 @@ struct UnkFlagWord
 };
 
 // The object the check reads its flags and its id from.
-struct UnkFlagSource
+struct EffectSetting
 {
     uint64_t unk000; // 000
-    uint64_t unk008; // 008
+    uint64_t SourceFiles; // 008
     uint64_t unk010; // 010
     uint64_t unk018; // 018
     uint64_t unk020; // 020
-    uint64_t unk028; // 028
+    uint64_t strFullName; // 028
     uint64_t unk030; // 030
-    uint64_t unk038; // 038
+    uint64_t pMenuDispObject; // 038
     uint64_t unk040; // 040
     uint64_t unk048; // 048
-    uint64_t unk050; // 050
+    uint64_t pKeywordsA; // 050
     uint64_t unk058; // 058
-    uint64_t unk060; // 060
-    uint64_t unk068; // 068
-    UnkFlagWord unk070; // 070
-    uint32_t unk074; // 074
-    uint64_t unk078; // 078
-    uint64_t unk080; // 080
-    uint64_t unk088; // 088
+    uint64_t pFilterValidationFunction; // 060
+    uint64_t pFilterValidationItem; // 068
+    EffectSettingData data; // 070
+    uint32_t data_fBaseCost; // 074
+    uint64_t data_pAssociatedForm; // 078
+    uint64_t data_pAssociatedSkill; // 080
+    uint64_t data_pResistVariable; // 088
     uint64_t unk090; // 090
-    uint64_t unk098; // 098
+    uint64_t data_pLight; // 098
     uint64_t unk0A0; // 0A0
-    uint64_t unk0A8; // 0A8
-    uint64_t unk0B0; // 0B0
+    uint64_t data_pEffectShader; // 0A8
+    uint64_t data_pEnchantEffect; // 0B0
     uint64_t unk0B8; // 0B8
     uint64_t unk0C0; // 0C0
     uint64_t unk0C8; // 0C8
@@ -310,10 +310,10 @@ bool MagicItem_HasEffect_EffectFlag(UnkFlagQuery* target, uint32_t flags);
 
 // Whether the owner's id is live and carries the 0x40000 bit, and the target does
 // not itself answer for that flag.
-bool EnchantmentItem_EnchantmentItemFilterValidationFunction(UnkFlagSource* owner, UnkFlagQuery* target)
+bool EnchantmentItem_EnchantmentItemFilterValidationFunction(EffectSetting* owner, UnkFlagQuery* target)
 {
     bool result = true;
-    if (target->unk0A8 != 0 && EffectArchetypes_GetAssociatedFormType(owner->unk0D0) && static_cast<bool>(owner->unk070.flag40000))
+    if (target->unk0A8 != 0 && EffectArchetypes_GetAssociatedFormType(owner->unk0D0) && static_cast<bool>(owner->data.flag40000))
         result = !MagicItem_HasEffect_EffectFlag(target, 0x40000);
     return result;
 }
@@ -510,7 +510,7 @@ struct MagicItemData
 };
 
 // EnchantmentItem::Data : MagicItem::Data // src: PDB 1.10.155
-struct EnchantmentItemData : MagicItemData
+struct Data : MagicItemData
 {
     int eCastingType;               // 0x08
     int iChargeOverride;            // 0x0C
@@ -602,7 +602,7 @@ struct EnchantmentItem
     BSTArrayHeapAllocator listOfEffects_alloc;    // 0x98
     BSTArrayBase listOfEffects_base;              // 0xA8: element count
     char _pad1[0x24];                             // 0xAC
-    EnchantmentItemData data;                     // 0xD0
+    Data data;                     // 0xD0
 };
 
 // EnchantmentItem::GetChargeTime // src: PDB 1.10.155
@@ -895,9 +895,9 @@ void EnchantmentItem_CopyMagicItemData(TaggedRecord* dst, const TaggedRecord* sr
 
 // @f4 0x140073d50
 namespace ns_EnchantmentItem_Data_LoadFrom {
-struct EnchantmentData {
+struct Data {
     int cost;
-    unsigned flags;
+    unsigned iFlags;
     unsigned castType;
     int amount;
     unsigned targetType;
@@ -907,21 +907,21 @@ struct EnchantmentData {
     unsigned __int64 wornRestrictions;
 };
 
-struct EnchantmentReader {
-    const unsigned char* begin;
+struct ScrapStreamer {
+    const unsigned char* BufferA;
     const unsigned char* end;
-    const unsigned char* cursor;
+    const unsigned char* pLoc;
 
     template<class T> void Read(T& field) {
         unsigned char* bytes = reinterpret_cast<unsigned char*>(&field);
         for (unsigned i = 0; i < sizeof(T); ++i) {
-            bytes[i] = *cursor;
-            ++cursor;
+            bytes[i] = *pLoc;
+            ++pLoc;
         }
     }
 };
 
-void EnchantmentItem_Data_LoadFrom(EnchantmentData* data, EnchantmentReader* reader)
+void EnchantmentItem_Data_LoadFrom(Data* data, ScrapStreamer* reader)
 {
     int cost = 0;
     unsigned flags = 0;
@@ -939,7 +939,7 @@ void EnchantmentItem_Data_LoadFrom(EnchantmentData* data, EnchantmentReader* rea
     data->baseEnchantment = baseEnchantment;
     data->wornRestrictions = wornRestrictions;
     data->cost = cost;
-    data->flags = flags;
+    data->iFlags = flags;
 }
 }   // namespace ns_EnchantmentItem_Data_LoadFrom
 
@@ -1051,7 +1051,7 @@ struct Key
 Key* BSStreamer_ScrapAllocator_Allocate(Key* self) throw();
 void BSStreamer_ScrapAllocator_Free(Key* self) throw();
 
-struct Owner
+struct TESFile
 {
     char pad00[0x2b0];
     uint16_t id;        // 0x2b0
@@ -1064,7 +1064,7 @@ struct Owner
 
 void EnchantmentItem_Data_LoadFrom(void* out, Key* key) throw();
 
-bool Owner::TESFile_GetChunkDataStructStream_EnchantmentItem_Data(void* out)
+bool TESFile::TESFile_GetChunkDataStructStream_EnchantmentItem_Data(void* out)
 {
     Key key;
     key.count = count;

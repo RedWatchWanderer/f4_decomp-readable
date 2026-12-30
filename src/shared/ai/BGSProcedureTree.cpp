@@ -137,7 +137,7 @@ struct L5810Name {
 };
 
 // An object made by a factory: slot 3 (vtable offset 0x18) loads it.
-class L5810Object {
+class IProcedureTreeItem {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -149,7 +149,7 @@ public:
 class L5810Factory {
 public:
     virtual void Unk00();
-    virtual L5810Object* Create();  // 1
+    virtual IProcedureTreeItem* Create();  // 1
 };
 
 // One registry entry (24 bytes): its key, factory and chain link.
@@ -200,9 +200,9 @@ __forceinline L5810Entry* L5810Find(L5810Registry* registry, const L5810Name& ke
 }
 
 // Makes an object through the factory registered under a name, or returns NULL.
-__forceinline L5810Object* L5810Make(L5810Registry* registry, const L5810Name& name)
+__forceinline IProcedureTreeItem* L5810Make(L5810Registry* registry, const L5810Name& name)
 {
-    L5810Object* object = NULL;
+    IProcedureTreeItem* object = NULL;
     L5810Entry* entry = L5810Find(registry, name);
     if (entry && entry->factory) {
         object = entry->factory->Create();
@@ -213,9 +213,9 @@ __forceinline L5810Object* L5810Make(L5810Registry* registry, const L5810Name& n
 // src: reasoned name (makes an object from its type name chunk; the real name is not known yet).
 // When the current chunk is ANAM, reads the type name, makes the object through the registered factory and lets it
 // load itself; returns it (or NULL).
-L5810Object* LoadProcedureTreeItem(L5810Loader* loader)
+IProcedureTreeItem* LoadProcedureTreeItem(L5810Loader* loader)
 {
-    L5810Object* object = NULL;
+    IProcedureTreeItem* object = NULL;
     if (TESFile_GetTESChunk(loader) == 0x4D414E41) {
         char text[260];
         TESFile_GetChunkData_char(loader, text);
@@ -235,10 +235,10 @@ L5810Object* LoadProcedureTreeItem(L5810Loader* loader)
 // @f4 0x140705930
 namespace ns_BGSProcedureTreeConditionalItem_Copy {
 // The condition list a conditional procedure item carries.
-struct ProcedureItemConditions {
-    void* head;  // 00
+struct TESCondition {
+    void* pHead;  // 00
 
-    void TESCondition_Copy(ProcedureItemConditions* other);  // copies the other item's conditions
+    void TESCondition_Copy(TESCondition* other);  // copies the other item's conditions
 };
 
 // src: RTTI .?AVBGSProcedureTreeConditionalItem@@; slot 1 of its vtable (inherited unchanged by derived items) copies
@@ -247,7 +247,7 @@ class BGSProcedureTreeConditionalItem {
 public:
     virtual void Copy(BGSProcedureTreeConditionalItem* other);  // vtable slot 1
 
-    ProcedureItemConditions conditions;  // 08
+    TESCondition conditions;  // 08
 };
 
 // Takes over the other item's conditions.
@@ -259,9 +259,9 @@ void BGSProcedureTreeConditionalItem::Copy(BGSProcedureTreeConditionalItem* othe
 
 // @f4 0x140705950
 namespace ns_BGSProcedureTreeConditionalItem_InitItem {
-struct Object;
+struct BGSProcedureTreeConditionalItem;
 
-struct Object
+struct BGSProcedureTreeConditionalItem
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -269,7 +269,7 @@ struct Object
 
 void TESCondition_InitItem(void*);
 
-void BGSProcedureTreeConditionalItem_InitItem(Object* apArg1)
+void BGSProcedureTreeConditionalItem_InitItem(BGSProcedureTreeConditionalItem* apArg1)
 {
     TESCondition_InitItem(&apArg1->m8);
 }
@@ -363,27 +363,27 @@ bool BGSProcedureTreeConditionalItem_ValidateExecState(Object* object, Object* o
 
 // @f4 0x140705a10
 namespace ns_BGSProcedureTreeProcedure_ctor {
-struct Member8
+struct TESCondition
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSProcedureTreeProcedure
 {
 	void** pVtable;
-	Member8 k8;
-	unsigned __int64 u10;
+	TESCondition Condition;
+	unsigned __int64 pProcedure;
 };
 extern void* BGSProcedureTreeConditionalItem_vftable[];
 void TESCondition_ctor(void* apThis);
 extern void* BGSProcedureTreeProcedure_vftable[];
 
-Object* BGSProcedureTreeProcedure_ctor(Object* apThis)
+BGSProcedureTreeProcedure* BGSProcedureTreeProcedure_ctor(BGSProcedureTreeProcedure* apThis)
 {
 	apThis->pVtable = BGSProcedureTreeConditionalItem_vftable;
-	TESCondition_ctor(&apThis->k8);
+	TESCondition_ctor(&apThis->Condition);
 	apThis->pVtable = BGSProcedureTreeProcedure_vftable;
-	apThis->u10 = 0;
+	apThis->pProcedure = 0;
 	return apThis;
 }
 }   // namespace ns_BGSProcedureTreeProcedure_ctor
@@ -420,11 +420,11 @@ extern "C" void BGSProcedureTreeProcedure_dtor(BGSProcedureTreeProcedure* self)
 namespace ns_BGSProcedureTreeProcedure_Copy {
 class BSFixedString;
 
-class ProcedureItem
+class IProcedure
 {
 public:
-    virtual ~ProcedureItem();
-    virtual void CopyFrom(const ProcedureItem* other);
+    virtual ~IProcedure();
+    virtual void CopyFrom(const IProcedure* other);
     virtual void V02();
     virtual void V03();
     virtual void V04();
@@ -461,7 +461,7 @@ class ProcedureItemCreator
 {
 public:
     virtual ~ProcedureItemCreator();
-    virtual ProcedureItem* Create();
+    virtual IProcedure* Create();
 };
 
 class ProcedureItemFactoryManager
@@ -472,28 +472,28 @@ public:
 
 ProcedureItemFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
-struct ProcedureChildList
+struct TESCondition
 {
-    void* head;
+    void* pHead;
 };
 
-inline ProcedureItem* CreateProcedureItem(const BSFixedString& name)
+inline IProcedure* CreateProcedureItem(const BSFixedString& name)
 {
-    ProcedureItem* result = 0;
+    IProcedure* result = 0;
     ProcedureItemCreator* creator = BSTSingletonImplicit_QInstance_IProcedure()->BSTFactoryManager_GetFactory_IProcedure(name);
     if (creator)
         result = creator->Create();
     return result;
 }
 
-void TESCondition_Copy(ProcedureChildList* list, const ProcedureChildList* source, void* context);
+void TESCondition_Copy(TESCondition* list, const TESCondition* source, void* context);
 
 class BGSProcedureTreeProcedure
 {
 public:
     const void* const* vtable;
-    ProcedureChildList children;
-    ProcedureItem* item;
+    TESCondition children;
+    IProcedure* item;
 
     void Copy(const BGSProcedureTreeProcedure* other, void* context);
 };
@@ -676,16 +676,16 @@ void BGSProcedureTreeProcedure::Load(TESFile* apFile)
 namespace ns_BGSProcedureTreeProcedure_InitItem {
 extern "C" void TESCondition_InitItem(void* self);
 
-struct Obj {
+struct BGSProcedureTreeProcedure {
     void* vtable;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t Condition;
+    void* pProcedure;
 };
 
-extern "C" void BGSProcedureTreeProcedure_InitItem(Obj* self, void* arg)
+extern "C" void BGSProcedureTreeProcedure_InitItem(BGSProcedureTreeProcedure* self, void* arg)
 {
     TESCondition_InitItem(reinterpret_cast<uint8_t*>(self) + 8);
-    void* p = self->unk10;
+    void* p = self->pProcedure;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         typedef void (*Fn)(void*, void*);
@@ -727,7 +727,7 @@ void BGSProcedureTreeProcedure_Process_Visitor::BGSProcedureTreeProcedure_Proces
 namespace ns_BGSProcedureTreeProcedure_Validate {
 // BGSProcedureTreeProcedure_Validate: calls virtual function 6 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class IProcedure {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -738,15 +738,15 @@ public:
     virtual void Unk06();  // 30
 };
 
-struct Object {
+struct BGSProcedureTreeProcedure {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    uint64_t Condition;  // 08
+    IProcedure* inner;  // 10
 
     void BGSProcedureTreeProcedure_Validate();
 };
 
-void Object::BGSProcedureTreeProcedure_Validate()
+void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_Validate()
 {
     inner->Unk06();
 }
@@ -756,7 +756,7 @@ void Object::BGSProcedureTreeProcedure_Validate()
 namespace ns_BGSProcedureTreeProcedure_ValidateExecState {
 // BGSProcedureTreeProcedure_ValidateExecState: calls virtual function 7 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class IProcedure {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -768,15 +768,15 @@ public:
     virtual void Unk07();  // 38
 };
 
-struct Object {
+struct BGSProcedureTreeProcedure {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    uint64_t Condition;  // 08
+    IProcedure* inner;  // 10
 
     void BGSProcedureTreeProcedure_ValidateExecState();
 };
 
-void Object::BGSProcedureTreeProcedure_ValidateExecState()
+void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_ValidateExecState()
 {
     inner->Unk07();
 }
@@ -786,7 +786,7 @@ void Object::BGSProcedureTreeProcedure_ValidateExecState()
 namespace ns_BGSProcedureTreeProcedure_SetParameterListToPointerMode {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct Part {
+struct IProcedure {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -821,15 +821,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct BGSProcedureTreeProcedure {
     char unknown000[0x10];
-    Part* part;
+    IProcedure* part;
 
     void BGSProcedureTreeProcedure_SetParameterListToPointerMode(Arg* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BGSProcedureTreeProcedure_SetParameterListToPointerMode(Arg* arg)
+void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_SetParameterListToPointerMode(Arg* arg)
 {
     if (part)
         part->Handle(arg);
@@ -840,7 +840,7 @@ void Owner::BGSProcedureTreeProcedure_SetParameterListToPointerMode(Arg* arg)
 namespace ns_BGSProcedureTreeProcedure_CreateExecState {
 // BGSProcedureTreeProcedure_CreateExecState: calls virtual function 8 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class IProcedure {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -853,15 +853,15 @@ public:
     virtual void Unk08();  // 40
 };
 
-struct Object {
+struct BGSProcedureTreeProcedure {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    uint64_t Condition;  // 08
+    IProcedure* inner;  // 10
 
     void BGSProcedureTreeProcedure_CreateExecState();
 };
 
-void Object::BGSProcedureTreeProcedure_CreateExecState()
+void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_CreateExecState()
 {
     inner->Unk08();
 }
@@ -870,7 +870,7 @@ void Object::BGSProcedureTreeProcedure_CreateExecState()
 // @f4 0x140705d50
 namespace ns_BGSProcedureTreeProcedure_GetCanSucceed {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct IProcedure {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -896,15 +896,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct BGSProcedureTreeProcedure {
     char unknown000[0x10];
-    Part* part;
+    IProcedure* part;
 
     bool BGSProcedureTreeProcedure_GetCanSucceed() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::BGSProcedureTreeProcedure_GetCanSucceed() const
+bool BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetCanSucceed() const
 {
     return part && part->Check();
 }
@@ -913,7 +913,7 @@ bool Owner::BGSProcedureTreeProcedure_GetCanSucceed() const
 // @f4 0x140705d80
 namespace ns_BGSProcedureTreeProcedure_GetAllowPreferredSpeed {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct IProcedure {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -945,15 +945,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct BGSProcedureTreeProcedure {
     char unknown000[0x10];
-    Part* part;
+    IProcedure* part;
 
     bool BGSProcedureTreeProcedure_GetAllowPreferredSpeed() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::BGSProcedureTreeProcedure_GetAllowPreferredSpeed() const
+bool BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetAllowPreferredSpeed() const
 {
     return part && part->Check();
 }
@@ -989,7 +989,7 @@ extern "C" void BGSProcedureTreeProcedure_ReceiveVisitor(Obj* self, Obj* other)
 namespace ns_BGSProcedureTreeProcedure_GetFlagOverrides {
 // BGSProcedureTreeProcedure_GetFlagOverrides: calls virtual function 28 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class IProcedure {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1022,15 +1022,15 @@ public:
     virtual void Unk1C();  // E0
 };
 
-struct Object {
+struct BGSProcedureTreeProcedure {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    uint64_t Condition;  // 08
+    IProcedure* inner;  // 10
 
     void BGSProcedureTreeProcedure_GetFlagOverrides();
 };
 
-void Object::BGSProcedureTreeProcedure_GetFlagOverrides()
+void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetFlagOverrides()
 {
     inner->Unk1C();
 }
@@ -1040,7 +1040,7 @@ void Object::BGSProcedureTreeProcedure_GetFlagOverrides()
 namespace ns_BGSProcedureTreeProcedure_SetFlagOverrides {
 // BGSProcedureTreeProcedure_SetFlagOverrides: calls virtual function 29 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class IProcedure {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1074,15 +1074,15 @@ public:
     virtual void Unk1D();  // E8
 };
 
-struct Object {
+struct BGSProcedureTreeProcedure {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    uint64_t Condition;  // 08
+    IProcedure* inner;  // 10
 
     void BGSProcedureTreeProcedure_SetFlagOverrides();
 };
 
-void Object::BGSProcedureTreeProcedure_SetFlagOverrides()
+void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_SetFlagOverrides()
 {
     inner->Unk1D();
 }
@@ -1091,7 +1091,7 @@ void Object::BGSProcedureTreeProcedure_SetFlagOverrides()
 // @f4 0x140705e40
 namespace ns_BGSProcedureTreeProcedure_GetSuccessCompletesPackage {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct IProcedure {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1118,15 +1118,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct BGSProcedureTreeProcedure {
     char unknown000[0x10];
-    Part* part;
+    IProcedure* part;
 
     bool BGSProcedureTreeProcedure_GetSuccessCompletesPackage() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::BGSProcedureTreeProcedure_GetSuccessCompletesPackage() const
+bool BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetSuccessCompletesPackage() const
 {
     return part && part->Check();
 }
@@ -1135,7 +1135,7 @@ bool Owner::BGSProcedureTreeProcedure_GetSuccessCompletesPackage() const
 // @f4 0x140705e70
 namespace ns_BGSProcedureTreeProcedure_GetCombatProcedure {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct IProcedure {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1165,15 +1165,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct BGSProcedureTreeProcedure {
     char unknown000[0x10];
-    Part* part;
+    IProcedure* part;
 
     bool BGSProcedureTreeProcedure_GetCombatProcedure() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::BGSProcedureTreeProcedure_GetCombatProcedure() const
+bool BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetCombatProcedure() const
 {
     return part && part->Check();
 }
@@ -1181,23 +1181,23 @@ bool Owner::BGSProcedureTreeProcedure_GetCombatProcedure() const
 
 // @f4 0x140705ea0
 namespace ns_BGSProcedureTreeProcedure_SetProcedure {
-class Owned
+class IProcedure
 {
 public:
-    virtual ~Owned();
+    virtual ~IProcedure();
 };
 
-class Holder
+class BGSProcedureTreeProcedure
 {
 public:
-    void BGSProcedureTreeProcedure_SetProcedure(Owned* object);
+    void BGSProcedureTreeProcedure_SetProcedure(IProcedure* object);
 
     char pad00[0x10];
-    Owned* object;    // 0x10
+    IProcedure* object;    // 0x10
 };
 
 // Replaces the owned object, deleting the old one.
-void Holder::BGSProcedureTreeProcedure_SetProcedure(Owned* newObject)
+void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_SetProcedure(IProcedure* newObject)
 {
     delete object;
     object = newObject;
@@ -1540,24 +1540,24 @@ struct Entry
     virtual void unknown028(void* value, uint8_t flag) = 0;
 };
 
-struct Object
+struct BGSProcedureTreeBranch
 {
     uint8_t unknown000[0x10];
-    Entry** entries;
+    Entry** ChildrenA_pBuffer;
     uint8_t unknown018[0x8];
-    uint32_t count;
+    uint32_t ChildrenA_iSize;
 };
 
-void BGSProcedureTreeBranch_SetParameterListToPointerMode(Object* object, void* value, uint8_t flag)
+void BGSProcedureTreeBranch_SetParameterListToPointerMode(BGSProcedureTreeBranch* object, void* value, uint8_t flag)
 {
-    uint32_t count = object->count;
+    uint32_t count = object->ChildrenA_iSize;
     if (count == 0)
         return;
     uint64_t index = 0;
     uint64_t remaining = count;
     do
     {
-        Entry* entry = object->entries[index];
+        Entry* entry = object->ChildrenA_pBuffer[index];
         entry->unknown028(value, flag);
         ++index;
     } while (--remaining != 0);
@@ -1583,20 +1583,20 @@ public:
     virtual bool unknown058();
 };
 
-struct Container
+struct BGSProcedureTreeBranch
 {
     uint8_t unknown000[0x10];
-    Element** elements;
+    Element** ChildrenA_pBuffer;
     uint8_t unknown018[0x8];
-    uint32_t count;
+    uint32_t ChildrenA_iSize;
 };
 
-void BGSProcedureTreeBranch_GetCanSucceed(Container* container)
+void BGSProcedureTreeBranch_GetCanSucceed(BGSProcedureTreeBranch* container)
 {
-    uint32_t count = container->count;
+    uint32_t count = container->ChildrenA_iSize;
     bool done = false;
     for (uint32_t index = 0; index < count && !done; ++index)
-        done = container->elements[index]->unknown058();
+        done = container->ChildrenA_pBuffer[index]->unknown058();
 }
 }   // namespace ns_BGSProcedureTreeBranch_GetCanSucceed
 
@@ -1767,17 +1767,17 @@ struct DetachInfo
     void* second;
 };
 
-class Listener;
+class IProcedureTreeExecState;
 
 class Registry
 {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Remove(Listener* listener);     // 0x10
+    virtual void Remove(IProcedureTreeExecState* listener);     // 0x10
 };
 
-class Listener
+class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
@@ -1791,16 +1791,16 @@ public:
 void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 Registry* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* manager, void* key);
 
-struct Owner
+struct BGSProcedureTreeOneChildExecState
 {
-    void BGSProcedureTreeOneChildExecState_SetChildState(Listener* listener, Context** context);
+    void BGSProcedureTreeOneChildExecState_SetChildState(IProcedureTreeExecState* listener, Context** context);
 
     void* vtable;                       // 0x00
-    Listener* listener;       // 0x08
+    IProcedureTreeExecState* listener;       // 0x08
 };
 
 // Replaces the listener: the old one is detached with the context's info and removed from its registry.
-void Owner::BGSProcedureTreeOneChildExecState_SetChildState(Listener* newListener, Context** context)
+void BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_SetChildState(IProcedureTreeExecState* newListener, Context** context)
 {
     if (listener == newListener)
         return;
@@ -1809,7 +1809,7 @@ void Owner::BGSProcedureTreeOneChildExecState_SetChildState(Listener* newListene
         Context* source = *context;
         DetachInfo info = { source->first, source->second };
         listener->Detach(&info);
-        Listener* old = listener;
+        IProcedureTreeExecState* old = listener;
         if (old)
         {
             Registry* registry = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), old->GetKey());
@@ -1867,7 +1867,7 @@ uint64_t BGSProcedureTreeOneChildExecState_SaveGame(uint64_t self, uint64_t apSa
 namespace ns_BGSProcedureTreeOneChildExecState_InitLoadGame {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct Part {
+struct IProcedureTreeExecState {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1880,15 +1880,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct BGSProcedureTreeOneChildExecState {
     char unknown000[0x8];
-    Part* part;
+    IProcedureTreeExecState* part;
 
     void BGSProcedureTreeOneChildExecState_InitLoadGame(Arg* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BGSProcedureTreeOneChildExecState_InitLoadGame(Arg* arg)
+void BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_InitLoadGame(Arg* arg)
 {
     if (part)
         part->Handle(arg);
@@ -2167,31 +2167,31 @@ namespace ns_BGSProcedureTreeSequenceExecState_SaveGame {
 extern "C" void BGSProcedureTreeOneChildExecState_SaveGame(void* self);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newSize);
 
-struct BSWriter {
+struct BGSSaveFormBuffer {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint64_t Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-struct Source {
+struct BGSProcedureTreeSequenceExecState {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t pChildState;
+    uint32_t iNodeIndex;
 };
 
-extern "C" void BGSProcedureTreeSequenceExecState_SaveGame(Source* self, BSWriter* writer)
+extern "C" void BGSProcedureTreeSequenceExecState_SaveGame(BGSProcedureTreeSequenceExecState* self, BGSSaveFormBuffer* writer)
 {
     BGSProcedureTreeOneChildExecState_SaveGame(self);
-    uint32_t value = self->unk10;
-    uint32_t newSize = writer->unk14 + 4;
-    if (newSize > writer->unk10) {
+    uint32_t value = self->iNodeIndex;
+    uint32_t newSize = writer->iBufferPosition + 4;
+    if (newSize > writer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
     }
-    uint32_t pos = writer->unk14;
-    uint8_t* data = reinterpret_cast<uint8_t*>(writer->unk08);
+    uint32_t pos = writer->iBufferPosition;
+    uint8_t* data = reinterpret_cast<uint8_t*>(writer->Buffer);
     *reinterpret_cast<uint32_t*>(data + pos) = value;
-    writer->unk14 = newSize;
+    writer->iBufferPosition = newSize;
 }
 }   // namespace ns_BGSProcedureTreeSequenceExecState_SaveGame
 
@@ -2235,10 +2235,10 @@ void BGSProcedureTreeSequenceExecState::LoadGame(BGSLoadGameBuffer* buffer)
 
 // @f4 0x140706be0
 namespace ns_BGSProcedureTreeSequenceExecState_InitLoadGame {
-struct BGSProcedureTreeSequenceExecState_InitLoadGame_Object
+struct BGSProcedureTreeSequenceExecState
 {
     uint64_t unk00;
-    void* unk08;
+    void* pChildState;
 };
 
 struct BGSProcedureTreeSequenceExecState_InitLoadGame_VirtualTable
@@ -2256,9 +2256,9 @@ struct BGSProcedureTreeSequenceExecState_InitLoadGame_VirtualTable
 
 extern "C" void BGSProcedureTreeSequenceExecState_InitLoadGame_VirtualMethod(void* rdx);
 
-extern "C" void BGSProcedureTreeSequenceExecState_InitLoadGame(BGSProcedureTreeSequenceExecState_InitLoadGame_Object* rcx)
+extern "C" void BGSProcedureTreeSequenceExecState_InitLoadGame(BGSProcedureTreeSequenceExecState* rcx)
 {
-    void* obj = rcx->unk08;
+    void* obj = rcx->pChildState;
 
     if (obj != nullptr)
     {
@@ -2486,15 +2486,15 @@ void BGSProcedureTreeStacked::Process(BGSProcessContext& arContext) const
 
 // @f4 0x140706e80
 namespace ns_BGSProcedureTreeStackedExecState_SaveGame {
-struct ByteWriter
+struct BGSSaveFormBuffer
 {
     char pad00[8];
-    uint8_t* data;              // 0x08
-    uint32_t capacity;          // 0x10
-    uint32_t size;              // 0x14
+    uint8_t* Buffer;              // 0x08
+    uint32_t iBufferSize;          // 0x10
+    uint32_t iBufferPosition;              // 0x14
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(ByteWriter* writer, uint32_t newCapacity);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* writer, uint32_t newCapacity);
 
 class BGSProcedureTreeStackedExecState
 {
@@ -2505,23 +2505,23 @@ public:
     virtual void GetDialogueTopicSelection();
     virtual void GetHoldPositionLocation();
     virtual void QType();
-    virtual void SaveGame(ByteWriter* writer);
+    virtual void SaveGame(BGSSaveFormBuffer* writer);
 
-    void BGSProcedureTreeOneChildExecState_SaveGame(ByteWriter* writer);
+    void BGSProcedureTreeOneChildExecState_SaveGame(BGSSaveFormBuffer* writer);
 
     char pad08[8];
     uint32_t value10;
 };
 
-void BGSProcedureTreeStackedExecState::SaveGame(ByteWriter* writer)
+void BGSProcedureTreeStackedExecState::SaveGame(BGSSaveFormBuffer* writer)
 {
     BGSProcedureTreeOneChildExecState_SaveGame(writer);
     uint32_t value = value10;
-    uint32_t newSize = writer->size + 4;
-    if (newSize > writer->capacity)
+    uint32_t newSize = writer->iBufferPosition + 4;
+    if (newSize > writer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    *(uint32_t*)(writer->data + writer->size) = value;
-    writer->size = newSize;
+    *(uint32_t*)(writer->Buffer + writer->iBufferPosition) = value;
+    writer->iBufferPosition = newSize;
 }
 }   // namespace ns_BGSProcedureTreeStackedExecState_SaveGame
 
@@ -2539,10 +2539,10 @@ extern "C" void BGSProcedureTreeStackedExecState_LoadGame(void* self, void* dst)
 
 // @f4 0x140706f20
 namespace ns_BGSProcedureTreeStackedExecState_InitLoadGame {
-struct BGSProcedureTreeSequenceExecState_InitLoadGame_Object
+struct BGSProcedureTreeStackedExecState
 {
     uint64_t unk00;
-    void* unk08;
+    void* pChildState;
 };
 
 struct BGSProcedureTreeSequenceExecState_InitLoadGame_VirtualTable
@@ -2560,9 +2560,9 @@ struct BGSProcedureTreeSequenceExecState_InitLoadGame_VirtualTable
 
 extern "C" void BGSProcedureTreeSequenceExecState_InitLoadGame_VirtualMethod(void* rdx);
 
-extern "C" void BGSProcedureTreeStackedExecState_InitLoadGame(BGSProcedureTreeSequenceExecState_InitLoadGame_Object* rcx)
+extern "C" void BGSProcedureTreeStackedExecState_InitLoadGame(BGSProcedureTreeStackedExecState* rcx)
 {
-    void* obj = rcx->unk08;
+    void* obj = rcx->pChildState;
 
     if (obj != nullptr)
     {
@@ -2736,28 +2736,28 @@ public:
 };
 
 // The data a package run shares with every procedure in its tree.
-struct ProcedureContextData
+struct BGSProcessParams
 {
     Actor* pActor;               // 00
-    void* unk08;                 // 08
-    void* unk10;                 // 10
-    ActorPackage* pActorPackage; // 18
+    void* pQuest;                 // 08
+    void* PackageData;                 // 10
+    ActorPackage* rActorPackage; // 18
     char pad20[0x10];
-    bool unk30;                  // 30
-    bool unk31;                  // 31
+    bool bPackageDone;                  // 30
+    bool bEvaluateConditions;                  // 31
 };
 
 class BGSProcessContext
 {
 public:
-    BGSProcessContext(ProcedureContextData* apData, IProcedureTreeExecState* apExecState, bool abUnk12) :
+    BGSProcessContext(BGSProcessParams* apData, IProcedureTreeExecState* apExecState, bool abUnk12) :
         pData(apData), pExecState(apExecState), bNodeComplete(false), bNodeSucceeded(false), bUnk12(abUnk12)
     {
     }
 
     void SetNodeSucceeded();
 
-    ProcedureContextData* pData;          // 00
+    BGSProcessParams* pData;          // 00
     IProcedureTreeExecState* pExecState;  // 08
     bool bNodeComplete;                   // 10
     bool bNodeSucceeded;                  // 11
@@ -2830,12 +2830,12 @@ void BGSProcedureTreeSimultaneous::Process(BGSProcessContext& arContext) const
     TESPackage* pRunningTESPackage = pRunningPackage ? pRunningPackage->pPackage : 0;
 
     // Start the children whose conditions now pass and drop the ones whose conditions fail.
-    if (!pExecState->kChildren.size || arContext.pData->unk31) {
+    if (!pExecState->kChildren.size || arContext.pData->bEvaluateConditions) {
         ConditionCheckParams conditionParams;
         conditionParams.pActionRef = arContext.pData->pActor;
-        conditionParams.InitFromForm(arContext.pData->pActorPackage->pPackage);
+        conditionParams.InitFromForm(arContext.pData->rActorPackage->pPackage);
         conditionParams.pActor = arContext.pData->pActor;
-        conditionParams.pRunningPackageData = arContext.pData->unk10;
+        conditionParams.pRunningPackageData = arContext.pData->PackageData;
         const uint32_t uiChildCount = children.size;
         for (uint32_t i = 0; i < uiChildCount; ++i) {
             IProcedureTreeItem* pChild = children[i];
@@ -2858,7 +2858,7 @@ void BGSProcedureTreeSimultaneous::Process(BGSProcessContext& arContext) const
     if (!IsFlagSet(1)) {
         iRemaining = iRemaining > 0;
     }
-    const bool bApplyOverrides = arContext.pData->unk31;
+    const bool bApplyOverrides = arContext.pData->bEvaluateConditions;
     for (BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::iterator it = pExecState->kChildren.begin(), itEnd = pExecState->kChildren.end(); it != itEnd; ++it) {
         BGSProcedureTreeSimultaneousExecState::ChildInfo info = *it;
         IProcedureTreeItem* pChild = children[info.uiChildIndex];
@@ -2892,22 +2892,22 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct BGSProcedureBase_SetFlagOverrides_Struct
+struct BGSProcedureTreeSimultaneous
 {
     uint64_t unk00[6];
-    void* unk30;
+    void* pFlagOverrides;
 };
 
-extern "C" void BGSProcedureTreeSimultaneous_SetFlagOverrides(BGSProcedureBase_SetFlagOverrides_Struct* self, void* newPtr)
+extern "C" void BGSProcedureTreeSimultaneous_SetFlagOverrides(BGSProcedureTreeSimultaneous* self, void* newPtr)
 {
-    void* oldPtr = self->unk30;
+    void* oldPtr = self->pFlagOverrides;
     if (oldPtr != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldPtr, false);
     }
-    self->unk30 = newPtr;
+    self->pFlagOverrides = newPtr;
 }
 }   // namespace ns_BGSProcedureTreeSimultaneous_SetFlagOverrides
 
@@ -3163,14 +3163,14 @@ bool BGSProcedureTreeSimultaneous::GetCanSucceed()
 namespace ns_BGSProcedureTreeSimultaneousExecState_ChildInfo_SaveGame {
 extern const char str_empty[];
 
-struct Object2 {
+struct BGSSaveFormBuffer {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-struct Source {
+struct ChildInfo {
     uint32_t value;
     uint8_t unk04[4];
     void* object;
@@ -3183,23 +3183,23 @@ struct Object {
     virtual void unk18();
     virtual void unk20();
     virtual void* unk28();
-    virtual void unk30(Object2* buffer, void* arg);
+    virtual void unk30(BGSSaveFormBuffer* buffer, void* arg);
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(Object2* buffer, uint32_t capacity);
-void BGSSaveGameBuffer_SaveString(Object2* buffer, const void* data, uint32_t size);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t capacity);
+void BGSSaveGameBuffer_SaveString(BGSSaveFormBuffer* buffer, const void* data, uint32_t size);
 void* BSFixedString_QString(void* something);
 
-void BGSProcedureTreeSimultaneousExecState_ChildInfo_SaveGame(Source* source, Object2* buffer, void* arg)
+void BGSProcedureTreeSimultaneousExecState_ChildInfo_SaveGame(ChildInfo* source, BGSSaveFormBuffer* buffer, void* arg)
 {
     uint32_t value = source->value;
-    uint32_t newSize = buffer->size + 4;
+    uint32_t newSize = buffer->iBufferPosition + 4;
 
-    if (newSize > buffer->capacity)
+    if (newSize > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
 
-    *(uint32_t*)(buffer->data + buffer->size) = value;
-    buffer->size = newSize;
+    *(uint32_t*)(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = newSize;
 
     Object* object = (Object*)source->object;
     if (object)
@@ -3222,13 +3222,13 @@ namespace ns_BGSProcedureTreeSimultaneousExecState_SaveGame {
 struct FixedString;
 struct ProcedureSaveContext;
 struct ProcedureState;
-struct SaveBuffer;
+struct BGSSaveFormBuffer;
 
 struct ProcedureDispatch
 {
     void (*stateOperations[5])();
     const FixedString* (*getTypeName)(ProcedureState*);
-    void (*save)(ProcedureState*, SaveBuffer*, ProcedureSaveContext*);
+    void (*save)(ProcedureState*, BGSSaveFormBuffer*, ProcedureSaveContext*);
 };
 
 struct ProcedureState
@@ -3256,29 +3256,29 @@ struct BGSProcedureTreeSimultaneousExecState
     ChildStates children;
 };
 
-void BGSSaveGameBuffer_SaveVariableSizedValue(SaveBuffer* buffer, uint32_t value);
-void BGSSaveGameBuffer_ExpandBuffer(SaveBuffer* buffer, uint32_t minimumCapacity);
-void BGSSaveGameBuffer_SaveString(SaveBuffer* buffer, const char* text, uint32_t flags);
+void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveFormBuffer* buffer, uint32_t value);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t minimumCapacity);
+void BGSSaveGameBuffer_SaveString(BGSSaveFormBuffer* buffer, const char* text, uint32_t flags);
 const char* BSFixedString_QString(const FixedString* text);
 
-struct SaveBuffer
+struct BGSSaveFormBuffer
 {
     void* context;
-    char* data;
-    uint32_t capacity;
-    uint32_t position;
+    char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 
     void WriteIndex(uint32_t index)
     {
-        uint32_t nextPosition = position + sizeof(index);
-        if (nextPosition > capacity)
+        uint32_t nextPosition = iBufferPosition + sizeof(index);
+        if (nextPosition > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(this, nextPosition);
-        memcpy(data + position, &index, sizeof(index));
-        position = nextPosition;
+        memcpy(Buffer + iBufferPosition, &index, sizeof(index));
+        iBufferPosition = nextPosition;
     }
 };
 
-void BGSProcedureTreeSimultaneousExecState_SaveGame(BGSProcedureTreeSimultaneousExecState* state, SaveBuffer* buffer,
+void BGSProcedureTreeSimultaneousExecState_SaveGame(BGSProcedureTreeSimultaneousExecState* state, BGSSaveFormBuffer* buffer,
                    ProcedureSaveContext* context)
 {
     ChildStates* children = &state->children;
@@ -3309,22 +3309,22 @@ struct Entry {
     uint8_t unk00[0x10];
 };
 
-struct Owner {
+struct BGSProcedureTreeSimultaneousExecState {
     uint8_t unk00[8];
-    Entry* entries;
+    Entry* ChildInfoA_pBuffer;
 };
 
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
 void BSTArray_SetSize_BGSProcedureTreeSimultaneousExecState(Entry** array, uint32_t count);
 void BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(Entry* entry, void* stream, void* context);
 
-void BGSProcedureTreeSimultaneousExecState_LoadGame(Owner* owner, void* stream, void* context)
+void BGSProcedureTreeSimultaneousExecState_LoadGame(BGSProcedureTreeSimultaneousExecState* owner, void* stream, void* context)
 {
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
-    BSTArray_SetSize_BGSProcedureTreeSimultaneousExecState(&owner->entries, count);
+    BSTArray_SetSize_BGSProcedureTreeSimultaneousExecState(&owner->ChildInfoA_pBuffer, count);
     for (uint32_t i = 0; i < count; i++)
     {
-        Entry* entry = &owner->entries[i];
+        Entry* entry = &owner->ChildInfoA_pBuffer[i];
         BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(entry, stream, context);
     }
 }
@@ -3689,16 +3689,16 @@ struct IndexArray : public BSTArrayHeapAllocator, public BSTArrayBase
     uint32_t& operator[](uint32_t i) { return ((uint32_t*)data)[i]; }
 };
 
-struct Deck {
+struct BGSProcedureTreeRandomExecState {
     char pad[0x10];
-    uint32_t position;      // 0x10
+    uint32_t iPermutationArrayIndex;      // 0x10
     char pad14[4];
     IndexArray order;        // 0x18
     void BGSProcedureTreeRandomExecState_CreateNewPermutation();
 };
 
-void Deck::BGSProcedureTreeRandomExecState_CreateNewPermutation() {
-    position = 0;
+void BGSProcedureTreeRandomExecState::BGSProcedureTreeRandomExecState_CreateNewPermutation() {
+    iPermutationArrayIndex = 0;
     uint32_t count = order.size;
     for (uint32_t i = 0; i < count; ++i)
         order[i] = i;
@@ -3806,34 +3806,34 @@ void BGSProcedureTreeRandomExecState_SaveGame(BGSProcedureTreeRandomExecState* a
 
 // @f4 0x140707e20
 namespace ns_BGSProcedureTreeRandomExecState_LoadGame {
-struct Owner {
+struct BGSProcedureTreeRandomExecState {
     uint8_t unk00[0x10];
-    uint32_t value;
-    uint32_t* array;
+    uint32_t iPermutationArrayIndex;
+    uint32_t* iPermutationA_pBuffer;
 };
 
-void BGSProcedureTreeOneChildExecState_LoadGame(Owner* owner);
+void BGSProcedureTreeOneChildExecState_LoadGame(BGSProcedureTreeRandomExecState* owner);
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* destination, uint32_t size, uint32_t count);
 void BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(uint32_t** array, uint32_t count);
 
-void BGSProcedureTreeRandomExecState_LoadGame(Owner* owner, void* stream)
+void BGSProcedureTreeRandomExecState_LoadGame(BGSProcedureTreeRandomExecState* owner, void* stream)
 {
     BGSProcedureTreeOneChildExecState_LoadGame(owner);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &owner->value, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &owner->iPermutationArrayIndex, 4, 4);
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
-    BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(&owner->array, count);
+    BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(&owner->iPermutationA_pBuffer, count);
     for (uint32_t i = 0; i < count; i++)
-        BGSLoadGameBuffer_LoadDataEndian(stream, &owner->array[i], 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(stream, &owner->iPermutationA_pBuffer[i], 4, 4);
 }
 }   // namespace ns_BGSProcedureTreeRandomExecState_LoadGame
 
 // @f4 0x140707ec0
 namespace ns_BGSProcedureTreeRandomExecState_InitLoadGame {
-struct BGSProcedureTreeSequenceExecState_InitLoadGame_Object
+struct BGSProcedureTreeRandomExecState
 {
     uint64_t unk00;
-    void* unk08;
+    void* pChildState;
 };
 
 struct BGSProcedureTreeSequenceExecState_InitLoadGame_VirtualTable
@@ -3850,9 +3850,9 @@ struct BGSProcedureTreeSequenceExecState_InitLoadGame_VirtualTable
 };
 
 
-extern "C" void BGSProcedureTreeRandomExecState_InitLoadGame(BGSProcedureTreeSequenceExecState_InitLoadGame_Object* rcx)
+extern "C" void BGSProcedureTreeRandomExecState_InitLoadGame(BGSProcedureTreeRandomExecState* rcx)
 {
-    void* obj = rcx->unk08;
+    void* obj = rcx->pChildState;
 
     if (obj != nullptr)
     {
@@ -3898,13 +3898,13 @@ namespace ns_ApplyFlagOverrides {
 
 struct Actor;
 struct ActorPackage;
-struct FlagOverrides;
-struct TaskQueue;
+struct BGSPackageFlagOverrides;
+struct TaskQueueInterface;
 struct HandleManager;
 
-struct FlagOverrides
+struct BGSPackageFlagOverrides
 {
-    uint32_t unk00;
+    uint32_t iPackageFlagsOverrideToTrue;
     uint8_t flags;
 };
 
@@ -3931,7 +3931,7 @@ struct Package
     virtual void unk058();
     virtual bool unk060();
     virtual void unk068();
-    virtual FlagOverrides* unk070();
+    virtual BGSPackageFlagOverrides* unk070();
     virtual void unk078();
     virtual bool unk080();
 };
@@ -3952,7 +3952,7 @@ struct HandleManager
     uint32_t unk00;
 };
 
-struct TaskQueue
+struct TaskQueueInterface
 {
 };
 
@@ -4189,18 +4189,18 @@ struct Holder
 };
 
 extern HandleManager hPlayer_2;
-extern TaskQueue* TaskQueueInterface_pInstance;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern float real_42c80000;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-void ActorPackage_ApplyFlagOverrides(ActorPackage* package, FlagOverrides* overrides);
+void ActorPackage_ApplyFlagOverrides(ActorPackage* package, BGSPackageFlagOverrides* overrides);
 int TESPackage_QInterruptOverrideType(void* obj);
 void AIProcess_CalculateIgnoreCombatState(AIProcess* ai, Actor* actor, void* package);
 bool Actor_IsInActiveCombat(Actor* actor);
 void AIProcess_SetActorsAnimation(AIProcess* ai, Actor* actor, int anim, bool flag);
 bool __declspec(noalias) BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(HandleManager* manager, SmartPointer* out);
 uint64_t Actor_GetActorHandle(Actor* actor, uint32_t* out);
-void TaskQueueInterface_QueueAddFollower(TaskQueue* queue, uint32_t* first, uint64_t second, float scale);
+void TaskQueueInterface_QueueAddFollower(TaskQueueInterface* queue, uint32_t* first, uint64_t second, float scale);
 bool Actor_IsFollowing_2(Actor* actor, Actor* other);
 void AIProcess_SetFollowTarget(AIProcess* ai, uint32_t* value);
 
@@ -4239,7 +4239,7 @@ void ApplyFlagOverrides(Holder* holder, Package* package)
         if ((uint8_t)(actorPackage->flags >> 4) & 1)
         {
             uint32_t handle1 = hPlayer_2.unk00;
-            TaskQueue* queue = TaskQueueInterface_pInstance;
+            TaskQueueInterface* queue = TaskQueueInterface_pInstance;
             uint32_t handle2;
             uint64_t returned = Actor_GetActorHandle(actor, &handle2);
             TaskQueueInterface_QueueAddFollower(queue, &handle1, returned, real_42c80000);
@@ -4818,18 +4818,18 @@ template unsigned SortedInsert(BSTArray<BGSProcedureTreeSimultaneousExecState::C
 namespace ns_BGSTypedItem_ctor {
 struct Condition;
 struct ProcedureDispatch;
-struct ConditionList {
-    Condition* first;
+struct TESCondition {
+    Condition* pHead;
 };
 
 extern const ProcedureDispatch BGSProcedureTreeConditionalItem_vftable;
 extern const ProcedureDispatch BGSTypedItem_vftable;
 
-ConditionList* TESCondition_ctor(ConditionList* conditions);
+TESCondition* TESCondition_ctor(TESCondition* conditions);
 
 struct TypedProcedureItem {
     const ProcedureDispatch* dispatch;
-    ConditionList conditions;
+    TESCondition conditions;
 
     TypedProcedureItem* BGSTypedItem_ctor();
 };
@@ -4888,18 +4888,18 @@ void* DeleteBGSTypedItemOfBGSProcedureTreeProcedure(void* object, uint32_t flags
 
 // @f4 0x140708cc0
 namespace ns_BGSProcedureTreeProcedure_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct BGSProcedureTreeProcedure;
+struct IProcedure;
 
-struct Object
+struct BGSProcedureTreeProcedure
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    Object2* m10; // +0x10
+    IProcedure* pProcedure; // +0x10
 };
 
-struct Object2
+struct IProcedure
 {
     virtual void* vf0(int);
 };
@@ -4913,12 +4913,12 @@ void* TESCondition_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSProcedureTreeProcedure_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSProcedureTreeProcedure_scalar_deleting_dtor(BGSProcedureTreeProcedure* apArg1, int apArg2)
 {
     apArg1->m0 = BGSProcedureTreeProcedure_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->pProcedure != 0)
     {
-        apArg1->m10->vf0(1);
+        apArg1->pProcedure->vf0(1);
     }
     apArg1->m0 = BGSProcedureTreeConditionalItem_vftable;
     TESCondition_dtor(&apArg1->m8);
@@ -5164,9 +5164,9 @@ namespace ns_BSTArray_Insert_BGSProcedureTreeSimultaneousExecState {
 // BSTArray_Insert_BGSProcedureTreeSimultaneousExecState: inserts a 16-byte element at a given index of an engine array.
 // src: RTTI (?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@)
 
-struct ArrayElement {
+struct ChildInfo {
     void* first;
-    void* second;
+    void* pExecState;
 };
 
 class ElementArray {
@@ -5178,14 +5178,14 @@ public:
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
                    void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_Insert_BGSProcedureTreeSimultaneousExecState(ElementArray* array, uint32_t index, const ArrayElement& value)
+bool BSTArray_Insert_BGSProcedureTreeSimultaneousExecState(ElementArray* array, uint32_t index, const ChildInfo& value)
 {
     void* data = array->allocator.data;
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, index, sizeof(ArrayElement));
+    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, index, sizeof(ChildInfo));
     if (inserted) {
-        ArrayElement* slot = static_cast<ArrayElement*>(array->allocator.data) + index;
+        ChildInfo* slot = static_cast<ChildInfo*>(array->allocator.data) + index;
         if (slot)
             *slot = value;
     }
@@ -5254,23 +5254,23 @@ const BSFixedString& BGSTypedItem<BGSProcedureTreeProcedure, BGSProcedureTreeCon
 
 // @f4 0x1407091a0
 namespace ns_BGSProcessContext_QVisitor {
-struct Inner
+struct BGSProcessParams
 {
     uint8_t unk00[0x20];
     void* value; // 0x20
 };
 
-struct Object
+struct BGSProcessContext
 {
     void* BGSProcessContext_QVisitor() const;
 
-    Inner* inner; // 0x00
+    BGSProcessParams* rParams; // 0x00
 };
 
 // Returns the inner object's value.
-void* Object::BGSProcessContext_QVisitor() const
+void* BGSProcessContext::BGSProcessContext_QVisitor() const
 {
-    return inner->value;
+    return rParams->value;
 }
 }   // namespace ns_BGSProcessContext_QVisitor
 

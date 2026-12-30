@@ -69,25 +69,25 @@ bool BGSStoryManager_lambda_4b841932_operator_call(void* context, ManagedObject*
 
 // @f4 0x1407ee6b0
 namespace ns_BGSStoryManager_dtor {
-struct Object;
-class Type1_48;
+struct BGSStoryManager;
+class BGSStoryManagerQuestFinder;
 
 struct Member20_Object
 {
 	char data[0x28];
 };
 
-struct Object
+struct BGSStoryManager
 {
 	void** pVtable;
 	char pad08[0x18];
 	Member20_Object k20;
-	Type1_48* p48;
+	BGSStoryManagerQuestFinder* pVisitor;
 	char pad50[0x8];
-	unsigned __int64 u58;
+	unsigned __int64 pLog;
 };
 
-class Type1_48
+class BGSStoryManagerQuestFinder
 {
 
 public:
@@ -102,9 +102,9 @@ void BSLog_dtor(unsigned __int64);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableBase_dtor_BGSRegisteredStoryEvent(void*);
 
-void BGSStoryManager_dtor(Object* apThis)
+void BGSStoryManager_dtor(BGSStoryManager* apThis)
 {
-	unsigned __int64 u582 = apThis->u58;
+	unsigned __int64 u582 = apThis->pLog;
 	apThis->pVtable = BGSStoryManager_vftable;
 	if (u582)
 	{
@@ -115,7 +115,7 @@ void BGSStoryManager_dtor(Object* apThis)
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u582, false);
 	}
-	Type1_48* p482 = apThis->p48;
+	BGSStoryManagerQuestFinder* p482 = apThis->pVisitor;
 	if (p482)
 	{
 	p482->V0(1);
@@ -808,7 +808,7 @@ void BGSStoryManager::RemoveEventNode(const BGSRegisteredStoryEvent *apEvent) {
 
 // @f4 0x1407ef270
 namespace ns_BGSStoryManager_GetNodeForEvent {
-struct Object;
+struct BGSStoryManager;
 
 void BSCRC32_GenerateCRC_uint64(unsigned int*, unsigned __int64, unsigned int);
 
@@ -872,17 +872,17 @@ inline bool Get(HashTable0& aTable, const unsigned __int64& arKey, unsigned __in
 }
 
 #pragma pack(push, 1)
-struct Object
+struct BGSStoryManager
 {
 	char pad00[0x18];
-	HashTable0 k18;
+	HashTable0 EventBranchMap;
 };
 #pragma pack(pop)
 
-unsigned __int64 BGSStoryManager_GetNodeForEvent(Object* apThis, unsigned __int64 auiArg1)
+unsigned __int64 BGSStoryManager_GetNodeForEvent(BGSStoryManager* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 hv0;
-	bool r0 = Get(apThis->k18, auiArg1, hv0);
+	bool r0 = Get(apThis->EventBranchMap, auiArg1, hv0);
 	if (r0)
 	{
 	return hv0;
@@ -899,25 +899,25 @@ struct SetEntry {
     SetEntry* next;
 };
 
-struct SetContainer {
+struct BGSStoryManager {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* pRoot;
     uint8_t unk18[0x0c];
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
+    uint32_t EventBranchMap_uiSize;
+    uint32_t EventBranchMap_uiFree;
+    uint32_t EventBranchMap_uiLastFree;
     uint8_t unk30[0x10];
-    SetEntry* buckets;
+    SetEntry* EventBranchMap_pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_BGSRegisteredStoryEvent(SetEntry* entry, void** value);
 
-void BGSStoryManager_ClearData(SetContainer* container)
+void BGSStoryManager_ClearData(BGSStoryManager* container)
 {
-    SetEntry* entry = container->buckets;
+    SetEntry* entry = container->EventBranchMap_pTable;
     void* zero = 0;
     if (entry != 0) {
-        uint32_t remaining = container->unk24;
+        uint32_t remaining = container->EventBranchMap_uiSize;
         if (remaining != 0) {
             do {
                 --remaining;
@@ -929,11 +929,11 @@ void BGSStoryManager_ClearData(SetContainer* container)
             } while (remaining != 0);
         }
     } else {
-        container->unk24 = 0;
+        container->EventBranchMap_uiSize = 0;
     }
-    container->unk28 = container->unk24;
-    (&container->unk2c)[0] = container->unk24;
-    container->unk10 = zero;
+    container->EventBranchMap_uiFree = container->EventBranchMap_uiSize;
+    (&container->EventBranchMap_uiLastFree)[0] = container->EventBranchMap_uiSize;
+    container->pRoot = zero;
 }
 }   // namespace ns_BGSStoryManager_ClearData
 
@@ -959,7 +959,7 @@ int BGSStoryManager_lambda_91f50bad_operator_call(void* self, Owner6* obj)
 
 // @f4 0x1407ef3b0
 namespace ns_BGSStoryManager_lambda_91f50bad_helper_func_cdecl {
-class BGSStoryManager_lambda_91f50bad_helper_func_cdecl_Object
+class BGSBaseAlias
 {
 public:
     virtual void Unk000();
@@ -971,7 +971,7 @@ public:
 };
 
 // Reasoned: runs the object, if any; returns 1.
-uint32_t BGSStoryManager_lambda_91f50bad_helper_func_cdecl(BGSStoryManager_lambda_91f50bad_helper_func_cdecl_Object* object)
+uint32_t BGSStoryManager_lambda_91f50bad_helper_func_cdecl(BGSBaseAlias* object)
 {
     if (object)
         object->Run();
@@ -1855,16 +1855,16 @@ struct VisitorArray {
     uint32_t size;
 };
 
-struct StoryVisitor {
+struct BGSStoryManagerTreeVisitor {
     void* vtable;
     uint8_t unk08[0x18];
-    VisitorArray array;
+    VisitorArray CursorAncestry;
 };
 
-void BGSStoryManagerTreeVisitor_dtor(StoryVisitor* visitor)
+void BGSStoryManagerTreeVisitor_dtor(BGSStoryManagerTreeVisitor* visitor)
 {
     visitor->vtable = &BGSStoryManagerTreeVisitor_vftable;
-    VisitorArray* array = &visitor->array;
+    VisitorArray* array = &visitor->CursorAncestry;
 
     if (array->allocator.data != 0)
     {
@@ -1982,15 +1982,15 @@ void* BGSStoryManager_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1407f06c0
 namespace ns_BGSStoryManagerQuestFinder_scalar_deleting_dtor {
-struct Object;
+struct BGSStoryManagerQuestFinder;
 
-struct Object
+struct BGSStoryManagerQuestFinder
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* CursorAncestry_pBuffer; // +0x20
     uint8_t pad28[0x8];
-    int m30; // +0x30
+    int CursorAncestry_iSize; // +0x30
     uint8_t pad34[0x34];
     unsigned char m68; // +0x68
     uint8_t pad69[0x2f];
@@ -2008,18 +2008,18 @@ void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-void* BGSStoryManagerQuestFinder_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSStoryManagerQuestFinder_scalar_deleting_dtor(BGSStoryManagerQuestFinder* apArg1, int apArg2)
 {
     BSTScatterTableBase_dtor_TESQuest_BSTSetKeyValuePolicy(&apArg1->m98, apArg2);
     BSTScatterTableBase_dtor_BGSStoryManagerQuestNode(&apArg1->m68);
     apArg1->m0 = BGSStoryManagerTreeVisitor_vftable;
-    if ((&apArg1->m20)[0] != 0)
+    if ((&apArg1->CursorAncestry_pBuffer)[0] != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m20);
-        apArg1->m30 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->CursorAncestry_pBuffer);
+        apArg1->CursorAncestry_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m30);
-    BSTArrayHeapAllocator_dtor(&apArg1->m20);
+    BSTArrayBase_dtor(&apArg1->CursorAncestry_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->CursorAncestry_pBuffer);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2051,11 +2051,11 @@ struct ItemArray : BSTArrayHeapAllocator {
     }
 };
 
-struct Visitor {
+struct BGSStoryManagerTreeVisitor {
     void* vtable;
-    uint64_t unk08;
+    uint64_t pTimer;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pLastQuestParent;
     ItemArray items;
 };
 
@@ -2065,7 +2065,7 @@ extern void* BGSStoryManagerTreeVisitor_vftable;
 
 void MemoryManager_UpdateInitState(uint64_t*, int*);
 
-Visitor* BGSStoryManagerTreeVisitor_scalar_deleting_dtor(Visitor* visitor, int flags)
+BGSStoryManagerTreeVisitor* BGSStoryManagerTreeVisitor_scalar_deleting_dtor(BGSStoryManagerTreeVisitor* visitor, int flags)
 {
     visitor->vtable = &BGSStoryManagerTreeVisitor_vftable;
     visitor->items.Destroy();
@@ -2440,19 +2440,19 @@ void* BSTSetKeyValuePolicy_TESQuest_TESQuest_QKey(void* object)
 // @f4 0x1407f0cd0
 namespace ns_BGSStoryManagerNodeBase_QParent {
 // An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+struct BGSStoryManagerNodeBase
 {
     uint64_t unk00; // 000
-    uint64_t unk08; // 008
+    uint64_t SourceFiles; // 008
     uint64_t unk10; // 010
     uint64_t unk18; // 018
     uint64_t unk20; // 020
-    uint64_t unk28; // 028
+    uint64_t pParent; // 028
 };
 
-uint64_t BGSStoryManagerNodeBase_QParent(Word28Holder* object)
+uint64_t BGSStoryManagerNodeBase_QParent(BGSStoryManagerNodeBase* object)
 {
-    return object->unk28;
+    return object->pParent;
 }
 }   // namespace ns_BGSStoryManagerNodeBase_QParent
 

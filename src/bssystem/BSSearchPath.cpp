@@ -40,10 +40,10 @@ bool BSSearchPath_Access(const BSSearchPath*)
 namespace ns_BSSearchPath_GetBSSearchPath {
 struct MemoryManager;
 
-struct SearchPath
+struct NiSearchPath
 {
     const void* vtable;
-    uint32_t flags;
+    uint32_t m_uiNextPath;
     char directory[260];
     char filename[260];
 };
@@ -54,14 +54,14 @@ extern const void* BSSearchPath_vftable;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-SearchPath* NiSearchPath_ctor(SearchPath* path);
+NiSearchPath* NiSearchPath_ctor(NiSearchPath* path);
 
-SearchPath* BSSearchPath_GetBSSearchPath()
+NiSearchPath* BSSearchPath_GetBSSearchPath()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    SearchPath* path = static_cast<SearchPath*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(SearchPath), 0, false));
+    NiSearchPath* path = static_cast<NiSearchPath*>(
+        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiSearchPath), 0, false));
     if (path)
     {
         NiSearchPath_ctor(path);

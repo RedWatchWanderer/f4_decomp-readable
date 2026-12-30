@@ -5676,22 +5676,22 @@ CombatPathT_SharedPathT_Path_RequestStandard_DestinationRef* CombatPathT_SharedP
 // @f4 0x141219c40
 namespace ns_CombatPathT_scalar_deleting_dtor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath {
 struct StraightCombatPath;
-struct PathRequest;
+struct CombatPathingRequest;
 struct MemoryManager;
 
 struct PathRequestDispatch
 {
-    void (*destroy)(PathRequest*, unsigned);
+    void (*destroy)(CombatPathingRequest*, unsigned);
 };
 
-struct PathRequest
+struct CombatPathingRequest
 {
     PathRequestDispatch* dispatch;
-    long referenceCount;
+    long uiRefCount;
 
     void Release()
     {
-        if (_InterlockedDecrement(&referenceCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             dispatch->destroy(this, 1);
     }
 };
@@ -5729,7 +5729,7 @@ struct StraightCombatPath
     uint64_t pathData80;
     uint64_t pathData88;
     uint64_t pathData90;
-    PathRequest* request;
+    CombatPathingRequest* request;
 
     StraightCombatPath* CombatPathT_scalar_deleting_dtor_CombatPathRequestStraightPath(unsigned deleteFlags);
 };
@@ -6990,7 +6990,7 @@ CombatPathT_Path_RequestStandard_DestinationActor* CombatPathT_Path_RequestStand
 namespace ns_CombatPathT_scalar_deleting_dtor_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 struct MemoryManager;
 
-struct PathDestination
+struct CombatPathingRequest
 {
     virtual void Destroy(uint32_t flags);
     volatile long references;
@@ -7002,7 +7002,7 @@ struct LocationCombatPath
     std::aligned_storage<0xc, 4>::type baseState;
     uint32_t status;
     std::aligned_storage<0x28, 8>::type requestState;
-    PathDestination* destination;
+    CombatPathingRequest* destination;
 };
 
 extern const void* CombatPathT_vftable_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation[];
@@ -7020,7 +7020,7 @@ LocationCombatPath* CombatPathT_scalar_deleting_dtor_CombatPathRequestStandard(L
     if (path->status - 1u <= 3u)
         CombatPath_Fail(path);
 
-    PathDestination* destination = path->destination;
+    CombatPathingRequest* destination = path->destination;
     if (destination && _InterlockedDecrement(&destination->references) == 0)
         destination->Destroy(1);
 
@@ -7181,7 +7181,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member168
+struct CombatPathingGoalPolicyFollow
 {
 	char data[0x8];
 };
@@ -7189,7 +7189,7 @@ struct Member168
 struct Object
 {
 	char pad00[0x168];
-	Member168 k168;
+	CombatPathingGoalPolicyFollow k168;
 };
 void CombatPathingGoalPolicyFollow_dtor(void* apThis);
 void CombatPathingRequest_dtor(Object* apThis);
@@ -7210,30 +7210,30 @@ Object* CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicy
 
 // @f4 0x14121b080
 namespace ns_CombatFollowTargetPathController_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct CombatFollowTargetPathController;
+struct CombatAimController;
+struct CombatPathController;
 
-struct Object
+struct CombatFollowTargetPathController
 {
     uint8_t pad0[0x10];
-    Object3* m10; // +0x10
+    CombatPathController* spNextController; // +0x10
     uint8_t pad18[0x10];
-    Object2* m28; // +0x28
+    CombatAimController* spAimController; // +0x28
 };
 
-struct Object2
+struct CombatAimController
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct CombatPathController
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -7243,21 +7243,21 @@ void* CombatObjectBase_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* CombatFollowTargetPathController_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* CombatFollowTargetPathController_scalar_deleting_dtor(CombatFollowTargetPathController* apArg1, int apArg2)
 {
-    if (apArg1->m28 != 0)
+    if (apArg1->spAimController != 0)
     {
-        Object2* value = apArg1->m28;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m28->m8);
+        CombatAimController* value = apArg1->spAimController;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spAimController->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1(apArg2);
         }
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->spNextController != 0)
     {
-        Object3* value3 = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
+        CombatPathController* value3 = apArg1->spNextController;
+        if (_InterlockedDecrement((long*)&apArg1->spNextController->m_uiRefCount) == 0)
         {
             value3->vf1();
         }
@@ -8664,7 +8664,7 @@ extern "C" void CombatPathingRequest_ctor(void* obj);
 extern "C" char CombatPathingRequestStandard_vftable[];
 
 // Pathing request object: refcounted at +8.  src: reasoned name
-struct PathRequest {
+struct CombatPathingRequestStandard {
     void** vtable;          // +0
     volatile long refs;     // +8
     char pad00c[0x160];
@@ -8672,18 +8672,18 @@ struct PathRequest {
 
 // Virtual table of the pathing request.  src: reasoned name
 struct PathVtbl {
-    void (*destroy)(PathRequest* self, int flags);      // +0
+    void (*destroy)(CombatPathingRequestStandard* self, int flags);      // +0
     void* pad008;
-    void (*notify)(PathRequest* self, PathRequest* other);   // +0x10
+    void (*notify)(CombatPathingRequestStandard* self, CombatPathingRequestStandard* other);   // +0x10
 };
 
 // Creates a standard pathing request and installs it in the slot.  src: reasoned name
-PathRequest* CombatPathRequest_CombatPathingRequestStandard_CloneRequest(PathRequest** slot)
+CombatPathingRequestStandard* CombatPathRequest_CombatPathingRequestStandard_CloneRequest(CombatPathingRequestStandard** slot)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    PathRequest* obj = (PathRequest*)((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x168, 0, false);
+    CombatPathingRequestStandard* obj = (CombatPathingRequestStandard*)((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x168, 0, false);
     if (obj) {
         CombatPathingRequest_ctor(obj);
         obj->vtable = (void**)CombatPathingRequestStandard_vftable;
@@ -8691,10 +8691,10 @@ PathRequest* CombatPathRequest_CombatPathingRequestStandard_CloneRequest(PathReq
         obj = 0;
     }
 
-    PathRequest* old = *slot;
+    CombatPathingRequestStandard* old = *slot;
     ((PathVtbl*)old->vtable)->notify(old, obj);
 
-    PathRequest* current = *slot;
+    CombatPathingRequestStandard* current = *slot;
     if (obj != current) {
         if (obj)
             _InterlockedIncrement(&obj->refs);

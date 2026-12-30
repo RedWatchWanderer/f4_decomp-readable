@@ -251,12 +251,12 @@ void BSSoundHandle_Stop(MenuTimer* timer);
 struct UIManager;
 UIManager* HUDMode_QSpecialMode();
 void SendHUDMessage_PopHudMode(UIManager* manager);
-struct ScaleformTexture;
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* data, ScaleformTexture* texture, void* allocator);
+struct Value;
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* data, Value* texture, void* allocator);
 class IMenu;
 void GameMenuBase_dtor(IMenu* menu);
 
-struct ScaleformTexture {
+struct Value {
     bool IsManaged() const { return (flags >> 6) & 1; }
     __forceinline void Clear() {
         if (IsManaged()) {
@@ -265,7 +265,7 @@ struct ScaleformTexture {
         }
         flags = 0;
     }
-    __forceinline ~ScaleformTexture() { Clear(); }
+    __forceinline ~Value() { Clear(); }
 
     void* data;
     uint32_t flags;
@@ -274,9 +274,9 @@ struct ScaleformTexture {
     uint64_t unk18;
 };
 
-class OwnedObject {
+class BSGFxShaderFXTarget {
 public:
-    virtual ~OwnedObject();
+    virtual ~BSGFxShaderFXTarget();
 };
 
 struct OwnedPointer {
@@ -286,7 +286,7 @@ struct OwnedPointer {
         }
     }
 
-    OwnedObject* object;
+    BSGFxShaderFXTarget* object;
 };
 
 class __declspec(novtable) SWFToCodeFunctionHandler {
@@ -326,7 +326,7 @@ public:
         texture.Clear();
     }
 
-    ScaleformTexture texture;
+    Value texture;
     uint64_t timer;
     OwnedPointer owned;
 };
@@ -605,7 +605,7 @@ void SPECIALMenu::OnVirtualKeyboardCancel()
 
 // @f4 0x140bb9360
 namespace ns_SPECIALMenu_InitMenu {
-struct GFxValue;
+struct Value;
 struct TESForm;
 struct BSString;
 
@@ -615,10 +615,10 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void Scaleform_GFx_Value_operator_assign(void* target);
-void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* result, const char* className, const GFxValue* args, uint32_t argCount);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const GFxValue* val, bool isDisplayObject);
-bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const GFxValue* val);
+void Scaleform_GFx_Movie_CreateObject(void* movie, Value* result, const char* className, const Value* args, uint32_t argCount);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Value* val, void* data);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const Value* val, bool isDisplayObject);
+bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const Value* val);
 const char* ActorValueInfo_GetActorValueName(TESForm* form);
 void TESDescription_GetDescription(void* description, BSString* out, TESForm* parent);
 
@@ -654,7 +654,7 @@ struct BSString {
     }
 };
 
-struct GFxValue {
+struct Value {
     void* pObjectInterface;
     uint32_t type;
     union {
@@ -663,9 +663,9 @@ struct GFxValue {
     } value;
     void* dataAux;
 
-    GFxValue() : pObjectInterface(0), type(0) {}
+    Value() : pObjectInterface(0), type(0) {}
 
-    ~GFxValue() {
+    ~Value() {
         if (IsManagedValue()) {
             ReleaseManagedValue();
         }
@@ -689,7 +689,7 @@ struct GFxValue {
         return (type & 0x8F) == 0x0A;
     }
 
-    GFxValue& operator=(const char* str) {
+    Value& operator=(const char* str) {
         if (IsManagedValue()) {
             ReleaseManagedValue();
         }
@@ -698,37 +698,37 @@ struct GFxValue {
         return *this;
     }
 
-    bool SetMember(const char* name, const GFxValue& val) {
+    bool SetMember(const char* name, const Value& val) {
         return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
     }
 
-    bool PushBack(const GFxValue& val) {
+    bool PushBack(const Value& val) {
         return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
     }
 };
 
-struct SpecialMenu {
+struct SPECIALMenu {
     uint8_t pad00[0x40];
-    void* movie;
+    void* pUIMovie;
     uint8_t pad48[0xA0];
     uint8_t intro[8];
 };
 
 // src: STRING "$SpecialIntroText"
-void SPECIALMenu_InitMenu(SpecialMenu* menu, GFxValue* list) {
+void SPECIALMenu_InitMenu(SPECIALMenu* menu, Value* list) {
     if (list->IsArray()) {
-        GFxValue entry;
-        GFxValue text;
+        Value entry;
+        Value text;
         BSString description;
 
         Scaleform_GFx_Value_operator_assign(menu->intro);
 
-        Scaleform_GFx_Movie_CreateObject(menu->movie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
         text = "$SpecialIntroText";
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->movie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x49]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x49] + 0x30, &description, 0);
@@ -736,7 +736,7 @@ void SPECIALMenu_InitMenu(SpecialMenu* menu, GFxValue* list) {
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->movie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x2E]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x2E] + 0x30, &description, 0);
@@ -744,7 +744,7 @@ void SPECIALMenu_InitMenu(SpecialMenu* menu, GFxValue* list) {
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->movie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x18]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x18] + 0x30, &description, 0);
@@ -752,7 +752,7 @@ void SPECIALMenu_InitMenu(SpecialMenu* menu, GFxValue* list) {
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->movie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x11]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x11] + 0x30, &description, 0);
@@ -760,7 +760,7 @@ void SPECIALMenu_InitMenu(SpecialMenu* menu, GFxValue* list) {
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->movie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x20]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x20] + 0x30, &description, 0);
@@ -768,7 +768,7 @@ void SPECIALMenu_InitMenu(SpecialMenu* menu, GFxValue* list) {
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->movie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x03]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x03] + 0x30, &description, 0);
@@ -776,7 +776,7 @@ void SPECIALMenu_InitMenu(SpecialMenu* menu, GFxValue* list) {
         entry.SetMember("description", text);
         list->PushBack(entry);
 
-        Scaleform_GFx_Movie_CreateObject(menu->movie, &entry, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &entry, 0, 0, 0);
         text = ActorValueInfo_GetActorValueName(BSTSingletonImplicit_ActorValue_QInstance()->values[0x28]);
         entry.SetMember("text", text);
         TESDescription_GetDescription((uint8_t*)BSTSingletonImplicit_ActorValue_QInstance()->values[0x28] + 0x30, &description, 0);

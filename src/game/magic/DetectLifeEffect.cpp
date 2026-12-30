@@ -195,25 +195,25 @@ bool DetectLifeEffect_CheckCustomSkillUseConditions(uint64_t self, uint64_t arg2
 
 // @f4 0x140c5a970
 namespace ns_DetectLifeEffect_CheckTarget {
-struct Object;
+struct CheckTargetArgs;
 
-struct Object
+struct CheckTargetArgs
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 pTarget;
+	unsigned __int64 pCaster;
 };
 
 extern unsigned __int64 TESObjectREFR_pPlayerRefr;
 unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
-unsigned char DetectLifeEffect_CheckTarget(Object* apThis)
+unsigned char DetectLifeEffect_CheckTarget(CheckTargetArgs* apThis)
 {
-	unsigned __int64 v0 = apThis->u8;
+	unsigned __int64 v0 = apThis->pCaster;
 	if (v0)
 	{
 	if (v0 == TESObjectREFR_pPlayerRefr)
 	{
-	unsigned __int64 v1 = apThis->u0;
+	unsigned __int64 v1 = apThis->pTarget;
 	if (v1)
 	{
 	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v1);

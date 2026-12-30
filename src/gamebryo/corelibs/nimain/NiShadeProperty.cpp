@@ -350,7 +350,7 @@ namespace ns_NiPointer_NiShadeProperty_Release {
 // NiPointer_NiShadeProperty_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiShadeProperty {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -361,10 +361,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiShadeProperty_Release(Inner* a_object);
+    void NiPointer_NiShadeProperty_Release(NiShadeProperty* a_object);
 };
 
-void Object::NiPointer_NiShadeProperty_Release(Inner* a_object)
+void Object::NiPointer_NiShadeProperty_Release(NiShadeProperty* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();

@@ -214,7 +214,7 @@ struct RegionLink {
   TESRegionObject *item;
   RegionLink *next;
 };
-struct RegionChildren {
+struct TESRegionObjectList {
   void *methods;
   RegionLink head;
 };
@@ -225,7 +225,7 @@ extern void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool);
 extern TESRegionObject *TESRegionObject_ctor_TESForm(void *, TESRegionObject *, TESForm *,
                                       unsigned short);
 extern void TESRegionObject_ConstrainData(TESRegionObject *);
-extern void TESRegionObjectList_Copy(RegionChildren *, RegionChildren *);
+extern void TESRegionObjectList_Copy(TESRegionObjectList *, TESRegionObjectList *);
 struct TESRegionObject {
   void *methods;
   TESForm *form;
@@ -248,7 +248,7 @@ struct TESRegionObject {
     color &= ((unsigned(value) << 24) | 0xffffff);
   }
 
-  RegionChildren *children;
+  TESRegionObjectList *children;
   TESRegionObject *parent;
 };
 static int clampAngle(short v, short lo, short hi) {

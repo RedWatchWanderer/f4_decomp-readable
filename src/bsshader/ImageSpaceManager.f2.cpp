@@ -66,7 +66,7 @@ void ImageSpaceManager_GetDepthOfFieldParamsFromPoint(const NiPoint3* aWorldPoin
 
 // @f4 0x1427dafc0
 namespace ns_ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound {
-struct Vec3
+struct NiBound
 {
     float x, y, z;
 };
@@ -74,16 +74,16 @@ struct Vec3
 struct Camera
 {
     char pad0[0xa0];
-    Vec3 pos;        // +0xa0
+    NiBound pos;        // +0xa0
 };
 
 extern "C" Camera *BSShaderManager_spCamera;
 
 // src: reasoned (distance from the camera position, written out)
-float ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(Vec3 *point, float *out)
+float ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(NiBound *point, float *out)
 {
-    Vec3 p = *point;
-    Vec3 c = BSShaderManager_spCamera->pos;
+    NiBound p = *point;
+    NiBound c = BSShaderManager_spCamera->pos;
 
     float dy = p.y - c.y;
     float dx = p.x - c.x;
@@ -113,7 +113,7 @@ struct ShaderMatrix {
     return _mm_add_ps(_mm_add_ps(w, z), _mm_add_ps(y, x));
   }
 };
-struct ScatterLight {
+struct BSShadowFrustumLight {
   char scene[0x90];
   __m128 position;
   char settings[0x160];
@@ -124,7 +124,7 @@ struct BSImagespaceShaderVLSSliceCoord {
   // src: RTTI and the geometry setup slot of the slice-coordinate shader.
   void SetupGeometry(BSRenderPass *pass);
   char shaderState[0x240];
-  ScatterLight *light;
+  BSShadowFrustumLight *light;
 };
 struct ScatterShaderLayout {
   char header[0x58];
@@ -201,7 +201,7 @@ void BSImagespaceShaderVLSSliceCoord::SetupGeometry(BSRenderPass *pass) {
   }
 
   DrawState &camera = drawState();
-  ScatterLight *light = this->light;
+  BSShadowFrustumLight *light = this->light;
   __m128 position = _mm_sub_ps(light->position, camera.eye.simd);
   position.m128_f32[3] = 1.0f;
   ShaderMatrix transform;
@@ -251,7 +251,7 @@ struct ShaderMatrix {
     return _mm_add_ps(_mm_add_ps(w, z), _mm_add_ps(y, x));
   }
 };
-struct ScatterLight {
+struct BSShadowFrustumLight {
   char scene[0x90];
   __m128 position;
   char settings[0x160];
@@ -262,7 +262,7 @@ struct BSImagespaceShaderVLSSliceInterp {
   // src: RTTI and the geometry setup slot of the slice-interpolation shader.
   void SetupGeometry(BSRenderPass *pass);
   char shaderState[0x240];
-  ScatterLight *light;
+  BSShadowFrustumLight *light;
 };
 struct ScatterShaderLayout {
   char header[0x58];
@@ -339,7 +339,7 @@ void BSImagespaceShaderVLSSliceInterp::SetupGeometry(BSRenderPass *pass) {
   }
 
   DrawState &camera = drawState();
-  ScatterLight *light = this->light;
+  BSShadowFrustumLight *light = this->light;
   __m128 position = _mm_sub_ps(light->position, camera.eye.simd);
   position.m128_f32[3] = 1.0f;
   ShaderMatrix transform;

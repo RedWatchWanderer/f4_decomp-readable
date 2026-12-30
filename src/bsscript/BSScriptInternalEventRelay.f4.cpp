@@ -653,7 +653,7 @@ extern "C" const char str_Object_save_handle_0x_016I64X_doesn_t_ex_2[];
 extern "C" const char str_Failed_to_load_event_target_list_for_eve[];
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
-class SaveStream {
+class BSStorage {
 public:
     virtual void V00();
     virtual void V01();
@@ -663,7 +663,7 @@ public:
 };
 
 template <class T>
-static inline bool ReadValue(SaveStream* stream, T& out)
+static inline bool ReadValue(BSStorage* stream, T& out)
 {
     __declspec(align(8)) T value;
     int result = stream->Read(sizeof(T), &value);
@@ -906,35 +906,35 @@ struct TypeMap {
     TypeMap_BSTScatterTableBase_ctor_EventRelay base;
 };
 
-struct TypeMapHolder {
-    TypeMapHolder() : refCount(0) {}
+struct EventRelay {
+    EventRelay() : refCount(0) {}
     long refCount;
     uint32_t pad04;
-    TypeMap map;                            // +0x08 (base at +0x10)
+    TypeMap kEvents;                            // +0x08 (base at +0x10)
 };
 
 struct TypeMapPtr {
-    void Assign(TypeMapHolder* p)
+    void Assign(EventRelay* p)
     {
         if (p)
             _InterlockedIncrement(&p->refCount);
-        TypeMapHolder* old = ptr;
+        EventRelay* old = ptr;
         if (old != p) {
             ptr = p;
             p = old;
         }
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
-            p->map.base.~TypeMap_BSTScatterTableBase_ctor_EventRelay();
+            p->kEvents.base.~TypeMap_BSTScatterTableBase_ctor_EventRelay();
             HeapFree(p);
         }
     }
-    TypeMapHolder* ptr;
+    EventRelay* ptr;
 };
 
 class StringTable;
-bool BSScript_Internal_ReadableStringTable_ReadString(StringTable* strings, SaveStream* stream, CachedString_BSFixedString_ctor* name);
+bool BSScript_Internal_ReadableStringTable_ReadString(StringTable* strings, BSStorage* stream, CachedString_BSFixedString_ctor* name);
 
-class LoadContext {
+class IVMSaveLoadInterface {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
     virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
@@ -946,7 +946,7 @@ public:
     virtual StringTable* GetStrings();
 };
 
-class ErrorLog {
+class IVirtualMachine {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
     virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
@@ -967,7 +967,7 @@ public:
     virtual void PostError(const ErrorMessage_BSScript_ICachedErrorMessage_dtor& error, int severity);
 };
 
-bool BSScript_Internal_EventRelay_Load(SaveStream* stream, LoadContext* context, ErrorLog* log, bool* outOk, TypeMapPtr* outMap)
+bool BSScript_Internal_EventRelay_Load(BSStorage* stream, IVMSaveLoadInterface* context, IVirtualMachine* log, bool* outOk, TypeMapPtr* outMap)
 {
     uint32_t count = 0;
     bool ok = ReadValue(stream, count);
@@ -1063,10 +1063,10 @@ bool BSScript_Internal_EventRelay_Load(SaveStream* stream, LoadContext* context,
         }
     }
     if (ok && (map.base.capacity - map.base.free) != 0) {
-        void* memory = HeapAllocate(sizeof(TypeMapHolder));
-        TypeMapHolder* holder = memory ? new (memory) TypeMapHolder : 0;
+        void* memory = HeapAllocate(sizeof(EventRelay));
+        EventRelay* holder = memory ? new (memory) EventRelay : 0;
         outMap->Assign(holder);
-        map.base.Swap(outMap->ptr->map.base);
+        map.base.Swap(outMap->ptr->kEvents.base);
     }
     return ok;
 }

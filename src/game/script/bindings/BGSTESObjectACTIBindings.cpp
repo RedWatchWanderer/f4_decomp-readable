@@ -148,14 +148,14 @@ extern char BSScript_NativeFunction0_TESObjectACTI_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
 
-struct TypeCode {
+struct TypeInfo {
     struct Fields {
         uint32_t type;
         uint32_t field_04;
     };
-    TypeCode() { raw = 0; }
+    TypeInfo() { uData = 0; }
     union {
-        uint64_t raw;
+        uint64_t uData;
         Fields fields;
     };
 };
@@ -172,7 +172,7 @@ struct ScopedTag {
 struct Function {
     void* vtable;
     char field_08[0x20];
-    TypeCode returnType;
+    TypeInfo returnType;
     char field_30[0x20];
     void* callback;
 };
@@ -182,7 +182,7 @@ Function* BSScript_NativeFunction0_TESObjectACTI_bool_ctor(Function* object, voi
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_TESObjectACTI_bool_vftable;
-    TypeCode code;
+    TypeInfo code;
     code.fields.type = 5;
     ScopedTag scope(5);
     object->returnType = code;

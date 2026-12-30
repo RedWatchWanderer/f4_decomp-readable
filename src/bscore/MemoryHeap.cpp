@@ -11,23 +11,23 @@
 
 // @f4 0x141b1a1d0
 namespace ns_MemoryHeap_ctor_bool {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
 	void** pVtable;
 	char pad08[0x2a0];
-	unsigned char u2a8;
+	unsigned char bDeletingHeap;
 };
 
 extern void* MemoryHeap_vftable[];
-void AbstractHeap_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
-void AbstractHeap_InitHeap(Object*);
+void AbstractHeap_ctor(MemoryHeap*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
+void AbstractHeap_InitHeap(MemoryHeap*);
 
-Object* MemoryHeap_ctor_bool(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned char auiArg5)
+MemoryHeap* MemoryHeap_ctor_bool(MemoryHeap* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned char auiArg5)
 {
 	AbstractHeap_ctor(apThis, auiArg1, auiArg2, auiArg3, 0x10000, (unsigned char)((unsigned char)auiArg4), (unsigned char)((unsigned char)auiArg5));
-	apThis->u2a8 = 0;
+	apThis->bDeletingHeap = 0;
 	apThis->pVtable = MemoryHeap_vftable;
 	AbstractHeap_InitHeap(apThis);
 	return apThis;
@@ -36,23 +36,23 @@ Object* MemoryHeap_ctor_bool(Object* apThis, unsigned __int64 auiArg1, unsigned 
 
 // @f4 0x141b1a220
 namespace ns_MemoryHeap_ctor_uint {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
 	void** pVtable;
 	char pad08[0x2a0];
-	unsigned char u2a8;
+	unsigned char bDeletingHeap;
 };
 
 extern void* MemoryHeap_vftable[];
-void AbstractHeap_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
+void AbstractHeap_ctor(MemoryHeap*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
 
-Object* MemoryHeap_ctor_uint(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+MemoryHeap* MemoryHeap_ctor_uint(MemoryHeap* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
 	AbstractHeap_ctor(apThis, auiArg1, auiArg2, auiArg3, 0x10000, 0, 1);
 	apThis->pVtable = MemoryHeap_vftable;
-	apThis->u2a8 = 0;
+	apThis->bDeletingHeap = 0;
 	return apThis;
 }
 }   // namespace ns_MemoryHeap_ctor_uint
@@ -187,7 +187,7 @@ namespace ns_MemoryHeap_DoHeapAllocation {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* lpAddress, size_t dwSize, uint32_t flAllocationType, uint32_t flProtect);
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* lpAddress, size_t dwSize, uint32_t dwFreeType);
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void v0();
     virtual void v1();
@@ -199,7 +199,7 @@ struct Allocator
     virtual void Hook();
 };
 
-void* MemoryHeap_DoHeapAllocation(Allocator* alloc, size_t reserveSize, size_t size)
+void* MemoryHeap_DoHeapAllocation(MemoryHeap* alloc, size_t reserveSize, size_t size)
 {
     void* base = VirtualAlloc(nullptr, reserveSize, 0x2000, 4);
     if (base && size)
@@ -290,16 +290,16 @@ namespace ns_MemoryHeap_DecommitPages {
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, size_t size, uint32_t freeType);
 extern "C" void* imp_VirtualFree;
 
-struct Cls_141b1a4e0 {
+struct MemoryHeap {
     uint64_t unk00;
     uint8_t unk08[0x38];
-    uint32_t unk40;
+    uint32_t iPageSize;
 };
 
-extern "C" void MemoryHeap_DecommitPages(Cls_141b1a4e0* self, uint8_t* obj)
+extern "C" void MemoryHeap_DecommitPages(MemoryHeap* self, uint8_t* obj)
 {
     uint64_t rax = *reinterpret_cast<uint64_t*>(obj);
-    uint32_t r8d = self->unk40;
+    uint32_t r8d = self->iPageSize;
     uint8_t* rcx = obj + 0x3f;
     uint32_t r9d = ~(r8d - 1);
     rax &= 0x1fffffffffffffffULL;
@@ -317,9 +317,9 @@ extern "C" void MemoryHeap_DecommitPages(Cls_141b1a4e0* self, uint8_t* obj)
 
 // @f4 0x141b1a550
 namespace ns_MemoryHeap_BlockIsInHeap {
-struct Self { void** m_pVtable; };
+struct MemoryHeap { void** m_pVtable; };
 typedef bool (*VFunc)(void* self);
-bool MemoryHeap_BlockIsInHeap(Self* self, uint8_t* apPointer)
+bool MemoryHeap_BlockIsInHeap(MemoryHeap* self, uint8_t* apPointer)
 {
     if (((VFunc*)*(void***)self)[10](self))
     {
@@ -334,24 +334,24 @@ bool MemoryHeap_BlockIsInHeap(Self* self, uint8_t* apPointer)
 
 // @f4 0x141b1a590
 namespace ns_UnitTestMemoryHeap_ctor {
-struct Object;
+struct UnitTestMemoryHeap;
 
-struct Object
+struct UnitTestMemoryHeap
 {
 	void** pVtable;
 	char pad08[0x2a0];
-	unsigned char u2a8;
+	unsigned char bDeletingHeap;
 };
 
 extern void* MemoryHeap_vftable[];
 extern void* UnitTestMemoryHeap_vftable[];
-void AbstractHeap_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
-void AbstractHeap_InitHeap(Object*);
+void AbstractHeap_ctor(UnitTestMemoryHeap*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
+void AbstractHeap_InitHeap(UnitTestMemoryHeap*);
 
-Object* UnitTestMemoryHeap_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned char auiArg5)
+UnitTestMemoryHeap* UnitTestMemoryHeap_ctor(UnitTestMemoryHeap* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned char auiArg5)
 {
 	AbstractHeap_ctor(apThis, auiArg1, auiArg2, auiArg3, 0x10000, (unsigned char)((unsigned char)auiArg4), (unsigned char)((unsigned char)auiArg5));
-	apThis->u2a8 = 0;
+	apThis->bDeletingHeap = 0;
 	apThis->pVtable = MemoryHeap_vftable;
 	AbstractHeap_InitHeap(apThis);
 	apThis->pVtable = UnitTestMemoryHeap_vftable;
@@ -528,17 +528,17 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct MemoryHeap_141b1a820 {
+struct MemoryHeap {
     void* vtable;
     uint8_t unk08[0x2a0];
-    uint8_t unk2a8;
+    uint8_t bDeletingHeap;
 };
 
-extern "C" MemoryHeap_141b1a820* MemoryHeap_scalar_deleting_dtor(MemoryHeap_141b1a820* self, int flags)
+extern "C" MemoryHeap* MemoryHeap_scalar_deleting_dtor(MemoryHeap* self, int flags)
 {
     self->vtable = &MemoryHeap_vftable;
     AbstractHeap_DeleteHeap(self);
-    self->unk2a8 = 1;
+    self->bDeletingHeap = 1;
     AbstractHeap_dtor(self);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -560,17 +560,17 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct MemoryHeap_141b1a820 {
+struct UnitTestMemoryHeap {
     void* vtable;
     uint8_t unk08[0x2a0];
-    uint8_t unk2a8;
+    uint8_t bDeletingHeap;
 };
 
-extern "C" MemoryHeap_141b1a820* UnitTestMemoryHeap_scalar_deleting_dtor(MemoryHeap_141b1a820* self, int flags)
+extern "C" UnitTestMemoryHeap* UnitTestMemoryHeap_scalar_deleting_dtor(UnitTestMemoryHeap* self, int flags)
 {
     self->vtable = &MemoryHeap_vftable;
     AbstractHeap_DeleteHeap(self);
-    self->unk2a8 = 1;
+    self->bDeletingHeap = 1;
     AbstractHeap_dtor(self);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {

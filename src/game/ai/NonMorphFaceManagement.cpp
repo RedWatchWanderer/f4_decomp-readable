@@ -674,16 +674,16 @@ uint32_t ContextVisitor::EachGraphMgrFunctor_operator_call(VisitedItem* item)
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphManager {
 // src: modding community (BSIntrusiveRefCounted: a reference count at +8 of an object deleted through its virtual
 // destructor when the count reaches zero)
-class IntrusiveCountedObject {
+class BSAnimationGraphManager {
 public:
-    virtual ~IntrusiveCountedObject();
+    virtual ~BSAnimationGraphManager();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // src: modding community (BSTSmartPointer with the intrusive reference count: one counted reference)
 struct IntrusiveCountedPointer {
-    IntrusiveCountedObject* object;
+    BSAnimationGraphManager* object;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -696,8 +696,8 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // memory to the engine heap when bit 0 of flags is set.
 IntrusiveCountedPointer* BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphManager(IntrusiveCountedPointer* holder, uint32_t flags)
 {
-    IntrusiveCountedObject* object = holder->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    BSAnimationGraphManager* object = holder->object;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         delete object;
     }
     if (flags & 1) {

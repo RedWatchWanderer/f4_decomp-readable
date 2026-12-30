@@ -10,8 +10,8 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator& allocator);
 void BSTArrayBase_ctor(BSTArrayBase& base);
 void BSTArrayBase_InitialReserve(BSTArrayBase& base, BSTArrayBase::IAllocatorFunctor* functor, uint32_t count, uint32_t itemSize);
 
-struct TrackIndex {
-    uint32_t index;
+struct BSSoundHandle {
+    uint32_t iSoundID;
     uint16_t flags;
 };
 
@@ -20,10 +20,10 @@ struct CueArray {
     BSTArrayBase base;
 };
 
-struct Pair {
+struct ID {
     void* a;
     void* b;
-    Pair() : a(0), b(0) {}
+    ID() : a(0), b(0) {}
 };
 
 class BGSMusicTrack {
@@ -39,20 +39,20 @@ public:
     BGSMusicSingleTrack();
     virtual ~BGSMusicSingleTrack();
 
-    Pair unk18;
+    ID unk18;
     void* unk28;
     CueArray cues;
     void* unk48;
     uint32_t uiLastKnownPlaybackPosition;
     void* pLoopData;
-    TrackIndex first;
-    TrackIndex second;
+    BSSoundHandle first;
+    BSSoundHandle second;
 };
 
-static inline void Reset(TrackIndex* t)
+static inline void Reset(BSSoundHandle* t)
 {
     t->flags = 0;
-    t->index = 0xffffffff;
+    t->iSoundID = 0xffffffff;
 }
 
 // src: RTTI (class name and vtable)

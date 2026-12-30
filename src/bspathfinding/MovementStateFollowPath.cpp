@@ -52,18 +52,18 @@ MovementStateFollowPath* ConstructMovementStateFollowPath(MovementStateFollowPat
 
 // @f4 0x14254e700
 namespace ns_MovementStateFollowPath_dtor {
-struct Object;
-struct Object2;
+struct MovementStateFollowPath;
+struct IMovementControllerRegisterInterface;
 
-struct Object
+struct MovementStateFollowPath
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
-    Object2* m20; // +0x20
+    IMovementControllerRegisterInterface* pRegisterInterface; // +0x20
 };
 
-struct Object2
+struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -78,16 +78,16 @@ extern unsigned char MovementStateFollowPath_vftable_MovementAgent[];
 extern unsigned char MovementStateFollowPath_vftable_MovementStateTransformOverride[];
 extern unsigned char typeString_MovementStateFollowPath[];
 void* BSFixedString_ctor_char(void*, const char*);
-void MovementAgent_dtor(Object*);
+void MovementAgent_dtor(MovementStateFollowPath*);
 void* IMovementInterface_dtor(void*);
 void* atexit_atonexit(void (*)());
 void atexit_MovementStateFollowPath_QClassAgentType_typeString();
 
-void MovementStateFollowPath_dtor(Object* apArg1)
+void MovementStateFollowPath_dtor(MovementStateFollowPath* apArg1)
 {
     apArg1->m0 = MovementStateFollowPath_vftable_MovementAgent;
     apArg1->m18 = MovementStateFollowPath_vftable_MovementStateTransformOverride;
-    if (apArg1->m20 != 0)
+    if (apArg1->pRegisterInterface != 0)
     {
         if ((S4_MovementStateFollowPath & 1) == 0)
         {
@@ -95,8 +95,8 @@ void MovementStateFollowPath_dtor(Object* apArg1)
             BSFixedString_ctor_char(typeString_MovementStateFollowPath, "Path Following Movement State");
             atexit_atonexit(atexit_MovementStateFollowPath_QClassAgentType_typeString);
         }
-        apArg1->m20->vf4(typeString_MovementStateFollowPath);
-        apArg1->m20 = 0;
+        apArg1->pRegisterInterface->vf4(typeString_MovementStateFollowPath);
+        apArg1->pRegisterInterface = 0;
     }
     apArg1->m18 = IMovementState_vftable;
     IMovementInterface_dtor(&apArg1->m18);
@@ -176,19 +176,19 @@ struct Object
     void* unk00;
 };
 
-struct MovementState
+struct IMovementControllerRegisterInterface
 {
     virtual void unk00();
     virtual void unk08(Object* name, void* outParam);
 };
 
-struct Event
+struct MovementStateFollowPath
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     void* outParam;
-    MovementState* state;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 extern Object typeString_MovementStateFollowPath;
@@ -199,9 +199,9 @@ extern uint8_t atexit_MovementStateFollowPath_QClassAgentType_typeString_address
 void BSFixedString_ctor_char(Object* self, const char* text);
 void atexit_atonexit(void* target);
 
-void MovementStateFollowPath_RegisterWithController(Event* __restrict event, MovementState* state)
+void MovementStateFollowPath_RegisterWithController(MovementStateFollowPath* __restrict event, IMovementControllerRegisterInterface* state)
 {
-    event->state = state;
+    event->pRegisterInterface = state;
     void* outParam = &event->outParam;
     uint32_t flags = S4_MovementStateFollowPath;
     if ((flags & 1) == 0)
@@ -216,16 +216,16 @@ void MovementStateFollowPath_RegisterWithController(Event* __restrict event, Mov
 
 // @f4 0x14254e900
 namespace ns_MovementStateFollowPath_UnregisterWithController {
-struct Object;
-struct Object2;
+struct MovementStateFollowPath;
+struct IMovementControllerRegisterInterface;
 
-struct Object
+struct MovementStateFollowPath
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    IMovementControllerRegisterInterface* pRegisterInterface; // +0x20
 };
 
-struct Object2
+struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -240,9 +240,9 @@ void* BSFixedString_ctor_char(void*, const char*);
 void* atexit_atonexit(void (*)());
 void atexit_MovementStateFollowPath_QClassAgentType_typeString();
 
-void MovementStateFollowPath_UnregisterWithController(Object* apArg1)
+void MovementStateFollowPath_UnregisterWithController(MovementStateFollowPath* apArg1)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->pRegisterInterface != 0)
     {
         if ((S4_MovementStateFollowPath & 1) == 0)
         {
@@ -250,8 +250,8 @@ void MovementStateFollowPath_UnregisterWithController(Object* apArg1)
             BSFixedString_ctor_char(typeString_MovementStateFollowPath, "Path Following Movement State");
             atexit_atonexit(atexit_MovementStateFollowPath_QClassAgentType_typeString);
         }
-        apArg1->m20->vf4(typeString_MovementStateFollowPath);
-        apArg1->m20 = 0;
+        apArg1->pRegisterInterface->vf4(typeString_MovementStateFollowPath);
+        apArg1->pRegisterInterface = 0;
     }
 }
 }   // namespace ns_MovementStateFollowPath_UnregisterWithController
@@ -365,7 +365,7 @@ extern BSFixedString IMovementQueryTweener_TypeString;
 
 // The wrapped state as this function reads it: IMovementState's slot 4 is GetEulerAngles (the shared header leaves it unnamed,
 // and without the NiPoint3& it takes).
-struct IMovementStateEuler {
+struct IMovementState {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -386,7 +386,7 @@ class MovementAgent {
 protected:
     virtual ~MovementAgent();
     unsigned int uiUnknown08; // meaning unknown
-    IMovementStateEuler* pMovementState;
+    IMovementState* pMovementState;
 };
 
 // Introduces the DoGet... implementation slots the derived states override (vtable slot 4: DoGetEulerAngles).

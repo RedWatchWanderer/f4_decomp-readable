@@ -15,7 +15,7 @@
 
 // @f4 0x141ef2ab0
 namespace ns_hkbScriptGenerator_ctor {
-struct Object
+struct hkbScriptGenerator
 {
     void* m0;
     uint8_t pad8[0x48];
@@ -36,8 +36,8 @@ struct Object
     uint8_t padb1[0x7];
     int64_t mb8;
     int64_t mc0;
-    uint32_t mc8;
-    int32_t mcc;
+    uint32_t m_refOnDeactivate;
+    int32_t m_timeStep;
 };
 
 extern unsigned char hkbGenerator_vftable[];
@@ -46,7 +46,7 @@ void hkStringPtr_ctor(void*);
 void hkbGeneratorPartitionInfo_ctor(void*);
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbScriptGenerator_ctor(Object* obj)
+void* hkbScriptGenerator_ctor(hkbScriptGenerator* obj)
 {
     hkbNode_ctor_hkbNodeType(obj, 9);
     obj->m0 = hkbGenerator_vftable;
@@ -61,8 +61,8 @@ void* hkbScriptGenerator_ctor(Object* obj)
     hkStringPtr_ctor(&obj->mb0);
     obj->mb8 = -1;
     obj->mc0 = -1;
-    obj->mc8 = 0xffffffff;
-    obj->mcc = 0;
+    obj->m_refOnDeactivate = 0xffffffff;
+    obj->m_timeStep = 0;
     return obj;
 }
 }   // namespace ns_hkbScriptGenerator_ctor
@@ -155,32 +155,32 @@ void hkbScriptGenerator_cloneNode(uint64_t self)
 
 // @f4 0x141ef2ef0
 namespace ns_hkbScriptGenerator_updateSync {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbContext;
+struct hkbCharacter;
+struct hkbScriptGenerator;
 struct Object4;
 struct Object5;
 struct Object6;
-struct Object7;
+struct hkbGeneratorSyncInfo;
 
-struct Object
+struct hkbContext
 {
-    Object2* m0; // +0x0
-    void* m8; // +0x8
+    hkbCharacter* m_character; // +0x0
+    void* m_rootBehavior; // +0x8
 };
 
-struct Object2
+struct hkbCharacter
 {
     uint8_t pad0[0x80];
-    void* m80; // +0x80
+    void* m_behaviorGraph; // +0x80
 };
 
-struct Object3
+struct hkbScriptGenerator
 {
     uint8_t pad0[0x78];
-    Object7* m78; // +0x78
+    hkbGeneratorSyncInfo* m_syncInfo; // +0x78
     uint8_t pad80[0x8];
-    void* m88; // +0x88
+    void* m_child; // +0x88
 };
 
 struct Object4
@@ -201,10 +201,10 @@ struct Object6
     virtual void* vf1(int);
 };
 
-struct Object7
+struct hkbGeneratorSyncInfo
 {
     uint8_t pad0[0x8e];
-    unsigned char m8e; // +0x8e
+    unsigned char m_isMirrored; // +0x8e
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -213,16 +213,16 @@ Object4* hkbBehaviorGraph_getNodeClone(void*, void*);
 void* hkbGeneratorSyncInfo_ctor(void*);
 extern "C" __declspec(dllimport) Object5* __stdcall TlsGetValue(int);
 
-void hkbScriptGenerator_updateSync(Object3* apArg1, Object* apArg2)
+void hkbScriptGenerator_updateSync(hkbScriptGenerator* apArg1, hkbContext* apArg2)
 {
-    void* value = apArg2->m8;
-    if (apArg2->m8 == 0)
+    void* value = apArg2->m_rootBehavior;
+    if (apArg2->m_rootBehavior == 0)
     {
-        value = apArg2->m0->m80;
+        value = apArg2->m_character->m_behaviorGraph;
     }
-    Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m88));
+    Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m_child));
     void* value8 = result->m78;
-    if (apArg1->m78 == 0)
+    if (apArg1->m_syncInfo == 0)
     {
         void* value3 = result->m78;
         Object5* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -233,12 +233,12 @@ void hkbScriptGenerator_updateSync(Object3* apArg1, Object* apArg2)
             void* result4 = hkbGeneratorSyncInfo_ctor(result3);
             value7 = result4;
         }
-        apArg1->m78 = (Object7*)value7;
+        apArg1->m_syncInfo = (hkbGeneratorSyncInfo*)value7;
         value8 = value3;
     }
-    Object7* value9 = apArg1->m78;
-    hkString_memCpy(apArg1->m78, value8, 0xa8);
-    value9->m8e = 0;
+    hkbGeneratorSyncInfo* value9 = apArg1->m_syncInfo;
+    hkString_memCpy(apArg1->m_syncInfo, value8, 0xa8);
+    value9->m_isMirrored = 0;
 }
 }   // namespace ns_hkbScriptGenerator_updateSync
 

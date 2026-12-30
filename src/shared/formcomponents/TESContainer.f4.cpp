@@ -91,45 +91,45 @@ struct MemoryContextScope {
     ~MemoryContextScope() { etMemContextS = saved; }
 };
 
-struct ExtraData {
-    void* unk00;
-    void* unk08;
-    float unk10;
+struct ContainerItemExtra {
+    void* pOwnerForm;
+    void* pOwnerGlobal;
+    float fHealthMult;
 
-    ExtraData* ContainerItemExtra_ctor();
-    bool ContainerItemExtra_Compare(const ExtraData* other) const;
-    void ContainerItemExtra_Copy(const ExtraData* other);
+    ContainerItemExtra* ContainerItemExtra_ctor();
+    bool ContainerItemExtra_Compare(const ContainerItemExtra* other) const;
+    void ContainerItemExtra_Copy(const ContainerItemExtra* other);
     bool ContainerItemExtra_IsEmpty() const;
 };
 
-struct CountedEntry {
+struct ContainerObject {
     uint32_t count;     // +0x00
     const void* key;    // +0x08
-    ExtraData* extra;   // +0x10
+    ContainerItemExtra* extra;   // +0x10
 
-    CountedEntry() : count(1), key(0), extra(0) {}
+    ContainerObject() : count(1), key(0), extra(0) {}
 };
 
-struct CountedList {
+struct TESContainer {
     void* unk00;
-    CountedEntry** entries;  // +0x08
-    uint32_t size;           // +0x10
+    ContainerObject** pContainerObjectsA;  // +0x08
+    uint32_t uiNumContainerObjects;           // +0x10
 
-    void TESContainer_AddToHead(CountedEntry* entry);
-    CountedEntry* TESContainer_AddObject_TESObject(const void* key, uint32_t amount, ExtraData* extra);
+    void TESContainer_AddToHead(ContainerObject* entry);
+    ContainerObject* TESContainer_AddObject_TESObject(const void* key, uint32_t amount, ContainerItemExtra* extra);
 };
 
-CountedEntry* CountedList::TESContainer_AddObject_TESObject(const void* key, uint32_t amount, ExtraData* extra)
+ContainerObject* TESContainer::TESContainer_AddObject_TESObject(const void* key, uint32_t amount, ContainerItemExtra* extra)
 {
     MemoryContextScope scope(0x62);
     if (!key || !amount)
         return 0;
     if (extra && extra->ContainerItemExtra_IsEmpty())
         extra = 0;
-    CountedEntry* entry = 0;
+    ContainerObject* entry = 0;
     bool found = false;
-    for (uint32_t i = 0; i < size; ++i) {
-        entry = entries[i];
+    for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
+        entry = pContainerObjectsA[i];
         if (entry && entry->key == key) {
             if (entry->extra) {
                 if (extra && !entry->extra->ContainerItemExtra_Compare(extra)) {
@@ -143,13 +143,13 @@ CountedEntry* CountedList::TESContainer_AddObject_TESObject(const void* key, uin
         }
     }
     if (!found) {
-        void* memory = AllocateFromHeap(sizeof(CountedEntry));
-        entry = memory ? new (memory) CountedEntry() : 0;
+        void* memory = AllocateFromHeap(sizeof(ContainerObject));
+        entry = memory ? new (memory) ContainerObject() : 0;
         entry->count = amount;
         entry->key = key;
         if (extra) {
-            void* data = AllocateFromHeap(sizeof(ExtraData));
-            ExtraData* copy = data ? static_cast<ExtraData*>(data)->ContainerItemExtra_ctor() : 0;
+            void* data = AllocateFromHeap(sizeof(ContainerItemExtra));
+            ContainerItemExtra* copy = data ? static_cast<ContainerItemExtra*>(data)->ContainerItemExtra_ctor() : 0;
             entry->extra = copy;
             copy->ContainerItemExtra_Copy(extra);
         }

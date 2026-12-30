@@ -20,7 +20,7 @@ namespace ns_Actor_FinishLoadGame {
 template<class F> struct PtrTo { typedef F* T; };
 #define VF(F, p, o) (*(PtrTo<F>::T)(*(uint8_t**)(p) + (o)))
 
-struct RefObj { virtual void Delete(uint32_t flag); long refCount; };
+struct bhkRagdollPenetrationUtil { virtual void Delete(uint32_t flag); long refCount; };
 
 class ExtraDataList {
 public:
@@ -96,7 +96,7 @@ struct ActorValueSingleton {
     void* pAV_2B0;
 };
 
-struct FormBase {
+struct TESForm {
     uint8_t pad00[0x1a];
     uint8_t cFormType;
 };
@@ -163,7 +163,7 @@ public:
     void* pMagicCastersA[4];        // +0x3c8
     void* pSelectedSpell[4];        // +0x3e8
     CastPowerItem* pCastPowerItems;          // +0x408
-    FormBase* pSelectedPower;       // +0x410
+    TESForm* pSelectedPower;       // +0x410
     TESRace* pRace;                 // +0x418
     uint8_t pad420[0x1c];
     uint32_t uiFlags;               // +0x43c
@@ -231,18 +231,18 @@ void bhkCharacterController_SetWorld(bhkCharacterController* cc, bhkWorld* w);
 void* AIProcess_GetPoseBound(AIProcess* p);
 bool TESObjectREFR_GetEditorDead(Actor* a);
 void TESObjectREFR_MoveToEditorLocation(Actor* a, int x, int y);
-bool AIProcess_GetRagdollPenetrationUtil(AIProcess* p, RefObj** out);
+bool AIProcess_GetRagdollPenetrationUtil(AIProcess* p, bhkRagdollPenetrationUtil** out);
 
-void bhkRagdollPenetrationUtil_Initialize(RefObj* m, void* obj, uint32_t group);
+void bhkRagdollPenetrationUtil_Initialize(bhkRagdollPenetrationUtil* m, void* obj, uint32_t group);
 void* BaseExtraList_GetExtraData(void* list, uint8_t type);
 bool BaseExtraList_HasExtra(void* list, uint8_t type);
 void ExtraAttachedArrows3D_FinishLoadGame(void* x, void* obj);
 bool Actor_ShouldBeRagdolled(Actor* a);
-void BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor(RefObj* m, bool* v);
-void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor(RefObj* m, struct Ev2* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor(bhkRagdollPenetrationUtil* m, bool* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor(bhkRagdollPenetrationUtil* m, struct Ev2* v);
 void NiAVObject_Update(void* obj, void* s);
-void BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(RefObj* m, uint8_t* v);
-void BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(RefObj* m, uint8_t* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(bhkRagdollPenetrationUtil* m, uint8_t* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(bhkRagdollPenetrationUtil* m, uint8_t* v);
 void Actor_ForEachAttackState_lambda_86b9eb0a(Actor* a, Actor** fn);
 TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* p);
 void hknpBSWorld_markForWrite(void* w);
@@ -255,18 +255,18 @@ void BSVisit_TraverseScenegraphNPCollision_lambda_9e0ce77e(void* obj, const Empt
 bool Actor_IsOnMount(Actor* a);
 void bhkUtilFunctions_SetLayerAndGroup(void* obj, int layer, uint32_t group);
 void bhkWorld_SetMotion(void* obj, int mode, bool x, bool y, bool z);
-void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue(RefObj* m, struct Ev2* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue(bhkRagdollPenetrationUtil* m, struct Ev2* v);
 uint8_t* hkLifoAllocator_allocateFromNewSlab(void* heap, int n);
 void hkLifoAllocator_slowBlockFree(void* heap, void* p, int n);
 bool AIProcess_GetShouldWeaponsBeCulled(AIProcess* p);
 void BSVisit_TraverseScenegraphNPCollision_lambda_0b9c2137(void* obj, void* fn);
 void hknpWorld_addBodies(void* w, void* data, int n, int mode, AdditionFlags x = 0);
-void BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(RefObj* m, struct EvInt* v);
-void BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor(RefObj* m, uint8_t* v);
-void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints(RefObj* m, uint8_t* v);
-void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor(RefObj* m, uint8_t* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(bhkRagdollPenetrationUtil* m, struct EvInt* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor(bhkRagdollPenetrationUtil* m, uint8_t* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints(bhkRagdollPenetrationUtil* m, uint8_t* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor(bhkRagdollPenetrationUtil* m, uint8_t* v);
 void bhkWorld_RemoveObjects(void* obj, bool x, int y);
-void BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor(RefObj* m, uint8_t* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor(bhkRagdollPenetrationUtil* m, uint8_t* v);
 void bhkWorld_AddObjects(bhkWorld* w, void* obj, bool x, bool y, int z, bool q, void* r);
 void bhkUtilFunctions_SetLayerAndSync(void* obj, int layer, bool x);
 void AIProcess_CloseEyesInstantly(AIProcess* p, Actor* a);
@@ -340,11 +340,11 @@ public:
     void DoIt();
 };
 
-static inline void Release(RefObj* p) { if (p) { if (_InterlockedDecrement(&p->refCount) == 0) p->Delete(1); } }
-template<class V, void (*F)(RefObj*, V*)> static inline void Visit(SubObj* holder, V* v)
+static inline void Release(bhkRagdollPenetrationUtil* p) { if (p) { if (_InterlockedDecrement(&p->refCount) == 0) p->Delete(1); } }
+template<class V, void (*F)(bhkRagdollPenetrationUtil*, V*)> static inline void Visit(SubObj* holder, V* v)
 {
-    RefObj* m = 0;
-    if (VF(bool (*)(SubObj*, RefObj**), holder, 0x20)(holder, &m))
+    bhkRagdollPenetrationUtil* m = 0;
+    if (VF(bool (*)(SubObj*, bhkRagdollPenetrationUtil**), holder, 0x20)(holder, &m))
         F(m, v);
     Release(m);
 }
@@ -475,7 +475,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     float zero = 0.0f;
     if (obj) {
         if (full) {
-            RefObj* sp = 0;
+            bhkRagdollPenetrationUtil* sp = 0;
             if (a->pCurrentProcess) {
                 if (AIProcess_GetRagdollPenetrationUtil(a->pCurrentProcess, &sp)) {
                     Ctrl* fc = (Ctrl*)GetController(a);
@@ -643,7 +643,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         else Actor_SetSelectedSpell(a, i, 0);
         ++slot;
     }
-    FormBase* amm = a->pSelectedPower;
+    TESForm* amm = a->pSelectedPower;
     if (amm) {
         if (obj) { if (amm->cFormType == 0x19) MagicItem_Preload(amm); }
         else Actor_SetSelectedPower(a, 0);

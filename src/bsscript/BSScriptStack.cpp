@@ -261,7 +261,7 @@ StackFrame::StackFrame(Stack& arkParent, unsigned int auiSize)
 
 // @f4 0x142701d60
 namespace ns_BSScript_StackFrame_InitFrame {
-struct ScriptFrame;
+struct StackFrame;
 struct ScriptBinding {
   virtual ~ScriptBinding();
   long references;
@@ -284,7 +284,7 @@ struct FrameFunction : ScriptBinding {
   virtual unsigned GetFunctionType() const = 0;
   virtual unsigned GetUserFlags() const = 0;
   virtual const ScriptName &GetDocString() const = 0;
-  virtual void InsertLocals(ScriptFrame &frame) const = 0;
+  virtual void InsertLocals(StackFrame &frame) const = 0;
 };
 
 template <class T> struct ScriptPtr {
@@ -301,10 +301,10 @@ template <class T> struct ScriptPtr {
   }
 };
 
-struct ScriptValue {
+struct Variable {
   unsigned long long type, data;
 };
-extern void BSScript_Variable_Assign(ScriptValue &dst, const ScriptValue &src);
+extern void BSScript_Variable_Assign(Variable &dst, const Variable &src);
 
 struct StackPage {
   unsigned size;
@@ -317,7 +317,7 @@ struct PageEntry {
   StackPage *page;
   unsigned availableBytes;
 };
-struct ScriptStack {
+struct Stack {
   long references;
   void *memoryPagePolicy;
   void *profilePolicy;
@@ -344,26 +344,26 @@ struct ScriptStack {
     return i;
   }
 };
-struct ScriptFrame {
-  ScriptStack *stack;
-  ScriptFrame *previous;
+struct StackFrame {
+  Stack *stack;
+  StackFrame *previous;
   ScriptPtr<FrameFunction> function;
   ScriptPtr<ScriptBinding> owner;
   unsigned instructionPointer;
-  ScriptValue self;
+  Variable self;
   unsigned variableCount;
   bool instructionsValid;
 };
 struct FrameArgs {
   void *allocator;
-  ScriptValue *values;
+  Variable *values;
   unsigned long long capacity;
   unsigned count;
 };
 
-bool BSScript_StackFrame_InitFrame(ScriptFrame &frame, const ScriptPtr<FrameFunction> &fn,
+bool BSScript_StackFrame_InitFrame(StackFrame &frame, const ScriptPtr<FrameFunction> &fn,
                    const ScriptPtr<ScriptBinding> &owner,
-                   const ScriptValue &self, const FrameArgs &args) {
+                   const Variable &self, const FrameArgs &args) {
   frame.function.assign(fn.object);
   frame.owner.assign(owner.object);
   BSScript_Variable_Assign(frame.self, self);
@@ -372,7 +372,7 @@ bool BSScript_StackFrame_InitFrame(ScriptFrame &frame, const ScriptPtr<FrameFunc
   for (unsigned i = 0; success && i < args.count; ++i) {
     success = i < frame.variableCount;
     if (success) {
-      ScriptStack *stack = frame.stack;
+      Stack *stack = frame.stack;
       char *address = reinterpret_cast<char *>(&frame);
       unsigned page = hint;
       if (!(page < stack->list.count &&
@@ -381,15 +381,15 @@ bool BSScript_StackFrame_InitFrame(ScriptFrame &frame, const ScriptPtr<FrameFunc
       unsigned offset =
           static_cast<unsigned>(
               address - reinterpret_cast<char *>(stack->page(page).page)) +
-          (sizeof(ScriptFrame) - sizeof(StackPage)) +
-          i * static_cast<unsigned>(sizeof(ScriptValue));
-      while (offset + sizeof(ScriptValue) > stack->page(page).page->size) {
+          (sizeof(StackFrame) - sizeof(StackPage)) +
+          i * static_cast<unsigned>(sizeof(Variable));
+      while (offset + sizeof(Variable) > stack->page(page).page->size) {
         unsigned size = stack->page(page).page->size;
         unsigned available = stack->page(page).availableBytes;
         offset += available - size;
         ++page;
       }
-      ScriptValue &dst = *reinterpret_cast<ScriptValue *>(
+      Variable &dst = *reinterpret_cast<Variable *>(
           stack->page(page).page->begin() + offset);
       BSScript_Variable_Assign(dst, args.values[i]);
     }
@@ -615,7 +615,7 @@ public:
 
 struct Storage;
 struct Block;
-struct Owner {
+struct Stack {
     uint8_t pad00[0x18];
     uint8_t part18[0x38];
     uint8_t part50[0x20];
@@ -626,7 +626,7 @@ struct Owner {
     Storage* storageA0;
 };
 
-bool BSScript_Stack_PopFrame(Owner* o);
+bool BSScript_Stack_PopFrame(Stack* o);
 void BSTSmartPointerIntrusiveRefCount_BSScript_Stack_Release(Storage* s);
 uint32_t BSScript_Object_DecRef(Block* b);
 void BSScript_Object_dtor(Block* b);
@@ -634,7 +634,7 @@ void BSScript_Variable_Cleanup(void* p);
 void BSTArray_Clear_Stack(void* p, bool flag);
 void BSTArrayBase_dtor(void* p);
 
-void BSScript_Stack_dtor(Owner* self)
+void BSScript_Stack_dtor(Stack* self)
 {
     ContextSlot context(0x12);
     while (BSScript_Stack_PopFrame(self)) {
@@ -997,10 +997,10 @@ struct SegmentList {
     Segment* heap;
 };
 
-struct SegmentedData;
-void BSScript_Stack_CalculateVariablePosition(SegmentedData* data, void* first, void* second, uint32_t* segment, uint32_t* offset) throw();
+struct Stack;
+void BSScript_Stack_CalculateVariablePosition(Stack* data, void* first, void* second, uint32_t* segment, uint32_t* offset) throw();
 
-struct SegmentedData {
+struct Stack {
     uint8_t* BSScript_Stack_GetStackFrameVariable(void* first, void* second, uint32_t segment) throw();
 
     uint64_t unk00;
@@ -1010,7 +1010,7 @@ struct SegmentedData {
 };
 
 // Finds where the item is stored and returns the address just past its 4-byte header.
-uint8_t* SegmentedData::BSScript_Stack_GetStackFrameVariable(void* first, void* second, uint32_t segment) throw()
+uint8_t* Stack::BSScript_Stack_GetStackFrameVariable(void* first, void* second, uint32_t segment) throw()
 {
     uint32_t index = segment;
     uint32_t offset = 0;
@@ -1104,9 +1104,9 @@ struct BSFixedString {
     BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 };
 
-struct ListEntry {
+struct StackFrame {
     void* unk00;
-    ListEntry* next;  // 08
+    StackFrame* next;  // 08
 };
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
@@ -1115,17 +1115,17 @@ void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*func)());
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct EntryOwner {
+struct Stack {
     uint8_t unk00[0x58];
     uint32_t count;     // 58
-    ListEntry* head;    // 60
+    StackFrame* head;    // 60
 
-    void BSScript_Stack_TranslateStackFrame(ListEntry* entry, BSFixedString* name, bool flag);
+    void BSScript_Stack_TranslateStackFrame(StackFrame* entry, BSFixedString* name, bool flag);
     void BSScript_Stack_GetStackTraceFrame(uint32_t index, bool flag, BSFixedString* name);
 };
 
 // Clears the name, then fills it from the entry at the given position in the list.
-void EntryOwner::BSScript_Stack_GetStackTraceFrame(uint32_t index, bool flag, BSFixedString* name)
+void Stack::BSScript_Stack_GetStackTraceFrame(uint32_t index, bool flag, BSFixedString* name)
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x12;
@@ -1137,7 +1137,7 @@ void EntryOwner::BSScript_Stack_GetStackTraceFrame(uint32_t index, bool flag, BS
     name->BSFixedString_operator_assign(BSFixedString_QEmptyString_empty);
     if (index < count) {
         uint32_t i = 0;
-        for (ListEntry* entry = head; entry; entry = entry->next, ++i) {
+        for (StackFrame* entry = head; entry; entry = entry->next, ++i) {
             if (i == index) {
                 BSScript_Stack_TranslateStackFrame(entry, name, flag);
                 break;
@@ -2007,39 +2007,39 @@ uint64_t BSTTuple_BSFixedString_BSScript_TypeInfo_ctor(uint64_t self)
 
 // @f4 0x1427085c0
 namespace ns_BSScript_UnlinkedTypes_Function_ctor {
-struct Object;
+struct Function;
 
-struct Object
+struct Function
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    uint8_t m10;
-    uint8_t m10_hi; // +0x10
+    uint8_t bNative;
+    uint8_t bStatic; // +0x10
     uint8_t pad12[0x2];
-    int m14; // +0x14
+    int eFunctionType; // +0x14
     uint8_t pad18[0x8];
-    void* m20; // +0x20
-    void* m28; // +0x28
-    int m30; // +0x30
+    void* ArgumentNamesA_pScrapHeap; // +0x20
+    void* ArgumentNamesA_pBuffer; // +0x28
+    int ArgumentNamesA_uiAllocSize; // +0x30
     uint8_t pad34[0x4];
     unsigned char m38; // +0x38
     uint8_t pad39[0x7];
-    void* m40; // +0x40
-    void* m48; // +0x48
-    int m50; // +0x50
+    void* ArgumentTypesA_pScrapHeap; // +0x40
+    void* ArgumentTypesA_pBuffer; // +0x48
+    int ArgumentTypesA_uiAllocSize; // +0x50
     uint8_t pad54[0x4];
     unsigned char m58; // +0x58
     uint8_t pad59[0x7];
-    void* m60; // +0x60
-    void* m68; // +0x68
-    int m70; // +0x70
+    void* LocalNamesA_pScrapHeap; // +0x60
+    void* LocalNamesA_pBuffer; // +0x68
+    int LocalNamesA_uiAllocSize; // +0x70
     uint8_t pad74[0x4];
     unsigned char m78; // +0x78
     uint8_t pad79[0x7];
-    void* m80; // +0x80
-    void* m88; // +0x88
-    int m90; // +0x90
+    void* LocalTypesA_pScrapHeap; // +0x80
+    void* LocalTypesA_pBuffer; // +0x88
+    int LocalTypesA_uiAllocSize; // +0x90
     uint8_t pad94[0x4];
     unsigned char m98; // +0x98
     uint8_t pad99[0x7];
@@ -2057,7 +2057,7 @@ void* BSScript_UnlinkedTypes_InstructionStream_ctor_uint(void*, int);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void* BSScript_UnlinkedTypes_Function_ctor(Object* apArg1)
+void* BSScript_UnlinkedTypes_Function_ctor(Function* apArg1)
 {
     BSFixedString_ctor(apArg1);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
@@ -2067,23 +2067,23 @@ void* BSScript_UnlinkedTypes_Function_ctor(Object* apArg1)
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_ctor_2(&apArg1->m8, BSFixedString_QEmptyString_empty);
-    apArg1->m10 = 0x0; apArg1->m10_hi = 0x0;
-    (&apArg1->m14)[0] = 0;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
-    apArg1->m30 = 0;
+    apArg1->bNative = 0x0; apArg1->bStatic = 0x0;
+    (&apArg1->eFunctionType)[0] = 0;
+    apArg1->ArgumentNamesA_pScrapHeap = 0;
+    apArg1->ArgumentNamesA_pBuffer = 0;
+    apArg1->ArgumentNamesA_uiAllocSize = 0;
     BSTArrayBase_ctor(&apArg1->m38);
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    apArg1->m50 = 0;
+    apArg1->ArgumentTypesA_pScrapHeap = 0;
+    apArg1->ArgumentTypesA_pBuffer = 0;
+    apArg1->ArgumentTypesA_uiAllocSize = 0;
     BSTArrayBase_ctor(&apArg1->m58);
-    apArg1->m60 = 0;
-    apArg1->m68 = 0;
-    apArg1->m70 = 0;
+    apArg1->LocalNamesA_pScrapHeap = 0;
+    apArg1->LocalNamesA_pBuffer = 0;
+    apArg1->LocalNamesA_uiAllocSize = 0;
     BSTArrayBase_ctor(&apArg1->m78);
-    apArg1->m80 = 0;
-    apArg1->m88 = 0;
-    apArg1->m90 = 0;
+    apArg1->LocalTypesA_pScrapHeap = 0;
+    apArg1->LocalTypesA_pBuffer = 0;
+    apArg1->LocalTypesA_uiAllocSize = 0;
     BSTArrayBase_ctor(&apArg1->m98);
     BSScript_UnlinkedTypes_InstructionStream_ctor_uint(&apArg1->ma0, 0);
     return apArg1;
@@ -2587,11 +2587,11 @@ void* BSScript_MemoryPage_scalar_deleting_dtor(void* apArg1, unsigned char apArg
 
 // @f4 0x142708ed0
 namespace ns_BSScript_Stack_MemoryPageData_scalar_deleting_dtor {
-struct Object;
+struct MemoryPageData;
 
-struct Object
+struct MemoryPageData
 {
-    void* m0; // +0x0
+    void* pPage; // +0x0
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2599,15 +2599,15 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-Object* BSScript_Stack_MemoryPageData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+MemoryPageData* BSScript_Stack_MemoryPageData_scalar_deleting_dtor(MemoryPageData* apArg1, int apArg2)
 {
-    void* value3 = apArg1->m0;
-    if (apArg1->m0 != 0)
+    void* value3 = apArg1->pPage;
+    if (apArg1->pPage != 0)
     {
-        void* value2 = apArg1->m0;
+        void* value2 = apArg1->pPage;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value = apArg1->m0;
+            void* value = apArg1->pPage;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             value2 = value;
         }

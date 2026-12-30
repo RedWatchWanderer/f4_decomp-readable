@@ -344,21 +344,21 @@ BSMultiBoundNode* BSMultiBoundNode_CreateObject()
 
 // @f4 0x141cd8790
 namespace ns_BSMultiBoundNode_ctor {
-struct Object
+struct BSMultiBoundNode
 {
 	void** pVtable;
 	char pad08[0x138];
-	unsigned __int64 u140;
+	unsigned __int64 spMultiBound;
 	unsigned __int64 u148;
 };
 extern void* BSMultiBoundNode_vftable[];
-void BSNiNode_ctor(Object* apThis);
+void BSNiNode_ctor(BSMultiBoundNode* apThis);
 
-Object* BSMultiBoundNode_ctor(Object* apThis)
+BSMultiBoundNode* BSMultiBoundNode_ctor(BSMultiBoundNode* apThis)
 {
 	BSNiNode_ctor(apThis);
 	apThis->pVtable = BSMultiBoundNode_vftable;
-	apThis->u140 = 0;
+	apThis->spMultiBound = 0;
 	apThis->u148 = 0;
 	return apThis;
 }
@@ -369,18 +369,18 @@ namespace ns_BSMultiBoundNode_ctor_NiNode {
 extern "C" void BSNiNode_ctor_NiNode(void* self, void* param, uint8_t flag);
 extern "C" void* BSMultiBoundNode_vftable;
 
-struct BSMultiBoundNode_141cd87d0 {
+struct BSMultiBoundNode {
     void* vtable;
     uint8_t unk08[0x138];
-    void* unk140;
+    void* spMultiBound;
     void* unk148;
 };
 
-extern "C" BSMultiBoundNode_141cd87d0* BSMultiBoundNode_ctor_NiNode(BSMultiBoundNode_141cd87d0* self, void* param)
+extern "C" BSMultiBoundNode* BSMultiBoundNode_ctor_NiNode(BSMultiBoundNode* self, void* param)
 {
     BSNiNode_ctor_NiNode(self, param, 1);
     self->vtable = &BSMultiBoundNode_vftable;
-    self->unk140 = nullptr;
+    self->spMultiBound = nullptr;
     self->unk148 = nullptr;
     return self;
 }
@@ -396,13 +396,13 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-class RefObject_141cd8810
+class BSMultiBound
 {
 public:
-    virtual ~RefObject_141cd8810();
+    virtual ~BSMultiBound();
     virtual void DeleteThis();
 
-    uint32_t refCount;      // 0x08
+    uint32_t m_uiRefCount;      // 0x08
 };
 
 class Handle_141cd8810
@@ -410,22 +410,22 @@ class Handle_141cd8810
 public:
     ~Handle_141cd8810() throw()
     {
-        RefObject_141cd8810* p = object;
-        if (p && AtomicDecrement((long*)&p->refCount) == 0)
+        BSMultiBound* p = object;
+        if (p && AtomicDecrement((long*)&p->m_uiRefCount) == 0)
             p->DeleteThis();
     }
 
     void Reset() throw()
     {
-        RefObject_141cd8810* p = object;
+        BSMultiBound* p = object;
         if (p) {
             object = 0;
-            if (AtomicDecrement((long*)&p->refCount) == 0)
+            if (AtomicDecrement((long*)&p->m_uiRefCount) == 0)
                 p->DeleteThis();
         }
     }
 
-    RefObject_141cd8810* object;
+    BSMultiBound* object;
 };
 
 class Base_BSNiNode_dtor
@@ -768,7 +768,7 @@ class NiBound;
 
 // The multi-bound's data as the NIF format names its type (src: nif.xml (NifTools), BSMultiBoundData); slots
 // after NiObject's by their vtable offset.
-class BSMultiBoundData : public NiObject
+class BSMultiBoundShape : public NiObject
 {
 public:
     virtual void unknown140();
@@ -782,7 +782,7 @@ class BSMultiBound : public NiObject
 {
 public:
     unsigned char unknown010[0x8];
-    BSMultiBoundData* data;   // 018
+    BSMultiBoundShape* data;   // 018
 };
 
 // src: RTTI (BSMultiBoundNode); the field as the NIF format names it (src: nif.xml (NifTools), Multi Bound).
@@ -844,7 +844,7 @@ class NiBound;
 
 // The multi-bound's data as the NIF format names its type (src: nif.xml (NifTools), BSMultiBoundData); slots
 // after NiObject's by their vtable offset.
-class BSMultiBoundData : public NiObject
+class BSMultiBoundShape : public NiObject
 {
 public:
     virtual void unknown140();
@@ -858,7 +858,7 @@ class BSMultiBound : public NiObject
 {
 public:
     unsigned char unknown010[0x8];
-    BSMultiBoundData* data;   // 018
+    BSMultiBoundShape* data;   // 018
 };
 
 // src: RTTI (BSMultiBoundNode); the field as the NIF format names it (src: nif.xml (NifTools), Multi Bound).
@@ -993,22 +993,22 @@ extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 }
 
-struct RefCountedHandle_141cd8ee0
+struct BSMultiBound
 {
     virtual void unk00();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct NodeObject_141cd8ee0
+struct BSMultiBoundNode
 {
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -1035,38 +1035,38 @@ struct NodeObject_141cd8ee0
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject;
+    uint64_t m_uFlags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_kChildren_m_pBase;
     uint64_t unk130;
     uint64_t unk138;
-    RefCountedHandle_141cd8ee0* unk140;
+    BSMultiBound* spMultiBound;
 };
 
-void BSNiNode_dtor(NodeObject_141cd8ee0* object);
+void BSNiNode_dtor(BSMultiBoundNode* object);
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, void* object, bool flag);
 
-void* BSMultiBoundNode_scalar_deleting_dtor(NodeObject_141cd8ee0* object, uint32_t flags)
+void* BSMultiBoundNode_scalar_deleting_dtor(BSMultiBoundNode* object, uint32_t flags)
 {
     object->vtable = BSMultiBoundNode_vftable;
 
-    RefCountedHandle_141cd8ee0* oldHandle = object->unk140;
+    BSMultiBound* oldHandle = object->spMultiBound;
     if (oldHandle)
     {
-        object->unk140 = 0;
-        long count0 = _InterlockedDecrement(&oldHandle->refCount);
+        object->spMultiBound = 0;
+        long count0 = _InterlockedDecrement(&oldHandle->m_uiRefCount);
         if (count0 == 0)
             oldHandle->DeleteThis();
     }
 
-    RefCountedHandle_141cd8ee0* nextHandle = object->unk140;
+    BSMultiBound* nextHandle = object->spMultiBound;
     if (nextHandle)
     {
-        if (_InterlockedDecrement(&nextHandle->refCount) == 0)
+        if (_InterlockedDecrement(&nextHandle->m_uiRefCount) == 0)
             nextHandle->DeleteThis();
     }
 

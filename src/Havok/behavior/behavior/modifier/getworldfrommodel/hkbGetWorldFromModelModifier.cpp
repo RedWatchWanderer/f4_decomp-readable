@@ -46,10 +46,10 @@ hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier()
 
 // @f4 0x141edeec0
 namespace ns_hkbGetWorldFromModelModifier_ctor_2 {
-struct Object;
+struct hkbGetWorldFromModelModifier;
 struct Object2;
 
-struct Object
+struct hkbGetWorldFromModelModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
@@ -72,7 +72,7 @@ extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbGetWorldFromModelModifier_vftable[];
 void hkbNode_ctor(void*, void*);
 
-void* hkbGetWorldFromModelModifier_ctor(Object* apArg1, Object2* apArg2)
+void* hkbGetWorldFromModelModifier_ctor(hkbGetWorldFromModelModifier* apArg1, Object2* apArg2)
 {
     hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
@@ -117,7 +117,7 @@ __declspec(align(16)) struct PoseBlock
 };
 
 // The pose header: the byte offset of the block this modifier reads.
-struct PoseHeader
+struct Tracks
 {
     unsigned char unknown_00[0x14]; // 0x00
     short m_blockOffset;            // 0x14
@@ -126,7 +126,7 @@ struct PoseHeader
 class hkbGeneratorOutput
 {
 public:
-    PoseHeader* m_pPose; // 0x00
+    Tracks* m_pPose; // 0x00
 };
 
 class hkbGetWorldFromModelModifier

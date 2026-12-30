@@ -6,17 +6,17 @@
 #include "NiRefObject.h"
 
 // @f4 0x141c937e0
-struct SelfLinkedObject
+struct INISettingCollection
 {
     uint8_t objectState[0x110];
-    SelfLinkedObject* activeLink;
+    INISettingCollection* pHandle;
 
     bool INISettingCollection_Open();
 };
 
-bool SelfLinkedObject::INISettingCollection_Open()
+bool INISettingCollection::INISettingCollection_Open()
 {
-    activeLink = this;
+    pHandle = this;
     return true;
 }
 
@@ -37,20 +37,20 @@ bool SettingCollection::INISettingCollection_Close()
 }
 
 // @f4 0x141c93870
-struct NamedEntry {
+struct Setting {
     void INISettingCollection_SubKey(char* prefix);
 
     uint8_t unk00[0x10];
-    const char* name;
+    const char* pKey;
 };
 
 // Copies the part of the name before the first ':' (or all of it).
-void NamedEntry::INISettingCollection_SubKey(char* prefix) {
+void Setting::INISettingCollection_SubKey(char* prefix) {
     if (!prefix) {
         return;
     }
     *prefix = 0;
-    const char* text = name;
+    const char* text = pKey;
     if (text) {
         const char* colon = strchr(text, ':');
         size_t span = colon ? static_cast<size_t>(colon - text) : strlen(text);

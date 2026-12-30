@@ -546,7 +546,7 @@ struct ContextGuard
     ~ContextGuard() { etMemContextS = saved; }
 };
 
-struct LocalTESWorldSpace
+struct TESWorldSpace
 {
     char pad0[0x258];
     char largeRefData[8];
@@ -561,7 +561,7 @@ struct TESObjectCELL
     char pad18[0x40 - 0x18];
     unsigned char cCellFlags;
     char pad41[0xc8 - 0x41];
-    LocalTESWorldSpace* pWorldSpace;
+    TESWorldSpace* pWorldSpace;
 };
 
 void BGSLargeRefData_DemoteLargeRefsForCell(void* apLargeRefData, TESObjectCELL* apCell);
@@ -569,17 +569,17 @@ TESFile* TESForm_GetFile(TESObjectCELL* apForm, int aiIndex);
 bool TESFile_GetMaster(const TESFile* apFile);
 bool TESDataHandler_IsFormIDCreated(TESDataHandler* apHandler, unsigned int aiFormID);
 void BGSSaveLoadGame_UnloadForm(BGSSaveLoadGame* apSaveLoad, TESObjectCELL* apForm, bool abFlag);
-void TESWorldSpace_ReleaseCell(LocalTESWorldSpace* apWorld, TESObjectCELL* apCell);
+void TESWorldSpace_ReleaseCell(TESWorldSpace* apWorld, TESObjectCELL* apCell);
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BGSSaveLoadGame* pSaveLoadGame;
 
-void LocalTESWorldSpace::TESWorldSpace_UnLoadCell(TESObjectCELL* apCell)
+void TESWorldSpace::TESWorldSpace_UnLoadCell(TESObjectCELL* apCell)
 {
     ContextGuard guard(0x67);
     if (apCell)
     {
-        LocalTESWorldSpace* pWorld = (apCell->cCellFlags & 1) ? 0 : apCell->pWorldSpace;
+        TESWorldSpace* pWorld = (apCell->cCellFlags & 1) ? 0 : apCell->pWorldSpace;
         if (pWorld == this)
         {
             BGSLargeRefData_DemoteLargeRefsForCell(largeRefData, apCell);
@@ -605,8 +605,8 @@ inline void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryM
 struct File{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;int chunkSize;File* TESFile_GetThreadSafeFile(unsigned);void TESFile_SetOffset(unsigned);unsigned TESFile_GetTESForm();unsigned TESFile_GetTESChunk();void TESFile_GetChunkData_char(void*);};
 struct Grid{unsigned* offsets;void* field8;float minX,minY,maxX,maxY;unsigned base;};struct FileList{void* data;unsigned count;};
 inline int Coordinate(float value){float integer=(float)(int)value;if(!(value-integer>=0.f))integer-=1.f;return (int)integer>>12;}
-struct World{void* field0;FileList* sources;File* TESForm_GetFile(unsigned);Grid* TESWorldSpace_GetOffsetData(File*);int TESWorldSpace_GetIndexForCellCoord(File*,int,int);bool TESWorldSpace_GetExtCellDataFromFileByEditorID(const char*,int*,int*);};
-bool World::TESWorldSpace_GetExtCellDataFromFileByEditorID(const char* name,int* outX,int* outY){Tag tag(0x68);unsigned count=sources?sources->count:0;for(unsigned i=0;i<count;++i){File* file=TESForm_GetFile(i)->TESFile_GetThreadSafeFile(0x4000);Grid* grid=TESWorldSpace_GetOffsetData(file);if(!grid)continue;int x=Coordinate(grid->minX);int startY=Coordinate(grid->minY);int endX=Coordinate(grid->maxX);int endY=Coordinate(grid->maxY);for(;x<=endX;++x){for(int y=startY;y<=endY;++y){int index=TESWorldSpace_GetIndexForCellCoord(file,x,y);if(index==-1)continue;unsigned offset=grid->offsets[(unsigned)index];if(!offset)continue;file->TESFile_SetOffset(offset+grid->base);if(file->TESFile_GetTESForm()!=63)continue;if(file->TESFile_GetTESChunk()!=0x44494445)continue;int bytes=file->chunkSize+1;char* buffer=(char*)Allocate(bytes);memset(buffer,0,bytes);file->TESFile_GetChunkData_char(buffer);if(_stricmp(buffer,name)!=0){Free(buffer);continue;}*outX=x;*outY=y;Free(buffer);return true;}}}return false;}
+struct TESWorldSpace{void* field0;FileList* sources;File* TESForm_GetFile(unsigned);Grid* TESWorldSpace_GetOffsetData(File*);int TESWorldSpace_GetIndexForCellCoord(File*,int,int);bool TESWorldSpace_GetExtCellDataFromFileByEditorID(const char*,int*,int*);};
+bool TESWorldSpace::TESWorldSpace_GetExtCellDataFromFileByEditorID(const char* name,int* outX,int* outY){Tag tag(0x68);unsigned count=sources?sources->count:0;for(unsigned i=0;i<count;++i){File* file=TESForm_GetFile(i)->TESFile_GetThreadSafeFile(0x4000);Grid* grid=TESWorldSpace_GetOffsetData(file);if(!grid)continue;int x=Coordinate(grid->minX);int startY=Coordinate(grid->minY);int endX=Coordinate(grid->maxX);int endY=Coordinate(grid->maxY);for(;x<=endX;++x){for(int y=startY;y<=endY;++y){int index=TESWorldSpace_GetIndexForCellCoord(file,x,y);if(index==-1)continue;unsigned offset=grid->offsets[(unsigned)index];if(!offset)continue;file->TESFile_SetOffset(offset+grid->base);if(file->TESFile_GetTESForm()!=63)continue;if(file->TESFile_GetTESChunk()!=0x44494445)continue;int bytes=file->chunkSize+1;char* buffer=(char*)Allocate(bytes);memset(buffer,0,bytes);file->TESFile_GetChunkData_char(buffer);if(_stricmp(buffer,name)!=0){Free(buffer);continue;}*outX=x;*outY=y;Free(buffer);return true;}}}return false;}
 }   // namespace ns_TESWorldSpace_GetExtCellDataFromFileByEditorID
 
 // @f4 0x140493070
@@ -2898,7 +2898,7 @@ OffsetData* TESWorldSpace::CreateOffsetData(TESFile* file) {
 
 // @f4 0x140498410
 namespace ns_TESWorldSpace_FreeOffsetData {
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Value{void* first;void* second;};struct Item{Item* next;size_t key;Value* value;};struct Map{virtual void v0();virtual unsigned Hash(size_t)const;unsigned count;Item** buckets;void* First()const{for(unsigned i=0;i<count;++i)if(buckets[i])return buckets[i];return 0;}void Next(void*& pos,size_t& key,Value*& value)const{Item* item=(Item*)pos;key=item->key;value=item->value;if(item->next){pos=item->next;return;}unsigned i=Hash(item->key);for(++i;i<count;++i){item=buckets[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_TESWorldSpace();};struct Owner{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;Map map;void TESWorldSpace_FreeOffsetData();};void Owner::TESWorldSpace_FreeOffsetData(){Tag tag(0x68);void* pos=map.First();while(pos){size_t key=0;Value* value=0;map.Next(pos,key,value);if(value){Free(value->first);Free(value->second);Free(value);}}map.NiTMapBase_RemoveAll_TESWorldSpace();}
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Value{void* first;void* second;};struct Item{Item* next;size_t key;Value* value;};struct Map{virtual void v0();virtual unsigned Hash(size_t)const;unsigned count;Item** buckets;void* First()const{for(unsigned i=0;i<count;++i)if(buckets[i])return buckets[i];return 0;}void Next(void*& pos,size_t& key,Value*& value)const{Item* item=(Item*)pos;key=item->key;value=item->value;if(item->next){pos=item->next;return;}unsigned i=Hash(item->key);for(++i;i<count;++i){item=buckets[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_TESWorldSpace();};struct TESWorldSpace{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;Map map;void TESWorldSpace_FreeOffsetData();};void TESWorldSpace::TESWorldSpace_FreeOffsetData(){Tag tag(0x68);void* pos=map.First();while(pos){size_t key=0;Value* value=0;map.Next(pos,key,value);if(value){Free(value->first);Free(value->second);Free(value);}}map.NiTMapBase_RemoveAll_TESWorldSpace();}
 }   // namespace ns_TESWorldSpace_FreeOffsetData
 
 // @f4 0x14049a2a0

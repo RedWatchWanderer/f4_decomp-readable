@@ -203,15 +203,15 @@ public:
 
 // src: PC_PDB_2019 (class name)
 // A time stamp of the input system: two 32-bit halves.  Reasoned layout.
-struct InputTimeStamp {
-    uint32_t uiLow;
-    uint32_t uiHigh;
+struct PlayerControlsData {
+    uint32_t MoveInputVec_x;
+    uint32_t MoveInputVec_y;
 };
 
 class PlayerControls {
 public:
     uint8_t unk00[0x44];
-    InputTimeStamp kLastInputTime;
+    PlayerControlsData kLastInputTime;
 };
 
 // src: PC_PDB_2019 (class name and the stick fields)
@@ -243,7 +243,7 @@ extern PlayerCharacter* pPlayer_2;
 extern bool bPlayerInputThisFrame;                // bPlayerInputThisFrame
 extern float fPlayerControlsTimer;               // fPlayerControlsTimer
 extern float fBlendOutRotationCurrentTime;               // fBlendOutRotationCurrentTime
-extern InputTimeStamp NiPoint2_ZERO;      // current input time
+extern PlayerControlsData NiPoint2_ZERO;      // current input time
 extern float appTimer_fRealTimeDelta;               // frame time
 extern const float DEG_TO_RAD_DialogueCameraState;         // DEG_TO_RAD
 extern float fDialogueCameraLeftThumbstickExit_uValue_str;               // thumbstick threshold setting

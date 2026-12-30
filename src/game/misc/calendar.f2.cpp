@@ -67,10 +67,10 @@ void Calendar::Update(float afSeconds)
 // @f4 0x140d1db40
 namespace ns_Calendar_GetHoursPassed {
 // src: PC_PDB_2019 0x140d1db40
-struct GlobalVar { char pad[0x30]; float value; };
+struct TESGlobal { char pad[0x30]; float value; };
 class Calendar {
     char pad[0x28];
-    GlobalVar* pDaysPassed;
+    TESGlobal* pDaysPassed;
 public:
     unsigned int GetHoursPassed() const;
 };
@@ -191,8 +191,8 @@ bool Calendar_CheckTimeSpan(int index, float value)
 // @f4 0x140d1dff0
 namespace ns_Calendar_GetTimeDateStringForValue {
 class BSString;
-struct FormatToken {
-  const char *name;
+struct BSFixedString {
+  const char *pData;
 };
 struct PackedDate {
   unsigned value;
@@ -234,26 +234,26 @@ extern const char *TimeSpanSubTag;
 extern const char *TimerSubTag;
 
 // Formats a calendar value or elapsed duration for the requested display token.
-void Calendar_GetTimeDateStringForValue(const FormatToken &token, float days, BSString *out) {
-  if (token.name == DaySubTag) {
+void Calendar_GetTimeDateStringForValue(const BSFixedString &token, float days, BSString *out) {
+  if (token.pData == DaySubTag) {
     PackedDate date;
     Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, days);
     FormatBSString(out, "%u", unsigned(Date_GetDay(&date)));
     Date_dtor(&date);
-  } else if (token.name == MonthSubTag) {
+  } else if (token.pData == MonthSubTag) {
     PackedDate date;
     Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, days);
     FormatBSString(out, "%i", Date_GetMonth(&date));
     Date_dtor(&date);
-  } else if (token.name == YearSubTag) {
+  } else if (token.pData == YearSubTag) {
     PackedDate date;
     Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, days);
     FormatBSString(out, "%u", unsigned(Date_GetYear(&date)));
     Date_dtor(&date);
-  } else if (token.name == WeekdaySubTag) {
+  } else if (token.pData == WeekdaySubTag) {
     PackedDate date;
     Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, days);
@@ -261,7 +261,7 @@ void Calendar_GetTimeDateStringForValue(const FormatToken &token, float days, BS
     if (day < 7)
       BSStringT_char_1_DynamicMemoryManagementPol_Set(out, pGSDay[day]->value, 0);
     Date_dtor(&date);
-  } else if (token.name == MonthWordSubTag) {
+  } else if (token.pData == MonthWordSubTag) {
     PackedDate date;
     Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, days);
@@ -269,30 +269,30 @@ void Calendar_GetTimeDateStringForValue(const FormatToken &token, float days, BS
     if (month >= 1 && month <= 12)
       BSStringT_char_1_DynamicMemoryManagementPol_Set(out, pGSMonth[month]->value, 0);
     Date_dtor(&date);
-  } else if (token.name == HourSubTag) {
+  } else if (token.pData == HourSubTag) {
     int hour = static_cast<int>(fmodf(days, 1.f) * 24.f);
     FormatBSString(out, "%i", hour);
-  } else if (token.name == Hour12SubTag) {
+  } else if (token.pData == Hour12SubTag) {
     int hour = static_cast<int>(fmodf(days, 1.f) * 24.f);
     if (hour > 12)
       hour -= 12;
     if (hour == 0)
       hour = 12;
     FormatBSString(out, "%i", hour);
-  } else if (token.name == MinutesSubTag) {
+  } else if (token.pData == MinutesSubTag) {
     float hours = fmodf(days, 1.f) * 24.f;
     FormatBSString(out, "%02i", static_cast<int>(fmodf(hours, 1.f) * 60.f));
-  } else if (token.name == MeridiemSubTag) {
+  } else if (token.pData == MeridiemSubTag) {
     int hour = static_cast<int>(fmodf(days, 1.f) * 24.f);
     if (hour < 12)
       BSStringT_char_1_DynamicMemoryManagementPol_Set(out, sTimeAM_uValue_str, 0);
     else
       BSStringT_char_1_DynamicMemoryManagementPol_Set(out, sTimePM_uValue_str, 0);
-  } else if (token.name == TimeSpanSubTag) {
+  } else if (token.pData == TimeSpanSubTag) {
     int period = FindTimeSpanForHour(fmodf(days, 1.f) * 24.f);
     if (period != -1)
       BSStringT_char_1_DynamicMemoryManagementPol_Set(out, pGSTimeSpan[period].label->value, 0);
-  } else if (token.name == TimerSubTag) {
+  } else if (token.pData == TimerSubTag) {
     if (days <= 0.f)
       FormatBSString(out, "0 %s", sTimeMinutes_uValue_str);
     else if (days >= 1.f)

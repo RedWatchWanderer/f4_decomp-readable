@@ -238,14 +238,14 @@ void hkArrayBase_clearAndDeallocate_hclMeshMeshDeformOperator(HavokBuffer* buffe
 
 // @f4 0x141dfca70
 namespace ns_hkArray_clearAndDeallocate_hclMeshMeshDeformOperator {
-struct PhysicsBufferEntry
+struct TriangleVertexPair
 {
     float transform[3][4];
 };
 
 struct PhysicsBuffer
 {
-    PhysicsBufferEntry* entries;
+    TriangleVertexPair* entries;
     int32_t count;
     int32_t capacityAndFlags;
 };
@@ -272,7 +272,7 @@ void hkArray_clearAndDeallocate_hclMeshMeshDeformOperator(PhysicsBuffer* buffer)
     {
         PhysicsAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->dispatch->FreeBlock(
-            allocator, buffer->entries, (capacityAndFlags & 0x3fffffff) * sizeof(PhysicsBufferEntry));
+            allocator, buffer->entries, (capacityAndFlags & 0x3fffffff) * sizeof(TriangleVertexPair));
     }
     buffer->entries = 0;
     buffer->capacityAndFlags = INT_MIN;

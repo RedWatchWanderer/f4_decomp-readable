@@ -557,17 +557,17 @@ uint32_t BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_Add_BSGeometry(Scra
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_DebrisInstanceGroup {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-struct RefObj {
-    virtual ~RefObj();
+struct DebrisInstanceGroup {
+    virtual ~DebrisInstanceGroup();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct NiPtr {
-    RefObj* ptr;
+    DebrisInstanceGroup* ptr;
 
     __forceinline ~NiPtr() {
-        RefObj* p = ptr;
+        DebrisInstanceGroup* p = ptr;
         if (p) {
             long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
             if (c == 0) {
@@ -932,7 +932,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -947,7 +947,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -956,7 +956,7 @@ struct Node {
 int DebrisInstanceManager_lambda_8bc22d20_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_8bc22d20(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_8bc22d20(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -967,7 +967,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_8bc22d20(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_8bc22d20(child, visitor);
             }
         }
@@ -1685,13 +1685,13 @@ void BSTScatterTableKernel_NoOpFunctor_DebrisInstanceGroup()
 namespace ns_NVFlex_DebrisInstanceGroup_QEmpty {
 // NVFlex_DebrisInstanceGroup_QEmpty: whether the 32-bit value at +0x1A0 is zero.
 // src: reasoned (name unknown)
-struct Object {
+struct DebrisInstanceGroup {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -1718,34 +1718,34 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject;  // 100
+    uint64_t m_uFlags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
+    uint64_t spSkinInstance;  // 140
+    uint64_t pRendererData;  // 148
+    uint64_t uiVertexDesc;  // 150
     uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
+    uint64_t m_instanceDataPool_pBuffer;  // 160
     uint64_t unk168;  // 168
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
+    uint64_t m_visibleInstances;  // 180
+    uint64_t m_geometry;  // 188
+    uint64_t m_instanceNodes_pBuffer;  // 190
     uint64_t unk198;  // 198
-    uint32_t value;  // 1A0
+    uint32_t m_instanceNodes_iSize;  // 1A0
 
     bool NVFlex_DebrisInstanceGroup_QEmpty();
 };
 
-bool Object::NVFlex_DebrisInstanceGroup_QEmpty()
+bool DebrisInstanceGroup::NVFlex_DebrisInstanceGroup_QEmpty()
 {
-    return value == 0;
+    return m_instanceNodes_iSize == 0;
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_QEmpty
 

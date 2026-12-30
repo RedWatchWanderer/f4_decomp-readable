@@ -105,9 +105,9 @@ BSClothExtraData* CreateClothFor3d(NiAVObject& arCloth3d, const char* apModelPat
 
 // @f4 0x141daaf00
 namespace ns_BSClothUtils_CacheCurrentAVObjectName {
-struct Object;
+struct NiAVObject;
 
-struct Object
+struct NiAVObject
 {
 	char pad00[0x10];
 	Member10_Object k10;
@@ -119,9 +119,9 @@ extern char CachedNameExtraDataNameSC[];
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 NiStringExtraData_ctor(unsigned __int64, void*);
 void NiExtraData_SetName(unsigned __int64, void*);
-void NiObjectNET_AddExtraData(Object*, unsigned __int64);
+void NiObjectNET_AddExtraData(NiAVObject*, unsigned __int64);
 
-void BSClothUtils_CacheCurrentAVObjectName(Object* apThis)
+void BSClothUtils_CacheCurrentAVObjectName(NiAVObject* apThis)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -164,21 +164,21 @@ __declspec(align(16)) struct Bounds {
 
 struct Child;
 
-struct Node {
+struct hclClothInstance {
     uint8_t pad0[0x40];
-    Child** children;
-    int32_t count;
+    Child** m_transformSets_m_data;
+    int32_t m_transformSets_m_size;
 };
 
-void hclCharacterUtils_teleport_hclClothInstance(Node* node, void* a, void* b, Bounds* out, uint8_t flag);
+void hclCharacterUtils_teleport_hclClothInstance(hclClothInstance* node, void* a, void* b, Bounds* out, uint8_t flag);
 void BSClothUtils_BSTransformSet_Teleport(Child* child, Bounds* bounds, void* arg);
 
-void BSClothUtils_Teleport(Node* node, void* a, void* b, void* arg, Bounds* result)
+void BSClothUtils_Teleport(hclClothInstance* node, void* a, void* b, void* arg, Bounds* result)
 {
     Bounds bounds;
     hclCharacterUtils_teleport_hclClothInstance(node, a, b, &bounds, 1);
-    Child** it = node->children;
-    Child** end = it + node->count;
+    Child** it = node->m_transformSets_m_data;
+    Child** end = it + node->m_transformSets_m_size;
     for (; it != end; ++it) {
         BSClothUtils_BSTransformSet_Teleport(*it, &bounds, arg);
     }
@@ -190,30 +190,30 @@ void BSClothUtils_Teleport(Node* node, void* a, void* b, void* arg, Bounds* resu
 
 // @f4 0x141dab2e0
 namespace ns_BSClothUtils_BSInstantiationInput_ctor {
-struct BSClothUtils_BSInstantiationInput_ctor_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+struct BSInstantiationInput {
+    uint64_t m_clothInstance;
+    uint64_t pRoot3d;
+    uint64_t rSkeletonSet;
     uint64_t unk18;
     uint8_t unk20[0x30];
     uint8_t unk50[0x0c];
-    uint32_t unk5c;
+    uint32_t InitialTransform_m_fScale;
 };
 
-extern "C" BSClothUtils_BSInstantiationInput_ctor_Struct* BSClothUtils_BSInstantiationInput_ctor(BSClothUtils_BSInstantiationInput_ctor_Struct* self, uint64_t apRoot3d, uint64_t arSkeletonSet, uint64_t apClothInstance, const uint8_t* src)
+extern "C" BSInstantiationInput* BSClothUtils_BSInstantiationInput_ctor(BSInstantiationInput* self, uint64_t apRoot3d, uint64_t arSkeletonSet, uint64_t apClothInstance, const uint8_t* src)
 {
-    self->unk00 = 0;
-    self->unk08 = apRoot3d;
-    self->unk10 = arSkeletonSet;
+    self->m_clothInstance = 0;
+    self->pRoot3d = apRoot3d;
+    self->rSkeletonSet = arSkeletonSet;
     __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(src));
     _mm_store_ps(reinterpret_cast<float*>(self->unk20), v0);
     __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(src + 0x10));
     _mm_store_ps(reinterpret_cast<float*>(self->unk20 + 0x10), v1);
     __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(src + 0x20));
     _mm_store_ps(reinterpret_cast<float*>(self->unk20 + 0x20), v2);
-    self->unk5c = 0x3F800000U;
+    self->InitialTransform_m_fScale = 0x3F800000U;
     __m128 v3 = _mm_load_ps(reinterpret_cast<const float*>(src + 0x30));
-    self->unk00 = apClothInstance;
+    self->m_clothInstance = apClothInstance;
     _mm_store_ps(reinterpret_cast<float*>(self->unk50), v3);
     return self;
 }
@@ -749,7 +749,7 @@ namespace ns_BSClothUtils_BSTransformSet_BeginFrame {
 // Sets a four-value range and its mode, and resets the progress counter.
 // src: reasoned name unknown; kept as the placeholder.
 
-struct Object {
+struct BSTransformSet {
     uint8_t unk00[0x18c];
     int32_t mode;
     int32_t progress;
@@ -762,7 +762,7 @@ struct Object {
     void BSClothUtils_BSTransformSet_BeginFrame(float a, float b, float c, float d, int32_t newMode);
 };
 
-void Object::BSClothUtils_BSTransformSet_BeginFrame(float a, float b, float c, float d, int32_t newMode)
+void BSTransformSet::BSClothUtils_BSTransformSet_BeginFrame(float a, float b, float c, float d, int32_t newMode)
 {
     valueC = c;
     progress = 0;
@@ -921,7 +921,7 @@ struct TransformSource;
 struct Visitor;
 
 // 4x4 transform built from a rotation and translation; the last element starts at one.
-struct Transform4
+struct NiTransform
 {
     float m00;
     float m01;
@@ -935,16 +935,16 @@ struct Transform4
     float m21;
     float m22;
     float m23;
-    float m30;
-    float m31;
-    float m32;
-    float m33;
+    float m_Translate_x;
+    float m_Translate_y;
+    float m_Translate_z;
+    float m_fScale;
 };
 
-Transform4* HK2NINS_NiTransform(Transform4* out, const TransformSource* source);
-int BSVisit_TraverseScenegraphNodes_lambda_2fc68331(Visitor* target, Transform4** transform);
+NiTransform* HK2NINS_NiTransform(NiTransform* out, const TransformSource* source);
+int BSVisit_TraverseScenegraphNodes_lambda_2fc68331(Visitor* target, NiTransform** transform);
 
-struct TransformOwner
+struct BSTransformSet
 {
     void* unk00;
     void* unk08;
@@ -959,18 +959,18 @@ struct TransformOwner
 };
 
 // Builds a transform from the source and passes it to the attached object, if there is one.
-void TransformOwner::BSClothUtils_BSTransformSet_TransformUnparentedBones(const TransformSource* source)
+void BSTransformSet::BSClothUtils_BSTransformSet_TransformUnparentedBones(const TransformSource* source)
 {
     if (unk38) {
 #ifdef __clang__
         // HK2NINS_NiTransform stores four aligned SIMD rows.
-        alignas(16) Transform4 transform;
+        alignas(16) NiTransform transform;
 #else
-        Transform4 transform;
+        NiTransform transform;
 #endif
-        transform.m33 = 1.0f;
+        transform.m_fScale = 1.0f;
         HK2NINS_NiTransform(&transform, source);
-        Transform4* transformPtr = &transform;
+        NiTransform* transformPtr = &transform;
         BSVisit_TraverseScenegraphNodes_lambda_2fc68331(unk38, &transformPtr);
     }
 }
@@ -1465,13 +1465,13 @@ hkResult BSClothUtils::BSTransformSet::notifyBeginAccess(const hclTransformSetUs
 
 // @f4 0x141daf340
 namespace ns_BSClothUtils_BSTransformSet_getDebugDisplayTransform {
-struct Source
+struct BSTransformSet
 {
     uint8_t unk000[0x170];
     __m128 value;
 };
 
-struct Dest
+struct hkQsTransformf
 {
     __m128 field00;
     __m128 field10;
@@ -1483,7 +1483,7 @@ extern const __m128 DirectX_g_XMMask3;
 extern const __m128 g_vectorfConstants_32_m128_f32_0;
 extern const float fBS2HkScaleSC_BSClothUtils;
 
-void BSClothUtils_BSTransformSet_getDebugDisplayTransform(Source* source, Dest* dest)
+void BSClothUtils_BSTransformSet_getDebugDisplayTransform(BSTransformSet* source, hkQsTransformf* dest)
 {
     __m128 value = source->value;
     __m128 broadcast = _mm_set1_ps(fBS2HkScaleSC_BSClothUtils);
@@ -1512,7 +1512,7 @@ char* BSClothUtils_BSTransformSet_GetRootTransform(const char* object)
 // @f4 0x141daf3b0
 namespace ns_BSClothUtils_BSTransformSet_QClothSupportsLOD {
 // One entry of the object under test.
-struct Object
+struct BSTransformSet
 {
     unsigned char m_pad000[0x198];  // 0x000
     int m_field198;                 // 0x198
@@ -1522,7 +1522,7 @@ struct Object
 extern "C" unsigned char BSClothUtils_bAnimClothLOD_uValue_str;
 
 // True while both tracked handles are set and the feature is enabled.
-bool BSClothUtils_BSTransformSet_QClothSupportsLOD(Object* self)
+bool BSClothUtils_BSTransformSet_QClothSupportsLOD(BSTransformSet* self)
 {
     return self->m_field19c != -1 && self->m_field198 != -1 && BSClothUtils_bAnimClothLOD_uValue_str != 0;
 }
@@ -1826,14 +1826,14 @@ public:
     uint16_t vertexCount;           // +0x164
 };
 
-struct VertexLock
+struct TriShapeDataAccess
 {
-    void* owned;            // +0x00
+    void* pQuery;            // +0x00
     uint64_t unk08[3];
-    uint32_t indexOffset;   // +0x20
+    uint32_t uiVBSize;   // +0x20
     uint32_t unk24;
-    uint8_t* vertices;      // +0x28
-    uint8_t* indices;       // +0x30
+    uint8_t* pData;      // +0x28
+    uint8_t* pIndices;       // +0x30
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1845,8 +1845,8 @@ void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t align);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* mem);
 MemoryManager* MemoryManager_Instance();
 uint64_t BSGeometry_GetVertexDesc(BSGeometry* shape);
-VertexLock* BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(void* table, void* block, bool lock);
-void BSGraphics_Renderer_ReleaseTriShapeDataAccess(void* table, VertexLock* entry);
+TriShapeDataAccess* BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(void* table, void* block, bool lock);
+void BSGraphics_Renderer_ReleaseTriShapeDataAccess(void* table, TriShapeDataAccess* entry);
 void DirectX_PackedVector_XMConvertHalfToFloatStream(float* dst, int32_t dstStride, const uint8_t* src, uint64_t srcStride, uint64_t count);
 void BSGraphics_Utility_ConvertUByteToFloatStream(float* dst, int32_t dstStride, const uint8_t* src, uint32_t srcStride, uint32_t count, float low, float high, void* unused);
 BSGeometry* BSGraphics_Utility_CreateDynamicTriShape(uint32_t flags, uint32_t triangles, uint8_t* indices, uint32_t count, float* positions, float* uvs, void* a,
@@ -1901,13 +1901,13 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* src)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     float* uvs = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)count * 8, 8);
-    VertexLock* lock = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, src->vertexBlock, true);
-    uint8_t* vertices = lock->vertices;
+    TriShapeDataAccess* lock = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, src->vertexBlock, true);
+    uint8_t* vertices = lock->pData;
     uint8_t* indices;
-    if (lock->owned)
-        indices = vertices + lock->indexOffset;
+    if (lock->pQuery)
+        indices = vertices + lock->uiVBSize;
     else
-        indices = lock->indices;
+        indices = lock->pIndices;
 
     uint32_t stride = (uint32_t)(src->vertexDesc << 2) & 0x3c;
     uint32_t flags = 1;
@@ -2424,16 +2424,16 @@ struct Page
     Page* m_next;
 };
 
-struct NameHolder
+struct hclBufferDefinition
 {
     uint8_t m_pad[0x10];
-    const char* m_string;
+    const char* m_name;
 };
 
 struct Functor
 {
     Mesh** m_ppResult;
-    NameHolder* m_holder;
+    hclBufferDefinition* m_holder;
 };
 
 class Arena
@@ -2467,8 +2467,8 @@ BSContainer::ForEachResult Arena::ForEach(const Functor& aFunctor) const
         --count;
         if (result != BSContainer::ForEachResult_Continue)
             break;
-        NameHolder* holder = aFunctor.m_holder;
-        const char* raw = holder->m_string;
+        hclBufferDefinition* holder = aFunctor.m_holder;
+        const char* raw = holder->m_name;
         const char* str = (const char*)((uintptr_t)raw & ~(uintptr_t)1);
         int len = hkStringPtr_getLength((const void*)((char*)holder + 0x10));
         if (strncmp(curr->m_name, str, len) == 0)
@@ -2751,7 +2751,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_fbc51225(const SkeletonSet::table_ty
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7 {
 struct Node;
 
-class Object {
+class NiAVObject {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -2762,17 +2762,17 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;
+    NiAVObject** children;
     uint16_t capacity;
     uint16_t count;
 };
 
 extern uint8_t BSClothExtraData_ExtraDataStr;
 
-void* NiObjectNET_GetExtraData(Object* object, void* type);
+void* NiObjectNET_GetExtraData(NiAVObject* object, void* type);
 void BSClothExtraData_SetWorld(void* target, int arg);
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(Object* object, uint8_t** flag)
+int BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(NiAVObject* object, uint8_t** flag)
 {
     int result = 0;
     if (object) {
@@ -2786,7 +2786,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(Object* object, uint8_t*
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_a1d1e4a7(child, flag);
             }
         }
@@ -2801,7 +2801,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -2816,7 +2816,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -2825,7 +2825,7 @@ struct Node {
 int BSClothUtils_lambda_ab125ee5_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -2836,7 +2836,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(child, visitor);
             }
         }
@@ -2852,16 +2852,16 @@ extern uint8_t CachedNameExtraDataNameSC;
 void* NiObjectNET_GetExtraData(void* object, const void* key);
 void  NiObjectNET_RemoveExtraData(void* object, const void* key);
 
-struct Node;
+struct NiAVObject;
 struct Container {
     char      pad[0x128];
-    Node**    children;  // 0x128
+    NiAVObject**    children;  // 0x128
     char      pad2[0x132 - 0x130];
     uint16_t  childCount;  // 0x132
-    Node* GetChild(uint32_t index) const { return children[index]; }
+    NiAVObject* GetChild(uint32_t index) const { return children[index]; }
 };
 
-struct Node {
+struct NiAVObject {
     virtual void Vfunc0();
     virtual void Vfunc1();
     virtual void Vfunc2();
@@ -2873,7 +2873,7 @@ struct Node {
     virtual void* GetSpecial();
 };
 
-uint32_t BSVisit_TraverseScenegraphGeometries_lambda_43578cf2(Node* node, void* arg)
+uint32_t BSVisit_TraverseScenegraphGeometries_lambda_43578cf2(NiAVObject* node, void* arg)
 {
     uint32_t result = 0;
     if (node) {
@@ -2902,7 +2902,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -2917,7 +2917,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -2926,7 +2926,7 @@ struct Node {
 int BSClothUtils_lambda_ce4fe95d_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -2937,7 +2937,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(child, visitor);
             }
         }
@@ -3229,13 +3229,13 @@ void* BSTObjectArena_ctor_BSClothUtils(void* apArg1)
 
 // @f4 0x141db1640
 namespace ns_BSClothUtils_BSTriShapeBuffer_ctor {
-struct Object;
-struct Object2;
+struct BSTriShapeBuffer;
+struct BSTriShape;
 struct Object3;
 struct Object4;
-struct Object5;
+struct hclBufferDefinition;
 
-struct Object
+struct BSTriShapeBuffer
 {
     void* __restrict m0;
     uint8_t pad8[0x8];
@@ -3260,10 +3260,10 @@ struct Object
     void* m130;
 };
 
-struct Object2
+struct BSTriShape
 {
     uint8_t pad0[0x8];
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object3
@@ -3278,7 +3278,7 @@ struct Object4
     uint16_t m164;
 };
 
-struct Object5
+struct hclBufferDefinition
 {
     uint8_t pad0[0x2c];
     unsigned char m2c;
@@ -3290,11 +3290,11 @@ struct Object5
 
 extern unsigned char BSClothUtils_BSTriShapeBuffer_vftable[];
 uint64_t BSGeometry_GetVertexDesc(Object4*);
-void BSClothUtils_BSTriShapeBuffer_fillInitialBuffers(Object*);
-void BSClothUtils_BSTriShapeBuffer_setupTempBuffer(Object*, void*, uint16_t, void*);
-void hclBuffer_ctor(Object*);
+void BSClothUtils_BSTriShapeBuffer_fillInitialBuffers(BSTriShapeBuffer*);
+void BSClothUtils_BSTriShapeBuffer_setupTempBuffer(BSTriShapeBuffer*, void*, uint16_t, void*);
+void hclBuffer_ctor(BSTriShapeBuffer*);
 
-void* BSClothUtils_BSTriShapeBuffer_ctor(Object* apArg1, Object2* apArg2, Object5* apArg3)
+void* BSClothUtils_BSTriShapeBuffer_ctor(BSTriShapeBuffer* apArg1, BSTriShape* apArg2, hclBufferDefinition* apArg3)
 {
     int64_t mask;
     mask = 0;
@@ -3304,7 +3304,7 @@ void* BSClothUtils_BSTriShapeBuffer_ctor(Object* apArg1, Object2* apArg2, Object
     (&apArg1->m110)[0] = (Object4*)(apArg2);
     if (0 != apArg2)
     {
-        _InterlockedIncrement((long*)&apArg2->m8);
+        _InterlockedIncrement((long*)&apArg2->m_uiRefCount);
     }
     Object4* ts;
     ts = apArg1->m110;
@@ -3344,25 +3344,25 @@ void* BSClothUtils_BSTriShapeBuffer_ctor(Object* apArg1, Object2* apArg2, Object
 
 // @f4 0x141db1820
 namespace ns_BSClothUtils_BSInstantiationUtil_Mesh_ctor {
-struct Object;
+struct Mesh;
 
-struct Object
+struct Mesh
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
+	unsigned __int64 SectionA_pScrapHeap;
+	unsigned __int64 SectionA_pBuffer;
+	unsigned int SectionA_uiAllocSize;
 	char pad1c[0x4];
 	Member20_Object k20;
 };
 
 void BSTArrayBase_ctor(void*);
 
-Object* BSClothUtils_BSInstantiationUtil_Mesh_ctor(Object* apThis)
+Mesh* BSClothUtils_BSInstantiationUtil_Mesh_ctor(Mesh* apThis)
 {
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->SectionA_pScrapHeap = 0;
+	apThis->SectionA_pBuffer = 0;
+	apThis->SectionA_uiAllocSize = 0;
 	BSTArrayBase_ctor(&apThis->k20);
 	return apThis;
 }
@@ -3692,7 +3692,7 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;     // hkContainerHeapAllocator::s_alloc
 
 
-struct Arrays
+struct TransformTracker
 {
     hkArray<int> a;     // 0x00
     int pad10[2];
@@ -3703,7 +3703,7 @@ struct Arrays
     void hclTransformSetUsage_TransformTracker_dtor();
 };
 
-void Arrays::hclTransformSetUsage_TransformTracker_dtor()
+void TransformTracker::hclTransformSetUsage_TransformTracker_dtor()
 {
     c.clearAndDeallocate();
     b.clearAndDeallocate();
@@ -4072,11 +4072,11 @@ bool BSTSetBase_SetForEachConstShimFunctor_lambda_fbc51225_operator_call(Matcher
 
 // @f4 0x141db2a20
 namespace ns_BSClothUtils_BSInstantiationUtil_scalar_deleting_dtor {
-struct Object;
+struct BSInstantiationUtil;
 struct Result1;
 class Type2_58;
 
-struct Object
+struct BSInstantiationUtil
 {
 	void** pVtable;
 	char pad08[0x2];
@@ -4097,7 +4097,7 @@ class Type2_58
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2(Object*, unsigned int);
+	virtual void V2(BSInstantiationUtil*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -4105,7 +4105,7 @@ extern void* hkBaseObject_vftable[];
 void BSTObjectArena_dtor_BSClothUtils(void*);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-Object* BSClothUtils_BSInstantiationUtil_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+BSInstantiationUtil* BSClothUtils_BSInstantiationUtil_scalar_deleting_dtor(BSInstantiationUtil* apThis, unsigned int auiArg1)
 {
 	BSTObjectArena_dtor_BSClothUtils(&apThis->k28);
 	apThis->pVtable = hkBaseObject_vftable;
@@ -4236,11 +4236,11 @@ unsigned __int64 hclTransformSetUsage_TransformTracker_scalar_deleting_dtor(unsi
 
 // @f4 0x141db2ba0
 namespace ns_hclInstantiationUtil_scalar_deleting_dtor {
-struct Object;
+struct hclInstantiationUtil;
 struct Result0;
 class Type2_58;
 
-struct Object
+struct hclInstantiationUtil
 {
 	void** pVtable;
 	char pad08[0x2];
@@ -4259,14 +4259,14 @@ class Type2_58
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2(Object*, unsigned int);
+	virtual void V2(hclInstantiationUtil*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 extern void* hkBaseObject_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-Object* hclInstantiationUtil_scalar_deleting_dtor(Object* apThis, unsigned char auiArg1)
+hclInstantiationUtil* hclInstantiationUtil_scalar_deleting_dtor(hclInstantiationUtil* apThis, unsigned char auiArg1)
 {
 	apThis->pVtable = hkBaseObject_vftable;
 	if (((unsigned char)auiArg1 & 1))
@@ -4512,30 +4512,30 @@ template bool BSTArray<NiPointer<NiAVObject> , BSTArrayHeapAllocator>::SetSize(u
 // @f4 0x141db3150
 namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_clearAndDeallocate {
 
-struct hkpEntry;
-void hclTransformSetUsage_TransformTracker_dtor(hkpEntry* entry);
+struct TransformTracker;
+void hclTransformSetUsage_TransformTracker_dtor(TransformTracker* entry);
 
-struct hkpEntry {
+struct TransformTracker {
     uint8_t unk00[0x48];
 };
 
 struct hkEntryArray {
     void hkArrayBase_hclTransformSetUsage_TransformTracker_clearAndDeallocate(hkMemoryAllocator* allocator);
 
-    hkpEntry* m_data;
+    TransformTracker* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
 // Destroys the entries in reverse and frees the storage.
 void hkEntryArray::hkArrayBase_hclTransformSetUsage_TransformTracker_clearAndDeallocate(hkMemoryAllocator* allocator) {
-    hkpEntry* data = m_data;
+    TransformTracker* data = m_data;
     for (int32_t i = m_size - 1; i >= 0; --i) {
         hclTransformSetUsage_TransformTracker_dtor(&data[i]);
     }
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
-        allocator->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(hkpEntry));
+        allocator->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(TransformTracker));
     }
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
@@ -5107,23 +5107,23 @@ extern "C" void hkBitFieldStorage_operator_assign_hkArray(void* aDestination, co
 
 // One 0x18-byte sub-object.
 // src: reasoned name
-struct SubObject
+struct hkBitField
 {
     char pad0[0x18];
 };
 
 // A 0x48-byte element made of three sub-objects.
 // src: reasoned name
-struct Element
+struct TransformTracker
 {
-    SubObject m_first;   // +0x00
-    SubObject m_second;  // +0x18
-    SubObject m_third;   // +0x30
+    hkBitField m_first;   // +0x00
+    hkBitField m_second;  // +0x18
+    hkBitField m_third;   // +0x30
 };
 
 // Copies the three sub-objects of each element pair.
 // src: reasoned name
-void hkArrayBase_hclTransformSetUsage_TransformTracker_copy(Element* aDestination, const Element* aSource, int aCount)
+void hkArrayBase_hclTransformSetUsage_TransformTracker_copy(TransformTracker* aDestination, const TransformTracker* aSource, int aCount)
 {
     for (int i = 0; i < aCount; ++i)
     {

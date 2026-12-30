@@ -99,7 +99,7 @@ struct Object2
     void* unk00;
 };
 
-struct Object
+struct BGSMovementType
 {
     uint8_t unk00[0x20];
     void* unk20;
@@ -131,7 +131,7 @@ AliasName* BSFixedString_ctor_char(AliasName*,const char*);
 void BSFixedString_dtor(void* string);
 void BSFixedString_operator_assign_2(void* destination, void* string);
 
-void BGSMovementType_InitializeData(Object* __restrict object)
+void BGSMovementType_InitializeData(BGSMovementType* __restrict object)
 {
     Object2 temp;
     void* str = BSFixedString_ctor_char((AliasName*)&temp, 0);
@@ -1815,15 +1815,15 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSMovementType()
 
 // @f4 0x14056de00
 namespace ns_BGSMovementType_QTypeName {
-struct UnkObject {
+struct BGSMovementType {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint8_t unk20;
 };
 
-void* BGSMovementType_QTypeName(UnkObject* self) {
+void* BGSMovementType_QTypeName(BGSMovementType* self) {
     return &self->unk20;
 }
 }   // namespace ns_BGSMovementType_QTypeName

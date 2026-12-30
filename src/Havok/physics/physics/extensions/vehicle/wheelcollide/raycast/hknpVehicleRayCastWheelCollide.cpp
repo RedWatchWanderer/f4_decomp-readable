@@ -79,7 +79,7 @@ struct hknpVehicleData {
     uint64_t unk18;
     signed char m_numWheels;   // 20
 };
-struct hknpVehicleWheelInfo {
+struct WheelInfo {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -121,7 +121,7 @@ public:
     uint64_t m_wheelCollide;
     uint64_t m_tyreMarks;
     uint64_t m_velocityDamper;
-    hknpVehicleWheelInfo* m_wheelsInfo;   // 80 (hkArray data)
+    WheelInfo* m_wheelsInfo;   // 80 (hkArray data)
 };
 class hknpVehicleRayCastWheelCollide {
 public:
@@ -133,7 +133,7 @@ void hknpVehicleRayCastWheelCollide::calcWheelsAABB(const hknpVehicleInstance* v
     aabbOut.m_min.setMin(vehicle->m_wheelsInfo[0].m_hardPointWs, vehicle->m_wheelsInfo[0].m_rayEndPointWs);
     aabbOut.m_max.setMax(vehicle->m_wheelsInfo[0].m_hardPointWs, vehicle->m_wheelsInfo[0].m_rayEndPointWs);
     for (int i = 1; i < vehicle->m_data->m_numWheels; i++) {
-        const hknpVehicleWheelInfo& wi = vehicle->m_wheelsInfo[i];
+        const WheelInfo& wi = vehicle->m_wheelsInfo[i];
         aabbOut.m_min.setMin(aabbOut.m_min, wi.m_rayEndPointWs);
         aabbOut.m_min.setMin(aabbOut.m_min, wi.m_hardPointWs);
         aabbOut.m_max.setMax(aabbOut.m_max, wi.m_rayEndPointWs);

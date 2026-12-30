@@ -38,29 +38,29 @@ void BSSaveDataSystemUtility_Initialize(__int64 self)
 
 // @f4 0x14292c1a0
 namespace ns_BSSaveDataSystemUtility_Destroy {
-struct Object
+struct BSSaveDataSystemUtility
 {
     void BSSaveDataSystemUtility_Destroy();
 
     uint8_t unk00[0x8];
-    void* first; // 0x08
+    void* pSaveDataEventCallback; // 0x08
     uint8_t unk10[0x10];
-    void* second; // 0x20
+    void* pSaveDataFile; // 0x20
 };
 
 // Clears both pointers.
-void Object::BSSaveDataSystemUtility_Destroy()
+void BSSaveDataSystemUtility::BSSaveDataSystemUtility_Destroy()
 {
-    first = NULL;
-    second = NULL;
+    pSaveDataEventCallback = NULL;
+    pSaveDataFile = NULL;
 }
 }   // namespace ns_BSSaveDataSystemUtility_Destroy
 
 // @f4 0x14292c1c0
 namespace ns_BSSaveDataSystemUtility_GetCanSave {
-struct Object;
+struct BSSaveDataSystemUtility;
 
-struct Object
+struct BSSaveDataSystemUtility
 {
     virtual void vf0();
     virtual void vf1();
@@ -85,7 +85,7 @@ struct Object
 };
 
 
-void BSSaveDataSystemUtility_GetCanSave(Object* apArg1)
+void BSSaveDataSystemUtility_GetCanSave(BSSaveDataSystemUtility* apArg1)
 {
     apArg1->vf19();
 }
@@ -93,9 +93,9 @@ void BSSaveDataSystemUtility_GetCanSave(Object* apArg1)
 
 // @f4 0x14292c1d0
 namespace ns_BSSaveDataSystemUtility_ValidateUser {
-struct Object;
+struct BSSaveDataSystemUtility;
 
-struct Object
+struct BSSaveDataSystemUtility
 {
     virtual void vf0();
     virtual void vf1();
@@ -121,7 +121,7 @@ struct Object
 };
 
 
-void BSSaveDataSystemUtility_ValidateUser(Object* apArg1)
+void BSSaveDataSystemUtility_ValidateUser(BSSaveDataSystemUtility* apArg1)
 {
     apArg1->vf20();
 }
@@ -129,9 +129,9 @@ void BSSaveDataSystemUtility_ValidateUser(Object* apArg1)
 
 // @f4 0x14292c1e0
 namespace ns_BSSaveDataSystemUtility_ValidateUserAsync {
-struct Object;
+struct BSSaveDataSystemUtility;
 
-struct Object
+struct BSSaveDataSystemUtility
 {
     virtual void vf0();
     virtual void vf1();
@@ -158,7 +158,7 @@ struct Object
 };
 
 
-void BSSaveDataSystemUtility_ValidateUserAsync(Object* apArg1)
+void BSSaveDataSystemUtility_ValidateUserAsync(BSSaveDataSystemUtility* apArg1)
 {
     apArg1->vf21();
 }
@@ -166,9 +166,9 @@ void BSSaveDataSystemUtility_ValidateUserAsync(Object* apArg1)
 
 // @f4 0x14292c1f0
 namespace ns_BSSaveDataSystemUtility_GetFreeSpaceSize {
-struct Object;
+struct BSSaveDataSystemUtility;
 
-struct Object
+struct BSSaveDataSystemUtility
 {
     virtual void vf0();
     virtual void vf1();
@@ -196,7 +196,7 @@ struct Object
 };
 
 
-void BSSaveDataSystemUtility_GetFreeSpaceSize(Object* apArg1)
+void BSSaveDataSystemUtility_GetFreeSpaceSize(BSSaveDataSystemUtility* apArg1)
 {
     apArg1->vf22();
 }
@@ -212,13 +212,13 @@ int BSSaveDataSystemUtility_CreateUtilFile(const BSSaveDataSystemUtility*)
 
 // @f4 0x14292c210
 namespace ns_BSSaveDataSystemUtility_GetMostRecentlyAccessedSaveDataEntry {
-struct Object {
+struct BSSaveDataSystemUtility {
     char pad00[0x28];
     char name[0x104];  // 28
 };
 
 // Copies the name into out (MAX_PATH bytes); false when it is empty.
-bool BSSaveDataSystemUtility_GetMostRecentlyAccessedSaveDataEntry(Object* object, char* out)
+bool BSSaveDataSystemUtility_GetMostRecentlyAccessedSaveDataEntry(BSSaveDataSystemUtility* object, char* out)
 {
     if (strlen(object->name)) {
         strcpy_s(out, 0x104, object->name);
@@ -385,31 +385,31 @@ void* ScalarDeletingDestructor(BSSaveDataSystemUtility* object, unsigned int fla
 
 // @f4 0x14292c330
 namespace ns_BSSaveDataSystemUtility_AutoLoadData {
-struct UnkObject {
+struct BSSaveDataSystemUtility {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSaveDataEventCallback;
     uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t FilterID;
+    void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_AutoLoadData(UnkObject* self, void* value) {
-    self->unk20 = value;
+void BSSaveDataSystemUtility_AutoLoadData(BSSaveDataSystemUtility* self, void* value) {
+    self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_AutoLoadData
 
 // @f4 0x14292c340
 namespace ns_BSSaveDataSystemUtility_AutoSaveData {
-struct UnkObject {
+struct BSSaveDataSystemUtility {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSaveDataEventCallback;
     uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t FilterID;
+    void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_AutoSaveData(UnkObject* self, void* value) {
-    self->unk20 = value;
+void BSSaveDataSystemUtility_AutoSaveData(BSSaveDataSystemUtility* self, void* value) {
+    self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_AutoSaveData
 
@@ -491,91 +491,91 @@ int BSSaveDataSystemUtility_GetSaveDataEntries(const BSSaveDataSystemUtility*)
 
 // @f4 0x14292c3f0
 namespace ns_BSSaveDataSystemUtility_LoadData {
-struct UnkObject {
+struct BSSaveDataSystemUtility {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSaveDataEventCallback;
     uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t FilterID;
+    void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_LoadData(UnkObject* self, void* value) {
-    self->unk20 = value;
+void BSSaveDataSystemUtility_LoadData(BSSaveDataSystemUtility* self, void* value) {
+    self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_LoadData
 
 // @f4 0x14292c400
 namespace ns_BSSaveDataSystemUtility_LoadUserData {
-struct UnkObject {
+struct BSSaveDataSystemUtility {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSaveDataEventCallback;
     uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t FilterID;
+    void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_LoadUserData(UnkObject* self, void* value) {
-    self->unk20 = value;
+void BSSaveDataSystemUtility_LoadUserData(BSSaveDataSystemUtility* self, void* value) {
+    self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_LoadUserData
 
 // @f4 0x14292c410
 namespace ns_BSSaveDataSystemUtility_QuickLoadData {
-struct UnkObject {
+struct BSSaveDataSystemUtility {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSaveDataEventCallback;
     uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t FilterID;
+    void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_QuickLoadData(UnkObject* self, void* value) {
-    self->unk20 = value;
+void BSSaveDataSystemUtility_QuickLoadData(BSSaveDataSystemUtility* self, void* value) {
+    self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_QuickLoadData
 
 // @f4 0x14292c420
 namespace ns_BSSaveDataSystemUtility_QuickSaveData {
-struct UnkObject {
+struct BSSaveDataSystemUtility {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSaveDataEventCallback;
     uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t FilterID;
+    void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_QuickSaveData(UnkObject* self, void* value) {
-    self->unk20 = value;
+void BSSaveDataSystemUtility_QuickSaveData(BSSaveDataSystemUtility* self, void* value) {
+    self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_QuickSaveData
 
 // @f4 0x14292c430
 namespace ns_BSSaveDataSystemUtility_SaveData {
-struct UnkObject {
+struct BSSaveDataSystemUtility {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSaveDataEventCallback;
     uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t FilterID;
+    void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_SaveData(UnkObject* self, void* value) {
-    self->unk20 = value;
+void BSSaveDataSystemUtility_SaveData(BSSaveDataSystemUtility* self, void* value) {
+    self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_SaveData
 
 // @f4 0x14292c440
 namespace ns_BSSaveDataSystemUtility_SaveUserData {
-struct UnkObject {
+struct BSSaveDataSystemUtility {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pSaveDataEventCallback;
     uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t FilterID;
+    void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_SaveUserData(UnkObject* self, void* value) {
-    self->unk20 = value;
+void BSSaveDataSystemUtility_SaveUserData(BSSaveDataSystemUtility* self, void* value) {
+    self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_SaveUserData
 

@@ -107,7 +107,7 @@ void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t ali
 struct DataValue;
 
 // An object value: a keyed set of child values.
-struct DataObject
+struct PipboyObject
 {
     uint64_t unk00[0x13];  // 00
 };
@@ -118,15 +118,15 @@ struct DataArray
     uint64_t unk00[0x10];  // 00
 };
 
-struct DataSectionEvents
+struct PipboyThrottleManager
 {
     uint64_t unk00;  // 00
 };
 
-struct DataManager
+struct PipboyDataManager
 {
     void* unk000;                // 000
-    DataObject root;             // 008
+    PipboyObject RootObject;             // 008
     uint64_t section0[0x27];     // 0A0
     uint64_t section1[0x15];     // 1D8
     uint64_t section2[0x1b];     // 280
@@ -139,10 +139,10 @@ struct DataManager
     uint64_t section9[0x21];     // AD8
     uint64_t section10[0x1c];    // BE0
     void* sections[11];          // CC0
-    DataSectionEvents events;    // D18
+    PipboyThrottleManager ThrottleManager;    // D18
 };
 
-extern DataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
 extern BSFixedString PipboyDataManager_LogObjectKeySC;
 extern BSFixedString PipboyDataManager_MapObjectKeySC;
@@ -156,21 +156,21 @@ extern BSFixedString PipboyDataManager_PerksObjectKeySC;
 extern BSFixedString PipboyDataManager_SpecialObjectKeySC;
 extern BSFixedString PipboyDataManager_StatusObjectKeySC;
 
-DataValue* PipboyObject_ctor(void* storage, DataObject* parent);
-DataValue* PipboyArray_ctor(void* storage, DataObject* parent);
-void PipboyObject_AddMember(DataObject* object, const BSFixedString* key, DataValue* value);
-void PipboyStatsData_ctor(void* section, DataSectionEvents* events, DataValue* value);
-void PipboySpecialData_ctor(void* section, DataSectionEvents* events, DataValue* value);
-void PipboyPerksData_ctor(void* section, DataSectionEvents* events, DataValue* value);
-void PipboyInventoryData_ctor(void* section, DataSectionEvents* events, DataValue* value);
-void PipboyQuestData_ctor(void* section, DataSectionEvents* events, DataValue* value);
-void PipboyWorkshopData_ctor(void* section, DataSectionEvents* events, DataValue* value);
-void PipboyLogData_ctor(void* section, DataSectionEvents* events, DataValue* value);
-void PipboyMapData_ctor(void* section, DataSectionEvents* events, DataValue* value);
-void PipboyRadioData_ctor(void* section, DataSectionEvents* events, DataValue* value);
-void PipboyPlayerInfoData_ctor(void* section, DataSectionEvents* events, DataValue* value);
-void PipboyStatusData_ctor(void* section, DataSectionEvents* events, DataValue* value);
-void PipboyThrottleManager_ctor(DataSectionEvents* events);
+DataValue* PipboyObject_ctor(void* storage, PipboyObject* parent);
+DataValue* PipboyArray_ctor(void* storage, PipboyObject* parent);
+void PipboyObject_AddMember(PipboyObject* object, const BSFixedString* key, DataValue* value);
+void PipboyStatsData_ctor(void* section, PipboyThrottleManager* events, DataValue* value);
+void PipboySpecialData_ctor(void* section, PipboyThrottleManager* events, DataValue* value);
+void PipboyPerksData_ctor(void* section, PipboyThrottleManager* events, DataValue* value);
+void PipboyInventoryData_ctor(void* section, PipboyThrottleManager* events, DataValue* value);
+void PipboyQuestData_ctor(void* section, PipboyThrottleManager* events, DataValue* value);
+void PipboyWorkshopData_ctor(void* section, PipboyThrottleManager* events, DataValue* value);
+void PipboyLogData_ctor(void* section, PipboyThrottleManager* events, DataValue* value);
+void PipboyMapData_ctor(void* section, PipboyThrottleManager* events, DataValue* value);
+void PipboyRadioData_ctor(void* section, PipboyThrottleManager* events, DataValue* value);
+void PipboyPlayerInfoData_ctor(void* section, PipboyThrottleManager* events, DataValue* value);
+void PipboyStatusData_ctor(void* section, PipboyThrottleManager* events, DataValue* value);
+void PipboyThrottleManager_ctor(PipboyThrottleManager* events);
 
 static inline void* AllocateBlock(uint64_t size)
 {
@@ -179,39 +179,39 @@ static inline void* AllocateBlock(uint64_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-static inline DataValue* AddObject(DataManager* manager, const BSFixedString* key)
+static inline DataValue* AddObject(PipboyDataManager* manager, const BSFixedString* key)
 {
-    void* storage = AllocateBlock(sizeof(DataObject));
-    DataValue* value = storage ? PipboyObject_ctor(storage, &manager->root) : 0;
-    PipboyObject_AddMember(&manager->root, key, value);
+    void* storage = AllocateBlock(sizeof(PipboyObject));
+    DataValue* value = storage ? PipboyObject_ctor(storage, &manager->RootObject) : 0;
+    PipboyObject_AddMember(&manager->RootObject, key, value);
     return value;
 }
 
-static inline DataValue* AddArray(DataManager* manager, const BSFixedString* key)
+static inline DataValue* AddArray(PipboyDataManager* manager, const BSFixedString* key)
 {
     void* storage = AllocateBlock(sizeof(DataArray));
-    DataValue* value = storage ? PipboyArray_ctor(storage, &manager->root) : 0;
-    PipboyObject_AddMember(&manager->root, key, value);
+    DataValue* value = storage ? PipboyArray_ctor(storage, &manager->RootObject) : 0;
+    PipboyObject_AddMember(&manager->RootObject, key, value);
     return value;
 }
 
-DataManager* PipboyDataManager_ctor(DataManager* manager)
+PipboyDataManager* PipboyDataManager_ctor(PipboyDataManager* manager)
 {
     BSTSingletonSDMBase_pinstanceS_PipboyDataManager = manager;
-    PipboyObject_ctor(&manager->root, 0);
+    PipboyObject_ctor(&manager->RootObject, 0);
 
-    PipboyStatsData_ctor(manager->section0, &manager->events, AddObject(manager, &PipboyDataManager_StatsObjectKeySC));
-    PipboySpecialData_ctor(manager->section1, &manager->events, AddArray(manager, &PipboyDataManager_SpecialObjectKeySC));
-    PipboyPerksData_ctor(manager->section2, &manager->events, AddArray(manager, &PipboyDataManager_PerksObjectKeySC));
-    PipboyInventoryData_ctor(manager->section3, &manager->events, AddObject(manager, &PipboyDataManager_PlayerInventoryObjectKeySC));
-    PipboyQuestData_ctor(manager->section4, &manager->events, AddArray(manager, &PipboyDataManager_QuestObjectKeySC));
-    PipboyWorkshopData_ctor(manager->section5, &manager->events, AddArray(manager, &PipboyDataManager_WorkshopObjectKeySC));
-    PipboyLogData_ctor(manager->section6, &manager->events, AddArray(manager, &PipboyDataManager_LogObjectKeySC));
-    PipboyMapData_ctor(manager->section7, &manager->events, AddObject(manager, &PipboyDataManager_MapObjectKeySC));
-    PipboyRadioData_ctor(manager->section8, &manager->events, AddArray(manager, &PipboyDataManager_RadioObjectKeySC));
-    PipboyPlayerInfoData_ctor(manager->section9, &manager->events, AddObject(manager, &PipboyDataManager_PlayerInfoObjectKeySC));
-    PipboyStatusData_ctor(manager->section10, &manager->events, AddObject(manager, &PipboyDataManager_StatusObjectKeySC));
-    PipboyThrottleManager_ctor(&manager->events);
+    PipboyStatsData_ctor(manager->section0, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_StatsObjectKeySC));
+    PipboySpecialData_ctor(manager->section1, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_SpecialObjectKeySC));
+    PipboyPerksData_ctor(manager->section2, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_PerksObjectKeySC));
+    PipboyInventoryData_ctor(manager->section3, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_PlayerInventoryObjectKeySC));
+    PipboyQuestData_ctor(manager->section4, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_QuestObjectKeySC));
+    PipboyWorkshopData_ctor(manager->section5, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_WorkshopObjectKeySC));
+    PipboyLogData_ctor(manager->section6, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_LogObjectKeySC));
+    PipboyMapData_ctor(manager->section7, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_MapObjectKeySC));
+    PipboyRadioData_ctor(manager->section8, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_RadioObjectKeySC));
+    PipboyPlayerInfoData_ctor(manager->section9, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_PlayerInfoObjectKeySC));
+    PipboyStatusData_ctor(manager->section10, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_StatusObjectKeySC));
+    PipboyThrottleManager_ctor(&manager->ThrottleManager);
 
     manager->sections[0] = manager->section0;
     manager->sections[1] = manager->section1;
@@ -366,26 +366,26 @@ void PipboyDataManager_dtor(PipboyDataManager* apThis)
 
 // @f4 0x140c06300
 namespace ns_PipboyDataManager_Update {
-struct Sub8;
+struct PipboyObject;
 
 // The virtual table of the sub-object at +8.  src: reasoned name
 struct Sub8Vtbl
 {
     void* m_pad0;               // +0x00
-    void (*m_pfn8)(Sub8* self); // +0x08
+    void (*m_pfn8)(PipboyObject* self); // +0x08
 };
 
 // The sub-object at +8: a pod with a virtual table.  src: reasoned name
-struct Sub8
+struct PipboyObject
 {
     void** m_pVtbl;             // +0x00
 };
 
 // The object that owns the eleven per-slot things.  src: reasoned name
-struct BigObject
+struct PipboyDataManager
 {
     uint8_t m_unknown000[8];
-    Sub8 m_sub8;                                // +0x008
+    PipboyObject RootObject;                                // +0x008
     uint8_t m_unknown010[0xbe0 - 0x10];         // +0x010
     uint8_t m_subBe0[0xcc0 - 0xbe0];            // +0xbe0
     void* m_apSlots[11];                        // +0xcc0
@@ -403,7 +403,7 @@ extern "C" void PipboyStatusData_Update(void* object);
 extern "C" void PipboyThrottleManager_Update(void* object);
 
 // Tears down the eleven slots and the owned subsystems.  src: reasoned name
-void PipboyDataManager_Update(BigObject* self)
+void PipboyDataManager_Update(PipboyDataManager* self)
 {
     for (int i = 0; i < 11; ++i)
         PipboyDataGroup_LockDataGroup(self->m_apSlots[i]);
@@ -415,7 +415,7 @@ void PipboyDataManager_Update(BigObject* self)
     for (int i = 0; i < 11; ++i)
         PipboyDataGroup_DispatchChanges(self->m_apSlots[i]);
 
-    ((Sub8Vtbl*)self->m_sub8.m_pVtbl)->m_pfn8(&self->m_sub8);
+    ((Sub8Vtbl*)self->RootObject.m_pVtbl)->m_pfn8(&self->RootObject);
 
     UI_EndMenuStateChange(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
 
@@ -460,9 +460,9 @@ extern "C" void PipboyDataManager_Populate(void* self, uint8_t flag)
 
 // @f4 0x140c06470
 namespace ns_PipboyDataManager_IsDataAvailable {
-struct Object;
+struct PipboyDataManager;
 
-struct Object
+struct PipboyDataManager
 {
     uint8_t pad0[0xbe0];
     unsigned char mbe0; // +0xbe0
@@ -470,7 +470,7 @@ struct Object
 
 void PipboyStatusData_IsDataAvailable(void*);
 
-void PipboyDataManager_IsDataAvailable(Object* apArg1)
+void PipboyDataManager_IsDataAvailable(PipboyDataManager* apArg1)
 {
     PipboyStatusData_IsDataAvailable(&apArg1->mbe0);
 }
@@ -478,9 +478,9 @@ void PipboyDataManager_IsDataAvailable(Object* apArg1)
 
 // @f4 0x140c06490
 namespace ns_PipboyDataManager_IsReadOnly {
-struct Object;
+struct PipboyDataManager;
 
-struct Object
+struct PipboyDataManager
 {
     uint8_t pad0[0xbe0];
     unsigned char mbe0; // +0xbe0
@@ -488,7 +488,7 @@ struct Object
 
 void PipboyStatusData_IsReadOnly(void*);
 
-void PipboyDataManager_IsReadOnly(Object* apArg1)
+void PipboyDataManager_IsReadOnly(PipboyDataManager* apArg1)
 {
     PipboyStatusData_IsReadOnly(&apArg1->mbe0);
 }
@@ -496,21 +496,21 @@ void PipboyDataManager_IsReadOnly(Object* apArg1)
 
 // @f4 0x140c064b0
 namespace ns_PipboyDataManager_RegisterSink {
-struct Entry
+struct PipboyDataGroup
 {
     uint8_t unknown000[0x8];
     uint8_t unknown008;
 };
 
-struct Object
+struct PipboyDataManager
 {
     uint8_t unknown000[0xcc0];
-    Entry* unknowncc0[0xb];
+    PipboyDataGroup* unknowncc0[0xb];
 };
 
 void BSTEventSource_PipboyValueChangedEvent_RegisterSink(uint8_t* field);
 
-void PipboyDataManager_RegisterSink(Object* object, uint64_t context, int index)
+void PipboyDataManager_RegisterSink(PipboyDataManager* object, uint64_t context, int index)
 {
     if (index < 0xb)
         BSTEventSource_PipboyValueChangedEvent_RegisterSink(&object->unknowncc0[index]->unknown008);
@@ -519,21 +519,21 @@ void PipboyDataManager_RegisterSink(Object* object, uint64_t context, int index)
 
 // @f4 0x140c064e0
 namespace ns_PipboyDataManager_UnregisterSink {
-struct Entry
+struct PipboyDataGroup
 {
     uint8_t unknown000[0x8];
     uint8_t unknown008;
 };
 
-struct Object
+struct PipboyDataManager
 {
     uint8_t unknown000[0xcc0];
-    Entry* unknowncc0[0xb];
+    PipboyDataGroup* unknowncc0[0xb];
 };
 
 void BSTEventSource_PipboyValueChangedEvent_UnregisterSink(uint8_t* field);
 
-void PipboyDataManager_UnregisterSink(Object* object, uint64_t context, int index)
+void PipboyDataManager_UnregisterSink(PipboyDataManager* object, uint64_t context, int index)
 {
     if (index < 0xb)
         BSTEventSource_PipboyValueChangedEvent_UnregisterSink(&object->unknowncc0[index]->unknown008);
@@ -1197,7 +1197,7 @@ namespace ns_PipboyDataManager_ForEachDataGroup_lambda_6c5ff0d6 {
 void PipboyDataGroup_LockDataGroup(void* entry);
 
 // src: reasoned
-struct Owner
+struct PipboyDataManager
 {
     void PipboyDataManager_ForEachDataGroup_lambda_6c5ff0d6();
 
@@ -1206,7 +1206,7 @@ struct Owner
 };
 
 // Runs the entry update on each of the eleven entries.
-void Owner::PipboyDataManager_ForEachDataGroup_lambda_6c5ff0d6()
+void PipboyDataManager::PipboyDataManager_ForEachDataGroup_lambda_6c5ff0d6()
 {
     void** entry = entries;
     size_t count = 11;
@@ -2296,17 +2296,17 @@ void BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject(EntryTable* table)
 // @f4 0x140c07f50
 namespace ns_BSTScatterTableBase_dtor_ActiveEffect {
 
-struct RefCounted
+struct ActiveEffect
 {
     virtual void unk00(int flags) = 0;
 
-    uint32_t unk08;
+    uint32_t uiRefCount;
     uint32_t refCount;
 };
 
 struct MapEntry
 {
-    RefCounted* value;
+    ActiveEffect* value;
     uint64_t unk08;
     uint64_t unk10;
 };
@@ -2340,10 +2340,10 @@ void BSTScatterTableBase_dtor_ActiveEffect(HashMap* map)
                 --remaining;
                 if (entry->unk10 != 0) {
                     BSTScatterTableKernel_NoOpFunctor_ActiveEffect(entry, &entry->unk08);
-                    RefCounted* value = entry->value;
+                    ActiveEffect* value = entry->value;
                     entry->unk10 = 0;
                     if (value != 0) {
-                        if (_InterlockedDecrement((long*)&value->unk08) == 0)
+                        if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
                             value->unk00(1);
                     }
                 }
@@ -2776,7 +2776,7 @@ struct HeapArray : BSTArrayHeapAllocator
     }
 };
 
-struct Owner
+struct PipboyPerksData
 {
     void* vtable;
     uint8_t unk08[0x58];
@@ -2784,8 +2784,8 @@ struct Owner
     uint8_t unk88[0x10];
     void* eventSinkVtable;
     uint8_t unkA0[8];
-    HeapArray firstArray;
-    HeapArray secondArray;
+    HeapArray PerkChainRoots;
+    HeapArray PerksArray;
 };
 
 void BSTEventSource_PipboyValueChangedEvent_dtor(void* subObject);
@@ -2794,10 +2794,10 @@ extern void* BSTEventSink_PerkValueEvents_PerkValueChangedEvent_vftable[];
 extern void* PipboyDataGroup_vftable[];
 extern void (*imp_DeleteCriticalSection)(CRITICAL_SECTION*);
 
-void PipboyPerksData_dtor(Owner* obj)
+void PipboyPerksData_dtor(PipboyPerksData* obj)
 {
-    obj->secondArray.Destroy();
-    obj->firstArray.Destroy();
+    obj->PerksArray.Destroy();
+    obj->PerkChainRoots.Destroy();
     obj->eventSinkVtable = BSTEventSink_PerkValueEvents_PerkValueChangedEvent_vftable;
     obj->vtable = PipboyDataGroup_vftable;
     imp_DeleteCriticalSection(&obj->criticalSection);
@@ -4211,19 +4211,19 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_PipboyObject(voi
 // @f4 0x140c09960
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ActiveEffect {
 struct Object;
-struct Object2;
+struct ActiveEffect;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    ActiveEffect* m0; // +0x0
     uint8_t pad8[0x8];
     void* m10; // +0x10
 };
 
-struct Object2
+struct ActiveEffect
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -4237,8 +4237,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ActiveEffect(Object* apArg1, int
     apArg1->m10 = 0;
     if (apArg1->m0 != 0)
     {
-        Object2* value = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        ActiveEffect* value = apArg1->m0;
+        if (_InterlockedDecrement((long*)&apArg1->m0->uiRefCount) == 0)
         {
             value->vf0(1);
         }

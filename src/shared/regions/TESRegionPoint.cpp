@@ -346,36 +346,36 @@ IdPair* TESRegionPoint_Copy(const IdPair* source, IdPair* dest)
 namespace ns_TESRegionPoint_GetDistanceSquared {
 extern float real_bf800000;
 
-struct V2 {
-    float x;
-    float y;
+struct TESRegionPoint {
+    float Point_x;
+    float Point_y;
 };
 
-float TESRegionPoint_GetDistanceSquared(const V2* a, const V2* b)
+float TESRegionPoint_GetDistanceSquared(const TESRegionPoint* a, const TESRegionPoint* b)
 {
     if (!b)
         return real_bf800000;
-    float dx = a->x - b->x;
-    float dy = a->y - b->y;
+    float dx = a->Point_x - b->Point_x;
+    float dy = a->Point_y - b->Point_y;
     return dy * dy + dx * dx;
 }
 }   // namespace ns_TESRegionPoint_GetDistanceSquared
 
 // @f4 0x140296c10
 namespace ns_TESRegionPoint_XIntercept {
-struct V2 {
-    float x;
-    float y;
+struct TESRegionPoint {
+    float Point_x;
+    float Point_y;
 };
 
-float TESRegionPoint_XIntercept(const V2* a, const V2* b, float t)
+float TESRegionPoint_XIntercept(const TESRegionPoint* a, const TESRegionPoint* b, float t)
 {
     if (!a || !b)
         return 0.0f;
-    float bx = b->x;
-    float by = b->y;
-    float ax = a->x;
-    float ay = a->y;
+    float bx = b->Point_x;
+    float by = b->Point_y;
+    float ax = a->Point_x;
+    float ay = a->Point_y;
     float dx = ax - bx;
     float dy = ay - by;
     float dt = by - t;

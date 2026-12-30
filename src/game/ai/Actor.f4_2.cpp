@@ -2576,7 +2576,7 @@ public:
 };
 
 // Opaque sub-object at offset 0x48 of a reference.
-struct UnkRefSubObject48
+struct IAnimationGraphManagerHolder
 {
     uint64_t unk00;
 };
@@ -2587,7 +2587,7 @@ public:
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
-    UnkRefSubObject48 unk048;
+    IAnimationGraphManagerHolder unk048;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
@@ -2633,7 +2633,7 @@ namespace TESObjectREFR_Events
 
 extern uint64_t FixedStrings_strIsInSneak;
 
-void IAnimationGraphManagerHolder_SetGraphVariable_bool(UnkRefSubObject48* owner, uint64_t* value, bool set);
+void IAnimationGraphManagerHolder_SetGraphVariable_bool(IAnimationGraphManagerHolder* owner, uint64_t* value, bool set);
 
 class Actor : public TESObjectREFR
 {

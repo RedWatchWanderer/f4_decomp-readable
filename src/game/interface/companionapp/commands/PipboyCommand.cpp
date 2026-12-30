@@ -52,27 +52,27 @@ bool PipboyCommand_lambda_4b841932_operator_call(void* context, ManagedObject* c
 
 // @f4 0x1409f9510
 namespace ns_PipboyCommand_ctor {
-struct Object;
+struct PipboyCommand;
 
-struct Object
+struct PipboyCommand
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int uiId;
 	char pad0c[0x4];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned char u20;
+	unsigned __int64 pValidationResult;
+	unsigned __int64 pExecutionResult;
+	unsigned char IsReadOnly;
 };
 
 extern void* PipboyCommand_vftable[];
 
-Object* PipboyCommand_ctor(Object* apThis, unsigned int auiArg1)
+PipboyCommand* PipboyCommand_ctor(PipboyCommand* apThis, unsigned int auiArg1)
 {
-	apThis->u8 = (unsigned int)auiArg1;
+	apThis->uiId = (unsigned int)auiArg1;
 	apThis->pVtable = PipboyCommand_vftable;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->pValidationResult = 0;
+	apThis->pExecutionResult = 0;
+	apThis->IsReadOnly = 0;
 	return apThis;
 }
 }   // namespace ns_PipboyCommand_ctor
@@ -117,29 +117,29 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, bool aligned);
 void* PipboyCommandResult_ctor(void* mem, uint32_t count, uint64_t a, uint64_t b);
 
-struct Owner {
+struct PipboyCommand {
     virtual void unk00();
     virtual void unk08();
     virtual void* unk10();
-    uint32_t unk08val;
+    uint32_t uiId;
     uint32_t pad0c;
-    void* unk10ptr;
-    uint64_t unk18;
-    uint8_t unk20;
+    void* pValidationResult;
+    uint64_t pExecutionResult;
+    uint8_t IsReadOnly;
 
     void PipboyCommand_Validate();
 };
 
 // Creates the backing object: a fresh heap object when allowed, otherwise the virtual default.
-void Owner::PipboyCommand_Validate()
+void PipboyCommand::PipboyCommand_Validate()
 {
-    if (!unk20 && PipboyDataManager_IsReadOnly(BSTSingletonSDMBase_pinstanceS_PipboyDataManager)) {
+    if (!IsReadOnly && PipboyDataManager_IsReadOnly(BSTSingletonSDMBase_pinstanceS_PipboyDataManager)) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
-        unk10ptr = mem ? PipboyCommandResult_ctor(mem, unk08val, 0, 0) : mem;
+        pValidationResult = mem ? PipboyCommandResult_ctor(mem, uiId, 0, 0) : mem;
     } else {
-        unk10ptr = unk10();
+        pValidationResult = unk10();
     }
 }
 }   // namespace ns_PipboyCommand_Validate
@@ -171,19 +171,19 @@ extern "C" void PipboyCommandResult_ctor(void* self, uint32_t a, bool b, uint32_
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct PipboyCommand {
     uint8_t unk00[8];
-    uint32_t f08;
+    uint32_t uiId;
 };
 
-extern "C" void PipboyCommand_DoValidate(Cls* self)
+extern "C" void PipboyCommand_DoValidate(PipboyCommand* self)
 {
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10U, 0U, 0U);
     if (result != nullptr) {
-        PipboyCommandResult_ctor(result, self->f08, true, 0U);
+        PipboyCommandResult_ctor(result, self->uiId, true, 0U);
     }
 }
 }   // namespace ns_PipboyCommand_DoValidate
@@ -297,19 +297,19 @@ bool PipboyCommand_lambda_58035552_helper_func_cdecl(ManagedObject* const& objec
 
 // @f4 0x1409f9900
 namespace ns_PipboyCommand_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct PipboyCommand;
+struct PipboyCommandResult;
 struct Object3;
 
-struct Object
+struct PipboyCommand
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
-    Object3* m18; // +0x18
+    PipboyCommandResult* pValidationResult; // +0x10
+    Object3* pExecutionResult; // +0x18
 };
 
-struct Object2
+struct PipboyCommandResult
 {
     virtual void* vf0(int);
 };
@@ -325,16 +325,16 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* PipboyCommand_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* PipboyCommand_scalar_deleting_dtor(PipboyCommand* apArg1, int apArg2)
 {
     apArg1->m0 = PipboyCommand_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->pValidationResult != 0)
     {
-        apArg1->m10->vf0(1);
+        apArg1->pValidationResult->vf0(1);
     }
-    if (apArg1->m18 != 0)
+    if (apArg1->pExecutionResult != 0)
     {
-        apArg1->m18->vf0(1);
+        apArg1->pExecutionResult->vf0(1);
     }
     if ((apArg2 & 1) != 0)
     {

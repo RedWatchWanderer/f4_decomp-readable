@@ -386,7 +386,7 @@ NiObject* NiPSysMeshUpdateModifier::CreateObject()
 
 // @f4 0x141c658d0
 namespace ns_NiPSysMeshUpdateModifier_ctor_char {
-struct Object;
+struct NiPSysMeshUpdateModifier;
 
 class BSFixedString
 {
@@ -397,28 +397,28 @@ public:
 	void* data;
 };
 
-struct Object
+struct NiPSysMeshUpdateModifier
 {
 	void** pVtable;
 	char pad08[0x28];
 	void** pVtable30;
-	unsigned __int64 u38;
+	unsigned __int64 m_kMeshes_m_pBase;
 	unsigned int u40;
 	unsigned int u44;
 };
 
 extern void* NiPSysMeshUpdateModifier_vftable[];
 extern void* NiTObjectArray_NiPointer_NiAVObject_vftable[];
-void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned int);
+void NiPSysModifier_ctor_BSFixedString(NiPSysMeshUpdateModifier*, const BSFixedString&, unsigned int);
 
-Object* NiPSysMeshUpdateModifier_ctor(Object* apThis, const char* apArg1)
+NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_ctor(NiPSysMeshUpdateModifier* apThis, const char* apArg1)
 {
 	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0x1964);
 	apThis->pVtable = NiPSysMeshUpdateModifier_vftable;
 	apThis->u40 = 0;
 	apThis->pVtable30 = NiTObjectArray_NiPointer_NiAVObject_vftable;
 	apThis->u44 = 0x10000;
-	apThis->u38 = 0;
+	apThis->m_kMeshes_m_pBase = 0;
 	return apThis;
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_ctor_char

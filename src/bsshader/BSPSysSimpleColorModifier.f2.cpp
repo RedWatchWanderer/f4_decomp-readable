@@ -54,7 +54,7 @@ bool BSPSysSimpleColorModifier::IsEqual(NiObject* pkObject)
 // @f4 0x1428c7180
 // Reference: saved FO3 particle color interpolation source (read-only), adapted to target's cache and alpha propagation.
 struct MyColorA {float r,g,b,a;};
-struct Point3ParameterData {float field0,field4,field8,m_fXValue,m_fYValue,field14,field18,field1c;};
+struct NiParticleInfo {float field0,field4,field8,m_fXValue,m_fYValue,field14,field18,field1c;};
 struct Type {const char* name;const Type* base;};extern const Type NiMeshPSysData_ms_RTTI;
 struct AlphaTarget {void BSShaderUtil_SetMaterialAlpha(float,bool);};
 struct Objects {
@@ -164,7 +164,7 @@ unsigned int fSpeedToAspectAspect2;
 unsigned int fSpeedToAspectSpeed1;
 unsigned int fSpeedToAspectSpeed2;
 unsigned int field8c;
-Point3ParameterData* m_pkParticleInfo;
+NiParticleInfo* m_pkParticleInfo;
 unsigned int field98;
 unsigned int field9c;
 unsigned int fielda0;
@@ -206,7 +206,7 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
 
     float fNormAge3;
 
-    Point3ParameterData* pkInfo3;
+    NiParticleInfo* pkInfo3;
 
     float kFLerp1;
 
@@ -216,7 +216,7 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
 
     float fFadeInLerp3;
 
-    Point3ParameterData* pkParticleInfo3;
+    NiParticleInfo* pkParticleInfo3;
 
     pkColors8 = pkData->m_pkParticleColors;
 

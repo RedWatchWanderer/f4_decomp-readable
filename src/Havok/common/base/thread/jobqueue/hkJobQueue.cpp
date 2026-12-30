@@ -491,17 +491,17 @@ void hkJobQueue::releaseWaitingThreads(DynamicData* data)
 
 // @f4 0x1418f0660
 namespace ns_hkJobQueue_getQueueIndexForJob {
-struct LookupTable {
+struct hkJobQueue {
     uint8_t unk00[0x4c];
-    int32_t base;
+    int32_t m_cpuTypesQueuesBegin;
     uint8_t unk50[0x08];
     uint8_t entries[0x0c];
-    int32_t count;
+    int32_t m_numCustomJobs;
 };
 
-int32_t hkJobQueue_getQueueIndexForJob(LookupTable* table, const uint8_t* key)
+int32_t hkJobQueue_getQueueIndexForJob(hkJobQueue* table, const uint8_t* key)
 {
-    int64_t count = table->count;
+    int64_t count = table->m_numCustomJobs;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0) {
@@ -515,7 +515,7 @@ int32_t hkJobQueue_getQueueIndexForJob(LookupTable* table, const uint8_t* key)
             entry += 8;
         } while (i < count);
     }
-    return key[1] + table->base;
+    return key[1] + table->m_cpuTypesQueuesBegin;
 }
 }   // namespace ns_hkJobQueue_getQueueIndexForJob
 
@@ -546,7 +546,7 @@ namespace ns_defaultPopDispatchFunc {
 enum JobPopFuncResult { POP_OK = 0 };
 enum JobType { JOB_TYPE_MAX = 256 };
 
-class JobQueue;
+class hkJobQueue;
 struct DynamicData;
 
 struct JobQueueEntry
@@ -555,7 +555,7 @@ struct JobQueueEntry
     unsigned char m_jobType;
 };
 
-typedef JobPopFuncResult (*PopJobFunc)(JobQueue&, DynamicData*,
+typedef JobPopFuncResult (*PopJobFunc)(hkJobQueue&, DynamicData*,
                                                           JobQueueEntry&, JobQueueEntry&);
 
 struct JobTypeFuncs
@@ -564,14 +564,14 @@ struct JobTypeFuncs
     void* m_other[3];
 };
 
-class JobQueue
+class hkJobQueue
 {
 public:
     unsigned char m_prefix[0x158];
     JobTypeFuncs m_jobFuncs[JOB_TYPE_MAX];
 };
 
-JobPopFuncResult defaultPopDispatchFunc(JobQueue& queue, DynamicData* data,
+JobPopFuncResult defaultPopDispatchFunc(hkJobQueue& queue, DynamicData* data,
                                          JobQueueEntry& jobIn, JobQueueEntry& jobOut)
 {
     JobType type = (JobType)jobIn.m_jobType;
@@ -584,7 +584,7 @@ namespace ns_defaultFinishDispatchFunc {
 // addr: 0x1418f0710
 // src: REASONED (no name in the shared symbol map; table dispatch on the entry's sub type)
 
-struct JobQueue;
+struct hkJobQueue;
 struct DynamicData;
 struct JobQueueEntryInput;
 
@@ -594,25 +594,25 @@ struct JobQueueEntry
     unsigned char m_jobSubType;   // 0x01
 };
 
-typedef int (*FinishJobFunc)(JobQueue& queue, DynamicData* data,
+typedef int (*FinishJobFunc)(hkJobQueue& queue, DynamicData* data,
                                        const JobQueueEntry& jobIn,
                                        JobQueueEntryInput* newJobCreatedOut,
                                        void* userData);
 
 // One 32-byte handler record per job sub type.
-struct JobHandlerSlot
+struct hkCriticalSection
 {
     FinishJobFunc m_finishJobFunc;   // 0x00
     void* m_reserved[3];                       // 0x08
 };
 
-struct JobQueue
+struct hkJobQueue
 {
-    JobHandlerSlot m_slots[32];   // 0x00
+    hkCriticalSection m_slots[32];   // 0x00
 };
 
 // Forwards the finished job to the handler registered for its sub type.
-int defaultFinishDispatchFunc(JobQueue& queue, DynamicData* data,
+int defaultFinishDispatchFunc(hkJobQueue& queue, DynamicData* data,
                   const JobQueueEntry& jobIn,
                   JobQueueEntryInput* newJobCreatedOut, void* userData)
 {
@@ -973,13 +973,13 @@ struct Element
 
 void hkQueue_hkJobQueue_JobQueueEntry_ctor(Element* element);
 
-struct Object
+struct DynamicData
 {
     uint8_t unk00[0x38];
     Element elements[0x14];
 };
 
-Object* hkJobQueue_DynamicData_ctor(Object* self)
+DynamicData* hkJobQueue_DynamicData_ctor(DynamicData* self)
 {
     Element* cursor = self->elements;
 
@@ -1060,11 +1060,11 @@ struct Handle {
 
 void hkQueue_hkJobQueue_JobQueueEntry_dtor(Handle* handle);
 
-struct Owner {
+struct DynamicData {
     uint8_t unk00[0x218];
 };
 
-void hkJobQueue_DynamicData_dtor(Owner* owner)
+void hkJobQueue_DynamicData_dtor(DynamicData* owner)
 {
     Handle* cursor = (Handle*)((char*)owner + 0x218);
     int index = 0x13;
@@ -1087,7 +1087,7 @@ public:
     virtual void unk20(void* block, uint32_t size);
 };
 
-struct ListArray {
+struct hkJobQueueHwSetup {
     uint64_t unk00;
     uint64_t unk08;
     ItemList* data;
@@ -1102,7 +1102,7 @@ static inline MemoryAllocator* Allocator()
     return reinterpret_cast<MemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
-void hkJobQueueHwSetup_dtor(ListArray* array)
+void hkJobQueueHwSetup_dtor(hkJobQueueHwSetup* array)
 {
     ItemList* items = array->data;
     for (int index = (int)array->size - 1; index >= 0; --index) {
@@ -1243,7 +1243,7 @@ hkJobQueueHwSetup::hkJobQueueHwSetup() throw()
 namespace ns_hkJobQueue_DynamicData_scalar_deleting_dtor {
 struct Handle;
 
-struct Object;
+struct DynamicData;
 
 struct Node {
     uint8_t unk00[0x18];
@@ -1252,10 +1252,10 @@ struct Node {
 struct Manager {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(Object* object, uint32_t size);
+    virtual void unk10(DynamicData* object, uint32_t size);
 };
 
-struct Object {
+struct DynamicData {
     uint8_t unk00[0x38];
     Node nodes[20];
 };
@@ -1268,7 +1268,7 @@ struct ThreadState {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 void hkQueue_hkJobQueue_JobQueueEntry_dtor(Handle*);
 
-Object* hkJobQueue_DynamicData_scalar_deleting_dtor(Object* object, uint32_t flags)
+DynamicData* hkJobQueue_DynamicData_scalar_deleting_dtor(DynamicData* object, uint32_t flags)
 {
     Node* node = object->nodes + 20;
     for (int i = 19; i >= 0; --i)
@@ -1661,14 +1661,14 @@ namespace ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expa
 // addr: 0x1414b88f0
 // src: reasoned
 
-struct Elem12
+struct CustomJobTypeSetup
 {
     float v[3];
 };
 
 struct Array
 {
-    Elem12* m_data;
+    CustomJobTypeSetup* m_data;
     int m_size;
     int m_capacityAndFlags;
 };
@@ -1677,10 +1677,10 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(uint8_t& alloc, void* array, int sizeElem);
 
-Elem12* hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne(Array* array)
+CustomJobTypeSetup* hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne(Array* array)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Elem12));
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(CustomJobTypeSetup));
     return &array->m_data[array->m_size++];
 }
 }   // namespace ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne
@@ -1689,7 +1689,7 @@ Elem12* hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne
 namespace ns_hkJobQueue_findNextJob {
 extern uint32_t hkThreadNumber;
 
-struct JobQueue;
+struct hkJobQueue;
 
 struct JobQueueEntry
 {
@@ -1753,36 +1753,36 @@ struct QueueOrder
     int8_t unk00[0x16];
 };
 
-typedef int (*PopJobFunc)(JobQueue* queue, DynamicData* data,
+typedef int (*PopJobFunc)(hkJobQueue* queue, DynamicData* data,
                                     JobQueueEntry* job, void* jobOut);
 
-struct JobQueue
+struct hkJobQueue
 {
-    uint64_t unk00;
+    uint64_t m_criticalSection_m_section_DebugInfo;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_criticalSection_m_section_OwningThread;
+    uint64_t m_criticalSection_m_section_LockSemaphore;
+    uint64_t m_criticalSection_m_section_SpinCount;
+    uint64_t m_data;
     PopJobFunc unk30;
-    uint64_t unk38;
-    int32_t unk40;
-    int32_t unk44;
-    int32_t unk48;
-    int32_t unk4c;
-    int32_t unk50;
+    uint64_t m_finishJobFunc;
+    int32_t m_numJobTypes;
+    int32_t m_cpuCacheQueuesBegin;
+    int32_t m_cpuCustomQueuesBegin;
+    int32_t m_cpuTypesQueuesBegin;
+    int32_t m_numJobQueues;
     int32_t unk54;
     int32_t unk58;
     int32_t unk5c;
     int32_t unk60;
-    int32_t unk64;
-    int32_t unk68;
-    int32_t unk6c;
-    int32_t unk70;
+    int32_t m_numCustomJobs;
+    int32_t m_cpuSemaphoreBegin;
+    int32_t m_directMapSemaphoreEnd;
+    int32_t m_masterThreadQueue;
     int32_t unk74;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t m_hwSetup_m_threadIdsSharingCaches_m_data;
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unka0;
@@ -1790,21 +1790,21 @@ struct JobQueue
     uint64_t unkb0;
     uint64_t unkb8;
     uint64_t unkc0;
-    int32_t unkc8;
+    int32_t m_numQueueSemaphores;
     QueueOrder unkcc[5];
     int8_t unk13a[12];
 };
 
 void hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront(JobQueueStorage* queue, const JobQueueEntry& job);
-void hkJobQueue_checkQueueAndReleaseOneWaitingThread(JobQueue* queue, int32_t queueIndex, DynamicData* data);
+void hkJobQueue_checkQueueAndReleaseOneWaitingThread(hkJobQueue* queue, int32_t queueIndex, DynamicData* data);
 
 // src: PC_PDB_2019 0x1418f1f00
-int hkJobQueue_findNextJob(JobQueue* queue, void* jobOut, DynamicData* data)
+int hkJobQueue_findNextJob(hkJobQueue* queue, void* jobOut, DynamicData* data)
 {
     int32_t tlsThread = (int32_t)(uintptr_t)TlsGetValue(hkThreadNumber);
     int32_t threadIndex;
     if (tlsThread == 0)
-        threadIndex = queue->unk70;
+        threadIndex = queue->m_masterThreadQueue;
     else
     {
         int32_t tlsIndex = (int32_t)(uintptr_t)TlsGetValue(hkThreadNumber);
@@ -1867,52 +1867,52 @@ void init_hkThreadNumber()
 
 // @f4 0x1418ef250
 namespace ns_hkJobQueue_registerJobWithCpuThread {
-struct Object {
-    int32_t unk00;
-    uint8_t unk04;
+struct CustomJobTypeSetup {
+    int32_t m_jobType;
+    uint8_t m_jobSubType;
     uint8_t unk05;
     uint16_t unk06;
-    int32_t unk08;
+    int32_t m_threadId;
 };
 
 struct Object2 {
-    Object* data;
+    CustomJobTypeSetup* data;
     int32_t size;
     uint32_t capacityFlags;
 };
 
-struct Owner {
+struct hkJobQueue {
     uint8_t unk000[0x330];
-    Object2 array;
+    Object2 m_customJobSetup;
     int32_t unk33c;
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* allocator, Object2* array, uint32_t itemSize);
-void hkJobQueue_updateJobQueryRules(Owner* owner);
+void hkJobQueue_updateJobQueryRules(hkJobQueue* owner);
 
-void hkJobQueue_registerJobWithCpuThread(Owner* owner, int32_t a, uint8_t b, int32_t c)
+void hkJobQueue_registerJobWithCpuThread(hkJobQueue* owner, int32_t a, uint8_t b, int32_t c)
 {
-    int32_t count = owner->array.size;
+    int32_t count = owner->m_customJobSetup.size;
     if (count >= 1) {
         for (int64_t i = 0; i < count; ++i) {
-            Object* entry = &owner->array.data[i];
-            if (entry->unk00 == a && entry->unk04 == b && entry->unk08 == c)
+            CustomJobTypeSetup* entry = &owner->m_customJobSetup.data[i];
+            if (entry->m_jobType == a && entry->m_jobSubType == b && entry->m_threadId == c)
                 return;
         }
     }
 
-    Object2* array = &owner->array;
+    Object2* array = &owner->m_customJobSetup;
     if (array->size == (int32_t)(array->capacityFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0xc);
 
     int32_t index = array->size;
-    Object* slot = &array->data[index];
+    CustomJobTypeSetup* slot = &array->data[index];
     array->size = index + 1;
-    slot->unk00 = a;
-    slot->unk04 = b;
-    slot->unk08 = c;
+    slot->m_jobType = a;
+    slot->m_jobSubType = b;
+    slot->m_threadId = c;
     hkJobQueue_updateJobQueryRules(owner);
 }
 }   // namespace ns_hkJobQueue_registerJobWithCpuThread
@@ -2007,26 +2007,26 @@ void hkJobQueue::addJobBatch(const hkJobArray& jobs, JobPriority priority) throw
 
 // @f4 0x1418ef930
 namespace ns_hkJobQueue_setWaitPolicy {
-struct Object;
-struct Object2;
+struct hkJobQueue;
+struct DynamicData;
 
-struct Object
+struct hkJobQueue
 {
     uint8_t pad0[0x28];
-    Object2* m28; // +0x28
+    DynamicData* m_data; // +0x28
 };
 
-struct Object2
+struct DynamicData
 {
     uint8_t pad0[0x24];
-    int m24; // +0x24
+    int m_waitPolicy; // +0x24
 };
 
 void* hkJobQueue_releaseWaitingThreads(void*, void*, void*) throw();
 void* hkJobQueue_lockQueue(void*, void*);
 void hkJobQueue_unlockQueue(void*, void*);
 
-void hkJobQueue_setWaitPolicy(Object* __restrict apArg1, int apArg2)
+void hkJobQueue_setWaitPolicy(hkJobQueue* __restrict apArg1, int apArg2)
 {
     void* __restrict result;
     {
@@ -2034,8 +2034,8 @@ void hkJobQueue_setWaitPolicy(Object* __restrict apArg1, int apArg2)
         result = hkJobQueue_lockQueue(apArg1, tmp);
     }
     void* __restrict value2;
-    value2 = apArg1->m28;
-    apArg1->m28->m24 = apArg2;
+    value2 = apArg1->m_data;
+    apArg1->m_data->m_waitPolicy = apArg2;
     if (0 == apArg2)
     {
         hkJobQueue_releaseWaitingThreads(apArg1, result, value2);
@@ -2150,25 +2150,25 @@ void hkJobQueue_registerJobHandler(Table* table, int index, Data* source)
 
 // @f4 0x1418efec0
 namespace ns_hkJobQueue_addJob_hkJob {
-struct SourceData
+struct hkJob
 {
     uint16_t unk00;
     uint16_t unk02;
-    uint16_t unk04;
+    uint16_t m_size;
 };
 
-struct ScratchBuffer
+struct JobQueueEntry
 {
     uint8_t data[0x100];
 };
 
-void hkString_memCpy(ScratchBuffer* output, SourceData* source, uint16_t arg);
-void hkJobQueue_addJob_JobQueueEntry(void* target, ScratchBuffer* buffer, uint32_t value);
+void hkString_memCpy(JobQueueEntry* output, hkJob* source, uint16_t arg);
+void hkJobQueue_addJob_JobQueueEntry(void* target, JobQueueEntry* buffer, uint32_t value);
 
-void hkJobQueue_addJob_hkJob(void* target, SourceData* source, uint32_t value)
+void hkJobQueue_addJob_hkJob(void* target, hkJob* source, uint32_t value)
 {
-    ScratchBuffer buffer;
-    hkString_memCpy(&buffer, source, source->unk04);
+    JobQueueEntry buffer;
+    hkString_memCpy(&buffer, source, source->m_size);
     hkJobQueue_addJob_JobQueueEntry(target, &buffer, value);
 }
 }   // namespace ns_hkJobQueue_addJob_hkJob

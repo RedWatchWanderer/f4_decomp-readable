@@ -22,22 +22,22 @@ void BSMsgDialogSystemUtility_dtor(void* self)
 
 // @f4 0x14292d800
 namespace ns_BSMsgDialogSystemUtility_ctor {
-struct Object
+struct BSMsgDialogSystemUtility
 {
 	void** pVtable;
-	unsigned int u8;
-	unsigned char uc;
+	unsigned int iNumProgressBars;
+	unsigned char bForceClose;
 	char pad0d[0x3];
-	unsigned __int64 u10;
+	unsigned __int64 pIdleCallback;
 };
 extern void* BSMsgDialogSystemUtility_vftable[];
 
-Object* BSMsgDialogSystemUtility_ctor(Object* apThis)
+BSMsgDialogSystemUtility* BSMsgDialogSystemUtility_ctor(BSMsgDialogSystemUtility* apThis)
 {
 	apThis->pVtable = BSMsgDialogSystemUtility_vftable;
-	apThis->u8 = 0;
-	apThis->uc = 0;
-	apThis->u10 = 0;
+	apThis->iNumProgressBars = 0;
+	apThis->bForceClose = 0;
+	apThis->pIdleCallback = 0;
 	return apThis;
 }
 }   // namespace ns_BSMsgDialogSystemUtility_ctor

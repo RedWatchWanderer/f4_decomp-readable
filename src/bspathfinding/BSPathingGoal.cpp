@@ -144,32 +144,32 @@ uint64_t BSPathingGoal_Write(uint64_t self, uint64_t arStream)
 }
 
 // @f4 0x142503a00
-class Stream {
+class BSPathingStreamRead {
 public:
     virtual void Unk00();
     virtual void Serialize(void* value);
 };
 
-struct Obj {
-    float f00;
-    float f04;
-    float f08;
-    float f0c;
+struct BSPathingGoal {
+    float TargetPoint_x;
+    float TargetPoint_y;
+    float TargetPoint_z;
+    float fTargetAngleTolerance;
     char sub[0x30];
-    float f40;
-    float f44;
-    float f48;
+    float fZDelta;
+    float fGoalRadius;
+    float fNormalizedSpeedAtGoal;
 };
 
 void BSPathingLocation_Read(void* sub);
 
-void BSPathingGoal_Read(Obj* self, Stream* s) {
+void BSPathingGoal_Read(BSPathingGoal* self, BSPathingStreamRead* s) {
     BSPathingLocation_Read(self->sub);
-    s->Serialize(&self->f44);
-    s->Serialize(&self->f40);
-    s->Serialize(&self->f00);
-    s->Serialize(&self->f04);
-    s->Serialize(&self->f08);
-    s->Serialize(&self->f0c);
-    s->Serialize(&self->f48);
+    s->Serialize(&self->fGoalRadius);
+    s->Serialize(&self->fZDelta);
+    s->Serialize(&self->TargetPoint_x);
+    s->Serialize(&self->TargetPoint_y);
+    s->Serialize(&self->TargetPoint_z);
+    s->Serialize(&self->fTargetAngleTolerance);
+    s->Serialize(&self->fNormalizedSpeedAtGoal);
 }

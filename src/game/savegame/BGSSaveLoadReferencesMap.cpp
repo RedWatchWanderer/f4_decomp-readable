@@ -387,7 +387,7 @@ inline void operator delete(void* p) {
     MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p, false);
 }
 
-class LocalBGSSaveLoadReferencesMap {
+class BGSSaveLoadReferencesMap {
 public:
     // Clear
     void BGSSaveLoadReferencesMap_Clear();
@@ -400,7 +400,7 @@ private:
 };
 
 // BGSSaveLoadReferencesMap::Clear
-void LocalBGSSaveLoadReferencesMap::BGSSaveLoadReferencesMap_Clear()
+void BGSSaveLoadReferencesMap::BGSSaveLoadReferencesMap_Clear()
 {
     ScatterTableBase& mtable = MovedReferencesMap.table;
     if (mtable.entries) {
@@ -865,7 +865,7 @@ void BSTScatterTableBase_KillTable_uint_BSTArray_BSContainer_HashMapDeleter(Tabl
 // @f4 0x140cfdac0
 namespace ns_BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer {
 struct PoolEntry;
-struct PoolEntryObject;
+struct BGSCellNumericIDArrayMap;
 
 void BGSCellNumericIDArrayMap_Clear(OwnedObject*);
 void BSTScatterTableBase_dtor_uint_BSTArray(uint64_t*);
@@ -887,11 +887,11 @@ struct PoolTable {
 
 struct PoolEntry {
     uint64_t unk00;
-    PoolEntryObject* object;
+    BGSCellNumericIDArrayMap* object;
     int64_t unk10;
 };
 
-struct PoolEntryObject {
+struct BGSCellNumericIDArrayMap {
     uint64_t unk00;
     uint64_t unk08;
 };
@@ -906,7 +906,7 @@ int BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer(PoolTable
         {
             if (entry->unk10 != 0)
             {
-                PoolEntryObject* object = entry->object;
+                BGSCellNumericIDArrayMap* object = entry->object;
                 if (object != nullptr)
                 {
                     BGSCellNumericIDArrayMap_Clear((OwnedObject*)object);
@@ -1388,15 +1388,15 @@ struct Member8
 	char data[0x8];
 };
 
-struct Object
+struct BGSCellNumericIDArrayMap
 {
 	char pad00[0x8];
 	Member8 k8;
 };
-void BGSCellNumericIDArrayMap_Clear(Object* apThis);
+void BGSCellNumericIDArrayMap_Clear(BGSCellNumericIDArrayMap* apThis);
 void BSTScatterTableBase_dtor_uint_BSTArray(void* apThis);
 
-Object* BGSCellNumericIDArrayMap_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BGSCellNumericIDArrayMap* BGSCellNumericIDArrayMap_scalar_deleting_dtor(BGSCellNumericIDArrayMap* apThis, unsigned int auiFlags)
 {
 	BGSCellNumericIDArrayMap_Clear(apThis);
 	BSTScatterTableBase_dtor_uint_BSTArray(&apThis->k8);

@@ -318,22 +318,22 @@ struct Item24Array {
 };
 
 // A 24-byte item of three words.
-struct Item24 {
+struct ExplodedLimb {
     uint64_t word0;
-    uint64_t word1;
+    uint64_t pLimbCondition;
     uint64_t word2;
 };
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* items, uint32_t capacity,
                    uint32_t index, uint32_t itemSize);
 
-bool BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(Item24Array* array, uint32_t index, const Item24* item)
+bool BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(Item24Array* array, uint32_t index, const ExplodedLimb* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, index,
-                                  sizeof(Item24));
+                                  sizeof(ExplodedLimb));
     if (inserted) {
-        Item24* slot = &static_cast<Item24*>(array->allocator.data)[index];
+        ExplodedLimb* slot = &static_cast<ExplodedLimb*>(array->allocator.data)[index];
         if (slot) {
             *slot = *item;
         }

@@ -21,7 +21,7 @@
 // @f4 0x141cdd430
 namespace ns_BSBoneMap_CreateClone {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-extern void* BSBoneMap_TagS[];extern void* BSBoneMap_vftable[];extern void* BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject[];struct Clone;struct Object{void* vtable;void* field08;void* field10;void* field18;unsigned field20;float x,y,z;void* field30;void* field38;void* field40;void NiExtraData_ctor_BSFixedString(void*);void NiExtraData_CopyMembers(Object*,Clone*);Object* BSBoneMap_CreateClone(Clone&);};Object* Object::BSBoneMap_CreateClone(Clone& clone){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);Object* result=(Object*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x48,0,false);if(result){result->NiExtraData_ctor_BSFixedString(BSBoneMap_TagS);result->vtable=BSBoneMap_vftable;result->x=0;result->y=0;result->z=0;result->field30=BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;result->field40=0;}else result=0;NiExtraData_CopyMembers(result,&clone);return result;}
+extern void* BSBoneMap_TagS[];extern void* BSBoneMap_vftable[];extern void* BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject[];struct Clone;struct BSBoneMap{void* vtable;void* field08;void* field10;void* field18;unsigned field20;float x,y,z;void* field30;void* field38;void* field40;void NiExtraData_ctor_BSFixedString(void*);void NiExtraData_CopyMembers(BSBoneMap*,Clone*);BSBoneMap* BSBoneMap_CreateClone(Clone&);};BSBoneMap* BSBoneMap::BSBoneMap_CreateClone(Clone& clone){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSBoneMap* result=(BSBoneMap*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x48,0,false);if(result){result->NiExtraData_ctor_BSFixedString(BSBoneMap_TagS);result->vtable=BSBoneMap_vftable;result->x=0;result->y=0;result->z=0;result->field30=BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;result->field40=0;}else result=0;NiExtraData_CopyMembers(result,&clone);return result;}
 }   // namespace ns_BSBoneMap_CreateClone
 
 // @f4 0x141cdd4f0
@@ -296,31 +296,31 @@ extern char BSBoneMap_TagS[];
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject[];
 
 // Stand-in for BSBoneMap.
-struct BoneMap {
+struct BSBoneMap {
     const void* const* vftable;  // 00
     char pad08[0x1c];
-    uint32_t boneCount;          // 24
-    uint32_t mapped;             // 28
-    uint32_t flags;              // 2C
-    void* bones;                 // 30
+    uint32_t mBoneNames_uiSize;          // 24
+    uint32_t mBoneNames_uiFree;             // 28
+    uint32_t mBoneNames_uiLastFree;              // 2C
+    void* mBoneNames_pTerminator;                 // 30
     char pad38[8];
-    void* skin;                  // 40
+    void* mBoneNames_pTable;                  // 40
 
-    BoneMap* BSBoneMap_ctor();
+    BSBoneMap* BSBoneMap_ctor();
 };
 // Base class constructor.
-void NiExtraData_ctor_BSFixedString(BoneMap* object, void* type);
+void NiExtraData_ctor_BSFixedString(BSBoneMap* object, void* type);
 
 // src: RTTI - BSBoneMap constructor.
-BoneMap* BoneMap::BSBoneMap_ctor()
+BSBoneMap* BSBoneMap::BSBoneMap_ctor()
 {
     NiExtraData_ctor_BSFixedString(this, BSBoneMap_TagS);
     vftable = BSBoneMap_vftable;
-    boneCount = 0;
-    mapped = 0;
-    bones = BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;
-    flags = 0;
-    skin = NULL;
+    mBoneNames_uiSize = 0;
+    mBoneNames_uiFree = 0;
+    mBoneNames_pTerminator = BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;
+    mBoneNames_uiLastFree = 0;
+    mBoneNames_pTable = NULL;
     return this;
 }
 }   // namespace ns_BSBoneMap_ctor
@@ -382,9 +382,9 @@ BSBoneMap::BSBoneMap(NiAVObject* ap3D) : NiExtraData(BSBoneMap_TagS) {
 
 // @f4 0x141cdd880
 namespace ns_BSBoneMap_GetBone {
-struct Object;
+struct BSBoneMap;
 
-struct Object
+struct BSBoneMap
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -392,7 +392,7 @@ struct Object
 
 void BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(void*);
 
-void BSBoneMap_GetBone(Object* apArg1)
+void BSBoneMap_GetBone(BSBoneMap* apArg1)
 {
     BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(&apArg1->m20);
 }
@@ -400,13 +400,13 @@ void BSBoneMap_GetBone(Object* apArg1)
 
 // @f4 0x141cdd890
 namespace ns_BSBoneMap_RemoveBone {
-struct BoneMap;
+struct BSBoneMap;
 struct ScatterTable;
-struct Name;
+struct BSFixedString;
 
-struct Name
+struct BSFixedString
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 struct ScatterTable
@@ -415,7 +415,7 @@ struct ScatterTable
     void* m20; // +0x20
 };
 
-struct BoneMap
+struct BSBoneMap
 {
     uint8_t pad0[0x20]; // +0x0
     ScatterTable m20; // +0x20
@@ -424,7 +424,7 @@ struct BoneMap
 void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(void*, void*, int, void*, void*);
 
-bool BSBoneMap_RemoveBone(BoneMap* apArg1, Name* apArg2)
+bool BSBoneMap_RemoveBone(BSBoneMap* apArg1, BSFixedString* apArg2)
 {
     uint64_t tmp;
     ScatterTable* table = &apArg1->m20;
@@ -432,10 +432,10 @@ bool BSBoneMap_RemoveBone(BoneMap* apArg1, Name* apArg2)
     // The original compiler put the hash in a separate stack slot.
     // tmp + 16 bytes overlaps the saved actor register under Clang.
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, apArg2->m0, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, apArg2->pData, 0);
     bool result = BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(table, table->m20, hash, apArg2, &tmp);
 #else
-    BSCRC32_GenerateCRC_uint64((uint32_t*)((uint8_t*)&tmp + 0x10), apArg2->m0, 0);
+    BSCRC32_GenerateCRC_uint64((uint32_t*)((uint8_t*)&tmp + 0x10), apArg2->pData, 0);
     bool result = BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(table, table->m20, *(uint32_t*)((uint8_t*)&tmp + 0x10), apArg2, &tmp);
 #endif
     return result;
@@ -455,13 +455,13 @@ struct ChildCollector {
 class SceneNode;
 void BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(SceneNode* node, ChildCollector* collector);
 
-struct ChildOwner {
+struct BSBoneMap {
     uint8_t unk00[0x18];
     uint8_t children[8];
 };
 
 // Collects node's children (recursively) into the owner's set.
-void BSBoneMap_AddBone(ChildOwner* owner, SceneNode* node) {
+void BSBoneMap_AddBone(BSBoneMap* owner, SceneNode* node) {
     ChildCollector collector = { reinterpret_cast<ChildSet*>(owner->children), true };
     BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(node, &collector);
 }
@@ -475,20 +475,20 @@ struct TableEntry {
     void* next;
 };
 
-struct Table {
+struct BSBoneMap {
     uint8_t unk00[0x18];
     uint32_t unk18;
     uint32_t unk1c;
     uint32_t unk20;
-    uint32_t count;
-    uint32_t unk28;
-    uint32_t unk2c;
+    uint32_t mBoneNames_uiSize;
+    uint32_t mBoneNames_uiFree;
+    uint32_t mBoneNames_uiLastFree;
     uint8_t unk30[0x10];
-    TableEntry* buckets;
+    TableEntry* mBoneNames_pTable;
 };
 
 struct IterState {
-    Table* table;
+    BSBoneMap* table;
     uint8_t done;
 };
 
@@ -496,12 +496,12 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiAVObject(TableEntry* entr
 void BSFixedString_dtor(TableEntry* entry);
 void BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(void* out, IterState* state);
 
-void BSBoneMap_RefreshMap(Table* table, void* out)
+void BSBoneMap_RefreshMap(BSBoneMap* table, void* out)
 {
-    TableEntry* entry = table->buckets;
+    TableEntry* entry = table->mBoneNames_pTable;
     uint32_t remaining;
     if (entry != 0) {
-        remaining = table->count;
+        remaining = table->mBoneNames_uiSize;
         if (remaining != 0) {
             do {
                 --remaining;
@@ -515,13 +515,13 @@ void BSBoneMap_RefreshMap(Table* table, void* out)
         }
     } else {
         remaining = 0;
-        table->count = 0;
+        table->mBoneNames_uiSize = 0;
     }
-    table->unk28 = table->count;
-    table->unk2c = table->count;
+    table->mBoneNames_uiFree = table->mBoneNames_uiSize;
+    table->mBoneNames_uiLastFree = table->mBoneNames_uiSize;
 
     IterState state;
-    state.table = (Table*)&table->unk18;
+    state.table = (BSBoneMap*)&table->unk18;
     state.done = 0;
     BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(out, &state);
 }

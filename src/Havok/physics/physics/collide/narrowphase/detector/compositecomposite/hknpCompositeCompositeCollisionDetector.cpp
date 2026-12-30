@@ -81,15 +81,15 @@ struct hkLifoAllocator {
     }
 };
 
-struct Element {
+struct hknpManifold {
     char bytes[0x100];
 };
 
 // src: PC_PDB_2019 0x14176dc10 (hkDeallocateStack<hknpManifold>)
 // Frees a stack (LIFO) allocation of n elements: pops it when it is the top block, otherwise the slow path.
-void hkDeallocateStack_hknpManifold(Element* ptr, int n)
+void hkDeallocateStack_hknpManifold(hknpManifold* ptr, int n)
 {
-    int numBytes = (n * (int)sizeof(Element) + 127) & ~127;
+    int numBytes = (n * (int)sizeof(hknpManifold) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hknpManifold

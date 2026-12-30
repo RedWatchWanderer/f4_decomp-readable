@@ -66,9 +66,9 @@ ConstructedObject* PipboyWorkshopMenu_ctor(ConstructedObject* object)
 
 // @f4 0x140ba0450
 namespace ns_PipboyWorkshopMenu_UpdateData {
-struct Object {
+struct ObjectInterface {
     uint64_t unk00;
-    void* field08;
+    void* pMovieRoot;
 };
 
 struct MovieValue {
@@ -77,26 +77,26 @@ struct MovieValue {
     const char* string;
 };
 
-struct MenuState {
-    Object* movie;
-    uint32_t flags;
+struct Value {
+    ObjectInterface* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    void* root;
+    void* mValue;
 };
 
-struct Closure {
+struct PipboyWorkshopMenu {
     uint64_t unk00;
-    MenuState* menu;
+    Value* menu;
 };
 
-struct ObjectWithValues {
+struct PipboyArray {
     uint8_t unk000[0x18];
-    void** entries;
+    void** Elements_pBuffer;
 };
 
 struct Manager {
     uint8_t unk000[0x680];
-    ObjectWithValues* values;
+    PipboyArray* values;
 };
 
 extern uint8_t PipboyWorkshopMenu_ScaleformRootObjKeySC;
@@ -105,11 +105,11 @@ extern Manager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 const char* BSFixedStringCS_QString(void* data);
 void Scaleform_GFx_Value_ObjectInterface_GetMember(void* movie, void* root, const char* name, MovieValue* value, bool isDisplayObject);
 void Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* objectInterface, const char* data, int a, int b);
-uint32_t PipboyArray_GetSize(ObjectWithValues* object);
+uint32_t PipboyArray_GetSize(PipboyArray* object);
 void PipboyWorkshopMenu_lambda_8ab4c576_operator_call(void** array, void* entry);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, MovieValue* value, const char* data);
 
-void PipboyWorkshopMenu_UpdateData(Closure* closure)
+void PipboyWorkshopMenu_UpdateData(PipboyWorkshopMenu* closure)
 {
     MovieValue value;
     value.objectInterface = 0;
@@ -117,13 +117,13 @@ void PipboyWorkshopMenu_UpdateData(Closure* closure)
 
     const char* name = BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformRootObjKeySC);
 
-    Scaleform_GFx_Value_ObjectInterface_GetMember(closure->menu->movie, closure->menu->root, name, &value, (closure->menu->flags & 0x8F) == 0xA);
+    Scaleform_GFx_Value_ObjectInterface_GetMember(closure->menu->pObjectInterface, closure->menu->mValue, name, &value, (closure->menu->Type & 0x8F) == 0xA);
 
-    void* field08 = closure->menu->movie->field08;
+    void* field08 = closure->menu->pObjectInterface->pMovieRoot;
     Scaleform_GFx_Value_ObjectInterface_RemoveElements(value.objectInterface, value.string, 0, -1);
 
     Manager* manager = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-    ObjectWithValues* values = manager->values;
+    PipboyArray* values = manager->values;
 
     void* array[2];
     array[0] = &field08;
@@ -131,7 +131,7 @@ void PipboyWorkshopMenu_UpdateData(Closure* closure)
 
     uint32_t count = PipboyArray_GetSize(values);
     for (uint32_t index = 0; index < count; ++index) {
-        PipboyWorkshopMenu_lambda_8ab4c576_operator_call(array, manager->values->entries[index]);
+        PipboyWorkshopMenu_lambda_8ab4c576_operator_call(array, manager->values->Elements_pBuffer[index]);
         count = PipboyArray_GetSize(manager->values);
     }
 

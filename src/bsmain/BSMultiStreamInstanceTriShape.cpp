@@ -28,19 +28,19 @@
 namespace ns_BSMultiStreamInstanceTriShape_CopyMembers {
 extern "C" void BSTriShape_CopyMembers(void* self, void* other);
 
-struct Cls {
+struct BSMultiStreamInstanceTriShape {
     uint8_t unk00[0x188];
-    uint32_t f188;
-    uint32_t f18c;
-    uint32_t f190;
+    uint32_t uiNumTrianglesPerInstance;
+    uint32_t uiMaxInstancesPerGroup;
+    uint32_t fMaxFar;
 };
 
-extern "C" void BSMultiStreamInstanceTriShape_CopyMembers(Cls* self, Cls* other)
+extern "C" void BSMultiStreamInstanceTriShape_CopyMembers(BSMultiStreamInstanceTriShape* self, BSMultiStreamInstanceTriShape* other)
 {
     BSTriShape_CopyMembers(self, other);
-    other->f188 = self->f188;
-    other->f18c = self->f18c;
-    other->f190 = self->f190;
+    other->uiNumTrianglesPerInstance = self->uiNumTrianglesPerInstance;
+    other->uiMaxInstancesPerGroup = self->uiMaxInstancesPerGroup;
+    other->fMaxFar = self->fMaxFar;
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_CopyMembers
 
@@ -160,20 +160,20 @@ inline MemoryManager& GetMemoryManager() {
 
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t alignment);
 
-struct GeometryBuilder {
+struct BSMultiStreamInstanceTriShape {
     void BSMultiStreamInstanceTriShape_BeginAddingInstances(uint32_t capacity);
 
     uint8_t unk000[0x198];
-    void* buffer;
-    uint32_t used;
-    uint32_t capacity;
+    void* pfInstanceDataBuffer;
+    uint32_t uiCurrentGroupInstanceCount;
+    uint32_t uiCurrentGroupFloatsPerInstance;
 };
 
 // Starts a build: records the capacity and takes a 256 KB scratch buffer.
-void GeometryBuilder::BSMultiStreamInstanceTriShape_BeginAddingInstances(uint32_t newCapacity) {
-    capacity = newCapacity;
-    used = 0;
-    buffer = ScrapHeap_Allocate(GetMemoryManager().GetThreadScrapHeap(), 0x40000, 8);
+void BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape_BeginAddingInstances(uint32_t newCapacity) {
+    uiCurrentGroupFloatsPerInstance = newCapacity;
+    uiCurrentGroupInstanceCount = 0;
+    pfInstanceDataBuffer = ScrapHeap_Allocate(GetMemoryManager().GetThreadScrapHeap(), 0x40000, 8);
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_BeginAddingInstances
 
@@ -357,9 +357,9 @@ void RemoveItem(Owner* owner, uint32_t index)
 namespace ns_BSMultiStreamInstanceTriShape_SaveGroup {
 extern "C" void BSIOStreamTraits_Write(void* self, void* out, uint32_t size, uint32_t arg);
 
-struct Cls {
+struct BSMultiStreamInstanceTriShape {
     uint8_t unk00[0x170];
-    void** array;
+    void** GroupsA_pBuffer;
 };
 
 struct Item {
@@ -390,9 +390,9 @@ struct Out {
     uint32_t u20;
 };
 
-extern "C" void BSMultiStreamInstanceTriShape_SaveGroup(Cls* self, uint32_t index, void* out, uint32_t arg)
+extern "C" void BSMultiStreamInstanceTriShape_SaveGroup(BSMultiStreamInstanceTriShape* self, uint32_t index, void* out, uint32_t arg)
 {
-    Item* item = static_cast<Item*>(self->array[index]);
+    Item* item = static_cast<Item*>(self->GroupsA_pBuffer[index]);
     Out tmp;
     tmp.f00 = item->f20;
     tmp.f04 = item->f24;
@@ -737,17 +737,17 @@ uint8_t* InitializeHeapArrayFor18ByteEntries(uint8_t* fields, uint32_t count) {
 
 // @f4 0x141cc50a0
 namespace ns_BSInstanceTriShape_ctor_uint64 {
-struct Object;
+struct BSInstanceTriShape;
 
-struct Object
+struct BSInstanceTriShape
 {
 	void** pVtable;
 };
 
 extern void* BSInstanceTriShape_vftable[];
-void BSTriShape_ctor_uint64(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
+void BSTriShape_ctor_uint64(BSInstanceTriShape*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
-Object* BSInstanceTriShape_ctor_uint64(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
+BSInstanceTriShape* BSInstanceTriShape_ctor_uint64(BSInstanceTriShape* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
 {
 	BSTriShape_ctor_uint64(apThis, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4);
 	apThis->pVtable = BSInstanceTriShape_vftable;
@@ -981,7 +981,7 @@ void* BSMultiStreamInstanceTriShape_scalar_deleting_dtor(void* apArg1, int apArg
 // @f4 0x141cc5590
 namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_scalar_deleting_dtor {
 struct Object;
-struct Object2;
+struct InstanceGroup;
 
 struct Object
 {
@@ -1029,11 +1029,11 @@ struct Object
     virtual void* vf41(void*);
 };
 
-struct Object2
+struct InstanceGroup
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
-    void* m40; // +0x40
+    void* pVertexStream; // +0x40
 };
 
 
@@ -1045,9 +1045,9 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BSMultiStreamInstanceTriShape_InstanceGroup_scalar_deleting_dtor(Object2* apArg1, int apArg2)
+void* BSMultiStreamInstanceTriShape_InstanceGroup_scalar_deleting_dtor(InstanceGroup* apArg1, int apArg2)
 {
-    IRendererResourceManager_pInstance->vf41(apArg1->m40);
+    IRendererResourceManager_pInstance->vf41(apArg1->pVertexStream);
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)

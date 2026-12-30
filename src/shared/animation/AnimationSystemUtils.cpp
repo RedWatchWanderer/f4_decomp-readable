@@ -92,10 +92,10 @@ uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
 
 // @f4 0x1407ff800
 namespace ns_AnimationSystemUtils_UtilsClipData_ctor_ClipGeneratorData_BoundAnimationData {
-struct Object;
+struct UtilsClipData;
 
 #pragma pack(push, 1)
-struct Object
+struct UtilsClipData
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
@@ -104,7 +104,7 @@ struct Object
 };
 #pragma pack(pop)
 
-Object* AnimationSystemUtils_UtilsClipData_ctor_ClipGeneratorData_BoundAnimationData(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+UtilsClipData* AnimationSystemUtils_UtilsClipData_ctor_ClipGeneratorData_BoundAnimationData(UtilsClipData* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	apThis->u0 = auiArg1;
 	apThis->u8 = auiArg2;
@@ -137,7 +137,7 @@ Record* AnimationSystemUtils_UtilsClipData_ctor_float(Record* self, void* first,
 
 // @f4 0x1407ff850
 namespace ns_AnimationSystemUtils_UtilsClipData_ctor_2 {
-struct DataBlock
+struct UtilsClipData
 {
     uint64_t field00;
     uint64_t field08;
@@ -146,7 +146,7 @@ struct DataBlock
     uint32_t field18;
 };
 
-extern "C" DataBlock* AnimationSystemUtils_UtilsClipData_ctor(DataBlock* dest, const DataBlock* src)
+extern "C" UtilsClipData* AnimationSystemUtils_UtilsClipData_ctor(UtilsClipData* dest, const UtilsClipData* src)
 {
     dest->field00 = src->field00;
     dest->field08 = src->field08;
@@ -183,9 +183,9 @@ extern "C" DataBlock* AnimationSystemUtils_UtilsClipData_operator_assign(DataBlo
 
 // @f4 0x1407ff8b0
 namespace ns_AnimationSystemUtils_UtilsClipData_dtor {
-struct Object;
+struct UtilsClipData;
 
-struct Object
+struct UtilsClipData
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
@@ -193,7 +193,7 @@ struct Object
 
 extern __declspec(thread) unsigned int etMemContextS;
 
-void AnimationSystemUtils_UtilsClipData_dtor(Object* apThis)
+void AnimationSystemUtils_UtilsClipData_dtor(UtilsClipData* apThis)
 {
 	unsigned int v0 = etMemContextS;
 	apThis->u0 = 0;
@@ -271,20 +271,20 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* apArg1, void* apArg2, 
 // @f4 0x1407ffe10
 namespace ns_AnimationSystemUtils_SumAnimationDataToTime {
 // A point (three floats), copied float by float.
-struct P_FE10Point {
+struct NiPoint3 {
     float x;   // 00
     float y;   // 04
     float z;   // 08
 
-    P_FE10Point(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
 };
 
 // A rotation (four floats).
-struct P_FE10Rotation {
-    float w;   // 00
-    float x;   // 04
-    float y;   // 08
-    float z;   // 0C
+struct NiQuaternion {
+    float m_fW;   // 00
+    float m_fX;   // 04
+    float m_fY;   // 08
+    float m_fZ;   // 0C
 };
 
 class P_FE10Source;
@@ -292,23 +292,23 @@ class P_FE10Source;
 extern float NiPoint3_ZERO;              // the zero point's x
 extern float NiPoint3_ZERO_y;              // the zero point's y
 extern float NiPoint3_ZERO_z;              // the zero point's z
-extern P_FE10Rotation NiQuaternion_IDENTITY;     // the identity rotation
+extern NiQuaternion NiQuaternion_IDENTITY;     // the identity rotation
 
-bool GetAnimationDataAtTime(P_FE10Source* source, float time, P_FE10Point* point, P_FE10Rotation* rotation);  // samples
-void NiQuaternion_FastNormalize(P_FE10Rotation* rotation);                                        // inverts a rotation
-P_FE10Rotation* NiQuaternion_UnitInverse(P_FE10Rotation* result, const P_FE10Rotation* rotation);  // normalises a rotation
-void NiQuaternion_operator_mul_assign(P_FE10Rotation* rotation, const P_FE10Rotation* by);             // rotates by a rotation
+bool GetAnimationDataAtTime(P_FE10Source* source, float time, NiPoint3* point, NiQuaternion* rotation);  // samples
+void NiQuaternion_FastNormalize(NiQuaternion* rotation);                                        // inverts a rotation
+NiQuaternion* NiQuaternion_UnitInverse(NiQuaternion* result, const NiQuaternion* rotation);  // normalises a rotation
+void NiQuaternion_operator_mul_assign(NiQuaternion* rotation, const NiQuaternion* by);             // rotates by a rotation
 
 // src: reasoned name (samples a pose relative to the start; the real name is not known yet).
 // Samples the source at the time and at 0; makes the sampled pose relative to the start pose (offset taken off,
 // rotation combined with the normalised inverse start rotation). Fails when either sample fails.
-bool AnimationSystemUtils_SumAnimationDataToTime(P_FE10Source* source, float time, P_FE10Point* point, P_FE10Rotation* rotation)
+bool AnimationSystemUtils_SumAnimationDataToTime(P_FE10Source* source, float time, NiPoint3* point, NiQuaternion* rotation)
 {
-    P_FE10Point startPoint(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
-    P_FE10Rotation startRotation = NiQuaternion_IDENTITY;
+    NiPoint3 startPoint(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+    NiQuaternion startRotation = NiQuaternion_IDENTITY;
     if (GetAnimationDataAtTime(source, time, point, rotation) && GetAnimationDataAtTime(source, 0.0f, &startPoint, &startRotation)) {
         NiQuaternion_FastNormalize(&startRotation);
-        P_FE10Rotation normalised;
+        NiQuaternion normalised;
         startRotation = *NiQuaternion_UnitInverse(&normalised, &startRotation);
         point->x -= startPoint.x;
         point->y -= startPoint.y;
@@ -336,33 +336,33 @@ bool AnimationSystemUtils_GetEventTimeFromClipData(MeasureSource* source, Measur
 
 // @f4 0x140800520
 namespace ns_AnimationSystemUtils_GetAnimationTranslation {
-struct MotionPoint {
+struct NiPoint3 {
     float x, y, z;
-    MotionPoint() {}
-    MotionPoint(float x, float y, float z) : x(x), y(y), z(z) {}
-    MotionPoint(const MotionPoint& p) : x(p.x), y(p.y), z(p.z) {}
-    MotionPoint& operator=(const MotionPoint& p) {
+    NiPoint3() {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
+    NiPoint3& operator=(const NiPoint3& p) {
         x = p.x; y = p.y; z = p.z; return *this;
     }
-    MotionPoint operator-(const MotionPoint& p) const {
-        return MotionPoint(x - p.x, y - p.y, z - p.z);
+    NiPoint3 operator-(const NiPoint3& p) const {
+        return NiPoint3(x - p.x, y - p.y, z - p.z);
     }
-    MotionPoint operator*(float weight) const {
-        return MotionPoint(x * weight, y * weight, z * weight);
+    NiPoint3 operator*(float weight) const {
+        return NiPoint3(x * weight, y * weight, z * weight);
     }
-    void operator+=(const MotionPoint& p) { x += p.x; y += p.y; z += p.z; }
+    void operator+=(const NiPoint3& p) { x += p.x; y += p.y; z += p.z; }
 };
-extern const MotionPoint NiPoint3_ZERO;
+extern const NiPoint3 NiPoint3_ZERO;
 struct MotionSamples {
     unsigned __int64 taggedData;
     unsigned count;
     bool hasTaggedStorage() const { return (static_cast<unsigned char>(taggedData) & 1) != 0; }
-    const MotionPoint& last() const;
+    const NiPoint3& last() const;
 };
-extern const MotionPoint* BSTInterpolatorData_NiPoint3_GetZeroItem(const MotionSamples*);
-inline const MotionPoint& MotionSamples::last() const {
+extern const NiPoint3* BSTInterpolatorData_NiPoint3_GetZeroItem(const MotionSamples*);
+inline const NiPoint3& MotionSamples::last() const {
     if (count > static_cast<unsigned>(!hasTaggedStorage()))
-        return reinterpret_cast<const MotionPoint*>(taggedData & ~1ULL)[count - 1];
+        return reinterpret_cast<const NiPoint3*>(taggedData & ~1ULL)[count - 1];
     return *BSTInterpolatorData_NiPoint3_GetZeroItem(this);
 }
 struct MotionTrack {
@@ -387,19 +387,19 @@ struct MotionBlend {
     MotionContribution* entries;
     unsigned capacity, allocatorState, count;
 };
-extern void BoundAnimationData_GetTranslationAtTime(MotionTrack*, float, MotionPoint&);
-bool AnimationSystemUtils_GetAnimationTranslation(const MotionBlend* blend, MotionPoint& output) {
+extern void BoundAnimationData_GetTranslationAtTime(MotionTrack*, float, NiPoint3&);
+bool AnimationSystemUtils_GetAnimationTranslation(const MotionBlend* blend, NiPoint3& output) {
     output = NiPoint3_ZERO;
     bool contributed = false;
     for (unsigned i = 0; i < blend->count; ++i) {
         if (!(blend->entries[i].weight <= 0.0f) && blend->entries[i].track && blend->entries[i].clip) {
-            MotionPoint endpoint = !(blend->entries[i].rate < 0) ? blend->entries[i].track->samples.last() : NiPoint3_ZERO;
-            MotionPoint sampled = NiPoint3_ZERO;
+            NiPoint3 endpoint = !(blend->entries[i].rate < 0) ? blend->entries[i].track->samples.last() : NiPoint3_ZERO;
+            NiPoint3 sampled = NiPoint3_ZERO;
             float rate = blend->entries[i].rate;
             float time = rate > 0 ? rate * 0.0f + blend->entries[i].clip->offset
                                   : rate * 0.0f + blend->entries[i].track->duration - blend->entries[i].clip->offset;
             BoundAnimationData_GetTranslationAtTime(blend->entries[i].track, time, sampled);
-            MotionPoint delta = (endpoint - sampled) * blend->entries[i].weight;
+            NiPoint3 delta = (endpoint - sampled) * blend->entries[i].weight;
             if (blend->entries[i].clip->mirror)
                 delta.x = -delta.x;
             output += delta;
@@ -522,22 +522,22 @@ void GetTranslationFromClipData(const BSScrapArray<UtilsClipData> &arClipData,
 
 // @f4 0x140800fc0
 namespace ns_AnimationSystemUtils_GetVelocityFromClipData {
-struct MotionPoint {
+struct NiPoint3 {
     float x, y, z;
-    MotionPoint() {}
-    MotionPoint(float x, float y, float z) : x(x), y(y), z(z) {}
-    MotionPoint(const MotionPoint& p) : x(p.x), y(p.y), z(p.z) {}
-    MotionPoint& operator=(const MotionPoint& p) {
+    NiPoint3() {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
+    NiPoint3& operator=(const NiPoint3& p) {
         x = p.x; y = p.y; z = p.z; return *this;
     }
-    MotionPoint operator-(const MotionPoint& p) const {
-        return MotionPoint(x - p.x, y - p.y, z - p.z);
+    NiPoint3 operator-(const NiPoint3& p) const {
+        return NiPoint3(x - p.x, y - p.y, z - p.z);
     }
-    MotionPoint operator*(float weight) const {
-        return MotionPoint(x * weight, y * weight, z * weight);
+    NiPoint3 operator*(float weight) const {
+        return NiPoint3(x * weight, y * weight, z * weight);
     }
 };
-extern const MotionPoint NiPoint3_ZERO;
+extern const NiPoint3 NiPoint3_ZERO;
 struct MotionSamples {
     unsigned __int64 taggedData;
     unsigned count;
@@ -564,13 +564,13 @@ struct MotionBlend {
     MotionContribution* entries;
     unsigned capacity, allocatorState, count;
 };
-extern void BoundAnimationData_GetTranslationAtTime(MotionTrack*, float, MotionPoint&);
+extern void BoundAnimationData_GetTranslationAtTime(MotionTrack*, float, NiPoint3&);
 extern float AnimationSystemUtils_GetAnimationEndTime(const MotionBlend*);
 inline float sampleTime(const MotionContribution& entry, float time) {
     return entry.rate > 0 ? entry.rate * time + entry.clip->offset
                           : entry.rate * time + entry.track->duration - entry.clip->offset;
 }
-void AnimationSystemUtils_GetVelocityFromClipData(const MotionBlend* blend, float time, MotionPoint& velocity) {
+void AnimationSystemUtils_GetVelocityFromClipData(const MotionBlend* blend, float time, NiPoint3& velocity) {
     velocity = NiPoint3_ZERO;
     const float sampleInterval = 0.03333f;
     float duration = AnimationSystemUtils_GetAnimationEndTime(blend);
@@ -582,8 +582,8 @@ void AnimationSystemUtils_GetVelocityFromClipData(const MotionBlend* blend, floa
         float previousTime = time - sampleInterval;
         for (unsigned i = 0; i < blend->count; ++i) {
             if (blend->entries[i].track && blend->entries[i].clip) {
-                MotionPoint previous = NiPoint3_ZERO;
-                MotionPoint current = NiPoint3_ZERO;
+                NiPoint3 previous = NiPoint3_ZERO;
+                NiPoint3 current = NiPoint3_ZERO;
                 BoundAnimationData_GetTranslationAtTime(blend->entries[i].track, sampleTime(blend->entries[i], previousTime), previous);
                 BoundAnimationData_GetTranslationAtTime(blend->entries[i].track, sampleTime(blend->entries[i], time), current);
                 velocity = (current - previous) * (1.0f / sampleInterval);
@@ -1109,15 +1109,15 @@ namespace ns_AnimationSystemUtils_GetNameFunctor_operator_call {
 class NamedObject;
 
 // src: modding community (BSFixedString: one pooled string handle).
-struct PooledStringHandle {
-    void* handle;  // 00
+struct BSFixedString {
+    void* pData;  // 00
 };
 
-const PooledStringHandle* BShkbAnimationGraph_GetProjectNameImpl(NamedObject* object);  // the object's name
-void BSFixedString_operator_assign(PooledStringHandle* string, const PooledStringHandle* other);  // BSFixedString's assignment
+const BSFixedString* BShkbAnimationGraph_GetProjectNameImpl(NamedObject* object);  // the object's name
+void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* other);  // BSFixedString's assignment
 
 // src: reasoned name (one instance of a functor template). Copies the held object's name into the target string.
-void AnimationSystemUtils_GetNameFunctor_operator_call(PooledStringHandle** target, NamedObject** object)
+void AnimationSystemUtils_GetNameFunctor_operator_call(BSFixedString** target, NamedObject** object)
 {
     if (*object) {
         BSFixedString_operator_assign(*target, BShkbAnimationGraph_GetProjectNameImpl(*object));
@@ -1128,16 +1128,16 @@ void AnimationSystemUtils_GetNameFunctor_operator_call(PooledStringHandle** targ
 // @f4 0x1408029f0
 namespace ns_AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D {
 // src: modding community (BSFixedString: one pooled string handle).
-struct PooledStringHandle {
-    void* handle;  // 00
+struct BSFixedString {
+    void* pData;  // 00
 };
 
-void BSFixedString_operator_assign(PooledStringHandle* string, const PooledStringHandle* other);  // BSFixedString's assignment
+void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* other);  // BSFixedString's assignment
 
 // src: reasoned name. What the lookup finds: its name at +0x18.
 struct NamedLookupEntry {
     char unk00[0x18];
-    PooledStringHandle name;  // 18
+    BSFixedString name;  // 18
 };
 
 struct LookupKey;
@@ -1148,7 +1148,7 @@ NamedLookupEntry* NiObjectNET_GetExtraData(NameTable* table, LookupKey* key);  /
 
 // src: reasoned name (the second parameter is unused). Copies the name found for the key into the result; false when
 // there is none.
-bool AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(NameTable* table, void* unused, PooledStringHandle* result)
+bool AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(NameTable* table, void* unused, BSFixedString* result)
 {
     NamedLookupEntry* entry = NiObjectNET_GetExtraData(table, &BSBehaviorGraphExtraData_TagS);
     if (entry) {
@@ -1162,38 +1162,38 @@ bool AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(NameTable* table, void
 // @f4 0x140802ab0
 namespace ns_AnimationSystemUtils_QMotionDrivenEvent {
 // src: modding community (BSFixedString: one pooled string handle).
-struct PooledStringHandle {
-    void* handle;  // 00
+struct BSFixedString {
+    void* pData;  // 00
 };
 
-PooledStringHandle* BSFixedString_ctor_char(PooledStringHandle* string, const char* text);  // BSFixedString's constructor from text
-void BSFixedString_ctor_2(PooledStringHandle* string, const PooledStringHandle* other);  // BSFixedString's copy constructor
-void BSFixedString_ctor(PooledStringHandle* string);                                  // BSFixedString's default constructor
-void BSFixedString_dtor(PooledStringHandle* string);                                  // BSFixedString's destructor
+BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
+void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
+void BSFixedString_ctor(BSFixedString* string);                                  // BSFixedString's default constructor
+void BSFixedString_dtor(BSFixedString* string);                                  // BSFixedString's destructor
 int atexit_atonexit(void (*function)());  // atexit
 void atexit_AnimationSystemUtils_QMotionDrivenEvent_motionDrivenEventSC();  // destroys the static entry at exit
 
 // src: reasoned name. A named entry built once: a value, its name and a second name.
-struct NamedStaticEntry {
-    void* value;                // 00
-    PooledStringHandle name;    // 08
-    PooledStringHandle second;  // 10
+struct BSAnimationGraphEvent {
+    void* uiHolderIDC;                // 00
+    BSFixedString TagC;    // 08
+    BSFixedString PayloadC;  // 10
 };
 
-extern NamedStaticEntry motionDrivenEventSC;  // the entry
+extern BSAnimationGraphEvent motionDrivenEventSC;  // the entry
 extern uint32_t S11_AnimationSystemUtils;          // its construction guard (bit 0)
 
 // src: reasoned name (a function-local static, written out with its guard). Builds the "StartMotionDriven" entry
 // on the first call, arranges for its destruction at exit, and returns it.
-NamedStaticEntry* AnimationSystemUtils_QMotionDrivenEvent()
+BSAnimationGraphEvent* AnimationSystemUtils_QMotionDrivenEvent()
 {
     if (!(S11_AnimationSystemUtils & 1)) {
         S11_AnimationSystemUtils |= 1;
-        PooledStringHandle name;
-        const PooledStringHandle* built = BSFixedString_ctor_char(&name, "StartMotionDriven");
-        motionDrivenEventSC.value = 0;
-        BSFixedString_ctor_2(&motionDrivenEventSC.name, built);
-        BSFixedString_ctor(&motionDrivenEventSC.second);
+        BSFixedString name;
+        const BSFixedString* built = BSFixedString_ctor_char(&name, "StartMotionDriven");
+        motionDrivenEventSC.uiHolderIDC = 0;
+        BSFixedString_ctor_2(&motionDrivenEventSC.TagC, built);
+        BSFixedString_ctor(&motionDrivenEventSC.PayloadC);
         BSFixedString_dtor(&name);
         atexit_atonexit(atexit_AnimationSystemUtils_QMotionDrivenEvent_motionDrivenEventSC);
     }
@@ -1204,38 +1204,38 @@ NamedStaticEntry* AnimationSystemUtils_QMotionDrivenEvent()
 // @f4 0x140802b30
 namespace ns_AnimationSystemUtils_QAnimationDrivenEvent {
 // src: modding community (BSFixedString: one pooled string handle).
-struct PooledStringHandle {
-    void* handle;  // 00
+struct BSFixedString {
+    void* pData;  // 00
 };
 
-PooledStringHandle* BSFixedString_ctor_char(PooledStringHandle* string, const char* text);  // BSFixedString's constructor from text
-void BSFixedString_ctor_2(PooledStringHandle* string, const PooledStringHandle* other);  // BSFixedString's copy constructor
-void BSFixedString_ctor(PooledStringHandle* string);                                  // BSFixedString's default constructor
-void BSFixedString_dtor(PooledStringHandle* string);                                  // BSFixedString's destructor
+BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
+void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
+void BSFixedString_ctor(BSFixedString* string);                                  // BSFixedString's default constructor
+void BSFixedString_dtor(BSFixedString* string);                                  // BSFixedString's destructor
 int atexit_atonexit(void (*function)());  // atexit
 void atexit_AnimationSystemUtils_QAnimationDrivenEvent_animationDrivenEventSC();  // destroys the static entry at exit
 
 // src: reasoned name. A named entry built once: a value, its name and a second name.
-struct NamedStaticEntry {
-    void* value;                // 00
-    PooledStringHandle name;    // 08
-    PooledStringHandle second;  // 10
+struct BSAnimationGraphEvent {
+    void* uiHolderIDC;                // 00
+    BSFixedString TagC;    // 08
+    BSFixedString PayloadC;  // 10
 };
 
-extern NamedStaticEntry animationDrivenEventSC;  // the entry
+extern BSAnimationGraphEvent animationDrivenEventSC;  // the entry
 extern uint32_t S12_AnimationSystemUtils;          // its construction guard (bit 0)
 
 // src: reasoned name (a function-local static, written out with its guard). Builds the "StartAnimationDriven" entry
 // on the first call, arranges for its destruction at exit, and returns it.
-NamedStaticEntry* AnimationSystemUtils_QAnimationDrivenEvent()
+BSAnimationGraphEvent* AnimationSystemUtils_QAnimationDrivenEvent()
 {
     if (!(S12_AnimationSystemUtils & 1)) {
         S12_AnimationSystemUtils |= 1;
-        PooledStringHandle name;
-        const PooledStringHandle* built = BSFixedString_ctor_char(&name, "StartAnimationDriven");
-        animationDrivenEventSC.value = 0;
-        BSFixedString_ctor_2(&animationDrivenEventSC.name, built);
-        BSFixedString_ctor(&animationDrivenEventSC.second);
+        BSFixedString name;
+        const BSFixedString* built = BSFixedString_ctor_char(&name, "StartAnimationDriven");
+        animationDrivenEventSC.uiHolderIDC = 0;
+        BSFixedString_ctor_2(&animationDrivenEventSC.TagC, built);
+        BSFixedString_ctor(&animationDrivenEventSC.PayloadC);
         BSFixedString_dtor(&name);
         atexit_atonexit(atexit_AnimationSystemUtils_QAnimationDrivenEvent_animationDrivenEventSC);
     }
@@ -1246,38 +1246,38 @@ NamedStaticEntry* AnimationSystemUtils_QAnimationDrivenEvent()
 // @f4 0x140802bb0
 namespace ns_AnimationSystemUtils_QAllowRotationEvent {
 // src: modding community (BSFixedString: one pooled string handle).
-struct PooledStringHandle {
-    void* handle;  // 00
+struct BSFixedString {
+    void* pData;  // 00
 };
 
-PooledStringHandle* BSFixedString_ctor_char(PooledStringHandle* string, const char* text);  // BSFixedString's constructor from text
-void BSFixedString_ctor_2(PooledStringHandle* string, const PooledStringHandle* other);  // BSFixedString's copy constructor
-void BSFixedString_ctor(PooledStringHandle* string);                                  // BSFixedString's default constructor
-void BSFixedString_dtor(PooledStringHandle* string);                                  // BSFixedString's destructor
+BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
+void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
+void BSFixedString_ctor(BSFixedString* string);                                  // BSFixedString's default constructor
+void BSFixedString_dtor(BSFixedString* string);                                  // BSFixedString's destructor
 int atexit_atonexit(void (*function)());  // atexit
 void atexit_AnimationSystemUtils_QAllowRotationEvent_allowRotationEventSC();  // destroys the static entry at exit
 
 // src: reasoned name. A named entry built once: a value, its name and a second name.
-struct NamedStaticEntry {
-    void* value;                // 00
-    PooledStringHandle name;    // 08
-    PooledStringHandle second;  // 10
+struct BSAnimationGraphEvent {
+    void* uiHolderIDC;                // 00
+    BSFixedString TagC;    // 08
+    BSFixedString PayloadC;  // 10
 };
 
-extern NamedStaticEntry allowRotationEventSC;  // the entry
+extern BSAnimationGraphEvent allowRotationEventSC;  // the entry
 extern uint32_t S13_AnimationSystemUtils;          // its construction guard (bit 0)
 
 // src: reasoned name (a function-local static, written out with its guard). Builds the "StartAllowRotation" entry
 // on the first call, arranges for its destruction at exit, and returns it.
-NamedStaticEntry* AnimationSystemUtils_QAllowRotationEvent()
+BSAnimationGraphEvent* AnimationSystemUtils_QAllowRotationEvent()
 {
     if (!(S13_AnimationSystemUtils & 1)) {
         S13_AnimationSystemUtils |= 1;
-        PooledStringHandle name;
-        const PooledStringHandle* built = BSFixedString_ctor_char(&name, "StartAllowRotation");
-        allowRotationEventSC.value = 0;
-        BSFixedString_ctor_2(&allowRotationEventSC.name, built);
-        BSFixedString_ctor(&allowRotationEventSC.second);
+        BSFixedString name;
+        const BSFixedString* built = BSFixedString_ctor_char(&name, "StartAllowRotation");
+        allowRotationEventSC.uiHolderIDC = 0;
+        BSFixedString_ctor_2(&allowRotationEventSC.TagC, built);
+        BSFixedString_ctor(&allowRotationEventSC.PayloadC);
         BSFixedString_dtor(&name);
         atexit_atonexit(atexit_AnimationSystemUtils_QAllowRotationEvent_allowRotationEventSC);
     }
@@ -2690,26 +2690,26 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoaded
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor
+struct BSAnimationGraphManager
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
+    void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
+    uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor(Owner_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor(BSAnimationGraphManager* owner, void** visitor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor guard(&owner->lock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
+    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
+        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -2753,26 +2753,26 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUt
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils
+struct BSAnimationGraphManager
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
+    void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
+    uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(Owner_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(BSAnimationGraphManager* owner, void** visitor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils guard(&owner->lock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
+    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
+        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -3197,21 +3197,21 @@ void* BSTSmallArray_BSFixedString_4_ctor(void* apArg1)
 // @f4 0x1408054b0
 namespace ns_SubBehaviorLoadedQueryFunctor_ctor {
 // src: reasoned name. A named value: the name part, then an optional 32-bit value (+0x20, flag +0x24).
-struct NamedOptionalValue_20 {
+struct SubBehaviorLoadedQueryFunctor {
     char name[0x20];   // 00
-    uint32_t value;    // 20
-    bool present;      // 24
+    uint32_t ePriorityC;    // 20
+    bool bLoaded;      // 24
 };
 
 void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSystemUtils(void* name, const void* source);  // builds the name part
 
 // src: reasoned name (a constructor, written out). Builds the name and takes the value; returns the object.
-NamedOptionalValue_20* SubBehaviorLoadedQueryFunctor_ctor(NamedOptionalValue_20* object, const void* source, const uint32_t* value)
+SubBehaviorLoadedQueryFunctor* SubBehaviorLoadedQueryFunctor_ctor(SubBehaviorLoadedQueryFunctor* object, const void* source, const uint32_t* value)
 {
     BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSystemUtils(object->name, source);
     uint32_t taken = *value;
-    object->present = true;
-    object->value = taken;
+    object->bLoaded = true;
+    object->ePriorityC = taken;
     return object;
 }
 }   // namespace ns_SubBehaviorLoadedQueryFunctor_ctor
@@ -3408,7 +3408,7 @@ public:
 };
 
 // A small array keeping up to 0x10 bytes inline (count after the inline space).
-struct SmallArrayNoDtor10 : public BSTSmallArrayHeapAllocator<0x10>, public BSTArrayBase {
+struct SubBehaviorLoadedQueryFunctor : public BSTSmallArrayHeapAllocator<0x10>, public BSTArrayBase {
 };
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);      // frees the heap block of a small array
@@ -3416,7 +3416,7 @@ void BSTArrayBase_dtor(BSTArrayBase* base);  // BSTArrayBase's destructor
 
 // src: reasoned name (BSTSmallArray<T>::~BSTSmallArray, one instance of the template, written out as a free
 // function; the items need no destructor). Frees the heap block when there is one, then runs the base destructor.
-void SubBehaviorLoadedQueryFunctor_dtor(SmallArrayNoDtor10* array)
+void SubBehaviorLoadedQueryFunctor_dtor(SubBehaviorLoadedQueryFunctor* array)
 {
     void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
     if (data) {
@@ -3430,26 +3430,26 @@ void SubBehaviorLoadedQueryFunctor_dtor(SmallArrayNoDtor10* array)
 // @f4 0x140805800
 namespace ns_AnimationGraphData_WeightedClipData_dtor {
 // Reference slot released by the shared ref-counted release routine.
-struct RefSlot
+struct BSFixedString
 {
-    void* pointer;   // +0x00
+    void* pData;   // +0x00
 };
 
 // Object holding two released slots at +0x08 and +0x10.
-struct RefSlotHolder
+struct WeightedClipData
 {
-    void*   unk00;    // +0x00
-    RefSlot first;    // +0x08
-    RefSlot second;   // +0x10
+    void*   ulIdentifier;    // +0x00
+    BSFixedString ClipGeneratorName;    // +0x08
+    BSFixedString AnimationFilename;   // +0x10
 };
 
-void BSFixedString_dtor(RefSlot* slot);
+void BSFixedString_dtor(BSFixedString* slot);
 
 // Releases both held references, the second one in tail position.
-void AnimationGraphData_WeightedClipData_dtor(RefSlotHolder* self)
+void AnimationGraphData_WeightedClipData_dtor(WeightedClipData* self)
 {
-    BSFixedString_dtor(&self->second);
-    return BSFixedString_dtor(&self->first);
+    BSFixedString_dtor(&self->AnimationFilename);
+    return BSFixedString_dtor(&self->ClipGeneratorName);
 }
 }   // namespace ns_AnimationGraphData_WeightedClipData_dtor
 
@@ -4063,7 +4063,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: reasoned name. An object seen only as the parts its destructor destroys.
-struct DeletedObject {
+struct WeightedClipData {
     char unk000[0x8];
     char part008[8];  // 8
     char part010[8];  // 10
@@ -4073,7 +4073,7 @@ void BSFixedString_dtor(void* part);  // destroys a member
 
 // src: reasoned name (a scalar deleting destructor, written out). Destroys the member at +0x10, the member at +0x8,
 // then returns the memory to the engine heap when bit 0 of flags is set.
-void* AnimationGraphData_WeightedClipData_scalar_deleting_dtor(DeletedObject* object, unsigned int flags)
+void* AnimationGraphData_WeightedClipData_scalar_deleting_dtor(WeightedClipData* object, unsigned int flags)
 {
     BSFixedString_dtor(object->part010);
     BSFixedString_dtor(object->part008);

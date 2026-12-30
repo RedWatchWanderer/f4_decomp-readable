@@ -6,7 +6,7 @@
 
 // @f4 0x14233cc70
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor {
-struct Object;
+struct RenderBufferManager;
 struct Object2;
 struct Object3;
 struct Object4;
@@ -15,7 +15,7 @@ struct Object6;
 struct Object7;
 struct Object8;
 
-struct Object
+struct RenderBufferManager
 {
     void* volatile m0; // +0x0
     volatile int m8; // +0x8
@@ -90,7 +90,7 @@ struct Object8
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_Render_RBGenericImpl_RenderBufferManager_vftable[];
 
-void* Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(Object* apArg1, int apArg2, void* apArg3, void* apArg4)
+void* Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(RenderBufferManager* apArg1, int apArg2, void* apArg3, void* apArg4)
 {
     apArg1->m0 = Scaleform_RefCountImplCore_vftable;
     apArg1->m8 = 1;
@@ -130,7 +130,7 @@ void* Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor(Object* apArg1, in
 
 // @f4 0x14233cd00
 namespace ns_Scaleform_Render_RenderBufferManager_ctor {
-struct Object
+struct RenderBufferManager
 {
 	void** pVtable;
 	volatile unsigned int u8;
@@ -138,7 +138,7 @@ struct Object
 extern void* Scaleform_RefCountImplCore_vftable[];
 extern void* Scaleform_Render_RenderBufferManager_vftable[];
 
-Object* Scaleform_Render_RenderBufferManager_ctor(Object* apThis)
+RenderBufferManager* Scaleform_Render_RenderBufferManager_ctor(RenderBufferManager* apThis)
 {
 	apThis->pVtable = Scaleform_RefCountImplCore_vftable;
 	apThis->u8 = 1;
@@ -181,7 +181,7 @@ extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
 extern "C" void* Scaleform_Render_RenderBuffer_vftable;
 
-struct Cls {
+struct DepthStencilBuffer {
     void* vtable;
     uint8_t unk08[0x18];
     void* ptr20;
@@ -189,7 +189,7 @@ struct Cls {
     void* ptr58;
 };
 
-extern "C" void Scaleform_Render_RBGenericImpl_DepthStencilBuffer_dtor(Cls* self)
+extern "C" void Scaleform_Render_RBGenericImpl_DepthStencilBuffer_dtor(DepthStencilBuffer* self)
 {
     if (self->ptr58 != nullptr) {
         Scaleform_RefCountImpl_Release(self->ptr58);
@@ -275,7 +275,7 @@ struct RefCounted {
 
 // The target object. Named fields are placed at their real offsets.
 // src: RTTI / vtable references in the executable.
-struct Holder {
+struct RenderTarget {
     void* vptr;                 // 0x00
     uint64_t field08;           // 0x08
     uint64_t field10;           // 0x10
@@ -294,7 +294,7 @@ struct Holder {
 
 // Release the owned references and install this object's vtable before the
 // base RefCountImplCore destructor runs.
-void Scaleform_Render_RBGenericImpl_RenderTarget_dtor(Holder* self)
+void Scaleform_Render_RBGenericImpl_RenderTarget_dtor(RenderTarget* self)
 {
     RefCounted* member = self->member;
     if (member)
@@ -373,7 +373,7 @@ extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
 extern "C" void* Scaleform_Render_RenderBuffer_vftable;
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Scaleform_Render_RBGenericImpl_DepthStencilBuffer_scalar_deleting_dtor_Struct {
+struct DepthStencilBuffer {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
@@ -388,7 +388,7 @@ struct Scaleform_Render_RBGenericImpl_DepthStencilBuffer_scalar_deleting_dtor_St
     void* unk58;
 };
 
-extern "C" Scaleform_Render_RBGenericImpl_DepthStencilBuffer_scalar_deleting_dtor_Struct* Scaleform_Render_RBGenericImpl_DepthStencilBuffer_scalar_deleting_dtor(Scaleform_Render_RBGenericImpl_DepthStencilBuffer_scalar_deleting_dtor_Struct* self, uint32_t flags)
+extern "C" DepthStencilBuffer* Scaleform_Render_RBGenericImpl_DepthStencilBuffer_scalar_deleting_dtor(DepthStencilBuffer* self, uint32_t flags)
 {
     void* p58 = self->unk58;
     if (p58 != nullptr) {
@@ -468,11 +468,11 @@ extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_RenderBufferManager_vftable;
 
-struct Cls {
+struct RenderBufferManager {
     void* vtable;
 };
 
-extern "C" Cls* Scaleform_Render_RenderBufferManager_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" RenderBufferManager* Scaleform_Render_RenderBufferManager_scalar_deleting_dtor(RenderBufferManager* self, uint32_t flags)
 {
     self->vtable = &Scaleform_Render_RenderBufferManager_vftable;
     Scaleform_RefCountImplCore_dtor(self);
@@ -541,13 +541,13 @@ uint64_t Scaleform_Render_RBGenericImpl_RenderTarget_scalar_deleting_dtor(uint64
 
 // @f4 0x14233d110
 namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_AddRef {
-struct Record
+struct DepthStencilBuffer
 {
     int unk00;
     int unk04;
     int unk08;
 };
-void Scaleform_Render_RBGenericImpl_DepthStencilBuffer_AddRef(Record* record)
+void Scaleform_Render_RBGenericImpl_DepthStencilBuffer_AddRef(DepthStencilBuffer* record)
 {
     ++record->unk08;
 }
@@ -555,13 +555,13 @@ void Scaleform_Render_RBGenericImpl_DepthStencilBuffer_AddRef(Record* record)
 
 // @f4 0x14233d120
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_AddRef {
-struct Record
+struct RenderTarget
 {
     int unk00;
     int unk04;
     int unk08;
 };
-void Scaleform_Render_RBGenericImpl_RenderTarget_AddRef(Record* record)
+void Scaleform_Render_RBGenericImpl_RenderTarget_AddRef(RenderTarget* record)
 {
     ++record->unk08;
 }
@@ -634,7 +634,7 @@ struct Child
     void* object;
 };
 
-struct Object
+struct RenderBufferManager
 {
     virtual void unk00();
     virtual void unk01();
@@ -652,7 +652,7 @@ struct Object
 };
 
 // Resets, clears the count and releases the child.
-void Object::Scaleform_Render_RBGenericImpl_RenderBufferManager_Destroy()
+void RenderBufferManager::Scaleform_Render_RBGenericImpl_RenderBufferManager_Destroy()
 {
     Reset();
     count = 0;
@@ -662,7 +662,7 @@ void Object::Scaleform_Render_RBGenericImpl_RenderBufferManager_Destroy()
 
 // @f4 0x14233d6c0
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame {
-struct Object;
+struct RenderBufferManager;
 struct Object2;
 struct Object3;
 struct Object4;
@@ -680,7 +680,7 @@ struct Object15;
 struct Object16;
 struct Object17;
 
-struct Object
+struct RenderBufferManager
 {
     uint8_t pad0[0x58];
     unsigned char m58;
@@ -786,7 +786,7 @@ struct Object17
     void* m0;
 };
 
-void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(Object* apArg1)
+void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(RenderBufferManager* apArg1)
 {
     Object2* sub = (Object2*)&apArg1->m58;
     Object3* value11 = (Object3*)&apArg1->m68;
@@ -883,20 +883,20 @@ uint64_t Scaleform_List_GetLast_RBGenericImpl(const Object* object)
 
 // @f4 0x14233d7c0
 namespace ns_Scaleform_Render_RBGenericImpl_CacheData_GetRenderTarget {
-struct Getter {
+struct CacheData {
     void* f00;
     void* f08;
     void* value10;
 };
 
-void* Scaleform_Render_RBGenericImpl_CacheData_GetRenderTarget(Getter* self) {
+void* Scaleform_Render_RBGenericImpl_CacheData_GetRenderTarget(CacheData* self) {
     return self->value10;
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_CacheData_GetRenderTarget
 
 // @f4 0x14233d7d0
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_GetStatus {
-struct Record
+struct RenderTarget
 {
     int unk00;
     int unk04;
@@ -928,7 +928,7 @@ struct Record
     int unk6c;
     int unk70;
 };
-int Scaleform_Render_RBGenericImpl_RenderTarget_GetStatus(const Record* record)
+int Scaleform_Render_RBGenericImpl_RenderTarget_GetStatus(const RenderTarget* record)
 {
     return record->unk70;
 }
@@ -936,7 +936,7 @@ int Scaleform_Render_RBGenericImpl_RenderTarget_GetStatus(const Record* record)
 
 // @f4 0x14233d7e0
 namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_GetSurface {
-struct Getter {
+struct DepthStencilBuffer {
     void* f00;
     void* f08;
     void* f10;
@@ -951,14 +951,14 @@ struct Getter {
     void* value58;
 };
 
-void* Scaleform_Render_RBGenericImpl_DepthStencilBuffer_GetSurface(Getter* self) {
+void* Scaleform_Render_RBGenericImpl_DepthStencilBuffer_GetSurface(DepthStencilBuffer* self) {
     return self->value58;
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_GetSurface
 
 // @f4 0x14233d7f0
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_GetTexture {
-struct Getter {
+struct RenderTarget {
     void* f00;
     void* f08;
     void* f10;
@@ -975,7 +975,7 @@ struct Getter {
     void* value68;
 };
 
-void* Scaleform_Render_RBGenericImpl_RenderTarget_GetTexture(Getter* self) {
+void* Scaleform_Render_RBGenericImpl_RenderTarget_GetTexture(RenderTarget* self) {
     return self->value68;
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_GetTexture
@@ -2005,7 +2005,7 @@ struct CacheList
 };
 
 // Scaleform::Render::RBGenericImpl::RenderBufferManager
-class LocalRenderBufferManager
+class RenderBufferManager
 {
 public:
     void Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(LocalRBCacheListType listType);
@@ -2030,7 +2030,7 @@ public:
     CacheList CacheLists[3];   // 0x48
 };
 
-void LocalRenderBufferManager::Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(LocalRBCacheListType listType)
+void RenderBufferManager::Scaleform_Render_RBGenericImpl_RenderBufferManager_evictOverReuseLimit(LocalRBCacheListType listType)
 {
     while (TotalSize > ReuseLimit)
     {
@@ -2313,57 +2313,57 @@ namespace RBGenericImpl
 
 // @f4 0x14233e290
 namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_initSurface {
-struct Object;
+struct DepthStencilBuffer;
 
-struct Object
+struct DepthStencilBuffer
 {
 	char pad00[0x58];
-	unsigned __int64 u58;
+	unsigned __int64 pSurface;
 };
 
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-void Scaleform_Render_RBGenericImpl_DepthStencilBuffer_initSurface(Object* apThis, unsigned __int64 auiArg1)
+void Scaleform_Render_RBGenericImpl_DepthStencilBuffer_initSurface(DepthStencilBuffer* apThis, unsigned __int64 auiArg1)
 {
 	if (auiArg1)
 	{
 	Scaleform_RefCountImpl_AddRef(auiArg1);
 	}
-	unsigned __int64 u582 = apThis->u58;
+	unsigned __int64 u582 = apThis->pSurface;
 	if (u582)
 	{
 	Scaleform_RefCountImpl_Release(u582);
 	}
-	apThis->u58 = auiArg1;
+	apThis->pSurface = auiArg1;
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_DepthStencilBuffer_initSurface
 
 // @f4 0x14233e2d0
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_initTexture {
-struct Object;
+struct RenderTarget;
 
-struct Object
+struct RenderTarget
 {
 	char pad00[0x68];
-	unsigned __int64 u68;
+	unsigned __int64 pTexture;
 };
 
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-void Scaleform_Render_RBGenericImpl_RenderTarget_initTexture(Object* apThis, unsigned __int64 auiArg1)
+void Scaleform_Render_RBGenericImpl_RenderTarget_initTexture(RenderTarget* apThis, unsigned __int64 auiArg1)
 {
 	if (auiArg1)
 	{
 	Scaleform_RefCountImpl_AddRef(auiArg1);
 	}
-	unsigned __int64 u682 = apThis->u68;
+	unsigned __int64 u682 = apThis->pTexture;
 	if (u682)
 	{
 	Scaleform_RefCountImpl_Release(u682);
 	}
-	apThis->u68 = auiArg1;
+	apThis->pTexture = auiArg1;
 }
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_initTexture
 
@@ -2371,41 +2371,41 @@ void Scaleform_Render_RBGenericImpl_RenderTarget_initTexture(Object* apThis, uns
 namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_onEvict {
 struct RefObject;
 
-struct Object;
-struct Object2;
+struct RenderTarget;
+struct RenderTargetData;
 
-struct Object
+struct RenderTarget
 {
     virtual int unk0(int);
-    int m8;
+    int RefCount;
     uint8_t padc[0x14];
-    Object2* m20;
+    RenderTargetData* pRenderTargetData;
     uint8_t pad28[0x40];
-    void* m68;
-    int m70;
+    void* pTexture;
+    int RTStatus;
 };
 
-struct Object2
+struct RenderTargetData
 {
     virtual void unk0(int);
 };
 void Scaleform_RefCountImpl_Release(RefObject*);
 
-int Scaleform_Render_RBGenericImpl_RenderTarget_onEvict(Object* apArg1)
+int Scaleform_Render_RBGenericImpl_RenderTarget_onEvict(RenderTarget* apArg1)
 {
-    if (apArg1->m68 != 0)
+    if (apArg1->pTexture != 0)
     {
-        Scaleform_RefCountImpl_Release((RefObject*)apArg1->m68);
+        Scaleform_RefCountImpl_Release((RefObject*)apArg1->pTexture);
     }
-    void** m68Slot = &apArg1->m68;
+    void** m68Slot = &apArg1->pTexture;
     *m68Slot = 0;
-    if (apArg1->m20 != 0)
+    if (apArg1->pRenderTargetData != 0)
     {
-        apArg1->m20->unk0(1);
-        apArg1->m20 = 0;
+        apArg1->pRenderTargetData->unk0(1);
+        apArg1->pRenderTargetData = 0;
     }
-    int value = apArg1->m8;
-    apArg1->m70 = 3;
+    int value = apArg1->RefCount;
+    apArg1->RTStatus = 3;
     if (value == 0)
     {
         return apArg1->unk0(1);

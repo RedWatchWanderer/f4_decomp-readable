@@ -74,34 +74,34 @@ ImageFileInfoKeyData* Scaleform_GFx_ImageFileInfoKeyData_ctor(ImageFileInfoKeyDa
 
 // @f4 0x1423a1b40
 namespace ns_Scaleform_GFx_ImageFileInfoKeyData_dtor {
-struct Object;
+struct ImageFileInfoKeyData;
 
-struct Object
+struct ImageFileInfoKeyData
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 pFileOpener;
+	unsigned __int64 pImageCreator;
 	char pad20[0x8];
-	unsigned __int64 u28;
+	unsigned __int64 pFileInfo;
 };
 
 void Scaleform_RefCountNTSImpl_Release(unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(ImageFileInfoKeyData*);
 
-void Scaleform_GFx_ImageFileInfoKeyData_dtor(Object* apThis)
+void Scaleform_GFx_ImageFileInfoKeyData_dtor(ImageFileInfoKeyData* apThis)
 {
-	unsigned __int64 u282 = apThis->u28;
+	unsigned __int64 u282 = apThis->pFileInfo;
 	if (u282)
 	{
 	Scaleform_RefCountNTSImpl_Release(u282);
 	}
-	unsigned __int64 u182 = apThis->u18;
+	unsigned __int64 u182 = apThis->pImageCreator;
 	if (u182)
 	{
 	Scaleform_RefCountImpl_Release(u182);
 	}
-	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 u102 = apThis->pFileOpener;
 	if (u102)
 	{
 	Scaleform_RefCountImpl_Release(u102);
@@ -168,10 +168,10 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_ImageFileInfoKeyData(void* apT
 
 // @f4 0x1423a1c80
 namespace ns_Scaleform_GFx_ImageFileInfoKeyData_scalar_deleting_dtor {
-struct Object;
+struct ImageFileInfoKeyData;
 class Type;
 
-struct Object
+struct ImageFileInfoKeyData
 {
 	char pad00[0x10];
 	unsigned __int64 u10;
@@ -196,15 +196,15 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(Object*);
+	virtual void V12(ImageFileInfoKeyData*);
 };
 
 extern Type* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImpl_Release(unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(ImageFileInfoKeyData*);
 
-Object* Scaleform_GFx_ImageFileInfoKeyData_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+ImageFileInfoKeyData* Scaleform_GFx_ImageFileInfoKeyData_scalar_deleting_dtor(ImageFileInfoKeyData* apThis, unsigned int auiArg1)
 {
 	unsigned __int64 u282 = apThis->u28;
 	if (u282)
@@ -236,12 +236,12 @@ void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_GFx_ResourceKey_KeyInterface_vftable;
 
-struct UnkObject {
+struct ImageFileKeyInterface {
     void *vftable;   // 00
 };
 
 // Releases the object when the delete flag is set.
-UnkObject *Scaleform_GFx_ImageFileKeyInterface_scalar_deleting_dtor(UnkObject *object, unsigned char flags)
+ImageFileKeyInterface *Scaleform_GFx_ImageFileKeyInterface_scalar_deleting_dtor(ImageFileKeyInterface *object, unsigned char flags)
 {
     object->vftable = &Scaleform_GFx_ResourceKey_KeyInterface_vftable;
     if (flags & 1)
@@ -339,7 +339,7 @@ namespace ns_Scaleform_GFx_ImageFileInfoKeyData_GetHashCode {
 uint64_t Scaleform_GFx_ResourceFileInfo_GetHashCode(void* value); // hashes the value
 
 // src: reasoned
-struct Key
+struct ImageFileInfoKeyData
 {
     uint64_t Scaleform_GFx_ImageFileInfoKeyData_GetHashCode() const;
 
@@ -351,7 +351,7 @@ struct Key
 };
 
 // The key's hash: the value's hash mixed with the three words.
-uint64_t Key::Scaleform_GFx_ImageFileInfoKeyData_GetHashCode() const
+uint64_t ImageFileInfoKeyData::Scaleform_GFx_ImageFileInfoKeyData_GetHashCode() const
 {
     uint64_t x = a;
     uint64_t y = b;

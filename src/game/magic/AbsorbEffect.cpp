@@ -421,22 +421,22 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct ActiveEffect {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t HitEffectController_pEffect;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint32_t handle;  // 38
+    uint64_t PersistentSound;  // 30
+    uint32_t hCaster;  // 38
 
     Handle ActiveEffect_QCaster();
 };
 
-Handle Object::ActiveEffect_QCaster()
+Handle ActiveEffect::ActiveEffect_QCaster()
 {
-    return Handle(handle);
+    return Handle(hCaster);
 }
 }   // namespace ns_ActiveEffect_QCaster
 

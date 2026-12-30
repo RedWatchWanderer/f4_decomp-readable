@@ -9945,31 +9945,31 @@ struct Entry1408b00 {
     uint8_t sub18[8];
 };
 
-struct Inner1408b00 {
+struct ExtraDataList {
     uint8_t unk00[8];
     uint8_t sub8[0x18];
     BSReadWriteLock lock20;
 };
 
-struct Obj1408b00 {
+struct Actor {
     uint8_t unk00[0x1a];
-    uint8_t b1a;
+    uint8_t cFormType;
     uint8_t unk1b[0xe5];
-    Inner1408b00* inner100;
+    ExtraDataList* spExtraList;
 };
 
-extern void Actor_InterruptCast(Obj1408b00* obj, uint32_t a);
+extern void Actor_InterruptCast(Actor* obj, uint32_t a);
 extern Entry1408b00* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 extern void MagicCaster_InterruptCast(void* sub, uint32_t a);
 
 // src: PC_PDB_2019 0x141408b00
-void LocalFn(void* a1, void* a2, Obj1408b00* arg3) {
-    Obj1408b00* obj = (arg3->b1a == 0x41) ? arg3 : 0;
+void LocalFn(void* a1, void* a2, Actor* arg3) {
+    Actor* obj = (arg3->cFormType == 0x41) ? arg3 : 0;
     if (obj) {
         Actor_InterruptCast(obj, 0);
         return;
     }
-    Inner1408b00* inner = arg3->inner100;
+    ExtraDataList* inner = arg3->spExtraList;
     Entry1408b00* e;
     {
         ScopedReadLock guard(&inner->lock20);
@@ -13371,41 +13371,41 @@ namespace GameScript
 // @f4 0x14140d0d0
 namespace ns_GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference {
 struct ObjectRef;
-struct AnimGraphManager;
+struct BSAnimationGraphManager;
 struct SelfManagerPtr;
 struct DependentManagerPtr;
 
 extern const char str_Cannot_remove_unanimated_object_from_bei[];
 extern const char str_Cannot_remove_dependent_object_from_an_u[];
 
-struct AnimGraphManager {
+struct BSAnimationGraphManager {
     virtual void Release(int flags) {}
 
-    long refCount;
+    long uiRefCount;
 };
 
 struct SelfManagerPtr {
     SelfManagerPtr() : manager(nullptr) {}
     ~SelfManagerPtr()
     {
-        AnimGraphManager* held = manager;
-        if (held != nullptr && _InterlockedDecrement(&held->refCount) == 0)
+        BSAnimationGraphManager* held = manager;
+        if (held != nullptr && _InterlockedDecrement(&held->uiRefCount) == 0)
             held->Release(1);
     }
 
-    AnimGraphManager* manager;
+    BSAnimationGraphManager* manager;
 };
 
 struct DependentManagerPtr {
     DependentManagerPtr() : manager(nullptr) {}
     ~DependentManagerPtr()
     {
-        AnimGraphManager* held = manager;
-        if (held != nullptr && _InterlockedExchangeAdd(&held->refCount, -1) - 1 == 0)
+        BSAnimationGraphManager* held = manager;
+        if (held != nullptr && _InterlockedExchangeAdd(&held->uiRefCount, -1) - 1 == 0)
             held->Release(1);
     }
 
-    AnimGraphManager* manager;
+    BSAnimationGraphManager* manager;
 };
 
 struct AnimGraphHolder {
@@ -13453,16 +13453,16 @@ struct ObjectRef {
     ExtraDataList* extraData;
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     uint64_t unk00;
 };
 
-extern bool BSAnimationGraphManager_RemoveDependentManager(AnimGraphManager* self, const DependentManagerPtr& other);
+extern bool BSAnimationGraphManager_RemoveDependentManager(BSAnimationGraphManager* self, const DependentManagerPtr& other);
 extern void ExtraDataList_RemoveScriptedAnimDependentRefr(ExtraDataList* self, ObjectRef& refr);
-extern void BSScript_IVirtualMachine_PostErrorToLogger_char_48_uint(const LocalVM* vm, const char* message, uint32_t stackId, uint32_t severity);
-extern void GameScript_LogFormError_TESForm(const ObjectRef* form, const char* message, LocalVM* vm, uint32_t stackId, uint32_t severity);
+extern void BSScript_IVirtualMachine_PostErrorToLogger_char_48_uint(const IVirtualMachine* vm, const char* message, uint32_t stackId, uint32_t severity);
+extern void GameScript_LogFormError_TESForm(const ObjectRef* form, const char* message, IVirtualMachine* vm, uint32_t stackId, uint32_t severity);
 
-bool GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference(LocalVM* vm, uint32_t stackId, ObjectRef* self, ObjectRef* dependent)
+bool GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference(IVirtualMachine* vm, uint32_t stackId, ObjectRef* self, ObjectRef* dependent)
 {
     SelfManagerPtr selfManager;
     DependentManagerPtr dependentManager;
@@ -19895,29 +19895,29 @@ void TESObjectREFR::ForEachInventoryItem(const ReadInventoryObjFunctor* arFuncto
 // @f4 0x14141dc80
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_e8bbcd97 {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e8bbcd97(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -19925,8 +19925,8 @@ void TESContainer_ForEachContainerObject_lambda_98c64037(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -19936,11 +19936,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_e8bbcd97(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_e8bbcd97(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e8bbcd97(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e8bbcd97(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -19956,29 +19956,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_e8bbcd97(Holder* holder, void* va
 // @f4 0x14141dd10
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_ca0d0b9c {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -19986,8 +19986,8 @@ void TESContainer_ForEachContainerObject_lambda_c6f33770(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -19997,11 +19997,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_ca0d0b9c(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_ca0d0b9c(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -20017,29 +20017,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_ca0d0b9c(Holder* holder, void* va
 // @f4 0x14141dda0
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_e419f8ef {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e419f8ef(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -20047,8 +20047,8 @@ void TESContainer_ForEachContainerObject_lambda_455d5a69(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -20058,11 +20058,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_e419f8ef(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_e419f8ef(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e419f8ef(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e419f8ef(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -20078,29 +20078,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_e419f8ef(Holder* holder, void* va
 // @f4 0x14141de30
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_4856fa62 {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4856fa62(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -20108,8 +20108,8 @@ void TESContainer_ForEachContainerObject_lambda_db3841b3(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -20119,11 +20119,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_4856fa62(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_4856fa62(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4856fa62(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4856fa62(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -20139,29 +20139,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_4856fa62(Holder* holder, void* va
 // @f4 0x14141dec0
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_356215e0 {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356215e0(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -20169,8 +20169,8 @@ void TESContainer_ForEachContainerObject_lambda_cc843142(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -20180,11 +20180,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_356215e0(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_356215e0(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356215e0(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356215e0(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -20200,29 +20200,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_356215e0(Holder* holder, void* va
 // @f4 0x14141dfe0
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_ec1a0ce4 {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ec1a0ce4(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -20230,8 +20230,8 @@ void TESContainer_ForEachContainerObject_lambda_636e3314(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -20241,11 +20241,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_ec1a0ce4(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_ec1a0ce4(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ec1a0ce4(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ec1a0ce4(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -20309,7 +20309,7 @@ struct Record
     EntryList list;
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t field_00[8];
     uint8_t field_08[0x18];
@@ -20329,7 +20329,7 @@ struct LockScope
 };
 
 // Looks up a record, then calls a function on the value of each of its entries whose key matches, until one returns something other than 1.
-void ExtraDataList_ForEachLinkedRefChild_GetWorkshopResourceObjectsLinkedRefChildVisitor(Container* container, void* target, uint64_t key)
+void ExtraDataList_ForEachLinkedRefChild_GetWorkshopResourceObjectsLinkedRefChildVisitor(ExtraDataList* container, void* target, uint64_t key)
 {
     Record* record;
     {
@@ -20826,7 +20826,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -20892,7 +20892,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_17(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_17(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -20933,7 +20933,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -20999,7 +20999,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_31(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_31(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -21040,7 +21040,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -21106,7 +21106,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_73(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_73(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -21147,7 +21147,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -21213,7 +21213,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_86(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_86(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -21254,7 +21254,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -21320,7 +21320,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_89(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_89(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -21361,7 +21361,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -21427,7 +21427,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_97_uint(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_97_uint(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -21468,7 +21468,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -21534,7 +21534,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_100(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_100(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -21575,7 +21575,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -21641,7 +21641,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7e875a23(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7e875a23(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);

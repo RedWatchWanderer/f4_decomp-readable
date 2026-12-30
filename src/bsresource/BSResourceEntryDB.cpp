@@ -15,11 +15,11 @@
 
 // @f4 0x141b6cfb0
 namespace ns_BSResource_EntryBase_ctor_BSResourceEntryDB {
-struct Object;
+struct ID;
 struct EntryBase;
 struct Spill;
 
-struct Object
+struct ID
 {
     int m0;
     int m4;
@@ -40,7 +40,7 @@ struct EntryBase
     void* m10;
 };
 
-EntryBase* BSResource_EntryBase_ctor_BSResourceEntryDB(EntryBase* apThis, Object* arID)
+EntryBase* BSResource_EntryBase_ctor_BSResourceEntryDB(EntryBase* apThis, ID* arID)
 {
     Spill auiInitialCtrl;
     int value = arID->m0;
@@ -90,22 +90,22 @@ Record* BSResource_EntryBase_ctor_uint(Record* dest, const Record* src, uint32_t
 namespace ns_BSResource_EntryBase_dtor {
 extern "C" long _InterlockedCompareExchange(long* destination, long exchange, long comparand);
 
-struct RefCounted
+struct Stream
 {
     virtual void unknown000(int value);
     uint8_t unknown008[4];
     long refCount;
 };
 
-struct Object
+struct EntryBase
 {
     uint8_t unknown000[0x10];
-    RefCounted* refCounted;
+    Stream* refCounted;
 };
 
-void BSResource_EntryBase_dtor(Object* object)
+void BSResource_EntryBase_dtor(EntryBase* object)
 {
-    RefCounted* refCounted = object->refCounted;
+    Stream* refCounted = object->refCounted;
     if (refCounted != NULL)
     {
         long value = refCounted->refCount;
@@ -125,7 +125,7 @@ void BSResource_EntryBase_dtor(Object* object)
 
 // @f4 0x141b6d070
 namespace ns_BSResource_IEntryDB_PostFlushNotify_ctor {
-struct Object
+struct PostFlushNotify
 {
 	void** pVtable;
 	unsigned int u8;
@@ -134,7 +134,7 @@ struct Object
 };
 extern void* BSResource_IEntryDB_PostFlushNotify_vftable[];
 
-Object* BSResource_IEntryDB_PostFlushNotify_ctor(Object* apThis)
+PostFlushNotify* BSResource_IEntryDB_PostFlushNotify_ctor(PostFlushNotify* apThis)
 {
 	apThis->pVtable = BSResource_IEntryDB_PostFlushNotify_vftable;
 	apThis->u8 = 0;
@@ -165,13 +165,13 @@ BSResource::IEntryDB::PostFlushNotify::~PostFlushNotify()
 // @f4 0x141b6d0b0
 namespace ns_BSResource_IEntryDB_PostFlushNotify_TryAbort {
 // src: reasoned layout: a state word at +8
-struct Notify {
+struct PostFlushNotify {
     void* vtable;           // 00
     volatile long state;    // 08
 };
 
 // src: reasoned; claims the state (0 to 1) atomically; true when this call claimed it. Name unknown.
-bool BSResource_IEntryDB_PostFlushNotify_TryAbort(Notify* notify)
+bool BSResource_IEntryDB_PostFlushNotify_TryAbort(PostFlushNotify* notify)
 {
     return _InterlockedCompareExchange(&notify->state, 1, 0) == 0;
 }
@@ -180,13 +180,13 @@ bool BSResource_IEntryDB_PostFlushNotify_TryAbort(Notify* notify)
 // @f4 0x141b6d0d0
 namespace ns_BSResource_IEntryDB_PostFlushNotify_Aborted {
 // src: reasoned layout: a state word at +8
-struct Notify {
+struct PostFlushNotify {
     void* vtable;           // 00
     volatile long state;    // 08
 };
 
 // src: reasoned; marks the state done (2) after a full fence. Name unknown.
-void BSResource_IEntryDB_PostFlushNotify_Aborted(Notify* notify)
+void BSResource_IEntryDB_PostFlushNotify_Aborted(PostFlushNotify* notify)
 {
     _mm_mfence();
     notify->state = 2;
@@ -251,13 +251,13 @@ struct Slot
     uint8_t bytes[24];
 };
 
-struct Table
+struct IEntryDB
 {
     uint8_t pad00[8];
     Slot slots[8];        // 0x08
 };
 
-struct Item
+struct PostFlushNotify
 {
     uint8_t pad00[8];
     uint32_t field08;               // 0x08
@@ -266,7 +266,7 @@ struct Item
 void BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(Slot* slot) throw();
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 
-void BSResource_IEntryDB_RegisterPostFlushNotify(Table* table, Item* item, uint32_t index)
+void BSResource_IEntryDB_RegisterPostFlushNotify(IEntryDB* table, PostFlushNotify* item, uint32_t index)
 {
     item->field08 = 0;
     BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(&table->slots[index & 7]);
@@ -288,12 +288,12 @@ struct Tables
 Tables* BSResource_SDirectory2_GetReader(Tables* tables);
 bool BSResource_SDirectory2_Exists(TableOwner* owner, void* key);
 
-struct Object
+struct IEntryDB
 {
     bool BSResource_IEntryDB_ExistsIn(void* key);
 };
 
-bool Object::BSResource_IEntryDB_ExistsIn(void* key)
+bool IEntryDB::BSResource_IEntryDB_ExistsIn(void* key)
 {
     Tables tables;
     bool result = BSResource_SDirectory2_Exists(BSResource_SDirectory2_GetReader(&tables)->owner, key);
@@ -304,9 +304,9 @@ bool Object::BSResource_IEntryDB_ExistsIn(void* key)
 
 // @f4 0x141b6d340
 namespace ns_BSResource_IEntryDB_MergePrioritiesFromTo {
-class Object;
+class IEntryDB;
 
-class Object
+class IEntryDB
 {
 
 public:
@@ -320,7 +320,7 @@ public:
 
 void BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(void*, unsigned int, unsigned int);
 
-void BSResource_IEntryDB_MergePrioritiesFromTo(Object* apThis, unsigned int auiArg1, unsigned int auiArg2)
+void BSResource_IEntryDB_MergePrioritiesFromTo(IEntryDB* apThis, unsigned int auiArg1, unsigned int auiArg2)
 {
 	apThis->V4();
 	BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(&apThis->k8, (unsigned int)auiArg1, (unsigned int)auiArg2);
@@ -851,7 +851,7 @@ void EntryDBBaseUtil::PostDemandEntryAction(EntryBase* apEntry)
 
 // @f4 0x141b6dd10
 namespace ns_BSResource_EntryDBBaseUtil_GetOrCreateEntryStream {
-struct CallerContext
+struct EntryBase
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -863,7 +863,7 @@ struct LookupResult
     void* unk00;
 };
 
-struct Handler
+struct Location
 {
     virtual void unk00();
     virtual void unk08();
@@ -875,10 +875,10 @@ extern uint8_t BSResource_AllowRuntimeStreamCreation;
 
 void BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* context, void* state);
 bool BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* callContext);
-bool BSResource_SDirectory2_Retrieve_ID_Stream(void* target, CallerContext* context, void* state);
+bool BSResource_SDirectory2_Retrieve_ID_Stream(void* target, EntryBase* context, void* state);
 LookupResult* BSResource_SDirectory2_GetReader(void** callContext);
 
-int BSResource_EntryDBBaseUtil_GetOrCreateEntryStream(CallerContext* context, void* value, Handler* handler, void* state)
+int BSResource_EntryDBBaseUtil_GetOrCreateEntryStream(EntryBase* context, void* value, Location* handler, void* state)
 {
     int result = 1;
     void* callContext;
@@ -1891,7 +1891,7 @@ namespace ns_BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Join {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 // A lock word that is 1 while held.
-struct SimpleLock {
+struct BSNonReentrantSpinLock {
     // Takes the lock, giving up the processor between tries: without sleeping for the first 10000 tries, then
     // one millisecond at a time.
     void Lock()
@@ -1922,7 +1922,7 @@ struct SimpleLock {
 struct LockedList {
     void BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Join(ListNode* first, ListNode** lastLink);
 
-    SimpleLock lock;
+    BSNonReentrantSpinLock lock;
     uint64_t unk08;
     ListNode** tailLink;
 };
@@ -2053,23 +2053,23 @@ namespace BSResource
 namespace ns_BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct Node
+struct PostFlushNotify
 {
     char pad00[0x10];
-    Node* next;       // 0x10
+    PostFlushNotify* pNext;       // 0x10
 };
 
 struct Queue
 {
-    bool BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop(Node** out);
+    bool BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop(PostFlushNotify** out);
 
     volatile long lock;         // 0x00
     char pad04[4];
-    Node* head;       // 0x08
-    Node** tail;      // 0x10
+    PostFlushNotify* head;       // 0x08
+    PostFlushNotify** tail;      // 0x10
 };
 
-bool Queue::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop(Node** out)
+bool Queue::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop(PostFlushNotify** out)
 {
     uint32_t spins = 0;
     while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
@@ -2086,12 +2086,12 @@ bool Queue::BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop(Node**
     }
     _mm_mfence();
     bool result;
-    Node* node = head;
+    PostFlushNotify* node = head;
     if (node)
     {
         *out = node;
-        head = node->next;
-        node->next = 0;
+        head = node->pNext;
+        node->pNext = 0;
         result = true;
         if (!head)
             tail = &head;

@@ -98,13 +98,13 @@ void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t align
 struct CountTable;
 struct Entry;
 
-struct Request {
+struct UseItemCommand {
     uint8_t unk00[8];
-    uint32_t id;
+    uint32_t uiId;
     uint8_t unk0c[0x1c];
-    uint32_t formId;
-    uint32_t required;
-    uint32_t expected;
+    uint32_t uiItemHandleId;
+    uint32_t uiStackId;
+    uint32_t uiInventoryVersion;
 };
 
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
@@ -116,13 +116,13 @@ Entry* BGSInventoryInterface_RequestInventoryItem(CountTable* table, uint32_t* f
 uint32_t BGSInventoryItem_GetStackCount(Entry* entry);
 void* PipboyCommandResult_ctor(void* object, uint32_t id, bool satisfied, uint32_t flags);
 
-static __forceinline bool IsSatisfied(Request* request)
+static __forceinline bool IsSatisfied(UseItemCommand* request)
 {
-    bool satisfied = request->expected == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358);
+    bool satisfied = request->uiInventoryVersion == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358);
     if (satisfied) {
-        if (BGSInventoryInterface_IsValidHandle(&request->formId)) {
-            Entry* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &request->formId);
-            satisfied = BGSInventoryItem_GetStackCount(entry) > request->required;
+        if (BGSInventoryInterface_IsValidHandle(&request->uiItemHandleId)) {
+            Entry* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &request->uiItemHandleId);
+            satisfied = BGSInventoryItem_GetStackCount(entry) > request->uiStackId;
         } else {
             satisfied = false;
         }
@@ -130,14 +130,14 @@ static __forceinline bool IsSatisfied(Request* request)
     return satisfied;
 }
 
-void* UseItemCommand_DoValidate(Request* request)
+void* UseItemCommand_DoValidate(UseItemCommand* request)
 {
     bool satisfied = IsSatisfied(request);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     if (memory)
-        return PipboyCommandResult_ctor(memory, request->id, satisfied, 0);
+        return PipboyCommandResult_ctor(memory, request->uiId, satisfied, 0);
     return 0;
 }
 }   // namespace ns_UseItemCommand_DoValidate
@@ -206,20 +206,20 @@ struct Message
     Message* PipboyCommandResult_ctor(uint32_t value, bool flag, bool extra);
 };
 
-struct Request
+struct UseItemCommand
 {
     uint64_t unk00;
-    uint32_t unk08;
+    uint32_t uiId;
     uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pValidationResult;
+    uint64_t pExecutionResult;
     uint64_t unk20;
-    uint32_t unk28;
-    uint32_t unk2c;
+    uint32_t uiItemHandleId;
+    uint32_t uiStackId;
     Message* UseItemCommand_DoExecute();
 };
 
-Message* Request::UseItemCommand_DoExecute()
+Message* UseItemCommand::UseItemCommand_DoExecute()
 {
     bool first = false;
     bool second = false;
@@ -227,7 +227,7 @@ Message* Request::UseItemCommand_DoExecute()
     if (!menus->GetUnk1c6() && !menus->GetUnk1c7() && menus->GetUnk1a8() == 0)
     {
         bool handled = false;
-        TESForm* form = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->BGSInventoryInterface_GetObjectA(&unk28);
+        TESForm* form = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->BGSInventoryInterface_GetObjectA(&uiItemHandleId);
         if (form && form->formType == 0x32)
         {
             const BSFixedString& empty = BSFixedString_QEmptyString();
@@ -256,13 +256,13 @@ Message* Request::UseItemCommand_DoExecute()
             }
         }
         if (!handled)
-            PipboyInventoryMenu_UseItem(unk28, unk2c, &first, &second);
+            PipboyInventoryMenu_UseItem(uiItemHandleId, uiStackId, &first, &second);
     }
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     if (memory)
-        return static_cast<Message*>(memory)->PipboyCommandResult_ctor(unk08, first, false);
+        return static_cast<Message*>(memory)->PipboyCommandResult_ctor(uiId, first, false);
     return 0;
 }
 }   // namespace ns_UseItemCommand_DoExecute

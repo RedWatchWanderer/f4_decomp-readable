@@ -37,7 +37,7 @@
 
 // @f4 0x141607a50
 namespace ns_BSAnimationGraphManager_ctor {
-struct Pair
+struct BSSpinLock
 {
     union
     {
@@ -50,7 +50,7 @@ struct Pair
     };
 };
 
-struct Object
+struct BSAnimationGraphManager
 {
     void* m0;
     volatile int m8;
@@ -77,8 +77,8 @@ struct Object
     uint8_t pad81[0x7];
     unsigned char m88;
     uint8_t pad89[0x3f];
-    Pair mc8;
-    Pair md0;
+    BSSpinLock slUpdateLock;
+    BSSpinLock slDependentManagerLock;
     void* md8;
 };
 
@@ -87,7 +87,7 @@ void BSAnimationGraphVariableCache_ctor(void*, void*, int);
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 
-void* BSAnimationGraphManager_ctor(Object* apArg1)
+void* BSAnimationGraphManager_ctor(BSAnimationGraphManager* apArg1)
 {
     int zero = 0;
     apArg1->m8 = zero;
@@ -103,12 +103,12 @@ void* BSAnimationGraphManager_ctor(Object* apArg1)
     BSTArrayHeapAllocator_ctor((uint8_t*)apArg1 + 0x70);
     BSTArrayBase_ctor((uint8_t*)apArg1 + 0x80);
     BSAnimationGraphVariableCache_ctor((uint8_t*)apArg1 + 0x88, (uint8_t*)apArg1 + 0xc8, zero);
-    apArg1->mc8.a = zero;
-    apArg1->mc8.b = zero;
-    (void)apArg1->mc8.both;
-    apArg1->md0.a = zero;
-    apArg1->md0.b = zero;
-    (void)apArg1->md0.both;
+    apArg1->slUpdateLock.a = zero;
+    apArg1->slUpdateLock.b = zero;
+    (void)apArg1->slUpdateLock.both;
+    apArg1->slDependentManagerLock.a = zero;
+    apArg1->slDependentManagerLock.b = zero;
+    (void)apArg1->slDependentManagerLock.both;
     apArg1->md8 = 0;
     return apArg1;
 }
@@ -263,23 +263,23 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Unk10_16080d0 {
+struct IPostAnimationChannelUpdateFunctor {
     virtual void v0();
     virtual void v8();
 };
 
-struct Arg_16080d0 {
+struct BSAnimationUpdateData {
     uint8_t unk00[0x10];
-    Unk10_16080d0* unk10;
+    IPostAnimationChannelUpdateFunctor* unk10;
 };
 
-struct Obj_16080d0 {
+struct BSAnimationGraphManager {
     uint8_t unk00[0x10];
     uint8_t unk10[0x30];
     uint32_t capacity;
     uint32_t unk44;
     void* items[1];
-    uint32_t size;
+    uint32_t spGraphA_iSize;
     uint8_t unk54[0xc8 - 0x54];
     BSSpinLock lock;
     uint8_t unkD0[8];
@@ -291,12 +291,12 @@ struct Obj_16080d0 {
     }
 };
 
-extern "C" void __fastcall BSAnimationGraphManager_UpdateChannels(Obj_16080d0* self);
+extern "C" void __fastcall BSAnimationGraphManager_UpdateChannels(BSAnimationGraphManager* self);
 extern "C" void __fastcall BShkbAnimationGraph_ReceiveChannelsImpl(void* item, void* unk10);
-extern "C" void __fastcall BShkbAnimationGraph_UpdateImpl(void* item, Arg_16080d0* arg);
-extern "C" void __fastcall BSAnimationGraphManager_Generate(Obj_16080d0* self);
+extern "C" void __fastcall BShkbAnimationGraph_UpdateImpl(void* item, BSAnimationUpdateData* arg);
+extern "C" void __fastcall BSAnimationGraphManager_Generate(BSAnimationGraphManager* self);
 
-void __fastcall LocalTarget(Obj_16080d0* self, Arg_16080d0* arg) {
+void __fastcall LocalTarget(BSAnimationGraphManager* self, BSAnimationUpdateData* arg) {
     {
         LockGuard guard(&self->lock);
         BSAnimationGraphManager_UpdateChannels(self);
@@ -307,7 +307,7 @@ void __fastcall LocalTarget(Obj_16080d0* self, Arg_16080d0* arg) {
     }
     {
         LockGuard guard(&self->lock);
-        if (self->idx < self->size && self->at(self->idx)) {
+        if (self->idx < self->spGraphA_iSize && self->at(self->idx)) {
             BShkbAnimationGraph_UpdateImpl(self->at(self->idx), arg);
         }
     }
@@ -345,10 +345,10 @@ struct ListenerArray : BSTArrayHeapAllocator, BSTArrayBase
     Listener** end() { return size == 0 ? 0 : static_cast<Listener**>(data) + size; }
 };
 
-struct Notifier
+struct BSAnimationGraphManager
 {
     uint8_t unk00[0x10];
-    ListenerArray listeners;
+    ListenerArray spBoundChannelA;
     uint8_t unk28[0xa0];
     BSSpinLock lock;
 
@@ -356,13 +356,13 @@ struct Notifier
     bool BSAnimationGraphManager_RegisterChannels(void* item);
 };
 
-bool Notifier::BSAnimationGraphManager_RegisterChannels(void* item)
+bool BSAnimationGraphManager::BSAnimationGraphManager_RegisterChannels(void* item)
 {
     BSSpinLock* spinLock = &lock;
     SpinLockScope scope = { spinLock };
     BSSpinLock_Lock(spinLock, 0);
     bool result = BSAnimationGraphManager_RegisterChannelsHelper_BSScrapArrayAllocator(item, false);
-    for (Listener* listener : listeners)
+    for (Listener* listener : spBoundChannelA)
         listener->Unk02();
     scope.Unlock();
     return result;
@@ -406,7 +406,7 @@ struct Map
 
 void ChannelFindFunctor() throw();
 
-struct Container
+struct BSAnimationGraphManager
 {
     bool BSAnimationGraphManager_IsChannelRegistered(void* key);
 
@@ -416,7 +416,7 @@ struct Container
     BSSpinLock lock;            // 0xc8
 };
 
-bool Container::BSAnimationGraphManager_IsChannelRegistered(void* key)
+bool BSAnimationGraphManager::BSAnimationGraphManager_IsChannelRegistered(void* key)
 {
     BSAutoLock guard(&lock);
     return map.Find_BSAnimationGraphChannel(key, 0, ChannelFindFunctor) != -1;
@@ -425,16 +425,16 @@ bool Container::BSAnimationGraphManager_IsChannelRegistered(void* key)
 
 // @f4 0x141608a80
 namespace ns_BSAnimationGraphManager_AddDependentManager_bool {
-struct Record
+struct BSAnimationGraphManager
 {
     unsigned __int64 field00, field08;
-    unsigned __int64 member;
+    unsigned __int64 spBoundChannelA_pBuffer;
 };
-extern bool BSAnimationGraphManager_AddDependentManagerHelper_BSTArrayHeapAllocator(Record* context, void* const* object, bool enabled, void* member);
+extern bool BSAnimationGraphManager_AddDependentManagerHelper_BSTArrayHeapAllocator(BSAnimationGraphManager* context, void* const* object, bool enabled, void* member);
 
-bool BSAnimationGraphManager_AddDependentManager(Record* context, void* const* object, bool enabled)
+bool BSAnimationGraphManager_AddDependentManager(BSAnimationGraphManager* context, void* const* object, bool enabled)
 {
-    return BSAnimationGraphManager_AddDependentManagerHelper_BSTArrayHeapAllocator(context, object, enabled, &context->member);
+    return BSAnimationGraphManager_AddDependentManagerHelper_BSTArrayHeapAllocator(context, object, enabled, &context->spBoundChannelA_pBuffer);
 }
 }   // namespace ns_BSAnimationGraphManager_AddDependentManager_bool
 
@@ -453,16 +453,16 @@ bool ContainsUntaggedKeyAt58(const uintptr_t* fields, const uintptr_t* key) {
 
 // @f4 0x141608ce0
 namespace ns_BSAnimationGraphManager_RemoveDependentManager {
-struct Record
+struct BSAnimationGraphManager
 {
     unsigned __int64 field00, field08;
-    unsigned __int64 member;
+    unsigned __int64 spBoundChannelA_pBuffer;
 };
-extern bool BSAnimationGraphManager_RemoveDependentManagerHelper(Record* context, void* const* object, void* member);
+extern bool BSAnimationGraphManager_RemoveDependentManagerHelper(BSAnimationGraphManager* context, void* const* object, void* member);
 
-bool BSAnimationGraphManager_RemoveDependentManager(Record* context, void* const* object)
+bool BSAnimationGraphManager_RemoveDependentManager(BSAnimationGraphManager* context, void* const* object)
 {
-    return BSAnimationGraphManager_RemoveDependentManagerHelper(context, object, &context->member);
+    return BSAnimationGraphManager_RemoveDependentManagerHelper(context, object, &context->spBoundChannelA_pBuffer);
 }
 }   // namespace ns_BSAnimationGraphManager_RemoveDependentManager
 
@@ -2334,14 +2334,14 @@ public:
 };
 
 // An object with an intrusive reference count at +8.
-struct RefCountedEntry8 {
+struct BSAnimationGraphChannel {
     void* m_unk00;
     volatile long m_refCount;
 };
 
 // A smart pointer to such an object: copying it takes a reference.
 struct EntryPointer8 {
-    RefCountedEntry8* m_object;
+    BSAnimationGraphChannel* m_object;
 
     EntryPointer8(const EntryPointer8& a_rhs) :
         m_object(a_rhs.m_object)
@@ -2413,14 +2413,14 @@ public:
 };
 
 // An object with an intrusive reference count at +8.
-struct RefCountedEntry8 {
+struct BShkbAnimationGraph {
     void* m_unk00;
     volatile long m_refCount;
 };
 
 // A smart pointer to such an object: copying it takes a reference.
 struct EntryPointer8 {
-    RefCountedEntry8* m_object;
+    BShkbAnimationGraph* m_object;
 
     EntryPointer8(const EntryPointer8& a_rhs) :
         m_object(a_rhs.m_object)

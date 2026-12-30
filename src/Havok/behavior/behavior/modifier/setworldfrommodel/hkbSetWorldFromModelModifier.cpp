@@ -59,10 +59,10 @@ hkbSetWorldFromModelModifier::hkbSetWorldFromModelModifier() throw()
 
 // @f4 0x141ef5d70
 namespace ns_hkbSetWorldFromModelModifier_ctor_2 {
-struct Object;
+struct hkbSetWorldFromModelModifier;
 struct Object2;
 
-struct Object
+struct hkbSetWorldFromModelModifier
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
@@ -84,7 +84,7 @@ extern unsigned char hkbSetWorldFromModelModifier_vftable[];
 void hkString_memCpy(void*, void*, int);
 void hkbNode_ctor(void*, void*);
 
-void* hkbSetWorldFromModelModifier_ctor(Object2* apArg1, Object* apArg2)
+void* hkbSetWorldFromModelModifier_ctor(Object2* apArg1, hkbSetWorldFromModelModifier* apArg2)
 {
     hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
@@ -118,7 +118,7 @@ void hkbSetWorldFromModelModifier_cloneNode(uint64_t self)
 
 // @f4 0x141ef5e20
 namespace ns_hkbSetWorldFromModelModifier_modify {
-struct Object
+struct hkbSetWorldFromModelModifier
 {
     char pad00[0x60];
     __m128 unk60;
@@ -133,7 +133,7 @@ struct Target
     int16_t offset;
 };
 
-void hkbSetWorldFromModelModifier_modify(Object* obj, void* unused, Target** targetPtr)
+void hkbSetWorldFromModelModifier_modify(hkbSetWorldFromModelModifier* obj, void* unused, Target** targetPtr)
 {
     if (obj->flag80 != 0)
     {
@@ -153,9 +153,9 @@ void hkbSetWorldFromModelModifier_modify(Object* obj, void* unused, Target** tar
 
 // @f4 0x141ef5e60
 namespace ns_hkbSetWorldFromModelModifier_predictiveModify {
-struct Object;
+struct hkbSetWorldFromModelModifier;
 
-struct Object
+struct hkbSetWorldFromModelModifier
 {
     virtual void vf0();
     virtual void vf1();
@@ -184,7 +184,7 @@ struct Object
 };
 
 
-void hkbSetWorldFromModelModifier_predictiveModify(Object* apArg1)
+void hkbSetWorldFromModelModifier_predictiveModify(hkbSetWorldFromModelModifier* apArg1)
 {
     apArg1->vf23();
 }

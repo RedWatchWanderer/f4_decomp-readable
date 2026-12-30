@@ -27,34 +27,34 @@ struct OcclusionShape
     uint8_t shapeTail[0xb];
 };
 
-struct OcclusionBox : OcclusionShape
+struct BSOcclusionBox : OcclusionShape
 {
-    float halfWidth;
-    float halfHeight;
-    float halfDepth;
+    float kHalfExtents_x;
+    float kHalfExtents_y;
+    float kHalfExtents_z;
     uint8_t cachedGeometry[0x1b4];
 
-    OcclusionBox* BSOcclusionBox_CreateClone(CloneContext& context) const;
+    BSOcclusionBox* BSOcclusionBox_CreateClone(CloneContext& context) const;
 };
 
-OcclusionBox* BSOcclusionBox_ctor(void* storage);
+BSOcclusionBox* BSOcclusionBox_ctor(void* storage);
 void BSOcclusionShape_CopyMembers(const OcclusionShape*, OcclusionShape*, CloneContext&);
 
 inline void* AllocateOcclusionBox()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(OcclusionBox), 16, true);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSOcclusionBox), 16, true);
 }
 
-OcclusionBox* OcclusionBox::BSOcclusionBox_CreateClone(CloneContext& context) const
+BSOcclusionBox* BSOcclusionBox::BSOcclusionBox_CreateClone(CloneContext& context) const
 {
     void* memory = AllocateOcclusionBox();
-    OcclusionBox* copy = memory ? BSOcclusionBox_ctor(memory) : 0;
+    BSOcclusionBox* copy = memory ? BSOcclusionBox_ctor(memory) : 0;
     BSOcclusionShape_CopyMembers(this, copy, context);
-    copy->halfWidth = halfWidth;
-    copy->halfHeight = halfHeight;
-    copy->halfDepth = halfDepth;
+    copy->kHalfExtents_x = kHalfExtents_x;
+    copy->kHalfExtents_y = kHalfExtents_y;
+    copy->kHalfExtents_z = kHalfExtents_z;
     bool& boundsDirty = copy->boundsDirty;
     boundsDirty = true;
     return copy;
@@ -63,15 +63,15 @@ OcclusionBox* OcclusionBox::BSOcclusionBox_CreateClone(CloneContext& context) co
 
 // @f4 0x141cc7b90
 namespace ns_BSOcclusionBox_CopyMembers {
-struct Object;
+struct BSOcclusionBox;
 struct Arg1;
 
-struct Object
+struct BSOcclusionBox
 {
 	char pad00[0x60];
 	unsigned int u60;
 	unsigned int u64;
-	unsigned int u68;
+	unsigned int kHalfExtents_z;
 };
 
 struct Arg1
@@ -86,12 +86,12 @@ struct Arg1
 
 void BSOcclusionShape_CopyMembers();
 
-void BSOcclusionBox_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSOcclusionBox_CopyMembers(BSOcclusionBox* apThis, Arg1* apArg1)
 {
 	BSOcclusionShape_CopyMembers();
 	apArg1->u60 = apThis->u60;
 	apArg1->u64 = apThis->u64;
-	unsigned int u682 = apThis->u68;
+	unsigned int u682 = apThis->kHalfExtents_z;
 	apArg1->u68 = u682;
 	apArg1->u54 = 1;
 }
@@ -110,7 +110,7 @@ extern "C" void BSOcclusionBox_GetVertices(void* self, void* dest)
 // @f4 0x141cc8820
 namespace ns_BSOcclusionBox_GetFrustumPlanes {
 // A block of 28 values the object keeps twice (at 0x70 and 0xe0).
-struct ValueBlock
+struct NiFrustumPlanes
 {
     uint32_t unk00;
     uint32_t unk04;
@@ -136,25 +136,25 @@ struct ValueBlock
     uint32_t unk54;
     uint32_t unk58;
     uint32_t unk5c;
-    uint32_t unk60;
-    uint32_t unk64;
+    uint32_t m_uiActivePlanes;
+    uint32_t m_uiBasePlaneStates;
     uint32_t unk68;
     uint32_t unk6c;
 };
 
 // The object the values are read from.
-struct Source
+struct BSOcclusionBox
 {
     uint8_t unk00[0x70];
-    ValueBlock unk70;   // 0x70
-    ValueBlock unke0;   // 0xe0
+    NiFrustumPlanes unk70;   // 0x70
+    NiFrustumPlanes unke0;   // 0xe0
 };
 
-bool BSOcclusionBox_UpdateFrustumPlanes(Source* self, void* argument);
+bool BSOcclusionBox_UpdateFrustumPlanes(BSOcclusionBox* self, void* argument);
 
 // Updates the object, then hands out copies of both value blocks; returns what the update returned.
-bool BSOcclusionBox_GetFrustumPlanes(Source* self, void* argument, ValueBlock* first,
-                   ValueBlock* second)
+bool BSOcclusionBox_GetFrustumPlanes(BSOcclusionBox* self, void* argument, NiFrustumPlanes* first,
+                   NiFrustumPlanes* second)
 {
     bool result = BSOcclusionBox_UpdateFrustumPlanes(self, argument);
     *first = self->unk70;
@@ -224,26 +224,26 @@ BSOcclusionShape* BSOcclusionShape_ctor(  // src: PDB 1.10.155 BSOcclusionShape:
 
 // @f4 0x141cc98f0
 namespace ns_BSOcclusionBox_dtor {
-struct OcclusionGeometry
+struct BSMultiBoundShape
 {
-    virtual ~OcclusionGeometry();
+    virtual ~BSMultiBoundShape();
 };
 
 extern const void* BSOcclusionBox_vftable[];
 extern const void* NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 
-struct OcclusionBox
+struct BSOcclusionBox
 {
     const void* const* dispatch;
-    uint32_t references;
+    uint32_t m_uiRefCount;
     uint8_t occlusionState[0x1c0];
-    OcclusionGeometry* geometry;
+    BSMultiBoundShape* geometry;
 
     void BSOcclusionBox_dtor();
 };
 
-void OcclusionBox::BSOcclusionBox_dtor()
+void BSOcclusionBox::BSOcclusionBox_dtor()
 {
     dispatch = BSOcclusionBox_vftable;
     delete geometry;
@@ -254,17 +254,17 @@ void OcclusionBox::BSOcclusionBox_dtor()
 
 // @f4 0x141cc9930
 namespace ns_BSOcclusionBox_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct BSOcclusionBox;
+struct BSMultiBoundShape;
 
-struct Object
+struct BSOcclusionBox
 {
     void* m0; // +0x0
     uint8_t pad8[0x1c8];
-    Object2* m1d0; // +0x1d0
+    BSMultiBoundShape* pMBShape; // +0x1d0
 };
 
-struct Object2
+struct BSMultiBoundShape
 {
     virtual void* vf0(int);
 };
@@ -278,12 +278,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BSOcclusionBox_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSOcclusionBox_scalar_deleting_dtor(BSOcclusionBox* apArg1, int apArg2)
 {
     apArg1->m0 = BSOcclusionBox_vftable;
-    if (apArg1->m1d0 != 0)
+    if (apArg1->pMBShape != 0)
     {
-        apArg1->m1d0->vf0(1);
+        apArg1->pMBShape->vf0(1);
     }
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);

@@ -8,48 +8,48 @@
 
 // @f4 0x142895e70
 namespace ns_ImageSpaceEffectPipboyScreen_ctor {
-struct Object
+struct ImageSpaceEffectPipboyScreen
 {
 	void** pVtable;
 	char pad08[0xa8];
-	unsigned __int64 ub0;
-	unsigned __int64 ub8;
+	unsigned __int64 spScanlineTexture;
+	unsigned __int64 spVScanTexture;
 };
 extern void* ImageSpaceEffectPipboyScreen_vftable[];
-void ImageSpaceEffect_ctor(Object* apThis);
+void ImageSpaceEffect_ctor(ImageSpaceEffectPipboyScreen* apThis);
 
-Object* ImageSpaceEffectPipboyScreen_ctor(Object* apThis)
+ImageSpaceEffectPipboyScreen* ImageSpaceEffectPipboyScreen_ctor(ImageSpaceEffectPipboyScreen* apThis)
 {
 	ImageSpaceEffect_ctor(apThis);
 	apThis->pVtable = ImageSpaceEffectPipboyScreen_vftable;
-	apThis->ub0 = 0;
-	apThis->ub8 = 0;
+	apThis->spScanlineTexture = 0;
+	apThis->spVScanTexture = 0;
 	return apThis;
 }
 }   // namespace ns_ImageSpaceEffectPipboyScreen_ctor
 
 // @f4 0x142895eb0
 namespace ns_ImageSpaceEffectPipboyScreen_dtor {
-struct Object;
+struct ImageSpaceEffectPipboyScreen;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct NiTexture;
 struct Object6;
 
-struct Object
+struct ImageSpaceEffectPipboyScreen
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    Object2* m30; // +0x30
+    Object2* pEffectParamList_m_pBase; // +0x30
     uint8_t pad38[0x2];
-    unsigned short m3a; // +0x3a
-    unsigned short m3c; // +0x3c
+    unsigned short pEffectParamList_m_usSize; // +0x3a
+    unsigned short pEffectParamList_m_usESize; // +0x3c
     uint8_t pad3e[0xa];
-    Object4* m48; // +0x48
+    Object4* pTextures_m_pBase; // +0x48
     uint8_t pad50[0x60];
-    Object6* mb0; // +0xb0
-    Object5* mb8; // +0xb8
+    Object6* spScanlineTexture; // +0xb0
+    NiTexture* spVScanTexture; // +0xb8
 };
 
 struct Object2
@@ -69,11 +69,11 @@ struct Object4
     void* m18; // +0x18
 };
 
-struct Object5
+struct NiTexture
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object6
@@ -92,30 +92,30 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* ImageSpaceTexture_dtor(void*);
 void ImageSpaceEffect_dtor(void*);
 
-void ImageSpaceEffectPipboyScreen_dtor(Object* apArg1)
+void ImageSpaceEffectPipboyScreen_dtor(ImageSpaceEffectPipboyScreen* apArg1)
 {
     apArg1->m0 = ImageSpaceEffectPipboyScreen_vftable;
-    if (apArg1->m30->m0 != 0)
+    if (apArg1->pEffectParamList_m_pBase->m0 != 0)
     {
-        apArg1->m30->m0->vf0(1);
-        if (0 >= apArg1->m3a)
+        apArg1->pEffectParamList_m_pBase->m0->vf0(1);
+        if (0 >= apArg1->pEffectParamList_m_usSize)
         {
-            apArg1->m3a = 1;
+            apArg1->pEffectParamList_m_usSize = 1;
         }
         else
         {
-            if (apArg1->m30->m0 != 0)
+            if (apArg1->pEffectParamList_m_pBase->m0 != 0)
             {
-                apArg1->m3c += 0xffff;
+                apArg1->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        apArg1->m30->m0 = 0;
+        apArg1->pEffectParamList_m_pBase->m0 = 0;
     }
-    void* value7 = apArg1->m48->m10;
-    if (apArg1->m48->m10 != 0)
+    void* value7 = apArg1->pTextures_m_pBase->m10;
+    if (apArg1->pTextures_m_pBase->m10 != 0)
     {
-        void* value3 = apArg1->m48->m10;
-        ImageSpaceTexture_dtor(apArg1->m48->m10);
+        void* value3 = apArg1->pTextures_m_pBase->m10;
+        ImageSpaceTexture_dtor(apArg1->pTextures_m_pBase->m10);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -123,11 +123,11 @@ void ImageSpaceEffectPipboyScreen_dtor(Object* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
         value7 = value3;
     }
-    void* value12 = apArg1->m48->m18;
-    if (apArg1->m48->m18 != 0)
+    void* value12 = apArg1->pTextures_m_pBase->m18;
+    if (apArg1->pTextures_m_pBase->m18 != 0)
     {
-        void* value8 = apArg1->m48->m18;
-        ImageSpaceTexture_dtor(apArg1->m48->m18);
+        void* value8 = apArg1->pTextures_m_pBase->m18;
+        ImageSpaceTexture_dtor(apArg1->pTextures_m_pBase->m18);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -135,19 +135,19 @@ void ImageSpaceEffectPipboyScreen_dtor(Object* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value8, 0);
         value12 = value8;
     }
-    if (apArg1->mb8 != 0)
+    if (apArg1->spVScanTexture != 0)
     {
-        Object5* value13 = apArg1->mb8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->mb8->m8);
+        NiTexture* value13 = apArg1->spVScanTexture;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spVScanTexture->m_uiRefCount);
         if (count0 == 0)
         {
             value13->vf1();
         }
     }
-    if (apArg1->mb0 != 0)
+    if (apArg1->spScanlineTexture != 0)
     {
-        Object6* value15 = apArg1->mb0;
-        if (_InterlockedDecrement((long*)&apArg1->mb0->m8) == 0)
+        Object6* value15 = apArg1->spScanlineTexture;
+        if (_InterlockedDecrement((long*)&apArg1->spScanlineTexture->m8) == 0)
         {
             value15->vf1();
         }

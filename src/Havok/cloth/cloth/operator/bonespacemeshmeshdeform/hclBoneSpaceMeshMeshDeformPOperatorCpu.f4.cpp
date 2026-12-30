@@ -301,7 +301,7 @@ struct Element {
     uint64_t field_38;
 };
 
-struct Source {
+struct hclBuffer {
     uint8_t pad[0x30];
     uint32_t count;
 };
@@ -311,7 +311,7 @@ struct Target {
     uint8_t field_c0;
 };
 
-struct Owner {
+struct hclBoneSpaceMeshMeshDeformOperator {
     uint8_t pad_00[0x38];
     uint32_t count;
     uint8_t pad_3c[0x4];
@@ -396,10 +396,10 @@ struct LocalArray {
         }
     }
 };
-void hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(Owner* owner, Source* source, void* target, LocalArray* array);
+void hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclBoneSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, LocalArray* array);
 void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(void* owner, void* first, Element* data, Target* target);
 
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(Owner* owner, void* first, Source* source, Target* target)
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(hclBoneSpaceMeshMeshDeformOperator* owner, void* first, hclBuffer* source, Target* target)
 {
     uint32_t count = owner->count;
     if (count == 0) {
@@ -438,7 +438,7 @@ struct Element {
     uint64_t field_38;
 };
 
-struct Source {
+struct hclBuffer {
     uint8_t pad[0x30];
     uint32_t count;
 };
@@ -448,7 +448,7 @@ struct Target {
     uint8_t field_c0;
 };
 
-struct Owner {
+struct hclBoneSpaceMeshMeshDeformOperator {
     uint8_t pad_00[0x38];
     uint32_t count;
     uint8_t pad_3c[0x4];
@@ -533,10 +533,10 @@ struct LocalArray {
         }
     }
 };
-void hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(Owner* owner, Source* source, void* target, LocalArray* array);
+void hclBoneSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclBoneSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, LocalArray* array);
 void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(void* owner, void* first, Element* data, Target* target);
 
-void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(Owner* owner, void* first, Source* source, Target* target)
+void hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(hclBoneSpaceMeshMeshDeformOperator* owner, void* first, hclBuffer* source, Target* target)
 {
     uint32_t count = owner->count;
     if (count == 0) {

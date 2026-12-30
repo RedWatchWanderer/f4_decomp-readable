@@ -50,24 +50,24 @@ public:
 extern unsigned char FaderMenu_vftable_SWFToCodeFunctionHandler[];
 extern unsigned char FaderMenu_vftable_BSInputEventUser[];
 
-struct ObservedLayout1 {
+struct FaderMenu {
     uint8_t unknown0[224];
-    uint64_t fielde0;
-    uint64_t fielde8;
-    uint64_t fieldf0;
+    uint64_t FadeRect_mc;
+    uint64_t LoadingIcon;
+    uint64_t m_FadeCallback;
 };
 
-uint64_t FaderMenu_dtor(const ObservedLayout1* typed1)
+uint64_t FaderMenu_dtor(const FaderMenu* typed1)
 {
     *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xf8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable_SWFToCodeFunctionHandler);
     *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xe8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable_BSInputEventUser);
     BSTValueEventSource_FaderMenuDisplayState_dtor((reinterpret_cast<uintptr_t>(typed1) + 0xf8));
-    const uint64_t value491 = typed1->fieldf0;
+    const uint64_t value491 = typed1->m_FadeCallback;
     if (!(value491 == 0)) {
         const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value491);
         reinterpret_cast<DispatchInterface_40*>(value491)->Invoke();
     }
-    const uint64_t value671 = typed1->fieldf0;
+    const uint64_t value671 = typed1->m_FadeCallback;
     if (!(value671 == 0)) {
         const uint32_t atomicValue791 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value671)->value));
         if (!(atomicValue791 != 0)) {
@@ -75,12 +75,12 @@ uint64_t FaderMenu_dtor(const ObservedLayout1* typed1)
             reinterpret_cast<DispatchInterface_5d*>(value671)->Invoke(1);
         }
     }
-    const uint64_t value951 = typed1->fielde8;
+    const uint64_t value951 = typed1->LoadingIcon;
     if (!(value951 == 0)) {
         const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value951);
         reinterpret_cast<DispatchInterface_73*>(value951)->Invoke(1);
     }
-    const uint64_t value1171 = typed1->fielde0;
+    const uint64_t value1171 = typed1->FadeRect_mc;
     if (!(value1171 == 0)) {
         const uint64_t value1291 = *reinterpret_cast<const uint64_t*>(value1171);
         reinterpret_cast<DispatchInterface_89*>(value1171)->Invoke(1);
@@ -361,10 +361,10 @@ public:
 };
 
 // Owns a running object: stops it, then drops the reference.
-class ObjectHandle_FaderMenu_FadeCallbackAccessor_dtor
+class FadeCallbackAccessor
 {
 public:
-    ~ObjectHandle_FaderMenu_FadeCallbackAccessor_dtor() throw()
+    ~FadeCallbackAccessor() throw()
     {
         if (object.object)
             object.object->Stop();
@@ -373,9 +373,9 @@ public:
     SmartPointer<RefCounted> object;
 };
 
-void FaderMenu_FadeCallbackAccessor_dtor(ObjectHandle_FaderMenu_FadeCallbackAccessor_dtor* handle)
+void FaderMenu_FadeCallbackAccessor_dtor(FadeCallbackAccessor* handle)
 {
-    handle->~ObjectHandle_FaderMenu_FadeCallbackAccessor_dtor();
+    handle->~FadeCallbackAccessor();
 }
 }   // namespace ns_FaderMenu_FadeCallbackAccessor_dtor
 
@@ -815,13 +815,13 @@ extern "C" void FaderMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct FaderMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *FaderMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::FaderMenu_scalar_deleting_dtor(unsigned int flag)
+void *FaderMenu::FaderMenu_scalar_deleting_dtor(unsigned int flag)
 {
     FaderMenu_dtor(this);
 
@@ -1101,35 +1101,35 @@ void BSTEventSource_BSTValueRequestEvent_FaderMenuDisplayState_RegisterSink(Regi
 
 // @f4 0x14126ef30
 namespace ns_BSTValueEventSource_FaderMenuDisplayState_SetValueIfDifferent {
-struct SpinLock;
-void BSSpinLock_Lock(SpinLock* lock, uint32_t spinCount);
+struct BSSpinLock;
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
-struct SpinLock
+struct BSSpinLock
 {
-    uint32_t ownerThread;
-    long recursionCount;
+    uint32_t OwningThread;
+    long uiLockCount;
 
     void Leave()
     {
-        const long count = recursionCount;
+        const long count = uiLockCount;
         if (count - 1 == 0)
         {
-            ownerThread = 0;
+            OwningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange(&recursionCount, 0, count);
+            _InterlockedCompareExchange(&uiLockCount, 0, count);
         }
         else
         {
-            _InterlockedDecrement(&recursionCount);
+            _InterlockedDecrement(&uiLockCount);
         }
     }
 };
 
 struct UpdateAccess
 {
-    SpinLock* lock;
+    BSSpinLock* lock;
 
-    void Enter(SpinLock& target)
+    void Enter(BSSpinLock& target)
     {
         lock = &target;
         BSSpinLock_Lock(lock, 0);
@@ -1142,17 +1142,17 @@ struct UpdateAccess
     }
 };
 
-struct Rectangle
+struct NiColorA
 {
-    float left;
-    float top;
-    float right;
-    float bottom;
+    float r;
+    float g;
+    float b;
+    float a;
 };
 
 struct OptionalRectangle
 {
-    Rectangle bounds;
+    NiColorA bounds;
     bool valid;
 };
 
@@ -1160,15 +1160,15 @@ struct Viewport
 {
     virtual ~Viewport();
     OptionalRectangle rectangle;
-    SpinLock lock;
+    BSSpinLock lock;
 
-    bool BSTValueEventSource_FaderMenuDisplayState_SetValueIfDifferent(const Rectangle& bounds);
+    bool BSTValueEventSource_FaderMenuDisplayState_SetValueIfDifferent(const NiColorA& bounds);
 };
 
-bool BSTOptional_NiColorA_SetValueIfDifferent(OptionalRectangle* current, const Rectangle& bounds);
+bool BSTOptional_NiColorA_SetValueIfDifferent(OptionalRectangle* current, const NiColorA& bounds);
 void BSTValueEventSource_FaderMenuDisplayState_BroadcastEvent(Viewport* viewport);
 
-bool Viewport::BSTValueEventSource_FaderMenuDisplayState_SetValueIfDifferent(const Rectangle& bounds)
+bool Viewport::BSTValueEventSource_FaderMenuDisplayState_SetValueIfDifferent(const NiColorA& bounds)
 {
     UpdateAccess access;
     access.Enter(lock);

@@ -615,24 +615,24 @@ void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
-struct SharedBlock {
-    int32_t refCount;
+struct BSPathingSolution {
+    int32_t uiRefCount;
 };
 
 struct SharedBlockRef {
-    SharedBlock* block;
+    BSPathingSolution* block;
 
     SharedBlockRef(const SharedBlockRef& other)
     {
         block = other.block;
         if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
     }
 
     ~SharedBlockRef()
     {
-        SharedBlock* held = block;
-        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        BSPathingSolution* held = block;
+        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -640,14 +640,14 @@ struct SharedBlockRef {
         }
     }
 };
-struct CountedObject {
-    virtual ~CountedObject();
+struct BSPathingRequest {
+    virtual ~BSPathingRequest();
     virtual uint32_t GetTypeId();
-    int32_t refCount;
+    int32_t uiRefCount;
 };
 
 struct CountedRef {
-    CountedObject* object;
+    BSPathingRequest* object;
 };
 
 
@@ -659,12 +659,12 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFly(Handler* handler
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestFly_GetClassType()) {
-        CountedObject* object = request.object;
+        BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         handled = PathBuilderFlight_BuildFlightPath(&copy, &source);
-        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
         handled = false;
@@ -689,24 +689,24 @@ void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
-struct SharedBlock {
-    int32_t refCount;
+struct BSPathingSolution {
+    int32_t uiRefCount;
 };
 
 struct SharedBlockRef {
-    SharedBlock* block;
+    BSPathingSolution* block;
 
     SharedBlockRef(const SharedBlockRef& other)
     {
         block = other.block;
         if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
     }
 
     ~SharedBlockRef()
     {
-        SharedBlock* held = block;
-        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        BSPathingSolution* held = block;
+        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -714,14 +714,14 @@ struct SharedBlockRef {
         }
     }
 };
-struct CountedObject {
-    virtual ~CountedObject();
+struct BSPathingRequest {
+    virtual ~BSPathingRequest();
     virtual uint32_t GetTypeId();
-    int32_t refCount;
+    int32_t uiRefCount;
 };
 
 struct CountedRef {
-    CountedObject* object;
+    BSPathingRequest* object;
 };
 
 
@@ -733,12 +733,12 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyAction(Handler* h
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyAction_GetClassType()) {
-        CountedObject* object = request.object;
+        BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         handled = PathBuilderFlight_BuildFlightActionPath(&copy, &source);
-        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
         handled = false;
@@ -763,24 +763,24 @@ void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
-struct SharedBlock {
-    int32_t refCount;
+struct BSPathingSolution {
+    int32_t uiRefCount;
 };
 
 struct SharedBlockRef {
-    SharedBlock* block;
+    BSPathingSolution* block;
 
     SharedBlockRef(const SharedBlockRef& other)
     {
         block = other.block;
         if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
     }
 
     ~SharedBlockRef()
     {
-        SharedBlock* held = block;
-        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        BSPathingSolution* held = block;
+        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -788,14 +788,14 @@ struct SharedBlockRef {
         }
     }
 };
-struct CountedObject {
-    virtual ~CountedObject();
+struct BSPathingRequest {
+    virtual ~BSPathingRequest();
     virtual uint32_t GetTypeId();
-    int32_t refCount;
+    int32_t uiRefCount;
 };
 
 struct CountedRef {
-    CountedObject* object;
+    BSPathingRequest* object;
 };
 
 
@@ -807,12 +807,12 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyHover(Handler* ha
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyHover_GetClassType()) {
-        CountedObject* object = request.object;
+        BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         handled = PathBuilderFlight_BuildFlightHoverPath(&copy, &source);
-        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
         handled = false;
@@ -837,24 +837,24 @@ void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
-struct SharedBlock {
-    int32_t refCount;
+struct BSPathingSolution {
+    int32_t uiRefCount;
 };
 
 struct SharedBlockRef {
-    SharedBlock* block;
+    BSPathingSolution* block;
 
     SharedBlockRef(const SharedBlockRef& other)
     {
         block = other.block;
         if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
     }
 
     ~SharedBlockRef()
     {
-        SharedBlock* held = block;
-        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        BSPathingSolution* held = block;
+        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -862,14 +862,14 @@ struct SharedBlockRef {
         }
     }
 };
-struct CountedObject {
-    virtual ~CountedObject();
+struct BSPathingRequest {
+    virtual ~BSPathingRequest();
     virtual uint32_t GetTypeId();
-    int32_t refCount;
+    int32_t uiRefCount;
 };
 
 struct CountedRef {
-    CountedObject* object;
+    BSPathingRequest* object;
 };
 
 
@@ -881,12 +881,12 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyLand(Handler* han
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyLand_GetClassType()) {
-        CountedObject* object = request.object;
+        BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         handled = PathBuilderFlight_BuildFlightLandPath(&copy, &source);
-        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
         handled = false;
@@ -911,24 +911,24 @@ void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
-struct SharedBlock {
-    int32_t refCount;
+struct BSPathingSolution {
+    int32_t uiRefCount;
 };
 
 struct SharedBlockRef {
-    SharedBlock* block;
+    BSPathingSolution* block;
 
     SharedBlockRef(const SharedBlockRef& other)
     {
         block = other.block;
         if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
     }
 
     ~SharedBlockRef()
     {
-        SharedBlock* held = block;
-        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        BSPathingSolution* held = block;
+        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -936,14 +936,14 @@ struct SharedBlockRef {
         }
     }
 };
-struct CountedObject {
-    virtual ~CountedObject();
+struct BSPathingRequest {
+    virtual ~BSPathingRequest();
     virtual uint32_t GetTypeId();
-    int32_t refCount;
+    int32_t uiRefCount;
 };
 
 struct CountedRef {
-    CountedObject* object;
+    BSPathingRequest* object;
 };
 
 
@@ -955,12 +955,12 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyOrbit(Handler* ha
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyOrbit_GetClassType()) {
-        CountedObject* object = request.object;
+        BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         handled = PathBuilderFlight_BuildFlightOrbitPath(&copy, &source);
-        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
         handled = false;
@@ -985,24 +985,24 @@ void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
-struct SharedBlock {
-    int32_t refCount;
+struct BSPathingSolution {
+    int32_t uiRefCount;
 };
 
 struct SharedBlockRef {
-    SharedBlock* block;
+    BSPathingSolution* block;
 
     SharedBlockRef(const SharedBlockRef& other)
     {
         block = other.block;
         if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
     }
 
     ~SharedBlockRef()
     {
-        SharedBlock* held = block;
-        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        BSPathingSolution* held = block;
+        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1010,14 +1010,14 @@ struct SharedBlockRef {
         }
     }
 };
-struct CountedObject {
-    virtual ~CountedObject();
+struct BSPathingRequest {
+    virtual ~BSPathingRequest();
     virtual uint32_t GetTypeId();
-    int32_t refCount;
+    int32_t uiRefCount;
 };
 
 struct CountedRef {
-    CountedObject* object;
+    BSPathingRequest* object;
 };
 
 
@@ -1029,12 +1029,12 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyTakeOff(Handler* 
 {
     bool handled;
     if (request.object != 0 && request.object->GetTypeId() == PathingRequestFlyTakeOff_GetClassType()) {
-        CountedObject* object = request.object;
+        BSPathingRequest* object = request.object;
         CountedRef copy = { object };
         if (object != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         handled = PathBuilderFlight_BuildFlightTakeOffPath(&copy, &source);
-        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (object != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     } else {
         handled = false;

@@ -5,10 +5,10 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f95c90
-struct FlagHolder
+struct hknpVehicleInstance
 {
     uint8_t unk00[0x118];
-    uint8_t flag118;
+    uint8_t m_isReversing;
 };
 
 struct FlagHolder2
@@ -24,10 +24,10 @@ struct ValueHolder
 };
 
 
-float hknpVehicleDefaultAnalogDriverInput_calcBrakeInput(FlagHolder2* a, void* unused, FlagHolder* b, ValueHolder* c)
+float hknpVehicleDefaultAnalogDriverInput_calcBrakeInput(FlagHolder2* a, void* unused, hknpVehicleInstance* b, ValueHolder* c)
 {
     float result;
-    if (b->flag118 != 0 && a->flag1C != 0)
+    if (b->m_isReversing != 0 && a->flag1C != 0)
         result = -c->value14;
     else
         result = c->value14;

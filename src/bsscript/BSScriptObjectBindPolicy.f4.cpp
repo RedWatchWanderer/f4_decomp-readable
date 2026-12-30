@@ -1890,7 +1890,7 @@ struct Obj
     virtual void* Get30();
 };
 
-struct Holder
+struct IVirtualMachine
 {
     virtual void V0();
     virtual void V1();
@@ -1957,7 +1957,7 @@ struct Table
     void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(Pair* pair, int zero) throw();
 };
 
-struct Self
+struct ObjectBindPolicy
 {
     virtual void V0();
     virtual void V1();
@@ -1966,7 +1966,7 @@ struct Self
     virtual void V4();
     virtual void V5();
     virtual void Get30();
-    Holder* holder;         // 0x08
+    IVirtualMachine* holder;         // 0x08
     void* field10;          // 0x10
     BSSpinLock lock;        // 0x18
     char pad20[8];
@@ -1975,7 +1975,7 @@ struct Self
     void BSScript_ObjectBindPolicy_ClearAllBoundInfo();
 };
 
-void Self::BSScript_ObjectBindPolicy_ClearAllBoundInfo()
+void ObjectBindPolicy::BSScript_ObjectBindPolicy_ClearAllBoundInfo()
 {
     ScopedMemoryContext memoryContext(0x16);
     Get30();
@@ -3052,7 +3052,7 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class Source
+class BSStorage
 {
 public:
     virtual void v00();
@@ -3062,16 +3062,16 @@ public:
     virtual int Query(uint32_t id, void** out);     // 0x20
 };
 
-class Handler
+class IHandleReaderWriter
 {
 public:
     virtual void v00();
     virtual void v08();
     virtual void v10();
-    virtual bool Forward(Source* source, void** out);   // 0x18
+    virtual bool Forward(BSStorage* source, void** out);   // 0x18
 };
 
-bool BSScript_ObjectBindPolicy_ReadObjectHandle(Source* source, Handler* handler, uint16_t kind, void** out)
+bool BSScript_ObjectBindPolicy_ReadObjectHandle(BSStorage* source, IHandleReaderWriter* handler, uint16_t kind, void** out)
 {
     ScopedMemoryContext scope(0x16);
     bool result;
@@ -4169,9 +4169,9 @@ struct Unknown_Array {
 };
 
 // What the table walk collects into: the list, and whether removed scripts are kept.
-struct Unknown_Collector {
-    Unknown_Array* array;
-    bool keepRemoved;
+struct ConvertScriptMapToList {
+    Unknown_Array* rkTargetList;
+    bool bIncludeDeleted;
 };
 
 // One slot of the table.
@@ -4235,7 +4235,7 @@ public:
         return Unknown_Iterator(last);
     }
 
-    void BSTScatterTableBase_ForEachImpl_MergedBoundScript(Unknown_Collector& aFunctor);
+    void BSTScatterTableBase_ForEachImpl_MergedBoundScript(ConvertScriptMapToList& aFunctor);
 
     uint32_t unk00;
     uint32_t capacity;
@@ -4248,14 +4248,14 @@ public:
 
 // Adds every script of the table to the collector's list, leaving out removed ones unless it keeps them.
 // src: PC_PDB_2019 0x1426e7250
-void Unknown::BSTScatterTableBase_ForEachImpl_MergedBoundScript(Unknown_Collector& aFunctor)
+void Unknown::BSTScatterTableBase_ForEachImpl_MergedBoundScript(ConvertScriptMapToList& aFunctor)
 {
     Unknown_Iterator it = begin();
     Unknown_Iterator itEnd = end();
     for (; it != itEnd; ++it) {
         Unknown_ContextScope context(0x16);
-        if ((*it).value.GetDiffType() != BSScript::BoundScript::kDiffRemoved || aFunctor.keepRemoved) {
-            aFunctor.array->Add((*it).value);
+        if ((*it).value.GetDiffType() != BSScript::BoundScript::kDiffRemoved || aFunctor.bIncludeDeleted) {
+            aFunctor.rkTargetList->Add((*it).value);
         }
     }
 }
@@ -4558,23 +4558,23 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
 
 // @f4 0x1426e7db0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy {
-struct MergedScript { void* a; void* b; };
+struct MergedBoundScript { void* a; void* b; };
 extern "C" void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(void** dst, void* const* src);
 struct ScatterEntry;
 struct ScatterTable;
 
 extern "C" {
-void BSTScatterTableKernel_ConstructEntry_MergedBoundScript(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const MergedScript* value);
+void BSTScatterTableKernel_ConstructEntry_MergedBoundScript(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const MergedBoundScript* value);
 }
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_MergedBoundScript(ScatterTable* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const void* key, uint32_t seed);
 
 struct ScatterEntry {
     FixedStr key;
-    MergedScript value;
+    MergedBoundScript value;
     ScatterEntry* next;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const MergedScript& newValue) {
+    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const MergedBoundScript& newValue) {
         BSTScatterTableKernel_ConstructEntry_MergedBoundScript(this, nextEntry, &newKey, &newValue);
     }
 };
@@ -4586,11 +4586,11 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const MergedScript* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const MergedBoundScript* value);
 };
 
 // src: PC_PDB_2019 0x1426e7db0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const MergedScript* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const MergedBoundScript* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];

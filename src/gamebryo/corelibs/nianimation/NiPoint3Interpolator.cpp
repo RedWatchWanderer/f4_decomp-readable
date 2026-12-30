@@ -108,16 +108,16 @@ void NiPoint3Interpolator_LinkObject(void)
 
 // @f4 0x141c42af0
 namespace ns_NiPoint3Interpolator_RegisterStreamables {
-struct Object;
-class Type1_28;
+struct NiPoint3Interpolator;
+class NiPosData;
 
-struct Object
+struct NiPoint3Interpolator
 {
 	char pad00[0x28];
-	Type1_28* p28;
+	NiPosData* m_spPoint3Data;
 };
 
-class Type1_28
+class NiPosData
 {
 
 public:
@@ -155,14 +155,14 @@ public:
 
 unsigned char NiKeyBasedInterpolator_RegisterStreamables();
 
-unsigned char NiPoint3Interpolator_RegisterStreamables(Object* apThis, unsigned __int64 auiArg1)
+unsigned char NiPoint3Interpolator_RegisterStreamables(NiPoint3Interpolator* apThis, unsigned __int64 auiArg1)
 {
 	unsigned char registerStreamables = NiKeyBasedInterpolator_RegisterStreamables();
 	if (!(unsigned char)registerStreamables)
 	{
 	return (unsigned char)registerStreamables;
 	}
-	Type1_28* p282 = apThis->p28;
+	NiPosData* p282 = apThis->m_spPoint3Data;
 	if (p282)
 	{
 	p282->V29(auiArg1);
@@ -173,7 +173,7 @@ unsigned char NiPoint3Interpolator_RegisterStreamables(Object* apThis, unsigned 
 
 // @f4 0x141c42b40
 namespace ns_NiPoint3Interpolator_SaveBinary {
-class BinaryStream {
+class NiStream {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -196,13 +196,13 @@ struct NiPoint3Interpolator {
     char unknown1[4];
     const NiPosData* keyframeData;
 
-    void SaveBinary(BinaryStream* stream);
+    void SaveBinary(NiStream* stream);
 };
 
-void NiKeyBasedInterpolator_SaveBinary(NiPoint3Interpolator* interpolator, BinaryStream* stream);
-void NiPoint3_SaveBinary(float* value, BinaryStream* stream);
+void NiKeyBasedInterpolator_SaveBinary(NiPoint3Interpolator* interpolator, NiStream* stream);
+void NiPoint3_SaveBinary(float* value, NiStream* stream);
 
-void NiPoint3Interpolator::SaveBinary(BinaryStream* stream)
+void NiPoint3Interpolator::SaveBinary(NiStream* stream)
 {
     NiKeyBasedInterpolator_SaveBinary(this, stream);
     NiPoint3_SaveBinary(value, stream);
@@ -363,19 +363,19 @@ uint64_t NiPoint3Interpolator_ctor_NiPosData(uint64_t self, uint64_t pkPoint3Dat
 
 // @f4 0x141c42d60
 namespace ns_NiPoint3Interpolator_ctor_NiPoint3 {
-struct Object;
+struct NiPoint3Interpolator;
 struct Arg1;
 
-struct Object
+struct NiPoint3Interpolator
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
+	unsigned int m_kPoint3Value_x;
+	unsigned int m_kPoint3Value_y;
+	unsigned int m_kPoint3Value_z;
 	char pad24[0x4];
-	unsigned __int64 u28;
-	unsigned int u30;
+	unsigned __int64 m_spPoint3Data;
+	unsigned int m_uiLastIdx;
 };
 
 struct Arg1
@@ -388,16 +388,16 @@ struct Arg1
 extern void* NiPoint3Interpolator_vftable[];
 void NiKeyBasedInterpolator_ctor();
 
-Object* NiPoint3Interpolator_ctor_NiPoint3(Object* apThis, Arg1* apArg1)
+NiPoint3Interpolator* NiPoint3Interpolator_ctor_NiPoint3(NiPoint3Interpolator* apThis, Arg1* apArg1)
 {
 	NiKeyBasedInterpolator_ctor();
 	apThis->pVtable = NiPoint3Interpolator_vftable;
-	apThis->u18 = apArg1->u0;
-	apThis->u1c = apArg1->u4;
+	apThis->m_kPoint3Value_x = apArg1->u0;
+	apThis->m_kPoint3Value_y = apArg1->u4;
 	unsigned int v0 = apArg1->u8;
-	apThis->u20 = v0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
+	apThis->m_kPoint3Value_z = v0;
+	apThis->m_spPoint3Data = 0;
+	apThis->m_uiLastIdx = 0;
 	return apThis;
 }
 }   // namespace ns_NiPoint3Interpolator_ctor_NiPoint3
@@ -501,17 +501,17 @@ void* NiPoint3Interpolator_GetKeyArray(const Outer28b* o) { Inner28b* p = o->inn
 // @f4 0x141c42fb0
 namespace ns_NiPoint3Interpolator_GetKeyStride {
 // Flag record owned by the interpolator; the flag of interest sits at 0x24.
-struct NiInterpFlagRecord {
+struct NiPosData {
     int unk00;
     int unk04;
-    int unk08;
+    int m_uiRefCount;
     int unk0C;
-    int unk10;
+    int m_uiNumKeys;
     int unk14;
     int unk18;
     int unk1C;
-    int unk20;
-    bool value; // 0x24
+    int m_eType;
+    bool m_ucKeySize; // 0x24
 };
 
 // NiPoint3Interpolator -- src: RTTI, virtual function slot 65.
@@ -526,7 +526,7 @@ struct NiPoint3Interpolator {
     int m_kPoint3Value_y;
     int m_kPoint3Value_z;
     int unk24;
-    NiInterpFlagRecord* flags; // 0x28
+    NiPosData* flags; // 0x28
 
     bool GetPoint3Valid() const;
 };
@@ -534,7 +534,7 @@ struct NiPoint3Interpolator {
 bool NiPoint3Interpolator::GetPoint3Valid() const {
     if (flags == nullptr)
         return false;
-    return flags->value;
+    return flags->m_ucKeySize;
 }
 }   // namespace ns_NiPoint3Interpolator_GetKeyStride
 
@@ -572,16 +572,16 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct NiPoint3Interpolator
 {
 	char pad00[0x28];
-	NiRefObject* p28;
+	NiRefObject* m_spPoint3Data;
 };
-void NiKeyBasedInterpolator_dtor(Object* apThis);
+void NiKeyBasedInterpolator_dtor(NiPoint3Interpolator* apThis);
 
-void NiPoint3Interpolator_dtor(Object* apThis)
+void NiPoint3Interpolator_dtor(NiPoint3Interpolator* apThis)
 {
-	if (NiRefObject* p28 = apThis->p28)
+	if (NiRefObject* p28 = apThis->m_spPoint3Data)
 	{
 		if (_InterlockedDecrement(&p28->m_uiRefCount) == 0)
 			p28->DeleteThis();

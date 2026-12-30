@@ -541,29 +541,29 @@ void BGSProcedureEatExecState::ProcessHigh(BGSProcessContext &arContext) {
 // @f4 0x1406ccd90
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_1f523da6 {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f523da6(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -571,8 +571,8 @@ void TESContainer_ForEachContainerObject_lambda_c57f90ee(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -582,11 +582,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_1f523da6(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_1f523da6(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f523da6(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f523da6(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -620,12 +620,12 @@ struct UnkArray
     BSTArrayBase base;
 };
 
-struct UnkList
+struct ParameterArray
 {
-    UnkList() { unk18 = false; }
+    ParameterArray() { bPointerMode = false; }
 
-    UnkArray unk00;
-    bool unk18;
+    UnkArray ParametersA;
+    bool bPointerMode;
 };
 
 class BGSProcedureBase
@@ -642,7 +642,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList unk08;
+    ParameterArray unk08;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

@@ -3,18 +3,18 @@
 #include <math.h>
 
 // @f4 0x141bff550
-struct SegmentVector {
+struct NiPoint3 {
     float x, y, z;
 
-    SegmentVector(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
+    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
 
-    float dot(const SegmentVector &rhs) const {
+    float dot(const NiPoint3 &rhs) const {
         const float xProduct = x * rhs.x;
         return xProduct + y * rhs.y + z * rhs.z;
     }
 
-    SegmentVector cross(const SegmentVector &rhs) const {
-        return SegmentVector(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z, x * rhs.y - y * rhs.x);
+    NiPoint3 cross(const NiPoint3 &rhs) const {
+        return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z, x * rhs.y - y * rhs.x);
     }
 
     float squared() const {
@@ -25,11 +25,11 @@ struct SegmentVector {
 };
 
 struct Segment {
-    SegmentVector origin, direction;
+    NiPoint3 origin, direction;
 };
 
 float NiSqrDistance_Compute_NiSegment(const Segment &first, const Segment &second, float &s, float &t) {
-    SegmentVector offset = first.origin;
+    NiPoint3 offset = first.origin;
     offset.x -= second.origin.x;
     offset.y -= second.origin.y;
     offset.z -= second.origin.z;

@@ -10,18 +10,18 @@
 
 // @f4 0x140723130
 namespace ns_TESEscortPackageData_ctor_PackageDataEscort {
-struct Object
+struct TESEscortPackageData
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 pSearchLocation;
+	unsigned int iFollowPackRadius;
 };
 extern void* TESEscortPackageData_vftable[];
 
-Object* TESEscortPackageData_ctor_PackageDataEscort(Object* apThis)
+TESEscortPackageData* TESEscortPackageData_ctor_PackageDataEscort(TESEscortPackageData* apThis)
 {
-	apThis->u8 = 0;
-	apThis->u10 = 0xc8;
+	apThis->pSearchLocation = 0;
+	apThis->iFollowPackRadius = 0xc8;
 	apThis->pVtable = TESEscortPackageData_vftable;
 	return apThis;
 }
@@ -29,46 +29,46 @@ Object* TESEscortPackageData_ctor_PackageDataEscort(Object* apThis)
 
 // @f4 0x140723160
 namespace ns_TESEscortPackageData_ctor_PACK_ESCORT_DATA {
-struct Object;
-struct Arg1;
+struct TESEscortPackageData;
+struct PACK_ESCORT_DATA;
 
-struct Object
+struct TESEscortPackageData
 {
 	void** pVtable;
 	unsigned __int64 u8;
 	unsigned int u10;
 };
 
-struct Arg1
+struct PACK_ESCORT_DATA
 {
-	unsigned int u0;
+	unsigned int iFollowPackRadius;
 };
 
 extern void* TESEscortPackageData_vftable[];
 
-Object* TESEscortPackageData_ctor_PACK_ESCORT_DATA(Object* apThis, Arg1* apArg1)
+TESEscortPackageData* TESEscortPackageData_ctor_PACK_ESCORT_DATA(TESEscortPackageData* apThis, PACK_ESCORT_DATA* apArg1)
 {
 	apThis->u8 = 0;
 	apThis->pVtable = TESEscortPackageData_vftable;
-	apThis->u10 = apArg1->u0;
+	apThis->u10 = apArg1->iFollowPackRadius;
 	return apThis;
 }
 }   // namespace ns_TESEscortPackageData_ctor_PACK_ESCORT_DATA
 
 // @f4 0x1407231d0
 namespace ns_TESEscortPackageData_Copy {
-struct Object;
-struct Object2;
+struct TESEscortPackageData;
+struct PackageLocation;
 struct Object3;
 
-struct Object
+struct TESEscortPackageData
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    PackageLocation* m8; // +0x8
     int m10; // +0x10
 };
 
-struct Object2
+struct PackageLocation
 {
     virtual void* vf0(int);
 };
@@ -90,7 +90,7 @@ void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 Object3* RTDynamicCast(void*, int, void*, void*, int);
 
-void TESEscortPackageData_Copy(Object* apArg1, void* apArg2)
+void TESEscortPackageData_Copy(TESEscortPackageData* apArg1, void* apArg2)
 {
     Object3* result = (Object3*)(RTDynamicCast(apArg2, 0, TESPackageData_RTTI_Type_Descriptor, TESEscortPackageData_RTTI_Type_Descriptor, 0));
     void* value9 = 0;
@@ -115,7 +115,7 @@ void TESEscortPackageData_Copy(Object* apArg1, void* apArg2)
                 void* result5 = PackageLocation_ctor(result4);
                 value6 = result5;
             }
-            apArg1->m8 = (Object2*)value6;
+            apArg1->m8 = (PackageLocation*)value6;
             PackageLocation_Copy(value6, result->m8, 0);
             value8 = value6;
         }
@@ -305,16 +305,16 @@ void TESEscortPackageData_LoadGame(TESEscortPackageData* data, BGSLoadGameBuffer
 
 // @f4 0x140723480
 namespace ns_TESEscortPackageData_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct TESEscortPackageData;
+struct PackageLocation;
 
-struct Object
+struct TESEscortPackageData
 {
     void* m0; // +0x0
-    Object2* m8; // +0x8
+    PackageLocation* pSearchLocation; // +0x8
 };
 
-struct Object2
+struct PackageLocation
 {
     virtual void* vf0(int);
 };
@@ -326,12 +326,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* TESEscortPackageData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* TESEscortPackageData_scalar_deleting_dtor(TESEscortPackageData* apArg1, int apArg2)
 {
     apArg1->m0 = TESEscortPackageData_vftable;
-    if (apArg1->m8 != 0)
+    if (apArg1->pSearchLocation != 0)
     {
-        apArg1->m8->vf0(1);
+        apArg1->pSearchLocation->vf0(1);
     }
     apArg1->m0 = TESPackageData_vftable;
     if ((apArg2 & 1) != 0)

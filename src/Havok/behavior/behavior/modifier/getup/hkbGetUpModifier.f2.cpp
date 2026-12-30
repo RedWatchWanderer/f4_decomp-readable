@@ -11,39 +11,39 @@ void* hkStringPtr_operator_assign_char(void*, const char*);
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 }
 
-struct GetUpMod {
+struct hkbGetUpModifier {
     uint8_t pad0[0x10];
-    const void* bindingSet;
+    const void* m_variableBindingSet;
     uint8_t pad18[0x48];
     __m128 groundNormal;
-    uint32_t pad70;
-    float alignWithGroundDuration;
-    int16_t rootBoneIndex;
-    int16_t otherBoneIndex;
-    int16_t anotherBoneIndex;
+    uint32_t m_duration;
+    float m_alignWithGroundDuration;
+    int16_t m_rootBoneIndex;
+    int16_t m_otherBoneIndex;
+    int16_t m_anotherBoneIndex;
 };
 
-extern "C" bool hkbGetUpModifier_isValid(const GetUpMod* self, const void* character, void* errorOut) {
-    const void* bs = self->bindingSet;
-    bool hasRoot = (self->rootBoneIndex >= 0) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "rootBoneIndex") != 0);
-    bool hasOther = (self->otherBoneIndex >= 0) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "otherBoneIndex") != 0);
-    bool hasAnother = (self->anotherBoneIndex >= 0) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "anotherBoneIndex") != 0);
+extern "C" bool hkbGetUpModifier_isValid(const hkbGetUpModifier* self, const void* character, void* errorOut) {
+    const void* bs = self->m_variableBindingSet;
+    bool hasRoot = (self->m_rootBoneIndex >= 0) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "rootBoneIndex") != 0);
+    bool hasOther = (self->m_otherBoneIndex >= 0) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "otherBoneIndex") != 0);
+    bool hasAnother = (self->m_anotherBoneIndex >= 0) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "anotherBoneIndex") != 0);
 
     if ((int)hasAnother + (int)hasOther + (int)hasRoot < 3) {
         hkStringPtr_operator_assign_char(errorOut, "You must specify all three bone indices.");
         return false;
     }
 
-    if (self->rootBoneIndex >= 0 && self->otherBoneIndex >= 0 && self->anotherBoneIndex >= 0) {
-        if (self->rootBoneIndex == self->otherBoneIndex ||
-            self->rootBoneIndex == self->anotherBoneIndex ||
-            self->otherBoneIndex == self->anotherBoneIndex) {
+    if (self->m_rootBoneIndex >= 0 && self->m_otherBoneIndex >= 0 && self->m_anotherBoneIndex >= 0) {
+        if (self->m_rootBoneIndex == self->m_otherBoneIndex ||
+            self->m_rootBoneIndex == self->m_anotherBoneIndex ||
+            self->m_otherBoneIndex == self->m_anotherBoneIndex) {
             hkStringPtr_operator_assign_char(errorOut, "You must specify unique bone indices for the pose matching bones.");
             return false;
         }
     }
 
-    bool hasDur = (self->alignWithGroundDuration > 0.0f) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "alignWithGroundDuration") != 0);
+    bool hasDur = (self->m_alignWithGroundDuration > 0.0f) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "alignWithGroundDuration") != 0);
 
     __m128 diff = _mm_sub_ps(self->groundNormal, g_vectorfConstants_2_m128_f32_0);
     __m128 absDiff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));

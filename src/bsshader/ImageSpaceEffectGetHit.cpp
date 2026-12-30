@@ -170,7 +170,7 @@ struct TextureArray {
     uint8_t unk00[0x10];
 };
 
-struct Effect {
+struct ImageSpaceEffectGetHit {
     uint8_t unk00[0x30];
     InputSlots* inputs;
     uint8_t unk38[2];
@@ -200,16 +200,16 @@ struct Manager {
     CameraPrefix* camera;
 };
 
-struct Param {
+struct ImageSpaceManager {
     uint8_t unk00[0x18];
-    Manager* manager;
+    Manager* pEffectList_m_pBase;
 };
 
-struct ShaderParam {
+struct ImageSpaceShaderParam {
     uint8_t unk00[0x90];
 };
 
-static inline void SetInput(Effect* effect, uint16_t index, void* value)
+static inline void SetInput(ImageSpaceEffectGetHit* effect, uint16_t index, void* value)
 {
     if (index >= effect->slotCount) {
         effect->slotCount = index + 1;
@@ -224,44 +224,44 @@ static inline void SetInput(Effect* effect, uint16_t index, void* value)
     effect->inputs->items[index] = value;
 }
 
-void ImageSpaceEffect_SetEffectCount(Effect* effect, int count);
+void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectGetHit* effect, int count);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(TextureArray* array, uint32_t count);
-void ImageSpaceEffect_SetEffectInputs(Effect* effect, int slot, int input, uint32_t filter);
-void ImageSpaceEffect_SetEffect(Effect* effect, int slot, void* source, void* param, int filter);
-void ImageSpaceEffect_SetEffectInputs_2(Effect* effect, int slot, int inputA, int inputB, uint32_t filterA, uint32_t filterB);
+void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectGetHit* effect, int slot, int input, uint32_t filter);
+void ImageSpaceEffect_SetEffect(ImageSpaceEffectGetHit* effect, int slot, void* source, void* param, int filter);
+void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffectGetHit* effect, int slot, int inputA, int inputB, uint32_t filterA, uint32_t filterB);
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
-ShaderParam* ImageSpaceShaderParam_ctor(ShaderParam* shader);
-void ImageSpaceShaderParam_ResizeConstantGroup(ShaderParam* shader, int countA, int countB);
+ImageSpaceShaderParam* ImageSpaceShaderParam_ctor(ImageSpaceShaderParam* shader);
+void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam* shader, int countA, int countB);
 
-void ImageSpaceEffectGetHit_Setup(Effect* effect, Param* param)
+void ImageSpaceEffectGetHit_Setup(ImageSpaceEffectGetHit* effect, ImageSpaceManager* param)
 {
     ImageSpaceEffect_SetEffectCount(effect, 4);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->textures, 4);
 
     SetInput(effect, 0, 0);
     ImageSpaceEffect_SetEffectInputs(effect, 0, 1, 0);
-    ImageSpaceEffect_SetEffect(effect, 0, param->manager->effect240, 0, 2);
+    ImageSpaceEffect_SetEffect(effect, 0, param->pEffectList_m_pBase->effect240, 0, 2);
 
     SetInput(effect, 1, 0);
     ImageSpaceEffect_SetEffectInputs_2(effect, 1, 2, 3, 0, 0);
-    ImageSpaceEffect_SetEffect(effect, 1, param->manager->effectC0, 0, 2);
+    ImageSpaceEffect_SetEffect(effect, 1, param->pEffectList_m_pBase->effectC0, 0, 2);
 
     SetInput(effect, 2, 0);
     ImageSpaceEffect_SetEffectInputs_2(effect, 2, 2, 3, 0, 0);
-    ImageSpaceEffect_SetEffect(effect, 2, param->manager->effectC0, 0, 2);
+    ImageSpaceEffect_SetEffect(effect, 2, param->pEffectList_m_pBase->effectC0, 0, 2);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
-    ShaderParam* shader;
+    ImageSpaceShaderParam* shader;
     if (memory)
-        shader = ImageSpaceShaderParam_ctor(static_cast<ShaderParam*>(memory));
+        shader = ImageSpaceShaderParam_ctor(static_cast<ImageSpaceShaderParam*>(memory));
     else
         shader = 0;
 
-    CameraPrefix* camera = param->manager->camera;
+    CameraPrefix* camera = param->pEffectList_m_pBase->camera;
     CameraBase* base = camera ? reinterpret_cast<CameraBase*>(camera - 1)
                                         : reinterpret_cast<CameraBase*>(0);
     uint32_t first = base->first;
@@ -279,10 +279,10 @@ void ImageSpaceEffectGetHit_Setup(Effect* effect, Param* param)
 
 // @f4 0x142899ae0
 namespace ns_ImageSpaceEffectGetHit_BorrowTextures {
-struct Object;
+struct ImageSpaceEffectGetHit;
 struct Object2;
 
-struct Object
+struct ImageSpaceEffectGetHit
 {
     uint8_t pad0[0x48];
     Object2* m48;
@@ -304,7 +304,7 @@ struct Object2
 
 void ImageSpaceTexture_SetTextureRenderTarget(void*, int);
 
-void ImageSpaceEffectGetHit_BorrowTextures(Object* apArg1)
+void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
 {
     void* value;
     void* value2;

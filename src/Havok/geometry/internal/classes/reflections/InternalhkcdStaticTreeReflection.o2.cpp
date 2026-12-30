@@ -419,16 +419,16 @@ DefaultTreeStorage4* hkcdStaticTree_DefaultTreeStorage4_scalar_deleting_dtor(Def
 
 // @f4 0x141a60300
 namespace ns_hkcdStaticTree_DefaultTreeStorage5_scalar_deleting_dtor {
-struct Object;
+struct DefaultTreeStorage5;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct DefaultTreeStorage5
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_nodes_m_data; // +0x0
+    int m_nodes_m_size; // +0x8
+    int m_nodes_m_capacityAndFlags; // +0xc
 };
 
 struct Object2
@@ -450,23 +450,23 @@ struct Object4
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void vf2(DefaultTreeStorage5*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
-Object* hkcdStaticTree_DefaultTreeStorage5_scalar_deleting_dtor(Object* apArg1, int apArg2)
+DefaultTreeStorage5* hkcdStaticTree_DefaultTreeStorage5_scalar_deleting_dtor(DefaultTreeStorage5* apArg1, int apArg2)
 {
-    int value = apArg1->mc;
-    apArg1->m8 = 0;
+    int value = apArg1->m_nodes_m_capacityAndFlags;
+    apArg1->m_nodes_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m0, (value & 0x3fffffff) + (value & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_nodes_m_data, (value & 0x3fffffff) + (value & 0x3fffffff) * 4);
     }
-    apArg1->m0 = 0;
-    apArg1->mc = 0x80000000;
+    apArg1->m_nodes_m_data = 0;
+    apArg1->m_nodes_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -515,24 +515,24 @@ public:
     virtual void unk10(void* block, uint32_t size);
 };
 
-struct TripleBuffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+struct DefaultTreeStorage6 {
+    void* m_nodes_m_data;
+    uint32_t m_nodes_m_size;
+    int32_t m_nodes_m_capacityAndFlags;
 };
 
-TripleBuffer* hkcdStaticTree_DefaultTreeStorage6_scalar_deleting_dtor(TripleBuffer* buffer, int freeFlag)
+DefaultTreeStorage6* hkcdStaticTree_DefaultTreeStorage6_scalar_deleting_dtor(DefaultTreeStorage6* buffer, int freeFlag)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_nodes_m_capacityAndFlags;
+    buffer->m_nodes_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 6;
         LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(reinterpret_cast<uint32_t*>(&hkContainerHeapAllocator_s_alloc));
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_nodes_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_nodes_m_data = 0;
+    buffer->m_nodes_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 
     if (freeFlag & 1)
     {

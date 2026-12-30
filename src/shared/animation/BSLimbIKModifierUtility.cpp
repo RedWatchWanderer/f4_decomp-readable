@@ -51,22 +51,22 @@ bool BSLimbIKModifierUtility_lambda_4b841932_operator_call(void* context, Manage
 
 // @f4 0x14081c3d0
 namespace ns_BSLimbIKModifierUtilityCastInfo_ctor {
-struct Object
+struct BSLimbIKModifierUtilityCastInfo
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int uiGroup;
 	char pad0c[0x4];
-	unsigned __int64 u10;
+	unsigned __int64 pWorld;
 };
 extern void* BSLimbIKModifierUtilityCastInfo_vftable[];
-void BSLimbIKModifierCastInfo_ctor(Object* apThis);
+void BSLimbIKModifierCastInfo_ctor(BSLimbIKModifierUtilityCastInfo* apThis);
 
-Object* BSLimbIKModifierUtilityCastInfo_ctor(Object* apThis)
+BSLimbIKModifierUtilityCastInfo* BSLimbIKModifierUtilityCastInfo_ctor(BSLimbIKModifierUtilityCastInfo* apThis)
 {
 	BSLimbIKModifierCastInfo_ctor(apThis);
 	apThis->pVtable = BSLimbIKModifierUtilityCastInfo_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->uiGroup = 0;
+	apThis->pWorld = 0;
 	return apThis;
 }
 }   // namespace ns_BSLimbIKModifierUtilityCastInfo_ctor
@@ -89,22 +89,22 @@ struct SceneNode
     TypedObject* object;
 };
 
-struct Holder
+struct hkbBehaviorGraph
 {
     uint8_t unk00[0x30];
     SceneNode* node;
 };
 
-struct Parent
+struct hkbCharacter
 {
     uint8_t unk00[0x80];
-    Holder* holder;
+    hkbBehaviorGraph* holder;
 };
 
-struct Source
+struct hkbContext
 {
-    Parent* parent;
-    Holder* holder;
+    hkbCharacter* parent;
+    hkbBehaviorGraph* holder;
 };
 
 struct Description
@@ -113,24 +113,24 @@ struct Description
     uint16_t value;
 };
 
-struct ResourceBinding
+struct BSLimbIKModifierUtilityCastInfo
 {
     uint8_t unk00[8];
-    uint32_t value;
+    uint32_t uiGroup;
     uint8_t unk0c[4];
-    void* handle;
+    void* pWorld;
 
-    bool BSLimbIKModifierUtilityCastInfo_SetCastInfo(Source* source);
+    bool BSLimbIKModifierUtilityCastInfo_SetCastInfo(hkbContext* source);
 };
 
 Description* Actor_GetCollisionFilter(TypedObject* object, void** scratch);
 void* TESObjectCELL_GetbhkWorld(Resource* resource);
 
 // Looks up the typed object reachable from the source and loads its description value and resource handle.
-bool ResourceBinding::BSLimbIKModifierUtilityCastInfo_SetCastInfo(Source* source)
+bool BSLimbIKModifierUtilityCastInfo::BSLimbIKModifierUtilityCastInfo_SetCastInfo(hkbContext* source)
 {
     bool result = false;
-    Holder* holder = source->holder ? source->holder : source->parent->holder;
+    hkbBehaviorGraph* holder = source->holder ? source->holder : source->parent->holder;
     if (holder)
     {
         SceneNode* node = holder->node;
@@ -144,11 +144,11 @@ bool ResourceBinding::BSLimbIKModifierUtilityCastInfo_SetCastInfo(Source* source
                 {
                     void* scratch;
                     Resource* resource = typed->resource;
-                    value = Actor_GetCollisionFilter(typed, &scratch)->value;
+                    uiGroup = Actor_GetCollisionFilter(typed, &scratch)->value;
                     if (resource)
                     {
-                        handle = TESObjectCELL_GetbhkWorld(resource);
-                        if (handle)
+                        pWorld = TESObjectCELL_GetbhkWorld(resource);
+                        if (pWorld)
                         {
                             result = true;
                         }
@@ -166,7 +166,7 @@ namespace ns_BSLimbIKModifierUtility_ctor {
 // The limb IK modifier utility's virtual table.
 extern const void* const BSLimbIKModifierUtility_vftable[];
 
-struct UtilityBase
+struct BSILimbIKModifierSingleton
 {
     const void* const* vtable; // 0x00
 };
@@ -179,14 +179,14 @@ struct UtilityPart
 // A limb IK modifier utility: the part singled out by the shared instance pointer follows the base.
 struct BSLimbIKModifierUtility
 {
-    UtilityBase base;          // 0x00
+    BSILimbIKModifierSingleton base;          // 0x00
     UtilityPart part;          // 0x08
     uint64_t unk10;
 };
 
 extern BSLimbIKModifierUtility* BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility;
 
-void BSILimbIKModifierSingleton_ctor(UtilityBase* base);
+void BSILimbIKModifierSingleton_ctor(BSILimbIKModifierSingleton* base);
 
 BSLimbIKModifierUtility* BSLimbIKModifierUtility_ctor(BSLimbIKModifierUtility* object)
 {

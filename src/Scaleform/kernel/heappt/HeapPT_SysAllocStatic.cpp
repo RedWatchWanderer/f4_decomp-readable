@@ -3,16 +3,16 @@
 
 // @f4 0x14203aa40
 namespace ns_Scaleform_SysAllocPaged_ctor {
-struct Object;
+struct SysAllocPaged;
 
-struct Object
+struct SysAllocPaged
 {
     void* m0; // +0x0
 };
 
 extern unsigned char Scaleform_SysAllocPaged_vftable[];
 
-Object* Scaleform_SysAllocPaged_ctor(Object* apArg1)
+SysAllocPaged* Scaleform_SysAllocPaged_ctor(SysAllocPaged* apArg1)
 {
     apArg1->m0 = Scaleform_SysAllocPaged_vftable;
     return apArg1;
@@ -59,7 +59,7 @@ extern void* Scaleform_SysAllocStatic_vftable;
 
 void* Scaleform_HeapPT_AllocLite_ctor(void* child);
 
-struct Object {
+struct SysAllocStatic {
     void* vftable;
     void* unk08;
     void* unk10;
@@ -70,7 +70,7 @@ struct Object {
     void* unk160;
 };
 
-Object* Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic_2(Object* self, void* arg)
+SysAllocStatic* Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic_2(SysAllocStatic* self, void* arg)
 {
     self->unk08 = arg;
     self->vftable = &Scaleform_SysAllocStatic_vftable;
@@ -93,12 +93,12 @@ void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_SysAllocBase_vftable;
 
-struct UnkObject {
+struct SysAllocPaged {
     void *vftable;   // 00
 };
 
 // Releases the object when the delete flag is set.
-UnkObject *Scaleform_SysAllocPaged_scalar_deleting_dtor(UnkObject *object, unsigned char flags)
+SysAllocPaged *Scaleform_SysAllocPaged_scalar_deleting_dtor(SysAllocPaged *object, unsigned char flags)
 {
     object->vftable = &Scaleform_SysAllocBase_vftable;
     if (flags & 1)
@@ -109,17 +109,17 @@ UnkObject *Scaleform_SysAllocPaged_scalar_deleting_dtor(UnkObject *object, unsig
 
 // @f4 0x14203abb0
 namespace ns_Scaleform_SysAllocStatic_scalar_deleting_dtor {
-struct Object;
+struct SysAllocStatic;
 
-struct Object
+struct SysAllocStatic
 {
     void* m0; // +0x0
 };
 
 extern unsigned char Scaleform_SysAllocBase_vftable[];
-void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(SysAllocStatic*, unsigned char);
 
-void* Scaleform_SysAllocStatic_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_SysAllocStatic_scalar_deleting_dtor(SysAllocStatic* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
     if ((apArg2 & 1) != 0)
@@ -190,20 +190,20 @@ void SysAllocStatic::AddMemSegment(void* mem, unsigned __int64 size)
 
 // @f4 0x14203ac50
 namespace ns_Scaleform_SysAllocStatic_Alloc {
-struct Object;
+struct SysAllocStatic;
 
-struct Object
+struct SysAllocStatic
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pAllocator; // +0x18
 };
 
 void Scaleform_HeapPT_AllocLite_Alloc(void*, void*, void*, void*);
 
-void Scaleform_SysAllocStatic_Alloc(Object* apArg1, void* apArg2, void* apArg3)
+void Scaleform_SysAllocStatic_Alloc(SysAllocStatic* apArg1, void* apArg2, void* apArg3)
 {
     __int64 tmp;
-    Scaleform_HeapPT_AllocLite_Alloc(apArg1->m18, apArg2, apArg3, &tmp);
+    Scaleform_HeapPT_AllocLite_Alloc(apArg1->pAllocator, apArg2, apArg3, &tmp);
 }
 }   // namespace ns_Scaleform_SysAllocStatic_Alloc
 
@@ -373,16 +373,16 @@ int BGSActionData::Scaleform_SysAllocPaged_GetFootprint() {
 
 // @f4 0x14203ad70
 namespace ns_Scaleform_SysAllocStatic_GetFootprint {
-struct Object;
+struct SysAllocStatic;
 
-struct Object
+struct SysAllocStatic
 {
     uint8_t pad0[0x160];
     void* m160; // +0x160
 };
 
 
-void* Scaleform_SysAllocStatic_GetFootprint(Object* apArg1)
+void* Scaleform_SysAllocStatic_GetFootprint(SysAllocStatic* apArg1)
 {
     return apArg1->m160;
 }
@@ -418,39 +418,39 @@ unsigned __int64 Scaleform::HeapPT::AllocLite::GetFreeBytes() const
 
 // @f4 0x14203ad90
 namespace ns_Scaleform_SysAllocStatic_GetInfo {
-struct Object;
-struct Object2;
-struct Object3;
+struct SysAllocStatic;
+struct AllocLite;
+struct Info;
 
-struct Object
+struct SysAllocStatic
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    AllocLite* m18; // +0x18
 };
 
-struct Object2
+struct AllocLite
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
 };
 
-struct Object3
+struct Info
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* MinAlign; // +0x0
+    void* MaxAlign; // +0x8
+    void* Granularity; // +0x10
     uint8_t pad18[0x10];
-    unsigned char m28; // +0x28
+    unsigned char HasRealloc; // +0x28
 };
 
 
-int Scaleform_SysAllocStatic_GetInfo(Object* apArg1, Object3* apArg2)
+int Scaleform_SysAllocStatic_GetInfo(SysAllocStatic* apArg1, Info* apArg2)
 {
     void* value = apArg1->m18->m8;
-    apArg2->m28 = 1;
-    apArg2->m8 = 0;
-    apArg2->m10 = 0;
-    apArg2->m0 = value;
+    apArg2->HasRealloc = 1;
+    apArg2->MaxAlign = 0;
+    apArg2->Granularity = 0;
+    apArg2->MinAlign = value;
     return 0;
 }
 }   // namespace ns_Scaleform_SysAllocStatic_GetInfo
@@ -556,7 +556,7 @@ int BGSActionData::Scaleform_SysAllocPaged_GetUsedSpace() {
 
 // @f4 0x14203ae50
 namespace ns_Scaleform_SysAllocStatic_GetUsedSpace {
-struct UnkInner
+struct AllocLite
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -566,12 +566,12 @@ struct UnkInner
     uint64_t unk28;
 };
 
-struct UnkObject
+struct SysAllocStatic
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    UnkInner* unk18;
+    AllocLite* unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -615,9 +615,9 @@ struct UnkObject
     uint64_t unk160;
 };
 
-uint64_t Scaleform_SysAllocStatic_GetUsedSpace(UnkObject* obj)
+uint64_t Scaleform_SysAllocStatic_GetUsedSpace(SysAllocStatic* obj)
 {
-    UnkInner* inner = obj->unk18;
+    AllocLite* inner = obj->unk18;
     uint64_t shift = inner->unk00;
     uint64_t amount = inner->unk28;
     return obj->unk160 - (amount << shift);
@@ -695,19 +695,19 @@ void Scaleform_SysAllocPaged_VisitMem() {
 
 // @f4 0x14203af30
 namespace ns_Scaleform_SysAllocStatic_VisitMem {
-struct Object;
+struct SysAllocStatic;
 
-struct Object
+struct SysAllocStatic
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pAllocator; // +0x18
 };
 
 void Scaleform_HeapPT_AllocLite_VisitMem(void*, void*, int);
 
-void Scaleform_SysAllocStatic_VisitMem(Object* apArg1, void* apArg2)
+void Scaleform_SysAllocStatic_VisitMem(SysAllocStatic* apArg1, void* apArg2)
 {
-    Scaleform_HeapPT_AllocLite_VisitMem(apArg1->m18, apArg2, 1);
+    Scaleform_HeapPT_AllocLite_VisitMem(apArg1->pAllocator, apArg2, 1);
 }
 }   // namespace ns_Scaleform_SysAllocStatic_VisitMem
 

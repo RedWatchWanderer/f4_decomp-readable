@@ -253,12 +253,12 @@ void hknpBSWorld_unmarkForWrite(void* p);
 void hknpBSWorld_unmarkForRead(void* p);
 }
 
-struct PosSource { char m_pad00[0xa0]; float m_x, m_y, m_z; };
+struct NiNode { char m_pad00[0xa0]; float m_x, m_y, m_z; };
 
 class PlayerCamera : public TESCamera {
 public:
     char m_pad08[0x18];
-    PosSource* m_source;              // 0x20
+    NiNode* m_source;              // 0x20
     char m_pad28[0x120];
     hknpBodyId m_bodyId;              // 0x148
     char m_pad14c[0xc];
@@ -272,7 +272,7 @@ void PlayerCamera::SetEnabled(bool abEnabled)
     if (abEnabled)
         return;
 
-    PosSource* src = m_source;
+    NiNode* src = m_source;
     if (!src)
         return;
     void* token = m_world;
@@ -328,7 +328,7 @@ struct PlayerCameraTargetsView {
 };
 
 // src: RTTI (PlayerCamera's event-sink base at +0x48); fields from this function
-struct PlayerCameraSinkView {
+struct PlayerCamera {
     uint8_t unk000[0x15c];
     bool unk15C;       // 15C
 };
@@ -345,7 +345,7 @@ void PlayerCamera_StopAutoVanityMode(PlayerCamera* camera);            // the ca
 // src: RTTI (slot 1 of PlayerCamera's vtable for its event-sink base at +0x48); the function's name is not known.
 // Runs the off update for a cleared event; otherwise, with +0x15C set, the manager agreeing, the two camera targets
 // not the same and no menus open, runs the camera's update. Continues the event chain (0).
-uint32_t PlayerCamera_ProcessEvent_IdleInputEvent(PlayerCameraSinkView* sink, const bool* event)
+uint32_t PlayerCamera_ProcessEvent_IdleInputEvent(PlayerCamera* sink, const bool* event)
 {
     if (*event) {
         if (sink->unk15C && PlayerControls_QAllowChangePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls)) {
@@ -429,7 +429,7 @@ float PlayerCamera_Get1stPersonCameraPosition(char* self, char* arPosition)
 
 // @f4 0x141249fb0
 namespace ns_PlayerCamera_Get1stPersonGeometryOffset {
-struct Object {
+struct PlayerCamera {
     char pad00[0xe0];
     void* child;       // e0
     void PlayerCamera_Get1stPersonGeometryOffset(float* out);
@@ -440,7 +440,7 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 void FirstPersonState_GetGeometryOffset(void* child, float* out);
 
-void Object::PlayerCamera_Get1stPersonGeometryOffset(float* out)
+void PlayerCamera::PlayerCamera_Get1stPersonGeometryOffset(float* out)
 {
     void* c = child;
     if (c) {
@@ -459,7 +459,7 @@ namespace ns_PlayerCamera_Get1stPersonDampeningOffset {
 // A vector (x, y, z) is taken from the object held in the owner's field at 0xe0, or from the three
 // module-level defaults when that object is absent.
 
-struct Vector3f {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -483,10 +483,10 @@ public:
     int unk34;
     int unk38;
     int unk3c;
-    Vector3f position;   // 0x40
+    NiPoint3 position;   // 0x40
 };
 
-class VectorOwner {
+class PlayerCamera {
 public:
     int unk00;
     int unk04;
@@ -546,14 +546,14 @@ public:
     int unkdc;
     VectorHolder* holder;   // 0xe0
 
-    void PlayerCamera_Get1stPersonDampeningOffset(Vector3f& out);
+    void PlayerCamera_Get1stPersonDampeningOffset(NiPoint3& out);
 };
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void VectorOwner::PlayerCamera_Get1stPersonDampeningOffset(Vector3f& out)
+void PlayerCamera::PlayerCamera_Get1stPersonDampeningOffset(NiPoint3& out)
 {
     if (holder)
         out = holder->position;
@@ -584,7 +584,7 @@ struct ScaleSource
     ScaleData* scale;
 };
 
-struct ScaledObject
+struct PlayerCamera
 {
     uint8_t objectState[0x120];
     ScaleSource* source;
@@ -592,7 +592,7 @@ struct ScaledObject
     float PlayerCamera_Get3rdPersonCameraEyeHeight() const;
 };
 
-float ScaledObject::PlayerCamera_Get3rdPersonCameraEyeHeight() const
+float PlayerCamera::PlayerCamera_Get3rdPersonCameraEyeHeight() const
 {
     if (source)
     {
@@ -616,7 +616,7 @@ bool PlayerControls_QAllowChangePOV(void* arg);
 bool PlayerCharacter_TryDialogueCamera(void* arg, uint8_t flag, int zero);
 void TESCamera_SetState(void* self, void* arg);
 
-struct Object {
+struct PlayerCamera {
     uint8_t unk00[0x28];
     void* unk28;
     uint8_t unk30[0x34];
@@ -625,7 +625,7 @@ struct Object {
     void* unkE0;
 };
 
-void PlayerCamera_Set1stPerson(Object* self)
+void PlayerCamera_Set1stPerson(PlayerCamera* self)
 {
     if (Actor_IsOnMount(pPlayer_2))
     {
@@ -720,7 +720,7 @@ struct PlayerCamera_Clear1stPersonCamera3D_Object;
 void FirstPersonState_Clear3D(PlayerCamera_Clear1stPersonCamera3D_Object* object);
 
 // Reasoned: hands on the object at 0xe0 when there is one.
-struct PlayerCamera_Clear1stPersonCamera3D_Owner
+struct PlayerCamera
 {
     void PlayerCamera_Clear1stPersonCamera3D();
 
@@ -728,7 +728,7 @@ struct PlayerCamera_Clear1stPersonCamera3D_Owner
     PlayerCamera_Clear1stPersonCamera3D_Object* object; // 0xe0
 };
 
-void PlayerCamera_Clear1stPersonCamera3D_Owner::PlayerCamera_Clear1stPersonCamera3D()
+void PlayerCamera::PlayerCamera_Clear1stPersonCamera3D()
 {
     if (object)
         FirstPersonState_Clear3D(object);
@@ -765,7 +765,7 @@ struct Inner {
     float    value;  // 60
 };
 
-struct Object {
+struct PlayerCamera {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -799,7 +799,7 @@ struct Object {
     void PlayerCamera_SetSittingRotation(float a_value);
 };
 
-void Object::PlayerCamera_SetSittingRotation(float a_value)
+void PlayerCamera::PlayerCamera_SetSittingRotation(float a_value)
 {
     if (inner) {
         inner->value = a_value;
@@ -896,27 +896,27 @@ uint32_t PlayerCamera_StartTempForced3rdPerson(char* self)
 
 // @f4 0x14124a440
 namespace ns_PlayerCamera_StopTempForced3rdPerson {
-struct Info
+struct TESCameraState
 {
     char pad[0x20];
-    int kind;
+    int uiID;
 };
 
-struct Owner
+struct PlayerCamera
 {
     char pad[0x28];
-    Info* info;
+    TESCameraState* info;
 
     void* PlayerCamera_StopTempForced3rdPerson();
 };
 
-void* PlayerCamera_PopState(Owner* self);
-void* TESCamera_SetState(Owner* self, void* arg);
+void* PlayerCamera_PopState(PlayerCamera* self);
+void* TESCamera_SetState(PlayerCamera* self, void* arg);
 
-void* Owner::PlayerCamera_StopTempForced3rdPerson()
+void* PlayerCamera::PlayerCamera_StopTempForced3rdPerson()
 {
     void* r = PlayerCamera_PopState(this);
-    if (info && info->kind == 8)
+    if (info && info->uiID == 8)
         return TESCamera_SetState(this, r);
     return r;
 }
@@ -1221,25 +1221,25 @@ struct ReadyVtbl {
 };
 
 // The node being tested.  src: reasoned name
-struct ReadyNode {
+struct TESCameraState {
     ReadyVtbl* m_pVTable;   // +0x00
     uint8_t m_pad08[0x18];
-    uint32_t m_uField20;   // +0x20
+    uint32_t uiID;   // +0x20
 };
 
 // The object holding the node.  src: reasoned name
-struct ReadyOwner {
+struct PlayerCamera {
     uint8_t m_pad00[0x28];
-    ReadyNode* m_pField28;   // +0x28
+    TESCameraState* m_pField28;   // +0x28
 };
 
 // Tells whether the node is usable.  src: reasoned name
-uint8_t PlayerCamera_QFreeRotationMode(ReadyOwner* self)
+uint8_t PlayerCamera_QFreeRotationMode(PlayerCamera* self)
 {
-    ReadyNode* pNode = self->m_pField28;
+    TESCameraState* pNode = self->m_pField28;
 
     if (pNode) {
-        int nReady = pNode->m_uField20 >= 8;
+        int nReady = pNode->uiID >= 8;
 
         if ((uint8_t)nReady == 0)
             return (uint8_t)nReady;
@@ -1259,12 +1259,12 @@ extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
-struct Obj {
+struct PlayerCamera {
     uint8_t unk00[0x120];
     void* ptr120;
 };
 
-extern "C" void PlayerCamera_Get3rdPersonShoulderOffset(Obj* self, float* out)
+extern "C" void PlayerCamera_Get3rdPersonShoulderOffset(PlayerCamera* self, float* out)
 {
     if (self->ptr120 != nullptr) {
         ThirdPersonState_GetShoulderOffset(self->ptr120, out);
@@ -1283,12 +1283,12 @@ extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
-struct Obj {
+struct PlayerCamera {
     uint8_t unk00[0x120];
     void* ptr120;
 };
 
-extern "C" void PlayerCamera_Get3rdPersonRootOffset(Obj* self, float* out)
+extern "C" void PlayerCamera_Get3rdPersonRootOffset(PlayerCamera* self, float* out)
 {
     if (self->ptr120 != nullptr) {
         ThirdPersonState_GetRootOffset(self->ptr120, out);
@@ -1445,7 +1445,7 @@ struct Target
     uint8_t unknown080;
 };
 
-struct Object
+struct PlayerCamera
 {
     uint8_t unknown000[0x28];
     Target* unknown028;
@@ -1455,7 +1455,7 @@ struct Object
     uint8_t unknown1a8;
 };
 
-bool PlayerCamera_IsCameraDrivingLooking(Object* object)
+bool PlayerCamera_IsCameraDrivingLooking(PlayerCamera* object)
 {
     Target* field = object->unknown028;
     Target* other = object->unknown0e0;
@@ -1616,7 +1616,7 @@ struct Inner {
     Part part;  // C0
 };
 
-struct Object {
+struct PlayerCamera {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -1660,7 +1660,7 @@ struct Object {
     Part* PlayerCamera_GetMountStateFreeRotation();
 };
 
-Part* Object::PlayerCamera_GetMountStateFreeRotation()
+Part* PlayerCamera::PlayerCamera_GetMountStateFreeRotation()
 {
     return &inner->part;
 }
@@ -1672,13 +1672,13 @@ extern "C" {
     extern uint8_t bDisableAutoVanityMode_G_uValue_str;
 }
 
-struct TargetStruct
+struct PlayerCamera
 {
     uint8_t unk00[0x1a4];
     uint8_t unk1a4;
 };
 
-extern "C" void PlayerCamera_SetAllowAutoVanityMode(TargetStruct* self, uint8_t flag)
+extern "C" void PlayerCamera_SetAllowAutoVanityMode(PlayerCamera* self, uint8_t flag)
 {
     if (flag != 0)
     {
@@ -2078,7 +2078,7 @@ extern float BSSceneGraph_fDefaultWorldFOV_uValue_str;
 void BSShaderUtil_SetCameraFOV_BSSceneGraph(CameraController*, float transition, bool interpolate,
                    uint32_t mode, bool reset);
 
-struct CameraStateStack {
+struct PlayerCamera {
     uint64_t stackState[5];
     CameraState* currentState;
     uint64_t savedStates[22];
@@ -2089,7 +2089,7 @@ struct CameraStateStack {
     void PlayerCamera_StopVATSMode();
 };
 
-void CameraStateStack::PlayerCamera_StopVATSMode()
+void PlayerCamera::PlayerCamera_StopVATSMode()
 {
     TESCamera_SetState(PlayerCamera_PopState());
     CameraState* state = currentState;
@@ -2148,12 +2148,12 @@ extern "C" bool PlayerCamera_IsInVATSState();
 extern "C" void PlayerCharacter_StopDialogueCamera(void* self, uint32_t a, uint32_t b);
 extern "C" void PlayerCamera_StartVATSMode(void* self);
 
-struct Obj {
+struct PlayerCamera {
     uint8_t unk00[0x64];
     uint32_t unk64;
 };
 
-extern "C" void PlayerCamera_StartPlayerDeathCamera(Obj* self)
+extern "C" void PlayerCamera_StartPlayerDeathCamera(PlayerCamera* self)
 {
     if (self->unk64 == hPlayer_2) {
         if (!PlayerCamera_IsInVATSState()) {
@@ -2411,15 +2411,15 @@ void PlayerCamera::StopDialogueMode(bool abSwitchingTo1stP)
 
 // @f4 0x14124ae60
 namespace ns_PlayerCamera_ToggleFreeCameraMode {
-struct Object;
-struct Object2;
+struct PlayerCamera;
+struct TESCameraState;
 struct Object3;
 struct Object4;
 
-struct Object
+struct PlayerCamera
 {
     uint8_t pad0[0x28];
-    Object2* m28;
+    TESCameraState* m28;
     uint8_t pad30[0x38];
     unsigned char m68;
     uint8_t pad69[0x8f];
@@ -2428,7 +2428,7 @@ struct Object
     void* m110;
 };
 
-struct Object2
+struct TESCameraState
 {
     virtual void vf0();
     virtual void vf1();
@@ -2474,7 +2474,7 @@ extern "C" void* PlayerCamera_PopState(void*);
 extern "C" uint32_t BSTArray_Add_PlayerCamera(void*, void*);
 extern "C" uint32_t BSTArray_Add_PlayerCamera_2(void*, void*);
 
-void PlayerCamera_ToggleFreeCameraMode(Object* apArg1, bool apArg2)
+void PlayerCamera_ToggleFreeCameraMode(PlayerCamera* apArg1, bool apArg2)
 {
     unsigned char tmp[16];
     StackObj20 tmp2;
@@ -2524,15 +2524,15 @@ struct Rotation
     float w;
 };
 
-struct CameraSource;
+struct TESCameraState;
 
 struct CameraSourceDispatch
 {
     void (*methods[12])();
-    void (*readRotation)(CameraSource* source, Rotation* rotation);
+    void (*readRotation)(TESCameraState* source, Rotation* rotation);
 };
 
-struct CameraSource
+struct TESCameraState
 {
     const CameraSourceDispatch* dispatch;
 };
@@ -2543,27 +2543,27 @@ struct CameraPose
     Vector3 position;
 };
 
-struct CameraController
+struct PlayerCamera
 {
     unsigned char stateBeforeSource[0x28];
-    CameraSource* source;
+    TESCameraState* source;
     unsigned char stateBeforePose[0xc8];
     CameraPose* pose;
     unsigned char stateBeforeCustomPose[0xaa];
     bool customPose;
 };
 
-void PlayerCamera_GetCameraPosition(CameraController* controller, Vector3* position, bool update);
+void PlayerCamera_GetCameraPosition(PlayerCamera* controller, Vector3* position, bool update);
 void FreeCameraState_SetRotation(CameraPose* pose, const Rotation* rotation);
 
-void PlayerCamera_ToggleTrailerCameraMode(CameraController* controller)
+void PlayerCamera_ToggleTrailerCameraMode(PlayerCamera* controller)
 {
     const bool customPose = !controller->customPose;
     controller->customPose = customPose;
     if (customPose)
     {
         Rotation rotation;
-        CameraSource* source = controller->source;
+        TESCameraState* source = controller->source;
         source->dispatch->readRotation(source, &rotation);
 
         Vector3 position;
@@ -2579,14 +2579,14 @@ void PlayerCamera_ToggleTrailerCameraMode(CameraController* controller)
 
 // @f4 0x14124b030
 namespace ns_PlayerCamera_StartIronSightsMode {
-struct Object;
+struct PlayerCamera;
 
 struct Member68_Object
 {
 	char data[0x98];
 };
 
-struct Object
+struct PlayerCamera
 {
 	char pad00[0x28];
 	unsigned __int64 u28;
@@ -2601,9 +2601,9 @@ struct Object
 extern unsigned int hPlayer_2;
 void BSTArray_Add_PlayerCamera(void*, unsigned __int64);
 void BSTArray_Add_PlayerCamera_2(void*, void*);
-void TESCamera_SetState(Object*, unsigned __int64);
+void TESCamera_SetState(PlayerCamera*, unsigned __int64);
 
-void PlayerCamera_StartIronSightsMode(Object* apThis)
+void PlayerCamera_StartIronSightsMode(PlayerCamera* apThis)
 {
 	if (apThis->u64 == hPlayer_2)
 	{
@@ -2985,11 +2985,11 @@ void PlayerCamera::StopTweenMenuModeForced()
 
 // @f4 0x14124b7a0
 namespace ns_PlayerCamera_StartMountMode {
-struct Object;
+struct PlayerCamera;
 struct Object2;
-struct Object3;
+struct Actor;
 
-struct Object
+struct PlayerCamera
 {
     uint8_t pad0[0x28];
     void* m28;
@@ -3001,29 +3001,29 @@ struct Object
 
 struct Object2
 {
-    Object3* m0;
+    Actor* m0;
 };
 
-struct Object3
+struct Actor
 {
     uint8_t pad0[0x28];
-    int m28;
+    int m_uiRefCount;
 };
 
 extern int BSUntypedPointerHandle_21_5_hNull;
-int BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void*, Object3*);
+int BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void*, Actor*);
 void HorseCameraState_SetMount(void*, void*);
 void HorseCameraState_Init(void*);
-void PlayerCamera_PushState(Object*, int);
+void PlayerCamera_PushState(PlayerCamera*, int);
 
-void PlayerCamera_StartMountMode(Object* apArg1, Object2* apArg2)
+void PlayerCamera_StartMountMode(PlayerCamera* apArg1, Object2* apArg2)
 {
     int tmp;
     void* mount;
     if ((apArg1->m28 == 0 || apArg1->m28 != (void*)apArg1->m130) && apArg2->m0 != 0)
     {
         int value2;
-        if ((apArg2->m0->m28 & 0x3ff) == 0)
+        if ((apArg2->m0->m_uiRefCount & 0x3ff) == 0)
         {
             value2 = BSUntypedPointerHandle_21_5_hNull;
         }
@@ -3034,7 +3034,7 @@ void PlayerCamera_StartMountMode(Object* apArg1, Object2* apArg2)
         }
         (&apArg1->m64)[0] = value2;
         mount = apArg1->m130;
-        if (apArg2->m0 != 0 && (apArg2->m0->m28 & 0x3ff) == 0)
+        if (apArg2->m0 != 0 && (apArg2->m0->m_uiRefCount & 0x3ff) == 0)
         {
             tmp = BSUntypedPointerHandle_21_5_hNull;
         }
@@ -3051,14 +3051,14 @@ void PlayerCamera_StartMountMode(Object* apArg1, Object2* apArg2)
 
 // @f4 0x14124bad0
 namespace ns_PlayerCamera_StartBleedoutMode {
-struct Object;
+struct PlayerCamera;
 
 struct Member68_Object
 {
 	char data[0xa8];
 };
 
-struct Object
+struct PlayerCamera
 {
 	char pad00[0x28];
 	unsigned __int64 u28;
@@ -3071,9 +3071,9 @@ struct Object
 
 void BSTArray_Add_PlayerCamera(void*, unsigned __int64);
 void BSTArray_Add_PlayerCamera_2(void*, void*);
-void TESCamera_SetState(Object*, unsigned __int64);
+void TESCamera_SetState(PlayerCamera*, unsigned __int64);
 
-void PlayerCamera_StartBleedoutMode(Object* apThis)
+void PlayerCamera_StartBleedoutMode(PlayerCamera* apThis)
 {
 	unsigned __int64 u282 = apThis->u28;
 	if (!u282 || u282 != apThis->u138)
@@ -3254,13 +3254,13 @@ void PlayerCamera::GetDialogueCameraPrimary(NiPointerTESObjectREFR* aspPrimary)
 // @f4 0x14124bff0
 namespace ns_PlayerCamera_GetDialogueCameraEnteredFrom1stP {
 struct Inner { char pad[0x21b]; uint8_t flag; };
-struct Obj
+struct PlayerCamera
 {
     char pad[0x140];
     Inner* inner;
     bool PlayerCamera_GetDialogueCameraEnteredFrom1stP();
 };
-bool Obj::PlayerCamera_GetDialogueCameraEnteredFrom1stP()
+bool PlayerCamera::PlayerCamera_GetDialogueCameraEnteredFrom1stP()
 {
     bool result = false;
     Inner* p = inner;
@@ -3272,13 +3272,13 @@ bool Obj::PlayerCamera_GetDialogueCameraEnteredFrom1stP()
 
 // @f4 0x14124c020
 namespace ns_PlayerCamera_GetDialogueCameraAllow1stP {
-struct Holder
+struct PlayerCamera
 {
     bool PlayerCamera_GetDialogueCameraAllow1stP() const;
 };
 
 // Returns whether the object linked at +0x140 has its byte flag at +0x21c set.
-bool Holder::PlayerCamera_GetDialogueCameraAllow1stP() const
+bool PlayerCamera::PlayerCamera_GetDialogueCameraAllow1stP() const
 {
     const uint8_t* linked = *reinterpret_cast<const uint8_t* const*>(reinterpret_cast<const uint8_t*>(this) + 0x140);
     bool result = false;
@@ -3294,7 +3294,7 @@ struct PlayerCamera_SetDialogueCameraAllow1stP_Object;
 void DialogueCameraState_SetAllow1stP(PlayerCamera_SetDialogueCameraAllow1stP_Object* object);
 
 // Reasoned: hands on the object at 0x140 when there is one.
-struct PlayerCamera_SetDialogueCameraAllow1stP_Owner
+struct PlayerCamera
 {
     void PlayerCamera_SetDialogueCameraAllow1stP();
 
@@ -3302,7 +3302,7 @@ struct PlayerCamera_SetDialogueCameraAllow1stP_Owner
     PlayerCamera_SetDialogueCameraAllow1stP_Object* object; // 0x140
 };
 
-void PlayerCamera_SetDialogueCameraAllow1stP_Owner::PlayerCamera_SetDialogueCameraAllow1stP()
+void PlayerCamera::PlayerCamera_SetDialogueCameraAllow1stP()
 {
     if (object)
         DialogueCameraState_SetAllow1stP(object);
@@ -3343,13 +3343,13 @@ extern "C" bool PlayerCamera_GetDialogueCameraTryEventCam(PlayerCamera_GetDialog
 namespace ns_PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList {
 extern "C" void DialogueCameraState_PlayEventCamera_BSSimpleList(void* rcx);
 
-struct PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList_Target
+struct PlayerCamera
 {
     uint8_t unk00[0x140];
     void* ptr_140;
 };
 
-extern "C" void PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList(PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList_Target* self, void* rdx_val, void* r8_val, void* r9_val)
+extern "C" void PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList(PlayerCamera* self, void* rdx_val, void* r8_val, void* r9_val)
 {
     if (r8_val != nullptr)
     {
@@ -3689,13 +3689,13 @@ void PlayerCamera::CollideAndFadeOutActor(NiPoint3 &arCollisionPoint,
 // @f4 0x14124ca20
 namespace ns_PlayerCamera_GetBody {
 
-struct Body {
+struct hknpBody {
     uint8_t data[0x90];
 };
 
-struct World {
+struct hknpBSWorld {
     uint8_t pad00[0x20];
-    Body* bodies;
+    hknpBody* m_bodyManager_m_bodies_m_data;
     uint8_t pad28[0x668];
     hknpThreadSafetyCheck safetyCheck;
 };
@@ -3706,20 +3706,20 @@ struct ReadGuard {
     hknpThreadSafetyCheck& check;
 };
 
-struct Holder {
+struct PlayerCamera {
     uint8_t pad00[0x148];
     int32_t bodyIdx;
     uint8_t pad14c[0x0c];
-    World* world;
+    hknpBSWorld* world;
 };
 
-extern "C" Body* PlayerCamera_GetBody(Holder* self) {
-    World* w = self->world;
+extern "C" hknpBody* PlayerCamera_GetBody(PlayerCamera* self) {
+    hknpBSWorld* w = self->world;
     if (w) {
         int32_t idx = self->bodyIdx;
         if (idx != 0x7fffffff) {
             ReadGuard guard(w->safetyCheck);
-            return &w->bodies[idx];
+            return &w->m_bodyManager_m_bodies_m_data[idx];
         }
     }
     return 0;
@@ -3993,9 +3993,9 @@ void PlayerCamera_ResetFOVToDefaults(char* self)
 
 // @f4 0x14124d2e0
 namespace ns_PlayerCamera_GetCameraTarget {
-struct Object;
+struct PlayerCamera;
 
-struct Object
+struct PlayerCamera
 {
     uint8_t pad0[0x64];
     unsigned char m64; // +0x64
@@ -4003,7 +4003,7 @@ struct Object
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*);
 
-void PlayerCamera_GetCameraTarget(Object* apArg1)
+void PlayerCamera_GetCameraTarget(PlayerCamera* apArg1)
 {
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&apArg1->m64);
 }
@@ -4242,7 +4242,7 @@ bool Actor_IsOnMount(void* device);
 
 struct Node;
 
-struct Renderer {
+struct PlayerCamera {
     uint8_t unk00[0xe0];
     Node* slots[16];
 };
@@ -4268,7 +4268,7 @@ struct Node {
     virtual void unk88(uint8_t enabled);
 };
 
-void PlayerCamera_ProcessWeaponDrawnChange(Renderer* renderer, uint8_t enabled)
+void PlayerCamera_ProcessWeaponDrawnChange(PlayerCamera* renderer, uint8_t enabled)
 {
     uint32_t index = Actor_IsOnMount(pPlayer_2) ? 10 : 8;
     Node* node = renderer->slots[index];
@@ -4305,7 +4305,7 @@ struct Part {
 };
 
 // An object with an optional part at +0xe0.  src: reasoned name
-struct Owner {
+struct PlayerCamera {
     char unknown000[0xe0];
     Part* part;
 
@@ -4313,7 +4313,7 @@ struct Owner {
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::PlayerCamera_Set1stPersonCameraPitchOverride(bool value)
+void PlayerCamera::PlayerCamera_Set1stPersonCameraPitchOverride(bool value)
 {
     if (part)
         part->setting = value;
@@ -4322,11 +4322,11 @@ void Owner::PlayerCamera_Set1stPersonCameraPitchOverride(bool value)
 
 // @f4 0x14124d5c0
 namespace ns_PlayerCamera_SetZeroOutPitch {
-struct Object;
+struct PlayerCamera;
 struct Object2;
 struct Object3;
 
-struct Object
+struct PlayerCamera
 {
     uint8_t pad0[0x64];
     unsigned char m64; // +0x64
@@ -4354,7 +4354,7 @@ struct Object3
 unsigned char BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*, void*);
 float Actor_GetLooking(void*);
 
-void PlayerCamera_SetZeroOutPitch(Object* apArg1, unsigned char apArg2)
+void PlayerCamera_SetZeroOutPitch(PlayerCamera* apArg1, unsigned char apArg2)
 {
     void* tmp;
     apArg1->m1a8 = apArg2;
@@ -4390,7 +4390,7 @@ extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPoin
 extern "C" void Actor_FadeIn(void* self);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct Cls {
+struct PlayerCamera {
     uint8_t unk00[0x160];
     uint32_t unk160;
     uint8_t unk164[0x20];
@@ -4399,7 +4399,7 @@ struct Cls {
     uint8_t unk1ac;
 };
 
-extern "C" void PlayerCamera_RestoreCollidedActorFade(Cls* self)
+extern "C" void PlayerCamera_RestoreCollidedActorFade(PlayerCamera* self)
 {
     void* result = nullptr;
     bool ok = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&self->unk160, &result);
@@ -4462,13 +4462,13 @@ extern "C" void* bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* o
 extern "C" void TaskQueueInterface_QueueHavokCollisionLayerGroupChange(void* a, void* b, uint32_t c, uint32_t d);
 extern "C" void* TaskQueueInterface_pInstance;
 
-struct Cls {
+struct TESObjectREFR {
     void** vtable;
 };
 
-extern "C" void PlayerCamera_RestoreReferenceCollisionGroup(Cls* self, uint32_t flags)
+extern "C" void PlayerCamera_RestoreReferenceCollisionGroup(TESObjectREFR* self, uint32_t flags)
 {
-    void* rax = reinterpret_cast<void*(*)(Cls*)>(self->vtable[0x8c])(self);
+    void* rax = reinterpret_cast<void*(*)(TESObjectREFR*)>(self->vtable[0x8c])(self);
     void* rdi = rax;
     uint32_t ebx = 0;
     void* r = bhkUtilFunctions_FindFirstCollisionObject(rax);
@@ -4527,7 +4527,7 @@ extern "C" void TESCamera_SetState(void* self, void* arg);
 extern "C" void* pPlayer_2;
 extern "C" int hPlayer_2;
 
-struct Cls {
+struct PlayerCamera {
     uint8_t unk00[0x28];
     void* unk28;
     uint8_t unk30[0x34];
@@ -4536,7 +4536,7 @@ struct Cls {
     void* unk_e8;
 };
 
-extern "C" void PlayerCamera_StopAutoVanityMode(Cls* self)
+extern "C" void PlayerCamera_StopAutoVanityMode(PlayerCamera* self)
 {
     void* rax = self->unk28;
     if (rax != nullptr && rax == self->unk_e8) {
@@ -4557,7 +4557,7 @@ extern "C" void PlayerCamera_StopAutoVanityMode(Cls* self)
 
 // @f4 0x14124e7b0
 namespace ns_PlayerCamera_QCameraState {
-struct Object
+struct PlayerCamera
 {
     void* PlayerCamera_QCameraState(uint32_t index) const;
 
@@ -4566,7 +4566,7 @@ struct Object
 };
 
 // Returns the item at the index.
-void* Object::PlayerCamera_QCameraState(uint32_t index) const
+void* PlayerCamera::PlayerCamera_QCameraState(uint32_t index) const
 {
     return items[index];
 }
@@ -4574,7 +4574,7 @@ void* Object::PlayerCamera_QCameraState(uint32_t index) const
 
 // @f4 0x14124e7d0
 namespace ns_PlayerCamera_QCameraState_2 {
-struct Object
+struct PlayerCamera
 {
     void* PlayerCamera_QCameraState_2(uint32_t index) const;
 
@@ -4583,7 +4583,7 @@ struct Object
 };
 
 // Returns the item at the index.
-void* Object::PlayerCamera_QCameraState_2(uint32_t index) const
+void* PlayerCamera::PlayerCamera_QCameraState_2(uint32_t index) const
 {
     return items[index];
 }
@@ -4594,7 +4594,7 @@ namespace ns_PlayerCamera_QCameraEquals {
 // PlayerCamera_QCameraEquals: true when the current target is set and equals the target stored in the given
 // slot.
 
-struct TargetSlots
+struct PlayerCamera
 {
     bool PlayerCamera_QCameraEquals(unsigned int a_slot) const;
 
@@ -4604,7 +4604,7 @@ struct TargetSlots
     void* slots[1];
 };
 
-bool TargetSlots::PlayerCamera_QCameraEquals(unsigned int a_slot) const
+bool PlayerCamera::PlayerCamera_QCameraEquals(unsigned int a_slot) const
 {
     return current && current == slots[a_slot];
 }
@@ -4612,7 +4612,7 @@ bool TargetSlots::PlayerCamera_QCameraEquals(unsigned int a_slot) const
 
 // @f4 0x14124e820
 namespace ns_PlayerCamera_QThirdPersonCameraState {
-struct Object
+struct PlayerCamera
 {
     void* PlayerCamera_QThirdPersonCameraState(uint32_t index) const;
 
@@ -4621,7 +4621,7 @@ struct Object
 };
 
 // Returns the item at the index.
-void* Object::PlayerCamera_QThirdPersonCameraState(uint32_t index) const
+void* PlayerCamera::PlayerCamera_QThirdPersonCameraState(uint32_t index) const
 {
     return items[index];
 }
@@ -4629,7 +4629,7 @@ void* Object::PlayerCamera_QThirdPersonCameraState(uint32_t index) const
 
 // @f4 0x14124e840
 namespace ns_PlayerCamera_QThirdPersonCameraState_2 {
-struct Object
+struct PlayerCamera
 {
     void* PlayerCamera_QThirdPersonCameraState_2(uint32_t index) const;
 
@@ -4638,7 +4638,7 @@ struct Object
 };
 
 // Returns the item at the index.
-void* Object::PlayerCamera_QThirdPersonCameraState_2(uint32_t index) const
+void* PlayerCamera::PlayerCamera_QThirdPersonCameraState_2(uint32_t index) const
 {
     return items[index];
 }
@@ -4672,10 +4672,10 @@ uint64_t PlayerCamera_PushState(uint64_t self, uint64_t aeState)
 
 // @f4 0x14124e8d0
 namespace ns_PlayerCamera_PushStateQuick {
-class Counted
+class TESCameraState
 {
 public:
-    virtual ~Counted();
+    virtual ~TESCameraState();
     uint32_t pad08;
     uint32_t pad0c;
     volatile long refCount;         // 0x10
@@ -4684,27 +4684,27 @@ public:
 struct Table
 {
     char pad00[0x78];
-    Counted* items[1];    // 0x78 (from the table at 0x68)
+    TESCameraState* items[1];    // 0x78 (from the table at 0x68)
 
-    void BSTArray_Add_PlayerCamera_2(Counted** current);
+    void BSTArray_Add_PlayerCamera_2(TESCameraState** current);
 };
 
-struct Owner
+struct PlayerCamera
 {
     char pad00[0x28];
-    Counted* current;     // 0x28
+    TESCameraState* current;     // 0x28
     char pad30[0x68 - 0x30];
     Table table;          // 0x68
 
-    Counted* PlayerCamera_PushStateQuick(uint32_t index);
+    TESCameraState* PlayerCamera_PushStateQuick(uint32_t index);
 };
 
-Counted* Owner::PlayerCamera_PushStateQuick(uint32_t index)
+TESCameraState* PlayerCamera::PlayerCamera_PushStateQuick(uint32_t index)
 {
-    Counted* item = table.items[index];
-    Counted** slot = &current;
+    TESCameraState* item = table.items[index];
+    TESCameraState** slot = &current;
     table.BSTArray_Add_PlayerCamera_2(slot);
-    Counted* old = *slot;
+    TESCameraState* old = *slot;
     if (item != old)
     {
         if (item)
@@ -5344,9 +5344,9 @@ namespace ns_BleedoutCameraState_ctor {
 // src: RTTI
 class TESCamera;
 
-struct Object
+struct NiMatrix3
 {
-    Object(const Object& other)
+    NiMatrix3(const NiMatrix3& other)
     {
         _mm_store_ps(rows[0], _mm_load_ps(other.rows[0]));
         _mm_store_ps(rows[1], _mm_load_ps(other.rows[1]));
@@ -5356,11 +5356,11 @@ struct Object
     __declspec(align(16)) float rows[3][4];
 };
 
-extern const Object NiMatrix3_IDENTITY;
+extern const NiMatrix3 NiMatrix3_IDENTITY;
 
-struct Object2
+struct BSSoundHandle
 {
-    Object2() : soundID(0xffffffff), assumeSuccess(false), state(0) {}
+    BSSoundHandle() : soundID(0xffffffff), assumeSuccess(false), state(0) {}
 
     unsigned int soundID;
     bool assumeSuccess;
@@ -5390,13 +5390,13 @@ class BleedoutCameraState : public ThirdPersonState
 public:
     BleedoutCameraState(TESCamera& arCamera, unsigned int auiID);
 
-    Object RotationMtx;
+    NiMatrix3 RotationMtx;
     float fZoom;
     float fPitch;
     float fYaw;
     float fRandHeading;
     Object3 spAnimatedBone;
-    Object2 ActiveSound;
+    BSSoundHandle ActiveSound;
     bool bUseCurrentHeading;
 };
 
@@ -5414,29 +5414,29 @@ BleedoutCameraState::BleedoutCameraState(TESCamera& arCamera, unsigned int auiID
 
 // @f4 0x14124f450
 namespace ns_FreeCameraState_ctor {
-struct Object;
+struct FreeCameraState;
 
-struct Object
+struct FreeCameraState
 {
     void* m0; // +0x0
-    unsigned char m8; // +0x8
+    unsigned char InputEventHandlingEnabled; // +0x8
     uint8_t pad9[0x7];
-    int m10; // +0x10
+    int uiRefCount; // +0x10
     uint8_t pad14[0x4];
-    void* m18; // +0x18
-    int m20; // +0x20
+    void* rCamera; // +0x18
+    int uiID; // +0x20
     uint8_t pad24[0x4];
-    float m28; // +0x28
-    float m2c; // +0x2c
-    float m30; // +0x30
-    float m34; // +0x34
-    float m38; // +0x38
-    float m3c; // +0x3c
-    float m40; // +0x40
-    float m44; // +0x44
-    float m48; // +0x48
-    float m4c; // +0x4c
-    float m50; // +0x50
+    float Translation_x; // +0x28
+    float Translation_y; // +0x2c
+    float Translation_z; // +0x30
+    float Rotation_x; // +0x34
+    float Rotation_y; // +0x38
+    float UpDown_x; // +0x3c
+    float UpDown_y; // +0x40
+    float LeftThumbstick_x; // +0x44
+    float LeftThumbstick_y; // +0x48
+    float RightThumbstick_x; // +0x4c
+    float RightThumbstick_y; // +0x50
     int m54; // +0x54
 };
 
@@ -5447,24 +5447,24 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern unsigned char FreeCameraState_vftable[];
 
-Object* FreeCameraState_ctor(Object* apArg1, void* apArg2, int apArg3)
+FreeCameraState* FreeCameraState_ctor(FreeCameraState* apArg1, void* apArg2, int apArg3)
 {
-    apArg1->m10 = 0;
+    apArg1->uiRefCount = 0;
     (&apArg1->m0)[0] = FreeCameraState_vftable;
-    apArg1->m8 = 1;
-    apArg1->m18 = apArg2;
-    apArg1->m20 = apArg3;
-    apArg1->m28 = NiPoint3_ZERO;
-    apArg1->m2c = NiPoint3_ZERO_y;
-    apArg1->m30 = NiPoint3_ZERO_z;
-    apArg1->m34 = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
-    apArg1->m38 = BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y;
-    apArg1->m3c = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
-    apArg1->m40 = BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y;
-    apArg1->m44 = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
-    apArg1->m48 = BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y;
-    apArg1->m4c = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
-    apArg1->m50 = BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y;
+    apArg1->InputEventHandlingEnabled = 1;
+    apArg1->rCamera = apArg2;
+    apArg1->uiID = apArg3;
+    apArg1->Translation_x = NiPoint3_ZERO;
+    apArg1->Translation_y = NiPoint3_ZERO_y;
+    apArg1->Translation_z = NiPoint3_ZERO_z;
+    apArg1->Rotation_x = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
+    apArg1->Rotation_y = BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y;
+    apArg1->UpDown_x = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
+    apArg1->UpDown_y = BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y;
+    apArg1->LeftThumbstick_x = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
+    apArg1->LeftThumbstick_y = BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y;
+    apArg1->RightThumbstick_x = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
+    apArg1->RightThumbstick_y = BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y;
     (&apArg1->m54)[0] = 0;
     return apArg1;
 }
@@ -5643,29 +5643,29 @@ uint64_t BleedoutCameraState_dtor(uint64_t self)
 namespace ns_PlayerCameraTransitionState_dtor {
 extern "C" void* BSInputEventUser_vftable;
 
-struct RefCounted {
+struct TESCameraState {
     void* vtable;
     uint8_t unk08[8];
     volatile long refCount;
 };
 
-struct Cls {
+struct PlayerCameraTransitionState {
     void* vtable;
     uint8_t unk08[0x30];
-    RefCounted* ptr38;
-    RefCounted* ptr40;
+    TESCameraState* spStartState;
+    TESCameraState* spEndState;
 };
 
-extern "C" void PlayerCameraTransitionState_dtor(Cls* self)
+extern "C" void PlayerCameraTransitionState_dtor(PlayerCameraTransitionState* self)
 {
-    RefCounted* p40 = self->ptr40;
+    TESCameraState* p40 = self->spEndState;
     if (p40 != nullptr) {
         if (_InterlockedDecrement(&p40->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(p40);
             reinterpret_cast<void(__fastcall*)(void*, int)>(vt[0])(p40, 1);
         }
     }
-    RefCounted* p38 = self->ptr38;
+    TESCameraState* p38 = self->spStartState;
     if (p38 != nullptr) {
         if (_InterlockedDecrement(&p38->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(p38);
@@ -5914,23 +5914,23 @@ void* PlayerCamera_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14124fca0
 namespace ns_PlayerCameraTransitionState_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct PlayerCameraTransitionState;
+struct TESCameraState;
 struct Object3;
 
-struct Object
+struct PlayerCameraTransitionState
 {
     void* m0; // +0x0
     uint8_t pad8[0x30];
-    Object3* m38; // +0x38
-    Object2* m40; // +0x40
+    Object3* spStartState; // +0x38
+    TESCameraState* spEndState; // +0x40
 };
 
-struct Object2
+struct TESCameraState
 {
     virtual void* vf0(int);
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int uiRefCount; // +0x10
 };
 
 struct Object3
@@ -5947,20 +5947,20 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* PlayerCameraTransitionState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* PlayerCameraTransitionState_scalar_deleting_dtor(PlayerCameraTransitionState* apArg1, int apArg2)
 {
-    if (apArg1->m40 != 0)
+    if (apArg1->spEndState != 0)
     {
-        Object2* value = apArg1->m40;
-        if (_InterlockedDecrement((long*)&apArg1->m40->m10) == 0)
+        TESCameraState* value = apArg1->spEndState;
+        if (_InterlockedDecrement((long*)&apArg1->spEndState->uiRefCount) == 0)
         {
             value->vf0(1);
         }
     }
-    if (apArg1->m38 != 0)
+    if (apArg1->spStartState != 0)
     {
-        Object3* value3 = apArg1->m38;
-        if (_InterlockedDecrement((long*)&apArg1->m38->m10) == 0)
+        Object3* value3 = apArg1->spStartState;
+        if (_InterlockedDecrement((long*)&apArg1->spStartState->m10) == 0)
         {
             value3->vf0(1);
         }
@@ -5994,7 +5994,7 @@ public:
 };
 
 // An object with an intrusive reference count at +0x10.
-struct RefCountedEntry {
+struct TESCameraState {
     void* m_unk00;
     void* m_unk08;
     volatile long m_refCount;
@@ -6002,7 +6002,7 @@ struct RefCountedEntry {
 
 // A smart pointer to such an object: copying it takes a reference.
 struct EntryPointer {
-    RefCountedEntry* m_object;
+    TESCameraState* m_object;
 
     EntryPointer(const EntryPointer& a_rhs) :
         m_object(a_rhs.m_object)

@@ -462,7 +462,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -476,7 +476,7 @@ struct Source {
 void BSTArray_ForEach_lambda_c70783ff(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_c70783ff(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_lambda_c70783ff(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;

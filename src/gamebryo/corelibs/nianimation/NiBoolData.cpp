@@ -148,7 +148,7 @@ struct SerializedBuffer {
     int32_t type;
 };
 
-struct SerializedRecord {
+struct NiBoolData {
     const void* dispatch;
     uint32_t referenceCount;
     uint32_t recordFlags;
@@ -159,10 +159,10 @@ typedef void (*BufferReader)(Archive*, void*, uint32_t);
 
 extern "C" {
     extern BufferReader NiAnimationKey_ms_saves_30[];
-    void NiObject_SaveBinary(SerializedRecord*, Archive*);
+    void NiObject_SaveBinary(NiBoolData*, Archive*);
 }
 
-void NiBoolData_SaveBinary(SerializedRecord* record, Archive* archive)
+void NiBoolData_SaveBinary(NiBoolData* record, Archive* archive)
 {
     NiObject_SaveBinary(record, archive);
     archive->ReadUInt32(&record->buffer.count);
@@ -281,7 +281,7 @@ NiBoolData* NiBoolData_CreateObject()
 
 // @f4 0x141c33890
 namespace ns_NiBoolData_ReplaceAnim {
-typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes_30[];extern unsigned char NiAnimationKey_ms_keysizes_30[];struct Track{void* field00;void* field08;unsigned count,field14;void* keys;int type;unsigned char stride;void NiBoolData_ReplaceAnim(void*,unsigned,int);};void Track::NiBoolData_ReplaceAnim(void* input,unsigned n,int t){if(keys)NiAnimationKey_ms_deletes_30[type](keys);if(input&&n){unsigned char s=NiAnimationKey_ms_keysizes_30[t];stride=s;count=n;keys=input;type=t;}else{count=0;keys=0;type=0;stride=0;}}
+typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes_30[];extern unsigned char NiAnimationKey_ms_keysizes_30[];struct NiBoolData{void* field00;void* field08;unsigned count,field14;void* keys;int type;unsigned char stride;void NiBoolData_ReplaceAnim(void*,unsigned,int);};void NiBoolData::NiBoolData_ReplaceAnim(void* input,unsigned n,int t){if(keys)NiAnimationKey_ms_deletes_30[type](keys);if(input&&n){unsigned char s=NiAnimationKey_ms_keysizes_30[t];stride=s;count=n;keys=input;type=t;}else{count=0;keys=0;type=0;stride=0;}}
 }   // namespace ns_NiBoolData_ReplaceAnim
 
 // @f4 0x141c33960
@@ -306,7 +306,7 @@ void NiBoolData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, floa
 // @f4 0x141c339b0
 namespace ns_NiBoolData_GetSequenceData {
 struct Object;
-struct Object2;
+struct NiBoolData;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -318,7 +318,7 @@ struct Object
     int m8;
 };
 
-struct Object2
+struct NiBoolData
 {
     uint8_t pad0[0x10];
     int m10;
@@ -350,7 +350,7 @@ extern "C" void* NiObject_CreateDeepCopy(void*, void*, float, void*);
 extern "C" void* NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 extern "C" void* NiBoolData_ReplaceAnim(void*, void*, int, int);
 
-void NiBoolData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Object3* apArg4)
+void NiBoolData_GetSequenceData(NiBoolData* apArg1, float apArg2, float apArg3, Object3* apArg4)
 {
     Object* tmp;
     int tmp2;
@@ -542,7 +542,7 @@ namespace ns_NiPointer_NiBoolData_Release {
 // NiPointer_NiBoolData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiBoolData {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -553,10 +553,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiBoolData_Release(Inner* a_object);
+    void NiPointer_NiBoolData_Release(NiBoolData* a_object);
 };
 
-void Object::NiPointer_NiBoolData_Release(Inner* a_object)
+void Object::NiPointer_NiBoolData_Release(NiBoolData* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();

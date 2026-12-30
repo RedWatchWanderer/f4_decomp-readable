@@ -1082,14 +1082,14 @@ struct ModelHandle
     ModelEntry* pEntry;
 };
 
-struct ModelArgs
+struct ArgsType
 {
     unsigned int eLODFadeMult;
     unsigned int uiLoadLevel;
     unsigned char bPrepareAfterLoad : 1;
 };
 
-void BSModelDB_Prepare(ModelHandle& arHandle, const ModelArgs& arArgs)
+void BSModelDB_Prepare(ModelHandle& arHandle, const ArgsType& arArgs)
 {
     if (!arArgs.bPrepareAfterLoad)
         return;

@@ -885,14 +885,14 @@ void BSGeometry::UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int 
 
 // @f4 0x141bb0ed0
 namespace ns_BSGeometry_UpdatePropertyControllers {
-struct Object;
+struct BSGeometry;
 class Type1_138;
 class Type2_130;
 
-struct Object
+struct BSGeometry
 {
 	char pad00[0x108];
-	unsigned __int64 u108;
+	unsigned __int64 m_uFlags;
 	char pad110[0x20];
 	Type2_130* p130;
 	Type1_138* p138;
@@ -998,9 +998,9 @@ public:
 	unsigned __int64 u18;
 };
 
-void BSGeometry_UpdatePropertyControllers(Object* apThis, unsigned __int64 auiArg1)
+void BSGeometry_UpdatePropertyControllers(BSGeometry* apThis, unsigned __int64 auiArg1)
 {
-	if (((unsigned char)(apThis->u108 >> 0x2e) & 1))
+	if (((unsigned char)(apThis->m_uFlags >> 0x2e) & 1))
 	{
 	Type1_138* p1382 = apThis->p138;
 	if (p1382)
@@ -1241,10 +1241,10 @@ struct GeometryProperty
     const void* renderData;
 };
 
-struct SceneStream
+struct NiStream
 {
     const void* dispatch;
-    uint32_t version;
+    uint32_t m_BSStreamHeader_uiVersion;
 };
 
 struct BSGeometry
@@ -1258,16 +1258,16 @@ struct BSGeometry
     GeometryProperty* properties[2];
     GeometryData* legacyData;
 
-    void PostLinkObject(SceneStream& stream);
+    void PostLinkObject(NiStream& stream);
 };
 
-void NiObjectNET_PostLinkObject(BSGeometry* geometry, SceneStream& stream);
+void NiObjectNET_PostLinkObject(BSGeometry* geometry, NiStream& stream);
 void BSGeometry_SetSkinInstance(BSGeometry* geometry, GeometryData* data);
 
-void BSGeometry::PostLinkObject(SceneStream& stream)
+void BSGeometry::PostLinkObject(NiStream& stream)
 {
     NiObjectNET_PostLinkObject(this, stream);
-    if (legacyData && stream.version < 0x70)
+    if (legacyData && stream.m_BSStreamHeader_uiVersion < 0x70)
         BSGeometry_SetSkinInstance(this, 0);
 
     const uint64_t hasPropertyRenderData = 1ULL << 46;
@@ -1282,16 +1282,16 @@ void BSGeometry::PostLinkObject(SceneStream& stream)
 
 // @f4 0x141bb1420
 namespace ns_BSGeometry_UpdateTransforms {
-struct Arg1;
-class Object;
+struct NiUpdateData;
+class BSGeometry;
 
-struct Arg1
+struct NiUpdateData
 {
 	char pad00[0x14];
-	unsigned int u14;
+	unsigned int RenderObjects;
 };
 
-class Object
+class BSGeometry
 {
 
 public:
@@ -1351,9 +1351,9 @@ public:
 
 void NiAVObject_UpdateTransforms();
 
-void BSGeometry_UpdateTransforms(Object* apThis, Arg1* apArg1)
+void BSGeometry_UpdateTransforms(BSGeometry* apThis, NiUpdateData* apArg1)
 {
-	++apArg1->u14;
+	++apArg1->RenderObjects;
 	NiAVObject_UpdateTransforms();
 	apThis->V51();
 }

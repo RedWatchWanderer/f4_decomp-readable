@@ -138,7 +138,7 @@ struct BoundsSource
     virtual void GetBounds(RectF* bounds) const;
 };
 
-struct ImageResourceHolder
+struct ShapeMeshProvider
 {
     void* vtable;
     int64_t refCount;
@@ -157,7 +157,7 @@ struct ImageShapeCharacterDef
     void* pHeap;
     uint32_t resourceId;
     uint32_t flags;
-    ImageResourceHolder* pImage;
+    ShapeMeshProvider* pImage;
     ShapeDataInterface* pShape;
 
     bool DefPointTestLocal(const PointF& pt, bool testShape, const DisplayObjectBase* pinst) const;

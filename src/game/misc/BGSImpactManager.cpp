@@ -61,12 +61,12 @@ bool BGSImpactManager_lambda_4b841932_operator_call(void* context, ManagedObject
 namespace ns_BGSImpactManager_SoundHandlePool_PlayInstance {
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 
-struct LocalNiPoint3
+struct NiPoint3
 {
     float x, y, z;
-    LocalNiPoint3() {}
-    LocalNiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    LocalNiPoint3 operator-(const LocalNiPoint3& other) const { return LocalNiPoint3(x - other.x, y - other.y, z - other.z); }
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
     float SqrLength() const { return x * x + y * y + z * z; }
 };
 
@@ -83,36 +83,36 @@ struct Slot
 
     bool BSSoundHandle_IsValid();                    // is the slot busy
     void BSSoundHandle_Stop();                    // stop the current source
-    void PlayOneShot(Source* source, const LocalNiPoint3* position, Extra* extra, bool immediate);
+    void PlayOneShot(Source* source, const NiPoint3* position, Extra* extra, bool immediate);
 };
 
 struct Listener
 {
-    const LocalNiPoint3* BSAudioManager_GetListenerPosition();   // listener position
+    const NiPoint3* BSAudioManager_GetListenerPosition();   // listener position
 };
 Listener* BSAudioManager_QInstance();
 
-bool ImpactSoundDistanceTest(Source* source, const LocalNiPoint3* position);
+bool ImpactSoundDistanceTest(Source* source, const NiPoint3* position);
 float BGSSoundDescriptorForm_GetMaxAudibleDistance(Source* source);  // falloff distance
 
 extern float real_3f800000;                  // minimum falloff distance
 
-struct SlotPool
+struct SoundHandlePool
 {
-    Slot* slots;                   // 0x00
+    Slot* Entries_pBuffer;                   // 0x00
     char pad08[8];
-    uint32_t count;                          // 0x10
+    uint32_t Entries_iSize;                          // 0x10
 
-    bool BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, const LocalNiPoint3* position, Extra* extra);
+    bool BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, const NiPoint3* position, Extra* extra);
 };
 
 // Assigns the source to a free slot, or steals the oldest slot whose source scores worse.
-bool SlotPool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, const LocalNiPoint3* position, Extra* extra)
+bool SoundHandlePool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, const NiPoint3* position, Extra* extra)
 {
     if (!source || !ImpactSoundDistanceTest(source, position))
         return false;
     Slot* best = 0;
-    LocalNiPoint3 listener = *BSAudioManager_QInstance()->BSAudioManager_GetListenerPosition();
+    NiPoint3 listener = *BSAudioManager_QInstance()->BSAudioManager_GetListenerPosition();
     float dy = listener.y - position->y;
     float dx = listener.x - position->x;
     float dz = listener.z - position->z;
@@ -121,15 +121,15 @@ bool SlotPool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, con
     if (!(falloff > real_3f800000))
         falloff = real_3f800000;
     score /= falloff * falloff;
-    for (uint32_t i = 0; i < count; ++i)
+    for (uint32_t i = 0; i < Entries_iSize; ++i)
     {
-        Slot* data = slots;
+        Slot* data = Entries_pBuffer;
         if (!data[i].BSSoundHandle_IsValid())
         {
-            best = &slots[i];
+            best = &Entries_pBuffer[i];
             break;
         }
-        Slot* slot = &slots[i];
+        Slot* slot = &Entries_pBuffer[i];
         if (!(score >= slot->score) && (!best || best->lastUsed > slot->lastUsed))
             best = slot;
     }
@@ -239,7 +239,7 @@ bool BGSImpactManager::PlayImpactDataSounds(ImpactSoundData& arSD, const ImpactS
 
 // @f4 0x140d1af70
 namespace ns_BGSImpactManager_ImpactDebugDataManager_Enable {
-struct Worker {
+struct ImpactDebugDataManager {
     char pad[0x18];
     BSSpinLock lock;
     uint64_t field_20;
@@ -249,9 +249,9 @@ struct Worker {
 extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
-void BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize(Worker* worker, uint32_t arg);
+void BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize(ImpactDebugDataManager* worker, uint32_t arg);
 
-void BGSImpactManager_ImpactDebugDataManager_Enable(Worker* worker, uint32_t arg)
+void BGSImpactManager_ImpactDebugDataManager_Enable(ImpactDebugDataManager* worker, uint32_t arg)
 {
     BSSpinLock* lock = &worker->lock;
     BSSpinLock_Lock(lock, 0);
@@ -316,7 +316,7 @@ namespace ns_BGSImpactManager_ImpactDebugDataManager_GetDebugLogLevel {
 extern "C" void BSSpinLock_Lock(BSSpinLock* aLock, uint32_t aUnused);
 
 // The locked value.  src: reasoned name
-struct LockedValue
+struct ImpactDebugDataManager
 {
     char pad0[0x18];
     BSSpinLock m_lock;  // +0x18
@@ -340,7 +340,7 @@ static __forceinline void Unlock(BSSpinLock* lock)
 }
 
 // Reads the value under the lock.  src: reasoned name
-int BGSImpactManager_ImpactDebugDataManager_GetDebugLogLevel(LockedValue* self)
+int BGSImpactManager_ImpactDebugDataManager_GetDebugLogLevel(ImpactDebugDataManager* self)
 {
     BSSpinLock_Lock(&self->m_lock, 0);
     int value = self->m_iField24;
@@ -496,13 +496,13 @@ namespace ns_BGSImpactManager_CollisionSoundPlayedRecently {
 // src: reasoned list search through a lazily allocated sentinel list
 extern unsigned int iCollisionSoundTimeDelta_uValue_str;
 
-struct CollisionSoundItem
+struct CollisionSoundHistoryItem
 {
     unsigned int hA;
     unsigned int hB;
     unsigned long long uiTime;
 
-    bool operator==(const CollisionSoundItem& o) const
+    bool operator==(const CollisionSoundHistoryItem& o) const
     {
         return (hA == o.hA && hB == o.hB) || (hA == o.hB && hB == o.hA);
     }
@@ -512,7 +512,7 @@ struct ListNode
 {
     ListNode* pNext;
     ListNode* pPrev;
-    CollisionSoundItem item;
+    CollisionSoundHistoryItem item;
 };
 
 struct ListIter
@@ -524,7 +524,7 @@ struct ListIter
     bool operator!=(const ListIter& o) const { return p != o.p; }
     bool operator==(const ListIter& o) const { return p == o.p; }
     ListIter& operator++() { p = p->pNext; return *this; }
-    CollisionSoundItem& operator*() const { return p->item; }
+    CollisionSoundHistoryItem& operator*() const { return p->item; }
 };
 
 struct ItemList
@@ -536,10 +536,10 @@ struct BGSImpactManager
 {
     char pad[0x20];
     ItemList list;
-    bool BGSImpactManager_CollisionSoundPlayedRecently(const CollisionSoundItem& arSearchItem, unsigned long long auiCurrentTime);
+    bool BGSImpactManager_CollisionSoundPlayedRecently(const CollisionSoundHistoryItem& arSearchItem, unsigned long long auiCurrentTime);
 };
 
-bool BGSImpactManager::BGSImpactManager_CollisionSoundPlayedRecently(const CollisionSoundItem& arSearchItem, unsigned long long auiCurrentTime)
+bool BGSImpactManager::BGSImpactManager_CollisionSoundPlayedRecently(const CollisionSoundHistoryItem& arSearchItem, unsigned long long auiCurrentTime)
 {
     ListIter it(list.pHead ? ListIter(list.pHead->pNext).p : 0);
     ListIter res(list.pHead);
@@ -621,48 +621,48 @@ struct WorldSpaceState;
 struct DataHandlerState;
 struct LandState;
 struct LandTextureState;
-struct WaterChainB;
-struct WaterChainC;
+struct TESWaterForm;
+struct BGSMaterialType;
 
-struct LocationState {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct WaterChainA {
+struct LOADED_REF_DATA {
     uint8_t unk00[0x10];
-    WaterChainB* unk10;
+    TESWaterForm* pCurrentWaterType;
 };
 
-struct WaterChainB {
+struct TESWaterForm {
     uint8_t unk00[0xa0];
-    WaterChainC* unkA0;
+    BGSMaterialType* pMaterialType;
 };
 
-struct WaterChainC {
+struct BGSMaterialType {
     uint8_t unk00[0x68];
-    uint32_t unk68;
+    uint32_t uiMaterialID;
 };
 
-struct Object {
+struct Actor {
     uint8_t unk00[0xb8];
-    CellState* unkB8;
+    CellState* pParentCell;
     uint8_t unkC0[0x30];
-    WaterChainA* unkF0;
+    LOADED_REF_DATA* pLoadedData;
 };
 
-struct WorldSpaceSourceState {
+struct TES {
     uint8_t unk00[0x58];
-    CellState* unk58;
+    CellState* pInteriorCell;
 };
 
-struct CharControllerState {
+struct bhkCharacterController {
     uint8_t unk00[0x41c];
-    uint32_t unk41c;
+    uint32_t eSupportMaterial;
 };
 
-struct CoordData {
+struct COORD_DATA {
     uint8_t unk00[0x18];
     uint8_t unk18;
     uint8_t unk19[0x23];
@@ -675,34 +675,34 @@ struct FixedStringState {
     uint64_t unk00;
 };
 
-extern WorldSpaceSourceState* tes_2;
+extern TES* tes_2;
 extern DataHandlerState* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern uint32_t uicrc_BGSImpactManager;
 extern FixedStringState DefaultWaterName;
 
-WorldSpaceState* TES_GetWorldSpace(WorldSpaceSourceState* source);
+WorldSpaceState* TES_GetWorldSpace(TES* source);
 CellState* TESDataHandler_GetCellFromWorldCoord(DataHandlerState* handler, float x, float y, WorldSpaceState* world, bool useCached);
-float Actor_IsPointDeepUnderWater(Object* actor, LocationState* location, CellState* cell, void* handle);
+float Actor_IsPointDeepUnderWater(Actor* actor, NiPoint3* location, CellState* cell, void* handle);
 const char* BSFixedString_QString(FixedStringState* string);
 uint32_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t& crc, const char* __restrict text, uint32_t mode, uint32_t initial);
-CharControllerState* Actor_GetCharController(Object* actor);
+bhkCharacterController* Actor_GetCharController(Actor* actor);
 LandState* TESObjectCELL_GetLand(CellState* cell);
-bool TESObjectLAND_GetCoordData(LandState* land, CoordData* data, LocationState* location, uint32_t flags);
+bool TESObjectLAND_GetCoordData(LandState* land, COORD_DATA* data, NiPoint3* location, uint32_t flags);
 LandTextureState* TESObjectLAND_GetMainTexture_uchar(LandState* land, uint8_t surface, uint16_t texture);
 uint32_t TESLandTexture_GetHavokMaterialType(LandTextureState* texture);
-bool TESObjectCELL_GetLandHeight(CellState* cell, LocationState* location, float& height);
+bool TESObjectCELL_GetLandHeight(CellState* cell, NiPoint3* location, float& height);
 
-static inline uint32_t GetWaterMaterial(Object* actor)
+static inline uint32_t GetWaterMaterial(Actor* actor)
 {
-    WaterChainA* chainA = actor->unkF0;
+    LOADED_REF_DATA* chainA = actor->pLoadedData;
     if (chainA)
     {
-        WaterChainB* chainB = chainA->unk10;
+        TESWaterForm* chainB = chainA->pCurrentWaterType;
         if (chainB)
         {
-            WaterChainC* chainC = chainB->unkA0;
+            BGSMaterialType* chainC = chainB->pMaterialType;
             if (chainC)
-                return chainC->unk68;
+                return chainC->uiMaterialID;
         }
     }
     if (uicrc_BGSImpactManager == 0)
@@ -713,10 +713,10 @@ static inline uint32_t GetWaterMaterial(Object* actor)
     return uicrc_BGSImpactManager;
 }
 
-void GetFootstepLocationDetails(Object* actor, uint32_t* material, LocationState* location)
+void GetFootstepLocationDetails(Actor* actor, uint32_t* material, NiPoint3* location)
 {
-    WorldSpaceSourceState* source = tes_2;
-    CellState* cell = source->unk58;
+    TES* source = tes_2;
+    CellState* cell = source->pInteriorCell;
     bool haveCell = cell != 0;
 
     if (!haveCell)
@@ -730,7 +730,7 @@ void GetFootstepLocationDetails(Object* actor, uint32_t* material, LocationState
     if (!cell)
         return;
 
-    float depth = Actor_IsPointDeepUnderWater(actor, location, actor->unkB8, 0);
+    float depth = Actor_IsPointDeepUnderWater(actor, location, actor->pParentCell, 0);
     uint32_t value;
     if (depth > 0.0f)
     {
@@ -738,10 +738,10 @@ void GetFootstepLocationDetails(Object* actor, uint32_t* material, LocationState
     }
     else
     {
-        CharControllerState* controller = Actor_GetCharController(actor);
+        bhkCharacterController* controller = Actor_GetCharController(actor);
         if (!controller)
             goto afterMaterial;
-        value = controller->unk41c;
+        value = controller->eSupportMaterial;
     }
     *material = value;
 
@@ -755,7 +755,7 @@ afterMaterial:
     if (!land)
         return;
 
-    CoordData coord;
+    COORD_DATA coord;
     TESObjectLAND_GetCoordData(land, &coord, location, 1u);
     LandTextureState* texture = TESObjectLAND_GetMainTexture_uchar(land, coord.unk18, coord.unk3c);
     if (texture)
@@ -1147,7 +1147,7 @@ struct Element
     uint8_t unknown000[0x20];
 };
 
-class Visitor
+class IBGSImpactHarvester
 {
 public:
     virtual void unknown000();
@@ -1157,14 +1157,14 @@ public:
 class ElementArray
 {
 public:
-    uint32_t BSTArray_ForEach_BGSImpactManagerDebugDatum(Visitor* visitor) const;
+    uint32_t BSTArray_ForEach_BGSImpactManagerDebugDatum(IBGSImpactHarvester* visitor) const;
 
     Element* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_BGSImpactManagerDebugDatum(Visitor* visitor) const
+uint32_t ElementArray::BSTArray_ForEach_BGSImpactManagerDebugDatum(IBGSImpactHarvester* visitor) const
 {
     uint32_t result = 1;
     Element* begin = count == 0 ? 0 : data;
@@ -1195,15 +1195,15 @@ struct Unknown_Functor {
 class Unknown_Item;
 
 // An armor addon form; the collected pointer sits at 0x208.  src: PC_PDB_2019 (TESObjectARMA)
-class Unknown_Addon {
+class TESObjectARMA {
 public:
-    virtual ~Unknown_Addon();
+    virtual ~TESObjectARMA();
 
-    uint64_t unk008;
+    uint64_t SourceFiles;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t pFormRace;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -1260,10 +1260,10 @@ public:
     uint64_t unk1d8;
     uint64_t unk1e0;
     uint64_t unk1e8;
-    uint64_t unk1f0;
+    uint64_t AdditionalRaces_pBuffer;
     uint64_t unk1f8;
     uint64_t unk200;
-    Unknown_Item* item;
+    Unknown_Item* pFootstepSet;
 };
 
 
@@ -1277,7 +1277,7 @@ class ModelReferenceEffect;
 struct BIPOBJECT {
     BGSObjectInstance Parent;
     BGSObjectInstanceExtra* pModExtra;
-    Unknown_Addon* pArmorAddon;
+    TESObjectARMA* pArmorAddon;
     TESModel* pPart;
     BGSTextureSet* pSkinTexture;
     NiAVObject* spPartClone;
@@ -1329,7 +1329,7 @@ void BipedAnim::ForEachBipedObject(const Unknown_Lambda& visitor) const
     for (uint32_t i = 0; i < 44; ++i) {
         const BIPOBJECT& bipObject = object[i];
         if (bipObject.pArmorAddon) {
-            Unknown_Item* item = bipObject.pArmorAddon->item;
+            Unknown_Item* item = bipObject.pArmorAddon->pFootstepSet;
             if (item) {
                 Unknown_Array* items = visitor.items;
                 if (items->GetItemIndex(item) == (uint32_t)-1) {
@@ -1598,11 +1598,11 @@ void BGSImpactManager_SoundHandlePool_HandleEntryArray::BSTArray_dtor_BGSImpactM
 
 // @f4 0x140d1c830
 namespace ns_BGSImpactManager_SoundHandlePool_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct SoundHandlePool : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(SoundHandlePool* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void BGSImpactManager_SoundHandlePool_dtor(Arr* self)
+void BGSImpactManager_SoundHandlePool_dtor(SoundHandlePool* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -2148,40 +2148,40 @@ int BGSImpactData_GetImpactOrientation(const UnknownRecord* record)
 
 // @f4 0x140d1cfb0
 namespace ns_BGSImpactData_GetSound1 {
-struct UnkObject {
+struct BGSImpactData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
+    uint64_t pDecalTextureSet;
+    uint64_t pDecalTextureSet2;
+    void* pSound1;
 };
 
-void* BGSImpactData_GetSound1(UnkObject* self) {
-    return self->unk78;
+void* BGSImpactData_GetSound1(BGSImpactData* self) {
+    return self->pSound1;
 }
 }   // namespace ns_BGSImpactData_GetSound1
 
 // @f4 0x140d1cfc0
 namespace ns_BGSImpactData_GetSound2 {
-struct Object {
+struct BGSImpactData {
     uint8_t pad0[0x80];
-    void* field;
+    void* pSound2;
 };
 
-void* BGSImpactData_GetSound2(Object* obj)
+void* BGSImpactData_GetSound2(BGSImpactData* obj)
 {
-    return obj->field;
+    return obj->pSound2;
 }
 }   // namespace ns_BGSImpactData_GetSound2
 
@@ -2214,26 +2214,26 @@ struct Object
 };
 
 
-struct Manager
+struct BSAudioManager
 {
     char unknown[1];
 };
 
-struct Context
+struct BSSoundHandle
 {
     char unknown[1];
 };
 
 bool ImpactSoundDistanceTest(Object* object, Subject* subject);
-Manager* BSAudioManager_QInstance();
-float BSAudioManager_GetListenerDistance(Manager* manager, Subject* subject);
-void BSAudioManager_GetSoundHandle(Manager* manager, Context* context, void* member, float value, int flags, void* extra);
-void BSSoundHandle_SetObjectToFollow(Context* context, void* other);
-void BSSoundHandle_SetPosition(Context* context, Subject* subject);
-void BSSoundHandle_SetPriority(Context* context, uint8_t value);
-bool BSSoundHandle_Play(Context* context);
+BSAudioManager* BSAudioManager_QInstance();
+float BSAudioManager_GetListenerDistance(BSAudioManager* manager, Subject* subject);
+void BSAudioManager_GetSoundHandle(BSAudioManager* manager, BSSoundHandle* context, void* member, float value, int flags, void* extra);
+void BSSoundHandle_SetObjectToFollow(BSSoundHandle* context, void* other);
+void BSSoundHandle_SetPosition(BSSoundHandle* context, Subject* subject);
+void BSSoundHandle_SetPriority(BSSoundHandle* context, uint8_t value);
+bool BSSoundHandle_Play(BSSoundHandle* context);
 
-bool PlayOneShot(Context* context, Object* object, Subject* subject, void* other, bool restore)
+bool PlayOneShot(BSSoundHandle* context, Object* object, Subject* subject, void* other, bool restore)
 {
     if (object && ImpactSoundDistanceTest(object, subject))
     {

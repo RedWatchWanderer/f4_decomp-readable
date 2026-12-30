@@ -435,17 +435,17 @@ void BSEffectShaderPropertyColorController_InitSDM()
 namespace ns_BSEffectShaderPropertyColorController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; const TypeInfo* base; };
 extern TypeInfo BSEffectShaderProperty_ms_RTTI;
-struct Object
+struct NiObjectNET
 {
     virtual void slot0();
     virtual void slot1();
     virtual TypeInfo* GetType();
 };
-struct Controller
+struct BSEffectShaderPropertyColorController
 {
-    bool BSEffectShaderPropertyColorController_InterpTargetIsCorrectType(Object* target) const;
+    bool BSEffectShaderPropertyColorController_InterpTargetIsCorrectType(NiObjectNET* target) const;
 };
-bool Controller::BSEffectShaderPropertyColorController_InterpTargetIsCorrectType(Object* target) const
+bool BSEffectShaderPropertyColorController::BSEffectShaderPropertyColorController_InterpTargetIsCorrectType(NiObjectNET* target) const
 {
     if (target)
     {
@@ -466,10 +466,10 @@ bool Controller::BSEffectShaderPropertyColorController_InterpTargetIsCorrectType
 
 // @f4 0x1428c65d0
 namespace ns_BSEffectShaderPropertyColorController_GetTargetPoint3Value {
-struct ShaderColor {
-    float red;
-    float green;
-    float blue;
+struct NiPoint3 {
+    float x;
+    float y;
+    float z;
 };
 
 extern const uint32_t BSEffectShaderPropertyColorController_uiOffsetTableA[];
@@ -480,16 +480,16 @@ struct BSEffectShaderPropertyColorController {
     char unknown1[0x10];
     uint32_t colorIndex;
 
-    void GetTargetPoint3Value(ShaderColor& color) const;
+    void GetTargetPoint3Value(NiPoint3& color) const;
 };
 
-void BSEffectShaderPropertyColorController::GetTargetPoint3Value(ShaderColor& color) const
+void BSEffectShaderPropertyColorController::GetTargetPoint3Value(NiPoint3& color) const
 {
     const uint32_t offset = BSEffectShaderPropertyColorController_uiOffsetTableA[colorIndex];
-    const ShaderColor& source = *reinterpret_cast<const ShaderColor*>(property + offset);
-    color.red = source.red;
-    color.green = source.green;
-    color.blue = source.blue;
+    const NiPoint3& source = *reinterpret_cast<const NiPoint3*>(property + offset);
+    color.x = source.x;
+    color.y = source.y;
+    color.z = source.z;
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_GetTargetPoint3Value
 
@@ -506,22 +506,22 @@ void CreateNS_BSEffectShaderPropertyColorController_Create(void)
 
 // @f4 0x1428c6610
 namespace ns_BSEffectShaderPropertyColorController_dtor {
-struct RefCounted
+struct NiInterpolator
 {
-	virtual ~RefCounted() {}
+	virtual ~NiInterpolator() {}
 	virtual void DeleteThis() {}
-	long refCount;
+	long m_uiRefCount;
 
 	void DecRef()
 	{
-		if ( _InterlockedDecrement( &refCount ) == 0 )
+		if ( _InterlockedDecrement( &m_uiRefCount ) == 0 )
 		{
 			DeleteThis();
 		}
 	}
 };
 
-struct Container
+struct BSEffectShaderPropertyColorController
 {
 	uint64_t unk_field_1;
 	uint64_t unk_field_2;
@@ -530,16 +530,16 @@ struct Container
 	uint64_t unk_field_5;
 	uint64_t unk_field_6;
 	uint64_t unk_field_7;
-	uint64_t unk_field_8;
-	uint64_t unk_field_9;
-	RefCounted* refCountedPtr;
+	uint64_t m_pkTarget;
+	uint64_t m_spNext;
+	NiInterpolator* m_spInterpolator;
 };
 
 extern "C" void NiTimeController_dtor(void* param);
 
-void BSEffectShaderPropertyColorController_dtor(Container* container)
+void BSEffectShaderPropertyColorController_dtor(BSEffectShaderPropertyColorController* container)
 {
-	RefCounted* ptr = container->refCountedPtr;
+	NiInterpolator* ptr = container->m_spInterpolator;
 	if ( ptr )
 	{
 		ptr->DecRef();
@@ -580,15 +580,15 @@ void* BSEffectShaderPropertyColorController_scalar_deleting_dtor(void** self, ui
 // @f4 0x1428c66b0
 namespace ns_BSEffectShaderPropertyColorController_GetCtlrID {
 extern void* BSEffectShaderPropertyColorController_GetCtlrID_pID2Str[];
-struct Object {
+struct BSEffectShaderPropertyColorController {
     char pad00[0x50];
-    uint32_t kind;  // 50
+    uint32_t uiType;  // 50
 };
 
 // Looks up the object's kind (+0x50) in the table at 0x1438cb2c0.
-void* BSEffectShaderPropertyColorController_GetCtlrID(Object* object)
+void* BSEffectShaderPropertyColorController_GetCtlrID(BSEffectShaderPropertyColorController* object)
 {
-    return BSEffectShaderPropertyColorController_GetCtlrID_pID2Str[object->kind];
+    return BSEffectShaderPropertyColorController_GetCtlrID_pID2Str[object->uiType];
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_GetCtlrID
 
@@ -606,23 +606,23 @@ const NiRTTI* BSEffectShaderPropertyColorController_GetRTTI(const BSEffectShader
 // @f4 0x1428c66d0
 namespace ns_BSEffectShaderPropertyColorController_QTarget {
 extern uint32_t BSEffectShaderPropertyColorController_uiOffsetTableA[];
-struct Object {
+struct BSEffectShaderPropertyColorController {
     char pad00[0x38];
-    char* base;     // 38
+    char* m_pkTarget;     // 38
     char pad40[0x10];
-    uint32_t kind;  // 50
+    uint32_t uiType;  // 50
 };
 
 // base (+0x38) plus the offset the table at 0x1467332d8 gives for the kind (+0x50).
-char* BSEffectShaderPropertyColorController_QTarget(Object* object)
+char* BSEffectShaderPropertyColorController_QTarget(BSEffectShaderPropertyColorController* object)
 {
-    return object->base + BSEffectShaderPropertyColorController_uiOffsetTableA[object->kind];
+    return object->m_pkTarget + BSEffectShaderPropertyColorController_uiOffsetTableA[object->uiType];
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_QTarget
 
 // @f4 0x1428c66f0
 namespace ns_BSEffectShaderPropertyColorController_QType {
-struct UnkObject {
+struct BSEffectShaderPropertyColorController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -630,20 +630,20 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext;
+    uint64_t m_spInterpolator;
+    int uiType;
 };
 
-int BSEffectShaderPropertyColorController_QType(UnkObject* self) {
-    return self->unk50;
+int BSEffectShaderPropertyColorController_QType(BSEffectShaderPropertyColorController* self) {
+    return self->uiType;
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_QType
 
 // @f4 0x1428c6700
 namespace ns_BSEffectShaderPropertyColorController_SetType {
-struct UnkObject {
+struct BSEffectShaderPropertyColorController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -651,14 +651,14 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext;
+    uint64_t m_spInterpolator;
+    int uiType;
 };
 
-void BSEffectShaderPropertyColorController_SetType(UnkObject* self, int value) {
-    self->unk50 = value;
+void BSEffectShaderPropertyColorController_SetType(BSEffectShaderPropertyColorController* self, int value) {
+    self->uiType = value;
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_SetType
 

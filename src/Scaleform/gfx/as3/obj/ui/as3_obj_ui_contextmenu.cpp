@@ -343,14 +343,14 @@ struct RefObject
     uint32_t refCount;  // 20
 };
 
-struct Holder
+struct Value
 {
     uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
+    uint64_t Bonus;
+    char* value_VNumber;
 };
 
-struct Context
+struct VM
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -392,18 +392,18 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenuBuiltInItems(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenuBuiltInItems(void* unused, VM* ctx, Value* holder, void* target)
 {
     struct Locals
     {
-        Context* ctx;
+        VM* ctx;
         void* target;
         RefObject* obj;
     } l;
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_ContextMenuBuiltInItems(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_ContextMenuBuiltInItems_at_8, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_ContextMenuBuiltInItems(holder->value_VNumber + Scaleform_GFx_AS3_ThunkFunc0_Method_ContextMenuBuiltInItems_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -420,23 +420,23 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenuBuiltInItems(void* unused, Con
 
 // @f4 0x1424024f0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_ui_Keyboard {
-struct NativeTarget : NativeBaseA, NativeBaseB
+struct ASStringNode : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Keyboard)(bool& result);
+extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Keyboard)(bool& result);
 
-struct CallArgs
+struct Value
 {
     uint64_t unknown00;
-    uint64_t unknown08;
-    NativeTarget* target;  // 0x10
+    uint64_t Bonus;
+    ASStringNode* value_VNumber;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_0(void* self, CallState* state, CallArgs* args, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_0(void* self, CallState* state, Value* args, ResultSlot* out)
 {
     CallContext context = { state, out, false };
-    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Keyboard)(context.result);
+    (args->value_VNumber->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Keyboard)(context.result);
     if (!context.state->failed)
     {
         ResultSlot* slot = context.out;
@@ -449,23 +449,23 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_0(void* self, CallState* s
 
 // @f4 0x142402610
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_1 {
-struct NativeTarget : NativeBaseA, NativeBaseB
+struct ASStringNode : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_1)(bool& result);
+extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_1)(bool& result);
 
-struct CallArgs
+struct Value
 {
     uint64_t unknown00;
-    uint64_t unknown08;
-    NativeTarget* target;  // 0x10
+    uint64_t Bonus;
+    ASStringNode* value_VNumber;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_1(void* self, CallState* state, CallArgs* args, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_1(void* self, CallState* state, Value* args, ResultSlot* out)
 {
     CallContext context = { state, out, false };
-    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_1)(context.result);
+    (args->value_VNumber->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_1)(context.result);
     if (!context.state->failed)
     {
         ResultSlot* slot = context.out;
@@ -487,14 +487,14 @@ struct RefObject
     uint32_t refCount;  // 20
 };
 
-struct Holder
+struct Value
 {
     uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
+    uint64_t Bonus;
+    char* value_VNumber;
 };
 
-struct Context
+struct VM
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -536,18 +536,18 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenu_Array(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenu_Array(void* unused, VM* ctx, Value* holder, void* target)
 {
     struct Locals
     {
-        Context* ctx;
+        VM* ctx;
         void* target;
         RefObject* obj;
     } l;
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_Array(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_Array_at_8, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_Array(holder->value_VNumber + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_Array_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -564,23 +564,23 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenu_Array(void* unused, Context* 
 
 // @f4 0x142402730
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_2 {
-struct NativeTarget : NativeBaseA, NativeBaseB
+struct ASStringNode : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_2)(bool& result);
+extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_2)(bool& result);
 
-struct CallArgs
+struct Value
 {
     uint64_t unknown00;
-    uint64_t unknown08;
-    NativeTarget* target;  // 0x10
+    uint64_t Bonus;
+    ASStringNode* value_VNumber;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_2(void* self, CallState* state, CallArgs* args, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Keyboard_2(void* self, CallState* state, Value* args, ResultSlot* out)
 {
     CallContext context = { state, out, false };
-    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_2)(context.result);
+    (args->value_VNumber->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Keyboard_2)(context.result);
     if (!context.state->failed)
     {
         ResultSlot* slot = context.out;
@@ -599,46 +599,46 @@ extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_1_at_8;
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 
-struct RefObject {
+struct ASStringNode {
     uint8_t pad0[0x18];
-    int32_t refCount;
+    int32_t RefCount;
 
     void Release() {
-        if (--refCount == 0)
+        if (--RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(this);
     }
 };
 
-struct Attachment {
+struct ASStringManager {
     uint8_t pad0[0x40];
-    RefObject object;
+    ASStringNode object;
 };
 
-struct Node {
+struct StringManager {
     uint8_t pad0[0x208];
-    Attachment* attachment;
+    ASStringManager* attachment;
 };
 
-struct SceneObject {
+struct VM {
     uint8_t pad0[0x10];
-    Node* node;
+    StringManager* node;
     uint8_t pad1[0x90];
     bool visible;
 };
 
 struct Frame {
-    SceneObject* object;
+    VM* object;
     void* target;
-    RefObject* ref;
+    ASStringNode* ref;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_1(void* owner, SceneObject* object, AnimationContext* context, void* target) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_1(void* owner, VM* object, AnimationContext* context, void* target) {
     char* anchor = context->anchor;
     Frame frame;
     frame.object = object;
     frame.target = target;
     frame.ref = &frame.object->node->attachment->object;
-    ++frame.ref->refCount;
+    ++frame.ref->RefCount;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_1(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_1_at_8, &frame.ref);
     if (!frame.object->visible)
         Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(frame.target, &frame.ref);
@@ -985,46 +985,46 @@ extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Multitouch_at_8
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 
-struct RefObject {
+struct ASStringNode {
     uint8_t pad0[0x18];
-    int32_t refCount;
+    int32_t RefCount;
 
     void Release() {
-        if (--refCount == 0)
+        if (--RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(this);
     }
 };
 
-struct Attachment {
+struct ASStringManager {
     uint8_t pad0[0x40];
-    RefObject object;
+    ASStringNode object;
 };
 
-struct Node {
+struct StringManager {
     uint8_t pad0[0x208];
-    Attachment* attachment;
+    ASStringManager* attachment;
 };
 
-struct SceneObject {
+struct VM {
     uint8_t pad0[0x10];
-    Node* node;
+    StringManager* node;
     uint8_t pad1[0x90];
     bool visible;
 };
 
 struct Frame {
-    SceneObject* object;
+    VM* object;
     void* target;
-    RefObject* ref;
+    ASStringNode* ref;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_ASString(void* owner, SceneObject* object, AnimationContext* context, void* target) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_ASString(void* owner, VM* object, AnimationContext* context, void* target) {
     char* anchor = context->anchor;
     Frame frame;
     frame.object = object;
     frame.target = target;
     frame.ref = &frame.object->node->attachment->object;
-    ++frame.ref->refCount;
+    ++frame.ref->RefCount;
     Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Multitouch(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_ui_Multitouch_at_8, &frame.ref);
     if (!frame.object->visible)
         Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(frame.target, &frame.ref);
@@ -1037,7 +1037,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_long {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_long_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_long)(long long, unsigned int*);
 
-struct Context {
+struct VM {
     unsigned char field_00[0xa8];
     unsigned char disabled;
 };
@@ -1048,27 +1048,27 @@ struct Source {
     long long offset;
 };
 
-struct Value16 {
-    unsigned int code;
+struct VU {
+    unsigned int VS__1_VInt;
     unsigned int field_04;
     long long field_08;
 };
 
-struct Record {
-    unsigned int flags;
+struct Value {
+    unsigned int Flags;
     unsigned int field_04;
     long long field_08;
-    Value16 value;
+    VU value;
 };
 
 struct Lookup {
-    Context* context;
-    Record* record;
+    VM* context;
+    Value* record;
     unsigned int code;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_2(void* unused, Context* context, Source* source, Record* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_2(void* unused, VM* context, Source* source, Value* record)
 {
     Lookup lookup;
     lookup.context = context;
@@ -1076,12 +1076,12 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_2(void* unused, Context*
     lookup.code = 0;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_long(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_long_at_8) + source->offset, &lookup.code);
     if (lookup.context->disabled == 0) {
-        Record* target = lookup.record;
+        Value* target = lookup.record;
         unsigned int code = lookup.code;
-        unsigned int flags = target->flags;
-        target->flags = (flags & 0xffffffe2) | 2;
-        Value16 result;
-        result.code = code;
+        unsigned int flags = target->Flags;
+        target->Flags = (flags & 0xffffffe2) | 2;
+        VU result;
+        result.VS__1_VInt = code;
         target->value = result;
     }
 }
@@ -1130,7 +1130,7 @@ struct ScriptReference
     }
 };
 
-struct LoadState
+struct VM
 {
     std::aligned_storage<0xa8, 8>::type state;
     bool cancelled;
@@ -1138,16 +1138,16 @@ struct LoadState
 
 struct ResultReceiver;
 
-struct ScriptSource
+struct Value
 {
     const void* dispatch;
-    uint64_t flags;
-    char* object;
+    uint64_t Bonus;
+    char* value_VNumber;
 };
 
 struct ScriptCallbackState
 {
-    LoadState* load;
+    VM* load;
     ResultReceiver* receiver;
     ScriptReference result;
 };
@@ -1157,10 +1157,10 @@ extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Multitouch_Vector_String_at_8
 
 void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(ResultReceiver* receiver, ScriptObject* object);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_String(void* unusedContext, LoadState* load, const ScriptSource* source, ResultReceiver* receiver)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_String(void* unusedContext, VM* load, const Value* source, ResultReceiver* receiver)
 {
     ScriptCallbackState callback = { load, receiver, { 0 } };
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Multitouch_Vector_String(source->object + Scaleform_GFx_AS3_ThunkFunc0_Method_Multitouch_Vector_String_at_8, &callback.result);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Multitouch_Vector_String(source->value_VNumber + Scaleform_GFx_AS3_ThunkFunc0_Method_Multitouch_Vector_String_at_8, &callback.result);
     if (!callback.load->cancelled)
     {
         ResultReceiver* destination = callback.receiver;
@@ -1174,23 +1174,23 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_String(void* unusedContext, LoadSt
 
 // @f4 0x142402fa0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_4 {
-struct NativeTarget : NativeBaseA, NativeBaseB
+struct ASStringNode : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_4)(bool& result);
+extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_4)(bool& result);
 
-struct CallArgs
+struct Value
 {
     uint64_t unknown00;
-    uint64_t unknown08;
-    NativeTarget* target;  // 0x10
+    uint64_t Bonus;
+    ASStringNode* value_VNumber;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_4(void* self, CallState* state, CallArgs* args, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_4(void* self, CallState* state, Value* args, ResultSlot* out)
 {
     CallContext context = { state, out, false };
-    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_4)(context.result);
+    (args->value_VNumber->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_4)(context.result);
     if (!context.state->failed)
     {
         ResultSlot* slot = context.out;
@@ -1203,23 +1203,23 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_4(void* self, CallState* state
 
 // @f4 0x142403010
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_5 {
-struct NativeTarget : NativeBaseA, NativeBaseB
+struct ASStringNode : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_5)(bool& result);
+extern void (ASStringNode::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_5)(bool& result);
 
-struct CallArgs
+struct Value
 {
     uint64_t unknown00;
-    uint64_t unknown08;
-    NativeTarget* target;  // 0x10
+    uint64_t Bonus;
+    ASStringNode* value_VNumber;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_5(void* self, CallState* state, CallArgs* args, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Multitouch_5(void* self, CallState* state, Value* args, ResultSlot* out)
 {
     CallContext context = { state, out, false };
-    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_5)(context.result);
+    (args->value_VNumber->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Multitouch_5)(context.result);
     if (!context.state->failed)
     {
         ResultSlot* slot = context.out;
@@ -1755,11 +1755,11 @@ void Scaleform_GFx_AS3_Value_Pick_ContextMenuClipboardItems(void* a_first, void*
 // @f4 0x142403630
 namespace ns_Scaleform_GFx_AS3_ReadArg_fl_ui {
 // Scaleform AS3 value (src: Scaleform GFx 4 SDK layout): kind in the low 5 flag bits, weak-reference bit 9.
-class AS3Value
+class Value
 {
 public:
-    AS3Value() throw() : flags(0), bonus(0) {}
-    ~AS3Value() throw()
+    Value() throw() : flags(0), bonus(0) {}
+    ~Value() throw()
     {
         if (IsRefCounted())
             Release();
@@ -1787,22 +1787,22 @@ public:
 
     uint32_t flags;     // 0x00
     void* bonus;        // 0x08
-    void* object;       // 0x10
-    void* extra;        // 0x18
+    void* value_VNumber;       // 0x10
+    void* value_VS__2;        // 0x18
 };
 
 extern char Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI;   // target type info for the conversion
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(void* vm, void* type, AS3Value* result, const AS3Value* source) throw();
+void Scaleform_GFx_AS3_Impl_CoerceInternal(void* vm, void* type, Value* result, const Value* source) throw();
 
 // Converts argument index (if present) to the target type and stores the object pointer.
-void Scaleform_GFx_AS3_ReadArg_fl_ui(void* vm, uint32_t index, void** result, uint32_t argc, const AS3Value* argv)
+void Scaleform_GFx_AS3_ReadArg_fl_ui(void* vm, uint32_t index, void** result, uint32_t argc, const Value* argv)
 {
     if (argc > index)
     {
-        AS3Value value;
+        Value value;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI, &value, &argv[index]);
-        *result = value.object;
+        *result = value.value_VNumber;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ReadArg_fl_ui
@@ -1838,7 +1838,7 @@ struct ScaleformValue
 class ScaleformMemberName;
 extern ScaleformMemberName Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI;
 
-struct ScaleformObject
+struct VM
 {
     void* unk00;
     void Scaleform_GFx_AS3_Impl_CoerceInternal(ScaleformMemberName* name, ScaleformValue* value);
@@ -1847,11 +1847,11 @@ struct ScaleformObject
 struct ValueReader
 {
     void* unk00;
-    ValueReader* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_ui(ScaleformObject* object, void** result);
+    ValueReader* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_ui(VM* object, void** result);
 };
 
 // Reads one member of the object, hands back its payload and releases the value.
-ValueReader* ValueReader::Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_ui(ScaleformObject* object, void** result)
+ValueReader* ValueReader::Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_ui(VM* object, void** result)
 {
     ScaleformValue value;
     object->Scaleform_GFx_AS3_Impl_CoerceInternal(&Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI, &value);
@@ -1865,34 +1865,34 @@ ValueReader* ValueReader::Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_ui(ScaleformObje
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_ui {
 // Forwards a tagged handle to a setter, then releases the by-value handle.
 
-struct HandleEntry
+struct ContextMenuBuiltInItems
 {
     void* vtable;
-    void* owner;
-    void* data;
+    void* _pRCC;
+    void* pNext;
     unsigned long long flags;
-    unsigned int refCount;
+    unsigned int RefCount;
 };
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, HandleEntry* entry) throw();
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleEntry* entry);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, ContextMenuBuiltInItems* entry) throw();
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ContextMenuBuiltInItems* entry);
 
 struct TaggedHandle
 {
-    HandleEntry* entry;
+    ContextMenuBuiltInItems* entry;
 
     TaggedHandle(const TaggedHandle& other) : entry(other.entry) {}
 
     ~TaggedHandle()
     {
-        HandleEntry* current = entry;
+        ContextMenuBuiltInItems* current = entry;
         if (current) {
             if ((unsigned long long)current & 1) {
-                entry = (HandleEntry*)((char*)current - 1);
+                entry = (ContextMenuBuiltInItems*)((char*)current - 1);
             } else {
-                unsigned int count = current->refCount;
+                unsigned int count = current->RefCount;
                 if (count & 0x3FFFFF) {
-                    current->refCount = count - 1;
+                    current->RefCount = count - 1;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(current);
                 }
             }
@@ -2070,7 +2070,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ui
 
 // @f4 0x1424039b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInItems_ctor {
-struct Object
+struct ContextMenuBuiltInItems
 {
 	void** pVtable;
 	char pad08[0x38];
@@ -2078,9 +2078,9 @@ struct Object
 	unsigned int u44;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInItems_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(ContextMenuBuiltInItems* apThis);
 
-Object* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInItems_ctor(Object* apThis)
+ContextMenuBuiltInItems* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInItems_ctor(ContextMenuBuiltInItems* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInItems_vftable;
@@ -2136,22 +2136,22 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ui
 
 // @f4 0x142403a40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_ctor {
-struct Object
+struct ContextMenuClipboardItems
 {
 	void** pVtable;
 	char pad08[0x38];
 	unsigned int u40;
-	unsigned char u44;
+	unsigned char selectAll;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(ContextMenuClipboardItems* apThis);
 
-Object* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_ctor(Object* apThis)
+ContextMenuClipboardItems* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_ctor(ContextMenuClipboardItems* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_vftable;
 	apThis->u40 = 0;
-	apThis->u44 = 1;
+	apThis->selectAll = 1;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_ctor
@@ -2195,23 +2195,23 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Ke
 
 // @f4 0x142403ad0
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_ctor {
-struct Object
+struct KeyLocation
 {
 	void** pVtable;
 	char pad08[0x48];
-	unsigned int u50;
-	unsigned int u54;
+	unsigned int LEFT;
+	unsigned int NUM_PAD;
 	unsigned __int64 u58;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(Object* apThis);
+void Scaleform_GFx_AS3_Class_ctor(KeyLocation* apThis);
 
-Object* Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_ctor(Object* apThis)
+KeyLocation* Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_ctor(KeyLocation* apThis)
 {
 	Scaleform_GFx_AS3_Class_ctor(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_vftable;
-	apThis->u50 = 1;
-	apThis->u54 = 3;
+	apThis->LEFT = 1;
+	apThis->NUM_PAD = 3;
 	apThis->u58 = 2;
 	return apThis;
 }
@@ -2241,24 +2241,24 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Ke
 
 // @f4 0x142403b40
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor {
-struct KeyboardClass;
+struct Keyboard;
 struct ClassTraits;
-extern void Scaleform_GFx_AS3_Class_ctor(KeyboardClass*, ClassTraits*);
+extern void Scaleform_GFx_AS3_Class_ctor(Keyboard*, ClassTraits*);
 extern const void* const Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_vftable[];
 
-struct KeyboardClass {
+struct Keyboard {
     const void* dispatch;
-    void* runtime;
+    void* _pRCC;
     void* collectorLinks[2];
-    unsigned referenceFlags;
-    ClassTraits* traits;
-    void* propertyStorage;
-    void* scope;
-    void* parentClass;
-    void* prototype;
+    unsigned RefCount;
+    ClassTraits* pTraits;
+    void* DynAttrs;
+    void* pUserDataHolder;
+    void* ParentClass;
+    void* pPrototype;
     enum { A, ALTERNATE, B, BACKQUOTE, BACKSLASH, BACKSPACE, C, CAPS_LOCK };
     unsigned firstKeyCodes[8];
-    const void* characterCodeStrings;
+    const void* CharCodeStrings;
     enum { COMMA, COMMAND, CONTROL, D, DELETE, DOWN, E, END, ENTER, EQUAL, ESCAPE, F, F1, F10, F11, F12, F13, F14, F15, F2, F3, F4, F5, F6, F7, F8, F9, G, H, HOME, I, INSERT, J, K };
     unsigned remainingKeyCodes[34];
     const char* keyNames[72];
@@ -2267,10 +2267,10 @@ struct KeyboardClass {
     const char* keyCharacters[72];
     enum { T, TAB, U, UP, V, W, X, Y, Z };
     unsigned lastKeyCodes[9];
-    KeyboardClass* Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor(ClassTraits* traits);
+    Keyboard* Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor(ClassTraits* traits);
 };
 
-KeyboardClass* KeyboardClass::Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor(ClassTraits* traits) {
+Keyboard* Keyboard::Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor(ClassTraits* traits) {
     Scaleform_GFx_AS3_Class_ctor(this, traits);
     dispatch = Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_vftable;
 
@@ -2282,7 +2282,7 @@ KeyboardClass* KeyboardClass::Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor(Clas
     firstKeyCodes[BACKSPACE] = 8;
     firstKeyCodes[C] = 0x43;
     firstKeyCodes[CAPS_LOCK] = 0x14;
-    characterCodeStrings = 0;
+    CharCodeStrings = 0;
     remainingKeyCodes[COMMA] = 0xbc;
     remainingKeyCodes[COMMAND] = 0xf;
     remainingKeyCodes[CONTROL] = 0x11;
@@ -2594,33 +2594,33 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Mo
 
 // @f4 0x1424047a0
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_ctor {
-struct Object
+struct MouseCursor
 {
 	void** pVtable;
 	char pad08[0x48];
-	void** pVtable50;
-	void** pVtable58;
-	void** pVtable60;
-	void** pVtable68;
-	void** pVtable70;
+	void** ARROW;
+	void** AUTO;
+	void** BUTTON;
+	void** HAND;
+	void** IBEAM;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(Object* apThis);
+void Scaleform_GFx_AS3_Class_ctor(MouseCursor* apThis);
 extern void* str_arrow[];
 extern void* str_auto[];
 extern void* str_button[];
 extern void* str_hand[];
 extern void* str_ibeam[];
 
-Object* Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_ctor(Object* apThis)
+MouseCursor* Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_ctor(MouseCursor* apThis)
 {
 	Scaleform_GFx_AS3_Class_ctor(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_vftable;
-	apThis->pVtable50 = str_arrow;
-	apThis->pVtable58 = str_auto;
-	apThis->pVtable60 = str_button;
-	apThis->pVtable68 = str_hand;
-	apThis->pVtable70 = str_ibeam;
+	apThis->ARROW = str_arrow;
+	apThis->AUTO = str_auto;
+	apThis->BUTTON = str_button;
+	apThis->HAND = str_hand;
+	apThis->IBEAM = str_ibeam;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_ctor
@@ -2711,39 +2711,39 @@ extern "C" void* Scaleform_GFx_AS3_Classes_fl_ui_MultitouchInputMode_ctor(void* 
 
 // @f4 0x142404910
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_fl_ui {
-struct Context
+struct VM
 {
     char field_00[0xa8];
-    uint8_t skip;
+    uint8_t HandleException;
 };
 
-struct Object
+struct ContextMenuBuiltInItems
 {
     char field_00[0x20];
-    uint32_t refs;
+    uint32_t RefCount;
 };
 
 struct Holder
 {
-    Context* context;
+    VM* context;
     void* target;
-    Object* object;
+    ContextMenuBuiltInItems* object;
 };
 
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Object* object);
-extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Object* object);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, ContextMenuBuiltInItems* object);
+extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ContextMenuBuiltInItems* object);
 
-inline bool IsTagged(Object* object)
+inline bool IsTagged(ContextMenuBuiltInItems* object)
 {
     return (reinterpret_cast<uintptr_t>(object) & 1) != 0;
 }
 
-inline void Release(Object* object)
+inline void Release(ContextMenuBuiltInItems* object)
 {
     if (object && !IsTagged(object)) {
-        uint32_t refs = object->refs;
+        uint32_t refs = object->RefCount;
         if ((refs & 0x3fffff) != 0) {
-            object->refs = refs - 1;
+            object->RefCount = refs - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
         }
     }
@@ -2752,24 +2752,24 @@ inline void Release(Object* object)
 // Passes the held object to a handler, then releases the holder's reference.
 void Scaleform_GFx_AS3_UnboxArgV0_dtor_fl_ui(Holder* holder)
 {
-    if (!holder->context->skip) {
+    if (!holder->context->HandleException) {
         void* target = holder->target;
-        Object* object = holder->object;
+        ContextMenuBuiltInItems* object = holder->object;
         if (object) {
-            object->refs = (object->refs + 1) & 0x8fbfffff;
+            object->RefCount = (object->RefCount + 1) & 0x8fbfffff;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, object);
         Release(object);
     }
-    Object* held = holder->object;
+    ContextMenuBuiltInItems* held = holder->object;
     if (held) {
         if (IsTagged(held)) {
-            holder->object = reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(held) - 1);
+            holder->object = reinterpret_cast<ContextMenuBuiltInItems*>(reinterpret_cast<uintptr_t>(held) - 1);
             return;
         }
-        uint32_t refs = held->refs;
+        uint32_t refs = held->RefCount;
         if ((refs & 0x3fffff) != 0) {
-            held->refs = refs - 1;
+            held->RefCount = refs - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(held);
         }
     }
@@ -2786,12 +2786,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct ContextMenu {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenu_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenu_dtor(ContextMenu* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -2819,12 +2819,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct ContextMenuBuiltInItems {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuBuiltInItems_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuBuiltInItems_dtor(ContextMenuBuiltInItems* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -2852,12 +2852,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct ContextMenuClipboardItems {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuClipboardItems_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuClipboardItems_dtor(ContextMenuClipboardItems* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -2885,12 +2885,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct ContextMenuItem {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_dtor(ContextMenuItem* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -2918,12 +2918,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct KeyLocation {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_dtor(KeyLocation* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -2951,12 +2951,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct Keyboard {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_ui_Keyboard_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_ui_Keyboard_dtor(Keyboard* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -2979,17 +2979,17 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_dtor {
 extern "C" void Scaleform_GFx_AS3_Class_dtor(void* self);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* self);
 
-struct Cls {
+struct Keyboard {
     uint8_t unk00[0x70];
-    void* ptr70;
+    void* CharCodeStrings;
 };
 
-extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_dtor(Cls* self)
+extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_dtor(Keyboard* self)
 {
-    void* p = self->ptr70;
+    void* p = self->CharCodeStrings;
     if (p != nullptr) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptr70 = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->CharCodeStrings = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p) - 1);
             Scaleform_GFx_AS3_Class_dtor(self);
             return;
         }
@@ -3013,12 +3013,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct Mouse {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_ui_Mouse_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_ui_Mouse_dtor(Mouse* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -3048,7 +3048,7 @@ extern "C" __int64 Scaleform_GFx_AS3_Traits_dtor(__int64);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 // Stand-in for the Traits object with refcount at offset 0x20
-struct ScaleformTraits {
+struct Traits {
     char pad[0x20];
     unsigned int RefCount;
     char pad2[0x100 - 0x24]; // size doesn't matter, just for offset
@@ -3057,14 +3057,14 @@ struct ScaleformTraits {
 // Stand-in for the class containing ITraits at offset 0xc8
 struct MouseCursor {
     char pad[0xC8];
-    ScaleformTraits* ITraits_pObject;
+    Traits* ITraits_pObject;
 };
 
 void Scaleform_GFx_AS3_ClassTraits_fl_ui_MouseCursor_dtor(MouseCursor* cursor) {
-    ScaleformTraits* pObject = cursor->ITraits_pObject;
+    Traits* pObject = cursor->ITraits_pObject;
     if (pObject != nullptr) {
         if ((reinterpret_cast<uintptr_t>(pObject) & 1) != 0) {
-            cursor->ITraits_pObject = reinterpret_cast<ScaleformTraits*>(reinterpret_cast<uintptr_t>(pObject) - 1);
+            cursor->ITraits_pObject = reinterpret_cast<Traits*>(reinterpret_cast<uintptr_t>(pObject) - 1);
             Scaleform_GFx_AS3_Traits_dtor(reinterpret_cast<__int64>(cursor));
             return;
         }
@@ -3088,12 +3088,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct Multitouch {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_ui_Multitouch_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_ui_Multitouch_dtor(Multitouch* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -3121,12 +3121,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct MultitouchInputMode {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_dtor(MultitouchInputMode* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -3146,9 +3146,9 @@ void Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_dtor(Host* self) {
 
 // @f4 0x142404e80
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenu_scalar_deleting_dtor {
-struct Object {
+struct ContextMenu {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -3167,17 +3167,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(ContextMenu* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenu_scalar_deleting_dtor(Object* object, uint32_t flags)
+ContextMenu* Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenu_scalar_deleting_dtor(ContextMenu* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -3219,14 +3219,14 @@ public:
 
 extern IMemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-class Owner
+class ContextMenu
 {
 public:
 	void ReleaseResources();
-	Owner* Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_scalar_deleting_dtor(uint32_t a_flags);
+	ContextMenu* Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_scalar_deleting_dtor(uint32_t a_flags);
 };
 
-Owner* Owner::Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_scalar_deleting_dtor(uint32_t a_flags)
+ContextMenu* ContextMenu::Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_scalar_deleting_dtor(uint32_t a_flags)
 {
 	ReleaseResources();
 	if (a_flags & 1)
@@ -3419,13 +3419,13 @@ public:
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-struct Shared
+struct Traits
 {
     char pad00[0x20];
-    uint32_t refCount;          // 0x20
+    uint32_t RefCount;          // 0x20
 };
 
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Shared* object) throw();
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Traits* object) throw();
 
 class Base_Scaleform_GFx_AS3_Traits_dtor
 {
@@ -3434,7 +3434,7 @@ public:
     char pad[0xc8];
 };
 
-class Obj : public Base_Scaleform_GFx_AS3_Traits_dtor
+class ContextMenuClipboardItems : public Base_Scaleform_GFx_AS3_Traits_dtor
 {
 public:
     static void operator delete(void* memory)
@@ -3444,24 +3444,24 @@ public:
 
     void* Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuClipboardItems_scalar_deleting_dtor(uint32_t flags);
 
-    Shared* shared;   // 0xC8
+    Traits* ITraits;   // 0xC8
 };
 
-void* Obj::Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuClipboardItems_scalar_deleting_dtor(uint32_t flags)
+void* ContextMenuClipboardItems::Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuClipboardItems_scalar_deleting_dtor(uint32_t flags)
 {
-    Shared* object = shared;
+    Traits* object = ITraits;
     if (object)
     {
         if ((uintptr_t)object & 1)
         {
-            shared = (Shared*)((uintptr_t)object - 1);
+            ITraits = (Traits*)((uintptr_t)object - 1);
         }
         else
         {
-            uint32_t count = object->refCount;
+            uint32_t count = object->RefCount;
             if (count & 0x3fffff)
             {
-                object->refCount = count - 1;
+                object->RefCount = count - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
             }
         }
@@ -3544,9 +3544,9 @@ void* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_scalar_deletin
 
 // @f4 0x142405150
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_scalar_deleting_dtor {
-struct Object {
+struct ContextMenuItem {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -3565,17 +3565,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(ContextMenuItem* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_scalar_deleting_dtor(Object* object, uint32_t flags)
+ContextMenuItem* Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_scalar_deleting_dtor(ContextMenuItem* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -3594,9 +3594,9 @@ Object* Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuItem_scalar_deleting_dtor
 
 // @f4 0x1424051c0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_scalar_deleting_dtor {
-struct Object {
+struct KeyLocation {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -3615,17 +3615,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(KeyLocation* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_scalar_deleting_dtor(Object* object, uint32_t flags)
+KeyLocation* Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_scalar_deleting_dtor(KeyLocation* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -3676,9 +3676,9 @@ void* Scaleform_GFx_AS3_Classes_fl_ui_KeyLocation_scalar_deleting_dtor(void* apT
 
 // @f4 0x142405270
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Keyboard_scalar_deleting_dtor {
-struct Object {
+struct Keyboard {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -3697,17 +3697,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(Keyboard* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_ui_Keyboard_scalar_deleting_dtor(Object* object, uint32_t flags)
+Keyboard* Scaleform_GFx_AS3_ClassTraits_fl_ui_Keyboard_scalar_deleting_dtor(Keyboard* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -3752,17 +3752,17 @@ struct Allocator {
 };
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-struct Object {
+struct Keyboard {
     char pad00[0x70];
     uintptr_t gcObject;  // 70 (bit 0 set: tagged, not owned)
 
-    Object* Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_scalar_deleting_dtor(uint32_t flags);
+    Keyboard* Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_scalar_deleting_dtor(uint32_t flags);
 };
 // Base class destructor.
-void Scaleform_GFx_AS3_Class_dtor(Object* object);
+void Scaleform_GFx_AS3_Class_dtor(Keyboard* object);
 
 // Scalar deleting destructor: release the held GC object, destroy the base, free when asked.
-Object* Object::Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_scalar_deleting_dtor(uint32_t flags)
+Keyboard* Keyboard::Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_scalar_deleting_dtor(uint32_t flags)
 {
     uintptr_t held = gcObject;
     if (held != 0)
@@ -3793,9 +3793,9 @@ Object* Object::Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_scalar_deleting_dtor(ui
 
 // @f4 0x142405350
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Mouse_scalar_deleting_dtor {
-struct Object {
+struct Mouse {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -3814,17 +3814,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(Mouse* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_ui_Mouse_scalar_deleting_dtor(Object* object, uint32_t flags)
+Mouse* Scaleform_GFx_AS3_ClassTraits_fl_ui_Mouse_scalar_deleting_dtor(Mouse* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -3875,9 +3875,9 @@ void* Scaleform_GFx_AS3_Classes_fl_ui_Mouse_scalar_deleting_dtor(void* apThis, u
 
 // @f4 0x142405400
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MouseCursor_scalar_deleting_dtor {
-struct Object {
+struct MouseCursor {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -3896,17 +3896,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(MouseCursor* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_ui_MouseCursor_scalar_deleting_dtor(Object* object, uint32_t flags)
+MouseCursor* Scaleform_GFx_AS3_ClassTraits_fl_ui_MouseCursor_scalar_deleting_dtor(MouseCursor* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -3947,9 +3947,9 @@ void *Scaleform_GFx_AS3_Classes_fl_ui_MouseCursor_scalar_deleting_dtor(void *thi
 
 // @f4 0x1424054b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_Multitouch_scalar_deleting_dtor {
-struct Object {
+struct Multitouch {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -3968,17 +3968,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(Multitouch* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_ui_Multitouch_scalar_deleting_dtor(Object* object, uint32_t flags)
+Multitouch* Scaleform_GFx_AS3_ClassTraits_fl_ui_Multitouch_scalar_deleting_dtor(Multitouch* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -4028,9 +4028,9 @@ ResourceNode* Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_scalar_deleting_dtor(Re
 
 // @f4 0x142405560
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_scalar_deleting_dtor {
-struct Object {
+struct MultitouchInputMode {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -4049,17 +4049,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(MultitouchInputMode* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_scalar_deleting_dtor(Object* object, uint32_t flags)
+MultitouchInputMode* Scaleform_GFx_AS3_ClassTraits_fl_ui_MultitouchInputMode_scalar_deleting_dtor(MultitouchInputMode* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -4351,19 +4351,19 @@ struct Movie
     Holder* holder;     // 0x80
 };
 
-struct Menu
+struct ContextMenu
 {
     char pad0[0x28];
-    Movie* movie;       // 0x28
+    Movie* pTraits;       // 0x28
 };
 
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(Holder* holder, Dummy* result, void* out, const char* name, uint32_t a, void* b);
 
-void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_SPtr(Menu* self, void* out)
+void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_SPtr(ContextMenu* self, void* out)
 {
-    self->movie->holder->target->Slot1(2, str_The_method_instance_ContextMenu_builtInI);
+    self->pTraits->holder->target->Slot1(2, str_The_method_instance_ContextMenu_builtInI);
     Dummy result;
-    Scaleform_GFx_AS3_VM_constructBuiltinObject(self->movie->holder, &result, out, "flash.ui.ContextMenuBuiltInItems", 0, 0);
+    Scaleform_GFx_AS3_VM_constructBuiltinObject(self->pTraits->holder, &result, out, "flash.ui.ContextMenuBuiltInItems", 0, 0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_SPtr
 
@@ -4376,10 +4376,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_instance_ContextMenu_builtInI_2[];
 
-void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsSet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsSet(const ContextMenu* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_instance_ContextMenu_builtInI_2);
 }
@@ -4410,10 +4410,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_instance_ContextMenu_clone_is[];
 
-void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_clone(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_clone(const ContextMenu* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_instance_ContextMenu_clone_is);
 }
@@ -4423,20 +4423,20 @@ void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_clone(const Binding* binding)
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorGet {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
-struct Object;
-struct Object2;
+struct Mouse;
+struct Traits;
 struct Object3;
 
-struct Object
+struct Mouse
 {
     uint8_t pad0[0x28];
-    Object2* m28; // +0x28
+    Traits* pTraits; // +0x28
 };
 
-struct Object2
+struct Traits
 {
     uint8_t pad0[0x80];
-    Object3* m80; // +0x80
+    Object3* pVM; // +0x80
 };
 
 struct Object3
@@ -4447,9 +4447,9 @@ struct Object3
 
 void Scaleform_GFx_AS3_MovieRoot_GetMouseCursorType(void*, void*, int);
 
-void Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorGet(Object* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorGet(Mouse* apArg1, void* apArg2)
 {
-    Scaleform_GFx_AS3_MovieRoot_GetMouseCursorType(apArg1->m28->m80->m2d0, apArg2, 0);
+    Scaleform_GFx_AS3_MovieRoot_GetMouseCursorType(apArg1->pTraits->pVM->m2d0, apArg2, 0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorGet
 
@@ -4457,20 +4457,20 @@ void Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorGet(Object* apArg1, void* apArg
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorSet {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
-struct Object;
-struct Object2;
+struct Mouse;
+struct Traits;
 struct Object3;
 
-struct Object
+struct Mouse
 {
     uint8_t pad0[0x28];
-    Object2* m28; // +0x28
+    Traits* pTraits; // +0x28
 };
 
-struct Object2
+struct Traits
 {
     uint8_t pad0[0x80];
-    Object3* m80; // +0x80
+    Object3* pVM; // +0x80
 };
 
 struct Object3
@@ -4481,9 +4481,9 @@ struct Object3
 
 void Scaleform_GFx_AS3_MovieRoot_SetMouseCursorType(void*, void*, int);
 
-void Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorSet(Object* apArg1, void* apArg2, void* apArg3)
+void Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorSet(Mouse* apArg1, void* apArg2, void* apArg3)
 {
-    Scaleform_GFx_AS3_MovieRoot_SetMouseCursorType(apArg1->m28->m80->m2d0, apArg3, 0);
+    Scaleform_GFx_AS3_MovieRoot_SetMouseCursorType(apArg1->pTraits->pVM->m2d0, apArg3, 0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorSet
 
@@ -4504,29 +4504,29 @@ Result** Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_AS3_Obj_Ui
 
 // @f4 0x142405b80
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr {
-struct Object;
-struct Object2;
+struct ContextMenu;
+struct Traits;
 struct Object3;
 struct Object4;
-struct Object5;
-struct Object6;
-struct Object7;
+struct Array;
+struct VM;
+struct FlashUI;
 
-struct Object
+struct ContextMenu
 {
     uint8_t pad0[0x28];
-    Object2* m28;
+    Traits* m28;
 };
 
-struct Object2
+struct Traits
 {
     uint8_t pad0[0x80];
-    Object6* m80;
+    VM* m80;
 };
 
 struct Object3
 {
-    Object5* m0;
+    Array* m0;
 };
 
 struct Object4
@@ -4534,19 +4534,19 @@ struct Object4
     void* m0;
 };
 
-struct Object5
+struct Array
 {
     uint8_t pad0[0x20];
-    int m20;
+    int RefCount;
 };
 
-struct Object6
+struct VM
 {
     uint8_t pad0[0x20];
-    Object7* m20;
+    FlashUI* UI;
 };
 
-struct Object7
+struct FlashUI
 {
     virtual void unk0();
     virtual void unk8(int, const char*);
@@ -4557,10 +4557,10 @@ void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 extern char str_The_method_instance_ContextMenu_customIt[];
 
-void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr(Object* apArg1, Object3* apArg2)
+void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr(ContextMenu* apArg1, Object3* apArg2)
 {
-    Object2* first28 = apArg1->m28;
-    Object6* first80 = first28->m80;
+    Traits* first28 = apArg1->m28;
+    VM* first80 = first28->m80;
     Object4* result;
     {
         __int64 tmp;
@@ -4576,17 +4576,17 @@ void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr(Object* a
             if ((((unsigned __int64)apArg2->m0) & 1) != 0)
             {
                 void* value3 = result->m0;
-                apArg2->m0 = (Object5*)((uint8_t*)apArg2->m0 - 1);
+                apArg2->m0 = (Array*)((uint8_t*)apArg2->m0 - 1);
                 value8 = value3;
             }
             else
             {
                 void* value7 = result->m0;
-                if ((apArg2->m0->m20 & 0x3fffff) != 0)
+                if ((apArg2->m0->RefCount & 0x3fffff) != 0)
                 {
                     void* value4 = apArg2->m0;
                     void* value5 = result->m0;
-                    apArg2->m0->m20 = apArg2->m0->m20 - 1;
+                    apArg2->m0->RefCount = apArg2->m0->RefCount - 1;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value4);
                     value7 = value5;
                 }
@@ -4594,10 +4594,10 @@ void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr(Object* a
             }
             value9 = value8;
         }
-        apArg2->m0 = (Object5*)value9;
+        apArg2->m0 = (Array*)value9;
         value10 = value9;
     }
-    apArg1->m28->m80->m20->unk8(2, str_The_method_instance_ContextMenu_customIt);
+    apArg1->m28->m80->UI->unk8(2, str_The_method_instance_ContextMenu_customIt);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr
 
@@ -4610,10 +4610,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_instance_ContextMenu_customIt_2[];
 
-void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsSet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsSet(const ContextMenu* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_instance_ContextMenu_customIt_2);
 }
@@ -4823,33 +4823,33 @@ struct ViewState {
     OwnerLink* link;
 };
 
-struct View {
+struct Traits {
     uint64_t state00;
-    uint64_t state01;
-    uint64_t state02;
-    uint64_t state03;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
     uint64_t state04;
-    uint64_t state05;
-    uint64_t state06;
-    uint64_t state07;
-    uint64_t state08;
-    uint64_t state09;
-    uint64_t state10;
-    uint64_t state11;
-    uint64_t state12;
+    uint64_t FirstOwnSlotNum;
+    uint64_t Parent;
+    uint64_t VArray_Data_Data;
+    uint64_t VArray_Data_Size;
+    uint64_t VArray_Data_Policy;
+    uint64_t Set;
+    uint64_t FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber;
     uint64_t state13;
-    uint64_t state14;
+    uint64_t Flags;
     uint64_t state15;
-    ViewState* state;
+    ViewState* pVM;
 };
 
-struct Action {
+struct Mouse {
     uint64_t state00;
-    uint64_t state01;
-    uint64_t state02;
-    uint64_t state03;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
     uint64_t state04;
-    View* view;
+    Traits* pTraits;
 };
 
 extern Reference* Scaleform_GFx_StateBag_GetLogState(void* source, Reference* result);
@@ -4858,8 +4858,8 @@ extern void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptWarning(void* 
 extern const uint64_t str_No_user_event_handler_interface_is_insta;
 
 // src: reasoned name retained as an address placeholder pending identification.
-void Scaleform_GFx_AS3_Classes_fl_ui_Mouse_hide(Action* action) {
-    Owner* owner = action->view->state->link->owner;
+void Scaleform_GFx_AS3_Classes_fl_ui_Mouse_hide(Mouse* action) {
+    Owner* owner = action->pTraits->pVM->link->owner;
     if (owner->sink) {
         Event event(22);
         owner->sink->Dispatch(owner, &event);
@@ -4892,10 +4892,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_instance_ContextMenu_hideBuil[];
 
-void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_hideBuiltInItems(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_hideBuiltInItems(const ContextMenu* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_instance_ContextMenu_hideBuil);
 }
@@ -4915,16 +4915,16 @@ struct Target
     void* object;                       // 0x10
 };
 
-struct Owner
+struct Traits
 {
     char pad00[0x80];
-    Delegate* delegate;       // 0x80
+    Delegate* pVM;       // 0x80
 };
 
-struct Holder
+struct Multitouch
 {
     char pad00[0x28];
-    Owner* owner;             // 0x28
+    Traits* pTraits;             // 0x28
 };
 
 struct Value
@@ -4934,9 +4934,9 @@ struct Value
 
 void Scaleform_GFx_MovieImpl_SetMultitouchInputMode(void* object, int mode);
 
-void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_inputModeSet(Holder* self, void* unused, Value** value)
+void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_inputModeSet(Multitouch* self, void* unused, Value** value)
 {
-    Delegate* delegate = self->owner->delegate;
+    Delegate* delegate = self->pTraits->pVM;
     int mode = 0;
     const char* name = (*value)->string;
     if (strcmp(name, "touchPoint") == 0)
@@ -4969,20 +4969,20 @@ struct Node2 {
     Node3* field_2d0;
 };
 
-struct Node1 {
+struct Traits {
     uint8_t field_0[0x80];
-    Node2* field_80;
+    Node2* pVM;
 };
 
-struct Node0 {
+struct Multitouch {
     uint8_t field_0[0x28];
-    Node1* field_28;
+    Traits* pTraits;
 };
 
 int32_t Scaleform_GFx_MovieImpl_GetMaxTouchPoints(void* node);
 
-void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_maxTouchPointsGet(Node0* object, int32_t* result) {
-    Node2* second = object->field_28->field_80;
+void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_maxTouchPointsGet(Multitouch* object, int32_t* result) {
+    Node2* second = object->pTraits->pVM;
     Node3* third = second->field_2d0;
     void* node = third->field_10;
     *result = Scaleform_GFx_MovieImpl_GetMaxTouchPoints(node);
@@ -5023,9 +5023,9 @@ struct WatchedHandler {
 };
 
 // The source object whose chain of members leads to the watched object.  src: reasoned name
-struct Root {
+struct Mouse {
     char pad00[0x28];   // 0x000
-    void* ownerA;       // 0x028
+    void* pTraits;       // 0x028
 };
 
 struct OwnerA {
@@ -5057,9 +5057,9 @@ extern "C" char str_No_user_event_handler_interface_is_insta[];
 
 // Reports an unavailable watched object, or records the failure when no handler
 // is installed.  src: reasoned name
-void Scaleform_GFx_AS3_Classes_fl_ui_Mouse_show(Root* self)
+void Scaleform_GFx_AS3_Classes_fl_ui_Mouse_show(Mouse* self)
 {
-    OwnerC* c = (OwnerC*)((OwnerB*)((OwnerA*)self->ownerA)->ownerB)->ownerC;
+    OwnerC* c = (OwnerC*)((OwnerB*)((OwnerA*)self->pTraits)->ownerB)->ownerC;
     Watched* watched = c->watched;
 
     if (watched->handler != NULL) {
@@ -5103,24 +5103,24 @@ struct QueryRecord {
 };
 
 // An intermediate holder whose +0x80 slot holds the record.
-struct QueryHolder {
+struct Traits {
     uint8_t reserved[0x80];
-    QueryRecord* record;        // +0x80
+    QueryRecord* pVM;        // +0x80
 };
 
 // The receiver: its +0x28 slot holds the holder.
-struct QueryOwner {
+struct Multitouch {
     uint8_t reserved[0x28];
-    QueryHolder* holder;        // +0x28
+    Traits* pTraits;        // +0x28
 };
 
 extern "C" int Scaleform_GFx_MovieImpl_GetSupportedGesturesMask(void* state);
 
 // Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsGestureEventsGet: asks the state query whether the owner's current state is active.
-void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsGestureEventsGet(QueryOwner* self, bool* out)
+void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsGestureEventsGet(Multitouch* self, bool* out)
 {
-    QueryHolder* holder = self->holder;
-    QueryRecord* record = holder->record;
+    Traits* holder = self->pTraits;
+    QueryRecord* record = holder->pVM;
     QueryTarget* target = record->target;
     void* state = target->state;
     *out = Scaleform_GFx_MovieImpl_GetSupportedGesturesMask(state) != 0;
@@ -5131,13 +5131,13 @@ void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsGestureEventsGet(QueryOw
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsTouchEventsGet {
 extern "C" int Scaleform_GFx_MovieImpl_GetMaxTouchPoints(void* self);
 
-struct Obj {
+struct Multitouch {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
     uint64_t unk20;
-    void* unk28;
+    void* pTraits;
 };
 
 struct Inner {
@@ -5165,9 +5165,9 @@ struct Sub {
     void* unk2d0;
 };
 
-extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsTouchEventsGet(Obj* self, uint8_t* out)
+extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsTouchEventsGet(Multitouch* self, uint8_t* out)
 {
-    Inner* inner = static_cast<Inner*>(self->unk28);
+    Inner* inner = static_cast<Inner*>(self->pTraits);
     Sub* sub = static_cast<Sub*>(inner->unk80);
     void* target = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(sub->unk2d0) + 0x10);
     int result = Scaleform_GFx_MovieImpl_GetMaxTouchPoints(target);

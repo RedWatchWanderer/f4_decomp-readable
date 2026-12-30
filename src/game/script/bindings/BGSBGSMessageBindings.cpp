@@ -492,17 +492,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -541,17 +541,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -590,17 +590,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -613,7 +613,7 @@ NativeFunction* BSScript_NativeFunction1_ctor_BGSBGSMessageBindings(NativeFuncti
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 	}
 	return apThis;
@@ -641,17 +641,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -664,7 +664,7 @@ NativeFunction* BSScript_NativeFunction6_ctor_BGSMessage(NativeFunction* apThis,
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 		kArray[1].kType = TypeInfo(4);
 		kArray[2].kType = TypeInfo(4);
@@ -1697,7 +1697,7 @@ struct NativeFunctionOwner {
     void* handler;
 };
 
-struct ArgumentBlock {
+struct StackFrame {
     void* object;
     uint64_t field_08;
     uint64_t field_10;
@@ -1714,12 +1714,12 @@ extern void atexit_BSFixedString_QEmptyString_empty();
 
 void BSFixedString_ctor_char(BSFixedString* name, const char* text);
 void atexit_atonexit(void (*function)());
-int32_t BSScript_Stack_GetPageForFrame(void* object, ArgumentBlock* block);
-void* BSScript_Stack_GetStackFrameVariable(void* object, ArgumentBlock* block, int32_t zero, int32_t value);
+int32_t BSScript_Stack_GetPageForFrame(void* object, StackFrame* block);
+void* BSScript_Stack_GetStackFrameVariable(void* object, StackFrame* block, int32_t zero, int32_t value);
 void* BSScript_Variable_AsStringReference(void* object);
 uint64_t BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSMessageBindings(void* first, void* handler, void* name, void* second, int32_t flag, void* last);
 
-uint64_t BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSMessageBindings(NativeFunctionOwner* owner, void* first, void* second, int32_t flag, void* last, ArgumentBlock* block)
+uint64_t BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSMessageBindings(NativeFunctionOwner* owner, void* first, void* second, int32_t flag, void* last, StackFrame* block)
 {
     int32_t value = BSScript_Stack_GetPageForFrame(block->object, block);
     BSFixedString* name;

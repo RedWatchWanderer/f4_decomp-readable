@@ -231,10 +231,10 @@ struct AnimationSpeedContourBase {
 };
 
 // The array of element arrays at +0x58.  src: reasoned name
-struct Array58 {
+struct BSSpeedSampleStateData {
     uint8_t m_data[0x14];
 
-    ~Array58() throw()
+    ~BSSpeedSampleStateData() throw()
     {
         BSTArray_dtor_BSSpeedSampleStateData(this);
     }
@@ -264,7 +264,7 @@ public:
     ~SpeedSampledAnimationSpeedContour();
 
     AnimationSpeedContourBase m_base;  // +0x00
-    Array58 m_array58;                 // +0x58
+    BSSpeedSampleStateData m_array58;                 // +0x58
     uint8_t m_pad6c[0x1c];
     Array88 m_array88;                 // +0x88
 };
@@ -321,7 +321,7 @@ struct SpeedArray
     uint64_t unk10;
 };
 
-struct SpeedSampleData
+struct BSSpeedSampleStateData
 {
     uint8_t data[0x30];
 };
@@ -335,13 +335,13 @@ public:
 class SpeedSampledAnimationSpeedContour : public AnimationSpeedContour
 {
 public:
-    SpeedSampleData StoredSpeedData;
+    BSSpeedSampleStateData StoredSpeedData;
     SpeedArray OptimalDirectionAndSpeedA;
     bool DataZeroCentered;
     virtual void LoadBinaryImpl(NiBinaryStream& arStream, unsigned int auiStreamVersionC);
 };
 
-extern "C" void BSSpeedSampleStateData_LoadBinary(SpeedSampleData* state);
+extern "C" void BSSpeedSampleStateData_LoadBinary(BSSpeedSampleStateData* state);
 extern "C" void BSTArray_BSTTuple_float_float_BSTArrayHeapAllocator_SetSize(SpeedArray* array, uint32_t count);
 
 static inline uint64_t ReadBytes(Stream* stream, void* buffer, uint32_t size)
@@ -433,20 +433,20 @@ struct Member58
 	char data[0x8];
 };
 
-struct Object
+struct CollectionAnimationSpeedContour
 {
 	void** pVtable;
 	char pad08[0x50];
-	Member58 k58;
+	Member58 ContourA;
 };
 extern void* CollectionAnimationSpeedContour_vftable[];
 void BSTArray_dtor_AnimationSpeedContour(void* apThis);
-void AnimationSpeedContour_dtor(Object* apThis);
+void AnimationSpeedContour_dtor(CollectionAnimationSpeedContour* apThis);
 
-void CollectionAnimationSpeedContour_dtor(Object* apThis)
+void CollectionAnimationSpeedContour_dtor(CollectionAnimationSpeedContour* apThis)
 {
 	apThis->pVtable = CollectionAnimationSpeedContour_vftable;
-	BSTArray_dtor_AnimationSpeedContour(&apThis->k58);
+	BSTArray_dtor_AnimationSpeedContour(&apThis->ContourA);
 	AnimationSpeedContour_dtor(apThis);
 }
 }   // namespace ns_CollectionAnimationSpeedContour_dtor
@@ -539,7 +539,7 @@ const void* BGSProcedureRangeExecState::CollectionAnimationSpeedContour_GetConto
 
 // @f4 0x1416f02e0
 namespace ns_CollectionAnimationSpeedContour_LoadBinaryImpl {
-struct SpeedContourStream {
+struct NiBinaryStream {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -547,7 +547,7 @@ struct SpeedContourStream {
     virtual void Slot4();
     virtual size_t Read(void* data, uint32_t size);
 
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 struct SpeedContourArray {
@@ -560,17 +560,17 @@ struct CollectionAnimationSpeedContour {
     SpeedContourArray contours;
     uint8_t option;
 
-    void LoadBinaryImpl(SpeedContourStream* stream, uint32_t version);
+    void LoadBinaryImpl(NiBinaryStream* stream, uint32_t version);
 };
 
-void SaveLoadBinaryHelpers_LoadContourArray(SpeedContourStream* stream, uint32_t version,
+void SaveLoadBinaryHelpers_LoadContourArray(NiBinaryStream* stream, uint32_t version,
                    SpeedContourArray* contours);
 
-void CollectionAnimationSpeedContour::LoadBinaryImpl(SpeedContourStream* stream, uint32_t version)
+void CollectionAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream* stream, uint32_t version)
 {
     SaveLoadBinaryHelpers_LoadContourArray(stream, version, &contours);
     if (version >= 2) {
-        stream->position += stream->Read(&option, sizeof(option));
+        stream->m_uiAbsoluteCurrentPos += stream->Read(&option, sizeof(option));
     }
 }
 }   // namespace ns_CollectionAnimationSpeedContour_LoadBinaryImpl
@@ -1745,19 +1745,19 @@ BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour::BSTScatterTableEntr
 // @f4 0x1416f1bb0
 namespace ns_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_ctor {
 // A member object whose layout is not known yet.
-struct Member
+struct RequestedSpeed
 {
     uint8_t unk00;
 };
 
-void AnimationSpeedInformationTypes_RequestedSpeed_ctor(Member* member); // constructor
+void AnimationSpeedInformationTypes_RequestedSpeed_ctor(RequestedSpeed* member); // constructor
 
 struct Object
 {
     Object* BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_ctor();
 
     uint32_t unk00;
-    Member member; // 0x04
+    RequestedSpeed member; // 0x04
 };
 
 // Constructor: builds the member at 0x04.
@@ -1963,12 +1963,12 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>
-struct BGSProcedureBase_ParameterArray_ParameterArray : BSTArrayHeapAllocator, BSTArrayBase {
+struct DirectionSampleData : BSTArrayHeapAllocator, BSTArrayBase {
     void BSSpeedSampleStateData_DirectionSampleData_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSProcedureBase_ParameterArray_ParameterArray::BSSpeedSampleStateData_DirectionSampleData_dtor()
+void DirectionSampleData::BSSpeedSampleStateData_DirectionSampleData_dtor()
 {
     if (data) {
         Deallocate();
@@ -2311,20 +2311,20 @@ struct Member58
 	char data[0x8];
 };
 
-struct Object
+struct CollectionAnimationSpeedContour
 {
 	void** pVtable;
 	char pad08[0x50];
-	Member58 k58;
+	Member58 ContourA;
 };
 extern void* CollectionAnimationSpeedContour_vftable[];
 void BSTArray_dtor_AnimationSpeedContour(void* apThis);
-void AnimationSpeedContour_dtor(Object* apThis);
+void AnimationSpeedContour_dtor(CollectionAnimationSpeedContour* apThis);
 
-Object* CollectionAnimationSpeedContour_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+CollectionAnimationSpeedContour* CollectionAnimationSpeedContour_scalar_deleting_dtor(CollectionAnimationSpeedContour* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = CollectionAnimationSpeedContour_vftable;
-	BSTArray_dtor_AnimationSpeedContour(&apThis->k58);
+	BSTArray_dtor_AnimationSpeedContour(&apThis->ContourA);
 	AnimationSpeedContour_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -2347,20 +2347,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct DirectionSampleData {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t SpeedSampleA_iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* BSSpeedSampleStateData_DirectionSampleData_scalar_deleting_dtor(ArrayObject* object, uint32_t flags)
+void* BSSpeedSampleStateData_DirectionSampleData_scalar_deleting_dtor(DirectionSampleData* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->SpeedSampleA_iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->SpeedSampleA_iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2470,8 +2470,8 @@ uint32_t BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::Add(co
 // @f4 0x1416f2570
 namespace ns_BSTArray_Add_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
 // AnimationSpeedInformationTypes::RequestedSpeed
-struct AnimationSpeedInformationTypes_RequestedSpeed {
-    AnimationSpeedInformationTypes_RequestedSpeed(const AnimationSpeedInformationTypes_RequestedSpeed& other)
+struct RequestedSpeed {
+    RequestedSpeed(const RequestedSpeed& other)
     {
         value0 = other.value0;
     }
@@ -2482,17 +2482,17 @@ class ScrapHeap;
 
 // BSTArray<AnimationSpeedInformationTypes::RequestedSpeed, BSScrapArrayAllocator>
 struct AnimationSpeedInformationTypes_RequestedSpeedArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const AnimationSpeedInformationTypes_RequestedSpeed& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const RequestedSpeed& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t AnimationSpeedInformationTypes_RequestedSpeedArrayScrap::Add(const AnimationSpeedInformationTypes_RequestedSpeed& item)
+uint32_t AnimationSpeedInformationTypes_RequestedSpeedArrayScrap::Add(const RequestedSpeed& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(AnimationSpeedInformationTypes_RequestedSpeed));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(RequestedSpeed));
     if (index != (uint32_t)-1) {
-        new (&static_cast<AnimationSpeedInformationTypes_RequestedSpeed*>(data)[index]) AnimationSpeedInformationTypes_RequestedSpeed(item);
+        new (&static_cast<RequestedSpeed*>(data)[index]) RequestedSpeed(item);
     }
     return index;
 }
@@ -2780,9 +2780,9 @@ struct BSTArrayBase_ctor_ : public BSTArrayBase
     BSTArrayBase_ctor_() throw();
 };
 
-struct Member_BSSpeedSampleStateData_ctor
+struct BSSpeedSampleStateData
 {
-    Member_BSSpeedSampleStateData_ctor() throw();
+    BSSpeedSampleStateData() throw();
     char data[0x30];
 };
 
@@ -2814,7 +2814,7 @@ public:
 
     virtual ~SpeedSampledAnimationSpeedContour();
 
-    Member_BSSpeedSampleStateData_ctor member;                    // 0x58
+    BSSpeedSampleStateData member;                    // 0x58
     Array items;
 
     bool flag;                                      // 0xa0

@@ -115,7 +115,7 @@ void NiQuaternionInterpolator_LinkObject(void)
 // @f4 0x141c435d0
 namespace ns_NiQuaternionInterpolator_RegisterStreamables {
 class BinaryStream;
-class QuaternionKeys {
+class NiRotData {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -149,27 +149,27 @@ public:
     virtual bool RegisterStreamables(BinaryStream* stream);
 };
 
-struct QuaternionInterpolator {
+struct NiQuaternionInterpolator {
     char base[0x28];
-    QuaternionKeys* keys;
+    NiRotData* m_spQuaternionData;
 };
 
-extern bool NiKeyBasedInterpolator_RegisterStreamables(QuaternionInterpolator* interpolator, BinaryStream* stream);
+extern bool NiKeyBasedInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, BinaryStream* stream);
 
-bool NiQuaternionInterpolator_RegisterStreamables(QuaternionInterpolator* interpolator, BinaryStream* stream)
+bool NiQuaternionInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, BinaryStream* stream)
 {
     if (!NiKeyBasedInterpolator_RegisterStreamables(interpolator, stream))
         return false;
 
-    if (interpolator->keys)
-        interpolator->keys->RegisterStreamables(stream);
+    if (interpolator->m_spQuaternionData)
+        interpolator->m_spQuaternionData->RegisterStreamables(stream);
     return true;
 }
 }   // namespace ns_NiQuaternionInterpolator_RegisterStreamables
 
 // @f4 0x141c43620
 namespace ns_NiQuaternionInterpolator_SaveBinary {
-class BinaryStream {
+class NiStream {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -185,21 +185,21 @@ public:
     virtual void WriteInterpolatorData(const void* data);
 };
 
-struct QuaternionInterpolator {
+struct NiQuaternionInterpolator {
     char base[0x18];
     float rotation[4];
-    const void* keyframeData;
+    const void* m_spQuaternionData;
 };
 
-extern void NiKeyBasedInterpolator_SaveBinary(QuaternionInterpolator* interpolator, BinaryStream* stream);
+extern void NiKeyBasedInterpolator_SaveBinary(NiQuaternionInterpolator* interpolator, NiStream* stream);
 
-extern void NiQuaternion_SaveBinary(float* rotation, BinaryStream* stream);
+extern void NiQuaternion_SaveBinary(float* rotation, NiStream* stream);
 
-void NiQuaternionInterpolator_SaveBinary(QuaternionInterpolator* interpolator, BinaryStream* stream)
+void NiQuaternionInterpolator_SaveBinary(NiQuaternionInterpolator* interpolator, NiStream* stream)
 {
     NiKeyBasedInterpolator_SaveBinary(interpolator, stream);
     NiQuaternion_SaveBinary(interpolator->rotation, stream);
-    stream->WriteInterpolatorData(interpolator->keyframeData);
+    stream->WriteInterpolatorData(interpolator->m_spQuaternionData);
 }
 }   // namespace ns_NiQuaternionInterpolator_SaveBinary
 
@@ -319,7 +319,7 @@ extern "C" const uint32_t NiInterpolator_INVALID_QUATERNION_m_fZ;
 extern "C" void NiKeyBasedInterpolator_ctor(void* self);
 
 // A reference-counted engine object with its count at +0x08.  src: reasoned name
-struct RefObject
+struct NiRotData
 {
     virtual void Slot0();
     volatile long m_iRefCount;   // +0x08
@@ -334,12 +334,12 @@ struct NiQuaternionInterpolator
     uint32_t   m_uiQuatY;    // +0x1c
     uint32_t   m_uiQuatZ;    // +0x20
     uint32_t   m_uiQuatW;    // +0x24
-    RefObject* m_pObject;    // +0x28
+    NiRotData* m_pObject;    // +0x28
     uint32_t   m_uiFlags30;  // +0x30
 };
 
 // Builds a quaternion interpolator around the given object.  src: reasoned name
-NiQuaternionInterpolator* NiQuaternionInterpolator_ctor_NiRotData(NiQuaternionInterpolator* self, RefObject* pObject)
+NiQuaternionInterpolator* NiQuaternionInterpolator_ctor_NiRotData(NiQuaternionInterpolator* self, NiRotData* pObject)
 {
     NiKeyBasedInterpolator_ctor(self);
     *(void**)self = NiQuaternionInterpolator_vftable;
@@ -349,7 +349,7 @@ NiQuaternionInterpolator* NiQuaternionInterpolator_ctor_NiRotData(NiQuaternionIn
     self->m_uiQuatZ = NiInterpolator_INVALID_QUATERNION_m_fY;
     self->m_uiQuatW = NiInterpolator_INVALID_QUATERNION_m_fZ;
 
-    RefObject*& rObject = self->m_pObject;
+    NiRotData*& rObject = self->m_pObject;
     rObject = pObject;
     if (pObject != 0)
         _InterlockedIncrement(&pObject->m_iRefCount);
@@ -362,19 +362,19 @@ NiQuaternionInterpolator* NiQuaternionInterpolator_ctor_NiRotData(NiQuaternionIn
 
 // @f4 0x141c43850
 namespace ns_NiQuaternionInterpolator_ctor_NiQuaternion {
-struct Object;
+struct NiQuaternionInterpolator;
 struct Arg1;
 
-struct Object
+struct NiQuaternionInterpolator
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned __int64 u28;
-	unsigned int u30;
+	unsigned int m_kQuaternionValue_m_fW;
+	unsigned int m_kQuaternionValue_m_fX;
+	unsigned int m_kQuaternionValue_m_fY;
+	unsigned int m_kQuaternionValue_m_fZ;
+	unsigned __int64 m_spQuaternionData;
+	unsigned int m_uiLastIdx;
 };
 
 struct Arg1
@@ -388,17 +388,17 @@ struct Arg1
 extern void* NiQuaternionInterpolator_vftable[];
 void NiKeyBasedInterpolator_ctor();
 
-Object* NiQuaternionInterpolator_ctor_NiQuaternion(Object* apThis, Arg1* apArg1)
+NiQuaternionInterpolator* NiQuaternionInterpolator_ctor_NiQuaternion(NiQuaternionInterpolator* apThis, Arg1* apArg1)
 {
 	NiKeyBasedInterpolator_ctor();
 	apThis->pVtable = NiQuaternionInterpolator_vftable;
-	apThis->u18 = apArg1->u0;
-	apThis->u1c = apArg1->u4;
-	apThis->u20 = apArg1->u8;
+	apThis->m_kQuaternionValue_m_fW = apArg1->u0;
+	apThis->m_kQuaternionValue_m_fX = apArg1->u4;
+	apThis->m_kQuaternionValue_m_fY = apArg1->u8;
 	unsigned int v0 = apArg1->uc;
-	apThis->u24 = v0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
+	apThis->m_kQuaternionValue_m_fZ = v0;
+	apThis->m_spQuaternionData = 0;
+	apThis->m_uiLastIdx = 0;
 	return apThis;
 }
 }   // namespace ns_NiQuaternionInterpolator_ctor_NiQuaternion
@@ -540,16 +540,16 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct NiQuaternionInterpolator
 {
 	char pad00[0x28];
-	NiRefObject* p28;
+	NiRefObject* m_spQuaternionData;
 };
-void NiKeyBasedInterpolator_dtor(Object* apThis);
+void NiKeyBasedInterpolator_dtor(NiQuaternionInterpolator* apThis);
 
-void NiQuaternionInterpolator_dtor(Object* apThis)
+void NiQuaternionInterpolator_dtor(NiQuaternionInterpolator* apThis)
 {
-	if (NiRefObject* p28 = apThis->p28)
+	if (NiRefObject* p28 = apThis->m_spQuaternionData)
 	{
 		if (_InterlockedDecrement(&p28->m_uiRefCount) == 0)
 			p28->DeleteThis();
@@ -681,7 +681,7 @@ namespace ns_NiPointer_NiRotData_Release {
 // NiPointer_NiRotData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiRotData {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -692,10 +692,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiRotData_Release(Inner* a_object);
+    void NiPointer_NiRotData_Release(NiRotData* a_object);
 };
 
-void Object::NiPointer_NiRotData_Release(Inner* a_object)
+void Object::NiPointer_NiRotData_Release(NiRotData* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();
@@ -705,28 +705,28 @@ void Object::NiPointer_NiRotData_Release(Inner* a_object)
 
 // @f4 0x141c43fe0
 namespace ns_NiQuaternionInterpolator_SetQuaternionData {
-struct RefObject {
+struct NiRotData {
     void* vtable;
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct RefHolder {
+struct NiQuaternionInterpolator {
     uint8_t unk00[0x28];
-    RefObject* object;
+    NiRotData* m_spQuaternionData;
 };
 
-void NiQuaternionInterpolator_SetQuaternionData(RefHolder* holder, RefObject* incoming)
+void NiQuaternionInterpolator_SetQuaternionData(NiQuaternionInterpolator* holder, NiRotData* incoming)
 {
-    RefObject* previous = holder->object;
+    NiRotData* previous = holder->m_spQuaternionData;
     if (previous != incoming) {
         if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->m_uiRefCount);
 
-        holder->object = incoming;
+        holder->m_spQuaternionData = incoming;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0) {
+        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0) {
             void* vtable = previous->vtable;
-            ((void(__fastcall*)(RefObject*))((*(void***)((char*)vtable + 8))))(previous);
+            ((void(__fastcall*)(NiRotData*))((*(void***)((char*)vtable + 8))))(previous);
         }
     }
 }

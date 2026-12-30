@@ -343,12 +343,12 @@ extern "C" void BSGFxFunctionBase_dtor(BSGFxFunctionBase* self)
 
 // @f4 0x1420f05c0
 namespace ns_BSGFxFunctionBase_scalar_deleting_dtor {
-struct Object;
+struct BSGFxFunctionBase;
 
-struct Object
+struct BSGFxFunctionBase
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* pHandler; // +0x8
     unsigned char m10; // +0x10
 };
 
@@ -361,14 +361,14 @@ void* BSFixedStringCS_dtor(void*);
 void* BSGFxFunctionHandler_ClearFunctionHandler(void*, int);
 void* Scaleform_RefCountImpl_Release(void*);
 
-void* BSGFxFunctionBase_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSGFxFunctionBase_scalar_deleting_dtor(BSGFxFunctionBase* apArg1, int apArg2)
 {
     apArg1->m0 = BSGFxFunctionBase_vftable;
-    BSGFxFunctionHandler_ClearFunctionHandler(apArg1->m8, apArg2);
+    BSGFxFunctionHandler_ClearFunctionHandler(apArg1->pHandler, apArg2);
     BSFixedStringCS_dtor(&apArg1->m10);
-    if (apArg1->m8 != 0)
+    if (apArg1->pHandler != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m8);
+        Scaleform_RefCountImpl_Release(apArg1->pHandler);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -388,13 +388,13 @@ extern "C" void BSGFxFunctionHandler_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct BSGFxFunctionHandler
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *BSGFxFunctionHandler_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::BSGFxFunctionHandler_scalar_deleting_dtor(unsigned int flag)
+void *BSGFxFunctionHandler::BSGFxFunctionHandler_scalar_deleting_dtor(unsigned int flag)
 {
     BSGFxFunctionHandler_dtor(this);
 

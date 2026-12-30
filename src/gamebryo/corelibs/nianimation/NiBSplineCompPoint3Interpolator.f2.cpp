@@ -68,15 +68,15 @@ bool NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator_IsEqual(Ni
 }
 
 // @f4 0x141c37a40
-struct Vec3
+struct NiPoint3
 {
     float x, y, z;
-    Vec3()
+    NiPoint3()
     {}
-    Vec3(float inX, float inY, float inZ) : x(inX), y(inY), z(inZ)
+    NiPoint3(float inX, float inY, float inZ) : x(inX), y(inY), z(inZ)
     {}
 };
-struct SplinePath
+struct NiBSplineData
 {
     void __thiscall NiBSplineData_GetCompactedValueDegree3(float time, float* output, unsigned int count, void* offset, unsigned int index,
                                  float scale, float bias);
@@ -88,16 +88,16 @@ struct SplineEvaluationState
     float reserved;
     float startTime;
     float endTime;
-    SplinePath* spline;
+    NiBSplineData* spline;
     void* componentOffset;
-    Vec3 lastValue;
+    NiPoint3 lastValue;
     unsigned int controlPointIndex;
     float scale;
     float bias;
 
-    bool __thiscall NiBSplineCompPoint3Interpolator_Update_NiPoint3(float time, unsigned int unused, Vec3* out);
+    bool __thiscall NiBSplineCompPoint3Interpolator_Update_NiPoint3(float time, unsigned int unused, NiPoint3* out);
 };
-bool SplineEvaluationState::NiBSplineCompPoint3Interpolator_Update_NiPoint3(float time, unsigned int unused, Vec3* out)
+bool SplineEvaluationState::NiBSplineCompPoint3Interpolator_Update_NiPoint3(float time, unsigned int unused, NiPoint3* out)
 
 {
 
@@ -121,7 +121,7 @@ bool SplineEvaluationState::NiBSplineCompPoint3Interpolator_Update_NiPoint3(floa
 
         spline->NiBSplineData_GetCompactedValueDegree3(normalized, samples, 3, componentOffset, controlPointIndex, scale, bias);
 
-        Vec3 updatedValue(samples[0], samples[1], samples[2]);
+        NiPoint3 updatedValue(samples[0], samples[1], samples[2]);
 
         lastValue.x=updatedValue.x; lastValue.y=updatedValue.y;lastValue.z=updatedValue.z;
 

@@ -13,24 +13,24 @@ struct hkArrayHeader {
 
 void hknpEaseConstraintsAction_restoreLimits(hkContext* context, hkArrayHeader* first, hkArrayHeader* second);
 
-struct hkTimedArrays {
+struct hknpEaseConstraintsAction {
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_userData;
+    void* m_bodyIds_m_data;
     void* unk20;
-    float time;       // +0x28
-    uint32_t unk2C;
-    hkArrayHeader first;   // +0x30
-    hkArrayHeader second;  // +0x40
+    float m_duration;       // +0x28
+    uint32_t m_timePassed;
+    hkArrayHeader m_constraintIds;   // +0x30
+    hkArrayHeader m_originalLimits;  // +0x40
 
     void hknpEaseConstraintsAction_restoreConstraints(hkContext* context, float newTime);
 };
 
 // Sets the time and clears the counter; at time zero both arrays are handed to the context.
-void hkTimedArrays::hknpEaseConstraintsAction_restoreConstraints(hkContext* context, float newTime) {
-    time = newTime;
-    unk2C = 0;
+void hknpEaseConstraintsAction::hknpEaseConstraintsAction_restoreConstraints(hkContext* context, float newTime) {
+    m_duration = newTime;
+    m_timePassed = 0;
     if (newTime == 0.0f)
-        hknpEaseConstraintsAction_restoreLimits(context, &first, &second);
+        hknpEaseConstraintsAction_restoreLimits(context, &m_constraintIds, &m_originalLimits);
 }

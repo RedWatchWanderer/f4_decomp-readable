@@ -3073,9 +3073,9 @@ public:
     }
 };
 struct Process;
-struct Cell {
+struct TESObjectCELL {
     char form[0x44];
-    unsigned char state;
+    unsigned char cCellState;
 };
 class Actor {
 public:
@@ -3358,7 +3358,7 @@ public:
     char form[0x18];
     ReferenceCount refCount;
     char referenceFields[0x88];
-    Cell* cell;
+    TESObjectCELL* cell;
     char rotation[0x10];
     NiPoint3 position;
     char actorFields[0x224];
@@ -3531,7 +3531,7 @@ ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
             return ACTOR_LOS_NONE;
     }
     unsigned visiblePoint = 0;
-    if (this->cell && this->cell->state == 8) {
+    if (this->cell && this->cell->cCellState == 8) {
         RayQuery ray;
         bhkPickData_ctor_BGSProcedureRange(&ray);
         CollectorGuard collectorGuard;

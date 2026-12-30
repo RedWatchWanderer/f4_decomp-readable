@@ -6,10 +6,10 @@
 
 // @f4 0x1424764d0
 namespace ns_Scaleform_Render_GlyphFitter_ctor {
-struct Object;
+struct GlyphFitter;
 struct Object2;
 
-struct Object
+struct GlyphFitter
 {
     void* m0; // +0x0
     int m8; // +0x8
@@ -56,7 +56,7 @@ struct Object2
 
 extern unsigned char Scaleform_Render_GlyphFitter_vftable[];
 
-Object* Scaleform_Render_GlyphFitter_ctor(Object* apArg1, void* apArg2, int apArg3)
+GlyphFitter* Scaleform_Render_GlyphFitter_ctor(GlyphFitter* apArg1, void* apArg2, int apArg3)
 {
     apArg1->m8 = apArg3;
     apArg1->m0 = Scaleform_Render_GlyphFitter_vftable;
@@ -223,8 +223,8 @@ struct Block
 
 void Scaleform_Render_LinearHeap_ClearAndRelease(Block* block);
 
-struct Owner { char pad[0x10]; Block block; };
-void Scaleform_Render_GlyphFitter_Clear(Owner* self)
+struct GlyphFitter { char pad[0x10]; Block block; };
+void Scaleform_Render_GlyphFitter_Clear(GlyphFitter* self)
 {
 
     self->block.f40 = 0;
@@ -350,7 +350,7 @@ float Scaleform_Render_GlyphFitter_GetLastX(GlyphFitter* pGlyphFitter) // src: P
 namespace ns_Scaleform_Render_GlyphFitter_GetLastY {
 // Scaleform_Render_GlyphFitter_GetLastY: returns the float at +0x11C.
 // src: reasoned (name unknown)
-struct Object {
+struct GlyphFitter {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -392,7 +392,7 @@ struct Object {
     float Scaleform_Render_GlyphFitter_GetLastY();
 };
 
-float Object::Scaleform_Render_GlyphFitter_GetLastY()
+float GlyphFitter::Scaleform_Render_GlyphFitter_GetLastY()
 {
     return value;
 }
@@ -546,13 +546,13 @@ void GlyphFitter::LineTo(float x, float y)
 
 // @f4 0x142476ab0
 namespace ns_Scaleform_Render_GlyphFitter_MoveTo {
-struct PathCommand
+struct ContourType
 {
 	uint32_t index;  // 00
 	uint32_t type;   // 04
 };
 
-struct PathVertex
+struct VertexType
 {
 	int16_t x;  // 00
 	int16_t y;  // 02
@@ -560,30 +560,30 @@ struct PathVertex
 
 struct HashTbl
 {
-	void PushBack(const PathCommand& a_value);
+	void PushBack(const ContourType& a_value);
 
 	uint64_t      unk00;     // 00
 	size_t        size;      // 08
 	size_t        numPages;  // 10
 	uint64_t      unk18;     // 18
-	PathCommand** pages;     // 20
+	ContourType** pages;     // 20
 };
 
 struct LocalHashTbl
 {
-	void PushBack(const PathVertex& a_value);
+	void PushBack(const VertexType& a_value);
 
 	uint64_t     unk00;     // 00
 	size_t       size;      // 08
 	size_t       numPages;  // 10
 	uint64_t     unk18;     // 18
-	PathVertex** pages;     // 20
+	VertexType** pages;     // 20
 };
 
 void* ReserveSlot(HashTbl* a_table, size_t a_page);
 void* LocalReserveSlot(LocalHashTbl* a_table, size_t a_page);
 
-inline void HashTbl::PushBack(const PathCommand& a_value)
+inline void HashTbl::PushBack(const ContourType& a_value)
 {
 	size_t page = size >> 2;
 	if (page >= numPages)
@@ -592,7 +592,7 @@ inline void HashTbl::PushBack(const PathCommand& a_value)
 	++size;
 }
 
-inline void LocalHashTbl::PushBack(const PathVertex& a_value)
+inline void LocalHashTbl::PushBack(const VertexType& a_value)
 {
 	size_t page = size >> 4;
 	if (page >= numPages)
@@ -601,7 +601,7 @@ inline void LocalHashTbl::PushBack(const PathVertex& a_value)
 	++size;
 }
 
-class PathBuilder
+class GlyphFitter
 {
 public:
 	void Scaleform_Render_GlyphFitter_MoveTo(float a_x, float a_y);
@@ -616,12 +616,12 @@ public:
 	float             startY;    // 11C
 };
 
-void PathBuilder::Scaleform_Render_GlyphFitter_MoveTo(float a_x, float a_y)
+void GlyphFitter::Scaleform_Render_GlyphFitter_MoveTo(float a_x, float a_y)
 {
-	PathCommand command;
+	ContourType command;
 	command.index = static_cast<uint32_t>(vertices.size);
 	command.type = 1;
-	PathVertex vertex;
+	VertexType vertex;
 	vertex.x = static_cast<int16_t>(a_x);
 	vertex.y = static_cast<int16_t>(a_y);
 	commands.PushBack(command);
@@ -1223,7 +1223,7 @@ void GlyphFitter::computeLerpRamp(FitDir dir, int unitsPerPixel, int middle,
 
 // @f4 0x142477540
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_ContourType {
-struct Element
+struct ContourType
 {
     uint64_t unknown000;
 };
@@ -1234,12 +1234,12 @@ struct Object
     uint64_t count;
     uint64_t capacity;
     uint8_t unknown018[0x8];
-    Element** blocks;
+    ContourType** blocks;
 };
 
 void Scaleform_Render_ArrayPaged_allocPage_ContourType(Object* object, uint64_t blockIndex);
 
-Element* Scaleform_Render_ArrayPaged_dataPtr_ContourType(Object* object)
+ContourType* Scaleform_Render_ArrayPaged_dataPtr_ContourType(Object* object)
 {
     uint64_t blockIndex = object->count >> 2;
     if (blockIndex >= object->capacity)
@@ -1247,14 +1247,14 @@ Element* Scaleform_Render_ArrayPaged_dataPtr_ContourType(Object* object)
         Scaleform_Render_ArrayPaged_allocPage_ContourType(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->count & 3;
-    Element* block = object->blocks[blockIndex];
+    ContourType* block = object->blocks[blockIndex];
     return &block[slot];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_ContourType
 
 // @f4 0x142477580
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_GlyphFitter_VertexType {
-struct Element
+struct VertexType
 {
     uint32_t unknown000;
 };
@@ -1265,12 +1265,12 @@ struct Object
     uint64_t count;
     uint64_t capacity;
     uint8_t unknown018[0x8];
-    Element** blocks;
+    VertexType** blocks;
 };
 
 void Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(Object* object, uint64_t blockIndex);
 
-Element* Scaleform_Render_ArrayPaged_dataPtr_GlyphFitter_VertexType(Object* object)
+VertexType* Scaleform_Render_ArrayPaged_dataPtr_GlyphFitter_VertexType(Object* object)
 {
     uint64_t blockIndex = object->count >> 4;
     if (blockIndex >= object->capacity)
@@ -1278,7 +1278,7 @@ Element* Scaleform_Render_ArrayPaged_dataPtr_GlyphFitter_VertexType(Object* obje
         Scaleform_Render_ArrayPaged_allocPage_GlyphFitter_VertexType(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->count & 0xf;
-    Element* block = object->blocks[blockIndex];
+    VertexType* block = object->blocks[blockIndex];
     return &block[slot];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_GlyphFitter_VertexType

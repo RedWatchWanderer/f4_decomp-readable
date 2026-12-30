@@ -136,23 +136,23 @@ void* NiTextKey_ctor_NiTextKeyExtraData(void* apArg1)
 
 // @f4 0x141c46d80
 namespace ns_NiTextKeyExtraData_ctor {
-struct Object
+struct NiTextKeyExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
+	unsigned int m_uiNumKeys;
 	char pad1c[0x4];
-	unsigned __int64 u20;
+	unsigned __int64 m_pKeys;
 };
 extern void* NiTextKeyExtraData_vftable[];
-void NiExtraData_ctor(Object* apThis);
+void NiExtraData_ctor(NiTextKeyExtraData* apThis);
 
-Object* NiTextKeyExtraData_ctor(Object* apThis)
+NiTextKeyExtraData* NiTextKeyExtraData_ctor(NiTextKeyExtraData* apThis)
 {
 	NiExtraData_ctor(apThis);
 	apThis->pVtable = NiTextKeyExtraData_vftable;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->m_uiNumKeys = 0;
+	apThis->m_pKeys = 0;
 	return apThis;
 }
 }   // namespace ns_NiTextKeyExtraData_ctor
@@ -236,30 +236,30 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 // src: reasoned - vector deleting destructor of a 16-byte element type (count stored 8 bytes before the array).
-struct PooledElement
+struct NiTextKey
 {
-	~PooledElement() { NiTextKey_dtor(); }
+	~NiTextKey() { NiTextKey_dtor(); }
 
 	void NiTextKey_dtor() throw();  // destructor body
 	void* NiTextKey_vector_deleting_dtor(uint32_t a_flags);
 
 	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
+	uint64_t m_kText;  // 08
 };
 
-void* PooledElement::NiTextKey_vector_deleting_dtor(uint32_t a_flags)
+void* NiTextKey::NiTextKey_vector_deleting_dtor(uint32_t a_flags)
 {
 	if (a_flags & 2) {
 		int32_t* header = reinterpret_cast<int32_t*>(this) - 2;
 		int32_t count = *header;
-		PooledElement* element = this + count;
+		NiTextKey* element = this + count;
 		while (--count >= 0)
-			(--element)->~PooledElement();
+			(--element)->~NiTextKey();
 		if (a_flags & 1)
 			MemoryManager::GetSingleton().Deallocate(header, false);
 		return header;
 	}
-	this->~PooledElement();
+	this->~NiTextKey();
 	if (a_flags & 1)
 		MemoryManager::GetSingleton().Deallocate(this, false);
 	return this;

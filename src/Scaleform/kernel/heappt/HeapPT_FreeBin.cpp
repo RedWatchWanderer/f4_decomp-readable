@@ -3,9 +3,9 @@
 
 // @f4 0x1422f2120
 namespace ns_Scaleform_HeapPT_FreeBin_ctor {
-struct Object;
+struct FreeBin;
 
-struct Object
+struct FreeBin
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -21,7 +21,7 @@ struct Object
 
 void memset_2(void*, int, int);
 
-void* Scaleform_HeapPT_FreeBin_ctor(Object* apArg1)
+void* Scaleform_HeapPT_FreeBin_ctor(FreeBin* apArg1)
 {
     apArg1->m0 = 0;
     memset_2(&apArg1->m8, 0, 0x200);
@@ -36,9 +36,9 @@ void* Scaleform_HeapPT_FreeBin_ctor(Object* apArg1)
 
 // @f4 0x1422f2190
 namespace ns_Scaleform_HeapPT_ListBin_ctor {
-struct Object;
+struct ListBin;
 
-struct Object
+struct ListBin
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -46,7 +46,7 @@ struct Object
 
 void memset_2(void*, int, int);
 
-void* Scaleform_HeapPT_ListBin_ctor(Object* apArg1)
+void* Scaleform_HeapPT_ListBin_ctor(ListBin* apArg1)
 {
     apArg1->m0 = 0;
     memset_2(&apArg1->m8, 0, 0x200);
@@ -56,9 +56,9 @@ void* Scaleform_HeapPT_ListBin_ctor(Object* apArg1)
 
 // @f4 0x1422f21c0
 namespace ns_Scaleform_HeapPT_TreeBin_ctor {
-struct Object;
+struct TreeBin;
 
-struct Object
+struct TreeBin
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -66,7 +66,7 @@ struct Object
 
 void memset_2(void*, int, int);
 
-void* Scaleform_HeapPT_TreeBin_ctor(Object* apArg1)
+void* Scaleform_HeapPT_TreeBin_ctor(TreeBin* apArg1)
 {
     apArg1->m0 = 0;
     memset_2(&apArg1->m8, 0, 0x200);
@@ -1304,21 +1304,21 @@ void Scaleform::HeapPT::FreeBin::Push(uint8_t* node) {
 
 // @f4 0x1422f2f60
 namespace ns_Scaleform_HeapPT_ListBin_PushNode {
-struct ListNode
+struct BinLNode
 {
-    ListNode* prev;
-    ListNode* next;
+    BinLNode* prev;
+    BinLNode* next;
 };
 
-struct ListHead
+struct ListBin
 {
     uint64_t bitmask;
-    ListNode* buckets[1];
+    BinLNode* buckets[1];
 };
 
-void Scaleform_HeapPT_ListBin_PushNode(ListHead* head, uint64_t index, ListNode* node)
+void Scaleform_HeapPT_ListBin_PushNode(ListBin* head, uint64_t index, BinLNode* node)
 {
-    ListNode* existing = head->buckets[index];
+    BinLNode* existing = head->buckets[index];
 
     if (existing != 0)
     {
@@ -1456,9 +1456,9 @@ namespace Scaleform
 
 // @f4 0x1422f30e0
 namespace ns_Scaleform_HeapPT_FreeBin_Reset {
-struct Object;
+struct FreeBin;
 
-struct Object
+struct FreeBin
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -1474,7 +1474,7 @@ struct Object
 
 void memset_2(void*, int, int);
 
-void Scaleform_HeapPT_FreeBin_Reset(Object* apArg1)
+void Scaleform_HeapPT_FreeBin_Reset(FreeBin* apArg1)
 {
     apArg1->m0 = 0;
     memset_2(&apArg1->m8, 0, 0x200);

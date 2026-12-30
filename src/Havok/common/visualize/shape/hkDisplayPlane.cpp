@@ -48,7 +48,7 @@ namespace ns_hkDisplayPlane_buildGeometry {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct hkDisplayPlane;
 
 struct Object
 {
@@ -75,10 +75,10 @@ struct Object3
     unsigned int m2c; // +0x2c
 };
 
-struct Object4
+struct hkDisplayPlane
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_geometry; // +0x10
     uint8_t pad18[0x58];
     unsigned char m70; // +0x70
     uint8_t pad71[0xf];
@@ -94,7 +94,7 @@ extern unsigned char hkGeometry_vftable[];
 void hkGeometryUtils_createPlaneGeometry(void*, void*, void*, void*, Object3*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hkDisplayPlane_buildGeometry(Object4* apArg1)
+void hkDisplayPlane_buildGeometry(hkDisplayPlane* apArg1)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Object3* result2 = result->m58->vf1(0x30);
@@ -115,7 +115,7 @@ void hkDisplayPlane_buildGeometry(Object4* apArg1)
     {
         value3 = 0;
     }
-    apArg1->m10 = value3;
+    apArg1->m_geometry = value3;
     hkGeometryUtils_createPlaneGeometry(&apArg1->m70, &apArg1->m90, &apArg1->m80, &apArg1->ma0, value3);
 }
 }   // namespace ns_hkDisplayPlane_buildGeometry
@@ -143,16 +143,16 @@ void** hkDisplayPlane_getNormal(UnkContainer* p) { return &p->field70; }
 
 // @f4 0x141aaaa70
 namespace ns_hkDisplayPlane_getCenter {
-struct Object;
+struct hkDisplayPlane;
 
-struct Object
+struct hkDisplayPlane
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
 };
 
 
-void* hkDisplayPlane_getCenter(Object* apArg1)
+void* hkDisplayPlane_getCenter(hkDisplayPlane* apArg1)
 {
     return &apArg1->m80;
 }
@@ -160,16 +160,16 @@ void* hkDisplayPlane_getCenter(Object* apArg1)
 
 // @f4 0x141aaaa80
 namespace ns_hkDisplayPlane_getPerpToNormal {
-struct Object;
+struct hkDisplayPlane;
 
-struct Object
+struct hkDisplayPlane
 {
     uint8_t pad0[0x90];
     unsigned char m90; // +0x90
 };
 
 
-void* hkDisplayPlane_getPerpToNormal(Object* apArg1)
+void* hkDisplayPlane_getPerpToNormal(hkDisplayPlane* apArg1)
 {
     return &apArg1->m90;
 }
@@ -177,16 +177,16 @@ void* hkDisplayPlane_getPerpToNormal(Object* apArg1)
 
 // @f4 0x141aaaa90
 namespace ns_hkDisplayPlane_getExtents {
-struct Object;
+struct hkDisplayPlane;
 
-struct Object
+struct hkDisplayPlane
 {
     uint8_t pad0[0xa0];
     unsigned char ma0; // +0xa0
 };
 
 
-void* hkDisplayPlane_getExtents(Object* apArg1)
+void* hkDisplayPlane_getExtents(hkDisplayPlane* apArg1)
 {
     return &apArg1->ma0;
 }

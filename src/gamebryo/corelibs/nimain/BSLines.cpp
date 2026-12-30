@@ -193,14 +193,14 @@ extern "C" void BSLines_dtor(void* self)
 
 // @f4 0x142976760
 namespace ns_BSLines_scalar_deleting_dtor {
-struct Object;
+struct BSLines;
 struct Object2;
 
-struct Object
+struct BSLines
 {
     void* m0; // +0x0
     uint8_t pad8[0x140];
-    void* m148; // +0x148
+    void* pRendererData; // +0x148
 };
 
 struct Object2
@@ -235,14 +235,14 @@ extern Object2* IRendererResourceManager_pInstance;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSLines_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, unsigned char);
+void* MemoryManager_Deallocate(void*, BSLines*, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* BSGeometry_dtor(Object*);
-void* BSGeometry_SetRendererData(Object*, int);
+void* BSGeometry_dtor(BSLines*);
+void* BSGeometry_SetRendererData(BSLines*, int);
 
-Object* BSLines_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BSLines* BSLines_scalar_deleting_dtor(BSLines* apArg1, int apArg2)
 {
-    void* value = apArg1->m148;
+    void* value = apArg1->pRendererData;
     apArg1->m0 = BSLines_vftable;
     if (value != 0)
     {

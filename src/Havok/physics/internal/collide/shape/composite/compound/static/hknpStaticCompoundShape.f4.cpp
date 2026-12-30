@@ -1768,15 +1768,15 @@ struct Element {
     uint64_t field_28;
 };
 
-struct Box {
+struct hkAabb {
     __m128 lower;
     __m128 upper;
 };
 
 struct Query {
     void* argument;
-    Box first;
-    Box second;
+    hkAabb first;
+    hkAabb second;
 };
 
 struct Owner;
@@ -1862,7 +1862,7 @@ struct LocalArray {
 
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape(Owner* owner, LocalArray* array, Query* query);
 
-void hkcdTreeQueries_aabbOverlapsNearMiss_hknpStaticCompoundShapeTree(Owner* owner, const Box* first, void* argument, Box* second)
+void hkcdTreeQueries_aabbOverlapsNearMiss_hknpStaticCompoundShapeTree(Owner* owner, const hkAabb* first, void* argument, hkAabb* second)
 {
     Query query = { argument, *first, *second };
     {
@@ -3560,60 +3560,60 @@ struct hkcdTreeQueries {
     static void unary(const TreeType& tree, Stack& stack, Wrapper& wrapper);
 };
 
-struct Param0 {
-    void* m_0;
-    void* m_8;
+struct hknpCollisionQueryContext {
+    void* m_dispatcher;
+    void* m_shapeTagCodec;
 };
 
-struct Param1 {
+struct hknpAabbQuery {
     char pad0[0x20];
     hkAabb m_aabb;
 };
 
-struct TreeHolder {
+struct hknpStaticCompoundShapeData {
     char pad0[0x10];
     hknpStaticCompoundShapeTree m_tree;
 };
 
-struct CompoundShape {
+struct hknpStaticCompoundShape {
     char pad0[0xc0];
-    TreeHolder* m_treeHolder;
+    hknpStaticCompoundShapeData* m_boundingVolumeData;
 };
 
-struct Param4 {
+struct hknpShapeQueryInfo {
     char pad0[0x28];
-    void* m_28;
+    void* m_shapeKeyMask;
 };
 
 typedef hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::AabbOverlaps<1, hkArray<hkUint32> > QueryType;
 typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0> QueriesType;
 
 void hknpCompoundShapeInternals_queryAabbImpl_1_hkArray(
-    Param0* a,
-    const Param1* b,
+    hknpCollisionQueryContext* a,
+    const hknpAabbQuery* b,
     void* c,
-    CompoundShape* shape,
-    Param4* targetShapeInfo,
+    hknpStaticCompoundShape* shape,
+    hknpShapeQueryInfo* targetShapeInfo,
     void* targetShapeFilterData,
     void* collector,
     hkAabb* nearMiss)
 {
     QueryType query;
     query.m_shape = shape;
-    query.m_p4_28 = targetShapeInfo->m_28;
+    query.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
     query.m_aabb = b->m_aabb;
     query.m_a = a;
     query.m_b = (void*)b;
     query.m_c = c;
     query.m_p5 = targetShapeFilterData;
     query.m_p4 = targetShapeInfo;
-    query.m_a_8 = a->m_8;
+    query.m_a_8 = a->m_shapeTagCodec;
     query.m_p6 = collector;
 
     if (nearMiss) {
-        QueriesType::aabbOverlapsNearMiss(shape->m_treeHolder->m_tree, query.m_aabb, query, *nearMiss);
+        QueriesType::aabbOverlapsNearMiss(shape->m_boundingVolumeData->m_tree, query.m_aabb, query, *nearMiss);
     } else {
-        const hknpStaticCompoundShapeTree& tree = shape->m_treeHolder->m_tree;
+        const hknpStaticCompoundShapeTree& tree = shape->m_boundingVolumeData->m_tree;
         QueriesType::AabbOverlapsNoEarlyExitWrapper<QueryType> wrapper;
         wrapper.m_aabb = query.m_aabb;
         wrapper.m_query = &query;
@@ -3706,60 +3706,60 @@ struct hkcdTreeQueries {
     static void unary(const TreeType& tree, Stack& stack, Wrapper& wrapper);
 };
 
-struct Param0 {
-    void* m_0;
-    void* m_8;
+struct hknpCollisionQueryContext {
+    void* m_dispatcher;
+    void* m_shapeTagCodec;
 };
 
-struct Param1 {
+struct hknpAabbQuery {
     char pad0[0x20];
     hkAabb m_aabb;
 };
 
-struct TreeHolder {
+struct hknpStaticCompoundShapeData {
     char pad0[0x10];
     hknpStaticCompoundShapeTree m_tree;
 };
 
-struct CompoundShape {
+struct hknpStaticCompoundShape {
     char pad0[0xc0];
-    TreeHolder* m_treeHolder;
+    hknpStaticCompoundShapeData* m_boundingVolumeData;
 };
 
-struct Param4 {
+struct hknpShapeQueryInfo {
     char pad0[0x28];
-    void* m_28;
+    void* m_shapeKeyMask;
 };
 
 typedef hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::AabbOverlaps<1, hknpCollisionQueryCollector > QueryType;
 typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0> QueriesType;
 
 void hknpCompoundShapeInternals_queryAabbImpl_1_hknpCollisionQueryCollector(
-    Param0* a,
-    const Param1* b,
+    hknpCollisionQueryContext* a,
+    const hknpAabbQuery* b,
     void* c,
-    CompoundShape* shape,
-    Param4* targetShapeInfo,
+    hknpStaticCompoundShape* shape,
+    hknpShapeQueryInfo* targetShapeInfo,
     void* targetShapeFilterData,
     void* collector,
     hkAabb* nearMiss)
 {
     QueryType query;
     query.m_shape = shape;
-    query.m_p4_28 = targetShapeInfo->m_28;
+    query.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
     query.m_aabb = b->m_aabb;
     query.m_a = a;
     query.m_b = (void*)b;
     query.m_c = c;
     query.m_p5 = targetShapeFilterData;
     query.m_p4 = targetShapeInfo;
-    query.m_a_8 = a->m_8;
+    query.m_a_8 = a->m_shapeTagCodec;
     query.m_p6 = collector;
 
     if (nearMiss) {
-        QueriesType::aabbOverlapsNearMiss(shape->m_treeHolder->m_tree, query.m_aabb, query, *nearMiss);
+        QueriesType::aabbOverlapsNearMiss(shape->m_boundingVolumeData->m_tree, query.m_aabb, query, *nearMiss);
     } else {
-        const hknpStaticCompoundShapeTree& tree = shape->m_treeHolder->m_tree;
+        const hknpStaticCompoundShapeTree& tree = shape->m_boundingVolumeData->m_tree;
         QueriesType::AabbOverlapsNoEarlyExitWrapper<QueryType> wrapper;
         wrapper.m_aabb = query.m_aabb;
         wrapper.m_query = &query;
@@ -3852,60 +3852,60 @@ struct hkcdTreeQueries {
     static void unary(const TreeType& tree, Stack& stack, Wrapper& wrapper);
 };
 
-struct Param0 {
-    void* m_0;
-    void* m_8;
+struct hknpCollisionQueryContext {
+    void* m_dispatcher;
+    void* m_shapeTagCodec;
 };
 
-struct Param1 {
+struct hknpAabbQuery {
     char pad0[0x20];
     hkAabb m_aabb;
 };
 
-struct TreeHolder {
+struct hknpStaticCompoundShapeData {
     char pad0[0x10];
     hknpStaticCompoundShapeTree m_tree;
 };
 
-struct CompoundShape {
+struct hknpStaticCompoundShape {
     char pad0[0xc0];
-    TreeHolder* m_treeHolder;
+    hknpStaticCompoundShapeData* m_boundingVolumeData;
 };
 
-struct Param4 {
+struct hknpShapeQueryInfo {
     char pad0[0x28];
-    void* m_28;
+    void* m_shapeKeyMask;
 };
 
 typedef hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::AabbOverlaps<0, hkArray<hkUint32> > QueryType;
 typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0> QueriesType;
 
 void hknpCompoundShapeInternals_queryAabbImpl_0_hkArray(
-    Param0* a,
-    const Param1* b,
+    hknpCollisionQueryContext* a,
+    const hknpAabbQuery* b,
     void* c,
-    CompoundShape* shape,
-    Param4* targetShapeInfo,
+    hknpStaticCompoundShape* shape,
+    hknpShapeQueryInfo* targetShapeInfo,
     void* targetShapeFilterData,
     void* collector,
     hkAabb* nearMiss)
 {
     QueryType query;
     query.m_shape = shape;
-    query.m_p4_28 = targetShapeInfo->m_28;
+    query.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
     query.m_aabb = b->m_aabb;
     query.m_a = a;
     query.m_b = (void*)b;
     query.m_c = c;
     query.m_p5 = targetShapeFilterData;
     query.m_p4 = targetShapeInfo;
-    query.m_a_8 = a->m_8;
+    query.m_a_8 = a->m_shapeTagCodec;
     query.m_p6 = collector;
 
     if (nearMiss) {
-        QueriesType::aabbOverlapsNearMiss(shape->m_treeHolder->m_tree, query.m_aabb, query, *nearMiss);
+        QueriesType::aabbOverlapsNearMiss(shape->m_boundingVolumeData->m_tree, query.m_aabb, query, *nearMiss);
     } else {
-        const hknpStaticCompoundShapeTree& tree = shape->m_treeHolder->m_tree;
+        const hknpStaticCompoundShapeTree& tree = shape->m_boundingVolumeData->m_tree;
         QueriesType::AabbOverlapsNoEarlyExitWrapper<QueryType> wrapper;
         wrapper.m_aabb = query.m_aabb;
         wrapper.m_query = &query;
@@ -3998,60 +3998,60 @@ struct hkcdTreeQueries {
     static void unary(const TreeType& tree, Stack& stack, Wrapper& wrapper);
 };
 
-struct Param0 {
-    void* m_0;
-    void* m_8;
+struct hknpCollisionQueryContext {
+    void* m_dispatcher;
+    void* m_shapeTagCodec;
 };
 
-struct Param1 {
+struct hknpAabbQuery {
     char pad0[0x20];
     hkAabb m_aabb;
 };
 
-struct TreeHolder {
+struct hknpStaticCompoundShapeData {
     char pad0[0x10];
     hknpStaticCompoundShapeTree m_tree;
 };
 
-struct CompoundShape {
+struct hknpStaticCompoundShape {
     char pad0[0xc0];
-    TreeHolder* m_treeHolder;
+    hknpStaticCompoundShapeData* m_boundingVolumeData;
 };
 
-struct Param4 {
+struct hknpShapeQueryInfo {
     char pad0[0x28];
-    void* m_28;
+    void* m_shapeKeyMask;
 };
 
 typedef hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::AabbOverlaps<0, hknpCollisionQueryCollector > QueryType;
 typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0> QueriesType;
 
 void hknpCompoundShapeInternals_queryAabbImpl_0_hknpCollisionQueryCollector(
-    Param0* a,
-    const Param1* b,
+    hknpCollisionQueryContext* a,
+    const hknpAabbQuery* b,
     void* c,
-    CompoundShape* shape,
-    Param4* targetShapeInfo,
+    hknpStaticCompoundShape* shape,
+    hknpShapeQueryInfo* targetShapeInfo,
     void* targetShapeFilterData,
     void* collector,
     hkAabb* nearMiss)
 {
     QueryType query;
     query.m_shape = shape;
-    query.m_p4_28 = targetShapeInfo->m_28;
+    query.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
     query.m_aabb = b->m_aabb;
     query.m_a = a;
     query.m_b = (void*)b;
     query.m_c = c;
     query.m_p5 = targetShapeFilterData;
     query.m_p4 = targetShapeInfo;
-    query.m_a_8 = a->m_8;
+    query.m_a_8 = a->m_shapeTagCodec;
     query.m_p6 = collector;
 
     if (nearMiss) {
-        QueriesType::aabbOverlapsNearMiss(shape->m_treeHolder->m_tree, query.m_aabb, query, *nearMiss);
+        QueriesType::aabbOverlapsNearMiss(shape->m_boundingVolumeData->m_tree, query.m_aabb, query, *nearMiss);
     } else {
-        const hknpStaticCompoundShapeTree& tree = shape->m_treeHolder->m_tree;
+        const hknpStaticCompoundShapeTree& tree = shape->m_boundingVolumeData->m_tree;
         QueriesType::AabbOverlapsNoEarlyExitWrapper<QueryType> wrapper;
         wrapper.m_aabb = query.m_aabb;
         wrapper.m_query = &query;

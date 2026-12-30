@@ -102,10 +102,10 @@ void TESRegionObject_AddToSaveArray(uint8_t* self, uint8_t* apData, int32_t aiPa
 
 // @f4 0x140294c00
 namespace ns_TESRegionObject_ctor {
-struct Object;
+struct TESRegionObject;
 struct Arg1;
 
-struct Object
+struct TESRegionObject
 {
 	void** pVtable;
 	unsigned __int64 u8;
@@ -160,7 +160,7 @@ struct Arg1
 extern void* TESRegionObject_vftable[];
 unsigned __int64 TESRegionObjectList_Copy(unsigned __int64, unsigned int);
 
-Object* TESRegionObject_ctor(Object* apThis, Arg1* apArg1)
+TESRegionObject* TESRegionObject_ctor(TESRegionObject* apThis, Arg1* apArg1)
 {
 	apThis->pVtable = TESRegionObject_vftable;
 	apThis->u8 = apArg1->u8;
@@ -329,21 +329,21 @@ bool TESRegionObject::SetMinSlopeDegrees(unsigned char acMinSlopeDegrees)
 
 // @f4 0x140294e10
 namespace ns_TESRegionObject_SetMaxSlopeDegrees {
-struct RangeNode;
+struct TESRegionObject;
 
 struct RangeLink
 {
-    RangeNode* child;
+    TESRegionObject* child;
     RangeLink* next;
 };
 
-struct RangeChildren
+struct TESRegionObjectList
 {
     void* owner;
     RangeLink first;
 };
 
-struct RangeNode
+struct TESRegionObject
 {
     const void* vtable;
     void* owner;
@@ -353,18 +353,18 @@ struct RangeNode
     uint8_t upperLimit;
     void* payload;
     void* metadata;
-    RangeNode* previous;
-    RangeNode* next;
+    TESRegionObject* previous;
+    TESRegionObject* next;
     void* context;
-    RangeChildren* children;
-    RangeNode* parent;
+    TESRegionObjectList* children;
+    TESRegionObject* parent;
 };
 
-void TESRegionObject_ConstrainData(RangeNode* node);
+void TESRegionObject_ConstrainData(TESRegionObject* node);
 
-bool TESRegionObject_SetMaxSlopeDegrees(RangeNode* node, uint8_t upperLimit)
+bool TESRegionObject_SetMaxSlopeDegrees(TESRegionObject* node, uint8_t upperLimit)
 {
-    const RangeNode* parent = node->parent;
+    const TESRegionObject* parent = node->parent;
     if (parent)
     {
         upperLimit = parent->upperLimit < upperLimit ? parent->upperLimit : upperLimit;
@@ -432,14 +432,14 @@ uint8_t TESRegionObject_SetGenerateNearRadius(uint64_t self, uint64_t asGenerate
 
 // @f4 0x140295140
 namespace ns_TESRegionObject_ConstrainData {
-struct Unk295140;
+struct TESRegionObject;
 
 struct Unk295140Node {
-    Unk295140* child;
+    TESRegionObject* child;
     Unk295140Node* next;
 };
 
-struct Unk295140 {
+struct TESRegionObject {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t unk10;
@@ -454,17 +454,17 @@ struct Unk295140 {
     uint64_t unk30;
     uint64_t unk38;
     void* unk40;
-    Unk295140* unk48;
+    TESRegionObject* unk48;
 };
 
-void TESRegionObject_ConstrainData(Unk295140* self)
+void TESRegionObject_ConstrainData(TESRegionObject* self)
 {
     Unk295140Node* node = (Unk295140Node*)self->unk40;
     if (node) {
         node = (Unk295140Node*)((char*)node + 8);
     }
 
-    Unk295140* source = self->unk48;
+    TESRegionObject* source = self->unk48;
     if (source) {
         if (self->unk15 < source->unk15) {
             self->unk15 = source->unk15;
@@ -476,7 +476,7 @@ void TESRegionObject_ConstrainData(Unk295140* self)
 
     if (node) {
         do {
-            Unk295140* child = node->child;
+            TESRegionObject* child = node->child;
             if (!child) {
                 break;
             }
@@ -712,33 +712,33 @@ uint8_t TESRegionObject_GetMaxSlopeDegrees(ByteField* self)
 // @f4 0x140295970
 namespace ns_TESRegionObject_GetMaximumZ {
 // The object this getter reads: a float at +0x20.
-struct FloatValueAt20
+struct TESRegionObject
 {
     uint64_t unk00; // 00
-    uint64_t unk08; // 08
+    uint64_t pForm; // 08
     uint64_t unk10; // 10
     uint64_t unk18; // 18
-    float value;    // 20
+    float Data_fMaximumZ;    // 20
 };
 
-float TESRegionObject_GetMaximumZ(FloatValueAt20* object)
+float TESRegionObject_GetMaximumZ(TESRegionObject* object)
 {
-    return object->value;
+    return object->Data_fMaximumZ;
 }
 }   // namespace ns_TESRegionObject_GetMaximumZ
 
 // @f4 0x140295980
 namespace ns_TESRegionObject_GetMinSlopeDegrees {
-struct Object
+struct TESRegionObject
 {
     uint8_t unk00[0x15];
-    uint8_t value; // 0x15
+    uint8_t Data_cMinSlopeDegrees; // 0x15
 };
 
 // Returns the 8-bit field at offset 0x15.
-uint32_t TESRegionObject_GetMinSlopeDegrees(const Object* object)
+uint32_t TESRegionObject_GetMinSlopeDegrees(const TESRegionObject* object)
 {
-    return object->value;
+    return object->Data_cMinSlopeDegrees;
 }
 }   // namespace ns_TESRegionObject_GetMinSlopeDegrees
 
@@ -785,34 +785,34 @@ uint64_t TESRegionObject::GetObjectA() const
 
 // @f4 0x1402959c0
 namespace ns_TESRegionObject_GetParentRadius {
-struct UnkObject {
+struct TESRegionObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pForm;
     uint64_t unk10;
-    uint16_t unk18;
+    uint16_t Data_sParentRadius;
 };
 
-unsigned int TESRegionObject_GetParentRadius(UnkObject* self) {
-    return self->unk18;
+unsigned int TESRegionObject_GetParentRadius(TESRegionObject* self) {
+    return self->Data_sParentRadius;
 }
 }   // namespace ns_TESRegionObject_GetParentRadius
 
 // @f4 0x1402959d0
 namespace ns_TESRegionObject_GetSink {
 // The object this getter reads: a float at +0x24.
-struct FloatValueAt24
+struct TESRegionObject
 {
     uint64_t unk00; // 00
-    uint64_t unk08; // 08
+    uint64_t pForm; // 08
     uint64_t unk10; // 10
     uint64_t unk18; // 18
-    uint32_t unk20; // 20
-    float value;    // 24
+    uint32_t Data_fMaximumZ; // 20
+    float Data_fSinkBase;    // 24
 };
 
-float TESRegionObject_GetSink(FloatValueAt24* object)
+float TESRegionObject_GetSink(TESRegionObject* object)
 {
-    return object->value;
+    return object->Data_fSinkBase;
 }
 }   // namespace ns_TESRegionObject_GetSink
 
@@ -836,20 +836,20 @@ float TESRegionObject_GetSinkVariance(FloatValueAt28* object)
 // @f4 0x1402959f0
 namespace ns_TESRegionObject_GetSizeVariance {
 // The object this getter reads: a float at +0x2c.
-struct FloatValueAt2C
+struct TESRegionObject
 {
     uint64_t unk00; // 00
-    uint64_t unk08; // 08
+    uint64_t pForm; // 08
     uint64_t unk10; // 10
     uint64_t unk18; // 18
     uint64_t unk20; // 20
-    uint32_t unk28; // 28
-    float value;    // 2c
+    uint32_t Data_fSinkVariance; // 28
+    float Data_fScaleVariance;    // 2c
 };
 
-float TESRegionObject_GetSizeVariance(FloatValueAt2C* object)
+float TESRegionObject_GetSizeVariance(TESRegionObject* object)
 {
-    return object->value;
+    return object->Data_fScaleVariance;
 }
 }   // namespace ns_TESRegionObject_GetSizeVariance
 
@@ -861,15 +861,15 @@ uint32_t MaskDwordAt38ByFFFFFF(const uint32_t* fields) {
 
 // @f4 0x140295a10
 namespace ns_TESRegionObject_SetColorFalloff {
-struct S {
+struct TESRegionObject {
     char pad00[0x38];
-    uint32_t f38;
+    uint32_t Data_dVertexColor;
 };
 
-void TESRegionObject_SetColorFalloff(S* self, uint32_t v)
+void TESRegionObject_SetColorFalloff(TESRegionObject* self, uint32_t v)
 {
-    uint32_t cur = self->f38;
-    self->f38 = ((v << 24) | 0xffffff) & (cur | 0xff000000);
+    uint32_t cur = self->Data_dVertexColor;
+    self->Data_dVertexColor = ((v << 24) | 0xffffff) & (cur | 0xff000000);
 }
 }   // namespace ns_TESRegionObject_SetColorFalloff
 
@@ -885,34 +885,34 @@ void TESRegionObject_SetFlags(Owner* p, bool value) { p->value = value; }
 
 // @f4 0x140295a40
 namespace ns_TESRegionObject_SetParent {
-struct UnkObject {
+struct TESRegionObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pForm;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
+    uint64_t pChildren;
+    void* pParent;
 };
 
-void TESRegionObject_SetParent(UnkObject* self, void* value) {
-    self->unk48 = value;
+void TESRegionObject_SetParent(TESRegionObject* self, void* value) {
+    self->pParent = value;
 }
 }   // namespace ns_TESRegionObject_SetParent
 
 // @f4 0x140295a50
 namespace ns_TESRegionObject_SetVertColor {
-struct S {
+struct TESRegionObject {
     char pad00[0x38];
-    uint32_t f38;
+    uint32_t Data_dVertexColor;
 };
 
-void TESRegionObject_SetVertColor(S* self, uint32_t v)
+void TESRegionObject_SetVertColor(TESRegionObject* self, uint32_t v)
 {
-    uint32_t cur = self->f38;
-    self->f38 = (v | 0xff000000) & (cur | 0xffffff);
+    uint32_t cur = self->Data_dVertexColor;
+    self->Data_dVertexColor = (v | 0xff000000) & (cur | 0xffffff);
 }
 }   // namespace ns_TESRegionObject_SetVertColor

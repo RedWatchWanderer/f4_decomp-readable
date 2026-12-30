@@ -18,7 +18,7 @@ namespace ns_NiPSysAirFieldModifier_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct Point3_NiPSysAirFieldModifier_CreateClone
+struct NiPoint3
 {
 	float x;
 	float y;
@@ -31,7 +31,7 @@ struct NiPSysAirFieldModifier
 {
 	void* vtbl;
 	char pad08[0x58];
-	Point3_NiPSysAirFieldModifier_CreateClone direction;  // +0x60
+	NiPoint3 direction;  // +0x60
 	char pad6C[0x1C];
 };
 
@@ -39,7 +39,7 @@ void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 NiPSysAirFieldModifier* NiPSysAirFieldModifier_ctor(void* memory);
 void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
-void NiPSysAirFieldModifier_SetDirection(NiPSysAirFieldModifier* self, const Point3_NiPSysAirFieldModifier_CreateClone* direction);
+void NiPSysAirFieldModifier_SetDirection(NiPSysAirFieldModifier* self, const NiPoint3* direction);
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -71,26 +71,26 @@ NiObject* NiPSysAirFieldModifier_CreateClone(NiPSysAirFieldModifier* self, NiClo
 
 // @f4 0x141c68300
 namespace ns_NiPSysAirFieldModifier_CopyMembers {
-struct Object;
+struct NiPSysAirFieldModifier;
 
-struct Member60_Object
+struct NiPoint3
 {
 	char data[0x8];
 };
 
-struct Object
+struct NiPSysAirFieldModifier
 {
 	char pad00[0x60];
-	Member60_Object k60;
+	NiPoint3 m_kDirection;
 };
 
 void NiPSysFieldModifier_CopyMembers();
 void NiPSysAirFieldModifier_SetDirection(unsigned __int64, void*);
 
-void NiPSysAirFieldModifier_CopyMembers(Object* apThis, unsigned __int64 auiArg1)
+void NiPSysAirFieldModifier_CopyMembers(NiPSysAirFieldModifier* apThis, unsigned __int64 auiArg1)
 {
 	NiPSysFieldModifier_CopyMembers();
-	NiPSysAirFieldModifier_SetDirection(auiArg1, &apThis->k60);
+	NiPSysAirFieldModifier_SetDirection(auiArg1, &apThis->m_kDirection);
 }
 }   // namespace ns_NiPSysAirFieldModifier_CopyMembers
 

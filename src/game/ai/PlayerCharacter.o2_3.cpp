@@ -4765,7 +4765,7 @@ namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveFast_BSTAr
 // or a null iterator when the array became empty.
 
 // src: PC_PDB_2019 (BGSBehaviorRootData, 32 bytes, contents not needed here)
-struct LocalBGSBehaviorRootData
+struct BGSBehaviorRootData
 {
     uint8_t pad[32];
 };
@@ -4775,10 +4775,10 @@ class Iterator
 {
 public:
     Iterator() : pItem(0) {}
-    Iterator(LocalBGSBehaviorRootData* apItem) : pItem(apItem) {}
+    Iterator(BGSBehaviorRootData* apItem) : pItem(apItem) {}
     Iterator(const Iterator& arOther) : pItem(arOther.pItem) {}
 
-    LocalBGSBehaviorRootData* pItem;
+    BGSBehaviorRootData* pItem;
 };
 
 // src: PC_PDB_2019 (BSTArray<BGSBehaviorRootData,BSScrapArrayAllocator>, reduced)
@@ -4803,7 +4803,7 @@ public:
     Iterator BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere);
 
     void* pAllocator;                       // 00
-    LocalBGSBehaviorRootData* pData;   // 08
+    BGSBehaviorRootData* pData;   // 08
     uint32_t uiCapacity;                    // 10
     uint32_t uiPad;                         // 14
     uint32_t uiSize;                        // 18
@@ -5054,34 +5054,34 @@ struct ImpactFlags {
     bool unk58;
 };
 
-struct ImpactData {
+struct PLAYER_TARGET_LOC {
     void PLAYER_TARGET_LOC_Reset();
 
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pWorld;
+    uint64_t pInterior;
+    uint64_t pTransitionTel;
     NiPoint3 position;
     NiPoint3 normal;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint32_t sourceHandle;
-    uint32_t targetHandle;
+    uint64_t pWalkThroughDoor;
+    uint64_t pfnArrivalFunc;
+    uint64_t iArrivalFuncData;
+    uint32_t hFurnitureRef;
+    uint32_t hFastTravelMarker;
     ImpactFlags flags;
 };
 
 // Resets the impact record.
-void ImpactData::PLAYER_TARGET_LOC_Reset() {
-    unk00 = 0;
-    unk08 = 0;
-    unk10 = 0;
+void PLAYER_TARGET_LOC::PLAYER_TARGET_LOC_Reset() {
+    pWorld = 0;
+    pInterior = 0;
+    pTransitionTel = 0;
     position.Assign(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
     normal.Assign(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
-    unk30 = 0;
-    unk38 = 0;
-    unk40 = 0;
-    sourceHandle = BSUntypedPointerHandle_21_5_hNull;
-    targetHandle = BSUntypedPointerHandle_21_5_hNull;
+    pWalkThroughDoor = 0;
+    pfnArrivalFunc = 0;
+    iArrivalFuncData = 0;
+    hFurnitureRef = BSUntypedPointerHandle_21_5_hNull;
+    hFastTravelMarker = BSUntypedPointerHandle_21_5_hNull;
     flags.Reset();
 }
 }   // namespace ns_PLAYER_TARGET_LOC_Reset
@@ -5311,7 +5311,7 @@ uint32_t BSTScatterTableKernel_RoundUp_BSPointerHandle(uint32_t count)
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_PlayerCharacter {
 struct Arg1;
 struct Object;
-struct Arg2;
+struct SayOnceTimeStampStruct;
 
 struct Arg1
 {
@@ -5326,12 +5326,12 @@ struct Object
 };
 #pragma pack(pop)
 
-struct Arg2
+struct SayOnceTimeStampStruct
 {
 	unsigned __int64 u0;
 };
 
-void BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_PlayerCharacter(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+void BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_PlayerCharacter(Object* apThis, Arg1* apArg1, SayOnceTimeStampStruct* apArg2)
 {
 	apThis->u0 = apArg1->u0;
 	unsigned __int64 v0 = apArg2->u0;
@@ -5889,10 +5889,10 @@ void BSTScatterTableBase_SetAtImpl_TESFaction_FriendshipFactionsStruct_BSTScatte
 namespace ns_BSTScatterTableBase_SetAtImpl_TESFaction_StolenItemValueStruct_BSTScatterTableHeapAllocator {
 struct TableKey;
 
-struct TableValue
+struct StolenItemValueStruct
 {
-    uint32_t first;
-    uint32_t second;
+    uint32_t iStolenItemValueNoCrime;
+    uint32_t iStolenItemValueCrime;
 };
 
 
@@ -5909,10 +5909,10 @@ struct PointerTable
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESFaction_StolenItemValueStruct_NoOpPreviousValueFunctor(PointerTable* table, TableEntry* entries, uint32_t hash,
-                   TableKey* const* key, const TableValue* value, bool* inserted);
+                   TableKey* const* key, const StolenItemValueStruct* value, bool* inserted);
 void BSTScatterTableBase_Rehash_StolenItemValueStruct(PointerTable* table);
 
-void BSTScatterTableBase_SetAtImpl_TESFaction_StolenItemValueStruct_BSTScatterTableHeapAllocator(PointerTable* table, TableKey* const* key, const TableValue* value)
+void BSTScatterTableBase_SetAtImpl_TESFaction_StolenItemValueStruct_BSTScatterTableHeapAllocator(PointerTable* table, TableKey* const* key, const StolenItemValueStruct* value)
 {
     uint32_t computedHash;
     BSCRC32_GenerateCRC_uint64(&computedHash, *key, 0);
@@ -5986,10 +5986,10 @@ namespace ns_TESObjectLIGH_SetColor {
 // The object this function writes. Only the one field it touches is declared; everything
 // before it is unnamed space. Modelling: nothing in the executable names this type, the pack
 // carries no class, and nothing anywhere in the image refers to the function that writes it.
-struct PackedTriple
+struct TESObjectLIGH
 {
     unsigned char space[0x150];
-    unsigned int triple;
+    unsigned int data_color;
 };
 
 // Packs three bytes into one word and stores it: the first byte lands in bits 0-7, the second
@@ -5999,9 +5999,9 @@ struct PackedTriple
 // src: TESObjectLIGH_SetColor - nothing in the executable names it: no symbol at this address, no string
 // or fourcc loaded here, no cross-reference of any kind to the address (so neither a caller nor
 // a vtable), no unwind record for it either, and no named symbol anywhere in its page block.
-void TESObjectLIGH_SetColor(PackedTriple* triple, unsigned char low, unsigned char middle, unsigned char high)
+void TESObjectLIGH_SetColor(TESObjectLIGH* triple, unsigned char low, unsigned char middle, unsigned char high)
 {
-    triple->triple = (middle * 0x100) | (high * 0x10000) | low;
+    triple->data_color = (middle * 0x100) | (high * 0x10000) | low;
 }
 }   // namespace ns_TESObjectLIGH_SetColor
 
@@ -6039,36 +6039,36 @@ void BSFadeNode_SetDrawFadingEnabled(char v)
 namespace ns_TESPackage_SetFlyProceduralFastTravelLand {
 // TESPackage_SetFlyProceduralFastTravelLand: sets or clears flag 0x4000 of the 16-bit flags at +0x2A.
 // src: reasoned (name unknown)
-struct Object {
+struct TESPackage {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint16_t unk28;  // 28
-    uint16_t flags;  // 2A
+    uint16_t PackData_iFOBehaviorFlags;  // 28
+    uint16_t PackData_iPackageSpecificFlags;  // 2A
 
     void TESPackage_SetFlyProceduralFastTravelLand(bool a_set);
 };
 
-void Object::TESPackage_SetFlyProceduralFastTravelLand(bool a_set)
+void TESPackage::TESPackage_SetFlyProceduralFastTravelLand(bool a_set)
 {
     if (a_set) {
-        flags |= 0x4000;
+        PackData_iPackageSpecificFlags |= 0x4000;
     } else {
-        flags &= ~0x4000;
+        PackData_iPackageSpecificFlags &= ~0x4000;
     }
 }
 }   // namespace ns_TESPackage_SetFlyProceduralFastTravelLand
 
 // @f4 0x140ef5510
 namespace ns_PlayerCamera_SetFreeCameraRotation {
-struct Obj {
+struct PlayerCamera {
     char m_pad[0x1a6];
-    unsigned char m_value;
+    unsigned char bFreeRotationReady;
 };
 
-void PlayerCamera_SetFreeCameraRotation(Obj* self, unsigned char v) { self->m_value = v; }
+void PlayerCamera_SetFreeCameraRotation(PlayerCamera* self, unsigned char v) { self->bFreeRotationReady = v; }
 }   // namespace ns_PlayerCamera_SetFreeCameraRotation
 
 // @f4 0x140ef5520
@@ -6083,29 +6083,29 @@ void PlayerCharacter_SetIdleChatter(void *object, uint8_t value) {
 
 // @f4 0x140ef5540
 namespace ns_BGSInstancedQuestObjective_SetInstanceID {
-struct UnknownRecord
+struct BGSInstancedQuestObjective
 {
     int unk00;
     int unk04;
-    int unk08;
+    int uiInstanceID;
 };
-void BGSInstancedQuestObjective_SetInstanceID(UnknownRecord* record, int value)
+void BGSInstancedQuestObjective_SetInstanceID(BGSInstancedQuestObjective* record, int value)
 {
-    record->unk08 = value;
+    record->uiInstanceID = value;
 }
 }   // namespace ns_BGSInstancedQuestObjective_SetInstanceID
 
 // @f4 0x140ef5550
 namespace ns_PlayerCharacter_SetLastRiddenMount {
-struct Self {
+struct PlayerCharacter {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8; void* f200; void* f208; void* f210; void* f218; void* f220; void* f228; void* f230; void* f238; void* f240; void* f248; void* f250; void* f258; void* f260; void* f268; void* f270; void* f278; void* f280; void* f288; void* f290; void* f298; void* f2a0; void* f2a8; void* f2b0; void* f2b8; void* f2c0; void* f2c8; void* f2d0; void* f2d8; void* f2e0; void* f2e8; void* f2f0; void* f2f8; void* f300; void* f308; void* f310; void* f318; void* f320; void* f328; void* f330; void* f338; void* f340; void* f348; void* f350; void* f358; void* f360; void* f368; void* f370; void* f378; void* f380; void* f388; void* f390; void* f398; void* f3a0; void* f3a8; void* f3b0; void* f3b8; void* f3c0; void* f3c8; void* f3d0; void* f3d8; void* f3e0; void* f3e8; void* f3f0; void* f3f8; void* f400; void* f408; void* f410; void* f418; void* f420; void* f428; void* f430; void* f438; void* f440; void* f448; void* f450; void* f458; void* f460; void* f468; void* f470; void* f478; void* f480; void* f488; void* f490; void* f498; void* f4a0; void* f4a8; void* f4b0; void* f4b8; void* f4c0; void* f4c8; void* f4d0; void* f4d8; void* f4e0; void* f4e8; void* f4f0; void* f4f8; void* f500; void* f508; void* f510; void* f518; void* f520; void* f528; void* f530; void* f538; void* f540; void* f548; void* f550; void* f558; void* f560; void* f568; void* f570; void* f578; void* f580; void* f588; void* f590; void* f598; void* f5a0; void* f5a8; void* f5b0; void* f5b8; void* f5c0; void* f5c8; void* f5d0; void* f5d8; void* f5e0; void* f5e8; void* f5f0; void* f5f8; void* f600; void* f608; void* f610; void* f618; void* f620; void* f628; void* f630; void* f638; void* f640; void* f648; void* f650; void* f658; void* f660; void* f668; void* f670; void* f678; void* f680; void* f688; void* f690; void* f698; void* f6a0; void* f6a8; void* f6b0; void* f6b8; void* f6c0; void* f6c8; void* f6d0; void* f6d8; void* f6e0; void* f6e8; void* f6f0; void* f6f8; void* f700; void* f708; void* f710; void* f718; void* f720; void* f728; void* f730; void* f738; void* f740; void* f748; void* f750; void* f758; void* f760; void* f768; void* f770; void* f778; void* f780; void* f788; void* f790; void* f798; void* f7a0; void* f7a8; void* f7b0; void* f7b8; void* f7c0; void* f7c8; void* f7d0; void* f7d8; void* f7e0; void* f7e8; void* f7f0; void* f7f8; void* f800; void* f808; void* f810; void* f818; void* f820; void* f828; void* f830; void* f838; void* f840; void* f848; void* f850; void* f858; void* f860; void* f868; void* f870; void* f878; void* f880; void* f888; void* f890; void* f898; void* f8a0; void* f8a8; void* f8b0; void* f8b8; void* f8c0; void* f8c8; void* f8d0; void* f8d8; void* f8e0; void* f8e8; void* f8f0; void* f8f8; void* f900; void* f908; void* f910; void* f918; void* f920; void* f928; void* f930; void* f938; void* f940; void* f948; void* f950; void* f958; void* f960; void* f968; void* f970; void* f978; void* f980; void* f988; void* f990; void* f998; void* f9a0; void* f9a8; void* f9b0; void* f9b8; void* f9c0; void* f9c8; void* f9d0; void* f9d8; void* f9e0; void* f9e8; void* f9f0; void* f9f8; void* fa00; void* fa08; void* fa10; void* fa18; void* fa20; void* fa28; void* fa30; void* fa38; void* fa40; void* fa48; void* fa50; void* fa58; void* fa60; void* fa68; void* fa70; void* fa78; void* fa80; void* fa88; void* fa90; void* fa98; void* faa0; void* faa8; void* fab0; void* fab8; void* fac0; void* fac8; void* fad0; void* fad8; void* fae0; void* fae8; void* faf0; void* faf8; void* fb00; void* fb08; void* fb10; void* fb18; void* fb20; void* fb28; void* fb30; void* fb38; void* fb40; void* fb48; void* fb50; void* fb58; void* fb60; void* fb68; void* fb70; void* fb78; void* fb80; void* fb88; void* fb90; void* fb98; void* fba0; void* fba8; int fbb0;
-    int value;
+    int hLastRiddenMount;
 };
 
 // src: reasoned - field accessor at offset 0xbb4
-void PlayerCharacter_SetLastRiddenMount(Self* self, const int* src)
+void PlayerCharacter_SetLastRiddenMount(PlayerCharacter* self, const int* src)
 {
-    self->value = *src;
+    self->hLastRiddenMount = *src;
 }
 }   // namespace ns_PlayerCharacter_SetLastRiddenMount
 
@@ -6129,15 +6129,15 @@ void TESObjectREFR_SetParentCellSimple(void* self, long long value)
 
 // @f4 0x140ef5580
 namespace ns_ProcessLists_SetPlayerActionsCommentTimer {
-struct Self {
+struct ProcessLists {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8;
-    float value;
+    float fPlayerActionCommentTimer;
 };
 
 // src: reasoned - field accessor at offset 0x200
-void ProcessLists_SetPlayerActionsCommentTimer(Self* self, float value)
+void ProcessLists_SetPlayerActionsCommentTimer(ProcessLists* self, float value)
 {
-    self->value = value;
+    self->fPlayerActionCommentTimer = value;
 }
 }   // namespace ns_ProcessLists_SetPlayerActionsCommentTimer
 
@@ -6479,9 +6479,9 @@ void PlayerCharacter_SetVampireFeed(PlayerCharacter* object)
 
 // @f4 0x140ef5c60
 namespace ns_PlayerCharacter_ShouldDoCharacterUpdate {
-struct Object;
+struct PlayerCharacter;
 
-struct Object
+struct PlayerCharacter
 {
     virtual void vf0();
     virtual void vf1();
@@ -6629,7 +6629,7 @@ struct Object
 };
 
 
-void PlayerCharacter_ShouldDoCharacterUpdate(Object* apArg1)
+void PlayerCharacter_ShouldDoCharacterUpdate(PlayerCharacter* apArg1)
 {
     apArg1->vf142();
 }
@@ -6647,18 +6647,18 @@ bool PlayerCharacter_ShouldRespondToActorCollision(const PlayerCharacter*)
 
 // @f4 0x140ef5c80
 namespace ns_Sky_SkipWeatherTransition {
-struct Object
+struct Sky
 {
     void Sky_SkipWeatherTransition();
 
     uint8_t unk00[0x394];
-    uint32_t flags; // 0x394
+    uint32_t uiFlags; // 0x394
 };
 
 // Sets flag 0x1000000.
-void Object::Sky_SkipWeatherTransition()
+void Sky::Sky_SkipWeatherTransition()
 {
-    flags |= 0x1000000;
+    uiFlags |= 0x1000000;
 }
 }   // namespace ns_Sky_SkipWeatherTransition
 

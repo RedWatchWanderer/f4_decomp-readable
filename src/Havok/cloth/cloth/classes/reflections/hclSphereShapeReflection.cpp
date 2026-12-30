@@ -60,7 +60,7 @@ void* getVtablehclSphereShape()
 
 // @f4 0x141e018a0
 namespace ns_hclSphereShape_ctor_hkFinishLoadedObjectFlag {
-struct Object
+struct hclSphereShape
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -68,7 +68,7 @@ struct Object
 };
 extern void* hclSphereShape_vftable[];
 
-Object* hclSphereShape_ctor_hkFinishLoadedObjectFlag(Object* apThis)
+hclSphereShape* hclSphereShape_ctor_hkFinishLoadedObjectFlag(hclSphereShape* apThis)
 {
 	apThis->u10 = 0;
 	apThis->pVtable = hclSphereShape_vftable;
@@ -309,7 +309,7 @@ union SphereParameters
     } components;
 };
 
-struct Transform
+struct hkTransformf
 {
     __m128 xAxis;
     __m128 yAxis;
@@ -322,12 +322,12 @@ struct SphereShape
     uint8_t shapeState[0x20];
     SphereParameters sphere;
 
-    SphereShape* hclSphereShape_createTransformedShape(const Transform& transform, SphereShape* storage) const;
+    SphereShape* hclSphereShape_createTransformedShape(const hkTransformf& transform, SphereShape* storage) const;
 };
 
 SphereShape* hclSphereShape_ctor_hkSphere(SphereShape* storage, const SphereParameters& sphere);
 
-SphereShape* SphereShape::hclSphereShape_createTransformedShape(const Transform& transform, SphereShape* storage) const
+SphereShape* SphereShape::hclSphereShape_createTransformedShape(const hkTransformf& transform, SphereShape* storage) const
 {
     const __m128 center = sphere.vector;
     const __m128 y = _mm_shuffle_ps(center, center, _MM_SHUFFLE(1, 1, 1, 1));

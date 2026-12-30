@@ -352,15 +352,15 @@ struct Nested {
     uint64_t unk00;
 };
 
-struct Object {
+struct hknpMaterialLibrary {
     void* vtable;
     uint64_t unk08;
-    Nested nested10;
-    Nested nested18;
-    Nested nested20;
-    Item* data;
-    int32_t size;
-    uint32_t capacity;
+    Nested m_materialAddedSignal;
+    Nested m_materialModifiedSignal;
+    Nested m_materialRemovedSignal;
+    Item* m_entries_m_elements_m_data;
+    int32_t m_entries_m_elements_m_size;
+    uint32_t m_entries_m_elements_m_capacityAndFlags;
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
@@ -373,22 +373,22 @@ static inline Allocator* GlobalAllocator()
     return reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
-void hknpMaterialLibrary_dtor(Object* object)
+void hknpMaterialLibrary_dtor(hknpMaterialLibrary* object)
 {
-    for (int index = 0; index < object->size; ++index) {
-        Item* item = &object->data[index];
+    for (int index = 0; index < object->m_entries_m_elements_m_size; ++index) {
+        Item* item = &object->m_entries_m_elements_m_data[index];
         if (!(item->threshold < 0.0f))
             hkStringPtr_dtor(item);
     }
-    (&object->size)[0] = 0;
-    uint32_t capacity = object->capacity;
+    (&object->m_entries_m_elements_m_size)[0] = 0;
+    uint32_t capacity = object->m_entries_m_elements_m_capacityAndFlags;
     if ((int32_t)capacity >= 0)
-        GlobalAllocator()->unk20(object->data, (capacity & 0x3fffffff) * 80);
-    object->data = 0;
-    object->capacity = 0x80000000;
-    hkSignal_destroy(&object->nested20);
-    hkSignal_destroy(&object->nested18);
-    hkSignal_destroy(&object->nested10);
+        GlobalAllocator()->unk20(object->m_entries_m_elements_m_data, (capacity & 0x3fffffff) * 80);
+    object->m_entries_m_elements_m_data = 0;
+    object->m_entries_m_elements_m_capacityAndFlags = 0x80000000;
+    hkSignal_destroy(&object->m_materialRemovedSignal);
+    hkSignal_destroy(&object->m_materialModifiedSignal);
+    hkSignal_destroy(&object->m_materialAddedSignal);
     object->vtable = &hkBaseObject_vftable;
 }
 }   // namespace ns_hknpMaterialLibrary_dtor
@@ -912,23 +912,23 @@ void* hkArray_reserveExactly_hknpMaterial(FormatContext* context, int* result, u
 
 // @f4 0x1414b23f0
 namespace ns_hknpMaterial_FreeListArrayOperations_setEmpty {
-struct FloatFieldObject
+struct hknpMaterial
 {
-    uint64_t unk00;
-    uint32_t value;
-    uint32_t unk0c;
+    uint64_t m_name;
+    uint32_t m_isExclusive;
+    uint32_t m_flags;
     uint64_t unk10;
     uint32_t unk18;
-    uint32_t floatBits;
+    uint32_t m_maxContactImpulse;
 };
 
-void hknpMaterial_ctor(FloatFieldObject* object);
+void hknpMaterial_ctor(hknpMaterial* object);
 
-void hknpMaterial_FreeListArrayOperations_setEmpty(FloatFieldObject* object, uint32_t value)
+void hknpMaterial_FreeListArrayOperations_setEmpty(hknpMaterial* object, uint32_t value)
 {
     if (object != NULL)
         hknpMaterial_ctor(object);
-    object->floatBits = 0xbf800000;
-    object->value = value;
+    object->m_maxContactImpulse = 0xbf800000;
+    object->m_isExclusive = value;
 }
 }   // namespace ns_hknpMaterial_FreeListArrayOperations_setEmpty

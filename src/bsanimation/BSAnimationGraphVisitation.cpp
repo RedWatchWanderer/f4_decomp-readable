@@ -115,18 +115,18 @@ struct hkMemoryRouter {
     hkLifoAllocator m_stack;
 };
 
-struct Elem { uint64_t d[3]; };
+struct hkbNodeChildInfo { uint64_t d[3]; };
 
-Elem* hkAllocateStack_hkbNodeChildInfo(int numElems) {
+hkbNodeChildInfo* hkAllocateStack_hkbNodeChildInfo(int numElems) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((numElems * (int)sizeof(hkbNodeChildInfo)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
-        return (Elem*)cur;
+        return (hkbNodeChildInfo*)cur;
     }
-    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (hkbNodeChildInfo*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hkbNodeChildInfo
 

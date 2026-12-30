@@ -160,9 +160,9 @@ true_:
 
 // @f4 0x1406b24f0
 namespace ns_BGSPackageDataTopic_GetTopicInfo {
-struct Object;
+struct BGSPackageDataTopic;
 
-struct Object
+struct BGSPackageDataTopic
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -170,7 +170,7 @@ struct Object
 
 void BGSTopicSubtypeUnion_GetTopicInfo(void*);
 
-void BGSPackageDataTopic_GetTopicInfo(Object* apArg1)
+void BGSPackageDataTopic_GetTopicInfo(BGSPackageDataTopic* apArg1)
 {
     BGSTopicSubtypeUnion_GetTopicInfo(&apArg1->m10);
 }
@@ -178,9 +178,9 @@ void BGSPackageDataTopic_GetTopicInfo(Object* apArg1)
 
 // @f4 0x1406b2500
 namespace ns_BGSPackageDataTopic_InitItem {
-struct Object;
+struct BGSPackageDataTopic;
 
-struct Object
+struct BGSPackageDataTopic
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -188,7 +188,7 @@ struct Object
 
 void BGSTopicSubtypeUnion_InitItem(void*);
 
-void BGSPackageDataTopic_InitItem(Object* apArg1)
+void BGSPackageDataTopic_InitItem(BGSPackageDataTopic* apArg1)
 {
     BGSTopicSubtypeUnion_InitItem(&apArg1->m10);
 }
@@ -225,9 +225,9 @@ uint64_t BGSPackageDataTopic_Load(uint64_t self, uint64_t apFile)
 
 // @f4 0x1406b25a0
 namespace ns_BGSPackageDataTopic_GetDescription {
-struct Object;
+struct BGSPackageDataTopic;
 
-struct Object
+struct BGSPackageDataTopic
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -235,7 +235,7 @@ struct Object
 
 void BGSTopicSubtypeUnion_GetDescription(void*);
 
-void BGSPackageDataTopic_GetDescription(Object* apArg1)
+void BGSPackageDataTopic_GetDescription(BGSPackageDataTopic* apArg1)
 {
     BGSTopicSubtypeUnion_GetDescription(&apArg1->m10);
 }
@@ -540,18 +540,18 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void* BGSNamedPackageData_IPackageData_vftable;
 extern "C" void* IPackageData_vftable;
 
-struct BGSNamedPackageData {
+struct BGSPackageDataTopic {
     void* vtable;
-    uint64_t flags;
-    uint64_t unk10;
+    uint64_t NameAndFlags;
+    uint64_t Data;
 };
 
-extern "C" void BGSPackageDataTopic_dtor(BGSNamedPackageData* self)
+extern "C" void BGSPackageDataTopic_dtor(BGSPackageDataTopic* self)
 {
-    BGSTopicSubtypeUnion_dtor(&self->unk10);
-    self->flags &= 0xFFFFFFFFFFFFFFFCULL;
+    BGSTopicSubtypeUnion_dtor(&self->Data);
+    self->NameAndFlags &= 0xFFFFFFFFFFFFFFFCULL;
     self->vtable = &BGSNamedPackageData_IPackageData_vftable;
-    BSFixedString_dtor(&self->flags);
+    BSFixedString_dtor(&self->NameAndFlags);
     self->vtable = &IPackageData_vftable;
 }
 }   // namespace ns_BGSPackageDataTopic_dtor
@@ -667,20 +667,20 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
 // The package-data object.  src: reasoned name
-struct PackageData
+struct BGSPackageDataTopic
 {
     void* m_pVtable;      // 0x00
-    uint64_t m_uField08;  // 0x08
+    uint64_t NameAndFlags;  // 0x08
     uint8_t m_auBase10[0x8];  // 0x10
 };
 
 // src: reasoned name — the deleting destructor for the package data.
-void* BGSPackageDataTopic_scalar_deleting_dtor(PackageData* self, uint32_t flags)
+void* BGSPackageDataTopic_scalar_deleting_dtor(BGSPackageDataTopic* self, uint32_t flags)
 {
     BGSTopicSubtypeUnion_dtor(self->m_auBase10);
 
-    self->m_uField08 &= ~(uint64_t)3;
-    void* string = &self->m_uField08;
+    self->NameAndFlags &= ~(uint64_t)3;
+    void* string = &self->NameAndFlags;
 
     self->m_pVtable = BGSNamedPackageData_IPackageData_vftable;
     BSFixedString_dtor(string);

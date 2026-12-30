@@ -16,9 +16,9 @@
 
 // @f4 0x14252e1a0
 namespace ns_MovementPathManagerAgentStaticAvoider_ctor {
-struct Object;
+struct MovementPathManagerAgentStaticAvoider;
 
-struct Member40_Object
+struct MovementErrorTracker
 {
 	char data[0x38];
 };
@@ -28,23 +28,23 @@ struct Membera8_Object
 	char data[0x8];
 };
 
-struct Object
+struct MovementPathManagerAgentStaticAvoider
 {
 	void** pVtable;
 	char pad08[0x10];
 	void** pVtable18;
 	void** pVtable20;
 	void** pVtable28;
-	unsigned int u30;
+	unsigned int MyID;
 	char pad34[0x4];
-	unsigned __int64 u38;
-	Member40_Object k40;
+	unsigned __int64 pRegisterInterface;
+	MovementErrorTracker ErrorTracker;
 	unsigned int u78;
 	char pad7c[0x2c];
 	Membera8_Object ka8;
-	unsigned __int64 ub0;
+	unsigned __int64 spRequest;
 	unsigned __int64 ub8;
-	unsigned int uc0;
+	unsigned int eState;
 };
 
 extern void* MovementPathManagerAgentStaticAvoider_vftable_MovementAgent[];
@@ -55,21 +55,21 @@ void MovementPathManagerAgent_ctor();
 void MovementErrorTracker_ctor(void*);
 void BSTArrayBase_ctor(void*);
 
-Object* MovementPathManagerAgentStaticAvoider_ctor(Object* apThis)
+MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider_ctor(MovementPathManagerAgentStaticAvoider* apThis)
 {
 	MovementPathManagerAgent_ctor();
 	apThis->pVtable = MovementPathManagerAgentStaticAvoider_vftable_MovementAgent;
 	apThis->pVtable18 = MovementPathManagerAgentStaticAvoider_vftable_IMovementPathManagerAgent;
 	apThis->pVtable20 = MovementPathManagerAgentStaticAvoider_vftable_IMovementQueryStaticAvoider;
-	apThis->u30 = 0;
+	apThis->MyID = 0;
 	apThis->pVtable28 = MovementPathManagerAgentStaticAvoider_vftable_IMovementSetStaticAvoider;
-	apThis->u38 = 0;
-	MovementErrorTracker_ctor(&apThis->k40);
+	apThis->pRegisterInterface = 0;
+	MovementErrorTracker_ctor(&apThis->ErrorTracker);
 	apThis->u78 = 0x80000000;
 	BSTArrayBase_ctor(&apThis->ka8);
-	apThis->ub0 = 0;
+	apThis->spRequest = 0;
 	apThis->ub8 = 0;
-	apThis->uc0 = 0;
+	apThis->eState = 0;
 	return apThis;
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_ctor
@@ -262,19 +262,19 @@ class MovementPathManagerAgentStaticAvoider;
 extern const void* IMovementQueryStaticAvoider_TypeString;  // an interface id
 extern const void* IMovementSetStaticAvoider_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Find(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Keeps the
 // registry at +0x38 and asks it for its two interfaces, stored at +0x20 and +0x28.
-void MovementPathManagerAgentStaticAvoider_RegisterWithController(MovementPathManagerAgentStaticAvoider* object, Registry* registry)
+void MovementPathManagerAgentStaticAvoider_RegisterWithController(MovementPathManagerAgentStaticAvoider* object, IMovementControllerRegisterInterface* registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<Registry**>(bytes + 0x38) = registry;
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38) = registry;
     registry->Find(&IMovementQueryStaticAvoider_TypeString, bytes + 0x20);
-    (*reinterpret_cast<Registry**>(bytes + 0x38))->Find(&IMovementSetStaticAvoider_TypeString, bytes + 0x28);
+    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38))->Find(&IMovementSetStaticAvoider_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_RegisterWithController
 
@@ -587,7 +587,7 @@ extern "C" void MovementPathManagerAgentStaticAvoider_SetTriggerPathFailure(Cls*
 namespace ns_MovementPathManagerAgentStaticAvoider_SaveGame {
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, 4 a 32-bit value, 12 a
 // handle)
-class StaticAvoiderSaveStream {
+class BSPathingStreamWrite {
 public:
     virtual void v00();
     virtual void WriteFloat(float value);
@@ -600,29 +600,29 @@ public:
 };
 
 // src: RTTI (.?AVMovementPathManagerAgentStaticAvoider@@); fields from this function
-struct MovementPathManagerAgentStaticAvoiderView {
+struct MovementPathManagerAgentStaticAvoider {
     uint8_t unk00[0x40];
     uint8_t unk40[0x38];   // 40
     uint8_t unk78[0x38];   // 78
     uint8_t unkB0[8];      // B0 (a handle)
-    float unkB8;           // B8
-    float unkBC;           // BC
-    uint32_t unkC0;        // C0
+    float fErrorDistanceThreshold;           // B8
+    float fErrorTimeThreshold;           // BC
+    uint32_t eState;        // C0
 };
 
-void MovementErrorTracker_Write(void* value, StaticAvoiderSaveStream* stream);   // saves the member at +0x40
-void BSPathingStream_Trait_Write_BSPathingAvoidNode(StaticAvoiderSaveStream* stream, void* value);   // saves the member at +0x78
+void MovementErrorTracker_Write(void* value, BSPathingStreamWrite* stream);   // saves the member at +0x40
+void BSPathingStream_Trait_Write_BSPathingAvoidNode(BSPathingStreamWrite* stream, void* value);   // saves the member at +0x78
 
 // src: RTTI (slot 11 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Saves the
 // members at +0x40 and +0x78, the handle at +0xB0, the floats at +0xB8 and +0xBC and the value at +0xC0.
-void MovementPathManagerAgentStaticAvoider_SaveGame(MovementPathManagerAgentStaticAvoiderView* agent, StaticAvoiderSaveStream* stream)
+void MovementPathManagerAgentStaticAvoider_SaveGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamWrite* stream)
 {
     MovementErrorTracker_Write(agent->unk40, stream);
     BSPathingStream_Trait_Write_BSPathingAvoidNode(stream, agent->unk78);
     stream->WriteHandle(agent->unkB0);
-    stream->WriteFloat(agent->unkB8);
-    stream->WriteFloat(agent->unkBC);
-    stream->WriteUInt32(agent->unkC0);
+    stream->WriteFloat(agent->fErrorDistanceThreshold);
+    stream->WriteFloat(agent->fErrorTimeThreshold);
+    stream->WriteUInt32(agent->eState);
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_SaveGame
 
@@ -630,7 +630,7 @@ void MovementPathManagerAgentStaticAvoider_SaveGame(MovementPathManagerAgentStat
 namespace ns_MovementPathManagerAgentStaticAvoider_LoadGame {
 // src: reasoned layout from this function: the load stream's virtual readers (slot 1 a float, 4 a 32-bit value,
 // 13 a handle)
-class StaticAvoiderLoadStream {
+class BSPathingStreamRead {
 public:
     virtual void v00();
     virtual void ReadFloat(float* value);
@@ -649,39 +649,39 @@ public:
 };
 
 // src: RTTI (.?AVMovementPathManagerAgentStaticAvoider@@); fields from this function
-struct MovementPathManagerAgentStaticAvoiderLoadView {
+struct MovementPathManagerAgentStaticAvoider {
     uint8_t unk00[0x40];
     uint8_t unk40[0x38];   // 40
     uint8_t unk78[0x38];   // 78
     uint8_t unkB0[8];      // B0 (a handle)
-    float unkB8;           // B8
-    float unkBC;           // BC
-    uint32_t unkC0;        // C0
+    float fErrorDistanceThreshold;           // B8
+    float fErrorTimeThreshold;           // BC
+    uint32_t eState;        // C0
 };
 
-void MovementErrorTracker_Read(void* value, StaticAvoiderLoadStream* stream);   // loads the member at +0x40
-void BSPathingStream_Trait_Read_BSPathingAvoidNode(StaticAvoiderLoadStream* stream, void* value);   // loads the member at +0x78
+void MovementErrorTracker_Read(void* value, BSPathingStreamRead* stream);   // loads the member at +0x40
+void BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* stream, void* value);   // loads the member at +0x78
 
 // src: RTTI (slot 12 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Loads what
 // slot 11 saves: the members at +0x40 and +0x78, the handle at +0xB0, the floats at +0xB8 and +0xBC and the value at
 // +0xC0.
-void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStaticAvoiderLoadView* agent, StaticAvoiderLoadStream* stream)
+void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamRead* stream)
 {
     MovementErrorTracker_Read(agent->unk40, stream);
     BSPathingStream_Trait_Read_BSPathingAvoidNode(stream, agent->unk78);
     stream->ReadHandle(agent->unkB0);
-    stream->ReadFloat(&agent->unkB8);
-    stream->ReadFloat(&agent->unkBC);
+    stream->ReadFloat(&agent->fErrorDistanceThreshold);
+    stream->ReadFloat(&agent->fErrorTimeThreshold);
     uint32_t value;
     stream->ReadUInt32(&value);
-    agent->unkC0 = value;
+    agent->eState = value;
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_LoadGame
 
 // @f4 0x14252ee10
 namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerAgentStaticAvoider_STATE {
 // An object; slot 4 writes a 32-bit value and returns a status.
-struct Source {
+struct BSPathingStreamRead {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -690,7 +690,7 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementPathManagerAgentStaticAvoider_STATE(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementPathManagerAgentStaticAvoider_STATE(BSPathingStreamRead* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);
@@ -1308,27 +1308,27 @@ unsigned char MovementErrorTracker_QBuffering(Getter14252f530* self) {
 
 // @f4 0x14252f540
 namespace ns_MovementErrorTracker_QError {
-struct Obj {
+struct MovementErrorTracker {
     char m_pad[0x20];
-    float m_value;
+    float fTotalError;
 };
 
-float MovementErrorTracker_QError(Obj* self) { return self->m_value; }
+float MovementErrorTracker_QError(MovementErrorTracker* self) { return self->fTotalError; }
 }   // namespace ns_MovementErrorTracker_QError
 
 // @f4 0x14252f550
 namespace ns_MovementErrorTracker_QPredictedDisplacement {
-struct Obj {
+struct MovementErrorTracker {
     char m_pad[0x28];
-    float m_value;
+    float fTotalPredictedDisplacement;
 };
 
-float MovementErrorTracker_QPredictedDisplacement(Obj* self) { return self->m_value; }
+float MovementErrorTracker_QPredictedDisplacement(MovementErrorTracker* self) { return self->fTotalPredictedDisplacement; }
 }   // namespace ns_MovementErrorTracker_QPredictedDisplacement
 
 // @f4 0x14252f560
 namespace ns_BSPathingStream_Trait_Read_BSPathingAvoidNode {
-struct RecordReader
+struct BSPathingStreamRead
 {
     virtual void Reset();
     virtual void ReadFloat(float* value);
@@ -1363,9 +1363,9 @@ struct SampleBuffer
 };
 
 bool BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize(SampleBuffer* samples, uint32_t count);
-void BSPathingAvoidNode_Read(Sample* sample, RecordReader* reader);
+void BSPathingAvoidNode_Read(Sample* sample, BSPathingStreamRead* reader);
 
-bool BSPathingStream_Trait_Read_BSPathingAvoidNode(RecordReader* reader, SampleBuffer* samples)
+bool BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* reader, SampleBuffer* samples)
 {
     uint32_t count;
     reader->ReadCount(&count);
@@ -1459,7 +1459,7 @@ struct Element_14252f6d0
     char data[0x24];
 };
 
-class Stream_14252f6d0
+class BSPathingStreamWrite
 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -1479,9 +1479,9 @@ struct SmallArray_14252f6d0
 
 };
 
-void BSPathingAvoidNode_Write(Element_14252f6d0* element, Stream_14252f6d0* stream) throw();
+void BSPathingAvoidNode_Write(Element_14252f6d0* element, BSPathingStreamWrite* stream) throw();
 
-bool Stream_14252f6d0::BSPathingStream_Trait_Write_BSPathingAvoidNode(void* arrayPtr)
+bool BSPathingStreamWrite::BSPathingStream_Trait_Write_BSPathingAvoidNode(void* arrayPtr)
 {
     SmallArray_14252f6d0* array = (SmallArray_14252f6d0*)arrayPtr;
     uint32_t count = array->size;

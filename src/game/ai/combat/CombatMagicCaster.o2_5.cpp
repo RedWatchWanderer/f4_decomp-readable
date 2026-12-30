@@ -159,79 +159,79 @@ void BSTScatterTableKernel_NoOpFunctor_CombatMagicEffectData()
 namespace ns_CombatState_QAnticipatedThreatArray {
 // CombatState_QAnticipatedThreatArray: returns address of the sub-object at offset 0x80.
 // src: reasoned â€” field-address return via a named trailing member.
-struct Self {
-    void* f00; void* f08; void* f10; void* f18; void* f20; void* f28; void* f30; void* f38;
+struct CombatState {
+    void* UnreachableTargetArray_pBuffer; void* f08; void* f10; void* f18; void* f20; void* f28; void* f30; void* f38;
     void* f40; void* f48; void* f50; void* f58; void* f60; void* f68; void* f70; void* f78;
     char value80;
 };
-void* CombatState_QAnticipatedThreatArray(Self* self) { return &self->value80; }
+void* CombatState_QAnticipatedThreatArray(CombatState* self) { return &self->value80; }
 }   // namespace ns_CombatState_QAnticipatedThreatArray
 
 // @f4 0x141083620
 namespace ns_CombatAimController_QCombatController {
-struct UnkObject {
+struct CombatAimController {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* pCombatController;
 };
 
-void* CombatAimController_QCombatController(UnkObject* self) {
-    return self->unk10;
+void* CombatAimController_QCombatController(CombatAimController* self) {
+    return self->pCombatController;
 }
 }   // namespace ns_CombatAimController_QCombatController
 
 // @f4 0x141083630
 namespace ns_CombatInventoryItemMagic_QCost {
-struct Self {
+struct CombatInventoryItemMagic {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
-    float value;
+    float fCost;
 };
 
 // src: reasoned - float accessor at offset 0x48
-float CombatInventoryItemMagic_QCost(Self* self)
+float CombatInventoryItemMagic_QCost(CombatInventoryItemMagic* self)
 {
-    return self->value;
+    return self->fCost;
 }
 }   // namespace ns_CombatInventoryItemMagic_QCost
 
 // @f4 0x141083640
 namespace ns_CombatInventoryItemMagic_QDuration {
-struct Obj {
+struct CombatInventoryItemMagic {
     char m_pad[0x40];
-    float m_value;
+    float fDuration;
 };
 
-float CombatInventoryItemMagic_QDuration(Obj* self) { return self->m_value; }
+float CombatInventoryItemMagic_QDuration(CombatInventoryItemMagic* self) { return self->fDuration; }
 }   // namespace ns_CombatInventoryItemMagic_QDuration
 
 // @f4 0x141083650
 namespace ns_CombatInventoryItemMagic_QEffect {
-struct UnkObject {
+struct CombatInventoryItemMagic {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t Slot_pEquipSlot;
     uint64_t unk30;
-    void* unk38;
+    void* pEffect;
 };
 
-void* CombatInventoryItemMagic_QEffect(UnkObject* self) {
-    return self->unk38;
+void* CombatInventoryItemMagic_QEffect(CombatInventoryItemMagic* self) {
+    return self->pEffect;
 }
 }   // namespace ns_CombatInventoryItemMagic_QEffect
 
 // @f4 0x141083660
 namespace ns_CheckForHostileCasterFunctor_QHostileCaster {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
-    uint8_t unk05;
+struct CheckForHostileCasterFunctor {
+    uint32_t fDistanceSquared;
+    uint8_t bCheckCharge;
+    uint8_t bHostileCaster;
 };
 
-unsigned int CheckForHostileCasterFunctor_QHostileCaster(UnkObject* self) {
-    return self->unk05;
+unsigned int CheckForHostileCasterFunctor_QHostileCaster(CheckForHostileCasterFunctor* self) {
+    return self->bHostileCaster;
 }
 }   // namespace ns_CheckForHostileCasterFunctor_QHostileCaster
 
@@ -285,55 +285,55 @@ void* BSTScatterTableEntry_QKey_CombatMagicEffectData(void* value)
 
 // @f4 0x1410836c0
 namespace ns_CombatMagicItemData_QMagic {
-struct UnkObject {
+struct CombatMagicItemData {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t result;
+    void* pMagic;
 };
 
-void* CombatMagicItemData_QMagic(UnkObject* self) {
-    return self->unk10;
+void* CombatMagicItemData_QMagic(CombatMagicItemData* self) {
+    return self->pMagic;
 }
 }   // namespace ns_CombatMagicItemData_QMagic
 
 // @f4 0x1410836d0
 namespace ns_CombatInventoryItemMagic_QMagnitude {
-struct Obj {
+struct CombatInventoryItemMagic {
     char m_pad[0x44];
-    float m_value;
+    float fMagnitude;
 };
 
-float CombatInventoryItemMagic_QMagnitude(Obj* self) { return self->m_value; }
+float CombatInventoryItemMagic_QMagnitude(CombatInventoryItemMagic* self) { return self->fMagnitude; }
 }   // namespace ns_CombatInventoryItemMagic_QMagnitude
 
 // @f4 0x1410836e0
 namespace ns_CombatMagicItemData_QTarget {
-struct UnkObject {
+struct CombatMagicItemData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t result;
+    uint64_t pMagic;
+    uint64_t pCombatController;
+    uint64_t spAttacker;
     uint8_t unk28;
 };
 
-void* CombatMagicItemData_QTarget(UnkObject* self) {
+void* CombatMagicItemData_QTarget(CombatMagicItemData* self) {
     return &self->unk28;
 }
 }   // namespace ns_CombatMagicItemData_QTarget
 
 // @f4 0x1410836f0
 namespace ns_CombatState_QTargetDetected {
-struct UnkObject {
-    uint64_t unk00;
+struct CombatState {
+    uint64_t UnreachableTargetArray_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
+    uint64_t pCombatController;
+    uint8_t bTargetDetected;
 };
 
-unsigned int CombatState_QTargetDetected(UnkObject* self) {
-    return self->unk20;
+unsigned int CombatState_QTargetDetected(CombatState* self) {
+    return self->bTargetDetected;
 }
 }   // namespace ns_CombatState_QTargetDetected
 
@@ -669,27 +669,27 @@ struct ComputedFloatPair {
 };
 
 // src: reasoned layout from this function: the inner object (the value source at +0xD8)
-struct ComputedFloatInner {
+struct EffectSetting {
     uint8_t unk00[0xd8];
-    void* source;   // D8
+    void* data_pPrimaryAV;   // D8
 };
 
 // src: reasoned layout from this function: the middle object (the inner one at +0x10)
-struct ComputedFloatMiddle {
+struct EffectItem {
     uint8_t unk00[0x10];
-    ComputedFloatInner* inner;   // 10
+    EffectSetting* pEffectSetting;   // 10
 };
 
 // src: reasoned layout from this function: the owner (the middle object at +0x38)
 struct ComputedFloatOwner {
     uint8_t unk00[0x38];
-    ComputedFloatMiddle* middle;   // 38
+    EffectItem* middle;   // 38
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
-struct ComputedFloatEvent {
+struct CombatController {
     uint8_t unk00[0x58];
-    void* target;   // 58
+    void* pCombatBlackboard;   // 58
 };
 
 float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
@@ -699,11 +699,11 @@ extern uint8_t MagicRestoreRestrictionTimerKey;   // the key
 
 // src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey to
 // the event's target.
-void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterRestore(ComputedFloatOwner* owner, ComputedFloatEvent* event)
+void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* event)
 {
-    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->inner->source);
+    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->pEffectSetting->data_pPrimaryAV);
     ComputedFloatPair pair = { AITimer_fTimer, value };
-    CombatBlackboard_Set_AITimer(event->target, &MagicRestoreRestrictionTimerKey, &pair);
+    CombatBlackboard_Set_AITimer(event->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterRestore
 
@@ -924,27 +924,27 @@ struct ComputedFloatPair {
 };
 
 // src: reasoned layout from this function: the inner object (the value source at +0xD8)
-struct ComputedFloatInner {
+struct EffectSetting {
     uint8_t unk00[0xd8];
-    void* source;   // D8
+    void* data_pPrimaryAV;   // D8
 };
 
 // src: reasoned layout from this function: the middle object (the inner one at +0x10)
-struct ComputedFloatMiddle {
+struct EffectItem {
     uint8_t unk00[0x10];
-    ComputedFloatInner* inner;   // 10
+    EffectSetting* pEffectSetting;   // 10
 };
 
 // src: reasoned layout from this function: the owner (the middle object at +0x38)
 struct ComputedFloatOwner {
     uint8_t unk00[0x38];
-    ComputedFloatMiddle* middle;   // 38
+    EffectItem* middle;   // 38
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
-struct ComputedFloatEvent {
+struct CombatController {
     uint8_t unk00[0x58];
-    void* target;   // 58
+    void* pCombatBlackboard;   // 58
 };
 
 float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
@@ -954,11 +954,11 @@ extern uint8_t MagicRestoreRestrictionTimerKey;   // the key
 
 // src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey to
 // the event's target.
-void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterRestore(ComputedFloatOwner* owner, ComputedFloatEvent* event)
+void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* event)
 {
-    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->inner->source);
+    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->pEffectSetting->data_pPrimaryAV);
     ComputedFloatPair pair = { AITimer_fTimer, value };
-    CombatBlackboard_Set_AITimer(event->target, &MagicRestoreRestrictionTimerKey, &pair);
+    CombatBlackboard_Set_AITimer(event->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterRestore
 
@@ -1179,27 +1179,27 @@ struct ComputedFloatPair {
 };
 
 // src: reasoned layout from this function: the inner object (the value source at +0xD8)
-struct ComputedFloatInner {
+struct EffectSetting {
     uint8_t unk00[0xd8];
-    void* source;   // D8
+    void* data_pPrimaryAV;   // D8
 };
 
 // src: reasoned layout from this function: the middle object (the inner one at +0x10)
-struct ComputedFloatMiddle {
+struct EffectItem {
     uint8_t unk00[0x10];
-    ComputedFloatInner* inner;   // 10
+    EffectSetting* pEffectSetting;   // 10
 };
 
 // src: reasoned layout from this function: the owner (the middle object at +0x38)
 struct ComputedFloatOwner {
     uint8_t unk00[0x38];
-    ComputedFloatMiddle* middle;   // 38
+    EffectItem* middle;   // 38
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
-struct ComputedFloatEvent {
+struct CombatController {
     uint8_t unk00[0x58];
-    void* target;   // 58
+    void* pCombatBlackboard;   // 58
 };
 
 float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
@@ -1209,11 +1209,11 @@ extern uint8_t MagicRestoreRestrictionTimerKey;   // the key
 
 // src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey to
 // the event's target.
-void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterRestore(ComputedFloatOwner* owner, ComputedFloatEvent* event)
+void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* event)
 {
-    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->inner->source);
+    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->pEffectSetting->data_pPrimaryAV);
     ComputedFloatPair pair = { AITimer_fTimer, value };
-    CombatBlackboard_Set_AITimer(event->target, &MagicRestoreRestrictionTimerKey, &pair);
+    CombatBlackboard_Set_AITimer(event->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterRestore
 
@@ -1434,27 +1434,27 @@ struct ComputedFloatPair {
 };
 
 // src: reasoned layout from this function: the inner object (the value source at +0xD8)
-struct ComputedFloatInner {
+struct EffectSetting {
     uint8_t unk00[0xd8];
-    void* source;   // D8
+    void* data_pPrimaryAV;   // D8
 };
 
 // src: reasoned layout from this function: the middle object (the inner one at +0x10)
-struct ComputedFloatMiddle {
+struct EffectItem {
     uint8_t unk00[0x10];
-    ComputedFloatInner* inner;   // 10
+    EffectSetting* pEffectSetting;   // 10
 };
 
 // src: reasoned layout from this function: the owner (the middle object at +0x38)
 struct ComputedFloatOwner {
     uint8_t unk00[0x38];
-    ComputedFloatMiddle* middle;   // 38
+    EffectItem* middle;   // 38
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
-struct ComputedFloatEvent {
+struct CombatController {
     uint8_t unk00[0x58];
-    void* target;   // 58
+    void* pCombatBlackboard;   // 58
 };
 
 float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
@@ -1464,11 +1464,11 @@ extern uint8_t MagicRestoreRestrictionTimerKey;   // the key
 
 // src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey to
 // the event's target.
-void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterRestore(ComputedFloatOwner* owner, ComputedFloatEvent* event)
+void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* event)
 {
-    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->inner->source);
+    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->pEffectSetting->data_pPrimaryAV);
     ComputedFloatPair pair = { AITimer_fTimer, value };
-    CombatBlackboard_Set_AITimer(event->target, &MagicRestoreRestrictionTimerKey, &pair);
+    CombatBlackboard_Set_AITimer(event->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
 }
 }   // namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterRestore
 

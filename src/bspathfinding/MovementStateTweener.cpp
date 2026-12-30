@@ -50,18 +50,18 @@ MovementStateTweener* ConstructMovementStateTweener(MovementStateTweener* object
 
 // @f4 0x14254d6d0
 namespace ns_MovementStateTweener_dtor {
-struct Object;
-struct Object2;
+struct MovementStateTweener;
+struct IMovementControllerRegisterInterface;
 
-struct Object
+struct MovementStateTweener
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
-    Object2* m20; // +0x20
+    IMovementControllerRegisterInterface* pRegisterInterface; // +0x20
 };
 
-struct Object2
+struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -76,16 +76,16 @@ extern unsigned char MovementStateTweener_vftable_MovementAgent[];
 extern unsigned char MovementStateTweener_vftable_MovementStateTransformOverride[];
 extern unsigned char typeString_MovementStateTweener[];
 void* BSFixedString_ctor_char(void*, const char*);
-void MovementAgent_dtor(Object*);
+void MovementAgent_dtor(MovementStateTweener*);
 void* IMovementInterface_dtor(void*);
 void* atexit_atonexit(void (*)());
 void atexit_MovementStateTweener_QClassAgentType_typeString();
 
-void MovementStateTweener_dtor(Object* apArg1)
+void MovementStateTweener_dtor(MovementStateTweener* apArg1)
 {
     apArg1->m0 = MovementStateTweener_vftable_MovementAgent;
     apArg1->m18 = MovementStateTweener_vftable_MovementStateTransformOverride;
-    if (apArg1->m20 != 0)
+    if (apArg1->pRegisterInterface != 0)
     {
         if ((S4_MovementStateTweener & 1) == 0)
         {
@@ -93,8 +93,8 @@ void MovementStateTweener_dtor(Object* apArg1)
             BSFixedString_ctor_char(typeString_MovementStateTweener, "Untweened Movement State");
             atexit_atonexit(atexit_MovementStateTweener_QClassAgentType_typeString);
         }
-        apArg1->m20->vf4(typeString_MovementStateTweener);
-        apArg1->m20 = 0;
+        apArg1->pRegisterInterface->vf4(typeString_MovementStateTweener);
+        apArg1->pRegisterInterface = 0;
     }
     apArg1->m18 = IMovementState_vftable;
     IMovementInterface_dtor(&apArg1->m18);
@@ -176,19 +176,19 @@ struct Object
     void* unk00;
 };
 
-struct MovementState
+struct IMovementControllerRegisterInterface
 {
     virtual void unk00();
     virtual void unk08(Object* name, void* outParam);
 };
 
-struct Event
+struct MovementStateTweener
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     void* outParam;
-    MovementState* state;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 extern Object typeString_MovementStateTweener;
@@ -199,9 +199,9 @@ extern uint8_t atexit_MovementStateTweener_QClassAgentType_typeString_address;
 void BSFixedString_ctor_char(Object* self, const char* text);
 void atexit_atonexit(void* target);
 
-void MovementStateFollowPath_RegisterWithController(Event* __restrict event, MovementState* state)
+void MovementStateFollowPath_RegisterWithController(MovementStateTweener* __restrict event, IMovementControllerRegisterInterface* state)
 {
-    event->state = state;
+    event->pRegisterInterface = state;
     void* outParam = &event->outParam;
     uint32_t flags = S4_MovementStateTweener;
     if ((flags & 1) == 0)
@@ -216,16 +216,16 @@ void MovementStateFollowPath_RegisterWithController(Event* __restrict event, Mov
 
 // @f4 0x14254d8d0
 namespace ns_MovementStateTweener_UnregisterWithController {
-struct Object;
-struct Object2;
+struct MovementStateTweener;
+struct IMovementControllerRegisterInterface;
 
-struct Object
+struct MovementStateTweener
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    IMovementControllerRegisterInterface* pRegisterInterface; // +0x20
 };
 
-struct Object2
+struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -240,9 +240,9 @@ void* BSFixedString_ctor_char(void*, const char*);
 void* atexit_atonexit(void (*)());
 void atexit_MovementStateTweener_QClassAgentType_typeString();
 
-void MovementStateTweener_UnregisterWithController(Object* apArg1)
+void MovementStateTweener_UnregisterWithController(MovementStateTweener* apArg1)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->pRegisterInterface != 0)
     {
         if ((S4_MovementStateTweener & 1) == 0)
         {
@@ -250,8 +250,8 @@ void MovementStateTweener_UnregisterWithController(Object* apArg1)
             BSFixedString_ctor_char(typeString_MovementStateTweener, "Untweened Movement State");
             atexit_atonexit(atexit_MovementStateTweener_QClassAgentType_typeString);
         }
-        apArg1->m20->vf4(typeString_MovementStateTweener);
-        apArg1->m20 = 0;
+        apArg1->pRegisterInterface->vf4(typeString_MovementStateTweener);
+        apArg1->pRegisterInterface = 0;
     }
 }
 }   // namespace ns_MovementStateTweener_UnregisterWithController
@@ -578,16 +578,16 @@ void MovementStateTweener_DoGetCurrentSpeed(char* self)
 
 // @f4 0x14254dfd0
 namespace ns_MovementStateTweener_DoGetRotationSpeed {
-struct Point3
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 
-    Point3() {}
-    Point3(const Point3& other) : x(other.x), y(other.y), z(other.z) {}
+    NiPoint3() {}
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
 
-    Point3& operator=(const Point3& other)
+    NiPoint3& operator=(const NiPoint3& other)
     {
         x = other.x;
         y = other.y;
@@ -602,7 +602,7 @@ public:
     virtual ~MovementState();
     virtual void Reset();
     virtual void Update();
-    virtual void GetVelocity(Point3& velocity, float& blend);
+    virtual void GetVelocity(NiPoint3& velocity, float& blend);
 };
 
 class MovementStateProvider
@@ -619,7 +619,7 @@ struct MovementSource;
 struct MovementSourceDispatch
 {
     void (*sourceOperations[8])();
-    void (*getVelocity)(MovementSource*, Point3&);
+    void (*getVelocity)(MovementSource*, NiPoint3&);
 };
 
 struct MovementSource
@@ -639,10 +639,10 @@ struct MovementStateOwner
     MovementStateTweener tweener;
 };
 
-extern Point3 NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 extern uint32_t IMovementQueryTweener_TypeString;
 
-void MovementStateTweener_DoGetRotationSpeed(MovementStateTweener* tweener, Point3& velocity)
+void MovementStateTweener_DoGetRotationSpeed(MovementStateTweener* tweener, NiPoint3& velocity)
 {
     MovementStateProvider* provider = tweener->provider;
     MovementState* state = provider ? provider->FindState(IMovementQueryTweener_TypeString) : 0;
@@ -650,10 +650,10 @@ void MovementStateTweener_DoGetRotationSpeed(MovementStateTweener* tweener, Poin
     MovementStateOwner* owner = reinterpret_cast<MovementStateOwner*>(
         reinterpret_cast<char*>(tweener) - offsetof(MovementStateOwner, tweener));
     if (state) {
-        Point3 previous(NiPoint3_ZERO);
+        NiPoint3 previous(NiPoint3_ZERO);
         float blend = 0.0f;
         state->GetVelocity(previous, blend);
-        Point3 current;
+        NiPoint3 current;
         owner->source->dispatch->getVelocity(owner->source, current);
         velocity = current;
     } else {
@@ -867,8 +867,8 @@ namespace ns_AutoRegisterFactory_ctor_MovementStateTweener {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementStateTweener[];
 
-struct Key {
-    const void* data;
+struct BSFixedString {
+    const void* pData;
 };
 
 struct FactoryManager {
@@ -878,17 +878,17 @@ struct FactoryManager {
 // The factory manager singleton.
 FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const Key& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const BSFixedString& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
 struct LocalAutoRegisterFactory {
     const void* const* vftable;
 
-    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_MovementStateTweener(const Key& key);
+    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_MovementStateTweener(const BSFixedString& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_MovementStateTweener(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_MovementStateTweener(const BSFixedString& key)
 {
     vftable = AutoRegisterFactory_vftable_MovementStateTweener;
     void* self = this;

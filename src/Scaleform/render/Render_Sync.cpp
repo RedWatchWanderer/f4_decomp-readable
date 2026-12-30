@@ -84,7 +84,7 @@ Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr* Scaleform_Ptr_Scale
 
 // @f4 0x142326660
 namespace ns_Scaleform_Render_Fence_ctor {
-struct Object
+struct Fence
 {
 	unsigned __int64 u0;
 	unsigned short u8;
@@ -92,7 +92,7 @@ struct Object
 };
 
 
-Object* Scaleform_Render_Fence_ctor(Object* apThis)
+Fence* Scaleform_Render_Fence_ctor(Fence* apThis)
 {
 	apThis->u0 = 0;
 	apThis->ua = 0;
@@ -117,7 +117,7 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And38(uint8_t* fields) {
 
 // @f4 0x1423266b0
 namespace ns_Scaleform_Render_FenceImpl_ctor_RenderSync {
-struct TargetStruct
+struct FenceImpl
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -125,7 +125,7 @@ struct TargetStruct
     uint64_t unk18;
 };
 
-extern "C" TargetStruct* Scaleform_Render_FenceImpl_ctor_RenderSync(TargetStruct* self, void* ctx, void* parent, uint64_t apiHandle, void* id)
+extern "C" FenceImpl* Scaleform_Render_FenceImpl_ctor_RenderSync(FenceImpl* self, void* ctx, void* parent, uint64_t apiHandle, void* id)
 {
     self->unk00 = reinterpret_cast<uint64_t>(ctx);
     self->unk08 = reinterpret_cast<uint64_t>(parent);
@@ -138,7 +138,7 @@ extern "C" TargetStruct* Scaleform_Render_FenceImpl_ctor_RenderSync(TargetStruct
 
 // @f4 0x1423266d0
 namespace ns_Scaleform_Render_FenceImpl_ctor_Render_Sync {
-struct TargetStruct
+struct FenceImpl
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -146,7 +146,7 @@ struct TargetStruct
     uint64_t unk18;
 };
 
-extern "C" TargetStruct* Scaleform_Render_FenceImpl_ctor_Render_Sync(TargetStruct* self)
+extern "C" FenceImpl* Scaleform_Render_FenceImpl_ctor_Render_Sync(FenceImpl* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -447,7 +447,7 @@ struct NodeC {
     NodeC* next;
 };
 
-struct Object {
+struct RenderSync {
     const void* vtable;               // 0x00
     uint8_t unk08[0x18];
     NodeC* listC;           // 0x20
@@ -459,10 +459,10 @@ struct Object {
 
 extern const void* Scaleform_Render_RenderSync_vftable;
 extern Allocator* Scaleform_Memory_pGlobalHeap;
-void Scaleform_Render_RenderSync_ReleaseOutstandingFrames(Object* object);
-void Scaleform_RefCountImplCore_dtor(Object* object);
+void Scaleform_Render_RenderSync_ReleaseOutstandingFrames(RenderSync* object);
+void Scaleform_RefCountImplCore_dtor(RenderSync* object);
 
-void Scaleform_Render_RenderSync_dtor(Object* object)
+void Scaleform_Render_RenderSync_dtor(RenderSync* object)
 {
     object->vtable = &Scaleform_Render_RenderSync_vftable;
     Scaleform_Render_RenderSync_ReleaseOutstandingFrames(object);
@@ -1173,21 +1173,21 @@ struct ListNode {
     ListNode* next;
 };
 
-struct ListOwner {
+struct RenderSync {
     uint8_t unk00[0x10];
-    ListNode sentinel;
+    ListNode FenceFrames;
     uint8_t unk20[0x18];
-    ListNode* freeList;
+    ListNode* FenceFrameAlloc_FirstEmptySlot;
     uint8_t unk40[0x60];
-    int32_t count;
+    int32_t OutstandingFrames;
 };
 
 void Scaleform_Render_FenceFrame_dtor(ListNode* node);
 
-void Scaleform_Render_RenderSync_ReleaseOutstandingFrames(ListOwner* owner)
+void Scaleform_Render_RenderSync_ReleaseOutstandingFrames(RenderSync* owner)
 {
-    ListNode* sentinel = &owner->sentinel;
-    ListNode* node = owner->sentinel.next;
+    ListNode* sentinel = &owner->FenceFrames;
+    ListNode* node = owner->FenceFrames.next;
 
     while (node != sentinel)
     {
@@ -1200,10 +1200,10 @@ void Scaleform_Render_RenderSync_ReleaseOutstandingFrames(ListOwner* owner)
 
         Scaleform_Render_FenceFrame_dtor(node);
 
-        ListNode** freeSlot = &owner->freeList;
+        ListNode** freeSlot = &owner->FenceFrameAlloc_FirstEmptySlot;
         node->prev = *freeSlot;
         *freeSlot = node;
-        --owner->count;
+        --owner->OutstandingFrames;
 
         node = following;
     }

@@ -13,29 +13,29 @@ extern uint64_t BSTimer_uiFrequency;
 
 uint64_t BSTimer_GetHighPrecisionTime();
 
-struct TimingScope
+struct BSTimer
 {
-    uint64_t startTime;
+    uint64_t iHighPrecisionInitTime;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t elapsed;
-    uint64_t unk20;
-    uint64_t startStamp;
-    uint64_t startOffset;
-    uint32_t depth;
+    uint64_t uiLastTime;
+    uint64_t uiFirstTime;
+    uint64_t uiDisabledLastTime;
+    uint64_t uiDisabledFirstTime;
+    uint32_t uiDisableCounter;
 };
 
-void BSTimer_Enable(TimingScope* scope)
+void BSTimer_Enable(BSTimer* scope)
 {
-    if (scope->depth != 0)
+    if (scope->uiDisableCounter != 0)
     {
-        scope->depth--;
-        if (scope->depth == 0)
+        scope->uiDisableCounter--;
+        if (scope->uiDisableCounter == 0)
         {
             uint64_t now = BSTimer_GetHighPrecisionTime();
-            uint32_t ticks = (uint32_t)(((now - scope->startTime) * 1000) / BSTimer_uiFrequency);
-            scope->elapsed = (uint32_t)ticks - scope->startStamp;
-            scope->unk20 = ticks - scope->startOffset;
+            uint32_t ticks = (uint32_t)(((now - scope->iHighPrecisionInitTime) * 1000) / BSTimer_uiFrequency);
+            scope->uiLastTime = (uint32_t)ticks - scope->uiDisabledLastTime;
+            scope->uiFirstTime = ticks - scope->uiDisabledFirstTime;
         }
     }
 }
@@ -48,27 +48,27 @@ uint64_t BSTimer_GetHighPrecisionTime();
 
 // One-shot timer snapshot: the first call samples the clock and records the
 // elapsed-millisecond deltas; later calls only advance the call counter.
-struct TimerSnapshot {
-    uint64_t startTime;     // +0x00  clock reading taken at creation
+struct BSTimer {
+    uint64_t iHighPrecisionInitTime;     // +0x00  clock reading taken at creation
     uint64_t reserved0;     // +0x08  reserved
     uint64_t reserved1;     // +0x10  reserved
-    uint64_t previousA;     // +0x18  earlier sample compared against currentA
-    uint64_t previousB;     // +0x20  earlier sample compared against currentB
-    uint64_t currentA;      // +0x28  newest elapsed-millisecond sample A
-    uint64_t currentB;      // +0x30  newest elapsed-millisecond sample B
-    uint32_t callCount;     // +0x38  number of calls made so far
+    uint64_t uiLastTime;     // +0x18  earlier sample compared against currentA
+    uint64_t uiFirstTime;     // +0x20  earlier sample compared against currentB
+    uint64_t uiDisabledLastTime;      // +0x28  newest elapsed-millisecond sample A
+    uint64_t uiDisabledFirstTime;      // +0x30  newest elapsed-millisecond sample B
+    uint32_t uiDisableCounter;     // +0x38  number of calls made so far
 };
 
-void BSTimer_Disable(TimerSnapshot* self)
+void BSTimer_Disable(BSTimer* self)
 {
-    uint32_t count = self->callCount;
-    self->callCount = count + 1;
+    uint32_t count = self->uiDisableCounter;
+    self->uiDisableCounter = count + 1;
     if (count == 0) {
         uint64_t now = BSTimer_GetHighPrecisionTime();
-        uint64_t elapsed = (now - self->startTime) * 1000 / BSTimer_uiFrequency;
+        uint64_t elapsed = (now - self->iHighPrecisionInitTime) * 1000 / BSTimer_uiFrequency;
         uint32_t ms = (uint32_t)elapsed;
-        self->currentA = (uint64_t)ms - self->previousA;
-        self->currentB = (uint64_t)ms - self->previousB;
+        self->uiDisabledLastTime = (uint64_t)ms - self->uiLastTime;
+        self->uiDisabledFirstTime = (uint64_t)ms - self->uiFirstTime;
     }
 }
 }   // namespace ns_BSTimer_Disable

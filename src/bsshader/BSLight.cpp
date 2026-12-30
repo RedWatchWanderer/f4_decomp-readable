@@ -407,20 +407,20 @@ struct SceneObject {
   bool flag(unsigned n) const { return (flags >> n) & 1; }
   bool visible() const { return flag(42) || flag(11); }
 };
-struct Observer {
+struct NiLight {
   char sceneState[0xa0];
-  NiPoint3 position;
+  NiPoint3 m_kWorld_m_Translate;
   char frustumState[0x8c];
   float radius;
 };
 extern const char ShadowSceneNode_ms_RTTI;
-struct Traversal {
+struct BSLight {
   char state[0xb8];
-  Observer *observer;
+  NiLight *observer;
   void BSLight_ParseObjectAddRadiusRec(SceneObject *, void *, bool);
 };
 
-void BSLight_ParseObjectAddRadius(Traversal *traversal, SceneObject *object, void *context,
+void BSLight_ParseObjectAddRadius(BSLight *traversal, SceneObject *object, void *context,
                    bool filter) {
   if (!object)
     return;
@@ -429,7 +429,7 @@ void BSLight_ParseObjectAddRadius(Traversal *traversal, SceneObject *object, voi
     return;
   if (root->parent && root->parent->GetRTTI() == &ShadowSceneNode_ms_RTTI) {
     NiBound sphere;
-    sphere.center = NiPoint3(traversal->observer->position);
+    sphere.center = NiPoint3(traversal->observer->m_kWorld_m_Translate);
     sphere.radius = traversal->observer->radius;
     for (unsigned i = 0; i < root->extent; ++i) {
       SceneObject *item = root->children[i];
@@ -885,16 +885,16 @@ void NiTPointerListBase_AddHead_BSFadeNode(Owner* self, Ref** value)
 
 // @f4 0x14285ef60
 namespace ns_NiTPointerListBase_AddTail_BSFadeNode {
-struct RefObject {
+struct BSFadeNode {
     virtual void slot0();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct ListNode {
     ListNode* next;
     ListNode* previous;
-    RefObject* item;
+    BSFadeNode* item;
 };
 
 struct List {
@@ -906,18 +906,18 @@ struct List {
 extern ListNode* BSPointerAllocator_Allocate(unsigned int* pool);
 
 // Appends a node holding a counted reference to the list.
-void NiTPointerListBase_AddTail_BSFadeNode(List* list, RefObject** value)
+void NiTPointerListBase_AddTail_BSFadeNode(List* list, BSFadeNode** value)
 {
     ListNode* node = BSPointerAllocator_Allocate(&list->count);
-    RefObject* old = node->item;
-    RefObject* item = *value;
+    BSFadeNode* old = node->item;
+    BSFadeNode* item = *value;
     if (old != item) {
         if (item) {
-            _InterlockedIncrement(&item->refCount);
+            _InterlockedIncrement(&item->m_uiRefCount);
         }
         node->item = item;
         if (old) {
-            unsigned int newRefCount = _InterlockedDecrement(&old->refCount);
+            unsigned int newRefCount = _InterlockedDecrement(&old->m_uiRefCount);
             if (newRefCount == 0) {
                 old->DeleteThis();
             }
@@ -937,18 +937,18 @@ void NiTPointerListBase_AddTail_BSFadeNode(List* list, RefObject** value)
 
 // @f4 0x14285eff0
 namespace ns_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence {
-struct Member_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence {
+struct BSShaderPropertyLightData {
     void* value;
 };
 
-struct Object_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence {
+struct BSFadeNode {
     void* unk00;
-    uint32_t kind;
+    uint32_t m_uiRefCount;
     uint32_t unk0c;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -975,43 +975,43 @@ struct Object_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence {
     void* unke8;
     void* unkf0;
     void* unkf8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject;
+    void* m_uFlags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
-    void* unk128;
+    void* m_kChildren_m_pBase;
     void* unk130;
     void* unk138;
-    Member_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence member;
+    BSShaderPropertyLightData kLightData;
 };
 
 struct Node_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence {
     Node_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* next;
     void* unk08;
-    Object_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* object;
+    BSFadeNode* object;
 };
 
 struct Manager_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence {
     void* unk00;
 };
 
-typedef void (*Hook_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence)(Object_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence*);
+typedef void (*Hook_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence)(BSFadeNode*);
 extern Hook_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence BSShaderManager_pGarbageCollectorCallback;
 
 void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(Manager_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* self);
-void BSShaderPropertyLightData_RemoveLight(Member_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* member, void* arg);
-void FadeNodeListT_NiPointer_BSFadeNode_RemoveItem(Manager_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* self, Object_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* object, Node_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* node);
+void BSShaderPropertyLightData_RemoveLight(BSShaderPropertyLightData* member, void* arg);
+void FadeNodeListT_NiPointer_BSFadeNode_RemoveItem(Manager_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* self, BSFadeNode* object, Node_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* node);
 
 void FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence(Manager_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* self, Node_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence** list, void* arg) {
     FadeNodeListT_NiPointer_BSFadeNode_DetachFence(self);
     while (*list) {
         Node_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* node = *list;
         *list = node->next;
-        Object_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence* object = node->object;
+        BSFadeNode* object = node->object;
         if (object) {
-            BSShaderPropertyLightData_RemoveLight(&object->member, arg);
-            if (object->kind == 1 && BSShaderManager_pGarbageCollectorCallback) {
+            BSShaderPropertyLightData_RemoveLight(&object->kLightData, arg);
+            if (object->m_uiRefCount == 1 && BSShaderManager_pGarbageCollectorCallback) {
                 BSShaderManager_pGarbageCollectorCallback(object);
             }
             FadeNodeListT_NiPointer_BSFadeNode_RemoveItem(self, object, node);
@@ -1352,12 +1352,12 @@ bool BSShaderManager_QGarbageCollectorCallbackSet()
 
 // @f4 0x14285f2e0
 namespace ns_BSDFLightShader_QHemisphereShape {
-struct Obj {
+struct BSDFLightShader {
     char m_pad_0x0[0x130];
-    void* m_value;
+    void* spHemisphereShape;
 };
 
-void* BSDFLightShader_QHemisphereShape(Obj* self) { return self->m_value; }
+void* BSDFLightShader_QHemisphereShape(BSDFLightShader* self) { return self->spHemisphereShape; }
 }   // namespace ns_BSDFLightShader_QHemisphereShape
 
 // @f4 0x14285f2f0
@@ -1371,7 +1371,7 @@ uint32_t* CopyDwordA0To0AndA4To4AndA8To8(const uint32_t* src, uint32_t* dest) {
 
 // @f4 0x14285f310
 namespace ns_BSLight_QShapeRotation {
-struct UnkObject {
+struct BSLight {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1387,7 +1387,7 @@ struct UnkObject {
     uint8_t unk60;
 };
 
-void* BSLight_QShapeRotation(UnkObject* self) {
+void* BSLight_QShapeRotation(BSLight* self) {
     return &self->unk60;
 }
 }   // namespace ns_BSLight_QShapeRotation
@@ -1653,36 +1653,36 @@ struct SceneLinks : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct SceneGroup;
-struct SceneMember;
-struct SceneOwner {
+struct BSMultiBoundRoom;
+struct BSPortal;
+struct BSLight {
     char sceneState[0xf0];
-    SceneLinks<SceneGroup> groups;
-    SceneLinks<SceneMember> members;
+    SceneLinks<BSMultiBoundRoom> groups;
+    SceneLinks<BSPortal> members;
 };
-struct SceneObject {
+struct BSPortalSharedNode {
     char objectState[0x140];
-    SceneLinks<SceneOwner> owners;
+    SceneLinks<BSLight> owners;
 };
-struct SceneMember {
+struct BSPortal {
     char memberState[0x140];
-    SceneObject* object;
+    BSPortalSharedNode* spSharedGeometry;
 };
 struct SceneLink {
     SceneLink* next;
     SceneLink* previous;
-    SceneMember* member;
+    BSPortal* member;
 };
-struct SceneGroup {
+struct BSMultiBoundRoom {
     char groupState[0x150];
-    SceneLink* first;
+    SceneLink* kPortalList_m_pkHead;
     char listState[0x40];
-    SceneLinks<SceneOwner> owners;
+    SceneLinks<BSLight> owners;
 };
 struct SceneFilter;
-void* BSPortalGraphEntry_GetVisibilityFromMap(SceneFilter*, SceneObject*);
+void* BSPortalGraphEntry_GetVisibilityFromMap(SceneFilter*, BSPortalSharedNode*);
 
-void BSLight_RemoveLightFromRoomAndPortals(SceneOwner* owner, SceneFilter* filter, SceneGroup* group)
+void BSLight_RemoveLightFromRoomAndPortals(BSLight* owner, SceneFilter* filter, BSMultiBoundRoom* group)
 {
     int ownerIndex = group->owners.find(owner);
     if (ownerIndex != -1)
@@ -1690,15 +1690,15 @@ void BSLight_RemoveLightFromRoomAndPortals(SceneOwner* owner, SceneFilter* filte
     int groupIndex = owner->groups.find(group);
     if (groupIndex != -1)
         owner->groups.removeAt(groupIndex);
-    SceneLink* link = group->first;
+    SceneLink* link = group->kPortalList_m_pkHead;
     while (link) {
-        SceneMember*& value = link->member;
+        BSPortal*& value = link->member;
         link = link->next;
-        SceneMember* member = value;
-        if (member && (!filter || !BSPortalGraphEntry_GetVisibilityFromMap(filter, member->object))) {
-            int objectOwnerIndex = member->object->owners.find(owner);
+        BSPortal* member = value;
+        if (member && (!filter || !BSPortalGraphEntry_GetVisibilityFromMap(filter, member->spSharedGeometry))) {
+            int objectOwnerIndex = member->spSharedGeometry->owners.find(owner);
             if (objectOwnerIndex != -1)
-                member->object->owners.removeAt(objectOwnerIndex);
+                member->spSharedGeometry->owners.removeAt(objectOwnerIndex);
             int memberIndex = owner->members.find(member);
             if (memberIndex != -1)
                 owner->members.removeAt(memberIndex);
@@ -1873,11 +1873,11 @@ extern "C" __declspec(dllimport) int __stdcall SwitchToThread();
 
 struct Request;
 
-struct GuardedQueue;
-void BSLight_AddFadeNode(GuardedQueue* queue, Request* request);
+struct BSLight;
+void BSLight_AddFadeNode(BSLight* queue, Request* request);
 
 // Queue guarded by a simple yield lock at 0x160.
-struct GuardedQueue
+struct BSLight
 {
     uint8_t pad000[0x160];
     long lock;  // 0x160
@@ -1886,7 +1886,7 @@ struct GuardedQueue
 };
 
 // Runs the queue operation while holding the lock, yielding the thread while it is taken.
-void GuardedQueue::BSLight_AddFadeNodeLocked(Request* request)
+void BSLight::BSLight_AddFadeNodeLocked(Request* request)
 {
     while (_InterlockedCompareExchange(&lock, 1, 0) == 1)
         SwitchToThread();
@@ -2311,7 +2311,7 @@ struct ListNode {
     ListNode* next;
 };
 
-struct ListOwner {
+struct BSLight {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -2332,38 +2332,38 @@ struct ListOwner {
     uint64_t unk88;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t fSpotParam;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
-    ListNode* head;
-    ListNode* tail;
-    uint32_t count;
+    uint64_t spLight;
+    ListNode* lFadeNodeList_m_pkHead;
+    ListNode* lFadeNodeList_m_pkTail;
+    uint32_t lFadeNodeList_m_kAllocator;
     uint32_t unkD4;
-    ListNode* newNode;
+    ListNode* lFadeNodeList_pFence;
     BSSpinLock lock;
-    uint64_t unkE8;
+    uint64_t kGeomListFence;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t mode);
 
-void BSLight_InsertUnusedFence(ListOwner* owner)
+void BSLight_InsertUnusedFence(BSLight* owner)
 {
     BSSpinLock* lock = &owner->lock;
     BSSpinLock_Lock(lock, 0);
 
-    ListNode* node = owner->newNode;
+    ListNode* node = owner->lFadeNodeList_pFence;
     node->next = 0;
-    node->prev = owner->head;
+    node->prev = owner->lFadeNodeList_m_pkHead;
 
-    if (owner->head != 0)
-        owner->head->next = node;
+    if (owner->lFadeNodeList_m_pkHead != 0)
+        owner->lFadeNodeList_m_pkHead->next = node;
     else
-        owner->tail = node;
+        owner->lFadeNodeList_m_pkTail = node;
 
-    ++owner->count;
-    owner->head = node;
-    owner->unkE8 = (uint64_t)node;
+    ++owner->lFadeNodeList_m_kAllocator;
+    owner->lFadeNodeList_m_pkHead = node;
+    owner->kGeomListFence = (uint64_t)node;
 
     if (lock != 0) {
         uint32_t previous = lock->lockCount;
@@ -2414,7 +2414,7 @@ struct Table
     void FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence(void* key, void* owner) throw();
 };
 
-struct Owner
+struct BSLight
 {
     void BSLight_RemoveUnusedGeom();
 
@@ -2425,7 +2425,7 @@ struct Owner
     char pade8[8];                  // 0xe8
 };
 
-void Owner::BSLight_RemoveUnusedGeom()
+void BSLight::BSLight_RemoveUnusedGeom()
 {
     BSAutoLock guard(&lock);
     table.FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence(pade8, this);

@@ -2350,17 +2350,17 @@ void BSTScatterTableKernel_ConstructEntry_StolenItemValueStruct(BSTScatterTableK
 
 // @f4 0x140ee2100
 namespace ns_BSTScatterTableKernel_ConstructEntry_PlayerCharacter {
-struct RefCounted {
-    long refCount;
+struct VatsEffectTarget {
+    long uiRefCount;
 };
 
 struct Entry {
     uint32_t type;
-    RefCounted* object;
+    VatsEffectTarget* object;
     void* data;
 };
 
-void BSTScatterTableKernel_ConstructEntry_PlayerCharacter(Entry* entry, void* data, const uint32_t* type, RefCounted** object) {
+void BSTScatterTableKernel_ConstructEntry_PlayerCharacter(Entry* entry, void* data, const uint32_t* type, VatsEffectTarget** object) {
     if (!entry)
         return;
 
@@ -2368,7 +2368,7 @@ void BSTScatterTableKernel_ConstructEntry_PlayerCharacter(Entry* entry, void* da
     entry->object = *object;
 
     if (*object)
-        _InterlockedIncrement(&(*object)->refCount);
+        _InterlockedIncrement(&(*object)->uiRefCount);
 
     entry->data = data;
 }
@@ -2376,17 +2376,17 @@ void BSTScatterTableKernel_ConstructEntry_PlayerCharacter(Entry* entry, void* da
 
 // @f4 0x140ee2130
 namespace ns_BSTScatterTableKernel_ConstructEntry_PlayerCharacter_2 {
-struct RefCounted {
-    long refCount;
+struct VatsEffectTarget {
+    long uiRefCount;
 };
 
 struct Entry {
     uint32_t type;
-    RefCounted* object;
+    VatsEffectTarget* object;
     void* data;
 };
 
-void BSTScatterTableKernel_ConstructEntry_PlayerCharacter_2(Entry* entry, void* data, const uint32_t* type, RefCounted** object) {
+void BSTScatterTableKernel_ConstructEntry_PlayerCharacter_2(Entry* entry, void* data, const uint32_t* type, VatsEffectTarget** object) {
     if (!entry)
         return;
 
@@ -2394,7 +2394,7 @@ void BSTScatterTableKernel_ConstructEntry_PlayerCharacter_2(Entry* entry, void* 
     entry->object = *object;
 
     if (*object)
-        _InterlockedIncrement(&(*object)->refCount);
+        _InterlockedIncrement(&(*object)->uiRefCount);
 
     entry->data = data;
 }
@@ -3144,18 +3144,18 @@ Out* BSTScatterTableBase_EndImpl_VatsEffectTarget_BSTScatterTableScrapAllocator(
 
 // @f4 0x140ee29f0
 namespace ns_Sky_ForceNextRoom {
-struct Object
+struct Sky
 {
     void Sky_ForceNextRoom();
 
     uint8_t unk00[0x394];
-    uint32_t flags; // 0x394
+    uint32_t uiFlags; // 0x394
 };
 
 // Sets flag 0x100.
-void Object::Sky_ForceNextRoom()
+void Sky::Sky_ForceNextRoom()
 {
-    flags |= 0x100;
+    uiFlags |= 0x100;
 }
 }   // namespace ns_Sky_ForceNextRoom
 
@@ -3646,32 +3646,32 @@ long long PlayerCharacter_GetCombatGroup(void* self)
 namespace ns_CombatManager_GetCombatGroupByIndex {
 // CombatManager_GetCombatGroupByIndex: returns entry a_index of the pointer array whose data is at +0x10.
 // src: reasoned (name unknown)
-struct Object {
+struct CombatManager {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    void**   data;  // 10
+    void**   CombatGroups_m_pBase;  // 10
 
     void* CombatManager_GetCombatGroupByIndex(uint32_t a_index);
 };
 
-void* Object::CombatManager_GetCombatGroupByIndex(uint32_t a_index)
+void* CombatManager::CombatManager_GetCombatGroupByIndex(uint32_t a_index)
 {
-    return data[a_index];
+    return CombatGroups_m_pBase[a_index];
 }
 }   // namespace ns_CombatManager_GetCombatGroupByIndex
 
 // @f4 0x140ee3010
 namespace ns_CombatManager_GetCombatGroupCount {
-struct UnkObject {
+struct CombatManager {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint16_t unk1A;
+    uint64_t CombatGroups_m_pBase;
+    uint16_t CombatGroups_m_usMaxSize;
+    uint16_t CombatGroups_m_usSize;
 };
 
-unsigned int CombatManager_GetCombatGroupCount(UnkObject* self) {
-    return self->unk1A;
+unsigned int CombatManager_GetCombatGroupCount(CombatManager* self) {
+    return self->CombatGroups_m_usSize;
 }
 }   // namespace ns_CombatManager_GetCombatGroupCount
 
@@ -3775,13 +3775,13 @@ extern unsigned char BGSScene_PlayerDialogueFOVOverrideMap_pTerminator[]; // Ent
 extern unsigned char BGSScene_PlayerDialogueFOVOverrideMap_pTable[]; // Entry* bucket array
 extern unsigned char real_41a00000[]; // float minimum value
 
-struct Obj {
+struct BGSScene {
     char pad00[0xB0];
-    void* owner;        // +0xB0
-    unsigned int flags; // +0xB8
+    void* pTemplateScene;        // +0xB0
+    unsigned int uiFlags; // +0xB8
 };
 struct Entry {
-    Obj* key;           // +0x00
+    BGSScene* key;           // +0x00
     float value;        // +0x08
     int pad0C;
     Entry* next;        // +0x10
@@ -3789,10 +3789,10 @@ struct Entry {
 struct It { Entry* e; Entry* end; };
 
 unsigned char BGSScene_QPlayerDialogueScene(void* owner);
-float BGSScene_GetDialogueActionPlayerFOV(Obj* obj, __int64 arg);
-void BSCRC32_GenerateCRC_uint64(int* outHash, Obj* key, int seed);
+float BGSScene_GetDialogueActionPlayerFOV(BGSScene* obj, __int64 arg);
+void BSCRC32_GenerateCRC_uint64(int* outHash, BGSScene* key, int seed);
 
-inline It Find(Obj* key, unsigned int hash)
+inline It Find(BGSScene* key, unsigned int hash)
 {
     It r; r.e = 0; r.end = 0;
     Entry* entries = *(Entry**)BGSScene_PlayerDialogueFOVOverrideMap_pTable;
@@ -3807,17 +3807,17 @@ inline It Find(Obj* key, unsigned int hash)
     return r;
 }
 
-float BGSScene_GetMaxDialogueFOV(Obj* objArg, __int64 argArg)
+float BGSScene_GetMaxDialogueFOV(BGSScene* objArg, __int64 argArg)
 {
-    Obj* obj = objArg;    // Q14: copying the parameters frees their home slots for the hash local
+    BGSScene* obj = objArg;    // Q14: copying the parameters frees their home slots for the hash local
     __int64 arg = argArg;
     int hash;
 
     unsigned char useMap;
-    if (obj->owner)
-        useMap = BGSScene_QPlayerDialogueScene(obj->owner);
+    if (obj->pTemplateScene)
+        useMap = BGSScene_QPlayerDialogueScene(obj->pTemplateScene);
     else
-        useMap = (obj->flags >> 5) & 1;
+        useMap = (obj->uiFlags >> 5) & 1;
 
     if (useMap) {
         BSCRC32_GenerateCRC_uint64(&hash, obj, 0);
@@ -4281,14 +4281,14 @@ uint32_t BSTArray_TESObjectREFR_BSScrapArrayAllocator_InsertUninitialized(char* 
 
 // @f4 0x140ee3cb0
 namespace ns_PlayerCharacter_Is3rdPersonVisible {
-struct Flags
+struct PlayerCharacter
 {
 	char pad00[0xdfe];
 	unsigned char ucLow : 4;
 	unsigned char ucField : 1;
 };
 
-bool PlayerCharacter_Is3rdPersonVisible(const Flags* apThis)
+bool PlayerCharacter_Is3rdPersonVisible(const PlayerCharacter* apThis)
 {
 	return apThis->ucField;
 }
@@ -4316,14 +4316,14 @@ extern "C" bool BSTOptional_IsEqualValue(TargetStruct* self, uint32_t* val)
 
 // @f4 0x140ee3ce0
 namespace ns_PlayerCharacter_IsInCombat {
-struct Flags
+struct PlayerCharacter
 {
 	char pad00[0xdff];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
 };
 
-bool PlayerCharacter_IsInCombat(const Flags* apThis)
+bool PlayerCharacter_IsInCombat(const PlayerCharacter* apThis)
 {
 	return apThis->ucField;
 }
@@ -12187,9 +12187,9 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct PlayerCharacter {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -12211,19 +12211,19 @@ struct Object {
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pParentCell;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
+    uint64_t data_pObjectReference;  // E0
     uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
+    uint64_t pLoadedData;  // F0
+    uint64_t pInventoryList;  // F8
+    uint64_t spExtraList;  // 100
     uint64_t unk108;  // 108
     uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t pPostUpdateDispelList;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -12282,23 +12282,23 @@ struct Object {
     uint64_t unk2D8;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pEditorLocForm;  // 2F0
+    uint64_t pEditorLocation;  // 2F8
+    uint64_t pCurrentProcess;  // 300
+    uint64_t pActorMover;  // 308
+    uint64_t pSpeakingAnimArchType;  // 310
+    uint64_t spMovementController;  // 318
+    uint64_t pInitialPackage;  // 320
+    uint64_t pCombatController;  // 328
+    uint64_t pVendorFaction;  // 330
+    uint64_t AVStorage_BaseValuesA_pBuffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
+    uint64_t AVStorage_ModifiersA_pBuffer;  // 350
     uint64_t unk358;  // 358
     uint64_t unk360;  // 360
-    uint64_t unk368;  // 368
-    uint64_t unk370;  // 370
+    uint64_t AVStorage_AVLock;  // 368
+    uint64_t pExclusiveBranch;  // 370
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
@@ -12307,7 +12307,7 @@ struct Object {
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
     uint64_t unk3B0;  // 3B0
-    uint64_t unk3B8;  // 3B8
+    uint64_t AddedSpellsA_ExtendedBuffer_Core_Buffer;  // 3B8
     uint64_t unk3C0;  // 3C0
     uint64_t unk3C8;  // 3C8
     uint64_t unk3D0;  // 3D0
@@ -12317,11 +12317,11 @@ struct Object {
     uint64_t unk3F0;  // 3F0
     uint64_t unk3F8;  // 3F8
     uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
-    uint64_t unk428;  // 428
+    uint64_t pCastPowerItems;  // 408
+    uint64_t pSelectedPower;  // 410
+    uint64_t pRace;  // 418
+    uint64_t pPerks;  // 420
+    uint64_t spBiped;  // 428
     uint64_t unk430;  // 430
     uint64_t unk438;  // 438
     uint64_t unk440;  // 440
@@ -12374,31 +12374,31 @@ struct Object {
     uint64_t unk5B8;  // 5B8
     uint64_t unk5C0;  // 5C0
     uint64_t unk5C8;  // 5C8
-    uint64_t unk5D0;  // 5D0
-    uint64_t unk5D8;  // 5D8
+    uint64_t mLock;  // 5D0
+    uint64_t pSinksA_pBuffer;  // 5D8
     uint64_t unk5E0;  // 5E0
     uint64_t unk5E8;  // 5E8
-    uint64_t unk5F0;  // 5F0
+    uint64_t pPendingRegistersA_pBuffer;  // 5F0
     uint64_t unk5F8;  // 5F8
     uint64_t unk600;  // 600
-    uint64_t unk608;  // 608
+    uint64_t pPendingUnregistersA_pBuffer;  // 608
     uint64_t unk610;  // 610
     uint64_t unk618;  // 618
     uint64_t unk620;  // 620
-    uint64_t unk628;  // 628
-    uint64_t unk630;  // 630
+    uint64_t ActorToDisplayOnHUDLock;  // 628
+    uint64_t QuestTargetLock;  // 630
     uint64_t unk638;  // 638
     uint64_t unk640;  // 640
     uint64_t unk648;  // 648
-    uint64_t unk650;  // 650
+    uint64_t CrimeGoldMap_pTerminator;  // 650
     uint64_t unk658;  // 658
-    uint64_t unk660;  // 660
+    uint64_t CrimeGoldMap_pTable;  // 660
     uint64_t unk668;  // 668
     uint64_t unk670;  // 670
     uint64_t unk678;  // 678
-    uint64_t unk680;  // 680
+    uint64_t StolenItemValueMap_pTerminator;  // 680
     uint64_t unk688;  // 688
-    uint64_t unk690;  // 690
+    uint64_t StolenItemValueMap_pTable;  // 690
     uint64_t unk698;  // 698
     uint64_t unk6A0;  // 6A0
     uint64_t unk6A8;  // 6A8
@@ -12408,9 +12408,9 @@ struct Object {
     uint64_t unk6C8;  // 6C8
     uint64_t unk6D0;  // 6D0
     uint64_t unk6D8;  // 6D8
-    uint64_t unk6E0;  // 6E0
+    uint64_t FactionOwnerFriendsMap_pTerminator;  // 6E0
     uint64_t unk6E8;  // 6E8
-    uint64_t unk6F0;  // 6F0
+    uint64_t FactionOwnerFriendsMap_pTable;  // 6F0
     uint64_t unk6F8;  // 6F8
     uint64_t unk700;  // 700
     uint64_t unk708;  // 708
@@ -12419,105 +12419,105 @@ struct Object {
     uint64_t unk720;  // 720
     uint64_t unk728;  // 728
     uint64_t unk730;  // 730
-    uint64_t unk738;  // 738
+    uint64_t CurrentMapMarkers_pBuffer;  // 738
     uint64_t unk740;  // 740
     uint64_t unk748;  // 748
-    uint64_t unk750;  // 750
+    uint64_t VelocityArray_pBuffer;  // 750
     uint64_t unk758;  // 758
     uint64_t unk760;  // 760
-    uint64_t unk768;  // 768
+    uint64_t RunesCast_pBuffer;  // 768
     uint64_t unk770;  // 770
     uint64_t unk778;  // 778
-    uint64_t unk780;  // 780
+    uint64_t pAnimationImageSpaceModifierA_pBuffer;  // 780
     uint64_t unk788;  // 788
     uint64_t unk790;  // 790
-    uint64_t unk798;  // 798
+    uint64_t pAnimationImageSpaceInstanceA_pBuffer;  // 798
     uint64_t unk7A0;  // 7A0
     uint64_t unk7A8;  // 7A8
-    uint64_t unk7B0;  // 7B0
+    uint64_t PlayerLights_pBuffer;  // 7B0
     uint64_t unk7B8;  // 7B8
     uint64_t unk7C0;  // 7C0
-    uint64_t unk7C8;  // 7C8
-    uint64_t unk7D0;  // 7D0
-    uint64_t unk7D8;  // 7D8
+    uint64_t listQuestLog_m_item;  // 7C8
+    uint64_t listQuestLog_m_pkNext;  // 7D0
+    uint64_t listObjectives_pBuffer;  // 7D8
     uint64_t unk7E0;  // 7E0
     uint64_t unk7E8;  // 7E8
     uint64_t unk7F0;  // 7F0
     uint64_t unk7F8;  // 7F8
     uint64_t unk800;  // 800
-    uint64_t unk808;  // 808
+    uint64_t QuestTargets_pTerminator;  // 808
     uint64_t unk810;  // 810
-    uint64_t unk818;  // 818
+    uint64_t QuestTargets_pTable;  // 818
     uint64_t unk820;  // 820
     uint64_t unk828;  // 828
     uint64_t unk830;  // 830
-    uint64_t unk838;  // 838
+    uint64_t CurrentSayOnceInfosMap_pTerminator;  // 838
     uint64_t unk840;  // 840
-    uint64_t unk848;  // 848
+    uint64_t CurrentSayOnceInfosMap_pTable;  // 848
     uint64_t unk850;  // 850
     uint64_t unk858;  // 858
     uint64_t unk860;  // 860
-    uint64_t unk868;  // 868
+    uint64_t CurrentSpeechRepeatMap_pTerminator;  // 868
     uint64_t unk870;  // 870
-    uint64_t unk878;  // 878
+    uint64_t CurrentSpeechRepeatMap_pTable;  // 878
     uint64_t unk880;  // 880
-    uint64_t unk888;  // 888
+    uint64_t DroppedRefList_m_pkNext;  // 888
     uint64_t unk890;  // 890
     uint64_t unk898;  // 898
-    uint64_t unk8A0;  // 8A0
+    uint64_t RandomDoorSpaceMap_m_ppkHashTable;  // 8A0
     uint64_t unk8A8;  // 8A8
-    uint64_t unk8B0;  // 8B0
+    uint64_t pCachedWorldspace;  // 8B0
     uint64_t unk8B8;  // 8B8
     uint64_t unk8C0;  // 8C0
     uint64_t unk8C8;  // 8C8
-    uint64_t unk8D0;  // 8D0
+    uint64_t PipboyAnimSubGraph_ExtendedBuffer_Core_Buffer;  // 8D0
     uint64_t unk8D8;  // 8D8
     uint64_t unk8E0;  // 8E0
-    uint64_t unk8E8;  // 8E8
-    uint64_t unk8F0;  // 8F0
-    uint64_t unk8F8;  // 8F8
+    uint64_t kQueuedTargetLoc_pWorld;  // 8E8
+    uint64_t kQueuedTargetLoc_pInterior;  // 8F0
+    uint64_t kQueuedTargetLoc_pTransitionTel;  // 8F8
     uint64_t unk900;  // 900
     uint64_t unk908;  // 908
     uint64_t unk910;  // 910
-    uint64_t unk918;  // 918
-    uint64_t unk920;  // 920
-    uint64_t unk928;  // 928
+    uint64_t kQueuedTargetLoc_pWalkThroughDoor;  // 918
+    uint64_t kQueuedTargetLoc_pfnArrivalFunc;  // 920
+    uint64_t kQueuedTargetLoc_iArrivalFuncData;  // 928
     uint64_t unk930;  // 930
     uint64_t unk938;  // 938
     uint64_t unk940;  // 940
-    uint64_t unk948;  // 948
-    uint64_t unk950;  // 950
-    uint64_t unk958;  // 958
+    uint64_t QueuedFlightLoc_pWorld;  // 948
+    uint64_t QueuedFlightLoc_pInterior;  // 950
+    uint64_t QueuedFlightLoc_pTransitionTel;  // 958
     uint64_t unk960;  // 960
     uint64_t unk968;  // 968
     uint64_t unk970;  // 970
-    uint64_t unk978;  // 978
-    uint64_t unk980;  // 980
-    uint64_t unk988;  // 988
+    uint64_t QueuedFlightLoc_pWalkThroughDoor;  // 978
+    uint64_t QueuedFlightLoc_pfnArrivalFunc;  // 980
+    uint64_t QueuedFlightLoc_iArrivalFuncData;  // 988
     uint64_t unk990;  // 990
     uint64_t unk998;  // 998
     uint64_t unk9A0;  // 9A0
     uint64_t unk9A8;  // 9A8
     uint64_t unk9B0;  // 9B0
     uint64_t unk9B8;  // 9B8
-    uint64_t unk9C0;  // 9C0
-    uint64_t unk9C8;  // 9C8
-    uint64_t unk9D0;  // 9D0
-    uint64_t unk9D8;  // 9D8
+    uint64_t pFlightMountPathingSolution;  // 9C0
+    uint64_t pFlightMountPreloadCell;  // 9C8
+    uint64_t MagicFailureSound;  // 9D0
+    uint64_t RumorTopicInfoList_pBuffer;  // 9D8
     uint64_t unk9E0;  // 9E0
     uint64_t unk9E8;  // 9E8
     uint64_t unk9F0;  // 9F0
-    uint64_t unk9F8;  // 9F8
-    uint64_t unkA00;  // A00
+    uint64_t pClosestConversation;  // 9F8
+    uint64_t pAIConversationRunning;  // A00
     uint64_t unkA08;  // A08
     uint64_t unkA10;  // A10
     uint64_t unkA18;  // A18
-    uint64_t unkA20;  // A20
-    uint64_t unkA28;  // A28
+    uint64_t spIronsightsDOFInstance;  // A20
+    uint64_t pCurrentPrisonFaction;  // A28
     uint64_t unkA30;  // A30
-    uint64_t unkA38;  // A38
-    uint64_t unkA40;  // A40
-    uint64_t unkA48;  // A48
+    uint64_t spAutoAimDebugSphere;  // A38
+    uint64_t pCurrHolotape;  // A40
+    uint64_t soundHand;  // A48
     uint64_t unkA50;  // A50
     uint64_t unkA58;  // A58
     uint64_t unkA60;  // A60
@@ -12545,62 +12545,62 @@ struct Object {
     uint64_t unkB10;  // B10
     uint64_t unkB18;  // B18
     uint64_t unkB20;  // B20
-    uint64_t unkB28;  // B28
-    uint64_t unkB30;  // B30
-    uint64_t unkB38;  // B38
+    uint64_t PlayerCurrentCommandType_OptionalValue;  // B28
+    uint64_t PlayerCurrentCommandType_DataLock;  // B30
+    uint64_t GrabSpringA_pBuffer;  // B38
     uint64_t unkB40;  // B40
     uint64_t unkB48;  // B48
     uint64_t unkB50;  // B50
     uint64_t unkB58;  // B58
     uint64_t unkB60;  // B60
     uint64_t unkB68;  // B68
-    uint64_t unkB70;  // B70
-    uint64_t unkB78;  // B78
-    uint64_t unkB80;  // B80
-    uint64_t unkB88;  // B88
+    uint64_t sp1stPersonBipedAnim;  // B70
+    uint64_t sp1stPerson3D;  // B78
+    uint64_t p1stPersonTorso;  // B80
+    uint64_t p1stPersonEye;  // B88
     uint64_t unkB90;  // B90
     uint64_t unkB98;  // B98
     uint64_t unkBA0;  // BA0
     uint64_t unkBA8;  // BA8
-    uint32_t unkBB0;  // BB0
-    uint32_t handle;  // BB4
+    uint32_t uiValueStolen;  // BB0
+    uint32_t hLastRiddenMount;  // BB4
 
     Handle PlayerCharacter_QLastRiddenMount();
 };
 
-Handle Object::PlayerCharacter_QLastRiddenMount()
+Handle PlayerCharacter::PlayerCharacter_QLastRiddenMount()
 {
-    return Handle(handle);
+    return Handle(hLastRiddenMount);
 }
 }   // namespace ns_PlayerCharacter_QLastRiddenMount
 
 // @f4 0x140eed9d0
 namespace ns_PlayerRegionState_QLastTestInBorderRegion {
-struct UnkObject {
+struct PlayerRegionState {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t MyData_RegionSoundsA_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t MyData_BorderRegions_pBuffer;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MyData_pLastKnownWeatherRegion;
+    uint64_t MyData_pLastKnownRegionMusic;
     uint64_t unk58;
-    uint8_t unk60;
-    uint8_t unk61;
+    uint8_t MyData_bPlayerCellFullyBorderContained;
+    uint8_t MyData_bLastTestInBorderRegion;
 };
 
-unsigned int PlayerRegionState_QLastTestInBorderRegion(UnkObject* self) {
-    return self->unk61;
+unsigned int PlayerRegionState_QLastTestInBorderRegion(PlayerRegionState* self) {
+    return self->MyData_bLastTestInBorderRegion;
 }
 }   // namespace ns_PlayerRegionState_QLastTestInBorderRegion
 
 // @f4 0x140eed9e0
 namespace ns_PlayerControls_QMoveInputVec {
-struct UnkObject {
+struct PlayerControls {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -12613,7 +12613,7 @@ struct UnkObject {
     uint8_t unk44;
 };
 
-void* PlayerControls_QMoveInputVec(UnkObject* self) {
+void* PlayerControls_QMoveInputVec(PlayerControls* self) {
     return &self->unk44;
 }
 }   // namespace ns_PlayerControls_QMoveInputVec
@@ -12643,15 +12643,15 @@ int32_t OtherEventEnabledEvent_QOtherEventFlag(const int32_t* value)
 
 // @f4 0x140eeda20
 namespace ns_ProcessLists_QPlayerActionsCommentTimer {
-struct Self {
+struct ProcessLists {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8;
-    float value;
+    float fPlayerActionCommentTimer;
 };
 
 // src: reasoned - field accessor at offset 0x200
-float ProcessLists_QPlayerActionsCommentTimer(Self* self)
+float ProcessLists_QPlayerActionsCommentTimer(ProcessLists* self)
 {
-    return self->value;
+    return self->fPlayerActionCommentTimer;
 }
 }   // namespace ns_ProcessLists_QPlayerActionsCommentTimer
 
@@ -12687,12 +12687,12 @@ void* DialogueCameraState_QPrimary(void* self)
 
 // @f4 0x140eeda60
 namespace ns_MenuTopicManager_QReady3rdPersonCamera {
-struct UnkObject {
+struct MenuTopicManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pInputLayer;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
@@ -12700,11 +12700,11 @@ struct UnkObject {
     uint64_t unk48;
     uint32_t unk50;
     uint16_t unk54;
-    uint8_t unk56;
+    uint8_t b3rdPersonCameraReady;
 };
 
-unsigned int MenuTopicManager_QReady3rdPersonCamera(UnkObject* self) {
-    return self->unk56;
+unsigned int MenuTopicManager_QReady3rdPersonCamera(MenuTopicManager* self) {
+    return self->b3rdPersonCameraReady;
 }
 }   // namespace ns_MenuTopicManager_QReady3rdPersonCamera
 
@@ -12717,14 +12717,14 @@ int FindReplacementSlotFunctor_QReplacementIndex(const int* value)
 
 // @f4 0x140eeda80
 namespace ns_BSBezierCurve_QSamples {
-struct UnkObject {
-    uint64_t unk00;
+struct BSBezierCurve {
+    uint64_t PointsA_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
     uint8_t unk18;
 };
 
-void* BSBezierCurve_QSamples(UnkObject* self) {
+void* BSBezierCurve_QSamples(BSBezierCurve* self) {
     return &self->unk18;
 }
 }   // namespace ns_BSBezierCurve_QSamples
@@ -12936,28 +12936,28 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSnapToDirectAtTarget() con
 
 // @f4 0x140eedb90
 namespace ns_HitData_QSneakAttackBonus {
-struct Self {
+struct HitData {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8;
-    float value;
+    float fSneakAttackBonus;
 };
 
 // src: reasoned - field accessor at offset 0xb0
-float HitData_QSneakAttackBonus(Self* self)
+float HitData_QSneakAttackBonus(HitData* self)
 {
-    return self->value;
+    return self->fSneakAttackBonus;
 }
 }   // namespace ns_HitData_QSneakAttackBonus
 
 // @f4 0x140eedba0
 namespace ns_PlayerCharacter_QSprinting {
-struct Flags
+struct PlayerCharacter
 {
 	char pad00[0xe00];
 	unsigned char ucLow : 3;
 	unsigned char ucField : 1;
 };
 
-bool PlayerCharacter_QSprinting(const Flags* apThis)
+bool PlayerCharacter_QSprinting(const PlayerCharacter* apThis)
 {
 	return apThis->ucField;
 }
@@ -12965,12 +12965,12 @@ bool PlayerCharacter_QSprinting(const Flags* apThis)
 
 // @f4 0x140eedbb0
 namespace ns_bhkCharacterController_QSupportCount {
-struct Obj {
+struct bhkCharacterController {
     char m_pad[0x388];
-    int m_value;
+    int iSupportCount;
 };
 
-int bhkCharacterController_QSupportCount(Obj* self) { return self->m_value; }
+int bhkCharacterController_QSupportCount(bhkCharacterController* self) { return self->iSupportCount; }
 }   // namespace ns_bhkCharacterController_QSupportCount
 
 // @f4 0x140eedbc0

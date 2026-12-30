@@ -151,8 +151,8 @@ bool RemoveEditorMarkers(NiNode* apNode)
 namespace ns_AddAlphaProperties {
 // src: FNV recursive scene-child traversal reference. FO4 virtual slots, property creation/flagging and node child storage recovered independently.
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-struct Ctor_NiAlphaProperty_ctor{void* field0;void* field8;void* field10;void* field18;void* field20;unsigned short flags,field2a;unsigned field2c;Ctor_NiAlphaProperty_ctor();};struct Scene;struct Node{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;Scene** children;unsigned short capacity,count;};struct Geometry{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;Ctor_NiAlphaProperty_ctor* property;};struct Scene{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual Node* AsNode();virtual void v5();virtual void v6();virtual void v7();virtual Geometry* AsGeometry();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void SetProperty(Ctor_NiAlphaProperty_ctor*);};
-void AddAlphaProperties(Scene* object){if(!object)return;Geometry* geometry=object->AsGeometry();if(geometry){if(geometry->property)return;if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_NiAlphaProperty_ctor),0,false);Ctor_NiAlphaProperty_ctor* property=memory?new(memory)Ctor_NiAlphaProperty_ctor:0;property->flags|=1;object->SetProperty(property);return;}Node* node=object->AsNode();if(node){for(unsigned i=0;i<node->count;++i)AddAlphaProperties(node->children[i]);}}
+struct Ctor_NiAlphaProperty_ctor{void* field0;void* field8;void* field10;void* field18;void* field20;unsigned short flags,field2a;unsigned field2c;Ctor_NiAlphaProperty_ctor();};struct NiAVObject;struct Node{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;NiAVObject** children;unsigned short capacity,count;};struct Geometry{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;Ctor_NiAlphaProperty_ctor* property;};struct NiAVObject{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual Node* AsNode();virtual void v5();virtual void v6();virtual void v7();virtual Geometry* AsGeometry();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void SetProperty(Ctor_NiAlphaProperty_ctor*);};
+void AddAlphaProperties(NiAVObject* object){if(!object)return;Geometry* geometry=object->AsGeometry();if(geometry){if(geometry->property)return;if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_NiAlphaProperty_ctor),0,false);Ctor_NiAlphaProperty_ctor* property=memory?new(memory)Ctor_NiAlphaProperty_ctor:0;property->flags|=1;object->SetProperty(property);return;}Node* node=object->AsNode();if(node){for(unsigned i=0;i<node->count;++i)AddAlphaProperties(node->children[i]);}}
 }   // namespace ns_AddAlphaProperties
 
 // @f4 0x1401cf6d0
@@ -168,17 +168,17 @@ public:
     const char* data;
 };
 
-struct NoteKey
+struct NiTextKey
 {
-    float time;
-    BSFixedString text;
+    float m_fTime;
+    BSFixedString m_kText;
 };
 
 struct NiTextKeyExtraData
 {
     char pad[0x18];
     unsigned int count;
-    NoteKey* keys;
+    NiTextKey* keys;
 };
 
 class NiControllerSequence
@@ -207,13 +207,13 @@ float FindTimeForNoteKey(NiAVObject* pObject, const char* pcSequenceName, const 
         if (sequence) {
             NiTextKeyExtraData* keys = sequence->textKeys;
             unsigned int count = keys->count;
-            NoteKey* array = keys->keys;
+            NiTextKey* array = keys->keys;
             size_t len = strlen(pcKeyName);
             if (len) {
                 for (unsigned int i = 0; i < count; ++i) {
-                    const char* text = array[i].text.QString();
+                    const char* text = array[i].m_kText.QString();
                     if (text && _strnicmp(text, pcKeyName, len) == 0)
-                        return array[i].time;
+                        return array[i].m_fTime;
                 }
             }
         }

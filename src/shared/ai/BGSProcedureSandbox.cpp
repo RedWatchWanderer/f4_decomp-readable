@@ -158,7 +158,7 @@ int BGSProcedureSandbox_lambda_1dc3bda0_operator_call(Target** slot)
 
 // @f4 0x1406f32f0
 namespace ns_SandBoxTarget_LoadGame {
-struct Object;
+struct SandBoxTarget;
 
 struct Member4_Object
 {
@@ -175,7 +175,7 @@ struct Memberc_Object
 	char data[0x4];
 };
 
-struct Object
+struct SandBoxTarget
 {
 	char pad00[0x4];
 	Member4_Object k4;
@@ -185,9 +185,9 @@ struct Object
 };
 
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned __int64, Object*);
+void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned __int64, SandBoxTarget*);
 
-void SandBoxTarget_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void SandBoxTarget_LoadGame(SandBoxTarget* apThis, unsigned __int64 auiArg1)
 {
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k4, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 4, 4);
@@ -199,25 +199,25 @@ void SandBoxTarget_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x1406f3370
 namespace ns_SandboxFurnitureInfo_ctor_BGSProcedureSandbox {
-struct Obj {
-    int32_t a;        // 0x00
-    int64_t b;        // 0x08
+struct SandboxFurnitureInfo {
+    int32_t uiCurrentPathToEntryIndex;        // 0x00
+    int64_t spPathToRequest;        // 0x08
     char pad[0x28 - 0x10];
     char sub[0x40 - 0x28];   // 0x28
-    int32_t index;    // 0x40
+    int32_t uiCurrentPathToMarkerID;    // 0x40
     char pad2[4];
-    uint8_t flag;     // 0x48
+    uint8_t bHasWalkingEnter;     // 0x48
 };
 
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(void* p);
 
-Obj* SandboxFurnitureInfo_ctor_BGSProcedureSandbox(Obj* self)
+SandboxFurnitureInfo* SandboxFurnitureInfo_ctor_BGSProcedureSandbox(SandboxFurnitureInfo* self)
 {
-    self->a = 0;
-    self->b = 0;
+    self->uiCurrentPathToEntryIndex = 0;
+    self->spPathToRequest = 0;
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(self->sub);
-    self->index = -1;
-    self->flag = 0;
+    self->uiCurrentPathToMarkerID = -1;
+    self->bHasWalkingEnter = 0;
     return self;
 }
 }   // namespace ns_SandboxFurnitureInfo_ctor_BGSProcedureSandbox
@@ -396,7 +396,7 @@ uint64_t BGSProcedureSandboxExecState_CleanUp(uint64_t self, uint64_t arContext)
 // @f4 0x1406f44f0
 namespace ns_BGSProcedureSandboxExecState_RecycleChildren {
 // An object handed back to the shared handler registry: slot 23 (vtable offset 0xB8) gives its key.
-class SandboxExecObjectVirtuals23 {
+class IAIWorldLocation {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -425,7 +425,7 @@ public:
 };
 
 // An object handed back to the procedure handler registry: slot 5 (vtable offset 0x28) gives its key.
-class SandboxExecProcedureObject {
+class IProcedureTreeExecState {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -451,7 +451,7 @@ public:
 };
 
 // An intrusively counted block (count at +0x00).
-struct SandboxExecShared {
+struct BSActorPathingMessageQueue {
     volatile long refCount;  // 00
 };
 
@@ -470,27 +470,27 @@ struct SandboxExecArray {
 };
 
 // The sandbox procedure's running state.
-struct SandboxExecState {
+struct BGSProcedureSandboxExecState {
     void* vtable;                              // 00
-    uint32_t phase;                            // 08
+    uint32_t eState;                            // 08
     char unk0C[0x04];                          // 0C
-    SandboxExecArray points;                   // 10
-    SandboxExecArray entries;                  // 28
-    SandboxExecObjectVirtuals23* object40;     // 40
+    SandboxExecArray PotentialTargets;                   // 10
+    SandboxExecArray PotentialFurnitures;                  // 28
+    IAIWorldLocation* pLocation;     // 40
     char unk48[0x10];                          // 48
-    SandboxExecShared* shared;                 // 58
-    uint32_t unk60;                            // 60
+    BSActorPathingMessageQueue* spPathToFurnitureQueue;                 // 58
+    uint32_t iNumPendingPathRequests;                            // 60
     char unk64[0x0C];                          // 64
-    SandboxExecProcedureObject* object70;      // 70
+    IProcedureTreeExecState* pProcedureExecState;      // 70
 };
 
-void BGSProcedureSandboxExecState_ReleaseReservations(SandboxExecState* state);                       // resets the base state
+void BGSProcedureSandboxExecState_ReleaseReservations(BGSProcedureSandboxExecState* state);                       // resets the base state
 void BSTArrayHeapAllocator_Deallocate(SandboxExecArray* array);                       // frees an array's storage
 void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();                                             // the procedure handler registry
 SandboxExecHandler* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* registry, void* key);      // a procedure handler, or NULL
 void* BSTSingletonImplicit_QInstance_IAIWorldLocation();                                             // the shared handler registry
 SandboxExecHandler* BSTFactoryManager_GetFactory_IAIWorldLocation(void* registry, void* key);      // a shared handler, or NULL
-void BSActorPathingMessageQueue_scalar_deleting_dtor(SandboxExecShared* shared, uint32_t flags);     // deletes the block
+void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue* shared, uint32_t flags);     // deletes the block
 
 // Frees an array's storage, if it has any, and empties it.
 inline void SandboxExecClear(SandboxExecArray& array)
@@ -502,9 +502,9 @@ inline void SandboxExecClear(SandboxExecArray& array)
 }
 
 // Drops the reference on a shared block and forgets it.
-inline void SandboxExecReset(SandboxExecShared*& shared)
+inline void SandboxExecReset(BSActorPathingMessageQueue*& shared)
 {
-    SandboxExecShared* block = shared;
+    BSActorPathingMessageQueue* block = shared;
     if (block) {
         shared = NULL;
         if (_InterlockedDecrement(&block->refCount) == 0) {
@@ -516,45 +516,45 @@ inline void SandboxExecReset(SandboxExecShared*& shared)
 // src: RTTI .?AVBGSProcedureSandboxExecState@@, virtual function slot 2; the real name is not known yet.
 // Clears the state: resets the base, frees its point list and its entries (dropping each entry's object), hands both
 // held objects back to their handlers, drops the shared block and puts a finished phase (4) back to 1.
-void BGSProcedureSandboxExecState_RecycleChildren(SandboxExecState* state)
+void BGSProcedureSandboxExecState_RecycleChildren(BGSProcedureSandboxExecState* state)
 {
     BGSProcedureSandboxExecState_ReleaseReservations(state);
-    SandboxExecClear(state->points);
-    SandboxExecEntry* entries = static_cast<SandboxExecEntry*>(state->entries.data);
+    SandboxExecClear(state->PotentialTargets);
+    SandboxExecEntry* entries = static_cast<SandboxExecEntry*>(state->PotentialFurnitures.data);
     if (entries) {
-        const uint32_t count = state->entries.size;
+        const uint32_t count = state->PotentialFurnitures.size;
         for (uint32_t i = 0; i < count; ++i) {
             SandboxExecRefCounted* item = entries[i].item;
             if (item && _InterlockedDecrement(&item->refCount) == 0) {
                 item->DeleteThis(1);
             }
         }
-        BSTArrayHeapAllocator_Deallocate(&state->entries);
-        state->entries.size = 0;
+        BSTArrayHeapAllocator_Deallocate(&state->PotentialFurnitures);
+        state->PotentialFurnitures.size = 0;
     }
-    if (state->phase == 4) {
-        state->phase = 1;
+    if (state->eState == 4) {
+        state->eState = 1;
     }
-    SandboxExecProcedureObject* procedureObject = state->object70;
+    IProcedureTreeExecState* procedureObject = state->pProcedureExecState;
     if (procedureObject) {
         SandboxExecHandler* handler = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), procedureObject->GetHandlerKey());
         if (handler) {
             handler->Release(procedureObject);
         }
     }
-    SandboxExecObjectVirtuals23* object = state->object40;
-    state->object70 = NULL;
+    IAIWorldLocation* object = state->pLocation;
+    state->pProcedureExecState = NULL;
     if (object) {
         SandboxExecHandler* handler = BSTFactoryManager_GetFactory_IAIWorldLocation(BSTSingletonImplicit_QInstance_IAIWorldLocation(), object->GetHandlerKey());
         if (handler) {
             handler->Release(object);
         }
     }
-    state->object40 = NULL;
-    SandboxExecReset(state->shared);
-    state->unk60 = 0;
-    if (state->phase == 4) {
-        state->phase = 1;
+    state->pLocation = NULL;
+    SandboxExecReset(state->spPathToFurnitureQueue);
+    state->iNumPendingPathRequests = 0;
+    if (state->eState == 4) {
+        state->eState = 1;
     }
 }
 }   // namespace ns_BGSProcedureSandboxExecState_RecycleChildren
@@ -2151,12 +2151,12 @@ struct Element
 
 bool IsTargetRefAllowed(void* context, Element* element, uint32_t flags);
 
-struct ElementArray
+struct BGSListForm
 {
     uint8_t unknown000[0x20];
-    Element** data;
+    Element** ArrayOfForms_pBuffer;
     uint8_t unknown028[0x8];
-    uint32_t count;
+    uint32_t ArrayOfForms_iSize;
 };
 
 struct Result
@@ -2165,10 +2165,10 @@ struct Result
     void* unknown008;
 };
 
-void BGSListForm_ForEachInList_lambda_b3b0934e(ElementArray* array, Result* result)
+void BGSListForm_ForEachInList_lambda_b3b0934e(BGSListForm* array, Result* result)
 {
-    Element** begin = array->count == 0 ? 0 : array->data;
-    Element** end = array->count == 0 ? 0 : array->data + array->count;
+    Element** begin = array->ArrayOfForms_iSize == 0 ? 0 : array->ArrayOfForms_pBuffer;
+    Element** end = array->ArrayOfForms_iSize == 0 ? 0 : array->ArrayOfForms_pBuffer + array->ArrayOfForms_iSize;
     for (Element** entry = begin; entry != end; ++entry)
     {
         if (IsTargetRefAllowed(result->unknown008, *entry, 0))
@@ -2295,11 +2295,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -2308,7 +2308,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2426,9 +2426,9 @@ namespace ns_BGSProcedureSandbox_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -2454,7 +2454,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -2476,52 +2476,52 @@ namespace ns_SandboxFurnitureInfo_ctor_BGSProcedureSandbox_2 {
 // SandboxFurnitureInfo_ctor_BGSProcedureSandbox_2: copies a procedure parameter record from a_other, taking a new reference to the
 // shared target. Returns this record.
 
-class RefCountedTarget
+class BSPathingRequest
 {
 public:
-    virtual ~RefCountedTarget();
+    virtual ~BSPathingRequest();
 
     volatile long refCount;
 };
 
-struct ProcedureParams
+struct SandboxFurnitureInfo
 {
-    ProcedureParams* SandboxFurnitureInfo_ctor_BGSProcedureSandbox_2(const ProcedureParams& a_other);
+    SandboxFurnitureInfo* SandboxFurnitureInfo_ctor_BGSProcedureSandbox_2(const SandboxFurnitureInfo& a_other);
 
-    unsigned int type;
-    RefCountedTarget* target;
-    unsigned int value10;
-    unsigned int value14;
-    unsigned int value18;
-    void* pointer20;
-    void* pointer28;
-    unsigned int value30;
-    unsigned int value34;
-    unsigned int value38;
+    unsigned int uiCurrentPathToEntryIndex;
+    BSPathingRequest* spPathToRequest;
+    unsigned int CurrentPathToEntry_Position_x;
+    unsigned int CurrentPathToEntry_Position_y;
+    unsigned int CurrentPathToEntry_Position_z;
+    void* CurrentPathToEntry_pIdle;
+    void* CurrentPathToEntry_SubGraphID;
+    unsigned int CurrentPathToEntry_fRotation;
+    unsigned int CurrentPathToEntry_fLeftFootAnimTime;
+    unsigned int CurrentPathToEntry_fRightFootAnimTime;
     unsigned int pad3c;
-    unsigned int value40;
-    unsigned int value44;
-    bool flag48;
+    unsigned int uiCurrentPathToMarkerID;
+    unsigned int uiCurrentProcedureTargetIndex;
+    bool bHasWalkingEnter;
 };
 
-ProcedureParams* ProcedureParams::SandboxFurnitureInfo_ctor_BGSProcedureSandbox_2(const ProcedureParams& a_other)
+SandboxFurnitureInfo* SandboxFurnitureInfo::SandboxFurnitureInfo_ctor_BGSProcedureSandbox_2(const SandboxFurnitureInfo& a_other)
 {
-    type = a_other.type;
-    target = a_other.target;
-    if (a_other.target) {
-        _InterlockedIncrement(&a_other.target->refCount);
+    uiCurrentPathToEntryIndex = a_other.uiCurrentPathToEntryIndex;
+    spPathToRequest = a_other.spPathToRequest;
+    if (a_other.spPathToRequest) {
+        _InterlockedIncrement(&a_other.spPathToRequest->refCount);
     }
-    value10 = a_other.value10;
-    value14 = a_other.value14;
-    value18 = a_other.value18;
-    pointer20 = a_other.pointer20;
-    pointer28 = a_other.pointer28;
-    value30 = a_other.value30;
-    value34 = a_other.value34;
-    value38 = a_other.value38;
-    value40 = a_other.value40;
-    value44 = a_other.value44;
-    flag48 = a_other.flag48;
+    CurrentPathToEntry_Position_x = a_other.CurrentPathToEntry_Position_x;
+    CurrentPathToEntry_Position_y = a_other.CurrentPathToEntry_Position_y;
+    CurrentPathToEntry_Position_z = a_other.CurrentPathToEntry_Position_z;
+    CurrentPathToEntry_pIdle = a_other.CurrentPathToEntry_pIdle;
+    CurrentPathToEntry_SubGraphID = a_other.CurrentPathToEntry_SubGraphID;
+    CurrentPathToEntry_fRotation = a_other.CurrentPathToEntry_fRotation;
+    CurrentPathToEntry_fLeftFootAnimTime = a_other.CurrentPathToEntry_fLeftFootAnimTime;
+    CurrentPathToEntry_fRightFootAnimTime = a_other.CurrentPathToEntry_fRightFootAnimTime;
+    uiCurrentPathToMarkerID = a_other.uiCurrentPathToMarkerID;
+    uiCurrentProcedureTargetIndex = a_other.uiCurrentProcedureTargetIndex;
+    bHasWalkingEnter = a_other.bHasWalkingEnter;
     return this;
 }
 }   // namespace ns_SandboxFurnitureInfo_ctor_BGSProcedureSandbox_2
@@ -3029,18 +3029,18 @@ public:
     long refCount;
 };
 
-struct RefHolder
+struct SandboxFurnitureInfo
 {
-    RefHolder* SandboxFurnitureInfo_scalar_deleting_dtor(uint32_t flags);
+    SandboxFurnitureInfo* SandboxFurnitureInfo_scalar_deleting_dtor(uint32_t flags);
 
     void* unk00;
-    NiRefObject* object;
+    NiRefObject* spPathToRequest;
 };
 
 // Releases the held reference and frees the holder when bit 0 of flags is set.
-RefHolder* RefHolder::SandboxFurnitureInfo_scalar_deleting_dtor(uint32_t flags)
+SandboxFurnitureInfo* SandboxFurnitureInfo::SandboxFurnitureInfo_scalar_deleting_dtor(uint32_t flags)
 {
-    NiRefObject* current = object;
+    NiRefObject* current = spPathToRequest;
     if (current && _InterlockedDecrement(&current->refCount) == 0) {
         delete current;
     }
@@ -3527,49 +3527,49 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureSandboxParamTypes(const voi
 
 // @f4 0x1406fd140
 namespace ns_SandboxFurnitureInfo_GetPathRequest {
-struct UnkObject {
+struct SandboxFurnitureInfo {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* SandboxFurnitureInfo_GetPathRequest(UnkObject* self) {
+void* SandboxFurnitureInfo_GetPathRequest(SandboxFurnitureInfo* self) {
     return &self->unk08;
 }
 }   // namespace ns_SandboxFurnitureInfo_GetPathRequest
 
 // @f4 0x1406fd150
 namespace ns_SandboxFurnitureInfo_GetPathToData {
-struct Object;
-struct Arg1;
+struct SandboxFurnitureInfo;
+struct EntryPoint;
 struct Arg2;
 
-struct Object
+struct SandboxFurnitureInfo
 {
 	char pad00[0x10];
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
+	unsigned int CurrentPathToEntry_Position_x;
+	unsigned int CurrentPathToEntry_Position_y;
+	unsigned int CurrentPathToEntry_Position_z;
 	char pad1c[0x4];
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
+	unsigned __int64 CurrentPathToEntry_pIdle;
+	unsigned __int64 CurrentPathToEntry_SubGraphID;
+	unsigned int CurrentPathToEntry_fRotation;
+	unsigned int CurrentPathToEntry_fLeftFootAnimTime;
+	unsigned int CurrentPathToEntry_fRightFootAnimTime;
 	char pad3c[0x4];
-	unsigned int u40;
+	unsigned int uiCurrentPathToMarkerID;
 };
 
-struct Arg1
+struct EntryPoint
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int Position_x;
+	unsigned int Position_y;
+	unsigned int Position_z;
 	char pad0c[0x4];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
+	unsigned __int64 pIdle;
+	unsigned __int64 SubGraphID;
+	unsigned int fRotation;
+	unsigned int fLeftFootAnimTime;
+	unsigned int fRightFootAnimTime;
 };
 
 struct Arg2
@@ -3577,57 +3577,57 @@ struct Arg2
 	unsigned int u0;
 };
 
-void SandboxFurnitureInfo_GetPathToData(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+void SandboxFurnitureInfo_GetPathToData(SandboxFurnitureInfo* apThis, EntryPoint* apArg1, Arg2* apArg2)
 {
-	apArg1->u0 = apThis->u10;
-	apArg1->u4 = apThis->u14;
-	apArg1->u8 = apThis->u18;
-	apArg1->u10 = apThis->u20;
-	apArg1->u18 = apThis->u28;
-	apArg1->u20 = apThis->u30;
-	apArg1->u24 = apThis->u34;
-	apArg1->u28 = apThis->u38;
-	unsigned int u402 = apThis->u40;
+	apArg1->Position_x = apThis->CurrentPathToEntry_Position_x;
+	apArg1->Position_y = apThis->CurrentPathToEntry_Position_y;
+	apArg1->Position_z = apThis->CurrentPathToEntry_Position_z;
+	apArg1->pIdle = apThis->CurrentPathToEntry_pIdle;
+	apArg1->SubGraphID = apThis->CurrentPathToEntry_SubGraphID;
+	apArg1->fRotation = apThis->CurrentPathToEntry_fRotation;
+	apArg1->fLeftFootAnimTime = apThis->CurrentPathToEntry_fLeftFootAnimTime;
+	apArg1->fRightFootAnimTime = apThis->CurrentPathToEntry_fRightFootAnimTime;
+	unsigned int u402 = apThis->uiCurrentPathToMarkerID;
 	apArg2->u0 = u402;
 }
 }   // namespace ns_SandboxFurnitureInfo_GetPathToData
 
 // @f4 0x1406fd190
 namespace ns_SandBoxRefEvalFilter_GetQuest {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+struct SandBoxRefEvalFilter {
+    uint64_t rActor;
+    void* pQuest;
 };
 
-void* SandBoxRefEvalFilter_GetQuest(UnkObject* self) {
-    return self->unk08;
+void* SandBoxRefEvalFilter_GetQuest(SandBoxRefEvalFilter* self) {
+    return self->pQuest;
 }
 }   // namespace ns_SandBoxRefEvalFilter_GetQuest
 
 // @f4 0x1406fd1a0
 namespace ns_SandBoxRefEvalFilter_GetRadius {
-struct Self {
-    void* f000; void* f008; void* f010; void* f018;
-    float value;
+struct SandBoxRefEvalFilter {
+    void* rActor; void* f008; void* f010; void* f018;
+    float fRadius;
 };
 
 // src: reasoned - field accessor at offset 0x20
-float SandBoxRefEvalFilter_GetRadius(Self* self)
+float SandBoxRefEvalFilter_GetRadius(SandBoxRefEvalFilter* self)
 {
-    return self->value;
+    return self->fRadius;
 }
 }   // namespace ns_SandBoxRefEvalFilter_GetRadius
 
 // @f4 0x1406fd1b0
 namespace ns_SandBoxRefEvalFilter_GetSandBoxActorPackageData {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+struct SandBoxRefEvalFilter {
+    uint64_t rActor;
+    uint64_t pQuest;
+    void* pPackData;
 };
 
-void* SandBoxRefEvalFilter_GetSandBoxActorPackageData(UnkObject* self) {
-    return self->unk10;
+void* SandBoxRefEvalFilter_GetSandBoxActorPackageData(SandBoxRefEvalFilter* self) {
+    return self->pPackData;
 }
 }   // namespace ns_SandBoxRefEvalFilter_GetSandBoxActorPackageData
 
@@ -3643,16 +3643,16 @@ bool BGSProcedureSandbox_GetSandbox(const BGSProcedureSandbox*)
 
 // @f4 0x1406fd1d0
 namespace ns_BGSProcedureSandboxExecState_GetSandboxProcedure {
-struct Object
+struct BGSProcedureSandboxExecState
 {
     uint8_t unk00[0x68];
-    uint32_t value; // 0x68
+    uint32_t eProcedure; // 0x68
 };
 
 // Returns the 32-bit field at offset 0x68.
-uint32_t BGSProcedureSandboxExecState_GetSandboxProcedure(const Object* object)
+uint32_t BGSProcedureSandboxExecState_GetSandboxProcedure(const BGSProcedureSandboxExecState* object)
 {
-    return object->value;
+    return object->eProcedure;
 }
 }   // namespace ns_BGSProcedureSandboxExecState_GetSandboxProcedure
 
@@ -3673,21 +3673,21 @@ int* SandBoxTarget_GetTarget(const int* src, int* dst)
 
 // @f4 0x1406fd200
 namespace ns_SandboxFurnitureInfo_HasWalkingEnter {
-struct UnkObject {
+struct SandboxFurnitureInfo {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t spPathToRequest;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t CurrentPathToEntry_pIdle;
+    uint64_t CurrentPathToEntry_SubGraphID;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint8_t unk48;
+    uint8_t bHasWalkingEnter;
 };
 
-unsigned int SandboxFurnitureInfo_HasWalkingEnter(UnkObject* self) {
-    return self->unk48;
+unsigned int SandboxFurnitureInfo_HasWalkingEnter(SandboxFurnitureInfo* self) {
+    return self->bHasWalkingEnter;
 }
 }   // namespace ns_SandboxFurnitureInfo_HasWalkingEnter
 
@@ -4205,21 +4205,21 @@ float BSPathingStart_QTangent(float* fields)
 
 // @f4 0x1406fd7c0
 namespace ns_BSPathingStart_QTangentType {
-struct Self {
+struct BSPathingStart {
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    void* Location_pNavMesh;
+    void* Location_pNavMeshes;
+    void* Location_spCell;
     uint8_t b28;
     uint8_t b29;
-    uint8_t b2a;
-    uint8_t value;
+    uint8_t Location_uiFlags;
+    uint8_t Location_uiClientData;
 };
 
-uint32_t BSPathingStart_QTangentType(const Self* self)
+uint32_t BSPathingStart_QTangentType(const BSPathingStart* self)
 {
-    return self->value & 3;
+    return self->Location_uiClientData & 3;
 }
 }   // namespace ns_BSPathingStart_QTangentType
 
@@ -4368,7 +4368,7 @@ namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_SetSize {
 // addr: 0x1406fdab0
 // src: public symbol name, PC_PDB_2019 0x1406fdab0
 
-struct SandboxRefObject {
+struct BSPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     volatile long refCount;
 };
@@ -4376,11 +4376,11 @@ struct SandboxRefObject {
 class SandboxFurnitureInfo {
 public:
     char pad[8];
-    SandboxRefObject* ref;
+    BSPathingRequest* ref;
     char pad2[0x50 - 0x10];
 
     ~SandboxFurnitureInfo() {
-        SandboxRefObject* r = ref;
+        BSPathingRequest* r = ref;
         if (r && _InterlockedDecrement(&r->refCount) == 0)
             r->DeleteThis(1);
     }

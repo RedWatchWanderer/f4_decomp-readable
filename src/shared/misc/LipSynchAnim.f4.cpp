@@ -8,24 +8,24 @@
 
 // @f4 0x1401d6300
 namespace ns_LipSynchAnim_SaveToFile_BSOStream {
-struct StreamCore {
-    uint64_t unk00;
+struct BSIOStreamTraits {
+    uint64_t spStream;
 };
 
-struct Stream {
+struct BSOStream {
     uint8_t unk00[8];
-    StreamCore core;
+    BSIOStreamTraits spStream;
 };
 
-struct ScratchBuffer {
-    char* data;
+struct AutoScrapBuffer {
+    char* pPtr;
 };
 
-void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchBuffer* buffer, uint64_t size, uint64_t alignment);
-void MemoryManager_AutoScrapBuffer_dtor(ScratchBuffer* buffer);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint64_t size, uint64_t alignment);
+void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 
 struct ScratchGuard {
-    ScratchBuffer buffer;
+    AutoScrapBuffer buffer;
 
     explicit ScratchGuard(uint64_t size, uint64_t alignment)
     {
@@ -44,15 +44,15 @@ struct Header {
     uint32_t flags;
 };
 
-struct Anim {
-    uint32_t value;
+struct LipSynchAnim {
+    uint32_t iNumFrames;
 };
 
-bool LipSynchAnim_Gather(const Anim* anim, char* buffer, uint32_t size, bool compress);
-bool LipSynchAnim_Compress(const Anim* anim, char* buffer, uint32_t& compressedSize);
-uint32_t BSIOStreamTraits_Write(StreamCore* stream, const void* data, uint32_t size);
+bool LipSynchAnim_Gather(const LipSynchAnim* anim, char* buffer, uint32_t size, bool compress);
+bool LipSynchAnim_Compress(const LipSynchAnim* anim, char* buffer, uint32_t& compressedSize);
+uint32_t BSIOStreamTraits_Write(BSIOStreamTraits* stream, const void* data, uint32_t size);
 
-bool LipSynchAnim_SaveToFile_BSOStream(const Anim* anim, Stream* stream, bool compress,
+bool LipSynchAnim_SaveToFile_BSOStream(const LipSynchAnim* anim, BSOStream* stream, bool compress,
                    uint32_t extra, bool adjust)
 {
     bool result = false;
@@ -61,7 +61,7 @@ bool LipSynchAnim_SaveToFile_BSOStream(const Anim* anim, Stream* stream, bool co
         uint32_t scale = extra;
         if (adjust)
             scale += 0x11;
-        uint32_t factor = anim->value;
+        uint32_t factor = anim->iNumFrames;
         uint32_t total = 0;
         Header header;
         (&header.magic)[0] = 1;
@@ -76,7 +76,7 @@ bool LipSynchAnim_SaveToFile_BSOStream(const Anim* anim, Stream* stream, bool co
         uint32_t writtenSize = bufferSize;
 
         ScratchGuard scratch(bufferSize, 8);
-        char* buffer = scratch.buffer.data;
+        char* buffer = scratch.buffer.pPtr;
         memset(buffer, 0, bufferSize);
 
         if (LipSynchAnim_Gather(anim, buffer, bufferSize, compress))
@@ -110,8 +110,8 @@ bool LipSynchAnim_SaveToFile_BSOStream(const Anim* anim, Stream* stream, bool co
                 }
             }
 
-            BSIOStreamTraits_Write(&stream->core, &header, 12);
-            result = BSIOStreamTraits_Write(&stream->core, buffer, writtenSize) == writtenSize;
+            BSIOStreamTraits_Write(&stream->spStream, &header, 12);
+            result = BSIOStreamTraits_Write(&stream->spStream, buffer, writtenSize) == writtenSize;
         }
     }
     return result;
@@ -1397,24 +1397,24 @@ public:
 };
 
 // The lip-synch database passes no per-request user arguments: this tag type is empty.
-struct LipSynchAnimArgs
+struct ArgsType
 {
 };
 
 // What a streamer request carries for an entry: the user arguments and the name to look it up by.
 struct StreamerArgs
 {
-    LipSynchAnimArgs UserArgs;
+    ArgsType UserArgs;
     BSFixedString NameText;
 
-    StreamerArgs(const LipSynchAnimArgs& userArgs, const BSFixedString& nameText)
+    StreamerArgs(const ArgsType& userArgs, const BSFixedString& nameText)
         : UserArgs(userArgs), NameText(nameText)
     {
     }
 };
 
 // A resource name: file, extension and directory hashes.
-struct BSResourceID
+struct ID
 {
     uint32_t uiFile;  // src: PDB 1.10.155 (BSResource::FileID)
     uint32_t uiExt;   // src: PDB 1.10.155 (BSResource::FileID)
@@ -1428,7 +1428,7 @@ const uint32_t kEntryCtrlStreaming = 0x30000000;
 // A lip-synch animation database entry.
 struct AnimEntry
 {
-    BSResourceID NameID;  // src: PDB 1.10.155 (BSResource::EntryBase)
+    ID NameID;  // src: PDB 1.10.155 (BSResource::EntryBase)
     uint32_t Ctrl;        // src: PDB 1.10.155 (BSTAtomicValue<unsigned int>::Value)
     void* pStream;        // src: PDB 1.10.155 (BSResource::EntryBase)
     AnimEntry* pNext;
@@ -1454,7 +1454,7 @@ bool BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB(AnimDBBase* self, u
 void BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB(AnimDBBase* self, AnimEntry* entry, const StreamerArgs& args, bool fromQueue);
 
 int BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB(AnimDBBase* self, const char* apNameText, AnimEntry* apEntry, unsigned int aPriority,
-                  const LipSynchAnimArgs& arUserArgs)
+                  const ArgsType& arUserArgs)
 {
     StreamerArgs cargs(arUserArgs, BSFixedString(apNameText));
 

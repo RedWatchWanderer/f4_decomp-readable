@@ -109,30 +109,30 @@ namespace ns_ScriptEffect_Start {
 extern "C" void* Script_CloneLocals(void* self);
 extern "C" void Script_RunScriptEffectStart(void* a, void* b, void* c);
 
-struct Cls {
+struct ScriptEffect {
     uint8_t unk00[0x58];
-    void* ptr58;
+    void* pTarget;
     uint8_t unk60[0x38];
-    void* ptr98;
-    void* ptrA0;
+    void* pScript;
+    void* pEffectLocals;
 };
 
-extern "C" void ScriptEffect_Start(Cls* self)
+extern "C" void ScriptEffect_Start(ScriptEffect* self)
 {
-    void* p98 = self->ptr98;
+    void* p98 = self->pScript;
     if (p98 == nullptr) {
         return;
     }
-    if (self->ptr58 == nullptr) {
+    if (self->pTarget == nullptr) {
         return;
     }
     void* r = Script_CloneLocals(p98);
-    void* p58 = self->ptr58;
-    self->ptrA0 = r;
+    void* p58 = self->pTarget;
+    self->pEffectLocals = r;
     void** vtbl = *reinterpret_cast<void***>(p58);
     typedef void* (*Fn)(void*);
     void* v = reinterpret_cast<Fn>(vtbl[2])(p58);
-    Script_RunScriptEffectStart(self->ptr98, v, r);
+    Script_RunScriptEffectStart(self->pScript, v, r);
 }
 }   // namespace ns_ScriptEffect_Start
 
@@ -175,19 +175,19 @@ void ScriptEffect_Finish(char* self)
 
 // @f4 0x140c7ee60
 namespace ns_ScriptEffect_Update {
-struct Object;
-class Type1_58;
+struct ScriptEffect;
+class MagicTarget;
 
-struct Object
+struct ScriptEffect
 {
 	char pad00[0x58];
-	Type1_58* p58;
+	MagicTarget* pTarget;
 	char pad60[0x38];
-	unsigned __int64 u98;
-	unsigned __int64 ua0;
+	unsigned __int64 pScript;
+	unsigned __int64 pEffectLocals;
 };
 
-class Type1_58
+class MagicTarget
 {
 
 public:
@@ -198,15 +198,15 @@ public:
 
 void Script_RunScriptEffectUpdate(unsigned __int64, unsigned __int64, unsigned __int64, float);
 
-void ScriptEffect_Update(Object* apThis, float afArg1)
+void ScriptEffect_Update(ScriptEffect* apThis, float afArg1)
 {
-	if (apThis->u98)
+	if (apThis->pScript)
 	{
-	Type1_58* p582 = apThis->p58;
+	MagicTarget* p582 = apThis->pTarget;
 	if (p582)
 	{
 	unsigned __int64 r0 = p582->V2();
-	Script_RunScriptEffectUpdate(apThis->u98, r0, apThis->ua0, afArg1);
+	Script_RunScriptEffectUpdate(apThis->pScript, r0, apThis->pEffectLocals, afArg1);
 	}
 	}
 }
@@ -323,22 +323,22 @@ extern "C" void ScriptLocals_LoadGame(void* self, void* arg);
 extern "C" void ScriptLocals_ctor(void* self);
 extern "C" void ScriptLocals_dtor(void* self);
 
-struct Cls {
+struct ScriptEffect {
     uint8_t unk00[0x98];
-    void* unk98;
-    void* unk_a0;
+    void* pScript;
+    void* pEffectLocals;
 };
 
-extern "C" void ScriptEffect_LoadGame(Cls* self, void* arg)
+extern "C" void ScriptEffect_LoadGame(ScriptEffect* self, void* arg)
 {
     ActiveEffect_LoadGame(self);
     uint8_t flag = 0;
     BGSLoadGameBuffer_LoadDataEndian(arg, &flag, 1, 1);
     if (flag != 0) {
-        if (self->unk_a0 == nullptr) {
-            self->unk_a0 = Script_CloneLocals(self->unk98);
+        if (self->pEffectLocals == nullptr) {
+            self->pEffectLocals = Script_CloneLocals(self->pScript);
         }
-        void* p = self->unk_a0;
+        void* p = self->pEffectLocals;
         if (p != nullptr) {
             ScriptLocals_LoadGame(p, arg);
             return;
@@ -511,7 +511,7 @@ bool ScriptEffect_lambda_7279a5ce_helper_func_cdecl(ManagedObject* const& object
 
 // @f4 0x140c7f370
 namespace ns_BSTArray_ForEach_Explosion {
-class Visitor
+class FindExplosionFunctor
 {
 public:
     uint32_t FindExplosionFunctor_operator_call(uint32_t* value);
@@ -520,14 +520,14 @@ public:
 class ValueArray
 {
 public:
-    uint32_t BSTArray_ForEach_Explosion(Visitor* visitor);
+    uint32_t BSTArray_ForEach_Explosion(FindExplosionFunctor* visitor);
 
     uint32_t* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_Explosion(Visitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_Explosion(FindExplosionFunctor* visitor)
 {
     uint32_t result = 1;
     uint32_t* begin = count == 0 ? 0 : data;
@@ -552,7 +552,7 @@ extern void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 extern void BSTArray_ForEach_Explosion(void* listData, void* functor);
 
 // Explosion::Manager  // src: PDB 1.10.155
-struct ExplosionManager {
+struct Manager {
     uint32_t field_0;
     BSSpinLock ManagerLock;   // src: PDB 1.10.155
     uint8_t pad[4];
@@ -562,11 +562,11 @@ struct ExplosionManager {
 // Holds the manager's spin lock.
 struct LockHolder {
     BSSpinLock* lock;
-    LockHolder(ExplosionManager* manager) : lock(&manager->ManagerLock) {}
+    LockHolder(Manager* manager) : lock(&manager->ManagerLock) {}
 };
 
 // Explosion::Manager::ForEach<FindExplosionFunctor>  // src: PDB 1.10.155
-void Explosion_Manager_ForEach_FindExplosionFunctor(ExplosionManager* manager, void* functor)
+void Explosion_Manager_ForEach_FindExplosionFunctor(Manager* manager, void* functor)
 {
     LockHolder holder(manager);
     BSSpinLock_Lock(holder.lock, nullptr);
@@ -631,11 +631,11 @@ struct CountedHolder
     Counted counted;
 };
 
-struct Object
+struct FindExplosionFunctor
 {
     uint8_t unknown000[8];
-    CountedHolder* second;
-    CountedHolder* first;
+    CountedHolder* spOwner;
+    CountedHolder* spFoundExplosion;
 };
 
 static inline void DecRefCount(Counted* counted)
@@ -644,12 +644,12 @@ static inline void DecRefCount(Counted* counted)
         counted->unknown008();
 }
 
-void FindExplosionFunctor_dtor(Object* object)
+void FindExplosionFunctor_dtor(FindExplosionFunctor* object)
 {
-    CountedHolder* first = object->first;
+    CountedHolder* first = object->spFoundExplosion;
     if (first != NULL)
         DecRefCount(&first->counted);
-    CountedHolder* second = object->second;
+    CountedHolder* second = object->spOwner;
     if (second != NULL)
         DecRefCount(&second->counted);
 }

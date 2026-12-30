@@ -64,16 +64,16 @@ uint64_t NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
 
 // @f4 0x141bd3b50
 namespace ns_NiParticleMeshesData_RegisterStreamables {
-struct Object;
-class Type1_90;
+struct NiParticleMeshesData;
+class NiNode;
 
-struct Object
+struct NiParticleMeshesData
 {
 	char pad00[0x90];
-	Type1_90* p90;
+	NiNode* m_spParticleMeshes;
 };
 
-class Type1_90
+class NiNode
 {
 
 public:
@@ -111,21 +111,21 @@ public:
 
 unsigned char NiParticlesData_RegisterStreamables();
 
-unsigned char NiParticleMeshesData_RegisterStreamables(Object* apThis, unsigned __int64 auiArg1)
+unsigned char NiParticleMeshesData_RegisterStreamables(NiParticleMeshesData* apThis, unsigned __int64 auiArg1)
 {
 	unsigned char registerStreamables = NiParticlesData_RegisterStreamables();
 	if (!(unsigned char)registerStreamables)
 	{
 	return (unsigned char)registerStreamables;
 	}
-	apThis->p90->V29(auiArg1);
+	apThis->m_spParticleMeshes->V29(auiArg1);
 	return 1;
 }
 }   // namespace ns_NiParticleMeshesData_RegisterStreamables
 
 // @f4 0x141bd3ba0
 namespace ns_NiParticleMeshesData_SaveBinary {
-class BinaryStream {
+class NiStream {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -141,17 +141,17 @@ public:
     virtual void WriteMeshesData(const void* data);
 };
 
-struct ParticleMeshesData {
+struct NiParticleMeshesData {
     char base[0x90];
-    const void* meshesData;
+    const void* m_spParticleMeshes;
 };
 
-extern void NiParticlesData_SaveBinary(ParticleMeshesData* particles, BinaryStream* stream);
+extern void NiParticlesData_SaveBinary(NiParticleMeshesData* particles, NiStream* stream);
 
-void NiParticleMeshesData_SaveBinary(ParticleMeshesData* particles, BinaryStream* stream)
+void NiParticleMeshesData_SaveBinary(NiParticleMeshesData* particles, NiStream* stream)
 {
     NiParticlesData_SaveBinary(particles, stream);
-    stream->WriteMeshesData(particles->meshesData);
+    stream->WriteMeshesData(particles->m_spParticleMeshes);
 }
 }   // namespace ns_NiParticleMeshesData_SaveBinary
 
@@ -223,15 +223,15 @@ NiObject* NiParticleMeshesData::CreateObject()
 
 // @f4 0x141bd3ca0
 namespace ns_NiParticleMeshesData_ctor {
-struct Object;
+struct NiParticleMeshesData;
 struct Object2;
-struct Object3;
+struct NiNode;
 
-struct Object
+struct NiParticleMeshesData
 {
     void* m0; // +0x0
     uint8_t pad8[0x88];
-    Object3* m90; // +0x90
+    NiNode* m_spParticleMeshes; // +0x90
 };
 
 struct Object2
@@ -240,11 +240,11 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct NiNode
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -256,11 +256,11 @@ void MemoryManager_UpdateInitState(void*, void*);
 Object2* NiNode_ctor(void*, int);
 void NiParticlesData_ctor(void*);
 
-void* NiParticleMeshesData_ctor(Object* apArg1)
+void* NiParticleMeshesData_ctor(NiParticleMeshesData* apArg1)
 {
     NiParticlesData_ctor(apArg1);
     apArg1->m0 = NiParticleMeshesData_vftable;
-    (&apArg1->m90)[0] = 0;
+    (&apArg1->m_spParticleMeshes)[0] = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -272,19 +272,19 @@ void* NiParticleMeshesData_ctor(Object* apArg1)
         Object2* result4 = (Object2*)(NiNode_ctor(result3, 0));
         value5 = result4;
     }
-    if ((void*)apArg1->m90 != (void*)value5)
+    if ((void*)apArg1->m_spParticleMeshes != (void*)value5)
     {
-        Object3* value7 = apArg1->m90;
+        NiNode* value7 = apArg1->m_spParticleMeshes;
         if (value5 != 0)
         {
-            void* value6 = apArg1->m90;
+            void* value6 = apArg1->m_spParticleMeshes;
             _InterlockedIncrement((long*)&value5->m8);
-            value7 = (Object3*)value6;
+            value7 = (NiNode*)value6;
         }
-        apArg1->m90 = (Object3*)value5;
+        apArg1->m_spParticleMeshes = (NiNode*)value5;
         if (value7 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value7->m8);
+            long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
             if (count0 == 0)
             {
                 value7->vf1();
@@ -358,7 +358,7 @@ NiParticleMeshesData::~NiParticleMeshesData() throw()
 
 // @f4 0x141bd3de0
 namespace ns_NiParticleMeshesData_SetActiveVertexCount {
-class ParticleMeshGroup {
+class NiNode {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -426,27 +426,27 @@ public:
     virtual void RemoveMesh(uint16_t index);
 };
 
-struct ParticleMeshesData {
+struct NiParticleMeshesData {
     char base[0x12];
-    uint16_t capacity;
-    uint16_t activeCount;
+    uint16_t m_usVertices;
+    uint16_t m_usActive;
     char reserved[0x7a];
-    ParticleMeshGroup* group;
+    NiNode* m_spParticleMeshes;
 };
 
-void NiParticleMeshesData_SetActiveVertexCount(ParticleMeshesData* data, uint16_t first)
+void NiParticleMeshesData_SetActiveVertexCount(NiParticleMeshesData* data, uint16_t first)
 {
-    for (uint16_t index = first; index < data->activeCount; ++index)
-        data->group->RemoveMesh(index);
+    for (uint16_t index = first; index < data->m_usActive; ++index)
+        data->m_spParticleMeshes->RemoveMesh(index);
 
-    const uint16_t capacity = data->capacity;
-    data->activeCount = first <= capacity ? first : capacity;
+    const uint16_t capacity = data->m_usVertices;
+    data->m_usActive = first <= capacity ? first : capacity;
 }
 }   // namespace ns_NiParticleMeshesData_SetActiveVertexCount
 
 // @f4 0x141bd3e50
 namespace ns_NiParticleMeshesData_RemoveParticle {
-struct MeshNode
+struct NiNode
 {
     virtual void unk00();
     virtual void unk08();
@@ -510,29 +510,29 @@ struct MeshNode
     virtual void unk1d8();
     virtual void unk1e0();
     virtual void unk1e8();
-    virtual void unk1f0(uint32_t index, MeshNode** out);
+    virtual void unk1f0(uint32_t index, NiNode** out);
     virtual void unk1f8(uint32_t index);
     virtual void unk200();
-    virtual void unk208(uint32_t index, MeshNode* mesh);
+    virtual void unk208(uint32_t index, NiNode* mesh);
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Object
+struct NiParticleMeshesData
 {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
     uint32_t unk10;
-    uint16_t particleCount;
+    uint16_t m_usActive;
     uint16_t unk16;
     uint32_t unk18;
     uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
+    uint32_t m_kBound_m_kCenter_x;
+    uint32_t m_kBound_m_kCenter_y;
+    uint32_t m_kBound_m_kCenter_z;
+    uint32_t m_kBound_m_fRadius;
     uint32_t unk30;
     uint32_t unk34;
     uint32_t unk38;
@@ -551,47 +551,47 @@ struct Object
     uint32_t unk6c;
     uint32_t unk70;
     uint32_t unk74;
-    uint32_t unk78;
-    uint32_t unk7c;
-    uint32_t unk80;
-    uint32_t unk84;
-    uint32_t unk88;
+    uint32_t m_uiSubTextureOffsetCount;
+    uint32_t fAspectRatio;
+    uint32_t fSpeedToAspectAspect2;
+    uint32_t fSpeedToAspectSpeed1;
+    uint32_t fSpeedToAspectSpeed2;
     uint32_t unk8c;
-    MeshNode* meshNode;
+    NiNode* m_spParticleMeshes;
 };
 
-static inline void releaseRef(MeshNode* object)
+static inline void releaseRef(NiNode* object)
 {
     if (object != 0)
     {
-        long count = _InterlockedDecrement(&object->refCount);
+        long count = _InterlockedDecrement(&object->m_uiRefCount);
         if (count == 0)
             object->unk08();
     }
 }
 
-void NiParticlesData_RemoveParticle(Object* self, uint16_t usParticle);
+void NiParticlesData_RemoveParticle(NiParticleMeshesData* self, uint16_t usParticle);
 
 // src: PC_PDB_2019 0x141bd3e50
-void NiParticleMeshesData_RemoveParticle(Object* self, uint16_t usParticle)
+void NiParticleMeshesData_RemoveParticle(NiParticleMeshesData* self, uint16_t usParticle)
 {
-    uint16_t last = (uint16_t)(self->particleCount - 1);
+    uint16_t last = (uint16_t)(self->m_usActive - 1);
 
     if (usParticle == last)
     {
-        self->meshNode->unk1f8(last);
+        self->m_spParticleMeshes->unk1f8(last);
     }
     else
     {
-        MeshNode* spLastMesh = 0;
-        self->meshNode->unk1f0(last, &spLastMesh);
+        NiNode* spLastMesh = 0;
+        self->m_spParticleMeshes->unk1f0(last, &spLastMesh);
         uint32_t index = usParticle;
-        self->meshNode->unk1f8(index);
-        self->meshNode->unk208(index, spLastMesh);
+        self->m_spParticleMeshes->unk1f8(index);
+        self->m_spParticleMeshes->unk208(index, spLastMesh);
 
         if (spLastMesh != 0)
         {
-            MeshNode* oldMesh = spLastMesh;
+            NiNode* oldMesh = spLastMesh;
             spLastMesh = 0;
             releaseRef(oldMesh);
         }
@@ -610,15 +610,15 @@ extern const void* const NiParticleMeshesData_vftable[];
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
-struct RefCountedHandle
+struct NiNode
 {
     virtual void unk00();
     virtual void unk08();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Object
+struct NiParticleMeshesData
 {
     const void* const* vtable;
     uint64_t unk08;
@@ -626,40 +626,40 @@ struct Object
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t m_pkRotations;
+    uint64_t pPositions;
+    uint64_t pColors;
+    uint64_t m_pfRadii;
+    uint64_t m_pfSizes;
+    uint64_t m_pfRotationAngles;
+    uint64_t m_pkRotationAxes;
+    uint64_t m_pkSubTextureOffsets;
+    uint64_t m_pucTextureIndices;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    RefCountedHandle* meshData;
+    NiNode* m_spParticleMeshes;
 };
 
-void NiParticlesData_dtor(Object* object);
+void NiParticlesData_dtor(NiParticleMeshesData* object);
 void MemoryManager_UpdateInitState(MemoryManager*,int*);
-void MemoryManager_Deallocate(uint64_t* heap, Object* object, int mode);
+void MemoryManager_Deallocate(uint64_t* heap, NiParticleMeshesData* object, int mode);
 
-void* NiParticleMeshesData_scalar_deleting_dtor(Object* object, uint32_t flags)
+void* NiParticleMeshesData_scalar_deleting_dtor(NiParticleMeshesData* object, uint32_t flags)
 {
     object->vtable = NiParticleMeshesData_vftable;
 
-    RefCountedHandle* handle = object->meshData;
+    NiNode* handle = object->m_spParticleMeshes;
     if (handle) {
-        object->meshData = 0;
-        long count0 = _InterlockedDecrement(&handle->refCount);
+        object->m_spParticleMeshes = 0;
+        long count0 = _InterlockedDecrement(&handle->m_uiRefCount);
         if (count0 == 0)
             handle->unk08();
     }
 
-    handle = object->meshData;
+    handle = object->m_spParticleMeshes;
     if (handle) {
-        if (_InterlockedDecrement(&handle->refCount) == 0)
+        if (_InterlockedDecrement(&handle->m_uiRefCount) == 0)
             handle->unk08();
     }
 

@@ -806,7 +806,7 @@ void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkIn
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_5 {
 struct Parent;
 
-struct Counted {
+struct ASStringNode {
     char field_00[8];
     Parent* parent;
     char field_10[8];
@@ -815,24 +815,24 @@ struct Counted {
 
 struct Parent {
     char field_00[0x68];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Holder {
+struct ASStringManager {
     char field_00[0x40];
-    Counted counted;
+    ASStringNode EmptyStringNode;
 };
 
-struct Source {
+struct VM {
     char field_00[0x10];
-    struct Inner* inner;
+    struct StringManager* StringManagerRef;
     char field_18[0x90];
-    unsigned char suppress;
+    unsigned char HandleException;
 };
 
-struct Inner {
+struct StringManager {
     char field_00[0x208];
-    Holder* holder;
+    ASStringManager* pStringManager;
 };
 
 struct Target {
@@ -840,27 +840,27 @@ struct Target {
     char* base;
 };
 
-struct Item {
+struct Value {
     unsigned int flags;
     char field_04[0xc];
     void* link;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Value* item, unsigned int* count, ASStringNode** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5)(char* base, void* data, Counted** target);
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5)(char* base, void* data, ASStringNode** target);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5_at_8;
 
-inline void Release(Counted* object)
+inline void Release(ASStringNode* object)
 {
     if (--object->count == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
 struct Ref {
-    Counted* object;
-    Ref(Counted* value) : object(value)
+    ASStringNode* object;
+    Ref(ASStringNode* value) : object(value)
     {
         if (++object->count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -869,22 +869,22 @@ struct Ref {
 };
 
 struct Frame {
-    Source* source;
+    VM* source;
     void* data;
-    Counted* counted;
+    ASStringNode* counted;
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_5(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_5(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
 {
     char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
+    Ref guard(&source->StringManagerRef->pStringManager->EmptyStringNode);
     Frame frame = { source, data, guard.object };
     ++frame.counted->count;
     if (count > 0) {
         unsigned int kind = item->flags & 0x1f;
         if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            Counted* replacement = &frame.counted->parent->counted;
+            ASStringNode* replacement = &frame.counted->parent->counted;
             ++replacement->count;
             Release(frame.counted);
             frame.counted = replacement;
@@ -892,7 +892,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_5(void* unused, Source* source,
             Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
         }
     }
-    if (source->suppress == 0)
+    if (source->HandleException == 0)
         Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5(base + Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_5_at_8, frame.data, &frame.counted);
     Release(frame.counted);
 }
@@ -1251,7 +1251,7 @@ struct ObjectPointer
     CountedObject* object;
 };
 
-struct ScriptValue
+struct Value
 {
     void SetObject(const ObjectPointer& object)
     {
@@ -1265,7 +1265,7 @@ struct ScriptValue
     ScriptObject* object;
 };
 
-struct ScriptMachine
+struct VM
 {
     uint8_t unknown000[0xa8];
     bool exceptionPending;
@@ -1277,15 +1277,15 @@ extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc0_Method_51_StyleSheet)(O
 
 struct ObjectResult
 {
-    ObjectResult(ScriptMachine& machine, ScriptValue& result) : machine(machine), result(result) {}
+    ObjectResult(VM& machine, Value& result) : machine(machine), result(result) {}
 
-    ScriptMachine& machine;
-    ScriptValue& result;
+    VM& machine;
+    Value& result;
     ObjectPointer value;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_51_StyleSheet(const CallInfo& info, ScriptMachine& machine, const ScriptValue& self, ScriptValue& result,
-                   uint32_t count, const ScriptValue* arguments)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_51_StyleSheet(const CallInfo& info, VM& machine, const Value& self, Value& result,
+                   uint32_t count, const Value* arguments)
 {
     ObjectResult returned(machine, result);
     (self.object->*Scaleform_GFx_AS3_ThunkFunc0_Method_51_StyleSheet)(returned.value);
@@ -2168,7 +2168,7 @@ void Scaleform::GFx::AS3::ThunkFunc1<
 
 // @f4 0x1423a3dc0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_29_Array {
-struct Source {
+struct Value {
     char field_00[0x10];
     int64_t base;
 };
@@ -2206,7 +2206,7 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_29_Array(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_29_Array(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
 {
     int64_t base = source->base;
     void* value = 0;
@@ -2225,7 +2225,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_29_Array(void* unused, Subject* subject, 
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_54 {
 struct Parent;
 
-struct Counted {
+struct ASStringNode {
     char field_00[8];
     Parent* parent;
     char field_10[8];
@@ -2234,24 +2234,24 @@ struct Counted {
 
 struct Parent {
     char field_00[0x68];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Holder {
+struct ASStringManager {
     char field_00[0x40];
-    Counted counted;
+    ASStringNode EmptyStringNode;
 };
 
-struct Source {
+struct VM {
     char field_00[0x10];
-    struct Inner* inner;
+    struct StringManager* inner;
     char field_18[0x90];
     unsigned char suppress;
 };
 
-struct Inner {
+struct StringManager {
     char field_00[0x208];
-    Holder* holder;
+    ASStringManager* holder;
 };
 
 struct Target {
@@ -2259,27 +2259,27 @@ struct Target {
     char* base;
 };
 
-struct Item {
-    unsigned int flags;
+struct Value {
+    unsigned int Flags;
     char field_04[0xc];
     void* link;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Value* item, unsigned int* count, ASStringNode** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54)(char* base, void* data, Counted** target);
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54)(char* base, void* data, ASStringNode** target);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_54_at_8;
 
-inline void Release(Counted* object)
+inline void Release(ASStringNode* object)
 {
     if (--object->count == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
 struct Ref {
-    Counted* object;
-    Ref(Counted* value) : object(value)
+    ASStringNode* object;
+    Ref(ASStringNode* value) : object(value)
     {
         if (++object->count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -2288,22 +2288,22 @@ struct Ref {
 };
 
 struct Frame {
-    Source* source;
+    VM* source;
     void* data;
-    Counted* counted;
+    ASStringNode* counted;
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_54(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_54(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
 {
     char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
+    Ref guard(&source->inner->holder->EmptyStringNode);
     Frame frame = { source, data, guard.object };
     ++frame.counted->count;
     if (count > 0) {
-        unsigned int kind = item->flags & 0x1f;
+        unsigned int kind = item->Flags & 0x1f;
         if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            Counted* replacement = &frame.counted->parent->counted;
+            ASStringNode* replacement = &frame.counted->parent->counted;
             ++replacement->count;
             Release(frame.counted);
             frame.counted = replacement;
@@ -2321,7 +2321,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_54(void* unused, Source* source
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_StyleSheet_3 {
 struct Parent;
 
-struct Counted {
+struct ASStringNode {
     char field_00[8];
     Parent* parent;
     char field_10[8];
@@ -2330,24 +2330,24 @@ struct Counted {
 
 struct Parent {
     char field_00[0x68];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Holder {
+struct ASStringManager {
     char field_00[0x40];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Source {
+struct VM {
     char field_00[0x10];
-    struct Inner* inner;
+    struct StringManager* inner;
     char field_18[0x90];
     unsigned char suppress;
 };
 
-struct Inner {
+struct StringManager {
     char field_00[0x208];
-    Holder* holder;
+    ASStringManager* pStringManager;
 };
 
 struct Target {
@@ -2355,27 +2355,27 @@ struct Target {
     char* base;
 };
 
-struct Item {
-    unsigned int flags;
+struct Value {
+    unsigned int Flags;
     char field_04[0xc];
-    void* link;
+    void* value_VNumber;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Value* item, unsigned int* count, ASStringNode** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3)(char* base, void* data, Counted** target);
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3)(char* base, void* data, ASStringNode** target);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_StyleSheet_3_at_8;
 
-inline void Release(Counted* object)
+inline void Release(ASStringNode* object)
 {
     if (--object->count == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
 struct Ref {
-    Counted* object;
-    Ref(Counted* value) : object(value)
+    ASStringNode* object;
+    Ref(ASStringNode* value) : object(value)
     {
         if (++object->count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -2384,22 +2384,22 @@ struct Ref {
 };
 
 struct Frame {
-    Source* source;
+    VM* source;
     void* data;
-    Counted* counted;
+    ASStringNode* counted;
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_StyleSheet(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_StyleSheet(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
 {
     char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
+    Ref guard(&source->inner->pStringManager->counted);
     Frame frame = { source, data, guard.object };
     ++frame.counted->count;
     if (count > 0) {
-        unsigned int kind = item->flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            Counted* replacement = &frame.counted->parent->counted;
+        unsigned int kind = item->Flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && item->value_VNumber == 0) {
+            ASStringNode* replacement = &frame.counted->parent->counted;
             ++replacement->count;
             Release(frame.counted);
             frame.counted = replacement;
@@ -2628,7 +2628,7 @@ template void ThunkFunc2<Instances::fl_text::StyleSheet, 4, const Value, const A
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_31 {
 struct Parent;
 
-struct Counted {
+struct ASStringNode {
     char field_00[8];
     Parent* parent;
     char field_10[8];
@@ -2637,24 +2637,24 @@ struct Counted {
 
 struct Parent {
     char field_00[0x68];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Holder {
+struct ASStringManager {
     char field_00[0x40];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Source {
+struct VM {
     char field_00[0x10];
-    struct Inner* inner;
+    struct StringManager* inner;
     char field_18[0x90];
     unsigned char suppress;
 };
 
-struct Inner {
+struct StringManager {
     char field_00[0x208];
-    Holder* holder;
+    ASStringManager* holder;
 };
 
 struct Target {
@@ -2662,27 +2662,27 @@ struct Target {
     char* base;
 };
 
-struct Item {
-    unsigned int flags;
+struct Value {
+    unsigned int Flags;
     char field_04[0xc];
     void* link;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Value* item, unsigned int* count, ASStringNode** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31)(char* base, void* data, Counted** target);
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31)(char* base, void* data, ASStringNode** target);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_31_at_8;
 
-inline void Release(Counted* object)
+inline void Release(ASStringNode* object)
 {
     if (--object->count == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
 struct Ref {
-    Counted* object;
-    Ref(Counted* value) : object(value)
+    ASStringNode* object;
+    Ref(ASStringNode* value) : object(value)
     {
         if (++object->count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -2691,22 +2691,22 @@ struct Ref {
 };
 
 struct Frame {
-    Source* source;
+    VM* source;
     void* data;
-    Counted* counted;
+    ASStringNode* counted;
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_31(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_31(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
 {
     char* base = target->base;
     Ref guard(&source->inner->holder->counted);
     Frame frame = { source, data, guard.object };
     ++frame.counted->count;
     if (count > 0) {
-        unsigned int kind = item->flags & 0x1f;
+        unsigned int kind = item->Flags & 0x1f;
         if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            Counted* replacement = &frame.counted->parent->counted;
+            ASStringNode* replacement = &frame.counted->parent->counted;
             ++replacement->count;
             Release(frame.counted);
             frame.counted = replacement;
@@ -3058,7 +3058,7 @@ void ThunkFunc1<Instances::fl_text::TextFormat, 33, Value, Value&>::Func(ThunkIn
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_35 {
 struct Parent;
 
-struct Counted {
+struct ASStringNode {
     char field_00[8];
     Parent* parent;
     char field_10[8];
@@ -3067,24 +3067,24 @@ struct Counted {
 
 struct Parent {
     char field_00[0x68];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Holder {
+struct ASStringManager {
     char field_00[0x40];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Source {
+struct VM {
     char field_00[0x10];
-    struct Inner* inner;
+    struct StringManager* inner;
     char field_18[0x90];
     unsigned char suppress;
 };
 
-struct Inner {
+struct StringManager {
     char field_00[0x208];
-    Holder* holder;
+    ASStringManager* pStringManager;
 };
 
 struct Target {
@@ -3092,27 +3092,27 @@ struct Target {
     char* base;
 };
 
-struct Item {
-    unsigned int flags;
+struct Value {
+    unsigned int Flags;
     char field_04[0xc];
-    void* link;
+    void* value_VNumber;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Value* item, unsigned int* count, ASStringNode** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35)(char* base, void* data, Counted** target);
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35)(char* base, void* data, ASStringNode** target);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_35_at_8;
 
-inline void Release(Counted* object)
+inline void Release(ASStringNode* object)
 {
     if (--object->count == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
 struct Ref {
-    Counted* object;
-    Ref(Counted* value) : object(value)
+    ASStringNode* object;
+    Ref(ASStringNode* value) : object(value)
     {
         if (++object->count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -3121,22 +3121,22 @@ struct Ref {
 };
 
 struct Frame {
-    Source* source;
+    VM* source;
     void* data;
-    Counted* counted;
+    ASStringNode* counted;
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_35(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_35(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
 {
     char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
+    Ref guard(&source->inner->pStringManager->counted);
     Frame frame = { source, data, guard.object };
     ++frame.counted->count;
     if (count > 0) {
-        unsigned int kind = item->flags & 0x1f;
-        if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            Counted* replacement = &frame.counted->parent->counted;
+        unsigned int kind = item->Flags & 0x1f;
+        if ((kind - 0xc <= 3 || kind == 0xa) && item->value_VNumber == 0) {
+            ASStringNode* replacement = &frame.counted->parent->counted;
             ++replacement->count;
             Release(frame.counted);
             frame.counted = replacement;
@@ -3152,7 +3152,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_35(void* unused, Source* sourc
 
 // @f4 0x1423a4f80
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_20_TextFormat {
-struct Source {
+struct Value {
     char field_00[0x10];
     int64_t base;
 };
@@ -3190,7 +3190,7 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_20_TextFormat(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_20_TextFormat(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
 {
     int64_t base = source->base;
     void* value = 0;
@@ -3209,7 +3209,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_20_TextFormat(void* unused, Subject* subj
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_62 {
 struct Parent;
 
-struct Counted {
+struct ASStringNode {
     char field_00[8];
     Parent* parent;
     char field_10[8];
@@ -3218,24 +3218,24 @@ struct Counted {
 
 struct Parent {
     char field_00[0x68];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Holder {
+struct ASStringManager {
     char field_00[0x40];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Source {
+struct VM {
     char field_00[0x10];
-    struct Inner* inner;
+    struct StringManager* inner;
     char field_18[0x90];
     unsigned char suppress;
 };
 
-struct Inner {
+struct StringManager {
     char field_00[0x208];
-    Holder* holder;
+    ASStringManager* pStringManager;
 };
 
 struct Target {
@@ -3243,27 +3243,27 @@ struct Target {
     char* base;
 };
 
-struct Item {
-    unsigned int flags;
+struct Value {
+    unsigned int Flags;
     char field_04[0xc];
     void* link;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Value* item, unsigned int* count, ASStringNode** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62)(char* base, void* data, Counted** target);
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62)(char* base, void* data, ASStringNode** target);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_62_at_8;
 
-inline void Release(Counted* object)
+inline void Release(ASStringNode* object)
 {
     if (--object->count == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
 struct Ref {
-    Counted* object;
-    Ref(Counted* value) : object(value)
+    ASStringNode* object;
+    Ref(ASStringNode* value) : object(value)
     {
         if (++object->count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -3272,22 +3272,22 @@ struct Ref {
 };
 
 struct Frame {
-    Source* source;
+    VM* source;
     void* data;
-    Counted* counted;
+    ASStringNode* counted;
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_62(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_62(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
 {
     char* base = target->base;
-    Ref guard(&source->inner->holder->counted);
+    Ref guard(&source->inner->pStringManager->counted);
     Frame frame = { source, data, guard.object };
     ++frame.counted->count;
     if (count > 0) {
-        unsigned int kind = item->flags & 0x1f;
+        unsigned int kind = item->Flags & 0x1f;
         if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            Counted* replacement = &frame.counted->parent->counted;
+            ASStringNode* replacement = &frame.counted->parent->counted;
             ++replacement->count;
             Release(frame.counted);
             frame.counted = replacement;
@@ -3303,7 +3303,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_62(void* unused, Source* source
 
 // @f4 0x1423a5510
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Font_Class {
-struct Source {
+struct Value {
     char field_00[0x10];
     int64_t base;
 };
@@ -3341,7 +3341,7 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Font(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Font(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
 {
     int64_t base = source->base;
     void* value = 0;
@@ -3360,7 +3360,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Font(void* unused, Subject* subject, Sour
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_1 {
 struct Parent;
 
-struct Counted {
+struct ASStringNode {
     char field_00[8];
     Parent* parent;
     char field_10[8];
@@ -3369,24 +3369,24 @@ struct Counted {
 
 struct Parent {
     char field_00[0x68];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Holder {
+struct ASStringManager {
     char field_00[0x40];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Source {
+struct VM {
     char field_00[0x10];
-    struct Inner* inner;
+    struct StringManager* inner;
     char field_18[0x90];
     unsigned char suppress;
 };
 
-struct Inner {
+struct StringManager {
     char field_00[0x208];
-    Holder* holder;
+    ASStringManager* holder;
 };
 
 struct Target {
@@ -3394,27 +3394,27 @@ struct Target {
     char* base;
 };
 
-struct Item {
+struct Value {
     unsigned int flags;
     char field_04[0xc];
     void* link;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Value* item, unsigned int* count, ASStringNode** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1)(char* base, void* data, Counted** target);
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1)(char* base, void* data, ASStringNode** target);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_1_at_8;
 
-inline void Release(Counted* object)
+inline void Release(ASStringNode* object)
 {
     if (--object->count == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
 struct Ref {
-    Counted* object;
-    Ref(Counted* value) : object(value)
+    ASStringNode* object;
+    Ref(ASStringNode* value) : object(value)
     {
         if (++object->count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -3423,13 +3423,13 @@ struct Ref {
 };
 
 struct Frame {
-    Source* source;
+    VM* source;
     void* data;
-    Counted* counted;
+    ASStringNode* counted;
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_text_TextFormat(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_text_TextFormat(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
 {
     char* base = target->base;
     Ref guard(&source->inner->holder->counted);
@@ -3438,7 +3438,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_text_TextFormat(void* unused, Source* 
     if (count > 0) {
         unsigned int kind = item->flags & 0x1f;
         if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            Counted* replacement = &frame.counted->parent->counted;
+            ASStringNode* replacement = &frame.counted->parent->counted;
             ++replacement->count;
             Release(frame.counted);
             frame.counted = replacement;
@@ -3456,7 +3456,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_text_TextFormat(void* unused, Source* 
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_67 {
 struct Parent;
 
-struct Counted {
+struct ASStringNode {
     char field_00[8];
     Parent* parent;
     char field_10[8];
@@ -3465,24 +3465,24 @@ struct Counted {
 
 struct Parent {
     char field_00[0x68];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Holder {
+struct ASStringManager {
     char field_00[0x40];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Source {
+struct VM {
     char field_00[0x10];
-    struct Inner* inner;
+    struct StringManager* inner;
     char field_18[0x90];
     unsigned char suppress;
 };
 
-struct Inner {
+struct StringManager {
     char field_00[0x208];
-    Holder* holder;
+    ASStringManager* holder;
 };
 
 struct Target {
@@ -3490,27 +3490,27 @@ struct Target {
     char* base;
 };
 
-struct Item {
+struct Value {
     unsigned int flags;
     char field_04[0xc];
     void* link;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Value* item, unsigned int* count, ASStringNode** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67)(char* base, void* data, Counted** target);
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67)(char* base, void* data, ASStringNode** target);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_67_at_8;
 
-inline void Release(Counted* object)
+inline void Release(ASStringNode* object)
 {
     if (--object->count == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
 struct Ref {
-    Counted* object;
-    Ref(Counted* value) : object(value)
+    ASStringNode* object;
+    Ref(ASStringNode* value) : object(value)
     {
         if (++object->count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -3519,13 +3519,13 @@ struct Ref {
 };
 
 struct Frame {
-    Source* source;
+    VM* source;
     void* data;
-    Counted* counted;
+    ASStringNode* counted;
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_67(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_67(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
 {
     char* base = target->base;
     Ref guard(&source->inner->holder->counted);
@@ -3534,7 +3534,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_67(void* unused, Source* source
     if (count > 0) {
         unsigned int kind = item->flags & 0x1f;
         if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            Counted* replacement = &frame.counted->parent->counted;
+            ASStringNode* replacement = &frame.counted->parent->counted;
             ++replacement->count;
             Release(frame.counted);
             frame.counted = replacement;
@@ -3552,7 +3552,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_67(void* unused, Source* source
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_26 {
 struct Parent;
 
-struct Counted {
+struct ASStringNode {
     char field_00[8];
     Parent* parent;
     char field_10[8];
@@ -3561,24 +3561,24 @@ struct Counted {
 
 struct Parent {
     char field_00[0x68];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Holder {
+struct ASStringManager {
     char field_00[0x40];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Source {
+struct VM {
     char field_00[0x10];
-    struct Inner* inner;
+    struct StringManager* inner;
     char field_18[0x90];
     unsigned char suppress;
 };
 
-struct Inner {
+struct StringManager {
     char field_00[0x208];
-    Holder* holder;
+    ASStringManager* holder;
 };
 
 struct Target {
@@ -3586,27 +3586,27 @@ struct Target {
     char* base;
 };
 
-struct Item {
+struct Value {
     unsigned int flags;
     char field_04[0xc];
     void* link;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Value* item, unsigned int* count, ASStringNode** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26)(char* base, void* data, Counted** target);
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26)(char* base, void* data, ASStringNode** target);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_26_at_8;
 
-inline void Release(Counted* object)
+inline void Release(ASStringNode* object)
 {
     if (--object->count == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
 struct Ref {
-    Counted* object;
-    Ref(Counted* value) : object(value)
+    ASStringNode* object;
+    Ref(ASStringNode* value) : object(value)
     {
         if (++object->count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -3615,13 +3615,13 @@ struct Ref {
 };
 
 struct Frame {
-    Source* source;
+    VM* source;
     void* data;
-    Counted* counted;
+    ASStringNode* counted;
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_26(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_26(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
 {
     char* base = target->base;
     Ref guard(&source->inner->holder->counted);
@@ -3630,7 +3630,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_26(void* unused, Source* source
     if (count > 0) {
         unsigned int kind = item->flags & 0x1f;
         if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            Counted* replacement = &frame.counted->parent->counted;
+            ASStringNode* replacement = &frame.counted->parent->counted;
             ++replacement->count;
             Release(frame.counted);
             frame.counted = replacement;
@@ -3974,7 +3974,7 @@ void ThunkFunc2<Instances::fl_text::TextField, 69, long, double, double>::Func(c
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_28 {
 struct Parent;
 
-struct Counted {
+struct ASStringNode {
     char field_00[8];
     Parent* parent;
     char field_10[8];
@@ -3983,24 +3983,24 @@ struct Counted {
 
 struct Parent {
     char field_00[0x68];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Holder {
+struct ASStringManager {
     char field_00[0x40];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Source {
+struct VM {
     char field_00[0x10];
-    struct Inner* inner;
+    struct StringManager* inner;
     char field_18[0x90];
     unsigned char suppress;
 };
 
-struct Inner {
+struct StringManager {
     char field_00[0x208];
-    Holder* holder;
+    ASStringManager* holder;
 };
 
 struct Target {
@@ -4008,27 +4008,27 @@ struct Target {
     char* base;
 };
 
-struct Item {
+struct Value {
     unsigned int flags;
     char field_04[0xc];
     void* link;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Value* item, unsigned int* count, ASStringNode** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28)(char* base, void* data, Counted** target);
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28)(char* base, void* data, ASStringNode** target);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_28_at_8;
 
-inline void Release(Counted* object)
+inline void Release(ASStringNode* object)
 {
     if (--object->count == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
 struct Ref {
-    Counted* object;
-    Ref(Counted* value) : object(value)
+    ASStringNode* object;
+    Ref(ASStringNode* value) : object(value)
     {
         if (++object->count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -4037,13 +4037,13 @@ struct Ref {
 };
 
 struct Frame {
-    Source* source;
+    VM* source;
     void* data;
-    Counted* counted;
+    ASStringNode* counted;
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_28(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_28(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
 {
     char* base = target->base;
     Ref guard(&source->inner->holder->counted);
@@ -4052,7 +4052,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_28(void* unused, Source* source
     if (count > 0) {
         unsigned int kind = item->flags & 0x1f;
         if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            Counted* replacement = &frame.counted->parent->counted;
+            ASStringNode* replacement = &frame.counted->parent->counted;
             ++replacement->count;
             Release(frame.counted);
             frame.counted = replacement;
@@ -4412,11 +4412,11 @@ struct CallArgs {
     ASStringNode* arg1;
 };
 
-struct ThunkFunc1 {
+struct ThunkInfo {
     static void Func(const void*, LocalVM& vm, const Value& _this, void* result, uint32_t argc, const Value* argv);
 };
 
-void ThunkFunc1::Func(const void*, LocalVM& vm, const Value& _this, void* result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const void*, LocalVM& vm, const Value& _this, void* result, uint32_t argc, const Value* argv) {
     uint8_t* obj = _this.pObj;
     ASString emptyStr(&vm.pUI->pStringMgr->EmptyStringNode);
     CallArgs args;
@@ -5287,21 +5287,21 @@ struct Counted
     int32_t count;      // 0x18
 };
 
-struct Inner
+struct StringManager
 {
     char pad00[0x208];
     char* storage;      // 0x208
 };
 
-struct Ctx
+struct VM
 {
     char pad00[0x10];
-    Inner* inner;     // 0x10
+    StringManager* inner;     // 0x10
     char pad18[0x90];
     uint8_t skip;               // 0xa8
 };
 
-struct Target
+struct Value
 {
     char pad00[0x10];
     char* base;                 // 0x10
@@ -5318,12 +5318,12 @@ extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextSnapshot_3)(char* where, C
 
 struct Scope
 {
-    Ctx* ctx;
+    VM* ctx;
     void* arg;
     Counted* obj;
     bool flag;
 
-    Scope(Ctx* c, void* a) throw() : ctx(c), arg(a)
+    Scope(VM* c, void* a) throw() : ctx(c), arg(a)
     {
         obj = (Counted*)(ctx->inner->storage + 0x40);
         ++obj->count;
@@ -5338,7 +5338,7 @@ struct Scope
     }
 };
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextSnapshot_3(void* unused, Ctx* ctx, Target* target, void* arg, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextSnapshot_3(void* unused, VM* ctx, Value* target, void* arg, uint32_t count, void* extra)
 {
     char* where = target->base;
     Scope scope(ctx, arg);
@@ -6070,7 +6070,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_TextSnapshot(const ThunkInfo& info, VM& v
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_11 {
 struct Parent;
 
-struct Counted {
+struct ASStringNode {
     char field_00[8];
     Parent* parent;
     char field_10[8];
@@ -6079,24 +6079,24 @@ struct Counted {
 
 struct Parent {
     char field_00[0x68];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Holder {
+struct ASStringManager {
     char field_00[0x40];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Source {
+struct VM {
     char field_00[0x10];
-    struct Inner* inner;
+    struct StringManager* inner;
     char field_18[0x90];
     unsigned char suppress;
 };
 
-struct Inner {
+struct StringManager {
     char field_00[0x208];
-    Holder* holder;
+    ASStringManager* holder;
 };
 
 struct Target {
@@ -6104,27 +6104,27 @@ struct Target {
     char* base;
 };
 
-struct Item {
+struct Value {
     unsigned int flags;
     char field_04[0xc];
     void* link;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Value* item, unsigned int* count, ASStringNode** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11)(char* base, void* data, Counted** target);
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11)(char* base, void* data, ASStringNode** target);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_TextFormat_11_at_8;
 
-inline void Release(Counted* object)
+inline void Release(ASStringNode* object)
 {
     if (--object->count == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
 struct Ref {
-    Counted* object;
-    Ref(Counted* value) : object(value)
+    ASStringNode* object;
+    Ref(ASStringNode* value) : object(value)
     {
         if (++object->count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -6133,13 +6133,13 @@ struct Ref {
 };
 
 struct Frame {
-    Source* source;
+    VM* source;
     void* data;
-    Counted* counted;
+    ASStringNode* counted;
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_11(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_11(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
 {
     char* base = target->base;
     Ref guard(&source->inner->holder->counted);
@@ -6148,7 +6148,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_11(void* unused, Source* sourc
     if (count > 0) {
         unsigned int kind = item->flags & 0x1f;
         if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            Counted* replacement = &frame.counted->parent->counted;
+            ASStringNode* replacement = &frame.counted->parent->counted;
             ++replacement->count;
             Release(frame.counted);
             frame.counted = replacement;
@@ -6697,7 +6697,7 @@ void ThunkFunc1<Instances::fl_text::TextFormat, 13, Value, Value&>::Func(ThunkIn
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_80 {
 struct Parent;
 
-struct Counted {
+struct ASStringNode {
     char field_00[8];
     Parent* parent;
     char field_10[8];
@@ -6706,24 +6706,24 @@ struct Counted {
 
 struct Parent {
     char field_00[0x68];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Holder {
+struct ASStringManager {
     char field_00[0x40];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Source {
+struct VM {
     char field_00[0x10];
-    struct Inner* inner;
+    struct StringManager* inner;
     char field_18[0x90];
     unsigned char suppress;
 };
 
-struct Inner {
+struct StringManager {
     char field_00[0x208];
-    Holder* holder;
+    ASStringManager* holder;
 };
 
 struct Target {
@@ -6731,27 +6731,27 @@ struct Target {
     char* base;
 };
 
-struct Item {
+struct Value {
     unsigned int flags;
     char field_04[0xc];
     void* link;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Value* item, unsigned int* count, ASStringNode** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80)(char* base, void* data, Counted** target);
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80)(char* base, void* data, ASStringNode** target);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_80_at_8;
 
-inline void Release(Counted* object)
+inline void Release(ASStringNode* object)
 {
     if (--object->count == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
 struct Ref {
-    Counted* object;
-    Ref(Counted* value) : object(value)
+    ASStringNode* object;
+    Ref(ASStringNode* value) : object(value)
     {
         if (++object->count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -6760,13 +6760,13 @@ struct Ref {
 };
 
 struct Frame {
-    Source* source;
+    VM* source;
     void* data;
-    Counted* counted;
+    ASStringNode* counted;
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_80(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_80(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
 {
     char* base = target->base;
     Ref guard(&source->inner->holder->counted);
@@ -6775,7 +6775,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_80(void* unused, Source* source
     if (count > 0) {
         unsigned int kind = item->flags & 0x1f;
         if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            Counted* replacement = &frame.counted->parent->counted;
+            ASStringNode* replacement = &frame.counted->parent->counted;
             ++replacement->count;
             Release(frame.counted);
             frame.counted = replacement;
@@ -6944,7 +6944,7 @@ void ThunkFunc1<Instances::fl_text::TextFormat, 17, Value, Value&>::Func(ThunkIn
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_40 {
 struct Parent;
 
-struct Counted {
+struct ASStringNode {
     char field_00[8];
     Parent* parent;
     char field_10[8];
@@ -6953,24 +6953,24 @@ struct Counted {
 
 struct Parent {
     char field_00[0x68];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Holder {
+struct ASStringManager {
     char field_00[0x40];
-    Counted counted;
+    ASStringNode counted;
 };
 
-struct Source {
+struct VM {
     char field_00[0x10];
-    struct Inner* inner;
+    struct StringManager* inner;
     char field_18[0x90];
     unsigned char suppress;
 };
 
-struct Inner {
+struct StringManager {
     char field_00[0x208];
-    Holder* holder;
+    ASStringManager* holder;
 };
 
 struct Target {
@@ -6978,27 +6978,27 @@ struct Target {
     char* base;
 };
 
-struct Item {
+struct Value {
     unsigned int flags;
     char field_04[0xc];
     void* link;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Value* item, unsigned int* count, ASStringNode** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40)(char* base, void* data, Counted** target);
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40)(char* base, void* data, ASStringNode** target);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_40_at_8;
 
-inline void Release(Counted* object)
+inline void Release(ASStringNode* object)
 {
     if (--object->count == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
 struct Ref {
-    Counted* object;
-    Ref(Counted* value) : object(value)
+    ASStringNode* object;
+    Ref(ASStringNode* value) : object(value)
     {
         if (++object->count == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -7007,13 +7007,13 @@ struct Ref {
 };
 
 struct Frame {
-    Source* source;
+    VM* source;
     void* data;
-    Counted* counted;
+    ASStringNode* counted;
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_40(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_40(void* unused, VM* source, Target* target, void* data, unsigned int count, Value* item)
 {
     char* base = target->base;
     Ref guard(&source->inner->holder->counted);
@@ -7022,7 +7022,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_40(void* unused, Source* source
     if (count > 0) {
         unsigned int kind = item->flags & 0x1f;
         if ((kind - 0xc <= 3 || kind == 0xa) && item->link == 0) {
-            Counted* replacement = &frame.counted->parent->counted;
+            ASStringNode* replacement = &frame.counted->parent->counted;
             ++replacement->count;
             Release(frame.counted);
             frame.counted = replacement;
@@ -10648,37 +10648,37 @@ struct MovieOptions {
     uint8_t flags;
 };
 
-struct MovieDef {
+struct DisplayObject {
     uint8_t unk00[0xe0];
     MovieOptions* options;
 };
 
-struct MovieRoot {
+struct StringManager {
     uint8_t unk00[0x208];
     StringManager* strings;
 };
 
-struct VMHolder {
+struct VM {
     uint8_t unk00[0x10];
-    MovieRoot* root;
+    StringManager* root;
 };
 
-struct VMContext {
+struct Traits {
     uint8_t unk00[0x80];
-    VMHolder* holder;
+    VM* holder;
 };
 
-struct MovieObject {
+struct TextField {
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeGet(ASString* result);
 
     uint8_t unk00[0x28];
-    VMContext* context;
+    Traits* context;
     uint8_t unk30[0x30];
-    MovieDef* movie;
+    DisplayObject* movie;
 };
 
 // Returns the movie's quality mode name ("advanced" or "normal").
-void MovieObject::Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeGet(ASString* result) {
+void TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_antiAliasTypeGet(ASString* result) {
     const char* mode = (movie->options->flags & 0x40) ? "advanced" : "normal";
     StringManager* strings = context->holder->root->strings;
     *result = ASString(Scaleform_GFx_ASStringManager_CreateConstStringNode(strings, mode, strlen(mode), 0));
@@ -12540,22 +12540,22 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3
 // warning (kind 2) through the output of the object's machine. The object, its type, the machine, its output and the
 // object pointer are private stand-ins in own words, with untouched fields named by offset.
 
-struct MessageOutput
+struct FlashUI
 {
     virtual void unknown000();
     virtual void unknown008(int kind, const char* text);
 };
 
-struct ScriptMachine
+struct VM
 {
     uint8_t unknown00[0x20];
-    MessageOutput* output;
+    FlashUI* output;
 };
 
-struct ScriptType
+struct Traits
 {
     uint8_t unknown00[0x80];
-    ScriptMachine* machine;
+    VM* machine;
 };
 
 // A counted pointer to a script object; empty here.
@@ -12567,15 +12567,15 @@ struct ObjectPointer
     void* object;
 };
 
-struct ScriptObject
+struct TextField
 {
     ObjectPointer Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All();
 
     uint8_t unknown00[0x28];
-    ScriptType* type;
+    Traits* type;
 };
 
-ObjectPointer ScriptObject::Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All()
+ObjectPointer TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_getImageReference_AS3_Obj_Text_All()
 {
     ObjectPointer result;
     type->machine->output->unknown008(2, "The method TextField::getImageReference() is not implemented\n");

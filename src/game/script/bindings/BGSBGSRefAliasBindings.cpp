@@ -763,26 +763,26 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefAliasBindin
 
 // @f4 0x1413b24e0
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefAliasBindings {
-struct Shared
+struct ObjectTypeInfo
 {
     virtual void* destroy(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
     uint8_t field_10;
 };
 
-struct Node
+struct Object
 {
     void* field_00;
-    Shared* shared;
+    ObjectTypeInfo* pType;
 };
 
 struct Wrapper
 {
-    Node* node;
+    Object* node;
 };
 
-struct Allocator
+struct IObjectHandlePolicy
 {
     virtual void slot_00();
     virtual bool slot_08(uint32_t value, void* item);
@@ -797,7 +797,7 @@ struct Allocator
 struct Registry;
 extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner, void* item);
 
-struct Query
+struct IVirtualMachine
 {
     virtual void slot_00();
     virtual void slot_08();
@@ -856,13 +856,13 @@ struct Query
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefAliasBindings(Wrapper* wrapper, void* owner, Allocator* allocator, Query* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefAliasBindings(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
 {
-    Shared* shared = 0;
+    ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->shared) {
-        shared = wrapper->node->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
+    if (wrapper->node->pType) {
+        shared = wrapper->node->pType;
+        _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (query->slot_60(&shared->field_10, &value)) {
         void* item = allocator->slot_38(0x40, owner);
@@ -871,7 +871,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefAliasBindings(Wrapper*
         }
     }
     if (shared) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->uiRefCount)) == 0) {
             shared->destroy(1);
         }
     }
@@ -899,17 +899,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1176,7 +1176,7 @@ bool NiObject::BSScript_SelfTraits_BGSRefAlias_IsValid()
 namespace ns_BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_MarshallAndDispatch {
 struct Result;
 
-struct PoolRef
+struct StackFrame
 {
     BlockPool* pool;
 };
@@ -1200,11 +1200,11 @@ struct Factory
     uint64_t unk48;
     CreateCallback create;
 
-    bool BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_MarshallAndDispatch(void* context, void* source, uint32_t kind, Result* result, PoolRef* ref);
+    bool BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_MarshallAndDispatch(void* context, void* source, uint32_t kind, Result* result, StackFrame* ref);
 };
 
 // Checks the reference against its pool, then builds the result through this object's create callback.
-bool Factory::BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_MarshallAndDispatch(void* context, void* source, uint32_t kind, Result* result, PoolRef* ref)
+bool Factory::BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_MarshallAndDispatch(void* context, void* source, uint32_t kind, Result* result, StackFrame* ref)
 {
     BSScript_Stack_GetPageForFrame(ref->pool, ref);
     return BSScript_NativeFunction0_StubHandler_CallStub_BGSRefAlias_TESObjectREFR(context, create, source, kind, result);

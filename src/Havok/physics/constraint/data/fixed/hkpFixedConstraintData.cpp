@@ -131,9 +131,9 @@ Object2* hkpFixedConstraintData_isValid(Object* apArg1, Object2* apArg2)
 
 // @f4 0x14192b730
 namespace ns_hkpFixedConstraintData_getConstraintInfo {
-struct Object;
+struct hkpFixedConstraintData;
 
-struct Object
+struct hkpFixedConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -141,7 +141,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpFixedConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpFixedConstraintData_getConstraintInfo(hkpFixedConstraintData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xc0, apArg2);
 }
@@ -168,35 +168,35 @@ void hkpFixedConstraintData::setMaximumAngularImpulse(float maxImpulse)
 
 // @f4 0x14192b780
 namespace ns_hkpFixedConstraintData_getMaximumLinearImpulse {
-struct Object;
+struct hkpFixedConstraintData;
 
-struct Object
+struct hkpFixedConstraintData
 {
     uint8_t pad0[0xb4];
-    float mb4; // +0xb4
+    float m_atoms_m_setupStabilization_m_maxLinImpulse; // +0xb4
 };
 
 
-float hkpFixedConstraintData_getMaximumLinearImpulse(Object* apArg1)
+float hkpFixedConstraintData_getMaximumLinearImpulse(hkpFixedConstraintData* apArg1)
 {
-    return apArg1->mb4;
+    return apArg1->m_atoms_m_setupStabilization_m_maxLinImpulse;
 }
 }   // namespace ns_hkpFixedConstraintData_getMaximumLinearImpulse
 
 // @f4 0x14192b790
 namespace ns_hkpFixedConstraintData_getMaximumAngularImpulse {
-struct Object;
+struct hkpFixedConstraintData;
 
-struct Object
+struct hkpFixedConstraintData
 {
     uint8_t pad0[0xb8];
-    float mb8; // +0xb8
+    float m_atoms_m_setupStabilization_m_maxAngImpulse; // +0xb8
 };
 
 
-float hkpFixedConstraintData_getMaximumAngularImpulse(Object* apArg1)
+float hkpFixedConstraintData_getMaximumAngularImpulse(hkpFixedConstraintData* apArg1)
 {
-    return apArg1->mb8;
+    return apArg1->m_atoms_m_setupStabilization_m_maxAngImpulse;
 }
 }   // namespace ns_hkpFixedConstraintData_getMaximumAngularImpulse
 
@@ -238,15 +238,15 @@ void hkpFixedConstraintData::setBodyToNotify(int bodyIdx)
 
 // @f4 0x14192b7c0
 namespace ns_hkpFixedConstraintData_getNotifiedBodyIndex {
-struct Object
+struct hkpFixedConstraintData
 {
     uint8_t unk00[0xc3];
-    uint8_t flags;
+    uint8_t m_atoms_m_ballSocket_m_bodiesToNotify;
 };
 
-uint32_t hkpFixedConstraintData_getNotifiedBodyIndex(Object* obj)
+uint32_t hkpFixedConstraintData_getNotifiedBodyIndex(hkpFixedConstraintData* obj)
 {
-    return obj->flags >> 1;
+    return obj->m_atoms_m_ballSocket_m_bodiesToNotify >> 1;
 }
 }   // namespace ns_hkpFixedConstraintData_getNotifiedBodyIndex
 

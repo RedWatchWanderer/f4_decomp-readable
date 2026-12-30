@@ -175,7 +175,7 @@ namespace BGSTypedFormValuePair
 }
 
 // Three 16-byte vectors; the constructor is out of line, so only the layout matters here.
-struct __declspec(align(16)) ImpactVector   // name is a guess
+struct __declspec(align(16)) NiPoint3A   // name is a guess
 {
     float x;
     float y;
@@ -187,9 +187,9 @@ struct DamageImpactData
 {
     DamageImpactData();
 
-    ImpactVector unknown00;   // meaning unknown
-    ImpactVector unknown10;   // meaning unknown
-    ImpactVector unknown20;   // meaning unknown
+    NiPoint3A unknown00;   // meaning unknown
+    NiPoint3A unknown10;   // meaning unknown
+    NiPoint3A unknown20;   // meaning unknown
     NiPointer<bhkNPCollisionObject> spCollisionObject;   // +0x30, name is a guess
 };
 

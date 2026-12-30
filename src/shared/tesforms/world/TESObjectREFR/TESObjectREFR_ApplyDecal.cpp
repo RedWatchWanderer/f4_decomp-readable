@@ -26,17 +26,17 @@ class TESBoundObject : public TESForm
 {
 };
 
-struct DecalParameters
+struct DecalData
 {
-    float minWidth;
-    float maxWidth;
-    float minHeight;
-    float maxHeight;
+    float Data_fDecalMinWidth;
+    float Data_fDecalMaxWidth;
+    float Data_fDecalMinHeight;
+    float Data_fDecalMaxHeight;
     float depth;
     float shininess;
     float parallaxScale;
     uint8_t parallaxPasses;
-    uint8_t flags;
+    uint8_t Data_cFlags;
     uint8_t unk1e;
     uint8_t unk1f;
     uint8_t red;
@@ -48,7 +48,7 @@ class BGSTextureSet : public TESBoundObject
 {
 public:
     uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88; uint64_t unk90; uint64_t unk98; uint64_t unka0; uint64_t unka8; uint64_t unkb0; uint64_t unkb8; uint64_t unkc0; uint64_t unkc8; uint64_t pnpCollector; uint64_t eCollectorType; uint64_t unke0; uint64_t unke8; uint64_t unkf0; uint64_t unkf8;
-    DecalParameters* decalParameters;
+    DecalData* decalParameters;
 };
 
 class BGSProjectile : public TESBoundObject
@@ -268,7 +268,7 @@ void TESObjectREFR::ApplyDecal()
             : 0;
     if (textureSet)
     {
-        const DecalParameters* parameters = textureSet->decalParameters;
+        const DecalData* parameters = textureSet->decalParameters;
         if (parameters)
         {
             const BGSPrimitive* primitive = spExtraList.pPtr->GetPrimitive();
@@ -314,7 +314,7 @@ void TESObjectREFR::ApplyDecal()
 
             NiPoint3 result_dir = direction;
 
-            uint8_t subtexture = (parameters->flags & 8) != 0
+            uint8_t subtexture = (parameters->Data_cFlags & 8) != 0
                 ? static_cast<uint8_t>(0xff)
                 : static_cast<uint8_t>(BSRandom::Int(0, 4));
 
@@ -359,9 +359,9 @@ void TESObjectREFR::ApplyDecal()
                         hitNorm.y = ExtractHavokComponent(vNorm, 1);
                         hitNorm.z = ExtractHavokComponent(vNorm, 2);
 
-                        float randW = BSRandom::Float(parameters->minWidth, parameters->maxWidth);
+                        float randW = BSRandom::Float(parameters->Data_fDecalMinWidth, parameters->Data_fDecalMaxWidth);
                         width = spExtraList.pPtr->GetProjectedDecalWidthScale() * randW;
-                        float randH = BSRandom::Float(parameters->minHeight, parameters->maxHeight);
+                        float randH = BSRandom::Float(parameters->Data_fDecalMinHeight, parameters->Data_fDecalMaxHeight);
                         height = spExtraList.pPtr->GetProjectedDecalHeightScale() * randH;
                         depth = parameters->depth;
                         hit = true;
@@ -391,17 +391,17 @@ void TESObjectREFR::ApplyDecal()
                 decalData.width = width;
                 decalData.height = height;
                 decalData.depth = depth;
-                decalData.alphaBlend = (parameters->flags & 2) != 0;
+                decalData.alphaBlend = (parameters->Data_cFlags & 2) != 0;
                 decalData.textureSet = textureSet;
                 decalData.subtexture = subtexture;
                 decalData.parallaxScale = parameters->parallaxScale;
-                decalData.alphaTest = (parameters->flags & 4) != 0;
+                decalData.alphaTest = (parameters->Data_cFlags & 4) != 0;
                 decalData.shininess = parameters->shininess;
                 decalData.projectionScale = 90.0f;
-                decalData.noSubtextures = (parameters->flags & 0x10) != 0;
-                decalData.parallax = (parameters->flags & 1) != 0;
+                decalData.noSubtextures = (parameters->Data_cFlags & 0x10) != 0;
+                decalData.parallax = (parameters->Data_cFlags & 1) != 0;
                 decalData.parallaxPasses = parameters->parallaxPasses;
-                decalData.allowOnDynamic = (parameters->flags & 0x20) == 0;
+                decalData.allowOnDynamic = (parameters->Data_cFlags & 0x20) == 0;
                 decalData.color = NiPoint3(
                     static_cast<float>(parameters->red),
                     static_cast<float>(parameters->green),

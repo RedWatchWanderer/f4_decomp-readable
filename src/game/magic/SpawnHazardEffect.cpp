@@ -324,13 +324,13 @@ void SpawnHazardEffect_dtor(char* self)
 
 // @f4 0x140d57aa0
 namespace ns_SpawnHazardEffect_scalar_deleting_dtor {
-struct Object;
+struct SpawnHazardEffect;
 
-struct Object
+struct SpawnHazardEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0x90];
-    void* m98; // +0x98
+    void* spActorCause; // +0x98
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -341,18 +341,18 @@ void* ActiveEffect_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* SpawnHazardEffect_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* SpawnHazardEffect_scalar_deleting_dtor(SpawnHazardEffect* apArg1, int apArg2)
 {
     apArg1->m0 = SpawnHazardEffect_vftable;
-    if (apArg1->m98 != 0)
+    if (apArg1->spActorCause != 0)
     {
-        void* value = apArg1->m98;
-        apArg1->m98 = 0;
+        void* value = apArg1->spActorCause;
+        apArg1->spActorCause = 0;
         ActorCause_DecRefCount(value);
     }
-    if (apArg1->m98 != 0)
+    if (apArg1->spActorCause != 0)
     {
-        ActorCause_DecRefCount(apArg1->m98);
+        ActorCause_DecRefCount(apArg1->spActorCause);
     }
     ActiveEffect_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -734,17 +734,17 @@ void SpawnHazardEffect::SpawnHazard() {
 
 // @f4 0x140d57e30
 namespace ns_SpawnHazardEffect_Start {
-struct Object;
-class Type1_58;
+struct SpawnHazardEffect;
+class MagicTarget;
 struct Result1;
 
-struct Object
+struct SpawnHazardEffect
 {
 	char pad00[0x58];
-	Type1_58* p58;
+	MagicTarget* pTarget;
 };
 
-class Type1_58
+class MagicTarget
 {
 
 public:
@@ -760,13 +760,13 @@ struct Result1
 };
 
 extern unsigned __int64 TaskQueueInterface_pInstance;
-Result1* ActiveEffect_QEffectSetting(Object*);
-void TaskQueueInterface_QueueActiveEffectStart(unsigned __int64, Object*);
-void ActiveEffect_Dispel(Object*, unsigned char);
+Result1* ActiveEffect_QEffectSetting(SpawnHazardEffect*);
+void TaskQueueInterface_QueueActiveEffectStart(unsigned __int64, SpawnHazardEffect*);
+void ActiveEffect_Dispel(SpawnHazardEffect*, unsigned char);
 
-void SpawnHazardEffect_Start(Object* apThis)
+void SpawnHazardEffect_Start(SpawnHazardEffect* apThis)
 {
-	unsigned __int64 r0 = apThis->p58->V2();
+	unsigned __int64 r0 = apThis->pTarget->V2();
 	unsigned __int64 v0 = r0;
 	Result1* effectSetting = ActiveEffect_QEffectSetting(apThis);
 	if (effectSetting->u78)

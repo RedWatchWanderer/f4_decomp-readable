@@ -146,36 +146,36 @@ void HUDComponentBase_SetColor(ByteAtf2* object)
 // @f4 0x140a22cc0
 namespace ns_HUDComponentBase_EnableWidgetDisplay {
 // src: reasoned name. An object with a flag at +0xf1 and one at +0xc0.
-struct TwoFlags_f1_c0 {
+struct HUDComponentBase {
     char unk00[0xc0];
-    bool second;  // c0
+    bool FadeOutTimer_IsActive;  // c0
     char unkc1[0x30];
-    bool first;   // f1
+    bool bWidgetDisplayEnabled;   // f1
 };
 
 // src: reasoned name (one instance of a template). Sets the flag at +0xf1 to 1 and clears the one at +0xc0.
-void HUDComponentBase_EnableWidgetDisplay(TwoFlags_f1_c0* object)
+void HUDComponentBase_EnableWidgetDisplay(HUDComponentBase* object)
 {
-    object->first = true;
-    object->second = false;
+    object->bWidgetDisplayEnabled = true;
+    object->FadeOutTimer_IsActive = false;
 }
 }   // namespace ns_HUDComponentBase_EnableWidgetDisplay
 
 // @f4 0x140a22ce0
 namespace ns_HUDComponentBase_DisableWidgetDisplay {
 // src: reasoned name. An object with a flag at +0xf1 and one at +0xc0.
-struct TwoFlags_f1_c0 {
+struct HUDComponentBase {
     char unk00[0xc0];
-    bool second;  // c0
+    bool FadeOutTimer_IsActive;  // c0
     char unkc1[0x30];
-    bool first;   // f1
+    bool bWidgetDisplayEnabled;   // f1
 };
 
 // src: reasoned name (one instance of a template). Sets the flag at +0xf1 to 0 and clears the one at +0xc0.
-void HUDComponentBase_DisableWidgetDisplay(TwoFlags_f1_c0* object)
+void HUDComponentBase_DisableWidgetDisplay(HUDComponentBase* object)
 {
-    object->first = false;
-    object->second = false;
+    object->bWidgetDisplayEnabled = false;
+    object->FadeOutTimer_IsActive = false;
 }
 }   // namespace ns_HUDComponentBase_DisableWidgetDisplay
 
@@ -184,22 +184,22 @@ namespace ns_HUDComponentBase_EnableWidgetDisplayMS {
 extern uint64_t appTimer_uiLastTime;  // the current time stamp
 
 // src: reasoned name. A timer: start and end stamps at +0xb0/+0xb8, a running flag at +0xc0, a done flag at +0xf1.
-struct StampTimer {
+struct HUDComponentBase {
     char unk00[0xb0];
-    uint64_t start;   // B0
-    uint64_t end;     // B8
-    bool running;     // C0
+    uint64_t FadeOutTimer_StartTime;   // B0
+    uint64_t FadeOutTimer_EndTime;     // B8
+    bool FadeOutTimer_IsActive;     // C0
     char unkC1[0x30];
-    bool done;        // F1
+    bool bWidgetDisplayEnabled;        // F1
 };
 
 // src: reasoned name. Starts the timer for the duration from now.
-void HUDComponentBase_EnableWidgetDisplayMS(StampTimer* timer, uint32_t duration)
+void HUDComponentBase_EnableWidgetDisplayMS(HUDComponentBase* timer, uint32_t duration)
 {
-    timer->done = false;
-    timer->start = appTimer_uiLastTime;
-    timer->end = appTimer_uiLastTime + duration;
-    timer->running = true;
+    timer->bWidgetDisplayEnabled = false;
+    timer->FadeOutTimer_StartTime = appTimer_uiLastTime;
+    timer->FadeOutTimer_EndTime = appTimer_uiLastTime + duration;
+    timer->FadeOutTimer_IsActive = true;
 }
 }   // namespace ns_HUDComponentBase_EnableWidgetDisplayMS
 
@@ -222,21 +222,21 @@ extern uint64_t appTimer_uiLastTime;  // the current time stamp
 
 // src: reasoned name. An entry with a deadline at +0xb8, a deadline-enabled flag at +0xc0 and a forced flag at
 // +0xf1.
-class TimedEntry {
+class HUDComponentBase {
 public:
     bool HUDComponentBase_IsWidgetDisplayEnabled() const;
 
     char unk00[0xb8];
-    uint64_t deadline;  // b8
-    bool timed;         // c0
+    uint64_t FadeOutTimer_EndTime;  // b8
+    bool FadeOutTimer_IsActive;         // c0
     char unkc1[0xf1 - 0xc1];
-    bool forced;  // f1
+    bool bWidgetDisplayEnabled;  // f1
 };
 
 // Whether the entry is still active: forced, or timed with its deadline not yet reached.
-bool TimedEntry::HUDComponentBase_IsWidgetDisplayEnabled() const
+bool HUDComponentBase::HUDComponentBase_IsWidgetDisplayEnabled() const
 {
-    return forced || (timed && appTimer_uiLastTime < deadline);
+    return bWidgetDisplayEnabled || (FadeOutTimer_IsActive && appTimer_uiLastTime < FadeOutTimer_EndTime);
 }
 }   // namespace ns_HUDComponentBase_IsWidgetDisplayEnabled
 

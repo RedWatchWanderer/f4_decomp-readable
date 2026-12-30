@@ -157,7 +157,7 @@ public:
 };
 
 // The descriptor a multisound component plays.
-class SoundDescriptor
+class BSISoundOutputModel
 {
 public:
     virtual void Unk00();
@@ -176,7 +176,7 @@ class BSMultisoundComponent
 {
 public:
     char pad00[0x20];
-    SoundDescriptor* pDescriptor;     // 0x20
+    BSISoundOutputModel* pDescriptor;     // 0x20
     char pad28[0x68 - 0x28];
 };
 
@@ -501,14 +501,14 @@ void* BSTArray_BSMultisoundComponent_BSTArrayHeapAllocator_ctor(void* apArg1, in
 // @f4 0x141af0b30
 namespace ns_BSMultisoundComponent_ctor {
 // union byte-array spelling; return value materialised before the tail byte.
-struct S12 { unsigned char pad[0x58]; int f58; union { unsigned short f5c; unsigned char b5c[2]; }; unsigned short f5e; union { unsigned char f60; unsigned char b60[1]; }; };
-void BSISoundDescriptor_Resolution_ctor(S12* object);
-S12* BSMultisoundComponent_ctor(S12* object) {
+struct BSMultisoundComponent { unsigned char pad[0x58]; int f58; union { unsigned short f5c; unsigned char b5c[2]; }; unsigned short f5e; union { unsigned char f60; unsigned char b60[1]; }; };
+void BSISoundDescriptor_Resolution_ctor(BSMultisoundComponent* object);
+BSMultisoundComponent* BSMultisoundComponent_ctor(BSMultisoundComponent* object) {
     BSISoundDescriptor_Resolution_ctor(object);
     object->f58 = -1;
     object->b5c[0] = 0;
     object->b5c[1] = 0;
-    S12* result = object;
+    BSMultisoundComponent* result = object;
     result->b60[0] = 0;
     return result;
 }
@@ -590,11 +590,11 @@ void BSTArray_AttenIndexPair_BSScrapArrayAllocator_Clear(Container *container, b
 
 // @f4 0x141af0cb0
 namespace ns_BSTArray_ConstructDefaultItems_BSMultisoundComponent {
-struct SoundComponentData;
-extern void BSISoundDescriptor_Resolution_ctor(SoundComponentData*) throw();
-struct SoundComponentData {
+struct Resolution;
+extern void BSISoundDescriptor_Resolution_ctor(Resolution*) throw();
+struct Resolution {
     unsigned char data[0x58];
-    SoundComponentData() { BSISoundDescriptor_Resolution_ctor(this); }
+    Resolution() { BSISoundDescriptor_Resolution_ctor(this); }
 };
 
 struct SoundPlaybackSettings {
@@ -614,7 +614,7 @@ struct SoundPlaybackSettings {
 };
 
 struct BSMultisoundComponent {
-    SoundComponentData sound;
+    Resolution sound;
     SoundPlaybackSettings playback;
 };
 

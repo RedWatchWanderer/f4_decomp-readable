@@ -14,9 +14,9 @@ extern char BaseFormComponent_vftable;
 extern char BGSPropertySheet_vftable;
 extern void BGSTypedFormValuePair_Clear(void*);
 
-struct S { void* vptr; char pad[8]; };
+struct BGSPropertySheet { void* vptr; char pad[8]; };
 
-void BGSPropertySheet_dtor(S* self)
+void BGSPropertySheet_dtor(BGSPropertySheet* self)
 {
     void* v = &BGSPropertySheet_vftable;
     self->vptr = v;
@@ -38,9 +38,9 @@ float BGSPropertySheet_GetPropertyValue(char* self) {
 
 // @f4 0x140054d90
 namespace ns_BGSPropertySheet_SetPropertyValue {
-struct Object;
+struct BGSPropertySheet;
 
-struct Object
+struct BGSPropertySheet
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -48,7 +48,7 @@ struct Object
 
 void BGSTypedFormValuePair_SetFormValueFloat(void*);
 
-void BGSPropertySheet_SetPropertyValue(Object* apArg1)
+void BGSPropertySheet_SetPropertyValue(BGSPropertySheet* apArg1)
 {
     BGSTypedFormValuePair_SetFormValueFloat(&apArg1->m8);
 }
@@ -62,9 +62,9 @@ void BGSPropertySheet_InitializeDataComponent()
 
 // @f4 0x140054db0
 namespace ns_BGSPropertySheet_ClearDataComponent {
-struct Object;
+struct BGSPropertySheet;
 
-struct Object
+struct BGSPropertySheet
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -72,7 +72,7 @@ struct Object
 
 void BGSTypedFormValuePair_Clear(void*);
 
-void BGSPropertySheet_ClearDataComponent(Object* apArg1)
+void BGSPropertySheet_ClearDataComponent(BGSPropertySheet* apArg1)
 {
     BGSTypedFormValuePair_Clear(&apArg1->m8);
 }
@@ -111,9 +111,9 @@ void BGSPropertySheet_Load(void* self, Arg* arg)
 
 // @f4 0x140054e70
 namespace ns_BGSPropertySheet_InitComponent {
-struct Object;
+struct BGSPropertySheet;
 
-struct Object
+struct BGSPropertySheet
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -121,7 +121,7 @@ struct Object
 
 void BGSTypedFormValuePair_InitItem(void*);
 
-void BGSPropertySheet_InitComponent(Object* apArg1)
+void BGSPropertySheet_InitComponent(BGSPropertySheet* apArg1)
 {
     BGSTypedFormValuePair_InitItem(&apArg1->m8);
 }

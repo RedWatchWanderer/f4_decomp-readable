@@ -5275,7 +5275,7 @@ public:
     NiPoint3 kGoalLocation;
 };
 
-struct CombatPathingFlags
+struct BSPathingSolution
 {
     uint8_t unk00;
     uint8_t unk01;
@@ -5449,15 +5449,15 @@ struct CombatPathingFlags
     uint8_t unkA9;
     uint8_t unkAA;
     uint8_t unkAB;
-    uint8_t unkAC;
-    bool bSearchStarted;
+    uint8_t bIncompletePath;
+    bool bRequestGoalUnused;
 };
 
-struct CombatPathingContext
+struct CombatPathBuilder
 {
     uint64_t unk00;
-    uint64_t unk08;
-    CombatPathingFlags* pFlags;
+    uint64_t spRequest;
+    BSPathingSolution* spSolution;
 };
 
 class CombatNavmeshSearch
@@ -5510,7 +5510,7 @@ public:
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
-    CombatPathingContext* pContext;
+    CombatPathBuilder* pContext;
     BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
     uint64_t NodeArray_pBuffer;
     uint64_t unk180;
@@ -5583,7 +5583,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyW
     if (!spRequest->CanSearch(this))
         eSearchState = 2;
     CombatPathingGoalPolicyWithdraw::Setup(this);
-    pContext->pFlags->bSearchStarted = true;
+    pContext->spSolution->bRequestGoalUnused = true;
     CombatPathingSearchPolicyWithdraw::Setup(this);
 }
 }   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw
@@ -5849,26 +5849,26 @@ void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bo
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);                      // src: symbol map (MemoryManager::Deallocate)
 
 // Reference-counted object (count at 0x08), released through its first virtual function.
-class Shared {
+class CombatPathingRequest {
 public:
     virtual void Unk00(uint32_t flags);     // called with 1 when the last reference goes
 
     // Drops one reference; the last one releases the object.
     void DecRef()
     {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&unk08)) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0)
             Unk00(1);
     }
 
-    uint32_t unk08;                 // 0x08  reference count
+    uint32_t uiRefCount;                 // 0x08  reference count
 };
 
 // Owning reference to a Shared.
 struct SharedRef {
-    SharedRef(Shared* target) : object(target)
+    SharedRef(CombatPathingRequest* target) : object(target)
     {
         if (object)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->unk08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
     }
     ~SharedRef()
     {
@@ -5876,7 +5876,7 @@ struct SharedRef {
             object->DecRef();
     }
 
-    Shared* object;
+    CombatPathingRequest* object;
 };
 
 // The 0xB0-byte request object, reference counted at 0x00.
@@ -5910,7 +5910,7 @@ struct RequestRef {
 
 // The object whose first field the request is made for.
 struct Source {
-    Shared* target;       // 0x00
+    CombatPathingRequest* target;       // 0x00
 };
 
 struct Queue;
@@ -6044,23 +6044,23 @@ struct SharedPointer {
     }
 };
 
-struct CountedBase {
+struct BSPathingRequest {
     virtual void* DeleteThis(uint32_t flags);
     virtual int GetType();
-    int field_08;
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&field_08)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             DeleteThis(1);
         }
     }
 };
 
 struct CountedPointer {
-    CountedBase* object;
+    BSPathingRequest* object;
     CountedPointer(const CountedPointer& other) {
         object = other.object;
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->field_08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     ~CountedPointer() {
@@ -6131,23 +6131,23 @@ struct SharedPointer {
     }
 };
 
-struct CountedBase {
+struct BSPathingRequest {
     virtual void* DeleteThis(uint32_t flags);
     virtual int GetType();
-    int field_08;
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&field_08)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             DeleteThis(1);
         }
     }
 };
 
 struct CountedPointer {
-    CountedBase* object;
+    BSPathingRequest* object;
     CountedPointer(const CountedPointer& other) {
         object = other.object;
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->field_08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     ~CountedPointer() {
@@ -6475,36 +6475,36 @@ struct CommandNode {
     bool active;
 };
 
-struct CommandBuffer {
+struct CombatBehaviorThread {
     void CombatBehaviorStack_CheckBuffer(uint32_t size);
 
-    uint8_t* data;
-    uint32_t unk08;
-    uint32_t used;
+    uint8_t* Stack_pBuffer;
+    uint32_t Stack_uiBufferSize;
+    uint32_t Stack_uiSize;
     uint8_t unk10[0x110];
-    uint32_t current;
+    uint32_t uiStackPosition;
 };
 
 void CombatBehaviorChargePast_Enter(uint8_t* command);
 
 struct CommandWriter {
-    void CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool_Enter(CommandBuffer* buffer);
+    void CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool_Enter(CombatBehaviorThread* buffer);
 
     uint8_t unk00[0x28];
     uint8_t flags;
 };
 
 // Appends a command node and processes the current command.
-void CommandWriter::CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool_Enter(CommandBuffer* buffer) {
-    uint32_t newUsed = buffer->used + 0x40;
+void CommandWriter::CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool_Enter(CombatBehaviorThread* buffer) {
+    uint32_t newUsed = buffer->Stack_uiSize + 0x40;
     buffer->CombatBehaviorStack_CheckBuffer(newUsed);
-    uint32_t offset = buffer->used;
-    buffer->used = newUsed;
-    void* memory = buffer->data + offset;
+    uint32_t offset = buffer->Stack_uiSize;
+    buffer->Stack_uiSize = newUsed;
+    void* memory = buffer->Stack_pBuffer + offset;
     if (memory) {
         new (memory) CommandNode(flags);
     }
-    CombatBehaviorChargePast_Enter(buffer->data + buffer->current);
+    CombatBehaviorChargePast_Enter(buffer->Stack_pBuffer + buffer->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool_Enter
 
@@ -6512,30 +6512,30 @@ void CommandWriter::CombatBehaviorTreeNodeObject1_CombatBehaviorChargePast_bool_
 namespace ns_CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorWithdraw {
 // src: PC_PDB_2019 0x14086f2c0 (declaration types; members are read and written at byte offsets)
 
-struct Stack14086f2c0
+struct CombatBehaviorStack
 {
-    uint8_t* buffer;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
     void CheckBuffer(uint32_t n);
     void* Allocate(uint32_t n)
     {
-        uint32_t newSize = size + n;
+        uint32_t newSize = uiSize + n;
         CheckBuffer(newSize);
-        uint32_t off = size;
-        size = newSize;
-        return buffer + off;
+        uint32_t off = uiSize;
+        uiSize = newSize;
+        return pBuffer + off;
     }
 };
 
-void CombatBehaviorStack_CheckBuffer(Stack14086f2c0*, uint32_t);
-inline void Stack14086f2c0::CheckBuffer(uint32_t n) { CombatBehaviorStack_CheckBuffer(this, n); }
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack*, uint32_t);
+inline void CombatBehaviorStack::CheckBuffer(uint32_t n) { CombatBehaviorStack_CheckBuffer(this, n); }
 
-struct Thread14086f2c0
+struct CombatBehaviorThread
 {
-    Stack14086f2c0 stack;
+    CombatBehaviorStack Stack;
     uint8_t pad10[0x120 - 0x10];
-    uint32_t current;
+    uint32_t uiStackPosition;
 };
 
 struct Withdraw14086f2c0;
@@ -6577,10 +6577,10 @@ struct Node14086f2c0
 };
 
 
-void CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorWithdraw(Node14086f2c0* self, Thread14086f2c0* thread)
+void CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorWithdraw(Node14086f2c0* self, CombatBehaviorThread* thread)
 {
-    new (thread->stack.Allocate(sizeof(Withdraw14086f2c0))) Withdraw14086f2c0(self->arg1, self->arg2, self->arg3);
-    CombatBehaviorWithdraw_Enter((Withdraw14086f2c0*)(thread->stack.buffer + thread->current));
+    new (thread->Stack.Allocate(sizeof(Withdraw14086f2c0))) Withdraw14086f2c0(self->arg1, self->arg2, self->arg3);
+    CombatBehaviorWithdraw_Enter((Withdraw14086f2c0*)(thread->Stack.pBuffer + thread->uiStackPosition));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorWithdraw
 
@@ -7990,35 +7990,35 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWithdraw>::LoadGame(CombatBe
 
 // @f4 0x140877970
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyCharge {
-struct RefCounted;
+struct CombatPathingRequest;
 
 struct RefCountedVtable
 {
-    void* (*destroy)(RefCounted* object, uint32_t flags);
+    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
 };
 
-struct RefCounted
+struct CombatPathingRequest
 {
     const RefCountedVtable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
 };
 
 struct RefPtr
 {
-    RefCounted* object;
+    CombatPathingRequest* object;
 
     RefPtr() : object(0) {}
     RefPtr(const RefPtr& other) : object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     RefPtr& operator=(const RefPtr& other)
     {
         RefPtr copy(other);
-        RefCounted* previous = object;
+        CombatPathingRequest* previous = object;
         if (previous != copy.object) {
             object = copy.object;
             copy.object = previous;
@@ -8027,9 +8027,9 @@ struct RefPtr
     }
     ~RefPtr() { Release(object); }
 
-    static void Release(RefCounted* target)
+    static void Release(CombatPathingRequest* target)
     {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->refCount)) == 0) {
+        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
             target->vtable->destroy(target, 1);
         }
     }
@@ -8071,35 +8071,35 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyCharge(RefPtr* destinatio
 
 // @f4 0x140877a10
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyWithdraw {
-struct RefCounted;
+struct CombatPathingRequest;
 
 struct RefCountedVtable
 {
-    void* (*destroy)(RefCounted* object, uint32_t flags);
+    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
 };
 
-struct RefCounted
+struct CombatPathingRequest
 {
     const RefCountedVtable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
 };
 
 struct RefPtr
 {
-    RefCounted* object;
+    CombatPathingRequest* object;
 
     RefPtr() : object(0) {}
     RefPtr(const RefPtr& other) : object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     RefPtr& operator=(const RefPtr& other)
     {
         RefPtr copy(other);
-        RefCounted* previous = object;
+        CombatPathingRequest* previous = object;
         if (previous != copy.object) {
             object = copy.object;
             copy.object = previous;
@@ -8108,9 +8108,9 @@ struct RefPtr
     }
     ~RefPtr() { Release(object); }
 
-    static void Release(RefCounted* target)
+    static void Release(CombatPathingRequest* target)
     {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->refCount)) == 0) {
+        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
             target->vtable->destroy(target, 1);
         }
     }
@@ -8556,7 +8556,7 @@ void CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSear
 
 // @f4 0x14087b7f0
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct StreamBuf {
+struct PathingStreamSaveGame {
     void** vtbl;
     uint8_t pad[8];
     void CallVfn(void* out) {
@@ -8572,8 +8572,8 @@ extern "C" {
     void CombatSharedPathT_CombatCoveredPath_SaveGame(void* self, void* s);
     void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(void* sub, void* s);
     void CombatPathDestinationActor_SaveGame(void* sub, void* s);
-    void PathingStreamSaveGame_ctor(StreamBuf* buf, void* s);
-    void PathingStreamSaveGame_dtor(StreamBuf* buf);
+    void PathingStreamSaveGame_ctor(PathingStreamSaveGame* buf, void* s);
+    void PathingStreamSaveGame_dtor(PathingStreamSaveGame* buf);
     void CombatPathManager_GetPath(void* glob, void* self, RefObj** out);
     void BSPathingSolution_dtor(RefObj* obj);
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* st);
@@ -8613,7 +8613,7 @@ void Owner::LoadVersionedStream(void* s) {
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(sub1, s);
     CombatPathDestinationActor_SaveGame(sub2, s);
     if (version == 8) {
-        StreamBuf buf;
+        PathingStreamSaveGame buf;
         PathingStreamSaveGame_ctor(&buf, s);
         {
             Ptr ptr;
@@ -8627,7 +8627,7 @@ void Owner::LoadVersionedStream(void* s) {
 
 // @f4 0x14087b8d0
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct StreamBuf {
+struct PathingStreamSaveGame {
     void** vtbl;
     uint8_t pad[8];
     void CallVfn(void* out) {
@@ -8643,8 +8643,8 @@ extern "C" {
     void CombatSharedPathT_CombatCoveredPath_SaveGame(void* self, void* s);
     void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(void* sub, void* s);
     void CombatPathDestinationLocation_SaveGame(void* sub, void* s);
-    void PathingStreamSaveGame_ctor(StreamBuf* buf, void* s);
-    void PathingStreamSaveGame_dtor(StreamBuf* buf);
+    void PathingStreamSaveGame_ctor(PathingStreamSaveGame* buf, void* s);
+    void PathingStreamSaveGame_dtor(PathingStreamSaveGame* buf);
     void CombatPathManager_GetPath(void* glob, void* self, RefObj** out);
     void BSPathingSolution_dtor(RefObj* obj);
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* st);
@@ -8684,7 +8684,7 @@ void Owner::LoadVersionedStream(void* s) {
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(sub1, s);
     CombatPathDestinationLocation_SaveGame(sub2, s);
     if (version == 8) {
-        StreamBuf buf;
+        PathingStreamSaveGame buf;
         PathingStreamSaveGame_ctor(&buf, s);
         {
             Ptr ptr;
@@ -8698,7 +8698,7 @@ void Owner::LoadVersionedStream(void* s) {
 
 // @f4 0x14087b9b0
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct StreamBuf {
+struct PathingStreamSaveGame {
     void** vtbl;
     uint8_t pad[8];
     void CallVfn(void* out) {
@@ -8714,8 +8714,8 @@ extern "C" {
     void CombatSharedPathT_CombatPath_SaveGame(void* self, void* s);
     void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(void* sub, void* s);
     void CombatPathDestinationActor_SaveGame(void* sub, void* s);
-    void PathingStreamSaveGame_ctor(StreamBuf* buf, void* s);
-    void PathingStreamSaveGame_dtor(StreamBuf* buf);
+    void PathingStreamSaveGame_ctor(PathingStreamSaveGame* buf, void* s);
+    void PathingStreamSaveGame_dtor(PathingStreamSaveGame* buf);
     void CombatPathManager_GetPath(void* glob, void* self, RefObj** out);
     void BSPathingSolution_dtor(RefObj* obj);
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* st);
@@ -8755,7 +8755,7 @@ void Owner::LoadVersionedStream(void* s) {
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(sub1, s);
     CombatPathDestinationActor_SaveGame(sub2, s);
     if (version == 8) {
-        StreamBuf buf;
+        PathingStreamSaveGame buf;
         PathingStreamSaveGame_ctor(&buf, s);
         {
             Ptr ptr;
@@ -8769,7 +8769,7 @@ void Owner::LoadVersionedStream(void* s) {
 
 // @f4 0x14087ba90
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct StreamBuf {
+struct PathingStreamSaveGame {
     void** vtbl;
     uint8_t pad[8];
     void CallVfn(void* out) {
@@ -8785,8 +8785,8 @@ extern "C" {
     void CombatSharedPathT_CombatPath_SaveGame(void* self, void* s);
     void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(void* sub, void* s);
     void CombatPathDestinationLocation_SaveGame(void* sub, void* s);
-    void PathingStreamSaveGame_ctor(StreamBuf* buf, void* s);
-    void PathingStreamSaveGame_dtor(StreamBuf* buf);
+    void PathingStreamSaveGame_ctor(PathingStreamSaveGame* buf, void* s);
+    void PathingStreamSaveGame_dtor(PathingStreamSaveGame* buf);
     void CombatPathManager_GetPath(void* glob, void* self, RefObj** out);
     void BSPathingSolution_dtor(RefObj* obj);
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* st);
@@ -8826,7 +8826,7 @@ void Owner::LoadVersionedStream(void* s) {
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(sub1, s);
     CombatPathDestinationLocation_SaveGame(sub2, s);
     if (version == 8) {
-        StreamBuf buf;
+        PathingStreamSaveGame buf;
         PathingStreamSaveGame_ctor(&buf, s);
         {
             Ptr ptr;
@@ -8840,7 +8840,7 @@ void Owner::LoadVersionedStream(void* s) {
 
 // @f4 0x14087bb70
 namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct StreamBuf {
+struct PathingStreamSaveGame {
     void** vtbl;
     uint8_t pad[8];
     void CallVfn(void* out) {
@@ -8856,8 +8856,8 @@ extern "C" {
     void CombatCoveredPath_SaveGame(void* self, void* s);
     void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(void* sub, void* s);
     void CombatPathDestinationActor_SaveGame(void* sub, void* s);
-    void PathingStreamSaveGame_ctor(StreamBuf* buf, void* s);
-    void PathingStreamSaveGame_dtor(StreamBuf* buf);
+    void PathingStreamSaveGame_ctor(PathingStreamSaveGame* buf, void* s);
+    void PathingStreamSaveGame_dtor(PathingStreamSaveGame* buf);
     void CombatPathManager_GetPath(void* glob, void* self, RefObj** out);
     void BSPathingSolution_dtor(RefObj* obj);
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* st);
@@ -8897,7 +8897,7 @@ void Owner::LoadVersionedStream(void* s) {
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(sub1, s);
     CombatPathDestinationActor_SaveGame(sub2, s);
     if (version == 8) {
-        StreamBuf buf;
+        PathingStreamSaveGame buf;
         PathingStreamSaveGame_ctor(&buf, s);
         {
             Ptr ptr;
@@ -8911,7 +8911,7 @@ void Owner::LoadVersionedStream(void* s) {
 
 // @f4 0x14087bc40
 namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct StreamBuf {
+struct PathingStreamSaveGame {
     void** vtbl;
     uint8_t pad[8];
     void CallVfn(void* out) {
@@ -8927,8 +8927,8 @@ extern "C" {
     void CombatCoveredPath_SaveGame(void* self, void* s);
     void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(void* sub, void* s);
     void CombatPathDestinationLocation_SaveGame(void* sub, void* s);
-    void PathingStreamSaveGame_ctor(StreamBuf* buf, void* s);
-    void PathingStreamSaveGame_dtor(StreamBuf* buf);
+    void PathingStreamSaveGame_ctor(PathingStreamSaveGame* buf, void* s);
+    void PathingStreamSaveGame_dtor(PathingStreamSaveGame* buf);
     void CombatPathManager_GetPath(void* glob, void* self, RefObj** out);
     void BSPathingSolution_dtor(RefObj* obj);
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* st);
@@ -8968,7 +8968,7 @@ void Owner::LoadVersionedStream(void* s) {
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(sub1, s);
     CombatPathDestinationLocation_SaveGame(sub2, s);
     if (version == 8) {
-        StreamBuf buf;
+        PathingStreamSaveGame buf;
         PathingStreamSaveGame_ctor(&buf, s);
         {
             Ptr ptr;
@@ -8982,7 +8982,7 @@ void Owner::LoadVersionedStream(void* s) {
 
 // @f4 0x14087bd10
 namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct StreamBuf {
+struct PathingStreamSaveGame {
     void** vtbl;
     uint8_t pad[8];
     void CallVfn(void* out) {
@@ -8998,8 +8998,8 @@ extern "C" {
     void CombatPath_SaveGame(void* self, void* s);
     void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(void* sub, void* s);
     void CombatPathDestinationActor_SaveGame(void* sub, void* s);
-    void PathingStreamSaveGame_ctor(StreamBuf* buf, void* s);
-    void PathingStreamSaveGame_dtor(StreamBuf* buf);
+    void PathingStreamSaveGame_ctor(PathingStreamSaveGame* buf, void* s);
+    void PathingStreamSaveGame_dtor(PathingStreamSaveGame* buf);
     void CombatPathManager_GetPath(void* glob, void* self, RefObj** out);
     void BSPathingSolution_dtor(RefObj* obj);
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* st);
@@ -9039,7 +9039,7 @@ void Owner::LoadVersionedStream(void* s) {
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyCharge(sub1, s);
     CombatPathDestinationActor_SaveGame(sub2, s);
     if (version == 8) {
-        StreamBuf buf;
+        PathingStreamSaveGame buf;
         PathingStreamSaveGame_ctor(&buf, s);
         {
             Ptr ptr;
@@ -9053,7 +9053,7 @@ void Owner::LoadVersionedStream(void* s) {
 
 // @f4 0x14087bde0
 namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-struct StreamBuf {
+struct PathingStreamSaveGame {
     void** vtbl;
     uint8_t pad[8];
     void CallVfn(void* out) {
@@ -9069,8 +9069,8 @@ extern "C" {
     void CombatPath_SaveGame(void* self, void* s);
     void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(void* sub, void* s);
     void CombatPathDestinationLocation_SaveGame(void* sub, void* s);
-    void PathingStreamSaveGame_ctor(StreamBuf* buf, void* s);
-    void PathingStreamSaveGame_dtor(StreamBuf* buf);
+    void PathingStreamSaveGame_ctor(PathingStreamSaveGame* buf, void* s);
+    void PathingStreamSaveGame_dtor(PathingStreamSaveGame* buf);
     void CombatPathManager_GetPath(void* glob, void* self, RefObj** out);
     void BSPathingSolution_dtor(RefObj* obj);
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* st);
@@ -9110,7 +9110,7 @@ void Owner::LoadVersionedStream(void* s) {
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(sub1, s);
     CombatPathDestinationLocation_SaveGame(sub2, s);
     if (version == 8) {
-        StreamBuf buf;
+        PathingStreamSaveGame buf;
         PathingStreamSaveGame_ctor(&buf, s);
         {
             Ptr ptr;

@@ -4365,51 +4365,51 @@ void Destroy(BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedS
 
 // @f4 0x140f8bdb0
 namespace ns_TESObjectWEAP_GetEquipSound {
-struct TargetStruct
+struct TESObjectWEAP
 {
     uint8_t unk00[0x1d0];
-    void* unk1d0;
+    void* WeaponData_pEquipSound;
 };
 
-struct ParamStruct
+struct InstanceData
 {
     uint8_t unk00[0x38];
-    void* unk38;
+    void* pEquipSound;
 };
 
-extern "C" void* TESObjectWEAP_GetEquipSound(TargetStruct* self, ParamStruct* param)
+extern "C" void* TESObjectWEAP_GetEquipSound(TESObjectWEAP* self, InstanceData* param)
 {
     if (param != nullptr)
     {
-        return param->unk38;
+        return param->pEquipSound;
     }
 
-    return self->unk1d0;
+    return self->WeaponData_pEquipSound;
 }
 }   // namespace ns_TESObjectWEAP_GetEquipSound
 
 // @f4 0x140f8bdd0
 namespace ns_TESObjectWEAP_GetFastEquipSound {
-struct TargetStruct
+struct TESObjectWEAP
 {
     uint8_t unk00[0x1e0];
-    void* unk1e0;
+    void* WeaponData_pFastEquipSound;
 };
 
-struct ParamStruct
+struct InstanceData
 {
     uint8_t unk00[0x48];
-    void* unk48;
+    void* pFastEquipSound;
 };
 
-extern "C" void* TESObjectWEAP_GetFastEquipSound(TargetStruct* self, ParamStruct* param)
+extern "C" void* TESObjectWEAP_GetFastEquipSound(TESObjectWEAP* self, InstanceData* param)
 {
     if (param != nullptr)
     {
-        return param->unk48;
+        return param->pFastEquipSound;
     }
 
-    return self->unk1e0;
+    return self->WeaponData_pFastEquipSound;
 }
 }   // namespace ns_TESObjectWEAP_GetFastEquipSound
 

@@ -106,11 +106,11 @@ void BSSimpleList_ScriptVariable_dtor(void* member);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
-struct BufferedContainer {
+struct ScriptCompileData {
     char field_00[0x10];
-    void* buffer;
+    void* cScriptName_pString;
     char field_18[0x18];
-    void* storage;
+    void* pOutput;
     char field_38[0x18];
     char member_50[0x10];
     char member_60[0x18];
@@ -125,18 +125,18 @@ inline void FreeMemory(void* memory)
 }
 
 // Releases the object's storage, tears down its members and frees its buffer.
-void ScriptCompileData_dtor(BufferedContainer* object)
+void ScriptCompileData_dtor(ScriptCompileData* object)
 {
     ScriptCompileData_ClearAllScriptLines(object);
     ScriptCompileData_ClearAllReferenceObjects(object);
     ScriptCompileData_ClearAllVariables(object);
-    FreeMemory(object->storage);
+    FreeMemory(object->pOutput);
     BSSimpleList_SCRIPT_LINE_dtor(object->member_78);
     BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(object->member_60);
     BSSimpleList_ScriptVariable_dtor(object->member_50);
-    if (object->buffer) {
-        FreeMemory(object->buffer);
-        object->buffer = 0;
+    if (object->cScriptName_pString) {
+        FreeMemory(object->cScriptName_pString);
+        object->cScriptName_pString = 0;
     }
 }
 }   // namespace ns_ScriptCompileData_dtor
@@ -427,50 +427,50 @@ static inline void HeapFree(void* memory) {
     MemoryManager_Instance_cbuffer.Deallocate(memory, false);
 }
 
-struct Current {
+struct ScriptVariable {
     uint64_t unk00;
     uint64_t unk08;
-    void* buffer;
+    void* cName_pString;
 };
 
 struct Node {
-    Current* current;
+    ScriptVariable* current;
     Node* link;
 };
 
 struct NodeList {
-    Current* current;
+    ScriptVariable* current;
     Node* top;
 };
 
-struct Owner {
-    uint64_t unk00;
+struct ScriptCompileData {
+    uint64_t input;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t cScriptName_pString;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pOutput;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    NodeList list;
+    NodeList listVariables;
 };
 
 bool BSSimpleList_ScriptVariable_IsEmpty(NodeList* list);
 void BSSimpleList_ScriptVariable_RemoveAll(Node* node, int a, int b);
 
-void ScriptCompileData_ClearAllVariables(Owner* owner)
+void ScriptCompileData_ClearAllVariables(ScriptCompileData* owner)
 {
-    NodeList* list = &owner->list;
+    NodeList* list = &owner->listVariables;
     {
         while (list && !BSSimpleList_ScriptVariable_IsEmpty(list)) {
-            Current* cur = list->current;
+            ScriptVariable* cur = list->current;
             if (cur) {
-                void* buf = cur->buffer;
+                void* buf = cur->cName_pString;
                 if (buf) {
                     HeapFree(buf);
-                    cur->buffer = 0;
+                    cur->cName_pString = 0;
                 }
                 HeapFree(cur);
             }
@@ -553,15 +553,15 @@ done:
 
 // @f4 0x1404e7d80
 namespace ns_ScriptCompiler_CompileFullScript {
-struct Source {
+struct Script {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    void* unk38;
+    void* m_text;
 };
 
 struct Context {
@@ -575,21 +575,21 @@ struct Context {
     uint32_t unk20;
     bool flag;
     uint8_t unk25[0x4b];
-    Source* source;
+    Script* source;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
 };
 
 void ScriptCompileData_ctor(Context* context);
-bool ScriptCompiler_Compile(void* owner, Source* source, Context* context);
+bool ScriptCompiler_Compile(void* owner, Script* source, Context* context);
 void ScriptCompileData_dtor(Context* context);
 
-bool ScriptCompiler_CompileFullScript(void* owner, Source* source, uint32_t argument)
+bool ScriptCompiler_CompileFullScript(void* owner, Script* source, uint32_t argument)
 {
     Context context;
     ScriptCompileData_ctor(&context);
-    context.object = source->unk38;
+    context.object = source->m_text;
     context.argument = argument;
     context.source = source;
     context.flag = false;
@@ -753,19 +753,19 @@ struct ScriptCompileData
     Script* script;
 };
 
-struct ScriptLineBuffer
+struct SCRIPT_LINE
 {
-    uint32_t lineNumber;
+    uint32_t uiLineNumber;
     char line[0x200];
-    uint32_t lineLength;
-    uint32_t lineOffset;
+    uint32_t uiSize;
+    uint32_t uiOffset;
     char output[0x200];
-    uint32_t outputLength;
+    uint32_t uiOutputSize;
 };
 
-struct ScriptParameter
+struct SCRIPT_PARAMETER
 {
-    const char* name;
+    const char* pParamName;
     int type;
     bool optional;
 };
@@ -869,9 +869,9 @@ inline void InitMovementIdleHelper(FindMovementIdleEnumHelper* helper, const cha
     helper->stateName = stateName;
 }
 
-inline void WriteIdleState(ScriptLineBuffer* line, const MovementSelectIdleState& state)
+inline void WriteIdleState(SCRIPT_LINE* line, const MovementSelectIdleState& state)
 {
-    uint32_t* dest = reinterpret_cast<uint32_t*>(&line->output[line->outputLength]);
+    uint32_t* dest = reinterpret_cast<uint32_t*>(&line->output[line->uiOutputSize]);
     dest[0] = state.field_0;
     dest[1] = state.field_4;
 }
@@ -896,24 +896,24 @@ inline void CopySafeText(char* dest, const char* text)
 // Compiles the parameters of a script command line: reads each word, checks it against the parameter type and
 // writes its compiled form to the line's output.
 // src: console diagnostics name ScriptCompiler::StandardCompile.
-bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptParameter* parameters, ScriptLineBuffer* line,
+bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_PARAMETER* parameters, SCRIPT_LINE* line,
                    ScriptCompileData* compileData)
 {
-    line->lineOffset = 0;
-    char* countDestination = &line->output[line->outputLength];
+    line->uiOffset = 0;
+    char* countDestination = &line->output[line->uiOutputSize];
     *reinterpret_cast<unsigned short*>(countDestination) = parameterCount;
-    line->outputLength += 2;
+    line->uiOutputSize += 2;
 
     for (short index = 0; index < parameterCount; ++index)
     {
         bool lookForVariable = scriptParameterDefs[parameters[index].type].lookForVariable;
         SCRIPT_WORD word;
-        int length = ScriptCompiler_GetNextWord(compileData, &word, line->line, &line->lineOffset, lookForVariable, false);
+        int length = ScriptCompiler_GetNextWord(compileData, &word, line->line, &line->uiOffset, lookForVariable, false);
         if (!length)
         {
             if (!parameters[index].optional)
             {
-                ScriptCompiler_ScriptError(compileData, "Missing parameter %s.\r\nCompiled script not saved!", parameters[index].name);
+                ScriptCompiler_ScriptError(compileData, "Missing parameter %s.\r\nCompiled script not saved!", parameters[index].pParamName);
                 return false;
             }
             *reinterpret_cast<unsigned short*>(countDestination) = index;
@@ -923,7 +923,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
         if (!lookForVariable && (word.refIndex || word.variableType))
         {
             ScriptCompiler_ScriptError(compileData, "Parameter %s may not be a variable.\r\nCompiled script not saved!",
-                          parameters[index].name);
+                          parameters[index].pParamName);
             return false;
         }
 
@@ -936,7 +936,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                 char safeText[0x200];
                 CopySafeText(safeText, word.text);
                 ScriptCompiler_ScriptError(compileData, "Item '%s' not found for parameter %s.\r\nCompiled script not saved!", safeText,
-                              parameters[index].name);
+                              parameters[index].pParamName);
                 return false;
             }
             isNullReference = true;
@@ -955,7 +955,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid inventory object '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -968,7 +968,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid inventory object '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -979,7 +979,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid object '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -997,7 +997,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                             CopySafeText(safeText, word.text);
                             ScriptCompiler_ScriptError(compileData,
                                           "Invalid object reference '%s' for parameter %s.\r\nCompiled script not saved!",
-                                          safeText, parameters[index].name);
+                                          safeText, parameters[index].pParamName);
                             return false;
                         }
 
@@ -1011,7 +1011,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                                 ScriptCompiler_ScriptError(
                                     compileData,
                                     "Invalid container reference '%s' for parameter %s.\r\nCompiled script not saved!",
-                                    safeText, parameters[index].name);
+                                    safeText, parameters[index].pParamName);
                                 return false;
                             }
                             break;
@@ -1023,7 +1023,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                                 CopySafeText(safeText, word.text);
                                 ScriptCompiler_ScriptError(compileData,
                                               "Invalid map marker '%s' for parameter %s.\r\nCompiled script not saved!",
-                                              safeText, parameters[index].name);
+                                              safeText, parameters[index].pParamName);
                                 return false;
                             }
                             break;
@@ -1035,7 +1035,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                                 CopySafeText(safeText, word.text);
                                 ScriptCompiler_ScriptError(compileData,
                                               "Invalid actor '%s' for parameter %s.\r\nCompiled script not saved!",
-                                              safeText, parameters[index].name);
+                                              safeText, parameters[index].pParamName);
                                 return false;
                             }
                             break;
@@ -1051,7 +1051,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid spell item '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1064,7 +1064,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid interior cell '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                 }
@@ -1078,7 +1078,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid encounter zone '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                 }
@@ -1091,7 +1091,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid keyword '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                 }
@@ -1105,7 +1105,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid location ref type '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                 }
@@ -1119,7 +1119,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid Idle form'%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                 }
@@ -1133,7 +1133,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid form list '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                 }
@@ -1147,7 +1147,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid menu icon '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                 }
@@ -1160,7 +1160,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid perk '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                 }
@@ -1173,7 +1173,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid note '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                 }
@@ -1187,7 +1187,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid worldspace or formlist '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1199,7 +1199,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid magic item '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1211,7 +1211,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid effect setting '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1222,7 +1222,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid sound '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1234,7 +1234,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid music type '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1245,7 +1245,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     if (!word.variableID && (!word.form || word.form->GetFormType() != 0x4e))
                     {
                         ScriptCompiler_ScriptError(compileData, "Invalid topic '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                 }
@@ -1257,7 +1257,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     if (!word.variableID && (!word.form || word.form->GetFormType() != 0x50))
                     {
                         ScriptCompiler_ScriptError(compileData, "Invalid info '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                 }
@@ -1269,7 +1269,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     if (!word.variableID && (!word.form || word.form->GetFormType() != 0x11))
                     {
                         ScriptCompiler_ScriptError(compileData, "Invalid race '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                 }
@@ -1281,7 +1281,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     if (!word.variableID && (!word.form || word.form->GetFormType() != 0x0d))
                     {
                         ScriptCompiler_ScriptError(compileData, "Invalid class '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                 }
@@ -1293,7 +1293,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid faction '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1304,7 +1304,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid global '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1318,7 +1318,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid furniture object/list '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1329,7 +1329,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid object '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1341,7 +1341,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid actor base '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1352,7 +1352,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid package '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1364,7 +1364,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid combat style '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1375,7 +1375,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid weather '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1387,7 +1387,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid Imagespace Modifier '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1399,7 +1399,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid Imagespace '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1410,7 +1410,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid NPC '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1422,7 +1422,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid owner '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1434,7 +1434,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid Effect Shader '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1445,7 +1445,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid message '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1457,7 +1457,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid location '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1471,7 +1471,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                             char safeText[0x200];
                             CopySafeText(safeText, word.text);
                             ScriptCompiler_ScriptError(compileData, "Invalid form '%s' for parameter %s.\r\nCompiled script not saved!",
-                                          safeText, parameters[index].name);
+                                          safeText, parameters[index].pParamName);
                             return false;
                         }
                         if (word.form->IsReference())
@@ -1481,7 +1481,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                             ScriptCompiler_ScriptError(
                                 compileData,
                                 "Form '%s' for parameter %s is a reference, which is not allowed\r\nCompiled script not saved!",
-                                safeText, parameters[index].name);
+                                safeText, parameters[index].pParamName);
                             return false;
                         }
                     }
@@ -1493,7 +1493,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         char safeText[0x200];
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData, "Invalid Region '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1505,7 +1505,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid Damage Type '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1517,7 +1517,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid EquipSlot '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1529,7 +1529,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid BGSScene '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1541,7 +1541,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid BGSAssociationType '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1554,7 +1554,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid VoiceType/FormList '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1566,7 +1566,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid BGSReferenceEffect '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1578,7 +1578,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid sound category type '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1590,7 +1590,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid BGSAction '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1602,7 +1602,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid ActorValue '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                      parameters[index].name);
+                                      parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1615,7 +1615,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                         CopySafeText(safeText, word.text);
                         ScriptCompiler_ScriptError(compileData,
                                       "Invalid Keyword/FormList '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      safeText, parameters[index].name);
+                                      safeText, parameters[index].pParamName);
                         return false;
                     }
                     break;
@@ -1629,20 +1629,20 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
             }
 
             char* output = line->output;
-            output[line->outputLength] = 'r';
-            line->outputLength++;
-            *reinterpret_cast<unsigned short*>(&output[line->outputLength]) = static_cast<unsigned short>(word.refIndex);
-            line->outputLength += 2;
+            output[line->uiOutputSize] = 'r';
+            line->uiOutputSize++;
+            *reinterpret_cast<unsigned short*>(&output[line->uiOutputSize]) = static_cast<unsigned short>(word.refIndex);
+            line->uiOutputSize += 2;
         }
         else
         {
             switch (parameters[index].type)
             {
             case 0:
-                *reinterpret_cast<unsigned short*>(&line->output[line->outputLength]) = static_cast<unsigned short>(length);
-                line->outputLength += 2;
-                memcpy(&line->output[line->outputLength], word.text, length);
-                line->outputLength += length;
+                *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = static_cast<unsigned short>(length);
+                line->uiOutputSize += 2;
+                memcpy(&line->output[line->uiOutputSize], word.text, length);
+                line->uiOutputSize += length;
                 break;
 
             case 1:
@@ -1654,28 +1654,28 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                 {
                     if (word.variableType == 'G')
                     {
-                        output[line->outputLength] = 'G';
-                        line->outputLength++;
+                        output[line->uiOutputSize] = 'G';
+                        line->uiOutputSize++;
                     }
                     else
                     {
-                        output[line->outputLength] = 'r';
-                        line->outputLength++;
+                        output[line->uiOutputSize] = 'r';
+                        line->uiOutputSize++;
                     }
-                    *reinterpret_cast<unsigned short*>(&output[line->outputLength]) =
+                    *reinterpret_cast<unsigned short*>(&output[line->uiOutputSize]) =
                         static_cast<unsigned short>(word.refIndex);
-                    line->outputLength += 2;
+                    line->uiOutputSize += 2;
                 }
 
                 if (word.variableType != 'G')
                 {
                     if (word.variableID > 0)
                     {
-                        output[line->outputLength] = word.variableType;
-                        line->outputLength++;
-                        *reinterpret_cast<unsigned short*>(&output[line->outputLength]) =
+                        output[line->uiOutputSize] = word.variableType;
+                        line->uiOutputSize++;
+                        *reinterpret_cast<unsigned short*>(&output[line->uiOutputSize]) =
                             static_cast<unsigned short>(word.variableID);
-                        line->outputLength += 2;
+                        line->uiOutputSize += 2;
                     }
                     else if (parameters[index].type == 1 || parameters[index].type == 23 || parameters[index].type == 85)
                     {
@@ -1685,13 +1685,13 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                             CopySafeText(safeText, word.text);
                             ScriptCompiler_ScriptError(compileData,
                                           "Unknown variable '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                          parameters[index].name);
+                                          parameters[index].pParamName);
                             return false;
                         }
-                        output[line->outputLength] = 'n';
-                        line->outputLength++;
-                        *reinterpret_cast<int*>(&output[line->outputLength]) = atol(word.text);
-                        line->outputLength += 4;
+                        output[line->uiOutputSize] = 'n';
+                        line->uiOutputSize++;
+                        *reinterpret_cast<int*>(&output[line->uiOutputSize]) = atol(word.text);
+                        line->uiOutputSize += 4;
                     }
                     else
                     {
@@ -1701,13 +1701,13 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                             CopySafeText(safeText, word.text);
                             ScriptCompiler_ScriptError(compileData,
                                           "Unknown variable '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                          parameters[index].name);
+                                          parameters[index].pParamName);
                             return false;
                         }
-                        output[line->outputLength] = 'z';
-                        line->outputLength++;
-                        *reinterpret_cast<float*>(&output[line->outputLength]) = static_cast<float>(atof(word.text));
-                        line->outputLength += 4;
+                        output[line->uiOutputSize] = 'z';
+                        line->uiOutputSize++;
+                        *reinterpret_cast<float*>(&output[line->uiOutputSize]) = static_cast<float>(atof(word.text));
+                        line->uiOutputSize += 4;
                     }
                 }
             }
@@ -1725,11 +1725,11 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     char safeText[0x200];
                     CopySafeText(safeText, word.text);
                     ScriptCompiler_ScriptError(compileData, "Invalid alignment '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].name);
+                                  safeText, parameters[index].pParamName);
                     return false;
                 }
-                *reinterpret_cast<unsigned short*>(&line->output[line->outputLength]) = alignment;
-                line->outputLength += 2;
+                *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = alignment;
+                line->uiOutputSize += 2;
             }
             break;
 
@@ -1746,11 +1746,11 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     CopySafeText(safeText, word.text);
                     ScriptCompiler_ScriptError(compileData,
                                   "Invalid CriticalStage '%s' for parameter %s.\r\nCompiled script not saved!", safeText,
-                                  parameters[index].name);
+                                  parameters[index].pParamName);
                     return false;
                 }
-                *reinterpret_cast<unsigned short*>(&line->output[line->outputLength]) = stage;
-                line->outputLength += 2;
+                *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = stage;
+                line->uiOutputSize += 2;
             }
             break;
 
@@ -1767,11 +1767,11 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     CopySafeText(safeText, word.text);
                     ScriptCompiler_ScriptError(compileData,
                                   "Invalid Casting Source '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].name);
+                                  safeText, parameters[index].pParamName);
                     return false;
                 }
-                *reinterpret_cast<unsigned short*>(&line->output[line->outputLength]) = static_cast<unsigned short>(source);
-                line->outputLength += 2;
+                *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = static_cast<unsigned short>(source);
+                line->uiOutputSize += 2;
             }
             break;
 
@@ -1787,11 +1787,11 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     char safeText[0x200];
                     CopySafeText(safeText, word.text);
                     ScriptCompiler_ScriptError(compileData, "Invalid Ward State '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].name);
+                                  safeText, parameters[index].pParamName);
                     return false;
                 }
-                *reinterpret_cast<unsigned short*>(&line->output[line->outputLength]) = static_cast<unsigned short>(state);
-                line->outputLength += 2;
+                *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = static_cast<unsigned short>(state);
+                line->uiOutputSize += 2;
             }
             break;
 
@@ -1803,13 +1803,13 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                 {
                     ScriptCompiler_ScriptError(compileData,
                                   "Invalid Furniture Entry Type '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  word.text, parameters[index].name);
+                                  word.text, parameters[index].pParamName);
                     BSFixedString_dtor(&entryName);
                     return false;
                 }
-                *reinterpret_cast<unsigned short*>(&line->output[line->outputLength]) =
+                *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) =
                     static_cast<unsigned short>(entryType);
-                line->outputLength += 2;
+                line->uiOutputSize += 2;
                 BSFixedString_dtor(&entryName);
             }
             break;
@@ -1827,11 +1827,11 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     CopySafeText(safeText, word.text);
                     ScriptCompiler_ScriptError(compileData,
                                   "Invalid Relationship Rank '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].name);
+                                  safeText, parameters[index].pParamName);
                     return false;
                 }
-                *reinterpret_cast<unsigned short*>(&line->output[line->outputLength]) = rank;
-                line->outputLength += 2;
+                *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = rank;
+                line->uiOutputSize += 2;
             }
             break;
 
@@ -1840,7 +1840,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                 if (!quest)
                 {
                     ScriptCompiler_ScriptError(compileData, "No owner quest on script for parameter %s.\r\nCompiled script not saved!",
-                                  parameters[index].name);
+                                  parameters[index].pParamName);
                     return false;
                 }
                 BSFixedString aliasName;
@@ -1852,12 +1852,12 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     CopySafeText(safeText, word.text);
                     ScriptCompiler_ScriptError(compileData,
                                   "Invalid Alias '%s' for parameter %s in owner quest '%s'.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].name, quest->GetFormEditorID());
+                                  safeText, parameters[index].pParamName, quest->GetFormEditorID());
                     return false;
                 }
-                *reinterpret_cast<unsigned short*>(&line->output[line->outputLength]) =
+                *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) =
                     static_cast<unsigned short>(alias->aliasID);
-                line->outputLength += 2;
+                line->uiOutputSize += 2;
             }
             break;
 
@@ -1870,14 +1870,14 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     char safeText[0x200];
                     CopySafeText(safeText, word.text);
                     ScriptCompiler_ScriptError(compileData, "Invalid misc stat '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].name);
+                                  safeText, parameters[index].pParamName);
                     BSFixedString_dtor(&statName);
                     return false;
                 }
                 uint32_t statHash = 0;
                 BSCRC32_GenerateCRC_char_ForceCaseMode(&statHash, BSFixedString_QString(&statName), 0, 0);
-                *reinterpret_cast<uint32_t*>(&line->output[line->outputLength]) = statHash;
-                line->outputLength += 4;
+                *reinterpret_cast<uint32_t*>(&line->output[line->uiOutputSize]) = statHash;
+                line->uiOutputSize += 4;
                 BSFixedString_dtor(&statName);
             }
             break;
@@ -1890,7 +1890,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     ScriptCompiler_ScriptError(compileData,
                                   "Invalid crime type '%s' for parameter %s.  Crime type must be a numeric value from "
                                   "0-%d.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].name, 6);
+                                  safeText, parameters[index].pParamName, 6);
                     return false;
                 }
                 int crimeType = atol(word.text);
@@ -1901,12 +1901,12 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     ScriptCompiler_ScriptError(compileData,
                                   "Invalid crime type '%s' for parameter %s.  Crime type must be a numeric value from "
                                   "0-%d.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].name, 6);
+                                  safeText, parameters[index].pParamName, 6);
                     return false;
                 }
-                *reinterpret_cast<unsigned short*>(&line->output[line->outputLength]) =
+                *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) =
                     static_cast<unsigned short>(crimeType);
-                line->outputLength += 2;
+                line->uiOutputSize += 2;
             }
             break;
 
@@ -1915,11 +1915,11 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                 if (axis != 'X' && axis != 'Y' && axis != 'Z')
                 {
                     ScriptCompiler_ScriptError(compileData, "Axis (X,Y,Z) required for parameter %s.\r\nCompiled script not saved!",
-                                  parameters[index].name);
+                                  parameters[index].pParamName);
                     return false;
                 }
-                line->output[line->outputLength] = axis;
-                line->outputLength++;
+                line->output[line->uiOutputSize] = axis;
+                line->uiOutputSize++;
             }
             break;
 
@@ -1933,11 +1933,11 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                 {
                     ScriptCompiler_ScriptError(compileData,
                                   "Sex (Male, Female) required for parameter %s.\r\nCompiled script not saved!",
-                                  parameters[index].name);
+                                  parameters[index].pParamName);
                     return false;
                 }
-                *reinterpret_cast<unsigned short*>(&line->output[line->outputLength]) = static_cast<unsigned short>(sex);
-                line->outputLength += 2;
+                *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = static_cast<unsigned short>(sex);
+                line->uiOutputSize += 2;
             }
             break;
 
@@ -1957,11 +1957,11 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     CopySafeText(safeText, word.text);
                     ScriptCompiler_ScriptError(compileData,
                                   "Animation group \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].name);
+                                  safeText, parameters[index].pParamName);
                     return false;
                 }
-                *reinterpret_cast<unsigned short*>(&line->output[line->outputLength]) = static_cast<unsigned short>(group);
-                line->outputLength += 2;
+                *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) = static_cast<unsigned short>(group);
+                line->uiOutputSize += 2;
             }
             break;
 
@@ -1976,13 +1976,13 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     char safeText[0x200];
                     CopySafeText(safeText, word.text);
                     ScriptCompiler_ScriptError(compileData, "Form Type \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
-                                  safeText, parameters[index].name);
+                                  safeText, parameters[index].pParamName);
                     IFormFactory_IFactoryVisitor_dtor(&helper);
                     return false;
                 }
-                *reinterpret_cast<unsigned short*>(&line->output[line->outputLength]) =
+                *reinterpret_cast<unsigned short*>(&line->output[line->uiOutputSize]) =
                     static_cast<unsigned short>(helper.formType);
-                line->outputLength += 2;
+                line->uiOutputSize += 2;
                 IFormFactory_IFactoryVisitor_dtor(&helper);
             }
             break;
@@ -1998,12 +1998,12 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     ScriptCompiler_ScriptError(
                         compileData,
                         "Movement Select Idle From State \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
-                        safeText, parameters[index].name);
+                        safeText, parameters[index].pParamName);
                     MovementLargeDelta_IEnumVisitor_dtor(&helper);
                     return false;
                 }
                 WriteIdleState(line, helper.fromState);
-                line->outputLength += 8;
+                line->uiOutputSize += 8;
                 MovementLargeDelta_IEnumVisitor_dtor(&helper);
             }
             break;
@@ -2019,12 +2019,12 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     ScriptCompiler_ScriptError(
                         compileData,
                         "Movement Select Idle To State \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
-                        safeText, parameters[index].name);
+                        safeText, parameters[index].pParamName);
                     MovementLargeDelta_IEnumVisitor_dtor(&helper);
                     return false;
                 }
                 WriteIdleState(line, helper.toState);
-                line->outputLength += 8;
+                line->uiOutputSize += 8;
                 MovementLargeDelta_IEnumVisitor_dtor(&helper);
             }
             break;
@@ -2037,7 +2037,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
         }
     }
 
-    if (line->lineOffset < line->lineLength)
+    if (line->uiOffset < line->uiSize)
     {
         ScriptCompiler_ScriptError(compileData, "Expected end of line.\r\nCompiled script not saved!");
         return false;
@@ -2221,74 +2221,74 @@ RecordDescriptor* ScriptCompiler_GetFunctionDef(int32_t recordId)
 
 // @f4 0x1404eb860
 namespace ns_ScriptCompiler_Compile {
-struct ListItem {
-    int32_t id;
+struct SCRIPT_LINE {
+    int32_t uiLineNumber;
     char pad_04[0x40c];
-    int32_t kind;
+    int32_t sExpression;
 };
 
 struct ListNode {
-    ListItem* item;
+    SCRIPT_LINE* item;
     ListNode* next;
 };
 
-struct SourceInfo {
+struct Script {
     char pad_00[0x2c];
-    int32_t field_2c;
-    uint8_t field_30;
-    uint8_t field_31;
-    uint8_t field_32;
+    int32_t m_header_m_uiLastID;
+    uint8_t m_header_bIsQuestScript;
+    uint8_t m_header_bIsMagicEffectScript;
+    uint8_t m_header_bIsCompiled;
 };
 
-struct TargetInfo {
-    void* head;
+struct ScriptCompileData {
+    void* input;
     char pad_08[0x18];
-    int32_t field_20;
-    uint8_t field_24;
+    int32_t eLastError;
+    uint8_t bIsPartialScript;
     char pad_25[3];
-    int32_t field_28;
+    int32_t uiLastLineNumber;
     char pad_2c[0xc];
-    int32_t field_38;
+    int32_t uiOutputOffset;
     char pad_3c[8];
-    int32_t field_44;
-    int32_t field_48;
-    uint8_t field_4c;
-    uint8_t field_4d;
+    int32_t header_dataSize;
+    int32_t header_m_uiLastID;
+    uint8_t header_bIsQuestScript;
+    uint8_t header_bIsMagicEffectScript;
     char pad_4e[0x2a];
-    ListNode list;
+    ListNode listLines;
 };
 
 struct Context;
 
 extern char str_You_need_to_start_scripts_with_scriptnam;
-uint32_t ScriptCompiler_GetNextExpression(Context* context, TargetInfo* target);
-bool ScriptCompiler_VerifyBlocks(Context* context, TargetInfo* target);
-void ScriptCompiler_ScriptError(TargetInfo* target, const void* text);
-bool ScriptCompiler_CompileLine(Context* context, SourceInfo* source, TargetInfo* target, ListItem* item);
-bool ScriptCompileData_VerifyReferencedObjectList(TargetInfo* target);
-void Script_Init(SourceInfo* source, TargetInfo* target);
+uint32_t ScriptCompiler_GetNextExpression(Context* context, ScriptCompileData* target);
+bool ScriptCompiler_VerifyBlocks(Context* context, ScriptCompileData* target);
+void ScriptCompiler_ScriptError(ScriptCompileData* target, const void* text);
+bool ScriptCompiler_CompileLine(Context* context, Script* source, ScriptCompileData* target, SCRIPT_LINE* item);
+bool ScriptCompileData_VerifyReferencedObjectList(ScriptCompileData* target);
+void Script_Init(Script* source, ScriptCompileData* target);
 
-bool ScriptCompiler_Compile(Context* context, SourceInfo* source, TargetInfo* target)
+bool ScriptCompiler_Compile(Context* context, Script* source, ScriptCompileData* target)
 {
     if (!source || !target)
         return false;
-    source->field_32 = 0;
-    target->field_4c = source->field_30;
-    target->field_4d = source->field_31;
-    target->field_48 = source->field_2c;
-    if (target->head) {
+    source->m_header_bIsCompiled = 0;
+    target->header_bIsQuestScript = source->m_header_bIsQuestScript;
+    target->header_bIsMagicEffectScript = source->m_header_bIsMagicEffectScript;
+    target->header_m_uiLastID = source->m_header_m_uiLastID;
+    if (target->input) {
         while (ScriptCompiler_GetNextExpression(context, target) != 0xffff) {
         }
-        if (target->field_20 > 0)
+        if (target->eLastError > 0)
             return false;
-        target->field_28 = 0;
-        if (!target->field_24) {
-            ListNode* node = &target->list;
+        target->uiLastLineNumber = 0;
+        if (!target->bIsPartialScript) {
+            ListNode* node = &target->listLines;
             if (!node || (!node->next && !node->item)) {
                 ScriptCompiler_ScriptError(target, &str_You_need_to_start_scripts_with_scriptnam);
                 return false;
             }
-            int32_t kind = node->item->kind;
+            int32_t kind = node->item->sExpression;
             if (kind == 0xffff)
                 return false;
             if (kind != 0x1d) {
@@ -2299,23 +2299,23 @@ bool ScriptCompiler_Compile(Context* context, SourceInfo* source, TargetInfo* ta
                 return false;
         }
     }
-    ListNode* node = &target->list;
+    ListNode* node = &target->listLines;
     if (node) {
         do {
             if (!node->next && !node->item)
                 break;
-            ListItem* item = node->item;
-            target->field_28 = item->id;
+            SCRIPT_LINE* item = node->item;
+            target->uiLastLineNumber = item->uiLineNumber;
             if (!ScriptCompiler_CompileLine(context, source, target, item))
                 return false;
             node = node->next;
         } while (node);
     }
-    target->field_44 = target->field_38;
+    target->header_dataSize = target->uiOutputOffset;
     if (!ScriptCompileData_VerifyReferencedObjectList(target))
         return false;
     Script_Init(source, target);
-    source->field_32 = 1;
+    source->m_header_bIsCompiled = 1;
     return true;
 }
 }   // namespace ns_ScriptCompiler_Compile
@@ -3238,10 +3238,10 @@ template<class K, class V> class BSTHashMap;
 
 class TESQuest : public TESForm {};
 
-struct ScriptToken {
+struct SCRIPT_WORD {
     char text[512];
-    unsigned referenceIndex;
-    char kind;
+    unsigned uiRefObjectIndex;
+    char cVariableType;
 
     // Replace percent signs before including a token in an error message.
     void diagnosticText(char (&buffer)[512]) const {
@@ -3260,15 +3260,15 @@ struct ScriptReference {
     char editorID[0x10];
     TESForm* form;
 };
-extern bool ScriptCompileData_GetVariable(ScriptCompileData*, ScriptToken*);
-extern bool ScriptCompileData_GetReferencedObject_SCRIPT_WORD(ScriptCompileData*, ScriptToken*, bool, bool);
+extern bool ScriptCompileData_GetVariable(ScriptCompileData*, SCRIPT_WORD*);
+extern bool ScriptCompileData_GetReferencedObject_SCRIPT_WORD(ScriptCompileData*, SCRIPT_WORD*, bool, bool);
 extern ScriptReference* ScriptCompileData_GetReferencedObject_uint(ScriptCompileData*, unsigned);
-extern bool ScriptCompiler_GetFunction(ScriptToken*);
+extern bool ScriptCompiler_GetFunction(SCRIPT_WORD*);
 extern void ScriptCompiler_ScriptError(ScriptCompileData*, const char*, ...);
 extern const char str_Syntax_Error_Mismatched_quotes[], str_Syntax_Error_Reference_not_allowed_in_th[], str_Syntax_Error_Invalid_reference_syntax[], str_Unknown_object_s[];
 extern const char str_Unknown_variable_or_function_s[], str_Syntax_error_Invalid_reference_s_only_qu[], str_Syntax_error_Functions_may_not_be_called[];
 
-int ScriptCompiler_GetNextWord(ScriptCompileData* context, ScriptToken* token, char* input,
+int ScriptCompiler_GetNextWord(ScriptCompileData* context, SCRIPT_WORD* token, char* input,
                   unsigned& offset, bool allowReference, bool allowBase) {
     while (input[offset] == ' ' || input[offset] == '\t' || input[offset] == ',')
         ++offset;
@@ -3297,7 +3297,7 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* context, ScriptToken* token, c
                 ScriptCompiler_ScriptError(context, str_Syntax_Error_Reference_not_allowed_in_th);
                 return 0;
             }
-            if (token->referenceIndex > 0) {
+            if (token->uiRefObjectIndex > 0) {
                 ScriptCompiler_ScriptError(context, str_Syntax_Error_Invalid_reference_syntax);
                 return 0;
             }
@@ -3323,7 +3323,7 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* context, ScriptToken* token, c
                         ScriptCompiler_ScriptError(context, str_Syntax_Error_Reference_not_allowed_in_th);
                         return 0;
                     }
-                    if (token->referenceIndex != 0) {
+                    if (token->uiRefObjectIndex != 0) {
                         ScriptCompiler_ScriptError(context, str_Syntax_Error_Invalid_reference_syntax);
                         return 0;
                     }
@@ -3337,7 +3337,7 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* context, ScriptToken* token, c
                     return ScriptCompiler_GetNextWord(context, token, input, offset, true, allowBase);
                 }
                 if (isdigit(static_cast<unsigned char>(token->text[0])) && allowReference &&
-                    token->referenceIndex == 0 && !isdigit(static_cast<unsigned char>(input[offset]))) {
+                    token->uiRefObjectIndex == 0 && !isdigit(static_cast<unsigned char>(input[offset]))) {
                     token->text[length - 1] = 0;
                     if (ScriptCompileData_GetReferencedObject_SCRIPT_WORD(context, token, false, allowBase))
                         return ScriptCompiler_GetNextWord(context, token, input, offset, true, allowBase);
@@ -3349,14 +3349,14 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* context, ScriptToken* token, c
     }
 
     if (allowReference) {
-        if (token->referenceIndex > 0) {
+        if (token->uiRefObjectIndex > 0) {
             if (!ScriptCompileData_GetVariable(context, token) && !ScriptCompiler_GetFunction(token)) {
                 char display[512];
                 token->diagnosticText(display);
                 ScriptCompiler_ScriptError(context, str_Unknown_variable_or_function_s, display);
                 return 0;
             }
-            ScriptReference* ref = ScriptCompileData_GetReferencedObject_uint(context, token->referenceIndex);
+            ScriptReference* ref = ScriptCompileData_GetReferencedObject_uint(context, token->uiRefObjectIndex);
             TESObjectREFR* object = dynamic_cast<TESObjectREFR*>(ref->form);
             TESQuest* quest = dynamic_cast<TESQuest*>(ref->form);
             if (!object && !quest && !allowBase) {
@@ -3364,12 +3364,12 @@ int ScriptCompiler_GetNextWord(ScriptCompileData* context, ScriptToken* token, c
                     ScriptCompiler_ScriptError(context, str_Syntax_error_Invalid_reference_s_only_qu, ref->form->GetFormEditorID());
                 return 0;
             }
-            if (quest && token->kind == 'X') {
+            if (quest && token->cVariableType == 'X') {
                 ScriptCompiler_ScriptError(context, str_Syntax_error_Functions_may_not_be_called);
                 return 0;
             }
         }
-        if (token->kind == 0 && !ScriptCompileData_GetVariable(context, token))
+        if (token->cVariableType == 0 && !ScriptCompileData_GetVariable(context, token))
             ScriptCompiler_GetFunction(token);
     }
     return length;
@@ -3689,7 +3689,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_579124e7(PointerL
 
 // @f4 0x1404ee0b0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -3697,27 +3697,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -3726,7 +3726,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde
 
@@ -3930,15 +3930,15 @@ inline void GameHeapFree(void* memory)
 }
 
 // Enumeration helper that looks for a movement idle.
-struct MovementIdleEnumHelper
+struct FindMovementIdleEnumHelper
 {
-    MovementIdleEnumHelper* FindMovementIdleEnumHelper_scalar_deleting_dtor(uint32_t flags);
+    FindMovementIdleEnumHelper* FindMovementIdleEnumHelper_scalar_deleting_dtor(uint32_t flags);
 };
 
-void MovementLargeDelta_IEnumVisitor_dtor(MovementIdleEnumHelper* helper);
+void MovementLargeDelta_IEnumVisitor_dtor(FindMovementIdleEnumHelper* helper);
 
 // Deleting destructor: runs the base destructor and frees the object when asked to.
-MovementIdleEnumHelper* MovementIdleEnumHelper::FindMovementIdleEnumHelper_scalar_deleting_dtor(uint32_t flags)
+FindMovementIdleEnumHelper* FindMovementIdleEnumHelper::FindMovementIdleEnumHelper_scalar_deleting_dtor(uint32_t flags)
 {
     MovementLargeDelta_IEnumVisitor_dtor(this);
     if (flags & 1)

@@ -137,16 +137,16 @@ StreamOpenedEvent::StreamOpenedEvent(BSFixedString&& amStreamName, BSFixedString
 
 // @f4 0x141b6f490
 namespace ns_BSResource_Archive2_StreamOpenedEvent_dtor {
-struct Object {
+struct StreamOpenedEvent {
     uint8_t pad0[0x8];
     uintptr_t vtable;
 };
 
-void BSFixedString_dtor(Object* obj);
+void BSFixedString_dtor(StreamOpenedEvent* obj);
 
-void BSResource_Archive2_StreamOpenedEvent_dtor(Object* obj)
+void BSResource_Archive2_StreamOpenedEvent_dtor(StreamOpenedEvent* obj)
 {
-    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
+    BSFixedString_dtor(reinterpret_cast<StreamOpenedEvent*>(reinterpret_cast<uintptr_t>(obj) + 8));
     BSFixedString_dtor(obj);
 }
 }   // namespace ns_BSResource_Archive2_StreamOpenedEvent_dtor
@@ -229,13 +229,13 @@ ErrorCode DataReader::Reset() const
 namespace ns_BSResource_Archive2_DataReader_GetData {
 void* BSResource_Archive2_DataReader_DataLoader_GetData(void* owner, void* object, void* a, void* b);
 
-struct Object {
-    void* unk00;   // 00
+struct DataReader {
+    void* spStream;   // 00
     void* owner;   // 08
 };
 
 // src: reasoned; BSResource_Archive2_DataReader_DataLoader_GetData on the owner with this object and the two values. Name unknown.
-void* BSResource_Archive2_DataReader_GetData(Object* object, void* a, void* b)
+void* BSResource_Archive2_DataReader_GetData(DataReader* object, void* a, void* b)
 {
     return BSResource_Archive2_DataReader_DataLoader_GetData(object->owner, object, a, b);
 }
@@ -245,14 +245,14 @@ void* BSResource_Archive2_DataReader_GetData(Object* object, void* a, void* b)
 namespace ns_BSResource_Archive2_DataReader_NextString {
 int BSResource_Archive2_DataReader_StringLoader_NextString(void* resource, void* object);
 
-struct Object {
+struct DataReader {
     void* unk00;      // 00
     void* unk08;      // 08
     void* resource;   // 10
 };
 
 // src: reasoned; BSResource_Archive2_DataReader_StringLoader_NextString on the resource with this object, or 8 without a resource. Name unknown.
-int BSResource_Archive2_DataReader_NextString(Object* object)
+int BSResource_Archive2_DataReader_NextString(DataReader* object)
 {
     void* resource = object->resource;
     if (resource) {
@@ -270,21 +270,21 @@ struct Member {
 };
 
 // The part's member at +0x30.  src: reasoned name
-struct Part {
+struct StringLoader {
     char unknown000[0x30];
     Member member;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct DataReader {
     char unknown000[0x10];
-    Part* part;
+    StringLoader* part;
 
     Member* BSResource_Archive2_DataReader_QCurrentString() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::BSResource_Archive2_DataReader_QCurrentString() const
+Member* DataReader::BSResource_Archive2_DataReader_QCurrentString() const
 {
     return part ? &part->member : 0;
 }
@@ -293,21 +293,21 @@ Member* Owner::BSResource_Archive2_DataReader_QCurrentString() const
 // @f4 0x141b6f6a0
 namespace ns_BSResource_Archive2_DataReader_QCurrentStringLength {
 // src: reasoned; the resource keeps a 16-bit value at +0x13c
-struct Resource {
+struct StringLoader {
     char unk000[0x13c];
     unsigned short value;  // 13c
 };
 
-struct Object {
+struct DataReader {
     void* unk00;                   // 00
     void* unk08;                   // 08
-    Resource* resource;  // 10
+    StringLoader* resource;  // 10
 };
 
 // src: reasoned; the resource 16-bit value, or 0 without a resource. Name unknown.
-unsigned int BSResource_Archive2_DataReader_QCurrentStringLength(const Object* object)
+unsigned int BSResource_Archive2_DataReader_QCurrentStringLength(const DataReader* object)
 {
-    Resource* resource = object->resource;
+    StringLoader* resource = object->resource;
     return resource ? resource->value : 0;
 }
 }   // namespace ns_BSResource_Archive2_DataReader_QCurrentStringLength
@@ -423,7 +423,7 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void* BSResource_Archive2_ReaderStream_vftable;
 extern "C" void* BSResource_StreamBase_vftable;
 
-struct Cls {
+struct ReaderStream {
     void* vtable;
     uint8_t unk08[8];
     void* unk10;
@@ -437,7 +437,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void BSResource_Archive2_ReaderStream_dtor(Cls* self)
+extern "C" void BSResource_Archive2_ReaderStream_dtor(ReaderStream* self)
 {
     self->vtable = &BSResource_Archive2_ReaderStream_vftable;
     BSFixedString_dtor(&self->unk28);
@@ -1239,7 +1239,7 @@ void ClearTables(TableOwner* self)
 namespace ns_BSResource_SDirectory2_HandlePolicy_ReleaseWriter {
 extern "C" void BSReadWriteLock_UnlockWrite(void* self);
 
-struct Cls {
+struct Cursor {
     uint8_t unk00[0x100];
     uint32_t unk100[0x10];
     uint32_t count140;
@@ -1247,7 +1247,7 @@ struct Cls {
     void* ptr170;
 };
 
-extern "C" void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(Cls* self)
+extern "C" void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(Cursor* self)
 {
     if (self == nullptr) {
         return;
@@ -1595,13 +1595,13 @@ bool Directory::BSResource_SDirectory2_Retrieve_AsyncStream(const BSResource::ID
 namespace ns_BSResource_SDirectory2_Goto {
 void* BSBTreeFile_BPTree_CursorGoto_Archive2(void* part, void* object, void* value);
 
-struct Object {
+struct Cursor {
     char unk000[0x170];
     char* manager;  // 170
 };
 
 // src: reasoned; BSBTreeFile_BPTree_CursorGoto_Archive2 on the manager +0x1c38 part with this object and the value. Name unknown.
-void* BSResource_SDirectory2_Goto(Object* object, void* value)
+void* BSResource_SDirectory2_Goto(Cursor* object, void* value)
 {
     return BSBTreeFile_BPTree_CursorGoto_Archive2(object->manager + 0x1c38, object, value);
 }
@@ -1612,25 +1612,25 @@ namespace ns_BSResource_SDirectory2_Next_BSResourceArchive2 {
 // src: PC_PDB_2019 0x141b71f00
 // Next-entry step of a directory cursor: advance the B-tree cursor, then copy the found key into arID.
 
-struct ArchKey {
+struct ID {
     uint32_t lo;
     uint32_t hi;
     uint32_t uiDir;
 };
 
-struct ArchCursor {
+struct Cursor {
     uint8_t pad0[0x148];
-    ArchKey entry;                                  // 0x148
-    uint8_t pad1[0x170 - 0x148 - sizeof(ArchKey)];
+    ID entry;                                  // 0x148
+    uint8_t pad1[0x170 - 0x148 - sizeof(ID)];
     uint8_t* pIndex;                                // 0x170
 };
 
-bool BSBTreeFile_BPTree_CursorNext_BSResource(uint8_t* pager, ArchCursor& arCursor, ArchKey* pEntry);
+bool BSBTreeFile_BPTree_CursorNext_BSResource(uint8_t* pager, Cursor& arCursor, ID* pEntry);
 
-bool BSResource_SDirectory2_Next_BSResourceArchive2(ArchCursor& arCursor, ArchKey& arID)
+bool BSResource_SDirectory2_Next_BSResourceArchive2(Cursor& arCursor, ID& arID)
 {
     uint8_t* pager = arCursor.pIndex + 0x1c38;
-    ArchKey* pEntry = &arCursor.entry;
+    ID* pEntry = &arCursor.entry;
     bool found = BSBTreeFile_BPTree_CursorNext_BSResource(pager, arCursor, pEntry);
     if (found) {
         arID.uiDir = pEntry->uiDir;
@@ -1808,9 +1808,9 @@ struct TreeRoot
     uint32_t depth;
 };
 
-struct TreeOwner;
+struct Index;
 
-struct TreeCursor
+struct Cursor
 {
     TreeLevel levels[16];
     uint32_t indices[16];
@@ -1821,7 +1821,7 @@ struct TreeCursor
     uint64_t unk158;
     uint64_t unk160;
     uint64_t unk168;
-    TreeOwner* owner;
+    Index* owner;
 
     bool GetEntry(uint32_t level, TreeEntry*& entry) const
     {
@@ -1834,15 +1834,15 @@ struct TreeCursor
     }
 };
 
-bool BSBTreeFile_BPTree_CursorGoto_Archive2(void* tree, TreeCursor* cursor, void* key);
+bool BSBTreeFile_BPTree_CursorGoto_Archive2(void* tree, Cursor* cursor, void* key);
 void BSResource_Archive2_Index_Entry_operator_assign(void* out, TreeEntry* entry);
 
-struct TreeOwner
+struct Index
 {
     uint8_t* GetTree() { return reinterpret_cast<uint8_t*>(this) + 0x1C38; }
 };
 
-bool BSResource_SDirectory2_Exists(TreeCursor* cursor, void* key)
+bool BSResource_SDirectory2_Exists(Cursor* cursor, void* key)
 {
     bool found = BSBTreeFile_BPTree_CursorGoto_Archive2(cursor->owner->GetTree(), cursor, key);
     if (found)
@@ -2134,7 +2134,7 @@ namespace ns_BSResource_SDirectory2_Retrieve_ID {
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
-struct Sub170 {
+struct Index {
     uint8_t unk00[0x1c58];
     BSReadWriteLock lock1c58;
 };
@@ -2144,23 +2144,23 @@ struct Entry10 {
     void* ptr08;
 };
 
-struct StateObj {
+struct Cursor {
     uint8_t unk00[8];
     Entry10 entries[15];
     uint8_t unkF8[8];
     uint32_t arr100[16];
     uint32_t count140;
     uint8_t unk144[0x2c];
-    Sub170* sub170;
+    Index* sub170;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_SDirectory2;
-extern StateObj* BSResource_SDirectory2_ThreadCursor_GetCursor(void* mgr);
-extern bool BSResource_SDirectory2_Retrieve_ID_Stream(StateObj* s, void* a1, void* a2);
+extern Cursor* BSResource_SDirectory2_ThreadCursor_GetCursor(void* mgr);
+extern bool BSResource_SDirectory2_Retrieve_ID_Stream(Cursor* s, void* a1, void* a2);
 
 // src: PC_PDB_2019 0x141b72750
 bool LocalFn(void* a1, void* a2) {
-    StateObj* s = BSResource_SDirectory2_ThreadCursor_GetCursor(BSTSingletonSDMBase_pinstanceS_SDirectory2);
+    Cursor* s = BSResource_SDirectory2_ThreadCursor_GetCursor(BSTSingletonSDMBase_pinstanceS_SDirectory2);
     BSReadWriteLock_LockForRead(&s->sub170->lock1c58);
     bool ok = BSResource_SDirectory2_Retrieve_ID_Stream(s, a1, a2);
     uint32_t n = s->count140;
@@ -3616,64 +3616,64 @@ struct ArchiveStream {
     return flags & 1 ? 8 : methods->read(this, buffer, length, &actual);
   }
 };
-struct ArchiveBuffer {
+struct AutoScrapBuffer {
   char *data;
   void MemoryManager_AutoScrapBuffer_ctor();
   void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t, unsigned);
   void MemoryManager_AutoScrapBuffer_dtor();
-  void swap(ArchiveBuffer &other) {
+  void swap(AutoScrapBuffer &other) {
     char *old = data;
     data = other.data;
     other.data = old;
   }
 };
-struct FolderRecord {
+struct DirectoryEntryTranslate {
   unsigned __int64 hash;
   unsigned fileCount, offset;
 };
-struct ArchiveDirectory {
+struct BSALoader {
   unsigned signature, version, offset, flags, folderCount, fileCount;
   unsigned folderNameSize, fileNameSize;
   unsigned short archiveType, reserved;
   unsigned GetFileNamesLength() const { return fileNameSize; }
-  void *owner;
-  ArchiveBuffer folders, names;
-  FolderRecord *folderList;
-  char *folderNames, *fileNames, *fileRecords;
-  unsigned result;
-  ArchiveDirectory *BSResource_Archive2_BSALoader_ctor(ArchiveStream **, bool);
+  void *pDirectories;
+  AutoScrapBuffer folders, names;
+  DirectoryEntryTranslate *pDirA;
+  char *folderNames, *fileNames, *pFileEntryA;
+  unsigned eLastError;
+  BSALoader *BSResource_Archive2_BSALoader_ctor(ArchiveStream **, bool);
   void BSArchiveHeader_ctor();
 };
-ArchiveDirectory *ArchiveDirectory::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
+BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
                                                   bool namesOnly) {
-  ArchiveDirectory *directory = this;
+  BSALoader *directory = this;
   directory->BSArchiveHeader_ctor();
-  directory->owner = 0;
+  directory->pDirectories = 0;
   directory->folders.MemoryManager_AutoScrapBuffer_ctor();
   directory->names.MemoryManager_AutoScrapBuffer_ctor();
-  directory->folderList = 0;
+  directory->pDirA = 0;
   directory->folderNames = 0;
   directory->fileNames = 0;
-  directory->fileRecords = 0;
+  directory->pFileEntryA = 0;
   size_t actual = 0;
   (*input)->methods->seek(*input, 0, 0, &actual);
   unsigned result = (*input)->read(directory, 36, actual);
   if (!result) {
-    ArchiveBuffer folders;
-    folders.MemoryManager_AutoScrapBuffer_ctor_uint64(sizeof(FolderRecord) * directory->folderCount, 8);
+    AutoScrapBuffer folders;
+    folders.MemoryManager_AutoScrapBuffer_ctor_uint64(sizeof(DirectoryEntryTranslate) * directory->folderCount, 8);
     result = (*input)->flags & 1
                  ? 8
                  : (*input)->methods->read(
                        *input, folders.data,
-                       sizeof(FolderRecord) * directory->folderCount, &actual);
+                       sizeof(DirectoryEntryTranslate) * directory->folderCount, &actual);
     if (!result) {
-      directory->folderList = reinterpret_cast<FolderRecord *>(folders.data);
+      directory->pDirA = reinterpret_cast<DirectoryEntryTranslate *>(folders.data);
       size_t bytes =
           directory->folderNameSize + directory->GetFileNamesLength();
       if (!namesOnly)
         for (unsigned i = 0; i < directory->folderCount; ++i)
-          bytes += 20ull * directory->folderList[i].fileCount;
-      ArchiveBuffer names;
+          bytes += 20ull * directory->pDirA[i].fileCount;
+      AutoScrapBuffer names;
       names.MemoryManager_AutoScrapBuffer_ctor_uint64(bytes, 8);
       char *folder = names.data;
       char *fileNames = folder + directory->folderNameSize;
@@ -3681,7 +3681,7 @@ ArchiveDirectory *ArchiveDirectory::BSResource_Archive2_BSALoader_ctor(ArchiveSt
       directory->folderNames = folder;
       directory->fileNames = fileNames;
       if (!namesOnly)
-        files = directory->fileRecords =
+        files = directory->pFileEntryA =
             directory->fileNames + directory->GetFileNamesLength();
       for (unsigned i = 0; i < directory->folderCount && !result; ++i) {
         unsigned char length = 0;
@@ -3692,12 +3692,12 @@ ArchiveDirectory *ArchiveDirectory::BSResource_Archive2_BSALoader_ctor(ArchiveSt
             folder += length;
             ArchiveStream *stream = *input;
             if (namesOnly) {
-              size_t span = 16ull * directory->folderList[i].fileCount;
+              size_t span = 16ull * directory->pDirA[i].fileCount;
               result = stream->methods->seek(stream, span, 1, &actual);
             } else {
               result = stream->read(
-                  files, 16ull * directory->folderList[i].fileCount, actual);
-              files += 16ull * directory->folderList[i].fileCount;
+                  files, 16ull * directory->pDirA[i].fileCount, actual);
+              files += 16ull * directory->pDirA[i].fileCount;
             }
           }
         }
@@ -3717,7 +3717,7 @@ ArchiveDirectory *ArchiveDirectory::BSResource_Archive2_BSALoader_ctor(ArchiveSt
     }
     folders.MemoryManager_AutoScrapBuffer_dtor();
   }
-  directory->result = result;
+  directory->eLastError = result;
   return directory;
 }
 }   // namespace ns_BSResource_Archive2_BSALoader_ctor
@@ -3801,24 +3801,24 @@ BuilderObject::BuilderObject(void* arg)
 
 // @f4 0x141b74470
 namespace ns_BSResource_Archive2_Index_CursorWithEntry_ctor {
-struct Member168
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct CursorWithEntry
 {
 	char pad00[0x148];
 	volatile unsigned __int64 u148;
 	volatile unsigned int u150;
 	volatile unsigned int u154;
 	char pad158[0x10];
-	Member168 k168;
+	BSFixedString k168;
 };
-void BSBTreeFile_BPTree_Cursor_ctor_Archive2(Object* apThis);
+void BSBTreeFile_BPTree_Cursor_ctor_Archive2(CursorWithEntry* apThis);
 void BSFixedString_ctor(void* apThis);
 
-Object* BSResource_Archive2_Index_CursorWithEntry_ctor(Object* apThis)
+CursorWithEntry* BSResource_Archive2_Index_CursorWithEntry_ctor(CursorWithEntry* apThis)
 {
 	BSBTreeFile_BPTree_Cursor_ctor_Archive2(apThis);
 	apThis->u148 = 0;
@@ -3833,7 +3833,7 @@ Object* BSResource_Archive2_Index_CursorWithEntry_ctor(Object* apThis)
 namespace ns_BSResource_Archive2_DataReader_DataLoader_ctor {
 extern "C" void MemoryManager_AutoScrapBuffer_ctor_uint64(void* self, uint32_t size, uint32_t align);
 
-struct BSResource_Archive2_DataReader_DataLoader_ctor_Struct {
+struct DataLoader {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -3842,7 +3842,7 @@ struct BSResource_Archive2_DataReader_DataLoader_ctor_Struct {
     uint64_t unk28;
 };
 
-extern "C" BSResource_Archive2_DataReader_DataLoader_ctor_Struct* BSResource_Archive2_DataReader_DataLoader_ctor(BSResource_Archive2_DataReader_DataLoader_ctor_Struct* self, uint64_t param)
+extern "C" DataLoader* BSResource_Archive2_DataReader_DataLoader_ctor(DataLoader* self, uint64_t param)
 {
     MemoryManager_AutoScrapBuffer_ctor_uint64(self, 0x100000, 8);
     self->unk08 = 0;
@@ -3859,7 +3859,7 @@ extern "C" BSResource_Archive2_DataReader_DataLoader_ctor_Struct* BSResource_Arc
 namespace ns_BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2 {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct Cls {
+struct Entry {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
@@ -3870,7 +3870,7 @@ struct Cls {
     uint8_t unk20[0x10];
 };
 
-extern "C" Cls* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2(Cls* self, const Cls* other)
+extern "C" Entry* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2(Entry* self, const Entry* other)
 {
     self->unk00 = other->unk00;
     self->unk04 = other->unk04;
@@ -3900,13 +3900,13 @@ extern "C" Cls* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2(Cls* sel
 namespace ns_BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2_2 {
 extern "C" void BSFixedString_ctor(void* self);
 
-struct Cls {
+struct Entry {
     void* unk00;
     uint32_t unk08;
     uint32_t unk0c;
 };
 
-extern "C" Cls* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2_2(Cls* self)
+extern "C" Entry* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2_2(Entry* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x20;
     *reinterpret_cast<void**>(p - 0x20) = nullptr;
@@ -4046,9 +4046,9 @@ Index::Index(Pager* apPager)
 // @f4 0x141b74860
 namespace ns_BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2 {
 struct Arg1;
-struct Object;
+struct Loose;
 
-struct Member8_Arg1
+struct BSFixedString
 {
 	char data[0x8];
 };
@@ -4056,20 +4056,20 @@ struct Member8_Arg1
 struct Arg1
 {
 	unsigned __int64 u0;
-	Member8_Arg1 k8;
+	BSFixedString k8;
 };
 
-struct Object
+struct Loose
 {
-	unsigned __int64 u0;
+	unsigned __int64 pLocation;
 	Member8_Object k8;
 };
 
 void BSFixedString_ctor_3(void*, void*);
 
-Object* BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2(Object* apThis, Arg1* apArg1)
+Loose* BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2(Loose* apThis, Arg1* apArg1)
 {
-	apThis->u0 = apArg1->u0;
+	apThis->pLocation = apArg1->u0;
 	BSFixedString_ctor_3(&apThis->k8, &apArg1->k8);
 	apArg1->u0 = 0;
 	return apThis;
@@ -4082,15 +4082,15 @@ namespace ns_BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2_2 {
 // Assigns the reference-counted pointer member at offset 8 from another object.
 void BSFixedString_ctor_2(RefPtr* self, const RefPtr* rhs);
 
-struct RefCountedHolder {
-    int64_t unk00;
+struct Loose {
+    int64_t pLocation;
     RefPtr unk08;
 };
 
 // Copy assignment: copies the first member and assigns the counted pointer.
-RefCountedHolder* BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2_2(RefCountedHolder* self, const RefCountedHolder* rhs)
+Loose* BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2_2(Loose* self, const Loose* rhs)
 {
-    self->unk00 = rhs->unk00;
+    self->pLocation = rhs->pLocation;
     BSFixedString_ctor_2(&self->unk08, &rhs->unk08);
     return self;
 }
@@ -4235,18 +4235,18 @@ Manager::Manager() : ArchivePrefix(this), cacheLocation(str_MemoryCacheLocation)
 
 // @f4 0x141b74b40
 namespace ns_BSResource_Archive2_Manager_MemoryCacheLocation_ctor {
-struct Object;
+struct MemoryCacheLocation;
 
-struct Object
+struct MemoryCacheLocation
 {
 	void** pVtable;
 };
 
 extern char str_MemoryCacheLocation[];
 extern void* BSResource_Archive2_Manager_MemoryCacheLocation_vftable[];
-void BSResource_MemoryFileLocation_ctor(Object*, void*);
+void BSResource_MemoryFileLocation_ctor(MemoryCacheLocation*, void*);
 
-Object* BSResource_Archive2_Manager_MemoryCacheLocation_ctor(Object* apThis)
+MemoryCacheLocation* BSResource_Archive2_Manager_MemoryCacheLocation_ctor(MemoryCacheLocation* apThis)
 {
 	BSResource_MemoryFileLocation_ctor(apThis, str_MemoryCacheLocation);
 	apThis->pVtable = BSResource_Archive2_Manager_MemoryCacheLocation_vftable;
@@ -4270,7 +4270,7 @@ namespace ns_BSResource_Archive2_ReaderStream_StandardContext_ctor {
 extern "C" void* BSSystemFileStreamer_GetThreadEventFlag(void* self);
 extern "C" void* memset_2(void* dst, int val, size_t size);
 
-struct Cls {
+struct StandardContext {
     uint8_t unk00[0x58];
     void* unk58;
     void* unk60;
@@ -4289,7 +4289,7 @@ struct Cls {
     uint32_t unkac;
 };
 
-extern "C" Cls* BSResource_Archive2_ReaderStream_StandardContext_ctor(Cls* self, void* ptr, uint32_t width, uint32_t height, uint32_t aOutputBufferSize, uint32_t aCompressedSize)
+extern "C" StandardContext* BSResource_Archive2_ReaderStream_StandardContext_ctor(StandardContext* self, void* ptr, uint32_t width, uint32_t height, uint32_t aOutputBufferSize, uint32_t aCompressedSize)
 {
     uint32_t r10d = width * height;
     self->unk68 = static_cast<uint8_t*>(ptr) + r10d;
@@ -4808,7 +4808,7 @@ BSResource::Archive2::AsyncReaderStream::~AsyncReaderStream() throw()
 // @f4 0x141b754e0
 namespace ns_BSResource_Archive2_BSALoader_dtor {
 // src: reasoned name
-struct First {
+struct AutoScrapBuffer {
     char unknown000[1];
 };
 
@@ -4817,23 +4817,23 @@ struct Second {
 };
 
 // An object with members at +0x30 and +0x38.  src: reasoned name
-struct Owner {
+struct BSALoader {
     char unknown000[0x30];
-    First first;
+    AutoScrapBuffer EntryBuffer;
     char unknown031[0x7];
-    Second second;
+    Second DataBuffer;
 
     void BSResource_Archive2_BSALoader_dtor();
 };
 
 void MemoryManager_AutoScrapBuffer_dtor(Second* second);
-void MemoryManager_AutoScrapBuffer_dtor(First* first);
+void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* first);
 
 // Tears the members down, last first.
-void Owner::BSResource_Archive2_BSALoader_dtor()
+void BSALoader::BSResource_Archive2_BSALoader_dtor()
 {
-    MemoryManager_AutoScrapBuffer_dtor(&second);
-    MemoryManager_AutoScrapBuffer_dtor(&first);
+    MemoryManager_AutoScrapBuffer_dtor(&DataBuffer);
+    MemoryManager_AutoScrapBuffer_dtor(&EntryBuffer);
 }
 }   // namespace ns_BSResource_Archive2_BSALoader_dtor
 
@@ -4843,13 +4843,13 @@ extern "C" {
     void BSFixedString_dtor(void* self);
 }
 
-struct TargetObject {
+struct Cursor {
     uint8_t unk00[0x156];
     uint16_t flag_156;
     uint8_t unk158[0x8];
 };
 
-extern "C" void BSResource_SDirectory2_Cursor_dtor(TargetObject* self)
+extern "C" void BSResource_SDirectory2_Cursor_dtor(Cursor* self)
 {
     if (self->flag_156 == 0) {
         BSFixedString_dtor((uint8_t*)self + 0x160);
@@ -4864,13 +4864,13 @@ extern "C" {
     void BSFixedString_dtor(void* self);
 }
 
-struct TargetObject {
+struct CursorWithEntry {
     uint8_t unk00[0x156];
     uint16_t flag_156;
     uint8_t unk158[0x8];
 };
 
-extern "C" void BSResource_Archive2_Index_CursorWithEntry_dtor(TargetObject* self)
+extern "C" void BSResource_Archive2_Index_CursorWithEntry_dtor(CursorWithEntry* self)
 {
     if (self->flag_156 == 0) {
         BSFixedString_dtor((uint8_t*)self + 0x160);
@@ -4881,7 +4881,7 @@ extern "C" void BSResource_Archive2_Index_CursorWithEntry_dtor(TargetObject* sel
 
 // @f4 0x141b75570
 namespace ns_BSResource_Archive2_DataReader_DataLoader_dtor {
-class SharedResource
+class Stream
 {
 public:
 	virtual void DeletingDestructor(uint32_t a_flags);  // 00
@@ -4904,17 +4904,17 @@ public:
 	long     state;  // 0C
 };
 
-class ResourceUser
+class DataLoader
 {
 public:
 	void MemoryManager_AutoScrapBuffer_dtor();  // base cleanup
 	void BSResource_Archive2_DataReader_DataLoader_dtor();
 
 	uint64_t        unk00;     // 00
-	SharedResource* resource;  // 08
+	Stream* resource;  // 08
 };
 
-void ResourceUser::BSResource_Archive2_DataReader_DataLoader_dtor()
+void DataLoader::BSResource_Archive2_DataReader_DataLoader_dtor()
 {
 	if (resource)
 		resource->Release();
@@ -4926,7 +4926,7 @@ void ResourceUser::BSResource_Archive2_DataReader_DataLoader_dtor()
 namespace ns_BSResource_Archive2_Index_Entry_dtor {
 void BSFixedString_dtor(void* object);
 
-struct Object {
+struct Entry {
     char unk00[0xe];
     unsigned short shared;  // 0e
     char unk10[8];
@@ -4935,7 +4935,7 @@ struct Object {
 };
 
 // src: reasoned; destroys the +0x18 member unless shared, then the +0x20 member. Name unknown.
-void BSResource_Archive2_Index_Entry_dtor(Object* object)
+void BSResource_Archive2_Index_Entry_dtor(Entry* object)
 {
     if (object->shared == 0) {
         BSFixedString_dtor(object->first);
@@ -4969,7 +4969,7 @@ struct RefObject
     }
 };
 
-struct Object
+struct Index
 {
     void* registeredSinkVtable;
     void* clearSinkVtable;
@@ -4986,7 +4986,7 @@ void BSTSmallIndexScatterTableUtil_DeleteTable(void* arg);
 extern void* BSTEventSink_BSResource_Archive2_ClearRegistryEvent_vftable;
 extern void* BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable;
 
-void BSResource_Archive2_Index_dtor(Object* object)
+void BSResource_Archive2_Index_dtor(Index* object)
 {
     uint32_t count = 0xff;
     RefObject** current = &object->entries830[256];
@@ -5133,7 +5133,7 @@ Manager::~Manager()
 // @f4 0x141b75890
 namespace ns_BSResource_Archive2_DataReader_StringLoader_dtor {
 // A reference-counted object whose count lives in the high bits.
-struct RefObject
+struct Stream
 {
     void** vtable;            // 0x00
     uint32_t field08;
@@ -5141,18 +5141,18 @@ struct RefObject
 };
 
 // The owner.
-struct Self
+struct StringLoader
 {
     unsigned char pad08[8];
-    RefObject* object;        // 0x08
+    Stream* object;        // 0x08
 };
 
-extern "C" void MemoryManager_AutoScrapBuffer_dtor(Self* self);
+extern "C" void MemoryManager_AutoScrapBuffer_dtor(StringLoader* self);
 
 // Releases one reference and destroys the object when the last one goes.
-extern "C" void BSResource_Archive2_DataReader_StringLoader_dtor(Self* self)
+extern "C" void BSResource_Archive2_DataReader_StringLoader_dtor(StringLoader* self)
 {
-    RefObject* object = self->object;
+    Stream* object = self->object;
     if (object != 0)
     {
         long old = object->count;
@@ -5166,7 +5166,7 @@ extern "C" void BSResource_Archive2_DataReader_StringLoader_dtor(Self* self)
         while ((old = _InterlockedCompareExchange((long*)&object->count, next, old)) != expected);
 
         if ((next & 0xfffff000) == 0)
-            ((void (*)(RefObject*, int))object->vtable[0])(object, 1);
+            ((void (*)(Stream*, int))object->vtable[0])(object, 1);
     }
 
     MemoryManager_AutoScrapBuffer_dtor(self);
@@ -5514,9 +5514,9 @@ void* ScalarDeletingDestructor(BSResource::AsyncStream* object, unsigned int fla
 
 // @f4 0x141b76110
 namespace ns_BSResource_SDirectory2_Cursor_scalar_deleting_dtor {
-struct Object;
+struct Cursor;
 
-struct Object
+struct Cursor
 {
     uint8_t pad0[0x156];
     unsigned short m156; // +0x156
@@ -5528,11 +5528,11 @@ struct Object
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, Cursor*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-Object* BSResource_SDirectory2_Cursor_scalar_deleting_dtor(Object* apArg1, int apArg2)
+Cursor* BSResource_SDirectory2_Cursor_scalar_deleting_dtor(Cursor* apArg1, int apArg2)
 {
     if (apArg1->m156 == 0)
     {
@@ -5553,9 +5553,9 @@ Object* BSResource_SDirectory2_Cursor_scalar_deleting_dtor(Object* apArg1, int a
 
 // @f4 0x141b76190
 namespace ns_BSResource_Archive2_Index_Entry_scalar_deleting_dtor {
-struct Object;
+struct Entry;
 
-struct Object
+struct Entry
 {
     uint8_t pad0[0xe];
     unsigned short me; // +0xe
@@ -5567,11 +5567,11 @@ struct Object
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, Entry*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-Object* BSResource_Archive2_Index_Entry_scalar_deleting_dtor(Object* apArg1, int apArg2)
+Entry* BSResource_Archive2_Index_Entry_scalar_deleting_dtor(Entry* apArg1, int apArg2)
 {
     if (apArg1->me == 0)
     {
@@ -5967,7 +5967,7 @@ namespace ns_BSTObjectArena_Add_Archive2 {
 // src: PDB 1.10.155
 struct BSStringPoolEntry;
 
-struct BSFixedStringData {
+struct BSFixedString {
     BSStringPoolEntry* pData;
 };
 
@@ -5984,10 +5984,10 @@ struct EntryHeader {
     unsigned short ChunkOffsetOrType;
 };
 
-struct IndexEntry {
+struct Entry {
     EntryHeader Header;
     char Buffer[16];
-    BSFixedStringData StringName;
+    BSFixedString StringName;
 };
 
 struct ObjectArena {
@@ -6001,13 +6001,13 @@ struct ObjectArena {
     unsigned int Size;
 };
 
-extern "C" IndexEntry* BSTObjectArena_Reserve_Archive2(ObjectArena* arena);
-extern "C" void BSFixedString_ctor_2(BSFixedStringData* dst, const BSFixedStringData* src);
+extern "C" Entry* BSTObjectArena_Reserve_Archive2(ObjectArena* arena);
+extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
 // BSTObjectArena<BSResource::Archive2::Index::Entry,BSTObjectArenaScrapAlloc,32>::Add  // src: PDB 1.10.155
-unsigned int BSTObjectArena_Add_Archive2(ObjectArena* arena, const IndexEntry* arElem)
+unsigned int BSTObjectArena_Add_Archive2(ObjectArena* arena, const Entry* arElem)
 {
-    IndexEntry* p = BSTObjectArena_Reserve_Archive2(arena);
+    Entry* p = BSTObjectArena_Reserve_Archive2(arena);
     if (p != nullptr) {
         p->Header.NameID.uiFile = arElem->Header.NameID.uiFile;
         p->Header.NameID.uiExt = arElem->Header.NameID.uiExt;
@@ -6026,7 +6026,7 @@ unsigned int BSTObjectArena_Add_Archive2(ObjectArena* arena, const IndexEntry* a
             char* outBuffer = p->Buffer;
             if (outBuffer != nullptr) {
                 *(BSStringPoolEntry**)outBuffer = *(BSStringPoolEntry**)&arElem->Buffer[0];
-                BSFixedString_ctor_2((BSFixedStringData*)&outBuffer[8], (const BSFixedStringData*)&arElem->Buffer[8]);
+                BSFixedString_ctor_2((BSFixedString*)&outBuffer[8], (const BSFixedString*)&arElem->Buffer[8]);
             }
         }
     }
@@ -7270,24 +7270,24 @@ template<> bool ArchiveTree::CursorInsertAt(Cursor& arCursor, const ArchiveEntry
 
 // @f4 0x141b77d60
 namespace ns_BSResource_Archive2_Index_CursorInsertAt {
-struct Arg1;
+struct CursorWithEntry;
 
-struct Member148_Arg1
+struct Entry
 {
 	char data[0x8];
 };
 
-struct Arg1
+struct CursorWithEntry
 {
 	char pad00[0x148];
-	Member148_Arg1 k148;
+	Entry E;
 };
 
-void BSBTreeFile_BPTree_CursorInsertAt_Archive2(unsigned __int64, Arg1*, unsigned __int64, void*, unsigned char);
+void BSBTreeFile_BPTree_CursorInsertAt_Archive2(unsigned __int64, CursorWithEntry*, unsigned __int64, void*, unsigned char);
 
-void BSResource_Archive2_Index_CursorInsertAt(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
+void BSResource_Archive2_Index_CursorInsertAt(unsigned __int64 auiArg0, CursorWithEntry* apArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
 {
-	BSBTreeFile_BPTree_CursorInsertAt_Archive2(auiArg0 + 0x1c38, apArg1, auiArg2, &apArg1->k148, (unsigned char)((unsigned char)auiArg3));
+	BSBTreeFile_BPTree_CursorInsertAt_Archive2(auiArg0 + 0x1c38, apArg1, auiArg2, &apArg1->E, (unsigned char)((unsigned char)auiArg3));
 }
 }   // namespace ns_BSResource_Archive2_Index_CursorInsertAt
 
@@ -7845,7 +7845,7 @@ bool BSBTreeFile::BPTree<
 // @f4 0x141b78430
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoClone {
 // The node the new object is built against.  src: reasoned name
-struct Node {
+struct AsyncReaderStream {
     char pad00[0x10];
 };
 
@@ -7866,13 +7866,13 @@ extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" __declspec(thread) int32_t etMemContextS;
 
 extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* state);
-extern "C" void* BSResource_Archive2_AsyncReaderStream_ctor_BSResourceArchive2(void* memory, Node* self);
+extern "C" void* BSResource_Archive2_AsyncReaderStream_ctor_BSResourceArchive2(void* memory, AsyncReaderStream* self);
 extern "C" void BSTSmartPointer_operator_assign_BSXAudio2DataSrc(Target* target, void* object);
 
 // Allocates a 0x38-byte object for the node and attaches it to the target,
 // bracketing the allocation with the per-thread allocation context word.
 // src: reasoned name
-void BSResource_Archive2_AsyncReaderStream_DoClone(Node* self, Target* target)
+void BSResource_Archive2_AsyncReaderStream_DoClone(AsyncReaderStream* self, Target* target)
 {
     ContextWord saved;
     saved.value = etMemContextS;
@@ -8554,13 +8554,13 @@ BSResource::ErrorCode BSResource::Archive2::DataReader::DataLoader::GetData(cons
 namespace ns_BSResource_Archive2_Index_GetDataFileAt_AsyncStream {
 extern "C" void BSTSmartPointer_operator_assign_BSResourceArchive2(void* self, void* entry);
 
-struct BSResource_Archive2_Index_GetDataFileAt_AsyncStream_Struct {
+struct Index {
     uint8_t unk00[0x830];
     uint8_t entries[0x1400];
     uint32_t count;
 };
 
-extern "C" bool BSResource_Archive2_Index_GetDataFileAt_AsyncStream(BSResource_Archive2_Index_GetDataFileAt_AsyncStream_Struct* self, void* value, uint32_t index)
+extern "C" bool BSResource_Archive2_Index_GetDataFileAt_AsyncStream(Index* self, void* value, uint32_t index)
 {
     bool valid = index < self->count;
     if (valid) {
@@ -10669,7 +10669,7 @@ void BSTSmallIndexScatterTable<NameTraits>::Resize(BSResource::ID* const& arCont
 
 // @f4 0x141b7b8d0
 namespace ns_BSBTreeFile_PGFSEDL_Search_Archive2 {
-struct EntryKey {
+struct ID {
     __forceinline uint64_t Id() const {
         return (static_cast<uint64_t>(high) << 32) | low;
     }
@@ -10679,21 +10679,21 @@ struct EntryKey {
     uint32_t type;
 };
 
-__forceinline bool KeyGreater(const EntryKey& left, const EntryKey& right) {
+__forceinline bool KeyGreater(const ID& left, const ID& right) {
     return (left.Id() > right.Id()) & (left.type == right.type) | (left.type > right.type);
 }
 
-__forceinline bool KeyEqual(const EntryKey& left, const EntryKey& right) {
+__forceinline bool KeyEqual(const ID& left, const ID& right) {
     return (left.Id() == right.Id()) & (left.type == right.type);
 }
 
 struct KeyedEntry {
-    EntryKey key;
+    ID key;
     uint8_t unk0c[0x1c];
 };
 
 struct KeyedTable {
-    bool BSBTreeFile_PGFSEDL_Search_Archive2(const EntryKey& key, uint32_t* index);
+    bool BSBTreeFile_PGFSEDL_Search_Archive2(const ID& key, uint32_t* index);
 
     KeyedEntry entries[0x66];
     uint8_t unkff0[0xc];
@@ -10701,7 +10701,7 @@ struct KeyedTable {
 };
 
 // Binary-searches the table; stores the insertion index and returns whether key exists.
-bool KeyedTable::BSBTreeFile_PGFSEDL_Search_Archive2(const EntryKey& key, uint32_t* index) {
+bool KeyedTable::BSBTreeFile_PGFSEDL_Search_Archive2(const ID& key, uint32_t* index) {
     uint32_t total = count & 0x7fffffff;
     uint32_t low = 0;
     uint32_t high = total;
@@ -10720,7 +10720,7 @@ bool KeyedTable::BSBTreeFile_PGFSEDL_Search_Archive2(const EntryKey& key, uint32
 
 // @f4 0x141b7b9f0
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_SetAt {
-struct Triple
+struct ID
 {
     uint32_t unknown000;
     uint32_t unknown004;
@@ -10729,13 +10729,13 @@ struct Triple
 
 struct Object
 {
-    Triple unknown000[204];
+    ID unknown000[204];
     void* unknown990[1];
 };
 
-void BSBTreeFile_PageBasics_BSResource_ID_4096_SetAt(Object* object, const Triple* source, void* value, uint32_t index)
+void BSBTreeFile_PageBasics_BSResource_ID_4096_SetAt(Object* object, const ID* source, void* value, uint32_t index)
 {
-    Triple* destination = &object->unknown000[index];
+    ID* destination = &object->unknown000[index];
     if (destination != nullptr)
     {
         destination->unknown000 = source->unknown000;
@@ -10748,7 +10748,7 @@ void BSBTreeFile_PageBasics_BSResource_ID_4096_SetAt(Object* object, const Tripl
 
 // @f4 0x141b7ba90
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight {
-struct ResourceID
+struct ID
 {
     uint32_t id;
     uint32_t type;
@@ -10757,7 +10757,7 @@ struct ResourceID
 
 struct InteriorNode
 {
-    ResourceID KeyA[204];
+    ID KeyA[204];
     uint8_t pad0990[8];
     uint64_t uiPageIndexA[205];
 };
@@ -10770,7 +10770,7 @@ void BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight(InteriorNode* apNode, 
     unsigned int count = auiEnd - auiStart;
     if (count)
     {
-        unsigned int keyBytes = count * sizeof(ResourceID);
+        unsigned int keyBytes = count * sizeof(ID);
         unsigned int indexBytes = count * sizeof(uint64_t);
         ((errno_t (*)(void*, size_t, const void*, size_t))imp_memmove_s)(apNode->KeyA + auiStart + 1, keyBytes, apNode->KeyA + auiStart, keyBytes);
         ((errno_t (*)(void*, size_t, const void*, size_t))imp_memmove_s)(apNode->uiPageIndexA + auiStart + 1, indexBytes, apNode->uiPageIndexA + auiStart, indexBytes);
@@ -10784,23 +10784,23 @@ namespace ns_BSBTreeFile_PGFSEDL_TryInsertAt_Archive2 {
 extern int (__cdecl *imp_memmove_s)(void*, size_t, const void*, size_t);
 #define memmove_s imp_memmove_s
 
-struct Element
+struct Entry
 {
     char data[0x28];
 };
 
-Element* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2(Element* self, const Element* source) throw();
+Entry* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2(Entry* self, const Entry* source) throw();
 
 struct SmallArray
 {
-    Element items[0x66];
+    Entry items[0x66];
     uint32_t pad[3];
     uint32_t countAndFlag;      // 0xffc
 
-    bool BSBTreeFile_PGFSEDL_TryInsertAt_Archive2(const Element* element, uint32_t index);
+    bool BSBTreeFile_PGFSEDL_TryInsertAt_Archive2(const Entry* element, uint32_t index);
 };
 
-bool SmallArray::BSBTreeFile_PGFSEDL_TryInsertAt_Archive2(const Element* element, uint32_t index)
+bool SmallArray::BSBTreeFile_PGFSEDL_TryInsertAt_Archive2(const Entry* element, uint32_t index)
 {
     uint32_t count = countAndFlag & 0x7fffffff;
     if (count < 0x66)
@@ -10808,10 +10808,10 @@ bool SmallArray::BSBTreeFile_PGFSEDL_TryInsertAt_Archive2(const Element* element
         uint32_t move = count - index;
         if (move != 0)
         {
-            uint32_t bytes = move * sizeof(Element);
+            uint32_t bytes = move * sizeof(Entry);
             memmove_s(&items[(uint64_t)index + 1], bytes, &items[index], bytes);
         }
-        Element* slot = &items[index];
+        Entry* slot = &items[index];
         if (slot)
             BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2(slot, element);
         uint32_t newCount = count + 1;
@@ -10976,19 +10976,19 @@ namespace BSBTreeFile
 
 // @f4 0x141b7bf60
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowRight {
-struct TreeKey {
+struct ID {
   unsigned file;
   unsigned extension;
   unsigned directory;
-  TreeKey(const TreeKey &key)
+  ID(const ID &key)
       : file(key.file), extension(key.extension), directory(key.directory) {}
-  void copyFrom(const TreeKey &source) {
+  void copyFrom(const ID &source) {
     memcpy_s(this, sizeof(*this), &source, sizeof(source));
   }
 };
 
 struct ArchiveTreePage {
-  TreeKey keys[204];
+  ID keys[204];
   ArchiveTreePage *children[205];
   unsigned char reserved[4];
   unsigned count;
@@ -11002,7 +11002,7 @@ extern void BSBTreeFile_PageBasics_BSResource_ID_4096_MoveRight(TreePage *, unsi
 extern void BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight(TreePage *, unsigned first, unsigned last);
 
 
-bool BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowRight(TreePage * __restrict right, TreePage *page, const TreeKey &key,
+bool BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowRight(TreePage * __restrict right, TreePage *page, const ID &key,
                    TreePage *child, unsigned index, TreePage *parent,
                    unsigned parentChild) {
   const unsigned capacity = 204;
@@ -11020,10 +11020,10 @@ bool BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowRight(TreePage * __res
       right->children[0] = page->children[retained];
       (parent->keys + parentChild)->copyFrom(page->keys[middle]);
       BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftRight(page, index, middle);
-      new (page->keys + index) TreeKey(key);
+      new (page->keys + index) ID(key);
       page->children[index + 1] = child;
     } else if (retained == index) {
-      new (parent->keys + parentChild) TreeKey(key);
+      new (parent->keys + parentChild) ID(key);
       BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(right, 0, page, retained, transfer - 1);
       right->children[0] = child;
     } else {
@@ -11031,7 +11031,7 @@ bool BSBTreeFile_PageBasics_BSResource_ID_4096_TryOverflowRight(TreePage * __res
       (parent->keys + parentChild)->copyFrom(page->keys[retained]);
       right->children[0] = page->children[retained + 1];
       BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(right, 0, page, retained + 1, slot);
-      new (right->keys + slot) TreeKey(key);
+      new (right->keys + slot) ID(key);
       right->children[slot + 1] = child;
       BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode(right, slot + 1, page, index, capacity - index);
     }

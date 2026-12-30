@@ -135,7 +135,7 @@ namespace ns_BGSProcedureForceGreet_CreateExecState {
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
-class LocalIProcedureTreeExecState;
+class IProcedureTreeExecState;
 
 // BSFixedString::BSFixedString
 void BSFixedString_ctor(void* apString) throw();
@@ -157,7 +157,7 @@ public:
     const char* m_pData;
 };
 
-class LocalIProcedureTreeExecState
+class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
@@ -173,7 +173,7 @@ public:
 struct LocalIBSTCreator
 {
     virtual void Unk00();
-    virtual LocalIProcedureTreeExecState* Create() const throw();
+    virtual IProcedureTreeExecState* Create() const throw();
 };
 
 struct FactoryEntry
@@ -229,11 +229,11 @@ LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState()
 
 extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState;
 
-struct LocalBGSProcedureLock { void* pad[7]; LocalIProcedureTreeExecState* BGSProcedureForceGreet_CreateExecState(); };
-LocalIProcedureTreeExecState* LocalBGSProcedureLock::BGSProcedureForceGreet_CreateExecState()
+struct BGSProcedureForceGreet { void* pad[7]; IProcedureTreeExecState* BGSProcedureForceGreet_CreateExecState(); };
+IProcedureTreeExecState* BGSProcedureForceGreet::BGSProcedureForceGreet_CreateExecState()
 {
     unsigned int uiHash;
-    LocalIProcedureTreeExecState* pState = 0;
+    IProcedureTreeExecState* pState = 0;
     const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().FindEntry(BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState, uiHash);
     if (pEntry)
     {
@@ -252,7 +252,7 @@ struct Result
     void* unknown000;
 };
 
-struct Object
+struct IProcedureTreeExecState
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -264,7 +264,7 @@ struct Object
 
 extern void* BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState;
 
-bool BGSProcedureForceGreet_ValidateExecState(void* context, Object* object)
+bool BGSProcedureForceGreet_ValidateExecState(void* context, IProcedureTreeExecState* object)
 {
     Result* result = object->unknown028();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState;
@@ -415,7 +415,7 @@ struct VTable {
     void* (__fastcall* func48)(void* self);
 };
 
-struct Obj {
+struct BGSProcedureForceGreet {
     VTable* vtable;
 };
 
@@ -424,14 +424,14 @@ struct Inner {
     void* ptr;
 };
 
-struct Arg {
-    uint64_t unk_field_3;
-    Inner* inner;
+struct BGSProcessContext {
+    uint64_t rParams;
+    Inner* rExecState;
 };
 
-extern "C" void BGSProcedureForceGreet_InitActorLocation(Obj* self, Arg* arg, void* out)
+extern "C" void BGSProcedureForceGreet_InitActorLocation(BGSProcedureForceGreet* self, BGSProcessContext* arg, void* out)
 {
-    Inner* inner = arg->inner;
+    Inner* inner = arg->rExecState;
     if (inner->ptr == nullptr) {
         self->vtable->func48(self);
     }
@@ -487,15 +487,15 @@ public:
 
 void BGSProcedureDialogueActivateExecState_Process(BGSProcedureDialogueActivateExecState* pState, BGSProcessContext& arContext);
 
-struct ProcessOwner
+struct Actor
 {
     char pad00[0x300];
-    void* pField300;  // 0x300
+    void* pCurrentProcess;  // 0x300
 };
 
 struct BGSProcessParams
 {
-    ProcessOwner* pOwner;
+    Actor* pOwner;
 };
 
 class BGSProcessContext
@@ -523,7 +523,7 @@ public:
 
 void BGSProcedureForceGreet::BGSProcedureForceGreet_Process(BGSProcessContext& arContext)
 {
-    if (arContext.pParams->pOwner->pField300)
+    if (arContext.pParams->pOwner->pCurrentProcess)
     {
         BGSProcedureDialogueActivateExecState* pState = arContext.pExecState;
         if (pState->hActorToSpeakTo.IsValid())
@@ -1028,11 +1028,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1041,7 +1041,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1071,9 +1071,9 @@ namespace ns_BGSProcedureForceGreet_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1099,7 +1099,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };

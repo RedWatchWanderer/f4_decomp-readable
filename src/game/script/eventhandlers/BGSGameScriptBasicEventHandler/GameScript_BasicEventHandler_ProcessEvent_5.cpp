@@ -259,7 +259,7 @@ struct EventSink
 	virtual int GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerModArmorWeaponEvent(const void* apEvent, void* apSource) = 0;
 };
 
-struct Handler : HandlerBase, EventSink
+struct BasicEventHandler : HandlerBase, EventSink
 {
 	virtual int GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerModArmorWeaponEvent(const void* apEvent, void* apSource);
 
@@ -270,7 +270,7 @@ struct Handler : HandlerBase, EventSink
 };
 
 // src: PC_PDB_2019 0x141459420
-int Handler::GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerModArmorWeaponEvent(const void* apEvent, void*)
+int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerModArmorWeaponEvent(const void* apEvent, void*)
 {
 	MemoryContextScope kContext(0x12);
 	unsigned __int64 uiHandle = pPolicy->GetHandleForObject(pPlayer_2->GetFormType(), pPlayer_2);

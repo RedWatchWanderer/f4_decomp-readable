@@ -482,7 +482,7 @@ struct FlagMap
         return result;
     }
 };
-struct UnlinkedScriptObject
+struct Object
 {
     unsigned char objectMetadata[0x98];
     FlagMap userFlags;
@@ -494,7 +494,7 @@ struct CompiledScriptLoader
     Store *store;
     StringTable stringTable;
 };
-bool BSScript_CompiledScriptLoader_ReadUserFlagInfo(CompiledScriptLoader *reader, UnlinkedScriptObject *object)
+bool BSScript_CompiledScriptLoader_ReadUserFlagInfo(CompiledScriptLoader *reader, Object *object)
 {
     bool ok = true;
     unsigned short count = 0;
@@ -2084,24 +2084,24 @@ public:
 };
 
 // A record of three strings, then 4-byte values and two pointers.
-struct StringRecord
+struct PropertyGroupInfo
 {
 	BSFixedString m_name00;   // 00
 	BSFixedString m_name08;   // 08
 	BSFixedString m_name10;   // 10
-	uint32_t      m_value18;  // 18
+	uint32_t      uiUserFlags;  // 18
 	uint32_t      unk1C;      // 1C
-	void*         m_ptr20;    // 20
-	void*         m_ptr28;    // 28
-	uint32_t      m_value30;  // 30
+	void*         PropertyNamesA_pScrapHeap;    // 20
+	void*         PropertyNamesA_pBuffer;    // 28
+	uint32_t      PropertyNamesA_uiAllocSize;  // 30
 	uint32_t      unk34;      // 34
-	uint32_t      m_value38;  // 38
+	uint32_t      PropertyNamesA_iSize;  // 38
 
-	void BSScript_UnlinkedTypes_PropertyGroupInfo_Swap(StringRecord* a_other);
+	void BSScript_UnlinkedTypes_PropertyGroupInfo_Swap(PropertyGroupInfo* a_other);
 };
 
 // Swaps two records member by member; the strings are swapped by moves through a temporary.
-void StringRecord::BSScript_UnlinkedTypes_PropertyGroupInfo_Swap(StringRecord* a_other)
+void PropertyGroupInfo::BSScript_UnlinkedTypes_PropertyGroupInfo_Swap(PropertyGroupInfo* a_other)
 {
 	{
 		BSFixedString temp;
@@ -2121,10 +2121,10 @@ void StringRecord::BSScript_UnlinkedTypes_PropertyGroupInfo_Swap(StringRecord* a
 		a_other->m_name10.BSFixedString_operator_assign_2(&m_name10);
 		m_name10.BSFixedString_operator_assign_2(&temp);
 	}
-	std::swap(a_other->m_value18, m_value18);
-	std::swap(a_other->m_value38, m_value38);
-	std::swap(a_other->m_ptr20, m_ptr20);
-	std::swap(a_other->m_ptr28, m_ptr28);
-	std::swap(a_other->m_value30, m_value30);
+	std::swap(a_other->uiUserFlags, uiUserFlags);
+	std::swap(a_other->PropertyNamesA_iSize, PropertyNamesA_iSize);
+	std::swap(a_other->PropertyNamesA_pScrapHeap, PropertyNamesA_pScrapHeap);
+	std::swap(a_other->PropertyNamesA_pBuffer, PropertyNamesA_pBuffer);
+	std::swap(a_other->PropertyNamesA_uiAllocSize, PropertyNamesA_uiAllocSize);
 }
 }   // namespace ns_BSScript_UnlinkedTypes_PropertyGroupInfo_Swap

@@ -214,7 +214,7 @@ public:
     ScopedLocation MakePathingLocation(const Actor*);
 };
 
-class PathStart : public BSPathingLocation {
+class BSPathingStart : public BSPathingLocation {
 public:
     void SetLocation(const BSPathingLocation& location) {
         unsigned char clientData = uiClientData;
@@ -228,7 +228,7 @@ class CombatPathingRequest {
 public:
     virtual ~CombatPathingRequest();
     unsigned refCount;
-    PathStart start;
+    BSPathingStart start;
     float startRadius;
     unsigned startFlags;
     NiPoint3 startDirection;

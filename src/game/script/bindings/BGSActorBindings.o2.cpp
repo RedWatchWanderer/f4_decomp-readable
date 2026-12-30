@@ -237,7 +237,7 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* frame, uint32_t index, uint32
 namespace ns_BSScript_TypeTraits_bool_GetFromStackFrame {
 struct StackFrames;
 
-struct ScriptFrame
+struct StackFrame
 {
     StackFrames* frames;
     std::aligned_storage<0x30, 8>::type frameState;
@@ -255,10 +255,10 @@ struct ScriptValue
     uint64_t data;
 };
 
-ScriptValue* BSScript_Stack_GetStackFrameVariable(StackFrames* stack, ScriptFrame* frame, uint32_t index, uint32_t pageHint);
+ScriptValue* BSScript_Stack_GetStackFrameVariable(StackFrames* stack, StackFrame* frame, uint32_t index, uint32_t pageHint);
 ScriptValueType BSScript_TypeInfo_GetRawType(const ScriptValue* value);
 
-bool BSScript_TypeTraits_bool_GetFromStackFrame(ScriptFrame* frame, uint32_t index, uint32_t pageHint)
+bool BSScript_TypeTraits_bool_GetFromStackFrame(StackFrame* frame, uint32_t index, uint32_t pageHint)
 {
     if (index < frame->variableCount)
     {
@@ -2958,7 +2958,7 @@ struct NativeFunctionOwner {
     void* handler;
 };
 
-struct ArgumentBlock {
+struct StackFrame {
     void* object;
     uint64_t field_08;
     uint64_t field_10;
@@ -2975,12 +2975,12 @@ extern void atexit_BSFixedString_QEmptyString_empty();
 
 void BSFixedString_ctor_char(BSFixedString* name, const char* text);
 void atexit_atonexit(void (*function)());
-int32_t BSScript_Stack_GetPageForFrame(void* object, ArgumentBlock* block);
-void* BSScript_Stack_GetStackFrameVariable(void* object, ArgumentBlock* block, int32_t zero, int32_t value);
+int32_t BSScript_Stack_GetPageForFrame(void* object, StackFrame* block);
+void* BSScript_Stack_GetStackFrameVariable(void* object, StackFrame* block, int32_t zero, int32_t value);
 void* BSScript_Variable_AsStringReference(void* object);
 uint64_t BSScript_NativeFunction1_StubHandler_CallStub_Actor_BSFixedString_0(void* first, void* handler, void* name, void* second, int32_t flag, void* last);
 
-uint64_t BSScript_NativeFunction1_Actor_void_BSFixedString_MarshallAndDispatch(NativeFunctionOwner* owner, void* first, void* second, int32_t flag, void* last, ArgumentBlock* block)
+uint64_t BSScript_NativeFunction1_Actor_void_BSFixedString_MarshallAndDispatch(NativeFunctionOwner* owner, void* first, void* second, int32_t flag, void* last, StackFrame* block)
 {
     int32_t value = BSScript_Stack_GetPageForFrame(block->object, block);
     BSFixedString* name;
@@ -3888,7 +3888,7 @@ struct NativeFunctionOwner {
     void* handler;
 };
 
-struct ArgumentBlock {
+struct StackFrame {
     void* object;
     uint64_t field_08;
     uint64_t field_10;
@@ -3905,12 +3905,12 @@ extern void atexit_BSFixedString_QEmptyString_empty();
 
 void BSFixedString_ctor_char(BSFixedString* name, const char* text);
 void atexit_atonexit(void (*function)());
-int32_t BSScript_Stack_GetPageForFrame(void* object, ArgumentBlock* block);
-void* BSScript_Stack_GetStackFrameVariable(void* object, ArgumentBlock* block, int32_t zero, int32_t value);
+int32_t BSScript_Stack_GetPageForFrame(void* object, StackFrame* block);
+void* BSScript_Stack_GetStackFrameVariable(void* object, StackFrame* block, int32_t zero, int32_t value);
 void* BSScript_Variable_AsStringReference(void* object);
 uint64_t BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BSFixedString(void* first, void* handler, void* name, void* second, int32_t flag, void* last);
 
-uint64_t BSScript_NativeFunction1_Actor_bool_BSFixedString_MarshallAndDispatch(NativeFunctionOwner* owner, void* first, void* second, int32_t flag, void* last, ArgumentBlock* block)
+uint64_t BSScript_NativeFunction1_Actor_bool_BSFixedString_MarshallAndDispatch(NativeFunctionOwner* owner, void* first, void* second, int32_t flag, void* last, StackFrame* block)
 {
     int32_t value = BSScript_Stack_GetPageForFrame(block->object, block);
     BSFixedString* name;
@@ -4733,7 +4733,7 @@ struct Holder
     void* unk50;
 };
 
-struct State
+struct StackFrame
 {
     void* unk00;
     uint8_t unk08[0x30];
@@ -4752,8 +4752,8 @@ extern int BSFixedString_QEmptyString_local_static_guard;
 extern const char str_empty[];
 extern uint8_t atexit_BSFixedString_QEmptyString_empty[];
 
-uint32_t BSScript_Stack_GetPageForFrame(void* object, State* state);
-void* BSScript_Stack_GetStackFrameVariable(void* object, State* state, uint32_t flag, uint32_t index);
+uint32_t BSScript_Stack_GetPageForFrame(void* object, StackFrame* state);
+void* BSScript_Stack_GetStackFrameVariable(void* object, StackFrame* state, uint32_t flag, uint32_t index);
 void* BSScript_Variable_AsStringReference(void* item);
 uint32_t BSScript_TypeInfo_GetRawType(void* item);
 void atexit_atonexit(void* data);
@@ -4761,7 +4761,7 @@ void BSFixedString_ctor_char(void* str, const char* text);
 void BSScript_NativeFunction2_StubHandler_CallStub_Actor_BSFixedString_float(void* a, void* b, void* c, float d, uint64_t e, uint32_t f, uint64_t g);
 }
 
-extern "C" void BSScript_NativeFunction2_MarshallAndDispatch_Actor(Holder* first, void* second, void* third, uint32_t fourth, uint64_t fifth, State* state)
+extern "C" void BSScript_NativeFunction2_MarshallAndDispatch_Actor(Holder* first, void* second, void* third, uint32_t fourth, uint64_t fifth, StackFrame* state)
 {
     uint32_t base = BSScript_Stack_GetPageForFrame(state->unk00, state);
     void* name;
@@ -6677,10 +6677,10 @@ struct TypeInfo
 
 TypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(const ObjectTypePointer& type, bool isArray);
 
-class TypeLookup
+class IVirtualMachine
 {
 public:
-    virtual ~TypeLookup();
+    virtual ~IVirtualMachine();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -6693,7 +6693,7 @@ public:
 };
 
 // Returns the array type of the script object type registered for form type 0x41.
-TypeInfo BSScript_ArrayWrapper_Actor_QTypeInfo(TypeLookup* lookup)
+TypeInfo BSScript_ArrayWrapper_Actor_QTypeInfo(IVirtualMachine* lookup)
 {
     ObjectTypePointer type;
     type.object = 0;
@@ -6983,9 +6983,9 @@ struct ScriptType
     }
 };
 
-struct TypeRegistry
+struct IVirtualMachine
 {
-    typedef bool (*FindType)(TypeRegistry*, uint32_t, ObjectTypePtr*);
+    typedef bool (*FindType)(IVirtualMachine*, uint32_t, ObjectTypePtr*);
     static const size_t FindTypeSlot = 0x48 / sizeof(FindType);
     const FindType* vtable;
 
@@ -6997,7 +6997,7 @@ struct TypeRegistry
 
 ScriptType BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(const ObjectTypePtr& type, bool isArray);
 
-ScriptType BSScript_TypeTraits_BGSPerk_QTypeInfo(TypeRegistry* registry)
+ScriptType BSScript_TypeTraits_BGSPerk_QTypeInfo(IVirtualMachine* registry)
 {
     ObjectTypePtr registeredType = { 0 };
     ScriptType result = registry->Find(0x5f, &registeredType)
@@ -7033,7 +7033,7 @@ struct Result
 
 Result* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(Result* out, Ref** in, int flag);
 
-class Source
+class IVirtualMachine
 {
 public:
     virtual void v0();
@@ -7048,7 +7048,7 @@ public:
     virtual bool Get(uint32_t id, Ref** out);
 };
 
-Result BSScript_TypeTraits_BGSTextureSet_QTypeInfo(Source* src)
+Result BSScript_TypeTraits_BGSTextureSet_QTypeInfo(IVirtualMachine* src)
 {
     Ref* ref = 0;
     Result tmp;
@@ -7293,9 +7293,9 @@ struct ScriptType
     }
 };
 
-struct TypeRegistry
+struct IVirtualMachine
 {
-    typedef bool (*FindType)(TypeRegistry*, uint32_t, ObjectTypePtr*);
+    typedef bool (*FindType)(IVirtualMachine*, uint32_t, ObjectTypePtr*);
     static const size_t FindTypeSlot = 0x48 / sizeof(FindType);
     const FindType* vtable;
 
@@ -7307,7 +7307,7 @@ struct TypeRegistry
 
 ScriptType BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(const ObjectTypePtr& type, bool isArray);
 
-ScriptType BSScript_TypeTraits_TESObjectARMO_QTypeInfo_BGSActorBindings(TypeRegistry* registry)
+ScriptType BSScript_TypeTraits_TESObjectARMO_QTypeInfo_BGSActorBindings(IVirtualMachine* registry)
 {
     ObjectTypePtr registeredType = { 0 };
     ScriptType result = registry->Find(0x1d, &registeredType)
@@ -7442,9 +7442,9 @@ struct ScriptType
     }
 };
 
-struct TypeRegistry
+struct IVirtualMachine
 {
-    typedef bool (*FindType)(TypeRegistry*, uint32_t, ObjectTypePtr*);
+    typedef bool (*FindType)(IVirtualMachine*, uint32_t, ObjectTypePtr*);
     static const size_t FindTypeSlot = 0x48 / sizeof(FindType);
     const FindType* vtable;
 
@@ -7456,7 +7456,7 @@ struct TypeRegistry
 
 ScriptType BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(const ObjectTypePtr& type, bool isArray);
 
-ScriptType BSScript_TypeTraits_SpellItem_QTypeInfo_BGSActorBindings_3(TypeRegistry* registry)
+ScriptType BSScript_TypeTraits_SpellItem_QTypeInfo_BGSActorBindings_3(IVirtualMachine* registry)
 {
     ObjectTypePtr registeredType = { 0 };
     ScriptType result = registry->Find(0x19, &registeredType)
@@ -8233,18 +8233,18 @@ extern Service* BSScript_Object_pHandlePolicy;
 
 struct Item;
 
-struct Owner
+struct Variable
 {
     bool BSScript_TypeTraits_TESRace_TypeMatches();
     bool IsReady();
 };
 
-int BSScript_TypeInfo_GetRawType(Owner* self);
-Item** BSScript_Variable_AsObjectReference(Owner* self);
+int BSScript_TypeInfo_GetRawType(Variable* self);
+Item** BSScript_Variable_AsObjectReference(Variable* self);
 void* BSScript_Object_GetHandle(Item* item);
 
-bool Owner::IsReady() { return BSScript_TypeInfo_GetRawType(this) == 1; }
-bool Owner::BSScript_TypeTraits_TESRace_TypeMatches()
+bool Variable::IsReady() { return BSScript_TypeInfo_GetRawType(this) == 1; }
+bool Variable::BSScript_TypeTraits_TESRace_TypeMatches()
 {
     bool ready = BSScript_TypeInfo_GetRawType(this) == 1;
     Item** slot = ready ? BSScript_Variable_AsObjectReference(this) : 0;

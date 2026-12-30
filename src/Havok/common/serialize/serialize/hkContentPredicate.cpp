@@ -7,25 +7,25 @@
 
 // @f4 0x1417fac80
 namespace ns_hkContentPredicate_ctor {
-struct Object;
+struct hkContentPredicate;
 
-struct Object
+struct hkContentPredicate
 {
-    unsigned short m0; // +0x0
+    unsigned short m_id; // +0x0
     uint8_t pad2[0x6];
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* m_predicateName; // +0x8
+    void* m_predicate; // +0x10
+    void* m_next; // +0x18
 };
 
 extern void* hkContentPredicate_m_head;
 
-Object* hkContentPredicate_ctor(Object* apArg1, unsigned short apArg2, void* apArg3, void* apArg4)
+hkContentPredicate* hkContentPredicate_ctor(hkContentPredicate* apArg1, unsigned short apArg2, void* apArg3, void* apArg4)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3;
-    apArg1->m10 = apArg4;
-    apArg1->m18 = hkContentPredicate_m_head;
+    apArg1->m_id = apArg2;
+    apArg1->m_predicateName = apArg3;
+    apArg1->m_predicate = apArg4;
+    apArg1->m_next = hkContentPredicate_m_head;
     hkContentPredicate_m_head = apArg1;
     return apArg1;
 }

@@ -59,7 +59,7 @@ void NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_RemoveAll(void* o
 
 extern char NiStream_ms_kCleanupCriticalSection;
 
-struct Context {
+struct NiStream {
     char pad0[0x340];
     uint32_t* array;      // 0x340
     uint32_t capacity;    // 0x348
@@ -70,7 +70,7 @@ struct Context {
     char obj378[0x40];    // 0x378
 };
 
-void NiStream_RemoveAllObjects(Context* ctx)
+void NiStream_RemoveAllObjects(NiStream* ctx)
 {
     EnterCriticalSection(&NiStream_ms_kCleanupCriticalSection);
     NiTLargeArray_RemoveAll(&ctx->obj358);
@@ -94,14 +94,14 @@ extern "C" __declspec(dllimport) int strncpy_s(char* dest, size_t size, const ch
 extern "C" void NiPath_Standardize(void* self);
 extern "C" void* NiFile_GetFile(void* self, int a, int b);
 
-struct Cls {
+struct NiStream {
     uint8_t unk00[0x208];
     char buf208[0x104];
     uint8_t unk30c[0x2e4];
     char buf5f0[0x104];
 };
 
-extern "C" bool NiStream_Save_char(Cls* self, const char* src)
+extern "C" bool NiStream_Save_char(NiStream* self, const char* src)
 {
     char* rdi = self->buf208;
     strcpy_s(rdi, 0x104, src);
@@ -318,9 +318,9 @@ void NiStream_SetLastError(Obj* self, int v) { self->m_value = v; }
 namespace ns_NiStream_LoadCString {
 extern "C" void* NiMalloc_uint64(int64_t size);
 
-struct Cls {
+struct NiStream {
     uint8_t unk00[0x398];
-    void* unk398;
+    void* m_pkIstr;
 };
 
 struct Reader {
@@ -328,9 +328,9 @@ struct Reader {
     uint64_t unk08;
 };
 
-extern "C" void NiStream_LoadCString(Cls* self, void** out)
+extern "C" void NiStream_LoadCString(NiStream* self, void** out)
 {
-    Reader* reader = static_cast<Reader*>(self->unk398);
+    Reader* reader = static_cast<Reader*>(self->m_pkIstr);
     int32_t count;
     void** vtbl = *reinterpret_cast<void***>(reader);
     uint64_t read = reinterpret_cast<uint64_t(*)(void*, int32_t*, int)>(vtbl[5])(reader, &count, 4);
@@ -338,7 +338,7 @@ extern "C" void NiStream_LoadCString(Cls* self, void** out)
     if (count > 0) {
         void* buf = NiMalloc_uint64(static_cast<int64_t>(count + 1));
         *out = buf;
-        Reader* reader2 = static_cast<Reader*>(self->unk398);
+        Reader* reader2 = static_cast<Reader*>(self->m_pkIstr);
         void** vtbl2 = *reinterpret_cast<void***>(reader2);
         uint64_t read2 = reinterpret_cast<uint64_t(*)(void*, void*, int64_t)>(vtbl2[5])(reader2, buf, static_cast<int64_t>(count));
         reader2->unk08 += read2;
@@ -634,19 +634,19 @@ uint32_t NiStream::GetLinkIDFromObject(const NiObject* object) const
 
 // @f4 0x141bb9fe0
 namespace ns_NiStream_ReadLinkID {
-struct Object;
-class Type1_398;
+struct NiStream;
+class NiBinaryStream;
 struct Local8;
 struct Type;
 struct Elem4_8;
 
-struct Object
+struct NiStream
 {
 	char pad00[0x398];
-	Type1_398* p398;
+	NiBinaryStream* m_pkIstr;
 };
 
-class Type1_398
+class NiBinaryStream
 {
 
 public:
@@ -656,7 +656,7 @@ public:
 	virtual void V3();
 	virtual void V4();
 	virtual unsigned __int64 V5(void*, unsigned int);
-	unsigned __int64 u8;
+	unsigned __int64 m_uiAbsoluteCurrentPos;
 };
 
 struct Local8
@@ -678,12 +678,12 @@ struct Elem4_8
 
 extern __declspec(thread) Type* pLinkIDAS;
 
-void NiStream_ReadLinkID(Object* apThis)
+void NiStream_ReadLinkID(NiStream* apThis)
 {
 	Local8 kLocal8;
-	Type1_398* p3982 = apThis->p398;
+	NiBinaryStream* p3982 = apThis->m_pkIstr;
 	unsigned __int64 r0 = p3982->V5(&kLocal8, 4);
-	p3982->u8 = p3982->u8 + r0;
+	p3982->m_uiAbsoluteCurrentPos = p3982->m_uiAbsoluteCurrentPos + r0;
 	Type* v1 = (Type*)pLinkIDAS;
 	unsigned int capacity2 = v1->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&v1->k0);
@@ -1175,7 +1175,7 @@ void* NiStream_CreateObjectByRTTI(void* key)
 
 // @f4 0x141bba680
 namespace ns_NiStream_SetFilePath {
-struct FileSettings
+struct NiStream
 {
     std::aligned_storage<0x5f0, 8>::type fileState;
     char path[260];
@@ -1185,7 +1185,7 @@ struct FileSettings
 
 void NiPath_Standardize(char* path);
 
-void FileSettings::NiStream_SetFilePath(const char* sourcePath)
+void NiStream::NiStream_SetFilePath(const char* sourcePath)
 {
     if (sourcePath && *sourcePath)
     {
@@ -1215,99 +1215,99 @@ uint8_t NiStream_GetNextSearchPath(uint64_t self, uint64_t pcPath)
 
 // @f4 0x141bba730
 namespace ns_NiStream_LoadHeader {
-struct NifInput {
-    virtual ~NifInput();
+struct NiBinaryStream {
+    virtual ~NiBinaryStream();
     virtual void seekRelative();
     virtual void seekAbsolute();
     virtual void position();
     virtual void size();
     virtual size_t readBytes(void* destination, size_t count);
-    size_t bytesRead;
+    size_t m_uiAbsoluteCurrentPos;
 
     void read(void* destination, unsigned count) {
-        bytesRead += readBytes(destination, count);
+        m_uiAbsoluteCurrentPos += readBytes(destination, count);
     }
 };
 
-struct NifHeaderState {
+struct NiStream {
     void* dispatch;
-    unsigned bsVersion;
+    unsigned m_BSStreamHeader_uiVersion;
     char author[64];
     char processScript[64];
     char exportScript[64];
     char maxFilePath[308];
-    unsigned version;
-    unsigned userVersion;
+    unsigned m_uiNifFileVersion;
+    unsigned m_uiNifFileUserDefinedVersion;
     char streamTables[0x110];
     char objects[0x80];
-    NifInput* input;
+    NiBinaryStream* m_pkIstr;
     char streamState[0x148];
-    unsigned error;
+    unsigned m_uiLastError;
     char message[260];
 
     bool fail(unsigned code, const char* reason) {
-        error = code;
+        m_uiLastError = code;
         strcpy_s(message, sizeof(message), reason);
         return false;
     }
 };
 
 extern unsigned NiStream_ms_uiNifMinVersion, NiStream_ms_uiNifMaxVersion, NiStream_ms_uiNifMinUserDefinedVersion, NiStream_ms_uiNifMaxUserDefinedVersion;
-extern void NiBinaryStream_GetLine(NifInput*, char*, unsigned);
+extern void NiBinaryStream_GetLine(NiBinaryStream*, char*, unsigned);
 extern void NiTLargeArray_SetSize(void*, unsigned);
 
-bool NiStream_LoadHeader(NifHeaderState* state) {
+bool NiStream_LoadHeader(NiStream* state) {
     char header[128];
-    NiBinaryStream_GetLine(state->input, header, sizeof(header));
+    NiBinaryStream_GetLine(state->m_pkIstr, header, sizeof(header));
     if (!strstr(header, "File Format"))
         return state->fail(2, "Not a NIF file");
 
-    state->input->read(&state->version, 4);
-    if (state->version < NiStream_ms_uiNifMinVersion)
+    state->m_pkIstr->read(&state->m_uiNifFileVersion, 4);
+    if (state->m_uiNifFileVersion < NiStream_ms_uiNifMinVersion)
         return state->fail(3, "NIF version is too old.");
-    if (state->version > NiStream_ms_uiNifMaxVersion)
+    if (state->m_uiNifFileVersion > NiStream_ms_uiNifMaxVersion)
         return state->fail(4, "Unknown NIF version.");
 
     unsigned char endian = 1;
-    if (state->version >= 0x14000003) {
-        state->input->read(&endian, 1);
+    if (state->m_uiNifFileVersion >= 0x14000003) {
+        state->m_pkIstr->read(&endian, 1);
         if (endian != 1)
             return state->fail(6, "Endian mismatch.");
     }
-    if (state->version >= 0x0a000108) {
-        state->input->read(&state->userVersion, 4);
-        if (state->version == 0x0a000165)
-            state->userVersion = 1;
+    if (state->m_uiNifFileVersion >= 0x0a000108) {
+        state->m_pkIstr->read(&state->m_uiNifFileUserDefinedVersion, 4);
+        if (state->m_uiNifFileVersion == 0x0a000165)
+            state->m_uiNifFileUserDefinedVersion = 1;
     }
-    if (state->userVersion < NiStream_ms_uiNifMinUserDefinedVersion)
+    if (state->m_uiNifFileUserDefinedVersion < NiStream_ms_uiNifMinUserDefinedVersion)
         return state->fail(3, "NIF user defined version is too old.");
-    if (state->userVersion > NiStream_ms_uiNifMaxUserDefinedVersion)
+    if (state->m_uiNifFileUserDefinedVersion > NiStream_ms_uiNifMaxUserDefinedVersion)
         return state->fail(4, "Unknown NIF user defined version.");
 
     unsigned objectCount;
-    state->input->read(&objectCount, 4);
+    state->m_pkIstr->read(&objectCount, 4);
     NiTLargeArray_SetSize(state->objects, objectCount);
-    state->bsVersion = 0;
-    if (state->version > 0x0a000100 && (state->version <= 0x0a000108 || state->userVersion)) {
-        if (state->version > 0x0a000101) {
-            state->input->read(&state->bsVersion, 4);
-            if (state->version == 0x0a000102)
-                state->version = 0x0a000101;
+    state->m_BSStreamHeader_uiVersion = 0;
+    if (state->m_uiNifFileVersion > 0x0a000100 && (state->m_uiNifFileVersion <= 0x0a000108 || state->m_uiNifFileUserDefinedVersion)) {
+        if (state->m_uiNifFileVersion > 0x0a000101) {
+            state->m_pkIstr->read(&state->m_BSStreamHeader_uiVersion, 4);
+            if (state->m_uiNifFileVersion == 0x0a000102)
+                state->m_uiNifFileVersion = 0x0a000101;
         }
         unsigned char length;
-        state->input->read(&length, 1);
-        state->input->read(state->author, length);
-        state->input->read(&length, 1);
-        state->input->read(state->processScript, length);
-        state->input->read(&length, 1);
-        state->input->read(state->exportScript, length);
-        if (state->bsVersion >= 103) {
-            state->input->read(&length, 1);
-            state->input->read(state->maxFilePath, length);
+        state->m_pkIstr->read(&length, 1);
+        state->m_pkIstr->read(state->author, length);
+        state->m_pkIstr->read(&length, 1);
+        state->m_pkIstr->read(state->processScript, length);
+        state->m_pkIstr->read(&length, 1);
+        state->m_pkIstr->read(state->exportScript, length);
+        if (state->m_BSStreamHeader_uiVersion >= 103) {
+            state->m_pkIstr->read(&length, 1);
+            state->m_pkIstr->read(state->maxFilePath, length);
         }
-        if (state->bsVersion < 72)
+        if (state->m_BSStreamHeader_uiVersion < 72)
             return state->fail(3, "NIF BSversion is too old");
-        if (state->bsVersion > 130)
+        if (state->m_BSStreamHeader_uiVersion > 130)
             return state->fail(4, "NIF BSversion is newer than is currently supported!");
     }
     return true;
@@ -1692,7 +1692,7 @@ bool NiStream::LoadStream()
 
 // @f4 0x141bbb0e0
 namespace ns_NiStream_SaveStream {
-struct Object;
+struct NiStream;
 
 struct Record {
     virtual void unk00();
@@ -1725,12 +1725,12 @@ struct Record {
     virtual void unkd8();
     virtual void unke0();
     virtual void unke8();
-    virtual void unkf0(Object* stream);
+    virtual void unkf0(NiStream* stream);
 
     long refCount;
 };
 
-struct BinaryStream {
+struct NiBinaryStream {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1745,7 +1745,7 @@ struct ObjectSizes {
     uint32_t changedCount;
 };
 
-struct Object {
+struct NiStream {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1770,32 +1770,32 @@ struct Object {
     virtual void unka8(uint64_t value);
 
     uint8_t unk08Data[0x318];
-    Record** objects;
-    uint32_t unk328;
-    uint32_t objectCount;
-    uint32_t unk330;
-    uint32_t unk334;
-    ObjectSizes objectSizes;
+    Record** m_kObjects_m_pBase;
+    uint32_t m_kObjects_m_uiMaxSize;
+    uint32_t m_kObjects_m_uiSize;
+    uint32_t m_kObjects_m_uiESize;
+    uint32_t m_kObjects_m_uiGrowBy;
+    ObjectSizes m_kObjectSizes;
     uint8_t unk354[0x44];
-    BinaryStream* outputStream;
+    NiBinaryStream* m_pkOstr;
     void* inputStream;
     void* resourceBuckets;
 };
 
 void NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(ObjectSizes* sizes, uint32_t count);
-void NiStream_SaveRTTI(Object* stream);
-void NiStream_SaveFixedStringTable(Object* stream);
-void NiStream_UpdateObjectGroups(Object* stream);
-void NiStream_SaveObjectGroups(Object* stream);
+void NiStream_SaveRTTI(NiStream* stream);
+void NiStream_SaveFixedStringTable(NiStream* stream);
+void NiStream_UpdateObjectGroups(NiStream* stream);
+void NiStream_SaveObjectGroups(NiStream* stream);
 void NiTMapBase_RemoveAll_NiObject_uint(void* chains);
 
 // src: PC_PDB_2019 0x141bbb0e0
-bool NiStream_SaveStream(Object* stream)
+bool NiStream_SaveStream(NiStream* stream)
 {
     stream->unk80();
 
-    ObjectSizes* sizes = &stream->objectSizes;
-    NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(sizes, stream->objectCount);
+    ObjectSizes* sizes = &stream->m_kObjectSizes;
+    NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(sizes, stream->m_kObjects_m_uiSize);
 
     stream->unk68();
     NiStream_SaveRTTI(stream);
@@ -1806,12 +1806,12 @@ bool NiStream_SaveStream(Object* stream)
     NiStream_SaveObjectGroups(stream);
 
     uint32_t i = 0;
-    while (i < stream->objectCount)
+    while (i < stream->m_kObjects_m_uiSize)
     {
-        Record* object = stream->objects[i];
-        uint64_t before = stream->outputStream->unk18();
+        Record* object = stream->m_kObjects_m_pBase[i];
+        uint64_t before = stream->m_pkOstr->unk18();
         object->unkf0(stream);
-        uint64_t after = stream->outputStream->unk18();
+        uint64_t after = stream->m_pkOstr->unk18();
         uint32_t delta = (uint32_t)(after - before);
 
         if (i >= sizes->count)
@@ -1842,12 +1842,12 @@ bool NiStream_SaveStream(Object* stream)
     stream->unka8(link);
 
     uint32_t j = 0;
-    while (j < stream->objectCount)
+    while (j < stream->m_kObjects_m_uiSize)
     {
-        Record* object = stream->objects[j];
+        Record* object = stream->m_kObjects_m_pBase[j];
         if (object)
         {
-            stream->objects[j] = 0;
+            stream->m_kObjects_m_pBase[j] = 0;
             long count0 = _InterlockedDecrement(&object->refCount);
             if (count0 == 0)
                 object->unk08();
@@ -1855,8 +1855,8 @@ bool NiStream_SaveStream(Object* stream)
         ++j;
     }
 
-    stream->objectCount = 0;
-    stream->unk330 = 0;
+    stream->m_kObjects_m_uiSize = 0;
+    stream->m_kObjects_m_uiESize = 0;
     NiTMapBase_RemoveAll_NiObject_uint(&stream->resourceBuckets);
     return true;
 }
@@ -2191,7 +2191,7 @@ extern "C" __declspec(dllimport) void EnterCriticalSection(void* aLock);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void* aLock);
 
 // The owner.  src: reasoned name
-struct Self
+struct NiStream
 {
     char pad000[0x318];
     char m_sub318[0x90];  // 0x318
@@ -2200,7 +2200,7 @@ struct Self
 
 // Resets the sub-object under the global lock.
 // src: reasoned name
-void NiStream_FreeLoadData(Self* self)
+void NiStream_FreeLoadData(NiStream* self)
 {
     EnterCriticalSection(NiStream_ms_kCleanupCriticalSection);
     NiTLargeArray_RemoveAll((char*)self + 0x318);
@@ -2573,38 +2573,38 @@ void NiStream::LoadObjectGroups()
 
 // @f4 0x141bbc760
 namespace ns_NiStream_SaveObjectGroups {
-struct Cls {
+struct NiStream {
     uint8_t unk00[0x1d0];
     uint32_t unk1d0;
     uint8_t unk1d4[4];
-    void* unk1d8;
+    void* m_kGroups_ExtendedBuffer_Core_Buffer;
     uint8_t unk1e0[0x18];
-    uint32_t unk1f8;
+    uint32_t m_kGroups_iSize;
     uint8_t unk1fc[0x1a4];
-    void* unk3a0;
+    void* m_pkOstr;
 };
 
-extern "C" void NiStream_SaveObjectGroups(Cls* self)
+extern "C" void NiStream_SaveObjectGroups(NiStream* self)
 {
-    uint32_t eax = self->unk1f8;
-    void* rbx = self->unk3a0;
+    uint32_t eax = self->m_kGroups_iSize;
+    void* rbx = self->m_pkOstr;
     void* rdi = self;
     uint32_t local = eax - 1;
     void** vtbl = *reinterpret_cast<void***>(rbx);
     uint64_t rax = reinterpret_cast<uint64_t(*)(void*, uint32_t*, uint32_t)>(vtbl[6])(rbx, &local, 4);
     uint32_t ebp = 1;
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += rax;
-    if (self->unk1f8 <= ebp) {
+    if (self->m_kGroups_iSize <= ebp) {
         return;
     }
     do {
         void* rax2;
         if (self->unk1d0 & 0x80000000U) {
-            rax2 = &self->unk1d8;
+            rax2 = &self->m_kGroups_ExtendedBuffer_Core_Buffer;
         } else {
-            rax2 = self->unk1d8;
+            rax2 = self->m_kGroups_ExtendedBuffer_Core_Buffer;
         }
-        void* rbx2 = self->unk3a0;
+        void* rbx2 = self->m_pkOstr;
         uint32_t ecx = ebp;
         void* rdx = reinterpret_cast<void**>(rax2)[ecx];
         uint32_t eax3 = *reinterpret_cast<uint32_t*>(rdx);
@@ -2613,7 +2613,7 @@ extern "C" void NiStream_SaveObjectGroups(Cls* self)
         uint64_t rax4 = reinterpret_cast<uint64_t(*)(void*, uint32_t*, uint32_t)>(vtbl2[6])(rbx2, &local, 4);
         ++ebp;
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx2) + 8) += rax4;
-    } while (ebp < self->unk1f8);
+    } while (ebp < self->m_kGroups_iSize);
 }
 }   // namespace ns_NiStream_SaveObjectGroups
 
@@ -4578,20 +4578,20 @@ namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstE
 // otherwise the string goes into the first empty slot, or is appended (growing by the grow-by
 // amount when full). Returns the slot index.
 
-struct FixedName
+struct BSFixedString
 {
-    ~FixedName() throw() { BSFixedString_dtor(); }
+    ~BSFixedString() throw() { BSFixedString_dtor(); }
 
-    FixedName* BSFixedString_ctor_char(const char* a_text) throw();
+    BSFixedString* BSFixedString_ctor_char(const char* a_text) throw();
     void BSFixedString_dtor() throw();
-    void BSFixedString_operator_assign(const FixedName& a_other) throw();
+    void BSFixedString_operator_assign(const BSFixedString& a_other) throw();
 
     void* data;
 };
 
-inline bool IsEmptyName(const FixedName& a_name)
+inline bool IsEmptyName(const BSFixedString& a_name)
 {
-    FixedName empty;
+    BSFixedString empty;
     return a_name.data == empty.BSFixedString_ctor_char(0)->data;
 }
 
@@ -4600,18 +4600,18 @@ class FixedNameArray
 public:
     virtual void Unk_00();
 
-    unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(const FixedName& a_name);
+    unsigned int NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(const BSFixedString& a_name);
     void NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetSize(unsigned int a_size) throw();
-    void NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(unsigned int a_index, const FixedName& a_name) throw();
+    void NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetAt(unsigned int a_index, const BSFixedString& a_name) throw();
 
-    FixedName* data;
+    BSFixedString* data;
     unsigned int capacity;
     unsigned int size;
     unsigned int used;
     unsigned int growBy;
 };
 
-unsigned int FixedNameArray::NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(const FixedName& a_name)
+unsigned int FixedNameArray::NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_AddFirstEmpty(const BSFixedString& a_name)
 {
     if (IsEmptyName(a_name)) {
         return 0xffffffff;
@@ -4620,8 +4620,8 @@ unsigned int FixedNameArray::NiTLargeArray_BSFixedString_NiTNewInterface_BSFixed
     for (i = 0; i < size; ++i) {
         bool isEmpty;
         {
-            FixedName empty;
-            FixedName* emptyName = empty.BSFixedString_ctor_char(0);
+            BSFixedString empty;
+            BSFixedString* emptyName = empty.BSFixedString_ctor_char(0);
             isEmpty = data[i].data == emptyName->data;
         }
         if (isEmpty) {

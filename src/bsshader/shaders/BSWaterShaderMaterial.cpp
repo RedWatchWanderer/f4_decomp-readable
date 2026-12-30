@@ -315,11 +315,11 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-class BSWaterShaderMaterial_ctor_ {
+class BSWaterShaderMaterial {
     char unknown[0x168];
 
 public:
-    BSWaterShaderMaterial_ctor_() throw();
+    BSWaterShaderMaterial() throw();
 
     static void* operator new(size_t size) throw()
     {
@@ -329,12 +329,12 @@ public:
         return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
     }
 
-    BSWaterShaderMaterial_ctor_* BSWaterShaderMaterial_Create();
+    BSWaterShaderMaterial* BSWaterShaderMaterial_Create();
 };
 
-BSWaterShaderMaterial_ctor_* BSWaterShaderMaterial_ctor_::BSWaterShaderMaterial_Create()
+BSWaterShaderMaterial* BSWaterShaderMaterial::BSWaterShaderMaterial_Create()
 {
-    return new BSWaterShaderMaterial_ctor_;
+    return new BSWaterShaderMaterial;
 }
 }   // namespace ns_BSWaterShaderMaterial_Create
 
@@ -358,23 +358,23 @@ unsigned int BSWaterShaderMaterial_GetType(const BSWaterShaderMaterial*)
 namespace ns_BSWaterShaderMaterial_CreateDefault {
 extern void* BSWaterShaderMaterial_pWaterDefault;
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
-struct Description {
+struct BSShaderMaterial {
     char data[0xb8];
 };
-struct LocalDescription {
+struct BSWaterShaderMaterial {
     char data[0x168];
 };
-void BSWaterShaderMaterial_ctor(LocalDescription* description);
-void BSWaterShaderMaterial_dtor(LocalDescription* description);
-void* BSMaterialManager_RegisterMaterial(void* factory, Description* description, void* a, void* b);
+void BSWaterShaderMaterial_ctor(BSWaterShaderMaterial* description);
+void BSWaterShaderMaterial_dtor(BSWaterShaderMaterial* description);
+void* BSMaterialManager_RegisterMaterial(void* factory, BSShaderMaterial* description, void* a, void* b);
 
 // Creates the object at 0x146732cd8 once, from a description built by BSWaterShaderMaterial_ctor.
 void BSWaterShaderMaterial_CreateDefault()
 {
     if (!BSWaterShaderMaterial_pWaterDefault) {
-        LocalDescription description;
+        BSWaterShaderMaterial description;
         BSWaterShaderMaterial_ctor(&description);
-        BSWaterShaderMaterial_pWaterDefault = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, reinterpret_cast<Description*>(&description), 0, 0);
+        BSWaterShaderMaterial_pWaterDefault = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, reinterpret_cast<BSShaderMaterial*>(&description), 0, 0);
         BSWaterShaderMaterial_dtor(&description);
     }
 }
@@ -423,14 +423,14 @@ uint32_t BSCRC32_CRC_BSWaterShaderMaterial(const void* object, uint32_t seed, vo
 
 // @f4 0x14288aab0
 namespace ns_BSWaterShaderMaterial_ComputeCRC32_Databuffer_ctor {
-struct Object;
+struct Databuffer;
 
-struct Memberb0_Object
+struct NiPlane
 {
 	char data[0x8];
 };
 
-struct Object
+struct Databuffer
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
@@ -454,12 +454,12 @@ struct Object
 	unsigned __int64 u98;
 	unsigned __int64 ua0;
 	unsigned __int64 ua8;
-	Memberb0_Object kb0;
+	NiPlane kReflectPlane;
 };
 
 void NiPlane_ctor(void*);
 
-Object* BSWaterShaderMaterial_ComputeCRC32_Databuffer_ctor(Object* apThis)
+Databuffer* BSWaterShaderMaterial_ComputeCRC32_Databuffer_ctor(Databuffer* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 0;
@@ -483,7 +483,7 @@ Object* BSWaterShaderMaterial_ComputeCRC32_Databuffer_ctor(Object* apThis)
 	apThis->u98 = 0;
 	apThis->ua0 = 0;
 	apThis->ua8 = 0;
-	NiPlane_ctor(&apThis->kb0);
+	NiPlane_ctor(&apThis->kReflectPlane);
 	return apThis;
 }
 }   // namespace ns_BSWaterShaderMaterial_ComputeCRC32_Databuffer_ctor

@@ -68,7 +68,7 @@ struct Handle {
     uint32_t uiHandle;
 };
 
-struct BestTarget {
+struct FindNearestObjectiveFunctor {
     void* pField00;
     void* pField08;
     Handle kHandle;
@@ -76,7 +76,7 @@ struct BestTarget {
 };
 
 struct TargetFunctor {
-    BestTarget* pBest;
+    FindNearestObjectiveFunctor* pBest;
     void** ppField08;
     void** ppField10;
 };

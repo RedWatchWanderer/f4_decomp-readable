@@ -30,22 +30,22 @@ uint64_t NiQuatTransform_LoadBinary(uint64_t self, uint64_t kStream)
 }
 
 // @f4 0x141c1c050
-struct Stream
+struct NiBinaryStream
 {
-    virtual ~Stream();
+    virtual ~NiBinaryStream();
     virtual void Close();
     virtual void Flush();
     virtual void Seek();
     virtual void Tell();
     virtual void Write();
     virtual size_t Read(void* destination, uint32_t size);
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 struct LoadContext
 {
     uint8_t contextState[0x3a0];
-    Stream* stream;
+    NiBinaryStream* stream;
 };
 
 struct Position
@@ -53,7 +53,7 @@ struct Position
     float x, y, z;
 };
 
-struct Rotation
+struct NiQuaternion
 {
     float x, y, z, w;
 };
@@ -61,19 +61,19 @@ struct Rotation
 struct Transform
 {
     Position position;
-    Rotation rotation;
+    NiQuaternion rotation;
     float scale;
 };
 
 void NiPoint3_SaveBinary(Position* position, LoadContext* context);
-void NiQuaternion_SaveBinary(Rotation* rotation, LoadContext* context);
+void NiQuaternion_SaveBinary(NiQuaternion* rotation, LoadContext* context);
 
 void NiQuatTransform_SaveBinary(Transform* transform, LoadContext* context)
 {
     NiPoint3_SaveBinary(&transform->position, context);
     NiQuaternion_SaveBinary(&transform->rotation, context);
-    Stream* stream = context->stream;
-    stream->position += stream->Read(&transform->scale, sizeof(transform->scale));
+    NiBinaryStream* stream = context->stream;
+    stream->m_uiAbsoluteCurrentPos += stream->Read(&transform->scale, sizeof(transform->scale));
 }
 
 // @f4 0x142af0930

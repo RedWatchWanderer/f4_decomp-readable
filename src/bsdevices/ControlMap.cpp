@@ -154,7 +154,7 @@ uint32_t BSFixedString_QLength(Scratch* scratch);
 
 struct Source;
 
-struct Owner
+struct ControlMap
 {
     bool ControlMap_DoRemapButton(const void* source, uint32_t pass, uint32_t limit, Scratch* scratch, uint32_t* next);
     bool ControlMap_RemapButton(Source* source, uint32_t pass, uint32_t limit);
@@ -162,7 +162,7 @@ struct Owner
 
 // Runs one pass over the source.  For passes 0 and 1 a successful run is followed by the opposite pass, and
 // then by a pass over whatever that left in the scratch buffer.
-bool Owner::ControlMap_RemapButton(Source* source, uint32_t pass, uint32_t limit)
+bool ControlMap::ControlMap_RemapButton(Source* source, uint32_t pass, uint32_t limit)
 {
     Scratch scratch;
     BSFixedString_ctor(&scratch);
@@ -207,7 +207,7 @@ struct UserEventMappingArray : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
 
-struct ControlMapInputContext
+struct InputContext
 {
     UserEventMappingArray DeviceMappings[3];  // +0x00
 };
@@ -215,7 +215,7 @@ struct ControlMapInputContext
 struct ControlMap
 {
     char singletonGap;                        // +0x00, storage of the singleton base
-    ControlMapInputContext* pControlMapA[33]; // +0x08
+    InputContext* pControlMapA[33]; // +0x08
 };
 
 // BSFile: an NiBinaryStream/NiFile specialized for the game's files.  src: PDB 1.10.155
@@ -284,7 +284,7 @@ void __fastcall ControlMap_LoadRemappingsFromFile(ControlMap* controlMap)
             ControlMap_SetMappings(controlMap, device, pbufferA, 0x200);
             ControlMap_RefreshLinkedMappings(controlMap);
 
-            ControlMapInputContext* context = controlMap->pControlMapA[0];
+            InputContext* context = controlMap->pControlMapA[0];
             compare = ControlMap_MappingsValueCompFunc;
             UserEventMappingArray* mappings = &context->DeviceMappings[device];
             unsigned int size = mappings->size;
@@ -920,7 +920,7 @@ struct NamedItem {
     uint32_t extra;
 };
 
-struct NamedItemArray : BSTArrayHeapAllocator, BSTArrayBase {
+struct InputContext : BSTArrayHeapAllocator, BSTArrayBase {
     NamedItem* begin() throw()
     {
         NamedItem* result = 0;
@@ -939,19 +939,19 @@ struct NamedItemArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct ItemTable {
+struct ControlMap {
     bool ControlMap_GetMappingFromEventName(const BSFixedString& name, int32_t group, int32_t list, NamedItem* result) throw();
 
     uint64_t unk00;
-    NamedItemArray* groups[1];
+    InputContext* groups[1];
 };
 
 // Finds the item with the given name in one list of one group and copies it out; false when it is not there.
-bool ItemTable::ControlMap_GetMappingFromEventName(const BSFixedString& name, int32_t group, int32_t list, NamedItem* result) throw()
+bool ControlMap::ControlMap_GetMappingFromEventName(const BSFixedString& name, int32_t group, int32_t list, NamedItem* result) throw()
 {
-    NamedItemArray* lists = groups[group];
+    InputContext* lists = groups[group];
     if (lists) {
-        NamedItemArray& items = lists[list];
+        InputContext& items = lists[list];
         NamedItem* item = items.begin();
         NamedItem* last = items.end();
         for (; item != last; ++item) {
@@ -1162,13 +1162,13 @@ bool ControlMap_MappingsIndexEqualsFunc(const Record* record, unsigned char expe
 // @f4 0x141b2a190
 namespace ns_ControlMap_MappingsValueCompFunc {
 // src: reasoned layout: an ordering key at +8
-struct Item {
+struct UserEventMapping {
     void* unk00;  // 00
     int key;      // 08
 };
 
 // src: reasoned; three-way comparison of the two keys (-1, 0, 1). Name unknown.
-int ControlMap_MappingsValueCompFunc(const Item* a, const Item* b)
+int ControlMap_MappingsValueCompFunc(const UserEventMapping* a, const UserEventMapping* b)
 {
     int result = 0;
     if (a->key < b->key) {
@@ -1666,15 +1666,15 @@ namespace ns_ControlMap_InputContext_ctor {
 void BSTArrayHeapAllocator_ctor(uint8_t* field);
 void BSTArrayBase_ctor(uint8_t* field);
 
-struct Item
+struct InputContext
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010[8];
 };
 
-Item* ControlMap_InputContext_ctor(Item* object)
+InputContext* ControlMap_InputContext_ctor(InputContext* object)
 {
-    Item* current = object;
+    InputContext* current = object;
     for (int count = 2; count >= 0; --count)
     {
         BSTArrayHeapAllocator_ctor(current->unknown000);
@@ -1692,23 +1692,23 @@ struct StringEntry;
 
 void BSFixedString_ctor_2(FixedString* destination, const FixedString* source);
 
-struct NamedRecord
+struct LinkedMapping
 {
     FixedString name;
-    uint32_t category;
-    uint32_t flags;
-    uint32_t priority;
+    uint32_t eLinkedMappingContext;
+    uint32_t eDevice;
+    uint32_t eLinkFromContext;
     FixedString description;
 
-    NamedRecord* ControlMap_LinkedMapping_ctor(const NamedRecord& source);
+    LinkedMapping* ControlMap_LinkedMapping_ctor(const LinkedMapping& source);
 };
 
-NamedRecord* NamedRecord::ControlMap_LinkedMapping_ctor(const NamedRecord& source)
+LinkedMapping* LinkedMapping::ControlMap_LinkedMapping_ctor(const LinkedMapping& source)
 {
     BSFixedString_ctor_2(&name, &source.name);
-    category = source.category;
-    flags = source.flags;
-    priority = source.priority;
+    eLinkedMappingContext = source.eLinkedMappingContext;
+    eDevice = source.eDevice;
+    eLinkFromContext = source.eLinkFromContext;
     BSFixedString_ctor_2(&description, &source.description);
     return this;
 }
@@ -1718,23 +1718,23 @@ NamedRecord* NamedRecord::ControlMap_LinkedMapping_ctor(const NamedRecord& sourc
 namespace ns_ControlMap_LinkedMapping_ctor_2 {
 // ControlMap_LinkedMapping_ctor_2: runs BSFixedString_ctor on itself and BSFixedString_ctor on its part at +0x18; returns itself.
 // src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
+struct BSFixedString {
+    uint64_t pData;  // 00
 
     void BSFixedString_ctor();
 };
 
-struct Object {
-    uint64_t unk00;  // 00
+struct LinkedMapping {
+    uint64_t strLinkedMappingName;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    Part part;  // 18
+    BSFixedString part;  // 18
 
     void BSFixedString_ctor();
-    Object* ControlMap_LinkedMapping_ctor_2();
+    LinkedMapping* ControlMap_LinkedMapping_ctor_2();
 };
 
-Object* Object::ControlMap_LinkedMapping_ctor_2()
+LinkedMapping* LinkedMapping::ControlMap_LinkedMapping_ctor_2()
 {
     BSFixedString_ctor();
     part.BSFixedString_ctor();
@@ -1746,24 +1746,24 @@ Object* Object::ControlMap_LinkedMapping_ctor_2()
 namespace ns_ControlMap_UserEventMapping_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct LocalBSFixedString {
-    void* unk00;
-    uint32_t unk08;
-    uint8_t unk0c;
-    uint8_t unk0d;
-    uint8_t unk0e;
+struct UserEventMapping {
+    void* EventID;
+    uint32_t iInputKey;
+    uint8_t byIndexInContext;
+    uint8_t bRemappable;
+    uint8_t bLinked;
     uint8_t pad0f;
-    uint32_t unk10;
+    uint32_t eUserEventGroupFlag;
 };
 
-extern "C" LocalBSFixedString* ControlMap_UserEventMapping_ctor(LocalBSFixedString* self, const LocalBSFixedString* other)
+extern "C" UserEventMapping* ControlMap_UserEventMapping_ctor(UserEventMapping* self, const UserEventMapping* other)
 {
     BSFixedString_ctor_2(self, other);
-    self->unk08 = other->unk08;
-    self->unk0c = other->unk0c;
-    self->unk0d = other->unk0d;
-    self->unk0e = other->unk0e;
-    self->unk10 = other->unk10;
+    self->iInputKey = other->iInputKey;
+    self->byIndexInContext = other->byIndexInContext;
+    self->bRemappable = other->bRemappable;
+    self->bLinked = other->bLinked;
+    self->eUserEventGroupFlag = other->eUserEventGroupFlag;
     return self;
 }
 }   // namespace ns_ControlMap_UserEventMapping_ctor
@@ -1772,25 +1772,25 @@ extern "C" LocalBSFixedString* ControlMap_UserEventMapping_ctor(LocalBSFixedStri
 namespace ns_ControlMap_UserEventMapping_ctor_2 {
 extern "C" void BSFixedString_ctor(void* string);
 
-struct Self
+struct UserEventMapping
 {
-    void*    m_pString;    // 0x00
-    uint32_t m_uField08;   // 0x08
-    uint8_t  m_b0c;        // 0x0c
-    uint8_t  m_b0d;        // 0x0d
-    uint8_t  m_b0e;        // 0x0e
+    void*    EventID;    // 0x00
+    uint32_t iInputKey;   // 0x08
+    uint8_t  byIndexInContext;        // 0x0c
+    uint8_t  bRemappable;        // 0x0d
+    uint8_t  bLinked;        // 0x0e
     uint8_t  m_auGap0f[1];
-    uint32_t m_uField10;   // 0x10
+    uint32_t eUserEventGroupFlag;   // 0x10
 };
 
-Self* ControlMap_UserEventMapping_ctor_2(Self* self)
+UserEventMapping* ControlMap_UserEventMapping_ctor_2(UserEventMapping* self)
 {
     BSFixedString_ctor(self);
-    self->m_uField08 = 0xffffffff;
-    self->m_b0c = 0;
-    self->m_b0d = 0;
-    self->m_b0e = 0;
-    self->m_uField10 = 0xffffffff;
+    self->iInputKey = 0xffffffff;
+    self->byIndexInContext = 0;
+    self->bRemappable = 0;
+    self->bLinked = 0;
+    self->eUserEventGroupFlag = 0xffffffff;
     return self;
 }
 }   // namespace ns_ControlMap_UserEventMapping_ctor_2
@@ -1938,13 +1938,13 @@ namespace ns_ControlMap_LinkedMapping_dtor {
 void BSFixedString_dtor(void* object);
 
 // src: reasoned layout: a member at +0x18 torn down first
-struct Object {
+struct LinkedMapping {
     char unk00[0x18];
     char member[8];  // 18
 };
 
 // src: reasoned; BSFixedString_dtor on the +0x18 member, then on the object (a destructor-like teardown). Name unknown.
-void ControlMap_LinkedMapping_dtor(Object* object)
+void ControlMap_LinkedMapping_dtor(LinkedMapping* object)
 {
     BSFixedString_dtor(object->member);
     BSFixedString_dtor(object);
@@ -2059,15 +2059,15 @@ struct BSFixedString
 };
 
 // Object whose only owned member is a pooled string at the start.
-struct NamedEntry
+struct UserEventMapping
 {
     BSFixedString name;  // 00
 
-    NamedEntry* ControlMap_UserEventMapping_scalar_deleting_dtor(uint32_t flags);
+    UserEventMapping* ControlMap_UserEventMapping_scalar_deleting_dtor(uint32_t flags);
 };
 
 // Deleting destructor: releases the name, then frees the block when bit 0 of flags is set.
-NamedEntry* NamedEntry::ControlMap_UserEventMapping_scalar_deleting_dtor(uint32_t flags)
+UserEventMapping* UserEventMapping::ControlMap_UserEventMapping_scalar_deleting_dtor(uint32_t flags)
 {
     name.BSFixedString_dtor();
     if (flags & 1)
@@ -2093,36 +2093,36 @@ struct BSTArrayAllocatorFunctor_Heap {
     void* m_o08;
 };
 
-struct Elem {
-    uint64_t m_o00;
-    uint32_t m_o08;
-    uint32_t m_o0c;
+struct LinkedMapping {
+    uint64_t strLinkedMappingName;
+    uint32_t eLinkedMappingContext;
+    uint32_t eDevice;
     uint32_t m_o10;
     uint32_t m_o14;
-    uint64_t m_o18;
+    uint64_t strLinkFromName;
 };
 
 struct Array {
-    Elem* m_o00;
+    LinkedMapping* m_o00;
     uint32_t m_o08;
     uint32_t m_o0c;
     uint8_t m_o10[8];
 };
 
-uint32_t BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_Add(Array* pThis, const Elem* pItem) {
+uint32_t BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_Add(Array* pThis, const LinkedMapping* pItem) {
     BSTArrayAllocatorFunctor_Heap functor;
     functor.m_o00 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o08 = pThis;
     uint32_t idx = BSTArrayBase_AddUninitialized(pThis->m_o10, &functor, pThis->m_o08, 0x20);
     functor.m_o00 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != (uint32_t)-1) {
-        Elem* pElem = &pThis->m_o00[(uint64_t)idx];
+        LinkedMapping* pElem = &pThis->m_o00[(uint64_t)idx];
         if (pElem) {
-            BSFixedString_ctor_2(&pElem->m_o00, &pItem->m_o00);
-            pElem->m_o08 = pItem->m_o08;
-            pElem->m_o0c = pItem->m_o0c;
+            BSFixedString_ctor_2(&pElem->strLinkedMappingName, &pItem->strLinkedMappingName);
+            pElem->eLinkedMappingContext = pItem->eLinkedMappingContext;
+            pElem->eDevice = pItem->eDevice;
             pElem->m_o10 = pItem->m_o10;
-            BSFixedString_ctor_2(&pElem->m_o18, &pItem->m_o18);
+            BSFixedString_ctor_2(&pElem->strLinkFromName, &pItem->strLinkFromName);
         }
     }
     return idx;
@@ -2368,13 +2368,13 @@ extern "C" void* BSFixedString_ctor_2(void* dest, const void* src);
 extern "C" bool BSTArrayBase_InsertUninitialized(uint32_t* capacity, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t size, uint32_t index, uint32_t itemSize);
 
 // An element with a string handle followed by plain scalar fields.
-struct Entry {
-    void* name;
-    uint32_t field08;
-    uint8_t field0C;
-    uint8_t field0D;
-    uint8_t field0E;
-    uint32_t field10;
+struct UserEventMapping {
+    void* EventID;
+    uint32_t iInputKey;
+    uint8_t byIndexInContext;
+    uint8_t bRemappable;
+    uint8_t bLinked;
+    uint32_t eUserEventGroupFlag;
 };
 
 // The array header: data pointer, element count, spare word, capacity word.
@@ -2385,19 +2385,19 @@ struct EntryArray {
     uint32_t capacity;
 };
 
-bool BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Insert(EntryArray* self, uint32_t index, const Entry* value, int unused)
+bool BSTArray_ControlMap_UserEventMapping_BSTArrayHeapAllocator_Insert(EntryArray* self, uint32_t index, const UserEventMapping* value, int unused)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    bool ok = BSTArrayBase_InsertUninitialized(&self->capacity, functor, self->data, self->size, index, sizeof(Entry));
+    bool ok = BSTArrayBase_InsertUninitialized(&self->capacity, functor, self->data, self->size, index, sizeof(UserEventMapping));
     if (ok) {
-        Entry* dest = reinterpret_cast<Entry*>(self->data) + index;
+        UserEventMapping* dest = reinterpret_cast<UserEventMapping*>(self->data) + index;
         if (dest) {
             BSFixedString_ctor_2(dest, value);
-            dest->field08 = value->field08;
-            dest->field0C = value->field0C;
-            dest->field0D = value->field0D;
-            dest->field0E = value->field0E;
-            dest->field10 = value->field10;
+            dest->iInputKey = value->iInputKey;
+            dest->byIndexInContext = value->byIndexInContext;
+            dest->bRemappable = value->bRemappable;
+            dest->bLinked = value->bLinked;
+            dest->eUserEventGroupFlag = value->eUserEventGroupFlag;
         }
     }
     return ok;

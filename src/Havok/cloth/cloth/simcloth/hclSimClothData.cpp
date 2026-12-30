@@ -139,7 +139,7 @@ public:
     hkMatrix4f mc0;
     char pad100[0x10];
 };
-struct Pose { char pad[0x18]; void* p18; int i20; };
+struct hclSimClothPose { char pad[0x18]; void* p18; int i20; };
 
 class hclSimClothData {
 public:
@@ -148,12 +148,12 @@ public:
     void* tri;
     int numTri;
     char pad2[0xd8 - 0x64];
-    Pose** poses;
+    hclSimClothPose** poses;
 };
 
 hclBuffer* hclSimClothData::createPoseBuffer(unsigned int poseIndex) const throw()
 {
-    Pose* pose = poses[(int)poseIndex];
+    hclSimClothPose* pose = poses[(int)poseIndex];
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0x110);
     hclBuffer* b = mem ? new (mem) hclBuffer() : 0;
@@ -204,26 +204,26 @@ OverridableSimulationInfo* hclSimClothData_OverridableSimulationInfo_ctor(Overri
 // @f4 0x141ec2b50
 namespace ns_hclSimClothData_ParticleData_ctor {
 #pragma pack(push, 1)
-struct Object
+struct ParticleData
 {
-	unsigned int u0;
+	unsigned int m_mass;
 	unsigned __int64 u4;
-	unsigned int uc;
+	unsigned int m_friction;
 };
 #pragma pack(pop)
 
-Object* hclSimClothData_ParticleData_ctor(Object* apThis)
+ParticleData* hclSimClothData_ParticleData_ctor(ParticleData* apThis)
 {
-	apThis->u0 = 0x3f800000;
+	apThis->m_mass = 0x3f800000;
 	apThis->u4 = 0x3f800000;
-	apThis->uc = 0x3f000000;
+	apThis->m_friction = 0x3f000000;
 	return apThis;
 }
 }   // namespace ns_hclSimClothData_ParticleData_ctor
 
 // @f4 0x141ec2ba0
 namespace ns_hclSimClothData_CollidableTransformMap_ctor {
-struct Object
+struct CollidableTransformMap
 {
 	volatile unsigned int u0;
 	char pad04[0x4];
@@ -236,7 +236,7 @@ struct Object
 };
 
 
-Object* hclSimClothData_CollidableTransformMap_ctor(Object* apThis)
+CollidableTransformMap* hclSimClothData_CollidableTransformMap_ctor(CollidableTransformMap* apThis)
 {
 	apThis->u0 = 0xffffffff;
 	apThis->u14 = 0x80000000;
@@ -289,18 +289,18 @@ void hclSimClothData_enableTransferMotion(Target* self, const CopyData* src)
 // @f4 0x141ec2c90
 namespace ns_hclSimClothData_disableTransferMotion {
 // An object with a flag at +0x2e.  src: reasoned name
-struct Object {
+struct hclSimClothData {
     char unknown000[0x2e];
-    bool flag;
+    bool m_simulationInfo_m_transferMotionEnabled;
 
     void hclSimClothData_disableTransferMotion();
 };
 
 // Clears the flag if it is set.
-void Object::hclSimClothData_disableTransferMotion()
+void hclSimClothData::hclSimClothData_disableTransferMotion()
 {
-    if (flag)
-        flag = false;
+    if (m_simulationInfo_m_transferMotionEnabled)
+        m_simulationInfo_m_transferMotionEnabled = false;
 }
 }   // namespace ns_hclSimClothData_disableTransferMotion
 
@@ -368,16 +368,16 @@ void* hclSimClothInstance_operator_new(hk_size_t nbytes)
 // @f4 0x141ec2e80
 namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
-struct Element { int a,b; };
+struct CollidablePinchingData { int a,b; };
 struct Allocator;
 extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
 struct Array {
- Element* data; int count; int capacity;
- void hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& allocator, const Element& value);
+ CollidablePinchingData* data; int count; int capacity;
+ void hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& allocator, const CollidablePinchingData& value);
 };
-void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& allocator, const Element& value) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
- new (data+count) Element(value);
+void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& allocator, const CollidablePinchingData& value) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(CollidablePinchingData));
+ new (data+count) CollidablePinchingData(value);
  ++count;
 }
 }   // namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack
@@ -432,14 +432,14 @@ extern "C" void hkArray_pushBack_hclSimClothData(Cls* self, void** item)
 
 // @f4 0x141ec3030
 namespace ns_hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize {
-struct Elem
+struct ParticleData
 {
     char pad[0x10];
 };
 
 struct Array
 {
-    Elem* data;       // 0x00
+    ParticleData* data;       // 0x00
     int size;                   // 0x08
     uint32_t capacityAndFlags;  // 0x0c
 
@@ -448,7 +448,7 @@ struct Array
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(void* result, void* info, Array* self, int newCapacity, int elemSize);
-void hclSimClothData_ParticleData_ctor(Elem* e);
+void hclSimClothData_ParticleData_ctor(ParticleData* e);
 
 void Array::hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize(int newSize)
 {
@@ -463,7 +463,7 @@ void Array::hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSiz
         hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, wanted, 0x10);
     }
     int count = newSize - size;
-    Elem* e = &data[size];
+    ParticleData* e = &data[size];
     for (int i = 0; i < count; ++i)
     {
         if (e)

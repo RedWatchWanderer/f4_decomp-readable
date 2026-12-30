@@ -476,7 +476,7 @@ struct Element
     void* value;
 };
 
-class Handler
+class IVirtualMachine
 {
 public:
     virtual void Slot0();
@@ -529,7 +529,7 @@ public:
 
 struct Context
 {
-    Handler* handler;     // 0x00
+    IVirtualMachine* handler;     // 0x00
     void* a;                        // 0x08
     void* b;                        // 0x10
     void* c;                        // 0x18

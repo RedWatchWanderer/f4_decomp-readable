@@ -424,7 +424,7 @@ namespace ns_CursorMenu_scalar_deleting_dtor {
 extern const void* const CursorMenu_vftable_SWFToCodeFunctionHandler[];
 extern const void* const CursorMenu_vftable_BSInputEventUser[];
 
-struct OwnedObject {
+struct BSGFxShaderFXTarget {
     virtual void DeleteThis(uint32_t flags);
 };
 
@@ -449,20 +449,20 @@ extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 void MenuCursor_UnregisterCursor(void* object);
 
 // Stand-in for CursorMenu.
-struct LocalCursorMenu {
+struct CursorMenu {
     const void* const* vftable;        // 00
     char pad08[8];
     const void* const* secondVftable;  // 10
     char pad18[0xc8];
-    OwnedObject* cursor;      // E0
+    BSGFxShaderFXTarget* cursor;      // E0
 
-    LocalCursorMenu* CursorMenu_scalar_deleting_dtor(uint32_t flags);
+    CursorMenu* CursorMenu_scalar_deleting_dtor(uint32_t flags);
 };
 // IMenu destructor.
-void GameMenuBase_dtor(LocalCursorMenu* menu);
+void GameMenuBase_dtor(CursorMenu* menu);
 
 // src: RTTI - CursorMenu, virtual function slot 0: scalar deleting destructor.
-LocalCursorMenu* LocalCursorMenu::CursorMenu_scalar_deleting_dtor(uint32_t flags)
+CursorMenu* CursorMenu::CursorMenu_scalar_deleting_dtor(uint32_t flags)
 {
     vftable = CursorMenu_vftable_SWFToCodeFunctionHandler;
     secondVftable = CursorMenu_vftable_BSInputEventUser;

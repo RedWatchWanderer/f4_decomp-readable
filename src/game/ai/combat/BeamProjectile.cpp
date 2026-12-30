@@ -76,20 +76,20 @@ namespace ns_BeamProjectile_ProcessEvent {
 extern "C" float BeamProjectile_FindBeamLength(void* self, void* arg);
 extern "C" void ScaleBeamUtil_ScaleYRotation(void* self, float value);
 
-struct Cls {
+struct BeamProjectile {
     uint8_t unk00[0x220];
-    float f220;
+    float fRange;
 };
 
-extern "C" int BeamProjectile_ProcessEvent(Cls* self)
+extern "C" int BeamProjectile_ProcessEvent(BeamProjectile* self)
 {
-    Cls* obj = reinterpret_cast<Cls*>(reinterpret_cast<uint8_t*>(self) - 0x270);
+    BeamProjectile* obj = reinterpret_cast<BeamProjectile*>(reinterpret_cast<uint8_t*>(self) - 0x270);
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void* (__fastcall *Fn460)(void*);
     void* result = reinterpret_cast<Fn460>(vtable[0x460 / 8])(obj);
     float f = BeamProjectile_FindBeamLength(obj, result);
     if (f > 0.0f && result != nullptr) {
-        float value = obj->f220 / f;
+        float value = obj->fRange / f;
         ScaleBeamUtil_ScaleYRotation(result, value);
     }
     return 0;
@@ -148,20 +148,20 @@ char BeamProjectile::InitializeImpl()
 // @f4 0x140fa4f60
 namespace ns_BeamProjectile_Relaunch {
 // An object with a byte flag at +0x37e.  src: reasoned name
-struct Object {
+struct BeamProjectile {
     char unknown000[0x37e];
-    uint8_t flag;
+    uint8_t bDealtDamage;
 
     void BeamProjectile_Relaunch();
 };
 
-void Projectile_Relaunch(Object* object);
+void Projectile_Relaunch(BeamProjectile* object);
 
 // Runs the shared step, then sets the flag to 0.
-void Object::BeamProjectile_Relaunch()
+void BeamProjectile::BeamProjectile_Relaunch()
 {
     Projectile_Relaunch(this);
-    flag = 0;
+    bDealtDamage = 0;
 }
 }   // namespace ns_BeamProjectile_Relaunch
 
@@ -184,10 +184,10 @@ void BeamProjectile::CullModel(NiAVObject* model)
 
 // @f4 0x140fa4fb0
 namespace ns_BeamProjectile_Handle3DLoaded {
-class Object;
+class BeamProjectile;
 struct Local8;
 
-class Object
+class BeamProjectile
 {
 
 public:
@@ -336,12 +336,12 @@ public:
 
 struct Local8
 {
-	Object* p0;
+	BeamProjectile* p0;
 };
 
 void BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor(unsigned __int64, void*);
 
-void BeamProjectile_Handle3DLoaded(Object* apThis)
+void BeamProjectile_Handle3DLoaded(BeamProjectile* apThis)
 {
 	Local8 kLocal8;
 	unsigned __int64 r0 = apThis->V140();
@@ -376,21 +376,21 @@ bool BeamProjectile_GetKillOnCollision(const BeamProjectile*)
 
 // @f4 0x140fa55b0
 namespace ns_BeamProjectile_AddImpact {
-struct Object;
+struct ImpactCreation;
 struct Object2;
-struct Object3;
+struct BeamProjectile;
 
-struct Object
+struct ImpactCreation
 {
-    float m0;
-    float m4;
-    float m8;
+    float ContactPoint_x;
+    float ContactPoint_y;
+    float ContactPoint_z;
     uint8_t padc[0x14];
-    void* m20;
-    int m28;
-    int m2c;
+    void* pCollidee;
+    int CollisionFilter;
+    int CollisionBodyId;
     uint8_t pad30[0x5];
-    unsigned char m35;
+    unsigned char bBackface;
 };
 
 struct Object2
@@ -399,16 +399,16 @@ struct Object2
     unsigned int mc0;
 };
 
-struct Object3
+struct BeamProjectile
 {
     uint8_t pad0[0x110];
-    void* m110;
+    void* ImpactsA_pBuffer;
     uint8_t pad118[0x8];
-    int m120;
+    int ImpactsA_iSize;
     uint8_t pad124[0x154];
     unsigned char m278;
     uint8_t pad279[0x105];
-    unsigned char m37e;
+    unsigned char bDealtDamage;
 };
 
 struct StackObj20
@@ -424,26 +424,26 @@ extern "C" void BSTEventSource_BeamProjectileImpactEvent_Notify(void*, void*);
 extern "C" void Projectile_ImpactData_dtor(void*);
 extern "C" Object2* Projectile_GetProjectileBase(void*);
 extern "C" unsigned char Projectile_IsValidImpact(void*, int, void*, int);
-extern "C" int Projectile_AddImpact(void*, Object*);
+extern "C" int Projectile_AddImpact(void*, ImpactCreation*);
 extern "C" void Projectile_CheckExplosion(void*, float);
 
-unsigned int BeamProjectile_AddImpact(Object3* apArg1, Object* apArg2)
+unsigned int BeamProjectile_AddImpact(BeamProjectile* apArg1, ImpactCreation* apArg2)
 {
     StackObj20 tmp;
-    auto t1 = apArg2->m28;
-    unsigned char result = Projectile_IsValidImpact(apArg2->m20, t1, apArg1, apArg2->m2c);
+    auto t1 = apArg2->CollisionFilter;
+    unsigned char result = Projectile_IsValidImpact(apArg2->pCollidee, t1, apArg1, apArg2->CollisionBodyId);
     if (result != 0)
     {
         Object2* result2 = (Object2*)Projectile_GetProjectileBase(apArg1);
         unsigned char flag = (unsigned char)(result2->mc0 >> 0xc);
-        void* value10 = apArg1->m110;
-        if ((1 & flag) != 0 && apArg1->m110 != 0)
+        void* value10 = apArg1->ImpactsA_pBuffer;
+        if ((1 & flag) != 0 && apArg1->ImpactsA_pBuffer != 0)
         {
-            void* value9 = apArg1->m110;
-            if (apArg1->m120 != 0)
+            void* value9 = apArg1->ImpactsA_pBuffer;
+            if (apArg1->ImpactsA_iSize != 0)
             {
-                int value3 = apArg1->m120;
-                void* value5 = apArg1->m110;
+                int value3 = apArg1->ImpactsA_iSize;
+                void* value5 = apArg1->ImpactsA_pBuffer;
                 void* cur = value5;
                 unsigned __int64 cur2 = (unsigned int)value3;
                 do
@@ -454,20 +454,20 @@ unsigned int BeamProjectile_AddImpact(Object3* apArg1, Object* apArg2)
                 } while ((cur2) != 0);
                 value9 = cur;
             }
-            apArg1->m120 = 0;
+            apArg1->ImpactsA_iSize = 0;
             value10 = value9;
         }
-        float value11 = apArg2->m0;
-        float value12 = apArg2->m4;
+        float value11 = apArg2->ContactPoint_x;
+        float value12 = apArg2->ContactPoint_y;
         tmp.m0 = apArg1;
         tmp.m8 = value11;
-        float value13 = apArg2->m8;
+        float value13 = apArg2->ContactPoint_z;
         tmp.mc = value12;
         tmp.m10 = value13;
         BSTEventSource_BeamProjectileImpactEvent_Notify(&apArg1->m278, &tmp);
         int rv = Projectile_AddImpact(apArg1, apArg2);
         unsigned int result5 = (unsigned int)rv;
-        if (rv != -1 && apArg2->m35 == 0)
+        if (rv != -1 && apArg2->bBackface == 0)
         {
             Projectile_CheckExplosion(apArg1, 0.0f);
         }
@@ -475,11 +475,11 @@ unsigned int BeamProjectile_AddImpact(Object3* apArg1, Object* apArg2)
         unsigned char flag2 = (unsigned char)(result7->mc0 >> 0xc);
         if ((flag2 & 1) != 0 && result5 != (unsigned int)-1)
         {
-            if (apArg1->m37e != 0)
+            if (apArg1->bDealtDamage != 0)
             {
-                (*(int*)((uint8_t*)apArg1->m110 + ((uint64_t)result5 * 3) * 32 + 0x20)) = BSUntypedPointerHandle_21_5_hNull;
+                (*(int*)((uint8_t*)apArg1->ImpactsA_pBuffer + ((uint64_t)result5 * 3) * 32 + 0x20)) = BSUntypedPointerHandle_21_5_hNull;
             }
-            (&apArg1->m37e)[0] = 1;
+            (&apArg1->bDealtDamage)[0] = 1;
         }
         return result5;
     }
@@ -545,30 +545,30 @@ extern BeamProjectileTracker* BSTSingletonSDMBase_pinstanceS_VATS;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the null reference handle
 
 // src: RTTI (.?AVBeamProjectile@@, a Projectile); fields from this function
-struct BeamProjectileView {
+struct BeamProjectile {
     uint8_t unk000[0x1a8];
-    BeamRefHandle shooter;    // 1A8
-    uint32_t unk1AC;          // 1AC (a second handle)
+    BeamRefHandle hShooter;    // 1A8
+    uint32_t hDesiredTarget;          // 1AC (a second handle)
     uint8_t unk1B0[0x260 - 0x1b0];
-    uint64_t flags260;        // 260
+    uint64_t uiFlags;        // 260
 
     bool IsFlag29() const
     {
-        return (flags260 >> 29) & 1;
+        return (uiFlags >> 29) & 1;
     }
 };
 
 // src: RTTI (slot 233 of BeamProjectile's vtable); the function's name is not known. True when the projectile is
 // flagged (bit 29 of +0x260); otherwise when it has a second handle, the tracker holds it (in mode 1) and its shooter
 // is the player.
-bool BeamProjectile_ShouldUseDesiredTarget(BeamProjectileView* projectile)
+bool BeamProjectile_ShouldUseDesiredTarget(BeamProjectile* projectile)
 {
     bool result = projectile->IsFlag29();
-    if (!result && projectile->unk1AC != BSUntypedPointerHandle_21_5_hNull) {
+    if (!result && projectile->hDesiredTarget != BSUntypedPointerHandle_21_5_hNull) {
         BeamProjectileTracker* tracker = BSTSingletonSDMBase_pinstanceS_VATS;
         if (tracker->mode == 1 && (projectile == tracker->projectileA || projectile == tracker->projectileB)) {
             BeamShooterPointer shooter;
-            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(BeamRefHandle(projectile->shooter), shooter);
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(BeamRefHandle(projectile->hShooter), shooter);
             result = shooter.object && shooter.object == TESObjectREFR_pPlayerRefr;
         }
     }
@@ -1584,21 +1584,21 @@ extern "C" void* BSTEventSink_BSProceduralGeomEvent_vftable;
 extern "C" void BSTEventSource_BeamProjectileImpactEvent_dtor(void* self);
 extern "C" void Projectile_dtor(void* self);
 
-struct Ref {
+struct TBO_InstanceData {
     void* vtable;
     volatile long refCount;
 };
 
-struct Cls {
+struct BeamProjectile {
     uint8_t unk00[0x270];
     void* vtable270;
     uint8_t unk278[0x90];
-    Ref* ptr308;
+    TBO_InstanceData* LaunchData_FromWeapon_spInstanceData;
 };
 
-extern "C" void BeamProjectile_dtor(Cls* self)
+extern "C" void BeamProjectile_dtor(BeamProjectile* self)
 {
-    Ref* p = self->ptr308;
+    TBO_InstanceData* p = self->LaunchData_FromWeapon_spInstanceData;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(p);
@@ -1775,12 +1775,12 @@ void* ScalarDeletingDestructor(BSTEventSink<BSProceduralGeomEvent>* object, unsi
 // @f4 0x140fa6c10
 namespace ns_BeamProjectile_scalar_deleting_dtor {
 // Reference: saved FNV nialphacontroller.cpp retained-entry/base/delete workflow; target also tears down an embedded event sink and uses aligned MemoryManager release.
-struct Child {virtual ~Child();long count;};inline void Release(Child* p){if(p && !_InterlockedDecrement(&p->count))delete p;}
+struct TBO_InstanceData {virtual ~TBO_InstanceData();long count;};inline void Release(TBO_InstanceData* p){if(p && !_InterlockedDecrement(&p->count))delete p;}
 struct Member {void* field0;void BSTEventSource_BeamProjectileImpactEvent_dtor();};struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSTEventSink_BSProceduralGeomEvent_vftable[];
 // src: original RTTI BSTEventSink<BSProceduralGeomEvent> at offset270; concrete outer type remains unknown.
-struct Object {
+struct BeamProjectile {
 void* field0;
-void* field8;
+void* SourceFiles;
 void* field10;
 void* field18;
 void* field20;
@@ -1791,7 +1791,7 @@ void* field40;
 void* field48;
 void* field50;
 void* field58;
-void* field60;
+void* mLock;
 void* field68;
 void* field70;
 void* field78;
@@ -1802,18 +1802,18 @@ void* field98;
 void* fielda0;
 void* fielda8;
 void* fieldb0;
-void* fieldb8;
+void* pParentCell;
 void* fieldc0;
 void* fieldc8;
 void* fieldd0;
 void* fieldd8;
-void* fielde0;
+void* data_pObjectReference;
 void* fielde8;
-void* fieldf0;
-void* fieldf8;
-void* field100;
+void* pLoadedData;
+void* pInventoryList;
+void* spExtraList;
 void* field108;
-void* field110;
+void* ImpactsA_pBuffer;
 void* field118;
 void* field120;
 void* field128;
@@ -1825,58 +1825,58 @@ void* field150;
 void* field158;
 void* field160;
 void* field168;
-void* field170;
-void* field178;
+void* spCollisionObject;
+void* spDroppedRefr;
 void* field180;
 void* field188;
 void* field190;
-void* field198;
-void* field1a0;
+void* spLight;
+void* spActorCause;
 void* field1a8;
-void* field1b0;
-void* field1b8;
-void* field1c0;
-void* field1c8;
+void* hSndHandle;
+void* hSndCountdown;
+void* pExplosion;
+void* pSpell;
 void* field1d0;
-void* field1d8;
-void* field1e0;
-void* field1e8;
-void* field1f0;
-void* field1f8;
+void* pAVEffect;
+void* spProjectileDBFiles;
+void* hMuzzleFlashDBHandle;
+void* spMuzzleFlashArt;
+void* pParticles;
 void* field200;
-void* field208;
-void* field210;
+void* spTargetLimbObj;
+void* pClonePoolKey;
 void* field218;
 void* field220;
 void* field228;
 void* field230;
-void* field238;
-void* field240;
-void* field248;
+void* WeaponSource_pObject;
+void* WeaponSource_spInstanceData;
+void* pAmmoSource;
 void* field250;
 void* field258;
-void* field260;
+void* uiFlags;
 void* field268;
 const void* sinkVtable;Member member278;
-void* field280;
+void* pSinksA_pBuffer;
 void* field288;
 void* field290;
-void* field298;
+void* pPendingRegistersA_pBuffer;
 void* field2a0;
 void* field2a8;
-void* field2b0;
+void* pPendingUnregistersA_pBuffer;
 void* field2b8;
 void* field2c0;
 void* field2c8;
 void* field2d0;
 void* field2d8;
 void* field2e0;
-void* field2e8;
-void* field2f0;
-void* field2f8;
-void* field300;
-Child* child;void Projectile_dtor();Object* BeamProjectile_scalar_deleting_dtor(unsigned);};
-Object* Object::BeamProjectile_scalar_deleting_dtor(unsigned flags){Release(child);sinkVtable=BSTEventSink_BSProceduralGeomEvent_vftable;member278.BSTEventSource_BeamProjectileImpactEvent_dtor();Projectile_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,true);}return this;}
+void* LaunchData_pProjectileBase;
+void* LaunchData_pShooter;
+void* LaunchData_pShooterCombatController;
+void* LaunchData_FromWeapon_pObject;
+TBO_InstanceData* LaunchData_FromWeapon_spInstanceData;void Projectile_dtor();BeamProjectile* BeamProjectile_scalar_deleting_dtor(unsigned);};
+BeamProjectile* BeamProjectile::BeamProjectile_scalar_deleting_dtor(unsigned flags){Release(LaunchData_FromWeapon_spInstanceData);sinkVtable=BSTEventSink_BSProceduralGeomEvent_vftable;member278.BSTEventSource_BeamProjectileImpactEvent_dtor();Projectile_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,true);}return this;}
 }   // namespace ns_BeamProjectile_scalar_deleting_dtor
 
 // @f4 0x140fa6ca0

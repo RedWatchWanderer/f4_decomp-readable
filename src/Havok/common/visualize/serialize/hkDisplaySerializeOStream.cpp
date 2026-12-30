@@ -75,9 +75,9 @@ hkDisplaySerializeOStream::hkDisplaySerializeOStream(hkStreamWriter* writer) thr
 
 // @f4 0x141a90e20
 namespace ns_hkDisplaySerializeOStream_ctor_hkArray {
-struct Object;
+struct hkDisplaySerializeOStream;
 
-struct Object
+struct hkDisplaySerializeOStream
 {
     void* m0; // +0x0
 };
@@ -85,7 +85,7 @@ struct Object
 extern unsigned char hkDisplaySerializeOStream_vftable[];
 void hkOArchive_ctor_hkArray(void*, void*, int);
 
-void* hkDisplaySerializeOStream_ctor_hkArray(Object* apArg1, void* apArg2)
+void* hkDisplaySerializeOStream_ctor_hkArray(hkDisplaySerializeOStream* apArg1, void* apArg2)
 {
     hkOArchive_ctor_hkArray(apArg1, apArg2, 0);
     apArg1->m0 = hkDisplaySerializeOStream_vftable;
@@ -162,50 +162,50 @@ void hkDisplaySerializeOStream::writeTransform(hkTransformf const& t)
 
 // @f4 0x141a90ef0
 namespace ns_hkDisplaySerializeOStream_writeTriangle {
-struct Object;
+struct Triangle;
 
-struct Object
+struct Triangle
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
+    int m_a; // +0x0
+    int m_b; // +0x4
+    int m_c; // +0x8
 };
 
 void hkOArchive_write32(void*, int);
 
-void hkDisplaySerializeOStream_writeTriangle(void* apArg1, Object* apArg2)
+void hkDisplaySerializeOStream_writeTriangle(void* apArg1, Triangle* apArg2)
 {
-    hkOArchive_write32(apArg1, apArg2->m0);
-    hkOArchive_write32(apArg1, apArg2->m4);
-    hkOArchive_write32(apArg1, apArg2->m8);
+    hkOArchive_write32(apArg1, apArg2->m_a);
+    hkOArchive_write32(apArg1, apArg2->m_b);
+    hkOArchive_write32(apArg1, apArg2->m_c);
 }
 }   // namespace ns_hkDisplaySerializeOStream_writeTriangle
 
 // @f4 0x141a90f30
 namespace ns_hkDisplaySerializeOStream_writeGeometry {
-struct Element {
+struct Triangle {
     uint64_t unk00;
     uint64_t unk08;
 };
 
-struct Source {
+struct hkGeometry {
     uint8_t unk00[0x10];
     uint8_t unk10[0x10];
-    Element* elements;
-    int count;
+    Triangle* m_triangles_m_data;
+    int m_triangles_m_size;
 };
 
 void hkDisplaySerializeOStream_writeVectorArray(void* dest, void* source);
 void hkOArchive_write32(void* dest, uint32_t count);
-void hkDisplaySerializeOStream_writeTriangle(void* dest, Element* element);
+void hkDisplaySerializeOStream_writeTriangle(void* dest, Triangle* element);
 
-void hkDisplaySerializeOStream_writeGeometry(void* dest, Source* source)
+void hkDisplaySerializeOStream_writeGeometry(void* dest, hkGeometry* source)
 {
     hkDisplaySerializeOStream_writeVectorArray(dest, &source->unk10);
-    int count = source->count;
+    int count = source->m_triangles_m_size;
     hkOArchive_write32(dest, count);
     for (int i = 0; i < count; i++)
-        hkDisplaySerializeOStream_writeTriangle(dest, &source->elements[i]);
+        hkDisplaySerializeOStream_writeTriangle(dest, &source->m_triangles_m_data[i]);
 }
 }   // namespace ns_hkDisplaySerializeOStream_writeGeometry
 
@@ -462,9 +462,9 @@ void hkDisplaySerializeOStream_writeHash(void* apArg1, Object* apArg2)
 
 // @f4 0x141a913e0
 namespace ns_hkDisplaySerializeOStream_writeAabb {
-struct Object;
+struct hkAabb;
 
-struct Object
+struct hkAabb
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -472,7 +472,7 @@ struct Object
 
 void hkDisplaySerializeOStream_writeQuadVector4(void*, void*);
 
-void hkDisplaySerializeOStream_writeAabb(void* apArg1, Object* apArg2)
+void hkDisplaySerializeOStream_writeAabb(void* apArg1, hkAabb* apArg2)
 {
     hkDisplaySerializeOStream_writeQuadVector4(apArg1, apArg2);
     hkDisplaySerializeOStream_writeQuadVector4(apArg1, &apArg2->m10);

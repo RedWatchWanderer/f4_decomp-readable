@@ -782,36 +782,36 @@ struct hkLifoAllocator {
 
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
-struct hkQsTransformf_x { char d[0x30]; };
-struct hkaSkeleton_x {
+struct hkQsTransformf { char d[0x30]; };
+struct hkaSkeleton {
     char pad0[0x18];
-    const short* parentIndices;
+    const short* m_parentIndices_m_data;
     char pad1[0x30 - 0x20];
-    int numBones;
+    int m_bones_m_size;
     char pad2[0x38 - 0x34];
-    const hkQsTransformf_x* referencePose;
+    const hkQsTransformf* m_referencePose_m_data;
 };
-struct hkaSkeletonMapper_x {
+struct hkaSkeletonMapper {
     char pad0[0x10];
-    hkaSkeleton_x* skeletonA;
-    hkaSkeleton_x* skeletonB;
+    hkaSkeleton* m_mapping_m_skeletonA;
+    hkaSkeleton* m_mapping_m_skeletonB;
 };
 
-void hkaSkeletonUtils_transformLocalPoseToModelPose(int n, const short* parents, const hkQsTransformf_x* local, hkQsTransformf_x* out);
-void hkaSkeletonMapper_mapPose_hkQsTransformf(const hkaSkeletonMapper_x* mapper, const hkQsTransformf_x* a, const hkQsTransformf_x* b, hkQsTransformf_x* out, int constraint);
+void hkaSkeletonUtils_transformLocalPoseToModelPose(int n, const short* parents, const hkQsTransformf* local, hkQsTransformf* out);
+void hkaSkeletonMapper_mapPose_hkQsTransformf(const hkaSkeletonMapper* mapper, const hkQsTransformf* a, const hkQsTransformf* b, hkQsTransformf* out, int constraint);
 
 // src: PC_PDB_2019 0x1418a8c10
-void hkbRagdollUtils_mapAnimationPoseLocalToRagdollPoseModel(const hkQsTransformf_x* animPoseLocal, const hkaSkeletonMapper_x* animToRagdollMapper, hkQsTransformf_x* ragdollPoseModel)
+void hkbRagdollUtils_mapAnimationPoseLocalToRagdollPoseModel(const hkQsTransformf* animPoseLocal, const hkaSkeletonMapper* animToRagdollMapper, hkQsTransformf* ragdollPoseModel)
 {
-    const hkaSkeleton_x* skelB = animToRagdollMapper->skeletonB;
-    const hkaSkeleton_x* skelA = animToRagdollMapper->skeletonA;
-    int n = skelA->numBones;
+    const hkaSkeleton* skelB = animToRagdollMapper->m_mapping_m_skeletonB;
+    const hkaSkeleton* skelA = animToRagdollMapper->m_mapping_m_skeletonA;
+    int n = skelA->m_bones_m_size;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = (n * (int)sizeof(hkQsTransformf_x) + 127) & ~127;
-    hkQsTransformf_x* tmp = (hkQsTransformf_x*)stack->fastBlockAlloc(bytes);
-    hkaSkeletonUtils_transformLocalPoseToModelPose(skelA->numBones, skelA->parentIndices, animPoseLocal, tmp);
-    hkaSkeletonUtils_transformLocalPoseToModelPose(skelB->numBones, skelB->parentIndices, skelB->referencePose, ragdollPoseModel);
-    hkaSkeletonMapper_mapPose_hkQsTransformf(animToRagdollMapper, tmp, skelB->referencePose, ragdollPoseModel, 2);
+    int bytes = (n * (int)sizeof(hkQsTransformf) + 127) & ~127;
+    hkQsTransformf* tmp = (hkQsTransformf*)stack->fastBlockAlloc(bytes);
+    hkaSkeletonUtils_transformLocalPoseToModelPose(skelA->m_bones_m_size, skelA->m_parentIndices_m_data, animPoseLocal, tmp);
+    hkaSkeletonUtils_transformLocalPoseToModelPose(skelB->m_bones_m_size, skelB->m_parentIndices_m_data, skelB->m_referencePose_m_data, ragdollPoseModel);
+    hkaSkeletonMapper_mapPose_hkQsTransformf(animToRagdollMapper, tmp, skelB->m_referencePose_m_data, ragdollPoseModel, 2);
     stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree((char*)tmp, bytes);
 }

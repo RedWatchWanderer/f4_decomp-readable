@@ -209,10 +209,10 @@ extern void hkStringPtr_ctor(void *self) throw();
 extern void *hkStringPtr_operator_assign(void *self, const void *string);
 extern void *hkbReferencedGeneratorSyncInfo_ctor_hkbGeneratorSyncInfo(void *self, const hkbGeneratorSyncInfo &syncInfo);
 
-struct StrPtr {
+struct hkStringPtr {
   void *m_stringAndFlag;
-  StrPtr() throw() { hkStringPtr_ctor(this); }
-  StrPtr &operator=(const StrPtr &string) {
+  hkStringPtr() throw() { hkStringPtr_ctor(this); }
+  hkStringPtr &operator=(const hkStringPtr &string) {
     hkStringPtr_operator_assign(this, &string);
     return *this;
   }
@@ -240,7 +240,7 @@ public:
   hkbNodeInternalStateInfo() : m_internalState(0) {}
   virtual ~hkbNodeInternalStateInfo();
   hkRefPtr<hkbReferencedGeneratorSyncInfo> m_syncInfo;
-  StrPtr m_name;
+  hkStringPtr m_name;
   hkRefPtr<hkReferencedObject> m_internalState;
   hkUint16 m_nodeId;
   hkBool m_hasActivateBeenCalled;
@@ -250,7 +250,7 @@ public:
 class hkbNode : public hkReferencedObject {
 public:
   char m_pad[0x28];
-  StrPtr m_name;
+  hkStringPtr m_name;
   hkUint16 m_id;
   hkbNodeInfo *m_nodeInfo;
   char m_pad2[0x78 - 0x50];
@@ -664,7 +664,7 @@ void hkbManualSelectorGenerator::setGenerator(int index, hkbGenerator* generator
 
 // @f4 0x141eedf00
 namespace ns_hkbManualSelectorGenerator_getSelectedGeneratorIndex {
-struct Data
+struct hkbManualSelectorGenerator
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -694,7 +694,7 @@ struct Data
 
 void hkbCustomIdSelector_computeId_short(void* target, void* arg2, void* owner, int flags, uint16_t word, uint32_t index);
 
-void hkbManualSelectorGenerator_getSelectedGeneratorIndex(Data* owner, void* context)
+void hkbManualSelectorGenerator_getSelectedGeneratorIndex(hkbManualSelectorGenerator* owner, void* context)
 {
     hkbCustomIdSelector_computeId_short(owner->target, context, owner, -1, owner->word, owner->count - 1);
 }
@@ -744,14 +744,14 @@ hkbManualSelectorGenerator::hkbManualSelectorGenerator(hkFinishLoadedObjectFlag 
 
 // @f4 0x141eedfb0
 namespace ns_hkMemoryAllocator_bufAlloc_hkbGenerator {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkbGenerator(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkbGenerator(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);

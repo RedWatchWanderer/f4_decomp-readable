@@ -842,15 +842,15 @@ struct KeyCopy
     void* owner;
 };
 
-struct Owner
+struct MasterTexture
 {
     char pad00[0x190];
-    void* lock;
+    void* Lock;
 };
 
-int BSTextureArray_MasterTexture_AddDataFromTexture(Owner* self, uint32_t* key)
+int BSTextureArray_MasterTexture_AddDataFromTexture(MasterTexture* self, uint32_t* key)
 {
-    ScopedLock lock(&self->lock);
+    ScopedLock lock(&self->Lock);
 
     KeyCopy keyCopy;
     keyCopy.unk00 = key[0];
@@ -910,7 +910,7 @@ public:
     }
 };
 
-struct Owner
+struct MasterTextureDB
 {
     char pad00[0xf0];
     PtrArray list;    // 0xf0
@@ -919,7 +919,7 @@ struct Owner
     void BSTextureArray_MasterTextureDB_AddToPendingMappings(void* value);
 };
 
-void Owner::BSTextureArray_MasterTextureDB_AddToPendingMappings(void* value)
+void MasterTextureDB::BSTextureArray_MasterTextureDB_AddToPendingMappings(void* value)
 {
     BSAutoLock guard(&lock);
     list.Add(value);
@@ -1237,13 +1237,13 @@ struct ScopedWriteLock
     void* held;
 };
 
-struct Container
+struct MasterTexture
 {
     char unk00[0x190];
     void* lock;
 };
 
-uint32_t BSTextureArray_MasterTexture_GetVirtualTextureIndex(Container* self, void* arg)
+uint32_t BSTextureArray_MasterTexture_GetVirtualTextureIndex(MasterTexture* self, void* arg)
 {
     ScopedWriteLock guard(&self->lock);
     return BSTextureArray_MasterTexture_GetVirtualIndex(self, arg, 1);

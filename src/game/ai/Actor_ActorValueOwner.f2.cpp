@@ -89,11 +89,11 @@ void Actor_RestoreHealth(__int64 obj, float x)
 
 // @f4 0x140df66c0
 namespace ns_Actor_GetRestoreActorValueRate {
-struct ValueInfo { int Kind() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x170); } };
+struct ActorValueInfo { int Kind() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x170); } };
 struct Values {
     virtual ~Values();
-    virtual float Current(ValueInfo*) = 0;
-    virtual float Maximum(ValueInfo*) = 0;
+    virtual float Current(ActorValueInfo*) = 0;
+    virtual float Maximum(ActorValueInfo*) = 0;
 };
 struct Actor {
     template<class T> T& Field(size_t offset) { return *reinterpret_cast<T*>(reinterpret_cast<char*>(this) + offset); }
@@ -106,7 +106,7 @@ struct Actor {
         unsigned Flags() const { return *reinterpret_cast<const unsigned*>(reinterpret_cast<const char*>(this) + 0x1a0); }
     };
 };
-struct Registry { ValueInfo* entries[92]; };
+struct Registry { ActorValueInfo* entries[92]; };
 extern Registry* BSTSingletonImplicit_ActorValue_QInstance();
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern void* pPlayer_2;
@@ -118,21 +118,21 @@ void Actor_SetBleedoutRate(Actor*, float);
 void* Actor_GetClass(Actor*);
 void* Actor_GetActorBase(Actor*);
 float AiFormulas_CalcBleedoutHealth(Values*, void*, void*);
-float AiFormulas_AVDeriveRegenRate(Values*, ValueInfo*);
+float AiFormulas_AVDeriveRegenRate(Values*, ActorValueInfo*);
 void BGSEntryPoint_HandleEntryPoint(int, Actor*, float*);
 
 
-float Actor_GetRestoreActorValueRate(Actor* actor, ValueInfo* requested)
+float Actor_GetRestoreActorValueRate(Actor* actor, ActorValueInfo* requested)
 {
     float amount = 0.0f;
-    ValueInfo* rate = 0;
-    ValueInfo* multiplier = 0;
-    ValueInfo* base = requested;
+    ActorValueInfo* rate = 0;
+    ActorValueInfo* multiplier = 0;
+    ActorValueInfo* base = requested;
     float combatScale = 1.0f;
     float bonus = 0.0f;
     int entryPoint = 0x9e;
     if (requested == BSTSingletonImplicit_ActorValue_QInstance()->entries[27]) {
-        ValueInfo* combatAttribute = BSTSingletonImplicit_ActorValue_QInstance()->entries[18];
+        ActorValueInfo* combatAttribute = BSTSingletonImplicit_ActorValue_QInstance()->entries[18];
         combatScale = actor->Statistics().Current(combatAttribute);
         if ((Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr) && !(static_cast<unsigned char>(actor->Field<unsigned>(0x440) >> 8) & 1))
             bonus = fEssentialNonCombatHealRateBonus_uValue_str;

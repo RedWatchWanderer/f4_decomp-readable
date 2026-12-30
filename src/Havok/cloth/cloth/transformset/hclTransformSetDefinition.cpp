@@ -39,10 +39,10 @@ hkOstream* hkOstream_operator_shl_uint(hkOstream* stream, int value) throw();
 void hkError_messageWarning(uint32_t id, const char* message, const char* file, int line) throw();
 void hkErrStream_dtor(hkOstream* stream) throw();
 
-struct TransformInput
+struct hclTransformSet
 {
     char pad[0x18];
-    int32_t count;                      // 0x18
+    int32_t m_transforms_m_size;                      // 0x18
 };
 
 
@@ -52,15 +52,15 @@ struct hclTransformSetDefinition
     virtual void v1();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual hkBool checkTransformSetValidity(const TransformInput* input);
+    virtual hkBool checkTransformSetValidity(const hclTransformSet* input);
 
     char pad08[0x14];
     int32_t numTransforms;              // 0x1c
 };
 
-hkBool hclTransformSetDefinition::checkTransformSetValidity(const TransformInput* input)
+hkBool hclTransformSetDefinition::checkTransformSetValidity(const hclTransformSet* input)
 {
-    int32_t actual = input->count;
+    int32_t actual = input->m_transforms_m_size;
     hkBool result = true;
     if (actual != numTransforms)
     {

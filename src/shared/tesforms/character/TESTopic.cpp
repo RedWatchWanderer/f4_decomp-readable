@@ -383,15 +383,15 @@ namespace ns_TESTopic_BelongsInGroup {
 // addr: 0x140619490
 // src: public PC_PDB_2019 0x140619490 TESTopic::BelongsInGroup
 
-struct GroupForm
+struct FORM
 {
     unsigned int form;
     unsigned int length;
-    unsigned int label;
-    unsigned int groupType;
+    unsigned int flags;
+    unsigned int iFormID;
 };
 
-struct Quest
+struct TESForm
 {
     virtual void v0();
     virtual void v1();
@@ -448,35 +448,35 @@ struct Quest
     virtual void v52();
     virtual void v53();
     virtual void v54();
-    virtual bool BelongsInGroup(GroupForm* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
+    virtual bool BelongsInGroup(FORM* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
 };
 
-struct Topic
+struct TESTopic
 {
     char pad00[0x40];
-    Quest* pOwnerQuest;
+    TESForm* pOwnerQuest;
 };
 
 extern unsigned int formEnumString_2_iFormString;
 extern unsigned int formEnumString_78_iFormString;
 
-bool TESForm_FormIDMatchesWithoutIndex(const Quest* apForm, unsigned int aiFormID);
+bool TESForm_FormIDMatchesWithoutIndex(const TESForm* apForm, unsigned int aiFormID);
 
-bool TESTopic_BelongsInGroup(Topic* self, GroupForm* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
+bool TESTopic_BelongsInGroup(TESTopic* self, FORM* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
 {
     bool result = false;
     if (apGroupFORM && apGroupFORM->form == formEnumString_2_iFormString)
     {
-        Quest* quest = self->pOwnerQuest;
+        TESForm* quest = self->pOwnerQuest;
         if (quest)
         {
             if (abAllowParentGroups)
                 result = quest->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
             if (!result)
             {
-                if (apGroupFORM->groupType == 10 && TESForm_FormIDMatchesWithoutIndex(quest, apGroupFORM->label))
+                if (apGroupFORM->iFormID == 10 && TESForm_FormIDMatchesWithoutIndex(quest, apGroupFORM->flags))
                     result = true;
-                else if (apGroupFORM->groupType == 0 && apGroupFORM->label == formEnumString_78_iFormString)
+                else if (apGroupFORM->iFormID == 0 && apGroupFORM->flags == formEnumString_78_iFormString)
                     result = true;
             }
         }
@@ -678,50 +678,50 @@ TESTopicInfo* TESTopic::GetInfoByID(unsigned int aiInfoID, bool abReverse)
 
 // @f4 0x1406196f0
 namespace ns_TESTopic_GetValidInfoByIndex {
-struct EntryItem // src: reasoned
+struct TESTopicInfo // src: reasoned
 {
     uint64_t headerData[2]; // src: reasoned
-    uint32_t flags;         // src: reasoned
+    uint32_t iFormFlags;         // src: reasoned
 
     bool IsFilteredOut() const // src: reasoned
     {
-        return ( ( flags >> 5 ) & 1 ) != 0;
+        return ( ( iFormFlags >> 5 ) & 1 ) != 0;
     }
 };
 
-struct EntryOwner // src: reasoned
+struct TESTopic // src: reasoned
 {
     void*                 vftable;   // src: reasoned
-    uint64_t              field08;   // src: reasoned
+    uint64_t              SourceFiles;   // src: reasoned
     uint64_t              field10;   // src: reasoned
     uint64_t              field18;   // src: reasoned
     uint64_t              field20;   // src: reasoned
-    uint64_t              field28;   // src: reasoned
+    uint64_t              strFullName;   // src: reasoned
     uint64_t              field30;   // src: reasoned
-    uint64_t              field38;   // src: reasoned
-    uint64_t              field40;   // src: reasoned
-    uint64_t              field48;   // src: reasoned
+    uint64_t              pOwnerBranch;   // src: reasoned
+    uint64_t              pOwnerQuest;   // src: reasoned
+    uint64_t              pSubtypeKeyword;   // src: reasoned
     BSTArrayHeapAllocator allocator; // src: reasoned
     BSTArrayBase          arrayBase; // src: reasoned
 
-    EntryItem* TESTopic_GetValidInfoByIndex( uint32_t targetIndex ); // src: reasoned
+    TESTopicInfo* TESTopic_GetValidInfoByIndex( uint32_t targetIndex ); // src: reasoned
 };
 
-EntryItem* EntryOwner::TESTopic_GetValidInfoByIndex( uint32_t targetIndex ) // src: reasoned
+TESTopicInfo* TESTopic::TESTopic_GetValidInfoByIndex( uint32_t targetIndex ) // src: reasoned
 {
-    EntryItem* result      = nullptr;
+    TESTopicInfo* result      = nullptr;
     uint32_t   activeIndex = 0;
     uint32_t   totalCount  = arrayBase.size;
 
     for ( uint32_t i = 0; result == nullptr && i < totalCount; ++i )
     {
-        EntryItem** entries = static_cast<EntryItem**>( allocator.data );
-        EntryItem*  entry   = entries[activeIndex];
+        TESTopicInfo** entries = static_cast<TESTopicInfo**>( allocator.data );
+        TESTopicInfo*  entry   = entries[activeIndex];
         if ( entry != nullptr && !entry->IsFilteredOut() )
         {
             if ( activeIndex == targetIndex )
             {
-                result = static_cast<EntryItem**>( allocator.data )[targetIndex];
+                result = static_cast<TESTopicInfo**>( allocator.data )[targetIndex];
             }
             ++activeIndex;
         }
@@ -733,30 +733,30 @@ EntryItem* EntryOwner::TESTopic_GetValidInfoByIndex( uint32_t targetIndex ) // s
 
 // @f4 0x1406197a0
 namespace ns_TESTopic_ClearSaidOnceInfos {
-struct Item
+struct TESTopicInfo
 {
     char pad[0x43];
-    uint8_t flag43;
+    uint8_t bSaidOnce;
     uint16_t pad44 : 2;
     uint16_t bit2 : 1;
     bool IsBit2() const { return bit2; }
 };
 
-struct Owner
+struct TESTopic
 {
     char pad[0x50];
-    Item** items;
+    TESTopicInfo** pTopicInfosA;
     uint32_t pad58;
     uint32_t pad5c;
-    uint32_t count;
+    uint32_t uiNumTopicInfos;
 };
-void TESTopicInfo_ResetSaidOnceFlags(Item* item);
-void TESTopic_ClearSaidOnceInfos(Owner* self)
+void TESTopicInfo_ResetSaidOnceFlags(TESTopicInfo* item);
+void TESTopic_ClearSaidOnceInfos(TESTopic* self)
 {
-    for (uint32_t i = 0; i < self->count; ++i)
+    for (uint32_t i = 0; i < self->uiNumTopicInfos; ++i)
     {
-        Item* item = self->items[i];
-        if (item && item->IsBit2() && item->flag43)
+        TESTopicInfo* item = self->pTopicInfosA[i];
+        if (item && item->IsBit2() && item->bSaidOnce)
             TESTopicInfo_ResetSaidOnceFlags(item);
     }
 }
@@ -818,9 +818,9 @@ struct LocalizedTextEntry {
     const char* text;
 };
 
-struct LocalizedTextOwner {
+struct TESTopic {
     uint64_t unk00;
-    void* fixedStringA;
+    void* SourceFiles;
     uint8_t unk10;
     uint8_t unk11;
     uint16_t typeIndex;
@@ -828,14 +828,14 @@ struct LocalizedTextOwner {
 
 extern LocalizedTextEntry* pTopicSubtypeData_0_pDefaultTopicTextSetting[];
 
-const char* TESTopic_GetFullName(LocalizedTextOwner* owner)
+const char* TESTopic_GetFullName(TESTopic* owner)
 {
-    if (BGSLocalizedString_QString(&owner->fixedStringA) != 0)
+    if (BGSLocalizedString_QString(&owner->SourceFiles) != 0)
     {
-        const char* text = BGSLocalizedString_QString(&owner->fixedStringA);
+        const char* text = BGSLocalizedString_QString(&owner->SourceFiles);
         if (*text != 0)
         {
-            return BGSLocalizedString_QString(&owner->fixedStringA);
+            return BGSLocalizedString_QString(&owner->SourceFiles);
         }
     }
     uint16_t index = owner->typeIndex;
@@ -846,21 +846,21 @@ const char* TESTopic_GetFullName(LocalizedTextOwner* owner)
 
 // @f4 0x1406198c0
 namespace ns_TESTopic_ResetInfoIndexes {
-struct SlotOwner;
+struct TESTopic;
 
 void TESTopicInfo_SetInfoIndex(void* item, uint16_t index);
 
-struct SlotOwner {
+struct TESTopic {
     uint8_t unk00[0x50];
-    void** items;
+    void** pTopicInfosA;
     uint8_t unk58[0x08];
-    uint32_t count;
+    uint32_t uiNumTopicInfos;
 };
 
-void TESTopic_ResetInfoIndexes(SlotOwner* owner)
+void TESTopic_ResetInfoIndexes(TESTopic* owner)
 {
-    for (uint16_t i = 0; i < owner->count; ++i) {
-        void* item = owner->items[i];
+    for (uint16_t i = 0; i < owner->uiNumTopicInfos; ++i) {
+        void* item = owner->pTopicInfosA[i];
         if (item != 0)
             TESTopicInfo_SetInfoIndex(item, i);
     }
@@ -869,33 +869,33 @@ void TESTopic_ResetInfoIndexes(SlotOwner* owner)
 
 // @f4 0x140619920
 namespace ns_TESTopic_InsertInfo {
-struct DialogueTopic;
-struct TopicInfo {
+struct TESTopic;
+struct TESTopicInfo {
   char formHeader[0x14];
-  unsigned formID;
+  unsigned iFormID;
   void *formData;
-  DialogueTopic *topic;
+  TESTopic *pParentTopic;
   char responseData[0x18];
-  unsigned short index;
+  unsigned short iInfoIndex;
 };
-extern void TESTopicInfo_SetInfoIndex(TopicInfo *, unsigned short);
+extern void TESTopicInfo_SetInfoIndex(TESTopicInfo *, unsigned short);
 extern void *operator_new_array(size_t);
 struct InfoSlot {
-  TopicInfo *info;
+  TESTopicInfo *info;
   static void *operator new[](size_t bytes) { return operator_new_array(bytes); }
 };
-struct DialogueTopic {
+struct TESTopic {
   char topicData[0x50];
-  InfoSlot *infos;
-  void *infoState;
+  InfoSlot *pTopicInfosA;
+  void *pInfoTree;
   unsigned count, capacity;
 };
-static TopicInfo *findForm(DialogueTopic *topic, unsigned formID) {
-  TopicInfo *previous = 0;
+static TESTopicInfo *findForm(TESTopic *topic, unsigned formID) {
+  TESTopicInfo *previous = 0;
   if (topic->count) {
     for (unsigned i = topic->count; i; --i) {
-      TopicInfo *item = topic->infos[i - 1].info;
-      if (item && item->formID == formID) {
+      TESTopicInfo *item = topic->pTopicInfosA[i - 1].info;
+      if (item && item->iFormID == formID) {
         previous = item;
         i = 1;
       }
@@ -903,28 +903,28 @@ static TopicInfo *findForm(DialogueTopic *topic, unsigned formID) {
   }
   return previous;
 }
-extern void TESTopic_InsertTopicInfoAt(DialogueTopic *, unsigned, TopicInfo *);
-extern void TESTopic_Compact(DialogueTopic *, bool);
+extern void TESTopic_InsertTopicInfoAt(TESTopic *, unsigned, TESTopicInfo *);
+extern void TESTopic_Compact(TESTopic *, bool);
 
 extern void operator_delete_array(void *);
 
-static unsigned insertionPoint(DialogueTopic *topic, TopicInfo *previous) {
+static unsigned insertionPoint(TESTopic *topic, TESTopicInfo *previous) {
   unsigned position = ~0u;
   if (previous) {
-    if (previous->index == 0xffff) {
+    if (previous->iInfoIndex == 0xffff) {
       for (unsigned i = 0; i < topic->count; ++i) {
-        if (topic->infos[i].info == previous) {
+        if (topic->pTopicInfosA[i].info == previous) {
           position = i + 1;
           i = topic->count;
         }
       }
     } else
-      position = previous->index + 1;
+      position = previous->iInfoIndex + 1;
   } else
     position = 0;
   return position;
 }
-bool TESTopic_InsertInfo(DialogueTopic *topic, TopicInfo *info, unsigned after) {
+bool TESTopic_InsertInfo(TESTopic *topic, TESTopicInfo *info, unsigned after) {
   if (!info)
     return false;
   switch (after) {
@@ -934,33 +934,33 @@ bool TESTopic_InsertInfo(DialogueTopic *topic, TopicInfo *info, unsigned after) 
     break;
   }
   case ~0u: {
-    if (info->index == 0xffff) {
+    if (info->iInfoIndex == 0xffff) {
 
       if (topic->capacity) {
         unsigned index = topic->count;
         while (index &&
-               (index - 1 >= topic->count || !topic->infos[index - 1].info))
+               (index - 1 >= topic->count || !topic->pTopicInfosA[index - 1].info))
           --index;
         TESTopicInfo_SetInfoIndex(info, static_cast<unsigned short>(index));
         if (index < topic->count)
-          topic->infos[index].info = info;
+          topic->pTopicInfosA[index].info = info;
         else if (index < topic->capacity) {
-          topic->infos[topic->count].info = info;
+          topic->pTopicInfosA[topic->count].info = info;
           ++topic->count;
         } else {
           unsigned doubled = topic->capacity * 2;
           topic->capacity = doubled > 2 ? doubled : 2;
           InfoSlot *grown = new InfoSlot[topic->capacity];
           for (unsigned i = 0; i < topic->count; ++i)
-            grown[i].info = topic->infos[i].info;
+            grown[i].info = topic->pTopicInfosA[i].info;
           grown[topic->count].info = info;
-          operator_delete_array(topic->infos);
+          operator_delete_array(topic->pTopicInfosA);
           ++topic->count;
-          topic->infos = grown;
+          topic->pTopicInfosA = grown;
         }
       } else {
-        topic->infos = new InfoSlot[1];
-        topic->infos[0].info = info;
+        topic->pTopicInfosA = new InfoSlot[1];
+        topic->pTopicInfosA[0].info = info;
         TESTopicInfo_SetInfoIndex(info, 0);
         topic->capacity = 1;
         topic->count = 1;
@@ -969,9 +969,9 @@ bool TESTopic_InsertInfo(DialogueTopic *topic, TopicInfo *info, unsigned after) 
     break;
   }
   default: {
-    if (info->index < topic->count)
-      topic->infos[info->index].info = 0;
-    TopicInfo *previous = findForm(topic, after);
+    if (info->iInfoIndex < topic->count)
+      topic->pTopicInfosA[info->iInfoIndex].info = 0;
+    TESTopicInfo *previous = findForm(topic, after);
     if (previous) {
       TESTopic_InsertTopicInfoAt(topic, insertionPoint(topic, previous), info);
     } else {
@@ -982,10 +982,10 @@ bool TESTopic_InsertInfo(DialogueTopic *topic, TopicInfo *info, unsigned after) 
   }
   }
   for (unsigned short i = 0; i < topic->count; ++i) {
-    if (topic->infos[i].info)
-      TESTopicInfo_SetInfoIndex(topic->infos[i].info, i);
+    if (topic->pTopicInfosA[i].info)
+      TESTopicInfo_SetInfoIndex(topic->pTopicInfosA[i].info, i);
   }
-  info->topic = topic;
+  info->pParentTopic = topic;
   return true;
 }
 }   // namespace ns_TESTopic_InsertInfo
@@ -997,35 +997,35 @@ namespace ns_TESTopic_RemoveTopicInfo {
 
 class SlotItem;
 
-class SlotOwner
+class TESTopic
 {
 public:
     void TESTopic_RemoveTopicInfo(SlotItem* item);
 
     char       unknown_00[0x50];
-    SlotItem** items;               // 0x50
+    SlotItem** pTopicInfosA;               // 0x50
     uint32_t   unknown_58;
     uint32_t   unknown_5c;
-    uint32_t   count;               // 0x60
+    uint32_t   uiNumTopicInfos;               // 0x60
 };
 
-void TESTopic_Compact(SlotOwner* owner, uint32_t flags);
+void TESTopic_Compact(TESTopic* owner, uint32_t flags);
 void TESTopicInfo_SetInfoIndex(SlotItem* item, uint16_t slot);
 
-void SlotOwner::TESTopic_RemoveTopicInfo(SlotItem* item)
+void TESTopic::TESTopic_RemoveTopicInfo(SlotItem* item)
 {
     uint32_t zero = 0;
     bool found = false;
     uint32_t i = zero;
-    uint32_t n = count;
+    uint32_t n = uiNumTopicInfos;
     if (n)
     {
         do
         {
-            if (items[i] == item)
+            if (pTopicInfosA[i] == item)
             {
-                items[i] = 0;
-                n = count;
+                pTopicInfosA[i] = 0;
+                n = uiNumTopicInfos;
                 found = true;
                 i = n;
             }
@@ -1034,15 +1034,15 @@ void SlotOwner::TESTopic_RemoveTopicInfo(SlotItem* item)
         if (found)
         {
             TESTopic_Compact(this, 0);
-            if (count > zero)
+            if (uiNumTopicInfos > zero)
             {
                 uint16_t j = 0;
                 do
                 {
-                    if (items[j])
-                        TESTopicInfo_SetInfoIndex(items[j], j);
+                    if (pTopicInfosA[j])
+                        TESTopicInfo_SetInfoIndex(pTopicInfosA[j], j);
                     ++j;
-                } while (j < count);
+                } while (j < uiNumTopicInfos);
             }
         }
     }
@@ -1271,13 +1271,13 @@ namespace ns_TESTopic_GetTopicChallangeSuccess {
 // src: PC_PDB_2019 0x14061aa60
 // src: public symbols, TESTopic::GetTopicChallangeSuccess
 extern "C" unsigned int TESTopicInfo_GetSuccessLevel(void* info);
-struct Topic {
+struct TESTopic {
     char pad[0x50];
     void** pTopicInfosA;
     void* pInfoTree;
     unsigned int uiNumTopicInfos;
 };
-unsigned int TESTopic_GetTopicChallangeSuccess(Topic* self) {
+unsigned int TESTopic_GetTopicChallangeSuccess(TESTopic* self) {
     int r = -1;
     for (unsigned int i = 0; i < self->uiNumTopicInfos; i++) {
         if (r == 0) break;
@@ -1293,31 +1293,31 @@ unsigned int TESTopic_GetTopicChallangeSuccess(Topic* self) {
 namespace ns_TESTopic_ResetChallengeInfos {
 // Stand-in owner: the array of element pointers lives at 0x50, its count at 0x60.
 // src: REASONED - the loop shape matches the engine's pointer-array teardown pattern.
-class TESTopic_ResetChallengeInfos_Owner {
+class TESTopic {
 public:
     void TESTopic_ResetChallengeInfos();
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void** entries;
-    uint64_t unk58;
-    uint32_t count;
+    uint64_t pOwnerBranch;
+    uint64_t pOwnerQuest;
+    uint64_t pSubtypeKeyword;
+    void** pTopicInfosA;
+    uint64_t pInfoTree;
+    uint32_t uiNumTopicInfos;
 };
 
 void TESTopicInfo_SetSuccessLevel(void* element, int arg);
 void TESTopicInfo_SetHasPlayerHeardAlready(void* element, int arg);
 
-void TESTopic_ResetChallengeInfos_Owner::TESTopic_ResetChallengeInfos() {
-    for (uint32_t i = 0; i < count; ++i) {
-        void* element = entries[i];
+void TESTopic::TESTopic_ResetChallengeInfos() {
+    for (uint32_t i = 0; i < uiNumTopicInfos; ++i) {
+        void* element = pTopicInfosA[i];
         if (element) {
             TESTopicInfo_SetSuccessLevel(element, -1);
             TESTopicInfo_SetHasPlayerHeardAlready(element, 0);
@@ -1547,47 +1547,47 @@ struct C0D0Slot {
 };
 
 // The owner of the list: its slots at +0x50, size at +0x60 and capacity at +0x64.
-struct C0D0Owner {
+struct TESTopic {
     char unk00[0x50];          // 00
-    C0D0Slot* slots;           // 50
+    C0D0Slot* pTopicInfosA;           // 50
     char unk58[0x08];          // 58
-    uint32_t size;             // 60
-    uint32_t capacity;         // 64
+    uint32_t uiNumTopicInfos;             // 60
+    uint32_t uiTopicInfoAllocSize;         // 64
 };
 
-void TESTopic_Compact(C0D0Owner* owner, void* unk);   // prepares the list
+void TESTopic_Compact(TESTopic* owner, void* unk);   // prepares the list
 
 // src: reasoned name (inserts into the owner's list; the real name is not known yet).
 // Inserts the item at the index (at most the end), moving the later items up; a full list is regrown to twice its
 // capacity (at least 2) first.
-void TESTopic_InsertTopicInfoAt(C0D0Owner* owner, uint32_t index, void* item)
+void TESTopic_InsertTopicInfoAt(TESTopic* owner, uint32_t index, void* item)
 {
     TESTopic_Compact(owner, NULL);
-    const uint32_t size = owner->size;
+    const uint32_t size = owner->uiNumTopicInfos;
     if (index > size) {
         index = size;
     }
-    if (size < owner->capacity) {
+    if (size < owner->uiTopicInfoAllocSize) {
         for (uint32_t i = size; i > index; --i) {
-            owner->slots[i] = owner->slots[i - 1];
+            owner->pTopicInfosA[i] = owner->pTopicInfosA[i - 1];
         }
-        owner->slots[index].item = item;
-        ++owner->size;
+        owner->pTopicInfosA[index].item = item;
+        ++owner->uiNumTopicInfos;
         return;
     }
-    const uint32_t doubled = owner->capacity * 2;
-    owner->capacity = doubled > 2 ? doubled : 2;
-    C0D0Slot* slots = new C0D0Slot[owner->capacity];
+    const uint32_t doubled = owner->uiTopicInfoAllocSize * 2;
+    owner->uiTopicInfoAllocSize = doubled > 2 ? doubled : 2;
+    C0D0Slot* slots = new C0D0Slot[owner->uiTopicInfoAllocSize];
     for (uint32_t i = 0; i < index; ++i) {
-        slots[i] = owner->slots[i];
+        slots[i] = owner->pTopicInfosA[i];
     }
     slots[index].item = item;
-    for (uint32_t i = index; i < owner->size; ++i) {
-        slots[i + 1] = owner->slots[i];
+    for (uint32_t i = index; i < owner->uiNumTopicInfos; ++i) {
+        slots[i + 1] = owner->pTopicInfosA[i];
     }
-    delete[] owner->slots;
-    ++owner->size;
-    owner->slots = slots;
+    delete[] owner->pTopicInfosA;
+    ++owner->uiNumTopicInfos;
+    owner->pTopicInfosA = slots;
 }
 }   // namespace ns_TESTopic_InsertTopicInfoAt
 
@@ -1655,7 +1655,7 @@ int TESTopic_lambda_8de6e4b6_operator_call(void* self, Closable21e* target)
 // @f4 0x14061c4e0
 namespace ns_TESTopic_lambda_8de6e4b6_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1666,7 +1666,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESTopic_lambda_8de6e4b6_helper_func_cdecl(Closable221* self)
+int TESTopic_lambda_8de6e4b6_helper_func_cdecl(BGSBaseAlias* self)
 {
     if (self != NULL) {
         self->close();
@@ -2332,30 +2332,30 @@ ConcreteFormFactory<TESTopic, 78>::ConcreteFormFactory(const char* name)
 
 // @f4 0x14061d1d0
 namespace ns_TESTopic_InfoTree_ctor {
-struct Target {
+struct TESTopicInfo {
     char pad[0x40];
-    uint16_t index;
+    uint16_t iInfoIndex;
 };
 
 struct Item;
-Target* TESTopicInfo_GetParentInfoGroup(Item* item);
+TESTopicInfo* TESTopicInfo_GetParentInfoGroup(Item* item);
 
-struct Link {
+struct Node {
     uint16_t next;
     uint16_t head;
 };
 
-struct Table {
-    Link root;
+struct InfoTree {
+    Node Roots;
 
-    Table* TESTopic_InfoTree_ctor(Item** items, uint32_t count);
+    InfoTree* TESTopic_InfoTree_ctor(Item** items, uint32_t count);
 };
 
-Table* Table::TESTopic_InfoTree_ctor(Item** items, uint32_t count)
+InfoTree* InfoTree::TESTopic_InfoTree_ctor(Item** items, uint32_t count)
 {
-    root.next = 0xffff;
-    root.head = 0xffff;
-    Link* links = (Link*)(&root + 1);
+    Roots.next = 0xffff;
+    Roots.head = 0xffff;
+    Node* links = (Node*)(&Roots + 1);
     for (uint32_t i = 0; i < count; ++i) {
         links[i].next = 0xffff;
         links[i].head = 0xffff;
@@ -2363,8 +2363,8 @@ Table* Table::TESTopic_InfoTree_ctor(Item** items, uint32_t count)
     for (uint32_t i = 0; i < count; ++i) {
         if (!items[i])
             continue;
-        Target* t = TESTopicInfo_GetParentInfoGroup(items[i]);
-        Link* l = t ? &links[t->index] : &root;
+        TESTopicInfo* t = TESTopicInfo_GetParentInfoGroup(items[i]);
+        Node* l = t ? &links[t->iInfoIndex] : &Roots;
         if (l->head == 0xffff) {
             l->head = (uint16_t)i;
         } else {
@@ -3216,9 +3216,9 @@ bool BSTScatterTableBase_GetAtImpl_TESTopic_uint(uint8_t* self, const uint64_t* 
 
 // @f4 0x14061e1c0
 namespace ns_TESTopic_GetFormEditorIDLength {
-struct Object;
+struct TESTopic;
 
-struct Object
+struct TESTopic
 {
     uint8_t pad0[0x70];
     unsigned char m70; // +0x70
@@ -3226,7 +3226,7 @@ struct Object
 
 int BSFixedString_QLength(void*);
 
-void TESTopic_GetFormEditorIDLength(Object* apArg1)
+void TESTopic_GetFormEditorIDLength(TESTopic* apArg1)
 {
     BSFixedString_QLength(&apArg1->m70);
 }
@@ -3262,20 +3262,20 @@ void* ConcreteFormFactory_TESTopic_78_GetFormName(UnkObject* self) {
 
 // @f4 0x14061e1f0
 namespace ns_TESTopicInfo_GetInfoIndex {
-struct UnkObject {
+struct TESTopicInfo {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint16_t unk40;
+    uint64_t pParentTopic;
+    uint64_t pResetGlobal;
+    uint64_t pDataInfo;
+    uint64_t objConditions;
+    uint16_t iInfoIndex;
 };
 
-unsigned int TESTopicInfo_GetInfoIndex(UnkObject* self) {
-    return self->unk40;
+unsigned int TESTopicInfo_GetInfoIndex(TESTopicInfo* self) {
+    return self->iInfoIndex;
 }
 }   // namespace ns_TESTopicInfo_GetInfoIndex
 
@@ -3465,7 +3465,7 @@ void* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEndT(void* rcx
 
 // @f4 0x14061e510
 namespace ns_TESTopic_QDoAllBeforeRepeating {
-struct Record
+struct TESTopic
 {
     signed char unk00;
     signed char unk01;
@@ -3493,7 +3493,7 @@ struct Record
     signed char unk17;
     signed char unk18;
     signed char unk19;
-    signed char unk1a;
+    signed char cFormType;
     signed char unk1b;
     signed char unk1c;
     signed char unk1d;
@@ -3515,18 +3515,18 @@ struct Record
     signed char unk2d;
     signed char unk2e;
     signed char unk2f;
-    signed char flags;
+    signed char m_Data_cFlags;
 };
-int TESTopic_QDoAllBeforeRepeating(const Record* record)
+int TESTopic_QDoAllBeforeRepeating(const TESTopic* record)
 {
-    return record->flags & 0x1;
+    return record->m_Data_cFlags & 0x1;
 }
 }   // namespace ns_TESTopic_QDoAllBeforeRepeating
 
 // @f4 0x14061e520
 namespace ns_TESTopicInfo_QDoAllBeforeRepeating {
 // Reasoned: true while bit 11 of the 16-bit flags at 0x44 is clear.
-struct TESTopicInfo_QDoAllBeforeRepeating_Object
+struct TESTopicInfo
 {
     bool TESTopicInfo_QDoAllBeforeRepeating() const;
     bool IsBit11() const { return bit11 ? true : false; }
@@ -3537,7 +3537,7 @@ struct TESTopicInfo_QDoAllBeforeRepeating_Object
     uint16_t unkHigh : 4;
 };
 
-bool TESTopicInfo_QDoAllBeforeRepeating_Object::TESTopicInfo_QDoAllBeforeRepeating() const
+bool TESTopicInfo::TESTopicInfo_QDoAllBeforeRepeating() const
 {
     return IsBit11() ? false : true;
 }
@@ -3577,34 +3577,34 @@ unsigned short GetEntrySecondValue(const Entry* entries, unsigned short index)
 
 // @f4 0x14061e550
 namespace ns_TESTopic_InfoTree_QFirstRoot {
-struct UnkObject {
-    uint16_t unk00;
-    uint16_t unk02;
+struct InfoTree {
+    uint16_t Roots_usLeft;
+    uint16_t Roots_usRight;
 };
 
-unsigned int TESTopic_InfoTree_QFirstRoot(UnkObject* self) {
-    return self->unk02;
+unsigned int TESTopic_InfoTree_QFirstRoot(InfoTree* self) {
+    return self->Roots_usRight;
 }
 }   // namespace ns_TESTopic_InfoTree_QFirstRoot
 
 // @f4 0x14061e560
 namespace ns_BGSDialogueBranch_QFlagIsSet {
 // An object with a 32-bit set of flags at +0x20.
-struct FlagHolder
+struct BGSDialogueBranch
 {
 	void* unk00;           // 00
-	void* unk08;           // 08
+	void* SourceFiles;           // 08
 	void* unk10;           // 10
 	void* unk18;           // 18
-	unsigned int m_flags;  // 20
+	unsigned int uiFlags;  // 20
 
 	bool BGSDialogueBranch_QFlagIsSet(unsigned int a_bit) const;
 };
 
 // True when flag number a_bit is set.
-bool FlagHolder::BGSDialogueBranch_QFlagIsSet(unsigned int a_bit) const
+bool BGSDialogueBranch::BGSDialogueBranch_QFlagIsSet(unsigned int a_bit) const
 {
-	return (m_flags & (1u << a_bit)) ? true : false;
+	return (uiFlags & (1u << a_bit)) ? true : false;
 }
 }   // namespace ns_BGSDialogueBranch_QFlagIsSet
 
@@ -3628,19 +3628,19 @@ bool TESTopicInfo_QHasSaidOnceBeforeRepeat_Object::TESTopicInfo_QHasSaidOnceBefo
 // @f4 0x14061e580
 namespace ns_TESTopicInfo_QHasTimeUntilReset {
 // src: reasoned name
-struct Object {
+struct TESTopicInfo {
     char unknown000[0x28];
-    void* data;
+    void* pResetGlobal;
     char unknown030[0x16];
-    uint16_t count;
+    uint16_t m_Data_usTimeUntilReset;
 
     bool TESTopicInfo_QHasTimeUntilReset() const;
 };
 
 // True when the object has a count or data.
-bool Object::TESTopicInfo_QHasTimeUntilReset() const
+bool TESTopicInfo::TESTopicInfo_QHasTimeUntilReset() const
 {
-    return count != 0 || data != 0;
+    return m_Data_usTimeUntilReset != 0 || pResetGlobal != 0;
 }
 }   // namespace ns_TESTopicInfo_QHasTimeUntilReset
 
@@ -3658,15 +3658,15 @@ void* BSTScatterTableEntry_QKey_TESTopic(void* self) { return self; }
 
 // @f4 0x14061e5c0
 namespace ns_TESTopic_InfoTree_Node_QLeft {
-struct Object
+struct Node
 {
-    uint16_t value; // 0x00
+    uint16_t usLeft; // 0x00
 };
 
 // Returns the 16-bit field at offset 0x0.
-uint32_t TESTopic_InfoTree_Node_QLeft(const Object* object)
+uint32_t TESTopic_InfoTree_Node_QLeft(const Node* object)
 {
-    return object->value;
+    return object->usLeft;
 }
 }   // namespace ns_TESTopic_InfoTree_Node_QLeft
 
@@ -3696,13 +3696,13 @@ void* TESTopic_InfoTree_QNodeA_2(UnkObject* self) {
 
 // @f4 0x14061e5f0
 namespace ns_TESTopic_InfoTree_Node_QRight {
-struct UnkObject {
-    uint16_t unk00;
-    uint16_t unk02;
+struct Node {
+    uint16_t usLeft;
+    uint16_t usRight;
 };
 
-unsigned int TESTopic_InfoTree_Node_QRight(UnkObject* self) {
-    return self->unk02;
+unsigned int TESTopic_InfoTree_Node_QRight(Node* self) {
+    return self->usRight;
 }
 }   // namespace ns_TESTopic_InfoTree_Node_QRight
 

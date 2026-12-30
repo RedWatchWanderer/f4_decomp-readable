@@ -57,14 +57,14 @@ const void* const* getVtablehclGatherSomeVerticesOperator()
 
 // @f4 0x141dfbb20
 namespace ns_hclGatherSomeVerticesOperator_ctor_hkFinishLoadedObjectFlag {
-struct OperatorName;
-OperatorName* hkStringPtr_ctor_hkFinishLoadedObjectFlag(OperatorName* name);
+struct hkStringPtr;
+hkStringPtr* hkStringPtr_ctor_hkFinishLoadedObjectFlag(hkStringPtr* name);
 
-struct OperatorName
+struct hkStringPtr
 {
-    const char* text;
+    const char* m_stringAndFlag;
 
-    OperatorName()
+    hkStringPtr()
     {
         hkStringPtr_ctor_hkFinishLoadedObjectFlag(this);
     }
@@ -77,7 +77,7 @@ public:
 
 protected:
     uint32_t referenceState;
-    OperatorName name;
+    hkStringPtr name;
     uint32_t operatorType;
 
     hclOperator() {}

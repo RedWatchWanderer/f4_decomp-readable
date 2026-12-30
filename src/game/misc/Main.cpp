@@ -107,7 +107,7 @@ uint32_t BSTPoint2IntBSTPointDefaultOpsIntArrayScrap::AddUninitialized()
 
 // @f4 0x140d4af90
 namespace ns_BSFlattenedBoneTree_AdjustBonesWorldTranslate {
-struct Vec3 {
+struct NiPoint3 {
     float x, y, z;
     void Add(const float* d) {
         x += d[0];
@@ -116,25 +116,25 @@ struct Vec3 {
     }
 };
 
-struct Elem {
+struct FlattenedBone {
     char pad[0x70];
-    Vec3 pos;
+    NiPoint3 World_m_Translate;
     char pad2[0xa0 - 0x7c];
 };
 
-struct Owner {
+struct BSFlattenedBoneTree {
     char pad[0x140];
-    int count;
-    int pad2;
-    Elem* elems;
+    int iBoneCount;
+    int iExpandedBoneCount;
+    FlattenedBone* pBoneA;
 
     void BSFlattenedBoneTree_AdjustBonesWorldTranslate(const float* delta);
 };
 
-void Owner::BSFlattenedBoneTree_AdjustBonesWorldTranslate(const float* delta) {
-    for (int i = 0; i < count; ++i) {
-        Elem* e = &elems[i];
-        e->pos.Add(delta);
+void BSFlattenedBoneTree::BSFlattenedBoneTree_AdjustBonesWorldTranslate(const float* delta) {
+    for (int i = 0; i < iBoneCount; ++i) {
+        FlattenedBone* e = &pBoneA[i];
+        e->World_m_Translate.Add(delta);
     }
 }
 }   // namespace ns_BSFlattenedBoneTree_AdjustBonesWorldTranslate
@@ -1466,13 +1466,13 @@ struct SubObj {
     uint32_t lock;                   // 0x10
 };
 
-struct AllocatorPool {
+struct BGSSceneFillerSingleton {
     char pad0[8];                    // 0x00
-    SubObj sub;                      // 0x08
+    SubObj SceneFillers;                      // 0x08
 };
 
-void BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_Destroy(AllocatorPool* pool) {
-    SubObj* s = &pool->sub;
+void BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_Destroy(BGSSceneFillerSingleton* pool) {
+    SubObj* s = &pool->SceneFillers;
     if (s->alloc.data != nullptr) {
         s->alloc.Deallocate();
         s->lock = 0;
@@ -1518,15 +1518,15 @@ struct PointerArray {
 };
 
 // Object holding the array at +8.  src: reasoned name
-struct ArrayOwner {
+struct Manager {
     char pad000[8];
-    PointerArray array;     // +8
+    PointerArray listData;     // +8
 };
 
 // Releases the object's array and clears the global.  src: reasoned name
-void BSTSingletonSDMOpStaticBuffer_Hazard_Manager_Destroy(ArrayOwner* self)
+void BSTSingletonSDMOpStaticBuffer_Hazard_Manager_Destroy(Manager* self)
 {
-    PointerArray* array = &self->array;
+    PointerArray* array = &self->listData;
     if (array->allocator.data) {
         array->allocator.Deallocate();
         array->size = 0;
@@ -1564,17 +1564,17 @@ struct HeapArray
     BSTArrayBase base;
 };
 
-struct ItemRegistry
+struct Manager
 {
     uint8_t unknown000[0x8];
-    HeapArray items;
+    HeapArray listData;
 };
 
-extern ItemRegistry* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
+extern Manager* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
-void BSTSingletonSDMOpStaticBuffer_NonActorMagicCaster_Manager_Destroy(ItemRegistry* registry)
+void BSTSingletonSDMOpStaticBuffer_NonActorMagicCaster_Manager_Destroy(Manager* registry)
 {
-    registry->~ItemRegistry();
+    registry->~Manager();
     BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_NonActorMagicCaster_Manager_Destroy
@@ -2036,7 +2036,7 @@ extern "C" bool BSTCommonScrapHeapMessageQueue_BSPackedTask_DoTryPush(Cls* self,
 
 // @f4 0x140d4d110
 namespace ns_BSParticleSystemManager_FreeMasterParticleSystemManager {
-class RefCounted
+class NiAVObject
 {
 public:
     virtual void Unk00();
@@ -2044,21 +2044,21 @@ public:
 
     void DecRef()
     {
-        if (_InterlockedDecrement((long*)&refCount) == 0)
+        if (_InterlockedDecrement((long*)&m_uiRefCount) == 0)
             DeleteThis();
     }
 
-    uint32_t refCount;                  // 0x08
+    uint32_t m_uiRefCount;                  // 0x08
 };
 
-extern RefCounted* BSParticleSystemManager_spInstance;
+extern NiAVObject* BSParticleSystemManager_spInstance;
 
-void NiAVObject_AttachParent(RefCounted* object, void* arg);
+void NiAVObject_AttachParent(NiAVObject* object, void* arg);
 
 void BSParticleSystemManager_FreeMasterParticleSystemManager()
 {
     NiAVObject_AttachParent(BSParticleSystemManager_spInstance, 0);
-    RefCounted* old = BSParticleSystemManager_spInstance;
+    NiAVObject* old = BSParticleSystemManager_spInstance;
     if (old)
     {
         BSParticleSystemManager_spInstance = 0;
@@ -2090,37 +2090,37 @@ void* ScreenSplatter_GetCamera()
 
 // @f4 0x140d4d190
 namespace ns_BSPathingRequest_GetCenter {
-struct Obj { char m_pad[1]; };
-Obj* BSPathingRequest_GetCenter(Obj* self) { return (Obj*)(self + 0xa0); }
+struct BSPathingRequest { char m_pad[1]; };
+BSPathingRequest* BSPathingRequest_GetCenter(BSPathingRequest* self) { return (BSPathingRequest*)(self + 0xa0); }
 }   // namespace ns_BSPathingRequest_GetCenter
 
 // @f4 0x140d4d1a0
 namespace ns_Sun_GetCloudSunLight {
-struct UnkObject {
+struct Sun {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t spRoot;
+    uint64_t spSunBaseNode;
+    uint64_t spSunGlareNode;
+    uint64_t spSunBase;
+    uint64_t spSunQuery;
+    uint64_t spSunGlare;
+    uint64_t spLight;
     uint8_t unk40;
 };
 
-void* Sun_GetCloudSunLight(UnkObject* self) {
+void* Sun_GetCloudSunLight(Sun* self) {
     return &self->unk40;
 }
 }   // namespace ns_Sun_GetCloudSunLight
 
 // @f4 0x140d4d1b0
 namespace ns_BSSceneGraph_GetCullingProcess {
-struct Obj {
+struct BSSceneGraph {
     char m_pad_0x0[0x150];
-    void* m_value;
+    void* pCuller;
 };
 
-void* BSSceneGraph_GetCullingProcess(Obj* self) { return self->m_value; }
+void* BSSceneGraph_GetCullingProcess(BSSceneGraph* self) { return self->pCuller; }
 }   // namespace ns_BSSceneGraph_GetCullingProcess
 
 // @f4 0x140d4d1c0
@@ -2135,27 +2135,27 @@ uint32_t TESImageSpaceModifier_GetEnable()
 
 // @f4 0x140d4d1d0
 namespace ns_Main_GetFreezeNextFrame {
-struct UnkObject {
+struct Main {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t sortedVisibleHighActorsA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint16_t unk28;
-    uint8_t unk2A;
-    uint8_t unk2B;
+    uint8_t bFreezeTime;
+    uint8_t bFreezeNextFrame;
 };
 
-unsigned int Main_GetFreezeNextFrame(UnkObject* self) {
-    return self->unk2B;
+unsigned int Main_GetFreezeNextFrame(Main* self) {
+    return self->bFreezeNextFrame;
 }
 }   // namespace ns_Main_GetFreezeNextFrame
 
 // @f4 0x140d4d1e0
 namespace ns_IAnimationGraphManagerHolder_GetGraphVariable_uint {
-struct Object;
+struct IAnimationGraphManagerHolder;
 
-struct Object
+struct IAnimationGraphManagerHolder
 {
     virtual void vf0();
     virtual void vf1();
@@ -2178,7 +2178,7 @@ struct Object
 };
 
 
-void IAnimationGraphManagerHolder_GetGraphVariable_uint(Object* apArg1)
+void IAnimationGraphManagerHolder_GetGraphVariable_uint(IAnimationGraphManagerHolder* apArg1)
 {
     apArg1->vf17();
 }
@@ -2219,16 +2219,16 @@ bool TESObjectCELL_GetSkyLightShadows(const void* object) {
 
 // @f4 0x140d4d230
 namespace ns_Sun_GetSunQueryGeo {
-struct UnkObject {
+struct Sun {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t spRoot;
+    uint64_t spSunBaseNode;
+    uint64_t spSunGlareNode;
+    uint64_t spSunBase;
     uint8_t unk28;
 };
 
-void* Sun_GetSunQueryGeo(UnkObject* self) {
+void* Sun_GetSunQueryGeo(Sun* self) {
     return &self->unk28;
 }
 }   // namespace ns_Sun_GetSunQueryGeo
@@ -4426,9 +4426,9 @@ bool InitGameDataThread_IsActive()
 
 // @f4 0x140d4ed80
 namespace ns_BSPackedTaskQueue_Kill {
-class Enumerator {
+class BSPackedTaskQueue {
 public:
-    virtual ~Enumerator();
+    virtual ~BSPackedTaskQueue();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
@@ -4438,7 +4438,7 @@ public:
 };
 
 // Steps the enumerator to its end, discarding every item.
-void Enumerator::BSPackedTaskQueue_Kill()
+void BSPackedTaskQueue::BSPackedTaskQueue_Kill()
 {
     char item[0x80];
     memset(item, 0, sizeof(item));
@@ -7854,9 +7854,9 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-struct Event
+struct PositionPlayerEvent
 {
-    uint32_t type;
+    uint32_t eType;
 };
 
 struct Manager;
@@ -7868,13 +7868,13 @@ class MovementAvoidBoxEventAdapter
 {
 public:
     virtual void Slot0();
-    virtual uint32_t ProcessEvent(const Event* event);
+    virtual uint32_t ProcessEvent(const PositionPlayerEvent* event);
 };
 
-uint32_t MovementAvoidBoxEventAdapter::ProcessEvent(const Event* event)
+uint32_t MovementAvoidBoxEventAdapter::ProcessEvent(const PositionPlayerEvent* event)
 {
     ScopedMemoryContext scope(0x47);
-    if (event->type == 3)
+    if (event->eType == 3)
         MovementAvoidBoxManager_RemoveAllPendingOperations(BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager, 1);
     return 0;
 }
@@ -9212,19 +9212,19 @@ void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void MemoryManager_CleanCompactingStore(void* manager, uint32_t arg) throw();
 void* GameVM_ctor(void* source) throw();
 
-class InitThread
+class VMInitThread
 {
 public:
     uint32_t VMInitThread_ThreadProc();
 
     char pad00[0x50];
-    void* event;        // 0x50
+    void* WorkDoneEvent;        // 0x50
 };
 
-void BSThread_SetThreadProcessor(InitThread* thread, uint32_t arg) throw();
+void BSThread_SetThreadProcessor(VMInitThread* thread, uint32_t arg) throw();
 
 // Thread body: sets up the shared state under memory context 0x12, then signals the event.
-uint32_t InitThread::VMInitThread_ThreadProc()
+uint32_t VMInitThread::VMInitThread_ThreadProc()
 {
     BSThread_SetThreadProcessor(this, 3);
     ScopedMemoryContext scope(0x12);
@@ -9233,7 +9233,7 @@ uint32_t InitThread::VMInitThread_ThreadProc()
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);
-    SetEvent(event);
+    SetEvent(WorkDoneEvent);
     return 0;
 }
 }   // namespace ns_VMInitThread_ThreadProc

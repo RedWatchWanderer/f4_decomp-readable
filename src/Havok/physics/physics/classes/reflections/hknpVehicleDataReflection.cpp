@@ -115,9 +115,9 @@ void* Obj::hkArrayBase_hknpVehicleData_WheelComponentParams_ctor()
 
 // @f4 0x141e078a0
 namespace ns_hknpVehicleData_ctor {
-struct Object;
+struct hknpVehicleData;
 
-struct Object
+struct hknpVehicleData
 {
     void* m0; // +0x0
     uint8_t pad8[0xa8];
@@ -127,7 +127,7 @@ struct Object
 extern unsigned char hkpVehicleFrictionDescription_vftable[];
 extern unsigned char hknpVehicleData_vftable[];
 
-Object* hknpVehicleData_ctor(Object* apArg1)
+hknpVehicleData* hknpVehicleData_ctor(hknpVehicleData* apArg1)
 {
     apArg1->m0 = hknpVehicleData_vftable;
     apArg1->mb0 = hkpVehicleFrictionDescription_vftable;
@@ -295,7 +295,7 @@ template class hkArrayBase<FlagByte>;
 
 // @f4 0x141e07b80
 namespace ns_hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -310,7 +310,7 @@ struct Buffer {
     int32_t count;
 };
 
-void hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate(Buffer* buffer, Allocator* allocator)
+void hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* allocator)
 {
     buffer->field08 = 0;
     int32_t count = buffer->count;

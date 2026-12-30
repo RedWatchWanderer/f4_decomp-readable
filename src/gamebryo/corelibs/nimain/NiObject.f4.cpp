@@ -63,7 +63,7 @@ struct RequestData
     float unk70;
 };
 
-struct RequestTarget
+struct NiObject
 {
     virtual void Unk00();
     virtual void Unk01();
@@ -100,7 +100,7 @@ struct RequestTarget
     virtual void Unk20(RequestData& data);
 };
 
-void* NiObject_Clone(RequestTarget* target)
+void* NiObject_Clone(NiObject* target)
 {
     RequestData data;
     void* result = target->Unk1A(data);

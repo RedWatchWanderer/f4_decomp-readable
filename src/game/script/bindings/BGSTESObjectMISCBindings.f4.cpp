@@ -292,7 +292,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -358,7 +358,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_34(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_34(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);

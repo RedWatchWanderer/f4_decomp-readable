@@ -18,33 +18,33 @@ struct Member10
 };
 
 #pragma pack(push, 1)
-struct Object
+struct MovementErrorTracker
 {
 	char pad00[0x10];
 	Member10 k10;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
+	unsigned int fTimeWindow;
+	unsigned int fTotalTime;
+	unsigned int fTotalError;
+	unsigned int fTotalErrorXY;
+	unsigned int fTotalPredictedDisplacement;
 	unsigned __int64 u2c;
-	unsigned char u34;
+	unsigned char Buffering;
 };
 #pragma pack(pop)
-void BSTArrayHeapAllocator_ctor(Object* apThis);
+void BSTArrayHeapAllocator_ctor(MovementErrorTracker* apThis);
 void BSTArrayBase_ctor(void* apThis);
 
-Object* MovementErrorTracker_ctor(Object* apThis)
+MovementErrorTracker* MovementErrorTracker_ctor(MovementErrorTracker* apThis)
 {
 	BSTArrayHeapAllocator_ctor(apThis);
 	BSTArrayBase_ctor(&apThis->k10);
-	apThis->u18 = 0x40000000;
-	apThis->u1c = 0x7f7fffff;
-	apThis->u20 = 0x7f7fffff;
-	apThis->u24 = 0x7f7fffff;
-	apThis->u28 = 0x7f7fffff;
+	apThis->fTimeWindow = 0x40000000;
+	apThis->fTotalTime = 0x7f7fffff;
+	apThis->fTotalError = 0x7f7fffff;
+	apThis->fTotalErrorXY = 0x7f7fffff;
+	apThis->fTotalPredictedDisplacement = 0x7f7fffff;
 	apThis->u2c = 0x7f7fffff;
-	apThis->u34 = 0;
+	apThis->Buffering = 0;
 	return apThis;
 }
 }   // namespace ns_MovementErrorTracker_ctor
@@ -60,12 +60,12 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>
-struct BGSProcedureBase_ParameterArray_ParameterArray : BSTArrayHeapAllocator, BSTArrayBase {
+struct MovementErrorTracker : BSTArrayHeapAllocator, BSTArrayBase {
     void MovementErrorTracker_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSProcedureBase_ParameterArray_ParameterArray::MovementErrorTracker_dtor()
+void MovementErrorTracker::MovementErrorTracker_dtor()
 {
     if (data) {
         Deallocate();
@@ -208,24 +208,24 @@ bool MovementErrorTracker::IsActorStuck() const
 
 // @f4 0x14256ab30
 namespace ns_MovementErrorTracker_Write {
-class Stream
+class BSPathingStreamWrite
 {
 public:
     virtual void Dummy0();
     virtual void WriteFloat(float value);
 };
 
-class Object
+class MovementErrorTracker
 {
 public:
-    void MovementErrorTracker_WriteFrameBuffer(Stream* stream);
-    void MovementErrorTracker_Write(Stream* stream);
+    void MovementErrorTracker_WriteFrameBuffer(BSPathingStreamWrite* stream);
+    void MovementErrorTracker_Write(BSPathingStreamWrite* stream);
 
     char pad[0x18];
     float f18, f1c, f20, f24, f28, f2c;
 };
 
-void Object::MovementErrorTracker_Write(Stream* stream)
+void MovementErrorTracker::MovementErrorTracker_Write(BSPathingStreamWrite* stream)
 {
     stream->WriteFloat(f18);
     MovementErrorTracker_WriteFrameBuffer(stream);
@@ -285,7 +285,7 @@ void MovementErrorTracker_IncrementCurrentIndex(char* object)
 
 // @f4 0x14256ae50
 namespace ns_MovementErrorTracker_WriteFrameBuffer {
-class SaveStream {
+class BSPathingStreamWrite {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -298,37 +298,37 @@ struct RingItem {
     uint8_t unk00[0x34];
 };
 
-void MovementErrorFrame_Write(RingItem* item, SaveStream* stream);
+void MovementErrorFrame_Write(RingItem* item, BSPathingStreamWrite* stream);
 
-struct RingBuffer {
-    void MovementErrorTracker_WriteFrameBuffer(SaveStream* stream);
+struct MovementErrorTracker {
+    void MovementErrorTracker_WriteFrameBuffer(BSPathingStreamWrite* stream);
 
-    RingItem* items;
+    RingItem* Frames_pBuffer;
     uint64_t unk08;
-    uint32_t count;
+    uint32_t Frames_iSize;
     uint8_t unk14[0x1c];
-    uint16_t capacity;
-    uint16_t start;
-    bool wrapped;
+    uint16_t ErrorBufferSize;
+    uint16_t ErrorFrameCurrentIndex;
+    bool Buffering;
 };
 
 // Saves the items in order (from the ring start when wrapped).
-void RingBuffer::MovementErrorTracker_WriteFrameBuffer(SaveStream* stream) {
-    if (wrapped) {
-        stream->WriteCount(count);
-        uint16_t first = start;
+void MovementErrorTracker::MovementErrorTracker_WriteFrameBuffer(BSPathingStreamWrite* stream) {
+    if (Buffering) {
+        stream->WriteCount(Frames_iSize);
+        uint16_t first = ErrorFrameCurrentIndex;
         uint16_t index = first;
         do {
-            MovementErrorFrame_Write(&items[index], stream);
-            if (++index >= capacity) {
+            MovementErrorFrame_Write(&Frames_pBuffer[index], stream);
+            if (++index >= ErrorBufferSize) {
                 index = 0;
             }
         } while (index != first);
     } else {
-        uint32_t total = count;
+        uint32_t total = Frames_iSize;
         stream->WriteCount(total);
         for (uint32_t i = 0; i < total; ++i) {
-            MovementErrorFrame_Write(&items[i], stream);
+            MovementErrorFrame_Write(&Frames_pBuffer[i], stream);
         }
     }
 }
@@ -336,21 +336,21 @@ void RingBuffer::MovementErrorTracker_WriteFrameBuffer(SaveStream* stream) {
 
 // @f4 0x14256af60
 namespace ns_MovementErrorFrame_Write {
-class Stream_MovementErrorFrame_Write
+class BSPathingStreamWrite
 {
 public:
     virtual void v0();
     virtual void WriteFloat(float value);
 };
 
-struct Floats13_MovementErrorFrame_Write
+struct MovementErrorFrame
 {
     float v[13];
 
-    void MovementErrorFrame_Write(Stream_MovementErrorFrame_Write* s);
+    void MovementErrorFrame_Write(BSPathingStreamWrite* s);
 };
 
-void Floats13_MovementErrorFrame_Write::MovementErrorFrame_Write(Stream_MovementErrorFrame_Write* s)
+void MovementErrorFrame::MovementErrorFrame_Write(BSPathingStreamWrite* s)
 {
     s->WriteFloat(v[0]);
     s->WriteFloat(v[1]);
@@ -433,7 +433,7 @@ namespace ns_BSPathingStreamRead_Read_MovementErrorFrame {
 extern "C" void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void MovementErrorFrame_Read(void* item, void* arg);
 
-struct Cls {
+struct BSPathingStreamRead {
     void* vtable;
 };
 
@@ -442,11 +442,11 @@ struct Arr {
     uint32_t size;
 };
 
-extern "C" bool BSPathingStreamRead_Read_MovementErrorFrame(Cls* self, Arr* arr)
+extern "C" bool BSPathingStreamRead_Read_MovementErrorFrame(BSPathingStreamRead* self, Arr* arr)
 {
     uint32_t count;
     void** vtbl = *reinterpret_cast<void***>(self);
-    typedef void (*GetCountFn)(Cls*, uint32_t*);
+    typedef void (*GetCountFn)(BSPathingStreamRead*, uint32_t*);
     GetCountFn fn = reinterpret_cast<GetCountFn>(vtbl[4]);
     fn(self, &count);
     BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(arr, count);
@@ -697,7 +697,7 @@ namespace ns_BSPathingStream_Trait_Read_MovementErrorFrame {
 extern "C" void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void MovementErrorFrame_Read(void* item, void* arg);
 
-struct Cls {
+struct BSPathingStreamRead {
     void* vtable;
 };
 
@@ -706,11 +706,11 @@ struct Arr {
     uint32_t size;
 };
 
-extern "C" bool BSPathingStream_Trait_Read_MovementErrorFrame(Cls* self, Arr* arr)
+extern "C" bool BSPathingStream_Trait_Read_MovementErrorFrame(BSPathingStreamRead* self, Arr* arr)
 {
     uint32_t count;
     void** vtbl = *reinterpret_cast<void***>(self);
-    typedef void (*GetCountFn)(Cls*, uint32_t*);
+    typedef void (*GetCountFn)(BSPathingStreamRead*, uint32_t*);
     GetCountFn fn = reinterpret_cast<GetCountFn>(vtbl[4]);
     fn(self, &count);
     BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(arr, count);
@@ -817,7 +817,7 @@ struct RecordList {
 };
 
 // A destination that receives the channel values through a virtual interface.
-struct FloatSink {
+struct BSPathingStreamWrite {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void slot2() = 0;
@@ -825,10 +825,10 @@ struct FloatSink {
     virtual void prepare(uint32_t count) = 0;
 };
 
-void MovementErrorFrame_Write(ChannelRecord* record, FloatSink* sink);
+void MovementErrorFrame_Write(ChannelRecord* record, BSPathingStreamWrite* sink);
 
 // Copies every record of the list into the sink.
-bool BSPathingStream_Trait_Write_MovementErrorFrame(FloatSink* sink, RecordList* list) {
+bool BSPathingStream_Trait_Write_MovementErrorFrame(BSPathingStreamWrite* sink, RecordList* list) {
     uint32_t count = list->count;
     sink->prepare(count);
     if (count == 0) {

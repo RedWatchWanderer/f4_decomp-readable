@@ -104,22 +104,22 @@ bool SlowTimeEffect_lambda_4b841932_operator_call(void* context, Entry** item)
 
 // @f4 0x140c83080
 namespace ns_SlowTimeEffect_ctor {
-struct Object;
+struct SlowTimeEffect;
 struct Object2;
 struct Object3;
 
-struct Object
+struct SlowTimeEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0xa0];
     unsigned char ma8; // +0xa8
     uint8_t pada9[0x7];
-    unsigned int mb0; // +0xb0
-    uint8_t mb4;
-    uint8_t mb4_hi; // +0xb4
+    unsigned int ActiveSound_iSoundID; // +0xb0
+    uint8_t ActiveSound_bAssumeSuccess;
+    uint8_t ActiveSound_eState; // +0xb4
     uint8_t padb6[0x2];
-    int mb8; // +0xb8
-    unsigned char mbc; // +0xbc
+    int CurrUpdateStatus; // +0xb8
+    unsigned char ShouldBlockEffect; // +0xbc
 };
 
 struct Object2
@@ -139,16 +139,16 @@ extern unsigned char SlowTimeEffect_vftable_BSTEventSink[];
 void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void*, Object2*);
 void ScriptEffect_ctor(void*);
 
-void* SlowTimeEffect_ctor(Object* apArg1)
+void* SlowTimeEffect_ctor(SlowTimeEffect* apArg1)
 {
     ScriptEffect_ctor(apArg1);
     apArg1->m0 = SlowTimeEffect_vftable_ScriptEffect;
     Object2* sub = (Object2*)&apArg1->ma8;
     sub->m0 = SlowTimeEffect_vftable_BSTEventSink;
-    apArg1->mb0 = 0xffffffff;
-    apArg1->mb4 = 0x0; apArg1->mb4_hi = 0x0;
-    apArg1->mb8 = 0;
-    apArg1->mbc = 0;
+    apArg1->ActiveSound_iSoundID = 0xffffffff;
+    apArg1->ActiveSound_bAssumeSuccess = 0x0; apArg1->ActiveSound_eState = 0x0;
+    apArg1->CurrUpdateStatus = 0;
+    apArg1->ShouldBlockEffect = 0;
     BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m18, sub);
     return apArg1;
 }
@@ -252,29 +252,29 @@ void Update(SlowTimeEffectView* effect, float elapsed)
 
 // @f4 0x140c83340
 namespace ns_SlowTimeEffect_ProcessEvent {
-struct Event
+struct MenuOpenCloseEvent
 {
-    void* source; // 0x00
-    bool  flag;   // 0x08
+    void* MenuName; // 0x00
+    bool  bOpening;   // 0x08
 };
 
-struct Object;
-void** InterfaceStrings_QVATSMenu(Object* object, const Event* event);
+struct SlowTimeEffect;
+void** InterfaceStrings_QVATSMenu(SlowTimeEffect* object, const MenuOpenCloseEvent* event);
 
-struct Object
+struct SlowTimeEffect
 {
-    int SlowTimeEffect_ProcessEvent(const Event* event);
+    int SlowTimeEffect_ProcessEvent(const MenuOpenCloseEvent* event);
 
     uint8_t       unk00[0x10];
     volatile long state; // 0x10
     bool          flag;  // 0x14
 };
 
-int Object::SlowTimeEffect_ProcessEvent(const Event* event)
+int SlowTimeEffect::SlowTimeEffect_ProcessEvent(const MenuOpenCloseEvent* event)
 {
-    if (event->source == *InterfaceStrings_QVATSMenu(this, event))
+    if (event->MenuName == *InterfaceStrings_QVATSMenu(this, event))
     {
-        bool f = event->flag;
+        bool f = event->bOpening;
         flag = f;
         _InterlockedExchange(&state, f ? 1 : 2);
     }
@@ -386,63 +386,63 @@ extern "C" float fVATSPlayerMagicTimeSlowdownMult_uValue_str;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern "C" const char str_MAGShoutSlowTimeActiveLP[];
 
-struct RefCountedHandle
+struct TBO_InstanceData
 {
     virtual void unk00(int flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
-struct EffectData
+struct BGSObjectInstance
 {
-    uint64_t unk00;
-    RefCountedHandle* handle;
+    uint64_t pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
-struct ShoutState
+struct SlowTimeEffect
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t HitEffectController_pEffect;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t PersistentSound;
     uint64_t unk38;
-    uint64_t unk40;
-    void* source;
-    uint64_t unk50;
-    void* target;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t spSourceNode;
+    void* pSpell;
+    uint64_t pEffect;
+    void* pTarget;
+    uint64_t pSource;
+    uint64_t pHitEffects;
+    uint64_t pDisplacementSpell;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t pScript;
+    uint64_t pEffectLocals;
     uint64_t unkA8;
     uint8_t effect[0x40];
 };
 
-void BGSObjectInstance_ctor_TESForm(EffectData* data, void* source, int zero);
+void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* data, void* source, int zero);
 void* MagicTarget_GetTargetAsActor(void* target);
-void BGSEntryPoint_HandleEntryPoint(int id, void* ptr, EffectData* data, float* scale);
-float ActiveEffect_GetMagnitude(ShoutState* state);
+void BGSEntryPoint_HandleEntryPoint(int id, void* ptr, BGSObjectInstance* data, float* scale);
+float ActiveEffect_GetMagnitude(SlowTimeEffect* state);
 void VATS_SetMagicTimeSlowdown(void* global, float first, float second);
 void* BSAudioManager_QInstance();
 void BSAudioManager_GetSoundHandleByName(void* source, void* effect, const char* name, float value, uint32_t flags, void* unused);
 void BSSoundHandle_Play(void* effect);
-void ScriptEffect_Start(ShoutState* state);
+void ScriptEffect_Start(SlowTimeEffect* state);
 
-void SlowTimeEffect_Start(ShoutState* state)
+void SlowTimeEffect_Start(SlowTimeEffect* state)
 {
     float scale = fVATSPlayerMagicTimeSlowdownMult_uValue_str;
-    EffectData data;
+    BGSObjectInstance data;
 
-    BGSObjectInstance_ctor_TESForm(&data, state->source, 0);
+    BGSObjectInstance_ctor_TESForm(&data, state->pSpell, 0);
 
-    void* ptr = MagicTarget_GetTargetAsActor(state->target);
+    void* ptr = MagicTarget_GetTargetAsActor(state->pTarget);
     BGSEntryPoint_HandleEntryPoint(0x46, ptr, &data, &scale);
 
     void* global = BSTSingletonSDMBase_pinstanceS_VATS;
@@ -455,8 +455,8 @@ void SlowTimeEffect_Start(ShoutState* state)
     BSSoundHandle_Play(state->effect);
     ScriptEffect_Start(state);
 
-    RefCountedHandle* handle = data.handle;
-    if (handle && _InterlockedDecrement(&handle->refCount) == 0)
+    TBO_InstanceData* handle = data.spInstanceData;
+    if (handle && _InterlockedDecrement(&handle->uiRefCount) == 0)
         handle->unk00(1);
 }
 }   // namespace ns_SlowTimeEffect_Start

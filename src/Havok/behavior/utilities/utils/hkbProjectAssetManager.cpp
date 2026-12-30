@@ -27,10 +27,10 @@ extern unsigned char hkbProjectAssetManager_vftable[];
 extern "C" void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void*, hkStringMapOperations);
 extern "C" void hkbProjectAssetManager_init(void*, void*, void*, int);
 
-struct Object
+struct hkbProjectAssetManager
 {
     void* m0;
-    unsigned int m8;
+    unsigned int m_memSizeAndRefCount;
     uint8_t padc[0x4];
     unsigned char m10;
     uint8_t pad11[0x17];
@@ -38,37 +38,37 @@ struct Object
     uint8_t pad29[0x17];
     unsigned char m40;
     uint8_t pad41[0x17];
-    void* m58;
-    int m60;
-    unsigned int m64;
-    void* m68;
-    void* m70;
-    void* m78;
-    int m80;
-    unsigned int m84;
+    void* m_animationBindingSetInfos_m_map_m_elem;
+    int m_animationBindingSetInfos_m_map_m_numElems;
+    unsigned int m_animationBindingSetInfos_m_map_m_hashMod;
+    void* m_behaviorAssetLoader;
+    void* m_physicsInterface;
+    void* m_animationAssetsToLoadCountMap_m_map_m_elem;
+    int m_animationAssetsToLoadCountMap_m_map_m_numElems;
+    unsigned int m_animationAssetsToLoadCountMap_m_map_m_hashMod;
     uint8_t pad88[0x8];
     unsigned char m90;
     uint8_t pad91[0x17];
-    void* ma8;
+    void* m_scriptLoader;
 };
 
-void* hkbProjectAssetManager_ctor(Object* apArg1, void* apArg2, void* apArg3, int apArg4)
+void* hkbProjectAssetManager_ctor(hkbProjectAssetManager* apArg1, void* apArg2, void* apArg3, int apArg4)
 {
     apArg1->m0 = hkbProjectAssetManager_vftable;
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&apArg1->m10, hkStringMapOperations());
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&apArg1->m28, hkStringMapOperations());
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&apArg1->m40, hkStringMapOperations());
-    apArg1->m64 = 0xffffffff;
-    apArg1->m58 = 0;
-    apArg1->m60 = 0;
-    (&apArg1->m68)[0] = 0;
-    (&apArg1->m70)[0] = 0;
-    apArg1->m78 = 0;
-    apArg1->m80 = 0;
-    apArg1->m84 = 0xffffffff;
+    apArg1->m_animationBindingSetInfos_m_map_m_hashMod = 0xffffffff;
+    apArg1->m_animationBindingSetInfos_m_map_m_elem = 0;
+    apArg1->m_animationBindingSetInfos_m_map_m_numElems = 0;
+    (&apArg1->m_behaviorAssetLoader)[0] = 0;
+    (&apArg1->m_physicsInterface)[0] = 0;
+    apArg1->m_animationAssetsToLoadCountMap_m_map_m_elem = 0;
+    apArg1->m_animationAssetsToLoadCountMap_m_map_m_numElems = 0;
+    apArg1->m_animationAssetsToLoadCountMap_m_map_m_hashMod = 0xffffffff;
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&apArg1->m90, hkStringMapOperations());
-    apArg1->ma8 = 0;
+    apArg1->m_scriptLoader = 0;
     hkbProjectAssetManager_init(apArg1, apArg2, apArg3, apArg4);
     return apArg1;
 }
@@ -98,12 +98,12 @@ void hkbProjectAssetManager_linkCharacter(int64_t self,uint64_t characterName,in
 
 // @f4 0x1419914a0
 namespace ns_hkbProjectAssetManager_linkBehavior {
-struct Object {
+struct hkbBehaviorGraph {
     uint8_t unk00[0x1ab];
-    uint8_t flag1ab;
+    uint8_t m_isLinked;
 };
 
-struct Source {
+struct hkbWorld {
     uint8_t unk00[0x40];
     uint8_t field40[0x28];
     uint8_t field68[0x28];
@@ -113,17 +113,17 @@ struct Source {
 
 void* hkbProjectAssetManager_findBehavior(void* a, void* b);
 void hkbProjectAssetManager_unlinkBehavior(void* obj, void* other);
-void hkbBehaviorLinkingUtils_linkBehavior(Object* obj, void* rdx, void* r8, void* r9, void* stack);
-void hkbBehaviorGraph_computeUniqueNodeIds(Object* obj, int* out);
-void hkbBehaviorGraph_initializeGlobalTransitionData(Object* obj);
+void hkbBehaviorLinkingUtils_linkBehavior(hkbBehaviorGraph* obj, void* rdx, void* r8, void* r9, void* stack);
+void hkbBehaviorGraph_computeUniqueNodeIds(hkbBehaviorGraph* obj, int* out);
+void hkbBehaviorGraph_initializeGlobalTransitionData(hkbBehaviorGraph* obj);
 
-void hkbProjectAssetManager_linkBehavior(void* a, void* b, Source* source)
+void hkbProjectAssetManager_linkBehavior(void* a, void* b, hkbWorld* source)
 {
     void* result = hkbProjectAssetManager_findBehavior(a, b);
-    Object* obj = (Object*)result;
+    hkbBehaviorGraph* obj = (hkbBehaviorGraph*)result;
     hkbProjectAssetManager_unlinkBehavior(a, result);
 
-    if (obj->flag1ab == 0)
+    if (obj->m_isLinked == 0)
     {
         hkbBehaviorLinkingUtils_linkBehavior(obj, &source->field90, &source->field68, &source->field40, &source->fieldb8);
         int local = 0;
@@ -452,9 +452,9 @@ const hkbCharacterSetup* hkbProjectAssetManager::findCharacterSetup(const char* 
 
 // @f4 0x141991d60
 namespace ns_hkbProjectAssetManager_findBehavior {
-struct Object;
+struct hkbProjectAssetManager;
 
-struct Object
+struct hkbProjectAssetManager
 {
     uint8_t pad0[0x28];
     unsigned char m28; // +0x28
@@ -462,7 +462,7 @@ struct Object
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
-void hkbProjectAssetManager_findBehavior(Object* apArg1, void* apArg2)
+void hkbProjectAssetManager_findBehavior(hkbProjectAssetManager* apArg1, void* apArg2)
 {
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m28, apArg2, 0);
 }
@@ -543,18 +543,18 @@ void hkbProjectAssetManager::setAssetLoader(hkbAssetLoader* assetLoader)
 
 // @f4 0x141991f30
 namespace ns_hkbProjectAssetManager_accessScriptAssetLoader {
-struct Object;
+struct hkbProjectAssetManager;
 
-struct Object
+struct hkbProjectAssetManager
 {
     uint8_t pad0[0xa8];
-    void* ma8; // +0xa8
+    void* m_scriptLoader; // +0xa8
 };
 
 
-void* hkbProjectAssetManager_accessScriptAssetLoader(Object* apArg1)
+void* hkbProjectAssetManager_accessScriptAssetLoader(hkbProjectAssetManager* apArg1)
 {
-    return apArg1->ma8;
+    return apArg1->m_scriptLoader;
 }
 }   // namespace ns_hkbProjectAssetManager_accessScriptAssetLoader
 
@@ -954,9 +954,9 @@ void hkbProjectAssetManager::setPhysicsInterface(hkbPhysicsInterface* physicsInt
 
 // @f4 0x141992a00
 namespace ns_hkbProjectAssetManager_CharacterInfo_ctor {
-struct Object;
+struct CharacterInfo;
 
-struct Object
+struct CharacterInfo
 {
     void* m0; // +0x0
     void* m8; // +0x8
@@ -965,7 +965,7 @@ struct Object
 
 void hkStringPtr_ctor_char(void*, int);
 
-void* hkbProjectAssetManager_CharacterInfo_ctor(Object* apArg1)
+void* hkbProjectAssetManager_CharacterInfo_ctor(CharacterInfo* apArg1)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
@@ -1232,9 +1232,9 @@ void hkbProjectAssetManager::unloadCharacterInstanceInternal(hkbCharacter *chara
 
 // @f4 0x1419930e0
 namespace ns_hkbProjectAssetManager_getAnimationBindingSetInfo {
-struct Object;
+struct hkbProjectAssetManager;
 
-struct Object
+struct hkbProjectAssetManager
 {
     uint8_t pad0[0x58];
     unsigned char m58; // +0x58
@@ -1242,7 +1242,7 @@ struct Object
 
 void hkMapBase_getWithDefault_uint64(void*, void*, int);
 
-void hkbProjectAssetManager_getAnimationBindingSetInfo(Object* apArg1, void* apArg2)
+void hkbProjectAssetManager_getAnimationBindingSetInfo(hkbProjectAssetManager* apArg1, void* apArg2)
 {
     hkMapBase_getWithDefault_uint64(&apArg1->m58, apArg2, 0);
 }

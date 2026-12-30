@@ -255,7 +255,7 @@ int BGSInstancedQuestObjective_lambda_2a618bcc_operator_call(void* self, Closabl
 
 // @f4 0x1405686f0
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -266,7 +266,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSInstancedQuestObjective_lambda_2a618bcc_helper_func_cdecl(Closable221* self)
+int BGSInstancedQuestObjective_lambda_2a618bcc_helper_func_cdecl(BGSBaseAlias* self)
 {
     if (self != NULL) {
         self->close();

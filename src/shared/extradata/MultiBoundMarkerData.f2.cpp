@@ -2,19 +2,19 @@
 #include "f4_common.h"
 
 // @f4 0x1400dee20
-struct FloatCompareStruct
+struct MultiBoundMarkerData
 {
-    float field_00;
-    float field_04;
-    float field_08;
+    float HalfExtents_x;
+    float HalfExtents_y;
+    float HalfExtents_z;
 };
 
-extern "C" bool MultiBoundMarkerData_Compare(const FloatCompareStruct* self, const FloatCompareStruct* other)
+extern "C" bool MultiBoundMarkerData_Compare(const MultiBoundMarkerData* self, const MultiBoundMarkerData* other)
 {
     if (other != nullptr &&
-        self->field_00 == other->field_00 &&
-        self->field_04 == other->field_04 &&
-        self->field_08 == other->field_08)
+        self->HalfExtents_x == other->HalfExtents_x &&
+        self->HalfExtents_y == other->HalfExtents_y &&
+        self->HalfExtents_z == other->HalfExtents_z)
     {
         return false;
     }

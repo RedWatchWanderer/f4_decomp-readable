@@ -50,16 +50,16 @@ void* getVtablehkbManualSelectorTransitionEffectInternalState()
 
 // @f4 0x141de55e0
 namespace ns_hkbManualSelectorTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbManualSelectorTransitionEffectInternalState;
 
-struct Object
+struct hkbManualSelectorTransitionEffectInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbManualSelectorTransitionEffectInternalState_vftable[];
 
-Object* hkbManualSelectorTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbManualSelectorTransitionEffectInternalState* hkbManualSelectorTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag(hkbManualSelectorTransitionEffectInternalState* apArg1)
 {
     apArg1->m0 = hkbManualSelectorTransitionEffectInternalState_vftable;
     return apArg1;
@@ -68,16 +68,16 @@ Object* hkbManualSelectorTransitionEffectInternalState_ctor_hkFinishLoadedObject
 
 // @f4 0x141de55f0
 namespace ns_hkbManualSelectorTransitionEffectInternalState_dtor {
-struct Object;
+struct hkbManualSelectorTransitionEffectInternalState;
 
-struct Object
+struct hkbManualSelectorTransitionEffectInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbManualSelectorTransitionEffectInternalState_dtor(Object* apArg1)
+void* hkbManualSelectorTransitionEffectInternalState_dtor(hkbManualSelectorTransitionEffectInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

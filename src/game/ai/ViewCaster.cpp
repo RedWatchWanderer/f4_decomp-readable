@@ -215,24 +215,24 @@ ViewCasterUpdateData::ViewCasterUpdateData(const ViewCasterData& arVCData)
 // @f4 0x1409ddd50
 namespace ns_ViewCasterBase_ctor {
 // The event source being constructed.  src: reasoned name
-struct Object
+struct ViewCasterBase
 {
     uint8_t    pad000[0x5c];
-    uint8_t    field5c;   // +0x5c
+    uint8_t    PickContactPoint_hasValue;   // +0x5c
     uint8_t    pad05d[3];
     BSSpinLock field60;   // +0x60
 };
 
 // Initialises the event-source base.  src: reasoned name
-extern "C" void BSTValueEventSource_ViewCasterUpdateEvent_ctor(Object* self);
+extern "C" void BSTValueEventSource_ViewCasterUpdateEvent_ctor(ViewCasterBase* self);
 // Initialises the spin lock and returns it.  src: reasoned name
 extern "C" volatile BSSpinLock* BSReadWriteLock_ctor(BSSpinLock* lock);
 
 // Constructs the event source and its lock.  src: reasoned name
-Object* ViewCasterBase_ctor(Object* self)
+ViewCasterBase* ViewCasterBase_ctor(ViewCasterBase* self)
 {
     BSTValueEventSource_ViewCasterUpdateEvent_ctor(self);
-    self->field5c = 0;
+    self->PickContactPoint_hasValue = 0;
     *BSReadWriteLock_ctor(&self->field60);
     return self;
 }
@@ -400,18 +400,18 @@ struct Entry
     uint32_t value;
 };
 
-struct Owner
+struct ViewCasterBase
 {
     char pad00[0x60];
-    BSReadWriteLock lock;
+    BSReadWriteLock ViewCasterLock;
 
     Entry* ViewCasterBase_GetViewCasterDataRef() throw();
     uint32_t* ViewCasterBase_QTelekinesisPickRef(uint32_t* out);
 };
 
-uint32_t* Owner::ViewCasterBase_QTelekinesisPickRef(uint32_t* out)
+uint32_t* ViewCasterBase::ViewCasterBase_QTelekinesisPickRef(uint32_t* out)
 {
-    BSAutoWriteLock guard(&lock);
+    BSAutoWriteLock guard(&ViewCasterLock);
     uint32_t* value = &ViewCasterBase_GetViewCasterDataRef()->value;
     *out = *value;
     return out;
@@ -451,12 +451,12 @@ struct WriteGuard {
     ~WriteGuard() throw() { if (lock) lock->UnlockWrite(); }
     BSReadWriteLock* lock;
 };
-struct Mgr {
+struct ViewCasterBase {
     char pad[0x40]; bool pending; char pad2[7]; BSSpinLock spin; char pad3[0xc]; bool active; char pad4[3]; BSReadWriteLock rw;
     void BSTValueEventSource_ViewCasterUpdateEvent_ClearValue() throw();
     void ViewCasterBase_ResetViewCaster();
 };
-void Mgr::ViewCasterBase_ResetViewCaster() {
+void ViewCasterBase::ViewCasterBase_ResetViewCaster() {
     WriteGuard w(&rw);
     bool p;
     {
@@ -482,16 +482,16 @@ extern uint32_t emptyDataSC_hTelekinesisPickRef_iBits;
 extern uint32_t emptyDataSC_hDialoguePickRef_iBits;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct Object
+struct ViewCasterBase
 {
     uint8_t unk00[0x08];
     uint8_t unk08[0x38];
-    uint8_t flag40;
+    uint8_t ViewCasterEvent_OptionalValue_hasValue;
     uint8_t unk41[0x07];
     BSSpinLock lock;
 };
 
-void* ViewCasterBase_GetViewCasterDataRef(Object* object)
+void* ViewCasterBase_GetViewCasterDataRef(ViewCasterBase* object)
 {
     if ((S3_ViewCaster & 1) == 0)
     {
@@ -509,7 +509,7 @@ void* ViewCasterBase_GetViewCasterDataRef(Object* object)
     BSSpinLock* lock = &object->lock;
     BSSpinLock_Lock(lock, 0);
 
-    uint8_t flag = object->flag40;
+    uint8_t flag = object->ViewCasterEvent_OptionalValue_hasValue;
 
     if (lock != 0)
     {
@@ -997,7 +997,7 @@ namespace ns_hknpClosestPointFuncs_externMeshVsShape_ViewCaster {
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 // A sub-shape key and the number of bits it uses so far.
-struct KeyPath
+struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
     void Append(int index, int numBits)
@@ -1012,7 +1012,7 @@ struct KeyPath
 };
 
 // The query being run (0x38 bytes).
-struct Query
+struct hknpClosestPointsQuery
 {
     void* unk00;                // 0x00
     void* unk08;                // 0x08
@@ -1024,9 +1024,9 @@ struct Query
 };
 
 // The per-shape context of the query (0x60 bytes).
-struct Context
+struct hknpShapeQueryInfo
 {
-    Context(const Context& other)
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
         : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
           unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
     {
@@ -1037,7 +1037,7 @@ struct Context
     void* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
-    KeyPath path;     // 0x18
+    hknpShapeKeyPath path;     // 0x18
     void* unk20;                // 0x20
     void* unk28;                // 0x28
     int unk30;                  // 0x30
@@ -1049,10 +1049,10 @@ struct Context
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
                    ChildData* out1);
-void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
+void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_ViewCaster(Walker* walker, const Query* query, const Context* context,
+void hknpClosestPointFuncs_externMeshVsShape_ViewCaster(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
                    const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
@@ -1066,10 +1066,10 @@ void hknpClosestPointFuncs_externMeshVsShape_ViewCaster(Walker* walker, const Qu
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        Context childContext(*context);
+        hknpShapeQueryInfo childContext(*context);
         childContext.path.Append(i, shape->keyBits);
 
-        Query childQuery = *query;
+        hknpClosestPointsQuery childQuery = *query;
         childQuery.shape = child;
 
         if (walker->listener)
@@ -1095,15 +1095,15 @@ struct hkVector4 {
 };
 
 // stand-in: hkTransform (rotation columns, then the translation)
-struct hkTransform {
+struct hkTransformf {
     // sets this to the transform from the query space into the instance space (not bound yet)
-    void hkTransformf_setMul(const hkTransform& a, const hkTransform& b);
+    void hkTransformf_setMul(const hkTransformf& a, const hkTransformf& b);
 
     hkVector4 m_col[4];
 };
 
 // aTc = aTb * bTc
-inline void SetMul(hkTransform& out, const hkTransform& aTb, const hkTransform& bTc)
+inline void SetMul(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const __m128 c0 = aTb.m_col[0].m_quad;
     const __m128 c1 = aTb.m_col[1].m_quad;
@@ -1132,7 +1132,7 @@ struct hknpShape {
 
 // stand-in: hknpShapeInstance (0x80 bytes)
 struct hknpShapeInstance {
-    hkTransform m_transform;            // 00 (w of the first column holds flags)
+    hkTransformf m_transform;            // 00 (w of the first column holds flags)
     hkVector4 m_scale;                  // 40
     const hknpShape* m_shape;           // 50
     uint16_t m_shapeTag;                // 58
@@ -1202,7 +1202,7 @@ struct hknpShapeQueryInfo {
     hkPadSpu<const hknpShape*> m_rootShape;       // 08
     hkPadSpu<const hknpShape*> m_parentShape;     // 10
     hknpShapeKeyPath m_shapeKeyPath;    // 18
-    hkPadSpu<const hkTransform*> m_shapeToWorld;  // 20
+    hkPadSpu<const hkTransformf*> m_shapeToWorld;  // 20
     hkPadSpu<const void*> m_shapeAabb;            // 28
     hkPadSpu<float> m_shapeConvexRadius;          // 30
     hkPadSpu<int> m_shapeIsScaled;                // 34
@@ -1212,13 +1212,13 @@ struct hknpShapeQueryInfo {
 };
 
 
-struct QueryTarget {
-    uint64_t q00;                       // 00
+struct hknpClosestPointsQuery {
+    uint64_t m_filter;                       // 00
     hknpQueryFilterData m_filterData;   // 08
     uint64_t q18;                       // 18
     const hknpShape* m_shape;           // 20
     uint64_t q28;                       // 28
-    uint64_t q30;                       // 30
+    uint64_t m_body;                       // 30
 };
 
 // stand-in: hknpShapeTagCodec
@@ -1237,8 +1237,8 @@ struct hknpCollisionQueryContext;
 // stand-in: the dispatcher of shape queries
 struct hknpCollisionQueryDispatcher {
     // runs the query against a shape (not bound yet)
-    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget,
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
+        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget,
         bool swapped, void* collector);
 };
 
@@ -1248,18 +1248,18 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_ViewCaster(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget, bool swapped,
+void hknpClosestPointFuncs_compoundVsShape_ViewCaster(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
+    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
     void* collector)
 {
     const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
     for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
         const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
 
-        hkTransform queryToInstance;
+        hkTransformf queryToInstance;
         queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
 
-        hkTransform instanceToWorld;
+        hkTransformf instanceToWorld;
         SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
 
         const hknpShape* childShape = instance.m_shape;
@@ -1279,7 +1279,7 @@ void hknpClosestPointFuncs_compoundVsShape_ViewCaster(hknpCollisionQueryContext*
             instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        QueryTarget instanceTarget = target;
+        hknpClosestPointsQuery instanceTarget = target;
         instanceTarget.m_shape = childShape;
         if (context->m_shapeTagCodec)
             context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
@@ -2453,11 +2453,11 @@ struct hkVector4
     __m128 m_quad;
 };
 
-struct hkTransform
+struct hkTransformf
 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
+    hkVector4 m_rotation;
+    hkVector4 m_rotation_m_col1;
+    hkVector4 m_rotation_m_col2;
     hkVector4 m_translation;
 };
 
@@ -2492,17 +2492,17 @@ public:
 };
 
 void hknpClosestPointFuncs_compoundVsShape_ViewCaster(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
-                   const QueryFilterData* queryFilterData, void* targetShape, hkTransform* queryToTarget, bool flipped,
+                   const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
 void hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransform* queryToTarget,
+                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
                    bool flipped, hknpCollisionQueryCollector* collector)
 {
-    hkTransform targetToQuery;
-    __m128 c0 = queryToTarget->m_col0.m_quad;
-    __m128 c1 = queryToTarget->m_col1.m_quad;
-    __m128 c2 = queryToTarget->m_col2.m_quad;
+    hkTransformf targetToQuery;
+    __m128 c0 = queryToTarget->m_rotation.m_quad;
+    __m128 c1 = queryToTarget->m_rotation_m_col1.m_quad;
+    __m128 c2 = queryToTarget->m_rotation_m_col2.m_quad;
     __m128 lo = _mm_unpacklo_ps(c0, c1);
     __m128 hi = _mm_unpackhi_ps(c0, c1);
     c0 = _mm_movelh_ps(lo, c2);
@@ -2510,9 +2510,9 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(CollisionDetector*
     c1 = _mm_movehl_ps(c0, lo);
     c1 = _mm_shuffle_ps(c1, c2, _MM_SHUFFLE(3, 1, 1, 0));
     c2 = hi;
-    targetToQuery.m_col0.m_quad = c0;
-    targetToQuery.m_col1.m_quad = c1;
-    targetToQuery.m_col2.m_quad = c2;
+    targetToQuery.m_rotation.m_quad = c0;
+    targetToQuery.m_rotation_m_col1.m_quad = c1;
+    targetToQuery.m_rotation_m_col2.m_quad = c2;
 
     __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0));
     __m128 t = _mm_xor_ps(queryToTarget->m_translation.m_quad, signMask);
@@ -3226,17 +3226,17 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x30.
-struct OptionalHolderF30 {
+struct ViewCasterUpdateData {
     char unk00[0x30];
-    bool present;  // 30
+    bool eActorLifeState_hasValue;  // 30
 };
 
 // src: reasoned name (the scalar deleting destructor of such an object, written out). Clears the optional's flag
 // and returns the memory to the engine heap when bit 0 of flags is set.
-OptionalHolderF30* ViewCasterUpdateData_scalar_deleting_dtor(OptionalHolderF30* holder, uint32_t flags)
+ViewCasterUpdateData* ViewCasterUpdateData_scalar_deleting_dtor(ViewCasterUpdateData* holder, uint32_t flags)
 {
-    if (holder->present) {
-        holder->present = false;
+    if (holder->eActorLifeState_hasValue) {
+        holder->eActorLifeState_hasValue = false;
     }
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4096,7 +4096,7 @@ struct OptInt {
     }
 };
 
-struct Data {
+struct ViewCasterUpdateData {
     uint32_t a, b, c, d;  // 00
     uint64_t e;           // 10
     uint64_t f;           // 18
@@ -4104,24 +4104,24 @@ struct Data {
     uint32_t pad24;
     uint8_t h;            // 28
     OptInt opt;  // 2c
-    Data(const Data& o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), opt(o.opt) {}
+    ViewCasterUpdateData(const ViewCasterUpdateData& o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f), g(o.g), h(o.h), opt(o.opt) {}
 };
 
 struct Optional {
-    Data data;   // 00
+    ViewCasterUpdateData data;   // 00
     bool engaged;         // 38
-    void BSTOptional_ViewCasterUpdateData_SetValue(const Data& value);
+    void BSTOptional_ViewCasterUpdateData_SetValue(const ViewCasterUpdateData& value);
 };
 
-void ViewCasterUpdateData_operator_assign(Optional* self, const Data& value);
+void ViewCasterUpdateData_operator_assign(Optional* self, const ViewCasterUpdateData& value);
 
-void Optional::BSTOptional_ViewCasterUpdateData_SetValue(const Data& value)
+void Optional::BSTOptional_ViewCasterUpdateData_SetValue(const ViewCasterUpdateData& value)
 {
     if (engaged) {
         ViewCasterUpdateData_operator_assign(this, value);
         return;
     }
-    new (&data) Data(value);
+    new (&data) ViewCasterUpdateData(value);
     engaged = true;
 }
 }   // namespace ns_BSTOptional_ViewCasterUpdateData_SetValue

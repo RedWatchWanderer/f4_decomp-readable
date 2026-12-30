@@ -276,32 +276,32 @@ TESCustomPackageData::TESCustomPackageData(TESFile* apFile, PACK_CUSTOM_DATA aCu
 
 // @f4 0x140720130
 namespace ns_TESCustomPackageData_dtor {
-struct Object;
-class Type1_20;
-struct Type2_28;
+struct TESCustomPackageData;
+class IProcedureTreeItem;
+struct BGSPackageDataNameMap;
 
-struct Member8_Object
+struct BGSPackageDataList
 {
 	char data[0x18];
 };
 
-struct Object
+struct TESCustomPackageData
 {
 	void** pVtable;
-	Member8_Object k8;
-	Type1_20* p20;
-	Type2_28* p28;
-	unsigned __int64 u30;
+	BGSPackageDataList Data;
+	IProcedureTreeItem* pProcedureTree;
+	BGSPackageDataNameMap* spNameMap;
+	unsigned __int64 pTemplateParent;
 };
 
-class Type1_20
+class IProcedureTreeItem
 {
 
 public:
 	virtual void V0(unsigned int);
 };
 
-struct Type2_28
+struct BGSPackageDataNameMap
 {
 	volatile long u0;
 };
@@ -310,22 +310,22 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* TESCustomPackageData_vftable[];
 extern void* TESPackageData_vftable[];
-void BGSPackageDataNameMap_dtor(Type2_28*);
+void BGSPackageDataNameMap_dtor(BGSPackageDataNameMap*);
 void MemoryManager_UpdateInitState(void*, void*);
 void BGSPackageDataList_dtor(void*);
 
-void TESCustomPackageData_dtor(Object* apThis)
+void TESCustomPackageData_dtor(TESCustomPackageData* apThis)
 {
 	apThis->pVtable = TESCustomPackageData_vftable;
-	if (!apThis->u30)
+	if (!apThis->pTemplateParent)
 	{
-	Type1_20* p202 = apThis->p20;
+	IProcedureTreeItem* p202 = apThis->pProcedureTree;
 	if (p202)
 	{
 	p202->V0(1);
 	}
 	}
-	Type2_28* p282 = apThis->p28;
+	BGSPackageDataNameMap* p282 = apThis->spNameMap;
 	if (p282)
 	{
 	if (!_InterlockedDecrement(&p282->u0))
@@ -338,7 +338,7 @@ void TESCustomPackageData_dtor(Object* apThis)
 	MemoryManager_Instance_cbuffer.Deallocate(p282, false);
 	}
 	}
-	BGSPackageDataList_dtor(&apThis->k8);
+	BGSPackageDataList_dtor(&apThis->Data);
 	apThis->pVtable = TESPackageData_vftable;
 }
 }   // namespace ns_TESCustomPackageData_dtor
@@ -495,23 +495,23 @@ void TESCustomPackageData::InitItem(TESForm* apOwner)
 
 // @f4 0x140720520
 namespace ns_TESCustomPackageData_GetProcedureTree {
-struct LinkedNode
+struct TESCustomPackageData
 {
     char reserved00[0x20];
-    void* value;
+    void* pProcedureTree;
     char reserved28[8];
-    void* link;
+    void* pTemplateParent;
 };
 
-LinkedNode* TESPackage_GetCustomPackageData(void* link);
-void* TESCustomPackageData_GetProcedureTree(LinkedNode* node);
+TESCustomPackageData* TESPackage_GetCustomPackageData(void* link);
+void* TESCustomPackageData_GetProcedureTree(TESCustomPackageData* node);
 
 // src: reasoned name (follows the link at +0x30 through its resolver to the last node, returns that node's value at +0x20)
-void* LinkedNode_GetFinalValue(LinkedNode* node)
+void* LinkedNode_GetFinalValue(TESCustomPackageData* node)
 {
-    void* value = node->value;
-    if (node->link)
-        return TESCustomPackageData_GetProcedureTree(TESPackage_GetCustomPackageData(node->link));
+    void* value = node->pProcedureTree;
+    if (node->pTemplateParent)
+        return TESCustomPackageData_GetProcedureTree(TESPackage_GetCustomPackageData(node->pTemplateParent));
     return value;
 }
 }   // namespace ns_TESCustomPackageData_GetProcedureTree
@@ -544,21 +544,21 @@ extern "C" unsigned char BGSPackageDataList_GetUIDForData(void* aSub, void* a2, 
 extern "C" void BGSPackageDataNameMap_SetName(void* aTarget, unsigned char aValue, void* a3);
 
 // The owner.  src: reasoned name
-struct Self
+struct TESCustomPackageData
 {
     char pad000[0x08];
     char m_sub08[0x20];  // 0x08
-    void* m_p28;         // 0x28
+    void* spNameMap;         // 0x28
 };
 
 // Looks up and applies the value.
 // src: reasoned name
-void TESCustomPackageData_SetName(Self* self, void* apPackData, void* acName)
+void TESCustomPackageData_SetName(TESCustomPackageData* self, void* apPackData, void* acName)
 {
     unsigned char value = BGSPackageDataList_GetUIDForData((char*)self + 8, apPackData, acName);
     if (value != 0xff)
     {
-        void* target = self->m_p28;
+        void* target = self->spNameMap;
         if (target != NULL)
             BGSPackageDataNameMap_SetName(target, value, acName);
     }
@@ -569,16 +569,16 @@ void TESCustomPackageData_SetName(Self* self, void* apPackData, void* acName)
 namespace ns_TESCustomPackageData_IsVersionCurrent {
 extern "C" void* TESPackage_GetCustomPackageData(void* self);
 
-struct Obj {
+struct TESCustomPackageData {
     uint8_t unk00[0x30];
-    void* unk30;
-    uint16_t unk38;
+    void* pTemplateParent;
+    uint16_t iVersion;
 };
 
-extern "C" bool TESCustomPackageData_IsVersionCurrent(Obj* self, uint32_t value)
+extern "C" bool TESCustomPackageData_IsVersionCurrent(TESCustomPackageData* self, uint32_t value)
 {
-    uint32_t count = self->unk38;
-    void* p = self->unk30;
+    uint32_t count = self->iVersion;
+    void* p = self->pTemplateParent;
     if (p != nullptr) {
         void* r = TESPackage_GetCustomPackageData(p);
         if (r != nullptr) {
@@ -2230,25 +2230,25 @@ struct F18E0Name {
 };
 
 // A pooled string handle (BSFixedString).
-struct ConditionString {
-    void* handle;   // 00
+struct BSFixedString {
+    void* pData;   // 00
 };
 
 // The flee procedure holder.
-struct F18E0Holder {
+struct TESCustomPackageData {
     char unk00[0x20];               // 00
-    F18E0Procedure* procedure;      // 20
+    F18E0Procedure* pProcedureTree;      // 20
     char unk28[0x08];               // 28
-    void* unk30;                    // 30
-    uint16_t unk38;                 // 38
+    void* pTemplateParent;                    // 30
+    uint16_t iVersion;                 // 38
 };
 
 extern F18E0Name BGSTypedItem_TypeName_BGSProcedureTreeProcedure;  // the flee procedure's registered name
 
-ConditionString* BSFixedString_ctor_char(ConditionString* string, const char* text);  // BSFixedString's constructor from text
-void BSFixedString_dtor(ConditionString* string);                             // BSFixedString's destructor
+BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);  // BSFixedString's constructor from text
+void BSFixedString_dtor(BSFixedString* string);                             // BSFixedString's destructor
 void* BSTSingletonImplicit_QInstance_IProcedure();                                                           // the package factory registry
-F18E0PackageFactory* BSTFactoryManager_GetFactory_IProcedure(void* registry, const ConditionString& name);       // the package factory for a name
+F18E0PackageFactory* BSTFactoryManager_GetFactory_IProcedure(void* registry, const BSFixedString& name);       // the package factory for a name
 F18E0Registry* BSTSingletonImplicit_QInstance_IProcedureTreeItem();                                                  // the procedure registry
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);           // hashes a key
 void BGSProcedureTreeProcedure_SetProcedure(F18E0Procedure* procedure, F18E0Package* package);            // sets the procedure's package
@@ -2256,7 +2256,7 @@ void BGSProcedureBase_ParameterArray_PresizeAndNull(void* data, uint32_t typeVal
 void BGSProcedureBase_ParameterArray_SetParamByUID(void* data, uint32_t index, uint8_t slot);                    // maps a data entry to a slot
 
 // Makes a package with the factory registered under a name, or returns NULL.
-inline F18E0Package* F18E0MakePackage(const ConditionString& name)
+inline F18E0Package* F18E0MakePackage(const BSFixedString& name)
 {
     F18E0Package* package = NULL;
     F18E0PackageFactory* factory = BSTFactoryManager_GetFactory_IProcedure(BSTSingletonImplicit_QInstance_IProcedure(), name);
@@ -2302,16 +2302,16 @@ __forceinline F18E0Procedure* F18E0MakeProcedure(const F18E0Name& name)
 // src: reasoned name (sets up the flee procedure; the real name is not known yet).
 // Makes a "Flee" package and the flee procedure, ties them together and maps the package's data entries 0, 3, 4, 5,
 // 8 and 10 to slots 0 to 5.
-void TESCustomPackageData_BuildFleeProcedureTree(F18E0Holder* holder)
+void TESCustomPackageData_BuildFleeProcedureTree(TESCustomPackageData* holder)
 {
-    ConditionString name;
+    BSFixedString name;
     F18E0Package* package = F18E0MakePackage(*BSFixedString_ctor_char(&name, "Flee"));
     BSFixedString_dtor(&name);
     F18E0Procedure* procedure = F18E0MakeProcedure(BGSTypedItem_TypeName_BGSProcedureTreeProcedure);
-    holder->unk30 = NULL;
-    holder->unk38 = 0;
+    holder->pTemplateParent = NULL;
+    holder->iVersion = 0;
     BGSProcedureTreeProcedure_SetProcedure(procedure, package);
-    holder->procedure = procedure;
+    holder->pProcedureTree = procedure;
     package->Initialize(true);
     BGSProcedureBase_ParameterArray_PresizeAndNull(package->data, package->GetTypeValue());
     BGSProcedureBase_ParameterArray_SetParamByUID(package->data, 0, 0);
@@ -2921,24 +2921,24 @@ void IProcedureTreeVisitor_EndVisitTreeNode()
 
 // @f4 0x140722640
 namespace ns_TESCustomPackageData_GetNameMap {
-struct Obj {
+struct TESCustomPackageData {
     char m_pad_0[0x28];
     char m_arr[1];
 };
 
 extern "C" void BSTSmartPointer_operator_assign_PackageDataCustom(unsigned __int64, void*);
-void TESCustomPackageData_GetNameMap(Obj* self, unsigned __int64 a) { BSTSmartPointer_operator_assign_PackageDataCustom(a, self->m_arr); }
+void TESCustomPackageData_GetNameMap(TESCustomPackageData* self, unsigned __int64 a) { BSTSmartPointer_operator_assign_PackageDataCustom(a, self->m_arr); }
 }   // namespace ns_TESCustomPackageData_GetNameMap
 
 // @f4 0x140722650
 namespace ns_CustomUtils_HasForceGreetVisitor_IsDone {
-struct UnkObject {
+struct HasForceGreetVisitor {
     uint64_t unk00;
-    uint8_t unk08;
+    uint8_t bHasForceGreet;
 };
 
-unsigned int CustomUtils_HasForceGreetVisitor_IsDone(UnkObject* self) {
-    return self->unk08;
+unsigned int CustomUtils_HasForceGreetVisitor_IsDone(HasForceGreetVisitor* self) {
+    return self->bHasForceGreet;
 }
 }   // namespace ns_CustomUtils_HasForceGreetVisitor_IsDone
 
@@ -2954,43 +2954,43 @@ bool IProcedureTreeVisitor_IsDone(const IProcedureTreeVisitor*)
 
 // @f4 0x140722670
 namespace ns_TESCustomPackageData_QData {
-struct UnkObject {
+struct TESCustomPackageData {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* TESCustomPackageData_QData(UnkObject* self) {
+void* TESCustomPackageData_QData(TESCustomPackageData* self) {
     return &self->unk08;
 }
 }   // namespace ns_TESCustomPackageData_QData
 
 // @f4 0x140722680
 namespace ns_BGSProcedureBase_QParameters {
-struct UnkObject {
+struct BGSProcedureBase {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BGSProcedureBase_QParameters(UnkObject* self) {
+void* BGSProcedureBase_QParameters(BGSProcedureBase* self) {
     return &self->unk08;
 }
 }   // namespace ns_BGSProcedureBase_QParameters
 
 // @f4 0x140722690
 namespace ns_CustomUtils_HasForceGreetVisitor_QResult {
-struct UnkObject {
+struct HasForceGreetVisitor {
     uint64_t unk00;
-    uint8_t unk08;
+    uint8_t bHasForceGreet;
 };
 
-unsigned int CustomUtils_HasForceGreetVisitor_QResult(UnkObject* self) {
-    return self->unk08;
+unsigned int CustomUtils_HasForceGreetVisitor_QResult(HasForceGreetVisitor* self) {
+    return self->bHasForceGreet;
 }
 }   // namespace ns_CustomUtils_HasForceGreetVisitor_QResult
 
 // @f4 0x1407226a0
 namespace ns_BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release {
-struct SharedData
+struct BGSPackageDataNameMap
 {
     volatile long referenceCount;
 };
@@ -3000,11 +3000,11 @@ struct HeapManager;
 extern HeapManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BGSPackageDataNameMap_dtor(SharedData* data);
+void BGSPackageDataNameMap_dtor(BGSPackageDataNameMap* data);
 void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* allocation, bool aligned);
 
-void BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release(SharedData* data)
+void BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release(BGSPackageDataNameMap* data)
 {
     if (data && _InterlockedDecrement(&data->referenceCount) == 0)
     {

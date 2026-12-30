@@ -207,7 +207,7 @@ struct AlignedArray : BSTAlignedHeapArrayAllocator<16>, ResizableArrayBase
 };
 
 // Owner of a 16-byte element array at 0x180.
-struct AlignedArrayOwner
+struct BSFadeNode
 {
     uint8_t pad000[0x180];
     AlignedArray items;  // 0x180
@@ -216,7 +216,7 @@ struct AlignedArrayOwner
 };
 
 // Resizes the element array.
-void AlignedArrayOwner::BSFadeNode_SetMergedGeomBoundArrayAllocSize(uint32_t newSize)
+void BSFadeNode::BSFadeNode_SetMergedGeomBoundArrayAllocSize(uint32_t newSize)
 {
     items.SetSize(newSize);
 }

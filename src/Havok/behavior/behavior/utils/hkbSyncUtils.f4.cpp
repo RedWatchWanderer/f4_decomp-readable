@@ -6,13 +6,13 @@
 
 // @f4 0x1419ba6a0
 namespace ns_hkbSyncUtils_computeCommonSyncPoints {
-struct hkbSyncPoint {
+struct SyncPoint {
   int m_id;
   hkReal m_time;
 };
 class hkbGeneratorSyncInfo {
 public:
-  hkbSyncPoint m_syncPoints[16];
+  SyncPoint m_syncPoints[16];
   hkReal m_duration, m_localTime, m_playbackSpeed;
   hkInt8 m_numSyncPoints;
 };

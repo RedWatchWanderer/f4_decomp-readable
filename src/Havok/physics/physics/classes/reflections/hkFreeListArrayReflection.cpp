@@ -209,7 +209,7 @@ struct HkThreadMem {
     HkAlloc* heapAlloc;
 };
 
-struct HkRefObj {
+struct hknpShape {
     void** vtbl;
     union {
         long raw;
@@ -219,7 +219,7 @@ struct HkRefObj {
         } s;
     } ref;
     void DeleteThis() {
-        typedef void (*Fn)(HkRefObj*);
+        typedef void (*Fn)(hknpShape*);
         ((Fn)vtbl[3])(this);
     }
     void RemoveReference() {
@@ -238,7 +238,7 @@ struct HkRefObj {
 
 struct ArrayElem {
     uint8_t pad0[0x50];
-    HkRefObj* obj;
+    hknpShape* obj;
     uint8_t pad58[8];
     uint8_t flag60;
     uint8_t pad61[0x1f];

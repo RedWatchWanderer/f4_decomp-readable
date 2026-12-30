@@ -239,17 +239,17 @@ public:
     hknpThreadSafetyCheck& m_check;
 };
 
-struct hknpPointerHolder
+struct hknpBodyQualityLibrary
 {
     hkUint8 m_data0[0x20];
     hkUint8 m_data20[8];
 };
 
-struct hknpShapeManagerInfo
+struct hknpMotionPropertiesLibrary
 {
     hkUint8 m_data0[0x28];
-    void* m_data;
-    int m_size;
+    void* m_entries_m_elements_m_data;
+    int m_entries_m_elements_m_size;
     int m_capacityAndFlags;
 };
 
@@ -260,8 +260,8 @@ public:
     __forceinline void setNumSolverVelocities(int n) { m_solverVelocities.setSize(n); m_solverSumVelocities.setSize(n); }
     __forceinline hknpSpaceSplitter* getSpaceSplitter() { hknpThreadSafetyReadScope scope(m_threadSafetyCheck); return m_spaceSplitter; }
     __forceinline hkBool32 isDeactivationEnabled() { hknpThreadSafetyReadScope scope(m_threadSafetyCheck); return m_deactivationEnabled ? 1 : 0; }
-    __forceinline hknpPointerHolder* getEventDispatcher() { hknpThreadSafetyReadScope scope(m_threadSafetyCheck); return m_eventDispatcher; }
-    __forceinline hknpShapeManagerInfo* getShapeInfo() { hknpThreadSafetyReadScope scope(m_threadSafetyCheck); return m_shapeInfo; }
+    __forceinline hknpBodyQualityLibrary* getEventDispatcher() { hknpThreadSafetyReadScope scope(m_threadSafetyCheck); return m_eventDispatcher; }
+    __forceinline hknpMotionPropertiesLibrary* getShapeInfo() { hknpThreadSafetyReadScope scope(m_threadSafetyCheck); return m_shapeInfo; }
     __forceinline const hkArray<hknpBodyId>& getActiveBodies() { hknpThreadSafetyWriteScope scope(m_threadSafetyCheck); return m_bodyManager.getActiveBodies(); }
 
     hkUint8 m_data0[0x10];
@@ -286,16 +286,16 @@ public:
     hkBool m_deactivationEnabled;
     hknpDeactivationManager* m_deactivationManager;
     hkUint8 m_data8[0x5d0 - 0x4a8];
-    hknpShapeManagerInfo* m_shapeInfo;
-    hknpPointerHolder* m_eventDispatcher;
+    hknpMotionPropertiesLibrary* m_shapeInfo;
+    hknpBodyQualityLibrary* m_eventDispatcher;
     hkUint8 m_data9[0x690 - 0x5e0];
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
-struct hknpBlockStreamAllocatorHolder
+struct hkThreadLocalBlockStreamAllocator
 {
     void* m_data;
-    void* m_allocator;
+    void* m_blockStreamAllocator;
 };
 
 class hknpCsAbstractJacGrid
@@ -393,8 +393,8 @@ public:
     hknpGrid<hknpIdxRange>* m_cellIdxToGlobalSolverId;
     void* m_spaceSplitterData;
     hkUint8 m_data1[0x270 - 0x268];
-    hknpBlockStreamAllocatorHolder* m_tempAllocator;
-    hknpBlockStreamAllocatorHolder* m_heapAllocator;
+    hkThreadLocalBlockStreamAllocator* m_tempAllocator;
+    hkThreadLocalBlockStreamAllocator* m_heapAllocator;
     hkUint8 m_data2[0x3e0 - 0x280];
 };
 
@@ -578,8 +578,8 @@ hknpSolverTask::hknpSolverTask(hknpSimulationContext& simulationContext, hknpSol
     threadContext->m_solverStepInfo = m_solverStepInfo;
     {
         hknpSolverStepInfo* __restrict info = m_solverStepInfo;
-        info->m_tempAllocator = threadContext->m_tempAllocator->m_allocator;
-        info->m_heapAllocator = threadContext->m_heapAllocator->m_allocator;
+        info->m_tempAllocator = threadContext->m_tempAllocator->m_blockStreamAllocator;
+        info->m_heapAllocator = threadContext->m_heapAllocator->m_blockStreamAllocator;
         info->m_simulationContext = &simulationContext;
         info->m_solverData = solverData;
         info->m_solverInfo = solverInfo;
@@ -596,7 +596,7 @@ hknpSolverTask::hknpSolverTask(hknpSimulationContext& simulationContext, hknpSol
         info->m_constraintJacGrid = &m_jacobianGrids[2];
         info->m_solverSumVelocities = world->m_solverSumVelocities.begin();
         info->m_solverVelOkToDeactivate = world->m_deactivationManager->m_solverVelOkToDeactivate;
-        info->m_shapeData = world->getShapeInfo()->m_data;
+        info->m_shapeData = world->getShapeInfo()->m_entries_m_elements_m_data;
         info->m_shapeCapacity = world->getShapeInfo()->m_capacityAndFlags & 0x3fffffff;
         const hkArray<hknpBodyId>& activeBodies = world->getActiveBodies();
         info->m_activeBodyIds = activeBodies.begin();

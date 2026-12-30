@@ -436,13 +436,13 @@ bool NiHalfSpaceBV::HalfSpaceCapsuleTestIntersect(float fTime, const NiBoundingV
 
 // @f4 0x141bef1d0
 namespace ns_NiHalfSpaceBV_HalfSpaceBoxFindIntersect {
-struct CollisionVector
+struct NiPoint3
 {
     float x, y, z;
-    CollisionVector() {}
-    CollisionVector(float a, float b, float c) : x(a), y(b), z(c) {}
+    NiPoint3() {}
+    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
 
-    CollisionVector& operator=(const CollisionVector& v)
+    NiPoint3& operator=(const NiPoint3& v)
     {
         x = v.x;
         y = v.y;
@@ -450,7 +450,7 @@ struct CollisionVector
         return *this;
     }
 
-    CollisionVector& operator+=(const CollisionVector& v)
+    NiPoint3& operator+=(const NiPoint3& v)
     {
         x += v.x;
         y += v.y;
@@ -458,7 +458,7 @@ struct CollisionVector
         return *this;
     }
 
-    CollisionVector& operator-=(const CollisionVector& v)
+    NiPoint3& operator-=(const NiPoint3& v)
     {
         x -= v.x;
         y -= v.y;
@@ -466,7 +466,7 @@ struct CollisionVector
         return *this;
     }
 
-    CollisionVector& operator*=(float s)
+    NiPoint3& operator*=(float s)
     {
         x *= s;
         y *= s;
@@ -474,12 +474,12 @@ struct CollisionVector
         return *this;
     }
 
-    CollisionVector operator*(float s) const
+    NiPoint3 operator*(float s) const
     {
-        return CollisionVector(x * s, y * s, z * s);
+        return NiPoint3(x * s, y * s, z * s);
     }
 
-    float Dot(const CollisionVector& v) const
+    float Dot(const NiPoint3& v) const
     {
         return x * v.x + y * v.y + z * v.z;
     }
@@ -487,9 +487,9 @@ struct CollisionVector
 
 struct CollisionPlane
 {
-    CollisionVector normal;
+    NiPoint3 normal;
     float constant;
-    float Distance(const CollisionVector& point) const { return normal.Dot(point) - constant; }
+    float Distance(const NiPoint3& point) const { return normal.Dot(point) - constant; }
 };
 
 struct CollisionVolume
@@ -504,7 +504,7 @@ struct CollisionHalfSpace : CollisionVolume
 
 struct OrientedBox
 {
-    CollisionVector center, axis[3];
+    NiPoint3 center, axis[3];
     float extent[3];
 };
 
@@ -514,14 +514,14 @@ struct CollisionBox : CollisionVolume
 };
 
 bool NiHalfSpaceBV_HalfSpaceBoxFindIntersect(float duration, const CollisionHalfSpace& plane,
-                   const CollisionVector& planeVelocity, const CollisionBox& box,
-                   const CollisionVector& boxVelocity, float& contactTime,
-                   CollisionVector& contact, bool calcNormals,
-                   CollisionVector& planeNormal, CollisionVector& boxNormal)
+                   const NiPoint3& planeVelocity, const CollisionBox& box,
+                   const NiPoint3& boxVelocity, float& contactTime,
+                   NiPoint3& contact, bool calcNormals,
+                   NiPoint3& planeNormal, NiPoint3& boxNormal)
 {
     const CollisionPlane& surface = plane.plane;
     const OrientedBox& bounds = box.bounds;
-    const CollisionVector& center = bounds.center;
+    const NiPoint3& center = bounds.center;
     float projection[3];
     for (int i = 0; i < 3; ++i)
         projection[i] = surface.normal.Dot(bounds.axis[i]) * bounds.extent[i];
@@ -542,7 +542,7 @@ bool NiHalfSpaceBV_HalfSpaceBoxFindIntersect(float duration, const CollisionHalf
         return true;
     }
 
-    CollisionVector relative;
+    NiPoint3 relative;
     relative = boxVelocity;
     relative -= planeVelocity;
     const float speed = surface.normal.Dot(relative);

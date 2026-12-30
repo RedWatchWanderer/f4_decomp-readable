@@ -9,63 +9,63 @@
 
 // @f4 0x141b0cd30
 namespace ns_BSCompanionDirectConnection_ctor {
-struct Object;
+struct BSCompanionDirectConnection;
 
-struct Member98_Object
+struct BSCompanionSocket
 {
 	char data[0x8];
 };
 
-struct Object
+struct BSCompanionDirectConnection
 {
 	void** pVtable;
 	char pad08[0x90];
-	Member98_Object k98;
+	BSCompanionSocket Socket;
 };
 
 extern void* BSCompanionDirectConnection_vftable[];
 void BSCompanionConnection_ctor();
 void BSCompanionSocket_ctor(void*, unsigned __int64);
 
-Object* BSCompanionDirectConnection_ctor(Object* apThis, unsigned __int64 auiArg1)
+BSCompanionDirectConnection* BSCompanionDirectConnection_ctor(BSCompanionDirectConnection* apThis, unsigned __int64 auiArg1)
 {
 	BSCompanionConnection_ctor();
 	apThis->pVtable = BSCompanionDirectConnection_vftable;
-	BSCompanionSocket_ctor(&apThis->k98, auiArg1);
+	BSCompanionSocket_ctor(&apThis->Socket, auiArg1);
 	return apThis;
 }
 }   // namespace ns_BSCompanionDirectConnection_ctor
 
 // @f4 0x141b0cd80
 namespace ns_BSCompanionDirectConnection_dtor {
-struct Member98
+struct BSCompanionSocket
 {
 	char data[0x8];
 };
 
-struct Object
+struct BSCompanionDirectConnection
 {
 	void** pVtable;
 	char pad08[0x90];
-	Member98 k98;
+	BSCompanionSocket Socket;
 };
 extern void* BSCompanionDirectConnection_vftable[];
 void BSCompanionSocket_dtor(void* apThis);
-void BSCompanionConnection_dtor(Object* apThis);
+void BSCompanionConnection_dtor(BSCompanionDirectConnection* apThis);
 
-void BSCompanionDirectConnection_dtor(Object* apThis)
+void BSCompanionDirectConnection_dtor(BSCompanionDirectConnection* apThis)
 {
 	apThis->pVtable = BSCompanionDirectConnection_vftable;
-	BSCompanionSocket_dtor(&apThis->k98);
+	BSCompanionSocket_dtor(&apThis->Socket);
 	BSCompanionConnection_dtor(apThis);
 }
 }   // namespace ns_BSCompanionDirectConnection_dtor
 
 // @f4 0x141b0cdc0
 namespace ns_BSCompanionDirectConnection_RegisterOnDisconnect {
-struct Object;
+struct BSCompanionDirectConnection;
 
-struct Object
+struct BSCompanionDirectConnection
 {
     uint8_t pad0[0x98];
     unsigned char m98; // +0x98
@@ -73,7 +73,7 @@ struct Object
 
 void BSCompanionSocket_RegisterOnDisconnect(void*);
 
-void BSCompanionDirectConnection_RegisterOnDisconnect(Object* apArg1)
+void BSCompanionDirectConnection_RegisterOnDisconnect(BSCompanionDirectConnection* apArg1)
 {
     BSCompanionSocket_RegisterOnDisconnect(&apArg1->m98);
 }
@@ -81,9 +81,9 @@ void BSCompanionDirectConnection_RegisterOnDisconnect(Object* apArg1)
 
 // @f4 0x141b0cde0
 namespace ns_BSCompanionDirectConnection_UnregisterOnDisconnect {
-struct Object;
+struct BSCompanionDirectConnection;
 
-struct Object
+struct BSCompanionDirectConnection
 {
     uint8_t pad0[0x98];
     unsigned char m98; // +0x98
@@ -91,7 +91,7 @@ struct Object
 
 void BSCompanionSocket_UnregisterOnDisconnect(void*);
 
-void BSCompanionDirectConnection_UnregisterOnDisconnect(Object* apArg1)
+void BSCompanionDirectConnection_UnregisterOnDisconnect(BSCompanionDirectConnection* apArg1)
 {
     BSCompanionSocket_UnregisterOnDisconnect(&apArg1->m98);
 }
@@ -175,9 +175,9 @@ uint64_t BSCompanionDirectConnection_ReceiveCore(uint64_t self, uint64_t apData,
 
 // @f4 0x141b0cec0
 namespace ns_BSCompanionDirectConnection_Disconnect {
-struct Object;
+struct BSCompanionDirectConnection;
 
-struct Object
+struct BSCompanionDirectConnection
 {
     uint8_t pad0[0x98];
     unsigned char m98; // +0x98
@@ -185,7 +185,7 @@ struct Object
 
 void BSSocket_Disconnect(void*);
 
-void BSCompanionDirectConnection_Disconnect(Object* apArg1)
+void BSCompanionDirectConnection_Disconnect(BSCompanionDirectConnection* apArg1)
 {
     BSSocket_Disconnect(&apArg1->m98);
 }
@@ -199,10 +199,10 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-class Member_BSCompanionSocket_dtor
+class BSCompanionSocket
 {
 public:
-    ~Member_BSCompanionSocket_dtor() throw();
+    ~BSCompanionSocket() throw();
 
     uint8_t data[0x20];
 };
@@ -228,7 +228,7 @@ public:
     virtual ~BSCompanionDirectConnection() throw() {}
     void* BSCompanionDirectConnection_scalar_deleting_dtor(uint32_t flags);
 
-    Member_BSCompanionSocket_dtor member;    // 0x98
+    BSCompanionSocket member;    // 0x98
 };
 
 void* BSCompanionDirectConnection::BSCompanionDirectConnection_scalar_deleting_dtor(uint32_t flags)

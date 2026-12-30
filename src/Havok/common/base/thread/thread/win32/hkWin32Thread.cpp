@@ -80,14 +80,14 @@ void hkThread_joinThread(int64_t *self)
 
 // @f4 0x14174e280
 namespace ns_hkThread_getStatus {
-struct ThreadState
+struct hkThread
 {
-    void* handle;
+    void* m_thread;
 };
 
-uint32_t hkThread_getStatus(ThreadState* state)
+uint32_t hkThread_getStatus(hkThread* state)
 {
-    void* handle = state->handle;
+    void* handle = state->m_thread;
     if (handle == 0)
         return (uint32_t)handle + 2;
 

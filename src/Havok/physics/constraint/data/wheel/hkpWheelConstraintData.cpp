@@ -624,9 +624,9 @@ hkBool hkpWheelConstraintData::isValid() const
 
 // @f4 0x14192e5a0
 namespace ns_hkpWheelConstraintData_getConstraintInfo {
-struct Object;
+struct hkpWheelConstraintData;
 
-struct Object
+struct hkpWheelConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -634,7 +634,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpWheelConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpWheelConstraintData_getConstraintInfo(hkpWheelConstraintData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x150, apArg2);
 }
@@ -663,102 +663,102 @@ void hkpWheelConstraintData_getRuntimeInfo(void* unused, uint8_t flag, Result* r
 
 // @f4 0x14192e5e0
 namespace ns_hkpWheelConstraintData_Atoms_ctor {
-struct Object;
+struct Atoms;
 
-struct Object
+struct Atoms
 {
-    unsigned short m0; // +0x0
+    unsigned short m_suspensionBase_m_type; // +0x0
     uint8_t pad2[0x8e];
-    unsigned short m90; // +0x90
+    unsigned short m_lin0Limit_m_type; // +0x90
     uint8_t pad92[0xe];
-    unsigned short ma0; // +0xa0
+    unsigned short m_lin0Soft_m_type; // +0xa0
     uint8_t pada2[0xe];
-    unsigned short mb0; // +0xb0
+    unsigned short m_lin1_m_type; // +0xb0
     uint8_t padb2[0xe];
-    unsigned short mc0; // +0xc0
+    unsigned short m_lin2_m_type; // +0xc0
     uint8_t padc2[0xe];
-    unsigned short md0; // +0xd0
+    unsigned short m_steeringBase_m_type; // +0xd0
     uint8_t padd2[0x6e];
-    unsigned short m140; // +0x140
+    unsigned short m_2dAng_m_type; // +0x140
 };
 
 
-Object* hkpWheelConstraintData_Atoms_ctor(Object* apArg1)
+Atoms* hkpWheelConstraintData_Atoms_ctor(Atoms* apArg1)
 {
-    apArg1->m0 = 2;
-    apArg1->m90 = 9;
-    apArg1->ma0 = 8;
-    apArg1->mb0 = 7;
-    apArg1->mc0 = 7;
-    apArg1->md0 = 4;
-    apArg1->m140 = 0xc;
+    apArg1->m_suspensionBase_m_type = 2;
+    apArg1->m_lin0Limit_m_type = 9;
+    apArg1->m_lin0Soft_m_type = 8;
+    apArg1->m_lin1_m_type = 7;
+    apArg1->m_lin2_m_type = 7;
+    apArg1->m_steeringBase_m_type = 4;
+    apArg1->m_2dAng_m_type = 0xc;
     return apArg1;
 }
 }   // namespace ns_hkpWheelConstraintData_Atoms_ctor
 
 // @f4 0x14192e630
 namespace ns_hkpLinConstraintAtom_ctor_hkpWheelConstraintData {
-struct Object;
+struct hkpLinConstraintAtom;
 
-struct Object
+struct hkpLinConstraintAtom
 {
-    unsigned short m0; // +0x0
+    unsigned short m_type; // +0x0
 };
 
 
-Object* hkpLinConstraintAtom_ctor_hkpWheelConstraintData(Object* apArg1)
+hkpLinConstraintAtom* hkpLinConstraintAtom_ctor_hkpWheelConstraintData(hkpLinConstraintAtom* apArg1)
 {
-    apArg1->m0 = 7;
+    apArg1->m_type = 7;
     return apArg1;
 }
 }   // namespace ns_hkpLinConstraintAtom_ctor_hkpWheelConstraintData
 
 // @f4 0x14192e640
 namespace ns_hkpLinLimitConstraintAtom_ctor_hkpWheelConstraintData {
-struct Object;
+struct hkpLinLimitConstraintAtom;
 
-struct Object
+struct hkpLinLimitConstraintAtom
 {
-    unsigned short m0; // +0x0
+    unsigned short m_type; // +0x0
 };
 
 
-Object* hkpLinLimitConstraintAtom_ctor_hkpWheelConstraintData(Object* apArg1)
+hkpLinLimitConstraintAtom* hkpLinLimitConstraintAtom_ctor_hkpWheelConstraintData(hkpLinLimitConstraintAtom* apArg1)
 {
-    apArg1->m0 = 9;
+    apArg1->m_type = 9;
     return apArg1;
 }
 }   // namespace ns_hkpLinLimitConstraintAtom_ctor_hkpWheelConstraintData
 
 // @f4 0x14192e650
 namespace ns_hkpLinSoftConstraintAtom_ctor {
-struct Object;
+struct hkpLinSoftConstraintAtom;
 
-struct Object
+struct hkpLinSoftConstraintAtom
 {
-    unsigned short m0; // +0x0
+    unsigned short m_type; // +0x0
 };
 
 
-Object* hkpLinSoftConstraintAtom_ctor(Object* apArg1)
+hkpLinSoftConstraintAtom* hkpLinSoftConstraintAtom_ctor(hkpLinSoftConstraintAtom* apArg1)
 {
-    apArg1->m0 = 8;
+    apArg1->m_type = 8;
     return apArg1;
 }
 }   // namespace ns_hkpLinSoftConstraintAtom_ctor
 
 // @f4 0x14192e660
 namespace ns_hkpWheelConstraintData_dtor {
-struct Object;
+struct hkpWheelConstraintData;
 
-struct Object
+struct hkpWheelConstraintData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkpWheelConstraintData_dtor(Object* apArg1)
+void* hkpWheelConstraintData_dtor(hkpWheelConstraintData* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

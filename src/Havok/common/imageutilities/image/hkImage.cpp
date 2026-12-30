@@ -161,16 +161,16 @@ int hkImage_Descriptor_getNumBitsPerPixel(int64_t self)
 
 // @f4 0x1420387c0
 namespace ns_hkImage_dtor {
-struct Object;
+struct hkImage;
 
-struct Object
+struct hkImage
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkImage_dtor(Object* apArg1)
+void* hkImage_dtor(hkImage* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -304,9 +304,9 @@ hkDefaultImage::hkDefaultImage(const hkImage::Descriptor& imgInfo) throw()
 
 // @f4 0x142038930
 namespace ns_hkDefaultImage_getDescriptor {
-struct Object;
+struct hkDefaultImage;
 
-struct Object
+struct hkDefaultImage
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -314,7 +314,7 @@ struct Object
 
 void hkImage_Descriptor_operator_assign(void*, void*);
 
-void hkDefaultImage_getDescriptor(Object* apArg1, void* apArg2)
+void hkDefaultImage_getDescriptor(hkDefaultImage* apArg1, void* apArg2)
 {
     hkImage_Descriptor_operator_assign(apArg2, &apArg1->m20);
 }
@@ -417,19 +417,19 @@ Object* hkArrayBase_hkImage_ChannelInfo_ctor(Object* apArg1)
 
 // @f4 0x1420389f0
 namespace ns_hkImage_ctor {
-struct Object;
+struct hkImage;
 
-struct Object
+struct hkImage
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkImage_vftable[];
 
-Object* hkImage_ctor(Object* apArg1)
+hkImage* hkImage_ctor(hkImage* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkImage_vftable;
     return apArg1;
 }
@@ -437,19 +437,19 @@ Object* hkImage_ctor(Object* apArg1)
 
 // @f4 0x142038a10
 namespace ns_hkDefaultImage_dtor {
-struct Object;
+struct hkDefaultImage;
 struct Object2;
 
-struct Object
+struct hkDefaultImage
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
+    void* m_data_m_data; // +0x10
+    int m_data_m_size; // +0x18
+    int m_data_m_capacityAndFlags; // +0x1c
     uint8_t pad20[0x8];
-    void* m28; // +0x28
-    int m30; // +0x30
-    int m34; // +0x34
+    void* m_descriptor_m_channelInfos_m_data; // +0x28
+    int m_descriptor_m_channelInfos_m_size; // +0x30
+    int m_descriptor_m_channelInfos_m_capacityAndFlags; // +0x34
 };
 
 struct Object2
@@ -462,26 +462,26 @@ struct Object2
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkImage_dtor(Object*);
+void hkImage_dtor(hkDefaultImage*);
 
-void hkDefaultImage_dtor(Object* apArg1)
+void hkDefaultImage_dtor(hkDefaultImage* apArg1)
 {
-    int value = apArg1->m34;
-    apArg1->m30 = 0;
+    int value = apArg1->m_descriptor_m_channelInfos_m_capacityAndFlags;
+    apArg1->m_descriptor_m_channelInfos_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m28, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_descriptor_m_channelInfos_m_data, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 4);
     }
-    apArg1->m28 = 0;
-    apArg1->m34 = 0x80000000;
-    int value3 = (&apArg1->m1c)[0];
-    apArg1->m18 = 0;
+    apArg1->m_descriptor_m_channelInfos_m_data = 0;
+    apArg1->m_descriptor_m_channelInfos_m_capacityAndFlags = 0x80000000;
+    int value3 = (&apArg1->m_data_m_capacityAndFlags)[0];
+    apArg1->m_data_m_size = 0;
     if (value3 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m10, value3 & 0x3fffffff);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_data_m_data, value3 & 0x3fffffff);
     }
-    apArg1->m10 = 0;
-    apArg1->m1c = 0x80000000;
+    apArg1->m_data_m_data = 0;
+    apArg1->m_data_m_capacityAndFlags = 0x80000000;
     hkImage_dtor(apArg1);
 }
 }   // namespace ns_hkDefaultImage_dtor

@@ -30,20 +30,20 @@ void BSDoorHavokController_CopyMembers(void*, Arg1* apArg1)
 
 // @f4 0x140e90ab0
 namespace ns_BSDoorHavokController_ctor {
-struct Object
+struct BSDoorHavokController
 {
 	void** pVtable;
 	char pad08[0x40];
-	unsigned char uiValue;
+	unsigned char bFirst;
 };
 extern void* BSDoorHavokController_vftable[];
-void NiTimeController_ctor(Object* apThis);
+void NiTimeController_ctor(BSDoorHavokController* apThis);
 
-Object* BSDoorHavokController_ctor(Object* apThis)
+BSDoorHavokController* BSDoorHavokController_ctor(BSDoorHavokController* apThis)
 {
 	NiTimeController_ctor(apThis);
 	apThis->pVtable = BSDoorHavokController_vftable;
-	apThis->uiValue = 0;
+	apThis->bFirst = 0;
 	return apThis;
 }
 }   // namespace ns_BSDoorHavokController_ctor
@@ -59,14 +59,14 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint8_t BSDoorHavokController_vftable;
 
-struct Cls {
+struct TESObjectREFR {
     uint8_t unk00[0x10];
     uint16_t flags;
     uint8_t unk12[0x36];
     uint8_t unk48;
 };
 
-extern "C" void BSDoorHavokController_AttachController(Cls* self)
+extern "C" void BSDoorHavokController_AttachController(TESObjectREFR* self)
 {
     if (self == nullptr) {
         return;

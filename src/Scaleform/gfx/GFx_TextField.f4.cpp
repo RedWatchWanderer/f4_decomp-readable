@@ -95,12 +95,12 @@ void HashSetBase::RemoveAlt(const String& key) {
 
 // @f4 0x14228ebe0
 namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_Ptr_Render_GFx_TextField {
-struct RefObj {
+struct ImageDesc {
     uint64_t unk00;
     uint32_t refCount;
 };
 
-extern void Scaleform_RefCountNTSImpl_Release(RefObj* p);
+extern void Scaleform_RefCountNTSImpl_Release(ImageDesc* p);
 
 struct StringLH {
     void* pData;
@@ -111,7 +111,7 @@ extern void Scaleform_StringLH_CopyConstructHelper(StringLH* dst, const StringLH
 extern void Scaleform_String_operator_assign_SF_String(StringLH* dst, const StringLH& src);
 
 struct Ptr {
-    RefObj* pObject;
+    ImageDesc* pObject;
     __forceinline Ptr() {}
     __forceinline Ptr(const Ptr& o) {
         if (o.pObject) { ++o.pObject->refCount; }
@@ -2406,11 +2406,11 @@ struct Elem {
     uint64_t f20[4];
 };
 
-struct CtorMov {
+struct HTMLImageTagInfo {
     static void DestructArray(Elem* p, size_t count);
 };
 
-void CtorMov::DestructArray(Elem* p, size_t count) {
+void HTMLImageTagInfo::DestructArray(Elem* p, size_t count) {
     p += count - 1;
     for (size_t i = 0; i < count; ++i, --p) {
         p->~Elem();
@@ -3827,7 +3827,7 @@ namespace ns_Scaleform_GFx_TextField_SetTextColor {
 struct Manager;
 struct Outer;
 
-struct SubComponent {
+struct StyledText {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -3838,13 +3838,13 @@ struct SubComponent {
     void* data;
 };
 
-struct Component {
+struct DocView {
     uint64_t unk00;
     uint64_t unk08;
-    SubComponent* sub;
+    StyledText* sub;
 };
 
-struct MainObject {
+struct TextField {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -3873,7 +3873,7 @@ struct MainObject {
     uint64_t unkc8;
     uint64_t unkd0;
     uint64_t unkd8;
-    Component* component;
+    DocView* component;
     uint64_t unke8;
     uint64_t unkf0;
     uint32_t unkf8;
@@ -3896,16 +3896,16 @@ struct Provider {
     virtual void unk0c();
     virtual void unk0d();
     virtual void unk0e();
-    virtual void* unk78(MainObject* object);
+    virtual void* unk78(TextField* object);
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(void* state, void* source);
 void Scaleform_Render_Text_TextFormat_dtor(void* state);
-void Scaleform_Render_Text_DocView_SetTextFormat(Component* component, void* state, uint32_t arg3, int64_t arg4);
+void Scaleform_Render_Text_DocView_SetTextFormat(DocView* component, void* state, uint32_t arg3, int64_t arg4);
 void Scaleform_Render_Text_TextFormat_operator_assign(void* state, void* data);
-void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(SubComponent* sub, void* state);
+void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(StyledText* sub, void* state);
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(Outer*);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
@@ -3934,7 +3934,7 @@ static inline void UpdateColor(ColorState* state, uint32_t rgb)
     state->color = (color & 0xff000000) | (rgb & 0xffffff);
 }
 
-void Scaleform_GFx_TextField_SetTextColor(MainObject* object, uint32_t rgb)
+void Scaleform_GFx_TextField_SetTextColor(TextField* object, uint32_t rgb)
 {
     ColorState state((*reinterpret_cast<Provider**>(&Scaleform_Memory_pGlobalHeap))->unk78(object));
 

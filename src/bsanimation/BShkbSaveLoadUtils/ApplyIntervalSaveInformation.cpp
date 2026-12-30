@@ -16,14 +16,14 @@ struct hkbTransitionInfo {
 };
 
 // src: PC_PDB_2019 (hkbStateMachine::TransitionInfoArray: hkReferencedObject + m_transitions)
-struct hkbTransitionInfoArray : public hkReferencedObject {
+struct TransitionInfoArray : public hkReferencedObject {
     hkArray<hkbTransitionInfo> m_transitions;   // 0x10
 };
 
 // src: PC_PDB_2019 (hkbStateMachine::StateInfo)
 struct hkbStateInfo {
     char pad00[0x50];
-    hkbTransitionInfoArray* m_transitions;      // 0x50
+    TransitionInfoArray* m_transitions;      // 0x50
     char pad58[8];
     unsigned __int64 m_name;                    // 0x60 (hkStringPtr)
 };
@@ -36,7 +36,7 @@ public:
     int m_currentStateId;                       // 0xc0
     char padc4[0x0c];
     hkArray<hkbStateInfo*> m_states;            // 0xd0
-    hkbTransitionInfoArray* m_wildcardTransitions;   // 0xe0
+    TransitionInfoArray* m_wildcardTransitions;   // 0xe0
     char pade8[0x18];
     hkArray<unsigned char> m_transitionFlags;   // 0x100
     hkArray<unsigned char> m_wildcardTransitionFlags;   // 0x110

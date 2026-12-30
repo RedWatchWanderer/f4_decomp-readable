@@ -55,28 +55,28 @@ void hkMonitorStream::resize(int newSize) {
 namespace ns_hkMonitorStream_setStaticBuffer {
 void hkMonitorStream_clear(void* self);
 
-struct CursorRange {
-    char* begin;
-    char* cursor;
-    char* end;
-    char* limit;
-    uint8_t flag;
+struct hkMonitorStream {
+    char* m_start;
+    char* m_end;
+    char* m_capacity;
+    char* m_capacityMinus16;
+    uint8_t m_isBufferAllocatedOnTheHeap;
 };
 
-void hkMonitorStream_setStaticBuffer(CursorRange* self, char* data, int length, bool release)
+void hkMonitorStream_setStaticBuffer(hkMonitorStream* self, char* data, int length, bool release)
 {
     if (release) {
         hkMonitorStream_clear(self);
     }
 
-    uint8_t& flagRef = self->flag;
+    uint8_t& flagRef = self->m_isBufferAllocatedOnTheHeap;
     flagRef = 0;
 
     char* last = data + length;
-    self->end = last;
-    self->limit = last + -0x20;
-    self->begin = data;
-    self->cursor = data;
+    self->m_capacity = last;
+    self->m_capacityMinus16 = last + -0x20;
+    self->m_start = data;
+    self->m_end = data;
 }
 }   // namespace ns_hkMonitorStream_setStaticBuffer
 
@@ -200,8 +200,8 @@ extern "C" void hkMonitorStream_quit()
 
 // @f4 0x141699350
 namespace ns_hkMemoryAllocator_bufAlloc_char_hkMonitorStream {
-struct Allocator { virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void* Allocate(int& bytes); char* hkMemoryAllocator_bufAlloc_char_hkMonitorStream(int& count); };
-char* Allocator::hkMemoryAllocator_bufAlloc_char_hkMonitorStream(int& count) { int bytes=count; void* p=Allocate(bytes); count=bytes; return static_cast<char*>(p); }
+struct hkMemoryAllocator { virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void* Allocate(int& bytes); char* hkMemoryAllocator_bufAlloc_char_hkMonitorStream(int& count); };
+char* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_char_hkMonitorStream(int& count) { int bytes=count; void* p=Allocate(bytes); count=bytes; return static_cast<char*>(p); }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_char_hkMonitorStream
 
 // @f4 0x141699390

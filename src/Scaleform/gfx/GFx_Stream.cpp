@@ -100,7 +100,7 @@ extern const void* const Scaleform_GFx_Stream_vftable[];
 extern const void* const Scaleform_GFx_LogBase_Scaleform_GFx_Stream_vftable[];
 extern void* Scaleform_Memory_pGlobalHeap;
 
-struct ResourceHolder
+struct Stream
 {
     const void* const* vtable;
     uint64_t unk08;
@@ -132,7 +132,7 @@ struct Manager
 
 extern "C" void Scaleform_RefCountImpl_Release(void* owner);
 
-void Scaleform_GFx_Stream_dtor(ResourceHolder* holder)
+void Scaleform_GFx_Stream_dtor(Stream* holder)
 {
     RefCounted* counted = (RefCounted*)((uintptr_t)holder->refCounted & 0xfffffffffffffffc);
     holder->vtable = Scaleform_GFx_Stream_vftable;
@@ -175,11 +175,11 @@ void* Scaleform_GFx_LogBase_Scaleform_GFx_Stream_scalar_deleting_dtor(Object* ap
 
 // @f4 0x1422fa020
 namespace ns_Scaleform_GFx_Stream_scalar_deleting_dtor {
-struct Object;
+struct Stream;
 struct Object2;
 struct Object3;
 
-struct Object
+struct Stream
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -215,10 +215,10 @@ struct Object3
 extern Object3* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_LogBase_Scaleform_GFx_Stream_vftable[];
 extern unsigned char Scaleform_GFx_Stream_vftable[];
-void* operator_delete_BGSAIWorldLocation(Object*);
+void* operator_delete_BGSAIWorldLocation(Stream*);
 void* Scaleform_RefCountImpl_Release(void*);
 
-Object* Scaleform_GFx_Stream_scalar_deleting_dtor(Object* apArg1, int apArg2)
+Stream* Scaleform_GFx_Stream_scalar_deleting_dtor(Stream* apArg1, int apArg2)
 {
     unsigned __int64 value = ((unsigned __int64)apArg1->m30) & 0xfffffffffffffffc;
     apArg1->m0 = Scaleform_GFx_Stream_vftable;
@@ -242,17 +242,17 @@ Object* Scaleform_GFx_Stream_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x1422fa090
 namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_StringReader_scalar_deleting_dtor {
-struct Object;
+struct StringReader;
 
-struct Object
+struct StringReader
 {
     void* m0; // +0x0
 };
 
 extern unsigned char Scaleform_String_InitStruct_vftable[];
-void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(StringReader*, unsigned char);
 
-void* Scaleform_GFx_Stream_ReadStringWithLength_StringReader_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_GFx_Stream_ReadStringWithLength_StringReader_scalar_deleting_dtor(StringReader* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_String_InitStruct_vftable;
     if ((apArg2 & 1) != 0)
@@ -369,7 +369,7 @@ int Scaleform_GFx_Stream_GetTagEndPosition(Scaleform::GFx::Stream* const object)
 
 // @f4 0x1422fa190
 namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_StringReader_InitString {
-struct StreamState {
+struct Stream {
     uint8_t unk00[0x29];
     uint8_t flag;
     uint8_t unk2a[0x22];
@@ -379,18 +379,18 @@ struct StreamState {
     uint8_t* buffer;
 };
 
-struct ReaderState {
+struct StringReader {
     uint8_t unk00[0x08];
-    StreamState* stream;
+    Stream* pStream;
 };
 
 void Scaleform_GFx_Stream_PopulateBuffer(void* stream, int amount);
 
-void Scaleform_GFx_Stream_ReadStringWithLength_StringReader_InitString(ReaderState* reader, uint8_t* output, uint64_t count)
+void Scaleform_GFx_Stream_ReadStringWithLength_StringReader_InitString(StringReader* reader, uint8_t* output, uint64_t count)
 {
     for (uint64_t i = 0; i < count; ++i)
     {
-        StreamState* stream = reader->stream;
+        Stream* stream = reader->pStream;
         uint32_t endPos = stream->endPos;
         stream->flag = 0;
         int available = (int)(endPos - stream->readPos);
@@ -3074,7 +3074,7 @@ public:
     void SetPosition(int position);
 
     uint8_t unknown000[0x20];
-    class Source* source;
+    class File* source;
     uint8_t unknown028[1];
     uint8_t flag029;
     uint8_t unknown02a[0x22];
@@ -3084,7 +3084,7 @@ public:
     uint8_t flag058;
 };
 
-class Source
+class File
 {
 public:
     virtual uint32_t unknown000();
@@ -3128,15 +3128,15 @@ void Stream::SetPosition(int position)
 
 // @f4 0x1422fc1a0
 namespace ns_Scaleform_GFx_Stream_ShutDown {
-struct Object;
+struct Stream;
 
-struct Object
+struct Stream
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* pLog; // +0x8
+    void* pParseControl; // +0x10
     uint8_t pad18[0x8];
-    void* m20; // +0x20
+    void* pInput; // +0x20
     uint8_t pad28[0x8];
     unsigned char m30; // +0x30
 };
@@ -3144,16 +3144,16 @@ struct Object
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_String_Clear(void*);
 
-int Scaleform_GFx_Stream_ShutDown(Object* apArg1)
+int Scaleform_GFx_Stream_ShutDown(Stream* apArg1)
 {
     Scaleform_String_Clear(&apArg1->m30);
-    if (apArg1->m20 != 0)
+    if (apArg1->pInput != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m20);
+        Scaleform_RefCountImpl_Release(apArg1->pInput);
     }
-    apArg1->m20 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->pInput = 0;
+    apArg1->pLog = 0;
+    apArg1->pParseControl = 0;
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_Stream_ShutDown

@@ -127,22 +127,22 @@ hkgpConvexHull::BuildConfig::BuildConfig()
 
 // @f4 0x141811880
 namespace ns_hkgpConvexHull_SimplifyConfig_ctor {
-struct Object;
+struct SimplifyConfig;
 
-struct Object
+struct SimplifyConfig
 {
-    unsigned int m0; // +0x0
-    unsigned char m4; // +0x4
+    unsigned int m_maxVertices; // +0x0
+    unsigned char m_ensureContainment; // +0x4
     uint8_t pad5[0x3];
     void* m8; // +0x8
     unsigned short m10; // +0x10
 };
 
 
-Object* hkgpConvexHull_SimplifyConfig_ctor(Object* apArg1)
+SimplifyConfig* hkgpConvexHull_SimplifyConfig_ctor(SimplifyConfig* apArg1)
 {
-    apArg1->m0 = 0xffffffff;
-    apArg1->m4 = 1;
+    apArg1->m_maxVertices = 0xffffffff;
+    apArg1->m_ensureContainment = 1;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
@@ -246,20 +246,20 @@ void hkgpConvexHull_dtor(uint64_t *self)
 
 // @f4 0x1418119e0
 namespace ns_hkgpConvexHull_reset {
-struct Object;
+struct hkgpConvexHull;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_data; // +0x10
 };
 
 void hkgpConvexHull_deleteUserObject(void*);
 void hkgpConvexHullImpl_reset(void*, int);
 
-void hkgpConvexHull_reset(Object* apArg1)
+void hkgpConvexHull_reset(hkgpConvexHull* apArg1)
 {
-    hkgpConvexHullImpl_reset(apArg1->m10, 0);
+    hkgpConvexHullImpl_reset(apArg1->m_data, 0);
     hkgpConvexHull_deleteUserObject(apArg1);
 }
 }   // namespace ns_hkgpConvexHull_reset
@@ -273,7 +273,7 @@ struct Object2;
 struct Object3;
 struct hkgpConvexHull;
 struct Object5;
-struct Object6;
+struct IUserObject;
 
 struct Object
 {
@@ -303,7 +303,7 @@ struct hkgpConvexHull
     uint8_t pad0[0x10];
     hkgpConvexHullImpl* m_data; // +0x10
     void* m_userData; // +0x18
-    Object6* m_userObject; // +0x20
+    IUserObject* m_userObject; // +0x20
 };
 
 struct Object5
@@ -312,7 +312,7 @@ struct Object5
     void* m10; // +0x10
 };
 
-struct Object6
+struct IUserObject
 {
     virtual void vf0();
     virtual void* vf1();
@@ -431,7 +431,7 @@ int hkgpConvexHull::build(const hkStridedVertices& vertices, const BuildConfig& 
 
 // @f4 0x141811cf0
 namespace ns_hkgpConvexHull_buildPlanar_int {
-struct Vec4
+struct BuildConfig
 {
     uint32_t unk00;
     uint32_t unk04;
@@ -439,65 +439,65 @@ struct Vec4
     uint32_t unk0c;
 };
 
-struct TargetObject
+struct hkgpConvexHullImpl
 {
-    Vec4 vec00;
+    BuildConfig m_config;
     uint8_t unk10[0xf0];
     __m128 vec100;
 };
 
-struct RootObject
+struct hkgpConvexHull
 {
     uint64_t unk00;
     uint64_t unk08;
-    TargetObject* target;
+    hkgpConvexHullImpl* m_data;
 };
 
-void hkgpConvexHullImpl_build(TargetObject* target, void* arg2, void* arg3, bool flag, void* extra);
+void hkgpConvexHullImpl_build(hkgpConvexHullImpl* target, void* arg2, void* arg3, bool flag, void* extra);
 
-void hkgpConvexHull_buildPlanar_int(RootObject* root, void* points, void* numPoints,
-                   __m128* plane, Vec4* config)
+void hkgpConvexHull_buildPlanar_int(hkgpConvexHull* root, void* points, void* numPoints,
+                   __m128* plane, BuildConfig* config)
 {
-    root->target->vec00 = *config;
-    root->target->vec100 = *plane;
-    hkgpConvexHullImpl_build(root->target, points, numPoints, true, 0);
+    root->m_data->m_config = *config;
+    root->m_data->vec100 = *plane;
+    hkgpConvexHullImpl_build(root->m_data, points, numPoints, true, 0);
 }
 }   // namespace ns_hkgpConvexHull_buildPlanar_int
 
 // @f4 0x141812e00
 namespace ns_hkgpConvexHull_simplify {
-struct Object;
+struct hkgpConvexHull;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_data; // +0x10
 };
 
 void hkgpConvexHullImpl_simplify(void*, void*);
 
-void* hkgpConvexHull_simplify(Object* apArg1, void* apArg2)
+void* hkgpConvexHull_simplify(hkgpConvexHull* apArg1, void* apArg2)
 {
-    hkgpConvexHullImpl_simplify(apArg1->m10, apArg2);
+    hkgpConvexHullImpl_simplify(apArg1->m_data, apArg2);
     return apArg2;
 }
 }   // namespace ns_hkgpConvexHull_simplify
 
 // @f4 0x141812e30
 namespace ns_hkgpConvexHull_ensureContainment {
-struct Object;
+struct hkgpConvexHull;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_data; // +0x10
 };
 
 void hkgpConvexHullImpl_ensureContainment(void*, void*);
 
-void* hkgpConvexHull_ensureContainment(Object* apArg1, void* apArg2)
+void* hkgpConvexHull_ensureContainment(hkgpConvexHull* apArg1, void* apArg2)
 {
-    hkgpConvexHullImpl_ensureContainment(apArg1->m10, apArg2);
+    hkgpConvexHullImpl_ensureContainment(apArg1->m_data, apArg2);
     return apArg2;
 }
 }   // namespace ns_hkgpConvexHull_ensureContainment
@@ -530,33 +530,33 @@ hkBool hkgpConvexHull::decimateVertices(int maxVertices, hkBool ensureContainmen
 namespace ns_hkgpConvexHull_buildIndices {
 struct Tag {};
 
-struct Object;
-struct Object2;
+struct hkgpConvexHull;
+struct hkgpConvexHullImpl;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkgpConvexHullImpl* m_data; // +0x10
 };
 
-struct Object2
+struct hkgpConvexHullImpl
 {
     uint8_t pad0[0x4];
-    float m4; // +0x4
+    float m_config_m_minCosAngle; // +0x4
     uint8_t pad8[0x1e6];
-    unsigned char m1ee; // +0x1ee
+    unsigned char m_hasIndexing; // +0x1ee
 };
 
 void hkgpConvexHullImpl_buildIndices_hkgpConvexHullImpl_PositionAsTransform(void*, float, unsigned char);
 
-void hkgpConvexHull_buildIndices(Object* apArg1, float apArg2, unsigned char apArg3, Tag)
+void hkgpConvexHull_buildIndices(hkgpConvexHull* apArg1, float apArg2, unsigned char apArg3, Tag)
 {
     if (apArg3 != 0)
     {
-        apArg1->m10->m1ee = 0;
+        apArg1->m_data->m_hasIndexing = 0;
     }
-    apArg1->m10->m4 = apArg2;
-    hkgpConvexHullImpl_buildIndices_hkgpConvexHullImpl_PositionAsTransform(apArg1->m10, apArg2, apArg3);
+    apArg1->m_data->m_config_m_minCosAngle = apArg2;
+    hkgpConvexHullImpl_buildIndices_hkgpConvexHullImpl_PositionAsTransform(apArg1->m_data, apArg2, apArg3);
 }
 }   // namespace ns_hkgpConvexHull_buildIndices
 
@@ -768,43 +768,43 @@ uint64_t hkgpConvexHull_getConfiguration(Scaleform_ArrayDataBase_GetCapacity_But
 
 // @f4 0x141818f60
 namespace ns_hkgpConvexHull_getDimensions {
-struct Object;
-struct Object2;
+struct hkgpConvexHull;
+struct hkgpConvexHullImpl;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkgpConvexHullImpl* m_data; // +0x10
 };
 
-struct Object2
+struct hkgpConvexHullImpl
 {
     uint8_t pad0[0x1e0];
-    int m1e0; // +0x1e0
+    int m_dimensions; // +0x1e0
 };
 
 
-int hkgpConvexHull_getDimensions(Object* apArg1)
+int hkgpConvexHull_getDimensions(hkgpConvexHull* apArg1)
 {
-    return apArg1->m10->m1e0;
+    return apArg1->m_data->m_dimensions;
 }
 }   // namespace ns_hkgpConvexHull_getDimensions
 
 // @f4 0x141819230
 namespace ns_hkgpConvexHull_getOrientedBoundingBox {
-struct Object;
+struct hkgpConvexHull;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_data; // +0x10
 };
 
 void hkgpConvexHullImpl_getOrientedBoundingBox(void*);
 
-void hkgpConvexHull_getOrientedBoundingBox(Object* apArg1)
+void hkgpConvexHull_getOrientedBoundingBox(hkgpConvexHull* apArg1)
 {
-    hkgpConvexHullImpl_getOrientedBoundingBox(apArg1->m10);
+    hkgpConvexHullImpl_getOrientedBoundingBox(apArg1->m_data);
 }
 }   // namespace ns_hkgpConvexHull_getOrientedBoundingBox
 
@@ -833,25 +833,25 @@ void hkgpConvexHull::getOrientedRectangle(hkVector4f const& projectionPlane, hkV
 
 // @f4 0x141819290
 namespace ns_hkgpConvexHull_getProjectionPlane {
-struct Object;
-struct Object2;
+struct hkgpConvexHull;
+struct hkgpConvexHullImpl;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkgpConvexHullImpl* m_data; // +0x10
 };
 
-struct Object2
+struct hkgpConvexHullImpl
 {
     uint8_t pad0[0x100];
     unsigned char m100; // +0x100
 };
 
 
-void* hkgpConvexHull_getProjectionPlane(Object* apArg1)
+void* hkgpConvexHull_getProjectionPlane(hkgpConvexHull* apArg1)
 {
-    return &apArg1->m10->m100;
+    return &apArg1->m_data->m100;
 }
 }   // namespace ns_hkgpConvexHull_getProjectionPlane
 
@@ -862,22 +862,22 @@ extern "C" {
     extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 }
 
-struct Object2;
+struct hkgpConvexHullImpl;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    Object2* m10;
+    hkgpConvexHullImpl* m_data;
 };
 
-struct Object2
+struct hkgpConvexHullImpl
 {
     uint8_t pad0[0x70];
-    int m70;
+    int m_planes_m_size;
     uint8_t pad74[0x174];
-    int m1e8;
+    int m_uid;
     uint8_t pad1ec[0x2];
-    uint8_t m1ee;
+    uint8_t m_hasIndexing;
 };
 
 
@@ -887,17 +887,17 @@ void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void* hkOstream_operator_shl_uint(void* stream, unsigned int value);
 void hkErrStream_dtor(void* stream);
 
-int hkgpConvexHull_getNumPlanes(Object* apArg1)
+int hkgpConvexHull_getNumPlanes(hkgpConvexHull* apArg1)
 {
     uint8_t buffer[0x200];
     uint8_t streamStorage[0x20];
 
-    if (apArg1->m10->m1ee == 0)
+    if (apArg1->m_data->m_hasIndexing == 0)
     {
-        Object2* value = apArg1->m10;
+        hkgpConvexHullImpl* value = apArg1->m_data;
         hkErrStream_ctor(streamStorage, buffer, 0x200);
         void* stream = hkOstream_operator_shl_char_2(streamStorage, "No index available (");
-        stream = hkOstream_operator_shl_uint(stream, value->m1e8);
+        stream = hkOstream_operator_shl_uint(stream, value->m_uid);
         hkOstream_operator_shl_char_2(stream, str_hkgpConvexHull_buildIndices_need_to_be_c);
         int result = hkError_messageError(0x79f9d886, buffer, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166);
         if (result != 0)
@@ -905,32 +905,32 @@ int hkgpConvexHull_getNumPlanes(Object* apArg1)
         hkErrStream_dtor(streamStorage);
     }
 
-    return apArg1->m10->m70;
+    return apArg1->m_data->m_planes_m_size;
 }
 }   // namespace ns_hkgpConvexHull_getNumPlanes
 
 // @f4 0x141819380
 namespace ns_hkgpConvexHull_getPlane {
-struct Element
+struct hkVector4f
 {
     uint64_t unk00;
     uint64_t unk08;
 };
 
-struct Inner
+struct hkgpConvexHullImpl
 {
     uint8_t unk000[0x68];
-    Element* data;
+    hkVector4f* m_planes_m_data;
     uint8_t unk070[0x178];
-    uint32_t indexValue;
+    uint32_t m_uid;
     uint8_t unk1ec[2];
-    uint8_t flag;
+    uint8_t m_hasIndexing;
 };
 
-struct Outer
+struct hkgpConvexHull
 {
     uint8_t unk000[0x10];
-    Inner* inner;
+    hkgpConvexHullImpl* m_data;
 };
 
 struct StringBuilder
@@ -946,70 +946,70 @@ void* hkOstream_operator_shl_uint(void*, uint32_t);
 uint32_t hkError_messageError(uint32_t, void*, const void*, uint32_t);
 void hkErrStream_dtor(void*);
 
-Element* hkgpConvexHull_getPlane(Outer* outer, int index)
+hkVector4f* hkgpConvexHull_getPlane(hkgpConvexHull* outer, int index)
 {
-    Inner* inner = outer->inner;
-    if (!inner->flag)
+    hkgpConvexHullImpl* inner = outer->m_data;
+    if (!inner->m_hasIndexing)
     {
         StringBuilder builder;
         char buffer[0x200];
         hkErrStream_ctor(&builder, buffer, 0x200);
         StringBuilder* result = reinterpret_cast<StringBuilder*>(hkOstream_operator_shl_char_2(&builder, "No index available ("));
-        result = reinterpret_cast<StringBuilder*>(hkOstream_operator_shl_uint(result, inner->indexValue));
+        result = reinterpret_cast<StringBuilder*>(hkOstream_operator_shl_uint(result, inner->m_uid));
         result = reinterpret_cast<StringBuilder*>(hkOstream_operator_shl_char_2(result, str_hkgpConvexHull_buildIndices_need_to_be_c));
         if (hkError_messageError(0x79f9d886, buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166) != 0)
             __debugbreak();
         hkErrStream_dtor(&builder);
     }
-    return &outer->inner->data[index];
+    return &outer->m_data->m_planes_m_data[index];
 }
 }   // namespace ns_hkgpConvexHull_getPlane
 
 // @f4 0x141819440
 namespace ns_hkgpConvexHull_getNumVertices {
-struct Object;
-struct Object2;
+struct hkgpConvexHull;
+struct hkgpConvexHullImpl;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkgpConvexHullImpl* m_data; // +0x10
 };
 
-struct Object2
+struct hkgpConvexHullImpl
 {
     uint8_t pad0[0x38];
-    int m38; // +0x38
+    int m_mesh_m_vertices_m_numUsed; // +0x38
 };
 
 
-int hkgpConvexHull_getNumVertices(Object* apArg1)
+int hkgpConvexHull_getNumVertices(hkgpConvexHull* apArg1)
 {
-    return apArg1->m10->m38;
+    return apArg1->m_data->m_mesh_m_vertices_m_numUsed;
 }
 }   // namespace ns_hkgpConvexHull_getNumVertices
 
 // @f4 0x141819450
 namespace ns_hkgpConvexHull_getFirstVertex {
-struct Object;
-struct Object2;
+struct hkgpConvexHull;
+struct hkgpConvexHullImpl;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkgpConvexHullImpl* m_data; // +0x10
 };
 
-struct Object2
+struct hkgpConvexHullImpl
 {
     uint8_t pad0[0x30];
-    void* m30; // +0x30
+    void* m_mesh_m_vertices_m_used; // +0x30
 };
 
 
-void* hkgpConvexHull_getFirstVertex(Object* apArg1)
+void* hkgpConvexHull_getFirstVertex(hkgpConvexHull* apArg1)
 {
-    return apArg1->m10->m30;
+    return apArg1->m_data->m_mesh_m_vertices_m_used;
 }
 }   // namespace ns_hkgpConvexHull_getFirstVertex
 
@@ -1041,7 +1041,7 @@ struct hkgpConvexHullResult {
 
 class hkReferencedObject {};
 
-class hkgpConvexHull_819460 {
+class hkgpConvexHull {
 public:
     struct Vertex {};
 
@@ -1063,7 +1063,7 @@ extern "C" int hkError_messageError(uint32_t id, const char* message, const char
 extern "C" void hkErrStream_dtor(hkErrStream* stream);
 
 // src: PC_PDB_2019 0x141819460
-int hkgpConvexHull_819460::getIndex(Vertex const* vertex) const
+int hkgpConvexHull::getIndex(Vertex const* vertex) const
 {
     hkgpConvexHullImpl* data = m_data;
     hkgpConvexHullResult* result = (hkgpConvexHullResult*)vertex;
@@ -1130,31 +1130,31 @@ hkVector4f hkgpConvexHull::getPosition(const Vertex* vertex) const
 // @f4 0x141819590
 namespace ns_hkgpConvexHull_getSourcePosition {
 struct LocalV { char pad[16]; float v[4]; };
-struct Obj { const float* hkgpConvexHull_getSourcePosition(const LocalV* v) const; };
-const float* Obj::hkgpConvexHull_getSourcePosition(const LocalV* v) const { return v->v; }
+struct hkgpConvexHull { const float* hkgpConvexHull_getSourcePosition(const LocalV* v) const; };
+const float* hkgpConvexHull::hkgpConvexHull_getSourcePosition(const LocalV* v) const { return v->v; }
 }   // namespace ns_hkgpConvexHull_getSourcePosition
 
 // @f4 0x1418195a0
 namespace ns_hkgpConvexHull_getNumTriangles {
-struct Object;
-struct Object2;
+struct hkgpConvexHull;
+struct hkgpConvexHullImpl;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkgpConvexHullImpl* m_data; // +0x10
 };
 
-struct Object2
+struct hkgpConvexHullImpl
 {
     uint8_t pad0[0x50];
-    int m50; // +0x50
+    int m_mesh_m_triangles_m_numUsed; // +0x50
 };
 
 
-int hkgpConvexHull_getNumTriangles(Object* apArg1)
+int hkgpConvexHull_getNumTriangles(hkgpConvexHull* apArg1)
 {
-    return apArg1->m10->m50;
+    return apArg1->m_data->m_mesh_m_triangles_m_numUsed;
 }
 }   // namespace ns_hkgpConvexHull_getNumTriangles
 
@@ -1202,7 +1202,7 @@ struct hkgpConvexHullImpl {
     uint8_t hasError;
 };
 
-struct hkgpConvexHull_8195c0 {
+struct hkgpConvexHull {
     uint8_t base[0x10];
     hkgpConvexHullImpl* m_data;
     void* m_userData;
@@ -1229,7 +1229,7 @@ hkErrStream& hkOstream_operator_shl_uint(hkErrStream& stream, uint32_t value);
 int hkError_messageError(uint32_t code, const char* message, const char* file, int line);
 
 // src: PC_PDB_2019 0x1418195c0
-int hkgpConvexHull_8195c0::getIndex(const Triangle* triangle) const
+int hkgpConvexHull::getIndex(const Triangle* triangle) const
 {
     hkgpConvexHullImpl* impl = m_data;
     if (impl->hasError == 0) {
@@ -1256,22 +1256,22 @@ void* hkgpConvexHull_getNext_Triangle(void* self, void* triangle)
 
 // @f4 0x141819690
 namespace ns_hkgpConvexHull_getPlaneIndex {
-struct Object;
-struct Object2;
+struct hkgpConvexHull;
+struct hkgpConvexHullImpl;
 struct Object3;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    Object2* m10;
+    hkgpConvexHullImpl* m_data;
 };
 
-struct Object2
+struct hkgpConvexHullImpl
 {
     uint8_t pad0[0x1e8];
-    int m1e8;
+    int m_uid;
     uint8_t pad1ec[0x2];
-    uint8_t m1ee;
+    uint8_t m_hasIndexing;
 };
 
 struct Object3
@@ -1288,17 +1288,17 @@ extern "C" void hkErrStream_dtor(void*);
 extern "C" void* hkOstream_operator_shl_char_2(void*, const char*);
 extern "C" void* hkOstream_operator_shl_uint(void*, int);
 
-int hkgpConvexHull_getPlaneIndex(Object* apArg1, Object3* apArg2)
+int hkgpConvexHull_getPlaneIndex(hkgpConvexHull* apArg1, Object3* apArg2)
 {
     unsigned char tmp[512];
     unsigned char tmp2[32];
 
-    if (apArg1->m10->m1ee == 0)
+    if (apArg1->m_data->m_hasIndexing == 0)
     {
-        Object2* value = apArg1->m10;
+        hkgpConvexHullImpl* value = apArg1->m_data;
         hkErrStream_ctor(tmp2, tmp, 0x200);
         void* result2 = hkOstream_operator_shl_char_2(tmp2, "No index available (");
-        void* result3 = hkOstream_operator_shl_uint(result2, value->m1e8);
+        void* result3 = hkOstream_operator_shl_uint(result2, value->m_uid);
         hkOstream_operator_shl_char_2(result3, str_hkgpConvexHull_buildIndices_need_to_be_c);
         int result5 = hkError_messageError(0x79f9d886, tmp, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166);
         if (result5 != 0)
@@ -1640,7 +1640,7 @@ public:
     hkgpList m_vertices;   // 0x10
     hkgpList m_triangles;  // 0x28
 };
-struct hkgpBuildConfig
+struct BuildConfig
 {
     hkBool m_allowLowerDimensions;
     hkBool m_alwaysComputeProjectionPlane;
@@ -1709,7 +1709,7 @@ public:
             }
         }
     }
-    hkgpBuildConfig m_config;   // 0x0
+    BuildConfig m_config;   // 0x0
     hkgpConvexHull* m_hull;     // 0x10
     hkgpMeshBase m_mesh;        // 0x18
     hkArray<hkgpConvexHullImpl_Vertex,hkContainerHeapAllocator> m_pendings;   // 0x58
@@ -1794,7 +1794,7 @@ public:
     hkgpList m_vertices;   // 0x10
     hkgpList m_triangles;  // 0x28
 };
-struct hkgpBuildConfig
+struct BuildConfig
 {
     hkBool m_allowLowerDimensions;
     hkBool m_alwaysComputeProjectionPlane;
@@ -1864,7 +1864,7 @@ public:
             }
         }
     }
-    hkgpBuildConfig m_config;   // 0x0
+    BuildConfig m_config;   // 0x0
     hkgpConvexHull* m_hull;     // 0x10
     hkgpMeshBase m_mesh;        // 0x18
     hkArray<hkgpConvexHullImpl_Vertex,hkContainerHeapAllocator> m_pendings;   // 0x58
@@ -1924,19 +1924,19 @@ void hkgpConvexHull::getFarthestVertex(Inputs inputs, const hkVector4f& point, h
 
 // @f4 0x141819f20
 namespace ns_hkgpConvexHull_getCentroid {
-struct Object;
+struct hkgpConvexHull;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_data; // +0x10
 };
 
 void hkgpConvexHullImpl_getCentroid_hkgpConvexHullImpl_PositionAsSource(void*);
 
-void hkgpConvexHull_getCentroid(Object* apArg1)
+void hkgpConvexHull_getCentroid(hkgpConvexHull* apArg1)
 {
-    hkgpConvexHullImpl_getCentroid_hkgpConvexHullImpl_PositionAsSource(apArg1->m10);
+    hkgpConvexHullImpl_getCentroid_hkgpConvexHullImpl_PositionAsSource(apArg1->m_data);
 }
 }   // namespace ns_hkgpConvexHull_getCentroid
 
@@ -2234,24 +2234,24 @@ void* hkOstream_operator_shl_uint(void* builder, uint32_t value);
 uint32_t hkError_messageError(uint32_t id, void* buffer, const void* data, uint32_t length);
 void hkErrStream_dtor(void* builder);
 
-struct MassData
+struct hkgpConvexHullImpl
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_hull;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_mesh_m_vertices_m_allocator;
+    uint64_t m_mesh_m_vertices_m_used;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_mesh_m_triangles_m_allocator;
+    uint64_t m_mesh_m_triangles_m_used;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_pendings_m_data;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t m_planes_m_data;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_supportCache_m_data;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
@@ -2297,15 +2297,15 @@ struct MassData
     uint64_t unk1d0;
     uint64_t unk1d8;
     uint64_t unk1e0;
-    uint32_t unk1e8;
-    uint8_t unk1ec;
+    uint32_t m_uid;
+    uint8_t m_hasMassProperties;
 };
 
-struct Object
+struct hkgpConvexHull
 {
     uint64_t unk00;
     uint64_t unk08;
-    MassData* massData;
+    hkgpConvexHullImpl* m_data;
 };
 
 struct MessageBuilder
@@ -2322,44 +2322,44 @@ struct MessageFrame
     uint8_t buffer[0x200];
 };
 
-void* hkgpConvexHull_getWorldInertia(Object* object)
+void* hkgpConvexHull_getWorldInertia(hkgpConvexHull* object)
 {
-    MassData* massData = object->massData;
-    if (massData->unk1ec == 0)
+    hkgpConvexHullImpl* massData = object->m_data;
+    if (massData->m_hasMassProperties == 0)
     {
         MessageFrame frame;
         hkErrStream_ctor(&frame.builder, &frame.buffer, 0x200);
         void* result = hkOstream_operator_shl_char_2(&frame.builder, "No mass properties available (");
-        result = hkOstream_operator_shl_uint(result, massData->unk1e8);
+        result = hkOstream_operator_shl_uint(result, massData->m_uid);
         hkOstream_operator_shl_char_2(result, &str_hkgpConvexHull_buildMassProperties_need);
         if (hkError_messageError(0x79f9d887, &frame.buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16e))
             __debugbreak();
         hkErrStream_dtor(&frame.builder);
     }
-    return &object->massData->unk190;
+    return &object->m_data->unk190;
 }
 }   // namespace ns_hkgpConvexHull_getWorldInertia
 
 // @f4 0x14181a320
 namespace ns_hkgpConvexHull_getCenterOfMass {
-struct PhysicsObject
+struct hkgpConvexHullImpl
 {
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
+    uint64_t m_hull;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
+    uint64_t m_mesh_m_vertices_m_allocator;
+    uint64_t m_mesh_m_vertices_m_used;
     uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_mesh_m_triangles_m_allocator;
+    uint64_t m_mesh_m_triangles_m_used;
     uint64_t unk050;
-    uint64_t unk058;
+    uint64_t m_pendings_m_data;
     uint64_t unk060;
-    uint64_t unk068;
+    uint64_t m_planes_m_data;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_supportCache_m_data;
     uint64_t unk080;
     uint64_t unk088;
     uint64_t unk090;
@@ -2405,15 +2405,15 @@ struct PhysicsObject
     uint64_t unk1D0;
     uint64_t unk1D8;
     uint64_t unk1E0;
-    int unk1E8;
-    uint8_t flag1EC;
+    int m_uid;
+    uint8_t m_hasMassProperties;
 };
 
-struct MainObject
+struct hkgpConvexHull
 {
     uint64_t unk00;
     uint64_t unk08;
-    PhysicsObject* physics;
+    hkgpConvexHullImpl* m_data;
 };
 
 struct MessageBuilder
@@ -2438,21 +2438,21 @@ void* hkOstream_operator_shl_uint(void*, uint32_t);
 uint32_t hkError_messageError(uint32_t, void*, const void*, uint32_t);
 void hkErrStream_dtor(void* builder);
 
-void* hkgpConvexHull_getCenterOfMass(MainObject* mainObj)
+void* hkgpConvexHull_getCenterOfMass(hkgpConvexHull* mainObj)
 {
-    PhysicsObject* physics = mainObj->physics;
-    if (!physics->flag1EC)
+    hkgpConvexHullImpl* physics = mainObj->m_data;
+    if (!physics->m_hasMassProperties)
     {
         Locals locals;
         hkErrStream_ctor(&locals.builder, locals.buffer, 0x200);
         MessageBuilder* builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(&locals.builder, "No mass properties available ("));
-        builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_uint(builder, physics->unk1E8));
+        builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_uint(builder, physics->m_uid));
         (hkOstream_operator_shl_char_2(builder, reinterpret_cast<const char*>(&str_hkgpConvexHull_buildMassProperties_need)));
         if (hkError_messageError(0x79f9d887, locals.buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16E) != 0)
             __debugbreak();
         hkErrStream_dtor(&locals.builder);
     }
-    return &mainObj->physics->result;
+    return &mainObj->m_data->result;
 }
 }   // namespace ns_hkgpConvexHull_getCenterOfMass
 
@@ -2706,19 +2706,19 @@ hkgpConvexHullImpl::HullVertex* vertex = m_data->m_mesh.m_vertices.m_first;
 
 // @f4 0x14181ae80
 namespace ns_hkgpConvexHull_splitByPlane {
-struct Object;
+struct hkgpConvexHull;
 
-struct Object
+struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_data; // +0x10
 };
 
 void hkgpConvexHullImpl_splitByPlane_hkgpConvexHullImpl_PositionAsSource(void*);
 
-void hkgpConvexHull_splitByPlane(Object* apArg1)
+void hkgpConvexHull_splitByPlane(hkgpConvexHull* apArg1)
 {
-    hkgpConvexHullImpl_splitByPlane_hkgpConvexHullImpl_PositionAsSource(apArg1->m10);
+    hkgpConvexHullImpl_splitByPlane_hkgpConvexHullImpl_PositionAsSource(apArg1->m_data);
 }
 }   // namespace ns_hkgpConvexHull_splitByPlane
 
@@ -2786,30 +2786,30 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" int hkArrayUtil_reserve(void* result, void* allocator, void* data, int needed, int itemSize);
 
 // Vertex in the hull's used-vertex list. // src: reasoned
-struct HullVertex
+struct Vertex
 {
-    HullVertex* m_next;      // 0x00
+    Vertex* m_next;      // 0x00
     char m_pad08[8];         // 0x08
     __m128 m_source;         // 0x10
     int m_coord[3];          // 0x20
 };
 
 // Private hull implementation. // src: reasoned
-struct HullData
+struct hkgpConvexHullImpl
 {
     char m_pad00[0x30];
-    HullVertex* m_used;      // 0x30
-    int m_numUsed;           // 0x38
+    Vertex* m_mesh_m_vertices_m_used;      // 0x30
+    int m_mesh_m_vertices_m_numUsed;           // 0x38
     char m_pad3c[0xd4];
     __m128 m_origin;         // 0x110
     char m_pad120[0x10];
     __m128 m_scaleInv;       // 0x130
 };
 
-struct Hull
+struct hkgpConvexHull
 {
     char m_pad00[0x10];
-    HullData* m_data;        // 0x10
+    hkgpConvexHullImpl* m_data;        // 0x10
 };
 
 struct PositionArray
@@ -2820,10 +2820,10 @@ struct PositionArray
 };
 
 // src: PC_PDB_2019 0x14181b090
-void hkgpConvexHull_fetchPositions(Hull* hull, int inputs, PositionArray* positions)
+void hkgpConvexHull_fetchPositions(hkgpConvexHull* hull, int inputs, PositionArray* positions)
 {
-    HullData* data = hull->m_data;
-    int numUsed = data->m_numUsed;
+    hkgpConvexHullImpl* data = hull->m_data;
+    int numUsed = data->m_mesh_m_vertices_m_numUsed;
     int oldSize = positions->m_size;
     int capacity = positions->m_capacityAndFlags & 0x3fffffff;
     int required = oldSize + numUsed;
@@ -2839,7 +2839,7 @@ void hkgpConvexHull_fetchPositions(Hull* hull, int inputs, PositionArray* positi
             hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, &positions->m_data, required, 16);
         }
         positions->m_size += numUsed;
-        HullVertex* vertex = data->m_used;
+        Vertex* vertex = data->m_mesh_m_vertices_m_used;
         __m128* out = positions->m_data + oldSize;
         while (vertex != nullptr)
         {
@@ -2859,7 +2859,7 @@ void hkgpConvexHull_fetchPositions(Hull* hull, int inputs, PositionArray* positi
             hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, &positions->m_data, required, 16);
         }
         positions->m_size += numUsed;
-        HullVertex* vertex = data->m_used;
+        Vertex* vertex = data->m_mesh_m_vertices_m_used;
         __m128* out = positions->m_data + oldSize;
         int zero = 0;
         while (vertex != nullptr)
@@ -2907,20 +2907,20 @@ void hkgpConvexHull::fetchPlanes(hkArray<hkVector4f, hkContainerHeapAllocator>& 
 namespace ns_hkgpConvexHull_generateIndexedFaces_uchar {
 // src: PC_PDB_2019 0x14181b2b0
 // hkgpConvexHull::generateIndexedFaces: forward to the implementation object at +0x10.
-struct hkBoolByte {
-	char value;
+struct hkBool {
+	char m_bool;
 };
 
-struct hkgpConvexHullStub {
+struct hkgpConvexHull {
 	char pad[0x10];
-	void *impl;
+	void *m_data;
 };
 
 int hkgpConvexHullImpl_generateIndexedFaces_unsigned_char_unsigned_short(void *impl, void *verticesPerFace, void *indices, bool a, bool b);
 
-int hkgpConvexHull_generateIndexedFaces_uchar(const hkgpConvexHullStub *self, int inputs, void *verticesPerFace, void *indices, hkBoolByte maximizeArea)
+int hkgpConvexHull_generateIndexedFaces_uchar(const hkgpConvexHull *self, int inputs, void *verticesPerFace, void *indices, hkBool maximizeArea)
 {
-	return hkgpConvexHullImpl_generateIndexedFaces_unsigned_char_unsigned_short(self->impl, verticesPerFace, indices, inputs == 0, maximizeArea.value != 0);
+	return hkgpConvexHullImpl_generateIndexedFaces_unsigned_char_unsigned_short(self->m_data, verticesPerFace, indices, inputs == 0, maximizeArea.m_bool != 0);
 }
 }   // namespace ns_hkgpConvexHull_generateIndexedFaces_uchar
 
@@ -2928,20 +2928,20 @@ int hkgpConvexHull_generateIndexedFaces_uchar(const hkgpConvexHullStub *self, in
 namespace ns_hkgpConvexHull_generateIndexedFaces_int {
 // src: PC_PDB_2019 0x14181b2f0
 // hkgpConvexHull::generateIndexedFaces: forward to the implementation object at +0x10.
-struct hkBoolByte {
-	char value;
+struct hkBool {
+	char m_bool;
 };
 
-struct hkgpConvexHullStub {
+struct hkgpConvexHull {
 	char pad[0x10];
-	void *impl;
+	void *m_data;
 };
 
 int hkgpConvexHullImpl_generateIndexedFaces_int_int(void *impl, void *verticesPerFace, void *indices, bool a, bool b);
 
-int hkgpConvexHull_generateIndexedFaces_int(const hkgpConvexHullStub *self, int inputs, void *verticesPerFace, void *indices, hkBoolByte maximizeArea)
+int hkgpConvexHull_generateIndexedFaces_int(const hkgpConvexHull *self, int inputs, void *verticesPerFace, void *indices, hkBool maximizeArea)
 {
-	return hkgpConvexHullImpl_generateIndexedFaces_int_int(self->impl, verticesPerFace, indices, inputs == 0, maximizeArea.value != 0);
+	return hkgpConvexHullImpl_generateIndexedFaces_int_int(self->m_data, verticesPerFace, indices, inputs == 0, maximizeArea.m_bool != 0);
 }
 }   // namespace ns_hkgpConvexHull_generateIndexedFaces_int
 
@@ -3346,14 +3346,14 @@ void insertUniqueFaceEdge_2(
 
 // @f4 0x14181d1a0
 namespace ns_hkMemoryAllocator_bufAlloc_EdgeCollapseData {
-struct Object {
+struct hkMemoryAllocator {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
     virtual void* unknown018(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_EdgeCollapseData(Object* object, uint32_t& value)
+void* hkMemoryAllocator_bufAlloc_EdgeCollapseData(hkMemoryAllocator* object, uint32_t& value)
 {
     int scaled = value << 5;
     void* result = object->unknown018(&scaled);
@@ -4896,26 +4896,26 @@ __m128* hkSimdFloat32_getConstant_22(__m128* result)
 
 // @f4 0x141821530
 namespace ns_hkgpConvexHullImpl_getFarthestVertex_hkgpConvexHullImpl_PositionAsSource {
-struct Node
+struct Vertex
 {
-    Node* next;
+    Vertex* next;
     uint64_t unk08;
     __declspec(align(16)) float position[4];
 };
 
-struct List
+struct hkgpConvexHullImpl
 {
     uint8_t unk00[0x30];
-    Node* head;
+    Vertex* m_mesh_m_vertices_m_used;
 };
 
-void hkgpConvexHullImpl_getFarthestVertex_hkgpConvexHullImpl_PositionAsSource(List* list, const float* target, float* out)
+void hkgpConvexHullImpl_getFarthestVertex_hkgpConvexHullImpl_PositionAsSource(hkgpConvexHullImpl* list, const float* target, float* out)
 {
     __m128 targetVec = _mm_load_ps(target);
     _mm_store_ps(out, targetVec);
 
     __m128 best = _mm_setzero_ps();
-    Node* node = list->head;
+    Vertex* node = list->m_mesh_m_vertices_m_used;
     while (node != 0)
     {
         __m128 nodePos = _mm_load_ps(node->position);
@@ -5870,12 +5870,12 @@ inline hkMemoryAllocator& getAllocator()
     return hkContainerTempAllocator_s_alloc;
 }
 
-struct Element {
+struct EdgeCollapseData {
     char bytes[0x20];
 };
 
 struct Array {
-    Element* m_data;   // 00
+    EdgeCollapseData* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
 };
@@ -5888,11 +5888,11 @@ Array* hkArray_EdgeCollapseData_hkContainerTempAllocator_ctor(Array* array, int 
     array->m_size = 0;
     array->m_capacityAndFlags = 0x80000000;
     int size = n;
-    Element* data = 0;
+    EdgeCollapseData* data = 0;
     if (n) {
-        int numBytes = n * (int)sizeof(Element);
-        data = (Element*)getAllocator().bufAlloc(numBytes);
-        n = numBytes / (int)sizeof(Element);
+        int numBytes = n * (int)sizeof(EdgeCollapseData);
+        data = (EdgeCollapseData*)getAllocator().bufAlloc(numBytes);
+        n = numBytes / (int)sizeof(EdgeCollapseData);
     }
     array->m_size = size;
     array->m_data = data;
@@ -6082,12 +6082,12 @@ inline hkMemoryAllocator& getAllocator()
     return hkContainerTempAllocator_s_alloc;
 }
 
-struct Element {
+struct hkSphere {
     char bytes[0x10];
 };
 
 struct Array {
-    Element* m_data;   // 00
+    hkSphere* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
 };
@@ -6100,11 +6100,11 @@ Array* hkArray_hkSphere_hkContainerTempAllocator_ctor(Array* array, int n)
     array->m_size = 0;
     array->m_capacityAndFlags = 0x80000000;
     int size = n;
-    Element* data = 0;
+    hkSphere* data = 0;
     if (n) {
-        int numBytes = n * (int)sizeof(Element);
-        data = (Element*)getAllocator().bufAlloc(numBytes);
-        n = numBytes / (int)sizeof(Element);
+        int numBytes = n * (int)sizeof(hkSphere);
+        data = (hkSphere*)getAllocator().bufAlloc(numBytes);
+        n = numBytes / (int)sizeof(hkSphere);
     }
     array->m_size = size;
     array->m_data = data;
@@ -7267,7 +7267,7 @@ struct hkgpConvexHullMesh
 };
 
 // Cached settings the hull was built with.
-struct hkgpConvexHullBuildConfig
+struct BuildConfig
 {
     unsigned char m_bytes[16];
 };
@@ -7278,7 +7278,7 @@ class hkgpConvexHullImpl
 public:
     ~hkgpConvexHullImpl();
 
-    hkgpConvexHullBuildConfig m_config;             // 0x00
+    BuildConfig m_config;             // 0x00
     hkgpConvexHull* m_hull;                                   // 0x10
     hkgpConvexHullMesh m_mesh;                      // 0x18
     hkArray<hkgpMeshVertex> m_pendings;             // 0x58
@@ -7822,7 +7822,7 @@ namespace ns_hkArrayBase_hkgpConvexHullImpl_Triangle_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -7831,7 +7831,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkgpConvexHullImpl_Triangle_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkgpConvexHullImpl_Triangle_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -7850,7 +7850,7 @@ namespace ns_hkArrayBase_hkgpConvexHullImpl_Vertex_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -7859,7 +7859,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkgpConvexHullImpl_Vertex_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkgpConvexHullImpl_Vertex_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -8158,7 +8158,7 @@ void call(hkArrayBase* a, hkMemoryAllocator& alloc) {
 
 // @f4 0x141825b60
 namespace ns_hkArrayBase_clearAndDeallocate_hkVector4f {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -8181,12 +8181,12 @@ struct ListArray {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-static inline Allocator* GlobalAllocator()
+static inline hkMemoryAllocator* GlobalAllocator()
 {
-    return reinterpret_cast<Allocator*>(hkContainerHeapAllocator_s_alloc);
+    return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
-void hkArrayBase_clearAndDeallocate_hkVector4f(ListArray* array, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkVector4f(ListArray* array, hkMemoryAllocator* allocator)
 {
     ItemList* lists = array->data;
     for (int index = (int)array->size - 1; index >= 0; --index) {
@@ -8272,7 +8272,7 @@ template struct hkArrayBase<Elem>;
 
 // @f4 0x141825ce0
 namespace ns_hkArrayBase_EdgeData_expandOne {
-struct Object
+struct EdgeData
 {
     __m128 unk00;
     __m128 unk10;
@@ -8280,7 +8280,7 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    EdgeData* data;
     int32_t size;
     uint32_t flags;
 };
@@ -8288,12 +8288,12 @@ struct EntryArray
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 void hkArrayUtil_reserveMore(void*,void*,int);
 
-Object* hkArrayBase_EdgeData_expandOne(EntryArray* array, void* lock)
+EdgeData* hkArrayBase_EdgeData_expandOne(EntryArray* array, void* lock)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0x20);
 
-    Object* entry = array->data + array->size;
+    EdgeData* entry = array->data + array->size;
     if (entry != 0)
     {
         entry->unk00 = _mm_setzero_ps();
@@ -8515,7 +8515,7 @@ template void hkArrayBase<hkgpConvexHull*>::_pushBack(hkMemoryAllocator& alloc, 
 
 // @f4 0x141825f00
 namespace ns_hkArrayBase_hkgpConvexHullImpl_Edge_pushBack {
-struct TwoQwordEntry
+struct Edge
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -8523,19 +8523,19 @@ struct TwoQwordEntry
 
 struct TwoQwordEntryArray
 {
-    TwoQwordEntry* data;
+    Edge* data;
     int32_t size;
     uint32_t capacityBits;
 };
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArrayBase_hkgpConvexHullImpl_Edge_pushBack(TwoQwordEntryArray* array, void* lock, const TwoQwordEntry* entry)
+void hkArrayBase_hkgpConvexHullImpl_Edge_pushBack(TwoQwordEntryArray* array, void* lock, const Edge* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0x10);
 
-    TwoQwordEntry* slot = array->data + array->size;
+    Edge* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 
@@ -9201,7 +9201,7 @@ struct Pool;
 
 struct Node;
 
-struct Source {
+struct Vertex {
     __m128 unk00;
     __m128 unk10;
     uint32_t unk20;
@@ -9238,7 +9238,7 @@ struct Context {
 };
 Pool* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex(Pool**);
 
-Node* hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHull(Context* context, Source* source)
+Node* hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHull(Context* context, Vertex* source)
 {
     Arena* arena = context->arena;
     if (arena == 0 || arena->freeList == 0)
@@ -10159,7 +10159,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141829c70
 namespace ns_hkArray_EdgeData_hkContainerTempAllocator_expandOne {
-struct Object
+struct EdgeData
 {
     __m128 unk00;
     __m128 unk10;
@@ -10167,7 +10167,7 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    EdgeData* data;
     int32_t size;
     uint32_t flags;
 };
@@ -10176,12 +10176,12 @@ extern void* hkContainerTempAllocator_s_alloc;
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 void hkArrayUtil_reserveMore(void*,void*,int);
 
-Object* hkArray_EdgeData_hkContainerTempAllocator_expandOne(EntryArray* array)
+EdgeData* hkArray_EdgeData_hkContainerTempAllocator_expandOne(EntryArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, array, 0x20);
 
-    Object* entry = array->data + array->size;
+    EdgeData* entry = array->data + array->size;
     if (entry != 0)
     {
         entry->unk00 = _mm_setzero_ps();
@@ -10727,22 +10727,22 @@ void* hkOstream_operator_shl_uint(void*,int32_t);
 int hkError_messageError(uint32_t,char*,const char*,uint32_t);
 void hkErrStream_dtor(void* buffer);
 
-struct IndexedObject {
+struct hkgpConvexHullImpl {
     uint8_t unk00[0x1e8];
-    int index;
-    uint8_t unk1ec;
-    uint8_t unk1ed;
-    uint8_t hasIndex;
+    int m_uid;
+    uint8_t m_hasMassProperties;
+    uint8_t m_degeneratedMassProperties;
+    uint8_t m_hasIndexing;
 };
 
-void hkgpConvexHullImpl_mustHaveIndex(IndexedObject* object)
+void hkgpConvexHullImpl_mustHaveIndex(hkgpConvexHullImpl* object)
 {
-    if (object->hasIndex == 0) {
+    if (object->m_hasIndexing == 0) {
         uint8_t buffer[0x200];
         uint8_t stream[0x20];
         hkErrStream_ctor(stream, (char*)buffer, 0x200);
         void* s = hkOstream_operator_shl_char_2(stream, &str_No_index_available);
-        s = hkOstream_operator_shl_uint(s, object->index);
+        s = hkOstream_operator_shl_uint(s, object->m_uid);
         hkOstream_operator_shl_char_2(s, &str_hkgpConvexHull_buildIndices_need_to_be_c);
         if (hkError_messageError(0x79f9d886, (char*)buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166)) {
             __debugbreak();
@@ -10754,10 +10754,10 @@ void hkgpConvexHullImpl_mustHaveIndex(IndexedObject* object)
 
 // @f4 0x14182c2f0
 namespace ns_hkgpConvexHullImpl_mustHaveMassProperties {
-struct MassProperties {
+struct hkgpConvexHullImpl {
     uint8_t unk00[0x1e8];
-    int32_t massIndex;
-    uint8_t hasData;
+    int32_t m_uid;
+    uint8_t m_hasMassProperties;
 };
 
 struct MessageBuilder {
@@ -10774,13 +10774,13 @@ void* hkOstream_operator_shl_uint(void* cursor, int32_t value);
 int hkError_messageError(uint32_t code, char* message, const char* file, uint32_t line);
 void hkErrStream_dtor(void* builder);
 
-void hkgpConvexHullImpl_mustHaveMassProperties(MassProperties* holder)
+void hkgpConvexHullImpl_mustHaveMassProperties(hkgpConvexHullImpl* holder)
 {
-    if (holder->hasData == 0) {
+    if (holder->m_hasMassProperties == 0) {
         MessageBuilder builder;
         hkErrStream_ctor(builder.unk00, builder.buffer, 0x200);
         void* cursor = hkOstream_operator_shl_char_2(builder.unk00, "No mass properties available (");
-        cursor = hkOstream_operator_shl_uint(cursor, holder->massIndex);
+        cursor = hkOstream_operator_shl_uint(cursor, holder->m_uid);
         hkOstream_operator_shl_char_2(cursor, &str_hkgpConvexHull_buildMassProperties_need);
         if (hkError_messageError(0x79f9d887, builder.buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16e)) {
             __debugbreak();
@@ -11179,15 +11179,15 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 
 // @f4 0x14182c8e0
 namespace ns_hkArray_hkgpConvexHullImpl_Edge_hkContainerHeapAllocator_pushBack {
-struct Entry
+struct Edge
 {
-    uint64_t unknown000;
+    uint64_t m_triangle;
     uint64_t unknown008;
 };
 
 struct Array
 {
-    Entry* entries;
+    Edge* entries;
     int32_t count;
     int32_t capacityAndFlags;
 };
@@ -11196,14 +11196,14 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_reserveMore(unsigned char* allocator, Array* array, int entrySize);
 
-void hkArray_hkgpConvexHullImpl_Edge_hkContainerHeapAllocator_pushBack(Array* array, const Entry* source)
+void hkArray_hkgpConvexHullImpl_Edge_hkContainerHeapAllocator_pushBack(Array* array, const Edge* source)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Entry));
-    Entry* entry = array->entries + array->count;
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Edge));
+    Edge* entry = array->entries + array->count;
     if (entry != nullptr)
     {
-        entry->unknown000 = source->unknown000;
+        entry->m_triangle = source->m_triangle;
         entry->unknown008 = source->unknown008;
     }
     array->count++;
@@ -12353,7 +12353,7 @@ public:
     hkgpList m_vertices;   // 0x10
     hkgpList m_triangles;  // 0x28
 };
-struct hkgpBuildConfig
+struct BuildConfig
 {
     hkBool m_allowLowerDimensions;
     hkBool m_alwaysComputeProjectionPlane;
@@ -12382,7 +12382,7 @@ public:
         int m_refs;            // 0x30
         int m_index;           // 0x34
     };
-    hkgpBuildConfig m_config;   // 0x0
+    BuildConfig m_config;   // 0x0
     hkgpConvexHull* m_hull;     // 0x10
     hkgpMeshBase m_mesh;        // 0x18
     hkArray<hkgpConvexHullImpl_Vertex,hkContainerHeapAllocator> m_pendings;   // 0x58

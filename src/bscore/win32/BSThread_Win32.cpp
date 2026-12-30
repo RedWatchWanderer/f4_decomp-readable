@@ -142,24 +142,24 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSec
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 
 // The object that owns a lock and a handle.  src: reasoned name
-struct LockedHandle {
+struct BSThread {
     uint8_t pad00[0x08];       // 0x00
     CriticalSection section;   // 0x08
-    void* handle;              // 0x30
+    void* m_ThreadHandle;              // 0x30
     uint8_t pad38[0x10];       // 0x38
-    uint8_t field48;           // 0x48
+    uint8_t bThreadIsActive;           // 0x48
 };
 
 // Closes the handle under the lock when one is open.
 // src: reasoned name
-void LockedHandle_Close(LockedHandle* self)
+void LockedHandle_Close(BSThread* self)
 {
-    if (self->handle != NULL) {
-        self->field48 = 0;
+    if (self->m_ThreadHandle != NULL) {
+        self->bThreadIsActive = 0;
 
         EnterCriticalSection(&self->section);
-        CloseHandle(self->handle);
-        self->handle = NULL;
+        CloseHandle(self->m_ThreadHandle);
+        self->m_ThreadHandle = NULL;
         LeaveCriticalSection(&self->section);
     }
 }
@@ -185,15 +185,15 @@ namespace ns_BSThread_SetThreadPriority {
 extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(void* thread, int priority);
 
 // src: reasoned layout: the thread handle at +0x30
-struct Thread {
+struct BSThread {
     char unk00[0x30];
-    void* handle;  // 30
+    void* m_ThreadHandle;  // 30
 };
 
 // src: Windows import (SetThreadPriority); sets the thread priority when the thread exists. Name unknown.
-void BSThread_SetThreadPriority(const Thread* thread, int priority)
+void BSThread_SetThreadPriority(const BSThread* thread, int priority)
 {
-    void* handle = thread->handle;
+    void* handle = thread->m_ThreadHandle;
     if (handle) {
         SetThreadPriority(handle, priority);
     }
@@ -217,16 +217,16 @@ void cThreadProc(void)
 
 // @f4 0x141b15be0
 namespace ns_BSThread_scalar_deleting_dtor {
-struct Object;
+struct BSThread;
 
-struct Object
+struct BSThread
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x27];
-    void* m30; // +0x30
+    void* m_ThreadHandle; // +0x30
     uint8_t pad38[0x10];
-    unsigned char m48; // +0x48
+    unsigned char bThreadIsActive; // +0x48
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -235,19 +235,19 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
 extern "C" __declspec(dllimport) void* __stdcall DeleteCriticalSection(void*);
 extern "C" __declspec(dllimport) void* __stdcall EnterCriticalSection(void*);
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, BSThread*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 extern "C" __declspec(dllimport) void* __stdcall LeaveCriticalSection(void*);
 
-Object* BSThread_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BSThread* BSThread_scalar_deleting_dtor(BSThread* apArg1, int apArg2)
 {
     apArg1->m0 = BSThread_vftable;
-    if (apArg1->m30 != 0)
+    if (apArg1->m_ThreadHandle != 0)
     {
-        apArg1->m48 = 0;
+        apArg1->bThreadIsActive = 0;
         EnterCriticalSection(&apArg1->m8);
-        CloseHandle(apArg1->m30);
-        apArg1->m30 = 0;
+        CloseHandle(apArg1->m_ThreadHandle);
+        apArg1->m_ThreadHandle = 0;
         LeaveCriticalSection(&apArg1->m8);
     }
     DeleteCriticalSection(&apArg1->m8);

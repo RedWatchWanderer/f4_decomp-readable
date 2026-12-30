@@ -826,39 +826,39 @@ public:
 extern Allocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
-struct SubObject {
-    uint64_t unk00;
+struct hkSignal {
+    uint64_t m_slots;
 };
 
-extern "C" void hkSignal_destroy(SubObject* subObject);
+extern "C" void hkSignal_destroy(hkSignal* subObject);
 
-struct ComplexBuffer {
+struct hknpMotionPropertiesLibrary {
     const void* const* vtable;
     uint64_t unk08;
-    SubObject sub10;
-    SubObject sub18;
-    SubObject sub20;
-    void* data;
-    uint32_t unk30;
-    int32_t count;
+    hkSignal m_entryAddedSignal;
+    hkSignal m_entryModifiedSignal;
+    hkSignal m_entryRemovedSignal;
+    void* m_entries_m_elements_m_data;
+    uint32_t m_entries_m_elements_m_size;
+    int32_t m_entries_m_elements_m_capacityAndFlags;
 };
 
-void hknpMotionPropertiesLibrary_dtor(ComplexBuffer* buffer)
+void hknpMotionPropertiesLibrary_dtor(hknpMotionPropertiesLibrary* buffer)
 {
-    uint32_t* unk30Slot = &buffer->unk30;
+    uint32_t* unk30Slot = &buffer->m_entries_m_elements_m_size;
     *unk30Slot = 0;
-    int32_t count = buffer->count;
+    int32_t count = buffer->m_entries_m_elements_m_capacityAndFlags;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 64;
         Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_entries_m_elements_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
-    hkSignal_destroy(&buffer->sub20);
-    hkSignal_destroy(&buffer->sub18);
-    hkSignal_destroy(&buffer->sub10);
+    buffer->m_entries_m_elements_m_data = 0;
+    buffer->m_entries_m_elements_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    hkSignal_destroy(&buffer->m_entryRemovedSignal);
+    hkSignal_destroy(&buffer->m_entryModifiedSignal);
+    hkSignal_destroy(&buffer->m_entryAddedSignal);
     buffer->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hknpMotionPropertiesLibrary_dtor
@@ -924,7 +924,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hkArrayBase_clearAndDeallocate_hknpMotionProperties {
 struct Element { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -937,10 +937,10 @@ struct Array
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_clearAndDeallocate_hknpMotionProperties(Allocator& allocator);
+    void hkArrayBase_clearAndDeallocate_hknpMotionProperties(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_clearAndDeallocate_hknpMotionProperties(Allocator& allocator)
+void Array::hkArrayBase_clearAndDeallocate_hknpMotionProperties(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
@@ -1161,20 +1161,20 @@ void* hknpWorld_getSolverInfo(Object* apThis)
 
 // @f4 0x1416e84d0
 namespace ns_hkArrayBase_hknpMotionProperties_indexOf {
-struct Block
+struct hknpMotionProperties
 {
     uint32_t words[16];
 };
 
 struct BlockArray
 {
-    Block* data;
+    hknpMotionProperties* data;
     int count;
 
-    int hkArrayBase_hknpMotionProperties_indexOf(const Block* key, int start, int end) const;
+    int hkArrayBase_hknpMotionProperties_indexOf(const hknpMotionProperties* key, int start, int end) const;
 };
 
-int BlockArray::hkArrayBase_hknpMotionProperties_indexOf(const Block* key, int start, int end) const
+int BlockArray::hkArrayBase_hknpMotionProperties_indexOf(const hknpMotionProperties* key, int start, int end) const
 {
     if (end < 0)
         end = count;
@@ -1228,28 +1228,28 @@ void* EnsureCapacity(GrowArray* array, uint32_t* result, int32_t count)
 
 // @f4 0x1416e8700
 namespace ns_hknpMotionProperties_FreeListArrayOperations_setEmpty {
-struct Obj {
-    uint32_t value;             // 0x00
+struct hknpMotionProperties {
+    uint32_t m_isExclusive;             // 0x00
     char pad04[0x34];
-    uint8_t tag;                // 0x38
+    uint8_t m_numDeactivationFrequencyPasses;                // 0x38
 
     void hknpMotionProperties_FreeListArrayOperations_setEmpty(uint32_t newValue);
 };
 
 extern float real_411cf5c3;
 extern float real_3f800000;
-void hknpMotionProperties_setPreset(Obj* obj, int mode, float a, float b) throw();
+void hknpMotionProperties_setPreset(hknpMotionProperties* obj, int mode, float a, float b) throw();
 
-void Obj::hknpMotionProperties_FreeListArrayOperations_setEmpty(uint32_t newValue)
+void hknpMotionProperties::hknpMotionProperties_FreeListArrayOperations_setEmpty(uint32_t newValue)
 {
 //@@BODY
     if (this) {
         float b = real_3f800000;
         float a = real_411cf5c3;
-        value = 0;
+        m_isExclusive = 0;
         hknpMotionProperties_setPreset(this, 1, a, b);
     }
-    tag = 0xff;
-    value = newValue;
+    m_numDeactivationFrequencyPasses = 0xff;
+    m_isExclusive = newValue;
 }
 }   // namespace ns_hknpMotionProperties_FreeListArrayOperations_setEmpty

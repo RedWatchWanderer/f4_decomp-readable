@@ -41,15 +41,15 @@ struct NiTransform {
     _mm_store_ps(&translate.x, _mm_load_ps(&other.translate.x));
   }
 };
-struct Placement {
+struct SceneEventData {
   NiTransform transform;
   unsigned group;
-  BSFixedString name;
-  Placement() : transform(NiTransform_IDENTITY), group(0) {}
+  BSFixedString BehaviorGraphName;
+  SceneEventData() : transform(NiTransform_IDENTITY), group(0) {}
 };
 struct NamedPlacement {
   BSFixedString key;
-  Placement value;
+  SceneEventData value;
 };
 struct PlacementPage {
   NamedPlacement entries[32];
@@ -119,11 +119,11 @@ struct PlacementTable {
 };
 extern PlacementTable SyncAnimData_at_8;
 static inline PlacementTable *GetPlacementTable() { return &SyncAnimData_at_8; }
-bool GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(const BSFixedString &key, const Placement &reference,
+bool GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(const BSFixedString &key, const SceneEventData &reference,
                    BSFixedString &result) {
-  Placement fallback;
+  SceneEventData fallback;
   PlacementList *placements;
-  Placement *best = 0;
+  SceneEventData *best = 0;
   PlacementTable *table = GetPlacementTable();
   if (table && table->findList(key, placements)) {
     PlacementList &list = *placements;

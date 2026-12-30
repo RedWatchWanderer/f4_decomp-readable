@@ -233,18 +233,18 @@ void hkbManualSelectorTransitionEffect::activate(const hkbContext& context)
 
 // @f4 0x141eee880
 namespace ns_hkbManualSelectorTransitionEffect_deactivate {
-struct Object;
+struct hkbManualSelectorTransitionEffect;
 
-struct Object
+struct hkbManualSelectorTransitionEffect
 {
     uint8_t pad0[0xd0];
-    void* md0; // +0xd0
+    void* m_currentTransitionEffect; // +0xd0
 };
 
 
-void hkbManualSelectorTransitionEffect_deactivate(Object* apArg1)
+void hkbManualSelectorTransitionEffect_deactivate(hkbManualSelectorTransitionEffect* apArg1)
 {
-    apArg1->md0 = 0;
+    apArg1->m_currentTransitionEffect = 0;
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_deactivate
 
@@ -479,11 +479,11 @@ struct TlsBlock {
     Allocator* allocator;
 };
 
-struct Owner {
+struct hkbManualSelectorTransitionEffect {
     char unk00[0x78];
-    void* cached;
+    void* m_syncInfo;
     char unk80[0x50];
-    void* source;
+    void* m_currentTransitionEffect;
 };
 
 struct Cached {
@@ -491,19 +491,19 @@ struct Cached {
     uint8_t flag;
 };
 
-void hkbManualSelectorTransitionEffect_updateSync(Owner* owner)
+void hkbManualSelectorTransitionEffect_updateSync(hkbManualSelectorTransitionEffect* owner)
 {
-    void* source = *(void**)((char*)owner->source + 0x78);
+    void* source = *(void**)((char*)owner->m_currentTransitionEffect + 0x78);
 
-    if (owner->cached == 0) {
+    if (owner->m_syncInfo == 0) {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* mem = tls->allocator->unk08(0xa8);
         if (mem)
             mem = hkbGeneratorSyncInfo_ctor(mem);
-        owner->cached = mem;
+        owner->m_syncInfo = mem;
     }
 
-    Cached* cached = (Cached*)owner->cached;
+    Cached* cached = (Cached*)owner->m_syncInfo;
     hkString_memCpy(cached, source, 0xa8);
     cached->flag = 0;
 }
@@ -588,18 +588,18 @@ bool hkbManualSelectorTransitionEffect::isDone()
 
 // @f4 0x141eeec20
 namespace ns_hkbManualSelectorTransitionEffect_setParentStateMachine {
-struct Object;
+struct hkbManualSelectorTransitionEffect;
 
-struct Object
+struct hkbManualSelectorTransitionEffect
 {
     uint8_t pad0[0xd8];
-    void* md8; // +0xd8
+    void* m_parentStateMachine; // +0xd8
 };
 
 
-void hkbManualSelectorTransitionEffect_setParentStateMachine(Object* apArg1, void* apArg2, void* apArg3)
+void hkbManualSelectorTransitionEffect_setParentStateMachine(hkbManualSelectorTransitionEffect* apArg1, void* apArg2, void* apArg3)
 {
-    apArg1->md8 = apArg3;
+    apArg1->m_parentStateMachine = apArg3;
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_setParentStateMachine
 
@@ -610,13 +610,13 @@ struct Vtable {
     float (*unkf8)(void* self);
 };
 
-struct Object {
+struct hkbManualSelectorTransitionEffect {
     uint8_t pad0[0xd0];
-    void* inner;
+    void* m_currentTransitionEffect;
 };
 
-float hkbManualSelectorTransitionEffect_getFromGeneratorBlendOutTime(Object* self) {
-    void* inner = self->inner;
+float hkbManualSelectorTransitionEffect_getFromGeneratorBlendOutTime(hkbManualSelectorTransitionEffect* self) {
+    void* inner = self->m_currentTransitionEffect;
     if (inner != 0) {
         Vtable* vt = *(Vtable**)inner;
         return vt->unkf8(inner);
@@ -632,13 +632,13 @@ struct Vtable {
     float (*unk100)(void* self);
 };
 
-struct Object {
+struct hkbManualSelectorTransitionEffect {
     uint8_t pad0[0xd0];
-    void* unkD0;
+    void* m_currentTransitionEffect;
 };
 
-float hkbManualSelectorTransitionEffect_getToGeneratorBlendInTime(Object* self) {
-    void* inner = self->unkD0;
+float hkbManualSelectorTransitionEffect_getToGeneratorBlendInTime(hkbManualSelectorTransitionEffect* self) {
+    void* inner = self->m_currentTransitionEffect;
     if (inner != 0) {
         Vtable* vt = *(Vtable**)inner;
         return vt->unk100(inner);
@@ -649,33 +649,33 @@ float hkbManualSelectorTransitionEffect_getToGeneratorBlendInTime(Object* self) 
 
 // @f4 0x141eeec70
 namespace ns_hkbManualSelectorTransitionEffect_computePatchedBindings {
-struct Object;
+struct hkbManualSelectorTransitionEffect;
 
-struct Object
+struct hkbManualSelectorTransitionEffect
 {
     uint8_t pad0[0xe0];
-    void* me0; // +0xe0
+    void* m_referenceBehavior; // +0xe0
 };
 
 void hkbTransitionEffect_computePatchedBindings(void*, void*, void*);
 
-void hkbManualSelectorTransitionEffect_computePatchedBindings(Object* apArg1, void* apArg2, void* apArg3)
+void hkbManualSelectorTransitionEffect_computePatchedBindings(hkbManualSelectorTransitionEffect* apArg1, void* apArg2, void* apArg3)
 {
     hkbTransitionEffect_computePatchedBindings(apArg1, apArg2, apArg3);
-    apArg1->me0 = apArg3;
+    apArg1->m_referenceBehavior = apArg3;
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_computePatchedBindings
 
 // @f4 0x141eeee30
 namespace ns_hkMemoryAllocator_bufAlloc_hkbTransitionEffect {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkbTransitionEffect(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkbTransitionEffect(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);
@@ -890,7 +890,7 @@ namespace ns_hkArrayBase_hkbTransitionEffect_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -899,7 +899,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbTransitionEffect_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbTransitionEffect_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

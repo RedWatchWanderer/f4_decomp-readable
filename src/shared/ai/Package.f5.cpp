@@ -35,15 +35,15 @@ struct ReferenceCount {
     long count;
     void release() { unsigned n = _InterlockedDecrement(&count); if (!(n & 0x3ff)) DeleteThis(); }
 };
-struct Form;
+struct TESBoundObject;
 struct FormVTable {
     void *baseMethods[30];
-    bool (*IsHeadingMarker)(const Form *);
+    bool (*IsHeadingMarker)(const TESBoundObject *);
 };
-struct Form {
+struct TESBoundObject {
     FormVTable *vtable;
     char formData[18];
-    unsigned char formType;
+    unsigned char cFormType;
 };
 struct CellData { char header[0x40]; unsigned char flags; };
 struct ActorState;
@@ -63,7 +63,7 @@ public:
     TESObjectCELL *pParentCell;
     char transform[16];
     NiPoint3 location;
-    Form *pBaseObject;
+    TESBoundObject *pBaseObject;
 };
 class Actor : public TESObjectREFR {
 public:
@@ -116,7 +116,7 @@ inline typename BSPointerHandle<T,U>::Pointer BSPointerHandle<T,U>::get() const 
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((void *)this,&result);
     return result;
 }
-extern Form *pXMarker;
+extern TESBoundObject *pXMarker;
 extern float fAIDistanceRadiusMinLocation_uValue_str;
 // src: PC_PDB_2019 0x14071bb70
 bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackageowner,
@@ -162,7 +162,7 @@ bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackage
                 } else radius=static_cast<int>(TESObjectREFR_GetModelBoundSize(ref))+20;
             } else {
                 radius=static_cast<int>(TESObjectREFR_GetModelBoundSize(ref));
-                int type = ref->pBaseObject->formType;
+                int type = ref->pBaseObject->cFormType;
                 switch (type) {
                 case 27: case 31: case 36: case 37: break;
                 default: radius+=20;

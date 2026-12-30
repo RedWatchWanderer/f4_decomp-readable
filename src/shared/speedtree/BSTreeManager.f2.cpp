@@ -19,17 +19,17 @@
 // @f4 0x140695b50
 namespace ns_BSTreeManager_Update {
 // The updater: two enable flags, a pending task, the scale and the time the last update took.
-struct U5B50Updater {
+struct BSTreeManager {
     bool unk00;               // 00
-    bool enabled;             // 01
-    bool active;              // 02
+    bool bTreesEnabled;             // 01
+    bool bTreeAnimationsEnabled;              // 02
     char unk03[0x35];         // 03
-    void* pending;            // 38
+    void* kSortedVisibleTreeA_pBuffer;            // 38
     char unk40[0x08];         // 40
-    uint32_t pendingCount;    // 48
+    uint32_t kSortedVisibleTreeA_iSize;    // 48
     char unk4C[0x2C];         // 4C
-    float scale;              // 78
-    float lastUpdateTime;     // 7C
+    float fWindStrength;              // 78
+    float fLastUpdateTime;     // 7C
 };
 
 extern float appTimer_fDelta;      // the frame time in seconds
@@ -44,19 +44,19 @@ extern float BSLeafAnimNode_fWindNoise;      // the computed update weight
 
 int64_t BSPrecisionTimer_GetTimer();                                    // the timer
 float GetWindNoise(float value, uint32_t unk);             // the update weight
-void BSTreeManager_UpdateTreeVisibility(U5B50Updater* updater, void* source);    // takes the source in
-void BSTreeManager_UpdateTreeAnimations(U5B50Updater* updater, float frameTime); // runs the update
+void BSTreeManager_UpdateTreeVisibility(BSTreeManager* updater, void* source);    // takes the source in
+void BSTreeManager_UpdateTreeAnimations(BSTreeManager* updater, float frameTime); // runs the update
 
 // src: reasoned name (a time-budgeted update; the real name is not known yet).
 // Unless skipped or disabled: gives the update what is left of a 35 ms frame (clamped to the maximum, none when
 // updates get no time), runs it and records how long it took.
-void BSTreeManager_Update(U5B50Updater* updater, void* source, bool skip)
+void BSTreeManager_Update(BSTreeManager* updater, void* source, bool skip)
 {
-    if (skip || !updater->enabled || !updater->active) {
+    if (skip || !updater->bTreesEnabled || !updater->bTreeAnimationsEnabled) {
         return;
     }
     const float frameTime = appTimer_fDelta;
-    float budget = 35.0f - (frameTime * 1000.0f - updater->lastUpdateTime);
+    float budget = 35.0f - (frameTime * 1000.0f - updater->fLastUpdateTime);
     if (!(budget > 0.0f)) {
         budget = 0.0f;
     }
@@ -68,15 +68,15 @@ void BSTreeManager_Update(U5B50Updater* updater, void* source, bool skip)
     }
     BSTreeNodeUtils_kTreeAnimationTimer = BSPrecisionTimer_GetTimer();
     BSTreeNodeUtils_kTreeAnimationTimer_iTargetTime = static_cast<int64_t>(BSPrecisionTimer_fFrequencyMS * budget);
-    BSLeafAnimNode_fWindNoise = GetWindNoise(BSShaderManager_St_fTimerValues_5 * updater->scale, 3);
+    BSLeafAnimNode_fWindNoise = GetWindNoise(BSShaderManager_St_fTimerValues_5 * updater->fWindStrength, 3);
     if (source) {
         BSTreeManager_UpdateTreeVisibility(updater, source);
     }
     BSTreeManager_UpdateTreeAnimations(updater, frameTime);
-    if (updater->pending) {
-        updater->pendingCount = 0;
+    if (updater->kSortedVisibleTreeA_pBuffer) {
+        updater->kSortedVisibleTreeA_iSize = 0;
     }
-    updater->lastUpdateTime = static_cast<float>(BSPrecisionTimer_GetTimer() - BSTreeNodeUtils_kTreeAnimationTimer) * BSPrecisionTimer_fFrequencyMSRecip;
+    updater->fLastUpdateTime = static_cast<float>(BSPrecisionTimer_GetTimer() - BSTreeNodeUtils_kTreeAnimationTimer) * BSPrecisionTimer_fFrequencyMSRecip;
 }
 }   // namespace ns_BSTreeManager_Update
 

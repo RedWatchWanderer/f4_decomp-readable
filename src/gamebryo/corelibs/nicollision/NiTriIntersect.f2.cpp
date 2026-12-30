@@ -1787,181 +1787,181 @@ void FindSweptEdgeContact(TriangleContactQuery* q, const ContactVector& firstSta
 
 // @f4 0x141bf9a20
 namespace ns_NiTriIntersect_PEdgeQFaceIntersect {
-struct ContactVector {
+struct NiPoint3 {
     float x, y, z;
 
-    ContactVector() {}
-    ContactVector(float xx, float yy, float zz) : x(xx), y(yy), z(zz) {}
-    ContactVector &operator=(const ContactVector &b) {
+    NiPoint3() {}
+    NiPoint3(float xx, float yy, float zz) : x(xx), y(yy), z(zz) {}
+    NiPoint3 &operator=(const NiPoint3 &b) {
         x = b.x;
         y = b.y;
         z = b.z;
         return *this;
     }
-    ContactVector operator+(const ContactVector &b) const {
-        ContactVector v;
+    NiPoint3 operator+(const NiPoint3 &b) const {
+        NiPoint3 v;
         v.x = x + b.x;
         v.y = y + b.y;
         v.z = z + b.z;
         return v;
     }
-    ContactVector operator-(const ContactVector &b) const {
-        ContactVector v;
+    NiPoint3 operator-(const NiPoint3 &b) const {
+        NiPoint3 v;
         v.x = x - b.x;
         v.y = y - b.y;
         v.z = z - b.z;
         return v;
     }
-    ContactVector operator*(float s) const {
-        ContactVector v;
+    NiPoint3 operator*(float s) const {
+        NiPoint3 v;
         v.x = x * s;
         v.y = y * s;
         v.z = z * s;
         return v;
     }
-    ContactVector cross(const ContactVector &b) const {
-        return ContactVector(y * b.z - z * b.y, z * b.x - x * b.z, x * b.y - y * b.x);
+    NiPoint3 cross(const NiPoint3 &b) const {
+        return NiPoint3(y * b.z - z * b.y, z * b.x - x * b.z, x * b.y - y * b.x);
     }
-    float dot(const ContactVector &b) const { return x * b.x + y * b.y + z * b.z; }
+    float dot(const NiPoint3 &b) const { return x * b.x + y * b.y + z * b.z; }
 };
 
-struct SweptTriangleContact {
-    const ContactVector *firstVertices[3];
-    const ContactVector *firstVelocity;
-    const ContactVector *secondVertices[3];
-    const ContactVector *secondVelocity;
-    ContactVector displacement, relativeVelocity;
+struct NiTriIntersect {
+    const NiPoint3 *firstVertices[3];
+    const NiPoint3 *m_rkV0;
+    const NiPoint3 *secondVertices[3];
+    const NiPoint3 *m_rkV1;
+    NiPoint3 displacement, relativeVelocity;
     unsigned char axes[0xa0];
-    ContactVector separatingAxis;
+    NiPoint3 m_kM;
     unsigned char projections[0x28];
     float edgeProjection[2];
     unsigned char remainingProjections[0x48];
-    ContactVector firstEdge, secondEdge, normal;
+    NiPoint3 firstEdge, secondEdge, normal;
     unsigned char sideAxes[0x24];
-    float normalSquared;
+    float m_fNdN;
     unsigned char intervalState[0x88];
-    float time;
-    ContactVector point;
+    float m_fIntrTime;
+    NiPoint3 m_kIntrPt;
 };
 
 extern float NiTriIntersect_ms_fEpsilon;
 
-void NiTriIntersect_PEdgeQFaceIntersect(SweptTriangleContact *q, const ContactVector &a, const ContactVector &b) {
-    ContactVector origin = *q->secondVertices[0] + q->relativeVelocity * q->time;
-    ContactVector d = a - origin;
+void NiTriIntersect_PEdgeQFaceIntersect(NiTriIntersect *q, const NiPoint3 &a, const NiPoint3 &b) {
+    NiPoint3 origin = *q->secondVertices[0] + q->relativeVelocity * q->m_fIntrTime;
+    NiPoint3 d = a - origin;
     float u = -q->normal.dot(q->secondEdge.cross(d));
     if (u >= 0.0f) {
         float v = q->normal.dot(q->firstEdge.cross(d));
-        if (v >= 0.0f && u + v <= q->normalSquared) {
-            q->point = a + *q->firstVelocity * q->time;
+        if (v >= 0.0f && u + v <= q->m_fNdN) {
+            q->m_kIntrPt = a + *q->m_rkV0 * q->m_fIntrTime;
             return;
         }
     }
-    ContactVector e = b - origin;
+    NiPoint3 e = b - origin;
     u = -q->normal.dot(q->secondEdge.cross(e));
     if (u >= 0.0f) {
         float v = q->normal.dot(q->firstEdge.cross(e));
-        if (v >= 0.0f && u + v <= q->normalSquared) {
-            q->point = b + *q->firstVelocity * q->time;
+        if (v >= 0.0f && u + v <= q->m_fNdN) {
+            q->m_kIntrPt = b + *q->m_rkV0 * q->m_fIntrTime;
             return;
         }
     }
     if (q->edgeProjection[0] > NiTriIntersect_ms_fEpsilon) {
-        float p = d.dot(q->separatingAxis);
+        float p = d.dot(q->m_kM);
         if (p >= 0.0f && p <= q->edgeProjection[0]) {
-            q->point = *q->secondVertices[0] + *q->secondVelocity * q->time +
+            q->m_kIntrPt = *q->secondVertices[0] + *q->m_rkV1 * q->m_fIntrTime +
                        q->firstEdge * (p / q->edgeProjection[0]);
             return;
         }
     } else if (q->edgeProjection[0] < -NiTriIntersect_ms_fEpsilon) {
-        float p = d.dot(q->separatingAxis);
+        float p = d.dot(q->m_kM);
         if (q->edgeProjection[0] <= p && p <= 0.0f) {
-            q->point = *q->secondVertices[0] + *q->secondVelocity * q->time +
+            q->m_kIntrPt = *q->secondVertices[0] + *q->m_rkV1 * q->m_fIntrTime +
                        q->firstEdge * (p / q->edgeProjection[0]);
             return;
         }
     }
     if (q->edgeProjection[1] > NiTriIntersect_ms_fEpsilon) {
-        float p = d.dot(q->separatingAxis);
+        float p = d.dot(q->m_kM);
         if (p >= 0.0f && p <= q->edgeProjection[1]) {
-            q->point = *q->secondVertices[0] + *q->secondVelocity * q->time +
+            q->m_kIntrPt = *q->secondVertices[0] + *q->m_rkV1 * q->m_fIntrTime +
                        q->secondEdge * (p / q->edgeProjection[1]);
             return;
         }
     } else if (q->edgeProjection[1] < -NiTriIntersect_ms_fEpsilon) {
-        float p = d.dot(q->separatingAxis);
+        float p = d.dot(q->m_kM);
         if (q->edgeProjection[1] <= p && p <= 0.0f) {
-            q->point = *q->secondVertices[0] + *q->secondVelocity * q->time +
+            q->m_kIntrPt = *q->secondVertices[0] + *q->m_rkV1 * q->m_fIntrTime +
                        q->secondEdge * (p / q->edgeProjection[1]);
             return;
         }
     }
-    q->point = *q->secondVertices[0] + *q->secondVelocity * q->time;
+    q->m_kIntrPt = *q->secondVertices[0] + *q->m_rkV1 * q->m_fIntrTime;
 }
 }   // namespace ns_NiTriIntersect_PEdgeQFaceIntersect
 
 // @f4 0x141bfa050
 namespace ns_NiTriIntersect_PFaceQEdgeIntersect {
-struct ContactVector {
+struct NiPoint3 {
     float x, y, z;
 
-    ContactVector() {}
-    ContactVector(float xx, float yy, float zz) : x(xx), y(yy), z(zz) {}
-    ContactVector &operator=(const ContactVector &b) {
+    NiPoint3() {}
+    NiPoint3(float xx, float yy, float zz) : x(xx), y(yy), z(zz) {}
+    NiPoint3 &operator=(const NiPoint3 &b) {
         x = b.x;
         y = b.y;
         z = b.z;
         return *this;
     }
-    ContactVector operator+(const ContactVector &b) const {
-        ContactVector v;
+    NiPoint3 operator+(const NiPoint3 &b) const {
+        NiPoint3 v;
         v.x = x + b.x;
         v.y = y + b.y;
         v.z = z + b.z;
         return v;
     }
-    ContactVector operator-(const ContactVector &b) const {
-        ContactVector v;
+    NiPoint3 operator-(const NiPoint3 &b) const {
+        NiPoint3 v;
         v.x = x - b.x;
         v.y = y - b.y;
         v.z = z - b.z;
         return v;
     }
-    ContactVector operator*(float s) const {
-        ContactVector v;
+    NiPoint3 operator*(float s) const {
+        NiPoint3 v;
         v.x = x * s;
         v.y = y * s;
         v.z = z * s;
         return v;
     }
-    ContactVector cross(const ContactVector &b) const {
-        return ContactVector(y * b.z - z * b.y, z * b.x - x * b.z, x * b.y - y * b.x);
+    NiPoint3 cross(const NiPoint3 &b) const {
+        return NiPoint3(y * b.z - z * b.y, z * b.x - x * b.z, x * b.y - y * b.x);
     }
-    float dot(const ContactVector &b) const { return x * b.x + y * b.y + z * b.z; }
+    float dot(const NiPoint3 &b) const { return x * b.x + y * b.y + z * b.z; }
 };
 
-struct TriangleContactQuery {
-    const ContactVector *firstVertices[3], *firstVelocity, *secondVertices[3], *secondVelocity;
-    ContactVector displacement, relativeVelocity, motionAxis;
+struct NiTriIntersect {
+    const NiPoint3 *firstVertices[3], *firstVelocity, *secondVertices[3], *secondVelocity;
+    NiPoint3 displacement, relativeVelocity, motionAxis;
     float motionProjection;
-    ContactVector edgeAxes[4];
+    NiPoint3 edgeAxes[4];
     float axisProjections[6][3];
-    ContactVector firstEdge, secondEdge, normal, sideAxes[3];
+    NiPoint3 firstEdge, secondEdge, normal, sideAxes[3];
     float normalSquared, faceProjections[20];
-    ContactVector otherEdges[2], separatingAxis, otherSideAxes[3];
+    NiPoint3 otherEdges[2], separatingAxis, otherSideAxes[3];
     float otherNormalSquared, edgeProjection[2], otherFaceProjections[18];
     int contactSide;
     float intervals[6];
     int vertexIndices[6];
     float duration, time;
-    ContactVector point;
+    NiPoint3 point;
 };
 
 extern float NiTriIntersect_ms_fEpsilon;
 
-void NiTriIntersect_PFaceQEdgeIntersect(TriangleContactQuery *q, const ContactVector &start, const ContactVector &end) {
-    ContactVector relativeOffset = q->relativeVelocity * q->time - *q->firstVertices[0];
-    ContactVector startOffset = start + relativeOffset;
+void NiTriIntersect_PFaceQEdgeIntersect(NiTriIntersect *q, const NiPoint3 &start, const NiPoint3 &end) {
+    NiPoint3 relativeOffset = q->relativeVelocity * q->time - *q->firstVertices[0];
+    NiPoint3 startOffset = start + relativeOffset;
     float u = -q->normal.dot(q->secondEdge.cross(startOffset));
     if (u >= 0.0f) {
         float v = q->normal.dot(q->firstEdge.cross(startOffset));
@@ -1970,7 +1970,7 @@ void NiTriIntersect_PFaceQEdgeIntersect(TriangleContactQuery *q, const ContactVe
             return;
         }
     }
-    ContactVector endOffset = end + relativeOffset;
+    NiPoint3 endOffset = end + relativeOffset;
     u = -q->normal.dot(q->secondEdge.cross(endOffset));
     if (u >= 0.0f) {
         float v = q->normal.dot(q->firstEdge.cross(endOffset));
@@ -2498,95 +2498,95 @@ void NiTriIntersect::PFaceQFaceIntersect()
 
 // @f4 0x141bfb0c0
 namespace ns_NiTriIntersect_LocateIntersection {
-struct ContactPoint {
+struct NiPoint3 {
     float x, y, z;
 
-    ContactPoint() {}
-    ContactPoint(float x, float y, float z) : x(x), y(y), z(z) {}
-    ContactPoint operator+(const ContactPoint &v) const {
-        ContactPoint p(x + v.x, y + v.y, z + v.z);
+    NiPoint3() {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3 operator+(const NiPoint3 &v) const {
+        NiPoint3 p(x + v.x, y + v.y, z + v.z);
         return p;
     }
-    ContactPoint operator*(float scale) const {
-        ContactPoint p(x * scale, y * scale, z * scale);
+    NiPoint3 operator*(float scale) const {
+        NiPoint3 p(x * scale, y * scale, z * scale);
         return p;
     }
-    ContactPoint operator/(float scale) const { return *this * (1.0f / scale); }
+    NiPoint3 operator/(float scale) const { return *this * (1.0f / scale); }
     float squaredLength() const { return x * x + y * y + z * z; }
 };
 
 struct MovingTriangle {
-    const ContactPoint *vertex[3];
-    const ContactPoint *velocity;
-    ContactPoint center() const {
+    const NiPoint3 *vertex[3];
+    const NiPoint3 *velocity;
+    NiPoint3 center() const {
         return (*vertex[0] + *vertex[1] + *vertex[2]) / 3.0f;
     }
-    ContactPoint atTime(int index, float time) const {
+    NiPoint3 atTime(int index, float time) const {
         return *vertex[index] + *velocity * time;
     }
 };
 struct TriangleAxes {
-    ContactPoint normal;
-    ContactPoint edges[3];
+    NiPoint3 normal;
+    NiPoint3 edges[3];
     float normalSquared;
 };
-struct TriangleContact {
+struct NiTriIntersect {
     MovingTriangle first, second;
     char separatingAxes[0xf8 - 0x40];
-    TriangleAxes firstAxes;
+    TriangleAxes m_kN;
     char firstProjections[0x194 - 0x12c];
-    TriangleAxes secondAxes;
+    TriangleAxes m_kM;
     char secondProjections[0x218 - 0x1c8];
-    int side;
+    int m_uiAxis;
     float firstProjection[3], secondProjection[3];
     int firstVertex[3], secondVertex[3];
-    int separatingFeature;
-    float time;
-    ContactPoint point;
+    int m_fTime;
+    float m_fIntrTime;
+    NiPoint3 m_kIntrPt;
 };
-extern void NiTriIntersect_PEdgeQEdgeIntersect(TriangleContact *, const ContactPoint *, const ContactPoint *, const ContactPoint *, const ContactPoint *);
-extern void NiTriIntersect_PEdgeQFaceIntersect(TriangleContact *, const ContactPoint *, const ContactPoint *);
-extern void NiTriIntersect_PFaceQEdgeIntersect(TriangleContact *, const ContactPoint *, const ContactPoint *);
-extern void NiTriIntersect_PFaceQFaceIntersect(TriangleContact *);
+extern void NiTriIntersect_PEdgeQEdgeIntersect(NiTriIntersect *, const NiPoint3 *, const NiPoint3 *, const NiPoint3 *, const NiPoint3 *);
+extern void NiTriIntersect_PEdgeQFaceIntersect(NiTriIntersect *, const NiPoint3 *, const NiPoint3 *);
+extern void NiTriIntersect_PFaceQEdgeIntersect(NiTriIntersect *, const NiPoint3 *, const NiPoint3 *);
+extern void NiTriIntersect_PFaceQFaceIntersect(NiTriIntersect *);
 
-void NiTriIntersect_LocateIntersection(TriangleContact *c) {
-    if (!c->side) {
-        c->firstAxes.normalSquared = c->firstAxes.normal.squaredLength();
-        c->secondAxes.normalSquared = c->secondAxes.normal.squaredLength();
-        if (c->firstAxes.normalSquared <= c->secondAxes.normalSquared)
-            c->point = c->first.center();
+void NiTriIntersect_LocateIntersection(NiTriIntersect *c) {
+    if (!c->m_uiAxis) {
+        c->m_kN.normalSquared = c->m_kN.normal.squaredLength();
+        c->m_kM.normalSquared = c->m_kM.normal.squaredLength();
+        if (c->m_kN.normalSquared <= c->m_kM.normalSquared)
+            c->m_kIntrPt = c->first.center();
         else
-            c->point = c->second.center();
+            c->m_kIntrPt = c->second.center();
     } else if (c->secondProjection[0] > c->firstProjection[2]) {
         if (c->firstProjection[1] < c->firstProjection[2])
-            c->point = c->first.atTime(c->firstVertex[2], c->time);
+            c->m_kIntrPt = c->first.atTime(c->firstVertex[2], c->m_fIntrTime);
         else if (c->firstProjection[0] < c->firstProjection[1]) {
             if (c->secondProjection[0] < c->secondProjection[1])
-                c->point = c->second.atTime(c->secondVertex[0], c->time);
+                c->m_kIntrPt = c->second.atTime(c->secondVertex[0], c->m_fIntrTime);
             else if (c->secondProjection[1] < c->secondProjection[2])
                 NiTriIntersect_PEdgeQEdgeIntersect(c, c->first.vertex[c->firstVertex[1]], c->first.vertex[c->firstVertex[2]],
                               c->second.vertex[c->secondVertex[0]], c->second.vertex[c->secondVertex[1]]);
             else
                 NiTriIntersect_PEdgeQFaceIntersect(c, c->first.vertex[c->firstVertex[1]], c->first.vertex[c->firstVertex[2]]);
         } else if (c->secondProjection[0] < c->secondProjection[1])
-            c->point = c->second.atTime(c->secondVertex[0], c->time);
+            c->m_kIntrPt = c->second.atTime(c->secondVertex[0], c->m_fIntrTime);
         else if (c->secondProjection[1] < c->secondProjection[2])
             NiTriIntersect_PFaceQEdgeIntersect(c, c->second.vertex[c->secondVertex[0]], c->second.vertex[c->secondVertex[1]]);
         else
             NiTriIntersect_PFaceQFaceIntersect(c);
     } else if (c->secondProjection[2] < c->firstProjection[0]) {
         if (c->firstProjection[0] < c->firstProjection[1])
-            c->point = c->first.atTime(c->firstVertex[0], c->time);
+            c->m_kIntrPt = c->first.atTime(c->firstVertex[0], c->m_fIntrTime);
         else if (c->firstProjection[1] < c->firstProjection[2]) {
             if (c->secondProjection[1] < c->secondProjection[2])
-                c->point = c->second.atTime(c->secondVertex[2], c->time);
+                c->m_kIntrPt = c->second.atTime(c->secondVertex[2], c->m_fIntrTime);
             else if (c->secondProjection[0] < c->secondProjection[1])
                 NiTriIntersect_PEdgeQEdgeIntersect(c, c->first.vertex[c->firstVertex[0]], c->first.vertex[c->firstVertex[1]],
                               c->second.vertex[c->secondVertex[1]], c->second.vertex[c->secondVertex[2]]);
             else
                 NiTriIntersect_PEdgeQFaceIntersect(c, c->first.vertex[c->firstVertex[0]], c->first.vertex[c->firstVertex[1]]);
         } else if (c->secondProjection[1] < c->secondProjection[2])
-            c->point = c->second.atTime(c->secondVertex[2], c->time);
+            c->m_kIntrPt = c->second.atTime(c->secondVertex[2], c->m_fIntrTime);
         else if (c->secondProjection[0] < c->secondProjection[1])
             NiTriIntersect_PFaceQEdgeIntersect(c, c->second.vertex[c->secondVertex[1]], c->second.vertex[c->secondVertex[2]]);
         else

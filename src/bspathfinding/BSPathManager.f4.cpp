@@ -123,7 +123,7 @@ public:
     }
 };
 
-class Target {
+class BSActorPathingMessageQueue {
 public:
     uint64_t m_unk00;
     BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24> > m_messages;
@@ -132,7 +132,7 @@ public:
     bool PopMessage(BSActorPathingMessage& a_out);
 };
 
-bool Target::PopMessage(BSActorPathingMessage& a_out) {
+bool BSActorPathingMessageQueue::PopMessage(BSActorPathingMessage& a_out) {
     LockGuard guard(&m_lock);
     bool has = (m_messages.size != 0);
     if (has) {
@@ -1804,7 +1804,7 @@ public:
 
 extern BSNavmeshRender* BSTSingletonSDMBase_pinstanceS_BSNavmeshRender;
 
-struct Unk40 {
+struct PathManagerServer {
     void* unk00;
     void* unk08;
     void* unk10;
@@ -1816,14 +1816,14 @@ struct Unk40 {
 };
 
 struct Unk200 {
-    Unk40 unk000;
-    Unk40 unk040;
-    Unk40 unk080;
-    Unk40 unk0C0;
-    Unk40 unk100;
-    Unk40 unk140;
-    Unk40 unk180;
-    Unk40 unk1C0;
+    PathManagerServer unk000;
+    PathManagerServer unk040;
+    PathManagerServer unk080;
+    PathManagerServer unk0C0;
+    PathManagerServer unk100;
+    PathManagerServer unk140;
+    PathManagerServer unk180;
+    PathManagerServer unk1C0;
 };
 
 struct Unk1000 {
@@ -1848,13 +1848,13 @@ public:
     void* unk0028;
     void* unk0030;
     void* unk0038;
-    Unk40 unk0040;
-    Unk40 unk0080;
-    Unk40 unk00C0;
-    Unk40 unk0100;
-    Unk40 unk0140;
-    Unk40 unk0180;
-    Unk40 unk01C0;
+    PathManagerServer unk0040;
+    PathManagerServer unk0080;
+    PathManagerServer unk00C0;
+    PathManagerServer unk0100;
+    PathManagerServer unk0140;
+    PathManagerServer unk0180;
+    PathManagerServer unk01C0;
     Unk200 unk0200;
     Unk200 unk0400;
     Unk200 unk0600;
@@ -1869,10 +1869,10 @@ public:
     Unk200 unk2600;
     Unk200 unk2800;
     Unk200 unk2A00;
-    Unk40 unk2C00;
-    Unk40 unk2C40;
-    Unk40 unk2C80;
-    Unk40 unk2CC0;
+    PathManagerServer unk2C00;
+    PathManagerServer unk2C40;
+    PathManagerServer unk2C80;
+    PathManagerServer unk2CC0;
 };
 
 namespace BSJobs {
@@ -1927,7 +1927,7 @@ private:
     void ProcessTaskletMessages();
 
 public:
-    Unk40 Server;
+    PathManagerServer Server;
     void* unk40;
     void* unk48;
     PathingTaskData* Server_pHead;
@@ -1946,7 +1946,7 @@ public:
     bool bCancelPaths;
     BSSpinLock UpdateSpinLock;
     uint32_t uiRequestPauseCount;
-    Unk40 unkC0;
+    PathManagerServer unkC0;
     NodeMessageQueue PathsToDraw;
     NodeMessageQueue PathsToRemove;
     BSReadWriteLock RequestDataMapLock;
@@ -2495,38 +2495,38 @@ namespace ns_PathManagerImpl_CompleteAllBackgroundPaths {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* hEvent);
 
-struct Cls {
+struct PathManagerImpl {
     uint64_t m_o0;
-    uint64_t m_o8;
+    uint64_t Server_CriticalSection_CriticalSection_DebugInfo;
     uint64_t m_o10;
-    uint64_t m_o18;
-    uint64_t m_o20;
-    uint64_t m_o28;
-    uint64_t m_o30;
-    uint64_t m_o38;
+    uint64_t Server_CriticalSection_CriticalSection_OwningThread;
+    uint64_t Server_CriticalSection_CriticalSection_LockSemaphore;
+    uint64_t Server_CriticalSection_CriticalSection_SpinCount;
+    uint64_t Server_m_ThreadHandle;
+    uint64_t Server_m_ParentHandle;
     uint64_t m_o40;
     uint64_t m_o48;
-    uint64_t m_o50;
-    uint64_t m_o58;
-    void* m_o60;
-    void* m_o68;
-    uint32_t m_o70;
-    uint8_t m_o74;
-    uint8_t m_o75;
+    uint64_t Server_pHead;
+    uint64_t Server_ppTail;
+    void* Server_HaveWork;
+    void* Server_WorkComplete;
+    uint32_t Server_QueueProtect;
+    uint8_t Server_bOpen;
+    uint8_t Server_bShutdown;
     uint16_t m_o76;
-    uint64_t m_o78;
-    uint64_t m_o80;
+    uint64_t TaskletsCompleteQueueLock;
+    uint64_t TaskletsCompleteQueue_pBuffer;
     uint64_t m_o88;
     uint64_t m_o90;
-    uint32_t m_o98;
-    uint32_t m_o9c;
-    uint64_t m_oa0;
+    uint32_t eState;
+    uint32_t iPauseRetryCount;
+    uint64_t TaskCountLock;
     uint64_t m_oa8;
     BSSpinLock m_ob0;
 };
 
-void PathManagerServer_WaitForCompletion(Cls*, uint8_t);
-void PathManagerImpl_ProcessTaskletMessages(Cls*);
+void PathManagerServer_WaitForCompletion(PathManagerImpl*, uint8_t);
+void PathManagerImpl_ProcessTaskletMessages(PathManagerImpl*);
 
 struct LockGuard {
     BSSpinLock* target;
@@ -2540,16 +2540,16 @@ struct LockGuard {
     }
 };
 
-void PathManagerImpl_CompleteAllBackgroundPaths(Cls* pThis) {
+void PathManagerImpl_CompleteAllBackgroundPaths(PathManagerImpl* pThis) {
     LockGuard guard(&pThis->m_ob0);
-    if (pThis->m_o98 == 0) {
-        pThis->m_o74 = 0;
-        SetEvent(pThis->m_o60);
+    if (pThis->eState == 0) {
+        pThis->Server_bOpen = 0;
+        SetEvent(pThis->Server_HaveWork);
         PathManagerServer_WaitForCompletion(pThis, 1);
         PathManagerImpl_ProcessTaskletMessages(pThis);
-        if (pThis->m_o74 == 0) {
-            ResetEvent(pThis->m_o68);
-            pThis->m_o74 = 1;
+        if (pThis->Server_bOpen == 0) {
+            ResetEvent(pThis->Server_WorkComplete);
+            pThis->Server_bOpen = 1;
         }
     }
 }

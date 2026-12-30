@@ -107,14 +107,14 @@ void TrapEntry_Run(int64_t self,uint64_t arWorld,uint64_t abShouldDelete)
 namespace ns_TrapTargetEntry_Run {
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, void** out);
 
-struct Cls {
+struct TrapTargetEntry {
     uint8_t unk00[0x1c];
-    uint32_t unk1c;
+    uint32_t hRef;
 };
 
-extern "C" void TrapTargetEntry_Run(Cls* self, void* a2, void* apTrap, bool* out)
+extern "C" void TrapTargetEntry_Run(TrapTargetEntry* self, void* a2, void* apTrap, bool* out)
 {
-    uint32_t handle = self->unk1c;
+    uint32_t handle = self->hRef;
     void* result = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &result);
     void* ptr = result;
@@ -944,13 +944,13 @@ void TESTrapListener::onBodyAddedSignalImpl(hknpBSWorld* apWorld, hknpBodyId aBo
 
 // @f4 0x140641850
 namespace ns_ActiveTriggers_CompareTrapTriggerInfo {
-struct Value
+struct TrapTriggerInfo
 {
     uint32_t component1;
     uint32_t component2;
 };
 
-bool ActiveTriggers_CompareTrapTriggerInfo(const Value& left, const Value& right)
+bool ActiveTriggers_CompareTrapTriggerInfo(const TrapTriggerInfo& left, const TrapTriggerInfo& right)
 {
     return (left.component2 == right.component2)
         && (left.component1 == right.component1);
@@ -2083,7 +2083,7 @@ uint64_t TrapEntry_ctor(uint64_t self, uint64_t ahRef)
 // @f4 0x140643140
 namespace ns_ActiveTriggers_TrapTriggerInfo_ctor_TESTrapListener {
 struct Arg1;
-struct Object;
+struct TrapTriggerInfo;
 
 struct Member8_Arg1
 {
@@ -2103,7 +2103,7 @@ struct Member8_Object
 	char data[0x18];
 };
 
-struct Object
+struct TrapTriggerInfo
 {
 	unsigned int u0;
 	unsigned int u4;
@@ -2113,7 +2113,7 @@ struct Object
 
 void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener(void*, void*);
 
-Object* ActiveTriggers_TrapTriggerInfo_ctor_TESTrapListener(Object* apThis, Arg1* apArg1)
+TrapTriggerInfo* ActiveTriggers_TrapTriggerInfo_ctor_TESTrapListener(TrapTriggerInfo* apThis, Arg1* apArg1)
 {
 	apThis->u0 = apArg1->u0;
 	apThis->u4 = apArg1->u4;
@@ -2147,17 +2147,17 @@ struct SmallArray
     BSTArrayBase base;
 };
 
-struct TimedEntry
+struct TrapTriggerInfo
 {
     uint32_t key;
     uint32_t value;
     SmallArray items;
     uint64_t start;
 
-    TimedEntry* ActiveTriggers_TrapTriggerInfo_ctor_BSPointerHandle(const uint32_t& entryKey, const uint32_t& entryValue);
+    TrapTriggerInfo* ActiveTriggers_TrapTriggerInfo_ctor_BSPointerHandle(const uint32_t& entryKey, const uint32_t& entryValue);
 };
 
-TimedEntry* TimedEntry::ActiveTriggers_TrapTriggerInfo_ctor_BSPointerHandle(const uint32_t& entryKey, const uint32_t& entryValue)
+TrapTriggerInfo* TrapTriggerInfo::ActiveTriggers_TrapTriggerInfo_ctor_BSPointerHandle(const uint32_t& entryKey, const uint32_t& entryValue)
 {
     key = entryKey;
     value = entryValue;
@@ -2390,7 +2390,7 @@ struct Inner
     uint32_t value;
 };
 
-struct Object
+struct TrapTriggerInfo
 {
     uint8_t unknown000[0x8];
     Inner inner;
@@ -2399,7 +2399,7 @@ struct Object
 void BSTSmallArrayHeapAllocatorCore_Deallocate(Inner* inner);
 void BSTArrayBase_dtor(uint32_t* value);
 
-void ActiveTriggers_TrapTriggerInfo_dtor(Object* object)
+void ActiveTriggers_TrapTriggerInfo_dtor(TrapTriggerInfo* object)
 {
     Inner* inner = &object->inner;
     void* target = (inner->flags & 0x80000000) != 0 ? (void*)&inner->pointer : inner->pointer;
@@ -2465,14 +2465,14 @@ struct RefCounted
     void** m_vtable;
     volatile long m_refCount;
 };
-struct TESObjectREFR_impl
+struct TESObjectREFR
 {
     char m_pad[0x20];
     RefCounted m_refCounted;
 };
 struct SmartPtr
 {
-    TESObjectREFR_impl* m_p;
+    TESObjectREFR* m_p;
     SmartPtr() : m_p(0) {}
     ~SmartPtr();
 };
@@ -2693,16 +2693,16 @@ struct SmallPointerArray
 };
 
 // Heap object holding a small pointer array.
-struct PointerListHolder
+struct TrapTriggerInfo
 {
     void* owner;
     SmallPointerArray items;  // 0x08
 
-    PointerListHolder* ActiveTriggers_TrapTriggerInfo_scalar_deleting_dtor(uint32_t flags);
+    TrapTriggerInfo* ActiveTriggers_TrapTriggerInfo_scalar_deleting_dtor(uint32_t flags);
 };
 
 // Deleting destructor: frees the array's heap block, then the holder itself when asked to.
-PointerListHolder* PointerListHolder::ActiveTriggers_TrapTriggerInfo_scalar_deleting_dtor(uint32_t flags)
+TrapTriggerInfo* TrapTriggerInfo::ActiveTriggers_TrapTriggerInfo_scalar_deleting_dtor(uint32_t flags)
 {
     items.~SmallPointerArray();
     if (flags & 1)
@@ -2740,7 +2740,7 @@ struct EntryTail {
     uint32_t unk04;
 };
 
-struct Entry {
+struct TrapTriggerInfo {
     uint32_t id;
     uint32_t value;
     char unk08[0x18];
@@ -2751,21 +2751,21 @@ void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener(void*
 
 class EntryArray {
 public:
-    uint32_t Add(const Entry& src);
+    uint32_t Add(const TrapTriggerInfo& src);
 
-    Entry* items;
+    TrapTriggerInfo* items;
     uint32_t capacity;
     uint32_t unk0C;
     BSTArrayBase array;
 };
 
-uint32_t EntryArray::Add(const Entry& src)
+uint32_t EntryArray::Add(const TrapTriggerInfo& src)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)this);
     uint32_t index = array.AddUninitialized(functor, capacity, 0x28);
     *(void**)&functor = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFF) {
-        Entry* entry = &items[index];
+        TrapTriggerInfo* entry = &items[index];
         if (entry) {
             entry->id = src.id;
             entry->value = src.value;
@@ -3108,7 +3108,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct Flags { uint32_t value; };
+struct hknpBodyId { uint32_t value; };
 
 struct Handle {
     uint32_t value;
@@ -3117,14 +3117,14 @@ struct Handle {
 
 class TrapBase_ZoneEntry_ctor {
 public:
-    TrapBase_ZoneEntry_ctor(Handle handle, Flags flags) throw();
+    TrapBase_ZoneEntry_ctor(Handle handle, hknpBodyId flags) throw();
     virtual ~TrapBase_ZoneEntry_ctor();
     char pad08[0x28 - 0x8];
 };
 
 class TrapEntry : public TrapBase_ZoneEntry_ctor {
 public:
-    TrapEntry(Handle handle, Flags flags) throw() : TrapBase_ZoneEntry_ctor(handle, flags) {}
+    TrapEntry(Handle handle, hknpBodyId flags) throw() : TrapBase_ZoneEntry_ctor(handle, flags) {}
     virtual ~TrapEntry();
     static void* operator new(size_t size)
     {
@@ -3138,10 +3138,10 @@ public:
 class TESTrapListener {
 public:
     virtual void Unknown000();
-    TrapEntry* CreateZoneEntry(const Handle* handle, Flags flags);
+    TrapEntry* CreateZoneEntry(const Handle* handle, hknpBodyId flags);
 };
 
-TrapEntry* TESTrapListener::CreateZoneEntry(const Handle* handle, Flags flags)
+TrapEntry* TESTrapListener::CreateZoneEntry(const Handle* handle, hknpBodyId flags)
 {
     return new TrapEntry(*handle, flags);
 }
@@ -3211,16 +3211,16 @@ extern "C" float BSPrecisionTimer_fFrequencyMSRecip;
 // src: reasoned name — reads the performance counter.
 extern "C" int64_t BSPrecisionTimer_GetTimer() throw();
 
-struct TimedObject
+struct BSPrecisionTimeStamp
 {
-    int64_t m_start;                     // 0x00
+    int64_t iTimeStamp;                     // 0x00
 };
 
-float BSPrecisionTimeStamp_ElapsedTime(TimedObject* self)
+float BSPrecisionTimeStamp_ElapsedTime(BSPrecisionTimeStamp* self)
 {
     float scale = BSPrecisionTimer_fFrequencyMSRecip;
     int64_t now = BSPrecisionTimer_GetTimer();
-    return (float)(now - self->m_start) * scale;
+    return (float)(now - self->iTimeStamp) * scale;
 }
 }   // namespace ns_BSPrecisionTimeStamp_ElapsedTime
 
@@ -3607,33 +3607,33 @@ Position PagedBuffer::BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_end() 
 
 // @f4 0x140644730
 namespace ns_hknpQueryFilterData_setFromBody {
-struct Arg1;
-struct Object;
+struct hknpBody;
+struct hknpQueryFilterData;
 
-struct Arg1
+struct hknpBody
 {
 	char pad00[0x44];
-	unsigned int u44;
+	unsigned int m_collisionFilterInfo;
 	char pad48[0x28];
-	unsigned short u70;
+	unsigned short m_materialId;
 	char pad72[0x16];
-	unsigned __int64 u88;
+	unsigned __int64 m_userData;
 };
 
-struct Object
+struct hknpQueryFilterData
 {
-	unsigned short u0;
+	unsigned short m_materialId;
 	char pad02[0x2];
-	unsigned int u4;
-	unsigned __int64 u8;
+	unsigned int m_collisionFilterInfo;
+	unsigned __int64 m_userData;
 };
 
-void hknpQueryFilterData_setFromBody(Object* apThis, Arg1* apArg1)
+void hknpQueryFilterData_setFromBody(hknpQueryFilterData* apThis, hknpBody* apArg1)
 {
-	apThis->u0 = (unsigned short)apArg1->u70;
-	apThis->u4 = apArg1->u44;
-	unsigned __int64 u882 = apArg1->u88;
-	apThis->u8 = u882;
+	apThis->m_materialId = (unsigned short)apArg1->m_materialId;
+	apThis->m_collisionFilterInfo = apArg1->m_collisionFilterInfo;
+	unsigned __int64 u882 = apArg1->m_userData;
+	apThis->m_userData = u882;
 }
 }   // namespace ns_hknpQueryFilterData_setFromBody
 

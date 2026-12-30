@@ -117,7 +117,7 @@ namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack {
 
 struct hkArrayUtilBase {};
 
-struct Entry
+struct CandidatePoseInfo
 {
     __m128 unk00;
     __m128 unk10;
@@ -125,17 +125,17 @@ struct Entry
 
 struct EntryArray
 {
-    Entry* data;
+    CandidatePoseInfo* data;
     int32_t size;
     uint32_t sizeAndFlags;
 };
 
-void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const Entry* entry)
+void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const CandidatePoseInfo* entry)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(allocator, array, 0x20);
 
-    Entry* slot = array->data + array->size;
+    CandidatePoseInfo* slot = array->data + array->size;
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;
@@ -151,7 +151,7 @@ namespace ns_hkArray_pushBack_hkaPoseMatchingUtility {
 // addr: 0x1418a60a0
 // src: reasoned from Havok hkArray pushBack of a 32-byte element
 
-struct Entry
+struct CandidatePoseInfo
 {
     __m128 unk00;
     __m128 unk10;
@@ -159,7 +159,7 @@ struct Entry
 
 struct EntryArray
 {
-    Entry* data;
+    CandidatePoseInfo* data;
     int32_t size;
     uint32_t capacity;
 };
@@ -167,12 +167,12 @@ struct EntryArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_hkaPoseMatchingUtility(EntryArray* array, const Entry* entry)
+void hkArray_pushBack_hkaPoseMatchingUtility(EntryArray* array, const CandidatePoseInfo* entry)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
 
-    Entry* slot = array->data + array->size;
+    CandidatePoseInfo* slot = array->data + array->size;
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;

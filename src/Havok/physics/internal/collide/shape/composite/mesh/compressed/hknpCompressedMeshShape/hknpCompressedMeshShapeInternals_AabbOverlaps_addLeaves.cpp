@@ -254,7 +254,7 @@ class hknpShape : public hkReferencedObject
 };
 
 // A bit per element: words, then the number of bits.
-class hkBitFieldStandIn
+class hkBitField
 {
 	public:
 
@@ -270,7 +270,7 @@ class hknpCompressedMeshShape : public hknpShape
 	public:
 
 		hkUint8 m_compositeData[0x40];
-		hkBitFieldStandIn m_quadIsFlat;
+		hkBitField m_quadIsFlat;
 };
 
 template <typename T>

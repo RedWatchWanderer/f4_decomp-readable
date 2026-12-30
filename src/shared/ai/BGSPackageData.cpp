@@ -354,19 +354,19 @@ void BGSPackageDataBool::SaveGame(BGSSaveFormBuffer* buffer) const
 namespace ns_BGSPackageDataBool_LoadGame {
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* out, uint32_t a, uint32_t b);
 
-struct Obj {
+struct BGSPackageDataBool {
     uint64_t unk00;
-    uint64_t flags;
+    uint64_t NameAndFlags;
 };
 
-extern "C" void BGSPackageDataBool_LoadGame(Obj* self, void* arg)
+extern "C" void BGSPackageDataBool_LoadGame(BGSPackageDataBool* self, void* arg)
 {
-    uint8_t v = static_cast<uint8_t>((self->flags >> 1) & 1);
+    uint8_t v = static_cast<uint8_t>((self->NameAndFlags >> 1) & 1);
     BGSLoadGameBuffer_LoadDataEndian(arg, &v, 1, 1);
     if (v != 0) {
-        self->flags |= 2;
+        self->NameAndFlags |= 2;
     } else {
-        self->flags &= 0xFFFFFFFFFFFFFFFDULL;
+        self->NameAndFlags &= 0xFFFFFFFFFFFFFFFDULL;
     }
 }
 }   // namespace ns_BGSPackageDataBool_LoadGame
@@ -409,24 +409,24 @@ int BGSPackageDataFloat_GetDataAsString(void* obj, BSString* str)
 namespace ns_BGSPackageDataFloat_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
-struct Container {
+struct BGSSaveFormBuffer {
     uint64_t unk00;
-    void* data;
-    uint32_t capacity;
-    uint32_t size;
+    void* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void BGSPackageDataFloat_SaveGame(void* src, Container* dst)
+extern "C" void BGSPackageDataFloat_SaveGame(void* src, BGSSaveFormBuffer* dst)
 {
-    uint32_t newSize = dst->size + 4;
+    uint32_t newSize = dst->iBufferPosition + 4;
     float value = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(src) + 0x10);
-    if (newSize > dst->capacity) {
+    if (newSize > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, newSize);
     }
-    uint32_t idx = dst->size;
-    uint8_t* data = static_cast<uint8_t*>(dst->data);
+    uint32_t idx = dst->iBufferPosition;
+    uint8_t* data = static_cast<uint8_t*>(dst->Buffer);
     *reinterpret_cast<float*>(data + idx) = value;
-    dst->size = newSize;
+    dst->iBufferPosition = newSize;
 }
 }   // namespace ns_BGSPackageDataFloat_SaveGame
 
@@ -466,44 +466,44 @@ int FormatBSString(BSString* out, const char* format, ...); // src: the import's
 extern const char str_d[]; // the format
 
 // Reasoned: formats the value at 0x10 into a string.
-struct BGSPackageDataInt_GetDescription_Object
+struct BGSPackageDataInt
 {
     int BGSPackageDataInt_GetDescription(BSString* out) const;
 
     uint8_t  unk00[0x10];
-    uint32_t value; // 0x10
+    uint32_t Data; // 0x10
 };
 
-int BGSPackageDataInt_GetDescription_Object::BGSPackageDataInt_GetDescription(BSString* out) const
+int BGSPackageDataInt::BGSPackageDataInt_GetDescription(BSString* out) const
 {
-    return FormatBSString(out, str_d, value);
+    return FormatBSString(out, str_d, Data);
 }
 }   // namespace ns_BGSPackageDataInt_GetDescription
 
 // @f4 0x1406a9890
 namespace ns_BGSPackageDataInt_SaveGame {
-struct ByteBuffer {
+struct BGSSaveFormBuffer {
     void* vtable;
-    char* data;
-    uint32_t size;
-    uint32_t position;
+    char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-struct ValueSource {
+struct BGSPackageDataInt {
     uint8_t unk00[0x10];
-    uint32_t value;
+    uint32_t Data;
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer* buffer, uint32_t newSize);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t newSize);
 
-void BGSPackageDataInt_SaveGame(ValueSource* source, ByteBuffer* buffer)
+void BGSPackageDataInt_SaveGame(BGSPackageDataInt* source, BGSSaveFormBuffer* buffer)
 {
-    uint32_t value = source->value;
-    uint32_t newPosition = buffer->position + 4;
-    if (newPosition > buffer->size)
+    uint32_t value = source->Data;
+    uint32_t newPosition = buffer->iBufferPosition + 4;
+    if (newPosition > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    *reinterpret_cast<uint32_t*>(buffer->data + buffer->position) = value;
-    buffer->position = newPosition;
+    *reinterpret_cast<uint32_t*>(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = newPosition;
 }
 }   // namespace ns_BGSPackageDataInt_SaveGame
 
@@ -541,12 +541,12 @@ extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* out, void* obj);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct Cls {
+struct BGSPackageDataRefOLD {
     uint8_t unk00[0x10];
     uint32_t field10;
 };
 
-extern "C" void BGSPackageDataRefOLD_InitItem(Cls* self)
+extern "C" void BGSPackageDataRefOLD_InitItem(BGSPackageDataRefOLD* self)
 {
     void* obj = TESForm_GetFormByNumericID(self->field10);
     if (obj != nullptr) {
@@ -576,32 +576,32 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct BGSPackageDataRefOLD {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint32_t handle;  // 18
+    uint64_t NameAndFlags;  // 10
+    uint32_t Data;  // 18
 
     Handle BGSPackageDataRefOLD_GetRefOrContainer();
 };
 
-Handle Object::BGSPackageDataRefOLD_GetRefOrContainer()
+Handle BGSPackageDataRefOLD::BGSPackageDataRefOLD_GetRefOrContainer()
 {
-    return Handle(handle);
+    return Handle(Data);
 }
 }   // namespace ns_BGSPackageDataRefOLD_GetRefOrContainer
 
 // @f4 0x1406a9a40
 namespace ns_BGSPackageDataRefOLD_GetObjectA {
 struct Tag {};
-struct Object;
+struct BGSPackageDataRefOLD;
 struct Object2;
 struct Object3;
 
-struct Object
+struct BGSPackageDataRefOLD
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int Data; // +0x18
 };
 
 struct Object2
@@ -621,9 +621,9 @@ struct Object3
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 
-void* BGSPackageDataRefOLD_GetObjectA(Object* apArg1, Tag)
+void* BGSPackageDataRefOLD_GetObjectA(BGSPackageDataRefOLD* apArg1, Tag)
 {
-    int handleIndex = (&apArg1->m18)[0];
+    int handleIndex = (&apArg1->Data)[0];
     Object2* spRef;
     spRef = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handleIndex, &spRef);
@@ -923,39 +923,39 @@ struct Part;
 void PackageLocation_GetDescription(Part* part);
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct BGSPackageDataLocation {
     char unknown000[0x10];
-    Part* part;
+    Part* NameAndFlags;
 
     void BGSPackageDataLocation_GetDescription();
 };
 
 // Hands the part on when there is one.
-void Owner::BGSPackageDataLocation_GetDescription()
+void BGSPackageDataLocation::BGSPackageDataLocation_GetDescription()
 {
-    if (part)
-        PackageLocation_GetDescription(part);
+    if (NameAndFlags)
+        PackageLocation_GetDescription(NameAndFlags);
 }
 }   // namespace ns_BGSPackageDataLocation_GetDescription
 
 // @f4 0x1406a9cf0
 namespace ns_BGSPackageDataLocation_AllocateLocation {
 // Hands out a value.  src: reasoned name
-struct Part {
+struct PackageLocation {
     virtual void Unknown00();
     virtual void* Get() = 0;  // vtable +0x8
 };
 
 // An object with an optional part at +0x18.  src: reasoned name
-struct Owner {
+struct BGSPackageDataLocation {
     char unknown000[0x18];
-    Part* part;
+    PackageLocation* part;
 
     void* BGSPackageDataLocation_AllocateLocation();
 };
 
 // The part's value, or null when there is no part.
-void* Owner::BGSPackageDataLocation_AllocateLocation()
+void* BGSPackageDataLocation::BGSPackageDataLocation_AllocateLocation()
 {
     return part ? part->Get() : 0;
 }
@@ -964,22 +964,22 @@ void* Owner::BGSPackageDataLocation_AllocateLocation()
 // @f4 0x1406a9d10
 namespace ns_BGSPackageDataLocation_GetAsPackageLocation {
 // Hands out a value.  src: reasoned name
-struct Part {
+struct PackageLocation {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void* Get() = 0;  // vtable +0x10
 };
 
 // An object with an optional part at +0x18.  src: reasoned name
-struct Owner {
+struct BGSPackageDataLocation {
     char unknown000[0x18];
-    Part* part;
+    PackageLocation* part;
 
     void* BGSPackageDataLocation_GetAsPackageLocation();
 };
 
 // The part's value, or null when there is no part.
-void* Owner::BGSPackageDataLocation_GetAsPackageLocation()
+void* BGSPackageDataLocation::BGSPackageDataLocation_GetAsPackageLocation()
 {
     return part ? part->Get() : 0;
 }
@@ -996,7 +996,7 @@ public:
     virtual bool Slot3(void* a, void* b);
 };
 
-class Provider
+class PackageLocation
 {
 public:
     virtual void Slot0();
@@ -1004,15 +1004,15 @@ public:
     virtual Inner* GetInner();
 };
 
-class Owner
+class BGSPackageDataLocation
 {
 public:
     char pad[0x18];
-    Provider* provider; // 0x18
+    PackageLocation* provider; // 0x18
     bool BGSPackageDataLocation_IsRefAtLocation(void* a, void* b);
 };
 
-bool Owner::BGSPackageDataLocation_IsRefAtLocation(void* a, void* b)
+bool BGSPackageDataLocation::BGSPackageDataLocation_IsRefAtLocation(void* a, void* b)
 {
     bool result = false;
     if (provider)
@@ -1050,7 +1050,7 @@ struct Inner {
     void PackageLocation_SaveGame();
 };
 
-struct Object {
+struct BGSPackageDataLocation {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     Inner* inner;  // 10
@@ -1058,7 +1058,7 @@ struct Object {
     void BGSPackageDataLocation_SaveGame();
 };
 
-void Object::BGSPackageDataLocation_SaveGame()
+void BGSPackageDataLocation::BGSPackageDataLocation_SaveGame()
 {
     inner->PackageLocation_SaveGame();
 }
@@ -1074,7 +1074,7 @@ struct Inner {
     void PackageLocation_LoadGame();
 };
 
-struct Object {
+struct BGSPackageDataLocation {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     Inner* inner;  // 10
@@ -1082,7 +1082,7 @@ struct Object {
     void BGSPackageDataLocation_LoadGame();
 };
 
-void Object::BGSPackageDataLocation_LoadGame()
+void BGSPackageDataLocation::BGSPackageDataLocation_LoadGame()
 {
     inner->PackageLocation_LoadGame();
 }
@@ -1181,9 +1181,9 @@ void BGSPackageDataLocation::InternalLoad(TESFile* apFile)
 
 // @f4 0x1406a9f80
 namespace ns_BGSPackageDataLocationWrapper_ctor {
-struct Object;
+struct BGSPackageDataLocationWrapper;
 
-struct Object
+struct BGSPackageDataLocationWrapper
 {
 	void** pVtable;
 	void** pVtable8;
@@ -1193,7 +1193,7 @@ struct Object
 extern void* BGSPackageDataLocationWrapper_vftable_IAIWorldLocationHandle[];
 extern void* BGSPackageDataLocationWrapper_vftable_IPackageData[];
 
-Object* BGSPackageDataLocationWrapper_ctor(Object* apThis, unsigned __int64 auiArg1)
+BGSPackageDataLocationWrapper* BGSPackageDataLocationWrapper_ctor(BGSPackageDataLocationWrapper* apThis, unsigned __int64 auiArg1)
 {
 	apThis->u10 = auiArg1;
 	apThis->pVtable = BGSPackageDataLocationWrapper_vftable_IAIWorldLocationHandle;
@@ -1423,9 +1423,9 @@ void PinnedArrayAllocatorFunctor::BGSPackageDataLocationWrapper_SaveGame()
 
 // @f4 0x1406aa140
 namespace ns_BGSPackageDataLocationWrapper_LoadGame {
-struct Object;
+struct BGSPackageDataLocationWrapper;
 
-struct Object
+struct BGSPackageDataLocationWrapper
 {
 	char pad00[0x8];
 	unsigned __int64 u8;
@@ -1433,7 +1433,7 @@ struct Object
 
 unsigned __int64 BGSAIWorldLocation_LoadLocation(unsigned __int64);
 
-void BGSPackageDataLocationWrapper_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void BGSPackageDataLocationWrapper_LoadGame(BGSPackageDataLocationWrapper* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 loadLocation = BGSAIWorldLocation_LoadLocation(auiArg1);
 	unsigned __int64 v0 = loadLocation;
@@ -1467,12 +1467,12 @@ extern "C" int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(void* bsStrin
 extern "C" const char* BSFixedString_QString(void* self);
 extern "C" const char str_Wrapped_location_s[];
 
-struct Obj {
+struct BGSPackageDataLocationWrapper {
     uint64_t unk00;
     void* inner;
 };
 
-extern "C" int BGSPackageDataLocationWrapper_GetDescription(Obj* self, void* bsString)
+extern "C" int BGSPackageDataLocationWrapper_GetDescription(BGSPackageDataLocationWrapper* self, void* bsString)
 {
     void* inner = self->inner;
     void** vtbl = *reinterpret_cast<void***>(inner);
@@ -1503,21 +1503,21 @@ const BSFixedString& BGSPackageDataLocationWrapper::GetTypeName() const
 namespace ns_BGSPackageDataLocationWrapper_AllocateLocation {
 // BGSPackageDataLocationWrapper_AllocateLocation: calls virtual function 1 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class IAIWorldLocation {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
 };
 
-struct Object {
+struct BGSPackageDataLocationWrapper {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    IAIWorldLocation* inner;  // 10
 
     void BGSPackageDataLocationWrapper_AllocateLocation();
 };
 
-void Object::BGSPackageDataLocationWrapper_AllocateLocation()
+void BGSPackageDataLocationWrapper::BGSPackageDataLocationWrapper_AllocateLocation()
 {
     inner->Unk01();
 }
@@ -2782,16 +2782,16 @@ uint64_t BGSPackageDataInt_ctor(uint64_t self)
 
 // @f4 0x1406ab510
 namespace ns_BGSPackageDataLocation_ctor {
-struct Object
+struct BGSPackageDataLocation
 {
 	void** pVtable;
 	void** pVtable8;
 };
 extern void* BGSPackageDataLocation_vftable_IAIWorldLocationHandle[];
-void BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle(Object* apThis);
+void BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle(BGSPackageDataLocation* apThis);
 extern void* BGSPackageDataLocation_vftable_IPackageData[];
 
-Object* BGSPackageDataLocation_ctor(Object* apThis)
+BGSPackageDataLocation* BGSPackageDataLocation_ctor(BGSPackageDataLocation* apThis)
 {
 	BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle(apThis);
 	apThis->pVtable = BGSPackageDataLocation_vftable_IAIWorldLocationHandle;
@@ -4640,15 +4640,15 @@ struct NamedPackage
     }
 };
 
-struct ReferencePackageData
+struct BGSPackageDataRefOLD
 {
     const void* const* targetVtable;
     NamedPackage package;
 
-    ReferencePackageData* BGSPackageDataRefOLD_scalar_deleting_dtor(unsigned int destructionFlags);
+    BGSPackageDataRefOLD* BGSPackageDataRefOLD_scalar_deleting_dtor(unsigned int destructionFlags);
 };
 
-ReferencePackageData* ReferencePackageData::BGSPackageDataRefOLD_scalar_deleting_dtor(unsigned int destructionFlags)
+BGSPackageDataRefOLD* BGSPackageDataRefOLD::BGSPackageDataRefOLD_scalar_deleting_dtor(unsigned int destructionFlags)
 {
     package.name.taggedEntry &= ~uintptr_t(3);
     targetVtable = BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle;
@@ -4754,14 +4754,14 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
 extern "C" char IPackageData_vftable;
 
-struct CreatorStub
+struct IPackageData
 {
     // src: RTTI vtable ??_7?$IBSTCreator@VMovementMessage@@@@6B@ - restores the creator vtable, then frees the
     // block through the shared pool when the low bit of the flag asks for it.
     void *IPackageData_scalar_deleting_dtor(unsigned char flag);
 };
 
-void *CreatorStub::IPackageData_scalar_deleting_dtor(unsigned char flag)
+void *IPackageData::IPackageData_scalar_deleting_dtor(unsigned char flag)
 {
     *(void **)this = &IPackageData_vftable;
 

@@ -6,16 +6,16 @@
 #include <stdint.h>
 
 // @f4 0x141e14ac0
-struct Object
+struct bhkCharacterStateFloating
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 };
 extern void* bhkCharacterStateFloating_vftable[];
 
-Object* bhkCharacterStateFloating_ctor(Object* apThis)
+bhkCharacterStateFloating* bhkCharacterStateFloating_ctor(bhkCharacterStateFloating* apThis)
 {
-	apThis->u8 = 0xffff0001;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = bhkCharacterStateFloating_vftable;
 	return apThis;
 }

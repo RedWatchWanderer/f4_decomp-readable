@@ -717,7 +717,7 @@ struct ASString {
     }
 };
 
-struct LocalVU {
+struct VU {
     union {
         bool vbool;
         int32_t vint;
@@ -728,14 +728,14 @@ struct LocalVU {
             void* p2;
         } vptr;
     };
-    __forceinline LocalVU() {}
+    __forceinline VU() {}
 };
 
 struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
     __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
     __forceinline Value(const Value& o)
         : flags(o.flags), bonus(o.bonus), value(o.value) {
@@ -811,12 +811,12 @@ struct UnboxArgV2 : UnboxArgV1 {
 };
 
 
-struct ThunkFunc2 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x142400e50
-void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
     DefArgs defs(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()));

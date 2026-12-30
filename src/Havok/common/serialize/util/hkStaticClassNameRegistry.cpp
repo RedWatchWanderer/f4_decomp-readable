@@ -14,29 +14,29 @@
 
 // @f4 0x1417fb400
 namespace ns_hkStaticClassNameRegistry_ctor {
-struct Object;
+struct hkStaticClassNameRegistry;
 
-struct Object
+struct hkStaticClassNameRegistry
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
+    void* m_name; // +0x10
+    void* m_classes; // +0x18
+    int m_classVersion; // +0x20
+    int m_ready; // +0x24
 };
 
 extern unsigned char hkStaticClassNameRegistry_vftable[];
 
-Object* hkStaticClassNameRegistry_ctor(Object* apArg1, void* apArg2, int apArg3, void* apArg4)
+hkStaticClassNameRegistry* hkStaticClassNameRegistry_ctor(hkStaticClassNameRegistry* apArg1, void* apArg2, int apArg3, void* apArg4)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m18 = apArg2;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_classes = apArg2;
     apArg1->m0 = hkStaticClassNameRegistry_vftable;
-    apArg1->m20 = apArg3;
-    apArg1->m24 = 1;
-    apArg1->m10 = apArg4;
+    apArg1->m_classVersion = apArg3;
+    apArg1->m_ready = 1;
+    apArg1->m_name = apArg4;
     return apArg1;
 }
 }   // namespace ns_hkStaticClassNameRegistry_ctor
@@ -150,24 +150,24 @@ void hkStaticClassNameRegistry::getClasses(hkArray<const hkClass*, hkContainerHe
 
 // @f4 0x1417fb5a0
 namespace ns_hkStaticClassNameRegistry_checkIfReady {
-struct Object;
+struct hkStaticClassNameRegistry;
 
-struct Object
+struct hkStaticClassNameRegistry
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
+    void* m_classes; // +0x18
+    int m_classVersion; // +0x20
+    int m_ready; // +0x24
 };
 
 void hkVersionUtil_recomputeClassMemberOffsets(void*, int);
 
-void hkStaticClassNameRegistry_checkIfReady(Object* apArg1)
+void hkStaticClassNameRegistry_checkIfReady(hkStaticClassNameRegistry* apArg1)
 {
-    if (apArg1->m24 == 0)
+    if (apArg1->m_ready == 0)
     {
-        hkVersionUtil_recomputeClassMemberOffsets(apArg1->m18, apArg1->m20);
-        apArg1->m24 = 1;
+        hkVersionUtil_recomputeClassMemberOffsets(apArg1->m_classes, apArg1->m_classVersion);
+        apArg1->m_ready = 1;
     }
 }
 }   // namespace ns_hkStaticClassNameRegistry_checkIfReady

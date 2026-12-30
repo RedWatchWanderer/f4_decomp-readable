@@ -49,64 +49,64 @@ bhkNPCollisionObject* bhkNPCollisionObject::Getbhk(const hknpBSWorld* apWorld,co
 
 // @f4 0x141d7f2f0
 namespace ns_bhkNPCollisionObject_Getbhk_bhkWorld {
-struct EntryLock;
+struct hknpThreadSafetyCheck;
 
-void hknpThreadSafetyCheck_acquireReadAccess(EntryLock* lock) throw();
-void hknpThreadSafetyCheck_releaseReadAccess(EntryLock* lock) throw();
+void hknpThreadSafetyCheck_acquireReadAccess(hknpThreadSafetyCheck* lock) throw();
+void hknpThreadSafetyCheck_releaseReadAccess(hknpThreadSafetyCheck* lock) throw();
 
 // Holds the lock for the lifetime of the object.
 struct EntryLocker
 {
-    EntryLock* lock;
+    hknpThreadSafetyCheck* lock;
 
-    explicit EntryLocker(EntryLock* held) : lock(held) { hknpThreadSafetyCheck_acquireReadAccess(lock); }
+    explicit EntryLocker(hknpThreadSafetyCheck* held) : lock(held) { hknpThreadSafetyCheck_acquireReadAccess(lock); }
     ~EntryLocker() { hknpThreadSafetyCheck_releaseReadAccess(lock); }
 };
 
 // One 0x90-byte entry; only its value at 0x88 is read here.
-struct Entry
+struct hknpBody
 {
     uint8_t pad00[0x88];
-    void* value;  // 0x88
+    void* m_userData;  // 0x88
 };
 
-struct EntryLock
+struct hknpThreadSafetyCheck
 {
     uint8_t lockData[0x8];
 };
 
 // Entry table guarded by its lock at 0x690.
-struct EntryTable
+struct hknpBSWorld
 {
     uint8_t pad000[0x20];
-    Entry* entries;  // 0x20
+    hknpBody* m_bodyManager_m_bodies_m_data;  // 0x20
     uint8_t pad028[0x668];
-    EntryLock lock;  // 0x690
+    hknpThreadSafetyCheck m_threadSafetyCheck;  // 0x690
 };
 
-struct TableOwner
+struct bhkWorld
 {
     uint8_t pad00[0x60];
-    EntryTable* table;  // 0x60
+    hknpBSWorld* spWorldNP;  // 0x60
 };
 
 // Returns the value of the entry the handle names, or null for a missing owner, table or invalid handle.
-void* bhkNPCollisionObject_Getbhk_bhkWorld(TableOwner* owner, const int* handle)
+void* bhkNPCollisionObject_Getbhk_bhkWorld(bhkWorld* owner, const int* handle)
 {
     if (owner)
     {
-        EntryTable* table = owner->table;
+        hknpBSWorld* table = owner->spWorldNP;
         if (table)
         {
             int index = *handle;
             if (index != 0x7fffffff)
             {
-                Entry* entry;
+                hknpBody* entry;
                 {
-                    EntryLocker locker(&table->lock);
-                    entry = &table->entries[index];
+                    EntryLocker locker(&table->m_threadSafetyCheck);
+                    entry = &table->m_bodyManager_m_bodies_m_data[index];
                 }
-                return entry->value;
+                return entry->m_userData;
             }
         }
     }
@@ -149,8 +149,8 @@ extern "C" void* bhkNPCollisionObject_GetbhkNPCollisionObject(bhkNPCollisionObje
 namespace ns_bhkNPCollisionObject_CreateInstance {
 struct __declspec(align(16)) Transform { __m128 r0; __m128 r1; __m128 r2; union { __m128 r3; __m128i r3i; }; };
 
-struct Body { char pad[0x70]; __m128 r0; __m128 r1; __m128 r2; __m128 r3; };
-struct Result { char pad[0x88]; void* owner; };
+struct NiAVObject { char pad[0x70]; __m128 r0; __m128 r1; __m128 r2; __m128 r3; };
+struct hknpBody { char pad[0x88]; void* owner; };
 
 extern __declspec(align(16)) const __m128 DirectX_g_XMMask3;
 extern __declspec(align(16)) const __m128 vBS2HkScaleSC_bhkNPCollisionObject;
@@ -162,24 +162,24 @@ extern __declspec(align(16)) const __m128 g_vectorfConstants_31_m128_f32_0;
 void hkRotationf_renormalize(Transform* t);
 bool bhkPhysicsSystem_HasInstanceInWorld(void* p);
 void bhkPhysicsSystem_CreateInstance(void* p, void* arg, const Transform* t);
-Result* bhkNPCollisionObject_AccessBody(void* self);
+hknpBody* bhkNPCollisionObject_AccessBody(void* self);
 
-class Object
+class bhkNPCollisionObject
 {
 public:
     char pad00[0x10];
-    Body* body;   // 0x10
+    NiAVObject* m_pkSceneObject;   // 0x10
     void* handle;           // 0x18 (unused)
-    void* shape;            // 0x20
+    void* spSystem;            // 0x20
     void bhkNPCollisionObject_CreateInstance(void* arg);
 };
 
-void Object::bhkNPCollisionObject_CreateInstance(void* arg)
+void bhkNPCollisionObject::bhkNPCollisionObject_CreateInstance(void* arg)
 {
-    if (shape) {
-        if (!bhkPhysicsSystem_HasInstanceInWorld(shape)) {
+    if (spSystem) {
+        if (!bhkPhysicsSystem_HasInstanceInWorld(spSystem)) {
             Transform t;
-            Body* b = body;
+            NiAVObject* b = m_pkSceneObject;
             if (b) {
                 t.r0 = _mm_and_ps(b->r0, DirectX_g_XMMask3);
                 t.r1 = _mm_and_ps(b->r1, DirectX_g_XMMask3);
@@ -192,7 +192,7 @@ void Object::bhkNPCollisionObject_CreateInstance(void* arg)
                 t.r2 = g_vectorfConstants_31_m128_f32_0;
                 t.r3 = _mm_setzero_ps();
             }
-            bhkPhysicsSystem_CreateInstance(shape, arg, &t);
+            bhkPhysicsSystem_CreateInstance(spSystem, arg, &t);
         }
         bhkNPCollisionObject_AccessBody(this)->owner = this;
     }
@@ -329,18 +329,18 @@ struct Part;
 void bhkPhysicsSystem_RemoveFromWorld(Part* part);
 
 // An object with an optional part at +0x20.  src: reasoned name
-struct Owner {
+struct bhkNPCollisionObject {
     char unknown000[0x20];
-    Part* part;
+    Part* spSystem;
 
     void bhkNPCollisionObject_RemoveFromWorld();
 };
 
 // Hands the part on when there is one.
-void Owner::bhkNPCollisionObject_RemoveFromWorld()
+void bhkNPCollisionObject::bhkNPCollisionObject_RemoveFromWorld()
 {
-    if (part)
-        bhkPhysicsSystem_RemoveFromWorld(part);
+    if (spSystem)
+        bhkPhysicsSystem_RemoveFromWorld(spSystem);
 }
 }   // namespace ns_bhkNPCollisionObject_RemoveFromWorld
 
@@ -542,20 +542,20 @@ extern "C" void* bhkPhysicsSystem_getWorld(void* self);
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
 extern "C" void* bhkPhysicsSystem_GetBodyCinfo(void* self, uint32_t index);
 
-struct Cls {
+struct bhkNPCollisionObject {
     uint8_t unk00[0x20];
-    void* ptr20;
-    uint32_t unk28;
+    void* spSystem;
+    uint32_t uiSystemBodyIdx;
 };
 
-extern "C" void* bhkNPCollisionObject_GetShape(Cls* self)
+extern "C" void* bhkNPCollisionObject_GetShape(bhkNPCollisionObject* self)
 {
-    void* result = bhkPhysicsSystem_getWorld(self->ptr20);
+    void* result = bhkPhysicsSystem_getWorld(self->spSystem);
     if (result != nullptr) {
         void* p = bhkNPCollisionObject_GetBody(self);
         return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x48);
     }
-    void* p = bhkPhysicsSystem_GetBodyCinfo(self->ptr20, self->unk28);
+    void* p = bhkPhysicsSystem_GetBodyCinfo(self->spSystem, self->uiSystemBodyIdx);
     return *reinterpret_cast<void**>(p);
 }
 }   // namespace ns_bhkNPCollisionObject_GetShape
@@ -571,9 +571,9 @@ int bhkPhysicsSystem_getWorld(Part* part);
 #endif
 
 // An object with an optional part at +0x20.  src: reasoned name
-struct Owner {
+struct bhkNPCollisionObject {
     char unknown000[0x20];
-    Part* part;
+    Part* spSystem;
 
 #ifdef __clang__
     void* bhkNPCollisionObject_GetWorld()
@@ -585,15 +585,15 @@ struct Owner {
 
 // Hands the part on when there is one.
 #ifdef __clang__
-void* Owner::bhkNPCollisionObject_GetWorld()
+void* bhkNPCollisionObject::bhkNPCollisionObject_GetWorld()
 {
     return part ? bhkPhysicsSystem_getWorld(part) : nullptr;
 }
 #else
-int Owner::bhkNPCollisionObject_GetWorld()
+int bhkNPCollisionObject::bhkNPCollisionObject_GetWorld()
 {
-    if (part)
-        return bhkPhysicsSystem_getWorld(part);
+    if (spSystem)
+        return bhkPhysicsSystem_getWorld(spSystem);
     return 0;
 }
 #endif
@@ -610,9 +610,9 @@ int bhkPhysicsSystem_accessWorld(Part* part);
 #endif
 
 // An object with an optional part at +0x20.  src: reasoned name
-struct Owner {
+struct bhkNPCollisionObject {
     char unknown000[0x20];
-    Part* part;
+    Part* spSystem;
 
 #ifdef __clang__
     void* bhkNPCollisionObject_AccessWorld()
@@ -624,15 +624,15 @@ struct Owner {
 
 // Hands the part on when there is one.
 #ifdef __clang__
-void* Owner::bhkNPCollisionObject_AccessWorld()
+void* bhkNPCollisionObject::bhkNPCollisionObject_AccessWorld()
 {
     return part ? bhkPhysicsSystem_accessWorld(part) : nullptr;
 }
 #else
-int Owner::bhkNPCollisionObject_AccessWorld()
+int bhkNPCollisionObject::bhkNPCollisionObject_AccessWorld()
 {
-    if (part)
-        return bhkPhysicsSystem_accessWorld(part);
+    if (spSystem)
+        return bhkPhysicsSystem_accessWorld(spSystem);
     return 0;
 }
 #endif
@@ -640,16 +640,16 @@ int Owner::bhkNPCollisionObject_AccessWorld()
 
 // @f4 0x141d7f8a0
 namespace ns_bhkNPCollisionObject_GetLinearVelocity {
-struct Object;
+struct bhkNPCollisionObject;
 struct Object2;
 struct Object3;
-struct Object4;
+struct hkVector4f;
 
-struct Object
+struct bhkNPCollisionObject
 {
     uint8_t pad0[0x20];
-    void* m20;
-    int m28;
+    void* spSystem;
+    int uiSystemBodyIdx;
 };
 
 struct Object2
@@ -662,7 +662,7 @@ struct Object3
     __m128 m0;
 };
 
-struct Object4
+struct hkVector4f
 {
     __m128 m0;
 };
@@ -671,16 +671,16 @@ Object3* hknpWorld_getBodyLinearVelocity(void*, int);
 Object2* bhkPhysicsSystem_GetBodyId(void*, void*, int);
 void* bhkPhysicsSystem_getWorld(void*);
 
-bool bhkNPCollisionObject_GetLinearVelocity(Object* apArg1, Object4* apArg2)
+bool bhkNPCollisionObject_GetLinearVelocity(bhkNPCollisionObject* apArg1, hkVector4f* apArg2)
 {
     int tmp;
-    void* result = bhkPhysicsSystem_getWorld(apArg1->m20);
+    void* result = bhkPhysicsSystem_getWorld(apArg1->spSystem);
     if (result != 0)
     {
         Object2* value4;
-        if (apArg1->m20 != 0)
+        if (apArg1->spSystem != 0)
         {
-            Object2* result2 = (Object2*)(bhkPhysicsSystem_GetBodyId(apArg1->m20, &tmp, apArg1->m28));
+            Object2* result2 = (Object2*)(bhkPhysicsSystem_GetBodyId(apArg1->spSystem, &tmp, apArg1->uiSystemBodyIdx));
             value4 = result2;
         }
         else
@@ -689,7 +689,7 @@ bool bhkNPCollisionObject_GetLinearVelocity(Object* apArg1, Object4* apArg2)
             value4 = (Object2*)&tmp;
         }
         int value5 = value4->m0;
-        void* result3 = bhkPhysicsSystem_getWorld(apArg1->m20);
+        void* result3 = bhkPhysicsSystem_getWorld(apArg1->spSystem);
         Object3* result4 = (Object3*)(hknpWorld_getBodyLinearVelocity(result3, value5));
         apArg2->m0 = result4->m0;
         return true;
@@ -796,27 +796,27 @@ extern int* bhkPhysicsSystem_GetBodyId(void* object, int* result, int index);
 extern void* bhkPhysicsSystem_accessWorld(void* object);
 extern void hknpBSWorld_setBodyAngularVelocity(void* world, int bodyId, const void* velocity);
 
-struct RigidBodyOwner {
+struct bhkNPCollisionObject {
     uint8_t pad00[0x20];
-    void* body;     // +0x20
-    int bodyIndex;  // +0x28
+    void* spSystem;     // +0x20
+    int uiSystemBodyIdx;  // +0x28
 };
 
-bool bhkNPCollisionObject_SetAngularVelocity(RigidBodyOwner* self, const void* velocity)
+bool bhkNPCollisionObject_SetAngularVelocity(bhkNPCollisionObject* self, const void* velocity)
 {
-    if (bhkPhysicsSystem_getWorld(self->body))
+    if (bhkPhysicsSystem_getWorld(self->spSystem))
     {
         int fallback;
         int* id;
-        if (self->body)
-            id = bhkPhysicsSystem_GetBodyId(self->body, &fallback, self->bodyIndex);
+        if (self->spSystem)
+            id = bhkPhysicsSystem_GetBodyId(self->spSystem, &fallback, self->uiSystemBodyIdx);
         else {
             fallback = 0x7fffffff;
             id = &fallback;
         }
         int bodyId = *id;
 
-        hknpBSWorld_setBodyAngularVelocity(bhkPhysicsSystem_accessWorld(self->body), bodyId, velocity);
+        hknpBSWorld_setBodyAngularVelocity(bhkPhysicsSystem_accessWorld(self->spSystem), bodyId, velocity);
         return true;
     }
     return false;
@@ -841,24 +841,24 @@ struct DispatchTarget
     void hknpWorld_getBodyVelocity(unsigned int a_id, void* a_arg1, void* a_arg2);
 };
 
-struct DispatchNode
+struct bhkPhysicsSystem
 {
     DispatchTarget* bhkPhysicsSystem_getWorld();
     DispatchID bhkPhysicsSystem_GetBodyId(unsigned int a_index);
 };
 
-DispatchTarget* bhkPhysicsSystem_getWorld(DispatchNode* a_node);
+DispatchTarget* bhkPhysicsSystem_getWorld(bhkPhysicsSystem* a_node);
 
-struct NodeDispatcher
+struct bhkNPCollisionObject
 {
     bool bhkNPCollisionObject_GetVelocity(void* a_arg1, void* a_arg2);
 
     unsigned char pad00[0x20];
-    DispatchNode* node;
+    bhkPhysicsSystem* node;
     unsigned int index;
 };
 
-bool NodeDispatcher::bhkNPCollisionObject_GetVelocity(void* a_arg1, void* a_arg2)
+bool bhkNPCollisionObject::bhkNPCollisionObject_GetVelocity(void* a_arg1, void* a_arg2)
 {
     if (bhkPhysicsSystem_getWorld(node)) {
         DispatchID id = node ? node->bhkPhysicsSystem_GetBodyId(index) : DispatchID(0x7fffffff);
@@ -879,33 +879,33 @@ struct ObjectID
     ObjectID(const ObjectID& other) : value(other.value) {}
 };
 
-struct Inner
+struct bhkPhysicsSystem
 {
     ObjectID bhkPhysicsSystem_GetBodyId(uint32_t key);
 };
 
 struct Target;
 
-void* bhkPhysicsSystem_getWorld(Inner* inner);
-Target* bhkPhysicsSystem_accessWorld(Inner* inner);
+void* bhkPhysicsSystem_getWorld(bhkPhysicsSystem* inner);
+Target* bhkPhysicsSystem_accessWorld(bhkPhysicsSystem* inner);
 void hknpBSWorld_setBodyVelocity(Target* target, uint32_t id, void* arg1, void* arg2);
 
-struct Owner
+struct bhkNPCollisionObject
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pkSceneObject;
     uint64_t unk18;
-    Inner* inner;  // 20
-    uint32_t key;  // 28
+    bhkPhysicsSystem* spSystem;  // 20
+    uint32_t uiSystemBodyIdx;  // 28
 };
 
-bool bhkNPCollisionObject_SetVelocity(Owner* self, void* arLinVel, void* arAngVel)
+bool bhkNPCollisionObject_SetVelocity(bhkNPCollisionObject* self, void* arLinVel, void* arAngVel)
 {
-    if (bhkPhysicsSystem_getWorld(self->inner))
+    if (bhkPhysicsSystem_getWorld(self->spSystem))
     {
-        uint32_t id = (self->inner ? self->inner->bhkPhysicsSystem_GetBodyId(self->key) : ObjectID()).value;
-        hknpBSWorld_setBodyVelocity(bhkPhysicsSystem_accessWorld(self->inner), id, arLinVel, arAngVel);
+        uint32_t id = (self->spSystem ? self->spSystem->bhkPhysicsSystem_GetBodyId(self->uiSystemBodyIdx) : ObjectID()).value;
+        hknpBSWorld_setBodyVelocity(bhkPhysicsSystem_accessWorld(self->spSystem), id, arLinVel, arAngVel);
         return true;
     }
     return false;
@@ -1152,14 +1152,14 @@ bool bhkNPCollisionObject::GetPreviousAngularVelocity(hkVector4f& arAngVel) cons
 
 // @f4 0x141d7fe00
 namespace ns_bhkNPCollisionObject_ApplyLinearImpulse {
-struct Object;
+struct bhkNPCollisionObject;
 struct Object2;
 
-struct Object
+struct bhkNPCollisionObject
 {
     uint8_t pad0[0x20];
-    void* m20;
-    int m28;
+    void* spSystem;
+    int uiSystemBodyIdx;
 };
 
 struct Object2
@@ -1172,16 +1172,16 @@ Object2* bhkPhysicsSystem_GetBodyId(void*, void*, int);
 void* bhkPhysicsSystem_accessWorld(void*);
 void* bhkPhysicsSystem_getWorld(void*);
 
-bool bhkNPCollisionObject_ApplyLinearImpulse(Object* apArg1, void* apArg2)
+bool bhkNPCollisionObject_ApplyLinearImpulse(bhkNPCollisionObject* apArg1, void* apArg2)
 {
     int tmp;
-    void* result = bhkPhysicsSystem_getWorld(apArg1->m20);
+    void* result = bhkPhysicsSystem_getWorld(apArg1->spSystem);
     if (result != 0)
     {
         Object2* value4;
-        if (apArg1->m20 != 0)
+        if (apArg1->spSystem != 0)
         {
-            Object2* result2 = (Object2*)(bhkPhysicsSystem_GetBodyId(apArg1->m20, &tmp, apArg1->m28));
+            Object2* result2 = (Object2*)(bhkPhysicsSystem_GetBodyId(apArg1->spSystem, &tmp, apArg1->uiSystemBodyIdx));
             value4 = result2;
         }
         else
@@ -1190,7 +1190,7 @@ bool bhkNPCollisionObject_ApplyLinearImpulse(Object* apArg1, void* apArg2)
             value4 = (Object2*)&tmp;
         }
         int value5 = value4->m0;
-        void* result3 = bhkPhysicsSystem_accessWorld(apArg1->m20);
+        void* result3 = bhkPhysicsSystem_accessWorld(apArg1->spSystem);
         hknpBSWorld_applyBodyLinearImpulse(result3, value5, apArg2);
         return true;
     }
@@ -1251,33 +1251,33 @@ struct ObjectID
     ObjectID(const ObjectID& other) : value(other.value) {}
 };
 
-struct Inner
+struct bhkPhysicsSystem
 {
     ObjectID bhkPhysicsSystem_GetBodyId(uint32_t key);
 };
 
 struct Target;
 
-void* bhkPhysicsSystem_getWorld(Inner* inner);
-Target* bhkPhysicsSystem_accessWorld(Inner* inner);
+void* bhkPhysicsSystem_getWorld(bhkPhysicsSystem* inner);
+Target* bhkPhysicsSystem_accessWorld(bhkPhysicsSystem* inner);
 void hknpBSWorld_applyBodyImpulseAt(Target* target, uint32_t id, void* arg1, void* arg2);
 
-struct Owner
+struct bhkNPCollisionObject
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pkSceneObject;
     uint64_t unk18;
-    Inner* inner;  // 20
-    uint32_t key;  // 28
+    bhkPhysicsSystem* spSystem;  // 20
+    uint32_t uiSystemBodyIdx;  // 28
 };
 
-bool bhkNPCollisionObject_ApplyPointImpulseAt(Owner* self, void* arImpulse, void* arPoint)
+bool bhkNPCollisionObject_ApplyPointImpulseAt(bhkNPCollisionObject* self, void* arImpulse, void* arPoint)
 {
-    if (bhkPhysicsSystem_getWorld(self->inner))
+    if (bhkPhysicsSystem_getWorld(self->spSystem))
     {
-        uint32_t id = (self->inner ? self->inner->bhkPhysicsSystem_GetBodyId(self->key) : ObjectID()).value;
-        hknpBSWorld_applyBodyImpulseAt(bhkPhysicsSystem_accessWorld(self->inner), id, arImpulse, arPoint);
+        uint32_t id = (self->spSystem ? self->spSystem->bhkPhysicsSystem_GetBodyId(self->uiSystemBodyIdx) : ObjectID()).value;
+        hknpBSWorld_applyBodyImpulseAt(bhkPhysicsSystem_accessWorld(self->spSystem), id, arImpulse, arPoint);
         return true;
     }
     return false;

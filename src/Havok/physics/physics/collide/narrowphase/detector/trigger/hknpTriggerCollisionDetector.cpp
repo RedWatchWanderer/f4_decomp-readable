@@ -230,7 +230,7 @@ struct hknpTriggerVolumeEvent : public hknpBinaryBodyEvent
     hknpShapeKey m_shapeKeys[2];    // 14
 };
 
-class LocalHkBlockStreamCommandWriter : public hkReferencedObject
+class hkBlockStreamCommandWriter : public hkReferencedObject
 {
 public:
     virtual void exec(const LocalHkCommand& command);   // 20
@@ -240,7 +240,7 @@ class hknpSimulationThreadContext
 {
 public:
     uint8_t unk000[0x3a0];
-    LocalHkBlockStreamCommandWriter* m_commandWriter;   // 3a0
+    hkBlockStreamCommandWriter* m_commandWriter;   // 3a0
 };
 
 class hknpCollisionCacheStream;

@@ -275,15 +275,15 @@ extern "C" void* Setting_vftable;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct LocalSetting {
+struct Setting {
     void* vtable;
-    uint64_t unk08;
-    char* name;
+    uint64_t uValue;
+    char* pKey;
 };
 
-extern "C" void Setting_dtor(LocalSetting* self)
+extern "C" void Setting_dtor(Setting* self)
 {
-    char* name = self->name;
+    char* name = self->pKey;
     self->vtable = &Setting_vftable;
     if (name != nullptr && *name == 'S') {
         if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -542,8 +542,8 @@ struct RmEntry {
     RmEntry* next;
 };
 
-struct MatchFunctor {
-    uint64_t target;
+struct RemoveAtFunctor {
+    uint64_t pFn;
 };
 
 struct RmTable {
@@ -555,10 +555,10 @@ struct RmTable {
 
     // Conditionally removes a 64-bit keyed entry from the scatter table if its value matches the functor target.
     // src: PC_PDB_2019 0x141c923f0
-    bool ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint64_t& key, MatchFunctor& matchFn);
+    bool ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint64_t& key, RemoveAtFunctor& matchFn);
 };
 
-bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint64_t& key, MatchFunctor& matchFn) {
+bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint64_t& key, RemoveAtFunctor& matchFn) {
     bool removed = false;
     if (entries) {
         RmEntry* cur = &entries[hash & (capacity - 1)];
@@ -567,7 +567,7 @@ bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const uint64_
             RmEntry* prev = 0;
             do {
                 if (cur->key == k) {
-                    removed = (matchFn.target == cur->val);
+                    removed = (matchFn.pFn == cur->val);
                     if (removed) {
                         RmEntry* next = cur->next;
                         if (next == sentinel) {

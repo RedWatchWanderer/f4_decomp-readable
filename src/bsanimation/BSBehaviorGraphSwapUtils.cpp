@@ -209,38 +209,38 @@ struct RegistryOwner {
 extern RegistryOwner* BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 
 // Something with a target that may be registered.
-struct TargetHolder {
+struct hkbCharacter {
     bool BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState() const;
 
     Entry* FindEntry() const
     {
-        if (target) {
-            return hkbBehaviorGraph_getNodeClone(target, BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction->GetRegistry());
+        if (m_behaviorGraph) {
+            return hkbBehaviorGraph_getNodeClone(m_behaviorGraph, BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction->GetRegistry());
         }
         return 0;
     }
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    Target* target;
+    uint64_t m_generatorOutput;
+    uint64_t m_name;
+    uint64_t m_ragdollDriver;
+    uint64_t m_ragdollInterface;
+    uint64_t m_characterControllerDriver;
+    uint64_t m_footIkDriver;
+    uint64_t m_handIkDriver;
+    uint64_t m_dockingDriver;
+    uint64_t m_aiControlDriver;
+    uint64_t m_setup;
+    Target* m_behaviorGraph;
 };
 
 // Whether the holder has a target that the registry knows.
-bool TargetHolder::BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState() const
+bool hkbCharacter::BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState() const
 {
     return FindEntry() != 0;
 }
@@ -254,13 +254,13 @@ struct BehaviorGraphProjectData // src: PDB 1.10.155
     SubgraphIdentifier Identifier; // 0x138
 };
 
-struct hkbBehaviorGraphInfo
+struct hkbBehaviorGraph
 {
     char pad00[0x30];
     unsigned __int64 m_userData; // 0x30
 };
 
-struct AnimationGraph : hkbBehaviorGraphInfo
+struct AnimationGraph : hkbBehaviorGraph
 {
     char pad38[0x338];
     BehaviorGraphProjectData* pProjectDBData; // 0x370
@@ -269,27 +269,27 @@ struct AnimationGraph : hkbBehaviorGraphInfo
 struct hkbCharacterInfo
 {
     char pad00[0x80];
-    hkbBehaviorGraphInfo* rootBehavior; // 0x80
+    hkbBehaviorGraph* rootBehavior; // 0x80
 };
 
 struct hkbContext
 {
     hkbCharacterInfo* m_character;          // 0x0
-    hkbBehaviorGraphInfo* m_rootBehavior;   // 0x8
-    hkbBehaviorGraphInfo* m_behavior;       // 0x10
+    hkbBehaviorGraph* m_rootBehavior;   // 0x8
+    hkbBehaviorGraph* m_behavior;       // 0x10
 };
 
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
 extern "C" SubgraphIdentifier EmptyIdentifierSC_BSBehaviorGraphSwapUtils;
 
-hkbBehaviorGraphInfo* BShkbAnimationGraphHelpers_GetGraphFromContext(const hkbContext& arContext);
+hkbBehaviorGraph* BShkbAnimationGraphHelpers_GetGraphFromContext(const hkbContext& arContext);
 bool BSBehaviorGraphSwapSingleton_GetSubGraphID(void* instance, AnimationGraph* graph, void* userData, SubgraphIdentifier& out);
 
 namespace BSBehaviorGraphSwapUtils
 {
 bool GetIDForContext(const hkbContext& arContext, SubgraphIdentifier& arIdentifier) // src: PC_PDB_2019 0x1416fcd20
 {
-    hkbBehaviorGraphInfo* graphFromContext = BShkbAnimationGraphHelpers_GetGraphFromContext(arContext);
+    hkbBehaviorGraph* graphFromContext = BShkbAnimationGraphHelpers_GetGraphFromContext(arContext);
     AnimationGraph* v5 = static_cast<AnimationGraph*>(graphFromContext);
 
     std::atomic_signal_fence(std::memory_order_seq_cst);
@@ -307,8 +307,8 @@ bool GetIDForContext(const hkbContext& arContext, SubgraphIdentifier& arIdentifi
 
     if (graphFromContext)
     {
-        hkbBehaviorGraphInfo* m_behavior = arContext.m_behavior;
-        hkbBehaviorGraphInfo* m_rootBehavior = arContext.m_rootBehavior;
+        hkbBehaviorGraph* m_behavior = arContext.m_behavior;
+        hkbBehaviorGraph* m_rootBehavior = arContext.m_rootBehavior;
         BehaviorGraphProjectData*& pProjectDBData = v5->pProjectDBData;
 
         if (!m_rootBehavior)
@@ -437,28 +437,28 @@ void hkbReferencePoseGenerator_ctor(void* self) throw();
 void hkbStateMachine_addState(void* self, void* a, void* b, void* c) throw();
 void hkStringPtr_set(void* self, const char* name, int value) throw();
 
-struct Machine
+struct StateMachineDefaultConstruction
 {
     char pad00[8];
     char graph[0x38];       // 0x08
     char name[8];           // 0x40
-    uint16_t id;            // 0x48
+    uint16_t SwapStateMachineTemplate_m_id;            // 0x48
     char pad4a[0xcf - 0x4a];
-    uint8_t flag;           // 0xcf
+    uint8_t SwapStateMachineTemplate_m_selfTransitionMode;           // 0xcf
     char padd0[0x150 - 0xd0];
     char state[8];          // 0x150
 };
 
-extern Machine* BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
+extern StateMachineDefaultConstruction* BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 
-Machine* StateMachineDefaultConstruction_ctor(Machine* self)
+StateMachineDefaultConstruction* StateMachineDefaultConstruction_ctor(StateMachineDefaultConstruction* self)
 {
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = self;
     hkbStateMachine_ctor(self->graph);
     hkbReferencePoseGenerator_ctor(self->state);
-    self->flag = 0;
+    self->SwapStateMachineTemplate_m_selfTransitionMode = 0;
     hkbStateMachine_addState(self->graph, 0, self->state, 0);
-    self->id = 0x7f;
+    self->SwapStateMachineTemplate_m_id = 0x7f;
     hkStringPtr_set(self->name, "SwapTemplateState", -1);
     return self;
 }
@@ -466,34 +466,34 @@ Machine* StateMachineDefaultConstruction_ctor(Machine* self)
 
 // @f4 0x1416fd130
 namespace ns_StateMachineDefaultConstruction_dtor {
-struct Object;
+struct StateMachineDefaultConstruction;
 
-struct Member8_Object
+struct hkbStateMachine
 {
 	char data[0x148];
 };
 
-struct Member150_Object
+struct hkbReferencePoseGenerator
 {
 	char data[0x8];
 };
 
-struct Object
+struct StateMachineDefaultConstruction
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	Member150_Object k150;
+	hkbStateMachine SwapStateMachineTemplate;
+	hkbReferencePoseGenerator ReferencePoseGenerator;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 unsigned __int64 hkbGenerator_dtor(void*);
 unsigned __int64 hkbStateMachine_dtor(void*);
 
-void StateMachineDefaultConstruction_dtor(Object* apThis)
+void StateMachineDefaultConstruction_dtor(StateMachineDefaultConstruction* apThis)
 {
-	unsigned __int64 k1502 = hkbGenerator_dtor(&apThis->k150);
+	unsigned __int64 k1502 = hkbGenerator_dtor(&apThis->ReferencePoseGenerator);
 	unsigned __int64 v0 = k1502;
-	unsigned __int64 r1 = hkbStateMachine_dtor(&apThis->k8);
+	unsigned __int64 r1 = hkbStateMachine_dtor(&apThis->SwapStateMachineTemplate);
 	unsigned __int64 v1 = r1;
 	BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
 }
@@ -643,9 +643,9 @@ void* ScalarDeletingDestructor(BShkbUtils::SearchAllStateMachineChildrenFunctor*
 
 // @f4 0x1416fd2f0
 namespace ns_StateMachineDefaultConstruction_scalar_deleting_dtor {
-struct Object;
+struct StateMachineDefaultConstruction;
 
-struct Object
+struct StateMachineDefaultConstruction
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -661,7 +661,7 @@ void* hkbGenerator_dtor(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* StateMachineDefaultConstruction_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* StateMachineDefaultConstruction_scalar_deleting_dtor(StateMachineDefaultConstruction* apArg1, int apArg2)
 {
     hkbGenerator_dtor(&apArg1->m150, apArg2);
     hkbStateMachine_dtor(&apArg1->m8);
@@ -680,34 +680,34 @@ void* StateMachineDefaultConstruction_scalar_deleting_dtor(Object* apArg1, int a
 
 // @f4 0x1416fd370
 namespace ns_BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy {
-struct Object;
+struct StateMachineDefaultConstruction;
 
-struct Member8_Object
+struct hkbStateMachine
 {
 	char data[0x148];
 };
 
-struct Member150_Object
+struct hkbReferencePoseGenerator
 {
 	char data[0x8];
 };
 
-struct Object
+struct StateMachineDefaultConstruction
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	Member150_Object k150;
+	hkbStateMachine SwapStateMachineTemplate;
+	hkbReferencePoseGenerator ReferencePoseGenerator;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 unsigned __int64 hkbGenerator_dtor(void*);
 unsigned __int64 hkbStateMachine_dtor(void*);
 
-void BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy(Object* apThis)
+void BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy(StateMachineDefaultConstruction* apThis)
 {
-	unsigned __int64 k1502 = hkbGenerator_dtor(&apThis->k150);
+	unsigned __int64 k1502 = hkbGenerator_dtor(&apThis->ReferencePoseGenerator);
 	unsigned __int64 v0 = k1502;
-	unsigned __int64 r1 = hkbStateMachine_dtor(&apThis->k8);
+	unsigned __int64 r1 = hkbStateMachine_dtor(&apThis->SwapStateMachineTemplate);
 	unsigned __int64 v1 = r1;
 	BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
 }

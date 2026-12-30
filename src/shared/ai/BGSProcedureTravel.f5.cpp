@@ -198,12 +198,12 @@ public:
 
 #undef VF1
 
-struct PackageContext {
-  Actor *actor;
+struct BGSProcessParams {
+  Actor *rProcessingActor;
 };
 class BGSProcessContext {
 public:
-  PackageContext *package;
+  BGSProcessParams *package;
   BGSProcedureTravelExecState *state;
 };
 
@@ -358,7 +358,7 @@ public:
 
 // src: PC_PDB_2019 0x140702c70
 void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool abRideHorse) {
-  Actor *pactor = arContext.package->actor;
+  Actor *pactor = arContext.package->rProcessingActor;
   bNewPackage = false;
   AIProcess *pprocess = pactor->pCurrentProcess;
   if (!pprocess)

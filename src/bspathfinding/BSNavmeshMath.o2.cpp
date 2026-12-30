@@ -192,45 +192,45 @@ float BSNavmeshMath::GetTriangleSmallestAngle(const NiPoint3& aV0, const NiPoint
 
 // @f4 0x1424c5010
 namespace ns_BSNavmeshMath_IsPointLeft_NiPoint3 {
-struct Vec2
+struct NiPoint3
 {
     float x;
     float y;
 
-    Vec2() {}
-    Vec2(float ax, float ay) : x(ax), y(ay) {}
+    NiPoint3() {}
+    NiPoint3(float ax, float ay) : x(ax), y(ay) {}
 };
 
-inline Vec2 Sub(Vec2 a, const Vec2& b)
+inline NiPoint3 Sub(NiPoint3 a, const NiPoint3& b)
 {
-    Vec2 d;
+    NiPoint3 d;
     d.x = a.x - b.x;
     d.y = a.y - b.y;
     return d;
 }
 
 // Counter-clockwise perpendicular.
-inline Vec2 Perp(const Vec2& a)
+inline NiPoint3 Perp(const NiPoint3& a)
 {
-    return Vec2(-a.y, a.x);
+    return NiPoint3(-a.y, a.x);
 }
 
-inline float Dot(const Vec2& a, const Vec2& b)
+inline float Dot(const NiPoint3& a, const NiPoint3& b)
 {
     return a.x * b.x + a.y * b.y;
 }
 
 // True when r lies strictly to the left of the directed line p -> q.
-inline bool IsLeft(const Vec2& p, const Vec2& q, const Vec2& r)
+inline bool IsLeft(const NiPoint3& p, const NiPoint3& q, const NiPoint3& r)
 {
-    Vec2 n = Perp(Sub(q, p));
+    NiPoint3 n = Perp(Sub(q, p));
     return Dot(n, Sub(r, p)) > 0.0f;
 }
 
 // Orientation test on copies of the three points.
-bool BSNavmeshMath_IsPointLeft(const Vec2& p, const Vec2& q, const Vec2& r)
+bool BSNavmeshMath_IsPointLeft(const NiPoint3& p, const NiPoint3& q, const NiPoint3& r)
 {
-    return IsLeft(Vec2(p.x, p.y), Vec2(q.x, q.y), Vec2(r.x, r.y));
+    return IsLeft(NiPoint3(p.x, p.y), NiPoint3(q.x, q.y), NiPoint3(r.x, r.y));
 }
 }   // namespace ns_BSNavmeshMath_IsPointLeft_NiPoint3
 

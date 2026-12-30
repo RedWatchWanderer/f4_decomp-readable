@@ -6,25 +6,25 @@
 // @f4 0x141bc9a10
 extern "C" void* NiMalloc_uint64(uint32_t size);
 
-struct NiObjectGroup_ctor_Struct {
-    uint32_t unk00;
+struct NiObjectGroup {
+    uint32_t m_uiSize;
     uint32_t pad04;
-    void* unk08;
-    void* unk10;
-    uint32_t unk18;
+    void* m_pvBuffer;
+    void* m_pvFree;
+    uint32_t m_uiRefCount;
 };
 
-extern "C" NiObjectGroup_ctor_Struct* NiObjectGroup_ctor(NiObjectGroup_ctor_Struct* self, uint32_t size)
+extern "C" NiObjectGroup* NiObjectGroup_ctor(NiObjectGroup* self, uint32_t size)
 {
-    self->unk00 = size;
+    self->m_uiSize = size;
     if (size != 0) {
-        self->unk08 = NiMalloc_uint64(size);
+        self->m_pvBuffer = NiMalloc_uint64(size);
     } else {
-        self->unk08 = nullptr;
+        self->m_pvBuffer = nullptr;
     }
-    void* data = self->unk08;
-    self->unk18 = 0;
-    self->unk10 = data;
+    void* data = self->m_pvBuffer;
+    self->m_uiRefCount = 0;
+    self->m_pvFree = data;
     return self;
 }
 

@@ -3178,12 +3178,12 @@ void ModManager::ReportMod(Scaleform::GFx::Value& arModEntry)
 // @f4 0x140b698d0
 namespace ns_ModManager_StartModDownload {
 struct Movie;
-struct MovieValue;
+struct Value;
 struct ObjectInterface { void* methods; Movie* movie; };
-bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, const char*, MovieValue*, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, MovieValue*, void*);
+bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, const char*, Value*, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
 
-struct MovieValue {
+struct Value {
     ObjectInterface* objectInterface;
     enum ValueType { Undefined, Int = 3, StringType = 6, Boolean = 2, UInt = 4, Number = 5, DisplayObject = 10, Mask = 0x8f };
     ValueType type;
@@ -3198,11 +3198,11 @@ struct MovieValue {
     } data;
     void* movieState;
 
-    MovieValue() : objectInterface(0), type(Undefined) {}
+    Value() : objectInterface(0), type(Undefined) {}
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     ValueType Type() const { return static_cast<ValueType>(type & Mask); }
     const char* String() const { return IsManaged() ? *data.managedString : data.string; }
-    bool Get(const char* member, MovieValue& result) const {
+    bool Get(const char* member, Value& result) const {
         return Scaleform_GFx_Value_ObjectInterface_GetMember(objectInterface, data.object, member, &result, (type & Mask) == DisplayObject);
     }
     void Clear() {
@@ -3231,25 +3231,25 @@ extern ModService* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern const char* ModManager_strCKMDownloadFolder;
 uint64_t BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(ModService*, const char*, int32_t, int32_t, const char*, uint64_t, DownloadCallback);
 void ModManager_AddAsyncRequest(uint32_t, uint64_t, const char*);
-void ModManager_SubscribeToMod(MovieValue*);
+void ModManager_SubscribeToMod(Value*);
 
-void ModManager_StartModDownload(MovieValue* mod) {
-    MovieValue subscribed, syncing, progress;
+void ModManager_StartModDownload(Value* mod) {
+    Value subscribed, syncing, progress;
     mod->Get("subscribed", subscribed);
     mod->Get("subscribeSyncing", syncing);
     mod->Get("downloadProgress", progress);
-    if (!(syncing.Type() == MovieValue::Boolean && syncing.data.boolean) && progress.Type() != MovieValue::UInt) {
-        if (subscribed.Type() == MovieValue::Boolean && subscribed.data.boolean) {
-            MovieValue content, project, branch, upper, lower;
+    if (!(syncing.Type() == Value::Boolean && syncing.data.boolean) && progress.Type() != Value::UInt) {
+        if (subscribed.Type() == Value::Boolean && subscribed.data.boolean) {
+            Value content, project, branch, upper, lower;
             mod->Get("contentId", content);
             mod->Get("projectId", project);
             mod->Get("branchId", branch);
             mod->Get("fileSizeUpper", upper);
             mod->Get("fileSizeLower", lower);
             uint64_t size = (static_cast<uint64_t>(upper.data.integer) << 32) | lower.data.integer;
-            if (content.Type() == MovieValue::StringType &&
-                project.Type() == MovieValue::Int && project.data.signedInteger > -1 &&
-                branch.Type() == MovieValue::Int && branch.data.signedInteger > -1 && size) {
+            if (content.Type() == Value::StringType &&
+                project.Type() == Value::Int && project.data.signedInteger > -1 &&
+                branch.Type() == Value::Int && branch.data.signedInteger > -1 && size) {
                 FixedStringBuffer260 filename;
                 FormatFixedString260(&filename, "%s%s-%d.ckm", ModManager_strCKMDownloadFolder ? ModManager_strCKMDownloadFolder : "", content.String(), branch.data.signedInteger);
                 ModManager_AddAsyncRequest(11, BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, content.String(), project.data.signedInteger,
@@ -5126,7 +5126,7 @@ public:
     static BSSystemFile::ErrorCode BSSystemFile_DeleteFileA(const char* apPath);
 };
 
-struct BSSystemDirFindData
+struct _WIN32_FIND_DATAA
 {
     uint32_t dwFileAttributes;
     char pad04[0x28];
@@ -5143,7 +5143,7 @@ public:
     BSSystemFile::ErrorCode NextEntry(bool& abIsComplete);
 
     char pad000[0x110];
-    BSSystemDirFindData kFindData;
+    _WIN32_FIND_DATAA kFindData;
     char pad250[0x254 - 0x250];
     BSSystemFile::ErrorCode eLastError;
     char pad258[0x260 - 0x258];

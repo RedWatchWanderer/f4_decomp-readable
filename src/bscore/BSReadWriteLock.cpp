@@ -287,42 +287,42 @@ namespace ns_BSReadWriteLock_IsWritingThread {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // src: reasoned; a lock whose first 32 bits are the owning thread id
-struct Lock {
-    unsigned long owningThread;  // 00
+struct BSReadWriteLock {
+    unsigned long uiWriterThread;  // 00
 };
 
 // src: Windows import (GetCurrentThreadId); true when the calling thread owns the lock. Name unknown.
-bool BSReadWriteLock_IsWritingThread(const Lock* lock)
+bool BSReadWriteLock_IsWritingThread(const BSReadWriteLock* lock)
 {
-    return GetCurrentThreadId() == lock->owningThread;
+    return GetCurrentThreadId() == lock->uiWriterThread;
 }
 }   // namespace ns_BSReadWriteLock_IsWritingThread
 
 // @f4 0x141b10c50
 namespace ns_BSAutoReadAndWriteLock_ctor {
-struct Arg1;
-struct Object;
+struct BSReadWriteLock;
+struct BSAutoReadAndWriteLock;
 
-struct Arg1
+struct BSReadWriteLock
 {
-	unsigned int u0;
+	unsigned int uiWriterThread;
 };
 
-struct Object
+struct BSAutoReadAndWriteLock
 {
-	Arg1* p0;
+	BSReadWriteLock* rLock;
 };
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-void BSReadWriteLock_LockForWrite(Arg1*);
-void BSReadWriteLock_LockForReadAndWrite(Arg1*);
+void BSReadWriteLock_LockForWrite(BSReadWriteLock*);
+void BSReadWriteLock_LockForReadAndWrite(BSReadWriteLock*);
 
-Object* BSAutoReadAndWriteLock_ctor(Object* apThis, Arg1* apArg1)
+BSAutoReadAndWriteLock* BSAutoReadAndWriteLock_ctor(BSAutoReadAndWriteLock* apThis, BSReadWriteLock* apArg1)
 {
-	apThis->p0 = apArg1;
+	apThis->rLock = apArg1;
 	unsigned int r0 = (unsigned int)GetCurrentThreadId();
-	Arg1* v0 = apThis->p0;
-	if ((unsigned int)r0 == apArg1->u0)
+	BSReadWriteLock* v0 = apThis->rLock;
+	if ((unsigned int)r0 == apArg1->uiWriterThread)
 	{
 	BSReadWriteLock_LockForWrite(v0);
 	return apThis;

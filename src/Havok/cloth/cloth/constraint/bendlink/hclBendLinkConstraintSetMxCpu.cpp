@@ -192,29 +192,29 @@ Elem* hkAllocateStack_hkMxVectorf_4(int numElems) {
 namespace ns_hkDeallocateStack_hkMxVectorf_4 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct ThreadScrapBlock
+struct hkLifoAllocator
 {
     uint64_t unk00;
-    uint64_t unk08;
-    int32_t maxSize;
+    uint64_t m_impl;
+    int32_t m_slabSize;
     uint32_t unk14;
-    char* top;
-    uint64_t unk20;
-    char* base;
+    char* m_cur;
+    uint64_t m_end;
+    char* m_firstNonLifoEnd;
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkLifoAllocator_slowBlockFree(ThreadScrapBlock* block, void* mem, int size);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* block, void* mem, int size);
 
 void hkDeallocateStack_hkMxVectorf_4(void* mem, int count)
 {
     int size = (count * 64 + 127) & ~127;
-    ThreadScrapBlock* block = (ThreadScrapBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkLifoAllocator* block = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (size + 15) & ~15;
-    if (size <= block->maxSize && (char*)mem + aligned == block->top && block->base != mem)
+    if (size <= block->m_slabSize && (char*)mem + aligned == block->m_cur && block->m_firstNonLifoEnd != mem)
     {
-        block->top = (char*)mem;
+        block->m_cur = (char*)mem;
         return;
     }
     hkLifoAllocator_slowBlockFree(block, mem, aligned);

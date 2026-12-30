@@ -760,22 +760,22 @@ public:
 
 
 // The save-game reader.
-class Reader
+class BGSLoadGameBuffer
 {
 public:
     virtual void Unk_00();
     virtual uint8_t GetVersion();
 };
 
-void BGSLoadGameBuffer_LoadDataEndian(Reader* reader, void* destination, uint32_t size, uint32_t align);
-void BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* value);
-uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(Reader* reader);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* reader, void* destination, uint32_t size, uint32_t align);
+void BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* reader, uint32_t* value);
+uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadGameBuffer* reader);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(Reader* reader, uint32_t* formID);
-void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(Reader* reader, uint32_t* value);
+void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* reader, uint32_t* formID);
+void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* reader, uint32_t* value);
 
 // Reads a form ID from the reader and resolves it.
-inline TESForm* ReadForm(Reader* reader)
+inline TESForm* ReadForm(BGSLoadGameBuffer* reader)
 {
     uint32_t formID = 0;
     BGSLoadGameBuffer_LoadFormID(reader, &formID);
@@ -789,62 +789,62 @@ struct FormIDArray
     BSTArrayBase base;          // 10
 };
 
-struct Record
+struct Crime
 {
-    uint32_t unk00;                 // 00
-    uint32_t unk04;                 // 04
-    uint32_t unk08;                 // 08
-    uint32_t unk0c;                 // 0C
-    uint8_t unk10;                  // 10
-    TESBoundObject* boundObject;    // 18
-    uint32_t unk20;                 // 20
-    FormIDArray formIDs;  // 28
-    TESForm* form;                  // 40
-    uint32_t unk48;                 // 48
-    uint8_t unk4c;                  // 4C
-    uint32_t unk50;                 // 50
-    uint32_t unk54;                 // 54
-    uint32_t unk58;                 // 58
-    TESFaction* faction;            // 60
-    uint8_t unk68;                  // 68
-    uint16_t unk6a;                 // 6A
-    uint32_t unk6c;                 // 6C
-    uint32_t unk70;                 // 70
-    uint8_t unk74;                  // 74
-    uint32_t unk78;                 // 78
+    uint32_t iRefCount;                 // 00
+    uint32_t ecrime;                 // 04
+    uint32_t hCrimetarget;                 // 08
+    uint32_t hCriminal;                 // 0C
+    uint8_t breported;                  // 10
+    TESBoundObject* pObjectStolen;    // 18
+    uint32_t iNumberstolen;                 // 20
+    FormIDArray pActorsknowofCrime;  // 28
+    TESForm* pOwnership;                  // 40
+    uint32_t iCrimeNumber;                 // 48
+    uint8_t bguardrespond;                  // 4C
+    uint32_t iCrimeStamp;                 // 50
+    uint32_t fCrimeTimeStamp;                 // 54
+    uint32_t iCrimeGoldAdded;                 // 58
+    TESFaction* pCrimeFaction;            // 60
+    uint8_t bCanNotRemove;                  // 68
+    uint16_t iNumberComments;                 // 6A
+    uint32_t iValue;                 // 6C
+    uint32_t fWeight;                 // 70
+    uint8_t bProcessed;                  // 74
+    uint32_t iCrimeDay;                 // 78
 };
 
-void AITimeStamp_LoadGame(uint32_t* field, Reader* reader);
+void AITimeStamp_LoadGame(uint32_t* field, BGSLoadGameBuffer* reader);
 void BSTArray_SetSize_Actor(FormIDArray* array, uint32_t count);
 
-void Crime_LoadGame(Record* record, Reader* reader)
+void Crime_LoadGame(Crime* record, BGSLoadGameBuffer* reader)
 {
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk00, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk04, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk10, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk20, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk48, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk4c, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk50, 4, 4);
-    AITimeStamp_LoadGame(&record->unk54, reader);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &record->unk08);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(reader, &record->unk0c);
-    record->boundObject = dynamic_cast<TESBoundObject*>(ReadForm(reader));
-    record->form = ReadForm(reader);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->iRefCount, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->ecrime, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->breported, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->iNumberstolen, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->iCrimeNumber, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bguardrespond, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->iCrimeStamp, 4, 4);
+    AITimeStamp_LoadGame(&record->fCrimeTimeStamp, reader);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &record->hCrimetarget);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(reader, &record->hCriminal);
+    record->pObjectStolen = dynamic_cast<TESBoundObject*>(ReadForm(reader));
+    record->pOwnership = ReadForm(reader);
 
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(reader);
-    BSTArray_SetSize_Actor(&record->formIDs, count);
+    BSTArray_SetSize_Actor(&record->pActorsknowofCrime, count);
     for (uint32_t i = 0; i < count; ++i)
-        BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(reader, &((uint32_t*)record->formIDs.heap.data)[i]);
+        BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(reader, &((uint32_t*)record->pActorsknowofCrime.heap.data)[i]);
 
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk58, 4, 4);
-    record->faction = dynamic_cast<TESFaction*>(ReadForm(reader));
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk68, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk6a, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->iCrimeGoldAdded, 4, 4);
+    record->pCrimeFaction = dynamic_cast<TESFaction*>(ReadForm(reader));
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bCanNotRemove, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->iNumberComments, 2, 2);
     if (reader->GetVersion() >= 0x1B)
-        BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk74, 1, 1);
+        BGSLoadGameBuffer_LoadDataEndian(reader, &record->bProcessed, 1, 1);
     if (reader->GetVersion() >= 0x22)
-        BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk78, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(reader, &record->iCrimeDay, 4, 4);
 }
 }   // namespace ns_Crime_LoadGame
 
@@ -1063,14 +1063,14 @@ void AlarmPackage::Copy(TESForm * apCopy)
 
 // @f4 0x140f51320
 namespace ns_AlarmPackage_AddCrime {
-struct Object;
+struct AlarmPackage;
 struct Result1;
 
-struct Object
+struct AlarmPackage
 {
 	char pad00[0xc8];
-	unsigned __int64 uc8;
-	unsigned __int64 ud0;
+	unsigned __int64 Crimes_m_item;
+	unsigned __int64 Crimes_m_pkNext;
 };
 
 struct Result1
@@ -1083,11 +1083,11 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void AlarmPackage_AddCrime(Object* apThis, unsigned __int64 auiArg1)
+void AlarmPackage_AddCrime(AlarmPackage* apThis, unsigned __int64 auiArg1)
 {
 	if (auiArg1)
 	{
-	if (apThis->uc8)
+	if (apThis->Crimes_m_item)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -1097,7 +1097,7 @@ void AlarmPackage_AddCrime(Object* apThis, unsigned __int64 auiArg1)
 	Result1* v1;
 	if (r1)
 	{
-	unsigned __int64 uc82 = apThis->uc8;
+	unsigned __int64 uc82 = apThis->Crimes_m_item;
 	r1->u8 = 0;
 	r1->u0 = (unsigned __int64)uc82;
 	v1 = (Result1*)r1;
@@ -1106,13 +1106,13 @@ void AlarmPackage_AddCrime(Object* apThis, unsigned __int64 auiArg1)
 	{
 	v1 = 0;
 	}
-	unsigned __int64 ud02 = apThis->ud0;
+	unsigned __int64 ud02 = apThis->Crimes_m_pkNext;
 	v1->u8 = ud02;
-	apThis->ud0 = (unsigned __int64)v1;
-	apThis->uc8 = auiArg1;
+	apThis->Crimes_m_pkNext = (unsigned __int64)v1;
+	apThis->Crimes_m_item = auiArg1;
 	return;
 	}
-	apThis->uc8 = auiArg1;
+	apThis->Crimes_m_item = auiArg1;
 	}
 }
 }   // namespace ns_AlarmPackage_AddCrime

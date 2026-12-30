@@ -481,29 +481,29 @@ extern const char str_empty_54[];
 extern const char str_empty_43[];
 extern hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
-class PathBuf;
-extern void hkStringBuf_ctor_char(PathBuf *self, const char *s);
-extern unsigned int hkStringBuf_startsWith(const PathBuf *self, const char *s);
-class PathBuf {
+class hkStringBuf;
+extern void hkStringBuf_ctor_char(hkStringBuf *self, const char *s);
+extern unsigned int hkStringBuf_startsWith(const hkStringBuf *self, const char *s);
+class hkStringBuf {
 public:
-  PathBuf(const char *s) { hkStringBuf_ctor_char(this, s); }
-  ~PathBuf() {
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-      getTempAllocator().bufFree(m_data, m_capacityAndFlags & 0x3fffffff);
+  hkStringBuf(const char *s) { hkStringBuf_ctor_char(this, s); }
+  ~hkStringBuf() {
+    m_string_m_size = 0;
+    if (m_string_m_capacityAndFlags >= 0) {
+      getTempAllocator().bufFree(m_data, m_string_m_capacityAndFlags & 0x3fffffff);
     }
   }
   unsigned int startsWith(const char *s) const { return hkStringBuf_startsWith(this, s); }
-  int getLength() const { return m_size - 1; }
+  int getLength() const { return m_string_m_size - 1; }
   const char *cString() const { return m_data; }
   char *m_data;
-  int m_size;
-  int m_capacityAndFlags;
+  int m_string_m_size;
+  int m_string_m_capacityAndFlags;
   char m_inplace[128];
 };
 // src: PC_PDB_2019 0x1419928c0
 bool hkbProjectAssetManager_isPathAbsolute(const char *path) {
-  PathBuf buf(path);
+  hkStringBuf buf(path);
   bool result;
   if (buf.getLength() == 0) {
     result = false;

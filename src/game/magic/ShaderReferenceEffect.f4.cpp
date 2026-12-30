@@ -33,11 +33,11 @@ struct PtrArray {
     }
 };
 
-struct IdPair {
+struct BSSoundHandle {
     int32_t id;
     uint8_t flagA;
     uint8_t flagB;
-    IdPair() : id(-1), flagA(0), flagB(0) {}
+    BSSoundHandle() : id(-1), flagA(0), flagB(0) {}
 };
 
 struct TailData {
@@ -55,9 +55,9 @@ public:
     uint8_t unk08[0x40];
 };
 
-class EffectData_BSMagicShaderParticles_ctor {
+class BSMagicShaderParticles {
 public:
-    EffectData_BSMagicShaderParticles_ctor();
+    BSMagicShaderParticles();
     uint8_t unk00[0x20];
 };
 
@@ -71,12 +71,12 @@ public:
     ShaderReferenceEffect();
     virtual ~ShaderReferenceEffect();
 
-    EffectData_BSMagicShaderParticles_ctor data48;    // +0x48
+    BSMagicShaderParticles data48;    // +0x48
     PtrArray array68;                   // +0x68
     PtrArray array80;                   // +0x80
     PtrArray array98;                   // +0x98
     PtrArray arrayB0;                   // +0xb0
-    IdPair ids;
+    BSSoundHandle ids;
     NiTexture* spTextureShaderTexture_m_pObject;
     NiTexture* spTextureBlockOutTexture_m_pObject;
     NiTexture* spTexturePaletteTexture_m_pObject;

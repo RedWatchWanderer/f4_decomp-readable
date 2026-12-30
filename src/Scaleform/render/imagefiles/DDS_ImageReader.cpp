@@ -27,15 +27,15 @@ SharedInitTarget* SharedInitTarget::Scaleform_Render_FileHeaderReader_4_ctor(voi
 namespace ns_Scaleform_Render_DDS_DDSFileImageSource_ctor {
 extern uint8_t Scaleform_Render_DDS_DDSFileImageSource_vftable;
 
-struct PackedQword {
+struct DDSHeaderInfo {
     uint8_t storage[8];
-    PackedQword& operator=(uint64_t value) {
+    DDSHeaderInfo& operator=(uint64_t value) {
         *reinterpret_cast<uint64_t*>(storage) = value;
         return *this;
     }
 };
 
-struct State {
+struct DDSFileImageSource {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
@@ -47,11 +47,11 @@ struct State {
     uint8_t unk39;
     uint8_t unk3a;
     uint8_t unk3b;
-    PackedQword field3c;
-    PackedQword field44;
-    PackedQword field4c;
-    PackedQword field54;
-    PackedQword field5c;
+    DDSHeaderInfo field3c;
+    DDSHeaderInfo field44;
+    DDSHeaderInfo field4c;
+    DDSHeaderInfo field54;
+    DDSHeaderInfo field5c;
     uint8_t field64;
     uint8_t field65;
     uint8_t field66;
@@ -63,9 +63,9 @@ struct State {
     uint8_t field6c;
 };
 
-void Scaleform_Render_FileImageSource_ctor(State* object, void* arg1, void* arg2, uint32_t arg3);
+void Scaleform_Render_FileImageSource_ctor(DDSFileImageSource* object, void* arg1, void* arg2, uint32_t arg3);
 
-State* Scaleform_Render_DDS_DDSFileImageSource_ctor(State* object, void* file, void* format)
+DDSFileImageSource* Scaleform_Render_DDS_DDSFileImageSource_ctor(DDSFileImageSource* object, void* file, void* format)
 {
     Scaleform_Render_FileImageSource_ctor(object, file, format, 0);
     object->flag38 = 0;
@@ -111,11 +111,11 @@ extern "C" void Scaleform_Render_FileImageSource_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_DDS_DDSFileImageSource_vftable;
 
-struct Cls {
+struct DDSFileImageSource {
     void* vtable;
 };
 
-extern "C" Cls* Scaleform_Render_DDS_DDSFileImageSource_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" DDSFileImageSource* Scaleform_Render_DDS_DDSFileImageSource_scalar_deleting_dtor(DDSFileImageSource* self, uint32_t flags)
 {
     self->vtable = &Scaleform_Render_DDS_DDSFileImageSource_vftable;
     Scaleform_Render_FileImageSource_dtor(self);

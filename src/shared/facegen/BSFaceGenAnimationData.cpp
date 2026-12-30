@@ -543,23 +543,23 @@ float BSFaceGenAnimationData_GetSpeechDelay()
 
 // @f4 0x140668800
 namespace ns_BSFaceGenAnimationData_ResetCurrentMorphsForDeath {
-struct Object;
+struct BSFaceGenAnimationData;
 
-struct Object
+struct BSFaceGenAnimationData
 {
 	char pad00[0x2a8];
-	unsigned int u2a8;
-	float f2ac;
+	unsigned int eBlinkState;
+	float fBlinkTime;
 };
 
 unsigned __int64 BSFaceGenAnimationData_ResetCurrentMorphs();
 
-void BSFaceGenAnimationData_ResetCurrentMorphsForDeath(Object* apThis, float afArg1)
+void BSFaceGenAnimationData_ResetCurrentMorphsForDeath(BSFaceGenAnimationData* apThis, float afArg1)
 {
 	unsigned __int64 resetCurrentMorphs = BSFaceGenAnimationData_ResetCurrentMorphs();
 	unsigned __int64 v0 = resetCurrentMorphs;
-	apThis->u2a8 = 5;
-	apThis->f2ac = afArg1;
+	apThis->eBlinkState = 5;
+	apThis->fBlinkTime = afArg1;
 }
 }   // namespace ns_BSFaceGenAnimationData_ResetCurrentMorphsForDeath
 
@@ -572,7 +572,7 @@ extern float fVATSEmotionTransitionTime_uValue_str;
 int FaceEmotionalIdles_TransitionToState(void* arg, void* field, float tolerance);
 void BSFixedString_operator_assign(void* target, void* arg);
 
-struct Owner
+struct BSFaceGenAnimationData
 {
     uint8_t unk000[0x2a4];
     uint8_t field2a4;
@@ -580,7 +580,7 @@ struct Owner
     uint8_t target2d0;
 };
 
-bool BSFaceGenAnimationData_TransitionToExpression(Owner* owner, void* arg)
+bool BSFaceGenAnimationData_TransitionToExpression(BSFaceGenAnimationData* owner, void* arg)
 {
     void* global = BSTSingletonSDMBase_pinstanceS_VATS;
     float tolerance = fDefaultEmotionTransitionTime_uValue_str;
@@ -600,9 +600,9 @@ bool BSFaceGenAnimationData_TransitionToExpression(Owner* owner, void* arg)
 
 // @f4 0x140668980
 namespace ns_BSFaceGenAnimationData_GetEmotionalExpression {
-struct Object;
+struct BSFaceGenAnimationData;
 
-struct Object
+struct BSFaceGenAnimationData
 {
     uint8_t pad0[0x2a4];
     unsigned char m8; // +0x8
@@ -610,7 +610,7 @@ struct Object
 
 void FaceEmotionalIdles_GetCurrentExpression(void*);
 
-void BSFaceGenAnimationData_GetEmotionalExpression(Object* apArg1)
+void BSFaceGenAnimationData_GetEmotionalExpression(BSFaceGenAnimationData* apArg1)
 {
     FaceEmotionalIdles_GetCurrentExpression(&apArg1->m8);
 }
@@ -622,20 +622,20 @@ extern "C" void BSResource_RHandleType_operator_assign_TESObjectREFR(void* self)
 extern "C" void FaceEmotionalIdles_TransitionForDialogue(void* a, void* b, float c);
 extern "C" void FaceEmotionalIdles_TransitionToState(void* a, void* b, float c);
 
-struct Cls {
+struct BSFaceGenAnimationData {
     uint8_t unk00[0x2a0];
-    uint32_t unk2a0;
+    uint32_t fCurrentSpeechTime;
     uint8_t unk2a4[0x1c];
-    void* unk2c0;
+    void* hLipSynchAnim;
     uint8_t unk2c8[8];
     uint8_t unk2d0[0x10];
-    uint32_t unk2e0;
+    uint32_t ucLipSynchState;
 };
 
-extern "C" void BSFaceGenAnimationData_SetLipSynchAnimResource(Cls* self)
+extern "C" void BSFaceGenAnimationData_SetLipSynchAnimResource(BSFaceGenAnimationData* self)
 {
-    BSResource_RHandleType_operator_assign_TESObjectREFR(&self->unk2c0);
-    void* p = self->unk2c0;
+    BSResource_RHandleType_operator_assign_TESObjectREFR(&self->hLipSynchAnim);
+    void* p = self->hLipSynchAnim;
     if (p != nullptr) {
         uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0xc);
         v &= 0x70000000U;
@@ -643,14 +643,14 @@ extern "C" void BSFaceGenAnimationData_SetLipSynchAnimResource(Cls* self)
         v += 0xd0000000U;
         if ((v & 0xefffffffU) == 0) {
             FaceEmotionalIdles_TransitionForDialogue(&self->unk2d0, &self->unk2a4, 0.5f);
-            self->unk2e0 = 1;
-            self->unk2a0 = 0;
+            self->ucLipSynchState = 1;
+            self->fCurrentSpeechTime = 0;
             return;
         }
     }
-    if (self->unk2e0 != 3U) {
+    if (self->ucLipSynchState != 3U) {
         FaceEmotionalIdles_TransitionToState(&self->unk2d0, &self->unk2a4, 0.1f);
-        self->unk2e0 = 2;
+        self->ucLipSynchState = 2;
     }
 }
 }   // namespace ns_BSFaceGenAnimationData_SetLipSynchAnimResource
@@ -686,7 +686,7 @@ namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAni
 extern float fBlendInTimeAtStartOfLine_uValue_str;
 extern float fBlendOutTimeAtEndOfLine_uValue_str;
 
-struct Result
+struct UpdateChannelsFromLipFile
 {
     uint64_t unknown000;
     uint64_t unknown008;
@@ -699,7 +699,7 @@ struct Result
     uint32_t unknown030;
 };
 
-Result* BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData(Result* object, uint64_t first, uint64_t second, uint64_t third, uint32_t value, float number)
+UpdateChannelsFromLipFile* BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData(UpdateChannelsFromLipFile* object, uint64_t first, uint64_t second, uint64_t third, uint32_t value, float number)
 {
     object->unknown000 = first;
     object->unknown008 = second;
@@ -719,7 +719,7 @@ namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX {
 extern float fBlendInTimeAtStartOfLine_uValue_str;
 extern float fBlendOutTimeAtEndOfLine_uValue_str;
 
-struct BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX_Result
+struct UpdateChannelsFromLipFile
 {
     uint64_t field000;
     uint64_t field008;
@@ -732,7 +732,7 @@ struct BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX_Result
     uint32_t field030;
 };
 
-BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX_Result* BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX(BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX_Result* object, uint64_t value000, uint64_t value008, uint64_t value010, uint32_t value020, float value024, uint64_t value018, uint32_t value030)
+UpdateChannelsFromLipFile* BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX(UpdateChannelsFromLipFile* object, uint64_t value000, uint64_t value008, uint64_t value010, uint32_t value020, float value024, uint64_t value018, uint32_t value030)
 {
     object->field000 = value000;
     object->field008 = value008;

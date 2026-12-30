@@ -160,7 +160,7 @@ public:
 void BSTArray_DestructItems_CellVisibilityDataRecord(ItemArray* array, uint32_t first, uint32_t count) throw();
 void BSTArray_CopyTo_BSPrecomputedVisibility(void* target, ItemArray* array) throw();
 
-struct Owner
+struct TomeCollection
 {
     char pad00[0x10];
     ItemArray items;  // 0x10
@@ -168,7 +168,7 @@ struct Owner
     void BSPrecomputedVisibility_TomeCollection_SetCellVisibilityData(void* target);
 };
 
-void Owner::BSPrecomputedVisibility_TomeCollection_SetCellVisibilityData(void* target)
+void TomeCollection::BSPrecomputedVisibility_TomeCollection_SetCellVisibilityData(void* target)
 {
     ScopedMemoryContext memoryContext(0x27);
     ItemArray* array = &items;
@@ -1305,15 +1305,15 @@ void MultiCellVisibilityData::UnregisterDynamicObject(NiAVObject* ap3D) {
 
 // @f4 0x1427af6c0
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_Update {
-struct CRITICAL_SECTION {
-  void *debug;
+struct _RTL_CRITICAL_SECTION {
+  void *DebugInfo;
   long count, recursion;
-  void *owner;
-  void *semaphore;
-  size_t spin;
+  void *OwningThread;
+  void *LockSemaphore;
+  size_t SpinCount;
 };
-extern "C" __declspec(dllimport) void EnterCriticalSection(CRITICAL_SECTION *);
-extern "C" __declspec(dllimport) void LeaveCriticalSection(CRITICAL_SECTION *);
+extern "C" __declspec(dllimport) void EnterCriticalSection(_RTL_CRITICAL_SECTION *);
+extern "C" __declspec(dllimport) void LeaveCriticalSection(_RTL_CRITICAL_SECTION *);
 extern "C" __declspec(dllimport) void Sleep(unsigned long);
 
 extern __declspec(thread) unsigned etMemContextS;
@@ -1343,7 +1343,7 @@ public:
 };
 
 struct BSCriticalSection {
-  CRITICAL_SECTION section;
+  _RTL_CRITICAL_SECTION section;
   void Lock() { EnterCriticalSection(&section); }
   void Unlock() { LeaveCriticalSection(&section); }
 };
@@ -1787,14 +1787,14 @@ struct MemoryContextScope
     uint32_t previous;
 };
 
-struct Owner
+struct TomeCollectionBuildTask
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
     BSTSmartPointer<Node_BSPrecomputedVisibility_TomeCollection_ctor> node;
@@ -1804,7 +1804,7 @@ struct Owner
     void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_Run();
 };
 
-void Owner::BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_Run()
+void TomeCollectionBuildTask::BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_Run()
 {
     MemoryContextScope context(39);
     BSTSmartPointer<Node_BSPrecomputedVisibility_TomeCollection_ctor> created(new Node_BSPrecomputedVisibility_TomeCollection_ctor());

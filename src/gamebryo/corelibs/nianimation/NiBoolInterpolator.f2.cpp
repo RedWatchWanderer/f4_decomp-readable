@@ -5,7 +5,7 @@
 extern unsigned char NiInterpolator_INVALID_BOOL;
 int __cdecl NiBoolKey_GenInterp(float fValue, void* uiArg1, unsigned int uiArg2, unsigned int uiArg3,
                                   void* pArg4, unsigned char ucArg5);
-struct BoolKeyData
+struct NiBoolData
 {
     unsigned char prefix[0x10];
     unsigned int unk08;
@@ -13,17 +13,17 @@ struct BoolKeyData
     unsigned int unk10;
     unsigned char unk14;
 };
-struct BoolInterpolator
+struct NiBoolInterpolator
 {
     unsigned char prefix[0x10];
     float unk08;
     unsigned int reserved;
     unsigned char unk0c;
-    BoolKeyData* unk10;
+    NiBoolData* unk10;
     unsigned char unk14;
     bool __thiscall NiBoolInterpolator_Update_bool(float fValue, int iValue, unsigned char* pOut);
 };
-bool __thiscall BoolInterpolator::NiBoolInterpolator_Update_bool(float fValue, int iValue, unsigned char* pucOut)
+bool __thiscall NiBoolInterpolator::NiBoolInterpolator_Update_bool(float fValue, int iValue, unsigned char* pucOut)
 
 {
 
@@ -47,7 +47,7 @@ bool __thiscall BoolInterpolator::NiBoolInterpolator_Update_bool(float fValue, i
 
     }
 
-    BoolKeyData* pData = unk10;
+    NiBoolData* pData = unk10;
 
     if (pData != 0)
 

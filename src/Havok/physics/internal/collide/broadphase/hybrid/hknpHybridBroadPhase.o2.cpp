@@ -809,12 +809,12 @@ struct hkLifoAllocator {
     }
 };
 
-struct Element {
+struct hknpBodyId {
     char bytes[0x4];
 };
 
 struct Buffer {
-    Element* m_p;  // 00
+    hknpBodyId* m_p;  // 00
     int m_size;       // 08
 };
 
@@ -823,7 +823,7 @@ struct Buffer {
 void hkLocalBuffer_hknpBodyId_dtor(Buffer* buffer)
 {
     void* p = buffer->m_p;
-    int numBytes = (buffer->m_size * (int)sizeof(Element) + 127) & ~127;
+    int numBytes = (buffer->m_size * (int)sizeof(hknpBodyId) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(p, numBytes);
 }
 }   // namespace ns_hkLocalBuffer_hknpBodyId_dtor

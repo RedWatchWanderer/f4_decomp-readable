@@ -149,26 +149,26 @@ public:
 static inline Actor *AsActor(TESObjectREFR *apRef) {
   return apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0;
 }
-struct InitWornData {
-  TESObjectREFR *pRef;
+struct InitWornFunctor {
+  TESObjectREFR *rRef;
   const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &spBiped;
   char unknown[0x11];
-  bool bEquippedWeapon;
+  bool bOK;
 };
 struct InitWornWeaponSlot {
   const BGSObjectInstanceT<TESObjectWEAP> &arObject;
-  InitWornData &arData;
+  InitWornFunctor &arData;
   bool operator()(unsigned auiSlotIndex) const {
     const BGSEquipSlot *slot = BGSEquipType::GetEquipSlot(arObject, auiSlotIndex);
     BGSEquipIndex equipIndex;
-    TESObjectREFR *ref = arData.pRef;
+    TESObjectREFR *ref = arData.rRef;
     if (slot) {
       TESRace *race = ref->GetVisualsRace();
       equipIndex = race ? race->GetEquipIndex(slot) : BGSEquipIndex();
     }
     arData.spBiped.pPtr->SetBipedWeapon(arObject, equipIndex);
-    arData.bEquippedWeapon = true;
-    Actor *actor = AsActor(arData.pRef);
+    arData.bOK = true;
+    Actor *actor = AsActor(arData.rRef);
     if (actor && actor->pCurrentProcess && actor->pCurrentProcess->GetEquippedItem(slot) != arObject)
       actor->pCurrentProcess->SetEquippedItem(actor, arObject, slot);
     return true;

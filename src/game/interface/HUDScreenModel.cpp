@@ -52,38 +52,38 @@ void HUDScreenModel_dtor(void* self)
 
 // @f4 0x140a03020
 namespace ns_HUDScreenModel_ProcessEvent {
-struct HUDItem;
-struct HUDItemTable;
+struct Renderer;
+struct BSFixedString;
 
-extern HUDItemTable* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern BSFixedString* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-HUDItem* Interface3D_Renderer_GetByName(HUDItemTable* table);
-bool UI_CustomRendererHasQuads(HUDItemTable* table, HUDItemTable* screenData);
-void Interface3D_Renderer_Enable(HUDItem* item, bool value);
-void Interface3D_Renderer_Disable(HUDItem* item);
+Renderer* Interface3D_Renderer_GetByName(BSFixedString* table);
+bool UI_CustomRendererHasQuads(BSFixedString* table, BSFixedString* screenData);
+void Interface3D_Renderer_Enable(Renderer* item, bool value);
+void Interface3D_Renderer_Disable(Renderer* item);
 
-struct HUDItem {
+struct Renderer {
     uint8_t padding[0x4c];
-    bool enabled;
+    bool bEnabled;
 };
 
-struct HUDItemTable {
+struct BSFixedString {
 };
 
 struct HUDScreenModel {
     uint8_t padding[0x10];
-    HUDItemTable data;
+    BSFixedString data;
 };
 
 // HUDScreenModel virtual function slot 1: refresh the highlighted item state.
 int HUDScreenModel_ProcessEvent(HUDScreenModel* self)
 {
-    HUDItemTable* data = &self->data;
-    HUDItem* item = Interface3D_Renderer_GetByName(data);
+    BSFixedString* data = &self->data;
+    Renderer* item = Interface3D_Renderer_GetByName(data);
     if (item == nullptr)
         return 0;
     bool state = UI_CustomRendererHasQuads(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, data);
-    if (state == item->enabled)
+    if (state == item->bEnabled)
         return 0;
     if (state)
         Interface3D_Renderer_Enable(item, false);
@@ -97,7 +97,7 @@ int HUDScreenModel_ProcessEvent(HUDScreenModel* self)
 namespace ns_HUDScreenModel_InitModel {
 struct HUDScreenModel;
 struct Object2;
-struct Object3;
+struct NiNode;
 struct Object4;
 struct Object5;
 
@@ -112,10 +112,10 @@ struct HUDScreenModel
 struct Object2
 {
     uint8_t pad0[0x20];
-    Object3* m20;
+    NiNode* m20;
 };
 
-struct Object3
+struct NiNode
 {
     virtual void vf0();
     virtual void vf1();

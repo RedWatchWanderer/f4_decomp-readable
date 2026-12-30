@@ -272,13 +272,13 @@ public:
 };
 
 // A project string entry. Its character pointer carries a low tag bit that the accessor strips.
-class hkbProjectString
+class hkbProjectStringData
 {
 public:
     char   m_pad00[0x50];
-    char*  m_pTaggedString;   // 0x50
+    char*  m_animationPath;   // 0x50
 
-    char const* GetText() const { return (char const*)((uintptr_t)m_pTaggedString & ~(uintptr_t)1); }
+    char const* GetText() const { return (char const*)((uintptr_t)m_animationPath & ~(uintptr_t)1); }
 };
 
 // The project data: the string entry table and the animation database entry the loader reads.
@@ -286,17 +286,17 @@ class hkbProjectData
 {
 public:
     char               m_pad00[0x20];
-    hkbProjectString*  m_pStrings;   // 0x20
+    hkbProjectStringData*  m_pStrings;   // 0x20
     char               m_pad28[0xb0 - 0x28];
     void*              m_pDBEntry;   // 0xb0
 };
 
 // The setup's animation database holder.
-class hkbSetupDB
+class hkbCharacterData
 {
 public:
     char   m_pad00[0xb0];
-    void*  m_pDBEntry;   // 0xb0
+    void*  m_stringData;   // 0xb0
 };
 
 // The character setup: the generator output/behavior graph pointers and the database holder.
@@ -308,7 +308,7 @@ public:
     hkaSkeleton*         m_field20;   // 0x20
     char          m_pad28[0x38 - 0x28];
     hkbAnimationBindingSet*         m_field38;   // 0x38
-    hkbSetupDB*   m_pDB;       // 0x40
+    hkbCharacterData*   m_pDB;       // 0x40
 };
 
 class hkbCharacter
@@ -355,7 +355,7 @@ unsigned int BShkbUtils_LinkClipsAndSetupAnimationBindings(char const* apProject
 
     void*             pField20 = arCharacter.m_setup->m_field20;
     hkbBehaviorGraph* behaviorGraph = arCharacter.m_behaviorGraph;
-    hkbSetupDB*       pDB = arCharacter.m_setup->m_pDB;
+    hkbCharacterData*       pDB = arCharacter.m_setup->m_pDB;
     hkbProjectData*   projectData = arCharacter.m_projectData;
 
     hkbAnimationBindingSet* bindingSet = arCharacter.accessAnimationBindingSet();
@@ -364,9 +364,9 @@ unsigned int BShkbUtils_LinkClipsAndSetupAnimationBindings(char const* apProject
     hkbProjectData* __restrict pd = projectData;
     FilePathUtilities::Join(apProjectRootPath, pd->m_pStrings->GetText(), path);
 
-    if (pDB->m_pDBEntry)
+    if (pDB->m_stringData)
     {
-        LoadClipsHelper(pDB->m_pDBEntry, bindingSet, loader, behaviorGraph, path.c_str(),
+        LoadClipsHelper(pDB->m_stringData, bindingSet, loader, behaviorGraph, path.c_str(),
                       &arAnnotationToEventIdMap, pField20, &arbHasUserControlledGenerators);
     }
 
@@ -398,65 +398,65 @@ void BShkbUtils_SetupGlobalTransitionData(void* apArg1)
 
 // @f4 0x1417039f0
 namespace ns_BShkbUtils_LinkSubBehavior {
-struct State
+struct hkbBehaviorGraph
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator;
+    uint64_t m_data;
+    uint64_t m_template;
+    uint64_t m_rootGeneratorClone;
+    uint64_t m_activeNodes;
+    uint64_t m_globalTransitionData;
+    uint64_t m_eventIdMap;
+    uint64_t m_attributeIdMap;
+    uint64_t m_variableIdMap;
+    uint64_t m_characterPropertyIdMap;
+    uint64_t m_variableValueSet;
+    uint64_t m_nodeTemplateToCloneMap;
+    uint64_t m_stateListenerTemplateToCloneMap;
+    uint64_t m_recentlyCreatedClones_m_data;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t m_nodePartitionInfo;
     uint64_t unk140;
-    uint64_t unk148;
+    uint64_t m_intermediateOutputSizes_m_data;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t m_jobs_m_data;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t m_allPartitionMemory_m_data;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t m_internalToRootVariableIdMap_m_data;
     uint64_t unk180;
-    uint64_t unk188;
+    uint64_t m_internalToCharacterCharacterPropertyIdMap_m_data;
     uint64_t unk190;
-    uint64_t unk198;
+    uint64_t m_internalToRootAttributeIdMap_m_data;
     uint64_t unk1a0;
     uint8_t unk1a8;
     uint8_t unk1a9;
-    uint8_t unk1aa;
-    bool unk1ab;
+    uint8_t m_isActive;
+    bool m_isLinked;
 };
 
 struct Expression
@@ -512,21 +512,21 @@ struct Functor
 
 extern const void* const CompileExpressionFunctor_vftable[];
 
-void BShkbUtils_LinkSubBehaviorSymbols(State* state);
-void LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(State* state, void* source, uint8_t flag, uint8_t value, uint8_t flag2);
+void BShkbUtils_LinkSubBehaviorSymbols(hkbBehaviorGraph* state);
+void LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(hkbBehaviorGraph* state, void* source, uint8_t flag, uint8_t value, uint8_t flag2);
 void hkbCharacter_ctor(Expression* expression);
-void hkbCharacter_setBehavior(Expression* expression, State* state);
+void hkbCharacter_setBehavior(Expression* expression, hkbBehaviorGraph* state);
 void BSiStateTaggingUtils_TagStateMachinesForiState(Expression* expression);
 void BShkbUtils_GraphInspection(Params* params, Expression* expression, Functor* functor);
 void hkbCharacter_dtor(Expression* expression);
 
-void BShkbUtils_LinkSubBehavior(State* state, void* source, bool value)
+void BShkbUtils_LinkSubBehavior(hkbBehaviorGraph* state, void* source, bool value)
 {
     Params params;
     Expression first;
     Expression second;
 
-    state->unk1ab = true;
+    state->m_isLinked = true;
     BShkbUtils_LinkSubBehaviorSymbols(state);
     LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(state, source, 1, value, 1);
 
@@ -673,44 +673,44 @@ void* BShkbUtils_LinkBehaviorReferences(void* a, void* b)
 
 // @f4 0x141703c00
 namespace ns_BShkbUtils_CloneRootGraph {
-struct Result0;
-struct Type1_b8;
+struct hkbBehaviorGraph;
+struct hkPseudoRandomGenerator;
 
-struct Result0
+struct hkbBehaviorGraph
 {
 	char pad00[0x88];
-	unsigned char u88;
+	unsigned char m_variableMode;
 	char pad89[0x2f];
-	Type1_b8* pb8;
+	hkPseudoRandomGenerator* m_pseudoRandomGenerator;
 };
 
-struct Type1_b8
+struct hkPseudoRandomGenerator
 {
-	unsigned int u0;
-	unsigned int u4;
+	unsigned int m_seed;
+	unsigned int m_current;
 };
 
 extern unsigned char bRandomizeGraphSeedS_uValue_str;
-Result0* hkbBehaviorGraph_cloneShallow(unsigned __int64, unsigned int);
+hkbBehaviorGraph* hkbBehaviorGraph_cloneShallow(unsigned __int64, unsigned int);
 unsigned int BSRandom_Int();
-void hkbCharacter_setBehavior(unsigned __int64, Result0*);
+void hkbCharacter_setBehavior(unsigned __int64, hkbBehaviorGraph*);
 
-Result0* BShkbUtils_CloneRootGraph(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+hkbBehaviorGraph* BShkbUtils_CloneRootGraph(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	Result0* cloneShallow = hkbBehaviorGraph_cloneShallow(auiArg1, 0);
+	hkbBehaviorGraph* cloneShallow = hkbBehaviorGraph_cloneShallow(auiArg1, 0);
 	if (cloneShallow)
 	{
-	Type1_b8* pb82 = cloneShallow->pb8;
+	hkPseudoRandomGenerator* pb82 = cloneShallow->m_pseudoRandomGenerator;
 	if (pb82)
 	{
 	if (bRandomizeGraphSeedS_uValue_str)
 	{
 	unsigned int r1 = BSRandom_Int();
-	pb82->u0 = (unsigned int)r1;
-	pb82->u4 = (unsigned int)r1;
+	pb82->m_seed = (unsigned int)r1;
+	pb82->m_current = (unsigned int)r1;
 	}
 	}
-	cloneShallow->u88 = 1;
+	cloneShallow->m_variableMode = 1;
 	}
 	hkbCharacter_setBehavior(auiArg0, cloneShallow);
 	return cloneShallow;
@@ -993,25 +993,25 @@ hkbVariableValueSet* GetCurrentVariableSetFromGraph(hkbBehaviorGraph* graph)
 
 // @f4 0x141704c20
 namespace ns_BShkbUtils_GetActiveClips {
-struct Object
+struct hkbCharacter
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    void* unk80;
+    uint64_t m_generatorOutput;
+    uint64_t m_name;
+    uint64_t m_ragdollDriver;
+    uint64_t m_ragdollInterface;
+    uint64_t m_characterControllerDriver;
+    uint64_t m_footIkDriver;
+    uint64_t m_handIkDriver;
+    uint64_t m_dockingDriver;
+    uint64_t m_aiControlDriver;
+    uint64_t m_setup;
+    void* m_behaviorGraph;
 };
 
 struct ClipAddingFunctor
@@ -1029,11 +1029,11 @@ struct ClipParams
 };
 
 extern void* ClipAddingFunctor_vftable[];
-extern bool BShkbUtils_GraphInspection(ClipParams* params, Object* object, ClipAddingFunctor* functor);
+extern bool BShkbUtils_GraphInspection(ClipParams* params, hkbCharacter* object, ClipAddingFunctor* functor);
 
-bool BShkbUtils_GetActiveClips(Object* object, float value, void* data)
+bool BShkbUtils_GetActiveClips(hkbCharacter* object, float value, void* data)
 {
-    if (object->unk80)
+    if (object->m_behaviorGraph)
     {
         ClipAddingFunctor functor = { ClipAddingFunctor_vftable, data };
         ClipParams params;
@@ -1143,7 +1143,7 @@ extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void* self, uint32_t size);
 extern "C" void* BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_Reserve(void* self);
 extern "C" void BSTBTreePolicy_SetAtImpl_hkbNode_BSTScrapSet(void* self, void* a, void* b);
 
-struct Cls {
+struct GraphTraverser {
     uint8_t unk00[8];
     void* unk08;
     void* unk10;
@@ -1161,7 +1161,7 @@ struct Cls {
     uint32_t unk60;
 };
 
-extern "C" Cls* BShkbUtils_GraphTraverser_ctor(Cls* self, uint32_t aFlags, void* apFirst)
+extern "C" GraphTraverser* BShkbUtils_GraphTraverser_ctor(GraphTraverser* self, uint32_t aFlags, void* apFirst)
 {
     BSTObjectArenaScrapAllocBase_ctor(self);
     self->unk08 = nullptr;
@@ -1255,27 +1255,27 @@ struct ScriptRuntime;
 struct ScriptFrame;
 struct ScriptStack;
 
-struct ScriptOwner
+struct hkbCharacter
 {
     uint8_t runtimeState[0x80];
     ScriptRuntime* runtime;
 };
 
-struct ScriptInvocation
+struct hkbContext
 {
-    ScriptOwner* owner;
+    hkbCharacter* owner;
     ScriptRuntime* runtime;
     ScriptStack* stack;
     uint8_t executionState[0x28];
-    bool suspended;
+    bool m_eventTriggeredTransition;
 };
 
 ScriptFrame* hkbBehaviorGraph_getNodeTemplate(ScriptRuntime* runtime, ScriptFrame* frame);
 void hkbBehaviorGraph_setStateOfStateMachine(ScriptRuntime* runtime, ScriptStack* stack, ScriptFrame* frame,
-                   uint32_t instruction, ScriptInvocation* invocation,
+                   uint32_t instruction, hkbContext* invocation,
                    bool allowCallbacks, bool allowTasks, bool resume);
 
-void BShkbUtils_SetStateOfStateMachine(ScriptInvocation* invocation, ScriptFrame* frame, uint32_t instruction)
+void BShkbUtils_SetStateOfStateMachine(hkbContext* invocation, ScriptFrame* frame, uint32_t instruction)
 {
     ScriptRuntime* runtime = invocation->runtime;
     ScriptStack* stack = invocation->stack;
@@ -1286,7 +1286,7 @@ void BShkbUtils_SetStateOfStateMachine(ScriptInvocation* invocation, ScriptFrame
     ScriptFrame* effectiveFrame = hkbBehaviorGraph_getNodeTemplate(runtime, frame);
     hkbBehaviorGraph_setStateOfStateMachine(runtime, stack, effectiveFrame, instruction, invocation, true, true, true);
     invocation->stack = stack;
-    invocation->suspended = false;
+    invocation->m_eventTriggeredTransition = false;
 }
 }   // namespace ns_BShkbUtils_SetStateOfStateMachine
 
@@ -1721,7 +1721,7 @@ namespace ns_LoadProjectData {
 extern char hkbProjectDataClass[];
 
 // The object queried; slot 4 creates a result for (first, second, context).
-struct Builder {
+struct BSResourceAssetLoader {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -1730,10 +1730,10 @@ struct Builder {
     char pad08[0x6a];
     bool succeeded;  // 72
 };
-void BSResourceAssetLoader_ReplicateLastLoadedHandle(Builder* builder, void* argument);
+void BSResourceAssetLoader_ReplicateLastLoadedHandle(BSResourceAssetLoader* builder, void* argument);
 
 // Create a result from (first, second) into `*result`, pass `argument` on, and report whether it succeeded.
-bool LoadProjectData(void* first, void* second, Builder* builder, void** result, void* argument)
+bool LoadProjectData(void* first, void* second, BSResourceAssetLoader* builder, void** result, void* argument)
 {
     *result = builder->Create(first, second, hkbProjectDataClass);
     BSResourceAssetLoader_ReplicateLastLoadedHandle(builder, argument);
@@ -1852,7 +1852,7 @@ public:
 
 class hkbGenerator : public hkbNode {};
 
-struct GlobalTransitionData_stub
+struct GlobalTransitionData
 {
     char pad00[0x50];
     hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> > m_map;    // 0x50
@@ -1901,7 +1901,7 @@ public:
     char pad44[0xc0 - 0x44];
     hkbGenerator* m_rootGenerator;                  // 0xc0
     char padc8[0xe8 - 0xc8];
-    GlobalTransitionData_stub* m_globalTransitionData;  // 0xe8
+    GlobalTransitionData* m_globalTransitionData;  // 0xe8
 };
 
 namespace {
@@ -1910,7 +1910,7 @@ namespace {
 void SetupIDToStateMachineTemplateMap(hkbBehaviorGraph& arRootGraph)
 {
     BShkbUtils::GraphTraverser traverser(0, arRootGraph.m_rootGenerator);
-    GlobalTransitionData_stub* pData = arRootGraph.m_globalTransitionData;
+    GlobalTransitionData* pData = arRootGraph.m_globalTransitionData;
     if (pData)
     {
         bool done = false;
@@ -4247,18 +4247,18 @@ struct hkMemoryRouter {
     hkLifoAllocator m_stack;
 };
 
-struct Elem { uint64_t d[2]; };
+struct ProspectiveTransitionInfo { uint64_t d[2]; };
 
-Elem* hkAllocateStack_hkbStateMachine_ProspectiveTransitionInfo(int numElems) {
+ProspectiveTransitionInfo* hkAllocateStack_hkbStateMachine_ProspectiveTransitionInfo(int numElems) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((numElems * (int)sizeof(ProspectiveTransitionInfo)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
-        return (Elem*)cur;
+        return (ProspectiveTransitionInfo*)cur;
     }
-    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (ProspectiveTransitionInfo*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hkbStateMachine_ProspectiveTransitionInfo
 
@@ -4282,14 +4282,14 @@ struct ScrapHeap {
 void hkLifoAllocator_slowBlockFree(ScrapHeap* heap, void* block, int size);
 
 // An entry of 0x10 bytes.  src: reasoned name
-struct Entry10 {
+struct ProspectiveTransitionInfo {
     char data[0x10];
 };
 
 // Frees a block of count entries: pops it off the scrap heap when it is the last block, else hands it back.
-void hkDeallocateStack_hkbStateMachine_ProspectiveTransitionInfo(Entry10* block, int count)
+void hkDeallocateStack_hkbStateMachine_ProspectiveTransitionInfo(ProspectiveTransitionInfo* block, int count)
 {
-    int size = (count * (int)sizeof(Entry10) + 0x7f) & ~0x7f;
+    int size = (count * (int)sizeof(ProspectiveTransitionInfo) + 0x7f) & ~0x7f;
     ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (size + 0xf) & ~0xf;
     if (size <= heap->limit && (char*)block + aligned == heap->top && heap->base != (char*)block)
@@ -4774,7 +4774,7 @@ struct Bucket {
 void BSTObjectArenaScrapAllocBase_ctor(Base* base, void* arg);
 void MemoryManager_AutoScrapBuffer_ctor_uint64(void* out, uint32_t size, uint32_t elementSize);
 
-struct Loader {
+struct BSResourceAssetLoader {
     const void* dispatch;
     uint32_t flags;
     uint32_t unk0c;
@@ -4796,7 +4796,7 @@ struct Loader {
     uint8_t initialized;
 };
 
-Loader* BSResourceAssetLoader_ctor_BSTArray(Loader* self, void* arg)
+BSResourceAssetLoader* BSResourceAssetLoader_ctor_BSTArray(BSResourceAssetLoader* self, void* arg)
 {
     self->flags = 0xffff0001;
     self->dispatch = BSResourceAssetLoader_vftable;
@@ -4843,27 +4843,27 @@ struct Base;
 void BSTObjectArenaScrapAllocBase_ctor(Base*, void*);
 void MemoryManager_AutoScrapBuffer_ctor_uint64(void* state, uint32_t size, uint32_t alignment);
 
-struct Loader
+struct BSResourceAssetLoader
 {
     const void* vtable;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t* unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint32_t unk48;
+    uint64_t Arena_pScrapHeap;
+    uint64_t Arena_pHead;
+    uint64_t* Arena_ppTail;
+    uint64_t Arena_pCurr;
+    uint64_t Arena_pAvail;
+    uint64_t Arena_pCurrAddPos;
+    uint64_t Arena_pCurrHeadPos;
+    uint32_t Arena_Size;
     uint32_t unk4c;
     uint64_t* entries;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pLastLoaded;
+    uint64_t ProjectHandle;
+    uint64_t pHandleA;
     uint8_t flag;
     uint8_t unk71;
-    uint8_t unk72;
+    uint8_t bFoundLastFile;
 };
 
 static inline void StoreHalfword(uint8_t* location, uint16_t value)
@@ -4871,26 +4871,26 @@ static inline void StoreHalfword(uint8_t* location, uint16_t value)
     *reinterpret_cast<uint16_t*>(location) = value;
 }
 
-Loader* BSResourceAssetLoader_ctor_bool(Loader* self, bool flag)
+BSResourceAssetLoader* BSResourceAssetLoader_ctor_bool(BSResourceAssetLoader* self, bool flag)
 {
-    self->unk08 = 0xffff0001;
+    self->m_memSizeAndRefCount = 0xffff0001;
     self->vtable = BSResourceAssetLoader_vftable;
-    reinterpret_cast<void (*)(void*)>(&BSTObjectArenaScrapAllocBase_ctor)(&self->unk10);
+    reinterpret_cast<void (*)(void*)>(&BSTObjectArenaScrapAllocBase_ctor)(&self->Arena_pScrapHeap);
 
-    self->unk18 = 0;
-    self->unk20 = &self->unk18;
-    self->unk28 = 0;
-    self->unk30 = 0;
-    self->unk38 = 0;
-    self->unk40 = 0;
-    self->unk48 = 0;
+    self->Arena_pHead = 0;
+    self->Arena_ppTail = &self->Arena_pHead;
+    self->Arena_pCurr = 0;
+    self->Arena_pAvail = 0;
+    self->Arena_pCurrAddPos = 0;
+    self->Arena_pCurrHeadPos = 0;
+    self->Arena_Size = 0;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&self->entries, 0x1000, 8);
 
-    self->unk58 = 0;
-    (&self->unk60)[0] = 0;
+    self->pLastLoaded = 0;
+    (&self->ProjectHandle)[0] = 0;
     uint64_t* values = self->entries;
     uint64_t count = 64;
-    self->unk68 = 0;
+    self->pHandleA = 0;
     self->flag = flag;
     StoreHalfword(&self->unk71, 0);
 
@@ -4917,32 +4917,32 @@ struct Node;
 struct Source;
 
 // src: reasoned name
-struct Object {
+struct CreateStateArrayFunctor {
     char unknown000[8];
-    Node* head;
-    Node** tail;
+    Node* Arena_pHead;
+    Node** Arena_ppTail;
     void* slots[4];
-    uint32_t count;
+    uint32_t Arena_Size;
     char unknown03c[4];
-    Source* source;
-    int32_t index;
+    Source* pValueSet;
+    int32_t iMaxID;
 };
 
-void BSTObjectArenaScrapAllocBase_ctor(Object* object);
+void BSTObjectArenaScrapAllocBase_ctor(CreateStateArrayFunctor* object);
 
 // Sets up the base, an empty list and the source, with no index.
-Object* BShkbUtils_CreateStateArrayFunctor_ctor(Object* object, Source* source)
+CreateStateArrayFunctor* BShkbUtils_CreateStateArrayFunctor_ctor(CreateStateArrayFunctor* object, Source* source)
 {
     BSTObjectArenaScrapAllocBase_ctor(object);
-    object->head = 0;
-    object->tail = &object->head;
+    object->Arena_pHead = 0;
+    object->Arena_ppTail = &object->Arena_pHead;
     object->slots[0] = 0;
     object->slots[1] = 0;
     object->slots[2] = 0;
     object->slots[3] = 0;
     ((uint32_t*)object)[0x38/4] = 0;
-    object->source = source;
-    object->index = -1;
+    object->pValueSet = source;
+    object->iMaxID = -1;
     return object;
 }
 }   // namespace ns_BShkbUtils_CreateStateArrayFunctor_ctor
@@ -5025,44 +5025,44 @@ uint64_t AnimationGraphData_WeightedClipData_ctor_BShkbUtils(uint64_t self, uint
 
 // @f4 0x14170bbd0
 namespace ns_AnimationGraphData_WeightedClipData_ctor_SubgraphIdentifier {
-struct Object;
-struct Object2;
+struct SubgraphIdentifier;
+struct WeightedClipData;
 
-struct Object
+struct SubgraphIdentifier
 {
     void* __restrict m0; // +0x0
 };
 
-struct Object2
+struct WeightedClipData
 {
-    void* m0; // +0x0
+    void* ulIdentifier; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    float m18; // +0x18
-    float m1c; // +0x1c
-    float m20; // +0x20
-    float m24; // +0x24
-    uint8_t m28; // +0x28
-    unsigned char m29; // +0x29
-    unsigned char m2a; // +0x2a
+    float fPlaybackSpeed; // +0x18
+    float fWeight; // +0x1c
+    float fMotionWeight; // +0x20
+    float fTime; // +0x24
+    uint8_t bMirroredAnimation; // +0x28
+    unsigned char bClipInvalid; // +0x29
+    unsigned char bDynamicallyLoaded; // +0x2a
 };
 
 void BSFixedString_ctor_char(void*, void*);
 
-void* AnimationGraphData_WeightedClipData_ctor_SubgraphIdentifier(Object2* apArg1, Object* apArg2, void* apArg3, void* apArg4, float apArg5, float apArg6, float apArg7, float apArg8, unsigned char apArg9, unsigned char apArg10, unsigned char apArg11)
+void* AnimationGraphData_WeightedClipData_ctor_SubgraphIdentifier(WeightedClipData* apArg1, SubgraphIdentifier* apArg2, void* apArg3, void* apArg4, float apArg5, float apArg6, float apArg7, float apArg8, unsigned char apArg9, unsigned char apArg10, unsigned char apArg11)
 {
-    apArg1->m0 = apArg2->m0;
+    apArg1->ulIdentifier = apArg2->m0;
     BSFixedString_ctor_char(&apArg1->m8, apArg3);
     BSFixedString_ctor_char(&apArg1->m10, apArg4);
-    apArg1->m18 = apArg5;
-    apArg1->m1c = apArg6;
-    apArg1->m28 = apArg9;
-    apArg1->m29 = apArg10;
-    apArg1->m20 = apArg7;
-    apArg1->m24 = apArg8;
-    apArg1->m2a = apArg11;
+    apArg1->fPlaybackSpeed = apArg5;
+    apArg1->fWeight = apArg6;
+    apArg1->bMirroredAnimation = apArg9;
+    apArg1->bClipInvalid = apArg10;
+    apArg1->fMotionWeight = apArg7;
+    apArg1->fTime = apArg8;
+    apArg1->bDynamicallyLoaded = apArg11;
     return apArg1;
 }
 }   // namespace ns_AnimationGraphData_WeightedClipData_ctor_SubgraphIdentifier
@@ -5070,7 +5070,7 @@ void* AnimationGraphData_WeightedClipData_ctor_SubgraphIdentifier(Object2* apArg
 // @f4 0x14170bc80
 namespace ns_hkbEventProperty_ctor_BShkbUtils {
 // A reference-counted object (count in the low 16 bits of +0x08).  src: reasoned name
-struct RefObject
+struct hkbEventPayload
 {
     void (**m_pVtable)(void* self);  // 0x00
     uint16_t m_uRefCount;                        // 0x08
@@ -5078,7 +5078,7 @@ struct RefObject
 };
 
 // src: reasoned name — increments the reference count.
-static inline void AddRef(RefObject* object)
+static inline void AddRef(hkbEventPayload* object)
 {
     uint32_t old;
     uint32_t next;
@@ -5091,7 +5091,7 @@ static inline void AddRef(RefObject* object)
 }
 
 // src: reasoned name — decrements the reference count and releases at zero.
-static inline void Release(RefObject* object)
+static inline void Release(hkbEventPayload* object)
 {
     uint32_t old;
     uint32_t next;
@@ -5107,39 +5107,39 @@ static inline void Release(RefObject* object)
 }
 
 // src: reasoned name
-struct Self
+struct hkbEventProperty
 {
-    uint32_t m_uField0;   // 0x00
+    uint32_t m_id;   // 0x00
     uint8_t m_auGap04[4];
-    RefObject* m_pRef;    // 0x08
+    hkbEventPayload* m_payload;    // 0x08
 };
 
 // src: reasoned name — copies the value and its reference.
-Self* hkbEventProperty_ctor_BShkbUtils(Self* self, const Self* rhs)
+hkbEventProperty* hkbEventProperty_ctor_BShkbUtils(hkbEventProperty* self, const hkbEventProperty* rhs)
 {
-    self->m_uField0 = rhs->m_uField0;
-    self->m_pRef = NULL;
+    self->m_id = rhs->m_id;
+    self->m_payload = NULL;
 
-    RefObject* object = rhs->m_pRef;
+    hkbEventPayload* object = rhs->m_payload;
     if (object && object->m_uFlags)
         AddRef(object);
 
-    RefObject* old = self->m_pRef;
+    hkbEventPayload* old = self->m_payload;
     if (old && old->m_uFlags)
         Release(old);
 
-    self->m_pRef = object;
+    self->m_payload = object;
     return self;
 }
 }   // namespace ns_hkbEventProperty_ctor_BShkbUtils
 
 // @f4 0x14170bd30
 namespace ns_hkbEventProperty_ctor_int {
-struct Object;
+struct hkbEventProperty;
 
-struct Object
+struct hkbEventProperty
 {
-    int m0; // +0x0
+    int m_id; // +0x0
     uint8_t pad4[0x4];
     void* m8; // +0x8
 };
@@ -5178,9 +5178,9 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbEventProperty_ctor_int(Object* apArg1, int apArg2, void* apArg3)
+void* hkbEventProperty_ctor_int(hkbEventProperty* apArg1, int apArg2, void* apArg3)
 {
-    apArg1->m0 = apArg2;
+    apArg1->m_id = apArg2;
     apArg1->m8 = 0;
     if (apArg3 != 0)
     {
@@ -5407,7 +5407,7 @@ public:
 };
 
 // A 16-byte array element.
-struct Element16
+struct ProspectiveTransitionInfo
 {
     uint64_t data[2];
 };
@@ -5421,7 +5421,7 @@ struct Element16Array
         DONT_DEALLOCATE_FLAG = 0x80000000
     };
 
-    Element16* m_data;
+    ProspectiveTransitionInfo* m_data;
     int m_size;              // 0x08
     int m_capacityAndFlags;  // 0x0c
 
@@ -5437,7 +5437,7 @@ void Element16Array::hkArray_dtor_hkbStateMachine()
     hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
     m_size = 0;
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(Element16));
+        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(ProspectiveTransitionInfo));
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
@@ -5866,10 +5866,10 @@ struct Trailer
     uint8_t unk10;
 };
 
-struct Context
+struct hkbContext
 {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* m_behavior;
 };
 
 struct CapView
@@ -5921,18 +5921,18 @@ struct Functor
     Owner* allocator;
 };
 
-extern "C" void hkbBehaviorLinkingUtils_compileExpressionConditions(Context* context, void* data);
+extern "C" void hkbBehaviorLinkingUtils_compileExpressionConditions(hkbContext* context, void* data);
 extern "C" void BSTArrayBase_SetAllocSize(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& functor,
                               uint32_t capacity, uint32_t count, uint32_t itemSize);
 extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& functor,
                                   uint32_t capacity, uint32_t itemSize);
 
 // src: PC_PDB_2019 0x14170cc20
-bool CompileExpressionFunctor_operator_call_hkbStateMachine(void* unused, Context* context, Source* source,
+bool CompileExpressionFunctor_operator_call_hkbStateMachine(void* unused, hkbContext* context, Source* source,
                    Meta* meta, Owner* owner)
 {
     int32_t count = source->count;
-    void* contextValue = context->unk10;
+    void* contextValue = context->m_behavior;
     uint32_t capacity = owner->allocator.capacity;
 
     Functor functor;
@@ -6354,7 +6354,7 @@ uint32_t BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add(uint64_t 
 // @f4 0x14170d280
 namespace ns_BSTObjectArena_Add_StateMachineActivated {
 // A 0x20-byte record of four pointer-sized fields.
-struct Record
+struct StateMachineActivated
 {
     void* fields[4];
 };
@@ -6365,16 +6365,16 @@ struct RecordPool
     uint8_t header[0x38];
     int count;  // 0x38
 
-    Record* BSTObjectArena_Reserve_StateMachineActivated();
-    int BSTObjectArena_Add_StateMachineActivated(const Record* record);
+    StateMachineActivated* BSTObjectArena_Reserve_StateMachineActivated();
+    int BSTObjectArena_Add_StateMachineActivated(const StateMachineActivated* record);
 };
 
 // Adds a copy of the record and returns its index.
-int RecordPool::BSTObjectArena_Add_StateMachineActivated(const Record* record)
+int RecordPool::BSTObjectArena_Add_StateMachineActivated(const StateMachineActivated* record)
 {
-    Record* slot = BSTObjectArena_Reserve_StateMachineActivated();
+    StateMachineActivated* slot = BSTObjectArena_Reserve_StateMachineActivated();
     if (slot)
-        new (slot) Record(*record);
+        new (slot) StateMachineActivated(*record);
     return count - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_StateMachineActivated
@@ -6587,19 +6587,19 @@ struct Owner
     uint64_t limit;
 };
 
-struct Range
+struct CreateStateArrayFunctor
 {
     char pad0[8];
-    uint64_t link;
+    uint64_t Arena_pHead;
     char pad1[0x18 - 0x10];
     Owner* owner;
     char pad2[0x28 - 0x20];
-    uint64_t begin;
-    uint64_t cur;
+    uint64_t Arena_pCurrAddPos;
+    uint64_t Arena_pCurrHeadPos;
 
     uint64_t Resolve() const
     {
-        uint64_t r = begin;
+        uint64_t r = Arena_pCurrAddPos;
         if (owner)
         {
             const uint64_t* lim = &owner->limit;
@@ -6616,9 +6616,9 @@ struct Range
     Pair BShkbUtils_CreateStateArrayFunctor_Begin();
 };
 
-Pair Range::BShkbUtils_CreateStateArrayFunctor_Begin()
+Pair CreateStateArrayFunctor::BShkbUtils_CreateStateArrayFunctor_Begin()
 {
-    return cur == begin ? Pair(Resolve(), 0) : Pair(link ? cur : 0, link);
+    return Arena_pCurrHeadPos == Arena_pCurrAddPos ? Pair(Resolve(), 0) : Pair(Arena_pHead ? Arena_pCurrHeadPos : 0, Arena_pHead);
 }
 }   // namespace ns_BShkbUtils_CreateStateArrayFunctor_Begin
 
@@ -7020,13 +7020,13 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_int(LocalBSFi
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableScrapAllocator {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct LocalBSFixedString {
-    void* data;
+struct BSFixedString {
+    void* pData;
 };
 
 struct BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableScrapAllocator_Struct {
-    LocalBSFixedString str0;
-    LocalBSFixedString str8;
+    BSFixedString str0;
+    BSFixedString str8;
     void* ptr10;
 };
 
@@ -7552,34 +7552,34 @@ uint32_t BSTArray_QAllocSize_BSResource(const Object* object)
 
 // @f4 0x14170e3f0
 namespace ns_BSBoneLODExtraData_QBoneLOD {
-struct Item
+struct BSBoneLODTuple
 {
     uint8_t unk00[0x10];
 };
 
-struct Object
+struct BSBoneLODExtraData
 {
-    Item* BSBoneLODExtraData_QBoneLOD(uint32_t index) const;
+    BSBoneLODTuple* BSBoneLODExtraData_QBoneLOD(uint32_t index) const;
 
     uint8_t unk00[0x18];
-    Item* items; // 0x18
+    BSBoneLODTuple* BoneLODA_pBuffer; // 0x18
 };
 
 // The address of the item at the index.
-Item* Object::BSBoneLODExtraData_QBoneLOD(uint32_t index) const
+BSBoneLODTuple* BSBoneLODExtraData::BSBoneLODExtraData_QBoneLOD(uint32_t index) const
 {
-    return &items[index];
+    return &BoneLODA_pBuffer[index];
 }
 }   // namespace ns_BSBoneLODExtraData_QBoneLOD
 
 // @f4 0x14170e400
 namespace ns_BSBoneLODTuple_QBoneName {
-struct UnkObject {
+struct BSBoneLODTuple {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSBoneLODTuple_QBoneName(UnkObject* self) {
+void* BSBoneLODTuple_QBoneName(BSBoneLODTuple* self) {
     return &self->unk08;
 }
 }   // namespace ns_BSBoneLODTuple_QBoneName
@@ -7612,7 +7612,7 @@ bool BSTObjectArena_QEmpty_BSResourceAssetLoader(void* self)
 
 // @f4 0x14170e440
 namespace ns_BSResourceAssetLoader_QFoundLastFile {
-struct UnkObject {
+struct BSResourceAssetLoader {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -7631,7 +7631,7 @@ struct UnkObject {
     uint8_t unk72;
 };
 
-unsigned int BSResourceAssetLoader_QFoundLastFile(UnkObject* self) {
+unsigned int BSResourceAssetLoader_QFoundLastFile(BSResourceAssetLoader* self) {
     return self->unk72;
 }
 }   // namespace ns_BSResourceAssetLoader_QFoundLastFile
@@ -7655,7 +7655,7 @@ void* BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_QFront(UnkObject* self)
 
 // @f4 0x14170e460
 namespace ns_BShkbUtils_CreateStateArrayFunctor_QMaxID {
-struct UnknownRecord
+struct CreateStateArrayFunctor
 {
     int unk00;
     int unk04;
@@ -7671,98 +7671,98 @@ struct UnknownRecord
     int unk2c;
     int unk30;
     int unk34;
-    int unk38;
+    int Arena_Size;
     int unk3c;
     int unk40;
     int unk44;
-    int unk48;
+    int iMaxID;
 };
-int BShkbUtils_CreateStateArrayFunctor_QMaxID(const UnknownRecord* record)
+int BShkbUtils_CreateStateArrayFunctor_QMaxID(const CreateStateArrayFunctor* record)
 {
-    return record->unk48;
+    return record->iMaxID;
 }
 }   // namespace ns_BShkbUtils_CreateStateArrayFunctor_QMaxID
 
 // @f4 0x14170e470
 namespace ns_NiAVObject_QNoAnimSyncS {
 // An object with packed flags at +0x108.  src: reasoned name
-struct Flags {
+struct NiAVObject {
     char unknown000[0x108];
-    uint64_t bits;
+    uint64_t m_uFlags;
 
     uint32_t NiAVObject_QNoAnimSyncS() const;
 };
 
 // The 1-bit field at bit 19.
-uint32_t Flags::NiAVObject_QNoAnimSyncS() const
+uint32_t NiAVObject::NiAVObject_QNoAnimSyncS() const
 {
-    return (bits >> 19) & 1;
+    return (m_uFlags >> 19) & 1;
 }
 }   // namespace ns_NiAVObject_QNoAnimSyncS
 
 // @f4 0x14170e480
 namespace ns_NiAVObject_QNoAnimSyncX {
 // An object with packed flags at +0x108.  src: reasoned name
-struct Flags {
+struct NiAVObject {
     char unknown000[0x108];
-    uint64_t bits;
+    uint64_t m_uFlags;
 
     uint32_t NiAVObject_QNoAnimSyncX() const;
 };
 
 // The 1-bit field at bit 16.
-uint32_t Flags::NiAVObject_QNoAnimSyncX() const
+uint32_t NiAVObject::NiAVObject_QNoAnimSyncX() const
 {
-    return (bits >> 16) & 1;
+    return (m_uFlags >> 16) & 1;
 }
 }   // namespace ns_NiAVObject_QNoAnimSyncX
 
 // @f4 0x14170e490
 namespace ns_NiAVObject_QNoAnimSyncY {
 // An object with packed flags at +0x108.  src: reasoned name
-struct Flags {
+struct NiAVObject {
     char unknown000[0x108];
-    uint64_t bits;
+    uint64_t m_uFlags;
 
     uint32_t NiAVObject_QNoAnimSyncY() const;
 };
 
 // The 1-bit field at bit 17.
-uint32_t Flags::NiAVObject_QNoAnimSyncY() const
+uint32_t NiAVObject::NiAVObject_QNoAnimSyncY() const
 {
-    return (bits >> 17) & 1;
+    return (m_uFlags >> 17) & 1;
 }
 }   // namespace ns_NiAVObject_QNoAnimSyncY
 
 // @f4 0x14170e4a0
 namespace ns_NiAVObject_QNoAnimSyncZ {
 // An object with packed flags at +0x108.  src: reasoned name
-struct Flags {
+struct NiAVObject {
     char unknown000[0x108];
-    uint64_t bits;
+    uint64_t m_uFlags;
 
     uint32_t NiAVObject_QNoAnimSyncZ() const;
 };
 
 // The 1-bit field at bit 18.
-uint32_t Flags::NiAVObject_QNoAnimSyncZ() const
+uint32_t NiAVObject::NiAVObject_QNoAnimSyncZ() const
 {
-    return (bits >> 18) & 1;
+    return (m_uFlags >> 18) & 1;
 }
 }   // namespace ns_NiAVObject_QNoAnimSyncZ
 
 // @f4 0x14170e4b0
 namespace ns_BSBoneLODExtraData_QNumBoneLOD {
-struct Object
+struct BSBoneLODExtraData
 {
     uint8_t unk00[0x28];
-    uint32_t value; // 0x28
+    uint32_t BoneLODA_iSize; // 0x28
 };
 
 // Returns the 32-bit field at offset 0x28.
-uint32_t BSBoneLODExtraData_QNumBoneLOD(const Object* object)
+uint32_t BSBoneLODExtraData_QNumBoneLOD(const BSBoneLODExtraData* object)
 {
-    return object->value;
+    return object->BoneLODA_iSize;
 }
 }   // namespace ns_BSBoneLODExtraData_QNumBoneLOD
 
@@ -7904,7 +7904,7 @@ int BSTObjectArena_QSize_AnimationGraphData(const UnknownRecord* record)
 
 // @f4 0x14170e530
 namespace ns_BShkbUtils_CreateStateArrayFunctor_QSize {
-struct UnknownRecord
+struct CreateStateArrayFunctor
 {
     int unk00;
     int unk04;
@@ -7920,11 +7920,11 @@ struct UnknownRecord
     int unk2c;
     int unk30;
     int unk34;
-    int unk38;
+    int Arena_Size;
 };
-int BShkbUtils_CreateStateArrayFunctor_QSize(const UnknownRecord* record)
+int BShkbUtils_CreateStateArrayFunctor_QSize(const CreateStateArrayFunctor* record)
 {
-    return record->unk38;
+    return record->Arena_Size;
 }
 }   // namespace ns_BShkbUtils_CreateStateArrayFunctor_QSize
 
@@ -7976,12 +7976,12 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 
 // @f4 0x14170e570
 namespace ns_BShkbHkxDB_ProjectDBData_QhkbProjectData {
-struct Obj {
+struct ProjectDBData {
     char m_pad_0x0[0x150];
-    void* m_value;
+    void* phkbProjectData;
 };
 
-void* BShkbHkxDB_ProjectDBData_QhkbProjectData(Obj* self) { return self->m_value; }
+void* BShkbHkxDB_ProjectDBData_QhkbProjectData(ProjectDBData* self) { return self->phkbProjectData; }
 }   // namespace ns_BShkbHkxDB_ProjectDBData_QhkbProjectData
 
 // @f4 0x14170e580
@@ -8714,41 +8714,41 @@ PoolItem* ItemPool::Allocate()
 
 // @f4 0x14170ef00
 namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_SetAt {
-struct RefCounted {
+struct NiAVObject {
     void** vtable;
     volatile long refCount;
 };
 
-struct Entry {
-    RefCounted* ptr;
-    uint32_t unk08;
+struct BSFlattenedBoneRef {
+    NiAVObject* spBaseObj;
+    uint32_t iBone;
     uint32_t pad0c;
 };
 
 struct Container {
-    Entry* data;
+    BSFlattenedBoneRef* data;
 };
 
-extern "C" void BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_SetAt(Container* self, uint32_t index, Entry* src)
+extern "C" void BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_SetAt(Container* self, uint32_t index, BSFlattenedBoneRef* src)
 {
-    RefCounted* incoming = src->ptr;
-    Entry* slot = &self->data[index];
-    RefCounted* old = slot->ptr;
+    NiAVObject* incoming = src->spBaseObj;
+    BSFlattenedBoneRef* slot = &self->data[index];
+    NiAVObject* old = slot->spBaseObj;
     if (old != incoming) {
         if (incoming != nullptr) {
             _InterlockedIncrement(&incoming->refCount);
         }
-        slot->ptr = incoming;
+        slot->spBaseObj = incoming;
         if (old != nullptr) {
             if (_InterlockedDecrement(&old->refCount) == 0) {
                 void** vt = old->vtable;
-                typedef void (*DtorFn)(RefCounted*);
+                typedef void (*DtorFn)(NiAVObject*);
                 DtorFn fn = reinterpret_cast<DtorFn>(vt[1]);
                 fn(old);
             }
         }
     }
-    slot->unk08 = src->unk08;
+    slot->iBone = src->iBone;
 }
 }   // namespace ns_BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_SetAt
 
@@ -9223,9 +9223,9 @@ void BSTBTreePolicy_ShiftRight_hkbNode(uint64_t* items, uint32_t index, uint32_t
 
 // @f4 0x14170fa20
 namespace ns_hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_clearAndDeallocate {
-struct Element { void* agent; void* collidable; };
+struct ProspectiveTransitionInfo { void* agent; void* collidable; };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -9235,17 +9235,17 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
+    ProspectiveTransitionInfo* data;
     int count;
     int capacity;
-    void hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ProspectiveTransitionInfo));
     data = 0;
     capacity = 0x80000000;
 }
@@ -9322,13 +9322,13 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct LocalItem {
+struct ProspectiveTransitionInfo {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    LocalItem* data;  // 00
+    ProspectiveTransitionInfo* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
@@ -9341,7 +9341,7 @@ void HavokArray::hkArray_clearAndDeallocate_ProspectiveTransitionInfo()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(ProspectiveTransitionInfo)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -9388,15 +9388,15 @@ template hkResult hkPointerMap<int, IntArrayPtr, hkContainerHeapAllocator>::get(
 namespace ns_hkbStateMachine_getStateInfoById_BShkbUtils {
 int hkbStateMachine_getStateIndex(void* object);
 
-struct Object {
+struct hkbStateMachine {
     char unk00[0xd0];
-    void** items;  // d0
+    void** m_states_m_data;  // d0
 };
 
 // src: reasoned; the item at the index hkbStateMachine_getStateIndex gives. Name unknown.
-void* hkbStateMachine_getStateInfoById_BShkbUtils(Object* object)
+void* hkbStateMachine_getStateInfoById_BShkbUtils(hkbStateMachine* object)
 {
-    return object->items[hkbStateMachine_getStateIndex(object)];
+    return object->m_states_m_data[hkbStateMachine_getStateIndex(object)];
 }
 }   // namespace ns_hkbStateMachine_getStateInfoById_BShkbUtils
 
@@ -9568,17 +9568,17 @@ extern "C" void hkArray_pushBack_Trigger(Cls* self, void* src)
 namespace ns_hkRefPtr_hkbStringEventPayload_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkbStringEventPayload
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkbStringEventPayload();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -9587,18 +9587,18 @@ public:
     };
 };
 
-void hkRefPtr_hkbStringEventPayload_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkbStringEventPayload_setAndDontIncrementRefCount(hkbStringEventPayload** slot, hkbStringEventPayload* object)
 {
-    RefCountedObject* old = *slot;
+    hkbStringEventPayload* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -9612,7 +9612,7 @@ namespace ns_hkbCharacter_setSetup {
 // references in its low half and the allocation size and flags in its high half;
 // an object whose flags are zero takes part in no reference counting.
 // src: reasoned name (16-bit count above 16 bits of flags, as the atomics show)
-class RefCountedObject {
+class hkbCharacterSetup {
 public:
     virtual void Unknown00();   // +0x00
     virtual void Unknown08();   // +0x08
@@ -9635,16 +9635,16 @@ extern "C" long _InterlockedCompareExchange(long*, long, long);
 void hkbCharacter_refreshOutput(void* owner);
 
 // An object that holds one reference-counted child at +0x78.
-class RefCountedOwner {
+class hkbCharacter {
 public:
     uint32_t unk00;   // +0x00
     uint32_t unk04;   // +0x04
-    uint32_t unk08;   // +0x08
+    uint32_t m_memSizeAndRefCount;   // +0x08
     uint32_t unk0C;   // +0x0C
     uint32_t unk10;   // +0x10
     uint32_t unk14;   // +0x14
-    uint32_t unk18;   // +0x18
-    uint32_t unk1C;   // +0x1C
+    uint32_t m_nearbyCharacters_m_size;   // +0x18
+    uint32_t m_nearbyCharacters_m_capacityAndFlags;   // +0x1C
     uint32_t unk20;   // +0x20
     uint32_t unk24;   // +0x24
     uint32_t unk28;   // +0x28
@@ -9667,15 +9667,15 @@ public:
     uint32_t unk6C;   // +0x6C
     uint32_t unk70;   // +0x70
     uint32_t unk74;   // +0x74
-    RefCountedObject* child;   // +0x78
+    hkbCharacterSetup* m_setup;   // +0x78
 };
 
 // Replaces the owner's child reference with `object`: one reference is added for the
 // new child, the reference the slot held is dropped, and the owner is notified.
-void hkbCharacter_setSetup(RefCountedOwner* owner, RefCountedObject* object)
+void hkbCharacter_setSetup(hkbCharacter* owner, hkbCharacterSetup* object)
 {
     // The slot itself, so the old reference is read once and the slot is written once.
-    RefCountedObject** slot = &owner->child;
+    hkbCharacterSetup** slot = &owner->m_setup;
 
     if (object != 0) {
         if (object->refCount.memSizeAndFlags != 0) {
@@ -9690,7 +9690,7 @@ void hkbCharacter_setSetup(RefCountedOwner* owner, RefCountedObject* object)
     }
 
     if (*slot != 0) {
-        RefCountedObject* oldObject = *slot;
+        hkbCharacterSetup* oldObject = *slot;
         if (oldObject->refCount.memSizeAndFlags != 0) {
             uint32_t oldValue;
             uint32_t newValue;

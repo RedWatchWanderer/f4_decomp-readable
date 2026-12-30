@@ -37,23 +37,23 @@ extern "C" int32_t* bhkPhysicsSystem_GetBodyId(void* object, int32_t* value, uin
 extern "C" void hknpWorld_getBodyAabb(void* object, int32_t value, void* argument);
 
 // The object holding the lookup table.  src: reasoned name
-struct LookupHolder
+struct bhkNPCollisionObject
 {
     uint8_t m_auGap00[0x20];
-    void* m_pField20;    // 0x20
-    uint32_t m_uField28; // 0x28
+    void* spSystem;    // 0x20
+    uint32_t uiSystemBodyIdx; // 0x28
 };
 
 // src: reasoned name — looks the value up and applies it.
-bool bhkNPCollisionObject_GetAabb(LookupHolder* self, void* argument)
+bool bhkNPCollisionObject_GetAabb(bhkNPCollisionObject* self, void* argument)
 {
-    if (bhkPhysicsSystem_getWorld(self->m_pField20))
+    if (bhkPhysicsSystem_getWorld(self->spSystem))
     {
         int32_t value;
         int32_t* result;
-        if (self->m_pField20)
+        if (self->spSystem)
         {
-            result = bhkPhysicsSystem_GetBodyId(self->m_pField20, &value, self->m_uField28);
+            result = bhkPhysicsSystem_GetBodyId(self->spSystem, &value, self->uiSystemBodyIdx);
         }
         else
         {
@@ -62,7 +62,7 @@ bool bhkNPCollisionObject_GetAabb(LookupHolder* self, void* argument)
         }
 
         int32_t applied = *result;
-        hknpWorld_getBodyAabb(bhkPhysicsSystem_getWorld(self->m_pField20), applied, argument);
+        hknpWorld_getBodyAabb(bhkPhysicsSystem_getWorld(self->spSystem), applied, argument);
         return true;
     }
 
@@ -76,13 +76,13 @@ struct Empty
 {
 };
 
-struct Object
+struct NiAVObject
 {
     void bhkNPCollisionObject_ResetSim(void* unused);
     void BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(const Empty& val);
 };
 
-void Object::bhkNPCollisionObject_ResetSim(void* unused)
+void NiAVObject::bhkNPCollisionObject_ResetSim(void* unused)
 {
     BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(Empty());
 }
@@ -94,32 +94,32 @@ struct Owner {
     uint8_t pad[1];
 };
 
-struct Object {
+struct bhkNPCollisionObject {
     void* unused0;
     void* unused1;
-    void* unused2;
+    void* m_pkSceneObject;
     void* unused3;
-    void* table;
-    uint32_t key;
+    void* spSystem;
+    uint32_t uiSystemBodyIdx;
 };
 
 uint32_t* bhkPhysicsSystem_GetBodyId(void* table, uint32_t* out, uint32_t key);
 void* bhkPhysicsSystem_accessWorld(void* table);
 void hknpBSWorld_clearBodyProperty(void* target, uint32_t value, uint32_t flags);
 
-bool bhkNPCollisionObject_RemoveProperty(Object* self, uint16_t flags)
+bool bhkNPCollisionObject_RemoveProperty(bhkNPCollisionObject* self, uint16_t flags)
 {
     uint32_t tmp;
     uint32_t* result;
-    if (self->table) {
-        result = bhkPhysicsSystem_GetBodyId(self->table, &tmp, self->key);
+    if (self->spSystem) {
+        result = bhkPhysicsSystem_GetBodyId(self->spSystem, &tmp, self->uiSystemBodyIdx);
     } else {
         tmp = 0x7fffffff;
         result = &tmp;
     }
     uint32_t value = *result;
     if (value != 0x7fffffff) {
-        void* target = bhkPhysicsSystem_accessWorld(self->table);
+        void* target = bhkPhysicsSystem_accessWorld(self->spSystem);
         hknpBSWorld_clearBodyProperty(target, value, flags);
         return true;
     }
@@ -169,11 +169,11 @@ void bhkNPCollisionObject::ReleaseSystemInstance()
 namespace ns_bhkNPCollisionObject_LockMotionImpl {
 // src: RTTI - bhkNPCollisionObject vtable slot 44 (LockMotionImpl)
 // Tail-call the base implementation with motion type 2.
-struct BhkNpcSelf {
+struct bhkNPCollisionObject {
     void bhkNPCollisionObject_SetMotionType(int motionType);
 };
 
-void bhkNPCollisionObject_LockMotionImpl(BhkNpcSelf* self)
+void bhkNPCollisionObject_LockMotionImpl(bhkNPCollisionObject* self)
 {
     self->bhkNPCollisionObject_SetMotionType(2);
 }
@@ -586,40 +586,40 @@ struct NiTransform {
     hkVector4 translate;
 };
 
-struct RefTarget {
+struct bhkNPCollisionObject {
     const void* vftable;
     volatile long refCount;
 };
 
-struct ProxyObject {
+struct bhkNPCollisionProxyObject {
     const void* vftable;
     char pad08[0x10];
-    unsigned short flags;
+    unsigned short m_uFlags;
     char pad1A[6];
-    RefTarget* collision;
-    NiTransform transform;
+    bhkNPCollisionObject* spCollisionObject;
+    NiTransform OffsetTransf;
 };
 
 // bhkNPCollisionProxyObject::bhkNPCollisionProxyObject  // src: PC_PDB_2019 0x141d81c90
-ProxyObject* bhkNPCollisionProxyObject_ctor(ProxyObject* self, RefTarget* colObject, NiTransform* offset)
+bhkNPCollisionProxyObject* bhkNPCollisionProxyObject_ctor(bhkNPCollisionProxyObject* self, bhkNPCollisionObject* colObject, NiTransform* offset)
 {
     NiCollisionObject_ctor(self);
-    self->flags = 0;
+    self->m_uFlags = 0;
     self->vftable = bhkNPCollisionProxyObject_vftable;
     // Keep the reference assignment after the vftable store.
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->collision = colObject;
+    self->spCollisionObject = colObject;
     if (colObject != nullptr)
         _InterlockedIncrement(&colObject->refCount);
 
     // Three rotation rows, the unit scale, then the translation (including its
     // trailing scale word, which the source copies from the offset transform).
     const float* src = (const float*)offset;
-    float* dst = (float*)&self->transform;
+    float* dst = (float*)&self->OffsetTransf;
     _mm_store_ps(dst + 0, _mm_load_ps(src + 0));
     _mm_store_ps(dst + 4, _mm_load_ps(src + 4));
     _mm_store_ps(dst + 8, _mm_load_ps(src + 8));
-    ((float*)&self->transform.translate)[3] = 1.0f;
+    ((float*)&self->OffsetTransf.translate)[3] = 1.0f;
     _mm_store_ps(dst + 12, _mm_load_ps(src + 12));
     return self;
 }
@@ -705,33 +705,33 @@ void CreateNS_bhkNPCollisionObject_Create(void)
 // @f4 0x141d81ff0
 namespace ns_bhkNPCollisionObject_lambda_d0384080_operator_call {
 struct PhysicsWorld;
-struct WorldLink
+struct bhkPhysicsSystem
 {
     uint8_t referenceState[0x18];
-    PhysicsWorld* world;
+    PhysicsWorld* spSystemInstance;
 };
 
-struct BodyHandle
+struct bhkNPCollisionObject
 {
     uint8_t handleState[0x20];
-    WorldLink* worldLink;
-    uint32_t bodyId;
+    bhkPhysicsSystem* spSystem;
+    uint32_t uiSystemBodyIdx;
 };
 
-struct PhysicsBody
+struct hknpBody
 {
     uint8_t simulationState[0x88];
-    uint64_t userData;
+    uint64_t m_userData;
 };
 
 struct BodyVisitor;
-const PhysicsBody* bhkNPCollisionObject_GetBody(const BodyHandle* handle);
-PhysicsBody* bhkNPCollisionObject_AccessBody(BodyHandle* handle);
+const hknpBody* bhkNPCollisionObject_GetBody(const bhkNPCollisionObject* handle);
+hknpBody* bhkNPCollisionObject_AccessBody(bhkNPCollisionObject* handle);
 
-uint32_t bhkNPCollisionObject_lambda_d0384080_operator_call(BodyVisitor* visitor, BodyHandle* handle)
+uint32_t bhkNPCollisionObject_lambda_d0384080_operator_call(BodyVisitor* visitor, bhkNPCollisionObject* handle)
 {
-    if (handle->worldLink && handle->worldLink->world && bhkNPCollisionObject_GetBody(handle))
-        bhkNPCollisionObject_AccessBody(handle)->userData = 0;
+    if (handle->spSystem && handle->spSystem->spSystemInstance && bhkNPCollisionObject_GetBody(handle))
+        bhkNPCollisionObject_AccessBody(handle)->m_userData = 0;
     return 1;
 }
 }   // namespace ns_bhkNPCollisionObject_lambda_d0384080_operator_call

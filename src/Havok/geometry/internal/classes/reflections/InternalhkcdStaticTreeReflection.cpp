@@ -594,24 +594,24 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-struct Buffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+struct DefaultTreeStorage5 {
+    void* m_nodes_m_data;
+    uint32_t m_nodes_m_size;
+    int32_t m_nodes_m_capacityAndFlags;
 };
 
-void hkcdStaticTree_DefaultTreeStorage5_dtor(Buffer* buffer)
+void hkcdStaticTree_DefaultTreeStorage5_dtor(DefaultTreeStorage5* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_nodes_m_capacityAndFlags;
+    buffer->m_nodes_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 5;
         Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_nodes_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_nodes_m_data = 0;
+    buffer->m_nodes_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkcdStaticTree_DefaultTreeStorage5_dtor
 

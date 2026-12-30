@@ -765,16 +765,16 @@ void Scaleform_ArrayDataBase_dtor_Filter(PointerArray* array)
 
 // @f4 0x142327f30
 namespace ns_Scaleform_Render_DisplacementMapFilter_dtor {
-struct Object;
-class Type1_18;
+struct DisplacementMapFilter;
+class Image;
 
-struct Object
+struct DisplacementMapFilter
 {
 	char pad00[0x18];
-	Type1_18* p18;
+	Image* DisplacementMap;
 };
 
-class Type1_18
+class Image
 {
 
 public:
@@ -783,11 +783,11 @@ public:
 	virtual void V2();
 };
 
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(DisplacementMapFilter*);
 
-void Scaleform_Render_DisplacementMapFilter_dtor(Object* apThis)
+void Scaleform_Render_DisplacementMapFilter_dtor(DisplacementMapFilter* apThis)
 {
-	Type1_18* p182 = apThis->p18;
+	Image* p182 = apThis->DisplacementMap;
 	if (p182)
 	{
 	p182->V2();
@@ -1038,11 +1038,11 @@ extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_ColorMatrixFilter_vftable;
 
-struct Cls {
+struct ColorMatrixFilter {
     void* vtable;
 };
 
-extern "C" Cls* Scaleform_Render_ColorMatrixFilter_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" ColorMatrixFilter* Scaleform_Render_ColorMatrixFilter_scalar_deleting_dtor(ColorMatrixFilter* self, uint32_t flags)
 {
     self->vtable = &Scaleform_Render_ColorMatrixFilter_vftable;
     Scaleform_RefCountImplCore_dtor(self);
@@ -1062,14 +1062,14 @@ namespace ns_Scaleform_Render_DisplacementMapFilter_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Cls {
+struct DisplacementMapFilter {
     uint8_t unk00[0x18];
-    void* ptr18;
+    void* DisplacementMap;
 };
 
-extern "C" Cls* Scaleform_Render_DisplacementMapFilter_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" DisplacementMapFilter* Scaleform_Render_DisplacementMapFilter_scalar_deleting_dtor(DisplacementMapFilter* self, uint32_t flags)
 {
-    void* p = self->ptr18;
+    void* p = self->DisplacementMap;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(*)(void*)>(vt[2])(p);
@@ -1124,34 +1124,34 @@ namespace ns_Scaleform_Render_FilterSet_AddFilter {
 void Scaleform_RefCountImpl_AddRef(void* object) throw();     // IncRef
 void Scaleform_RefCountImpl_Release(void* object) throw();     // DecRef
 
-struct Value
+struct Filter
 {
     char pad00[0x10];
-    int type;           // 0x10
+    int Type;           // 0x10
 };
 
 struct ValueArray
 {
-    Value** data;     // 0x00
+    Filter** data;     // 0x00
     uint64_t count;             // 0x08
 };
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(ValueArray* array, ValueArray* same, uint64_t newCount);
 
-struct Owner
+struct FilterSet
 {
     char pad00[0x10];
     ValueArray values;    // 0x10
 
-    void Scaleform_Render_FilterSet_AddFilter(Value* value);
+    void Scaleform_Render_FilterSet_AddFilter(Filter* value);
 };
 
-void Owner::Scaleform_Render_FilterSet_AddFilter(Value* value)
+void FilterSet::Scaleform_Render_FilterSet_AddFilter(Filter* value)
 {
     if (values.count == 1)
     {
-        Value** slot = values.data;
-        if ((*slot)->type == 0xb)
+        Filter** slot = values.data;
+        if ((*slot)->Type == 0xb)
         {
             if (value)
                 Scaleform_RefCountImpl_AddRef(value);
@@ -1164,7 +1164,7 @@ void Owner::Scaleform_Render_FilterSet_AddFilter(Value* value)
     if (value)
         Scaleform_RefCountImpl_AddRef(value);
     Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(&values, &values, values.count + 1);
-    Value** last = values.data + (values.count - 1);
+    Filter** last = values.data + (values.count - 1);
     if (last)
     {
         if (value)
@@ -1260,7 +1260,7 @@ void Scaleform_ArrayBase_Clear_Ptr(void* apArg1)
 
 // @f4 0x142328440
 namespace ns_Scaleform_Render_BevelFilter_Clone {
-class ShaderAllocator {
+class MemoryHeap {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1275,7 +1275,7 @@ public:
     virtual void* Allocate(size_t size, uint32_t flags);
 };
 
-struct GeometryDesc;
+struct BevelFilter;
 
 class ShaderManager {
 public:
@@ -1294,30 +1294,30 @@ public:
     virtual void Unk0c();
     virtual void Unk0d();
     virtual void Unk0e();
-    virtual ShaderAllocator* GetAllocator(GeometryDesc* desc);
+    virtual MemoryHeap* GetAllocator(BevelFilter* desc);
 };
 
 extern ShaderManager* Scaleform_Memory_pGlobalHeap;
 
-struct GeometryDesc {
-    void Scaleform_Render_BevelFilter_Clone(ShaderAllocator* allocator);
+struct BevelFilter {
+    void Scaleform_Render_BevelFilter_Clone(MemoryHeap* allocator);
 
     uint8_t unk00[0x18];
     uint8_t shape[0x24];
-    float radius;
-    float height;
+    float Distance;
+    float Angle;
 };
 
 void Scaleform_Render_BevelFilter_ctor_BlurFilterParams(void* object, uint8_t* shape, float height, float radius);
 
 // Creates the geometry object for the description.
-void GeometryDesc::Scaleform_Render_BevelFilter_Clone(ShaderAllocator* allocator) {
+void BevelFilter::Scaleform_Render_BevelFilter_Clone(MemoryHeap* allocator) {
     if (!allocator) {
         allocator = Scaleform_Memory_pGlobalHeap->GetAllocator(this);
     }
     void* memory = allocator->Allocate(0x48, 0);
     if (memory) {
-        Scaleform_Render_BevelFilter_ctor_BlurFilterParams(memory, shape, height, radius * 0.05f);
+        Scaleform_Render_BevelFilter_ctor_BlurFilterParams(memory, shape, Angle, Distance * 0.05f);
     }
 }
 }   // namespace ns_Scaleform_Render_BevelFilter_Clone
@@ -1485,23 +1485,23 @@ extern "C" void Scaleform_Render_FilterSet_Freeze(Scaleform_Render_FilterSet_Fre
 // @f4 0x142328b40
 namespace ns_Scaleform_Render_FilterSet_GetCacheAsBitmap {
 // Owner of a one-byte flag at 0x29; the class is not identified yet.
-class Unknown {
+class FilterSet {
 public:
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    unsigned char unk28;
-    bool unk29;
+    void* Filters_Data_Data;
+    void* Filters_Data_Size;
+    void* Filters_Data_Policy;
+    unsigned char Frozen;
+    bool CacheAsBitmap;
 
     bool Scaleform_Render_FilterSet_GetCacheAsBitmap();
 };
 
 // Returns the flag stored at 0x29.
-bool Unknown::Scaleform_Render_FilterSet_GetCacheAsBitmap()
+bool FilterSet::Scaleform_Render_FilterSet_GetCacheAsBitmap()
 {
-    return unk29;
+    return CacheAsBitmap;
 }
 }   // namespace ns_Scaleform_Render_FilterSet_GetCacheAsBitmap
 
@@ -1526,27 +1526,27 @@ void* Unknown::Scaleform_ArrayDataBase_GetCapacity_Filter()
 
 // @f4 0x142328b60
 namespace ns_Scaleform_Render_FilterSet_GetFilter {
-struct Holder {
+struct FilterSet {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t* arr;
+    uint64_t* Filters_Data_Data;
 };
 
-uint64_t Scaleform_Render_FilterSet_GetFilter(Holder* self, size_t idx) {
-    return self->arr[idx];
+uint64_t Scaleform_Render_FilterSet_GetFilter(FilterSet* self, size_t idx) {
+    return self->Filters_Data_Data[idx];
 }
 }   // namespace ns_Scaleform_Render_FilterSet_GetFilter
 
 // @f4 0x142328b70
 namespace ns_Scaleform_Render_FilterSet_GetFilterCount {
-struct Object
+struct FilterSet
 {
     uint8_t unk00[0x18];
     uint32_t value; // 0x18
 };
 
 // Returns the 32-bit field at offset 0x18.
-uint32_t Scaleform_Render_FilterSet_GetFilterCount(const Object* object)
+uint32_t Scaleform_Render_FilterSet_GetFilterCount(const FilterSet* object)
 {
     return object->value;
 }
@@ -1582,10 +1582,10 @@ void * Scaleform_ArrayBase_GetSize_Filter(Struct * a)
 
 // @f4 0x142328c70
 namespace ns_Scaleform_Render_FilterSet_InsertFilterAt {
-struct Object
+struct Filter
 {
     char pad00[0x10];
-    int type;               // 0x10
+    int Type;               // 0x10
 };
 
 void Scaleform_RefCountImpl_AddRef(void* obj) throw();      // add ref
@@ -1593,31 +1593,31 @@ void Scaleform_RefCountImpl_Release(void* obj) throw();      // release
 
 struct Ref
 {
-    Object* ptr;
+    Filter* ptr;
 };
 
 struct Slot
 {
-    Object* ptr;
+    Filter* ptr;
 };
 
 void Scaleform_ArrayBase_InsertAt_Filter(void* list, uint64_t key, Ref* ref) throw();
 
-struct Holder
+struct FilterSet
 {
     char pad00[0x10];
-    Slot* slots;      // 0x10
-    uint64_t count;             // 0x18
+    Slot* Filters_Data_Data;      // 0x10
+    uint64_t Filters_Data_Size;             // 0x18
 
-    void Scaleform_Render_FilterSet_InsertFilterAt(uint64_t key, Object* value);
+    void Scaleform_Render_FilterSet_InsertFilterAt(uint64_t key, Filter* value);
 };
 
-void Holder::Scaleform_Render_FilterSet_InsertFilterAt(uint64_t key, Object* value)
+void FilterSet::Scaleform_Render_FilterSet_InsertFilterAt(uint64_t key, Filter* value)
 {
-    if (count == 1)
+    if (Filters_Data_Size == 1)
     {
-        Slot* slot = slots;
-        if (slot->ptr->type == 0xb)
+        Slot* slot = Filters_Data_Data;
+        if (slot->ptr->Type == 0xb)
         {
             if (value)
                 Scaleform_RefCountImpl_AddRef(value);
@@ -1630,7 +1630,7 @@ void Holder::Scaleform_Render_FilterSet_InsertFilterAt(uint64_t key, Object* val
     if (value)
         Scaleform_RefCountImpl_AddRef(value);
     Ref ref = { value };
-    Scaleform_ArrayBase_InsertAt_Filter(&slots, key, &ref);
+    Scaleform_ArrayBase_InsertAt_Filter(&Filters_Data_Data, key, &ref);
     if (value)
         Scaleform_RefCountImpl_Release(value);
 }
@@ -1669,22 +1669,22 @@ bool Scaleform_Render_BevelFilter_IsContributing(RefState* state)
 
 // @f4 0x142328d30
 namespace ns_Scaleform_Render_BlurFilter_IsContributing {
-struct Object;
+struct BlurFilter;
 
-struct Object
+struct BlurFilter
 {
 	char pad00[0x1c];
-	unsigned int u1c;
-	float f20;
-	float f24;
+	unsigned int Params_Passes;
+	float Params_BlurX;
+	float Params_BlurY;
 };
 
-unsigned char Scaleform_Render_BlurFilter_IsContributing(Object* apThis)
+unsigned char Scaleform_Render_BlurFilter_IsContributing(BlurFilter* apThis)
 {
-	float f242 = apThis->f24;
-	if (apThis->f20 > 20.0f || f242 > 20.0f)
+	float f242 = apThis->Params_BlurY;
+	if (apThis->Params_BlurX > 20.0f || f242 > 20.0f)
 	{
-	if (apThis->u1c > 0)
+	if (apThis->Params_Passes > 0)
 	{
 	return 1;
 	}
@@ -1754,21 +1754,21 @@ bool Scaleform_Render_FilterSet_IsContributing(Container* object)
 
 // @f4 0x142328e20
 namespace ns_Scaleform_Render_GlowFilter_IsContributing {
-struct Object;
+struct GlowFilter;
 
-struct Object
+struct GlowFilter
 {
 	char pad00[0x1c];
-	unsigned int u1c;
+	unsigned int Params_Passes;
 	char pad20[0x17];
 	unsigned char u37;
 };
 
-unsigned char Scaleform_Render_GlowFilter_IsContributing(Object* apThis)
+unsigned char Scaleform_Render_GlowFilter_IsContributing(GlowFilter* apThis)
 {
 	if (apThis->u37 > 0)
 	{
-	if (apThis->u1c > 0)
+	if (apThis->Params_Passes > 0)
 	{
 	return 1;
 	}
@@ -2091,67 +2091,67 @@ union ObjectVptr {
     BaseVptr base;
 };
 
-struct RefCountedObject {
+struct CacheAsBitmapFilter {
     ObjectVptr header;
-    int refCount;
+    int RefCount;
     int unused0C;
-    int typeId;
-    char flag;
+    int Type;
+    char Frozen;
 };
 
 struct Wrapper {
-    RefCountedObject* obj;
+    CacheAsBitmapFilter* obj;
 };
 
 struct Holder {
     Wrapper* wrapper;
 };
 
-struct Handler {
+struct FilterSet {
     void* unused00;
     void* unused08;
-    Holder holder;
+    Holder Filters;
     int state;
     int unused1C;
     int unused20;
     int unused24;
-    char unused28;
-    bool enabled;
+    char Frozen;
+    bool CacheAsBitmap;
     char unused2A, unused2B, unused2C, unused2D, unused2E, unused2F;
-    RefCountedObject* object;
+    CacheAsBitmapFilter* pCacheAsBitmapFilter;
 };
 
-void Scaleform_Render_FilterSet_SetCacheAsBitmap(Handler* self, bool enable) {
-    self->enabled = enable;
+void Scaleform_Render_FilterSet_SetCacheAsBitmap(FilterSet* self, bool enable) {
+    self->CacheAsBitmap = enable;
     if (enable) {
         if (self->state != 0)
             return;
-        if (!self->object) {
+        if (!self->pCacheAsBitmapFilter) {
             AllocatorBase* allocator = (AllocatorBase*)Scaleform_Memory_pGlobalHeap;
             void* memory = allocator->Allocate(0x18, 0);
-            RefCountedObject* object;
+            CacheAsBitmapFilter* object;
             if (memory) {
-                object = (RefCountedObject*)memory;
+                object = (CacheAsBitmapFilter*)memory;
                 object->header.base.ptr = &Scaleform_RefCountImplCore_vftable;
-                object->typeId = 11;
-                object->flag = 0;
-                object->refCount = 1;
+                object->Type = 11;
+                object->Frozen = 0;
+                object->RefCount = 1;
                 object->header.vptr = &Scaleform_Render_CacheAsBitmapFilter_vftable;
             } else {
                 object = 0;
             }
-            if (self->object)
-                Scaleform_RefCountImpl_Release(self->object);
-            self->object = object;
+            if (self->pCacheAsBitmapFilter)
+                Scaleform_RefCountImpl_Release(self->pCacheAsBitmapFilter);
+            self->pCacheAsBitmapFilter = object;
         }
-        return Scaleform_Render_FilterSet_AddFilter(self, self->object);
+        return Scaleform_Render_FilterSet_AddFilter(self, self->pCacheAsBitmapFilter);
     }
     if (self->state != 1)
         return;
-    Wrapper* wrapper = self->holder.wrapper;
-    if (wrapper->obj->typeId != 11)
+    Wrapper* wrapper = self->Filters.wrapper;
+    if (wrapper->obj->Type != 11)
         return;
-    return Scaleform_ArrayBase_RemoveAt_Filter(&self->holder, 0);
+    return Scaleform_ArrayBase_RemoveAt_Filter(&self->Filters, 0);
 }
 }   // namespace ns_Scaleform_Render_FilterSet_SetCacheAsBitmap
 

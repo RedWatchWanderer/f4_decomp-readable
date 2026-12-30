@@ -106,7 +106,7 @@ namespace ns_EnhanceWeaponEffect_lambda_1214fe9e_operator_call {
 // src: public symbol name, PC_PDB_2019 0x140d22690
 
 // BGSEquipIndex
-struct LocalBGSEquipIndex
+struct BGSEquipIndex
 {
     uint32_t uiIndex;
 };
@@ -118,20 +118,20 @@ struct MagicItem;
 struct LocalActor
 {
     // GetCurrentWeaponEnchantment
-    EnchantmentItem* Actor_GetCurrentWeaponEnchantment(LocalBGSEquipIndex aIndex) const throw();
+    EnchantmentItem* Actor_GetCurrentWeaponEnchantment(BGSEquipIndex aIndex) const throw();
     // SetCurrentWeaponEnchantment
-    void Actor_SetCurrentWeaponEnchantment(EnchantmentItem* apEnchantment, LocalBGSEquipIndex aIndex) throw();
+    void Actor_SetCurrentWeaponEnchantment(EnchantmentItem* apEnchantment, BGSEquipIndex aIndex) throw();
     // SetSelectedSpell
     void Actor_SetSelectedSpell(int aeSource, MagicItem* apSpell) throw();
 };
 
-int Actor_GetMagicCastingSource_BGSEquipIndex(LocalActor* apActor, LocalBGSEquipIndex aIndex) throw();
+int Actor_GetMagicCastingSource_BGSEquipIndex(LocalActor* apActor, BGSEquipIndex aIndex) throw();
 
 // BGSObjectInstanceT<TESObjectWEAP> equip data
 struct EquippedWeapon
 {
     uint8_t pad00[0x18];
-    LocalBGSEquipIndex equipIndex;
+    BGSEquipIndex equipIndex;
 };
 
 // BSContainer::ForEachResult
@@ -1191,7 +1191,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_1214fe9e(void* process, const void* c
 // @f4 0x140d23620
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_76cad91b {
 // Stand-in (Q5 flagged until include/ has the class).
-class Rel {
+class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
@@ -1202,11 +1202,11 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_76cad91b(Rel* self, void* arFunctor)
+int AIProcess_ForEachEquippedWeapon_lambda_76cad91b(AIProcess* self, void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
@@ -1236,7 +1236,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_76cad91b(Rel* self, void* arFunctor)
 // @f4 0x140d236c0
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_83504d80 {
 // Stand-in (Q5 flagged until include/ has the class).
-class Rel {
+class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
@@ -1247,11 +1247,11 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_83504d80(Rel* self, void* arFunctor)
+int AIProcess_ForEachEquippedWeapon_lambda_83504d80(AIProcess* self, void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
@@ -1281,7 +1281,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_83504d80(Rel* self, void* arFunctor)
 // @f4 0x140d23760
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_af7db0ed {
 // Stand-in (Q5 flagged until include/ has the class).
-class Rel {
+class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
@@ -1292,11 +1292,11 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_af7db0ed(Rel* self, void* arFunctor)
+int AIProcess_ForEachEquippedWeapon_lambda_af7db0ed(AIProcess* self, void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
@@ -1325,22 +1325,22 @@ int AIProcess_ForEachEquippedWeapon_lambda_af7db0ed(Rel* self, void* arFunctor)
 
 // @f4 0x140d23810
 namespace ns_EnhanceWeaponEffect_ctor {
-struct Object
+struct EnhanceWeaponEffect
 {
 	void** pVtable;
 	char pad08[0xb0];
 	void** pVtableb8;
-	unsigned __int64 uc0;
+	unsigned __int64 pSecondaryActorValue;
 };
 extern void* EnhanceWeaponEffect_vftable_DualValueModifierEffect[];
-void DualValueModifierEffect_ctor(Object* apThis);
+void DualValueModifierEffect_ctor(EnhanceWeaponEffect* apThis);
 extern void* EnhanceWeaponEffect_vftable_BSTEventSink[];
 
-Object* EnhanceWeaponEffect_ctor(Object* apThis)
+EnhanceWeaponEffect* EnhanceWeaponEffect_ctor(EnhanceWeaponEffect* apThis)
 {
 	DualValueModifierEffect_ctor(apThis);
 	apThis->pVtable = EnhanceWeaponEffect_vftable_DualValueModifierEffect;
-	apThis->uc0 = 0;
+	apThis->pSecondaryActorValue = 0;
 	apThis->pVtableb8 = EnhanceWeaponEffect_vftable_BSTEventSink;
 	return apThis;
 }
@@ -1384,15 +1384,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Object
+struct EnhanceWeaponEffect
 {
 	char pad00[0xb8];
 	void** pVtableb8;
 };
 extern void* BSTEventSink_ActorInventoryEvent_vftable[];
-void ActiveEffect_dtor(Object* apThis);
+void ActiveEffect_dtor(EnhanceWeaponEffect* apThis);
 
-Object* EnhanceWeaponEffect_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+EnhanceWeaponEffect* EnhanceWeaponEffect_scalar_deleting_dtor(EnhanceWeaponEffect* apThis, unsigned int auiFlags)
 {
 	apThis->pVtableb8 = BSTEventSink_ActorInventoryEvent_vftable;
 	ActiveEffect_dtor(apThis);
@@ -1568,7 +1568,7 @@ void EnhanceWeaponEffect::ClearTargetImpl()
 namespace ns_EnhanceWeaponEffect_ClearWeaponEnchantment {
 struct Object;
 struct Object2;
-struct Object3;
+struct EnhanceWeaponEffect;
 struct Object4;
 
 struct Object
@@ -1583,10 +1583,10 @@ struct Object2
     unsigned char m1a;
 };
 
-struct Object3
+struct EnhanceWeaponEffect
 {
     uint8_t pad0[0x58];
-    void* m58;
+    void* pTarget;
     void EnhanceWeaponEffect_ClearWeaponEnchantment();
 };
 
@@ -1606,7 +1606,7 @@ Object* ActiveEffect_QEffectSetting(void*);
 Object4* MagicTarget_GetTargetAsActor(void*);
 void* AIProcess_ForEachEquippedWeapon_lambda_83504d80(void*, void*);
 
-void Object3::EnhanceWeaponEffect_ClearWeaponEnchantment()
+void EnhanceWeaponEffect::EnhanceWeaponEffect_ClearWeaponEnchantment()
 {
     void* tmp2;
     void* tmp;
@@ -1624,7 +1624,7 @@ void Object3::EnhanceWeaponEffect_ClearWeaponEnchantment()
         }
     }
     void* value6;
-    value6 = this->m58;
+    value6 = this->pTarget;
     tmp = value5;
     if (value6 && value5 != 0)
     {
@@ -1767,14 +1767,14 @@ extern "C" bool EnhanceWeaponEffect_SetWeaponEnchantment(void* self);
 extern "C" void ActiveEffect_Dispel(void* self, bool flag);
 extern "C" void ActiveEffect_FinishLoadGame(void* self, void* arg);
 
-struct Cls {
+struct EnhanceWeaponEffect {
     uint8_t unk00[0x84];
-    uint32_t flags84;
+    uint32_t uiFlags;
 };
 
-extern "C" void EnhanceWeaponEffect_FinishLoadGame(Cls* self, void* arg)
+extern "C" void EnhanceWeaponEffect_FinishLoadGame(EnhanceWeaponEffect* self, void* arg)
 {
-    uint8_t v = static_cast<uint8_t>(self->flags84 >> 0xf);
+    uint8_t v = static_cast<uint8_t>(self->uiFlags >> 0xf);
     uint8_t n = static_cast<uint8_t>(~v);
     if ((n & 1) != 0) {
         if (!EnhanceWeaponEffect_SetWeaponEnchantment(self)) {
@@ -1850,7 +1850,7 @@ void* EnhanceWeaponEffect_GetWeaponEnchantedString()
 // @f4 0x140d23db0
 namespace ns_EnhanceWeaponEffect_ProcessEvent {
 struct Object;
-struct Object2;
+struct ActorInventoryEvent;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -1866,9 +1866,9 @@ struct Object
     void* m120;
 };
 
-struct Object2
+struct ActorInventoryEvent
 {
-    int m0;
+    int eEvent;
 };
 
 struct Object3
@@ -1903,7 +1903,7 @@ Object6* MagicTarget_GetTargetAsActor(void*);
 void Actor_SetCurrentWeaponEnchantment(int64_t, uint64_t, uint32_t);
 void Actor_SetSelectedSpell(int64_t, uint32_t, uint64_t);
 
-int EnhanceWeaponEffect_ProcessEvent(Object* apThis, Object2* apEvent, void* apSource)
+int EnhanceWeaponEffect_ProcessEvent(Object* apThis, ActorInventoryEvent* apEvent, void* apSource)
 {
     Object6* actor;
     Object4* sink;
@@ -1933,9 +1933,9 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, Object2* apEvent, void* apS
         sameActorValue = false;
     }
 
-    if (apEvent->m0)
+    if (apEvent->eEvent)
     {
-        if (apEvent->m0 != 2)
+        if (apEvent->eEvent != 2)
         {
             return 0;
         }
@@ -2041,7 +2041,7 @@ void EnhanceWeaponEffect::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 namespace ns_EnhanceWeaponEffect_SetWeaponEnchantment {
 struct Object;
 struct Object2;
-struct Object3;
+struct EnhanceWeaponEffect;
 struct Object4;
 struct Object5;
 
@@ -2057,14 +2057,14 @@ struct Object2
     unsigned char m1a; // +0x1a
 };
 
-struct Object3
+struct EnhanceWeaponEffect
 {
     uint8_t pad0[0x58];
-    void* m58; // +0x58
+    void* pTarget; // +0x58
     uint8_t pad60[0x38];
-    void* m98; // +0x98
+    void* pWhichActorValue; // +0x98
     uint8_t pada0[0x20];
-    void* mc0; // +0xc0
+    void* pSecondaryActorValue; // +0xc0
 };
 
 struct Object4
@@ -2093,7 +2093,7 @@ Object* ActiveEffect_QEffectSetting(void*);
 Object4* MagicTarget_GetTargetAsActor(void*);
 void* AIProcess_ForEachEquippedItem_lambda_46c95da9(void*, unsigned char, void*);
 
-uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(Object3* apArg1)
+uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(EnhanceWeaponEffect* apArg1)
 {
     void* tmp;
     void* tmp2;
@@ -2113,7 +2113,7 @@ uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(Object3* apArg1)
             value5 = value4;
         }
     }
-    void* value6 = apArg1->m58;
+    void* value6 = apArg1->pTarget;
     tmp = value5;
     if (value6 != 0 && value5)
     {
@@ -2133,8 +2133,8 @@ uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(Object3* apArg1)
                 {
                     Object5* result6 = BSTSingletonImplicit_ActorValue_QInstance();
                     void* value10 = (&result6->m130)[0];
-                    (&apArg1->mc0)[0] = 0;
-                    apArg1->m98 = value10;
+                    (&apArg1->pSecondaryActorValue)[0] = 0;
+                    apArg1->pWhichActorValue = value10;
                     return true;
                 }
             }
@@ -2142,16 +2142,16 @@ uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(Object3* apArg1)
             {
                 Object5* result7 = BSTSingletonImplicit_ActorValue_QInstance();
                 void* value12 = result7->m290;
-                apArg1->mc0 = 0;
-                apArg1->m98 = value12;
+                apArg1->pSecondaryActorValue = 0;
+                apArg1->pWhichActorValue = value12;
                 return true;
             }
             Object5* result8 = BSTSingletonImplicit_ActorValue_QInstance();
             void* value14 = (&result8->m130)[0];
             Object5* result9 = BSTSingletonImplicit_ActorValue_QInstance();
             void* value16 = result9->m290;
-            apArg1->mc0 = value14;
-            (&apArg1->m98)[0] = value16;
+            apArg1->pSecondaryActorValue = value14;
+            (&apArg1->pWhichActorValue)[0] = value16;
             return true;
         }
     }

@@ -602,14 +602,14 @@ struct BSGeometry {
   char scene[0x70 - 8];
   NiTransform world;
 };
-struct RendererTexture {
-  void *resource;
+struct Texture {
+  void *pSRView;
   char streamState[0x3c - 8];
-  unsigned char minLod;
+  unsigned char uiMinLOD;
 };
 struct NiTexture {
   char textureState[0x38];
-  RendererTexture *rendererTexture;
+  Texture *rendererTexture;
 };
 struct Material {
   char state[0x48];
@@ -743,15 +743,15 @@ static inline float *pixelConstant(ConstantGroup *group, unsigned slot) {
   unsigned char offset = BSShader_pCurrentPixelShader->slots[0x58 + slot];
   return offset != 255 ? group->data + offset : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
 }
-static __forceinline void SetTexture(RendererTexture *texture,
+static __forceinline void SetTexture(Texture *texture,
                                      unsigned addressMode) {
-  void *view = texture ? texture->resource : 0;
+  void *view = texture ? texture->pSRView : 0;
   RendererShadowState &resources = currentState();
   if (resources.pPSTexture[9] != view) {
     resources.uiPSTextureDirty |= 1 << 9;
     resources.pPSTexture[9] = view;
     if (texture)
-      resources.SetMinLod(9, texture->minLod);
+      resources.SetMinLod(9, texture->uiMinLOD);
   }
   RendererShadowState &samplers = currentState();
   if (samplers.ePSTextureAddressMode[9] != addressMode) {
@@ -789,7 +789,7 @@ void BSDFCompositeShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     if (uiCurrentTechniqueID & 1) {
       float *p = pixelConstant(pixel, 4);
       Material *material = apCurrentPass->pShaderProperty->material;
-      RendererTexture *texture =
+      Texture *texture =
           material->diffuse ? material->diffuse->rendererTexture : 0;
       SetTexture(texture, material->addressMode);
       NiAlphaProperty *alpha = BSRenderPass_GetAlphaProperty(apCurrentPass);
@@ -883,15 +883,15 @@ struct NiRefObject {
 };
 
 // The renderer's view of a texture.
-struct RendererTexture {
-    void* resource;
+struct Texture {
+    void* pSRView;
     uint8_t textureData[0x34];
-    uint8_t samplerFlags;
+    uint8_t uiMinLOD;
 };
 
 struct NiTexture : NiRefObject {
     uint8_t textureHeader[0x24];
-    RendererTexture* rendererTexture;
+    Texture* rendererTexture;
 };
 
 struct StringEntry {
@@ -904,7 +904,7 @@ struct TextureName {
     StringEntry* entry;
 };
 
-struct PassMaterial {
+struct BSDFDecal {
     uint8_t materialHeader[0x10];
     TextureName baseTexture;
     TextureName maskTexture;
@@ -914,15 +914,15 @@ struct PassMaterial {
     uint8_t unknown38[0x10];
     TextureName blendTexture;
     uint8_t unknown50[0x10];
-    void* overlayController;
+    void* spDynamicObject;
     uint8_t unknown68[0x54];
-    float strength;
+    float fParallaxOcclusionScale;
     uint8_t unknownC0[7];
-    uint8_t sampleCount;
-    bool additive;
+    uint8_t maxParralaxOcclusionSteps;
+    bool bMultiplicative;
     uint8_t unknownC9[2];
-    bool skipDepthTest;
-    bool fullScreen;
+    bool bIntersectFrustrum;
+    bool bParallaxOcclusionShadows;
 };
 
 struct ConstantGroup {
@@ -930,7 +930,7 @@ struct ConstantGroup {
     float* data;
 };
 
-struct Shader {
+struct VertexShader {
     uint8_t shaderHeader[0x58];
     uint8_t constantIndex[0x10];
 };
@@ -1001,12 +1001,12 @@ struct RendererState {
             alphaBlendWrite = enabled;
         }
     }
-    void SetTexture(uint32_t slot, void* resource, RendererTexture* texture) {
+    void SetTexture(uint32_t slot, void* resource, Texture* texture) {
         if (textures[slot] != resource) {
             dirtyTextures |= 1 << slot;
             textures[slot] = resource;
             if (texture) {
-                uint32_t flags = texture->samplerFlags;
+                uint32_t flags = texture->uiMinLOD;
                 if (textureSamplerFlags[slot] != flags) {
                     textureSamplerFlags[slot] = flags;
                     dirtySamplers |= 1 << slot;
@@ -1053,8 +1053,8 @@ inline RendererState& GetState() {
     return BSGraphics_pDefaultContext->state;
 }
 
-inline void* GetResource(RendererTexture* texture) {
-    return texture ? texture->resource : 0;
+inline void* GetResource(Texture* texture) {
+    return texture ? texture->pSRView : 0;
 }
 
 struct ImageSpaceSettings {
@@ -1066,8 +1066,8 @@ struct ImageSpaceSettings {
 extern ImageSpaceSettings* BSShaderManager_St;
 extern float BSShaderManager_St_fTimerValues_5;
 
-extern Shader* BSShader_pCurrentVertexShader;
-extern Shader* BSShader_pCurrentPixelShader;
+extern VertexShader* BSShader_pCurrentVertexShader;
+extern VertexShader* BSShader_pCurrentPixelShader;
 extern uint8_t BSGraphics_gRenderer;
 extern uint8_t BSGraphics_gRenderTargetManager;
 extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
@@ -1075,13 +1075,13 @@ extern float BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
 
 uint32_t BSDFCompositeShaderMacros_GetVertexShaderID(uint32_t technique);
 uint32_t BSDFCompositeShaderMacros_GetPixelShaderID(uint32_t technique);
-ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(void* renderer, Shader* shader, uint32_t mode);
-ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(void* renderer, Shader* shader, uint32_t mode);
+ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(void* renderer, VertexShader* shader, uint32_t mode);
+ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(void* renderer, VertexShader* shader, uint32_t mode);
 uint32_t BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(void* target);
 uint32_t BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(void* target);
 void BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(void* target, uint32_t index, uint32_t count);
 void BSGraphics_CheckCurrentThread();
-uint32_t BSDFCompositeShaderEnvmapAccumulator_AssignUsedTexture(RendererTexture* texture);
+uint32_t BSDFCompositeShaderEnvmapAccumulator_AssignUsedTexture(Texture* texture);
 void BSResource_RHandleType_operator_assign_TESDataHandler(TextureName* name, const char* value);
 
 template <class T>
@@ -1094,7 +1094,7 @@ inline T Max(T a, T b) {
     return a > b ? a : b;
 }
 
-inline RendererTexture* GetRendererTexture(NiTexture* texture) {
+inline Texture* GetRendererTexture(NiTexture* texture) {
     return texture ? texture->rendererTexture : 0;
 }
 
@@ -1102,7 +1102,7 @@ inline RendererTexture* GetRendererTexture(NiTexture* texture) {
 struct TexturePointer {
     NiTexture* object;
 
-    RendererTexture* GetRendererTexture() const { return object ? object->rendererTexture : 0; }
+    Texture* GetRendererTexture() const { return object ? object->rendererTexture : 0; }
     void Assign(NiTexture* source) {
         if (object != source) {
             NiTexture* previous = object;
@@ -1132,15 +1132,15 @@ struct TexturePointer {
 void BSTextureDB_GetTextureFromHandle(TexturePointer* texture, const TextureName* name);
 extern TexturePointer BSGraphics_gState_pDefaultTextureBlack_m_pObject; // the fallback blend texture
 
-struct ImageSpacePass {
+struct BSDFCompositeShader {
     uint8_t passHeader[0x118];
     uint32_t technique;
 
     bool BSShader_BeginTechnique(uint32_t vertexShader, void* vertexDescriptor, void* pixelDescriptor, uint32_t pixelShader);
-    void BSDFCompositeShader_SetupDecalGeometry(PassMaterial* material, int32_t frame, bool flag);
+    void BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* material, int32_t frame, bool flag);
 };
 
-void ImageSpacePass::BSDFCompositeShader_SetupDecalGeometry(PassMaterial* material, int32_t frame, bool flag) {
+void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* material, int32_t frame, bool flag) {
     bool masked = false;
     uint32_t newTechnique = 0x1010;
     StringEntry* overlay = material->overlayTexture.entry;
@@ -1148,7 +1148,7 @@ void ImageSpacePass::BSDFCompositeShader_SetupDecalGeometry(PassMaterial* materi
         uint32_t kind = overlay->flags & 0x70000000;
         if (kind == 0x30000000 || kind == 0x40000000) {
             masked = true;
-            newTechnique = material->fullScreen ? 0xc1010 : 0x41010;
+            newTechnique = material->bParallaxOcclusionShadows ? 0xc1010 : 0x41010;
         }
     }
     if (!(0.0f >= BSShaderManager_St->effectStrength))
@@ -1189,11 +1189,11 @@ void ImageSpacePass::BSDFCompositeShader_SetupDecalGeometry(PassMaterial* materi
     BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 7, 1);
     GetState().SetSamplerModes(7, 0, 0);
     GetState().SetAlphaBlendWrite(1);
-    if (material->additive)
+    if (material->bMultiplicative)
         GetState().SetBlendMode(3);
     else
         GetState().SetBlendMode(1);
-    if (!material->skipDepthTest && !material->overlayController) {
+    if (!material->bIntersectFrustrum && !material->spDynamicObject) {
         GetState().SetDepthStencilMode(1);
         GetState().SetStencilMode(1);
     } else {
@@ -1219,7 +1219,7 @@ void ImageSpacePass::BSDFCompositeShader_SetupDecalGeometry(PassMaterial* materi
     texture.object = 0;
     BSTextureDB_GetTextureFromHandle(&texture, &material->baseTexture);
     {
-        RendererTexture* bound = texture.GetRendererTexture();
+        Texture* bound = texture.GetRendererTexture();
         GetState().SetTexture(9, GetResource(bound), bound);
     }
     GetState().SetAddressMode(9, 0);
@@ -1227,7 +1227,7 @@ void ImageSpacePass::BSDFCompositeShader_SetupDecalGeometry(PassMaterial* materi
     if (masked) {
         BSTextureDB_GetTextureFromHandle(&texture, &material->overlayTexture);
         {
-        RendererTexture* bound = texture.GetRendererTexture();
+        Texture* bound = texture.GetRendererTexture();
         GetState().SetTexture(2, GetResource(bound), bound);
     }
         GetState().SetAddressMode(2, 3);
@@ -1237,7 +1237,7 @@ void ImageSpacePass::BSDFCompositeShader_SetupDecalGeometry(PassMaterial* materi
     if (!texture.object && BSGraphics_gState_pDefaultTextureBlack_m_pObject.object)
         texture.Assign(BSGraphics_gState_pDefaultTextureBlack_m_pObject);
     {
-        RendererTexture* bound = texture.GetRendererTexture();
+        Texture* bound = texture.GetRendererTexture();
         GetState().SetTexture(12, GetResource(bound), bound);
     }
     GetState().SetAddressMode(12, 0);
@@ -1264,8 +1264,8 @@ void ImageSpacePass::BSDFCompositeShader_SetupDecalGeometry(PassMaterial* materi
     }
     index = BSShader_pCurrentPixelShader->constantIndex[6];
     if (index != 0xff) {
-        float strength = material->strength;
-        uint8_t samples = material->sampleCount;
+        float strength = material->fParallaxOcclusionScale;
+        uint8_t samples = material->maxParralaxOcclusionSteps;
         size_t slot = index;
         float* constants = pixelGroup->data;
         constants[slot] = strength * 0.1f;
@@ -1273,7 +1273,7 @@ void ImageSpacePass::BSDFCompositeShader_SetupDecalGeometry(PassMaterial* materi
     }
     BSTextureDB_GetTextureFromHandle(&texture, &material->maskTexture);
     {
-        RendererTexture* bound = GetRendererTexture(texture.object);
+        Texture* bound = GetRendererTexture(texture.object);
         GetState().SetTexture(11, GetResource(bound), bound);
     }
     GetState().SetAddressMode(11, 0);
@@ -1467,23 +1467,23 @@ bool BSDFCompositeShader_lambda_dba88a61_helper_func_cdecl(void* apArg)
 
 // @f4 0x1428783f0
 namespace ns_BSDFCompositeShader_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct BSDFCompositeShader;
+struct BSTriShape;
 
-struct Object
+struct BSDFCompositeShader
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
     void* m10; // +0x10
     uint8_t pad18[0x108];
-    Object2* m120; // +0x120
+    BSTriShape* spScreenTriShape; // +0x120
 };
 
-struct Object2
+struct BSTriShape
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -1496,15 +1496,15 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSShader_dtor(void*);
 
-void* BSDFCompositeShader_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSDFCompositeShader_scalar_deleting_dtor(BSDFCompositeShader* apArg1, int apArg2)
 {
     apArg1->m0 = BSDFCompositeShader_vftable_NiRefObject;
     apArg1->m10 = BSDFCompositeShader_vftable_BSReloadShaderI;
     BSDFCompositeShader_pInstance = 0;
-    if (apArg1->m120 != 0)
+    if (apArg1->spScreenTriShape != 0)
     {
-        Object2* value = apArg1->m120;
-        if (_InterlockedDecrement((long*)&apArg1->m120->m8) == 0)
+        BSTriShape* value = apArg1->spScreenTriShape;
+        if (_InterlockedDecrement((long*)&apArg1->spScreenTriShape->m_uiRefCount) == 0)
         {
             value->vf1(apArg2);
         }

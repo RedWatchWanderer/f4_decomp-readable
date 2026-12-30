@@ -691,21 +691,21 @@ public:
     virtual void* Slot02(void* argument);
 };
 
-struct Function {
+struct WriteStackWrapper {
     char unk00[0x28];
-    Callable* impl;  // 28
+    Callable* ScrapFunctor_Functor__Impl;  // 28
 };
 
-struct Arguments {
+struct Stack {
     char unk00[0x18];
-    void* value;  // 18
+    void* spExtra;  // 18
 };
 
 // src: reasoned (std::function call operator): calls the held callable with the +0x18 value, or throws bad_function_call. Name unknown.
-void* GameScript_WriteStackWrapper_WriteDataImpl(const Function* function, void* unused, const Arguments* arguments)
+void* GameScript_WriteStackWrapper_WriteDataImpl(const WriteStackWrapper* function, void* unused, const Stack* arguments)
 {
-    Callable* impl = function->impl;
-    void* value = arguments->value;
+    Callable* impl = function->ScrapFunctor_Functor__Impl;
+    void* value = arguments->spExtra;
     if (!impl) {
         std::_Xbad_function_call();
     }

@@ -68,17 +68,17 @@ end:
 // @f4 0x1409bbb90
 namespace ns_AITimer_IsForced {
 // src: reasoned name. The fields this function touches.
-struct Record {
+struct AITimer {
     char unk0[0x4];
-    float value;  // 4
+    float fTargetTime;  // 4
 };
 
 extern float real_ff7fffff;  // the lower bound
 
 // src: reasoned name. Whether the value lies between real_ff7fffff and 0.
-bool AITimer_IsForced(const Record* record)
+bool AITimer_IsForced(const AITimer* record)
 {
-    float value = record->value;
+    float value = record->fTargetTime;
     if (value > real_ff7fffff && value < 0.0f) {
         return true;
     }

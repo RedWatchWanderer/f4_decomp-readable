@@ -18,7 +18,7 @@ private:
     unsigned char m_state[0x18];    // 0x08, state of the base constraint data
 };
 
-class LocalHkpFixedConstraintData : public hkpConstraintData
+class hkpFixedConstraintData : public hkpConstraintData
 {
 public:
     struct Atoms
@@ -35,7 +35,7 @@ public:
     Atoms m_atoms;                // 0x20
 };
 
-void hkpFixedConstraintData_setMaximumLinearImpulse(LocalHkpFixedConstraintData* self, float maxLinearImpulse)
+void hkpFixedConstraintData_setMaximumLinearImpulse(hkpFixedConstraintData* self, float maxLinearImpulse)
 {
     self->m_atoms.m_maximumLinearImpulse = maxLinearImpulse;
     self->m_atoms.m_limitValid = 3.40282e38f > maxLinearImpulse;
@@ -46,28 +46,28 @@ void hkpFixedConstraintData_setMaximumLinearImpulse(LocalHkpFixedConstraintData*
 namespace ns_hkpFixedConstraintData_getRuntimeInfo {
 extern float real_7f7fffee;
 
-struct Object
+struct hkpFixedConstraintData
 {
     uint8_t unk00[0xc8];
-    float value;
+    float m_atoms_m_ballSocket_m_breachImpulse;
 };
 
-struct Result
+struct RuntimeInfo
 {
-    uint32_t unk00;
-    uint32_t unk04;
+    uint32_t m_sizeOfExternalRuntime;
+    uint32_t m_numSolverResults;
 };
 
-void hkpFixedConstraintData_getRuntimeInfo(Object* object, bool flag, Result* result)
+void hkpFixedConstraintData_getRuntimeInfo(hkpFixedConstraintData* object, bool flag, RuntimeInfo* result)
 {
-    if (!flag && real_7f7fffee == object->value)
+    if (!flag && real_7f7fffee == object->m_atoms_m_ballSocket_m_breachImpulse)
     {
-        result->unk00 = 0;
-        result->unk04 = 0;
+        result->m_sizeOfExternalRuntime = 0;
+        result->m_numSolverResults = 0;
         return;
     }
 
-    result->unk04 = 6;
-    result->unk00 = 0x30;
+    result->m_numSolverResults = 6;
+    result->m_sizeOfExternalRuntime = 0x30;
 }
 }   // namespace ns_hkpFixedConstraintData_getRuntimeInfo

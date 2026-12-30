@@ -9,53 +9,53 @@
 
 // @f4 0x1419eb9e0
 namespace ns_hkXmlLexAnalyzer_ctor {
-struct Object;
+struct hkXmlLexAnalyzer;
 
-struct Object
+struct hkXmlLexAnalyzer
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x3f];
-    int m50; // +0x50
+    int m_state; // +0x50
 };
 
 extern unsigned char hkXmlLexAnalyzer_vftable[];
 void hkParserBuffer_ctor(void*);
 
-void* hkXmlLexAnalyzer_ctor(Object* apArg1)
+void* hkXmlLexAnalyzer_ctor(hkXmlLexAnalyzer* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkXmlLexAnalyzer_vftable;
     hkParserBuffer_ctor(&apArg1->m10);
-    apArg1->m50 = 0;
+    apArg1->m_state = 0;
     return apArg1;
 }
 }   // namespace ns_hkXmlLexAnalyzer_ctor
 
 // @f4 0x1419eba20
 namespace ns_hkXmlLexAnalyzer_advance {
-struct Object
+struct hkXmlLexAnalyzer
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_buffer_m_pos;
+    uint64_t m_buffer_m_buffer_m_data;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_buffer_m_reader;
     uint64_t unk48;
     uint8_t flags;
 };
 
 void hkParserBuffer_lexemeCommit(void* sub);
-void hkXmlLexAnalyzer_matchInBrackets(Object* self);
-void hkXmlLexAnalyzer_matchOutsideBrackets(Object* self);
+void hkXmlLexAnalyzer_matchInBrackets(hkXmlLexAnalyzer* self);
+void hkXmlLexAnalyzer_matchOutsideBrackets(hkXmlLexAnalyzer* self);
 
-void hkXmlLexAnalyzer_advance(Object* self)
+void hkXmlLexAnalyzer_advance(hkXmlLexAnalyzer* self)
 {
     hkParserBuffer_lexemeCommit(&self->unk10);
     if (self->flags & 1)
@@ -806,13 +806,13 @@ struct TlsBlock {
     Allocator* allocator;
 };
 
-struct Object {
+struct hkXmlLexAnalyzer {
     void* vtable;
     char pad08[0x2];
     uint16_t size0a;
 };
 
-Object* hkXmlLexAnalyzer_scalar_deleting_dtor(Object* self, int flags)
+hkXmlLexAnalyzer* hkXmlLexAnalyzer_scalar_deleting_dtor(hkXmlLexAnalyzer* self, int flags)
 {
     hkParserBuffer_dtor((char*)self + 0x10);
     self->vtable = &hkBaseObject_vftable;
@@ -849,26 +849,26 @@ char hkParserBuffer_getChar(int64_t self)
 
 // @f4 0x1419ec2c0
 namespace ns_hkParserBuffer_nextChar {
-struct Reader {
+struct hkParserBuffer {
     uint8_t unk00[0x18];
-    const uint8_t* cursor;
-    uint8_t* base;
-    int32_t length;
+    const uint8_t* m_pos;
+    uint8_t* m_buffer_m_data;
+    int32_t m_buffer_m_size;
 };
 
-void hkParserBuffer_read(Reader* reader, int32_t count);
+void hkParserBuffer_read(hkParserBuffer* reader, int32_t count);
 
-uint8_t hkParserBuffer_nextChar(Reader* reader)
+uint8_t hkParserBuffer_nextChar(hkParserBuffer* reader)
 {
-    if (reader->cursor >= reader->base + reader->length)
+    if (reader->m_pos >= reader->m_buffer_m_data + reader->m_buffer_m_size)
     {
         hkParserBuffer_read(reader, 0x100);
-        if (reader->cursor >= reader->base + reader->length)
+        if (reader->m_pos >= reader->m_buffer_m_data + reader->m_buffer_m_size)
             return 0;
     }
 
-    uint8_t value = *reader->cursor;
-    reader->cursor++;
+    uint8_t value = *reader->m_pos;
+    reader->m_pos++;
     return value;
 }
 }   // namespace ns_hkParserBuffer_nextChar

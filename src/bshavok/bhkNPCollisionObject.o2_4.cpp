@@ -422,42 +422,42 @@ void bhkNPCollisionObject::ForceNoSync()
 
 // @f4 0x141d7eff0
 namespace ns_bhkNPCollisionObject_ctor_uint {
-struct Object;
-struct Object2;
+struct bhkNPCollisionObject;
+struct bhkPhysicsSystem;
 
-struct Object
+struct bhkNPCollisionObject
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    unsigned short m18; // +0x18
+    unsigned short m_uFlags; // +0x18
     uint8_t pad1a[0x6];
-    void* m20; // +0x20
-    int m28; // +0x28
+    void* spSystem; // +0x20
+    int uiSystemBodyIdx; // +0x28
 };
 
-struct Object2
+struct bhkPhysicsSystem
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
 extern unsigned char bhkNPCollisionObject_vftable[];
 void NiCollisionObject_ctor(void*, int, void*);
 
-void* bhkNPCollisionObject_ctor(Object* apArg1, int apArg2, Object2* apArg3)
+void* bhkNPCollisionObject_ctor(bhkNPCollisionObject* apArg1, int apArg2, bhkPhysicsSystem* apArg3)
 {
     NiCollisionObject_ctor(apArg1, apArg2, apArg3);
-    apArg1->m18 = 0;
+    apArg1->m_uFlags = 0;
     apArg1->m0 = bhkNPCollisionObject_vftable;
-    (&apArg1->m20)[0] = apArg3;
+    (&apArg1->spSystem)[0] = apArg3;
     if (apArg3 != 0)
     {
-        _InterlockedIncrement((long*)&apArg3->m8);
+        _InterlockedIncrement((long*)&apArg3->m_uiRefCount);
     }
-    (&apArg1->m28)[0] = apArg2;
-    apArg1->m18 &= 0xffbf;
-    apArg1->m18 |= 0x80;
+    (&apArg1->uiSystemBodyIdx)[0] = apArg2;
+    apArg1->m_uFlags &= 0xffbf;
+    apArg1->m_uFlags |= 0x80;
     return apArg1;
 }
 }   // namespace ns_bhkNPCollisionObject_ctor_uint

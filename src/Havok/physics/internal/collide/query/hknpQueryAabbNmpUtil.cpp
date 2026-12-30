@@ -9,12 +9,12 @@
 namespace ns_hknpQueryAabbNmpUtil_resetNmp {
 extern __m128 g_vectorfConstants_33_m128_f32_0;
 
-struct Vec4Pair {
+struct hkAabb {
     __m128 unk00;
     __m128 unk10;
 };
 
-void hknpQueryAabbNmpUtil_resetNmp(Vec4Pair* self) {
+void hknpQueryAabbNmpUtil_resetNmp(hkAabb* self) {
     __m128 a = g_vectorfConstants_33_m128_f32_0;
     __m128i mask = _mm_setzero_si128();
     self->unk10 = a;

@@ -82,23 +82,23 @@ BSNiLinesConstructor::BSNiLinesConstructor(NiNode* apParent)
 
 // @f4 0x141d03630
 namespace ns_BSNiLinesConstructor_dtor {
-struct Object;
-struct Object2;
+struct BSNiLinesConstructor;
+struct NiNode;
 
-struct Object
+struct BSNiLinesConstructor
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-    Object2* m20; // +0x20
+    void* pVertexArray; // +0x8
+    void* pColorArray; // +0x10
+    void* pBoolArray; // +0x18
+    NiNode* spParentNode; // +0x20
 };
 
-struct Object2
+struct NiNode
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -107,36 +107,36 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSNiLinesConstructor_dtor(Object* apArg1)
+void BSNiLinesConstructor_dtor(BSNiLinesConstructor* apArg1)
 {
-    void* value3 = apArg1->m8;
+    void* value3 = apArg1->pVertexArray;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value = apArg1->m8;
+        void* value = apArg1->pVertexArray;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         value3 = value;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
-    void* value7 = apArg1->m10;
+    void* value7 = apArg1->pColorArray;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value5 = apArg1->m10;
+        void* value5 = apArg1->pColorArray;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         value7 = value5;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value7, 0);
-    void* value11 = apArg1->m18;
+    void* value11 = apArg1->pBoolArray;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value9 = apArg1->m18;
+        void* value9 = apArg1->pBoolArray;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         value11 = value9;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value11, 0);
-    if (apArg1->m20 != 0)
+    if (apArg1->spParentNode != 0)
     {
-        Object2* value13 = apArg1->m20;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m20->m8);
+        NiNode* value13 = apArg1->spParentNode;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spParentNode->m_uiRefCount);
         if (count0 == 0)
         {
             value13->vf1();
@@ -258,21 +258,21 @@ void BSNiLinesConstructor::AddLines(BSScrapArray<NiPoint3> const& arVertexArray,
 
 // @f4 0x141d039a0
 namespace ns_BSNiLinesConstructor_Flush {
-struct Object;
+struct BSNiLinesConstructor;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiNode;
 
-struct Object
+struct BSNiLinesConstructor
 {
-    uint32_t m0;
+    uint32_t uiVertexCount;
     uint8_t pad4[0x4];
-    void* m8;
-    void* m10;
-    void* m18;
-    Object6* m20;
+    void* pVertexArray;
+    void* pColorArray;
+    void* pBoolArray;
+    NiNode* spParentNode;
 };
 
 struct Object2
@@ -383,7 +383,7 @@ struct Object5
     int m8;
 };
 
-struct Object6
+struct NiNode
 {
     virtual void vf0();
     virtual void vf1();
@@ -454,36 +454,36 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* ScrapHeap_Allocate(void*, unsigned __int64, int);
 void* ScrapHeap_Deallocate(void*, void*);
 
-void BSNiLinesConstructor_Flush(Object* apArg1)
+void BSNiLinesConstructor_Flush(BSNiLinesConstructor* apArg1)
 {
-    if (apArg1->m0 > 0)
+    if (apArg1->uiVertexCount > 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* heap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-        void* vertices = ScrapHeap_Allocate(heap, (((unsigned __int64)(unsigned int)apArg1->m0) * 3) << 2, 8);
-        void* normals = ScrapHeap_Allocate(heap, ((unsigned __int64)(unsigned int)apArg1->m0) << 4, 8);
-        void* indices = ScrapHeap_Allocate(heap, ((unsigned __int64)(unsigned int)(apArg1->m0 * 2 - 2)) + ((unsigned __int64)(unsigned int)(apArg1->m0 * 2 - 2)), 8);
+        void* vertices = ScrapHeap_Allocate(heap, (((unsigned __int64)(unsigned int)apArg1->uiVertexCount) * 3) << 2, 8);
+        void* normals = ScrapHeap_Allocate(heap, ((unsigned __int64)(unsigned int)apArg1->uiVertexCount) << 4, 8);
+        void* indices = ScrapHeap_Allocate(heap, ((unsigned __int64)(unsigned int)(apArg1->uiVertexCount * 2 - 2)) + ((unsigned __int64)(unsigned int)(apArg1->uiVertexCount * 2 - 2)), 8);
         int indexCount = 0;
         int srcIndex = 0;
-        if (apArg1->m0 > 0)
+        if (apArg1->uiVertexCount > 0)
         {
             do
             {
-                if (((unsigned char*)apArg1->m18)[(unsigned int)srcIndex] != 0)
+                if (((unsigned char*)apArg1->pBoolArray)[(unsigned int)srcIndex] != 0)
                 {
                     ((unsigned short*)indices)[(unsigned int)indexCount] = srcIndex;
                     ((unsigned short*)indices)[(unsigned int)(indexCount + 1)] = srcIndex + 1;
                     indexCount += 2;
                 }
                 srcIndex++;
-            } while (((unsigned int)srcIndex) < apArg1->m0);
+            } while (((unsigned int)srcIndex) < apArg1->uiVertexCount);
         }
-        memcpy(vertices, apArg1->m8, (((unsigned __int64)(unsigned int)apArg1->m0) * 3) << 2);
-        memcpy(normals, apArg1->m10, ((unsigned __int64)(unsigned int)apArg1->m0) << 4);
-        Object4* meshData = (Object4*)IRendererResourceManager_pInstance->vf18((unsigned int)indexCount >> 1, indices, apArg1->m0, vertices, 0, 0, 0, 0, 0, normals, 0, 0, 0, 0, 0);
+        memcpy(vertices, apArg1->pVertexArray, (((unsigned __int64)(unsigned int)apArg1->uiVertexCount) * 3) << 2);
+        memcpy(normals, apArg1->pColorArray, ((unsigned __int64)(unsigned int)apArg1->uiVertexCount) << 4);
+        Object4* meshData = (Object4*)IRendererResourceManager_pInstance->vf18((unsigned int)indexCount >> 1, indices, apArg1->uiVertexCount, vertices, 0, 0, 0, 0, 0, normals, 0, 0, 0, 0, 0);
         Object3* mesh = (Object3*)(IRendererResourceManager_pInstance->vf42(1, 0));
         if (mesh != 0)
         {
@@ -507,8 +507,8 @@ void BSNiLinesConstructor_Flush(Object* apArg1)
                 }
             }
         }
-        apArg1->m20->vf58(meshData, 1);
-        apArg1->m0 = 0;
+        apArg1->spParentNode->vf58(meshData, 1);
+        apArg1->uiVertexCount = 0;
         ScrapHeap_Deallocate(heap, normals);
         ScrapHeap_Deallocate(heap, vertices);
         ScrapHeap_Deallocate(heap, indices);

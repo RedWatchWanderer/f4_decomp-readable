@@ -807,18 +807,18 @@ struct HashTable
     HashEntry* entries;             // 0x20
 };
 
-struct LocalOwner
+struct BSFaceGenModelMap
 {
     bool BSFaceGenModelMap_GetAt(const uint64_t* key, RefPtr& out);
 
     char pad00[8];
     HashTable table;                // 0x08
-    BSReadWriteLock lock; // 0x30
+    BSReadWriteLock Lock; // 0x30
 };
 
-bool LocalOwner::BSFaceGenModelMap_GetAt(const uint64_t* key, RefPtr& out)
+bool BSFaceGenModelMap::BSFaceGenModelMap_GetAt(const uint64_t* key, RefPtr& out)
 {
-    BSAutoWriteLock guard(&lock);
+    BSAutoWriteLock guard(&Lock);
     HashTable* t = &table;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
@@ -847,13 +847,13 @@ struct ScopedWriteLock {
     void* held;
 };
 
-struct Owner {
+struct BSFaceGenModelMap {
     uint8_t unk00[0x8];
     uint8_t table[0x28];
     uint8_t lock[0x8];
 };
 
-bool BSFaceGenModelMap_SetAt(Owner* owner, void* key, void* value)
+bool BSFaceGenModelMap_SetAt(BSFaceGenModelMap* owner, void* key, void* value)
 {
     ScopedWriteLock scope(owner->lock);
     return BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2(owner->table, key, value);
@@ -864,23 +864,23 @@ bool BSFaceGenModelMap_SetAt(Owner* owner, void* key, void* value)
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFaceGenModelMap {
 extern void BSFixedString_dtor(void* str);
 
-struct FixedStr {
-    uint64_t data;
-    __forceinline ~FixedStr() {
+struct BSFixedString {
+    uint64_t pData;
+    __forceinline ~BSFixedString() {
         BSFixedString_dtor(this);
     }
 };
-struct RefObj {
-    virtual ~RefObj();
+struct Entry {
+    virtual ~Entry();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct NiPtr {
-    RefObj* ptr;
+    Entry* ptr;
 
     __forceinline ~NiPtr() {
-        RefObj* p = ptr;
+        Entry* p = ptr;
         if (p) {
             long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
             if (c == 0) {
@@ -892,7 +892,7 @@ struct NiPtr {
 };
 
 struct ScatterEntry {
-    FixedStr key;
+    BSFixedString key;
     NiPtr value;
     ScatterEntry* next;
 
@@ -908,18 +908,18 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
 
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, AlwaysMatch* pred);
+    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred);
 };
 
 // src: PC_PDB_2019 0x140680c10
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, AlwaysMatch* pred) {
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred) {
     bool removed = false;
     if (entries) {
         ScatterEntry* cur = &entries[hash & (capacity - 1)];
         if (cur->next) {
             ScatterEntry* prev = 0;
             do {
-                if (cur->key.data == key->data) {
+                if (cur->key.pData == key->pData) {
                     ScatterEntry* next = cur->next;
                     removed = true;
                     if (next == sentinel) {

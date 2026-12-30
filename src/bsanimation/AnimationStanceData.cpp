@@ -110,13 +110,13 @@ void AnimationStanceDataUtils_InitSDM()
 namespace ns_AnimationStanceDataUtils_ConvertTransformData_NiPoint3 {
 extern "C" void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(void* self, void* out);
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-extern "C" void AnimationStanceDataUtils_ConvertTransformData_NiPoint3(void* self, Vec3* out)
+extern "C" void AnimationStanceDataUtils_ConvertTransformData_NiPoint3(void* self, NiPoint3* out)
 {
     uint8_t buffer[0x20];
     AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(self, buffer);
@@ -307,17 +307,17 @@ namespace ns_BSTArray_Add_AnimationStanceNodeLocationData_AnimationBoneTransform
 
 // Translation with the engine's user-written member-wise copy constructor (12 bytes).
 // Stand-in for NiPoint3, whose kit header does not declare its copy constructor yet.  src: PC_PDB_2019 (NiPoint3)
-class BonePoint3 {
+class NiPoint3 {
 public:
-    BonePoint3() {}
-    BonePoint3(const BonePoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
+    NiPoint3() {}
+    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
     float x, y, z;
 };
 
 // One bone's rotation and position (28 bytes).  src: PC_PDB_2019 (AnimationBoneTransform)
 struct AnimationBoneTransform {
     NiQuaternion kRotate;
-    BonePoint3 kTranslate;
+    NiPoint3 kTranslate;
 };
 
 // The stance's tracked node transforms (84 bytes).  src: PC_PDB_2019 (AnimationStanceNodeLocationData<T>)
@@ -719,7 +719,7 @@ extern "C" bool IsInArray_NiPoint3(Cls* self, const uint32_t* key)
 
 // @f4 0x1416af350
 namespace ns_NiBinaryStreamLoad_char {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -727,12 +727,12 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_char(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_char(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, auiCount);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
 }
 }   // namespace ns_NiBinaryStreamLoad_char
 
@@ -2715,7 +2715,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 
-struct GridPoint {
+struct NiPoint3 {
   float x, y, z;
 
   static void *operator new[](size_t bytes) {
@@ -2723,24 +2723,24 @@ struct GridPoint {
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
   }
-  GridPoint(float x, float y, float z) : x(x), y(y), z(z) {}
-  GridPoint() {}
-  GridPoint operator*(float scale) const {
-    return GridPoint(x * scale, y * scale, z * scale);
+  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+  NiPoint3() {}
+  NiPoint3 operator*(float scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
-  GridPoint operator+(const GridPoint &p) const {
-    return GridPoint(x + p.x, y + p.y, z + p.z);
+  NiPoint3 operator+(const NiPoint3 &p) const {
+    return NiPoint3(x + p.x, y + p.y, z + p.z);
   }
-  GridPoint &operator=(const GridPoint &p) {
+  NiPoint3 &operator=(const NiPoint3 &p) {
     x = p.x;
     y = p.y;
     z = p.z;
     return *this;
   }
 };
-struct StanceSceneNode {
+struct NiAVObject {
   char nodeState[0x6c];
-  float scale;
+  float m_kLocal_m_fScale;
 };
 struct StanceGridSize {
   signed char x, y;
@@ -2759,31 +2759,31 @@ struct StanceGridPair {
   }
 };
 struct AnimationStanceGrid {
-  GridPoint origin;
+  NiPoint3 origin;
   StanceGridSize size;
   StanceGridPair first, second;
-  GridPoint *points;
+  NiPoint3 *points;
 };
 
-inline GridPoint transformPoint(const GridPoint &point,
-                                const StanceSceneNode *node,
-                                const GridPoint &translation) {
-  return point * (node ? node->scale : 1.0f) + translation;
+inline NiPoint3 transformPoint(const NiPoint3 &point,
+                                const NiAVObject *node,
+                                const NiPoint3 &translation) {
+  return point * (node ? node->m_kLocal_m_fScale : 1.0f) + translation;
 }
 
 // Transforms the origin and samples of an animation stance grid.
 void AnimationStanceFireLocationData_NiPoint3_GenerateData(const AnimationStanceGrid &source,
-                   const StanceSceneNode *node, const GridPoint &translation,
+                   const NiAVObject *node, const NiPoint3 &translation,
                    AnimationStanceGrid &result) {
   result.origin = transformPoint(source.origin, node, translation);
   result.size = source.size;
   result.first = source.first;
   result.second = source.second;
   unsigned count = source.size.x * source.size.y;
-  result.points = count ? new GridPoint[count] : 0;
+  result.points = count ? new NiPoint3[count] : 0;
   for (unsigned i = 0; i < count; ++i) {
-    const GridPoint &point = source.points[i];
-    GridPoint &target = result.points[i];
+    const NiPoint3 &point = source.points[i];
+    NiPoint3 &target = result.points[i];
     target = transformPoint(point, node, translation);
   }
 }
@@ -3703,19 +3703,19 @@ struct StreamVtable {
 };
 
 // The stream being read.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     StreamVtable* vtable;   // +0x00
-    char* position;         // +0x08
+    char* m_uiAbsoluteCurrentPos;         // +0x08
 };
 
 // Reads three twelve-byte records into the destination.
-void AnimationStanceNodeLocationData_NiPoint3_LoadBinary(char* dest, Stream* stream)
+void AnimationStanceNodeLocationData_NiPoint3_LoadBinary(char* dest, NiBinaryStream* stream)
 {
     int64_t count = 3;
     do {
         size_t size = stream->vtable->read(stream, dest, 12);
         dest += 12;
-        stream->position += size;
+        stream->m_uiAbsoluteCurrentPos += size;
     } while (--count != 0);
 }
 }   // namespace ns_AnimationStanceNodeLocationData_NiPoint3_LoadBinary

@@ -30,38 +30,38 @@ void NiFloatsExtraDataController_CopyMembers(UnkObject* self, UnkObject* target)
 // @f4 0x141c3a3a0
 namespace ns_NiFloatsExtraDataController_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 4-byte field at +0x60.  src: reasoned name
-struct Record {
+struct NiFloatsExtraDataController {
     char unknown000[0x60];
-    uint32_t value;
+    uint32_t m_iFloatsExtraDataIndex;
 
-    void NiFloatsExtraDataController_LoadBinary(File* file);
+    void NiFloatsExtraDataController_LoadBinary(NiStream* file);
 };
 
-void NiExtraDataController_LoadBinary(Record* record, File* file);
+void NiExtraDataController_LoadBinary(NiFloatsExtraDataController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiFloatsExtraDataController_LoadBinary(File* file)
+void NiFloatsExtraDataController::NiFloatsExtraDataController_LoadBinary(NiStream* file)
 {
     NiExtraDataController_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_iFloatsExtraDataIndex, 4);
 }
 }   // namespace ns_NiFloatsExtraDataController_LoadBinary
 
@@ -86,7 +86,7 @@ void NiFloatsExtraDataController_RegisterStreamables(void)
 // @f4 0x141c3a410
 namespace ns_NiFloatsExtraDataController_SaveBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -94,31 +94,31 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 // A record with a 4-byte field at +0x60.  src: reasoned name
-struct Record {
+struct NiFloatsExtraDataController {
     char unknown000[0x60];
-    uint32_t value;
+    uint32_t m_iFloatsExtraDataIndex;
 
-    void NiFloatsExtraDataController_SaveBinary(File* file);
+    void NiFloatsExtraDataController_SaveBinary(NiStream* file);
 };
 
-void NiExtraDataController_SaveBinary(Record* record, File* file);
+void NiExtraDataController_SaveBinary(NiFloatsExtraDataController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiFloatsExtraDataController_SaveBinary(File* file)
+void NiFloatsExtraDataController::NiFloatsExtraDataController_SaveBinary(NiStream* file)
 {
     NiExtraDataController_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_iFloatsExtraDataIndex, 4);
 }
 }   // namespace ns_NiFloatsExtraDataController_SaveBinary
 
@@ -268,22 +268,22 @@ float NiFloatsExtraData_GetValue(NiFloatsExtraData* data, uint32_t index);      
 NiFloatInterpolator* NiFloatInterpolator_ctor_float(void* memory, float value);       // NiFloatInterpolator's constructor; returns it
 
 // src: RTTI (.?AVNiFloatsExtraDataController@@); the fields this function reads
-struct NiFloatsExtraDataControllerView {
+struct NiFloatsExtraDataController {
     uint8_t unk00[0x58];
-    NiFloatsExtraData* data;   // 58
-    uint32_t index;            // 60
+    NiFloatsExtraData* m_spExtraData;   // 58
+    uint32_t m_iFloatsExtraDataIndex;            // 60
 };
 
 // src: RTTI (slot 58 of NiFloatsExtraDataController's vtable) and Gamebryo (CreatePoseInterpolator): a new float
 // interpolator on the engine heap holding the controlled float's current value.
-NiFloatInterpolator* CreatePoseInterpolator(NiFloatsExtraDataControllerView* controller)
+NiFloatInterpolator* CreatePoseInterpolator(NiFloatsExtraDataController* controller)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
     if (memory) {
-        return NiFloatInterpolator_ctor_float(memory, NiFloatsExtraData_GetValue(controller->data, controller->index));
+        return NiFloatInterpolator_ctor_float(memory, NiFloatsExtraData_GetValue(controller->m_spExtraData, controller->m_iFloatsExtraDataIndex));
     }
     return 0;
 }
@@ -300,7 +300,7 @@ struct ColorControllerRTTI {
 extern ColorControllerRTTI NiFloatInterpolator_ms_RTTI;  // NiFloatInterpolator::ms_RTTI (the class the interpolator must derive from)
 
 // src: modding community (Gamebryo NiObject: GetRTTI is vtable slot 2)
-class ColorControllerObject {
+class NiInterpolator {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -311,7 +311,7 @@ public:
 struct FloatsExtraDataView;
 
 // src: RTTI (.?AVNiFloatsExtraDataController@@); fields from this function, names from the modding community
-struct FloatsExtraDataControllerView {
+struct NiFloatsExtraDataController {
     void* vtable;
     void* unk08;
     void* unk10;
@@ -319,16 +319,16 @@ struct FloatsExtraDataControllerView {
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    FloatsExtraDataView* extraData;  // 58
-    int floatsExtraDataIndex;        // 60
+    void* m_pkTarget;
+    void* m_spNext;
+    void* m_spInterpolator;
+    void* m_kExtraDataName;
+    FloatsExtraDataView* m_spExtraData;  // 58
+    int m_iFloatsExtraDataIndex;        // 60
 };
 
 // src: modding community (Gamebryo NiIsKindOf, inlined)
-inline bool IsKindOf(const ColorControllerRTTI* rtti, ColorControllerObject* object)
+inline bool IsKindOf(const ColorControllerRTTI* rtti, NiInterpolator* object)
 {
     if (!object) {
         return false;
@@ -342,20 +342,20 @@ inline bool IsKindOf(const ColorControllerRTTI* rtti, ColorControllerObject* obj
 }
 
 float NiFloatsExtraData_GetValue(FloatsExtraDataView* data, int index);           // NiFloatsExtraData::GetValue (modding-community name)
-void NiFloatInterpolator_SetPoseValue(ColorControllerObject* interpolator, float value);  // NiFloatInterpolator::SetPoseValue (modding-community name)
+void NiFloatInterpolator_SetPoseValue(NiInterpolator* interpolator, float value);  // NiFloatInterpolator::SetPoseValue (modding-community name)
 
 // src: modding community (NiInterpController slot 59, overridden by NiFloatsExtraDataController) and RTTI. Gives the
 // interpolator (when it is a NiFloatInterpolator) the controlled float of the extra data as its pose value.
-void NiFloatsExtraDataController_SynchronizePoseInterpolator(FloatsExtraDataControllerView* controller, ColorControllerObject* interpolator)
+void NiFloatsExtraDataController_SynchronizePoseInterpolator(NiFloatsExtraDataController* controller, NiInterpolator* interpolator)
 {
-    ColorControllerObject* target;
+    NiInterpolator* target;
     if (!interpolator) {
         target = 0;
     } else {
         bool kind = IsKindOf(&NiFloatInterpolator_ms_RTTI, interpolator);
         target = kind ? interpolator : 0;
     }
-    NiFloatInterpolator_SetPoseValue(target, NiFloatsExtraData_GetValue(controller->extraData, controller->floatsExtraDataIndex));
+    NiFloatInterpolator_SetPoseValue(target, NiFloatsExtraData_GetValue(controller->m_spExtraData, controller->m_iFloatsExtraDataIndex));
 }
 }   // namespace ns_NiFloatsExtraDataController_SynchronizePoseInterpolator
 

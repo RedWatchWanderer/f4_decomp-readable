@@ -173,8 +173,8 @@ struct ShaderPass { char passState[0xc]; bool useRenderTarget; };
 struct ShaderBase {
     char shaderState[0x118];
 };
-struct ImageEffectBase { const void* dispatch; };
-struct ImageShader : ShaderBase, ImageEffectBase {
+struct ImageSpaceEffect { const void* dispatch; };
+struct ImageShader : ShaderBase, ImageSpaceEffect {
     char effectState[0xa0];
     bool enabled;
     char textureState[0x2f];
@@ -182,9 +182,9 @@ struct ImageShader : ShaderBase, ImageEffectBase {
     char targetState[0x14];
     unsigned targetCount;
 };
-struct ImageManager {
+struct ImageSpaceManager {
     char managerState[0x18];
-    ImageEffectBase** effects;
+    ImageSpaceEffect** pEffectList_m_pBase;
 };
 struct PassArray {
     ShaderPass** entries;
@@ -207,16 +207,16 @@ struct RenderTargets {
     void** entries;
     unsigned short capacity, size, occupied, growBy;
 };
-struct ImageEffect {
+struct ImageSpaceEffectBokehDepthOfField {
     char effectState[0x30];
     PassArray passes;
-    RenderTargets targets;
+    RenderTargets pTextures;
 };
 
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, unsigned targets);
-void ImageSpaceEffect_SetEffectCount(ImageEffect*, unsigned passCount);
-void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectBokehDepthOfField*, unsigned passCount);
+void ImageSpaceEffect_SetEffect(ImageSpaceEffectBokehDepthOfField*, unsigned index, ImageSpaceEffect& shader, ShaderPass* pass, unsigned flags);
 
 static inline ShaderPass* NewShaderPass() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -225,40 +225,40 @@ static inline ShaderPass* NewShaderPass() {
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
-void ImageSpaceEffectBokehDepthOfField_Setup(ImageEffect* effect, ImageManager* manager)
+void ImageSpaceEffectBokehDepthOfField_Setup(ImageSpaceEffectBokehDepthOfField* effect, ImageSpaceManager* manager)
 {
     ImageSpaceEffect_SetEffectCount(effect, 5);
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[89]);
+        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[89]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(0, pass);
         ImageSpaceEffect_SetEffect(effect, 0, *shader, pass, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[90]);
+        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[90]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(1, pass);
         ImageSpaceEffect_SetEffect(effect, 1, *shader, pass, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[91]);
+        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[91]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(2, pass);
         ImageSpaceEffect_SetEffect(effect, 2, *shader, pass, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[92]);
+        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[92]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(3, pass);
         ImageSpaceEffect_SetEffect(effect, 3, *shader, pass, 0);
     }
     {
         ShaderPass* pass = NewShaderPass();
-        ImageShader* shader = static_cast<ImageShader*>(manager->effects[93]);
+        ImageShader* shader = static_cast<ImageShader*>(manager->pEffectList_m_pBase[93]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         effect->passes.SetAt(4, pass);
         ImageSpaceEffect_SetEffect(effect, 4, *shader, pass, 0);
@@ -491,13 +491,13 @@ void* ImageSpaceEffectBokehDepthOfField_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x142875fa0
 namespace ns_ImageSpaceEffectOption_scalar_deleting_dtor {
-struct Object;
+struct ImageSpaceEffectOption;
 
-struct Object
+struct ImageSpaceEffectOption
 {
     uint8_t pad0[0xb0];
     void* mb0; // +0xb0
-    void* mb8; // +0xb8
+    void* pEffectOn_m_pBase; // +0xb8
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -508,10 +508,10 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 void* ImageSpaceEffect_dtor(void*);
 
-void* ImageSpaceEffectOption_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ImageSpaceEffectOption_scalar_deleting_dtor(ImageSpaceEffectOption* apArg1, int apArg2)
 {
     apArg1->mb0 = NiTArray_bool_NiTMallocInterface_bool_vftable;
-    NiFree_NiMemoryDefines(apArg1->mb8, apArg2);
+    NiFree_NiMemoryDefines(apArg1->pEffectOn_m_pBase, apArg2);
     ImageSpaceEffect_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

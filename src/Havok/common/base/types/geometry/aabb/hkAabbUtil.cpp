@@ -316,50 +316,50 @@ inline __m128 quadReciprocalSquareRoot(const __m128& r)
     return _mm_mul_ps(_mm_sub_ps(hkMath_hkSse_floatThree, _mm_mul_ps(_mm_mul_ps(e, r), e)), _mm_mul_ps(e, hkMath_hkSse_floatHalf));
 }
 
-struct LocalHkVector4f
+struct hkVector4f
 {
     __m128 m_quad;
 };
 
-struct LocalHkQuaternionf
+struct hkQuaternionf
 {
-    LocalHkVector4f m_vec;
+    hkVector4f m_vec;
 };
 
 
-struct LocalHkRotationf
+struct hkRotationf
 {
-    LocalHkVector4f m_col0;
-    LocalHkVector4f m_col1;
-    LocalHkVector4f m_col2;
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
 };
 
 struct hkTransformf
 {
-    LocalHkRotationf m_rotation;
-    LocalHkVector4f m_translation;
+    hkRotationf m_rotation;
+    hkVector4f m_translation;
 };
 
 // hkRotationf::set(const hkQuaternionf&)
-void hkRotationf_set(LocalHkRotationf* self, const LocalHkQuaternionf* q);
+void hkRotationf_set(hkRotationf* self, const hkQuaternionf* q);
 
-struct LocalHkSweptTransformf
+struct hkSweptTransformf
 {
-    LocalHkVector4f m_centerOfMass0;      // w: time 0
-    LocalHkVector4f m_centerOfMass1;      // w: 1 / delta time
-    LocalHkQuaternionf m_rotation0;
-    LocalHkQuaternionf m_rotation1;
-    LocalHkVector4f m_centerOfMassLocal;
+    hkVector4f m_centerOfMass0;      // w: time 0
+    hkVector4f m_centerOfMass1;      // w: 1 / delta time
+    hkQuaternionf m_rotation0;
+    hkQuaternionf m_rotation1;
+    hkVector4f m_centerOfMassLocal;
 
     void hkSweptTransformf_approxTransformAt(const hkSimdFloat32& t, hkTransformf& transformOut) const;
 };
 
-void LocalHkSweptTransformf::hkSweptTransformf_approxTransformAt(const hkSimdFloat32& t, hkTransformf& transformOut) const
+void hkSweptTransformf::hkSweptTransformf_approxTransformAt(const hkSimdFloat32& t, hkTransformf& transformOut) const
 {
     const __m128 dt = _mm_mul_ps(_mm_sub_ps(t.m_real, _mm_shuffle_ps(m_centerOfMass0.m_quad, m_centerOfMass0.m_quad, 0xff)),
                                  _mm_shuffle_ps(m_centerOfMass1.m_quad, m_centerOfMass1.m_quad, 0xff));
 
-    LocalHkQuaternionf q;
+    hkQuaternionf q;
     q.m_vec.m_quad = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(m_rotation1.m_vec.m_quad, m_rotation0.m_vec.m_quad), dt), m_rotation0.m_vec.m_quad);
     {
         const __m128 x2 = _mm_mul_ps(q.m_vec.m_quad, q.m_vec.m_quad);
@@ -375,7 +375,7 @@ void LocalHkSweptTransformf::hkSweptTransformf_approxTransformAt(const hkSimdFlo
     transformOut.m_translation.m_quad = pos;
 
     const __m128 local = m_centerOfMassLocal.m_quad;
-    const LocalHkRotationf& r = transformOut.m_rotation;
+    const hkRotationf& r = transformOut.m_rotation;
     const __m128 shift = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(local, local, 0x55), r.m_col1.m_quad),
                                                _mm_mul_ps(_mm_shuffle_ps(local, local, 0x00), r.m_col0.m_quad)),
                                     _mm_mul_ps(_mm_shuffle_ps(local, local, 0xaa), r.m_col2.m_quad));

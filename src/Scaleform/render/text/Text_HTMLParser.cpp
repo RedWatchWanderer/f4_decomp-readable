@@ -32,21 +32,21 @@ Holder* Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_HTMLImageT
 
 // @f4 0x1423e0d40
 namespace ns_Scaleform_Render_Text_SGMLElementDesc_FindElem_wchar_t {
-struct SortedEntry {
-    void* key;
+struct SGMLElementDesc {
+    void* ElemName;
     void* value;
 };
 
 int Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(void* context, void* entryKey, void* key);
 
-SortedEntry* Scaleform_Render_Text_SGMLElementDesc_FindElem_wchar_t(void* context, void* key, SortedEntry* entries, int64_t count)
+SGMLElementDesc* Scaleform_Render_Text_SGMLElementDesc_FindElem_wchar_t(void* context, void* key, SGMLElementDesc* entries, int64_t count)
 {
     int64_t low = 0;
     int64_t remaining = count;
     while (remaining > 0) {
         int64_t half = remaining >> 1;
         int64_t mid = low + half;
-        if (-Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(context, entries[mid].key, key) < 0) {
+        if (-Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(context, entries[mid].ElemName, key) < 0) {
             low = mid + 1;
             remaining -= half + 1;
         } else {
@@ -54,7 +54,7 @@ SortedEntry* Scaleform_Render_Text_SGMLElementDesc_FindElem_wchar_t(void* contex
         }
     }
     if ((uint64_t)low < (uint64_t)count) {
-        if (-Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(context, entries[low].key, key) == 0)
+        if (-Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(context, entries[low].ElemName, key) == 0)
             return &entries[low];
     }
     return 0;
@@ -207,7 +207,7 @@ struct Source
 
 extern Source* Scaleform_Memory_pGlobalHeap;
 
-struct Inner
+struct TextFormat
 {
     void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(void* value);
 };
@@ -218,7 +218,7 @@ struct Obj
     void* f08;
     void* f10;
     uint64_t pad18;
-    Inner inner;
+    TextFormat inner;
     char pad21[0x70 - 0x21];
     void* f70;
     uint32_t f78;
@@ -504,26 +504,26 @@ void Scaleform_ArrayDataBase_dtor_SGMLStackElemDesc(Object* array)
 // @f4 0x1423e3220
 namespace ns_Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_dtor {
 // src: reasoned name
-struct First {
+struct TextFormat {
     char unknown000[1];
 };
 
-struct Second {
+struct ParagraphFormat {
     char unknown000[1];
 };
 
 // An object with members at +0x20 and +0x70.  src: reasoned name
 struct Owner {
     char unknown000[0x20];
-    First first;
+    TextFormat first;
     char unknown021[0x4f];
-    Second second;
+    ParagraphFormat second;
 
     void Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_dtor();
 };
 
-void Scaleform_Render_Text_ParagraphFormat_dtor(Second* second);
-void Scaleform_Render_Text_TextFormat_dtor(First* first);
+void Scaleform_Render_Text_ParagraphFormat_dtor(ParagraphFormat* second);
+void Scaleform_Render_Text_TextFormat_dtor(TextFormat* first);
 
 // Tears the members down, last first.
 void Owner::Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_dtor()
@@ -568,15 +568,15 @@ inline void ReleaseString(uintptr_t tagged)
     }
 }
 
-struct RefCounted {
+struct Image {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Release();
 };
 
-struct Object {
+struct HTMLImageTagDesc {
     char pad00[0x10];
-    RefCounted* object;  // 10
+    Image* object;  // 10
     char pad18[0x38];
     uintptr_t name;               // 50
     uintptr_t path;               // 58
@@ -584,10 +584,10 @@ struct Object {
     void Scaleform_Render_Text_HTMLImageTagDesc_dtor();
 };
 // Base class destructor.
-void Scaleform_RefCountNTSImplCore_dtor(Object* object);
+void Scaleform_RefCountNTSImplCore_dtor(HTMLImageTagDesc* object);
 
 // Destructor: release both strings and the held object, then destroy the base.
-void Object::Scaleform_Render_Text_HTMLImageTagDesc_dtor()
+void HTMLImageTagDesc::Scaleform_Render_Text_HTMLImageTagDesc_dtor()
 {
     ReleaseString(path);
     ReleaseString(name);
@@ -865,7 +865,7 @@ namespace Scaleform
 
 // @f4 0x1423e33f0
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf {
-struct BufferHeap
+struct MemoryHeap
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -883,14 +883,14 @@ struct BufferHeap
 
 struct Buffer
 {
-    BufferHeap* heap;
+    MemoryHeap* heap;
     uint8_t unknown008[0x28];
     uint16_t* data;
     uint64_t capacity;
     uint64_t count;
 };
 
-extern BufferHeap* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf(Buffer* buffer, uint32_t value)
 {
@@ -1004,7 +1004,7 @@ struct WideText
 };
 
 // A run of 8-bit characters.  Only its first field is read here.
-struct NarrowText
+struct SGMLElementDesc
 {
     char* text;                       // 0x00  the characters
 };
@@ -1013,7 +1013,7 @@ struct NarrowText
 // stands relative to `narrow`.
 int Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(const uint16_t* wide, const char* narrow, uint64_t length);
 
-int Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Compare(const NarrowText* narrow, const WideText* wide)
+int Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Compare(const SGMLElementDesc* narrow, const WideText* wide)
 {
     return -Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(wide->text, narrow->text, wide->length);
 }
@@ -1201,26 +1201,26 @@ UInt32 SGMLCharIter::Scaleform_Render_Text_SGMLCharIter_wchar_t_DecodeEscapedCha
 // @f4 0x1423e3a80
 namespace ns_Scaleform_ConstructorMov_Destruct_SGMLStackElemDesc {
 // src: reasoned name
-struct First {
+struct TextFormat {
     char unknown000[1];
 };
 
-struct Second {
+struct ParagraphFormat {
     char unknown000[1];
 };
 
 // An object with members at +0x20 and +0x70.  src: reasoned name
 struct Owner {
     char unknown000[0x20];
-    First first;
+    TextFormat first;
     char unknown021[0x4f];
-    Second second;
+    ParagraphFormat second;
 
     void Scaleform_ConstructorMov_Destruct_SGMLStackElemDesc();
 };
 
-void Scaleform_Render_Text_ParagraphFormat_dtor(Second* second);
-void Scaleform_Render_Text_TextFormat_dtor(First* first);
+void Scaleform_Render_Text_ParagraphFormat_dtor(ParagraphFormat* second);
+void Scaleform_Render_Text_TextFormat_dtor(TextFormat* first);
 
 // Tears the members down, last first.
 void Owner::Scaleform_ConstructorMov_Destruct_SGMLStackElemDesc()
@@ -1951,13 +1951,13 @@ struct Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less_Key
 };
 
 // Reasoned: ordering predicate on keys.
-struct Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less_Compare
+struct SGMLElementDesc
 {
     int32_t Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less(const Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less_Key* key) const;
     void* name; // 0x00
 };
 
-int32_t Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less_Compare::Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less(const Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less_Key* key) const
+int32_t SGMLElementDesc::Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less(const Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less_Key* key) const
 {
     return -Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(key->name, name, key->extra) < 0;
 }

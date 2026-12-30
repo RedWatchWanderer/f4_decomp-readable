@@ -91,26 +91,26 @@ hclBlendSomeVerticesOperator::hclBlendSomeVerticesOperator()
 
 // @f4 0x141df5730
 namespace ns_hclOperator_ctor_hkFinishLoadedObjectFlag {
-struct Member10
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct hclOperator
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
-	unsigned int u18;
+	hkStringPtr m_name;
+	unsigned int m_type;
 };
 extern void* hclOperator_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-Object* hclOperator_ctor_hkFinishLoadedObjectFlag(Object* apThis)
+hclOperator* hclOperator_ctor_hkFinishLoadedObjectFlag(hclOperator* apThis)
 {
 	apThis->pVtable = hclOperator_vftable;
-	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->k10);
-	apThis->u18 = 0;
+	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->m_name);
+	apThis->m_type = 0;
 	return apThis;
 }
 }   // namespace ns_hclOperator_ctor_hkFinishLoadedObjectFlag
@@ -214,25 +214,25 @@ void hclBlendSomeVerticesOperator::hclBlendSomeVerticesOperator_dtor()
 
 // @f4 0x141df5850
 namespace ns_hclOperator_dtor {
-struct Member10
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct hclOperator
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
+	hkStringPtr m_name;
 };
 extern void* hclOperator_vftable[];
 void hkStringPtr_dtor(void* apThis);
 extern void* hkBaseObject_vftable[];
 
-void hclOperator_dtor(Object* apThis)
+void hclOperator_dtor(hclOperator* apThis)
 {
 	apThis->pVtable = hclOperator_vftable;
-	hkStringPtr_dtor(&apThis->k10);
+	hkStringPtr_dtor(&apThis->m_name);
 	apThis->pVtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hclOperator_dtor

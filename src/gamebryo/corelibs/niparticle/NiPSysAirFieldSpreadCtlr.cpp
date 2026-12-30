@@ -130,16 +130,16 @@ CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldSpreadCtlr_ctor_char()
 namespace ns_NiPSysAirFieldSpreadCtlr_ctor {
 extern const void* NiPSysAirFieldSpreadCtlr_vftable;
 
-struct AirFieldSpreadController
+struct NiPSysAirFieldSpreadCtlr
 {
     const void* vtable;
 
-    AirFieldSpreadController* NiPSysAirFieldSpreadCtlr_ctor();
+    NiPSysAirFieldSpreadCtlr* NiPSysAirFieldSpreadCtlr_ctor();
 };
 
-void NiPSysModifierFloatCtlr_ctor(AirFieldSpreadController* controller);
+void NiPSysModifierFloatCtlr_ctor(NiPSysAirFieldSpreadCtlr* controller);
 
-AirFieldSpreadController* AirFieldSpreadController::NiPSysAirFieldSpreadCtlr_ctor()
+NiPSysAirFieldSpreadCtlr* NiPSysAirFieldSpreadCtlr::NiPSysAirFieldSpreadCtlr_ctor()
 {
     NiPSysModifierFloatCtlr_ctor(this);
     vtable = &NiPSysAirFieldSpreadCtlr_vftable;

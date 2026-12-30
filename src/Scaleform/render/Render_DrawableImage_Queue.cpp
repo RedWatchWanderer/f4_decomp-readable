@@ -25,12 +25,12 @@ extern "C" Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_Render_DrawableImag
 
 // @f4 0x1423f4790
 namespace ns_Scaleform_Render_DICommandContext_ctor {
-struct Cls {
+struct DICommandContext {
     void* unk00;
     void* unk08;
 };
 
-extern "C" Cls* Scaleform_Render_DICommandContext_ctor(Cls* self, void* obj)
+extern "C" DICommandContext* Scaleform_Render_DICommandContext_ctor(DICommandContext* self, void* obj)
 {
     uint64_t buf[4] = { 0, 0, 0, 0 };
     if (obj != nullptr) {
@@ -304,20 +304,20 @@ extern uint8_t Scaleform_Render_DICommandQueue_ExecuteCommand_vftable;
 
 void Scaleform_Event_ctor(void* sub, uint32_t first, uint32_t second);
 
-struct SubObject {
+struct Event {
     uint64_t unk00;
     uint64_t unk08;
 };
 
-struct NativeObject {
+struct ExecuteCommand {
     void* vtable;
     volatile uint32_t refCount;
     uint32_t unk0c;
     void* arg;
-    SubObject sub;
+    Event sub;
 };
 
-NativeObject* Scaleform_Render_DICommandQueue_ExecuteCommand_ctor(NativeObject* self, void* arg)
+ExecuteCommand* Scaleform_Render_DICommandQueue_ExecuteCommand_ctor(ExecuteCommand* self, void* arg)
 {
     self->arg = arg;
     self->vtable = &Scaleform_RefCountImplCore_vftable;
@@ -332,23 +332,23 @@ NativeObject* Scaleform_Render_DICommandQueue_ExecuteCommand_ctor(NativeObject* 
 namespace ns_Scaleform_Render_DICommandQueue_ExecuteCommand_dtor {
 // Scaleform_Render_DICommandQueue_ExecuteCommand_dtor: runs Scaleform_Event_dtor on its part at +0x18, then Scaleform_RefCountImplCore_dtor on itself.
 // src: reasoned (name unknown)
-struct Inner {
+struct Event {
     uint64_t unk00;  // 00
 
     void Scaleform_Event_dtor();
 };
 
-struct Object {
+struct ExecuteCommand {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    Inner part;  // 18
+    Event part;  // 18
 
     void Scaleform_RefCountImplCore_dtor();
     void Scaleform_Render_DICommandQueue_ExecuteCommand_dtor();
 };
 
-void Object::Scaleform_Render_DICommandQueue_ExecuteCommand_dtor()
+void ExecuteCommand::Scaleform_Render_DICommandQueue_ExecuteCommand_dtor()
 {
     part.Scaleform_Event_dtor();
     Scaleform_RefCountImplCore_dtor();
@@ -447,12 +447,12 @@ public:
 extern "C" GlobalListener* Scaleform_Memory_pGlobalHeap;
 
 // The target object: a small state block whose flag word sits at offset 0x18.
-struct Target {
+struct ExecuteCommand {
     char unk00[0x18];  // 0x00
     int  flag;         // 0x18
 };
 
-Target* Scaleform_Render_DICommandQueue_ExecuteCommand_scalar_deleting_dtor(Target* object, int flag)
+ExecuteCommand* Scaleform_Render_DICommandQueue_ExecuteCommand_scalar_deleting_dtor(ExecuteCommand* object, int flag)
 {
     Scaleform_Event_dtor(&object->flag, flag);
     Scaleform_RefCountImplCore_dtor(object);
@@ -716,14 +716,14 @@ extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
 extern "C" void Scaleform_Event_Wait(void* self, int value);
 extern "C" void Scaleform_Event_ResetEvent(void* self);
 
-struct Cls {
+struct DICommandQueue {
     uint8_t unk00[0x68];
     void* ptr68;
     uint8_t unk70[0x28];
     void* ptr98;
 };
 
-extern "C" void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(Cls* self)
+extern "C" void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(DICommandQueue* self)
 {
     Scaleform_RefCountImpl_AddRef(self);
     Scaleform_RefCountImpl_AddRef(self->ptr98);
@@ -1745,31 +1745,31 @@ void Scaleform_Render_DICommandQueue_OnNextCapture(void* apArg1, void* apArg2)
 
 // @f4 0x1423f5dd0
 namespace ns_Scaleform_Render_ExecuteCommandsRTSceneManagement_OpenScene {
-struct Cls {
-    void* obj;
-    uint8_t unk08;
-    uint8_t unk09;
-    uint8_t unk0a;
+struct ExecuteCommandsRTSceneManagement {
+    void* hal;
+    uint8_t SceneHandled;
+    uint8_t WasInFrame;
+    uint8_t WasInScene;
 };
 
-extern "C" void Scaleform_Render_ExecuteCommandsRTSceneManagement_OpenScene(Cls* self)
+extern "C" void Scaleform_Render_ExecuteCommandsRTSceneManagement_OpenScene(ExecuteCommandsRTSceneManagement* self)
 {
-    if (self->unk08 != 0) {
+    if (self->SceneHandled != 0) {
         return;
     }
-    void* obj = self->obj;
+    void* obj = self->hal;
     if ((*(static_cast<uint8_t*>(obj) + 0x10) & 4) != 0) {
-        self->unk0a = 1;
+        self->WasInScene = 1;
         void** vtable = *reinterpret_cast<void***>(obj);
         reinterpret_cast<void(*)(void*)>(vtable[0x50 / 8])(obj);
     }
-    obj = self->obj;
+    obj = self->hal;
     if ((*(static_cast<uint8_t*>(obj) + 0x10) & 2) == 0) {
         void** vtable = *reinterpret_cast<void***>(obj);
         reinterpret_cast<void(*)(void*)>(vtable[0x28 / 8])(obj);
-        self->unk09 = 0;
+        self->WasInFrame = 0;
     }
-    self->unk08 = 1;
+    self->SceneHandled = 1;
 }
 }   // namespace ns_Scaleform_Render_ExecuteCommandsRTSceneManagement_OpenScene
 
@@ -1882,7 +1882,7 @@ void* DICommandQueue::allocCommandFromPage(unsigned int size, Scaleform::Lock* l
 
 // @f4 0x1423f5f70
 namespace ns_Scaleform_Render_DICommandQueue_allocPage {
-struct Object;
+struct DICommandQueue;
 struct Object2;
 struct Object3;
 struct Object4;
@@ -1893,7 +1893,7 @@ struct Object8;
 struct Object9;
 struct Object10;
 
-struct Object
+struct DICommandQueue
 {
     uint8_t pad0[0xa0];
     unsigned char ma0;
@@ -1944,7 +1944,7 @@ struct Object6
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual Object7* vf14(Object*, int, void*);
+    virtual Object7* vf14(DICommandQueue*, int, void*);
 };
 
 struct Object7
@@ -1972,7 +1972,7 @@ struct Object10
 
 extern Object6* Scaleform_Memory_pGlobalHeap;
 
-void* Scaleform_Render_DICommandQueue_allocPage(Object* apArg1)
+void* Scaleform_Render_DICommandQueue_allocPage(DICommandQueue* apArg1)
 {
     int tmp;
     Object2* sub = (Object2*)&apArg1->md0;
@@ -2106,14 +2106,14 @@ BufferRecord* RecordBuffer::Scaleform_Render_DIQueuePage_getNext(BufferRecord* a
 
 // @f4 0x1423f6360
 namespace ns_Scaleform_Render_DICommandQueue_isQueueEmpty_NTS {
-struct Cls {
+struct DICommandQueue {
     uint8_t unk00[0xa0];
     uint8_t unk_a0[0x10];
     uint8_t unk_b0[0x10];
     uint8_t unk_c0[0x10];
 };
 
-extern "C" bool Scaleform_Render_DICommandQueue_isQueueEmpty_NTS(Cls* self)
+extern "C" bool Scaleform_Render_DICommandQueue_isQueueEmpty_NTS(DICommandQueue* self)
 {
     uint8_t* a = self->unk_c0;
     if (*reinterpret_cast<uint8_t**>(a + 8) != a) {
@@ -2142,13 +2142,13 @@ namespace ns_Scaleform_Render_DICommandQueue_lockCommandSetAndWait {
 extern "C" void Scaleform_Mutex_DoLock(void* self);
 extern "C" void Scaleform_WaitCondition_Wait(void* self, void* src, int32_t count);
 
-struct Cls {
+struct DICommandQueue {
     uint8_t unk00[0x20];
     uint8_t unk20[0x28];
     uint8_t unk48[0x08];
 };
 
-extern "C" void Scaleform_Render_DICommandQueue_lockCommandSetAndWait(Cls* self, void** src)
+extern "C" void Scaleform_Render_DICommandQueue_lockCommandSetAndWait(DICommandQueue* self, void** src)
 {
     Scaleform_Mutex_DoLock(self->unk20);
     while (*src != nullptr) {

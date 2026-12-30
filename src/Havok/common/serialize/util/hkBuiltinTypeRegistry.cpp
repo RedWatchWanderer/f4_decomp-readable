@@ -87,20 +87,20 @@ template class hkStringMap<hkClass const*, hkContainerHeapAllocator>;
 
 // @f4 0x141505730
 namespace ns_hkDefaultBuiltinTypeRegistry_ctor {
-struct Object;
+struct hkDefaultBuiltinTypeRegistry;
 
-struct Object
+struct hkDefaultBuiltinTypeRegistry
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkDefaultBuiltinTypeRegistry_vftable[];
-void hkDefaultBuiltinTypeRegistry_init(Object*);
+void hkDefaultBuiltinTypeRegistry_init(hkDefaultBuiltinTypeRegistry*);
 
-void* hkDefaultBuiltinTypeRegistry_ctor(Object* apArg1)
+void* hkDefaultBuiltinTypeRegistry_ctor(hkDefaultBuiltinTypeRegistry* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkDefaultBuiltinTypeRegistry_vftable;
     hkDefaultBuiltinTypeRegistry_init(apArg1);
     return apArg1;
@@ -123,19 +123,19 @@ extern void* hkDynamicClassNameRegistry_vftable[];
 extern const char str_hk_2014_1_0_r1[];
 extern void* hkDefaultClassNameRegistry_vftable[];
 
-struct LocalHkDefaultClassNameRegistry {
+struct hkDefaultClassNameRegistry {
     void* vtable;
-    uint32_t memSizeAndRefCount;
-    const char* name;
-    hkCachedHashMap map;
+    uint32_t m_memSizeAndRefCount;
+    const char* m_name;
+    hkCachedHashMap m_map;
 };
 
-LocalHkDefaultClassNameRegistry* hkDefaultClassNameRegistry_ctor(LocalHkDefaultClassNameRegistry* self)
+hkDefaultClassNameRegistry* hkDefaultClassNameRegistry_ctor(hkDefaultClassNameRegistry* self)
 {
-    self->memSizeAndRefCount = 0xffff0001u;
+    self->m_memSizeAndRefCount = 0xffff0001u;
     self->vtable = hkDynamicClassNameRegistry_vftable;
-    self->name = str_hk_2014_1_0_r1;
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&self->map, hkStringMapOperations());
+    self->m_name = str_hk_2014_1_0_r1;
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&self->m_map, hkStringMapOperations());
     self->vtable = hkDefaultClassNameRegistry_vftable;
     return self;
 }
@@ -240,9 +240,9 @@ void hkPointerMap_void_hkClass_hkContainerHeapAllocator_dtor(void* apArg1)
 
 // @f4 0x141505900
 namespace ns_hkDefaultClassNameRegistry_dtor {
-struct Object;
+struct hkDefaultClassNameRegistry;
 
-struct Object
+struct hkDefaultClassNameRegistry
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -252,7 +252,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 
-void* hkDefaultClassNameRegistry_dtor(Object* apArg1)
+void* hkDefaultClassNameRegistry_dtor(hkDefaultClassNameRegistry* apArg1)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m18);
     apArg1->m0 = hkBaseObject_vftable;
@@ -262,9 +262,9 @@ void* hkDefaultClassNameRegistry_dtor(Object* apArg1)
 
 // @f4 0x141505930
 namespace ns_hkDynamicClassNameRegistry_dtor {
-struct Object;
+struct hkDynamicClassNameRegistry;
 
-struct Object
+struct hkDynamicClassNameRegistry
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -274,7 +274,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 
-void* hkDynamicClassNameRegistry_dtor(Object* apArg1)
+void* hkDynamicClassNameRegistry_dtor(hkDynamicClassNameRegistry* apArg1)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m18);
     apArg1->m0 = hkBaseObject_vftable;
@@ -284,9 +284,9 @@ void* hkDynamicClassNameRegistry_dtor(Object* apArg1)
 
 // @f4 0x141505970
 namespace ns_hkVtableClassRegistry_dtor {
-struct Object;
+struct hkVtableClassRegistry;
 
-struct Object
+struct hkVtableClassRegistry
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -298,7 +298,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
-void* hkVtableClassRegistry_dtor(Object* apArg1)
+void* hkVtableClassRegistry_dtor(hkVtableClassRegistry* apArg1)
 {
     hkMapBase_clearAndDeallocate_uint64(&apArg1->m10, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(&apArg1->m10);
@@ -615,14 +615,14 @@ struct TlsBlock {
     Allocator* allocator;
 };
 
-struct Object {
+struct hkDefaultClassNameRegistry {
     void* vtable;
     uint16_t unk08;
     uint16_t memSize;
     char pad0c[0x0c];
 };
 
-Object* hkDefaultClassNameRegistry_scalar_deleting_dtor(Object* self, int flags)
+hkDefaultClassNameRegistry* hkDefaultClassNameRegistry_scalar_deleting_dtor(hkDefaultClassNameRegistry* self, int flags)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor((char*)self + 0x18);
     self->vtable = &hkBaseObject_vftable;
@@ -644,11 +644,11 @@ Object* hkDefaultClassNameRegistry_scalar_deleting_dtor(Object* self, int flags)
 
 // @f4 0x141505da0
 namespace ns_hkDynamicClassNameRegistry_scalar_deleting_dtor {
-struct Object;
+struct hkDynamicClassNameRegistry;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkDynamicClassNameRegistry
 {
     void* m0; // +0x0
     uint8_t pad8[0x2];
@@ -675,7 +675,7 @@ extern unsigned char hkBaseObject_vftable[];
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*, int);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkDynamicClassNameRegistry_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* hkDynamicClassNameRegistry_scalar_deleting_dtor(hkDynamicClassNameRegistry* apArg1, int apArg2)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m18, apArg2);
     apArg1->m0 = hkBaseObject_vftable;
@@ -694,11 +694,11 @@ void* hkDynamicClassNameRegistry_scalar_deleting_dtor(Object* apArg1, int apArg2
 
 // @f4 0x141505e10
 namespace ns_hkVtableClassRegistry_scalar_deleting_dtor {
-struct Object;
+struct hkVtableClassRegistry;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkVtableClassRegistry
 {
     void* m0; // +0x0
     uint8_t pad8[0x2];
@@ -727,7 +727,7 @@ void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkVtableClassRegistry_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* hkVtableClassRegistry_scalar_deleting_dtor(hkVtableClassRegistry* apArg1, int apArg2)
 {
     hkMapBase_clearAndDeallocate_uint64(&apArg1->m10, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(&apArg1->m10);
@@ -750,7 +750,7 @@ namespace ns_hkArrayBase_hkClass_clearAndDeallocate_hkBuiltinTypeRegistry {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -759,7 +759,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkClass_clearAndDeallocate_hkBuiltinTypeRegistry(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkClass_clearAndDeallocate_hkBuiltinTypeRegistry(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -901,9 +901,9 @@ uint64_t* hkArray_hkClass_hkContainerHeapAllocator_expandOne(QwordArray* array)
 
 // @f4 0x1415060a0
 namespace ns_hkDynamicClassNameRegistry_getClassByName {
-struct Object;
+struct hkDynamicClassNameRegistry;
 
-struct Object
+struct hkDynamicClassNameRegistry
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -911,7 +911,7 @@ struct Object
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
-void hkDynamicClassNameRegistry_getClassByName(Object* apArg1, void* apArg2)
+void hkDynamicClassNameRegistry_getClassByName(hkDynamicClassNameRegistry* apArg1, void* apArg2)
 {
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m18, apArg2, 0);
 }
@@ -920,14 +920,14 @@ void hkDynamicClassNameRegistry_getClassByName(Object* apArg1, void* apArg2)
 // @f4 0x1415060b0
 namespace ns_hkVtableClassRegistry_getClassFromVirtualInstance {
 struct Object;
-struct Object2;
+struct hkVtableClassRegistry;
 
 struct Object
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct hkVtableClassRegistry
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -935,7 +935,7 @@ struct Object2
 
 void hkMapBase_getWithDefault_uint64(void*, void*, int);
 
-void hkVtableClassRegistry_getClassFromVirtualInstance(Object2* apArg1, Object* apArg2)
+void hkVtableClassRegistry_getClassFromVirtualInstance(hkVtableClassRegistry* apArg1, Object* apArg2)
 {
     hkMapBase_getWithDefault_uint64(&apArg1->m10, apArg2->m0, 0);
 }
@@ -943,9 +943,9 @@ void hkVtableClassRegistry_getClassFromVirtualInstance(Object2* apArg1, Object* 
 
 // @f4 0x1415060c0
 namespace ns_hkVtableClassRegistry_getClassFromVtable {
-struct Object;
+struct hkVtableClassRegistry;
 
-struct Object
+struct hkVtableClassRegistry
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -953,7 +953,7 @@ struct Object
 
 void hkMapBase_getWithDefault_uint64(void*, void*, int);
 
-void hkVtableClassRegistry_getClassFromVtable(Object* apArg1, void* apArg2)
+void hkVtableClassRegistry_getClassFromVtable(hkVtableClassRegistry* apArg1, void* apArg2)
 {
     hkMapBase_getWithDefault_uint64(&apArg1->m10, apArg2, 0);
 }
@@ -1469,7 +1469,7 @@ void hkDynamicClassNameRegistry::merge(const hkStringMap<const hkClass*>& mergeF
 namespace ns_hkDynamicClassNameRegistry_merge_hkClassNameRegistry {
 class Allocator;
 
-class Source {
+class hkClassNameRegistry {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -1480,7 +1480,7 @@ public:
     virtual void unk30(void* out);
 };
 
-class Target {
+class hkDynamicClassNameRegistry {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -1510,7 +1510,7 @@ struct PtrArray {
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-void hkDynamicClassNameRegistry_merge(Target* target, Source* source)
+void hkDynamicClassNameRegistry_merge(hkDynamicClassNameRegistry* target, hkClassNameRegistry* source)
 {
     PtrArray collected;
     collected.data = 0;
@@ -1599,17 +1599,17 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 
 // @f4 0x141506750
 namespace ns_hkDynamicClassNameRegistry_registerClass {
-struct Object
+struct hkDynamicClassNameRegistry
 {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* m_name;
 };
 
 void* hkClass_getName(void* self);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void* self, void* arg1, void* arg2);
 
-void hkDynamicClassNameRegistry_registerClass(Object* self, void* klass, void* name)
+void hkDynamicClassNameRegistry_registerClass(hkDynamicClassNameRegistry* self, void* klass, void* name)
 {
     if (name == 0)
         name = hkClass_getName(klass);
@@ -1622,7 +1622,7 @@ void hkDynamicClassNameRegistry_registerClass(Object* self, void* klass, void* n
 namespace ns_hkDynamicClassNameRegistry_registerList {
 struct Object;
 
-struct Processor
+struct hkDynamicClassNameRegistry
 {
     virtual void unk00();
     virtual void unk08();
@@ -1635,7 +1635,7 @@ struct Processor
     virtual void unk40(Object* entry, int flags);
 };
 
-void hkDynamicClassNameRegistry_registerList(Processor* processor, Object** entries)
+void hkDynamicClassNameRegistry_registerList(hkDynamicClassNameRegistry* processor, Object** entries)
 {
     Object** current = entries;
     Object* entry = *current;

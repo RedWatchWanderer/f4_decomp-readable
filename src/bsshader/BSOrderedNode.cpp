@@ -17,17 +17,17 @@
 
 // @f4 0x1428be6d0
 namespace ns_BSOrderedNode_CopyMembers {
-struct Object;
+struct BSOrderedNode;
 struct Arg1;
 
-struct Object
+struct BSOrderedNode
 {
 	char pad00[0x140];
 	unsigned int u140;
 	unsigned int u144;
 	unsigned int u148;
-	float f14c;
-	unsigned char u150;
+	float StaticBound_m_fRadius;
+	unsigned char bHasStaticBound;
 };
 
 struct Arg1
@@ -42,15 +42,15 @@ struct Arg1
 
 void BSNiNode_CopyMembers();
 
-void BSOrderedNode_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSOrderedNode_CopyMembers(BSOrderedNode* apThis, Arg1* apArg1)
 {
 	BSNiNode_CopyMembers();
-	float f14c2 = apThis->f14c;
+	float f14c2 = apThis->StaticBound_m_fRadius;
 	apArg1->u140 = apThis->u140;
 	apArg1->u144 = apThis->u144;
 	apArg1->u148 = apThis->u148;
 	apArg1->f14c = f14c2;
-	unsigned char u1502 = apThis->u150;
+	unsigned char u1502 = apThis->bHasStaticBound;
 	apArg1->u150 = (unsigned char)u1502;
 }
 }   // namespace ns_BSOrderedNode_CopyMembers
@@ -388,23 +388,23 @@ const NiRTTI* BSOrderedNode_GetRTTI(const BSOrderedNode*)
 
 // @f4 0x1428bee60
 namespace ns_BSGeometryListCullingProcess_StartGroupingAlphas {
-struct Object;
+struct BSGeometryListCullingProcess;
 
-struct Object
+struct BSGeometryListCullingProcess
 {
 	char pad00[0x218];
-	unsigned __int64 u218;
-	unsigned int u220;
-	unsigned char u224;
-	unsigned char u225;
+	unsigned __int64 pAlphaGroupBound;
+	unsigned int uiAlphaGroupIndex;
+	unsigned char bAlphaGroupZPrePass;
+	unsigned char bGroupingAlphas;
 };
 
-void BSGeometryListCullingProcess_StartGroupingAlphas(Object* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
+void BSGeometryListCullingProcess_StartGroupingAlphas(BSGeometryListCullingProcess* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
 {
-	apThis->u220 = 0xffffffff;
-	apThis->u225 = 1;
-	apThis->u218 = auiArg1;
-	apThis->u224 = (unsigned char)auiArg2;
+	apThis->uiAlphaGroupIndex = 0xffffffff;
+	apThis->bGroupingAlphas = 1;
+	apThis->pAlphaGroupBound = auiArg1;
+	apThis->bAlphaGroupZPrePass = (unsigned char)auiArg2;
 }
 }   // namespace ns_BSGeometryListCullingProcess_StartGroupingAlphas
 

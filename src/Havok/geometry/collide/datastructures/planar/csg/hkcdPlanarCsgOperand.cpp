@@ -32,16 +32,16 @@
 
 // @f4 0x141efb600
 namespace ns_hkcdPlanarCsgOperand_GeomSource_ctor_int {
-struct Object;
-struct Object2;
+struct hkcdPlanarCsgOperand;
+struct GeomSource;
 
-struct Object
+struct hkcdPlanarCsgOperand
 {
     uint8_t pad0[0x10];
     void* m10;
 };
 
-struct Object2
+struct GeomSource
 {
     void* m0;
     int m8;
@@ -64,7 +64,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkcdPlanarCsgOperand_GeomSource_ctor_int(Object2* apArg1, Object* apArg2, int apArg3)
+void* hkcdPlanarCsgOperand_GeomSource_ctor_int(GeomSource* apArg1, hkcdPlanarCsgOperand* apArg2, int apArg3)
 {
     if (apArg2->m10 != 0)
     {
@@ -224,74 +224,74 @@ const hkcdPlanarGeometryPlanesCollection* hkcdPlanarCsgOperand::getPlanesCollect
 
 // @f4 0x141efbb50
 namespace ns_hkcdPlanarCsgOperand_setPlanesCollection {
-struct Object;
-struct Object2;
+struct hkcdPlanarCsgOperand;
+struct hkcdConvexCellsTree3D;
 
-struct Object
+struct hkcdPlanarCsgOperand
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* m_geometry; // +0x10
+    void* m_danglingGeometry; // +0x18
+    void* m_solid; // +0x20
     uint8_t pad28[0x10];
-    Object2* m38; // +0x38
+    hkcdConvexCellsTree3D* m_regions; // +0x38
 };
 
-struct Object2
+struct hkcdConvexCellsTree3D
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_mesh; // +0x20
 };
 
 void hkcdPlanarGeometry_setPlanesCollection(void*, void*, void*);
 void hkcdPlanarSolid_setPlanesCollection(void*, void*, void*, int);
 
-void hkcdPlanarCsgOperand_setPlanesCollection(Object* apArg1, void* apArg2, void* apArg3)
+void hkcdPlanarCsgOperand_setPlanesCollection(hkcdPlanarCsgOperand* apArg1, void* apArg2, void* apArg3)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->m_geometry != 0)
     {
-        hkcdPlanarGeometry_setPlanesCollection(apArg1->m10, apArg2, apArg3);
+        hkcdPlanarGeometry_setPlanesCollection(apArg1->m_geometry, apArg2, apArg3);
     }
-    if (apArg1->m18 != 0)
+    if (apArg1->m_danglingGeometry != 0)
     {
-        hkcdPlanarGeometry_setPlanesCollection(apArg1->m18, apArg2, apArg3);
+        hkcdPlanarGeometry_setPlanesCollection(apArg1->m_danglingGeometry, apArg2, apArg3);
     }
-    if (apArg1->m20 != 0)
+    if (apArg1->m_solid != 0)
     {
-        hkcdPlanarSolid_setPlanesCollection(apArg1->m20, apArg2, apArg3, 0);
+        hkcdPlanarSolid_setPlanesCollection(apArg1->m_solid, apArg2, apArg3, 0);
     }
-    if (apArg1->m38 != 0)
+    if (apArg1->m_regions != 0)
     {
-        hkcdPlanarGeometry_setPlanesCollection(apArg1->m38->m20, apArg2, apArg3);
+        hkcdPlanarGeometry_setPlanesCollection(apArg1->m_regions->m_mesh, apArg2, apArg3);
     }
 }
 }   // namespace ns_hkcdPlanarCsgOperand_setPlanesCollection
 
 // @f4 0x141efbbd0
 namespace ns_hkcdPlanarCsgOperand_shiftPlaneIds {
-struct Object;
-struct Object2;
+struct hkcdPlanarCsgOperand;
+struct hkcdConvexCellsTree3D;
 
-struct Object
+struct hkcdPlanarCsgOperand
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
     void* m18; // +0x18
     void* m20; // +0x20
     uint8_t pad28[0x10];
-    Object2* m38; // +0x38
+    hkcdConvexCellsTree3D* m38; // +0x38
 };
 
-struct Object2
+struct hkcdConvexCellsTree3D
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_mesh; // +0x20
 };
 
 void hkcdPlanarGeometry_shiftPlaneIds(void*, int);
 void hkcdPlanarSolid_shiftPlaneIds(void*, int);
 
-void hkcdPlanarCsgOperand_shiftPlaneIds(Object* apArg1, int apArg2)
+void hkcdPlanarCsgOperand_shiftPlaneIds(hkcdPlanarCsgOperand* apArg1, int apArg2)
 {
     if (apArg1->m10 != 0)
     {
@@ -307,7 +307,7 @@ void hkcdPlanarCsgOperand_shiftPlaneIds(Object* apArg1, int apArg2)
     }
     if (apArg1->m38 != 0)
     {
-        hkcdPlanarGeometry_shiftPlaneIds(apArg1->m38->m20, apArg2);
+        hkcdPlanarGeometry_shiftPlaneIds(apArg1->m38->m_mesh, apArg2);
     }
 }
 }   // namespace ns_hkcdPlanarCsgOperand_shiftPlaneIds
@@ -402,29 +402,29 @@ void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, vo
 
 // @f4 0x141eff5a0
 namespace ns_hkcdPlanarCsgOperand_collectUsedPlaneIds {
-struct Object;
-struct Object2;
+struct hkcdPlanarCsgOperand;
+struct hkcdConvexCellsTree3D;
 
-struct Object
+struct hkcdPlanarCsgOperand
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
     void* m18; // +0x18
     void* m20; // +0x20
     uint8_t pad28[0x10];
-    Object2* m38; // +0x38
+    hkcdConvexCellsTree3D* m38; // +0x38
 };
 
-struct Object2
+struct hkcdConvexCellsTree3D
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_mesh; // +0x20
 };
 
 void hkcdPlanarGeometry_collectUsedPlaneIds(void*, void*);
 void hkcdPlanarSolid_collectUsedPlaneIds(void*, void*);
 
-void hkcdPlanarCsgOperand_collectUsedPlaneIds(Object* apArg1, void* apArg2)
+void hkcdPlanarCsgOperand_collectUsedPlaneIds(hkcdPlanarCsgOperand* apArg1, void* apArg2)
 {
     if (apArg1->m10 != 0)
     {
@@ -440,7 +440,7 @@ void hkcdPlanarCsgOperand_collectUsedPlaneIds(Object* apArg1, void* apArg2)
     }
     if (apArg1->m38 != 0)
     {
-        hkcdPlanarGeometry_collectUsedPlaneIds(apArg1->m38->m20, apArg2);
+        hkcdPlanarGeometry_collectUsedPlaneIds(apArg1->m38->m_mesh, apArg2);
     }
 }
 }   // namespace ns_hkcdPlanarCsgOperand_collectUsedPlaneIds
@@ -586,11 +586,11 @@ struct Entry {
     char unk00[0x18];
 };
 
-struct Table {
+struct GeomSource {
     Entry entries[1];
 };
 
-void hkArrayUtil_destruct_hkcdPlanarCsgOperand_GeomSource(Table* table, int count)
+void hkArrayUtil_destruct_hkcdPlanarCsgOperand_GeomSource(GeomSource* table, int count)
 {
     for (int index = count - 1; index >= 0; --index)
     {
@@ -1514,26 +1514,26 @@ public:
 extern Allocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
-struct IntBuffer {
+struct hkcdConvexCellsCollection {
     const void* const* vtable;
     uint64_t unk08;
-    void* data;
-    uint32_t unk18;
-    int32_t count;
+    void* m_storage_m_data;
+    uint32_t m_storage_m_size;
+    int32_t m_storage_m_capacityAndFlags;
 };
 
-void hkcdConvexCellsCollection_dtor(IntBuffer* buffer)
+void hkcdConvexCellsCollection_dtor(hkcdConvexCellsCollection* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk18 = 0;
+    int32_t count = buffer->m_storage_m_capacityAndFlags;
+    buffer->m_storage_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_storage_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_storage_m_data = 0;
+    buffer->m_storage_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     buffer->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hkcdConvexCellsCollection_dtor
@@ -2312,17 +2312,17 @@ extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 struct hkHeapStub { virtual void v0(); virtual void v1(); virtual void blockFree(void *p, int numBytes); };
 struct hkRouterStub { char pad[0x58]; hkHeapStub *heap; };
 class hkBaseObject { public: virtual ~hkBaseObject() {} };
-struct hkDerivedStub {
+struct hkcdConvexCellsCollection {
     void *vtable; short pad8; unsigned short memSizeAndFlags;
-    char *m_data; int m_size; int m_capacityAndFlags;
+    char *m_storage_m_data; int m_size; int m_capacityAndFlags;
 };
-void *hkcdConvexCellsCollection_scalar_deleting_dtor(hkDerivedStub *self, unsigned int flags)
+void *hkcdConvexCellsCollection_scalar_deleting_dtor(hkcdConvexCellsCollection *self, unsigned int flags)
 {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0)
-        static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * (int)sizeof(int));
+        static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(self->m_storage_m_data, (self->m_capacityAndFlags & 0x3fffffff) * (int)sizeof(int));
     ::new (self) hkBaseObject();
-    self->m_data = 0;
+    self->m_storage_m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
     if (flags & 1) {
         int size = self->memSizeAndFlags == 0xffff ? 0xd90 : self->memSizeAndFlags;
@@ -2545,7 +2545,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_ArraySlot {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -2554,7 +2554,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hkcdPlanarSolid(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkcdPlanarSolid(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -2796,7 +2796,7 @@ namespace ns_hkArrayBase_hkcdOperandImpl_SrcPoly_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -2805,7 +2805,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkcdOperandImpl_SrcPoly_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkcdOperandImpl_SrcPoly_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -4852,9 +4852,9 @@ void CollectionManager<hkcdPlanarGeometryPolygonCollection>::getUnusedCollection
 
 // @f4 0x141f04df0
 namespace ns_hkcdOperandImpl_SrcPoly_less {
-struct Entry { unsigned char unknown[4]; unsigned key; };
+struct SrcPoly { unsigned char unknown[4]; unsigned key; };
 
-bool hkcdOperandImpl_SrcPoly_less(const Entry* left, const Entry* right)
+bool hkcdOperandImpl_SrcPoly_less(const SrcPoly* left, const SrcPoly* right)
 {
     return left->key < right->key;
 }
@@ -4965,7 +4965,7 @@ struct Object {
     uint64_t unk10;
 };
 
-struct Container {
+struct hkcdPlanarCsgOperand {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -4985,7 +4985,7 @@ static inline MemoryAllocator* Allocator()
     return reinterpret_cast<MemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
-void hkcdPlanarCsgOperand_removeGeometrySources(Container* container)
+void hkcdPlanarCsgOperand_removeGeometrySources(hkcdPlanarCsgOperand* container)
 {
     Object* entries = (Object*)container->data;
     for (int index = (int)container->size - 1; index >= 0; --index) {

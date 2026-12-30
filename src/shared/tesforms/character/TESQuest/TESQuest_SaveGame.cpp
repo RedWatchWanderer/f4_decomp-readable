@@ -42,20 +42,20 @@ public:
 };
 
 #pragma pack(push, 1)
-struct BGSSaveFormHeader {
+struct BGSSaveLoadFormHeader {
     uint8_t cFormID[3];
-    uint32_t uiChangeFlags;
-    uint8_t cType;
+    uint32_t iChangeFlags;
+    uint8_t FormInfo;
     uint8_t cVersion;
 };
 #pragma pack(pop)
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
-    BGSSaveFormHeader kHeader;
+    BGSSaveLoadFormHeader kHeader;
 
     bool HasChangeFlag(uint32_t auiBit) const {
-        return ((kHeader.uiChangeFlags >> auiBit) & 1u) != 0;
+        return ((kHeader.iChangeFlags >> auiBit) & 1u) != 0;
     }
 };
 
@@ -186,7 +186,7 @@ void TESQuest::SaveGame(BGSSaveFormBuffer* apBuffer) {
         apBuffer->SaveData(&fDelayTime);
     }
 
-    if ((apBuffer->kHeader.uiChangeFlags & 0x80000000u) != 0) {
+    if ((apBuffer->kHeader.iChangeFlags & 0x80000000u) != 0) {
         const BSTArray<TESQuestStage*, BSTArrayHeapAllocator>* pStages = &kExecutedStages;
         uint32_t uiCount = pStages ? kExecutedStages.size : 0;
         apBuffer->SaveVariableSizedValue(uiCount);

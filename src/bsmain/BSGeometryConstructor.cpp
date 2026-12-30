@@ -51,28 +51,28 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Member28
+struct BSNiLinesConstructor
 {
 	char data[0x28];
 };
 
-struct Object
+struct BSGeometryConstructor
 {
 	char pad00[0x28];
-	Member28 k28;
-	NiRefObject* p50;
+	BSNiLinesConstructor LinesConstructor;
+	NiRefObject* spParentNode;
 };
 void BSNiLinesConstructor_dtor(void* apThis);
-void BSNiTriShapeConstructor_dtor(Object* apThis);
+void BSNiTriShapeConstructor_dtor(BSGeometryConstructor* apThis);
 
-void BSGeometryConstructor_dtor(Object* apThis)
+void BSGeometryConstructor_dtor(BSGeometryConstructor* apThis)
 {
-	if (NiRefObject* p50 = apThis->p50)
+	if (NiRefObject* p50 = apThis->spParentNode)
 	{
 		if (_InterlockedDecrement(&p50->m_uiRefCount) == 0)
 			p50->DeleteThis();
 	}
-	BSNiLinesConstructor_dtor(&apThis->k28);
+	BSNiLinesConstructor_dtor(&apThis->LinesConstructor);
 	BSNiTriShapeConstructor_dtor(apThis);
 }
 }   // namespace ns_BSGeometryConstructor_dtor
@@ -377,14 +377,14 @@ void BSGeometryConstructor_AddWireBox(void* self, const float* size, void* arCen
 
 // @f4 0x141ce29a0
 namespace ns_BSGeometryConstructor_AddOrientedBox {
-struct Object;
+struct NiPoint3;
 struct Object2;
 
-struct Object
+struct NiPoint3
 {
-    float m0; // +0x0
-    float m4; // +0x4
-    float m8; // +0x8
+    float x; // +0x0
+    float y; // +0x4
+    float z; // +0x8
 };
 
 struct Object2
@@ -412,14 +412,14 @@ extern unsigned char NiPoint3_ZERO[];
 void BSGeometryConstructor_AddShape(float, void*, void*, void*, void*);
 void BSShapeConstructor_dtor(void*);
 
-void BSGeometryConstructor_AddOrientedBox(void* __restrict apArg1, Object* apArg2, Object2* __restrict apArg3, float apArg4, float apArg5, void* apArg6, void* apArg7)
+void BSGeometryConstructor_AddOrientedBox(void* __restrict apArg1, NiPoint3* apArg2, Object2* __restrict apArg3, float apArg4, float apArg5, void* apArg6, void* apArg7)
 {
     StackObj30 tmp;
-    float value = apArg2->m0;
-    float value2 = apArg2->m4;
+    float value = apArg2->x;
+    float value2 = apArg2->y;
     tmp.m0 = BSOrientedBoxConstructor_vftable;
     tmp.m8 = value;
-    float value3 = apArg2->m8;
+    float value3 = apArg2->z;
     tmp.mc = value2;
     float value4 = apArg3->m0;
     tmp.m10 = value3;
@@ -436,31 +436,31 @@ void BSGeometryConstructor_AddOrientedBox(void* __restrict apArg1, Object* apArg
 
 // @f4 0x141ce2b00
 namespace ns_BSGeometryConstructor_AddArrow {
-struct Point3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Point3(const Point3& a, const Point3& b) : x(b.x - a.x), y(b.y - a.y), z(b.z - a.z) {}
+    NiPoint3(const NiPoint3& a, const NiPoint3& b) : x(b.x - a.x), y(b.y - a.y), z(b.z - a.z) {}
 };
 
 
 class BSArrowConstructor : public BSShapeConstructor {
 public:
-    BSArrowConstructor(float w, const Point3& d) : delta(d) { width = w; }
+    BSArrowConstructor(float w, const NiPoint3& d) : delta(d) { width = w; }
     virtual void CreateTriangleData() {}
     float width;
-    Point3 delta;
+    NiPoint3 delta;
 };
 
-struct Builder {
+struct BSGeometryConstructor {
     uint8_t unk00;
 };
 
-void BSGeometryConstructor_AddShape(Builder* self, BSShapeConstructor* shape, const Point3* from, void* arg5, void* arg6) throw();
+void BSGeometryConstructor_AddShape(BSGeometryConstructor* self, BSShapeConstructor* shape, const NiPoint3* from, void* arg5, void* arg6) throw();
 
-void BSGeometryConstructor_AddArrow(Builder* self, const Point3* from, const Point3* to, float width, void* arColor, void* arOrientation)
+void BSGeometryConstructor_AddArrow(BSGeometryConstructor* self, const NiPoint3* from, const NiPoint3* to, float width, void* arColor, void* arOrientation)
 {
-    BSArrowConstructor arrow(width, Point3(*from, *to));
+    BSArrowConstructor arrow(width, NiPoint3(*from, *to));
     BSGeometryConstructor_AddShape(self, &arrow, from, arColor, arOrientation);
 }
 }   // namespace ns_BSGeometryConstructor_AddArrow
@@ -832,16 +832,16 @@ void BSGeometryConstructor::AddLine(const NiPoint3& arStart, const NiPoint3& arE
 
 // @f4 0x141ce36c0
 namespace ns_BSGeometryConstructor_AddLine_2 {
-struct Point3
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 
-    Point3(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
 };
 
-struct Color4
+struct NiColorA
 {
     float r;
     float g;
@@ -849,46 +849,46 @@ struct Color4
     float a;
 };
 
-struct LineBatch
+struct BSNiLinesConstructor
 {
-    uint32_t count;
-    Point3* positions;
-    Color4* colors;
-    bool* startsLine;
+    uint32_t uiVertexCount;
+    NiPoint3* pVertexArray;
+    NiColorA* pColorArray;
+    bool* pBoolArray;
 };
 
-struct DebugDrawState
+struct BSGeometryConstructor
 {
     unsigned char stateBeforeLines[0x28];
-    LineBatch lines;
+    BSNiLinesConstructor LinesConstructor;
 };
 
 struct Transform;
 extern Transform NiMatrix3_IDENTITY;
-extern Point3 NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
-void BSGeometryConstructor_TransformVertices(DebugDrawState* state, Point3* points, int count, const Point3& origin,
+void BSGeometryConstructor_TransformVertices(BSGeometryConstructor* state, NiPoint3* points, int count, const NiPoint3& origin,
                    const Transform& transform);
-void BSNiLinesConstructor_AddLine(LineBatch* batch, const Point3& start, const Point3& end,
-                   const Color4& startColor, const Color4& endColor);
+void BSNiLinesConstructor_AddLine(BSNiLinesConstructor* batch, const NiPoint3& start, const NiPoint3& end,
+                   const NiColorA& startColor, const NiColorA& endColor);
 
-void BSGeometryConstructor_AddLine(DebugDrawState* state, const Point3& start, const Point3& end,
-                   const Color4& startColor, const Color4& endColor)
+void BSGeometryConstructor_AddLine(BSGeometryConstructor* state, const NiPoint3& start, const NiPoint3& end,
+                   const NiColorA& startColor, const NiColorA& endColor)
 {
-    Point3 points[] = {
-        Point3(start.x, start.y, start.z),
-        Point3(end.x, end.y, end.z)
+    NiPoint3 points[] = {
+        NiPoint3(start.x, start.y, start.z),
+        NiPoint3(end.x, end.y, end.z)
     };
     BSGeometryConstructor_TransformVertices(state, points, 2, NiPoint3_ZERO, NiMatrix3_IDENTITY);
-    BSNiLinesConstructor_AddLine(&state->lines, points[0], points[1], startColor, endColor);
+    BSNiLinesConstructor_AddLine(&state->LinesConstructor, points[0], points[1], startColor, endColor);
 }
 }   // namespace ns_BSGeometryConstructor_AddLine_2
 
 // @f4 0x141ce3de0
 namespace ns_BSGeometryConstructor_Flush {
-struct Object;
+struct BSGeometryConstructor;
 
-struct Object
+struct BSGeometryConstructor
 {
 	char pad00[0x28];
 	Member28_Object k28;
@@ -897,7 +897,7 @@ struct Object
 void BSNiTriShapeConstructor_Flush();
 void BSNiLinesConstructor_Flush(void*);
 
-void BSGeometryConstructor_Flush(Object* apThis)
+void BSGeometryConstructor_Flush(BSGeometryConstructor* apThis)
 {
 	BSNiTriShapeConstructor_Flush();
 	BSNiLinesConstructor_Flush(&apThis->k28);
@@ -1345,14 +1345,14 @@ inline void GameHeapFree(void* memory)
 }
 
 // Builds bounding spheres; its destructor runs out of line.
-struct SphereConstructor
+struct BSSphereConstructor
 {
     void BSShapeConstructor_dtor();
-    SphereConstructor* BSSphereConstructor_scalar_deleting_dtor(uint32_t flags);
+    BSSphereConstructor* BSSphereConstructor_scalar_deleting_dtor(uint32_t flags);
 };
 
 // Deleting destructor: destroys the constructor and frees it when asked to.
-SphereConstructor* SphereConstructor::BSSphereConstructor_scalar_deleting_dtor(uint32_t flags)
+BSSphereConstructor* BSSphereConstructor::BSSphereConstructor_scalar_deleting_dtor(uint32_t flags)
 {
     BSShapeConstructor_dtor();
     if (flags & 1)

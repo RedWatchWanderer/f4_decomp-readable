@@ -1699,13 +1699,13 @@ public:
     uint64_t unk10;
 };
 
-struct InstanceDataBlock {
+struct INSTANCE_FILTER {
     unsigned int unk00;
     unsigned short unk04;
     unsigned char unk06;
     unsigned char pad07;
     BSScrapArray<unsigned int> arr;
-    InstanceDataBlock() : unk00(0), unk04(0), unk06(0) {}
+    INSTANCE_FILTER() : unk00(0), unk04(0), unk06(0) {}
 };
 
 struct CALCED_OBJECT {
@@ -1714,7 +1714,7 @@ struct CALCED_OBJECT {
     int count;
     uint32_t unk14;
     ContainerItemExtra extra;
-    InstanceDataBlock instanceData;
+    INSTANCE_FILTER instanceData;
 };
 
 class TESLeveledList {
@@ -2320,7 +2320,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlaceAtMeFunction
                             placePos = arCenter;
                         }
 
-                        InstanceDataBlock refDataList;
+                        INSTANCE_FILTER refDataList;
                         refDataList.unk00 = apPlaceAtRef->GetCalcLevel(false);
 
                         NEW_REFR_DATA refData(placePos, kRot, apObject,

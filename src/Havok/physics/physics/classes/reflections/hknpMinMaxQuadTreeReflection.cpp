@@ -84,12 +84,12 @@ void cleanupLoadedObjecthknpMinMaxQuadTree(void* self) { hknpMinMaxQuadTree_dtor
 
 // @f4 0x141e0a280
 namespace ns_hknpMinMaxQuadTree_MinMaxLevel_ctor {
-struct Obj
+struct MinMaxLevel
 {
     void* hknpMinMaxQuadTree_MinMaxLevel_ctor();
 };
 
-void* Obj::hknpMinMaxQuadTree_MinMaxLevel_ctor()
+void* MinMaxLevel::hknpMinMaxQuadTree_MinMaxLevel_ctor()
 {
     return this;
 }

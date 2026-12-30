@@ -40,9 +40,9 @@ public:
     char unk44[0x50 - 0x44];
 };
 
-struct Member
+struct hkbGeneratorPartitionInfo
 {
-    Member() { hkbGeneratorPartitionInfo_ctor(); }
+    hkbGeneratorPartitionInfo() { hkbGeneratorPartitionInfo_ctor(); }
     void hkbGeneratorPartitionInfo_ctor() throw();
 
     char unk00[0x28];
@@ -56,7 +56,7 @@ public:
     hkbGenerator(hkFinishLoadedObjectFlag flag) : hkbNode(flag) { flags |= 1; }
     virtual ~hkbGenerator();
 
-    Member unk50;          // 50
+    hkbGeneratorPartitionInfo unk50;          // 50
     hkbGeneratorSyncInfo* m_syncInfo;                    // 78
 };
 
@@ -97,18 +97,18 @@ void* AllocAndConstruct(void* arg) {
 
 // @f4 0x14171c5e0
 namespace ns_BSiStateTaggingGenerator_getMaxNumChildren {
-struct Obj {
+struct BSiStateTaggingGenerator {
     char m_pad_0x0[0x90];
-    void* m_value;
+    void* m_pDefaultGenerator;
 };
 
 #ifdef __clang__
 // GraphTraverser::Next reads the full child count in EAX.
-int BSiStateTaggingGenerator_getMaxNumChildren(Obj* self)
+int BSiStateTaggingGenerator_getMaxNumChildren(BSiStateTaggingGenerator* self)
     __asm__("?BSiStateTaggingGenerator_getMaxNumChildren@ns_BSiStateTaggingGenerator_getMaxNumChildren@@YA_NPEAUObj@1@@Z");
-int BSiStateTaggingGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
+int BSiStateTaggingGenerator_getMaxNumChildren(BSiStateTaggingGenerator* self) { return self->m_pDefaultGenerator != 0; }
 #else
-bool BSiStateTaggingGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
+bool BSiStateTaggingGenerator_getMaxNumChildren(BSiStateTaggingGenerator* self) { return self->m_pDefaultGenerator != 0; }
 #endif
 }   // namespace ns_BSiStateTaggingGenerator_getMaxNumChildren
 
@@ -198,18 +198,18 @@ void BSiStateTaggingGenerator::getChildren(int, ChildrenInfo& arChildrenInfo)
 
 // @f4 0x14171c6e0
 namespace ns_BSiStateTaggingGenerator_isValid {
-struct Object
+struct BSiStateTaggingGenerator
 {
     uint8_t unknown000[0x90];
-    uint64_t unknown090;
+    uint64_t m_pDefaultGenerator;
 };
 
 void hkStringPtr_operator_assign_char(void* context, const char* message);
 int hkStringPtr_getLength(void* context);
 
-bool BSiStateTaggingGenerator_isValid(Object* object, int flags, void* context)
+bool BSiStateTaggingGenerator_isValid(BSiStateTaggingGenerator* object, int flags, void* context)
 {
-    if (object->unknown090 == 0)
+    if (object->m_pDefaultGenerator == 0)
         hkStringPtr_operator_assign_char(context, "Default Generator not set.");
     return hkStringPtr_getLength(context) == 0;
 }
@@ -278,53 +278,53 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-struct SubObj {
+struct hkbGeneratorSyncInfo {
     uint64_t unk00[15];
     void* unk78;
     uint64_t unk80;
-    uint32_t unk88;
+    uint32_t m_playbackSpeed;
     uint16_t unk8c;
-    uint8_t flag8e;
+    uint8_t m_isMirrored;
 };
 
-struct ArgVtbl {
+struct hkbCharacter {
     void* fn[16];
-    void* fn80;
+    void* m_behaviorGraph;
 };
 
-struct Arg2 {
-    ArgVtbl* vtbl;
-    void* cached;
+struct hkbContext {
+    hkbCharacter* m_character;
+    void* m_rootBehavior;
 };
 
-struct Host {
+struct BSiStateTaggingGenerator {
     uint64_t unk00[15];
-    SubObj* obj78;
+    hkbGeneratorSyncInfo* m_syncInfo;
     uint64_t unk80[2];
-    void* unk90;
+    void* m_pDefaultGenerator;
 };
 
-extern "C" SubObj* hkbBehaviorGraph_getNodeClone(void* a, void* b);
-extern "C" SubObj* hkbGeneratorSyncInfo_ctor(void* mem);
-extern "C" void hkString_memCpy(SubObj* dst, void* src, uint32_t sz);
-extern "C" void hkbGenerator_updateSync(Host* self);
+extern "C" hkbGeneratorSyncInfo* hkbBehaviorGraph_getNodeClone(void* a, void* b);
+extern "C" hkbGeneratorSyncInfo* hkbGeneratorSyncInfo_ctor(void* mem);
+extern "C" void hkString_memCpy(hkbGeneratorSyncInfo* dst, void* src, uint32_t sz);
+extern "C" void hkbGenerator_updateSync(BSiStateTaggingGenerator* self);
 
-void BSiStateTaggingGenerator_updateSync(Host* self, Arg2* arContext) {
-    void* p90 = self->unk90;
+void BSiStateTaggingGenerator_updateSync(BSiStateTaggingGenerator* self, hkbContext* arContext) {
+    void* p90 = self->m_pDefaultGenerator;
     if (p90) {
-        void* key = arContext->cached;
+        void* key = arContext->m_rootBehavior;
         if (!key) {
-            key = arContext->vtbl->fn80;
+            key = arContext->m_character->m_behaviorGraph;
         }
         void* src = hkbBehaviorGraph_getNodeClone(key, p90)->unk78;
-        if (!self->obj78) {
+        if (!self->m_syncInfo) {
             hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mem = r->m_heap->blockAlloc(0xa8);
-            self->obj78 = mem ? hkbGeneratorSyncInfo_ctor(mem) : 0;
+            self->m_syncInfo = mem ? hkbGeneratorSyncInfo_ctor(mem) : 0;
         }
-        SubObj* dst = self->obj78;
+        hkbGeneratorSyncInfo* dst = self->m_syncInfo;
         hkString_memCpy(dst, src, 0xa8);
-        dst->flag8e = 0;
+        dst->m_isMirrored = 0;
     } else {
         hkbGenerator_updateSync(self);
     }
@@ -333,26 +333,26 @@ void BSiStateTaggingGenerator_updateSync(Host* self, Arg2* arContext) {
 
 // @f4 0x14171c890
 namespace ns_BSiStateTaggingGenerator_ctor_2 {
-struct Object;
+struct BSiStateTaggingGenerator;
 struct Arg1;
 
-struct Member50_Object
+struct hkbGeneratorPartitionInfo
 {
 	char data[0x28];
 };
 
-struct Object
+struct BSiStateTaggingGenerator
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned __int64 u30;
+	unsigned __int64 m_userData;
 	char pad38[0x18];
-	Member50_Object k50;
-	unsigned __int64 u78;
+	hkbGeneratorPartitionInfo m_partitionInfo;
+	unsigned __int64 m_syncInfo;
 	char pad80[0x10];
-	unsigned __int64 u90;
-	unsigned int u98;
-	unsigned int u9c;
+	unsigned __int64 m_pDefaultGenerator;
+	unsigned int m_iStateToSetAs;
+	unsigned int m_iPriority;
 };
 
 struct Arg1
@@ -368,43 +368,43 @@ extern void* BSiStateTaggingGenerator_vftable[];
 void hkbNode_ctor();
 void hkbGeneratorPartitionInfo_ctor(void*);
 
-Object* BSiStateTaggingGenerator_ctor(Object* apThis, Arg1* apArg1)
+BSiStateTaggingGenerator* BSiStateTaggingGenerator_ctor(BSiStateTaggingGenerator* apThis, Arg1* apArg1)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbGenerator_vftable;
-	hkbGeneratorPartitionInfo_ctor(&apThis->k50);
-	apThis->u78 = 0;
+	hkbGeneratorPartitionInfo_ctor(&apThis->m_partitionInfo);
+	apThis->m_syncInfo = 0;
 	apThis->pVtable = BSiStateTaggingGenerator_vftable;
-	apThis->u90 = apArg1->u90;
-	apThis->u98 = apArg1->u98;
+	apThis->m_pDefaultGenerator = apArg1->u90;
+	apThis->m_iStateToSetAs = apArg1->u98;
 	unsigned int u9c2 = apArg1->u9c;
-	apThis->u30 = apThis->u30 | 1;
-	apThis->u9c = u9c2;
+	apThis->m_userData = apThis->m_userData | 1;
+	apThis->m_iPriority = u9c2;
 	return apThis;
 }
 }   // namespace ns_BSiStateTaggingGenerator_ctor_2
 
 // @f4 0x14171c910
 namespace ns_BSiStateTaggingStateListener_ctor_int {
-struct Object;
+struct BSiStateTaggingStateListener;
 
-struct Object
+struct BSiStateTaggingStateListener
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 	char pad0c[0x4];
-	unsigned int u10;
-	unsigned int u14;
+	unsigned int m_iStateToSetAs;
+	unsigned int m_iPriority;
 };
 
 extern void* BSiStateTaggingStateListener_vftable[];
 
-Object* BSiStateTaggingStateListener_ctor_int(Object* apThis, unsigned int auiArg1, unsigned int auiArg2)
+BSiStateTaggingStateListener* BSiStateTaggingStateListener_ctor_int(BSiStateTaggingStateListener* apThis, unsigned int auiArg1, unsigned int auiArg2)
 {
-	apThis->u8 = 0xffff0001;
-	apThis->u10 = (unsigned int)auiArg1;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
+	apThis->m_iStateToSetAs = (unsigned int)auiArg1;
 	apThis->pVtable = BSiStateTaggingStateListener_vftable;
-	apThis->u14 = (unsigned int)auiArg2;
+	apThis->m_iPriority = (unsigned int)auiArg2;
 	return apThis;
 }
 }   // namespace ns_BSiStateTaggingStateListener_ctor_int
@@ -420,16 +420,16 @@ DispatchObject* BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(Dispa
 
 // @f4 0x14171c960
 namespace ns_BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator {
-struct Object;
+struct BSiStateTaggingStateListener;
 struct Arg1;
 
-struct Object
+struct BSiStateTaggingStateListener
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 	char pad0c[0x4];
-	unsigned int u10;
-	unsigned int u14;
+	unsigned int m_iStateToSetAs;
+	unsigned int m_iPriority;
 };
 
 struct Arg1
@@ -441,12 +441,12 @@ struct Arg1
 
 extern void* BSiStateTaggingStateListener_vftable[];
 
-Object* BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator(Object* apThis, Arg1* apArg1)
+BSiStateTaggingStateListener* BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator(BSiStateTaggingStateListener* apThis, Arg1* apArg1)
 {
-	apThis->u8 = 0xffff0001;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = BSiStateTaggingStateListener_vftable;
-	apThis->u10 = apArg1->u10;
-	apThis->u14 = apArg1->u14;
+	apThis->m_iStateToSetAs = apArg1->u10;
+	apThis->m_iPriority = apArg1->u14;
 	return apThis;
 }
 }   // namespace ns_BSiStateTaggingStateListener_ctor_BSiStateTaggingGenerator
@@ -626,82 +626,82 @@ void* hkbBehaviorGraph_getSyncInfo_0() { return *(void**)((char*)hkbBehaviorGrap
 
 // @f4 0x14171cb80
 namespace ns_hkbGenerator_ctor_BSiStateTaggingGenerator {
-struct Member50
+struct hkbGeneratorPartitionInfo
 {
 	char data[0x28];
 };
 
-struct Object
+struct hkbGenerator
 {
 	void** pVtable;
 	char pad08[0x48];
-	Member50 k50;
-	unsigned __int64 u78;
+	hkbGeneratorPartitionInfo m_partitionInfo;
+	unsigned __int64 m_syncInfo;
 };
-void hkbNode_ctor(Object* apThis);
+void hkbNode_ctor(hkbGenerator* apThis);
 extern void* hkbGenerator_vftable[];
 void hkbGeneratorPartitionInfo_ctor(void* apThis);
 
-Object* hkbGenerator_ctor_BSiStateTaggingGenerator(Object* apThis)
+hkbGenerator* hkbGenerator_ctor_BSiStateTaggingGenerator(hkbGenerator* apThis)
 {
 	hkbNode_ctor(apThis);
 	apThis->pVtable = hkbGenerator_vftable;
-	hkbGeneratorPartitionInfo_ctor(&apThis->k50);
-	apThis->u78 = 0;
+	hkbGeneratorPartitionInfo_ctor(&apThis->m_partitionInfo);
+	apThis->m_syncInfo = 0;
 	return apThis;
 }
 }   // namespace ns_hkbGenerator_ctor_BSiStateTaggingGenerator
 
 // @f4 0x14171cbc0
 namespace ns_hkbGenerator_ctor_hkFinishLoadedObjectFlag {
-struct Member50
+struct hkbGeneratorPartitionInfo
 {
 	char data[0x8];
 };
 
-struct Object
+struct hkbGenerator
 {
 	void** pVtable;
 	char pad08[0x48];
-	Member50 k50;
+	hkbGeneratorPartitionInfo m_partitionInfo;
 };
-void hkbNode_ctor_hkFinishLoadedObjectFlag(Object* apThis);
+void hkbNode_ctor_hkFinishLoadedObjectFlag(hkbGenerator* apThis);
 extern void* hkbGenerator_vftable[];
 void hkbGeneratorPartitionInfo_ctor(void* apThis);
 
-Object* hkbGenerator_ctor_hkFinishLoadedObjectFlag(Object* apThis)
+hkbGenerator* hkbGenerator_ctor_hkFinishLoadedObjectFlag(hkbGenerator* apThis)
 {
 	hkbNode_ctor_hkFinishLoadedObjectFlag(apThis);
 	apThis->pVtable = hkbGenerator_vftable;
-	hkbGeneratorPartitionInfo_ctor(&apThis->k50);
+	hkbGeneratorPartitionInfo_ctor(&apThis->m_partitionInfo);
 	return apThis;
 }
 }   // namespace ns_hkbGenerator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x14171cbf0
 namespace ns_hkbGenerator_ctor_hkbNodeType {
-struct Member50
+struct hkbGeneratorPartitionInfo
 {
 	char data[0x28];
 };
 
-struct Object
+struct hkbGenerator
 {
 	void** pVtable;
 	char pad08[0x48];
-	Member50 k50;
-	unsigned __int64 u78;
+	hkbGeneratorPartitionInfo m_partitionInfo;
+	unsigned __int64 m_syncInfo;
 };
-void hkbNode_ctor_hkbNodeType(Object* apThis);
+void hkbNode_ctor_hkbNodeType(hkbGenerator* apThis);
 extern void* hkbGenerator_vftable[];
 void hkbGeneratorPartitionInfo_ctor(void* apThis);
 
-Object* hkbGenerator_ctor_hkbNodeType(Object* apThis)
+hkbGenerator* hkbGenerator_ctor_hkbNodeType(hkbGenerator* apThis)
 {
 	hkbNode_ctor_hkbNodeType(apThis);
 	apThis->pVtable = hkbGenerator_vftable;
-	hkbGeneratorPartitionInfo_ctor(&apThis->k50);
-	apThis->u78 = 0;
+	hkbGeneratorPartitionInfo_ctor(&apThis->m_partitionInfo);
+	apThis->m_syncInfo = 0;
 	return apThis;
 }
 }   // namespace ns_hkbGenerator_ctor_hkbNodeType
@@ -715,7 +715,7 @@ extern "C" void* imp_TlsGetValue;
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Cls {
+struct hkbNode {
     void* vftable;
     uint8_t unk08[0x30];
     uint8_t unk38[0x10];
@@ -729,7 +729,7 @@ struct Sub {
     uint32_t unk34;
 };
 
-extern "C" void hkbNode_dtor(Cls* self)
+extern "C" void hkbNode_dtor(hkbNode* self)
 {
     Sub* sub = static_cast<Sub*>(self->unk48);
     self->vftable = &hkbNode_vftable;
@@ -773,25 +773,25 @@ struct AllocObject {
 
 extern AllocObject hkContainerHeapAllocator_s_alloc;
 
-struct Target {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* buffer;       // +0x28
-    uint32_t capacity;  // +0x30
-    int32_t itemCount;  // +0x34
+struct hkbNodeInfo {
+    void* m_nodeTemplate;
+    void* m_nodeClone;
+    void* m_behavior;
+    void* m_rootwardmostParentClone;
+    void* m_parentClone;
+    void* m_activeChildren_m_data;       // +0x28
+    uint32_t m_activeChildren_m_size;  // +0x30
+    int32_t m_activeChildren_m_capacityAndFlags;  // +0x34
 };
 
-void hkbNodeInfo_dtor(Target* self) {
-    int32_t count = self->itemCount;
-    self->capacity = 0;
+void hkbNodeInfo_dtor(hkbNodeInfo* self) {
+    int32_t count = self->m_activeChildren_m_capacityAndFlags;
+    self->m_activeChildren_m_size = 0;
     if (count >= 0) {
-        hkContainerHeapAllocator_s_alloc.vtable->BufFree(&hkContainerHeapAllocator_s_alloc, self->buffer, (count & 0x3fffffff) * 24);
+        hkContainerHeapAllocator_s_alloc.vtable->BufFree(&hkContainerHeapAllocator_s_alloc, self->m_activeChildren_m_data, (count & 0x3fffffff) * 24);
     }
-    self->buffer = nullptr;
-    self->itemCount = 0x80000000;
+    self->m_activeChildren_m_data = nullptr;
+    self->m_activeChildren_m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkbNodeInfo_dtor
 
@@ -1179,29 +1179,29 @@ struct ThreadLocalData {
     WorkDispatcher* dispatcher;
 };
 
-struct BufferObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* data;
-    uint32_t field30;
-    int32_t count;
+struct hkbNodeInfo {
+    uint64_t m_nodeTemplate;
+    uint64_t m_nodeClone;
+    uint64_t m_behavior;
+    uint64_t m_rootwardmostParentClone;
+    uint64_t m_parentClone;
+    void* m_activeChildren_m_data;
+    uint32_t m_activeChildren_m_size;
+    int32_t m_activeChildren_m_capacityAndFlags;
 };
 
-BufferObject* hkbNodeInfo_scalar_deleting_dtor(BufferObject* buffer, uint32_t flags)
+hkbNodeInfo* hkbNodeInfo_scalar_deleting_dtor(hkbNodeInfo* buffer, uint32_t flags)
 {
-    int32_t count = buffer->count;
-    buffer->field30 = 0;
+    int32_t count = buffer->m_activeChildren_m_capacityAndFlags;
+    buffer->m_activeChildren_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 24;
         Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_activeChildren_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_activeChildren_m_data = 0;
+    buffer->m_activeChildren_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 
     if (flags & 1)
     {
@@ -1392,24 +1392,24 @@ void hkbNode::deactivate(hkbContext const& context)
 
 // @f4 0x14171d490
 namespace ns_hkbNode_discardNodeInfo {
-struct Object;
-struct Object2;
+struct hkbNode;
+struct hkbNodeInfo;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct hkbNode
 {
     uint8_t pad0[0x48];
-    Object2* m48; // +0x48
+    hkbNodeInfo* m48; // +0x48
 };
 
-struct Object2
+struct hkbNodeInfo
 {
     uint8_t pad0[0x28];
-    void* m28; // +0x28
-    int m30; // +0x30
-    int m34; // +0x34
+    void* m_activeChildren_m_data; // +0x28
+    int m_activeChildren_m_size; // +0x30
+    int m_activeChildren_m_capacityAndFlags; // +0x34
 };
 
 struct Object3
@@ -1438,19 +1438,19 @@ extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) Object4* __stdcall TlsGetValue(int);
 
-void hkbNode_discardNodeInfo(Object* apArg1)
+void hkbNode_discardNodeInfo(hkbNode* apArg1)
 {
     if (apArg1->m48 != 0)
     {
-        Object2* value = apArg1->m48;
-        int value2 = apArg1->m48->m34;
-        apArg1->m48->m30 = 0;
+        hkbNodeInfo* value = apArg1->m48;
+        int value2 = apArg1->m48->m_activeChildren_m_capacityAndFlags;
+        apArg1->m48->m_activeChildren_m_size = 0;
         if (value2 >= 0)
         {
-            ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(value->m28, ((value2 & 0x3fffffff) + (value2 & 0x3fffffff) * 2) * 8);
+            ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(value->m_activeChildren_m_data, ((value2 & 0x3fffffff) + (value2 & 0x3fffffff) * 2) * 8);
         }
-        value->m28 = 0;
-        value->m34 = 0x80000000;
+        value->m_activeChildren_m_data = 0;
+        value->m_activeChildren_m_capacityAndFlags = 0x80000000;
         Object4* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m58->vf2(value, 0x40);
         apArg1->m48 = 0;
@@ -1562,15 +1562,15 @@ void hkbNode::getInternalStateUser(const hkbBehaviorGraph& rootBehavior, hkRefer
 
 // @f4 0x14171d580
 namespace ns_hkbNode_getMaxNumChildren {
-// src: PC_PDB_2019 (Obj), 80 bytes
-struct Obj
+// src: PC_PDB_2019 (hkbNode), 80 bytes
+struct hkbNode
 {
 public:
     virtual int hkbNode_getMaxNumChildren(int flags);
 };
 
 // src: PC_PDB_2019 0x14171d580
-int Obj::hkbNode_getMaxNumChildren(int flags)
+int hkbNode::hkbNode_getMaxNumChildren(int flags)
 {
     return 2;
 }
@@ -1593,16 +1593,16 @@ void hkbNode::handleEvent(const hkbContext& context, const hkbEvent e)
 
 // @f4 0x14171d5a0
 namespace ns_hkbNode_hasNodeInfo {
-struct Object;
+struct hkbNode;
 
-struct Object
+struct hkbNode
 {
     uint8_t pad0[0x48];
     void* m48; // +0x48
 };
 
 
-bool hkbNode_hasNodeInfo(Object* apArg1)
+bool hkbNode_hasNodeInfo(hkbNode* apArg1)
 {
     return (apArg1->m48 != 0);
 }

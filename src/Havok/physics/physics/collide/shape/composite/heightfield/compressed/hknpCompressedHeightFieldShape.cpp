@@ -63,12 +63,12 @@ hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape(hkFinishLoadedObj
 
 // @f4 0x1414fead0
 namespace ns_hknpCompressedHeightFieldShape_calcSize {
-struct Obj
+struct hknpCompressedHeightFieldShape
 {
     int hknpCompressedHeightFieldShape_calcSize();
 };
 
-int Obj::hknpCompressedHeightFieldShape_calcSize()
+int hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape_calcSize()
 {
     return 0x120;
 }
@@ -261,20 +261,20 @@ struct Array {
     }
 };
 
-struct Object {
+struct hknpCompressedHeightFieldShape {
     uint8_t pad0[0x30];
     unsigned char m30;
     uint8_t pad31[0x7f];
     unsigned char mb0;
     uint8_t padb1[0x3f];
-    Array mf0;
-    Array m100;
+    Array m_storage;
+    Array m_shapeTags;
 };
 
-void hknpCompressedHeightFieldShape_dtor(Object* apArg1)
+void hknpCompressedHeightFieldShape_dtor(hknpCompressedHeightFieldShape* apArg1)
 {
-    apArg1->m100.~Array();
-    apArg1->mf0.~Array();
+    apArg1->m_shapeTags.~Array();
+    apArg1->m_storage.~Array();
     hknpMinMaxQuadTree_dtor(&apArg1->mb0);
     hknpSparseCompactMap_unsigned_short_dtor(&apArg1->m30);
     hknpShape_dtor(apArg1);
@@ -654,12 +654,12 @@ void hknpCompressedHeightFieldShape::getQuadInfoAt(int x, int z, hkVector4f* hei
 
 // @f4 0x1414ff2d0
 namespace ns_hknpCompressedHeightFieldShape_getType {
-struct Obj
+struct hknpCompressedHeightFieldShape
 {
     int hknpCompressedHeightFieldShape_getType();
 };
 
-int Obj::hknpCompressedHeightFieldShape_getType()
+int hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape_getType()
 {
     return 0xa;
 }

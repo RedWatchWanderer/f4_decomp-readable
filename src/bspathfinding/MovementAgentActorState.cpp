@@ -16,7 +16,7 @@
 
 // @f4 0x142502540
 namespace ns_MovementAgentActorState_ctor {
-struct Object;
+struct MovementAgentActorState;
 struct Object2;
 struct Object3;
 
@@ -25,27 +25,27 @@ struct Object3
     void* volatile m0;
 };
 
-struct Object
+struct MovementAgentActorState
 {
     void* m0;
     uint8_t pad8[0x10];
     void* m18;
     void* m20;
     void* m28;
-    int m30;
-    float m34;
-    float m38;
-    float m3c;
-    int m40;
-    int m44;
+    int CurrentFaceTarget_eType;
+    float CurrentFaceTarget_Point_x;
+    float CurrentFaceTarget_Point_y;
+    float CurrentFaceTarget_Point_z;
+    int CurrentFaceTarget_fAngle;
+    int CurrentFaceTarget_fAngleToleranceCCW;
     __int64 m48;
-    void* m50;
-    int m58;
+    void* pRegisterInterface;
+    int eState;
     uint8_t pad5c[0x4];
-    void* m60;
+    void* spParameters;
     unsigned char m68;
     uint8_t pad69[0x7];
-    int m70;
+    int ePriority;
 
     void* MovementAgentActorState_ctor();
 };
@@ -82,23 +82,23 @@ void* MemoryManager_UpdateInitState(void*, void*);
 Object3* BSReadWriteLock_ctor(void*);
 void* MovementPlannerAgent_ctor(void*);
 
-void* Object::MovementAgentActorState_ctor()
+void* MovementAgentActorState::MovementAgentActorState_ctor()
 {
-    Object* apArg1 = this;
+    MovementAgentActorState* apArg1 = this;
     MovementPlannerAgent_ctor(apArg1);
     apArg1->m0 = MovementAgentActorState_vftable_MovementAgent;
     apArg1->m18 = MovementAgentActorState_vftable_IMovementPlannerAgent;
     apArg1->m20 = MovementAgentActorState_vftable_IMovementSetState;
     apArg1->m28 = MovementAgentActorState_vftable_IMovementQueryState;
-    (&apArg1->m30)[0] = 0;
-    apArg1->m34 = NiPoint3_INFINITY_POINT3;
-    apArg1->m38 = NiPoint3_INFINITY_POINT3_y;
-    (&apArg1->m3c)[0] = NiPoint3_INFINITY_POINT3_z;
-    apArg1->m40 = 0;
-    apArg1->m44 = 0x7f7fffff;
+    (&apArg1->CurrentFaceTarget_eType)[0] = 0;
+    apArg1->CurrentFaceTarget_Point_x = NiPoint3_INFINITY_POINT3;
+    apArg1->CurrentFaceTarget_Point_y = NiPoint3_INFINITY_POINT3_y;
+    (&apArg1->CurrentFaceTarget_Point_z)[0] = NiPoint3_INFINITY_POINT3_z;
+    apArg1->CurrentFaceTarget_fAngle = 0;
+    apArg1->CurrentFaceTarget_fAngleToleranceCCW = 0x7f7fffff;
     apArg1->m48 = 0x7f7fffff;
-    apArg1->m50 = 0;
-    apArg1->m58 = 1;
+    apArg1->pRegisterInterface = 0;
+    apArg1->eState = 1;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -122,13 +122,13 @@ void* Object::MovementAgentActorState_ctor()
     {
         value4 = 0;
     }
-    apArg1->m60 = value4;
+    apArg1->spParameters = value4;
     if (value4 != 0)
     {
         _InterlockedIncrement((long*)&value4->m8);
     }
     (void)*BSReadWriteLock_ctor(&apArg1->m68);
-    apArg1->m70 = 0;
+    apArg1->ePriority = 0;
     return apArg1;
 }
 }   // namespace ns_MovementAgentActorState_ctor
@@ -146,36 +146,36 @@ extern "C" void* MovementAgentActorState_vftable_IMovementQueryState;
 extern "C" void* IMovementQueryState_vftable;
 extern "C" void* IMovementSetState_vftable;
 
-struct Cls {
+struct MovementAgentActorState {
     void* vtbl00;
     uint8_t unk08[0x10];
     void* vtbl18;
     void* vtbl20;
     void* vtbl28;
     uint8_t unk30[0x20];
-    void* unk50;
+    void* pRegisterInterface;
     uint8_t unk58[8];
-    void* unk60;
+    void* spParameters;
 };
 
-extern "C" void MovementAgentActorState_dtor(Cls* self)
+extern "C" void MovementAgentActorState_dtor(MovementAgentActorState* self)
 {
     self->vtbl00 = &MovementAgentActorState_vftable_MovementAgent;
     self->vtbl18 = &MovementAgentActorState_vftable_IMovementPlannerAgent;
     self->vtbl20 = &MovementAgentActorState_vftable_IMovementSetState;
     self->vtbl28 = &MovementAgentActorState_vftable_IMovementQueryState;
 
-    void* p50 = self->unk50;
+    void* p50 = self->pRegisterInterface;
     if (p50 != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(p50);
         reinterpret_cast<void(*)(void*, void*)>(vtbl[4])(p50, &IMovementSetState_TypeString);
-        void* p50b = self->unk50;
+        void* p50b = self->pRegisterInterface;
         void** vtbl2 = *reinterpret_cast<void***>(p50b);
         reinterpret_cast<void(*)(void*, void*)>(vtbl2[4])(p50b, &IMovementQueryState_TypeString);
-        self->unk50 = nullptr;
+        self->pRegisterInterface = nullptr;
     }
 
-    void* p60 = self->unk60;
+    void* p60 = self->spParameters;
     if (p60 != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(p60);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
@@ -199,19 +199,19 @@ class MovementAgentActorState;
 extern const void* IMovementSetState_TypeString;  // an interface id
 extern const void* IMovementQueryState_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Find(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementAgentActorState's vtable); the function's name is not known. Keeps the registry at
 // +0x50 and asks it for its two interfaces, stored at +0x20 and +0x28.
-void MovementAgentActorState_RegisterWithController(MovementAgentActorState* object, Registry* registry)
+void MovementAgentActorState_RegisterWithController(MovementAgentActorState* object, IMovementControllerRegisterInterface* registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<Registry**>(bytes + 0x50) = registry;
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x50) = registry;
     registry->Find(&IMovementSetState_TypeString, bytes + 0x20);
-    (*reinterpret_cast<Registry**>(bytes + 0x50))->Find(&IMovementQueryState_TypeString, bytes + 0x28);
+    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x50))->Find(&IMovementQueryState_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementAgentActorState_RegisterWithController
 
@@ -263,15 +263,15 @@ void MovementAgentActorState_Activate(MovementAgentActorState* object)
 
 // @f4 0x142502820
 namespace ns_MovementAgentActorState_Init {
-struct Object
+struct MovementAgentActorState
 {
     uint8_t unknown000[0x58];
-    uint32_t unknown058;
+    uint32_t eState;
     uint8_t unknown05c[0x14];
-    uint32_t unknown070;
+    uint32_t ePriority;
 };
 
-struct Source
+struct BSPathingStreamRead
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -286,14 +286,14 @@ struct Source
     virtual void unknown050(uint8_t* flag);
 };
 
-void MovementAgentActorState_Init(Object* object, Source* source)
+void MovementAgentActorState_Init(MovementAgentActorState* object, BSPathingStreamRead* source)
 {
     uint32_t value;
     source->unknown020(&value);
-    object->unknown070 = value;
+    object->ePriority = value;
     uint8_t flag = 1;
     source->unknown050(&flag);
-    object->unknown058 = flag ? 1 : 2;
+    object->eState = flag ? 1 : 2;
 }
 }   // namespace ns_MovementAgentActorState_Init
 
@@ -369,14 +369,14 @@ namespace ns_MovementAgentActorState_SetFaceTarget {
 extern const float real_3f800000;  // a float constant
 extern const float DefaultRotationSpeedMultS_z_MovementAgentActorState;  // a float setting
 
-struct Self {
+struct MovementAgentActorState {
     virtual void Unused0();
     virtual void Update(void* context, float first, float second);
 };
 
 // src: RTTI (slot 2 of MovementAgentActorState's vtable); the function's name is not known. Calls the object's second
 // virtual function with the context it is given, DefaultRotationSpeedMultS_z_MovementAgentActorState and real_3f800000.
-void MovementAgentActorState_SetFaceTarget(Self* object, void* context)
+void MovementAgentActorState_SetFaceTarget(MovementAgentActorState* object, void* context)
 {
     object->Update(context, DefaultRotationSpeedMultS_z_MovementAgentActorState, real_3f800000);
 }
@@ -466,7 +466,7 @@ void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, Moveme
 // @f4 0x142503110
 namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentActorState {
 // An object; slot 4 writes a 32-bit value and returns a status.
-struct Source {
+struct BSPathingStreamRead {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -475,7 +475,7 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementAgentActorState(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementAgentActorState(BSPathingStreamRead* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);
@@ -487,7 +487,7 @@ void* BSPathingStreamRead_ReadEnum_MovementAgentActorState(Source* source, uint3
 // @f4 0x142503130
 namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentActorState_STATE {
 // An object; slot 4 writes a 32-bit value and returns a status.
-struct Source {
+struct BSPathingStreamRead {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -496,7 +496,7 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementAgentActorState_STATE(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementAgentActorState_STATE(BSPathingStreamRead* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);

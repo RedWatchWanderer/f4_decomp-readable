@@ -1592,22 +1592,22 @@ BoundAnimationData* BoundAnimationData::Create(
 
 // @f4 0x141613830
 namespace ns_BSResource_EntryDBBase_DirectoryForEachStream_lambda_725dab73 {
-struct RefCountedEntry
+struct Stream
 {
     virtual void DeleteThis(uint32_t flags);
 
-    uint32_t unk08;
-    long refCount;  // upper 20 bits count references
+    uint32_t uiTotalSize;
+    long uiFlags;  // upper 20 bits count references
 
     void DecRef()
     {
-        long oldValue = refCount;
+        long oldValue = uiFlags;
         long expected;
         long newValue;
         do {
             expected = oldValue;
             newValue = expected - 0x1000;
-            oldValue = _InterlockedCompareExchange(&refCount, newValue, expected);
+            oldValue = _InterlockedCompareExchange(&uiFlags, newValue, expected);
         } while (oldValue != expected);
         if ((newValue & 0xFFFFF000) == 0) {
             DeleteThis(1);
@@ -1617,7 +1617,7 @@ struct RefCountedEntry
 
 struct EntryPtr
 {
-    RefCountedEntry* ptr;
+    Stream* ptr;
 
     EntryPtr() : ptr(0) {}
     ~EntryPtr()
@@ -1628,30 +1628,30 @@ struct EntryPtr
     }
 };
 
-struct QueryRange
+struct FileID
 {
-    uint32_t begin;
-    uint32_t end;
+    uint32_t uiFile;
+    uint32_t uiExt;
 };
 
-QueryRange* BSResource_FileID_ctor_uint(QueryRange* range, uint32_t begin, uint32_t end);
+FileID* BSResource_FileID_ctor_uint(FileID* range, uint32_t begin, uint32_t end);
 
-struct QueryKey
+struct ID
 {
-    QueryRange range;
-    uint32_t type;
+    FileID range;
+    uint32_t uiDir;
 
-    QueryKey()
+    ID()
     {
-        range.begin = 0;
-        range.end = 0;
-        type = 0;
+        range.uiFile = 0;
+        range.uiExt = 0;
+        uiDir = 0;
     }
 
-    explicit QueryKey(uint32_t a_type)
+    explicit ID(uint32_t a_type)
     {
         BSResource_FileID_ctor_uint(&range, 0, 0);
-        type = a_type;
+        uiDir = a_type;
     }
 };
 
@@ -1670,20 +1670,20 @@ struct Query
 };
 
 
-void BSResource_SDirectory2_Goto(QueryData* data, QueryKey* filter);
-bool BSResource_SDirectory2_Next_BSTSmartPointer(QueryData* data, QueryKey* key, EntryPtr* entry);
-void AnimationClipDataSingleton_lambda_725dab73_operator_call(void* target, QueryKey* key, EntryPtr* entry);
+void BSResource_SDirectory2_Goto(QueryData* data, ID* filter);
+bool BSResource_SDirectory2_Next_BSTSmartPointer(QueryData* data, ID* key, EntryPtr* entry);
+void AnimationClipDataSingleton_lambda_725dab73_operator_call(void* target, ID* key, EntryPtr* entry);
 
 uint32_t BSResource_EntryDBBase_DirectoryForEachStream_lambda_725dab73(void* self, uint32_t type, void* target)
 {
-    QueryKey key;
+    ID key;
     EntryPtr entry;
     Query query;
     uint32_t none = 1;
-    QueryKey filter(type);
+    ID filter(type);
     BSResource_SDirectory2_Goto(query.data, &filter);
 
-    while (BSResource_SDirectory2_Next_BSTSmartPointer(query.data, &key, &entry) && key.type == type) {
+    while (BSResource_SDirectory2_Next_BSTSmartPointer(query.data, &key, &entry) && key.uiDir == type) {
         AnimationClipDataSingleton_lambda_725dab73_operator_call(target, &key, &entry);
         none = 0;
     }

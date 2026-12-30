@@ -198,14 +198,14 @@ struct Arr {
     T& operator[](uint32_t i) { return ((T*)data)[i]; }
 };
 
-struct Table {
+struct BGSPackageDataList {
     Arr<uint64_t> keys;
     Arr<uint8_t> values;
     uint16_t size;
 
     uint8_t BGSPackageDataList_GetUIDForData(uint64_t key);
 };
-uint8_t Table::BGSPackageDataList_GetUIDForData(uint64_t key) {
+uint8_t BGSPackageDataList::BGSPackageDataList_GetUIDForData(uint64_t key) {
     uint32_t n = size;
     uint32_t found = 0xffffffff;
     for (uint32_t i = 0; i < n; ++i) {
@@ -276,7 +276,7 @@ namespace ns_BGSPackageDataList_MoveTowardEnd {
 
 class IPackageData;
 
-class LocalBGSPackageDataList
+class BGSPackageDataList
 {
 public:
     IPackageData** pDataA;   // +0x00
@@ -317,7 +317,7 @@ public:
 };
 
 // BGSPackageDataList::MoveTowardEnd
-bool LocalBGSPackageDataList::BGSPackageDataList_MoveTowardEnd(const IPackageData* apData)
+bool BGSPackageDataList::BGSPackageDataList_MoveTowardEnd(const IPackageData* apData)
 {
     unsigned int uiIndex = GetIndex(apData);
     if (uiIndex == 0xFFFFFFFF || uiIndex + 1 >= uiDataSize) {
@@ -335,17 +335,17 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint8_t MemoryManager_Instance_uiinitFence[];
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
-struct Cls {
+struct BGSPackageDataList {
     void** data;
     void* unk08;
-    uint16_t count;
+    uint16_t uiDataSize;
     uint8_t unk12;
 };
 
-extern "C" void BGSPackageDataList_DeleteData(Cls* self)
+extern "C" void BGSPackageDataList_DeleteData(BGSPackageDataList* self)
 {
-    if (self->count != 0) {
-        for (uint32_t i = 0; i < self->count; ++i) {
+    if (self->uiDataSize != 0) {
+        for (uint32_t i = 0; i < self->uiDataSize; ++i) {
             void* p = self->data[i];
             if (p != nullptr) {
                 void** vtbl = *reinterpret_cast<void***>(p);
@@ -365,14 +365,14 @@ extern "C" void BGSPackageDataList_DeleteData(Cls* self)
     }
     self->data = nullptr;
     self->unk08 = nullptr;
-    self->count = 0;
+    self->uiDataSize = 0;
     self->unk12 = 0;
 }
 }   // namespace ns_BGSPackageDataList_DeleteData
 
 // @f4 0x1406a7740
 namespace ns_BGSPackageDataList_RemapInterruptData {
-struct Element
+struct IPackageData
 {
     virtual void unknown0();
     virtual void unknown8();
@@ -383,18 +383,18 @@ struct Element
     virtual void Notify(unsigned int a, unsigned int b, unsigned int* value);
 };
 
-struct ItemList
+struct BGSPackageDataList
 {
-    Element**        items;
+    IPackageData**        items;
     unsigned __int64 unknown08;
-    unsigned short   count;
+    unsigned short   uiDataSize;
 };
 
-void BGSPackageDataList_RemapInterruptData(ItemList* list, unsigned int a, unsigned int b, const unsigned int* value)
+void BGSPackageDataList_RemapInterruptData(BGSPackageDataList* list, unsigned int a, unsigned int b, const unsigned int* value)
 {
-    for (unsigned int index = 0; index < list->count; ++index)
+    for (unsigned int index = 0; index < list->uiDataSize; ++index)
     {
-        Element* element = list->items[index];
+        IPackageData* element = list->items[index];
         if (element != 0)
         {
             unsigned int argument = *value;
@@ -424,14 +424,14 @@ public:
     virtual bool unknown060();
 };
 
-struct Array
+struct BGSPackageDataList
 {
     Entry** entries;
     uint8_t unknown008[0x8];
     uint16_t count;
 };
 
-bool BGSPackageDataList_QUsesCurrLoc(Array* array)
+bool BGSPackageDataList_QUsesCurrLoc(BGSPackageDataList* array)
 {
     uint32_t index = 0;
     bool found = false;
@@ -677,7 +677,7 @@ void BGSPackageDataList::SaveGameAllData(BGSSaveFormBuffer* apSaveGameBuffer)
 // @f4 0x1406a7a80
 namespace ns_BGSPackageDataList_LoadGame {
 // A loaded object: deleted through slot 0, loaded through slot 8 (vtable offset 0x40).
-class LoadedObject {
+class IPackageData {
 public:
     virtual void DeleteThis(uint32_t flags);  // 0
     virtual void Unk01();
@@ -694,7 +694,7 @@ public:
 class LoadedObjectFactory {
 public:
     virtual void Unk00();
-    virtual LoadedObject* Create();  // 1
+    virtual IPackageData* Create();  // 1
 };
 
 // A factory table entry (24 bytes): the name, the factory and the chain link.
@@ -715,8 +715,8 @@ struct FactoryRegistry {
 };
 
 // The owner of the loaded objects: one object per type.
-struct LoadedObjectOwner {
-    LoadedObject** objects;      // 00
+struct BGSPackageDataList {
+    IPackageData** objects;      // 00
     uint8_t* types;              // 08
     uint16_t count;              // 10
 };
@@ -732,7 +732,7 @@ void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, u
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(void* stream, LoadedObjectName* name) throw();                              // reads a name
 FactoryRegistry* BSTSingletonImplicit_QInstance_IPackageData() throw();                                                      // the factory registry
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed) throw();                   // hashes a pooled name
-void BGSPackageDataList_Add(LoadedObjectOwner* owner, LoadedObject* object, uint8_t type) throw();      // adds an object
+void BGSPackageDataList_Add(BGSPackageDataList* owner, IPackageData* object, uint8_t type) throw();      // adds an object
 void BSFixedString_dtor(LoadedObjectName* name) throw();                                            // BSFixedString's destructor
 
 // The registry entry for a name, or NULL.
@@ -759,7 +759,7 @@ inline FactoryEntry* FactoryFind(FactoryRegistry* registry, const LoadedObjectNa
 // src: reasoned name (loads an owner's objects; the real name is not known yet).
 // Reads the object count, then for each a type byte and a factory name: makes the object with that factory, loads
 // it, and either replaces the owner's object of the same type (deleting the old one) or adds it.
-void BGSPackageDataList_LoadGame(LoadedObjectOwner* owner, void* stream)
+void BGSPackageDataList_LoadGame(BGSPackageDataList* owner, void* stream)
 {
     const uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
     if (count) {
@@ -770,7 +770,7 @@ void BGSPackageDataList_LoadGame(LoadedObjectOwner* owner, void* stream)
             uint8_t type;
             BGSLoadGameBuffer_LoadDataEndian(stream, &type, 1, 1);
             BGSLoadGameBuffer_LoadStringA_BSFixedString(stream, &name);
-            LoadedObject* object = NULL;
+            IPackageData* object = NULL;
             FactoryEntry* entry = FactoryFind(BSTSingletonImplicit_QInstance_IPackageData(), name);
             if (entry && entry->factory) {
                 object = entry->factory->Create();
@@ -1200,7 +1200,7 @@ uint32_t EntryArray<T>::Find(uint8_t key)
     return result;
 }
 
-struct Registry
+struct BGSPackageDataNameMap
 {
     char pad00[8];
     EntryArray<Entry> entries;    // 0x08
@@ -1211,7 +1211,7 @@ struct Registry
 uint32_t BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData_2(EntryArray<Entry>* list);
 
 // Finds (or adds) the entry for key and assigns its name.
-BSFixedString& Registry::BGSPackageDataNameMap_SetName(uint8_t key, const char* name)
+BSFixedString& BGSPackageDataNameMap::BGSPackageDataNameMap_SetName(uint8_t key, const char* name)
 {
     uint32_t index = entries.Find(key);
     if (index == 0xffffffff)
@@ -1492,20 +1492,20 @@ extern "C" BSFixedString* BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackage
 
 // @f4 0x1406a8750
 namespace ns_BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2 {
-struct BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2_Object;
-void BSFixedString_ctor(BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2_Object* object);
+struct NameMapData;
+void BSFixedString_ctor(NameMapData* object);
 
 // Reasoned: constructor; after the base part, sets the two bytes at 0x08 (0xff, 0x01).
-struct BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2_Object
+struct NameMapData
 {
-    BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2_Object* BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2();
+    NameMapData* BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2();
 
     uint64_t unk00;
     uint8_t  low;  // 0x08
     uint8_t  high; // 0x09
 };
 
-BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2_Object* BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2_Object::BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2()
+NameMapData* NameMapData::BGSPackageDataNameMap_NameMapData_ctor_BGSNamedPackageData_2()
 {
     BSFixedString_ctor(this);
     low = 0xff;
@@ -1648,16 +1648,16 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct FixedString
+struct NameMapData
 {
     const char* text;
 
-    FixedString* BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor(uint32_t deleteFlags);
+    NameMapData* BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor(uint32_t deleteFlags);
 };
 
-void BSFixedString_dtor(FixedString* text);
+void BSFixedString_dtor(NameMapData* text);
 
-FixedString* FixedString::BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor(uint32_t deleteFlags)
+NameMapData* NameMapData::BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor(uint32_t deleteFlags)
 {
     BSFixedString_dtor(this);
     if (deleteFlags & 1)
@@ -1718,27 +1718,27 @@ struct Functor {
     ~Functor() { vftable = &BSTArrayBase_IAllocatorFunctor_vftable; }
 };
 
-struct Elem {
+struct NameMapData {
     uint64_t m_o0;
     uint8_t m_o8;
     uint8_t m_o9;
 };
 
 struct Obj {
-    Elem* m_o0;
+    NameMapData* m_o0;
     uint32_t m_o8;
 
-    uint32_t BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData(const Elem* src);
+    uint32_t BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData(const NameMapData* src);
 };
 
-uint32_t Obj::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData(const Elem* src) {
+uint32_t Obj::BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Add_BGSNamedPackageData(const NameMapData* src) {
     uint32_t idx;
     {
         Functor f(this);
         idx = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(this) + 0x10, &f, m_o8, 0x10);
     }
     if (idx != 0xFFFFFFFF) {
-        Elem* dst = reinterpret_cast<Elem*>(reinterpret_cast<char*>(m_o0) + (static_cast<uint64_t>(idx) << 4));
+        NameMapData* dst = reinterpret_cast<NameMapData*>(reinterpret_cast<char*>(m_o0) + (static_cast<uint64_t>(idx) << 4));
         if (dst) {
             BSFixedString_ctor_2(dst, src);
             dst->m_o8 = src->m_o8;

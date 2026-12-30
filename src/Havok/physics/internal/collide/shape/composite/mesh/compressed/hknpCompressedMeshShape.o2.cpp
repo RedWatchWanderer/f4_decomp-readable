@@ -1047,7 +1047,7 @@ void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::collectLeaves(In
 
 // @f4 0x1415dfec0
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_collectNodes {
-struct TreeNode_5dfec0 {
+struct CodecRawUlong {
     char pad[0x20];
     hkUint64 m_parent;
     hkUint64 m_left;
@@ -1056,7 +1056,7 @@ struct TreeNode_5dfec0 {
 };
 
 struct Tree {
-    TreeNode_5dfec0* m_nodes;
+    CodecRawUlong* m_nodes;
 
     hkUint64 nextNode(hkUint64 root, hkUint64 cur) const {
         if (!cur) return 0;
@@ -1484,14 +1484,14 @@ namespace hkAabbUtil {
     void calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, hkAabb& aabbOut);
 }
 
-struct Obj {
+struct GetClosestPointsToMeshQueryUnscaled {
     char pad[0x1c0];
     hkTransformf m_transform;
 
     hkSimdFloat32 hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscaled_distanceSquared(const hkAabb& queryAabb, const hkAabb& localAabb);
 };
 
-hkSimdFloat32 Obj::hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscaled_distanceSquared(const hkAabb& queryAabb, const hkAabb& localAabb) {
+hkSimdFloat32 GetClosestPointsToMeshQueryUnscaled::hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryUnscaled_distanceSquared(const hkAabb& queryAabb, const hkAabb& localAabb) {
     hkAabb worldAabb;
     hkAabbUtil::calcAabb(m_transform, localAabb, worldAabb);
     hkVector4f center;
@@ -2403,7 +2403,7 @@ uint64_t* hkArray_InternalEdgeSortingStruct_hkContainerHeapAllocator_expandOne(Q
 namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_expandOne {
 struct IntArray;
 
-struct Object
+struct Node
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -2423,7 +2423,7 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    Node* data;
     int32_t size;
     uint32_t flags;
 };
@@ -2431,12 +2431,12 @@ struct EntryArray
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-Object* hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_expandOne(EntryArray* array)
+Node* hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_expandOne(EntryArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 0x70);
 
-    Object* entry = array->data + array->size;
+    Node* entry = array->data + array->size;
     ++array->size;
     return entry;
 }
@@ -2831,13 +2831,13 @@ void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::fetchChildren(const 
 
 // @f4 0x1415e4eb0
 namespace ns_hknpCompressedMeshShapeInternals_BaseUnaryQuery_filterPrimitiveKey {
-struct Object
+struct BaseUnaryQuery
 {
     uint8_t unknown000[0x90];
     uint32_t unknown090;
 };
 
-struct Target
+struct hknpShapeKeyMask
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -2846,7 +2846,7 @@ struct Target
     virtual bool unknown020(uint32_t value) = 0;
 };
 
-bool hknpCompressedMeshShapeInternals_BaseUnaryQuery_filterPrimitiveKey(Object* object, Target* target, uint32_t value)
+bool hknpCompressedMeshShapeInternals_BaseUnaryQuery_filterPrimitiveKey(BaseUnaryQuery* object, hknpShapeKeyMask* target, uint32_t value)
 {
     return target == NULL || target->unknown020(value << object->unknown090);
 }
@@ -2854,7 +2854,7 @@ bool hknpCompressedMeshShapeInternals_BaseUnaryQuery_filterPrimitiveKey(Object* 
 
 // @f4 0x1415e4ef0
 namespace ns_hknpCompressedMeshShapeInternals_BaseBinaryQuery_filterPrimitiveKeyInA {
-struct Checker {
+struct hknpShapeKeyMask {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -2862,7 +2862,7 @@ struct Checker {
     virtual bool unk20(uint32_t value) = 0;
 };
 
-struct Object {
+struct BaseBinaryQuery {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -2902,7 +2902,7 @@ struct Object {
     uint32_t shift;
 };
 
-bool hknpCompressedMeshShapeInternals_BaseBinaryQuery_filterPrimitiveKeyInA(const Object* config, Checker* checker, uint32_t value)
+bool hknpCompressedMeshShapeInternals_BaseBinaryQuery_filterPrimitiveKeyInA(const BaseBinaryQuery* config, hknpShapeKeyMask* checker, uint32_t value)
 {
     if (checker == 0 || checker->unk20(value << config->shift))
         return true;
@@ -3143,7 +3143,7 @@ int hkcdStaticMeshTree_BuildGeometryProvider_getIndex(int64_t self,uint64_t ti,i
 namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getIndices {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct ProviderInterface
+struct hknpCompressedMeshShapeCinfo
 {
     virtual void unknown000(int, int*);
     virtual void unknown008(int, int*);
@@ -3154,7 +3154,7 @@ struct ProviderInterface
 
 struct GeometryProvider
 {
-    ProviderInterface* provider;
+    hknpCompressedMeshShapeCinfo* provider;
     uint8_t unknown008[8];
 };
 
@@ -3183,49 +3183,49 @@ void hkcdStaticMeshTree_BuildGeometryProvider_getIndices(const BuildGeometryProv
 
 // @f4 0x1415e62f0
 namespace ns_hknpCompressedMeshShapeInternals_getMesh {
-struct Object;
-struct Object2;
+struct hknpCompressedMeshShape;
+struct hknpCompressedMeshShapeData;
 
-struct Object
+struct hknpCompressedMeshShape
 {
     uint8_t pad0[0x60];
-    Object2* m60; // +0x60
+    hknpCompressedMeshShapeData* m_data; // +0x60
 };
 
-struct Object2
+struct hknpCompressedMeshShapeData
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
 };
 
 
-void* hknpCompressedMeshShapeInternals_getMesh(Object* apArg1)
+void* hknpCompressedMeshShapeInternals_getMesh(hknpCompressedMeshShape* apArg1)
 {
-    return &apArg1->m60->m10;
+    return &apArg1->m_data->m10;
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_getMesh
 
 // @f4 0x1415e6300
 namespace ns_hknpCompressedMeshShapeInternals_getMesh_2 {
-struct Object;
-struct Object2;
+struct hknpCompressedMeshShape;
+struct hknpCompressedMeshShapeData;
 
-struct Object
+struct hknpCompressedMeshShape
 {
     uint8_t pad0[0x60];
-    Object2* m60; // +0x60
+    hknpCompressedMeshShapeData* m_data; // +0x60
 };
 
-struct Object2
+struct hknpCompressedMeshShapeData
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
 };
 
 
-void* hknpCompressedMeshShapeInternals_getMesh_2(Object* apArg1)
+void* hknpCompressedMeshShapeInternals_getMesh_2(hknpCompressedMeshShape* apArg1)
 {
-    return &apArg1->m60->m10;
+    return &apArg1->m_data->m10;
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_getMesh_2
 
@@ -3351,21 +3351,21 @@ namespace hkcdStaticTree
 // @f4 0x1415e6630
 namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getNumVertices {
 struct Object;
-struct Object2;
-struct Object3;
+struct GeometryProvider;
+struct hknpCompressedMeshShapeCinfo;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    GeometryProvider* m8; // +0x8
 };
 
-struct Object2
+struct GeometryProvider
 {
-    Object3* m0; // +0x0
+    hknpCompressedMeshShapeCinfo* m_cInfo; // +0x0
 };
 
-struct Object3
+struct hknpCompressedMeshShapeCinfo
 {
     virtual void vf0();
     virtual void vf1();
@@ -3374,30 +3374,30 @@ struct Object3
 
 void hkcdStaticMeshTree_BuildGeometryProvider_getNumVertices(Object* apArg1)
 {
-    apArg1->m8->m0->vf1();
+    apArg1->m8->m_cInfo->vf1();
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getNumVertices
 
 // @f4 0x1415e6640
 namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getNumVertices {
-struct Object;
-struct Object2;
+struct GeometryProvider;
+struct hknpCompressedMeshShapeCinfo;
 
-struct Object
+struct GeometryProvider
 {
-    Object2* m0; // +0x0
+    hknpCompressedMeshShapeCinfo* m_cInfo; // +0x0
 };
 
-struct Object2
+struct hknpCompressedMeshShapeCinfo
 {
     virtual void vf0();
     virtual void vf1();
 };
 
 
-void hknpCompressedMeshShapeInternals_GeometryProvider_getNumVertices(Object* apArg1)
+void hknpCompressedMeshShapeInternals_GeometryProvider_getNumVertices(GeometryProvider* apArg1)
 {
-    apArg1->m0->vf1();
+    apArg1->m_cInfo->vf1();
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getNumVertices
 
@@ -3522,7 +3522,7 @@ tail:
 
 // @f4 0x1415e6990
 namespace ns_hkcdStaticMeshTree_Decoder_getPrimitiveVerticesIds {
-struct Quad {
+struct Primitive {
     uint8_t bytes[4];
 };
 
@@ -3550,7 +3550,7 @@ struct Object {
     uint64_t unk38;
     Extra* extra;
     uint64_t unk48;
-    const Quad* records;
+    const Primitive* records;
     uint64_t unk58;
     uint64_t unk60;
     const uint16_t* table;
@@ -3561,7 +3561,7 @@ struct Object {
 
 void hkcdStaticMeshTree_Decoder_getPrimitiveVerticesIds(Object* obj, int index, uint32_t* out)
 {
-    const Quad* record = &obj->records[index];
+    const Primitive* record = &obj->records[index];
     uint32_t slide = (uint32_t)obj->slide << 16;
     uint32_t base = (uint32_t)obj->extra->base << 16;
 
@@ -3578,21 +3578,21 @@ void hkcdStaticMeshTree_Decoder_getPrimitiveVerticesIds(Object* obj, int index, 
 // @f4 0x1415e75a0
 namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getVertex {
 struct Object;
-struct Object2;
-struct Object3;
+struct GeometryProvider;
+struct hknpCompressedMeshShapeCinfo;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    GeometryProvider* m8; // +0x8
 };
 
-struct Object2
+struct GeometryProvider
 {
-    Object3* m0; // +0x0
+    hknpCompressedMeshShapeCinfo* m_cInfo; // +0x0
 };
 
-struct Object3
+struct hknpCompressedMeshShapeCinfo
 {
     virtual void vf0();
     virtual void vf1();
@@ -3603,13 +3603,13 @@ struct Object3
 
 void hkcdStaticMeshTree_BuildGeometryProvider_getVertex(Object* apArg1)
 {
-    apArg1->m8->m0->vf3();
+    apArg1->m8->m_cInfo->vf3();
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getVertex
 
 // @f4 0x1415e75b0
 namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getVertex {
-struct Target
+struct hknpCompressedMeshShapeCinfo
 {
     virtual void unk00();
     virtual void unk01();
@@ -3617,15 +3617,15 @@ struct Target
     virtual void Call(); // slot 3
 };
 
-struct Object
+struct GeometryProvider
 {
     void hknpCompressedMeshShapeInternals_GeometryProvider_getVertex();
 
-    Target* target; // 0x00
+    hknpCompressedMeshShapeCinfo* target; // 0x00
 };
 
 // Forwards to the target.
-void Object::hknpCompressedMeshShapeInternals_GeometryProvider_getVertex()
+void GeometryProvider::hknpCompressedMeshShapeInternals_GeometryProvider_getVertex()
 {
     target->Call();
 }
@@ -4580,15 +4580,15 @@ int BuildGeometryProvider::isValid(int index) const
 
 // @f4 0x1415e8e80
 namespace ns_hkcdStaticMeshTreeBase_Edge_isValid {
-struct Object;
+struct Edge;
 
-struct Object
+struct Edge
 {
     int m0; // +0x0
 };
 
 
-bool hkcdStaticMeshTreeBase_Edge_isValid(Object* apArg1)
+bool hkcdStaticMeshTreeBase_Edge_isValid(Edge* apArg1)
 {
     return ((apArg1->m0 & 0xc0000000) != 0xc0000000);
 }
@@ -7279,34 +7279,34 @@ uint64_t Tree<DynamicStoragePtr>::rotateRight(uint64_t node) {
 
 // @f4 0x141601fc0
 namespace ns_hknpCompressedMeshShapeInternals_KeyMask_setShapeKeyEnabled {
-struct Object
+struct hkcdStaticMeshTreeBase
 {
-    uint64_t unk00;
+    uint64_t m_nodes_m_data;
     uint64_t unk08;
 };
 
-struct Inner
+struct hknpCompressedMeshShape
 {
     uint8_t unk00[0x12];
-    uint8_t bitCount;
+    uint8_t m_numShapeKeyBits;
     uint8_t unk13[0x4d];
-    Object* buffer;
+    hkcdStaticMeshTreeBase* m_data;
 };
 
-struct Context
+struct KeyMask
 {
     uint64_t unk00;
-    Inner* inner;
+    hknpCompressedMeshShape* m_shape;
 };
 
-void hkcdStaticMeshTreeBase_setKeyFilter(Object* buffer, Context* context, uint32_t field, bool flag);
+void hkcdStaticMeshTreeBase_setKeyFilter(hkcdStaticMeshTreeBase* buffer, KeyMask* context, uint32_t field, bool flag);
 
-void hknpCompressedMeshShapeInternals_KeyMask_setShapeKeyEnabled(Context* context, uint32_t value, bool flag)
+void hknpCompressedMeshShapeInternals_KeyMask_setShapeKeyEnabled(KeyMask* context, uint32_t value, bool flag)
 {
-    Inner* inner = context->inner;
-    uint8_t shift = 32 - inner->bitCount;
-    uint32_t field = (value >> shift) & ((1u << inner->bitCount) - 1);
-    hkcdStaticMeshTreeBase_setKeyFilter(inner->buffer + 1, context + 1, field, flag);
+    hknpCompressedMeshShape* inner = context->m_shape;
+    uint8_t shift = 32 - inner->m_numShapeKeyBits;
+    uint32_t field = (value >> shift) & ((1u << inner->m_numShapeKeyBits) - 1);
+    hkcdStaticMeshTreeBase_setKeyFilter(inner->m_data + 1, context + 1, field, flag);
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_KeyMask_setShapeKeyEnabled
 

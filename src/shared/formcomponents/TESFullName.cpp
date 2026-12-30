@@ -25,7 +25,7 @@ namespace ns_TESFullName_InitializeDataComponent {
 struct StringEntry;
 
 
-struct TaggedEntry {
+struct TESFullName {
     const void* dispatch;
     FixedString tag;
     void TESFullName_InitializeDataComponent();
@@ -51,7 +51,7 @@ struct AllocationContext {
     void Leave() { etMemContextS = previous; }
 };
 
-void TaggedEntry::TESFullName_InitializeDataComponent() {
+void TESFullName::TESFullName_InitializeDataComponent() {
     AllocationContext context;
     context.Enter(0x62);
     const uint32_t flags = BGSLocalizedString_QEmptyString_local_static_guard;
@@ -528,15 +528,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-struct HashMapValue {
-    uint64_t data;
+struct BGSLocalizedString {
+    uint64_t StringData;
 };
 
-void BSFixedStringCS_dtor(HashMapValue* value);
+void BSFixedStringCS_dtor(BGSLocalizedString* value);
 
 struct HashMapEntry {
     uint64_t key;
-    HashMapValue value;
+    BGSLocalizedString value;
     HashMapEntry* next;
 };
 
@@ -550,7 +550,7 @@ struct HashMap {
     HashMapEntry* entries;
 };
 
-typedef void (*HashMapEntryVisitor)(HashMapEntry* entry, HashMapValue* value);
+typedef void (*HashMapEntryVisitor)(HashMapEntry* entry, BGSLocalizedString* value);
 
 void BSTScatterTableBase_KillTable_TESForm_BGSLocalizedString(HashMap* map, HashMapEntryVisitor visitor, bool freeEntries)
 {
@@ -585,24 +585,24 @@ void BSTScatterTableBase_KillTable_TESForm_BGSLocalizedString(HashMap* map, Hash
 
 // @f4 0x140159f10
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_NoOpPreviousValueFunctor {
-struct ValObj {
-    uint64_t data;
+struct BGSLocalizedString {
+    uint64_t StringData;
 };
 
 extern "C" {
-void BSFixedStringCS_ctor_2(ValObj* dst, const ValObj* src);
-void BSFixedStringCS_operator_assign(ValObj* dst, const ValObj* src);
+void BSFixedStringCS_ctor_2(BGSLocalizedString* dst, const BGSLocalizedString* src);
+void BSFixedStringCS_operator_assign(BGSLocalizedString* dst, const BGSLocalizedString* src);
 }
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString(ScatterEntry* dst, ScatterEntry* next, const uint64_t* key, const ValObj* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString(ScatterEntry* dst, ScatterEntry* next, const uint64_t* key, const BGSLocalizedString* value);
 
 struct ScatterEntry {
     uint64_t key;
-    ValObj value;
+    BGSLocalizedString value;
     ScatterEntry* next;
 
-    ScatterEntry(ScatterEntry* nextEntry, const uint64_t& newKey, const ValObj& newValue) {
+    ScatterEntry(ScatterEntry* nextEntry, const uint64_t& newKey, const BGSLocalizedString& newValue) {
         key = newKey;
         BSFixedStringCS_ctor_2(&value, &newValue);
         next = nextEntry;
@@ -619,11 +619,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValObj* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const BGSLocalizedString* value);
 };
 
 // src: PC_PDB_2019 0x140159f10
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValObj* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const BGSLocalizedString* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
@@ -747,20 +747,20 @@ inline void ReleaseStorage(void* storage)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
 }
 
-struct WideFixedString
+struct BGSLocalizedString
 {
-    StringEntry* entry;
+    StringEntry* StringData;
 };
 
 struct Bucket
 {
     uint64_t key;
-    WideFixedString value;
+    BGSLocalizedString value;
     Bucket* next;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_TESForm_BGSLocalizedString(Bucket* bucket, WideFixedString* value);
-void BSFixedStringCS_dtor(WideFixedString* value);
+void BSTScatterTableKernel_NoOpFunctor_TESForm_BGSLocalizedString(Bucket* bucket, BGSLocalizedString* value);
+void BSFixedStringCS_dtor(BGSLocalizedString* value);
 
 struct WideStringTable
 {
@@ -964,12 +964,12 @@ inline uint32_t HashKey(const uint64_t& key)
 }
 
 // A value assigned through a call (a string-like handle); a private stand-in.
-class TableValue
+class BGSLocalizedString
 {
 public:
-    void BSFixedStringCS_operator_assign(const TableValue& other);  // assigns another value
+    void BSFixedStringCS_operator_assign(const BGSLocalizedString& other);  // assigns another value
 
-    void* handle;
+    void* StringData;
 };
 
 // A BSTScatterTable (field names after CommonLibF4); a private stand-in until include/ has the type.
@@ -979,11 +979,11 @@ public:
     struct Entry
     {
         uint64_t key;
-        TableValue value;
+        BGSLocalizedString value;
         Entry* next;
     };
 
-    bool BSTScatterTableBase_GetAtImpl_TESForm_BGSLocalizedString(const uint64_t& key, TableValue& value) const;
+    bool BSTScatterTableBase_GetAtImpl_TESForm_BGSLocalizedString(const uint64_t& key, BGSLocalizedString& value) const;
 
     unsigned char unknown000[4];
     uint32_t capacity;
@@ -994,7 +994,7 @@ public:
     Entry* entries;
 };
 
-bool ScatterTable::BSTScatterTableBase_GetAtImpl_TESForm_BGSLocalizedString(const uint64_t& key, TableValue& value) const
+bool ScatterTable::BSTScatterTableBase_GetAtImpl_TESForm_BGSLocalizedString(const uint64_t& key, BGSLocalizedString& value) const
 {
     uint32_t hash = HashKey(key);
     Entry* result = 0;

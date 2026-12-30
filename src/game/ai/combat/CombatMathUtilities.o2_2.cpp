@@ -2619,26 +2619,26 @@ public:
     };
 };
 
-struct PackedTriple {
-    uint32_t first;
-    uint32_t second;
-    uint32_t third;
+struct NiPoint3 {
+    uint32_t x;
+    uint32_t y;
+    uint32_t z;
 };
 
 // A BSTSmallArray of 12-byte items with 48 bytes inline.
 struct SmallTripleArray {
-    uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Add(const PackedTriple& item);
+    uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Add(const NiPoint3& item);
 
     BSTSmallArrayHeapAllocator<48> allocator;
     BSTArrayBase base;
 };
 
 // Appends item and returns its index.
-uint32_t SmallTripleArray::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Add(const PackedTriple& item) {
+uint32_t SmallTripleArray::BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Add(const NiPoint3& item) {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<48> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(PackedTriple));
-    PackedTriple* slot = static_cast<PackedTriple*>(allocator.GetData()) + index;
-    new (slot) PackedTriple(item);
+    uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(NiPoint3));
+    NiPoint3* slot = static_cast<NiPoint3*>(allocator.GetData()) + index;
+    new (slot) NiPoint3(item);
     return index;
 }
 }   // namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Add

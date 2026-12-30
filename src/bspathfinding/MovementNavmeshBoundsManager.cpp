@@ -255,28 +255,28 @@ struct First {
     char unknown000[1];
 };
 
-struct Second {
+struct BSPathingLocation {
     char unknown000[1];
 };
 
 // An object with members at +0x8 and +0x2c0.  src: reasoned name
-struct Owner {
+struct NavmeshBoundsBuildObstacleOperation {
     char unknown000[0x8];
-    First first;
+    First Polygons;
     char unknown009[0x2b7];
-    Second second;
+    BSPathingLocation Location;
 
     void NavmeshBoundsBuildObstacleOperation_dtor();
 };
 
-void BSPathingLocation_dtor(Second* second);
+void BSPathingLocation_dtor(BSPathingLocation* second);
 void BSTArray_dtor_VelocityObstacle(First* first);
 
 // Tears the members down, last first.
-void Owner::NavmeshBoundsBuildObstacleOperation_dtor()
+void NavmeshBoundsBuildObstacleOperation::NavmeshBoundsBuildObstacleOperation_dtor()
 {
-    BSPathingLocation_dtor(&second);
-    BSTArray_dtor_VelocityObstacle(&first);
+    BSPathingLocation_dtor(&Location);
+    BSTArray_dtor_VelocityObstacle(&Polygons);
 }
 }   // namespace ns_NavmeshBoundsBuildObstacleOperation_dtor
 
@@ -284,8 +284,8 @@ void Owner::NavmeshBoundsBuildObstacleOperation_dtor()
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_NavmeshBoundsBuildObstacleOperation {
 // A reference-counted engine object.  The count lives at +0; two subobjects at +0x08 and +0x2c0 are
 // torn down when the count reaches zero.  src: reasoned name (layout from the call sites).
-struct RefObject {
-    long refCount;                 // +0x00
+struct NavmeshBoundsBuildObstacleOperation {
+    long uiRefCount;                 // +0x00
     char pad04[4];                 // +0x04
     char subObject08[0x2b8];       // +0x08 .. +0x2bf
     char subObject2c0[0x40];       // +0x2c0
@@ -293,7 +293,7 @@ struct RefObject {
 
 // An owner that holds a pointer to the reference-counted object.  src: reasoned name.
 struct Owner {
-    RefObject* object;             // +0x00
+    NavmeshBoundsBuildObstacleOperation* object;             // +0x00
 };
 
 extern "C" void BSPathingLocation_dtor(void* subObject);
@@ -314,10 +314,10 @@ static void ReleaseToPool(void* object)
 // Release the held reference; the flag requests that the owner be released as well.  src: reasoned name.
 Owner* BSTSmartPointer_scalar_deleting_dtor_NavmeshBoundsBuildObstacleOperation(Owner* self, int flags)
 {
-    RefObject* object = self->object;
+    NavmeshBoundsBuildObstacleOperation* object = self->object;
     if (object)
     {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
         {
             BSPathingLocation_dtor(&object->subObject2c0);
             BSTArray_dtor_VelocityObstacle(&object->subObject08);
@@ -341,24 +341,24 @@ struct Member8
 	char data[0x2b8];
 };
 
-struct Member2c0
+struct BSPathingLocation
 {
 	char data[0x8];
 };
 
-struct Object
+struct NavmeshBoundsBuildObstacleOperation
 {
 	char pad00[0x8];
-	Member8 k8;
-	Member2c0 k2c0;
+	Member8 Polygons;
+	BSPathingLocation Location;
 };
 void BSPathingLocation_dtor(void* apThis);
 void BSTArray_dtor_VelocityObstacle(void* apThis);
 
-Object* NavmeshBoundsBuildObstacleOperation_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+NavmeshBoundsBuildObstacleOperation* NavmeshBoundsBuildObstacleOperation_scalar_deleting_dtor(NavmeshBoundsBuildObstacleOperation* apThis, unsigned int auiFlags)
 {
-	BSPathingLocation_dtor(&apThis->k2c0);
-	BSTArray_dtor_VelocityObstacle(&apThis->k8);
+	BSPathingLocation_dtor(&apThis->Location);
+	BSTArray_dtor_VelocityObstacle(&apThis->Polygons);
 	if (auiFlags & 1)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
@@ -629,7 +629,7 @@ struct ShapeList;
 void BSPathingLocation_dtor(ShapeCache* cache);
 void BSTArray_dtor_VelocityObstacle(ShapeList* list);
 
-struct SharedShape {
+struct NavmeshBoundsBuildObstacleOperation {
     volatile long refCount;
     uint32_t unk04;
     uint8_t list[0x2b8];
@@ -637,7 +637,7 @@ struct SharedShape {
 };
 
 // Drops a reference, destroying and freeing the shape on the last one.
-void BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(SharedShape* shape) {
+void BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(NavmeshBoundsBuildObstacleOperation* shape) {
     if (shape && _InterlockedDecrement(&shape->refCount) == 0) {
         BSPathingLocation_dtor(reinterpret_cast<ShapeCache*>(shape->cache));
         BSTArray_dtor_VelocityObstacle(reinterpret_cast<ShapeList*>(shape->list));

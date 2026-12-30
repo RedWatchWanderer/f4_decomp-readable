@@ -13,13 +13,13 @@
 
 // @f4 0x141ce51e0
 namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers {
-struct Object;
+struct BSPSysMultiTargetEmitterCtlr;
 struct Arg1;
 
-struct Object
+struct BSPSysMultiTargetEmitterCtlr
 {
 	char pad00[0x88];
-	unsigned short u88;
+	unsigned short usMaxFullEmitters;
 };
 
 struct Arg1
@@ -30,10 +30,10 @@ struct Arg1
 
 void NiPSysEmitterCtlr_CopyMembers();
 
-void BSPSysMultiTargetEmitterCtlr_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSPSysMultiTargetEmitterCtlr_CopyMembers(BSPSysMultiTargetEmitterCtlr* apThis, Arg1* apArg1)
 {
 	NiPSysEmitterCtlr_CopyMembers();
-	unsigned short u882 = apThis->u88;
+	unsigned short u882 = apThis->usMaxFullEmitters;
 	apArg1->u88 = (unsigned short)u882;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers
@@ -242,44 +242,44 @@ Object* BSPSysMultiTargetEmitterCtlr_ctor_char(Object* apThis, void*, unsigned _
 // @f4 0x141ce54b0
 namespace ns_BSPSysMultiTargetEmitterCtlr_dtor {
 struct ControllerDispatch;
-struct ParticleTarget
+struct NiInterpolator
 {
     virtual void Destroy();
     virtual void DeleteThis();
     volatile long references;
 };
 
-struct EmitterTargetController
+struct BSPSysMultiTargetEmitterCtlr
 {
     const ControllerDispatch* dispatch;
-    uint32_t referenceCount;
+    uint32_t m_uiRefCount;
     uint32_t flags;
     float frequency;
-    float phase;
-    float startTime;
-    float stopTime;
+    float m_fFrequency;
+    float m_fPhase;
+    float m_fLoKeyTime;
     uint64_t timing[3];
-    void* controllerTarget;
-    void* nextController;
-    void* interpolator;
-    const char* modifierName;
-    void* parentSystem;
-    ParticleTarget* emitterTarget;
+    void* m_pkTarget;
+    void* m_spNext;
+    void* m_spInterpolator;
+    const char* m_kModifierName;
+    void* m_pkModifier;
+    NiInterpolator* m_spEmitterActiveInterpolator;
     float emissionRate;
     float lastUpdate;
     void* targetList;
     void* activeTarget;
-    void* currentEmitter;
+    void* pMasterParticleSystem;
 };
 
 extern const ControllerDispatch BSPSysMultiTargetEmitterCtlr_vftable;
-void NiPSysModifierCtlr_dtor(EmitterTargetController* controller);
+void NiPSysModifierCtlr_dtor(BSPSysMultiTargetEmitterCtlr* controller);
 
-void BSPSysMultiTargetEmitterCtlr_dtor(EmitterTargetController* controller)
+void BSPSysMultiTargetEmitterCtlr_dtor(BSPSysMultiTargetEmitterCtlr* controller)
 {
     controller->dispatch = &BSPSysMultiTargetEmitterCtlr_vftable;
-    controller->currentEmitter = 0;
-    ParticleTarget* target = controller->emitterTarget;
+    controller->pMasterParticleSystem = 0;
+    NiInterpolator* target = controller->m_spEmitterActiveInterpolator;
     if (target && !_InterlockedDecrement(&target->references))
     {
         target->DeleteThis();
@@ -387,22 +387,22 @@ void BSPSysMultiTargetEmitterCtlr::ProcessClone(NiCloningProcess& kCloning)
 
 // @f4 0x141ce5800
 namespace ns_BSPSysMultiTargetEmitterCtlr_ctor {
-struct Object
+struct BSPSysMultiTargetEmitterCtlr
 {
 	void** pVtable;
 	char pad08[0x78];
-	unsigned __int64 u80;
-	unsigned short u88;
+	unsigned __int64 pMasterParticleSystem;
+	unsigned short usMaxFullEmitters;
 };
 extern void* BSPSysMultiTargetEmitterCtlr_vftable[];
-void NiPSysEmitterCtlr_ctor(Object* apThis);
+void NiPSysEmitterCtlr_ctor(BSPSysMultiTargetEmitterCtlr* apThis);
 
-Object* BSPSysMultiTargetEmitterCtlr_ctor(Object* apThis)
+BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_ctor(BSPSysMultiTargetEmitterCtlr* apThis)
 {
 	NiPSysEmitterCtlr_ctor(apThis);
 	apThis->pVtable = BSPSysMultiTargetEmitterCtlr_vftable;
-	apThis->u80 = 0;
-	apThis->u88 = 0;
+	apThis->pMasterParticleSystem = 0;
+	apThis->usMaxFullEmitters = 0;
 	return apThis;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor
@@ -430,22 +430,22 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct BSPSysMultiTargetEmitterCtlr
 {
 	void** pVtable;
 	char pad08[0x58];
-	NiRefObject* p60;
+	NiRefObject* m_spEmitterActiveInterpolator;
 	char pad68[0x18];
-	unsigned __int64 u80;
+	unsigned __int64 pMasterParticleSystem;
 };
 extern void* BSPSysMultiTargetEmitterCtlr_vftable[];
-void NiPSysModifierCtlr_dtor(Object* apThis);
+void NiPSysModifierCtlr_dtor(BSPSysMultiTargetEmitterCtlr* apThis);
 
-Object* BSPSysMultiTargetEmitterCtlr_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_scalar_deleting_dtor(BSPSysMultiTargetEmitterCtlr* apThis, unsigned int auiFlags)
 {
-	apThis->u80 = 0;
+	apThis->pMasterParticleSystem = 0;
 	apThis->pVtable = BSPSysMultiTargetEmitterCtlr_vftable;
-	if (NiRefObject* p60 = apThis->p60)
+	if (NiRefObject* p60 = apThis->m_spEmitterActiveInterpolator)
 	{
 		if (_InterlockedDecrement(&p60->m_uiRefCount) == 0)
 			p60->DeleteThis();

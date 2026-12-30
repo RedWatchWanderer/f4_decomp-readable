@@ -310,11 +310,11 @@ struct SkyTransform {
         return m;
     }
 };
-struct __declspec(align(16)) SceneTransform {
+struct __declspec(align(16)) NiTransform {
     __m128 rotation[3];
     float x, y, z, scale;
-    SceneTransform() : scale(1.0f) {}
-    SceneTransform &operator=(const SceneTransform &rhs) {
+    NiTransform() : scale(1.0f) {}
+    NiTransform &operator=(const NiTransform &rhs) {
         rotation[0] = rhs.rotation[0];
         rotation[1] = rhs.rotation[1];
         rotation[2] = rhs.rotation[2];
@@ -326,13 +326,13 @@ struct __declspec(align(16)) SceneTransform {
         return t;
     }
 };
-struct SkyGeometry {
+struct BSGeometry {
     char sceneAndLocal[0x70];
-    SceneTransform world;
+    NiTransform m_kWorld;
     float worldBound[4];
-    SceneTransform previousWorld;
-    SceneTransform getWorld() const { return world; }
-    SceneTransform getPrevious() const { return previousWorld; }
+    NiTransform m_kPreviousWorld;
+    NiTransform getWorld() const { return m_kWorld; }
+    NiTransform getPrevious() const { return m_kPreviousWorld; }
 };
 struct SkyTexture {
     char textureInfo[0x38];
@@ -351,7 +351,7 @@ struct SkyProperty {
 struct BSRenderPass {
     char linkAndShader[0x10];
     SkyProperty *property;
-    SkyGeometry *geometry;
+    BSGeometry *geometry;
 };
 struct BSSkyShader {
     char shaderData[0x118];
@@ -477,7 +477,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass *pass) {
     SkyGroup *pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, 2);
     mapGroup(pixel);
     unsigned mode = technique;
-    SceneTransform worldSource, previousSource;
+    NiTransform worldSource, previousSource;
     worldSource = pass->geometry->getWorld();
     previousSource = pass->geometry->getPrevious();
     SkyTransform world = worldSource.packed();

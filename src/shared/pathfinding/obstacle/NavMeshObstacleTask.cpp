@@ -168,10 +168,10 @@ void ObstacleTaskNavMeshOperation::PrintDebugText(DEBUGTEXT_LOCATION location, I
 
 // @f4 0x1407666b0
 namespace ns_ObstacleTaskData_dtor {
-struct RefCounted
+struct BSNavmesh
 {
     virtual void unk00(int flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct Child
@@ -180,42 +180,42 @@ struct Child
     uint64_t unk08;
 };
 
-struct Object2;
+struct ObstacleTaskData;
 
 extern uint8_t ObstacleTaskData_vftable[];
 
 void BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_dtor(Child* child);
-void BSTaskJobber_Task_dtor(Object2* obj);
+void BSTaskJobber_Task_dtor(ObstacleTaskData* obj);
 
-static inline void ReleaseRef(RefCounted* obj)
+static inline void ReleaseRef(BSNavmesh* obj)
 {
-    if (obj != 0 && _InterlockedDecrement(&obj->refCount) == 0)
+    if (obj != 0 && _InterlockedDecrement(&obj->uiRefCount) == 0)
         obj->unk00(1);
 }
 
-struct Object2
+struct ObstacleTaskData
 {
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    RefCounted* unk20;
-    RefCounted* unk28;
-    Child unk30;
+    uint64_t pNext;
+    uint64_t pOwner;
+    uint64_t pInfo;
+    BSNavmesh* spSrcMesh;
+    BSNavmesh* spNewNavMesh;
+    Child Operations;
 
-    __forceinline ~Object2()
+    __forceinline ~ObstacleTaskData()
     {
         vtable = ObstacleTaskData_vftable;
-        BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_dtor(&unk30);
-        ReleaseRef(unk28);
-        ReleaseRef(unk20);
+        BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_dtor(&Operations);
+        ReleaseRef(spNewNavMesh);
+        ReleaseRef(spSrcMesh);
         BSTaskJobber_Task_dtor(this);
     }
 };
 
-void ObstacleTaskData_dtor(Object2* obj)
+void ObstacleTaskData_dtor(ObstacleTaskData* obj)
 {
-    obj->~Object2();
+    obj->~ObstacleTaskData();
 }
 }   // namespace ns_ObstacleTaskData_dtor
 
@@ -334,21 +334,21 @@ bool ObstacleTaskData_GetNewNavMesh(Holder* object, Slot* slot)
 
 // @f4 0x140767250
 namespace ns_ObstacleTaskData_PrintDebugText {
-struct Object;
-struct Object2;
-struct Object3;
+struct ObstacleTaskData;
+struct IDebugText;
+struct BSNavmeshInfo;
 
-struct Object
+struct ObstacleTaskData
 {
     uint8_t pad0[0x18];
-    Object3* m18;
+    BSNavmeshInfo* pInfo;
     uint8_t pad20[0x10];
-    void* m30;
+    void* Operations_pBuffer;
     uint8_t pad38[0x8];
-    unsigned int m40;
+    unsigned int Operations_iSize;
 };
 
-struct Object2
+struct IDebugText
 {
     virtual void vf0();
     virtual void vf2();
@@ -359,26 +359,26 @@ struct Object2
     virtual void vf6(int, int, const char*, int);
 };
 
-struct Object3
+struct BSNavmeshInfo
 {
-    int m0;
+    int NavMeshID;
 };
 
 extern char str_Navmesh_08x[];
 
-void ObstacleTaskNavMeshOperation_PrintDebugText(void*, int, Object2*);
+void ObstacleTaskNavMeshOperation_PrintDebugText(void*, int, IDebugText*);
 
-void ObstacleTaskData_PrintDebugText(Object* apArg1, int apArg2, Object2* apText)
+void ObstacleTaskData_PrintDebugText(ObstacleTaskData* apArg1, int apArg2, IDebugText* apText)
 {
-    apText->vf6(apArg2, 1, str_Navmesh_08x, apArg1->m18->m0);
+    apText->vf6(apArg2, 1, str_Navmesh_08x, apArg1->pInfo->NavMeshID);
     unsigned int i = 0;
-    if (i < apArg1->m40)
+    if (i < apArg1->Operations_iSize)
     {
         do
         {
-            ObstacleTaskNavMeshOperation_PrintDebugText((uint8_t*)apArg1->m30 + (((unsigned __int64)i * 3) * 8), apArg2, apText);
+            ObstacleTaskNavMeshOperation_PrintDebugText((uint8_t*)apArg1->Operations_pBuffer + (((unsigned __int64)i * 3) * 8), apArg2, apText);
             i++;
-        } while (i < apArg1->m40);
+        } while (i < apArg1->Operations_iSize);
     }
 }
 }   // namespace ns_ObstacleTaskData_PrintDebugText
@@ -788,7 +788,7 @@ public:
 
 // The part of an object that this teardown touches: a reference-counted pointer at +0 (deleted through its
 // second virtual) and one at +0x10 (deleted through its first virtual, the deleting destructor).
-struct RefPointerPair
+struct ObstacleTaskNavMeshOperation
 {
 	NiPointer<NiRefObject>      m_first;   // 0
 	uint64_t unk8;  // 8
@@ -798,7 +798,7 @@ struct RefPointerPair
 };
 
 // The teardown written out: the pointers are released last to first (members in reverse order).
-void RefPointerPair::ObstacleTaskNavMeshOperation_dtor()
+void ObstacleTaskNavMeshOperation::ObstacleTaskNavMeshOperation_dtor()
 {
 	m_second.Release();
 	m_first.Release();
@@ -864,28 +864,28 @@ void* ObstacleTaskData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140767aa0
 namespace ns_ObstacleTaskNavMeshOperation_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct ObstacleTaskNavMeshOperation;
+struct BSNavmesh;
+struct BSNavmeshObstacleData;
 
-struct Object
+struct ObstacleTaskNavMeshOperation
 {
-    Object3* m0; // +0x0
+    BSNavmeshObstacleData* spObstacle; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    BSNavmesh* spNavMesh; // +0x10
 };
 
-struct Object2
+struct BSNavmesh
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
-struct Object3
+struct BSNavmeshObstacleData
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -894,21 +894,21 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* ObstacleTaskNavMeshOperation_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ObstacleTaskNavMeshOperation_scalar_deleting_dtor(ObstacleTaskNavMeshOperation* apArg1, int apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->spNavMesh != 0)
     {
-        Object2* value = apArg1->m10;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m10->m8);
+        BSNavmesh* value = apArg1->spNavMesh;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spNavMesh->uiRefCount);
         if (count0 == 0)
         {
             value->vf0(1);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spObstacle != 0)
     {
-        Object3* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        BSNavmeshObstacleData* value2 = apArg1->spObstacle;
+        if (_InterlockedDecrement((long*)&apArg1->spObstacle->m_uiRefCount) == 0)
         {
             value2->vf1();
         }
@@ -928,34 +928,34 @@ void* ObstacleTaskNavMeshOperation_scalar_deleting_dtor(Object* apArg1, int apAr
 // @f4 0x140767b30
 namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Add {
 
-struct Entry {
-    RefCounted* first;
-    uint32_t a;
-    uint32_t b;
-    RefCounted* second;
+struct ObstacleTaskNavMeshOperation {
+    RefCounted* spObstacle;
+    uint32_t eType;
+    uint32_t eResult;
+    RefCounted* spNavMesh;
 };
 
 class EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    uint32_t Add(const Entry* src);
+    uint32_t Add(const ObstacleTaskNavMeshOperation* src);
 };
 
-uint32_t EntryArray::Add(const Entry* src)
+uint32_t EntryArray::Add(const ObstacleTaskNavMeshOperation* src)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t index = AddUninitialized(functor, capacity, 0x18);
-    Entry* dest = (Entry*)((uint8_t*)data + (uint64_t)index * 0x18);
+    ObstacleTaskNavMeshOperation* dest = (ObstacleTaskNavMeshOperation*)((uint8_t*)data + (uint64_t)index * 0x18);
     if (dest) {
-        dest->first = src->first;
-        RefCounted* p = src->first;
+        dest->spObstacle = src->spObstacle;
+        RefCounted* p = src->spObstacle;
         if (p) {
             _InterlockedIncrement((long*)&p->refCount);
         }
-        dest->first = p;
-        dest->a = src->a;
-        dest->b = src->b;
-        dest->second = src->second;
-        RefCounted* q = src->second;
+        dest->spObstacle = p;
+        dest->eType = src->eType;
+        dest->eResult = src->eResult;
+        dest->spNavMesh = src->spNavMesh;
+        RefCounted* q = src->spNavMesh;
         if (q) {
             _InterlockedIncrement((long*)&q->refCount);
         }

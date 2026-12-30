@@ -618,7 +618,7 @@ public:
 class CombatState;
 
 // src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
-class CombatActorContext
+class CombatController
 {
 public:
     std::aligned_storage<0x48, 8>::type ContextData;         // +0x000
@@ -628,15 +628,15 @@ public:
     ActorHandle hAttacker;                                   // +0x068
     ActorHandle hTarget;                                     // +0x06c
     std::aligned_storage<0x108, 8>::type ContextData070;     // +0x070
-    Actor* pCachedAttacker;                                  // +0x178
-    Actor* pCachedTarget;                                    // +0x180
+    Actor* spCachedAttacker;                                  // +0x178
+    Actor* spCachedTarget;                                    // +0x180
 };
 
-class CombatBehaviorContextData
+class CombatBehaviorController
 {
 public:
     std::aligned_storage<0x68, 8>::type BehaviorData;        // +0x000
-    CombatActorContext* pActorContext;                       // +0x068
+    CombatController* pCombatController;                       // +0x068
 };
 
 // One context on the behaviour thread's context stack: where the context's data sits in the
@@ -668,7 +668,7 @@ public:
     CombatBehaviorContextStack* pContextStack;               // +0x128
     unsigned long long uiContextIndex;                       // +0x130
     std::aligned_storage<0x20, 8>::type ThreadData138;       // +0x138
-    CombatBehaviorContextData* pContextData;                 // +0x158
+    CombatBehaviorController* pContextData;                 // +0x158
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -771,15 +771,15 @@ struct CombatActorPtr
 class CombatBehaviorAccessors
 {
 public:
-    static CombatActorContext* GetActorContext()
+    static CombatController* GetActorContext()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pActorContext;
+        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController;
     }
 
     __forceinline static void GetAttacker(CombatActorPtr& arAttacker)
     {
         const ActorHandle hContext = GetActorContext()->hAttacker;
-        const CombatActorRef kRef(GetActorContext()->pCachedAttacker, hContext);
+        const CombatActorRef kRef(GetActorContext()->spCachedAttacker, hContext);
         arAttacker.spActor.m_pObject = 0;
         if (kRef.hActor.iBits)
         {
@@ -796,7 +796,7 @@ public:
     __forceinline static void GetTarget(CombatActorPtr& arTarget)
     {
         const ActorHandle hContext = GetActorContext()->hTarget;
-        const CombatActorRef kRef(GetActorContext()->pCachedTarget, hContext);
+        const CombatActorRef kRef(GetActorContext()->spCachedTarget, hContext);
         arTarget.spActor.m_pObject = 0;
         if (kRef.hActor.iBits)
         {

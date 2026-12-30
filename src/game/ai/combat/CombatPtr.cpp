@@ -60,16 +60,16 @@ bool CombatPtr_lambda_4b841932_operator_call(void* self, FlagsObject** objectHan
 // @f4 0x1409b3be0
 namespace ns_CombatPtr_ctor {
 // src: reasoned name. The fields this function touches.
-struct Record {
-    void* pointer;  // 0
-    uint32_t index;  // 8
+struct CombatPtr {
+    void* pPointer;  // 0
+    uint32_t uiOffset;  // 8
 };
 
 // src: reasoned name. Takes the pointer with no index (-1) and returns the record (a constructor, written out).
-Record* CombatPtr_ctor(Record* record, void* pointer)
+CombatPtr* CombatPtr_ctor(CombatPtr* record, void* pointer)
 {
-    record->pointer = pointer;
-    record->index = 0xFFFFFFFF;
+    record->pPointer = pointer;
+    record->uiOffset = 0xFFFFFFFF;
     return record;
 }
 }   // namespace ns_CombatPtr_ctor
@@ -77,16 +77,16 @@ Record* CombatPtr_ctor(Record* record, void* pointer)
 // @f4 0x1409b3c00
 namespace ns_CombatPtr_ctor_CombatBehaviorThread {
 // src: reasoned name. The fields this function touches.
-struct Record {
-    const uint32_t* base;  // 0
-    uint32_t offset;  // 8
+struct CombatPtr {
+    const uint32_t* pPointer;  // 0
+    uint32_t uiOffset;  // 8
 };
 
 // src: reasoned name. Keeps the base and the value relative to it; returns the record (a constructor, written out).
-Record* CombatPtr_ctor_CombatBehaviorThread(Record* record, const uint32_t* base, uint32_t value)
+CombatPtr* CombatPtr_ctor_CombatBehaviorThread(CombatPtr* record, const uint32_t* base, uint32_t value)
 {
-    record->base = base;
-    record->offset = value - *base;
+    record->pPointer = base;
+    record->uiOffset = value - *base;
     return record;
 }
 }   // namespace ns_CombatPtr_ctor_CombatBehaviorThread
@@ -116,17 +116,17 @@ struct ThreadState;
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
 // src: reasoned name. A guard that swaps the thread's state object for its lifetime.
-struct ThreadStateGuard {
-    ThreadState* saved;  // 00
+struct AutoSetCurrentCombatBehaviorThread {
+    ThreadState* pPreviousThread;  // 00
 };
 
 // src: reasoned name (the guard's constructor, written out as a free function). Saves the current state object,
 // installs the given one and returns the guard.
-ThreadStateGuard* AutoSetCurrentCombatBehaviorThread_ctor(ThreadStateGuard* guard, ThreadState* state)
+AutoSetCurrentCombatBehaviorThread* AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* guard, ThreadState* state)
 {
     ThreadState* saved = CombatBehaviorController_pCurrentThread;
     CombatBehaviorController_pCurrentThread = state;
-    guard->saved = saved;
+    guard->pPreviousThread = saved;
     return guard;
 }
 }   // namespace ns_AutoSetCurrentCombatBehaviorThread_ctor
@@ -139,14 +139,14 @@ struct ThreadState;
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
 // src: reasoned name. A guard that swaps the thread's state object for its lifetime.
-struct ThreadStateGuard {
-    ThreadState* saved;  // 00
+struct AutoSetCurrentCombatBehaviorThread {
+    ThreadState* pPreviousThread;  // 00
 };
 
 // src: reasoned name (the guard's destructor, written out as a free function). Puts the saved state object back.
-void AutoSetCurrentCombatBehaviorThread_dtor(ThreadStateGuard* guard)
+void AutoSetCurrentCombatBehaviorThread_dtor(AutoSetCurrentCombatBehaviorThread* guard)
 {
-    CombatBehaviorController_pCurrentThread = guard->saved;
+    CombatBehaviorController_pCurrentThread = guard->pPreviousThread;
 }
 }   // namespace ns_AutoSetCurrentCombatBehaviorThread_dtor
 

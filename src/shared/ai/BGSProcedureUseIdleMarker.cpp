@@ -306,24 +306,24 @@ inline bool IsHandleValid(const uint32_t& handle)
     return false;
 }
 
-struct UseIdleMarkerExecState
+struct BGSProcedureUseIdleMarkerExecState
 {
     const void* const* vtable;  // 00
     void* unk08;  // 08
     uint32_t unk10;  // 10
-    uint32_t unk14;  // 14
+    uint32_t hActorRef;  // 14
     uint32_t markerHandle;  // 18
 };
 
-struct ProcedureContext
+struct BGSProcessContext
 {
-    void* actor;  // 00
-    UseIdleMarkerExecState* state;  // 08
-    bool failed;  // 10
+    void* rParams;  // 00
+    BGSProcedureUseIdleMarkerExecState* rExecState;  // 08
+    bool bNodeDone;  // 10
 };
 
-void BGSProcedureUseIdleMarkerExecState_Process(UseIdleMarkerExecState* state, ProcedureContext* context);
-void BGSProcessContext_SetNodeFailed(ProcedureContext* context);
+void BGSProcedureUseIdleMarkerExecState_Process(BGSProcedureUseIdleMarkerExecState* state, BGSProcessContext* context);
+void BGSProcessContext_SetNodeFailed(BGSProcessContext* context);
 
 class BGSProcedureUseIdleMarker  // src: RTTI
 {
@@ -337,24 +337,24 @@ public:
     virtual void Validate();
     virtual void ValidateExecState();
     virtual void CreateExecState();
-    virtual void BGSProcedureUseIdleMarker_InitExecState(ProcedureContext* context);
+    virtual void BGSProcedureUseIdleMarker_InitExecState(BGSProcessContext* context);
     virtual void InitActorLocation();
     virtual void InitActorAnimPose();
-    virtual void Process(ProcedureContext* context);
+    virtual void Process(BGSProcessContext* context);
 };
 
 // Uses the idle marker once its handle is valid (refreshing it once if needed), otherwise marks the procedure failed.
-void BGSProcedureUseIdleMarker::Process(ProcedureContext* context)
+void BGSProcedureUseIdleMarker::Process(BGSProcessContext* context)
 {
-    UseIdleMarkerExecState* state = context->state;
-    if (IsHandleValid(state->markerHandle))
+    BGSProcedureUseIdleMarkerExecState* rExecState = context->rExecState;
+    if (IsHandleValid(rExecState->markerHandle))
     {
-        BGSProcedureUseIdleMarkerExecState_Process(state, context);
+        BGSProcedureUseIdleMarkerExecState_Process(rExecState, context);
         return;
     }
     BGSProcedureUseIdleMarker_InitExecState(context);
-    if (IsHandleValid(state->markerHandle))
-        BGSProcedureUseIdleMarkerExecState_Process(state, context);
+    if (IsHandleValid(rExecState->markerHandle))
+        BGSProcedureUseIdleMarkerExecState_Process(rExecState, context);
     else
         BGSProcessContext_SetNodeFailed(context);
 }
@@ -685,14 +685,14 @@ struct Process
     float delay;            // 0xd0
 };
 
-struct Reference
+struct TESObjectREFR
 {
     char pad00[0x1a];
-    uint8_t formType;       // 0x1a
+    uint8_t cFormType;       // 0x1a
     char pad1b[0x20 - 0x1b];
     HandleRef handle;     // 0x20
     char pad30[0xe0 - 0x30];
-    Process* process;     // 0xe0
+    Process* data_pObjectReference;     // 0xe0
 };
 
 struct RefPtr
@@ -703,7 +703,7 @@ struct RefPtr
         if (ptr)
             ptr->handle.Release();
     }
-    Reference* ptr;
+    TESObjectREFR* ptr;
 };
 
 bool __declspec(noalias) BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, RefPtr* out) throw();
@@ -712,23 +712,23 @@ extern "C" float real_ff7fffff;
 extern "C" float AITimer_fTimer;     // current game time
 extern "C" float real_bf800000;
 
-struct Event
+struct TESPickNewIdleEvent
 {
-    Reference* ref;
+    TESObjectREFR* spSubject;
 };
 
 class IExecState
 {
 public:
     virtual void V0();
-    virtual int ProcessEvent(Event* ev, void* __formal);
+    virtual int ProcessEvent(TESPickNewIdleEvent* ev, void* __formal);
 };
 
 // src: PC_PDB_2019 0x140709a70
 class BGSProcedureUseIdleMarkerExecState : public IExecState
 {
 public:
-    virtual int ProcessEvent(Event* ev, void* __formal);
+    virtual int ProcessEvent(TESPickNewIdleEvent* ev, void* __formal);
 
     uint32_t pad08;
     uint32_t markerHandle;      // 0x0c
@@ -739,24 +739,24 @@ public:
     float nextTime;             // 0x30
 };
 
-int BGSProcedureUseIdleMarkerExecState::ProcessEvent(Event* ev, void* __formal)
+int BGSProcedureUseIdleMarkerExecState::ProcessEvent(TESPickNewIdleEvent* ev, void* __formal)
 {
     RefPtr marker;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&markerHandle, &marker);
-    Reference* markerRef = marker.ptr;
+    TESObjectREFR* markerRef = marker.ptr;
     if (markerRef)
     {
-        if (markerRef == ev->ref)
+        if (markerRef == ev->spSubject)
         {
             RefPtr actor;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&actorHandle, &actor);
             float gameTime;
                     if (actor.ptr && nextTime > real_ff7fffff && !(nextTime - (gameTime = _mm_cvtss_f32(_mm_load_ss(&AITimer_fTimer))) > 0.0f))
             {
-                Reference* furniture = markerRef->formType == 0x41 ? markerRef : 0;
+                TESObjectREFR* furniture = markerRef->cFormType == 0x41 ? markerRef : 0;
                 if (furniture)
                 {
-                    float delay = actor.ptr->process ? actor.ptr->process->delay : 0.0f;
+                    float delay = actor.ptr->data_pObjectReference ? actor.ptr->data_pObjectReference->delay : 0.0f;
                     std::atomic_signal_fence(std::memory_order_seq_cst);
                     nextTime = (delay > 0.0f ? delay : real_bf800000) + gameTime;
                 }
@@ -1783,11 +1783,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1796,7 +1796,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1876,9 +1876,9 @@ namespace ns_BGSProcedureUseIdleMarker_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1904,7 +1904,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -2157,16 +2157,16 @@ void* BGSProcedureUseIdleMarker::BGSProcedureUseIdleMarker_scalar_deleting_dtor(
 
 // @f4 0x14070b420
 namespace ns_BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor {
-struct Object;
+struct BGSProcedureUseIdleMarkerExecState;
 struct Object2;
-struct Object3;
+struct PathingRequest;
 
-struct Object
+struct BGSProcedureUseIdleMarkerExecState
 {
     void* m0; // +0x0
     void* m8; // +0x8
     uint8_t pad10[0x20];
-    Object3* m30; // +0x30
+    PathingRequest* spPathRequest; // +0x30
 };
 
 struct Object2
@@ -2174,10 +2174,10 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct Object3
+struct PathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -2191,16 +2191,16 @@ void* TESObjectREFR_Events_UnregisterForPickNewIdleEvent(Object2*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor(BGSProcedureUseIdleMarkerExecState* apArg1, int apArg2)
 {
     apArg1->m0 = BGSProcedureUseIdleMarkerExecState_vftable_BGSTypedItem;
     Object2* sub = (Object2*)&apArg1->m8;
     sub->m0 = BGSProcedureUseIdleMarkerExecState_vftable_BSTEventSink;
     TESObjectREFR_Events_UnregisterForPickNewIdleEvent(sub, apArg2);
-    if (apArg1->m30 != 0)
+    if (apArg1->spPathRequest != 0)
     {
-        Object3* value3 = apArg1->m30;
-        if (_InterlockedDecrement((long*)&apArg1->m30->m8) == 0)
+        PathingRequest* value3 = apArg1->spPathRequest;
+        if (_InterlockedDecrement((long*)&apArg1->spPathRequest->uiRefCount) == 0)
         {
             value3->vf0(1);
         }
@@ -2279,7 +2279,7 @@ void BSTArray_TESIdleForm_BSScrapArrayAllocator_DestructItems()
 
 // @f4 0x14070b6b0
 namespace ns_BGSIdleCollection_GetDoOnce {
-struct Object
+struct BGSIdleCollection
 {
     uint32_t BGSIdleCollection_GetDoOnce() const;
 
@@ -2289,7 +2289,7 @@ struct Object
 };
 
 // Returns flag bit 2.
-uint32_t Object::BGSIdleCollection_GetDoOnce() const
+uint32_t BGSIdleCollection::BGSIdleCollection_GetDoOnce() const
 {
     return flag;
 }

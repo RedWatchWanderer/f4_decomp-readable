@@ -1927,7 +1927,7 @@ struct PendingQueue {
     void BSTArray_ConditionalRemove_lambda_2cd66446(void** item, bool clear);
 };
 
-struct QueueOwner {
+struct ProcessLists {
     void ProcessLists_ProcessInitAnimPositionQueue();
 
     uint8_t unk00[0x1c8];
@@ -1936,7 +1936,7 @@ struct QueueOwner {
 };
 
 // Clears the pending queue under the lock.
-void QueueOwner::ProcessLists_ProcessInitAnimPositionQueue() {
+void ProcessLists::ProcessLists_ProcessInitAnimPositionQueue() {
     LockGuard guard(&lock);
     void* item;
     queue.BSTArray_ConditionalRemove_lambda_2cd66446(&item, true);
@@ -12440,12 +12440,12 @@ struct ReferenceArray
     }
 };
 
-struct TrackedObject
+struct ProcessLists
 {
     uint8_t unk00[0x1c8];
     BSSpinLock lock;
     uint8_t unk1d0[0x18];
-    ReferenceArray array;
+    ReferenceArray SyncPositionQueue;
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -12465,16 +12465,16 @@ struct AllocationContext
 
 void BSTArray_Add_SyncQueueObj(ReferenceArray* array, const ReferenceHandle& handle);
 
-void ProcessLists_AddToSyncQueue(TrackedObject* object, const ReferenceHandle& handle)
+void ProcessLists_AddToSyncQueue(ProcessLists* object, const ReferenceHandle& handle)
 {
     BSAutoLock<BSSpinLock> guard(object->lock);
 
     AllocationContext scope;
     scope.Enter(0x70);
 
-    uint32_t index = object->array.Find(handle);
+    uint32_t index = object->SyncPositionQueue.Find(handle);
     if (index == UINT32_MAX)
-        BSTArray_Add_SyncQueueObj(&object->array, handle);
+        BSTArray_Add_SyncQueueObj(&object->SyncPositionQueue, handle);
 
     scope.Leave();
 }
@@ -12941,14 +12941,14 @@ struct Unknown_SmallArray {
 };
 
 // The actor value storage of an actor.  src: PC_PDB_2019 ActorValueStorage (0x38 bytes)
-struct Unknown_ActorValueStorage {
-    Unknown_SmallArray BaseValues;
-    Unknown_SmallArray ModifiedValues;
-    uint64_t uiLock;
+struct ActorValueStorage {
+    Unknown_SmallArray BaseValuesA;
+    Unknown_SmallArray ModifiersA;
+    uint64_t AVLock;
 };
 
 // Damage, permanent and temporary modifiers of an actor value.  src: PC_PDB_2019 Modifiers
-struct Unknown_Modifiers {
+struct Modifiers {
     float fDamage;
     float fPermanent;
     float fTemporary;
@@ -12990,7 +12990,7 @@ public:
     TESPackage* pInitialPackage;
     CombatController* pCombatController;
     TESFaction* pVendorFaction;
-    Unknown_ActorValueStorage AVStorage;
+    ActorValueStorage AVStorage;
     BGSDialogueBranch* pExclusiveBranch;
     int eCriticalStage;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hDialogueItemTarget;
@@ -13019,10 +13019,10 @@ public:
     unsigned int uiPerkArrayLockCount;
     unsigned int uiFlags;
     unsigned int uiMoreFlags;
-    Unknown_Modifiers HealthModifiers;
-    Unknown_Modifiers ActionPointsModifiers;
-    Unknown_Modifiers StaminaModifiers;
-    Unknown_Modifiers RadsModifiers;
+    Modifiers HealthModifiers;
+    Modifiers ActionPointsModifiers;
+    Modifiers StaminaModifiers;
+    Modifiers RadsModifiers;
     float fLastUpdate;
     unsigned int iLastSeenTime;
     float fArmorRating;

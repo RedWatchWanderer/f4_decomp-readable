@@ -247,19 +247,19 @@ void ActorValueStorage_dtor(int64_t *self)
 
 // @f4 0x140e25af0
 namespace ns_ActorValueStorage_IsEmpty {
-struct TargetStruct
+struct ActorValueStorage
 {
     uint8_t unk00[0x10];
-    uint32_t unk10;
+    uint32_t BaseValuesA_iSize;
     uint8_t unk14[0x14];
-    uint32_t unk28;
+    uint32_t ModifiersA_iSize;
 };
 
-extern "C" bool ActorValueStorage_IsEmpty(TargetStruct* self)
+extern "C" bool ActorValueStorage_IsEmpty(ActorValueStorage* self)
 {
-    if (self->unk10 == 0)
+    if (self->BaseValuesA_iSize == 0)
     {
-        if (self->unk28 == 0)
+        if (self->ModifiersA_iSize == 0)
         {
             return true;
         }
@@ -314,13 +314,13 @@ namespace ns_ActorValueStorage_GetBaseValueAt {
 // src: public symbol PC_PDB_2019 0x140e25ba0
 // ActorValueStorage::GetBaseValueAt(arInfo, arResult)
 
-class LocalBSReadWriteLock;
+class BSReadWriteLock;
 
 // BSReadWriteLock::LockForRead, UnlockRead
-extern void BSReadWriteLock_LockForRead(LocalBSReadWriteLock* self);
-extern void BSReadWriteLock_UnlockRead(LocalBSReadWriteLock* self);
+extern void BSReadWriteLock_LockForRead(BSReadWriteLock* self);
+extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* self);
 
-class LocalBSReadWriteLock
+class BSReadWriteLock
 {
 public:
     void LockForRead() { BSReadWriteLock_LockForRead(this); }
@@ -329,8 +329,8 @@ public:
 
 struct BSAutoReadLock
 {
-    LocalBSReadWriteLock* pLock;
-    BSAutoReadLock(LocalBSReadWriteLock& l) : pLock(&l) { pLock->LockForRead(); }
+    BSReadWriteLock* pLock;
+    BSAutoReadLock(BSReadWriteLock& l) : pLock(&l) { pLock->LockForRead(); }
     ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
 };
 
@@ -377,16 +377,16 @@ struct BaseValueArray
     }
 };
 
-struct LocalActorValueStorage
+struct ActorValueStorage
 {
     BaseValueArray baseValues;
     char pad[0x30 - 0x18];
-    LocalBSReadWriteLock AVLock;
+    BSReadWriteLock AVLock;
 
     bool ActorValueStorage_GetBaseValueAt(const ActorValueInfo& arInfo, float& arResult);
 };
 
-bool LocalActorValueStorage::ActorValueStorage_GetBaseValueAt(const ActorValueInfo& arInfo, float& arResult)
+bool ActorValueStorage::ActorValueStorage_GetBaseValueAt(const ActorValueInfo& arInfo, float& arResult)
 {
     BSAutoReadLock guard(AVLock);
     bool found = false;
@@ -591,18 +591,18 @@ public:
 };
 
 // src: reasoned name (the write lock protects the record arrays)
-class FormEntryCollection {
+class ActorValueStorage {
 public:
     void ActorValueStorage_DeleteModifiers(const TESForm* form);
 
 private:
-    FormEntryArray otherEntries;
+    FormEntryArray BaseValuesA;
     FormEntryArray entries;
     BSReadWriteLock lock;
 };
 
 // src: reasoned behavior (erase every entry with the form's ID)
-void FormEntryCollection::ActorValueStorage_DeleteModifiers(const TESForm* form)
+void ActorValueStorage::ActorValueStorage_DeleteModifiers(const TESForm* form)
 {
     WriteLockGuard guard(&lock);
     ScopedMemoryContext memoryGuard(101);
@@ -628,10 +628,10 @@ extern "C" void LoadActorValueData_Modifiers(void* context, void* array);
 
 
 // The object the write session touches.  src: reasoned name
-struct CacheObject
+struct ActorValueStorage
 {
     uint8_t m_auGap00[0x18];
-    uint64_t m_uField18;       // 0x18
+    uint64_t ModifiersA_pBuffer;       // 0x18
     uint8_t m_auGap20[0x10];
     BSReadWriteLock m_kLock;   // 0x30
 };
@@ -665,13 +665,13 @@ struct WriteLockGuard
 };
 
 // src: reasoned name — rebuilds a cache under the write lock.
-void ActorValueStorage_LoadGame(CacheObject* self, void* context)
+void ActorValueStorage_LoadGame(ActorValueStorage* self, void* context)
 {
     ThreadFlagGuard flag(0x65);
     WriteLockGuard lock(&self->m_kLock);
 
     LoadActorValueData_float(context, self);
-    LoadActorValueData_Modifiers(context, &self->m_uField18);
+    LoadActorValueData_Modifiers(context, &self->ModifiersA_pBuffer);
 }
 }   // namespace ns_ActorValueStorage_LoadGame
 

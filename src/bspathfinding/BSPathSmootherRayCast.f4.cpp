@@ -76,13 +76,13 @@ struct Sphere {
     Sphere(const NiPoint3& arCenter, float afRadius) : Center(arCenter.x, arCenter.y, arCenter.z), fRadius(afRadius) {}
 };
 
-struct BSPathingFilter {
-    virtual ~BSPathingFilter();
+struct BSPathingLockData {
+    virtual ~BSPathingLockData();
     volatile long uiRefCount;
 };
 
 struct BSTSmartPointerFilter {
-    BSPathingFilter* pObject;
+    BSPathingLockData* pObject;
 
     BSTSmartPointerFilter(const BSTSmartPointerFilter& arOther) : pObject(arOther.pObject) {
         if (pObject) {
@@ -91,7 +91,7 @@ struct BSTSmartPointerFilter {
     }
 
     ~BSTSmartPointerFilter() {
-        BSPathingFilter* p = pObject;
+        BSPathingLockData* p = pObject;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }

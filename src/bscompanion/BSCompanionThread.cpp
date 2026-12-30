@@ -81,17 +81,17 @@ void* ScalarDeletingDestructor(BSCompanionThread* object, unsigned int flags)
 }
 
 // @f4 0x141b09d30
-struct Object
+struct BSCompanionThread
 {
     void BSCompanionThread_ThreadProc();
 
     uint8_t unk00[0x50];
     void (*callback)(void* context); // 0x50
-    void* context; // 0x58
+    void* pThreadFuncArg; // 0x58
 };
 
 // Calls the callback with the context.
-void Object::BSCompanionThread_ThreadProc()
+void BSCompanionThread::BSCompanionThread_ThreadProc()
 {
-    callback(context);
+    callback(pThreadFuncArg);
 }

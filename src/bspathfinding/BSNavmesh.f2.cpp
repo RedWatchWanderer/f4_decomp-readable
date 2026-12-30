@@ -91,21 +91,21 @@ bool BSNavmesh::ComputeLogicalBounds(NiPoint3& arRetMin, NiPoint3& arRetMax) {
 namespace ns_BSNavmesh_GetBounds {
 extern float real_7f7fffff;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct Source {
+struct BSNavmesh {
     uint8_t unk00[0xd0];
     uint32_t flag;
     uint8_t unkD4[0x08];
-    Vec3 position;
-    Vec3 rotation;
+    NiPoint3 position;
+    NiPoint3 rotation;
 };
 
-bool BSNavmesh_GetBounds(Source* src, Vec3* outPos, Vec3* outRot)
+bool BSNavmesh_GetBounds(BSNavmesh* src, NiPoint3* outPos, NiPoint3* outRot)
 {
     outPos->x = src->position.x;
     outPos->y = src->position.y;

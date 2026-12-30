@@ -2100,13 +2100,13 @@ bool BSTScatterTableBase_GetAtImpl_BoneBaseScales(HashMap* map, const uint64_t* 
 
 // @f4 0x1405cfc30
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiPoint3 {
-struct Key { void* pData; };
-struct Point
+struct BSFixedString { void* pData; };
+struct NiPoint3
 {
     float x;
     float y;
     float z;
-    Point& operator=(Point const& other)
+    NiPoint3& operator=(NiPoint3 const& other)
     {
         x = other.x;
         y = other.y;
@@ -2116,8 +2116,8 @@ struct Point
 };
 struct Entry
 {
-    Key key;
-    Point value;
+    BSFixedString key;
+    NiPoint3 value;
     uint8_t pad14[4];
     Entry* pNext;
 };
@@ -2134,7 +2134,7 @@ struct Table
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 // src: PC_PDB_2019 0x1405cfc30
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiPoint3(Table const* table, Key const& aKey, Point& aValue)
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiPoint3(Table const* table, BSFixedString const& aKey, NiPoint3& aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)aKey.pData, 0);
@@ -2261,13 +2261,13 @@ int TESActorBase_GetCombatStyle(const TESActorBase*)
 
 // @f4 0x1405cfdc0
 namespace ns_TESNPC_GetData {
-struct Obj { char m_pad[1]; };
-Obj* TESNPC_GetData(Obj* self) { return (Obj*)((char*)self + 0x238); }
+struct TESNPC { char m_pad[1]; };
+TESNPC* TESNPC_GetData(TESNPC* self) { return (TESNPC*)((char*)self + 0x238); }
 }   // namespace ns_TESNPC_GetData
 
 // @f4 0x1405cfdd0
 namespace ns_TESRace_GetDefaultVoiceType {
-struct Object
+struct TESRace
 {
     void* TESRace_GetDefaultVoiceType(int32_t index) const;
 
@@ -2276,7 +2276,7 @@ struct Object
 };
 
 // Returns the item at the index.
-void* Object::TESRace_GetDefaultVoiceType(int32_t index) const
+void* TESRace::TESRace_GetDefaultVoiceType(int32_t index) const
 {
     return items[index];
 }
@@ -2306,28 +2306,28 @@ AIProcess_GetEditorActorPackage_Part* AIProcess_GetEditorActorPackage_Owner::AIP
 
 // @f4 0x1405cfdf0
 namespace ns_TESNPC_GetFarSkin {
-struct Obj {
+struct TESNPC {
     char m_pad_0x0[0x2a0];
-    void* m_value;
+    void* pFarSkin;
 };
 
-void* TESNPC_GetFarSkin(Obj* self) { return self->m_value; }
+void* TESNPC_GetFarSkin(TESNPC* self) { return self->pFarSkin; }
 }   // namespace ns_TESNPC_GetFarSkin
 
 // @f4 0x1405cfe00
 namespace ns_ActorPackage_GetForceUnequipWeapon {
-struct Record
+struct ActorPackage
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
+    unsigned __int64 PackageLock;
+    unsigned __int64 pPackage;
+    unsigned __int64 pData;
     unsigned __int64 unk18;
-    unsigned int unk20;
-    unsigned int flags;
+    unsigned int fPackageStartTime;
+    unsigned int iModifiedPackageFlag;
 };
-unsigned char ActorPackage_GetForceUnequipWeapon(const Record* record)
+unsigned char ActorPackage_GetForceUnequipWeapon(const ActorPackage* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 21);
+    unsigned char bits = static_cast<unsigned char>(record->iModifiedPackageFlag >> 21);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_ActorPackage_GetForceUnequipWeapon
@@ -2372,7 +2372,7 @@ bool TESActorBase_GetHasPLSpecTex(const TESActorBase*)
 
 // @f4 0x1405cfe40
 namespace ns_TESRace_GetHeight {
-class Owner
+class TESRace
 {
 public:
     float TESRace_GetHeight(int index) const;
@@ -2381,7 +2381,7 @@ public:
     float values[2];    // 0x180
 };
 
-float Owner::TESRace_GetHeight(int index) const
+float TESRace::TESRace_GetHeight(int index) const
 {
     if ((uint32_t)index <= 1)
         return values[index];
@@ -2401,14 +2401,14 @@ ptrdiff_t Count8ByteEntriesFrom8To0(const Entry* const* start, const Entry* cons
 
 // @f4 0x1405cfe70
 namespace ns_TESActorBaseData_GetIsBleedoutOverridden {
-struct Record
+struct TESActorBaseData
 {
     unsigned __int64 unk00;
-    unsigned int flags;
+    unsigned int actorData_iActorBaseFlags;
 };
-unsigned char TESActorBaseData_GetIsBleedoutOverridden(const Record* record)
+unsigned char TESActorBaseData_GetIsBleedoutOverridden(const TESActorBaseData* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 18);
+    unsigned char bits = static_cast<unsigned char>(record->actorData_iActorBaseFlags >> 18);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESActorBaseData_GetIsBleedoutOverridden
@@ -2810,17 +2810,17 @@ Entry* BSTScatterTableKernel_GetOccupied_BGSCharacterMorph(Entry* a_begin, Entry
 
 // @f4 0x1405d01d0
 namespace ns_NiAVObject_GetParent_TESNPC {
-struct UnkObject {
+struct NiAVObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    void* m_pkParent;
 };
 
-void* NiAVObject_GetParent_TESNPC(UnkObject* self) {
-    return self->unk28;
+void* NiAVObject_GetParent_TESNPC(NiAVObject* self) {
+    return self->m_pkParent;
 }
 }   // namespace ns_NiAVObject_GetParent_TESNPC
 
@@ -3149,7 +3149,7 @@ struct Owner
     Entry* entries;      // 0x148
 };
 
-struct Ref
+struct BSFlattenedBoneRef
 {
     void* BSFlattenedBoneRef_GetRotate() const;
 
@@ -3157,7 +3157,7 @@ struct Ref
     int32_t          index; // 0x08
 };
 
-void* Ref::BSFlattenedBoneRef_GetRotate() const
+void* BSFlattenedBoneRef::BSFlattenedBoneRef_GetRotate() const
 {
     if (owner)
     {
@@ -3185,7 +3185,7 @@ float TESRace_GetSexFaceOffset(int apArg1)
 // @f4 0x1405d0450
 namespace ns_TESRace_GetTintingTemplate {
 // src: reasoned
-struct Owner
+struct TESRace
 {
     void* TESRace_GetTintingTemplate(int32_t index) const;
 
@@ -3194,7 +3194,7 @@ struct Owner
 };
 
 // The value in the indexed slot, or NULL when the slot is empty.
-void* Owner::TESRace_GetTintingTemplate(int32_t index) const
+void* TESRace::TESRace_GetTintingTemplate(int32_t index) const
 {
     void** slot = slots[index];
     return slot ? *slot : NULL;
@@ -5563,72 +5563,72 @@ void BSTScatterTableBase_SetAtImpl_TESNPC_2(HashMap* map, void** key, void** val
 namespace ns_BSFlattenedBoneTree_SetBoneRotate {
 // Sets the rotation of one slot: written to the attached object's local transform when the
 // slot has an object, otherwise kept in the slot itself.
-struct NiMatrixRow
+struct NiPoint4
 {
-    float x;
-    float y;
-    float z;
-    float w;
+    float v_x;
+    float v_y;
+    float v_z;
+    float v_w;
 
-    NiMatrixRow& operator=(const NiMatrixRow& other)
+    NiPoint4& operator=(const NiPoint4& other)
     {
-        float newW = other.w;
-        float newZ = other.z;
-        float newY = other.y;
-        float newX = other.x;
-        x = newX;
-        y = newY;
-        z = newZ;
-        w = newW;
+        float newW = other.v_w;
+        float newZ = other.v_z;
+        float newY = other.v_y;
+        float newX = other.v_x;
+        v_x = newX;
+        v_y = newY;
+        v_z = newZ;
+        v_w = newW;
         return *this;
     }
 };
 
 struct NiMatrix3
 {
-    NiMatrixRow entry[3];
+    NiPoint4 entry[3];
 };
 
-struct SlotObject
+struct NiNode
 {
     uint8_t unk00[0x30];
-    NiMatrix3 rotate;
+    NiMatrix3 m_kLocal;
 };
 
-struct Slot
+struct FlattenedBone
 {
-    NiMatrix3 rotate;
+    NiMatrix3 Local;
     uint8_t unk30[0x58];
-    SlotObject* object;
+    NiNode* spGBNode;
     uint8_t unk90[0x10];
 };
 
-struct SlotOwner
+struct BSFlattenedBoneTree
 {
     uint8_t unk000[0x148];
-    Slot* slots;
+    FlattenedBone* pBoneA;
 
     void BSFlattenedBoneTree_SetBoneRotate(int index, const NiMatrix3& rotate);
 };
 
-void SlotOwner::BSFlattenedBoneTree_SetBoneRotate(int index, const NiMatrix3& rotate)
+void BSFlattenedBoneTree::BSFlattenedBoneTree_SetBoneRotate(int index, const NiMatrix3& rotate)
 {
-    Slot& slot = slots[index];
-    if (slot.object)
-        slot.object->rotate = rotate;
+    FlattenedBone& slot = pBoneA[index];
+    if (slot.spGBNode)
+        slot.spGBNode->m_kLocal = rotate;
     else
-        slot.rotate = rotate;
+        slot.Local = rotate;
 }
 }   // namespace ns_BSFlattenedBoneTree_SetBoneRotate
 
 // @f4 0x1405d3570
 namespace ns_PlayerCharacter_SetCharGenRace {
-struct Obj {
+struct PlayerCharacter {
     char m_pad_0x0[0xd10];
-    void* m_value;
+    void* pCharGenRace;
 };
 
-void PlayerCharacter_SetCharGenRace(Obj* self, void* v) { self->m_value = v; }
+void PlayerCharacter_SetCharGenRace(PlayerCharacter* self, void* v) { self->pCharGenRace = v; }
 }   // namespace ns_PlayerCharacter_SetCharGenRace
 
 // @f4 0x1405d3580
@@ -5648,22 +5648,22 @@ void TESActorBase::SetCombatStyle()
 
 // @f4 0x1405d3590
 namespace ns_TESNPC_SetCrimeFaction {
-struct Obj {
+struct TESNPC {
     char m_pad_0x0[0x2c8];
-    void* m_value;
+    void* pCrimeFaction;
 };
 
-void TESNPC_SetCrimeFaction(Obj* self, void* v) { self->m_value = v; }
+void TESNPC_SetCrimeFaction(TESNPC* self, void* v) { self->pCrimeFaction = v; }
 }   // namespace ns_TESNPC_SetCrimeFaction
 
 // @f4 0x1405d35a0
 namespace ns_TESNPC_SetFaceNPC {
-struct Obj {
+struct TESNPC {
     char m_pad_0x0[0x270];
-    void* m_value;
+    void* pFaceNPC;
 };
 
-void TESNPC_SetFaceNPC(Obj* self, void* v) { self->m_value = v; }
+void TESNPC_SetFaceNPC(TESNPC* self, void* v) { self->pFaceNPC = v; }
 }   // namespace ns_TESNPC_SetFaceNPC
 
 // @f4 0x1405d35b0
@@ -5736,12 +5736,12 @@ void BGSTypedKeywordValue_2_SetKeyword(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x1405d3640
 namespace ns_TESNPC_SetObjectVoiceType {
-struct Obj {
+struct TESNPC {
     char m_pad_0x0[0x90];
-    void* m_value;
+    void* pVoiceType;
 };
 
-void TESNPC_SetObjectVoiceType(Obj* self, void* v) { self->m_value = v; }
+void TESNPC_SetObjectVoiceType(TESNPC* self, void* v) { self->pVoiceType = v; }
 }   // namespace ns_TESNPC_SetObjectVoiceType
 
 // @f4 0x1405d3650
@@ -5842,13 +5842,13 @@ void BSFlattenedBoneRef::SetRotate(const NiMatrix3& arRotate) const
 // @f4 0x1405d36f0
 namespace ns_BSGeometrySegmentData_SetSegToZeroMap {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BSGeometrySegmentData {
     uint8_t unknown0[56];
-    int value;
+    int uiSegToZeroMap;
 };
 
 // Stores the incoming value into the object's field.
-void BSGeometrySegmentData_SetSegToZeroMap(Owner* p, int value) { p->value = value; }
+void BSGeometrySegmentData_SetSegToZeroMap(BSGeometrySegmentData* p, int value) { p->uiSegToZeroMap = value; }
 }   // namespace ns_BSGeometrySegmentData_SetSegToZeroMap
 
 // @f4 0x1405d3700

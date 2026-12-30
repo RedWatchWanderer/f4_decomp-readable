@@ -42,12 +42,12 @@ void BSTimer::Update(unsigned int auiTime)
 
 // @f4 0x141b139a0
 namespace ns_BSTimer_SetGlobalTimeMultiplier {
-struct Timer
+struct BSTimer
 {
     char pad00[0x10];
-    float scale;                // 0x10
+    float fDelta;                // 0x10
     char pad14[0x3c - 0x14];
-    uint8_t active;             // 0x3c
+    uint8_t bUseGlobalTimeMultiplierTarget;             // 0x3c
 
     void BSTimer_SetGlobalTimeMultiplier(float newRate, bool rescale);
 };
@@ -55,16 +55,16 @@ struct Timer
 extern float BSTimer_fGlobalTimeMultiplier;     // current rate
 extern float BSTimer_fGlobalTimeMultiplierTarget;     // requested rate
 
-void Timer::BSTimer_SetGlobalTimeMultiplier(float newRate, bool rescale)
+void BSTimer::BSTimer_SetGlobalTimeMultiplier(float newRate, bool rescale)
 {
-    if (active)
+    if (bUseGlobalTimeMultiplierTarget)
     {
         BSTimer_fGlobalTimeMultiplierTarget = newRate;
         if (rescale)
         {
             float current = BSTimer_fGlobalTimeMultiplier;
             float ratio = current > 0.0f ? newRate / current : 0.0f;
-            scale = ratio * scale;
+            fDelta = ratio * fDelta;
             BSTimer_fGlobalTimeMultiplier = BSTimer_fGlobalTimeMultiplierTarget;
         }
     }
@@ -74,9 +74,9 @@ void Timer::BSTimer_SetGlobalTimeMultiplier(float newRate, bool rescale)
         float current = BSTimer_fGlobalTimeMultiplier;
         if (newRate != current)
         {
-            scale = scale / current;
+            fDelta = fDelta / current;
             BSTimer_fGlobalTimeMultiplier = newRate;
-            scale = newRate * scale;
+            fDelta = newRate * fDelta;
         }
     }
 }

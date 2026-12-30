@@ -9,76 +9,76 @@
 
 // @f4 0x141f51160
 namespace ns_hkbHoldFromBlendingTransitionEffect_ctor {
-struct Object;
+struct hkbHoldFromBlendingTransitionEffect;
 
-struct Object
+struct hkbHoldFromBlendingTransitionEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0x138];
-    void* m140; // +0x140
-    int m148; // +0x148
+    void* m_heldFromPose; // +0x140
+    int m_heldFromPoseSize; // +0x148
     uint8_t pad14c[0x34];
-    void* m180; // +0x180
+    void* m_heldFromSkeleton; // +0x180
 };
 
 extern unsigned char hkbHoldFromBlendingTransitionEffect_vftable[];
 void hkbBlendingTransitionEffect_ctor(void*);
 
-void* hkbHoldFromBlendingTransitionEffect_ctor(Object* apArg1)
+void* hkbHoldFromBlendingTransitionEffect_ctor(hkbHoldFromBlendingTransitionEffect* apArg1)
 {
     hkbBlendingTransitionEffect_ctor(apArg1);
     apArg1->m0 = hkbHoldFromBlendingTransitionEffect_vftable;
-    apArg1->m140 = 0;
-    apArg1->m148 = 0;
-    apArg1->m180 = 0;
+    apArg1->m_heldFromPose = 0;
+    apArg1->m_heldFromPoseSize = 0;
+    apArg1->m_heldFromSkeleton = 0;
     return apArg1;
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_ctor
 
 // @f4 0x141f511a0
 namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_2 {
-struct Object;
+struct hkbHoldFromBlendingTransitionEffect;
 
-struct Object
+struct hkbHoldFromBlendingTransitionEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0x138];
-    void* m140; // +0x140
-    int m148; // +0x148
+    void* m_heldFromPose; // +0x140
+    int m_heldFromPoseSize; // +0x148
     uint8_t pad14c[0x34];
-    void* m180; // +0x180
+    void* m_heldFromSkeleton; // +0x180
 };
 
 extern unsigned char hkbHoldFromBlendingTransitionEffect_vftable[];
 void hkbBlendingTransitionEffect_ctor_2(void*);
 
-void* hkbHoldFromBlendingTransitionEffect_ctor_2(Object* apArg1)
+void* hkbHoldFromBlendingTransitionEffect_ctor_2(hkbHoldFromBlendingTransitionEffect* apArg1)
 {
     hkbBlendingTransitionEffect_ctor_2(apArg1);
     apArg1->m0 = hkbHoldFromBlendingTransitionEffect_vftable;
-    apArg1->m140 = 0;
-    apArg1->m148 = 0;
-    apArg1->m180 = 0;
+    apArg1->m_heldFromPose = 0;
+    apArg1->m_heldFromPoseSize = 0;
+    apArg1->m_heldFromSkeleton = 0;
     return apArg1;
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_2
 
 // @f4 0x141f511e0
 namespace ns_hkbHoldFromBlendingTransitionEffect_activate {
-struct Object;
+struct hkbHoldFromBlendingTransitionEffect;
 
-struct Object
+struct hkbHoldFromBlendingTransitionEffect
 {
     uint8_t pad0[0x180];
-    void* m180; // +0x180
+    void* m_heldFromSkeleton; // +0x180
 };
 
 void hkbBlendingTransitionEffect_activate(void*);
 
-void hkbHoldFromBlendingTransitionEffect_activate(Object* apArg1)
+void hkbHoldFromBlendingTransitionEffect_activate(hkbHoldFromBlendingTransitionEffect* apArg1)
 {
     hkbBlendingTransitionEffect_activate(apArg1);
-    apArg1->m180 = 0;
+    apArg1->m_heldFromSkeleton = 0;
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_activate
 
@@ -127,7 +127,7 @@ struct ChildrenInfo {
 };
 class hkbTransitionEffect;
 extern int hkbTransitionEffect_getEventMode(hkbTransitionEffect *self);
-struct BlendingEffect {
+struct hkbHoldFromBlendingTransitionEffect {
   char m_pad0[0x98];
   hkbNode *m_fromGenerator;
   hkbNode *m_toGenerator;
@@ -137,7 +137,7 @@ struct BlendingEffect {
   hkInt8 m_endMode;
 };
 // src: PC_PDB_2019 0x141f51270
-void hkbHoldFromBlendingTransitionEffect_getChildren(BlendingEffect *self, int flags, ChildrenInfo &childrenInfo) {
+void hkbHoldFromBlendingTransitionEffect_getChildren(hkbHoldFromBlendingTransitionEffect *self, int flags, ChildrenInfo &childrenInfo) {
   if (flags & 1) {
     childrenInfo.m_childInfos.setSize(1);
     childrenInfo.m_childInfos[0].m_node = self->m_toGenerator;
@@ -279,9 +279,9 @@ struct StackObj20
     int m24; // +0x24
 };
 
-struct Object;
+struct hkbHoldFromBlendingTransitionEffect;
 
-struct Object
+struct hkbHoldFromBlendingTransitionEffect
 {
     uint8_t pad0[0x50];
     int m50; // +0x50
@@ -292,13 +292,13 @@ struct Object
     int m64; // +0x64
     int m68; // +0x68
     int m6c; // +0x6c
-    int m70; // +0x70
+    int m_partitionInfo_m_partitionMask; // +0x70
     int m74; // +0x74
 };
 
 void hkbGeneratorPartitionInfo_ctor(void*);
 
-int hkbHoldFromBlendingTransitionEffect_computePartitionInfo(Object* apArg1)
+int hkbHoldFromBlendingTransitionEffect_computePartitionInfo(hkbHoldFromBlendingTransitionEffect* apArg1)
 {
     StackObj20 tmp;
     hkbGeneratorPartitionInfo_ctor(&tmp);
@@ -310,7 +310,7 @@ int hkbHoldFromBlendingTransitionEffect_computePartitionInfo(Object* apArg1)
     apArg1->m64 = tmp.m14;
     apArg1->m68 = tmp.m18;
     apArg1->m6c = tmp.m1c;
-    apArg1->m70 = tmp.m20;
+    apArg1->m_partitionInfo_m_partitionMask = tmp.m20;
     apArg1->m74 = tmp.m24;
     return tmp.m24;
 }

@@ -323,8 +323,8 @@ BGSHazard::~BGSHazard() throw()
 
 // @f4 0x1402eea60
 namespace ns_BGSHazard_GetData {
-struct Obj { char m_pad[1]; };
-Obj* BGSHazard_GetData(Obj* self) { return (Obj*)(self + 0xc0); }
+struct BGSHazard { char m_pad[1]; };
+BGSHazard* BGSHazard_GetData(BGSHazard* self) { return (BGSHazard*)(self + 0xc0); }
 }   // namespace ns_BGSHazard_GetData
 
 // @f4 0x1402eea70
@@ -407,7 +407,7 @@ struct TESModel
 
 
 // src: PDB 1.10.155
-struct BGSModTemplateItems
+struct Items
 {
     char reserved00[0x10];
 };
@@ -497,7 +497,7 @@ struct BGSHazard
     virtual void SetFormID() = 0; // +0x208
     virtual void GetObjectTypeName() = 0; // +0x210
     virtual void QAvailableInGame() = 0; // +0x218
-    virtual BGSModTemplateItems* GetObjectTemplate() = 0; // +0x220 slot 68
+    virtual Items* GetObjectTemplate() = 0; // +0x220 slot 68
 
     char reserved08[0x60]; // +0x008
     TESFullName fullName; // +0x068
@@ -520,7 +520,7 @@ void TESModel_LoadModelChunk(TESModel* model, TESFile* file);
 void TESFile_GetChunkDataStructStream_BGSHazardData(TESFile* file, BGSHazardData* data);
 void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint32_t size, uint32_t alignment);
 void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
-void BGSMod_Template_Items_Load(BGSModTemplateItems* items, TESFile* file);
+void BGSMod_Template_Items_Load(Items* items, TESFile* file);
 
 char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
 {
@@ -564,7 +564,7 @@ char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
         case 0x4c4d424f: // template
         case 0x544c424f: // template
         {
-            BGSModTemplateItems* items = self->GetObjectTemplate();
+            Items* items = self->GetObjectTemplate();
             if (items != nullptr)
                 BGSMod_Template_Items_Load(items, apFile);
             break;
@@ -620,9 +620,9 @@ char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
 namespace ns_BGSHazard_InitItemImpl {
 class TESForm{public:virtual ~TESForm();unsigned f8,fc,flags,f14;bool IsDeleted()const{return (flags>>3)&1;}void* GetFile(int);void TESForm_SetInitialized(bool);};
 class TESObjectLIGH:public TESForm{};class MagicItem:public TESForm{};void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);void* BGSAudio_GetSoundDescriptor_uint(unsigned);
-class Object:public TESForm{public:
+class BGSHazard:public TESForm{public:
 void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;MagicItem* d8;TESObjectLIGH* e0;BGSImpactDataSet* e8;void* f0;void BGSHazard_InitItemImpl();};
-void Object::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned id;id=(unsigned)(size_t)e0;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e0=dynamic_cast<TESObjectLIGH*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)f0;if(id){TESForm_AddCompileIndex(id,GetFile(-1));f0=BGSAudio_GetSoundDescriptor_uint(id);}id=(unsigned)(size_t)d8;if(id){TESForm_AddCompileIndex(id,GetFile(-1));d8=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)e8;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e8=dynamic_cast<BGSImpactDataSet*>(TESForm_GetFormByNumericID(id));}TESForm_SetInitialized(true);}
+void BGSHazard::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned id;id=(unsigned)(size_t)e0;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e0=dynamic_cast<TESObjectLIGH*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)f0;if(id){TESForm_AddCompileIndex(id,GetFile(-1));f0=BGSAudio_GetSoundDescriptor_uint(id);}id=(unsigned)(size_t)d8;if(id){TESForm_AddCompileIndex(id,GetFile(-1));d8=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)e8;if(id){TESForm_AddCompileIndex(id,GetFile(-1));e8=dynamic_cast<BGSImpactDataSet*>(TESForm_GetFormByNumericID(id));}TESForm_SetInitialized(true);}
 }   // namespace ns_BGSHazard_InitItemImpl
 
 // @f4 0x1402eeed0
@@ -688,9 +688,9 @@ struct Owner {
     Handler* handler;
 };
 
-struct Context {
-    uint32_t unk00;
-    uint32_t unk04;
+struct ArgsType {
+    uint32_t eLODFadeMult;
+    uint32_t uiLoadLevel;
     uint8_t unk08;
     uint8_t unk09;
     uint8_t unk0a;
@@ -700,7 +700,7 @@ struct Context {
 int BSFixedString_QLength(void* object);
 int TES_GetLODMult(void* object);
 void* BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(void* object);
-void TESModelDB_TESQueuedHandles_AddRequest(void* target, void* arg, Context* context);
+void TESModelDB_TESQueuedHandles_AddRequest(void* target, void* arg, ArgsType* context);
 
 void BGSHazard_QueueModelsImpl(uint8_t* self, void* data, uint32_t flags, void* extra)
 {
@@ -714,9 +714,9 @@ void BGSHazard_QueueModelsImpl(uint8_t* self, void* data, uint32_t flags, void* 
 
         int value = TES_GetLODMult(base);
 
-        Context context;
-        context.unk00 = value;
-        context.unk04 = 0;
+        ArgsType context;
+        context.eLODFadeMult = value;
+        context.uiLoadLevel = 0;
         context.unk08 = (uint8_t)((context.unk08 & 0xfd) | 0x3d);
 
         void* holder = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(data);
@@ -1165,12 +1165,12 @@ OBJECT_TYPE GetBGSHazardFactoryObjectType(const IFormFactory*)
 
 // @f4 0x1402ef730
 namespace ns_BGSHazard_QImpactDataSet {
-struct Obj {
+struct BGSHazard {
     char m_pad_0x0[0xe8];
-    void* m_value;
+    void* Data_pImpactDataSet;
 };
 
-void* BGSHazard_QImpactDataSet(Obj* self) { return self->m_value; }
+void* BGSHazard_QImpactDataSet(BGSHazard* self) { return self->Data_pImpactDataSet; }
 }   // namespace ns_BGSHazard_QImpactDataSet
 
 // @f4 0x1429c1690

@@ -205,7 +205,7 @@ bool GameVM_LoadUserLogs(GameVM* apThis, const BSStorage& aStorage, bool& arbDat
 bool GameVM_LoadDelayedFunctors(GameVM* apThis, const BSStorage& aStorage, uint16_t ausVersion, BSScrapArray<uint32_t>& arForceReturnLatents, bool& arbDataValid);
 void GameScript_ObjectBindPolicy_ResolveScriptProperties(void* apPolicy);
 
-class VirtualMachine {
+class IVirtualMachine {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
     virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
@@ -223,7 +223,7 @@ public:
 class GameVM {
 public:
     char pad000[0xb0];
-    VirtualMachine* pImpl;
+    IVirtualMachine* pImpl;
     IVMSaveLoadInterface* pSaveLoadInterface;
     char pad0c0[0x130 - 0xc0];
     ErrorLogger kLogger;
@@ -293,7 +293,7 @@ bool GameVM::LoadGameImpl(const BSStorage& aStorage, bool& arbFatalLoad)
     arbFatalLoad = !bloaded || bdataMissing;
     Variable noneVal;
     for (uint32_t uiStackID : forceReturnLatents) {
-        VirtualMachine* pVM = pImpl;
+        IVirtualMachine* pVM = pImpl;
         pVM->TraceStack(CachedStringErrorMessage(str_Forcing_return_for_this_stack_due_to_fai), uiStackID, ErrorLogger::kError);
         pImpl->ReturnFromLatent(uiStackID, noneVal);
     }

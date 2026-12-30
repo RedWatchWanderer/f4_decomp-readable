@@ -163,13 +163,13 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BSTaskJobber {
     uint8_t unk00[8];
     void* unk08;
     void* unk10;
 };
 
-extern "C" void BSTaskJobber_Shutdown(Cls* self)
+extern "C" void BSTaskJobber_Shutdown(BSTaskJobber* self)
 {
     BSTaskJobber_Reset(self);
 
@@ -196,22 +196,22 @@ extern "C" void BSTaskJobber_Shutdown(Cls* self)
 // @f4 0x141b60e90
 namespace ns_BSTaskJobber_AttachTask {
 // The intrusive list node.  src: reasoned name
-struct ListNode {
+struct Task {
     void* m_pField0;    // +0x00
     void* m_pField8;    // +0x08
     void* m_pField10;   // +0x10
 };
 
 // The lock owner.  src: reasoned name
-struct LockOwner {
+struct BSTaskJobber {
     uint8_t m_pad000[0x30];
-    ListNode* m_pField30;    // +0x30
+    Task* m_pField30;    // +0x30
     uint8_t m_pad038[0x10];
     volatile long m_lLock48; // +0x48
 };
 
 // Pushes the node under the spin lock.  src: reasoned name
-bool BSTaskJobber_AttachTask(LockOwner* self, ListNode* node)
+bool BSTaskJobber_AttachTask(BSTaskJobber* self, Task* node)
 {
     bool acquired = _InterlockedCompareExchange(&self->m_lLock48, 1, 0) == 0;
     if (acquired) {
@@ -220,9 +220,9 @@ bool BSTaskJobber_AttachTask(LockOwner* self, ListNode* node)
         node->m_pField10 = self;
         node->m_pField8 = 0;
 
-        ListNode* pOld = self->m_pField30;
+        Task* pOld = self->m_pField30;
         pOld->m_pField0 = node;
-        self->m_pField30 = (ListNode*)((char*)node + 8);
+        self->m_pField30 = (Task*)((char*)node + 8);
 
         _mm_mfence();
         _InterlockedExchange(&self->m_lLock48, 0);
@@ -287,7 +287,7 @@ void BSTaskJobber::ForceProcess(float afUpdateBudgetMS)
 // @f4 0x141b60fb0
 namespace ns_BSTaskJobber_YieldTask {
 
-struct ListOwner {
+struct BSTaskJobber {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -300,7 +300,7 @@ struct ListOwner {
     BSSpinLock lock;
 };
 
-void BSTaskJobber_YieldTask(ListOwner* owner, ListNode* node, void* data)
+void BSTaskJobber_YieldTask(BSTaskJobber* owner, ListNode* node, void* data)
 {
     uint32_t spinCount = 0;
     while (_InterlockedCompareExchange((long*)&owner->lock.owningThread, 1, 0) != 0) {
@@ -462,7 +462,7 @@ namespace ns_BSTaskJobber_Reset {
 bool BSJobs_JobList_IsSubmitted(void* object);
 void BSJobs_JobList_Wait(void* object);
 
-struct State
+struct BSTaskJobber
 {
     uint64_t unk00;
     void* unk08;
@@ -501,7 +501,7 @@ static inline void Unlock(uint32_t* lock, uint32_t zero)
     }
 }
 
-void BSTaskJobber_Reset(State* self)
+void BSTaskJobber_Reset(BSTaskJobber* self)
 {
     uint32_t* firstLock = &self->lock1;
     Lock(firstLock, 1, 0);
@@ -596,9 +596,9 @@ bool BSTaskJobber_lambda_224d95ed_operator_call(const TaskJobberLambda* self, BS
 
 // @f4 0x141b613e0
 namespace ns_BSTaskJobber_scalar_deleting_dtor {
-struct Object;
+struct BSTaskJobber;
 
-struct Object
+struct BSTaskJobber
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -611,7 +611,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-Object* BSTaskJobber_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BSTaskJobber* BSTaskJobber_scalar_deleting_dtor(BSTaskJobber* apArg1, int apArg2)
 {
     void* value = apArg1->m18;
     apArg1->m0 = BSTaskJobber_vftable;
@@ -752,18 +752,18 @@ namespace ns_BSTaskJobber_GetJobListAvailable {
 extern "C" bool BSJobs_JobList_IsSubmitted(void* ptr);
 extern "C" bool BSJobs_JobList_TryWait(void* ptr);
 
-struct Cls {
+struct BSTaskJobber {
     void* pad0;
     void* slots[2];
     uint8_t unk18[0x24];
-    uint32_t unk3c;
+    uint32_t uiWhichJoblistAdding;
     uint32_t unk40[2];
 };
 
-extern "C" bool BSTaskJobber_GetJobListAvailable(Cls* self)
+extern "C" bool BSTaskJobber_GetJobListAvailable(BSTaskJobber* self)
 {
-    uint32_t edi = self->unk3c;
-    Cls* rbx = self;
+    uint32_t edi = self->uiWhichJoblistAdding;
+    BSTaskJobber* rbx = self;
     void** rsi = &self->pad0 + edi;
     if (BSJobs_JobList_IsSubmitted(self->slots[edi])) {
         if (!BSJobs_JobList_TryWait(rsi[1])) {
@@ -774,7 +774,7 @@ extern "C" bool BSTaskJobber_GetJobListAvailable(Cls* self)
                 }
             }
             rbx->unk40[edi] = 0;
-            rbx->unk3c = edi;
+            rbx->uiWhichJoblistAdding = edi;
         }
     }
     return true;

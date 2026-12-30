@@ -184,20 +184,20 @@ class BGSGodRays;
 
 // DATA of a lighting template (0x8c bytes).  src: reasoned name (the fallbacks after loading fill the "far" and
 // "high" fog values from the near ones)
-struct InteriorData
+struct INTERIOR_DATA
 {
     uint8_t pad00[0x08];
-    uint32_t m_fogColorNear;        // 08
+    uint32_t iFogColorNear;        // 08
     uint8_t pad0c[0x48 - 0x0c];
-    uint32_t m_fogColorFar;         // 48
+    uint32_t iFogColorFar;         // 48
     uint8_t pad4c[0x5c - 0x4c];
-    float m_fogNear;                // 5c
-    float m_fogFar;                 // 60
-    uint32_t m_fogColorHighNear;    // 64
-    uint32_t m_fogColorHighFar;     // 68
+    float fFogHeightMid;                // 5c
+    float fFogHeightRange;                 // 60
+    uint32_t iFogColorHighNear;    // 64
+    uint32_t iFogColorHighFar;     // 68
     uint8_t pad6c[0x80 - 0x6c];
-    float m_fogHighNear;            // 80
-    float m_fogHighFar;             // 84
+    float fFogFarHeightMid;            // 80
+    float fFogFarHeightRange;             // 84
     uint8_t pad88[0x8c - 0x88];
 };
 
@@ -207,7 +207,7 @@ class BGSLightingTemplate : public TESForm
 public:
     virtual bool Load(TESFile* file);
 
-    InteriorData m_data;                                    // 20 DATA
+    INTERIOR_DATA m_data;                                    // 20 DATA
     BGSGodRays* m_godRays;                                  // b0 WGDR
     BGSDirectionalAmbientLightingColors m_directionalAmbient;   // b8 DALC
 };
@@ -272,15 +272,15 @@ bool BGSLightingTemplate::Load(TESFile* file)
             break;
         chunk = file->GetTESChunk();
     }
-    if (m_data.m_fogColorFar == 0)
-        m_data.m_fogColorFar = m_data.m_fogColorNear;
-    if (m_data.m_fogColorHighNear == 0)
-        m_data.m_fogColorHighNear = m_data.m_fogColorNear;
-    if (m_data.m_fogColorHighFar == 0)
-        m_data.m_fogColorHighFar = m_data.m_fogColorFar;
-    if (0.0f == m_data.m_fogHighNear && 0.0f == m_data.m_fogHighFar) {
-        m_data.m_fogHighNear = m_data.m_fogNear;
-        m_data.m_fogHighFar = m_data.m_fogFar;
+    if (m_data.iFogColorFar == 0)
+        m_data.iFogColorFar = m_data.iFogColorNear;
+    if (m_data.iFogColorHighNear == 0)
+        m_data.iFogColorHighNear = m_data.iFogColorNear;
+    if (m_data.iFogColorHighFar == 0)
+        m_data.iFogColorHighFar = m_data.iFogColorFar;
+    if (0.0f == m_data.fFogFarHeightMid && 0.0f == m_data.fFogFarHeightRange) {
+        m_data.fFogFarHeightMid = m_data.fFogHeightMid;
+        m_data.fFogFarHeightRange = m_data.fFogHeightRange;
     }
     return true;
 }

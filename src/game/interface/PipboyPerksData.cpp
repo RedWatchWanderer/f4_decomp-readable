@@ -724,14 +724,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int PipboyPerksData_lambda_81c2fc9a_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_81c2fc9a(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_81c2fc9a(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && PipboyPerksData_lambda_81c2fc9a_operator_call(context, item) == 0) {

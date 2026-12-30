@@ -59,9 +59,9 @@ namespace ns_PathingRequestFlyAction_ctor {
 extern const float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
 
 // Stand-in for the PathingRequest base constructor (PathingRequestFly_ctor).
-struct Vec3
+struct NiPoint3
 {
-    Vec3() throw() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
+    NiPoint3() throw() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
     float x, y, z;
 };
 
@@ -83,7 +83,7 @@ public:
     virtual ~PathingRequestFlyAction() throw();
 
     uint64_t actionType;            // 0x160
-    Vec3 direction;       // 0x168
+    NiPoint3 direction;       // 0x168
     uint32_t pad174;
     TESIdleForm* pFormEntry;
     TESIdleForm* pFormAction;
@@ -870,38 +870,38 @@ void BSTDerivedCreator_PathingRequestFlyAction_BSPathingRequest_Destroy(void*, B
 
 // @f4 0x140793c60
 namespace ns_PathingRequestFlyAction_QActionFailedIdle {
-struct Obj {
+struct PathingRequestFlyAction {
     char m_pad_0x0[0x188];
-    void* m_value;
+    void* pFormActionFailed;
 };
 
-void* PathingRequestFlyAction_QActionFailedIdle(Obj* self) { return self->m_value; }
+void* PathingRequestFlyAction_QActionFailedIdle(PathingRequestFlyAction* self) { return self->pFormActionFailed; }
 }   // namespace ns_PathingRequestFlyAction_QActionFailedIdle
 
 // @f4 0x140793c70
 namespace ns_PathingRequestFlyAction_QActionIdle {
-struct Obj {
+struct PathingRequestFlyAction {
     char m_pad_0x0[0x180];
-    void* m_value;
+    void* pFormAction;
 };
 
-void* PathingRequestFlyAction_QActionIdle(Obj* self) { return self->m_value; }
+void* PathingRequestFlyAction_QActionIdle(PathingRequestFlyAction* self) { return self->pFormAction; }
 }   // namespace ns_PathingRequestFlyAction_QActionIdle
 
 // @f4 0x140793c80
 namespace ns_PathingRequestFlyAction_QEntryIdle {
-struct Obj {
+struct PathingRequestFlyAction {
     char m_pad_0x0[0x178];
-    void* m_value;
+    void* pFormEntry;
 };
 
-void* PathingRequestFlyAction_QEntryIdle(Obj* self) { return self->m_value; }
+void* PathingRequestFlyAction_QEntryIdle(PathingRequestFlyAction* self) { return self->pFormEntry; }
 }   // namespace ns_PathingRequestFlyAction_QEntryIdle
 
 // @f4 0x140793c90
 namespace ns_PathingRequestFlyAction_QTarget {
-struct Obj { char m_pad[1]; };
-Obj* PathingRequestFlyAction_QTarget(Obj* self) { return (Obj*)(self + 0x164); }
+struct PathingRequestFlyAction { char m_pad[1]; };
+PathingRequestFlyAction* PathingRequestFlyAction_QTarget(PathingRequestFlyAction* self) { return (PathingRequestFlyAction*)(self + 0x164); }
 }   // namespace ns_PathingRequestFlyAction_QTarget
 
 // @f4 0x142a66250

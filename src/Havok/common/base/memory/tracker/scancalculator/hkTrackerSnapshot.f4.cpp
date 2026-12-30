@@ -83,8 +83,8 @@ extern "C" hkDefaultMemoryTracker* hkMemoryTracker_s_singleton;
 extern "C" hkClass hkDefaultMemoryTrackerClass;
 extern "C" unsigned int compareClassAllocs(const hkDefaultMemoryTracker::ClassAlloc& a, const hkDefaultMemoryTracker::ClassAlloc& b);
 
-struct TrackerSnapshot {
-    hkMemoryAllocator* m_alloc;
+struct hkTrackerSnapshot {
+    hkMemoryAllocator* m_mem;
     hkArrayBase<hkDefaultMemoryTracker::ClassAlloc> m_classAllocs;
     hkMemorySnapshot m_snapshot;
     hkArrayBase<char> m_memStats;
@@ -92,8 +92,8 @@ struct TrackerSnapshot {
     hkResult hkTrackerSnapshot_init(hkMemorySystem* memSys, hkDefaultMemoryTracker* tracker);
 };
 
-hkResult TrackerSnapshot::hkTrackerSnapshot_init(hkMemorySystem* memSys, hkDefaultMemoryTracker* tracker) {
-    m_classAllocs._clearAndDeallocate(*m_alloc);
+hkResult hkTrackerSnapshot::hkTrackerSnapshot_init(hkMemorySystem* memSys, hkDefaultMemoryTracker* tracker) {
+    m_classAllocs._clearAndDeallocate(*m_mem);
 
     if (!tracker) {
         tracker = hkMemoryTracker_s_singleton;
@@ -106,17 +106,17 @@ hkResult TrackerSnapshot::hkTrackerSnapshot_init(hkMemorySystem* memSys, hkDefau
         memSys = &hkMemorySystem::getInstance();
     }
 
-    m_snapshot.setAllocator(m_alloc);
+    m_snapshot.setAllocator(m_mem);
     memSys->getMemorySnapshot(m_snapshot);
     m_snapshot.sort();
 
     {
-        hkArrayStreamWriter sw(&m_memStats, m_alloc, 1);
+        hkArrayStreamWriter sw(&m_memStats, m_mem, 1);
         hkOstream os(&sw);
         memSys->printStatistics(os);
     }
 
-    m_classAllocs._reserve(*m_alloc, tracker->m_classMap.getSize());
+    m_classAllocs._reserve(*m_mem, tracker->m_classMap.getSize());
     m_classAllocs.clear();
 
     const hkMapBase<hkUlong, hkDefaultMemoryTracker::ClassAlloc*>& classMap = tracker->m_classMap;
@@ -124,7 +124,7 @@ hkResult TrackerSnapshot::hkTrackerSnapshot_init(hkMemorySystem* memSys, hkDefau
          classMap.isValid(it);
          it = classMap.getNext(it)) {
         hkDefaultMemoryTracker::ClassAlloc* ca = classMap.getValue(it);
-        m_classAllocs._expandOne(*m_alloc) = *ca;
+        m_classAllocs._expandOne(*m_mem) = *ca;
     }
 
     if (m_classAllocs.getSize() > 1) {

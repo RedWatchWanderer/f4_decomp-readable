@@ -15,7 +15,7 @@ inline void* LocalAllocate(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-struct LocalTable
+struct SpellData
 {
     void** slots;           // 0x00
     void* pad08;
@@ -24,14 +24,14 @@ struct LocalTable
     uint32_t size;          // 0x1c
     uint32_t pad20;
 
-    LocalTable() : slots(0), pad08(0), pad10(0), capacity(0), size(0), pad20(0) {}
+    SpellData() : slots(0), pad08(0), pad10(0), capacity(0), size(0), pad20(0) {}
     static void* operator new(size_t size) { return LocalAllocate(size); }
 };
 
-struct Owner
+struct TESSpellList
 {
     void* pad00;
-    LocalTable* table;     // 0x08
+    SpellData* pSpellData;     // 0x08
 
     void TESSpellList_AllocateNewSpellList(uint32_t count);
 };
@@ -41,14 +41,14 @@ void* operator new[](size_t size)
     return LocalAllocate(size);
 }
 
-void Owner::TESSpellList_AllocateNewSpellList(uint32_t count)
+void TESSpellList::TESSpellList_AllocateNewSpellList(uint32_t count)
 {
-    if (!table)
-        table = new LocalTable();
-    if (!table->slots)
+    if (!pSpellData)
+        pSpellData = new SpellData();
+    if (!pSpellData->slots)
     {
-        table->slots = new void*[count];
-        memset(table->slots, 0, count * sizeof(void*));
-        table->capacity = count;
+        pSpellData->slots = new void*[count];
+        memset(pSpellData->slots, 0, count * sizeof(void*));
+        pSpellData->capacity = count;
     }
 }

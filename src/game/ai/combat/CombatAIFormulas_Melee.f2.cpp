@@ -155,7 +155,7 @@ struct AITimeStamp
     float fTime;
 };
 
-struct ProcessStub
+struct CombatState
 {
     char pad00[0x64];
     AITimeStamp stamp;  // 0x64
@@ -163,10 +163,10 @@ struct ProcessStub
 
 inline float TimeSince(AITimeStamp ts) { return AITimer_fTimer - ts.fTime; }
 
-struct ControllerStub
+struct CombatController
 {
     char pad00[0x48];
-    ProcessStub* pProc; // 0x48
+    CombatState* pCombatState; // 0x48
 };
 
 class Actor
@@ -175,7 +175,7 @@ public:
     TESCombatStyle* GetCombatStyle() const;
 
     char pad00[0x328];
-    ControllerStub* pCombatController;  // 0x328
+    CombatController* pCombatController;  // 0x328
 };
 
 struct CombatAIFormulas
@@ -189,7 +189,7 @@ float CombatAIFormulas::CalcBlockAttackChance(Actor* apActor)
     float fChance = LerpByFactor(CombatAIFormulas_CalcDefensiveMult(apActor), fCombatBlockAttackChanceMin_uValue_str, fCombatBlockAttackChanceMax_uValue_str);
     if (apActor->pCombatController)
     {
-        float fElapsed = TimeSince(apActor->pCombatController->pProc->stamp);
+        float fElapsed = TimeSince(apActor->pCombatController->pCombatState->stamp);
         if (fElapsed < fCombatBlockWhenIncapacitatedTimeLimit_uValue_str)
             fChance *= apActor->GetCombatStyle()->fMult;
     }
@@ -295,21 +295,21 @@ extern float fCombatParryChanceMax_uValue_str; // 1.0
 extern float fCombatBlockWhenIncapacitatedTimeLimit_uValue_str; // 1.0 (seconds)
 
 // A time stamp (copied as a whole).
-struct CombatAIFormulas_CalcParryChance_Stamp
+struct AITimeStamp
 {
-    float time;
+    float fTimeStamp;
 };
 
-struct CombatAIFormulas_CalcParryChance_State
+struct CombatState
 {
     uint8_t             unk00[0x64];
-    CombatAIFormulas_CalcParryChance_Stamp lastHit; // 0x64
+    AITimeStamp lastHit; // 0x64
 };
 
-struct CombatAIFormulas_CalcParryChance_Link
+struct CombatController
 {
     uint8_t              unk00[0x48];
-    CombatAIFormulas_CalcParryChance_State* state; // 0x48
+    CombatState* state; // 0x48
 };
 
 struct CombatAIFormulas_CalcParryChance_Settings
@@ -319,23 +319,23 @@ struct CombatAIFormulas_CalcParryChance_Settings
 };
 
 // Reasoned: a factor from 0 to 1, scaled down for one second after the last hit.
-struct CombatAIFormulas_CalcParryChance_Actor
+struct Actor
 {
     float                   CombatAIFormulas_CalcDefensiveMult();
     CombatAIFormulas_CalcParryChance_Settings* Actor_GetCombatStyle();
     float                   CombatAIFormulas_CalcParryChance();
 
     uint8_t             unk000[0x328];
-    CombatAIFormulas_CalcParryChance_Link* link; // 0x328
+    CombatController* pCombatController; // 0x328
 };
 
-float CombatAIFormulas_CalcParryChance_Actor::CombatAIFormulas_CalcParryChance()
+float Actor::CombatAIFormulas_CalcParryChance()
 {
     float factor = LerpByFactor(CombatAIFormulas_CalcDefensiveMult(), fCombatParryChanceMin_uValue_str, fCombatParryChanceMax_uValue_str);
-    if (link)
+    if (pCombatController)
     {
-        CombatAIFormulas_CalcParryChance_Stamp stamp = link->state->lastHit;
-        if (AITimer_fTimer - stamp.time < fCombatBlockWhenIncapacitatedTimeLimit_uValue_str)
+        AITimeStamp stamp = pCombatController->state->lastHit;
+        if (AITimer_fTimer - stamp.fTimeStamp < fCombatBlockWhenIncapacitatedTimeLimit_uValue_str)
             factor *= Actor_GetCombatStyle()->scale;
     }
     return factor;

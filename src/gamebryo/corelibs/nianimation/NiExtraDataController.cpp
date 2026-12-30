@@ -34,7 +34,7 @@
 
 // @f4 0x141c54f00
 namespace ns_NiExtraDataController_CopyMembers {
-struct Object;
+struct NiExtraDataController;
 struct Arg1;
 
 struct Member50_Object
@@ -42,13 +42,13 @@ struct Member50_Object
 	char data[0x8];
 };
 
-struct Object
+struct NiExtraDataController
 {
 	char pad00[0x50];
 	Member50_Object k50;
 };
 
-struct Member50_Arg1
+struct BSFixedString
 {
 	char data[0x8];
 };
@@ -56,13 +56,13 @@ struct Member50_Arg1
 struct Arg1
 {
 	char pad00[0x50];
-	Member50_Arg1 k50;
+	BSFixedString k50;
 };
 
 void NiSingleInterpController_CopyMembers();
 void BSFixedString_operator_assign(void*, void*);
 
-void NiExtraDataController_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiExtraDataController_CopyMembers(NiExtraDataController* apThis, Arg1* apArg1)
 {
 	NiSingleInterpController_CopyMembers();
 	BSFixedString_operator_assign(&apArg1->k50, &apThis->k50);
@@ -179,26 +179,26 @@ bool NiExtraDataController::RegisterStreamables(NiStream& stream)
 
 // @f4 0x141c54fe0
 namespace ns_NiExtraDataController_SaveBinary {
-struct Object;
+struct NiExtraDataController;
 
-struct Member50_Object
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct NiExtraDataController
 {
 	char pad00[0x50];
-	Member50_Object k50;
+	BSFixedString m_kExtraDataName;
 };
 
 void NiSingleInterpController_SaveBinary();
 void NiStream_SaveFixedString(unsigned __int64, void*);
 
-void NiExtraDataController_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
+void NiExtraDataController_SaveBinary(NiExtraDataController* apThis, unsigned __int64 auiArg1)
 {
 	NiSingleInterpController_SaveBinary();
-	NiStream_SaveFixedString(auiArg1, &apThis->k50);
+	NiStream_SaveFixedString(auiArg1, &apThis->m_kExtraDataName);
 }
 }   // namespace ns_NiExtraDataController_SaveBinary
 
@@ -265,18 +265,18 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-struct ObservedLayout1 {
+struct NiExtraDataController {
     uint8_t unknown0[56];
-    uint64_t field38;
+    uint64_t m_pkTarget;
     uint8_t unknown40[24];
-    uint64_t field58;
+    uint64_t m_spExtraData;
 };
 
-uint64_t NiExtraDataController_SetTarget(ObservedLayout1* typed1, uint64_t pkTarget)
+uint64_t NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkTarget)
 {
-    const uint64_t value181 = typed1->field58;
+    const uint64_t value181 = typed1->m_spExtraData;
     if (!(value181 == 0)) {
-        typed1->field58 = 0;
+        typed1->m_spExtraData = 0;
         const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value181)->value));
         if (!(atomicValue381 != 0)) {
             const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value181);
@@ -284,19 +284,19 @@ uint64_t NiExtraDataController_SetTarget(ObservedLayout1* typed1, uint64_t pkTar
         }
     }
     const uint64_t callResult561 = NiTimeController_SetTarget(reinterpret_cast<uintptr_t>(typed1), pkTarget);
-    const uint64_t value611 = typed1->field38;
+    const uint64_t value611 = typed1->m_pkTarget;
     if (value611 == 0) {
         return callResult561;
     } else {
         const uint64_t callResult741 = NiObjectNET_GetExtraData(value611, reinterpret_cast<uintptr_t>(typed1) + 0x50);
-        const uint64_t value791 = typed1->field58;
+        const uint64_t value791 = typed1->m_spExtraData;
         if (value791 == callResult741) {
             return callResult741;
         } else {
             if (!(callResult741 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult741)->value);
             }
-            typed1->field58 = callResult741;
+            typed1->m_spExtraData = callResult741;
             if (value791 == 0) {
                 return callResult741;
             } else {
@@ -440,9 +440,9 @@ struct NiExtraData
     long references;
 };
 
-struct NiFixedString
+struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 };
 
 struct NiTimeController
@@ -466,14 +466,14 @@ struct NiTimeController
 struct NiFloatExtraDataController : NiTimeController
 {
     NiInterpolator* interpolator;
-    NiFixedString extraDataName;
+    BSFixedString extraDataName;
     NiExtraData* extraData;
 
     void NiExtraDataController_PostLinkObject(NiObjectNET* object);
 };
 
 void NiObject_PostLinkObject(NiTimeController* controller, NiObjectNET* object);
-NiExtraData* NiObjectNET_GetExtraData(NiObjectNET* object, const NiFixedString* name);
+NiExtraData* NiObjectNET_GetExtraData(NiObjectNET* object, const BSFixedString* name);
 
 void NiFloatExtraDataController::NiExtraDataController_PostLinkObject(NiObjectNET* object)
 {
@@ -500,9 +500,9 @@ void NiFloatExtraDataController::NiExtraDataController_PostLinkObject(NiObjectNE
 
 // @f4 0x141c55340
 namespace ns_NiExtraDataController_GetCtlrID {
-struct Object;
+struct NiExtraDataController;
 
-struct Object
+struct NiExtraDataController
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
@@ -510,7 +510,7 @@ struct Object
 
 void* BSFixedString_QString(void*);
 
-void NiExtraDataController_GetCtlrID(Object* apArg1)
+void NiExtraDataController_GetCtlrID(NiExtraDataController* apArg1)
 {
     BSFixedString_QString(&apArg1->m50);
 }
@@ -550,28 +550,28 @@ NiExtraDataController* NiExtraDataController_ctor_BSFixedString(NiExtraDataContr
 
 // @f4 0x141c553b0
 namespace ns_NiExtraDataController_ctor {
-struct Member50
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct NiExtraDataController
 {
 	void** pVtable;
 	char pad08[0x48];
-	Member50 k50;
-	unsigned __int64 u58;
+	BSFixedString m_kExtraDataName;
+	unsigned __int64 m_spExtraData;
 };
-void NiSingleInterpController_ctor(Object* apThis);
+void NiSingleInterpController_ctor(NiExtraDataController* apThis);
 extern void* NiExtraDataController_vftable[];
 void BSFixedString_ctor(void* apThis);
 
-Object* NiExtraDataController_ctor(Object* apThis)
+NiExtraDataController* NiExtraDataController_ctor(NiExtraDataController* apThis)
 {
 	NiSingleInterpController_ctor(apThis);
 	apThis->pVtable = NiExtraDataController_vftable;
-	BSFixedString_ctor(&apThis->k50);
-	apThis->u58 = 0;
+	BSFixedString_ctor(&apThis->m_kExtraDataName);
+	apThis->m_spExtraData = 0;
 	return apThis;
 }
 }   // namespace ns_NiExtraDataController_ctor
@@ -727,32 +727,32 @@ RefCell42a* NiPointer_NiExtraData_operator_assign(RefCell42a* self, RefCounted42
 
 // @f4 0x141c55550
 namespace ns_NiExtraDataController_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct NiExtraDataController;
+struct NiExtraData;
+struct NiInterpolator;
 
-struct Object
+struct NiExtraDataController
 {
     void* m0; // +0x0
     uint8_t pad8[0x40];
-    Object3* m48; // +0x48
+    NiInterpolator* m_spInterpolator; // +0x48
     unsigned char m50; // +0x50
     uint8_t pad51[0x7];
-    Object2* m58; // +0x58
+    NiExtraData* m_spExtraData; // +0x58
 };
 
-struct Object2
+struct NiExtraData
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiInterpolator
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -764,23 +764,23 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* NiTimeController_dtor(void*);
 
-void* NiExtraDataController_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiExtraDataController_scalar_deleting_dtor(NiExtraDataController* apArg1, int apArg2)
 {
     apArg1->m0 = NiExtraDataController_vftable;
-    if (apArg1->m58 != 0)
+    if (apArg1->m_spExtraData != 0)
     {
-        Object2* value = apArg1->m58;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m58->m8);
+        NiExtraData* value = apArg1->m_spExtraData;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m_spExtraData->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1(apArg2);
         }
     }
     BSFixedString_dtor(&apArg1->m50);
-    if (apArg1->m48 != 0)
+    if (apArg1->m_spInterpolator != 0)
     {
-        Object3* value4 = apArg1->m48;
-        if (_InterlockedDecrement((long*)&apArg1->m48->m8) == 0)
+        NiInterpolator* value4 = apArg1->m_spInterpolator;
+        if (_InterlockedDecrement((long*)&apArg1->m_spInterpolator->m_uiRefCount) == 0)
         {
             value4->vf1();
         }
@@ -800,37 +800,37 @@ void* NiExtraDataController_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141c555f0
 namespace ns_NiExtraDataController_GetExtraDataPointerFromName {
-struct RefCountedObject;
+struct NiExtraData;
 
 void* NiObjectNET_GetExtraData(void* owner, void* key);
 
-struct RefCountedObject {
+struct NiExtraData {
     virtual void unk00();
     virtual void unk08();
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Holder {
+struct NiExtraDataController {
     uint8_t unk00[0x38];
-    void* owner;
+    void* m_pkTarget;
     uint8_t unk40[0x10];
-    void* key;
-    RefCountedObject* object;
+    void* m_kExtraDataName;
+    NiExtraData* m_spExtraData;
 };
 
-void NiExtraDataController_GetExtraDataPointerFromName(Holder* holder)
+void NiExtraDataController_GetExtraDataPointerFromName(NiExtraDataController* holder)
 {
-    RefCountedObject* found = (RefCountedObject*)NiObjectNET_GetExtraData(holder->owner, &holder->key);
-    RefCountedObject* previous = holder->object;
+    NiExtraData* found = (NiExtraData*)NiObjectNET_GetExtraData(holder->m_pkTarget, &holder->m_kExtraDataName);
+    NiExtraData* previous = holder->m_spExtraData;
 
     if (previous != found)
     {
         if (found != 0)
-            _InterlockedIncrement(&found->refCount);
+            _InterlockedIncrement(&found->m_uiRefCount);
 
-        holder->object = found;
+        holder->m_spExtraData = found;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->unk08();
     }
 }
@@ -854,9 +854,9 @@ const NiRTTI* NiExtraDataController::GetRTTI() const
 
 // @f4 0x141c55650
 namespace ns_NiExtraDataController_SetExtraDataName {
-struct Object;
+struct NiExtraDataController;
 
-struct Object
+struct NiExtraDataController
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
@@ -864,7 +864,7 @@ struct Object
 
 void BSFixedString_operator_assign(void*);
 
-void NiExtraDataController_SetExtraDataName(Object* apArg1)
+void NiExtraDataController_SetExtraDataName(NiExtraDataController* apArg1)
 {
     BSFixedString_operator_assign(&apArg1->m50);
 }

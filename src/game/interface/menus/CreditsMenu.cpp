@@ -114,21 +114,21 @@ void CreditsMenu_MapCodeObjectFunctions(void* apArg1)
 
 // @f4 0x14126a4b0
 namespace ns_CreditsMenu_Call {
-struct ValueHolder
+struct Value
 {
-    void* handle;
-    uint32_t flags;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    double value;
+    double mValue;
 };
 
-struct Object
+struct Params
 {
-    ValueHolder* holder;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    Value* pRetVal;
+    uint64_t pMovie;
+    uint64_t pThis;
+    uint64_t pArgsWithThisRef;
+    uint64_t pArgs;
     uint64_t unk28;
     uint32_t kind;
 };
@@ -138,11 +138,11 @@ extern float fCreditsScrollSpeed_uValue_str;
 extern void* sCreditsFile_uValue_str;
 
 void CreditsMenu_SendCreditsText(void* object, void* fallback);
-void* InterfaceStrings_QCreditsMenu(void* object, Object* config);
+void* InterfaceStrings_QCreditsMenu(void* object, Params* config);
 void UIMessageQueue_AddMessage(void* target, void* result, uint32_t value);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* handle, ValueHolder* holder, uint64_t bits);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* handle, Value* holder, uint64_t bits);
 
-void CreditsMenu_Call(void* object, Object* config)
+void CreditsMenu_Call(void* object, Params* config)
 {
     switch (config->kind)
     {
@@ -150,15 +150,15 @@ void CreditsMenu_Call(void* object, Object* config)
         return CreditsMenu_SendCreditsText(object, sCreditsFile_uValue_str);
     case 1:
         {
-            ValueHolder* holder = config->holder;
+            Value* holder = config->pRetVal;
             double unit = fCreditsScrollSpeed_uValue_str;
-            if (((uint8_t)(holder->flags >> 6) & 1) != 0)
+            if (((uint8_t)(holder->Type >> 6) & 1) != 0)
             {
-                Scaleform_GFx_Value_ObjectInterface_ObjectRelease(holder->handle, holder, *(uint64_t*)&holder->value);
-                holder->handle = 0;
+                Scaleform_GFx_Value_ObjectInterface_ObjectRelease(holder->pObjectInterface, holder, *(uint64_t*)&holder->mValue);
+                holder->pObjectInterface = 0;
             }
-            holder->value = unit;
-            holder->flags = 5;
+            holder->mValue = unit;
+            holder->Type = 5;
         }
         return;
     case 2:
@@ -174,74 +174,74 @@ void CreditsMenu_Call(void* object, Object* config)
 
 // @f4 0x14126a560
 namespace ns_CreditsMenu_SendCreditsText {
-struct CreditContext
+struct CreditsMenu
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
-    uint32_t unk28;
+    void* MenuObj_pObjectInterface;
+    uint32_t MenuObj_Type;
     uint32_t unk2c;
-    void* unk30;
+    void* MenuObj_mValue;
 };
 
-struct ParseState
+struct Value
 {
-    void* result;
-    uint32_t flags;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    char* line;
-    uint64_t unk18;
+    char* mValue;
+    uint64_t DataAux;
 };
 
-struct FileReader
+struct BSResourceNiBinaryStream
 {
     virtual void unk00();
     virtual bool IsReady();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t spStream;
+    uint64_t pBuffer;
+    uint64_t uiStreamPos;
     uint64_t unk28;
 };
 
-extern "C" void BSResourceNiBinaryStream_ctor_char(FileReader* reader, void* source, uint32_t arg3, uint32_t arg4, bool arg5);
-extern "C" void BSResourceNiBinaryStream_dtor(FileReader* reader);
-extern "C" uint32_t BSResourceNiBinaryStream_GetLine(FileReader* reader, char* buffer, uint32_t size, uint32_t delimiter);
+extern "C" void BSResourceNiBinaryStream_ctor_char(BSResourceNiBinaryStream* reader, void* source, uint32_t arg3, uint32_t arg4, bool arg5);
+extern "C" void BSResourceNiBinaryStream_dtor(BSResourceNiBinaryStream* reader);
+extern "C" uint32_t BSResourceNiBinaryStream_GetLine(BSResourceNiBinaryStream* reader, char* buffer, uint32_t size, uint32_t delimiter);
 struct ValueHolder;
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* handle, ValueHolder* holder, uint64_t bits);
-extern "C" void Scaleform_GFx_Value_ObjectInterface_Invoke(void* arg1, void* arg2, uint32_t mode, const char* command, ParseState* state, uint64_t count, bool flag);
+extern "C" void Scaleform_GFx_Value_ObjectInterface_Invoke(void* arg1, void* arg2, uint32_t mode, const char* command, Value* state, uint64_t count, bool flag);
 
-static inline FileReader* ReaderPtr(uint64_t* storage)
+static inline BSResourceNiBinaryStream* ReaderPtr(uint64_t* storage)
 {
-    return reinterpret_cast<FileReader*>(storage);
+    return reinterpret_cast<BSResourceNiBinaryStream*>(storage);
 }
 
-static inline void ReleaseResult(ParseState& state)
+static inline void ReleaseResult(Value& state)
 {
-    uint32_t bits = state.flags;
+    uint32_t bits = state.Type;
     bits >>= 6;
     uint8_t owned = static_cast<uint8_t>(bits & 1);
     if (owned)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(state.result, reinterpret_cast<ValueHolder*>(&state), reinterpret_cast<uint64_t>(state.line));
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(state.pObjectInterface, reinterpret_cast<ValueHolder*>(&state), reinterpret_cast<uint64_t>(state.mValue));
 }
 
-static inline void ReleaseAndClear(ParseState& state)
+static inline void ReleaseAndClear(Value& state)
 {
-    uint32_t bits = state.flags;
+    uint32_t bits = state.Type;
     bits >>= 6;
     uint8_t owned = static_cast<uint8_t>(bits & 1);
     if (owned)
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(state.result, reinterpret_cast<ValueHolder*>(&state), reinterpret_cast<uint64_t>(state.line));
-        state.result = 0;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(state.pObjectInterface, reinterpret_cast<ValueHolder*>(&state), reinterpret_cast<uint64_t>(state.mValue));
+        state.pObjectInterface = 0;
     }
 }
 
-void CreditsMenu_SendCreditsText(CreditContext* context, void* source)
+void CreditsMenu_SendCreditsText(CreditsMenu* context, void* source)
 {
-    ParseState state;
+    Value state;
     uint64_t readerStorage[6];
     char line[0x104];
 
@@ -252,8 +252,8 @@ void CreditsMenu_SendCreditsText(CreditContext* context, void* source)
         line[0] = 0;
         memset(line + 1, 0, sizeof(line) - 1);
 
-        state.result = 0;
-        state.flags = 0;
+        state.pObjectInterface = 0;
+        state.Type = 0;
 
         if (BSResourceNiBinaryStream_GetLine(ReaderPtr(readerStorage), line, sizeof(line), 10) != 0)
         {
@@ -261,12 +261,12 @@ void CreditsMenu_SendCreditsText(CreditContext* context, void* source)
             {
                 ReleaseAndClear(state);
 
-                void* arg1 = context->unk20;
-                void* arg2 = context->unk30;
-                state.line = line;
-                uint32_t raw = context->unk28;
+                void* arg1 = context->MenuObj_pObjectInterface;
+                void* arg2 = context->MenuObj_mValue;
+                state.mValue = line;
+                uint32_t raw = context->MenuObj_Type;
                 uint32_t masked = raw & 0x8f;
-                state.flags = 6;
+                state.Type = 6;
                 bool flag = (masked == 0xa);
                 Scaleform_GFx_Value_ObjectInterface_Invoke(arg1, arg2, 0, "appendCredits", &state, 1, flag);
             } while (BSResourceNiBinaryStream_GetLine(ReaderPtr(readerStorage), line, sizeof(line), 10) != 0);
@@ -453,13 +453,13 @@ extern "C" void CreditsMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct CreditsMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *CreditsMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::CreditsMenu_scalar_deleting_dtor(unsigned int flag)
+void *CreditsMenu::CreditsMenu_scalar_deleting_dtor(unsigned int flag)
 {
     CreditsMenu_dtor(this);
 

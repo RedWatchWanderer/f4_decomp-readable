@@ -546,14 +546,14 @@ struct EffectData
 extern EffectData CombatDialogueTopicDataArray[];  // type 3 entries (ids 0x19..0x2D)
 extern EffectData DetectionDialogueTopicDataArray[];  // type 5 entries (ids 0x3F..0x4A)
 
-class EffectApplier
+class CombatDialogueManager
 {
 public:
 	void CombatDialogueManager_SetDialogueTimer_CombatDialogueTopicData(EffectTarget* a_target, EffectData* a_data, bool a_useA, float a_value);
 	void CombatDialogueManager_SetDialogueTimer_int(EffectTarget* a_target, int32_t a_type, int32_t a_id, bool a_useA, float a_value);
 };
 
-void EffectApplier::CombatDialogueManager_SetDialogueTimer_int(EffectTarget* a_target, int32_t a_type, int32_t a_id, bool a_useA, float a_value)
+void CombatDialogueManager::CombatDialogueManager_SetDialogueTimer_int(EffectTarget* a_target, int32_t a_type, int32_t a_id, bool a_useA, float a_value)
 {
 	EffectData* data = 0;
 	switch (a_type) {
@@ -647,7 +647,7 @@ extern uint8_t bDisableCombatDialogue_uValue_str;
 
 int Actor_GetProcessLevel(void* obj);
 
-struct GameObject
+struct Actor
 {
     virtual void unk00();
     virtual void unk08();
@@ -730,14 +730,14 @@ struct GameObject
     virtual bool unk270();
 
     char pad08[0x434];
-    uint32_t flags;
+    uint32_t uiFlags;
 };
 
-bool CombatDialogueManager_CheckCanSpeak(void* self, GameObject* target, bool abInterrupt)
+bool CombatDialogueManager_CheckCanSpeak(void* self, Actor* target, bool abInterrupt)
 {
     return bDisableCombatDialogue_uValue_str == 0
         && target != 0
-        && (((uint8_t)(target->flags >> 13) & 1) != 0)
+        && (((uint8_t)(target->uiFlags >> 13) & 1) != 0)
         && Actor_GetProcessLevel(target) == 0
         && (abInterrupt || !target->unk270());
 }

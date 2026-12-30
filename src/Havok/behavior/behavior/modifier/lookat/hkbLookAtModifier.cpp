@@ -141,10 +141,10 @@ hkbLookAtModifier::hkbLookAtModifier() :
 
 // @f4 0x141eec800
 namespace ns_hkbLookAtModifier_ctor_2 {
-struct Object;
+struct hkbLookAtModifier;
 struct Object2;
 
-struct Object
+struct hkbLookAtModifier
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
@@ -173,7 +173,7 @@ extern unsigned char hkbLookAtModifier_vftable[];
 void hkString_memCpy(void*, void*, int);
 void hkbNode_ctor(void*, void*);
 
-void* hkbLookAtModifier_ctor(Object2* apArg1, Object* apArg2)
+void* hkbLookAtModifier_ctor(Object2* apArg1, hkbLookAtModifier* apArg2)
 {
     hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
@@ -239,13 +239,13 @@ void hkbLookAtModifier::activate(const hkbContext& context)
 
 // @f4 0x141eec8b0
 namespace ns_hkbLookAtModifier_isValid {
-struct Object
+struct hkbLookAtModifier
 {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* m_variableBindingSet;
     uint8_t unk18[0xb8];
-    int16_t headIndex;
-    int16_t neckIndex;
+    int16_t m_headIndex;
+    int16_t m_neckIndex;
 };
 
 extern char str_headIndex[];
@@ -255,14 +255,14 @@ extern char str_You_must_specify_both_the_head_and_the_n;
 void* hkbVariableBindingSet_findBindingByMemberPath(void* object, const char* name);
 void hkStringPtr_operator_assign_char(void* target, void* data);
 
-bool hkbLookAtModifier_isValid(Object* object, void* unused, void* target)
+bool hkbLookAtModifier_isValid(hkbLookAtModifier* object, void* unused, void* target)
 {
-    void* lookup = object->unk10;
+    void* lookup = object->m_variableBindingSet;
 
-    bool head = (object->headIndex >= 0) ||
+    bool head = (object->m_headIndex >= 0) ||
                 (lookup != 0 && hkbVariableBindingSet_findBindingByMemberPath(lookup, str_headIndex) != 0);
 
-    bool neck = (object->neckIndex >= 0) ||
+    bool neck = (object->m_neckIndex >= 0) ||
                 (lookup != 0 && hkbVariableBindingSet_findBindingByMemberPath(lookup, str_neckIndex) != 0);
 
     if (head + neck < 2)
@@ -325,26 +325,26 @@ static inline void PushProfile(ProfileBuffer* buffer, const void* name)
     }
 }
 
-struct Inner {
+struct hkbCharacterSetup {
     uint8_t unk00[0x20];
     void* unk20;
 };
 
-struct Middle {
+struct hkbCharacter {
     uint8_t unk00[0x78];
-    Inner* unk78;
+    hkbCharacterSetup* unk78;
 };
 
-struct Outer {
-    Middle* unk00;
+struct hkbContext {
+    hkbCharacter* m_character;
 };
 
-void hkbLookAtModifier_modify(void* first, Outer* second, void* third)
+void hkbLookAtModifier_modify(void* first, hkbContext* second, void* third)
 {
     ProfileBuffer* buffer = (ProfileBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     PushProfile(buffer, "TtLookAtModifier");
 
-    hkbLookAtModifierUtils_modifyInternal(first, second->unk00->unk78->unk20, third, 0.0f);
+    hkbLookAtModifierUtils_modifyInternal(first, second->m_character->unk78->unk20, third, 0.0f);
 
     buffer = (ProfileBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     PushProfile(buffer, &str_Et);
@@ -355,9 +355,9 @@ void hkbLookAtModifier_modify(void* first, Outer* second, void* third)
 namespace ns_hkbLookAtModifier_predictiveModify {
 struct Object;
 struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
+struct hkbContext;
+struct hkbCharacter;
+struct hkbCharacterSetup;
 
 struct Object
 {
@@ -375,18 +375,18 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-struct Object3
+struct hkbContext
 {
-    Object4* m0; // +0x0
+    hkbCharacter* m_character; // +0x0
 };
 
-struct Object4
+struct hkbCharacter
 {
     uint8_t pad0[0x78];
-    Object5* m78; // +0x78
+    hkbCharacterSetup* m78; // +0x78
 };
 
-struct Object5
+struct hkbCharacterSetup
 {
     uint8_t pad0[0x20];
     void* m20; // +0x20
@@ -397,7 +397,7 @@ extern int hkMonitorStream_m_instance;
 void* hkbLookAtModifierUtils_modifyInternal(void*, void*, void*, float);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hkbLookAtModifier_predictiveModify(void* apArg1, Object3* apArg2, void* apArg3, float apArg4)
+void hkbLookAtModifier_predictiveModify(void* apArg1, hkbContext* apArg2, void* apArg3, float apArg4)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -407,7 +407,7 @@ void hkbLookAtModifier_predictiveModify(void* apArg1, Object3* apArg2, void* apA
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    hkbLookAtModifierUtils_modifyInternal(apArg1, apArg2->m0->m78->m20, apArg3, apArg4);
+    hkbLookAtModifierUtils_modifyInternal(apArg1, apArg2->m_character->m78->m20, apArg3, apArg4);
     Object* result3 = TlsGetValue(hkMonitorStream_m_instance);
     if (result3->m8 < result3->m18)
     {

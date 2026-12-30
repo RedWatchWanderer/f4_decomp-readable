@@ -9,31 +9,31 @@ struct TextureInfo {
     ~TextureInfo() throw() {}
 };
 
-struct TextureInterface {
+struct ID3D11ShaderResourceView {
     void** vtable;
 };
 
-struct TextureData {
-    TextureInterface* interface;
-    ~TextureData() throw() {}
+struct Texture {
+    ID3D11ShaderResourceView* pSRView;
+    ~Texture() throw() {}
 };
 
 struct NiTexture {
     uint8_t pad0[0x38];
-    TextureData* textureData;
-    __forceinline TextureData* GetTextureData() const { return textureData; }
+    Texture* textureData;
+    __forceinline Texture* GetTextureData() const { return textureData; }
     __forceinline NiTexture& operator=(const NiTexture& rhs_) { textureData = rhs_.textureData; memcpy(pad0, rhs_.pad0, sizeof(pad0)); return *this; }
 };
 
-typedef void (*GetDescFunction)(TextureInterface*, TextureInfo*);
+typedef void (*GetDescFunction)(ID3D11ShaderResourceView*, TextureInfo*);
 
 bool BSGraphics_Renderer_IsTextureCubeMap(void* self, NiTexture* texture)
 {
-    __declspec(align(8)) TextureData* __restrict data;
+    __declspec(align(8)) Texture* __restrict data;
     data = texture ? texture->GetTextureData() : nullptr;
-    if (data && (&data->interface)[0]) {
+    if (data && (&data->pSRView)[0]) {
         __declspec(align(16)) TextureInfo info;
-        ((GetDescFunction)data->interface->vtable[8])((&data->interface)[0], &info);
+        ((GetDescFunction)data->pSRView->vtable[8])((&data->pSRView)[0], &info);
         return info.dimension == 9;
     }
     return false;

@@ -150,16 +150,16 @@ hkOstream::hkOstream(const char* filename)
 
 // @f4 0x14174cd20
 namespace ns_hkOstream_ctor_hkArray {
-struct Object;
+struct hkOstream;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkOstream
 {
     void* m0;
     unsigned int m8;
     uint8_t padc[0x4];
-    void* m10;
+    void* m_writer;
 };
 
 struct Object2
@@ -198,11 +198,11 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkOstream_ctor_hkArray(Object* apArg1, void* apArg2)
+hkOstream* hkOstream_ctor_hkArray(hkOstream* apArg1, void* apArg2)
 {
     apArg1->m8 = 0xffff0001;
     (&apArg1->m0)[0] = hkOstream_vftable;
-    apArg1->m10 = 0;
+    apArg1->m_writer = 0;
     Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2));
     void* result2 = result->m58->vf1(0 + 0x28);
     void* value4 = 0;
@@ -211,24 +211,24 @@ Object* hkOstream_ctor_hkArray(Object* apArg1, void* apArg2)
         void* result3 = hkArrayStreamWriter_ctor(result2, apArg2, 0 + 1);
         value4 = result3;
     }
-    if (apArg1->m10 != 0 && apArg1->m10 != value4)
+    if (apArg1->m_writer != 0 && apArg1->m_writer != value4)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_writer);
     }
-    apArg1->m10 = value4;
+    apArg1->m_writer = value4;
     return apArg1;
 }
 }   // namespace ns_hkOstream_ctor_hkArray
 
 // @f4 0x14174ceb0
 namespace ns_hkOstream_dtor {
-struct Object;
+struct hkOstream;
 
-struct Object
+struct hkOstream
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_writer; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -253,14 +253,14 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkOstream_dtor(Object* apArg1)
+void* hkOstream_dtor(hkOstream* apArg1)
 {
     apArg1->m0 = hkOstream_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->m_writer != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_writer);
     }
-    apArg1->m10 = 0;
+    apArg1->m_writer = 0;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -854,16 +854,16 @@ Wrapper* hkOstream_operator_shl_hkStringBuf(Wrapper* wrapper, PrintArgs* args)
 
 // @f4 0x14174d6f0
 namespace ns_hkOstream_write {
-struct Object;
-struct Object2;
+struct hkOstream;
+struct hkStreamWriter;
 
-struct Object
+struct hkOstream
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkStreamWriter* m_writer; // +0x10
 };
 
-struct Object2
+struct hkStreamWriter
 {
     virtual void vf0();
     virtual void vf1();
@@ -874,9 +874,9 @@ struct Object2
 };
 
 
-void hkOstream_write(Object* apArg1)
+void hkOstream_write(hkOstream* apArg1)
 {
-    apArg1->m10->vf5();
+    apArg1->m_writer->vf5();
 }
 }   // namespace ns_hkOstream_write
 
@@ -952,13 +952,13 @@ struct hkOStream
     void (*write)(void* stream, const char* text, int length);
 };
 
-struct hkOStreamVtable
+struct hkStreamWriter
 {
     hkOStream* vtable;
 };
 
 // src: PC_PDB_2019 0x14174d830
-void writeString(hkOStreamVtable* sb, const char* s)
+void writeString(hkStreamWriter* sb, const char* s)
 {
     if (s != 0)
     {
@@ -1090,17 +1090,17 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x14174da00
 namespace ns_hkArrayStreamWriter_dtor {
-struct Object;
+struct hkArrayStreamWriter;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkArrayStreamWriter
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_arr; // +0x10
     uint8_t pad18[0xc];
-    int m24; // +0x24
+    int m_ownerShip; // +0x24
 };
 
 struct Object2
@@ -1121,14 +1121,14 @@ extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkArrayStreamWriter_vftable[];
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkArrayStreamWriter_dtor(Object* apArg1)
+void* hkArrayStreamWriter_dtor(hkArrayStreamWriter* apArg1)
 {
     apArg1->m0 = hkArrayStreamWriter_vftable;
-    if (apArg1->m24 == 0)
+    if (apArg1->m_ownerShip == 0)
     {
-        if (apArg1->m10 != 0)
+        if (apArg1->m_arr != 0)
         {
-            void* value = apArg1->m10;
+            void* value = apArg1->m_arr;
             TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(value, 0x10);
             apArg1->m0 = hkBaseObject_vftable;
             return hkBaseObject_vftable;
@@ -1143,11 +1143,11 @@ void* hkArrayStreamWriter_dtor(Object* apArg1)
 
 // @f4 0x14174da80
 namespace ns_hkMemoryTrackStreamWriter_dtor {
-struct Object;
+struct hkMemoryTrackStreamWriter;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkMemoryTrackStreamWriter
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -1174,7 +1174,7 @@ extern unsigned char hkMemoryTrackStreamWriter_vftable[];
 void hkMemoryTrack_dtor(void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkMemoryTrackStreamWriter_dtor(Object* apArg1)
+void* hkMemoryTrackStreamWriter_dtor(hkMemoryTrackStreamWriter* apArg1)
 {
     apArg1->m0 = hkMemoryTrackStreamWriter_vftable;
     if (apArg1->m18 == 0)
@@ -1577,12 +1577,12 @@ void* hkSingleton_hkFileSystem_getInstance()
 
 // @f4 0x14174e020
 namespace ns_hkSimdDouble64_getReal {
-struct Obj
+struct hkSimdDouble64
 {
     double f;
 };
 
-double hkSimdDouble64_getReal(Obj* p)
+double hkSimdDouble64_getReal(hkSimdDouble64* p)
 {
     return p->f;
 }
@@ -1686,18 +1686,18 @@ struct LocalHashTable
     uint32_t capacity;
 };
 
-struct Container
+struct hkArrayStreamWriter
 {
     uint64_t unk00;
     uint64_t unk08;
-    LocalHashTable* table;
-    void* key;
+    LocalHashTable* m_arr;
+    void* m_allocator;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-void hkArrayStreamWriter_nullTerminate(Container* container)
+void hkArrayStreamWriter_nullTerminate(hkArrayStreamWriter* container)
 {
-    LocalHashTable* table = container->table;
+    LocalHashTable* table = container->m_arr;
     int needed = table->size + 1;
     const int capacity = table->capacity & 0x3FFFFFFF;
 
@@ -1707,10 +1707,10 @@ void hkArrayStreamWriter_nullTerminate(Container* container)
         const int doubled = capacity + capacity;
         if (needed < doubled)
             needed = doubled;
-        hkArrayUtil_reserve((HashSlot*)&slot, container->key, (HashTable*)table, needed, 1);
+        hkArrayUtil_reserve((HashSlot*)&slot, container->m_allocator, (HashTable*)table, needed, 1);
     }
 
-    container->table->data[container->table->size] = 0;
+    container->m_arr->data[container->m_arr->size] = 0;
 }
 }   // namespace ns_hkArrayStreamWriter_nullTerminate
 

@@ -224,17 +224,17 @@ extern "C" void NVFlex_Timer_NVFlex_timer_CPU_ctor(void* self, const char* name)
 extern "C" void BSTScatterTableBase_ConditionalRemoveImpl_FlexTriangleMesh(void* self, void* desc);
 extern "C" void NVFlex_Timer_NVFlex_timer_CPU_dtor(void* self);
 
-struct Cls {
+struct CollisionGeometryCache {
     uint8_t unk00[0x80];
     uint8_t unk80;
 };
 
-extern "C" void NVFlex_CollisionGeometryCache_TrimTriangleMeshes(Cls* self)
+extern "C" void NVFlex_CollisionGeometryCache_TrimTriangleMeshes(CollisionGeometryCache* self)
 {
     uint8_t buf30[0x20];
     NVFlex_Timer_NVFlex_timer_CPU_ctor(buf30, "TrimTriangleMeshes");
     struct {
-        Cls* obj;
+        CollisionGeometryCache* obj;
         uint32_t* value;
     } desc;
     uint32_t value = 0x258;
@@ -1146,14 +1146,14 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* initFlag);
 void MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
 
-struct ScatterValue {  // src: reasoned
-    uint64_t unk00;
+struct CachedShape {  // src: reasoned
+    uint64_t ref;
     uint64_t unk08;
 };
 
 struct ScatterEntry {  // src: reasoned
     uint64_t key;
-    ScatterValue value;
+    CachedShape value;
     ScatterEntry* next;
 };
 
@@ -1166,7 +1166,7 @@ struct ScatterTable {  // src: reasoned
     uint64_t unk18;
     ScatterEntry* entries;
 
-    typedef void (*EntryCallback)(uint64_t* key, ScatterValue* value);
+    typedef void (*EntryCallback)(uint64_t* key, CachedShape* value);
 
     void FreeBuffer(void* ptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3737,8 +3737,8 @@ struct BSTScatterTableBase_GetAtImpl_CachedShape_Table {
     BSTScatterTableBase_GetAtImpl_CachedShape_Entry* entries;
 };
 
-struct BSTScatterTableBase_GetAtImpl_CachedShape_Value {
-    uint64_t first;
+struct CachedShape {
+    uint64_t ref;
     uint64_t second;
 };
 
@@ -3749,7 +3749,7 @@ struct BSTScatterTableBase_GetAtImpl_CachedShape_Hash {
 void BSCRC32_GenerateCRC_uint64(BSTScatterTableBase_GetAtImpl_CachedShape_Hash* result, uint64_t key, int seed);
 
 // Hashes the key, finds its entry in the table and copies the stored pair to the output; false when absent.
-bool BSTScatterTableBase_GetAtImpl_CachedShape(BSTScatterTableBase_GetAtImpl_CachedShape_Table* table, const uint64_t* key, BSTScatterTableBase_GetAtImpl_CachedShape_Value* value)
+bool BSTScatterTableBase_GetAtImpl_CachedShape(BSTScatterTableBase_GetAtImpl_CachedShape_Table* table, const uint64_t* key, CachedShape* value)
 {
     BSTScatterTableBase_GetAtImpl_CachedShape_Hash hash;
     BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
@@ -3768,7 +3768,7 @@ bool BSTScatterTableBase_GetAtImpl_CachedShape(BSTScatterTableBase_GetAtImpl_Cac
     }
     bool found = result != 0;
     if (found) {
-        value->first = result->first;
+        value->ref = result->first;
         value->second = result->second;
     }
     return found;
@@ -4058,12 +4058,12 @@ void BSTScatterTableKernel_NoOpFunctor_hknpBodyId_uint()
 
 // @f4 0x14025bcb0
 namespace ns_NVFlex_CollisionGeometryCache_NumShapes {
-struct Obj {
+struct CollisionGeometryCache {
     char m_pad[0x100];
-    int m_value;
+    int shapeFlags_iSize;
 };
 
-int NVFlex_CollisionGeometryCache_NumShapes(Obj* self) { return self->m_value; }
+int NVFlex_CollisionGeometryCache_NumShapes(CollisionGeometryCache* self) { return self->shapeFlags_iSize; }
 }   // namespace ns_NVFlex_CollisionGeometryCache_NumShapes
 
 // @f4 0x14025bcc0
@@ -4075,12 +4075,12 @@ int32_t NVFlex_PinnedArrayAllocator_QAllocSize(const char *self)
 // @f4 0x14025bcd0
 namespace ns_NVFlex_PinnedArrayAllocator_QBuffer {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
-    uint64_t value;
+struct PinnedArrayAllocator {
+    uint64_t pBuffer;
 };
 
 // Reads the value through argument 1.
-uint64_t NVFlex_PinnedArrayAllocator_QBuffer(Owner* p) { return p->value; }
+uint64_t NVFlex_PinnedArrayAllocator_QBuffer(PinnedArrayAllocator* p) { return p->pBuffer; }
 }   // namespace ns_NVFlex_PinnedArrayAllocator_QBuffer
 
 // @f4 0x14025bce0
@@ -5743,7 +5743,7 @@ void* std_list_Unchecked_end(void* src, void* dst)
 namespace ns_hkArrayBase_clearAndDeallocate_short {
 typedef unsigned short Element;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -5756,10 +5756,10 @@ struct Array
     Element* data;
     int count;
     unsigned capacity;
-    void hkArrayBase_clearAndDeallocate_short(Allocator* allocator);
+    void hkArrayBase_clearAndDeallocate_short(hkMemoryAllocator* allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_clearAndDeallocate_short(Allocator* allocator)
+void Array::hkArrayBase_clearAndDeallocate_short(hkMemoryAllocator* allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
@@ -6251,11 +6251,11 @@ struct Int16Array
     uint32_t capacityAndFlags;  // 0x0c
 };
 
-struct Owner
+struct hknpCompoundShape
 {
     char pad00[0x60];
     Element* elements;    // 0x60
-    int count;                      // 0x68
+    int m_instances_m_elements_m_size;                      // 0x68
 
     void hknpCompoundShape_getAllInstanceIds(Int16Array* out);
 };
@@ -6263,9 +6263,9 @@ struct Owner
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(void* result, void* info, Int16Array* self, int newCapacity, int mode);
 
-void Owner::hknpCompoundShape_getAllInstanceIds(Int16Array* out)
+void hknpCompoundShape::hknpCompoundShape_getAllInstanceIds(Int16Array* out)
 {
-    int n = count;
+    int n = m_instances_m_elements_m_size;
     int capacity = out->capacityAndFlags & 0x3fffffff;
     if (capacity < n)
     {

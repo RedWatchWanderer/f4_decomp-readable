@@ -77,21 +77,21 @@ int BSTempEffectWeaponBlood_lambda_8070c6ed_operator_call(CheckAll* state, Unuse
 
 // @f4 0x140738e40
 namespace ns_BSTempEffectWeaponBlood_ctor {
-struct Object;
-struct Object2;
+struct BSTempEffectWeaponBlood;
+struct NiAVObject;
 
-struct Object
+struct BSTempEffectWeaponBlood
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    void* m30; // +0x30
-    int m38; // +0x38
+    void* spWeapon; // +0x30
+    int fBloodAmount; // +0x38
 };
 
-struct Object2
+struct NiAVObject
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -102,19 +102,19 @@ void ProcessLists_AddTempEffect(void*, void*);
 void BSShaderUtil_EnableBloodDecalGeometry(void*, unsigned char);
 void BSShaderUtil_SetWeaponBloodAmount(void*, float);
 
-void* BSTempEffectWeaponBlood_ctor(Object* apArg1, float apArg2, Object2* apArg3)
+void* BSTempEffectWeaponBlood_ctor(BSTempEffectWeaponBlood* apArg1, float apArg2, NiAVObject* apArg3)
 {
     BSTempEffect_ctor_TESObjectCELL(apArg1, 0, apArg2);
     apArg1->m0 = BSTempEffectWeaponBlood_vftable;
-    (&apArg1->m30)[0] = apArg3;
+    (&apArg1->spWeapon)[0] = apArg3;
     if (apArg3 != 0)
     {
-        _InterlockedIncrement((long*)&apArg3->m8);
+        _InterlockedIncrement((long*)&apArg3->m_uiRefCount);
     }
-    void* value = apArg1->m30;
-    apArg1->m38 = 0;
+    void* value = apArg1->spWeapon;
+    apArg1->fBloodAmount = 0;
     BSShaderUtil_EnableBloodDecalGeometry(value, 1);
-    BSShaderUtil_SetWeaponBloodAmount(apArg1->m30, 0.0f);
+    BSShaderUtil_SetWeaponBloodAmount(apArg1->spWeapon, 0.0f);
     ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apArg1);
     return apArg1;
 }
@@ -376,21 +376,21 @@ void BSTempEffectWeaponBlood::ClearAllEffects()
 
 // @f4 0x1407393a0
 namespace ns_BSTempEffectWeaponBlood_dtor {
-struct Object;
-struct Object2;
+struct BSTempEffectWeaponBlood;
+struct NiAVObject;
 
-struct Object
+struct BSTempEffectWeaponBlood
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    Object2* m30; // +0x30
+    NiAVObject* spWeapon; // +0x30
 };
 
-struct Object2
+struct NiAVObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -398,23 +398,23 @@ extern unsigned char BSTempEffectWeaponBlood_vftable[];
 void BSTempEffect_dtor(void*);
 void BSShaderUtil_EnableBloodDecalGeometry(void*, int);
 
-void BSTempEffectWeaponBlood_dtor(Object* apArg1)
+void BSTempEffectWeaponBlood_dtor(BSTempEffectWeaponBlood* apArg1)
 {
     apArg1->m0 = BSTempEffectWeaponBlood_vftable;
-    BSShaderUtil_EnableBloodDecalGeometry(apArg1->m30, 0);
-    if (apArg1->m30 != 0)
+    BSShaderUtil_EnableBloodDecalGeometry(apArg1->spWeapon, 0);
+    if (apArg1->spWeapon != 0)
     {
-        Object2* value2 = apArg1->m30;
-        apArg1->m30 = 0;
-        if (_InterlockedDecrement((long*)&value2->m8) == 0)
+        NiAVObject* value2 = apArg1->spWeapon;
+        apArg1->spWeapon = 0;
+        if (_InterlockedDecrement((long*)&value2->m_uiRefCount) == 0)
         {
             value2->vf1();
         }
     }
-    if (apArg1->m30 != 0)
+    if (apArg1->spWeapon != 0)
     {
-        Object2* value4 = apArg1->m30;
-        long count1 = _InterlockedDecrement((long*)&apArg1->m30->m8);
+        NiAVObject* value4 = apArg1->spWeapon;
+        long count1 = _InterlockedDecrement((long*)&apArg1->spWeapon->m_uiRefCount);
         if (count1 == 0)
         {
             value4->vf1();
@@ -490,17 +490,17 @@ uint32_t BSCRC32_CRC_NiAVObject_BSIntToType_BSTempEffectWeaponBlood(Key** key, i
 
 // @f4 0x140739580
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectWeaponBlood {
-struct RefObj {
-    virtual ~RefObj();
+struct BSTempEffectWeaponBlood {
+    virtual ~BSTempEffectWeaponBlood();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct NiPtr {
-    RefObj* ptr;
+    BSTempEffectWeaponBlood* ptr;
 
     __forceinline ~NiPtr() {
-        RefObj* p = ptr;
+        BSTempEffectWeaponBlood* p = ptr;
         if (p) {
             long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
             if (c == 0) {
@@ -748,10 +748,10 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // A reference-counted object (count at +8) that deletes itself through its second virtual.
-class RefObject
+class BSTempEffectWeaponBlood
 {
 public:
-	virtual ~RefObject();
+	virtual ~BSTempEffectWeaponBlood();
 	virtual void DeleteThis();
 
 	long DecRefCount()
@@ -768,7 +768,7 @@ public:
 // A counted pointer that releases its object when destroyed.
 struct RefPointer
 {
-	RefObject* m_object;
+	BSTempEffectWeaponBlood* m_object;
 
 	~RefPointer()
 	{
@@ -812,7 +812,7 @@ void HashMap::BSTScatterTableBase_KillTable_BSTempEffectWeaponBlood(void (*a_vis
 			if (entry->m_next)
 			{
 				a_visit(entry, &entry->m_value);
-				RefObject* object = entry->m_value.m_object;
+				BSTempEffectWeaponBlood* object = entry->m_value.m_object;
 				entry->m_next = 0;
 				if (object)
 					object->DecRefCount();
@@ -968,10 +968,10 @@ namespace ns_BSTScatterTableBase_dtor_BSTempEffectWeaponBlood {
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-class RefObj
+class BSTempEffectWeaponBlood
 {
 public:
-    virtual ~RefObj();
+    virtual ~BSTempEffectWeaponBlood();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
@@ -980,7 +980,7 @@ public:
 struct Entry
 {
     void* key;
-    RefObj* value;
+    BSTempEffectWeaponBlood* value;
     Entry* pNext;
 };
 
@@ -998,7 +998,7 @@ struct Table
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-void BSTScatterTableKernel_NoOpFunctor_BSTempEffectWeaponBlood(Entry* apEntry, RefObj** apValue);
+void BSTScatterTableKernel_NoOpFunctor_BSTempEffectWeaponBlood(Entry* apEntry, BSTempEffectWeaponBlood** apValue);
 void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
 void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
 
@@ -1014,7 +1014,7 @@ void BSTScatterTableBase_dtor_BSTempEffectWeaponBlood(Table* apThis)
             if (pEntry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_BSTempEffectWeaponBlood(pEntry, &pEntry->value);
-                RefObj* pObj = pEntry->value;
+                BSTempEffectWeaponBlood* pObj = pEntry->value;
                 pEntry->pNext = 0;
                 if (pObj)
                 {

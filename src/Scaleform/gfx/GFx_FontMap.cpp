@@ -404,7 +404,7 @@ void HashSetBase<FontMapNode, FontMapNodeHash, FontMapNodeAltHash, FontMapAlloca
 
 // @f4 0x1422e4560
 namespace ns_Scaleform_HashSetBase_findIndexAlt_FontMap {
-struct SFString
+struct String
 {
     struct DataDesc
     {
@@ -432,7 +432,7 @@ struct SFString
 
 struct NoCaseKey
 {
-    const SFString* pStr;
+    const String* pStr;
 };
 
 uint64_t Scaleform_String_BernsteinHashFunctionCIS(const void* pdata, uint64_t size, uint64_t seed);
@@ -1188,10 +1188,10 @@ namespace Scaleform
 
 // @f4 0x1422e4990
 namespace ns_Scaleform_GFx_FontMap_MapEntry_ctor {
-struct Object;
+struct MapEntry;
 struct Object2;
 
-struct Object
+struct MapEntry
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
@@ -1207,7 +1207,7 @@ struct Object2
 
 void Scaleform_String_ctor_SF_String(void*, void*);
 
-void* Scaleform_GFx_FontMap_MapEntry_ctor(Object2* apArg1, Object* apArg2)
+void* Scaleform_GFx_FontMap_MapEntry_ctor(Object2* apArg1, MapEntry* apArg2)
 {
     Scaleform_String_ctor_SF_String(apArg1, apArg2);
     apArg1->m8 = apArg2->m8;
@@ -1355,10 +1355,10 @@ void Scaleform_StringLH_HashNode_dtor_FontMap(FontMapNode* object)
 
 // @f4 0x1422e4b30
 namespace ns_Scaleform_GFx_FontMap_dtor {
-struct Object;
+struct FontMap;
 struct Object2;
 
-struct Object
+struct FontMap
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -1385,10 +1385,10 @@ struct Object2
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 extern unsigned char Scaleform_GFx_FontMap_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(FontMap*);
 void Scaleform_HashSetBase_dtor_FontMap(void*);
 
-void Scaleform_GFx_FontMap_dtor(Object* apArg1)
+void Scaleform_GFx_FontMap_dtor(FontMap* apArg1)
 {
     void* value = apArg1->m18;
     apArg1->m0 = Scaleform_GFx_FontMap_vftable;
@@ -1666,7 +1666,7 @@ extern void* Scaleform_Memory_pGlobalHeap;
 void Scaleform_HashSetBase_dtor_FontMap(void* state);
 void Scaleform_RefCountImplCore_dtor(void* state);
 
-struct State
+struct FontMap
 {
     void* vtable;
     uint64_t unk08;
@@ -1674,7 +1674,7 @@ struct State
     void* child;
 };
 
-State* Scaleform_GFx_FontMap_scalar_deleting_dtor(State* state, int flags)
+FontMap* Scaleform_GFx_FontMap_scalar_deleting_dtor(FontMap* state, int flags)
 {
     void* child = state->child;
     state->vtable = &Scaleform_GFx_FontMap_vftable;

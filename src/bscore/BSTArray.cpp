@@ -147,12 +147,12 @@ extern "C" void* MemoryManager_Allocate(void* self, uint32_t count, uint32_t ite
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* data;
-    uint32_t capacity;
+struct BSTArrayHeapAllocator {
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
-extern "C" bool BSTArrayHeapAllocator_Allocate(Cls* self, uint32_t count, uint32_t itemSize)
+extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* self, uint32_t count, uint32_t itemSize)
 {
     uint32_t cap = 4;
     if (count > cap) {
@@ -162,9 +162,9 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(Cls* self, uint32_t count, uint32
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* ptr = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, cap * itemSize, 0, false);
-    self->data = ptr;
+    self->pBuffer = ptr;
     if (ptr != nullptr) {
-        self->capacity = cap;
+        self->iAllocSize = cap;
     }
     return ptr != nullptr;
 }
@@ -216,13 +216,13 @@ extern "C" void* ScrapHeap_Allocate(void* heap, uint32_t size, uint32_t align);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BSScrapArrayAllocator {
     void* heap;
     void* data;
     uint32_t count;
 };
 
-extern "C" bool BSScrapArrayAllocator_Allocate(Cls* self, uint32_t count, uint32_t itemSize)
+extern "C" bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* self, uint32_t count, uint32_t itemSize)
 {
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -363,21 +363,21 @@ bool BSTAlignedHeapArrayAllocatorBase::Reallocate(unsigned char aucAlignment, un
 
 // @f4 0x141b11720
 namespace ns_BSTAlignedHeapArrayAllocatorBase_Deallocate {
-struct Object;
+struct BSTAlignedHeapArrayAllocatorBase;
 
-struct Object
+struct BSTAlignedHeapArrayAllocatorBase
 {
-	unsigned __int64 u0;
-	unsigned int u8;
+	unsigned __int64 pBuffer;
+	unsigned int iAllocSize;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTAlignedHeapArrayAllocatorBase_Deallocate(Object* apThis)
+void BSTAlignedHeapArrayAllocatorBase_Deallocate(BSTAlignedHeapArrayAllocatorBase* apThis)
 {
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->pBuffer;
 	if (v0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -385,12 +385,12 @@ void BSTAlignedHeapArrayAllocatorBase_Deallocate(Object* apThis)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, true);
-	apThis->u0 = 0;
-	apThis->u8 = 0;
+	apThis->pBuffer = 0;
+	apThis->iAllocSize = 0;
 	return;
 	}
-	apThis->u0 = 0;
-	apThis->u8 = 0;
+	apThis->pBuffer = 0;
+	apThis->iAllocSize = 0;
 }
 }   // namespace ns_BSTAlignedHeapArrayAllocatorBase_Deallocate
 
@@ -407,20 +407,20 @@ extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct Result {
-    void* heap;
-    void* unk08;
-    uint32_t unk10;
+struct BSTAlignedScrapArrayAllocatorBase {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
-extern "C" Result* BSTAlignedScrapArrayAllocatorBase_ctor(Result* self)
+extern "C" BSTAlignedScrapArrayAllocatorBase* BSTAlignedScrapArrayAllocatorBase_ctor(BSTAlignedScrapArrayAllocatorBase* self)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    self->heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    self->unk08 = nullptr;
-    self->unk10 = 0;
+    self->pScrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    self->pBuffer = nullptr;
+    self->iAllocSize = 0;
     return self;
 }
 }   // namespace ns_BSTAlignedScrapArrayAllocatorBase_ctor
@@ -507,22 +507,22 @@ extern "C" bool BSTAlignedScrapArrayAllocatorBase_Reallocate(ScrapAlloc* self, u
 
 // @f4 0x141b11960
 namespace ns_BSTAlignedScrapArrayAllocatorBase_Deallocate {
-struct Object;
+struct BSTAlignedScrapArrayAllocatorBase;
 
-struct Object
+struct BSTAlignedScrapArrayAllocatorBase
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 pScrapHeap;
+	unsigned __int64 pBuffer;
+	unsigned int iAllocSize;
 };
 
 void ScrapHeap_Deallocate(unsigned __int64, unsigned __int64);
 
-void BSTAlignedScrapArrayAllocatorBase_Deallocate(Object* apThis)
+void BSTAlignedScrapArrayAllocatorBase_Deallocate(BSTAlignedScrapArrayAllocatorBase* apThis)
 {
-	ScrapHeap_Deallocate(apThis->u0, apThis->u8);
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	ScrapHeap_Deallocate(apThis->pScrapHeap, apThis->pBuffer);
+	apThis->pBuffer = 0;
+	apThis->iAllocSize = 0;
 }
 }   // namespace ns_BSTAlignedScrapArrayAllocatorBase_Deallocate
 

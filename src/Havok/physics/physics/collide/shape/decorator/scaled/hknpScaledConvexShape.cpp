@@ -37,12 +37,12 @@ ConstructedObject* hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag(Const
 
 // @f4 0x1416df4b0
 namespace ns_hknpScaledConvexShapeBase_calcSize {
-struct Obj
+struct hknpScaledConvexShapeBase
 {
     int hknpScaledConvexShapeBase_calcSize();
 };
 
-int Obj::hknpScaledConvexShapeBase_calcSize()
+int hknpScaledConvexShapeBase::hknpScaledConvexShapeBase_calcSize()
 {
     return 0x60;
 }
@@ -134,16 +134,16 @@ void hknpScaledConvexShapeBase::calcAabb(const hkTransformf &transform, hkAabb &
 
 // @f4 0x1416df630
 namespace ns_hknpScaledConvexShapeBase_getNumberOfSupportVertices {
-struct Object;
-struct Object2;
+struct hknpScaledConvexShapeBase;
+struct hknpShape;
 
-struct Object
+struct hknpScaledConvexShapeBase
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -157,9 +157,9 @@ struct Object2
 };
 
 
-void hknpScaledConvexShapeBase_getNumberOfSupportVertices(Object* apArg1)
+void hknpScaledConvexShapeBase_getNumberOfSupportVertices(hknpScaledConvexShapeBase* apArg1)
 {
-    apArg1->m30->vf8();
+    apArg1->m_coreShape->vf8();
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getNumberOfSupportVertices
 
@@ -303,16 +303,16 @@ void hknpScaledConvexShapeBase::convertVertexIdsToVertices(unsigned char const *
 
 // @f4 0x1416dfad0
 namespace ns_hknpScaledConvexShapeBase_getNumberOfFaces {
-struct Object;
-struct Object2;
+struct hknpScaledConvexShapeBase;
+struct hknpShape;
 
-struct Object
+struct hknpScaledConvexShapeBase
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -330,9 +330,9 @@ struct Object2
 };
 
 
-void hknpScaledConvexShapeBase_getNumberOfFaces(Object* apArg1)
+void hknpScaledConvexShapeBase_getNumberOfFaces(hknpScaledConvexShapeBase* apArg1)
 {
-    apArg1->m30->vf12();
+    apArg1->m_coreShape->vf12();
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getNumberOfFaces
 
@@ -1086,25 +1086,25 @@ hknpScaledConvexShape::hknpScaledConvexShape(const hknpConvexShape* childShape, 
 
 // @f4 0x1416e2ad0
 namespace ns_hknpScaledConvexShape_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpScaledConvexShape;
 
-struct Object
+struct hknpScaledConvexShape
 {
     void* m0; // +0x0
     uint8_t pad8[0x58];
-    void* m60; // +0x60
-    void* m68; // +0x68
+    void* m_mutationSignals_m_shapeMutated; // +0x60
+    void* m_mutationSignals_m_shapeDestroyed; // +0x68
 };
 
 extern unsigned char hknpScaledConvexShape_vftable[];
 void hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hknpScaledConvexShape_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hknpScaledConvexShape_ctor_hkFinishLoadedObjectFlag(hknpScaledConvexShape* apArg1)
 {
     hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag(apArg1);
     apArg1->m0 = hknpScaledConvexShape_vftable;
-    apArg1->m60 = 0;
-    apArg1->m68 = 0;
+    apArg1->m_mutationSignals_m_shapeMutated = 0;
+    apArg1->m_mutationSignals_m_shapeDestroyed = 0;
     return apArg1;
 }
 }   // namespace ns_hknpScaledConvexShape_ctor_hkFinishLoadedObjectFlag
@@ -1608,16 +1608,16 @@ hknpShapeKeyMask* hknpScaledConvexShapeBase::createShapeKeyMask() const
 
 // @f4 0x1416e33c0
 namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_getHits {
-struct Object;
-struct Object2;
+struct hknpScaledConvexShapeScaleAndTransformCollector;
+struct hknpCollisionQueryCollector;
 
-struct Object
+struct hknpScaledConvexShapeScaleAndTransformCollector
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hknpCollisionQueryCollector* m_childCollector; // +0x58
 };
 
-struct Object2
+struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
@@ -1629,24 +1629,24 @@ struct Object2
 };
 
 
-void hknpScaledConvexShapeScaleAndTransformCollector_getHits(Object* apArg1)
+void hknpScaledConvexShapeScaleAndTransformCollector_getHits(hknpScaledConvexShapeScaleAndTransformCollector* apArg1)
 {
-    apArg1->m58->vf6();
+    apArg1->m_childCollector->vf6();
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_getHits
 
 // @f4 0x1416e33d0
 namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_getNumHits {
-struct Object;
-struct Object2;
+struct hknpScaledConvexShapeScaleAndTransformCollector;
+struct hknpCollisionQueryCollector;
 
-struct Object
+struct hknpScaledConvexShapeScaleAndTransformCollector
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hknpCollisionQueryCollector* m_childCollector; // +0x58
 };
 
-struct Object2
+struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
@@ -1657,20 +1657,20 @@ struct Object2
 };
 
 
-void hknpScaledConvexShapeScaleAndTransformCollector_getNumHits(Object* apArg1)
+void hknpScaledConvexShapeScaleAndTransformCollector_getNumHits(hknpScaledConvexShapeScaleAndTransformCollector* apArg1)
 {
-    apArg1->m58->vf5();
+    apArg1->m_childCollector->vf5();
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_getNumHits
 
 // @f4 0x1416e33e0
 namespace ns_hknpScaledConvexShapeBase_getType {
-struct Obj
+struct hknpScaledConvexShapeBase
 {
     int hknpScaledConvexShapeBase_getType();
 };
 
-int Obj::hknpScaledConvexShapeBase_getType()
+int hknpScaledConvexShapeBase::hknpScaledConvexShapeBase_getType()
 {
     return 0xb;
 }
@@ -1678,16 +1678,16 @@ int Obj::hknpScaledConvexShapeBase_getType()
 
 // @f4 0x1416e33f0
 namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_hasHit {
-struct Object;
-struct Object2;
+struct hknpScaledConvexShapeScaleAndTransformCollector;
+struct hknpCollisionQueryCollector;
 
-struct Object
+struct hknpScaledConvexShapeScaleAndTransformCollector
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hknpCollisionQueryCollector* m_childCollector; // +0x58
 };
 
-struct Object2
+struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
@@ -1697,9 +1697,9 @@ struct Object2
 };
 
 
-void hknpScaledConvexShapeScaleAndTransformCollector_hasHit(Object* apArg1)
+void hknpScaledConvexShapeScaleAndTransformCollector_hasHit(hknpScaledConvexShapeScaleAndTransformCollector* apArg1)
 {
-    apArg1->m58->vf4();
+    apArg1->m_childCollector->vf4();
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_hasHit
 
@@ -1813,16 +1813,16 @@ void hknpScaledConvexShapeBase::init(hknpConvexShape const* childShape, hkVector
 
 // @f4 0x1416e3510
 namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_reset {
-struct Object;
-struct Object2;
+struct hknpScaledConvexShapeScaleAndTransformCollector;
+struct hknpCollisionQueryCollector;
 
-struct Object
+struct hknpScaledConvexShapeScaleAndTransformCollector
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    hknpCollisionQueryCollector* m_childCollector; // +0x58
 };
 
-struct Object2
+struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
@@ -1830,9 +1830,9 @@ struct Object2
 };
 
 
-void hknpScaledConvexShapeScaleAndTransformCollector_reset(Object* apArg1)
+void hknpScaledConvexShapeScaleAndTransformCollector_reset(hknpScaledConvexShapeScaleAndTransformCollector* apArg1)
 {
-    apArg1->m58->vf2();
+    apArg1->m_childCollector->vf2();
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_reset
 

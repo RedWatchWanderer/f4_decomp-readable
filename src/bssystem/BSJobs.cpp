@@ -17,7 +17,7 @@
 // @f4 0x141b50290
 namespace ns_BSJobs_JobList_ctor {
 // The object allocated and registered here.  src: reasoned name
-struct Object {
+struct JobListLocal {
     char pad00[0xc8];
     uint32_t fieldc8;   // +0xc8
 };
@@ -26,19 +26,19 @@ extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 
 extern "C" void MemoryManager_UpdateInitState(void* manager, int32_t* state);
-extern "C" Object* BSJobs_JobListLocal_ctor(Object* object, void* a2, bool a3, int32_t a4,
+extern "C" JobListLocal* BSJobs_JobListLocal_ctor(JobListLocal* object, void* a2, bool a3, int32_t a4,
                                  uint32_t a5, uint32_t a6, uint64_t a8, bool a9);
-extern "C" void BSJobs_JobListLocal_Register(Object** out);
+extern "C" void BSJobs_JobListLocal_Register(JobListLocal** out);
 
 // Allocates and constructs the object, applies the flag and registers it.
 // src: reasoned name
-Object** BSJobs_JobList_ctor(Object** out, void* arName, bool aPriority, int32_t aNumThreads,
+JobListLocal** BSJobs_JobList_ctor(JobListLocal** out, void* arName, bool aPriority, int32_t aNumThreads,
                        uint32_t auiMaxJobs, uint32_t auiMaxSyncs, bool abStatic, uint64_t apEventFlag, bool abFavorSecondaryIfAvailable)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    Object* object = (Object*)((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(0xd0, 0, false);
+    JobListLocal* object = (JobListLocal*)((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(0xd0, 0, false);
     if (object != NULL)
         object = BSJobs_JobListLocal_ctor(object, arName, aPriority, aNumThreads, auiMaxJobs, auiMaxSyncs, apEventFlag, abFavorSecondaryIfAvailable);
 
@@ -63,11 +63,11 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct JobList {
     void* head;
 };
 
-extern "C" void BSJobs_JobList_dtor(Cls* self)
+extern "C" void BSJobs_JobList_dtor(JobList* self)
 {
     BSJobs_JobListLocal_Free(self);
     void* node = self->head;
@@ -92,21 +92,21 @@ void BSJobs_JobList_InsertSyncPoint(void* apArg1)
 // @f4 0x141b50490
 namespace ns_BSJobs_JobList_SetConcurrencyParameters {
 // src: reasoned layout of the shared state
-struct State {
+struct JobListLocal {
     char unk00[0xc4];
     unsigned int count;  // c4
     char unkc8[4];
     unsigned char mode;  // cc
 };
 
-struct Handle {
-    State* state;  // 00
+struct JobList {
+    JobListLocal* pJob;  // 00
 };
 
 // src: reasoned; sets the mode and the count (capped at 32). Name unknown.
-void BSJobs_JobList_SetConcurrencyParameters(const Handle* handle, unsigned char mode, unsigned int count)
+void BSJobs_JobList_SetConcurrencyParameters(const JobList* handle, unsigned char mode, unsigned int count)
 {
-    State* state = handle->state;
+    JobListLocal* state = handle->pJob;
     state->mode = mode;
     state->count = count < 0x20 ? count : 0x20;
 }
@@ -115,17 +115,17 @@ void BSJobs_JobList_SetConcurrencyParameters(const Handle* handle, unsigned char
 // @f4 0x141b504c0
 namespace ns_BSJobs_JobList_GetSingleThreaded {
 // src: reasoned layout of the shared state
-struct State {
+struct JobListLocal {
     char unk00[0xc4];
     unsigned int count;  // c4
 };
 
-struct Handle {
-    State* state;  // 00
+struct JobList {
+    JobListLocal* state;  // 00
 };
 
 // src: reasoned; 1 when the count is zero. Name unknown.
-int BSJobs_JobList_GetSingleThreaded(const Handle* handle)
+int BSJobs_JobList_GetSingleThreaded(const JobList* handle)
 {
     return handle->state->count == 0;
 }
@@ -156,21 +156,21 @@ int BSJobs_JobList_GetNumPendingJobsInList(Owner* self)
 
 // @f4 0x141b504f0
 namespace ns_BSJobs_JobList_GetNumUsedThreads {
-struct Object;
-struct Type1_0;
+struct JobList;
+struct JobListLocal;
 
-struct Object
+struct JobList
 {
-	Type1_0* p0;
+	JobListLocal* p0;
 };
 
-struct Type1_0
+struct JobListLocal
 {
 	char pad00[0xc4];
 	unsigned int uc4;
 };
 
-unsigned int BSJobs_JobList_GetNumUsedThreads(Object* apThis)
+unsigned int BSJobs_JobList_GetNumUsedThreads(JobList* apThis)
 {
 
 	return apThis->p0->uc4;
@@ -183,13 +183,13 @@ struct BSJobs_JobList_Submit_Object;
 void BSJobs_JobListLocal_Submit(BSJobs_JobList_Submit_Object* a, BSJobs_JobList_Submit_Object* b);
 
 // Reasoned: a reference; calls BSJobs_JobListLocal_Submit with its object and the other reference's object (or NULL).
-struct BSJobs_JobList_Submit_Ref
+struct JobList
 {
     BSJobs_JobList_Submit_Object* object;
-    void BSJobs_JobList_Submit(const BSJobs_JobList_Submit_Ref* other) const;
+    void BSJobs_JobList_Submit(const JobList* other) const;
 };
 
-void BSJobs_JobList_Submit_Ref::BSJobs_JobList_Submit(const BSJobs_JobList_Submit_Ref* other) const
+void JobList::BSJobs_JobList_Submit(const JobList* other) const
 {
     BSJobs_JobListLocal_Submit(object, other ? other->object : NULL);
 }
@@ -210,12 +210,12 @@ void BSJobs_JobList_Wait(void** apThis)
 namespace ns_BSJobs_JobList_TryWait {
 bool BSJobs_JobListLocal_TryWait(void* state);
 
-struct Handle {
+struct JobList {
     void* state;  // 00
 };
 
 // src: reasoned; BSJobs_JobListLocal_TryWait on the state, or true without one. Name unknown.
-bool BSJobs_JobList_TryWait(const Handle* handle)
+bool BSJobs_JobList_TryWait(const JobList* handle)
 {
     void* state = handle->state;
     if (state) {
@@ -238,20 +238,20 @@ void BSJobs_JobList_Reset(void** apThis)
 
 // @f4 0x141b50580
 namespace ns_BSJobs_JobList_IsSubmitted {
-struct Object
+struct JobListLocal
 {
     uint8_t unknown000[0xC8];
     uint32_t flags;
 };
 
-struct Wrapper
+struct JobList
 {
-    Object* object;
+    JobListLocal* object;
 };
 
-bool BSJobs_JobList_IsSubmitted(const Wrapper* wrapper)
+bool BSJobs_JobList_IsSubmitted(const JobList* wrapper)
 {
-    Object* object = wrapper->object;
+    JobListLocal* object = wrapper->object;
     uint32_t flags = object->flags;
     flags >>= 1;
     return (uint8_t)~flags & 1;
@@ -342,13 +342,13 @@ extern uint32_t BSJobs_iNumPhysicalCpuCores;
 extern uint32_t BSJobs_iNumLogicalCpuCores;
 extern uint32_t BSJobs_iNumCpuPackages;
 
-struct JobSystem
+struct ThreadProperties
 {
     void BSJobs_InitSystem(uint32_t a_arg, uint32_t a_threadCount);
     void BSJobs_JobThread_InitThreads(uint32_t a_arg, uint32_t a_threadCount);
 };
 
-void JobSystem::BSJobs_InitSystem(uint32_t a_arg, uint32_t a_threadCount)
+void ThreadProperties::BSJobs_InitSystem(uint32_t a_arg, uint32_t a_threadCount)
 {
     uint32_t threads = a_threadCount;
     if (a_threadCount - 1 > 0x1f) {
@@ -408,15 +408,15 @@ int BSJobs_GetNumJobThreads(void)
 // @f4 0x141b50750
 namespace ns_BSJobs_GetJobThread {
 // src: reasoned; a 0xa78-byte slot
-struct Slot {
+struct BSThread {
     char data[0xa78];
 };
 
 extern unsigned int BSJobs_JobThread_uiNumJobThreads;
-extern Slot BSJobs_JobThread_ThreadA[];
+extern BSThread BSJobs_JobThread_ThreadA[];
 
 // src: reasoned; the global slot for the index, or null past the count. Name unknown.
-Slot* BSJobs_GetJobThread(unsigned int index)
+BSThread* BSJobs_GetJobThread(unsigned int index)
 {
     if (index < BSJobs_JobThread_uiNumJobThreads) {
         return &BSJobs_JobThread_ThreadA[index];
@@ -933,12 +933,12 @@ int32_t BSJobs_lambda_20c53c2e_operator_call(void* unused, const void** value)
 namespace ns_BSJobs_lambda_20c53c2e_helper_func_cdecl {
 void BSJobs_JobListLocal_Wait(void* state);
 
-struct Handle {
+struct JobList {
     void* state;  // 00
 };
 
 // src: reasoned; BSJobs_JobListLocal_Wait on the held state when there is one; returns 1. Name unknown.
-int BSJobs_lambda_20c53c2e_helper_func_cdecl(const Handle* handle)
+int BSJobs_lambda_20c53c2e_helper_func_cdecl(const JobList* handle)
 {
     void* state = handle->state;
     if (state) {
@@ -2176,12 +2176,12 @@ void BSYield(void)
 // @f4 0x141b52cc0
 namespace ns_BSJobs_JobThread_SubmitRingBuffer_BufferAt {
 // src: reasoned; a 64-byte entry
-struct Entry {
+struct SubmitRingBuffer {
     char data[0x40];
 };
 
 // src: reasoned; address of entry i (a byte index). Name unknown.
-Entry* BSJobs_JobThread_SubmitRingBuffer_BufferAt(Entry* table, unsigned char i)
+SubmitRingBuffer* BSJobs_JobThread_SubmitRingBuffer_BufferAt(SubmitRingBuffer* table, unsigned char i)
 {
     return &table[i];
 }
@@ -2413,28 +2413,28 @@ void JobListLocal::Free(JobList *apJobList) {
 
 // @f4 0x141b53120
 namespace ns_BSJobs_JobThread_InitThreads {
-struct Triple {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
+struct ThreadProperties {
+    uint32_t eStackSize;
+    uint32_t uiAffinity;
+    uint32_t iPriority;
 };
 
 struct Slot {
     char data[0xa78];
 };
 
-extern Triple BSJobs_DefaultThreadPropertiesA[];
+extern ThreadProperties BSJobs_DefaultThreadPropertiesA[];
 extern Slot BSJobs_JobThread_ThreadA[];
 extern uint32_t BSJobs_JobThread_uiNumJobThreads;
 
 void BSJobs_JobThread_Start(Slot* slot, uint32_t a, uint32_t b, uint32_t c, uint32_t index);
 
-void BSJobs_JobThread_InitThreads(Triple* entries, uint32_t count, uint32_t total)
+void BSJobs_JobThread_InitThreads(ThreadProperties* entries, uint32_t count, uint32_t total)
 {
     BSJobs_JobThread_uiNumJobThreads = total;
     for (uint32_t i = 0; i < BSJobs_JobThread_uiNumJobThreads; i++) {
-        const Triple* src = (i < count) ? &entries[i] : &BSJobs_DefaultThreadPropertiesA[i];
-        BSJobs_JobThread_Start(&BSJobs_JobThread_ThreadA[i], src->a, src->b, src->c, i);
+        const ThreadProperties* src = (i < count) ? &entries[i] : &BSJobs_DefaultThreadPropertiesA[i];
+        BSJobs_JobThread_Start(&BSJobs_JobThread_ThreadA[i], src->eStackSize, src->uiAffinity, src->iPriority, i);
     }
 }
 }   // namespace ns_BSJobs_JobThread_InitThreads
@@ -2539,7 +2539,7 @@ void BSJobs_JobListPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, ui
 namespace ns_BSJobs_JobThread_SubmitRingBuffer_Next {
 void BSJobs_JobThread_SubmitRingBuffer_AdvanceCursor();
 
-struct Desc
+struct SubmitJobDesc
 {
     uint8_t data[0x18];
     int count; // +0x18
@@ -2548,15 +2548,15 @@ struct Desc
 
 struct SubmitRingBuffer
 {
-    Desc BufferA[256]; // +0x0
+    SubmitJobDesc BufferA[256]; // +0x0
     uint64_t Cursor[8]; // +0x4000
     volatile uint64_t Committed; // +0x4040
     uint64_t Claimed; // +0x4080
 };
 
-Desc* BSJobs_JobThread_SubmitRingBuffer_Next(SubmitRingBuffer* this_, uint64_t* arLocalCursor)
+SubmitJobDesc* BSJobs_JobThread_SubmitRingBuffer_Next(SubmitRingBuffer* this_, uint64_t* arLocalCursor)
 {
-    Desc* result = 0;
+    SubmitJobDesc* result = 0;
     BSJobs_JobThread_SubmitRingBuffer_AdvanceCursor();
     uint64_t committed = this_->Committed;
     while (*arLocalCursor != committed && result == 0)
@@ -2776,11 +2776,11 @@ void BSJobs::JobThread::OnSubmit(BSJobs::JobListLocal* apJobList)
 
 // @f4 0x141b53750
 namespace ns_BSJobs_JobListLocal_Register {
-struct Object {
-    void* unk00;
+struct BSFixedString {
+    void* pData;
 };
 
-struct SourceObject {
+struct JobListLocal {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -2793,20 +2793,20 @@ struct SourceObject {
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    Object name;
+    BSFixedString name;
 };
 
-struct Record {
-    SourceObject* unk00;
+struct JobList {
+    JobListLocal* pJob;
 };
 
-void BSFixedString_ctor_char(Object* str, const char* text);
-void BSFixedString_ctor_2(Object* dest, const Object* src);
-void BSFixedString_dtor(Object* str);
-void BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_ForEach_lambda_037b9db9(BSTArrayHeapAllocator* allocator, const Object* name);
+void BSFixedString_ctor_char(BSFixedString* str, const char* text);
+void BSFixedString_ctor_2(BSFixedString* dest, const BSFixedString* src);
+void BSFixedString_dtor(BSFixedString* str);
+void BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_ForEach_lambda_037b9db9(BSTArrayHeapAllocator* allocator, const BSFixedString* name);
 void atexit_atonexit(const char* id);
 
-extern Object BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern char str_empty;
 extern char atexit_BSFixedString_QEmptyString_empty;
@@ -2815,10 +2815,10 @@ extern uint32_t BSJobs_JobListLocal_JobListA_iAllocSize;
 extern BSTArrayBase BSJobs_JobListLocal_JobListA_iSize;
 extern uint32_t BSJobs_JobListLocal_RegisterLock;
 
-void BSJobs_JobListLocal_Register(Record* record)
+void BSJobs_JobListLocal_Register(JobList* record)
 {
-    SourceObject* object = record->unk00;
-    Object* name;
+    JobListLocal* object = record->pJob;
+    BSFixedString* name;
     if (object != nullptr)
     {
         name = &object->name;
@@ -2850,7 +2850,7 @@ void BSJobs_JobListLocal_Register(Record* record)
     }
     _mm_mfence();
 
-    Object local;
+    BSFixedString local;
     BSFixedString_ctor_2(&local, name);
     BSTArray_BSJobs_JobList_BSTArrayHeapAllocator_ForEach_lambda_037b9db9(&BSJobs_JobListLocal_JobListA, &local);
     BSFixedString_dtor(&local);
@@ -3199,7 +3199,7 @@ extern "C" uint8_t BSJobs_JobThread_SecondaryNewWorkSema[];
 extern "C" uint8_t BSJobs_JobThread_PrimaryRingBuffer[];
 extern "C" uint8_t BSJobs_JobThread_PrimaryNewWorkSema[];
 
-struct Cls {
+struct JobThread {
     uint8_t unk00[0xa50];
     void* unk_a50;
     void* unk_a58;
@@ -3207,14 +3207,14 @@ struct Cls {
     uint32_t unk_a70;
 };
 
-extern "C" void BSJobs_JobThread_Start(Cls* self, uint32_t a, uint32_t b, uint32_t c, uint32_t index)
+extern "C" void BSJobs_JobThread_Start(JobThread* self, uint32_t a, uint32_t b, uint32_t c, uint32_t index)
 {
     char buffer[0x20];
     self->unk_a70 = index;
     BSsprintf_char_uint64(buffer, 0x20, reinterpret_cast<const char*>(str_JobThread_u), index);
     void* fn = BSJobs_pInitCallback;
     if (fn != nullptr) {
-        reinterpret_cast<void(*)(Cls*, uint32_t)>(fn)(self, index);
+        reinterpret_cast<void(*)(JobThread*, uint32_t)>(fn)(self, index);
     }
     if (index >= 6) {
         self->unk_a58 = BSJobs_JobThread_SecondaryRingBuffer;

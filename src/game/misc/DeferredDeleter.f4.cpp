@@ -235,14 +235,14 @@ struct Target
 
 void QueueWithOverflow_NiPointer_BSCloneReserver_64_Push(void* self, RefObject** p) throw();
 
-class Owner
+class IDDQueueCollection
 {
 public:
     virtual bool Check();
     void IDDQueueCollection_AddToQueue_BSCloneReserver(RefObject** p, Target* target);
 };
 
-void Owner::IDDQueueCollection_AddToQueue_BSCloneReserver(RefObject** p, Target* target)
+void IDDQueueCollection::IDDQueueCollection_AddToQueue_BSCloneReserver(RefObject** p, Target* target)
 {
     if (Check())
     {
@@ -349,14 +349,14 @@ struct Target
 
 void QueueWithOverflow_NiPointer_QueuedFile_64_Push(void* self, RefObject** p) throw();
 
-class Owner
+class IDDQueueCollection
 {
 public:
     virtual bool Check();
     void IDDQueueCollection_AddToQueue_QueuedFile(RefObject** p, Target* target);
 };
 
-void Owner::IDDQueueCollection_AddToQueue_QueuedFile(RefObject** p, Target* target)
+void IDDQueueCollection::IDDQueueCollection_AddToQueue_QueuedFile(RefObject** p, Target* target)
 {
     if (Check())
     {
@@ -5225,8 +5225,8 @@ struct LockGuard {
     }
 };
 
-struct S140d33a00Node {
-    uint64_t a;
+struct MovieResource {
+    uint64_t pTextureSet;
     uint64_t b;
 };
 
@@ -5240,18 +5240,18 @@ struct S140d33a00 {
     uint64_t m_o588;
 };
 
-S140d33a00Node* BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(uint64_t* a1);
-void BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(uint64_t* a1, S140d33a00Node* a2);
-S140d33a00Node* BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(uint64_t* a1);
+MovieResource* BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(uint64_t* a1);
+void BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(uint64_t* a1, MovieResource* a2);
+MovieResource* BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(uint64_t* a1);
 
-void QueueWithOverflow_MovieResource_4_Push(S140d33a00* self, const S140d33a00Node* aItem) {
-    S140d33a00Node* node = BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(&self->m_o300);
+void QueueWithOverflow_MovieResource_4_Push(S140d33a00* self, const MovieResource* aItem) {
+    MovieResource* node = BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(&self->m_o300);
     if (node) {
         *node = *aItem;
         BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(&self->m_o80, node);
     } else {
         LockGuard guard(&self->m_o580);
-        S140d33a00Node* node2 = BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(&self->m_o588);
+        MovieResource* node2 = BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(&self->m_o588);
         if (node2) {
             *node2 = *aItem;
         }

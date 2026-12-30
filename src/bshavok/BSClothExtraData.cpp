@@ -163,7 +163,7 @@ bool BSClothExtraData_ReleaseInstances(char* object)
 namespace ns_BSClothExtraData_HasWorld {
 // BSClothExtraData_HasWorld: whether the pointer at +0x78 is set.
 // src: reasoned (name unknown)
-struct Object {
+struct BSClothExtraData {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -184,7 +184,7 @@ struct Object {
     bool BSClothExtraData_HasWorld();
 };
 
-bool Object::BSClothExtraData_HasWorld()
+bool BSClothExtraData::BSClothExtraData_HasWorld()
 {
     return value != 0;
 }
@@ -451,21 +451,21 @@ class Target;
 
 extern "C" void BSClothUtils_ScaleSkinBones(Entry* entry, Target* target);
 
-class EntryArray
+class BSClothExtraData
 {
 public:
     void BSClothExtraData_ScaleSkinBones(Target* target);
 
     uint8_t unknown000[0x60];
-    Entry** entries;
+    Entry** ClothInstanceA_pBuffer;
     uint8_t unknown068[0x8];
-    uint32_t count;
+    uint32_t ClothInstanceA_iSize;
 };
 
-void EntryArray::BSClothExtraData_ScaleSkinBones(Target* target)
+void BSClothExtraData::BSClothExtraData_ScaleSkinBones(Target* target)
 {
-    Entry** current = count == 0 ? 0 : entries;
-    Entry** end = count == 0 ? 0 : entries + count;
+    Entry** current = ClothInstanceA_iSize == 0 ? 0 : ClothInstanceA_pBuffer;
+    Entry** end = ClothInstanceA_iSize == 0 ? 0 : ClothInstanceA_pBuffer + ClothInstanceA_iSize;
     for (; current != end; ++current)
     {
         Entry* entry = *current;
@@ -605,7 +605,7 @@ struct NodeGroup
     int32_t nodeCount;
 };
 
-struct NodeGraph
+struct BSClothExtraData
 {
     uint8_t graphState[0x60];
     EntryArray<NodeGroup*> groups;
@@ -613,7 +613,7 @@ struct NodeGraph
     void BSClothExtraData_SetSettleOnTransitionToSim(bool enabled);
 };
 
-void NodeGraph::BSClothExtraData_SetSettleOnTransitionToSim(bool enabled)
+void BSClothExtraData::BSClothExtraData_SetSettleOnTransitionToSim(bool enabled)
 {
     const uint32_t count = groups.count;
     NodeGroup** current = groups.Iterator(0, count);
@@ -802,7 +802,7 @@ void CreateNS_BSClothExtraData_Create(void)
 // @f4 0x141da7ed0
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add_hclClothData {
 // An object whose low 16 bits at +08 hold the reference count.
-class RefCountedObject {
+class hclClothData {
 public:
     virtual void Unk00();
 
@@ -822,7 +822,7 @@ public:
 // A pointer that holds a reference while the object is live.
 class RefCountedPointer {
 public:
-    RefCountedPointer(RefCountedObject* newObject)
+    RefCountedPointer(hclClothData* newObject)
     {
         if (newObject && (uint16_t)(newObject->refCount >> 16) != 0) {
             newObject->IncRef();
@@ -830,13 +830,13 @@ public:
         object = newObject;
     }
 
-    RefCountedObject* object;
+    hclClothData* object;
 };
 
 struct RefCountedPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-uint32_t BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add_hclClothData(RefCountedPointerArray* array, RefCountedObject* item)
+uint32_t BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add_hclClothData(RefCountedPointerArray* array, hclClothData* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(RefCountedPointer));
@@ -850,7 +850,7 @@ uint32_t BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add_hclClothData(R
 // @f4 0x141da7f60
 namespace ns_BSTArray_Add_hclClothInstance {
 // An object whose low 16 bits at +08 hold the reference count.
-class RefCountedObject {
+class hclClothInstance {
 public:
     virtual void Unk00();
 
@@ -870,7 +870,7 @@ public:
 // A pointer that holds a reference while the object is live.
 class RefCountedPointer {
 public:
-    RefCountedPointer(RefCountedObject* newObject)
+    RefCountedPointer(hclClothInstance* newObject)
     {
         if (newObject && (uint16_t)(newObject->refCount >> 16) != 0) {
             newObject->IncRef();
@@ -878,13 +878,13 @@ public:
         object = newObject;
     }
 
-    RefCountedObject* object;
+    hclClothInstance* object;
 };
 
 struct RefCountedPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-uint32_t BSTArray_Add_hclClothInstance(RefCountedPointerArray* array, RefCountedObject* item)
+uint32_t BSTArray_Add_hclClothInstance(RefCountedPointerArray* array, hclClothInstance* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(RefCountedPointer));
@@ -1710,16 +1710,16 @@ union RefWord {
 };
 
 // A reference-counted object referenced by one element.  src: reasoned name
-struct RefObject {
+struct hkReferencedObject {
     uint8_t m_pad00[0x08];
     RefWord m_uRefWord;  // +0x08
 };
 
 // One 0x18-byte element of the destination array.  src: reasoned name
-struct Element {
+struct NamedVariant {
     uint8_t m_member00[0x08];  // +0x00
     uint8_t m_member08[0x08];  // +0x08
-    RefObject* m_pField10;     // +0x10
+    hkReferencedObject* m_variant;     // +0x10
 };
 
 // Atomically increments the low 16 bits of the word, preserving the high 16.
@@ -1735,7 +1735,7 @@ static void IncrementRef(volatile long* word)
 }
 
 // src: reasoned name — fills count elements with copies of one element.
-void hkArrayUtil_constructWithCopy_hkRootLevelContainer_NamedVariant(Element* destination, int32_t count, const Element* source)
+void hkArrayUtil_constructWithCopy_hkRootLevelContainer_NamedVariant(NamedVariant* destination, int32_t count, const NamedVariant* source)
 {
     int64_t remaining = count;
     if (count <= 0)
@@ -1746,14 +1746,14 @@ void hkArrayUtil_constructWithCopy_hkRootLevelContainer_NamedVariant(Element* de
             hkStringPtr_ctor_2(destination->m_member00, source->m_member00);
             hkStringPtr_ctor_2(destination->m_member08, source->m_member08);
 
-            RefObject* object = source->m_pField10;
+            hkReferencedObject* object = source->m_variant;
             if (object != NULL && object->m_uRefWord.m_uFlags != 0)
                 IncrementRef(&object->m_uRefWord.m_iWord);
 
-            destination->m_pField10 = source->m_pField10;
+            destination->m_variant = source->m_variant;
         }
 
-        destination = (Element*)((char*)destination + 0x18);
+        destination = (NamedVariant*)((char*)destination + 0x18);
     } while (--remaining != 0);
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkRootLevelContainer_NamedVariant
@@ -1788,10 +1788,10 @@ void* BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x141da9030
 namespace ns_hkRootLevelContainer_NamedVariant_ctor_BSClothExtraData {
-struct Object;
+struct NamedVariant;
 struct Object2;
 
-struct Object
+struct NamedVariant
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -1824,7 +1824,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkRootLevelContainer_NamedVariant_ctor_BSClothExtraData(Object2* apArg1, Object* apArg2)
+void* hkRootLevelContainer_NamedVariant_ctor_BSClothExtraData(Object2* apArg1, NamedVariant* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
     hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
@@ -2152,18 +2152,18 @@ struct Member28
 	char data[0x8];
 };
 
-struct Object
+struct BSInstantiationUtil
 {
 	void** pVtable;
 	char pad08[0x20];
-	Member28 k28;
+	Member28 MeshA;
 };
 void BSTObjectArena_dtor_BSClothUtils(void* apThis);
 extern void* hkBaseObject_vftable[];
 
-void BSClothUtils_BSInstantiationUtil_dtor(Object* apThis)
+void BSClothUtils_BSInstantiationUtil_dtor(BSInstantiationUtil* apThis)
 {
-	BSTObjectArena_dtor_BSClothUtils(&apThis->k28);
+	BSTObjectArena_dtor_BSClothUtils(&apThis->MeshA);
 	apThis->pVtable = hkBaseObject_vftable;
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_dtor

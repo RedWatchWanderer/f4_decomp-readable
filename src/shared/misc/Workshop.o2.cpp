@@ -122,39 +122,39 @@ PairB220* BSTScatterTableBase_ConstIterator_ctor_PowerUtils_GridConnection(PairB
 // @f4 0x140235cc0
 namespace ns_Workshop_DeletedItemInfo_ctor {
 // A pair of 32-bit values at +0x0 and +0x4.
-struct IntPair
+struct DeletedItemInfo
 {
-	int m_first;   // 00
-	int m_second;  // 04
+	int uiFormID;   // 00
+	int uiCount;  // 04
 
-	IntPair* Workshop_DeletedItemInfo_ctor(int a_first, int a_second);
+	DeletedItemInfo* Workshop_DeletedItemInfo_ctor(int a_first, int a_second);
 };
 
 // Sets both values and returns the pair.
-IntPair* IntPair::Workshop_DeletedItemInfo_ctor(int a_first, int a_second)
+DeletedItemInfo* DeletedItemInfo::Workshop_DeletedItemInfo_ctor(int a_first, int a_second)
 {
-	m_first = a_first;
-	m_second = a_second;
+	uiFormID = a_first;
+	uiCount = a_second;
 	return this;
 }
 }   // namespace ns_Workshop_DeletedItemInfo_ctor
 
 // @f4 0x140235cd0
 namespace ns_hknpCollisionFilter_FilterInput_ctor {
-struct Object
+struct FilterInput
 {
-	unsigned short u0;
+	unsigned short m_filterData_m_materialId;
 	char pad02[0x2];
-	unsigned int u4;
-	unsigned __int64 u8;
+	unsigned int m_filterData_m_collisionFilterInfo;
+	unsigned __int64 m_filterData_m_userData;
 };
 
 
-Object* hknpCollisionFilter_FilterInput_ctor(Object* apThis)
+FilterInput* hknpCollisionFilter_FilterInput_ctor(FilterInput* apThis)
 {
-	apThis->u0 = 0xffff;
-	apThis->u4 = 0;
-	apThis->u8 = 0;
+	apThis->m_filterData_m_materialId = 0xffff;
+	apThis->m_filterData_m_collisionFilterInfo = 0;
+	apThis->m_filterData_m_userData = 0;
 	return apThis;
 }
 }   // namespace ns_hknpCollisionFilter_FilterInput_ctor
@@ -163,17 +163,17 @@ Object* hknpCollisionFilter_FilterInput_ctor(Object* apThis)
 namespace ns_Workshop_FindMagnetismRefrenceAlongLook_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull; // the default value
 
-struct Object
+struct FindMagnetismRefrenceAlongLook
 {
-    Object* Workshop_FindMagnetismRefrenceAlongLook_ctor();
+    FindMagnetismRefrenceAlongLook* Workshop_FindMagnetismRefrenceAlongLook_ctor();
 
-    uint32_t value; // 0x00
+    uint32_t hMagRefr; // 0x00
 };
 
 // Constructor: starts with the default value.
-Object* Object::Workshop_FindMagnetismRefrenceAlongLook_ctor()
+FindMagnetismRefrenceAlongLook* FindMagnetismRefrenceAlongLook::Workshop_FindMagnetismRefrenceAlongLook_ctor()
 {
-    value = BSUntypedPointerHandle_21_5_hNull;
+    hMagRefr = BSUntypedPointerHandle_21_5_hNull;
     return this;
 }
 }   // namespace ns_Workshop_FindMagnetismRefrenceAlongLook_ctor
@@ -181,8 +181,8 @@ Object* Object::Workshop_FindMagnetismRefrenceAlongLook_ctor()
 // @f4 0x140235d00
 namespace ns_SplineUtils_FindOtherEndpointFunc_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-struct DefaultedRecord { uint32_t identifier; uint32_t value; uint32_t flags; };
-DefaultedRecord *SplineUtils_FindOtherEndpointFunc_ctor(DefaultedRecord *record, const uint32_t *identifier) {
+struct FindOtherEndpointFunc { uint32_t identifier; uint32_t value; uint32_t flags; };
+FindOtherEndpointFunc *SplineUtils_FindOtherEndpointFunc_ctor(FindOtherEndpointFunc *record, const uint32_t *identifier) {
   record->identifier = *identifier; record->value = BSUntypedPointerHandle_21_5_hNull; uint32_t *f = &record->flags; *f = 0;
   return record;
 }
@@ -200,7 +200,7 @@ extern "C" const __m128 g_vectorfConstants_34_m128_f32_0;   // early out hit fra
 
 struct hknpBSWorld;
 
-struct hknpBodyInfo
+struct BodyInfo
 {
     uint32_t bodyId[1];       // 0x00
     uint16_t shapeTag[1];     // 0x04
@@ -214,8 +214,8 @@ struct hknpCollisionResult
     __m128 position;                      // 0x00
     __m128 normal;                        // 0x10
     float fraction;                       // 0x20
-    hknpBodyInfo queryBodyInfo; // 0x28
-    hknpBodyInfo hitBodyInfo;   // 0x40
+    BodyInfo queryBodyInfo; // 0x28
+    BodyInfo hitBodyInfo;   // 0x40
     void* hitResult;                      // 0x58
 
     void clear()
@@ -238,10 +238,10 @@ struct hknpCollisionResult
 };
 
 
-struct LocalForwardCastCollector
+struct ForwardCastCollector
 {
     void* vftable;                              // 0x00
-    uint32_t hints;                             // 0x08
+    uint32_t m_hints;                             // 0x08
     __m128 earlyOutHitFraction;                 // 0x10
     hknpCollisionResult hit;          // 0x20
     hkBool hasHit;                    // 0x80
@@ -255,13 +255,13 @@ struct LocalForwardCastCollector
         hasHit = false;
     }
 
-    LocalForwardCastCollector* Workshop_ForwardCastCollector_ctor(const hknpBSWorld& arWorld);
+    ForwardCastCollector* Workshop_ForwardCastCollector_ctor(const hknpBSWorld& arWorld);
 };
 
-LocalForwardCastCollector* LocalForwardCastCollector::Workshop_ForwardCastCollector_ctor(const hknpBSWorld& arWorld)
+ForwardCastCollector* ForwardCastCollector::Workshop_ForwardCastCollector_ctor(const hknpBSWorld& arWorld)
 {
     vftable = hknpCollisionQueryCollector_vftable;
-    hints = 0;
+    m_hints = 0;
     earlyOutHitFraction = g_vectorfConstants_34_m128_f32_0;
     vftable = hknpClosestHitCollector_vftable;
     hit.clear();
@@ -275,24 +275,24 @@ LocalForwardCastCollector* LocalForwardCastCollector::Workshop_ForwardCastCollec
 // @f4 0x140235e10
 namespace ns_SplineUtils_GatherDirectlyConnectedSplines_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class GatherDirectlyConnectedSplines {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* SplineA_pScrapHeap;          // +0x00
+    void* SplineA_pBuffer;          // +0x08
+    uint32_t SplineA_uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* SplineUtils_GatherDirectlyConnectedSplines_ctor();
+    GatherDirectlyConnectedSplines* SplineUtils_GatherDirectlyConnectedSplines_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::SplineUtils_GatherDirectlyConnectedSplines_ctor()
+GatherDirectlyConnectedSplines* GatherDirectlyConnectedSplines::SplineUtils_GatherDirectlyConnectedSplines_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    SplineA_pScrapHeap = 0;
+    SplineA_pBuffer = 0;
+    SplineA_uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -442,13 +442,13 @@ GroundIntersectCollector* Workshop_GroundIntersectCollector_ctor(GroundIntersect
 
 // @f4 0x140235fd0
 namespace ns_ExamineConfirmMenu_ICallback_ctor {
-struct Obj {
+struct ICallback {
     void* m_vt;
-    void* m_arg;
+    void* pThisMenu;
 };
 
 extern "C" char ExamineConfirmMenu_ICallback_vftable;
-Obj* ExamineConfirmMenu_ICallback_ctor(Obj* self, void* v) { self->m_arg = v; self->m_vt = &ExamineConfirmMenu_ICallback_vftable; return self; }
+ICallback* ExamineConfirmMenu_ICallback_ctor(ICallback* self, void* v) { self->pThisMenu = v; self->m_vt = &ExamineConfirmMenu_ICallback_vftable; return self; }
 }   // namespace ns_ExamineConfirmMenu_ICallback_ctor
 
 // @f4 0x140235ff0
@@ -702,10 +702,10 @@ struct RuntimeArray
 };
 
 struct Reference;
-struct ReferenceState;
-void Workshop_PlacementItemData_Set(ReferenceState* state, Reference* reference);
+struct PlacementItemData;
+void Workshop_PlacementItemData_Set(PlacementItemData* state, Reference* reference);
 
-struct ReferenceState
+struct PlacementItemData
 {
     uint32_t referenceId;
     RuntimeArray attachedObjects;
@@ -713,10 +713,10 @@ struct ReferenceState
     RuntimeArray pendingUpdates;
     void* attachment;
 
-    ReferenceState* Workshop_PlacementItemData_ctor(Reference* reference);
+    PlacementItemData* Workshop_PlacementItemData_ctor(Reference* reference);
 };
 
-ReferenceState* ReferenceState::Workshop_PlacementItemData_ctor(Reference* reference)
+PlacementItemData* PlacementItemData::Workshop_PlacementItemData_ctor(Reference* reference)
 {
     referenceId = 0;
     attachedObjects.Initialize();
@@ -857,29 +857,29 @@ typedef BSTArrayAllocatorFunctor<IndexStorage> IndexAllocatorFunctor;
 void BSTArrayBase_ctor(BSTArrayBase* size);
 
 // A selection over a range of element indices, with its small index array inline.
-struct IndexSelection {
+struct RemoveItemData {
     IndexStorage storage;
     BSTArrayBase size;
-    void* source;
-    uint32_t first;
-    uint32_t length;
-    void* owner;
-    void* filter;
-    void* context;
+    void* pObject;
+    uint32_t iNumber;
+    uint32_t eReason;
+    void* pOtherContainer;
+    void* pDropLoc;
+    void* pRotate;
 };
 
 // Fills in a selection and seeds its index array with the initial index.
-IndexSelection* TESObjectREFR_RemoveItemData_ctor(IndexSelection* selection, void* source, uint32_t first, uint32_t length,
+RemoveItemData* TESObjectREFR_RemoveItemData_ctor(RemoveItemData* selection, void* source, uint32_t first, uint32_t length,
                              uint32_t initialIndex, void* owner, void* filter, void* context)
 {
     selection->storage.capacityAndFlags = 0x80000000u;
     BSTArrayBase_ctor(&selection->size);
-    selection->source = source;
-    selection->owner = owner;
-    selection->filter = filter;
-    selection->first = first;
-    selection->length = length;
-    selection->context = context;
+    selection->pObject = source;
+    selection->pOtherContainer = owner;
+    selection->pDropLoc = filter;
+    selection->iNumber = first;
+    selection->eReason = length;
+    selection->pRotate = context;
 
     if (initialIndex != UINT32_MAX)
     {
@@ -936,28 +936,28 @@ namespace Workshop
 
 // @f4 0x140236640
 namespace ns_Workshop_RequestScrapCallback_ctor {
-struct Object;
-struct Arg2;
+struct RequestScrapCallback;
+struct ContextData;
 
-struct Object
+struct RequestScrapCallback
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 pThisMenu;
 	Member10_Object k10;
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
+	unsigned __int64 pRewardsA;
+	unsigned int Context_LookPos_x;
+	unsigned int Context_LookPos_y;
+	unsigned int Context_LookPos_z;
+	unsigned int Context_LookDir_x;
+	unsigned int Context_LookDir_y;
+	unsigned int Context_LookDir_z;
+	unsigned int Context_fZAngle;
 	char pad3c[0x4];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
+	unsigned __int64 Context_pParentCell;
+	unsigned __int64 Context_pWorldSpace;
 };
 
-struct Arg2
+struct ContextData
 {
 	unsigned int u0;
 	unsigned int u4;
@@ -974,22 +974,22 @@ struct Arg2
 extern void* Workshop_RequestScrapCallback_vftable[];
 void TESObjectREFR_GetHandle(unsigned __int64, void*);
 
-Object* Workshop_RequestScrapCallback_ctor(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2, unsigned __int64 auiArg3)
+RequestScrapCallback* Workshop_RequestScrapCallback_ctor(RequestScrapCallback* apThis, unsigned __int64 auiArg1, ContextData* apArg2, unsigned __int64 auiArg3)
 {
-	apThis->u8 = 0;
+	apThis->pThisMenu = 0;
 	apThis->pVtable = Workshop_RequestScrapCallback_vftable;
 	TESObjectREFR_GetHandle(auiArg1, &apThis->k10);
 	unsigned int v0 = apArg2->u0;
-	apThis->u18 = auiArg3;
-	apThis->u20 = v0;
-	apThis->u24 = apArg2->u4;
-	apThis->u28 = apArg2->u8;
-	apThis->u2c = apArg2->uc;
-	apThis->u30 = apArg2->u10;
-	apThis->u34 = apArg2->u14;
-	apThis->u38 = apArg2->u18;
-	apThis->u40 = apArg2->u20;
-	apThis->u48 = apArg2->u28;
+	apThis->pRewardsA = auiArg3;
+	apThis->Context_LookPos_x = v0;
+	apThis->Context_LookPos_y = apArg2->u4;
+	apThis->Context_LookPos_z = apArg2->u8;
+	apThis->Context_LookDir_x = apArg2->uc;
+	apThis->Context_LookDir_y = apArg2->u10;
+	apThis->Context_LookDir_z = apArg2->u14;
+	apThis->Context_fZAngle = apArg2->u18;
+	apThis->Context_pParentCell = apArg2->u20;
+	apThis->Context_pWorldSpace = apArg2->u28;
 	return apThis;
 }
 }   // namespace ns_Workshop_RequestScrapCallback_ctor
@@ -1255,13 +1255,13 @@ struct BodyInfo
     void* userData;       // 0x10
 };
 
-struct Hit
+struct hknpCollisionResult
 {
     __m128 position;                    // 0x00
     __m128 normal;                      // 0x10
-    float fraction;                     // 0x20
-    BodyInfo queryBodyInfo;   // 0x28
-    BodyInfo hitBodyInfo;     // 0x40
+    float m_fraction;                     // 0x20
+    BodyInfo m_queryBodyInfo;   // 0x28
+    BodyInfo m_hitBodyInfo;     // 0x40
     void* hitResult;                    // 0x58
 };
 
@@ -1274,52 +1274,52 @@ struct ScrapSet
     void* root;          // 0x18
 };
 
-struct Collector
+struct hknpCheckShelterHitsCollector
 {
     void* vftable;                             // 0x000
-    uint32_t hints;                            // 0x008
+    uint32_t m_hints;                            // 0x008
     uint8_t pad0c[0x10 - 0x0c];                // 0x00c
     __m128 earlyOutHitFraction;                // 0x010
-    Hit* hits;                       // 0x020
-    uint32_t hitCount;                         // 0x028
-    uint32_t capacityAndFlags;                 // 0x02c
-    Hit inlineHits[10];              // 0x030
-    ScrapSet visited;                // 0x3f0
+    hknpCollisionResult* m_hits_m_data;                       // 0x020
+    uint32_t m_hits_m_size;                         // 0x028
+    uint32_t m_hits_m_capacityAndFlags;                 // 0x02c
+    hknpCollisionResult inlineHits[10];              // 0x030
+    ScrapSet VisitedKeys;                // 0x3f0
 };
 
-Collector* Workshop_hknpCheckShelterHitsCollector_ctor(Collector* self)
+hknpCheckShelterHitsCollector* Workshop_hknpCheckShelterHitsCollector_ctor(hknpCheckShelterHitsCollector* self)
 {
     self->vftable = hknpCollisionQueryCollector_vftable;
     ((uint32_t*)self)[2] = 0;
     self->earlyOutHitFraction = g_vectorfConstants_34_m128_f32_0;
     self->vftable = hknpAllHitsCollector_vftable;
-    self->hitCount = 0;
-    Hit* hits = self->inlineHits;
-    self->hits = hits;
-    self->capacityAndFlags = 0x8000000a;
-    Hit* hit = hits;
+    self->m_hits_m_size = 0;
+    hknpCollisionResult* hits = self->inlineHits;
+    self->m_hits_m_data = hits;
+    self->m_hits_m_capacityAndFlags = 0x8000000a;
+    hknpCollisionResult* hit = hits;
     for (int i = 9; i >= 0; --i)
     {
         hit->hitResult = 0;
         hit->position = _mm_setzero_ps();
         hit->normal = _mm_setzero_ps();
-        hit->fraction = 3.402820018375656e+38f;
-        hit->queryBodyInfo.bodyId = 0x7fffffff;
-        hit->queryBodyInfo.shapeKey = 0xffffffff;
-        hit->queryBodyInfo.shapeTag = 0xffff;
-        hit->queryBodyInfo.filterInfo = 0;
-        hit->queryBodyInfo.userData = 0;
-        hit->hitBodyInfo.bodyId = 0x7fffffff;
-        hit->hitBodyInfo.shapeKey = 0xffffffff;
-        hit->hitBodyInfo.shapeTag = 0xffff;
-        hit->hitBodyInfo.filterInfo = 0;
-        hit->hitBodyInfo.userData = 0;
+        hit->m_fraction = 3.402820018375656e+38f;
+        hit->m_queryBodyInfo.bodyId = 0x7fffffff;
+        hit->m_queryBodyInfo.shapeKey = 0xffffffff;
+        hit->m_queryBodyInfo.shapeTag = 0xffff;
+        hit->m_queryBodyInfo.filterInfo = 0;
+        hit->m_queryBodyInfo.userData = 0;
+        hit->m_hitBodyInfo.bodyId = 0x7fffffff;
+        hit->m_hitBodyInfo.shapeKey = 0xffffffff;
+        hit->m_hitBodyInfo.shapeTag = 0xffff;
+        hit->m_hitBodyInfo.filterInfo = 0;
+        hit->m_hitBodyInfo.userData = 0;
         ++hit;
     }
     self->earlyOutHitFraction = g_vectorfConstants_34_m128_f32_0;
     ((uint32_t*)self)[10] = 0;
     self->vftable = Workshop_hknpCheckShelterHitsCollector_vftable;
-    ScrapSet* visited = &self->visited;
+    ScrapSet* visited = &self->VisitedKeys;
     BSTObjectArenaScrapAllocBase_ctor(visited);
     visited->count = 0;
     visited->entrySize = 8;
@@ -1917,31 +1917,31 @@ union Block {
     } u;
 };
 
-struct TargetState {
-    Block block0;
-    Block block1;
-    Block block2;
-    Block block3;
-    Block block4;
-    uint64_t zero;
+struct hknpShapeInstance {
+    Block m_transform;
+    Block m_transform_m_rotation_m_col1;
+    Block m_transform_m_rotation_m_col2;
+    Block m_transform_m_translation;
+    Block m_scale;
+    uint64_t m_shape;
     uint32_t invalid;
     uint32_t tail;
 };
 
-TargetState* hknpShapeInstance_ctor_Workshop(TargetState* self)
+hknpShapeInstance* hknpShapeInstance_ctor_Workshop(hknpShapeInstance* self)
 {
     __m128 v0 = g_vectorfConstants_29_m128_f32_0;
     __m128 v1 = g_vectorfConstants_30_m128_f32_0;
     __m128 v2 = g_vectorfConstants_31_m128_f32_0;
     __m128 v3 = g_vectorfConstants_32_m128_f32_0;
-    self->block0.v = v0;
-    self->block1.v = v1;
-    self->block2.v = v2;
-    self->block3.v = v3;
-    _mm_store_ps((float*)&self->block4, g_vectorfConstants_3_m128_f32_0);
-    self->zero = 0;
+    self->m_transform.v = v0;
+    self->m_transform_m_rotation_m_col1.v = v1;
+    self->m_transform_m_rotation_m_col2.v = v2;
+    self->m_transform_m_translation.v = v3;
+    _mm_store_ps((float*)&self->m_scale, g_vectorfConstants_3_m128_f32_0);
+    self->m_shape = 0;
     self->invalid = 0xffffffffu;
-    self->block0.u.d = 0x3f000040u;
+    self->m_transform.u.d = 0x3f000040u;
     hkString_memSet(&self->tail, 0, 30);
     return self;
 }
@@ -4545,7 +4545,7 @@ inline hkMemoryAllocator& ContainerAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element32
+struct hkAabb
 {
     unsigned char unknown000[0x20];
 };
@@ -4562,7 +4562,7 @@ public:
 
     void hkArray_hkAabb_hkContainerHeapAllocator_dtor();
 
-    Element32* _data;
+    hkAabb* _data;
     int32_t _size;
     int32_t _capacityAndFlags;
 };
@@ -4571,7 +4571,7 @@ void hkArray::hkArray_hkAabb_hkContainerHeapAllocator_dtor()
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
-        ContainerAllocator().BufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(Element32));
+        ContainerAllocator().BufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(hkAabb));
     _data = 0;
     _capacityAndFlags = kDontDeallocate;
 }
@@ -4582,10 +4582,10 @@ namespace ns_hkLocalArray_hknpShapeInstance_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 // Reference-counted object with a 16-bit count; a zero memory size marks a static object.
-class ReferencedObject
+class hknpShape
 {
 public:
-    virtual ~ReferencedObject();
+    virtual ~hknpShape();
     virtual void Unk01();
     virtual void Unk02();
     virtual void DeleteThis();
@@ -4618,10 +4618,10 @@ public:
 };
 
 // Array element; only its object reference needs releasing.
-struct Element
+struct hknpShapeInstance
 {
     char unk00[0x50];
-    ReferencedObject* object;
+    hknpShape* object;
     char unk58[0x28];
 
     void Release()
@@ -4675,10 +4675,10 @@ inline HeapAllocator* Heap() { return &hkContainerHeapAllocator_s_alloc; }
 // Array that starts in a block of the thread stack allocator.
 struct LocalElementArray
 {
-    Element* data;
+    hknpShapeInstance* data;
     int32_t size;
     int32_t capacityAndFlags;
-    Element* localMemory;
+    hknpShapeInstance* localMemory;
     int32_t initialCapacity;
 
     void hkLocalArray_hknpShapeInstance_dtor();
@@ -4687,7 +4687,7 @@ struct LocalElementArray
 // Destroys the array: releases the elements, returns the stack block and frees any heap storage.
 void LocalElementArray::hkLocalArray_hknpShapeInstance_dtor()
 {
-    Element* elements = data;
+    hknpShapeInstance* elements = data;
     if (localMemory == elements)
     {
         for (int32_t index = size - 1; index >= 0; --index)
@@ -4695,13 +4695,13 @@ void LocalElementArray::hkLocalArray_hknpShapeInstance_dtor()
         size = 0;
     }
     FreeStackBlock(static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)), localMemory,
-                   (initialCapacity * static_cast<int32_t>(sizeof(Element)) + 127) & ~127);
+                   (initialCapacity * static_cast<int32_t>(sizeof(hknpShapeInstance)) + 127) & ~127);
     elements = data;
     for (int32_t index = size - 1; index >= 0; --index)
         elements[index].Release();
     size = 0;
     if (capacityAndFlags >= 0)
-        Heap()->FreeBuffer(data, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(Element)));
+        Heap()->FreeBuffer(data, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hknpShapeInstance)));
     data = 0;
     capacityAndFlags = static_cast<int32_t>(0x80000000);
 }
@@ -4906,7 +4906,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 // @f4 0x14023a3c0
 namespace ns_hkRefPtr_hknpTriangleShape_dtor {
 // Object with a 16-bit reference count packed next to a 16-bit owner count in one 32-bit word.
-class PackedRefObject
+class hknpTriangleShape
 {
 public:
     virtual void Slot00();
@@ -4935,7 +4935,7 @@ public:
 // Smart pointer to a packed-count object.
 struct PackedRefPointer
 {
-    PackedRefObject* object;
+    hknpTriangleShape* object;
 
     void hkRefPtr_hknpTriangleShape_dtor();
 };
@@ -4943,7 +4943,7 @@ struct PackedRefPointer
 // Copies the other pointer, // Drops the reference and clears the pointer.
 void PackedRefPointer::hkRefPtr_hknpTriangleShape_dtor()
 {
-    PackedRefObject* oldObject = object;
+    hknpTriangleShape* oldObject = object;
     if (oldObject && oldObject->ownerCount)
         oldObject->Release();
     object = 0;
@@ -4952,23 +4952,23 @@ void PackedRefPointer::hkRefPtr_hknpTriangleShape_dtor()
 
 // @f4 0x14023a4a0
 namespace ns_SplineUtils_GatherDirectlyConnectedSplines_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct GatherDirectlyConnectedSplines {
+    void* SplineA_pScrapHeap;
+    void* SplineA_pBuffer;
+    uint32_t SplineA_uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void SplineUtils_GatherDirectlyConnectedSplines_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(GatherDirectlyConnectedSplines* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::SplineUtils_GatherDirectlyConnectedSplines_dtor()
+void GatherDirectlyConnectedSplines::SplineUtils_GatherDirectlyConnectedSplines_dtor()
 {
-    if (data) {
+    if (SplineA_pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -4978,11 +4978,11 @@ void AllocatorArray::SplineUtils_GatherDirectlyConnectedSplines_dtor()
 
 // @f4 0x14023a4d0
 namespace ns_Workshop_GroundInfo_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct GroundInfo : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(GroundInfo* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void Workshop_GroundInfo_dtor(Arr* self)
+void Workshop_GroundInfo_dtor(GroundInfo* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -5000,18 +5000,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct ItemDestroyedEvent {
+    TESObjectREFR* spWorkshop;
+    TESObjectREFR* spObjectDestroyed;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -5019,9 +5019,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void Workshop_ItemDestroyedEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void Workshop_ItemDestroyedEvent_dtor(ItemDestroyedEvent* p) {
+    DecRef(p->spObjectDestroyed);
+    DecRef(p->spWorkshop);
 }
 }   // namespace ns_Workshop_ItemDestroyedEvent_dtor
 
@@ -5032,18 +5032,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct ItemGrabbedEvent {
+    TESObjectREFR* spWorkshop;
+    TESObjectREFR* spGrabbedItem;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -5051,9 +5051,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void Workshop_ItemGrabbedEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void Workshop_ItemGrabbedEvent_dtor(ItemGrabbedEvent* p) {
+    DecRef(p->spGrabbedItem);
+    DecRef(p->spWorkshop);
 }
 }   // namespace ns_Workshop_ItemGrabbedEvent_dtor
 
@@ -5064,18 +5064,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct ItemMovedEvent {
+    TESObjectREFR* spWorkshop;
+    TESObjectREFR* spMovedItem;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -5083,9 +5083,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void Workshop_ItemMovedEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void Workshop_ItemMovedEvent_dtor(ItemMovedEvent* p) {
+    DecRef(p->spMovedItem);
+    DecRef(p->spWorkshop);
 }
 }   // namespace ns_Workshop_ItemMovedEvent_dtor
 
@@ -5096,18 +5096,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct ItemPlacedEvent {
+    TESObjectREFR* spWorkshop;
+    TESObjectREFR* spPlacedItem;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -5115,9 +5115,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void Workshop_ItemPlacedEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void Workshop_ItemPlacedEvent_dtor(ItemPlacedEvent* p) {
+    DecRef(p->spPlacedItem);
+    DecRef(p->spWorkshop);
 }
 }   // namespace ns_Workshop_ItemPlacedEvent_dtor
 
@@ -5139,32 +5139,32 @@ struct HandleReference
     }
 };
 
-struct ReferencedObject
+struct TESObjectREFR
 {
     void* primaryVtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t runtimeFlags;
-    uint8_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     HandleReference reference;
 };
 
-struct ReferencePair
+struct ItemRepairedEvent
 {
-    ReferencedObject* first;
-    ReferencedObject* second;
+    TESObjectREFR* spWorkshop;
+    TESObjectREFR* spRepairedItem;
 };
 
-void Workshop_ItemRepairedEvent_dtor(ReferencePair* pair)
+void Workshop_ItemRepairedEvent_dtor(ItemRepairedEvent* pair)
 {
-    if (pair->second)
+    if (pair->spRepairedItem)
     {
-        pair->second->reference.Release();
+        pair->spRepairedItem->reference.Release();
     }
-    if (pair->first)
+    if (pair->spWorkshop)
     {
-        pair->first->reference.Release();
+        pair->spWorkshop->reference.Release();
     }
 }
 }   // namespace ns_Workshop_ItemRepairedEvent_dtor
@@ -5191,10 +5191,10 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct MatchingConnectPoint {
     uint8_t unk00[8];
-    void* ptr08;
-    void* ptr10;
+    void* spConnectPoint;
+    void* spSnappedToPoint;
 };
 
 struct Ref {
@@ -5220,10 +5220,10 @@ static inline void Release(Ref* ref)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, false);
 }
 
-extern "C" void Workshop_MatchingConnectPoint_dtor(Cls* self)
+extern "C" void Workshop_MatchingConnectPoint_dtor(MatchingConnectPoint* self)
 {
-    Release(static_cast<Ref*>(self->ptr10));
-    Release(static_cast<Ref*>(self->ptr08));
+    Release(static_cast<Ref*>(self->spSnappedToPoint));
+    Release(static_cast<Ref*>(self->spConnectPoint));
 }
 }   // namespace ns_Workshop_MatchingConnectPoint_dtor
 
@@ -5237,8 +5237,8 @@ public:
 	void* data;
 };
 
-struct Object;
-struct Type1_50;
+struct PlacementItemData;
+struct Parent;
 
 struct Member38_Object
 {
@@ -5251,27 +5251,27 @@ struct Member48_Object
 };
 
 #pragma pack(push, 1)
-struct Object
+struct PlacementItemData
 {
 	char pad00[0x8];
 	BSTArrayHeapAllocator k8;
-	unsigned int u18;
+	unsigned int DropProxyA_iSize;
 	char pad1c[0x4];
 	BSTArrayHeapAllocator k20;
-	unsigned int u30;
+	unsigned int BodyA_iSize;
 	char pad34[0x4];
-	Member38_Object k38;
+	Member38_Object SnapPointsA;
 	Member48_Object k48;
-	Type1_50* p50;
+	Parent* spRecenterPoint;
 };
 #pragma pack(pop)
 
-struct Type1_50
+struct Parent
 {
 	volatile long u0;
 	char pad04[0x4];
-	BSFixedString k8;
-	BSFixedString k10;
+	BSFixedString ParentName;
+	BSFixedString Name;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -5282,16 +5282,16 @@ void BSTArray_Clear_BSConnectPoint(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 
-void Workshop_PlacementItemData_dtor(Object* apThis)
+void Workshop_PlacementItemData_dtor(PlacementItemData* apThis)
 {
 	Workshop_PlacementItemData_Clear();
-	Type1_50* p502 = apThis->p50;
+	Parent* p502 = apThis->spRecenterPoint;
 	if (p502)
 	{
 	if (!_InterlockedDecrement(&p502->u0))
 	{
-	p502->k10.~BSFixedString();
-	p502->k8.~BSFixedString();
+	p502->Name.~BSFixedString();
+	p502->ParentName.~BSFixedString();
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5299,22 +5299,22 @@ void Workshop_PlacementItemData_dtor(Object* apThis)
 	MemoryManager_Instance_cbuffer.Deallocate(p502, false);
 	}
 	}
-	BSTArray_Clear_BSConnectPoint(&apThis->k38, 1);
+	BSTArray_Clear_BSConnectPoint(&apThis->SnapPointsA, 1);
 	BSTArrayBase_dtor(&apThis->k48);
-	BSTArrayHeapAllocator_dtor(&apThis->k38);
+	BSTArrayHeapAllocator_dtor(&apThis->SnapPointsA);
 	if (apThis->k20.data)
 	{
 	apThis->k20.Deallocate();
-	apThis->u30 = 0;
+	apThis->BodyA_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u30);
+	BSTArrayBase_dtor(&apThis->BodyA_iSize);
 	BSTArrayHeapAllocator_dtor(&apThis->k20);
 	if (apThis->k8.data)
 	{
 	apThis->k8.Deallocate();
-	apThis->u18 = 0;
+	apThis->DropProxyA_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u18);
+	BSTArrayBase_dtor(&apThis->DropProxyA_iSize);
 	BSTArrayHeapAllocator_dtor(&apThis->k8);
 }
 }   // namespace ns_Workshop_PlacementItemData_dtor
@@ -5326,18 +5326,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct PowerOnEvent {
+    TESObjectREFR* spItem;
+    TESObjectREFR* spPowerSource;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -5345,9 +5345,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void Workshop_PowerOnEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void Workshop_PowerOnEvent_dtor(PowerOnEvent* p) {
+    DecRef(p->spPowerSource);
+    DecRef(p->spItem);
 }
 }   // namespace ns_Workshop_PowerOnEvent_dtor
 
@@ -5372,14 +5372,14 @@ struct SmallArrayAllocator {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray {
+struct RemoveItemData {
     void TESObjectREFR_RemoveItemData_dtor();
 
     SmallArrayAllocator allocator;  // 00
     BSTArrayBase              base;       // 18
 };
 
-void SmallArray::TESObjectREFR_RemoveItemData_dtor()
+void RemoveItemData::TESObjectREFR_RemoveItemData_dtor()
 {
     if (allocator.Data()) {
         allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
@@ -5402,22 +5402,22 @@ struct RefCounted
     volatile long refCount; // 0x08
 };
 
-struct Owner
+struct TESObjectREFR
 {
     uint8_t              unk00[0x20];
     RefCounted ref; // 0x20
 };
 
-struct Callback
+struct RequestStoreCallback
 {
     void Workshop_RequestStoreCallback_dtor(); // destructor
 
     void**           vtable; // 0x00
     void*            unk08;
-    Owner* owner;  // 0x10
+    TESObjectREFR* owner;  // 0x10
 };
 
-void Callback::Workshop_RequestStoreCallback_dtor()
+void RequestStoreCallback::Workshop_RequestStoreCallback_dtor()
 {
     if (owner)
     {
@@ -5439,21 +5439,21 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct Parent {
     volatile long refCount;
     uint32_t pad04;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ParentName;
+    uint64_t Name;
 };
 
-struct Holder {
+struct SnappedReferencePointStatus {
     uint64_t unk00;
-    RefCounted* ptr;
+    Parent* spFoundSnapPoint;
 };
 
-extern "C" void SnappedReferencePointStatus_dtor(Holder* self)
+extern "C" void SnappedReferencePointStatus_dtor(SnappedReferencePointStatus* self)
 {
-    RefCounted* obj = self->ptr;
+    Parent* obj = self->spFoundSnapPoint;
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             BSFixedString_dtor(reinterpret_cast<uint8_t*>(obj) + 0x10);
@@ -5493,27 +5493,27 @@ struct EntryArray
     }
 };
 
-struct EntryOwner
+struct WorkshopMenuNode
 {
-    void* unk00;
-    void* unk08;
-    EntryArray entries;
-    void* unk28;
+    void* pFilterKeyword;
+    void* pParent;
+    EntryArray ChildA;
+    void* pRecipe;
     uint8_t unk30[0x14];
     uint32_t unk44;
-    bool unk48;
+    bool bSelected;
 };
 
-void Workshop_WorkshopMenuNode_dtor(EntryOwner* self)
+void Workshop_WorkshopMenuNode_dtor(WorkshopMenuNode* self)
 {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk28 = 0;
+    self->pFilterKeyword = 0;
+    self->pParent = 0;
+    self->pRecipe = 0;
     self->unk44 = 0;
-    self->unk48 = false;
-    if (self->entries.base.size > 0)
-        ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator(&self->entries, true);
-    self->entries.~EntryArray();
+    self->bSelected = false;
+    if (self->ChildA.base.size > 0)
+        ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator(&self->ChildA, true);
+    self->ChildA.~EntryArray();
 }
 }   // namespace ns_Workshop_WorkshopMenuNode_dtor
 
@@ -5530,38 +5530,38 @@ extern const unsigned char hknpAllHitsCollector_vftable[];
 extern const unsigned char hkBaseObject_vftable[];
 extern const __m128 g_vectorfConstants_34_m128_f32_0;
 
-struct hknpHit { char data[0x60]; };
+struct hknpCollisionResult { char data[0x60]; };
 
-struct Collector {
+struct hknpCheckShelterHitsCollector {
     const unsigned char* vftable;   // 0x00
     char pad08[8];                  // 0x08
     __m128 earlyOut;                // 0x10
-    hknpHit* hits;                  // 0x20
-    int hitCount;                   // 0x28
-    unsigned int capacityAndFlags;  // 0x2c
+    hknpCollisionResult* m_hits_m_data;                  // 0x20
+    int m_hits_m_size;                   // 0x28
+    unsigned int m_hits_m_capacityAndFlags;  // 0x2c
     char rest[0x3f0 - 0x30];        // 0x30
     char visitedKeys[0x20];         // 0x3f0
 };
 
 void BSTBTreePolicy_dtor_uint_BSTScrapSet(void* member);
 
-void Workshop_hknpCheckShelterHitsCollector_dtor(Collector* self)
+void Workshop_hknpCheckShelterHitsCollector_dtor(hknpCheckShelterHitsCollector* self)
 {
     BSTBTreePolicy_dtor_uint_BSTScrapSet((char*)self + 0x3f0);
     self->vftable = hknpAllHitsCollector_vftable;
     self->earlyOut = g_vectorfConstants_34_m128_f32_0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->hitCount = 0;
+    self->m_hits_m_size = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    unsigned int capacity = self->capacityAndFlags;
+    unsigned int capacity = self->m_hits_m_capacityAndFlags;
     if ((int)capacity >= 0)
     {
-        hknpHit* hits = self->hits;
+        hknpCollisionResult* hits = self->m_hits_m_data;
         BufFreeFn freeFn = (BufFreeFn)hkContainerHeapAllocator_s_alloc.vftable[4];
-        freeFn(&hkContainerHeapAllocator_s_alloc, hits, (capacity & 0x3fffffff) * sizeof(hknpHit));
+        freeFn(&hkContainerHeapAllocator_s_alloc, hits, (capacity & 0x3fffffff) * sizeof(hknpCollisionResult));
     }
-    self->hits = nullptr;
-    self->capacityAndFlags = 0x80000000;
+    self->m_hits_m_data = nullptr;
+    self->m_hits_m_capacityAndFlags = 0x80000000;
     self->vftable = hkBaseObject_vftable;
 }
 }   // namespace ns_Workshop_hknpCheckShelterHitsCollector_dtor
@@ -5678,20 +5678,20 @@ void HavokReferencePairOwner::ReleaseReferences()
 
 // @f4 0x14023afc0
 namespace ns_hknpShapeInstance_dtor {
-struct RefCounted {
+struct hknpShape {
     void** vtable;
     uint16_t refCount;
     uint16_t unk0a;
 };
 
-struct Object {
+struct hknpShapeInstance {
     uint64_t unk00[10];
-    RefCounted* ptr50;
+    hknpShape* m_shape;
 };
 
-extern "C" void hknpShapeInstance_dtor(Object* self)
+extern "C" void hknpShapeInstance_dtor(hknpShapeInstance* self)
 {
-    RefCounted* p = self->ptr50;
+    hknpShape* p = self->m_shape;
     if (p != nullptr && p->unk0a != 0) {
         uint32_t oldVal;
         uint32_t newVal;
@@ -5702,11 +5702,11 @@ extern "C" void hknpShapeInstance_dtor(Object* self)
         } while (_InterlockedCompareExchange((long*)&p->refCount, (long)newVal, (long)oldVal) != (long)oldVal);
         if ((uint16_t)newVal == 0) {
             void** vt = p->vtable;
-            typedef void (*Dtor)(RefCounted*);
+            typedef void (*Dtor)(hknpShape*);
             ((Dtor)vt[3])(p);
         }
     }
-    self->ptr50 = nullptr;
+    self->m_shape = nullptr;
 }
 }   // namespace ns_hknpShapeInstance_dtor
 
@@ -5717,18 +5717,18 @@ struct Member90
 	char data[0x8];
 };
 
-struct Object
+struct hknpWorkshopIntersectCollector
 {
 	void** pVtable;
 	char pad08[0x88];
-	Member90 k90;
+	Member90 IgnoreBodyA;
 };
 void BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_dtor(void* apThis);
 extern void* hkBaseObject_vftable[];
 
-void Workshop_hknpWorkshopIntersectCollector_dtor(Object* apThis)
+void Workshop_hknpWorkshopIntersectCollector_dtor(hknpWorkshopIntersectCollector* apThis)
 {
-	BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_dtor(&apThis->k90);
+	BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_dtor(&apThis->IgnoreBodyA);
 	apThis->pVtable = hkBaseObject_vftable;
 }
 }   // namespace ns_Workshop_hknpWorkshopIntersectCollector_dtor
@@ -7327,19 +7327,19 @@ struct Lk23d290Sub {
     long refs;
 };
 
-struct Lk23d290Obj {
+struct TESObjectREFR {
     char pad00[0x20];
     Lk23d290Sub sub;
 };
 
-int Workshop_CheckBed(Lk23d290Obj *obj);
-int BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void *a, Lk23d290Obj **out);
+int Workshop_CheckBed(TESObjectREFR *obj);
+int BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void *a, TESObjectREFR **out);
 
 int Workshop_RunBedChecksLinkedRefChildVisitor_operator_call(void *unused, void *ctx)
 {
-    Lk23d290Obj *p = 0;
+    TESObjectREFR *p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ctx, &p);
-    Lk23d290Obj *obj = p;
+    TESObjectREFR *obj = p;
     if (obj) {
         Workshop_CheckBed(obj);
         Lk23d290Sub *sub = &obj->sub;
@@ -7360,20 +7360,20 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
-struct RefCounted {
+struct TESObjectREFR {
     void** vtable;
     volatile long refCount;
 };
 
 struct NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct {
-    RefCounted* ptr;
+    TESObjectREFR* ptr;
 };
 
 extern "C" NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* BSPointerHandleSmartPointer_scalar_deleting_dtor_TESObjectREFR(NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* self, int flags)
 {
-    RefCounted* obj = self->ptr;
+    TESObjectREFR* obj = self->ptr;
     if (obj != nullptr) {
-        RefCounted* base = reinterpret_cast<RefCounted*>(
+        TESObjectREFR* base = reinterpret_cast<TESObjectREFR*>(
             reinterpret_cast<uint8_t*>(obj) + 0x20);
         long prev = _InterlockedExchangeAdd(&base->refCount, -1);
         if (((prev - 1) & 0x3ff) == 0) {
@@ -7761,14 +7761,14 @@ void* BSTSet_scalar_deleting_dtor_PowerUtils(void* apArg1, int apArg2)
 // @f4 0x14023d910
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_BSConnectPoint {
 struct Object;
-struct Object2;
+struct Parent;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    Parent* m0; // +0x0
 };
 
-struct Object2
+struct Parent
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
@@ -7789,7 +7789,7 @@ Object* BSTSmartPointer_scalar_deleting_dtor_BSConnectPoint(Object* apArg1, int 
     void* value6 = apArg1->m0;
     if (apArg1->m0 != 0)
     {
-        Object2* value = apArg1->m0;
+        Parent* value = apArg1->m0;
         if (_InterlockedDecrement((long*)&apArg1->m0->m0) == 0)
         {
             BSFixedString_dtor(&value->m10);
@@ -8525,18 +8525,18 @@ void* Workshop_RequestScrapCallback_scalar_deleting_dtor(PolymorphicObject* obje
 
 // @f4 0x14023e0f0
 namespace ns_Workshop_RequestStoreCallback_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct RequestStoreCallback;
+struct TESObjectREFR;
 struct Object3;
 
-struct Object
+struct RequestStoreCallback
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    TESObjectREFR* hStoreRef; // +0x10
 };
 
-struct Object2
+struct TESObjectREFR
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -8556,11 +8556,11 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* Workshop_RequestStoreCallback_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Workshop_RequestStoreCallback_scalar_deleting_dtor(RequestStoreCallback* apArg1, int apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->hStoreRef != 0)
     {
-        Object3* sub = (Object3*)&apArg1->m10->m20;
+        Object3* sub = (Object3*)&apArg1->hStoreRef->m20;
         long result = _InterlockedExchangeAdd((long*)&sub->m8, -1);
         if (((result - 1) & 0x3ff) == 0)
         {
@@ -8836,7 +8836,7 @@ extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkBaseObject_vftable[];
 extern "C" void* (*imp_TlsGetValue)(uint32_t index);
 
-struct BaseObject
+struct hknpFlippedShapeCastQueryCollector
 {
     void** vfptr;
 };
@@ -8864,7 +8864,7 @@ struct TlsData
     Tracker* tracker;
 };
 
-BaseObject* hknpFlippedShapeCastQueryCollector_scalar_deleting_dtor(BaseObject* object, uint8_t flag)
+hknpFlippedShapeCastQueryCollector* hknpFlippedShapeCastQueryCollector_scalar_deleting_dtor(hknpFlippedShapeCastQueryCollector* object, uint8_t flag)
 {
     object->vfptr = hkBaseObject_vftable;
 
@@ -8880,14 +8880,14 @@ BaseObject* hknpFlippedShapeCastQueryCollector_scalar_deleting_dtor(BaseObject* 
 
 // @f4 0x14023e480
 namespace ns_hknpShapeInstance_scalar_deleting_dtor {
-struct Object;
+struct hknpShapeInstance;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hknpShapeInstance
 {
     uint8_t pad0[0x50];
-    void* m50; // +0x50
+    void* m_shape; // +0x50
 };
 
 struct Object2
@@ -8900,7 +8900,7 @@ struct Object3
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void vf2(hknpShapeInstance*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -8925,13 +8925,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hknpShapeInstance_scalar_deleting_dtor(Object* apArg1, int apArg2)
+hknpShapeInstance* hknpShapeInstance_scalar_deleting_dtor(hknpShapeInstance* apArg1, int apArg2)
 {
-    if (apArg1->m50 != 0)
+    if (apArg1->m_shape != 0)
     {
-        HkRemoveReference(apArg1->m50);
+        HkRemoveReference(apArg1->m_shape);
     }
-    apArg1->m50 = 0;
+    apArg1->m_shape = 0;
     if ((apArg2 & 1) != 0)
     {
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(apArg1, 0x80);
@@ -8973,7 +8973,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* hkBaseObject_vftable;
 extern void* (*imp_TlsGetValue)(uint32_t);
 
-struct BaseObject
+struct hknpWorkshopCastCollector
 {
     void* vtable;
 };
@@ -9001,7 +9001,7 @@ struct ThreadData
     HeapManager* heapManager;
 };
 
-BaseObject* Workshop_hknpWorkshopCastCollector_scalar_deleting_dtor(BaseObject* object, uint8_t flags)
+hknpWorkshopCastCollector* Workshop_hknpWorkshopCastCollector_scalar_deleting_dtor(hknpWorkshopCastCollector* object, uint8_t flags)
 {
     object->vtable = &hkBaseObject_vftable;
 
@@ -9523,30 +9523,30 @@ __declspec(align(16)) struct NiTransform
     }
 };
 
-struct TransformItem
+struct MovingStackedItem
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t EditItemLoc_x;
+    uint32_t EditItemLoc_y;
+    uint32_t EditItemLoc_z;
+    uint32_t EditItemRot_x;
+    uint32_t EditItemRot_y;
+    uint32_t EditItemRot_z;
     NiTransform transform;
-    uint32_t unk60;
+    uint32_t hRef;
 };
 
 struct TransformItemArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    uint32_t BSTArray_Workshop_MovingStackedItem_BSTArrayHeapAllocator_Add(const TransformItem& item);
+    uint32_t BSTArray_Workshop_MovingStackedItem_BSTArrayHeapAllocator_Add(const MovingStackedItem& item);
 };
 
 // Appends a copy of item and returns its index, or -1 when the array could not grow.
-uint32_t TransformItemArray::BSTArray_Workshop_MovingStackedItem_BSTArrayHeapAllocator_Add(const TransformItem& item)
+uint32_t TransformItemArray::BSTArray_Workshop_MovingStackedItem_BSTArrayHeapAllocator_Add(const MovingStackedItem& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    uint32_t index = AddUninitialized(functor, capacity, sizeof(TransformItem));
+    uint32_t index = AddUninitialized(functor, capacity, sizeof(MovingStackedItem));
     if (index != 0xFFFFFFFF)
-        new (static_cast<TransformItem*>(data) + index) TransformItem(item);
+        new (static_cast<MovingStackedItem*>(data) + index) MovingStackedItem(item);
     return index;
 }
 }   // namespace ns_BSTArray_Workshop_MovingStackedItem_BSTArrayHeapAllocator_Add
@@ -9727,7 +9727,7 @@ void PowerUtils_PowerGrid_AddEdge_uint(LinkTable* table, uint32_t first, uint32_
 namespace ns_PowerUtils_PowerGrid_AddEdge_TESObjectREFR {
 struct Arg3;
 struct Arg2;
-struct Arg1;
+struct TESObjectREFR;
 
 struct Arg3
 {
@@ -9741,15 +9741,15 @@ struct Arg2
 	unsigned int u14;
 };
 
-struct Arg1
+struct TESObjectREFR
 {
 	char pad00[0x14];
-	unsigned int u14;
+	unsigned int iFormID;
 };
 
 void PowerUtils_PowerGrid_AddEdgeToNode(unsigned __int64, unsigned int, unsigned int, unsigned int);
 
-void PowerUtils_PowerGrid_AddEdge_TESObjectREFR(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3)
+void PowerUtils_PowerGrid_AddEdge_TESObjectREFR(unsigned __int64 auiArg0, TESObjectREFR* apArg1, Arg2* apArg2, Arg3* apArg3)
 {
 	unsigned int u142;
 	if (apArg3)
@@ -9761,7 +9761,7 @@ void PowerUtils_PowerGrid_AddEdge_TESObjectREFR(unsigned __int64 auiArg0, Arg1* 
 	u142 = 0;
 	}
 	unsigned int u143 = apArg2->u14;
-	unsigned int u144 = apArg1->u14;
+	unsigned int u144 = apArg1->iFormID;
 	if (u144 != u143)
 	{
 	PowerUtils_PowerGrid_AddEdgeToNode(auiArg0, u144, u143, u142);
@@ -12048,10 +12048,10 @@ void PowerUtils::PowerGrid::ClearLogicGateOuput()
 
 // @f4 0x140241610
 namespace ns_PowerUtils_PowerGrid_CollectGridSaveArray {
-struct Object;
+struct PowerGrid;
 struct Object2;
 
-struct Object
+struct PowerGrid
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -12077,7 +12077,7 @@ struct StackObj20
 extern unsigned char std_Func_impl_vftable_lambda_a3113fde[];
 void* BSTScatterTableBase_ForEachImpl_BSTSet(void*, void*);
 
-void PowerUtils_PowerGrid_CollectGridSaveArray(Object* apArg1, void* apArg2)
+void PowerUtils_PowerGrid_CollectGridSaveArray(PowerGrid* apArg1, void* apArg2)
 {
     StackObj20 tmp;
     void* tmp2;
@@ -12307,7 +12307,7 @@ extern __int64 pSaveLoadGame;
 void PowerUtils_PowerGrid_InitLoadGameData(__int64, __int64, int);
 unsigned char BSCRC32_GenerateCRC_2(__int64, int, int);
 struct Entry { int key; int pad; Entry* value; Entry* next; };
-struct HashMap {
+struct PowerGrid {
     char pad0[0xc];
     unsigned int capacity;      // +0x0c
     char pad1[0x8];
@@ -12315,9 +12315,9 @@ struct HashMap {
     char pad2[0x8];
     Entry* buckets;             // +0x28
 };
-struct Key { char pad[0x14]; int id; };
+struct TESObjectREFR { char pad[0x14]; int id; };
 
-unsigned char PowerUtils_PowerGrid_ContainsNode(HashMap* map, Key* k)
+unsigned char PowerUtils_PowerGrid_ContainsNode(PowerGrid* map, TESObjectREFR* k)
 {
     unsigned int flags = (unsigned int)*(int*)(pSaveLoadGame + 0x360) >> 1;
     if ((flags & 1) != 0) {
@@ -12663,7 +12663,7 @@ struct IdArray
 	uint32_t* end() { return size == 0 ? 0 : data + size; }
 };
 
-struct Owner
+struct PowerGrid
 {
 	char pad00[0x50];
 	IdArray ids;      // 0x50
@@ -12673,7 +12673,7 @@ struct Owner
 Form* TESForm_GetFormByNumericID(uint32_t id);
 void BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(void* ctx, Form** a, Form** b);
 
-void Owner::PowerUtils_PowerGrid_GatherCurrentlyPowered(void* ctx)
+void PowerGrid::PowerUtils_PowerGrid_GatherCurrentlyPowered(void* ctx)
 {
 	uint32_t* it = ids.begin();
 	uint32_t* last = ids.end();
@@ -12965,7 +12965,7 @@ bool BSTScatterTableBase_GetAtImpl_BSTTuple3(HashTable *table, const void **key,
 namespace ns_BSTScatterTableBase_GetAtImpl_PowerUtils_GridConnection {
 void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 
-struct PairKey {
+struct GridConnection {
     uint32_t first;
     uint32_t second;
 };
@@ -12985,7 +12985,7 @@ struct PairTable {
     PairEntry *buckets;
 };
 
-bool BSTScatterTableBase_GetAtImpl_PowerUtils_GridConnection(PairTable *table, PairKey *key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_PowerUtils_GridConnection(PairTable *table, GridConnection *key, uint64_t *out)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, (const void*)(*(uint64_t *)key), 0);
@@ -13094,17 +13094,17 @@ namespace ns_TESObjectREFR_GetCount {
 int16_t ExtraDataList_GetCount(void* object);
 
 // Reasoned: ExtraDataList_GetCount of the object at 0x100, widened.
-struct TESObjectREFR_GetCount_Owner
+struct TESObjectREFR
 {
     int32_t TESObjectREFR_GetCount() const;
 
     uint8_t unk000[0x100];
-    void*   object; // 0x100
+    void*   spExtraList; // 0x100
 };
 
-int32_t TESObjectREFR_GetCount_Owner::TESObjectREFR_GetCount() const
+int32_t TESObjectREFR::TESObjectREFR_GetCount() const
 {
-    return ExtraDataList_GetCount(object);
+    return ExtraDataList_GetCount(spExtraList);
 }
 }   // namespace ns_TESObjectREFR_GetCount
 
@@ -13442,13 +13442,13 @@ unsigned __int64 AdvanceIdentifier(Counter* counter)
 namespace ns_PowerUtils_GridAdjacencyMapNode_GetObjectReference {
 extern "C" void TESForm_GetFormByNumericID(int);
 
-struct Self {
-    int value;
+struct GridAdjacencyMapNode {
+    int uiFormID;
 };
 
-void PowerUtils_GridAdjacencyMapNode_GetObjectReference(Self* self)
+void PowerUtils_GridAdjacencyMapNode_GetObjectReference(GridAdjacencyMapNode* self)
 {
-    TESForm_GetFormByNumericID(self->value);
+    TESForm_GetFormByNumericID(self->uiFormID);
 }
 }   // namespace ns_PowerUtils_GridAdjacencyMapNode_GetObjectReference
 
@@ -13520,22 +13520,22 @@ Entry* BSTScatterTableKernel_GetOccupied_PowerUtils_GridConnection(Entry* a_begi
 
 // @f4 0x140243a50
 namespace ns_TESObjectREFR_GetRelevantWaterType {
-struct Obj {
+struct TESObjectREFR {
     char m_pad_0x0[0xf0];
-    char* m_value;
+    char* pLoadedData;
 };
 
-void* TESObjectREFR_GetRelevantWaterType(Obj* self) { return self->m_value ? *(void**)(self->m_value + 0x10) : 0; }
+void* TESObjectREFR_GetRelevantWaterType(TESObjectREFR* self) { return self->pLoadedData ? *(void**)(self->pLoadedData + 0x10) : 0; }
 }   // namespace ns_TESObjectREFR_GetRelevantWaterType
 
 // @f4 0x140243a70
 namespace ns_NiAVObject_GetWorldBoundRadius {
-struct Obj {
+struct NiAVObject {
     char m_pad_0x0[0xbc];
-    float m_value;
+    float m_kWorldBound_m_fRadius;
 };
 
-float NiAVObject_GetWorldBoundRadius(Obj* self) { return self->m_value; }
+float NiAVObject_GetWorldBoundRadius(NiAVObject* self) { return self->m_kWorldBound_m_fRadius; }
 }   // namespace ns_NiAVObject_GetWorldBoundRadius
 
 // @f4 0x140243a80
@@ -13943,10 +13943,10 @@ namespace ns_PowerUtils_PowerGrid_IsPowered_TESObjectREFR {
 // addr: 0x140244a00
 // src: reasoned
 
-struct Item
+struct TESObjectREFR
 {
     uint8_t  unk00[0x14];
-    uint32_t id;
+    uint32_t iFormID;
 };
 
 template <class T>
@@ -13971,17 +13971,17 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase
     }
 };
 
-struct Object
+struct PowerGrid
 {
-    bool PowerUtils_PowerGrid_IsPowered(const Item* item) const;
+    bool PowerUtils_PowerGrid_IsPowered(const TESObjectREFR* item) const;
 
     uint8_t unk00[0x50];
     Array<uint32_t> ids;
 };
 
-bool Object::PowerUtils_PowerGrid_IsPowered(const Item* item) const
+bool PowerGrid::PowerUtils_PowerGrid_IsPowered(const TESObjectREFR* item) const
 {
-    uint32_t id = item->id;
+    uint32_t id = item->iFormID;
     bool found = false;
     if (!ids.empty())
     {
@@ -14071,7 +14071,7 @@ struct WorkshopRefCount {
     volatile long value;
 };
 
-class LocalTESObjectREFR {
+class TESObjectREFR {
 public:
     virtual void v0();
     virtual void v1();
@@ -14283,24 +14283,24 @@ extern uint32_t Workshop_hCurrentWorkshop;
 // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, WorkshopReference*& out);
 // Workshop::IsWorkshopItem
-bool Workshop_IsWorkshopItem(const LocalTESObjectREFR& refr);
+bool Workshop_IsWorkshopItem(const TESObjectREFR& refr);
 // Workshop::IsInventoryItem
-bool Workshop_IsInventoryItem(const LocalTESObjectREFR& refr);
+bool Workshop_IsInventoryItem(const TESObjectREFR& refr);
 // Workshop::IsReferenceWithinBuildableArea
-bool Workshop_IsReferenceWithinBuildableArea(const WorkshopReference* workshop, const LocalTESObjectREFR& refr);
+bool Workshop_IsReferenceWithinBuildableArea(const WorkshopReference* workshop, const TESObjectREFR& refr);
 // Workshop::WorkshopCanScrapRef
-bool Workshop_WorkshopCanScrapRef(const LocalTESObjectREFR& refr, bool flag);
+bool Workshop_WorkshopCanScrapRef(const TESObjectREFR& refr, bool flag);
 // Workshop::WorkshopCanCreateRef
-bool Workshop_WorkshopCanCreateRef(const WorkshopReference* workshop, const LocalTESObjectREFR& refr);
+bool Workshop_WorkshopCanCreateRef(const WorkshopReference* workshop, const TESObjectREFR& refr);
 // Workshop::CanStoreRef
-bool Workshop_CanStoreRef(LocalTESObjectREFR& refr);
+bool Workshop_CanStoreRef(TESObjectREFR& refr);
 // TESObjectREFR::IsWorkshopNPC
-bool TESObjectREFR_IsWorkshopNPC(const LocalTESObjectREFR& refr);
+bool TESObjectREFR_IsWorkshopNPC(const TESObjectREFR& refr);
 // TESObjectREFR::HasUsedMarker
-bool TESObjectREFR_HasUsedMarker(const LocalTESObjectREFR& refr);
+bool TESObjectREFR_HasUsedMarker(const TESObjectREFR& refr);
 
 // Workshop::FindWorkshopEditItem::IsValid
-bool Workshop_FindWorkshopEditItem_IsValid(const void* self, LocalTESObjectREFR& arRefr)
+bool Workshop_FindWorkshopEditItem_IsValid(const void* self, TESObjectREFR& arRefr)
 {
     WorkshopReference* raw = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Workshop_hCurrentWorkshop, raw);
@@ -14396,7 +14396,7 @@ namespace ns_PowerUtils_PowerGrid_LoadGrid {
 // addr: 0x140244ee0
 // src: reasoned (power grid load: element count chunk, array reset, resize)
 
-class File {
+class TESFile {
 public:
     bool TESFile_GetChunkData_uint(void* apData, uint32_t auiSize);
 };
@@ -14416,16 +14416,16 @@ public:
 
 struct SaveLoadData;
 
-class Grid {
+class PowerGrid {
 public:
-    void PowerUtils_PowerGrid_LoadGrid(File* apFile);
+    void PowerUtils_PowerGrid_LoadGrid(TESFile* apFile);
 
     uint8_t unk00[0x30];
     Array<SaveLoadData, BSTArrayHeapAllocator> saveLoadData;
-    uint32_t loadElement;
+    uint32_t LoadElement;
 };
 
-void Grid::PowerUtils_PowerGrid_LoadGrid(File* apFile)
+void PowerGrid::PowerUtils_PowerGrid_LoadGrid(TESFile* apFile)
 {
     uint32_t edgeCount = 0;
     apFile->TESFile_GetChunkData_uint(&edgeCount, 4);
@@ -14433,7 +14433,7 @@ void Grid::PowerUtils_PowerGrid_LoadGrid(File* apFile)
     if (edgeCount) {
         saveLoadData.BSTArray_PowerUtils_GridSaveLoadData_BSTArrayHeapAllocator_SetSize(edgeCount);
     }
-    loadElement = 0;
+    LoadElement = 0;
 }
 }   // namespace ns_PowerUtils_PowerGrid_LoadGrid
 
@@ -14445,38 +14445,38 @@ struct Entry {
     uint32_t unk08;
 };
 
-struct EntryList {
+struct PowerGrid {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t AdjacencyMap_pTerminator;
     uint64_t unk20;
-    uint64_t unk28;
-    Entry* entries;
+    uint64_t AdjacencyMap_pTable;
+    Entry* LoadGameDataA_pBuffer;
     uint64_t unk38;
     uint64_t unk40;
-    uint32_t count;
+    uint32_t LoadElement;
 };
 
 void TESFile_GetChunkData_uint(void* dest, void* src, uint32_t size);
 
-void PowerUtils_PowerGrid_LoadNode(EntryList* list, void* src)
+void PowerUtils_PowerGrid_LoadNode(PowerGrid* list, void* src)
 {
-    uint32_t index = list->count;
-    Entry* slot = list->entries + index;
+    uint32_t index = list->LoadElement;
+    Entry* slot = list->LoadGameDataA_pBuffer + index;
     TESFile_GetChunkData_uint(src, slot, 12);
-    list->count++;
+    list->LoadElement++;
 }
 }   // namespace ns_PowerUtils_PowerGrid_LoadNode
 
 // @f4 0x140244f90
 namespace ns_PowerUtils_PowerGrid_Merge {
-struct Object;
+struct PowerGrid;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct PowerGrid
 {
     uint8_t pad0[0x8];
     unsigned char m8;
@@ -14519,7 +14519,7 @@ extern void* std_Func_impl_vftable_lambda_f84b8c60[];
 void* BSTScatterTableBase_ForEachImpl_BSTSet(void*, void*);
 void* BSTScatterTableKernel_NoOpFunctor_BSTSet(void*, void*);
 
-void PowerUtils_PowerGrid_Merge(void* apArg1, Object* apArg2)
+void PowerUtils_PowerGrid_Merge(void* apArg1, PowerGrid* apArg2)
 {
     StackObj20 tmp;
     void* tmp2;

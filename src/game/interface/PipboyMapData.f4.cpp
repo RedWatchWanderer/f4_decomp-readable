@@ -4607,10 +4607,10 @@ BSContainer::ForEachResult lambda_9253dbdd273c40cc75df53d1acd9241a::operator()(u
 // @f4 0x140c29940
 namespace ns_PipboyObject_CreateMember_float_PipboyThrottleManager {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
-struct Owner;
-struct Object_PipboyPrimitiveThrottledValue_float_ctor{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;Object_PipboyPrimitiveThrottledValue_float_ctor(void*,float,Owner*,void*);};
-struct Owner{void PipboyObject_AddMember(void*,Object_PipboyPrimitiveThrottledValue_float_ctor*);Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject_CreateMember_float_PipboyThrottleManager(void*,const float&,void*,void*);};
-Object_PipboyPrimitiveThrottledValue_float_ctor* Owner::PipboyObject_CreateMember_float_PipboyThrottleManager(void* context,const float& value,void* argument,void* extra){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Object_PipboyPrimitiveThrottledValue_float_ctor),0,false);Object_PipboyPrimitiveThrottledValue_float_ctor* object=memory?new(memory)Object_PipboyPrimitiveThrottledValue_float_ctor(argument,value,this,extra):0;PipboyObject_AddMember(context,object);return object;}
+struct PipboyObject;
+struct Object_PipboyPrimitiveThrottledValue_float_ctor{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;Object_PipboyPrimitiveThrottledValue_float_ctor(void*,float,PipboyObject*,void*);};
+struct PipboyObject{void PipboyObject_AddMember(void*,Object_PipboyPrimitiveThrottledValue_float_ctor*);Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject_CreateMember_float_PipboyThrottleManager(void*,const float&,void*,void*);};
+Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject::PipboyObject_CreateMember_float_PipboyThrottleManager(void* context,const float& value,void* argument,void* extra){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Object_PipboyPrimitiveThrottledValue_float_ctor),0,false);Object_PipboyPrimitiveThrottledValue_float_ctor* object=memory?new(memory)Object_PipboyPrimitiveThrottledValue_float_ctor(argument,value,this,extra):0;PipboyObject_AddMember(context,object);return object;}
 }   // namespace ns_PipboyObject_CreateMember_float_PipboyThrottleManager
 
 // @f4 0x140c2bf30

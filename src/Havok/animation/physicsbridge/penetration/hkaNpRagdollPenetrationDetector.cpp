@@ -200,30 +200,30 @@ public:
 extern Allocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
-struct BaseObjectWithBuffer {
+struct hkaNpRagdollPenetrationDetector {
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_setup_m_ragdollSkeleton;
+    uint64_t m_setup_m_raycastInterface;
     uint64_t unk20;
-    void* data;
-    uint32_t unk30;
-    int32_t count;
+    void* m_boneStates_m_data;
+    uint32_t m_boneStates_m_size;
+    int32_t m_boneStates_m_capacityAndFlags;
 };
 
-void hkaNpRagdollPenetrationDetector_dtor(BaseObjectWithBuffer* object)
+void hkaNpRagdollPenetrationDetector_dtor(hkaNpRagdollPenetrationDetector* object)
 {
-    int32_t count = object->count;
-    object->unk30 = 0;
+    int32_t count = object->m_boneStates_m_capacityAndFlags;
+    object->m_boneStates_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->Deallocate(object->data, bytes);
+        allocator->Deallocate(object->m_boneStates_m_data, bytes);
     }
     object->vtable = hkBaseObject_vftable;
-    object->data = 0;
-    object->count = static_cast<int32_t>(0x80000000u);
+    object->m_boneStates_m_data = 0;
+    object->m_boneStates_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkaNpRagdollPenetrationDetector_dtor
 

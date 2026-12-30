@@ -256,14 +256,14 @@ struct BSImagespaceShader {
     void SetupGeometry(uint32_t technique);
 };
 
-struct RenderTargetInfo {
-    uint32_t width;
-    uint32_t height;
+struct RenderTargetProperties {
+    uint32_t uiWidth;
+    uint32_t uiHeight;
     uint8_t rest[24];
 };
 
-struct RendererState {
-    RenderTargetInfo targets[1];
+struct RenderTargetManager {
+    RenderTargetProperties targets[1];
 };
 
 struct Float4 {
@@ -299,8 +299,8 @@ struct ShaderBufferLayout {
     }
 };
 
-struct ShaderBufferSlot {
-    GpuBuffer* buffer;
+struct ConstantGroup {
+    GpuBuffer* pBuffer;
     float* constants;
 };
 
@@ -343,24 +343,24 @@ extern __declspec(thread) GraphicsDevice* BSGraphics_pContext;
 extern ShaderBufferLayout* BSShader_pCurrentPixelShader;
 extern ShaderBufferLayout* BSShader_pCurrentVertexShader;
 extern ShaderConstantStore* pCurrentParam;
-extern RendererState BSGraphics_gRenderTargetManager;
+extern RenderTargetManager BSGraphics_gRenderTargetManager;
 extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
 extern float BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
 int32_t ImageSpaceTexture_GetRenderTarget(ImageResource* image);
 void ImageSpaceTexture_SetToDevice(ImageResource* image, uint32_t slot);
 void ImageSpaceTexture_SetVSTextureToDevice(ShaderResource* resource, uint32_t slot);
-void BSGraphics_RenderTargetManager_SetCurrentViewportDefault(RendererState* state);
-void BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(RendererState* state);
-ShaderBufferSlot* BSGraphics_Context_GetConstantBuffer_VertexShader(RenderContext* context, const ShaderBufferLayout* layout, int32_t bank);
+void BSGraphics_RenderTargetManager_SetCurrentViewportDefault(RenderTargetManager* state);
+void BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(RenderTargetManager* state);
+ConstantGroup* BSGraphics_Context_GetConstantBuffer_VertexShader(RenderContext* context, const ShaderBufferLayout* layout, int32_t bank);
 
-ShaderBufferSlot* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const ShaderBufferLayout* layout, int32_t bank);
+ConstantGroup* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const ShaderBufferLayout* layout, int32_t bank);
 void BSGraphics_CheckCurrentThread();
 
-static inline void MapBuffer(ShaderBufferSlot* slot)
+static inline void MapBuffer(ConstantGroup* slot)
 {
-    if (slot->buffer) {
+    if (slot->pBuffer) {
         MappedResource mapped;
-        BSGraphics_pContext->Map(slot->buffer, mapped);
+        BSGraphics_pContext->Map(slot->pBuffer, mapped);
         slot->constants = static_cast<float*>(mapped.data);
     }
 }
@@ -376,24 +376,24 @@ static inline void StoreConstant(const Float4& value, float* target)
 void BSImagespaceShader::SetupGeometry(uint32_t)
 {
     ImageResource** images = RenderField<ImageResource**>(this, 0x160);
-    RendererState* renderer = &BSGraphics_gRenderTargetManager;
+    RenderTargetManager* renderer = &BSGraphics_gRenderTargetManager;
     int32_t targetIndex = ImageSpaceTexture_GetRenderTarget(images[0]);
-    float width = static_cast<float>(static_cast<uint32_t>(static_cast<float>(renderer->targets[targetIndex].width) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio));
+    float width = static_cast<float>(static_cast<uint32_t>(static_cast<float>(renderer->targets[targetIndex].uiWidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio));
     if (!(width > 1.0f))
         width = 1.0f;
     float halfTexelX = 0.5f / width;
-    float height = static_cast<float>(static_cast<uint32_t>(static_cast<float>(renderer->targets[targetIndex].height) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
+    float height = static_cast<float>(static_cast<uint32_t>(static_cast<float>(renderer->targets[targetIndex].uiHeight) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
     if (!(height > 1.0f))
         height = 1.0f;
     float halfTexelY = 0.5f / height;
 
     ShaderBufferLayout* vertexLayout = BSShader_pCurrentVertexShader;
     BSGraphics_CheckCurrentThread();
-    ShaderBufferSlot* vertexSlot = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, vertexLayout, 2);
+    ConstantGroup* vertexSlot = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, vertexLayout, 2);
     MapBuffer(vertexSlot);
     ShaderBufferLayout* pixelLayout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ShaderBufferSlot* pixelSlot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, pixelLayout, 2);
+    ConstantGroup* pixelSlot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, pixelLayout, 2);
     MapBuffer(pixelSlot);
 
     uint8_t index = BSShader_pCurrentVertexShader->GetVertexParameterIndex(0);
@@ -416,23 +416,23 @@ void BSImagespaceShader::SetupGeometry(uint32_t)
     }
 
     BSGraphics_CheckCurrentThread();
-    if (vertexSlot->buffer)
-        BSGraphics_pContext->Unmap(vertexSlot->buffer);
-    if (pixelSlot->buffer)
-        BSGraphics_pContext->Unmap(pixelSlot->buffer);
+    if (vertexSlot->pBuffer)
+        BSGraphics_pContext->Unmap(vertexSlot->pBuffer);
+    if (pixelSlot->pBuffer)
+        BSGraphics_pContext->Unmap(pixelSlot->pBuffer);
 
     BSGraphics_CheckCurrentThread();
     const uint32_t constantBufferSlot = 2;
     TextureStage& stage = GetTextureStage();
     GpuBuffer*& vertexBinding = stage.GetVertexConstantBuffer(constantBufferSlot);
-    if (vertexSlot->buffer != vertexBinding) {
-        BSGraphics_pContext->BindVertexConstantBuffer(constantBufferSlot, &vertexSlot->buffer);
-        vertexBinding = vertexSlot->buffer;
+    if (vertexSlot->pBuffer != vertexBinding) {
+        BSGraphics_pContext->BindVertexConstantBuffer(constantBufferSlot, &vertexSlot->pBuffer);
+        vertexBinding = vertexSlot->pBuffer;
     }
     GpuBuffer*& pixelBinding = stage.GetPixelConstantBuffer(constantBufferSlot);
-    if (pixelSlot->buffer != pixelBinding) {
-        BSGraphics_pContext->BindPixelConstantBuffer(constantBufferSlot, &pixelSlot->buffer);
-        pixelBinding = pixelSlot->buffer;
+    if (pixelSlot->pBuffer != pixelBinding) {
+        BSGraphics_pContext->BindPixelConstantBuffer(constantBufferSlot, &pixelSlot->pBuffer);
+        pixelBinding = pixelSlot->pBuffer;
     }
 
     for (uint32_t i = 0; i < RenderField<uint32_t>(this, 0x220); ++i) {
@@ -454,19 +454,19 @@ void BSImagespaceShader::SetupGeometry(uint32_t)
 
 // @f4 0x1428c8920
 namespace ns_BSImagespaceShader_RestoreGeometry {
-struct Object {
+struct BSImagespaceShader {
     char pad00[0x160];
-    void** passes;       // 160
+    void** pTextures_m_pBase;       // 160
     char pad168[0xb8];
-    uint32_t count;      // 220
+    uint32_t TextureNamesA_iSize;      // 220
 };
 void ImageSpaceTexture_ClearFromDevice(void* pass, uint32_t index);
 
 // Runs ImageSpaceTexture_ClearFromDevice on each pass (they start at index 1) that exists.
-void BSImagespaceShader_RestoreGeometry(Object* object)
+void BSImagespaceShader_RestoreGeometry(BSImagespaceShader* object)
 {
-    for (uint32_t i = 0; i < object->count; ++i) {
-        void* pass = object->passes[i + 1];
+    for (uint32_t i = 0; i < object->TextureNamesA_iSize; ++i) {
+        void* pass = object->pTextures_m_pBase[i + 1];
         if (pass) {
             ImageSpaceTexture_ClearFromDevice(pass, i);
         }
@@ -640,23 +640,23 @@ struct RenderView
 	uint32_t height;
 };
 
-struct PassObject;
+struct ImageSpaceEffect;
 
 struct PassObjectVtbl
 {
 	char unk00[0x38];
-	void (*Apply)(PassObject* self, uint32_t mode);
+	void (*Apply)(ImageSpaceEffect* self, uint32_t mode);
 };
 
-struct PassObject
+struct ImageSpaceEffect
 {
 	PassObjectVtbl* vtbl;
 };
 
-struct PassHolder
+struct EffectDesc
 {
 	void* unk00;
-	PassObject* pass;
+	ImageSpaceEffect* pParentEffect;
 };
 
 struct RenderOwner;
@@ -674,10 +674,10 @@ struct RenderOwner
 	RenderOwnerVtbl* vtbl;
 };
 
-struct RenderTargetSet
+struct BSImagespaceShader
 {
 	char unk000[0x48];
-	void** targets;
+	void** VertexShaderMap_pTable;
 	char unk050[0xA4 - 0x50];
 	uint32_t targetCount;
 };
@@ -699,10 +699,10 @@ void BSGraphics_RenderTargetManager_SetCSUnorderedAccessTarget(void* state, uint
 void BSGraphics_Renderer_RunComputeShader(void* renderer, void* target, uint32_t width, uint32_t height, int mode);
 void BSBatchRenderer_EndPass();
 
-void BSImagespaceShader_Dispatch(RenderTargetSet* self, RenderView* view, void* unused, uint32_t mode, PassHolder* holder)
+void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* view, void* unused, uint32_t mode, EffectDesc* holder)
 {
 	pCurrentParam = view ? view : &BSImagespaceShader_DefaultParam;
-	int target = ImageSpaceTexture_GetRenderTarget(self->targets[0]);
+	int target = ImageSpaceTexture_GetRenderTarget(self->VertexShaderMap_pTable[0]);
 	bool clear = pCurrentParam->clearTarget;
 	if (target == 0 && BSGraphics_gState_bLetterbox)
 	{
@@ -723,12 +723,12 @@ void BSImagespaceShader_Dispatch(RenderTargetSet* self, RenderView* view, void* 
 
 	RenderOwner* owner = (RenderOwner*)((char*)self - 0x118);
 	owner->vtbl->Begin(owner);
-	PassObject* pass = holder ? holder->pass : 0;
+	ImageSpaceEffect* pass = holder ? holder->pParentEffect : 0;
 	owner->vtbl->SetDefaultPass(owner, pass == 0);
 	if (!BSShader_pCurrentComputeShader)
 		return;
 	for (uint32_t i = 0; i < self->targetCount; ++i)
-		BSGraphics_RenderTargetManager_SetCSUnorderedAccessTarget(&BSGraphics_gRenderTargetManager, i, ImageSpaceTexture_GetRenderTarget(self->targets[i]));
+		BSGraphics_RenderTargetManager_SetCSUnorderedAccessTarget(&BSGraphics_gRenderTargetManager, i, ImageSpaceTexture_GetRenderTarget(self->VertexShaderMap_pTable[i]));
 	if (pass)
 		pass->vtbl->Apply(pass, mode);
 	BSGraphics_Renderer_RunComputeShader(&BSGraphics_gRenderer, BSShader_pCurrentComputeShader, pCurrentParam->width, pCurrentParam->height, 1);
@@ -787,13 +787,13 @@ void* BSImagespaceShader_GetImagespaceFXMacros(Obj* self, void** dst) { dst[0] =
 
 // @f4 0x1428c9000
 namespace ns_BSGraphics_Renderer_IsShaderConstantUsed_BSGraphics_ComputeShader {
-struct Object {
+struct ComputeShader {
     char pad00[0x68];
     uint8_t slots[1];  // 68
 };
 
 // True when the slot byte at +0x68+index is not 0xff.
-bool BSGraphics_Renderer_IsShaderConstantUsed_BSGraphics_ComputeShader(void* context, Object* object, uint32_t index)
+bool BSGraphics_Renderer_IsShaderConstantUsed_BSGraphics_ComputeShader(void* context, ComputeShader* object, uint32_t index)
 {
     return object->slots[index] != 0xFF;
 }
@@ -947,14 +947,14 @@ void BSGraphics_Renderer_ApplyConstantGroupCS(void* object, void* item, uint32_t
 
 // @f4 0x1428c9120
 namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader {
-struct Result1;
+struct ConstantGroup;
 struct Localm18;
 class Type;
 
-struct Result1
+struct ConstantGroup
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 pBuffer;
+	unsigned __int64 pData;
 };
 
 struct Localm18
@@ -987,18 +987,18 @@ public:
 extern __declspec(thread) unsigned __int64 BSGraphics_pCurContext;
 extern __declspec(thread) Type* BSGraphics_pContext;
 void BSGraphics_CheckCurrentThread();
-Result1* BSGraphics_Context_GetConstantBuffer_ComputeShader(unsigned __int64, unsigned __int64, unsigned int);
+ConstantGroup* BSGraphics_Context_GetConstantBuffer_ComputeShader(unsigned __int64, unsigned __int64, unsigned int);
 
-Result1* BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
+ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
 	Localm18 kLocalm18;
 	BSGraphics_CheckCurrentThread();
-	Result1* computeShader = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
-	unsigned __int64 v0 = computeShader->u0;
+	ConstantGroup* computeShader = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
+	unsigned __int64 v0 = computeShader->pBuffer;
 	if (v0)
 	{
 	BSGraphics_pContext->V14(v0, 0, 4, 0, &kLocalm18);
-	computeShader->u8 = kLocalm18.u0;
+	computeShader->pData = kLocalm18.u0;
 	}
 	return computeShader;
 }

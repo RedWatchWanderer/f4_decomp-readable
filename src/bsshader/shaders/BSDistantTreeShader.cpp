@@ -39,9 +39,9 @@ extern "C" BSDistantTreeShader* BSDistantTreeShader_ctor(BSDistantTreeShader* se
 
 // @f4 0x1428893e0
 namespace ns_BSDistantTreeShader_dtor {
-struct Object;
+struct BSDistantTreeShader;
 
-struct Object
+struct BSDistantTreeShader
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -52,9 +52,9 @@ extern unsigned __int64 BSDistantTreeShader_pInstance;
 extern void* BSDistantTreeShader_vftable_NiRefObject[];
 extern void* BSDistantTreeShader_vftable_BSReloadShaderI[];
 void BSShader_DeleteShaders();
-void BSShader_dtor(Object*);
+void BSShader_dtor(BSDistantTreeShader*);
 
-void BSDistantTreeShader_dtor(Object* apThis)
+void BSDistantTreeShader_dtor(BSDistantTreeShader* apThis)
 {
 	apThis->pVtable = BSDistantTreeShader_vftable_NiRefObject;
 	apThis->pVtable10 = BSDistantTreeShader_vftable_BSReloadShaderI;

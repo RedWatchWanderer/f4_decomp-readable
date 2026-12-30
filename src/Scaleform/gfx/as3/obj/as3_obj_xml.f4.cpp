@@ -809,7 +809,7 @@ void ThunkFunc1<Classes::fl::Math, 2, double, double>::Func(const ThunkInfo& ti,
 // @f4 0x142156210
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_UninitializedError_MakeClassTraits {
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -824,7 +824,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct Machine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -832,7 +832,7 @@ struct Machine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* MHeap;
 };
 
 struct ClassTraits;
@@ -844,8 +844,8 @@ extern const char Scaleform_GFx_AS3_ClassTraits_fl_UninitializedError_vftable;
 extern const char Scaleform_GFx_AS3_InstanceTraits_fl_Error_vftable;
 extern const char Scaleform_GFx_AS3_ClassCallConstruct_vftable;
 
-void Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(ClassTraits* self, Machine* machine, const void* info);
-void Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(InstanceTraits* self, Machine* machine, const void* info);
+void Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(ClassTraits* self, VM* machine, const void* info);
+void Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(InstanceTraits* self, VM* machine, const void* info);
 void Scaleform_GFx_AS3_Class_ctor(LocalClass* self, ClassTraits* classTraits);
 void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(ClassTraits* self, InstanceTraits* instanceTraits);
 
@@ -855,14 +855,14 @@ struct ClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    ClassTraits(Machine* machine)
+    ClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(this, machine, &Scaleform_GFx_AS3_fl_UninitializedErrorCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_UninitializedError_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -871,14 +871,14 @@ struct InstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    InstanceTraits(Machine* machine)
+    InstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(this, machine, &Scaleform_GFx_AS3_fl_UninitializedErrorCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -893,8 +893,8 @@ struct LocalClass
         vtable = &Scaleform_GFx_AS3_ClassCallConstruct_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -906,9 +906,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_UninitializedError_MakeClassTraits(Machine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_UninitializedError_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->MHeap;
 
     TraitsPointer classTraits(new (heap) ClassTraits(machine));
 
@@ -928,7 +928,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -943,7 +943,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -951,7 +951,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -973,14 +973,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_ErrorCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -989,14 +989,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_ErrorCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -1011,8 +1011,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_Classes_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -1024,9 +1024,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_Error_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_Error_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -2084,7 +2084,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -2099,7 +2099,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -2107,7 +2107,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -2129,14 +2129,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_ArgumentErrorCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_ArgumentError_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -2145,14 +2145,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_ArgumentErrorCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -2167,8 +2167,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_ClassCallConstruct_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -2180,9 +2180,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_ArgumentError_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_ArgumentError_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -7253,7 +7253,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -7268,7 +7268,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -7276,7 +7276,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -7298,14 +7298,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_DefinitionErrorCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_DefinitionError_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -7314,14 +7314,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_DefinitionErrorCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -7336,8 +7336,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_ClassCallConstruct_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -7349,9 +7349,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_DefinitionError_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_DefinitionError_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -8178,7 +8178,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -8193,7 +8193,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -8201,7 +8201,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -8223,14 +8223,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_EvalErrorCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_EvalError_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -8239,14 +8239,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_EvalErrorCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -8261,8 +8261,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_ClassCallConstruct_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -8274,9 +8274,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_EvalError_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_EvalError_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -10847,7 +10847,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -10862,7 +10862,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -10870,7 +10870,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -10892,14 +10892,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_RangeErrorCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_RangeError_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -10908,14 +10908,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_RangeErrorCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -10930,8 +10930,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_ClassCallConstruct_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -10943,9 +10943,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_RangeError_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_RangeError_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -10965,7 +10965,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -10980,7 +10980,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -10988,7 +10988,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -11010,14 +11010,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_ReferenceErrorCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_ReferenceError_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -11026,14 +11026,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_ReferenceErrorCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -11048,8 +11048,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_ClassCallConstruct_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -11061,9 +11061,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_ReferenceError_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_ReferenceError_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -11235,7 +11235,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -11250,7 +11250,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -11258,7 +11258,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -11280,14 +11280,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_ObjectCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_Object_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -11296,14 +11296,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_ObjectCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Object_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -11318,8 +11318,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_Classes_fl_Object_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -11331,9 +11331,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_Object_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_Object_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -11497,7 +11497,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -11512,7 +11512,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -11520,7 +11520,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -11542,14 +11542,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_SecurityErrorCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_SecurityError_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -11558,14 +11558,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_SecurityErrorCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -11580,8 +11580,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_ClassCallConstruct_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -11593,9 +11593,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_SecurityError_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_SecurityError_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -12203,7 +12203,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -12218,7 +12218,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -12226,7 +12226,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -12248,14 +12248,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_SyntaxErrorCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_SyntaxError_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -12264,14 +12264,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_SyntaxErrorCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -12286,8 +12286,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_ClassCallConstruct_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -12299,9 +12299,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_SyntaxError_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_SyntaxError_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -12916,7 +12916,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -12931,7 +12931,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -12939,7 +12939,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -12961,14 +12961,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_RegExpCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_RegExp_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -12977,14 +12977,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_RegExpCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_RegExp_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -12999,8 +12999,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_Classes_fl_RegExp_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -13012,9 +13012,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_RegExp_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_RegExp_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -13535,7 +13535,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -13550,7 +13550,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -13558,7 +13558,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -13580,14 +13580,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_TypeErrorCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_TypeError_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -13596,14 +13596,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_TypeErrorCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -13618,8 +13618,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_ClassCallConstruct_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -13631,9 +13631,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_TypeError_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_TypeError_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -13823,7 +13823,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -13838,7 +13838,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -13846,7 +13846,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -13868,14 +13868,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_DomainCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_Domain_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -13884,14 +13884,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_DomainCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Domain_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -13906,8 +13906,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_Classes_fl_Domain_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -13919,9 +13919,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_Domain_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_Domain_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -14048,7 +14048,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -14063,7 +14063,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -14071,7 +14071,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -14093,14 +14093,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_URIErrorCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_URIError_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -14109,14 +14109,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_URIErrorCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -14131,8 +14131,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_ClassCallConstruct_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -14144,9 +14144,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_URIError_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_URIError_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -14508,7 +14508,7 @@ struct InstanceTraits;
 struct Machine;
 
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -14523,7 +14523,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct LocalMachine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -14531,7 +14531,7 @@ struct LocalMachine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
 struct LocalClassTraits;
@@ -14553,14 +14553,14 @@ struct LocalClassTraits
     const void* vtable;
     uint8_t unk08[0xc8];
 
-    LocalClassTraits(LocalMachine* machine)
+    LocalClassTraits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(reinterpret_cast<ClassTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_VerifyErrorCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_VerifyError_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -14569,14 +14569,14 @@ struct LocalInstanceTraits
     const void* vtable;
     uint8_t unk08[0xe8];
 
-    LocalInstanceTraits(LocalMachine* machine)
+    LocalInstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(reinterpret_cast<InstanceTraits*>(this), reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_VerifyErrorCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_Error_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object itself.
@@ -14591,8 +14591,8 @@ struct ClassCopy
         vtable = &Scaleform_GFx_AS3_ClassCallConstruct_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
@@ -14604,9 +14604,9 @@ struct TraitsPointer
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_VerifyError_MakeClassTraits(LocalMachine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_VerifyError_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(machine));
 
@@ -15526,15 +15526,15 @@ struct LocalMachine;
 struct Target;
 
 // A tagged value: the low five bits of flags hold the kind, bit 9 marks a weak reference.
-struct LocalValue
+struct Value
 {
     uint32_t flags;
     void* bonus;
     Target* object;
-    void* extra;
+    void* value_VS__2;
 
-    LocalValue() : flags(0), bonus(0) {}
-    ~LocalValue();
+    Value() : flags(0), bonus(0) {}
+    ~Value();
 };
 
 struct Coerce
@@ -15546,7 +15546,7 @@ void Scaleform_GFx_AS3_Value_ReleaseInternal(uint32_t*);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(uint32_t*);
 extern const char Scaleform_GFx_AS3_fl_net_URLRequestTI;
 
-inline LocalValue::~LocalValue()
+inline Value::~Value()
 {
     if ((int)(flags & 0x1f) > 9)
     {
@@ -15558,9 +15558,9 @@ inline LocalValue::~LocalValue()
 }
 
 // Coerces a value to the wanted object type and stores the resulting object pointer.
-Coerce* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_net(Coerce* self, LocalMachine* machine, Target** to, const LocalValue* from)
+Coerce* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_net(Coerce* self, LocalMachine* machine, Target** to, const Value* from)
 {
-    LocalValue result;
+    Value result;
     Scaleform_GFx_AS3_Impl_CoerceInternal(reinterpret_cast<Machine*>(machine), &Scaleform_GFx_AS3_fl_net_URLRequestTI, reinterpret_cast<Value*>(&result), reinterpret_cast<const Value*>(from));
     *to = result.object;
     return self;
@@ -75060,7 +75060,7 @@ struct ASString {
     }
 };
 
-struct LocalVU {
+struct VU {
     union {
         bool vbool;
         int32_t vint;
@@ -75071,14 +75071,14 @@ struct LocalVU {
             void* p2;
         } vptr;
     };
-    __forceinline LocalVU() {}
+    __forceinline VU() {}
 };
 
 struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
     __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
     __forceinline Value(const Value& o)
         : flags(o.flags), bonus(o.bonus), value(o.value) {
@@ -75137,12 +75137,12 @@ struct UnboxArgV1 : UnboxBase {
 };
 
 
-struct ThunkFunc1 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x14218c5b0
-void ThunkFunc1::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     DefArgs defs = DefArgs(Value(Scaleform_GFx_AS3_Value_GetUndefined()));
     UnboxArgV1 args(vm, result, argc, argv, defs);
@@ -79253,7 +79253,7 @@ struct SPtr {
     }
 };
 
-struct LocalVU {
+struct VU {
     union {
         bool vbool;
         int32_t vint;
@@ -79271,7 +79271,7 @@ struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
     __forceinline void AssignUnsafe(const SPtr& v) {
         SPtr tmp(v);
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
@@ -79325,12 +79325,12 @@ struct UnboxArgV2 : UnboxArgV1 {
 };
 
 
-struct ThunkFunc2 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x14218f3f0
-void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     UnboxArgV2 args(vm, result, argc, argv, 0, 0xFFFFFF);
     if (!vm.handleException) {
@@ -80110,11 +80110,11 @@ struct UnboxArgV2 : UnboxArgV1 {
         }
     }
 };
-struct ThunkFunc2 {
+struct ThunkInfo {
     static void Scaleform_GFx_AS3_ThunkFunc2_Func_13_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 // src: PC_PDB_2019 0x142190210
-void ThunkFunc2::Scaleform_GFx_AS3_ThunkFunc2_Func_13_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_13_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     DefArgs defs(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0);
     UnboxArgV2 args(vm, result, argc, argv, defs);
@@ -80135,20 +80135,20 @@ extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* v);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* v);
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Int32(const Value* val, CheckResult* cr, int32_t& out);
 
-struct LocalVU {
+struct VU {
     union {
         int32_t vint;
         struct { void* p1; void* p2; } vptr;
     };
-    __forceinline LocalVU() {}
-    __forceinline LocalVU(int32_t v) : vint(v) {}
+    __forceinline VU() {}
+    __forceinline VU(int32_t v) : vint(v) {}
 };
 
 struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
 
     __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
     __forceinline Value(const Value& o)
@@ -80172,7 +80172,7 @@ struct Value {
     }
     __forceinline void AssignUnsafe(int32_t v) {
         flags = (flags & ~0x1Fu) | 2u;
-        value = LocalVU(v);
+        value = VU(v);
     }
 };
 
@@ -80211,11 +80211,11 @@ struct UnboxArgV2 : UnboxArgV1 {
         }
     }
 };
-struct ThunkFunc2 {
+struct ThunkInfo {
     static void Scaleform_GFx_AS3_ThunkFunc2_Func_14_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 // src: PC_PDB_2019 0x1421903e0
-void ThunkFunc2::Scaleform_GFx_AS3_ThunkFunc2_Func_14_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_14_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     DefArgs defs(Value(Scaleform_GFx_AS3_Value_GetUndefined()), 0x7FFFFFFF);
     UnboxArgV2 args(vm, result, argc, argv, defs);

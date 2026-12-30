@@ -130,19 +130,19 @@ void UIBlurManager_StartSaveGame(Self* self)
 
 // @f4 0x1412b8400
 namespace ns_UIBlurManager_EndSaveGame {
-struct Source {
+struct UIBlurManager {
     char prefix[0x18];
-    void* handle;
-    uint32_t count;
+    void* pBlurEffect;
+    uint32_t uiBlurCount;
 };
 
 struct Node;
 Node* ImageSpaceModifierInstanceForm_Trigger(void* handle, float scale, void* argument);
 
-void UIBlurManager_EndSaveGame(const Source* source)
+void UIBlurManager_EndSaveGame(const UIBlurManager* source)
 {
-    if (source->count > 0)
-        ImageSpaceModifierInstanceForm_Trigger(source->handle, 1.0f, 0);
+    if (source->uiBlurCount > 0)
+        ImageSpaceModifierInstanceForm_Trigger(source->pBlurEffect, 1.0f, 0);
 }
 }   // namespace ns_UIBlurManager_EndSaveGame
 
@@ -152,22 +152,22 @@ extern float real_3f800000;
 
 void ImageSpaceModifierInstanceForm_Trigger(void* target, float a, bool b);
 
-struct NestedCounterOwner
+struct UIBlurManager
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* target;
-    uint32_t depth;
+    void* pBlurEffect;
+    uint32_t uiBlurCount;
 };
 
-void UIBlurManager_IncrementBlurCount(NestedCounterOwner* owner)
+void UIBlurManager_IncrementBlurCount(UIBlurManager* owner)
 {
-    if (owner->depth == 0)
+    if (owner->uiBlurCount == 0)
     {
-        ImageSpaceModifierInstanceForm_Trigger(owner->target, real_3f800000, false);
+        ImageSpaceModifierInstanceForm_Trigger(owner->pBlurEffect, real_3f800000, false);
     }
-    owner->depth++;
+    owner->uiBlurCount++;
 }
 }   // namespace ns_UIBlurManager_IncrementBlurCount
 

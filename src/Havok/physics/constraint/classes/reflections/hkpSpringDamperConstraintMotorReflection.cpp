@@ -51,16 +51,16 @@ void* getVtablehkpSpringDamperConstraintMotor()
 
 // @f4 0x141de28c0
 namespace ns_hkpSpringDamperConstraintMotor_ctor {
-struct Object;
+struct hkpSpringDamperConstraintMotor;
 
-struct Object
+struct hkpSpringDamperConstraintMotor
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkpSpringDamperConstraintMotor_vftable[];
 
-Object* hkpSpringDamperConstraintMotor_ctor(Object* apArg1)
+hkpSpringDamperConstraintMotor* hkpSpringDamperConstraintMotor_ctor(hkpSpringDamperConstraintMotor* apArg1)
 {
     apArg1->m0 = hkpSpringDamperConstraintMotor_vftable;
     return apArg1;
@@ -69,16 +69,16 @@ Object* hkpSpringDamperConstraintMotor_ctor(Object* apArg1)
 
 // @f4 0x141de28d0
 namespace ns_hkpSpringDamperConstraintMotor_dtor {
-struct Object;
+struct hkpSpringDamperConstraintMotor;
 
-struct Object
+struct hkpSpringDamperConstraintMotor
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkpSpringDamperConstraintMotor_dtor(Object* apArg1)
+void* hkpSpringDamperConstraintMotor_dtor(hkpSpringDamperConstraintMotor* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

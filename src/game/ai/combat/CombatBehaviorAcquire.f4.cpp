@@ -2990,7 +2990,7 @@ struct CombatBehaviorStack
     template <class T> T* GetData(uint32_t uiFrame) { return (T*)(pDataBuffer + GetFrames()[uiFrame].uiDataOffset); }
 };
 
-struct CombatBehaviorStackObjectPtr
+struct ObjectPtr
 {
     CombatBehaviorStack* pStack;
     uint32_t uiIndex;
@@ -3001,10 +3001,10 @@ struct CombatBehaviorStackObjectPtr
 class CombatBehaviorThread
 {
 public:
-    CombatBehaviorStackObjectPtr GetCurrentObject() const { return kCurrentObject; }
+    ObjectPtr GetCurrentObject() const { return kCurrentObject; }
 
     uint8_t pad00[0x128];
-    CombatBehaviorStackObjectPtr kCurrentObject;
+    ObjectPtr kCurrentObject;
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -4345,29 +4345,29 @@ template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHa
 // @f4 0x1410d4a70
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_8f0b60fd {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8f0b60fd(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -4375,8 +4375,8 @@ void TESContainer_ForEachContainerObject_lambda_3305ca87(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -4386,11 +4386,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_8f0b60fd(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_8f0b60fd(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8f0b60fd(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8f0b60fd(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -4406,29 +4406,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_8f0b60fd(Holder* holder, void* va
 // @f4 0x1410d4b00
 namespace ns_TESObjectREFR_ForEachInventoryItem_ActorUtils_ArmorRatingVisitor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_ActorUtils(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -4436,8 +4436,8 @@ void TESContainer_ForEachContainerObject_lambda_0fdc3fe5(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -4447,11 +4447,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_ActorUtils_ArmorRatingVisitor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_ActorUtils_ArmorRatingVisitor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_ActorUtils(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_ActorUtils(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -4579,11 +4579,11 @@ void BSTArray<ObjectData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned
 
 // @f4 0x1410d79b0
 namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextAcquireObject {
-struct Buffer
+struct CombatBehaviorThread
 {
-    char* data;         // 0x00
-    uint32_t pad;       // 0x08
-    uint32_t used;      // 0x0c
+    char* Stack_pBuffer;         // 0x00
+    uint32_t Stack_uiBufferSize;       // 0x08
+    uint32_t Stack_uiSize;      // 0x0c
 };
 
 struct Info
@@ -4594,7 +4594,7 @@ struct Info
 
 struct Handle
 {
-    Buffer* buffer;
+    CombatBehaviorThread* buffer;
     uint32_t offset;
 };
 
@@ -4611,23 +4611,23 @@ struct Owner
 {
     virtual void v0();
     virtual void v1();
-    virtual void CombatBehaviorTreeCreateContextNode_Enter(Buffer* buf);
+    virtual void CombatBehaviorTreeCreateContextNode_Enter(CombatBehaviorThread* buf);
 };
 
 Info* BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(Owner* self) throw();
-void CombatBehaviorStack_CheckBuffer(Buffer* buf, uint32_t newSize) throw();
-void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextAcquireObject(Owner* self, Buffer* buf, Handle handle) throw();
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* buf, uint32_t newSize) throw();
+void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextAcquireObject(Owner* self, CombatBehaviorThread* buf, Handle handle) throw();
 
-void Owner::CombatBehaviorTreeCreateContextNode_Enter(Buffer* buf)
+void Owner::CombatBehaviorTreeCreateContextNode_Enter(CombatBehaviorThread* buf)
 {
     uint32_t size = ((BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(this)->size + 3) & 0xfffffffc) + 0x68;
-    uint32_t total = (size & 0xfffffffc) + buf->used;
+    uint32_t total = (size & 0xfffffffc) + buf->Stack_uiSize;
     CombatBehaviorStack_CheckBuffer(buf, total);
     Handle handle;
     handle.buffer = buf;
-    handle.offset = buf->used;
-    buf->used = total;
-    new ((PlacementTag*)(buf->data + handle.offset)) Node_CombatBehaviorContextAcquireObject_ctor();
+    handle.offset = buf->Stack_uiSize;
+    buf->Stack_uiSize = total;
+    new ((PlacementTag*)(buf->Stack_pBuffer + handle.offset)) Node_CombatBehaviorContextAcquireObject_ctor();
     CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextAcquireObject(this, buf, handle);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextAcquireObject

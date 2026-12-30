@@ -5,7 +5,7 @@
 
 // @f4 0x142012970
 // Friction circle description for one axis (type and field names are guesses; offsets from the loop below).
-struct FrictionAxisDesc
+struct AxisDescription
 {
     hkReal fYTable[16];     // 00 y scale per x step
     hkReal fXStep;          // 40 x factor per step
@@ -13,7 +13,7 @@ struct FrictionAxisDesc
 };
 
 // src: PC_PDB_2019 0x142012970
-void hkCalculateFrictionalEllipsoidScale(const FrictionAxisDesc& adesc, hkReal xs, hkReal ys, hkReal& scaleXOut, hkReal& scaleYOut)
+void hkCalculateFrictionalEllipsoidScale(const AxisDescription& adesc, hkReal xs, hkReal ys, hkReal& scaleXOut, hkReal& scaleYOut)
 {
     hkReal fX = xs * adesc.fXStart;
     hkReal fY = ys * adesc.fYTable[0];

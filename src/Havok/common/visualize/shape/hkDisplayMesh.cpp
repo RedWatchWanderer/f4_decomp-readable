@@ -170,25 +170,25 @@ public:
 
 extern Object hkContainerHeapAllocator_s_alloc;
 
-struct ByteBuffer {
+struct hkDisplayMesh {
     uint8_t unk00[0x78];
-    void* data;
-    uint32_t field80;
-    int32_t count;
+    void* m_meshAsTagfile_m_data;
+    uint32_t m_meshAsTagfile_m_size;
+    int32_t m_meshAsTagfile_m_capacityAndFlags;
 };
 
-void hkDisplayMesh_freeSerializedMeshData(ByteBuffer* buffer)
+void hkDisplayMesh_freeSerializedMeshData(hkDisplayMesh* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field80 = 0;
+    int32_t count = buffer->m_meshAsTagfile_m_capacityAndFlags;
+    buffer->m_meshAsTagfile_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         Object* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_meshAsTagfile_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_meshAsTagfile_m_data = 0;
+    buffer->m_meshAsTagfile_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkDisplayMesh_freeSerializedMeshData
 

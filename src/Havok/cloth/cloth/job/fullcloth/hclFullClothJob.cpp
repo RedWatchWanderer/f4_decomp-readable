@@ -60,12 +60,12 @@ public:
     static void _dispatchCpu(const hclOperator* op, const hclOperatorExecutionData& executionData);
 };
 
-class hclOperatorSequence
+class hclClothState
 {
 public:
     char m_padding[0x18];
-    const int* m_operatorIndices;
-    int m_numOperators;
+    const int* m_operators_m_data;
+    int m_operators_m_size;
 };
 
 class hclClothData
@@ -76,7 +76,7 @@ public:
     char m_paddingBeforeOperators[0x30];
     const hclOperator** m_operators;
     char m_paddingBeforeSequences[8];
-    const hclOperatorSequence** m_operatorSequences;
+    const hclClothState** m_operatorSequences;
 };
 
 class hclClothInstance
@@ -199,7 +199,7 @@ hkJobQueue::JobStatus hclFullClothJobCpu(hkJobQueue& jobQueue, hkJobQueue::JobQu
     hclClothInstance* instance = job.m_executionData.m_clothInstance;
     const hclClothData* clothData = instance->m_clothData;
     const int sequenceIndex = instance->m_operatorSequenceIndex;
-    const hclOperatorSequence* sequence = clothData->m_operatorSequences[sequenceIndex];
+    const hclClothState* sequence = clothData->m_operatorSequences[sequenceIndex];
 
     if (job.m_executionData.m_world->_reusingBuffers())
     {
@@ -241,9 +241,9 @@ hkJobQueue::JobStatus hclFullClothJobCpu(hkJobQueue& jobQueue, hkJobQueue::JobQu
         stream->m_end = reinterpret_cast<char*>(command + 1);
     }
 
-    for (int i = 0; i < sequence->m_numOperators; ++i)
+    for (int i = 0; i < sequence->m_operators_m_size; ++i)
     {
-        const hclOperator* op = clothData->m_operators[sequence->m_operatorIndices[i]];
+        const hclOperator* op = clothData->m_operators[sequence->m_operators_m_data[i]];
         hclOperatorDispatcher::_dispatchCpu(op, job.m_executionData);
     }
 

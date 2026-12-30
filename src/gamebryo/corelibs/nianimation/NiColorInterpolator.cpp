@@ -666,23 +666,23 @@ void CreateNS_NiColorInterpolator_Create(void)
 // @f4 0x141c1f600
 namespace ns_NiColorInterpolator_dtor {
 // A ref-counted object whose second virtual slot runs when the count hits zero.
-struct RefCounted {
+struct NiColorData {
     virtual void reserveSlot() {}
     virtual void onReleased() {}
     volatile long refCount;  // offset 8: vptr(8) then refCount(8)
 };
 
 // The owning object stores the ref-counted pointer at offset 0x28.
-struct RefOwner {
+struct NiColorInterpolator {
     unsigned char pad[0x28];
-    RefCounted* ref;
+    NiColorData* m_spColorData;
 };
 
 extern "C" void NiKeyBasedInterpolator_dtor(void* owner);
 
-void NiColorInterpolator_dtor(RefOwner* self)
+void NiColorInterpolator_dtor(NiColorInterpolator* self)
 {
-    RefCounted* ref = self->ref;
+    NiColorData* ref = self->m_spColorData;
     if (ref != nullptr && _InterlockedDecrement(&ref->refCount) == 0) {
         ref->onReleased();
     }

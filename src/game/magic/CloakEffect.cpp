@@ -61,20 +61,20 @@ bool CloakEffect_lambda_4b841932_operator_call(void* context, Entry** item)
 
 // @f4 0x140c57120
 namespace ns_CloakEffect_ctor {
-struct Object
+struct CloakEffect
 {
 	void** pVtable;
 	char pad08[0x90];
-	unsigned __int64 uiValue;
+	unsigned __int64 uiNextTargetCheck;
 };
 extern void* CloakEffect_vftable[];
-void ActiveEffect_ctor(Object* apThis);
+void ActiveEffect_ctor(CloakEffect* apThis);
 
-Object* CloakEffect_ctor(Object* apThis)
+CloakEffect* CloakEffect_ctor(CloakEffect* apThis)
 {
 	ActiveEffect_ctor(apThis);
 	apThis->pVtable = CloakEffect_vftable;
-	apThis->uiValue = 0;
+	apThis->uiNextTargetCheck = 0;
 	return apThis;
 }
 }   // namespace ns_CloakEffect_ctor

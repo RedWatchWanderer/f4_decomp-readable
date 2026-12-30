@@ -524,16 +524,16 @@ public:
     }
 };
 
-class NiExtraDataSet {
+class NiExtraDataContainer {
 public:
     unsigned char pad0[0x10];
-    unsigned int usSize;        // +0x10
+    unsigned int ExtraA_iSize;        // +0x10
     unsigned char pad14[0x04];
     BSReadWriteLock kLock;      // +0x18
 
     unsigned int GetSize() {
         BSReadWriteLockScope lock(&kLock);
-        return usSize;
+        return ExtraA_iSize;
     }
 };
 
@@ -611,7 +611,7 @@ class NiObjectNET : public NiObject {
 public:
     BSFixedString m_name;           // +0x10
     NiTimeController* m_spControllers; // +0x18
-    NiExtraDataSet* m_spExtraData;  // +0x20
+    NiExtraDataContainer* m_spExtraData;  // +0x20
 };
 
 class NiAVObject : public NiObjectNET {
@@ -686,7 +686,7 @@ namespace {
     void TraverseChildGraph(BSScrapArray<ChildBoneAccum>& arAccum, int aiParent, const NiNode* apNode);
     inline int CanFlatten(const NiNode* apNode) {
         if (!apNode->m_spControllers && !apNode->m_spCollisionObject) {
-            NiExtraDataSet* pExtra = apNode->m_spExtraData;
+            NiExtraDataContainer* pExtra = apNode->m_spExtraData;
             if (!pExtra || static_cast<unsigned short>(pExtra->GetSize()) == 0)
                 return 1;
         }

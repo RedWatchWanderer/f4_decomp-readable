@@ -150,7 +150,7 @@ namespace ns_BGSProcedureGuard_CreateExecState {
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
-class LocalIProcedureTreeExecState;
+class IProcedureTreeExecState;
 
 // BSFixedString::BSFixedString
 void BSFixedString_ctor(void* apString) throw();
@@ -172,7 +172,7 @@ public:
     const char* m_pData;
 };
 
-class LocalIProcedureTreeExecState
+class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
@@ -188,7 +188,7 @@ public:
 struct LocalIBSTCreator
 {
     virtual void Unk00();
-    virtual LocalIProcedureTreeExecState* Create() const throw();
+    virtual IProcedureTreeExecState* Create() const throw();
 };
 
 struct FactoryEntry
@@ -244,11 +244,11 @@ LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState()
 
 extern LocalBSFixedString BGSTypedItem_BGSProcedureGuardExecState_IProcedureTreeExecState_TypeName;
 
-struct LocalBGSProcedureLock { void* pad[7]; LocalIProcedureTreeExecState* BGSProcedureGuard_CreateExecState(); };
-LocalIProcedureTreeExecState* LocalBGSProcedureLock::BGSProcedureGuard_CreateExecState()
+struct BGSProcedureGuard { void* pad[7]; IProcedureTreeExecState* BGSProcedureGuard_CreateExecState(); };
+IProcedureTreeExecState* BGSProcedureGuard::BGSProcedureGuard_CreateExecState()
 {
     unsigned int uiHash;
-    LocalIProcedureTreeExecState* pState = 0;
+    IProcedureTreeExecState* pState = 0;
     const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().FindEntry(BGSTypedItem_BGSProcedureGuardExecState_IProcedureTreeExecState_TypeName, uiHash);
     if (pEntry)
     {
@@ -361,13 +361,13 @@ struct VTable {
     bool (*func98)(void*);
 };
 
-struct Obj {
+struct BGSProcedureGuard {
     VTable* vtable;
 };
 
 struct Inner {
     uint64_t unk_field_3[2];
-    Obj* obj10;
+    BGSProcedureGuard* obj10;
 };
 
 struct Arg {
@@ -375,17 +375,17 @@ struct Arg {
     Inner* inner08;
 };
 
-struct ArgVTable {
+struct BGSProcessParams {
     uint64_t unk_field_5[5];
-    uint32_t unk_field_6;
+    uint32_t fSeconds;
     uint32_t field2c;
 };
 
-struct ArgObj {
-    ArgVTable* vtable;
+struct BGSProcessContext {
+    BGSProcessParams* rParams;
 };
 
-extern "C" void BGSProcedureGuard_Process(Obj* self, ArgObj* arg)
+extern "C" void BGSProcedureGuard_Process(BGSProcedureGuard* self, BGSProcessContext* arg)
 {
     if (Main_iSceneIsComplex != 0) {
         return;
@@ -393,7 +393,7 @@ extern "C" void BGSProcedureGuard_Process(Obj* self, ArgObj* arg)
 
     Arg* a = reinterpret_cast<Arg*>(arg);
     Inner* inner = a->inner08;
-    Obj* obj = inner->obj10;
+    BGSProcedureGuard* obj = inner->obj10;
 
     bool flag = false;
     if (obj != nullptr) {
@@ -411,7 +411,7 @@ extern "C" void BGSProcedureGuard_Process(Obj* self, ArgObj* arg)
         }
     }
 
-    if (arg->vtable->field2c > 1) {
+    if (arg->rParams->field2c > 1) {
         return;
     }
 
@@ -452,13 +452,13 @@ struct Node
     Checkable* unknown010;
 };
 
-struct Source
+struct BGSProcessContext
 {
     uint8_t unknown000[8];
-    Node* unknown008;
+    Node* rExecState;
 };
 
-class Object
+class BGSProcedureGuard
 {
 public:
     virtual void unknown000();
@@ -470,14 +470,14 @@ public:
     virtual void unknown030();
     virtual void unknown038();
     virtual void unknown040();
-    virtual void unknown048(Source* source);
+    virtual void unknown048(BGSProcessContext* source);
 };
 
-bool BGSProcedureGuardExecState_CheckGuardWarnTargets(Node* node, Source* source, void* data);
+bool BGSProcedureGuardExecState_CheckGuardWarnTargets(Node* node, BGSProcessContext* source, void* data);
 
-bool BGSProcedureGuard_CheckGuardWarnTargets(Object* object, Source* source, void* data)
+bool BGSProcedureGuard_CheckGuardWarnTargets(BGSProcedureGuard* object, BGSProcessContext* source, void* data)
 {
-    Node* node = source->unknown008;
+    Node* node = source->rExecState;
     Checkable* checkable = node->unknown010;
     if (!checkable || !checkable->unknown098())
         object->unknown048(source);
@@ -634,7 +634,7 @@ namespace ns_BGSProcedureGuardArea_CreateExecState {
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
-class LocalIProcedureTreeExecState;
+class IProcedureTreeExecState;
 
 // BSFixedString::BSFixedString
 void BSFixedString_ctor(void* apString) throw();
@@ -656,7 +656,7 @@ public:
     const char* m_pData;
 };
 
-class LocalIProcedureTreeExecState
+class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
@@ -672,7 +672,7 @@ public:
 struct LocalIBSTCreator
 {
     virtual void Unk00();
-    virtual LocalIProcedureTreeExecState* Create() const throw();
+    virtual IProcedureTreeExecState* Create() const throw();
 };
 
 struct FactoryEntry
@@ -728,11 +728,11 @@ LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState()
 
 extern LocalBSFixedString BGSTypedItem_BGSProcedureGuardExecState_IProcedureTreeExecState_TypeName;
 
-struct LocalBGSProcedureLock { void* pad[7]; LocalIProcedureTreeExecState* BGSProcedureGuardArea_CreateExecState(); };
-LocalIProcedureTreeExecState* LocalBGSProcedureLock::BGSProcedureGuardArea_CreateExecState()
+struct BGSProcedureGuardArea { void* pad[7]; IProcedureTreeExecState* BGSProcedureGuardArea_CreateExecState(); };
+IProcedureTreeExecState* BGSProcedureGuardArea::BGSProcedureGuardArea_CreateExecState()
 {
     unsigned int uiHash;
-    LocalIProcedureTreeExecState* pState = 0;
+    IProcedureTreeExecState* pState = 0;
     const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().FindEntry(BGSTypedItem_BGSProcedureGuardExecState_IProcedureTreeExecState_TypeName, uiHash);
     if (pEntry)
     {
@@ -756,14 +756,14 @@ struct Cls {
     void* unk20;
 };
 
-struct Arg {
+struct BGSProcessContext {
     uint8_t unk00[8];
-    Cls* unk08;
+    Cls* rExecState;
 };
 
-extern "C" void BGSProcedureGuardArea_InitExecState(void* self, Arg* arg)
+extern "C" void BGSProcedureGuardArea_InitExecState(void* self, BGSProcessContext* arg)
 {
-    Cls* s = arg->unk08;
+    Cls* s = arg->rExecState;
     void* p = s->unk10;
     if (p != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(p);
@@ -794,13 +794,13 @@ struct VTable {
     bool (*func98)(void*);
 };
 
-struct Obj {
+struct BGSProcedureGuardArea {
     VTable* vtable;
 };
 
 struct Inner {
     uint64_t unk_field_3[2];
-    Obj* obj10;
+    BGSProcedureGuardArea* obj10;
 };
 
 struct Arg {
@@ -808,17 +808,17 @@ struct Arg {
     Inner* inner08;
 };
 
-struct ArgVTable {
+struct BGSProcessParams {
     uint64_t unk_field_5[5];
-    uint32_t unk_field_6;
+    uint32_t fSeconds;
     uint32_t field2c;
 };
 
-struct ArgObj {
-    ArgVTable* vtable;
+struct BGSProcessContext {
+    BGSProcessParams* rParams;
 };
 
-extern "C" void BGSProcedureGuardArea_Process(Obj* self, ArgObj* arg)
+extern "C" void BGSProcedureGuardArea_Process(BGSProcedureGuardArea* self, BGSProcessContext* arg)
 {
     if (Main_iSceneIsComplex != 0) {
         return;
@@ -826,7 +826,7 @@ extern "C" void BGSProcedureGuardArea_Process(Obj* self, ArgObj* arg)
 
     Arg* a = reinterpret_cast<Arg*>(arg);
     Inner* inner = a->inner08;
-    Obj* obj = inner->obj10;
+    BGSProcedureGuardArea* obj = inner->obj10;
 
     bool flag = false;
     if (obj != nullptr) {
@@ -844,7 +844,7 @@ extern "C" void BGSProcedureGuardArea_Process(Obj* self, ArgObj* arg)
         }
     }
 
-    if (arg->vtable->field2c > 1) {
+    if (arg->rParams->field2c > 1) {
         return;
     }
 
@@ -885,13 +885,13 @@ struct Node
     Checkable* unknown010;
 };
 
-struct Source
+struct BGSProcessContext
 {
     uint8_t unknown000[8];
-    Node* unknown008;
+    Node* rExecState;
 };
 
-class Object
+class BGSProcedureGuardArea
 {
 public:
     virtual void unknown000();
@@ -903,14 +903,14 @@ public:
     virtual void unknown030();
     virtual void unknown038();
     virtual void unknown040();
-    virtual void unknown048(Source* source);
+    virtual void unknown048(BGSProcessContext* source);
 };
 
-bool BGSProcedureGuardExecState_CheckGuardWarnTargets(Node* node, Source* source, void* data);
+bool BGSProcedureGuardExecState_CheckGuardWarnTargets(Node* node, BGSProcessContext* source, void* data);
 
-bool BGSProcedureGuardArea_CheckGuardWarnTargets(Object* object, Source* source, void* data)
+bool BGSProcedureGuardArea_CheckGuardWarnTargets(BGSProcedureGuardArea* object, BGSProcessContext* source, void* data)
 {
-    Node* node = source->unknown008;
+    Node* node = source->rExecState;
     Checkable* checkable = node->unknown010;
     if (!checkable || !checkable->unknown098())
         object->unknown048(source);
@@ -1045,25 +1045,25 @@ void BGSProcedureGuardArea_ProcessHigh(void** object, Node** source)
 
 // @f4 0x1406e2420
 namespace ns_BGSProcedureGuardExecState_ctor {
-struct Object
+struct BGSProcedureGuardExecState
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
+	unsigned __int64 pWarnOnlyArea;
+	unsigned __int64 pWarnAndAttackArea;
+	unsigned __int64 pAttackImmediatelyArea;
+	unsigned __int64 pWarnFromLoc;
+	unsigned __int64 pSuspiciousOf;
 };
 extern void* BGSProcedureGuardExecState_vftable[];
 
-Object* BGSProcedureGuardExecState_ctor(Object* apThis)
+BGSProcedureGuardExecState* BGSProcedureGuardExecState_ctor(BGSProcedureGuardExecState* apThis)
 {
 	apThis->pVtable = BGSProcedureGuardExecState_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
+	apThis->pWarnOnlyArea = 0;
+	apThis->pWarnAndAttackArea = 0;
+	apThis->pAttackImmediatelyArea = 0;
+	apThis->pWarnFromLoc = 0;
+	apThis->pSuspiciousOf = 0;
 	return apThis;
 }
 }   // namespace ns_BGSProcedureGuardExecState_ctor
@@ -1084,7 +1084,7 @@ void BGSProcedureGuardExecState_dtor(void** apThis)
 
 // @f4 0x1406e2790
 namespace ns_BGSProcedureGuardExecState_RecycleChildren {
-class Watched
+class IAIWorldLocation
 {
 public:
 	virtual void Unk00();
@@ -1118,7 +1118,7 @@ class Handler
 public:
 	virtual void Unk00();
 	virtual void Unk01();
-	virtual void OnRemoved(Watched* a_object);  // 10
+	virtual void OnRemoved(IAIWorldLocation* a_object);  // 10
 };
 
 struct Owner;
@@ -1126,7 +1126,7 @@ struct Owner;
 Owner* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 void* ScatterTableFindValue(Owner* a_owner, const uint64_t& a_key);
 
-inline void NotifyRemoved(Watched* a_object)
+inline void NotifyRemoved(IAIWorldLocation* a_object)
 {
 	if (a_object) {
 		Handler* handler = static_cast<Handler*>(ScatterTableFindValue(BSTSingletonImplicit_QInstance_IAIWorldLocation(), a_object->GetKey()));
@@ -1135,25 +1135,25 @@ inline void NotifyRemoved(Watched* a_object)
 	}
 }
 
-class WatchPair
+class BGSProcedureGuardExecState
 {
 public:
 	void BGSProcedureGuardExecState_RecycleChildren();
 
 	uint8_t  unk00[0x10];
-	Watched* first;   // 10
-	uint64_t unk18;   // 18
-	Watched* second;  // 20
+	IAIWorldLocation* pWarnAndAttackArea;   // 10
+	uint64_t pAttackImmediatelyArea;   // 18
+	IAIWorldLocation* pWarnFromLoc;  // 20
 };
 
-void WatchPair::BGSProcedureGuardExecState_RecycleChildren()
+void BGSProcedureGuardExecState::BGSProcedureGuardExecState_RecycleChildren()
 {
-	bool different = first != second;
-	NotifyRemoved(first);
+	bool different = pWarnAndAttackArea != pWarnFromLoc;
+	NotifyRemoved(pWarnAndAttackArea);
 	if (different)
-		NotifyRemoved(second);
-	first = 0;
-	second = 0;
+		NotifyRemoved(pWarnFromLoc);
+	pWarnAndAttackArea = 0;
+	pWarnFromLoc = 0;
 }
 }   // namespace ns_BGSProcedureGuardExecState_RecycleChildren
 
@@ -1169,12 +1169,12 @@ struct BGSProcedureGuardExecState_CleanUp_Actor
 };
 
 // Reasoned: a visitor: runs AIProcess_SetHostileGuard on the actor's process (the visitor itself is not used).
-struct BGSProcedureGuardExecState_CleanUp_Visitor
+struct BGSProcedureGuardExecState
 {
     void BGSProcedureGuardExecState_CleanUp(BGSProcedureGuardExecState_CleanUp_Actor* const* actor);
 };
 
-void BGSProcedureGuardExecState_CleanUp_Visitor::BGSProcedureGuardExecState_CleanUp(BGSProcedureGuardExecState_CleanUp_Actor* const* actor)
+void BGSProcedureGuardExecState::BGSProcedureGuardExecState_CleanUp(BGSProcedureGuardExecState_CleanUp_Actor* const* actor)
 {
     if (BGSProcedureGuardExecState_CleanUp_Process* p = (*actor)->process)
         AIProcess_SetHostileGuard(p, NULL);
@@ -1476,22 +1476,22 @@ void BGSProcedureGuardExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, C
 
 // @f4 0x1406e2ba0
 namespace ns_BGSProcedureGuardExecState_InitLoadGame {
-struct Object;
-class Type1_10;
+struct BGSProcedureGuardExecState;
+class IAIWorldLocation;
 class Type2_20;
 class Type3_8;
 class Type4_18;
 
-struct Object
+struct BGSProcedureGuardExecState
 {
 	char pad00[0x8];
-	Type3_8* p8;
-	Type1_10* p10;
-	Type4_18* p18;
-	Type2_20* p20;
+	Type3_8* pWarnOnlyArea;
+	IAIWorldLocation* pWarnAndAttackArea;
+	Type4_18* pAttackImmediatelyArea;
+	Type2_20* pWarnFromLoc;
 };
 
-class Type1_10
+class IAIWorldLocation
 {
 
 public:
@@ -1623,24 +1623,24 @@ public:
 	virtual void V26(unsigned __int64);
 };
 
-void BGSProcedureGuardExecState_InitLoadGame(Object* apThis, unsigned __int64 auiArg1)
+void BGSProcedureGuardExecState_InitLoadGame(BGSProcedureGuardExecState* apThis, unsigned __int64 auiArg1)
 {
-	Type1_10* p102 = apThis->p10;
+	IAIWorldLocation* p102 = apThis->pWarnAndAttackArea;
 	if (p102)
 	{
 	p102->V26();
 	}
-	Type2_20* p202 = apThis->p20;
+	Type2_20* p202 = apThis->pWarnFromLoc;
 	if (p202)
 	{
 	p202->V26(auiArg1);
 	}
-	Type3_8* v2 = apThis->p8;
+	Type3_8* v2 = apThis->pWarnOnlyArea;
 	if (v2)
 	{
 	v2->V26(auiArg1);
 	}
-	Type4_18* p182 = apThis->p18;
+	Type4_18* p182 = apThis->pAttackImmediatelyArea;
 	if (p182)
 	{
 	p182->V26(auiArg1);
@@ -1735,7 +1735,7 @@ inline LocalSmartPtr GetSmartPointer(const ObjectRefHandle& arHandle)
     return spResult;
 }
 
-class LocalBGSListForm
+class BGSListForm
 {
 public:
     int GetItemIndex(const TESForm* apForm) const;
@@ -1743,20 +1743,20 @@ public:
 
 class PackageTarget;
 
-class LocalBGSProcedureGuardExecState
+class BGSProcedureGuardExecState
 {
 public:
-    virtual ~LocalBGSProcedureGuardExecState();
+    virtual ~BGSProcedureGuardExecState();
     const LocalIAIWorldLocation* pWarnOnlyArea;
     const LocalIAIWorldLocation* pWarnAndAttackArea;
     const LocalIAIWorldLocation* pAttackImmediatelyArea;
     const LocalIAIWorldLocation* pWarnFromLoc;
     PackageTarget* pSuspiciousOf;
 
-    bool CheckGuardWarnTargets(BGSProcessContext& arContext, LocalBGSListForm& arFormList) const;
+    bool CheckGuardWarnTargets(BGSProcessContext& arContext, BGSListForm& arFormList) const;
 };
 
-bool LocalBGSProcedureGuardExecState::CheckGuardWarnTargets(BGSProcessContext& arContext, LocalBGSListForm& arFormList) const
+bool BGSProcedureGuardExecState::CheckGuardWarnTargets(BGSProcessContext& arContext, BGSListForm& arFormList) const
 {
     bool bResult = false;
     const LocalIAIWorldLocation* pArea = pWarnAndAttackArea;
@@ -2050,7 +2050,7 @@ struct Element
     uint8_t unknown008[0x8];
 };
 
-class Visitor
+class FindActorToWarn
 {
 public:
     uint32_t GuardUtils_FindActorToWarn_operator_call(uint32_t value, uint8_t* data);
@@ -2058,7 +2058,7 @@ public:
 
 struct Context
 {
-    Visitor* visitor;
+    FindActorToWarn* visitor;
 };
 
 class ElementArray
@@ -2117,10 +2117,10 @@ struct KnowledgePtr
     ActorKnowledge* m_pObject;
 };
 
-struct LocalFindActorToWarn
+struct FindActorToWarn
 {
-    Actor* pActor;
-    Actor* pActorToWarn;
+    Actor* pGuardedRef;
+    Actor* rActor;
     bool bNeedToRepeat;
     ForEachResult GuardUtils_FindActorToWarn_operator_call(unsigned int aeHandle, const KnowledgePtr& aspKnowledge) throw();   // operator()
 };
@@ -2151,15 +2151,15 @@ struct KnowledgeArray
     KnowledgeIter end() { return KnowledgeIter(size == 0 ? 0 : data + size); }
 };
 
-class LocalAIProcess;
+class AIProcess;
 
 BSReadWriteLock* AIProcess_QKnowledgeLock() throw();
-KnowledgeArray* AIProcess_QKnowledgeArray(LocalAIProcess* apProcess) throw();
+KnowledgeArray* AIProcess_QKnowledgeArray(AIProcess* apProcess) throw();
 
-class LocalAIProcess
+class AIProcess
 {
 public:
-    void AIProcess_ForEachActorKnowledge_GuardUtils_FindActorToWarn(LocalFindActorToWarn& arFunctor);   // ForEachActorKnowledge<LockUtils::FindActorToWarn>
+    void AIProcess_ForEachActorKnowledge_GuardUtils_FindActorToWarn(FindActorToWarn& arFunctor);   // ForEachActorKnowledge<LockUtils::FindActorToWarn>
 
     void* pMiddleLow;
     void* pMiddleHigh;
@@ -2168,7 +2168,7 @@ public:
 
 // addr: 0x1406e93f0
 // src: reasoned from PC_PDB_2019 0x1406e93f0 (AIProcess::ForEachActorKnowledge<LockUtils::FindActorToWarn>)
-void LocalAIProcess::AIProcess_ForEachActorKnowledge_GuardUtils_FindActorToWarn(LocalFindActorToWarn& arFunctor)
+void AIProcess::AIProcess_ForEachActorKnowledge_GuardUtils_FindActorToWarn(FindActorToWarn& arFunctor)
 {
     if (pHigh)
     {
@@ -2187,22 +2187,22 @@ void LocalAIProcess::AIProcess_ForEachActorKnowledge_GuardUtils_FindActorToWarn(
 
 // @f4 0x1406e32e0
 namespace ns_BGSProcedureBase_GetParam_BGSPackageDataTargetSelector_PackageTarget {
-struct Obj
+struct BGSProcessParams
 {
     uint8_t m_auGap00[0x10];
-    void*   m_pField10;
+    void*   PackageData;
 };
 
-struct A2
+struct BGSProcessContext
 {
-    Obj* m_pObj;
+    BGSProcessParams* rParams;
 };
 
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* c, uint32_t index, void* fallback, void* a4);
 
-void* BGSProcedureBase_GetParam_BGSPackageDataTargetSelector_PackageTarget(void* self, A2* arContext, uint32_t auiParamIndex, void* aDefault)
+void* BGSProcedureBase_GetParam_BGSPackageDataTargetSelector_PackageTarget(void* self, BGSProcessContext* arContext, uint32_t auiParamIndex, void* aDefault)
 {
-    void* fb = arContext->m_pObj->m_pField10;
+    void* fb = arContext->rParams->PackageData;
     void* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)self + 8, auiParamIndex, fb, aDefault);
     if (r)
         return *(void**)((char*)r + 0x10);
@@ -2414,16 +2414,16 @@ struct ConditionArray
     uint32_t count;
 };
 
-struct ProcedureConditions
+struct ParameterArray
 {
     ConditionArray array;
-    bool active;
+    bool bPointerMode;
 
-    ProcedureConditions()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&array.storage);
         BSTArrayBase_ctor(&array.count);
-        active = false;
+        bPointerMode = false;
     }
 };
 
@@ -2434,7 +2434,7 @@ public:
 
     virtual void Execute();
 
-    ProcedureConditions conditions;
+    ParameterArray conditions;
     uint32_t procedureFlags;
     BGSProcedureBase* parent;
 };
@@ -2482,11 +2482,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -2495,7 +2495,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2525,9 +2525,9 @@ namespace ns_BGSProcedureGuard_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -2553,7 +2553,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -2579,9 +2579,9 @@ namespace ns_BGSProcedureGuardArea_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -2607,7 +2607,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -3070,29 +3070,29 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureGuardParamTypes(const void*
 
 // @f4 0x1406e3c80
 namespace ns_GuardUtils_FindActorToWarn_QActorToWarn {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+struct FindActorToWarn {
+    uint64_t pGuardedRef;
+    uint64_t rActor;
+    uint64_t pQuest;
+    void* pActorToWarn;
 };
 
-void* GuardUtils_FindActorToWarn_QActorToWarn(UnkObject* self) {
-    return self->unk18;
+void* GuardUtils_FindActorToWarn_QActorToWarn(FindActorToWarn* self) {
+    return self->pActorToWarn;
 }
 }   // namespace ns_GuardUtils_FindActorToWarn_QActorToWarn
 
 // @f4 0x1406e3c90
 namespace ns_BGSProcedureGuardExecState_QAttackImmediatelyArea {
-struct UnkObject {
+struct BGSProcedureGuardExecState {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+    uint64_t pWarnOnlyArea;
+    uint64_t pWarnAndAttackArea;
+    void* pAttackImmediatelyArea;
 };
 
-void* BGSProcedureGuardExecState_QAttackImmediatelyArea(UnkObject* self) {
-    return self->unk18;
+void* BGSProcedureGuardExecState_QAttackImmediatelyArea(BGSProcedureGuardExecState* self) {
+    return self->pAttackImmediatelyArea;
 }
 }   // namespace ns_BGSProcedureGuardExecState_QAttackImmediatelyArea
 
@@ -3295,26 +3295,26 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_QTypeS()
 
 // @f4 0x1406e3db0
 namespace ns_BGSProcedureGuardExecState_QWarnAndAttackArea {
-struct UnkObject {
+struct BGSProcedureGuardExecState {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t pWarnOnlyArea;
+    void* pWarnAndAttackArea;
 };
 
-void* BGSProcedureGuardExecState_QWarnAndAttackArea(UnkObject* self) {
-    return self->unk10;
+void* BGSProcedureGuardExecState_QWarnAndAttackArea(BGSProcedureGuardExecState* self) {
+    return self->pWarnAndAttackArea;
 }
 }   // namespace ns_BGSProcedureGuardExecState_QWarnAndAttackArea
 
 // @f4 0x1406e3dc0
 namespace ns_BGSProcedureGuardExecState_QWarnOnlyArea {
-struct UnkObject {
+struct BGSProcedureGuardExecState {
     uint64_t unk00;
-    void* unk08;
+    void* pWarnOnlyArea;
 };
 
-void* BGSProcedureGuardExecState_QWarnOnlyArea(UnkObject* self) {
-    return self->unk08;
+void* BGSProcedureGuardExecState_QWarnOnlyArea(BGSProcedureGuardExecState* self) {
+    return self->pWarnOnlyArea;
 }
 }   // namespace ns_BGSProcedureGuardExecState_QWarnOnlyArea
 

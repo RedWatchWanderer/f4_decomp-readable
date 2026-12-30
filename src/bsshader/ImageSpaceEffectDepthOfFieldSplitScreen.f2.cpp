@@ -27,10 +27,10 @@ struct PassMask
     }
 };
 
-struct RenderPasses
+struct ImageSpaceEffectDepthOfFieldSplitScreen
 {
     unsigned char renderState[0xb0];
-    PassMask passes;
+    PassMask pEffectOn;
 };
 
 struct SecondaryEffect
@@ -51,37 +51,37 @@ extern unsigned int BSShaderManager_St_uiCameraInWaterState;
 extern EffectState* ImageSpaceManager_pInstance;
 extern bool bDoDepthOfField_uValue_str;
 
-bool ImageSpaceEffectDepthOfFieldSplitScreen_IsActive(RenderPasses* renderer)
+bool ImageSpaceEffectDepthOfFieldSplitScreen_IsActive(ImageSpaceEffectDepthOfFieldSplitScreen* renderer)
 {
     bool active = BSShaderManager_St_uiCameraInWaterState == 1 || BSShaderManager_St_uiCameraInWaterState == 2;
     bool primary = ImageSpaceManager_pInstance->strength > 0.0f;
     bool secondary = ImageSpaceManager_pInstance->secondary ? ImageSpaceManager_pInstance->secondary->strength > 0.0f : false;
     if (active) {
         if (primary) {
-            renderer->passes.SetAt(0, true);
-            renderer->passes.SetAt(1, true);
-            renderer->passes.SetAt(2, true);
-            renderer->passes.SetAt(3, true);
-            renderer->passes.SetAt(4, true);
-            renderer->passes.SetAt(5, false);
-            renderer->passes.SetAt(6, false);
+            renderer->pEffectOn.SetAt(0, true);
+            renderer->pEffectOn.SetAt(1, true);
+            renderer->pEffectOn.SetAt(2, true);
+            renderer->pEffectOn.SetAt(3, true);
+            renderer->pEffectOn.SetAt(4, true);
+            renderer->pEffectOn.SetAt(5, false);
+            renderer->pEffectOn.SetAt(6, false);
         } else {
-            renderer->passes.SetAt(0, true);
-            renderer->passes.SetAt(1, false);
-            renderer->passes.SetAt(2, true);
-            renderer->passes.SetAt(3, false);
-            renderer->passes.SetAt(4, true);
-            renderer->passes.SetAt(5, true);
-            renderer->passes.SetAt(6, false);
+            renderer->pEffectOn.SetAt(0, true);
+            renderer->pEffectOn.SetAt(1, false);
+            renderer->pEffectOn.SetAt(2, true);
+            renderer->pEffectOn.SetAt(3, false);
+            renderer->pEffectOn.SetAt(4, true);
+            renderer->pEffectOn.SetAt(5, true);
+            renderer->pEffectOn.SetAt(6, false);
         }
     } else {
-        renderer->passes.SetAt(0, false);
-        renderer->passes.SetAt(1, false);
-        renderer->passes.SetAt(2, false);
-        renderer->passes.SetAt(3, false);
-        renderer->passes.SetAt(4, false);
-        renderer->passes.SetAt(5, true);
-        renderer->passes.SetAt(6, true);
+        renderer->pEffectOn.SetAt(0, false);
+        renderer->pEffectOn.SetAt(1, false);
+        renderer->pEffectOn.SetAt(2, false);
+        renderer->pEffectOn.SetAt(3, false);
+        renderer->pEffectOn.SetAt(4, false);
+        renderer->pEffectOn.SetAt(5, true);
+        renderer->pEffectOn.SetAt(6, true);
     }
     return (primary || secondary) && bDoDepthOfField_uValue_str && active;
 }

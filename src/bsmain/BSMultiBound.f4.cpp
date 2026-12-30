@@ -85,24 +85,24 @@ public:
     uint32_t refCount;
 };
 
-class BoundShape {
+class BSMultiBoundShape {
 public:
-    virtual ~BoundShape();
+    virtual ~BSMultiBoundShape();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct ShapeRef {
     ShapeRef() : p(0) {}
     void Reset() {
-        BoundShape* old = p;
+        BSMultiBoundShape* old = p;
         if (old) {
             p = 0;
-            if (_InterlockedDecrement((long*)&old->refCount) == 0)
+            if (_InterlockedDecrement((long*)&old->m_uiRefCount) == 0)
                 old->DeleteThis();
         }
     }
-    BoundShape* p;
+    BSMultiBoundShape* p;
 };
 
 class BSMultiBound : public MultiBoundBase_NiObject_ctor {

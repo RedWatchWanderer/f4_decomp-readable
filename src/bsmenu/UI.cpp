@@ -91,16 +91,16 @@ struct MenuMap {
       : capacity(0), freeCount(0), lastFree(0), end(&BSTScatterTableKernel_deadbeef_UIMenuEntry),
         entries(0) {}
 };
-struct UITimer {
-  __int64 highPrecisionInitTime;
+struct BSTimer {
+  __int64 iHighPrecisionInitTime;
   float clamp, clampRemainder, delta, realTimeDelta;
   unsigned __int64 lastTime, firstTime, disabledLastTime, disabledFirstTime;
-  unsigned disableCounter;
-  bool useGlobalTimeMultiplierTarget;
-  UITimer(bool start);
+  unsigned uiDisableCounter;
+  bool bUseGlobalTimeMultiplierTarget;
+  BSTimer(bool start);
 };
-extern void BSTimer_Init(UITimer *, bool);
-inline UITimer::UITimer(bool start) { BSTimer_Init(this, start); }
+extern void BSTimer_Init(BSTimer *, bool);
+inline BSTimer::BSTimer(bool start) { BSTimer_Init(this, start); }
 extern UIMessageQueue BSTSingletonSDMOpStaticBuffer_UIMessageQueue_QBuffer_cBuffer;
 extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern UIMessageQueue *UIMessageQueue_ctor(UIMessageQueue *);
@@ -129,7 +129,7 @@ public:
   unsigned freezeFrameMenuBG, freezeFramePause;
   unsigned savingDisabled, disablesCompanion, largeCacheRenderModeCount,
       movementToDirectionalCount;
-  UITimer timer;
+  BSTimer timer;
   bool menuSystemVisible, closingAllMenus, freezeFrameScreenshotReady;
 };
 inline UISingleton::UISingleton() { BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = static_cast<UI *>(this); }
@@ -374,13 +374,13 @@ struct Entry {
     char pad10[0x10];
     Entry* next;      // +0x20
 };
-struct Owner {
+struct UI {
     char pad000[0x1B4];
-    unsigned int capacity; // +0x1B4 (power of two)
+    unsigned int MenuMap_uiSize; // +0x1B4 (power of two)
     char pad1B8[0x08];
-    Entry* sentinel;       // +0x1C0 end-of-chain sentinel
+    Entry* MenuMap_pTerminator;       // +0x1C0 end-of-chain sentinel
     char pad1C8[0x08];
-    Entry* entries;        // +0x1D0 bucket array
+    Entry* MenuMap_pTable;        // +0x1D0 bucket array
 };
 struct It { Entry* e; Entry* end; };
 
@@ -391,24 +391,24 @@ void BSReadWriteLock_UnlockRead(void* lock);
 void Scaleform_RefCountImpl_AddRef(Item* item, Entry* entries);
 void Scaleform_RefCountImpl_Release(Item* item);
 
-inline It Find(Owner* owner, const __int64* keyPtr, unsigned int hash)
+inline It Find(UI* owner, const __int64* keyPtr, unsigned int hash)
 {
     It r; r.e = 0; r.end = 0;
-    Entry* entries = owner->entries;
+    Entry* entries = owner->MenuMap_pTable;
     if (!entries) return r;
-    Entry* e = &entries[(owner->capacity - 1) & hash];
+    Entry* e = &entries[(owner->MenuMap_uiSize - 1) & hash];
     if (!e || !e->next) return r;
     __int64 key = *keyPtr; // Q14: key is re-read here, after the empty-bucket checks
     do {
         if (e->key == key) { r.e = e; return r; }
         e = e->next;
-    } while (e && e != owner->sentinel);
+    } while (e && e != owner->MenuMap_pTerminator);
     return r;
 }
 
-int UI_GetMenuOpen_BSFixedString(Owner* ownerArg, __int64* keyArg)
+int UI_GetMenuOpen_BSFixedString(UI* ownerArg, __int64* keyArg)
 {
-    Owner* owner = ownerArg; // Q14: copying the parameters frees their home slots for the hash local
+    UI* owner = ownerArg; // Q14: copying the parameters frees their home slots for the hash local
     __int64* keyPtr = keyArg;
     int hash;
     Item* item = 0;
@@ -417,7 +417,7 @@ int UI_GetMenuOpen_BSFixedString(Owner* ownerArg, __int64* keyArg)
     BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
     It it = Find(owner, keyPtr, hash);
     if (it.e) {
-        if (it.e->value) Scaleform_RefCountImpl_AddRef(it.e->value, owner->entries);
+        if (it.e->value) Scaleform_RefCountImpl_AddRef(it.e->value, owner->MenuMap_pTable);
         item = it.e->value;
     }
     BSReadWriteLock_UnlockRead(MenuMapRWLock_global);
@@ -435,7 +435,7 @@ extern "C" void BSReadWriteLock_UnlockRead(void* lock);
 extern "C" void BSTArray_ForEach_Scaleform(void* self, void* args);
 extern "C" char MenuStackRWLock;
 
-struct Cls {
+struct UI {
     uint8_t unk00[0x190];
 };
 
@@ -444,7 +444,7 @@ struct Args {
     void* unk08;
 };
 
-extern "C" uint8_t UI_GetMenuOpen_BSTArray(Cls* self, void* arg)
+extern "C" uint8_t UI_GetMenuOpen_BSTArray(UI* self, void* arg)
 {
     BSReadWriteLock_LockForRead(&MenuStackRWLock);
     uint8_t flag = 0;
@@ -484,7 +484,7 @@ bool CountedState::UI_UseFreezeFrameDuringGamePause() const
 namespace ns_UI_GetSavingAllowed {
 // UI_GetSavingAllowed: whether the 32-bit value at +0x1F4 is zero.
 // src: reasoned (name unknown)
-struct Object {
+struct UI {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -521,41 +521,41 @@ struct Object {
     uint64_t unk108;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
+    uint64_t mLock;  // 120
+    uint64_t pSinksA_pBuffer;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
+    uint64_t pPendingRegistersA_pBuffer;  // 140
     uint64_t unk148;  // 148
     uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
+    uint64_t pPendingUnregistersA_pBuffer;  // 158
     uint64_t unk160;  // 160
     uint64_t unk168;  // 168
     uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
+    uint64_t ReleasedMoviesA_pBuffer;  // 178
     uint64_t unk180;  // 180
     uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
+    uint64_t MenuStack_pBuffer;  // 190
     uint64_t unk198;  // 198
     uint64_t unk1A0;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
+    uint64_t MenuMap_pTerminator;  // 1C0
     uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
+    uint64_t MenuMap_pTable;  // 1D0
+    uint64_t ProcessMessagesLock;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint32_t unk1F0;  // 1F0
-    uint32_t value;  // 1F4
+    uint32_t uiFreezeFramePause;  // 1F0
+    uint32_t uiSavingDisabled;  // 1F4
 
     bool UI_GetSavingAllowed();
 };
 
-bool Object::UI_GetSavingAllowed()
+bool UI::UI_GetSavingAllowed()
 {
-    return value == 0;
+    return uiSavingDisabled == 0;
 }
 }   // namespace ns_UI_GetSavingAllowed
 
@@ -664,12 +664,12 @@ struct Capture
 
 void UI_EnumerateMenuStack_lambda_98c18928(void* self, Capture* capture) throw();
 
-struct Owner
+struct UI
 {
     bool UI_ImageSpace_RenderMenus(void* arg, bool flag);
 };
 
-bool Owner::UI_ImageSpace_RenderMenus(void* arg, bool flag)
+bool UI::UI_ImageSpace_RenderMenus(void* arg, bool flag)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x45;
@@ -1705,19 +1705,19 @@ struct Item {
     ItemBase* base;
 };
 
-struct Manager {
+struct UI {
     uint8_t data[0x190];
-    uint8_t* array;
+    uint8_t* MenuStack_pBuffer;
 };
 
-bool UI_RemoveFromMenuStack(Manager* self, Item* item)
+bool UI_RemoveFromMenuStack(UI* self, Item* item)
 {
     void* found;
     bool result = UI_GetMenuOpen_BSTArrayIterator(self, item->base, &found);
     if (result)
     {
         BSReadWriteLock_LockForWrite(&MenuStackRWLock);
-        uint8_t** arr = &self->array;
+        uint8_t** arr = &self->MenuStack_pBuffer;
         BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove(arr, ((uint8_t*)found - *arr) >> 3, 1);
         MenuStackRWLock.UnlockWrite();
         ItemBase* b = item->base;
@@ -2176,12 +2176,12 @@ extern "C" {
     typedef void (*VFn)();
 }
 
-struct TargetObject {
+struct UIMenuEntry {
     uint8_t unk00[0x10];
     VFn func;
 };
 
-int32_t UI_lambda_9d0c2f59_helper_func_cdecl(void* parameter0, TargetObject* self) {
+int32_t UI_lambda_9d0c2f59_helper_func_cdecl(void* parameter0, UIMenuEntry* self) {
     if (self->func != nullptr) {
         self->func();
     }
@@ -2530,9 +2530,9 @@ int UI_lambda_fbafdd68_operator_call(void* apArg1, Object* apArg2)
 
 // @f4 0x142045780
 namespace ns_UI_lambda_fbafdd68_helper_func_cdecl {
-struct Object;
+struct IMenu;
 
-struct Object
+struct IMenu
 {
     virtual void vf0();
     virtual void vf1();
@@ -2552,7 +2552,7 @@ unsigned char IMenu_IsMenuDisplayEnabled(void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-int UI_lambda_fbafdd68_helper_func_cdecl(Object* apArg1)
+int UI_lambda_fbafdd68_helper_func_cdecl(IMenu* apArg1)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -2689,21 +2689,21 @@ struct Listener
     char unknown[1];
 };
 
-class Dispatcher
+class UI
 {
 public:
     void UI_EnumerateMenuStack_lambda_5be6560c(void* context);
 
     char pad00[0x190];
-    Listener** listeners;     // 0x190
+    Listener** MenuStack_pBuffer;     // 0x190
     char pad198[0x8];
-    uint32_t count;                     // 0x1A0
+    uint32_t MenuStack_iSize;                     // 0x1A0
 
-    Listener** begin() { return count == 0 ? 0 : listeners; }
-    Listener** end() { return count == 0 ? 0 : listeners + count; }
+    Listener** begin() { return MenuStack_iSize == 0 ? 0 : MenuStack_pBuffer; }
+    Listener** end() { return MenuStack_iSize == 0 ? 0 : MenuStack_pBuffer + MenuStack_iSize; }
 };
 
-void Dispatcher::UI_EnumerateMenuStack_lambda_5be6560c(void* context)
+void UI::UI_EnumerateMenuStack_lambda_5be6560c(void* context)
 {
     BSReadWriteLock_LockForRead(&MenuStackRWLock);
     Listener** it = begin();
@@ -2773,9 +2773,9 @@ struct MenuArray {
     MenuEntry* begin() const { return size == 0 ? 0 : data; }
     MenuEntry* end() const { return size == 0 ? 0 : data + size; }
 };
-struct UIObject {
+struct UI {
     char pad0[0x190];
-    MenuArray menuStack;
+    MenuArray MenuStack;
 };
 struct RenderLambda {
     unsigned char* first;
@@ -2783,10 +2783,10 @@ struct RenderLambda {
     void* callback;
 };
 
-extern "C" void UI_EnumerateMenuStack_lambda_98c18928(UIObject* self, RenderLambda const& apfRenderFunc)
+extern "C" void UI_EnumerateMenuStack_lambda_98c18928(UI* self, RenderLambda const& apfRenderFunc)
 {
     ((BSReadWriteLock *) & Scaleform_System_HasMemoryLeaks[0x10])->LockForRead();
-    for (MenuEntry& entry : self->menuStack)
+    for (MenuEntry& entry : self->MenuStack)
     {
         if ((entry.menu))
         {
@@ -2850,7 +2850,7 @@ struct ListenerArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // The holder of the listener list.
-struct ListenerOwner
+struct UI
 {
 	void* m_unk000;
 	uint64_t m_unk008;
@@ -2888,18 +2888,18 @@ struct ListenerOwner
 	uint64_t m_unk108;
 	uint64_t m_unk110;
 	uint64_t m_unk118;
-	uint64_t m_unk120;
-	uint64_t m_unk128;
+	uint64_t mLock;
+	uint64_t pSinksA_pBuffer;
 	uint64_t m_unk130;
 	uint64_t m_unk138;
-	uint64_t m_unk140;
+	uint64_t pPendingRegistersA_pBuffer;
 	uint64_t m_unk148;
 	uint64_t m_unk150;
-	uint64_t m_unk158;
+	uint64_t pPendingUnregistersA_pBuffer;
 	uint64_t m_unk160;
 	uint64_t m_unk168;
 	uint64_t m_unk170;
-	uint64_t m_unk178;
+	uint64_t ReleasedMoviesA_pBuffer;
 	uint64_t m_unk180;
 	uint64_t m_unk188;
 	ListenerArray m_listeners;
@@ -2908,7 +2908,7 @@ struct ListenerOwner
 };
 
 // Asks each listener, under the global lock, until one answers yes.
-void ListenerOwner::UI_EnumerateMenuStack_lambda_b9571ee6(QueryContext* a_context)
+void UI::UI_EnumerateMenuStack_lambda_b9571ee6(QueryContext* a_context)
 {
 	BSReadWriteLock_LockForRead(&MenuStackRWLock);
 	Listener** it = m_listeners.begin();
@@ -2981,21 +2981,21 @@ struct Event
     void* data;         // 0x08
 };
 
-class Dispatcher
+class UI
 {
 public:
     void UI_EnumerateMenuStack_lambda_cac9fe86(Event* event);
 
     char pad00[0x190];
-    Listener** listeners;     // 0x190
+    Listener** MenuStack_pBuffer;     // 0x190
     char pad198[0x8];
-    uint32_t count;                     // 0x1A0
+    uint32_t MenuStack_iSize;                     // 0x1A0
 
-    Listener** begin() { return count == 0 ? 0 : listeners; }
-    Listener** end() { return count == 0 ? 0 : listeners + count; }
+    Listener** begin() { return MenuStack_iSize == 0 ? 0 : MenuStack_pBuffer; }
+    Listener** end() { return MenuStack_iSize == 0 ? 0 : MenuStack_pBuffer + MenuStack_iSize; }
 };
 
-void Dispatcher::UI_EnumerateMenuStack_lambda_cac9fe86(Event* event)
+void UI::UI_EnumerateMenuStack_lambda_cac9fe86(Event* event)
 {
     BSReadWriteLock_LockForRead(&MenuStackRWLock);
     Listener** it = begin();
@@ -4470,20 +4470,20 @@ namespace ns_UIMenuEntry_ctor {
 struct Counted;
 void Scaleform_RefCountImpl_AddRef(Counted* object);
 
-struct Handle
+struct UIMenuEntry
 {
-    Counted* object;  // 0x00
-    uint64_t second;            // 0x08
-    uint64_t third;             // 0x10
+    Counted* spMenu;  // 0x00
+    uint64_t pfCreate;            // 0x08
+    uint64_t pfStaticUpdate;             // 0x10
 };
 
-Handle* UIMenuEntry_ctor(Handle* self, Handle* other)
+UIMenuEntry* UIMenuEntry_ctor(UIMenuEntry* self, UIMenuEntry* other)
 {
-    if (other->object)
-        Scaleform_RefCountImpl_AddRef(other->object);
-    self->object = other->object;
-    self->second = other->second;
-    self->third = other->third;
+    if (other->spMenu)
+        Scaleform_RefCountImpl_AddRef(other->spMenu);
+    self->spMenu = other->spMenu;
+    self->pfCreate = other->pfCreate;
+    self->pfStaticUpdate = other->pfStaticUpdate;
     return self;
 }
 }   // namespace ns_UIMenuEntry_ctor
@@ -5895,25 +5895,25 @@ struct Src {
     uint64_t v18;
 };
 
-struct Dst {
-    void* p00;
-    uint64_t v08;
-    uint64_t v10;
+struct UIMenuEntry {
+    void* spMenu;
+    uint64_t pfCreate;
+    uint64_t pfStaticUpdate;
 };
 
-extern "C" void BSTHashMapBase_GetValue_UIMenuEntry(void* a, Src** src, Dst* dst)
+extern "C" void BSTHashMapBase_GetValue_UIMenuEntry(void* a, Src** src, UIMenuEntry* dst)
 {
     Src* s = *src;
     if (s != nullptr) {
         if (s->p08 != nullptr) {
             Scaleform_RefCountImpl_AddRef(s->p08);
         }
-        if (dst->p00 != nullptr) {
-            Scaleform_RefCountImpl_Release(dst->p00);
+        if (dst->spMenu != nullptr) {
+            Scaleform_RefCountImpl_Release(dst->spMenu);
         }
-        dst->p00 = s->p08;
-        dst->v08 = s->v10;
-        dst->v10 = s->v18;
+        dst->spMenu = s->p08;
+        dst->pfCreate = s->v10;
+        dst->pfStaticUpdate = s->v18;
     }
 }
 }   // namespace ns_BSTHashMapBase_GetValue_UIMenuEntry
@@ -5930,25 +5930,25 @@ struct Src {
     uint64_t v18;
 };
 
-struct Dst {
-    void* p00;
-    uint64_t v08;
-    uint64_t v10;
+struct UIMenuEntry {
+    void* spMenu;
+    uint64_t pfCreate;
+    uint64_t pfStaticUpdate;
 };
 
-extern "C" void BSTScatterTableBase_GetValueImpl_UIMenuEntry(void* a, Src** src, Dst* dst)
+extern "C" void BSTScatterTableBase_GetValueImpl_UIMenuEntry(void* a, Src** src, UIMenuEntry* dst)
 {
     Src* s = *src;
     if (s != nullptr) {
         if (s->p08 != nullptr) {
             Scaleform_RefCountImpl_AddRef(s->p08);
         }
-        if (dst->p00 != nullptr) {
-            Scaleform_RefCountImpl_Release(dst->p00);
+        if (dst->spMenu != nullptr) {
+            Scaleform_RefCountImpl_Release(dst->spMenu);
         }
-        dst->p00 = s->p08;
-        dst->v08 = s->v10;
-        dst->v10 = s->v18;
+        dst->spMenu = s->p08;
+        dst->pfCreate = s->v10;
+        dst->pfStaticUpdate = s->v18;
     }
 }
 }   // namespace ns_BSTScatterTableBase_GetValueImpl_UIMenuEntry
@@ -6985,19 +6985,19 @@ namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveAt {
 // addr: 0x140fdee10
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
-struct Item
+struct BSFixedString
 {
-    uint64_t ptr;
+    uint64_t pData;
 };
 
 class Iterator
 {
 public:
     Iterator() : pItem(0) {}
-    Iterator(Item* apItem) : pItem(apItem) {}
+    Iterator(BSFixedString* apItem) : pItem(apItem) {}
     Iterator(const Iterator& arOther) : pItem(arOther.pItem) {}
 
-    Item* pItem;
+    BSFixedString* pItem;
 };
 
 class Array
@@ -7020,7 +7020,7 @@ public:
     void BSTArray_BSFixedString_BSTArrayHeapAllocator_Remove(unsigned int auiIndex, unsigned int auiHowMany);
     Iterator BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere);
 
-    Item* pData;   // 00
+    BSFixedString* pData;   // 00
     uint32_t uiCapacity;     // 08
     uint32_t uiPad;          // 0c
     uint32_t uiSize;         // 10
@@ -7239,15 +7239,15 @@ struct Cls {
     uint64_t unk18;
 };
 
-struct Src {
-    void* ptr00;
-    uint64_t unk08;
-    uint64_t unk10;
+struct UIMenuEntry {
+    void* spMenu;
+    uint64_t pfCreate;
+    uint64_t pfStaticUpdate;
 };
 
-extern "C" void BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_SetValue(Cls* self, Src* src)
+extern "C" void BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_SetValue(Cls* self, UIMenuEntry* src)
 {
-    void* p = src->ptr00;
+    void* p = src->spMenu;
     if (p != nullptr) {
         Scaleform_RefCountImpl_AddRef(p);
     }
@@ -7255,9 +7255,9 @@ extern "C" void BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_SetVal
     if (q != nullptr) {
         Scaleform_RefCountImpl_Release(q);
     }
-    self->ptr08 = src->ptr00;
-    self->unk10 = src->unk08;
-    self->unk18 = src->unk10;
+    self->ptr08 = src->spMenu;
+    self->unk10 = src->pfCreate;
+    self->unk18 = src->pfStaticUpdate;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_SetValue
 
@@ -7273,15 +7273,15 @@ struct Cls {
     uint64_t unk18;
 };
 
-struct Src {
-    void* ptr00;
-    uint64_t unk08;
-    uint64_t unk10;
+struct UIMenuEntry {
+    void* spMenu;
+    uint64_t pfCreate;
+    uint64_t pfStaticUpdate;
 };
 
-extern "C" void BSTScatterTableEntry_SetValue_UIMenuEntry(Cls* self, Src* src)
+extern "C" void BSTScatterTableEntry_SetValue_UIMenuEntry(Cls* self, UIMenuEntry* src)
 {
-    void* p = src->ptr00;
+    void* p = src->spMenu;
     if (p != nullptr) {
         Scaleform_RefCountImpl_AddRef(p);
     }
@@ -7289,9 +7289,9 @@ extern "C" void BSTScatterTableEntry_SetValue_UIMenuEntry(Cls* self, Src* src)
     if (q != nullptr) {
         Scaleform_RefCountImpl_Release(q);
     }
-    self->ptr08 = src->ptr00;
-    self->unk10 = src->unk08;
-    self->unk18 = src->unk10;
+    self->ptr08 = src->spMenu;
+    self->unk10 = src->pfCreate;
+    self->unk18 = src->pfStaticUpdate;
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_UIMenuEntry
 

@@ -836,23 +836,23 @@ namespace ns_hkDeallocateStack_hkbAttachmentInstance {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hkbAttachmentInstance(void* ptr, int n) {
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -861,22 +861,22 @@ void hkDeallocateStack_hkbAttachmentInstance(void* ptr, int n) {
 
 // @f4 0x1418c8620
 namespace ns_hkbAttachmentInstance_ctor {
-struct Object;
+struct hkbAttachmentInstance;
 
-struct Object
+struct hkbAttachmentInstance
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0x67];
-    void* m70; // +0x70
+    void* m_constraint; // +0x70
 };
 
 void hkbAttachmentTargets_ctor(void*);
 
-void* hkbAttachmentInstance_ctor(Object* apArg1)
+void* hkbAttachmentInstance_ctor(hkbAttachmentInstance* apArg1)
 {
     hkbAttachmentTargets_ctor(&apArg1->m8);
-    apArg1->m70 = 0;
+    apArg1->m_constraint = 0;
     return apArg1;
 }
 }   // namespace ns_hkbAttachmentInstance_ctor
@@ -924,7 +924,7 @@ union RefCountWord
     } halves;
 };
 
-struct RefCountObject
+struct hkReferencedObject
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -934,30 +934,30 @@ struct RefCountObject
     RefCountWord refCount;
 };
 
-struct Holder
+struct hkbAttachmentInstance
 {
-    uint64_t unk00;
+    uint64_t m_setup;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_targets_m_attacherHandle_m_rigidBody;
+    uint64_t m_targets_m_attacherHandle_m_character;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_targets_m_attacheeHandle_m_frame;
+    uint64_t m_targets_m_attacheeHandle_m_rigidBody;
+    uint64_t m_targets_m_attacheeHandle_m_character;
     uint64_t unk60;
     uint64_t unk68;
-    RefCountObject* object;
+    hkReferencedObject* m_constraint;
 };
 
 void hkbAttachmentTargets_dtor(void* target);
 
-void hkbAttachmentInstance_dtor(Holder* holder)
+void hkbAttachmentInstance_dtor(hkbAttachmentInstance* holder)
 {
-    RefCountObject* object = holder->object;
+    hkReferencedObject* object = holder->m_constraint;
     if (object != 0 && object->refCount.halves.flags != 0)
     {
         long oldValue;
@@ -974,7 +974,7 @@ void hkbAttachmentInstance_dtor(Holder* holder)
     }
 
     void* target = &holder->unk08;
-    holder->object = 0;
+    holder->m_constraint = 0;
     hkbAttachmentTargets_dtor(target);
 }
 }   // namespace ns_hkbAttachmentInstance_dtor
@@ -1113,16 +1113,16 @@ hkbAttachmentTargets& hkbAttachmentTargets::operator=(const hkbAttachmentTargets
 
 // @f4 0x1418c8b60
 namespace ns_hkbAttachmentInstance_scalar_deleting_dtor {
-struct Object;
+struct hkbAttachmentInstance;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkbAttachmentInstance
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0x67];
-    void* m70; // +0x70
+    void* m_constraint; // +0x70
 };
 
 struct Object2
@@ -1135,7 +1135,7 @@ struct Object3
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void vf2(hkbAttachmentInstance*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1161,13 +1161,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkbAttachmentInstance_scalar_deleting_dtor(Object* apArg1, int apArg2)
+hkbAttachmentInstance* hkbAttachmentInstance_scalar_deleting_dtor(hkbAttachmentInstance* apArg1, int apArg2)
 {
-    if (apArg1->m70 != 0)
+    if (apArg1->m_constraint != 0)
     {
-        HkRemoveReference(apArg1->m70);
+        HkRemoveReference(apArg1->m_constraint);
     }
-    apArg1->m70 = 0;
+    apArg1->m_constraint = 0;
     hkbAttachmentTargets_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {

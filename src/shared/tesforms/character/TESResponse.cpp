@@ -809,9 +809,9 @@ namespace ns_TESResponse_GetAudioQuestTopicCombined {
 extern int FormatTextBuffer(char* buf, unsigned __int64 size, const char* fmt, ...);
 typedef const char* (*GetEDIDFn)(void*);
 static inline const char* GetEDID(void* o) { return (*(GetEDIDFn**)o)[0x1d0 / 8](o); }
-struct Topic { char pad[0x40]; void* quest; };
+struct TESTopic { char pad[0x40]; void* quest; };
 
-void TESResponse_GetAudioQuestTopicCombined(const Topic* apTopic, char* apOutBuffer, unsigned int auiBufferSize)
+void TESResponse_GetAudioQuestTopicCombined(const TESTopic* apTopic, char* apOutBuffer, unsigned int auiBufferSize)
 {
     if (!auiBufferSize) return;
     if (!apOutBuffer || !apTopic || !apTopic->quest) return;
@@ -851,9 +851,9 @@ struct R24F0Form {
 };
 
 // A response: its number at +0x12.
-struct R24F0Response {
+struct TESResponse {
     char unk00[0x12];         // 00
-    uint8_t number;           // 12
+    uint8_t Data_ucResponseID;           // 12
 };
 
 const char* TESTopicInfo_GetOverrideFilename(R24F0Form* info);                    // the info's editor id, or NULL
@@ -865,7 +865,7 @@ void BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...)
 // src: reasoned name (a response's file name; the real name is not known yet).
 // Builds the response's file name: "New Response" for response 0, else the info's editor id or its file-local id
 // (with the topic's name in front when asked) followed by the response number.
-void TESResponse_GetAudioFilename(R24F0Response* response, char* name, R24F0Form* topic, R24F0Form* info, bool withTopic)
+void TESResponse_GetAudioFilename(TESResponse* response, char* name, R24F0Form* topic, R24F0Form* info, bool withTopic)
 {
     if (!topic || !info) {
         return;
@@ -874,7 +874,7 @@ void TESResponse_GetAudioFilename(R24F0Response* response, char* name, R24F0Form
         topic = info->shared->topic;
         info = info->shared;
     }
-    const uint32_t number = response->number;
+    const uint32_t number = response->Data_ucResponseID;
     if (number) {
         const char* editorID = TESTopicInfo_GetOverrideFilename(info);
         if (editorID) {
@@ -899,39 +899,39 @@ void TESResponse_GetAudioFilename(R24F0Response* response, char* name, R24F0Form
 
 // @f4 0x140612630
 namespace ns_TESResponse_GetAnimFaceArchType {
-struct Object;
+struct TESResponse;
 
-struct Object
+struct TESResponse
 {
 	char pad00[0x14];
-	unsigned short u14;
+	unsigned short FaceArchetype;
 };
 
 void BGSKeyword_GetTypedKeywordByIndex(unsigned int, unsigned int);
 
-void TESResponse_GetAnimFaceArchType(Object* apThis)
+void TESResponse_GetAnimFaceArchType(TESResponse* apThis)
 {
-	BGSKeyword_GetTypedKeywordByIndex(0xf, apThis->u14);
+	BGSKeyword_GetTypedKeywordByIndex(0xf, apThis->FaceArchetype);
 }
 }   // namespace ns_TESResponse_GetAnimFaceArchType
 
 // @f4 0x140612650
 namespace ns_TESResponse_SetAnimFaceArchType {
-struct Object;
+struct TESResponse;
 
-struct Object
+struct TESResponse
 {
 	char pad00[0x14];
-	unsigned short u14;
+	unsigned short FaceArchetype;
 };
 
 unsigned short BGSKeyword_GetIndexForTypedKeyword(unsigned __int64, unsigned int);
 
-void TESResponse_SetAnimFaceArchType(Object* apThis, unsigned __int64 auiArg1)
+void TESResponse_SetAnimFaceArchType(TESResponse* apThis, unsigned __int64 auiArg1)
 {
 	unsigned short indexForTypedKeyword = BGSKeyword_GetIndexForTypedKeyword(auiArg1, 0xf);
 	unsigned __int64 v0 = indexForTypedKeyword;
-	apThis->u14 = (unsigned short)v0;
+	apThis->FaceArchetype = (unsigned short)v0;
 }
 }   // namespace ns_TESResponse_SetAnimFaceArchType
 
@@ -2391,14 +2391,14 @@ void TESResponse::SetStopOnSceneEnd(bool abFlag)
 // @f4 0x1406135d0
 namespace ns_TESResponse_GetAudioFullPath {
 
-struct TopicInfo
+struct TESTopicInfo
 {
     uint32_t FormID() const { return original ? original->formID : formID; }
 
     char pad00[0x14];
     uint32_t formID;                    // 0x14
     char pad18[0x30 - 0x18];
-    TopicInfo* original;      // 0x30
+    TESTopicInfo* original;      // 0x30
 };
 
 struct TESFile
@@ -2440,11 +2440,11 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern const char* TESResponse_sFileTypeGame_uValue_str;
 extern const char str_Data_Sound_Voice[];   // "Data\Sound\Voice"
 
-void TESResponse_GetAudioFilename(const void* owner, char* fileName, void* speaker, TopicInfo* info, bool full);
+void TESResponse_GetAudioFilename(const void* owner, char* fileName, void* speaker, TESTopicInfo* info, bool full);
 bool BuildVoiceFilePath(const void* owner, char* path, const char* root, const char* plugin, const char* voiceType, const char* fileName, const char* extension);
 
 // Builds the voice file path of a topic info line for a voice type.
-bool TESResponse_GetAudioFullPath(const void* owner, char* path, TESForm* voiceType, void* speaker, TopicInfo* info)
+bool TESResponse_GetAudioFullPath(const void* owner, char* path, TESForm* voiceType, void* speaker, TESTopicInfo* info)
 {
     char fileName[260];
     TESResponse_GetAudioFilename(owner, fileName, speaker, info, false);
@@ -5422,18 +5422,18 @@ void BSTScatterTableKernel_NoOpFunctor_TESResponse_bool()
 
 // @f4 0x140617250
 namespace ns_TESTopicInfo_QDataInfo {
-struct UnkObject {
+struct TESTopicInfo {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+    uint64_t pParentTopic;
+    uint64_t pResetGlobal;
+    void* pDataInfo;
 };
 
-void* TESTopicInfo_QDataInfo(UnkObject* self) {
-    return self->unk30;
+void* TESTopicInfo_QDataInfo(TESTopicInfo* self) {
+    return self->pDataInfo;
 }
 }   // namespace ns_TESTopicInfo_QDataInfo
 
@@ -5479,13 +5479,13 @@ void* BSTScatterTableEntry_QKey_TESResponse_bool(void* self) { return self; }
 
 // @f4 0x140617300
 namespace ns_TESResponse_QNext {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+struct TESResponse {
+    uint64_t ResponseText;
+    void* pNext;
 };
 
-void* TESResponse_QNext(UnkObject* self) {
-    return self->unk08;
+void* TESResponse_QNext(TESResponse* self) {
+    return self->pNext;
 }
 }   // namespace ns_TESResponse_QNext
 

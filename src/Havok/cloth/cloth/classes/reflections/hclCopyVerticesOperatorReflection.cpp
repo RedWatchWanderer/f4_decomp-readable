@@ -105,25 +105,25 @@ hclCopyVerticesOperator::hclCopyVerticesOperator()
 
 // @f4 0x141dfb720
 namespace ns_hclCopyVerticesOperator_dtor {
-struct Member10
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct hclCopyVerticesOperator
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
+	hkStringPtr m_name;
 };
 extern void* hclOperator_vftable[];
 void hkStringPtr_dtor(void* apThis);
 extern void* hkBaseObject_vftable[];
 
-void hclCopyVerticesOperator_dtor(Object* apThis)
+void hclCopyVerticesOperator_dtor(hclCopyVerticesOperator* apThis)
 {
 	apThis->pVtable = hclOperator_vftable;
-	hkStringPtr_dtor(&apThis->k10);
+	hkStringPtr_dtor(&apThis->m_name);
 	apThis->pVtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hclCopyVerticesOperator_dtor
@@ -158,11 +158,11 @@ void hclCopyVerticesOperator_operator_delete(void* p, hk_size_t nbytes)
 
 // @f4 0x141dfb7b0
 namespace ns_hclCopyVerticesOperator_scalar_deleting_dtor {
-struct Object;
+struct hclCopyVerticesOperator;
 struct Result1;
 class Type2_58;
 
-struct Object
+struct hclCopyVerticesOperator
 {
 	void** pVtable;
 	char pad08[0x2];
@@ -183,7 +183,7 @@ class Type2_58
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2(Object*, unsigned int);
+	virtual void V2(hclCopyVerticesOperator*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -192,7 +192,7 @@ extern void* hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-Object* hclCopyVerticesOperator_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+hclCopyVerticesOperator* hclCopyVerticesOperator_scalar_deleting_dtor(hclCopyVerticesOperator* apThis, unsigned int auiArg1)
 {
 	apThis->pVtable = hclOperator_vftable;
 	hkStringPtr_dtor(&apThis->k10);

@@ -122,16 +122,16 @@ struct GlobalRoot
     Object* actor;
 };
 
-struct Controller
+struct TES
 {
     uint8_t unk00[0x58];
-    uint64_t unk58;
+    uint64_t pInteriorCell;
 };
 
-struct CellInfo
+struct BGSTerrainManager
 {
     uint8_t unk00[0x3d];
-    uint8_t flag3d;
+    uint8_t bHasLOD;
 };
 
 struct Settings
@@ -172,11 +172,11 @@ struct PlayerState
     uint8_t unkB0;
 };
 
-Object* TES_GetWorldSpace(Controller* controller);
+Object* TES_GetWorldSpace(TES* controller);
 Object* TESWorldSpace_GetParentWorldSimple(Object* actor);
 Object* TESForm_GetFormByEditorID_char(void* source);
-CellInfo* TESWorldSpace_GetTerrainManager(Object* actor, uint32_t index);
-void BGSTerrainManager_Update(CellInfo* cell, void* data, int* mode, uint32_t flags);
+BGSTerrainManager* TESWorldSpace_GetTerrainManager(Object* actor, uint32_t index);
+void BGSTerrainManager_Update(BGSTerrainManager* cell, void* data, int* mode, uint32_t flags);
 DialogState* Main_GetCameraPortalGraphEntry(void* source);
 Effect* TESWaterSystem_FindWaterReflectionCubeMap(PlayerState* player, uint32_t index);
 void WorldCameraMode_Update();
@@ -189,7 +189,7 @@ void WorldCameraMode_DoImmediateTransition()
     Object* actor = root->actor;
 
     if (!actor)
-        actor = TES_GetWorldSpace((Controller*)tes_2);
+        actor = TES_GetWorldSpace((TES*)tes_2);
 
     while (actor && TESWorldSpace_GetParentWorldSimple(actor))
         actor = TESWorldSpace_GetParentWorldSimple(actor);
@@ -197,7 +197,7 @@ void WorldCameraMode_DoImmediateTransition()
     if (!actor)
         actor = TESForm_GetFormByEditorID_char(sWorldDefaultWorldSpace_G_uValue_str);
 
-    if (actor && !TESWorldSpace_GetTerrainManager(actor, 0)->flag3d)
+    if (actor && !TESWorldSpace_GetTerrainManager(actor, 0)->bHasLOD)
         actor = TESForm_GetFormByEditorID_char(sWorldDefaultWorldSpace_G_uValue_str);
 
     Settings* settings = (Settings*)BGSTerrainManager_spLODLandRoot;
@@ -206,8 +206,8 @@ void WorldCameraMode_DoImmediateTransition()
     BGSTerrainManager_bEnablePrecompVis = 0;
     WorldCameraMode_bLODCulled = enabled;
 
-    Controller* controller = (Controller*)tes_2;
-    if (controller->unk58 == 0 && actor == TES_GetWorldSpace(controller))
+    TES* controller = (TES*)tes_2;
+    if (controller->pInteriorCell == 0 && actor == TES_GetWorldSpace(controller))
     {
         int mode = 2;
         Target* target = ((Holder*)Main_spWorldRoot)->unk140;
@@ -582,15 +582,15 @@ extern "C" uint64_t BSTimer_GetHighPrecisionTime(void* timer);
 extern "C" void BSTimer_Update_uint(void* timer, uint64_t elapsed);
 
 // The per-frame parameters handed to the renderer.  src: reasoned name
-struct FrameParams {
-    float value;         // 0x00
-    uint64_t unknown08;  // 0x08
+struct NiUpdateData {
+    float fTime;         // 0x00
+    uint64_t pCamera;  // 0x08
     uint64_t unknown10;  // 0x10
-    uint32_t unknown18;  // 0x18
+    uint32_t FadeNodeDepth;  // 0x18
 };
 
 // Submits the frame parameters to the renderer object.  src: reasoned name
-extern "C" void NiAVObject_Update(void* renderer, FrameParams* params);
+extern "C" void NiAVObject_Update(void* renderer, NiUpdateData* params);
 
 // The timer baseline and its frequency.  src: reasoned name
 extern "C" uint64_t WorldCameraMode_MapTimer;
@@ -619,7 +619,7 @@ void UpdateFrameTimer()
         float value = (float)WorldCameraMode_MapTimer_uiLastTime;
         value *= real_3a83126f;
 
-        FrameParams params = { value, 0, 1, 0 };
+        NiUpdateData params = { value, 0, 1, 0 };
         NiAVObject_Update(WorldCameraMode_spCloudLayer, &params);
 
         BSShaderManager_St_uiTextureTransformCurrentBuffer ^= 1;
@@ -1296,32 +1296,32 @@ namespace ns_GridCellArray_ForEachAttachedCell_CullCellNodeFunctor {
 // before it are passed over). Returns the last answer, 1 when the grid is empty. The grid, its occupants and the
 // visitor are private stand-ins in own words.
 
-struct Occupant
+struct TESObjectCELL
 {
     uint8_t unknown000[0x44];
-    uint8_t kind;
+    uint8_t cCellState;
 };
 
-struct Grid
+struct GridCellArray
 {
     uint8_t unknown000[0x10];
-    uint32_t dimension;
+    uint32_t iDimension;
 };
 
 class Visitor;
 
-Occupant** GridCellArray_Get(Grid* grid, uint32_t column, uint32_t row);
-uint32_t CullCellNodeFunctor_operator_call(Visitor* visitor, Occupant* occupant);
+TESObjectCELL** GridCellArray_Get(GridCellArray* grid, uint32_t column, uint32_t row);
+uint32_t CullCellNodeFunctor_operator_call(Visitor* visitor, TESObjectCELL* occupant);
 
-uint32_t GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(Grid* grid, Visitor* visitor, Occupant* start)
+uint32_t GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(GridCellArray* grid, Visitor* visitor, TESObjectCELL* start)
 {
     uint32_t result = 1;
-    for (uint32_t column = 0; column < grid->dimension && result == 1; ++column)
+    for (uint32_t column = 0; column < grid->iDimension && result == 1; ++column)
     {
-        for (uint32_t row = 0; row < grid->dimension && result == 1; ++row)
+        for (uint32_t row = 0; row < grid->iDimension && result == 1; ++row)
         {
-            Occupant* occupant = *GridCellArray_Get(grid, column, row);
-            if (occupant && occupant->kind == 8)
+            TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
+            if (occupant && occupant->cCellState == 8)
             {
                 if (start)
                 {
@@ -1346,7 +1346,7 @@ namespace BSContainer
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-struct LoadedCellLambda
+struct CullCellNodeFunctor
 {
     char data[8];
 };
@@ -1360,13 +1360,13 @@ public:
 };
 
 class LocalGridCellArray;
-BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(LocalGridCellArray* apGrid, const LoadedCellLambda& arFunc);   // GridCellArray::ForEachAttachedCell
-BSContainer::ForEachResult CullCellNodeFunctor_operator_call(const LoadedCellLambda& arFunc, TESObjectCELL* apCell);   // lambda operator()
+BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(LocalGridCellArray* apGrid, const CullCellNodeFunctor& arFunc);   // GridCellArray::ForEachAttachedCell
+BSContainer::ForEachResult CullCellNodeFunctor_operator_call(const CullCellNodeFunctor& arFunc, TESObjectCELL* apCell);   // lambda operator()
 
-class LocalTES
+class TES
 {
 public:
-    BSContainer::ForEachResult TES_ForEachLoadedCell_CullCellNodeFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const;
+    BSContainer::ForEachResult TES_ForEachLoadedCell_CullCellNodeFunctor(const CullCellNodeFunctor& arFunc, TESObjectCELL* apStartCell) const;
 
     char pad00[0x18];
     LocalGridCellArray* pGridCellA;
@@ -1374,11 +1374,11 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern LocalTES* tes_2;
-TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);   // TES::GetSkyCell
+extern TES* tes_2;
+TESObjectCELL* TES_GetSkyCell(const TES* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
-BSContainer::ForEachResult LocalTES::TES_ForEachLoadedCell_CullCellNodeFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
+BSContainer::ForEachResult TES::TES_ForEachLoadedCell_CullCellNodeFunctor(const CullCellNodeFunctor& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
     TESObjectCELL* cell = tes_2->pInteriorCell;
@@ -1613,18 +1613,18 @@ namespace ns_BSTimer_GetHighPrecisionTickCount {
 extern uint64_t BSTimer_uiFrequency;  // the tick frequency
 
 // src: reasoned name. A timer holding its 64-bit start tick at +0.
-class TickTimer {
+class BSTimer {
 public:
     uint64_t BSTimer_GetHighPrecisionTime();  // the current tick
     uint64_t BSTimer_GetHighPrecisionTickCount();
 
-    uint64_t start;  // 00
+    uint64_t iHighPrecisionInitTime;  // 00
 };
 
 // Returns the milliseconds elapsed since the start tick.
-uint64_t TickTimer::BSTimer_GetHighPrecisionTickCount()
+uint64_t BSTimer::BSTimer_GetHighPrecisionTickCount()
 {
-    return (BSTimer_GetHighPrecisionTime() - start) * 1000 / BSTimer_uiFrequency;
+    return (BSTimer_GetHighPrecisionTime() - iHighPrecisionInitTime) * 1000 / BSTimer_uiFrequency;
 }
 }   // namespace ns_BSTimer_GetHighPrecisionTickCount
 
@@ -1635,18 +1635,18 @@ extern uint64_t BSTimer_uiFrequency; // the timer frequency (ticks per second)
 uint64_t BSTimer_GetHighPrecisionTime(); // the current tick count
 
 // src: reasoned
-struct Timer
+struct BSTimer
 {
     void BSTimer_Update_WorldCameraMode();
     void BSTimer_Update_uint(uint64_t milliseconds);
 
-    uint64_t start; // 0x00
+    uint64_t iHighPrecisionInitTime; // 0x00
 };
 
 // Reports the milliseconds elapsed since the start.
-void Timer::BSTimer_Update_WorldCameraMode()
+void BSTimer::BSTimer_Update_WorldCameraMode()
 {
-    BSTimer_Update_uint((BSTimer_GetHighPrecisionTime() - start) * 1000 / BSTimer_uiFrequency);
+    BSTimer_Update_uint((BSTimer_GetHighPrecisionTime() - iHighPrecisionInitTime) * 1000 / BSTimer_uiFrequency);
 }
 }   // namespace ns_BSTimer_Update_WorldCameraMode
 

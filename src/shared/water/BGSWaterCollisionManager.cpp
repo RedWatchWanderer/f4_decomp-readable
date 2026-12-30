@@ -560,7 +560,7 @@ struct Data
 
 Data* bhkNPCollisionObject_GetBody(void* source);
 
-struct Object
+struct BGSWaterUpdateI
 {
     bool BGSWaterCollisionManager_BGSWaterUpdateI_IsEnabled();
 
@@ -570,7 +570,7 @@ struct Object
     void*   source; // 0x40
 };
 
-bool Object::BGSWaterCollisionManager_BGSWaterUpdateI_IsEnabled()
+bool BGSWaterUpdateI::BGSWaterCollisionManager_BGSWaterUpdateI_IsEnabled()
 {
     return !(flags & 1) && bhkNPCollisionObject_GetBody(source) && bhkNPCollisionObject_GetBody(source)->index + 1 != 0;
 }
@@ -624,12 +624,12 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::RemoveFromList()
 // @f4 0x1407d7ac0
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_onTriggerEvent {
 // The data object: a qword at 0x00 and a count/index dword at 0x20.
-struct Data {
-    uint64_t field00;  // 0x00
-    uint64_t field08;  // 0x08
-    uint64_t field10;  // 0x10
-    uint64_t field18;  // 0x18
-    uint32_t index20;  // 0x20
+struct hknpEventHandlerInput {
+    uint64_t m_world;  // 0x00
+    uint64_t m_solverData;  // 0x08
+    uint64_t m_commandWriter;  // 0x10
+    uint64_t m_simulationThreadContext;  // 0x18
+    uint32_t m_bodiesAreReversed;  // 0x20
 };
 
 // The item: a qword, two dwords at 0x08 and a kind byte at 0x11.
@@ -643,12 +643,12 @@ struct Entry {
 void BGSWaterCollisionManager_BGSWaterUpdateI_Add(void* self, uint32_t value, uint64_t ptr);
 void BGSWaterCollisionManager_BGSWaterUpdateI_Remove(void* self, uint32_t value, uint64_t ptr);
 
-void BGSWaterCollisionManager_BGSWaterUpdateI_onTriggerEvent(void* self, Data* data, Entry* entry)
+void BGSWaterCollisionManager_BGSWaterUpdateI_onTriggerEvent(void* self, hknpEventHandlerInput* data, Entry* entry)
 {
     if (entry->mode == 0) {
-        BGSWaterCollisionManager_BGSWaterUpdateI_Add(self, entry->values[1 - data->index20], data->field00);
+        BGSWaterCollisionManager_BGSWaterUpdateI_Add(self, entry->values[1 - data->m_bodiesAreReversed], data->m_world);
     } else if (entry->mode == 1) {
-        BGSWaterCollisionManager_BGSWaterUpdateI_Remove(self, entry->values[1 - data->index20], data->field00);
+        BGSWaterCollisionManager_BGSWaterUpdateI_Remove(self, entry->values[1 - data->m_bodiesAreReversed], data->m_world);
     }
 }
 }   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_onTriggerEvent
@@ -1414,29 +1414,29 @@ void BGSWaterCollisionManager_AutoWater_dtor(BGSWaterCollisionManager::AutoWater
 namespace ns_BGSWaterCollisionManager_AutoWater_GetWaterHeight {
 extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_16_BGSWaterCollisionManager[4];
 
-struct MaskedState {
+struct AutoWater {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ObjectA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pNext;
+    uint64_t pWaterType;
+    uint64_t pCurrents;
+    uint64_t spColObj;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t RemovePostUpdate_pTerminator;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t RemovePostUpdate_pTable;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
     __m128 mask;
 };
 
-__m128 BGSWaterCollisionManager_AutoWater_GetWaterHeight(const MaskedState* state)
+__m128 BGSWaterCollisionManager_AutoWater_GetWaterHeight(const AutoWater* state)
 {
     const __m128 constant = _mm_load_ps(hkVector4fComparison_maskToComparison_16_BGSWaterCollisionManager);
     __m128 result = _mm_and_ps(constant, state->mask);
@@ -1451,19 +1451,19 @@ __m128 BGSWaterCollisionManager_AutoWater_GetWaterHeight(const MaskedState* stat
 // @f4 0x1407d8e60
 namespace ns_BGSWaterCollisionManager_AutoWater_IsEnabled {
 // src: reasoned name
-struct Object {
+struct AutoWater {
     char unknown000[0xc];
     uint8_t flags;
     char unknown00d[0x33];
-    void* data;
+    void* spColObj;
 
     bool BGSWaterCollisionManager_AutoWater_IsEnabled() const;
 };
 
 // True when flag 1 is clear and there is data.
-bool Object::BGSWaterCollisionManager_AutoWater_IsEnabled() const
+bool AutoWater::BGSWaterCollisionManager_AutoWater_IsEnabled() const
 {
-    return !(flags & 1) && data != 0;
+    return !(flags & 1) && spColObj != 0;
 }
 }   // namespace ns_BGSWaterCollisionManager_AutoWater_IsEnabled
 
@@ -2326,7 +2326,7 @@ void BGSWaterCollisionManager_RefInWaterPtrArray::BSTArray_BGSWaterCollisionMana
 // @f4 0x1407da190
 namespace ns_BGSWaterCollisionManager_RefInWater_dtor {
 // An array that keeps a few items inline: the top bit of the first word says which storage is live.  src: modding community (BSTSmallArray)
-struct SmallArray {
+struct RefInWater {
     uint32_t capacity;
     uint32_t unknown004;
     union {
@@ -2338,12 +2338,12 @@ struct SmallArray {
     void BGSWaterCollisionManager_RefInWater_dtor();
 };
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArray* array);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(RefInWater* array);
 // The count's destructor.  src: BSTArray.h note
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // Frees the storage if there is any, empties the array and destroys the count.
-void SmallArray::BGSWaterCollisionManager_RefInWater_dtor()
+void RefInWater::BGSWaterCollisionManager_RefInWater_dtor()
 {
     void* data = (capacity & 0x80000000) ? storage.local : storage.heap;
     if (data) {
@@ -2675,19 +2675,19 @@ void* BGSWaterCollisionManager_AutoWater_scalar_deleting_dtor(void* apArg1, int 
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_scalar_deleting_dtor {
 // Forward declarations
 
-struct BGSWaterCollisionManager_BGSWaterUpdateI { // src: PDB 1.10.155
+struct BGSWaterUpdateI { // src: PDB 1.10.155
     // BSIntrusiveRefCounted base (vtable pointer at offset 0)
 };
 
 extern void *MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-void BGSWaterCollisionManager_BGSWaterUpdateI_dtor(BGSWaterCollisionManager_BGSWaterUpdateI *this_ptr);
+void BGSWaterCollisionManager_BGSWaterUpdateI_dtor(BGSWaterUpdateI *this_ptr);
 void MemoryManager_UpdateInitState(void *a1, unsigned int *a2);
 void MemoryManager_Deallocate(void *a1, void *a2, int a3);
 
-BGSWaterCollisionManager_BGSWaterUpdateI *BGSWaterCollisionManager_BGSWaterUpdateI_scalar_deleting_dtor(
-    BGSWaterCollisionManager_BGSWaterUpdateI *this_ptr, int flags)
+BGSWaterUpdateI *BGSWaterCollisionManager_BGSWaterUpdateI_scalar_deleting_dtor(
+    BGSWaterUpdateI *this_ptr, int flags)
 {
     BGSWaterCollisionManager_BGSWaterUpdateI_dtor(this_ptr);
     if (flags & 1) {
@@ -2711,7 +2711,7 @@ struct InnerArray
     void* data;
 };
 
-struct DataOwner
+struct RefInWater
 {
     uint32_t flags;
     uint32_t unk04;
@@ -2722,12 +2722,12 @@ struct DataOwner
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(DataOwner*);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(RefInWater*);
 void BSTArrayBase_dtor(InnerArray*);
 void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
-DataOwner* BGSWaterCollisionManager_RefInWater_scalar_deleting_dtor(DataOwner* object, uint32_t flags)
+RefInWater* BGSWaterCollisionManager_RefInWater_scalar_deleting_dtor(RefInWater* object, uint32_t flags)
 {
     void* data = (object->flags & 0x80000000u) ? (void*)&object->data : object->data;
     if (data != nullptr) {
@@ -3278,7 +3278,7 @@ struct BSTSmallArray
     }
 };
 
-struct LocalRefInWater
+struct RefInWater
 {
     void BGSWaterCollisionManager_RefInWater_UpdateCurrents(float afDeltaTime, const ActionArray* apCurrents);
 
@@ -3297,7 +3297,7 @@ struct RefHolder
     ~RefHolder() throw() { m_pObject->DecRefCount(); }
 };
 
-void LocalRefInWater::BGSWaterCollisionManager_RefInWater_UpdateCurrents(float afDeltaTime, const ActionArray* apCurrents)
+void RefInWater::BGSWaterCollisionManager_RefInWater_UpdateCurrents(float afDeltaTime, const ActionArray* apCurrents)
 {
     if (apCurrents)
     {
@@ -3328,38 +3328,38 @@ extern "C" void hknpThreadSafetyCheck_releaseReadAccess(void* sub);
 extern "C" void hknpThreadSafetyCheck_releaseWriteAccess(void* sub);
 
 // The sub-object reset four times in turn.  src: reasoned name
-struct Sub
+struct hknpThreadSafetyCheck
 {
     uint8_t m_pad000[0x30];
 };
 
 // The owner.  src: reasoned name
-struct Self
+struct hknpWorld
 {
     uint8_t m_pad000[0x5d0];
-    void* m_pField5d0;   // +0x5d0
+    void* m_motionPropertiesLibrary;   // +0x5d0
     uint8_t m_pad5d8[0xb8];
-    Sub m_sub690;        // +0x690
+    hknpThreadSafetyCheck m_threadSafetyCheck;        // +0x690
 };
 
 // A handle to the sub-object; the struct wrapper pins the register colouring.
 // src: reasoned name
 struct SubHandle
 {
-    Sub* m_pSub;
+    hknpThreadSafetyCheck* m_pSub;
 };
 
 // Resets the four sub-systems and returns the saved field.  src: reasoned name
-void* hknpWorld_accessMotionPropertiesLibrary(Self* self)
+void* hknpWorld_accessMotionPropertiesLibrary(hknpWorld* self)
 {
     SubHandle handle;
-    handle.m_pSub = &self->m_sub690;
+    handle.m_pSub = &self->m_threadSafetyCheck;
 
     hknpThreadSafetyCheck_acquireWriteAccess(handle.m_pSub);
     hknpThreadSafetyCheck_acquireReadAccess(handle.m_pSub);
     hknpThreadSafetyCheck_releaseReadAccess(handle.m_pSub);
 
-    void* r = self->m_pField5d0;
+    void* r = self->m_motionPropertiesLibrary;
 
     hknpThreadSafetyCheck_releaseWriteAccess(handle.m_pSub);
     return r;
@@ -3453,7 +3453,7 @@ extern "C" void* hknpWorld_getGravity(void* self)
 
 // @f4 0x1407db2c0
 namespace ns_hknpWorld_getMotionPropertiesLibrary {
-struct LocalLock
+struct hknpThreadSafetyCheck
 {
     void hknpThreadSafetyCheck_acquireReadAccess() throw();     // Lock
     void hknpThreadSafetyCheck_releaseReadAccess() throw();     // Unlock
@@ -3461,26 +3461,26 @@ struct LocalLock
 
 struct AutoLock
 {
-    explicit AutoLock(LocalLock* l) throw() : lock(l) { lock->hknpThreadSafetyCheck_acquireReadAccess(); }
+    explicit AutoLock(hknpThreadSafetyCheck* l) throw() : lock(l) { lock->hknpThreadSafetyCheck_acquireReadAccess(); }
     ~AutoLock() throw() { lock->hknpThreadSafetyCheck_releaseReadAccess(); }
 
-    LocalLock* lock;
+    hknpThreadSafetyCheck* lock;
 };
 
-struct Owner
+struct hknpWorld
 {
     char pad00[0x5d0];
-    void* value;                      // 0x5d0
+    void* m_motionPropertiesLibrary;                      // 0x5d0
     char pad5d8[0x690 - 0x5d8];
-    LocalLock lock;              // 0x690
+    hknpThreadSafetyCheck m_threadSafetyCheck;              // 0x690
 
     void* hknpWorld_getMotionPropertiesLibrary();
 };
 
-void* Owner::hknpWorld_getMotionPropertiesLibrary()
+void* hknpWorld::hknpWorld_getMotionPropertiesLibrary()
 {
-    AutoLock guard(&lock);
-    return value;
+    AutoLock guard(&m_threadSafetyCheck);
+    return m_motionPropertiesLibrary;
 }
 }   // namespace ns_hknpWorld_getMotionPropertiesLibrary
 

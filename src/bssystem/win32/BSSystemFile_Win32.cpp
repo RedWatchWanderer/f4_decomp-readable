@@ -35,12 +35,12 @@ struct TargetData {
     uint64_t unk_field_8;
 };
 
-struct SourceData {
+struct BSSystemFile {
     uint32_t unk_field_0;
     uint64_t unk_field_8;
 };
 
-TargetData* BSSystemFile_ctor_BSSystemFile_Win32_2(TargetData* self, SourceData* source) {
+TargetData* BSSystemFile_ctor_BSSystemFile_Win32_2(TargetData* self, BSSystemFile* source) {
     self->unk_field_0 = source->unk_field_0;
     self->unk_field_8 = source->unk_field_8;
     BSSystemFile_Invalidate(source);
@@ -59,12 +59,12 @@ struct TargetData {
     uint64_t unk_field_8;
 };
 
-struct SourceData {
+struct BSSystemFile {
     uint32_t unk_field_0;
     uint64_t unk_field_8;
 };
 
-TargetData* BSSystemFile_ctor_BSSystemFile_Win32_3(TargetData* self, SourceData* source) {
+TargetData* BSSystemFile_ctor_BSSystemFile_Win32_3(TargetData* self, BSSystemFile* source) {
     self->unk_field_0 = source->unk_field_0;
     self->unk_field_8 = source->unk_field_8;
     BSSystemFile_Invalidate(source);
@@ -211,30 +211,30 @@ int BSSystemFile_RenameFile(__int64 apcOldPath, __int64 apcNewPath, unsigned cha
 
 // @f4 0x141b475d0
 namespace ns_BSSystemFile_SetTime {
-struct FileTime {
-    unsigned long lo;
-    unsigned long hi;
+struct _FILETIME {
+    unsigned long dwLowDateTime;
+    unsigned long dwHighDateTime;
 };
 
-struct OpenedFile {
-    unsigned int status;
-    void* handle;
+struct BSSystemFile {
+    unsigned int uiFlags;
+    void* hFile;
 };
 
-extern "C" __declspec(dllimport) int __stdcall SetFileTime(void* file, const FileTime* created, const FileTime* accessed, const FileTime* written);
+extern "C" __declspec(dllimport) int __stdcall SetFileTime(void* file, const _FILETIME* created, const _FILETIME* accessed, const _FILETIME* written);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(void);
 
-void BSSystemFile_ctor_char(OpenedFile* out, const char* path, int create, int share, bool a, void* b, bool c);
-void BSSystemFile_dtor(OpenedFile* file);
+void BSSystemFile_ctor_char(BSSystemFile* out, const char* path, int create, int share, bool a, void* b, bool c);
+void BSSystemFile_dtor(BSSystemFile* file);
 unsigned int BSTranslateFileError_ulong(unsigned long err);
 
-unsigned int BSSystemFile_SetTime(const char* path, const FileTime* created, const FileTime* accessed, const FileTime* written)
+unsigned int BSSystemFile_SetTime(const char* path, const _FILETIME* created, const _FILETIME* accessed, const _FILETIME* written)
 {
-    OpenedFile file;
+    BSSystemFile file;
     BSSystemFile_ctor_char(&file, path, 1, 0, false, 0, false);
-    unsigned int result = file.status & 0x3fffffff;
+    unsigned int result = file.uiFlags & 0x3fffffff;
     if (result == 0) {
-        if (!SetFileTime(file.handle, created, accessed, written)) {
+        if (!SetFileTime(file.hFile, created, accessed, written)) {
             result = BSTranslateFileError_ulong(GetLastError());
         }
     }
@@ -315,19 +315,19 @@ extern "C" __declspec(dllimport) uint32_t __stdcall GetLastError(void);
 
 int BSTranslateFileError_ulong(uint32_t error);
 
-struct File
+struct BSSystemFile
 {
-	uint32_t flags;
-	void* handle;
+	uint32_t uiFlags;
+	void* hFile;
 };
 
-int BSSystemFile_DoRead(File* self, void* buffer, uint32_t size, uint64_t* bytesRead)
+int BSSystemFile_DoRead(BSSystemFile* self, void* buffer, uint32_t size, uint64_t* bytesRead)
 {
 	int result = 6;
 	*bytesRead = 0;
-	if (!(self->flags & 0x80000000)) {
+	if (!(self->uiFlags & 0x80000000)) {
 		uint32_t count = 0;
-		if (!ReadFile(self->handle, buffer, size, &count, 0)) {
+		if (!ReadFile(self->hFile, buffer, size, &count, 0)) {
 			result = BSTranslateFileError_ulong(GetLastError());
 		} else {
 			*bytesRead = count;
@@ -481,10 +481,10 @@ BSSystemFile::ErrorCode BSSystemFile::DoWriteAt(const void* apvBuffer, unsigned 
 namespace ns_BSSystemFile_DoSeek {
 // A file stream: the high bit of the status word marks a closed stream, and the
 // Windows file handle lives at offset 8.
-struct FileStream {
-    uint32_t status;
+struct BSSystemFile {
+    uint32_t uiFlags;
     uint32_t unk04;
-    void* handle;
+    void* hFile;
 };
 
 extern "C" __declspec(dllimport) int SetFilePointerEx(void* hFile, int64_t distance, int64_t* newPos, unsigned long method);
@@ -494,11 +494,11 @@ int BSTranslateFileError_ulong(unsigned long error);
 
 // Moves the stream's file position and reports the resulting offset.
 // src: reasoned name from the routine's behaviour (SetFilePointerEx wrapper).
-int BSSystemFile_DoSeek(FileStream* self, int64_t distance, unsigned long method, int64_t* outPos)
+int BSSystemFile_DoSeek(BSSystemFile* self, int64_t distance, unsigned long method, int64_t* outPos)
 {
-    if (!(self->status & 0x80000000u)) {
+    if (!(self->uiFlags & 0x80000000u)) {
         int64_t newPos = 0;
-        if (!SetFilePointerEx(self->handle, distance, &newPos, method))
+        if (!SetFilePointerEx(self->hFile, distance, &newPos, method))
             return BSTranslateFileError_ulong(GetLastError());
 
         *outPos = newPos;
@@ -515,15 +515,15 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 
 int BSTranslateFileError_ulong(unsigned long error);
 
-struct File {
+struct BSSystemFile {
     void* unk00;   // 00
-    void* handle;  // 08
+    void* hFile;  // 08
 };
 
 // src: Windows import (SetEndOfFile, GetLastError); 0 on success, else the translated error (BSTranslateFileError_ulong). Name unknown.
-int BSSystemFile_DoSetEndOfFile(const File* file)
+int BSSystemFile_DoSetEndOfFile(const BSSystemFile* file)
 {
-    if (SetEndOfFile(file->handle)) {
+    if (SetEndOfFile(file->hFile)) {
         return 0;
     }
     return BSTranslateFileError_ulong(GetLastError());
@@ -534,15 +534,15 @@ int BSSystemFile_DoSetEndOfFile(const File* file)
 namespace ns_BSSystemFile_DoGetSize {
 extern "C" __declspec(dllimport) int __stdcall GetFileSizeEx(void* handle, void* size);
 
-struct File {
+struct BSSystemFile {
     uint64_t unk00;
-    void* handle;
+    void* hFile;
 };
 
-extern "C" int BSSystemFile_DoGetSize(File* self, uint64_t* outSize)
+extern "C" int BSSystemFile_DoGetSize(BSSystemFile* self, uint64_t* outSize)
 {
     int64_t size;
-    if (GetFileSizeEx(self->handle, &size)) {
+    if (GetFileSizeEx(self->hFile, &size)) {
         *outSize = static_cast<uint64_t>(size);
         return 0;
     }
@@ -555,15 +555,15 @@ extern "C" int BSSystemFile_DoGetSize(File* self, uint64_t* outSize)
 namespace ns_BSSystemFile_DoFlush {
 extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void* file);
 
-struct File {
+struct BSSystemFile {
     void* unk00;   // 00
-    void* handle;  // 08
+    void* hFile;  // 08
 };
 
 // src: Windows import (FlushFileBuffers); 0 when the buffers were flushed, else error 6. Name unknown.
-int BSSystemFile_DoFlush(const File* file)
+int BSSystemFile_DoFlush(const BSSystemFile* file)
 {
-    return FlushFileBuffers(file->handle) ? 0 : 6;
+    return FlushFileBuffers(file->hFile) ? 0 : 6;
 }
 }   // namespace ns_BSSystemFile_DoFlush
 
@@ -572,7 +572,7 @@ namespace ns_BSSystemFile_DoReadAsync {
 typedef unsigned long DWORD;
 typedef void* HANDLE;
 
-struct OverlappedOperation
+struct _OVERLAPPED
 {
     uintptr_t internal;
     uintptr_t internalHigh;
@@ -581,44 +581,44 @@ struct OverlappedOperation
     HANDLE hEvent;
 };
 
-typedef void (__stdcall *ReadCompletion)(DWORD, DWORD, OverlappedOperation*);
+typedef void (__stdcall *ReadCompletion)(DWORD, DWORD, _OVERLAPPED*);
 
 extern "C" __declspec(dllimport) DWORD __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) DWORD __stdcall GetLastError();
 extern "C" __declspec(dllimport) int __stdcall ReadFileEx(
-    HANDLE file, void* buffer, DWORD bytes, OverlappedOperation* operation, ReadCompletion callback);
+    HANDLE file, void* buffer, DWORD bytes, _OVERLAPPED* operation, ReadCompletion callback);
 
-struct AsyncRead
+struct BSSystemFileAsyncFunctor
 {
     const void* dispatch;
     volatile int32_t status;
     DWORD issuingThread;
-    OverlappedOperation operation;
+    _OVERLAPPED Data;
 };
 
-struct AsyncFile
+struct BSSystemFile
 {
-    uint32_t flags;
+    uint32_t uiFlags;
     HANDLE file;
 
-    int32_t BSSystemFile_DoReadAsync(void* destination, size_t length, uint64_t offset, AsyncRead* request);
+    int32_t BSSystemFile_DoReadAsync(void* destination, size_t length, uint64_t offset, BSSystemFileAsyncFunctor* request);
 };
 
-void __stdcall BSSystemFileIOCompletionRoutine(DWORD error, DWORD bytesRead, OverlappedOperation* operation);
+void __stdcall BSSystemFileIOCompletionRoutine(DWORD error, DWORD bytesRead, _OVERLAPPED* operation);
 int32_t BSTranslateFileError_ulong(DWORD error);
 
-int32_t AsyncFile::BSSystemFile_DoReadAsync(void* destination, size_t length, uint64_t offset, AsyncRead* request)
+int32_t BSSystemFile::BSSystemFile_DoReadAsync(void* destination, size_t length, uint64_t offset, BSSystemFileAsyncFunctor* request)
 {
     const uint32_t asyncFlag = 0x80000000;
-    if (flags & asyncFlag)
+    if (uiFlags & asyncFlag)
     {
-        request->operation.Offset = static_cast<DWORD>(offset);
-        request->operation.hEvent = request;
-        request->operation.OffsetHigh = static_cast<DWORD>(offset >> 32);
+        request->Data.Offset = static_cast<DWORD>(offset);
+        request->Data.hEvent = request;
+        request->Data.OffsetHigh = static_cast<DWORD>(offset >> 32);
         request->issuingThread = GetCurrentThreadId();
         request->status = -1;
 
-        if (!ReadFileEx(file, destination, static_cast<DWORD>(length), &request->operation, BSSystemFileIOCompletionRoutine))
+        if (!ReadFileEx(file, destination, static_cast<DWORD>(length), &request->Data, BSSystemFileIOCompletionRoutine))
         {
             const DWORD error = GetLastError();
             request->status = 0;
@@ -635,7 +635,7 @@ int32_t AsyncFile::BSSystemFile_DoReadAsync(void* destination, size_t length, ui
 // @f4 0x141b47c40
 namespace ns_BSSystemFile_DoWriteAsync {
 // src: PDB 1.10.155
-struct FileOverlapped {
+struct _OVERLAPPED {
     unsigned __int64 Internal;      // 0x00
     unsigned __int64 InternalHigh;  // 0x08
     unsigned long Offset;           // 0x10
@@ -649,7 +649,7 @@ struct BSSystemFileAsyncFunctor {
     unsigned char pad0[8];            // 0x00
     unsigned int uiState;             // 0x08
     unsigned int RequestingThread;    // 0x0c
-    FileOverlapped Data;              // 0x10
+    _OVERLAPPED Data;              // 0x10
 };
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
@@ -759,15 +759,15 @@ namespace ns_BSSystemFile_DoClose {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 
 // src: reasoned layout: an OS handle at +8
-struct File {
+struct BSSystemFile {
     void* unk00;   // 00
-    void* handle;  // 08
+    void* hFile;  // 08
 };
 
 // src: Windows import (CloseHandle); closes the file handle. Name unknown.
-int BSSystemFile_DoClose(const File* file)
+int BSSystemFile_DoClose(const BSSystemFile* file)
 {
-    return CloseHandle(file->handle);
+    return CloseHandle(file->hFile);
 }
 }   // namespace ns_BSSystemFile_DoClose
 
@@ -861,7 +861,7 @@ namespace ns_BSSystemFileAsyncFunctor_Test {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // src: PC_PDB_2019 0x141b47ea0 (BSSystemFileAsyncFunctor, fields read only)
-struct Functor {
+struct BSSystemFileAsyncFunctor {
     uint32_t pad00[2];                 // src: reasoned
     volatile uint32_t uiState;         // src: PC_PDB_2019 0x141b47ea0
     uint32_t RequestingThread;         // src: PC_PDB_2019 0x141b47ea0
@@ -869,7 +869,7 @@ struct Functor {
 };
 
 // src: PC_PDB_2019 0x141b47ea0 (BSSystemFileAsyncFunctor::Test)
-bool Functor::BSSystemFileAsyncFunctor_Test() {
+bool BSSystemFileAsyncFunctor::BSSystemFileAsyncFunctor_Test() {
     bool bResult = (uiState == 0);
     if (!bResult) {
         if (GetCurrentThreadId() == RequestingThread && uiState == 1) {

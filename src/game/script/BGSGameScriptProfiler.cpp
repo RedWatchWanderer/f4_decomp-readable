@@ -91,7 +91,7 @@ struct ProfileMap
     void* entries;
 };
 
-struct ScriptProfiler
+struct Profiler
 {
     const void* dispatch;
     void* profileOutput;
@@ -104,13 +104,13 @@ struct ScriptProfiler
 };
 
 extern const void* const GameScript_Profiler_vftable[];
-void GameScript_Profiler_DropAllRunningData(ScriptProfiler* profiler);
+void GameScript_Profiler_DropAllRunningData(Profiler* profiler);
 void BSTScatterTableBase_dtor_uint64_BSLog(ProfileMap* events);
 void BSTScatterTableBase_dtor_BSFixedString_BSLog(ProfileTable* functions);
 void BSTScatterTableBase_dtor_uint_BSLog(ProfileTable* scripts);
-void BSScript_IProfilePolicy_dtor(ScriptProfiler* profiler);
+void BSScript_IProfilePolicy_dtor(Profiler* profiler);
 
-void GameScript_Profiler_dtor(ScriptProfiler* profiler)
+void GameScript_Profiler_dtor(Profiler* profiler)
 {
     profiler->dispatch = GameScript_Profiler_vftable;
     GameScript_Profiler_DropAllRunningData(profiler);
@@ -198,7 +198,7 @@ struct Locker
     BSSpinLock* lock;
 };
 
-struct Owner
+struct Profiler
 {
     bool GameScript_Profiler_IsGlobalProfiling();
 
@@ -208,7 +208,7 @@ struct Owner
 };
 
 // Reports, under the lock, whether a value is set.
-bool Owner::GameScript_Profiler_IsGlobalProfiling()
+bool Profiler::GameScript_Profiler_IsGlobalProfiling()
 {
     Locker locker(&lock);
     bool result = value != NULL;
@@ -421,29 +421,29 @@ struct SpinLockScope {
     BSSpinLock* lock;
 };
 
-struct TrackedObjectMap {
+struct Profiler {
     void* unk00;
     BSSpinLock lock;
-    void* unk10;
+    void* pGlobalProfilingLog;
     void* unk18;
     void* unk20;
     void* unk28;
-    void* unk30;
+    void* kWatchedStacks_pTerminator;
     void* unk38;
-    void* unk40;
+    void* kWatchedStacks_pTable;
     void* unk48;
     void* unk50;
     void* unk58;
-    void* unk60;
+    void* kWatchedScripts_pTerminator;
     void* unk68;
-    void* unk70;
+    void* kWatchedScripts_pTable;
     void* unk78;
     TrackedTable table;
 
     void GameScript_Profiler_UnregisterObjectForProfile(const void* key);
 };
 
-void TrackedObjectMap::GameScript_Profiler_UnregisterObjectForProfile(const void* key)
+void Profiler::GameScript_Profiler_UnregisterObjectForProfile(const void* key)
 {
     SpinLockScope scope = { &lock };
     BSSpinLock_Lock(scope.lock, 0);
@@ -641,7 +641,7 @@ struct Pack_1343db0 {
     uint64_t s3;
 };
 
-struct Obj_1343db0 {
+struct Profiler {
     uint8_t unk00[8];
     BSSpinLock lock;
 };
@@ -649,13 +649,13 @@ struct Obj_1343db0 {
 extern uint8_t GameScript_RawProfileCallQuery_vftable;
 extern "C" void __fastcall BSScript_Variable_Assign(void* dst, void* arg4);
 extern "C" void __fastcall BSFixedString_ctor_2(uint64_t* dst, void* src);
-extern "C" uint8_t __fastcall GameScript_Profiler_MatchesStackRoots(Obj_1343db0* self, Pack_1343db0* pack);
-extern "C" void __fastcall GameScript_Profiler_RegisterStackForProfile(Obj_1343db0* self, uint32_t a2);
-extern "C" void __fastcall GameScript_Profiler_EvaluateStackMessage(Obj_1343db0* self, const char* name, uint32_t a2, uint32_t a3, Pack_1343db0* pack);
+extern "C" uint8_t __fastcall GameScript_Profiler_MatchesStackRoots(Profiler* self, Pack_1343db0* pack);
+extern "C" void __fastcall GameScript_Profiler_RegisterStackForProfile(Profiler* self, uint32_t a2);
+extern "C" void __fastcall GameScript_Profiler_EvaluateStackMessage(Profiler* self, const char* name, uint32_t a2, uint32_t a3, Pack_1343db0* pack);
 extern "C" void __fastcall BSFixedString_dtor(uint64_t* s);
 extern "C" void __fastcall BSScript_Variable_Cleanup(void* p);
 
-void __fastcall LocalTarget(Obj_1343db0* self, uint32_t a2, uint32_t a3, void* a4, void* a5, void* a6, void* a7) {
+void __fastcall LocalTarget(Profiler* self, uint32_t a2, uint32_t a3, void* a4, void* a5, void* a6, void* a7) {
     Pack_1343db0 pack;
     pack.vtbl = &GameScript_RawProfileCallQuery_vftable;
     BSScript_Variable_Assign(&pack.sub, a4);
@@ -701,7 +701,7 @@ struct Pack_1343ef0 {
     uint64_t s3;
 };
 
-struct Obj_1343ef0 {
+struct Profiler {
     uint8_t unk00[8];
     BSSpinLock lock;
 };
@@ -709,11 +709,11 @@ struct Obj_1343ef0 {
 extern uint8_t GameScript_RawProfileCallQuery_vftable;
 extern "C" void __fastcall BSScript_Variable_Assign(void* dst, void* arg4);
 extern "C" void __fastcall BSFixedString_ctor_2(uint64_t* dst, void* src);
-extern "C" void __fastcall GameScript_Profiler_EvaluateStackMessage(Obj_1343ef0* self, const char* name, uint32_t a2, uint32_t a3, Pack_1343ef0* pack);
+extern "C" void __fastcall GameScript_Profiler_EvaluateStackMessage(Profiler* self, const char* name, uint32_t a2, uint32_t a3, Pack_1343ef0* pack);
 extern "C" void __fastcall BSFixedString_dtor(uint64_t* s);
 extern "C" void __fastcall BSScript_Variable_Cleanup(void* p);
 
-void __fastcall LocalTarget(Obj_1343ef0* self, uint32_t a2, uint32_t a3, void* a4, void* a5, void* a6, void* a7) {
+void __fastcall LocalTarget(Profiler* self, uint32_t a2, uint32_t a3, void* a4, void* a5, void* a6, void* a7) {
     Pack_1343ef0 pack;
     pack.vtbl = &GameScript_RawProfileCallQuery_vftable;
     BSScript_Variable_Assign(&pack.sub, a4);
@@ -2277,10 +2277,10 @@ ProfileCallQueryTranslator::ProfileCallQueryTranslator(
 
 // @f4 0x141346710
 namespace ns_GameScript_RawProfileCallQuery_ctor {
-struct Object;
+struct RawProfileCallQuery;
 struct Object2;
 
-struct Object
+struct RawProfileCallQuery
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -2302,7 +2302,7 @@ extern unsigned char GameScript_RawProfileCallQuery_vftable[];
 void BSFixedString_ctor_2(void*, void*);
 void BSScript_Variable_Assign(Object2*, void*, void*, void*);
 
-void* GameScript_RawProfileCallQuery_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
+void* GameScript_RawProfileCallQuery_ctor(RawProfileCallQuery* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
 {
     apArg1->m0 = GameScript_RawProfileCallQuery_vftable;
     Object2* sub = (Object2*)&apArg1->m8;
@@ -2531,42 +2531,42 @@ void BSTScatterTableBase_dtor_uint64_BSLog(Collection* object)
 
 // @f4 0x141346cd0
 namespace ns_GameScript_ProfileCallQueryTranslator_dtor {
-struct SharedResource
+struct IFuncCallQuery
 {
     virtual void Destroy(uint32_t deleteStorage);
-    long referenceCount;
+    long uiRefCount;
 };
 
-struct ResourceValue
+struct Variable
 {
-    uint32_t type;
+    uint32_t VarType_uData_eRawType;
     uintptr_t payload;
 };
 
 
-struct ResourceRecord
+struct ProfileCallQueryTranslator
 {
     uintptr_t unknown00;
-    SharedResource* resource;
+    IFuncCallQuery* kQuery;
     uintptr_t unknown10;
-    ResourceValue value;
+    Variable kSelfVar;
     StringHandle name;
     StringHandle path;
     StringHandle category;
 };
 
 void BSFixedString_dtor(StringHandle* string);
-void BSScript_Variable_Cleanup(ResourceValue* value);
+void BSScript_Variable_Cleanup(Variable* value);
 
-void GameScript_ProfileCallQueryTranslator_dtor(ResourceRecord* record)
+void GameScript_ProfileCallQueryTranslator_dtor(ProfileCallQueryTranslator* record)
 {
     BSFixedString_dtor(&record->category);
     BSFixedString_dtor(&record->path);
     BSFixedString_dtor(&record->name);
-    BSScript_Variable_Cleanup(&record->value);
+    BSScript_Variable_Cleanup(&record->kSelfVar);
 
-    SharedResource* resource = record->resource;
-    if (resource && _InterlockedDecrement(&resource->referenceCount) == 0)
+    IFuncCallQuery* resource = record->kQuery;
+    if (resource && _InterlockedDecrement(&resource->uiRefCount) == 0)
         resource->Destroy(1);
 }
 }   // namespace ns_GameScript_ProfileCallQueryTranslator_dtor
@@ -2948,30 +2948,30 @@ struct TypeObject {
     char name[0x08];            // +0x10
 };
 
-struct QueryInterface {
+struct IFuncCallQuery {
     virtual void Reserved() = 0;
     virtual bool Query(void* a, void** b, void* c, void* d, void* e) = 0;
 };
 
-struct Translator {
+struct ProfileCallQueryTranslator {
     void* vtable;               // +0x00
-    QueryInterface* iface;      // +0x08
-    uint8_t done;               // +0x10
+    IFuncCallQuery* kQuery;      // +0x08
+    uint8_t bQueryCalled;               // +0x10
     unsigned char pad0[7];      // +0x11
-    void* field18;              // +0x18
+    void* kSelfVar_VarType;              // +0x18
     unsigned char pad20[0x08];  // +0x20
     char destString1[0x08];     // +0x28
     char destString2[0x08];     // +0x30
     uint32_t field38;           // +0x38
 };
 
-void GameScript_ProfileCallQueryTranslator_CallQuery(Translator* self)
+void GameScript_ProfileCallQueryTranslator_CallQuery(ProfileCallQueryTranslator* self)
 {
-    if (self->done)
+    if (self->bQueryCalled)
         return;
-    if (!self->iface)
+    if (!self->kQuery)
         return;
-    self->done = 1;
+    self->bQueryCalled = 1;
 
     uint32_t ecallType;
     TypeObject* pobjType = nullptr;
@@ -2981,7 +2981,7 @@ void GameScript_ProfileCallQueryTranslator_CallQuery(Translator* self)
     akArgs.field10 = 0;
     BSTArrayBase_ctor(&akArgs.count);
 
-    bool ok = self->iface->Query(&ecallType, (void**)&pobjType, &self->field38, &self->field18, &akArgs);
+    bool ok = self->kQuery->Query(&ecallType, (void**)&pobjType, &self->field38, &self->kSelfVar_VarType, &akArgs);
     if (ok) {
         BSFixedString_operator_assign(&self->destString1, &pobjType->name);
         BSFixedString_operator_assign(&self->destString2, &sUnknownStateC);
@@ -3376,16 +3376,16 @@ char* GameScript_ProfileCallQueryTranslator_GetFunctionName(char* self)
 
 // @f4 0x141347ce0
 namespace ns_GameScript_RawProfileCallQuery_GetFunctionName {
-struct UnkObject {
+struct RawProfileCallQuery {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t kSelfVar_VarType;
+    uint64_t kSelfVar_uiValue;
+    uint64_t sScriptName;
+    uint64_t sStateName;
     uint8_t unk28;
 };
 
-void* GameScript_RawProfileCallQuery_GetFunctionName(UnkObject* self) {
+void* GameScript_RawProfileCallQuery_GetFunctionName(RawProfileCallQuery* self) {
     return &self->unk28;
 }
 }   // namespace ns_GameScript_RawProfileCallQuery_GetFunctionName
@@ -3533,14 +3533,14 @@ char* GameScript_ProfileCallQueryTranslator_GetScriptName(char* self)
 
 // @f4 0x141347ed0
 namespace ns_GameScript_RawProfileCallQuery_GetScriptName {
-struct UnkObject {
+struct RawProfileCallQuery {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t kSelfVar_VarType;
+    uint64_t kSelfVar_uiValue;
     uint8_t unk18;
 };
 
-void* GameScript_RawProfileCallQuery_GetScriptName(UnkObject* self) {
+void* GameScript_RawProfileCallQuery_GetScriptName(RawProfileCallQuery* self) {
     return &self->unk18;
 }
 }   // namespace ns_GameScript_RawProfileCallQuery_GetScriptName
@@ -3565,13 +3565,13 @@ void GameScript_ProfileCallQueryTranslator_GetSelfVariable(void* self, void* ark
 
 // @f4 0x141347f10
 namespace ns_GameScript_RawProfileCallQuery_GetSelfVariable {
-struct Obj {
+struct RawProfileCallQuery {
     char m_pad_0[0x8];
     char m_arr[1];
 };
 
 extern "C" void BSScript_Variable_Assign(unsigned __int64, void*);
-void GameScript_RawProfileCallQuery_GetSelfVariable(Obj* self, unsigned __int64 a) { BSScript_Variable_Assign(a, self->m_arr); }
+void GameScript_RawProfileCallQuery_GetSelfVariable(RawProfileCallQuery* self, unsigned __int64 a) { BSScript_Variable_Assign(a, self->m_arr); }
 }   // namespace ns_GameScript_RawProfileCallQuery_GetSelfVariable
 
 // @f4 0x141347f20
@@ -3588,15 +3588,15 @@ char* GameScript_ProfileCallQueryTranslator_GetStateName(char* self)
 
 // @f4 0x141347f40
 namespace ns_GameScript_RawProfileCallQuery_GetStateName {
-struct UnkObject {
+struct RawProfileCallQuery {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t kSelfVar_VarType;
+    uint64_t kSelfVar_uiValue;
+    uint64_t sScriptName;
     uint8_t unk20;
 };
 
-void* GameScript_RawProfileCallQuery_GetStateName(UnkObject* self) {
+void* GameScript_RawProfileCallQuery_GetStateName(RawProfileCallQuery* self) {
     return &self->unk20;
 }
 }   // namespace ns_GameScript_RawProfileCallQuery_GetStateName

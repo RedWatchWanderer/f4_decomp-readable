@@ -48,16 +48,16 @@ void* getVtablehkaReferencePoseAnimation()
 
 // @f4 0x141e13b80
 namespace ns_hkaReferencePoseAnimation_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkaReferencePoseAnimation;
 
-struct Object
+struct hkaReferencePoseAnimation
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkaReferencePoseAnimation_vftable[];
 
-Object* hkaReferencePoseAnimation_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkaReferencePoseAnimation* hkaReferencePoseAnimation_ctor_hkFinishLoadedObjectFlag(hkaReferencePoseAnimation* apArg1)
 {
     apArg1->m0 = hkaReferencePoseAnimation_vftable;
     return apArg1;

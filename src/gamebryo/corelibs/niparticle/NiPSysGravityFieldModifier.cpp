@@ -14,7 +14,7 @@ namespace ns_NiPSysGravityFieldModifier_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct Point3_NiPSysGravityFieldModifier_CreateClone
+struct NiPoint3
 {
 	float x;
 	float y;
@@ -27,7 +27,7 @@ struct NiPSysGravityFieldModifier
 {
 	void* vtbl;
 	char pad08[0x48];
-	Point3_NiPSysGravityFieldModifier_CreateClone gravityAxis;  // +0x50
+	NiPoint3 gravityAxis;  // +0x50
 	char pad5C[0xC];
 };
 
@@ -35,7 +35,7 @@ void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 NiPSysGravityFieldModifier* NiPSysGravityFieldModifier_ctor(void* memory);
 void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
-void NiPSysGravityFieldModifier_SetDirection(NiPSysGravityFieldModifier* self, const Point3_NiPSysGravityFieldModifier_CreateClone* gravityAxis);
+void NiPSysGravityFieldModifier_SetDirection(NiPSysGravityFieldModifier* self, const NiPoint3* gravityAxis);
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -67,26 +67,26 @@ NiObject* NiPSysGravityFieldModifier_CreateClone(NiPSysGravityFieldModifier* sel
 
 // @f4 0x141c72830
 namespace ns_NiPSysGravityFieldModifier_CopyMembers {
-struct Object;
+struct NiPSysGravityFieldModifier;
 
-struct Member50_Object
+struct NiPoint3
 {
 	char data[0x8];
 };
 
-struct Object
+struct NiPSysGravityFieldModifier
 {
 	char pad00[0x50];
-	Member50_Object k50;
+	NiPoint3 m_kDirection;
 };
 
 void NiPSysFieldModifier_CopyMembers();
 void NiPSysGravityFieldModifier_SetDirection(unsigned __int64, void*);
 
-void NiPSysGravityFieldModifier_CopyMembers(Object* apThis, unsigned __int64 auiArg1)
+void NiPSysGravityFieldModifier_CopyMembers(NiPSysGravityFieldModifier* apThis, unsigned __int64 auiArg1)
 {
 	NiPSysFieldModifier_CopyMembers();
-	NiPSysGravityFieldModifier_SetDirection(auiArg1, &apThis->k50);
+	NiPSysGravityFieldModifier_SetDirection(auiArg1, &apThis->m_kDirection);
 }
 }   // namespace ns_NiPSysGravityFieldModifier_CopyMembers
 

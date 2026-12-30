@@ -21,18 +21,18 @@
 
 // @f4 0x1424a6aa0
 namespace ns_PathManagerMessage_ctor {
-struct Object;
-struct Object2;
+struct PathManagerMessage;
+struct PathingTaskData;
 
-struct Object
+struct PathManagerMessage
 {
-    Object2* m0; // +0x0
-    int m8; // +0x8
+    PathingTaskData* spTaskData; // +0x0
+    int msgType; // +0x8
 };
 
-struct Object2
+struct PathingTaskData
 {
-    int m0; // +0x0
+    int uiRefCount; // +0x0
 };
 
 
@@ -42,16 +42,16 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* PathingTaskData_dtor(void*);
 
-void* PathManagerMessage_ctor(Object* apArg1)
+void* PathManagerMessage_ctor(PathManagerMessage* apArg1)
 {
-    apArg1->m0 = 0;
-    (&apArg1->m8)[0] = -1;
-    void* value5 = apArg1->m0;
-    if (apArg1->m0 != 0)
+    apArg1->spTaskData = 0;
+    (&apArg1->msgType)[0] = -1;
+    void* value5 = apArg1->spTaskData;
+    if (apArg1->spTaskData != 0)
     {
-        Object2* value = apArg1->m0;
-        apArg1->m0 = 0;
-        if (_InterlockedDecrement((long*)&value->m0) == 0)
+        PathingTaskData* value = apArg1->spTaskData;
+        apArg1->spTaskData = 0;
+        if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
         {
             PathingTaskData_dtor(value);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -107,16 +107,16 @@ struct MessageQueue {
     }
 };
 
-struct Manager {
+struct PathManagerImpl {
     void* vtable;
     uint8_t unk08[0x58];
     HANDLE unk60;
     HANDLE unk68;
     uint8_t unk70[0x10];
-    TaskQueue unk80;
+    TaskQueue TaskletsCompleteQueue;
     uint8_t unk98[0x68];
-    MessageQueue unk100;
-    MessageQueue unk2e00;
+    MessageQueue PathsToDraw;
+    MessageQueue PathsToRemove;
     uint8_t unk5b00[0x10];
     ScatterTable unk5b10;
 };
@@ -129,18 +129,18 @@ extern "C" {
 void BSTScatterTableBase_dtor_PathingTaskData(void* table);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-void BSThread_dtor(Manager* object);
+void BSThread_dtor(PathManagerImpl* object);
 }
 
 // src: PC_PDB_2019 0x1424a6cd0
-void PathManagerImpl_dtor(Manager* object)
+void PathManagerImpl_dtor(PathManagerImpl* object)
 {
     BSTScatterTableBase_dtor_PathingTaskData(&object->unk5b10);
 
-    object->unk2e00.Destroy();
-    object->unk100.Destroy();
+    object->PathsToRemove.Destroy();
+    object->PathsToDraw.Destroy();
 
-    TaskQueue* queue = &object->unk80;
+    TaskQueue* queue = &object->TaskletsCompleteQueue;
 
     Message* message = (Message*)queue->allocator.data;
     if (message != 0) {
@@ -165,40 +165,40 @@ void PathManagerImpl_dtor(Manager* object)
 // @f4 0x1424a6db0
 namespace ns_PathManagerImpl_Initialize {
 // The dedicated pathing-server thread.  src: reasoned name
-struct PathingServer {
+struct PathManagerImpl {
     char pad00[0x68];
-    void* threadHandle;   // +0x68
+    void* Server_WorkComplete;   // +0x68
     char pad70[0x04];
-    uint8_t started;      // +0x74
+    uint8_t Server_bOpen;      // +0x74
     char pad75[0x23];
     void* pending98;      // +0x98
     char padA0[0x08];
-    uint32_t fieldA8;     // +0xa8
-    uint8_t fieldAC;      // +0xac
+    uint32_t iCurrentTaskCount;     // +0xa8
+    uint8_t bCancelPaths;      // +0xac
     char padAD[0x0b];
-    uint32_t fieldB8;     // +0xb8
+    uint32_t uiRequestPauseCount;     // +0xb8
 };
 
-void BSThread_Initialize(PathingServer* self, int stackSize, const char* name);
-void BSThread_SetThreadPriority(PathingServer* self, int priority);
+void BSThread_Initialize(PathManagerImpl* self, int stackSize, const char* name);
+void BSThread_SetThreadPriority(PathManagerImpl* self, int priority);
 
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
 
 // Starts the pathing server thread and resets its work state.  src: reasoned name
-bool PathManagerImpl_Initialize(PathingServer* self)
+bool PathManagerImpl_Initialize(PathManagerImpl* self)
 {
     BSThread_Initialize(self, 0x10000, "Pathing Server");
     BSThread_SetThreadPriority(self, -1);
 
-    if (!self->started) {
-        ResetEvent(self->threadHandle);
-        self->started = 1;
+    if (!self->Server_bOpen) {
+        ResetEvent(self->Server_WorkComplete);
+        self->Server_bOpen = 1;
     }
 
     self->pending98 = 0;
-    self->fieldA8 = 0;
-    self->fieldAC = 0;
-    self->fieldB8 = 0;
+    self->iCurrentTaskCount = 0;
+    self->bCancelPaths = 0;
+    self->uiRequestPauseCount = 0;
     return true;
 }
 }   // namespace ns_PathManagerImpl_Initialize
@@ -208,22 +208,22 @@ namespace ns_PathManagerImpl_Release {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObjectEx(void* handle, uint32_t milliseconds, int alertable);
 
-struct Cls {
+struct PathManagerImpl {
     uint8_t unk00[0x60];
-    void* handle60;
-    void* handle68;
+    void* Server_HaveWork;
+    void* Server_WorkComplete;
     uint8_t unk70[4];
-    uint8_t flag74;
-    uint8_t flag75;
+    uint8_t Server_bOpen;
+    uint8_t Server_bShutdown;
 };
 
-extern "C" uint32_t PathManagerImpl_Release(Cls* self)
+extern "C" uint32_t PathManagerImpl_Release(PathManagerImpl* self)
 {
-    self->flag74 = 0;
-    SetEvent(self->handle60);
-    self->flag75 = 1;
-    SetEvent(self->handle60);
-    return WaitForSingleObjectEx(self->handle68, 0xFFFFFFFFU, 0);
+    self->Server_bOpen = 0;
+    SetEvent(self->Server_HaveWork);
+    self->Server_bShutdown = 1;
+    SetEvent(self->Server_HaveWork);
+    return WaitForSingleObjectEx(self->Server_WorkComplete, 0xFFFFFFFFU, 0);
 }
 }   // namespace ns_PathManagerImpl_Release
 
@@ -915,19 +915,19 @@ void BSTScatterTableBase_Rehash_PathingTaskData(ScatterTable* table)
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release {
 class MemoryManager;
 
-struct ReferencedResourceStorag {
+struct PathingTaskData {
     volatile long referenceCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void PathingTaskData_dtor(ReferencedResourceStorag* resource);
+void PathingTaskData_dtor(PathingTaskData* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ReferencedResourceStorag* resource)
+void ReleaseReferencedResourceStorage(PathingTaskData* resource)
 {
     if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
         PathingTaskData_dtor(resource);
@@ -1216,26 +1216,26 @@ void PathingTaskData_SetPathBuilder(RefOwner* self, RefObject* value)
 
 // @f4 0x1424ac080
 namespace ns_BSPathManager_SetUpdateTime {
-struct Object;
+struct BSPathManager;
 
-struct Object
+struct BSPathManager
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 UpdateTimer_iStartTime;
+	unsigned __int64 UpdateTimer_iTargetTime;
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-void BSPathManager_SetUpdateTime(Object* apThis, float afArg1)
+void BSPathManager_SetUpdateTime(BSPathManager* apThis, float afArg1)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
 	unsigned __int64 v0 = timer;
-	apThis->u8 = v0;
+	apThis->UpdateTimer_iStartTime = v0;
 	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afArg1);
 	float v2 = BSPrecisionTimer_fFrequencyMS * afArg1;
-	apThis->u10 = v1;
+	apThis->UpdateTimer_iTargetTime = v1;
 }
 }   // namespace ns_BSPathManager_SetUpdateTime
 
@@ -1263,7 +1263,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiAVObject;
 
 struct Object
 {
@@ -1281,7 +1281,7 @@ struct Object2
 
 struct Object3
 {
-    Object6* m0;
+    NiAVObject* m0;
 };
 
 struct Object4
@@ -1296,11 +1296,11 @@ struct Object5
     int m8;
 };
 
-struct Object6
+struct NiAVObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(void*, Object4*);
@@ -1320,19 +1320,19 @@ bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop(Object* apArg1,
     bool value3 = next != 0;
     if (value3)
     {
-        Object6* oldValue = apArg2->m0;
+        NiAVObject* oldValue = apArg2->m0;
         Object5* newValue = next->m0;
         int refCount = -1;
-        if (oldValue != (Object6*)newValue)
+        if (oldValue != (NiAVObject*)newValue)
         {
             if (newValue != 0)
             {
                 _InterlockedIncrement((long*)&newValue->m8);
             }
-            apArg2->m0 = (Object6 *)(newValue);
+            apArg2->m0 = (NiAVObject *)(newValue);
             if (oldValue != 0)
             {
-                int result = _InterlockedExchangeAdd((long*)&oldValue->m8, refCount);
+                int result = _InterlockedExchangeAdd((long*)&oldValue->m_uiRefCount, refCount);
                 if (result - 1 == 0)
                 {
                     oldValue->vf1();

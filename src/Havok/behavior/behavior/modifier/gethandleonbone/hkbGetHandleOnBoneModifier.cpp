@@ -21,10 +21,10 @@ enum hkbNodeType { HKB_NODE_TYPE_MODIFIER = 0x5e };
 extern "C" void hkStringPtr_ctor(void* stringPtr);
 extern "C" void* hkbGetHandleOnBoneModifier_vftable;   // hkbGetHandleOnBoneModifier vtable
 
-class Flag {
+class hkBool {
 public:
-    Flag() { m_value = 1; }
-    unsigned char m_value;
+    hkBool() { m_bool = 1; }
+    unsigned char m_bool;
 };
 
 class hkbNode {
@@ -38,7 +38,7 @@ class hkbGetHandleOnBoneModifier : public hkbNode {
 public:
     hkbGetHandleOnBoneModifier();
 
-    Flag m_flag;                    // +0x50
+    hkBool m_flag;                    // +0x50
     hkbHandle* m_handleOut;              // +0x58
     void* m_localFrameName;         // +0x60
     short m_ragdollBoneIndex;       // +0x68
@@ -49,7 +49,7 @@ public:
 hkbGetHandleOnBoneModifier::hkbGetHandleOnBoneModifier()
     : hkbNode(HKB_NODE_TYPE_MODIFIER)
 {
-    ((void**)this)[m_flag.m_value - 1] = &hkbGetHandleOnBoneModifier_vftable;
+    ((void**)this)[m_flag.m_bool - 1] = &hkbGetHandleOnBoneModifier_vftable;
     m_handleOut = nullptr;
     hkStringPtr_ctor(&m_localFrameName);
     m_ragdollBoneIndex = -1;
@@ -78,13 +78,13 @@ uint64_t * hkbGetHandleOnBoneModifier_ctor(uint64_t *self,int64_t mod)
 
 // @f4 0x141edd9f0
 namespace ns_hkbGetHandleOnBoneModifier_dtor {
-struct Object;
+struct hkbGetHandleOnBoneModifier;
 
-struct Object
+struct hkbGetHandleOnBoneModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x50];
-    void* m58; // +0x58
+    void* m_handleOut; // +0x58
     unsigned char m60; // +0x60
 };
 
@@ -111,15 +111,15 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbGetHandleOnBoneModifier_dtor(Object* apArg1)
+void hkbGetHandleOnBoneModifier_dtor(hkbGetHandleOnBoneModifier* apArg1)
 {
     apArg1->m0 = hkbGetHandleOnBoneModifier_vftable;
     hkStringPtr_dtor(&apArg1->m60);
-    if (apArg1->m58 != 0)
+    if (apArg1->m_handleOut != 0)
     {
-        HkRemoveReference(apArg1->m58);
+        HkRemoveReference(apArg1->m_handleOut);
     }
-    apArg1->m58 = 0;
+    apArg1->m_handleOut = 0;
     hkbNode_dtor(apArg1);
 }
 }   // namespace ns_hkbGetHandleOnBoneModifier_dtor
@@ -196,7 +196,7 @@ public:
   }
 };
 
-struct hkaSkeletonX {
+struct hkaSkeleton {
   struct LocalFrameOnBone {
     const hkLocalFrame *m_localFrame;
     short m_boneIndex;
@@ -204,9 +204,9 @@ struct hkaSkeletonX {
   char pad[0x68];
   hkArray<LocalFrameOnBone> m_localFrames;
 };
-struct hkbCharacterSetupX {
+struct hkbCharacterSetup {
   char pad[0x20];
-  hkaSkeletonX *m_skeleton;
+  hkaSkeleton *m_animationSkeleton;
 };
 
 class hkbRagdollInterface {
@@ -227,7 +227,7 @@ public:
   char pad0[0x48];
   hkbRagdollInterface *m_ragdollInterface;
   char pad1[0x78 - 0x50];
-  hkbCharacterSetupX *m_setup;
+  hkbCharacterSetup *m_setup;
 };
 
 class hkbPhysicsLock {
@@ -328,7 +328,7 @@ void hkbGetHandleOnBoneModifier::activate(const hkbContext &context) {
     } else if (m_animationBoneIndex != -1) {
       const char *name = m_localFrameName.cString();
       if (name && hkString_strLen(name) > 0) {
-        const hkaSkeletonX *skeleton = context.m_character->m_setup->m_skeleton;
+        const hkaSkeleton *skeleton = context.m_character->m_setup->m_animationSkeleton;
         if (skeleton) {
           const hkLocalFrame *localFrame = 0;
           const int boneIndex = m_animationBoneIndex;

@@ -19,7 +19,7 @@ extern const __m128 DirectX_g_XMQNaN;
 extern const __m128 DirectX_g_XMMask3;
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
 
-struct Direction3 {
+struct NiPoint3 {
     float x, y, z;
 };
 
@@ -39,7 +39,7 @@ struct AlignedDirection {
     void store(__m128 v) { _mm_store_ps(lanes, v); }
 };
 
-struct BasisMatrix {
+struct NiTransform {
     __m128 rows[4];
 };
 
@@ -93,7 +93,7 @@ static inline __m128 unitDirection(const __m128& zero, PackedFloat4 direction) {
     return _mm_and_ps(finite, _mm_and_ps(nonzero, unit));
 }
 
-BasisMatrix BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector(const Direction3& forward, const BasisMatrix& input) {
+NiTransform BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector(const NiPoint3& forward, const NiTransform& input) {
     const __m128 zero = _mm_setzero_ps();
     AlignedDirection seed = AlignedDirection::fromXYZ(forward.x, forward.y, forward.z);
     PackedFloat4 n = unitDirection(zero, seed.load());
@@ -118,7 +118,7 @@ BasisMatrix BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector(const 
     axis = normalize3(zero, axis);
     __m128 side = normalize3(zero, cross3(axis, n));
     __m128 up = normalize3(zero, cross3(side, n));
-    BasisMatrix result;
+    NiTransform result;
     result.rows[0] = transformRow(input.rows[0], up, side, n, w);
     result.rows[1] = transformRow(input.rows[1], up, side, n, w);
     result.rows[2] = transformRow(input.rows[2], up, side, n, w);

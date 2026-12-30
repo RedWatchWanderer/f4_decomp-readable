@@ -4,7 +4,7 @@
 
 // @f4 0x142273400
 namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button {
-struct Object
+struct InteractiveObject
 {
     uint8_t pad0[0x6a];
     unsigned char m6a; // +0x6a
@@ -14,7 +14,7 @@ struct Object
 
 int Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList(void*);
 
-void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button(Object* apArg1)
+void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button(InteractiveObject* apArg1)
 {
     unsigned int flags = apArg1->mFlags;
     unsigned char isOptimized;
@@ -340,7 +340,7 @@ void Button::AdvanceFrame(bool nextFrame, float)
 
 // @f4 0x1422738d0
 namespace ns_Scaleform_GFx_Button_CheckAdvanceStatus {
-struct Object
+struct Button
 {
     uint8_t unk00[0x6a];
     uint8_t flags6a;
@@ -348,7 +348,7 @@ struct Object
     uint8_t flagsb8;
 };
 
-int Scaleform_GFx_Button_CheckAdvanceStatus(Object* object, uint8_t arg)
+int Scaleform_GFx_Button_CheckAdvanceStatus(Button* object, uint8_t arg)
 {
     int result = 0;
 
@@ -1697,16 +1697,16 @@ Button::ButtonState Button::GetButtonState(ButtonRecord::MouseState mouseState)
 
 // @f4 0x142273f20
 namespace ns_Scaleform_GFx_Button_GetCharacterDef {
-struct Object;
+struct Button;
 
-struct Object
+struct Button
 {
     uint8_t pad0[0xd8];
     void* md8; // +0xd8
 };
 
 
-void* Scaleform_GFx_Button_GetCharacterDef(Object* apArg1)
+void* Scaleform_GFx_Button_GetCharacterDef(Button* apArg1)
 {
     return apArg1->md8;
 }
@@ -2857,17 +2857,17 @@ namespace Scaleform
 
 // @f4 0x142274c60
 namespace ns_Scaleform_GFx_Button_PropagateMouseEvent {
-struct Object;
-struct Object2;
+struct EventId;
+struct Button;
 
-struct Object
+struct EventId
 {
-    int m0; // +0x0
+    int Id; // +0x0
     uint8_t pad4[0xd];
-    signed char m11; // +0x11
+    signed char ControllerIndex; // +0x11
 };
 
-struct Object2
+struct Button
 {
     virtual void vf0();
     virtual void vf1();
@@ -2941,16 +2941,16 @@ struct Object2
     virtual void vf69();
     virtual void vf70();
     virtual void vf71();
-    virtual void vf72(Object*);
+    virtual void vf72(EventId*);
 };
 
 void Scaleform_GFx_InteractiveObject_DoMouseDrag(void*, int);
 
-void Scaleform_GFx_Button_PropagateMouseEvent(Object2* apArg1, Object* apArg2)
+void Scaleform_GFx_Button_PropagateMouseEvent(Button* apArg1, EventId* apArg2)
 {
-    if (apArg2->m0 == 8)
+    if (apArg2->Id == 8)
     {
-        Scaleform_GFx_InteractiveObject_DoMouseDrag(apArg1, apArg2->m11);
+        Scaleform_GFx_InteractiveObject_DoMouseDrag(apArg1, apArg2->ControllerIndex);
     }
     apArg1->vf72(apArg2);
 }
@@ -3646,14 +3646,14 @@ struct Group {
     uint64_t unk18;
 };
 
-struct Owner {
+struct Button {
     uint8_t unk00[0xb8];
     uint32_t flags;
     uint8_t unkBC[0x2c];
     Group groups[4];
 };
 
-void Scaleform_GFx_Button_SetStateChangeFlags(Owner* owner, uint8_t flag)
+void Scaleform_GFx_Button_SetStateChangeFlags(Button* owner, uint8_t flag)
 {
     owner->flags = (owner->flags & 0xfff0ffff) | ((flag & 0xf) << 16);
 
@@ -3895,7 +3895,7 @@ struct Object
     virtual Result *unk18();
 };
 
-struct Holder
+struct Button
 {
     uint8_t unk00[0x6d];
     uint8_t index;
@@ -3903,7 +3903,7 @@ struct Holder
     uint32_t value;
 };
 
-void Scaleform_GFx_Button_SwitchState(Holder *holder)
+void Scaleform_GFx_Button_SwitchState(Button *holder)
 {
     uint8_t index = holder->index;
     if (index)

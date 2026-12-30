@@ -388,14 +388,14 @@ struct Flags {
     void Set(uint8_t mask) { value |= mask; }
 };
 
-struct Cls {
+struct LineBuffer {
     void* unk00;
     uint32_t unk08;
     uint8_t unk0c[0x38];
     Flags unk44;
 };
 
-extern "C" void Scaleform_Render_Text_LineBuffer_dtor(Cls* self)
+extern "C" void Scaleform_Render_Text_LineBuffer_dtor(LineBuffer* self)
 {
     self->unk44.Set(1);
     uint32_t count = self->unk08;
@@ -1445,13 +1445,13 @@ extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_Text_LineBuffer_Line_Release(void* block);
 
-struct Owner
+struct TextLineAllocator
 {
     void Scaleform_Render_Text_LineBuffer_TextLineAllocator_FreeLine(void* block);
 };
 
 // Destroys the block, then returns it to the allocator.
-void Owner::Scaleform_Render_Text_LineBuffer_TextLineAllocator_FreeLine(void* block)
+void TextLineAllocator::Scaleform_Render_Text_LineBuffer_TextLineAllocator_FreeLine(void* block)
 {
     if (block)
     {
@@ -1492,7 +1492,7 @@ void* PackedRecord::Scaleform_Render_Text_LineBuffer_Line_GetFormatData() {
 
 // @f4 0x1423eacf0
 namespace ns_Scaleform_Render_Text_LineBuffer_GetLine {
-struct TargetStruct
+struct LineBuffer
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1500,7 +1500,7 @@ struct TargetStruct
     uint8_t unk44;
 };
 
-extern "C" uint64_t Scaleform_Render_Text_LineBuffer_GetLine(TargetStruct* self, uint32_t index)
+extern "C" uint64_t Scaleform_Render_Text_LineBuffer_GetLine(LineBuffer* self, uint32_t index)
 {
     if (index >= self->unk08)
     {
@@ -1613,7 +1613,7 @@ struct Value
     uint32_t value;
 };
 
-struct Object
+struct GlyphIterator
 {
     Value Scaleform_Render_Text_LineBuffer_GlyphIterator_GetSelectionColor() const;
 
@@ -1622,7 +1622,7 @@ struct Object
 };
 
 // Returns a copy of the value.
-Value Object::Scaleform_Render_Text_LineBuffer_GlyphIterator_GetSelectionColor() const
+Value GlyphIterator::Scaleform_Render_Text_LineBuffer_GlyphIterator_GetSelectionColor() const
 {
     return value;
 }
@@ -1638,7 +1638,7 @@ struct Value
     uint32_t value;
 };
 
-struct Object
+struct GlyphIterator
 {
     Value Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineColor() const;
 
@@ -1647,7 +1647,7 @@ struct Object
 };
 
 // Returns a copy of the value.
-Value Object::Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineColor() const
+Value GlyphIterator::Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineColor() const
 {
     return value;
 }
@@ -1655,12 +1655,12 @@ Value Object::Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineColor()
 
 // @f4 0x1423eadb0
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineStyle {
-struct Obj {
+struct GlyphIterator {
     char m_pad[0x90];
     int m_value;
 };
 
-int Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineStyle(Obj* self) { return self->m_value; }
+int Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineStyle(GlyphIterator* self) { return self->m_value; }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineStyle
 
 // @f4 0x1423eadc0
@@ -1786,45 +1786,45 @@ float Scaleform_Render_Text_ImageDesc_GetYScale_Object::Scaleform_Render_Text_Im
 // @f4 0x1423eae40
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_HasFmtColor {
 // An object with packed flags at +0x6.  src: reasoned name
-struct Flags {
+struct GlyphEntry {
     char unknown000[0x6];
-    uint16_t bits;
+    uint16_t Flags;
 
     uint32_t Scaleform_Render_Text_LineBuffer_GlyphEntry_HasFmtColor() const;
 };
 
 // The 1-bit field at bit 12.
-uint32_t Flags::Scaleform_Render_Text_LineBuffer_GlyphEntry_HasFmtColor() const
+uint32_t GlyphEntry::Scaleform_Render_Text_LineBuffer_GlyphEntry_HasFmtColor() const
 {
-    return (bits >> 12) & 1;
+    return (Flags >> 12) & 1;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_HasFmtColor
 
 // @f4 0x1423eae50
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_HasFmtFont {
 // An object with packed flags at +0x6.  src: reasoned name
-struct Flags {
+struct GlyphEntry {
     char unknown000[0x6];
-    uint16_t bits;
+    uint16_t Flags;
 
     uint32_t Scaleform_Render_Text_LineBuffer_GlyphEntry_HasFmtFont() const;
 };
 
 // The 1-bit field at bit 13.
-uint32_t Flags::Scaleform_Render_Text_LineBuffer_GlyphEntry_HasFmtFont() const
+uint32_t GlyphEntry::Scaleform_Render_Text_LineBuffer_GlyphEntry_HasFmtFont() const
 {
-    return (bits >> 13) & 1;
+    return (Flags >> 13) & 1;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_HasFmtFont
 
 // @f4 0x1423eae60
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_HasImage {
-struct Obj {
+struct GlyphIterator {
     char m_pad_0x0[0x88];
     void* m_value;
 };
 
-bool Scaleform_Render_Text_LineBuffer_GlyphIterator_HasImage(Obj* self) { return self->m_value != 0; }
+bool Scaleform_Render_Text_LineBuffer_GlyphIterator_HasImage(GlyphIterator* self) { return self->m_value != 0; }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_HasImage
 
 // @f4 0x1423eae70
@@ -2181,17 +2181,17 @@ bool Scaleform_ConstructorMov_Scaleform_Render_Text_LineBuffer_Line_IsMovable()
 // @f4 0x1423eb190
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_IsNextFormat {
 // An object with packed flags at +0x6.  src: reasoned name
-struct Flags {
+struct GlyphEntry {
     char unknown000[0x6];
-    uint16_t bits;
+    uint16_t Flags;
 
     uint32_t Scaleform_Render_Text_LineBuffer_GlyphEntry_IsNextFormat() const;
 };
 
 // The 1-bit field at bit 14.
-uint32_t Flags::Scaleform_Render_Text_LineBuffer_GlyphEntry_IsNextFormat() const
+uint32_t GlyphEntry::Scaleform_Render_Text_LineBuffer_GlyphEntry_IsNextFormat() const
 {
-    return (bits >> 14) & 1;
+    return (Flags >> 14) & 1;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_IsNextFormat
 
@@ -2507,35 +2507,35 @@ bool LineBuffer::IsPartiallyVisible(float yOffset) const
 
 // @f4 0x1423eb230
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_IsSelected {
-struct Object
+struct GlyphIterator
 {
     bool Scaleform_Render_Text_LineBuffer_GlyphIterator_IsSelected() const;
 
     uint8_t unk00[0x7C];
-    uint32_t value; // 0x7C
+    uint32_t UnderlineStyle; // 0x7C
 };
 
 // Compares the field with zero.
-bool Object::Scaleform_Render_Text_LineBuffer_GlyphIterator_IsSelected() const
+bool GlyphIterator::Scaleform_Render_Text_LineBuffer_GlyphIterator_IsSelected() const
 {
-    return value != 0;
+    return UnderlineStyle != 0;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_IsSelected
 
 // @f4 0x1423eb240
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_IsUnderline {
 // An object with packed flags at +0x6.  src: reasoned name
-struct Flags {
+struct GlyphEntry {
     char unknown000[0x6];
-    uint16_t bits;
+    uint16_t Flags;
 
     uint32_t Scaleform_Render_Text_LineBuffer_GlyphEntry_IsUnderline() const;
 };
 
 // The 1-bit field at bit 10.
-uint32_t Flags::Scaleform_Render_Text_LineBuffer_GlyphEntry_IsUnderline() const
+uint32_t GlyphEntry::Scaleform_Render_Text_LineBuffer_GlyphEntry_IsUnderline() const
 {
-    return (bits >> 10) & 1;
+    return (Flags >> 10) & 1;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_IsUnderline
 
@@ -2543,7 +2543,7 @@ uint32_t Flags::Scaleform_Render_Text_LineBuffer_GlyphEntry_IsUnderline() const
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_IsUnderline {
 // Scaleform_Render_Text_LineBuffer_GlyphIterator_IsUnderline: whether the 32-bit value at +0x90 is not zero.
 // src: reasoned (name unknown)
-struct Object {
+struct GlyphIterator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -2567,7 +2567,7 @@ struct Object {
     bool Scaleform_Render_Text_LineBuffer_GlyphIterator_IsUnderline();
 };
 
-bool Object::Scaleform_Render_Text_LineBuffer_GlyphIterator_IsUnderline()
+bool GlyphIterator::Scaleform_Render_Text_LineBuffer_GlyphIterator_IsUnderline()
 {
     return value != 0;
 }
@@ -2576,7 +2576,7 @@ bool Object::Scaleform_Render_Text_LineBuffer_GlyphIterator_IsUnderline()
 // @f4 0x1423eb260
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_IsWordWrapSeparator {
 // An object with packed flags at +0x6.  src: reasoned name
-struct Flags {
+struct GlyphEntry {
     char unknown000[0x6];
     uint16_t bits;
 
@@ -2584,7 +2584,7 @@ struct Flags {
 };
 
 // The 1-bit field at bit 3.
-uint32_t Flags::Scaleform_Render_Text_LineBuffer_GlyphEntry_IsWordWrapSeparator() const
+uint32_t GlyphEntry::Scaleform_Render_Text_LineBuffer_GlyphEntry_IsWordWrapSeparator() const
 {
     return (bits >> 3) & 1;
 }
@@ -2950,7 +2950,7 @@ void RecalculateRectToFit16Bit(Matrix2F& matrix, const RectF& srcRect, RectF* pd
 namespace ns_Scaleform_Render_Text_LineBuffer_Line_Release {
 void Scaleform_Render_Text_LineBuffer_ReleasePartOfLine(void* begin, uint32_t count, void* end);
 
-struct SmallBuffer
+struct Line
 {
     uint32_t flags;             // 0x00
     uint32_t size;              // 0x04
@@ -2968,7 +2968,7 @@ struct SmallBuffer
     void Scaleform_Render_Text_LineBuffer_Line_Release();
 };
 
-void SmallBuffer::Scaleform_Render_Text_LineBuffer_Line_Release()
+void Line::Scaleform_Render_Text_LineBuffer_Line_Release()
 {
     if (HasData())
     {

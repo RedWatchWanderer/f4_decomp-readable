@@ -717,27 +717,27 @@ bool BGSCompoundSoundDef::DoHasChildForm(void* name, uint32_t value)
 
 // @f4 0x1402ce700
 namespace ns_ResolveDescriptorFormsFunctor_operator_call {
-struct Form {
+struct TESForm {
     uint8_t pad0[0x10];
-    uint32_t flags;
+    uint32_t iFormFlags;
     uint8_t pad14[6];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 extern "C" {
 void* TESForm_GetFile(void* pForm, int32_t iIdx);
 void TESForm_AddCompileIndex(uint32_t* pFormID, void* pFile);
-Form* TESForm_GetFormByNumericID(uint32_t uiFormID);
-void TESForm_InitItem(Form* pForm);
-bool BGSSoundDescriptorForm_HasChildForm(Form* pForm, void* pOwner, uint32_t uiType);
+TESForm* TESForm_GetFormByNumericID(uint32_t uiFormID);
+void TESForm_InitItem(TESForm* pForm);
+bool BGSSoundDescriptorForm_HasChildForm(TESForm* pForm, void* pOwner, uint32_t uiType);
 void BSCRC32_GenerateCRC_uint64(uint32_t* pOutHash, uint64_t ullKey, uint32_t uiSeed);
 void BSTScatterTableBase_Rehash_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(void* pBase);
 }
 
 struct Entry {
-    Form* key;
+    TESForm* key;
     Entry* next;
-    __forceinline Entry(Form* k, Entry* n) : key(k), next(n) {}
+    __forceinline Entry(TESForm* k, Entry* n) : key(k), next(n) {}
 };
 
 struct Table {
@@ -750,7 +750,7 @@ struct Table {
     uint64_t pad20;
     Entry* entries;
 
-    static __forceinline uint32_t Hash(Form* k) {
+    static __forceinline uint32_t Hash(TESForm* k) {
         uint32_t uiHash;
         BSCRC32_GenerateCRC_uint64(&uiHash, (uint64_t)k, 0);
         return uiHash;
@@ -772,7 +772,7 @@ struct Table {
         return pSpare;
     }
 
-    __forceinline int SetAtIfNotPresent(Entry* pEntries, uint32_t uiHash, Form* k) {
+    __forceinline int SetAtIfNotPresent(Entry* pEntries, uint32_t uiHash, TESForm* k) {
         int result = 0;
         if (pEntries) {
             Entry* pSlot = &pEntries[(capacity - 1) & uiHash];
@@ -817,7 +817,7 @@ struct Table {
         return result;
     }
 
-    __forceinline void Insert(Form* k) {
+    __forceinline void Insert(TESForm* k) {
         uint32_t uiHash = Hash(k);
         while (!SetAtIfNotPresent(entries, uiHash, k)) {
             BSTScatterTableBase_Rehash_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(&pad08);
@@ -836,9 +836,9 @@ uint32_t CollectSoundDescriptor(Ctx* pCtx, uint64_t uiFormID) {
     uint32_t uiResolvedID = (uint32_t)uiFormID;
     void* pFile = TESForm_GetFile(pCtx->pOwner, -1);
     TESForm_AddCompileIndex(&uiResolvedID, pFile);
-    Form* pForm = TESForm_GetFormByNumericID(uiResolvedID);
-    if (pForm && pForm->formType == 0x84) {
-        if (!((uint8_t)(pForm->flags >> 3) & 1)) {
+    TESForm* pForm = TESForm_GetFormByNumericID(uiResolvedID);
+    if (pForm && pForm->cFormType == 0x84) {
+        if (!((uint8_t)(pForm->iFormFlags >> 3) & 1)) {
             TESForm_InitItem(pForm);
         }
         if (!BGSSoundDescriptorForm_HasChildForm(pForm, pCtx->pOwner, 0x14)) {
@@ -3042,7 +3042,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSSoundDescriptorForm_BSTSetKeyValueP
 
 // @f4 0x1402d04b0
 namespace ns_BSISoundDescriptor_Resolution_CopyTo {
-struct Object;
+struct Resolution;
 struct Arg1;
 
 struct Member30_Object
@@ -3050,10 +3050,10 @@ struct Member30_Object
 	char data[0x8];
 };
 
-struct Object
+struct Resolution
 {
-	unsigned int u0;
-	unsigned int u4;
+	unsigned int File_uiFile;
+	unsigned int File_uiExt;
 	unsigned int u8;
 	unsigned int uc;
 	unsigned int u10;
@@ -3061,7 +3061,7 @@ struct Object
 	unsigned __int64 u18;
 	unsigned __int64 u20;
 	unsigned __int64 u28;
-	Member30_Object k30;
+	Member30_Object MonitorsA;
 };
 
 struct Member30_Arg1
@@ -3085,10 +3085,10 @@ struct Arg1
 
 void BSTArray_CopyTo_BSAudioMonitor(void*, void*, unsigned __int64);
 
-void BSISoundDescriptor_Resolution_CopyTo(Object* apThis, Arg1* apArg1)
+void BSISoundDescriptor_Resolution_CopyTo(Resolution* apThis, Arg1* apArg1)
 {
 	apArg1->u8 = apThis->u8;
-	unsigned __int64 v0 = ((unsigned __int64)apThis->u4 << 0x20) | (unsigned __int64)apThis->u0;
+	unsigned __int64 v0 = ((unsigned __int64)apThis->File_uiExt << 0x20) | (unsigned __int64)apThis->File_uiFile;
 	apArg1->u0 = (unsigned int)(v0);
 	apArg1->u4 = (unsigned int)(v0 >> 0x20);
 	apArg1->uc = apThis->uc;
@@ -3097,7 +3097,7 @@ void BSISoundDescriptor_Resolution_CopyTo(Object* apThis, Arg1* apArg1)
 	apArg1->u18 = apThis->u18;
 	apArg1->u20 = apThis->u20;
 	apArg1->u28 = apThis->u28;
-	BSTArray_CopyTo_BSAudioMonitor(&apThis->k30, &apArg1->k30, v0 >> 0x20);
+	BSTArray_CopyTo_BSAudioMonitor(&apThis->MonitorsA, &apArg1->k30, v0 >> 0x20);
 }
 }   // namespace ns_BSISoundDescriptor_Resolution_CopyTo
 
@@ -3371,13 +3371,13 @@ unsigned BSTSmallArrayHeapAllocator_24_QAllocSize(unsigned* value) {
 
 // @f4 0x1402d0760
 namespace ns_AudibilityTestFunctor_QAudible {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
+struct AudibilityTestFunctor {
+    uint32_t fDistance;
+    uint8_t bAudible;
 };
 
-unsigned int AudibilityTestFunctor_QAudible(UnkObject* self) {
-    return self->unk04;
+unsigned int AudibilityTestFunctor_QAudible(AudibilityTestFunctor* self) {
+    return self->bAudible;
 }
 }   // namespace ns_AudibilityTestFunctor_QAudible
 
@@ -3402,16 +3402,16 @@ void* Cls::BSTSmallArrayHeapAllocator_24_QBuffer()
 
 // @f4 0x1402d0790
 namespace ns_HasChildFormFunctor_QHasChildForm {
-struct Object
+struct HasChildFormFunctor
 {
     uint8_t unk00[0xC];
-    uint8_t value; // 0x0C
+    uint8_t bFound; // 0x0C
 };
 
 // Returns the 8-bit field at offset 0xC.
-uint32_t HasChildFormFunctor_QHasChildForm(const Object* object)
+uint32_t HasChildFormFunctor_QHasChildForm(const HasChildFormFunctor* object)
 {
-    return object->value;
+    return object->bFound;
 }
 }   // namespace ns_HasChildFormFunctor_QHasChildForm
 
@@ -3425,12 +3425,12 @@ void* BSTSetKeyValuePolicy_BGSSoundDescriptorForm_BGSSoundDescriptorForm_QKey(vo
 
 // @f4 0x1402d07c0
 namespace ns_MaxAudibleDistanceFunctor_QMaxDistance {
-struct UnkObject {
-    float unk00;
+struct MaxAudibleDistanceFunctor {
+    float fMaxDistance;
 };
 
-float MaxAudibleDistanceFunctor_QMaxDistance(UnkObject* self) {
-    return self->unk00;
+float MaxAudibleDistanceFunctor_QMaxDistance(MaxAudibleDistanceFunctor* self) {
+    return self->fMaxDistance;
 }
 }   // namespace ns_MaxAudibleDistanceFunctor_QMaxDistance
 

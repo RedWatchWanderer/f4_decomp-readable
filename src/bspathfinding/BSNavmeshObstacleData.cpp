@@ -61,44 +61,44 @@ BSNavmeshObstacleData::BSNavmeshObstacleData() {
 
 // @f4 0x1424faea0
 namespace ns_BSNavmeshObstacleData_dtor {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct BSNavmeshObstacleData;
+struct BSDynamicTriShape;
+struct BSNavmeshObstacleCoverData;
+struct bhkNPCollisionObject;
 
-struct Object
+struct BSNavmeshObstacleData
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object4* m10; // +0x10
-    Object3* m18; // +0x18
+    bhkNPCollisionObject* pColObj; // +0x10
+    BSNavmeshObstacleCoverData* spCoverData; // +0x18
     uint8_t pad20[0x108];
-    void* m128; // +0x128
+    void* Navmeshes_pBuffer; // +0x128
     uint8_t pad130[0x8];
-    int m138; // +0x138
+    int Navmeshes_iSize; // +0x138
     uint8_t pad13c[0x4];
-    Object2* m140; // +0x140
+    BSDynamicTriShape* sp3DNode; // +0x140
 };
 
-struct Object2
+struct BSDynamicTriShape
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct BSNavmeshObstacleCoverData
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object4
+struct bhkNPCollisionObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -109,37 +109,37 @@ void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 
-void* BSNavmeshObstacleData_dtor(Object* apArg1)
+void* BSNavmeshObstacleData_dtor(BSNavmeshObstacleData* apArg1)
 {
     apArg1->m0 = BSNavmeshObstacleData_vftable;
-    if (apArg1->m140 != 0)
+    if (apArg1->sp3DNode != 0)
     {
-        Object2* value = apArg1->m140;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m140->m8);
+        BSDynamicTriShape* value = apArg1->sp3DNode;
+        long count0 = _InterlockedDecrement((long*)&apArg1->sp3DNode->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apArg1->m128 != 0)
+    if (apArg1->Navmeshes_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m128);
-        apArg1->m138 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->Navmeshes_pBuffer);
+        apArg1->Navmeshes_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m138);
-    BSTArrayHeapAllocator_dtor(&apArg1->m128);
-    if (apArg1->m18 != 0)
+    BSTArrayBase_dtor(&apArg1->Navmeshes_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->Navmeshes_pBuffer);
+    if (apArg1->spCoverData != 0)
     {
-        Object3* value6 = apArg1->m18;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m8) == 0)
+        BSNavmeshObstacleCoverData* value6 = apArg1->spCoverData;
+        if (_InterlockedDecrement((long*)&apArg1->spCoverData->m_uiRefCount) == 0)
         {
             value6->vf1();
         }
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->pColObj != 0)
     {
-        Object4* value8 = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
+        bhkNPCollisionObject* value8 = apArg1->pColObj;
+        if (_InterlockedDecrement((long*)&apArg1->pColObj->m_uiRefCount) == 0)
         {
             value8->vf1();
         }
@@ -235,18 +235,18 @@ void Recorder::Record(uint32_t kind, void* const& value)
 
 // @f4 0x1424fb230
 namespace ns_BSNavmeshObstacleCoverData_QCoverEdge {
-struct Object
+struct BSNavmeshObstacleCoverData
 {
     uint64_t* BSNavmeshObstacleCoverData_QCoverEdge(uint32_t index) const;
 
     uint8_t unk00[0x10];
-    uint64_t* items; // 0x10
+    uint64_t* CoverEdgeArray_pBuffer; // 0x10
 };
 
 // The address of the item at the index.
-uint64_t* Object::BSNavmeshObstacleCoverData_QCoverEdge(uint32_t index) const
+uint64_t* BSNavmeshObstacleCoverData::BSNavmeshObstacleCoverData_QCoverEdge(uint32_t index) const
 {
-    return &items[index];
+    return &CoverEdgeArray_pBuffer[index];
 }
 }   // namespace ns_BSNavmeshObstacleCoverData_QCoverEdge
 
@@ -271,15 +271,15 @@ void BSNavmeshObstacleData_operator_delete(void* block)
 
 // @f4 0x1424fb3c0
 namespace ns_BSNavmeshObstacleCoverData_scalar_deleting_dtor {
-struct Object;
+struct BSNavmeshObstacleCoverData;
 
-struct Object
+struct BSNavmeshObstacleCoverData
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* CoverEdgeArray_pBuffer; // +0x10
     uint8_t pad18[0x8];
-    int m20; // +0x20
+    int CoverEdgeArray_iSize; // +0x20
 };
 
 
@@ -294,16 +294,16 @@ void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-void* BSNavmeshObstacleCoverData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSNavmeshObstacleCoverData_scalar_deleting_dtor(BSNavmeshObstacleCoverData* apArg1, int apArg2)
 {
     apArg1->m0 = BSNavmeshObstacleCoverData_vftable;
-    if ((&apArg1->m10)[0] != 0)
+    if ((&apArg1->CoverEdgeArray_pBuffer)[0] != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m10, apArg2);
-        apArg1->m20 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->CoverEdgeArray_pBuffer, apArg2);
+        apArg1->CoverEdgeArray_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m20);
-    BSTArrayHeapAllocator_dtor(&apArg1->m10);
+    BSTArrayBase_dtor(&apArg1->CoverEdgeArray_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->CoverEdgeArray_pBuffer);
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)

@@ -153,14 +153,14 @@ struct Inner {
     uint32_t unk2c;
 };
 
-struct Obj {
+struct BGSProcessContext {
     uint8_t unk00[8];
-    Cls* unk08;
+    Cls* rExecState;
 };
 
-extern "C" void BGSProcedureKeepAnEyeOn_Process(void* self, Obj* b)
+extern "C" void BGSProcedureKeepAnEyeOn_Process(void* self, BGSProcessContext* b)
 {
-    Cls* rbp = b->unk08;
+    Cls* rbp = b->rExecState;
     void* p = rbp->unk08;
     if (p != nullptr) {
         if (reinterpret_cast<Vtbl*>(*reinterpret_cast<void**>(p))->fn98(p)) {
@@ -635,10 +635,10 @@ public:
     void InitiateKeepAnEyeOnPackage(Actor* target, const IPackageDataAIWorldLocationHandle* a, const IPackageDataAIWorldLocationHandle* b);
 };
 
-struct ProcParams {
-    Actor* pActor;
+struct BGSProcessParams {
+    Actor* rProcessingActor;
     char pad[8];
-    void* pData;
+    void* PackageData;
 };
 
 struct ExecState {
@@ -647,8 +647,8 @@ struct ExecState {
     Targeter* pSecond;
 };
 
-struct ProcessContext {
-    ProcParams* rParams;
+struct BGSProcessContext {
+    BGSProcessParams* rParams;
     ExecState* rExecState;
 };
 
@@ -658,17 +658,17 @@ __forceinline static void* AllocFrom(void* pParams, unsigned int index, void* pD
     return BGSProcedureBase_ParameterArray_GetParam_2(pParams, index, pData);
 }
 
-struct KeepAnEyeOn {
+struct BGSProcedureKeepAnEyeOn {
     char pad[8];
     char Params[8];
-    bool ConsiderPursuingActor(Actor* apTarget, ProcessContext& arContext) const;
+    bool ConsiderPursuingActor(Actor* apTarget, BGSProcessContext& arContext) const;
 };
 
-bool KeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget, ProcessContext& arContext) const
+bool BGSProcedureKeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget, BGSProcessContext& arContext) const
 {
-    ProcParams* params = arContext.rParams;
+    BGSProcessParams* params = arContext.rParams;
     ExecState* state = arContext.rExecState;
-    Actor* actor = params->pActor;
+    Actor* actor = params->rProcessingActor;
     bool result = false;
     if (apTarget && actor != apTarget && !apTarget->IsDisabledVirtual(0)
         && (apTarget->uiFormFlags & 0x1e0000) != 0x20000
@@ -682,9 +682,9 @@ bool KeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget, ProcessContext& arConte
         if (ds) levelBits = ds->uiLevelBits;
         float level = *(float*)&levelBits;
         if (ds && level > 0.0f && !((unsigned char)(ds->uiFlags >> 3) & 1)) {
-            void* p1 = AllocFrom((void*)&Params, 1, arContext.rParams->pData);
+            void* p1 = AllocFrom((void*)&Params, 1, arContext.rParams->PackageData);
             IPackageDataAIWorldLocationHandle* loc1 = p1 ? (IPackageDataAIWorldLocationHandle*)((char*)p1 - 8) : 0;
-            void* p2 = AllocFrom((void*)&Params, 2, arContext.rParams->pData);
+            void* p2 = AllocFrom((void*)&Params, 2, arContext.rParams->PackageData);
             IPackageDataAIWorldLocationHandle* loc2 = p2 ? (IPackageDataAIWorldLocationHandle*)((char*)p2 - 8) : 0;
             actor->InitiateKeepAnEyeOnPackage(apTarget, loc1, loc2);
             result = true;
@@ -1462,16 +1462,16 @@ struct ConditionArray
     uint32_t count;
 };
 
-struct ProcedureConditions
+struct ParameterArray
 {
     ConditionArray array;
-    bool active;
+    bool bPointerMode;
 
-    ProcedureConditions()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&array.storage);
         BSTArrayBase_ctor(&array.count);
-        active = false;
+        bPointerMode = false;
     }
 };
 
@@ -1482,7 +1482,7 @@ public:
 
     virtual void Execute();
 
-    ProcedureConditions conditions;
+    ParameterArray conditions;
     uint32_t procedureFlags;
     BGSProcedureBase* parent;
 };
@@ -1513,9 +1513,9 @@ namespace ns_BGSProcedureKeepAnEyeOn_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1541,7 +1541,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -1742,7 +1742,7 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureKeepAnEyeOnParamTypes(const
 
 // @f4 0x1406e81c0
 namespace ns_DetectionState_Q360LOS {
-struct Object
+struct DetectionState
 {
     uint32_t DetectionState_Q360LOS() const;
 
@@ -1752,7 +1752,7 @@ struct Object
 };
 
 // Returns flag bit 3.
-uint32_t Object::DetectionState_Q360LOS() const
+uint32_t DetectionState::DetectionState_Q360LOS() const
 {
     return flag;
 }

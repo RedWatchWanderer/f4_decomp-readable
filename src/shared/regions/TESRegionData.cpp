@@ -15,7 +15,7 @@ TESRegionData::TESRegionData() : m8(0), m9(0), ma(50) {}
 
 // @f4 0x14028c4a0
 namespace ns_TESRegionData_ctor_2 {
-extern void* TESRegionData_vftable[];struct Object{void* vtable;bool overrideValue,hasRegion;unsigned char priority;Object* TESRegionData_ctor_2(const Object&);};Object* Object::TESRegionData_ctor_2(const Object& other){vtable=TESRegionData_vftable;overrideValue=other.overrideValue;priority=other.priority;hasRegion=other.hasRegion;return this;}
+extern void* TESRegionData_vftable[];struct TESRegionData{void* vtable;bool overrideValue,hasRegion;unsigned char priority;TESRegionData* TESRegionData_ctor_2(const TESRegionData&);};TESRegionData* TESRegionData::TESRegionData_ctor_2(const TESRegionData& other){vtable=TESRegionData_vftable;overrideValue=other.overrideValue;priority=other.priority;hasRegion=other.hasRegion;return this;}
 }   // namespace ns_TESRegionData_ctor_2
 
 // @f4 0x14028c4d0
@@ -43,9 +43,9 @@ namespace ns_TESRegionData_LoadRegionData {
 
 
 // The region data header (RDAT) as the modding community documents the REGN record (UESP, xEdit).
-struct RDAT
+struct REGION_DATA_BASE
 {
-    uint32_t type;
+    uint32_t iDataTypeID;
     uint8_t flags;
     uint8_t priority;
 };
@@ -56,14 +56,14 @@ class TESRegionData
 {
 public:
     virtual ~TESRegionData();
-    bool LoadRegionData(const RDAT* header);
+    bool LoadRegionData(const REGION_DATA_BASE* header);
 
     uint8_t flags;
     unsigned char unknown009[0x1];
     uint8_t priority;
 };
 
-bool TESRegionData::LoadRegionData(const RDAT* header)
+bool TESRegionData::LoadRegionData(const REGION_DATA_BASE* header)
 {
     if (!header)
         return false;

@@ -613,16 +613,16 @@ struct SaveText {
 };
 
 // The name pointer of a setting; the low bit is a flag.
-struct SettingName {
-    uint64_t bits;
-    const char* Get() const { return (const char*)(bits & ~(uint64_t)1); }
+struct hkStringPtr {
+    uint64_t m_stringAndFlag;
+    const char* Get() const { return (const char*)(m_stringAndFlag & ~(uint64_t)1); }
 };
 
 struct Block48 {
     __m128 rows[3];
 };
 
-struct BlockHeader {
+struct Tracks {
     uint64_t unk00;
     uint32_t unk08;
     uint32_t unk0c;
@@ -630,53 +630,53 @@ struct BlockHeader {
     int16_t blockOffset;    // 14
 };
 
-struct BlockRef {
-    BlockHeader* header;
+struct hkbGeneratorOutput {
+    Tracks* header;
 };
 
-struct RestoreOwner {
+struct hkbCharacter {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
     uint64_t unk28;
-    BlockRef* blocks;       // 30
-    uint64_t unk0x38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    hkbGeneratorOutput* blocks;       // 30
+    uint64_t m_name;
+    uint64_t m_ragdollDriver;
+    uint64_t m_ragdollInterface;
+    uint64_t m_characterControllerDriver;
+    uint64_t m_footIkDriver;
+    uint64_t m_handIkDriver;
+    uint64_t m_dockingDriver;
+    uint64_t m_aiControlDriver;
+    uint64_t m_setup;
     void* defaultTarget;    // 80
 };
 
-struct RestoreContext {
-    RestoreOwner* owner;    // 00
-    void* target;           // 08
-    void* saveData;         // 10
+struct hkbContext {
+    hkbCharacter* owner;    // 00
+    void* m_rootBehavior;           // 08
+    void* m_behavior;         // 10
 };
 
-struct SettingItem {
+struct hkbNode {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    SettingName name;       // 38
+    uint64_t m_userData;
+    hkStringPtr m_name;       // 38
     uint8_t unk40;
     uint8_t unk41;
-    uint8_t unk42;
-    uint8_t kind;           // 43
+    uint8_t m_cloneState;
+    uint8_t m_type;           // 43
     uint32_t unk44;
 };
 
-struct BoolItem : SettingItem {
+struct BoolItem : hkbNode {
     uint64_t unk0x48;
     uint64_t unk50;
     uint64_t unk58;
@@ -685,7 +685,7 @@ struct BoolItem : SettingItem {
     uint8_t value;          // 69
 };
 
-struct ColorItem : SettingItem {
+struct ColorItem : hkbNode {
     uint64_t unk0x48;
     uint64_t unk50;
     uint64_t unk58;
@@ -712,14 +712,14 @@ struct ColorItem : SettingItem {
     uint8_t unk150;
 };
 
-struct FloatItem : SettingItem {
+struct FloatItem : hkbNode {
     uint64_t unk48;
     uint64_t unk50;
     uint32_t unk58;
     float value;            // 5c
 };
 
-struct ListEntry {
+struct BSLookAtModifierBoneData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -784,12 +784,12 @@ struct ListEntry {
     uint64_t unk1e8;
     uint64_t unk1f0;
     uint64_t unk1f8;
-    uint32_t unk200;
-    uint32_t unk204;
+    uint32_t m_currentOffsetFwd;
+    uint32_t m_currentOffsetVert;
     uint64_t unk208;
 };
 
-struct ListItem : SettingItem {
+struct ListItem : hkbNode {
     uint64_t unk0x48;
     uint64_t unk50;
     uint64_t unk58;
@@ -859,10 +859,10 @@ struct ListItem : SettingItem {
     uint64_t unk258;
     uint64_t unk260;
     uint64_t unk268;
-    ListEntry* listA;       // 270
+    BSLookAtModifierBoneData* listA;       // 270
     int32_t listACount;     // 278
     uint32_t unk27c;
-    ListEntry* listB;       // 280
+    BSLookAtModifierBoneData* listB;       // 280
     int32_t listBCount;     // 288
     uint32_t unk28c;
     uint64_t unk0x290;
@@ -887,7 +887,7 @@ struct ListItem : SettingItem {
     uint8_t flagD;          // 304
 };
 
-struct ByteItem : SettingItem {
+struct ByteItem : hkbNode {
     uint64_t unk0x48;
     uint64_t unk50;
     uint64_t unk58;
@@ -902,7 +902,7 @@ struct ByteItem : SettingItem {
     uint8_t value;          // a0
 };
 
-struct ShortItem : SettingItem {
+struct ShortItem : hkbNode {
     uint64_t unk0x48;
     uint64_t unk50;
     uint64_t unk58;
@@ -917,7 +917,7 @@ struct ShortItem : SettingItem {
     uint16_t value;         // a0
 };
 
-struct TimeItem : SettingItem {
+struct TimeItem : hkbNode {
     uint64_t unk0x48;
     uint64_t unk50;
     uint64_t unk58;
@@ -927,7 +927,7 @@ struct TimeItem : SettingItem {
     float value;            // 74
 };
 
-struct MatrixItem : SettingItem {
+struct MatrixItem : hkbNode {
     uint64_t unk0x48;
     uint64_t unk50;
     uint64_t unk58;
@@ -941,12 +941,12 @@ struct MatrixItem : SettingItem {
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);
-void BShkbUtils_CreateBehaviorPrependedName(void* saveData, SettingName* name, SaveText* out);
-void hkbBehaviorGraph_requestUpdateActiveNodes(void* target, RestoreContext* context, SettingItem* item, bool notify);
+void BShkbUtils_CreateBehaviorPrependedName(void* saveData, hkStringPtr* name, SaveText* out);
+void hkbBehaviorGraph_requestUpdateActiveNodes(void* target, hkbContext* context, hkbNode* item, bool notify);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
-struct SavedListEntry {
+struct SavedLookAtModifierBoneData {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
@@ -955,9 +955,9 @@ struct SavedListEntry {
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
+    uint32_t fCurrentGain;
+    uint32_t fDefaultOffsetFwd;
+    uint32_t fDefaultOffsetVert;
     uint32_t unk2c;
     uint32_t unk30;
     uint32_t unk34;
@@ -982,8 +982,8 @@ struct SavedListEntry {
     uint32_t unk80;
     uint32_t unk84;
     uint32_t unk88;
-    uint32_t unk8c;
-    uint32_t unk90;
+    uint32_t fCustomOffsetFwd;
+    uint32_t fCustomOffsetVert;
     uint32_t unk94;
     uint32_t unk98;
     uint32_t unk9c;
@@ -1008,19 +1008,19 @@ struct SavedListEntry {
     uint32_t unke8;
     uint32_t unkec;
     uint32_t unkf0;
-    uint32_t unkf4;
-    uint32_t unkf8;
+    uint32_t fCurrentOffsetFwd;
+    uint32_t fCurrentOffsetVert;
 };
 
-struct SavedListAllocator {
+struct BSScrapArrayAllocator {
     void* owner;
-    SavedListEntry* data;
+    SavedLookAtModifierBoneData* data;
     uint32_t capacity;
 };
 
-void BSScrapArrayAllocator_Deallocate(SavedListAllocator* allocator);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
 
-struct SavedList : SavedListAllocator, BSTArrayBase {
+struct SavedList : BSScrapArrayAllocator, BSTArrayBase {
     SavedList() { owner = 0; data = 0; capacity = 0; BSTArrayBase_ctor(this); }
     ~SavedList()
     {
@@ -1031,7 +1031,7 @@ struct SavedList : SavedListAllocator, BSTArrayBase {
         BSTArrayBase_dtor(this);
     }
     SavedList& operator=(const SavedList& other);
-    SavedListEntry& operator[](uint32_t index) { return data[index]; }
+    SavedLookAtModifierBoneData& operator[](uint32_t index) { return data[index]; }
 };
 
 void BSTArray_CopyTo_BShkbUtils(const SavedList* source, SavedList* dest);
@@ -1053,7 +1053,7 @@ struct SavedLists {
     SavedLists() : flagA(0), flagB(0), flagC(0), amount(0.0f), flagD(0) {}
 };
 
-void CopyToLookAtModifierBoneData(SavedListEntry* source, ListEntry* dest);
+void CopyToLookAtModifierBoneData(SavedLookAtModifierBoneData* source, BSLookAtModifierBoneData* dest);
 
 struct SavedColor {
     uint8_t enabled;
@@ -1164,26 +1164,26 @@ struct SettingTables {
 // Puts the values kept in the save file back into one setting.
 class SaveDataRestoreFunctor {
 public:
-    bool SaveDataRestoreFunctor_operator_call(RestoreContext* context, SettingItem* item);
+    bool SaveDataRestoreFunctor_operator_call(hkbContext* context, hkbNode* item);
 
     void* vtable;
     SettingTables* tables;  // 08
 };
 
-bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(RestoreContext* context, SettingItem* item)
+bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(hkbContext* context, hkbNode* item)
 {
-    uint32_t kind = item->kind;
-    void* saveData = context->saveData;
+    uint32_t kind = item->m_type;
+    void* saveData = context->m_behavior;
     if (kind == 0x4b) {
         SaveText text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         bool value;
         if (tables->bools->map.Get(name, value)) {
             BoolItem* it = static_cast<BoolItem*>(item);
             if ((it->value != 0) != value) {
                 it->value = value;
-                void* target = context->target;
+                void* target = context->m_rootBehavior;
                 if (!target)
                     target = context->owner->defaultTarget;
                 hkbBehaviorGraph_requestUpdateActiveNodes(target, context, item, true);
@@ -1191,7 +1191,7 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(RestoreContext
         }
     } else if (kind == 0x6a) {
         SaveText text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         SavedColor saved;
         ColorItem* it = static_cast<ColorItem*>(item);
@@ -1208,14 +1208,14 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(RestoreContext
         }
     } else if (kind == 0x73) {
         SaveText text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         float value;
         if (tables->floats->map.Get(name, value))
             static_cast<FloatItem*>(item)->value = value;
     } else if (kind == 0x74) {
         SaveText text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         SavedLists saved;
         ListItem* it = static_cast<ListItem*>(item);
@@ -1255,19 +1255,19 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(RestoreContext
         }
     } else if (kind == 0x76) {
         SaveText text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         uint8_t value;
         if (tables->bytes->map.Get(name, value))
             static_cast<ByteItem*>(item)->value = value;
     } else if (kind == 0x7b) {
-        BSFixedString name(item->name.Get());
+        BSFixedString name(item->m_name.Get());
         float value;
         if (tables->times->map.Get(name, value))
             static_cast<TimeItem*>(item)->value = value;
     } else if (kind == 0x7c) {
         SaveText text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         SavedMatrix saved;
         if (tables->matrices->map.GetMatrix(name, saved)) {
@@ -1276,7 +1276,7 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(RestoreContext
             memcpy_s(&first, sizeof(first), saved.block00, sizeof(first));
             Block48 second;
             memcpy_s(&second, sizeof(second), saved.block30, sizeof(second));
-            BlockHeader* header = context->owner->blocks->header;
+            Tracks* header = context->owner->blocks->header;
             Block48* dst = (Block48*)(header->blockOffset + (uint8_t*)header);
             dst->rows[0] = first.rows[0];
             dst->rows[1] = first.rows[1];
@@ -1289,7 +1289,7 @@ bool SaveDataRestoreFunctor::SaveDataRestoreFunctor_operator_call(RestoreContext
         }
     } else if (kind == 0x7f) {
         SaveText text;
-        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->name, &text);
+        BShkbUtils_CreateBehaviorPrependedName(saveData, &item->m_name, &text);
         BSFixedString name(text.c_str());
         uint16_t value;
         if (tables->shorts->map.Get(name, value))

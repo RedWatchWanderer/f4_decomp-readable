@@ -82,14 +82,14 @@ NiAlphaProperty* NiAlphaProperty::CreateClone(CloneContext* context) const
 
 // @f4 0x141bab040
 namespace ns_NiAlphaProperty_CopyMembers {
-struct Object;
+struct NiAlphaProperty;
 struct Arg1;
 
-struct Object
+struct NiAlphaProperty
 {
 	char pad00[0x28];
 	unsigned short u28;
-	unsigned char u2a;
+	unsigned char m_ucAlphaTestRef;
 };
 
 struct Arg1
@@ -101,11 +101,11 @@ struct Arg1
 
 void NiProperty_CopyMembers();
 
-void NiAlphaProperty_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiAlphaProperty_CopyMembers(NiAlphaProperty* apThis, Arg1* apArg1)
 {
 	NiProperty_CopyMembers();
 	apArg1->u28 = (unsigned short)apThis->u28;
-	unsigned char u2a2 = apThis->u2a;
+	unsigned char u2a2 = apThis->m_ucAlphaTestRef;
 	apArg1->u2a = (unsigned char)u2a2;
 }
 }   // namespace ns_NiAlphaProperty_CopyMembers
@@ -133,7 +133,7 @@ public:
 };
 
 // src: modding community (NiBinaryStream: Read is slot 5 and returns the bytes read; the count read so far at +8)
-class AlphaInputStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -142,28 +142,28 @@ public:
     virtual void Slot04();
     virtual size_t Read(void* buffer, size_t bytes);  // slot 5
 
-    uint64_t bytesRead;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398)
-struct AlphaStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    AlphaInputStream* input;  // 398
+    NiBinaryStream* m_pkIstr;  // 398
 };
 
 // src: modding community (NiStreamLoadBinary, inlined)
 template <class T>
-inline void LoadBinaryValue(AlphaStream& stream, T& value)
+inline void LoadBinaryValue(NiStream& stream, T& value)
 {
-    AlphaInputStream* input = stream.input;
-    input->bytesRead += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
-void NiProperty_LoadBinary(NiAlphaProperty* property, AlphaStream& stream);  // NiProperty::LoadBinary
+void NiProperty_LoadBinary(NiAlphaProperty* property, NiStream& stream);  // NiProperty::LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by NiAlphaProperty) and RTTI. Loads the base
 // property, then the flags and the alpha test reference.
-void LoadBinary(NiAlphaProperty* property, AlphaStream& stream)
+void LoadBinary(NiAlphaProperty* property, NiStream& stream)
 {
     NiProperty_LoadBinary(property, stream);
     LoadBinaryValue(stream, property->flags);
@@ -430,7 +430,7 @@ void CreateNS_NiAlphaProperty_Create(void)
 
 // @f4 0x141bab3e0
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -438,12 +438,12 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiProperty
 

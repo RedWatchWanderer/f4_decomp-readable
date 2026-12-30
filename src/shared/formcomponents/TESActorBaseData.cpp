@@ -338,43 +338,43 @@ TESActorBaseData::TESActorBaseData()
 
 // @f4 0x1401481d0
 namespace ns_TESActorBaseData_InitializeDataComponent {
-struct Object;
+struct TESActorBaseData;
 
 #pragma pack(push, 1)
-struct Object
+struct TESActorBaseData
 {
 	char pad00[0x8];
-	unsigned int u8;
+	unsigned int actorData_iActorBaseFlags;
 	unsigned __int64 uc;
-	unsigned short u14;
+	unsigned short actorData_usBaseDisposition;
 	unsigned int u16;
 	char pad1a[0x2];
-	unsigned int u1c;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned __int64 u48;
+	unsigned int iChangeFlags;
+	unsigned __int64 pDeathItem;
+	unsigned __int64 pVoiceType;
+	unsigned __int64 pBaseTemplateForm;
+	unsigned __int64 ppTemplateFormA;
+	unsigned __int64 pLegendChance;
+	unsigned __int64 pLegendTemplate;
 };
 #pragma pack(pop)
 
 extern unsigned char TESActorBaseData_iBaseDisposition_uValue_str;
 
-void TESActorBaseData_InitializeDataComponent(Object* apThis)
+void TESActorBaseData_InitializeDataComponent(TESActorBaseData* apThis)
 {
 	apThis->uc = 0x10000;
-	apThis->u8 = 0;
+	apThis->actorData_iActorBaseFlags = 0;
 	unsigned int v0 = TESActorBaseData_iBaseDisposition_uValue_str;
-	apThis->u28 = 0;
-	apThis->u20 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u14 = (unsigned short)v0;
-	apThis->u48 = 0;
-	apThis->u40 = 0;
+	apThis->pVoiceType = 0;
+	apThis->pDeathItem = 0;
+	apThis->pBaseTemplateForm = 0;
+	apThis->ppTemplateFormA = 0;
+	apThis->actorData_usBaseDisposition = (unsigned short)v0;
+	apThis->pLegendTemplate = 0;
+	apThis->pLegendChance = 0;
 	apThis->u16 = 0;
-	apThis->u1c = 0;
+	apThis->iChangeFlags = 0;
 }
 }   // namespace ns_TESActorBaseData_InitializeDataComponent
 
@@ -383,38 +383,38 @@ namespace ns_TESActorBaseData_ClearDataComponent {
 struct FactionRank;
 struct MemoryManager;
 
-struct FactionStorage
+struct BSTArrayHeapAllocator
 {
-    FactionRank* entries;
-    uint32_t capacity;
+    FactionRank* pBuffer;
+    uint32_t iAllocSize;
 };
 
 struct FactionRanks
 {
-    FactionStorage storage;
+    BSTArrayHeapAllocator storage;
     uint32_t count;
     void Clear();
 };
 
-struct ActorBaseData
+struct TESActorBaseData
 {
     const void* dispatch;
-    uint32_t actorFlags;
-    uint16_t magickaOffset;
-    uint16_t staminaOffset;
-    uint16_t level;
-    uint16_t minimumLevel;
-    uint16_t maximumLevel;
-    uint16_t speedMultiplier;
-    uint16_t disposition;
+    uint32_t actorData_iActorBaseFlags;
+    uint16_t actorData_sXPValueOffset;
+    uint16_t actorData_sLevel;
+    uint16_t actorData_usCalcLevelMin;
+    uint16_t actorData_usCalcLevelMax;
+    uint16_t actorData_usBaseDisposition;
+    uint16_t actorData_sTemplateUseFlags;
+    uint16_t actorData_sBleedoutOverride;
     uint16_t healthOffset;
-    uint32_t templateFlags;
-    void* deathItem;
-    void* voiceType;
-    void* templateActor;
-    void* templateForms;
-    void* legendaryChance;
-    void* dialogueData;
+    uint32_t iChangeFlags;
+    void* pDeathItem;
+    void* pVoiceType;
+    void* pBaseTemplateForm;
+    void* ppTemplateFormA;
+    void* pLegendChance;
+    void* pLegendTemplate;
     FactionRanks factions;
 
     void TESActorBaseData_ClearDataComponent();
@@ -424,7 +424,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-void BSTArrayHeapAllocator_Deallocate(FactionStorage* storage);
+void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* storage);
 
 inline void FreeTemplateForms(void* forms)
 {
@@ -435,18 +435,18 @@ inline void FreeTemplateForms(void* forms)
 
 inline void FactionRanks::Clear()
 {
-    if (storage.entries)
+    if (storage.pBuffer)
     {
         BSTArrayHeapAllocator_Deallocate(&storage);
         count = 0;
     }
 }
 
-void ActorBaseData::TESActorBaseData_ClearDataComponent()
+void TESActorBaseData::TESActorBaseData_ClearDataComponent()
 {
     factions.Clear();
-    FreeTemplateForms(templateForms);
-    templateForms = 0;
+    FreeTemplateForms(ppTemplateFormA);
+    ppTemplateFormA = 0;
 }
 }   // namespace ns_TESActorBaseData_ClearDataComponent
 
@@ -628,23 +628,23 @@ void TESActorBaseData_SetCopiedTemplate(FlaggedRecord* record, bool enabled)
 // @f4 0x140148820
 namespace ns_TESActorBaseData_SetTemplateUseFlag {
 // Reasoned: sets or clears one of the 16 flags (0x16); a negative index is ignored.
-struct TESActorBaseData_SetTemplateUseFlag_Object
+struct TESActorBaseData
 {
     void TESActorBaseData_SetTemplateUseFlag(int32_t index, bool set);
 
     uint8_t  unk00[0x16];
-    uint16_t flags; // 0x16
+    uint16_t actorData_sTemplateUseFlags; // 0x16
 };
 
-void TESActorBaseData_SetTemplateUseFlag_Object::TESActorBaseData_SetTemplateUseFlag(int32_t index, bool set)
+void TESActorBaseData::TESActorBaseData_SetTemplateUseFlag(int32_t index, bool set)
 {
     if (index >= 0)
     {
         uint16_t mask = (uint16_t)(1 << index);
         if (set)
-            flags |= mask;
+            actorData_sTemplateUseFlags |= mask;
         else
-            flags &= ~mask;
+            actorData_sTemplateUseFlags &= ~mask;
     }
 }
 }   // namespace ns_TESActorBaseData_SetTemplateUseFlag
@@ -668,18 +668,18 @@ bool TESActorBaseData_GetTemplateUseFlag_Object::TESActorBaseData_GetTemplateUse
 
 // @f4 0x140148880
 namespace ns_TESActorBaseData_QBaseTemplateForm {
-struct UnkObject {
+struct TESActorBaseData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+    uint64_t pDeathItem;
+    uint64_t pVoiceType;
+    void* pBaseTemplateForm;
 };
 
-void* TESActorBaseData_QBaseTemplateForm(UnkObject* self) {
-    return self->unk30;
+void* TESActorBaseData_QBaseTemplateForm(TESActorBaseData* self) {
+    return self->pBaseTemplateForm;
 }
 }   // namespace ns_TESActorBaseData_QBaseTemplateForm
 
@@ -688,27 +688,27 @@ namespace ns_TESActorBaseData_GetTemplateForm {
 // addr: 0x140148890
 // src: reasoned name
 
-struct Self
+struct TESActorBaseData
 {
     char pad000[0x16];
-    uint16_t m_w16;
+    uint16_t actorData_sTemplateUseFlags;
     char pad018[0x18];
-    void* m_p30;
-    void** m_p38;
+    void* pBaseTemplateForm;
+    void** ppTemplateFormA;
 };
 
-void* TESActorBaseData_GetTemplateForm(Self* self, int aeFlag)
+void* TESActorBaseData_GetTemplateForm(TESActorBaseData* self, int aeFlag)
 {
     void* p = NULL;
     bool ok = true;
     if (aeFlag >= 0)
-        ok = (self->m_w16 & (uint16_t)(1 << aeFlag)) != 0;
+        ok = (self->actorData_sTemplateUseFlags & (uint16_t)(1 << aeFlag)) != 0;
     if (ok)
     {
-        if (self->m_p38)
-            p = self->m_p38[aeFlag];
+        if (self->ppTemplateFormA)
+            p = self->ppTemplateFormA[aeFlag];
         if (!p)
-            p = self->m_p30;
+            p = self->pBaseTemplateForm;
     }
     return p;
 }
@@ -716,18 +716,18 @@ void* TESActorBaseData_GetTemplateForm(Self* self, int aeFlag)
 
 // @f4 0x1401488e0
 namespace ns_TESActorBaseData_SetBaseTemplateForm {
-struct UnkObject {
+struct TESActorBaseData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+    uint64_t pDeathItem;
+    uint64_t pVoiceType;
+    void* pBaseTemplateForm;
 };
 
-void TESActorBaseData_SetBaseTemplateForm(UnkObject* self, void* value) {
-    self->unk30 = value;
+void TESActorBaseData_SetBaseTemplateForm(TESActorBaseData* self, void* value) {
+    self->pBaseTemplateForm = value;
 }
 }   // namespace ns_TESActorBaseData_SetBaseTemplateForm
 
@@ -878,22 +878,22 @@ bool TESActorBaseData::GetUsesLeveledTemplate(uint32_t checkFlags) const
 
 // @f4 0x140148a90
 namespace ns_TESActorBaseData_GetUsesTemplate {
-struct TESActorBaseData_GetUsesTemplate_Obj {  // src: reasoned
+struct TESActorBaseData {  // src: reasoned
     uint8_t pad0[0x16];
-    uint16_t count;
+    uint16_t actorData_sTemplateUseFlags;
     uint8_t pad1[0x30 - 0x18];
-    void* direct;
-    void** table;
+    void* pBaseTemplateForm;
+    void** ppTemplateFormA;
     bool TESActorBaseData_GetUsesTemplate();
 };
 
-bool TESActorBaseData_GetUsesTemplate_Obj::TESActorBaseData_GetUsesTemplate()
+bool TESActorBaseData::TESActorBaseData_GetUsesTemplate()
 {
     bool found = false;
-    if (count != 0) {
-        found = direct != 0;
+    if (actorData_sTemplateUseFlags != 0) {
+        found = pBaseTemplateForm != 0;
         if (!found) {
-            void** p = table;
+            void** p = ppTemplateFormA;
             if (p) {
                 for (uint32_t i = 0; i < 13 && !found; i++)
                     found = p[i] != 0;
@@ -952,17 +952,17 @@ bool TESActorBaseData_IsTemplateLeveled(const AttachmentSet* set, uint32_t mask)
 
 // @f4 0x140148b50
 namespace ns_TESActorBaseData_ShouldCalcLegendary {
-struct Target
+struct TESGlobal
 {
     char pad[0x30];
-    float chance;       // 0x30
+    float fValue;       // 0x30
 };
 
-struct Owner
+struct TESActorBaseData
 {
     char pad[0x40];
-    Target* target;   // 0x40
-    void* other;                // 0x48
+    TESGlobal* pLegendChance;   // 0x40
+    void* pLegendTemplate;                // 0x48
 };
 
 extern uint32_t uLegendaryRarity_uValue_str;
@@ -973,12 +973,12 @@ uint32_t PlayerCharacter_GetDifficultyLevel(void* p);
 void GamePlayFormulas_GetDifficultyLegendaryMultipliers(uint32_t id, float* a, float* b);
 uint32_t BSRandom_UnsignedInt_uint_2(uint32_t lo, uint32_t hi);
 
-bool TESActorBaseData_ShouldCalcLegendary(Owner* self)
+bool TESActorBaseData_ShouldCalcLegendary(TESActorBaseData* self)
 {
     float base = (float)uLegendaryRarity_uValue_str;
     float chance;
-    if (self->target)
-        chance = self->target->chance;
+    if (self->pLegendChance)
+        chance = self->pLegendChance->fValue;
     else
         chance = 0.0f;
     float a = 1.0f;
@@ -988,7 +988,7 @@ bool TESActorBaseData_ShouldCalcLegendary(Owner* self)
     ++uimundanecount;
     if (uimundanecount > (uint32_t)(int64_t)(b * base))
     {
-        if (self->other && self->target)
+        if (self->pLegendTemplate && self->pLegendChance)
         {
             if (!((float)BSRandom_UnsignedInt_uint_2(0, 100) >= chance))
             {
@@ -1156,35 +1156,35 @@ struct Node {
     uint8_t type;
 };
 
-struct Container {
+struct TESActorBase {
     uint8_t unk00[0x98];
-    Node* child;
-    Node** slots;
+    Node* pBaseTemplateForm;
+    Node** ppTemplateFormA;
 };
 
-bool TESActorBaseData_IsActorBaseInTemplateHierarchy(Node* self, Container* container);
+bool TESActorBaseData_IsActorBaseInTemplateHierarchy(Node* self, TESActorBase* container);
 
-bool TESActorBaseData_IsActorBaseInTemplateHierarchy(Node* self, Container* container)
+bool TESActorBaseData_IsActorBaseInTemplateHierarchy(Node* self, TESActorBase* container)
 {
     bool found = false;
-    Node* child = container->child;
+    Node* child = container->pBaseTemplateForm;
     if (child != 0) {
         if (child == self) {
             found = true;
         } else if (child->type == 0x2d) {
-            found = TESActorBaseData_IsActorBaseInTemplateHierarchy(self, (Container*)child);
+            found = TESActorBaseData_IsActorBaseInTemplateHierarchy(self, (TESActorBase*)child);
         }
     }
-    if (container->slots != 0) {
+    if (container->ppTemplateFormA != 0) {
         for (uint32_t i = 0; i < 0xd; ++i) {
             if (found)
                 break;
-            Node* slot = container->slots[i];
+            Node* slot = container->ppTemplateFormA[i];
             if (slot != 0) {
                 if (slot == self) {
                     found = true;
                 } else if (slot->type == 0x2d) {
-                    found = TESActorBaseData_IsActorBaseInTemplateHierarchy(self, (Container*)slot);
+                    found = TESActorBaseData_IsActorBaseInTemplateHierarchy(self, (TESActorBase*)slot);
                 }
             }
         }
@@ -1196,13 +1196,13 @@ bool TESActorBaseData_IsActorBaseInTemplateHierarchy(Node* self, Container* cont
 // @f4 0x140149690
 namespace ns_TESActorBaseData_GetLeveledTemplateForFlagInHierarchy {
 
-struct TemplatedForm : Form
+struct TESActorBase : Form
 {
     uint8_t templateState[0x7e - sizeof(Form)];
-    uint16_t templateFlags;
+    uint16_t actorData_sTemplateUseFlags;
     uint64_t templateMetadata[3];
-    Form* defaultTemplate;
-    Form** templates;
+    Form* pBaseTemplateForm;
+    Form** ppTemplateFormA;
 
     Form* TESActorBaseData_GetLeveledTemplateForFlagInHierarchy(int32_t slot) const;
 
@@ -1216,13 +1216,13 @@ struct TemplatedForm : Form
         }
         if (useTemplate)
         {
-            if (templates)
+            if (ppTemplateFormA)
             {
-                source = templates[slot];
+                source = ppTemplateFormA[slot];
             }
             if (!source)
             {
-                source = defaultTemplate;
+                source = pBaseTemplateForm;
             }
         }
         return source;
@@ -1231,13 +1231,13 @@ struct TemplatedForm : Form
     bool UsesTemplate(int32_t slot) const
     {
         const uint16_t mask = static_cast<uint16_t>(1u << slot);
-        return (templateFlags & mask) ? true : false;
+        return (actorData_sTemplateUseFlags & mask) ? true : false;
     }
 };
 
-Form* TESActorBaseData_GetLeveledTemplateForFlagInHierarchy(const TemplatedForm* form, int32_t slot);
+Form* TESActorBaseData_GetLeveledTemplateForFlagInHierarchy(const TESActorBase* form, int32_t slot);
 
-Form* TemplatedForm::TESActorBaseData_GetLeveledTemplateForFlagInHierarchy(int32_t slot) const
+Form* TESActorBase::TESActorBaseData_GetLeveledTemplateForFlagInHierarchy(int32_t slot) const
 {
     Form* source = GetTemplate(slot);
     if (source)
@@ -1247,7 +1247,7 @@ Form* TemplatedForm::TESActorBaseData_GetLeveledTemplateForFlagInHierarchy(int32
         const uint8_t formType = source->formType;
         if (formType == templatedFormType)
         {
-            return ns_TESActorBaseData_GetLeveledTemplateForFlagInHierarchy::TESActorBaseData_GetLeveledTemplateForFlagInHierarchy(static_cast<const TemplatedForm*>(source), slot);
+            return ns_TESActorBaseData_GetLeveledTemplateForFlagInHierarchy::TESActorBaseData_GetLeveledTemplateForFlagInHierarchy(static_cast<const TESActorBase*>(source), slot);
         }
         if (formType != terminalFormType)
         {
@@ -1636,56 +1636,56 @@ int TESActorBaseData::GetFactionReaction(TESActorBase* apActorBase, int& airank)
 
 // @f4 0x140149a80
 namespace ns_TESActorBaseData_GetFactionRank {
-struct TargetObject // src: reasoned
+struct TESFaction // src: reasoned
 {
     uint64_t unk00[11];
-    uint32_t flags;
+    uint32_t data;
 
     bool HasFlag2() const
     {
-        return ( ( flags >> 2 ) & 1 ) != 0;
+        return ( ( data >> 2 ) & 1 ) != 0;
     }
 };
 
 struct ObjectByteEntry // src: reasoned
 {
-    TargetObject* object;
+    TESFaction* object;
     uint8_t value;
 };
 
-struct ObjectByteTable // src: reasoned
+struct TESActorBaseData // src: reasoned
 {
     uint64_t unk00[10];
-    ObjectByteEntry* data;
-    uint32_t capacity;
+    ObjectByteEntry* FactionsA_pBuffer;
+    uint32_t FactionsA_iAllocSize;
     uint32_t unk5C;
-    uint32_t size;
+    uint32_t FactionsA_iSize;
 
     bool empty() const
     {
-        return size == 0;
+        return FactionsA_iSize == 0;
     }
 
     ObjectByteEntry* begin() const
     {
-        return empty() ? nullptr : data;
+        return empty() ? nullptr : FactionsA_pBuffer;
     }
 
     ObjectByteEntry* end() const
     {
-        return empty() ? nullptr : ( data + size );
+        return empty() ? nullptr : ( FactionsA_pBuffer + FactionsA_iSize );
     }
 
-    uint8_t TESActorBaseData_GetFactionRank( TargetObject* target, bool filterFlag ) const;
+    uint8_t TESActorBaseData_GetFactionRank( TESFaction* target, bool filterFlag ) const;
 };
 
-uint8_t ObjectByteTable::TESActorBaseData_GetFactionRank( TargetObject* target, bool filterFlag ) const
+uint8_t TESActorBaseData::TESActorBaseData_GetFactionRank( TESFaction* target, bool filterFlag ) const
 {
     ObjectByteEntry* it = begin();
     ObjectByteEntry* last = end();
     while ( it != last )
     {
-        TargetObject* obj = it->object;
+        TESFaction* obj = it->object;
         if ( target == obj && ( !filterFlag || !obj->HasFlag2() ) )
         {
             return it->value;
@@ -1774,33 +1774,33 @@ void TESActorBaseData_RemoveFormChange(TESActorBaseData_RemoveFormChange_Inner* 
 // @f4 0x140149cd0
 namespace ns_TESActorBaseData_AddChangeFlags {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct TESActorBaseData {
     uint8_t unknown0[0x1c];
-    int value;
+    int iChangeFlags;
 };
 
 // Merges the incoming flags into the object's field.
-void TESActorBaseData_AddChangeFlags(Owner* p, int value)
+void TESActorBaseData_AddChangeFlags(TESActorBaseData* p, int value)
 {
-    p->value |= value;
+    p->iChangeFlags |= value;
 }
 }   // namespace ns_TESActorBaseData_AddChangeFlags
 
 // @f4 0x140149ce0
 namespace ns_TESActorBaseData_RemoveChangeFlags {
 // The object this accessor works on; the flags it clears live in the 32-bit word at 0x1c.
-struct Rec {
+struct TESActorBaseData {
     uint64_t unk00;   // 0x00
     uint64_t unk08;   // 0x08
     uint64_t unk10;   // 0x10
     uint32_t unk18;   // 0x18
-    uint32_t unk1C;   // 0x1c
+    uint32_t iChangeFlags;   // 0x1c
 };
 
 // Clears the given flag bits.
-void TESActorBaseData_RemoveChangeFlags(Rec* self, uint32_t mask)
+void TESActorBaseData_RemoveChangeFlags(TESActorBaseData* self, uint32_t mask)
 {
-    self->unk1C &= ~mask;
+    self->iChangeFlags &= ~mask;
 }
 }   // namespace ns_TESActorBaseData_RemoveChangeFlags
 
@@ -2036,21 +2036,21 @@ struct Entry {
     char pad[7];
 };
 
-struct Table {
+struct TESActorBaseData {
     char pad[0x50];
-    Entry* data;
-    uint32_t capacity;
+    Entry* FactionsA_pBuffer;
+    uint32_t FactionsA_iAllocSize;
     uint32_t pad2;
-    uint32_t size;
+    uint32_t FactionsA_iSize;
 };
 
-bool TESActorBaseData_IsInFaction(Table* self, uint64_t key)
+bool TESActorBaseData_IsInFaction(TESActorBaseData* self, uint64_t key)
 {
     Entry* last = 0;
     Entry* it = last;
-    uint32_t n = self->size;
+    uint32_t n = self->FactionsA_iSize;
     if (n != 0) {
-        it = self->data;
+        it = self->FactionsA_pBuffer;
         last = it + n;
     }
     bool found = false;
@@ -3342,21 +3342,21 @@ struct ScrapArray : ScrapAllocator, BSTArrayBase {
     }
 };
 
-struct Member18 {
+struct ContainerItemExtra {
     void ContainerItemExtra_dtor();
     uint8_t unk00[0x20];
 };
 
-struct Owner {
+struct CALCED_OBJECT {
     void CALCED_OBJECT_dtor();
 
     uint8_t unk00[0x18];
-    Member18 member;
+    ContainerItemExtra member;
     ScrapArray<void*> items;
 };
 
 // Destroys the scrap array and the member at +0x18.
-void Owner::CALCED_OBJECT_dtor() {
+void CALCED_OBJECT::CALCED_OBJECT_dtor() {
     items.Destroy();
     member.ContainerItemExtra_dtor();
 }
@@ -4111,15 +4111,15 @@ bool TESActorBaseData::GetIsGhost() const
 
 // @f4 0x14014bf20
 namespace ns_TESActorBaseData_GetLevelExact {
-struct UnkObject {
+struct TESActorBaseData {
     uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
-    uint16_t unk0E;
+    uint32_t actorData_iActorBaseFlags;
+    uint16_t actorData_sXPValueOffset;
+    uint16_t actorData_sLevel;
 };
 
-unsigned int TESActorBaseData_GetLevelExact(UnkObject* self) {
-    return self->unk0E;
+unsigned int TESActorBaseData_GetLevelExact(TESActorBaseData* self) {
+    return self->actorData_sLevel;
 }
 }   // namespace ns_TESActorBaseData_GetLevelExact
 
@@ -4404,14 +4404,14 @@ void* BSTScatterTableEntry_QValue_TESLevCharacter(UnkObject* self) {
 
 // @f4 0x14014c210
 namespace ns_TESActorBaseData_QXPValueOffset {
-struct UnkObject {
+struct TESActorBaseData {
     uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
+    uint32_t actorData_iActorBaseFlags;
+    uint16_t actorData_sXPValueOffset;
 };
 
-unsigned int TESActorBaseData_QXPValueOffset(UnkObject* self) {
-    return self->unk0C;
+unsigned int TESActorBaseData_QXPValueOffset(TESActorBaseData* self) {
+    return self->actorData_sXPValueOffset;
 }
 }   // namespace ns_TESActorBaseData_QXPValueOffset
 

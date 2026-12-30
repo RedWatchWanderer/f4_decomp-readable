@@ -18,34 +18,34 @@
 // @f4 0x140a64330
 namespace ns_ExperienceMeterDisplayData_ctor {
 // src: reasoned name. The fields this function touches.
-struct Record {
-    uint32_t id;  // 0
-    float weight;  // 4
-    uint8_t first;  // 8
-    uint8_t second;  // 9
+struct ExperienceMeterDisplayData {
+    uint32_t XPAmount;  // 0
+    float ProgressPercent;  // 4
+    uint8_t ShowLevelUp;  // 8
+    uint8_t SyncedXP;  // 9
 };
 
 // src: reasoned name. Stores the four values and returns the record (a constructor, written out).
-Record* ExperienceMeterDisplayData_ctor(Record* record, uint32_t id, float weight, uint8_t first, uint8_t second)
+ExperienceMeterDisplayData* ExperienceMeterDisplayData_ctor(ExperienceMeterDisplayData* record, uint32_t id, float weight, uint8_t first, uint8_t second)
 {
-    record->weight = weight;
-    record->id = id;
-    record->second = second;
-    record->first = first;
+    record->ProgressPercent = weight;
+    record->XPAmount = id;
+    record->SyncedXP = second;
+    record->ShowLevelUp = first;
     return record;
 }
 }   // namespace ns_ExperienceMeterDisplayData_ctor
 
 // @f4 0x140a64380
 namespace ns_ExperienceModelData_ctor {
-struct Object;
+struct XPChangeData;
 struct ExperienceModelData;
 
-struct Object
+struct XPChangeData
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
+    int PlayerLevel; // +0x0
+    int InitialExperiencePoints; // +0x4
+    int ExperiencePointsAdded; // +0x8
     int mc; // +0xc
 };
 
@@ -64,11 +64,11 @@ struct ExperienceModelData
 };
 
 float GamePlayFormulas_GetRequiredExperiencePoints(int) throw();
-void* ExperienceModelData_ctor(ExperienceModelData* apThis, Object* arData)
+void* ExperienceModelData_ctor(ExperienceModelData* apThis, XPChangeData* arData)
 {
-    apThis->ChangeData_PlayerLevel = arData->m0;
-    apThis->ChangeData_InitialExperiencePoints = arData->m4;
-    apThis->ChangeData_ExperiencePointsAdded = arData->m8;
+    apThis->ChangeData_PlayerLevel = arData->PlayerLevel;
+    apThis->ChangeData_InitialExperiencePoints = arData->InitialExperiencePoints;
+    apThis->ChangeData_ExperiencePointsAdded = arData->ExperiencePointsAdded;
     (&apThis->mc)[0] = arData->mc;
     apThis->FinalExperiencePoints = (*(float*)&apThis->ChangeData_ExperiencePointsAdded) + (*(float*)&apThis->ChangeData_InitialExperiencePoints);
     float result;
@@ -87,26 +87,26 @@ void* ExperienceModelData_ctor(ExperienceModelData* apThis, Object* arData)
 // @f4 0x140a644a0
 namespace ns_ExperienceModelData_ConvertProgressToExperience {
 // src: reasoned name. The fields this function touches.
-struct Record {
+struct ExperienceModelData {
     char unk0[0x4];
-    float offset;  // 4
+    float ChangeData_InitialExperiencePoints;  // 4
     char unk8[0xc];
-    float base;  // 14
+    float CurrentLevelThreshhold;  // 14
     char unk18[0x4];
-    float scale;  // 1c
+    float PointsInThisLevel;  // 1c
 };
 
 // src: reasoned name. Maps the value through the record's scale and offsets.
-float ExperienceModelData_ConvertProgressToExperience(const Record* record, float value)
+float ExperienceModelData_ConvertProgressToExperience(const ExperienceModelData* record, float value)
 {
-    return value * record->scale + record->base - record->offset;
+    return value * record->PointsInThisLevel + record->CurrentLevelThreshhold - record->ChangeData_InitialExperiencePoints;
 }
 }   // namespace ns_ExperienceModelData_ConvertProgressToExperience
 
 // @f4 0x140a644c0
 namespace ns_HUDNotificationEvent_ctor_BSFixedString_TESQuest {
 struct HUDNotificationEvent;
-struct Object2;
+struct TESQuest;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -127,7 +127,7 @@ struct HUDNotificationEvent
     bool SuppressNotification;
 };
 
-struct Object2
+struct TESQuest
 {
     uint8_t pad0[0x28];
     unsigned char m28;
@@ -174,7 +174,7 @@ void BSFixedString_ctor_2(void*, void*);
 void BSFixedStringCS_ctor(void*);
 void** BSFixedStringCS_operator_shl(void*, void*);
 
-void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apThis, void* arMessageType, Object2* arQuest)
+void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apThis, void* arMessageType, TESQuest* arQuest)
 {
     StackObj20 tmp;
     BSFixedString_ctor_2(apThis, arMessageType);
@@ -465,7 +465,7 @@ uint32_t SlotSixVisitor::HUDNotificationEvents_lambda_9382cc72_operator_call(Slo
 // @f4 0x140a649a0
 namespace ns_HUDNotificationEvents_lambda_9382cc72_helper_func_cdecl {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class SlotSixObject {
+class BGSBaseAlias {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -478,7 +478,7 @@ public:
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t HUDNotificationEvents_lambda_9382cc72_helper_func_cdecl(SlotSixObject* object)
+uint32_t HUDNotificationEvents_lambda_9382cc72_helper_func_cdecl(BGSBaseAlias* object)
 {
     if (object) {
         object->Slot06();

@@ -52,20 +52,20 @@ bool HolderStub::BGSReferenceGroup_lambda_3763db3e_operator_call(void **item)
 
 // @f4 0x14038e0a0
 namespace ns_BGSReferenceGroup_ctor {
-struct Object
+struct BGSReferenceGroup
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char uiValue;
+	unsigned char cFormType;
 };
 extern void* BGSReferenceGroup_vftable[];
-void TESForm_ctor(Object* apThis);
+void TESForm_ctor(BGSReferenceGroup* apThis);
 
-Object* BGSReferenceGroup_ctor(Object* apThis)
+BGSReferenceGroup* BGSReferenceGroup_ctor(BGSReferenceGroup* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSReferenceGroup_vftable;
-	apThis->uiValue = 0x8c;
+	apThis->cFormType = 0x8c;
 	return apThis;
 }
 }   // namespace ns_BGSReferenceGroup_ctor

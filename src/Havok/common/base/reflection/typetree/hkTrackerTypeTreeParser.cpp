@@ -587,22 +587,22 @@ namespace ns_hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_addPlace
 extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
 extern "C" char hkContainerTempAllocator_s_alloc;
 
-struct Cls {
-    void** data;
-    uint32_t size;
-    uint32_t flags;
+struct UndoPlaceHolders {
+    void** nodesWithPlaceholders_m_data;
+    uint32_t nodesWithPlaceholders_m_size;
+    uint32_t nodesWithPlaceholders_m_capacityAndFlags;
 };
 
-extern "C" void hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_addPlaceHolder(Cls* self, void** item)
+extern "C" void hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_addPlaceHolder(UndoPlaceHolders* self, void** item)
 {
     *item = reinterpret_cast<void*>(0x10);
-    uint32_t cap = self->flags & 0x3FFFFFFF;
-    if (self->size == cap) {
+    uint32_t cap = self->nodesWithPlaceholders_m_capacityAndFlags & 0x3FFFFFFF;
+    if (self->nodesWithPlaceholders_m_size == cap) {
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, self, 8);
     }
-    int32_t idx = static_cast<int32_t>(self->size);
-    self->data[idx] = item;
-    self->size++;
+    int32_t idx = static_cast<int32_t>(self->nodesWithPlaceholders_m_size);
+    self->nodesWithPlaceholders_m_data[idx] = item;
+    self->nodesWithPlaceholders_m_size++;
 }
 }   // namespace ns_hkTrackerTypeTreeParser_parseTerminalType_UndoPlaceHolders_addPlaceHolder
 
@@ -631,7 +631,7 @@ void hkArray_hkTrackerTypeTreeNode_hkContainerTempAllocator_dtor(PhysicsArraySto
 // @f4 0x141ac76a0
 namespace ns_hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate {
 typedef void* Element;
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -642,10 +642,10 @@ struct Array {
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hkTrackerTypeTreeNode_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
         allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));

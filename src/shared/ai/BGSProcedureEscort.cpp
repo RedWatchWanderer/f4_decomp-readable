@@ -173,10 +173,10 @@ public:
 };
 
 // What runs a procedure: the actor at +0x00 and the package data at +0x10.
-struct EscortProcedureOwner {
-    Actor* actor;      // 00
-    void* unk08;       // 08
-    void* package;     // 10
+struct BGSProcessParams {
+    Actor* rProcessingActor;      // 00
+    void* pQuest;       // 08
+    void* PackageData;     // 10
 };
 
 // The escort procedure's running state.
@@ -191,9 +191,9 @@ struct EscortExecState {
 };
 
 // The procedure's execution context.
-struct EscortProcedureContext {
-    EscortProcedureOwner* owner;  // 00
-    EscortExecState* state;       // 08
+struct BGSProcessContext {
+    BGSProcessParams* rParams;  // 00
+    EscortExecState* rExecState;       // 08
 };
 
 // A package data entry: its flag bits at +0x08.
@@ -204,11 +204,11 @@ struct EscortPackageData {
 };
 
 // Finds a target for the procedure.
-void BGSProcedureBase_AllocateLocation(BGSProcedureEscort* procedure, EscortProcedureContext* context, uint32_t kind,
+void BGSProcedureBase_AllocateLocation(BGSProcedureEscort* procedure, BGSProcessContext* context, uint32_t kind,
                    EscortTargetVirtuals19** target);
 EscortPackageData* BGSProcedureBase_ParameterArray_GetParam_2(void* data, uint32_t index, void* package);  // a package data entry, or NULL
-void BGSProcedureEscort_InitFollowers(BGSProcedureEscort* procedure, EscortProcedureContext* context);  // starts the escort
-void BGSProcessContext_SetNodeFailed(EscortProcedureContext* context);                                 // ends the procedure
+void BGSProcedureEscort_InitFollowers(BGSProcedureEscort* procedure, BGSProcessContext* context);  // starts the escort
+void BGSProcessContext_SetNodeFailed(BGSProcessContext* context);                                 // ends the procedure
 bool Actor_IsPathingComplete(Actor* actor);                                                    // whether the actor is moving
 void Actor_StopMoving(Actor* actor, float delay);                                       // makes the actor wait
 
@@ -216,13 +216,13 @@ void Actor_StopMoving(Actor* actor, float delay);                               
 // Starts an escort once: finds the target when there is no usable one (ending the procedure and making the actor
 // wait when there still is none), reads whether to wait for the target from the package data, starts the escort and
 // ends the procedure at once when there are no waypoints.
-void BGSProcedureEscort_InitExecState(BGSProcedureEscort* procedure, EscortProcedureContext* context)
+void BGSProcedureEscort_InitExecState(BGSProcedureEscort* procedure, BGSProcessContext* context)
 {
-    Actor* actor = context->owner->actor;
+    Actor* actor = context->rParams->rProcessingActor;
     if (!*reinterpret_cast<void**>(reinterpret_cast<char*>(actor) + 0x300)) {
         return;
     }
-    EscortExecState* state = context->state;
+    EscortExecState* state = context->rExecState;
     if (state->started) {
         return;
     }
@@ -236,7 +236,7 @@ void BGSProcedureEscort_InitExecState(BGSProcedureEscort* procedure, EscortProce
             return;
         }
     }
-    void* package = context->owner->package;
+    void* package = context->rParams->PackageData;
     EscortPackageData* data = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<char*>(procedure) + 8, 7, package);
     state->unk79 = data ? data->waitForTarget : true;
     BGSProcedureEscort_InitFollowers(procedure, context);
@@ -349,10 +349,10 @@ void BGSProcedureEscort::InitActorAnimPose(BGSProcessContext& arContext) const
 
 // @f4 0x1406cd600
 namespace ns_BGSProcedureEscort_Process {
-struct ProcedureEscortTarget
+struct BGSProcessParams
 {
-    void* actor;
-    void* GetActor() const { return actor; }
+    void* rProcessingActor;
+    void* GetActor() const { return rProcessingActor; }
 };
 
 struct ProcedureEscortState
@@ -361,31 +361,31 @@ struct ProcedureEscortState
     bool done;
 };
 
-struct ProcedureEscortContext
+struct BGSProcessContext
 {
-    ProcedureEscortTarget* target;
-    ProcedureEscortState* state;
+    BGSProcessParams* rParams;
+    ProcedureEscortState* rExecState;
 };
 
-void BGSProcessContext_SetNodeSucceeded(ProcedureEscortContext* context);
+void BGSProcessContext_SetNodeSucceeded(BGSProcessContext* context);
 int Actor_GetProcessLevel(void* actor);
 
 class BGSProcedureEscort
 {
 public:
-    void ProcessHigh(ProcedureEscortContext* context);
-    void ProcessLow(ProcedureEscortContext* context);
-    void Process(ProcedureEscortContext* context);
+    void ProcessHigh(BGSProcessContext* context);
+    void ProcessLow(BGSProcessContext* context);
+    void Process(BGSProcessContext* context);
 };
 
 // src: RTTI BGSProcedureEscort, virtual slot 12
-void BGSProcedureEscort::Process(ProcedureEscortContext* context)
+void BGSProcedureEscort::Process(BGSProcessContext* context)
 {
-    if (context->state->done) {
+    if (context->rExecState->done) {
         BGSProcessContext_SetNodeSucceeded(context);
         return;
     }
-    switch (Actor_GetProcessLevel(context->target->GetActor())) {
+    switch (Actor_GetProcessLevel(context->rParams->GetActor())) {
     case 0:
         ProcessHigh(context);
         break;
@@ -644,10 +644,10 @@ public:
   int value;
 };
 
-struct WorldLocation {
+struct IAIWorldLocation {
   struct Methods {
     void *locationMethods[11];
-    float (*GetRadius)(const WorldLocation *);
+    float (*GetRadius)(const IAIWorldLocation *);
   } *methods;
 };
 class EscortedActorArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -664,19 +664,19 @@ public:
 };
 struct BGSProcedureEscortExecState {
   void *methods;
-  const WorldLocation *pDestination;
+  const IAIWorldLocation *pDestination;
   EscortedActorArray EscortedActorsA;
 };
-struct PackageContext {
-  Actor *actor;
+struct BGSProcessParams {
+  Actor *rProcessingActor;
   TESPackage *package;
-  BGSPackageDataList *data;
+  BGSPackageDataList *PackageData;
 };
 class BGSProcessContext {
 public:
-  PackageContext *package;
+  BGSProcessParams *package;
   BGSProcedureEscortExecState *state;
-  BGSPackageDataList &Data() const { return *package->data; }
+  BGSPackageDataList &Data() const { return *package->PackageData; }
 };
 class BGSProcedureBase {
 public:
@@ -717,7 +717,7 @@ protected:
 // src: PC_PDB_2019 0x1406cf170
 void BGSProcedureEscort::InitFollowers(BGSProcessContext &arContext) const
     throw() {
-  Actor &leader = *arContext.package->actor;
+  Actor &leader = *arContext.package->rProcessingActor;
   if (Actor_GetProcessLevel(&leader) <= 1) {
     int state = leader.actorState.methods->GetSitSleepState(&leader.actorState);
     if (Actor_IsInSittingSleepingState(&leader, false))
@@ -838,13 +838,13 @@ void BGSProcedureEscort::CreateFollower(Actor& arFollower, Actor& arLeader, IPac
 namespace ns_BGSProcedureEscortExecState_dtor {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 struct BGSProcedureEscortExecState;
-struct Object2;
+struct BSActorPathingMessageQueue;
 struct Object3;
-struct Object4;
+struct BSPathingRequest;
 struct Object5;
 struct Object6;
 struct Object7;
-struct Object8;
+struct PathingRequest;
 
 struct BGSProcedureEscortExecState
 {
@@ -855,19 +855,19 @@ struct BGSProcedureEscortExecState
     uint8_t pad18[0x8];
     int EscortedActorsA_iSize; // +0x20
     uint8_t pad24[0x4];
-    Object8* spPathRequest_pPtr; // +0x28
+    PathingRequest* spPathRequest_pPtr; // +0x28
     Object7* DeferredPathHelper_spMessageQueue_pPtr; // +0x30
     Object6* DeferredPathHelper_spRequest_pPtr; // +0x38
     uint8_t pad40[0x8];
     Object5* spMeToGoalRequest_pPtr; // +0x48
-    Object4* spEscortedToGoalRequest_pPtr; // +0x50
+    BSPathingRequest* spEscortedToGoalRequest_pPtr; // +0x50
     Object3* spMeToGoalMessageQueue_pPtr; // +0x58
-    Object2* spEscortedToGoalMessageQueue_pPtr; // +0x60
+    BSActorPathingMessageQueue* spEscortedToGoalMessageQueue_pPtr; // +0x60
 };
 
-struct Object2
+struct BSActorPathingMessageQueue
 {
-    int m0; // +0x0
+    int uiRefCount; // +0x0
 };
 
 struct Object3
@@ -875,10 +875,10 @@ struct Object3
     int m0; // +0x0
 };
 
-struct Object4
+struct BSPathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 struct Object5
@@ -898,10 +898,10 @@ struct Object7
     int m0; // +0x0
 };
 
-struct Object8
+struct PathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -921,7 +921,7 @@ BGSProcedureEscortExecState::~BGSProcedureEscortExecState()
     if (this->spEscortedToGoalMessageQueue_pPtr != 0)
     {
         void* value2 = this->spEscortedToGoalMessageQueue_pPtr;
-        if (_InterlockedDecrement((long*)&this->spEscortedToGoalMessageQueue_pPtr->m0) == 0)
+        if (_InterlockedDecrement((long*)&this->spEscortedToGoalMessageQueue_pPtr->uiRefCount) == 0)
         {
             BSActorPathingMessageQueue_scalar_deleting_dtor(value2, 1);
         }
@@ -936,8 +936,8 @@ BGSProcedureEscortExecState::~BGSProcedureEscortExecState()
     }
     if (this->spEscortedToGoalRequest_pPtr != 0)
     {
-        Object4* value6 = this->spEscortedToGoalRequest_pPtr;
-        if (_InterlockedDecrement((long*)&this->spEscortedToGoalRequest_pPtr->m8) == 0)
+        BSPathingRequest* value6 = this->spEscortedToGoalRequest_pPtr;
+        if (_InterlockedDecrement((long*)&this->spEscortedToGoalRequest_pPtr->uiRefCount) == 0)
         {
             value6->vf0(1);
         }
@@ -968,8 +968,8 @@ BGSProcedureEscortExecState::~BGSProcedureEscortExecState()
     }
     if (this->spPathRequest_pPtr != 0)
     {
-        Object8* value14 = this->spPathRequest_pPtr;
-        if (_InterlockedDecrement((long*)&this->spPathRequest_pPtr->m8) == 0)
+        PathingRequest* value14 = this->spPathRequest_pPtr;
+        if (_InterlockedDecrement((long*)&this->spPathRequest_pPtr->uiRefCount) == 0)
         {
             value14->vf0(1);
         }
@@ -990,7 +990,7 @@ namespace ns_BGSProcedureEscortExecState_RecycleChildren {
 // The object the procedure state tracks: a reference-counted target whose
 // name (interface slot 23, +0xB8) keys the manager's lookup table.
 // src: reasoned name (the virtual slot the state calls)
-struct Target {
+struct IAIWorldLocation {
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -1022,7 +1022,7 @@ struct Target {
 struct TargetEntry {
     virtual void e0();
     virtual void e1();
-    virtual void Remove(Target* target);
+    virtual void Remove(IAIWorldLocation* target);
 };
 
 // The manager singleton and its table lookup.  src: traced callees
@@ -1033,7 +1033,7 @@ extern "C" void* BSTFactoryManager_GetFactory_IAIWorldLocation(void* map, void* 
 // src: RTTI (BGSProcedureEscortExecState)
 struct BGSProcedureEscortExecState {
     void* pad00;     // 0x00
-    Target* target;  // 0x08
+    IAIWorldLocation* target;  // 0x08
 
     void ClearTarget();  // src: reasoned name (vtable slot 2)
 };
@@ -1042,7 +1042,7 @@ struct BGSProcedureEscortExecState {
 // src: reasoned name (the state's target clearing)
 void BGSProcedureEscortExecState::ClearTarget()
 {
-    Target* t = target;
+    IAIWorldLocation* t = target;
     if (t)
     {
         void* name = t->GetName();
@@ -2112,11 +2112,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -2125,7 +2125,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2155,9 +2155,9 @@ namespace ns_BGSProcedureEscort_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -2183,7 +2183,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -2515,23 +2515,23 @@ void* BSTSmartPointer_PathingRequest_BSTSmartPointerIntrusiveRefCount_GetPtr(Hol
 
 // @f4 0x1406d1830
 namespace ns_BGSProcessContext_QActorPackage {
-struct Inner
+struct BGSProcessParams
 {
     uint8_t unk00[0x18];
     void* value; // 0x18
 };
 
-struct Object
+struct BGSProcessContext
 {
     void* BGSProcessContext_QActorPackage() const;
 
-    Inner* inner; // 0x00
+    BGSProcessParams* rParams; // 0x00
 };
 
 // Returns the inner object's value.
-void* Object::BGSProcessContext_QActorPackage() const
+void* BGSProcessContext::BGSProcessContext_QActorPackage() const
 {
-    return inner->value;
+    return rParams->value;
 }
 }   // namespace ns_BGSProcessContext_QActorPackage
 
@@ -2687,17 +2687,17 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_QTypeS()
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequest_Release {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct RefCounted
+struct PathingRequest
 {
     virtual void unknown000(int value);
-    long refCount;
+    long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequest_Release(RefCounted* object)
+void BSTSmartPointerIntrusiveRefCount_PathingRequest_Release(PathingRequest* object)
 {
     if (object != NULL)
     {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
             object->unknown000(1);
     }
 }
@@ -2719,20 +2719,20 @@ void BSPathingActorAttributes_SetFlag(uint32_t* object, uint32_t flags)
 // @f4 0x1406d1960
 namespace ns_BSPathingRequest_SetIgnoreSmoothingIfFails {
 // An object with 16-bit flags at +0xba.  src: reasoned name
-struct Flags {
+struct BSPathingRequest {
     char unknown000[0xba];
-    uint16_t bits;
+    uint16_t SearchParameters_uiFlags;
 
     void BSPathingRequest_SetIgnoreSmoothingIfFails(bool on);
 };
 
 // Turns flag 0x4 on or off.
-void Flags::BSPathingRequest_SetIgnoreSmoothingIfFails(bool on)
+void BSPathingRequest::BSPathingRequest_SetIgnoreSmoothingIfFails(bool on)
 {
     if (on)
-        bits |= 0x4;
+        SearchParameters_uiFlags |= 0x4;
     else
-        bits &= ~0x4;
+        SearchParameters_uiFlags &= ~0x4;
 }
 }   // namespace ns_BSPathingRequest_SetIgnoreSmoothingIfFails
 
@@ -2770,31 +2770,31 @@ void BSPathingActorAttributes_SetTraversalFlags(uint8_t* object, uint8_t value)
 
 // @f4 0x1406d1a00
 namespace ns_BSPathingRequest_SetTraversalFlags {
-struct Obj {
+struct BSPathingRequest {
     char m_pad[0xdc];
-    unsigned char m_value;
+    unsigned char ActorAttributes_ucTraversalFlags;
 };
 
-void BSPathingRequest_SetTraversalFlags(Obj* self, unsigned char v) { self->m_value = v; }
+void BSPathingRequest_SetTraversalFlags(BSPathingRequest* self, unsigned char v) { self->ActorAttributes_ucTraversalFlags = v; }
 }   // namespace ns_BSPathingRequest_SetTraversalFlags
 
 // @f4 0x1406d1a10
 namespace ns_BSPathingRequest_SetUsePreferredPath {
 // An object with 16-bit flags at +0xba.  src: reasoned name
-struct Flags {
+struct BSPathingRequest {
     char unknown000[0xba];
-    uint16_t bits;
+    uint16_t SearchParameters_uiFlags;
 
     void BSPathingRequest_SetUsePreferredPath(bool on);
 };
 
 // Turns flag 0x8 on or off.
-void Flags::BSPathingRequest_SetUsePreferredPath(bool on)
+void BSPathingRequest::BSPathingRequest_SetUsePreferredPath(bool on)
 {
     if (on)
-        bits |= 0x8;
+        SearchParameters_uiFlags |= 0x8;
     else
-        bits &= ~0x8;
+        SearchParameters_uiFlags &= ~0x8;
 }
 }   // namespace ns_BSPathingRequest_SetUsePreferredPath
 

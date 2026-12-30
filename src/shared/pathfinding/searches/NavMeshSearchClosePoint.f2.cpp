@@ -46,11 +46,11 @@ public:
 };
 
 // The path search settings this search reads (the two flags are reasoned).
-struct NavMeshSearchSettings
+struct PathingRequestClosePoint
 {
     char cData000[0x180];
-    bool bPreferMarked;        // 0x180
-    bool bPreferUnmarked;      // 0x181
+    bool bPreferredTrisOnly;        // 0x180
+    bool NonPreferredTrisOnly;      // 0x181
 };
 
 // The score scale for a preferred triangle (in writable data; its name is not in the symbol map).
@@ -63,7 +63,7 @@ public:
     void SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* apNode, const BSFastNavmeshTriLocation& arLocation, const BSNavmeshTriangle* apTriangle) const;
 
     char cData000[0x168];
-    NavMeshSearchSettings* pSettings;   // 0x168
+    PathingRequestClosePoint* pSettings;   // 0x168
     char cData170[0x3C];
     NiPoint3 kTarget;                   // 0x1AC
     float fRadius;                      // 0x1B8
@@ -78,8 +78,8 @@ void NavMeshSearchClosePoint::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BS
     apNode->kLocation.usTriangle = arLocation.usTriangle;
     apNode->kLocation.kLocation = arLocation.kLocation;
     const bool bMarked = ((apTriangle->ucFlags >> 1) & 1) != 0;
-    const bool bPreferHere = pSettings->bPreferMarked && bMarked;
-    const bool bPreferOther = pSettings->bPreferUnmarked && !bMarked;
+    const bool bPreferHere = pSettings->bPreferredTrisOnly && bMarked;
+    const bool bPreferOther = pSettings->NonPreferredTrisOnly && !bMarked;
     const float fScale = (bPreferHere || bPreferOther) ? fPreferredTriangleMultiplierSC_uValue_str : 1.0f;
     NiPoint3 kOffset = arLocation.kLocation;
     kOffset -= kTarget;

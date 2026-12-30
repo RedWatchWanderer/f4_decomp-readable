@@ -333,7 +333,7 @@ void BSFadeNode::OnVisible(const NiCamera &camera, bool update) {
 
 // @f4 0x1427d1370
 namespace ns_BSFadeNode_UpdateFadeAmount {
-struct FadeView {
+struct FadeUpdateData {
   float position[3], distanceScale;
 };
 extern float BSFadeNode_fFadeInTime, BSFadeNode_fFadeOutTime, BSFadeNode_fFadeInAlphaThreshold, BSFadeNode_fFadeOutAlphaThreshold,
@@ -359,9 +359,9 @@ public:
   float previousMaxA;
 
   bool flag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
-  float ComputeFadeAmount(const FadeView &view, float &distance);
+  float ComputeFadeAmount(const FadeUpdateData &view, float &distance);
   void BSFadeNode_DetermineMeshLODLevel(float distance);
-  bool UpdateFadeAmount(float maxAlpha, const FadeView &view);
+  bool UpdateFadeAmount(float maxAlpha, const FadeUpdateData &view);
 };
 
 static inline float fadeStep(float duration) {
@@ -369,7 +369,7 @@ static inline float fadeStep(float duration) {
   return step < BSFadeNode_maxFadeIncrement ? step : BSFadeNode_maxFadeIncrement;
 }
 
-bool BSFadeNode::UpdateFadeAmount(float maxAlpha, const FadeView &view) {
+bool BSFadeNode::UpdateFadeAmount(float maxAlpha, const FadeUpdateData &view) {
   float distance = 0.0f;
   float visibility = ComputeFadeAmount(view, distance);
   if (flag(12))

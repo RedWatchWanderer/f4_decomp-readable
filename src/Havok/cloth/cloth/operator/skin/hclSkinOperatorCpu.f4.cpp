@@ -315,7 +315,7 @@ public:
   }
 };
 class hclWorld;
-struct DualQuaternion {
+struct hclDualQuaternion {
     hkQuaternionf real, dual;
 
     __forceinline void set(const hkMatrix4f& transform, const hkVector4f& reference) {
@@ -335,7 +335,7 @@ struct DualQuaternion {
 };
 struct hclSkinningParameters {
     const hkMatrix4f* m_compositeMatrices;
-    const DualQuaternion* m_dualQuaternions;
+    const hclDualQuaternion* m_dualQuaternions;
     const void* m_boneInfluences;
     const hkUint16* m_boneInfluenceStartPerVertex;
     hclBuffer m_bufferIn, m_bufferOut;
@@ -356,11 +356,11 @@ public:
     unsigned char m_boneGroupSize;
 
     __forceinline void buildDualQuaternions(const hkArray<hkMatrix4f>& matrices,
-            hkArray<DualQuaternion>& quaternions, const hclTransformSet& transformSetIn) const {
+            hkArray<hclDualQuaternion>& quaternions, const hclTransformSet& transformSetIn) const {
         hkMonitorStream::getInstance().timer("TtBuild dual quaternions");
         unsigned num = numBones(transformSetIn);
         const hkMatrix4f* matrix = matrices.begin();
-        DualQuaternion* output = quaternions.begin();
+        hclDualQuaternion* output = quaternions.begin();
         hkVector4f first = hkVector4f::getConstant<HK_QUADREAL_1>();
         _mm_prefetch((const char*)(matrix + 1), _MM_HINT_NTA);
         _mm_prefetch((const char*)(output + 1), _MM_HINT_NTA);
@@ -434,7 +434,7 @@ void hclSkinOperator::executeCpu_dual(const hclBuffer& bufferIn, const hclTransf
     hclSkinningParameters parameters;
     parameters.m_numBones = count;
     parameters.m_compositeMatrices = matrices.begin();
-    hkLocalArray<DualQuaternion> quaternions(count);
+    hkLocalArray<hclDualQuaternion> quaternions(count);
 
     buildDualQuaternions(matrices, quaternions, transformSetIn);
     parameters.m_dualQuaternions = quaternions.begin();

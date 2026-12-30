@@ -90,31 +90,31 @@ struct HeapArray
     BSTArrayBase base;
 };
 
-struct Object
+struct BSPortalSharedNode
 {
     void* vtable;
     uint8_t unk08[0x138];
-    HeapArray array;
-    uint64_t unk158;
+    HeapArray kLights;
+    uint64_t pPortal;
 };
 
 extern void* BSPortalSharedNode_vftable;
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-void NiNode_dtor(Object* node);
+void NiNode_dtor(BSPortalSharedNode* node);
 
-void BSPortalSharedNode_dtor(Object* node)
+void BSPortalSharedNode_dtor(BSPortalSharedNode* node)
 {
     node->vtable = &BSPortalSharedNode_vftable;
-    HeapArray* array = &node->array;
+    HeapArray* array = &node->kLights;
 
     if (array->allocator.data)
     {
         array->allocator.Deallocate();
         array->base.size = 0;
     }
-    node->unk158 = 0;
+    node->pPortal = 0;
     if (array->allocator.data)
     {
         array->allocator.Deallocate();

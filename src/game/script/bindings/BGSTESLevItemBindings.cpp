@@ -57,17 +57,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -223,7 +223,7 @@ namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESLevItem {
 // BSScript_NativeFunction3_StubHandler_CallStub_TESLevItem: looks an entry up, hands it to a callback, then resets the caller's result value to an empty one
 // (a lazily built shared empty value). Returns whether the lookup found anything.
 
-struct ScriptValue {
+struct Variable {
     union {
         uint64_t raw;
         uint32_t kind;
@@ -234,16 +234,16 @@ struct ScriptValue {
 typedef void (*FoundCallback)(void* key, uint32_t keyArg, void* found, void* context, uint32_t arg0, uint32_t arg1);
 
 void* BSScript_TypeTraits_TESLevItem_ExtractFromVariable(void* owner, void* key);
-void BSScript_Variable_Assign(ScriptValue* dst, const ScriptValue* src);
-void BSScript_Variable_Cleanup(ScriptValue* value);
+void BSScript_Variable_Assign(Variable* dst, const Variable* src);
+void BSScript_Variable_Cleanup(Variable* value);
 int atexit_atonexit(void (*func)());
 void atexit_BSScript_Variable_QNoneValue_noneVar();
 
 // The shared empty value and its one-time construction guard (bit 0).
-extern ScriptValue BSScript_Variable_QNoneValue_noneVar;
+extern Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 
-static inline void InitValue(ScriptValue* value)
+static inline void InitValue(Variable* value)
 {
     value->type.raw = 0;
     value->type.kind = 0;
@@ -251,7 +251,7 @@ static inline void InitValue(ScriptValue* value)
 }
 
 bool BSScript_NativeFunction3_StubHandler_CallStub_TESLevItem(void* owner, FoundCallback callback, void* context, uint32_t p2, uint32_t p3, void* key,
-                   uint32_t keyArg, ScriptValue* result)
+                   uint32_t keyArg, Variable* result)
 {
     bool found = true;
     void* entry = BSScript_TypeTraits_TESLevItem_ExtractFromVariable(owner, key);
@@ -266,7 +266,7 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_TESLevItem(void* owner, Found
         InitValue(&BSScript_Variable_QNoneValue_noneVar);
         atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
-    ScriptValue empty;
+    Variable empty;
     InitValue(&empty);
     BSScript_Variable_Assign(&empty, &BSScript_Variable_QNoneValue_noneVar);
     // swap the empty copy into the result; the old contents are released with the temporary

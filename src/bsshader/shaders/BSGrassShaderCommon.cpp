@@ -4,81 +4,81 @@
 #include <stdint.h>
 
 // @f4 0x142825230
-struct Object {
-    void* a;         // 00
+struct GrassParam {
+    void* pcGeomFilename;         // 00
     void* b;         // 08
     void* c;         // 10
-    uint32_t d;      // 18
-    float scale;     // 1C
+    uint32_t fWaveOffsetRange;      // 18
+    float fWavePeriod;     // 1C
     uint32_t e;      // 20
 };
 
 // Initializes to zero with a scale of 1.
-Object* GrassParam_ctor(Object* object)
+GrassParam* GrassParam_ctor(GrassParam* object)
 {
-    *reinterpret_cast<uint64_t*>(&object->scale) = 0x3F800000;
+    *reinterpret_cast<uint64_t*>(&object->fWavePeriod) = 0x3F800000;
     object->b = 0;
     object->c = 0;
-    object->a = 0;
-    object->d = 0;
+    object->pcGeomFilename = 0;
+    object->fWaveOffsetRange = 0;
     return object;
 }
 
 // @f4 0x142825260
-struct ShaderDefine {
-    const char* name;
-    const char* definition;
+struct ShaderMacro {
+    const char* Name;
+    const char* Definition;
 };
-ShaderDefine* BSGrassShaderMacros_Get(unsigned technique, ShaderDefine* defines)
+ShaderMacro* BSGrassShaderMacros_Get(unsigned technique, ShaderMacro* defines)
 {
     unsigned count = 0;
     switch (technique) {
     case 0:
-        defines[count].name = "VERTLIT";
-        defines[count++].definition = "";
+        defines[count].Name = "VERTLIT";
+        defines[count++].Definition = "";
         break;
     case 2:
-        defines[count].name = "SLOPE";
-        defines[count++].definition = "";
+        defines[count].Name = "SLOPE";
+        defines[count++].Definition = "";
         break;
     case 3:
-        defines[count].name = "VERTLIT";
-        defines[count++].definition = "";
-        defines[count].name = "SLOPE";
-        defines[count++].definition = "";
+        defines[count].Name = "VERTLIT";
+        defines[count++].Definition = "";
+        defines[count].Name = "SLOPE";
+        defines[count++].Definition = "";
         break;
     case 4:
-        defines[count].name = "VERTLIT";
-        defines[count++].definition = "";
-        defines[count].name = "SLOPE";
-        defines[count++].definition = "";
-        defines[count].name = "BILLBOARD";
-        defines[count++].definition = "";
+        defines[count].Name = "VERTLIT";
+        defines[count++].Definition = "";
+        defines[count].Name = "SLOPE";
+        defines[count++].Definition = "";
+        defines[count].Name = "BILLBOARD";
+        defines[count++].Definition = "";
         break;
     case 5:
-        defines[count].name = "BILLBOARD";
-        defines[count++].definition = "";
+        defines[count].Name = "BILLBOARD";
+        defines[count++].Definition = "";
         break;
     case 6:
-        defines[count].name = "SLOPE";
-        defines[count++].definition = "";
-        defines[count].name = "BILLBOARD";
-        defines[count++].definition = "";
+        defines[count].Name = "SLOPE";
+        defines[count++].Definition = "";
+        defines[count].Name = "BILLBOARD";
+        defines[count++].Definition = "";
         break;
     case 7:
-        defines[count].name = "VERTLIT";
-        defines[count++].definition = "";
-        defines[count].name = "SLOPE";
-        defines[count++].definition = "";
-        defines[count].name = "BILLBOARD";
-        defines[count++].definition = "";
+        defines[count].Name = "VERTLIT";
+        defines[count++].Definition = "";
+        defines[count].Name = "SLOPE";
+        defines[count++].Definition = "";
+        defines[count].Name = "BILLBOARD";
+        defines[count++].Definition = "";
     case 8:
-        defines[count].name = "RENDER_DEPTH";
-        defines[count++].definition = "";
+        defines[count].Name = "RENDER_DEPTH";
+        defines[count++].Definition = "";
         break;
     }
-    defines[count].name = 0;
-    defines[count].definition = 0;
+    defines[count].Name = 0;
+    defines[count].Definition = 0;
     return defines;
 }
 

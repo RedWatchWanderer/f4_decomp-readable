@@ -14,20 +14,20 @@ namespace ns_BSThreadStagesManager_ctor {
 extern "C" void BSStaticArray_BSThreadStages_AllocateElements(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 
-struct Cls {
+struct BSThreadStagesManager {
     uint8_t unk00[8];
-    void** data;
-    uint32_t count;
+    void** pElements;
+    uint32_t uiNumElements;
 };
 
-extern "C" Cls* BSThreadStagesManager_ctor(Cls* self, uint32_t count)
+extern "C" BSThreadStagesManager* BSThreadStagesManager_ctor(BSThreadStagesManager* self, uint32_t count)
 {
     BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager = self;
-    self->count = count;
-    self->data = nullptr;
-    BSStaticArray_BSThreadStages_AllocateElements(&self->data);
-    for (uint32_t i = 0; i < self->count; ++i) {
-        self->data[i] = nullptr;
+    self->uiNumElements = count;
+    self->pElements = nullptr;
+    BSStaticArray_BSThreadStages_AllocateElements(&self->pElements);
+    for (uint32_t i = 0; i < self->uiNumElements; ++i) {
+        self->pElements[i] = nullptr;
     }
     return self;
 }
@@ -36,30 +36,30 @@ extern "C" Cls* BSThreadStagesManager_ctor(Cls* self, uint32_t count)
 // @f4 0x141b62ec0
 namespace ns_BSThreadStagesManager_dtor {
 struct Local8;
-struct Object;
+struct BSThreadStagesManager;
 
 struct Local8
 {
 	char pad00[0x8];
 };
 
-struct Object
+struct BSThreadStagesManager
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pElements;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
-void BSThreadStagesManager_ForEach_lambda_89f1a5d9(Object*, void*);
+void BSThreadStagesManager_ForEach_lambda_89f1a5d9(BSThreadStagesManager*, void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSThreadStagesManager_dtor(Object* apThis)
+void BSThreadStagesManager_dtor(BSThreadStagesManager* apThis)
 {
 	Local8 kLocal8;
 	BSThreadStagesManager_ForEach_lambda_89f1a5d9(apThis, &kLocal8);
-	unsigned __int64 v0 = apThis->u8;
+	unsigned __int64 v0 = apThis->pElements;
 	if (v0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -67,7 +67,7 @@ void BSThreadStagesManager_dtor(Object* apThis)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
-	apThis->u8 = 0;
+	apThis->pElements = 0;
 	BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager = 0;
 	return;
 	}
@@ -85,13 +85,13 @@ void MemoryManager_UpdateInitState(void* a, void* b);
 void* BSThreadStages_ctor(void* object, uint32_t arg);
 }
 
-struct ObjectArray {
+struct BSThreadStagesManager {
     uint32_t count;
-    void** items;
+    void** pElements;
 };
 
-void BSThreadStagesManager_InitStages(ObjectArray* array, uint32_t index, uint32_t arg) {
-    void** slot = &array->items[index];
+void BSThreadStagesManager_InitStages(BSThreadStagesManager* array, uint32_t index, uint32_t arg) {
+    void** slot = &array->pElements[index];
     uint32_t savedArg = arg;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -109,32 +109,32 @@ void BSThreadStagesManager_InitStages(ObjectArray* array, uint32_t index, uint32
 namespace ns_BSThreadStagesManager_Reset {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* event);
 
-struct EventGroup
+struct BSThreadStages
 {
-    void**   events; // 0x00
-    uint32_t count;  // 0x08
+    void**   pElements; // 0x00
+    uint32_t uiNumElements;  // 0x08
 };
 
-struct Owner
+struct BSThreadStagesManager
 {
     void BSThreadStagesManager_Reset();
 
     uint64_t               unk00;
-    EventGroup** groups;     // 0x08
-    uint32_t               groupCount; // 0x10
+    BSThreadStages** pElements;     // 0x08
+    uint32_t               uiNumElements; // 0x10
 };
 
 // Resets every event of every group.
-void Owner::BSThreadStagesManager_Reset()
+void BSThreadStagesManager::BSThreadStagesManager_Reset()
 {
-    for (uint32_t i = 0; i < groupCount; ++i)
+    for (uint32_t i = 0; i < uiNumElements; ++i)
     {
-        EventGroup* group = groups[i];
+        BSThreadStages* group = pElements[i];
         if (group)
         {
-            for (uint32_t j = 0; j < group->count; ++j)
+            for (uint32_t j = 0; j < group->uiNumElements; ++j)
             {
-                ResetEvent(group->events[j]);
+                ResetEvent(group->pElements[j]);
             }
         }
     }
@@ -146,9 +146,9 @@ namespace ns_BSThreadStagesManager_Reset_uint {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
 extern "C" void* imp_ResetEvent;
 
-struct Container {
+struct BSThreadStagesManager {
     void* unk00;
-    void** items;
+    void** pElements;
 };
 
 struct Inner {
@@ -156,9 +156,9 @@ struct Inner {
     uint32_t count;
 };
 
-extern "C" void BSThreadStagesManager_Reset_uint(Container* self, uint32_t index)
+extern "C" void BSThreadStagesManager_Reset_uint(BSThreadStagesManager* self, uint32_t index)
 {
-    Inner* inner = static_cast<Inner*>(self->items[index]);
+    Inner* inner = static_cast<Inner*>(self->pElements[index]);
     if (inner != nullptr) {
         for (uint32_t i = 0; i < inner->count; ++i) {
             ResetEvent(inner->handles[i]);
@@ -171,20 +171,20 @@ extern "C" void BSThreadStagesManager_Reset_uint(Container* self, uint32_t index
 namespace ns_BSThreadStagesManager_Test {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void* handle, uint32_t milliseconds);
 
-struct BSThreadStagesManager_Test_Inner {
-    void** handles;
+struct BSThreadStages {
+    void** pElements;
 };
 
-struct BSThreadStagesManager_Test_Outer {
+struct BSThreadStagesManager {
     uint64_t unk00;
-    BSThreadStagesManager_Test_Inner** items;
+    BSThreadStages** pElements;
 };
 
-extern "C" bool BSThreadStagesManager_Test(BSThreadStagesManager_Test_Outer* self, uint32_t index, uint32_t handleIndex)
+extern "C" bool BSThreadStagesManager_Test(BSThreadStagesManager* self, uint32_t index, uint32_t handleIndex)
 {
-    BSThreadStagesManager_Test_Inner* inner = self->items[index];
+    BSThreadStages* inner = self->pElements[index];
     if (inner != nullptr) {
-        void* handle = inner->handles[handleIndex];
+        void* handle = inner->pElements[handleIndex];
         return WaitForSingleObject(handle, 0) == 0;
     }
     return true;
@@ -337,19 +337,19 @@ namespace ns_BSThreadStagesManager_Signal {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
 
 // src: reasoned; a group of event handles
-struct Group {
-    void** events;  // 00
+struct BSThreadStages {
+    void** pElements;  // 00
 };
 
-struct Pool {
+struct BSThreadStagesManager {
     void* unk00;               // 00
-    Group** groups;  // 08
+    BSThreadStages** pElements;  // 08
 };
 
 // src: Windows import (SetEvent); signals event j of group i. Name unknown.
-int BSThreadStagesManager_Signal(const Pool* pool, unsigned int group, unsigned int index)
+int BSThreadStagesManager_Signal(const BSThreadStagesManager* pool, unsigned int group, unsigned int index)
 {
-    return SetEvent(pool->groups[group]->events[index]);
+    return SetEvent(pool->pElements[group]->pElements[index]);
 }
 }   // namespace ns_BSThreadStagesManager_Signal
 
@@ -414,15 +414,15 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-struct Object
+struct BSThreadStages
 {
 };
 
-void BSThreadStages_dtor(Object* object);
+void BSThreadStages_dtor(BSThreadStages* object);
 
-void BSThreadStages_lambda_89f1a5d9_helper_func_cdecl(Object** slot)
+void BSThreadStages_lambda_89f1a5d9_helper_func_cdecl(BSThreadStages** slot)
 {
-    Object* object = *slot;
+    BSThreadStages* object = *slot;
     if (object)
     {
         BSThreadStages_dtor(object);
@@ -549,10 +549,10 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" int MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BSThreadStagesManager {
     uint8_t unk00[8];
-    void** data;
-    uint32_t count;
+    void** pElements;
+    uint32_t uiNumElements;
 };
 
 struct Inner {
@@ -560,14 +560,14 @@ struct Inner {
     uint32_t count;
 };
 
-extern "C" void BSThreadStagesManager_ForEach_lambda_89f1a5d9(Cls* self)
+extern "C" void BSThreadStagesManager_ForEach_lambda_89f1a5d9(BSThreadStagesManager* self)
 {
     uint32_t i = 0;
-    if (self->count <= 0) {
+    if (self->uiNumElements <= 0) {
         return;
     }
     do {
-        void** slot = &self->data[i];
+        void** slot = &self->pElements[i];
         Inner* inner = reinterpret_cast<Inner*>(*slot);
         if (inner != nullptr) {
             for (uint32_t j = 0; j < inner->count; ++j) {
@@ -589,7 +589,7 @@ extern "C" void BSThreadStagesManager_ForEach_lambda_89f1a5d9(Cls* self)
         }
         *slot = nullptr;
         ++i;
-    } while (i < self->count);
+    } while (i < self->uiNumElements);
 }
 }   // namespace ns_BSThreadStagesManager_ForEach_lambda_89f1a5d9
 
@@ -597,32 +597,32 @@ extern "C" void BSThreadStagesManager_ForEach_lambda_89f1a5d9(Cls* self)
 namespace ns_BSThreadStagesManager_ForEach_lambda_d32747a9 {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* event);
 
-struct EventGroup
+struct BSThreadStages
 {
-    void**   events; // 0x00
-    uint32_t count;  // 0x08
+    void**   pElements; // 0x00
+    uint32_t uiNumElements;  // 0x08
 };
 
-struct Owner
+struct BSThreadStagesManager
 {
     void BSThreadStagesManager_ForEach_lambda_d32747a9();
 
     uint64_t               unk00;
-    EventGroup** groups;     // 0x08
-    uint32_t               groupCount; // 0x10
+    BSThreadStages** pElements;     // 0x08
+    uint32_t               uiNumElements; // 0x10
 };
 
 // Resets every event of every group.
-void Owner::BSThreadStagesManager_ForEach_lambda_d32747a9()
+void BSThreadStagesManager::BSThreadStagesManager_ForEach_lambda_d32747a9()
 {
-    for (uint32_t i = 0; i < groupCount; ++i)
+    for (uint32_t i = 0; i < uiNumElements; ++i)
     {
-        EventGroup* group = groups[i];
+        BSThreadStages* group = pElements[i];
         if (group)
         {
-            for (uint32_t j = 0; j < group->count; ++j)
+            for (uint32_t j = 0; j < group->uiNumElements; ++j)
             {
-                ResetEvent(group->events[j]);
+                ResetEvent(group->pElements[j]);
             }
         }
     }
@@ -674,23 +674,23 @@ namespace ns_BSThreadStages_ctor {
 extern "C" void BSStaticArray_void_AllocateElements(void* self);
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* attr, int manualReset, int initialState, const char* name);
 
-struct Cls {
-    void** data;
-    uint32_t count;
+struct BSThreadStages {
+    void** pElements;
+    uint32_t uiNumElements;
 };
 
-extern "C" Cls* BSThreadStages_ctor(Cls* self, uint32_t count)
+extern "C" BSThreadStages* BSThreadStages_ctor(BSThreadStages* self, uint32_t count)
 {
-    self->count = count;
-    self->data = nullptr;
+    self->uiNumElements = count;
+    self->pElements = nullptr;
     BSStaticArray_void_AllocateElements(self);
-    if (self->count > 0) {
+    if (self->uiNumElements > 0) {
         uint32_t i = 0;
         do {
-            void** slot = &self->data[i];
+            void** slot = &self->pElements[i];
             *slot = CreateEventA(nullptr, 1, 0, nullptr);
             ++i;
-        } while (i < self->count);
+        } while (i < self->uiNumElements);
     }
     return self;
 }
@@ -752,28 +752,28 @@ extern "C" void* imp_CloseHandle;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void** data;
-    uint32_t count;
+struct BSThreadStages {
+    void** pElements;
+    uint32_t uiNumElements;
 };
 
-extern "C" void BSThreadStages_dtor(Cls* self)
+extern "C" void BSThreadStages_dtor(BSThreadStages* self)
 {
     uint32_t i = 0;
-    if (self->count > 0) {
+    if (self->uiNumElements > 0) {
         do {
-            void* handle = self->data[i];
+            void* handle = self->pElements[i];
             reinterpret_cast<void(*)(void*)>(imp_CloseHandle)(handle);
             ++i;
-        } while (i < self->count);
+        } while (i < self->uiNumElements);
     }
-    void** block = self->data;
+    void** block = self->pElements;
     if (block != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
-        self->data = nullptr;
+        self->pElements = nullptr;
     }
 }
 }   // namespace ns_BSThreadStages_dtor
@@ -903,15 +903,15 @@ namespace ns_BSThreadStages_Reset {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
 extern "C" void* imp_ResetEvent;
 
-struct EventList {
-    void** data;
-    uint32_t size;
+struct BSThreadStages {
+    void** pElements;
+    uint32_t uiNumElements;
 };
 
-extern "C" void BSThreadStages_Reset(EventList* self)
+extern "C" void BSThreadStages_Reset(BSThreadStages* self)
 {
-    for (uint32_t i = 0; i < self->size; ++i) {
-        ResetEvent(self->data[i]);
+    for (uint32_t i = 0; i < self->uiNumElements; ++i) {
+        ResetEvent(self->pElements[i]);
     }
 }
 }   // namespace ns_BSThreadStages_Reset
@@ -920,14 +920,14 @@ extern "C" void BSThreadStages_Reset(EventList* self)
 namespace ns_BSThreadStages_Test {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 
-struct Events {
-    void** handles;  // 00
+struct BSThreadStages {
+    void** pElements;  // 00
 };
 
 // src: Windows import (WaitForSingleObject with a zero timeout); true when event i is signalled. Name unknown.
-bool BSThreadStages_Test(const Events* events, unsigned int i)
+bool BSThreadStages_Test(const BSThreadStages* events, unsigned int i)
 {
-    void* const& handle = events->handles[i];
+    void* const& handle = events->pElements[i];
     return WaitForSingleObject(handle, 0) == 0;
 }
 }   // namespace ns_BSThreadStages_Test

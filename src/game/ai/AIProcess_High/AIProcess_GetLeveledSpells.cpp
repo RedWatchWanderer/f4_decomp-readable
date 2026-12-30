@@ -24,24 +24,24 @@ public:
 };
 
 // src: modding community (actor base spell-list storage)
-struct SpellListData {
-    SpellItem** spells;
-    TESLevSpell** leveledSpells;
-    class TESShout** shouts;
-    unsigned int spellCount;
-    unsigned int leveledSpellCount;
+struct SpellData {
+    SpellItem** pSpellsA;
+    TESLevSpell** pLevSpellsA;
+    class TESShout** pShoutsA;
+    unsigned int uiNumSpells;
+    unsigned int uiNumLevSpells;
 };
 
 class TESActorBase {
 public:
     // src: PC_PDB_2019 TESActorBase: TESSpellList is at 0xe8, and its pSpellData is at +8.
     std::aligned_storage<0xf0, 8>::type precedingComponents;
-    SpellListData* pSpellData;
+    SpellData* pSpellData;
 
     TESLevSpell* GetLeveledSpell(size_t index) const
     {
-        return pSpellData && static_cast<unsigned int>(index) < pSpellData->leveledSpellCount
-                   ? pSpellData->leveledSpells[index]
+        return pSpellData && static_cast<unsigned int>(index) < pSpellData->uiNumLevSpells
+                   ? pSpellData->pLevSpellsA[index]
                    : 0;
     }
 };

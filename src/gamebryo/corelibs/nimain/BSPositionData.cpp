@@ -71,25 +71,25 @@ void BSPositionData_RegisterStreamables(void)
 
 // @f4 0x141baa2d0
 namespace ns_BSPositionData_SaveBinary {
-struct BinaryOutput {
-    virtual ~BinaryOutput();
+struct NiBinaryStream {
+    virtual ~NiBinaryStream();
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5();
     virtual size_t DoWrite(const void* data, size_t size) = 0;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     void Write(const void* data, size_t size) {
-        position += DoWrite(data, size);
+        m_uiAbsoluteCurrentPos += DoWrite(data, size);
     }
 };
 
 class NiStream {
 public:
     uint8_t unknown00[0x3a0];
-    BinaryOutput* output;
+    NiBinaryStream* output;
 };
 
 class NiExtraData {
@@ -202,25 +202,25 @@ void* BSPositionData_CreateObject()
 
 // @f4 0x141baa530
 namespace ns_BSPositionData_dtor {
-struct Object;
+struct BSPositionData;
 
-struct Object
+struct BSPositionData
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 pData;
+	unsigned __int64 pSkinningData;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSPositionData_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void NiExtraData_dtor(Object*);
+void NiExtraData_dtor(BSPositionData*);
 
-void BSPositionData_dtor(Object* apThis)
+void BSPositionData_dtor(BSPositionData* apThis)
 {
-	unsigned __int64 u182 = apThis->u18;
+	unsigned __int64 u182 = apThis->pData;
 	apThis->pVtable = BSPositionData_vftable;
 	if (u182)
 	{
@@ -230,7 +230,7 @@ void BSPositionData_dtor(Object* apThis)
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
 	}
-	unsigned __int64 u202 = apThis->u20;
+	unsigned __int64 u202 = apThis->pSkinningData;
 	if (u202)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -245,15 +245,15 @@ void BSPositionData_dtor(Object* apThis)
 
 // @f4 0x141baa5d0
 namespace ns_BSPositionData_CreateFromEarlyVersion {
-struct Arg1;
+struct NiStream;
 struct Local10;
-class Type2_398;
-struct Result2;
+class NiBinaryStream;
+struct BSPositionData;
 
-struct Arg1
+struct NiStream
 {
 	char pad00[0x398];
-	Type2_398* p398;
+	NiBinaryStream* m_pkIstr;
 };
 
 struct Local10
@@ -262,7 +262,7 @@ struct Local10
 	char pad04[0x4];
 };
 
-class Type2_398
+class NiBinaryStream
 {
 
 public:
@@ -272,17 +272,17 @@ public:
 	virtual void V3();
 	virtual void V4();
 	virtual unsigned __int64 V5(void*, unsigned int);
-	unsigned __int64 u8;
+	unsigned __int64 m_uiAbsoluteCurrentPos;
 };
 
-struct Result2
+struct BSPositionData
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 pData;
+	unsigned __int64 pSkinningData;
 	unsigned __int64 u28;
-	unsigned int u30;
+	unsigned int uiUsers;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -290,34 +290,34 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char BSPositionData_TagS[];
 extern void* BSPositionData_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void NiExtraData_ctor_BSFixedString(Result2*, void*);
-void BSPositionData_LoadData(Result2*, Arg1*, unsigned int);
-void NiObjectNET_AddExtraData(unsigned __int64, Result2*);
+void NiExtraData_ctor_BSFixedString(BSPositionData*, void*);
+void BSPositionData_LoadData(BSPositionData*, NiStream*, unsigned int);
+void NiObjectNET_AddExtraData(unsigned __int64, BSPositionData*);
 
-Result2* BSPositionData_CreateFromEarlyVersion(unsigned __int64 auiArg0, Arg1* apArg1)
+BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 auiArg0, NiStream* apArg1)
 {
 	Local10 kLocal10;
-	Type2_398* p3982 = apArg1->p398;
+	NiBinaryStream* p3982 = apArg1->m_pkIstr;
 	kLocal10.u0 = 0;
 	unsigned __int64 r0 = p3982->V5(&kLocal10, 4);
-	p3982->u8 = p3982->u8 + r0;
-	Result2* v2;
+	p3982->m_uiAbsoluteCurrentPos = p3982->m_uiAbsoluteCurrentPos + r0;
+	BSPositionData* v2;
 	if (kLocal10.u0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result2* r2 = static_cast<Result2*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
-	Result2* v1;
+	BSPositionData* r2 = static_cast<BSPositionData*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
+	BSPositionData* v1;
 	if (r2)
 	{
 	NiExtraData_ctor_BSFixedString(r2, BSPositionData_TagS);
-	r2->u18 = 0;
+	r2->pData = 0;
 	r2->pVtable = BSPositionData_vftable;
-	r2->u20 = 0;
+	r2->pSkinningData = 0;
 	r2->u28 = 0;
-	r2->u30 = 1;
+	r2->uiUsers = 1;
 	v1 = r2;
 	}
 	else
@@ -370,7 +370,7 @@ extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 struct HalfPoint {
   unsigned short x, y, z;
 };
-struct VertexLayout {
+struct VertexDescInfo {
   unsigned stride, position, normal, skin;
 };
 struct SkinVertex {
@@ -388,7 +388,7 @@ extern BSPositionData *BSPositionData_ctor_uint(void *, unsigned, unsigned);
 BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *vertices,
                               const unsigned short *indices,
                               unsigned vertexCount, unsigned indexCount,
-                              const VertexLayout &layout, bool copySkin) {
+                              const VertexDescInfo &layout, bool copySkin) {
   const unsigned vertexWords = 6 * vertexCount;
   const unsigned totalWords = 6 * vertexCount + indexCount;
   const unsigned skinWords = 12 * vertexCount;
@@ -544,29 +544,29 @@ void NiStreamSaveBinary<uint16_t>(NiStream& stream, uint16_t* values, uint32_t c
 
 // @f4 0x141baab80
 namespace ns_BSPositionData_ctor {
-struct Object;
+struct BSPositionData;
 
-struct Object
+struct BSPositionData
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 pData;
+	unsigned __int64 pSkinningData;
 	unsigned __int64 u28;
-	unsigned int u30;
+	unsigned int uiUsers;
 };
 
 extern char BSPositionData_TagS[];
 extern void* BSPositionData_vftable[];
-void NiExtraData_ctor_BSFixedString(Object*, void*);
+void NiExtraData_ctor_BSFixedString(BSPositionData*, void*);
 
-Object* BSPositionData_ctor(Object* apThis)
+BSPositionData* BSPositionData_ctor(BSPositionData* apThis)
 {
 	NiExtraData_ctor_BSFixedString(apThis, BSPositionData_TagS);
-	apThis->u30 = 1;
+	apThis->uiUsers = 1;
 	apThis->pVtable = BSPositionData_vftable;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->pData = 0;
+	apThis->pSkinningData = 0;
 	apThis->u28 = 0;
 	return apThis;
 }
@@ -625,30 +625,30 @@ bool BSPositionData_KeepForExport(const BSPositionData*)
 
 // @f4 0x141baac40
 namespace ns_BSPositionData_QDataForWrite {
-struct UnkObject {
+struct BSPositionData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+    uint64_t m_kName;
+    void* pData;
 };
 
-void* BSPositionData_QDataForWrite(UnkObject* self) {
-    return self->unk18;
+void* BSPositionData_QDataForWrite(BSPositionData* self) {
+    return self->pData;
 }
 }   // namespace ns_BSPositionData_QDataForWrite
 
 // @f4 0x141baac50
 namespace ns_BSPositionData_QSkinningDataForWrite {
-struct UnkObject {
+struct BSPositionData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t m_kName;
+    uint64_t pData;
+    void* pSkinningData;
 };
 
-void* BSPositionData_QSkinningDataForWrite(UnkObject* self) {
-    return self->unk20;
+void* BSPositionData_QSkinningDataForWrite(BSPositionData* self) {
+    return self->pSkinningData;
 }
 }   // namespace ns_BSPositionData_QSkinningDataForWrite
 

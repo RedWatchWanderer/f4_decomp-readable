@@ -198,7 +198,7 @@ struct Member8
 	char data[0x38];
 };
 
-struct Object
+struct BSGFxDisplayObject
 {
 	void** pVtable;
 	Member8 k8;
@@ -208,7 +208,7 @@ struct Object
 void BSGFxObject_ctor(void* apThis);
 extern void* BSGFxDisplayObject_vftable[];
 
-Object* BSGFxDisplayObject_ctor(Object* apThis)
+BSGFxDisplayObject* BSGFxDisplayObject_ctor(BSGFxDisplayObject* apThis)
 {
 	BSGFxObject_ctor(&apThis->k8);
 	apThis->pVtable = BSGFxDisplayObject_vftable;
@@ -397,21 +397,21 @@ uint8_t* BSGFxDisplayObject_CreateChildDisplayObject(uint8_t* a0, uint8_t* a1, u
 
 // @f4 0x14210d600
 namespace ns_BSGFxDisplayObject_GotoAndPlay {
-struct Object;
+struct BSGFxDisplayObject;
 
-struct Object
+struct BSGFxDisplayObject
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pObjectInterface;
 	char pad10[0x8];
-	unsigned __int64 u18;
+	unsigned __int64 mValue;
 };
 
 void Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_char(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
-void BSGFxDisplayObject_GotoAndPlay(Object* apThis, unsigned __int64 auiArg1)
+void BSGFxDisplayObject_GotoAndPlay(BSGFxDisplayObject* apThis, unsigned __int64 auiArg1)
 {
-	Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_char(apThis->u8, apThis->u18, auiArg1, 0);
+	Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_char(apThis->pObjectInterface, apThis->mValue, auiArg1, 0);
 }
 }   // namespace ns_BSGFxDisplayObject_GotoAndPlay
 
@@ -420,39 +420,39 @@ namespace ns_BSGFxDisplayObject_GotoAndStop {
 void Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_char(void* target, void* context, void* value, bool flag);
 
 // Reasoned: forwards the value to the target at 0x08 with the context at 0x18 (flag set).
-struct BSGFxDisplayObject_GotoAndStop_Owner
+struct BSGFxDisplayObject
 {
     void BSGFxDisplayObject_GotoAndStop(void* value);
 
     uint64_t unk00;
-    void*    target;  // 0x08
+    void*    pObjectInterface;  // 0x08
     uint64_t unk10;
-    void*    context; // 0x18
+    void*    mValue; // 0x18
 };
 
-void BSGFxDisplayObject_GotoAndStop_Owner::BSGFxDisplayObject_GotoAndStop(void* value)
+void BSGFxDisplayObject::BSGFxDisplayObject_GotoAndStop(void* value)
 {
-    Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_char(target, context, value, true);
+    Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_char(pObjectInterface, mValue, value, true);
 }
 }   // namespace ns_BSGFxDisplayObject_GotoAndStop
 
 // @f4 0x14210d640
 namespace ns_BSGFxDisplayObject_GotoAndPlayI {
-struct Object;
+struct BSGFxDisplayObject;
 
-struct Object
+struct BSGFxDisplayObject
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pObjectInterface;
 	char pad10[0x8];
-	unsigned __int64 u18;
+	unsigned __int64 mValue;
 };
 
 void Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(unsigned __int64, unsigned __int64, unsigned int, unsigned int);
 
-void BSGFxDisplayObject_GotoAndPlayI(Object* apThis, unsigned int auiArg1)
+void BSGFxDisplayObject_GotoAndPlayI(BSGFxDisplayObject* apThis, unsigned int auiArg1)
 {
-	Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(apThis->u8, apThis->u18, (unsigned int)auiArg1, 0);
+	Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(apThis->pObjectInterface, apThis->mValue, (unsigned int)auiArg1, 0);
 }
 }   // namespace ns_BSGFxDisplayObject_GotoAndPlayI
 
@@ -461,19 +461,19 @@ namespace ns_BSGFxDisplayObject_GotoAndStopI {
 void Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(void* target, void* context, uint32_t value, bool flag);
 
 // Reasoned: forwards the value to the target at 0x08 with the context at 0x18 (flag set).
-struct BSGFxDisplayObject_GotoAndStopI_Owner
+struct BSGFxDisplayObject
 {
     void BSGFxDisplayObject_GotoAndStopI(uint32_t value);
 
     uint64_t unk00;
-    void*    target;  // 0x08
+    void*    pObjectInterface;  // 0x08
     uint64_t unk10;
-    void*    context; // 0x18
+    void*    mValue; // 0x18
 };
 
-void BSGFxDisplayObject_GotoAndStopI_Owner::BSGFxDisplayObject_GotoAndStopI(uint32_t value)
+void BSGFxDisplayObject::BSGFxDisplayObject_GotoAndStopI(uint32_t value)
 {
-    Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(target, context, value, true);
+    Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(pObjectInterface, mValue, value, true);
 }
 }   // namespace ns_BSGFxDisplayObject_GotoAndStopI
 
@@ -496,7 +496,7 @@ struct TextSource {
     void* context;
 };
 
-class TextSink {
+class BSGFxDisplayObject {
 public:
     bool BSGFxDisplayObject_SetText(const char* text);
 
@@ -509,7 +509,7 @@ bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* heap, void* context, co
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* data, TextBuffer* buffer, void* owner);
 bool Scaleform_GFx_Value_ObjectInterface_SetText(void* heap, void* context, const char* tag, int flags);
 
-bool TextSink::BSGFxDisplayObject_SetText(const char* text)
+bool BSGFxDisplayObject::BSGFxDisplayObject_SetText(const char* text)
 {
     if (text && *text) {
         TextSource* src = &source;
@@ -527,7 +527,7 @@ bool TextSink::BSGFxDisplayObject_SetText(const char* text)
 // @f4 0x14210d730
 namespace ns_BSGFxDisplayObject_SetTextHTML {
 struct Object;
-struct Object2;
+struct BSGFxDisplayObject;
 struct Object3;
 
 struct Object
@@ -535,12 +535,12 @@ struct Object
     unsigned char m0; // +0x0
 };
 
-struct Object2
+struct BSGFxDisplayObject
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* pObjectInterface; // +0x8
     uint8_t pad10[0x8];
-    void* m18; // +0x18
+    void* mValue; // +0x18
 };
 
 struct Object3
@@ -564,14 +564,14 @@ unsigned char Scaleform_GFx_Value_ObjectInterface_SetMember(void*, void*, const 
 int Scaleform_GFx_Value_ObjectInterface_SetText(void*, void*, const char*, unsigned char);
 void* BSGFxObject_CreateManagedString(void*, void*, Object*);
 
-int BSGFxDisplayObject_SetTextHTML(Object2* apArg1, Object* apArg2)
+int BSGFxDisplayObject_SetTextHTML(BSGFxDisplayObject* apArg1, Object* apArg2)
 {
     {
         StackObj30 tmp;
         if (apArg2 != 0 && apArg2->m0 != 0)
         {
-            void* result = BSGFxObject_CreateManagedString(&apArg1->m8, &tmp, apArg2);
-            Object3* sub = (Object3*)&apArg1->m8;
+            void* result = BSGFxObject_CreateManagedString(&apArg1->pObjectInterface, &tmp, apArg2);
+            Object3* sub = (Object3*)&apArg1->pObjectInterface;
             unsigned char result2 = Scaleform_GFx_Value_ObjectInterface_SetMember(sub->m0, sub->m10, "htmlText", result, ((sub->m8 & 0x8f) == 0xa));
             if ((((uint8_t)(tmp.m8 >> 6) & 1)) != 0)
             {
@@ -580,7 +580,7 @@ int BSGFxDisplayObject_SetTextHTML(Object2* apArg1, Object* apArg2)
             return result2;
         }
     }
-    return Scaleform_GFx_Value_ObjectInterface_SetText(apArg1->m8, apArg1->m18, " ", 1);
+    return Scaleform_GFx_Value_ObjectInterface_SetText(apArg1->pObjectInterface, apArg1->mValue, " ", 1);
 }
 }   // namespace ns_BSGFxDisplayObject_SetTextHTML
 
@@ -592,7 +592,7 @@ struct Inner
     void* value; // 0x60
 };
 
-struct Object
+struct BSGFxDisplayObject
 {
     void* BSGFxDisplayObject_GetDisplayObject() const;
 
@@ -601,7 +601,7 @@ struct Object
 };
 
 // Returns the inner object's value.
-void* Object::BSGFxDisplayObject_GetDisplayObject() const
+void* BSGFxDisplayObject::BSGFxDisplayObject_GetDisplayObject() const
 {
     return inner->value;
 }
@@ -640,14 +640,14 @@ struct Holder {
     Node* unk60;
 };
 
-struct Root {
+struct BSGFxDisplayObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pObjectInterface;
     uint64_t unk10;
     Holder* unk18;
 };
 
-extern "C" float BSGFxDisplayObject_GetBlendedAlpha(Root* self)
+extern "C" float BSGFxDisplayObject_GetBlendedAlpha(BSGFxDisplayObject* self)
 {
     float result = real_3f800000;
     Node* node = self->unk18->unk60;
@@ -804,22 +804,22 @@ inline float Abs(float value)
 }
 
 // The object whose cached value is updated.  src: reasoned name
-struct CachedValueObject {
+struct BSGFxDisplayObjectScopedUpdate {
     uint8_t m_pad000[0x20];
-    double m_dField20;    // +0x20
+    double BeginningDisplayInfo_Rotation;    // +0x20
     uint8_t m_pad028[0xd8];
-    double m_dField100;   // +0x100
+    double DisplayInfoUpdate_Rotation;   // +0x100
     uint8_t m_pad108[0xbc];
-    uint16_t m_uFlags1c4; // +0x1c4
+    uint16_t DisplayInfoUpdate_VarsSet; // +0x1c4
 };
 
 // Updates the cached value when it changes by more than the tolerance.
 // src: reasoned name
-void BSGFxDisplayObjectScopedUpdate_SetRotation(CachedValueObject* self, float value)
+void BSGFxDisplayObjectScopedUpdate_SetRotation(BSGFxDisplayObjectScopedUpdate* self, float value)
 {
-    if (Abs(value - (float)self->m_dField20) > real_38d1b717) {
-        self->m_uFlags1c4 |= 4;
-        self->m_dField100 = value;
+    if (Abs(value - (float)self->BeginningDisplayInfo_Rotation) > real_38d1b717) {
+        self->DisplayInfoUpdate_VarsSet |= 4;
+        self->DisplayInfoUpdate_Rotation = value;
     }
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetRotation
@@ -845,25 +845,25 @@ extern "C" void BSGFxDisplayObjectScopedUpdate_SetVisible(BSGFxDisplayObjectScop
 namespace ns_BSGFxDisplayObjectScopedUpdate_SetXRotation {
 extern float real_38d1b717;
 
-struct Object
+struct BSGFxDisplayObjectScopedUpdate
 {
     uint8_t unknown000[0x48];
-    double value048;
+    double BeginningDisplayInfo_XRotation;
     uint8_t unknown050[0xd8];
-    double value128;
+    double DisplayInfoUpdate_XRotation;
     uint8_t unknown130[0x94];
-    uint16_t flags1c4;
+    uint16_t DisplayInfoUpdate_VarsSet;
 };
 
-void BSGFxDisplayObjectScopedUpdate_SetXRotation(Object* object, float secondValue)
+void BSGFxDisplayObjectScopedUpdate_SetXRotation(BSGFxDisplayObjectScopedUpdate* object, float secondValue)
 {
-    double firstValue = object->value048;
+    double firstValue = object->BeginningDisplayInfo_XRotation;
     float diff = secondValue - (float)firstValue;
     diff = diff < 0 ? -diff : diff;
     if (diff > real_38d1b717)
     {
-        object->flags1c4 |= 0x100;
-        object->value128 = secondValue;
+        object->DisplayInfoUpdate_VarsSet |= 0x100;
+        object->DisplayInfoUpdate_XRotation = secondValue;
     }
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_SetXRotation
@@ -1036,19 +1036,19 @@ void* BSGFxDisplayObject::Destroy(unsigned int flags)
 
 // @f4 0x14210e650
 namespace ns_Scaleform_GFx_Value_AttachMovie {
-struct Object;
+struct Value;
 
-struct Object
+struct Value
 {
-	unsigned __int64 u0;
+	unsigned __int64 pObjectInterface;
 	char pad08[0x8];
-	unsigned __int64 u10;
+	unsigned __int64 mValue;
 };
 
 void Scaleform_GFx_Value_ObjectInterface_AttachMovie(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-void Scaleform_GFx_Value_AttachMovie(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+void Scaleform_GFx_Value_AttachMovie(Value* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_Value_ObjectInterface_AttachMovie(apThis->u0, apThis->u10, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_Value_ObjectInterface_AttachMovie(apThis->pObjectInterface, apThis->mValue, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
 }
 }   // namespace ns_Scaleform_GFx_Value_AttachMovie

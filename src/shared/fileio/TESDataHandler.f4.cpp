@@ -1240,28 +1240,28 @@ public:
     uint8_t data[0x1b0];
 };
 
-struct ScrapBuffer
+struct AutoScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
-struct RecordHeader
+struct FORM
 {
-    uint32_t type;
-    uint32_t size;
-    uint32_t label;
-    uint32_t id;
+    uint32_t form;
+    uint32_t length;
+    uint32_t flags;
+    uint32_t iFormID;
 };
 
 struct TESFile
 {
     uint8_t unk000[0x70];
     char filename[0x22c];        // +0x70
-    RecordHeader current;        // +0x29c
+    FORM current;        // +0x29c
     uint8_t unk2ac[0x2b8 - 0x2ac];
     uint32_t chunkSize;          // +0x2b8
 
-    RecordHeader* GetCurrent() { return &current; }
+    FORM* GetCurrent() { return &current; }
 };
 
 extern uint32_t formEnumString_2_iFormString;
@@ -1277,8 +1277,8 @@ TESFile* TESFile_GetIndexFile(TESFile* file, uint32_t index);
 void TESFile_AdjustFormIDFileIndex(TESFile* file, uint32_t* formID);
 uint32_t TESFile_GetTESChunk(TESFile* file);
 bool TESFile_GetChunkData_char(TESFile* file, char* out);
-void MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, size_t size, uint32_t align);
-void MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, size_t size, uint32_t align);
+void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 void TESForm_GetFormTypeFromFormString(uint32_t type);
 
 class TESDataHandler_RunCellEditorIDLookUp_
@@ -1343,13 +1343,13 @@ void TESDataHandler_RunCellEditorIDLookUp_::ListCells(std::function<void(const c
             continue;
 
         bool found = false;
-        RecordHeader* header;
+        FORM* header;
         while ((header = file->GetCurrent()) != 0 && !found)
         {
             bool ok;
-            if (header->type == formEnumString_2_iFormString)
+            if (header->form == formEnumString_2_iFormString)
             {
-                if (header->id == 0 && header->label == formEnumString_74_iFormString)
+                if (header->iFormID == 0 && header->flags == formEnumString_74_iFormString)
                 {
                     found = true;
                     ok = TESFile_NextForm(file, found);
@@ -1369,10 +1369,10 @@ void TESDataHandler_RunCellEditorIDLookUp_::ListCells(std::function<void(const c
         while ((header = file->GetCurrent()) != 0)
         {
             bool ok;
-            uint32_t type = header->type;
+            uint32_t type = header->form;
             if (type == formEnumString_74_iFormString)
             {
-                uint32_t formID = header->id;
+                uint32_t formID = header->iFormID;
                 TESFile* owner = TESFile_GetIndexFile(file, (formID >> 24) + 1);
                 if (!owner)
                     owner = file;
@@ -1384,9 +1384,9 @@ void TESDataHandler_RunCellEditorIDLookUp_::ListCells(std::function<void(const c
                 if (TESFile_GetTESChunk(file) == 0x44494445)
                 {
                     int size = file->chunkSize + 1;
-                    ScrapBuffer buffer;
+                    AutoScrapBuffer buffer;
                     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, 8);
-                    char* text = buffer.data;
+                    char* text = buffer.pPtr;
                     memset(text, 0, size);
                     TESFile_GetChunkData_char(file, text);
                     callback(text, file->filename);
@@ -1396,12 +1396,12 @@ void TESDataHandler_RunCellEditorIDLookUp_::ListCells(std::function<void(const c
             }
             else if (type == formEnumString_2_iFormString)
             {
-                switch (header->id)
+                switch (header->iFormID)
                 {
                 case 0:
-                    if (header->label != formEnumString_74_iFormString)
+                    if (header->flags != formEnumString_74_iFormString)
                     {
-                        TESForm_GetFormTypeFromFormString(header->label);
+                        TESForm_GetFormTypeFromFormString(header->flags);
                         goto next;
                     }
                     ok = TESFile_NextForm(file, true);
@@ -2320,21 +2320,21 @@ public:
 };
 class BGSProjectile : public TESBoundObject {};
 class TESWorldSpace;
-class InstanceData {
+class TBO_InstanceData {
 public:
-    virtual ~InstanceData();
-    long refCount;
+    virtual ~TBO_InstanceData();
+    long uiRefCount;
     void DecRefCount() {
-        unsigned remaining = _InterlockedDecrement(&refCount);
+        unsigned remaining = _InterlockedDecrement(&uiRefCount);
         if (remaining == 0)
             delete this;
     }
 };
 struct WeaponInstance {
     void* object;
-    InstanceData* instance;
+    TBO_InstanceData* instance;
     ~WeaponInstance() {
-        InstanceData* old = instance;
+        TBO_InstanceData* old = instance;
         if (old)
             old->DecRefCount();
     }
@@ -6410,24 +6410,24 @@ __forceinline void BSFree(void* p) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
 }
 
-struct FixedStr {
-    uint64_t data;
-    __forceinline ~FixedStr() {
+struct BSFixedString {
+    uint64_t pData;
+    __forceinline ~BSFixedString() {
         BSFixedString_dtor(this);
     }
 };
 
-struct StreamObj {
-    virtual ~StreamObj();
+struct Stream {
+    virtual ~Stream();
     uint32_t unk08;
     volatile long refFlags;
 };
 
 struct StreamPtr {
-    StreamObj* ptr;
+    Stream* ptr;
 
     __forceinline ~StreamPtr() {
-        StreamObj* p = ptr;
+        Stream* p = ptr;
         if (p) {
             long cur = p->refFlags;
             long prev;
@@ -6445,7 +6445,7 @@ struct StreamPtr {
 };
 
 struct ScatterEntry {
-    FixedStr key;
+    BSFixedString key;
     StreamPtr value;
     ScatterEntry* next;
 
@@ -6454,7 +6454,7 @@ struct ScatterEntry {
     }
 };
 
-typedef void (*Callback)(const FixedStr&, const StreamPtr&);
+typedef void (*Callback)(const BSFixedString&, const StreamPtr&);
 
 struct ScatterTableBase {
     uint32_t flagsOrReserved;

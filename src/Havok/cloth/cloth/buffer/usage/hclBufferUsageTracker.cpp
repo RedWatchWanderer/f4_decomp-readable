@@ -10,20 +10,20 @@
 
 // @f4 0x141fb0350
 namespace ns_hclBufferUsageTracker_trackClothDataBufferUsage {
-struct Element
+struct BufferTracker
 {
     uint8_t unk00[0x128];
 };
 
-struct BuildContext
+struct hclBufferUsageTracker
 {
     uint64_t unk00;
-    Element* elements;
+    BufferTracker* elements;
     int32_t count;
     int32_t selection;
 };
 
-struct Object
+struct hclOperator
 {
     virtual void unk00();
     virtual void unk08();
@@ -32,70 +32,70 @@ struct Object
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38(BuildContext* context);
+    virtual void unk38(hclBufferUsageTracker* context);
 };
 
-struct Record
+struct BufferAccess
 {
-    int32_t id;
+    int32_t m_bufferIndex;
     uint8_t unk04[0x0c];
 };
 
-struct Item
+struct hclClothState
 {
     uint8_t unk00[0x18];
-    int32_t* indices;
-    int32_t indexCount;
+    int32_t* m_operators_m_data;
+    int32_t m_operators_m_size;
     uint8_t unk24[4];
-    Record* records;
-    int32_t recordCount;
+    BufferAccess* m_usedBuffers_m_data;
+    int32_t m_usedBuffers_m_size;
 };
 
-struct Root
+struct hclClothData
 {
     uint8_t unk00[0x48];
-    Object** objects;
+    hclOperator** m_operators_m_data;
     uint8_t unk50[8];
-    Item** items;
-    int32_t count;
+    hclClothState** m_clothStateDatas_m_data;
+    int32_t m_clothStateDatas_m_size;
 };
 
 struct Database
 {
-    void (**unk00)(Database*, Element*, int32_t);
+    void (**unk00)(Database*, BufferTracker*, int32_t);
 };
 
 extern Database hkContainerHeapAllocator_s_alloc;
 
-void hclBufferUsageTracker_ctor(BuildContext* context, Root* root);
-void hclBufferUsageTracker_getBufferUsageResult(BuildContext* context, int32_t id, void* data);
-void hclBufferUsageTracker_BufferTracker_dtor(Element* element);
+void hclBufferUsageTracker_ctor(hclBufferUsageTracker* context, hclClothData* root);
+void hclBufferUsageTracker_getBufferUsageResult(hclBufferUsageTracker* context, int32_t id, void* data);
+void hclBufferUsageTracker_BufferTracker_dtor(BufferTracker* element);
 
-void hclBufferUsageTracker_trackClothDataBufferUsage(Root* root)
+void hclBufferUsageTracker_trackClothDataBufferUsage(hclClothData* root)
 {
-    for (int32_t index = 0; index < root->count; ++index)
+    for (int32_t index = 0; index < root->m_clothStateDatas_m_size; ++index)
     {
-        Item* item = root->items[index];
-        BuildContext context;
+        hclClothState* item = root->m_clothStateDatas_m_data[index];
+        hclBufferUsageTracker context;
         hclBufferUsageTracker_ctor(&context, root);
 
-        for (int32_t i = 0; i < item->indexCount; ++i)
+        for (int32_t i = 0; i < item->m_operators_m_size; ++i)
         {
-            int32_t objectIndex = item->indices[i];
-            Object* object = root->objects[objectIndex];
+            int32_t objectIndex = item->m_operators_m_data[i];
+            hclOperator* object = root->m_operators_m_data[objectIndex];
             object->unk38(&context);
         }
 
-        for (int32_t i = 0; i < item->recordCount; ++i)
+        for (int32_t i = 0; i < item->m_usedBuffers_m_size; ++i)
         {
-            Record* record = &item->records[i];
-            hclBufferUsageTracker_getBufferUsageResult(&context, record->id, &record->unk04);
+            BufferAccess* record = &item->m_usedBuffers_m_data[i];
+            hclBufferUsageTracker_getBufferUsageResult(&context, record->m_bufferIndex, &record->unk04);
         }
 
         int32_t remaining = context.count - 1;
         if (remaining >= 0)
         {
-            Element* element = &context.elements[remaining];
+            BufferTracker* element = &context.elements[remaining];
             do
             {
                 hclBufferUsageTracker_BufferTracker_dtor(element);
@@ -107,7 +107,7 @@ void hclBufferUsageTracker_trackClothDataBufferUsage(Root* root)
         int32_t selection = context.selection;
         context.count = 0;
         if (selection >= 0)
-            hkContainerHeapAllocator_s_alloc.unk00[4](&hkContainerHeapAllocator_s_alloc, context.elements, (selection & 0x3fffffff) * static_cast<int32_t>(sizeof(Element)));
+            hkContainerHeapAllocator_s_alloc.unk00[4](&hkContainerHeapAllocator_s_alloc, context.elements, (selection & 0x3fffffff) * static_cast<int32_t>(sizeof(BufferTracker)));
     }
 }
 }   // namespace ns_hclBufferUsageTracker_trackClothDataBufferUsage
@@ -362,13 +362,13 @@ void hclBufferUsageTracker_flagTrianglesRead(const char* object, int index)
 
 // @f4 0x141fb0730
 namespace ns_hclBufferUsageTracker_getClothData {
-struct Object
+struct hclBufferUsageTracker
 {
     uint64_t value; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
-uint64_t hclBufferUsageTracker_getClothData(const Object* object)
+uint64_t hclBufferUsageTracker_getClothData(const hclBufferUsageTracker* object)
 {
     return object->value;
 }
@@ -470,32 +470,32 @@ struct BitField
     int pad14;
 };
 
-struct SubEntry
+struct hkBitField
 {
-    BitField bits;
+    BitField m_storage;
 };
 
-struct Entry128
+struct BufferTracker
 {
     unsigned char pad000[0x60];
-    SubEntry subEntries[8];
+    hkBitField subEntries[8];
     unsigned char pad120[0x8];
 };
 
-struct BitTable
+struct hclBufferUsageTracker
 {
     hkBool hclBufferUsageTracker_isReadBeforeWrite(int a_index, int a_subIndex) const;
 
     void* unk00;
-    Entry128* entries;
+    BufferTracker* entries;
 };
 
-hkBool BitTable::hclBufferUsageTracker_isReadBeforeWrite(int a_index, int a_subIndex) const
+hkBool hclBufferUsageTracker::hclBufferUsageTracker_isReadBeforeWrite(int a_index, int a_subIndex) const
 {
-    const Entry128* entry = &entries[a_index];
-    int numBits = entry->subEntries[a_subIndex].bits.numBits;
+    const BufferTracker* entry = &entries[a_index];
+    int numBits = entry->subEntries[a_subIndex].m_storage.numBits;
     for (int i = 0; i < numBits; ++i) {
-        if ((entry->subEntries[a_subIndex].bits.words[i >> 5] >> (i & 0x1f)) & 1) {
+        if ((entry->subEntries[a_subIndex].m_storage.words[i >> 5] >> (i & 0x1f)) & 1) {
             return true;
         }
     }
@@ -593,20 +593,20 @@ struct Bool {
     Bool(char b) : value(b) {}
 };
 
-struct Item {
+struct BufferTracker {
     char unused0[0x120];
     char dirty;
     char unused121[7];
 };
 
-struct Table {
+struct hclBufferUsageTracker {
     void* unused0;
-    Item* items;
+    BufferTracker* items;
     Bool hclBufferUsageTracker_areTrianglesRead(int index) const;
 };
 
 // Returns, as a one-byte boolean by value, the dirty flag of item `index` of the 0x128-byte item table.
-Bool Table::hclBufferUsageTracker_areTrianglesRead(int index) const
+Bool hclBufferUsageTracker::hclBufferUsageTracker_areTrianglesRead(int index) const
 {
     return Bool(items[index].dirty);
 }
@@ -864,11 +864,11 @@ void* hclBufferUsageTracker_BufferTracker_scalar_deleting_dtor(void* p, uint32_t
 namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate {
 
 // A 0x128-byte Havok element with an out-of-line destructor.
-struct BigElement;
-void hclBufferUsageTracker_BufferTracker_dtor(BigElement* element);
+struct BufferTracker;
+void hclBufferUsageTracker_BufferTracker_dtor(BufferTracker* element);
 
-struct BigElement {
-    ~BigElement() { hclBufferUsageTracker_BufferTracker_dtor(this); }
+struct BufferTracker {
+    ~BufferTracker() { hclBufferUsageTracker_BufferTracker_dtor(this); }
 
     uint8_t unk00[0x128];
 };
@@ -877,20 +877,20 @@ struct BigElement {
 struct BigElementArray {
     void hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate(hkMemoryAllocator& allocator);
 
-    BigElement* data;
+    BufferTracker* data;
     int32_t size;
     int32_t capacityAndFlags;
 };
 
 // Destroys every element (last first), frees the storage and resets the array.
 void BigElementArray::hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate(hkMemoryAllocator& allocator) {
-    BigElement* elements = data;
+    BufferTracker* elements = data;
     for (int32_t i = size - 1; i >= 0; --i) {
-        elements[i].~BigElement();
+        elements[i].~BufferTracker();
     }
     size = 0;
     if (capacityAndFlags >= 0) {
-        allocator.bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(BigElement)));
+        allocator.bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(BufferTracker)));
     }
     data = 0;
     capacityAndFlags = 0x80000000;

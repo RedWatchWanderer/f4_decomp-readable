@@ -314,9 +314,9 @@ KeyModifiers KeyboardState::GetKeyModifiers() const
 
 // @f4 0x1421ad240
 namespace ns_Scaleform_GFx_KeyboardState_GetQueueEntry {
-struct Object;
+struct KeyboardState;
 
-struct Object
+struct KeyboardState
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -324,7 +324,7 @@ struct Object
 
 void Scaleform_GFx_KeyboardState_KeyQueue_Get(void*);
 
-void Scaleform_GFx_KeyboardState_GetQueueEntry(Object* apArg1)
+void Scaleform_GFx_KeyboardState_GetQueueEntry(KeyboardState* apArg1)
 {
     Scaleform_GFx_KeyboardState_KeyQueue_Get(&apArg1->m18);
 }
@@ -650,9 +650,9 @@ namespace Scaleform
 
 // @f4 0x1421ad2f0
 namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_Put {
-struct Object;
+struct KeyQueue;
 
-struct Object
+struct KeyQueue
 {
     uint8_t pad0[0x640];
     unsigned int m640; // +0x640
@@ -661,7 +661,7 @@ struct Object
 };
 
 
-void Scaleform_GFx_KeyboardState_KeyQueue_Put(Object* apArg1, unsigned short apArg2, unsigned char apArg3, int apArg4, int apArg5, unsigned char apArg6)
+void Scaleform_GFx_KeyboardState_KeyQueue_Put(KeyQueue* apArg1, unsigned short apArg2, unsigned char apArg3, int apArg4, int apArg5, unsigned char apArg6)
 {
     if (apArg1->m648 < 0x64)
     {
@@ -680,18 +680,18 @@ void Scaleform_GFx_KeyboardState_KeyQueue_Put(Object* apArg1, unsigned short apA
 
 // @f4 0x1421ad380
 namespace ns_Scaleform_GFx_KeyboardState_KeyQueue_ResetState {
-struct Object;
+struct KeyQueue;
 
-struct Object
+struct KeyQueue
 {
     uint8_t pad0[0x640];
     void* m640; // +0x640
     int m648; // +0x648
 };
 
-void memset_2(Object*, int, int);
+void memset_2(KeyQueue*, int, int);
 
-void Scaleform_GFx_KeyboardState_KeyQueue_ResetState(Object* apArg1)
+void Scaleform_GFx_KeyboardState_KeyQueue_ResetState(KeyQueue* apArg1)
 {
     apArg1->m640 = 0;
     apArg1->m648 = 0;
@@ -844,7 +844,7 @@ void Scaleform::GFx::KeyboardState::SetKeyDown(int key, unsigned char character,
 
 // @f4 0x1421ad510
 namespace ns_Scaleform_GFx_KeyboardState_SetKeyToggled {
-struct Object
+struct KeyboardState
 {
     uint8_t unk000[0x682];
     uint8_t field682;
@@ -852,7 +852,7 @@ struct Object
     uint8_t field684;
 };
 
-void Scaleform_GFx_KeyboardState_SetKeyToggled(Object* object, int type, uint8_t value)
+void Scaleform_GFx_KeyboardState_SetKeyToggled(KeyboardState* object, int type, uint8_t value)
 {
     switch (type)
     {

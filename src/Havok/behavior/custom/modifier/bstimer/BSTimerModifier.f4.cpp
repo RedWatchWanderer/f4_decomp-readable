@@ -9,8 +9,8 @@ struct hkbNode {
     virtual ~hkbNode();
 };
 
-struct RefCountedAlarm {
-    virtual ~RefCountedAlarm();
+struct hkbEventPayload {
+    virtual ~hkbEventPayload();
     virtual void firstVirtual();
     virtual void secondVirtual();
     virtual void destroy();
@@ -33,13 +33,13 @@ private:
     char reserved0[0x50];
     float m_alarmTimeSeconds;
     char reserved1[8];
-    RefCountedAlarm* m_alarmData;
+    hkbEventPayload* m_alarmData;
     char reserved2[0x10];
 };
 
 BSTimerModifier::~BSTimerModifier()
 {
-    RefCountedAlarm* alarm = m_alarmData;
+    hkbEventPayload* alarm = m_alarmData;
     if (alarm && alarm->parts.flags != 0) {
         long previous, newCount;
         do {

@@ -156,10 +156,10 @@ void Cxform::Append_NonOpt(const Cxform& c)
 
 // @f4 0x1421adb60
 namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4 {
-struct Object;
+struct Cxform;
 struct Object2;
 
-struct Object
+struct Cxform
 {
     int m0; // +0x0
     int m4; // +0x4
@@ -184,7 +184,7 @@ struct Object2
 };
 
 
-int Scaleform_Render_Cxform_GetAsFloat2x4(Object* __restrict apArg1, Object2* __restrict apArg2)
+int Scaleform_Render_Cxform_GetAsFloat2x4(Cxform* __restrict apArg1, Object2* __restrict apArg2)
 {
     apArg2->m0 = apArg1->m0;
     apArg2->m4 = apArg1->m4;
@@ -226,10 +226,10 @@ void Scaleform::Render::Cxform::GetAsFloat2x4Aligned(float (*rows)[4]) const
 
 // @f4 0x1421adba0
 namespace ns_Scaleform_Render_Cxform_GetAsFloat2x4Aligned_NonOpt {
-struct Object;
+struct Cxform;
 struct Object2;
 
-struct Object
+struct Cxform
 {
     int m0; // +0x0
     int m4; // +0x4
@@ -254,7 +254,7 @@ struct Object2
 };
 
 
-int Scaleform_Render_Cxform_GetAsFloat2x4Aligned_NonOpt(Object* __restrict apArg1, Object2* __restrict apArg2)
+int Scaleform_Render_Cxform_GetAsFloat2x4Aligned_NonOpt(Cxform* __restrict apArg1, Object2* __restrict apArg2)
 {
     apArg2->m0 = apArg1->m0;
     apArg2->m4 = apArg1->m4;

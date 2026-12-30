@@ -156,19 +156,19 @@ void PerkAdded_UnregisterSink(Object* object)
 // @f4 0x14056f330
 namespace ns_PerkAdded_NotifyOfAddedPerk {
 // The lookup key handed to the registry call.  src: reasoned name
-struct RegistryKey {
+struct Event {
     void* owner;    // +0x00
     void* value;    // +0x08
     uint8_t kind;   // +0x10
 };
 
 void* PerkAdded_QEventSource(void);
-void BSTEventSource_PerkAdded_Event_Notify(void* registry, RegistryKey* key);
+void BSTEventSource_PerkAdded_Event_Notify(void* registry, Event* key);
 
 // Builds a lookup key and hands it to the registry.  src: reasoned name
 void PerkAdded_NotifyOfAddedPerk(void* owner, void* value, uint8_t kind)
 {
-    RegistryKey key;
+    Event key;
     key.owner = owner;
     key.value = value;
     key.kind = kind;
@@ -194,52 +194,52 @@ unsigned int BGSPerkEntry_GetID(const BGSPerkEntry*)
 
 // @f4 0x14056f550
 namespace ns_QuestPerkEntryData_LoadFrom {
-struct ByteStream {
-    uint64_t unk00;
+struct ScrapStreamer {
+    uint64_t BufferA;
     uint64_t unk08;
-    uint8_t* cursor;
+    uint8_t* pLoc;
 };
 
-struct ParsedValue {
-    uint64_t value;
+struct QuestPerkEntryData {
+    uint64_t pQuest;
     uint8_t unk08;
     uint8_t unk09;
 };
 
-void QuestPerkEntryData_LoadFrom(ParsedValue* out, ByteStream* stream)
+void QuestPerkEntryData_LoadFrom(QuestPerkEntryData* out, ScrapStreamer* stream)
 {
-    uint8_t* cursor = stream->cursor;
-    ParsedValue* result = out;
+    uint8_t* cursor = stream->pLoc;
+    QuestPerkEntryData* result = out;
 
     uint32_t packed = 0;
     uint8_t* bytes = (uint8_t*)&packed;
 
     bytes[0] = *cursor;
     cursor++;
-    stream->cursor = cursor;
+    stream->pLoc = cursor;
 
     bytes[1] = *cursor;
     cursor++;
-    stream->cursor = cursor;
+    stream->pLoc = cursor;
 
     bytes[2] = *cursor;
     cursor++;
-    stream->cursor = cursor;
+    stream->pLoc = cursor;
 
     bytes[3] = *cursor;
 
     uint8_t* next = cursor + 1;
-    stream->cursor = next;
+    stream->pLoc = next;
 
     result->unk08 = *next;
-    stream->cursor++;
+    stream->pLoc++;
 
-    uint8_t* after = stream->cursor;
+    uint8_t* after = stream->pLoc;
     uint8_t byte9 = *after;
     result->unk09 = byte9;
-    stream->cursor++;
+    stream->pLoc++;
 
-    result->value = packed;
+    result->pQuest = packed;
 }
 }   // namespace ns_QuestPerkEntryData_LoadFrom
 
@@ -345,16 +345,16 @@ struct TESForm
 };
 
 // The slot holds a compiled-form id until it is resolved, and the object afterwards.
-union CompiledRef
+union QuestPerkEntryData
 {
-    void* item;
+    void* pQuest;
     unsigned int id;
 };
 
-struct Holder
+struct BGSQuestPerkEntry
 {
     char unk00[0x10];
-    CompiledRef ref;
+    QuestPerkEntryData Data;
 };
 
 // The game's own type descriptors: TESForm (the source type) and TESQuest (the target).
@@ -366,16 +366,16 @@ extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* from,
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int a_id);
 
 // Resolves the holder's compiled reference; if it does not resolve, the form fixes it up.
-void BGSQuestPerkEntry_InitItem(Holder* a_self, TESForm* a_form)
+void BGSQuestPerkEntry_InitItem(BGSQuestPerkEntry* a_self, TESForm* a_form)
 {
-    if (a_self->ref.item != nullptr) {
-        unsigned int id = a_self->ref.id;
+    if (a_self->Data.pQuest != nullptr) {
+        unsigned int id = a_self->Data.id;
         TESFile* file = a_form->GetFile(-1);
         TESForm::AddCompileIndex(id, file);
-        a_self->ref.item = RTDynamicCast(TESForm_GetFormByNumericID(id), 0,
+        a_self->Data.pQuest = RTDynamicCast(TESForm_GetFormByNumericID(id), 0,
                                                TESForm_RTTI_Type_Descriptor,
                                                TESQuest_RTTI_Type_Descriptor, 0);
-        if (a_self->ref.item == nullptr) {
+        if (a_self->Data.pQuest == nullptr) {
             a_form->vt1c8();
         }
     }
@@ -465,18 +465,18 @@ bool BGSQuestPerkEntry::Load(TESFile* file)
 namespace ns_BGSQuestPerkEntry_ApplyPerkEntry {
 struct Quest;
 struct ObjectiveState;
-struct QuestObjective
+struct BGSQuestPerkEntry
 {
     void* dispatch;
     const char* text;
-    Quest* quest;
-    uint16_t objectiveIndex;
+    Quest* Data_pQuest;
+    uint16_t Data_uiQuestStage;
 };
 
 struct QuestUpdate
 {
     uint32_t actorHandle;
-    QuestObjective* objective;
+    BGSQuestPerkEntry* objective;
 };
 
 struct Actor
@@ -490,15 +490,15 @@ void TESQuest_SetStage(Quest* quest, uint16_t objectiveIndex);
 uint32_t* Actor_GetActorHandle(Actor* actor, uint32_t* handle);
 void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(ObjectiveState** objectives, const QuestUpdate* update);
 
-void BGSQuestPerkEntry_ApplyPerkEntry(QuestObjective* objective, Actor* actor)
+void BGSQuestPerkEntry_ApplyPerkEntry(BGSQuestPerkEntry* objective, Actor* actor)
 {
-    Quest* quest = objective->quest;
+    Quest* quest = objective->Data_pQuest;
     if (quest)
     {
         bool changed = false;
         if (TESQuest_EnsureQuestStarted(quest, &changed, true))
         {
-            TESQuest_SetStage(objective->quest, objective->objectiveIndex);
+            TESQuest_SetStage(objective->Data_pQuest, objective->Data_uiQuestStage);
             uint32_t handle;
             QuestUpdate update = { *Actor_GetActorHandle(actor, &handle), objective };
             BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(&actor->objectives, &update);
@@ -512,11 +512,11 @@ namespace ns_BGSQuestPerkEntry_RemovePerkEntry {
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
 extern "C" void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(void* self, void* out, uint32_t value);
 
-struct Cls {
+struct BGSQuestPerkEntry {
     uint8_t unk00[0x220];
 };
 
-extern "C" void BGSQuestPerkEntry_RemovePerkEntry(Cls* self, void* arg)
+extern "C" void BGSQuestPerkEntry_RemovePerkEntry(BGSQuestPerkEntry* self, void* arg)
 {
     void* out;
     uint32_t value = *static_cast<uint32_t*>(Actor_GetActorHandle(arg, &out));
@@ -609,7 +609,7 @@ union CompiledRef
     unsigned int id;
 };
 
-struct Holder
+struct BGSAbilityPerkEntry
 {
     char unk00[0x10];
     CompiledRef ref;
@@ -624,7 +624,7 @@ extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* from,
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int a_id);
 
 // Resolves the holder's compiled reference; if it does not resolve, the form fixes it up.
-void BGSAbilityPerkEntry_InitItem(Holder* a_self, TESForm* a_form)
+void BGSAbilityPerkEntry_InitItem(BGSAbilityPerkEntry* a_self, TESForm* a_form)
 {
     if (a_self->ref.item != nullptr) {
         unsigned int id = a_self->ref.id;
@@ -649,12 +649,12 @@ enum CHUNK_ID {
 };
 
 // A record header of a plugin file.  src: PC_PDB_2019 (FORM, 24 bytes)
-struct Unknown_Form {
+struct FORM {
     uint32_t form;
     uint32_t length;
     uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
+    uint32_t iFormID;
+    uint32_t iVersionControl;
     uint32_t formVersion;
 };
 
@@ -695,7 +695,7 @@ public:
     uint32_t m_currCellOffset;
     TESObjectCELL* m_pCurrCell;
     uint32_t m_currRefOffset;
-    Unknown_Form m_currentform;
+    FORM m_currentform;
     uint32_t m_currentchunkID;
     uint32_t m_actualChunkSize;
 };
@@ -747,17 +747,17 @@ bool BGSAbilityPerkEntry::Load(TESFile* apFile)
 
 // @f4 0x14056f9f0
 namespace ns_BGSAbilityPerkEntry_ApplyPerkEntry {
-struct Object;
-struct Object2;
+struct BGSAbilityPerkEntry;
+struct Actor;
 struct Object3;
 
-struct Object
+struct BGSAbilityPerkEntry
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
 };
 
-struct Object2
+struct Actor
 {
     uint8_t pad0[0x220];
     unsigned char m220; // +0x220
@@ -779,7 +779,7 @@ void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(void*, void*, i
 Object3* Actor_GetActorHandle(void*, void*);
 void Actor_AddSpell(void*, void*);
 
-void BGSAbilityPerkEntry_ApplyPerkEntry(Object* apArg1, Object2* apArg2)
+void BGSAbilityPerkEntry_ApplyPerkEntry(BGSAbilityPerkEntry* apArg1, Actor* apArg2)
 {
     __int64 tmp;
     StackObj20 tmp2;
@@ -916,20 +916,20 @@ void BGSEntryPointPerkEntry::ClearData()
 // @f4 0x14056ff20
 namespace ns_BGSEntryPointPerkEntry_InitItem {
 // A perk-entry effect object.  src: reasoned name
-class Effect
+class BGSEntryPointFunctionData
 {
 public:
     virtual void DeleteThis(uint32_t uiFlags);  // 0x00
     virtual void Unused1();                     // 0x08
     virtual void Apply(void* pArg);             // 0x10
     virtual void Unused3();                     // 0x18
-    virtual Effect* Clone(bool bFlag);          // 0x20
+    virtual BGSEntryPointFunctionData* Clone(bool bFlag);          // 0x20
 };
 
 // One per-entry data item.  src: reasoned name
-struct EntryData
+struct TESCondition
 {
-    void* m_pValue;  // 0x00
+    void* pHead;  // 0x00
 };
 
 // The perk entry point.  src: RTTI owner (BGSEntryPointPerkEntry)
@@ -942,12 +942,12 @@ public:
     uint8_t m_auUnk008[0x0a];    // 0x08
     uint8_t m_uiCount;           // 0x12
     uint8_t m_auUnk013[0x05];    // 0x13
-    Effect* m_pEffect;           // 0x18
-    EntryData* m_pData;          // 0x20
+    BGSEntryPointFunctionData* m_pEffect;           // 0x18
+    TESCondition* m_pData;          // 0x20
 };
 
 // Applies the per-entry data and runs the effect.  src: reasoned name
-extern "C" void TESCondition_InitItem(EntryData* pData, void* pArg);
+extern "C" void TESCondition_InitItem(TESCondition* pData, void* pArg);
 
 // Runs the perk entry point.  src: reasoned name
 void BGSEntryPointPerkEntry_InitItem(BGSEntryPointPerkEntry* pThis, void* pArg)
@@ -956,7 +956,7 @@ void BGSEntryPointPerkEntry_InitItem(BGSEntryPointPerkEntry* pThis, void* pArg)
         TESCondition_InitItem(&pThis->m_pData[i], pArg);
     if (pThis->m_pEffect != NULL)
     {
-        Effect* pNew = pThis->m_pEffect->Clone(pThis->ShouldRun());
+        BGSEntryPointFunctionData* pNew = pThis->m_pEffect->Clone(pThis->ShouldRun());
         if (pNew != NULL)
         {
             if (pThis->m_pEffect != NULL)
@@ -1064,23 +1064,23 @@ uint16_t BGSEntryPointPerkEntry::GetID() const
 
 // @f4 0x140570270
 namespace ns_BGSEntryPointPerkEntry_SetConditionParams {
-struct Record
+struct BGSEntryPointPerkEntry
 {
     unsigned __int64 field00, field08;
-    unsigned char index;
+    unsigned char Data_cEntryPoint;
 };
 
 extern void BGSEntryPoint_SetConditionParams(int index, void* context, void* const* values);
 
-void BGSEntryPointPerkEntry_SetConditionParams(const Record* record, void* context, void* const* values)
+void BGSEntryPointPerkEntry_SetConditionParams(const BGSEntryPointPerkEntry* record, void* context, void* const* values)
 {
-    BGSEntryPoint_SetConditionParams(record->index, context, values);
+    BGSEntryPoint_SetConditionParams(record->Data_cEntryPoint, context, values);
 }
 }   // namespace ns_BGSEntryPointPerkEntry_SetConditionParams
 
 // @f4 0x140570280
 namespace ns_BGSEntryPointPerkEntry_ApplyPerkEntry {
-struct Context
+struct Actor
 {
     char pad000[0x220];
     char list[0x10];                // 0x220
@@ -1092,7 +1092,7 @@ public:
     virtual void Unk00();
     virtual void Unk08();
     virtual void Unk10();
-    virtual void Apply(Context* context, void* entry);    // 0x18
+    virtual void Apply(Actor* context, void* entry);    // 0x18
 };
 
 struct ListItem
@@ -1117,14 +1117,14 @@ public:
     virtual void SetParent();
     virtual void GetID();
     virtual void Unk58();
-    void ApplyPerkEntry(Context* context);
+    void ApplyPerkEntry(Actor* context);
 };
 
-void Actor_AddPerkEntry(Context* context, void* entry);
-uint32_t* Actor_GetActorHandle(Context* context, uint32_t* out);
+void Actor_AddPerkEntry(Actor* context, void* entry);
+uint32_t* Actor_GetActorHandle(Actor* context, uint32_t* out);
 void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(void* list, ListItem* item);
 
-void BGSEntryPointPerkEntry::ApplyPerkEntry(Context* context)
+void BGSEntryPointPerkEntry::ApplyPerkEntry(Actor* context)
 {
     Actor_AddPerkEntry(context, this);
     uint32_t tmp;
@@ -1721,7 +1721,7 @@ struct ContextSave
     uint32_t old;
 };
 
-struct ScrapBuffer
+struct AutoScrapBuffer
 {
     char* data;
 };
@@ -1748,58 +1748,58 @@ public:
 };
 
 
-class AVFullName
+class TESFullName
 {
 public:
     virtual void Unk00();
-    uint64_t name;
+    uint64_t strFullName;
 };
 
-class AVDescription
+class TESDescription
 {
 public:
     virtual void Unk00();
     uint64_t unk08[2];
 };
 
-class AVIcon
+class TESTexture
 {
 public:
     virtual void Unk00();
-    uint64_t path;
+    uint64_t TextureName;
 };
 
-struct EntryData
+struct PerkData
 {
     uint8_t a;
     uint8_t b;
     uint8_t c;
     uint8_t d;
-    uint8_t e;
+    uint8_t bHidden;
 };
 
-class LoadedEntry
+class BGSPerkEntry
 {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
     virtual void V04(); virtual void V05(); virtual void V06();
     virtual bool Load(TESFile* file);    // +0x38
 
-    uint8_t rank;                // +0x08
-    uint8_t priority;            // +0x09
+    uint8_t cRank;                // +0x08
+    uint8_t cPriority;            // +0x09
 };
 
-class EntryForm : public AVFormPart, public AVFullName, public AVDescription, public AVIcon
+class BGSPerk : public AVFormPart, public TESFullName, public TESDescription, public TESTexture
 {
 public:
     bool BGSPerk_Load(TESFile* file);
 
-    EntryData data;              // +0x58
+    PerkData data;              // +0x58
     uint8_t   unk5d[3];
     uint8_t   conditions[0x20];  // +0x60
-    uint64_t  nextID;            // +0x80
-    uint64_t  soundID;           // +0x88
-    uint64_t  modelName;         // +0x90
+    uint64_t  pNextPerk;            // +0x80
+    uint64_t  pSound;           // +0x88
+    uint64_t  SWFFile;         // +0x90
 };
 
 struct Bytes3
@@ -1813,25 +1813,25 @@ struct Bytes4
 };
 
 uint8_t TESFile_GetTESForm(TESFile* file);
-void    TESForm_LoadForm(EntryForm* form, TESFile* file);
-void    TESForm_SetInitialized(EntryForm* form, uint32_t value);
+void    TESForm_LoadForm(BGSPerk* form, TESFile* file);
+void    TESForm_SetInitialized(BGSPerk* form, uint32_t value);
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
 bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
-void    TESDescription_LoadDescriptionData(AVDescription* description, TESFile* file);
-void    TESForm_LoadVMData(EntryForm* form, TESFile* file);
+void    TESDescription_LoadDescriptionData(TESDescription* description, TESFile* file);
+void    TESForm_LoadVMData(BGSPerk* form, TESFile* file);
 void    TESCondition_Load(void* conditions, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
-void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
-LoadedEntry* BGSPerkEntry_CreatePerkEntryOfType(uint8_t type, EntryForm* owner);
-void    BGSPerk_AddPerkEntry(EntryForm* form, LoadedEntry* entry);
-void    TESFullName_LoadFullNameChunk(AVFullName* fullName, TESFile* file);
-void    TESTexture_LoadTextureChunk(AVIcon* icon, TESFile* file);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
+BGSPerkEntry* BGSPerkEntry_CreatePerkEntryOfType(uint8_t type, BGSPerk* owner);
+void    BGSPerk_AddPerkEntry(BGSPerk* form, BGSPerkEntry* entry);
+void    TESFullName_LoadFullNameChunk(TESFullName* fullName, TESFile* file);
+void    TESTexture_LoadTextureChunk(TESTexture* icon, TESFile* file);
 void    BSFixedStringCS_operator_shl(uint64_t* name, const char* text);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
-void    TESForm_LoadSoundTagComponent(EntryForm* form, TESFile* file);
+void    TESForm_LoadSoundTagComponent(BGSPerk* form, TESFile* file);
 
-bool EntryForm::BGSPerk_Load(TESFile* file)
+bool BGSPerk::BGSPerk_Load(TESFile* file)
 {
     if (TESFile_GetTESForm(file) != 0x5f)
         return false;
@@ -1884,7 +1884,7 @@ bool EntryForm::BGSPerk_Load(TESFile* file)
         case 0x44494445:
             {
                 ContextSave context(0x62);
-                ScrapBuffer buffer;
+                AutoScrapBuffer buffer;
                 MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
                 char* text = buffer.data;
                 TESFile_GetChunkData_uint(file, text, file->chunkSize);
@@ -1902,11 +1902,11 @@ bool EntryForm::BGSPerk_Load(TESFile* file)
                     return false;
                 Bytes3 value;
                 TESFile_GetChunkData_uint(file, &value, 3);
-                LoadedEntry* entry = BGSPerkEntry_CreatePerkEntryOfType(value.v[0], this);
+                BGSPerkEntry* entry = BGSPerkEntry_CreatePerkEntryOfType(value.v[0], this);
                 if (!entry)
                     return false;
-                entry->rank = value.v[1];
-                entry->priority = value.v[2];
+                entry->cRank = value.v[1];
+                entry->cPriority = value.v[2];
                 if (!entry->Load(file))
                     return false;
                 BGSPerk_AddPerkEntry(this, entry);
@@ -1931,21 +1931,21 @@ bool EntryForm::BGSPerk_Load(TESFile* file)
             {
                 char text[0x104];
                 TESFile_GetChunkData_uint(file, text, 0x104);
-                BSFixedStringCS_operator_shl(&modelName, text);
+                BSFixedStringCS_operator_shl(&SWFFile, text);
             }
             break;
         case 0x4d414e4e:
             {
                 uint32_t value = 0;
                 TESFile_GetChunkData_uint(file, &value, 4);
-                nextID = value;
+                pNextPerk = value;
             }
             break;
         case 0x4d414e53:
             {
                 uint32_t value;
                 TESFile_GetChunkData_uint(file, &value, 4);
-                soundID = value;
+                pSound = value;
             }
             break;
         case 0x4e525450:
@@ -2248,13 +2248,13 @@ int BGSPerk_PerkEntryRankSortFunction(CompareItem* a, CompareItem* b)
 
 // @f4 0x140571050
 namespace ns_BGSPerk_PerkEntryPrioritySortFunction {
-struct Entry
+struct BGSPerkEntry
 {
     unsigned char unknown[8];
     unsigned char index, priority;
 };
 
-int BGSPerk_PerkEntryPrioritySortFunction(const Entry* left, const Entry* right)
+int BGSPerk_PerkEntryPrioritySortFunction(const BGSPerkEntry* left, const BGSPerkEntry* right)
 {
     if (left->priority > right->priority) return -1;
     if (left->priority < right->priority) return 1;
@@ -2406,28 +2406,28 @@ struct ChildArray : BSTArrayHeapAllocator, BSTArrayBase
     }
 };
 
-struct Container
+struct BGSPerk
 {
     void* vtable;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t TextureName;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PerkConditions;
     ChildArray children;
 
     void BGSPerk_RemovePerk(void* arg);
 };
 
 // Passes the argument to every child in the array (slot 12), skipping empty entries.
-void Container::BGSPerk_RemovePerk(void* arg)
+void BGSPerk::BGSPerk_RemovePerk(void* arg)
 {
     for (Child* child : children) {
         if (child)
@@ -2663,7 +2663,7 @@ int BGSPerk_lambda_750c1e7b_operator_call(void* self, Closable21e* target)
 // @f4 0x140571860
 namespace ns_BGSPerk_lambda_750c1e7b_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -2674,7 +2674,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSPerk_lambda_750c1e7b_helper_func_cdecl(Closable221* self)
+int BGSPerk_lambda_750c1e7b_helper_func_cdecl(BGSBaseAlias* self)
 {
     if (self != NULL) {
         self->close();
@@ -3630,29 +3630,29 @@ struct ChunkReader : ScratchBuffer {
 };
 
 // What the chunk holds: a form (stored as its id until it is resolved) and a 16-bit value.
-struct ChunkData {
-    void* form;
-    uint16_t unk08;
+struct QuestPerkEntryData {
+    void* pQuest;
+    uint16_t uiQuestStage;
 };
 
-struct File {
+struct TESFile {
     bool TESFile_GetChunkData_uint(void* buffer, uint32_t size) throw();
-    bool TESFile_GetChunkDataStructStream_QuestPerkEntryData(ChunkData* data);
+    bool TESFile_GetChunkDataStructStream_QuestPerkEntryData(QuestPerkEntryData* data);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pThreadSafeParent;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t ThreadSafeFileMap_pTerminator;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t ThreadSafeFileMap_pTable;
+    uint64_t spPageCache;
+    uint64_t m_pLockedFile;
+    uint64_t m_pFile;
+    uint64_t pFormUserDataBitArray;
+    uint64_t pFormVersionBitArray;
+    uint64_t pFormIDBitArray;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
@@ -3718,30 +3718,30 @@ struct File {
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
+    uint64_t m_pBuffer;
     uint64_t unk280;
     uint64_t unk288;
-    uint64_t unk290;
+    uint64_t m_pCurrCell;
     uint64_t unk298;
     uint64_t unk2A0;
     uint64_t unk2A8;
-    uint16_t version;
-    uint16_t unk2B2;
-    uint32_t unk2B4;
-    uint32_t chunkSize;
+    uint16_t m_currentform_sFormVersion;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
+    uint32_t m_actualChunkSize;
 };
 
 // Reads the current chunk into a temporary buffer and takes the form id and the 16-bit value from it. Returns whether
 // the chunk could be read.
-bool File::TESFile_GetChunkDataStructStream_QuestPerkEntryData(ChunkData* data)
+bool TESFile::TESFile_GetChunkDataStructStream_QuestPerkEntryData(QuestPerkEntryData* data)
 {
-    ChunkReader reader(chunkSize, version);
+    ChunkReader reader(m_actualChunkSize, m_currentform_sFormVersion);
     bool read = TESFile_GetChunkData_uint(reader.data, reader.size);
     if (read) {
         uint32_t formID = 0;
         reader.Read(formID);
-        reader.Read(data->unk08);
-        data->form = reinterpret_cast<void*>(static_cast<uintptr_t>(formID));
+        reader.Read(data->uiQuestStage);
+        data->pQuest = reinterpret_cast<void*>(static_cast<uintptr_t>(formID));
     }
     return read;
 }
@@ -4467,9 +4467,9 @@ int RemovePerkVisitor_operator_call(Owner* owner, Object* object)
 // @f4 0x140572fb0
 namespace ns_TESCondition_vector_deleting_dtor {
 struct StringEntry;
-struct FixedString
+struct TESCondition
 {
-    StringEntry* entry;
+    StringEntry* pHead;
 
     void* TESCondition_vector_deleting_dtor(uint32_t flags);
 };
@@ -4483,7 +4483,7 @@ struct StringArrayHeader
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void TESCondition_dtor(FixedString* string);
+void TESCondition_dtor(TESCondition* string);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
@@ -4496,13 +4496,13 @@ inline void FreeStringStorage(void* allocation)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
 }
 
-void* FixedString::TESCondition_vector_deleting_dtor(uint32_t flags)
+void* TESCondition::TESCondition_vector_deleting_dtor(uint32_t flags)
 {
     if (flags & 2)
     {
         StringArrayHeader* header = reinterpret_cast<StringArrayHeader*>(this) - 1;
         int32_t count = header->count;
-        FixedString* end = this + count;
+        TESCondition* end = this + count;
         while (--count >= 0)
         {
             TESCondition_dtor(--end);
@@ -5111,15 +5111,15 @@ void* ConcreteFormFactory_BGSPerk_95_GetFormName(UnkObject* self) {
 
 // @f4 0x140573750
 namespace ns_BGSEntryPointPerkEntry_GetFunction {
-struct UnkObject {
+struct BGSEntryPointPerkEntry {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
-    uint8_t unk11;
+    uint8_t Data_cEntryPoint;
+    uint8_t Data_cFunction;
 };
 
-unsigned int BGSEntryPointPerkEntry_GetFunction(UnkObject* self) {
-    return self->unk11;
+unsigned int BGSEntryPointPerkEntry_GetFunction(BGSEntryPointPerkEntry* self) {
+    return self->Data_cFunction;
 }
 }   // namespace ns_BGSEntryPointPerkEntry_GetFunction
 
@@ -5135,15 +5135,15 @@ bool BGSPerkEntry_GetFunction(const BGSPerkEntry*)
 
 // @f4 0x140573770
 namespace ns_BGSEntryPointPerkEntry_GetFunctionData {
-struct UnkObject {
+struct BGSEntryPointPerkEntry {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* unk18;
+    void* pFunctionData;
 };
 
-void* BGSEntryPointPerkEntry_GetFunctionData(UnkObject* self) {
-    return self->unk18;
+void* BGSEntryPointPerkEntry_GetFunctionData(BGSEntryPointPerkEntry* self) {
+    return self->pFunctionData;
 }
 }   // namespace ns_BGSEntryPointPerkEntry_GetFunctionData
 
@@ -5157,45 +5157,45 @@ int BGSPerkEntry_GetFunctionData(const BGSPerkEntry*)
 
 // @f4 0x140573790
 namespace ns_BGSPerk_GetLevel {
-struct ObjectWithByte59 {
+struct BGSPerk {
   void *unk00;
-  void *unk08;
+  void *SourceFiles;
   void *unk10;
   void *unk18;
   void *unk20;
-  void *unk28;
+  void *strFullName;
   void *unk30;
   void *unk38;
   void *unk40;
   void *unk48;
-  void *unk50;
-  uint8_t unk58;
-  uint8_t value59;
+  void *TextureName;
+  uint8_t Data_bTrait;
+  uint8_t Data_cLevel;
 };
 
-int BGSPerk_GetLevel(const ObjectWithByte59 *object) { return object->value59; }
+int BGSPerk_GetLevel(const BGSPerk *object) { return object->Data_cLevel; }
 }   // namespace ns_BGSPerk_GetLevel
 
 // @f4 0x1405737a0
 namespace ns_BGSPerk_GetNumRanks {
-struct UnkObject {
+struct BGSPerk {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t TextureName;
     uint16_t unk58;
-    uint8_t unk5A;
+    uint8_t Data_cNumRanks;
 };
 
-unsigned int BGSPerk_GetNumRanks(UnkObject* self) {
-    return self->unk5A;
+unsigned int BGSPerk_GetNumRanks(BGSPerk* self) {
+    return self->Data_cNumRanks;
 }
 }   // namespace ns_BGSPerk_GetNumRanks
 
@@ -5240,26 +5240,26 @@ OBJECT_TYPE GetObjectType(const BGSPerkObjectFactory*)
 
 // @f4 0x1405737e0
 namespace ns_BGSPerkEntry_GetPriority {
-struct UnkObject {
+struct BGSPerkEntry {
     uint64_t unk00;
-    uint8_t unk08;
-    uint8_t unk09;
+    uint8_t cRank;
+    uint8_t cPriority;
 };
 
-unsigned int BGSPerkEntry_GetPriority(UnkObject* self) {
-    return self->unk09;
+unsigned int BGSPerkEntry_GetPriority(BGSPerkEntry* self) {
+    return self->cPriority;
 }
 }   // namespace ns_BGSPerkEntry_GetPriority
 
 // @f4 0x1405737f0
 namespace ns_BGSPerkEntry_GetRank {
-struct UnkObject {
+struct BGSPerkEntry {
     uint64_t unk00;
-    uint8_t unk08;
+    uint8_t cRank;
 };
 
-unsigned int BGSPerkEntry_GetRank(UnkObject* self) {
-    return self->unk08;
+unsigned int BGSPerkEntry_GetRank(BGSPerkEntry* self) {
+    return self->cRank;
 }
 }   // namespace ns_BGSPerkEntry_GetRank
 
@@ -5857,12 +5857,12 @@ void BGSPerkEntry_SetConditionParams()
 
 // @f4 0x1405742c0
 namespace ns_BGSPerk_SetNextPerk {
-struct Obj {
+struct BGSPerk {
     char m_pad_0x0[0x80];
-    void* m_value;
+    void* pNextPerk;
 };
 
-void BGSPerk_SetNextPerk(Obj* self, void* v) { self->m_value = v; }
+void BGSPerk_SetNextPerk(BGSPerk* self, void* v) { self->pNextPerk = v; }
 }   // namespace ns_BGSPerk_SetNextPerk
 
 // @f4 0x1405742d0

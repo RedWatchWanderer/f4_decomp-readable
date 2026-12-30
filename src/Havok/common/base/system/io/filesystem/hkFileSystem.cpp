@@ -183,13 +183,13 @@ bool hkFileSystem::Iterator::nameAcceptable(const char* name, const char* wildca
 
 // @f4 0x1416dead0
 namespace ns_hkArrayUtil_constructWithCopy_hkStringPtr {
-struct Item8 {
-    void* unk00;
+struct hkStringPtr {
+    void* m_stringAndFlag;
 };
 
-void hkStringPtr_ctor_2(Item8* item, void* arg);
+void hkStringPtr_ctor_2(hkStringPtr* item, void* arg);
 
-void hkArrayUtil_constructWithCopy_hkStringPtr(Item8* items, int count, void* arg)
+void hkArrayUtil_constructWithCopy_hkStringPtr(hkStringPtr* items, int count, void* arg)
 {
     for (int i = 0; i < count; ++i) {
         if (items != 0) {
@@ -202,10 +202,10 @@ void hkArrayUtil_constructWithCopy_hkStringPtr(Item8* items, int count, void* ar
 
 // @f4 0x1416deba0
 namespace ns_hkFileSystem_Entry_ctor {
-struct Object;
+struct Entry;
 struct Object2;
 
-struct Object
+struct Entry
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -227,7 +227,7 @@ struct Object2
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkFileSystem_Entry_ctor(Object2* apArg1, Object* apArg2)
+void* hkFileSystem_Entry_ctor(Object2* apArg1, Entry* apArg2)
 {
     apArg1->m0 = apArg2->m0;
     hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
@@ -554,7 +554,7 @@ void hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign(hkRefPtr_x* self, hkRef
 // @f4 0x1416defa0
 namespace ns_hkArrayBase_hkFileSystem_Entry_pushBack {
 struct Object;
-struct Object2;
+struct Entry;
 struct Object3;
 
 struct Object
@@ -564,7 +564,7 @@ struct Object
     int mc; // +0xc
 };
 
-struct Object2
+struct Entry
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -587,7 +587,7 @@ struct Object3
 void hkStringPtr_ctor_2(void*, void*);
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_hkFileSystem_Entry_pushBack(Object* apArg1, void* apArg2, Object2* apArg3)
+void hkArrayBase_hkFileSystem_Entry_pushBack(Object* apArg1, void* apArg2, Entry* apArg3)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -636,18 +636,18 @@ void hkArrayBase_hkStringPtr_pushBack(Object* array, void* lock, void* src)
 
 // @f4 0x1416df090
 namespace ns_hkFileSystem_DirectoryListing_addEntry {
-struct Object;
-struct Object2;
+struct DirectoryListing;
+struct Entry;
 struct Object3;
 
-struct Object
+struct DirectoryListing
 {
     void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    int m_entries_m_size; // +0x8
+    int m_entries_m_capacityAndFlags; // +0xc
 };
 
-struct Object2
+struct Entry
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -669,18 +669,18 @@ struct Object3
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkStringPtr_ctor_2(void*, void*);
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserveMore(void*, DirectoryListing*, int);
 
-void hkFileSystem_DirectoryListing_addEntry(Object* apArg1, Object2* apArg2)
+void hkFileSystem_DirectoryListing_addEntry(DirectoryListing* apArg1, Entry* apArg2)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_entries_m_size == (apArg1->m_entries_m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg1, 0x28);
     }
-    Object3* value4 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
+    Object3* value4 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m_entries_m_size * 40);
+    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m_entries_m_size * 40) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m_entries_m_size * 40);
         sub->m0 = apArg2->m0;
         hkStringPtr_ctor_2(&sub->m8, &apArg2->m8);
         sub->m10 = apArg2->m10;
@@ -688,7 +688,7 @@ void hkFileSystem_DirectoryListing_addEntry(Object* apArg1, Object2* apArg2)
         sub->m20 = apArg2->m20;
         value4 = sub;
     }
-    ++apArg1->m8;
+    ++apArg1->m_entries_m_size;
 }
 }   // namespace ns_hkFileSystem_DirectoryListing_addEntry
 
@@ -724,7 +724,7 @@ void hkArrayBase<hkStringPtr>::popBack(int numToRemove)
 // @f4 0x1416df1b0
 namespace ns_hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack {
 struct Object;
-struct Object2;
+struct Entry;
 struct Object3;
 
 struct Object
@@ -734,7 +734,7 @@ struct Object
     int mc; // +0xc
 };
 
-struct Object2
+struct Entry
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -758,7 +758,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkStringPtr_ctor_2(void*, void*);
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack(Object* apArg1, Object2* apArg2)
+void hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack(Object* apArg1, Entry* apArg2)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {

@@ -23,9 +23,9 @@ struct Point {
         }
     }
 };
-struct Camera {
+struct NiCamera {
     char node[0x70];
-    Point forward;
+    Point m_kWorld;
     char transform[0x24];
     Point position;
 };
@@ -43,9 +43,9 @@ extern ScreenPoint BSBloodSplatterShader_LightLoc;
 extern Query ImageSpaceEffectHDR_spAdaptedLight;
 extern unsigned BSBloodSplatterShader_iAdaptedLightRenderTarget;
 extern unsigned ImageSpaceTexture_GetRenderTarget(Query*);
-extern bool NiCamera_WorldPtToScreenPt3(Camera*, const Point&, float&, float&, float&, float);
+extern bool NiCamera_WorldPtToScreenPt3(NiCamera*, const Point&, float&, float&, float&, float);
 
-void BSBloodSplatterShader_ComputeScreenSpaceLightLoc(Camera* camera) {
+void BSBloodSplatterShader_ComputeScreenSpaceLightLoc(NiCamera* camera) {
     Point light = BSShaderManager_St->position;
     BSBloodSplatterShader_fAlpha = 0.0f;
     if (light == NiPoint3_ZERO) {
@@ -55,9 +55,9 @@ void BSBloodSplatterShader_ComputeScreenSpaceLightLoc(Camera* camera) {
         BSBloodSplatterShader_LightLoc.radius = 0.1f;
     } else {
         Point forward;
-        forward.x = camera->forward.x;
-        forward.y = camera->forward.y;
-        forward.z = camera->forward.z;
+        forward.x = camera->m_kWorld.x;
+        forward.y = camera->m_kWorld.y;
+        forward.z = camera->m_kWorld.z;
         Point direction = { light.x - camera->position.x, light.y - camera->position.y, light.z - camera->position.z };
         forward.normalize();
         direction.normalize();

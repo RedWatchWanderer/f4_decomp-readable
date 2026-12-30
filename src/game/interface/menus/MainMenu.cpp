@@ -530,12 +530,12 @@ struct MovieValue {
     bool NeedsRelease() const { return ((type >> 6) & 1) != 0; }
 };
 
-struct CallTarget {
+struct MainMenu {
     char pad[0x20];
-    void* movie;
-    uint32_t flags;
+    void* MenuObj_pObjectInterface;
+    uint32_t MenuObj_Type;
     char pad2[4];
-    void* object;
+    void* MenuObj_mValue;
 };
 
 union ArgSlot {
@@ -548,15 +548,15 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(void* movie, void* object, void*
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* data, MovieValue* value, uint64_t arg);
 
 // Calls the "updateDLCList" movie method with the given flag.
-void MainMenu_UpdateDLCList(CallTarget* self, bool flag)
+void MainMenu_UpdateDLCList(MainMenu* self, bool flag)
 {
     ArgSlot arg;
     arg.flag = flag;
     MovieValue result;
     result.data = 0;
     result.type = 2;
-    bool isBool = (self->flags & 0x8f) == 10;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(self->movie, self->object, 0, "updateDLCList", &result, 1, isBool);
+    bool isBool = (self->MenuObj_Type & 0x8f) == 10;
+    Scaleform_GFx_Value_ObjectInterface_Invoke(self->MenuObj_pObjectInterface, self->MenuObj_mValue, 0, "updateDLCList", &result, 1, isBool);
     if (result.NeedsRelease()) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(result.data, &result, arg.raw);
     }
@@ -565,12 +565,12 @@ void MainMenu_UpdateDLCList(CallTarget* self, bool flag)
 
 // @f4 0x1412a2280
 namespace ns_MainMenu_DoLoadGame {
-struct Object;
+struct MainMenu;
 
-struct Object
+struct MainMenu
 {
 	char pad00[0x230];
-	unsigned int u230;
+	unsigned int eMainMenuExitCondition;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
@@ -578,10 +578,10 @@ void AppResourceCaching_Pause();
 void Main_DoBeforeNewOrLoad();
 void UISaveLoadManager_LoadSavedGame(unsigned __int64, unsigned int);
 
-void MainMenu_DoLoadGame(Object* apThis, unsigned int auiArg1)
+void MainMenu_DoLoadGame(MainMenu* apThis, unsigned int auiArg1)
 {
 	AppResourceCaching_Pause();
-	apThis->u230 = 3;
+	apThis->eMainMenuExitCondition = 3;
 	Main_DoBeforeNewOrLoad();
 	UISaveLoadManager_LoadSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, (unsigned int)auiArg1);
 }
@@ -617,14 +617,14 @@ void MainMenu_CreateContinueConfirmation()
 
 // @f4 0x1412a2330
 namespace ns_MainMenu_ContinueLastSavedGame {
-struct Object;
+struct MainMenu;
 
-struct Object
+struct MainMenu
 {
 	char pad00[0x230];
-	unsigned int u230;
+	unsigned int eMainMenuExitCondition;
 	char pad234[0x40];
-	unsigned char u274;
+	unsigned char bChoseContinue;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
@@ -637,13 +637,13 @@ unsigned __int64 InterfaceStrings_QMainMenu();
 void BSUIMessageData_SendUIStringBoolMessage(unsigned __int64, unsigned int, unsigned __int64, unsigned char);
 void UISaveLoadManager_ResetSaveList(unsigned __int64);
 
-void MainMenu_ContinueLastSavedGame(Object* apThis)
+void MainMenu_ContinueLastSavedGame(MainMenu* apThis)
 {
-	apThis->u274 = 1;
+	apThis->bChoseContinue = 1;
 	unsigned char continueLastSavedGame = UISaveLoadManager_ContinueLastSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
 	if ((unsigned char)continueLastSavedGame)
 	{
-	apThis->u230 = 2;
+	apThis->eMainMenuExitCondition = 2;
 	AppResourceCaching_Pause();
 	unsigned __int64 doBeforeNewOrLoad = Main_DoBeforeNewOrLoad();
 	unsigned __int64 v0 = doBeforeNewOrLoad;
@@ -672,9 +672,9 @@ struct Player {
     uint8_t unkE02Bit7 : 1;
 };
 
-struct Screen {
+struct MainMenu {
     uint8_t unk000[0x230];
-    uint32_t state;                 // 0x230
+    uint32_t eMainMenuExitCondition;                 // 0x230
 };
 
 extern const char* sCharGenQuest_G_uValue_str;
@@ -686,14 +686,14 @@ extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern Player* pPlayer_2;
 extern void* pSaveLoadManager;
 
-void Main_DoBeforeNewOrLoad(Screen* screen);
+void Main_DoBeforeNewOrLoad(MainMenu* screen);
 Form* TESForm_GetFormByNumericID(uint32_t formId);
 bool TESQuest_EnsureQuestStarted(Form* form, uint8_t* flag, bool option);
 bool TESDataHandler_CheckModsLoaded(void* manager, void* unused);
 void BGSSaveLoadManager_CreateNewPlayerID(void* object);
 void SendHUDMessage_ShowHUD();
 
-void MainMenu_StartNewGame(Screen* screen)
+void MainMenu_StartNewGame(MainMenu* screen)
 {
     Main_DoBeforeNewOrLoad(screen);
     Main_bGameSystemsShouldUpdate = 1;
@@ -707,7 +707,7 @@ void MainMenu_StartNewGame(Screen* screen)
             player->flagged = TESDataHandler_CheckModsLoaded(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0);
             BGSSaveLoadManager_CreateNewPlayerID(pSaveLoadManager);
             SendHUDMessage_ShowHUD();
-            screen->state = 1;
+            screen->eMainMenuExitCondition = 1;
         }
     }
     MainMenu_bNewGameSelected = 1;
@@ -722,7 +722,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* pInterface, void* p
 
 // Scaleform::GFx::Value (engine layout): object interface, value type, string/number
 // storage and auxiliary data.
-class GFxValue
+class Value
 {
 public:
     enum ValueType
@@ -752,7 +752,7 @@ public:
         void* data;
     };
 
-    GFxValue() : pObjectInterface(nullptr), Type(kUndefined) { mValue.data = nullptr; }
+    Value() : pObjectInterface(nullptr), Type(kUndefined) { mValue.data = nullptr; }
 
     void* pObjectInterface;
     unsigned int Type;
@@ -765,7 +765,7 @@ class MainMenu
 {
 public:
     unsigned char reserved00[0x20];
-    GFxValue MenuObj;
+    Value MenuObj;
     unsigned char reserved40[0x240];
     BSScaleformExternalTexture GamerIconTexture;
     unsigned char reserved298[0x150];
@@ -802,25 +802,25 @@ NiTexture* NiTexture_CreateEmpty(BSFixedString* name, bool a2, bool a3);
 void* BSGraphics_Renderer_CreateTextureFromBuffer(void* renderer, int width, int height, const void* pixels, bool a5, bool a6,
                     int usage, int format, bool a9);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(void* pInterface, void* pData, void* pResult, const char* pName,
-                   const GFxValue* pArgs, unsigned __int64 numArgs, bool isDisplayObject);
+                   const Value* pArgs, unsigned __int64 numArgs, bool isDisplayObject);
 void BSScaleformExternalTexture_SetTexture(BSScaleformExternalTexture* texture, NiTexture* source);
 void BSSystemUtility_GetUserNameA(BSSystemUtility* utility, char* name, unsigned int capacity);
 bool BSSystemUtility_GetUserIcon(BSSystemUtility* utility, AutoScrapBuffer* pixels, int* width, int* height);
 
 void MainMenu::ShowGamerTagAndIcon(bool abShow)
 {
-    GFxValue GamerTagParams;
+    Value GamerTagParams;
 
     GamerTagParams.mValue.pString = str_empty;
     GamerTagParams.pObjectInterface = nullptr;
-    GamerTagParams.Type = GFxValue::kString;
+    GamerTagParams.Type = Value::kString;
     if (abShow) {
         char cGamerTag[0x100];
 
         BSSystemUtility_GetUserNameA(BSSystemUtility_QInstance(), cGamerTag, 0x100);
 
-        GFxValue val;
-        val.Type = GFxValue::kString;
+        Value val;
+        val.Type = Value::kString;
         val.pObjectInterface = nullptr;
         val.mValue.pString = cGamerTag;
 
@@ -858,7 +858,7 @@ void MainMenu::ShowGamerTagAndIcon(bool abShow)
 
     Scaleform_GFx_Value_ObjectInterface_Invoke(this->MenuObj.pObjectInterface, this->MenuObj.mValue.pStringManaged, nullptr,
                   str_ShowGamerTagAndIcon, &GamerTagParams, 1,
-                  (this->MenuObj.Type & GFxValue::kTypeMask) == GFxValue::kDisplayObject);
+                  (this->MenuObj.Type & Value::kTypeMask) == Value::kDisplayObject);
 
     if (((unsigned char)(GamerTagParams.Type >> 6) & 1) != 0)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GamerTagParams.pObjectInterface, &GamerTagParams,
@@ -1338,7 +1338,7 @@ struct ParsedName {
     };
 };
 
-struct ParseResult {
+struct Value {
     void* first;
     uint32_t flags;
     void* third;
@@ -1349,7 +1349,7 @@ union ShiftedFlags {
     uint8_t bytes[4];
 };
 
-struct ParserContext {
+struct ObjectInterface {
     uint64_t unk00;
     void* handler;
 };
@@ -1358,7 +1358,7 @@ extern char str_empty;
 extern char* LoginFunctions_strDefaultEmail;
 extern uint16_t LoginFunctions_strDefaultEmail_sLen;
 extern uint16_t LoginFunctions_strDefaultEmail_sMaxLen;
-extern ParserContext* LoginFunctions_LoginObj;
+extern ObjectInterface* LoginFunctions_LoginObj;
 extern uint32_t LoginFunctions_LoginObj_Type;
 extern void* LoginFunctions_LoginObj_mValue_IValue;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1367,9 +1367,9 @@ extern int MemoryManager_Instance_uiinitFence;
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(ParsedName* output, void const* input, bool flag);
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
-void UIUtils_CreateManagedString(void* handler, ParseResult* result, const char* name);
-void Scaleform_GFx_Value_ObjectInterface_SetMember(ParserContext* context, void* data, const char* defaultName, ParseResult* result, bool isDefault);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* first, ParseResult* result, void* third);
+void UIUtils_CreateManagedString(void* handler, Value* result, const char* name);
+void Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface* context, void* data, const char* defaultName, Value* result, bool isDefault);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* first, Value* result, void* third);
 
 namespace LoginFunctions {
 void PopulateEmail(char const* apEmail)
@@ -1395,7 +1395,7 @@ void PopulateEmail(char const* apEmail)
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, false);
     }
 
-    ParseResult result;
+    Value result;
     result.first = nullptr;
     result.flags = 0;
 
@@ -3621,13 +3621,13 @@ extern "C" void MainMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct MainMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *MainMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::MainMenu_scalar_deleting_dtor(unsigned int flag)
+void *MainMenu::MainMenu_scalar_deleting_dtor(unsigned int flag)
 {
     MainMenu_dtor(this);
 
@@ -3703,7 +3703,7 @@ struct MusicPath {
     char* path;
 };
 
-struct SoundKey {
+struct ID {
     uint64_t unk00;
     uint64_t unk08;
 };
@@ -3713,9 +3713,9 @@ struct MusicCache;
 extern MusicCache nsMainMenu_hMainMenuMusicHandle;
 
 char* BSResource_PrepareName(char* buffer, uint32_t size, const char* base, const char* folder);
-void BSResource_ID_ctor_char_BSResourceID(SoundKey* key, const char* path);
+void BSResource_ID_ctor_char_BSResourceID(ID* key, const char* path);
 AudioManager* BSAudioManager_QInstance();
-void BSAudioManager_GetSoundHandleByFile(AudioManager* manager, MusicCache* cache, SoundKey* key, uint32_t type, uint8_t flags, const char* base);
+void BSAudioManager_GetSoundHandleByFile(AudioManager* manager, MusicCache* cache, ID* key, uint32_t type, uint8_t flags, const char* base);
 void BSSoundHandle_SetStaticAttenuation(MusicCache* cache, uint16_t volume);
 void BSSoundHandle_Play(MusicCache* cache);
 
@@ -3723,7 +3723,7 @@ void BSSoundHandle_Play(MusicCache* cache);
 void nsMainMenu_TriggerMainMenuMusic() {
     MusicPath music;
     music.path = BSResource_PrepareName(music.buffer, sizeof(music.buffer), nsMainMenu_strMainMenuMusicFilename_pString ? nsMainMenu_strMainMenuMusicFilename_pString : str_empty, "music\\");
-    SoundKey key;
+    ID key;
     BSResource_ID_ctor_char_BSResourceID(&key, music.path);
     BSAudioManager_GetSoundHandleByFile(BSAudioManager_QInstance(), &nsMainMenu_hMainMenuMusicHandle, &key, 0x30, 0x80, nsMainMenu_strMainMenuMusicFilename_pString ? nsMainMenu_strMainMenuMusicFilename_pString : str_empty);
     BSSoundHandle_SetStaticAttenuation(&nsMainMenu_hMainMenuMusicHandle, nsMainMenu_MainMusicAttenuation);

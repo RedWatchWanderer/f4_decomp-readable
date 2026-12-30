@@ -303,22 +303,22 @@ void PlayerCharacter_Show1stPerson(PlayerCharacter* player, bool flag) throw(); 
 void SendHUDMessage_AutoVanityMode(bool flag) throw();                    // a global update
 
 // src: RTTI (.?AVAutoVanityState@@, a TESCameraState); fields from this function
-struct AutoVanityStateView {
+struct AutoVanityState {
     uint8_t unk00[0x18];
-    PlayerCamera* camera;   // 18
+    PlayerCamera* rCamera;   // 18
     uint8_t unk20[8];
-    float unk28;            // 28
+    float fAutoVanityRot;            // 28
 };
 
 // src: RTTI (slot 9 of AutoVanityState's vtable); the function's name is not known. When the camera has a target,
 // updates the player, keeps the target's slot-199 value at +0x28 and runs SendHUDMessage_AutoVanityMode.
-void AutoVanityState_Begin(AutoVanityStateView* state)
+void AutoVanityState_Begin(AutoVanityState* state)
 {
     CameraTargetPointer target;
     target.object = 0;
-    if (PlayerCamera_GetCameraTarget(state->camera, &target)) {
+    if (PlayerCamera_GetCameraTarget(state->rCamera, &target)) {
         PlayerCharacter_Show1stPerson(pPlayer_2, false);
-        state->unk28 = target.object->v199();
+        state->fAutoVanityRot = target.object->v199();
         SendHUDMessage_AutoVanityMode(true);
     }
     target.Release();

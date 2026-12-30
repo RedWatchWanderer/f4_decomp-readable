@@ -76,25 +76,25 @@ const void* const* getVtablehclShadowBufferDefinition()
 
 // @f4 0x141dffdf0
 namespace ns_hclShadowBufferDefinition_ctor_hkFinishLoadedObjectFlag {
-struct Member10
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct hclShadowBufferDefinition
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
+	hkStringPtr m_name;
 };
 extern void* hclBufferDefinition_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 extern void* hclShadowBufferDefinition_vftable[];
 
-Object* hclShadowBufferDefinition_ctor_hkFinishLoadedObjectFlag(Object* apThis)
+hclShadowBufferDefinition* hclShadowBufferDefinition_ctor_hkFinishLoadedObjectFlag(hclShadowBufferDefinition* apThis)
 {
 	apThis->pVtable = hclBufferDefinition_vftable;
-	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->k10);
+	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->m_name);
 	apThis->pVtable = hclShadowBufferDefinition_vftable;
 	return apThis;
 }
@@ -117,13 +117,13 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A Havok object with a member at +0x10 and an hkArray<hkUint16> at +0x48.
-struct HavokObject {
+struct hclShadowBufferDefinition {
     const void* const* vftable;  // 00
     char pad08[8];
     char member[0x38];           // 10
-    uint16_t* indices;           // 48
-    int32_t indexCount;          // 50
-    int32_t indexCapacity;       // 54
+    uint16_t* m_triangleIndices_m_data;           // 48
+    int32_t m_triangleIndices_m_size;          // 50
+    int32_t m_triangleIndices_m_capacityAndFlags;       // 54
 
     void hclShadowBufferDefinition_dtor();
 };
@@ -131,15 +131,15 @@ struct HavokObject {
 void hkStringPtr_dtor(void* member);
 
 // Destructor: free the index array, destroy the member, then become an hkBaseObject.
-void HavokObject::hclShadowBufferDefinition_dtor()
+void hclShadowBufferDefinition::hclShadowBufferDefinition_dtor()
 {
-    indexCount = 0;
-    if (indexCapacity >= 0)
+    m_triangleIndices_m_size = 0;
+    if (m_triangleIndices_m_capacityAndFlags >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(indices, (indexCapacity & 0x3fffffff) * static_cast<int32_t>(sizeof(uint16_t)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(m_triangleIndices_m_data, (m_triangleIndices_m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(uint16_t)));
     }
-    indices = NULL;
-    indexCapacity = static_cast<int32_t>(0x80000000);
+    m_triangleIndices_m_data = NULL;
+    m_triangleIndices_m_capacityAndFlags = static_cast<int32_t>(0x80000000);
     hkStringPtr_dtor(member);
     vftable = hkBaseObject_vftable;
 }
@@ -181,7 +181,7 @@ struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigne
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};extern void* hkBaseObject_vftable[];struct Member{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void* field30;void hkStringPtr_dtor();};struct Owner{void* vtable;unsigned short field08,size;unsigned field0c;Member member;ArrayStorage array;void* field58;Owner* hclShadowBufferDefinition_scalar_deleting_dtor(unsigned);};Owner* Owner::hclShadowBufferDefinition_scalar_deleting_dtor(unsigned flags){array.release(2);member.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x60:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};extern void* hkBaseObject_vftable[];struct Member{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void* field30;void hkStringPtr_dtor();};struct hclShadowBufferDefinition{void* vtable;unsigned short field08,size;unsigned field0c;Member member;ArrayStorage array;void* field58;hclShadowBufferDefinition* hclShadowBufferDefinition_scalar_deleting_dtor(unsigned);};hclShadowBufferDefinition* hclShadowBufferDefinition::hclShadowBufferDefinition_scalar_deleting_dtor(unsigned flags){array.release(2);member.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x60:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclShadowBufferDefinition_scalar_deleting_dtor
 
 // @f4 0x142b0daa0

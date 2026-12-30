@@ -9,10 +9,10 @@
 
 // @f4 0x141c37790
 namespace ns_NiBSplineCompPoint3Interpolator_CopyMembers {
-struct Object;
+struct NiBSplineCompPoint3Interpolator;
 struct Arg1;
 
-struct Object
+struct NiBSplineCompPoint3Interpolator
 {
 	char pad00[0x40];
 	unsigned int u40;
@@ -28,7 +28,7 @@ struct Arg1
 
 void NiBSplinePoint3Interpolator_CopyMembers();
 
-void NiBSplineCompPoint3Interpolator_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiBSplineCompPoint3Interpolator_CopyMembers(NiBSplineCompPoint3Interpolator* apThis, Arg1* apArg1)
 {
 	NiBSplinePoint3Interpolator_CopyMembers();
 	apArg1->u40 = apThis->u40;
@@ -40,38 +40,38 @@ void NiBSplineCompPoint3Interpolator_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x141c377d0
 namespace ns_NiBSplineCompPoint3Interpolator_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 8-byte field at +0x40.  src: reasoned name
-struct Record {
+struct NiBSplineCompPoint3Interpolator {
     char unknown000[0x40];
-    uint64_t value;
+    uint64_t m_afCompScalars;
 
-    void NiBSplineCompPoint3Interpolator_LoadBinary(File* file);
+    void NiBSplineCompPoint3Interpolator_LoadBinary(NiStream* file);
 };
 
-void NiBSplinePoint3Interpolator_LoadBinary(Record* record, File* file);
+void NiBSplinePoint3Interpolator_LoadBinary(NiBSplineCompPoint3Interpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiBSplineCompPoint3Interpolator_LoadBinary(File* file)
+void NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator_LoadBinary(NiStream* file)
 {
     NiBSplinePoint3Interpolator_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 8);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_afCompScalars, 8);
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_LoadBinary
 
@@ -96,7 +96,7 @@ bool NiBSplineCompPoint3Interpolator_RegisterStreamables()
 // @f4 0x141c37850
 namespace ns_NiBSplineCompPoint3Interpolator_SaveBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -104,31 +104,31 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 // A record with a 8-byte field at +0x40.  src: reasoned name
-struct Record {
+struct NiBSplineCompPoint3Interpolator {
     char unknown000[0x40];
-    uint64_t value;
+    uint64_t m_afCompScalars;
 
-    void NiBSplineCompPoint3Interpolator_SaveBinary(File* file);
+    void NiBSplineCompPoint3Interpolator_SaveBinary(NiStream* file);
 };
 
-void NiBSplinePoint3Interpolator_SaveBinary(Record* record, File* file);
+void NiBSplinePoint3Interpolator_SaveBinary(NiBSplineCompPoint3Interpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiBSplineCompPoint3Interpolator_SaveBinary(File* file)
+void NiBSplineCompPoint3Interpolator::NiBSplineCompPoint3Interpolator_SaveBinary(NiStream* file)
 {
     NiBSplinePoint3Interpolator_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 8);
+    NiBinaryStream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_afCompScalars, 8);
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_SaveBinary
 
@@ -243,40 +243,40 @@ NiObject* NiBSplineCompPoint3Interpolator::CreateObject()
 
 // @f4 0x141c379c0
 namespace ns_NiBSplineCompPoint3Interpolator_ctor_NiBSplineData {
-struct Object
+struct NiBSplineCompPoint3Interpolator
 {
 	void** pVtable;
 	char pad08[0x38];
-	unsigned __int64 u40;
+	unsigned __int64 m_afCompScalars;
 };
-void NiBSplinePoint3Interpolator_ctor_NiBSplineData(Object* apThis);
+void NiBSplinePoint3Interpolator_ctor_NiBSplineData(NiBSplineCompPoint3Interpolator* apThis);
 extern void* NiBSplineCompPoint3Interpolator_vftable[];
 
-Object* NiBSplineCompPoint3Interpolator_ctor_NiBSplineData(Object* apThis)
+NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator_ctor_NiBSplineData(NiBSplineCompPoint3Interpolator* apThis)
 {
 	NiBSplinePoint3Interpolator_ctor_NiBSplineData(apThis);
 	apThis->pVtable = NiBSplineCompPoint3Interpolator_vftable;
-	apThis->u40 = 0x7f7fffff7f7fffff;
+	apThis->m_afCompScalars = 0x7f7fffff7f7fffff;
 	return apThis;
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_ctor_NiBSplineData
 
 // @f4 0x141c37a00
 namespace ns_NiBSplineCompPoint3Interpolator_ctor_NiPoint3 {
-struct Object
+struct NiBSplineCompPoint3Interpolator
 {
 	void** pVtable;
 	char pad08[0x38];
-	unsigned __int64 u40;
+	unsigned __int64 m_afCompScalars;
 };
-void NiBSplinePoint3Interpolator_ctor_NiPoint3(Object* apThis);
+void NiBSplinePoint3Interpolator_ctor_NiPoint3(NiBSplineCompPoint3Interpolator* apThis);
 extern void* NiBSplineCompPoint3Interpolator_vftable[];
 
-Object* NiBSplineCompPoint3Interpolator_ctor_NiPoint3(Object* apThis)
+NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator_ctor_NiPoint3(NiBSplineCompPoint3Interpolator* apThis)
 {
 	NiBSplinePoint3Interpolator_ctor_NiPoint3(apThis);
 	apThis->pVtable = NiBSplineCompPoint3Interpolator_vftable;
-	apThis->u40 = 0x7f7fffff7f7fffff;
+	apThis->m_afCompScalars = 0x7f7fffff7f7fffff;
 	return apThis;
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_ctor_NiPoint3

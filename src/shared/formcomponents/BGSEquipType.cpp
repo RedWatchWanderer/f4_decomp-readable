@@ -208,15 +208,15 @@ const BGSEquipSlot* BGSEquipType::GetEquipSlot(const BGSObjectInstance& arObject
 
 // @f4 0x14013f6b0
 namespace ns_BGSEquipType_GetEquipSlot_uint {
-struct Node_14013f6b0;
+struct TBO_InstanceData;
 
-struct Owner_14013f6b0
+struct BGSObjectInstance
 {
-    void* unk00;
-    Node_14013f6b0* unk08;
+    void* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
-struct Node_14013f6b0
+struct TBO_InstanceData
 {
     virtual void unk00();
     virtual void unk08();
@@ -231,10 +231,10 @@ struct Node_14013f6b0
 void* BGSEquipType_GetFormAsEquipType(void* owner);
 void* BGSEquipSlot_GetBaseSlot(void* target, uint32_t value);
 
-void* BGSEquipType_GetEquipSlot_uint(Owner_14013f6b0* owner, uint32_t value)
+void* BGSEquipType_GetEquipSlot_uint(BGSObjectInstance* owner, uint32_t value)
 {
-    void* arg = owner->unk08;
-    Node_14013f6b0* node = (Node_14013f6b0*)BGSEquipType_GetFormAsEquipType(owner->unk00);
+    void* arg = owner->spInstanceData;
+    TBO_InstanceData* node = (TBO_InstanceData*)BGSEquipType_GetFormAsEquipType(owner->pObject);
     if (node)
     {
         void* target = node->unk38(arg);
@@ -482,7 +482,7 @@ int EntryArray::BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9d589
 
 // @f4 0x14013fc00
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f024e4b1_lambda_0c1b314e {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -490,27 +490,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f024e4b1_lambda_0c1b314e(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f024e4b1_lambda_0c1b314e(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_f024e4b1_lambda_0c1b314e(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -519,7 +519,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f024e4b1_lambda_0c1b314e(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f024e4b1_lambda_0c1b314e
 

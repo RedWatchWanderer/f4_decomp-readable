@@ -55,25 +55,25 @@ BGSGodRays* BGSGodRays::BGSGodRays_ctor()
 
 // @f4 0x140373a00
 namespace ns_BGSGodRays_dtor {
-struct Member20
+struct GodRaysData
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSGodRays
 {
 	void** pVtable;
 	char pad08[0x18];
-	Member20 k20;
+	GodRaysData Data;
 };
 extern void* BGSGodRays_vftable[];
 void BGSGodRays_GodRaysData_Clear(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSGodRays* apThis);
 
-void BGSGodRays_dtor(Object* apThis)
+void BGSGodRays_dtor(BGSGodRays* apThis)
 {
 	apThis->pVtable = BGSGodRays_vftable;
-	BGSGodRays_GodRaysData_Clear(&apThis->k20);
+	BGSGodRays_GodRaysData_Clear(&apThis->Data);
 	TESForm_dtor(apThis);
 }
 }   // namespace ns_BGSGodRays_dtor
@@ -293,9 +293,9 @@ bool BGSGodRays::Load(TESFile* file)
 
 // @f4 0x140373c10
 namespace ns_BGSGodRays_ClearData {
-struct Object;
+struct BGSGodRays;
 
-struct Object
+struct BGSGodRays
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -303,7 +303,7 @@ struct Object
 
 void BGSGodRays_GodRaysData_Clear(void*);
 
-void BGSGodRays_ClearData(Object* apArg1)
+void BGSGodRays_ClearData(BGSGodRays* apArg1)
 {
     BGSGodRays_GodRaysData_Clear(&apArg1->m20);
 }

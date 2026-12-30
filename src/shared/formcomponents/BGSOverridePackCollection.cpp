@@ -13,7 +13,7 @@
 
 // @f4 0x140145a20
 namespace ns_BGSOverridePackCollection_ctor {
-struct Object
+struct BGSOverridePackCollection
 {
 	void** pVtable;
 	unsigned __int64 u8;
@@ -25,7 +25,7 @@ struct Object
 };
 extern void* BGSOverridePackCollection_vftable[];
 
-Object* BGSOverridePackCollection_ctor(Object* apThis)
+BGSOverridePackCollection* BGSOverridePackCollection_ctor(BGSOverridePackCollection* apThis)
 {
 	apThis->pVtable = BGSOverridePackCollection_vftable;
 	apThis->u8 = 0;
@@ -462,17 +462,17 @@ struct Array
     void** end() const { return empty() ? 0 : data + size; }
 };
 
-struct Object
+struct BGSListForm
 {
     uint8_t unk00[0x20];
-    Array items; // 0x20
+    Array ArrayOfForms; // 0x20
 
     void BGSListForm_ForEachInList_lambda_c1e4796a();
 };
 
-void Object::BGSListForm_ForEachInList_lambda_c1e4796a()
+void BGSListForm::BGSListForm_ForEachInList_lambda_c1e4796a()
 {
-    for (void* item : items)
+    for (void* item : ArrayOfForms)
     {
         TESPackage_QInterruptOverrideType(item);
     }

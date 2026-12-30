@@ -167,10 +167,10 @@ Vec3 GridMap::BSNavmeshGrid_GetGridPosition(uint32_t x, uint32_t y) const
 
 // @f4 0x14250caf0
 namespace ns_BSNavmeshGrid_Write {
-struct Object;
-struct Object2;
+struct BSPathingStreamWrite;
+struct BSNavmeshGrid;
 
-struct Object
+struct BSPathingStreamWrite
 {
     virtual void vf0();
     virtual void* vf1(float);
@@ -181,39 +181,39 @@ struct Object
     virtual void* vf6(int) throw();
 };
 
-struct Object2
+struct BSNavmeshGrid
 {
-    uint32_t m0;
-    float m4;
-    float m8;
-    float mc;
-    float m10;
-    float m14;
-    float m18;
-    float m1c;
-    float m20;
+    uint32_t iGridSize;
+    float fColumnSectionLen;
+    float fRowSectionLen;
+    float GridBoundsMin_x;
+    float GridBoundsMin_y;
+    float GridBoundsMin_z;
+    float GridBoundsMax_x;
+    float GridBoundsMax_y;
+    float GridBoundsMax_z;
     uint8_t pad24[4];
-    void BSNavmeshGrid_Write(Object* __restrict apArg2);
+    void BSNavmeshGrid_Write(BSPathingStreamWrite* __restrict apArg2);
     void* __restrict m28;
 };
 
-void Object2::BSNavmeshGrid_Write(Object* apArg2)
+void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* apArg2)
 {
-    apArg2->vf4((&this->m0)[0]);
-    apArg2->vf1((&this->m4)[0]);
-    apArg2->vf1(this->m8);
-    apArg2->vf1(((&this->mc)[0]));
-    auto t2 = this->m10;
+    apArg2->vf4((&this->iGridSize)[0]);
+    apArg2->vf1((&this->fColumnSectionLen)[0]);
+    apArg2->vf1(this->fRowSectionLen);
+    apArg2->vf1(((&this->GridBoundsMin_x)[0]));
+    auto t2 = this->GridBoundsMin_y;
     apArg2->vf1(t2);
-    apArg2->vf1((&this->m14)[0]);
-    apArg2->vf1(this->m18);
-    apArg2->vf1(this->m1c);
-    apArg2->vf1(this->m20);
-    if ((this->m0 * this->m0) != 0)
+    apArg2->vf1((&this->GridBoundsMin_z)[0]);
+    apArg2->vf1(this->GridBoundsMax_x);
+    apArg2->vf1(this->GridBoundsMax_y);
+    apArg2->vf1(this->GridBoundsMax_z);
+    if ((this->iGridSize * this->iGridSize) != 0)
     {
         int32_t r14;
         r14 = 0;
-        unsigned __int64 r15 = (unsigned int)(this->m0 * this->m0);
+        unsigned __int64 r15 = (unsigned int)(this->iGridSize * this->iGridSize);
         void* rbp;
         do
         {
@@ -569,7 +569,7 @@ bool ContainsWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint1
 // @f4 0x14250de60
 namespace ns_BSPathingStreamWrite_Write_BSTArray_unsigned_short_BSTArrayHeapAllocator {
 struct Object;
-struct Object2;
+struct BSPathingStreamWrite;
 
 struct Object
 {
@@ -578,7 +578,7 @@ struct Object
     int m10;
 };
 
-struct Object2
+struct BSPathingStreamWrite
 {
     virtual void vf0();
     virtual void vf1();
@@ -589,7 +589,7 @@ struct Object2
     virtual void* vf6(int);
 };
 
-bool BSPathingStreamWrite_Write_BSTArray_unsigned_short_BSTArrayHeapAllocator(Object2* apArg1, Object* apArg2)
+bool BSPathingStreamWrite_Write_BSTArray_unsigned_short_BSTArrayHeapAllocator(BSPathingStreamWrite* apArg1, Object* apArg2)
 {
     int value = apArg2->m10;
     apArg1->vf4(value);

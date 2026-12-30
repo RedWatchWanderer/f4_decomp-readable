@@ -15,9 +15,9 @@
 
 // @f4 0x142418d80
 namespace ns_BSTranslator_AddTranslation {
-struct Object;
+struct BSTranslator;
 
-struct Object
+struct BSTranslator
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -25,7 +25,7 @@ struct Object
 
 void BSTScatterTableBase_SetAtImpl_BSFixedStringWCS_BSTScatterTableHeapAllocator(void*);
 
-void BSTranslator_AddTranslation(Object* apArg1)
+void BSTranslator_AddTranslation(BSTranslator* apArg1)
 {
     BSTScatterTableBase_SetAtImpl_BSFixedStringWCS_BSTScatterTableHeapAllocator(&apArg1->m8);
 }
@@ -35,7 +35,7 @@ void BSTranslator_AddTranslation(Object* apArg1)
 namespace ns_BSTranslator_GetTranslation {
 struct Inner;
 
-struct Outer {
+struct BSTranslator {
     void* unk00;
     uint8_t inner[0x8];
 };
@@ -43,7 +43,7 @@ struct Outer {
 void BSTScatterTableBase_GetAtImpl_BSFixedStringWCS(void* inner, void* second, void* first);
 
 // Forwards to the inner object with the two arguments in its order.
-void BSTranslator_GetTranslation(Outer* outer, void* first, void* second)
+void BSTranslator_GetTranslation(BSTranslator* outer, void* first, void* second)
 {
     BSTScatterTableBase_GetAtImpl_BSFixedStringWCS(outer->inner, second, first);
 }
@@ -99,26 +99,26 @@ bool BSTScatterTableKernel_GetAt_BSTranslator(ChainTable* table, ChainNode* buck
 
 // @f4 0x142418e60
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringWCS_NoOpPreviousValueFunctor {
-struct FixedStrW { const void* pData; };
+struct BSFixedStringWCS { const void* pData; };
 extern "C" {
-void BSFixedStringWCS_ctor_2(FixedStrW* dst, const FixedStrW* src);
-void BSFixedStringWCS_operator_assign(FixedStrW* dst, const FixedStrW* src);
+void BSFixedStringWCS_ctor_2(BSFixedStringWCS* dst, const BSFixedStringWCS* src);
+void BSFixedStringWCS_operator_assign(BSFixedStringWCS* dst, const BSFixedStringWCS* src);
 }
 struct ScatterEntry;
 struct ScatterTable;
 
 extern "C" {
-void BSTScatterTableKernel_ConstructEntry_BSFixedStringWCS(ScatterEntry* dst, ScatterEntry* next, const FixedStrW* key, const FixedStrW* value);
+void BSTScatterTableKernel_ConstructEntry_BSFixedStringWCS(ScatterEntry* dst, ScatterEntry* next, const BSFixedStringWCS* key, const BSFixedStringWCS* value);
 }
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedStringWCS(ScatterTable* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const void* key, uint32_t seed);
 
 struct ScatterEntry {
-    FixedStrW key;
-    FixedStrW value;
+    BSFixedStringWCS key;
+    BSFixedStringWCS value;
     ScatterEntry* next;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStrW& newKey, const FixedStrW& newValue) {
+    __forceinline ScatterEntry(ScatterEntry* nextEntry, const BSFixedStringWCS& newKey, const BSFixedStringWCS& newValue) {
         BSFixedStringWCS_ctor_2(&key, &newKey); BSFixedStringWCS_ctor_2(&value, &newValue); next = nextEntry;
     }
 };
@@ -130,11 +130,11 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const FixedStrW* key, const FixedStrW* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedStringWCS* key, const BSFixedStringWCS* value);
 };
 
 // src: PC_PDB_2019 0x142418e60
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStrW* key, const FixedStrW* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedStringWCS* key, const BSFixedStringWCS* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];

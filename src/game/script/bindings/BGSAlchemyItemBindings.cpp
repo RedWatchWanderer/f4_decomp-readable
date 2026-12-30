@@ -152,7 +152,7 @@ extern __declspec(thread) int32_t etMemContextS;
 NativeAlchemyPredicate* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeAlchemyPredicate* function, const char* name,
                                    const char* scriptClass, bool isStatic, uint32_t parameterCount);
 
-struct ScriptType
+struct TypeInfo
 {
     enum PrimitiveKind { kBoolean = 5 };
 
@@ -168,7 +168,7 @@ struct ScriptType
         Primitive primitive;
     };
 
-    explicit ScriptType(PrimitiveKind kind)
+    explicit TypeInfo(PrimitiveKind kind)
         : encoding(0)
     {
         primitive.kind = kind;
@@ -190,7 +190,7 @@ struct NativeAlchemyPredicate
     const char* name;
     const char* scriptClass;
     const char* stateName;
-    ScriptType returnType;
+    TypeInfo returnType;
     void* parameters;
     uint32_t parameterCount;
     uint32_t parameterCapacity;
@@ -211,7 +211,7 @@ NativeAlchemyPredicate* NativeAlchemyPredicate::BSScript_NativeFunction0_Alchemy
 
     AllocationContextScope scope;
     scope.Enter();
-    returnType = ScriptType(ScriptType::kBoolean);
+    returnType = TypeInfo(TypeInfo::kBoolean);
     scope.Leave();
     return this;
 }

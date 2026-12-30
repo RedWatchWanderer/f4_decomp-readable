@@ -71,11 +71,11 @@ hknpRagdollData::hknpRagdollData(const hknpPhysicsSystemData*system,const hkaSke
 namespace ns_hknpRagdollData_ctor_hkArrayBase {
 struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* (*Allocate)(Heap*,int*);void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void* Allocate(int* n){return vtable->Allocate(this,n);}void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;
 extern void* hknpRagdollData_vftable[];
-struct Ref{void* vtable;union Count{long raw;struct{unsigned short references,size;} words;}count;void AddReference(){if(count.words.size){long expected,desired;do{expected=count.raw;desired=(expected&~0xffff)|((expected+1)&0xffff);}while(_InterlockedCompareExchange(&count.raw,desired,expected)!=expected);}}};
+struct hkaSkeleton{void* vtable;union Count{long raw;struct{unsigned short references,size;} words;}count;void AddReference(){if(count.words.size){long expected,desired;do{expected=count.raw;desired=(expected&~0xffff)|((expected+1)&0xffff);}while(_InterlockedCompareExchange(&count.raw,desired,expected)!=expected);}}};
 struct Array{int* data;int count,capacity;void Init(){data=0;count=0;capacity=0x80000000u;}};
-struct Object{void* vtable;
-void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;Ref* ref;Array array;void hknpPhysicsSystemData_ctor_CellHfCollision(void*);void hknpRagdollData_copyPhysicsSystemData(void*);Object* hknpRagdollData_ctor_hknpPhysicsSystemData(void*,Ref*,const Array&);};
-Object* Object::hknpRagdollData_ctor_hknpPhysicsSystemData(void* context,Ref* r,const Array& rhs){hknpPhysicsSystemData_ctor_CellHfCollision(context);vtable=hknpRagdollData_vftable;if(r)r->AddReference();ref=r;array.Init();hknpRagdollData_copyPhysicsSystemData(context);
+struct hknpRagdollData{void* vtable;
+void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;hkaSkeleton* ref;Array array;void hknpPhysicsSystemData_ctor_CellHfCollision(void*);void hknpRagdollData_copyPhysicsSystemData(void*);hknpRagdollData* hknpRagdollData_ctor_hknpPhysicsSystemData(void*,hkaSkeleton*,const Array&);};
+hknpRagdollData* hknpRagdollData::hknpRagdollData_ctor_hknpPhysicsSystemData(void* context,hkaSkeleton* r,const Array& rhs){hknpPhysicsSystemData_ctor_CellHfCollision(context);vtable=hknpRagdollData_vftable;if(r)r->AddReference();ref=r;array.Init();hknpRagdollData_copyPhysicsSystemData(context);
  if((array.capacity&0x3fffffff)<rhs.count){if(array.capacity>=0)hkContainerHeapAllocator_s_alloc.Free(array.data,(array.capacity&0x3fffffff)*4);int bytes=rhs.count*4;array.data=(int*)hkContainerHeapAllocator_s_alloc.Allocate(&bytes);array.capacity=bytes/4;}
  int n=rhs.count;array.count=n;int* d=array.data;int* s=rhs.data;for(int i=0;i<n;++i)d[i]=s[i];return this;
 }
@@ -98,17 +98,17 @@ void hknpRagdollData::checkConsistency() const
 
 // @f4 0x1418dc000
 namespace ns_hknpRagdoll_dtor {
-struct Object;
+struct hknpRagdoll;
 struct Object2;
 
-struct Object
+struct hknpRagdoll
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
-    void* m40; // +0x40
-    void* m48; // +0x48
-    int m50; // +0x50
-    int m54; // +0x54
+    void* m_skeleton; // +0x40
+    void* m_boneToBodyMap_m_data; // +0x48
+    int m_boneToBodyMap_m_size; // +0x50
+    int m_boneToBodyMap_m_capacityAndFlags; // +0x54
 };
 
 struct Object2
@@ -143,22 +143,22 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpRagdoll_dtor(Object* apArg1)
+void hknpRagdoll_dtor(hknpRagdoll* apArg1)
 {
     apArg1->m0 = hknpRagdoll_vftable;
-    int value = (&apArg1->m54)[0];
-    apArg1->m50 = 0;
+    int value = (&apArg1->m_boneToBodyMap_m_capacityAndFlags)[0];
+    apArg1->m_boneToBodyMap_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m48, (value & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_boneToBodyMap_m_data, (value & 0x3fffffff) * 4);
     }
-    apArg1->m48 = 0;
-    (&apArg1->m54)[0] = 0x80000000;
-    if (apArg1->m40 != 0)
+    apArg1->m_boneToBodyMap_m_data = 0;
+    (&apArg1->m_boneToBodyMap_m_capacityAndFlags)[0] = 0x80000000;
+    if (apArg1->m_skeleton != 0)
     {
-        HkRemoveReference(apArg1->m40);
+        HkRemoveReference(apArg1->m_skeleton);
     }
-    apArg1->m40 = 0;
+    apArg1->m_skeleton = 0;
     hknpPhysicsSystem_dtor(apArg1);
 }
 }   // namespace ns_hknpRagdoll_dtor
@@ -657,16 +657,16 @@ void hkArrayUtil::constructWithArray<hknpConstraintCinfo>(
 
 // @f4 0x1418dd310
 namespace ns_hknpRagdollData_dtor {
-struct Object;
+struct hknpRagdollData;
 struct Object2;
 
-struct Object
+struct hknpRagdollData
 {
     uint8_t pad0[0x78];
-    void* m78; // +0x78
-    void* m80; // +0x80
-    int m88; // +0x88
-    int m8c; // +0x8c
+    void* m_skeleton; // +0x78
+    void* m_boneToBodyMap_m_data; // +0x80
+    int m_boneToBodyMap_m_size; // +0x88
+    int m_boneToBodyMap_m_capacityAndFlags; // +0x8c
 };
 
 struct Object2
@@ -679,7 +679,7 @@ struct Object2
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hknpPhysicsSystemData_dtor(Object*);
+void hknpPhysicsSystemData_dtor(hknpRagdollData*);
 
 static inline void HkRemoveReference(void* p)
 {
@@ -700,21 +700,21 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpRagdollData_dtor(Object* apArg1)
+void hknpRagdollData_dtor(hknpRagdollData* apArg1)
 {
-    int value = apArg1->m8c;
-    apArg1->m88 = 0;
+    int value = apArg1->m_boneToBodyMap_m_capacityAndFlags;
+    apArg1->m_boneToBodyMap_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m80, (value & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_boneToBodyMap_m_data, (value & 0x3fffffff) * 4);
     }
-    apArg1->m80 = 0;
-    (&apArg1->m8c)[0] = 0x80000000;
-    if (apArg1->m78 != 0)
+    apArg1->m_boneToBodyMap_m_data = 0;
+    (&apArg1->m_boneToBodyMap_m_capacityAndFlags)[0] = 0x80000000;
+    if (apArg1->m_skeleton != 0)
     {
-        HkRemoveReference(apArg1->m78);
+        HkRemoveReference(apArg1->m_skeleton);
     }
-    apArg1->m78 = 0;
+    apArg1->m_skeleton = 0;
     hknpPhysicsSystemData_dtor(apArg1);
 }
 }   // namespace ns_hknpRagdollData_dtor

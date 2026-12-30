@@ -230,32 +230,32 @@ bool CombatThreat::CreateCollisionShape(float afStartTime, float afEndTime,
 namespace ns_CombatThreat_CheckValid {
 extern float AITimer_fTimer;
 
-struct Inner
+struct TESObjectCELL
 {
     uint8_t unknown000[0x44];
-    uint8_t unknown044;
+    uint8_t cCellState;
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint8_t unknown000[0xb8];
-    Inner* unknown0b8;
+    TESObjectCELL* pParentCell;
 };
 
-struct Target
+struct CombatThreat
 {
     uint8_t unknown000[0x4c];
-    float unknown04c;
+    float fEndTimeStamp;
 };
 
-bool CombatThreat_CheckValid(Target* target, Object* object)
+bool CombatThreat_CheckValid(CombatThreat* target, TESObjectREFR* object)
 {
     if (object != nullptr)
     {
-        Inner* inner = object->unknown0b8;
-        if (inner != nullptr && inner->unknown044 == 8)
+        TESObjectCELL* inner = object->pParentCell;
+        if (inner != nullptr && inner->cCellState == 8)
         {
-            if (AITimer_fTimer < target->unknown04c)
+            if (AITimer_fTimer < target->fEndTimeStamp)
                 return true;
         }
     }
@@ -318,10 +318,10 @@ extern "C" float AITimer_fTimer;
 extern "C" bool Actor_IsStartingMeleeAttack(void* aObject);
 
 // The owner.  src: reasoned name
-struct Self
+struct CombatThreatMelee
 {
     char pad000[0x4c];
-    float m_f4c;  // 0x4c
+    float fEndTimeStamp;  // 0x4c
 };
 
 // The sub-record.  src: reasoned name
@@ -332,27 +332,27 @@ struct Sub
 };
 
 // The candidate object.  src: reasoned name
-struct Obj
+struct TESObjectREFR
 {
     char pad000[0x1a];
-    unsigned char m_b1a;  // 0x1a
+    unsigned char cFormType;  // 0x1a
     char pad01b[0x9d];
-    void* m_pB8;          // 0xb8
+    void* pParentCell;          // 0xb8
 };
 
 // Reports whether the object qualifies.
 // src: reasoned name
-bool CombatThreatMelee_CheckValid(Self* self, Obj* apThreat)
+bool CombatThreatMelee_CheckValid(CombatThreatMelee* self, TESObjectREFR* apThreat)
 {
     if (apThreat != NULL)
     {
-        Sub* sub = (Sub*)apThreat->m_pB8;
+        Sub* sub = (Sub*)apThreat->pParentCell;
         if (sub != NULL)
         {
             if (sub->m_b44 == 8)
             {
-                if (AITimer_fTimer < self->m_f4c)
-                    return Actor_IsStartingMeleeAttack(apThreat->m_b1a == 0x41 ? apThreat : NULL);
+                if (AITimer_fTimer < self->fEndTimeStamp)
+                    return Actor_IsStartingMeleeAttack(apThreat->cFormType == 0x41 ? apThreat : NULL);
             }
         }
     }

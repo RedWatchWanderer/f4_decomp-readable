@@ -248,10 +248,10 @@ struct hknpBodyId
 };
 
 // One closest-point hit (size 0x60): the body id is at 0x40.
-struct UniqueBodyHit
+struct hknpCollisionResult
 {
     unsigned char unknown000[0x40];
-    hknpBodyId bodyId;                    // 0x40
+    hknpBodyId m_hitBodyInfo;                    // 0x40
     unsigned char unknown044[0x4e - 0x44];
     unsigned short unknown04e;            // 0x4e
     unsigned char unknown050[0x60 - 0x50];
@@ -264,10 +264,10 @@ class hknpAllHitsCollector : public hknpCollisionQueryCollector
 public:
     virtual ~hknpAllHitsCollector();
 
-    UniqueBodyHit* m_hits;     // 0x20
+    hknpCollisionResult* m_hits;     // 0x20
     int m_numHits;             // 0x28
     int m_hits_m_capacityAndFlags;            // 0x2c
-    UniqueBodyHit m_hitBuffer[10];   // 0x30
+    hknpCollisionResult m_hitBuffer[10];   // 0x30
 };
 
 // Stand-in for hknpUniqueBodyIdHitCollector (size 0x400).
@@ -480,8 +480,8 @@ TESObjectREFR* GetSnappedReference(const TESObjectREFR& arRefr, const NiPoint3& 
         bool bSnapTransmitsPower = arRefr.GetActorValue(*pSnapTransmitsPower) != 0.0f;
         for (int i = 0; i < collector.m_numHits && !pResult; i++)
         {
-            UniqueBodyHit& hit = collector.m_hits[i];
-            TESObjectREFR* pFound = TESHavokUtilities::FindBodyIdRef(*arPhysicsWorld.spWorldNP, hit.bodyId);
+            hknpCollisionResult& hit = collector.m_hits[i];
+            TESObjectREFR* pFound = TESHavokUtilities::FindBodyIdRef(*arPhysicsWorld.spWorldNP, hit.m_hitBodyInfo);
             if (pFound)
             {
                 if (pFound == &arRefr)

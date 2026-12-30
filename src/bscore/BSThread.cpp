@@ -21,7 +21,7 @@ int BSThread_ThreadProc(const BSThread*)
 
 // @f4 0x141b1cfb0
 namespace ns_BSThread_CallThreadProc {
-struct Operation;
+struct BSThread;
 
 enum OperationPhase
 {
@@ -31,7 +31,7 @@ enum OperationPhase
 
 struct OperationEvent
 {
-    Operation* operation;
+    BSThread* operation;
     OperationPhase phase;
 };
 
@@ -48,7 +48,7 @@ struct OperationObserver
 
 extern OperationObserver* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 
-inline void NotifyOperation(Operation* operation, OperationPhase phase)
+inline void NotifyOperation(BSThread* operation, OperationPhase phase)
 {
     OperationObserver* observer = BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
     if (observer)
@@ -58,15 +58,15 @@ inline void NotifyOperation(Operation* operation, OperationPhase phase)
     }
 }
 
-struct Operation
+struct BSThread
 {
-    virtual ~Operation();
+    virtual ~BSThread();
     virtual uint32_t Execute();
 
     uint32_t BSThread_CallThreadProc();
 };
 
-uint32_t Operation::BSThread_CallThreadProc()
+uint32_t BSThread::BSThread_CallThreadProc()
 {
     NotifyOperation(this, kStarting);
     uint32_t result = Execute();
@@ -421,9 +421,9 @@ void BSTEventSource_BSThreadEvent_ThreadEvent_dtor(Object* object) {
 
 // @f4 0x141b1d5d0
 namespace ns_BSThreadEvent_Source_scalar_deleting_dtor {
-struct Object;
+struct Source;
 
-struct Object
+struct Source
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -437,7 +437,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTEventSource_BSThreadEvent_ThreadEvent_dtor(void*, int);
 
-void* BSThreadEvent_Source_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSThreadEvent_Source_scalar_deleting_dtor(Source* apArg1, int apArg2)
 {
     apArg1->m0 = BSThreadEvent_Source_vftable;
     BSTSingletonSDMBase_pinstanceS_BSThreadEvent = 0;

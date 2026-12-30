@@ -19,16 +19,16 @@ struct BoundPoint
     BoundPoint(const BoundPoint& p) : x(p.x), y(p.y), z(p.z) {}
 };
 
-struct BoundAxis
+struct NiMatrix3
 {
     float x, y, z, w;
-    BoundAxis(const BoundAxis& a) : x(a.x), y(a.y), z(a.z), w(a.w) {}
+    NiMatrix3(const NiMatrix3& a) : x(a.x), y(a.y), z(a.z), w(a.w) {}
 };
 
-struct BoundingSphere
+struct NiBound
 {
     BoundPoint center;
-    float radius;
+    float m_fRadius;
 };
 
 struct BSMultiBoundOBB
@@ -37,20 +37,20 @@ struct BSMultiBoundOBB
     BoundPoint center;
     float centerW;
     float halfExtent[4];
-    BoundAxis axis[3];
-    int CheckBound(const BoundingSphere& sphere) const;
+    NiMatrix3 axis[3];
+    int CheckBound(const NiBound& sphere) const;
 };
 
-int BSMultiBoundOBB::CheckBound(const BoundingSphere& sphere) const
+int BSMultiBoundOBB::CheckBound(const NiBound& sphere) const
 {
     bool contained = true;
     bool overlaps = true;
     const BoundPoint& boxCenter = this->center;
-    const float radius = sphere.radius;
+    const float radius = sphere.m_fRadius;
     const BoundPoint sphereCenter = sphere.center;
     const float& extentX = this->halfExtent[0];
     {
-        const BoundAxis normal = this->axis[0];
+        const NiMatrix3 normal = this->axis[0];
         const float projected = sphereCenter.x * normal.x + normal.y * sphereCenter.y + sphereCenter.z * normal.z;
         const float plane = boxCenter.x * normal.x + normal.y * boxCenter.y + boxCenter.z * normal.z;
         const float distance = fabsf(projected - plane);
@@ -60,7 +60,7 @@ int BSMultiBoundOBB::CheckBound(const BoundingSphere& sphere) const
     }
     const float& extentY = this->halfExtent[1];
     if (contained || overlaps) {
-        const BoundAxis normal = this->axis[1];
+        const NiMatrix3 normal = this->axis[1];
         const float projected = sphereCenter.x * normal.x + sphereCenter.y * normal.y + sphereCenter.z * normal.z;
         const float plane = boxCenter.x * normal.x + boxCenter.y * normal.y + boxCenter.z * normal.z;
         const float distance = fabsf(projected - plane);
@@ -70,7 +70,7 @@ int BSMultiBoundOBB::CheckBound(const BoundingSphere& sphere) const
 
         const float& extentZ = this->halfExtent[2];
         if (contained || overlaps) {
-            const BoundAxis normal = this->axis[2];
+            const NiMatrix3 normal = this->axis[2];
             const float projected = sphereCenter.x * normal.x + sphereCenter.y * normal.y + sphereCenter.z * normal.z;
             const float plane = boxCenter.x * normal.x + boxCenter.y * normal.y + boxCenter.z * normal.z;
             const float distance = fabsf(projected - plane);

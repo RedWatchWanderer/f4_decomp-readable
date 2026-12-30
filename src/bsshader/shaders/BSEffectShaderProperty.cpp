@@ -92,67 +92,67 @@ void BSEffectShaderProperty_CopyMembers(const SceneObject* source, SceneObject* 
 namespace ns_BSEffectShaderProperty_LoadBinary {
 struct Object;
 
-struct Object2 {
-    void* unk00;
+struct BSFixedString {
+    void* pData;
 };
 
-struct Object3 {
-    float red;
-    float green;
-    float blue;
-    float alpha;
+struct NiColorA {
+    float r;
+    float g;
+    float b;
+    float a;
 };
 
-struct StreamReader {
+struct NiBinaryStream {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
     virtual uint64_t unk28(void* dst, uint32_t size);
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Object4 {
+struct NiStream {
     uint8_t unk00[8];
-    uint32_t version;
+    uint32_t m_BSStreamHeader_uiVersion;
     uint8_t unk0c[0x38c];
-    StreamReader* reader;
+    NiBinaryStream* m_pkIstr;
 
     void Read(void* dst, uint32_t size) {
-        StreamReader* streamReader = reader;
+        NiBinaryStream* streamReader = m_pkIstr;
         uint64_t count = streamReader->unk28(dst, size);
-        streamReader->position += count;
+        streamReader->m_uiAbsoluteCurrentPos += count;
     }
 };
 
 struct Material {
     uint8_t unk00[0x38];
     uint8_t unk38[0x10];
-    Object3 color;
+    NiColorA color;
     uint8_t unk58[0x28];
     uint32_t unk80;
     uint32_t unk84;
-    Object2 unk88;
-    Object2 unk90;
-    Object2 unk98;
-    Object2 unkA0;
-    Object2 unkA8;
+    BSFixedString unk88;
+    BSFixedString unk90;
+    BSFixedString unk98;
+    BSFixedString unkA0;
+    BSFixedString unkA8;
     float unkB0;
     uint8_t unkB4;
     uint8_t unkB5;
     uint8_t unkB6;
 };
 
-struct Property {
+struct BSEffectShaderProperty {
     uint8_t unk00[0x58];
-    Material* material;
+    Material* pMaterial;
 };
 
 extern "C" {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-extern Object2 BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern char str_empty;
 extern uint64_t atexit_BSFixedString_QEmptyString_empty;
@@ -161,12 +161,12 @@ Object* MemoryManager_GetThreadScrapHeap(uint64_t* manager);
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 void* ScrapHeap_Allocate(Object* heap, uint64_t size, uint64_t alignment);
 Material* BSEffectShaderMaterial_ctor(void* memory);
-void BSShaderProperty_SetMaterial(Property* property, void* material, bool flag);
-void BSShaderProperty_LoadBinary_BSShaderMaterial(Property* property, Object4* stream, Material* material);
-void NiStream_LoadCStringAsFixedString(Object4* stream, Object2* str);
-void NiColorA_LoadBinary(Object3* color, Object4* stream);
-Object2& BSFixedString_operator_assign(Object2* dest, const Object2& src);
-void BSFixedString_ctor_char(Object2* self, const char* text);
+void BSShaderProperty_SetMaterial(BSEffectShaderProperty* property, void* material, bool flag);
+void BSShaderProperty_LoadBinary_BSShaderMaterial(BSEffectShaderProperty* property, NiStream* stream, Material* material);
+void NiStream_LoadCStringAsFixedString(NiStream* stream, BSFixedString* str);
+void NiColorA_LoadBinary(NiColorA* color, NiStream* stream);
+BSFixedString& BSFixedString_operator_assign(BSFixedString* dest, const BSFixedString& src);
+void BSFixedString_ctor_char(BSFixedString* self, const char* text);
 void atexit_atonexit(void* target);
 }
 
@@ -180,7 +180,7 @@ static inline void EnsureEmptyString()
     }
 }
 
-void BSEffectShaderProperty_LoadBinary(Property* property, Object4& stream)
+void BSEffectShaderProperty_LoadBinary(BSEffectShaderProperty* property, NiStream& stream)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -190,7 +190,7 @@ void BSEffectShaderProperty_LoadBinary(Property* property, Object4& stream)
     Material* material = memory ? BSEffectShaderMaterial_ctor(memory) : 0;
 
     BSShaderProperty_SetMaterial(property, 0, false);
-    property->material = material;
+    property->pMaterial = material;
     BSShaderProperty_LoadBinary_BSShaderMaterial(property, &stream, material);
 
     NiStream_LoadCStringAsFixedString(&stream, &material->unk88);
@@ -210,7 +210,7 @@ void BSEffectShaderProperty_LoadBinary(Property* property, Object4& stream)
     stream.Read(&material->unk80, 4);
     NiStream_LoadCStringAsFixedString(&stream, &material->unk90);
 
-    if (stream.version >= 0x6c)
+    if (stream.m_BSStreamHeader_uiVersion >= 0x6c)
     {
         NiStream_LoadCStringAsFixedString(&stream, &material->unk98);
         NiStream_LoadCStringAsFixedString(&stream, &material->unkA8);
@@ -223,7 +223,7 @@ void BSEffectShaderProperty_LoadBinary(Property* property, Object4& stream)
         BSFixedString_operator_assign(&material->unkA8, BSFixedString_QEmptyString_empty);
     }
 
-    if (stream.version >= 0x6e)
+    if (stream.m_BSStreamHeader_uiVersion >= 0x6e)
     {
         NiStream_LoadCStringAsFixedString(&stream, &material->unkA0);
         stream.Read(&material->unkB0, 4);
@@ -265,51 +265,51 @@ public:
     ScrapHeap* GetThreadScrapHeap();
 } MemoryManager;
 
-struct Material;
+struct BSShaderMaterial;
 
 // The property that owns the render material.  src: reasoned name
-struct Owner
+struct BSEffectShaderProperty
 {
     uint8_t m_auGap00[0x10];
-    void* m_pValue;        // 0x10
+    void* m_kName;        // 0x10
     uint8_t m_auGap18[0x40];
-    Material* m_pMaterial; // 0x58
+    BSShaderMaterial* pMaterial; // 0x58
 };
 
 // The render state the caller passes in.  src: reasoned name
-struct RenderState
+struct NiStream
 {
     uint8_t m_auGap000[0x3d6];
     uint8_t m_uiFlags;     // 0x3d6
 };
 
-struct Material
+struct BSShaderMaterial
 {
-    virtual ~Material();
+    virtual ~BSShaderMaterial();
 };
 
 // src: reasoned name — rebuilds the property's material and sets it up.
-void BSEffectShaderProperty_LinkObject(Owner* self, RenderState* state)
+void BSEffectShaderProperty_LinkObject(BSEffectShaderProperty* self, NiStream* state)
 {
     BSShaderProperty_LinkObject(self);
 
-    Material* material = self->m_pMaterial;
-    self->m_pMaterial = NULL;
+    BSShaderMaterial* material = self->pMaterial;
+    self->pMaterial = NULL;
     BSShaderProperty_SetMaterial(self, material, false);
 
     if (material != NULL)
     {
-        material->~Material();
+        material->~BSShaderMaterial();
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ScrapHeap_Deallocate(((MemoryManager*)MemoryManager_Instance_cbuffer)->GetThreadScrapHeap(), material);
     }
 
-    Material* created = self->m_pMaterial;
+    BSShaderMaterial* created = self->pMaterial;
     if (created != NULL)
     {
         bool alternate = (state->m_uiFlags & 1) != 0;
-        BSEffectShaderMaterial_LoadTextures(created, (BSFixedString_QLength(&self->m_pValue) == 0) & alternate);
+        BSEffectShaderMaterial_LoadTextures(created, (BSFixedString_QLength(&self->m_kName) == 0) & alternate);
     }
 }
 }   // namespace ns_BSEffectShaderProperty_LinkObject
@@ -325,12 +325,12 @@ void BSEffectShaderProperty_RegisterStreamables(void)
 
 // @f4 0x1427ca810
 namespace ns_BSEffectShaderProperty_SaveBinary {
-struct Object
+struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 };
 
-struct Writer
+struct NiBinaryStream
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -340,13 +340,13 @@ struct Writer
     virtual void unk28() = 0;
     virtual uint64_t unk30(const void* data, uint32_t size) = 0;
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Stream
+struct NiStream
 {
     uint8_t unk00[0x3a0];
-    Writer* writer;
+    NiBinaryStream* m_pkOstr;
 };
 
 struct EffectData
@@ -357,67 +357,67 @@ struct EffectData
     uint8_t unk54[0x2c];
     float unk80;
     float unk84;
-    Object unk88;
-    Object unk90;
-    Object unk98;
-    Object unkA0;
-    Object unkA8;
+    BSFixedString unk88;
+    BSFixedString unk90;
+    BSFixedString unk98;
+    BSFixedString unkA0;
+    BSFixedString unkA8;
     uint32_t unkB0;
     uint8_t unkB4;
     uint8_t unkB5;
     uint8_t unkB6;
 };
 
-struct EffectShader
+struct BSEffectShaderProperty
 {
     uint8_t unk00[0x58];
-    EffectData* data;
+    EffectData* pMaterial;
 };
 
-void BSShaderProperty_SaveBinary(EffectShader* self, Stream* stream);
-const char* BSFixedString_QString(const Object* text);
-void NiStream_SaveCString(Stream* stream, const char* text);
-void NiColorA_SaveBinary(Color* color, Stream* stream);
+void BSShaderProperty_SaveBinary(BSEffectShaderProperty* self, NiStream* stream);
+const char* BSFixedString_QString(const BSFixedString* text);
+void NiStream_SaveCString(NiStream* stream, const char* text);
+void NiColorA_SaveBinary(Color* color, NiStream* stream);
 
-static inline void SaveString(Object* text, Stream* stream)
+static inline void SaveString(BSFixedString* text, NiStream* stream)
 {
     NiStream_SaveCString(stream, BSFixedString_QString(text));
 }
 
-static inline void WriteRaw(Writer* writer, void* data, uint32_t size)
+static inline void WriteRaw(NiBinaryStream* writer, void* data, uint32_t size)
 {
-    writer->position += writer->unk30(data, size);
+    writer->m_uiAbsoluteCurrentPos += writer->unk30(data, size);
 }
 
-static inline void WriteFloat(Writer* writer, float value)
+static inline void WriteFloat(NiBinaryStream* writer, float value)
 {
     WriteRaw(writer, &value, 4);
 }
 
-void BSEffectShaderProperty_SaveBinary(EffectShader* self, Stream* stream)
+void BSEffectShaderProperty_SaveBinary(BSEffectShaderProperty* self, NiStream* stream)
 {
     BSShaderProperty_SaveBinary(self, stream);
 
-    EffectData* data = self->data;
+    EffectData* data = self->pMaterial;
     SaveString(&data->unk88, stream);
 
-    EffectData* packedData = self->data;
+    EffectData* packedData = self->pMaterial;
     uint32_t color = ((packedData->unkB5 | uint32_t(packedData->unkB6) << 8) << 8) | packedData->unkB4;
-    WriteRaw(stream->writer, &color, 4);
+    WriteRaw(stream->m_pkOstr, &color, 4);
 
-    WriteRaw(stream->writer, &self->data->unk38, 0x10);
+    WriteRaw(stream->m_pkOstr, &self->pMaterial->unk38, 0x10);
 
-    NiColorA_SaveBinary(&self->data->unk48, stream);
+    NiColorA_SaveBinary(&self->pMaterial->unk48, stream);
 
-    WriteFloat(stream->writer, self->data->unk84);
-    WriteFloat(stream->writer, self->data->unk80);
+    WriteFloat(stream->m_pkOstr, self->pMaterial->unk84);
+    WriteFloat(stream->m_pkOstr, self->pMaterial->unk80);
 
-    SaveString(&self->data->unk90, stream);
-    SaveString(&self->data->unk98, stream);
-    SaveString(&self->data->unkA8, stream);
-    SaveString(&self->data->unkA0, stream);
+    SaveString(&self->pMaterial->unk90, stream);
+    SaveString(&self->pMaterial->unk98, stream);
+    SaveString(&self->pMaterial->unkA8, stream);
+    SaveString(&self->pMaterial->unkA0, stream);
 
-    WriteRaw(stream->writer, &self->data->unkB0, 4);
+    WriteRaw(stream->m_pkOstr, &self->pMaterial->unkB0, 4);
 }
 }   // namespace ns_BSEffectShaderProperty_SaveBinary
 
@@ -595,11 +595,11 @@ struct SceneObject {
     bool isFadeBoundary() const { return ((flags >> 14) & 1) != 0; }
 };
 
-struct Geometry : SceneObject {
+struct BSGeometry : SceneObject {
     char geometryData[0x40];
-    uint64_t geometryFlags;
+    uint64_t uiVertexDesc;
     unsigned attributeOffset(unsigned index) const {
-        return static_cast<unsigned>((geometryFlags >> (4 * index + 2)) & 0x3c);
+        return static_cast<unsigned>((uiVertexDesc >> (4 * index + 2)) & 0x3c);
     }
 };
 
@@ -611,7 +611,7 @@ struct BSEffectShaderProperty {
 };
 extern void BSShaderProperty_SetFlag(BSEffectShaderProperty*, unsigned, bool);
 
-bool BSEffectShaderProperty_SetupGeometry(BSEffectShaderProperty* property, Geometry* geometry) {
+bool BSEffectShaderProperty_SetupGeometry(BSEffectShaderProperty* property, BSGeometry* geometry) {
     MemoryContext context(28);
     // The vertex-color attribute is present when its offset is nonzero.
     BSShaderProperty_SetFlag(property, 37, geometry->attributeOffset(5) != 0);
@@ -787,18 +787,18 @@ struct Part;
 void BSEffectShaderMaterial_LoadTextures(Part* part);
 
 // An object with an optional part at +0x58.  src: reasoned name
-struct Owner {
+struct BSEffectShaderProperty {
     char unknown000[0x58];
-    Part* part;
+    Part* pMaterial;
 
     void BSEffectShaderProperty_LoadTextures();
 };
 
 // Hands the part on when there is one.
-void Owner::BSEffectShaderProperty_LoadTextures()
+void BSEffectShaderProperty::BSEffectShaderProperty_LoadTextures()
 {
-    if (part)
-        BSEffectShaderMaterial_LoadTextures(part);
+    if (pMaterial)
+        BSEffectShaderMaterial_LoadTextures(pMaterial);
 }
 }   // namespace ns_BSEffectShaderProperty_LoadTextures
 
@@ -838,9 +838,9 @@ struct EffectMaterial {
   TextureName baseTextureName, paletteTextureName, normalTextureName,
       environmentTextureName, maskTextureName;
 };
-struct EffectController {
+struct BSParticleShaderCubeEmitter {
   char state[0x18];
-  unsigned short type;
+  unsigned short uiEmitterType;
 };
 struct BSEffectShaderProperty {
   char property[0x30];
@@ -848,7 +848,7 @@ struct BSEffectShaderProperty {
   char shaderData[0x20];
   EffectMaterial *material;
   char effectData[0x10];
-  EffectController *controller;
+  BSParticleShaderCubeEmitter *controller;
   bool has(unsigned bit) const { return (flags & (1ull << bit)) > 0; }
 };
 struct EffectType;
@@ -858,8 +858,8 @@ struct EffectParticleData {
   unsigned count;
 };
 struct EffectParticles;
-struct EffectGeometry {
-  virtual ~EffectGeometry();
+struct BSGeometry {
+  virtual ~BSGeometry();
   virtual void DeleteThis();
   virtual const EffectType *GetRTTI() const;
   virtual void *AsNode() const;
@@ -879,10 +879,10 @@ struct EffectGeometry {
   virtual EffectParticles *AsParticles();
   char sceneData[0x158];
 };
-struct EffectParticles : EffectGeometry {
+struct EffectParticles : BSGeometry {
   EffectParticleData *particleData;
 };
-struct EffectAlpha {
+struct NiAlphaProperty {
   enum BlendFunction {
     One = 0,
     SourceColor = 2,
@@ -890,11 +890,11 @@ struct EffectAlpha {
     InverseSourceAlpha = 7
   };
   char property[0x28];
-  unsigned short mode;
+  unsigned short m_uFlags;
 };
 
 unsigned BSEffectShaderProperty_DetermineTechniqueID(BSEffectShaderProperty *property,
-                       EffectGeometry *geometry, EffectAlpha *alpha) {
+                       BSGeometry *geometry, NiAlphaProperty *alpha) {
   bool vertexColors = property->has(37);
   bool environment = property->has(7);
   bool textured = BSFixedString_QLength(&property->material->baseTextureName) ||
@@ -930,7 +930,7 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(BSEffectShaderProperty *pro
   bool eyeReflect = property->has(17);
   bool controlled = false, animated = false;
   if (property->controller) {
-    if (property->controller->type == 3)
+    if (property->controller->uiEmitterType == 3)
       animated = true;
     else
       controlled = true;
@@ -943,15 +943,15 @@ unsigned BSEffectShaderProperty_DetermineTechniqueID(BSEffectShaderProperty *pro
     particleTexture =
         static_cast<EffectParticles *>(geometry)->particleData->count > 0;
   if (alpha) {
-    unsigned dest = (alpha->mode >> 5) & 15;
-    unsigned source = (alpha->mode >> 1) & 15;
-    if (dest == EffectAlpha::One)
+    unsigned dest = (alpha->m_uFlags >> 5) & 15;
+    unsigned source = (alpha->m_uFlags >> 1) & 15;
+    if (dest == NiAlphaProperty::One)
       additive = true;
-    if (source == EffectAlpha::DestinationColor &&
-        dest == EffectAlpha::InverseSourceAlpha)
+    if (source == NiAlphaProperty::DestinationColor &&
+        dest == NiAlphaProperty::InverseSourceAlpha)
       multiplyInverseAlpha = true;
-    else if (dest == EffectAlpha::SourceColor ||
-             source == EffectAlpha::DestinationColor)
+    else if (dest == NiAlphaProperty::SourceColor ||
+             source == NiAlphaProperty::DestinationColor)
       multiply = true;
   }
   if (!textured)
@@ -1069,7 +1069,7 @@ void NiBinaryStreamLoad<NiColorA>(NiBinaryStream& stream, NiColorA* values, uint
 
 // @f4 0x1427cbc10
 namespace ns_NiBinaryStreamSave_NiColorA {
-class Stream {
+class NiBinaryStream {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1078,13 +1078,13 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual size_t Write(const void* data, uint32_t size);  // slot 6
-    size_t written;  // 08
+    size_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // Writes count 16-byte records and adds the bytes written to the total at +8.
-void NiBinaryStreamSave_NiColorA(Stream* stream, const void* data, uint32_t count)
+void NiBinaryStreamSave_NiColorA(NiBinaryStream* stream, const void* data, uint32_t count)
 {
-    stream->written += stream->Write(data, count << 4);
+    stream->m_uiAbsoluteCurrentPos += stream->Write(data, count << 4);
 }
 }   // namespace ns_NiBinaryStreamSave_NiColorA
 
@@ -1148,7 +1148,7 @@ void NiStreamLoadBinary<NiColorA>(NiStream& stream, NiColorA& value)
 // @f4 0x1427cbc60
 namespace ns_NiStreamSaveBinary_NiColorA {
 // Binary output with a running byte position.
-struct NiBinaryWriter
+struct NiBinaryStream
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -1158,22 +1158,22 @@ struct NiBinaryWriter
     virtual void Slot5();
     virtual uint64_t Write(const void* data, uint32_t size);  // slot 6
 
-    uint64_t position;  // 0x08
+    uint64_t m_uiAbsoluteCurrentPos;  // 0x08
 };
 
 // Stream that objects save themselves into.
 struct NiStream
 {
     uint8_t pad000[0x3a0];
-    NiBinaryWriter* writer;  // 0x3a0
+    NiBinaryStream* writer;  // 0x3a0
 };
 
 
 // Writes the colour's 16 bytes to the stream.
 void NiStreamSaveBinary_NiColorA(NiStream& stream, const NiColorA& color)
 {
-    NiBinaryWriter* writer = stream.writer;
-    writer->position += writer->Write(&color, sizeof(NiColorA));
+    NiBinaryStream* writer = stream.writer;
+    writer->m_uiAbsoluteCurrentPos += writer->Write(&color, sizeof(NiColorA));
 }
 }   // namespace ns_NiStreamSaveBinary_NiColorA
 
@@ -1383,7 +1383,7 @@ struct Inner
     void* value; // 0x58
 };
 
-struct Object
+struct BSEffectShaderProperty
 {
     void* BSEffectShaderProperty_GetBaseTexture() const;
 
@@ -1392,7 +1392,7 @@ struct Object
 };
 
 // Returns the inner object's value.
-void* Object::BSEffectShaderProperty_GetBaseTexture() const
+void* BSEffectShaderProperty::BSEffectShaderProperty_GetBaseTexture() const
 {
     return inner->value;
 }
@@ -1400,26 +1400,26 @@ void* Object::BSEffectShaderProperty_GetBaseTexture() const
 
 // @f4 0x1427cbff0
 namespace ns_BSShaderProperty_GetFadeAlpha {
-struct Obj {
+struct BSShaderProperty {
     char m_pad_0x0[0x48];
-    char* m_value;
+    char* pFadeNode;
 };
 
-float BSShaderProperty_GetFadeAlpha(Obj* self) { return *(float*)(self->m_value + 0x1a0); }
+float BSShaderProperty_GetFadeAlpha(BSShaderProperty* self) { return *(float*)(self->pFadeNode + 0x1a0); }
 }   // namespace ns_BSShaderProperty_GetFadeAlpha
 
 // @f4 0x1427cc000
 namespace ns_BSEffectShaderMaterial_GetLightingInfluence {
 extern float real_3b808081;
-struct Object {
+struct BSEffectShaderMaterial {
     char pad00[0xb5];
-    uint8_t level;  // B5
+    uint8_t ucLightingInfluence;  // B5
 };
 
 // The byte at +0xb5 as a float, scaled by the constant at 0x142c5b73c.
-float BSEffectShaderMaterial_GetLightingInfluence(Object* object)
+float BSEffectShaderMaterial_GetLightingInfluence(BSEffectShaderMaterial* object)
 {
-    return static_cast<float>(object->level) * real_3b808081;
+    return static_cast<float>(object->ucLightingInfluence) * real_3b808081;
 }
 }   // namespace ns_BSEffectShaderMaterial_GetLightingInfluence
 
@@ -1450,29 +1450,29 @@ const NiRTTI* BSEffectShaderProperty::GetRTTI() const
 
 // @f4 0x1427cc040
 namespace ns_BSShaderAccumulator_GetShadowSceneNode {
-struct Obj {
+struct BSShaderAccumulator {
     char m_pad_0x0[0x558];
-    void* m_value;
+    void* pActiveShadowSceneNode;
 };
 
-void* BSShaderAccumulator_GetShadowSceneNode(Obj* self) { return self->m_value; }
+void* BSShaderAccumulator_GetShadowSceneNode(BSShaderAccumulator* self) { return self->pActiveShadowSceneNode; }
 }   // namespace ns_BSShaderAccumulator_GetShadowSceneNode
 
 // @f4 0x1427cc050
 namespace ns_NiParticles_GetSubTextureOffsetCount {
-struct Inner {
+struct NiParticlesData {
     char pad00[0x78];
-    uint32_t value;  // 78
+    uint32_t m_uiSubTextureOffsetCount;  // 78
 };
-struct Object {
+struct NiParticles {
     char pad00[0x160];
-    Inner* inner;  // 160
+    NiParticlesData* m_spModelData;  // 160
 };
 
 // Returns the value at +0x78 of the object at +0x160.
-uint32_t NiParticles_GetSubTextureOffsetCount(Object* object)
+uint32_t NiParticles_GetSubTextureOffsetCount(NiParticles* object)
 {
-    return object->inner->value;
+    return object->m_spModelData->m_uiSubTextureOffsetCount;
 }
 }   // namespace ns_NiParticles_GetSubTextureOffsetCount
 
@@ -1485,15 +1485,15 @@ bool BSShaderManager_IsDepthRenderMode(uint32_t value)
 
 // @f4 0x1427cc070
 namespace ns_NiStream_IsFlagSet {
-struct Object {
+struct NiStream {
     char pad00[0x3d6];
-    uint16_t flags;  // 3D6
+    uint16_t StreamFlags;  // 3D6
 };
 
 // True when any of the given bits are set in the flags at +0x3d6.
-bool NiStream_IsFlagSet(Object* object, uint32_t mask)
+bool NiStream_IsFlagSet(NiStream* object, uint32_t mask)
 {
-    return (mask & object->flags) != 0;
+    return (mask & object->StreamFlags) != 0;
 }
 }   // namespace ns_NiStream_IsFlagSet
 
@@ -1520,12 +1520,12 @@ uint32_t BSShaderAccumulator_Q1stPerson(const void* self)
 
 // @f4 0x1427cc0a0
 namespace ns_BSEffectShaderProperty_QBaseColorScale {
-struct Obj {
+struct BSEffectShaderProperty {
     char m_pad_0x0[0x58];
-    char* m_value;
+    char* pMaterial;
 };
 
-float BSEffectShaderProperty_QBaseColorScale(Obj* self) { return *(float*)(self->m_value + 0x84); }
+float BSEffectShaderProperty_QBaseColorScale(BSEffectShaderProperty* self) { return *(float*)(self->pMaterial + 0x84); }
 }   // namespace ns_BSEffectShaderProperty_QBaseColorScale
 
 // @f4 0x1427cc0b0
@@ -1536,7 +1536,7 @@ struct Inner
     void* value; // 0x58
 };
 
-struct Object
+struct BSEffectShaderProperty
 {
     void* BSEffectShaderProperty_QBaseTexture() const;
 
@@ -1545,7 +1545,7 @@ struct Object
 };
 
 // Returns the inner object's value.
-void* Object::BSEffectShaderProperty_QBaseTexture() const
+void* BSEffectShaderProperty::BSEffectShaderProperty_QBaseTexture() const
 {
     return inner->value;
 }
@@ -1559,7 +1559,7 @@ struct Inner
     void* value; // 0x68
 };
 
-struct Object
+struct BSEffectShaderProperty
 {
     void* BSEffectShaderProperty_QEnvMap() const;
 
@@ -1568,7 +1568,7 @@ struct Object
 };
 
 // Returns the inner object's value.
-void* Object::BSEffectShaderProperty_QEnvMap() const
+void* BSEffectShaderProperty::BSEffectShaderProperty_QEnvMap() const
 {
     return inner->value;
 }
@@ -1582,7 +1582,7 @@ struct Inner
     void* value; // 0x70
 };
 
-struct Object
+struct BSEffectShaderProperty
 {
     void* BSEffectShaderProperty_QEnvMapMask() const;
 
@@ -1591,7 +1591,7 @@ struct Object
 };
 
 // Returns the inner object's value.
-void* Object::BSEffectShaderProperty_QEnvMapMask() const
+void* BSEffectShaderProperty::BSEffectShaderProperty_QEnvMapMask() const
 {
     return inner->value;
 }
@@ -1605,7 +1605,7 @@ struct Inner
     void* value; // 0x60
 };
 
-struct Object
+struct BSEffectShaderProperty
 {
     void* BSEffectShaderProperty_QGrayscaleTexture() const;
 
@@ -1614,7 +1614,7 @@ struct Object
 };
 
 // Returns the inner object's value.
-void* Object::BSEffectShaderProperty_QGrayscaleTexture() const
+void* BSEffectShaderProperty::BSEffectShaderProperty_QGrayscaleTexture() const
 {
     return inner->value;
 }
@@ -1622,18 +1622,18 @@ void* Object::BSEffectShaderProperty_QGrayscaleTexture() const
 
 // @f4 0x1427cc0f0
 namespace ns_BSRenderPass_QLights {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+struct BSRenderPass {
+    uint64_t pCommandBuffer;
+    uint64_t pShader;
+    uint64_t pShaderProperty;
+    uint64_t pGeometry;
+    uint64_t pInstanceGroupPass;
+    uint64_t pDebrisInstanceGroupPass;
+    void* ppSceneLights;
 };
 
-void* BSRenderPass_QLights(UnkObject* self) {
-    return self->unk30;
+void* BSRenderPass_QLights(BSRenderPass* self) {
+    return self->ppSceneLights;
 }
 }   // namespace ns_BSRenderPass_QLights
 
@@ -1645,7 +1645,7 @@ struct Inner
     float value; // 0x54
 };
 
-struct Object
+struct BSEffectShaderProperty
 {
     float BSEffectShaderProperty_QMaterialAlpha() const;
 
@@ -1654,7 +1654,7 @@ struct Object
 };
 
 // Returns the inner object's value.
-float Object::BSEffectShaderProperty_QMaterialAlpha() const
+float BSEffectShaderProperty::BSEffectShaderProperty_QMaterialAlpha() const
 {
     return inner->value;
 }
@@ -1668,7 +1668,7 @@ struct Inner
     void* value; // 0x78
 };
 
-struct Object
+struct BSEffectShaderProperty
 {
     void* BSEffectShaderProperty_QNormalMap() const;
 
@@ -1677,7 +1677,7 @@ struct Object
 };
 
 // Returns the inner object's value.
-void* Object::BSEffectShaderProperty_QNormalMap() const
+void* BSEffectShaderProperty::BSEffectShaderProperty_QNormalMap() const
 {
     return inner->value;
 }
@@ -1699,30 +1699,30 @@ struct Inner {
     float value; // 0x80
 };
 
-struct Self {
+struct BSEffectShaderProperty {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
     long long unk50;
-    Inner* inner; // 0x58
+    Inner* pMaterial; // 0x58
 };
 
 // src: reasoned â€” reads a float at +0x80 of the object stored at +0x58.
-float BSEffectShaderProperty_QSoftFalloffDepth(Self* self)
+float BSEffectShaderProperty_QSoftFalloffDepth(BSEffectShaderProperty* self)
 {
-    return self->inner->value;
+    return self->pMaterial->value;
 }
 }   // namespace ns_BSEffectShaderProperty_QSoftFalloffDepth
 
 // @f4 0x1427cc140
 namespace ns_BSParticleShaderEmitter_QType {
-struct UnkObject {
+struct BSParticleShaderEmitter {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
+    uint64_t pProperty;
+    uint16_t uiEmitterType;
 };
 
-unsigned int BSParticleShaderEmitter_QType(UnkObject* self) {
-    return self->unk18;
+unsigned int BSParticleShaderEmitter_QType(BSParticleShaderEmitter* self) {
+    return self->uiEmitterType;
 }
 }   // namespace ns_BSParticleShaderEmitter_QType
 

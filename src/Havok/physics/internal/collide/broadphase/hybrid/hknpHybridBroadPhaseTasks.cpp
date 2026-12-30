@@ -217,8 +217,8 @@ void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
 namespace ns_hknpHBPUpdateDirtyBodiesTask_process {
 struct Object2;
 struct Object;
-struct Object3;
-struct Object4;
+struct hknpHBPUpdateDirtyBodiesTask;
+struct hknpHybridBroadPhaseTaskContext;
 
 struct Object2
 {
@@ -236,13 +236,13 @@ struct Object
     void* m18;
 };
 
-struct Object3
+struct hknpHBPUpdateDirtyBodiesTask
 {
     uint8_t pad0[0x10];
-    Object4* m10;
+    hknpHybridBroadPhaseTaskContext* m10;
 };
 
-struct Object4
+struct hknpHybridBroadPhaseTaskContext
 {
     uint8_t pad0[0x8];
     void* m8;
@@ -261,7 +261,7 @@ extern void* imp_TlsGetValue[];
 void* hknpBodyManager_prefetchActiveBodies(void*);
 void* hknpHybridBroadPhase_updateDirtyBodies(void*, void*);
 
-void hknpHBPUpdateDirtyBodiesTask_process(Object3* apArg1)
+void hknpHBPUpdateDirtyBodiesTask_process(hknpHBPUpdateDirtyBodiesTask* apArg1)
 {
     Object* result = ((Object * (*)(int))imp_TlsGetValue[0])(hkThreadNumber);
     Object* result2 = ((Object * (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
@@ -715,37 +715,37 @@ extern void hknpBodyManager_updatePreviousAabbsOfActiveBodies(hknpBodyManager *)
 struct Stream {
   char state[64];
 };
-struct PairTask {
+struct hknpHBPTreeVsTreeTask {
   char taskHeader[32];
-  Stream pairs;
+  Stream m_bodyPairsStream;
 };
 struct Thread {
   char simulation[0x270];
   hkThreadLocalBlockStreamAllocator *allocator;
   char commands[0x168];
 };
-struct BroadPhase {
+struct hknpHybridBroadPhase {
   char trees[0x70];
-  int numPairIndices;
+  int m_collideTreePairs_m_size;
 };
-struct Setup {
+struct hknpHybridBroadPhaseTaskContext {
   struct SimulationContext {
     char taskGraph[16];
     Thread workers[12];
   };
-  SimulationContext *contexts;
-  BroadPhase *phase;
+  SimulationContext *m_simulationContext;
+  hknpHybridBroadPhase *m_broadPhase;
   char taskData[0x10];
-  hknpBodyManager *manager;
+  hknpBodyManager *m_bodyManager;
   char updateTasks[0x48];
-  PairTask *pairTasks[17];
-  Stream *output;
+  hknpHBPTreeVsTreeTask *pairTasks[17];
+  Stream *m_newPairsStream;
 };
-struct MergeTask {
+struct hknpHBPFinishUpdateTask {
   char taskData[16];
-  Setup *setup;
+  hknpHybridBroadPhaseTaskContext *m_context;
 };
-void hknpHBPFinishUpdateTask_process(MergeTask *task) {
+void hknpHBPFinishUpdateTask_process(hknpHBPFinishUpdateTask *task) {
   int id =
       static_cast<int>(reinterpret_cast<hkLong>(TlsGetValue(hkThreadNumber)));
   Monitor *monitor = static_cast<Monitor *>(TlsGetValue(hkMonitorStream_m_instance));
@@ -754,15 +754,15 @@ void hknpHBPFinishUpdateTask_process(MergeTask *task) {
     monitor->timer("TtCollide");
   }
   monitor->timer("TtBroadPhase");
-  Thread &thread = task->setup->contexts->workers[id];
-  int count = task->setup->phase->numPairIndices / 2;
+  Thread &thread = task->m_context->m_simulationContext->workers[id];
+  int count = task->m_context->m_broadPhase->m_collideTreePairs_m_size / 2;
   for (int i = 0; i < count; ++i) {
-    PairTask *pair = task->setup->pairTasks[i];
-    hkBlockStreamBase_Stream_append(task->setup->output, thread.allocator, &pair->pairs);
-    hkBlockStreamBase_Stream_clear(&pair->pairs, thread.allocator);
+    hknpHBPTreeVsTreeTask *pair = task->m_context->pairTasks[i];
+    hkBlockStreamBase_Stream_append(task->m_context->m_newPairsStream, thread.allocator, &pair->m_bodyPairsStream);
+    hkBlockStreamBase_Stream_clear(&pair->m_bodyPairsStream, thread.allocator);
   }
   monitor->timer("TtUpdatePreviousAabbs");
-  hknpBodyManager_updatePreviousAabbsOfActiveBodies(task->setup->manager);
+  hknpBodyManager_updatePreviousAabbsOfActiveBodies(task->m_context->m_bodyManager);
   char *cursor = monitor->end;
   char *cap = monitor->limit;
   monitor->timerAt(str_Et, cursor, cap);
@@ -1146,24 +1146,24 @@ public:
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
-struct Object {
+struct hknpHBPTreeVsTreeTask {
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_context;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_bodyPairsStream_m_blockStreamPpu;
     uint64_t unk38;
     void* data;
-    uint32_t unk48;
-    int32_t count;
+    uint32_t m_bodyPairsStream_m_blocks_m_size;
+    int32_t m_bodyPairsStream_m_blocks_m_capacityAndFlags;
 };
 
-void hknpHBPTreeVsTreeTask_dtor(Object* buffer)
+void hknpHBPTreeVsTreeTask_dtor(hknpHBPTreeVsTreeTask* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk48 = 0;
+    int32_t count = buffer->m_bodyPairsStream_m_blocks_m_capacityAndFlags;
+    buffer->m_bodyPairsStream_m_blocks_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
@@ -1171,7 +1171,7 @@ void hknpHBPTreeVsTreeTask_dtor(Object* buffer)
         allocator->unk20(buffer->data, bytes);
     }
     buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_bodyPairsStream_m_blocks_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     buffer->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hknpHBPTreeVsTreeTask_dtor
@@ -1268,7 +1268,7 @@ namespace ns_hkArrayBase_hkTask_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1277,7 +1277,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkTask_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkTask_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1331,7 +1331,7 @@ namespace ns_hkArrayBase_TreeState_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1340,7 +1340,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_TreeState_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_TreeState_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1647,19 +1647,19 @@ void hknpHBPUpdateDirtyBodiesTask_getName(void* apArg1, void* apArg2)
 
 // @f4 0x14191cae0
 namespace ns_hknpHBPUpdateTreeTask_getName {
-struct Object;
+struct hknpHBPUpdateTreeTask;
 
-struct Object
+struct hknpHBPUpdateTreeTask
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int m_treeIndex; // +0x18
 };
 
 void hkStringBuf_printf(void*, const char*, int);
 
-void hknpHBPUpdateTreeTask_getName(Object* apArg1, void* apArg2)
+void hknpHBPUpdateTreeTask_getName(hknpHBPUpdateTreeTask* apArg1, void* apArg2)
 {
-    hkStringBuf_printf(apArg2, "Broad phase: Update layer %i", apArg1->m18);
+    hkStringBuf_printf(apArg2, "Broad phase: Update layer %i", apArg1->m_treeIndex);
 }
 }   // namespace ns_hknpHBPUpdateTreeTask_getName
 

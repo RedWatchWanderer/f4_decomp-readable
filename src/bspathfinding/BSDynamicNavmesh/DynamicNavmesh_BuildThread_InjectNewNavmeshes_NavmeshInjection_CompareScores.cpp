@@ -39,7 +39,7 @@ extern "C" const float real_3f800000;
 extern "C" const float real_7f7fffff;
 
 // The record one navmesh injection refers to; its obstacles are compared by extent
-struct InjectionRecord
+struct OperationRecord
 {
     unsigned char unused000[0xa8];
     BSTArray<Obstacle*, BSTArrayHeapAllocator> obstacles;
@@ -68,7 +68,7 @@ struct InjectionRecord
 // One navmesh waiting to be injected into the navigation mesh
 struct NavmeshInjection
 {
-    const InjectionRecord* record;
+    const OperationRecord* record;
 
     static int CompareScores(const NavmeshInjection& arInjectionA, const NavmeshInjection& arInjectionB);
 };

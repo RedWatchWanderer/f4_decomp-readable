@@ -33,37 +33,37 @@ struct NavMeshInfo {
     unsigned char infoData[64];
     const BSNavmesh* mesh;
 };
-struct PathingLocation {
-    NiPoint3 point;
-    const NavMeshInfo* meshRef;
-    const void* meshes;
-    const void* cell;
-    unsigned short triangle;
+struct BSPathingLocation {
+    NiPoint3 Location;
+    const NavMeshInfo* pNavMesh;
+    const void* pNavMeshes;
+    const void* spCell;
+    unsigned short usTriangle;
 };
-bool BSPathingLocation_GetNavMeshZRange(const PathingLocation& location, float* heights) {
-    heights[0] = location.point.z;
-    heights[1] = location.point.z;
-    if (!location.meshRef || !location.meshRef->mesh)
+bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, float* heights) {
+    heights[0] = location.Location.z;
+    heights[1] = location.Location.z;
+    if (!location.pNavMesh || !location.pNavMesh->mesh)
         return false;
-    const BSNavmesh* mesh = location.meshRef->mesh;
-    const unsigned short index = location.triangle;
+    const BSNavmesh* mesh = location.pNavMesh->mesh;
+    const unsigned short index = location.usTriangle;
     const BSNavmeshTriangle* triangle = index < mesh->triangles.size ? &mesh->triangles[index] : 0;
     if (!triangle)
         return false;
 
     const float height = triangle->height > BSNavmeshTriangle_fMinHeightS ? triangle->height : BSNavmeshTriangle_fMinHeightS;
-    heights[1] = height < FLT_MAX ? location.point.z + height : FLT_MAX;
+    heights[1] = height < FLT_MAX ? location.Location.z + height : FLT_MAX;
     const NiPoint3 a = mesh->vertices[triangle->vertices[0]];
     const NiPoint3 b = mesh->vertices[triangle->vertices[1]];
     const NiPoint3 c = mesh->vertices[triangle->vertices[2]];
     const float area = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
     if (fabsf(area) > 1.0e-4f) {
-        const float bx = b.x - location.point.x;
-        const float cx = c.x - location.point.x;
-        const float by = b.y - location.point.y;
-        const float cy = c.y - location.point.y;
-        const float ax = a.x - location.point.x;
-        const float ay = a.y - location.point.y;
+        const float bx = b.x - location.Location.x;
+        const float cx = c.x - location.Location.x;
+        const float by = b.y - location.Location.y;
+        const float cy = c.y - location.Location.y;
+        const float ax = a.x - location.Location.x;
+        const float ay = a.y - location.Location.y;
 
         const auto clampWeight = [](float w) {
             const float value = w < 0.0f ? 0.0f : w;

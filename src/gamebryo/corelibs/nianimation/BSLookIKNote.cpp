@@ -11,7 +11,7 @@
 // @f4 0x141c48c00
 namespace ns_BSLookIKNote_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -21,49 +21,49 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSLookIKNote@@); the two fields this function streams
-struct BSLookIKNoteView {
+struct BSLookIKNote {
     void* vtable;
     void* unk08;
     void* unk10;
-    uint32_t value18;  // 18
-    uint32_t value1C;  // 1C
+    uint32_t fGain;  // 18
+    uint32_t eState;  // 1C
 };
 
-void BSAnimNote_LoadBinary(BSLookIKNoteView* object, PairStream& stream);  // the base class's LoadBinary
+void BSAnimNote_LoadBinary(BSLookIKNote* object, NiStream& stream);  // the base class's LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by BSLookIKNote) and RTTI. Streams the base part, then
 // the fields at +0x18 and +0x1C.
-void LoadBinary(BSLookIKNoteView* object, PairStream& stream)
+void LoadBinary(BSLookIKNote* object, NiStream& stream)
 {
     BSAnimNote_LoadBinary(object, stream);
-    PairLoadBinary(stream, object->value18);
-    PairLoadBinary(stream, object->value1C);
+    PairLoadBinary(stream, object->fGain);
+    PairLoadBinary(stream, object->eState);
 }
 }   // namespace ns_BSLookIKNote_LoadBinary
 
@@ -88,7 +88,7 @@ bool BSLookIKNote_RegisterStreamables()
 // @f4 0x141c48ca0
 namespace ns_BSLookIKNote_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -98,49 +98,49 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSLookIKNote@@); the two fields this function streams
-struct BSLookIKNoteView {
+struct BSLookIKNote {
     void* vtable;
     void* unk08;
     void* unk10;
-    uint32_t value18;  // 18
-    uint32_t value1C;  // 1C
+    uint32_t fGain;  // 18
+    uint32_t eState;  // 1C
 };
 
-void BSAnimNote_SaveBinary(BSLookIKNoteView* object, PairStream& stream);  // the base class's SaveBinary
+void BSAnimNote_SaveBinary(BSLookIKNote* object, NiStream& stream);  // the base class's SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by BSLookIKNote) and RTTI. Streams the base part, then
 // the fields at +0x18 and +0x1C.
-void SaveBinary(BSLookIKNoteView* object, PairStream& stream)
+void SaveBinary(BSLookIKNote* object, NiStream& stream)
 {
     BSAnimNote_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->value18);
-    PairSaveBinary(stream, object->value1C);
+    PairSaveBinary(stream, object->fGain);
+    PairSaveBinary(stream, object->eState);
 }
 }   // namespace ns_BSLookIKNote_SaveBinary
 
@@ -238,14 +238,14 @@ NiObject* BSLookIKNote::CreateClone(NiCloningProcess& arCloneData)
 
 // @f4 0x141c48ed0
 namespace ns_BSLookIKNote_CopyMembers {
-struct Object;
+struct BSLookIKNote;
 struct Arg1;
 
-struct Object
+struct BSLookIKNote
 {
 	char pad00[0x18];
 	unsigned int u18;
-	unsigned int u1c;
+	unsigned int eState;
 };
 
 struct Arg1
@@ -257,40 +257,40 @@ struct Arg1
 
 void BSAnimNote_CopyMembers();
 
-void BSLookIKNote_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSLookIKNote_CopyMembers(BSLookIKNote* apThis, Arg1* apArg1)
 {
 	BSAnimNote_CopyMembers();
 	apArg1->u18 = apThis->u18;
-	unsigned int u1c2 = apThis->u1c;
+	unsigned int u1c2 = apThis->eState;
 	apArg1->u1c = u1c2;
 }
 }   // namespace ns_BSLookIKNote_CopyMembers
 
 // @f4 0x141c48f10
 namespace ns_BSLookIKNote_ctor_LOOKIK_STATE {
-struct Object;
+struct BSLookIKNote;
 
-struct Object
+struct BSLookIKNote
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
-	float f14;
-	float f18;
-	unsigned int u1c;
+	unsigned int eType;
+	float fTime;
+	float fGain;
+	unsigned int eState;
 };
 
 extern void* BSLookIKNote_vftable[];
 void NiObject_ctor();
 
-Object* BSLookIKNote_ctor(Object* apThis, float afArg1, float afArg2, unsigned int auiArg3)
+BSLookIKNote* BSLookIKNote_ctor(BSLookIKNote* apThis, float afArg1, float afArg2, unsigned int auiArg3)
 {
 	NiObject_ctor();
-	apThis->f14 = afArg1;
+	apThis->fTime = afArg1;
 	apThis->pVtable = BSLookIKNote_vftable;
-	apThis->f18 = afArg2;
-	apThis->u10 = 2;
-	apThis->u1c = (unsigned int)auiArg3;
+	apThis->fGain = afArg2;
+	apThis->eType = 2;
+	apThis->eState = (unsigned int)auiArg3;
 	return apThis;
 }
 }   // namespace ns_BSLookIKNote_ctor_LOOKIK_STATE
@@ -385,7 +385,7 @@ void CreateNS_BSLookIKNote_Create(void)
 
 // @f4 0x141c49160
 namespace ns_NiBinaryStreamLoad_BSLookIKNote_LOOKIK_STATE {
-struct Object
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -393,12 +393,12 @@ struct Object
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t unknown028(uint64_t value, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_BSLookIKNote_LOOKIK_STATE(Object* object, uint64_t value, uint32_t count)
+void NiBinaryStreamLoad_BSLookIKNote_LOOKIK_STATE(NiBinaryStream* object, uint64_t value, uint32_t count)
 {
-    object->total += object->unknown028(value, (uint64_t)count << 2);
+    object->m_uiAbsoluteCurrentPos += object->unknown028(value, (uint64_t)count << 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_BSLookIKNote_LOOKIK_STATE
 
@@ -472,15 +472,15 @@ void NiStreamLoadBinary_BSLookIKNote_LOOKIK_STATE(char* apThis, void* apValue)
 
 // @f4 0x141c491e0
 namespace ns_NiStreamSaveBinary_BSLookIKNote_LOOKIK_STATE {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveBinary_BSLookIKNote_LOOKIK_STATE(Object* object, void* context)
+void NiStreamSaveBinary_BSLookIKNote_LOOKIK_STATE(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }

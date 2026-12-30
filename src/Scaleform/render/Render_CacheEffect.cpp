@@ -1702,15 +1702,15 @@ int create_node(void *object, int reason, void *cursor, void *value,
 
 // @f4 0x14244ead0
 namespace ns_Scaleform_Render_MaskEffect_ctor {
-struct Object;
+struct MaskEffect;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
-struct Object6;
+struct HMatrix;
+struct SortKeyInterface;
 struct Object7;
 
-struct Object
+struct MaskEffect
 {
     void* m0;
     void* m8;
@@ -1720,7 +1720,7 @@ struct Object
     void* m20;
     int m28;
     uint8_t pad2c[0x4];
-    Object6* m30;
+    SortKeyInterface* m30;
     void* m38;
     void* m40;
     unsigned char m48;
@@ -1770,12 +1770,12 @@ struct Object4
     virtual void* vf2(void*);
 };
 
-struct Object5
+struct HMatrix
 {
     void* m0;
 };
 
-struct Object6
+struct SortKeyInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -1798,7 +1798,7 @@ extern unsigned char Scaleform_Render_MaskEffect_vftable[];
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 Object2* Scaleform_Render_SortKey_ctor_SortKeyMaskType(void*, int);
 
-Object* Scaleform_Render_MaskEffect_ctor(Object* apArg1, void* apArg2, int apArg3, Object5* apArg4, void* apArg5)
+MaskEffect* Scaleform_Render_MaskEffect_ctor(MaskEffect* apArg1, void* apArg2, int apArg3, HMatrix* apArg4, void* apArg5)
 {
     StackObj20 tmp;
     void* next = apArg5;
@@ -1810,7 +1810,7 @@ Object* Scaleform_Render_MaskEffect_ctor(Object* apArg1, void* apArg2, int apArg
     apArg1->m18 = 0;
     apArg1->m20 = 0;
     apArg1->m28 = 0;
-    apArg1->m30 = (Object6*)(&result->m0)[0];
+    apArg1->m30 = (SortKeyInterface*)(&result->m0)[0];
     void* value2b = result->m8;
     apArg1->m38 = value2b;
     ((Object3*)apArg1->m30)->vf1(value2b);
@@ -1898,39 +1898,39 @@ uint8_t * Scaleform_Render_ProjectionMatrix3DEffect_ctor(uint8_t *self,uint8_t *
 
 // @f4 0x14244ed30
 namespace ns_Scaleform_Render_UserDataEffect_ctor {
-struct Object;
+struct UserDataEffect;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
-struct Object6;
+struct UserDataState;
+struct SortKeyInterface;
 
-struct Object
+struct UserDataEffect
 {
     void* m0;
-    void* m8;
-    int m10;
+    void* pNext;
+    int Length;
     uint8_t pad14[0x4];
-    void* m18;
-    void* m20;
+    void* StartEntry_pNextPattern;
+    void* StartEntry_pChain;
     int m28;
     uint8_t pad2c[0x4];
-    Object6* m30;
-    void* m38;
-    void* m40;
-    unsigned char m48;
+    SortKeyInterface* StartEntry_Key_pImpl;
+    void* StartEntry_Key_Data;
+    void* StartEntry_pBundle;
+    unsigned char StartEntry_Removed;
     uint8_t pad49[0x7];
-    void* m50;
-    void* m58;
-    void* m60;
+    void* StartEntry_pSourceNode;
+    void* EndEntry_pNextPattern;
+    void* EndEntry_pChain;
     int m68;
     uint8_t pad6c[0x4];
-    void* m70;
-    void* m78;
-    void* m80;
-    unsigned char m88;
+    void* EndEntry_Key_pImpl;
+    void* EndEntry_Key_Data;
+    void* EndEntry_pBundle;
+    unsigned char EndEntry_Removed;
     uint8_t pad89[0x7];
-    void* m90;
+    void* EndEntry_pSourceNode;
 };
 
 struct Object2
@@ -1952,13 +1952,13 @@ struct Object4
     virtual void* vf2(void*);
 };
 
-struct Object5
+struct UserDataState
 {
     uint8_t pad0[0x8];
-    void* m8;
+    void* pData;
 };
 
-struct Object6
+struct SortKeyInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -1974,42 +1974,42 @@ struct StackObj20
 extern unsigned char Scaleform_Render_UserDataEffect_vftable[];
 Object2* Scaleform_Render_SortKey_ctor_UserDataState(void*, int, void*);
 
-Object* Scaleform_Render_UserDataEffect_ctor(Object* apArg1, void* apArg2, Object5* apArg3, void* apArg4)
+UserDataEffect* Scaleform_Render_UserDataEffect_ctor(UserDataEffect* apArg1, void* apArg2, UserDataState* apArg3, void* apArg4)
 {
     StackObj20 tmp;
     apArg1->m0 = Scaleform_Render_UserDataEffect_vftable;
-    apArg1->m8 = apArg4;
-    apArg1->m10 = 0;
+    apArg1->pNext = apArg4;
+    apArg1->Length = 0;
     int zero = 0;
     Object2* result = Scaleform_Render_SortKey_ctor_UserDataState(&tmp, zero + 14, 0);
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
+    apArg1->StartEntry_pNextPattern = 0;
+    apArg1->StartEntry_pChain = 0;
     apArg1->m28 = 0;
-    apArg1->m30 = (Object6*)(&result->m0)[0];
+    apArg1->StartEntry_Key_pImpl = (SortKeyInterface*)(&result->m0)[0];
     void* value2b = result->m8;
-    apArg1->m38 = value2b;
-    ((Object3*)apArg1->m30)->vf1(value2b);
-    apArg1->m40 = 0;
-    apArg1->m50 = apArg2;
-    apArg1->m48 = 0;
+    apArg1->StartEntry_Key_Data = value2b;
+    ((Object3*)apArg1->StartEntry_Key_pImpl)->vf1(value2b);
+    apArg1->StartEntry_pBundle = 0;
+    apArg1->StartEntry_pSourceNode = apArg2;
+    apArg1->StartEntry_Removed = 0;
     tmp.m0->vf2(tmp.m8);
     Object2* result4 = Scaleform_Render_SortKey_ctor_UserDataState(&tmp, zero + 15, 0);
-    apArg1->m58 = 0;
-    apArg1->m60 = 0;
+    apArg1->EndEntry_pNextPattern = 0;
+    apArg1->EndEntry_pChain = 0;
     apArg1->m68 = 0;
-    apArg1->m70 = (&result4->m0)[0];
+    apArg1->EndEntry_Key_pImpl = (&result4->m0)[0];
     void* value6b = result4->m8;
-    apArg1->m78 = value6b;
-    ((Object3*)apArg1->m70)->vf1(value6b);
-    apArg1->m80 = 0;
-    apArg1->m90 = apArg2;
-    apArg1->m88 = 0;
+    apArg1->EndEntry_Key_Data = value6b;
+    ((Object3*)apArg1->EndEntry_Key_pImpl)->vf1(value6b);
+    apArg1->EndEntry_pBundle = 0;
+    apArg1->EndEntry_pSourceNode = apArg2;
+    apArg1->EndEntry_Removed = 0;
     tmp.m0->vf2(tmp.m8);
-    Object2* result7 = Scaleform_Render_SortKey_ctor_UserDataState(&tmp, zero + 14, apArg3->m8);
+    Object2* result7 = Scaleform_Render_SortKey_ctor_UserDataState(&tmp, zero + 14, apArg3->pData);
     result7->m0->vf1(result7->m8);
-    apArg1->m30->vf2(apArg1->m38);
-    apArg1->m30 = (Object6*)(&result7->m0)[0];
-    apArg1->m38 = (&result7->m8)[0];
+    apArg1->StartEntry_Key_pImpl->vf2(apArg1->StartEntry_Key_Data);
+    apArg1->StartEntry_Key_pImpl = (SortKeyInterface*)(&result7->m0)[0];
+    apArg1->StartEntry_Key_Data = (&result7->m8)[0];
     tmp.m0->vf2(tmp.m8);
     return apArg1;
 }
@@ -2250,48 +2250,48 @@ void* Scaleform_Render_ViewMatrix3DEffect_scalar_deleting_dtor(void* apThis, uns
 // @f4 0x14244f680
 namespace ns_Scaleform_Render_BlendModeEffect_ChainNext {
 // A list node: next link, a cleared pointer and flags.
-struct Node
+struct BundleEntry
 {
-    Node* next;  // 0x00
-    void*    unk08; // 0x08
-    uint16_t flags; // 0x10
+    BundleEntry* pNextPattern;  // 0x00
+    void*    pChain; // 0x08
+    uint16_t ChainHeight; // 0x10
 };
 
 // A list header: head, tail and a count whose top bit is a flag.
-struct List
+struct BundleEntryRange
 {
-    Node* head;  // 0x00
-    Node* tail;  // 0x08
-    uint32_t count; // 0x10
+    BundleEntry* pFirst;  // 0x00
+    BundleEntry* pLast;  // 0x08
+    uint32_t Length; // 0x10
 };
 
-struct Object
+struct BlendModeEffect
 {
-    void Scaleform_Render_BlendModeEffect_ChainNext(List* list); // wrap the list between this object's two nodes
+    void Scaleform_Render_BlendModeEffect_ChainNext(BundleEntryRange* list); // wrap the list between this object's two nodes
 
     uint8_t  unk00[0x10];
-    uint32_t count; // 0x10
+    uint32_t Length; // 0x10
     uint8_t  unk14[4];
-    Node  first; // 0x18
+    BundleEntry  StartEntry; // 0x18
     uint8_t  unk30[0x28];
-    Node  last;  // 0x58
+    BundleEntry  EndEntry;  // 0x58
 };
 
-void Object::Scaleform_Render_BlendModeEffect_ChainNext(List* list)
+void BlendModeEffect::Scaleform_Render_BlendModeEffect_ChainNext(BundleEntryRange* list)
 {
-    Node* b = &last;
-    Node* a = &first;
-    a->next = list->head;
-    a->unk08 = NULL;
-    a->flags = 0;
-    list->tail->next = b;
-    b->unk08 = NULL;
-    b->flags = 0;
-    uint32_t n = (list->count & 0x7fffffff) + 2;
-    count = n;
-    list->head = a;
-    list->tail = b;
-    list->count = n;
+    BundleEntry* b = &EndEntry;
+    BundleEntry* a = &StartEntry;
+    a->pNextPattern = list->pFirst;
+    a->pChain = NULL;
+    a->ChainHeight = 0;
+    list->pLast->pNextPattern = b;
+    b->pChain = NULL;
+    b->ChainHeight = 0;
+    uint32_t n = (list->Length & 0x7fffffff) + 2;
+    Length = n;
+    list->pFirst = a;
+    list->pLast = b;
+    list->Length = n;
 }
 }   // namespace ns_Scaleform_Render_BlendModeEffect_ChainNext
 
@@ -2486,48 +2486,48 @@ void Scaleform_Render_MaskEffect_ChainNext(int64_t self,int64_t *chain,uint64_t 
 // @f4 0x14244f850
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_ChainNext {
 // A list node: next link, a cleared pointer and flags.
-struct Node
+struct BundleEntry
 {
-    Node* next;  // 0x00
-    void*    unk08; // 0x08
-    uint16_t flags; // 0x10
+    BundleEntry* pNextPattern;  // 0x00
+    void*    pChain; // 0x08
+    uint16_t ChainHeight; // 0x10
 };
 
 // A list header: head, tail and a count whose top bit is a flag.
-struct List
+struct BundleEntryRange
 {
-    Node* head;  // 0x00
-    Node* tail;  // 0x08
-    uint32_t count; // 0x10
+    BundleEntry* pFirst;  // 0x00
+    BundleEntry* pLast;  // 0x08
+    uint32_t Length; // 0x10
 };
 
-struct Object
+struct ProjectionMatrix3DEffect
 {
-    void Scaleform_Render_ProjectionMatrix3DEffect_ChainNext(List* list); // wrap the list between this object's two nodes
+    void Scaleform_Render_ProjectionMatrix3DEffect_ChainNext(BundleEntryRange* list); // wrap the list between this object's two nodes
 
     uint8_t  unk00[0x10];
-    uint32_t count; // 0x10
+    uint32_t Length; // 0x10
     uint8_t  unk14[4];
-    Node  first; // 0x18
+    BundleEntry  StartEntry; // 0x18
     uint8_t  unk30[0x28];
-    Node  last;  // 0x58
+    BundleEntry  EndEntry;  // 0x58
 };
 
-void Object::Scaleform_Render_ProjectionMatrix3DEffect_ChainNext(List* list)
+void ProjectionMatrix3DEffect::Scaleform_Render_ProjectionMatrix3DEffect_ChainNext(BundleEntryRange* list)
 {
-    Node* b = &last;
-    Node* a = &first;
-    a->next = list->head;
-    a->unk08 = NULL;
-    a->flags = 0;
-    list->tail->next = b;
-    b->unk08 = NULL;
-    b->flags = 0;
-    uint32_t n = (list->count & 0x7fffffff) + 2;
-    count = n;
-    list->head = a;
-    list->tail = b;
-    list->count = n;
+    BundleEntry* b = &EndEntry;
+    BundleEntry* a = &StartEntry;
+    a->pNextPattern = list->pFirst;
+    a->pChain = NULL;
+    a->ChainHeight = 0;
+    list->pLast->pNextPattern = b;
+    b->pChain = NULL;
+    b->ChainHeight = 0;
+    uint32_t n = (list->Length & 0x7fffffff) + 2;
+    Length = n;
+    list->pFirst = a;
+    list->pLast = b;
+    list->Length = n;
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_ChainNext
 
@@ -2586,37 +2586,37 @@ void BracketedList::Scaleform_Render_UserDataEffect_ChainNext(LinkList* list)
 // @f4 0x14244f8f0
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_ChainNext {
 // A list node: next link, a cleared pointer and flags.
-struct Node
+struct BundleEntry
 {
-    Node* next;  // 0x00
+    BundleEntry* next;  // 0x00
     void*    unk08; // 0x08
     uint16_t flags; // 0x10
 };
 
 // A list header: head, tail and a count whose top bit is a flag.
-struct List
+struct BundleEntryRange
 {
-    Node* head;  // 0x00
-    Node* tail;  // 0x08
+    BundleEntry* head;  // 0x00
+    BundleEntry* tail;  // 0x08
     uint32_t count; // 0x10
 };
 
-struct Object
+struct ViewMatrix3DEffect
 {
-    void Scaleform_Render_ViewMatrix3DEffect_ChainNext(List* list); // wrap the list between this object's two nodes
+    void Scaleform_Render_ViewMatrix3DEffect_ChainNext(BundleEntryRange* list); // wrap the list between this object's two nodes
 
     uint8_t  unk00[0x10];
-    uint32_t count; // 0x10
+    uint32_t Length; // 0x10
     uint8_t  unk14[4];
-    Node  first; // 0x18
+    BundleEntry  StartEntry; // 0x18
     uint8_t  unk30[0x28];
-    Node  last;  // 0x58
+    BundleEntry  EndEntry;  // 0x58
 };
 
-void Object::Scaleform_Render_ViewMatrix3DEffect_ChainNext(List* list)
+void ViewMatrix3DEffect::Scaleform_Render_ViewMatrix3DEffect_ChainNext(BundleEntryRange* list)
 {
-    Node* b = &last;
-    Node* a = &first;
+    BundleEntry* b = &EndEntry;
+    BundleEntry* a = &StartEntry;
     a->next = list->head;
     a->unk08 = NULL;
     a->flags = 0;
@@ -2624,7 +2624,7 @@ void Object::Scaleform_Render_ViewMatrix3DEffect_ChainNext(List* list)
     b->unk08 = NULL;
     b->flags = 0;
     uint32_t n = (list->count & 0x7fffffff) + 2;
-    count = n;
+    Length = n;
     list->head = a;
     list->tail = b;
     list->count = n;
@@ -2633,24 +2633,24 @@ void Object::Scaleform_Render_ViewMatrix3DEffect_ChainNext(List* list)
 
 // @f4 0x14244f940
 namespace ns_Scaleform_Render_CacheEffect_ChainNextDefault {
-struct Node {
-    Node* unknown000;
+struct BundleEntry {
+    BundleEntry* unknown000;
     uint64_t unknown008;
     uint16_t unknown010;
 };
 
-struct Container {
-    Node* unknown000;
-    Node* unknown008;
+struct BundleEntryRange {
+    BundleEntry* unknown000;
+    BundleEntry* unknown008;
     uint32_t unknown010;
 };
 
-struct Result {
+struct CacheEffect {
     uint8_t unknown000[0x10];
     uint32_t unknown010;
 };
 
-void Scaleform_Render_CacheEffect_ChainNextDefault(Result* out, Container* source, Node* dest, Node* value)
+void Scaleform_Render_CacheEffect_ChainNextDefault(CacheEffect* out, BundleEntryRange* source, BundleEntry* dest, BundleEntry* value)
 {
     dest->unknown000 = source->unknown000;
     dest->unknown008 = 0;
@@ -2670,12 +2670,12 @@ void Scaleform_Render_CacheEffect_ChainNextDefault(Result* out, Container* sourc
 
 // @f4 0x14244f980
 namespace ns_Scaleform_Render_SortKey_GetData {
-struct UnkObject {
+struct SortKey {
     uint64_t unk00;
     void* unk08;
 };
 
-void* Scaleform_Render_SortKey_GetData(UnkObject* self) {
+void* Scaleform_Render_SortKey_GetData(SortKey* self) {
     return self->unk08;
 }
 }   // namespace ns_Scaleform_Render_SortKey_GetData
@@ -2688,10 +2688,10 @@ __int64 Scaleform_Render_BundleEntry_GetNextPattern(const __int64* value)
 
 // @f4 0x14244f9a0
 namespace ns_Scaleform_Render_BlendModeEffect_GetRange {
-struct Object;
-struct Arg1;
+struct BlendModeEffect;
+struct BundleEntryRange;
 
-struct Member18_Object
+struct BundleEntry
 {
 	char data[0x40];
 };
@@ -2701,28 +2701,28 @@ struct Member58_Object
 	char data[0x8];
 };
 
-struct Object
+struct BlendModeEffect
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int Length;
 	char pad14[0x4];
-	Member18_Object k18;
-	Member58_Object k58;
+	BundleEntry StartEntry;
+	Member58_Object EndEntry;
 };
 
-struct Arg1
+struct BundleEntryRange
 {
 	void* p0;
 	void* p8;
 	unsigned int u10;
 };
 
-void Scaleform_Render_BlendModeEffect_GetRange(Object* apThis, Arg1* apArg1)
+void Scaleform_Render_BlendModeEffect_GetRange(BlendModeEffect* apThis, BundleEntryRange* apArg1)
 {
-	unsigned int u102 = apThis->u10;
-	apArg1->p0 = &apThis->k18;
+	unsigned int u102 = apThis->Length;
+	apArg1->p0 = &apThis->StartEntry;
 	apArg1->u10 = u102;
-	apArg1->p8 = &apThis->k58;
+	apArg1->p8 = &apThis->EndEntry;
 }
 }   // namespace ns_Scaleform_Render_BlendModeEffect_GetRange
 
@@ -2849,224 +2849,224 @@ void MaskEffect::GetRange(BundleEntryRange* result) {
 
 // @f4 0x14244fa40
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_GetRange {
-struct Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param {
+struct ProjectionMatrix3DEffect {
     uint32_t unknown_0;
     uint32_t unknown_4;
     uint32_t unknown_8;
     uint32_t unknown_c;
-    uint32_t unknown_10;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
+    uint32_t Length;
+    uint64_t StartEntry_pNextPattern;
+    uint64_t StartEntry_pChain;
     uint64_t unk_field_3;
 };
 
-struct Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out {
-    uint64_t unknown_0;
-    uint64_t unknown_8;
-    uint32_t unknown_18;
+struct BundleEntryRange {
+    uint64_t pFirst;
+    uint64_t pLast;
+    uint32_t Length;
 };
 
 extern "C" {
-    void Scaleform_Render_ProjectionMatrix3DEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* a1, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* a2);
+    void Scaleform_Render_ProjectionMatrix3DEffect_GetRange(ProjectionMatrix3DEffect* a1, BundleEntryRange* a2);
 }
 
-void Scaleform_Render_ProjectionMatrix3DEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* self, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* result) {
-    uint32_t val = self->unknown_10;
+void Scaleform_Render_ProjectionMatrix3DEffect_GetRange(ProjectionMatrix3DEffect* self, BundleEntryRange* result) {
+    uint32_t val = self->Length;
 
-    result->unknown_0 = (uint64_t)((uint8_t*)self + 0x18);
-    result->unknown_8 = (uint64_t)((uint8_t*)self + 0x58);
-    result->unknown_18 = val;
+    result->pFirst = (uint64_t)((uint8_t*)self + 0x18);
+    result->pLast = (uint64_t)((uint8_t*)self + 0x58);
+    result->Length = val;
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_GetRange
 
 // @f4 0x14244fa60
 namespace ns_Scaleform_Render_UserDataEffect_GetRange {
-struct Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param {
+struct UserDataEffect {
     uint32_t unknown_0;
     uint32_t unknown_4;
     uint32_t unknown_8;
     uint32_t unknown_c;
-    uint32_t unknown_10;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
+    uint32_t Length;
+    uint64_t StartEntry_pNextPattern;
+    uint64_t StartEntry_pChain;
     uint64_t unk_field_3;
 };
 
-struct Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out {
-    uint64_t unknown_0;
-    uint64_t unknown_8;
-    uint32_t unknown_18;
+struct BundleEntryRange {
+    uint64_t pFirst;
+    uint64_t pLast;
+    uint32_t Length;
 };
 
 extern "C" {
-    void Scaleform_Render_UserDataEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* a1, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* a2);
+    void Scaleform_Render_UserDataEffect_GetRange(UserDataEffect* a1, BundleEntryRange* a2);
 }
 
-void Scaleform_Render_UserDataEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* self, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* result) {
-    uint32_t val = self->unknown_10;
+void Scaleform_Render_UserDataEffect_GetRange(UserDataEffect* self, BundleEntryRange* result) {
+    uint32_t val = self->Length;
 
-    result->unknown_0 = (uint64_t)((uint8_t*)self + 0x18);
-    result->unknown_8 = (uint64_t)((uint8_t*)self + 0x58);
-    result->unknown_18 = val;
+    result->pFirst = (uint64_t)((uint8_t*)self + 0x18);
+    result->pLast = (uint64_t)((uint8_t*)self + 0x58);
+    result->Length = val;
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_GetRange
 
 // @f4 0x14244fa80
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_GetRange {
-struct Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param {
+struct ViewMatrix3DEffect {
     uint32_t unknown_0;
     uint32_t unknown_4;
     uint32_t unknown_8;
     uint32_t unknown_c;
-    uint32_t unknown_10;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
+    uint32_t Length;
+    uint64_t StartEntry_pNextPattern;
+    uint64_t StartEntry_pChain;
     uint64_t unk_field_3;
 };
 
-struct Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out {
-    uint64_t unknown_0;
-    uint64_t unknown_8;
-    uint32_t unknown_18;
+struct BundleEntryRange {
+    uint64_t pFirst;
+    uint64_t pLast;
+    uint32_t Length;
 };
 
 extern "C" {
-    void Scaleform_Render_ViewMatrix3DEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* a1, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* a2);
+    void Scaleform_Render_ViewMatrix3DEffect_GetRange(ViewMatrix3DEffect* a1, BundleEntryRange* a2);
 }
 
-void Scaleform_Render_ViewMatrix3DEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* self, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* result) {
-    uint32_t val = self->unknown_10;
+void Scaleform_Render_ViewMatrix3DEffect_GetRange(ViewMatrix3DEffect* self, BundleEntryRange* result) {
+    uint32_t val = self->Length;
 
-    result->unknown_0 = (uint64_t)((uint8_t*)self + 0x18);
-    result->unknown_8 = (uint64_t)((uint8_t*)self + 0x58);
-    result->unknown_18 = val;
+    result->pFirst = (uint64_t)((uint8_t*)self + 0x18);
+    result->pLast = (uint64_t)((uint8_t*)self + 0x58);
+    result->Length = val;
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_GetRange
 
 // @f4 0x14244faa0
 namespace ns_Scaleform_Render_BlendModeEffect_GetSourceNode {
-struct UnkObject {
+struct BlendModeEffect {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StartEntry_pNextPattern;
+    uint64_t StartEntry_pChain;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t StartEntry_Key_pImpl;
+    uint64_t StartEntry_Key_Data;
+    uint64_t StartEntry_pBundle;
     uint64_t unk48;
-    void* unk50;
+    void* StartEntry_pSourceNode;
 };
 
-void* Scaleform_Render_BlendModeEffect_GetSourceNode(UnkObject* self) {
-    return self->unk50;
+void* Scaleform_Render_BlendModeEffect_GetSourceNode(BlendModeEffect* self) {
+    return self->StartEntry_pSourceNode;
 }
 }   // namespace ns_Scaleform_Render_BlendModeEffect_GetSourceNode
 
 // @f4 0x14244fab0
 namespace ns_Scaleform_Render_FilterEffect_GetSourceNode {
-struct UnkObject {
+struct FilterEffect {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t StartEntry_pNextPattern;
+    uint64_t StartEntry_pChain;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t StartEntry_Key_pImpl;
+    uint64_t StartEntry_Key_Data;
+    uint64_t StartEntry_pBundle;
     uint64_t unk50;
-    void* unk58;
+    void* StartEntry_pSourceNode;
 };
 
-void* Scaleform_Render_FilterEffect_GetSourceNode(UnkObject* self) {
-    return self->unk58;
+void* Scaleform_Render_FilterEffect_GetSourceNode(FilterEffect* self) {
+    return self->StartEntry_pSourceNode;
 }
 }   // namespace ns_Scaleform_Render_FilterEffect_GetSourceNode
 
 // @f4 0x14244fac0
 namespace ns_Scaleform_Render_MaskEffect_GetSourceNode {
-struct UnkObject {
+struct MaskEffect {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StartEntry_pNextPattern;
+    uint64_t StartEntry_pChain;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t StartEntry_Key_pImpl;
+    uint64_t StartEntry_Key_Data;
+    uint64_t StartEntry_pBundle;
     uint64_t unk48;
-    void* unk50;
+    void* StartEntry_pSourceNode;
 };
 
-void* Scaleform_Render_MaskEffect_GetSourceNode(UnkObject* self) {
-    return self->unk50;
+void* Scaleform_Render_MaskEffect_GetSourceNode(MaskEffect* self) {
+    return self->StartEntry_pSourceNode;
 }
 }   // namespace ns_Scaleform_Render_MaskEffect_GetSourceNode
 
 // @f4 0x14244fad0
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_GetSourceNode {
-struct UnkObject {
+struct ProjectionMatrix3DEffect {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StartEntry_pNextPattern;
+    uint64_t StartEntry_pChain;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t StartEntry_Key_pImpl;
+    uint64_t StartEntry_Key_Data;
+    uint64_t StartEntry_pBundle;
     uint64_t unk48;
-    void* unk50;
+    void* StartEntry_pSourceNode;
 };
 
-void* Scaleform_Render_ProjectionMatrix3DEffect_GetSourceNode(UnkObject* self) {
-    return self->unk50;
+void* Scaleform_Render_ProjectionMatrix3DEffect_GetSourceNode(ProjectionMatrix3DEffect* self) {
+    return self->StartEntry_pSourceNode;
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_GetSourceNode
 
 // @f4 0x14244fae0
 namespace ns_Scaleform_Render_UserDataEffect_GetSourceNode {
-struct UnkObject {
+struct UserDataEffect {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StartEntry_pNextPattern;
+    uint64_t StartEntry_pChain;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t StartEntry_Key_pImpl;
+    uint64_t StartEntry_Key_Data;
+    uint64_t StartEntry_pBundle;
     uint64_t unk48;
-    void* unk50;
+    void* StartEntry_pSourceNode;
 };
 
-void* Scaleform_Render_UserDataEffect_GetSourceNode(UnkObject* self) {
-    return self->unk50;
+void* Scaleform_Render_UserDataEffect_GetSourceNode(UserDataEffect* self) {
+    return self->StartEntry_pSourceNode;
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_GetSourceNode
 
 // @f4 0x14244faf0
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_GetSourceNode {
-struct UnkObject {
+struct ViewMatrix3DEffect {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StartEntry_pNextPattern;
+    uint64_t StartEntry_pChain;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t StartEntry_Key_pImpl;
+    uint64_t StartEntry_Key_Data;
+    uint64_t StartEntry_pBundle;
     uint64_t unk48;
-    void* unk50;
+    void* StartEntry_pSourceNode;
 };
 
-void* Scaleform_Render_ViewMatrix3DEffect_GetSourceNode(UnkObject* self) {
-    return self->unk50;
+void* Scaleform_Render_ViewMatrix3DEffect_GetSourceNode(ViewMatrix3DEffect* self) {
+    return self->StartEntry_pSourceNode;
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_GetSourceNode
 
@@ -3166,7 +3166,7 @@ void Triple::Scaleform_Render_BundleEntryRange_Init(void* a, void* b, uint32_t c
 
 // @f4 0x14244fbb0
 namespace ns_Scaleform_Render_StateBag_IsEmpty {
-struct Object
+struct StateBag
 {
     bool Scaleform_Render_StateBag_IsEmpty() const;
 
@@ -3174,7 +3174,7 @@ struct Object
 };
 
 // Compares the field with zero.
-bool Object::Scaleform_Render_StateBag_IsEmpty() const
+bool StateBag::Scaleform_Render_StateBag_IsEmpty() const
 {
     return value == NULL;
 }
@@ -3182,15 +3182,15 @@ bool Object::Scaleform_Render_StateBag_IsEmpty() const
 
 // @f4 0x14244fbc0
 namespace ns_Scaleform_Render_BundleEntry_SetNextPattern {
-struct Object
+struct BundleEntry
 {
-    uint64_t value; // 0x00
+    uint64_t pNextPattern; // 0x00
 };
 
 // Sets the 64-bit field at offset 0x0.
-void Scaleform_Render_BundleEntry_SetNextPattern(Object* object, uint64_t value)
+void Scaleform_Render_BundleEntry_SetNextPattern(BundleEntry* object, uint64_t value)
 {
-    object->value = value;
+    object->pNextPattern = value;
 }
 }   // namespace ns_Scaleform_Render_BundleEntry_SetNextPattern
 
@@ -3205,9 +3205,9 @@ void Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserDataFloat(void* a, void* b, 
 
 // @f4 0x142450310
 namespace ns_Scaleform_Render_BlendModeEffect_UpdateCxform {
-struct Object;
+struct BlendModeEffect;
 
-struct Object
+struct BlendModeEffect
 {
     uint8_t pad0[0x98];
     unsigned char m98; // +0x98
@@ -3215,7 +3215,7 @@ struct Object
 
 void Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(void*);
 
-void Scaleform_Render_BlendModeEffect_UpdateCxform(Object* apArg1)
+void Scaleform_Render_BlendModeEffect_UpdateCxform(BlendModeEffect* apArg1)
 {
     Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(&apArg1->m98);
 }
@@ -3223,9 +3223,9 @@ void Scaleform_Render_BlendModeEffect_UpdateCxform(Object* apArg1)
 
 // @f4 0x142450320
 namespace ns_Scaleform_Render_FilterEffect_UpdateCxform {
-struct Object;
+struct FilterEffect;
 
-struct Object
+struct FilterEffect
 {
     uint8_t pad0[0xa0];
     unsigned char ma0; // +0xa0
@@ -3233,7 +3233,7 @@ struct Object
 
 void Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(void*);
 
-void Scaleform_Render_FilterEffect_UpdateCxform(Object* apArg1)
+void Scaleform_Render_FilterEffect_UpdateCxform(FilterEffect* apArg1)
 {
     Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(&apArg1->ma0);
 }
@@ -3494,23 +3494,23 @@ bool Scaleform_Render_BlendModeEffect_UpdateMatrix(void* self)
 
 // @f4 0x142450ae0
 namespace ns_Scaleform_Render_MaskEffect_UpdateMatrix {
-struct Sub {
+struct HMatrix {
     char data[8];
 };
 
-struct Obj {
+struct MaskEffect {
     char pad[0xd8];
-    int value;
+    int MES;
     char pad2[4];
-    Sub sub;
+    HMatrix BoundsMatrix;
 };
 
-void Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D(Sub* sub, void* arg);
+void Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D(HMatrix* sub, void* arg);
 
-bool Scaleform_Render_MaskEffect_UpdateMatrix(Obj* self, int expected, void* arg)
+bool Scaleform_Render_MaskEffect_UpdateMatrix(MaskEffect* self, int expected, void* arg)
 {
-    Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D(&self->sub, arg);
-    return expected != self->value;
+    Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D(&self->BoundsMatrix, arg);
+    return expected != self->MES;
 }
 }   // namespace ns_Scaleform_Render_MaskEffect_UpdateMatrix
 
@@ -3529,39 +3529,39 @@ struct VTable
     void (*unk10)(void*, void*);
 };
 
-struct Source
+struct UserDataState
 {
-    uint64_t unk00;
-    Pair* pair;
+    uint64_t pInterface;
+    Pair* pData;
 };
 
-struct Owner
+struct UserDataEffect
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StartEntry_pNextPattern;
+    uint64_t StartEntry_pChain;
     uint64_t unk28;
-    Pair stored;
+    Pair StartEntry_Key;
 };
 
 Pair* Scaleform_Render_SortKey_ctor_UserDataState(void* buffer, uint32_t code, void* value);
 
-void Scaleform_Render_UserDataEffect_rebuildBundles(Owner* owner, Source* source)
+void Scaleform_Render_UserDataEffect_rebuildBundles(UserDataEffect* owner, UserDataState* source)
 {
     void* buffer[2];
-    Pair* pair = Scaleform_Render_SortKey_ctor_UserDataState(buffer, 14, source->pair);
+    Pair* pair = Scaleform_Render_SortKey_ctor_UserDataState(buffer, 14, source->pData);
 
     VTable* sourceVtable = *(VTable**)pair->first;
     void* sourceArg = pair->second;
     sourceVtable->unk08(pair->first, sourceArg);
 
-    VTable* ownerVtable = *(VTable**)owner->stored.first;
-    ownerVtable->unk10(owner->stored.first, owner->stored.second);
+    VTable* ownerVtable = *(VTable**)owner->StartEntry_Key.first;
+    ownerVtable->unk10(owner->StartEntry_Key.first, owner->StartEntry_Key.second);
 
-    owner->stored.first = pair->first;
-    owner->stored.second = pair->second;
+    owner->StartEntry_Key.first = pair->first;
+    owner->StartEntry_Key.second = pair->second;
 
     VTable* finalVtable = *(VTable**)buffer[0];
     finalVtable->unk10(buffer[0], buffer[1]);

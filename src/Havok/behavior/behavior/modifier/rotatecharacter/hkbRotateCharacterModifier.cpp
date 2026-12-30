@@ -15,9 +15,9 @@
 
 // @f4 0x141ef26b0
 namespace ns_hkbRotateCharacterModifier_ctor {
-struct Object;
+struct hkbRotateCharacterModifier;
 
-struct Object
+struct hkbRotateCharacterModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
@@ -34,7 +34,7 @@ extern __m128 xmm_0000000000000000000000003f800000;
 extern unsigned char hkbRotateCharacterModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbRotateCharacterModifier_ctor(Object* __restrict apArg1)
+void* hkbRotateCharacterModifier_ctor(hkbRotateCharacterModifier* __restrict apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x57);
     apArg1->m50 = 1;
@@ -136,16 +136,16 @@ hkbRotateCharacterModifier::hkbRotateCharacterModifier(hkbRotateCharacterModifie
 
 // @f4 0x141ef2760
 namespace ns_hkbRotateCharacterModifier_activate {
-struct Object;
+struct hkbRotateCharacterModifier;
 
-struct Object
+struct hkbRotateCharacterModifier
 {
     uint8_t pad0[0x70];
     int m70; // +0x70
 };
 
 
-void hkbRotateCharacterModifier_activate(Object* apArg1)
+void hkbRotateCharacterModifier_activate(hkbRotateCharacterModifier* apArg1)
 {
     apArg1->m70 = 0;
 }
@@ -204,24 +204,24 @@ void hkbRotateCharacterModifier_cloneNode(uint64_t self)
 // @f4 0x141ef27f0
 namespace ns_hkbRotateCharacterModifier_modify {
 
-struct OffsetBlock
+struct Tracks
 {
     char pad00[0x14];
     int16_t offset;                     // 0x14: data lives at (this + offset)
 };
 
-struct PoseHolder
+struct hkbCharacterSetup
 {
     char pad00[0x40];
-    char* pose;                         // 0x40
+    char* m_data;                         // 0x40
 };
 
 struct hkbCharacter
 {
     char pad00[0x30];
-    OffsetBlock** ppRootTransform;      // 0x30
+    Tracks** ppRootTransform;      // 0x30
     char pad38[0x78 - 0x38];
-    PoseHolder* poseHolder;             // 0x78
+    hkbCharacterSetup* poseHolder;             // 0x78
 };
 
 struct hkbContext
@@ -231,7 +231,7 @@ struct hkbContext
 
 struct hkbGeneratorOutput
 {
-    OffsetBlock* m_tracks;
+    Tracks* m_tracks;
 };
 
 class hkbRotateCharacterModifier;
@@ -281,11 +281,11 @@ public:
 void hkbRotateCharacterModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut)
 {
     hkbCharacter* character = context.m_character;
-    OffsetBlock* tracks = inOut.m_tracks;
-    OffsetBlock* root = *character->ppRootTransform;
+    Tracks* tracks = inOut.m_tracks;
+    Tracks* root = *character->ppRootTransform;
     hkQsTransformf& out = *(hkQsTransformf*)((char*)tracks + tracks->offset);
     const hkQsTransformf& transform = *(const hkQsTransformf*)((char*)root + root->offset);
-    const hkVector4f& axis = *(const hkVector4f*)(character->poseHolder->pose + 0x40);
+    const hkVector4f& axis = *(const hkVector4f*)(character->poseHolder->m_data + 0x40);
     hkbRotateCharacterModifierUtils::modifyInternal(*this, transform, axis, out, 0.0f);
 }
 }   // namespace ns_hkbRotateCharacterModifier_modify

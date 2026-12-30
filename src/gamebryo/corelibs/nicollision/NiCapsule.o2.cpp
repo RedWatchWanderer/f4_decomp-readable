@@ -6,7 +6,7 @@
 // Stand-in for the accumulator object reached through parameter 2 at offset 0x398.
 // Only vtable slot 5 (byte 0x28) and the 64-bit running total at +0x08 are used;
 // the class is never constructed, so no vftable is emitted.
-class Accumulator {
+class NiBinaryStream {
 public:
     virtual void v00();
     virtual void v01();
@@ -14,7 +14,7 @@ public:
     virtual void v03();
     virtual void v04();
     virtual __int64 v05(void* data, unsigned int size);
-    __int64 total;   // 0x08
+    __int64 m_uiAbsoluteCurrentPos;   // 0x08
 };
 
 // Stand-in for the object in parameter 1. NiSegment_LoadBinary consumes the six 4-byte
@@ -31,7 +31,7 @@ struct State {
 };
 
 // Stand-in for parameter 2: only the pointer at +0x398 is read.
-struct Arg {
+struct NiStream {
     void* unk000;
     void* unk008;
     void* unk010;
@@ -91,7 +91,7 @@ struct Arg {
     void* unk1c0;
     void* unk1c8;
     void* unk1d0;
-    void* unk1d8;
+    void* m_kGroups_ExtendedBuffer_Core_Buffer;
     void* unk1e0;
     void* unk1e8;
     void* unk1f0;
@@ -130,35 +130,35 @@ struct Arg {
     void* unk2f8;
     void* unk300;
     void* unk308;
-    void* unk310;
+    void* m_pkSearchPath;
     void* unk318;
-    void* unk320;
+    void* m_kObjects_m_pBase;
     void* unk328;
     void* unk330;
     void* unk338;
-    void* unk340;
+    void* m_kObjectSizes_m_pBase;
     void* unk348;
     void* unk350;
     void* unk358;
-    void* unk360;
+    void* m_kTopObjects_m_pBase;
     void* unk368;
     void* unk370;
     void* unk378;
-    void* unk380;
+    void* m_kFixedStrings_m_pBase;
     void* unk388;
     void* unk390;
-    Accumulator* field398;   // 0x398
+    NiBinaryStream* m_pkIstr;   // 0x398
 };
 
-void NiSegment_LoadBinary(State* self, Arg* arg);
+void NiSegment_LoadBinary(State* self, NiStream* arg);
 
 // Registers the argument with the two sub-objects of the state, then accumulates the
 // state's field at +0x18 into the object held at arg+0x398.
-void NiCapsule_LoadBinary(State* self, Arg* arg)
+void NiCapsule_LoadBinary(State* self, NiStream* arg)
 {
     NiSegment_LoadBinary(self, arg);
-    Accumulator* acc = arg->field398;
-    acc->total += acc->v05(&self->field18, 4);
+    NiBinaryStream* acc = arg->m_pkIstr;
+    acc->m_uiAbsoluteCurrentPos += acc->v05(&self->field18, 4);
 }
 
 // @f4 0x141bfe400
@@ -181,19 +181,19 @@ struct File {
 };
 
 // A record with a 4-byte field at +0x18.  src: reasoned name
-struct Record {
+struct NiCapsule {
     char unknown000[0x18];
-    uint32_t value;
+    uint32_t m_fRadius;
 
     void NiCapsule_SaveBinary(File* file);
 };
 
-void NiSegment_SaveBinary(Record* record, File* file);
+void NiSegment_SaveBinary(NiCapsule* record, File* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiCapsule_SaveBinary(File* file)
+void NiCapsule::NiCapsule_SaveBinary(File* file)
 {
     NiSegment_SaveBinary(this, file);
     Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    s->position += s->Read(&m_fRadius, 4);
 }

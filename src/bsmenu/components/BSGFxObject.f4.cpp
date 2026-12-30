@@ -409,16 +409,16 @@ float BSGFxObject::GetMemberFloat(const char* name)
 
 // @f4 0x1420f10c0
 namespace ns_BSGFxObject_SetMemberString {
-class Value;
+class BSGFxObject;
 
 class ObjectInterface
 {
 public:
-    bool SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-    void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* value, void* data);
+    bool SetMember(void* data, const char* name, const BSGFxObject& value, bool isDisplayObject);
+    void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(BSGFxObject* value, void* data);
 };
 
-class Value
+class BSGFxObject
 {
 public:
     ObjectInterface* objectInterface;
@@ -430,11 +430,11 @@ public:
         const char* string;
     } value;
 
-    Value(const char* text) : objectInterface(0), type(6)
+    BSGFxObject(const char* text) : objectInterface(0), type(6)
     {
         value.string = text;
     }
-    ~Value()
+    ~BSGFxObject()
     {
         if (IsManagedValue())
             objectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, value.data);
@@ -443,7 +443,7 @@ public:
     bool IsManagedValue() const { return (type >> 6) & 1; }
     bool IsDisplayObject() const { return (type & 0x8f) == 0xa; }
 
-    bool SetMember(const char* name, const Value& member) const
+    bool SetMember(const char* name, const BSGFxObject& member) const
     {
         return objectInterface->SetMember(value.data, name, member, IsDisplayObject());
     }
@@ -451,9 +451,9 @@ public:
     void BSGFxObject_SetMemberString(const char* name, const char* text);
 };
 
-void Value::BSGFxObject_SetMemberString(const char* name, const char* text)
+void BSGFxObject::BSGFxObject_SetMemberString(const char* name, const char* text)
 {
-    SetMember(name, Value(text));
+    SetMember(name, BSGFxObject(text));
 }
 }   // namespace ns_BSGFxObject_SetMemberString
 

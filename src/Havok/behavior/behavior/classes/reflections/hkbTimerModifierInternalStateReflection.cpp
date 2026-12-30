@@ -49,16 +49,16 @@ void* getVtablehkbTimerModifierInternalState()
 
 // @f4 0x141de7960
 namespace ns_hkbTimerModifierInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbTimerModifierInternalState;
 
-struct Object
+struct hkbTimerModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbTimerModifierInternalState_vftable[];
 
-Object* hkbTimerModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbTimerModifierInternalState* hkbTimerModifierInternalState_ctor_hkFinishLoadedObjectFlag(hkbTimerModifierInternalState* apArg1)
 {
     apArg1->m0 = hkbTimerModifierInternalState_vftable;
     return apArg1;
@@ -67,16 +67,16 @@ Object* hkbTimerModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* apAr
 
 // @f4 0x141de7970
 namespace ns_hkbTimerModifierInternalState_dtor {
-struct Object;
+struct hkbTimerModifierInternalState;
 
-struct Object
+struct hkbTimerModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbTimerModifierInternalState_dtor(Object* apArg1)
+void* hkbTimerModifierInternalState_dtor(hkbTimerModifierInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

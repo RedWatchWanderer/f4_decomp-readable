@@ -72,14 +72,14 @@ public:
   char pad[0xf0];
   BSModelDB::HandleListHead *handles;
 };
-class Loaded3DHolder {
+class QueuedReference {
 public:
   char pad[0x310];
-  NiAVObject *p3D;
+  NiAVObject *spCloned3D;
 };
 struct QueueData {
   TESObjectREFR *pRef;
-  Loaded3DHolder *pHolder;
+  QueuedReference *pHolder;
   const BSModelDB::DBTraits::ArgsType *pArgs;
 };
 struct ModelLoadData {
@@ -124,7 +124,7 @@ public:
 unsigned BGSObjectInstanceExtra::Attach3D(QueueData &arData) const {
   unsigned uiattached = 0;
   if (arData.pArgs) {
-    NiAVObject *p3D = arData.pHolder->p3D;
+    NiAVObject *p3D = arData.pHolder->spCloned3D;
     if (p3D) {
       ModelLoadData loadData(*arData.pArgs, arData.pRef->handles, arData.pRef,
                              p3D->GetFlagBit14() ? p3D->IsNode() : 0);

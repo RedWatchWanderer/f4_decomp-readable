@@ -9,16 +9,16 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f89d90
-struct Object
+struct hclAction
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 };
 extern void* hclAction_vftable[];
 
-Object* hclAction_ctor(Object* apThis)
+hclAction* hclAction_ctor(hclAction* apThis)
 {
-	apThis->u8 = 0xffff0001;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = hclAction_vftable;
 	return apThis;
 }

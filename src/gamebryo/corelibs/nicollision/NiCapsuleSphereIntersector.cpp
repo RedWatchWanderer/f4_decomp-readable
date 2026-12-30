@@ -14,10 +14,10 @@ public:
     char pad08[0x40 - 0x8];
 };
 
-struct Capsule
+struct NiCapsuleBV
 {
     char pad00[0x3c];
-    float radius;               // 0x3C
+    float m_kCapsule_m_fRadius;               // 0x3C
 };
 
 struct Sphere
@@ -30,20 +30,20 @@ struct Sphere
 class NiCapsuleSphereIntersector : public NiIntersector_ctor_
 {
 public:
-    NiCapsuleSphereIntersector(Capsule* capsuleShape, Sphere* sphereShape, float time0, float time1, float time2, uint32_t flags);
+    NiCapsuleSphereIntersector(NiCapsuleBV* capsuleShape, Sphere* sphereShape, float time0, float time1, float time2, uint32_t flags);
     virtual ~NiCapsuleSphereIntersector();
 
-    Capsule* capsule;   // 0x40
+    NiCapsuleBV* capsule;   // 0x40
     Sphere* sphere;     // 0x48
     float inverseRadiusSquared;   // 0x50
     float contactTime;            // 0x54
 };
 
-NiCapsuleSphereIntersector::NiCapsuleSphereIntersector(Capsule* capsuleShape, Sphere* sphereShape, float time0, float time1, float time2, uint32_t flags)
+NiCapsuleSphereIntersector::NiCapsuleSphereIntersector(NiCapsuleBV* capsuleShape, Sphere* sphereShape, float time0, float time1, float time2, uint32_t flags)
     : NiIntersector_ctor_(time0, time1, time2, flags), capsule(capsuleShape), sphere(sphereShape)
 {
-    float radius = capsule->radius + sphere->radius;
-    inverseRadiusSquared = 1.0f / (radius * radius);
+    float m_kCapsule_m_fRadius = capsule->m_kCapsule_m_fRadius + sphere->radius;
+    inverseRadiusSquared = 1.0f / (m_kCapsule_m_fRadius * m_kCapsule_m_fRadius);
     contactTime = 3.402823466e+38F;
 }
 }   // namespace ns_NiCapsuleSphereIntersector_ctor

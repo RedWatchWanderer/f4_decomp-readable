@@ -709,7 +709,7 @@ void hkArrayUtil_reserveMore(void* allocator, void* array, int entrySize);
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-struct Lexeme
+struct SubString
 {
     int32_t first;
     int32_t second;
@@ -717,7 +717,7 @@ struct Lexeme
 
 struct LexemeArray
 {
-    Lexeme* entries;
+    SubString* entries;
     int32_t count;
     int32_t capacityAndFlags;
 };
@@ -741,9 +741,9 @@ void hkXmlStreamParser::_pushLexeme()
     LexemeArray& array = lexemes;
     int32_t capacity = array.capacityAndFlags & 0x3fffffff;
     if (array.count == capacity)
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &array, sizeof(Lexeme));
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &array, sizeof(SubString));
     int32_t index = array.count;
-    Lexeme* entry = array.entries + index;
+    SubString* entry = array.entries + index;
     array.count = index + 1;
     entry->first = m_lex_m_buffer_m_lexemeStart - m_lex_m_buffer_m_bufferStart;
     entry->second = unknown070 - unknown078 - m_lex_m_buffer_m_bufferStart;
@@ -1023,22 +1023,22 @@ struct Token_942c60 {
     int m_end;
 };
 
-struct Obj {
+struct hkXmlStreamParser {
     char pad[0x10];
     hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_map;
     hkArray<const char*> m_ptrs;
     hkArray<char> m_buf;
     char pad2[0x68 - 0x48];
-    int m_srcOffset;
+    int m_lex_m_buffer_m_bufferStart;
     char pad3[0x78 - 0x6c];
-    const char* m_srcBuf;
+    const char* m_lex_m_buffer_m_buffer_m_data;
     char pad4[0xa0 - 0x80];
     hkArray<Token_942c60> m_tokens;
 
     void hkXmlStreamParser_extractAttributes();
 };
 
-void Obj::hkXmlStreamParser_extractAttributes() {
+void hkXmlStreamParser::hkXmlStreamParser_extractAttributes() {
     m_map.clear();
     m_ptrs.clear();
     int totalLen = 0;
@@ -1050,7 +1050,7 @@ void Obj::hkXmlStreamParser_extractAttributes() {
     for (int i = 1; i < m_tokens.getSize(); i += 2) {
         int start = m_tokens[i].m_start;
         int len = m_tokens[i].m_end - start;
-        hkString::strNcpy(dst, m_srcBuf + m_srcOffset + start, len);
+        hkString::strNcpy(dst, m_lex_m_buffer_m_buffer_m_data + m_lex_m_buffer_m_bufferStart + start, len);
         dst[len] = '\0';
         m_ptrs.pushBack(dst);
         m_map.insert((hkUlong)dst, (hkUlong)(i + 1));

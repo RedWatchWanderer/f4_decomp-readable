@@ -498,18 +498,18 @@ struct State
     BSSpinLock lock;            // 0x0c
 };
 
-class Owner
+class DialogueMenu
 {
 public:
     void DialogueMenu_OnSpeechChallengeAnimComplete();
 
     char pad00[0x140];
-    State state;      // 0x140
+    State ShowingSpeechChallenge;      // 0x140
 };
 
-void Owner::DialogueMenu_OnSpeechChallengeAnimComplete()
+void DialogueMenu::DialogueMenu_OnSpeechChallengeAnimComplete()
 {
-    State* s = &state;
+    State* s = &ShowingSpeechChallenge;
     BSAutoLock guard(&s->lock);
     if (s->flagB)
         s->flagA = 0;

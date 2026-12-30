@@ -51,51 +51,51 @@ void hkbVariableBindingSet::copyVariablesToMembers(hkbSyncVariableSetup& syncVar
 
 // @f4 0x1419b61c0
 namespace ns_hkbVariableBindingSet_copyVariableToEnable {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbVariableBindingSet;
+struct hkbBehaviorGraph;
+struct hkbBindable;
 
-struct Object
+struct hkbVariableBindingSet
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* m_bindings_m_data;
     uint8_t pad18[0x8];
-    int m20;
-    unsigned char hkbVariableBindingSet_copyVariableToEnable(void* apArg2, Object3* apArg3, Object2* apArg4);
+    int m_indexOfBindingToEnable;
+    unsigned char hkbVariableBindingSet_copyVariableToEnable(void* apArg2, hkbBindable* apArg3, hkbBehaviorGraph* apArg4);
 };
 
-struct Object2
+struct hkbBehaviorGraph
 {
     uint8_t pad0[0x1ac];
-    unsigned char m1ac;
-    unsigned char m1ad;
+    unsigned char m_updateActiveNodes;
+    unsigned char m_updateActiveNodesForEnable;
 };
 
-struct Object3
+struct hkbBindable
 {
     uint8_t pad0[0x29];
-    unsigned char m29;
+    unsigned char m_hasEnableChanged;
 };
 
 void hkbVariableBindingSetUtils_copyVariablesToMembersInternal(void*, void*, unsigned char, void*, unsigned char);
 
-unsigned char Object::hkbVariableBindingSet_copyVariableToEnable(void* apArg2, Object3* apArg3, Object2* apArg4)
+unsigned char hkbVariableBindingSet::hkbVariableBindingSet_copyVariableToEnable(void* apArg2, hkbBindable* apArg3, hkbBehaviorGraph* apArg4)
 {
-    auto t1 = (uint8_t*)this->m10;
-    hkbVariableBindingSetUtils_copyVariablesToMembersInternal(apArg2, t1 + (__int64)this->m20 * 40, 1, apArg3, 0);
+    auto t1 = (uint8_t*)this->m_bindings_m_data;
+    hkbVariableBindingSetUtils_copyVariablesToMembersInternal(apArg2, t1 + (__int64)this->m_indexOfBindingToEnable * 40, 1, apArg3, 0);
     unsigned char value;
-    if (apArg4->m1ad == 0 && apArg3->m29 == 0) {
+    if (apArg4->m_updateActiveNodesForEnable == 0 && apArg3->m_hasEnableChanged == 0) {
         value = 0;
     } else {
         value = 1;
     }
-    (&apArg4->m1ad)[0] = value;
-    if ((&apArg4->m1ac)[0] == 0 && !value)
+    (&apArg4->m_updateActiveNodesForEnable)[0] = value;
+    if ((&apArg4->m_updateActiveNodes)[0] == 0 && !value)
     {
-        (&apArg4->m1ac)[0] = value;
+        (&apArg4->m_updateActiveNodes)[0] = value;
         return value;
     }
-    (&apArg4->m1ac)[0] = 1;
+    (&apArg4->m_updateActiveNodes)[0] = 1;
     return value;
 }
 }   // namespace ns_hkbVariableBindingSet_copyVariableToEnable
@@ -528,10 +528,10 @@ void hkArrayUtil::destruct<hkbVariableBindingSet::Binding>(
 
 // @f4 0x1419b6860
 namespace ns_hkbVariableBindingSet_Binding_ctor {
-struct Object;
+struct Binding;
 struct Object2;
 
-struct Object
+struct Binding
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -563,7 +563,7 @@ struct Object2
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkbVariableBindingSet_Binding_ctor(Object2* apArg1, Object* apArg2)
+void* hkbVariableBindingSet_Binding_ctor(Object2* apArg1, Binding* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
     apArg1->m8 = apArg2->m8;
@@ -867,7 +867,7 @@ template class hkArrayBase<hkbVariableBindingSet::Binding>;
 // @f4 0x1419b6bb0
 namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_pushBack {
 struct Object;
-struct Object2;
+struct Binding;
 struct Object3;
 
 struct Object
@@ -877,7 +877,7 @@ struct Object
     int mc; // +0xc
 };
 
-struct Object2
+struct Binding
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -910,7 +910,7 @@ struct Object3
 void hkStringPtr_ctor_2(void*, void*);
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_hkbVariableBindingSet_Binding_pushBack(Object* apArg1, void* apArg2, Object2* apArg3)
+void hkArrayBase_hkbVariableBindingSet_Binding_pushBack(Object* apArg1, void* apArg2, Binding* apArg3)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -1000,7 +1000,7 @@ struct hkMemoryAllocator
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
-struct hkbVariableBindingSet_Binding
+struct Binding
 {
     hkStringPtr m_memberPath;   // 0x00
     char pad08[0x20];
@@ -1012,19 +1012,19 @@ struct hkArray_Binding
 
     void hkArray_clearAndDeallocate_hkbVariableBindingSet();
 
-    hkbVariableBindingSet_Binding* m_data;  // 0x00
+    Binding* m_data;  // 0x00
     int m_size;                             // 0x08
     int m_capacityAndFlags;                 // 0x0C
 };
 
 void hkArray_Binding::hkArray_clearAndDeallocate_hkbVariableBindingSet()
 {
-    hkbVariableBindingSet_Binding* data = m_data;
+    Binding* data = m_data;
     for (int i = m_size - 1; i >= 0; --i)
         data[i].m_memberPath.~hkStringPtr();
     m_size = 0;
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        hkContainerHeapAllocator_s_alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hkbVariableBindingSet_Binding));
+        hkContainerHeapAllocator_s_alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(Binding));
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }

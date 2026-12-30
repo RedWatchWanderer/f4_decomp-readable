@@ -64,7 +64,7 @@ extern NiQuaternion NiInterpolator_INVALID_QUATERNION; // NiQuaternion::IDENTITY
 extern float        NiBlendInterpolator_INVALID_TIME; // INVALID_TIME (-FLT_MAX)
 
 // src: modding community (NiInterpolator; Update(float, NiObjectNET*, NiQuaternion&) in slot 43)
-class LocalNiInterpolator
+class NiInterpolator
 {
 public:
     virtual void Unk00();
@@ -114,26 +114,26 @@ public:
 };
 
 // src: reasoned (a quaternion evaluator that caches its last value)
-struct QuaternionEvaluator
+struct NiBlendQuaternionInterpolator
 {
     bool NiBlendQuaternionInterpolator_StoreSingleValue(float time, void* target, NiQuaternion* value);
 
     uint8_t                   unk00[0x18];
-    uint8_t                   flags;        // 0x18, bit 0: use the fixed time
+    uint8_t                   m_uFlags;        // 0x18, bit 0: use the fixed time
     uint8_t                   unk19[0xF];
-    LocalNiInterpolator* interpolator; // 0x28
+    NiInterpolator* interpolator; // 0x28
     uint8_t                   unk30[4];
-    float                     fixedTime;    // 0x34
+    float                     m_fSingleTime;    // 0x34
     uint8_t                   unk38[0x10];
     NiQuaternion              cached;       // 0x48
 };
 
 // Evaluates the rotation at the time; falls back to identity (and returns false) when the time is invalid or the
 // interpolator has no value.
-bool QuaternionEvaluator::NiBlendQuaternionInterpolator_StoreSingleValue(float time, void* target, NiQuaternion* value)
+bool NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_StoreSingleValue(float time, void* target, NiQuaternion* value)
 {
-    if (flags & 1)
-        time = fixedTime;
+    if (m_uFlags & 1)
+        time = m_fSingleTime;
     if (time == NiBlendInterpolator_INVALID_TIME)
     {
         *value = NiInterpolator_INVALID_QUATERNION;

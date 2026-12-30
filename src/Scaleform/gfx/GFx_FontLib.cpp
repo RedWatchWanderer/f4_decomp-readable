@@ -723,24 +723,24 @@ struct Child {
     uint64_t unk08;
 };
 
-struct Object {
+struct DefaultFontLibNameState {
     void* vptr;
     volatile uint32_t refCount;
     uint32_t unk0c;
-    uint32_t statId;
+    uint32_t SType;
     uint32_t unk14;
-    Child child;
+    Child Name;
 };
 
 void Scaleform_StringLH_ctor_SF_String(Child* child);
 
-Object* Scaleform_GFx_DefaultFontLibNameState_ctor(Object* self)
+DefaultFontLibNameState* Scaleform_GFx_DefaultFontLibNameState_ctor(DefaultFontLibNameState* self)
 {
     self->vptr = &Scaleform_RefCountImplCore_vftable;
     self->refCount = 1;
-    self->statId = 0x15;
+    self->SType = 0x15;
     self->vptr = &Scaleform_GFx_DefaultFontLibNameState_vftable;
-    Scaleform_StringLH_ctor_SF_String(&self->child);
+    Scaleform_StringLH_ctor_SF_String(&self->Name);
     return self;
 }
 }   // namespace ns_Scaleform_GFx_DefaultFontLibNameState_ctor
@@ -884,17 +884,17 @@ extern void* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImplCore_dtor(void* self);
 
-struct State
+struct DefaultFontLibNameState
 {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Name;
 };
 
-void Scaleform_GFx_DefaultFontLibNameState_dtor(State* self)
+void Scaleform_GFx_DefaultFontLibNameState_dtor(DefaultFontLibNameState* self)
 {
-    uint64_t* ref = (uint64_t*)((uintptr_t)self->unk18 & ~(uintptr_t)3);
+    uint64_t* ref = (uint64_t*)((uintptr_t)self->Name & ~(uintptr_t)3);
     self->vtable = &Scaleform_GFx_DefaultFontLibNameState_vftable;
 
     if (_InterlockedDecrement((long*)((char*)ref + 8)) == 0)
@@ -911,10 +911,10 @@ void Scaleform_GFx_DefaultFontLibNameState_dtor(State* self)
 
 // @f4 0x1422e8780
 namespace ns_Scaleform_GFx_FontLib_dtor {
-struct Object;
+struct FontLib;
 struct Object2;
 
-struct Object
+struct FontLib
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -941,10 +941,10 @@ struct Object2
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 extern unsigned char Scaleform_GFx_FontLib_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(FontLib*);
 void Scaleform_GFx_FontLibImpl_dtor(void*);
 
-void Scaleform_GFx_FontLib_dtor(Object* apArg1)
+void Scaleform_GFx_FontLib_dtor(FontLib* apArg1)
 {
     void* value = apArg1->m18;
     apArg1->m0 = Scaleform_GFx_FontLib_vftable;
@@ -960,17 +960,17 @@ void Scaleform_GFx_FontLib_dtor(Object* apArg1)
 
 // @f4 0x1422e87e0
 namespace ns_Scaleform_GFx_FontLibImpl_dtor {
-struct Object;
+struct FontLibImpl;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct FontLibImpl
 {
-    void* m0; // +0x0
-    unsigned __int64 m8; // +0x8
+    void* FontMovies_Data_Data; // +0x0
+    unsigned __int64 FontMovies_Data_Size; // +0x8
     uint8_t pad10[0x8];
-    void* m18; // +0x18
+    void* FileToSubstitute; // +0x18
 };
 
 struct Object2
@@ -1005,15 +1005,15 @@ struct Object4
 extern Object3* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_Resource_Release(void*);
 
-void Scaleform_GFx_FontLibImpl_dtor(Object* apArg1)
+void Scaleform_GFx_FontLibImpl_dtor(FontLibImpl* apArg1)
 {
-    Object2* sub = (Object2*)(((unsigned __int64)apArg1->m18) & 0xfffffffffffffffc);
+    Object2* sub = (Object2*)(((unsigned __int64)apArg1->FileToSubstitute) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
         Scaleform_Memory_pGlobalHeap->vf12(sub);
     }
-    unsigned __int64 value2 = apArg1->m8;
-    void* value4 = (uint8_t*)apArg1->m0 + (apArg1->m8 - 1) * 8;
+    unsigned __int64 value2 = apArg1->FontMovies_Data_Size;
+    void* value4 = (uint8_t*)apArg1->FontMovies_Data_Data + (apArg1->FontMovies_Data_Size - 1) * 8;
     Object4* cur = (Object4*)value4;
     unsigned __int64 cur2 = value2;
     while ((cur2) != 0)
@@ -1025,9 +1025,9 @@ void Scaleform_GFx_FontLibImpl_dtor(Object* apArg1)
         cur = (Object4*)((uint8_t*)cur - 0x8);
         cur2 = cur2 - 1;
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->FontMovies_Data_Data != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
+        Scaleform_Memory_pGlobalHeap->vf12(apArg1->FontMovies_Data_Data);
     }
 }
 }   // namespace ns_Scaleform_GFx_FontLibImpl_dtor
@@ -1036,13 +1036,13 @@ void Scaleform_GFx_FontLibImpl_dtor(Object* apArg1)
 namespace ns_Scaleform_GFx_FontLib_FontResult_dtor {
 void Scaleform_GFx_Resource_Release(void* ptr);
 
-struct Object
+struct FontResult
 {
     void* first;
     void* second;
 };
 
-void Scaleform_GFx_FontLib_FontResult_dtor(Object* self)
+void Scaleform_GFx_FontLib_FontResult_dtor(FontResult* self)
 {
     if (self->first)
         Scaleform_GFx_Resource_Release(self->first);
@@ -1249,18 +1249,18 @@ namespace Scaleform
 
 // @f4 0x1422e89b0
 namespace ns_Scaleform_GFx_DefaultFontLibNameState_scalar_deleting_dtor {
-struct RefCountedBlock
+struct DataDesc
 {
-    uint64_t unk00;
-    long refCount;
+    uint64_t Size;
+    long RefCount;
 };
 
-struct State
+struct DefaultFontLibNameState
 {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    RefCountedBlock* block;
+    DataDesc* Name;
 };
 
 struct Allocator
@@ -1285,13 +1285,13 @@ extern void* Scaleform_Memory_pGlobalHeap;
 extern void* Scaleform_GFx_State_vftable;
 void Scaleform_RefCountImplCore_dtor(void*);
 
-State* Scaleform_GFx_DefaultFontLibNameState_scalar_deleting_dtor(State* state, int flags)
+DefaultFontLibNameState* Scaleform_GFx_DefaultFontLibNameState_scalar_deleting_dtor(DefaultFontLibNameState* state, int flags)
 {
-    RefCountedBlock* block = state->block;
-    block = reinterpret_cast<RefCountedBlock*>(reinterpret_cast<uintptr_t>(block) & ~(uintptr_t)3);
+    DataDesc* block = state->Name;
+    block = reinterpret_cast<DataDesc*>(reinterpret_cast<uintptr_t>(block) & ~(uintptr_t)3);
     state->vtable = &Scaleform_GFx_DefaultFontLibNameState_vftable;
 
-    if (_InterlockedDecrement(&block->refCount) == 0)
+    if (_InterlockedDecrement(&block->RefCount) == 0)
     {
         Allocator* allocator = *reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap);
         allocator->unk60(block);
@@ -1319,7 +1319,7 @@ extern void* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_FontLibImpl_dtor(void* state);
 void Scaleform_RefCountImplCore_dtor(void* state);
 
-struct State
+struct FontLib
 {
     void* vtable;
     uint64_t unk08;
@@ -1327,7 +1327,7 @@ struct State
     void* child;
 };
 
-State* Scaleform_GFx_FontLib_scalar_deleting_dtor(State* state, int flags)
+FontLib* Scaleform_GFx_FontLib_scalar_deleting_dtor(FontLib* state, int flags)
 {
     void* child = state->child;
     state->vtable = &Scaleform_GFx_FontLib_vftable;
@@ -1585,7 +1585,7 @@ void Scaleform_ConstructorMov_Construct_Ptr_MovieDataDef(ReferenceHolder* object
 
 // @f4 0x1422e91c0
 namespace ns_Scaleform_GFx_StateBag_GetDefaultFontLibName {
-struct Interface {
+struct StateBag {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -1594,7 +1594,7 @@ struct Interface {
 
 void* Scaleform_RefCountImpl_Release(void* obj);
 
-void* Scaleform_GFx_StateBag_GetDefaultFontLibName(Interface* iface)
+void* Scaleform_GFx_StateBag_GetDefaultFontLibName(StateBag* iface)
 {
     void* result = iface->unk18(0x15);
     if (result != 0) {
@@ -1625,27 +1625,27 @@ struct Element {
     Middle* middle;
 };
 
-struct Object {
-    Element** data;
-    uint64_t count;
+struct FontLibImpl {
+    Element** FontMovies_Data_Data;
+    uint64_t FontMovies_Data_Size;
 };
 
-struct Self {
+struct FontLib {
     uint8_t pad[0x18];
-    Object* array;
+    FontLibImpl* array;
 };
 
 void Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForLoadFinish(void* object);
 void Scaleform_HashSetBase_Set_GFx_FontLib(void* context, void* contextAgain, void* data);
 
-void Scaleform_GFx_FontLib_LoadFonts(Self* self, void* context)
+void Scaleform_GFx_FontLib_LoadFonts(FontLib* self, void* context)
 {
     if (self->array == 0)
         return;
 
-    for (uint32_t i = 0; i < self->array->count; ++i)
+    for (uint32_t i = 0; i < self->array->FontMovies_Data_Size; ++i)
     {
-        Element* element = self->array->data[i];
+        Element* element = self->array->FontMovies_Data_Data[i];
         Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForLoadFinish(element->middle);
         ChainNode* node = element->middle->head;
         while (node != 0)

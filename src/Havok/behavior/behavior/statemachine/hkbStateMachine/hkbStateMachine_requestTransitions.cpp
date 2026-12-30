@@ -22,7 +22,7 @@ public:
     char pad8e[0xa8 - 0x8e];
 };
 
-struct hkbStateMachineIdMapHolder {
+struct GlobalTransitionData {
     char pad00[0x50];
     hkPointerMap<int, hkbStateMachine*> m_stateMachineIdToStateMachineMap;   // 0x50
 };
@@ -30,7 +30,7 @@ struct hkbStateMachineIdMapHolder {
 class hkbBehaviorGraph {
 public:
     char pad00[0xe8];
-    hkbStateMachineIdMapHolder* m_globalTransitionData;   // 0xe8
+    GlobalTransitionData* m_globalTransitionData;   // 0xe8
 };
 
 class hkbCharacter {

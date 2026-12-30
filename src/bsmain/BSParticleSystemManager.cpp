@@ -59,10 +59,10 @@ extern "C" bool BSParticleSystemManager_lambda_615dbdd5_operator_call(void** sel
 
 // @f4 0x141cd5ac0
 namespace ns_BSParticleSystemManager_dtor {
-struct Object;
+struct BSParticleSystemManager;
 struct Object2;
 
-struct Object
+struct BSParticleSystemManager
 {
     void* m0; // +0x0
     uint8_t pad8[0x138];
@@ -80,10 +80,10 @@ extern unsigned char BSParticleSystemManager_vftable[];
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(Object2*);
 void* BSTArrayHeapAllocator_dtor(Object2*);
-void NiNode_dtor(Object*);
+void NiNode_dtor(BSParticleSystemManager*);
 void* ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(void*, unsigned char);
 
-void BSParticleSystemManager_dtor(Object* apArg1)
+void BSParticleSystemManager_dtor(BSParticleSystemManager* apArg1)
 {
     apArg1->m0 = BSParticleSystemManager_vftable;
     ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(&apArg1->m140, 1);
@@ -102,7 +102,7 @@ void BSParticleSystemManager_dtor(Object* apArg1)
 // @f4 0x141cd5b30
 namespace ns_BSParticleSystemManager_AttachChild {
 struct Object;
-struct Object2;
+struct BSParticleSystemManager;
 
 struct Object
 {
@@ -132,10 +132,10 @@ struct Array
     }
 };
 
-struct Object2
+struct BSParticleSystemManager
 {
     uint8_t pad0[0x120];
-    Array arr;
+    Array m_kChildren;
 };
 
 extern unsigned char ParticleSystemManagerLock[];
@@ -155,7 +155,7 @@ static inline void SetAtAndGrow2(Array* arr, unsigned int idx, void* const& val)
     NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(arr, idx, (void*)&val);
 }
 
-void BSParticleSystemManager_AttachChild(Object2* apArg1, Object* apArg2)
+void BSParticleSystemManager_AttachChild(BSParticleSystemManager* apArg1, Object* apArg2)
 {
     BSReadWriteLock_LockForWrite(ParticleSystemManagerLock);
     if (apArg2 != 0)
@@ -168,7 +168,7 @@ void BSParticleSystemManager_AttachChild(Object2* apArg1, Object* apArg2)
                 NiAVObject_AttachParent(apArg2, apArg1);
                 void* tmp = apArg2;
                 _InterlockedIncrement((long*)&apArg2->m8);
-                SetAtAndGrow2(&apArg1->arr, idx, tmp);
+                SetAtAndGrow2(&apArg1->m_kChildren, idx, tmp);
                 if (_InterlockedDecrement((long*)&apArg2->m8) == 0)
                 {
                     apArg2->vf1();
@@ -741,7 +741,7 @@ struct Array
 int BSMasterParticleSystem_GetChildParticleCount(Item* item);
 void NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(Array* array, uint32_t index, Item** value);
 
-class Owner
+class BSParticleSystemManager
 {
 public:
     void BSParticleSystemManager_UpdateChild(void* arg, uint32_t index);
@@ -750,7 +750,7 @@ public:
     Array items;              // 0x120
 };
 
-void Owner::BSParticleSystemManager_UpdateChild(void* arg, uint32_t index)
+void BSParticleSystemManager::BSParticleSystemManager_UpdateChild(void* arg, uint32_t index)
 {
     Item** slot = &items.data[index];
     Item* item = *slot;
@@ -828,7 +828,7 @@ struct Element
     uint8_t flag;
 };
 
-struct Owner
+struct BSParticleSystemManager
 {
     virtual void unk00();
     virtual void unk08();
@@ -900,9 +900,9 @@ struct Owner
 
     uint8_t reserved08[0x118];
     uint64_t subObject;
-    Element** elements;
-    uint16_t reserved130;
-    uint16_t count;
+    Element** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 extern uint8_t ParticleSystemManagerLock;
@@ -912,14 +912,14 @@ void BSReadWriteLock_UnlockRead(void* lock);
 int BSMasterParticleSystem_GetChildParticleCount(Element* element);
 void NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(void* target, uint32_t index, uint64_t* value);
 
-void BSParticleSystemManager_UpdateAll(Owner* owner, void* context)
+void BSParticleSystemManager_UpdateAll(BSParticleSystemManager* owner, void* context)
 {
     BSReadWriteLock_LockForRead(&ParticleSystemManagerLock);
 
-    uint16_t count = owner->count;
+    uint16_t count = owner->m_kChildren_m_usSize;
     for (uint32_t index = 0; index < count; ++index)
     {
-        Element* element = owner->elements[index];
+        Element* element = owner->m_kChildren_m_pBase[index];
         if (element == 0)
             continue;
 
@@ -1181,14 +1181,14 @@ struct ObjVtbl
 };
 
 // The object.  src: reasoned name
-struct Obj
+struct NiAVObject
 {
     ObjVtbl* m_pVtbl;  // 0x00
 };
 
 // Runs the typed operation when the object has the expected type.
 // src: reasoned name
-bool BSParticleSystemManager_IsValidMasterParticleSystem(Obj* obj)
+bool BSParticleSystemManager_IsValidMasterParticleSystem(NiAVObject* obj)
 {
     if (obj != NULL)
     {
@@ -1269,22 +1269,22 @@ extern ReadWriteLock ParticleSystemManagerLock;
 struct SceneObject;
 
 // Scene node (NiNode): its children array and its capacity.
-struct SceneNode
+struct BSParticleSystemManager
 {
     uint8_t headerData[0x128];
-    SceneObject** children;  // 0x128
-    uint16_t capacity;       // 0x130
+    SceneObject** m_kChildren_m_pBase;  // 0x128
+    uint16_t m_kChildren_m_usMaxSize;       // 0x130
 
     SceneObject* BSParticleSystemManager_GetMasterParticleSystem(uint32_t index);
 };
 
 // Returns the child in slot index (null when out of range), under the child-list lock.
-SceneObject* SceneNode::BSParticleSystemManager_GetMasterParticleSystem(uint32_t index)
+SceneObject* BSParticleSystemManager::BSParticleSystemManager_GetMasterParticleSystem(uint32_t index)
 {
     ReadLocker locker(&ParticleSystemManagerLock);
     SceneObject* child = 0;
-    if (index < capacity)
-        child = children[index];
+    if (index < m_kChildren_m_usMaxSize)
+        child = m_kChildren_m_pBase[index];
     return child;
 }
 }   // namespace ns_BSParticleSystemManager_GetMasterParticleSystem
@@ -1295,15 +1295,15 @@ extern "C" unsigned char ParticleSystemManagerLock[];
 extern "C" void BSReadWriteLock_LockForRead(void*);
 extern "C" void BSReadWriteLock_UnlockRead(void*);
 
-struct Object
+struct BSParticleSystemManager
 {
     uint8_t pad0[0x128];
-    void** m128;
+    void** m_kChildren_m_pBase;
     uint8_t pad130[0x2];
-    unsigned short m132;
+    unsigned short m_kChildren_m_usSize;
 };
 
-unsigned int BSParticleSystemManager_FindChildIndex(Object* apManager, void* apChild)
+unsigned int BSParticleSystemManager_FindChildIndex(BSParticleSystemManager* apManager, void* apChild)
 {
     unsigned int index;
     unsigned int count;
@@ -1312,10 +1312,10 @@ unsigned int BSParticleSystemManager_FindChildIndex(Object* apManager, void* apC
     BSReadWriteLock_LockForRead(ParticleSystemManagerLock);
 
     index = 0;
-    count = apManager->m132;
+    count = apManager->m_kChildren_m_usSize;
     if (count != 0)
     {
-        child = apManager->m128;
+        child = apManager->m_kChildren_m_pBase;
         do
         {
             if (*child == apChild)
@@ -2137,10 +2137,10 @@ uint32_t MarkerVisitor::CullChildMarkersFunctor_operator_call_BSParticleSystemMa
 
 // @f4 0x141cd7260
 namespace ns_BSParticleSystemManager_scalar_deleting_dtor {
-struct Object;
+struct BSParticleSystemManager;
 struct Object2;
 
-struct Object
+struct BSParticleSystemManager
 {
     void* m0; // +0x0
     uint8_t pad8[0x138];
@@ -2157,15 +2157,15 @@ struct Object2
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSParticleSystemManager_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, unsigned char);
+void* MemoryManager_Deallocate(void*, BSParticleSystemManager*, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(Object2*);
 void* BSTArrayHeapAllocator_dtor(Object2*);
-void* NiNode_dtor(Object*);
+void* NiNode_dtor(BSParticleSystemManager*);
 void* ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(void*, unsigned char);
 
-Object* BSParticleSystemManager_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BSParticleSystemManager* BSParticleSystemManager_scalar_deleting_dtor(BSParticleSystemManager* apArg1, int apArg2)
 {
     apArg1->m0 = BSParticleSystemManager_vftable;
     ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(&apArg1->m140, 1);
@@ -2277,7 +2277,7 @@ void BSParticleSystemManager_QueuedMPSPtrArray::Clear(bool freeMemory)
 
 // @f4 0x141cd7470
 namespace ns_NiParticles_GetActiveVertexCount {
-class Inner {
+class NiParticlesData {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2323,15 +2323,15 @@ public:
     virtual unsigned short Slot41();
 };
 
-struct Object {
+struct NiParticles {
     char unk000[0x160];
-    Inner* inner;  // 160
+    NiParticlesData* m_spModelData;  // 160
 };
 
 // src: reasoned; the inner object slot 41 value, widened. Name unknown.
-unsigned int NiParticles_GetActiveVertexCount(const Object* object)
+unsigned int NiParticles_GetActiveVertexCount(const NiParticles* object)
 {
-    return object->inner->Slot41();
+    return object->m_spModelData->Slot41();
 }
 }   // namespace ns_NiParticles_GetActiveVertexCount
 
@@ -2390,21 +2390,21 @@ struct Element
     Inner* inner;     // 0x160
 };
 
-struct Owner
+struct BSMasterParticleSystem
 {
     char pad00[0x158];
     Element** elements;   // 0x158
-    uint32_t capacity;              // 0x160
+    uint32_t ChildParticles_iAllocSize;              // 0x160
     uint32_t pad164;
-    uint32_t count;                 // 0x168
+    uint32_t ChildParticles_iSize;                 // 0x168
 
     uint32_t BSMasterParticleSystem_GetChildParticleCount();
 };
 
-uint32_t Owner::BSMasterParticleSystem_GetChildParticleCount()
+uint32_t BSMasterParticleSystem::BSMasterParticleSystem_GetChildParticleCount()
 {
     uint32_t total = 0;
-    for (uint32_t i = 0; i < count; ++i)
+    for (uint32_t i = 0; i < ChildParticles_iSize; ++i)
         total += elements[i]->inner->GetCount();
     return total;
 }

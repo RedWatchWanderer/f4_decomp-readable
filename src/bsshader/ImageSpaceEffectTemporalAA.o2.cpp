@@ -5,7 +5,7 @@
 
 // @f4 0x1428735d0
 namespace ns_ImageSpaceEffectTemporalAA_ctor {
-struct Object
+struct ImageSpaceEffectTemporalAA
 {
 	void** pVtable;
 	unsigned char u8;
@@ -16,9 +16,9 @@ struct Object
 	unsigned int ubc;
 };
 extern void* ImageSpaceEffectTemporalAA_vftable[];
-void ImageSpaceEffect_ctor(Object* apThis);
+void ImageSpaceEffect_ctor(ImageSpaceEffectTemporalAA* apThis);
 
-Object* ImageSpaceEffectTemporalAA_ctor(Object* apThis)
+ImageSpaceEffectTemporalAA* ImageSpaceEffectTemporalAA_ctor(ImageSpaceEffectTemporalAA* apThis)
 {
 	ImageSpaceEffect_ctor(apThis);
 	apThis->pVtable = ImageSpaceEffectTemporalAA_vftable;
@@ -113,17 +113,17 @@ struct ShaderPass;
 struct ShaderBase {
     char shaderState[0x118];
 };
-struct ImageEffectBase { const void* dispatch; };
-struct ImageShader : ShaderBase, ImageEffectBase {
+struct ImageSpaceEffect { const void* dispatch; };
+struct ImageShader : ShaderBase, ImageSpaceEffect {
     bool enabled;
     char textureState[0xcf];
     unsigned textureCount;
     char targetState[0x14];
     unsigned targetCount;
 };
-struct ImageManager {
+struct ImageSpaceManager {
     char managerState[0x18];
-    ImageEffectBase** effects;
+    ImageSpaceEffect** effects;
 };
 struct PassArray {
     ShaderPass** entries;
@@ -141,13 +141,13 @@ struct PassArray {
         entries[index] = pass;
     }
 };
-struct RenderTarget;
+struct ImageSpaceTexture;
 struct RenderTargets {
     const void* dispatch;
-    RenderTarget** entries;
+    ImageSpaceTexture** entries;
     unsigned short capacity, size, occupied, growBy;
 };
-struct ImageEffect {
+struct ImageSpaceEffectTemporalAA {
     char effectState[0x30];
     PassArray passes;
     RenderTargets targets;
@@ -156,9 +156,9 @@ struct ImageEffect {
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, unsigned targets);
 
-void ImageSpaceEffect_SetEffectCount(ImageEffect*, unsigned passCount);
+void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectTemporalAA*, unsigned passCount);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(RenderTargets*, unsigned count);
-void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageSpaceEffectTemporalAA*, unsigned index, ImageSpaceEffect& shader, ShaderPass* pass, unsigned flags);
 
 
 static inline ShaderPass* NewShaderPass() {
@@ -169,7 +169,7 @@ static inline ShaderPass* NewShaderPass() {
 }
 
 
-struct RenderTarget {
+struct ImageSpaceTexture {
     bool active;
     void* texture;
     int colorTarget, depthTarget, cubeTarget;
@@ -180,19 +180,19 @@ struct RenderTarget {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,size,0,false);
     }
-    RenderTarget() : active(false), texture(0), colorTarget(-1), depthTarget(-1), cubeTarget(-1),
+    ImageSpaceTexture() : active(false), texture(0), colorTarget(-1), depthTarget(-1), cubeTarget(-1),
                      filter(0), addressMode(0), external(false) {}
 };
-void ImageSpaceEffect_SetTexture(ImageEffect*,unsigned,RenderTarget*,unsigned);
-void ImageSpaceTexture_SetTextureRenderTarget(RenderTarget*,int);
-void ImageSpaceTexture_SetTextureDepthBuffer(RenderTarget*,int);
-void ImageSpaceTexture_SetClampMode(RenderTarget*,unsigned);
-void ImageSpaceTexture_SetFilterMode(RenderTarget*,unsigned);
+void ImageSpaceEffect_SetTexture(ImageSpaceEffectTemporalAA*,unsigned,ImageSpaceTexture*,unsigned);
+void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture*,int);
+void ImageSpaceTexture_SetTextureDepthBuffer(ImageSpaceTexture*,int);
+void ImageSpaceTexture_SetClampMode(ImageSpaceTexture*,unsigned);
+void ImageSpaceTexture_SetFilterMode(ImageSpaceTexture*,unsigned);
 extern float fTAASharpness_uValue_str, fTAALowFreq_uValue_str, fTAAHighFreq_uValue_str, fTAAPostSharpen_uValue_str, fTAAPostOverlay_uValue_str, ImageSpaceEffectTemporalAA_SharpnessS, ImageSpaceEffectTemporalAA_LowFreqS, ImageSpaceEffectTemporalAA_HighFreqS, ImageSpaceEffectTemporalAA_PostSharpenS, ImageSpaceEffectTemporalAA_PostOverlayS;
-void ImageSpaceEffect_SetEffectInputs_5(ImageEffect*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
-void ImageSpaceEffect_SetEffect_2(ImageEffect*, unsigned, ImageEffectBase&, ShaderPass*, unsigned, unsigned);
+void ImageSpaceEffect_SetEffectInputs_5(ImageSpaceEffectTemporalAA*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
+void ImageSpaceEffect_SetEffect_2(ImageSpaceEffectTemporalAA*, unsigned, ImageSpaceEffect&, ShaderPass*, unsigned, unsigned);
 
-void ImageSpaceEffectTemporalAA_Setup(ImageEffect* effect, ImageManager* manager) {
+void ImageSpaceEffectTemporalAA_Setup(ImageSpaceEffectTemporalAA* effect, ImageSpaceManager* manager) {
     ImageSpaceEffectTemporalAA_SharpnessS = fTAASharpness_uValue_str;
     ImageSpaceEffectTemporalAA_LowFreqS = fTAALowFreq_uValue_str;
     ImageSpaceEffectTemporalAA_HighFreqS = fTAAHighFreq_uValue_str;
@@ -201,32 +201,32 @@ void ImageSpaceEffectTemporalAA_Setup(ImageEffect* effect, ImageManager* manager
     ImageSpaceEffect_SetEffectCount(effect, 8);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->targets, 7);
     {
-        ImageSpaceEffect_SetTexture(effect, 2, new RenderTarget, 0);
-        RenderTarget* target = effect->targets.entries[2];
+        ImageSpaceEffect_SetTexture(effect, 2, new ImageSpaceTexture, 0);
+        ImageSpaceTexture* target = effect->targets.entries[2];
         ImageSpaceTexture_SetTextureRenderTarget(target, 58);
         ImageSpaceTexture_SetClampMode(target, 0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect, 3, new RenderTarget, 0);
-        RenderTarget* target = effect->targets.entries[3];
+        ImageSpaceEffect_SetTexture(effect, 3, new ImageSpaceTexture, 0);
+        ImageSpaceTexture* target = effect->targets.entries[3];
         ImageSpaceTexture_SetTextureRenderTarget(target, 59);
         ImageSpaceTexture_SetClampMode(target, 0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect, 4, new RenderTarget, 0);
-        RenderTarget* target = effect->targets.entries[4];
+        ImageSpaceEffect_SetTexture(effect, 4, new ImageSpaceTexture, 0);
+        ImageSpaceTexture* target = effect->targets.entries[4];
         ImageSpaceTexture_SetTextureRenderTarget(target, 32);
         ImageSpaceTexture_SetClampMode(target, 0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect, 5, new RenderTarget, 0);
-        RenderTarget* target = effect->targets.entries[5];
+        ImageSpaceEffect_SetTexture(effect, 5, new ImageSpaceTexture, 0);
+        ImageSpaceTexture* target = effect->targets.entries[5];
         ImageSpaceTexture_SetTextureDepthBuffer(target, 1);
         ImageSpaceTexture_SetClampMode(target, 0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect, 6, new RenderTarget, 0);
-        RenderTarget* target = effect->targets.entries[6];
+        ImageSpaceEffect_SetTexture(effect, 6, new ImageSpaceTexture, 0);
+        ImageSpaceTexture* target = effect->targets.entries[6];
         ImageSpaceTexture_SetTextureRenderTarget(target, 30);
         ImageSpaceTexture_SetClampMode(target, 0);
     }
@@ -291,15 +291,15 @@ void ImageSpaceEffectTemporalAA_Setup(ImageEffect* effect, ImageManager* manager
 namespace ns_ImageSpaceEffectTemporalAA_IsActive {
 extern int32_t BSGraphics_gState_TaaState;
 extern int32_t BSGraphics_gState_TaaDisableCounter;
-struct Object {
+struct ImageSpaceEffectTemporalAA {
     char pad00[8];
-    bool enabled;  // 08
+    bool bIsActive;  // 08
 };
 
 // True in mode 1 with the object enabled and the second global clear.
-bool ImageSpaceEffectTemporalAA_IsActive(Object* object)
+bool ImageSpaceEffectTemporalAA_IsActive(ImageSpaceEffectTemporalAA* object)
 {
-    return BSGraphics_gState_TaaState == 1 && object->enabled && BSGraphics_gState_TaaDisableCounter == 0;
+    return BSGraphics_gState_TaaState == 1 && object->bIsActive && BSGraphics_gState_TaaDisableCounter == 0;
 }
 }   // namespace ns_ImageSpaceEffectTemporalAA_IsActive
 

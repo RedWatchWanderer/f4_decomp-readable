@@ -172,7 +172,7 @@ unsigned int NiFile_operator_cast_bool(UnkObject* self) {
 namespace ns_NiFile_Seek {
 extern unsigned int NiFile_ms_iSeekCur;
 
-class Target {
+class NiFile {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -185,7 +185,7 @@ public:
 };
 
 // src: reasoned; vtable slot 7 with the value and the global default flags. Name unknown.
-void* NiFile_Seek(Target* target, void* value)
+void* NiFile_Seek(NiFile* target, void* value)
 {
     return target->Slot07(value, NiFile_ms_iSeekCur);
 }
@@ -193,51 +193,51 @@ void* NiFile_Seek(Target* target, void* value)
 
 // @f4 0x141b407e0
 namespace ns_NiFile_GetBuffer {
-struct UnkObject {
+struct NiFile {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+    uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t m_uiBufferAllocSize;
+    uint64_t m_uiBufferReadSize;
+    uint64_t m_uiPos;
+    uint64_t m_uiCurrentFilePos;
+    void* m_pBuffer;
 };
 
-void* NiFile_GetBuffer(UnkObject* self) {
-    return self->unk30;
+void* NiFile_GetBuffer(NiFile* self) {
+    return self->m_pBuffer;
 }
 }   // namespace ns_NiFile_GetBuffer
 
 // @f4 0x141b407f0
 namespace ns_NiFile_GetBufferInfo {
-struct Cls {
+struct NiFile {
     void** vtable;
     uint8_t unk08[0x8];
     void* f10;
     void* f18;
     void* f20;
     uint8_t unk28[0x8];
-    void* f30;
+    void* m_pBuffer;
 };
 
-struct Out {
-    void* f00;
-    void* f08;
+struct BufferInfo {
+    void* pvBuffer;
+    void* uiTotalSize;
     void* f10;
     void* f18;
     void* f20;
-    void* f28;
+    void* uiStreamPos;
 };
 
-extern "C" void NiFile_GetBufferInfo(Cls* self, Out* out)
+extern "C" void NiFile_GetBufferInfo(NiFile* self, BufferInfo* out)
 {
-    out->f00 = self->f30;
-    void* result = reinterpret_cast<void*(*)(Cls*)>(self->vtable[8])(self);
-    out->f08 = result;
+    out->pvBuffer = self->m_pBuffer;
+    void* result = reinterpret_cast<void*(*)(NiFile*)>(self->vtable[8])(self);
+    out->uiTotalSize = result;
     out->f10 = self->f10;
     out->f18 = self->f18;
     out->f20 = self->f20;
-    out->f28 = reinterpret_cast<void*(*)(Cls*)>(self->vtable[3])(self);
+    out->uiStreamPos = reinterpret_cast<void*(*)(NiFile*)>(self->vtable[3])(self);
 }
 }   // namespace ns_NiFile_GetBufferInfo
 

@@ -35,19 +35,19 @@ extern uint8_t Scaleform_GFx_FontHandle_vftable;
 void Scaleform_Render_Text_FontHandle_ctor_FontManagerBase(void* self, void* a2, void* a3, void* a4, uint32_t a5);
 void Scaleform_GFx_Resource_AddRef(void* object);
 
-struct Constructed
+struct FontHandle
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pFontManager;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t FontName;
     uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
+    uint64_t pFont;
+    void* pSourceMovieDef;
 };
 
-Constructed* Scaleform_GFx_FontHandle_ctor_Render(Constructed* self, void* pmanager, void* pfont, void* pfontName, uint32_t overridenFontFlags, void* pdefImpl)
+FontHandle* Scaleform_GFx_FontHandle_ctor_Render(FontHandle* self, void* pmanager, void* pfont, void* pfontName, uint32_t overridenFontFlags, void* pdefImpl)
 {
     Scaleform_Render_Text_FontHandle_ctor_FontManagerBase(self, pmanager, pfont, pfontName, overridenFontFlags);
 
@@ -56,7 +56,7 @@ Constructed* Scaleform_GFx_FontHandle_ctor_Render(Constructed* self, void* pmana
     if (pdefImpl != 0)
         Scaleform_GFx_Resource_AddRef(pdefImpl);
 
-    self->unk38 = pdefImpl;
+    self->pSourceMovieDef = pdefImpl;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_FontHandle_ctor_Render
@@ -205,11 +205,11 @@ void Scaleform_ListAllocDH_dtor(Node** object)
 
 // @f4 0x14226b420
 namespace ns_Scaleform_GFx_FontHandle_dtor {
-struct Object;
+struct FontHandle;
 struct Object2;
 struct Object3;
 
-struct Object
+struct FontHandle
 {
     void* __restrict m0; // +0x0
     uint8_t pad8[0x8];
@@ -217,8 +217,8 @@ struct Object
     uint8_t pad18[0x8];
     void* __restrict m20; // +0x20
     uint8_t pad28[0x8];
-    void* m30; // +0x30
-    void* m38; // +0x38
+    void* pFont; // +0x30
+    void* pSourceMovieDef; // +0x38
 };
 
 struct Object2
@@ -253,26 +253,26 @@ void* Scaleform_RefCountImpl_Release(void*);
 void* Scaleform_GFx_Resource_Release(void*);
 void* Scaleform_GFx_FontManager_RemoveFontHandle(void*, void*);
 
-void Scaleform_GFx_FontHandle_dtor(Object* apArg1)
+void Scaleform_GFx_FontHandle_dtor(FontHandle* apArg1)
 {
     apArg1->m0 = Scaleform_GFx_FontHandle_vftable;
     if (apArg1->m10 != 0)
     {
         Scaleform_GFx_FontManager_RemoveFontHandle((apArg1->m10), apArg1);
     }
-    if (apArg1->m30 != 0)
+    if (apArg1->pFont != 0)
     {
-        Scaleform_RefCountImpl_Release((apArg1->m30));
+        Scaleform_RefCountImpl_Release((apArg1->pFont));
     }
-    (&apArg1->m30)[0] = 0;
-    if (apArg1->m38 != 0)
+    (&apArg1->pFont)[0] = 0;
+    if (apArg1->pSourceMovieDef != 0)
     {
-        Scaleform_GFx_Resource_Release(apArg1->m38);
+        Scaleform_GFx_Resource_Release(apArg1->pSourceMovieDef);
     }
     apArg1->m0 = Scaleform_Render_Text_FontHandle_vftable;
-    if ((&apArg1->m30)[0] != 0)
+    if ((&apArg1->pFont)[0] != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m30);
+        Scaleform_RefCountImpl_Release(apArg1->pFont);
     }
     Object2* sub = (Object2*)(((unsigned __int64)apArg1->m20) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
@@ -312,24 +312,24 @@ struct RefBlock
     long refCount;
 };
 
-struct Object
+struct FontHandle
 {
     void* vtable;
     uint8_t unk08[0x18];
     uintptr_t taggedPtr;
     uint8_t unk28[0x08];
-    void* resource;
+    void* pFont;
 };
 
 void Scaleform_RefCountImpl_Release(void* resource);
 void Scaleform_RefCountImplCore_dtor(void*);
 
-void Scaleform_Render_Text_FontHandle_dtor(Object* object)
+void Scaleform_Render_Text_FontHandle_dtor(FontHandle* object)
 {
     object->vtable = &Scaleform_Render_Text_FontHandle_vftable;
 
-    if (object->resource != 0)
-        Scaleform_RefCountImpl_Release(object->resource);
+    if (object->pFont != 0)
+        Scaleform_RefCountImpl_Release(object->pFont);
 
     RefBlock* block = (RefBlock*)(object->taggedPtr & ~(uintptr_t)3);
     if (_InterlockedDecrement(&block->refCount) == 0)
@@ -341,11 +341,11 @@ void Scaleform_Render_Text_FontHandle_dtor(Object* object)
 
 // @f4 0x14226b510
 namespace ns_Scaleform_GFx_Sprite_dtor {
-struct Object;
-struct Object2;
+struct Sprite;
+struct CharacterHandle;
 struct Object3;
 
-struct Object
+struct Sprite
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -356,10 +356,10 @@ struct Object
     void* m110; // +0x110
     uint8_t pad118[0x8];
     void* m120; // +0x120
-    Object2* m128; // +0x128
+    CharacterHandle* m128; // +0x128
 };
 
-struct Object2
+struct CharacterHandle
 {
     int m0; // +0x0
 };
@@ -391,7 +391,7 @@ void Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(void*);
 void Scaleform_GFx_DisplayList_Clear(void*, void*);
 void Scaleform_GFx_DisplayObjContainer_dtor(void*);
 
-void Scaleform_GFx_Sprite_dtor(Object* apArg1)
+void Scaleform_GFx_Sprite_dtor(Sprite* apArg1)
 {
     apArg1->m0 = Scaleform_GFx_Sprite_vftable_RefCountBaseWeakSupport;
     apArg1->m18 = Scaleform_GFx_Sprite_vftable_LogBase;
@@ -400,7 +400,7 @@ void Scaleform_GFx_Sprite_dtor(Object* apArg1)
     void* value6 = apArg1->m128;
     if (apArg1->m128 != 0)
     {
-        Object2* value3 = apArg1->m128;
+        CharacterHandle* value3 = apArg1->m128;
         --apArg1->m128->m0;
         if (value3->m0 <= 0)
         {
@@ -454,39 +454,39 @@ struct ListElement
     ListElement* next;
 };
 
-struct Owner
+struct TimelineSnapshot
 {
-    ListElement* first;
-    uint64_t unk08;
+    ListElement* SnapshotHeap_FirstPage;
+    uint64_t SnapshotHeap_LastPage;
     uint64_t unk10;
-    ListNode* target;
-    uint64_t unk20;
-    void* arg;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    ListNode sentinel;
+    ListNode* SnapshotHeap_FirstEmptySlot;
+    uint64_t SnapshotHeap_pHeapOrPtr;
+    void* SnapshotSortedArray_Data_Data;
+    uint64_t SnapshotSortedArray_Data_Size;
+    uint64_t SnapshotSortedArray_Data_Policy;
+    uint64_t SnapshotSortedArray_Data_pHeap;
+    ListNode SnapshotList;
 };
 
-void Scaleform_GFx_TimelineSnapshot_dtor(Owner* owner)
+void Scaleform_GFx_TimelineSnapshot_dtor(TimelineSnapshot* owner)
 {
-    ListNode* node = owner->sentinel.next;
-    ListNode* sentinel = &owner->sentinel;
+    ListNode* node = owner->SnapshotList.next;
+    ListNode* sentinel = &owner->SnapshotList;
 
     while (node != sentinel)
     {
         ListNode* next = node->next;
-        node->unk00 = owner->target;
-        owner->target = node;
+        node->unk00 = owner->SnapshotHeap_FirstEmptySlot;
+        owner->SnapshotHeap_FirstEmptySlot = node;
         node = next;
     }
 
     sentinel->unk00 = sentinel;
     sentinel->next = sentinel;
 
-    (*reinterpret_cast<Disposable**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->arg);
+    (*reinterpret_cast<Disposable**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->SnapshotSortedArray_Data_Data);
 
-    ListElement* element = owner->first;
+    ListElement* element = owner->SnapshotHeap_FirstPage;
     while (element != 0)
     {
         ListElement* next = element->next;
@@ -642,15 +642,15 @@ extern void* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(void* object);
 void Scaleform_RefCountImplCore_dtor(void* object);
 
-struct Object
+struct FontHandle
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pFontManager;
     uint64_t unk18;
-    uint64_t* unk20;
+    uint64_t* FontName;
     uint64_t unk28;
-    void* unk30;
+    void* pFont;
 };
 
 struct Allocator
@@ -670,14 +670,14 @@ struct Allocator
     virtual void unk60(void* object);
 };
 
-Object* Scaleform_Render_Text_FontHandle_scalar_deleting_dtor(Object* self, int deleteFlag)
+FontHandle* Scaleform_Render_Text_FontHandle_scalar_deleting_dtor(FontHandle* self, int deleteFlag)
 {
     self->vtable = &Scaleform_Render_Text_FontHandle_vftable;
 
-    if (self->unk30 != 0)
-        Scaleform_RefCountImpl_Release(self->unk30);
+    if (self->pFont != 0)
+        Scaleform_RefCountImpl_Release(self->pFont);
 
-    uint64_t* refBlock = (uint64_t*)((uintptr_t)self->unk20 & ~(uintptr_t)3);
+    uint64_t* refBlock = (uint64_t*)((uintptr_t)self->FontName & ~(uintptr_t)3);
     if (_InterlockedDecrement((long*)((char*)refBlock + 8)) == 0)
     {
         Allocator* allocator = *(Allocator**)&Scaleform_Memory_pGlobalHeap;
@@ -1145,7 +1145,7 @@ void Sprite::CloneInternalData(const InteractiveObject* src) {
 // @f4 0x14226ba80
 namespace ns_Scaleform_GFx_Sprite_CreateAndReplaceDisplayObject {
 struct Object;
-struct Object2;
+struct Sprite;
 struct Object3;
 
 struct Object
@@ -1153,7 +1153,7 @@ struct Object
     Object3* m0; // +0x0
 };
 
-struct Object2
+struct Sprite
 {
     uint8_t pad0[0x11c];
     int m11c; // +0x11c
@@ -1167,7 +1167,7 @@ struct Object3
 
 void Scaleform_GFx_DisplayObjContainer_CreateAndReplaceDisplayObject(void*, void*, void*, Object*);
 
-void Scaleform_GFx_Sprite_CreateAndReplaceDisplayObject(Object2* apArg1, void* apArg2, void* apArg3, Object* apArg4)
+void Scaleform_GFx_Sprite_CreateAndReplaceDisplayObject(Sprite* apArg1, void* apArg2, void* apArg3, Object* apArg4)
 {
     if (apArg4 != 0)
     {
@@ -1447,16 +1447,16 @@ unsigned long Sprite::GetBytesLoaded() const
 
 // @f4 0x14226bf80
 namespace ns_Scaleform_GFx_Sprite_GetCharacterDef {
-struct Object;
+struct Sprite;
 
-struct Object
+struct Sprite
 {
     uint8_t pad0[0x110];
     void* m110; // +0x110
 };
 
 
-void* Scaleform_GFx_Sprite_GetCharacterDef(Object* apArg1)
+void* Scaleform_GFx_Sprite_GetCharacterDef(Sprite* apArg1)
 {
     return apArg1->m110;
 }
@@ -1669,16 +1669,16 @@ Sprite* Sprite::GetHitArea() const
 
 // @f4 0x14226c200
 namespace ns_Scaleform_GFx_Sprite_GetHitAreaHolder {
-struct Object;
+struct Sprite;
 
-struct Object
+struct Sprite
 {
     uint8_t pad0[0x130];
     void* m130; // +0x130
 };
 
 
-void* Scaleform_GFx_Sprite_GetHitAreaHolder(Object* apArg1)
+void* Scaleform_GFx_Sprite_GetHitAreaHolder(Sprite* apArg1)
 {
     return apArg1->m130;
 }
@@ -1686,34 +1686,34 @@ void* Scaleform_GFx_Sprite_GetHitAreaHolder(Object* apArg1)
 
 // @f4 0x14226c210
 namespace ns_Scaleform_GFx_MovieDataDef_GetInitActionListSize {
-struct Object;
+struct MovieDataDef;
 
-struct Object
+struct MovieDataDef
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* pData; // +0x40
 };
 
 void Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(void*);
 
-void Scaleform_GFx_MovieDataDef_GetInitActionListSize(Object* apArg1)
+void Scaleform_GFx_MovieDataDef_GetInitActionListSize(MovieDataDef* apArg1)
 {
-    Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(apArg1->m40);
+    Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(apArg1->pData);
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_GetInitActionListSize
 
 // @f4 0x14226c220
 namespace ns_Scaleform_GFx_Sprite_GetLabeledFrame {
-struct Object;
-struct Object2;
+struct Sprite;
+struct TimelineDef;
 
-struct Object
+struct Sprite
 {
     uint8_t pad0[0x110];
-    Object2* m110; // +0x110
+    TimelineDef* m110; // +0x110
 };
 
-struct Object2
+struct TimelineDef
 {
     virtual void vf0();
     virtual void vf1();
@@ -1732,7 +1732,7 @@ struct Object2
 };
 
 
-void Scaleform_GFx_Sprite_GetLabeledFrame(Object* apArg1)
+void Scaleform_GFx_Sprite_GetLabeledFrame(Sprite* apArg1)
 {
     apArg1->m110->vf13();
 }
@@ -1866,30 +1866,30 @@ unsigned Scaleform::GFx::Sprite::GetLoadingFrame() const {
 
 // @f4 0x14226c290
 namespace ns_Scaleform_GFx_Sprite_GetMovieHeap {
-struct Object;
-struct Object2;
-struct Object3;
+struct Sprite;
+struct ASMovieRootBase;
+struct MovieImpl;
 
-struct Object
+struct Sprite
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    ASMovieRootBase* m20; // +0x20
 };
 
-struct Object2
+struct ASMovieRootBase
 {
     uint8_t pad0[0x10];
-    Object3* m10; // +0x10
+    MovieImpl* m10; // +0x10
 };
 
-struct Object3
+struct MovieImpl
 {
     uint8_t pad0[0x40];
     void* m40; // +0x40
 };
 
 
-void* Scaleform_GFx_Sprite_GetMovieHeap(Object* apArg1)
+void* Scaleform_GFx_Sprite_GetMovieHeap(Sprite* apArg1)
 {
     return apArg1->m20->m10->m40;
 }
@@ -1918,7 +1918,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_List_GetNext_GFx_Sprit
 
 // @f4 0x14226c2b0
 namespace ns_Scaleform_GFx_Sprite_GetPlayState {
-struct Object
+struct Sprite
 {
     uint8_t unk00[0x6a];
     uint16_t flags;
@@ -1926,7 +1926,7 @@ struct Object
     uint32_t value;
 };
 
-uint32_t Scaleform_GFx_Sprite_GetPlayState(const Object* object)
+uint32_t Scaleform_GFx_Sprite_GetPlayState(const Sprite* object)
 {
     uint16_t flags = object->flags;
     if ((uint8_t)((flags >> 0xb) & 1))
@@ -1937,9 +1937,9 @@ uint32_t Scaleform_GFx_Sprite_GetPlayState(const Object* object)
 
 // @f4 0x14226c2d0
 namespace ns_Scaleform_GFx_Sprite_GetRectBounds {
-struct Object;
+struct Sprite;
 
-struct Object
+struct Sprite
 {
     uint8_t pad0[0xd8];
     unsigned char md8; // +0xd8
@@ -1947,7 +1947,7 @@ struct Object
 
 void Scaleform_GFx_DisplayList_GetRectBounds(void*, void*);
 
-void* Scaleform_GFx_Sprite_GetRectBounds(Object* apArg1, void* apArg2)
+void* Scaleform_GFx_Sprite_GetRectBounds(Sprite* apArg1, void* apArg2)
 {
     Scaleform_GFx_DisplayList_GetRectBounds(&apArg1->md8, apArg2);
     return apArg2;
@@ -3104,10 +3104,10 @@ int Scaleform_GFx_Sprite_GetType()
 
 // @f4 0x14226c940
 namespace ns_Scaleform_GFx_Sprite_GotoLabeledFrame {
-struct Object;
-struct Object2;
+struct Sprite;
+struct TimelineDef;
 
-struct Object
+struct Sprite
 {
     virtual void vf0();
     virtual void vf1();
@@ -3223,10 +3223,10 @@ struct Object
     uint8_t pad8[0x10];
     unsigned char m18; // +0x18
     uint8_t pad19[0xf7];
-    Object2* m110; // +0x110
+    TimelineDef* m110; // +0x110
 };
 
-struct Object2
+struct TimelineDef
 {
     virtual void vf0();
     virtual void vf1();
@@ -3246,10 +3246,10 @@ struct Object2
 
 void Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogWarning(void*, const char*, void*);
 
-bool Scaleform_GFx_Sprite_GotoLabeledFrame(Object* apArg1, void* apArg2, int apArg3)
+bool Scaleform_GFx_Sprite_GotoLabeledFrame(Sprite* apArg1, void* apArg2, int apArg3)
 {
     unsigned int tmp;
-    Object2* value = apArg1->m110;
+    TimelineDef* value = apArg1->m110;
     tmp = 0xffffffff;
     if ((value->vf13(apArg2, &tmp, 0)) != 0)
     {
@@ -3487,7 +3487,7 @@ struct Handler {
     virtual Result* unk10() = 0;
 };
 
-struct State {
+struct Sprite {
     uint32_t slots[0x1b];
     uint8_t unk6c;
     uint8_t index6d;
@@ -3495,9 +3495,9 @@ struct State {
     uint8_t mode;
 };
 
-bool Scaleform_GFx_InteractiveObject_IsFocusEnabled(State* state, int action);
+bool Scaleform_GFx_InteractiveObject_IsFocusEnabled(Sprite* state, int action);
 
-bool Scaleform_GFx_Sprite_IsFocusEnabled(State* state, int action)
+bool Scaleform_GFx_Sprite_IsFocusEnabled(Sprite* state, int action)
 {
     if (action == 1)
         return Scaleform_GFx_InteractiveObject_IsFocusEnabled(state, action);
@@ -3787,7 +3787,7 @@ namespace Scaleform
 
 // @f4 0x14226cd30
 namespace ns_Scaleform_GFx_Sprite_MustBeInPlaylist {
-struct Object
+struct Sprite
 {
     uint8_t unk00[0x6d];
     uint8_t index;
@@ -3836,7 +3836,7 @@ struct Result
     virtual bool unkf8();
 };
 
-bool Scaleform_GFx_Sprite_MustBeInPlaylist(Object* object)
+bool Scaleform_GFx_Sprite_MustBeInPlaylist(Sprite* object)
 {
     uint8_t index = object->index;
     if (index != 0)
@@ -5884,15 +5884,15 @@ void Scaleform::GFx::Sprite::SetIMECandidateListFont(FontHandle* pfontHandle) {
 
 // @f4 0x14226da00
 namespace ns_Scaleform_GFx_Sprite_SetLoadedSeparately {
-struct Object
+struct Sprite
 {
     uint8_t unk00[0x138];
     uint8_t flags;
 };
 
-void Scaleform_GFx_DisplayObjContainer_AssignRootNode(Object* object, uint8_t value);
+void Scaleform_GFx_DisplayObjContainer_AssignRootNode(Sprite* object, uint8_t value);
 
-void Scaleform_GFx_Sprite_SetLoadedSeparately(Object* object, uint8_t enable)
+void Scaleform_GFx_Sprite_SetLoadedSeparately(Sprite* object, uint8_t enable)
 {
     uint32_t flags = object->flags;
     if (enable)
@@ -5935,9 +5935,9 @@ void Scaleform_GFx_Sprite_SetLoadedSeparatelyFlag(Scaleform::GFx::Sprite* object
 
 // @f4 0x14226da50
 namespace ns_Scaleform_GFx_Sprite_SetName {
-struct Object;
+struct Sprite;
 
-struct Object
+struct Sprite
 {
     uint8_t pad0[0xf8];
     void* mf8; // +0xf8
@@ -5945,7 +5945,7 @@ struct Object
 
 void Scaleform_GFx_DisplayObject_SetName(void*);
 
-void Scaleform_GFx_Sprite_SetName(Object* apArg1)
+void Scaleform_GFx_Sprite_SetName(Sprite* apArg1)
 {
     Scaleform_GFx_DisplayObject_SetName(apArg1);
     apArg1->mf8 = 0;
@@ -5972,7 +5972,7 @@ void Sprite::SetPause(bool pause)
 
 // @f4 0x14226dac0
 namespace ns_Scaleform_GFx_Sprite_SetPlayState {
-struct Object
+struct Sprite
 {
     char pad00[0x2c];
     int32_t unk2c;
@@ -5982,9 +5982,9 @@ struct Object
     uint32_t unk118;
 };
 
-void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Sprite(Object* object);
+void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Sprite(Sprite* object);
 
-void Scaleform_GFx_Sprite_SetPlayState(Object* object, uint32_t value)
+void Scaleform_GFx_Sprite_SetPlayState(Sprite* object, uint32_t value)
 {
     uint16_t flags = object->flags6a;
     object->unk118 = value;

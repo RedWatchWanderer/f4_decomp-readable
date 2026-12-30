@@ -9,25 +9,25 @@
 
 // @f4 0x141896c80
 namespace ns_hkStdioStreamReader_ctor {
-struct Object;
+struct hkStdioStreamReader;
 
-struct Object
+struct hkStdioStreamReader
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
+    void* m_handle; // +0x10
+    unsigned char m_isOk; // +0x18
 };
 
 extern unsigned char hkStdioStreamReader_vftable[];
 
-Object* hkStdioStreamReader_ctor(Object* apArg1, void* apArg2)
+hkStdioStreamReader* hkStdioStreamReader_ctor(hkStdioStreamReader* apArg1, void* apArg2)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkStdioStreamReader_vftable;
-    apArg1->m10 = apArg2;
-    apArg1->m18 = (apArg2 != 0);
+    apArg1->m_handle = apArg2;
+    apArg1->m_isOk = (apArg2 != 0);
     return apArg1;
 }
 }   // namespace ns_hkStdioStreamReader_ctor
@@ -38,17 +38,17 @@ extern void* hkStdioStreamReader_vftable;
 extern void* hkBaseObject_vftable;
 extern void (*imp_fclose)(void* stream);
 
-struct StreamReader {
+struct hkStdioStreamReader {
     void* vftable;
     void* unk08;
-    void* file;
+    void* m_handle;
 };
 
-void hkStdioStreamReader_dtor(StreamReader* reader)
+void hkStdioStreamReader_dtor(hkStdioStreamReader* reader)
 {
     reader->vftable = &hkStdioStreamReader_vftable;
-    if (reader->file != 0)
-        imp_fclose(reader->file);
+    if (reader->m_handle != 0)
+        imp_fclose(reader->m_handle);
     reader->vftable = &hkBaseObject_vftable;
 }
 }   // namespace ns_hkStdioStreamReader_dtor

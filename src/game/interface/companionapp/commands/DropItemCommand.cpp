@@ -182,14 +182,14 @@ struct CountTable;
 struct Registry;
 struct Entry;
 
-struct Request {
+struct DropItemCommand {
     uint8_t unk00[8];
-    uint32_t id;               // 08
+    uint32_t uiId;               // 08
     uint8_t unk0c[0x1c];
-    uint32_t formId;           // 28
-    uint32_t expected;         // 2c
+    uint32_t uiItemHandleId;           // 28
+    uint32_t uiInventoryVersion;         // 2c
     uint8_t unk30[0x18];
-    uint32_t required;         // 48
+    uint32_t StackIds_iSize;         // 48
 };
 
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
@@ -201,41 +201,41 @@ Entry* BGSInventoryInterface_RequestInventoryItem(CountTable* table, uint32_t* f
 uint32_t BGSInventoryItem_GetStackCount(Entry* entry);
 void* PipboyCommandResult_ctor(void* object, uint32_t id, bool satisfied, uint32_t flags);
 
-static __forceinline bool IsSatisfied(Request* request)
+static __forceinline bool IsSatisfied(DropItemCommand* request)
 {
-    if (request->expected == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358) && BGSInventoryInterface_IsValidHandle(&request->formId)) {
-        uint32_t required = request->required;
-        Entry* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &request->formId);
+    if (request->uiInventoryVersion == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358) && BGSInventoryInterface_IsValidHandle(&request->uiItemHandleId)) {
+        uint32_t required = request->StackIds_iSize;
+        Entry* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &request->uiItemHandleId);
         if (BGSInventoryItem_GetStackCount(entry) >= required)
             return true;
     }
     return false;
 }
 
-void* DropItemCommand_DoValidate(Request* request)
+void* DropItemCommand_DoValidate(DropItemCommand* request)
 {
     bool satisfied = IsSatisfied(request);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     if (memory)
-        return PipboyCommandResult_ctor(memory, request->id, satisfied, 0);
+        return PipboyCommandResult_ctor(memory, request->uiId, satisfied, 0);
     return 0;
 }
 }   // namespace ns_DropItemCommand_DoValidate
 
 // @f4 0x1409f8140
 namespace ns_DropItemCommand_DoExecute {
-struct Object;
+struct DropItemCommand;
 
-struct Object
+struct DropItemCommand
 {
 	char pad00[0x8];
-	unsigned int u8;
+	unsigned int uiId;
 	char pad0c[0x1c];
-	unsigned int u28;
+	unsigned int uiItemHandleId;
 	char pad2c[0x4];
-	unsigned int u30;
+	unsigned int uiCount;
 	char pad34[0x4];
 	Member38_Object k38;
 };
@@ -246,9 +246,9 @@ void PipboyInventoryMenu_DropItem(unsigned int, void*, unsigned int);
 void MemoryManager_UpdateInitState(void*, void*);
 void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, unsigned int);
 
-void DropItemCommand_DoExecute(Object* apThis)
+void DropItemCommand_DoExecute(DropItemCommand* apThis)
 {
-	PipboyInventoryMenu_DropItem(apThis->u28, &apThis->k38, apThis->u30);
+	PipboyInventoryMenu_DropItem(apThis->uiItemHandleId, &apThis->k38, apThis->uiCount);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -256,7 +256,7 @@ void DropItemCommand_DoExecute(Object* apThis)
 	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
 	if (r2)
 	{
-	PipboyCommandResult_ctor(r2, apThis->u8, 1, 0);
+	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
 	return;
 	}
 }
@@ -396,17 +396,17 @@ struct HeapArray {
 };
 
 // An object whose array sits at +0x38.  src: reasoned name
-struct ArrayOwner {
+struct DropItemCommand {
     char unknown000[0x38];
     HeapArray array;
 
     void DropItemCommand_dtor();
 };
 
-void PipboyCommand_dtor(ArrayOwner* owner);
+void PipboyCommand_dtor(DropItemCommand* owner);
 
 // Tears the array down, then runs the base teardown.
-void ArrayOwner::DropItemCommand_dtor()
+void DropItemCommand::DropItemCommand_dtor()
 {
     array.Destroy();
     PipboyCommand_dtor(this);
@@ -415,34 +415,34 @@ void ArrayOwner::DropItemCommand_dtor()
 
 // @f4 0x1409f8450
 namespace ns_DropItemCommand_scalar_deleting_dtor {
-struct Object;
+struct DropItemCommand;
 
-struct Object
+struct DropItemCommand
 {
     uint8_t pad0[0x38];
-    void* m38; // +0x38
+    void* StackIds_pBuffer; // +0x38
     uint8_t pad40[0x8];
-    int m48; // +0x48
+    int StackIds_iSize; // +0x48
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* PipboyCommand_dtor(Object*);
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* PipboyCommand_dtor(DropItemCommand*);
+void* MemoryManager_Deallocate(void*, DropItemCommand*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-Object* DropItemCommand_scalar_deleting_dtor(Object* apArg1, int apArg2)
+DropItemCommand* DropItemCommand_scalar_deleting_dtor(DropItemCommand* apArg1, int apArg2)
 {
-    if (apArg1->m38 != 0)
+    if (apArg1->StackIds_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m38, apArg2);
-        apArg1->m48 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->StackIds_pBuffer, apArg2);
+        apArg1->StackIds_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m48);
-    BSTArrayHeapAllocator_dtor(&apArg1->m38);
+    BSTArrayBase_dtor(&apArg1->StackIds_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->StackIds_pBuffer);
     PipboyCommand_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

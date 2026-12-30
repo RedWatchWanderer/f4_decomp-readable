@@ -24,51 +24,51 @@ int hkMemoryRouter_replaceInstance(void* object)
 
 // @f4 0x1414ae8e0
 namespace ns_hkMemoryRouter_ctor {
-struct Object;
+struct hkMemoryRouter;
 
-struct Object
+struct hkMemoryRouter
 {
 	char pad00[0x50];
-	unsigned __int64 u50;
-	unsigned __int64 u58;
-	unsigned __int64 u60;
-	unsigned __int64 u68;
+	unsigned __int64 m_temp;
+	unsigned __int64 m_heap;
+	unsigned __int64 m_debug;
+	unsigned __int64 m_solver;
 	char pad70[0x8];
-	unsigned int u78;
+	unsigned int m_refObjLocalStore;
 };
 
-void hkLifoAllocator_ctor(Object*, unsigned int);
+void hkLifoAllocator_ctor(hkMemoryRouter*, unsigned int);
 
-Object* hkMemoryRouter_ctor(Object* apThis)
+hkMemoryRouter* hkMemoryRouter_ctor(hkMemoryRouter* apThis)
 {
 	hkLifoAllocator_ctor(apThis, 0x8000);
-	apThis->u50 = 0;
-	apThis->u58 = 0;
-	apThis->u60 = 0;
-	apThis->u68 = 0;
-	apThis->u78 = 0;
+	apThis->m_temp = 0;
+	apThis->m_heap = 0;
+	apThis->m_debug = 0;
+	apThis->m_solver = 0;
+	apThis->m_refObjLocalStore = 0;
 	return apThis;
 }
 }   // namespace ns_hkMemoryRouter_ctor
 
 // @f4 0x1414ae920
 namespace ns_hkMemoryRouter_resetPeakMemoryStatistics {
-struct Object;
-class Type1_60;
+struct hkMemoryRouter;
+class hkMemoryAllocator;
 class Type2_58;
 class Type3_68;
 class Type4_50;
 
-struct Object
+struct hkMemoryRouter
 {
 	char pad00[0x50];
-	Type4_50* p50;
-	Type2_58* p58;
-	Type1_60* p60;
-	Type3_68* p68;
+	Type4_50* m_temp;
+	Type2_58* m_heap;
+	hkMemoryAllocator* m_debug;
+	Type3_68* m_solver;
 };
 
-class Type1_60
+class hkMemoryAllocator
 {
 
 public:
@@ -136,18 +136,18 @@ public:
 	virtual void V10();
 };
 
-void hkMemoryRouter_resetPeakMemoryStatistics(Object* apThis)
+void hkMemoryRouter_resetPeakMemoryStatistics(hkMemoryRouter* apThis)
 {
-	apThis->p60->V10();
-	apThis->p58->V10();
-	apThis->p68->V10();
-	apThis->p50->V10();
+	apThis->m_debug->V10();
+	apThis->m_heap->V10();
+	apThis->m_solver->V10();
+	apThis->m_temp->V10();
 }
 }   // namespace ns_hkMemoryRouter_resetPeakMemoryStatistics
 
 // @f4 0x1414ae960
 namespace ns_hkMemoryRouter_alignedAlloc {
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void unk00();
     virtual void* unk08(uint32_t size);
@@ -160,7 +160,7 @@ struct BlockHeader
     uint32_t offset;
 };
 
-void* hkMemoryRouter_alignedAlloc(Allocator* allocator, uint64_t count, int alignment)
+void* hkMemoryRouter_alignedAlloc(hkMemoryAllocator* allocator, uint64_t count, int alignment)
 {
     uint32_t totalSize = (uint32_t)(count + alignment);
     void* base = allocator->unk08(totalSize + 16);
@@ -178,7 +178,7 @@ void* hkMemoryRouter_alignedAlloc(Allocator* allocator, uint64_t count, int alig
 
 // @f4 0x1414ae9c0
 namespace ns_hkMemoryRouter_alignedFree {
-class Allocator
+class hkMemoryAllocator
 {
 public:
     virtual void v0();
@@ -194,7 +194,7 @@ struct BlockHeader
     int32_t offset;     // 0x0C
 };
 
-void hkMemoryRouter_alignedFree(Allocator* allocator, char* block)
+void hkMemoryRouter_alignedFree(hkMemoryAllocator* allocator, char* block)
 {
     if (block)
     {
@@ -209,10 +209,10 @@ void hkMemoryRouter_alignedFree(Allocator* allocator, char* block)
 
 // @f4 0x1414ae9f0
 namespace ns_hkMemoryRouter_easyAlloc {
-class Object;
+class hkMemoryAllocator;
 struct Result0;
 
-class Object
+class hkMemoryAllocator
 {
 
 public:
@@ -227,13 +227,13 @@ struct Member10_Result0
 
 struct Result0
 {
-	Object* p0;
+	hkMemoryAllocator* p0;
 	unsigned int u8;
 	char pad0c[0x4];
 	Member10_Result0 k10;
 };
 
-void* hkMemoryRouter_easyAlloc(Object* apThis, unsigned int auiArg1)
+void* hkMemoryRouter_easyAlloc(hkMemoryAllocator* apThis, unsigned int auiArg1)
 {
 	Result0* r0 = apThis->V1((unsigned int)auiArg1 + 0x10);
 	r0->p0 = apThis;

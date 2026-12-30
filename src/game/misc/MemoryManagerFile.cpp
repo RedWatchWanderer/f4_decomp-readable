@@ -23,24 +23,24 @@ char* MemoryManagerFile_ctor(char* self, char* apFileName)
 
 // @f4 0x140d55210
 namespace ns_MemoryManagerFile_dtor {
-struct Member8
+struct BSSystemFile
 {
 	char data[0x8];
 };
 
-struct Object
+struct MemoryManagerFile
 {
 	void** pVtable;
-	Member8 k8;
+	BSSystemFile File;
 };
 extern void* MemoryManagerFile_vftable[];
 void BSSystemFile_dtor(void* apThis);
-void IMemoryManagerFile_dtor(Object* apThis);
+void IMemoryManagerFile_dtor(MemoryManagerFile* apThis);
 
-void MemoryManagerFile_dtor(Object* apThis)
+void MemoryManagerFile_dtor(MemoryManagerFile* apThis)
 {
 	apThis->pVtable = MemoryManagerFile_vftable;
-	BSSystemFile_dtor(&apThis->k8);
+	BSSystemFile_dtor(&apThis->File);
 	IMemoryManagerFile_dtor(apThis);
 }
 }   // namespace ns_MemoryManagerFile_dtor
@@ -153,24 +153,24 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member8
+struct BSSystemFile
 {
 	char data[0x8];
 };
 
-struct Object
+struct MemoryManagerFile
 {
 	void** pVtable;
-	Member8 k8;
+	BSSystemFile File;
 };
 extern void* MemoryManagerFile_vftable[];
 void BSSystemFile_dtor(void* apThis);
-void IMemoryManagerFile_dtor(Object* apThis);
+void IMemoryManagerFile_dtor(MemoryManagerFile* apThis);
 
-Object* MemoryManagerFile_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+MemoryManagerFile* MemoryManagerFile_scalar_deleting_dtor(MemoryManagerFile* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = MemoryManagerFile_vftable;
-	BSSystemFile_dtor(&apThis->k8);
+	BSSystemFile_dtor(&apThis->File);
 	IMemoryManagerFile_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -188,14 +188,14 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Object
+struct MemoryManagerFileFactory
 {
 	void** pVtable;
 };
 extern void* MemoryManagerFileFactory_vftable[];
-void IMemoryManagerFileFactory_dtor(Object* apThis);
+void IMemoryManagerFileFactory_dtor(MemoryManagerFileFactory* apThis);
 
-Object* MemoryManagerFileFactory_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+MemoryManagerFileFactory* MemoryManagerFileFactory_scalar_deleting_dtor(MemoryManagerFileFactory* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = MemoryManagerFileFactory_vftable;
 	IMemoryManagerFileFactory_dtor(apThis);
@@ -236,13 +236,13 @@ bool MemoryManagerFileFactory_CloseSingletonFile(TaskObject* self, Task** out)
 
 // @f4 0x140d556a0
 namespace ns_MemoryManagerFileFactory_OpenSingletonFile {
-struct FileHandle;
-void BSSystemFile_ctor_char(FileHandle* handle, const char* path, uint32_t mode, uint32_t share, bool flag0, void* extra,
+struct BSSystemFile;
+void BSSystemFile_ctor_char(BSSystemFile* handle, const char* path, uint32_t mode, uint32_t share, bool flag0, void* extra,
                    bool flag1) throw();
 
 // The open file behind a memory manager file; set up by the engine's own code.
-struct FileHandle {
-    FileHandle(const char* path) throw() { BSSystemFile_ctor_char(this, path, 1, 2, false, 0, false); }
+struct BSSystemFile {
+    BSSystemFile(const char* path) throw() { BSSystemFile_ctor_char(this, path, 1, 2, false, 0, false); }
 
     uint64_t storage[2];
 };
@@ -254,7 +254,7 @@ public:
 
     virtual void Unk00() throw();
 
-    FileHandle handle;
+    BSSystemFile handle;
 };
 
 // A flag that one user at a time can claim.

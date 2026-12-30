@@ -12,40 +12,40 @@
 
 // @f4 0x140797970
 namespace ns_PathingRequestOptimalLocation_ctor {
-struct Object
+struct PathingRequestOptimalLocation
 {
 	void** pVtable;
 	char pad08[0x138];
-	unsigned int u140;
-	unsigned int u144;
-	unsigned int u148;
-	unsigned int u14c;
+	unsigned int fMinDistance;
+	unsigned int fMaxDistance;
+	unsigned int fAbsoluteMinDistance;
+	unsigned int fAbsoluteMaxDistance;
 };
 extern void* PathingRequestOptimalLocation_vftable[];
-void PathingRequest_ctor(Object* apThis);
+void PathingRequest_ctor(PathingRequestOptimalLocation* apThis);
 
-Object* PathingRequestOptimalLocation_ctor(Object* apThis)
+PathingRequestOptimalLocation* PathingRequestOptimalLocation_ctor(PathingRequestOptimalLocation* apThis)
 {
 	PathingRequest_ctor(apThis);
 	apThis->pVtable = PathingRequestOptimalLocation_vftable;
-	apThis->u140 = 0x43000000;
-	apThis->u144 = 0x45000000;
-	apThis->u148 = 0x43000000;
-	apThis->u14c = 0x45000000;
+	apThis->fMinDistance = 0x43000000;
+	apThis->fMaxDistance = 0x45000000;
+	apThis->fAbsoluteMinDistance = 0x43000000;
+	apThis->fAbsoluteMaxDistance = 0x45000000;
 	return apThis;
 }
 }   // namespace ns_PathingRequestOptimalLocation_ctor
 
 // @f4 0x1407979c0
 namespace ns_PathingRequestOptimalLocation_ctor_2 {
-struct Object
+struct PathingRequestOptimalLocation
 {
 	void** pVtable;
 	char pad08[0x138];
-	unsigned int u140;
-	unsigned int u144;
-	unsigned int u148;
-	unsigned int u14c;
+	unsigned int fMinDistance;
+	unsigned int fMaxDistance;
+	unsigned int fAbsoluteMinDistance;
+	unsigned int fAbsoluteMaxDistance;
 };
 
 struct Source
@@ -57,17 +57,17 @@ struct Source
 	unsigned int u14c;
 };
 
-void PathingRequest_ctor_2(Object* apThis, Source* apOther);
+void PathingRequest_ctor_2(PathingRequestOptimalLocation* apThis, Source* apOther);
 extern void* PathingRequestOptimalLocation_vftable[];
 
-Object* PathingRequestOptimalLocation_ctor_2(Object* apThis, Source* apOther)
+PathingRequestOptimalLocation* PathingRequestOptimalLocation_ctor_2(PathingRequestOptimalLocation* apThis, Source* apOther)
 {
 	PathingRequest_ctor_2(apThis, apOther);
 	apThis->pVtable = PathingRequestOptimalLocation_vftable;
-	apThis->u140 = apOther->u140;
-	apThis->u144 = apOther->u144;
-	apThis->u148 = apOther->u148;
-	apThis->u14c = apOther->u14c;
+	apThis->fMinDistance = apOther->u140;
+	apThis->fMaxDistance = apOther->u144;
+	apThis->fAbsoluteMinDistance = apOther->u148;
+	apThis->fAbsoluteMaxDistance = apOther->u14c;
 	return apThis;
 }
 }   // namespace ns_PathingRequestOptimalLocation_ctor_2

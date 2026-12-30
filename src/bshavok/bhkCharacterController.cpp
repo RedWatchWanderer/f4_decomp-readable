@@ -386,42 +386,42 @@ void bhkCharacterState_change(bhkCharacterState* object)
 
 // @f4 0x141d95f20
 namespace ns_DamageImpactData_ctor_bhkCharacterController {
-struct Object;
+struct DamageImpactData;
 
-struct Object
+struct DamageImpactData
 {
-	float f0;
-	float f4;
-	float f8;
+	float kLocation_x;
+	float kLocation_y;
+	float kLocation_z;
 	char pad0c[0x4];
-	float f10;
-	float f14;
-	float f18;
+	float kNormal_x;
+	float kNormal_y;
+	float kNormal_z;
 	char pad1c[0x4];
-	float f20;
-	float f24;
-	float f28;
+	float kVelocity_x;
+	float kVelocity_y;
+	float kVelocity_z;
 	char pad2c[0x4];
-	unsigned __int64 u30;
+	unsigned __int64 spColObj;
 };
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-Object* DamageImpactData_ctor(Object* apThis)
+DamageImpactData* DamageImpactData_ctor(DamageImpactData* apThis)
 {
-	apThis->f0 = NiPoint3_ZERO;
-	apThis->f4 = NiPoint3_ZERO_y;
-	apThis->f8 = NiPoint3_ZERO_z;
-	apThis->f10 = NiPoint3_ZERO;
-	apThis->f14 = NiPoint3_ZERO_y;
-	apThis->f18 = NiPoint3_ZERO_z;
-	apThis->f20 = NiPoint3_ZERO;
-	apThis->f24 = NiPoint3_ZERO_y;
+	apThis->kLocation_x = NiPoint3_ZERO;
+	apThis->kLocation_y = NiPoint3_ZERO_y;
+	apThis->kLocation_z = NiPoint3_ZERO_z;
+	apThis->kNormal_x = NiPoint3_ZERO;
+	apThis->kNormal_y = NiPoint3_ZERO_y;
+	apThis->kNormal_z = NiPoint3_ZERO_z;
+	apThis->kVelocity_x = NiPoint3_ZERO;
+	apThis->kVelocity_y = NiPoint3_ZERO_y;
 	float v0 = NiPoint3_ZERO_z;
-	apThis->u30 = 0;
-	apThis->f28 = v0;
+	apThis->spColObj = 0;
+	apThis->kVelocity_z = v0;
 	return apThis;
 }
 }   // namespace ns_DamageImpactData_ctor_bhkCharacterController
@@ -1215,9 +1215,9 @@ void bhkCharacterController_KillSDM()
 
 // @f4 0x141d985d0
 namespace ns_bhkCharacterController_SetPosition_hkVector4f {
-struct Object;
+struct bhkCharacterController;
 
-struct Object
+struct bhkCharacterController
 {
     virtual void vf0();
     virtual void vf1();
@@ -1275,7 +1275,7 @@ struct Object
 };
 
 
-void bhkCharacterController_SetPosition_hkVector4f(Object* apArg1)
+void bhkCharacterController_SetPosition_hkVector4f(bhkCharacterController* apArg1)
 {
     apArg1->vf52();
 }
@@ -1294,7 +1294,7 @@ struct hkVector4 {
     float w;
 };
 
-class CharacterProxy {
+class bhkCharacterController {
 public:
     virtual void v00();
     virtual void v01();
@@ -1354,7 +1354,7 @@ public:
 };
 
 // Sets the character velocity, converting to Havok units.
-void CharacterProxy::bhkCharacterController_SetPosition_NiPoint3(const NiPoint3& velocity) {
+void bhkCharacterController::bhkCharacterController_SetPosition_NiPoint3(const NiPoint3& velocity) {
     float scale = fBS2HkScaleSC_bhkCharacterController;
 #ifdef __clang__
     // The virtual implementation reads all four floats with an aligned ADDPS.
@@ -1453,9 +1453,9 @@ void bhkCharacterController::SetPosition(const NiPoint3A& arPos)
 
 // @f4 0x141d98680
 namespace ns_bhkCharacterController_SetTransform {
-struct Object;
+struct bhkCharacterController;
 
-struct Object
+struct bhkCharacterController
 {
     virtual void vf0();
     virtual void vf1();
@@ -1517,7 +1517,7 @@ struct Object
 };
 
 
-void bhkCharacterController_SetTransform(Object* apArg1)
+void bhkCharacterController_SetTransform(bhkCharacterController* apArg1)
 {
     apArg1->vf56();
 }
@@ -1525,12 +1525,12 @@ void bhkCharacterController_SetTransform(Object* apArg1)
 
 // @f4 0x141d98690
 namespace ns_bhkCharacterController_ClearPreviousStepCachedData {
-struct Object;
-struct Object2;
+struct bhkCharacterController;
+struct bhkNPCollisionObject;
 struct Object3;
 struct Object4;
 
-struct Object
+struct bhkCharacterController
 {
     virtual void vf0();
     virtual void vf1();
@@ -1588,17 +1588,17 @@ struct Object
     virtual void vf53();
     virtual void vf54();
     uint8_t pad8[0x388];
-    Object4* m390; // +0x390
+    Object4* spSupportBody; // +0x390
     uint8_t pad398[0x8];
-    Object2* m3a0; // +0x3a0
-    Object3* m3a8; // +0x3a8
+    bhkNPCollisionObject* spBumpedBody; // +0x3a0
+    Object3* spBumpedCharCollisionObject; // +0x3a8
 };
 
-struct Object2
+struct bhkNPCollisionObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
@@ -1615,31 +1615,31 @@ struct Object4
     int m8; // +0x8
 };
 
-void bhkCharacterController_ClearPreviousStepCachedData(Object* apArg1)
+void bhkCharacterController_ClearPreviousStepCachedData(bhkCharacterController* apArg1)
 {
-    if (apArg1->m3a0 != 0)
+    if (apArg1->spBumpedBody != 0)
     {
-        Object2* value = apArg1->m3a0;
-        apArg1->m3a0 = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        bhkNPCollisionObject* value = apArg1->spBumpedBody;
+        apArg1->spBumpedBody = 0;
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apArg1->m3a8 != 0)
+    if (apArg1->spBumpedCharCollisionObject != 0)
     {
-        Object3* value2 = apArg1->m3a8;
-        apArg1->m3a8 = 0;
+        Object3* value2 = apArg1->spBumpedCharCollisionObject;
+        apArg1->spBumpedCharCollisionObject = 0;
         if (_InterlockedDecrement((long*)&value2->m8) == 0)
         {
             value2->vf1();
         }
     }
-    if (apArg1->m390 != 0)
+    if (apArg1->spSupportBody != 0)
     {
-        Object4* value3 = apArg1->m390;
-        apArg1->m390 = 0;
+        Object4* value3 = apArg1->spSupportBody;
+        apArg1->spSupportBody = 0;
         if (_InterlockedDecrement((long*)&value3->m8) == 0)
         {
             value3->vf1();
@@ -1866,23 +1866,23 @@ void bhkCharacterController::SetWorld(bhkWorld* apWorld)
 
 // @f4 0x141d98de0
 namespace ns_bhkCharacterController_Jump {
-struct Object;
+struct bhkCharacterController;
 
-struct Object
+struct bhkCharacterController
 {
 	char pad00[0x304];
-	unsigned int u304;
+	unsigned int eWantState;
 	char pad308[0x1c];
-	float f324;
+	float fJumpHeight;
 };
 
 extern float fBS2HkScaleSC_bhkCharacterController;
 
-void bhkCharacterController_Jump(Object* apThis, float afArg1)
+void bhkCharacterController_Jump(bhkCharacterController* apThis, float afArg1)
 {
 	float v0 = fBS2HkScaleSC_bhkCharacterController;
-	apThis->u304 = 1;
-	apThis->f324 = v0 * afArg1;
+	apThis->eWantState = 1;
+	apThis->fJumpHeight = v0 * afArg1;
 }
 }   // namespace ns_bhkCharacterController_Jump
 
@@ -2029,10 +2029,10 @@ void bhkCharacterController::SetCollisionGroup(unsigned int aiGroup)
 
 // @f4 0x141d98eb0
 namespace ns_bhkCharacterController_SetOrientationController {
-class Controller
+class bhkICharOrientationController
 {
 public:
-    virtual ~Controller();   // 0x00
+    virtual ~bhkICharOrientationController();   // 0x00
     virtual void Unknown08();
     virtual void Unknown10();
     virtual void Unknown18();
@@ -2045,16 +2045,16 @@ public:
     virtual bool IsOwned();            // 0x50
 };
 
-struct Owner
+struct bhkCharacterController
 {
     char pad000[0x268];
-    Controller* controller;  // 0x268
+    bhkICharOrientationController* controller;  // 0x268
 
-    void bhkCharacterController_SetOrientationController(Controller* replacement);
+    void bhkCharacterController_SetOrientationController(bhkICharOrientationController* replacement);
 };
 
 // Replaces the controller, deleting the old one when it is owned and not the replacement.
-void Owner::bhkCharacterController_SetOrientationController(Controller* replacement)
+void bhkCharacterController::bhkCharacterController_SetOrientationController(bhkICharOrientationController* replacement)
 {
     if (controller && controller->IsOwned() && controller != replacement)
         delete controller;
@@ -2064,9 +2064,9 @@ void Owner::bhkCharacterController_SetOrientationController(Controller* replacem
 
 // @f4 0x141d98f20
 namespace ns_bhkCharacterController_ReleaseCachedCollisionObjects {
-class Object;
+class bhkCharacterController;
 
-class Object
+class bhkCharacterController
 {
 
 public:
@@ -2151,7 +2151,7 @@ public:
 
 void bhkCharacterController_ClearPreviousStepCachedData();
 
-void bhkCharacterController_ReleaseCachedCollisionObjects(Object* apThis)
+void bhkCharacterController_ReleaseCachedCollisionObjects(bhkCharacterController* apThis)
 {
 	bhkCharacterController_ClearPreviousStepCachedData();
 	apThis->V76();
@@ -2165,28 +2165,28 @@ struct Pair {
     uint32_t b;
 };
 
-struct Sub {
+struct hknpCharacterContext {
     uint32_t hknpCharacterContext_getState();
 };
 
-struct List {
+struct BSSpinLock {
     void BSTEventSource_bhkCharacterStateChangeEvent_Notify(Pair* p);
 };
 
-struct Obj {
+struct bhkCharacterController {
     char pad0[0xe0];
-    List list;
-    char pad1[0x2a0 - 0xe0 - sizeof(List)];
-    Sub sub;
-    char pad2[0x2c0 - 0x2a0 - sizeof(Sub)];
-    uint32_t cur;
+    BSSpinLock list;
+    char pad1[0x2a0 - 0xe0 - sizeof(BSSpinLock)];
+    hknpCharacterContext sub;
+    char pad2[0x2c0 - 0x2a0 - sizeof(hknpCharacterContext)];
+    uint32_t Context_m_currentState;
     char pad3[0x304 - 0x2c4];
     volatile uint32_t state;
 
     void bhkCharacterController_SetTrueState(uint32_t newState);
 };
 
-void Obj::bhkCharacterController_SetTrueState(uint32_t newState)
+void bhkCharacterController::bhkCharacterController_SetTrueState(uint32_t newState)
 {
     uint32_t old = state;
     state = newState;
@@ -2194,7 +2194,7 @@ void Obj::bhkCharacterController_SetTrueState(uint32_t newState)
         Pair p;
         uint32_t r = sub.hknpCharacterContext_getState();
         uint32_t s = state;
-        cur = s;
+        Context_m_currentState = s;
         p.b = s;
         p.a = r;
         list.BSTEventSource_bhkCharacterStateChangeEvent_Notify(&p);
@@ -2206,26 +2206,26 @@ void Obj::bhkCharacterController_SetTrueState(uint32_t newState)
 
 // @f4 0x141d98ff0
 namespace ns_bhkCharacterController_SetSize {
-struct Object;
-class Type1_268;
+struct bhkCharacterController;
+class bhkICharOrientationController;
 
-struct Object
+struct bhkCharacterController
 {
 	char pad00[0x268];
-	Type1_268* p268;
+	bhkICharOrientationController* pOrientationCtrl;
 };
 
-class Type1_268
+class bhkICharOrientationController
 {
 
 public:
 	virtual void V0();
-	virtual void V1(Object*, float);
+	virtual void V1(bhkCharacterController*, float);
 };
 
-void bhkCharacterController_SetSize(Object* apThis, float afArg1)
+void bhkCharacterController_SetSize(bhkCharacterController* apThis, float afArg1)
 {
-	apThis->p268->V1(apThis, afArg1);
+	apThis->pOrientationCtrl->V1(apThis, afArg1);
 }
 }   // namespace ns_bhkCharacterController_SetSize
 
@@ -2244,19 +2244,19 @@ public:
     float value;
 };
 
-struct TargetHolder
+struct bhkCharacterController
 {
     uint8_t unk00[0x360];
     TargetObject* target;
     uint8_t unk368[8];
-    float defaultValue;
+    float fRadius;
 
     float bhkCharacterController_GetRadius();
 };
 
-float TargetHolder::bhkCharacterController_GetRadius()
+float bhkCharacterController::bhkCharacterController_GetRadius()
 {
-    float result = defaultValue;
+    float result = fRadius;
     if (target && target->GetKind() == 3)
     {
         result = target->value;
@@ -2389,9 +2389,9 @@ void bhkCharacterController_SetShapeType(bhkCharacterController* controller, SHA
 
 // @f4 0x141d99390
 namespace ns_bhkCharacterController_SetNiObject {
-struct Object;
+struct bhkCharacterController;
 
-struct Object
+struct bhkCharacterController
 {
     virtual void vf0();
     virtual void vf1();
@@ -2437,7 +2437,7 @@ struct Object
 };
 
 
-void bhkCharacterController_SetNiObject(Object* apArg1)
+void bhkCharacterController_SetNiObject(bhkCharacterController* apArg1)
 {
     apArg1->vf40();
 }
@@ -2445,10 +2445,10 @@ void bhkCharacterController_SetNiObject(Object* apArg1)
 
 // @f4 0x141d993a0
 namespace ns_bhkCharacterController_IsRBController {
-struct bhkCharacterController_IsRBController_Object;
+struct bhkCharacterController;
 
-typedef void (*bhkCharacterController_IsRBController_Method208)(bhkCharacterController_IsRBController_Object* self, uint32_t* out);
-typedef void* (*bhkCharacterController_IsRBController_Method210)(bhkCharacterController_IsRBController_Object* self);
+typedef void (*bhkCharacterController_IsRBController_Method208)(bhkCharacterController* self, uint32_t* out);
+typedef void* (*bhkCharacterController_IsRBController_Method210)(bhkCharacterController* self);
 
 struct bhkCharacterController_IsRBController_VTable {
     uint8_t unk000[0x208];
@@ -2456,11 +2456,11 @@ struct bhkCharacterController_IsRBController_VTable {
     bhkCharacterController_IsRBController_Method210 method210;
 };
 
-struct bhkCharacterController_IsRBController_Object {
+struct bhkCharacterController {
     bhkCharacterController_IsRBController_VTable* vtable;
 };
 
-extern "C" bool bhkCharacterController_IsRBController(bhkCharacterController_IsRBController_Object* self)
+extern "C" bool bhkCharacterController_IsRBController(bhkCharacterController* self)
 {
     uint32_t value;
     self->vtable->method208(self, &value);
@@ -2489,7 +2489,7 @@ struct Result
 
 void* bhkCharacterController_FindBSReference(uint32_t id, void* handle, Result* result) throw();
 
-class Object
+class bhkCharacterController
 {
 public:
 	virtual void v0();
@@ -2562,7 +2562,7 @@ public:
 	void* bhkCharacterController_GetBSReference(uint32_t id);
 };
 
-void* Object::bhkCharacterController_GetBSReference(uint32_t id)
+void* bhkCharacterController::bhkCharacterController_GetBSReference(uint32_t id)
 {
 	void* handle = GetInfo() ? GetInfo()->handle : 0;
 	Result result;
@@ -2602,11 +2602,11 @@ public:
     hknpCharacterState::hknpCharacterStateType getState() const;
 };
 
-struct ControllerEventSourceStorage { unsigned char storage[88]; };
-struct ControllerBoundStorage { unsigned char storage[48]; };
-struct CharacterSurfaceStorage { unsigned char storage[48]; };
+struct BSSpinLock { unsigned char storage[88]; };
+struct BSBound { unsigned char storage[48]; };
+struct hknpCharacterSurfaceInfo { unsigned char storage[48]; };
 struct hkStepInfo { float m_startTime, m_endTime, m_deltaTime, m_invDeltaTime; };
-struct ControllerPoint3 { float x, y, z; };
+struct NiPoint3 { float x, y, z; };
 
 class bhkICharOrientationController;
 class bhkCharacterController {
@@ -2675,15 +2675,15 @@ public:
     MOVE_RESULTS MoveImmobile(MoveData& arData, bool abAllowFalling);
 
     unsigned char collisionObjectState[40];
-    ControllerEventSourceStorage moveFinishEvents, nonSupportContactEvents, stateChangeEvents;
+    BSSpinLock moveFinishEvents, nonSupportContactEvents, stateChangeEvents;
     hkVector4f ForwardVec;
     hkStepInfo StepInfo;
     hkVector4f OutVelocity, InitialVelocity, VelocityMod, Direction, RotCenter;
     hkVector4f PushDelta, FakeSupportStart, hkUp, hkSupportNorm;
-    ControllerBoundStorage CollisionBound, BumperCollisionBound;
-    ControllerPoint3 CachedLinearVelocity, RemainderDeltaWS;
+    BSBound CollisionBound, BumperCollisionBound;
+    NiPoint3 CachedLinearVelocity, RemainderDeltaWS;
     bhkICharOrientationController* pOrientationCtrl;
-    CharacterSurfaceStorage SurfaceInfo;
+    hknpCharacterSurfaceInfo SurfaceInfo;
     hknpCharacterContext Context;
 };
 
@@ -2706,19 +2706,19 @@ MOVE_RESULTS bhkCharacterController::MoveImmobile(MoveData& arData, bool abAllow
 
 // @f4 0x141d9a5e0
 namespace ns_bhkCharacterController_EnableStepHeightMod {
-struct Object
+struct bhkCharacterController
 {
     char pad[0x428];
-    float a;    // 0x428
-    float b;    // 0x42c
+    float StepHeightMod;    // 0x428
+    float StepHeightModTimer;    // 0x42c
 };
 
 extern const float fStepHeightModifier_uValue_str;
 
-void bhkCharacterController_EnableStepHeightMod(Object* self)
+void bhkCharacterController_EnableStepHeightMod(bhkCharacterController* self)
 {
-    self->a = fStepHeightModifier_uValue_str;
-    self->b = 4.0f;
+    self->StepHeightMod = fStepHeightModifier_uValue_str;
+    self->StepHeightModTimer = 4.0f;
 }
 }   // namespace ns_bhkCharacterController_EnableStepHeightMod
 
@@ -2751,22 +2751,22 @@ namespace ns_bhkCharacterController_UpdateState {
 extern "C" uint32_t hknpCharacterContext_getState(void* self);
 extern "C" void BSTEventSource_bhkCharacterStateChangeEvent_Notify(void* self, void* arg);
 
-struct Cls {
+struct bhkCharacterController {
     uint8_t unk00[0xe0];
     uint8_t field0e0[0x1e0];
-    uint32_t field2c0;
+    uint32_t Context_m_currentState;
     uint8_t unk2c4[0x40];
-    uint32_t field304;
+    uint32_t eWantState;
 };
 
-extern "C" void bhkCharacterController_UpdateState(Cls* self)
+extern "C" void bhkCharacterController_UpdateState(bhkCharacterController* self)
 {
-    if (self->field304 == 0xb) {
+    if (self->eWantState == 0xb) {
         return;
     }
     uint32_t v = hknpCharacterContext_getState(&self->field0e0[0x1c0]);
-    uint32_t edx = self->field304;
-    self->field2c0 = edx;
+    uint32_t edx = self->eWantState;
+    self->Context_m_currentState = edx;
     struct {
         uint32_t a;
         uint32_t b;
@@ -2774,7 +2774,7 @@ extern "C" void bhkCharacterController_UpdateState(Cls* self)
     arg.a = v;
     arg.b = edx;
     BSTEventSource_bhkCharacterStateChangeEvent_Notify(&self->unk00[0xe0], &arg);
-    self->field304 = 0xb;
+    self->eWantState = 0xb;
 }
 }   // namespace ns_bhkCharacterController_UpdateState
 
@@ -2799,11 +2799,11 @@ void bhkCharacterController::UpdateFalling() // src: PDB 1.10.155
 
 // @f4 0x141d9a6c0
 namespace ns_bhkCharacterController_SetVelocityModifier {
-struct bhkCharacterController_SetVelocityModifier_Object {
+struct bhkCharacterController {
     char unknown0[0x180];
     __m128 velocity;
     char unknown190[0x178];
-    float time;
+    float fVelocityTime;
 };
 
 extern float real_3f800000;
@@ -2820,14 +2820,14 @@ static inline __m128 SumOfSquares(__m128 v)
 }
 
 // Replaces the stored vector with the scaled, masked input when the input is longer and the time is positive.
-void bhkCharacterController_SetVelocityModifier(bhkCharacterController_SetVelocityModifier_Object* object, const __m128* input, float time)
+void bhkCharacterController_SetVelocityModifier(bhkCharacterController* object, const __m128* input, float time)
 {
     if (time > 0.0f) {
         __m128 scale = _mm_set1_ps(real_3f800000 / time);
         __m128 v = _mm_and_ps(_mm_mul_ps(*input, vBS2HkScaleSC_bhkCharacterController), DirectX_g_XMMask3);
         v = _mm_mul_ps(v, scale);
         if (_mm_ucomigt_ss(SumOfSquares(v), SumOfSquares(object->velocity))) {
-            object->time = time;
+            object->fVelocityTime = time;
             object->velocity = v;
         }
     }
@@ -2836,24 +2836,24 @@ void bhkCharacterController_SetVelocityModifier(bhkCharacterController_SetVeloci
 
 // @f4 0x141d9a750
 namespace ns_bhkCharacterController_ApplyVelocityMod {
-struct bhkCharacterController_ApplyVelocityMod_Struct
+struct bhkCharacterController
 {
     uint8_t unk000[0x160];
     __m128 unk160;
     uint8_t unk170[0x10];
     __m128 unk180;
     uint8_t unk190[0x170];
-    uint32_t unk300;
+    uint32_t iFlags;
     uint8_t unk304[0x4];
-    float unk308;
+    float fVelocityTime;
 };
 
-extern "C" void bhkCharacterController_ApplyVelocityMod(bhkCharacterController_ApplyVelocityMod_Struct* self)
+extern "C" void bhkCharacterController_ApplyVelocityMod(bhkCharacterController* self)
 {
-    float value = self->unk308;
+    float value = self->fVelocityTime;
     __m128 zero = _mm_setzero_ps();
     if (value > 0.0f) {
-        if ((self->unk300 & 0x1800) != 0) {
+        if ((self->iFlags & 0x1800) != 0) {
             return;
         }
         __m128 scale = _mm_set1_ps(value);
@@ -2868,28 +2868,28 @@ extern "C" void bhkCharacterController_ApplyVelocityMod(bhkCharacterController_A
 // @f4 0x141d9a850
 namespace ns_bhkCharacterController_SetSupportBody {
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct bhkNPCollisionObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long refCount;
 };
 
 // An object holding a counted pointer at +0x390.  src: reasoned name
-struct Holder {
+struct bhkCharacterController {
     char unknown000[0x390];
-    RefObject* object;
+    bhkNPCollisionObject* spSupportBody;
 
-    void bhkCharacterController_SetSupportBody(RefObject* other);
+    void bhkCharacterController_SetSupportBody(bhkNPCollisionObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::bhkCharacterController_SetSupportBody(RefObject* other)
+void bhkCharacterController::bhkCharacterController_SetSupportBody(bhkNPCollisionObject* other)
 {
-    RefObject* old = object;
+    bhkNPCollisionObject* old = spSupportBody;
     if (old != other) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        spSupportBody = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -2898,39 +2898,39 @@ void Holder::bhkCharacterController_SetSupportBody(RefObject* other)
 
 // @f4 0x141d9a890
 namespace ns_bhkCharacterController_GetSupportBody {
-struct Obj {
+struct bhkCharacterController {
     char m_pad_0x0[0x390];
-    void* m_value;
+    void* spSupportBody;
 };
 
-void* bhkCharacterController_GetSupportBody(Obj* self) { return self->m_value; }
+void* bhkCharacterController_GetSupportBody(bhkCharacterController* self) { return self->spSupportBody; }
 }   // namespace ns_bhkCharacterController_GetSupportBody
 
 // @f4 0x141d9a8a0
 namespace ns_bhkCharacterController_SetBumpedBody {
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct bhkNPCollisionObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long refCount;
 };
 
 // An object holding a counted pointer at +0x3a0.  src: reasoned name
-struct Holder {
+struct bhkCharacterController {
     char unknown000[0x3a0];
-    RefObject* object;
+    bhkNPCollisionObject* spBumpedBody;
 
-    void bhkCharacterController_SetBumpedBody(RefObject* other);
+    void bhkCharacterController_SetBumpedBody(bhkNPCollisionObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::bhkCharacterController_SetBumpedBody(RefObject* other)
+void bhkCharacterController::bhkCharacterController_SetBumpedBody(bhkNPCollisionObject* other)
 {
-    RefObject* old = object;
+    bhkNPCollisionObject* old = spBumpedBody;
     if (old != other) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        spBumpedBody = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -2939,39 +2939,39 @@ void Holder::bhkCharacterController_SetBumpedBody(RefObject* other)
 
 // @f4 0x141d9a8e0
 namespace ns_bhkCharacterController_GetBumpedBody {
-struct Obj {
+struct bhkCharacterController {
     char m_pad_0x0[0x3a0];
-    void* m_value;
+    void* spBumpedBody;
 };
 
-void* bhkCharacterController_GetBumpedBody(Obj* self) { return self->m_value; }
+void* bhkCharacterController_GetBumpedBody(bhkCharacterController* self) { return self->spBumpedBody; }
 }   // namespace ns_bhkCharacterController_GetBumpedBody
 
 // @f4 0x141d9a8f0
 namespace ns_bhkCharacterController_SetBumpedCharacterController {
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct bhkNPCollisionObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long refCount;
 };
 
 // An object holding a counted pointer at +0x3a8.  src: reasoned name
-struct Holder {
+struct bhkCharacterController {
     char unknown000[0x3a8];
-    RefObject* object;
+    bhkNPCollisionObject* spBumpedCharCollisionObject;
 
-    void bhkCharacterController_SetBumpedCharacterController(RefObject* other);
+    void bhkCharacterController_SetBumpedCharacterController(bhkNPCollisionObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::bhkCharacterController_SetBumpedCharacterController(RefObject* other)
+void bhkCharacterController::bhkCharacterController_SetBumpedCharacterController(bhkNPCollisionObject* other)
 {
-    RefObject* old = object;
+    bhkNPCollisionObject* old = spBumpedCharCollisionObject;
     if (old != other) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        spBumpedCharCollisionObject = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -2980,12 +2980,12 @@ void Holder::bhkCharacterController_SetBumpedCharacterController(RefObject* othe
 
 // @f4 0x141d9a930
 namespace ns_bhkCharacterController_GetBumpedCharacterController {
-struct Obj {
+struct bhkCharacterController {
     char m_pad_0x0[0x3a8];
-    void* m_value;
+    void* spBumpedCharCollisionObject;
 };
 
-void* bhkCharacterController_GetBumpedCharacterController(Obj* self) { return self->m_value; }
+void* bhkCharacterController_GetBumpedCharacterController(bhkCharacterController* self) { return self->spBumpedCharCollisionObject; }
 }   // namespace ns_bhkCharacterController_GetBumpedCharacterController
 
 // @f4 0x141d9b5c0
@@ -3265,14 +3265,14 @@ namespace ns_bhkCharacterController_CheckLayerForGoodPos {
 // Tells whether a kind (1 to 39) is enabled by a set of four switches; kinds outside that range are always enabled.
 
 // Four on/off switches.
-struct Unknown_Flags {
-    bool unk0;
-    bool unk1;
-    bool unk2;
-    bool unk3;
+struct CheckGoodType {
+    bool bCheckDangerous;
+    bool bCheckActors;
+    bool bCheckGround;
+    bool bCheckEnvironment;
 };
 
-bool bhkCharacterController_CheckLayerForGoodPos(int kind, const Unknown_Flags* flags)
+bool bhkCharacterController_CheckLayerForGoodPos(int kind, const CheckGoodType* flags)
 {
     bool enabled = true;
     switch (kind) {
@@ -3303,16 +3303,16 @@ bool bhkCharacterController_CheckLayerForGoodPos(int kind, const Unknown_Flags* 
     case 22:
     case 23:
     case 24:
-        enabled = flags->unk0;
+        enabled = flags->bCheckDangerous;
         break;
     case 8:
     case 30:
     case 32:
     case 33:
-        enabled = flags->unk1;
+        enabled = flags->bCheckActors;
         break;
     case 17:
-        enabled = flags->unk2;
+        enabled = flags->bCheckGround;
         break;
     case 1:
     case 2:
@@ -3323,7 +3323,7 @@ bool bhkCharacterController_CheckLayerForGoodPos(int kind, const Unknown_Flags* 
     case 27:
     case 28:
     case 31:
-        enabled = flags->unk3;
+        enabled = flags->bCheckEnvironment;
         break;
     }
     return enabled;
@@ -4142,7 +4142,7 @@ namespace ns_hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController {
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 // A sub-shape key and the number of bits it uses so far.
-struct KeyPath
+struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
     void Append(int index, int numBits)
@@ -4157,7 +4157,7 @@ struct KeyPath
 };
 
 // The query being run (0x38 bytes).
-struct Query
+struct hknpClosestPointsQuery
 {
     void* unk00;                // 0x00
     void* unk08;                // 0x08
@@ -4169,9 +4169,9 @@ struct Query
 };
 
 // The per-shape context of the query (0x60 bytes).
-struct Context
+struct hknpShapeQueryInfo
 {
-    Context(const Context& other)
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
         : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
           unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
     {
@@ -4182,7 +4182,7 @@ struct Context
     void* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
-    KeyPath path;     // 0x18
+    hknpShapeKeyPath path;     // 0x18
     void* unk20;                // 0x20
     void* unk28;                // 0x28
     int unk30;                  // 0x30
@@ -4194,10 +4194,10 @@ struct Context
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
                    ChildData* out1);
-void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
+void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController(Walker* walker, const Query* query, const Context* context,
+void hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
                    const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
@@ -4211,10 +4211,10 @@ void hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController(Walker* walk
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        Context childContext(*context);
+        hknpShapeQueryInfo childContext(*context);
         childContext.path.Append(i, shape->keyBits);
 
-        Query childQuery = *query;
+        hknpClosestPointsQuery childQuery = *query;
         childQuery.shape = child;
 
         if (walker->listener)
@@ -4240,15 +4240,15 @@ struct hkVector4 {
 };
 
 // stand-in: hkTransform (rotation columns, then the translation)
-struct hkTransform {
+struct hkTransformf {
     // sets this to the transform from the query space into the instance space (not bound yet)
-    void hkTransformf_setMul(const hkTransform& a, const hkTransform& b);
+    void hkTransformf_setMul(const hkTransformf& a, const hkTransformf& b);
 
     hkVector4 m_col[4];
 };
 
 // aTc = aTb * bTc
-inline void SetMul(hkTransform& out, const hkTransform& aTb, const hkTransform& bTc)
+inline void SetMul(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const __m128 c0 = aTb.m_col[0].m_quad;
     const __m128 c1 = aTb.m_col[1].m_quad;
@@ -4277,7 +4277,7 @@ struct hknpShape {
 
 // stand-in: hknpShapeInstance (0x80 bytes)
 struct hknpShapeInstance {
-    hkTransform m_transform;            // 00 (w of the first column holds flags)
+    hkTransformf m_transform;            // 00 (w of the first column holds flags)
     hkVector4 m_scale;                  // 40
     const hknpShape* m_shape;           // 50
     uint16_t m_shapeTag;                // 58
@@ -4359,7 +4359,7 @@ struct hknpShapeQueryInfo {
     hkPadSpu<const hknpShape*> m_rootShape;       // 08
     hkPadSpu<const hknpShape*> m_parentShape;     // 10
     hknpShapeKeyPath m_shapeKeyPath;    // 18
-    hkPadSpu<const hkTransform*> m_shapeToWorld;  // 20
+    hkPadSpu<const hkTransformf*> m_shapeToWorld;  // 20
     hkPadSpu<const void*> m_shapeAabb;            // 28
     hkPadSpu<float> m_shapeConvexRadius;          // 30
     hkPadSpu<int> m_shapeIsScaled;                // 34
@@ -4374,13 +4374,13 @@ struct hknpQueryFilterData {
     uint64_t q1;
 };
 
-struct QueryTarget {
-    uint64_t q00;                       // 00
+struct hknpClosestPointsQuery {
+    uint64_t m_filter;                       // 00
     hknpQueryFilterData m_filterData;   // 08
     uint64_t q18;                       // 18
     const hknpShape* m_shape;           // 20
     uint64_t q28;                       // 28
-    uint64_t q30;                       // 30
+    uint64_t m_body;                       // 30
 };
 
 // stand-in: hknpShapeTagCodec
@@ -4399,8 +4399,8 @@ struct hknpCollisionQueryContext;
 // stand-in: the dispatcher of shape queries
 struct hknpCollisionQueryDispatcher {
     // runs the query against a shape (not bound yet)
-    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget,
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
+        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget,
         bool swapped, void* collector);
 };
 
@@ -4410,18 +4410,18 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget, bool swapped,
+void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
+    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
     void* collector)
 {
     const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
     for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
         const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
 
-        hkTransform queryToInstance;
+        hkTransformf queryToInstance;
         queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
 
-        hkTransform instanceToWorld;
+        hkTransformf instanceToWorld;
         SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
 
         const hknpShape* childShape = instance.m_shape;
@@ -4441,7 +4441,7 @@ void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(hknpCollisionQ
             instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        QueryTarget instanceTarget = target;
+        hknpClosestPointsQuery instanceTarget = target;
         instanceTarget.m_shape = childShape;
         if (context->m_shapeTagCodec)
             context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
@@ -5116,19 +5116,19 @@ bool GetCharacterBumperLayer(Object* apArg1)
 // @f4 0x141da0650
 namespace ns_BSTArray_Add_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator {
 // A reference-counted object the array keeps pointers to.
-struct ReferencedObject {
+struct bhkNPCollisionObject {
     void* dispatch;
-    long referenceCount;
+    long m_uiRefCount;
 };
 
 // The array's element: keeps its object alive for as long as it is stored.
 struct ObjectPointer {
-    ReferencedObject* object;
+    bhkNPCollisionObject* object;
 
-    explicit ObjectPointer(ReferencedObject* value) : object(value)
+    explicit ObjectPointer(bhkNPCollisionObject* value) : object(value)
     {
         if (value)
-            _InterlockedIncrement(&value->referenceCount);
+            _InterlockedIncrement(&value->m_uiRefCount);
     }
 };
 
@@ -5149,7 +5149,7 @@ struct ObjectPointerArray {
 };
 
 // Appends an object pointer, growing the block when needed; returns its index, or -1.
-uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator(ObjectPointerArray* array, ReferencedObject* object)
+uint32_t BSTArray_Add_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator(ObjectPointerArray* array, bhkNPCollisionObject* object)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array->allocator);
     uint32_t index = array->base.AddUninitialized(allocator, array->allocator.capacity,
@@ -5282,20 +5282,20 @@ __forceinline void BSFree(void* p, bool aligned) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, aligned);
 }
 
-struct RefObj {
-    virtual ~RefObj();
+struct bhkNPCollisionObject {
+    virtual ~bhkNPCollisionObject();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
-struct ImpactData {
+struct DamageImpactData {
     uint8_t unk00[0x30];
-    RefObj* obj;
+    bhkNPCollisionObject* spColObj;
 };
 
 struct ScatterEntry {
     void* key;
-    ImpactData* value;
+    DamageImpactData* value;
     ScatterEntry* next;
 };
 
@@ -5321,9 +5321,9 @@ void ScatterTableBase::KillTable(Deleter& fn, bool freeMem) {
         while (rem) {
             --rem;
             if (cur->next) {
-                ImpactData* d = cur->value;
+                DamageImpactData* d = cur->value;
                 if (d) {
-                    RefObj* o = d->obj;
+                    bhkNPCollisionObject* o = d->spColObj;
                     if (o) {
                         long c = _InterlockedDecrement(&o->refCount);
                         if (c == 0) {
@@ -5514,11 +5514,11 @@ struct hkVector4
     __m128 m_quad;
 };
 
-struct hkTransform
+struct hkTransformf
 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
+    hkVector4 m_rotation;
+    hkVector4 m_rotation_m_col1;
+    hkVector4 m_rotation_m_col2;
     hkVector4 m_translation;
 };
 
@@ -5553,17 +5553,17 @@ public:
 };
 
 void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
-                   const QueryFilterData* queryFilterData, void* targetShape, hkTransform* queryToTarget, bool flipped,
+                   const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
 void hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransform* queryToTarget,
+                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
                    bool flipped, hknpCollisionQueryCollector* collector)
 {
-    hkTransform targetToQuery;
-    __m128 c0 = queryToTarget->m_col0.m_quad;
-    __m128 c1 = queryToTarget->m_col1.m_quad;
-    __m128 c2 = queryToTarget->m_col2.m_quad;
+    hkTransformf targetToQuery;
+    __m128 c0 = queryToTarget->m_rotation.m_quad;
+    __m128 c1 = queryToTarget->m_rotation_m_col1.m_quad;
+    __m128 c2 = queryToTarget->m_rotation_m_col2.m_quad;
     __m128 lo = _mm_unpacklo_ps(c0, c1);
     __m128 hi = _mm_unpackhi_ps(c0, c1);
     c0 = _mm_movelh_ps(lo, c2);
@@ -5571,9 +5571,9 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController(Collis
     c1 = _mm_movehl_ps(c0, lo);
     c1 = _mm_shuffle_ps(c1, c2, _MM_SHUFFLE(3, 1, 1, 0));
     c2 = hi;
-    targetToQuery.m_col0.m_quad = c0;
-    targetToQuery.m_col1.m_quad = c1;
-    targetToQuery.m_col2.m_quad = c2;
+    targetToQuery.m_rotation.m_quad = c0;
+    targetToQuery.m_rotation_m_col1.m_quad = c1;
+    targetToQuery.m_rotation_m_col2.m_quad = c2;
 
     __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0));
     __m128 t = _mm_xor_ps(queryToTarget->m_translation.m_quad, signMask);
@@ -5663,40 +5663,40 @@ namespace ns_hknpWorld_setBodyProperty_void {
 // addr: 0x14063fbd0
 // src: public symbol names, PC_PDB_2019 0x14063fbd0
 
-struct BodyId {
-    unsigned int value;
-    BodyId() {}
+struct hknpBodyId {
+    unsigned int m_value;
+    hknpBodyId() {}
 };
 
-struct ThreadSafetyCheck {
+struct hknpThreadSafetyCheck {
     uint8_t unk00[8];
 };
 
-struct BodyManager {
+struct hknpBodyManager {
     uint8_t unk00[0x680];
 };
 
-void hknpThreadSafetyCheck_acquireWriteAccess(ThreadSafetyCheck* check) throw();
-void hknpThreadSafetyCheck_releaseWriteAccess(ThreadSafetyCheck* check) throw();
-void hknpBodyManager_setProperty_void(BodyManager* manager, BodyId id, unsigned short key, const float& value) throw();
+void hknpThreadSafetyCheck_acquireWriteAccess(hknpThreadSafetyCheck* check) throw();
+void hknpThreadSafetyCheck_releaseWriteAccess(hknpThreadSafetyCheck* check) throw();
+void hknpBodyManager_setProperty_void(hknpBodyManager* manager, hknpBodyId id, unsigned short key, const float& value) throw();
 
-struct World {
+struct hknpWorld {
     uint8_t unk00[0x10];
-    BodyManager bodyManager;
-    ThreadSafetyCheck threadSafety;
-    void hknpWorld_setBodyProperty_void(BodyId bodyId, unsigned short key, const float& value);
+    hknpBodyManager m_bodyManager;
+    hknpThreadSafetyCheck m_threadSafetyCheck;
+    void hknpWorld_setBodyProperty_void(hknpBodyId bodyId, unsigned short key, const float& value);
 };
 
 struct WriteGuard {
-    ThreadSafetyCheck& check;
-    WriteGuard(ThreadSafetyCheck& c) : check(c) { hknpThreadSafetyCheck_acquireWriteAccess(&check); }
+    hknpThreadSafetyCheck& check;
+    WriteGuard(hknpThreadSafetyCheck& c) : check(c) { hknpThreadSafetyCheck_acquireWriteAccess(&check); }
     ~WriteGuard() { hknpThreadSafetyCheck_releaseWriteAccess(&check); }
 };
 
-void World::hknpWorld_setBodyProperty_void(BodyId bodyId, unsigned short key, const float& value)
+void hknpWorld::hknpWorld_setBodyProperty_void(hknpBodyId bodyId, unsigned short key, const float& value)
 {
-    WriteGuard guard(threadSafety);
-    hknpBodyManager_setProperty_void(&bodyManager, bodyId, key, value);
+    WriteGuard guard(m_threadSafetyCheck);
+    hknpBodyManager_setProperty_void(&m_bodyManager, bodyId, key, value);
 }
 }   // namespace ns_hknpWorld_setBodyProperty_void
 
@@ -6051,12 +6051,12 @@ struct Array
 
 struct UnlockedLockState {};
 
-struct SpinLock
+struct BSSpinLock
 {
     volatile uint32_t owner;
     volatile uint32_t depth;
 
-    SpinLock& operator=(const UnlockedLockState&)
+    BSSpinLock& operator=(const UnlockedLockState&)
     {
         owner = 0;
         depth = 0;
@@ -6066,7 +6066,7 @@ struct SpinLock
 
 struct WorkLists
 {
-    SpinLock lock;
+    BSSpinLock lock;
     Array pending;
     Array current;
     Array completed;
@@ -6176,8 +6176,8 @@ void* ScrapArray_Init(BSScrapArrayAllocator* self)
 namespace ns_bhkCharacterControllerShapeManager_ctor {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager;
 
-struct ReadWriteLock;
-extern "C" ReadWriteLock* BSReadWriteLock_ctor(ReadWriteLock* pLock);  // BSReadWriteLock::BSReadWriteLock
+struct BSReadWriteLock;
+extern "C" BSReadWriteLock* BSReadWriteLock_ctor(BSReadWriteLock* pLock);  // BSReadWriteLock::BSReadWriteLock
 extern "C" void hkString_memSet(void* pDest, int value, unsigned int count); // hkString::memSet
 
 struct ConvexKey
@@ -6196,7 +6196,7 @@ struct ShapeRef
 };
 
 #pragma pack(push, 4)
-struct ReadWriteLock
+struct BSReadWriteLock
 {
     union
     {
@@ -6209,7 +6209,7 @@ struct ReadWriteLock
     };
 };
 
-struct ShapeManager
+struct bhkCharacterControllerShapeManager
 {
     unsigned int unused;
     ConvexKey ConvexShapeIndicesA[10];
@@ -6220,12 +6220,12 @@ struct ShapeManager
     char pad2dc[4];
     ShapeRef CapsuleShapesA[10];
     unsigned int uiCurrentCapsuleSlot;
-    ReadWriteLock Lock;
+    BSReadWriteLock Lock;
 };
 #pragma pack(pop)
 
 // bhkCharacterControllerShapeManager::bhkCharacterControllerShapeManager  // src: PDB 1.10.155
-ShapeManager* bhkCharacterControllerShapeManager_ctor(ShapeManager* self)
+bhkCharacterControllerShapeManager* bhkCharacterControllerShapeManager_ctor(bhkCharacterControllerShapeManager* self)
 {
     BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager = (unsigned __int64)self;
 
@@ -6253,7 +6253,7 @@ ShapeManager* bhkCharacterControllerShapeManager_ctor(ShapeManager* self)
     self->CapsuleShapesA[9].m_pntr = nullptr;
     self->uiCurrentCapsuleSlot = 0;
 
-    ReadWriteLock* pLock = BSReadWriteLock_ctor(&self->Lock);
+    BSReadWriteLock* pLock = BSReadWriteLock_ctor(&self->Lock);
     void* dest = self->ConvexShapeIndicesA;
     int fill = 0;
     unsigned int count = 0x168;
@@ -6266,25 +6266,25 @@ ShapeManager* bhkCharacterControllerShapeManager_ctor(ShapeManager* self)
 
 // @f4 0x141da1860
 namespace ns_bhkNPCollisionObjectUnlinked_ctor_bhkCharacterController {
-struct Object
+struct bhkNPCollisionObjectUnlinked
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned short u18;
+	unsigned short m_uFlags;
 	char pad1a[0x6];
-	unsigned __int64 u20;
-	unsigned int u28;
+	unsigned __int64 spSystem;
+	unsigned int uiSystemBodyIdx;
 };
-void NiCollisionObject_ctor(Object* apThis);
+void NiCollisionObject_ctor(bhkNPCollisionObjectUnlinked* apThis);
 extern void* bhkNPCollisionObjectUnlinked_vftable[];
 
-Object* bhkNPCollisionObjectUnlinked_ctor(Object* apThis)
+bhkNPCollisionObjectUnlinked* bhkNPCollisionObjectUnlinked_ctor(bhkNPCollisionObjectUnlinked* apThis)
 {
 	NiCollisionObject_ctor(apThis);
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->m_uFlags = 0;
+	apThis->spSystem = 0;
 	apThis->pVtable = bhkNPCollisionObjectUnlinked_vftable;
-	apThis->u28 = 0xffffffff;
+	apThis->uiSystemBodyIdx = 0xffffffff;
 	return apThis;
 }
 }   // namespace ns_bhkNPCollisionObjectUnlinked_ctor_bhkCharacterController
@@ -6756,29 +6756,29 @@ extern "C" {
     void BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_dtor(void* param);
 }
 
-struct RefCounted {
+struct bhkNPCollisionObject {
     void* vtable;
-    int32_t refCount;
+    int32_t m_uiRefCount;
     uint32_t pad;
 };
 
 struct RefCountedVTable {
     void* unk_0;
-    void (*Release)(RefCounted* self);
+    void (*Release)(bhkNPCollisionObject* self);
 };
 
-struct TargetObject {
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
+struct FindCharacterWorldObjFunctor {
+    uint64_t CollisionObjectA_pScrapHeap;
+    uint64_t CollisionObjectA_pBuffer;
     uint64_t unk_field_3;
     uint64_t unk_field_4;
-    RefCounted* refCounted;
+    bhkNPCollisionObject* spBumper;
 };
 
-void FindCharacterWorldObjFunctor_dtor(TargetObject* self) {
-    RefCounted* rc = self->refCounted;
+void FindCharacterWorldObjFunctor_dtor(FindCharacterWorldObjFunctor* self) {
+    bhkNPCollisionObject* rc = self->spBumper;
     if (rc != nullptr) {
-        if (_InterlockedDecrement((long*)&rc->refCount) == 0) {
+        if (_InterlockedDecrement((long*)&rc->m_uiRefCount) == 0) {
             RefCountedVTable* vtable = *(RefCountedVTable**)rc;
             vtable->Release(rc);
         }
@@ -6804,11 +6804,11 @@ inline void Release(Res* r) {
         if ((unsigned short)nv == 0) r->Destroy();
     }
 }
-struct Owner {
+struct bhkCharacterControllerShapeManager {
     char pad[0x170]; Res* listA[10]; char pad2[0x2e0 - 0x1c0]; Res* listB[10];
     void bhkCharacterControllerShapeManager_dtor();
 };
-void Owner::bhkCharacterControllerShapeManager_dtor() {
+void bhkCharacterControllerShapeManager::bhkCharacterControllerShapeManager_dtor() {
     { Res** p = listB + 10; int i = 9; do { --p; Release(*p); *p = 0; } while (--i >= 0); }
     { Res** p = listA + 10; int i = 9; do { --p; Release(*p); *p = 0; } while (--i >= 0); }
     BSTSingletonSDMBase_pinstanceS_bhkCharacterControllerShapeManager = 0;
@@ -8869,39 +8869,39 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::bhkCharacterControllerCinfo_QAVO
 // @f4 0x141da4ad0
 namespace ns_bhkCharacterControllerCinfo_QAcrobatics {
 // Unknown class; bhkCharacterControllerCinfo_QAcrobatics returns the float stored at offset 0x20.  src: placeholder
-struct Unk
+struct bhkCharacterControllerCinfo
 {
     int   unk00;
     int   unk04;
     int   unk08;
     int   unk0C;
-    int   unk10;
+    int   iColFilter;
     int   unk14;
     int   unk18;
     int   unk1C;
-    float unk20;
+    float fAcrobatics;
 };
 
-float bhkCharacterControllerCinfo_QAcrobatics(Unk* object)
+float bhkCharacterControllerCinfo_QAcrobatics(bhkCharacterControllerCinfo* object)
 {
-    return object->unk20;
+    return object->fAcrobatics;
 }
 }   // namespace ns_bhkCharacterControllerCinfo_QAcrobatics
 
 // @f4 0x141da4ae0
 namespace ns_bhkCharacterController_QActorHeight {
-struct Object;
+struct bhkCharacterController;
 
-struct Object
+struct bhkCharacterController
 {
     uint8_t pad0[0x348];
-    float m348; // +0x348
+    float fActorHeight; // +0x348
 };
 
 
-float bhkCharacterController_QActorHeight(Object* apArg1)
+float bhkCharacterController_QActorHeight(bhkCharacterController* apArg1)
 {
-    return apArg1->m348;
+    return apArg1->fActorHeight;
 }
 }   // namespace ns_bhkCharacterController_QActorHeight
 
@@ -8949,18 +8949,18 @@ void* BSTSingletonSDMOpStaticBuffer_hknpBSMoveLimitModifier_QBuffer()
 
 // @f4 0x141da4b20
 namespace ns_bhkCharacterController_QBumpedForce {
-struct Object;
+struct bhkCharacterController;
 
-struct Object
+struct bhkCharacterController
 {
     uint8_t pad0[0x398];
-    float m398; // +0x398
+    float fBumpedForce; // +0x398
 };
 
 
-float bhkCharacterController_QBumpedForce(Object* apArg1)
+float bhkCharacterController_QBumpedForce(bhkCharacterController* apArg1)
 {
-    return apArg1->m398;
+    return apArg1->fBumpedForce;
 }
 }   // namespace ns_bhkCharacterController_QBumpedForce
 
@@ -8968,7 +8968,7 @@ float bhkCharacterController_QBumpedForce(Object* apArg1)
 namespace ns_FindCharacterWorldObjFunctor_QBumper {
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
-class Object20
+class FindCharacterWorldObjFunctor
 {
 public:
     char unk00;
@@ -9003,15 +9003,15 @@ public:
     char unk1D;
     char unk1E;
     char unk1F;
-    void * unk20;
+    void * spBumper;
 
     void * FindCharacterWorldObjFunctor_QBumper();
 };
 
 // FindCharacterWorldObjFunctor_QBumper: returns the pointer stored at offset 0x20 of the object.
-void * Object20::FindCharacterWorldObjFunctor_QBumper()
+void * FindCharacterWorldObjFunctor::FindCharacterWorldObjFunctor_QBumper()
 {
-    return this->unk20;
+    return this->spBumper;
 }
 }   // namespace ns_FindCharacterWorldObjFunctor_QBumper
 
@@ -9026,45 +9026,45 @@ unsigned int bhkCharacterController_QBumperMaterial()
 
 // @f4 0x141da4b50
 namespace ns_bhkCharacterControllerCinfo_QCalculateRotationCenter {
-struct Object;
+struct bhkCharacterControllerCinfo;
 
-struct Object
+struct bhkCharacterControllerCinfo
 {
     uint8_t pad0[0x97];
-    unsigned char m97; // +0x97
+    unsigned char bCalculateRotationCenter; // +0x97
 };
 
 
-int bhkCharacterControllerCinfo_QCalculateRotationCenter(Object* apArg1)
+int bhkCharacterControllerCinfo_QCalculateRotationCenter(bhkCharacterControllerCinfo* apArg1)
 {
-    return apArg1->m97;
+    return apArg1->bCalculateRotationCenter;
 }
 }   // namespace ns_bhkCharacterControllerCinfo_QCalculateRotationCenter
 
 // @f4 0x141da4b60
 namespace ns_bhkCharacterControllerCinfo_QCenter {
 // Object whose stored float this getter returns; fields named at their offsets.
-struct Unk42B310 {
+struct bhkCharacterControllerCinfo {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pObject;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pWorld;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t spNiShape;
+    uint64_t spManager;
     uint64_t unk40;
-    float unk48;
-    float unk4c;
-    float unk50;
+    float eShapeType;
+    float iPriority;
+    float fCenter;
 };
 
-static_assert(offsetof(Unk42B310, unk50) == 0x50, "field offset");
+static_assert(offsetof(bhkCharacterControllerCinfo, fCenter) == 0x50, "field offset");
 
 // Returns the float stored at offset 0x50.
-float bhkCharacterControllerCinfo_QCenter(const Unk42B310* obj)
+float bhkCharacterControllerCinfo_QCenter(const bhkCharacterControllerCinfo* obj)
 {
-    return obj->unk50;
+    return obj->fCenter;
 }
 }   // namespace ns_bhkCharacterControllerCinfo_QCenter
 
@@ -9538,16 +9538,16 @@ struct hknpBSMaterialTable {
     uint32_t capacityBits;
 };
 
-struct hknpBSMaterialSource {
+struct hknpBSMaterial {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
 };
 
-void hkArrayBase_hknpBSMaterial_pushBack(hknpBSMaterialTable* table, void* lock, hknpBSMaterialSource* source)
+void hkArrayBase_hknpBSMaterial_pushBack(hknpBSMaterialTable* table, void* lock, hknpBSMaterial* source)
 {
     if (table->count == (int32_t)(table->capacityBits & 0x3fffffff)) {
         hkArrayUtil_reserveMore(lock, table, 0x18);
@@ -9643,16 +9643,16 @@ struct hknpBSMaterialTable {
     uint32_t capacityBits;
 };
 
-struct hknpBSMaterialSource {
+struct hknpBSMaterial {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
 };
 
-void hkArray_hknpBSMaterial_hkContainerHeapAllocator_pushBack(hknpBSMaterialTable* table, hknpBSMaterialSource* source)
+void hkArray_hknpBSMaterial_hkContainerHeapAllocator_pushBack(hknpBSMaterialTable* table, hknpBSMaterial* source)
 {
     if (table->count == (int32_t)(table->capacityBits & 0x3fffffff)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, table, 0x18);
@@ -9675,17 +9675,17 @@ void hkArray_hknpBSMaterial_hkContainerHeapAllocator_pushBack(hknpBSMaterialTabl
 namespace ns_hkRefPtr_bhkCharacterState_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class bhkCharacterState
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~bhkCharacterState();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -9694,18 +9694,18 @@ public:
     };
 };
 
-void hkRefPtr_bhkCharacterState_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_bhkCharacterState_setAndDontIncrementRefCount(bhkCharacterState** slot, bhkCharacterState* object)
 {
-    RefCountedObject* old = *slot;
+    bhkCharacterState* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -9716,15 +9716,15 @@ void hkRefPtr_bhkCharacterState_setAndDontIncrementRefCount(RefCountedObject** s
 // @f4 0x141da5630
 namespace ns_hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize {
 // A four-float SIMD vector whose last lane can also hold a packed integer.
-union Vector4 {
+union hkVector4f {
     __m128 quad;
     uint32_t lanes[4];
 };
 
 // A reference-counted object: the low half of the count word is the reference count, the high half is the
 // allocation size (0 for objects that are not reference counted).
-struct ReferencedObject {
-    virtual ~ReferencedObject();
+struct hknpShape {
+    virtual ~hknpShape();
     virtual void unk08();
     virtual void unk10();
     virtual void DeleteThis();  // 18
@@ -9736,17 +9736,17 @@ struct ReferencedObject {
 };
 
 // A rotation in three columns and a translation in the fourth.
-struct Transform {
-    Vector4 columns[4];
+struct hkTransformf {
+    hkVector4f columns[4];
 };
 
 // One 128-byte instance: a transform, a scale, the shared shape and two tags.
-struct ShapeInstance {
-    Transform transform;        // 00
-    Vector4 scale;              // 40
-    ReferencedObject* shape;    // 50
-    uint16_t shapeTag;          // 58
-    uint16_t destructionTag;    // 5A
+struct hknpShapeInstance {
+    hkTransformf m_transform;        // 00
+    hkVector4f m_scale;              // 40
+    hknpShape* m_shape;    // 50
+    uint16_t m_shapeTag;          // 58
+    uint16_t m_destructionTag;    // 5A
     uint8_t padding[30];        // 5C
 };
 
@@ -9772,7 +9772,7 @@ void hkArrayUtil_reserve(ArrayResult* result, MemoryAllocator* allocator, void* 
 void hkString_memSet(void* dest, int value, int count);
 
 struct ShapeInstanceArray {
-    ShapeInstance* data;   // 00
+    hknpShapeInstance* data;   // 00
     int size;              // 08
     int capacityAndFlags;  // 0C
 
@@ -9787,13 +9787,13 @@ void ShapeInstanceArray::hkArray_hknpShapeInstance_hkContainerHeapAllocator_setS
     if (capacity < count) {
         int doubled = 2 * capacity;
         ArrayResult result;
-        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, count < doubled ? doubled : count, sizeof(ShapeInstance));
+        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, count < doubled ? doubled : count, sizeof(hknpShapeInstance));
     }
 
     // Items past the new end drop their reference to the shape.
-    ShapeInstance* removed = data + count;
+    hknpShapeInstance* removed = data + count;
     for (int i = size - count - 1; i >= 0; --i) {
-        ReferencedObject* shape = removed[i].shape;
+        hknpShape* shape = removed[i].m_shape;
         if (shape && shape->refCount.countHalves[1] != 0) {
             // Atomically decrements the low 16 bits only; the last reference deletes the shape.
             long oldWord;
@@ -9806,30 +9806,30 @@ void ShapeInstanceArray::hkArray_hknpShapeInstance_hkContainerHeapAllocator_setS
                 shape->DeleteThis();
             }
         }
-        removed[i].shape = NULL;
+        removed[i].m_shape = NULL;
     }
 
     // New items start with an identity transform, unit scale, no shape, invalid tags and the default flags.
     int addCount = count - size;
-    ShapeInstance* added = data + size;
+    hknpShapeInstance* added = data + size;
     for (int i = 0; i < addCount; ++i) {
-        ShapeInstance* instance = added + i;
+        hknpShapeInstance* instance = added + i;
         if (instance) {
             __m128 column0 = g_vectorfConstants_29_m128_f32_0;
             __m128 column1 = g_vectorfConstants_30_m128_f32_0;
             __m128 column2 = g_vectorfConstants_31_m128_f32_0;
             __m128 column3 = g_vectorfConstants_32_m128_f32_0;
-            instance->transform.columns[0].quad = column0;
-            instance->transform.columns[1].quad = column1;
-            instance->transform.columns[2].quad = column2;
-            instance->transform.columns[3].quad = column3;
-            instance->scale.quad = g_vectorfConstants_3_m128_f32_0;
-            ReferencedObject** shapeSlot = &instance->shape;
+            instance->m_transform.columns[0].quad = column0;
+            instance->m_transform.columns[1].quad = column1;
+            instance->m_transform.columns[2].quad = column2;
+            instance->m_transform.columns[3].quad = column3;
+            instance->m_scale.quad = g_vectorfConstants_3_m128_f32_0;
+            hknpShape** shapeSlot = &instance->m_shape;
             *shapeSlot = NULL;
-            instance->shapeTag = 0xffff;
-            instance->destructionTag = 0xffff;
+            instance->m_shapeTag = 0xffff;
+            instance->m_destructionTag = 0xffff;
             // The flags live in the low 24 bits of the first column's last lane.
-            instance->transform.columns[0].lanes[3] = 0x3f000040;
+            instance->m_transform.columns[0].lanes[3] = 0x3f000040;
             hkString_memSet(instance->padding, 0, sizeof(instance->padding));
         }
     }

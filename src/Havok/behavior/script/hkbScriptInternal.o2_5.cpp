@@ -13,9 +13,9 @@
 
 // @f4 0x141a12310
 namespace ns_hkbInternal_hks_Debugger_Init {
-struct Object;
+struct Debugger;
 
-struct Object
+struct Debugger
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -38,7 +38,7 @@ struct Object
 void hkbInternal_hks_BreakpointList_Init(void*, void*, void*);
 void memset_2(void*, int, int);
 
-void hkbInternal_hks_Debugger_Init(Object* apArg1, void* apArg2, void* apArg3)
+void hkbInternal_hks_Debugger_Init(Debugger* apArg1, void* apArg2, void* apArg3)
 {
     apArg1->m120 = apArg2;
     apArg1->m128 = apArg3;
@@ -58,7 +58,7 @@ void hkbInternal_hks_Debugger_Init(Object* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x141a12400
 namespace ns_hkbInternal_hks_Debugger_UnRegister {
-struct Node
+struct DebugInstance
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -68,19 +68,19 @@ struct Node
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    Node* next;
+    DebugInstance* next;
 };
 
-struct Owner
+struct Debugger
 {
     virtual void unk00();
     virtual void unk08();
 
     uint64_t unk08_data[0x548 / 8 - 1];
-    Node* head;
+    DebugInstance* head;
 };
 
-struct Inner
+struct lua_State
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -91,20 +91,20 @@ struct Target
 {
     uint64_t unk00;
     uint64_t unk08;
-    Inner* unk10;
+    lua_State* unk10;
 };
 
-void hkbInternal_hks_DebugInstance_dtor(Node* node);
+void hkbInternal_hks_DebugInstance_dtor(DebugInstance* node);
 void hkbInternal_hks_Debugger_Allocate(void*,void*,void*,int);
 
-void hkbInternal_hks_Debugger_UnRegister(Owner* owner, Target* target)
+void hkbInternal_hks_Debugger_UnRegister(Debugger* owner, Target* target)
 {
     owner->unk08();
 
-    Node** link = &owner->head;
-    Node* node = *link;
+    DebugInstance** link = &owner->head;
+    DebugInstance* node = *link;
     while (node != 0) {
-        if (node == (Node*)target) {
+        if (node == (DebugInstance*)target) {
             *link = node->next;
             void* inner = target->unk10;
             void* slot = *(void**)((uint8_t*)inner + 0x10);
@@ -121,16 +121,16 @@ void hkbInternal_hks_Debugger_UnRegister(Owner* owner, Target* target)
 
 // @f4 0x141a124a0
 namespace ns_hkbInternal_hks_Debugger_AddBreakpoint {
-struct Object;
-struct Object2;
+struct Debugger;
+struct Breakpoint;
 
-struct Object
+struct Debugger
 {
     uint8_t pad0[0x138];
     unsigned char m138; // +0x138
 };
 
-struct Object2
+struct Breakpoint
 {
     uint8_t pad0[0x428];
     int m428; // +0x428
@@ -138,7 +138,7 @@ struct Object2
 
 void hkbInternal_hks_BreakpointList_Add(void*, void*);
 
-void hkbInternal_hks_Debugger_AddBreakpoint(Object* apArg1, Object2* apArg2)
+void hkbInternal_hks_Debugger_AddBreakpoint(Debugger* apArg1, Breakpoint* apArg2)
 {
     hkbInternal_hks_BreakpointList_Add(&apArg1->m138, apArg2);
     apArg2->m428 = 2;
@@ -147,9 +147,9 @@ void hkbInternal_hks_Debugger_AddBreakpoint(Object* apArg1, Object2* apArg2)
 
 // @f4 0x141a12540
 namespace ns_hkbInternal_hks_Debugger_FindBreakpoint {
-struct Object;
+struct Debugger;
 
-struct Object
+struct Debugger
 {
     uint8_t pad0[0x138];
     unsigned char m138; // +0x138
@@ -157,7 +157,7 @@ struct Object
 
 void hkbInternal_hks_BreakpointList_Find(void*);
 
-void hkbInternal_hks_Debugger_FindBreakpoint(Object* apArg1)
+void hkbInternal_hks_Debugger_FindBreakpoint(Debugger* apArg1)
 {
     hkbInternal_hks_BreakpointList_Find(&apArg1->m138);
 }
@@ -165,9 +165,9 @@ void hkbInternal_hks_Debugger_FindBreakpoint(Object* apArg1)
 
 // @f4 0x141a12560
 namespace ns_hkbInternal_hks_Debugger_RemoveAllBreakpoints {
-struct Object;
+struct Debugger;
 
-struct Object
+struct Debugger
 {
     uint8_t pad0[0x138];
     unsigned char m138; // +0x138
@@ -175,7 +175,7 @@ struct Object
 
 void hkbInternal_hks_BreakpointList_DeleteAll(void*);
 
-void hkbInternal_hks_Debugger_RemoveAllBreakpoints(Object* apArg1)
+void hkbInternal_hks_Debugger_RemoveAllBreakpoints(Debugger* apArg1)
 {
     hkbInternal_hks_BreakpointList_DeleteAll(&apArg1->m138);
 }
@@ -413,9 +413,9 @@ void hkbInternal_hks_Debugger_OnFileLoad(__int64 self)
 
 // @f4 0x141a12b20
 namespace ns_hkbInternal_hks_Debugger_OnPrint {
-struct Object;
+struct Debugger;
 
-struct Object
+struct Debugger
 {
     virtual void vf0();
     virtual void vf1();
@@ -427,7 +427,7 @@ struct Object
 };
 
 
-int hkbInternal_hks_Debugger_OnPrint(Object* apArg1)
+int hkbInternal_hks_Debugger_OnPrint(Debugger* apArg1)
 {
     return apArg1->vf6();
 }
@@ -435,9 +435,9 @@ int hkbInternal_hks_Debugger_OnPrint(Object* apArg1)
 
 // @f4 0x141a12b40
 namespace ns_hkbInternal_hks_Debugger_OnPoll {
-struct Object;
+struct Debugger;
 
-struct Object
+struct Debugger
 {
     virtual void vf0();
     virtual void vf1();
@@ -445,7 +445,7 @@ struct Object
 };
 
 
-int hkbInternal_hks_Debugger_OnPoll(Object* apArg1)
+int hkbInternal_hks_Debugger_OnPoll(Debugger* apArg1)
 {
     return apArg1->vf2();
 }
@@ -1083,18 +1083,18 @@ void Debugger::OnLuaException(DebugInstance* instance, int errorCode, const char
 namespace ns_hkbInternal_LuaPlus_LuaState_DumpGlobals_char {
 struct Object;
 
-struct Ctx {
+struct LuaStateOutFile {
     uint8_t data[0x20];
 };
 
-void hkbInternal_LuaPlus_LuaStateOutFile_ctor_hkbScriptInternal(Ctx* ctx);
+void hkbInternal_LuaPlus_LuaStateOutFile_ctor_hkbScriptInternal(LuaStateOutFile* ctx);
 bool hkbInternal_LuaPlus_LuaStateOutFile_Open(Object*, void*, void*);
-bool hkbInternal_LuaPlus_LuaState_DumpGlobals_LuaStateOutFile(void* owner, Ctx* ctx, uint32_t a, uint32_t b);
-void hkbInternal_LuaPlus_LuaStateOutFile_dtor(Ctx* ctx);
+bool hkbInternal_LuaPlus_LuaState_DumpGlobals_LuaStateOutFile(void* owner, LuaStateOutFile* ctx, uint32_t a, uint32_t b);
+void hkbInternal_LuaPlus_LuaStateOutFile_dtor(LuaStateOutFile* ctx);
 
 bool hkbInternal_LuaPlus_LuaState_DumpGlobals_char(void* owner, void* arg, uint32_t a, uint32_t b)
 {
-    Ctx ctx;
+    LuaStateOutFile ctx;
     hkbInternal_LuaPlus_LuaStateOutFile_ctor_hkbScriptInternal(&ctx);
 
     bool result;
@@ -1194,10 +1194,10 @@ uint64_t * hkbInternal_LuaPlus_LuaObject_ctor_LuaState(uint64_t *self)
 
 // @f4 0x141a15b60
 namespace ns_hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject {
-struct Object;
-struct Object2;
+struct LuaObject;
+struct LuaStackObject;
 
-struct Object
+struct LuaObject
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -1205,21 +1205,21 @@ struct Object
     void* m18; // +0x18
 };
 
-struct Object2
+struct LuaStackObject
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* m_state; // +0x0
+    int m_stackIndex; // +0x8
 };
 
-void hkbInternal_LuaPlus_LuaObject_AddToLinkedList(Object*, void*);
+void hkbInternal_LuaPlus_LuaObject_AddToLinkedList(LuaObject*, void*);
 void hkbInternal_hks_obj_getstack(void*, int, void*);
 
-void* hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(Object* apArg1, Object2* apArg2)
+void* hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject(LuaObject* apArg1, LuaStackObject* apArg2)
 {
     apArg1->m0 = 0;
     apArg1->m18 = 0;
-    hkbInternal_LuaPlus_LuaObject_AddToLinkedList(apArg1, apArg2->m0);
-    hkbInternal_hks_obj_getstack(apArg2->m0, apArg2->m8, &apArg1->m8);
+    hkbInternal_LuaPlus_LuaObject_AddToLinkedList(apArg1, apArg2->m_state);
+    hkbInternal_hks_obj_getstack(apArg2->m_state, apArg2->m_stackIndex, &apArg1->m8);
     return apArg1;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_ctor_LuaStackObject
@@ -1524,12 +1524,12 @@ struct RangeNode {
     RangeNode* next;
 };
 
-struct Object {
+struct malloc_state {
     char pad00[0x370];
     RangeNode root;
 };
 
-void hkbInternal_hks_dlmalloc_segment_holding(Object* object, uint64_t value)
+void hkbInternal_hks_dlmalloc_segment_holding(malloc_state* object, uint64_t value)
 {
     RangeNode* node = &object->root;
     for (;;) {
@@ -1544,23 +1544,23 @@ void hkbInternal_hks_dlmalloc_segment_holding(Object* object, uint64_t value)
 
 // @f4 0x141a18030
 namespace ns_hkbInternal_hks_dlmalloc_has_segment_link {
-struct RangeNode
+struct malloc_state
 {
     uint64_t unk00;
     uint64_t unk08;
-    RangeNode* next;
+    malloc_state* next;
 };
 
-struct RangeQuery
+struct malloc_segment
 {
     uint64_t start;
     uint64_t length;
 };
 
-int hkbInternal_hks_dlmalloc_has_segment_link(RangeNode* node, RangeQuery* query)
+int hkbInternal_hks_dlmalloc_has_segment_link(malloc_state* node, malloc_segment* query)
 {
     uint64_t start = query->start;
-    RangeNode* current = (RangeNode*)((char*)node + 0x370);
+    malloc_state* current = (malloc_state*)((char*)node + 0x370);
 
     for (;;)
     {
@@ -1715,7 +1715,7 @@ fail:
 
 // @f4 0x141a18220
 namespace ns_hkbInternal_hks_dlmalloc_init_top {
-struct AllocBlock
+struct malloc_state
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1728,7 +1728,7 @@ struct AllocBlock
 
 extern uint64_t mparams_trim_threshold;
 
-void hkbInternal_hks_dlmalloc_init_top(AllocBlock* block, uint64_t address, uint64_t size)
+void hkbInternal_hks_dlmalloc_init_top(malloc_state* block, uint64_t address, uint64_t size)
 {
     uint64_t align = address & 7;
     if (align == 0)
@@ -2626,11 +2626,11 @@ void hkbInternal::hks::pushCompatibilityErrorString(hkbInternal::lua_State* s, c
 
 // @f4 0x141a198d0
 namespace ns_hkbInternal_hks_BytecodeReader_ctor {
-struct Object;
-struct Object2;
-struct Object3;
+struct BytecodeReader;
+struct lua_State;
+struct HksGlobal;
 
-struct Object
+struct BytecodeReader
 {
     void* m0;
     void* m8;
@@ -2645,13 +2645,13 @@ struct Object
     int m8c;
 };
 
-struct Object2
+struct lua_State
 {
     uint8_t pad0[0x10];
-    Object3* m10;
+    HksGlobal* m10;
 };
 
-struct Object3
+struct HksGlobal
 {
     uint8_t pad0[0x158];
     void* m158;
@@ -2659,7 +2659,7 @@ struct Object3
 
 void hkbInternal_hks_BytecodeReader_Reader_ctor(void*, void*, void*, void*, void*, void*);
 
-void* hkbInternal_hks_BytecodeReader_ctor(Object* apArg1, Object2* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7)
+void* hkbInternal_hks_BytecodeReader_ctor(BytecodeReader* apArg1, lua_State* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7)
 {
     apArg1->m0 = apArg2;
     hkbInternal_hks_BytecodeReader_Reader_ctor(&apArg1->m10, apArg2, apArg3, apArg4, apArg5, apArg6);
@@ -3119,9 +3119,9 @@ int BytecodeReader::readFunction(Method *fun, InternString *parent_name) {
 
 // @f4 0x141a1a6a0
 namespace ns_hkbInternal_hks_BytecodeReader_signalError {
-struct Object;
+struct BytecodeReader;
 
-struct Object
+struct BytecodeReader
 {
     void* m0; // +0x0
     uint8_t pad8[0x68];
@@ -3130,7 +3130,7 @@ struct Object
 
 void hkbInternal_hksi_lua_pushfstring(void*, const char*, void*, void*);
 
-void hkbInternal_hks_BytecodeReader_signalError(Object* apArg1, void* apArg2)
+void hkbInternal_hks_BytecodeReader_signalError(BytecodeReader* apArg1, void* apArg2)
 {
     hkbInternal_hksi_lua_pushfstring(apArg1->m0, "%s: %s in precompiled chunk", apArg1->m70, apArg2);
 }
@@ -3756,7 +3756,7 @@ void hkbInternal_hks_BytecodeReader_Reader_readUint64(void* apArg1, void* apArg2
 
 // @f4 0x141a1b000
 namespace ns_hkbInternal_hks_BytecodeReader_Reader_readSize {
-struct ReadState
+struct Reader
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -3768,9 +3768,9 @@ struct ReadState
     uint32_t size;
 };
 
-uint32_t hkbInternal_hks_BytecodeReader_Reader_readVars(ReadState* state, void* value, uint64_t length, uint64_t capacity);
+uint32_t hkbInternal_hks_BytecodeReader_Reader_readVars(Reader* state, void* value, uint64_t length, uint64_t capacity);
 
-uint32_t hkbInternal_hks_BytecodeReader_Reader_readSize(ReadState* state, uint64_t* output)
+uint32_t hkbInternal_hks_BytecodeReader_Reader_readSize(Reader* state, uint64_t* output)
 {
     uint32_t size = state->size;
 
@@ -3869,9 +3869,9 @@ void hkbInternal_hks_BytecodeReader_Reader_readByte(void* apArg1, void* apArg2)
 
 // @f4 0x141a1b180
 namespace ns_hkbInternal_hks_BytecodeReader_Reader_getNextReadPos {
-struct Object;
+struct Reader;
 
-struct Object
+struct Reader
 {
     uint8_t pad0[0x20];
     void* m20; // +0x20
@@ -3879,10 +3879,10 @@ struct Object
     int m30; // +0x30
 };
 
-void hkbInternal_hks_BytecodeReader_Reader_getMore(Object*);
-void hkbInternal_hks_BytecodeReader_Reader_signalError(Object*, const char*);
+void hkbInternal_hks_BytecodeReader_Reader_getMore(Reader*);
+void hkbInternal_hks_BytecodeReader_Reader_signalError(Reader*, const char*);
 
-void* hkbInternal_hks_BytecodeReader_Reader_getNextReadPos(Object* apArg1)
+void* hkbInternal_hks_BytecodeReader_Reader_getNextReadPos(Reader* apArg1)
 {
     if (apArg1->m20 > 0)
     {
@@ -3932,53 +3932,53 @@ void hkbInternal::hks::BytecodeReader::Reader::readAlignmentBytes()
 
 // @f4 0x141a1b200
 namespace ns_hkbInternal_hks_BytecodeReader_Reader_getMore {
-struct Loader
+struct Reader
 {
-    uint64_t unk00;
-    void* context;
+    uint64_t m_owner;
+    void* m_state;
     void* (*load)(void* context, void* arg, void** out);
-    void* arg;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
+    void* m_readerData;
+    uint64_t m_bytesRemaining;
+    uint64_t m_bufferPos;
+    uint32_t m_streamState;
 };
 
-void hkbInternal_hks_BytecodeReader_Reader_getMore(Loader* loader)
+void hkbInternal_hks_BytecodeReader_Reader_getMore(Reader* loader)
 {
     void* out;
-    void* result = loader->load(loader->context, loader->arg, &out);
+    void* result = loader->load(loader->m_state, loader->m_readerData, &out);
     if (result != 0 && out != 0)
     {
-        loader->unk20 = (uint64_t)out;
-        loader->unk28 = (uint64_t)result;
+        loader->m_bytesRemaining = (uint64_t)out;
+        loader->m_bufferPos = (uint64_t)result;
     }
     else
     {
-        loader->unk30 = 1;
+        loader->m_streamState = 1;
     }
 }
 }   // namespace ns_hkbInternal_hks_BytecodeReader_Reader_getMore
 
 // @f4 0x141a1b250
 namespace ns_hkbInternal_hks_BytecodeReader_Reader_signalError {
-struct Object;
+struct Reader;
 
-struct Object
+struct Reader
 {
-    void* m0; // +0x0
+    void* m_owner; // +0x0
 };
 
 void hkbInternal_hks_BytecodeReader_signalError(void*);
 
-void hkbInternal_hks_BytecodeReader_Reader_signalError(Object* apArg1)
+void hkbInternal_hks_BytecodeReader_Reader_signalError(Reader* apArg1)
 {
-    hkbInternal_hks_BytecodeReader_signalError(apArg1->m0);
+    hkbInternal_hks_BytecodeReader_signalError(apArg1->m_owner);
 }
 }   // namespace ns_hkbInternal_hks_BytecodeReader_Reader_signalError
 
 // @f4 0x141a1b260
 namespace ns_hkbInternal_hks_LookaheadReader_ctor {
-struct Holder
+struct LookaheadReader
 {
     void* unk00;
     void* unk08;
@@ -3991,7 +3991,7 @@ struct Holder
 
 typedef void* (*Callback)(void* a, void* b, void* out);
 
-Holder* hkbInternal_hks_LookaheadReader_ctor(Holder* self, void* a, void* b, void* c)
+LookaheadReader* hkbInternal_hks_LookaheadReader_ctor(LookaheadReader* self, void* a, void* b, void* c)
 {
     self->unk08 = b;
     self->unk00 = a;
@@ -4039,21 +4039,21 @@ const char* hkbInternal_hks_LookaheadReader_reader(hkbInternal::lua_State* s, vo
 
 // @f4 0x141a1b300
 namespace ns_hkbInternal_hks_LookaheadReader_hasNextByte {
-struct Object;
+struct LookaheadReader;
 
-struct Object
+struct LookaheadReader
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
-    void* m28; // +0x28
+    void* m_lastReadData; // +0x20
+    void* m_lastReadSize; // +0x28
 };
 
 
-int hkbInternal_hks_LookaheadReader_hasNextByte(Object* apArg1)
+int hkbInternal_hks_LookaheadReader_hasNextByte(LookaheadReader* apArg1)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->m_lastReadData != 0)
     {
-        if (apArg1->m28 > 0)
+        if (apArg1->m_lastReadSize > 0)
         {
             return 1;
         }
@@ -4064,13 +4064,13 @@ int hkbInternal_hks_LookaheadReader_hasNextByte(Object* apArg1)
 
 // @f4 0x141a1b320
 namespace ns_hkbInternal_hks_LookaheadReader_peekNextByte {
-struct Object;
+struct LookaheadReader;
 struct Object2;
 
-struct Object
+struct LookaheadReader
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    Object2* m_lastReadData; // +0x20
 };
 
 struct Object2
@@ -4079,9 +4079,9 @@ struct Object2
 };
 
 
-int hkbInternal_hks_LookaheadReader_peekNextByte(Object* apArg1)
+int hkbInternal_hks_LookaheadReader_peekNextByte(LookaheadReader* apArg1)
 {
-    return apArg1->m20->m0;
+    return apArg1->m_lastReadData->m0;
 }
 }   // namespace ns_hkbInternal_hks_LookaheadReader_peekNextByte
 
@@ -4630,14 +4630,14 @@ namespace hkbInternal
 
 // @f4 0x141a1ba10
 namespace ns_hkbInternal_hks_HashTable_insertInteger {
-struct Object {
+struct HksObject {
     uint64_t first;
     uint64_t second;
 };
 
-struct State {
+struct HashTable {
     uint8_t unk00[0x28];
-    Object* entries;
+    HksObject* entries;
     uint32_t count;
 };
 
@@ -4648,25 +4648,25 @@ struct Message {
     uint32_t unk0c;
 };
 
-struct SubObject {
+struct GarbageCollector {
     uint8_t unk00[0x60];
     uint32_t flag;
 };
 
-struct Parent {
+struct HksGlobal {
     uint8_t unk00[0x58];
-    SubObject sub;
+    GarbageCollector sub;
 };
 
-struct Context {
+struct lua_State {
     uint8_t unk00[0x10];
-    Parent* parent;
+    HksGlobal* parent;
 };
 
-void hkbInternal_hks_HashTable_insert(State* state, Context* context, Message* message);
-void hkbInternal_hks_GarbageCollector_writeBarrier(SubObject* sub, State* state, Object* value);
+void hkbInternal_hks_HashTable_insert(HashTable* state, lua_State* context, Message* message);
+void hkbInternal_hks_GarbageCollector_writeBarrier(GarbageCollector* sub, HashTable* state, HksObject* value);
 
-void hkbInternal_hks_HashTable_insertInteger(State* state, Context* context, int indexPlusOne, Object* value)
+void hkbInternal_hks_HashTable_insertInteger(HashTable* state, lua_State* context, int indexPlusOne, HksObject* value)
 {
     uint32_t index = (uint32_t)(indexPlusOne - 1);
 
@@ -4682,7 +4682,7 @@ void hkbInternal_hks_HashTable_insertInteger(State* state, Context* context, int
         hkbInternal_hks_HashTable_insert(state, context, &message);
     }
 
-    SubObject* sub = &context->parent->sub;
+    GarbageCollector* sub = &context->parent->sub;
     if (sub->flag == 1)
         hkbInternal_hks_GarbageCollector_writeBarrier(sub, state, value);
 }
@@ -5166,12 +5166,12 @@ bool hkbInternal::hks::HashTable::isUsedForReffing(lua_State* s) const
 
 // @f4 0x141a1c290
 namespace ns_hkbInternal_hks_HashTable_assertCanUseForReffing {
-struct Obj
+struct HashTable
 {
     void hkbInternal_hks_HashTable_assertCanUseForReffing();
 };
 
-void Obj::hkbInternal_hks_HashTable_assertCanUseForReffing()
+void HashTable::hkbInternal_hks_HashTable_assertCanUseForReffing()
 {
 }
 }   // namespace ns_hkbInternal_hks_HashTable_assertCanUseForReffing
@@ -5404,14 +5404,14 @@ struct ErrorInfo
     uint64_t unk08;
 };
 
-struct Reporter
+struct CompilerStateInterface
 {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10(const char* message, ErrorInfo* info);
 };
 
-struct ParserState
+struct CompilerLexer
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -5430,13 +5430,13 @@ struct ParserState
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
-    Reporter* unk88;
+    CompilerStateInterface* unk88;
 };
 
 bool hkbInternal_hks_CompilerReader_getNext(uint64_t* state);
 int hkbInternal_hks_HksCharacterBuffer_push(uint64_t* state, bool flag);
 
-bool hkbInternal_hks_CompilerLexer_advanceAndSave(ParserState* parser)
+bool hkbInternal_hks_CompilerLexer_advanceAndSave(CompilerLexer* parser)
 {
     bool flag = hkbInternal_hks_CompilerReader_getNext(&parser->unk28);
     int status = hkbInternal_hks_HksCharacterBuffer_push(&parser->unk08, flag);
@@ -5458,7 +5458,7 @@ struct Stream {
     uint64_t unk00;
 };
 
-struct Parser {
+struct CompilerLexer {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -5467,7 +5467,7 @@ struct Parser {
     Stream stream;
 };
 
-static inline Stream* streamOf(Parser* parser)
+static inline Stream* streamOf(CompilerLexer* parser)
 {
     return &parser->stream;
 }
@@ -5476,7 +5476,7 @@ int hkbInternal_hks_CompilerReader_hasMore(Stream* stream);
 uint8_t hkbInternal_hks_CompilerReader_peekNext(Stream* stream);
 bool hkbInternal_hks_CompilerLexer_advanceAndSave(ParserState*);
 
-int hkbInternal_hks_CompilerLexer_skipStringSeparator(Parser* parser, uint8_t expected)
+int hkbInternal_hks_CompilerLexer_skipStringSeparator(CompilerLexer* parser, uint8_t expected)
 {
     int count = 0;
 
@@ -5968,21 +5968,21 @@ int hkbInternal_hks_CompilerLexer_isNewline(unsigned char apArg1)
 namespace ns_hkbInternal_hks_CompilerLexer_bufferLiteralType {
 extern int (*imp_tolower)(int);
 
-struct Object2 {
+struct HksCharacterBuffer {
     uint64_t unk00;
 };
 
-struct Object {
+struct CompilerLexer {
     uint64_t unk00;
-    Object2 text;
+    HksCharacterBuffer text;
 };
 
-const char* hkbInternal_hks_HksCharacterBuffer_getBuffer(const Object2* text);
-uint64_t hkbInternal_hks_HksCharacterBuffer_getDataLen(const Object2* text);
+const char* hkbInternal_hks_HksCharacterBuffer_getBuffer(const HksCharacterBuffer* text);
+uint64_t hkbInternal_hks_HksCharacterBuffer_getDataLen(const HksCharacterBuffer* text);
 
-int hkbInternal_hks_CompilerLexer_bufferLiteralType(const Object* object)
+int hkbInternal_hks_CompilerLexer_bufferLiteralType(const CompilerLexer* object)
 {
-    const Object2* text = &object->text;
+    const HksCharacterBuffer* text = &object->text;
     const char* data = hkbInternal_hks_HksCharacterBuffer_getBuffer(text);
     uint64_t length = hkbInternal_hks_HksCharacterBuffer_getDataLen(text);
 
@@ -6098,12 +6098,12 @@ int64_t hkbInternal_hks_Parser_ctor(int64_t self,uint64_t state,uint64_t lexer,u
 
 // @f4 0x141a1ff90
 namespace ns_hkbInternal_hks_Parser_dtor {
-struct Obj
+struct Parser
 {
     void hkbInternal_hks_Parser_dtor();
 };
 
-void Obj::hkbInternal_hks_Parser_dtor()
+void Parser::hkbInternal_hks_Parser_dtor()
 {
 }
 }   // namespace ns_hkbInternal_hks_Parser_dtor
@@ -6152,23 +6152,23 @@ void hkbInternal_hks_Parser_parse(uint8_t* self)
 
 // @f4 0x141a20030
 namespace ns_hkbInternal_hks_Parser_signalError {
-struct Object;
-struct Object2;
+struct Parser;
+struct CompilerStateInterface;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    CompilerStateInterface* m10; // +0x10
 };
 
-struct Object2
+struct CompilerStateInterface
 {
     virtual void vf0();
     virtual void vf1();
 };
 
 
-void hkbInternal_hks_Parser_signalError(Object* apArg1)
+void hkbInternal_hks_Parser_signalError(Parser* apArg1)
 {
     apArg1->m10->vf1();
 }
@@ -6335,16 +6335,16 @@ void hkbInternal_hks_Parser_parseChunk(Parser* self)
 
 // @f4 0x141a200c0
 namespace ns_hkbInternal_hks_Parser_parseConditional {
-struct Object;
-struct Object2;
+struct Parser;
+struct CompilerParseAcceptor;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    CompilerParseAcceptor* m20; // +0x20
 };
 
-struct Object2
+struct CompilerParseAcceptor
 {
     virtual void vf0();
     virtual void vf1();
@@ -6485,7 +6485,7 @@ struct Object2
 
 void hkbInternal_hks_Parser_parseExpression(void*);
 
-void hkbInternal_hks_Parser_parseConditional(Object* apArg1)
+void hkbInternal_hks_Parser_parseConditional(Parser* apArg1)
 {
     apArg1->m20->vf133();
     hkbInternal_hks_Parser_parseExpression(apArg1);
@@ -6495,16 +6495,16 @@ void hkbInternal_hks_Parser_parseConditional(Object* apArg1)
 
 // @f4 0x141a20100
 namespace ns_hkbInternal_hks_Parser_parseBlock {
-struct Object;
-struct Object2;
+struct Parser;
+struct CompilerParseAcceptor;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    CompilerParseAcceptor* m20; // +0x20
 };
 
-struct Object2
+struct CompilerParseAcceptor
 {
     virtual void vf0();
     virtual void vf1();
@@ -6515,7 +6515,7 @@ struct Object2
 
 void hkbInternal_hks_Parser_parseChunk(void*);
 
-void hkbInternal_hks_Parser_parseBlock(Object* apArg1)
+void hkbInternal_hks_Parser_parseBlock(Parser* apArg1)
 {
     apArg1->m20->vf3(0);
     hkbInternal_hks_Parser_parseChunk(apArg1);
@@ -6537,7 +6537,7 @@ struct Node
     virtual void unk38();
 };
 
-struct Context
+struct Parser
 {
     void* unk00;
     void* unk08;
@@ -6551,7 +6551,7 @@ void hkbInternal_hks_Parser_parseConditional(void* self);
 void hkbInternal_hks_Parser_checkExpectedToken(void* self, int flags);
 void hkbInternal_hks_Parser_parseBlock(void* self);
 
-void hkbInternal_hks_Parser_parseIfTestThen(Context* self)
+void hkbInternal_hks_Parser_parseIfTestThen(Parser* self)
 {
     self->node->unk28();
     hkbInternal_hks_CompilerLexer_readToken(self->unk18);
@@ -6641,17 +6641,17 @@ void hkbInternal::hks::Parser::parseIf(unsigned int firstLine)
 
 // @f4 0x141a20260
 namespace ns_hkbInternal_hks_Parser_parseWhile {
-struct Object;
-struct Object2;
+struct Parser;
+struct CompilerParseAcceptor;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x18];
     void* m18; // +0x18
-    Object2* m20; // +0x20
+    CompilerParseAcceptor* m_acceptor; // +0x20
 };
 
-struct Object2
+struct CompilerParseAcceptor
 {
     virtual void vf0();
     virtual void vf1();
@@ -6680,34 +6680,34 @@ void hkbInternal_hks_Parser_parseBlock(void*);
 void hkbInternal_hks_Parser_checkExpectedToken(void*, int);
 void hkbInternal_hks_Parser_checkExectedClosing(void*, int, int, int);
 
-void hkbInternal_hks_Parser_parseWhile(Object* apArg1, int apArg2)
+void hkbInternal_hks_Parser_parseWhile(Parser* apArg1, int apArg2)
 {
-    apArg1->m20->vf13(apArg2);
+    apArg1->m_acceptor->vf13(apArg2);
     hkbInternal_hks_CompilerLexer_readToken(apArg1->m18);
-    apArg1->m20->vf15();
+    apArg1->m_acceptor->vf15();
     hkbInternal_hks_Parser_parseConditional(apArg1);
-    apArg1->m20->vf16();
-    apArg1->m20->vf17();
+    apArg1->m_acceptor->vf16();
+    apArg1->m_acceptor->vf17();
     hkbInternal_hks_Parser_checkExpectedToken(apArg1, 0x400003);
     hkbInternal_hks_Parser_parseBlock(apArg1);
-    apArg1->m20->vf18();
+    apArg1->m_acceptor->vf18();
     hkbInternal_hks_Parser_checkExectedClosing(apArg1, 0x400015, 0x400015 - 0xf, apArg2);
-    apArg1->m20->vf14();
+    apArg1->m_acceptor->vf14();
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseWhile
 
 // @f4 0x141a20300
 namespace ns_hkbInternal_hks_Parser_parseForBody {
-struct Object;
-struct Object2;
+struct Parser;
+struct CompilerParseAcceptor;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    CompilerParseAcceptor* m20; // +0x20
 };
 
-struct Object2
+struct CompilerParseAcceptor
 {
     virtual void vf0();
     virtual void vf1();
@@ -6738,7 +6738,7 @@ struct Object2
 void hkbInternal_hks_Parser_parseBlock(void*);
 void hkbInternal_hks_Parser_checkExpectedToken(void*, int);
 
-void hkbInternal_hks_Parser_parseForBody(Object* apArg1)
+void hkbInternal_hks_Parser_parseForBody(Parser* apArg1)
 {
     apArg1->m20->vf21();
     hkbInternal_hks_Parser_checkExpectedToken(apArg1, 0x400003);
@@ -7168,17 +7168,17 @@ done:
 
 // @f4 0x141a20760
 namespace ns_hkbInternal_hks_Parser_parseRepeat {
-struct Object;
-struct Object2;
+struct Parser;
+struct CompilerParseAcceptor;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x18];
     void* m18; // +0x18
-    Object2* m20; // +0x20
+    CompilerParseAcceptor* m20; // +0x20
 };
 
-struct Object2
+struct CompilerParseAcceptor
 {
     virtual void vf0();
     virtual void vf1();
@@ -7234,7 +7234,7 @@ void hkbInternal_hks_Parser_parseChunk(void*);
 void hkbInternal_hks_Parser_parseConditional(void*);
 void hkbInternal_hks_Parser_checkExectedClosing(void*, int, int, int);
 
-void hkbInternal_hks_Parser_parseRepeat(Object* apArg1, int apArg2)
+void hkbInternal_hks_Parser_parseRepeat(Parser* apArg1, int apArg2)
 {
     apArg1->m20->vf41(apArg2);
     hkbInternal_hks_CompilerLexer_readToken(apArg1->m18);
@@ -7797,36 +7797,36 @@ struct Vtbl
     void (*slot2c8)(void* self);
 };
 
-struct Sub
+struct CompilerParseAcceptor
 {
     Vtbl* vtbl;
 };
 
-struct Object
+struct Parser
 {
     uint8_t unk00[0x18];
-    void* unk18;
-    Sub* unk20;
+    void* m_lexer;
+    CompilerParseAcceptor* m_acceptor;
 };
 
 void hkbInternal_hks_CompilerLexer_readToken(void* obj);
-int hkbInternal_hks_Parser_parseFunctionName(Object* self);
-void hkbInternal_hks_Parser_parseFunctionBody(Object* self, int a, int b);
+int hkbInternal_hks_Parser_parseFunctionName(Parser* self);
+void hkbInternal_hks_Parser_parseFunctionBody(Parser* self, int a, int b);
 
-void hkbInternal_hks_Parser_parseFunction(Object* self, int value)
+void hkbInternal_hks_Parser_parseFunction(Parser* self, int value)
 {
-    Sub* sub = self->unk20;
+    CompilerParseAcceptor* sub = self->m_acceptor;
     sub->vtbl->slot178(sub);
 
-    hkbInternal_hks_CompilerLexer_readToken(self->unk18);
+    hkbInternal_hks_CompilerLexer_readToken(self->m_lexer);
     int result = hkbInternal_hks_Parser_parseFunctionName(self);
 
-    Sub* sub2 = self->unk20;
+    CompilerParseAcceptor* sub2 = self->m_acceptor;
     sub2->vtbl->slot2c8(sub2);
 
     hkbInternal_hks_Parser_parseFunctionBody(self, result, value);
 
-    Sub* sub3 = self->unk20;
+    CompilerParseAcceptor* sub3 = self->m_acceptor;
     sub3->vtbl->slot180(sub3, value);
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseFunction
@@ -8100,16 +8100,16 @@ void hkbInternal_hks_Parser_parseReturn(Parser* self)
 
 // @f4 0x141a20e40
 namespace ns_hkbInternal_hks_Parser_parseBreak {
-struct Object;
-struct Object2;
+struct Parser;
+struct CompilerParseAcceptor;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    CompilerParseAcceptor* m20; // +0x20
 };
 
-struct Object2
+struct CompilerParseAcceptor
 {
     virtual void vf0();
     virtual void vf1();
@@ -8187,7 +8187,7 @@ struct Object2
 };
 
 
-void hkbInternal_hks_Parser_parseBreak(Object* apArg1)
+void hkbInternal_hks_Parser_parseBreak(Parser* apArg1)
 {
     apArg1->m20->vf72();
 }
@@ -8204,29 +8204,29 @@ struct Vtbl
     void (*unk488)(void* self);
 };
 
-struct Object
+struct CompilerParseAcceptor
 {
     Vtbl* vtbl;
 };
 
-struct Owner
+struct Parser
 {
     uint8_t unk00[0x18];
     void* unk18;
-    Object* unk20;
+    CompilerParseAcceptor* unk20;
 };
 
 void hkbInternal_hks_CompilerLexer_readToken(void* p);
 void hkbInternal_hks_Parser_checkCurrentToken(Self*,int);
 void* hkbInternal_hks_CompilerLexer_getCurrentToken(void* p);
-void hkbInternal_hks_Parser_parseConstructor(Owner* self);
+void hkbInternal_hks_Parser_parseConstructor(Parser* self);
 
-void hkbInternal_hks_Parser_parseStructConstructor(Owner* self)
+void hkbInternal_hks_Parser_parseStructConstructor(Parser* self)
 {
     hkbInternal_hks_CompilerLexer_readToken(self->unk18);
     hkbInternal_hks_Parser_checkCurrentToken((Self*)self, 0x400022);
 
-    Object* obj = self->unk20;
+    CompilerParseAcceptor* obj = self->unk20;
     Vtbl* vtbl = obj->vtbl;
     void* arg = *(void**)((uint8_t*)hkbInternal_hks_CompilerLexer_getCurrentToken(self->unk18) + 8);
     vtbl->unk480(obj, arg);
@@ -8234,7 +8234,7 @@ void hkbInternal_hks_Parser_parseStructConstructor(Owner* self)
     hkbInternal_hks_CompilerLexer_readToken(self->unk18);
     hkbInternal_hks_Parser_parseConstructor(self);
 
-    Object* obj2 = self->unk20;
+    CompilerParseAcceptor* obj2 = self->unk20;
     Vtbl* vtbl2 = obj2->vtbl;
     vtbl2->unk488(obj2);
 }
@@ -8510,15 +8510,15 @@ void hkbInternal::hks::Parser::parseDefstruct() {
 
 // @f4 0x141a210c0
 namespace ns_hkbInternal_hks_Parser_parsePrefixExpression {
-struct Object;
+struct Parser;
 struct Object2;
-struct Object3;
+struct CompilerParseAcceptor;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x18];
     void* m18; // +0x18
-    Object3* m20; // +0x20
+    CompilerParseAcceptor* m20; // +0x20
 };
 
 struct Object2
@@ -8528,7 +8528,7 @@ struct Object2
     void* m8; // +0x8
 };
 
-struct Object3
+struct CompilerParseAcceptor
 {
     virtual void vf0();
     virtual void vf1();
@@ -8615,7 +8615,7 @@ void hkbInternal_hks_Parser_signalError(void*, const char*);
 void hkbInternal_hks_Parser_parseExpression(void*);
 void hkbInternal_hks_Parser_checkExectedClosing(void*, int, int, int);
 
-void hkbInternal_hks_Parser_parsePrefixExpression(Object* apArg1)
+void hkbInternal_hks_Parser_parsePrefixExpression(Parser* apArg1)
 {
     Object2* result = hkbInternal_hks_CompilerLexer_getCurrentToken(apArg1->m18);
     if (result->m0 != 0x28)
@@ -8647,7 +8647,7 @@ struct Vtbl
     void (*unk268)(void* self, void* arg);
 };
 
-struct Self
+struct Parser
 {
     uint8_t unk00[0x18];
     void* unk18;
@@ -8656,9 +8656,9 @@ struct Self
 
 void hkbInternal_hks_CompilerLexer_readToken(void* p);
 void* hkbInternal_hks_CompilerLexer_getCurrentToken(void* p);
-void hkbInternal_hks_Parser_checkCurrentToken(Self* self, int flags);
+void hkbInternal_hks_Parser_checkCurrentToken(Parser* self, int flags);
 
-void hkbInternal_hks_Parser_parseField(Self* self)
+void hkbInternal_hks_Parser_parseField(Parser* self)
 {
     void* handle = self->unk20;
     (*(Vtbl**)handle)->unk260(handle);
@@ -8678,17 +8678,17 @@ void hkbInternal_hks_Parser_parseField(Self* self)
 
 // @f4 0x141a211f0
 namespace ns_hkbInternal_hks_Parser_parseIndex {
-struct Object;
-struct Object2;
+struct Parser;
+struct CompilerParseAcceptor;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x18];
     void* m18;
-    Object2* m20;
+    CompilerParseAcceptor* m_acceptor;
 };
 
-struct Object2
+struct CompilerParseAcceptor
 {
     virtual void vf0();
     virtual void vf1();
@@ -8777,14 +8777,14 @@ extern "C" void hkbInternal_hks_CompilerLexer_readToken(void*);
 extern "C" void hkbInternal_hks_Parser_parseExpression(void*);
 extern "C" void hkbInternal_hks_Parser_checkExectedClosing(void*, int, int, int);
 
-void hkbInternal_hks_Parser_parseIndex(Object* apArg1)
+void hkbInternal_hks_Parser_parseIndex(Parser* apArg1)
 {
-    Object* __restrict parser = apArg1;
+    Parser* __restrict parser = apArg1;
     unsigned int lineNumber = hkbInternal_hks_CompilerLexer_getLineNumber((&parser->m18)[0]);
     hkbInternal_hks_CompilerLexer_readToken(parser->m18);
-    parser->m20->vf78();
+    parser->m_acceptor->vf78();
     hkbInternal_hks_Parser_parseExpression(parser);
-    parser->m20->vf79();
+    parser->m_acceptor->vf79();
     hkbInternal_hks_Parser_checkExectedClosing(parser, 0x5b, 0x5d, lineNumber);
 }
 }   // namespace ns_hkbInternal_hks_Parser_parseIndex
@@ -9676,16 +9676,16 @@ namespace hkbInternal { namespace hks
 
 // @f4 0x141a21690
 namespace ns_hkbInternal_hks_Parser_parseListField {
-struct Object;
-struct Object2;
+struct Parser;
+struct CompilerParseAcceptor;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    CompilerParseAcceptor* m20; // +0x20
 };
 
-struct Object2
+struct CompilerParseAcceptor
 {
     virtual void vf0();
     virtual void vf1();
@@ -9786,7 +9786,7 @@ struct Object2
 
 void hkbInternal_hks_Parser_parseExpression(void*);
 
-void hkbInternal_hks_Parser_parseListField(Object* apArg1)
+void hkbInternal_hks_Parser_parseListField(Parser* apArg1)
 {
     apArg1->m20->vf93();
     hkbInternal_hks_Parser_parseExpression(apArg1);
@@ -9796,7 +9796,7 @@ void hkbInternal_hks_Parser_parseListField(Object* apArg1)
 
 // @f4 0x141a216d0
 namespace ns_hkbInternal_hks_Parser_parseRecordField {
-struct Interface {
+struct CompilerParseAcceptor {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -9904,22 +9904,22 @@ struct Message {
     void* data;
 };
 
-struct Context {
+struct Parser {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     void* other;
-    Interface* interface;
+    CompilerParseAcceptor* interface;
     void* result;
 };
 
 void* hkbInternal_hks_CompilerLexer_getCurrentToken(void* other);
 void hkbInternal_hks_CompilerLexer_readToken(void* other);
-void hkbInternal_hks_Parser_parseIndex(Context* context);
+void hkbInternal_hks_Parser_parseIndex(Parser* context);
 void hkbInternal_hks_Parser_checkExpectedToken(void*,int);
-void hkbInternal_hks_Parser_parseExpression(Context* context);
+void hkbInternal_hks_Parser_parseExpression(Parser* context);
 
-void hkbInternal_hks_Parser_parseRecordField(Context* context)
+void hkbInternal_hks_Parser_parseRecordField(Parser* context)
 {
     context->interface->unk2f8();
 
@@ -10279,16 +10279,16 @@ unsigned int Parser::parseSubexpression(int limit)
 
 // @f4 0x141a21c80
 namespace ns_hkbInternal_hks_Parser_parseExpression {
-struct Object;
-struct Object2;
+struct Parser;
+struct CompilerParseAcceptor;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    CompilerParseAcceptor* m20; // +0x20
 };
 
-struct Object2
+struct CompilerParseAcceptor
 {
     virtual void vf0();
     virtual void vf1();
@@ -10395,7 +10395,7 @@ struct Object2
 
 void hkbInternal_hks_Parser_parseSubexpression(void*, int);
 
-void hkbInternal_hks_Parser_parseExpression(Object* apArg1)
+void hkbInternal_hks_Parser_parseExpression(Parser* apArg1)
 {
     apArg1->m20->vf99();
     hkbInternal_hks_Parser_parseSubexpression(apArg1, 0);
@@ -10408,7 +10408,7 @@ namespace ns_hkbInternal_hks_Parser_parseSingleExpression {
 // addr: 0x141a21cc0
 // src: reasoned name
 
-struct Task {
+struct Parser {
     char pad00[0x20];
     void* object;
 };
@@ -10421,7 +10421,7 @@ struct Vtable {
 
 extern void hkbInternal_hks_Parser_parseExpression(void* self);
 
-void hkbInternal_hks_Parser_parseSingleExpression(Task* task)
+void hkbInternal_hks_Parser_parseSingleExpression(Parser* task)
 {
     void* object = task->object;
     Vtable* vt = *(Vtable**)object;
@@ -10515,19 +10515,19 @@ struct Token
     int token;
 };
 
-struct Lexer
+struct CompilerLexer
 {
     const Token* hkbInternal_hks_CompilerLexer_getCurrentToken(); // the current token
 };
 
-struct LocalParser
+struct Parser
 {
     char pad[0x18];
-    Lexer* m_lexer;
+    CompilerLexer* m_lexer;
     int hkbInternal_hks_Parser_isFollowBlock() const;
 };
 
-int LocalParser::hkbInternal_hks_Parser_isFollowBlock() const
+int Parser::hkbInternal_hks_Parser_isFollowBlock() const
 {
     switch (m_lexer->hkbInternal_hks_CompilerLexer_getCurrentToken()->token)
     {
@@ -10563,30 +10563,30 @@ void hkbInternal_hks_Parser_signalTokenExpectedError(uint64_t self,uint32_t expe
 
 // @f4 0x141a22000
 namespace ns_hkbInternal_hks_Parser_checkExpectedToken {
-struct Object;
+struct Parser;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_lexer; // +0x18
 };
 
 void hkbInternal_hks_CompilerLexer_readToken(void*);
 void hkbInternal_hks_Parser_checkCurrentToken(void*);
 
-void hkbInternal_hks_Parser_checkExpectedToken(Object* apArg1)
+void hkbInternal_hks_Parser_checkExpectedToken(Parser* apArg1)
 {
     hkbInternal_hks_Parser_checkCurrentToken(apArg1);
-    hkbInternal_hks_CompilerLexer_readToken(apArg1->m18);
+    hkbInternal_hks_CompilerLexer_readToken(apArg1->m_lexer);
 }
 }   // namespace ns_hkbInternal_hks_Parser_checkExpectedToken
 
 // @f4 0x141a22030
 namespace ns_hkbInternal_hks_Parser_checkCurrentToken {
-struct Object;
+struct Parser;
 struct Object2;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x18];
     void* m18; // +0x18
@@ -10600,7 +10600,7 @@ struct Object2
 Object2* hkbInternal_hks_CompilerLexer_getCurrentToken(void*, int);
 void hkbInternal_hks_Parser_signalTokenExpectedError(void*, int);
 
-void hkbInternal_hks_Parser_checkCurrentToken(Object* apArg1, int apArg2)
+void hkbInternal_hks_Parser_checkCurrentToken(Parser* apArg1, int apArg2)
 {
     if ((hkbInternal_hks_CompilerLexer_getCurrentToken(apArg1->m18, apArg2))->m0 != apArg2)
     {
@@ -10713,13 +10713,13 @@ void hkbInternal::hks::Parser::checkExectedClosing(
 
 // @f4 0x141a22160
 namespace ns_hkbInternal_hks_Parser_skipOptionalToken {
-struct Object;
+struct Parser;
 struct Object2;
 
-struct Object
+struct Parser
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_lexer; // +0x18
 };
 
 struct Object2
@@ -10730,10 +10730,10 @@ struct Object2
 void hkbInternal_hks_CompilerLexer_readToken(void*);
 Object2* hkbInternal_hks_CompilerLexer_getCurrentToken(void*, int);
 
-void hkbInternal_hks_Parser_skipOptionalToken(Object* apArg1, int apArg2)
+void hkbInternal_hks_Parser_skipOptionalToken(Parser* apArg1, int apArg2)
 {
-    void* value = apArg1->m18;
-    if ((hkbInternal_hks_CompilerLexer_getCurrentToken(apArg1->m18, apArg2))->m0 == apArg2)
+    void* value = apArg1->m_lexer;
+    if ((hkbInternal_hks_CompilerLexer_getCurrentToken(apArg1->m_lexer, apArg2))->m0 == apArg2)
     {
         hkbInternal_hks_CompilerLexer_readToken(value);
     }
@@ -10744,21 +10744,21 @@ void hkbInternal_hks_Parser_skipOptionalToken(Object* apArg1, int apArg2)
 namespace ns_hkbInternal_hks_Parser_enterLevel {
 void hkbInternal_hks_Parser_signalError(void* context, const char* message);
 
-struct SyntaxLevel
+struct Parser
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t level;
+    uint64_t m_state;
+    uint64_t m_compilerState;
+    uint64_t m_lexer;
+    uint64_t m_acceptor;
+    uint32_t m_numLevels;
 };
 
-void hkbInternal_hks_Parser_enterLevel(SyntaxLevel* context)
+void hkbInternal_hks_Parser_enterLevel(Parser* context)
 {
-    if (context->level > 0x7f)
+    if (context->m_numLevels > 0x7f)
         hkbInternal_hks_Parser_signalError(context, "chunk has too many syntax levels");
-    context->level++;
+    context->m_numLevels++;
 }
 }   // namespace ns_hkbInternal_hks_Parser_enterLevel
 
@@ -10838,18 +10838,18 @@ CodeGenerator::CodeGenerator(lua_State* s,CompilerStateInterface* stateInterface
 
 // @f4 0x141a223c0
 namespace ns_hkbInternal_hks_CodeGenerator_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct CodeGenerator;
+struct lua_State;
+struct HksGlobal;
 struct Object4;
 struct Object5;
 struct Object6;
 
-struct Object
+struct CodeGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    lua_State* m10; // +0x10
     void* m18; // +0x18
     uint8_t pad20[0x30];
     unsigned char m50; // +0x50
@@ -10861,13 +10861,13 @@ struct Object
     unsigned char m560; // +0x560
 };
 
-struct Object2
+struct lua_State
 {
     uint8_t pad0[0x10];
-    Object3* m10; // +0x10
+    HksGlobal* m10; // +0x10
 };
 
-struct Object3
+struct HksGlobal
 {
     uint8_t pad0[0x150];
     void* m150; // +0x150
@@ -10897,7 +10897,7 @@ void hkbInternal_hks_MemoryManager_release(void*, void*, int, int);
 void hkbInternal_hks_HksDynamicDestructVector_dtor_ConstructorState(void*);
 void hkbInternal_hks_HksDynamicDestructVector_dtor_FunctionGenerationState_4(void*, void*);
 
-void* hkbInternal_hks_CodeGenerator_dtor(Object* apArg1)
+void* hkbInternal_hks_CodeGenerator_dtor(CodeGenerator* apArg1)
 {
     apArg1->m0 = hkbInternal_hks_CodeGenerator_vftable;
     void* value = apArg1->m10->m10;
@@ -10995,28 +10995,28 @@ void hkbInternal_hks_CodeGenerator_markMethods(__int64 obj, __int64 value)
 
 // @f4 0x141a225b0
 namespace ns_hkbInternal_hks_CodeGenerator_onParseStart {
-struct Object;
-struct Object2;
-struct Object3;
+struct CodeGenerator;
+struct lua_State;
+struct HksGlobal;
 struct Object4;
 
-struct Object
+struct CodeGenerator
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    lua_State* m10; // +0x10
     uint8_t pad18[0x24];
     int m3c; // +0x3c
     uint8_t pad40[0x520];
     unsigned char m560; // +0x560
 };
 
-struct Object2
+struct lua_State
 {
     uint8_t pad0[0x10];
-    Object3* m10; // +0x10
+    HksGlobal* m10; // +0x10
 };
 
-struct Object3
+struct HksGlobal
 {
     uint8_t pad0[0x1a8];
     unsigned char m1a8; // +0x1a8
@@ -11029,13 +11029,13 @@ struct Object4
 };
 
 void* hkbInternal_hks_StringTable_internPinned(void*, void*, const char*, int);
-void hkbInternal_hks_CodeGenerator_FunctionGenerationState_ctor(void*, void*, Object*, void*);
+void hkbInternal_hks_CodeGenerator_FunctionGenerationState_ctor(void*, void*, CodeGenerator*, void*);
 void hkbInternal_hks_CodeGenerator_FunctionGenerationState_pushConstantsHash(Object4*);
-Object4* hkbInternal_hks_CodeGenerator_getTopFun(Object*);
-void hkbInternal_hks_CodeGenerator_appendCodeABC(Object*, int, int, int, int);
+Object4* hkbInternal_hks_CodeGenerator_getTopFun(CodeGenerator*);
+void hkbInternal_hks_CodeGenerator_appendCodeABC(CodeGenerator*, int, int, int, int);
 void* hkbInternal_hks_HksDynamicVector_increment_FunctionGenerationState_4(void*);
 
-void hkbInternal_hks_CodeGenerator_onParseStart(Object* apArg1)
+void hkbInternal_hks_CodeGenerator_onParseStart(CodeGenerator* apArg1)
 {
     void* result = hkbInternal_hks_StringTable_internPinned(&apArg1->m10->m10->m1a8, apArg1->m10, "(main chunk)", 0xc);
     void* result2 = hkbInternal_hks_HksDynamicVector_increment_FunctionGenerationState_4(&apArg1->m560);
@@ -11131,12 +11131,12 @@ void hkbInternal_hks_CodeGenerator_onLeaveBlock(void)
 
 // @f4 0x141a226e0
 namespace ns_hkbInternal_hks_CodeGenerator_onIfBranch {
-struct Obj
+struct CodeGenerator
 {
     void hkbInternal_hks_CodeGenerator_onIfBranch();
 };
 
-void Obj::hkbInternal_hks_CodeGenerator_onIfBranch()
+void CodeGenerator::hkbInternal_hks_CodeGenerator_onIfBranch()
 {
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onIfBranch
@@ -11171,12 +11171,12 @@ void hkbInternal_hks_CodeGenerator_onIfThenStart(void* apArg1)
 
 // @f4 0x141a22730
 namespace ns_hkbInternal_hks_CodeGenerator_onIfThenEnd {
-struct Obj
+struct CodeGenerator
 {
     void hkbInternal_hks_CodeGenerator_onIfThenEnd();
 };
 
-void Obj::hkbInternal_hks_CodeGenerator_onIfThenEnd()
+void CodeGenerator::hkbInternal_hks_CodeGenerator_onIfThenEnd()
 {
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onIfThenEnd
@@ -11441,21 +11441,21 @@ struct GlobalState {
     Stats* stats;
 };
 
-struct VirtualObject {
+struct CompilerStateInterface {
     virtual int32_t unk00();
     virtual int32_t unk08();
     virtual int32_t unk10();
     virtual int32_t unk18();
 };
 
-struct Self {
+struct CodeGenerator {
     uint8_t unk00[0x20];
-    VirtualObject* subObject;
+    CompilerStateInterface* subObject;
 };
 Target* hkbInternal_hks_CodeGenerator_getTopFun(Target*);
-int32_t hkbInternal_hks_CodeGenerator_emitCurrentLabel(Self* self);
+int32_t hkbInternal_hks_CodeGenerator_emitCurrentLabel(CodeGenerator* self);
 
-void hkbInternal_hks_CodeGenerator_onWhileConditionStart(Self* self)
+void hkbInternal_hks_CodeGenerator_onWhileConditionStart(CodeGenerator* self)
 {
     Stats* stats = reinterpret_cast<GlobalState*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(self)))->stats;
     stats->value8 = hkbInternal_hks_CodeGenerator_emitCurrentLabel(self);
@@ -11474,12 +11474,12 @@ void hkbInternal_hks_CodeGenerator_onWhileConditionEnd(void* apArg1)
 
 // @f4 0x141a22a10
 namespace ns_hkbInternal_hks_CodeGenerator_onWhileBodyStart {
-struct Obj
+struct CodeGenerator
 {
     void hkbInternal_hks_CodeGenerator_onWhileBodyStart();
 };
 
-void Obj::hkbInternal_hks_CodeGenerator_onWhileBodyStart()
+void CodeGenerator::hkbInternal_hks_CodeGenerator_onWhileBodyStart()
 {
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onWhileBodyStart
@@ -11873,60 +11873,60 @@ void hkbInternal_hks_CodeGenerator_onForNumericIterator(void* owner, void* name)
 
 // @f4 0x141a22dd0
 namespace ns_hkbInternal_hks_CodeGenerator_onForNumericInitValueStart {
-struct Obj
+struct CodeGenerator
 {
     void hkbInternal_hks_CodeGenerator_onForNumericInitValueStart();
 };
 
-void Obj::hkbInternal_hks_CodeGenerator_onForNumericInitValueStart()
+void CodeGenerator::hkbInternal_hks_CodeGenerator_onForNumericInitValueStart()
 {
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onForNumericInitValueStart
 
 // @f4 0x141a22de0
 namespace ns_hkbInternal_hks_CodeGenerator_onForNumericInitValueEnd {
-struct Obj
+struct CodeGenerator
 {
     void hkbInternal_hks_CodeGenerator_onForNumericInitValueEnd();
 };
 
-void Obj::hkbInternal_hks_CodeGenerator_onForNumericInitValueEnd()
+void CodeGenerator::hkbInternal_hks_CodeGenerator_onForNumericInitValueEnd()
 {
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onForNumericInitValueEnd
 
 // @f4 0x141a22df0
 namespace ns_hkbInternal_hks_CodeGenerator_onForNumericLimitValueStart {
-struct Obj
+struct CodeGenerator
 {
     void hkbInternal_hks_CodeGenerator_onForNumericLimitValueStart();
 };
 
-void Obj::hkbInternal_hks_CodeGenerator_onForNumericLimitValueStart()
+void CodeGenerator::hkbInternal_hks_CodeGenerator_onForNumericLimitValueStart()
 {
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onForNumericLimitValueStart
 
 // @f4 0x141a22e00
 namespace ns_hkbInternal_hks_CodeGenerator_onForNumericLimitValueEnd {
-struct Obj
+struct CodeGenerator
 {
     void hkbInternal_hks_CodeGenerator_onForNumericLimitValueEnd();
 };
 
-void Obj::hkbInternal_hks_CodeGenerator_onForNumericLimitValueEnd()
+void CodeGenerator::hkbInternal_hks_CodeGenerator_onForNumericLimitValueEnd()
 {
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onForNumericLimitValueEnd
 
 // @f4 0x141a22e10
 namespace ns_hkbInternal_hks_CodeGenerator_onForNumericStepValueStart {
-struct Obj
+struct CodeGenerator
 {
     void hkbInternal_hks_CodeGenerator_onForNumericStepValueStart();
 };
 
-void Obj::hkbInternal_hks_CodeGenerator_onForNumericStepValueStart()
+void CodeGenerator::hkbInternal_hks_CodeGenerator_onForNumericStepValueStart()
 {
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onForNumericStepValueStart
@@ -12161,12 +12161,12 @@ void CodeGenerator::onForListIteratorsStart()
 
 // @f4 0x141a23000
 namespace ns_hkbInternal_hks_CodeGenerator_onForListIteratorsEnd {
-struct Obj
+struct CodeGenerator
 {
     void hkbInternal_hks_CodeGenerator_onForListIteratorsEnd();
 };
 
-void Obj::hkbInternal_hks_CodeGenerator_onForListIteratorsEnd()
+void CodeGenerator::hkbInternal_hks_CodeGenerator_onForListIteratorsEnd()
 {
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onForListIteratorsEnd
@@ -12201,17 +12201,17 @@ void hkbInternal_hks_CodeGenerator_onForListIterator(void* self, void* arg)
 
 // @f4 0x141a23070
 namespace ns_hkbInternal_hks_CodeGenerator_onForListIterSourceStart {
-struct Object;
+struct CodeGenerator;
 struct Object2;
-struct Object3;
+struct CompilerStateInterface;
 struct Object4;
 
-struct Object
+struct CodeGenerator
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
     uint8_t pad18[0x8];
-    Object3* m20; // +0x20
+    CompilerStateInterface* m20; // +0x20
 };
 
 struct Object2
@@ -12222,7 +12222,7 @@ struct Object2
     unsigned char m17c0; // +0x17c0
 };
 
-struct Object3
+struct CompilerStateInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -12242,7 +12242,7 @@ void hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_ctor(voi
 void hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(void*);
 void* hkbInternal_hks_HksDynamicVector_increment_ExpListEntry(void*);
 
-void hkbInternal_hks_CodeGenerator_onForListIterSourceStart(Object* apArg1)
+void hkbInternal_hks_CodeGenerator_onForListIterSourceStart(CodeGenerator* apArg1)
 {
     Object2* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     Object4* value2 = result->m1798;
@@ -12468,12 +12468,12 @@ void hkbInternal_hks_CodeGenerator_onRepeatEnd(void* self) {
 
 // @f4 0x141a232a0
 namespace ns_hkbInternal_hks_CodeGenerator_onRepeatBodyStart {
-struct Obj
+struct CodeGenerator
 {
     void hkbInternal_hks_CodeGenerator_onRepeatBodyStart();
 };
 
-void Obj::hkbInternal_hks_CodeGenerator_onRepeatBodyStart()
+void CodeGenerator::hkbInternal_hks_CodeGenerator_onRepeatBodyStart()
 {
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onRepeatBodyStart
@@ -12487,12 +12487,12 @@ void hkBaseObject::hkbInternal_hks_CodeGenerator_onRepeatBodyEnd() {}
 
 // @f4 0x141a232c0
 namespace ns_hkbInternal_hks_CodeGenerator_onRepeatConditionalStart {
-struct Obj
+struct CodeGenerator
 {
     void hkbInternal_hks_CodeGenerator_onRepeatConditionalStart();
 };
 
-void Obj::hkbInternal_hks_CodeGenerator_onRepeatConditionalStart()
+void CodeGenerator::hkbInternal_hks_CodeGenerator_onRepeatConditionalStart()
 {
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onRepeatConditionalStart
@@ -12637,10 +12637,10 @@ void CodeGenerator::onFunctionEnd(unsigned int lineNumber)
 
 // @f4 0x141a23380
 namespace ns_hkbInternal_hks_CodeGenerator_onFunctionFirstName {
-struct Object;
+struct CodeGenerator;
 struct Object2;
 
-struct Object
+struct CodeGenerator
 {
     uint8_t pad0[0x4d8];
     unsigned char m4d8; // +0x4d8
@@ -12656,7 +12656,7 @@ void* hkbInternal_hks_CodeGenerator_getTopExp(void*);
 void hkbInternal_hks_CodeGenerator_resolveVariable(void*, void*, void*);
 Object2* hkbInternal_hks_HksDynamicVector_increment_NamePart(void*, void*);
 
-void hkbInternal_hks_CodeGenerator_onFunctionFirstName(Object* apArg1, void* apArg2)
+void hkbInternal_hks_CodeGenerator_onFunctionFirstName(CodeGenerator* apArg1, void* apArg2)
 {
     Object2* result = hkbInternal_hks_HksDynamicVector_increment_NamePart(&apArg1->m4d8, apArg2);
     if (result != 0)
@@ -12704,10 +12704,10 @@ void hkbInternal_hks_CodeGenerator_onFunctionNameParsed(void)
 
 // @f4 0x141a23460
 namespace ns_hkbInternal_hks_CodeGenerator_onFunctionNeedsSelf {
-struct Object;
+struct CodeGenerator;
 struct Object2;
 
-struct Object
+struct CodeGenerator
 {
     uint8_t pad0[0x4d8];
     unsigned char m4d8; // +0x4d8
@@ -12723,7 +12723,7 @@ void* hkbInternal_hks_CodeGenerator_getTopExp(void*);
 void hkbInternal_hks_CodeGenerator_generateField(void*, void*, void*);
 Object2* hkbInternal_hks_HksDynamicVector_increment_NamePart(void*, void*);
 
-void hkbInternal_hks_CodeGenerator_onFunctionNeedsSelf(Object* apArg1, void* apArg2)
+void hkbInternal_hks_CodeGenerator_onFunctionNeedsSelf(CodeGenerator* apArg1, void* apArg2)
 {
     Object2* result = hkbInternal_hks_HksDynamicVector_increment_NamePart(&apArg1->m4d8, apArg2);
     if (result != 0)
@@ -12821,16 +12821,16 @@ struct StateBlock
     uint32_t unkF60;
 };
 
-struct Owner
+struct CodeGenerator
 {
     uint8_t unk00[0x10];
 };
 
 extern uint8_t str_arg;
 Target* hkbInternal_hks_CodeGenerator_getTopFun(Target*);
-void hkbInternal_hks_CodeGenerator_createLocalVariable_char(Owner* owner, uint8_t* data, uint32_t count, int index, uint64_t extra);
+void hkbInternal_hks_CodeGenerator_createLocalVariable_char(CodeGenerator* owner, uint8_t* data, uint32_t count, int index, uint64_t extra);
 
-void hkbInternal_hks_CodeGenerator_onFunctionParamVararg(Owner* owner)
+void hkbInternal_hks_CodeGenerator_onFunctionParamVararg(CodeGenerator* owner)
 {
     StateBlock* state = reinterpret_cast<StateBlock*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(owner)));
     uint32_t count = state->unkF60;
@@ -12953,17 +12953,17 @@ void CodeGenerator_a236c0::onFunctionBodyStart()
 
 // @f4 0x141a237b0
 namespace ns_hkbInternal_hks_CodeGenerator_onFunctionBodyEnd {
-struct Object;
-struct Object2;
+struct CodeGenerator;
+struct CompilerStateInterface;
 struct Object3;
 
-struct Object
+struct CodeGenerator
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    CompilerStateInterface* m20; // +0x20
 };
 
-struct Object2
+struct CompilerStateInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -12979,7 +12979,7 @@ struct Object3
 
 Object3* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 
-Object3* hkbInternal_hks_CodeGenerator_onFunctionBodyEnd(Object* apArg1)
+Object3* hkbInternal_hks_CodeGenerator_onFunctionBodyEnd(CodeGenerator* apArg1)
 {
     int result = apArg1->m20->vf3();
     Object3* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
@@ -13231,10 +13231,10 @@ void hkbInternal_hks_CodeGenerator_onLocalDefStart(uint64_t self)
 
 // @f4 0x141a23a50
 namespace ns_hkbInternal_hks_CodeGenerator_onLocalDefEnd {
-struct Object;
+struct CodeGenerator;
 struct Object2;
 
-struct Object
+struct CodeGenerator
 {
     uint8_t pad0[0x7dec];
     int m7dec; // +0x7dec
@@ -13261,7 +13261,7 @@ void hkbInternal_hks_HksDynamicVector_decrement_ExpDescription(void*);
 void hkbInternal_hks_HksDynamicVector_decrement_ExpListEntry(void*);
 void hkbInternal_hks_HksDynamicVector_reset(void*);
 
-void hkbInternal_hks_CodeGenerator_onLocalDefEnd(Object* apArg1)
+void hkbInternal_hks_CodeGenerator_onLocalDefEnd(CodeGenerator* apArg1)
 {
     Object2* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_CodeGenerator_fixExpressionForAssignment(apArg1, result->m17b0, apArg1->m7dec);
@@ -13423,25 +13423,25 @@ void CodeGenerator::onLocalDefAssignmentEnd(unsigned int count) { numExpressions
 // @f4 0x141a23d40
 namespace ns_hkbInternal_hks_CodeGenerator_onLocalDefNoAssignment {
 struct Object;
-struct Object2;
+struct CodeGenerator;
 
 struct Object
 {
     int m0; // +0x0
 };
 
-struct Object2
+struct CodeGenerator
 {
     uint8_t pad0[0x7dec];
-    int m7dec; // +0x7dec
+    int m_assignmentNumExpressions; // +0x7dec
 };
 
 Object* hkbInternal_hks_CodeGenerator_getTopExp(void*);
 
-void hkbInternal_hks_CodeGenerator_onLocalDefNoAssignment(Object2* apArg1)
+void hkbInternal_hks_CodeGenerator_onLocalDefNoAssignment(CodeGenerator* apArg1)
 {
     hkbInternal_hks_CodeGenerator_getTopExp(apArg1)->m0 = 0;
-    apArg1->m7dec = 0;
+    apArg1->m_assignmentNumExpressions = 0;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onLocalDefNoAssignment
 

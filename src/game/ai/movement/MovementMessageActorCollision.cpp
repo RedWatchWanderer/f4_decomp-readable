@@ -22,15 +22,15 @@ MovementMessageActorCollision::MovementMessageActorCollision() : m10(0) {}
 
 // @f4 0x140f3b160
 namespace ns_MovementMessageActorCollision_ctor_BSPointerHandle {
-struct Object;
+struct MovementMessageActorCollision;
 struct Arg1;
 
-struct Object
+struct MovementMessageActorCollision
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int uiRefCount;
 	char pad0c[0x4];
-	unsigned int u10;
+	unsigned int hOtherActor;
 };
 
 struct Arg1
@@ -40,11 +40,11 @@ struct Arg1
 
 extern void* MovementMessageActorCollision_vftable[];
 
-Object* MovementMessageActorCollision_ctor(Object* apThis, Arg1* apArg1)
+MovementMessageActorCollision* MovementMessageActorCollision_ctor(MovementMessageActorCollision* apThis, Arg1* apArg1)
 {
-	apThis->u8 = 0;
+	apThis->uiRefCount = 0;
 	apThis->pVtable = MovementMessageActorCollision_vftable;
-	apThis->u10 = apArg1->u0;
+	apThis->hOtherActor = apArg1->u0;
 	return apThis;
 }
 }   // namespace ns_MovementMessageActorCollision_ctor_BSPointerHandle

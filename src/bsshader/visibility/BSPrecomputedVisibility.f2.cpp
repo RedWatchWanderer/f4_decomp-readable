@@ -17,20 +17,20 @@
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome {
 extern "C" void Umbra_Tome_getBounds(void* self, void* out1, void* out2);
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct Cls {
+struct CellVisibilityData {
     uint8_t unk00[8];
-    void* ptr08;
+    void* pUmbraTome;
 };
 
-extern "C" bool BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome(Cls* self, const Vec3* point)
+extern "C" bool BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome(CellVisibilityData* self, const NiPoint3* point)
 {
-    void* p = self->ptr08;
+    void* p = self->pUmbraTome;
     if (p != nullptr) {
         float minv[4];
         float maxv[4];

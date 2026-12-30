@@ -79,7 +79,7 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 
 class Unknown_Arg;
 
-class VirtualMachine
+class IVirtualMachine
 {
 public:
     virtual void Unk00() = 0;
@@ -201,9 +201,9 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
 bool GameScript_InventoryEventHandler_ValidInventoryFilter(Unknown* handler, Unknown_Arg* argument);
 void GameScript_InventoryEventHandler_AddInventoryEventFilter(Unknown* handler, Unknown_Ref* ref, Unknown_Arg* argument);
-void GameScript_LogFormError_TESForm(Unknown_Arg* argument, const char* text, VirtualMachine* vm, uint32_t stackID, uint32_t severity);
+void GameScript_LogFormError_TESForm(Unknown_Arg* argument, const char* text, IVirtualMachine* vm, uint32_t stackID, uint32_t severity);
 
-void GameScript_mem_ScriptObject_AddInventoryEventFilter(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object, Unknown_Arg* argument)
+void GameScript_mem_ScriptObject_AddInventoryEventFilter(IVirtualMachine* vm, uint32_t stackID, Unknown_Object* object, Unknown_Arg* argument)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(object) != expected) {
@@ -594,9 +594,9 @@ public:
 };
 
 // Lookup key: a form identifier and a name.
-struct Unknown_Key
+struct AnimEvent
 {
-    Unknown_Key(uint32_t formID, const BSFixedString& name) : formID(formID), name(name) {}
+    AnimEvent(uint32_t formID, const BSFixedString& name) : formID(formID), name(name) {}
 
     uint32_t formID;
     BSFixedString name;
@@ -604,7 +604,7 @@ struct Unknown_Key
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
-bool GameScript_AnimCallbackMgr_AddEvent(Unknown* handler, const Unknown_Key& key, Unknown_Ref& ref);
+bool GameScript_AnimCallbackMgr_AddEvent(Unknown* handler, const AnimEvent& key, Unknown_Ref& ref);
 
 class Unknown_TypeSource
 {
@@ -630,7 +630,7 @@ bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(VirtualMachine* vm, u
     if (BSScript_Object_GetHandle(object) != expected) {
         if (form) {
             Unknown_Ref ref(object);
-            result = GameScript_AnimCallbackMgr_AddEvent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, Unknown_Key(form->formID, name), ref);
+            result = GameScript_AnimCallbackMgr_AddEvent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, AnimEvent(form->formID, name), ref);
         } else {
             BSScript_IVirtualMachine_PostErrorToLogger_char_57(vm, str_Cannot_register_for_an_animation_event_o, stackID, 2);
         }
@@ -4521,9 +4521,9 @@ public:
 };
 
 // Lookup key: a form identifier and a name.
-struct Unknown_Key
+struct AnimEvent
 {
-    Unknown_Key(uint32_t formID, const BSFixedString& name) : formID(formID), name(name) {}
+    AnimEvent(uint32_t formID, const BSFixedString& name) : formID(formID), name(name) {}
 
     uint32_t formID;
     BSFixedString name;
@@ -4531,13 +4531,13 @@ struct Unknown_Key
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
-void GameScript_AnimCallbackMgr_RemoveEvent(Unknown* handler, const Unknown_Key& key, Unknown_Ref& ref);
+void GameScript_AnimCallbackMgr_RemoveEvent(Unknown* handler, const AnimEvent& key, Unknown_Ref& ref);
 
 void GameScript_mem_ScriptObject_UnregisterForAnimationEvent(VirtualMachine* vm, uint32_t stackID, Unknown_Object* object, Unknown_Form* form, const BSFixedString& name)
 {
     if (form) {
         Unknown_Ref ref(object);
-        GameScript_AnimCallbackMgr_RemoveEvent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, Unknown_Key(form->formID, name), ref);
+        GameScript_AnimCallbackMgr_RemoveEvent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, AnimEvent(form->formID, name), ref);
     } else {
         CachedErrorMessageString message(str_Cannot_unregister_for_an_animation_event);
         vm->ReportError(&message, stackID, 2);
@@ -5779,7 +5779,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -5845,7 +5845,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -5886,7 +5886,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -5952,7 +5952,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_58_uint(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_58_uint(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -5993,7 +5993,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -6059,7 +6059,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_62(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_62(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -6100,7 +6100,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -6166,7 +6166,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_63(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_63(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -6207,7 +6207,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -6273,7 +6273,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_65_uint(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_65_uint(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -6314,7 +6314,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -6380,7 +6380,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_75(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_75(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -6421,7 +6421,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -6487,7 +6487,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9581e4b0(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9581e4b0(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -6528,7 +6528,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -6594,7 +6594,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ef55d7a0(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ef55d7a0(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);

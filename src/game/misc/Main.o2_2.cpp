@@ -218,7 +218,7 @@ int Main_lambda_f5be4cdf_operator_call(void* self, Owner6* obj)
 // @f4 0x140d35be0
 namespace ns_Main_lambda_f5be4cdf_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -229,7 +229,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int Main_lambda_f5be4cdf_helper_func_cdecl(Closable221* self)
+int Main_lambda_f5be4cdf_helper_func_cdecl(BGSBaseAlias* self)
 {
     if (self != NULL) {
         self->close();
@@ -310,14 +310,14 @@ extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_BGSStoryManager_QBuffer_cBuffer
 extern "C" uint64_t BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_BGSStoryTeller_QBuffer_cBuffer;
 
-struct GatherData {
-    uint32_t unk00;
-    uint64_t unk08;
+struct NiUpdateData {
+    uint32_t fTime;
+    uint64_t pCamera;
     uint64_t unk10;
-    uint32_t unk18;
+    uint32_t FadeNodeDepth;
 };
 
-extern "C" void NiAVObject_Update(SceneNode* node, GatherData* data);
+extern "C" void NiAVObject_Update(SceneNode* node, NiUpdateData* data);
 
 struct Entry {
     uint64_t unk00;
@@ -416,11 +416,11 @@ void Main::InitTES(NiNode* pScene)
 
     {
         context.Enter(0x68);
-        GatherData data;
-        data.unk00 = 0;
-        data.unk08 = 0;
+        NiUpdateData data;
+        data.fTime = 0;
+        data.pCamera = 0;
         data.unk10 = 0;
-        data.unk18 = 0;
+        data.FadeNodeDepth = 0;
         NiAVObject_Update(reinterpret_cast<SceneNode*>(pScene), &data);
         context.Leave();
     }
@@ -855,20 +855,20 @@ extern void* pPlayer_2;
 void ProcessLists_UpdateProcessLists(void* p);
 void PlayerCharacter_UpdateAutoAimActor(void* p, float f, int z);
 
-struct Obj {
+struct Main {
     char pad[0x2a];
-    bool b;
+    bool bFreezeTime;
     char pad2[0x1d0 - 0x2b];
-    bool a;
+    bool bInMenuMode;
     void Main_OnIdle_UpdateProcessLists();
 };
 
-void Obj::Main_OnIdle_UpdateProcessLists() {
-    if (!a && !b) {
+void Main::Main_OnIdle_UpdateProcessLists() {
+    if (!bInMenuMode && !bFreezeTime) {
         ProcessLists_UpdateProcessLists(BSTSingletonSDMBase_pinstanceS_ProcessLists);
         return;
     }
-    if (a || b) {
+    if (bInMenuMode || bFreezeTime) {
         PlayerCharacter_UpdateAutoAimActor(pPlayer_2, 0.0f, 0);
     }
 }
@@ -1216,14 +1216,14 @@ extern "C" float fCellAppTime;
 extern "C" float BGSDestructibleObjectForm_fLastTime;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 
-struct Cls {
+struct Main {
     uint8_t unk00[0x2a];
-    uint8_t unk2a;
+    uint8_t bFreezeTime;
     uint8_t unk2b[0x1d0 - 0x2b];
-    uint8_t unk1d0;
+    uint8_t bInMenuMode;
 };
 
-extern "C" void Main_UpdateNonRenderSafeAITasks(Cls* self)
+extern "C" void Main_UpdateNonRenderSafeAITasks(Main* self)
 {
     TaskQueueInterface_ProcessQueues(TaskQueueInterface_pInstance, fTaskQueueBudgetMS_uValue_str, 8);
     void* r = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
@@ -1239,7 +1239,7 @@ extern "C" void Main_UpdateNonRenderSafeAITasks(Cls* self)
     }
     BGSDestructibleObjectForm_fLastTime = fCellAppTime;
     if (Main_bGameSystemsShouldUpdate != 0) {
-        if (self->unk1d0 != 0 || self->unk2a != 0) {
+        if (self->bInMenuMode != 0 || self->bFreezeTime != 0) {
             CombatManager_UpdateMainThread(BSTSingletonSDMBase_pinstanceS_CombatManager, 1);
             return;
         }
@@ -1252,20 +1252,20 @@ extern "C" void Main_UpdateNonRenderSafeAITasks(Cls* self)
 // @f4 0x140d3b5c0
 namespace ns_Main_RequestQuitGame {
 // An object with a byte flag at +0x24.  src: reasoned name
-struct Object {
+struct Main {
     char unknown000[0x24];
-    uint8_t flag;
+    uint8_t bQuitGame;
 
     void Main_RequestQuitGame();
 };
 
-void InitGameDataThread_WaitFinished(Object* object);
+void InitGameDataThread_WaitFinished(Main* object);
 
 // Runs the shared step, then sets the flag to 1.
-void Object::Main_RequestQuitGame()
+void Main::Main_RequestQuitGame()
 {
     InitGameDataThread_WaitFinished(this);
-    flag = 1;
+    bQuitGame = 1;
 }
 }   // namespace ns_Main_RequestQuitGame
 
@@ -1361,11 +1361,11 @@ void NonActorMagicCaster_Manager_Update(void* target, double value, int mode);
 
 // Stand-in for the class that owns this forwarding routine: `this` is unused,
 // the only explicit argument is the double carried in xmm1.
-struct NotificationForwarder {
+struct Main {
     void Main_HandlePlayerWaitSleep(double value);
 };
 
-void NotificationForwarder::Main_HandlePlayerWaitSleep(double value) {
+void Main::Main_HandlePlayerWaitSleep(double value) {
     Explosion_Manager_Update_float(BSTSingletonSDMBase_pinstanceS_Explosion, value);
     Hazard_Manager_Update_float(BSTSingletonSDMBase_pinstanceS_Hazard, value);
     Projectile_Manager_Update_float(BSTSingletonSDMBase_pinstanceS_Projectile, value);
@@ -1779,12 +1779,12 @@ void Main_CleanUpWorld()
 
 // @f4 0x140d3e270
 namespace ns_Main_DrawGamePause {
-struct GameState
+struct UI
 {
 	char unk000[0x248];
-	bool unk248;
-	bool unk249;
-	bool unk24A;
+	bool bMenuSystemVisible;
+	bool bClosingAllMenus;
+	bool bFreezeFrameScreenshotReady;
 };
 
 struct RenderTarget
@@ -1799,30 +1799,30 @@ struct RenderContext
 	RenderTarget* unk68;
 };
 
-struct RenderManager
+struct ImageSpaceManager
 {
 	char unk00[0x18];
-	RenderContext* unk18;
+	RenderContext* pEffectList_m_pBase;
 };
 
-struct Pair16
+struct NiColorA
 {
 	void* first;
 	void* second;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_GameUIModel;
-extern GameState* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern bool bFreezeFrameForced;
 extern bool bPauseRoutineInitialized;
 extern bool ImageSpaceManager_bEOFEnabled;
-extern Pair16 ImageSpaceEffectFullScreenColor_FullScreenColorA;
-extern RenderManager* ImageSpaceManager_pInstance;
+extern NiColorA ImageSpaceEffectFullScreenColor_FullScreenColorA;
+extern ImageSpaceManager* ImageSpaceManager_pInstance;
 extern char BSGraphics_gRenderer;
 
-bool GameUIModel_GetFaderColor(void* source, Pair16* out);
-bool UI_UseFreezeFrameDuringGamePause(GameState* state);
-void UI_BeginRender(GameState* state);
+bool GameUIModel_GetFaderColor(void* source, NiColorA* out);
+bool UI_UseFreezeFrameDuringGamePause(UI* state);
+void UI_BeginRender(UI* state);
 void DrawWorld_Begin();
 void DrawWorld_NotifyDoneRendering();
 void DrawWorld_Render_UI();
@@ -1834,23 +1834,23 @@ bool JobListManager_CheckState(int mode);
 void BSGraphics_Renderer_Unlock(void* lock);
 void BSGraphics_Renderer_Lock(void* lock);
 void Main_BeginScaleformRender(void* owner);
-void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(RenderManager* manager, int a, int b, int c, void* d);
+void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager* manager, int a, int b, int c, void* d);
 void ImageSpaceManager_Copy(int a, int b);
 
 bool Main_DrawGamePause(void* owner)
 {
-	Pair16 value;
+	NiColorA value;
 	value.first = 0;
 	value.second = 0;
-	if (GameUIModel_GetFaderColor(BSTSingletonSDMBase_pinstanceS_GameUIModel, &value) && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk248 && !bFreezeFrameForced)
+	if (GameUIModel_GetFaderColor(BSTSingletonSDMBase_pinstanceS_GameUIModel, &value) && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->bMenuSystemVisible && !bFreezeFrameForced)
 	{
-		memcpy_s(&ImageSpaceEffectFullScreenColor_FullScreenColorA, sizeof(Pair16), &value, sizeof(Pair16));
-		ImageSpaceManager_pInstance->unk18->unk68->unk08 = true;
+		memcpy_s(&ImageSpaceEffectFullScreenColor_FullScreenColorA, sizeof(NiColorA), &value, sizeof(NiColorA));
+		ImageSpaceManager_pInstance->pEffectList_m_pBase->unk68->unk08 = true;
 	}
 	else
 	{
-		memset(&ImageSpaceEffectFullScreenColor_FullScreenColorA, 0, sizeof(Pair16));
-		ImageSpaceManager_pInstance->unk18->unk68->unk08 = false;
+		memset(&ImageSpaceEffectFullScreenColor_FullScreenColorA, 0, sizeof(NiColorA));
+		ImageSpaceManager_pInstance->pEffectList_m_pBase->unk68->unk08 = false;
 	}
 
 	bool result = UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
@@ -1864,7 +1864,7 @@ bool Main_DrawGamePause(void* owner)
 		}
 		DrawWorld_NotifyDoneRendering();
 		BSThreadStagesManager_SetThreadStage(5);
-		if (bPauseRoutineInitialized && !BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk24A)
+		if (bPauseRoutineInitialized && !BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->bFreezeFrameScreenshotReady)
 		{
 			Main_BeginScaleformRender(owner);
 			DrawWorld_Render_UI();
@@ -1872,7 +1872,7 @@ bool Main_DrawGamePause(void* owner)
 			DrawWorld_ClearSunShadowFocusTargets();
 			ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 9, 1, 1, 0);
 			ImageSpaceManager_Copy(1, 0x36);
-			BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk24A = true;
+			BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->bFreezeFrameScreenshotReady = true;
 			return result;
 		}
 		ImageSpaceManager_Copy(0x36, 1);
@@ -1890,11 +1890,11 @@ bool Main_DrawGamePause(void* owner)
 	else if (bPauseRoutineInitialized)
 	{
 		bool saved = ImageSpaceManager_bEOFEnabled;
-		if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk24A)
+		if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->bFreezeFrameScreenshotReady)
 			saved = true;
 		bPauseRoutineInitialized = false;
 		ImageSpaceManager_bEOFEnabled = saved;
-		BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk24A = false;
+		BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->bFreezeFrameScreenshotReady = false;
 	}
 	return result;
 }
@@ -2796,12 +2796,12 @@ uint64_t Main_lambda_5101354c_operator_call(uint64_t self,int64_t *spref,uint8_t
 
 // @f4 0x140d40cb0
 namespace ns_Main_lambda_5101354c_helper_func_cdecl {
-struct Main_lambda_5101354c_helper_func_cdecl_Marker {
+struct TESObjectCELL {
     char unknown0[0x44];
-    uint8_t kind;
+    uint8_t cCellState;
 };
 
-class Main_lambda_5101354c_helper_func_cdecl_Actor {
+class TESObjectREFR {
 public:
     virtual void Slot000();
     virtual void Slot001();
@@ -2946,13 +2946,13 @@ public:
     virtual void* GetOwner();
 
     char unknownB0[0xb0];
-    Main_lambda_5101354c_helper_func_cdecl_Marker* marker;
+    TESObjectCELL* pParentCell;
     char unknownC0[0x4a];
-    uint8_t mode;
+    uint8_t eModelState;
 };
 
 struct Main_lambda_5101354c_helper_func_cdecl_Holder {
-    Main_lambda_5101354c_helper_func_cdecl_Actor* actor;
+    TESObjectREFR* actor;
 
     int Main_lambda_5101354c_helper_func_cdecl(uint8_t* fallback);
 };
@@ -2962,10 +2962,10 @@ extern uint32_t Main_iSceneIsComplex;
 // Counts the actor when it has an owner or is in mode 1 and carries a kind-8 marker; otherwise raises the fallback flag.
 int Main_lambda_5101354c_helper_func_cdecl_Holder::Main_lambda_5101354c_helper_func_cdecl(uint8_t* fallback)
 {
-    if (actor && (actor->GetOwner() || actor->mode == 1)) {
-        Main_lambda_5101354c_helper_func_cdecl_Marker* current = actor->marker;
+    if (actor && (actor->GetOwner() || actor->eModelState == 1)) {
+        TESObjectCELL* current = actor->pParentCell;
         if (current) {
-            if (current->kind == 8) {
+            if (current->cCellState == 8) {
                 Main_iSceneIsComplex++;
                 return 1;
             }
@@ -4446,18 +4446,18 @@ extern "C" int TES_GetInteriorBufferSize(void* self);
 extern "C" int TES_GetExteriorBufferSize(void* self);
 extern "C" int TESObjectCELL_GetQueuedRefCount(void* self);
 
-struct Cls {
+struct TES {
     uint8_t unk00[0x60];
-    void** unk60;
-    void** unk68;
+    void** pInteriorBuffer;
+    void** pExteriorBuffer;
 };
 
-extern "C" int TES_ForEachBufferedCell_lambda_d5ea5ca5(Cls* self, int** out)
+extern "C" int TES_ForEachBufferedCell_lambda_d5ea5ca5(TES* self, int** out)
 {
     uint32_t i = 0;
     if (TES_GetInteriorBufferSize(self) != 0) {
         do {
-            void* p = self->unk60[i];
+            void* p = self->pInteriorBuffer[i];
             if (p != nullptr) {
                 int* counter = *out;
                 *counter += TESObjectCELL_GetQueuedRefCount(p);
@@ -4468,7 +4468,7 @@ extern "C" int TES_ForEachBufferedCell_lambda_d5ea5ca5(Cls* self, int** out)
     uint32_t j = 0;
     if (TES_GetExteriorBufferSize(self) != 0) {
         do {
-            void* p = self->unk68[j];
+            void* p = self->pExteriorBuffer[j];
             if (p != nullptr) {
                 int* counter = *out;
                 *counter += TESObjectCELL_GetQueuedRefCount(p);
@@ -4482,26 +4482,26 @@ extern "C" int TES_ForEachBufferedCell_lambda_d5ea5ca5(Cls* self, int** out)
 
 // @f4 0x140d439f0
 namespace ns_ProcessLists_ForHighProcessArray_PlayerSleepWaitMovementControllerAdapter {
-class Sink
+class SwitchToLoadedSetControllerFunctor
 {
 public:
     virtual bool unknown000(uint32_t* value);
 };
 
-struct Source
+struct ProcessLists
 {
     uint8_t unknown000[0x40];
-    uint32_t* values;
+    uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unknown048[0x8];
-    uint32_t count;
+    uint32_t HighActorHandleArray_iSize;
 };
 
-void ProcessLists_ForHighProcessArray_PlayerSleepWaitMovementControllerAdapter(Source* object, Sink* sink)
+void ProcessLists_ForHighProcessArray_PlayerSleepWaitMovementControllerAdapter(ProcessLists* object, SwitchToLoadedSetControllerFunctor* sink)
 {
     bool keepGoing = true;
-    for (uint32_t index = 0; index < object->count && keepGoing; ++index)
+    for (uint32_t index = 0; index < object->HighActorHandleArray_iSize && keepGoing; ++index)
     {
-        uint32_t value = object->values[index];
+        uint32_t value = object->HighActorHandleArray_pBuffer[index];
         keepGoing = sink->unknown000(&value);
     }
 }
@@ -5501,7 +5501,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -5514,7 +5514,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_LooksMenuEvent_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -6669,8 +6669,8 @@ extern void* BSTSingletonExplicit_pInstanceS_TESDataHandlerPostBuildFileListSour
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct TESDataHandlerPostBuildFileListSourceEventSourceSpinLock {
-    TESDataHandlerPostBuildFileListSourceEventSourceSpinLock() : owningThread(0), lockCount(0) {}
+struct BSSpinLock {
+    BSSpinLock() : owningThread(0), lockCount(0) {}
     volatile uint32_t owningThread;
     volatile uint32_t lockCount;
 };
@@ -6684,7 +6684,7 @@ struct TESDataHandlerPostBuildFileListSourceSinkArray {
 class TESDataHandlerPostBuildFileListSource {
 public:
     TESDataHandlerPostBuildFileListSource();
-    TESDataHandlerPostBuildFileListSourceEventSourceSpinLock lock;
+    BSSpinLock lock;
     TESDataHandlerPostBuildFileListSourceSinkArray sinks;
     TESDataHandlerPostBuildFileListSourceSinkArray pendingRegisters;
     TESDataHandlerPostBuildFileListSourceSinkArray pendingUnregisters;
@@ -8172,13 +8172,13 @@ extern void* BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowCon
 void BSTArray_dtor_MovementControllerActiveSetDescription_1024(uint8_t* field);
 void BSTArray_dtor_MovementControllerActiveSetDescription_Description(void* object);
 
-struct Object
+struct ActiveSetForAnimationDrivenAllowControlsRotationActorDescription
 {
     uint8_t unknown000[0x110];
     uint8_t unknown110;
 };
 
-void ActiveSetForAnimationDrivenAllowControlsRotationActorDescription_dtor(Object* object)
+void ActiveSetForAnimationDrivenAllowControlsRotationActorDescription_dtor(ActiveSetForAnimationDrivenAllowControlsRotationActorDescription* object)
 {
     BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowControlsRotationActorDescription = 0;
     BSTArray_dtor_MovementControllerActiveSetDescription_1024(&object->unknown110);
@@ -8330,18 +8330,18 @@ void ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescriptio
 
 // @f4 0x140d47b60
 namespace ns_ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_dtor {
-struct RuntimeState {
+struct ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription {
     unsigned char ownerState[0x110];
     void* activeTask;
 };
 
 extern "C" {
-    extern RuntimeState* BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription;
+    extern ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription;
     void BSTArray_dtor_MovementControllerActiveSetDescription_1024(void**);
-    void BSTArray_dtor_MovementControllerActiveSetDescription_Description(RuntimeState*);
+    void BSTArray_dtor_MovementControllerActiveSetDescription_Description(ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription*);
 }
 
-void ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_dtor(RuntimeState* state)
+void ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_dtor(ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription* state)
 {
     BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription = 0;
     BSTArray_dtor_MovementControllerActiveSetDescription_1024(&state->activeTask);
@@ -8416,7 +8416,7 @@ struct InlineRecordArray
     uint32_t count;
 };
 
-struct RecordCache
+struct ActiveSetForMotionDrivenFlightActorDescription
 {
     InlineRecordArray<8> primaryRecords;
     InlineRecordArray<32> secondaryRecords;
@@ -8424,11 +8424,11 @@ struct RecordCache
     void ActiveSetForMotionDrivenFlightActorDescription_dtor();
 };
 
-extern RecordCache* BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription;
+extern ActiveSetForMotionDrivenFlightActorDescription* BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription;
 void BSTArray_dtor_MovementControllerActiveSetDescription_Description(InlineRecordArray<8>* records);
 void BSTArray_dtor_MovementControllerActiveSetDescription_1024(InlineRecordArray<32>* records);
 
-void RecordCache::ActiveSetForMotionDrivenFlightActorDescription_dtor()
+void ActiveSetForMotionDrivenFlightActorDescription::ActiveSetForMotionDrivenFlightActorDescription_dtor()
 {
     BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription = 0;
     BSTArray_dtor_MovementControllerActiveSetDescription_1024(&secondaryRecords);
@@ -8535,7 +8535,7 @@ namespace ns_BGSImpactManager_dtor {
 void BSTArrayBase_dtor(void* base);
 void BSTArrayHeapAllocator_dtor(void* allocator);
 
-struct ItemArray : BSTArrayHeapAllocator {
+struct ImpactDebugDataManager : BSTArrayHeapAllocator {
     BSTArrayBase items;           // 0x10
 
     void Destroy()
@@ -8549,13 +8549,13 @@ struct ItemArray : BSTArrayHeapAllocator {
     }
 };
 
-struct SoundSinks {
+struct BGSImpactManager {
     void* footstepVtable;         // 0x00
     void* combatImpactVtable;     // 0x08
     void* collisionSoundVtable;   // 0x10
     uint8_t unk18[8];
-    void* unk20;                  // 0x20
-    ItemArray items;    // 0x28
+    void* CollisionSoundHistory;                  // 0x20
+    ImpactDebugDataManager items;    // 0x28
 };
 
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -8568,16 +8568,16 @@ extern void* BSTEventSink_BGSCollisionSoundEvent_vftable[];
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 void BSTList_Clear_BGSImpactManager(void** slot);
 
-void BGSImpactManager_dtor(SoundSinks* sinks)
+void BGSImpactManager_dtor(BGSImpactManager* sinks)
 {
     sinks->items.Destroy();
-    BSTList_Clear_BGSImpactManager(&sinks->unk20);
-    void* block = sinks->unk20;
+    BSTList_Clear_BGSImpactManager(&sinks->CollisionSoundHistory);
+    void* block = sinks->CollisionSoundHistory;
     if (block) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(block, false);
-        sinks->unk20 = 0;
+        sinks->CollisionSoundHistory = 0;
     }
     BSTSingletonSDMBase_pinstanceS_BGSImpactManager = 0;
     sinks->collisionSoundVtable = BSTEventSink_BGSCollisionSoundEvent_vftable;
@@ -8658,7 +8658,7 @@ struct Part48 { char data[8]; };
 void BSTScatterTableBase_dtor_RangeLeaderInfo(Part48* part) throw();
 void BSTScatterTableBase_dtor_RangeFollowerInfo(Part18* part) throw();
 
-struct Manager
+struct BGSRangeFormationsSingleton
 {
     void BGSRangeFormationsSingleton_dtor();
 
@@ -8667,10 +8667,10 @@ struct Manager
     Part48 part48;    // 0x48
 };
 
-extern Manager* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
+extern BGSRangeFormationsSingleton* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 
 // Shuts the manager down and clears the global instance pointer.
-void Manager::BGSRangeFormationsSingleton_dtor()
+void BGSRangeFormationsSingleton::BGSRangeFormationsSingleton_dtor()
 {
     BSTScatterTableBase_dtor_RangeLeaderInfo(&part48);
     BSTScatterTableBase_dtor_RangeFollowerInfo(&part18);
@@ -8686,10 +8686,10 @@ struct Array
     BSTArrayBase base;                  // 0x10
 };
 
-struct ArrayOwner
+struct BGSSceneFillerSingleton
 {
     void* unknown00;                    // 0x00
-    Array items;              // 0x08
+    Array SceneFillers;              // 0x08
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
@@ -8698,9 +8698,9 @@ void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase dest
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);   // BSTArrayHeapAllocator destructor (see BSTArray.h)
 
 // Tears down the owner's array and clears the singleton pointer BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton.
-void BGSSceneFillerSingleton_dtor(ArrayOwner* owner)
+void BGSSceneFillerSingleton_dtor(BGSSceneFillerSingleton* owner)
 {
-    Array* items = &owner->items;
+    Array* items = &owner->SceneFillers;
     if (items->allocator.data)
     {
         items->allocator.Deallocate();
@@ -8715,7 +8715,7 @@ void BGSSceneFillerSingleton_dtor(ArrayOwner* owner)
 // @f4 0x140d47f30
 namespace ns_BSAudioInit_dtor {
 // src: reasoned name
-struct First {
+struct BSFixedString {
     char unknown000[1];
 };
 
@@ -8724,23 +8724,23 @@ struct Second {
 };
 
 // An object with members at +0x18 and +0x20.  src: reasoned name
-struct Owner {
+struct BSAudioInit {
     char unknown000[0x18];
-    First first;
+    BSFixedString SystemName;
     char unknown019[0x7];
-    Second second;
+    Second MissingAssetSoundFile;
 
     void BSAudioInit_dtor();
 };
 
 void BSFixedString_dtor(Second* second);
-void BSFixedString_dtor(First* first);
+void BSFixedString_dtor(BSFixedString* first);
 
 // Tears the members down, last first.
-void Owner::BSAudioInit_dtor()
+void BSAudioInit::BSAudioInit_dtor()
 {
-    BSFixedString_dtor(&second);
-    BSFixedString_dtor(&first);
+    BSFixedString_dtor(&MissingAssetSoundFile);
+    BSFixedString_dtor(&SystemName);
 }
 }   // namespace ns_BSAudioInit_dtor
 
@@ -8822,24 +8822,24 @@ void BSTEventSource_InputEnableLayerDestroyedEvent_dtor(void* p) throw();
 void BSTEventSource_OtherEventEnabledEvent_dtor(void* p) throw();
 void BSTEventSource_UserEventEnabledEvent_dtor(void* p) throw();
 
-struct Mgr
+struct BSInputEnableManager
 {
     char pad00[8];
     char partC[0x58];                       // 0x08
     char partB[0x58];                       // 0x60
     char partA[0x78];                       // 0xb8
-    PlainArray plain;             // 0x130
-    CustomArray custom;           // 0x148
-    FixedStringArray names;       // 0x160
+    PlainArray kLayers;             // 0x130
+    CustomArray kLayerWrappers;           // 0x148
+    FixedStringArray kDebugNames;       // 0x160
 
     void BSInputEnableManager_dtor();
 };
 
-void Mgr::BSInputEnableManager_dtor()
+void BSInputEnableManager::BSInputEnableManager_dtor()
 {
-    names.~FixedStringArray();
-    custom.~CustomArray();
-    plain.~PlainArray();
+    kDebugNames.~FixedStringArray();
+    kLayerWrappers.~CustomArray();
+    kLayers.~PlainArray();
     BSTEventSource_InputEnableLayerDestroyedEvent_dtor(partA);
     BSTEventSource_OtherEventEnabledEvent_dtor(partB);
     BSTEventSource_UserEventEnabledEvent_dtor(partC);
@@ -8851,10 +8851,10 @@ void Mgr::BSInputEnableManager_dtor()
 namespace ns_BSPackedTaskQueue_dtor {
 void* memset_2(void* destination, int value, size_t size); // memset (the statically linked CRT copy)
 
-struct Reader;
-void BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor(Reader* reader);
+struct BSPackedTaskQueue;
+void BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor(BSPackedTaskQueue* reader);
 
-struct Reader
+struct BSPackedTaskQueue
 {
     virtual void unk00();
     virtual void unk01();
@@ -8865,7 +8865,7 @@ struct Reader
     void BSPackedTaskQueue_dtor(); // skip to the end
 };
 
-void Reader::BSPackedTaskQueue_dtor()
+void BSPackedTaskQueue::BSPackedTaskQueue_dtor()
 {
     {
         char buffer[0x80];
@@ -8920,16 +8920,16 @@ void HelpMessageManager_Data_dtor(char* self)
 
 // @f4 0x140d48170
 namespace ns_MovementControllerActiveSetDescription_Description_dtor {
-struct Object {
+struct Description {
     uint8_t pad0[0x8];
     uintptr_t vtable;
 };
 
-void BSFixedString_dtor(Object* obj);
+void BSFixedString_dtor(Description* obj);
 
-void MovementControllerActiveSetDescription_Description_dtor(Object* obj)
+void MovementControllerActiveSetDescription_Description_dtor(Description* obj)
 {
-    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
+    BSFixedString_dtor(reinterpret_cast<Description*>(reinterpret_cast<uintptr_t>(obj) + 8));
     BSFixedString_dtor(obj);
 }
 }   // namespace ns_MovementControllerActiveSetDescription_Description_dtor
@@ -8967,11 +8967,11 @@ void HelpMessageManager_dtor(char* self)
 
 // @f4 0x140d48220
 namespace ns_BGSImpactManager_ImpactDebugDataManager_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct ImpactDebugDataManager : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(ImpactDebugDataManager* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void BGSImpactManager_ImpactDebugDataManager_dtor(Arr* self)
+void BGSImpactManager_ImpactDebugDataManager_dtor(ImpactDebugDataManager* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -9141,17 +9141,17 @@ struct HeapArray
     BSTArrayBase base;
 };
 
-struct ItemRegistry
+struct Manager
 {
     uint8_t unknown000[0x8];
-    HeapArray items;
+    HeapArray listData;
 };
 
-extern ItemRegistry* BSTSingletonSDMBase_pinstanceS_Hazard;
+extern Manager* BSTSingletonSDMBase_pinstanceS_Hazard;
 
-void Hazard_Manager_dtor(ItemRegistry* registry)
+void Hazard_Manager_dtor(Manager* registry)
 {
-    registry->~ItemRegistry();
+    registry->~Manager();
     BSTSingletonSDMBase_pinstanceS_Hazard = 0;
 }
 }   // namespace ns_Hazard_Manager_dtor
@@ -9183,17 +9183,17 @@ struct HeapArray
     BSTArrayBase base;
 };
 
-struct ItemRegistry
+struct Manager
 {
     uint8_t unknown000[0x8];
-    HeapArray items;
+    HeapArray listData;
 };
 
-extern ItemRegistry* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
+extern Manager* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
-void NonActorMagicCaster_Manager_dtor(ItemRegistry* registry)
+void NonActorMagicCaster_Manager_dtor(Manager* registry)
 {
-    registry->~ItemRegistry();
+    registry->~Manager();
     BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster = 0;
 }
 }   // namespace ns_NonActorMagicCaster_Manager_dtor
@@ -9208,9 +9208,9 @@ struct Inner {
     void BSTArray_dtor_MovementControllerActiveSetDescription_1024();
 };
 
-struct Object {
+struct MovementControllerActiveSetDescription {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t Arbiters_ExtendedBuffer_Core_Buffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -9249,7 +9249,7 @@ struct Object {
     void MovementControllerActiveSetDescription_dtor();
 };
 
-void Object::MovementControllerActiveSetDescription_dtor()
+void MovementControllerActiveSetDescription::MovementControllerActiveSetDescription_dtor()
 {
     part.BSTArray_dtor_MovementControllerActiveSetDescription_1024();
     BSTArray_dtor_MovementControllerActiveSetDescription_Description();
@@ -9381,17 +9381,17 @@ void ReleaseStorageGroups(StorageRegistry* registry) {
 
 // @f4 0x140d488d0
 namespace ns_SubtitleManager_dtor {
-struct Object;
+struct SubtitleManager;
 
 struct Member8_Object
 {
 	char data[0x20];
 };
 
-struct Object
+struct SubtitleManager
 {
 	char pad00[0x8];
-	Member8_Object k8;
+	Member8_Object SubtitlePriorityArray;
 	Member28_Object k28;
 };
 
@@ -9399,11 +9399,11 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 unsigned __int64 BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(void*);
 unsigned __int64 BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(void*);
 
-void SubtitleManager_dtor(Object* apThis)
+void SubtitleManager_dtor(SubtitleManager* apThis)
 {
 	unsigned __int64 k282 = BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(&apThis->k28);
 	unsigned __int64 v0 = k282;
-	unsigned __int64 r1 = BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(&apThis->k8);
+	unsigned __int64 r1 = BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(&apThis->SubtitlePriorityArray);
 	unsigned __int64 v1 = r1;
 	BSTSingletonSDMBase_pinstanceS_SubtitleManager = 0;
 }
@@ -9415,18 +9415,18 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, vo
 void BSScaleformExternalTexture_dtor(void* value) throw();
 
 // src: community, Scaleform GFx::Value; the managed bit lives in bit 6 of the type.
-struct ScaleformValue_BSScaleformExternalTexture_dtor
+struct BSScaleformExternalTexture
 {
-    ~ScaleformValue_BSScaleformExternalTexture_dtor() throw() { BSScaleformExternalTexture_dtor(this); }
+    ~BSScaleformExternalTexture() throw() { BSScaleformExternalTexture_dtor(this); }
     void* objectInterface;
     uint32_t type;
     uint32_t pad0c;
     void* value;
 };
 
-struct ScaleformValueInline
+struct Value
 {
-    ~ScaleformValueInline() throw()
+    ~Value() throw()
     {
         if (IsManaged())
         {
@@ -9456,8 +9456,8 @@ class UISaveLoadManager : public Singleton
 public:
     virtual ~UISaveLoadManager() throw();
 
-    ScaleformValue_BSScaleformExternalTexture_dtor first;     // 0x10
-    ScaleformValueInline second;            // 0x28
+    BSScaleformExternalTexture first;     // 0x10
+    Value second;            // 0x28
 };
 
 UISaveLoadManager::~UISaveLoadManager() throw()
@@ -9472,13 +9472,13 @@ extern "C" {
     void BSThread_dtor(void* self);
 }
 
-struct HandleContainer {
+struct VMInitThread {
     uint8_t unk00[0x50];
-    void* handle;
+    void* WorkDoneEvent;
 };
 
-void VMInitThread_dtor(HandleContainer* self) {
-    void* handle = self->handle;
+void VMInitThread_dtor(VMInitThread* self) {
+    void* handle = self->WorkDoneEvent;
     typedef int32_t (__stdcall *CloseHandleFunc)(void*);
     CloseHandleFunc CloseHandle = (CloseHandleFunc)imp_CloseHandle[0];
 
@@ -10493,7 +10493,7 @@ struct ItemArray : BSTArrayHeapAllocator {
     }
 };
 
-struct TargetObject {
+struct BGSSceneFillerSingleton {
     void* unk00;
     ItemArray items;
 };
@@ -10504,7 +10504,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
 
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 
-TargetObject* BGSSceneFillerSingleton_scalar_deleting_dtor(TargetObject* object, int flags)
+BGSSceneFillerSingleton* BGSSceneFillerSingleton_scalar_deleting_dtor(BGSSceneFillerSingleton* object, int flags)
 {
     object->items.Destroy();
     BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton = 0;
@@ -10613,21 +10613,21 @@ void* BSInputEnableManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x140d49a70
 namespace ns_BSMaterialManager_scalar_deleting_dtor {
 struct MemoryManager;
-struct PhysicsObject;
+struct BSMaterialManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSMaterialManager_dtor(PhysicsObject* object);
+void BSMaterialManager_dtor(BSMaterialManager* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct PhysicsObject
+struct BSMaterialManager
 {
-    PhysicsObject* BSMaterialManager_scalar_deleting_dtor(uint32_t flags);
+    BSMaterialManager* BSMaterialManager_scalar_deleting_dtor(uint32_t flags);
 };
 
-PhysicsObject* PhysicsObject::BSMaterialManager_scalar_deleting_dtor(uint32_t flags)
+BSMaterialManager* BSMaterialManager::BSMaterialManager_scalar_deleting_dtor(uint32_t flags)
 {
     BSMaterialManager_dtor(this);
     if (flags & 1)
@@ -10857,9 +10857,9 @@ void* ControlMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140d49e20
 namespace ns_HelpMessageManager_Data_scalar_deleting_dtor {
-struct Object;
+struct Data;
 
-struct Object
+struct Data
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -10875,7 +10875,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-void* HelpMessageManager_Data_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* HelpMessageManager_Data_scalar_deleting_dtor(Data* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->m18);
     BSFixedString_dtor(&apArg1->m10);
@@ -11001,9 +11001,9 @@ void* FileFinder_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140d4a010
 namespace ns_HelpMessageManager_scalar_deleting_dtor {
-struct Object;
+struct HelpMessageManager;
 
-struct Object
+struct HelpMessageManager
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
@@ -11019,7 +11019,7 @@ void* BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_dtor(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* HelpMessageManager_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* HelpMessageManager_scalar_deleting_dtor(HelpMessageManager* apArg1, int apArg2)
 {
     BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_dtor(&apArg1->m20, apArg2);
     apArg1->m10 = BSTEventSink_ControlsRemappedEvent_vftable;
@@ -11091,12 +11091,12 @@ void* ScalarDeletingDestructor(BSTreeManager::IQueryCullingCamera* object, unsig
 
 // @f4 0x140d4a130
 namespace ns_InitGameDataThread_scalar_deleting_dtor {
-struct Object;
+struct InitGameDataThread;
 
-struct Object
+struct InitGameDataThread
 {
     uint8_t pad0[0x50];
-    void* m50; // +0x50
+    void* WorkDone; // +0x50
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -11106,9 +11106,9 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSThread_dtor(void*);
 
-void* InitGameDataThread_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* InitGameDataThread_scalar_deleting_dtor(InitGameDataThread* apArg1, int apArg2)
 {
-    CloseHandle(apArg1->m50);
+    CloseHandle(apArg1->WorkDone);
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -11234,9 +11234,9 @@ struct ItemArray : BSTArrayHeapAllocator {
     }
 };
 
-struct Object {
+struct Manager {
     uint64_t unk00;
-    ItemArray array;
+    ItemArray listData;
 };
 
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -11245,9 +11245,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_Hazard;
 
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 
-Object* Hazard_Manager_scalar_deleting_dtor(Object* object, int flags)
+Manager* Hazard_Manager_scalar_deleting_dtor(Manager* object, int flags)
 {
-    object->array.Destroy();
+    object->listData.Destroy();
     BSTSingletonSDMBase_pinstanceS_Hazard = 0;
 
     if ((flags & 1) != 0)
@@ -11286,14 +11286,14 @@ struct ArrayHolder : BSTArrayHeapAllocator {
     }
 };
 
-struct Owner {
+struct Manager {
     void* unk00;
-    ArrayHolder array;
+    ArrayHolder listData;
 };
 
-Owner* NonActorMagicCaster_Manager_scalar_deleting_dtor(Owner* owner, int flags)
+Manager* NonActorMagicCaster_Manager_scalar_deleting_dtor(Manager* owner, int flags)
 {
-    owner->array.Destroy();
+    owner->listData.Destroy();
 
     BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster = 0;
 
@@ -11743,9 +11743,9 @@ void* SubtitleInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140d4a9b0
 namespace ns_SubtitleManager_scalar_deleting_dtor {
-struct Object;
+struct SubtitleManager;
 
-struct Object
+struct SubtitleManager
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -11761,7 +11761,7 @@ void* BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* SubtitleManager_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* SubtitleManager_scalar_deleting_dtor(SubtitleManager* apArg1, int apArg2)
 {
     BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(&apArg1->m28, apArg2);
     BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(&apArg1->m8);
@@ -11817,20 +11817,20 @@ namespace PlayerSleepWaitMovementControllerAdapter
 // @f4 0x140d4aa80
 namespace ns_TESPageCache_scalar_deleting_dtor {
 struct MemoryManager;
-struct SharedResourceOwner;
+struct TESPageCache;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
-void TESPageCache_dtor(SharedResourceOwner* function);
+void TESPageCache_dtor(TESPageCache* function);
 
-struct SharedResourceOwner
+struct TESPageCache
 {
-    SharedResourceOwner* TESPageCache_scalar_deleting_dtor(uint32_t deleteFlags);
+    TESPageCache* TESPageCache_scalar_deleting_dtor(uint32_t deleteFlags);
 };
 
-SharedResourceOwner* SharedResourceOwner::TESPageCache_scalar_deleting_dtor(uint32_t deleteFlags)
+TESPageCache* TESPageCache::TESPageCache_scalar_deleting_dtor(uint32_t deleteFlags)
 {
     TESPageCache_dtor(this);
     if (deleteFlags & 1)
@@ -11992,7 +11992,7 @@ struct ThreadState
     bool running;
 };
 
-struct WorkerThread : ThreadState
+struct VMInitThread : ThreadState
 {
     Handle wakeEvent;
 };
@@ -12004,7 +12004,7 @@ void BSThread_dtor(ThreadState* thread);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-WorkerThread* VMInitThread_scalar_deleting_dtor(WorkerThread* worker, uint32_t deleteFlags)
+VMInitThread* VMInitThread_scalar_deleting_dtor(VMInitThread* worker, uint32_t deleteFlags)
 {
     CloseHandle(worker->wakeEvent);
     BSThread_dtor(worker);

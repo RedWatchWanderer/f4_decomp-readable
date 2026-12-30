@@ -395,7 +395,7 @@ extern bool TaskQueueInterface_bActive;
 extern unsigned int TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
-union BSPackedTaskData {
+union PackedTaskVariantData {
   unsigned int uiValue;
   int iValue;
   float fValue;
@@ -404,7 +404,7 @@ union BSPackedTaskData {
 };
 
 struct BSPackedTask {
-  BSPackedTaskData data[16];
+  PackedTaskVariantData data[16];
 };
 
 class BSPackedTaskQueue {
@@ -594,21 +594,21 @@ struct Request
 };
 
 void TaskQueueInterface_TaskUnpackFunc(Request* request) throw();
-struct Handler
+struct BSPackedTaskQueue
 {
     virtual void Unk00();
     virtual bool Handle(Request* request);
 };
 
-struct Owner
+struct TaskQueueInterface
 {
     char pad00[0x10];
-    Handler* handler;
+    BSPackedTaskQueue* handler;
 
     void TaskQueueInterface_QueueNodeAttach(Object* a, Object* b, uint8_t flagA, uint8_t flagB);
 };
 
-void Owner::TaskQueueInterface_QueueNodeAttach(Object* a, Object* b, uint8_t flagA, uint8_t flagB)
+void TaskQueueInterface::TaskQueueInterface_QueueNodeAttach(Object* a, Object* b, uint8_t flagA, uint8_t flagB)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -742,15 +742,15 @@ struct Msg {
 };
 
 
-struct DispatchTarget {
+struct BSPackedTaskQueue {
 	virtual void unk00();
 	virtual bool unk08(Msg* msg);
 };
 
-struct Dispatcher {
-	uint64_t unk00;
+struct TaskQueueInterface {
+	uint64_t pQueue;
 	uint64_t unk08;
-	DispatchTarget* target;
+	BSPackedTaskQueue* target;
 };
 
 extern uint8_t TaskQueueInterface_bActive;
@@ -759,7 +759,7 @@ extern BSSpinLock ActiveQueueLock;
 extern uint32_t ActiveQueueLock_uiLockCount;
 void TaskQueueInterface_TaskUnpackFunc(Message*);
 
-void TaskQueueInterface_QueueNodeRemoveAllChildren(Dispatcher* dispatcher, RefCounted* payload)
+void TaskQueueInterface_QueueNodeRemoveAllChildren(TaskQueueInterface* dispatcher, RefCounted* payload)
 {
 	if (payload == 0)
 		return;
@@ -1027,11 +1027,11 @@ struct Event
     uint8_t unk10[0x70];
 };
 
-struct Handler
+struct TaskQueueInterface
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* target;
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
+    void* pActiveQueue;
 };
 
 extern uint8_t TaskQueueInterface_bActive;
@@ -1042,7 +1042,7 @@ void memset_2(void* dest, int value, size_t size);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 void TaskQueueInterface_TaskUnpackFunc(Message*);
 
-void TaskQueueInterface_QueueActiveEffectStart(Handler* handler, void* payload)
+void TaskQueueInterface_QueueActiveEffectStart(TaskQueueInterface* handler, void* payload)
 {
     if (payload == 0)
         return;
@@ -1058,7 +1058,7 @@ void TaskQueueInterface_QueueActiveEffectStart(Handler* handler, void* payload)
         if (threadId != GetCurrentThreadId())
         {
             ActiveQueueLock.Lock(0);
-            void* target = handler->target;
+            void* target = handler->pActiveQueue;
             bool handled = (*(bool (__fastcall**)(void*, Event*))(*(uint64_t*)target + 8))(target, &event);
             ActiveQueueLock.Unlock();
             if (handled)
@@ -1187,9 +1187,9 @@ struct Message {
 };
 
 // Reference-counted source object; the counter lives at offset 0x28.
-struct Source {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -1197,21 +1197,21 @@ struct Source {
 };
 
 // The sink interface: the second virtual slot handles a message.
-struct MessageSink {
+struct BSPackedTaskQueue {
     virtual void unk00();
     virtual bool handle(Message* msg);
 };
 
 // The owner keeps its sink at offset 0x10.
-struct MessageOwner {
-    uint64_t unk00;
-    uint64_t unk08;
-    MessageSink* sink;
+struct TaskQueueInterface {
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
+    BSPackedTaskQueue* pActiveQueue;
 };
 
 // Posts a message for a source object, retaining the source.  When the calling
 // thread already owns the processing lock the message is dispatched directly.
-extern "C" void TaskQueueInterface_QueuePickedUpObjectRemoval(MessageOwner* self, Source* source, bool flag)
+extern "C" void TaskQueueInterface_QueuePickedUpObjectRemoval(TaskQueueInterface* self, TESObjectREFR* source, bool flag)
 {
     if (!source)
         return;
@@ -1228,7 +1228,7 @@ extern "C" void TaskQueueInterface_QueuePickedUpObjectRemoval(MessageOwner* self
         uint32_t ownerThread = TaskQueueInterface_ThreadID;
         if (ownerThread != GetCurrentThreadId()) {
             BSSpinLock_Lock(&ActiveQueueLock, 0);
-            handled = self->sink->handle(&msg);
+            handled = self->pActiveQueue->handle(&msg);
             uint32_t count = ActiveQueueLock_uiLockCount;
             uint32_t next = count - 1;
             if (next == 0) {
@@ -1271,21 +1271,21 @@ struct Request
 
 void TaskQueueInterface_TaskUnpackFunc(Request* request) throw();
 
-struct Handler
+struct BSPackedTaskQueue
 {
     virtual void Unk00();
     virtual bool Handle(Request* request);
 };
 
-struct Owner
+struct TaskQueueInterface
 {
     char pad00[0x10];
-    Handler* handler;
+    BSPackedTaskQueue* handler;
 
     void TaskQueueInterface_QueueActorKillAll();
 };
 
-void Owner::TaskQueueInterface_QueueActorKillAll()
+void TaskQueueInterface::TaskQueueInterface_QueueActorKillAll()
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -1330,9 +1330,9 @@ extern unsigned char TaskQueueInterface_bActive;
 extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
-struct LocalActor {
+struct Actor {
     unsigned char beforeHandle[0x28];
-    uint32_t handle;
+    uint32_t m_uiRefCount;
 };
 
 
@@ -1344,7 +1344,7 @@ struct ActorHandle {
 
 struct HandleManagerInterface {
     // BSPointerHandleManagerInterface<Actor>::CreateHandle
-    static ActorHandle BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(LocalActor* apObject);
+    static ActorHandle BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(Actor* apObject);
 };
 
 struct BSPackedTask {
@@ -1363,7 +1363,7 @@ struct BSPackedTaskQueue {
     virtual bool Push(const BSPackedTask& task);
 };
 
-struct LocalTaskQueueInterface {
+struct TaskQueueInterface {
     BSPackedTaskQueue* pQueue;
     BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
@@ -1371,17 +1371,17 @@ struct LocalTaskQueueInterface {
     // TaskQueueInterface::TaskUnpackFunc
     static void TaskQueueInterface_TaskUnpackFunc(const BSPackedTask& task);
 
-    void TaskQueueInterface_QueueActorMeleeAttack(LocalActor* apActor, BGSEquipIndex aEquipIndex, bool abInCombatAttack);
+    void TaskQueueInterface_QueueActorMeleeAttack(Actor* apActor, BGSEquipIndex aEquipIndex, bool abInCombatAttack);
 };
 
-static ActorHandle GetHandle(LocalActor* a)
+static ActorHandle GetHandle(Actor* a)
 {
-    if ((a->handle & 0x3ff) == 0)
+    if ((a->m_uiRefCount & 0x3ff) == 0)
         return ActorHandle(BSUntypedPointerHandle_21_5_hNull);
     return HandleManagerInterface::BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(a);
 }
 
-void LocalTaskQueueInterface::TaskQueueInterface_QueueActorMeleeAttack(LocalActor* apActor, BGSEquipIndex aEquipIndex, bool abInCombatAttack)
+void TaskQueueInterface::TaskQueueInterface_QueueActorMeleeAttack(Actor* apActor, BGSEquipIndex aEquipIndex, bool abInCombatAttack)
 {
     if (!apActor)
         return;
@@ -1500,21 +1500,21 @@ struct Request
 void TaskQueueInterface_TaskUnpackFunc(Request* request) throw();
 uint32_t* TESObjectREFR_GetHandle(void* object, uint32_t* out);
 
-struct Handler
+struct BSPackedTaskQueue
 {
     virtual void Unk00();
     virtual bool Handle(Request* request);
 };
 
-struct Owner
+struct TaskQueueInterface
 {
     char pad00[0x10];
-    Handler* handler;
+    BSPackedTaskQueue* handler;
 
     void TaskQueueInterface_QueueActorStartCombat(void* a, void* b, uint8_t flag);
 };
 
-void Owner::TaskQueueInterface_QueueActorStartCombat(void* a, void* b, uint8_t flag)
+void TaskQueueInterface::TaskQueueInterface_QueueActorStartCombat(void* a, void* b, uint8_t flag)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -1582,39 +1582,39 @@ struct Event {
     uint64_t unk78;
 };
 
-struct RefTarget {
+struct Actor {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Dispatcher {
+struct BSPackedTaskQueue {
     virtual bool unk00(Event* event);
     virtual bool unk08(Event* event);
 };
 
-struct Owner {
-    uint64_t unk00;
-    uint64_t unk08;
-    Dispatcher* dispatcher;
+struct TaskQueueInterface {
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
+    BSPackedTaskQueue* pActiveQueue;
 };
 
-void TaskQueueInterface_QueueGetUpFromKnock(Owner* owner, RefTarget* target)
+void TaskQueueInterface_QueueGetUpFromKnock(TaskQueueInterface* owner, Actor* target)
 {
     Event event;
     memset(&event, 0, 0x80);
     event.type = 0xd;
     event.payload = target;
-    _InterlockedIncrement(&target->refCount);
+    _InterlockedIncrement(&target->m_uiRefCount);
 
     if (TaskQueueInterface_bActive != 0) {
         uint32_t threadId = TaskQueueInterface_ThreadID;
         if (threadId != GetCurrentThreadId()) {
             ActiveQueueLock.Lock(0);
-            Dispatcher* dispatcher = owner->dispatcher;
+            BSPackedTaskQueue* dispatcher = owner->pActiveQueue;
             bool handled = dispatcher->unk08(&event);
             ActiveQueueLock.Unlock();
             if (handled)
@@ -1711,17 +1711,17 @@ void TaskQueueInterface::QueueHavokInit(TESObjectREFR* apRef)
 namespace ns_TaskQueueInterface_QueueHavokRemove {
 struct Message;
 
-struct EventTarget
+struct BSPackedTaskQueue
 {
     virtual void unk00();
     virtual bool unk08(void* event);
 };
 
-struct Object
+struct TaskQueueInterface
 {
-    uint64_t unk00;
+    uint64_t pQueue;
     uint64_t unk08;
-    EventTarget* target;
+    BSPackedTaskQueue* pActiveQueue;
 };
 
 struct Event
@@ -1740,7 +1740,7 @@ void memset_2(void* dest, int value, size_t count);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 void TaskQueueInterface_TaskUnpackFunc(Message*);
 
-void TaskQueueInterface_QueueHavokRemove(Object* source, void* payload)
+void TaskQueueInterface_QueueHavokRemove(TaskQueueInterface* source, void* payload)
 {
     if (payload == 0)
         return;
@@ -1758,7 +1758,7 @@ void TaskQueueInterface_QueueHavokRemove(Object* source, void* payload)
         if (threadId != GetCurrentThreadId())
         {
             ActiveQueueLock.Lock(0);
-            EventTarget* target = source->target;
+            BSPackedTaskQueue* target = source->pActiveQueue;
             bool handled = target->unk08(&event);
             ActiveQueueLock.Unlock();
             if (handled)
@@ -2307,9 +2307,9 @@ struct BSPackedTask {
     uint64_t pad78;
 };
 
-class TaskQueue {
+class BSPackedTaskQueue {
 public:
-    virtual ~TaskQueue();
+    virtual ~BSPackedTaskQueue();
     virtual bool QueueTask(const BSPackedTask& task);
 };
 
@@ -2320,7 +2320,7 @@ extern BSSpinLock ActiveQueueLock;
 class TaskQueueInterface {
 public:
     uint64_t m00, m08;
-    TaskQueue* queue;
+    BSPackedTaskQueue* queue;
 
     static void TaskUnpackFunc(const BSPackedTask& task);
     void QueueHavokConstrainObjectsAndAdd(int32_t a, TESObjectREFR* r1, TESObjectREFR* r2, NiAVObject* o1, NiAVObject* o2, const NiPoint3& p1, const NiPoint3& p2, uint32_t u, float f, bool b);
@@ -2504,13 +2504,13 @@ void TaskQueueInterface::QueueAttachEnchantmentVisuals(TESObjectREFR* apRef) {
 // @f4 0x140d5af30
 namespace ns_TaskQueueInterface_QueueAttachWeapon {
 // An object with an atomic reference count at +0x28.  src: reasoned (lock inc at +0x28)
-struct HandleRefObject28 {
+struct Actor {
     char unk00[0x28];
     volatile long refCount;
 };
 
 // An object with an atomic reference count at +8.  src: reasoned (NiRefObject layout)
-struct RefObject08 {
+struct TBO_InstanceData {
     void* vtable;
     volatile long refCount;
 };
@@ -2518,28 +2518,28 @@ struct RefObject08 {
 // A 16-byte value: a key and a reference-counted object.  src: reasoned (copied as two qwords)
 struct EventTarget {
     uint64_t key;
-    RefObject08* object;
+    TBO_InstanceData* object;
 };
 
 // A 128-byte queued event.  src: reasoned (memset 0x80, type 0x12)
 struct QueuedEvent {
     uint32_t type;
-    HandleRefObject28* source;
+    Actor* source;
     EventTarget target;
     uint32_t value;
     char unk24[0x80 - 0x24];
 };
 
 // Receives events directly when the queue lock is free.  src: reasoned (vtable slot 1 takes the event)
-struct EventSink {
+struct BSPackedTaskQueue {
     virtual void Unk00();
     virtual bool Handle(QueuedEvent* event);
 };
 
 // The dispatcher: a sink at +0x10.  src: reasoned
-struct EventDispatcher {
+struct TaskQueueInterface {
     char unk00[0x10];
-    EventSink* sink;
+    BSPackedTaskQueue* pActiveQueue;
 };
 
 extern bool TaskQueueInterface_bActive;
@@ -2549,7 +2549,7 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void TaskQueueInterface_TaskUnpackFunc(QueuedEvent* event);
 
 // Builds an event of type 0x12 and hands it to the sink, or queues it.  src: reasoned
-void TaskQueueInterface_QueueAttachWeapon(EventDispatcher* dispatcher, HandleRefObject28* source, const EventTarget& target, uint32_t value)
+void TaskQueueInterface_QueueAttachWeapon(TaskQueueInterface* dispatcher, Actor* source, const EventTarget& target, uint32_t value)
 {
     QueuedEvent event;
     memset(&event, 0, sizeof(event));
@@ -2567,7 +2567,7 @@ void TaskQueueInterface_QueueAttachWeapon(EventDispatcher* dispatcher, HandleRef
         uint32_t ownerThread = TaskQueueInterface_ThreadID;
         if (ownerThread != GetCurrentThreadId()) {
             BSSpinLock_Lock(&ActiveQueueLock, 0);
-            bool handled = dispatcher->sink->Handle(&event);
+            bool handled = dispatcher->pActiveQueue->Handle(&event);
             uint32_t count = ActiveQueueLock.lockCount;
             uint32_t newCount = count - 1;
             if (newCount == 0) {
@@ -2738,9 +2738,9 @@ namespace ns_TaskQueueInterface_QueueAttachTorch {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // A four-byte value passed and stored by value.
-struct EventValue
+struct BGSEquipIndex
 {
-	uint32_t m_value;
+	uint32_t uiIndex;
 };
 
 // A queued script event, 0x80 bytes: the kind at +0, the source's handle at +8, the target at +0x10 and a value at
@@ -2752,7 +2752,7 @@ struct QueuedEvent
 	uint32_t m_handle;
 	uint32_t m_unk0C;
 	void* m_target;
-	EventValue m_value;
+	BGSEquipIndex m_value;
 	uint32_t m_unk1C;
 	void* m_unk20;
 	void* m_unk28;
@@ -2769,7 +2769,7 @@ struct QueuedEvent
 };
 
 // The handler that may take the event at once (its second virtual).
-class EventHandler
+class BSPackedTaskQueue
 {
 public:
 	virtual void Unk00();
@@ -2792,19 +2792,19 @@ inline bool IsOtherThread()
 	return owner != GetCurrentThreadId();
 }
 
-struct EventDispatcher
+struct TaskQueueInterface
 {
-	void* m_unk00;
-	void* m_unk08;
-	EventHandler* m_handler;
+	void* pQueue;
+	void* pSecondaryQueue;
+	BSPackedTaskQueue* m_handler;
 
-	void TaskQueueInterface_QueueAttachTorch(EventSource* a_source, void* a_target, EventValue a_value);
+	void TaskQueueInterface_QueueAttachTorch(EventSource* a_source, void* a_target, BGSEquipIndex a_value);
 };
 
 // Builds an event of kind 0x30 for a source and a target; when events are handled at once and this is not the
 // thread that owns the queue, the handler is offered it under the global lock; otherwise, or when the handler
 // declines it, it is queued.
-void EventDispatcher::TaskQueueInterface_QueueAttachTorch(EventSource* a_source, void* a_target, EventValue a_value)
+void TaskQueueInterface::TaskQueueInterface_QueueAttachTorch(EventSource* a_source, void* a_target, BGSEquipIndex a_value)
 {
 	if (!a_source || !a_target)
 		return;
@@ -2845,9 +2845,9 @@ namespace ns_TaskQueueInterface_QueueAttachAmmo {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // A four-byte value passed and stored by value.
-struct EventValue
+struct BGSEquipIndex
 {
-	uint32_t m_value;
+	uint32_t uiIndex;
 };
 
 // A queued script event, 0x80 bytes: the kind at +0, the source's handle at +8, the target at +0x10 and a value at
@@ -2859,7 +2859,7 @@ struct QueuedEvent
 	uint32_t m_handle;
 	uint32_t m_unk0C;
 	void* m_target;
-	EventValue m_value;
+	BGSEquipIndex m_value;
 	uint32_t m_unk1C;
 	void* m_unk20;
 	void* m_unk28;
@@ -2876,7 +2876,7 @@ struct QueuedEvent
 };
 
 // The handler that may take the event at once (its second virtual).
-class EventHandler
+class BSPackedTaskQueue
 {
 public:
 	virtual void Unk00();
@@ -2899,19 +2899,19 @@ inline bool IsOtherThread()
 	return owner != GetCurrentThreadId();
 }
 
-struct EventDispatcher
+struct TaskQueueInterface
 {
-	void* m_unk00;
-	void* m_unk08;
-	EventHandler* m_handler;
+	void* pQueue;
+	void* pSecondaryQueue;
+	BSPackedTaskQueue* m_handler;
 
-	void TaskQueueInterface_QueueAttachAmmo(EventSource* a_source, void* a_target, EventValue a_value);
+	void TaskQueueInterface_QueueAttachAmmo(EventSource* a_source, void* a_target, BGSEquipIndex a_value);
 };
 
 // Builds an event of kind 0x2f for a source and a target; when events are handled at once and this is not the
 // thread that owns the queue, the handler is offered it under the global lock; otherwise, or when the handler
 // declines it, it is queued.
-void EventDispatcher::TaskQueueInterface_QueueAttachAmmo(EventSource* a_source, void* a_target, EventValue a_value)
+void TaskQueueInterface::TaskQueueInterface_QueueAttachAmmo(EventSource* a_source, void* a_target, BGSEquipIndex a_value)
 {
 	if (!a_source || !a_target)
 		return;
@@ -2974,7 +2974,7 @@ struct EventObjectVtbl
     void* (*m_pfnResolve)(void* self);  // 0x460
 };
 
-struct EventObject
+struct TESObjectREFR
 {
     EventObjectVtbl* m_pVtable;  // 0x00
     uint8_t m_auGap08[0x20];
@@ -2999,19 +2999,19 @@ struct DispatchVtbl
     bool (*m_pfnDispatch)(void* self, DispatchEvent* event);
 };
 
-struct DispatchTarget
+struct BSPackedTaskQueue
 {
     DispatchVtbl* m_pVtable;
 };
 
-struct DispatchOwner
+struct TaskQueueInterface
 {
     uint8_t m_auGap00[0x10];
-    DispatchTarget* m_pTarget;  // 0x10
+    BSPackedTaskQueue* pActiveQueue;  // 0x10
 };
 
 // src: reasoned name — raises the object's event, dispatching it under the lock.
-void TaskQueueInterface_QueueUpdate3D(DispatchOwner* self, EventObject* object, uint32_t argument)
+void TaskQueueInterface_QueueUpdate3D(TaskQueueInterface* self, TESObjectREFR* object, uint32_t argument)
 {
     if (!object)
         return;
@@ -3033,7 +3033,7 @@ void TaskQueueInterface_QueueUpdate3D(DispatchOwner* self, EventObject* object, 
 
         BSSpinLock_Lock(&ActiveQueueLock, 0);
 
-        bool handled = self->m_pTarget->m_pVtable->m_pfnDispatch(self->m_pTarget, &event);
+        bool handled = self->pActiveQueue->m_pVtable->m_pfnDispatch(self->pActiveQueue, &event);
 
         uint32_t count = ActiveQueueLock.m_uLockCount;
         uint32_t next = count - 1;
@@ -3165,14 +3165,14 @@ struct BSPackedTask {
     unsigned char unk48[0x38];
 };
 
-struct TaskQueue {
+struct BSPackedTaskQueue {
     virtual void vf0();
     virtual bool Enqueue(const BSPackedTask& task);
 };
 
 struct TaskQueueInterface {
     unsigned char unk0[0x10];
-    TaskQueue* queue;
+    BSPackedTaskQueue* queue;
 
     void QueueActorSetPosition(Actor* actor, void* p60, const NiPoint3& pos, float f48, bool b50, bool b58);
     static void TaskUnpackFunc(const BSPackedTask& task);
@@ -3217,19 +3217,19 @@ extern char TaskQueueInterface_bActive;
 extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
-struct Counted
+struct Actor
 {
     char pad00[0x28];
     volatile long refCount;
 };
 
-struct Vec3 { float x, y, z; };
+struct NiPoint3 { float x, y, z; };
 
 struct Request
 {
     uint32_t type;
     uint32_t pad04;
-    Counted* target;      // 0x08
+    Actor* target;      // 0x08
     float x;                        // 0x10
     float pad14;
     float y;                        // 0x18
@@ -3240,21 +3240,21 @@ struct Request
 
 void TaskQueueInterface_TaskUnpackFunc(Request* request) throw();
 
-struct Handler
+struct BSPackedTaskQueue
 {
     virtual void Unk00();
     virtual bool Handle(Request* request);
 };
 
-struct Owner
+struct TaskQueueInterface
 {
     char pad00[0x10];
-    Handler* handler;
+    BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueActorSetRotation(Counted* target, const Vec3* position);
+    void TaskQueueInterface_QueueActorSetRotation(Actor* target, const NiPoint3* position);
 };
 
-void Owner::TaskQueueInterface_QueueActorSetRotation(Counted* target, const Vec3* position)
+void TaskQueueInterface::TaskQueueInterface_QueueActorSetRotation(Actor* target, const NiPoint3* position)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -3286,25 +3286,25 @@ namespace ns_TaskQueueInterface_QueueActorTriggerPain {
 // owning thread; otherwise take the global lock and let the sink decide whether
 // the slow path is still required.  // src: reasoned name
 
-struct CountedTarget {
+struct Actor {
     uint8_t pad[0x28];
     volatile long refCount;             // 0x28
 };
 
-struct MsgSink {
+struct BSPackedTaskQueue {
     virtual void unusedVirtual() = 0;
     virtual bool submit(void* msg) = 0; // second vtable entry
 };
 
-struct Dispatcher {
+struct TaskQueueInterface {
     uint8_t pad[0x10];
-    MsgSink* sink;                      // 0x10
+    BSPackedTaskQueue* pActiveQueue;                      // 0x10
 };
 
 struct Msg {
     uint32_t code;                      // 0x00
     uint8_t pad0[4];                    // 0x04
-    CountedTarget* target;              // 0x08
+    Actor* target;              // 0x08
     uint8_t valueA;                     // 0x10
     uint8_t pad1[7];                    // 0x11
     uint8_t valueB;                     // 0x18
@@ -3321,7 +3321,7 @@ extern bool TaskQueueInterface_bActive;
 extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
-void TaskQueueInterface_QueueActorTriggerPain(Dispatcher* self, CountedTarget* target, uint8_t valueA, uint8_t valueB)
+void TaskQueueInterface_QueueActorTriggerPain(TaskQueueInterface* self, Actor* target, uint8_t valueA, uint8_t valueB)
 {
     Msg msg;
     memset(&msg, 0, sizeof(msg));
@@ -3339,7 +3339,7 @@ void TaskQueueInterface_QueueActorTriggerPain(Dispatcher* self, CountedTarget* t
         if (mainThreadId != currentThreadId) {
             BSSpinLock* lock = &ActiveQueueLock;
             BSSpinLock_Lock(lock, 0);
-            bool handled = self->sink->submit(&msg);
+            bool handled = self->pActiveQueue->submit(&msg);
             uint32_t count = lock->lockCount;
             if (count - 1 == 0) {
                 lock->owningThread = 0;
@@ -3455,17 +3455,17 @@ struct QueuedTask {
 };
 
 // Takes tasks for later.
-struct TaskQueue {
-    virtual ~TaskQueue();
+struct BSPackedTaskQueue {
+    virtual ~BSPackedTaskQueue();
     virtual bool Enqueue(const QueuedTask& task);
 };
 
-struct TaskDispatcher {
+struct TaskQueueInterface {
     void TaskQueueInterface_QueueDispelSpell(const ObjectHandle& target, TaskArguments* arguments);
 
-    void* unk00;
-    void* unk08;
-    TaskQueue* queue;
+    void* pQueue;
+    void* pSecondaryQueue;
+    BSPackedTaskQueue* queue;
 };
 
 // Whether tasks from other threads are queued.
@@ -3495,7 +3495,7 @@ inline void ReleaseLock(BSSpinLock* lock)
 
 // Sends task 0x56 for the target: from another thread it is queued under the queue's lock when queueing is on, and
 // run directly when it could not be queued or the caller is the main thread.
-void TaskDispatcher::TaskQueueInterface_QueueDispelSpell(const ObjectHandle& target, TaskArguments* arguments)
+void TaskQueueInterface::TaskQueueInterface_QueueDispelSpell(const ObjectHandle& target, TaskArguments* arguments)
 {
     QueuedTask task;
     memset(&task, 0, sizeof(task));
@@ -3530,9 +3530,9 @@ struct Handle {
 };
 
 
-struct QuickParams {
+struct QuickReleaseParameters {
     void* spell;
-    RefStub* target;
+    RefStub* pTarget;
     void* source;
     void (*callback)(void*, RefStub*, uint32_t);
     uint32_t payload;
@@ -3555,15 +3555,15 @@ struct PackedTask {
     char rest[0x80 - 0x3C];
 };
 
-struct TaskQueue {
+struct BSPackedTaskQueue {
     virtual void v00();
     virtual bool Push(const PackedTask& task);
 };
 
-struct Interface {
+struct TaskQueueInterface {
     char pad_00[0x10];
-    TaskQueue* queue;
-    void TaskQueueInterface_QueueQuickRelease(RefStub* caster, const QuickParams& params);
+    BSPackedTaskQueue* queue;
+    void TaskQueueInterface_QueueQuickRelease(RefStub* caster, const QuickReleaseParameters& params);
 };
 
 extern bool TaskQueueInterface_bActive;
@@ -3573,7 +3573,7 @@ extern Handle BSUntypedPointerHandle_21_5_hNull;
 Handle* TESObjectREFR_GetHandle(RefStub* ref, Handle* out);
 void TaskQueueInterface_TaskUnpackFunc(PackedTask* task);
 
-void Interface::TaskQueueInterface_QueueQuickRelease(RefStub* caster, const QuickParams& params)
+void TaskQueueInterface::TaskQueueInterface_QueueQuickRelease(RefStub* caster, const QuickReleaseParameters& params)
 {
     if (caster) {
         if (params.spell) {
@@ -3584,7 +3584,7 @@ void Interface::TaskQueueInterface_QueueQuickRelease(RefStub* caster, const Quic
             task.casterHandle = TESObjectREFR_GetHandle(caster, &casterTmp)->id;
             task.spell = params.spell;
             Handle targetTmp;
-            task.targetHandle = (params.target ? Handle(*TESObjectREFR_GetHandle(params.target, &targetTmp)) : Handle(BSUntypedPointerHandle_21_5_hNull)).id;
+            task.targetHandle = (params.pTarget ? Handle(*TESObjectREFR_GetHandle(params.pTarget, &targetTmp)) : Handle(BSUntypedPointerHandle_21_5_hNull)).id;
             task.source = params.source;
             task.loadCast = params.loadCast;
             task.callback = params.callback;
@@ -3734,21 +3734,21 @@ struct ScriptMessage {
 };
 
 // The sink interface: the second virtual slot handles a message.
-struct MessageSink {
+struct BSPackedTaskQueue {
     virtual void unk00();
     virtual bool handle(ScriptMessage* msg);
 };
 
 // The owner keeps its sink at offset 0x10.
-struct MessageOwner {
-    uint64_t unk00;
-    uint64_t unk08;
-    MessageSink* sink;
+struct TaskQueueInterface {
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
+    BSPackedTaskQueue* pActiveQueue;
 };
 
 // Delivers a message, dispatching it directly when the calling thread already
 // owns the processing lock and through the sink otherwise.
-extern "C" void TaskQueueInterface_QueueAddDecalEmitter(MessageOwner* self, void* source)
+extern "C" void TaskQueueInterface_QueueAddDecalEmitter(TaskQueueInterface* self, void* source)
 {
     ScriptMessage msg;
     memset_2(&msg, 0, sizeof(msg));
@@ -3760,7 +3760,7 @@ extern "C" void TaskQueueInterface_QueueAddDecalEmitter(MessageOwner* self, void
         uint32_t ownerThread = TaskQueueInterface_ThreadID;
         if (ownerThread != GetCurrentThreadId()) {
             BSSpinLock_Lock(&ActiveQueueLock, 0);
-            handled = self->sink->handle(&msg);
+            handled = self->pActiveQueue->handle(&msg);
             uint32_t count = ActiveQueueLock_uiLockCount;
             uint32_t next = count - 1;
             if (next == 0) {
@@ -3793,17 +3793,17 @@ struct Message
     uint8_t  rest[0x80 - 0x18];
 };
 
-struct Dispatcher
+struct BSPackedTaskQueue
 {
     virtual bool unk00(Message* msg);
     virtual bool unk08(Message* msg);
 };
 
-struct Owner
+struct TaskQueueInterface
 {
-    uint64_t unk00;
+    uint64_t pQueue;
     uint64_t unk08;
-    Dispatcher* dispatcher;
+    BSPackedTaskQueue* dispatcher;
 };
 
 extern uint8_t TaskQueueInterface_bActive;
@@ -3813,7 +3813,7 @@ extern BSSpinLock ActiveQueueLock;
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 void TaskQueueInterface_TaskUnpackFunc(LocalMessage*);
 
-void TaskQueueInterface_QueueMenuTextureDegrade(Owner* owner, uint32_t auiMaxPriority, uint32_t auiAmountToFree)
+void TaskQueueInterface_QueueMenuTextureDegrade(TaskQueueInterface* owner, uint32_t auiMaxPriority, uint32_t auiAmountToFree)
 {
     Message msg;
     memset(&msg, 0, 0x80);
@@ -3914,7 +3914,7 @@ extern uint32_t ActiveQueueLock_uiLockCount;       // its lock count
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
-struct Counted
+struct TESObjectREFR
 {
     char pad00[0x28];
     volatile long refCount;
@@ -3924,7 +3924,7 @@ struct Request
 {
     uint32_t type;
     uint32_t pad04;
-    Counted* first;
+    TESObjectREFR* first;
     void* second;
     void* third;
     char rest[0x80 - 0x20];
@@ -3932,21 +3932,21 @@ struct Request
 
 void TaskQueueInterface_TaskUnpackFunc(Request* request) throw();
 
-struct Handler
+struct BSPackedTaskQueue
 {
     virtual void Unk00();
     virtual bool Handle(Request* request);
 };
 
-struct Owner
+struct TaskQueueInterface
 {
     char pad00[0x10];
-    Handler* handler;
+    BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueDisableReference(Counted* a);
+    void TaskQueueInterface_QueueDisableReference(TESObjectREFR* a);
 };
 
-void Owner::TaskQueueInterface_QueueDisableReference(Counted* a)
+void TaskQueueInterface::TaskQueueInterface_QueueDisableReference(TESObjectREFR* a)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -3992,7 +3992,7 @@ extern uint32_t ActiveQueueLock_uiLockCount;       // its lock count
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
-struct Counted
+struct TESObjectREFR
 {
     char pad00[0x28];
     volatile long refCount;
@@ -4002,7 +4002,7 @@ struct Request
 {
     uint32_t type;
     uint32_t pad04;
-    Counted* first;
+    TESObjectREFR* first;
     void* second;
     void* third;
     char rest[0x80 - 0x20];
@@ -4010,21 +4010,21 @@ struct Request
 
 void TaskQueueInterface_TaskUnpackFunc(Request* request) throw();
 
-struct Handler
+struct BSPackedTaskQueue
 {
     virtual void Unk00();
     virtual bool Handle(Request* request);
 };
 
-struct Owner
+struct TaskQueueInterface
 {
     char pad00[0x10];
-    Handler* handler;
+    BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueMoveRefToNewSpace(Counted* a, void* b, void* c);
+    void TaskQueueInterface_QueueMoveRefToNewSpace(TESObjectREFR* a, void* b, void* c);
 };
 
-void Owner::TaskQueueInterface_QueueMoveRefToNewSpace(Counted* a, void* b, void* c)
+void TaskQueueInterface::TaskQueueInterface_QueueMoveRefToNewSpace(TESObjectREFR* a, void* b, void* c)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -4082,21 +4082,21 @@ struct Request
 
 void TaskQueueInterface_TaskUnpackFunc(Request* request) throw();
 
-struct Handler
+struct BSPackedTaskQueue
 {
     virtual void Unk00();
     virtual bool Handle(Request* request);
 };
 
-struct Owner
+struct TaskQueueInterface
 {
     char pad00[0x10];
-    Handler* handler;
+    BSPackedTaskQueue* handler;
 
     void TaskQueueInterface_QueueTutorialMenu(uint32_t value);
 };
 
-void Owner::TaskQueueInterface_QueueTutorialMenu(uint32_t value)
+void TaskQueueInterface::TaskQueueInterface_QueueTutorialMenu(uint32_t value)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -4162,14 +4162,14 @@ struct BSPackedTask {
     unsigned char unk24[0x5C];
 };
 
-struct TaskQueue {
+struct BSPackedTaskQueue {
     virtual void vf0();
     virtual bool Enqueue(const BSPackedTask& task);
 };
 
 struct TaskQueueInterface {
     unsigned char unk0[0x10];
-    TaskQueue* queue;
+    BSPackedTaskQueue* queue;
 
     void QueueApplyPerk(TESObjectREFR* refr, void* perk, bool flag1, bool flag2);
     static void TaskUnpackFunc(const BSPackedTask& task);
@@ -4213,42 +4213,42 @@ extern BSSpinLock ActiveQueueLock;
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 void TaskQueueInterface_TaskUnpackFunc(LocalMessage*);
 
-struct RefCounted {
+struct Actor {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct Message {
     uint32_t type;
     uint32_t unk04;
-    RefCounted* payload;
+    Actor* payload;
     uint8_t unk10[0x70];
 };
 
-struct Dispatcher {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* target;
+struct TaskQueueInterface {
+    uint64_t pQueue;
+    uint64_t pSecondaryQueue;
+    void* pActiveQueue;
 };
 
-void TaskQueueInterface_QueueSendRaceSwitchComplete(Dispatcher* dispatcher, RefCounted* payload)
+void TaskQueueInterface_QueueSendRaceSwitchComplete(TaskQueueInterface* dispatcher, Actor* payload)
 {
     Message message;
     memset(&message, 0, 0x80);
     message.type = 0x51;
     message.payload = payload;
     if (payload != 0)
-        _InterlockedIncrement(&payload->refCount);
+        _InterlockedIncrement(&payload->m_uiRefCount);
 
     if (TaskQueueInterface_bActive != 0) {
         uint32_t threadId = TaskQueueInterface_ThreadID;
         if (threadId != GetCurrentThreadId()) {
             ActiveQueueLock.Lock(0);
-            void* target = dispatcher->target;
+            void* target = dispatcher->pActiveQueue;
             bool handled = (*(bool (__fastcall**)(void*, Message*))(*(uint64_t*)target + 8))(target, &message);
             ActiveQueueLock.Unlock();
             if (handled)
@@ -4282,21 +4282,21 @@ struct Request
 
 void TaskQueueInterface_TaskUnpackFunc(Request* request) throw();
 
-struct Handler
+struct BSPackedTaskQueue
 {
     virtual void Unk00();
     virtual bool Handle(Request* request);
 };
 
-struct Owner
+struct TaskQueueInterface
 {
     char pad00[0x10];
-    Handler* handler;
+    BSPackedTaskQueue* handler;
 
     void TaskQueueInterface_QueueUpdateActorInWater(const uint32_t* id, uint8_t flag);
 };
 
-void Owner::TaskQueueInterface_QueueUpdateActorInWater(const uint32_t* id, uint8_t flag)
+void TaskQueueInterface::TaskQueueInterface_QueueUpdateActorInWater(const uint32_t* id, uint8_t flag)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -4332,31 +4332,31 @@ void Owner::TaskQueueInterface_QueueUpdateActorInWater(const uint32_t* id, uint8
 
 // @f4 0x140d5e1f0
 namespace ns_TaskQueueInterface_QueueVATSOcclusionQuery {
-struct SharedTarget {
+struct VatsEffectTarget {
     volatile long refCount;
 };
 
 // A counted pointer; the count is at the start of the object.  src: modding community (BSTSmartPointer)
 struct TargetPointer {
-    SharedTarget* target;
+    VatsEffectTarget* target;
 };
 
 // A queued engine message.
 struct EngineMessage {
     uint32_t type;
-    SharedTarget* target;
+    VatsEffectTarget* target;
     uint8_t unk10[0x70];
 };
 
-class MessageHandler {
+class BSPackedTaskQueue {
 public:
     virtual void Unk00();
     virtual bool Handle(EngineMessage* message);
 };
 
-struct MessageDispatcher {
+struct TaskQueueInterface {
     uint8_t unk00[0x10];
-    MessageHandler* handler;
+    BSPackedTaskQueue* pActiveQueue;
 };
 
 extern bool TaskQueueInterface_bActive;
@@ -4370,7 +4370,7 @@ inline void Unlock(BSSpinLock* lock) {
 }
 
 // Sends a type 0x5d message for target: off the main thread the handler may take it directly, otherwise it is queued.
-void TaskQueueInterface_QueueVATSOcclusionQuery(MessageDispatcher* dispatcher, TargetPointer* target) {
+void TaskQueueInterface_QueueVATSOcclusionQuery(TaskQueueInterface* dispatcher, TargetPointer* target) {
     EngineMessage message;
     memset(&message, 0, sizeof(message));
     message.type = 0x5d;
@@ -4382,7 +4382,7 @@ void TaskQueueInterface_QueueVATSOcclusionQuery(MessageDispatcher* dispatcher, T
         uint32_t mainThread = TaskQueueInterface_ThreadID;
         if (mainThread != GetCurrentThreadId()) {
             BSSpinLock_Lock(&ActiveQueueLock, 0);
-            bool handled = dispatcher->handler->Handle(&message);
+            bool handled = dispatcher->pActiveQueue->Handle(&message);
             Unlock(&ActiveQueueLock);
             if (handled) {
                 return;
@@ -4402,16 +4402,16 @@ struct BSPackedTask {
 };
 
 // Stand-in for the packed task queue: slot 1 pushes one task and reports whether it was queued.
-struct PackedTaskQueueStub {
+struct BSPackedTaskQueue {
     virtual void Reserved0();
     virtual bool TryPush(const BSPackedTask& task);
 };
 
 // Stand-in for the owning object: only the queue pointer used here, at its real offset.
-struct TaskQueueStub {
-    PackedTaskQueueStub* pQueue;
-    PackedTaskQueueStub* pSecondaryQueue;
-    PackedTaskQueueStub* pActiveQueue;
+struct TaskQueueInterface {
+    BSPackedTaskQueue* pQueue;
+    BSPackedTaskQueue* pSecondaryQueue;
+    BSPackedTaskQueue* pActiveQueue;
 };
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
@@ -4424,7 +4424,7 @@ void TaskQueueInterface_TaskUnpackFunc(BSPackedTask* task);
 
 // Queues a VATS-disable task on the active queue when the queue is in use by another thread,
 // otherwise runs it directly.
-void TaskQueueInterface_QueueVATSEffectDisable(TaskQueueStub* self) {
+void TaskQueueInterface_QueueVATSEffectDisable(TaskQueueInterface* self) {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x5e;
@@ -4456,9 +4456,9 @@ struct TaskMessage {
     uint8_t payload[0x6f];
 };
 
-class TaskMessageQueue {
+class BSPackedTaskQueue {
 public:
-    virtual ~TaskMessageQueue();
+    virtual ~BSPackedTaskQueue();
     virtual bool TryPush(TaskMessage* message);
 };
 
@@ -4480,16 +4480,16 @@ inline void UnlockSpinLock(BSSpinLock& lock)
     lock.Unlock();
 }
 
-struct TaskDispatcher {
-    void* unk00;
-    void* unk08;
-    TaskMessageQueue* queue;
+struct TaskQueueInterface {
+    void* pQueue;
+    void* pSecondaryQueue;
+    BSPackedTaskQueue* queue;
 
     void TaskQueueInterface_QueuePlayerPassTime(uint32_t value, bool flag);
 };
 
 // Builds a type-100 message; off the main thread it is queued when possible, otherwise it is handled at once.
-void TaskDispatcher::TaskQueueInterface_QueuePlayerPassTime(uint32_t value, bool flag)
+void TaskQueueInterface::TaskQueueInterface_QueuePlayerPassTime(uint32_t value, bool flag)
 {
     TaskMessage message;
     memset(&message, 0, sizeof(message));
@@ -4519,16 +4519,16 @@ struct HandlerMessage {
 };
 
 // Receives messages posted from other threads.
-class MessageListener {
+class BSPackedTaskQueue {
 public:
-    virtual ~MessageListener();
+    virtual ~BSPackedTaskQueue();
     virtual bool Post(HandlerMessage& message);
 };
 
-struct MessageOwner {
-    void* unk00;
-    void* unk08;
-    MessageListener* listener;
+struct TaskQueueInterface {
+    void* pQueue;
+    void* pSecondaryQueue;
+    BSPackedTaskQueue* listener;
 
     void TaskQueueInterface_QueueClosePipboy();
 };
@@ -4548,7 +4548,7 @@ inline bool IsOwningThread()
 }
 
 // Sends message 0x66: posted to the listener when called off the owning thread, otherwise handled at once.
-void MessageOwner::TaskQueueInterface_QueueClosePipboy()
+void TaskQueueInterface::TaskQueueInterface_QueueClosePipboy()
 {
     HandlerMessage message;
     memset(&message, 0, sizeof(message));
@@ -4572,15 +4572,15 @@ struct Message {
 	uint8_t unk04[0x7C];
 };
 
-struct MessageHandler {
+struct BSPackedTaskQueue {
 	virtual void unk00();
 	virtual bool unk08(Message* message);
 };
 
-struct MessageOwner {
-	uint64_t unk00;
+struct TaskQueueInterface {
+	uint64_t pQueue;
 	uint64_t unk08;
-	MessageHandler* handler;
+	BSPackedTaskQueue* handler;
 };
 
 extern uint8_t TaskQueueInterface_bActive;
@@ -4590,7 +4590,7 @@ extern BSSpinLock ActiveQueueLock;
 void memset_2(void* dest, int value, size_t size);
 void TaskQueueInterface_TaskUnpackFunc(Message* message);
 
-void TaskQueueInterface_QueueTogglePipboyLight(MessageOwner* owner)
+void TaskQueueInterface_QueueTogglePipboyLight(TaskQueueInterface* owner)
 {
 	Message message;
 	memset_2(&message, 0, 0x80);
@@ -4636,9 +4636,9 @@ struct QueuedMessage {
     uint64_t unk78;
 };
 
-class MessageSink {
+class BSPackedTaskQueue {
 public:
-    virtual ~MessageSink();
+    virtual ~BSPackedTaskQueue();
     virtual bool Post(QueuedMessage* message);
 };
 
@@ -4654,16 +4654,16 @@ inline bool IsOwningThread()
     return owningThread == GetCurrentThreadId();
 }
 
-struct MessageSource {
-    void* unk00;
-    void* unk08;
-    MessageSink* sink;   // 0x10
+struct TaskQueueInterface {
+    void* pQueue;
+    void* pSecondaryQueue;
+    BSPackedTaskQueue* sink;   // 0x10
 
     void TaskQueueInterface_QueueLooksMenuPick();
 };
 
 // Sends message 0x69: queued through the sink when called off the owning thread, else handled directly.
-void MessageSource::TaskQueueInterface_QueueLooksMenuPick()
+void TaskQueueInterface::TaskQueueInterface_QueueLooksMenuPick()
 {
     QueuedMessage message;
     memset(&message, 0, sizeof(message));
@@ -4690,7 +4690,7 @@ extern uint32_t ActiveQueueLock_uiLockCount;       // its lock count
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
-struct Target
+struct BSFaceGenPendingHeadData
 {
     char pad[0x30];
     volatile long refCount;     // 0x30
@@ -4700,27 +4700,27 @@ struct Request
 {
     uint32_t type;
     uint32_t pad04;
-    Target* target;   // 0x08
+    BSFaceGenPendingHeadData* target;   // 0x08
     char rest[0x80 - 0x10];
 };
 
 void TaskQueueInterface_TaskUnpackFunc(Request* request) throw();
 
-struct Handler
+struct BSPackedTaskQueue
 {
     virtual void Unk00();
     virtual bool Handle(Request* request);
 };
 
-struct Owner
+struct TaskQueueInterface
 {
     char pad00[0x10];
-    Handler* handler;
+    BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueActorHeadPostLoad(Target* target);
+    void TaskQueueInterface_QueueActorHeadPostLoad(BSFaceGenPendingHeadData* target);
 };
 
-void Owner::TaskQueueInterface_QueueActorHeadPostLoad(Target* target)
+void TaskQueueInterface::TaskQueueInterface_QueueActorHeadPostLoad(BSFaceGenPendingHeadData* target)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -4863,14 +4863,14 @@ struct Message {
     uint8_t rest[0x68];
 };
 
-struct Queue {
+struct BSPackedTaskQueue {
     virtual void Unknown0();
     virtual bool Post(Message* message);
 };
 
-struct Owner {
+struct TaskQueueInterface {
     uint8_t pad00[0x10];
-    Queue* queue;
+    BSPackedTaskQueue* pActiveQueue;
 };
 
 extern bool TaskQueueInterface_bActive;
@@ -4880,7 +4880,7 @@ extern BSSpinLock ActiveQueueLock;
 void TaskQueueInterface_TaskUnpackFunc(Message* message);
 
 // src: reasoned
-void TaskQueueInterface_QueueBreakableParticleFX(Owner* self, uint32_t value, RefCounted* object) {
+void TaskQueueInterface_QueueBreakableParticleFX(TaskQueueInterface* self, uint32_t value, RefCounted* object) {
     Message message;
     memset(&message, 0, sizeof(message));
     message.type = 0x74;
@@ -4894,7 +4894,7 @@ void TaskQueueInterface_QueueBreakableParticleFX(Owner* self, uint32_t value, Re
             return;
         }
         ActiveQueueLock.Lock();
-        bool posted = self->queue->Post(&message);
+        bool posted = self->pActiveQueue->Post(&message);
         ActiveQueueLock.Unlock();
         if (posted) return;
     }
@@ -4915,7 +4915,7 @@ struct BSPackedTask {
     NiRefObject* node;
     unsigned char rest[0x80 - 0x20];
 };
-struct TaskQueue {
+struct BSPackedTaskQueue {
     virtual void v0();
     virtual bool Push(const BSPackedTask& t);
 };
@@ -4923,7 +4923,7 @@ class BSPackedTaskQueue;
 struct TaskQueueInterface {
     BSPackedTaskQueue* pad0;
     BSPackedTaskQueue* pad8;
-    TaskQueue* queue;
+    BSPackedTaskQueue* queue;
     void QueueRebuildBendableSpline(TESObjectREFR* ref, bool createPhysics, NiRefObject* child);
 };
 
@@ -5080,14 +5080,14 @@ struct BSPackedTask {
     unsigned char unk19[0x67];
 };
 
-struct TaskQueue {
+struct BSPackedTaskQueue {
     virtual void vf0();
     virtual bool Enqueue(const BSPackedTask& task);
 };
 
 struct TaskQueueInterface {
     unsigned char unk0[0x10];
-    TaskQueue* queue;
+    BSPackedTaskQueue* queue;
 
     void QueueProcessWorkshopSwitchEvent(TESObjectREFR* a1, TESObjectREFR* a2, bool flag);
     static void TaskUnpackFunc(const BSPackedTask& task);
@@ -5133,14 +5133,14 @@ struct BSPackedTask {
     unsigned char flagB;
     unsigned char rest[0x80 - 0x21];
 };
-struct TaskQueue {
+struct BSPackedTaskQueue {
     virtual void v0();
     virtual bool Push(const BSPackedTask& t);
 };
 struct TaskQueueInterface {
     BSPackedTaskQueue* pad0;
     BSPackedTaskQueue* pad8;
-    TaskQueue* queue;
+    BSPackedTaskQueue* queue;
     void QueueProcessWorkshopDestructionEvent(TESObjectREFR* a, TESObjectREFR* b, bool flagA, bool flagB);
 };
 
@@ -5339,14 +5339,14 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetActorHandle();
 };
 
-struct RefInner {
+struct TBO_InstanceData {
     unsigned char unk0[8];
-    long refCount;
+    long uiRefCount;
 };
 
 struct Arg3Obj {
     unsigned char unk0[8];
-    RefInner* inner;
+    TBO_InstanceData* inner;
 };
 
 struct BSPackedTask {
@@ -5361,14 +5361,14 @@ struct BSPackedTask {
     unsigned char unk28[0x58];
 };
 
-struct TaskQueue {
+struct BSPackedTaskQueue {
     virtual void vf0();
     virtual bool Enqueue(const BSPackedTask& task);
 };
 
 struct TaskQueueInterface {
     unsigned char unk0[0x10];
-    TaskQueue* queue;
+    BSPackedTaskQueue* queue;
 
     void QueueAttackedBy(Actor* a1, Actor* a2, Arg3Obj* a3, void* a4);
     static void TaskUnpackFunc(const BSPackedTask& task);
@@ -5384,7 +5384,7 @@ void TaskQueueInterface::QueueAttackedBy(Actor* self, Actor* arAttacked, Arg3Obj
     task.p1 = arAttacker;
     task.p2 = apWeapon;
     if (arAttacker && arAttacker->inner) {
-        _InterlockedIncrement(&arAttacker->inner->refCount);
+        _InterlockedIncrement(&arAttacker->inner->uiRefCount);
     }
     if (TaskQueueInterface_bActive) {
         unsigned long tid = TaskQueueInterface_ThreadID;
@@ -5502,21 +5502,21 @@ struct Request
 
 void TaskQueueInterface_TaskUnpackFunc(Request* request) throw();
 
-struct Handler
+struct BSPackedTaskQueue
 {
     virtual void Unk00();
     virtual bool Handle(Request* request);
 };
 
-struct Owner
+struct TaskQueueInterface
 {
     char pad00[0x10];
-    Handler* handler;
+    BSPackedTaskQueue* handler;
 
     void TaskQueueInterface_QueueStopInteractingQuick(const uint32_t* id, uint8_t flagA, uint8_t flagB);
 };
 
-void Owner::TaskQueueInterface_QueueStopInteractingQuick(const uint32_t* id, uint8_t flagA, uint8_t flagB)
+void TaskQueueInterface::TaskQueueInterface_QueueStopInteractingQuick(const uint32_t* id, uint8_t flagA, uint8_t flagB)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -5658,21 +5658,21 @@ struct Request
 
 void TaskQueueInterface_TaskUnpackFunc(Request* request) throw();
 
-struct Handler
+struct BSPackedTaskQueue
 {
     virtual void Unk00();
     virtual bool Handle(Request* request);
 };
 
-struct Owner
+struct TaskQueueInterface
 {
     char pad00[0x10];
-    Handler* handler;
+    BSPackedTaskQueue* handler;
 
     void TaskQueueInterface_QueueEquipItem(const uint32_t* id, void* target, uint8_t flagA, uint8_t flagB);
 };
 
-void Owner::TaskQueueInterface_QueueEquipItem(const uint32_t* id, void* target, uint8_t flagA, uint8_t flagB)
+void TaskQueueInterface::TaskQueueInterface_QueueEquipItem(const uint32_t* id, void* target, uint8_t flagA, uint8_t flagB)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -5738,21 +5738,21 @@ struct PostMessage
 };
 
 // The object that receives the message.  src: reasoned name
-struct MessageSink
+struct BSPackedTaskQueue
 {
     virtual void m_vfunc00();
     virtual bool m_vfunc08(PostMessage* message);
 };
 
 // The poster object.  src: reasoned name
-struct Poster
+struct TaskQueueInterface
 {
     uint8_t m_auGap00[0x10];
-    MessageSink* m_pSink;  // 0x10
+    BSPackedTaskQueue* pActiveQueue;  // 0x10
 };
 
 // src: reasoned name — posts the value and payload to the sink, or queues them.
-void TaskQueueInterface_QueueInventoryItemStackUpdated(Poster* self, const uint32_t* value, void* payload)
+void TaskQueueInterface_QueueInventoryItemStackUpdated(TaskQueueInterface* self, const uint32_t* value, void* payload)
 {
     if (!payload)
         return;
@@ -5769,7 +5769,7 @@ void TaskQueueInterface_QueueInventoryItemStackUpdated(Poster* self, const uint3
         if (posterThread != GetCurrentThreadId())
         {
             BSSpinLock_Lock(&ActiveQueueLock, 0);
-            bool delivered = self->m_pSink->m_vfunc08(&message);
+            bool delivered = self->pActiveQueue->m_vfunc08(&message);
 
             long current = ActiveQueueLock.m_uLockCount;
             long next = current - 1;
@@ -5858,19 +5858,19 @@ extern "C" uint32_t TaskQueueInterface_ThreadID;
 extern "C" uint32_t ActiveQueueLock;
 extern "C" volatile long ActiveQueueLock_uiLockCount;
 
-struct Cls {
+struct TaskQueueInterface {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* pActiveQueue;
 };
 
-extern "C" void TaskQueueInterface_QueueIfActive(Cls* self, void* arg)
+extern "C" void TaskQueueInterface_QueueIfActive(TaskQueueInterface* self, void* arg)
 {
     if (TaskQueueInterface_bActive != 0) {
         uint32_t tid = TaskQueueInterface_ThreadID;
         if (tid != GetCurrentThreadId()) {
             BSSpinLock_Lock(reinterpret_cast<BSSpinLock*>(&ActiveQueueLock), 0);
-            void** vtbl = *reinterpret_cast<void***>(self->unk10);
-            bool r = reinterpret_cast<bool(*)(void*, void*)>(vtbl[1])(self->unk10, arg);
+            void** vtbl = *reinterpret_cast<void***>(self->pActiveQueue);
+            bool r = reinterpret_cast<bool(*)(void*, void*)>(vtbl[1])(self->pActiveQueue, arg);
             long old = ActiveQueueLock_uiLockCount;
             long next = old - 1;
             if (next == 0) {
@@ -6355,23 +6355,23 @@ int TaskQueueInterface_lambda_49578dbc_operator_call(void* unused, Object* objec
 
 // @f4 0x140d63a70
 namespace ns_TaskQueueInterface_lambda_49578dbc_helper_func_cdecl {
-struct Object;
+struct NiAVObject;
 
 // The part of the object's virtual table this routine reaches.  src: reasoned name
 struct ObjectVTable {
     void* pad000[0xa0 / 8];
-    void* (*acquire)(Object*);          // +0xa0
+    void* (*acquire)(NiAVObject*);          // +0xa0
     void* pad0a8[(0x168 - 0xa8) / 8];
-    void (*setActive)(Object*, bool);   // +0x168
+    void (*setActive)(NiAVObject*, bool);   // +0x168
 };
 
-struct Object {
+struct NiAVObject {
     ObjectVTable* vtable;  // 0x00
 };
 
 // Makes sure the object's resource is acquired; marks the object active when it is.
 // Returns 0.  src: reasoned name
-int TaskQueueInterface_lambda_49578dbc_helper_func_cdecl(Object* self)
+int TaskQueueInterface_lambda_49578dbc_helper_func_cdecl(NiAVObject* self)
 {
     if (self->vtable->acquire(self) != NULL)
         self->vtable->setActive(self, true);
@@ -6784,7 +6784,7 @@ public:
 
 void BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor(Result* a_result, void* a_arg);
 
-class Object {
+class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -6795,7 +6795,7 @@ public:
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_AddRagdollToWorldFunctor(void* a_arg);
 };
 
-void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_AddRagdollToWorldFunctor(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_AddRagdollToWorldFunctor(void* a_arg)
 {
     Result* result = 0;
     if (Unk04(&result)) {
@@ -6865,7 +6865,7 @@ struct SmallArray
     uint32_t         size;     // 0x10
 };
 
-struct Owner
+struct BSAnimationGraphManager
 {
     void BSAnimationGraphManager_ForEachAnimationGraph_SetPhysicsWorldFunctor(Visitor* visitor);
 
@@ -6876,7 +6876,7 @@ struct Owner
 };
 
 // Visits every item under the lock, in memory context 0x73, until the visitor stops.
-void Owner::BSAnimationGraphManager_ForEachAnimationGraph_SetPhysicsWorldFunctor(Visitor* visitor)
+void BSAnimationGraphManager::BSAnimationGraphManager_ForEachAnimationGraph_SetPhysicsWorldFunctor(Visitor* visitor)
 {
     MemoryContextScope scope(0x73);
     Locker locker(&lock);
@@ -6903,7 +6903,7 @@ public:
 
 void BSAnimationGraphManager_ForEachAnimationGraph_SetPhysicsWorldFunctor(Result* a_result, void* a_arg);
 
-class Object {
+class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -6914,7 +6914,7 @@ public:
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_SetPhysicsWorldFunctor(void* a_arg);
 };
 
-void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_SetPhysicsWorldFunctor(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_SetPhysicsWorldFunctor(void* a_arg)
 {
     Result* result = 0;
     if (Unk04(&result)) {
@@ -7289,11 +7289,11 @@ extern uint8_t BSClothExtraData_ExtraDataStr;
 void* NiObjectNET_GetExtraData(void* obj, void* rtti);
 void BSClothExtraData_ScaleSkinBones(void* casted, void* target);
 
-struct Obj;
+struct NiAVObject;
 
 struct NiPointer {
-    Obj* ptr;
-    operator Obj*() const { return ptr; }
+    NiAVObject* ptr;
+    operator NiAVObject*() const { return ptr; }
 };
 
 struct NiTArray {
@@ -7308,7 +7308,7 @@ struct Node {
     NiTArray children;
 };
 
-struct Obj {
+struct NiAVObject {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -7316,7 +7316,7 @@ struct Obj {
     virtual Node* v4();
 };
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_046e47ec(Obj* obj, void** arg)
+int BSVisit_TraverseScenegraphAVObjects_lambda_046e47ec(NiAVObject* obj, void** arg)
 {
     int result = 0;
     if (obj) {
@@ -8313,14 +8313,14 @@ struct ObjectVTable {
 };
 
 // The object.  src: reasoned name
-struct Object {
+struct BSPackedTaskQueue {
     ObjectVTable* m_pVTable;          // +0x00
     uint8_t m_pad008[0x20];
     void (*m_pMethod5)(void* buf);    // +0x28
 };
 
 // Drains the buffer until the predicate returns false.  src: reasoned name
-bool BSPackedTaskQueue_Process(Object* self)
+bool BSPackedTaskQueue_Process(BSPackedTaskQueue* self)
 {
     uint8_t buf[0x80];
     memset(buf, 0, 0x80);

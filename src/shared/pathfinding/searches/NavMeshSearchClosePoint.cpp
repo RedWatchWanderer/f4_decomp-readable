@@ -1391,7 +1391,7 @@ namespace ns_BSNavmeshFlagFilters_ctor {
 extern "C" void* BSTArrayBase_ctor(void* aBase);
 
 // The object being constructed.  src: reasoned name
-struct Owner
+struct BSNavmeshFlagFilters
 {
     unsigned int m_uFlags;          // 0x00
     char pad004[0x44];
@@ -1400,7 +1400,7 @@ struct Owner
 };
 
 // Constructs the object.  src: reasoned name
-Owner* BSNavmeshFlagFilters_ctor(Owner* self)
+BSNavmeshFlagFilters* BSNavmeshFlagFilters_ctor(BSNavmeshFlagFilters* self)
 {
     self->m_uFlags = 0x80000000;
     BSTArrayBase_ctor(&self->m_base);
@@ -1497,19 +1497,19 @@ NavmeshSearchClosePointFilters::NavmeshSearchClosePointFilters(const BSPathingRe
 
 // @f4 0x1407830f0
 namespace ns_NavmeshSearchHighLevelSolutionFilter_ctor {
-struct Object;
+struct NavmeshSearchHighLevelSolutionFilter;
 
-struct Object
+struct NavmeshSearchHighLevelSolutionFilter
 {
-	unsigned __int64 u0;
+	unsigned __int64 rHighLevelSolution;
 	Member8_Object k8;
 };
 
 void BSNavmeshArrayLock_ctor(void*);
 
-Object* NavmeshSearchHighLevelSolutionFilter_ctor(Object* apThis, unsigned __int64 auiArg1)
+NavmeshSearchHighLevelSolutionFilter* NavmeshSearchHighLevelSolutionFilter_ctor(NavmeshSearchHighLevelSolutionFilter* apThis, unsigned __int64 auiArg1)
 {
-	apThis->u0 = auiArg1;
+	apThis->rHighLevelSolution = auiArg1;
 	BSNavmeshArrayLock_ctor(&apThis->k8);
 	return apThis;
 }
@@ -1937,14 +1937,14 @@ struct SmallArrayAllocator {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray {
+struct BSNavmeshFlagFilters {
     void BSNavmeshFlagFilters_dtor();
 
     SmallArrayAllocator allocator;  // 00
     BSTArrayBase              base;       // 48
 };
 
-void SmallArray::BSNavmeshFlagFilters_dtor()
+void BSNavmeshFlagFilters::BSNavmeshFlagFilters_dtor()
 {
     if (allocator.Data()) {
         allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
@@ -1960,21 +1960,21 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArray_dtor_BSNavmesh_256(void* self);
 
-struct Cls {
+struct NavmeshSearchClosePointFilters {
     uint8_t unk00[8];
     uint8_t unk08[0x110];
     uint32_t flags118;
     uint32_t unk11c;
     void* data120;
     uint8_t unk128[0x38];
-    uint32_t unk160;
+    uint32_t TriangleFlagsFilter_FlagFilters_FlagCostsA_iSize;
     uint8_t unk164[0x14];
-    void* unk178;
+    void* DoorFilter_spActorLockData;
 };
 
-extern "C" void NavmeshSearchClosePointFilters_dtor(Cls* self)
+extern "C" void NavmeshSearchClosePointFilters_dtor(NavmeshSearchClosePointFilters* self)
 {
-    void* rc = self->unk178;
+    void* rc = self->DoorFilter_spActorLockData;
     if (rc != nullptr) {
         RefCounted* obj = static_cast<RefCounted*>(rc);
         if (_InterlockedDecrement(&obj->refCount) == 0) {
@@ -2004,15 +2004,15 @@ namespace ns_NavmeshSearchTriangleFlagFilter_dtor {
 // src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
+struct BSNavmeshFlagFilters {
+    void* Data() { return (flags & 0x80000000) ? &FlagCostsA_ExtendedBuffer_Core_Buffer : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
     uint32_t unk04;  // 04
     union {
         void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
+        uint64_t FlagCostsA_ExtendedBuffer_Core_Buffer;  // 08, the start of the inline buffer
     };
     uint64_t buffer10;  // 10
     uint64_t buffer18;  // 18
@@ -2025,14 +2025,14 @@ struct SmallArrayAllocator {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray {
+struct NavmeshSearchTriangleFlagFilter {
     void NavmeshSearchTriangleFlagFilter_dtor();
 
-    SmallArrayAllocator allocator;  // 00
+    BSNavmeshFlagFilters allocator;  // 00
     BSTArrayBase              base;       // 48
 };
 
-void SmallArray::NavmeshSearchTriangleFlagFilter_dtor()
+void NavmeshSearchTriangleFlagFilter::NavmeshSearchTriangleFlagFilter_dtor()
 {
     if (allocator.Data()) {
         allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
@@ -2235,7 +2235,7 @@ uint32_t BSTArray_Add_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(SmallPoin
 // @f4 0x140783b90
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint {
 struct Object;
-struct Arg1;
+struct BSFastNavmeshEdgeHandle;
 struct Elem2_8;
 
 struct Object
@@ -2244,7 +2244,7 @@ struct Object
 	BSTArrayBase k18;
 };
 
-struct Arg1
+struct BSFastNavmeshEdgeHandle
 {
 	unsigned __int64 u0;
 	unsigned short u8;
@@ -2261,7 +2261,7 @@ struct Elem2_8
 	char pad14[0x4];
 };
 
-unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint(Object* apThis, BSFastNavmeshEdgeHandle* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
@@ -2284,7 +2284,7 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshS
 // @f4 0x140783c10
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint {
 struct Object;
-struct Arg1;
+struct BSFastNavmeshTriLocation;
 struct Elem2_8;
 
 struct Object
@@ -2293,7 +2293,7 @@ struct Object
 	BSTArrayBase k18;
 };
 
-struct Arg1
+struct BSFastNavmeshTriLocation
 {
 	unsigned __int64 u0;
 	unsigned short u8;
@@ -2314,7 +2314,7 @@ struct Elem2_8
 	char pad1c[0x4];
 };
 
-unsigned int BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint(Object* apThis, BSFastNavmeshTriLocation* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
@@ -2390,12 +2390,12 @@ struct Sample {
     float c;
 };
 
-struct SampleArray : BSTSmallArrayHeapAllocator<0x40>, BSTArrayBase {
+struct BSNavmeshFlagFilters : BSTSmallArrayHeapAllocator<0x40>, BSTArrayBase {
     void BSNavmeshFlagFilters_AddFlag_NavMeshSearchClosePoint(uint32_t id, float a, float b, float c);
 };
 
 // Appends a sample.
-void SampleArray::BSNavmeshFlagFilters_AddFlag_NavMeshSearchClosePoint(uint32_t id, float a, float b, float c) {
+void BSNavmeshFlagFilters::BSNavmeshFlagFilters_AddFlag_NavMeshSearchClosePoint(uint32_t id, float a, float b, float c) {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x40> > functor(this);
     uint32_t index = AddUninitialized(functor, Capacity(), sizeof(Sample));
     Sample& sample = static_cast<Sample*>(Data())[index];
@@ -2432,22 +2432,22 @@ struct Element
     float z;                    // 0x0c
 };
 
-struct Owner : public BSTSmallArrayHeapAllocator<0x40>
+struct BSNavmeshFlagFilters : public BSTSmallArrayHeapAllocator<0x40>
 {
     BSTArrayBase base;          // 0x48
     char pad4c[4];
-    uint32_t maskA;             // 0x50
-    uint32_t maskB;             // 0x54
+    uint32_t uiMustHaveFlags;             // 0x50
+    uint32_t uiCantHaveFlags;             // 0x54
 
     void BSNavmeshFlagFilters_AddFlag_bool(uint32_t id, bool setA, bool setB, float x, float y, float z);
 };
 
-void Owner::BSNavmeshFlagFilters_AddFlag_bool(uint32_t id, bool setA, bool setB, float x, float y, float z)
+void BSNavmeshFlagFilters::BSNavmeshFlagFilters_AddFlag_bool(uint32_t id, bool setA, bool setB, float x, float y, float z)
 {
     if (setA)
-        maskA |= id;
+        uiMustHaveFlags |= id;
     if (setB)
-        maskB |= id;
+        uiCantHaveFlags |= id;
     if (!setA && !setB)
     {
         BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x40> > functor(this);
@@ -3259,9 +3259,9 @@ bool NavmeshSearchClosePointFilters::CanCrossEdge(const NavmeshSearchTraversalDa
 namespace ns_NavmeshSearchDoorFilter_CanCrossEdge {
 bool BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(void* owner, uint16_t id, void* self, void* arg);
 
-struct FlagsHolder {
+struct BSNavmeshTriangle {
     char unk00[0x14];
-    uint8_t flags14;
+    uint8_t ucTraversalFlags;
 };
 
 struct RecordData {
@@ -3269,28 +3269,28 @@ struct RecordData {
     void* owner;
 };
 
-struct Record {
+struct NavmeshSearchTraversalData {
     char unk00[0x38];
-    uint16_t id;
+    uint16_t hToTri_usTriangle;
     char unk3A[0xE];
-    FlagsHolder* holder;
+    BSNavmeshTriangle* pToTriangle;
 };
 
-struct Context {
+struct NavmeshSearchDoorFilter {
     char unk00[0x8];
-    uint8_t active;
-    uint8_t unk09;
+    uint8_t bCanOpenDoors;
+    uint8_t IgnoreLocks;
 };
 
-bool NavmeshSearchDoorFilter_CanCrossEdge(Context* context, Record* record, void* arg)
+bool NavmeshSearchDoorFilter_CanCrossEdge(NavmeshSearchDoorFilter* context, NavmeshSearchTraversalData* record, void* arg)
 {
-    if (record->holder->flags14 & 8) {
-        if (context->active) {
-            if (BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(((RecordData*)record)->owner, record->id, context, arg)) {
+    if (record->pToTriangle->ucTraversalFlags & 8) {
+        if (context->bCanOpenDoors) {
+            if (BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(((RecordData*)record)->owner, record->hToTri_usTriangle, context, arg)) {
                 return true;
             }
         }
-        if (!context->unk09) {
+        if (!context->IgnoreLocks) {
             return false;
         }
     }

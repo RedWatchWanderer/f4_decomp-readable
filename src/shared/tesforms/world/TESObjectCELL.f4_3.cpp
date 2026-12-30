@@ -42,7 +42,7 @@ public:
     }
 };
 
-struct __declspec(align(16)) NiRow {
+struct __declspec(align(16)) NiPoint4 {
     float x, y, z, w;
     void Set(float newX, float newY, float newZ, float newW)
     {
@@ -55,13 +55,13 @@ struct __declspec(align(16)) NiRow {
 
 class NiMatrix3 {
 public:
-    NiRow row[3];
+    NiPoint4 row[3];
 
     NiMatrix3() {}
     NiMatrix3& operator=(const NiMatrix3& other)
     {
         for (int i = 0; i < 3; ++i) {
-            const NiRow& source = other.row[i];
+            const NiPoint4& source = other.row[i];
             row[i].Set(source.x, source.y, source.z, source.w);
         }
         return *this;

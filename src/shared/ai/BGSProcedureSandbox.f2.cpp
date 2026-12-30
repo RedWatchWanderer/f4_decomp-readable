@@ -32,9 +32,9 @@ struct PackageParam {
 };
 
 
-struct PackageFlagsHolder {
+struct ActorPackage {
 	uint8_t pad00[0x28];
-	uint16_t usFlags;
+	uint16_t iModifiedInterruptFlag;
 };
 
 class TESQuest;
@@ -42,12 +42,12 @@ struct BGSProcessParams {
 	Actor* pActor;
 	TESQuest* p08;
 	void* pData;
-	PackageFlagsHolder* pPackage;
+	ActorPackage* pPackage;
 	void* GetData() const { return pData; }
 	Actor* GetActor() const { return pActor; }
 };
 
-class ProcTarget {
+class IAIWorldLocation {
 public:
 	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
 	virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -62,7 +62,7 @@ class BGSProcessContext;
 class BGSProcedureSandboxExecState {
 public:
 	uint8_t pad00[0x40];
-	ProcTarget* pTarget;
+	IAIWorldLocation* pTarget;
 	void* pObject;
 	uint8_t pad50[0x14];
 	uint32_t uiFlags;
@@ -133,7 +133,7 @@ void BGSProcedureSandbox::Process(BGSProcessContext& arContext) const
 {
 	BGSProcedureSandboxExecState& rState = arContext.rExecState;
 	if (GetBool(3, arContext))
-		arContext.rParams.pPackage->usFlags |= 2;
+		arContext.rParams.pPackage->iModifiedInterruptFlag |= 2;
 	if (rState.pTarget && rState.pTarget->IsValid()) {
 		if (GetBool(1, arContext)) rState.uiFlags |= 1; else rState.uiFlags &= ~1;
 		if (GetBool(2, arContext)) rState.uiFlags |= 2; else rState.uiFlags &= ~2;

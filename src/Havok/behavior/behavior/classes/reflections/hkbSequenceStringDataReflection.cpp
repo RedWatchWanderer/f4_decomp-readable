@@ -51,16 +51,16 @@ void* getVtablehkbSequenceStringData()
 
 // @f4 0x1419ccef0
 namespace ns_hkbSequenceStringData_ctor {
-struct Object;
+struct hkbSequenceStringData;
 
-struct Object
+struct hkbSequenceStringData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbSequenceStringData_vftable[];
 
-Object* hkbSequenceStringData_ctor(Object* apArg1)
+hkbSequenceStringData* hkbSequenceStringData_ctor(hkbSequenceStringData* apArg1)
 {
     apArg1->m0 = hkbSequenceStringData_vftable;
     return apArg1;

@@ -17,24 +17,24 @@
 
 // @f4 0x14015fd20
 namespace ns_TESModel_ctor {
-struct Member8
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct TESModel
 {
 	void** pVtable;
-	Member8 k8;
+	BSFixedString cModel;
 };
 extern void* TESModel_vftable[];
 void BSFixedString_ctor(void* apThis);
-void TESModel_InitializeDataComponent(Object* apThis);
+void TESModel_InitializeDataComponent(TESModel* apThis);
 
-Object* TESModel_ctor(Object* apThis)
+TESModel* TESModel_ctor(TESModel* apThis)
 {
 	apThis->pVtable = TESModel_vftable;
-	BSFixedString_ctor(&apThis->k8);
+	BSFixedString_ctor(&apThis->cModel);
 	TESModel_InitializeDataComponent(apThis);
 	return apThis;
 }
@@ -261,7 +261,7 @@ uint32_t TESModel_LoadFlags(uint64_t apModel, uint64_t apFile)
 // @f4 0x140160010
 namespace ns_TESModel_SetModel {
 
-struct ModelMaterialSwap
+struct TESModel
 {
     void* vtable;
     FixedString modelPath;
@@ -287,7 +287,7 @@ struct AllocationContextScope
     }
 };
 
-void TESModel_SetModel(ModelMaterialSwap* model, const char* path)
+void TESModel_SetModel(TESModel* model, const char* path)
 {
     AllocationContextScope scope;
     scope.Enter(0x62);
@@ -298,10 +298,10 @@ void TESModel_SetModel(ModelMaterialSwap* model, const char* path)
 
 // @f4 0x140160060
 namespace ns_TESModel_GetDistantModelName {
-struct ModelComponent;
-typedef const char* (*GetModelPath)(const ModelComponent* model);
+struct TESModel;
+typedef const char* (*GetModelPath)(const TESModel* model);
 
-struct ModelComponent
+struct TESModel
 {
     const GetModelPath* virtualMethods;
 
@@ -312,7 +312,7 @@ struct ModelComponent
     }
 };
 
-void TESModel_GetDistantModelName(const ModelComponent* model, char* path)
+void TESModel_GetDistantModelName(const TESModel* model, char* path)
 {
     const size_t pathCapacity = 260;
     strcpy_s(path, pathCapacity, model->ModelPath());
@@ -629,7 +629,7 @@ public:
 typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> ModelQueue;
 typedef BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles> TextureQueue;
 
-struct QueueSpec {
+struct QueuedFile {
     unsigned char state[0xf];
     uint8_t kind;
 };
@@ -658,11 +658,11 @@ struct ModelQueueOptions {
     uint8_t fallback : 1;
 };
 
-struct ModelList {
+struct TESModel {
     unsigned char attributes[0x20];
-    uint32_t* ids;
+    uint32_t* pAddonsA;
     unsigned char flags[2];
-    uint8_t count;
+    uint8_t uiNumAddons;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -675,8 +675,8 @@ uint32_t BSFixedString_QLength(void**) throw();
 void* BSFixedString_QString(void**) throw();
 void BSTextureDB_QueuedHandles_AddRequest_char(ResourceBatch*, void*, bool, bool, uint32_t, bool, bool, bool) throw();
 
-void TESModel_QueueAddons(const ModelList& list, QueueSpec* specification, uint32_t flags) {
-    if (list.count <= 0)
+void TESModel_QueueAddons(const TESModel& list, QueuedFile* specification, uint32_t flags) {
+    if (list.uiNumAddons <= 0)
         return;
 
     const uint32_t kind = specification->kind;
@@ -693,8 +693,8 @@ void TESModel_QueueAddons(const ModelList& list, QueueSpec* specification, uint3
     TextureQueue textures(specification, kind);
 
     (*BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&textures))->defer = false;
-    for (uint32_t i = 0; i < list.count; ++i) {
-        ModelSource* model = TESDataHandler_GetAddonNode(BSTSingletonSDMBase_pinstanceS_TESDataHandler, list.ids[i]);
+    for (uint32_t i = 0; i < list.uiNumAddons; ++i) {
+        ModelSource* model = TESDataHandler_GetAddonNode(BSTSingletonSDMBase_pinstanceS_TESDataHandler, list.pAddonsA[i]);
         if (model && !(model->flags & 2)) {
             TESModel_QueueTextures(model->model, &textures, flags);
             ResourceBatch* modelBatch = *BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(&models);
@@ -717,7 +717,7 @@ extern "C" void MemoryManager_UpdateInitState(void* once, void* state);
 
 // The object the context caches, reference-counted at +0x30.
 // src: reasoned name
-struct CachedObject
+struct QueuedHandles
 {
     virtual void Destroy(int aFlag);  // vtable slot 0
     char pad08[0x28];
@@ -728,18 +728,18 @@ struct CachedObject
 struct BuildContext
 {
     char pad0[8];
-    CachedObject* m_pCached;  // +0x08
+    QueuedHandles* m_pCached;  // +0x08
     void* m_pField10;         // +0x10
     int m_iField18;           // +0x18
 };
 
 // The owner of the element data.  src: reasoned name
-struct BuildOwner
+struct TESModel
 {
     char pad0[0x18];
-    void* m_pData;             // +0x18
+    void* pMaterialsA;             // +0x18
     char pad20[0x0B];
-    unsigned char m_ucCount;   // +0x2B
+    unsigned char NumMaterials;   // +0x2B
 };
 
 void* BSMaterialDB_QueuedHandles_ctor(void* aObject, int aValue, void* aSource);
@@ -753,20 +753,20 @@ void BSMaterialDB_QueuedHandles_AddRequest(void* aObject, void* aElement, bool a
 
 // Builds one cached object for each entry and feeds it the element.
 // src: reasoned name
-void TESModel_QueueMaterials(BuildOwner* self, BuildContext* ctx)
+void TESModel_QueueMaterials(TESModel* self, BuildContext* ctx)
 {
-    for (unsigned int i = 0; i < self->m_ucCount; ++i)
+    for (unsigned int i = 0; i < self->NumMaterials; ++i)
     {
         if (!ctx->m_pCached)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-            CachedObject* created = (CachedObject*)MemoryManager_Instance_cbuffer.Allocate(0xd0, 0, false);
+            QueuedHandles* created = (QueuedHandles*)MemoryManager_Instance_cbuffer.Allocate(0xd0, 0, false);
             if (created)
-                created = (CachedObject*)BSMaterialDB_QueuedHandles_ctor(created, ctx->m_iField18, ctx->m_pField10);
+                created = (QueuedHandles*)BSMaterialDB_QueuedHandles_ctor(created, ctx->m_iField18, ctx->m_pField10);
 
-            CachedObject* old = ctx->m_pCached;
+            QueuedHandles* old = ctx->m_pCached;
             if (created != old)
             {
                 if (created)
@@ -780,7 +780,7 @@ void TESModel_QueueMaterials(BuildOwner* self, BuildContext* ctx)
                 }
             }
         }
-        BSMaterialDB_QueuedHandles_AddRequest(ctx->m_pCached, &((Element12*)self->m_pData)[i], 1);
+        BSMaterialDB_QueuedHandles_AddRequest(ctx->m_pCached, &((Element12*)self->pMaterialsA)[i], 1);
     }
 }
 }   // namespace ns_TESModel_QueueMaterials
@@ -1181,8 +1181,8 @@ void* TESModel_scalar_deleting_dtor(void** self, uint32_t flags) {
 // @f4 0x1401619e0
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Add {
 // BSResource::ID
-struct BSResource_ID {
-    BSResource_ID(const BSResource_ID& other)
+struct ID {
+    ID(const ID& other)
     {
         value0 = other.value0;
         value1 = other.value1;
@@ -1197,17 +1197,17 @@ class ScrapHeap;
 
 // BSTArray<BSResource::ID, BSScrapArrayAllocator>
 struct BSResource_IDArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const BSResource_ID& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const ID& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSResource_IDArrayScrap::Add(const BSResource_ID& item)
+uint32_t BSResource_IDArrayScrap::Add(const ID& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSResource_ID));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ID));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSResource_ID*>(data)[index]) BSResource_ID(item);
+        new (&static_cast<ID*>(data)[index]) ID(item);
     }
     return index;
 }
@@ -1216,8 +1216,8 @@ uint32_t BSResource_IDArrayScrap::Add(const BSResource_ID& item)
 // @f4 0x140161a60
 namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add_TESModel {
 // BSResource::ID
-struct BSResource_ID {
-    BSResource_ID(const BSResource_ID& other)
+struct ID {
+    ID(const ID& other)
     {
         value0 = other.value0;
         value1 = other.value1;
@@ -1231,17 +1231,17 @@ struct BSResource_ID {
 
 // BSTArray<BSResource::ID, BSTArrayHeapAllocator>
 struct BSResource_IDArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSResource_ID& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const ID& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSResource_IDArray::Add(const BSResource_ID& item)
+uint32_t BSResource_IDArray::Add(const ID& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSResource_ID));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ID));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSResource_ID*>(data)[index]) BSResource_ID(item);
+        new (&static_cast<ID*>(data)[index]) ID(item);
     }
     return index;
 }

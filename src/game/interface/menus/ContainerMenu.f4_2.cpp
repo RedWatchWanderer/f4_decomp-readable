@@ -491,18 +491,18 @@ void ContainerMenu::StoreAllMiscItems()
 
 // @f4 0x141267f60
 namespace ns_BSTArray_ConstructItems_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator {
-struct EntryName;
+struct Handle;
 struct EntryList;
 
-void InventoryInterface_Handle_ctor_BGSInventoryInterface(EntryName* name, const EntryName* other);
+void InventoryInterface_Handle_ctor_BGSInventoryInterface(Handle* name, const Handle* other);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArray_CopyTo_ushort_8(const EntryList* from, EntryList* to);
 
-struct EntryName
+struct Handle
 {
     void* data;
 
-    EntryName(const EntryName& other) { InventoryInterface_Handle_ctor_BGSInventoryInterface(this, &other); }
+    Handle(const Handle& other) { InventoryInterface_Handle_ctor_BGSInventoryInterface(this, &other); }
 };
 
 struct EntryListAllocator
@@ -524,30 +524,30 @@ struct EntryList
     }
 };
 
-struct NamedEntry
+struct InventoryUserUIInterfaceEntry
 {
-    EntryName name;
+    Handle name;
     EntryList list;
 
-    NamedEntry(const NamedEntry& other) : name(other.name), list(other.list) {}
+    InventoryUserUIInterfaceEntry(const InventoryUserUIInterfaceEntry& other) : name(other.name), list(other.list) {}
 };
 
 struct NamedEntryArray
 {
     void* unk00;
-    NamedEntry* data;
+    InventoryUserUIInterfaceEntry* data;
     uint32_t capacity;
     uint32_t size;
 
-    void BSTArray_ConstructItems_InventoryUserUIInterfaceEntry(uint32_t index, uint32_t count, const NamedEntry& value);
+    void BSTArray_ConstructItems_InventoryUserUIInterfaceEntry(uint32_t index, uint32_t count, const InventoryUserUIInterfaceEntry& value);
 };
 
-void NamedEntryArray::BSTArray_ConstructItems_InventoryUserUIInterfaceEntry(uint32_t index, uint32_t count, const NamedEntry& value)
+void NamedEntryArray::BSTArray_ConstructItems_InventoryUserUIInterfaceEntry(uint32_t index, uint32_t count, const InventoryUserUIInterfaceEntry& value)
 {
-    NamedEntry* entry = data + index;
+    InventoryUserUIInterfaceEntry* entry = data + index;
     for (uint32_t i = 0; i < count; ++i)
     {
-        new (entry) NamedEntry(value);
+        new (entry) InventoryUserUIInterfaceEntry(value);
         ++entry;
     }
 }

@@ -42,17 +42,17 @@ uint64_t * Scaleform_SysAllocMapper_ctor(uint64_t *self,uint64_t *mapper,uint64_
 
 // @f4 0x1422ef040
 namespace ns_Scaleform_SysAllocMapper_scalar_deleting_dtor {
-struct Object;
+struct SysAllocMapper;
 
-struct Object
+struct SysAllocMapper
 {
     void* m0; // +0x0
 };
 
 extern unsigned char Scaleform_SysAllocBase_vftable[];
-void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(SysAllocMapper*, unsigned char);
 
-void* Scaleform_SysAllocMapper_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_SysAllocMapper_scalar_deleting_dtor(SysAllocMapper* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
     if ((apArg2 & 1) != 0)
@@ -258,7 +258,7 @@ struct Object
     uint64_t unk10;
 };
 
-struct Table
+struct SysAllocMapper
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -267,10 +267,10 @@ struct Table
     Object entries[1];
 };
 
-uint64_t Scaleform_SysAllocMapper_freeMem(Table* table, void* arg, uint64_t size, uint64_t alignment);
-void Scaleform_SysAllocMapper_releaseSegment(Table* table, uint64_t index);
+uint64_t Scaleform_SysAllocMapper_freeMem(SysAllocMapper* table, void* arg, uint64_t size, uint64_t alignment);
+void Scaleform_SysAllocMapper_releaseSegment(SysAllocMapper* table, uint64_t index);
 
-bool Scaleform_SysAllocMapper_Free(Table* table, void* arg, uint64_t size, uint64_t alignment)
+bool Scaleform_SysAllocMapper_Free(SysAllocMapper* table, void* arg, uint64_t size, uint64_t alignment)
 {
     if (alignment < table->minAlignment)
         alignment = table->minAlignment;
@@ -287,9 +287,9 @@ bool Scaleform_SysAllocMapper_Free(Table* table, void* arg, uint64_t size, uint6
 
 // @f4 0x1422ef3e0
 namespace ns_Scaleform_SysAllocMapper_GetBase {
-struct Object;
+struct SysAllocMapper;
 
-struct Object
+struct SysAllocMapper
 {
     uint8_t pad0[0x38];
     void* m38; // +0x38
@@ -298,7 +298,7 @@ struct Object
 };
 
 
-void* Scaleform_SysAllocMapper_GetBase(Object* apArg1)
+void* Scaleform_SysAllocMapper_GetBase(SysAllocMapper* apArg1)
 {
     if (apArg1->m338 != 0)
     {
@@ -923,7 +923,7 @@ void* SysAllocMapper::allocMem(UPInt pos, UPInt size, UPInt alignment)
 
 // @f4 0x1422efac0
 namespace ns_Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2 {
-struct Container {
+struct SysAllocMapper {
     uint8_t unk00[0x338];
     uint64_t count;
     uint64_t skipIndex;
@@ -931,9 +931,9 @@ struct Container {
     uint64_t unk350;
 };
 
-void* Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper(Container* container, uint64_t index, void* arg1, void* arg2);
+void* Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper(SysAllocMapper* container, uint64_t index, void* arg1, void* arg2);
 
-void* Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2(Container* container, void* size, void* alignment)
+void* Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2(SysAllocMapper* container, void* size, void* alignment)
 {
     uint64_t skip = container->skipIndex;
     if (skip != (uint64_t)-1)

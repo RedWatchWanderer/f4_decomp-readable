@@ -187,15 +187,15 @@ void MovementHandlerAgentStairsHelper_RegisterWithController(UnkObject* self, vo
 
 // @f4 0x140f3a9e0
 namespace ns_MovementHandlerAgentStairsHelper_UnregisterWithController {
-struct Self {
+struct MovementHandlerAgentStairsHelper {
     void* f000; void* f008; void* f010; void* f018; void* f020;
-    void* value;
+    void* pRegisterInterface;
 };
 
 // src: reasoned - field accessor at offset 0x28
-void MovementHandlerAgentStairsHelper_UnregisterWithController(Self* self)
+void MovementHandlerAgentStairsHelper_UnregisterWithController(MovementHandlerAgentStairsHelper* self)
 {
-    self->value = nullptr;
+    self->pRegisterInterface = nullptr;
 }
 }   // namespace ns_MovementHandlerAgentStairsHelper_UnregisterWithController
 
@@ -246,7 +246,7 @@ public:
     virtual void SetFlag(bool flag);    // +0x10
 };
 
-class Owner
+class IMovementState
 {
 public:
     virtual void v00();
@@ -296,7 +296,7 @@ public:
     }
 
     Target* target;           // 0x08
-    Owner* owner;             // 0x10
+    IMovementState* owner;             // 0x10
 };
 
 void MovementHandlerAgentStairsHelper::UpdateSmallDelta(Data** data)

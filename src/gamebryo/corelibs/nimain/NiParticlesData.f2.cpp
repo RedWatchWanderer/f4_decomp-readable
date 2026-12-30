@@ -45,7 +45,7 @@ struct NiColorA
     static void* operator new[](size_t size) { return HeapAlloc(size); }
 };
 
-struct TexCoordSet
+struct NiAdditionalGeometryData
 {
     float u, v, w;
     static void* operator new[](size_t size) { return HeapAlloc(size); }
@@ -67,7 +67,7 @@ struct NiGeometryData
     float* TextureA_Ptr;
     float* unk50;
     float* unk58;
-    TexCoordSet* texSets;
+    NiAdditionalGeometryData* texSets;
     NiColorA* extra;
     uint8_t* unk70;
     uint32_t extraCount;
@@ -86,7 +86,7 @@ void* NiMalloc_uint64(size_t size);
 void NiBound_LoadBinary(NiBound* bound, NiStream* stream);
 void NiStream_ReadLinkID(NiStream* stream);
 void NiQuaternion_LoadBinary(NiColorA* color, NiStream* stream);
-void NiPoint3_LoadBinary(TexCoordSet* set, NiStream* stream);
+void NiPoint3_LoadBinary(NiAdditionalGeometryData* set, NiStream* stream);
 void NiColorA_LoadBinary(NiColorA* color, NiStream* stream);
 
 static inline void StreamRead(NiStream* stream, void* value, size_t size)
@@ -174,7 +174,7 @@ void NiParticlesData_LoadBinary(NiGeometryData* self, NiStream* stream)
     uint8_t hasTexSets;
     StreamRead(stream, &hasTexSets, 1);
     if (hasTexSets) {
-        self->texSets = new TexCoordSet[self->vertexCount];
+        self->texSets = new NiAdditionalGeometryData[self->vertexCount];
         if (stream->version < 0x13) {
             for (uint16_t i = 0; i < self->vertexCount; ++i) NiPoint3_LoadBinary(&self->texSets[i], stream);
         }
@@ -202,18 +202,18 @@ void NiParticlesData_LoadBinary(NiGeometryData* self, NiStream* stream)
 // Two arrays that belong to the same object: an array of 16-bit indexes, which this reorders, and
 // the array of values the indexes point at, which this only ever reads.  The indexes are the only
 // thing that moves.
-struct IndexSorter
+struct SortData
 {
     char pad0000[0x18];           // 0x00
-    unsigned short* indexes;      // 0x18
+    unsigned short* usRenderOrderA_pBuffer;      // 0x18
     char pad0020[0x18];           // 0x20
-    float* values;                // 0x38
+    float* fDepthA_pBuffer;                // 0x38
 };
 
 // One partition of [begin, end] around the value of the first index, then the same again on the
 // nearer half; the further half is left to this function's own loop, so only the smaller side is
 // ever short of a stack frame.
-void NiParticlesData_SortData_QuickSort(IndexSorter* sorter, int begin, int end)
+void NiParticlesData_SortData_QuickSort(SortData* sorter, int begin, int end)
 {
     int left = begin;
     int right = end;
@@ -222,14 +222,14 @@ void NiParticlesData_SortData_QuickSort(IndexSorter* sorter, int begin, int end)
     {
         int lo = left;
         int hi = right;
-        unsigned short pivot = sorter->indexes[(unsigned int)left];
-        float pivotValue = sorter->values[pivot];
+        unsigned short pivot = sorter->usRenderOrderA_pBuffer[(unsigned int)left];
+        float pivotValue = sorter->fDepthA_pBuffer[pivot];
 
         while (left < right)
         {
             // Everything from here to the end of the step works through the index array as one
             // value: the scan that finds the element to move, and the placement it makes.
-            while (pivotValue >= sorter->values[sorter->indexes[(unsigned int)right]] &&
+            while (pivotValue >= sorter->fDepthA_pBuffer[sorter->usRenderOrderA_pBuffer[(unsigned int)right]] &&
                    left < right)
             {
                 --right;
@@ -237,14 +237,14 @@ void NiParticlesData_SortData_QuickSort(IndexSorter* sorter, int begin, int end)
 
             if (left != right)
             {
-                unsigned short* slots = sorter->indexes;
+                unsigned short* slots = sorter->usRenderOrderA_pBuffer;
                 slots[(unsigned int)left] = slots[(unsigned int)right];
                 ++left;
             }
 
-            unsigned short* slots = sorter->indexes;
+            unsigned short* slots = sorter->usRenderOrderA_pBuffer;
 
-            while (pivotValue <= sorter->values[slots[(unsigned int)left]] && left < right)
+            while (pivotValue <= sorter->fDepthA_pBuffer[slots[(unsigned int)left]] && left < right)
             {
                 ++left;
             }
@@ -257,7 +257,7 @@ void NiParticlesData_SortData_QuickSort(IndexSorter* sorter, int begin, int end)
         }
 
         right = hi;
-        sorter->indexes[(unsigned int)left] = pivot;
+        sorter->usRenderOrderA_pBuffer[(unsigned int)left] = pivot;
 
         if (lo < left)
         {

@@ -15,10 +15,10 @@
 
 // @f4 0x141c38cc0
 namespace ns_NiBSplinePoint3Interpolator_CopyMembers {
-struct Object;
+struct NiBSplinePoint3Interpolator;
 struct Arg1;
 
-struct Object
+struct NiBSplinePoint3Interpolator
 {
 	char pad00[0x30];
 	unsigned int u30;
@@ -38,7 +38,7 @@ struct Arg1
 
 void NiBSplineInterpolator_CopyMembers();
 
-void NiBSplinePoint3Interpolator_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiBSplinePoint3Interpolator_CopyMembers(NiBSplinePoint3Interpolator* apThis, Arg1* apArg1)
 {
 	NiBSplineInterpolator_CopyMembers();
 	apArg1->u30 = apThis->u30;
@@ -345,10 +345,10 @@ NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::NiBSplinePoint3Interpo
 
 // @f4 0x141c38f50
 namespace ns_NiBSplinePoint3Interpolator_ctor_NiPoint3 {
-struct Object;
-struct Arg1;
+struct NiBSplinePoint3Interpolator;
+struct NiPoint3;
 
-struct Object
+struct NiBSplinePoint3Interpolator
 {
 	void** pVtable;
 	char pad08[0x28];
@@ -358,23 +358,23 @@ struct Object
 	unsigned int u3c;
 };
 
-struct Arg1
+struct NiPoint3
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int x;
+	unsigned int y;
+	unsigned int z;
 };
 
 extern void* NiBSplinePoint3Interpolator_vftable[];
-void NiBSplineInterpolator_ctor(Object*, unsigned int, unsigned int);
+void NiBSplineInterpolator_ctor(NiBSplinePoint3Interpolator*, unsigned int, unsigned int);
 
-Object* NiBSplinePoint3Interpolator_ctor_NiPoint3(Object* apThis, Arg1* apArg1)
+NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_NiPoint3(NiBSplinePoint3Interpolator* apThis, NiPoint3* apArg1)
 {
 	NiBSplineInterpolator_ctor(apThis, 0, 0);
 	apThis->pVtable = NiBSplinePoint3Interpolator_vftable;
-	apThis->u30 = apArg1->u0;
-	apThis->u34 = apArg1->u4;
-	apThis->u38 = apArg1->u8;
+	apThis->u30 = apArg1->x;
+	apThis->u34 = apArg1->y;
+	apThis->u38 = apArg1->z;
 	apThis->u3c = 0xffff;
 	return apThis;
 }
@@ -463,7 +463,7 @@ uint32_t NiBSplinePoint3Interpolator_GetDegree(void* self, uint16_t channel)
 
 // @f4 0x141c39130
 namespace ns_NiBSplinePoint3Interpolator_GetChannelPosed {
-struct Object
+struct NiBSplinePoint3Interpolator
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -529,7 +529,7 @@ struct Object
     virtual int unknown1e8(uint32_t value);
 };
 
-bool NiBSplinePoint3Interpolator_GetChannelPosed(Object* object, uint16_t index)
+bool NiBSplinePoint3Interpolator_GetChannelPosed(NiBSplinePoint3Interpolator* object, uint16_t index)
 {
     uint16_t expectedIndex = 0;
     if (expectedIndex == index)

@@ -737,9 +737,9 @@ void ShaderReferenceEffect_Resume(SREBD0_Owner* self)
 
 // @f4 0x140c80f70
 namespace ns_ShaderReferenceEffect_Get3D {
-struct Object;
+struct ShaderReferenceEffect;
 
-struct Object
+struct ShaderReferenceEffect
 {
     uint8_t pad0[0x48];
     unsigned char m48; // +0x48
@@ -747,7 +747,7 @@ struct Object
 
 void BSMagicShaderParticles_QParticleRoot(void*);
 
-void ShaderReferenceEffect_Get3D(Object* apArg1)
+void ShaderReferenceEffect_Get3D(ShaderReferenceEffect* apArg1)
 {
     BSMagicShaderParticles_QParticleRoot(&apArg1->m48);
 }
@@ -978,10 +978,10 @@ void ShaderReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 // @f4 0x140c81140
 namespace ns_ShaderReferenceEffect_LoadGame {
 // src: checked FO4 Buffer serialization reference; target fields, calls and TESForm downcasts reconstructed from assembly and RTTI.
-struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};
+struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};
 class TESBoundObject:public TESForm{};class TESEffectShader:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);
-struct Object{void* unk00;void* unk08;void* unk10;void* unk18;void* unk20;void* unk28;void* unk30;void* unk38;void* unk40;void* unk48;void* unk50;void* unk58;void* unk60;void* unk68;void* unk70;void* unk78;void* unk80;void* unk88;void* unk90;void* unk98;void* unka0;void* unka8;void* unkb0;void* unkb8;void* unkc0;void* unkc8;void* unkd0;void* unkd8;void* unke0;TESBoundObject* fieldE8;TESEffectShader* fieldF0;void* unkF8;void* unk100;unsigned field108,field10c,field110,field114,field118,field11c;void ShaderReferenceEffect_ClearTextureRequests();void ReferenceEffect_LoadGame(Buffer*);void ShaderReferenceEffect_LoadGame(Buffer*);};
-void Object::ShaderReferenceEffect_LoadGame(Buffer* buffer){ShaderReferenceEffect_ClearTextureRequests();ReferenceEffect_LoadGame(buffer);buffer->BGSLoadGameBuffer_LoadDataEndian(&field108,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field10c,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field110,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field114,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field118,4,4);field118&=~0x18u;{unsigned id=0;buffer->BGSLoadGameBuffer_LoadFormID(&id);fieldE8=dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(id));id=0;buffer->BGSLoadGameBuffer_LoadFormID(&id);fieldF0=dynamic_cast<TESEffectShader*>(TESForm_GetFormByNumericID(id));}buffer->BGSLoadGameBuffer_LoadDataEndian(&field11c,4,4);}
+struct ShaderReferenceEffect{void* unk00;void* unk08;void* unk10;void* unk18;void* unk20;void* unk28;void* unk30;void* unk38;void* unk40;void* unk48;void* unk50;void* unk58;void* unk60;void* unk68;void* unk70;void* unk78;void* unk80;void* unk88;void* unk90;void* unk98;void* unka0;void* unka8;void* unkb0;void* unkb8;void* unkc0;void* unkc8;void* unkd0;void* unkd8;void* unke0;TESBoundObject* fieldE8;TESEffectShader* fieldF0;void* unkF8;void* unk100;unsigned field108,field10c,field110,field114,field118,field11c;void ShaderReferenceEffect_ClearTextureRequests();void ReferenceEffect_LoadGame(BGSLoadGameBuffer*);void ShaderReferenceEffect_LoadGame(BGSLoadGameBuffer*);};
+void ShaderReferenceEffect::ShaderReferenceEffect_LoadGame(BGSLoadGameBuffer* buffer){ShaderReferenceEffect_ClearTextureRequests();ReferenceEffect_LoadGame(buffer);buffer->BGSLoadGameBuffer_LoadDataEndian(&field108,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field10c,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field110,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field114,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field118,4,4);field118&=~0x18u;{unsigned id=0;buffer->BGSLoadGameBuffer_LoadFormID(&id);fieldE8=dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(id));id=0;buffer->BGSLoadGameBuffer_LoadFormID(&id);fieldF0=dynamic_cast<TESEffectShader*>(TESForm_GetFormByNumericID(id));}buffer->BGSLoadGameBuffer_LoadDataEndian(&field11c,4,4);}
 }   // namespace ns_ShaderReferenceEffect_LoadGame
 
 // @f4 0x140c81290
@@ -1035,9 +1035,9 @@ void ShaderReferenceEffect::Push()
 
 // @f4 0x140c812f0
 namespace ns_ShaderReferenceEffect_Pop {
-class Object;
+class ShaderReferenceEffect;
 
-class Object
+class ShaderReferenceEffect
 {
 
 public:
@@ -1108,44 +1108,44 @@ public:
 	virtual void V64();
 	virtual unsigned __int64 V65();
 	char pad08[0xc8];
-	unsigned __int64 ud0;
-	unsigned __int64 ud8;
-	unsigned __int64 ue0;
+	unsigned __int64 spTextureShaderTexture;
+	unsigned __int64 spTextureBlockOutTexture;
+	unsigned __int64 spTexturePaletteTexture;
 	char pade8[0x8];
-	unsigned __int64 uf0;
-	unsigned __int64 uf8;
+	unsigned __int64 pEffectData;
+	unsigned __int64 pEffectShaderData;
 	char pad100[0x14];
-	unsigned int u114;
-	unsigned int u118;
-	unsigned int u11c;
+	unsigned int fEffectShaderAge;
+	unsigned int uiFlags;
+	unsigned int uiPushCount;
 };
 
 void TESEffectShader_ResetEffectShaderData(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 void TESEffectShader_StartEffectShader(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
-void ShaderReferenceEffect_Pop(Object* apThis)
+void ShaderReferenceEffect_Pop(ShaderReferenceEffect* apThis)
 {
-	unsigned int u11c2 = apThis->u11c;
+	unsigned int u11c2 = apThis->uiPushCount;
 	if (u11c2)
 	{
-	apThis->u11c = u11c2 - 1;
+	apThis->uiPushCount = u11c2 - 1;
 	if (!(u11c2 - 1))
 	{
-	if (apThis->uf8)
+	if (apThis->pEffectShaderData)
 	{
 	unsigned __int64 r0 = apThis->V65();
 	if (r0)
 	{
-	if (!((unsigned char)(apThis->u118 >> 5) & 1))
+	if (!((unsigned char)(apThis->uiFlags >> 5) & 1))
 	{
-	unsigned __int64 ud02 = apThis->ud0;
-	unsigned __int64 ue02 = apThis->ue0;
-	unsigned __int64 ud82 = apThis->ud8;
-	apThis->u114 = 0;
+	unsigned __int64 ud02 = apThis->spTextureShaderTexture;
+	unsigned __int64 ue02 = apThis->spTexturePaletteTexture;
+	unsigned __int64 ud82 = apThis->spTextureBlockOutTexture;
+	apThis->fEffectShaderAge = 0;
 	unsigned __int64 r1 = apThis->V65();
-	TESEffectShader_ResetEffectShaderData(apThis->uf0, apThis->uf8, r1, ud02, ud82, ue02);
+	TESEffectShader_ResetEffectShaderData(apThis->pEffectData, apThis->pEffectShaderData, r1, ud02, ud82, ue02);
 	unsigned __int64 r3 = apThis->V65();
-	TESEffectShader_StartEffectShader(apThis->uf0, r3, apThis->uf8, 0);
+	TESEffectShader_StartEffectShader(apThis->pEffectData, r3, apThis->pEffectShaderData, 0);
 	}
 	}
 	}
@@ -1500,24 +1500,24 @@ void ShaderReferenceEffect_RequestTexture(SRE1830_Owner* self, SRE1830_TexForm* 
 namespace ns_ShaderReferenceEffect_RequestTextures {
 extern "C" void ShaderReferenceEffect_RequestTexture(void* self, void* a, void* b, uint8_t flag);
 
-struct Cls {
+struct ShaderReferenceEffect {
     uint8_t unk00[0xd0];
     uint8_t unk_d0[8];
     uint8_t unk_d8[8];
     uint8_t unk_e0[0x10];
-    void* unk_f0;
+    void* pEffectData;
 };
 
-extern "C" void ShaderReferenceEffect_RequestTextures(Cls* self)
+extern "C" void ShaderReferenceEffect_RequestTextures(ShaderReferenceEffect* self)
 {
-    void* rdx = self->unk_f0;
+    void* rdx = self->pEffectData;
     if ((*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rdx) + 0xe8) & 1) != 0) {
         return;
     }
     ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0xf8, self->unk_d0, 1);
-    rdx = self->unk_f0;
+    rdx = self->pEffectData;
     ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0x108, self->unk_d8, 0);
-    rdx = self->unk_f0;
+    rdx = self->pEffectData;
     ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0x118, self->unk_e0, 1);
 }
 }   // namespace ns_ShaderReferenceEffect_RequestTextures
@@ -1604,9 +1604,9 @@ struct NiNode {
     virtual NiNode* unk20();
 };
 
-struct BSMagicParticles {
+struct BSMagicShaderParticles {
     uint8_t unk00[0x10];
-    uint8_t unk10;
+    uint8_t bHasData;
     uint8_t unk11[0xf];
     void BSMagicShaderParticles_Apply_NiNode(NiNode* node, uint32_t value);
 };
@@ -1618,7 +1618,7 @@ struct RootNode {
     virtual NiNode* unk20();
 };
 
-struct Unk30Obj {
+struct ReferenceEffectController {
     virtual void unk00(); virtual void unk08(); virtual void unk10(); virtual void unk18();
     virtual void unk20(); virtual void unk28(); virtual void unk30(); virtual void unk38();
     virtual void unk40(); virtual void unk48(); virtual void unk50(); virtual void unk58();
@@ -1709,10 +1709,10 @@ struct ShaderReferenceEffect {
     virtual RootNode* GetAttachRoot();
 
     uint8_t pad08[0x28];
-    Unk30Obj* targetObj;
+    ReferenceEffectController* targetObj;
     Handle targetHandle;
     uint8_t pad40[8];
-    BSMagicParticles Particles;
+    BSMagicShaderParticles Particles;
     uint8_t pad68[0x68];
     NiTexture* shaderTexture;
     NiTexture* blockOutTexture;
@@ -1740,7 +1740,7 @@ void ShaderReferenceEffect::StartParticleShaders()
     RootNode* root = GetAttachRoot();
     target = sptarget.ptr;
 
-    if (Particles.unk10 && root)
+    if (Particles.bHasData && root)
     {
         uint32_t applyFlags = effectShader->Data_ucBoneDepth;
         NiNode* node = root->unk20();
@@ -2669,8 +2669,8 @@ const NiRTTI* ShaderReferenceEffect::GetRTTI() const
 
 // @f4 0x140c82bb0
 namespace ns_TESEffectShader_GetTextureShaderTexture {
-struct Obj { char m_pad[1]; };
-Obj* TESEffectShader_GetTextureShaderTexture(Obj* self) { return (Obj*)((char*)self + 0xf8); }
+struct TESEffectShader { char m_pad[1]; };
+TESEffectShader* TESEffectShader_GetTextureShaderTexture(TESEffectShader* self) { return (TESEffectShader*)((char*)self + 0xf8); }
 }   // namespace ns_TESEffectShader_GetTextureShaderTexture
 
 // @f4 0x140c82bc0

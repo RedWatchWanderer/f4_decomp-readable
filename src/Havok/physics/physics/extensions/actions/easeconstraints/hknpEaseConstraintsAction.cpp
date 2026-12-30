@@ -16,20 +16,20 @@
 // @f4 0x141884710
 namespace ns_hknpEaseConstraintsAction_loosenConstraints {
 // src: reasoned layout from this function
-struct Object {
+struct hknpEaseConstraintsAction {
     char unk00[0x28];
-    float scale;      // 28
-    float offset;     // 2c
+    float m_duration;      // 28
+    float m_timePassed;     // 2c
     char data[8];     // 30
 };
 
 void* hknpEaseConstraintsAction_loosenConstraints_hkArray(void* source, void* data);
 
 // src: reasoned; resets scale to -1 and offset to 0, then fills the +0x30 data from the source. Name unknown.
-void* hknpEaseConstraintsAction_loosenConstraints(Object* object, void* source)
+void* hknpEaseConstraintsAction_loosenConstraints(hknpEaseConstraintsAction* object, void* source)
 {
-    object->scale = -1.0f;
-    object->offset = 0.0f;
+    object->m_duration = -1.0f;
+    object->m_timePassed = 0.0f;
     return hknpEaseConstraintsAction_loosenConstraints_hkArray(source, object->data);
 }
 }   // namespace ns_hknpEaseConstraintsAction_loosenConstraints
@@ -208,10 +208,10 @@ struct Object
     float m17c;
 };
 
-struct Object2
+struct hknpConstraint
 {
     void* m0;
-    Object* m8;
+    Object* m_data;
 };
 
 struct Object3
@@ -234,9 +234,9 @@ void* hkErrStream_ctor(void*, void*, int);
 void hkErrStream_dtor(void*);
 void* hkOstream_operator_shl_char_2(void*, const char*);
 
-int hknpEaseConstraintsAction_partiallyRestoreConstraint(Object2* apArg1, float* apArg2, float apArg3)
+int hknpEaseConstraintsAction_partiallyRestoreConstraint(hknpConstraint* apArg1, float* apArg2, float apArg3)
 {
-    Object* constraint = apArg1->m8;
+    Object* constraint = apArg1->m_data;
     Object3* vtable = (Object3*)*(void**)constraint;
     int type = ((int (*)(Object*))*(void**)((uint8_t*)vtable + 0x20))(constraint);
     if (type != 2)
@@ -298,18 +298,18 @@ public:
 extern Object hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
-struct IntBuffer {
+struct hknpArrayAction {
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_userData;
     void* data;
     uint32_t unk20;
-    int32_t count;
+    int32_t m_bodyIds_m_capacityAndFlags;
 };
 
-void hknpArrayAction_dtor(IntBuffer* buffer)
+void hknpArrayAction_dtor(hknpArrayAction* buffer)
 {
-    int32_t count = buffer->count;
+    int32_t count = buffer->m_bodyIds_m_capacityAndFlags;
     buffer->unk20 = 0;
     if (count >= 0)
     {
@@ -318,30 +318,30 @@ void hknpArrayAction_dtor(IntBuffer* buffer)
         allocator->unk20(buffer->data, bytes);
     }
     buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_bodyIds_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     buffer->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hknpArrayAction_dtor
 
 // @f4 0x141884f10
 namespace ns_hknpEaseConstraintsAction_dtor {
-struct Object;
+struct hknpEaseConstraintsAction;
 struct Object2;
 
-struct Object
+struct hknpEaseConstraintsAction
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
+    void* m_bodyIds_m_data; // +0x18
+    int m_bodyIds_m_size; // +0x20
+    int m_bodyIds_m_capacityAndFlags; // +0x24
     uint8_t pad28[0x8];
-    void* m30; // +0x30
-    int m38; // +0x38
-    int m3c; // +0x3c
-    void* m40; // +0x40
-    int m48; // +0x48
-    int m4c; // +0x4c
+    void* m_constraintIds_m_data; // +0x30
+    int m_constraintIds_m_size; // +0x38
+    int m_constraintIds_m_capacityAndFlags; // +0x3c
+    void* m_originalLimits_m_data; // +0x40
+    int m_originalLimits_m_size; // +0x48
+    int m_originalLimits_m_capacityAndFlags; // +0x4c
 };
 
 struct Object2
@@ -356,32 +356,32 @@ struct Object2
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hknpEaseConstraintsAction_dtor(Object* apArg1)
+void* hknpEaseConstraintsAction_dtor(hknpEaseConstraintsAction* apArg1)
 {
-    int value = apArg1->m4c;
-    apArg1->m48 = 0;
+    int value = apArg1->m_originalLimits_m_capacityAndFlags;
+    apArg1->m_originalLimits_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m40, (value & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_originalLimits_m_data, (value & 0x3fffffff) * 4);
     }
-    apArg1->m40 = 0;
-    apArg1->m4c = 0x80000000;
-    int value2 = (&apArg1->m3c)[0];
-    apArg1->m38 = 0;
+    apArg1->m_originalLimits_m_data = 0;
+    apArg1->m_originalLimits_m_capacityAndFlags = 0x80000000;
+    int value2 = (&apArg1->m_constraintIds_m_capacityAndFlags)[0];
+    apArg1->m_constraintIds_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m30, (value2 & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_constraintIds_m_data, (value2 & 0x3fffffff) * 4);
     }
-    apArg1->m30 = 0;
-    (&apArg1->m3c)[0] = 0x80000000;
-    int value3 = apArg1->m24;
-    apArg1->m20 = 0;
+    apArg1->m_constraintIds_m_data = 0;
+    (&apArg1->m_constraintIds_m_capacityAndFlags)[0] = 0x80000000;
+    int value3 = apArg1->m_bodyIds_m_capacityAndFlags;
+    apArg1->m_bodyIds_m_size = 0;
     if (value3 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m18, (value3 & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_bodyIds_m_data, (value3 & 0x3fffffff) * 4);
     }
-    apArg1->m18 = 0;
-    (&apArg1->m24)[0] = 0x80000000;
+    apArg1->m_bodyIds_m_data = 0;
+    (&apArg1->m_bodyIds_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

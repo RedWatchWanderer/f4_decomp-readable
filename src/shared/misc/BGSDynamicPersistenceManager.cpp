@@ -109,17 +109,17 @@ namespace ns_QueuedPromoteReferencesTask_Run {
 extern uint8_t BSResource_IEntryDB_bPrimaryLoadingThreadActive;
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
-struct Owner {
+struct QueuedPromoteReferencesTask {
     uint8_t unk00[0x40];
     uint8_t unk40[0x18];
     uint8_t unk58[0x18];
-    void* unk70;
+    void* pOwner;
 };
 
 bool BSResource_IEntryDB_QIsPrimaryLoadingThread();
 void BGSDynamicPersistenceManager_PromoteReferences(void* context, void* a, void* b, void* c);
 
-void QueuedPromoteReferencesTask_Run(Owner* owner)
+void QueuedPromoteReferencesTask_Run(QueuedPromoteReferencesTask* owner)
 {
     uint8_t saved = 1;
     if (BSResource_IEntryDB_QIsPrimaryLoadingThread())
@@ -128,7 +128,7 @@ void QueuedPromoteReferencesTask_Run(Owner* owner)
         BSResource_IEntryDB_bPrimaryLoadingThreadActive = 0;
     }
 
-    BGSDynamicPersistenceManager_PromoteReferences(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, &owner->unk40, owner->unk70, &owner->unk58);
+    BGSDynamicPersistenceManager_PromoteReferences(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, &owner->unk40, owner->pOwner, &owner->unk58);
 
     bool stillSet = BSResource_IEntryDB_QIsPrimaryLoadingThread();
     uint8_t current = BSResource_IEntryDB_bPrimaryLoadingThreadActive;
@@ -138,9 +138,9 @@ void QueuedPromoteReferencesTask_Run(Owner* owner)
 
 // @f4 0x14018b780
 namespace ns_QueuedPromoteReferencesTask_AddReference {
-struct Object;
+struct QueuedPromoteReferencesTask;
 
-struct Object
+struct QueuedPromoteReferencesTask
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
@@ -148,7 +148,7 @@ struct Object
 
 void BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add(void*);
 
-void QueuedPromoteReferencesTask_AddReference(Object* apArg1)
+void QueuedPromoteReferencesTask_AddReference(QueuedPromoteReferencesTask* apArg1)
 {
     BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add(&apArg1->m40);
 }
@@ -261,20 +261,20 @@ void CellLoaderTask::GenerateKey()
 // @f4 0x14018b830
 namespace ns_BGSDynamicPersistenceManager_ctor {
 // The two dwords at +0x18, also read as one qword.  src: reasoned name
-union Pair
+union BSSpinLock
 {
     struct { volatile uint32_t a; volatile uint32_t b; };
     volatile uint64_t q;
 };
 
 // The constructed array holder.  src: reasoned name
-struct Object
+struct BGSDynamicPersistenceManager
 {
     BSTArrayHeapAllocator alloc;   // +0x00
     BSTArrayBase         base;     // +0x10
     uint32_t             pad14;    // +0x14
-    Pair                 pair18;   // +0x18
-    uint32_t             field20;  // +0x20
+    BSSpinLock                 TaskArrayLock;   // +0x18
+    uint32_t             iPauseCount;  // +0x20
 };
 
 // Initialises an array allocator.  src: BSTArray
@@ -282,19 +282,19 @@ extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* alloc);
 // Initialises an array size.  src: BSTArray
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* base);
 // The last constructed holder.  src: reasoned name
-extern "C" Object* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
+extern "C" BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
 // Constructs the holder and its array.  src: reasoned name
-Object* BGSDynamicPersistenceManager_ctor(Object* self)
+BGSDynamicPersistenceManager* BGSDynamicPersistenceManager_ctor(BGSDynamicPersistenceManager* self)
 {
     BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager = self;
     BSTArrayHeapAllocator_ctor(&self->alloc);
     BSTArrayBase_ctor(&self->base);
-    self->pair18.a = 0;
-    self->pair18.b = 0;
-    uint64_t v = self->pair18.q;
+    self->TaskArrayLock.a = 0;
+    self->TaskArrayLock.b = 0;
+    uint64_t v = self->TaskArrayLock.q;
     (void)v;
-    self->field20 = 0;
+    self->iPauseCount = 0;
     return self;
 }
 }   // namespace ns_BGSDynamicPersistenceManager_ctor
@@ -508,7 +508,7 @@ struct ScopedSpinLock
     BSSpinLock* lock;
 };
 
-struct LockedPointerArray
+struct BGSDynamicPersistenceManager
 {
     void BGSDynamicPersistenceManager_RemoveTask(void* a_item);
     void BSTArray_RemoveFast_QueuedPromoteReferencesTask(uint32_t a_index, uint32_t a_count) throw();
@@ -519,7 +519,7 @@ struct LockedPointerArray
     BSSpinLock lock;
 };
 
-void LockedPointerArray::BGSDynamicPersistenceManager_RemoveTask(void* a_item)
+void BGSDynamicPersistenceManager::BGSDynamicPersistenceManager_RemoveTask(void* a_item)
 {
     ScopedSpinLock guard(&lock);
     int found = -1;
@@ -631,18 +631,18 @@ struct Item {
     uint32_t state;
 };
 
-struct Owner {
+struct BGSDynamicPersistenceManager {
     char pad[0x18];
     BSSpinLock lock;
     volatile long refCount;
 };
 
-void BGSDynamicPersistenceManager_Pause(Owner*) throw();
-void BGSDynamicPersistenceManager_QueuePausedTasks(Owner*) throw();
-void BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(ScrapPtrArray*, Owner*) throw();
+void BGSDynamicPersistenceManager_Pause(BGSDynamicPersistenceManager*) throw();
+void BGSDynamicPersistenceManager_QueuePausedTasks(BGSDynamicPersistenceManager*) throw();
+void BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(ScrapPtrArray*, BGSDynamicPersistenceManager*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 
-void BGSDynamicPersistenceManager_RunQueuedTasks(Owner* self)
+void BGSDynamicPersistenceManager_RunQueuedTasks(BGSDynamicPersistenceManager* self)
 {
     BGSDynamicPersistenceManager_Pause(self);
     self->lock.Lock(0);
@@ -1048,20 +1048,20 @@ Unknown* Unknown::BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArr
 // @f4 0x14018d320
 namespace ns_BSTArray_Add_QueuedPromoteReferencesTask {
 // A reference-counted object the array keeps pointers to.
-struct ReferencedObject {
+struct QueuedPromoteReferencesTask {
     void* dispatch;
     uint64_t unk08[5];
-    long referenceCount;
+    long iRefCount;
 };
 
 // The array's element: keeps its object alive for as long as it is stored.
 struct LocalObjectPointer {
-    ReferencedObject* object;
+    QueuedPromoteReferencesTask* object;
 
-    explicit LocalObjectPointer(ReferencedObject* value) : object(value)
+    explicit LocalObjectPointer(QueuedPromoteReferencesTask* value) : object(value)
     {
         if (value)
-            _InterlockedIncrement(&value->referenceCount);
+            _InterlockedIncrement(&value->iRefCount);
     }
 };
 
@@ -1071,7 +1071,7 @@ struct ObjectPointerArray : BSTArrayHeapAllocator {
 };
 
 // Appends an object pointer, growing the block when needed; returns its index, or -1.
-uint32_t BSTArray_Add_QueuedPromoteReferencesTask(ObjectPointerArray* array, ReferencedObject* object)
+uint32_t BSTArray_Add_QueuedPromoteReferencesTask(ObjectPointerArray* array, QueuedPromoteReferencesTask* object)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     uint32_t index = array->base.AddUninitialized(allocator, array->capacity, sizeof(LocalObjectPointer));
@@ -2064,10 +2064,10 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
-class CountedObject
+class QueuedPromoteReferencesTask
 {
 public:
-    virtual ~CountedObject();
+    virtual ~QueuedPromoteReferencesTask();
 
     unsigned char pad08[0x28];
     volatile long refCount;
@@ -2077,12 +2077,12 @@ struct CountedHolder
 {
     CountedHolder* NiPointer_QueuedPromoteReferencesTask_scalar_deleting_dtor(unsigned int a_flags);
 
-    CountedObject* object;
+    QueuedPromoteReferencesTask* object;
 };
 
 CountedHolder* CountedHolder::NiPointer_QueuedPromoteReferencesTask_scalar_deleting_dtor(unsigned int a_flags)
 {
-    CountedObject* counted = object;
+    QueuedPromoteReferencesTask* counted = object;
     if (counted && _InterlockedDecrement(&counted->refCount) == 0) {
         delete counted;
     }
@@ -2188,7 +2188,7 @@ uint32_t UnloadedRefDataArray::Add(const UnloadedRefData& item)
 // @f4 0x14018e710
 namespace ns_BSTArray_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator_Add {
 // A reference-counted object; the count sits at +0x30.  src: reasoned name
-struct ReferenceObject
+struct QueuedPromoteReferencesTask
 {
     uintptr_t unknown0;
     uintptr_t unknown8;
@@ -2196,23 +2196,23 @@ struct ReferenceObject
     uintptr_t unknown18;
     uintptr_t unknown20;
     uintptr_t unknown28;
-    long referenceCount;
+    long iRefCount;
 };
 
 // A pointer that keeps its object alive.  src: reasoned name (copy increments the count)
 struct ObjectPointer
 {
-    ReferenceObject* object;
+    QueuedPromoteReferencesTask* object;
 
     ObjectPointer(const ObjectPointer& source) : object(source.object)
     {
         Attach(source.object);
     }
 
-    void Attach(ReferenceObject* value)
+    void Attach(QueuedPromoteReferencesTask* value)
     {
         if (value)
-            _InterlockedIncrement(&value->referenceCount);
+            _InterlockedIncrement(&value->iRefCount);
         object = value;
     }
 };

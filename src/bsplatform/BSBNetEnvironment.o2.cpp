@@ -24,7 +24,7 @@ extern "C" uint8_t bTestingEnableEventLogging;
 extern "C" uint32_t iTestingMinHttpResonseStatusToLog;
 extern "C" uint8_t bTestingIsLiveEventLogging;
 
-struct Cls {
+struct BSBNetEnvironment {
     uint32_t unk00;
     uint32_t unk04;
     uint8_t unk08[0x10];
@@ -43,7 +43,7 @@ struct Cls {
     uint8_t unk60[0x10];
 };
 
-extern "C" void BSPlatform_BSBNetEnvironment_SetToTesting(Cls* self, bool flag)
+extern "C" void BSPlatform_BSBNetEnvironment_SetToTesting(BSBNetEnvironment* self, bool flag)
 {
     self->unk00 = 2;
     void* str = szTestingClientKey;

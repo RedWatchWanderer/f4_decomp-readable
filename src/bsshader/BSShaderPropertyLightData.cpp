@@ -95,30 +95,30 @@ struct Arr {
     }
 };
 
-struct Target {
-    int32_t cursor;
-    int32_t unk04;
+struct BSShaderPropertyLightData {
+    int32_t uiLightListFence;
+    int32_t uiShadowAccumFlags;
     int64_t unk08;
-    Arr arr;
+    Arr lLightList;
 };
 
 void BSLight_RemoveFadeNode(void* item, void* arg);
 
-void BSShaderPropertyLightData_RemoveFromLights(Target* self, void* arg)
+void BSShaderPropertyLightData_RemoveFromLights(BSShaderPropertyLightData* self, void* arg)
 {
     if (!arg)
         return;
 
-    void** items = self->arr.first();
-    void** end = self->arr.last();
+    void** items = self->lLightList.first();
+    void** end = self->lLightList.last();
 
     for (void** it = items; it != end; ++it) {
         BSLight_RemoveFadeNode(*it, arg);
-        self->cursor = -1;
+        self->uiLightListFence = -1;
     }
 
-    if (self->arr.heap.data)
-        self->arr.base.size = 0;
+    if (self->lLightList.heap.data)
+        self->lLightList.base.size = 0;
 }
 }   // namespace ns_BSShaderPropertyLightData_RemoveFromLights
 
@@ -229,10 +229,10 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase {
     void RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight(Item* const& item);
 };
 
-struct Stand {
-    int unk00;
-    int unk04;
-    int unk08;
+struct BSShaderPropertyLightData {
+    int uiLightListFence;
+    int uiShadowAccumFlags;
+    int uiLightListChanged;
     int unk0C;
     ItemArray items;
 
@@ -240,11 +240,11 @@ struct Stand {
 };
 
 // When the id is unset, drops the item from the array and resets the field at +0x08.
-void Stand::BSShaderPropertyLightData_RemoveLight(Item* item)
+void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveLight(Item* item)
 {
-    if (unk00 == -1) {
+    if (uiLightListFence == -1) {
         items.RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight(item);
-        unk08 = BSShaderManager_St_uiFrameCount;
+        uiLightListChanged = BSShaderManager_St_uiFrameCount;
     }
 }
 }   // namespace ns_BSShaderPropertyLightData_RemoveLight
@@ -343,34 +343,34 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-struct Queue
+struct BSShaderPropertyLightData
 {
-    uint32_t cursor;
-    uint32_t unk04;
-    uint32_t time;
+    uint32_t uiLightListFence;
+    uint32_t uiShadowAccumFlags;
+    uint32_t uiLightListChanged;
     uint32_t unk0c;
     ItemArray items;
 
     void BSShaderPropertyLightData_RemoveFencedLights(void* context);
 };
 
-void Queue::BSShaderPropertyLightData_RemoveFencedLights(void* context)
+void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveFencedLights(void* context)
 {
-    if (cursor != 0xffffffff)
-        time = BSShaderManager_St_uiFrameCount;
+    if (uiLightListFence != 0xffffffff)
+        uiLightListChanged = BSShaderManager_St_uiFrameCount;
     uint32_t i = items.base.size - 1;
     if (items.base.size)
     {
         do
         {
-            if (i < cursor || i == 0xffffffff)
+            if (i < uiLightListFence || i == 0xffffffff)
                 break;
             BSLight_RemoveFadeNode(((Item**)items.allocator.data)[i], context);
             items.RemoveAt(i);
             --i;
         } while (items.base.size > 0);
     }
-    cursor = 0xffffffff;
+    uiLightListFence = 0xffffffff;
 }
 }   // namespace ns_BSShaderPropertyLightData_RemoveFencedLights
 

@@ -23,14 +23,14 @@ extern char str_empty_70;
 extern char str_empty_3;
 
 struct Object;
-struct Hash;
+struct BSHash;
 
-void BSHash_ctor(Hash* hash, const char* text, uint32_t process);
-bool Archive_FindDirectory(Object* archive, Hash& hash, uint64_t& directory, const char* name);
-bool Archive_InvalidateFile_uint64(Object* archive, uint64_t directory, Hash& hash, const char* name);
+void BSHash_ctor(BSHash* hash, const char* text, uint32_t process);
+bool Archive_FindDirectory(Object* archive, BSHash& hash, uint64_t& directory, const char* name);
+bool Archive_InvalidateFile_uint64(Object* archive, uint64_t directory, BSHash& hash, const char* name);
 
-struct Hash {
-    Hash(const char* text, uint32_t process) { BSHash_ctor(this, text, process); }
+struct BSHash {
+    BSHash(const char* text, uint32_t process) { BSHash_ctor(this, text, process); }
     uint64_t unk00;
 };
 
@@ -54,7 +54,7 @@ unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* roo
     if (length > 1)
         directoryPath[length - 1] = '\0';
 
-    Hash directoryHash(directoryPath, 2);
+    BSHash directoryHash(directoryPath, 2);
     uint64_t directoryHandle;
     bool hasDirectory = false;
     if (Archive_FindDirectory(archive, directoryHash, directoryHandle, 0))
@@ -70,7 +70,7 @@ unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* roo
         }
         else if (hasDirectory && CompareFileTime(&findData.ftLastWriteTime, cutoff) > 0)
         {
-            Hash fileHash(findData.cFileName, 0);
+            BSHash fileHash(findData.cFileName, 0);
             if (Archive_InvalidateFile_uint64(archive, directoryHandle, fileHash, 0))
                 ++invalidated;
         }

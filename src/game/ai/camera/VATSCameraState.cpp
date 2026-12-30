@@ -150,23 +150,23 @@ void VATSCameraState_Begin(VatsCameraState* state)
 
 // @f4 0x1412565b0
 namespace ns_VATSCameraState_End {
-struct Member28
+struct CameraCollisionRig
 {
 	char data[0x20];
 };
 
-struct Object
+struct VATSCameraState
 {
 	char pad00[0x28];
-	Member28 k28;
-	unsigned __int64 u48;
+	CameraCollisionRig CollisionRig;
+	unsigned __int64 pPrevCamLocationObj;
 };
 void CameraCollisionRig_Destroy(void* apThis);
 
-void VATSCameraState_End(Object* apThis)
+void VATSCameraState_End(VATSCameraState* apThis)
 {
-	CameraCollisionRig_Destroy(&apThis->k28);
-	apThis->u48 = 0;
+	CameraCollisionRig_Destroy(&apThis->CollisionRig);
+	apThis->pPrevCamLocationObj = 0;
 }
 }   // namespace ns_VATSCameraState_End
 
@@ -388,25 +388,25 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member28
+struct CameraCollisionRig
 {
 	char data[0x8];
 };
 
-struct Object
+struct VATSCameraState
 {
 	void** pVtable;
 	char pad08[0x20];
-	Member28 k28;
+	CameraCollisionRig CollisionRig;
 };
 extern void* VATSCameraState_vftable[];
 void CameraCollisionRig_dtor(void* apThis);
 extern void* BSInputEventUser_vftable[];
 
-Object* VATSCameraState_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+VATSCameraState* VATSCameraState_scalar_deleting_dtor(VATSCameraState* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = VATSCameraState_vftable;
-	CameraCollisionRig_dtor(&apThis->k28);
+	CameraCollisionRig_dtor(&apThis->CollisionRig);
 	apThis->pVtable = BSInputEventUser_vftable;
 	if (auiFlags & 1)
 	{

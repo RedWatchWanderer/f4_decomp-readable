@@ -189,7 +189,7 @@ bool TESFile_GetMaster(const uint32_t* value);
 void SetDwordBitAt10Mask1(uint32_t* flags, bool set);
 bool TESFile_GetActive(void* source);
 
-struct Obj_TESDataHandler_LoadForm {
+struct TESForm {
     virtual void Unk00();
     virtual void Unk08();
     virtual void Unk10();
@@ -233,13 +233,13 @@ struct Obj_TESDataHandler_LoadForm {
     virtual void Unk140();
     virtual void SetFlag(bool value);
 
-    uint64_t unk08;
-    uint32_t flags;  // +0x10
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;  // +0x10
 };
 
-bool TESDataHandler_LoadForm(Obj_TESDataHandler_LoadForm* obj, uint32_t* source)
+bool TESDataHandler_LoadForm(TESForm* obj, uint32_t* source)
 {
-    bool wasSet = (obj->flags & 1) != 0;
+    bool wasSet = (obj->iFormFlags & 1) != 0;
     bool result = obj->Unk48();
     if (!wasSet) {
         SetDwordBitAt10Mask1((uint32_t*)obj, TESFile_GetMaster(source));
@@ -302,7 +302,7 @@ struct TESObjectREFRStub
     HandleStub TESObjectREFR_GetHandle();
 };
 
-struct TESFormStub
+struct TESForm
 {
     virtual void FUN_v00(unsigned int) {}
     virtual void FUN_v01() {}
@@ -357,15 +357,15 @@ struct TESFormStub
     virtual void FUN_v50() {}
     virtual TESObjectREFRStub* FUN_v51() {}
 
-    unsigned __int64 field08;
-    unsigned int flags;
+    unsigned __int64 SourceFiles;
+    unsigned int iFormFlags;
 };
 
 struct Node
 {
     Node* next;
     unsigned __int64 field08;
-    TESFormStub* item;
+    TESForm* item;
 };
 
 struct FormList
@@ -400,11 +400,11 @@ void TESDataHandler::CleanUpBadForms()
     flag100d = 1;
     if (node) {
         do {
-            TESFormStub* form = node->item;
-            TESFormStub** pp = &node->item;
+            TESForm* form = node->item;
+            TESForm** pp = &node->item;
             if (pp) form = *pp;
             node = node->next;
-            form->flags &= 0xffdfffff;
+            form->iFormFlags &= 0xffdfffff;
             if (TESObjectREFRStub* ref = form->FUN_v51()) {
                 BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(ref->TESObjectREFR_GetHandle());
             } else {
@@ -544,21 +544,21 @@ void TESDataHandler::UpdateAutoCalcNPCs()
 namespace ns_TESDataHandler_EnumReferencesCloseToPoint {
 class EventTarget;
 class EventSource;
-struct EventManager {
+struct TES {
     uint8_t unk00[0x58];
-    EventTarget* override;
+    EventTarget* pInteriorCell;
 };
 
-extern EventManager* tes_2;
+extern TES* tes_2;
 void TESObjectCELL_EnumReferencesCloseToPointFromInterior(EventTarget* target, void* sender, float value, void* data, float weight, void* extra, void* context);
-EventSource* TES_GetWorldSpace(EventManager* manager);
+EventSource* TES_GetWorldSpace(TES* manager);
 void TESWorldSpace_EnumReferencesCloseToPoint(EventSource* source, void* sender, float value, void* data, float weight, void* extra, void* context);
 
 // Forwards the event to the manager's override target when one is set, otherwise to its current source.
 void TESDataHandler_EnumReferencesCloseToPoint(void* unused, void* sender, float value, void* data, float weight, void* extra, void* context) {
-    EventManager* manager = tes_2;
-    if (manager->override) {
-        TESObjectCELL_EnumReferencesCloseToPointFromInterior(manager->override, sender, value, data, weight, extra, context);
+    TES* manager = tes_2;
+    if (manager->pInteriorCell) {
+        TESObjectCELL_EnumReferencesCloseToPointFromInterior(manager->pInteriorCell, sender, value, data, weight, extra, context);
     } else if (TES_GetWorldSpace(manager)) {
         TESWorldSpace_EnumReferencesCloseToPoint(TES_GetWorldSpace(tes_2), sender, value, data, weight, extra, context);
     }
@@ -567,23 +567,23 @@ void TESDataHandler_EnumReferencesCloseToPoint(void* unused, void* sender, float
 
 // @f4 0x1401125e0
 namespace ns_TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL {
-struct Obj {
+struct TESObjectCELL {
     uint8_t pad0[0x40];
     uint8_t flags;
     uint8_t pad41[0x87];
-    void* handler;
+    void* pWorldSpace;
 };
 
 void TESWorldSpace_EnumReferencesCloseToPoint(void* h, void* c, float d, void* e, float f, void* g, void* hh);
 void TESObjectCELL_EnumReferencesCloseToPoint(void* o, void* c, float d, void* e, float f, void* g, void* hh);
 
-void TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(void* a, Obj* b, void* c, float d, void* e, float f, void* g, void* h)
+void TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(void* a, TESObjectCELL* b, void* c, float d, void* e, float f, void* g, void* h)
 {
     if (b) {
         if (g) {
             if (!(b->flags & 1)) {
-                if (b->handler) {
-                    TESWorldSpace_EnumReferencesCloseToPoint(b->handler, c, d, e, f, g, h);
+                if (b->pWorldSpace) {
+                    TESWorldSpace_EnumReferencesCloseToPoint(b->pWorldSpace, c, d, e, f, g, h);
                 }
             } else {
                 TESObjectCELL_EnumReferencesCloseToPoint(b, c, d, e, f, g, h);
@@ -640,13 +640,13 @@ struct ItemArray {
     uint32_t unk14;
 };
 
-struct Owner {
+struct TESDataHandler {
     uint8_t unk00[0x68];
     ItemArray arrays[1];
 };
 
 // The item at the index in the category's array, or nothing past its end.
-void* TESDataHandler_GetFormOfTypeAtIndex(Owner* owner, uint8_t category, uint32_t index)
+void* TESDataHandler_GetFormOfTypeAtIndex(TESDataHandler* owner, uint8_t category, uint32_t index)
 {
     if (index < owner->arrays[category].size)
         return owner->arrays[category].items[index];
@@ -684,26 +684,26 @@ namespace ns_TESDataHandler_RemoveFastFromFormList {
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
-struct GroupSet {
-    uint64_t unk00;
-    uint64_t unk08;
+struct TESDataHandler {
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pObjectList;
     PointerArray groups[2];
 
     void TESDataHandler_RemoveFastFromFormList(uint8_t index, void* item);
 };
 
-void GroupSet::TESDataHandler_RemoveFastFromFormList(uint8_t index, void* item)
+void TESDataHandler::TESDataHandler_RemoveFastFromFormList(uint8_t index, void* item)
 {
     PointerArray* arr = &groups[index];
     uint32_t found = 0xffffffff;
@@ -755,21 +755,21 @@ void TESDataHandler_SortScriptList()
 
 // @f4 0x1401128c0
 namespace ns_TESDataHandler_GetAddonNode {
-struct Owner
+struct TESDataHandler
 {
     char pad00[0xf78];
-    void** items;           // 0xf78
+    void** arrayAddonNodes_m_pBase;           // 0xf78
     uint8_t padf80[2];
-    uint16_t count;         // 0xf82
+    uint16_t arrayAddonNodes_m_usSize;         // 0xf82
 
     void* TESDataHandler_GetAddonNode(uint32_t index);
 };
 
-void* Owner::TESDataHandler_GetAddonNode(uint32_t index)
+void* TESDataHandler::TESDataHandler_GetAddonNode(uint32_t index)
 {
-    if (index >= count)
+    if (index >= arrayAddonNodes_m_usSize)
         return 0;
-    return items[index];
+    return arrayAddonNodes_m_pBase[index];
 }
 }   // namespace ns_TESDataHandler_GetAddonNode
 
@@ -983,18 +983,18 @@ TESObjectCELL* TESDataHandler::NewCell(const char* apName, int aiX, int aiY, TES
 
 // @f4 0x140112cf0
 namespace ns_TESDataHandler_GetInteriorCellCount {
-struct Object
+struct TESDataHandler
 {
     uint16_t TESDataHandler_GetInteriorCellCount() const;
 
     uint8_t unk00[0xF6C];
-    uint16_t value; // 0xF6C
+    uint16_t arrayInteriorCells_m_usESize; // 0xF6C
 };
 
 // Returns the field at 0xF6C.
-uint16_t Object::TESDataHandler_GetInteriorCellCount() const
+uint16_t TESDataHandler::TESDataHandler_GetInteriorCellCount() const
 {
-    return value;
+    return arrayInteriorCells_m_usESize;
 }
 }   // namespace ns_TESDataHandler_GetInteriorCellCount
 
@@ -1309,7 +1309,7 @@ extern "C" void* TESDataHandler_NewCell(void* self, const char* empty, int32_t f
 extern "C" void TESDataHandler_UnloadCell_TESObjectCELL(void* self, void* result);
 
 // The owner passed to the lookup and the final call.  src: reasoned name
-struct LookupOwner
+struct TESDataHandler
 {
     uint8_t m_auGap00[0x10];
     void* m_pField10;  // 0x10
@@ -1328,7 +1328,7 @@ struct ThreadFlagGuard
 };
 
 // src: reasoned name — resolves or builds the entry for the packed key pair.
-void TESDataHandler_UnloadCell_short(LookupOwner* self, int16_t first, int16_t second, void* object)
+void TESDataHandler_UnloadCell_short(TESDataHandler* self, int16_t first, int16_t second, void* object)
 {
     ThreadFlagGuard flag(0x67);
 
@@ -1657,11 +1657,11 @@ namespace ns_TESDataHandler_PlaceInExterior {
 // addr: 0x140114dd0
 // src: public PC_PDB_2019 0x140114dd0 TESDataHandler::PlaceInExterior
 
-class LocalNiPoint3
+class NiPoint3A
 {
 public:
-    LocalNiPoint3() {}
-    LocalNiPoint3(const LocalNiPoint3& other) { x = other.x; y = other.y; z = other.z; }
+    NiPoint3A() {}
+    NiPoint3A(const NiPoint3A& other) { x = other.x; y = other.y; z = other.z; }
     float x, y, z;
 };
 
@@ -1672,21 +1672,21 @@ class TESObjectREFR
 {
 public:
     char pad00[0xd0];
-    LocalNiPoint3 location;      // 0xd0
+    NiPoint3A location;      // 0xd0
 };
 
-class LocalTESDataHandler;
+class TESDataHandler;
 
-extern __declspec(noalias) TESObjectCELL* TESDataHandler_SelectCell(LocalTESDataHandler* handler, LocalNiPoint3 akPosition, bool* abCellCreated, TESWorldSpace* apWorldSpace);
-extern bool TESDataHandler_AssignToCell(LocalTESDataHandler* handler, TESObjectCELL* apCell, TESObjectREFR* apRef);
+extern __declspec(noalias) TESObjectCELL* TESDataHandler_SelectCell(TESDataHandler* handler, NiPoint3A akPosition, bool* abCellCreated, TESWorldSpace* apWorldSpace);
+extern bool TESDataHandler_AssignToCell(TESDataHandler* handler, TESObjectCELL* apCell, TESObjectREFR* apRef);
 
-class LocalTESDataHandler
+class TESDataHandler
 {
 public:
     bool TESDataHandler_PlaceInExterior(TESObjectREFR* apRef, TESWorldSpace* apWorldSpace);
 };
 
-bool LocalTESDataHandler::TESDataHandler_PlaceInExterior(TESObjectREFR* apRef, TESWorldSpace* apWorldSpace)
+bool TESDataHandler::TESDataHandler_PlaceInExterior(TESObjectREFR* apRef, TESWorldSpace* apWorldSpace)
 {
     if (!apRef)
         return false;
@@ -1852,22 +1852,22 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Registry
+struct TESDataHandler
 {
     char pad00[0xfa0];
-    uint32_t count;                   // 0xfa0
+    uint32_t iNextID;                   // 0xfa0
     char pad_fa4[0xff0 - 0xfa4];
     char table[0x21];                 // 0xff0
-    uint8_t locked;                   // 0x1011
+    uint8_t bDontRemoveIDs;                   // 0x1011
 
     void TESDataHandler_RemoveIDFromDataHandler(uint32_t id);
 };
 
 void BSTArray_unsigned_int_BSTArrayHeapAllocator_Add(void* table, uint32_t* id) throw();
 
-void Registry::TESDataHandler_RemoveIDFromDataHandler(uint32_t id)
+void TESDataHandler::TESDataHandler_RemoveIDFromDataHandler(uint32_t id)
 {
-    if (id != 0 && (id & 0xff000000) == 0xff000000 && locked == 0 && id < count && (id & 0xffffff) > 0x7ff)
+    if (id != 0 && (id & 0xff000000) == 0xff000000 && bDontRemoveIDs == 0 && id < iNextID && (id & 0xffffff) > 0x7ff)
     {
         BSAutoLock guard(&NextIDLock);
         BSTArray_unsigned_int_BSTArrayHeapAllocator_Add(table, &id);
@@ -1955,17 +1955,17 @@ extern "C" uint32_t TESFileCollection_AddSmallFile(void* self, void* other);
 extern "C" uint8_t TESFileCollection_AddNormalFile(void* self, void* other);
 extern "C" void TESFile_SetCompileIndex(void* self, uint8_t value);
 
-struct Cls {
+struct TESDataHandler {
     uint8_t unk00[0xfc0];
     uint8_t unk_fc0[0x10];
 };
 
-struct Obj {
+struct TESFile {
     uint8_t unk00[0x372];
-    uint16_t unk_372;
+    uint16_t sSmallFileCompileIndex;
 };
 
-extern "C" void TESDataHandler_AddCompiledFile(Cls* self, Obj* obj)
+extern "C" void TESDataHandler_AddCompiledFile(TESDataHandler* self, TESFile* obj)
 {
     uint8_t* rbx = self->unk_fc0;
     if (TESFileCollection_IsInCollection(rbx)) {
@@ -1974,12 +1974,12 @@ extern "C" void TESDataHandler_AddCompiledFile(Cls* self, Obj* obj)
     if (TESFile_GetSmallFile(obj)) {
         uint32_t v = TESFileCollection_AddSmallFile(rbx, obj);
         TESFile_SetCompileIndex(obj, 0xfe);
-        obj->unk_372 = static_cast<uint16_t>(v);
+        obj->sSmallFileCompileIndex = static_cast<uint16_t>(v);
         return;
     }
     uint8_t v = TESFileCollection_AddNormalFile(rbx, obj);
     TESFile_SetCompileIndex(obj, v);
-    obj->unk_372 = 0;
+    obj->sSmallFileCompileIndex = 0;
 }
 }   // namespace ns_TESDataHandler_AddCompiledFile
 
@@ -1992,14 +1992,14 @@ extern "C" __declspec(thread) int etMemContextS;
 extern "C" void TESFile_DeleteFileList(void* self);
 
 // The object.  src: reasoned name
-struct Self
+struct TESDataHandler
 {
     char pad000[0xfb0];
 };
 
 // Runs the update under a temporary thread-local value.
 // src: reasoned name
-void TESDataHandler_ClearFileList(Self* self)
+void TESDataHandler_ClearFileList(TESDataHandler* self)
 {
     int old = etMemContextS;
     etMemContextS = 0x56;
@@ -2014,17 +2014,17 @@ void TESDataHandler_ClearFileList(Self* self)
 namespace ns_TESDataHandler_FindAndInsertFiles {
 typedef void *HANDLE;
 static const unsigned MAX_PATH = 260;
-struct FILETIME {
+struct _FILETIME {
   unsigned long low, high;
 };
-struct WIN32_FIND_DATAA {
+struct _WIN32_FIND_DATAA {
   unsigned long dwFileAttributes;
-  FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime;
+  _FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime;
   unsigned long nFileSizeHigh, nFileSizeLow, dwReserved0, dwReserved1;
   char cFileName[260], cAlternateFileName[14];
 };
 extern "C" __declspec(dllimport) long __stdcall
-CompareFileTime(const FILETIME *, const FILETIME *);
+CompareFileTime(const _FILETIME *, const _FILETIME *);
 enum {
   FILE_ATTRIBUTE_ARCHIVE = 0x20,
   FILE_ATTRIBUTE_NORMAL = 0x80,
@@ -2039,7 +2039,7 @@ extern void *operator_new(size_t);
 class TESFile {
 public:
   char fileData[0x310];
-  FILETIME lastWriteTime;
+  _FILETIME lastWriteTime;
   char headerData[0x3c0 - 0x318];
   TESFile(const char *, const char *, unsigned, NiFile::OpenMode,
           TESFile *) throw();
@@ -2058,7 +2058,7 @@ class BSSystemDir {
 public:
   char directory[MAX_PATH];
   HANDLE handle;
-  WIN32_FIND_DATAA entry;
+  _WIN32_FIND_DATAA entry;
   bool firstEntry;
   int error;
   // BSSystemDir_ctor clears this field at 0x258. Without it the store
@@ -2070,7 +2070,7 @@ public:
 };
 static_assert(offsetof(BSSystemDir, totalSize) == 0x258, "directory size field");
 struct FileInfo {
-  FILETIME accessTime, writeTime, creationTime;
+  _FILETIME accessTime, writeTime, creationTime;
   unsigned __int64 size;
 };
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2245,16 +2245,16 @@ struct EntryNode {
   }
 };
 
-struct EntryOwner {
+struct TESDataHandler {
   unsigned char state[0xfb0];
-  EntryNode entries;
+  EntryNode listFiles;
 };
 
-void TESDataHandler_MoveFileAfterFileInFileList(EntryOwner *owner, Entry *argument, Entry *after) {
+void TESDataHandler_MoveFileAfterFileInFileList(TESDataHandler *owner, Entry *argument, Entry *after) {
   Entry *const entry = argument;
   EntryNode *previous = 0;
   bool removed = false;
-  EntryNode *node = &owner->entries;
+  EntryNode *node = &owner->listFiles;
   while (node) {
     if (node->item == entry) {
       if (previous) {
@@ -2394,30 +2394,30 @@ void TESDataHandler::CreateThreadSafeFiles()
 
 // @f4 0x140116b30
 namespace ns_TESDataHandler_CountCheckedFiles {
-struct Item {};
+struct TESFile {};
 
-bool TESFile_GetMaster(Item* item);
-bool TESFile_GetChecked(Item* item);
-bool TESFile_GetActive(Item* item);
+bool TESFile_GetMaster(TESFile* item);
+bool TESFile_GetChecked(TESFile* item);
+bool TESFile_GetActive(TESFile* item);
 
 struct Node
 {
-    Item* item;   // 0x00
+    TESFile* item;   // 0x00
     Node* next;   // 0x08
 };
 
-struct Owner
+struct TESDataHandler
 {
     char pad[0xfb0];
-    Node head;    // 0xfb0
+    Node listFiles;    // 0xfb0
     int TESDataHandler_CountCheckedFiles(int mode);
 };
 
-int Owner::TESDataHandler_CountCheckedFiles(int mode)
+int TESDataHandler::TESDataHandler_CountCheckedFiles(int mode)
 {
     int count = 0;
-    for (Node* n = &head; n; n = n->next) {
-        Item* item = n->item;
+    for (Node* n = &listFiles; n; n = n->next) {
+        TESFile* item = n->item;
         if (!item)
             break;
         switch (mode) {
@@ -2448,13 +2448,13 @@ namespace ns_TESDataHandler_CheckModsLoaded {
 extern "C" void* pPlayer_2;
 extern "C" int BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(void* self, void** out);
 
-struct Cls {
+struct TESDataHandler {
     uint8_t unk00[0xfc0];
     uint8_t unk_fc0[0x18];
     uint8_t unk_ff8[0x18];
 };
 
-extern "C" uint8_t TESDataHandler_CheckModsLoaded(Cls* self, uint8_t flag)
+extern "C" uint8_t TESDataHandler_CheckModsLoaded(TESDataHandler* self, uint8_t flag)
 {
     uint8_t result = 0;
     if (flag) {
@@ -3087,7 +3087,7 @@ __forceinline void NamedEntryArray::Sort(uint32_t first, uint32_t last)
     }
 }
 
-struct NamedEntryCatalog
+struct TESDataHandler
 {
     NamedEntryArray& Entries()
     {
@@ -3097,7 +3097,7 @@ struct NamedEntryCatalog
     void TESDataHandler_SortAllList();
 };
 
-void NamedEntryCatalog::TESDataHandler_SortAllList()
+void TESDataHandler::TESDataHandler_SortAllList()
 {
     NamedEntryArray& array = Entries();
     if (array.count > 1)
@@ -3266,20 +3266,20 @@ TESFile* TESDataHandler::GetCompiledFileForFormID(uint32_t auiFormID)
 namespace ns_TESDataHandler_GetCompiledFile {
 // TESDataHandler_GetCompiledFile: entry a_index of the pointer array at +0xFC0, or null when a_index is not below the count at +0xFD0.
 // src: reasoned (name unknown)
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct TESDataHandler {
+    uint64_t mLock;  // 00
+    uint64_t pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t pObjectList;  // 60
     uint64_t unk68;  // 68
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
@@ -3757,31 +3757,31 @@ struct Object {
     uint64_t unkF38;  // F38
     uint64_t unkF40;  // F40
     uint64_t unkF48;  // F48
-    uint64_t unkF50;  // F50
+    uint64_t pRegionList;  // F50
     uint64_t unkF58;  // F58
-    uint64_t unkF60;  // F60
+    uint64_t arrayInteriorCells_m_pBase;  // F60
     uint64_t unkF68;  // F68
     uint64_t unkF70;  // F70
-    uint64_t unkF78;  // F78
+    uint64_t arrayAddonNodes_m_pBase;  // F78
     uint64_t unkF80;  // F80
-    uint64_t unkF88;  // F88
-    uint64_t unkF90;  // F90
+    uint64_t listBadForms_m_pkHead;  // F88
+    uint64_t listBadForms_m_pkTail;  // F90
     uint64_t unkF98;  // F98
     uint64_t unkFA0;  // FA0
-    uint64_t unkFA8;  // FA8
-    uint64_t unkFB0;  // FB0
-    uint64_t unkFB8;  // FB8
-    void**   data;  // FC0
-    uint32_t capacity;  // FC8
+    uint64_t pActiveFile;  // FA8
+    uint64_t listFiles_m_item;  // FB0
+    uint64_t listFiles_m_pkNext;  // FB8
+    void**   CompiledFileCollection_FileA_pBuffer;  // FC0
+    uint32_t CompiledFileCollection_FileA_iAllocSize;  // FC8
     uint32_t unkFCC;  // FCC
-    uint32_t count;  // FD0
+    uint32_t CompiledFileCollection_FileA_iSize;  // FD0
 
     void* TESDataHandler_GetCompiledFile(uint32_t a_index);
 };
 
-void* Object::TESDataHandler_GetCompiledFile(uint32_t a_index)
+void* TESDataHandler::TESDataHandler_GetCompiledFile(uint32_t a_index)
 {
-    return a_index < count ? data[a_index] : 0;
+    return a_index < CompiledFileCollection_FileA_iSize ? CompiledFileCollection_FileA_pBuffer[a_index] : 0;
 }
 }   // namespace ns_TESDataHandler_GetCompiledFile
 
@@ -3854,7 +3854,7 @@ struct FormRange {
     Form** last;
 };
 
-struct DataHandler {
+struct TESDataHandler {
     uint8_t unk00[0x68];
     FormArray formArrays[0x9f];
 };
@@ -3887,7 +3887,7 @@ void* Calendar_ctor(void* a);
 Holder* TESObjectLAND_GetDefaultTexture();
 void IOManager_LoadQueuedPriority(void* a, int b);
 void TESQuest_InitSearchTables(Form* form);
-void InitJL_Init(DataHandler* handler);
+void InitJL_Init(TESDataHandler* handler);
 void BSJobs_JobList_AddJob(void* jobs, JobFunction* function, int64_t arg, const char* name);
 void BSJobs_JobList_InsertSyncPoint(void* jobs, int mode);
 void BSJobs_JobList_Submit(void* jobs, int a, int b);
@@ -3951,7 +3951,7 @@ static inline void HeapFree(void* block)
     MemoryManager_Instance_cbuffer.Deallocate(block, false);
 }
 
-void TESDataHandler_InitAllForms(DataHandler* handler)
+void TESDataHandler_InitAllForms(TESDataHandler* handler)
 {
     Main_OnInitAllFormsStart();
     BGSAnimationSubGraphDataSingleton_InitializeSubGraphData(BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton);
@@ -4200,13 +4200,13 @@ struct Form {
 };
 extern void BGSDestructibleObjectForm_InitHealthFromOwner(void *modelData, Form *);
 extern void BSsprintf_char_uint64(char *, unsigned, const char *, ...);
-struct FormManager;
+struct TESDataHandler;
 struct Visitor {
   Form **form;
-  FormManager *manager;
+  TESDataHandler *manager;
   int TESDataHandler_lambda_f8d35099_operator_call(const ObjectModification::Property &);
 };
-struct FormManager {
+struct TESDataHandler {
   struct Iterator {
     Form **p;
     Iterator(Form **f) : p(f) {}
@@ -4225,7 +4225,7 @@ struct FormManager {
   unsigned long long allocator;
   unsigned count;
 };
-void TESDataHandler_TemplateActorBaseCopy(FormManager *manager) {
+void TESDataHandler_TemplateActorBaseCopy(TESDataHandler *manager) {
   for (Form *form : *manager) {
     form->model.methods->reset(&form->model, false);
     BGSDestructibleObjectForm_InitHealthFromOwner(&form->modelData, form);
@@ -4493,10 +4493,10 @@ struct FixedString
 };
 
 
-struct ResourceEntry
+struct PSGRegisteredEvent
 {
-    void* owner;
-    const char* name;
+    void* spSource;
+    const char* pNameText;
 };
 
 extern unsigned char RegisteredPluginArchiveStreams_at_8[];
@@ -4507,10 +4507,10 @@ FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
 void BSFixedString_dtor(FixedString* string);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* text, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESDataHandler_2(void* table, unsigned __int64 buckets, uint32_t hash,
-    const FixedString* key, const ResourceEntry* entry, NoOpPreviousValueFunctor* previousValue);
+    const FixedString* key, const PSGRegisteredEvent* entry, NoOpPreviousValueFunctor* previousValue);
 void BSTScatterTableBase_Rehash_Stream(void* table);
 
-uint64_t TESDataHandler_PSGRegistrationListener_ProcessEvent(void* visitor, const ResourceEntry* entry, void* source)  // src: PDB 1.10.155 TESDataHandler::PSGRegistrationListener::ProcessEvent
+uint64_t TESDataHandler_PSGRegistrationListener_ProcessEvent(void* visitor, const PSGRegisteredEvent* entry, void* source)  // src: PDB 1.10.155 TESDataHandler::PSGRegistrationListener::ProcessEvent
 {
     uint32_t retries = 0;
     while (_InterlockedCompareExchange(&RegisteredPluginArchiveLock, 1, 0) != 0)
@@ -4528,7 +4528,7 @@ uint64_t TESDataHandler_PSGRegistrationListener_ProcessEvent(void* visitor, cons
     _mm_mfence();
 
     FixedString name;
-    BSFixedString_ctor_char(&name, entry->name);
+    BSFixedString_ctor_char(&name, entry->pNameText);
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, name.text, 0);
     const uint32_t nameHash = hash;
@@ -5204,7 +5204,7 @@ bool ObjectSearch::TESDataHandler_lambda_79303b83_operator_call(NamedObject* obj
 // @f4 0x14011e970
 namespace ns_TESDataHandler_lambda_2e7a9eb9_operator_call {
 struct ExtraList;
-struct SearchItem;
+struct BGSEquipSlot;
 
 // Component at 0xf0 of a member: slot 7 returns its extra data list.
 class ExtraOwner
@@ -5246,10 +5246,10 @@ struct GroupOwner
     void* parent;  // 0x100
 };
 
-struct SearchItem
+struct BGSEquipSlot
 {
     uint8_t unk00[0x40];
-    void* parent;  // 0x40
+    void* pConditionActorValue;  // 0x40
 };
 
 // What the callback searches with.
@@ -5261,12 +5261,12 @@ struct MemberSearch
     int* status;         // 0x18
 };
 
-bool BGSEquipSlot_UsesSlot(ExtraList* list, SearchItem* item, bool exact);
+bool BGSEquipSlot_UsesSlot(ExtraList* list, BGSEquipSlot* item, bool exact);
 
 // For items under the owner, finds the member whose extra list holds the item; returns the status (0 once found).
-int TESDataHandler_lambda_2e7a9eb9_operator_call(MemberSearch* search, SearchItem* item)
+int TESDataHandler_lambda_2e7a9eb9_operator_call(MemberSearch* search, BGSEquipSlot* item)
 {
-    if (item->parent == search->owner->parent)
+    if (item->pConditionActorValue == search->owner->parent)
     {
         MemberArray& members = search->group->members;
         Member** it = members.begin();
@@ -6970,7 +6970,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -6981,7 +6981,7 @@ struct Collection {
 void BSTArray_ForEach_BarterFindFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_BarterFindFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_BarterFindFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_BarterFindFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_BarterFindFunctor(items, argument);
@@ -6990,30 +6990,30 @@ void Collection::BGSInventoryList_ForEach_BarterFindFunctor(void* argument)
 
 // @f4 0x1401207a0
 namespace ns_GridCellArray_ForEachAttachedCell_ObstacleAdder {
-struct Form
+struct TESObjectCELL
 {
     uint8_t formHeader[0x44];
-    uint8_t type;
+    uint8_t cCellState;
 };
 
-struct FormMatrix
+struct GridCellArray
 {
-    Form*** rows;
+    TESObjectCELL*** rows;
     void* storage;
-    uint32_t count;
+    uint32_t iDimension;
 };
 
-Form** GridCellArray_Get(FormMatrix* matrix, uint32_t row, uint32_t column);
-void TESObjectCELL_AddObstaclesAndDoors(Form* form);
+TESObjectCELL** GridCellArray_Get(GridCellArray* matrix, uint32_t row, uint32_t column);
+void TESObjectCELL_AddObstaclesAndDoors(TESObjectCELL* form);
 
-uint32_t GridCellArray_ForEachAttachedCell_ObstacleAdder(FormMatrix* matrix, void* context, Form* selected)
+uint32_t GridCellArray_ForEachAttachedCell_ObstacleAdder(GridCellArray* matrix, void* context, TESObjectCELL* selected)
 {
-    for (uint32_t row = 0; row < matrix->count; ++row)
+    for (uint32_t row = 0; row < matrix->iDimension; ++row)
     {
-        for (uint32_t column = 0; column < matrix->count; ++column)
+        for (uint32_t column = 0; column < matrix->iDimension; ++column)
         {
-            Form* form = *GridCellArray_Get(matrix, row, column);
-            if (form && form->type == 8)
+            TESObjectCELL* form = *GridCellArray_Get(matrix, row, column);
+            if (form && form->cCellState == 8)
             {
                 if (!selected)
                 {
@@ -7037,29 +7037,29 @@ namespace ns_GridCellArray_ForEachAttachedCell_ObstacleRemover {
 // TESObjectCELL_RemoveObstaclesAndDoors. When a start occupant is given, the walk begins at it (the occupants before it are passed over).
 // Always returns 1; the second argument is not used. The grid and its occupants are private stand-ins in own words.
 
-struct Occupant
+struct TESObjectCELL
 {
     uint8_t unknown000[0x44];
-    uint8_t kind;
+    uint8_t cCellState;
 };
 
-struct Grid
+struct GridCellArray
 {
     uint8_t unknown000[0x10];
-    uint32_t dimension;
+    uint32_t iDimension;
 };
 
-Occupant** GridCellArray_Get(Grid* grid, uint32_t column, uint32_t row);
-void TESObjectCELL_RemoveObstaclesAndDoors(Occupant* occupant);
+TESObjectCELL** GridCellArray_Get(GridCellArray* grid, uint32_t column, uint32_t row);
+void TESObjectCELL_RemoveObstaclesAndDoors(TESObjectCELL* occupant);
 
-uint32_t GridCellArray_ForEachAttachedCell_ObstacleRemover(Grid* grid, void* context, Occupant* start)
+uint32_t GridCellArray_ForEachAttachedCell_ObstacleRemover(GridCellArray* grid, void* context, TESObjectCELL* start)
 {
-    for (uint32_t column = 0; column < grid->dimension; ++column)
+    for (uint32_t column = 0; column < grid->iDimension; ++column)
     {
-        for (uint32_t row = 0; row < grid->dimension; ++row)
+        for (uint32_t row = 0; row < grid->iDimension; ++row)
         {
-            Occupant* occupant = *GridCellArray_Get(grid, column, row);
-            if (occupant && occupant->kind == 8)
+            TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
+            if (occupant && occupant->cCellState == 8)
             {
                 if (start)
                 {
@@ -7273,7 +7273,7 @@ scan:
 
 // @f4 0x140120bb0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_d079204d_lambda_106cba1f {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -7281,27 +7281,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_d079204d_lambda_106cba1f(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_d079204d_lambda_106cba1f(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_d079204d_lambda_106cba1f(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -7310,7 +7310,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_d079204d_lambda_106cba1f(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_d079204d_lambda_106cba1f
 
@@ -7396,27 +7396,27 @@ namespace ns_BGSInventoryItem_ForEachExtraList_BarterFindFunctor {
 struct ListedObject;
 
 // Link of a singly linked object list.
-struct ObjectNode
+struct Stack
 {
     uint8_t headerData[0x10];
-    ObjectNode* next;       // 0x10
-    ListedObject* object;   // 0x18
+    Stack* spNextStack;       // 0x10
+    ListedObject* spExtra;   // 0x18
 };
 
 // Object list: its first link at 0x08.
-struct ObjectList
+struct BGSInventoryItem
 {
-    void* vtable;
-    ObjectNode* head;  // 0x08
+    void* pObject;
+    Stack* spStackData;  // 0x08
 
-    int BGSInventoryItem_ForEachExtraList_BarterFindFunctor(struct HandleResult* result);
+    int BGSInventoryItem_ForEachExtraList_BarterFindFunctor(struct BarterFindFunctor* result);
 };
 
 // Receives the handle found for an object.
-struct HandleResult
+struct BarterFindFunctor
 {
     uint8_t headerData[0xc];
-    uint32_t handle;  // 0x0c
+    uint32_t hOriginalRef;  // 0x0c
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -7424,14 +7424,14 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 const uint32_t* ExtraDataList_GetOriginalReference(ListedObject* object, uint32_t* handle);
 
 // Stores the first valid handle among the objects; returns 1 when none was found.
-int ObjectList::BGSInventoryItem_ForEachExtraList_BarterFindFunctor(HandleResult* result)
+int BGSInventoryItem::BGSInventoryItem_ForEachExtraList_BarterFindFunctor(BarterFindFunctor* result)
 {
     int keepLooking = 1;
-    for (ObjectNode* node = head; keepLooking == 1 && node; node = node->next)
+    for (Stack* node = spStackData; keepLooking == 1 && node; node = node->spNextStack)
     {
         uint32_t handle;
-        result->handle = *ExtraDataList_GetOriginalReference(node->object, &handle);
-        keepLooking = result->handle == BSUntypedPointerHandle_21_5_hNull;
+        result->hOriginalRef = *ExtraDataList_GetOriginalReference(node->spExtra, &handle);
+        keepLooking = result->hOriginalRef == BSUntypedPointerHandle_21_5_hNull;
     }
     return keepLooking;
 }
@@ -7439,14 +7439,14 @@ int ObjectList::BGSInventoryItem_ForEachExtraList_BarterFindFunctor(HandleResult
 
 // @f4 0x140120ef0
 namespace ns_TESFileCollection_ForEachFile_lambda_ad328526 {
-struct Object {
+struct TESFileCollection {
     uint8_t unknown000[0x18];
     uint8_t unknown018;
 };
 
 int BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_ad328526(void* object, void* value);
 
-int TESFileCollection_ForEachFile_lambda_ad328526(Object* object, void* value)
+int TESFileCollection_ForEachFile_lambda_ad328526(TESFileCollection* object, void* value)
 {
     int result = BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_ad328526(object, value);
     if (result == 1)
@@ -7457,10 +7457,10 @@ int TESFileCollection_ForEachFile_lambda_ad328526(Object* object, void* value)
 
 // @f4 0x140120f30
 namespace ns_TESFileCollection_ForEachFile_lambda_cdd53177 {
-struct Obj { uint8_t unknown0[0x18]; void* f18; };
+struct TESFileCollection { uint8_t unknown0[0x18]; void* f18; };
 int BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(void* a, void* b);
 // Queries the object, and on a positive result queries its sub-slot.
-void TESFileCollection_ForEachFile_lambda_cdd53177(Obj* a, void* b)
+void TESFileCollection_ForEachFile_lambda_cdd53177(TESFileCollection* a, void* b)
 {
     if (BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(a, b) == 1)
         BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(&a->f18, b);
@@ -7470,11 +7470,11 @@ void TESFileCollection_ForEachFile_lambda_cdd53177(Obj* a, void* b)
 // @f4 0x140120f70
 namespace ns_TESFileCollection_ForEachFile_lambda_ea7eb199 {
 class Object;
-class ObjectHolder;
+class TESFileCollection;
 
 void TESFile_RemoveFromOwnedIDMap(Object* object);
 void TESFile_ClearCompileIndex(Object* object);
-bool TESFileCollection_ForEachSmallFile_lambda_ea7eb199(ObjectHolder* holder, Object* context);
+bool TESFileCollection_ForEachSmallFile_lambda_ea7eb199(TESFileCollection* holder, Object* context);
 
 // An engine dynamic array holding object pointers.
 struct ObjectPointerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -7486,16 +7486,16 @@ inline Object** ObjectPointerArray::begin() { if (!size) return 0; return static
 inline Object** ObjectPointerArray::end() { if (!size) return 0; return static_cast<Object**>(data) + size; }
 
 // Holds the arrays of live and pending objects.
-class ObjectHolder {
+class TESFileCollection {
 public:
     ObjectPointerArray active;   // 0x00
-    ObjectPointerArray pending;  // 0x18
+    ObjectPointerArray SmallFileA;  // 0x18
 
     bool TESFileCollection_ForEachFile_lambda_ea7eb199(Object* context);
 };
 
 // Retires every live object, then the pending ones.
-bool ObjectHolder::TESFileCollection_ForEachFile_lambda_ea7eb199(Object* context)
+bool TESFileCollection::TESFileCollection_ForEachFile_lambda_ea7eb199(Object* context)
 {
     Object** first = active.begin();
     Object** last = active.end();
@@ -7779,24 +7779,24 @@ struct EventSource;
 struct EventManager;
 
 // BSSpinLock (public modding-community layout).
-struct SpinLock
+struct BSReadWriteLock
 {
-    uint32_t owningThread;
-    uint32_t lockCount;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
 // Shared pending-item storage guarded by its own lock.
-struct PendingData
+struct BGSInventoryList
 {
     uint8_t headerData[0x58];
     uint8_t list[0x20];  // 0x58
-    SpinLock lock;       // 0x78
+    BSReadWriteLock RWLock;       // 0x78
 };
 
-struct PendingOwner
+struct TESObjectREFR
 {
     uint8_t headerData[0xf8];
-    PendingData* pending;  // 0xf8
+    BGSInventoryList* pInventoryList;  // 0xf8
 };
 
 // The event handed to the manager when there is no pending storage.
@@ -7806,20 +7806,20 @@ struct ItemEvent
     QueuedItem* item;
 };
 
-void BSReadWriteLock_LockForRead(SpinLock* lock);
-void BSReadWriteLock_UnlockRead(SpinLock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_BarterFindFunctor(ItemList* list, QueuedItem* item);
 EventManager* TESObjectREFR_HasContainer();
 EventSource* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_b1ab4beb(EventManager* manager, ItemEvent* event);
 
 // Queues item on the owner's pending storage, or reports it to the event manager when there is none.
-void TESObjectREFR_ForEachInventoryItem_BarterFindFunctor(PendingOwner* owner, QueuedItem* item, bool silent)
+void TESObjectREFR_ForEachInventoryItem_BarterFindFunctor(TESObjectREFR* owner, QueuedItem* item, bool silent)
 {
-    PendingData* pending = owner->pending;
+    BGSInventoryList* pending = owner->pInventoryList;
     if (pending)
     {
-        SpinLock* lock = &pending->lock;
+        BSReadWriteLock* lock = &pending->RWLock;
         BSReadWriteLock_LockForRead(lock);
         BSTArray_ForEach_BarterFindFunctor(reinterpret_cast<ItemList*>(pending->list), item);
         if (lock)  // auto-lock release: unlocks only a lock it holds
@@ -8190,7 +8190,7 @@ class LocalGridCellArray;
 BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_lambda_75764778(LocalGridCellArray* apGrid, const LoadedCellLambda& arFunc);   // GridCellArray::ForEachAttachedCell
 BSContainer::ForEachResult TESDataHandler_lambda_75764778_operator_call(const LoadedCellLambda& arFunc, TESObjectCELL* apCell);   // lambda call operator
 
-class LocalTES
+class TES
 {
 public:
     TESObjectCELL* TES_GetSkyCell() const;   // GetSkyCell
@@ -8202,10 +8202,10 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern LocalTES* tes_2;
+extern TES* tes_2;
 
 // src: public PC_PDB_2019 0x1401214e0 TES::ForEachLoadedCell
-BSContainer::ForEachResult LocalTES::TES_ForEachLoadedCell_lambda_75764778(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
+BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_75764778(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
     TESObjectCELL* cell = tes_2->pInteriorCell;
@@ -8263,7 +8263,7 @@ class LocalGridCellArray;
 BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_lambda_dbd4a933(LocalGridCellArray* apGrid, const LoadedCellLambda& arFunc);   // GridCellArray::ForEachAttachedCell
 BSContainer::ForEachResult TESDataHandler_lambda_dbd4a933_operator_call(const LoadedCellLambda& arFunc, TESObjectCELL* apCell);   // lambda call operator
 
-class LocalTES
+class TES
 {
 public:
     TESObjectCELL* TES_GetSkyCell() const;   // GetSkyCell
@@ -8275,10 +8275,10 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern LocalTES* tes_2;
+extern TES* tes_2;
 
 // src: public PC_PDB_2019 0x1401214e0 TES::ForEachLoadedCell
-BSContainer::ForEachResult LocalTES::TES_ForEachLoadedCell_lambda_dbd4a933(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
+BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_dbd4a933(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
     TESObjectCELL* cell = tes_2->pInteriorCell;
@@ -8302,19 +8302,19 @@ BSContainer::ForEachResult LocalTES::TES_ForEachLoadedCell_lambda_dbd4a933(const
 namespace ns_TESFileCollection_ForEachNormalFile_lambda_ea7eb199 {
 struct RegisteredObject;
 
-struct RegisteredObjects
+struct TESFileCollection
 {
-    RegisteredObject** entries;
-    uint32_t capacity;
+    RegisteredObject** FileA_pBuffer;
+    uint32_t FileA_iAllocSize;
     uint32_t allocatorFlags;
-    uint32_t count;
+    uint32_t FileA_iSize;
 
     RegisteredObject** GetIterator(uint32_t index) const
     {
         RegisteredObject** entry = 0;
-        if (count)
+        if (FileA_iSize)
         {
-            entry = entries + index;
+            entry = FileA_pBuffer + index;
         }
         return entry;
     }
@@ -8323,10 +8323,10 @@ struct RegisteredObjects
 void TESFile_RemoveFromOwnedIDMap(RegisteredObject* object);
 void TESFile_ClearCompileIndex(RegisteredObject* object);
 
-uint32_t TESFileCollection_ForEachNormalFile_lambda_ea7eb199(const RegisteredObjects* objects)
+uint32_t TESFileCollection_ForEachNormalFile_lambda_ea7eb199(const TESFileCollection* objects)
 {
     RegisteredObject** current = objects->GetIterator(0);
-    RegisteredObject** end = objects->GetIterator(objects->count);
+    RegisteredObject** end = objects->GetIterator(objects->FileA_iSize);
     for (; current != end; ++current)
     {
         if (RegisteredObject* object = *current)
@@ -8442,13 +8442,13 @@ namespace ns_TESObjectCELL_ForEachReference_lambda_4760523d {
 // TESObjectCELL::ForEachReference instantiated for a lambda in TESDataHandler.cpp: walks the references
 // backwards under the cell lock, recording whether a door leads to an attached cell.
 
-class LocalTESObjectCELL;
+class TESObjectCELL;
 struct DoorLambda;
 
 class LocalDoorTeleportData
 {
 public:
-    LocalTESObjectCELL* DoorTeleportData_GetTeleportCell() throw();   // DoorTeleportData::GetTeleportCell
+    TESObjectCELL* DoorTeleportData_GetTeleportCell() throw();   // DoorTeleportData::GetTeleportCell
 };
 
 class LocalTESObjectREFR
@@ -8475,7 +8475,7 @@ namespace BSContainer
     };
 }
 
-class LocalTESObjectCELL
+class TESObjectCELL
 {
 public:
     bool IsAttached() const { return cCellState == 8; }
@@ -8508,7 +8508,7 @@ struct DoorLambda
     }
 };
 
-BSContainer::ForEachResult LocalTESObjectCELL::TESObjectCELL_ForEachReference_lambda_4760523d(const DoorLambda& aFunc)
+BSContainer::ForEachResult TESObjectCELL::TESObjectCELL_ForEachReference_lambda_4760523d(const DoorLambda& aFunc)
 {
     BSAutoLock<BSSpinLock> kLock(spinLock);
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
@@ -8536,15 +8536,15 @@ struct PtrArray
     void** end() const { return empty() ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-struct Collection
+struct TESFileCollection
 {
-    PtrArray normalFiles;
+    PtrArray FileA;
     PtrArray smallFiles;
 
     int TESFileCollection_ForEachSmallFile_lambda_ea7eb199() const;
 };
 
-int Collection::TESFileCollection_ForEachSmallFile_lambda_ea7eb199() const
+int TESFileCollection::TESFileCollection_ForEachSmallFile_lambda_ea7eb199() const
 {
     void** it = smallFiles.begin();
     void** end = smallFiles.end();
@@ -9684,18 +9684,18 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_TESForm_NoOpPreviou
 // @f4 0x140122c00
 namespace ns_BSTScatterTableKernel_SetAt_TESDataHandler_2 {
 
-struct StreamObj {
-    virtual ~StreamObj();
+struct Stream {
+    virtual ~Stream();
     uint32_t totalSize;
     volatile long refFlags;
 };
 
 struct StreamPtr {
-    StreamObj* ptr;
+    Stream* ptr;
 
     __forceinline void Assign(const StreamPtr& o) {
-        StreamObj* old = ptr;
-        StreamObj* np = o.ptr;
+        Stream* old = ptr;
+        Stream* np = o.ptr;
         if (np != old) {
             if (np) {
                 long cur = np->refFlags;
@@ -10857,17 +10857,17 @@ struct Member28
 	char data[0x8];
 };
 
-struct Object
+struct BGSLoadFormBuffer
 {
 	void** pVtable;
 	char pad08[0x20];
 	Member28 k28;
 };
-void BGSLoadGameBuffer_ctor(Object* apThis);
+void BGSLoadGameBuffer_ctor(BGSLoadFormBuffer* apThis);
 void BGSLoadFormData_ctor(void* apThis);
 extern void* BGSLoadFormBuffer_vftable[];
 
-Object* BGSLoadFormBuffer_ctor(Object* apThis)
+BGSLoadFormBuffer* BGSLoadFormBuffer_ctor(BGSLoadFormBuffer* apThis)
 {
 	BGSLoadGameBuffer_ctor(apThis);
 	BGSLoadFormData_ctor(&apThis->k28);
@@ -10878,30 +10878,30 @@ Object* BGSLoadFormBuffer_ctor(Object* apThis)
 
 // @f4 0x140123fa0
 namespace ns_BGSStoryManagerNodeBase_ctor {
-struct Member40
+struct TESCondition
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSStoryManagerNodeBase
 {
 	void** pVtable;
 	char pad08[0x18];
-	unsigned int u20;
+	unsigned int iLastVisitorID;
 	char pad24[0x1c];
-	Member40 k40;
+	TESCondition Conditions;
 };
-void TESForm_ctor(Object* apThis);
+void TESForm_ctor(BGSStoryManagerNodeBase* apThis);
 extern void* BGSStoryManagerNodeBase_vftable[];
 void TESCondition_ctor(void* apThis);
-void BGSStoryManagerNodeBase_InitializeData(Object* apThis);
+void BGSStoryManagerNodeBase_InitializeData(BGSStoryManagerNodeBase* apThis);
 
-Object* BGSStoryManagerNodeBase_ctor(Object* apThis)
+BGSStoryManagerNodeBase* BGSStoryManagerNodeBase_ctor(BGSStoryManagerNodeBase* apThis)
 {
 	TESForm_ctor(apThis);
-	apThis->u20 = 0;
+	apThis->iLastVisitorID = 0;
 	apThis->pVtable = BGSStoryManagerNodeBase_vftable;
-	TESCondition_ctor(&apThis->k40);
+	TESCondition_ctor(&apThis->Conditions);
 	BGSStoryManagerNodeBase_InitializeData(apThis);
 	return apThis;
 }
@@ -10954,9 +10954,9 @@ uint64_t InitJL_ctor(uint64_t self, uint64_t arName, uint64_t apHandler)
 namespace ns_NavMeshArray_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+struct NavMeshArray { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* NavMeshArray_ctor(Obj* self)
+NavMeshArray* NavMeshArray_ctor(NavMeshArray* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
@@ -11086,15 +11086,15 @@ struct ArrayPairMember
     }
 };
 
-struct PairedArrays
+struct TESFileCollection
 {
     ArrayPairMember first;
     ArrayPairMember second;
 
-    PairedArrays* TESFileCollection_ctor();
+    TESFileCollection* TESFileCollection_ctor();
 };
 
-PairedArrays* PairedArrays::TESFileCollection_ctor()
+TESFileCollection* TESFileCollection::TESFileCollection_ctor()
 {
     first.Init();
     second.Init();
@@ -11590,25 +11590,25 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct RefCounted
+struct Stream
 {
     virtual void unknown000(int);
     uint8_t unknown008[4];
-    long refCount;
+    long uiFlags;
 };
 
 struct Object
 {
     BSFixedString string;
-    RefCounted* refCounted;
+    Stream* refCounted;
 };
 
 void BSTScatterTableDefaultKVStorage_dtor_Stream(Object* object)
 {
-    RefCounted* refCounted = object->refCounted;
+    Stream* refCounted = object->refCounted;
     if (refCounted != NULL)
     {
-        long value = refCounted->refCount;
+        long value = refCounted->uiFlags;
         long comparand;
         long newRef;
         long result;
@@ -11616,7 +11616,7 @@ void BSTScatterTableDefaultKVStorage_dtor_Stream(Object* object)
         {
             comparand = value;
             newRef = comparand - 0x1000;
-            result = _InterlockedCompareExchange(&refCounted->refCount, newRef, comparand);
+            result = _InterlockedCompareExchange(&refCounted->uiFlags, newRef, comparand);
             value = result;
         } while (result != comparand);
         if ((newRef & 0xfffff000) == 0)
@@ -11635,7 +11635,7 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct RefCounted
+struct Stream
 {
     virtual void unknown000(int value);
     uint8_t unknown008[4];
@@ -11645,14 +11645,14 @@ struct RefCounted
 struct Object
 {
     BSFixedString string;
-    RefCounted* refCounted;
+    Stream* refCounted;
     uint64_t unknown010;
 };
 
 void BSTScatterTableEntry_dtor_Stream(Object* object)
 {
     object->unknown010 = 0;
-    RefCounted* refCounted = object->refCounted;
+    Stream* refCounted = object->refCounted;
     if (refCounted != NULL)
     {
         long oldValue = refCounted->refCount;
@@ -11927,11 +11927,11 @@ struct HeapArray
     BSTArrayBase base;
 };
 
-struct StoryNode
+struct BGSStoryManagerBranchNode
 {
     void* vtable;
     uint8_t unk08[0x38];
-    void* unk40;
+    void* Conditions;
     HeapArray data;
 };
 
@@ -11940,9 +11940,9 @@ extern void* BGSStoryManagerNodeBase_vftable[];
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-void BGSStoryManagerNodeBase_ClearData(StoryNode* node);
+void BGSStoryManagerNodeBase_ClearData(BGSStoryManagerBranchNode* node);
 void TESCondition_dtor(void* item);
-void TESForm_dtor(StoryNode* node);
+void TESForm_dtor(BGSStoryManagerBranchNode* node);
 
 static inline void ClearArray(HeapArray* array)
 {
@@ -11953,7 +11953,7 @@ static inline void ClearArray(HeapArray* array)
     }
 }
 
-void BGSStoryManagerBranchNode_dtor(StoryNode* node)
+void BGSStoryManagerBranchNode_dtor(BGSStoryManagerBranchNode* node)
 {
     node->vtable = BGSStoryManagerBranchNode_vftable;
     ClearArray(&node->data);
@@ -11962,34 +11962,34 @@ void BGSStoryManagerBranchNode_dtor(StoryNode* node)
     BSTArrayHeapAllocator_dtor(&node->data.allocator);
     node->vtable = BGSStoryManagerNodeBase_vftable;
     BGSStoryManagerNodeBase_ClearData(node);
-    TESCondition_dtor(&node->unk40);
+    TESCondition_dtor(&node->Conditions);
     TESForm_dtor(node);
 }
 }   // namespace ns_BGSStoryManagerBranchNode_dtor
 
 // @f4 0x140124ef0
 namespace ns_BGSStoryManagerNodeBase_dtor {
-struct Member40
+struct TESCondition
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSStoryManagerNodeBase
 {
 	void** pVtable;
 	char pad08[0x38];
-	Member40 k40;
+	TESCondition Conditions;
 };
 extern void* BGSStoryManagerNodeBase_vftable[];
-void BGSStoryManagerNodeBase_ClearData(Object* apThis);
+void BGSStoryManagerNodeBase_ClearData(BGSStoryManagerNodeBase* apThis);
 void TESCondition_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSStoryManagerNodeBase* apThis);
 
-void BGSStoryManagerNodeBase_dtor(Object* apThis)
+void BGSStoryManagerNodeBase_dtor(BGSStoryManagerNodeBase* apThis)
 {
 	apThis->pVtable = BGSStoryManagerNodeBase_vftable;
 	BGSStoryManagerNodeBase_ClearData(apThis);
-	TESCondition_dtor(&apThis->k40);
+	TESCondition_dtor(&apThis->Conditions);
 	TESForm_dtor(apThis);
 }
 }   // namespace ns_BGSStoryManagerNodeBase_dtor
@@ -12001,7 +12001,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
-struct Record
+struct ExtraDataList
 {
     volatile long refCount;     // 0x00
     char data[0x3c];
@@ -12014,20 +12014,20 @@ struct Record
     }
 };
 
-void ClearEmbeddedList(Record* record);
+void ClearEmbeddedList(ExtraDataList* record);
 
-class Owner
+class NEW_REFR_DATA
 {
 public:
     void NEW_REFR_DATA_dtor();
 
     char pad00[0x50];
-    Record* record;   // 0x50
+    ExtraDataList* spExtra;   // 0x50
 };
 
-void Owner::NEW_REFR_DATA_dtor()
+void NEW_REFR_DATA::NEW_REFR_DATA_dtor()
 {
-    Record* r = record;
+    ExtraDataList* r = spExtra;
     if (r && _InterlockedDecrement(&r->refCount) == 0)
     {
         ClearEmbeddedList(r);
@@ -12043,29 +12043,29 @@ struct TESFileCollection_dtor_Array {
     BSTArrayBase base;
 };
 
-struct TESFileCollection_dtor_Object {
-    TESFileCollection_dtor_Array first;
-    TESFileCollection_dtor_Array second;
+struct TESFileCollection {
+    TESFileCollection_dtor_Array FileA;
+    TESFileCollection_dtor_Array SmallFileA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destructor: tears down the second array and then the first.
-void TESFileCollection_dtor(TESFileCollection_dtor_Object* object)
+void TESFileCollection_dtor(TESFileCollection* object)
 {
-    if (object->second.allocator.data) {
-        object->second.allocator.Deallocate();
-        object->second.base.size = 0;
+    if (object->SmallFileA.allocator.data) {
+        object->SmallFileA.allocator.Deallocate();
+        object->SmallFileA.base.size = 0;
     }
-    BSTArrayBase_dtor(&object->second.base);
-    BSTArrayHeapAllocator_dtor(&object->second.allocator);
-    if (object->first.allocator.data) {
-        object->first.allocator.Deallocate();
-        object->first.base.size = 0;
+    BSTArrayBase_dtor(&object->SmallFileA.base);
+    BSTArrayHeapAllocator_dtor(&object->SmallFileA.allocator);
+    if (object->FileA.allocator.data) {
+        object->FileA.allocator.Deallocate();
+        object->FileA.base.size = 0;
     }
-    BSTArrayBase_dtor(&object->first.base);
-    BSTArrayHeapAllocator_dtor(&object->first.allocator);
+    BSTArrayBase_dtor(&object->FileA.base);
+    BSTArrayHeapAllocator_dtor(&object->FileA.allocator);
 }
 }   // namespace ns_TESFileCollection_dtor
 
@@ -12541,7 +12541,7 @@ struct ObjectRefHandle {
 // null handle value
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct LocalExtraDataList {
+struct ExtraDataList {
     // ExtraDataList::GetOriginalReference
     ObjectRefHandle ExtraDataList_GetOriginalReference() const;
 };
@@ -12561,7 +12561,7 @@ enum ForEachResult {
 struct Stack {
     uint8_t pad00[0x10];
     Stack* nextStack;
-    LocalExtraDataList* extra;
+    ExtraDataList* extra;
 };
 
 struct BGSInventoryItem {
@@ -12960,10 +12960,10 @@ inline void GameHeapFree(void* memory)
 }
 
 // Object with an intrusive reference count at 0x30 and a virtual destructor.
-class SharedObject
+class NavMesh
 {
 public:
-    virtual ~SharedObject();
+    virtual ~NavMesh();
 
     uint8_t unk08[0x28];
     volatile long refCount;  // 0x30
@@ -12972,11 +12972,11 @@ public:
 // Heap-allocated holder of one counted reference.
 struct SharedHandle
 {
-    SharedObject* object;
+    NavMesh* object;
 
     ~SharedHandle()
     {
-        SharedObject* held = object;
+        NavMesh* held = object;
         if (held && _InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -13269,27 +13269,27 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member40
+struct TESCondition
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSStoryManagerNodeBase
 {
 	void** pVtable;
 	char pad08[0x38];
-	Member40 k40;
+	TESCondition Conditions;
 };
 extern void* BGSStoryManagerNodeBase_vftable[];
-void BGSStoryManagerNodeBase_ClearData(Object* apThis);
+void BGSStoryManagerNodeBase_ClearData(BGSStoryManagerNodeBase* apThis);
 void TESCondition_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSStoryManagerNodeBase* apThis);
 
-Object* BGSStoryManagerNodeBase_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BGSStoryManagerNodeBase* BGSStoryManagerNodeBase_scalar_deleting_dtor(BGSStoryManagerNodeBase* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = BGSStoryManagerNodeBase_vftable;
 	BGSStoryManagerNodeBase_ClearData(apThis);
-	TESCondition_dtor(&apThis->k40);
+	TESCondition_dtor(&apThis->Conditions);
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -13903,14 +13903,14 @@ uint32_t ObjArray::Add(PtrHolder* src)
 // @f4 0x140126ce0
 namespace ns_TESFileCollection_AddNormalFile {
 // An array of pointers grown on demand: the element count lives in its base.
-class PointerArray : public BSTArrayHeapAllocator
+class TESFileCollection : public BSTArrayHeapAllocator
 {
 public:
     BSTArrayBase base;  // 0x10
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t TESFileCollection_AddNormalFile(PointerArray* array, void* value)
+uint32_t TESFileCollection_AddNormalFile(TESFileCollection* array, void* value)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
@@ -14623,8 +14623,8 @@ void BSResource_REntryCache_Clear_BSAnimationDBData(Cache* apThis)
 // @f4 0x140127810
 namespace ns_TESFileCollection_Clear {
 struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase { void Clear() { if (data) { Deallocate(); size = 0; } } };
-struct ArrayPair { HeapArray first; HeapArray second; void Clear(); };
-void ArrayPair::Clear() { first.Clear(); second.Clear(); }
+struct TESFileCollection { HeapArray first; HeapArray second; void Clear(); };
+void TESFileCollection::Clear() { first.Clear(); second.Clear(); }
 }   // namespace ns_TESFileCollection_Clear
 
 // @f4 0x140127920
@@ -14675,13 +14675,13 @@ void BGSRelationship_ClearRelationshipMap()
 namespace ns_BSLensFlareSpriteRenderData_ClearTexture {
 extern "C" void BSResource_RHandleType_operator_assign_TESDataHandler(void* self, uint32_t value);
 
-struct RefCounted {
+struct NiTexture {
     virtual void unused0();
     virtual void Release();
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Object {
+struct BSLensFlareSpriteRenderData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -14689,21 +14689,21 @@ struct Object {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    RefCounted* unk48;
+    uint64_t TextureName;
+    uint64_t hTexture;
+    NiTexture* spLoadedTexture;
 };
 
-extern "C" void BSLensFlareSpriteRenderData_ClearTexture(Object* self)
+extern "C" void BSLensFlareSpriteRenderData_ClearTexture(BSLensFlareSpriteRenderData* self)
 {
-    RefCounted* ptr = self->unk48;
+    NiTexture* ptr = self->spLoadedTexture;
     if (ptr != nullptr) {
-        self->unk48 = nullptr;
-        if (_InterlockedDecrement(&ptr->refCount) == 0) {
+        self->spLoadedTexture = nullptr;
+        if (_InterlockedDecrement(&ptr->m_uiRefCount) == 0) {
             ptr->Release();
         }
     }
-    BSResource_RHandleType_operator_assign_TESDataHandler(&self->unk40, 0);
+    BSResource_RHandleType_operator_assign_TESDataHandler(&self->hTexture, 0);
 }
 }   // namespace ns_BSLensFlareSpriteRenderData_ClearTexture
 
@@ -14949,26 +14949,26 @@ void DFALL_NiTListItem_TESForm_Deallocate(void*, void* block)
 
 // @f4 0x140127f20
 namespace ns_BGSLoadGameBuffer_DeleteBuffer {
-struct Object;
+struct BGSLoadGameBuffer;
 
-struct Object
+struct BGSLoadGameBuffer
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
+	unsigned __int64 Buffer_pBuffer;
+	unsigned __int64 Buffer_pScrapHeap;
+	unsigned int Buffer_uiSize;
 	char pad1c[0x4];
 	unsigned __int64 u20;
 };
 
 void ScrapHeap_Deallocate(unsigned __int64, unsigned __int64);
 
-void BGSLoadGameBuffer_DeleteBuffer(Object* apThis)
+void BGSLoadGameBuffer_DeleteBuffer(BGSLoadGameBuffer* apThis)
 {
-	ScrapHeap_Deallocate(apThis->u10, apThis->u8);
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	ScrapHeap_Deallocate(apThis->Buffer_pScrapHeap, apThis->Buffer_pBuffer);
+	apThis->Buffer_pBuffer = 0;
+	apThis->Buffer_pScrapHeap = 0;
+	apThis->Buffer_uiSize = 0;
 	apThis->u20 = 0;
 }
 }   // namespace ns_BGSLoadGameBuffer_DeleteBuffer
@@ -14977,23 +14977,23 @@ void BGSLoadGameBuffer_DeleteBuffer(Object* apThis)
 namespace ns_BGSSaveLoadScrapBuffer_DeleteBuffer {
 // A scrap-heap-backed array: the data block, the heap that owns it and the
 // element count.  src: reasoned name (BSScrapArray layout)
-struct ScrapArray
+struct BGSSaveLoadScrapBuffer
 {
-    void* data;        // 0x00
-    void* heap;        // 0x08
-    uint32_t count;    // 0x10
+    void* pBuffer;        // 0x00
+    void* pScrapHeap;        // 0x08
+    uint32_t uiSize;    // 0x10
 };
 
 // Returns a block to a scrap heap.  src: reasoned name
 extern "C" void ScrapHeap_Deallocate(void* heap, void* block);
 
 // Releases the array's block and leaves the array empty.
-extern "C" void BGSSaveLoadScrapBuffer_DeleteBuffer(ScrapArray* self)
+extern "C" void BGSSaveLoadScrapBuffer_DeleteBuffer(BGSSaveLoadScrapBuffer* self)
 {
-    ScrapHeap_Deallocate(self->heap, self->data);
-    self->data = 0;
-    self->heap = 0;
-    self->count = 0;
+    ScrapHeap_Deallocate(self->pScrapHeap, self->pBuffer);
+    self->pBuffer = 0;
+    self->pScrapHeap = 0;
+    self->uiSize = 0;
 }
 }   // namespace ns_BGSSaveLoadScrapBuffer_DeleteBuffer
 
@@ -15113,34 +15113,34 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct RefCounted
+struct Stream
 {
     virtual void unknown000(int value);
     uint8_t unknown008[4];
-    long refCount;
+    long uiFlags;
 };
 
 struct Object
 {
     BSFixedString string;
-    RefCounted* refCounted;
+    Stream* refCounted;
     uint64_t unknown010;
 };
 
 void BSTScatterTableKernel_DestructEntry_BSResource(Object* object)
 {
     object->unknown010 = 0;
-    RefCounted* refCounted = object->refCounted;
+    Stream* refCounted = object->refCounted;
     if (refCounted != NULL)
     {
-        long oldValue = refCounted->refCount;
+        long oldValue = refCounted->uiFlags;
         long newValue;
         long previous;
         do
         {
             previous = oldValue;
             newValue = oldValue - 0x1000;
-            oldValue = _InterlockedCompareExchange(&refCounted->refCount, newValue, oldValue);
+            oldValue = _InterlockedCompareExchange(&refCounted->uiFlags, newValue, oldValue);
         } while (oldValue != previous);
         if ((newValue & 0xfffff000) == 0)
             refCounted->unknown000(1);

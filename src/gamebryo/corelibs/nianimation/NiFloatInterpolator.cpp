@@ -174,7 +174,7 @@ bool NiFloatInterpolator::NiFloatInterpolator_RegisterStreamables(NiStream& stre
 
 // @f4 0x141c1dd30
 namespace ns_NiFloatInterpolator_SaveBinary {
-struct BinaryStream_141c1dd30 {
+struct NiBinaryStream {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -183,10 +183,10 @@ struct BinaryStream_141c1dd30 {
     virtual void Slot5();
     virtual size_t Write(const void* data, uint32_t size);
 
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
-struct InterpolatorStream_141c1dd30 {
+struct NiStream {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -201,7 +201,7 @@ struct InterpolatorStream_141c1dd30 {
     virtual void WriteInterpolatorData(const void* data);
 
     char unknown[0x398];
-    BinaryStream_141c1dd30* binary;
+    NiBinaryStream* m_pkOstr;
 };
 
 class NiFloatData;
@@ -211,16 +211,16 @@ struct NiFloatInterpolator {
     char unknown1[4];
     const NiFloatData* keyframeData;
 
-    void NiFloatInterpolator_SaveBinary(InterpolatorStream_141c1dd30* stream);
+    void NiFloatInterpolator_SaveBinary(NiStream* stream);
 };
 
-void NiKeyBasedInterpolator_SaveBinary(NiFloatInterpolator* interpolator, InterpolatorStream_141c1dd30* stream);
+void NiKeyBasedInterpolator_SaveBinary(NiFloatInterpolator* interpolator, NiStream* stream);
 
-void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(InterpolatorStream_141c1dd30* stream)
+void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(NiStream* stream)
 {
     NiKeyBasedInterpolator_SaveBinary(this, stream);
-    BinaryStream_141c1dd30* output = stream->binary;
-    output->position += output->Write(&value, sizeof(value));
+    NiBinaryStream* output = stream->m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(value));
     stream->WriteInterpolatorData(keyframeData);
 }
 }   // namespace ns_NiFloatInterpolator_SaveBinary
@@ -337,28 +337,28 @@ NiFloatInterpolator* NiFloatInterpolator::NiFloatInterpolator_ctor_NiFloatData(N
 
 // @f4 0x141c1df30
 namespace ns_NiFloatInterpolator_ctor_float {
-struct Object;
+struct NiFloatInterpolator;
 
-struct Object
+struct NiFloatInterpolator
 {
 	void** pVtable;
 	char pad08[0x10];
-	float f18;
+	float m_fFloatValue;
 	char pad1c[0x4];
-	unsigned __int64 u20;
-	unsigned int u28;
+	unsigned __int64 m_spFloatData;
+	unsigned int m_uiLastIdx;
 };
 
 extern void* NiFloatInterpolator_vftable[];
 void NiKeyBasedInterpolator_ctor();
 
-Object* NiFloatInterpolator_ctor_float(Object* apThis, float afArg1)
+NiFloatInterpolator* NiFloatInterpolator_ctor_float(NiFloatInterpolator* apThis, float afArg1)
 {
 	NiKeyBasedInterpolator_ctor();
 	apThis->pVtable = NiFloatInterpolator_vftable;
-	apThis->f18 = afArg1;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
+	apThis->m_fFloatValue = afArg1;
+	apThis->m_spFloatData = 0;
+	apThis->m_uiLastIdx = 0;
 	return apThis;
 }
 }   // namespace ns_NiFloatInterpolator_ctor_float
@@ -799,30 +799,30 @@ namespace ns_NiFloatInterpolator_SetFloatData {
 extern "C" long _InterlockedIncrement(long* addend);
 extern "C" long _InterlockedDecrement(long* addend);
 
-struct RefCounted
+struct NiFloatData
 {
     virtual void unknown000();
     virtual void unknown008();
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Holder
+struct NiFloatInterpolator
 {
     uint8_t unknown000[0x20];
-    RefCounted* object;
+    NiFloatData* m_spFloatData;
 };
 
-void NiFloatInterpolator_SetFloatData(Holder* holder, RefCounted* object)
+void NiFloatInterpolator_SetFloatData(NiFloatInterpolator* holder, NiFloatData* object)
 {
-    RefCounted* oldObject = holder->object;
+    NiFloatData* oldObject = holder->m_spFloatData;
     if (oldObject != object)
     {
         if (object != NULL)
-            _InterlockedIncrement(&object->refCount);
-        holder->object = object;
+            _InterlockedIncrement(&object->m_uiRefCount);
+        holder->m_spFloatData = object;
         if (oldObject != NULL)
         {
-            if (_InterlockedDecrement(&oldObject->refCount) == 0)
+            if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
                 oldObject->unknown008();
         }
     }

@@ -4,26 +4,26 @@
 #include <intrin.h>
 
 // @f4 0x141b00f54
-struct RegistrationProperties {
+struct XAPO_REGISTRATION_PROPERTIES {
     uint8_t unk00[0x42c];
 };
 
-struct Object {
+struct CXAPOBase {
     void* unk00;
-    const RegistrationProperties* properties;
+    const XAPO_REGISTRATION_PROPERTIES* m_pRegistrationProperties;
 };
 
 extern "C" void* (*imp_CoTaskMemAlloc)(uint64_t size);
 extern "C" void memcpy_2(void* dest, const void* src, uint64_t size);
 
 // src: PC_PDB_2019 0x141b00f54
-int32_t CXAPOBase_GetRegistrationProperties(Object* self, RegistrationProperties** result)
+int32_t CXAPOBase_GetRegistrationProperties(CXAPOBase* self, XAPO_REGISTRATION_PROPERTIES** result)
 {
-    RegistrationProperties* copy = (RegistrationProperties*)imp_CoTaskMemAlloc(0x42c);
+    XAPO_REGISTRATION_PROPERTIES* copy = (XAPO_REGISTRATION_PROPERTIES*)imp_CoTaskMemAlloc(0x42c);
     int32_t mask = ~(copy != 0 ? -1 : 0);
     int32_t status = mask & (int32_t)0x8007000E;
     if (status >= 0) {
-        memcpy_2(copy, self->properties, 0x42c);
+        memcpy_2(copy, self->m_pRegistrationProperties, 0x42c);
         *result = copy;
     }
     return status;
@@ -40,18 +40,18 @@ float NORMANG(float angle)
 // @f4 0x141b01690
 extern "C" __declspec(dllimport) void __stdcall CoTaskMemFree(void* memory);
 
-struct TaskBuffer {
+struct CXAPOParametersBase {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* memory;
+    uint64_t m_pRegistrationProperties;
+    uint64_t m_pfnMatrixMixFunction;
+    void* m_pfl32MatrixCoefficients;
 };
 
 // CXAPOParametersBase_dtor: frees the COM task memory block and clears the pointer.  src: reasoned name (placeholder kept)
-void CXAPOParametersBase_dtor(TaskBuffer* self)
+void CXAPOParametersBase_dtor(CXAPOParametersBase* self)
 {
-    if (self->memory) {
-        CoTaskMemFree(self->memory);
-        self->memory = 0;
+    if (self->m_pfl32MatrixCoefficients) {
+        CoTaskMemFree(self->m_pfl32MatrixCoefficients);
+        self->m_pfl32MatrixCoefficients = 0;
     }
 }

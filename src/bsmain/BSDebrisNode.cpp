@@ -87,9 +87,9 @@ void BSDebrisNode_IsEqual(void)
 
 // @f4 0x141cc0670
 namespace ns_BSDebrisNode_CreateObject {
-struct Result1;
+struct NiObject;
 
-struct Result1
+struct NiObject
 {
 	void** pVtable;
 };
@@ -98,15 +98,15 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSDebrisNode_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void BSRangeNode_ctor(Result1*);
+void BSRangeNode_ctor(NiObject*);
 
-Result1* BSDebrisNode_CreateObject()
+NiObject* BSDebrisNode_CreateObject()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
 	if (r1)
 	{
 	BSRangeNode_ctor(r1);

@@ -1075,16 +1075,16 @@ public:
     bool QMustExitToTalk();
 };
 
-struct DialogueData
+struct DIALOGUE_DATA
 {
     uint16_t unknown030;
-    uint16_t type;
+    uint16_t iSubtype;
 };
 class TESTopic : public TESForm
 {
 public:
     uint8_t DoGetEulerAngles[0x10];
-    DialogueData m_Data;
+    DIALOGUE_DATA m_Data;
     uint8_t unknown034[0x2c];
     uint32_t uiNumTopicInfos;
     TESTopicInfo* GetMatchingInfo(TESObjectREFR* actor, TESObjectREFR* target) const;
@@ -1247,7 +1247,7 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                 DialogueItem* greeting = actor->pCurrentProcess->GetGreetingInfo();
                 if (greeting)
                 {
-                    uint16_t topicType = greeting->pTopic->m_Data.type;
+                    uint16_t topicType = greeting->pTopic->m_Data.iSubtype;
                     if (topicType == 0x58 || topicType == 0x11 || topicType == 0x76)
                         bSkipDialogue = true;
                 }

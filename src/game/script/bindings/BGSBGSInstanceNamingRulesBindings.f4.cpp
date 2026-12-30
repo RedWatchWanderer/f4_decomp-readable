@@ -373,17 +373,17 @@ template NativeFunction1<BGSInstanceNamingRules, void, const BGSInstanceNamingRu
 
 // @f4 0x1412c8170
 namespace ns_BSScript_TypeTraits_BGSInstanceNamingRules_QTypeInfo {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        ObjectTypeInfo* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -399,7 +399,7 @@ struct LocalVM {
     virtual void v6();
     virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
 };
 
 

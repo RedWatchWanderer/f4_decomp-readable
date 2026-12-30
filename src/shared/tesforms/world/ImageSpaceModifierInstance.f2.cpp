@@ -155,19 +155,19 @@ uint32_t HasImageSpaceDurationElapsed(const void *instance) {
 // @f4 0x1403974c0
 namespace ns_ImageSpaceModifierInstanceDOF_Apply {
 // A two-float point.  src: reasoned name
-struct Vector2
+struct NiPoint2
 {
-    float m_fX;
-    float m_fY;
+    float x;
+    float y;
 };
 
 // The updated object.  src: reasoned name
-struct UpdateTarget
+struct ImageSpaceModifierInstanceDOF
 {
     uint8_t m_auUnk000[0x10];
-    float m_fLimit;          // 0x10
+    float fStrength;          // 0x10
     uint32_t m_uiPad14;      // 0x14
-    void* m_pAt18;           // 0x18
+    void* spTarget;           // 0x18
     uint8_t m_auUnk020[0x10];// 0x20
     uint8_t m_kAt30[0x34];   // 0x30
     uint32_t m_ui64;         // 0x64
@@ -176,7 +176,7 @@ struct UpdateTarget
 };
 
 // Computes the distance to the point, writing the first float.  src: reasoned name
-extern "C" void ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(void* pPoint, Vector2* pOut);
+extern "C" void ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(void* pPoint, NiPoint2* pOut);
 
 // The two update paths.  src: reasoned name
 extern "C" void ImageSpaceManager_ApplyModData(void* pWorld, void* pData);
@@ -186,19 +186,19 @@ extern "C" void ImageSpaceManager_ApplyModDataLimited(void* pWorld, void* pData)
 extern "C" void* ImageSpaceManager_pInstance;
 
 // Updates the target when active, else runs the idle path.  src: reasoned name
-void ImageSpaceModifierInstanceDOF_Apply(UpdateTarget* pThis)
+void ImageSpaceModifierInstanceDOF_Apply(ImageSpaceModifierInstanceDOF* pThis)
 {
-    if (0.0f < pThis->m_fLimit)
+    if (0.0f < pThis->fStrength)
     {
-        if (pThis->m_pAt18 != NULL)
+        if (pThis->spTarget != NULL)
         {
-            Vector2 kPoint;
-            ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound((char*)pThis->m_pAt18 + 0xb0, &kPoint);
-            pThis->m_f68 = kPoint.m_fX;
-            pThis->m_f6c = kPoint.m_fY;
+            NiPoint2 kPoint;
+            ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound((char*)pThis->spTarget + 0xb0, &kPoint);
+            pThis->m_f68 = kPoint.x;
+            pThis->m_f6c = kPoint.y;
         }
 
-        pThis->m_ui64 = *(uint32_t*)&pThis->m_fLimit;
+        pThis->m_ui64 = *(uint32_t*)&pThis->fStrength;
         ImageSpaceManager_ApplyModData(ImageSpaceManager_pInstance, pThis->m_kAt30);
     }
     else
@@ -214,12 +214,12 @@ struct PositionSource;
 struct UpdateManager;
 struct UpdateState;
 
-struct Position2 {
+struct NiPoint2 {
     float x;
     float y;
 };
 
-struct TrackedObject {
+struct NiAVObject {
     uint8_t objectState[0xb0];
     PositionSource* PositionData() {
         return reinterpret_cast<PositionSource*>(this + 1);
@@ -227,24 +227,24 @@ struct TrackedObject {
 };
 
 extern UpdateManager* ImageSpaceManager_pInstance;
-extern void ImageSpaceManager_GetRadialBlurCenterFromWorldBound(PositionSource* source, Position2* position);
+extern void ImageSpaceManager_GetRadialBlurCenterFromWorldBound(PositionSource* source, NiPoint2* position);
 extern void ImageSpaceManager_ApplyModData(UpdateManager* manager, UpdateState* state);
 
-struct PositionTracker {
+struct ImageSpaceModifierInstanceRB {
     uint8_t trackerState[0x10];
-    float timeRemaining;
-    TrackedObject* object;
+    float fStrength;
+    NiAVObject* object;
     uint8_t updateContext[0x10];
     uint8_t updateState[0x2c];
-    Position2 position;
+    NiPoint2 position;
 
     void ImageSpaceModifierInstanceRB_Apply();
 };
 
-void PositionTracker::ImageSpaceModifierInstanceRB_Apply() {
-    if (0.0f < timeRemaining) {
+void ImageSpaceModifierInstanceRB::ImageSpaceModifierInstanceRB_Apply() {
+    if (0.0f < fStrength) {
         if (object) {
-            Position2 current;
+            NiPoint2 current;
             ImageSpaceManager_GetRadialBlurCenterFromWorldBound(object->PositionData(), &current);
             position.x = current.x;
             position.y = current.y;

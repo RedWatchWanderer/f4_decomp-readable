@@ -124,18 +124,18 @@ extern "C" char BGSStaticCollection_vftable_BGSModelMaterialSwap[];
 extern "C" __declspec(thread) uint32_t etMemContextS;
 
 // The static collection being constructed.  src: RTTI
-struct StaticCollection {
+struct BGSStaticCollection {
     void* vtable;       // +0x00
     char pad08[0x08];
-    uint32_t flags;     // +0x10
+    uint32_t iFormFlags;     // +0x10
     char pad14[0x54];
     void* vtable68;     // +0x68
 };
 
-void BGSStaticCollection_ClearDataMap(StaticCollection* self, int mode);
-void TESForm_ClearData(StaticCollection* self);
+void BGSStaticCollection_ClearDataMap(BGSStaticCollection* self, int mode);
+void TESForm_ClearData(BGSStaticCollection* self);
 void BGSModelMaterialSwap_dtor(void* materialSwap);
-void TESBoundObject_dtor(StaticCollection* self);
+void TESBoundObject_dtor(BGSStaticCollection* self);
 
 // Saves the thread construction mode and restores it when released.  src: reasoned name
 struct ModeGuard {
@@ -154,14 +154,14 @@ struct ModeGuard {
 };
 
 // Builds the collection's bases and resets the thread construction mode.  src: reasoned name
-void BGSStaticCollection_dtor(StaticCollection* self)
+void BGSStaticCollection_dtor(BGSStaticCollection* self)
 {
     self->vtable = BGSStaticCollection_vftable_TESBoundObject;
     self->vtable68 = BGSStaticCollection_vftable_BGSModelMaterialSwap;
 
     ModeGuard guard(0x62);
 
-    bool alreadyBuilt = ((self->flags >> 14) & 1) != 0;
+    bool alreadyBuilt = ((self->iFormFlags >> 14) & 1) != 0;
     if (!alreadyBuilt)
         BGSStaticCollection_ClearDataMap(self, 0);
 
@@ -186,18 +186,18 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-struct Form
+struct BGSStaticCollection
 {
     char pad00[0x10];
-    uint32_t flags;         // 0x10
+    uint32_t iFormFlags;         // 0x10
 
-    bool IsLoaded() const { return (flags >> 14) & 1; }
+    bool IsLoaded() const { return (iFormFlags >> 14) & 1; }
 };
 
-void BGSStaticCollection_ClearDataMap(Form* form, uint32_t arg) throw();
-void TESForm_ClearData(Form* form) throw();
+void BGSStaticCollection_ClearDataMap(BGSStaticCollection* form, uint32_t arg) throw();
+void TESForm_ClearData(BGSStaticCollection* form) throw();
 
-void BGSStaticCollection_ClearData(Form* form)
+void BGSStaticCollection_ClearData(BGSStaticCollection* form)
 {
     ScopedMemoryContext scope(0x62);
     if (!form->IsLoaded())
@@ -647,7 +647,7 @@ struct AnimHolder {
     uint8_t graph[8];
 };
 
-struct AnimOwner {
+struct BGSStaticCollection {
     void BGSStaticCollection_ClearDataMap();
 
     uint8_t unk00[0xa8];
@@ -655,7 +655,7 @@ struct AnimOwner {
 };
 
 // Shuts down and frees the animation holder.
-void AnimOwner::BGSStaticCollection_ClearDataMap() {
+void BGSStaticCollection::BGSStaticCollection_ClearDataMap() {
     if (holder) {
         uint8_t result[8];
         BSTScatterTableBase_KillTable_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2(reinterpret_cast<AnimGraph*>(holder->graph), result, true);
@@ -1184,7 +1184,7 @@ struct EntryRegistry
     EntryTable entries;
 };
 
-struct EntryOwner
+struct BGSStaticCollection
 {
     EntryRegistry* Registry() const
     {
@@ -1198,7 +1198,7 @@ typedef std::function<void(EntryKey*, ObjectEntry*)> EntryVisitor;
 void BSTScatterTableBase_ForEachImpl_lambda_49257cc9(EntryTable* entries, EntryVisitor** visitor);
 
 // Visits the registered entries and destroys the consumed callback.
-void BGSStaticCollection_ForEach(const EntryOwner* owner, EntryVisitor* visitor)
+void BGSStaticCollection_ForEach(const BGSStaticCollection* owner, EntryVisitor* visitor)
 {
     if (EntryRegistry* registry = owner->Registry())
     {
@@ -1544,16 +1544,16 @@ BSContainer::ForEachResult LoadRefColDataFunctor::operator()(TESBoundObject* apO
 namespace ns_BGSStaticCollection_lambda_fc72efbd_operator_call {
 // A reference-counted object: the count at +0x08, the release slot at +0x08.
 // src: reasoned name
-class RefObject {
+class BSFadeNode {
 public:
     virtual void slot0();      // +0x00
     virtual void DeleteThis(); // +0x08
-    long m_iRefCount;          // +0x08
+    long m_uiRefCount;          // +0x08
 };
 
 // A raw pointer slot.  src: reasoned name
 struct NiPointer {
-    RefObject* m_pObject;   // +0x00
+    BSFadeNode* m_pObject;   // +0x00
 };
 
 // The lookup source: the table at +0x00 and two bytes at +0x08/+0x09.
@@ -1565,23 +1565,23 @@ struct LookupSource {
 };
 
 // Looks the object up.  src: traced callee
-extern "C" RefObject* BGSStaticCollection_Build3D(void* pTable, uint8_t uc9, uint8_t uc8);
+extern "C" BSFadeNode* BGSStaticCollection_Build3D(void* pTable, uint8_t uc9, uint8_t uc8);
 
 // Stores the looked-up object into the slot, keeping the reference counts.
 // src: reasoned name
 void BGSStaticCollection_lambda_fc72efbd_operator_call(LookupSource* self, NiPointer* pOut)
 {
-    RefObject* pNew = BGSStaticCollection_Build3D(self->m_pTable0, self->m_uc9, self->m_uc8);
+    BSFadeNode* pNew = BGSStaticCollection_Build3D(self->m_pTable0, self->m_uc9, self->m_uc8);
 
-    RefObject* pOld = pOut->m_pObject;
+    BSFadeNode* pOld = pOut->m_pObject;
     if (pOld != pNew)
     {
         if (pNew != NULL)
-            _InterlockedIncrement(&pNew->m_iRefCount);
+            _InterlockedIncrement(&pNew->m_uiRefCount);
         pOut->m_pObject = pNew;
 
         if (pOld != NULL &&
-            _InterlockedDecrement(&pOld->m_iRefCount) == 0)
+            _InterlockedDecrement(&pOld->m_uiRefCount) == 0)
             pOld->DeleteThis();
     }
 }
@@ -2506,7 +2506,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESBoundObject, reduced)
-class LocalTESBoundObject : public LocalTESForm
+class TESBoundObject : public LocalTESForm
 {
 public:
     unsigned char auc20[0x68 - 0x20];
@@ -2520,7 +2520,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESObjectSTAT, reduced)
-class LocalTESObjectSTAT : public LocalTESBoundObject, public LocalTESModel
+class LocalTESObjectSTAT : public TESBoundObject, public LocalTESModel
 {
 };
 
@@ -2553,7 +2553,7 @@ extern HandlesOwner& BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_op
 // src: PC_PDB_2019 (BSTScatterTableEntry)
 struct Entry
 {
-    LocalTESBoundObject* pKey;   // 0x00
+    TESBoundObject* pKey;   // 0x00
     void* pValue;                     // 0x08
     Entry* pNext;           // 0x10
 };
@@ -2596,7 +2596,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_6d69de54(const Table* apTable, const
         pLast = 0;
     while (pEntry != pLast)
     {
-        LocalTESBoundObject* pObject = pEntry->pKey;
+        TESBoundObject* pObject = pEntry->pKey;
         LocalTESModel* pModel;
         if (pObject->formType == 0x24)
             pModel = static_cast<LocalTESObjectSTAT*>(pObject);
@@ -2829,28 +2829,28 @@ struct EntryKey;
 CachedEntry* BSXFlags_ctor(void* memory) throw();
 
 // Sorted cache of entries guarded by a lock.
-struct EntryCache
+struct NiExtraDataContainer
 {
-    CachedEntry** entries;  // 0x00
+    CachedEntry** ExtraA_pBuffer;  // 0x00
     uint64_t pad08[2];
     BSReadWriteLock lock;   // 0x18
 
     CachedEntry* NiExtraDataContainer_GetOrCreate_lambda_9ad1a97a(const EntryKey* key);
 };
 
-int NiExtraDataContainer_FindIndex(EntryCache* cache, const EntryKey* key) throw();
-void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(EntryCache* cache, CachedEntry* entry) throw();
-void NiExtraDataContainer_CheckLargeSize(EntryCache* cache) throw();
+int NiExtraDataContainer_FindIndex(NiExtraDataContainer* cache, const EntryKey* key) throw();
+void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtraDataContainer* cache, CachedEntry* entry) throw();
+void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* cache) throw();
 
 // Returns the entry for the key, creating and adding a new one (then re-sorting) when it is missing.
-CachedEntry* EntryCache::NiExtraDataContainer_GetOrCreate_lambda_9ad1a97a(const EntryKey* key)
+CachedEntry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_9ad1a97a(const EntryKey* key)
 {
     ScopedWriteLock locker(&lock);
     CachedEntry* entry;
     int index = NiExtraDataContainer_FindIndex(this, key);
     if (index >= 0)
     {
-        entry = entries[(uint32_t)index];
+        entry = ExtraA_pBuffer[(uint32_t)index];
     }
     else
     {
@@ -3539,20 +3539,20 @@ struct ArrayPairMember
     }
 };
 
-struct Object
+struct BSMeshCombiner
 {
     ArrayPairMember first;
     ArrayPairMember second;
-    uint8_t                  unk30;
+    uint8_t                  bGenerateExtra;
 
-    Object* BSMeshCombiner_ctor();
+    BSMeshCombiner* BSMeshCombiner_ctor();
 };
 
-Object* Object::BSMeshCombiner_ctor()
+BSMeshCombiner* BSMeshCombiner::BSMeshCombiner_ctor()
 {
     first.Init();
     second.Init();
-    unk30 = 0;
+    bGenerateExtra = 0;
     return this;
 }
 }   // namespace ns_BSMeshCombiner_ctor
@@ -3598,9 +3598,9 @@ HandleArray::HandleArray(unsigned int handleCount)
 
 // @f4 0x140301ea0
 namespace ns_QueuedBGSStaticCollection_ctor {
-struct Object;
+struct QueuedBGSStaticCollection;
 
-struct Object
+struct QueuedBGSStaticCollection
 {
     void* m0; // +0x0
     uint8_t pad8[0x58];
@@ -3622,7 +3622,7 @@ extern unsigned char QueuedBGSStaticCollection_vftable_BSResource[];
 void BSTArrayBase_ctor(void*);
 void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(void*, void*, void*, unsigned char);
 
-void* QueuedBGSStaticCollection_ctor(Object* apArg1, void* apArg2, void* apArg3)
+void* QueuedBGSStaticCollection_ctor(QueuedBGSStaticCollection* apArg1, void* apArg2, void* apArg3)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(apArg1, apArg2, apArg3, 1);
     apArg1->m0 = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
@@ -4267,7 +4267,7 @@ struct ShapeArray
     BSTArrayBase base;
 };
 
-struct LocalDescEntry
+struct DescEntry
 {
     void BSMeshCombiner_DescEntry_dtor();
 
@@ -4278,7 +4278,7 @@ struct LocalDescEntry
     bool bHasExtraLeafAnimData;
 };
 
-void LocalDescEntry::BSMeshCombiner_DescEntry_dtor()
+void DescEntry::BSMeshCombiner_DescEntry_dtor()
 {
     int count = 3;
     ShapeArray* p = (ShapeArray*)shapes + count;
@@ -4297,14 +4297,14 @@ void BSTArray_Clear_NiNode(LocalBSTArray* array, uint8_t flag);
 void BSTArrayBase_dtor(void* functor);
 void BSTArrayHeapAllocator_dtor(LocalBSTArray* array);
 
-struct BSTArrayHolder {
+struct HandleArray {
     uint64_t unk00;
-    LocalBSTArray array;
+    LocalBSTArray HandleA;
 };
 
-void BGSStaticCollection_RootFacade_HandleArray_dtor(BSTArrayHolder* holder)
+void BGSStaticCollection_RootFacade_HandleArray_dtor(HandleArray* holder)
 {
-    LocalBSTArray* array = &holder->array;
+    LocalBSTArray* array = &holder->HandleA;
     BSTArray_Clear_NiNode(array, 1);
     BSTArrayBase_dtor((uint8_t*)array + 0x10);
     BSTArrayHeapAllocator_dtor(array);
@@ -4322,15 +4322,15 @@ extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);
 extern "C" void BSFadeNode_dtor(void* self);
 extern "C" char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern void* BGSStaticCollection_RootFacade_vftable[];
-struct LocalRootFacade {
+struct RootFacade {
     void** vt;
     char pad[0x1b8];
-    void* handleArray;
-    void* entry;
+    void* spHandleA;
+    void* RootHandle;
 };
-void BGSStaticCollection_RootFacade_dtor(LocalRootFacade* self) {
+void BGSStaticCollection_RootFacade_dtor(RootFacade* self) {
     self->vt = BGSStaticCollection_RootFacade_vftable;
-    void* entry = self->entry;
+    void* entry = self->RootHandle;
     if (entry) {
         char* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
@@ -4339,7 +4339,7 @@ void BGSStaticCollection_RootFacade_dtor(LocalRootFacade* self) {
             BSResource_EntryQueue_Push_NiNode(db + (idx + idx * 2 + 0x110e0) * 8, entry);
         }
     }
-    BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection(self->handleArray);
+    BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection(self->spHandleA);
     BSFadeNode_dtor(self);
 }
 }   // namespace ns_BGSStaticCollection_RootFacade_dtor
@@ -5431,7 +5431,7 @@ uint32_t BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_Add(Tar
 
 // @f4 0x140303c80
 namespace ns_BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Add {
-struct Obj
+struct NiNode
 {
     long long pad;
     volatile long refCount;   // 0x8
@@ -5439,7 +5439,7 @@ struct Obj
 
 struct Ptr
 {
-    Obj* ptr;
+    NiNode* ptr;
 };
 
 struct Array
@@ -5458,7 +5458,7 @@ uint32_t Array::BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Add(
     if (slot)
     {
         slot->ptr = src->ptr;
-        Obj* o = src->ptr;
+        NiNode* o = src->ptr;
         if (o)
             _InterlockedIncrement(&o->refCount);
         slot->ptr = o;
@@ -5509,15 +5509,15 @@ struct OwnedPtrArray
     BSTArrayBase base;
 };
 
-struct ArrayOwner
+struct HandleArray
 {
     void* unk00;
-    OwnedPtrArray items;
+    OwnedPtrArray HandleA;
 };
 
-void BGSStaticCollection_RootFacade_HandleArray_AddHandle(ArrayOwner* a_owner, OwnedPtr* a_item)
+void BGSStaticCollection_RootFacade_HandleArray_AddHandle(HandleArray* a_owner, OwnedPtr* a_item)
 {
-    OwnedPtrArray& items = a_owner->items;
+    OwnedPtrArray& items = a_owner->HandleA;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&items.allocator);
     unsigned int index = BSTArrayBase_AddUninitialized(&items.base, &functor, items.allocator.capacity, sizeof(OwnedPtr));
     OwnedPtr* slot = static_cast<OwnedPtr*>(items.allocator.data) + index;
@@ -6228,39 +6228,39 @@ void ChunkQueue_PopFrontItem(ChunkQueue* q, bool freePages)
 // @f4 0x1403048a0
 namespace ns_BGSStaticCollection_RootFacade_CopyMembers {
 // Stand-in pointee with an atomic refcount at +0x00 (lock-inc'd here).  src: reasoned
-class RefCountedThing {
+class HandleArray {
 public:
     volatile long refCount;
 };
 
 // Stand-in owner of BGSStaticCollection_RootFacade_CopyMembers.  src: reasoned (staging file, no RTTI for it yet)
-class Holder {
+class RootFacade {
 public:
     uint8_t          unknown_00[0x1C0];
-    RefCountedThing* field1C0;   // +0x1C0, refcounted pointer
-    uint64_t         field1C8;   // +0x1C8, copied by the tail call
+    HandleArray* spHandleA;   // +0x1C0, refcounted pointer
+    uint64_t         RootHandle;   // +0x1C8, copied by the tail call
 
-    void BGSStaticCollection_RootFacade_CopyMembers(Holder* other);
+    void BGSStaticCollection_RootFacade_CopyMembers(RootFacade* other);
 };
 
 // Placeholder callees (Q9 debt): bound by address, signatures inferred from this call site.
-extern void BSFadeNode_CopyMembers(Holder* holder);
-extern void BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection(RefCountedThing* thing);
+extern void BSFadeNode_CopyMembers(RootFacade* holder);
+extern void BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection(HandleArray* thing);
 extern void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager(void* destField, void* srcField);
 
-void Holder::BGSStaticCollection_RootFacade_CopyMembers(Holder* other)
+void RootFacade::BGSStaticCollection_RootFacade_CopyMembers(RootFacade* other)
 {
     BSFadeNode_CopyMembers(this);
-    RefCountedThing* src = field1C0;
-    RefCountedThing* old = other->field1C0;
+    HandleArray* src = spHandleA;
+    HandleArray* old = other->spHandleA;
     if (src != old) {
         if (src != nullptr) {
             _InterlockedIncrement(&src->refCount);
         }
-        other->field1C0 = src;
+        other->spHandleA = src;
         BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection(old);
     }
-    return BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager(&other->field1C8, &field1C8);
+    return BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager(&other->RootHandle, &RootHandle);
 }
 }   // namespace ns_BGSStaticCollection_RootFacade_CopyMembers
 
@@ -6775,12 +6775,12 @@ void* BGSStaticCollection_RootFacade_GetRTTI()
 
 // @f4 0x140304ec0
 namespace ns_NiAVObject_GetWorldScale {
-struct Obj {
+struct NiAVObject {
     char m_pad_0x0[0xac];
-    float m_value;
+    float m_kWorld_m_fScale;
 };
 
-float NiAVObject_GetWorldScale(Obj* self) { return self->m_value; }
+float NiAVObject_GetWorldScale(NiAVObject* self) { return self->m_kWorld_m_fScale; }
 }   // namespace ns_NiAVObject_GetWorldScale
 
 // @f4 0x140304ed0
@@ -6968,16 +6968,16 @@ void* BSTScatterTableEntry_QKey_TESBoundObject(void* self) { return self; }
 
 // @f4 0x1403050a0
 namespace ns_bhkNPCollisionObject_QPhysicsSystem {
-struct Object
+struct bhkNPCollisionObject
 {
     uint8_t unk00[0x20];
-    uint64_t value; // 0x20
+    uint64_t spSystem; // 0x20
 };
 
 // Returns the 64-bit field at offset 0x20.
-uint64_t bhkNPCollisionObject_QPhysicsSystem(const Object* object)
+uint64_t bhkNPCollisionObject_QPhysicsSystem(const bhkNPCollisionObject* object)
 {
-    return object->value;
+    return object->spSystem;
 }
 }   // namespace ns_bhkNPCollisionObject_QPhysicsSystem
 
@@ -7201,18 +7201,18 @@ struct SharedArray
 
 void BSTArray_Clear_NiNode(SharedArray* a_array, bool a_freeMemory);
 
-struct SharedArrayBlock
+struct HandleArray
 {
     volatile long refCount;
-    SharedArray array;
+    SharedArray HandleA;
 };
 
-void BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection(SharedArrayBlock* a_block)
+void BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection(HandleArray* a_block)
 {
     if (a_block && _InterlockedDecrement(&a_block->refCount) == 0) {
-        BSTArray_Clear_NiNode(&a_block->array, true);
-        BSTArrayBase_dtor(&a_block->array.count);
-        BSTArrayHeapAllocator_dtor(&a_block->array.alloc);
+        BSTArray_Clear_NiNode(&a_block->HandleA, true);
+        BSTArrayBase_dtor(&a_block->HandleA.count);
+        BSTArrayHeapAllocator_dtor(&a_block->HandleA.alloc);
         if (MemoryManager_Instance_uiinitFence.state != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }

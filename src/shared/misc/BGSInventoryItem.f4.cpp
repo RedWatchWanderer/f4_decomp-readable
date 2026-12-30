@@ -925,7 +925,7 @@ struct Entry1a81b0 {
     uint64_t q28;
 };
 
-struct Sub1a81b0 {
+struct ExtraDataList {
     uint8_t unk00[8];
     uint8_t sub8[0x18];
     BSReadWriteLock lock20;
@@ -933,7 +933,7 @@ struct Sub1a81b0 {
 
 struct Arg1a81b0 {
     uint8_t unk00[0x18];
-    Sub1a81b0* p18;
+    ExtraDataList* p18;
 };
 
 struct Obj1a81b0 {
@@ -945,14 +945,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(void* mm, uint32_t* pId);
 extern void* MemoryManager_Allocate(void* mm, size_t sz, uint32_t align, uint8_t flag);
-extern Entry1a81b0* ExtraDataList_GetTextData(Sub1a81b0* sub);
+extern Entry1a81b0* ExtraDataList_GetTextData(ExtraDataList* sub);
 extern Entry1a81b0* ExtraTextDisplayData_ctor_ExtraDataList(void* mem);
 extern void BaseExtraList_AddExtra(void* sub, Entry1a81b0* e);
 extern void ExtraTextDisplayData_SetCustomName_char(Entry1a81b0* e, void* p10);
 
 // src: PC_PDB_2019 0x1401a81b0
 void LocalFn(Obj1a81b0* self, void* arg2, Arg1a81b0* arg3) {
-    Sub1a81b0* sub = arg3->p18;
+    ExtraDataList* sub = arg3->p18;
     Entry1a81b0* e = ExtraDataList_GetTextData(sub);
     if (!e) {
         if (MemoryManager_Instance_uiinitFence != 2) {

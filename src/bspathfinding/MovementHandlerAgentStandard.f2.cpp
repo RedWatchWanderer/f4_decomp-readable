@@ -61,7 +61,7 @@ struct MovementHandlerAgentUpdateDataSmallDelta
     MovementHandlerOutputDataSmallDelta& rOutputDataSoFar;
 };
 
-class BSPathingSpeedSource
+class IMovementParameters
 {
 public:
     virtual void Unk00();
@@ -73,7 +73,7 @@ class BSPathingRequest
 {
 public:
     uint8_t pad00[0x100];
-    BSPathingSpeedSource* pSpeedSource;
+    IMovementParameters* pSpeedSource;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -320,10 +320,10 @@ void DampenFacingVelocity_float(float afCurrentVelocity, float afAngleToTarget, 
 
 
 // stand-in: the movement controller object the agent points at
-class MovementControllerStandIn
+class IMovementState
 {
 public:
-    virtual ~MovementControllerStandIn();
+    virtual ~IMovementState();
     virtual void Slot08();  virtual void Slot10();  virtual void Slot18();  virtual void Slot20();
     virtual void Slot28();  virtual void Slot30();  virtual void Slot38();  virtual void Slot40();
     virtual void Slot48();  virtual void Slot50();  virtual void Slot58();  virtual void Slot60();
@@ -355,7 +355,7 @@ class MovementAgent
 public:
     virtual ~MovementAgent();
     uint64_t unk08;
-    MovementControllerStandIn* pController; // 0x10
+    IMovementState* pController; // 0x10
 };
 
 class IMovementTweenerAgent

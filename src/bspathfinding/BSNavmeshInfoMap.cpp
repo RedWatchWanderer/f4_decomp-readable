@@ -33,9 +33,9 @@ extern "C" BSNavmeshInfoMap* BSNavmeshInfoMap_ctor(BSNavmeshInfoMap* self)
 
 // @f4 0x142514090
 namespace ns_BSNavmeshInfoMap_dtor {
-struct Object;
+struct BSNavmeshInfoMap;
 
-struct Object
+struct BSNavmeshInfoMap
 {
 	void** pVtable;
 };
@@ -43,7 +43,7 @@ struct Object
 extern unsigned __int64 BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 extern void* BSNavmeshInfoMap_vftable[];
 
-void BSNavmeshInfoMap_dtor(Object* apThis)
+void BSNavmeshInfoMap_dtor(BSNavmeshInfoMap* apThis)
 {
 	apThis->pVtable = BSNavmeshInfoMap_vftable;
 	BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS = 0;
@@ -225,15 +225,15 @@ extern const void* const BSNavmeshInfoMap_IRecursiveVisitor_vftable[];
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct TriggerEnterEventSink
+struct FindPreferredConnectedNavmeshInfosWithinRadiusVisitor
 {
     const void* const* vtable; // 0x00
 };
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, TriggerEnterEventSink* object, int mode);
+void MemoryManager_Deallocate(uint64_t* heap, FindPreferredConnectedNavmeshInfosWithinRadiusVisitor* object, int mode);
 
-void* FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_scalar_deleting_dtor(TriggerEnterEventSink* sink, uint32_t flags)
+void* FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_scalar_deleting_dtor(FindPreferredConnectedNavmeshInfosWithinRadiusVisitor* sink, uint32_t flags)
 {
     sink->vtable = BSNavmeshInfoMap_IRecursiveVisitor_vftable;
 

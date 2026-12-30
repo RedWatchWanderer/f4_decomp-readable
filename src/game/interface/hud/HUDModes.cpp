@@ -268,22 +268,22 @@ void* nsHUDModes_QCritMeterModesA()
 // @f4 0x140a4f6e0
 namespace ns_nsHUDModes_QCrosshairModesA {
 // src: reasoned name. A table and its entry count, built once.
-struct StaticTableView {
-    const void* table;  // 00
+struct HUDModeInitParams {
+    const void* pValidHUDModes;  // 00
     uint64_t count;     // 08
 };
 
 extern uint32_t S43_HUDModes;          // initialization flags of the view below (bit 0 once built)
-extern StaticTableView CrosshairModesSC;   // the view
+extern HUDModeInitParams CrosshairModesSC;   // the view
 extern const char pCrosshairModesA[];      // the table (0xa  entries)
 
 // src: reasoned name (one instance of a function-local static). Returns the view of the table, building it the
 // first time.
-StaticTableView* nsHUDModes_QCrosshairModesA()
+HUDModeInitParams* nsHUDModes_QCrosshairModesA()
 {
     if (!(S43_HUDModes & 1)) {
         S43_HUDModes |= 1;
-        CrosshairModesSC.table = pCrosshairModesA;
+        CrosshairModesSC.pValidHUDModes = pCrosshairModesA;
         CrosshairModesSC.count = 0xa ;
     }
     return &CrosshairModesSC;
@@ -293,22 +293,22 @@ StaticTableView* nsHUDModes_QCrosshairModesA()
 // @f4 0x140a4f720
 namespace ns_nsHUDModes_QDefaultModesA {
 // src: reasoned name. A table and its entry count, built once.
-struct StaticTableView {
-    const void* table;  // 00
+struct HUDModeInitParams {
+    const void* pValidHUDModes;  // 00
     uint64_t count;     // 08
 };
 
 extern uint32_t S44_HUDModes;          // initialization flags of the view below (bit 0 once built)
-extern StaticTableView DefaultModesSC;   // the view
+extern HUDModeInitParams DefaultModesSC;   // the view
 extern const char pDefaultModesA[];      // the table (0x1  entries)
 
 // src: reasoned name (one instance of a function-local static). Returns the view of the table, building it the
 // first time.
-StaticTableView* nsHUDModes_QDefaultModesA()
+HUDModeInitParams* nsHUDModes_QDefaultModesA()
 {
     if (!(S44_HUDModes & 1)) {
         S44_HUDModes |= 1;
-        DefaultModesSC.table = pDefaultModesA;
+        DefaultModesSC.pValidHUDModes = pDefaultModesA;
         DefaultModesSC.count = 0x1 ;
     }
     return &DefaultModesSC;
@@ -318,22 +318,22 @@ StaticTableView* nsHUDModes_QDefaultModesA()
 // @f4 0x140a4f760
 namespace ns_nsHUDModes_QDirectionalHitIndicatorsModesA {
 // src: reasoned name. A table and its entry count, built once.
-struct StaticTableView {
-    const void* table;  // 00
+struct HUDModeInitParams {
+    const void* pValidHUDModes;  // 00
     uint64_t count;     // 08
 };
 
 extern uint32_t S45_HUDModes;          // initialization flags of the view below (bit 0 once built)
-extern StaticTableView DirectionalHitIndicatorsModesSC;   // the view
+extern HUDModeInitParams DirectionalHitIndicatorsModesSC;   // the view
 extern const char pDirectionalHitIndicatorsModesA[];      // the table (0x5  entries)
 
 // src: reasoned name (one instance of a function-local static). Returns the view of the table, building it the
 // first time.
-StaticTableView* nsHUDModes_QDirectionalHitIndicatorsModesA()
+HUDModeInitParams* nsHUDModes_QDirectionalHitIndicatorsModesA()
 {
     if (!(S45_HUDModes & 1)) {
         S45_HUDModes |= 1;
-        DirectionalHitIndicatorsModesSC.table = pDirectionalHitIndicatorsModesA;
+        DirectionalHitIndicatorsModesSC.pValidHUDModes = pDirectionalHitIndicatorsModesA;
         DirectionalHitIndicatorsModesSC.count = 0x5 ;
     }
     return &DirectionalHitIndicatorsModesSC;
@@ -343,22 +343,22 @@ StaticTableView* nsHUDModes_QDirectionalHitIndicatorsModesA()
 // @f4 0x140a4f7a0
 namespace ns_nsHUDModes_QEnemyHealthMeterModesA {
 // src: reasoned name. A table and its entry count, built once.
-struct StaticTableView {
-    const void* table;  // 00
+struct HUDModeInitParams {
+    const void* pValidHUDModes;  // 00
     uint64_t count;     // 08
 };
 
 extern uint32_t S46_HUDModes;          // initialization flags of the view below (bit 0 once built)
-extern StaticTableView EnemyHealthMeterModesSC;   // the view
+extern HUDModeInitParams EnemyHealthMeterModesSC;   // the view
 extern const char pEnemyHealthMeterModesA[];      // the table (0xa  entries)
 
 // src: reasoned name (one instance of a function-local static). Returns the view of the table, building it the
 // first time.
-StaticTableView* nsHUDModes_QEnemyHealthMeterModesA()
+HUDModeInitParams* nsHUDModes_QEnemyHealthMeterModesA()
 {
     if (!(S46_HUDModes & 1)) {
         S46_HUDModes |= 1;
-        EnemyHealthMeterModesSC.table = pEnemyHealthMeterModesA;
+        EnemyHealthMeterModesSC.pValidHUDModes = pEnemyHealthMeterModesA;
         EnemyHealthMeterModesSC.count = 0xa
 ;
     }
@@ -387,22 +387,22 @@ void* nsHUDModes_QExperienceMeterModesA()
 // @f4 0x140a4f820
 namespace ns_nsHUDModes_QExplosiveIndicatorsModesA {
 // src: reasoned name. A table and its entry count, built once.
-struct StaticTableView {
-    const void* table;  // 00
+struct HUDModeInitParams {
+    const void* pValidHUDModes;  // 00
     uint64_t count;     // 08
 };
 
 extern uint32_t S48_HUDModes;          // initialization flags of the view below (bit 0 once built)
-extern StaticTableView ExplosiveIndicatorsModesSC;   // the view
+extern HUDModeInitParams ExplosiveIndicatorsModesSC;   // the view
 extern const char pExplosiveIndicatorsModesA[];      // the table (0x5  entries)
 
 // src: reasoned name (one instance of a function-local static). Returns the view of the table, building it the
 // first time.
-StaticTableView* nsHUDModes_QExplosiveIndicatorsModesA()
+HUDModeInitParams* nsHUDModes_QExplosiveIndicatorsModesA()
 {
     if (!(S48_HUDModes & 1)) {
         S48_HUDModes |= 1;
-        ExplosiveIndicatorsModesSC.table = pExplosiveIndicatorsModesA;
+        ExplosiveIndicatorsModesSC.pValidHUDModes = pExplosiveIndicatorsModesA;
         ExplosiveIndicatorsModesSC.count = 0x5
 ;
     }
@@ -431,22 +431,22 @@ void* nsHUDModes_QExplosiveAmmoTextModesA()
 // @f4 0x140a4f8a0
 namespace ns_nsHUDModes_QFQMModesA {
 // src: reasoned name. A table and its entry count, built once.
-struct StaticTableView {
-    const void* table;  // 00
+struct HUDModeInitParams {
+    const void* pValidHUDModes;  // 00
     uint64_t count;     // 08
 };
 
 extern uint32_t S50_HUDModes;          // initialization flags of the view below (bit 0 once built)
-extern StaticTableView FQMModesSC;   // the view
+extern HUDModeInitParams FQMModesSC;   // the view
 extern const char pFQMModesA[];      // the table (0xa  entries)
 
 // src: reasoned name (one instance of a function-local static). Returns the view of the table, building it the
 // first time.
-StaticTableView* nsHUDModes_QFQMModesA()
+HUDModeInitParams* nsHUDModes_QFQMModesA()
 {
     if (!(S50_HUDModes & 1)) {
         S50_HUDModes |= 1;
-        FQMModesSC.table = pFQMModesA;
+        FQMModesSC.pValidHUDModes = pFQMModesA;
         FQMModesSC.count = 0xa
 ;
     }
@@ -612,21 +612,21 @@ namespace ns_nsHUDModes_QActivatePromptModesA {
 // Returns the static ten-entry table descriptor, filling it on first use.
 // src: reasoned name unknown; kept as the placeholder.
 
-struct TableView {
-    void* entries;
+struct HUDModeInitParams {
+    void* pValidHUDModes;
     uint64_t count;
 };
 
 extern uint32_t S60_HUDModes;              // first-use guard
-extern TableView ActivatePromptModesSC;    // the descriptor
+extern HUDModeInitParams ActivatePromptModesSC;    // the descriptor
 extern uint8_t pActivatePromptModesA[];             // the table
 
-TableView* nsHUDModes_QActivatePromptModesA()
+HUDModeInitParams* nsHUDModes_QActivatePromptModesA()
 {
     if (!(S60_HUDModes & 1)) {
         S60_HUDModes |= 1;
         ActivatePromptModesSC.count = 10;
-        ActivatePromptModesSC.entries = pActivatePromptModesA;
+        ActivatePromptModesSC.pValidHUDModes = pActivatePromptModesA;
     }
     return &ActivatePromptModesSC;
 }
@@ -635,22 +635,22 @@ TableView* nsHUDModes_QActivatePromptModesA()
 // @f4 0x140a4fb50
 namespace ns_nsHUDModes_QStealthMeterModesA {
 // src: reasoned name. A table and its entry count, built once.
-struct StaticTableView {
-    const void* table;  // 00
+struct HUDModeInitParams {
+    const void* pValidHUDModes;  // 00
     uint64_t count;     // 08
 };
 
 extern uint32_t S61_HUDModes;          // initialization flags of the view below (bit 0 once built)
-extern StaticTableView StealthMeterModesSC;   // the view
+extern HUDModeInitParams StealthMeterModesSC;   // the view
 extern const char pStealthMeterModesA[];      // the table (0x5  entries)
 
 // src: reasoned name (one instance of a function-local static). Returns the view of the table, building it the
 // first time.
-StaticTableView* nsHUDModes_QStealthMeterModesA()
+HUDModeInitParams* nsHUDModes_QStealthMeterModesA()
 {
     if (!(S61_HUDModes & 1)) {
         S61_HUDModes |= 1;
-        StealthMeterModesSC.table = pStealthMeterModesA;
+        StealthMeterModesSC.pValidHUDModes = pStealthMeterModesA;
         StealthMeterModesSC.count = 0x5
 ;
     }

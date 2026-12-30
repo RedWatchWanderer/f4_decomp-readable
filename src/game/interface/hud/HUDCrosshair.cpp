@@ -69,15 +69,15 @@ bool HUDCrosshair_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140a23c80
 namespace ns_HUDCrosshair_UpdateDisplayObject {
-class FixedString_BSFixedStringCS_dtor {
+class BSFixedStringCS {
 public:
-    ~FixedString_BSFixedStringCS_dtor() throw();
-    const char* characters;
+    ~BSFixedStringCS() throw();
+    const char* pData;
 };
 
 struct HUDCrosshair {
     char base[0x600];
-    FixedString_BSFixedStringCS_dtor name;
+    BSFixedStringCS name;
     char reserved[0x24];
     bool state;
 };
@@ -85,7 +85,7 @@ struct HUDCrosshair {
 extern bool bCrosshairEnabled_uValue_str;
 
 extern void HUDComponentBase_SetWidgetDisplayEnabled(HUDCrosshair*, bool) throw();
-extern void BSFixedStringCS_ctor_2(FixedString_BSFixedStringCS_dtor*, const FixedString_BSFixedStringCS_dtor*) throw();
+extern void BSFixedStringCS_ctor_2(BSFixedStringCS*, const BSFixedStringCS*) throw();
 extern void HUDCrosshair_UpdateCrosshairColor(HUDCrosshair*) throw();
 extern void HUDCrosshair_UpdateCrosshairAlpha(HUDCrosshair*) throw();
 extern void HUDComponentBase_UpdateDisplayObject(HUDCrosshair*) throw();
@@ -99,7 +99,7 @@ void HUDCrosshair_UpdateDisplayObject(HUDCrosshair* crosshair)
         HUDComponentBase_SetWidgetDisplayEnabled(crosshair, bCrosshairEnabled_uValue_str);
     }
 
-    FixedString_BSFixedStringCS_dtor name;
+    BSFixedStringCS name;
     BSFixedStringCS_ctor_2(&name, &crosshair->name);
     HUDCrosshair_UpdateCrosshairColor(crosshair);
     HUDCrosshair_UpdateCrosshairAlpha(crosshair);
@@ -1060,7 +1060,7 @@ void LocalEventSource::BSTGlobalEvent_EventSource_BSTValueRequestEvent_HUDRollov
 // @f4 0x140a25930
 namespace ns_HUDCrosshair_FXCrosshairBase_FXCrosshairTicks_dtor {
 // src: reasoned name. The object being torn down, seen as the members its destructor visits.
-struct MemberChain {
+struct FXCrosshairTicks {
     char unk0[0xb0];  // 0
     char partb0[8];    // b0
     char unkb8[0xa8];  // b8
@@ -1072,11 +1072,11 @@ struct MemberChain {
 };
 
 void BSGFxShaderFXTarget_dtor(void* part);  // destroys one member
-void BSGFxShaderFXTarget_dtor(MemberChain* object);  // the rest of the teardown (base part)
+void BSGFxShaderFXTarget_dtor(FXCrosshairTicks* object);  // the rest of the teardown (base part)
 
 // src: reasoned name (a destructor body, written out as a free function). Destroys the members in reverse order
 // of declaration, then runs the base part's teardown.
-void HUDCrosshair_FXCrosshairBase_FXCrosshairTicks_dtor(MemberChain* object)
+void HUDCrosshair_FXCrosshairBase_FXCrosshairTicks_dtor(FXCrosshairTicks* object)
 {
     BSGFxShaderFXTarget_dtor(object->part2c0);
     BSGFxShaderFXTarget_dtor(object->part210);
@@ -1282,7 +1282,7 @@ struct Memberb0
 	char data[0xb0];
 };
 
-struct Member160
+struct BSGFxShaderFXTarget
 {
 	char data[0xb0];
 };
@@ -1297,22 +1297,22 @@ struct Member2c0
 	char data[0x8];
 };
 
-struct Object
+struct FXCrosshairTicks
 {
 	char pad00[0xb0];
-	Memberb0 kb0;
-	Member160 k160;
-	Member210 k210;
-	Member2c0 k2c0;
+	Memberb0 Tick_Up_mc;
+	BSGFxShaderFXTarget Tick_Down_mc;
+	Member210 Tick_Left_mc;
+	Member2c0 Tick_Right_mc;
 };
 void BSGFxShaderFXTarget_dtor(void* apThis);
 
-Object* HUDCrosshair_FXCrosshairBase_FXCrosshairTicks_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+FXCrosshairTicks* HUDCrosshair_FXCrosshairBase_FXCrosshairTicks_scalar_deleting_dtor(FXCrosshairTicks* apThis, unsigned int auiFlags)
 {
-	BSGFxShaderFXTarget_dtor(&apThis->k2c0);
-	BSGFxShaderFXTarget_dtor(&apThis->k210);
-	BSGFxShaderFXTarget_dtor(&apThis->k160);
-	BSGFxShaderFXTarget_dtor(&apThis->kb0);
+	BSGFxShaderFXTarget_dtor(&apThis->Tick_Right_mc);
+	BSGFxShaderFXTarget_dtor(&apThis->Tick_Left_mc);
+	BSGFxShaderFXTarget_dtor(&apThis->Tick_Down_mc);
+	BSGFxShaderFXTarget_dtor(&apThis->Tick_Up_mc);
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{

@@ -356,33 +356,33 @@ struct hkGeometryProcessing {
     static void getSupportingVertex(const hkArrayBase<hkFourTransposedPointsf>& arr, const hkVector4f& dir, hkVector4f& out);
 };
 
-struct VertexNode {
-    VertexNode* m_next;
+struct Vertex {
+    Vertex* m_next;
     char pad[8];
     hkVector4f m_pos;
 };
 
-struct Inner {
+struct hkgpConvexHullImpl {
     char pad[0x30];
-    VertexNode* m_head;
+    Vertex* m_head;
     int m_numVerts;
     char pad2[0x78 - 0x3c];
     hkArray<hkFourTransposedPointsf> m_transposed;
 };
 
-struct Obj {
+struct hkgpConvexHull {
     char pad[0x10];
-    Inner* m_inner;
+    hkgpConvexHullImpl* m_data;
 
     void hkgpConvexHull_getSupportingVertex(const hkVector4f& dir, hkVector4f& out);
 };
 
-void Obj::hkgpConvexHull_getSupportingVertex(const hkVector4f& dir, hkVector4f& out) {
-    Inner* inner = m_inner;
+void hkgpConvexHull::hkgpConvexHull_getSupportingVertex(const hkVector4f& dir, hkVector4f& out) {
+    hkgpConvexHullImpl* inner = m_data;
     if (inner->m_transposed.isEmpty()) {
         hkArray<hkVector4f> verts;
         hkVector4f* dst = verts.expandBy(inner->m_numVerts);
-        for (VertexNode* n = inner->m_head; n; n = n->m_next) {
+        for (Vertex* n = inner->m_head; n; n = n->m_next) {
             *dst++ = n->m_pos;
         }
         hkGeometryProcessing::buildTransposedArray(verts, inner->m_transposed);
@@ -2023,27 +2023,27 @@ struct hkGeometryProcessing {
     static void getSupportingVertex(const hkArrayBase<hkFourTransposedPointsf>& arr, const hkVector4f& dir, hkVector4f& out);
 };
 
-struct VertexNode {
-    VertexNode* m_next;
+struct Vertex {
+    Vertex* m_next;
     char pad[8];
     hkVector4f m_pos;
 };
 
-struct Obj {
+struct hkgpConvexHullImpl {
     char pad[0x30];
-    VertexNode* m_head;
-    int m_numVerts;
+    Vertex* m_mesh_m_vertices_m_used;
+    int m_mesh_m_vertices_m_numUsed;
     char pad2[0x78 - 0x3c];
     hkArray<hkFourTransposedPointsf> m_transposed;
 
     void hkgpConvexHullImpl_getSupportingVertex(const hkVector4f& dir, hkVector4f& out);
 };
 
-void Obj::hkgpConvexHullImpl_getSupportingVertex(const hkVector4f& dir, hkVector4f& out) {
+void hkgpConvexHullImpl::hkgpConvexHullImpl_getSupportingVertex(const hkVector4f& dir, hkVector4f& out) {
     if (m_transposed.isEmpty()) {
         hkArray<hkVector4f> verts;
-        hkVector4f* dst = verts.expandBy(m_numVerts);
-        for (VertexNode* n = m_head; n; n = n->m_next) {
+        hkVector4f* dst = verts.expandBy(m_mesh_m_vertices_m_numUsed);
+        for (Vertex* n = m_mesh_m_vertices_m_used; n; n = n->m_next) {
             *dst++ = n->m_pos;
         }
         hkGeometryProcessing::buildTransposedArray(verts, m_transposed);

@@ -77,13 +77,13 @@ BSWindModifier* BSWindModifier::CreateClone(NiCloningProcess& process)
 
 // @f4 0x141cbb910
 namespace ns_BSWindModifier_CopyMembers {
-struct Object;
+struct BSWindModifier;
 struct Arg1;
 
-struct Object
+struct BSWindModifier
 {
 	char pad00[0x30];
-	unsigned int u30;
+	unsigned int fStrength;
 };
 
 struct Arg1
@@ -94,10 +94,10 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSWindModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSWindModifier_CopyMembers(BSWindModifier* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	unsigned int u302 = apThis->u30;
+	unsigned int u302 = apThis->fStrength;
 	apArg1->u30 = u302;
 }
 }   // namespace ns_BSWindModifier_CopyMembers
@@ -105,38 +105,38 @@ void BSWindModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x141cbb940
 namespace ns_BSWindModifier_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 4-byte field at +0x30.  src: reasoned name
-struct Record {
+struct BSWindModifier {
     char unknown000[0x30];
-    uint32_t value;
+    uint32_t fStrength;
 
-    void BSWindModifier_LoadBinary(File* file);
+    void BSWindModifier_LoadBinary(NiStream* file);
 };
 
-void NiPSysModifier_LoadBinary(Record* record, File* file);
+void NiPSysModifier_LoadBinary(BSWindModifier* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::BSWindModifier_LoadBinary(File* file)
+void BSWindModifier::BSWindModifier_LoadBinary(NiStream* file)
 {
     NiPSysModifier_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&fStrength, 4);
 }
 }   // namespace ns_BSWindModifier_LoadBinary
 
@@ -161,7 +161,7 @@ void BSWindModifier_RegisterStreamables(void)
 // @f4 0x141cbb9b0
 namespace ns_BSWindModifier_SaveBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -169,31 +169,31 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 // A record with a 4-byte field at +0x30.  src: reasoned name
-struct Record {
+struct BSWindModifier {
     char unknown000[0x30];
-    uint32_t value;
+    uint32_t fStrength;
 
-    void BSWindModifier_SaveBinary(File* file);
+    void BSWindModifier_SaveBinary(NiStream* file);
 };
 
-void NiPSysModifier_SaveBinary(Record* record, File* file);
+void NiPSysModifier_SaveBinary(BSWindModifier* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::BSWindModifier_SaveBinary(File* file)
+void BSWindModifier::BSWindModifier_SaveBinary(NiStream* file)
 {
     NiPSysModifier_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&fStrength, 4);
 }
 }   // namespace ns_BSWindModifier_SaveBinary
 
@@ -237,23 +237,23 @@ Result1* BSWindModifier_CreateObject()
 
 // @f4 0x141cbbad0
 namespace ns_BSWindModifier_ctor {
-struct Object
+struct BSWindModifier
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
+	unsigned int m_uiOrder;
 	char pad1c[0x14];
-	unsigned int u30;
+	unsigned int fStrength;
 };
 extern void* BSWindModifier_vftable[];
-void NiPSysModifier_ctor(Object* apThis);
+void NiPSysModifier_ctor(BSWindModifier* apThis);
 
-Object* BSWindModifier_ctor(Object* apThis)
+BSWindModifier* BSWindModifier_ctor(BSWindModifier* apThis)
 {
 	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = BSWindModifier_vftable;
-	apThis->u30 = 0x3f800000;
-	apThis->u18 = 0xfa0;
+	apThis->fStrength = 0x3f800000;
+	apThis->m_uiOrder = 0xfa0;
 	return apThis;
 }
 }   // namespace ns_BSWindModifier_ctor
@@ -293,38 +293,38 @@ void BSWindModifier_SetWind(float speed, float angle)
 // @f4 0x141cbbba0
 namespace ns_BSWindModifier_Update {
 // src: reasoned layout. One particle of a particle system (32 bytes).
-struct ParticleRecord {
+struct NiParticleInfo {
     NiPoint3 position;  // 00
-    float unk0C;
-    float unk10;
-    float birthTime;    // 14
+    float m_fAge;
+    float m_fLifeSpan;
+    float m_fLastUpdate;    // 14
     float unk18;
     float unk1C;
 };
 
 // src: reasoned layout. The particle data a modifier updates.
-struct ParticleData {
+struct NiPSysData {
     void* unk00;
     void* unk08;
     uint32_t unk10;
-    uint16_t activeCount;       // 14
+    uint16_t m_usActive;       // 14
     uint16_t unk16;
     void* unk18;
     void* unk20;
     void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
+    void* m_pkRotations;
+    void* pPositions;
+    void* pColors;
+    void* m_pfRadii;
+    void* m_pfSizes;
+    void* m_pfRotationAngles;
+    void* m_pkRotationAxes;
+    void* m_pkSubTextureOffsets;
+    void* m_pucTextureIndices;
     void* unk78;
     void* unk80;
     void* unk88;
-    ParticleRecord* particles;  // 90
+    NiParticleInfo* m_pkParticleInfo;  // 90
 };
 
 extern float BSWindModifier_WindDir;  // the wind direction: x
@@ -346,15 +346,15 @@ public:
 
 // src: RTTI (slot 40 of BSWindModifier's vtable) and a reasoned name. Pushes every active particle along the wind by
 // its age times the modifier's strength.
-bool Update(BSWindModifier* modifier, float time, ParticleData* data)
+bool Update(BSWindModifier* modifier, float time, NiPSysData* data)
 {
-    uint16_t count = data->activeCount;
+    uint16_t count = data->m_usActive;
     if (count) {
-        ParticleRecord* particle = data->particles;
+        NiParticleInfo* particle = data->m_pkParticleInfo;
         uint32_t i = count;
         while (i) {
             --i;
-            float age = time - particle->birthTime;
+            float age = time - particle->m_fLastUpdate;
             float push = (age >= 0.0f ? age : 0.0f) * modifier->strength;
             float wx = BSWindModifier_WindDir * push;
             float wy = BSWindModifier_WindDir_y * push;
@@ -425,29 +425,29 @@ const NiRTTI* BSWindModifier::GetRTTI() const
 
 // @f4 0x141cbbcc0
 namespace ns_BSWindModifier_QStrength {
-struct Self {
+struct BSWindModifier {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
-    float value;
+    float fStrength;
 };
 
 // src: reasoned - float accessor at offset 0x30
-float BSWindModifier_QStrength(Self* self)
+float BSWindModifier_QStrength(BSWindModifier* self)
 {
-    return self->value;
+    return self->fStrength;
 }
 }   // namespace ns_BSWindModifier_QStrength
 
 // @f4 0x141cbbcd0
 namespace ns_BSWindModifier_SetStrength {
-struct Self {
+struct BSWindModifier {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
-    float value;
+    float fStrength;
 };
 
 // src: reasoned - float accessor at offset 0x30
-void BSWindModifier_SetStrength(Self* self, float value)
+void BSWindModifier_SetStrength(BSWindModifier* self, float value)
 {
-    self->value = value;
+    self->fStrength = value;
 }
 }   // namespace ns_BSWindModifier_SetStrength
 

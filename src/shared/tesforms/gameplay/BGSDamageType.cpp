@@ -14,45 +14,45 @@
 
 // @f4 0x1402d0eb0
 namespace ns_BGSDamageType_ctor {
-struct Object
+struct BGSDamageType
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x5];
-	unsigned __int64 u20;
-	unsigned __int64 u28;
+	unsigned __int64 kData_pResistance;
+	unsigned __int64 kData_pSpell;
 };
 extern void* BGSDamageType_vftable[];
-void TESForm_ctor(Object* apThis);
+void TESForm_ctor(BGSDamageType* apThis);
 
-Object* BGSDamageType_ctor(Object* apThis)
+BGSDamageType* BGSDamageType_ctor(BGSDamageType* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSDamageType_vftable;
-	apThis->u1a = 0xc;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
+	apThis->cFormType = 0xc;
+	apThis->kData_pResistance = 0;
+	apThis->kData_pSpell = 0;
 	return apThis;
 }
 }   // namespace ns_BGSDamageType_ctor
 
 // @f4 0x1402d0f10
 namespace ns_BGSDamageType_InitializeData {
-struct Object
+struct BGSDamageType
 {
     void BGSDamageType_InitializeData();
 
     uint8_t unk00[0x20];
-    void* first; // 0x20
-    void* second; // 0x28
+    void* kData_pResistance; // 0x20
+    void* kData_pSpell; // 0x28
 };
 
 // Clears both pointers.
-void Object::BGSDamageType_InitializeData()
+void BGSDamageType::BGSDamageType_InitializeData()
 {
-    first = NULL;
-    second = NULL;
+    kData_pResistance = NULL;
+    kData_pSpell = NULL;
 }
 }   // namespace ns_BGSDamageType_InitializeData
 
@@ -198,14 +198,14 @@ struct OldDamageTypeData
     uint64_t m_spell;
 };
 
-struct DamageTypeData
+struct Data
 {
     ActorValueInfo* m_resistValue;  // form ID until InitItem
     uint64_t m_spell;
 };
 
 void TESFile_GetChunkDataStructStream_OLD_Data(TESFile* file, OldDamageTypeData* data);     // reads a DNAM from before form version 78
-void TESFile_GetChunkDataStructStream_BGSDamageType_Data(TESFile* file, DamageTypeData* data);        // reads a DNAM
+void TESFile_GetChunkDataStructStream_BGSDamageType_Data(TESFile* file, Data* data);        // reads a DNAM
 ActorValueInfo* ActorValue_RemapActorValueIndex(uint32_t index);                  // actor value by its old index
 
 class BGSDamageType : public TESForm
@@ -213,7 +213,7 @@ class BGSDamageType : public TESForm
 public:
     bool Load(TESFile* file);
 
-    DamageTypeData m_data;  // 20
+    Data m_data;  // 20
 };
 
 // src: RTTI (BGSDamageType vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -420,10 +420,10 @@ struct SubrecordReader
     }
 };
 
-struct LoadedRange
+struct Data
 {
-    int64_t base;
-    uint64_t length;
+    int64_t pResistance;
+    uint64_t pSpell;
 };
 struct BufferedSubrecord
 {
@@ -435,7 +435,7 @@ void BSStreamer_ScrapAllocator_Allocate(BufferedSubrecord* buffer);
 void BSStreamer_ScrapAllocator_Free(BufferedSubrecord* buffer);
 bool TESFile_GetChunkData_uint(PluginFile* file, void* buffer, uint32_t size);
 
-bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(PluginFile* file, LoadedRange* range)
+bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(PluginFile* file, Data* range)
 {
     const SubrecordHeader& subrecord = *reinterpret_cast<const SubrecordHeader*>(
         reinterpret_cast<const uint8_t*>(file) + 0x2b0);
@@ -452,8 +452,8 @@ bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(PluginFile* file, Loade
         uint32_t length = 0;
         buffer.reader.ReadWord(&base);
         buffer.reader.ReadWord(&length);
-        range->base = base;
-        range->length = length;
+        range->pResistance = base;
+        range->pSpell = length;
     }
 
     BSStreamer_ScrapAllocator_Free(&buffer);

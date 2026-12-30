@@ -215,39 +215,39 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct ChildNode;
-struct Owner {
+struct CombatBehaviorController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t ResourceMap_pTerminator;
     uint64_t unk20;
-    uint64_t unk28;
-    PointerArray children;
-    uint64_t unk48;
+    uint64_t ResourceMap_pTable;
+    PointerArray ThreadArray;
+    uint64_t CurrentThreadStack_pBuffer;
     uint64_t unk50;
     uint64_t unk58;
-    ChildNode* node;
+    ChildNode* pDefaultThread;
 };
 
-void CombatBehaviorController_Abort(Owner* self);
-ChildNode* CombatBehaviorThread_ctor(ChildNode* mem, Owner* owner, uint32_t flag);
+void CombatBehaviorController_Abort(CombatBehaviorController* self);
+ChildNode* CombatBehaviorThread_ctor(ChildNode* mem, CombatBehaviorController* owner, uint32_t flag);
 void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(ChildNode* node, void* arg);
 
-void CombatBehaviorController_Start(Owner* self, void* arg)
+void CombatBehaviorController_Start(CombatBehaviorController* self, void* arg)
 {
     CombatBehaviorController_Abort(self);
     ChildNode* node = (ChildNode*)HeapAlloc(0x198);
     if (node)
         node = CombatBehaviorThread_ctor(node, self, 0);
-    self->node = node;
+    self->pDefaultThread = node;
     CombatBehaviorThread_Descend_CombatBehaviorTreeNode(node, arg);
-    PointerArray* arr = &self->children;
+    PointerArray* arr = &self->ThreadArray;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(arr);
     uint32_t index = arr->AddUninitialized(functor, arr->capacity, 8);
     if (index != 0xffffffff) {
         ChildNode** slot = (ChildNode**)arr->data + index;
         if (slot)
-            *slot = self->node;
+            *slot = self->pDefaultThread;
     }
 }
 }   // namespace ns_CombatBehaviorController_Start
@@ -320,14 +320,14 @@ public:
 
 };
 
-struct Task {
+struct CombatBehaviorThread {
     bool CombatBehaviorThread_StartUpdate();
     bool CombatBehaviorThread_Update();
 
-    uint64_t unk000;
+    uint64_t Stack_pBuffer;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t StackFrameArray_ExtendedBuffer_Core_Buffer;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
@@ -361,40 +361,40 @@ struct Task {
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t ContextPtr_pThread;
     uint64_t unk130;
     void* owner;
     void* data;
 };
 
 // The task currently run by this thread.
-extern __declspec(thread) Task* CombatBehaviorController_pCurrentThread;
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-struct TaskList {
+struct CombatBehaviorController {
     void CombatBehaviorController_Update();
     void CombatBehaviorController_Start(void* data);
 
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t ResourceMap_pTerminator;
     uint64_t unk20;
-    uint64_t unk28;
-    PointerArray<Task*> pending;
-    PointerArray<Task*> queue;
-    Task* last;
+    uint64_t ResourceMap_pTable;
+    PointerArray<CombatBehaviorThread*> pending;
+    PointerArray<CombatBehaviorThread*> queue;
+    CombatBehaviorThread* last;
 };
 
-void TaskList::CombatBehaviorController_Update()
+void CombatBehaviorController::CombatBehaviorController_Update()
 {
     for (int32_t i = pending.size - 1; i >= 0; --i) {
-        Task** items = static_cast<Task**>(pending.data);
+        CombatBehaviorThread** items = static_cast<CombatBehaviorThread**>(pending.data);
         queue.push_back(items[i]);
     }
     while (queue.size) {
-        Task* task = queue.pop_back();
+        CombatBehaviorThread* task = queue.pop_back();
         if (task->CombatBehaviorThread_StartUpdate()) {
-            Task* saved = CombatBehaviorController_pCurrentThread;
+            CombatBehaviorThread* saved = CombatBehaviorController_pCurrentThread;
             CombatBehaviorController_pCurrentThread = task;
             while (!task->CombatBehaviorThread_Update()) {
             }
@@ -412,12 +412,12 @@ void TaskList::CombatBehaviorController_Update()
 
 // @f4 0x1410bf9c0
 namespace ns_CombatBehaviorController_UpdateThread {
-struct Object;
+struct CombatBehaviorThread;
 
-struct Object
+struct CombatBehaviorThread
 {
     uint8_t pad0[0x138];
-    void* m138; // +0x138
+    void* pCurrentNode; // +0x138
 };
 
 extern __declspec(thread) void* CombatBehaviorController_pCurrentThread;
@@ -425,7 +425,7 @@ void CombatBehaviorController_RemoveThread(void*, void*);
 unsigned char CombatBehaviorThread_StartUpdate(void*, void*);
 unsigned char CombatBehaviorThread_Update(void*);
 
-void CombatBehaviorController_UpdateThread(void* apArg1, Object* apArg2)
+void CombatBehaviorController_UpdateThread(void* apArg1, CombatBehaviorThread* apArg2)
 {
     if ((CombatBehaviorThread_StartUpdate(apArg2, apArg2)) != 0)
     {
@@ -434,7 +434,7 @@ void CombatBehaviorController_UpdateThread(void* apArg1, Object* apArg2)
         do
         {
         } while (CombatBehaviorThread_Update(apArg2) == 0);
-        if (apArg2->m138 == 0)
+        if (apArg2->pCurrentNode == 0)
         {
             CombatBehaviorController_RemoveThread(apArg1, apArg2);
         }
@@ -528,28 +528,28 @@ struct Item {
     char pad[1];
 };
 
-struct Owner {
+struct CombatBehaviorController {
     char pad00[0x60];
-    void* source;               // 0x60
+    void* pDefaultThread;               // 0x60
 
     void CombatBehaviorController_AbortThreads(void* key);
 };
 
 void BSTArrayBase_ctor(BSTArrayBase*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
-void CombatBehaviorController_FindThreads(Owner* owner, void* source, void* key, ScrapPtrArray* out) throw();
+void CombatBehaviorController_FindThreads(CombatBehaviorController* owner, void* source, void* key, ScrapPtrArray* out) throw();
 void CombatBehaviorThread_Abort(void* item) throw();
 
-void Owner::CombatBehaviorController_AbortThreads(void* key)
+void CombatBehaviorController::CombatBehaviorController_AbortThreads(void* key)
 {
-    if (source)
+    if (pDefaultThread)
     {
         ScrapPtrArray found;
         found.heap = 0;
         found.data = 0;
         found.capacity = 0;
         BSTArrayBase_ctor(&found.entries);
-        CombatBehaviorController_FindThreads(this, source, key, &found);
+        CombatBehaviorController_FindThreads(this, pDefaultThread, key, &found);
         for (uint32_t i = 0; i < found.entries.size; ++i)
             CombatBehaviorThread_Abort(found.data[i]);
         if (found.data)
@@ -690,29 +690,29 @@ void CombatBehaviorController_QueueThread(CombatBehaviorController* self, void* 
 
 // @f4 0x1410c0000
 namespace ns_CombatBehaviorController_RemoveThread {
-struct Holder {
+struct CombatBehaviorController {
     uint8_t unk00[0x30];
-    uint64_t* data;
-    uint32_t capacity;
+    uint64_t* ThreadArray_pBuffer;
+    uint32_t ThreadArray_iAllocSize;
     uint32_t unk3C;
     BSTArrayBase base;
 };
 
-void CombatBehaviorController_RemoveThread(Holder* obj, uint64_t val) {
+void CombatBehaviorController_RemoveThread(CombatBehaviorController* obj, uint64_t val) {
     uint32_t size = obj->base.size;
     int32_t idx = -1;
     for (uint32_t i = 0; i < size && idx == -1; ++i) {
-        if (obj->data[i] == val) {
+        if (obj->ThreadArray_pBuffer[i] == val) {
             idx = (int32_t)i;
         }
     }
     if (idx != -1) {
         if (size == 1) {
-            if (obj->data) {
+            if (obj->ThreadArray_pBuffer) {
                 obj->base.size = 0;
             }
         } else {
-            obj->base.MoveItems(obj->data, (uint32_t)idx, (uint32_t)(idx + 1), size - (uint32_t)idx - 1, sizeof(uint64_t));
+            obj->base.MoveItems(obj->ThreadArray_pBuffer, (uint32_t)idx, (uint32_t)(idx + 1), size - (uint32_t)idx - 1, sizeof(uint64_t));
             obj->base.size--;
         }
     }
@@ -967,9 +967,9 @@ extern "C" bool BSTScatterTableKernel_SetAt_BSFixedString_CombatBehaviorResource
 extern "C" void BSTScatterTableBase_Rehash_CombatBehaviorResource(void* pMap);
 
 // The key/value entry the map stores.  src: reasoned name
-struct Entry {
+struct CombatBehaviorResource {
     uint8_t m_pad00[0x18];
-    uint64_t m_uKey18;   // +0x18
+    uint64_t ResourceID;   // +0x18
 };
 
 // The hash table embedded at +0x08.  src: reasoned name
@@ -979,18 +979,18 @@ struct Map {
 };
 
 // The owner of the table.  src: reasoned name
-struct MapOwner {
+struct CombatBehaviorController {
     uint8_t m_pad00[0x08];
     Map m_kMap8;   // +0x08
 };
 
 // Registers the entry in the table, growing it until the insert succeeds.
 // src: reasoned name
-void CombatBehaviorController_AddResource(MapOwner* self, Entry* pEntry)
+void CombatBehaviorController_AddResource(CombatBehaviorController* self, CombatBehaviorResource* pEntry)
 {
     Map* pMap = (Map*)((char*)self + 8);
     bool bInserted;
-    uint64_t* pKey = &pEntry->m_uKey18;
+    uint64_t* pKey = &pEntry->ResourceID;
     uint32_t uiHash;
     BSCRC32_GenerateCRC_uint64(&uiHash, *pKey, 0);
     uint32_t uiH = uiHash;
@@ -1002,8 +1002,8 @@ void CombatBehaviorController_AddResource(MapOwner* self, Entry* pEntry)
 
 // @f4 0x1410c0360
 namespace ns_CombatBehaviorController_RemoveResource {
-struct LookupKey { char unk00[0x18]; uint64_t value; };
-struct EntryMap {
+struct CombatBehaviorResource { char unk00[0x18]; uint64_t value; };
+struct CombatBehaviorController {
     char unk00[8];
     struct Buckets { char unk00[0x20]; void* table; } buckets;
 };
@@ -1011,9 +1011,9 @@ extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(void* self, void* table, uint32_t tag, void* key, void* context);
 }
-bool CombatBehaviorController_RemoveResource(EntryMap* map, LookupKey* key) {
+bool CombatBehaviorController_RemoveResource(CombatBehaviorController* map, CombatBehaviorResource* key) {
     char ctx; uint32_t tag;
-    EntryMap::Buckets* buckets = &map->buckets;
+    CombatBehaviorController::Buckets* buckets = &map->buckets;
     BSCRC32_GenerateCRC_uint64(&tag, key->value, 0);
     return BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(buckets, buckets->table, tag, &key->value, &ctx);
 }
@@ -3660,20 +3660,20 @@ int BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_QAllocSize(const Unknown
 
 // @f4 0x1410c2bf0
 namespace ns_CombatBehaviorThread_QChildThread {
-struct Object {
+struct CombatBehaviorThread {
     uint8_t pad0[0x168];
     uint32_t flags;
     uint32_t pad2;
-    void* inlineData;
+    void* ChildThreadArray_ExtendedBuffer_Core_Buffer;
 };
 
-void* CombatBehaviorThread_QChildThread(Object* obj, uint32_t index)
+void* CombatBehaviorThread_QChildThread(CombatBehaviorThread* obj, uint32_t index)
 {
     void** base;
     if (obj->flags & 0x80000000) {
-        base = &obj->inlineData;
+        base = &obj->ChildThreadArray_ExtendedBuffer_Core_Buffer;
     } else {
-        base = (void**)obj->inlineData;
+        base = (void**)obj->ChildThreadArray_ExtendedBuffer_Core_Buffer;
     }
     return base[index];
 }
@@ -3681,7 +3681,7 @@ void* CombatBehaviorThread_QChildThread(Object* obj, uint32_t index)
 
 // @f4 0x1410c2c20
 namespace ns_CombatBehaviorThread_QChildThreadCount {
-struct C {
+struct CombatBehaviorThread {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -3735,7 +3735,7 @@ struct C {
     unsigned int unk190;
 };
 
-unsigned int CombatBehaviorThread_QChildThreadCount(C* self)
+unsigned int CombatBehaviorThread_QChildThreadCount(CombatBehaviorThread* self)
 {
     return self->unk190;
 }
@@ -3743,14 +3743,14 @@ unsigned int CombatBehaviorThread_QChildThreadCount(C* self)
 
 // @f4 0x1410c2c30
 namespace ns_CombatBehaviorResource_QID {
-struct UnkObject {
+struct CombatBehaviorResource {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pController;
     uint8_t unk18;
 };
 
-void* CombatBehaviorResource_QID(UnkObject* self) {
+void* CombatBehaviorResource_QID(CombatBehaviorResource* self) {
     return &self->unk18;
 }
 }   // namespace ns_CombatBehaviorResource_QID

@@ -499,10 +499,10 @@ public:
     uint8_t unknown000[0x8];
 };
 
-struct Node
+struct CombatBehaviorTreeNode
 {
     uint8_t unknown000[0x8];
-    BSFixedString name;
+    BSFixedString Name;
 };
 
 class Result;
@@ -511,16 +511,16 @@ class Context;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 extern const char str_ConditionalNode_s[];   // "ConditionalNode - %s"
-Node* CombatBehaviorTree_CreateConditionalNode_CombatBlackboard(Creator* creator, int unknown);
-void CombatBehaviorTreeNode_AddChild(Node* node, Context* context);
+CombatBehaviorTreeNode* CombatBehaviorTree_CreateConditionalNode_CombatBlackboard(Creator* creator, int unknown);
+void CombatBehaviorTreeNode_AddChild(CombatBehaviorTreeNode* node, Context* context);
 void CombatBehaviorTree_AddNode(Result* result, const char* name, Context* context);
 
 Result* CombatBehaviorTree_AddConditionalSequenceNode_CombatBehaviorMemberFunc1(Result* result, const char* name, Creator* creator, Context* context)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBlackboard(creator, 0);
+    CombatBehaviorTreeNode* node = CombatBehaviorTree_CreateConditionalNode_CombatBlackboard(creator, 0);
     char text[0x104];
     FormatTextBuffer(text, sizeof(text), str_ConditionalNode_s, name);
-    node->name.BSFixedString_operator_assign_2(BSFixedString(text));
+    node->Name.BSFixedString_operator_assign_2(BSFixedString(text));
     CombatBehaviorTreeNode_AddChild(node, context);
     CombatBehaviorTree_AddNode(result, name, context);
     return result;

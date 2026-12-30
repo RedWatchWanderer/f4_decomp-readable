@@ -506,7 +506,7 @@ public:
 };
 
 // One saved segment. The runtime size of the array elements is 0x14.
-struct BSGeometrySegment {
+struct Segment {
     uint32_t m_uiStartIndex;     // +0x00
     uint32_t m_uiNumPrimitives;  // +0x04
     uint32_t m_uiStartVertex;    // +0x08
@@ -530,7 +530,7 @@ private:
 
     uint8_t m_unknown008[8];                      // +0x08
     BSGeometrySegmentSharedData* m_pkShared;      // +0x10
-    BSGeometrySegment* m_pkSegments;              // +0x18
+    Segment* m_pkSegments;              // +0x18
     uint8_t m_unknown020[0x0c];                   // +0x20
     uint32_t m_uiUnk2C;                           // +0x2c
     uint32_t m_uiSegmentCount;                    // +0x30
@@ -559,7 +559,7 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
     }
 
     for (uint32_t i = 0; i < m_uiSegmentCount; ++i) {
-        BSGeometrySegment* pSegment = &m_pkSegments[i];
+        Segment* pSegment = &m_pkSegments[i];
         {
             NiBinaryStream* pWriter = kStream.m_pkWriter;
             pWriter->m_uiBytesWritten += pWriter->Write(&pSegment->m_uiStartIndex, 4);
@@ -646,29 +646,29 @@ struct RefCounted {
     volatile long refCount;
 };
 
-struct Cls {
+struct BSGeometrySegmentData {
     void* vftable;
     uint8_t unk08[8];
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    void* spSharedData;
+    void* pSegments;
+    void* pSegmentDrawData;
     uint8_t unk28[0x10];
-    uint32_t unk38;
+    uint32_t uiSegToZeroMap;
 };
 
-extern "C" Cls* BSGeometrySegmentData_ctor_BSTSmartPointer(Cls* self, uint32_t a, uint32_t b, void** src)
+extern "C" BSGeometrySegmentData* BSGeometrySegmentData_ctor_BSTSmartPointer(BSGeometrySegmentData* self, uint32_t a, uint32_t b, void** src)
 {
     NiObject_ctor(self);
     self->vftable = &BSGeometrySegmentData_vftable;
     void* p = *src;
-    self->unk10 = p;
+    self->spSharedData = p;
     RefCounted* q = static_cast<RefCounted*>(*src);
     if (q != nullptr) {
         _InterlockedIncrement(&q->refCount);
     }
-    self->unk18 = nullptr;
-    self->unk20 = nullptr;
-    self->unk38 = 0;
+    self->pSegments = nullptr;
+    self->pSegmentDrawData = nullptr;
+    self->uiSegToZeroMap = 0;
     BSGeometrySegmentData_Init(self, a, b);
     RefCounted* r = static_cast<RefCounted*>(*src);
     if (r != nullptr) {
@@ -742,12 +742,12 @@ public:
     volatile long refCount;   // 0x08
 };
 
-struct Shared
+struct BSGeometrySegmentSharedData
 {
     volatile long refCount;
 };
 
-void BSGeometrySegmentSharedData_dtor(Shared* shared) throw();
+void BSGeometrySegmentSharedData_dtor(BSGeometrySegmentSharedData* shared) throw();
 
 // src: RTTI (vtable ??_7BSGeometrySegmentData@@6B@)
 class BSGeometrySegmentData : public NiRefObject
@@ -755,7 +755,7 @@ class BSGeometrySegmentData : public NiRefObject
 public:
     virtual ~BSGeometrySegmentData() throw();
 
-    Shared* shared;   // 0x10
+    BSGeometrySegmentSharedData* shared;   // 0x10
     void* buffer1;              // 0x18
     void* buffer2;              // 0x20
 };
@@ -764,7 +764,7 @@ BSGeometrySegmentData::~BSGeometrySegmentData() throw()
 {
     Free(buffer1);
     Free(buffer2);
-    Shared* p = shared;
+    BSGeometrySegmentSharedData* p = shared;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
     {
         BSGeometrySegmentSharedData_dtor(p);
@@ -832,7 +832,7 @@ void BSGeometrySegmentData::CopyFrom(const BSGeometrySegmentData &arOther) {
 
 // @f4 0x141b9c940
 namespace ns_BSGeometrySegmentData_AdjustSegmentData {
-struct GeometrySegment {
+struct Segment {
     unsigned firstIndex, triangles, parent, children, flags;
     void clear() {
         firstIndex = 0;
@@ -840,16 +840,16 @@ struct GeometrySegment {
     }
 };
 
-struct SegmentMap {
+struct BSGeometrySegmentSharedData {
     void *metadata[3];
-    unsigned *indices;
+    unsigned *pSegmentStarts;
 };
 
 struct BSGeometrySegmentData {
     void *vtable;
     unsigned references;
-    SegmentMap *map;
-    GeometrySegment *segments;
+    BSGeometrySegmentSharedData *map;
+    Segment *segments;
     void *materials;
     unsigned capacity, segmentCount, totalCount, materialCount, defaultSegment;
     bool dirty;
@@ -859,7 +859,7 @@ struct BSGeometrySegmentData {
         unsigned index = ~0u;
         if (segment < segmentCount) {
             if (map) {
-                unsigned first = map->indices[segment];
+                unsigned first = map->pSegmentStarts[segment];
                 if (child == 0xff)
                     index = first;
                 else if (segments[first].children > child)
@@ -876,12 +876,12 @@ void BSGeometrySegmentData::AdjustSegmentData(unsigned segment, unsigned child, 
                                           bool reset) {
     bool subsegment = child != 0xff;
     unsigned selected = locate(segment, child);
-    GeometrySegment &entry = segments[selected];
+    Segment &entry = segments[selected];
     unsigned parent = entry.parent;
     if (reset) {
         entry.firstIndex = 0;
         for (unsigned i = 0; i < totalCount; ++i) {
-            GeometrySegment &part = segments[i];
+            Segment &part = segments[i];
             if (i == selected || i == parent) {
                 part.firstIndex = 0;
                 part.triangles = triangles;
@@ -895,7 +895,7 @@ void BSGeometrySegmentData::AdjustSegmentData(unsigned segment, unsigned child, 
         entry.triangles = triangles;
         unsigned indices = 3 * delta;
         if (parent != ~0u) {
-            GeometrySegment &owner = segments[parent];
+            Segment &owner = segments[parent];
             owner.triangles += delta;
             unsigned end = parent + 1 + owner.children;
             for (unsigned i = selected + 1; i < end; ++i)
@@ -906,7 +906,7 @@ void BSGeometrySegmentData::AdjustSegmentData(unsigned segment, unsigned child, 
             unsigned begin = selected + 1;
             unsigned end = begin + entry.children;
             for (unsigned i = begin; i < end; ++i) {
-                GeometrySegment &part = segments[i];
+                Segment &part = segments[i];
                 unsigned first = part.firstIndex / 3;
                 unsigned stop = first + part.triangles;
                 if (first >= last)
@@ -931,10 +931,10 @@ namespace ns_BSGeometrySegmentData_IsValid {
 // follow their parent and fit inside it, and the shared sub-index table names only top-level segments.
 
 // One segment of a geometry's index buffer.  src: reasoned name
-struct BSGeometrySegment {
-    uint32_t startIndex;     // src: reasoned name
+struct Segment {
+    uint32_t uiStartIndex;     // src: reasoned name
     uint32_t numPrimitives;  // src: reasoned name
-    uint32_t parentIndex;    // src: reasoned name
+    uint32_t uiParentArrayIndex;    // src: reasoned name
     uint32_t numChildren;    // src: reasoned name
     uint32_t unk10;
 };
@@ -960,7 +960,7 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     BSGeometrySegmentSharedData* sharedData;  // src: reasoned name
-    BSGeometrySegment* segments;              // src: reasoned name
+    Segment* segments;              // src: reasoned name
     uint64_t pSegmentDrawData;
     uint32_t uiNumDraws;
     uint32_t numTopLevelSegments;  // src: reasoned name
@@ -977,28 +977,28 @@ bool BSGeometrySegmentData::IsValid() const
         return false;
     }
     for (uint32_t i = 0; i < numSegments; ++i) {
-        const BSGeometrySegment& segment = segments[i];
-        if (segment.parentIndex != kNoParent) {
-            if (segment.parentIndex >= numSegments || segment.numChildren != 0) {
+        const Segment& segment = segments[i];
+        if (segment.uiParentArrayIndex != kNoParent) {
+            if (segment.uiParentArrayIndex >= numSegments || segment.numChildren != 0) {
                 return false;
             }
         }
         if (segment.numChildren >= numSegments) {
             return false;
         }
-        if (segment.parentIndex != kNoParent) {
-            const BSGeometrySegment& parent = segments[segment.parentIndex];
+        if (segment.uiParentArrayIndex != kNoParent) {
+            const Segment& parent = segments[segment.uiParentArrayIndex];
             if (parent.numPrimitives < segment.numPrimitives) {
                 return false;
             }
-            if (segment.numPrimitives != 0 && parent.startIndex > segment.startIndex) {
+            if (segment.numPrimitives != 0 && parent.uiStartIndex > segment.uiStartIndex) {
                 return false;
             }
         }
         uint32_t firstChild = i + 1;
         if (segment.numChildren != 0) {
             for (uint32_t child = firstChild; child < firstChild + segment.numChildren; ++child) {
-                if (child >= numSegments || segments[child].parentIndex != i) {
+                if (child >= numSegments || segments[child].uiParentArrayIndex != i) {
                     return false;
                 }
             }
@@ -1009,7 +1009,7 @@ bool BSGeometrySegmentData::IsValid() const
             }
             for (uint32_t j = 0; j < numTopLevelSegments; ++j) {
                 uint32_t index = sharedData->topLevelSegments[j];
-                if (index >= numSegments || segments[index].parentIndex != kNoParent) {
+                if (index >= numSegments || segments[index].uiParentArrayIndex != kNoParent) {
                     return false;
                 }
             }
@@ -1096,37 +1096,37 @@ void BSGeometrySegmentData::DisableAllSegments()
 // @f4 0x141b9cd80
 namespace ns_BSGeometrySegmentData_GetSubSegmentIndicesForBone {
 // One hashed name entry in the index table.  src: reasoned name
-struct NameEntry {
+struct PerSegmentSharedData {
     char pad00[4];
-    uint32_t hash;      // +0x04
+    uint32_t uiBoneID;      // +0x04
     char pad08[0x20];
 };
 
 // The per-object index: a name-to-slot map and the entries it names.
 // src: reasoned name
-struct NameIndex {
+struct BSGeometrySegmentSharedData {
     char pad00[0x18];
-    uint32_t* slots;       // +0x18
-    NameEntry* entries;    // +0x20
+    uint32_t* pSegmentStarts;       // +0x18
+    PerSegmentSharedData* pPerSegmentSharedData;    // +0x20
 };
 
 // One object's range of entries: the count sits at 0xC of a 0x14-byte record.
 // src: reasoned name
-struct RangeEntry {
+struct Segment {
     char pad00[0xC];
     uint32_t count;        // +0x0C
     uint32_t extra;        // +0x10
 };
 
 // The stream object this lookup runs on.  src: reasoned name
-struct NameTable {
+struct BSGeometrySegmentData {
     char pad00[0x10];
-    NameIndex* index;      // +0x10
-    RangeEntry* ranges;    // +0x18
+    BSGeometrySegmentSharedData* spSharedData;      // +0x10
+    Segment* pSegments;    // +0x18
     char pad20[0xC];
-    uint32_t rangeCount;   // +0x2C
+    uint32_t uiNumSegments;   // +0x2C
     char pad30[8];
-    uint32_t defaultSlot;  // +0x38
+    uint32_t uiSegToZeroMap;  // +0x38
 };
 
 // Returns the name carried by the argument.  src: reasoned name
@@ -1141,25 +1141,25 @@ extern "C" uint32_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_1
 // Looks the argument's name up among the object's entries, from the object's
 // starting slot to the end of its range, and records the relative slot in a
 // freshly allocated record.  src: reasoned name
-void BSGeometrySegmentData_GetSubSegmentIndicesForBone(NameTable* self, uint32_t index, void* argument, void* context)
+void BSGeometrySegmentData_GetSubSegmentIndicesForBone(BSGeometrySegmentData* self, uint32_t index, void* argument, void* context)
 {
     const void* name = BSFixedString_QString(argument);
     uint32_t hash;
     BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, name, 1, 0);
 
-    if (index == self->defaultSlot)
+    if (index == self->uiSegToZeroMap)
         index = 0;
 
     uint32_t slot = 0xFFFFFFFF;
-    if (index < self->rangeCount)
-        slot = self->index ? self->index->slots[index] : index;
+    if (index < self->uiNumSegments)
+        slot = self->spSharedData ? self->spSharedData->pSegmentStarts[index] : index;
 
     uint32_t first = slot + 1;
-    uint32_t end = self->ranges[slot].count + first;
+    uint32_t end = self->pSegments[slot].count + first;
 
     for (uint32_t i = first; i < end; ++i)
     {
-        if (self->index->entries[i].hash == hash)
+        if (self->spSharedData->pPerSegmentSharedData[i].uiBoneID == hash)
         {
             uint32_t* found = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(context);
             if (found)
@@ -1285,7 +1285,7 @@ void CollectMatchingSubsegments(Segments *geometry, unsigned segment,
 
 // @f4 0x141b9d0a0
 namespace ns_BSGeometrySegmentData_SetSegmentData {
-struct SlotEntry {
+struct Segment {
     uint32_t value;
     uint32_t length;
     uint32_t unk08;
@@ -1293,37 +1293,37 @@ struct SlotEntry {
     uint32_t unk10;
 };
 
-struct IndexMap {
+struct BSGeometrySegmentSharedData {
     void* unk00;
-    void* unk08;
+    void* SSFFileName;
     void* unk10;
     uint32_t* indices;
 };
 
-struct SlotList_BSGeometrySegmentData_SetSegmentData {
+struct BSGeometrySegmentData {
     void* unk00;
     void* unk08;
-    IndexMap* map;
-    SlotEntry* slots;
-    void* unk20;
-    uint32_t unk28;
-    uint32_t count;
-    uint32_t unk30;
-    uint32_t total;
-    uint32_t emptyIndex;
-    uint8_t dirty;
+    BSGeometrySegmentSharedData* spSharedData;
+    Segment* slots;
+    void* pSegmentDrawData;
+    uint32_t uiNumDraws;
+    uint32_t uiNumSegments;
+    uint32_t uiTotalNumSegments;
+    uint32_t uiTotalNumPrimitives;
+    uint32_t uiSegToZeroMap;
+    uint8_t bSegmentsChanged;
 
     void BSGeometrySegmentData_SetSegmentData(uint32_t index, uint32_t part, uint32_t value, uint32_t length);
 };
 
-void SlotList_BSGeometrySegmentData_SetSegmentData::BSGeometrySegmentData_SetSegmentData(uint32_t index, uint32_t part, uint32_t value, uint32_t length)
+void BSGeometrySegmentData::BSGeometrySegmentData_SetSegmentData(uint32_t index, uint32_t part, uint32_t value, uint32_t length)
 {
-    if (index == emptyIndex)
+    if (index == uiSegToZeroMap)
         index = 0;
     uint32_t found = 0xffffffff;
-    if (index < count) {
-        if (map) {
-            uint32_t first = map->indices[index];
+    if (index < uiNumSegments) {
+        if (spSharedData) {
+            uint32_t first = spSharedData->indices[index];
             if (part == 0xff)
                 found = first;
             else if (slots[first].limit > part)
@@ -1332,12 +1332,12 @@ void SlotList_BSGeometrySegmentData_SetSegmentData::BSGeometrySegmentData_SetSeg
             found = index;
         }
     }
-    SlotEntry* entry = &slots[found];
+    Segment* entry = &slots[found];
     if (part == 0xff)
-        total += length - entry->length;
+        uiTotalNumPrimitives += length - entry->length;
     entry->value = value;
     entry->length = length;
-    dirty = 1;
+    bSegmentsChanged = 1;
 }
 }   // namespace ns_BSGeometrySegmentData_SetSegmentData
 
@@ -1539,33 +1539,33 @@ void BSGeometrySegmentData::SetAllSegmentsEmpty(unsigned int segmentID)
 
 // @f4 0x141b9d300
 namespace ns_BSGeometrySegmentData_SetSegmentDisableCount {
-struct Cls {
+struct BSGeometrySegmentData {
     uint8_t unk00[0x10];
-    void* ptr10;
-    void* ptr18;
+    void* spSharedData;
+    void* pSegments;
     uint8_t unk20[0xc];
-    uint32_t field2c;
+    uint32_t uiNumSegments;
     uint8_t unk30[0x8];
-    uint32_t field38;
+    uint32_t uiSegToZeroMap;
 };
 
-extern "C" void BSGeometrySegmentData_SetSegmentDisableCount(Cls* self, uint32_t index, uint32_t aSubSegmentIndex, uint8_t value)
+extern "C" void BSGeometrySegmentData_SetSegmentDisableCount(BSGeometrySegmentData* self, uint32_t index, uint32_t aSubSegmentIndex, uint8_t value)
 {
     uint32_t idx = index;
-    if (idx == self->field38) {
+    if (idx == self->uiSegToZeroMap) {
         idx = 0;
     }
-    if (idx >= self->field2c) {
+    if (idx >= self->uiNumSegments) {
         return;
     }
-    void* p = self->ptr10;
+    void* p = self->spSharedData;
     if (p != nullptr) {
         uint32_t* table = *reinterpret_cast<uint32_t**>(static_cast<uint8_t*>(p) + 0x18);
         uint32_t v = table[idx];
         if (aSubSegmentIndex == 0xFF) {
             idx = v;
         } else {
-            uint8_t* base = static_cast<uint8_t*>(self->ptr18);
+            uint8_t* base = static_cast<uint8_t*>(self->pSegments);
             uint64_t off = static_cast<uint64_t>(v) * 5;
             if (*reinterpret_cast<uint32_t*>(base + off * 4 + 0xC) <= aSubSegmentIndex) {
                 return;
@@ -1580,7 +1580,7 @@ extern "C" void BSGeometrySegmentData_SetSegmentDisableCount(Cls* self, uint32_t
     if (idx == 0xFFFFFFFF) {
         return;
     }
-    uint8_t* base = static_cast<uint8_t*>(self->ptr18);
+    uint8_t* base = static_cast<uint8_t*>(self->pSegments);
     uint64_t off = static_cast<uint64_t>(idx) * 5;
     *reinterpret_cast<uint8_t*>(base + off * 4 + 0x10) = value;
 }
@@ -1590,9 +1590,9 @@ extern "C" void BSGeometrySegmentData_SetSegmentDisableCount(Cls* self, uint32_t
 namespace ns_BSGeometrySegmentData_EnableSegment {
 // src: PC_PDB_2019 0x141b9d370
 
-struct SegmentMap {
+struct BSGeometrySegmentSharedData {
     uint8_t unk00[0x18];
-    uint32_t* indices;
+    uint32_t* pSegmentStarts;
 };
 
 struct Segment {
@@ -1609,7 +1609,7 @@ public:
     void EnableSegment(uint32_t seg, uint32_t sub, bool enable);
 
     uint8_t unk00[0x10];
-    SegmentMap* map;
+    BSGeometrySegmentSharedData* map;
     Segment* segments;
     uint8_t unk20[0xc];
     uint32_t numSegments;
@@ -1625,7 +1625,7 @@ public:
             return (uint32_t)-1;
         }
         if (map) {
-            uint32_t m = map->indices[seg];
+            uint32_t m = map->pSegmentStarts[seg];
             if (sub == 0xff) {
                 return m;
             }
@@ -1677,15 +1677,15 @@ void BSGeometrySegmentData::EnableSegment(uint32_t seg, uint32_t sub, bool enabl
 
 // @f4 0x141b9d510
 namespace ns_BSGeometrySegmentData_DisableSegment {
-struct IndexMap
+struct BSGeometrySegmentSharedData
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SSFFileName;
     uint64_t unk10;
     uint32_t* indices;  // 18
 };
 
-struct NodeEntry
+struct Segment
 {
     uint32_t unk00;
     uint32_t unk04;
@@ -1696,26 +1696,26 @@ struct NodeEntry
     uint16_t pad12;
 };
 
-struct NodeTable
+struct BSGeometrySegmentData
 {
     uint64_t unk00;
     uint64_t unk08;
-    IndexMap* map;          // 10
-    NodeEntry* entries;     // 18
-    uint64_t unk20;
-    uint32_t unk28;
-    uint32_t count;         // 2C
+    BSGeometrySegmentSharedData* spSharedData;          // 10
+    Segment* entries;     // 18
+    uint64_t pSegmentDrawData;
+    uint32_t uiNumDraws;
+    uint32_t uiNumSegments;         // 2C
     uint64_t unk30;
-    uint32_t rootId;        // 38
-    bool dirty;             // 3C
+    uint32_t uiSegToZeroMap;        // 38
+    bool bSegmentsChanged;             // 3C
 
     uint32_t GetIndex(uint32_t id, uint32_t child) const
     {
-        uint32_t index = (id == rootId) ? 0 : id;
-        if (index >= count)
+        uint32_t index = (id == uiSegToZeroMap) ? 0 : id;
+        if (index >= uiNumSegments)
             return 0xFFFFFFFF;
-        if (map) {
-            index = map->indices[index];
+        if (spSharedData) {
+            index = spSharedData->indices[index];
             if (child != 0xFF) {
                 if (entries[index].childCount <= child)
                     return 0xFFFFFFFF;
@@ -1730,15 +1730,15 @@ struct NodeTable
     void BSGeometrySegmentData_DisableSegment(uint32_t id, uint32_t child, bool includeChildren);
 };
 
-void NodeTable::BSGeometrySegmentData_DisableSegment(uint32_t id, uint32_t child, bool includeChildren)
+void BSGeometrySegmentData::BSGeometrySegmentData_DisableSegment(uint32_t id, uint32_t child, bool includeChildren)
 {
     uint32_t index = GetIndex(id, child);
     if (index == 0xFFFFFFFF)
         return;
-    NodeEntry* entry = &entries[index];
+    Segment* entry = &entries[index];
     if (++entry->refCount == 0)
         return;
-    dirty = true;
+    bSegmentsChanged = true;
     if (child != 0xFF) {
         uint32_t parentIndex = GetIndex(id, 0xFF);
         if (parentIndex != 0xFFFFFFFF && entries[parentIndex].refCount == 0)
@@ -2217,21 +2217,21 @@ unsigned int BSGeometrySegmentData::GetSubSegmentIndex(unsigned int aSegIdx, uns
 
 // @f4 0x141b9d950
 namespace ns_BSGeometrySegmentData_IsSubSegmentCuttable {
-struct Object;
+struct BSGeometrySegmentData;
 
-struct Object
+struct BSGeometrySegmentData
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 spSharedData;
 };
 
 extern char BSGeometrySegmentFlagData_SegmentBoneDisabledC[];
 unsigned __int64 BSGeometrySegmentFlagData_GetSegmentBoneName(unsigned __int64, unsigned int);
 unsigned char operator_ne_char_BSFixedString(unsigned __int64, void*);
 
-unsigned char BSGeometrySegmentData_IsSubSegmentCuttable(Object* apThis, unsigned char auiArg1, unsigned char auiArg2)
+unsigned char BSGeometrySegmentData_IsSubSegmentCuttable(BSGeometrySegmentData* apThis, unsigned char auiArg1, unsigned char auiArg2)
 {
-	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 u102 = apThis->spSharedData;
 	if (u102)
 	{
 	unsigned __int64 segmentBoneName = BSGeometrySegmentFlagData_GetSegmentBoneName(u102 + 0x28, (((unsigned char)auiArg1 << 8) | (unsigned char)auiArg2) << 8);
@@ -2374,45 +2374,45 @@ void BSGeometrySegmentData::CalculateTotalNumPrimitives()
 
 // @f4 0x141b9db40
 namespace ns_BSGeometrySegmentData_SetValidCutOffset {
-struct Entry
+struct Segment
 {
     uint8_t unknown000[0xc];
     uint32_t unknown00c;
     uint8_t unknown010[0x4];
 };
 
-struct FloatBlock
+struct PerSegmentSharedData
 {
     uint8_t unknown000[0x8];
     float unknown008[1];
 };
 
-struct Data
+struct BSGeometrySegmentSharedData
 {
     uint8_t unknown000[0x18];
     uint32_t* unknown018;
-    FloatBlock* unknown020;
+    PerSegmentSharedData* pPerSegmentSharedData;
 };
 
-struct Object
+struct BSGeometrySegmentData
 {
     uint8_t unknown000[0x10];
-    Data* unknown010;
-    Entry* unknown018;
+    BSGeometrySegmentSharedData* spSharedData;
+    Segment* unknown018;
     uint8_t unknown020[0xc];
-    uint32_t unknown02c;
+    uint32_t uiNumSegments;
     uint8_t unknown030[0x8];
-    uint32_t unknown038;
+    uint32_t uiSegToZeroMap;
 };
 
-void BSGeometrySegmentData_SetValidCutOffset(Object* object, uint32_t index, uint32_t value, uint32_t other, float data)
+void BSGeometrySegmentData_SetValidCutOffset(BSGeometrySegmentData* object, uint32_t index, uint32_t value, uint32_t other, float data)
 {
-    if (index == object->unknown038)
+    if (index == object->uiSegToZeroMap)
         index = 0;
     uint32_t mapped = -1;
-    if (index < object->unknown02c)
+    if (index < object->uiNumSegments)
     {
-        Data* dataPtr = object->unknown010;
+        BSGeometrySegmentSharedData* dataPtr = object->spSharedData;
         if (dataPtr)
         {
             uint32_t selected = dataPtr->unknown018[index];
@@ -2424,7 +2424,7 @@ void BSGeometrySegmentData_SetValidCutOffset(Object* object, uint32_t index, uin
         else if (value == 0xff)
             mapped = index;
     }
-    object->unknown010->unknown020->unknown008[(uint64_t)mapped * 10 + other] = data;
+    object->spSharedData->pPerSegmentSharedData->unknown008[(uint64_t)mapped * 10 + other] = data;
 }
 }   // namespace ns_BSGeometrySegmentData_SetValidCutOffset
 
@@ -2649,19 +2649,19 @@ void BSGeometrySegmentData_UpdateDrawData(BSGeometrySegmentData* thisPtr)
 namespace ns_BSGeometrySegmentData_ClearDrawData {
 extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
 
-struct Table {
+struct BSGeometrySegmentData {
     char unk00[0x20];
-    void** buckets;       // 20
-    unsigned int count;   // 28
-    unsigned int unk2c;   // 2c
-    unsigned int size;    // 30
+    void** pSegmentDrawData;       // 20
+    unsigned int uiNumDraws;   // 28
+    unsigned int uiNumSegments;   // 2c
+    unsigned int uiTotalNumSegments;    // 30
 };
 
 // src: reasoned; clears every bucket and the element count. Name unknown.
-void BSGeometrySegmentData_ClearDrawData(Table* table)
+void BSGeometrySegmentData_ClearDrawData(BSGeometrySegmentData* table)
 {
-    memset(table->buckets, 0, (unsigned long long)table->size * 8);
-    table->count = 0;
+    memset(table->pSegmentDrawData, 0, (unsigned long long)table->uiTotalNumSegments * 8);
+    table->uiNumDraws = 0;
 }
 }   // namespace ns_BSGeometrySegmentData_ClearDrawData
 
@@ -2837,7 +2837,7 @@ extern "C"
 }
 
 // src: PDB 1.10.155
-struct BSGeometrySegment
+struct Segment
 {
     char pad0[8];
     unsigned int uiParentArrayIndex;
@@ -2852,7 +2852,7 @@ struct BSGeometrySegmentData
 {
     char niObjectBase[0x10];
     BSGeometrySegmentSharedData* spSharedData;
-    BSGeometrySegment* pSegments;
+    Segment* pSegments;
     void* pSegmentDrawData;
     unsigned int uiNumDraws;
     unsigned int uiNumSegments;
@@ -2925,19 +2925,19 @@ struct Segment : SegmentStorage {
   bool enabled;
   Segment() : start(0), count(0), parent(~0u), children(0), enabled(false) {}
 };
-struct SegmentRange : SegmentStorage {
+struct DrawData : SegmentStorage {
   unsigned start, count;
 };
-struct SegmentMapping {
+struct BSGeometrySegmentSharedData {
   char metadata[0x14];
-  unsigned count;
-  unsigned *ids;
+  unsigned uiTotalNumSegments;
+  unsigned *pSegmentStarts;
 };
 struct BSGeometrySegmentData {
   char state[0x10];
-  SegmentMapping *mapping;
+  BSGeometrySegmentSharedData *mapping;
   Segment *segments;
-  SegmentRange *ranges;
+  DrawData *ranges;
   unsigned rangeCount, groupCount, totalCount, triangleCount, wrapIndex;
   unsigned short flags;
   unsigned index(unsigned i) const {
@@ -2945,7 +2945,7 @@ struct BSGeometrySegmentData {
       i = 0;
     unsigned result = ~0u;
     if (i < groupCount)
-      result = mapping ? mapping->ids[i] : i;
+      result = mapping ? mapping->pSegmentStarts[i] : i;
     return result;
   }
 };
@@ -2956,7 +2956,7 @@ void BSGeometrySegmentData_Init(BSGeometrySegmentData *data, unsigned groups,
   data->segments = 0;
   data->ranges = 0;
   data->groupCount = groups;
-  data->totalCount = data->mapping ? data->mapping->count : groups;
+  data->totalCount = data->mapping ? data->mapping->uiTotalNumSegments : groups;
   if (data->totalCount) {
     data->segments = new Segment[data->totalCount];
     for (unsigned i = 0; i < data->totalCount; ++i)
@@ -2980,8 +2980,8 @@ void BSGeometrySegmentData_Init(BSGeometrySegmentData *data, unsigned groups,
       } else
         s.children = 0;
     }
-    data->ranges = new SegmentRange[data->totalCount];
-    memset(data->ranges, 0, sizeof(SegmentRange) * data->totalCount);
+    data->ranges = new DrawData[data->totalCount];
+    memset(data->ranges, 0, sizeof(DrawData) * data->totalCount);
     data->rangeCount = 0;
   }
   data->triangleCount = triangles;
@@ -3203,55 +3203,55 @@ void BSGeometrySegmentData_lambda_dbb55ffc_operator_call(const Closure* closure,
 
 // @f4 0x141b9eb60
 namespace ns_BSGeometrySegmentData_lambda_ca1f0a0e_operator_call {
-struct ChannelRecord
+struct Segment
 {
-    uint32_t id;
-    uint32_t flags;
-    uint32_t firstChild;
-    uint32_t childCount;
-    uint8_t disabled;
+    uint32_t uiStartIndex;
+    uint32_t uiNumPrimitives;
+    uint32_t uiParentArrayIndex;
+    uint32_t uiChildCount;
+    uint8_t ucDisabledCount;
 };
-struct ChannelIndex
+struct BSGeometrySegmentSharedData
 {
     void* allocator;
-    void* keys;
+    void* SSFFileName;
     uint64_t countAndCapacity;
-    uint32_t* recordIndices;
+    uint32_t* pSegmentStarts;
 };
-struct ChannelRegistry
+struct BSGeometrySegmentData
 {
     void* allocator;
     void* owner;
-    ChannelIndex* index;
-    ChannelRecord* records;
-    uint64_t recordCapacity;
-    uint32_t recordCount;
-    uint32_t bankCount;
+    BSGeometrySegmentSharedData* spSharedData;
+    Segment* pSegments;
+    uint64_t pSegmentDrawData;
+    uint32_t uiNumDraws;
+    uint32_t uiNumSegments;
     uint64_t activeBank;
-    uint32_t defaultBank;
+    uint32_t uiSegToZeroMap;
 };
 struct ChannelHandle
 {
-    ChannelRegistry* registry;
+    BSGeometrySegmentData* registry;
 };
 
-void BSGeometrySegmentData_DisableSegment(ChannelRegistry* registry, uint32_t bank, uint32_t channel, uint32_t flags);
+void BSGeometrySegmentData_DisableSegment(BSGeometrySegmentData* registry, uint32_t bank, uint32_t channel, uint32_t flags);
 
 uint32_t BSGeometrySegmentData_lambda_ca1f0a0e_operator_call(ChannelHandle* handle, uint32_t packedChannel)
 {
-    ChannelRegistry* registry = handle->registry;
+    BSGeometrySegmentData* registry = handle->registry;
     uint32_t bank = static_cast<uint8_t>(packedChannel >> 16);
     uint32_t channel = static_cast<uint8_t>(packedChannel >> 8);
-    uint32_t index = bank == registry->defaultBank ? 0 : bank;
+    uint32_t index = bank == registry->uiSegToZeroMap ? 0 : bank;
 
-    if (index < registry->bankCount)
+    if (index < registry->uiNumSegments)
     {
-        if (registry->index)
+        if (registry->spSharedData)
         {
-            index = registry->index->recordIndices[index];
+            index = registry->spSharedData->pSegmentStarts[index];
             if (channel != 0xff)
             {
-                if (registry->records[index].childCount <= channel)
+                if (registry->pSegments[index].uiChildCount <= channel)
                     return 1;
                 index += 1 + channel;
             }
@@ -3261,7 +3261,7 @@ uint32_t BSGeometrySegmentData_lambda_ca1f0a0e_operator_call(ChannelHandle* hand
             return 1;
         }
 
-        if (index != UINT32_MAX && !registry->records[index].disabled)
+        if (index != UINT32_MAX && !registry->pSegments[index].ucDisabledCount)
             BSGeometrySegmentData_DisableSegment(registry, bank, channel, 0);
     }
     return 1;
@@ -3348,20 +3348,20 @@ namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_AlwaysMatch
 extern void* BSFixedString_operator_assign(void* dst, const void* src);
 extern void BSFixedString_dtor(void* str);
 
-struct FixedStr {
-    uint64_t data;
-    __forceinline FixedStr& operator=(const FixedStr& o) {
+struct BSFixedString {
+    uint64_t pData;
+    __forceinline BSFixedString& operator=(const BSFixedString& o) {
         BSFixedString_operator_assign(this, &o);
         return *this;
     }
-    __forceinline ~FixedStr() {
+    __forceinline ~BSFixedString() {
         BSFixedString_dtor(this);
     }
 };
 
 struct ScatterEntry {
     uint32_t key;
-    FixedStr value;
+    BSFixedString value;
     ScatterEntry* next;
 
     __forceinline ~ScatterEntry() {
@@ -3370,7 +3370,7 @@ struct ScatterEntry {
 };
 
 struct ExtractFunctor {
-    FixedStr* outValue;
+    BSFixedString* outValue;
 };
 
 struct ScatterTable {
@@ -3681,14 +3681,14 @@ extern "C" {
     void BSTScatterTableBase_Rehash_uint_BSFixedString(void* tbl);
 }
 
-struct Val {
+struct BSFixedString {
     uint8_t data[8];
 };
 
 struct Entry {
     uint32_t key;
     uint8_t pad_kv[4];
-    Val val;
+    BSFixedString val;
     Entry* next;
 };
 
@@ -3698,7 +3698,7 @@ struct Table {
     uint64_t pad08[3];
     Entry* entries;
 
-    void InsertOrGrow(const uint32_t& k, const Val& v)
+    void InsertOrGrow(const uint32_t& k, const BSFixedString& v)
     {
         uint32_t h;
         bool created;
@@ -4102,21 +4102,21 @@ void BSTScatterTableBase_ForEachImpl_lambda_c5a5463f(const TargetTable* apTable,
 
 // @f4 0x141b9f660
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ca1f0a0e {
-struct GeometrySegment {
+struct Segment {
   unsigned uiFirstIndex, uiTriangles, uiParent, uiChildren;
-  unsigned char ucDisableCount;
+  unsigned char ucDisabledCount;
 };
 
-struct SegmentMap {
+struct BSGeometrySegmentSharedData {
   void *pMetadata[3];
-  unsigned *pIndices;
+  unsigned *pSegmentStarts;
 };
 
 struct BSGeometrySegmentData {
   void *vtable;
   unsigned uiRefCount;
-  SegmentMap *pMap;
-  GeometrySegment *pSegments;
+  BSGeometrySegmentSharedData *pMap;
+  Segment *pSegments;
   void *pMaterials;
   unsigned uiCapacity, uiSegmentCount, uiTotalCount, uiMaterialCount, uiDefaultSegment;
   bool bDirty;
@@ -4126,7 +4126,7 @@ struct BSGeometrySegmentData {
     unsigned uiIndex = ~0u;
     if (auiSegment < uiSegmentCount) {
       if (pMap) {
-        unsigned uiFirst = pMap->pIndices[auiSegment];
+        unsigned uiFirst = pMap->pSegmentStarts[auiSegment];
         if (auiSubSegment == 0xff)
           uiIndex = uiFirst;
         else if (pSegments[uiFirst].uiChildren > auiSubSegment)
@@ -4138,13 +4138,13 @@ struct BSGeometrySegmentData {
   }
   __forceinline bool IsSegmentEnabled(unsigned auiSegment, unsigned auiSubSegment) const {
     unsigned uiIndex = GetFlatIndex(auiSegment, auiSubSegment);
-    return uiIndex != ~0u && !pSegments[uiIndex].ucDisableCount;
+    return uiIndex != ~0u && !pSegments[uiIndex].ucDisabledCount;
   }
   void DisableSegment(unsigned auiSegment, unsigned auiSubSegment, bool abForce);
   // the compiler inlines one level of DisableSegment; its inner call stays out of line
   __forceinline void DisableSegmentInline(unsigned auiSegment, unsigned auiSubSegment) {
     unsigned uiIndex = GetFlatIndex(auiSegment, auiSubSegment);
-    if (uiIndex != ~0u && ++pSegments[uiIndex].ucDisableCount) {
+    if (uiIndex != ~0u && ++pSegments[uiIndex].ucDisabledCount) {
       bDirty = true;
       if (auiSubSegment != 0xff && IsSegmentEnabled(auiSegment, 0xff))
         DisableSegment(auiSegment, 0xff, false);
@@ -4210,7 +4210,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_ca1f0a0e(const SegmentNameTable *sel
 
 // @f4 0x141b9f850
 namespace ns_NiBinaryStreamLoad_unsigned_short {
-struct Object
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -4218,12 +4218,12 @@ struct Object
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t unknown028(uint64_t source, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_unsigned_short(Object* object, uint64_t source, uint32_t count)
+void NiBinaryStreamLoad_unsigned_short(NiBinaryStream* object, uint64_t source, uint32_t count)
 {
-    object->total += object->unknown028(source, (uint64_t)count * 2);
+    object->m_uiAbsoluteCurrentPos += object->unknown028(source, (uint64_t)count * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_unsigned_short
 
@@ -4304,7 +4304,7 @@ void NiStreamLoadBinary<char>(NiStream& stream, char* values, uint32_t count)
 
 // @f4 0x141b9f8c0
 namespace ns_NiStreamLoadBinary_unsigned_short_BSGeometrySegmentData {
-struct SubObject
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -4312,20 +4312,20 @@ struct SubObject
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t unknown028(uint64_t value, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x398];
-    SubObject* unknown398;
+    NiBinaryStream* m_pkIstr;
 };
 
-void NiStreamLoadBinary_unsigned_short(Object* object, uint64_t value)
+void NiStreamLoadBinary_unsigned_short(NiStream* object, uint64_t value)
 {
-    SubObject* subObject = object->unknown398;
+    NiBinaryStream* subObject = object->m_pkIstr;
     uint64_t result = subObject->unknown028(value, 2);
-    subObject->total += result;
+    subObject->m_uiAbsoluteCurrentPos += result;
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_short_BSGeometrySegmentData
 
@@ -4470,15 +4470,15 @@ void NiStreamSaveBinary<char>(NiStream& stream, char* values, uint32_t count)
 
 // @f4 0x141b9f980
 namespace ns_NiStreamSaveBinary_unsigned_short_BSGeometrySegmentData {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveBinary_unsigned_short(Object* object, void* context)
+void NiStreamSaveBinary_unsigned_short(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 2);
     vo->total += value;
 }
@@ -4579,25 +4579,25 @@ extern "C" void BSTScatterTableBase_dtor_uint_BSFixedString(void* self);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BSGeometrySegmentSharedData {
     uint8_t unk00[8];
     uint8_t unk08[0x10];
-    void* unk18;
-    void* unk20;
+    void* pSegmentStarts;
+    void* pPerSegmentSharedData;
     uint8_t unk28[8];
     uint8_t unk30[0x28];
     uint8_t unk58[0x10];
 };
 
-extern "C" void BSGeometrySegmentSharedData_dtor(Cls* self)
+extern "C" void BSGeometrySegmentSharedData_dtor(BSGeometrySegmentSharedData* self)
 {
-    void* p18 = self->unk18;
+    void* p18 = self->pSegmentStarts;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p18, false);
 
-    void* p20 = self->unk20;
+    void* p20 = self->pPerSegmentSharedData;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -4885,19 +4885,19 @@ void* BSGeometrySegmentSharedData_QSegmentsEnabledData(UnkObject* self) {
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSGeometrySegmentSharedData_Release {
 class MemoryManager;
 
-struct ReferencedResourceStorage {
+struct BSGeometrySegmentSharedData {
     volatile long referenceCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void BSGeometrySegmentSharedData_dtor(ReferencedResourceStorage* resource);
+void BSGeometrySegmentSharedData_dtor(BSGeometrySegmentSharedData* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ReferencedResourceStorage* resource)
+void ReleaseReferencedResourceStorage(BSGeometrySegmentSharedData* resource)
 {
     if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
         BSGeometrySegmentSharedData_dtor(resource);

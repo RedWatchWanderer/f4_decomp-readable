@@ -1405,20 +1405,20 @@ struct PendingList {
 
 void AddUnique_BGSRelationship_BSTArrayHeapAllocator(PendingList* list, void* const* item);
 
-struct PendingOwner {
+struct TESNPC {
     void TESNPC_AddRelationship(void* item);
 
     uint8_t unk00[0x2f0];
-    PendingList* pending;
+    PendingList* pRelationshipA;
 };
 
 // Queues item, creating the pending list on first use.
-void PendingOwner::TESNPC_AddRelationship(void* item) {
-    if (!pending) {
+void TESNPC::TESNPC_AddRelationship(void* item) {
+    if (!pRelationshipA) {
         void* memory = GetMemoryManager().Allocate(sizeof(PendingList), 0, false);
-        pending = memory ? new (memory) PendingList() : 0;
+        pRelationshipA = memory ? new (memory) PendingList() : 0;
     }
-    AddUnique_BGSRelationship_BSTArrayHeapAllocator(pending, &item);
+    AddUnique_BGSRelationship_BSTArrayHeapAllocator(pRelationshipA, &item);
 }
 }   // namespace ns_TESNPC_AddRelationship
 
@@ -3501,24 +3501,24 @@ struct ScrapBuffer
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
-struct VersionedBuffer
+struct ScrapStreamer
 {
-    VersionedBuffer(uint32_t a_size) :
+    ScrapStreamer(uint32_t a_size) :
         buffer(a_size)
     {}
 
     ScrapBuffer buffer;   // 00
-    void* current;        // 10
+    void* pLoc;        // 10
     uint16_t version;     // 18
 };
 
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
-void BGSCharacterMorph_Transform_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
+void BGSCharacterMorph_Transform_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 
 bool TESFile_GetChunkDataStructStream_BGSCharacterMorph_Transform(SaveSource* a_source, void* a_target)
 {
-    VersionedBuffer buffer(a_source->dataSize);
-    buffer.current = buffer.buffer.data;
+    ScrapStreamer buffer(a_source->dataSize);
+    buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
     const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
@@ -3548,24 +3548,24 @@ struct ScrapBuffer
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
-struct VersionedBuffer
+struct ScrapStreamer
 {
-    VersionedBuffer(uint32_t a_size) :
+    ScrapStreamer(uint32_t a_size) :
         buffer(a_size)
     {}
 
     ScrapBuffer buffer;   // 00
-    void* current;        // 10
+    void* pLoc;        // 10
     uint16_t version;     // 18
 };
 
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
-void BGSCharacterTint_Entry_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
+void BGSCharacterTint_Entry_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 
 bool TESFile_GetChunkDataStructStream_BGSCharacterTint_Entry(SaveSource* a_source, void* a_target)
 {
-    VersionedBuffer buffer(a_source->dataSize);
-    buffer.current = buffer.buffer.data;
+    ScrapStreamer buffer(a_source->dataSize);
+    buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
     const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
@@ -3660,23 +3660,23 @@ template unsigned int RemoveAllEqual<BGSHeadPart*, ArrayEqualFunctor<BGSHeadPart
 
 // @f4 0x1405c9bc0
 namespace ns_BSTScatterTableKernel_SetAt_BGSCharacterMorph_Transform_NoOpPreviousValueFunctor {
-struct MorphXform { uint32_t v[9]; };
-extern "C" void BGSCharacterMorph_Transform_operator_assign(MorphXform* dst, const MorphXform* src);
+struct Transform { uint32_t v[9]; };
+extern "C" void BGSCharacterMorph_Transform_operator_assign(Transform* dst, const Transform* src);
 struct ScatterEntry;
 struct ScatterTable;
 
 extern "C" {
-void BSTScatterTableKernel_ConstructEntry_Transform(ScatterEntry* dst, ScatterEntry* next, const uint32_t* key, const MorphXform* value);
+void BSTScatterTableKernel_ConstructEntry_Transform(ScatterEntry* dst, ScatterEntry* next, const uint32_t* key, const Transform* value);
 }
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_Transform(ScatterTable* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterEntry {
     uint32_t key;
-    MorphXform value;
+    Transform value;
     ScatterEntry* next;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const uint32_t& newKey, const MorphXform& newValue) {
+    __forceinline ScatterEntry(ScatterEntry* nextEntry, const uint32_t& newKey, const Transform& newValue) {
         key = newKey; for (int i = 0; i < 9; ++i) value.v[i] = newValue.v[i]; next = nextEntry;
     }
 };
@@ -3688,11 +3688,11 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const MorphXform* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const Transform* value);
 };
 
 // src: PC_PDB_2019 0x1405c9bc0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const MorphXform* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const Transform* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];

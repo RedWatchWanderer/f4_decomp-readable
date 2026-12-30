@@ -68,23 +68,23 @@ struct HavokModifierBase
 
 // hkFinishLoadingFlag: Havok's finish-loading constructor tag (m_finishing is non-zero when an object loaded in place
 // is being finished).
-struct HavokFinishLoadingFlag
+struct hkFinishLoadedObjectFlag
 {
 	int m_finishing;  // 00
 };
 
 // The base constructor taking the finish-loading flag.
-void hkbNode_ctor_hkFinishLoadedObjectFlag(HavokModifierBase* a_modifier, HavokFinishLoadingFlag a_flag);
+void hkbNode_ctor_hkFinishLoadedObjectFlag(HavokModifierBase* a_modifier, hkFinishLoadedObjectFlag a_flag);
 
 // BSModifyOnceModifier: the modifier with nothing of its own touched here.
-struct ModifyOnceModifier : HavokModifierBase
+struct BSModifyOnceModifier : HavokModifierBase
 {
-	ModifyOnceModifier* BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag a_flag);
+	BSModifyOnceModifier* BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag);
 };
 
 // The finish-loading constructor: builds the base, sets two flag bits, installs this class's vtable and, when
 // finishing, writes the node type.
-ModifyOnceModifier* ModifyOnceModifier::BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag a_flag)
+BSModifyOnceModifier* BSModifyOnceModifier::BSModifyOnceModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag)
 {
 	hkbNode_ctor_hkFinishLoadedObjectFlag(this, a_flag);
 	m_flags |= 3;
@@ -98,25 +98,25 @@ ModifyOnceModifier* ModifyOnceModifier::BSModifyOnceModifier_ctor_hkFinishLoaded
 // @f4 0x141f6f340
 namespace ns_BSModifyOnceModifier_dtor {
 // A reference-counted engine object with a type tag.  src: reasoned name
-struct RefObject {
+struct hkbModifier {
     void** vtable;      // +0x00
     char pad08[0x3a];
-    uint8_t kind;       // +0x42
+    uint8_t m_cloneState;       // +0x42
 };
 
 // The modifier that runs its change only once.  src: RTTI (BSModifyOnceModifier)
 struct BSModifyOnceModifier {
     void** vtable;      // +0x00
     char pad08[0x58];
-    RefObject* first;   // +0x60
+    hkbModifier* first;   // +0x60
     char pad68[0x08];
-    RefObject* second;  // +0x70
+    hkbModifier* second;  // +0x70
 };
 
 // BSModifyOnceModifier vtable.  src: RTTI
 extern "C" void* BSModifyOnceModifier_vftable[];
 
-typedef void (*DeleteObject)(RefObject* object, uint32_t flags);
+typedef void (*DeleteObject)(hkbModifier* object, uint32_t flags);
 
 void hkbNode_dtor(void* self);
 
@@ -125,12 +125,12 @@ void BSModifyOnceModifier_dtor(BSModifyOnceModifier* self)
 {
     *(void**)self = BSModifyOnceModifier_vftable;
 
-    RefObject* object = self->first;
-    if (object != NULL && object->kind == 2)
+    hkbModifier* object = self->first;
+    if (object != NULL && object->m_cloneState == 2)
         ((DeleteObject)object->vtable[0])(object, 1);
 
     object = self->second;
-    if (object != NULL && object->kind == 2)
+    if (object != NULL && object->m_cloneState == 2)
         ((DeleteObject)object->vtable[0])(object, 1);
 
     hkbNode_dtor(self);
@@ -542,22 +542,22 @@ void BSModifyOnceModifier::getChildren(int flags, ChildrenInfo &childrenInfo) {
 
 // @f4 0x141f6f9c0
 namespace ns_BSModifyOnceModifier_ctor_hkbBehaviorGraph {
-struct Object;
+struct BSModifyOnceModifier;
 struct Arg1;
-class Type2_60;
+class hkbModifier;
 class Type3_70;
 
-struct Object
+struct BSModifyOnceModifier
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned __int64 u30;
+	unsigned __int64 m_userData;
 	char pad38[0x18];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0xf];
-	unsigned __int64 u60;
+	unsigned __int64 m_pOnActivateModifier;
 	char pad68[0x8];
-	unsigned __int64 u70;
+	unsigned __int64 m_pOnDeactivateModifier;
 };
 
 struct Arg1
@@ -565,12 +565,12 @@ struct Arg1
 	char pad00[0x50];
 	unsigned char u50;
 	char pad51[0xf];
-	Type2_60* p60;
+	hkbModifier* p60;
 	char pad68[0x8];
 	Type3_70* p70;
 };
 
-class Type2_60
+class hkbModifier
 {
 
 public:
@@ -618,13 +618,13 @@ extern void* hkbModifier_vftable[];
 extern void* BSModifyOnceModifier_vftable[];
 void hkbNode_ctor();
 
-Object* BSModifyOnceModifier_ctor_hkbBehaviorGraph(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+BSModifyOnceModifier* BSModifyOnceModifier_ctor_hkbBehaviorGraph(BSModifyOnceModifier* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->u50 = (unsigned char)apArg1->u50;
+	apThis->m_enable = (unsigned char)apArg1->u50;
 	apThis->pVtable = BSModifyOnceModifier_vftable;
-	Type2_60* p602 = apArg1->p60;
+	hkbModifier* p602 = apArg1->p60;
 	unsigned __int64 v1;
 	if (p602)
 	{
@@ -635,7 +635,7 @@ Object* BSModifyOnceModifier_ctor_hkbBehaviorGraph(Object* apThis, Arg1* apArg1,
 	{
 	v1 = 0;
 	}
-	apThis->u60 = v1;
+	apThis->m_pOnActivateModifier = v1;
 	Type3_70* p702 = apArg1->p70;
 	unsigned __int64 v3;
 	v3 = 0;
@@ -644,8 +644,8 @@ Object* BSModifyOnceModifier_ctor_hkbBehaviorGraph(Object* apThis, Arg1* apArg1,
 	unsigned __int64 r2 = p702->V15(auiArg2);
 	v3 = r2;
 	}
-	apThis->u30 = apThis->u30 | 3;
-	apThis->u70 = v3;
+	apThis->m_userData = apThis->m_userData | 3;
+	apThis->m_pOnDeactivateModifier = v3;
 	return apThis;
 }
 }   // namespace ns_BSModifyOnceModifier_ctor_hkbBehaviorGraph
@@ -727,18 +727,18 @@ struct MemoryRouter
     HavokAllocator* heap;
 };
 
-struct HavokObject
+struct BSModifyOnceModifier
 {
     void* dispatch;
     uint16_t referenceCount;
     uint16_t allocationSize;
-    HavokObject* BSModifyOnceModifier_scalar_deleting_dtor(uint32_t flags);
+    BSModifyOnceModifier* BSModifyOnceModifier_scalar_deleting_dtor(uint32_t flags);
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-void BSModifyOnceModifier_dtor(HavokObject* object);
+void BSModifyOnceModifier_dtor(BSModifyOnceModifier* object);
 
-HavokObject* HavokObject::BSModifyOnceModifier_scalar_deleting_dtor(uint32_t flags)
+BSModifyOnceModifier* BSModifyOnceModifier::BSModifyOnceModifier_scalar_deleting_dtor(uint32_t flags)
 {
     BSModifyOnceModifier_dtor(this);
     if (flags & 1)

@@ -148,23 +148,23 @@ namespace ns_hclBendLinkConstraintSet_dtor {
 extern "C" void hclConstraintSet_dtor(void* self);
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct hclBendLinkConstraintSet_dtor_Struct
+struct hclBendLinkConstraintSet
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name;
     uint64_t unk18;
-    void* unk20;
-    uint32_t unk28;
-    uint32_t unk2c;
+    void* m_links_m_data;
+    uint32_t m_links_m_size;
+    uint32_t m_links_m_capacityAndFlags;
 };
 
-extern "C" void hclBendLinkConstraintSet_dtor(hclBendLinkConstraintSet_dtor_Struct* self)
+extern "C" void hclBendLinkConstraintSet_dtor(hclBendLinkConstraintSet* self)
 {
-    uint32_t flags = self->unk2c;
-    self->unk28 = 0;
+    uint32_t flags = self->m_links_m_capacityAndFlags;
+    self->m_links_m_size = 0;
     if ((int32_t)flags >= 0) {
-        void* data = self->unk20;
+        void* data = self->m_links_m_data;
         uint32_t count = flags & 0x3FFFFFFF;
         void* vtable = *(void**)hkContainerHeapAllocator_s_alloc;
         uint32_t size = (count + count * 4) << 2;
@@ -172,8 +172,8 @@ extern "C" void hclBendLinkConstraintSet_dtor(hclBendLinkConstraintSet_dtor_Stru
         FUN_VTABLE_FREE func = (FUN_VTABLE_FREE)(*(void**)((uint8_t*)vtable + 0x20));
         func(hkContainerHeapAllocator_s_alloc, data, size);
     }
-    self->unk20 = nullptr;
-    self->unk2c = 0x80000000;
+    self->m_links_m_data = nullptr;
+    self->m_links_m_capacityAndFlags = 0x80000000;
     hclConstraintSet_dtor(self);
 }
 }   // namespace ns_hclBendLinkConstraintSet_dtor
@@ -210,8 +210,8 @@ void hclBendLinkConstraintSet_operator_delete(void* p, hk_size_t nbytes)
 namespace ns_hclBendLinkConstraintSet_scalar_deleting_dtor {
 // Reference: saved FNV hkawaveletcompressedanimationclass.cpp ClearAndNotify; own task0851 allocator/TLS helper. Target stride20, prefix20, base and fallbacksize30.
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
-struct Entry {unsigned a,b,c,d,e;};
-struct Array {Entry* data;int count;unsigned capacity;void Clear(Allocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->ReturnMemory(data,(cap&0x3fffffff)*sizeof(Entry));data=0;capacity=0x80000000;}};
+struct Link {unsigned a,b,c,d,e;};
+struct Array {Link* data;int count;unsigned capacity;void Clear(Allocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->ReturnMemory(data,(cap&0x3fffffff)*sizeof(Link));data=0;capacity=0x80000000;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 struct Callback{virtual void slot0();virtual void slot1();virtual void Notify(void*,unsigned);};
 struct ThreadData{
@@ -227,11 +227,11 @@ void* field40;
 void* field48;
 void* field50;
 Callback* callback;};
-struct Owner {void* vtable;unsigned short field8,size;unsigned fieldc;
-void* field10;
+struct hclBendLinkConstraintSet {void* vtable;unsigned short field8,size;unsigned fieldc;
+void* m_name;
 void* field18;
-Array array;void hclConstraintSet_dtor();Owner* hclBendLinkConstraintSet_scalar_deleting_dtor(unsigned);};
-Owner* Owner::hclBendLinkConstraintSet_scalar_deleting_dtor(unsigned flags){array.Clear(&hkContainerHeapAllocator_s_alloc);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+Array array;void hclConstraintSet_dtor();hclBendLinkConstraintSet* hclBendLinkConstraintSet_scalar_deleting_dtor(unsigned);};
+hclBendLinkConstraintSet* hclBendLinkConstraintSet::hclBendLinkConstraintSet_scalar_deleting_dtor(unsigned flags){array.Clear(&hkContainerHeapAllocator_s_alloc);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclBendLinkConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141df4690

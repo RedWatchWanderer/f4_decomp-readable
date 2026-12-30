@@ -468,9 +468,9 @@ bool IngredientItem::IsKnownFailure(const IngredientItem& arItem1, const Ingredi
 
 // @f4 0x1400755f0
 namespace ns_IngredientItem_AddKnownFailure {
-struct Form {
+struct IngredientItem {
     uint8_t pad00[0x14];
-    uint32_t formID;
+    uint32_t iFormID;
 };
 
 struct Entry {
@@ -559,9 +559,9 @@ static __forceinline int SetAtIfNotPresent(Entry* pEntries, uint32_t uiHash, uin
 
 // Records a known failed ingredient pair in the global failure scatter set.
 // src: PC_PDB_2019 0x1400755f0
-void AddKnownFailure(Form* pA, Form* pB) {
-    uint32_t idA = pA->formID;
-    uint32_t idB = pB->formID;
+void AddKnownFailure(IngredientItem* pA, IngredientItem* pB) {
+    uint32_t idA = pA->iFormID;
+    uint32_t idB = pB->iFormID;
     if (idA < idB) {
         uint32_t tmp = idA;
         idA = idB;
@@ -921,9 +921,9 @@ namespace ns_IngredientItem_SaveGame {
 
 // Record buffer written by the serialize helpers.  src: layout inferred from use.
 #pragma pack(push, 1)
-struct ItemSaveBuffer {
+struct BGSSaveFormBuffer {
     char padding[0x1b];
-    uint32_t flags;
+    uint32_t Header_iChangeFlags;
 };
 #pragma pack(pop)
 
@@ -931,16 +931,16 @@ struct IngredientItem {
     char padding[0x180];
     uint32_t value;
 
-    void SaveGame(ItemSaveBuffer* buffer);
+    void SaveGame(BGSSaveFormBuffer* buffer);
 };
 
 void TESForm_SaveGame(void* item, void* buffer);
 void BGSSaveGameBuffer_SaveDataEndian(void* buffer, const void* source, uint32_t count, uint32_t flag,
                    uint32_t reserved);
 
-void IngredientItem::SaveGame(ItemSaveBuffer* buffer) {
+void IngredientItem::SaveGame(BGSSaveFormBuffer* buffer) {
     TESForm_SaveGame(this, buffer);
-    if (buffer->flags & 0x80000000u) {
+    if (buffer->Header_iChangeFlags & 0x80000000u) {
         BGSSaveGameBuffer_SaveDataEndian(buffer, &this->value, 4, 1, 0);
     }
 }
@@ -951,26 +951,26 @@ namespace ns_IngredientItem_LoadGame {
 // Virtual slot 18: runs the base form handler on the buffer, then, when the buffer's change flags have bit 31 set,
 // reads the 4-byte value at 0x180.
 
-struct FormBuffer
+struct BGSLoadFormBuffer
 {
 	void BGSLoadGameBuffer_LoadDataEndian(void* a_out, uint32_t a_size, uint32_t a_count);
 
 	uint64_t unk00;        // 00
-	uint64_t unk08;        // 08
-	uint64_t unk10;        // 10
+	uint64_t Buffer_pBuffer;        // 08
+	uint64_t Buffer_pScrapHeap;        // 10
 	uint64_t unk18;        // 18
 	uint64_t unk20;        // 20
 	uint64_t unk28;        // 28
 	uint64_t unk30;        // 30
-	uint64_t unk38;        // 38
-	uint32_t changeFlags;  // 40
+	uint64_t pForm;        // 38
+	uint32_t iChangeFlags;  // 40
 };
 
 class IngredientItem  // src: RTTI
 {
 public:
-	void TESForm_LoadGame(FormBuffer* a_buffer);
-	void LoadGame(FormBuffer* a_buffer);
+	void TESForm_LoadGame(BGSLoadFormBuffer* a_buffer);
+	void LoadGame(BGSLoadFormBuffer* a_buffer);
 
 	uint64_t unk000;  // 000
 	uint64_t SourceFiles_pArray;  // 008
@@ -1023,10 +1023,10 @@ public:
 	uint32_t unk180;  // 180
 };
 
-void IngredientItem::LoadGame(FormBuffer* a_buffer)
+void IngredientItem::LoadGame(BGSLoadFormBuffer* a_buffer)
 {
 	TESForm_LoadGame(a_buffer);
-	if (a_buffer->changeFlags & 0x80000000)
+	if (a_buffer->iChangeFlags & 0x80000000)
 		a_buffer->BGSLoadGameBuffer_LoadDataEndian(&unk180, 4, 1);
 }
 }   // namespace ns_IngredientItem_LoadGame

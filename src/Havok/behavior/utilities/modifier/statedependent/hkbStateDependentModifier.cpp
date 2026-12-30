@@ -346,17 +346,17 @@ struct IntArray {
     uint32_t unk0c;
 };
 
-struct IntArrayOwner {
+struct hkbStateDependentModifier {
     uint8_t unk00[0x60];
-    IntArray array;
+    IntArray m_stateIds;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,LocalIntArray*,uint32_t);
 
-void hkbStateDependentModifier_addStateId(IntArrayOwner* owner, int32_t value)
+void hkbStateDependentModifier_addStateId(hkbStateDependentModifier* owner, int32_t value)
 {
-    IntArray* array = &owner->array;
+    IntArray* array = &owner->m_stateIds;
 
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (LocalIntArray*)array, 4);

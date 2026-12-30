@@ -20,7 +20,7 @@ struct NiPoint3 {
 };
 
 // A heap-allocated 64-byte object built from two scalars and two points, then initialised with its owner.
-class PointPairObject
+class NiBoundingVolume
 {
 public:
     virtual void Init(void* owner);
@@ -28,7 +28,7 @@ public:
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment, bool aligned);
-PointPairObject* NiCapsuleBV_ctor_float(void* memory, float scaleA, float scaleB, const NiPoint3& offset, const NiPoint3& direction);
+NiBoundingVolume* NiCapsuleBV_ctor_float(void* memory, float scaleA, float scaleB, const NiPoint3& offset, const NiPoint3& direction);
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -36,13 +36,13 @@ extern NiPoint3 NiPoint3_UNIT_X;
 extern NiPoint3 NiPoint3_ZERO;
 
 // src: reasoned name (allocates and constructs the object with unit scales, then initialises it with the owner)
-PointPairObject* NiCapsuleBV_CreateFromStream(void* owner)
+NiBoundingVolume* NiCapsuleBV_CreateFromStream(void* owner)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, false);
-    PointPairObject* object;
+    NiBoundingVolume* object;
     if (memory) {
         NiPoint3 direction = NiPoint3_UNIT_X;
         NiPoint3 offset = NiPoint3_ZERO;
@@ -220,7 +220,7 @@ void NiCapsuleBV::UpdateWorldData(const NiBoundingVolume& kModelABV, const NiTra
 // @f4 0x141bece80
 namespace ns_NiCapsuleBV_Copy {
 struct Arg1;
-struct Object;
+struct NiCapsuleBV;
 
 struct Arg1
 {
@@ -236,32 +236,32 @@ struct Arg1
 	unsigned int u3c;
 };
 
-struct Object
+struct NiCapsuleBV
 {
 	char pad00[0x8];
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
+	unsigned int m_kCenter_x;
+	unsigned int m_kCenter_y;
+	unsigned int m_kCenter_z;
+	unsigned int m_kAxis_x;
+	unsigned int m_kAxis_y;
+	unsigned int m_kAxis_z;
+	unsigned int m_fExtent;
 	char pad24[0x18];
-	unsigned int u3c;
+	unsigned int m_kCapsule_m_fRadius;
 };
 
 void NiCapsuleBV_CalculateCapsule();
 
-void NiCapsuleBV_Copy(Object* apThis, Arg1* apArg1)
+void NiCapsuleBV_Copy(NiCapsuleBV* apThis, Arg1* apArg1)
 {
-	apThis->u8 = apArg1->u8;
-	apThis->uc = apArg1->uc;
-	apThis->u10 = apArg1->u10;
-	apThis->u14 = apArg1->u14;
-	apThis->u18 = apArg1->u18;
-	apThis->u1c = apArg1->u1c;
-	apThis->u20 = apArg1->u20;
-	apThis->u3c = apArg1->u3c;
+	apThis->m_kCenter_x = apArg1->u8;
+	apThis->m_kCenter_y = apArg1->uc;
+	apThis->m_kCenter_z = apArg1->u10;
+	apThis->m_kAxis_x = apArg1->u14;
+	apThis->m_kAxis_y = apArg1->u18;
+	apThis->m_kAxis_z = apArg1->u1c;
+	apThis->m_fExtent = apArg1->u20;
+	apThis->m_kCapsule_m_fRadius = apArg1->u3c;
 	NiCapsuleBV_CalculateCapsule();
 }
 }   // namespace ns_NiCapsuleBV_Copy
@@ -292,10 +292,10 @@ namespace ns_NiCapsuleBV_operator_eq {
 
 // Private stand-ins until include/ has the types; the volume types and fields as the NIF format names them
 // (NifTools nif.xml: BoundVolumeType, BoundingVolume), virtual slots no allowed source names by their offset.
-class CapsuleBV
+class NiCapsule
 {
 public:
-    bool NiCapsule_operator_eq(const CapsuleBV& other) const;   // compares the two capsulees
+    bool NiCapsule_operator_eq(const NiCapsule& other) const;   // compares the two capsulees
 };
 
 // src: RTTI (NiBoundingVolume)
@@ -321,7 +321,7 @@ public:
     bool NiCapsuleBV_operator_eq(const NiBoundingVolume& volume) const;
 
     unsigned char unknown008[0x1C];
-    CapsuleBV capsule;
+    NiCapsule capsule;
 };
 
 bool NiCapsuleBV::NiCapsuleBV_operator_eq(const NiBoundingVolume& volume) const

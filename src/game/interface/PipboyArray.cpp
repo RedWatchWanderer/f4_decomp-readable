@@ -32,25 +32,25 @@ namespace ns_PipboyArray_RemoveElement {
 extern "C" uint32_t PipboyValue_GetId(void* self);
 extern "C" void PipboyArray_RecordRemovedElement(void* self, uint32_t index);
 
-struct Cls {
+struct PipboyArray {
     uint8_t unk00[0x18];
-    void** unk18;
+    void** Elements_pBuffer;
     uint8_t unk20[8];
-    uint32_t unk28;
+    uint32_t Elements_iSize;
 };
 
-extern "C" void PipboyArray_RemoveElement(Cls* self, uint32_t index)
+extern "C" void PipboyArray_RemoveElement(PipboyArray* self, uint32_t index)
 {
-    void* item = self->unk18[index];
-    if (self->unk28 == 1) {
-        if (self->unk18 != nullptr) {
-            self->unk28 = 0;
+    void* item = self->Elements_pBuffer[index];
+    if (self->Elements_iSize == 1) {
+        if (self->Elements_pBuffer != nullptr) {
+            self->Elements_iSize = 0;
         }
     } else {
-        uint32_t count = self->unk28 - index - 1;
-        BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(&self->unk28);
-        base->MoveItems(self->unk18, index, index + 1, count, 8);
-        --self->unk28;
+        uint32_t count = self->Elements_iSize - index - 1;
+        BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(&self->Elements_iSize);
+        base->MoveItems(self->Elements_pBuffer, index, index + 1, count, 8);
+        --self->Elements_iSize;
     }
     uint32_t r = PipboyValue_GetId(item);
     PipboyArray_RecordRemovedElement(self, r);
@@ -66,19 +66,19 @@ namespace ns_PipboyArray_Clear {
 extern "C" int PipboyValue_GetId(void* self);
 extern "C" void PipboyArray_RecordRemovedElement(void* self, int value);
 
-struct Cls {
+struct PipboyArray {
     uint8_t unk00[0x18];
-    void** data;
+    void** Elements_pBuffer;
     uint8_t unk20[8];
-    uint32_t count;
+    uint32_t Elements_iSize;
 };
 
-extern "C" void PipboyArray_Clear(Cls* self)
+extern "C" void PipboyArray_Clear(PipboyArray* self)
 {
     uint32_t i = 0;
-    if (self->count > 0) {
+    if (self->Elements_iSize > 0) {
         do {
-            void* item = self->data[i];
+            void* item = self->Elements_pBuffer[i];
             int v = PipboyValue_GetId(item);
             PipboyArray_RecordRemovedElement(self, v);
             if (item != nullptr) {
@@ -86,10 +86,10 @@ extern "C" void PipboyArray_Clear(Cls* self)
                 reinterpret_cast<void(*)(void*, int)>(vtbl[0])(item, 1);
             }
             ++i;
-        } while (i < self->count);
+        } while (i < self->Elements_iSize);
     }
-    if (self->data != nullptr) {
-        self->count = 0;
+    if (self->Elements_pBuffer != nullptr) {
+        self->Elements_iSize = 0;
     }
 }
 }   // namespace ns_PipboyArray_Clear

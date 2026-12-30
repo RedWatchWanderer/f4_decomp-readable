@@ -18,25 +18,25 @@
 
 // @f4 0x14193cd40
 namespace ns_hkDataWorldCloner_ctor {
-struct Object;
+struct hkDataWorldCloner;
 
-struct Object
+struct hkDataWorldCloner
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    int m18; // +0x18
-    unsigned int m1c; // +0x1c
+    void* m_dstWorld; // +0x0
+    void* m_srcWorld; // +0x8
+    void* m_copied_m_elem; // +0x10
+    int m_copied_m_numElems; // +0x18
+    unsigned int m_copied_m_hashMod; // +0x1c
 };
 
 
-Object* hkDataWorldCloner_ctor(Object* apArg1, void* apArg2, void* apArg3)
+hkDataWorldCloner* hkDataWorldCloner_ctor(hkDataWorldCloner* apArg1, void* apArg2, void* apArg3)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m1c = 0xffffffff;
+    apArg1->m_dstWorld = apArg2;
+    apArg1->m_srcWorld = apArg3;
+    apArg1->m_copied_m_elem = 0;
+    apArg1->m_copied_m_numElems = 0;
+    apArg1->m_copied_m_hashMod = 0xffffffff;
     return apArg1;
 }
 }   // namespace ns_hkDataWorldCloner_ctor
@@ -63,7 +63,7 @@ struct hkDataWorldVtable
     hkDataObject* (*getRoot)(void* world, hkRefCounted** out);
 };
 
-struct LocalHkDataWorld
+struct hkDataWorld
 {
     hkDataWorldVtable* vtable;
 };
@@ -75,7 +75,7 @@ public:
 
 private:
     void* m_dstWorld;
-    const LocalHkDataWorld* m_srcWorld;
+    const hkDataWorld* m_srcWorld;
     uint8_t m_copied[16];
 };
 
@@ -233,16 +233,16 @@ void hkDataWorldCloner::getClassMemberInfos(hkArrayView& dstInfos, hkDataClass c
 namespace ns_hkDataWorldCloner_copySimpleValue_hkDataObject_Value {
 struct Node;
 
-struct Cloner {
+struct hkDataWorldCloner {
     void* m_dstWorld;
     void* m_srcWorld;
     uint8_t m_copied[16];
 };
 
-struct RefObject;
+struct hkDataObjectImpl;
 
 struct Vtable {
-    void (*Release)(RefObject*, int);
+    void (*Release)(hkDataObjectImpl*, int);
     void* unk08;
     void* unk10;
     void* unk18;
@@ -253,31 +253,31 @@ struct Vtable {
     void* unk40;
     void* unk48;
     void* unk50;
-    void* (*unk58)(RefObject*, void*);
-    int (*unk60)(RefObject*, void*);
-    RefObject* (*unk68)(RefObject*, void*);
-    void* (*unk70)(RefObject*, void*, int);
-    float (*unk78)(RefObject*, void*);
+    void* (*unk58)(hkDataObjectImpl*, void*);
+    int (*unk60)(hkDataObjectImpl*, void*);
+    hkDataObjectImpl* (*unk68)(hkDataObjectImpl*, void*);
+    void* (*unk70)(hkDataObjectImpl*, void*, int);
+    float (*unk78)(hkDataObjectImpl*, void*);
     void* unk80;
-    void (*unk88)(RefObject*, void*, int);
-    void (*unk90)(RefObject*, void*, void*, int);
+    void (*unk88)(hkDataObjectImpl*, void*, int);
+    void (*unk90)(hkDataObjectImpl*, void*, void*, int);
     void* unk98;
-    void (*unka0)(RefObject*, void*, float);
-    void (*unka8)(RefObject*, void*, void*);
+    void (*unka0)(hkDataObjectImpl*, void*, float);
+    void (*unka8)(hkDataObjectImpl*, void*, void*);
     void* unkb0;
-    void (*unkb8)(RefObject*, void*, RefObject*);
+    void (*unkb8)(hkDataObjectImpl*, void*, hkDataObjectImpl*);
 };
 
-struct RefObject {
+struct hkDataObjectImpl {
     Vtable* vtable;
     uint16_t count;
     uint8_t unk0a[2];
-    uint32_t refCount;
+    uint32_t m_count;
 };
 
-struct DataHandle {
-    RefObject* unk00;
-    void* unk08;
+struct hkDataObject_Value {
+    hkDataObjectImpl* m_impl;
+    void* m_handle;
 };
 
 struct TypeInfo {
@@ -294,62 +294,62 @@ struct Context;
 
 uint64_t hkDataObject_Value_getType(Context* src);
 int hkTypeManager_Type_getTupleSize(Node*);
-DataHandle* hkDataWorldCloner_copyObject(Cloner* cloner, DataHandle* result,
-                                    RefObject** object);
+hkDataObject_Value* hkDataWorldCloner_copyObject(hkDataWorldCloner* cloner, hkDataObject_Value* result,
+                                    hkDataObjectImpl** object);
 
-static inline void AddRef(RefObject* object) {
+static inline void AddRef(hkDataObjectImpl* object) {
     ++object->count;
-    ++object->refCount;
+    ++object->m_count;
 }
 
-static inline void ReleaseRef(RefObject* object) {
+static inline void ReleaseRef(hkDataObjectImpl* object) {
     if (!object)
         return;
     object->count += static_cast<uint16_t>(-1);
-    if (--object->refCount == 0)
+    if (--object->m_count == 0)
         object->vtable->Release(object, 1);
 }
 
 // src: PC_PDB_2019 0x14193e1f0
-void hkDataWorldCloner_copySimpleValue_hkDataObject_Value(Cloner* cloner, DataHandle* dst, DataHandle* src)
+void hkDataWorldCloner_copySimpleValue_hkDataObject_Value(hkDataWorldCloner* cloner, hkDataObject_Value* dst, hkDataObject_Value* src)
 {
     Type* type = (Type*)hkDataObject_Value_getType((Context*)src);
     switch (type->code) {
     case 2:
     case 4: {
-        int value = src->unk00->vtable->unk60(src->unk00, src->unk08);
-        dst->unk00->vtable->unk88(dst->unk00, dst->unk08, value);
+        int value = src->m_impl->vtable->unk60(src->m_impl, src->m_handle);
+        dst->m_impl->vtable->unk88(dst->m_impl, dst->m_handle, value);
         break;
     }
     case 3: {
-        float value = src->unk00->vtable->unk78(src->unk00, src->unk08);
-        dst->unk00->vtable->unka0(dst->unk00, dst->unk08, value);
+        float value = src->m_impl->vtable->unk78(src->m_impl, src->m_handle);
+        dst->m_impl->vtable->unka0(dst->m_impl, dst->m_handle, value);
         break;
     }
     case 9: {
         if (type->unk08->value == 3) {
             uint32_t kind = hkTypeManager_Type_getTupleSize((Node*)type);
-            void* member = src->unk00->vtable->unk70(src->unk00, src->unk08, static_cast<int>(kind));
+            void* member = src->m_impl->vtable->unk70(src->m_impl, src->m_handle, static_cast<int>(kind));
             uint32_t kind2 = hkTypeManager_Type_getTupleSize((Node*)type);
-            dst->unk00->vtable->unk90(dst->unk00, dst->unk08, member, static_cast<int>(kind2));
+            dst->m_impl->vtable->unk90(dst->m_impl, dst->m_handle, member, static_cast<int>(kind2));
         }
         break;
     }
     case 6:
     case 7: {
-        RefObject* held = src->unk00->vtable->unk68(src->unk00, src->unk08);
+        hkDataObjectImpl* held = src->m_impl->vtable->unk68(src->m_impl, src->m_handle);
         if (held)
             AddRef(held);
-        DataHandle result;
-        DataHandle* copied = hkDataWorldCloner_copyObject(cloner, &result, &held);
-        dst->unk00->vtable->unkb8(dst->unk00, dst->unk08, copied->unk00);
-        ReleaseRef(result.unk00);
+        hkDataObject_Value result;
+        hkDataObject_Value* copied = hkDataWorldCloner_copyObject(cloner, &result, &held);
+        dst->m_impl->vtable->unkb8(dst->m_impl, dst->m_handle, copied->m_impl);
+        ReleaseRef(result.m_impl);
         ReleaseRef(held);
         break;
     }
     case 5: {
-        void* pointer = src->unk00->vtable->unk58(src->unk00, src->unk08);
-        dst->unk00->vtable->unka8(dst->unk00, dst->unk08, pointer);
+        void* pointer = src->m_impl->vtable->unk58(src->m_impl, src->m_handle);
+        dst->m_impl->vtable->unka8(dst->m_impl, dst->m_handle, pointer);
         break;
     }
     default:
@@ -694,7 +694,7 @@ public:
 extern char hkContainerHeapAllocator_s_alloc;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Object {
+struct Cinfo {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -724,7 +724,7 @@ struct TlsBlock {
     TlsWorker* worker;
 };
 
-Object* hkDataClass_Cinfo_scalar_deleting_dtor(Object* object, int flag)
+Cinfo* hkDataClass_Cinfo_scalar_deleting_dtor(Cinfo* object, int flag)
 {
     int32_t count = object->count;
     object->field20 = 0;

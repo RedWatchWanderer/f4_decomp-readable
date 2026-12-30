@@ -29,7 +29,7 @@
 
 // @f4 0x141cff910
 namespace ns_BSCombinedTriShape_TextureArrayDescription_Initialize {
-struct CountTable {
+struct TextureArrayDescription {
     void BSCombinedTriShape_TextureArrayDescription_Initialize(uint32_t count);
     void BSStaticArray_unsigned_int_SetSize();
 
@@ -41,7 +41,7 @@ struct CountTable {
 };
 
 // Resets the table and zeroes the first count entries.
-void CountTable::BSCombinedTriShape_TextureArrayDescription_Initialize(uint32_t count) {
+void TextureArrayDescription::BSCombinedTriShape_TextureArrayDescription_Initialize(uint32_t count) {
     BSStaticArray_unsigned_int_SetSize();
     for (uint32_t i = 0; i < count; ++i) {
         counts[i] = 0;
@@ -271,19 +271,19 @@ void BSCombinedTriShape_LoadBinary(BSCombinedTriShape*)
 
 // @f4 0x141cffd30
 namespace ns_BSCombinedTriShape_LinkObject {
-struct Object;
-struct Type1_1f0;
+struct BSCombinedTriShape;
+struct CombineObjectsMaterialHandle;
 
-struct Object
+struct BSCombinedTriShape
 {
 	char pad00[0x1e8];
-	unsigned __int64 u1e8;
-	Type1_1f0* p1f0;
-	unsigned int u1f8;
-	unsigned int u1fc;
+	unsigned __int64 pMaterialData;
+	CombineObjectsMaterialHandle* pLocalMaterialData;
+	unsigned int uiNumObjects;
+	unsigned int uiMaterialSize;
 };
 
-struct Type1_1f0
+struct CombineObjectsMaterialHandle
 {
 	char pad00[0x8];
 	unsigned __int64 u8;
@@ -293,12 +293,12 @@ extern char BSGraphics_gRenderer[];
 void BSTriShape_LinkObject();
 unsigned __int64 BSGraphics_Renderer_CreateStructuredBuffer(void*, unsigned int, unsigned int, unsigned char, unsigned char, unsigned __int64, unsigned char, unsigned char);
 
-void BSCombinedTriShape_LinkObject(Object* apThis)
+void BSCombinedTriShape_LinkObject(BSCombinedTriShape* apThis)
 {
 	BSTriShape_LinkObject();
-	unsigned __int64 createStructuredBuffer = BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, apThis->u1fc, apThis->u1f8, 1, 1, apThis->p1f0->u8, 0, 0);
+	unsigned __int64 createStructuredBuffer = BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, apThis->uiMaterialSize, apThis->uiNumObjects, 1, 1, apThis->pLocalMaterialData->u8, 0, 0);
 	unsigned __int64 v0 = createStructuredBuffer;
-	apThis->u1e8 = v0;
+	apThis->pMaterialData = v0;
 }
 }   // namespace ns_BSCombinedTriShape_LinkObject
 
@@ -345,10 +345,10 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class Object_BSCombinedTriShape_ctor
+class NiObject
 {
 public:
-    Object_BSCombinedTriShape_ctor() throw();
+    NiObject() throw();
 
     static void* operator new(size_t size) throw()
     {
@@ -360,10 +360,10 @@ public:
     char data[0x220];
 };
 
-Object_BSCombinedTriShape_ctor* BSCombinedTriShape_CreateObject()
+NiObject* BSCombinedTriShape_CreateObject()
 {
     ScopedMemoryContext context(0x3b);
-    return new Object_BSCombinedTriShape_ctor;
+    return new NiObject;
 }
 }   // namespace ns_BSCombinedTriShape_CreateObject
 
@@ -416,26 +416,26 @@ CombinedTriShape* CombinedTriShape::Ctor() {
 
 // @f4 0x141d004f0
 namespace ns_BSCombinedTriShape_SetTextureFileName {
-struct Element
+struct BSFixedString
 {
-    void* data;
+    void* pData;
 };
 
 struct Bucket
 {
     uint64_t pad;
-    Element* items;   // 0x08
+    BSFixedString* items;   // 0x08
 };
 
-struct Owner
+struct BSCombinedTriShape
 {
     char pad[0x170];
     Bucket* buckets[1];   // 0x170
 };
 
-void BSFixedString_operator_assign(Element* self, const Element* source) throw();
+void BSFixedString_operator_assign(BSFixedString* self, const BSFixedString* source) throw();
 
-void BSCombinedTriShape_SetTextureFileName(Owner* self, uint32_t bucket, uint32_t index, const Element* source)
+void BSCombinedTriShape_SetTextureFileName(BSCombinedTriShape* self, uint32_t bucket, uint32_t index, const BSFixedString* source)
 {
     BSFixedString_operator_assign(&self->buckets[bucket]->items[index], source);
 }
@@ -614,18 +614,18 @@ void BSGraphics_Renderer_WriteToStructuredBuffer(void* a, void* b, void* c, int 
 
 extern char BSGraphics_gRenderer[];
 
-struct Target {
+struct BSCombinedTriShape {
     char pad0[0x1d8];
-    void* field1;   // +0x1d8
-    void* field2;   // +0x1e0
+    void* pCombinedData;   // +0x1d8
+    void* pDynamicData;   // +0x1e0
     char pad1[0x10];
-    int field3;     // +0x1f8
+    int uiNumObjects;     // +0x1f8
 };
 
 // BSCombinedTriShape_SetupCombinedData
-void BSCombinedTriShape_SetupCombinedData(Target* self) {
+void BSCombinedTriShape_SetupCombinedData(BSCombinedTriShape* self) {
     BSCombinedTriShape_UpdateCPUWorldBuffer(self);
-    BSGraphics_Renderer_WriteToStructuredBuffer(BSGraphics_gRenderer, self->field2, self->field1, 100, self->field3);
+    BSGraphics_Renderer_WriteToStructuredBuffer(BSGraphics_gRenderer, self->pDynamicData, self->pCombinedData, 100, self->uiNumObjects);
 }
 }   // namespace ns_BSCombinedTriShape_SetupCombinedData
 
@@ -724,24 +724,24 @@ struct Record5C
     unsigned char pad00[0x5c];
 };
 
-struct BlockTrailer
+struct CombineObjectsMaterialHandle
 {
-    uint32_t count;
+    uint32_t uiRefCount;
     uint32_t pad04;
-    void* blockStart;
+    void* Data;
 };
 
-BlockTrailer* BSCombinedTriShapeUtil_CreateLocalMaterialData(uint32_t a_count)
+CombineObjectsMaterialHandle* BSCombinedTriShapeUtil_CreateLocalMaterialData(uint32_t a_count)
 {
     if (MemoryManager_Instance_uiinitFence.state != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     uint64_t count = a_count;
     Record5C* records = static_cast<Record5C*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * sizeof(Record5C) + sizeof(BlockTrailer), 0x10, true));
-    BlockTrailer* trailer = reinterpret_cast<BlockTrailer*>(&records[count]);
-    trailer->count = 1;
-    trailer->blockStart = records;
+        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * sizeof(Record5C) + sizeof(CombineObjectsMaterialHandle), 0x10, true));
+    CombineObjectsMaterialHandle* trailer = reinterpret_cast<CombineObjectsMaterialHandle*>(&records[count]);
+    trailer->uiRefCount = 1;
+    trailer->Data = records;
     return trailer;
 }
 }   // namespace ns_BSCombinedTriShapeUtil_CreateLocalMaterialData
@@ -754,18 +754,18 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
 
-struct Shared
+struct CombineObjectsMaterialHandle
 {
     volatile long refCount;
     uint32_t pad;
-    void* data;
+    void* Data;
 };
 
-void BSCombinedTriShapeUtil_DecRef(Shared* self)
+void BSCombinedTriShapeUtil_DecRef(CombineObjectsMaterialHandle* self)
 {
     if (_InterlockedDecrement(&self->refCount) == 0)
     {
-        void* data = self->data;
+        void* data = self->Data;
         if (data)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1941,19 +1941,19 @@ int BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_QAllocSize(const
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_BSCombinedTriShape {
 class MemoryManager;
 
-struct ReferencedResourceStorag {
+struct TextureFileNameArray {
     volatile long referenceCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void BSCombinedTriShape_TextureFileNameArray_dtor(ReferencedResourceStorag* resource);
+void BSCombinedTriShape_TextureFileNameArray_dtor(TextureFileNameArray* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ReferencedResourceStorag* resource)
+void ReleaseReferencedResourceStorage(TextureFileNameArray* resource)
 {
     if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
         BSCombinedTriShape_TextureFileNameArray_dtor(resource);

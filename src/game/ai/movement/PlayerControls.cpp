@@ -281,10 +281,10 @@ struct BSFixedString
     const char* data;
 };
 
-struct MenuName
+struct ToggleRunHandler
 {
     const char* name;
-    uint8_t opening;
+    uint8_t InputEventHandlingEnabled;
 };
 
 struct ButtonEvent
@@ -302,7 +302,7 @@ struct ButtonEvent
     uint64_t field38;
 };
 
-struct EventDispatcher
+struct ActivateHandler
 {
     virtual void unk00();
     virtual void unk08();
@@ -320,10 +320,10 @@ struct PlayerControls
     uint8_t field00[0x78];
     uint8_t field78;
     uint8_t field79[0x18f];
-    MenuName* pToggleRunHandler;
-    EventDispatcher* pActivateHandler;
+    ToggleRunHandler* pToggleRunHandler;
+    ActivateHandler* pActivateHandler;
 
-    int ProcessEvent(const MenuName& arEvent, void* source);
+    int ProcessEvent(const ToggleRunHandler& arEvent, void* source);
 };
 
 extern void* pPlayer_2;
@@ -347,10 +347,10 @@ extern "C" void BSFixedString_operator_assign(BSFixedString* string, const void*
 extern "C" void BSFixedString_dtor(BSFixedString* string);
 
 // src: PC_PDB_2019 0x140f42820
-int PlayerControls::ProcessEvent(const MenuName& arEvent, void*)
+int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
 {
     BSFixedString* dialogueMenu = InterfaceStrings_QDialogueMenu();
-    if (arEvent.name == dialogueMenu->data && arEvent.opening != 0)
+    if (arEvent.name == dialogueMenu->data && arEvent.InputEventHandlingEnabled != 0)
     {
         if (Actor_GetWantSprinting(pPlayer_2))
             PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x37, 2);
@@ -392,7 +392,7 @@ int PlayerControls::ProcessEvent(const MenuName& arEvent, void*)
 
     BSFixedString* sitWaitMenu = InterfaceStrings_QSitWaitMenu();
     if (arEvent.name == sitWaitMenu->data)
-        pToggleRunHandler->opening = (arEvent.opening == 0);
+        pToggleRunHandler->InputEventHandlingEnabled = (arEvent.InputEventHandlingEnabled == 0);
     return 0;
 }
 }   // namespace ns_PlayerControls_ProcessEvent_MenuOpenCloseEvent
@@ -473,15 +473,15 @@ struct ControlsInputHandlerView {
 };
 
 // src: reasoned layout from this function: the event (its byte at +0xB8)
-struct PlayerControlsEventView {
+struct QuickContainerStateEvent {
     uint8_t unk00[0xb8];
-    bool enable;  // B8
+    bool OptionalValue_hasValue;  // B8
 };
 
 extern BSReadWriteLock nsPlayerControls_HeldStateHandlerArrayLock;  // guards the player's input handlers
 
 // src: RTTI (.?AVPlayerControls@@); fields from this function
-struct PlayerControlsView {
+struct PlayerControls {
     void* vtable;
     void* unk08;
     void* unk10;
@@ -494,19 +494,19 @@ struct PlayerControlsView {
     void* unk48;
     void* unk50;
     ControlsInputHandlerView** handlers;  // 58 (BSTArray data)
-    uint32_t handlerCapacity;             // 60
-    uint32_t unk64;
-    uint32_t handlerCount;                // 68
+    uint32_t Data_PrevMoveVec_y;             // 60
+    uint32_t Data_PrevLookVec_x;
+    uint32_t Data_PrevLookVec_y;                // 68
 };
 
 // src: modding community (BSTEventSink::ProcessEvent, slot 1) and RTTI (PlayerControls). Under the handlers' read
 // lock, sets every input handler's flag at +0x18 from the event; continues the event (0).
-int ProcessEvent(PlayerControlsView* controls, const PlayerControlsEventView& event, void* source)
+int ProcessEvent(PlayerControls* controls, const QuickContainerStateEvent& event, void* source)
 {
-    bool enable = event.enable;
+    bool enable = event.OptionalValue_hasValue;
     BSAutoReadLock locker(&nsPlayerControls_HeldStateHandlerArrayLock);
-    ControlsInputHandlerView** it = controls->handlerCount == 0 ? 0 : controls->handlers;
-    ControlsInputHandlerView** end = controls->handlerCount == 0 ? 0 : controls->handlers + controls->handlerCount;
+    ControlsInputHandlerView** it = controls->Data_PrevLookVec_y == 0 ? 0 : controls->handlers;
+    ControlsInputHandlerView** end = controls->Data_PrevLookVec_y == 0 ? 0 : controls->handlers + controls->Data_PrevLookVec_y;
     for (; it != end; ++it) {
         (*it)->enabled = enable;
     }
@@ -743,32 +743,32 @@ struct PendingEntry {
 };
 
 // The owner of the list.  src: reasoned name
-struct PendingOwner {
+struct PlayerControls {
     uint8_t m_pad000[0x8d];
-    uint8_t m_uc8d;             // +0x08d
+    uint8_t Data_bSetupHeldStatesForRelease;             // +0x08d
     uint8_t m_pad8e[0x1a];      // +0x08e
-    PendingEntry** m_ppA8;      // +0x0a8
+    PendingEntry** HeldStateHandlersA_pBuffer;      // +0x0a8
     uint8_t m_padB0[0x08];      // +0x0b0
-    uint32_t m_uiB8;            // +0x0b8
+    uint32_t HeldStateHandlersA_iSize;            // +0x0b8
     uint8_t m_padBC[0x194];     // +0x0bc
-    uint8_t m_uc250;            // +0x250
+    uint8_t bNotifyingHandlers;            // +0x250
 };
 
 // Marks every queued entry that is pending as touched.
 // src: reasoned name
-void PlayerControls_SetupHeldStatesForForceRelease(PendingOwner* self)
+void PlayerControls_SetupHeldStatesForForceRelease(PlayerControls* self)
 {
-    if (self->m_uc250 == 0)
+    if (self->bNotifyingHandlers == 0)
     {
         BSSpinLock* pLock = &nsPlayerControls_HeldStateHandlerArrayLock;
         BSReadWriteLock_LockForRead(pLock);
 
         PendingEntry** pEnd = NULL;
         PendingEntry** pBegin = NULL;
-        if (self->m_uiB8 != 0)
-            pBegin = self->m_ppA8;
-        if (self->m_uiB8 != 0)
-            pEnd = self->m_ppA8 + self->m_uiB8;
+        if (self->HeldStateHandlersA_iSize != 0)
+            pBegin = self->HeldStateHandlersA_pBuffer;
+        if (self->HeldStateHandlersA_iSize != 0)
+            pEnd = self->HeldStateHandlersA_pBuffer + self->HeldStateHandlersA_iSize;
 
         for (PendingEntry** p = pBegin; p != pEnd; ++p)
         {
@@ -781,7 +781,7 @@ void PlayerControls_SetupHeldStatesForForceRelease(PendingOwner* self)
         return;
     }
 
-    self->m_uc8d = 1;
+    self->Data_bSetupHeldStatesForRelease = 1;
 }
 }   // namespace ns_PlayerControls_SetupHeldStatesForForceRelease
 
@@ -817,43 +817,43 @@ void PlayerControls_ClearTogglePOV_Object::PlayerControls_ClearTogglePOV()
 
 // @f4 0x140f437d0
 namespace ns_PlayerControls_SetCameraAutoRotation {
-struct Object;
+struct PlayerControls;
 
-struct Object
+struct PlayerControls
 {
 	char pad00[0x254];
-	float f254;
-	float f258;
+	float CameraAutoRotationX;
+	float CameraAutoRotationY;
 };
 
-void PlayerControls_SetCameraAutoRotation(Object* apThis, float afArg1, float afArg2)
+void PlayerControls_SetCameraAutoRotation(PlayerControls* apThis, float afArg1, float afArg2)
 {
-	apThis->f254 = afArg1;
-	apThis->f258 = afArg2;
+	apThis->CameraAutoRotationX = afArg1;
+	apThis->CameraAutoRotationY = afArg2;
 }
 }   // namespace ns_PlayerControls_SetCameraAutoRotation
 
 // @f4 0x140f43bf0
 namespace ns_PlayerControls_ResetRightAttackHeldSeconds {
 // The part's setting at +0x60.  src: reasoned name
-struct Part {
+struct AttackBlockHandler {
     char unknown000[0x60];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x220.  src: reasoned name
-struct Owner {
+struct PlayerControls {
     char unknown000[0x220];
-    Part* part;
+    AttackBlockHandler* pAttackHandler;
 
     void PlayerControls_ResetRightAttackHeldSeconds();
 };
 
 // Sets the part's setting to 3212836864, if there is a part.
-void Owner::PlayerControls_ResetRightAttackHeldSeconds()
+void PlayerControls::PlayerControls_ResetRightAttackHeldSeconds()
 {
-    if (part)
-        part->setting = 3212836864;
+    if (pAttackHandler)
+        pAttackHandler->setting = 3212836864;
 }
 }   // namespace ns_PlayerControls_ResetRightAttackHeldSeconds
 
@@ -865,21 +865,21 @@ struct Member {
 };
 
 // The part's value at +0x60.  src: reasoned name
-struct Part {
+struct AttackBlockHandler {
     char unknown000[0x60];
     float value;
 };
 
 // An object with an optional part at +0x220.  src: reasoned name
-struct Owner {
+struct PlayerControls {
     char unknown000[0x220];
-    Part* part;
+    AttackBlockHandler* part;
 
     float PlayerControls_GetRightAttackHeldSeconds() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::PlayerControls_GetRightAttackHeldSeconds() const
+float PlayerControls::PlayerControls_GetRightAttackHeldSeconds() const
 {
     return part ? part->value : -1.0f;
 }
@@ -893,21 +893,21 @@ struct Member {
 };
 
 // The part's value at +0x64.  src: reasoned name
-struct Part {
+struct AttackBlockHandler {
     char unknown000[0x64];
     float value;
 };
 
 // An object with an optional part at +0x220.  src: reasoned name
-struct Owner {
+struct PlayerControls {
     char unknown000[0x220];
-    Part* part;
+    AttackBlockHandler* part;
 
     float PlayerControls_GetRightAttackLastHeldSeconds() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::PlayerControls_GetRightAttackLastHeldSeconds() const
+float PlayerControls::PlayerControls_GetRightAttackLastHeldSeconds() const
 {
     return part ? part->value : -1.0f;
 }
@@ -958,10 +958,10 @@ public:
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 
 // Holds the handles of one collection.  src: reasoned name
-class EntryCollection {
+class PlayerControls {
 public:
     uint8_t unk0000[0x1C0];   // 0x000, fields this function does not touch
-    IdArray ids;              // 0x1C0
+    IdArray ActionInterestedActorA;              // 0x1C0
     BSSpinLock lock;          // 0x1D8
 };
 
@@ -997,11 +997,11 @@ public:
     }
 };
 
-void PlayerControls_RegisterActor(EntryCollection* collection, uint32_t const& id)
+void PlayerControls_RegisterActor(PlayerControls* collection, uint32_t const& id)
 {
     LockScope scope;
     scope.Enter(collection->lock);
-    collection->ids.Append(id);
+    collection->ActionInterestedActorA.Append(id);
     scope.Leave();
 }
 }   // namespace ns_PlayerControls_RegisterActor
@@ -1180,21 +1180,21 @@ void PlayerControls_FinishLoadGame(void* self) { ((fields::PlayerControls *)self
 
 // @f4 0x140f43ff0
 namespace ns_PlayerControls_Revert {
-struct Object;
-class Type1_1f0;
-class Type2_220;
-class Type3_228;
+struct PlayerControls;
+class SprintHandler;
+class AttackBlockHandler;
+class RunHandler;
 
-struct Object
+struct PlayerControls
 {
 	char pad00[0x1f0];
-	Type1_1f0* p1f0;
+	SprintHandler* pSprintHandler;
 	char pad1f8[0x28];
-	Type2_220* p220;
-	Type3_228* p228;
+	AttackBlockHandler* pAttackHandler;
+	RunHandler* pRunHandler;
 };
 
-class Type1_1f0
+class SprintHandler
 {
 
 public:
@@ -1212,7 +1212,7 @@ public:
 	virtual void V11(unsigned int);
 };
 
-class Type2_220
+class AttackBlockHandler
 {
 
 public:
@@ -1230,7 +1230,7 @@ public:
 	virtual void V11(unsigned int);
 };
 
-class Type3_228
+class RunHandler
 {
 
 public:
@@ -1248,11 +1248,11 @@ public:
 	virtual void V11(unsigned int);
 };
 
-void PlayerControls_Revert(Object* apThis)
+void PlayerControls_Revert(PlayerControls* apThis)
 {
-	apThis->p1f0->V11(0);
-	apThis->p220->V11(0);
-	apThis->p228->V11(0);
+	apThis->pSprintHandler->V11(0);
+	apThis->pAttackHandler->V11(0);
+	apThis->pRunHandler->V11(0);
 }
 }   // namespace ns_PlayerControls_Revert
 
@@ -1408,20 +1408,20 @@ struct GameState {
 };
 extern GameState* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
-struct PauseMenuCheck {
+struct PlayerControls {
     bool PlayerControls_ShouldProcessPlayerInput();
 
     uint8_t unk00[0x251];
-    bool checkMenu;
+    bool bBlockPlayerInput;
 };
 
 // True when the menu may open now.
-bool PauseMenuCheck::PlayerControls_ShouldProcessPlayerInput() {
+bool PlayerControls::PlayerControls_ShouldProcessPlayerInput() {
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (queue->pending > 0) {
         return false;
     }
-    if (checkMenu && !UI_GetMenuOpen_BSFixedString(queue, InterfaceStrings_QScopeMenu())) {
+    if (bBlockPlayerInput && !UI_GetMenuOpen_BSFixedString(queue, InterfaceStrings_QScopeMenu())) {
         return false;
     }
     if (PlayerCharacter_GetAIControlledFromPosition(pPlayer_2)) {
@@ -1707,19 +1707,19 @@ namespace ns_PlayerControls_lambda_165fdcca_helper_func_cdecl {
 extern "C" void* pPlayer_2;
 extern "C" bool Actor_IsAttacking(void* self, uint32_t value);
 
-struct Cls {
-    void* ptr;
+struct EquippedWeapon {
+    void* Item_pObject;
     uint8_t unk08[0x10];
-    uint32_t unk18;
+    uint32_t EquipIndex;
 };
 
-extern "C" int PlayerControls_lambda_165fdcca_helper_func_cdecl(Cls* self)
+extern "C" int PlayerControls_lambda_165fdcca_helper_func_cdecl(EquippedWeapon* self)
 {
-    void* p = self->ptr;
+    void* p = self->Item_pObject;
     if (p != nullptr) {
         uint8_t v = *(static_cast<uint8_t*>(p) + 0x2cf);
         if (v == 0xa || v == 0xb) {
-            if (Actor_IsAttacking(pPlayer_2, self->unk18)) {
+            if (Actor_IsAttacking(pPlayer_2, self->EquipIndex)) {
                 return 0;
             }
         }
@@ -2771,7 +2771,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_e75f3b23(void* object, FlagValue f
 // @f4 0x140f473b0
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_165fdcca {
 // Stand-in (Q5 flagged until include/ has the class).
-class Rel {
+class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
@@ -2782,11 +2782,11 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1e2adfbd(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_165fdcca(Rel* self, void* arFunctor)
+int AIProcess_ForEachEquippedWeapon_lambda_165fdcca(AIProcess* self, void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
@@ -2988,11 +2988,11 @@ LockedLists140F47670::LockedLists140F47670() : flag(false)
 
 // @f4 0x140f47790
 namespace ns_AttackBlockHandler_ctor {
-class BSFixedString_ctor_
+class BSFixedString
 {
 public:
-    BSFixedString_ctor_(void* arg) throw();
-    const char* data;
+    BSFixedString(void* arg) throw();
+    const char* pData;
 };
 
 class AttackBlockHandler
@@ -3009,7 +3009,7 @@ public:
     bool b21;                    // 0x20
     char pad22[6];
     void* ptr28;                        // 0x28
-    BSFixedString_ctor_ name;   // 0x30
+    BSFixedString name;   // 0x30
     void* ptr38;
     void* ptr40;
     void* ptr48;
@@ -3032,24 +3032,24 @@ AttackBlockHandler::AttackBlockHandler(void* o)
 
 // @f4 0x140f47930
 namespace ns_PlayerControlsData_ctor {
-struct Object;
+struct PlayerControlsData;
 
-struct Object
+struct PlayerControlsData
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    float m28; // +0x28
-    float m2c; // +0x2c
-    float m30; // +0x30
-    float m34; // +0x34
-    float m38; // +0x38
-    float m3c; // +0x3c
+    void* MoveInputVec; // +0x0
+    void* LookInputVec; // +0x8
+    void* LookInputVecNormalized; // +0x10
+    void* PrevMoveVec; // +0x18
+    void* PrevLookVec; // +0x20
+    float RotationSpeedSpring_Position_x; // +0x28
+    float RotationSpeedSpring_Position_y; // +0x2c
+    float RotationSpeedSpring_Position_z; // +0x30
+    float RotationSpeedSpring_Velocity_x; // +0x34
+    float RotationSpeedSpring_Velocity_y; // +0x38
+    float RotationSpeedSpring_Velocity_z; // +0x3c
     __int64 m40; // +0x40
-    uint8_t m48;
-    uint8_t m48_hi; // +0x48
+    uint8_t bCheckHeldStates;
+    uint8_t bSetupHeldStatesForRelease; // +0x48
 };
 
 extern float NiPoint3_INFINITY_POINT3;
@@ -3060,77 +3060,77 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern void* NiPoint2_ZERO;
 
-Object* PlayerControlsData_ctor(Object* apArg1)
+PlayerControlsData* PlayerControlsData_ctor(PlayerControlsData* apArg1)
 {
-    apArg1->m0 = NiPoint2_ZERO;
-    apArg1->m8 = NiPoint2_ZERO;
-    apArg1->m10 = NiPoint2_ZERO;
-    apArg1->m18 = NiPoint2_ZERO;
-    apArg1->m20 = NiPoint2_ZERO;
-    apArg1->m28 = NiPoint3_ZERO;
-    apArg1->m2c = NiPoint3_ZERO_y;
-    apArg1->m30 = NiPoint3_ZERO_z;
-    apArg1->m34 = NiPoint3_ZERO;
-    apArg1->m38 = NiPoint3_ZERO_y;
-    (&apArg1->m3c)[0] = NiPoint3_ZERO_z;
+    apArg1->MoveInputVec = NiPoint2_ZERO;
+    apArg1->LookInputVec = NiPoint2_ZERO;
+    apArg1->LookInputVecNormalized = NiPoint2_ZERO;
+    apArg1->PrevMoveVec = NiPoint2_ZERO;
+    apArg1->PrevLookVec = NiPoint2_ZERO;
+    apArg1->RotationSpeedSpring_Position_x = NiPoint3_ZERO;
+    apArg1->RotationSpeedSpring_Position_y = NiPoint3_ZERO_y;
+    apArg1->RotationSpeedSpring_Position_z = NiPoint3_ZERO_z;
+    apArg1->RotationSpeedSpring_Velocity_x = NiPoint3_ZERO;
+    apArg1->RotationSpeedSpring_Velocity_y = NiPoint3_ZERO_y;
+    (&apArg1->RotationSpeedSpring_Velocity_z)[0] = NiPoint3_ZERO_z;
     apArg1->m40 = 0x3f800000;
-    apArg1->m48 = 0x0; apArg1->m48_hi = 0x0;
-    apArg1->m28 = NiPoint3_INFINITY_POINT3;
-    apArg1->m2c = NiPoint3_INFINITY_POINT3_y;
-    apArg1->m30 = NiPoint3_INFINITY_POINT3_z;
+    apArg1->bCheckHeldStates = 0x0; apArg1->bSetupHeldStatesForRelease = 0x0;
+    apArg1->RotationSpeedSpring_Position_x = NiPoint3_INFINITY_POINT3;
+    apArg1->RotationSpeedSpring_Position_y = NiPoint3_INFINITY_POINT3_y;
+    apArg1->RotationSpeedSpring_Position_z = NiPoint3_INFINITY_POINT3_z;
     return apArg1;
 }
 }   // namespace ns_PlayerControlsData_ctor
 
 // @f4 0x140f479f0
 namespace ns_PlayerInputHandler_ctor {
-struct Object;
+struct PlayerInputHandler;
 
-struct Object
+struct PlayerInputHandler
 {
 	void** pVtable;
-	unsigned char u8;
+	unsigned char InputEventHandlingEnabled;
 	char pad09[0x7];
-	unsigned __int64 u10;
-	unsigned char u18;
+	unsigned __int64 rData;
+	unsigned char InQuickContainer;
 };
 
 extern void* PlayerInputHandler_vftable[];
 
-Object* PlayerInputHandler_ctor(Object* apThis, unsigned __int64 auiArg1)
+PlayerInputHandler* PlayerInputHandler_ctor(PlayerInputHandler* apThis, unsigned __int64 auiArg1)
 {
-	apThis->u8 = 1;
-	apThis->u10 = auiArg1;
+	apThis->InputEventHandlingEnabled = 1;
+	apThis->rData = auiArg1;
 	apThis->pVtable = PlayerInputHandler_vftable;
-	apThis->u18 = 0;
+	apThis->InQuickContainer = 0;
 	return apThis;
 }
 }   // namespace ns_PlayerInputHandler_ctor
 
 // @f4 0x140f47a10
 namespace ns_ReadyWeaponHandler_ctor {
-struct Object;
+struct ReadyWeaponHandler;
 
-struct Object
+struct ReadyWeaponHandler
 {
 	void** pVtable;
-	unsigned char u8;
+	unsigned char InputEventHandlingEnabled;
 	char pad09[0x7];
-	unsigned __int64 u10;
-	unsigned char u18;
+	unsigned __int64 rData;
+	unsigned char InQuickContainer;
 	char pad19[0x7];
-	unsigned char u20;
+	unsigned char bActionTaken;
 };
 
 extern void* ReadyWeaponHandler_vftable[];
 
-Object* ReadyWeaponHandler_ctor(Object* apThis, unsigned __int64 auiArg1)
+ReadyWeaponHandler* ReadyWeaponHandler_ctor(ReadyWeaponHandler* apThis, unsigned __int64 auiArg1)
 {
-	apThis->u8 = 1;
-	apThis->u10 = auiArg1;
+	apThis->InputEventHandlingEnabled = 1;
+	apThis->rData = auiArg1;
 	apThis->pVtable = ReadyWeaponHandler_vftable;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->InQuickContainer = 0;
+	apThis->bActionTaken = 0;
 	return apThis;
 }
 }   // namespace ns_ReadyWeaponHandler_ctor
@@ -3171,25 +3171,25 @@ RunHandler::RunHandler(PlayerControlsData* d) : PlayerInputHandler(d), active(fa
 
 // @f4 0x140f47a60
 namespace ns_SneakHandler_ctor {
-struct Object;
+struct SneakHandler;
 
-struct Object
+struct SneakHandler
 {
 	void** pVtable;
-	unsigned char u8;
+	unsigned char InputEventHandlingEnabled;
 	char pad09[0x7];
-	unsigned __int64 u10;
-	unsigned char u18;
+	unsigned __int64 rData;
+	unsigned char InQuickContainer;
 };
 
 extern void* SneakHandler_vftable[];
 
-Object* SneakHandler_ctor(Object* apThis, unsigned __int64 auiArg1)
+SneakHandler* SneakHandler_ctor(SneakHandler* apThis, unsigned __int64 auiArg1)
 {
-	apThis->u8 = 1;
-	apThis->u10 = auiArg1;
+	apThis->InputEventHandlingEnabled = 1;
+	apThis->rData = auiArg1;
 	apThis->pVtable = SneakHandler_vftable;
-	apThis->u18 = 0;
+	apThis->InQuickContainer = 0;
 	return apThis;
 }
 }   // namespace ns_SneakHandler_ctor
@@ -3272,25 +3272,25 @@ TogglePOVHandler::TogglePOVHandler(PlayerControlsData& data) : PlayerInputHandle
 
 // @f4 0x140f47ad0
 namespace ns_ToggleRunHandler_ctor {
-struct Object;
+struct ToggleRunHandler;
 
-struct Object
+struct ToggleRunHandler
 {
 	void** pVtable;
-	unsigned char u8;
+	unsigned char InputEventHandlingEnabled;
 	char pad09[0x7];
-	unsigned __int64 u10;
-	unsigned char u18;
+	unsigned __int64 rData;
+	unsigned char InQuickContainer;
 };
 
 extern void* ToggleRunHandler_vftable[];
 
-Object* ToggleRunHandler_ctor(Object* apThis, unsigned __int64 auiArg1)
+ToggleRunHandler* ToggleRunHandler_ctor(ToggleRunHandler* apThis, unsigned __int64 auiArg1)
 {
-	apThis->u8 = 1;
-	apThis->u10 = auiArg1;
+	apThis->InputEventHandlingEnabled = 1;
+	apThis->rData = auiArg1;
 	apThis->pVtable = ToggleRunHandler_vftable;
-	apThis->u18 = 0;
+	apThis->InQuickContainer = 0;
 	return apThis;
 }
 }   // namespace ns_ToggleRunHandler_ctor
@@ -3430,19 +3430,19 @@ extern "C" void* BSInputEventUser_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" int MemoryManager_Instance_cbuffer;
 
-struct ActivateHandler_dtor_Struct
+struct ActivateHandler
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t rData;
     uint64_t unk18;
     uint64_t unk20;
-    void* unk28;
+    void* spInputLayer;
 };
 
-extern "C" void ActivateHandler_dtor(ActivateHandler_dtor_Struct* self)
+extern "C" void ActivateHandler_dtor(ActivateHandler* self)
 {
-    void* ptr = self->unk28;
+    void* ptr = self->spInputLayer;
     if (ptr != nullptr) {
         if (BSInputEnableLayer_DecRef(ptr) == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3477,19 +3477,19 @@ extern "C" void* BSInputEventUser_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" int MemoryManager_Instance_cbuffer;
 
-struct ActivateHandler_dtor_Struct
+struct TogglePOVHandler
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t rData;
     uint64_t unk18;
     uint64_t unk20;
-    void* unk28;
+    void* spInputLayer;
 };
 
-extern "C" void TogglePOVHandler_dtor(ActivateHandler_dtor_Struct* self)
+extern "C" void TogglePOVHandler_dtor(TogglePOVHandler* self)
 {
-    void* ptr = self->unk28;
+    void* ptr = self->spInputLayer;
     if (ptr != nullptr) {
         if (BSInputEnableLayer_DecRef(ptr) == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3564,15 +3564,15 @@ public:
     uint8_t unk08[0x28];
 };
 
-struct Handler : BSInputEventUser
+struct AttackBlockHandler : BSInputEventUser
 {
-    Handler* AttackBlockHandler_scalar_deleting_dtor(uint32_t flags);
+    AttackBlockHandler* AttackBlockHandler_scalar_deleting_dtor(uint32_t flags);
 
     BSFixedString name; // 0x30
 };
 
 // Deleting destructor: releases the name, runs the base destructor and frees the object when bit 0 is set.
-Handler* Handler::AttackBlockHandler_scalar_deleting_dtor(uint32_t flags)
+AttackBlockHandler* AttackBlockHandler::AttackBlockHandler_scalar_deleting_dtor(uint32_t flags)
 {
     name.BSFixedString_dtor();
     this->BSInputEventUser::~BSInputEventUser();
@@ -4336,7 +4336,7 @@ struct HeldStateHandler
     uint8_t pad00[0x28];
 };
 
-struct BSFixedString_f48870
+struct BSFixedString
 {
     uint8_t pad00[8];
 };
@@ -4354,7 +4354,7 @@ struct AttackBlockHandler
 {
     HeldStateHandler base00;
     uint64_t uiDualAttackStartTime;
-    BSFixedString_f48870 strDebounceEvent;
+    BSFixedString strDebounceEvent;
     POWER_ATTACK_STATE eCheckForPowerAttack;
     uint32_t uiNumPowerAttacks;
     SettingT_INISettingCollection* pInitialDelay;
@@ -4589,9 +4589,9 @@ struct TESObjectREFR {
     BSHandleRefObject handleRef;
 };
 
-struct Menu {
+struct ActivateHandler {
     uint8_t unk00[0x34];
-    bool forced;
+    bool bProcessingLoopingActivate;
 };
 
 struct Settings {
@@ -4608,13 +4608,13 @@ bool BSInputEnableManager_OtherEventEnabled(void* manager, int mode);
 uint32_t* ViewCasterBase_QActivatePickRef(void* source, uint32_t* handle);
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(uint32_t* handle, TESObjectREFR** ref);
 bool TESObjectREFR_IsFurniture(TESObjectREFR* ref);
-void ActivateHandler_HandleNormalActivate(Menu* menu, void* arg);
-void ActivateHandler_HandleLoopingActivate(Menu* menu, void* arg);
+void ActivateHandler_HandleNormalActivate(ActivateHandler* menu, void* arg);
+void ActivateHandler_HandleLoopingActivate(ActivateHandler* menu, void* arg);
 void SendHUDMessage_ShowHUDMessage(void* sound, void* arg1, bool arg2, bool arg3);
 
 // Runs one of two handlers depending on the looked-up reference's state; when the check fails,
 // plays a notification instead if the setting asks for it.
-void ActivateHandler_HandleEvent(Menu* menu, void* arg)
+void ActivateHandler_HandleEvent(ActivateHandler* menu, void* arg)
 {
     if (BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 2)) {
         uint32_t handle;
@@ -4623,7 +4623,7 @@ void ActivateHandler_HandleEvent(Menu* menu, void* arg)
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(playerHandle, &found);
         TESObjectREFR* ref = found;
         bool useAlternate = ref && ref->vtbl->Check188(ref) && !TESObjectREFR_IsFurniture(ref);
-        if (!menu->forced && !useAlternate)
+        if (!menu->bProcessingLoopingActivate && !useAlternate)
             ActivateHandler_HandleNormalActivate(menu, arg);
         else
             ActivateHandler_HandleLoopingActivate(menu, arg);
@@ -4645,25 +4645,25 @@ namespace ns_LookHandler_HandleEvent_MouseMoveEvent {
 // handled field)
 
 // The mouse moved.  src: modding community (InputEvent / MouseMoveEvent layout)
-struct LocalMouseMoveEvent {
+struct MouseMoveEvent {
     uint64_t unk00;    // 00
     uint64_t unk08;    // 08
     uint64_t unk10;    // 10
-    uint64_t unk18;    // 18
-    uint32_t unk20;    // 20
-    uint32_t handled;  // 24: 1 = handled
-    uint64_t unk28;    // 28
-    uint32_t idCode;   // 30
+    uint64_t pNext;    // 18
+    uint32_t uiTimeCode;    // 20
+    uint32_t eHandled;  // 24: 1 = handled
+    uint64_t strUserEvent;    // 28
+    uint32_t iIDCode;   // 30
     uint32_t unk34;    // 34
-    int32_t  x;        // 38: movement in mouse units
-    int32_t  y;        // 3C
+    int32_t  iMouseInputX;        // 38: movement in mouse units
+    int32_t  iMouseInputY;        // 3C
 };
 
 // The player controls' shared input state.  src: modding community (PlayerControlsData)
-struct LocalPlayerControlsData {
-    uint64_t unk00;  // 00
-    float    lookX;  // 08
-    float    lookY;  // 0C
+struct PlayerControlsData {
+    uint64_t MoveInputVec;  // 00
+    float    LookInputVec_x;  // 08
+    float    LookInputVec_y;  // 0C
 };
 
 struct Player {
@@ -4693,23 +4693,23 @@ extern CameraSide* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 // Handles the look controls.  src: RTTI
 class LookHandler {
 public:
-    virtual void HandleEvent(LocalMouseMoveEvent* a_event);
+    virtual void HandleEvent(MouseMoveEvent* a_event);
 
     uint64_t                     unk08;  // 08
-    LocalPlayerControlsData* data;   // 10
+    PlayerControlsData* data;   // 10
 };
 
-void LookHandler::HandleEvent(LocalMouseMoveEvent* a_event)
+void LookHandler::HandleEvent(MouseMoveEvent* a_event)
 {
-    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active && (static_cast<float>(a_event->x) > 0.05f || static_cast<float>(a_event->y) > 0.05f) && pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation() &&
+    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active && (static_cast<float>(a_event->iMouseInputX) > 0.05f || static_cast<float>(a_event->iMouseInputY) > 0.05f) && pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation() &&
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->MenuTopicManager_StopRotation()) {
         pPlayer_2->PlayerCharacter_StopRotation();
     }
     if (!pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation()) {
-        data->lookX = static_cast<float>(a_event->x);
-        data->lookY = -static_cast<float>(a_event->y);
+        data->LookInputVec_x = static_cast<float>(a_event->iMouseInputX);
+        data->LookInputVec_y = -static_cast<float>(a_event->iMouseInputY);
     }
-    a_event->handled = 1;
+    a_event->eHandled = 1;
 }
 }   // namespace ns_LookHandler_HandleEvent_MouseMoveEvent
 
@@ -5464,18 +5464,18 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct ActivateHandler {
     uint8_t unk00[0x28];
-    void* ptr28;
+    void* spInputLayer;
 };
 
-extern "C" void ActivateHandler_ReenableInput(Cls* self)
+extern "C" void ActivateHandler_ReenableInput(ActivateHandler* self)
 {
-    void* p = self->ptr28;
+    void* p = self->spInputLayer;
     if (p == nullptr) {
         return;
     }
-    self->ptr28 = nullptr;
+    self->spInputLayer = nullptr;
     if (BSInputEnableLayer_DecRef(p) != 0) {
         return;
     }
@@ -5638,7 +5638,7 @@ void AttackBlockHandler_SetHeldStateActive_Object::AttackBlockHandler_SetHeldSta
 
 // @f4 0x140f4c5a0
 namespace ns_HeldStateHandler_SetHeldStateActive {
-struct UnknownRecord
+struct HeldStateHandler
 {
     int unk00;
     int unk04;
@@ -5648,17 +5648,17 @@ struct UnknownRecord
     int unk14;
     int unk18;
     int unk1c;
-    unsigned char unk20;
+    unsigned char bHeldStateActive;
 };
-void HeldStateHandler_SetHeldStateActive(UnknownRecord* record, unsigned char value)
+void HeldStateHandler_SetHeldStateActive(HeldStateHandler* record, unsigned char value)
 {
-    record->unk20 = value;
+    record->bHeldStateActive = value;
 }
 }   // namespace ns_HeldStateHandler_SetHeldStateActive
 
 // @f4 0x140f4c5b0
 namespace ns_PlayerInputHandler_SetInQuickContainer {
-struct UnknownRecord
+struct PlayerInputHandler
 {
     int unk00;
     int unk04;
@@ -5666,25 +5666,25 @@ struct UnknownRecord
     int unk0c;
     int unk10;
     int unk14;
-    unsigned char unk18;
+    unsigned char InQuickContainer;
 };
-void PlayerInputHandler_SetInQuickContainer(UnknownRecord* record, unsigned char value)
+void PlayerInputHandler_SetInQuickContainer(PlayerInputHandler* record, unsigned char value)
 {
-    record->unk18 = value;
+    record->InQuickContainer = value;
 }
 }   // namespace ns_PlayerInputHandler_SetInQuickContainer
 
 // @f4 0x140f4c5c0
 namespace ns_BSInputEventUser_SetInputEventHandlingEnabled {
-struct UnknownRecord
+struct BSInputEventUser
 {
     int unk00;
     int unk04;
-    unsigned char unk08;
+    unsigned char InputEventHandlingEnabled;
 };
-void BSInputEventUser_SetInputEventHandlingEnabled(UnknownRecord* record, unsigned char value)
+void BSInputEventUser_SetInputEventHandlingEnabled(BSInputEventUser* record, unsigned char value)
 {
-    record->unk08 = value;
+    record->InputEventHandlingEnabled = value;
 }
 }   // namespace ns_BSInputEventUser_SetInputEventHandlingEnabled
 
@@ -5697,7 +5697,7 @@ void PlayerCharacter_SetLoopingActivateRef(void* self, void* other)
 
 // @f4 0x140f4c5e0
 namespace ns_HeldStateHandler_SetTriggerForceRelease {
-struct UnknownRecord
+struct HeldStateHandler
 {
     int unk00;
     int unk04;
@@ -5707,12 +5707,12 @@ struct UnknownRecord
     int unk14;
     int unk18;
     int unk1c;
-    unsigned char unk20;
-    unsigned char unk21;
+    unsigned char bHeldStateActive;
+    unsigned char bTriggerReleaseEvent;
 };
-void HeldStateHandler_SetTriggerForceRelease(UnknownRecord* record, unsigned char value)
+void HeldStateHandler_SetTriggerForceRelease(HeldStateHandler* record, unsigned char value)
 {
-    record->unk21 = value;
+    record->bTriggerReleaseEvent = value;
 }
 }   // namespace ns_HeldStateHandler_SetTriggerForceRelease
 
@@ -5846,13 +5846,13 @@ extern "C" uint64_t UserEvents_QAutoMove_AutoMoveStr;
 extern "C" uint8_t atexit_UserEvents_QAutoMove_AutoMoveStr;
 extern "C" const char str_AutoMove[];
 
-struct AutoMoveHandler_ShouldHandleEvent_Obj {
+struct InputEvent {
     virtual void unk00();
     virtual void unk08();
     virtual uint64_t* unk10();
 };
 
-extern "C" bool AutoMoveHandler_ShouldHandleEvent(void* param_rcx, AutoMoveHandler_ShouldHandleEvent_Obj* self)
+extern "C" bool AutoMoveHandler_ShouldHandleEvent(void* param_rcx, InputEvent* self)
 {
     if ((UserEvents_QAutoMove_local_static_guard & 1) == 0) {
         UserEvents_QAutoMove_local_static_guard |= 1;
@@ -6496,13 +6496,13 @@ bool MeleeThrowHandler::ShouldHandleEvent(const InputEvent* a_event)
 
 // @f4 0x140f4c960
 namespace ns_MovementHandler_ShouldHandleEvent {
-struct Object;
+struct InputEvent;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct InputEvent
 {
     virtual void vf0();
     virtual void vf1();
@@ -6541,7 +6541,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QBack_BackStr();
 void atexit_UserEvents_QForward_ForwardStr();
 
-bool MovementHandler_ShouldHandleEvent(void* apArg1, Object* apArg2)
+bool MovementHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
 {
     if ((UserEvents_QForward_local_static_guard & 1) == 0)
     {

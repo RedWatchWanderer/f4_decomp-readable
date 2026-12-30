@@ -63,7 +63,7 @@ void* CombatPathT_StartRequest_CombatPath_CombatPathRequestGeneric_CombatPathing
 
 // @f4 0x1410f1250
 namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel {
-struct Sub {
+struct CombatPathingRequest {
     virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
     virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
     virtual void U8();
@@ -73,7 +73,7 @@ struct Obj {
     uint64_t pad0[0x118 / 8];
     void* unk118;
     uint64_t pad1[(0x170 - 0x120) / 8];
-    Sub* unk170;
+    CombatPathingRequest* unk170;
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel(Obj* self) {
     bool ok = (self->unk118 != 0);
@@ -86,7 +86,7 @@ bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat_CombatP
 
 // @f4 0x1410f12a0
 namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat {
-struct Sub {
+struct CombatPathingRequest {
     virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
     virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
     virtual void U8();
@@ -96,7 +96,7 @@ struct Obj {
     uint64_t pad0[0x118 / 8];
     void* unk118;
     uint64_t pad1[(0x170 - 0x120) / 8];
-    Sub* unk170;
+    CombatPathingRequest* unk170;
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat(Obj* self) {
     bool ok = (self->unk118 != 0);

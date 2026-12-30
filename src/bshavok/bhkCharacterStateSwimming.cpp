@@ -7,16 +7,16 @@
 #include <intrin.h>
 
 // @f4 0x141e16170
-struct Object
+struct bhkCharacterStateSwimming
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 };
 extern void* bhkCharacterStateSwimming_vftable[];
 
-Object* bhkCharacterStateSwimming_ctor(Object* apThis)
+bhkCharacterStateSwimming* bhkCharacterStateSwimming_ctor(bhkCharacterStateSwimming* apThis)
 {
-	apThis->u8 = 0xffff0001;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = bhkCharacterStateSwimming_vftable;
 	return apThis;
 }

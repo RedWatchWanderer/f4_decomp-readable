@@ -453,23 +453,23 @@ namespace ns_hkDeallocateStack_hkTaskGraph_Dependency {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hkTaskGraph_Dependency(void* ptr, int n) {
     int sz = (n * 4 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -478,14 +478,14 @@ void hkDeallocateStack_hkTaskGraph_Dependency(void* ptr, int n) {
 
 // @f4 0x1419e1cb0
 namespace ns_hkAlgorithm_quickSort_unsigned_char_JacGridPrioritySorter_hknpSolverScheduler {
-struct CmpLess
+struct JacGridPrioritySorter
 {
     void* m_pContext;
 };
 
-void hkAlgorithm_quickSortRecursive_unsigned_char_JacGridPrioritySorter_hknpSolverScheduler(void* pArr, int iLow, int iHigh, CmpLess cmpLess);
+void hkAlgorithm_quickSortRecursive_unsigned_char_JacGridPrioritySorter_hknpSolverScheduler(void* pArr, int iLow, int iHigh, JacGridPrioritySorter cmpLess);
 
-void hkAlgorithm_quickSort_unsigned_char_JacGridPrioritySorter_hknpSolverScheduler(void* pArr, int iSize, CmpLess cmpLess)
+void hkAlgorithm_quickSort_unsigned_char_JacGridPrioritySorter_hknpSolverScheduler(void* pArr, int iSize, JacGridPrioritySorter cmpLess)
 {
     if (iSize > 1)
         hkAlgorithm_quickSortRecursive_unsigned_char_JacGridPrioritySorter_hknpSolverScheduler(pArr, 0, iSize - 1, cmpLess);
@@ -784,7 +784,7 @@ namespace ns_hkArrayBase_CellInfo_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -793,7 +793,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_CellInfo_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_CellInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -809,20 +809,20 @@ void hkArrayBase_CellInfo_clearAndDeallocate(ValueBuffer* buffer, Allocator* all
 
 // @f4 0x1419e2600
 namespace ns_hkArrayBase_hknpSolverSchedulerTask_expandOne {
-struct TaskEntry
+struct hknpSolverSchedulerTask
 {
     void* vtable;
-    uint32_t flags;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_solverStepInfo;
+    uint64_t m_data;
     uint64_t unk20;
     uint64_t unk28;
 };
 
 struct TaskEntryArray
 {
-    TaskEntry* data;
+    hknpSolverSchedulerTask* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -832,16 +832,16 @@ extern uint8_t hknpSolverSchedulerTask_vftable;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-TaskEntry* hkArrayBase_hknpSolverSchedulerTask_expandOne(TaskEntryArray* array, void* lock)
+hknpSolverSchedulerTask* hkArrayBase_hknpSolverSchedulerTask_expandOne(TaskEntryArray* array, void* lock)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0x30);
 
-    TaskEntry* slot = array->data + array->size;
+    hknpSolverSchedulerTask* slot = array->data + array->size;
     if (slot != 0)
     {
         slot->vtable = &hknpSolverSchedulerTask_vftable;
-        slot->flags = 0xffff0001;
+        slot->m_memSizeAndRefCount = 0xffff0001;
     }
 
     return array->data + array->size++;
@@ -919,20 +919,20 @@ void hkArray_CellInfo_hkContainerHeapAllocator_clearAndDeallocate(CellInfoArray*
 
 // @f4 0x1419e2750
 namespace ns_hkArray_hknpSolverSchedulerTask_hkContainerHeapAllocator_expandOne {
-struct TaskEntry
+struct hknpSolverSchedulerTask
 {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_solverStepInfo;
+    uint64_t m_data;
     uint64_t unk20;
     uint64_t unk28;
 };
 
 struct TaskEntryArray
 {
-    TaskEntry* data;
+    hknpSolverSchedulerTask* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -942,15 +942,15 @@ extern uint8_t hknpSolverSchedulerTask_vftable;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-TaskEntry* hkArray_hknpSolverSchedulerTask_hkContainerHeapAllocator_expandOne(TaskEntryArray* array)
+hknpSolverSchedulerTask* hkArray_hknpSolverSchedulerTask_hkContainerHeapAllocator_expandOne(TaskEntryArray* array)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x30);
 
-    TaskEntry* slot = array->data + array->size;
+    hknpSolverSchedulerTask* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk08 = 0xffff0001;
+        slot->m_memSizeAndRefCount = 0xffff0001;
         slot->vtable = &hknpSolverSchedulerTask_vftable;
     }
 

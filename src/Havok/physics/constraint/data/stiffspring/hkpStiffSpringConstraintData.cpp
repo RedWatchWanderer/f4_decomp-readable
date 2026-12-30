@@ -24,7 +24,7 @@ struct hkEnum
     uint16_t m_storage;
 };
 
-struct hkVector4
+struct hkVector4f
 {
     void setZero() { m_quad = _mm_setzero_ps(); }
 
@@ -43,8 +43,8 @@ struct hkpSetLocalTranslationsConstraintAtom : public hkpConstraintAtom
     hkpSetLocalTranslationsConstraintAtom() : hkpConstraintAtom(3) {}
 
     uint8_t pad02[0xe];
-    hkVector4 m_translationA;     // 10
-    hkVector4 m_translationB;     // 20
+    hkVector4f m_translationA;     // 10
+    hkVector4f m_translationB;     // 20
 };
 
 struct hkpSetupStabilizationAtom : public hkpConstraintAtom
@@ -124,9 +124,9 @@ int hkpStiffSpringConstraintData_getType()
 
 // @f4 0x14192d200
 namespace ns_hkpStiffSpringConstraintData_getConstraintInfo {
-struct Object;
+struct hkpStiffSpringConstraintData;
 
-struct Object
+struct hkpStiffSpringConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -134,7 +134,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpStiffSpringConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpStiffSpringConstraintData_getConstraintInfo(hkpStiffSpringConstraintData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x4c, apArg2);
 }
@@ -177,81 +177,81 @@ void hkpStiffSpringConstraintData::getRuntimeInfo(hkBool wantRuntime, RuntimeInf
 
 // @f4 0x14192d240
 namespace ns_hkpStiffSpringConstraintData_Atoms_ctor {
-struct Object;
+struct Atoms;
 
-struct Object
+struct Atoms
 {
-    unsigned short m0; // +0x0
+    unsigned short m_pivots_m_type; // +0x0
     uint8_t pad2[0x2e];
-    unsigned short m30; // +0x30
-    unsigned char m32; // +0x32
+    unsigned short m_setupStabilization_m_type; // +0x30
+    unsigned char m_setupStabilization_m_enabled; // +0x32
     uint8_t pad33[0x1];
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
-    unsigned short m40; // +0x40
+    int m_setupStabilization_m_maxLinImpulse; // +0x34
+    int m_setupStabilization_m_maxAngImpulse; // +0x38
+    int m_setupStabilization_m_maxAngle; // +0x3c
+    unsigned short m_spring_m_type; // +0x40
 };
 
 
-Object* hkpStiffSpringConstraintData_Atoms_ctor(Object* apArg1)
+Atoms* hkpStiffSpringConstraintData_Atoms_ctor(Atoms* apArg1)
 {
-    apArg1->m0 = 3;
-    apArg1->m30 = 0x17;
-    (&apArg1->m32)[0] = 0;
-    apArg1->m34 = 0x7f7fffee;
-    apArg1->m38 = 0x7f7fffee;
-    apArg1->m3c = 0x5f7ffff0;
-    (&apArg1->m40)[0] = 6;
+    apArg1->m_pivots_m_type = 3;
+    apArg1->m_setupStabilization_m_type = 0x17;
+    (&apArg1->m_setupStabilization_m_enabled)[0] = 0;
+    apArg1->m_setupStabilization_m_maxLinImpulse = 0x7f7fffee;
+    apArg1->m_setupStabilization_m_maxAngImpulse = 0x7f7fffee;
+    apArg1->m_setupStabilization_m_maxAngle = 0x5f7ffff0;
+    (&apArg1->m_spring_m_type)[0] = 6;
     return apArg1;
 }
 }   // namespace ns_hkpStiffSpringConstraintData_Atoms_ctor
 
 // @f4 0x14192d280
 namespace ns_hkpSetLocalTranslationsConstraintAtom_ctor {
-struct Object;
+struct hkpSetLocalTranslationsConstraintAtom;
 
-struct Object
+struct hkpSetLocalTranslationsConstraintAtom
 {
-    unsigned short m0; // +0x0
+    unsigned short m_type; // +0x0
 };
 
 
-Object* hkpSetLocalTranslationsConstraintAtom_ctor(Object* apArg1)
+hkpSetLocalTranslationsConstraintAtom* hkpSetLocalTranslationsConstraintAtom_ctor(hkpSetLocalTranslationsConstraintAtom* apArg1)
 {
-    apArg1->m0 = 3;
+    apArg1->m_type = 3;
     return apArg1;
 }
 }   // namespace ns_hkpSetLocalTranslationsConstraintAtom_ctor
 
 // @f4 0x14192d290
 namespace ns_hkpStiffSpringConstraintAtom_ctor {
-struct Object;
+struct hkpStiffSpringConstraintAtom;
 
-struct Object
+struct hkpStiffSpringConstraintAtom
 {
-    unsigned short m0; // +0x0
+    unsigned short m_type; // +0x0
 };
 
 
-Object* hkpStiffSpringConstraintAtom_ctor(Object* apArg1)
+hkpStiffSpringConstraintAtom* hkpStiffSpringConstraintAtom_ctor(hkpStiffSpringConstraintAtom* apArg1)
 {
-    apArg1->m0 = 6;
+    apArg1->m_type = 6;
     return apArg1;
 }
 }   // namespace ns_hkpStiffSpringConstraintAtom_ctor
 
 // @f4 0x14192d2a0
 namespace ns_hkpStiffSpringConstraintData_dtor {
-struct Object;
+struct hkpStiffSpringConstraintData;
 
-struct Object
+struct hkpStiffSpringConstraintData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkpStiffSpringConstraintData_dtor(Object* apArg1)
+void* hkpStiffSpringConstraintData_dtor(hkpStiffSpringConstraintData* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

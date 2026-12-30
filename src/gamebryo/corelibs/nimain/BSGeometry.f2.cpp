@@ -62,7 +62,7 @@ struct NiBound {
     return center == b.center && radius == b.radius;
   }
 };
-struct SkinInstance {
+struct Instance {
   void BSSkin_Instance_UpdateModelBound(NiBound &bound);
 };
 struct BSGeometry {
@@ -74,7 +74,7 @@ struct BSGeometry {
   char geometryState[0x10];
   NiBound modelBound;
   void *properties[2];
-  SkinInstance *skin;
+  Instance *skin;
   bool fixedBound() const { return ((flags >> 13) & 1) != 0; }
   bool boundUnchanged() const { return ((flags >> 30) & 1) != 0; }
   void setBoundUnchanged(bool b) {

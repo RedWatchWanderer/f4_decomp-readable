@@ -156,22 +156,22 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Node {
-    Node* next;
-    Node* prev;
+struct TESResponse {
+    TESResponse* ResponseText;
+    TESResponse* pNext;
 };
 
-struct List {
-    Node* head;
+struct ResponseListWrapper {
+    TESResponse* pHead;
 };
 
-extern "C" void ResponseListWrapper_ClearResponseList(List* self)
+extern "C" void ResponseListWrapper_ClearResponseList(ResponseListWrapper* self)
 {
-    Node* node = self->head;
+    TESResponse* node = self->pHead;
     if (node != nullptr) {
-        Node* next;
+        TESResponse* next;
         do {
-            next = node->prev;
+            next = node->pNext;
             TESResponse_dtor(node);
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -179,38 +179,38 @@ extern "C" void ResponseListWrapper_ClearResponseList(List* self)
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
             node = next;
         } while (next != nullptr);
-        self->head = next;
+        self->pHead = next;
         return;
     }
-    self->head = nullptr;
+    self->pHead = nullptr;
 }
 }   // namespace ns_ResponseListWrapper_ClearResponseList
 
 // @f4 0x14061f310
 namespace ns_TESTopicInfo_ctor {
-struct Member38
+struct TESCondition
 {
 	char data[0x10];
 };
 
-struct Object
+struct TESTopicInfo
 {
 	void** pVtable;
 	char pad08[0x30];
-	Member38 k38;
-	unsigned __int64 u48;
+	TESCondition objConditions;
+	unsigned __int64 m_ListResponses;
 };
-void TESForm_ctor(Object* apThis);
+void TESForm_ctor(TESTopicInfo* apThis);
 extern void* TESTopicInfo_vftable[];
 void TESCondition_ctor(void* apThis);
-void TESTopicInfo_InitializeData(Object* apThis);
+void TESTopicInfo_InitializeData(TESTopicInfo* apThis);
 
-Object* TESTopicInfo_ctor(Object* apThis)
+TESTopicInfo* TESTopicInfo_ctor(TESTopicInfo* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = TESTopicInfo_vftable;
-	TESCondition_ctor(&apThis->k38);
-	apThis->u48 = 0;
+	TESCondition_ctor(&apThis->objConditions);
+	apThis->m_ListResponses = 0;
 	TESTopicInfo_InitializeData(apThis);
 	return apThis;
 }
@@ -223,12 +223,12 @@ struct TopicForm {
   virtual void DeleteForm();
   char formFields[0x18];
 };
-struct TopicConditions {
-  void *head;
+struct TESCondition {
+  void *pHead;
   void TESCondition_dtor();
 };
-struct TopicResponses {
-  void *head;
+struct ResponseListWrapper {
+  void *pHead;
   void ResponseListWrapper_ClearResponseList();
 };
 class TESTopic;
@@ -237,9 +237,9 @@ struct TESTopicInfo : TopicForm {
   TESTopic* topic;
   TESGlobal* sharedInfo;
   TESTopicInfo* responses;
-  TopicConditions conditions;
+  TESCondition conditions;
   void *data;
-  TopicResponses responseData;
+  ResponseListWrapper responseData;
   void ClearData();
   void ClearChildInfoSaidData();
   virtual ~TESTopicInfo();
@@ -967,24 +967,24 @@ extern "C" void TESTopicInfo_SetQuestStages(void* self, uint16_t a, uint16_t b);
 extern "C" char str_empty;
 extern "C" uint16_t TESQuestStage_usInvalidStageIndexC;
 
-struct Cls {
+struct TESTopicInfo {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
     uint8_t unk1b[5];
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pParentTopic;
+    uint64_t pResetGlobal;
+    uint64_t pDataInfo;
     uint8_t unk38[8];
     uint64_t unk40;
 };
 
-extern "C" void TESTopicInfo_InitializeData(Cls* self)
+extern "C" void TESTopicInfo_InitializeData(TESTopicInfo* self)
 {
     self->unk40 = 0x1ffffULL;
-    self->unk1a = 0x4f;
-    self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
+    self->cFormType = 0x4f;
+    self->pParentTopic = 0;
+    self->pResetGlobal = 0;
+    self->pDataInfo = 0;
     TESTopicInfo_SetPrompt(self, &str_empty);
     TESTopicInfo_SetSpeaker(self, 0);
     TESTopicInfo_SetScene(self, 0);
@@ -1174,39 +1174,39 @@ extern "C" void TESTopicInfo_RemoveInfoFromTopic(void* rcx, void* rdx)
 
 // @f4 0x140620bb0
 namespace ns_TESTopicInfo_SetAltered {
-struct TopicForm;
-typedef void (*TopicStateSetter)(TopicForm*, bool);
+struct TESTopic;
+typedef void (*TopicStateSetter)(TESTopic*, bool);
 
-struct TopicForm
+struct TESTopic
 {
     const void* const* dispatch;
 };
 
-struct TopicInfo
+struct TESTopicInfo
 {
     const void* dispatch;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t fileIndex;
-    uint8_t formType;
-    TopicForm* linkedTopic;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
+    TESTopic* pParentTopic;
 
     void TESTopicInfo_SetAltered(bool enabled);
 };
 
-void TESForm_SetAltered(TopicInfo* info, bool enabled);
+void TESForm_SetAltered(TESTopicInfo* info, bool enabled);
 
-void TopicInfo::TESTopicInfo_SetAltered(bool enabled)
+void TESTopicInfo::TESTopicInfo_SetAltered(bool enabled)
 {
-    const uint32_t flags = formFlags;
+    const uint32_t flags = iFormFlags;
     const bool isTemporary = (flags >> 14) & 1;
     if (!isTemporary && enabled)
     {
         const bool initialized = (flags >> 3) & 1;
-        if (initialized && linkedTopic)
+        if (initialized && pParentTopic)
         {
-            TopicForm* topic = linkedTopic;
+            TESTopic* topic = pParentTopic;
             const size_t stateSetterSlot = 41;
             reinterpret_cast<TopicStateSetter>(topic->dispatch[stateSetterSlot])(topic, true);
         }
@@ -1222,55 +1222,55 @@ uint64_t TESForm_GetFormByNumericID(uint32_t);
 extern uint32_t formEnumString_80_iFormString;
 extern uint32_t formEnumString_2_iFormString;
 
-struct ObservedLayout2 {
-    uint32_t field0;
-    uint32_t field4;
-    uint32_t field8;
-    uint32_t fieldc;
-    uint32_t field10;
+struct FORM {
+    uint32_t form;
+    uint32_t length;
+    uint32_t flags;
+    uint32_t iFormID;
+    uint32_t iVersionControl;
 };
 
-struct ObservedLayout3 {
+struct FORM_GROUP {
     uint8_t unknown0[8];
-    uint32_t field8;
-    uint32_t fieldc;
+    uint32_t GroupData_flags;
+    uint32_t GroupData_iFormID;
 };
 
-void TESTopicInfo_CreateGroupData(uint64_t self, ObservedLayout2* typed2, const ObservedLayout3* typed3)
+void TESTopicInfo_CreateGroupData(uint64_t self, FORM* typed2, const FORM_GROUP* typed3)
 {
     if (!(reinterpret_cast<uintptr_t>(typed2) == 0)) {
-        typed2->field0 = 0;
+        typed2->form = 0;
         if (!(reinterpret_cast<uintptr_t>(typed3) == 0)) {
             const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self + 0x20);
             if (!(value401 == 0)) {
-                const uint32_t value491 = typed3->fieldc;
+                const uint32_t value491 = typed3->GroupData_iFormID;
                 if (!(value491 == 0)) {
                     if (!(value491 != 10)) {
-                        const uint32_t value621 = typed3->field8;
+                        const uint32_t value621 = typed3->GroupData_flags;
                         const uint64_t callResult661 = TESForm_GetFormByNumericID(value621);
                         const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value401 + 0x40);
                         if (!(callResult661 != value711)) {
                             const uint32_t value771 = formEnumString_2_iFormString;
-                            typed2->fieldc = 7;
-                            typed2->field0 = value771;
+                            typed2->iFormID = 7;
+                            typed2->form = value771;
                             const uint32_t value921 = *reinterpret_cast<const uint32_t*>(value401 + 0x14);
-                            typed2->field4 = 0;
-                            typed2->field10 = 0;
-                            typed2->field8 = value921;
+                            typed2->length = 0;
+                            typed2->iVersionControl = 0;
+                            typed2->flags = value921;
                         }
                     }
                 } else {
                     const uint32_t value1201 = formEnumString_80_iFormString;
-                    const uint32_t value1261 = typed3->field8;
+                    const uint32_t value1261 = typed3->GroupData_flags;
                     if (!(value1261 != value1201)) {
                         const uint32_t value1321 = formEnumString_2_iFormString;
-                        typed2->fieldc = 10;
-                        typed2->field0 = value1321;
+                        typed2->iFormID = 10;
+                        typed2->form = value1321;
                         const uint64_t value1471 = *reinterpret_cast<const uint64_t*>(value401 + 0x40);
                         const uint32_t value1511 = *reinterpret_cast<const uint32_t*>(value1471 + 0x14);
-                        typed2->field4 = 0;
-                        typed2->field10 = 0;
-                        typed2->field8 = value1511;
+                        typed2->length = 0;
+                        typed2->iVersionControl = 0;
+                        typed2->flags = value1511;
                     }
                 }
             }
@@ -1327,20 +1327,20 @@ uint32_t TESTopicInfo_GetTopicType_Object::TESTopicInfo_GetTopicType() const
 
 // @f4 0x140620db0
 namespace ns_TESTopicInfo_SetInfoIndex {
-struct UnkObject {
+struct TESTopicInfo {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint16_t unk40;
+    uint64_t pParentTopic;
+    uint64_t pResetGlobal;
+    uint64_t pDataInfo;
+    uint64_t objConditions;
+    uint16_t iInfoIndex;
 };
 
-void TESTopicInfo_SetInfoIndex(UnkObject* self, uint16_t value) {
-    self->unk40 = value;
+void TESTopicInfo_SetInfoIndex(TESTopicInfo* self, uint16_t value) {
+    self->iInfoIndex = value;
 }
 }   // namespace ns_TESTopicInfo_SetInfoIndex
 
@@ -1547,11 +1547,11 @@ struct F20Entry {
 };
 
 // A form as this code reads it: flags at +0x10 and +0x44.
-struct F20Form {
+struct TESTopicInfo {
     char unk00[0x10];      // 00
-    uint32_t flags;        // 10
+    uint32_t iFormFlags;        // 10
     char unk14[0x30];      // 14
-    uint16_t moreFlags;    // 44
+    uint16_t m_Data_usFlags;    // 44
 };
 
 // What is looked for: its id at +0x14.
@@ -1568,7 +1568,7 @@ extern F20Entry* AllGroupSaidMap_pTable;     // the map's entries
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed) throw();  // hashes a key
 
 // The id list filed for a form.
-__forceinline bool F20Lookup(const F20Form* form, F20IdList*& ids)
+__forceinline bool F20Lookup(const TESTopicInfo* form, F20IdList*& ids)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, form, 0);
@@ -1606,10 +1606,10 @@ inline bool F20Clear16(uint16_t flags, int bit)
 // src: reasoned name (whether a form lists an item; the real name is not known yet).
 // For a form with flag 6 set and flag 11 of its second flags clear: whether the id list filed for it (under the
 // map's read lock) holds the item's id.
-bool TESTopicInfo_CheckChildInfoSaid(F20Form* form, F20Item* item)
+bool TESTopicInfo_CheckChildInfoSaid(TESTopicInfo* form, F20Item* item)
 {
     bool result = false;
-    if (F20Bit(form->flags, 6) && F20Clear16(form->moreFlags, 11)) {
+    if (F20Bit(form->iFormFlags, 6) && F20Clear16(form->m_Data_usFlags, 11)) {
         F20ReadLocker locker(&InfoMapLock);
         F20IdList* ids;
         if (F20Lookup(form, ids) && ids) {
@@ -1798,21 +1798,21 @@ void TESTopicInfo::ClearChildInfoSaidData() {
 
 // @f4 0x1406213c0
 namespace ns_TESTopicInfo_SetHasPlayerHeardAlready {
-struct Cls {
+struct TESTopicInfo {
     void* vtable;
     uint8_t unk08[0x3C];
-    uint16_t flags44;
+    uint16_t m_Data_usFlags;
 };
 
-extern "C" void TESTopicInfo_SetHasPlayerHeardAlready(Cls* self, bool enable)
+extern "C" void TESTopicInfo_SetHasPlayerHeardAlready(TESTopicInfo* self, bool enable)
 {
     void** vt = *reinterpret_cast<void***>(self);
     if (enable) {
-        reinterpret_cast<void(__fastcall*)(Cls*, uint32_t)>(vt[0x68 / 8])(self, 0x40000000U);
-        self->flags44 |= 0x4000U;
+        reinterpret_cast<void(__fastcall*)(TESTopicInfo*, uint32_t)>(vt[0x68 / 8])(self, 0x40000000U);
+        self->m_Data_usFlags |= 0x4000U;
     } else {
-        reinterpret_cast<void(__fastcall*)(Cls*, uint32_t)>(vt[0x70 / 8])(self, 0x40000000U);
-        self->flags44 &= 0xBFFFU;
+        reinterpret_cast<void(__fastcall*)(TESTopicInfo*, uint32_t)>(vt[0x70 / 8])(self, 0x40000000U);
+        self->m_Data_usFlags &= 0xBFFFU;
     }
 }
 }   // namespace ns_TESTopicInfo_SetHasPlayerHeardAlready
@@ -4338,21 +4338,21 @@ void TESTopicInfo::SetScenePhaseIndex(uint32_t auiIndex)
 
 // @f4 0x140622bf0
 namespace ns_TESTopicInfo_GetSoundOutputModel {
-struct G2BF0Form;
+struct TESTopicInfo;
 
 // One entry of the global form map (24 bytes): its form, value and chain link.
 struct G2BF0Entry {
-    const G2BF0Form* key;   // 00
+    const TESTopicInfo* key;   // 00
     void* value;            // 08
     G2BF0Entry* next;       // 10
 };
 
 // A form as this lookup reads it: its base form at +0x30 and flags at +0x44.
-struct G2BF0Form {
+struct TESTopicInfo {
     char unk00[0x30];       // 00
-    G2BF0Form* base;        // 30
+    TESTopicInfo* pDataInfo;        // 30
     char unk38[0x0C];       // 38
-    uint16_t flags;         // 44 (bit 13: has an entry)
+    uint16_t m_Data_usFlags;         // 44 (bit 13: has an entry)
 };
 
 extern uint32_t AllSoundOutput_uiSize;    // the map's capacity
@@ -4367,7 +4367,7 @@ inline bool G2BF0Bit(uint16_t flags, int bit)
 }
 
 // The entry filed under a form, or NULL.
-__forceinline G2BF0Entry* G2BF0Find(G2BF0Form* const& key)
+__forceinline G2BF0Entry* G2BF0Find(TESTopicInfo* const& key)
 {
     G2BF0Entry* found = NULL;
     uint32_t hash;
@@ -4390,16 +4390,16 @@ __forceinline G2BF0Entry* G2BF0Find(G2BF0Form* const& key)
 
 // src: reasoned name (a form's filed value; the real name is not known yet).
 // The value filed for the form when it has one, else the one filed for its base form, else NULL.
-void* TESTopicInfo_GetSoundOutputModel(G2BF0Form* form)
+void* TESTopicInfo_GetSoundOutputModel(TESTopicInfo* form)
 {
     void* value = NULL;
-    if (G2BF0Bit(form->flags, 13)) {
+    if (G2BF0Bit(form->m_Data_usFlags, 13)) {
         G2BF0Entry* entry = G2BF0Find(form);
         if (entry) {
             value = entry->value;
         }
-    } else if (form->base && G2BF0Bit(form->base->flags, 13)) {
-        G2BF0Entry* entry = G2BF0Find(form->base);
+    } else if (form->pDataInfo && G2BF0Bit(form->pDataInfo->m_Data_usFlags, 13)) {
+        G2BF0Entry* entry = G2BF0Find(form->pDataInfo);
         if (entry) {
             value = entry->value;
         }
@@ -4921,9 +4921,9 @@ bool TESTopicInfo::CheckCondition(bool& abDispositionFailure, TESObjectREFR* apA
 
 // @f4 0x140623660
 namespace ns_TESTopicInfo_ResetSaidOnceFlags {
-class Object;
+class TESTopicInfo;
 
-class Object
+class TESTopicInfo
 {
 
 public:
@@ -4943,12 +4943,12 @@ public:
 	virtual void V13();
 	virtual void V14(unsigned int);
 	char pad08[0x3b];
-	unsigned char u43;
+	unsigned char bSaidOnce;
 };
 
-void TESTopicInfo_ResetSaidOnceFlags(Object* apThis)
+void TESTopicInfo_ResetSaidOnceFlags(TESTopicInfo* apThis)
 {
-	apThis->u43 = 0;
+	apThis->bSaidOnce = 0;
 	apThis->V14(0x80000000);
 }
 }   // namespace ns_TESTopicInfo_ResetSaidOnceFlags
@@ -5359,19 +5359,19 @@ void TESTopicInfo::RevertStaticData(BGSLoadGameBuffer*)
 
 // @f4 0x140623ca0
 namespace ns_TESTopicInfo_LoadGame {
-struct SaveReader
+struct BGSLoadFormBuffer
 {
     const void* vtable;
-    const void* data;
-    uint64_t readState10;
+    const void* Buffer_pBuffer;
+    uint64_t Buffer_pScrapHeap;
     uint64_t readState18;
-    uint32_t formatFlags;
-    uint32_t position;
-    uint32_t formId;
-    uint32_t formType;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
+    uint32_t iFormID;
+    uint32_t uiDataSize;
     uint64_t formState30;
-    uint64_t formState38;
-    uint32_t changeFlags;
+    uint64_t pForm;
+    uint32_t iChangeFlags;
 };
 
 class TESFileArray;
@@ -5401,19 +5401,19 @@ struct TESTopicInfo
         reinterpret_cast<MarkChanged>(vtable[13])(this, change);
     }
 
-    void LoadGame(SaveReader* reader);
+    void LoadGame(BGSLoadFormBuffer* reader);
 };
 
-void TESForm_LoadGame(TESTopicInfo* form, SaveReader* reader);
+void TESForm_LoadGame(TESTopicInfo* form, BGSLoadFormBuffer* reader);
 
-void TESTopicInfo::LoadGame(SaveReader* reader)
+void TESTopicInfo::LoadGame(BGSLoadFormBuffer* reader)
 {
     TESForm_LoadGame(this, reader);
     const uint32_t saidChange = 0x80000000u;
     const uint32_t flagsChange = 0x40000000u;
-    if (reader->changeFlags & saidChange)
+    if (reader->iChangeFlags & saidChange)
         hasBeenSaid = true;
-    if ((static_cast<uint8_t>(reader->changeFlags >> 30) & uint8_t(1)) != 0)
+    if ((static_cast<uint8_t>(reader->iChangeFlags >> 30) & uint8_t(1)) != 0)
     {
         AddChange(flagsChange);
         topicFlags |= uint16_t(0x4000);
@@ -5423,16 +5423,16 @@ void TESTopicInfo::LoadGame(SaveReader* reader)
 
 // @f4 0x140623d00
 namespace ns_TESTopicInfo_Revert {
-struct Arg1;
-class Object;
+struct BGSLoadFormBuffer;
+class TESTopicInfo;
 
-struct Arg1
+struct BGSLoadFormBuffer
 {
 	char pad00[0x44];
-	unsigned int u44;
+	unsigned int iOldChangeFlags;
 };
 
-class Object
+class TESTopicInfo
 {
 
 public:
@@ -5452,23 +5452,23 @@ public:
 	virtual void V13();
 	virtual void V14(unsigned int);
 	char pad08[0x3b];
-	unsigned char u43;
-	unsigned short u44;
+	unsigned char bSaidOnce;
+	unsigned short m_Data_usFlags;
 };
 
 void TESForm_Revert();
 
-void TESTopicInfo_Revert(Object* apThis, Arg1* apArg1)
+void TESTopicInfo_Revert(TESTopicInfo* apThis, BGSLoadFormBuffer* apArg1)
 {
 	TESForm_Revert();
-	if ((apArg1->u44 & 0x80000000))
+	if ((apArg1->iOldChangeFlags & 0x80000000))
 	{
-	apThis->u43 = 0;
+	apThis->bSaidOnce = 0;
 	}
-	if (((unsigned char)(apArg1->u44 >> 0x1e) & 1))
+	if (((unsigned char)(apArg1->iOldChangeFlags >> 0x1e) & 1))
 	{
 	apThis->V14(0x40000000);
-	apThis->u44 = apThis->u44 & 0xbfff;
+	apThis->m_Data_usFlags = apThis->m_Data_usFlags & 0xbfff;
 	}
 }
 }   // namespace ns_TESTopicInfo_Revert
@@ -5511,30 +5511,30 @@ uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arPlayerName, uint64_t
 
 // @f4 0x140623df0
 namespace ns_TESTopicInfo_GetResponseList {
-struct Node
+struct TESTopicInfo
 {
     uint8_t unknown000[0x30];
-    Node* unknown030;
+    TESTopicInfo* pDataInfo;
     uint8_t unknown038[0x10];
-    void* unknown048;
+    void* m_ListResponses;
 };
 
 void ResponseListWrapper_CopyResponseList(void*, void*);
 
-void* TESTopicInfo_GetResponseList(Node* object, void* value)
+void* TESTopicInfo_GetResponseList(TESTopicInfo* object, void* value)
 {
-    Node* next = object->unknown030;
+    TESTopicInfo* next = object->pDataInfo;
     while (next != NULL)
     {
         object = next;
-        next = next->unknown030;
+        next = next->pDataInfo;
     }
     if (value != NULL)
     {
-        ResponseListWrapper_CopyResponseList(value, object->unknown048);
+        ResponseListWrapper_CopyResponseList(value, object->m_ListResponses);
         return value;
     }
-    return &object->unknown048;
+    return &object->m_ListResponses;
 }
 }   // namespace ns_TESTopicInfo_GetResponseList
 
@@ -6891,7 +6891,7 @@ TESFile* TESForm_GetFile(const TESForm* form, int32_t fileIndex);
 void TESForm_AddCompileIndex(uint32_t* formID, TESFile* file);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
-struct TopicInfoReference
+struct TESTopicInfo
 {
     union
     {
@@ -6902,7 +6902,7 @@ struct TopicInfoReference
     bool TESForm_InitItemTT_TESTopicInfo(uint32_t* resolvedID, const TESForm* source);
 };
 
-bool TopicInfoReference::TESForm_InitItemTT_TESTopicInfo(uint32_t* resolvedID, const TESForm* source)
+bool TESTopicInfo::TESForm_InitItemTT_TESTopicInfo(uint32_t* resolvedID, const TESForm* source)
 {
     const uint32_t id = formID;
     *resolvedID = id;
@@ -7206,15 +7206,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-struct HashMapValue {
-    uint64_t data;
+struct BGSLocalizedString {
+    uint64_t StringData;
 };
 
-void BSFixedStringCS_dtor(HashMapValue* value);
+void BSFixedStringCS_dtor(BGSLocalizedString* value);
 
 struct HashMapEntry {
     uint64_t key;
-    HashMapValue value;
+    BGSLocalizedString value;
     HashMapEntry* next;
 };
 
@@ -7228,7 +7228,7 @@ struct HashMap {
     HashMapEntry* entries;
 };
 
-typedef void (*HashMapEntryVisitor)(HashMapEntry* entry, HashMapValue* value);
+typedef void (*HashMapEntryVisitor)(HashMapEntry* entry, BGSLocalizedString* value);
 
 void BSTScatterTableBase_KillTable_TESTopicInfo_BGSLocalizedString(HashMap* map, HashMapEntryVisitor visitor, bool freeEntries)
 {
@@ -8866,20 +8866,20 @@ ConcreteFormFactory<TESTopicInfo, 79>::ConcreteFormFactory(const char* name)
 namespace ns_PAFinder_ctor {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
-struct Object;
+struct PAFinder;
 struct Object2;
 
-struct Object
+struct PAFinder
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x17];
-    unsigned int m20; // +0x20
+    unsigned int SearchNamesA_iSize; // +0x20
     uint8_t pad24[0x4];
-    void* m28; // +0x28
-    void* m30; // +0x30
-    unsigned int m38; // +0x38
-    unsigned char m3c; // +0x3c
+    void* rOutDisplayName; // +0x28
+    void* rOutFileName; // +0x30
+    unsigned int BestMatch; // +0x38
+    unsigned char bFound; // +0x3c
 };
 
 struct Object2
@@ -8906,7 +8906,7 @@ void* BSTArrayBase_InitialReserve(void*, void*, int, int);
 void* BSFixedString_QString(void*);
 
 // `anonymous namespace'::PAFinder::PAFinder in the 2019 PC symbols; placeholder name kept (unspellable name (lambda/anonymous/operator): `anonymous namespace'::PAFinder::PAFinder)
-Object* PAFinder_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
+PAFinder* PAFinder_ctor(PAFinder* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     StackObj20 tmp;
     apArg1->m0 = PAFinder_vftable;
@@ -8918,13 +8918,13 @@ Object* PAFinder_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = sub;
     BSTArrayBase_InitialReserve(&sub->m18, &tmp, 8, 8);
-    apArg1->m28 = apArg3;
-    apArg1->m30 = apArg4;
-    apArg1->m38 = 0xffffffff;
-    apArg1->m3c = 0;
+    apArg1->rOutDisplayName = apArg3;
+    apArg1->rOutFileName = apArg4;
+    apArg1->BestMatch = 0xffffffff;
+    apArg1->bFound = 0;
     void* result3 = BSFixedString_QString(apArg2);
     BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(result3, " ", sub, 0);
-    if (apArg1->m20 > 1)
+    if (apArg1->SearchNamesA_iSize > 1)
     {
         BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(sub, apArg2);
     }
@@ -11461,8 +11461,8 @@ struct BSTScatterTableBase_GetAtImpl_TOPIC_INFO_SCENEDATA_Table {
     BSTScatterTableBase_GetAtImpl_TOPIC_INFO_SCENEDATA_Entry* entries;
 };
 
-struct BSTScatterTableBase_GetAtImpl_TOPIC_INFO_SCENEDATA_Value {
-    uint64_t first;
+struct TOPIC_INFO_SCENEDATA {
+    uint64_t pScene;
     uint64_t second;
 };
 
@@ -11473,7 +11473,7 @@ struct BSTScatterTableBase_GetAtImpl_TOPIC_INFO_SCENEDATA_Hash {
 void BSCRC32_GenerateCRC_uint64(BSTScatterTableBase_GetAtImpl_TOPIC_INFO_SCENEDATA_Hash* result, uint64_t key, int seed);
 
 // Hashes the key, finds its entry in the table and copies the stored pair to the output; false when absent.
-bool BSTScatterTableBase_GetAtImpl_TOPIC_INFO_SCENEDATA(BSTScatterTableBase_GetAtImpl_TOPIC_INFO_SCENEDATA_Table* table, const uint64_t* key, BSTScatterTableBase_GetAtImpl_TOPIC_INFO_SCENEDATA_Value* value)
+bool BSTScatterTableBase_GetAtImpl_TOPIC_INFO_SCENEDATA(BSTScatterTableBase_GetAtImpl_TOPIC_INFO_SCENEDATA_Table* table, const uint64_t* key, TOPIC_INFO_SCENEDATA* value)
 {
     BSTScatterTableBase_GetAtImpl_TOPIC_INFO_SCENEDATA_Hash hash;
     BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
@@ -11492,7 +11492,7 @@ bool BSTScatterTableBase_GetAtImpl_TOPIC_INFO_SCENEDATA(BSTScatterTableBase_GetA
     }
     bool found = result != 0;
     if (found) {
-        value->first = result->first;
+        value->pScene = result->first;
         value->second = result->second;
     }
     return found;
@@ -11685,18 +11685,18 @@ void* ConcreteFormFactory_TESTopicInfo_79_GetFormName(UnkObject* self) {
 
 // @f4 0x14062b410
 namespace ns_TESTopicInfo_GetInfoConditions {
-struct UnkObject {
+struct TESTopicInfo {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pParentTopic;
+    uint64_t pResetGlobal;
+    uint64_t pDataInfo;
     uint8_t unk38;
 };
 
-void* TESTopicInfo_GetInfoConditions(UnkObject* self) {
+void* TESTopicInfo_GetInfoConditions(TESTopicInfo* self) {
     return &self->unk38;
 }
 }   // namespace ns_TESTopicInfo_GetInfoConditions
@@ -14601,9 +14601,9 @@ struct ScatterTable
     ScatterEntry* entries;
 };
 
-struct ValuePair
+struct TOPIC_INFO_SCENEDATA
 {
-    void* first;
+    void* pScene;
     void* second;
 };
 
@@ -14611,10 +14611,10 @@ struct PointerKeyPolicy {};
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESTopicInfo_TOPIC_INFO_SCENEDATA_NoOpPreviousValueFunctor(ScatterTable* table, ScatterEntry* entries, uint32_t hash,
-                  const void* const& key, const ValuePair& value, PointerKeyPolicy& policy);
+                  const void* const& key, const TOPIC_INFO_SCENEDATA& value, PointerKeyPolicy& policy);
 void BSTScatterTableBase_Rehash_TOPIC_INFO_SCENEDATA(ScatterTable* table);
 
-void BSTScatterTableBase_SetAtImpl_TESTopicInfo_TOPIC_INFO_SCENEDATA_BSTScatterTableHeapAllocator(ScatterTable* table, const void* const& key, const ValuePair& value)
+void BSTScatterTableBase_SetAtImpl_TESTopicInfo_TOPIC_INFO_SCENEDATA_BSTScatterTableHeapAllocator(ScatterTable* table, const void* const& key, const TOPIC_INFO_SCENEDATA& value)
 {
     uint32_t computedHash;
     BSCRC32_GenerateCRC_uint64(&computedHash, key, 0);
@@ -14746,17 +14746,17 @@ void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TopicResultCallBack
 
 // @f4 0x14062f5e0
 namespace ns_PAFinder_VisitStringsImpl {
-struct Finder
+struct PAFinder
 {
     char pad0[0x10];
-    uint64_t* entries;
+    uint64_t* SearchNamesA_pBuffer;
     char pad18[8];
-    uint32_t count;
+    uint32_t SearchNamesA_iSize;
     char pad24[4];
-    void* sinkA;
-    void* sinkB;
-    int32_t lastIndex;
-    uint8_t dirty;
+    void* rOutDisplayName;
+    void* rOutFileName;
+    int32_t BestMatch;
+    uint8_t bFound;
 
     int PAFinder_VisitStringsImpl(const uint64_t* key, void* a, void* b);
 };
@@ -14764,16 +14764,16 @@ struct Finder
 void BSFixedStringCS_operator_assign(void* sink, void* value);
 void BSFixedString_operator_assign(void* sink, void* value);
 
-int Finder::PAFinder_VisitStringsImpl(const uint64_t* key, void* a, void* b)
+int PAFinder::PAFinder_VisitStringsImpl(const uint64_t* key, void* a, void* b)
 {
-    for (int32_t i = count - 1; i > lastIndex; --i)
+    for (int32_t i = SearchNamesA_iSize - 1; i > BestMatch; --i)
     {
-        if (entries[(uint32_t)i] == *key)
+        if (SearchNamesA_pBuffer[(uint32_t)i] == *key)
         {
-            BSFixedStringCS_operator_assign(sinkA, a);
-            BSFixedString_operator_assign(sinkB, b);
-            dirty = 1;
-            lastIndex = i;
+            BSFixedStringCS_operator_assign(rOutDisplayName, a);
+            BSFixedString_operator_assign(rOutFileName, b);
+            bFound = 1;
+            BestMatch = i;
         }
     }
     return 1;

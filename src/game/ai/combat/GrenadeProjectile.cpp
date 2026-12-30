@@ -60,9 +60,9 @@ bool GrenadeProjectile_lambda_4b841932_operator_call(void* context, ManagedObjec
 
 // @f4 0x140fb8cb0
 namespace ns_GrenadeProjectile_dtor {
-struct Object;
+struct GrenadeProjectile;
 
-struct Object
+struct GrenadeProjectile
 {
 	void** pVtable;
 	char pad08[0x18];
@@ -91,9 +91,9 @@ extern void* GrenadeProjectile_vftable_ActorValueOwner[];
 void BGSDecalGroup_RemoveAllDecals(unsigned __int64);
 void BGSDecalGroup_dtor(unsigned __int64);
 void MemoryManager_UpdateInitState(void*, void*);
-void Projectile_dtor(Object*);
+void Projectile_dtor(GrenadeProjectile*);
 
-void GrenadeProjectile_dtor(Object* apThis)
+void GrenadeProjectile_dtor(GrenadeProjectile* apThis)
 {
 	apThis->pVtable = GrenadeProjectile_vftable_TESForm;
 	apThis->pVtable20 = GrenadeProjectile_vftable_BSHandleRefObject;
@@ -2022,16 +2022,16 @@ long long GrenadeProjectile_GetDecalGroup(void* self) { return *(long long*)((ch
 
 // @f4 0x140fb9d70
 namespace ns_GrenadeProjectile_KillDecalGroup {
-struct Object_140fb9d70 {
+struct GrenadeProjectile {
     char pad00[0x270];
     void* pTarget;
 };
 
-void BGSDecalGroup_RemoveAllDecals(Object_140fb9d70* object);
+void BGSDecalGroup_RemoveAllDecals(GrenadeProjectile* object);
 
-void GrenadeProjectile_KillDecalGroup(Object_140fb9d70* object)
+void GrenadeProjectile_KillDecalGroup(GrenadeProjectile* object)
 {
-    Object_140fb9d70* target = (Object_140fb9d70*)object->pTarget;
+    GrenadeProjectile* target = (GrenadeProjectile*)object->pTarget;
     if (target != 0)
         BGSDecalGroup_RemoveAllDecals(target);
 }
@@ -2450,9 +2450,9 @@ unsigned __int64 bhkCharacterController_GetBodyId(Object* apThis, unsigned __int
 
 // @f4 0x140fba8f0
 namespace ns_Projectile_IsRune {
-class Object;
+class Projectile;
 
-class Object
+class Projectile
 {
 
 public:
@@ -2668,16 +2668,16 @@ public:
 	virtual void V209();
 	virtual unsigned char V210();
 	char pad08[0x1c0];
-	unsigned __int64 u1c8;
+	unsigned __int64 pSpell;
 };
 
-unsigned char Projectile_IsRune(Object* apThis)
+unsigned char Projectile_IsRune(Projectile* apThis)
 {
 	unsigned char r0 = apThis->V210();
 	unsigned __int64 v0 = r0;
 	if ((unsigned char)v0)
 	{
-	if (apThis->u1c8)
+	if (apThis->pSpell)
 	{
 	return 1;
 	}

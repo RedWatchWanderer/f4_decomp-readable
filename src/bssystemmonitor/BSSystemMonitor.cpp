@@ -119,7 +119,7 @@ uint64_t BSSystemMonitor_Destroy(uint64_t self)
 
 // @f4 0x142926af0
 namespace ns_BSSystemMonitor_SetVersionString {
-struct Object {
+struct BSSystemMonitor {
     char pad00[0x90];
     char name[1];  // 90
 };
@@ -131,7 +131,7 @@ void BSFixedString_operator_assign_2(void* to, void* from);
 void BSFixedString_dtor(Name* name);
 
 // Assigns a freshly built name to the member at +0x90.
-void BSSystemMonitor_SetVersionString(Object* object)
+void BSSystemMonitor_SetVersionString(BSSystemMonitor* object)
 {
     Name name;
     BSFixedString_operator_assign_2(object->name, BSFixedString_ctor_char(&name));
@@ -364,7 +364,7 @@ void BSSystemMonitor_CreateThreads(int64_t self)
 
 // @f4 0x142926ff0
 namespace ns_BSSystemMonitor_TerminateThreads {
-struct Worker {
+struct BSSystemMonitor {
     char pad00[8];
     HANDLE event;          // 08
     char pad10[8];
@@ -374,7 +374,7 @@ struct Worker {
 void BSThread_Close(void* member);
 
 // Signals the worker's event, then runs BSThread_Close on its members at +0x98 and +0x18.
-void BSSystemMonitor_TerminateThreads(Worker* worker)
+void BSSystemMonitor_TerminateThreads(BSSystemMonitor* worker)
 {
     SetEvent(worker->event);
     BSThread_Close(worker->second);
@@ -452,7 +452,7 @@ struct RecordQueue {
   MemoryOperation *BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemMonitorMessageMemOps();
   void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(MemoryOperation *);
 };
-struct PacketWriter {
+struct BSSocketServer {
   virtual void send(unsigned &written, const void *data, unsigned size);
   char streamState[0x10];
 };
@@ -495,7 +495,7 @@ struct BSSystemMonitor {
   void *thread;
   void *available, *returned;
   char workerState[0x58];
-  PacketWriter writer;
+  BSSocketServer writer;
   BSSpinLock writerLock;
   char control[0x50];
   volatile bool running;
@@ -539,18 +539,18 @@ void BSSystemMonitor_DoMemOpsThreadProc(BSSystemMonitor *worker) {
 
 // @f4 0x142927c10
 namespace ns_BSSystemMonitor_SocketThread_ThreadProc {
-struct Object {
+struct SocketThread {
     char pad00[0x50];
-    void* worker;  // 50
+    void* pMonitor;  // 50
 };
 void ScrapHeap_SetMaxMemory(uint32_t size);
 void BSSystemMonitor_DoSocketThreadProc(void* worker);
 
 // Reserves 1 MB through ScrapHeap_SetMaxMemory, then runs BSSystemMonitor_DoSocketThreadProc on the worker at +0x50; answers 0.
-uint32_t BSSystemMonitor_SocketThread_ThreadProc(Object* object)
+uint32_t BSSystemMonitor_SocketThread_ThreadProc(SocketThread* object)
 {
     ScrapHeap_SetMaxMemory(0x100000);
-    BSSystemMonitor_DoSocketThreadProc(object->worker);
+    BSSystemMonitor_DoSocketThreadProc(object->pMonitor);
     return 0;
 }
 }   // namespace ns_BSSystemMonitor_SocketThread_ThreadProc
@@ -1582,26 +1582,26 @@ ConstructedObject* BSSystemMonitor_MemOpsThread_ctor(ConstructedObject* object)
 
 // @f4 0x142928b10
 namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_ctor {
-struct Object {
+struct ModelInfo {
     char data[0x100];  // 000
     void* a;           // 100
-    uint32_t b;        // 108
+    uint32_t ResourceId_uiDir;        // 108
     char pad10c[4];
-    void* c;           // 110
-    void* d;           // 118
+    void* VertexCount;           // 110
+    void* TriangleCount;           // 118
     void* e;           // 120
-    uint32_t f;        // 128
+    uint32_t RefCount;        // 128
 };
 
 // Constructs the object: clears the fields after the 256-byte block, then the block.
-Object* BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_ctor(Object* object)
+ModelInfo* BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_ctor(ModelInfo* object)
 {
     object->a = 0;
-    object->b = 0;
-    object->c = 0;
-    object->d = 0;
+    object->ResourceId_uiDir = 0;
+    object->VertexCount = 0;
+    object->TriangleCount = 0;
     object->e = 0;
-    object->f = 0;
+    object->RefCount = 0;
     memset(object->data, 0, sizeof(object->data));
     return object;
 }
@@ -2246,16 +2246,16 @@ uint32_t BSTEventSinkBSSysMonFrameCapturedPtrArray::AddUninitialized()
 // @f4 0x142929450
 namespace ns_BSCaptureStackBackTrace {
 extern uint32_t BSCoreUtils_StackTrace_uiFramesS;
-struct Trace {
-    uint32_t count;     // 00
+struct StackTrace {
+    uint32_t uiNumFrames;     // 00
     char pad04[4];
     void* frames[1];    // 08
 };
 
 // Captures the call stack (up to the limit at 0x143845970 frames, skipping skip) into the trace.
-void BSCaptureStackBackTrace(Trace* trace, uint32_t skip)
+void BSCaptureStackBackTrace(StackTrace* trace, uint32_t skip)
 {
-    trace->count = RtlCaptureStackBackTrace(skip, BSCoreUtils_StackTrace_uiFramesS, trace->frames, 0);
+    trace->uiNumFrames = RtlCaptureStackBackTrace(skip, BSCoreUtils_StackTrace_uiFramesS, trace->frames, 0);
 }
 }   // namespace ns_BSCaptureStackBackTrace
 

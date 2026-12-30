@@ -624,7 +624,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ac
 
 // @f4 0x1423bca30
 namespace ns_Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_ctor {
-struct Object
+struct AccessibilityImplementation
 {
 	void** pVtable;
 	char pad08[0x38];
@@ -632,9 +632,9 @@ struct Object
 	unsigned char u44;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(AccessibilityImplementation* apThis);
 
-Object* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_ctor(Object* apThis)
+AccessibilityImplementation* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_ctor(AccessibilityImplementation* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_vftable;
@@ -693,19 +693,19 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityPropertie
 extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self);
 extern "C" void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_vftable;
 
-struct Cls {
+struct AccessibilityProperties {
     void* vtable;
     uint8_t unk08[0x20];
-    void* unk28;
+    void* pTraits;
     uint8_t unk30[0x10];
-    void* unk40;
-    uint8_t unk48;
+    void* description;
+    uint8_t forceSimple;
     uint8_t unk49[7];
-    void* unk50;
-    uint8_t unk58;
+    void* name;
+    uint8_t noAutoLabeling;
     uint8_t unk59[7];
-    void* unk60;
-    uint8_t unk68;
+    void* shortcut;
+    uint8_t silent;
 };
 
 struct RefCounted {
@@ -718,37 +718,37 @@ static inline void IncRef(RefCounted* r)
     ++r->refCount;
 }
 
-extern "C" Cls* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor(Cls* self)
+extern "C" AccessibilityProperties* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_ctor(AccessibilityProperties* self)
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(self);
     self->vtable = &Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_vftable;
 
-    void* a = self->unk28;
+    void* a = self->pTraits;
     void* b = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0x80);
     void* c = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0x10);
     void* d = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(c) + 0x208);
     RefCounted* r1 = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(d) + 0x40);
-    self->unk40 = r1;
+    self->description = r1;
     IncRef(r1);
-    self->unk48 = 0;
+    self->forceSimple = 0;
 
-    void* a2 = self->unk28;
+    void* a2 = self->pTraits;
     void* b2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a2) + 0x80);
     void* c2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b2) + 0x10);
     void* d2 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(c2) + 0x208);
     RefCounted* r2 = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(d2) + 0x40);
-    self->unk50 = r2;
+    self->name = r2;
     IncRef(r2);
-    self->unk58 = 0;
+    self->noAutoLabeling = 0;
 
-    void* a3 = self->unk28;
+    void* a3 = self->pTraits;
     void* b3 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a3) + 0x80);
     void* c3 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b3) + 0x10);
     void* d3 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(c3) + 0x208);
     RefCounted* r3 = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(d3) + 0x40);
-    self->unk60 = r3;
+    self->shortcut = r3;
     IncRef(r3);
-    self->unk68 = 0;
+    self->silent = 0;
 
     return self;
 }
@@ -808,12 +808,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct Accessibility {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_dtor(Accessibility* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -841,12 +841,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct AccessibilityImplementation {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_dtor(AccessibilityImplementation* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -874,12 +874,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct AccessibilityProperties {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_dtor(AccessibilityProperties* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -902,26 +902,26 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityPropertie
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void* self);
 extern "C" void Scaleform_GFx_AS3_Instance_dtor(void* self);
 
-struct Cls {
+struct AccessibilityProperties {
     uint8_t unk00[0x40];
-    void* ptr40;
+    void* description;
     uint8_t unk48[0x8];
-    void* ptr50;
+    void* name;
     uint8_t unk58[0x8];
-    void* ptr60;
+    void* shortcut;
 };
 
-extern "C" void Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_dtor(Cls* self)
+extern "C" void Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_dtor(AccessibilityProperties* self)
 {
-    void* p60 = self->ptr60;
+    void* p60 = self->shortcut;
     if (--*reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p60) + 0x18) == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(p60);
     }
-    void* p50 = self->ptr50;
+    void* p50 = self->name;
     if (--*reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p50) + 0x18) == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(p50);
     }
-    void* p40 = self->ptr40;
+    void* p40 = self->description;
     if (--*reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p40) + 0x18) == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(p40);
     }
@@ -939,12 +939,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct ISearchableText {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_dtor(ISearchableText* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -975,42 +975,42 @@ struct GcObject
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GcObject* object);
 
-struct ScriptObject
+struct ISimpleTextSelection
 {
     void* dispatch;
     uintptr_t collectorAndFlags;
-    GcObject* next;
-    GcObject* previous;
-    uint32_t referenceState;
+    GcObject* pNext;
+    GcObject* pPrev;
+    uint32_t RefCount;
     uint32_t objectFlags;
-    uint64_t objectData28;
-    uint64_t objectData30;
-    uint64_t propertyData38;
-    uint64_t propertyData40;
-    uint64_t propertyData48;
-    uint64_t propertyData50;
-    uint64_t propertyData58;
-    uint64_t propertyData60;
+    uint64_t FirstOwnSlotNum;
+    uint64_t Parent;
+    uint64_t VArray_Data_Data;
+    uint64_t VArray_Data_Size;
+    uint64_t VArray_Data_Policy;
+    uint64_t Set;
+    uint64_t FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber;
     uint64_t propertyData68;
-    uint64_t propertyData70;
+    uint64_t Flags;
     uint64_t propertyData78;
-    uint64_t propertyData80;
+    uint64_t pVM;
     uintptr_t objectLink;
     uintptr_t ownerLink;
-    uint64_t memberData98;
+    uint64_t pVTable_pObject;
     uint64_t memberDataA0;
-    void* memberStorage;
-    uint64_t memberStorageSize;
-    uint64_t objectDataB8;
-    uint64_t objectDataC0;
+    void* InitScope_Data_Data;
+    uint64_t InitScope_Data_Size;
+    uint64_t InitScope_Data_Policy;
+    uint64_t InitScope_Data_pHeap;
     uintptr_t retainedObject;
 
     void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_dtor();
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(ScriptObject* object);
+void Scaleform_GFx_AS3_Traits_dtor(ISimpleTextSelection* object);
 
-void ScriptObject::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_dtor()
+void ISimpleTextSelection::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_dtor()
 {
     const uintptr_t taggedObject = retainedObject;
     if (taggedObject)
@@ -1037,9 +1037,9 @@ void ScriptObject::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSel
 
 // @f4 0x1423bce10
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_scalar_deleting_dtor {
-struct Object {
+struct Accessibility {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -1058,17 +1058,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(Accessibility* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_scalar_deleting_dtor(Object* object, uint32_t flags)
+Accessibility* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_scalar_deleting_dtor(Accessibility* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -1119,9 +1119,9 @@ void* Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_scalar_deleting_d
 
 // @f4 0x1423bcec0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_scalar_deleting_dtor {
-struct Object {
+struct AccessibilityImplementation {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -1140,17 +1140,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(AccessibilityImplementation* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_scalar_deleting_dtor(Object* object, uint32_t flags)
+AccessibilityImplementation* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_scalar_deleting_dtor(AccessibilityImplementation* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -1238,9 +1238,9 @@ void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_s
 
 // @f4 0x1423bcfb0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_scalar_deleting_dtor {
-struct Object {
+struct AccessibilityProperties {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -1259,17 +1259,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(AccessibilityProperties* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_scalar_deleting_dtor(Object* object, uint32_t flags)
+AccessibilityProperties* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_scalar_deleting_dtor(AccessibilityProperties* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -1308,13 +1308,13 @@ public:
 
 extern MemoryManager* Scaleform_Memory_pGlobalHeap;
 
-class Owner {
+class AccessibilityProperties {
 public:
     void ReleaseResources();
-    Owner* Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_scalar_deleting_dtor(unsigned int flags);
+    AccessibilityProperties* Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_scalar_deleting_dtor(unsigned int flags);
 };
 
-Owner* Owner::Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_scalar_deleting_dtor(unsigned int flags)
+AccessibilityProperties* AccessibilityProperties::Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_scalar_deleting_dtor(unsigned int flags)
 {
     ReleaseResources();
     if (flags & 1)
@@ -1411,9 +1411,9 @@ void* AccessibilityProperties_ScalarDeletingDestructor(AccessibilityProperties* 
 
 // @f4 0x1423bd0d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_scalar_deleting_dtor {
-struct Object {
+struct ISearchableText {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -1432,17 +1432,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(ISearchableText* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_scalar_deleting_dtor(Object* object, uint32_t flags)
+ISearchableText* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_scalar_deleting_dtor(ISearchableText* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -1461,9 +1461,9 @@ Object* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_scalar_de
 
 // @f4 0x1423bd140
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_scalar_deleting_dtor {
-struct Object {
+struct ISimpleTextSelection {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -1482,17 +1482,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(ISimpleTextSelection* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_scalar_deleting_dtor(Object* object, uint32_t flags)
+ISimpleTextSelection* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_scalar_deleting_dtor(ISimpleTextSelection* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;

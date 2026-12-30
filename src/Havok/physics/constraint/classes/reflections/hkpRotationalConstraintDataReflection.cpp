@@ -75,9 +75,9 @@ void* getVtablehkpRotationalConstraintData()
 
 // @f4 0x141df31f0
 namespace ns_hkpRotationalConstraintData_ctor {
-struct Object;
+struct hkpRotationalConstraintData;
 
-struct Object
+struct hkpRotationalConstraintData
 {
     void* m0; // +0x0
 };
@@ -85,7 +85,7 @@ struct Object
 extern unsigned char hkpRotationalConstraintData_vftable[];
 void hkpConstraintData_ctor(void*);
 
-void* hkpRotationalConstraintData_ctor(Object* apArg1)
+void* hkpRotationalConstraintData_ctor(hkpRotationalConstraintData* apArg1)
 {
     hkpConstraintData_ctor(apArg1);
     apArg1->m0 = hkpRotationalConstraintData_vftable;

@@ -279,18 +279,18 @@ extern ResourceRetirementManager* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(DeferredResource* resource);
 void BSResource_EntryQueue_Push_BGSTerrainChunk(RetirementList* bucket, DeferredResource* resource);
 
-struct ResourceSet
+struct BGSQueuedTerrainUpgrade
 {
     void* dispatch;
-    void* owner;
-    uint32_t state;
-    bool released;
+    void* pNode;
+    uint32_t eContentType;
+    bool bCancelled;
     DeferredResource* resources[4];
 
     void BGSQueuedTerrainUpgrade_Cancel();
 };
 
-void ResourceSet::BGSQueuedTerrainUpgrade_Cancel()
+void BGSQueuedTerrainUpgrade::BGSQueuedTerrainUpgrade_Cancel()
 {
     DeferredResource** slot = resources;
     size_t remaining = 4;
@@ -311,7 +311,7 @@ void ResourceSet::BGSQueuedTerrainUpgrade_Cancel()
         }
         ++slot;
     } while (--remaining);
-    released = true;
+    bCancelled = true;
 }
 }   // namespace ns_BGSQueuedTerrainUpgrade_Cancel
 
@@ -368,7 +368,7 @@ bool BGSQueuedTerrainDowngrade::QReady() const
 
 // @f4 0x1407c8900
 namespace ns_BGSQueuedTerrainDowngrade_Perform {
-struct Cell
+struct BGSTerrainNode
 {
     uint8_t data[0x50];
 };
@@ -379,13 +379,13 @@ struct Terrain
     uint8_t part[0x38];     // 0x8
     uint32_t flags;         // 0x40
     uint8_t pad2[0xc];
-    Cell* cells;            // 0x30 overlaps? see below
+    BGSTerrainNode* cells;            // 0x30 overlaps? see below
 };
 
 struct Inner
 {
     uint8_t pad[0x30];
-    Cell* cells;            // 0x30
+    BGSTerrainNode* cells;            // 0x30
     uint8_t pad2[8];
     uint32_t flags;         // 0x40
 };
@@ -396,7 +396,7 @@ struct Owner
     void* handle;           // 0x20
 };
 
-struct Downgrade
+struct BGSQueuedTerrainDowngrade
 {
     uint8_t pad[8];
     Inner* inner;           // 0x8
@@ -406,9 +406,9 @@ struct Downgrade
 
 void BGSTerrainChunk_Attach(void* handle);
 void BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager(void* inner, void* owner);
-void BGSTerrainNode_UnloadDataRecurse(Cell* cell, int arg);
+void BGSTerrainNode_UnloadDataRecurse(BGSTerrainNode* cell, int arg);
 
-void BGSQueuedTerrainDowngrade_Perform(Downgrade* self)
+void BGSQueuedTerrainDowngrade_Perform(BGSQueuedTerrainDowngrade* self)
 {
     BGSTerrainChunk_Attach(self->owner->handle);
     BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager((uint8_t*)self->inner + 8, &self->owner);
@@ -417,7 +417,7 @@ void BGSQueuedTerrainDowngrade_Perform(Downgrade* self)
     inner->flags |= 4;
     for (uint32_t i = 0; i < 4; ++i)
     {
-        Cell* cells = self->inner->cells;
+        BGSTerrainNode* cells = self->inner->cells;
         BGSTerrainNode_UnloadDataRecurse(cells ? &cells[i] : 0, 1);
     }
 }
@@ -425,9 +425,9 @@ void BGSQueuedTerrainDowngrade_Perform(Downgrade* self)
 
 // @f4 0x1407c8980
 namespace ns_BGSQueuedTerrainDowngrade_Cancel {
-struct Object;
+struct BGSQueuedTerrainDowngrade;
 
-struct Object
+struct BGSQueuedTerrainDowngrade
 {
 	char pad00[0x14];
 	unsigned char u14;
@@ -437,7 +437,7 @@ struct Object
 
 unsigned __int64 BSResource_RHandleType_operator_assign_BGSTerrainChunk(void*, unsigned int);
 
-void BGSQueuedTerrainDowngrade_Cancel(Object* apThis)
+void BGSQueuedTerrainDowngrade_Cancel(BGSQueuedTerrainDowngrade* apThis)
 {
 	unsigned __int64 bGSTerrainChunk = BSResource_RHandleType_operator_assign_BGSTerrainChunk(&apThis->k18, 0);
 	unsigned __int64 v0 = bGSTerrainChunk;
@@ -630,7 +630,7 @@ struct Entry {
     }
 };
 
-struct Stand {
+struct BGSQueuedObjectUpgrade {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -642,7 +642,7 @@ struct Stand {
 };
 
 // True when every used slot holds an entry in a ready state.
-bool Stand::BGSQueuedObjectUpgrade_QReady() const
+bool BGSQueuedObjectUpgrade::BGSQueuedObjectUpgrade_QReady() const
 {
     return IsSlotReady(0) && IsSlotReady(1) && IsSlotReady(2) && IsSlotReady(3);
 }
@@ -939,13 +939,13 @@ char BGSQueuedObjectDowngrade_QReady(QueuedObjectDowngrade* self)
 
 // @f4 0x1407c8f70
 namespace ns_BGSQueuedObjectDowngrade_Perform {
-struct Elem { char pad[0x50]; };
+struct BGSTerrainNode { char pad[0x50]; };
 
 struct Target
 {
     char pad00[0x10];
     char sub10[0x20];
-    Elem* elems;   // 0x30
+    BGSTerrainNode* elems;   // 0x30
     char pad38[8];
     uint32_t flags;          // 0x40
 };
@@ -982,7 +982,7 @@ void BGSQueuedObjectDowngrade::Perform()
     t->flags |= 0x80;
     BGSTerrainNode_StartFade(target, 0x8000);
     for (uint32_t i = 0; i < 4; ++i) {
-        Elem* e = target->elems;
+        BGSTerrainNode* e = target->elems;
         BGSTerrainNode_StartFadeRecurse(e ? &e[i] : 0, 0x10000);
     }
 }
@@ -990,23 +990,23 @@ void BGSQueuedObjectDowngrade::Perform()
 
 // @f4 0x1407c9000
 namespace ns_BGSQueuedObjectDowngrade_Cancel {
-struct Object;
+struct BGSQueuedObjectDowngrade;
 
-struct Object
+struct BGSQueuedObjectDowngrade
 {
 	char pad00[0x14];
-	unsigned char u14;
+	unsigned char bCancelled;
 	char pad15[0x3];
 	Member18_Object k18;
 };
 
 unsigned __int64 BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(void*, unsigned int);
 
-void BGSQueuedObjectDowngrade_Cancel(Object* apThis)
+void BGSQueuedObjectDowngrade_Cancel(BGSQueuedObjectDowngrade* apThis)
 {
 	unsigned __int64 bGSDistantObjectBlock = BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(&apThis->k18, 0);
 	unsigned __int64 v0 = bGSDistantObjectBlock;
-	apThis->u14 = 1;
+	apThis->bCancelled = 1;
 }
 }   // namespace ns_BGSQueuedObjectDowngrade_Cancel
 
@@ -1431,21 +1431,21 @@ struct Entry {
     uint32_t field10;
 };
 
-struct List {
-    Entry** items;
+struct BGSTerrainUpdateManager {
+    Entry** PendingUpdates_pBuffer;
     uint64_t field08;
-    uint32_t count;
+    uint32_t PendingUpdates_iSize;
 };
 
-struct Target {
+struct BGSTerrainNode {
     uint8_t field00[0x38];
-    void* unk38;
+    void* pParent;
 };
 
-bool BGSTerrainUpdateManager_CheckForRedundantUpdates(List* list, Target* target, uint32_t* type)
+bool BGSTerrainUpdateManager_CheckForRedundantUpdates(BGSTerrainUpdateManager* list, BGSTerrainNode* target, uint32_t* type)
 {
-    for (uint32_t i = 0; i < list->count; ++i) {
-        Entry* entry = list->items[i];
+    for (uint32_t i = 0; i < list->PendingUpdates_iSize; ++i) {
+        Entry* entry = list->PendingUpdates_pBuffer[i];
         if (entry->field10 != *type)
             continue;
         if (entry->unk28() != 0 && entry->unk28() != 3) {
@@ -1453,7 +1453,7 @@ bool BGSTerrainUpdateManager_CheckForRedundantUpdates(List* list, Target* target
                 return true;
         } else {
             uint64_t v = entry->field08;
-            if (v == (uint64_t)target->unk38 || v == (uint64_t)target)
+            if (v == (uint64_t)target->pParent || v == (uint64_t)target)
                 return true;
         }
     }
@@ -1826,10 +1826,10 @@ struct TerrainManager
 extern TerrainManager* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 extern const void* BGSQueuedTerrainUpdate_vftable[];
 
-struct QueuedTerrainUpdate
+struct BGSQueuedObjectUpgrade
 {
     const void* const* vtable;
-    uint64_t unk08;
+    uint64_t pNode;
     uint64_t unk10;
     TerrainResource* resources[4];
 
@@ -1837,7 +1837,7 @@ struct QueuedTerrainUpdate
 };
 
 // Releases the four held resources (last first), then restores the base vtable.
-void QueuedTerrainUpdate::BGSQueuedObjectUpgrade_dtor()
+void BGSQueuedObjectUpgrade::BGSQueuedObjectUpgrade_dtor()
 {
     TerrainResource** slot = resources + 4;
     int remaining = 3;
@@ -1873,8 +1873,8 @@ struct Mgr {
     uint8_t pad[0x14300];
     volatile uint32_t count;
 };
-struct Obj { void* vtable; uint8_t pad[0x10]; void* entry; };
-void BGSQueuedTerrainDowngrade_dtor(Obj* self)
+struct BGSQueuedTerrainDowngrade { void* vtable; uint8_t pad[0x10]; void* entry; };
+void BGSQueuedTerrainDowngrade_dtor(BGSQueuedTerrainDowngrade* self)
 {
     void* e = self->entry;
     if (e) {
@@ -1902,8 +1902,8 @@ struct Mgr {
     uint8_t pad[0x14300];
     volatile uint32_t count;
 };
-struct Obj { void* vtable; uint8_t pad[0x10]; void* entry; };
-void BGSQueuedTerrainInitialLoad_dtor(Obj* self)
+struct BGSQueuedTerrainInitialLoad { void* vtable; uint8_t pad[0x10]; void* entry; };
+void BGSQueuedTerrainInitialLoad_dtor(BGSQueuedTerrainInitialLoad* self)
 {
     void* e = self->entry;
     if (e) {
@@ -2424,29 +2424,29 @@ void BGSQueuedTerrainInitialLoad_Cancel(unsigned __int64 auiArg0)
 
 // @f4 0x1407ca6b0
 namespace ns_BGSQueuedObjectDowngrade_CheckValid {
-struct Object;
-struct Type1_8;
+struct BGSQueuedObjectDowngrade;
+struct BGSTerrainNode;
 
-struct Object
+struct BGSQueuedObjectDowngrade
 {
 	char pad00[0x8];
-	Type1_8* p8;
+	BGSTerrainNode* pNode;
 	char pad10[0x4];
-	unsigned char u14;
+	unsigned char bCancelled;
 };
 
-struct Type1_8
+struct BGSTerrainNode
 {
 	char pad00[0x40];
-	unsigned int u40;
+	unsigned int uiNodeState;
 };
 
-unsigned char BGSQueuedObjectDowngrade_CheckValid(Object* apThis)
+unsigned char BGSQueuedObjectDowngrade_CheckValid(BGSQueuedObjectDowngrade* apThis)
 {
-	Type1_8* v0 = apThis->p8;
-	if (((unsigned char)(apThis->p8->u40 >> 6) & 1))
+	BGSTerrainNode* v0 = apThis->pNode;
+	if (((unsigned char)(apThis->pNode->uiNodeState >> 6) & 1))
 	{
-	if (!apThis->u14)
+	if (!apThis->bCancelled)
 	{
 	return 1;
 	}
@@ -2546,7 +2546,7 @@ bool BGSQueuedObjectInitialLoad::CheckValid() {
 // @f4 0x1407ca730
 namespace ns_BGSQueuedObjectUpgrade_CheckValid {
 // Stand-in for the per-block record held by the update manager.
-struct QueuedBlock {
+struct BGSTerrainNode {
     uint8_t reserved[0x40];
     unsigned int unused0_4 : 5;
     unsigned int bNear : 1;
@@ -2559,7 +2559,7 @@ struct QueuedBlock {
 // Stand-in for the manager reached through the queued upgrade.
 struct TerrainUpdateManager {
     uint8_t reserved0[0x30];
-    QueuedBlock* blocks;
+    BGSTerrainNode* blocks;
     uint8_t reserved1[8];
     unsigned int unused0_6 : 7;
     unsigned int bReady : 1;
@@ -2581,9 +2581,9 @@ bool BGSQueuedObjectUpgrade::CheckValid() {
     TerrainUpdateManager* mgr = manager;
     bool ready = mgr->bReady;
     if (ready) {
-        QueuedBlock* blocks = mgr->blocks;
+        BGSTerrainNode* blocks = mgr->blocks;
         for (uint32_t i = 0; i < 4; ++i) {
-            QueuedBlock* block = blocks ? (blocks + i) : nullptr;
+            BGSTerrainNode* block = blocks ? (blocks + i) : nullptr;
             bool near = block->bNear;
             bool far = block->bFar;
             if (!(near || far)) {
@@ -2601,27 +2601,27 @@ bool BGSQueuedObjectUpgrade::CheckValid() {
 
 // @f4 0x1407ca790
 namespace ns_BGSQueuedTerrainDowngrade_CheckValid {
-struct Object;
-struct Type1_8;
+struct BGSQueuedTerrainDowngrade;
+struct BGSTerrainNode;
 
-struct Object
+struct BGSQueuedTerrainDowngrade
 {
 	char pad00[0x8];
-	Type1_8* p8;
+	BGSTerrainNode* p8;
 	char pad10[0x4];
 	unsigned char u14;
 };
 
-struct Type1_8
+struct BGSTerrainNode
 {
 	char pad00[0x40];
-	unsigned int u40;
+	unsigned int uiNodeState;
 };
 
-unsigned char BGSQueuedTerrainDowngrade_CheckValid(Object* apThis)
+unsigned char BGSQueuedTerrainDowngrade_CheckValid(BGSQueuedTerrainDowngrade* apThis)
 {
-	Type1_8* v0 = apThis->p8;
-	if (((unsigned char)(apThis->p8->u40 >> 3) & 1))
+	BGSTerrainNode* v0 = apThis->p8;
+	if (((unsigned char)(apThis->p8->uiNodeState >> 3) & 1))
 	{
 	if (!apThis->u14)
 	{

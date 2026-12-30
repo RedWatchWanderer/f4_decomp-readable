@@ -535,18 +535,18 @@ void BSTScatterTableBase_KillTable_ID_AppResourceCaching(uint8_t* self, void (*f
 
 // @f4 0x140d0d630
 namespace ns_BSTScatterTableKernel_SetAt_BSResource_ID_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
-struct ScatterKey {
+struct ID {
     uint32_t file;
     uint32_t ext;
     uint32_t dir;
-    __forceinline ScatterKey(const ScatterKey& o) : file(o.file), ext(o.ext), dir(o.dir) {}
+    __forceinline ID(const ID& o) : file(o.file), ext(o.ext), dir(o.dir) {}
 };
-typedef ScatterKey ScatterVal;
+typedef ID ScatterVal;
 struct ScatterEntry {
-    ScatterKey key;
+    ID key;
     uint32_t pad0c;
     ScatterEntry* next;
-    __forceinline ScatterEntry(const ScatterKey& k, ScatterEntry* n) : key(k), next(n) {}
+    __forceinline ScatterEntry(const ID& k, ScatterEntry* n) : key(k), next(n) {}
 };
 
 extern "C" {
@@ -562,10 +562,10 @@ struct ScatterTable {
     ScatterEntry* sentinel;
 
     // src: PC_PDB_2019 0x140d0d630
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const ID& key, const ScatterVal& val, void* functor);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ID& key, const ScatterVal& val, void* functor) {
     (void)functor;
     (void)val;
     bool result = false;
@@ -1087,7 +1087,7 @@ extern "C" uint8_t BSTEventSink_TESDataHandlerPostBuildFileListEvent_vftable[];
 extern "C" uint8_t BSTEventSink_BSResource_ArchiveRegisteredEvent_vftable[];
 extern "C" uint8_t BSTEventSink_BSResource_NameFoundEvent_vftable[];
 
-struct Cls {
+struct Manager {
     void* vtbl00;
     void* vtbl08;
     void* vtbl10;
@@ -1101,7 +1101,7 @@ struct Cls {
     uint8_t unk_12d;
 };
 
-extern "C" void AppResourceCaching_Manager_dtor(Cls* self)
+extern "C" void AppResourceCaching_Manager_dtor(Manager* self)
 {
     self->vtbl00 = AppResourceCaching_Manager_vftable_NameFoundEvent;
     self->vtbl08 = AppResourceCaching_Manager_vftable_ArchiveRegisteredEvent;
@@ -1659,14 +1659,14 @@ void BSTArray_DestructItems_LooseFileLocation(StringArray* object, uint32_t inde
 
 // @f4 0x140d0f1a0
 namespace ns_AppResourceCaching_Manager_Enable {
-struct Object;
+struct Manager;
 
 struct Member10_Object
 {
 	char data[0x11d];
 };
 
-struct Object
+struct Manager
 {
 	char pad00[0x8];
 	Member8_Object k8;
@@ -1682,7 +1682,7 @@ void BSResource_UnregisterNameFoundEventSink();
 unsigned __int64 BSResource_UnregisterArchiveRegisteredEventSink(void*);
 void BSTEventSource_TESDataHandlerPostBuildFileListEvent_UnregisterSink(unsigned __int64, void*);
 
-void AppResourceCaching_Manager_Enable(Object* apThis, unsigned char auiArg1)
+void AppResourceCaching_Manager_Enable(Manager* apThis, unsigned char auiArg1)
 {
 	if ((unsigned char)auiArg1 != apThis->u12d)
 	{
@@ -1968,10 +1968,10 @@ bool BSTScatterTableBase_GetAtImpl_AppResourceCaching(char* self, char* aKey, ch
 
 // @f4 0x140d0f630
 namespace ns_BSTScatterTableBase_GetAtImpl_BSResource_ID {
-struct Vec3
+struct ID
 {
     float x, y, z;
-    Vec3& operator=(const Vec3& o) { z = o.z; uint64_t xy = ((uint64_t)*(const uint32_t*)&o.y << 32) | *(const uint32_t*)&o.x; *(uint32_t*)&x = (uint32_t)xy; *(uint32_t*)&y = (uint32_t)(xy >> 32); return *this; }
+    ID& operator=(const ID& o) { z = o.z; uint64_t xy = ((uint64_t)*(const uint32_t*)&o.y << 32) | *(const uint32_t*)&o.x; *(uint32_t*)&x = (uint32_t)xy; *(uint32_t*)&y = (uint32_t)(xy >> 32); return *this; }
 };
 
 struct Table
@@ -1981,13 +1981,13 @@ struct Table
 };
 
 void BSCRC32_GenerateCRC(uint32_t* outHash, const void* key, uint32_t seed, uint32_t size);
-Vec3* BSTScatterTableKernel_GetAt_ID_BSTSetKeyValuePolicy(Table* self, void* entries, uint32_t hash, const void* key);
+ID* BSTScatterTableKernel_GetAt_ID_BSTSetKeyValuePolicy(Table* self, void* entries, uint32_t hash, const void* key);
 
-bool BSTScatterTableBase_GetAtImpl_BSResource_ID(Table* self, const void* key, Vec3* out)
+bool BSTScatterTableBase_GetAtImpl_BSResource_ID(Table* self, const void* key, ID* out)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC(&hash, key, 12, 0);
-    Vec3* found = BSTScatterTableKernel_GetAt_ID_BSTSetKeyValuePolicy(self, self->entries, hash, key);
+    ID* found = BSTScatterTableKernel_GetAt_ID_BSTSetKeyValuePolicy(self, self->entries, hash, key);
     bool ok = found != 0;
     if (ok)
         *out = *found;

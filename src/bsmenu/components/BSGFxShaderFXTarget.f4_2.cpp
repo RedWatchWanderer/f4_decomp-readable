@@ -14,11 +14,11 @@
 
 // @f4 0x1420f1f40
 namespace ns_BSGFxShaderFXTarget_SetGameColors {
-struct ColorSettings {
+struct GameColorData {
     float values[24];
 };
 
-struct SendFlag {
+struct ApplyColorUpdateEvent {
     uint8_t value;
 };
 
@@ -39,16 +39,16 @@ struct EventSource {
 
 struct ApplyColorUpdateEvent;
 
-extern __declspec(align(16)) ColorSettings BSGFxShaderFXTarget_GameColors;
+extern __declspec(align(16)) GameColorData BSGFxShaderFXTarget_GameColors;
 extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
-void BSTEventSource_ApplyColorUpdateEvent_Notify(EventSinkList* sinks, SendFlag* flag);
+void BSTEventSource_ApplyColorUpdateEvent_Notify(EventSinkList* sinks, ApplyColorUpdateEvent* flag);
 
 
-void BSGFxShaderFXTarget_SetGameColors(const ColorSettings* settings)
+void BSGFxShaderFXTarget_SetGameColors(const GameColorData* settings)
 {
-    SendFlag flag = SendFlag();
+    ApplyColorUpdateEvent flag = ApplyColorUpdateEvent();
     BSGFxShaderFXTarget_GameColors = *settings;
     BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* source = BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
     if (!source) {

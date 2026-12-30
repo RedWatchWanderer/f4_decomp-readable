@@ -15,22 +15,22 @@ struct hknpVehicleData
     __m128 m_vector190;
 };
 
-struct LocalHkpVelocityAccumulator
+struct hkpVelocityAccumulator
 {
     char pad[0x20];
     __m128 m_angularVel;
 };
 
-struct LocalHknpVehicleInstance
+struct hknpVehicleInstance
 {
     char pad[0x28];
     hknpVehicleData* m_data;
     char pad2[0x104 - 0x30];
     float m_mainSteeringAngleAssumingNoReduction;
-    void hknpVehicleInstance_getExtraTorqueFactor(float deltaTime, LocalHkpVelocityAccumulator& accumulatorForChassis) const;
+    void hknpVehicleInstance_getExtraTorqueFactor(float deltaTime, hkpVelocityAccumulator& accumulatorForChassis) const;
 };
 
-void LocalHknpVehicleInstance::hknpVehicleInstance_getExtraTorqueFactor(float deltaTime, LocalHkpVelocityAccumulator& accumulatorForChassis) const
+void hknpVehicleInstance::hknpVehicleInstance_getExtraTorqueFactor(float deltaTime, hkpVelocityAccumulator& accumulatorForChassis) const
 {
     const hknpVehicleData* data = m_data;
     if (data->m_extraTorqueFactor != 0.0f)

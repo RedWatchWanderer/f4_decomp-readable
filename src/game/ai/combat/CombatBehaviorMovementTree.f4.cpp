@@ -325,28 +325,28 @@ public:
 };
 
 // src: reasoned name (the behavior tree data of a combat controller; the count of its entries at 98)
-struct CombatBehaviorTreeData
+struct CombatGroup
 {
     uint64_t unk0;                      // 0
-    uint64_t unk8;                      // 8
+    uint64_t TargetArray_pBuffer;                      // 8
     uint64_t unk10;                     // 10
     uint64_t unk18;                     // 18
-    uint64_t unk20;                     // 20
+    uint64_t MemberArray_pBuffer;                     // 20
     uint64_t unk28;                     // 28
     uint64_t unk30;                     // 30
-    uint64_t unk38;                     // 38
-    uint64_t unk40;                     // 40
+    uint64_t spDetectionListener;                     // 38
+    uint64_t ClusterArray_pBuffer;                     // 40
     uint64_t unk48;                     // 48
     uint64_t unk50;                     // 50
-    uint64_t unk58;                     // 58
-    uint64_t unk60;                     // 60
-    uint64_t unk68;                     // 68
-    uint64_t unk70;                     // 70
-    uint64_t unk78;                     // 78
+    uint64_t CombatStrengthTimer;                     // 58
+    uint64_t UpdateTimer;                     // 60
+    uint64_t CombatMusicUpdateTimer;                     // 68
+    uint64_t StealthPointUpdateTimer;                     // 70
+    uint64_t pCombatBlackboard;                     // 78
     uint64_t unk80;                     // 80
     uint64_t unk88;                     // 88
     uint64_t unk90;                     // 90
-    uint32_t uiCount;                   // 98
+    uint32_t uiSearchCount;                   // 98
 };
 
 // src: PC_PDB_2019 (CombatController)
@@ -369,7 +369,7 @@ public:
     uint64_t Map_pTable;                     // 28
     uint64_t unk30;                     // 30
     uint64_t unk38;                     // 38
-    CombatBehaviorTreeData* pTreeData;  // 40
+    CombatGroup* pTreeData;  // 40
     uint64_t pCombatState;                     // 48
     uint64_t pCombatInventory;                     // 50
     uint64_t pCombatBlackboard;                     // 58
@@ -460,7 +460,7 @@ bool CheckShouldSearch(Actor* apActor)
 {
     bool bResult = false;
     CombatController* pController = apActor->pCombatController;
-    if (pController && pController->pTreeData->uiCount > 0) {
+    if (pController && pController->pTreeData->uiSearchCount > 0) {
         const CombatBehaviorTreeNode* pNode = CombatBehaviorDynamicSelector<ConditionalChildSelector>::GetSelectedNode();
         if (!(S2_CombatBehaviorMovementTree & 1)) {
             S2_CombatBehaviorMovementTree |= 1;

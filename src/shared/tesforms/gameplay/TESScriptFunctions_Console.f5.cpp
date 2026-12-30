@@ -150,7 +150,7 @@ typedef BGSObjectInstanceT<TESObjectWEAP> EquippedWeapon;
 // The hidden instance result follows the actor and precedes the equip index.
 extern EquippedWeapon &Actor_GetCurrentWeapon(const Actor *, EquippedWeapon &, BGSEquipIndex);
 extern PlayerCharacter *pPlayer_2;
-class AvatarCamera {
+class NiCamera {
 public:
   char node[0x70];
   NiPoint3A forward;
@@ -160,7 +160,7 @@ public:
 class SceneGraph {
 public:
   char scene[0x140];
-  AvatarCamera *camera;
+  NiCamera *camera;
 };
 extern SceneGraph *Main_spWorldRoot;
 class TES {
@@ -240,7 +240,7 @@ public:
 bool Script::AddDecal(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
                       TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
                       ScriptLocals *apScriptLocals, float &afReturnValue, unsigned &auiOffset) {
-  AvatarCamera *camera = Main_spWorldRoot->camera;
+  NiCamera *camera = Main_spWorldRoot->camera;
   DECAL_CREATION_DATA data;
   data.pOrigin = camera->position;
   TESObjectCELL *cell = 0;

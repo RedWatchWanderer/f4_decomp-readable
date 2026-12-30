@@ -13,22 +13,22 @@
 
 // @f4 0x141e25d50
 namespace ns_hclGatherAllVerticesOperator_ctor_hclGatherAllVerticesOperatorCpu {
-struct Object;
+struct hclGatherAllVerticesOperator;
 
-struct Object
+struct hclGatherAllVerticesOperator
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    int m18; // +0x18
+    int m_type; // +0x18
     uint8_t pad1c[0x4];
-    void* m20; // +0x20
-    int m28; // +0x28
-    unsigned int m2c; // +0x2c
+    void* m_vertexInputFromVertexOutput_m_data; // +0x20
+    int m_vertexInputFromVertexOutput_m_size; // +0x28
+    unsigned int m_vertexInputFromVertexOutput_m_capacityAndFlags; // +0x2c
     uint8_t pad30[0x8];
-    unsigned char m38; // +0x38
+    unsigned char m_gatherNormals; // +0x38
 };
 
 extern unsigned char hclOperator_vftable[];
@@ -36,18 +36,18 @@ extern unsigned char hclGatherAllVerticesOperator_vftable[];
 void hkStringPtr_ctor_char(void*, int);
 void hkStringPtr_operator_assign_char(void*, const char*);
 
-void* hclGatherAllVerticesOperator_ctor(Object* apArg1)
+void* hclGatherAllVerticesOperator_ctor(hclGatherAllVerticesOperator* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hclOperator_vftable;
     hkStringPtr_ctor_char(&apArg1->m10, 0);
-    (&apArg1->m18)[0] = 2;
+    (&apArg1->m_type)[0] = 2;
     apArg1->m0 = hclGatherAllVerticesOperator_vftable;
-    apArg1->m2c = 0x80000000;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
+    apArg1->m_vertexInputFromVertexOutput_m_capacityAndFlags = 0x80000000;
+    apArg1->m_vertexInputFromVertexOutput_m_data = 0;
+    apArg1->m_vertexInputFromVertexOutput_m_size = 0;
     hkStringPtr_operator_assign_char(&apArg1->m10, "Gather All Vertices");
-    apArg1->m38 = 0;
+    apArg1->m_gatherNormals = 0;
     return apArg1;
 }
 }   // namespace ns_hclGatherAllVerticesOperator_ctor_hclGatherAllVerticesOperatorCpu
@@ -70,13 +70,13 @@ struct Result
     uint8_t value;
 };
 
-struct Object
+struct hclGatherAllVerticesOperator
 {
     Result hclGatherAllVerticesOperator_spuSupported();
 };
 
 // Always returns 1.
-Result Object::hclGatherAllVerticesOperator_spuSupported()
+Result hclGatherAllVerticesOperator::hclGatherAllVerticesOperator_spuSupported()
 {
     return Result(1);
 }
@@ -531,26 +531,26 @@ void hclGatherAllVerticesOperator::_execute_float_PN(const hclBuffer &meshIn,
 
 // @f4 0x141e26760
 namespace ns_hclOperator_ctor_hclOperatorType {
-struct Object;
+struct hclOperator;
 
-struct Object
+struct hclOperator
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 	char pad0c[0x4];
 	Member10_Object k10;
-	unsigned int u18;
+	unsigned int m_type;
 };
 
 extern void* hclOperator_vftable[];
 void hkStringPtr_ctor_char(void*, unsigned int);
 
-Object* hclOperator_ctor_hclOperatorType(Object* apThis, unsigned int auiArg1)
+hclOperator* hclOperator_ctor_hclOperatorType(hclOperator* apThis, unsigned int auiArg1)
 {
-	apThis->u8 = 0xffff0001;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = hclOperator_vftable;
 	hkStringPtr_ctor_char(&apThis->k10, 0);
-	apThis->u18 = (unsigned int)auiArg1;
+	apThis->m_type = (unsigned int)auiArg1;
 	return apThis;
 }
 }   // namespace ns_hclOperator_ctor_hclOperatorType

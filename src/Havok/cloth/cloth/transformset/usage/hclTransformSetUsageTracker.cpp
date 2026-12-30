@@ -59,7 +59,7 @@ void hclTransformSetUsageTracker::flagAllTransformsRead(unsigned int transformSe
 
 // @f4 0x141fb15e0
 namespace ns_hclTransformSetUsageTracker_flagAllTransformsWritten {
-struct Cell
+struct ComponentTransformTrackers
 {
     char pad00[0x30];
     uint32_t* data;     // 0x30
@@ -67,17 +67,17 @@ struct Cell
     char pad3c[0x48 - 0x3c];
 };
 
-struct Grid
+struct hclTransformSetUsageTracker
 {
     void hclTransformSetUsageTracker_flagAllTransformsWritten(int a, int b);
 
     char pad00[8];
-    Cell* cells;  // 0x08
+    ComponentTransformTrackers* cells;  // 0x08
 };
 
-void Grid::hclTransformSetUsageTracker_flagAllTransformsWritten(int a, int b)
+void hclTransformSetUsageTracker::hclTransformSetUsageTracker_flagAllTransformsWritten(int a, int b)
 {
-    Cell* cell = &cells[(int64_t)b + (int64_t)a * 2];
+    ComponentTransformTrackers* cell = &cells[(int64_t)b + (int64_t)a * 2];
     uint32_t* p = cell->data;
     int n = cell->count;
     while (--n >= 0)
@@ -258,7 +258,7 @@ AnyResult BitSetGrid::hclTransformSetUsageTracker_isRead(int a_row, int a_column
 
 // @f4 0x141fb1a70
 namespace ns_hclTransformSetUsageTracker_isReadBeforeWrite {
-struct Sub48 {
+struct ComponentTransformTrackers {
     uint8_t unk00[0x18];
     uint32_t* bits;
     uint8_t unk20[0x08];
@@ -266,16 +266,16 @@ struct Sub48 {
     uint8_t unk2C[0x1C];
 };
 
-struct Obj {
+struct hclTransformSetUsageTracker {
     uint8_t unk00[0x08];
-    Sub48* subs;
+    ComponentTransformTrackers* m_transformSetTransformUsage_m_data;
 
     bool* hclTransformSetUsageTracker_isReadBeforeWrite(bool* out, int row, int col);
 };
 
 // src: reasoned from disassembly
-bool* Obj::hclTransformSetUsageTracker_isReadBeforeWrite(bool* out, int row, int col) {
-    Sub48* s = &subs[(int64_t)row * 2 + (int64_t)col];
+bool* hclTransformSetUsageTracker::hclTransformSetUsageTracker_isReadBeforeWrite(bool* out, int row, int col) {
+    ComponentTransformTrackers* s = &m_transformSetTransformUsage_m_data[(int64_t)row * 2 + (int64_t)col];
     int32_t n = s->bitCount;
     for (int32_t i = 0; i < n; ++i) {
         if ((s->bits[i >> 5] >> (i & 0x1f)) & 1) {
@@ -290,7 +290,7 @@ bool* Obj::hclTransformSetUsageTracker_isReadBeforeWrite(bool* out, int row, int
 
 // @f4 0x141fb1ae0
 namespace ns_hclTransformSetUsageTracker_isWritten {
-struct Sub48 {
+struct ComponentTransformTrackers {
     uint8_t unk00[0x30];
     uint32_t* bits;
     uint8_t unk38[0x08];
@@ -298,16 +298,16 @@ struct Sub48 {
     uint8_t unk44[0x04];
 };
 
-struct Obj {
+struct hclTransformSetUsageTracker {
     uint8_t unk00[0x08];
-    Sub48* subs;
+    ComponentTransformTrackers* m_transformSetTransformUsage_m_data;
 
     bool* hclTransformSetUsageTracker_isWritten(bool* out, int row, int col);
 };
 
 // src: reasoned from disassembly
-bool* Obj::hclTransformSetUsageTracker_isWritten(bool* out, int row, int col) {
-    Sub48* s = &subs[(int64_t)row * 2 + (int64_t)col];
+bool* hclTransformSetUsageTracker::hclTransformSetUsageTracker_isWritten(bool* out, int row, int col) {
+    ComponentTransformTrackers* s = &m_transformSetTransformUsage_m_data[(int64_t)row * 2 + (int64_t)col];
     int32_t n = s->bitCount;
     for (int32_t i = 0; i < n; ++i) {
         if ((s->bits[i >> 5] >> (i & 0x1f)) & 1) {
@@ -327,7 +327,7 @@ struct Result {
     Result(bool v) : value(v) {}
 };
 
-struct Cell {
+struct ComponentTransformTrackers {
     char pad[0x30];
     uint32_t* bits;
     char pad2[0x40 - 0x38];
@@ -335,16 +335,16 @@ struct Cell {
     char pad3[72 - 0x44];
 };
 
-struct Grid {
+struct hclTransformSetUsageTracker {
     char pad[8];
-    Cell* cells;
+    ComponentTransformTrackers* m_transformSetTransformUsage_m_data;
 
     Result hclTransformSetUsageTracker_isFullyWritten(int a, int b);
 };
 
-Result Grid::hclTransformSetUsageTracker_isFullyWritten(int a, int b)
+Result hclTransformSetUsageTracker::hclTransformSetUsageTracker_isFullyWritten(int a, int b)
 {
-    Cell* cell = &cells[(int64_t)b + (int64_t)a * 2];
+    ComponentTransformTrackers* cell = &m_transformSetTransformUsage_m_data[(int64_t)b + (int64_t)a * 2];
     for (int i = 0; i < cell->count; ++i) {
         if (!((cell->bits[i >> 5] >> (i & 31)) & 1))
             return Result(false);
@@ -409,14 +409,14 @@ void hkArrayUtil_construct_hclTransformSetUsageTracker(Element* elements, int co
 namespace ns_hkArray_dtor_hclTransformSetUsageTracker {
 extern "C" void hclTransformSetUsage_TransformTracker_dtor(void* a) throw();
 
-struct SubElem {
+struct TransformTracker {
     uint8_t data[0x48];
 };
 
-struct Elem {
-    SubElem arr[2];
-    ~Elem() throw() {
-        SubElem* p = &arr[2];
+struct ComponentTransformTrackers {
+    TransformTracker arr[2];
+    ~ComponentTransformTrackers() throw() {
+        TransformTracker* p = &arr[2];
         for (int j = 1; j >= 0; --j) {
             --p;
             hclTransformSetUsage_TransformTracker_dtor(p);
@@ -435,7 +435,7 @@ struct Allocator {
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Array {
-    Elem* data;
+    ComponentTransformTrackers* data;
     int32_t size;
     int32_t capacityAndFlags;
 
@@ -444,13 +444,13 @@ struct Array {
 
 void Array::hkArray_dtor_hclTransformSetUsageTracker()
 {
-    Elem* arr = data;
+    ComponentTransformTrackers* arr = data;
     for (int i = size - 1; i >= 0; --i) {
-        arr[i].~Elem();
+        arr[i].~ComponentTransformTrackers();
     }
     size = 0;
     if (capacityAndFlags >= 0) {
-        ((Allocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(Elem));
+        ((Allocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(ComponentTransformTrackers));
     }
     data = 0;
     capacityAndFlags = (int32_t)0x80000000;
@@ -522,16 +522,16 @@ struct MemoryRouter
     MemoryAllocator* heap;
 };
 
-struct PairElement
+struct TransformTracker
 {
     uint8_t unk00[0x48];
 
     void hclTransformSetUsage_TransformTracker_dtor();
 };
 
-struct ElementPair
+struct ComponentTransformTrackers
 {
-    PairElement elements[2];
+    TransformTracker elements[2];
 
     static void operator delete(void* memory, size_t size)
     {
@@ -542,12 +542,12 @@ struct ElementPair
         }
     }
 
-    ElementPair* hclTransformSetUsageTracker_ComponentTransformTrackers_scalar_deleting_dtor(uint32_t flags);
+    ComponentTransformTrackers* hclTransformSetUsageTracker_ComponentTransformTrackers_scalar_deleting_dtor(uint32_t flags);
 };
 
-ElementPair* ElementPair::hclTransformSetUsageTracker_ComponentTransformTrackers_scalar_deleting_dtor(uint32_t flags)
+ComponentTransformTrackers* ComponentTransformTrackers::hclTransformSetUsageTracker_ComponentTransformTrackers_scalar_deleting_dtor(uint32_t flags)
 {
-    PairElement* element = elements + 2;
+    TransformTracker* element = elements + 2;
     int remaining = 1;
     do
     {
@@ -555,7 +555,7 @@ ElementPair* ElementPair::hclTransformSetUsageTracker_ComponentTransformTrackers
         element->hclTransformSetUsage_TransformTracker_dtor();
     } while (--remaining >= 0);
     if (flags & 1)
-        operator delete(this, sizeof(ElementPair));
+        operator delete(this, sizeof(ComponentTransformTrackers));
     return this;
 }
 }   // namespace ns_hclTransformSetUsageTracker_ComponentTransformTrackers_scalar_deleting_dtor

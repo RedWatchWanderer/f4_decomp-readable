@@ -20,7 +20,7 @@ extern "C" void* hkbAlignBoneModifier_vftable[];
 extern "C" __m128 xmm_000000003f8000000000000000000000;
 extern "C" __m128 g_vectorfConstants_32_m128_f32_0;
 
-struct BoneModifier
+struct hkbAlignBoneModifier
 {
     void** vtable;
     uint8_t unk08[0x48];
@@ -40,7 +40,7 @@ struct BoneModifier
     uint32_t fielda0;
 };
 
-BoneModifier* hkbAlignBoneModifier_ctor(BoneModifier* object)
+hkbAlignBoneModifier* hkbAlignBoneModifier_ctor(hkbAlignBoneModifier* object)
 {
     hkbNode_ctor_hkbNodeType(object, 0x67);
     object->flag50 = 1;

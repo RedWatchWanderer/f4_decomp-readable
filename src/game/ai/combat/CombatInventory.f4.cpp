@@ -3559,29 +3559,29 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
 // @f4 0x141048330
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_a09df840 {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a09df840(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -3589,8 +3589,8 @@ void TESContainer_ForEachContainerObject_lambda_53770f84(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -3600,11 +3600,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_a09df840(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_a09df840(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a09df840(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a09df840(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -3663,16 +3663,16 @@ struct ObjectArray
     uint32_t unk14;
 };
 
-struct ObjectTable
+struct CombatInventory
 {
-    void* unk00;
+    void* pCombatController;
     ObjectArray arrays[4];
 
     NiRefObject* CombatInventory_GetItem_CombatInventoryItem(int32_t type, uint32_t index);
 };
 
 // Returns the object at index in the array for type, or null when out of range.
-NiRefObject* ObjectTable::CombatInventory_GetItem_CombatInventoryItem(int32_t type, uint32_t index)
+NiRefObject* CombatInventory::CombatInventory_GetItem_CombatInventoryItem(int32_t type, uint32_t index)
 {
     const ObjectArray& array = arrays[type];
     return array.size > index ? NiPointer<NiRefObject>(array.data[index]) : NiPointer<NiRefObject>();
@@ -3685,9 +3685,9 @@ void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 bool BaseExtraList_HasExtra(void* object, uint8_t key);
 
-struct LockedOwner {
+struct ExtraDataList {
     uint8_t unk00[8];
-    void* object;
+    void* ExtraData_pHead;
     uint8_t unk10[0x10];
     uint8_t lock[8];
 };
@@ -3698,9 +3698,9 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool ExtraDataList_HasDismembermentExtra(LockedOwner* owner)
+bool ExtraDataList_HasDismembermentExtra(ExtraDataList* owner)
 {
     ReadGuard guard(owner->lock);
-    return BaseExtraList_HasExtra(&owner->object, 0x5c);
+    return BaseExtraList_HasExtra(&owner->ExtraData_pHead, 0x5c);
 }
 }   // namespace ns_ExtraDataList_HasDismembermentExtra

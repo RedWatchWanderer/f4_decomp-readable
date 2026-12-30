@@ -302,10 +302,10 @@ uint64_t TESEffectShader_ctor(uint64_t self)
 
 // @f4 0x140311170
 namespace ns_TESEffectShader_dtor {
-struct Object;
-struct Object2;
+struct TESEffectShader;
+struct BSGeometry;
 
-struct Object
+struct TESEffectShader
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -317,14 +317,14 @@ struct Object
     uint8_t pad109[0xf];
     unsigned char m118; // +0x118
     uint8_t pad119[0xf];
-    Object2* m128; // +0x128
+    BSGeometry* m128; // +0x128
 };
 
-struct Object2
+struct BSGeometry
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -334,14 +334,14 @@ void TESForm_dtor(void*);
 void TESModel_dtor(void*);
 void TESTexture_dtor(void*);
 
-void TESEffectShader_dtor(Object* apArg1)
+void TESEffectShader_dtor(TESEffectShader* apArg1)
 {
     apArg1->m0 = TESEffectShader_vftable_TESForm;
     apArg1->m20 = TESEffectShader_vftable_TESModel;
     if (apArg1->m128 != 0)
     {
-        Object2* value = apArg1->m128;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m128->m8);
+        BSGeometry* value = apArg1->m128;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m128->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
@@ -695,14 +695,14 @@ void TESEffectShader_InitItemImpl(uint64_t self, uint64_t arg2)
 // @f4 0x140311af0
 namespace ns_TESEffectShader_StartEffectShader {
 struct NiAVObject;
-struct EffectTarget;
+struct BSShaderProperty;
 struct ChildObject;
 
-struct LocalBSFixedString {
-    const char* unk00;
+struct BSFixedString {
+    const char* pData;
 };
 
-struct EffectTarget {
+struct BSShaderProperty {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -765,7 +765,7 @@ struct EffectTarget {
     virtual bool unk1d8();
 
     uint8_t unk08Pad[0x28];
-    uint64_t unk30Value;
+    uint64_t ulFlags;
 };
 
 struct BSEffectShaderData {
@@ -794,9 +794,9 @@ struct NiAVObject {
     virtual void* IsGeometry();
 
     void* unk08Data;
-    LocalBSFixedString name;
+    BSFixedString name;
     uint8_t unk18Pad[0x120];
-    EffectTarget* unk138;
+    BSShaderProperty* unk138;
 };
 
 struct TESEffectShader {
@@ -804,15 +804,15 @@ struct TESEffectShader {
     uint32_t flags;
 };
 
-extern LocalBSFixedString screenGeomName;
+extern BSFixedString screenGeomName;
 extern uint32_t S19_TESEffectShader;
-extern LocalBSFixedString screenDustGeomName_TESEffectShader;
+extern BSFixedString screenDustGeomName_TESEffectShader;
 extern uint8_t atexit_TESEffectShader_StartEffectShader_screenGeomName;
 extern uint8_t atexit_TESEffectShader_StartEffectShader_screenDustGeomName;
 
-void BSFixedString_ctor_char(LocalBSFixedString* string, const char* value);
+void BSFixedString_ctor_char(BSFixedString* string, const char* value);
 void atexit_atonexit(void* table);
-void BSShaderProperty_SetEffectShaderData(EffectTarget* user, BSEffectShaderData* block);
+void BSShaderProperty_SetEffectShaderData(BSShaderProperty* user, BSEffectShaderData* block);
 
 static inline bool ReadFlag(const bool* flag)
 {
@@ -822,7 +822,7 @@ static inline bool ReadFlag(const bool* flag)
 uint32_t TESEffectShader_StartEffectShader(TESEffectShader* shader, NiAVObject* object,
                        BSEffectShaderData* effectData, bool useAll)
 {
-    EffectTarget* target;
+    BSShaderProperty* target;
     uint32_t result = 0;
     if (object == 0)
         goto done;
@@ -848,15 +848,15 @@ uint32_t TESEffectShader_StartEffectShader(TESEffectShader* shader, NiAVObject* 
             goto done;
         if (!target->unk1d8())
             goto done;
-        if (object->name.unk00 == screenGeomName.unk00)
+        if (object->name.pData == screenGeomName.pData)
             goto done;
-        if (object->name.unk00 == screenDustGeomName_TESEffectShader.unk00)
+        if (object->name.pData == screenDustGeomName_TESEffectShader.pData)
             goto done;
 
         unsigned char flagByte = static_cast<unsigned char>(shader->flags >> 5);
         if ((flagByte & 1) != 0)
         {
-            uint64_t value = target->unk30Value;
+            uint64_t value = target->ulFlags;
             if ((value & 0x400) > 0)
                 goto checkFlag;
             if ((value & 0x200000) <= 0)
@@ -866,7 +866,7 @@ uint32_t TESEffectShader_StartEffectShader(TESEffectShader* shader, NiAVObject* 
 checkFlag:
         if (ReadFlag(&useAll))
         {
-            if ((target->unk30Value & 0x2000000000000ULL) <= 0)
+            if ((target->ulFlags & 0x2000000000000ULL) <= 0)
                 goto done;
         }
         result = 1;
@@ -1099,22 +1099,22 @@ float EvaluateSecondarySineWave(const void *object, float phase) {
 
 // @f4 0x1403124c0
 namespace ns_TESEffectShader_GetFullEffectTime {
-struct Bounds
+struct TESEffectShader
 {
     char pad00[0x60];
-    float minX;
-    float minY;
-    float minZ;
+    float Data_fFillAlphaFadeInTime;
+    float Data_fFillAlphaFullTime;
+    float Data_fFillAlphaFadeOutTime;
     char pad6c[0x1c];
-    float maxX;
-    float maxY;
-    float maxZ;
+    float Data_fEdgeAlphaFadeInTime;
+    float Data_fEdgeAlphaFullTime;
+    float Data_fEdgeAlphaFadeOutTime;
 };
 
-float TESEffectShader_GetFullEffectTime(const Bounds* bounds)
+float TESEffectShader_GetFullEffectTime(const TESEffectShader* bounds)
 {
-    float maxSum = bounds->maxY + bounds->maxX + bounds->maxZ;
-    float minSum = bounds->minY + bounds->minX + bounds->minZ;
+    float maxSum = bounds->Data_fEdgeAlphaFullTime + bounds->Data_fEdgeAlphaFadeInTime + bounds->Data_fEdgeAlphaFadeOutTime;
+    float minSum = bounds->Data_fFillAlphaFullTime + bounds->Data_fFillAlphaFadeInTime + bounds->Data_fFillAlphaFadeOutTime;
     if (maxSum > minSum)
         return maxSum;
     return minSum;
@@ -1123,20 +1123,20 @@ float TESEffectShader_GetFullEffectTime(const Bounds* bounds)
 
 // @f4 0x140312500
 namespace ns_TESEffectShader_GetFadeInTime {
-struct Bounds {
+struct TESEffectShader {
     uint8_t unk00[0x60];
-    float x60;
-    float y64;
+    float Data_fFillAlphaFadeInTime;
+    float Data_fFillAlphaFullTime;
     uint8_t unk68[0x20];
-    float x88;
-    float y8C;
+    float Data_fEdgeAlphaFadeInTime;
+    float Data_fEdgeAlphaFullTime;
 };
 
 // The larger of the two sums.
-float TESEffectShader_GetFadeInTime(Bounds* bounds)
+float TESEffectShader_GetFadeInTime(TESEffectShader* bounds)
 {
-    float second = bounds->y8C + bounds->x88;
-    float first = bounds->y64 + bounds->x60;
+    float second = bounds->Data_fEdgeAlphaFullTime + bounds->Data_fEdgeAlphaFadeInTime;
+    float first = bounds->Data_fFillAlphaFullTime + bounds->Data_fFillAlphaFadeInTime;
     return second > first ? second : first;
 }
 }   // namespace ns_TESEffectShader_GetFadeInTime
@@ -1639,25 +1639,25 @@ unsigned int TESEffectShader_GetTextureBlendModeDest(C* self)
 // @f4 0x140313260
 namespace ns_TESEffectShader_GetTextureBlendModeSource {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct TESEffectShader {
     uint8_t unknown0[80];
-    int value;
+    int Data_eTextureBlendModeSource;
 };
 
 // Reads the value through argument 1.
-int TESEffectShader_GetTextureBlendModeSource(Owner* p) { return p->value; }
+int TESEffectShader_GetTextureBlendModeSource(TESEffectShader* p) { return p->Data_eTextureBlendModeSource; }
 }   // namespace ns_TESEffectShader_GetTextureBlendModeSource
 
 // @f4 0x140313270
 namespace ns_TESEffectShader_GetTextureZTestFunction {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct TESEffectShader {
     uint8_t unknown0[88];
-    int value;
+    int Data_eTextureZTestFunction;
 };
 
 // Reads the value through argument 1.
-int TESEffectShader_GetTextureZTestFunction(Owner* p) { return p->value; }
+int TESEffectShader_GetTextureZTestFunction(TESEffectShader* p) { return p->Data_eTextureZTestFunction; }
 }   // namespace ns_TESEffectShader_GetTextureZTestFunction
 
 // @f4 0x140313280
@@ -1684,12 +1684,12 @@ float NiMax(float a_first, float a_second)
 
 // @f4 0x1403132b0
 namespace ns_TESEffectShader_QAmbientSound {
-struct Obj {
+struct TESEffectShader {
     char m_pad_0x0[0xc0];
-    void* m_value;
+    void* Data_pAmbientSound;
 };
 
-void* TESEffectShader_QAmbientSound(Obj* self) { return self->m_value; }
+void* TESEffectShader_QAmbientSound(TESEffectShader* self) { return self->Data_pAmbientSound; }
 }   // namespace ns_TESEffectShader_QAmbientSound
 
 // @f4 0x1403132c0
@@ -1739,13 +1739,13 @@ float BSEffectShaderData_QBaseRimAlpha(ValueHolder* holder)
 
 // @f4 0x1403132e0
 namespace ns_BSEffectShaderData_QNodeFilterFunction {
-struct UnkObject {
+struct BSEffectShaderData {
     uint64_t unk00;
-    void* unk08;
+    void* pNodeFilterFunction;
 };
 
-void* BSEffectShaderData_QNodeFilterFunction(UnkObject* self) {
-    return self->unk08;
+void* BSEffectShaderData_QNodeFilterFunction(BSEffectShaderData* self) {
+    return self->pNodeFilterFunction;
 }
 }   // namespace ns_BSEffectShaderData_QNodeFilterFunction
 
@@ -1799,119 +1799,119 @@ float BSEffectShaderData_QVOffset(ValueHolder00* holder)
 
 // @f4 0x140313310
 namespace ns_BSEffectShaderData_SetAlpha {
-struct Obj {
+struct BSEffectShaderData {
     char m_pad[0x83];
-    unsigned char m_value;
+    unsigned char bAlpha;
 };
 
-void BSEffectShaderData_SetAlpha(Obj* self, unsigned char v) { self->m_value = v; }
+void BSEffectShaderData_SetAlpha(BSEffectShaderData* self, unsigned char v) { self->bAlpha = v; }
 }   // namespace ns_BSEffectShaderData_SetAlpha
 
 // @f4 0x140313320
 namespace ns_BSEffectShaderData_SetAlphaDestBlend {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BSEffectShaderData {
     uint8_t unknown0[116];
-    int value;
+    int eDestBlend;
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetAlphaDestBlend(Owner* p, int value) { p->value = value; }
+void BSEffectShaderData_SetAlphaDestBlend(BSEffectShaderData* p, int value) { p->eDestBlend = value; }
 }   // namespace ns_BSEffectShaderData_SetAlphaDestBlend
 
 // @f4 0x140313330
 namespace ns_BSEffectShaderData_SetAlphaSrcBlend {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BSEffectShaderData {
     uint8_t unknown0[112];
-    int value;
+    int eSrcBlend;
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetAlphaSrcBlend(Owner* p, int value) { p->value = value; }
+void BSEffectShaderData_SetAlphaSrcBlend(BSEffectShaderData* p, int value) { p->eSrcBlend = value; }
 }   // namespace ns_BSEffectShaderData_SetAlphaSrcBlend
 
 // @f4 0x140313340
 namespace ns_BSEffectShaderData_SetAlphaTestRef {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BSEffectShaderData {
     uint8_t unknown0[124];
-    bool value;
+    bool ucAlphaTestRef;
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetAlphaTestRef(Owner* p, bool value) { p->value = value; }
+void BSEffectShaderData_SetAlphaTestRef(BSEffectShaderData* p, bool value) { p->ucAlphaTestRef = value; }
 }   // namespace ns_BSEffectShaderData_SetAlphaTestRef
 
 // @f4 0x140313350
 namespace ns_BSEffectShaderData_SetBaseFillAlpha {
 // BSEffectShaderData_SetBaseFillAlpha: float setter at offset 0x50.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct BSEffectShaderData {
     void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
+    void* pNodeFilterFunction;
+    void* spBaseTexture;
+    void* spPaletteTexture;
+    void* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
     void* f40;
     void* f48;
-    float value;
+    float fBaseFillAlpha;
 };
-void BSEffectShaderData_SetBaseFillAlpha(Self* self, float v) { self->value = v; }
+void BSEffectShaderData_SetBaseFillAlpha(BSEffectShaderData* self, float v) { self->fBaseFillAlpha = v; }
 }   // namespace ns_BSEffectShaderData_SetBaseFillAlpha
 
 // @f4 0x140313360
 namespace ns_BSEffectShaderData_SetBaseFillScale {
 // BSEffectShaderData_SetBaseFillScale: float setter at offset 0x4c.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct BSEffectShaderData {
     void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
+    void* pNodeFilterFunction;
+    void* spBaseTexture;
+    void* spPaletteTexture;
+    void* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
     void* f40;
-    int pad48;
-    float value;
+    int RimColor_a;
+    float fBaseFillScale;
 };
-void BSEffectShaderData_SetBaseFillScale(Self* self, float v) { self->value = v; }
+void BSEffectShaderData_SetBaseFillScale(BSEffectShaderData* self, float v) { self->fBaseFillScale = v; }
 }   // namespace ns_BSEffectShaderData_SetBaseFillScale
 
 // @f4 0x140313370
 namespace ns_BSEffectShaderData_SetBaseRimAlpha {
 // BSEffectShaderData_SetBaseRimAlpha: float setter at offset 0x54.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct BSEffectShaderData {
     void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
+    void* pNodeFilterFunction;
+    void* spBaseTexture;
+    void* spPaletteTexture;
+    void* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
     void* f40;
     void* f48;
-    int pad50;
-    float value;
+    int fBaseFillAlpha;
+    float fBaseRimAlpha;
 };
-void BSEffectShaderData_SetBaseRimAlpha(Self* self, float v) { self->value = v; }
+void BSEffectShaderData_SetBaseRimAlpha(BSEffectShaderData* self, float v) { self->fBaseRimAlpha = v; }
 }   // namespace ns_BSEffectShaderData_SetBaseRimAlpha
 
 // @f4 0x140313380
 namespace ns_BSEffectShaderData_SetBaseTextureProjectedUVs {
-struct Obj {
+struct BSEffectShaderData {
     char m_pad[0x80];
-    unsigned char m_value;
+    unsigned char bBaseTextureProjectedUVs;
 };
 
-void BSEffectShaderData_SetBaseTextureProjectedUVs(Obj* self, unsigned char v) { self->m_value = v; }
+void BSEffectShaderData_SetBaseTextureProjectedUVs(BSEffectShaderData* self, unsigned char v) { self->bBaseTextureProjectedUVs = v; }
 }   // namespace ns_BSEffectShaderData_SetBaseTextureProjectedUVs
 
 // @f4 0x140313390
@@ -1962,12 +1962,12 @@ extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject*
 namespace ns_BSEffectShaderData_SetBoundDiameter {
 // BSEffectShaderData_SetBoundDiameter: float setter at offset 0x6c.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct BSEffectShaderData {
     void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
+    void* pNodeFilterFunction;
+    void* spBaseTexture;
+    void* spPaletteTexture;
+    void* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
@@ -1976,22 +1976,22 @@ struct Self {
     void* f50;
     void* f58;
     void* f60;
-    int pad68;
-    float value;
+    int fEdgeExponent;
+    float fBoundDiameter;
 };
-void BSEffectShaderData_SetBoundDiameter(Self* self, float v) { self->value = v; }
+void BSEffectShaderData_SetBoundDiameter(BSEffectShaderData* self, float v) { self->fBoundDiameter = v; }
 }   // namespace ns_BSEffectShaderData_SetBoundDiameter
 
 // @f4 0x1403133d0
 namespace ns_BSEffectShaderData_SetEdgeExponent {
 // BSEffectShaderData_SetEdgeExponent: float setter at offset 0x68.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct BSEffectShaderData {
     void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
+    void* pNodeFilterFunction;
+    void* spBaseTexture;
+    void* spPaletteTexture;
+    void* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
@@ -2000,109 +2000,109 @@ struct Self {
     void* f50;
     void* f58;
     void* f60;
-    float value;
+    float fEdgeExponent;
 };
-void BSEffectShaderData_SetEdgeExponent(Self* self, float v) { self->value = v; }
+void BSEffectShaderData_SetEdgeExponent(BSEffectShaderData* self, float v) { self->fEdgeExponent = v; }
 }   // namespace ns_BSEffectShaderData_SetEdgeExponent
 
 // @f4 0x1403133e0
 namespace ns_BSEffectShaderData_SetFillAlpha {
 // BSEffectShaderData_SetFillAlpha: float setter at offset 0x38.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct BSEffectShaderData {
     void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
+    void* pNodeFilterFunction;
+    void* spBaseTexture;
+    void* spPaletteTexture;
+    void* spBlockOutTexture;
     void* f28;
     void* f30;
-    float value;
+    float FillColor_a;
 };
-void BSEffectShaderData_SetFillAlpha(Self* self, float v) { self->value = v; }
+void BSEffectShaderData_SetFillAlpha(BSEffectShaderData* self, float v) { self->FillColor_a = v; }
 }   // namespace ns_BSEffectShaderData_SetFillAlpha
 
 // @f4 0x1403133f0
 namespace ns_BSEffectShaderData_SetGrayscaleToAlpha {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BSEffectShaderData {
     uint8_t unknown0[126];
-    bool value;
+    bool bGrayscaleToAlpha;
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetGrayscaleToAlpha(Owner* p, bool value) { p->value = value; }
+void BSEffectShaderData_SetGrayscaleToAlpha(BSEffectShaderData* p, bool value) { p->bGrayscaleToAlpha = value; }
 }   // namespace ns_BSEffectShaderData_SetGrayscaleToAlpha
 
 // @f4 0x140313400
 namespace ns_BSEffectShaderData_SetGrayscaleToColor {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BSEffectShaderData {
     uint8_t unknown0[125];
-    bool value;
+    bool bGrayscaleToColor;
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetGrayscaleToColor(Owner* p, bool value) { p->value = value; }
+void BSEffectShaderData_SetGrayscaleToColor(BSEffectShaderData* p, bool value) { p->bGrayscaleToColor = value; }
 }   // namespace ns_BSEffectShaderData_SetGrayscaleToColor
 
 // @f4 0x140313410
 namespace ns_BSEffectShaderData_SetIgnoreBaseGeometryTextureAlpha {
-struct Obj {
+struct BSEffectShaderData {
     char m_pad[0x81];
-    unsigned char m_value;
+    unsigned char bIgnoreBaseGeomTexAlpha;
 };
 
-void BSEffectShaderData_SetIgnoreBaseGeometryTextureAlpha(Obj* self, unsigned char v) { self->m_value = v; }
+void BSEffectShaderData_SetIgnoreBaseGeometryTextureAlpha(BSEffectShaderData* self, unsigned char v) { self->bIgnoreBaseGeomTexAlpha = v; }
 }   // namespace ns_BSEffectShaderData_SetIgnoreBaseGeometryTextureAlpha
 
 // @f4 0x140313420
 namespace ns_BSEffectShaderData_SetIgnoreTextureAlpha {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BSEffectShaderData {
     uint8_t unknown0[127];
-    bool value;
+    bool bIgnoreTextureAlpha;
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetIgnoreTextureAlpha(Owner* p, bool value) { p->value = value; }
+void BSEffectShaderData_SetIgnoreTextureAlpha(BSEffectShaderData* p, bool value) { p->bIgnoreTextureAlpha = value; }
 }   // namespace ns_BSEffectShaderData_SetIgnoreTextureAlpha
 
 // @f4 0x140313430
 namespace ns_BSEffectShaderData_SetLighting {
-struct Obj {
+struct BSEffectShaderData {
     char m_pad[0x82];
-    unsigned char m_value;
+    unsigned char bLighting;
 };
 
-void BSEffectShaderData_SetLighting(Obj* self, unsigned char v) { self->m_value = v; }
+void BSEffectShaderData_SetLighting(BSEffectShaderData* self, unsigned char v) { self->bLighting = v; }
 }   // namespace ns_BSEffectShaderData_SetLighting
 
 // @f4 0x140313440
 namespace ns_BSEffectShaderData_SetPaletteTexture {
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct NiTexture {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long refCount;
 };
 
 // An object holding a counted pointer at +0x18.  src: reasoned name
-struct Holder {
+struct BSEffectShaderData {
     char unknown000[0x18];
-    RefObject* object;
+    NiTexture* spPaletteTexture;
 
-    void BSEffectShaderData_SetPaletteTexture(RefObject* other);
+    void BSEffectShaderData_SetPaletteTexture(NiTexture* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BSEffectShaderData_SetPaletteTexture(RefObject* other)
+void BSEffectShaderData::BSEffectShaderData_SetPaletteTexture(NiTexture* other)
 {
-    RefObject* old = object;
+    NiTexture* old = spPaletteTexture;
     if (old != other) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        spPaletteTexture = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -2113,19 +2113,19 @@ void Holder::BSEffectShaderData_SetPaletteTexture(RefObject* other)
 namespace ns_BSEffectShaderData_SetRimAlpha {
 // BSEffectShaderData_SetRimAlpha: float setter at offset 0x48.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct BSEffectShaderData {
     void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
+    void* pNodeFilterFunction;
+    void* spBaseTexture;
+    void* spPaletteTexture;
+    void* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
     void* f40;
-    float value;
+    float RimColor_a;
 };
-void BSEffectShaderData_SetRimAlpha(Self* self, float v) { self->value = v; }
+void BSEffectShaderData_SetRimAlpha(BSEffectShaderData* self, float v) { self->RimColor_a = v; }
 }   // namespace ns_BSEffectShaderData_SetRimAlpha
 
 // @f4 0x140313480
@@ -2141,33 +2141,33 @@ void CopyDword0To3CAnd4To40And8To44AndCTo48(uint32_t* dest, const uint32_t* src)
 namespace ns_BSEffectShaderData_SetUOffset {
 // BSEffectShaderData_SetUOffset: float setter at offset 0x58.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct BSEffectShaderData {
     void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
+    void* pNodeFilterFunction;
+    void* spBaseTexture;
+    void* spPaletteTexture;
+    void* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
     void* f40;
     void* f48;
     void* f50;
-    float value;
+    float fUOffset;
 };
-void BSEffectShaderData_SetUOffset(Self* self, float v) { self->value = v; }
+void BSEffectShaderData_SetUOffset(BSEffectShaderData* self, float v) { self->fUOffset = v; }
 }   // namespace ns_BSEffectShaderData_SetUOffset
 
 // @f4 0x1403134b0
 namespace ns_BSEffectShaderData_SetUScale {
 // BSEffectShaderData_SetUScale: float setter at offset 0x60.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct BSEffectShaderData {
     void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
+    void* pNodeFilterFunction;
+    void* spBaseTexture;
+    void* spPaletteTexture;
+    void* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
@@ -2175,31 +2175,31 @@ struct Self {
     void* f48;
     void* f50;
     void* f58;
-    float value;
+    float fUScale;
 };
-void BSEffectShaderData_SetUScale(Self* self, float v) { self->value = v; }
+void BSEffectShaderData_SetUScale(BSEffectShaderData* self, float v) { self->fUScale = v; }
 }   // namespace ns_BSEffectShaderData_SetUScale
 
 // @f4 0x1403134c0
 namespace ns_BSEffectShaderData_SetVOffset {
 // BSEffectShaderData_SetVOffset: float setter at offset 0x5c.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct BSEffectShaderData {
     void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
+    void* pNodeFilterFunction;
+    void* spBaseTexture;
+    void* spPaletteTexture;
+    void* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
     void* f40;
     void* f48;
     void* f50;
-    int pad58;
-    float value;
+    int fUOffset;
+    float fVOffset;
 };
-void BSEffectShaderData_SetVOffset(Self* self, float v) { self->value = v; }
+void BSEffectShaderData_SetVOffset(BSEffectShaderData* self, float v) { self->fVOffset = v; }
 }   // namespace ns_BSEffectShaderData_SetVOffset
 
 // @f4 0x1403134d0
@@ -2227,13 +2227,13 @@ void BSEffectShaderData_SetVScale(ObjectWithFloat64 *object, float value) {
 // @f4 0x1403134e0
 namespace ns_BSEffectShaderData_SetZTestFunc {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BSEffectShaderData {
     uint8_t unknown0[120];
-    int value;
+    int eZTestFunc;
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData_SetZTestFunc(Owner* p, int value) { p->value = value; }
+void BSEffectShaderData_SetZTestFunc(BSEffectShaderData* p, int value) { p->eZTestFunc = value; }
 }   // namespace ns_BSEffectShaderData_SetZTestFunc
 
 // @f4 0x1429c3380

@@ -36,9 +36,9 @@ uint64_t * hkBsdSocket_ctor(uint64_t *self,int64_t s)
 
 // @f4 0x141a60530
 namespace ns_hkBsdSocket_dtor {
-struct Object;
+struct hkBsdSocket;
 
-struct Object
+struct hkBsdSocket
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -49,9 +49,9 @@ struct Object
 
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkBsdSocket_vftable[];
-void hkBsdSocket_close(Object*);
+void hkBsdSocket_close(hkBsdSocket*);
 
-void* hkBsdSocket_dtor(Object* apArg1)
+void* hkBsdSocket_dtor(hkBsdSocket* apArg1)
 {
     apArg1->m0 = hkBsdSocket_vftable;
     hkBsdSocket_close(apArg1);
@@ -90,17 +90,17 @@ Object2* hkBsdSocket_isOk(Object* apArg1, Object2* apArg2)
 namespace ns_hkBsdSocket_close {
 extern void* imp_closesocket;
 
-struct SocketHolder {
+struct hkBsdSocket {
     uint8_t unk00[0x40];
-    uint64_t socket;
+    uint64_t m_socket;
 };
 
-void hkBsdSocket_close(SocketHolder* self)
+void hkBsdSocket_close(hkBsdSocket* self)
 {
-    uint64_t s = self->socket;
+    uint64_t s = self->m_socket;
     if (s != (uint64_t)-1) {
         ((void(__stdcall*)(void*))imp_closesocket)((void*)s);
-        self->socket = (uint64_t)-1;
+        self->m_socket = (uint64_t)-1;
     }
 }
 }   // namespace ns_hkBsdSocket_close
@@ -354,26 +354,26 @@ extern void* hkSocket_s_platformGetAddressString;
 extern void* imp_getsockname;
 extern void* imp_ntohs;
 
-struct SocketInfo
+struct hkBsdSocket
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_reader_m_socket;
     uint64_t socket28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t socket40;
+    uint64_t m_writer_m_socket;
+    uint64_t m_socket;
 };
 
-void hkBsdSocket_getAddress(SocketInfo* info, void* arg, uint32_t* outPort)
+void hkBsdSocket_getAddress(hkBsdSocket* info, void* arg, uint32_t* outPort)
 {
     ((void (*)(void*))hkSocket_s_platformGetAddressString)(arg);
 
     struct sockaddr_in addr;
     int addrLen = 16;
-    if (((int (*)(uint64_t, struct sockaddr*, int*))imp_getsockname)(info->socket40, (struct sockaddr*)&addr, &addrLen) != -1)
+    if (((int (*)(uint64_t, struct sockaddr*, int*))imp_getsockname)(info->m_socket, (struct sockaddr*)&addr, &addrLen) != -1)
     {
         uint16_t port = ((uint16_t (*)(uint16_t))imp_ntohs)(*(uint16_t*)((char*)&addr + 2));
         *outPort = port;

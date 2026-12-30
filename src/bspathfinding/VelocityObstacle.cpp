@@ -123,7 +123,7 @@ struct Member98
 	char data[0x8];
 };
 
-struct Object
+struct Polygon
 {
 	volatile unsigned int u0;
 	volatile unsigned int u4;
@@ -137,7 +137,7 @@ struct Object
 };
 void BSTArrayBase_ctor(void* apThis);
 
-Object* VelocityObstacle_Polygon_ctor(Object* apThis)
+Polygon* VelocityObstacle_Polygon_ctor(Polygon* apThis)
 {
 	apThis->u0 = 0x7f7fffff;
 	apThis->u4 = 0x7f7fffff;
@@ -281,7 +281,7 @@ struct Object_1425638f0 {
     float z;
 };
 
-struct Shape_1425638f0 {
+struct Polygon {
     float f00;
     float f04;
     float f08;
@@ -310,7 +310,7 @@ struct Shape_1425638f0 {
     uint32_t count;
 };
 
-class Stream_1425638f0 {
+class BSPathingStreamWrite {
 public:
     virtual void unk00();
     virtual void unk08(float value);
@@ -319,7 +319,7 @@ public:
     virtual void unk20(uint32_t value);
 };
 
-void VelocityObstacle_Polygon_Write(Shape_1425638f0* shape, Stream_1425638f0* stream)
+void VelocityObstacle_Polygon_Write(Polygon* shape, BSPathingStreamWrite* stream)
 {
     stream->unk08(shape->f00);
     stream->unk08(shape->f04);
@@ -355,10 +355,10 @@ void VelocityObstacle_ObstacleMovingSphere_dtor()
 
 // @f4 0x142563d30
 namespace ns_VelocityObstacle_ObstacleMovingSphere_CreateDebugGeometry {
-struct Object;
+struct ObstacleMovingSphere;
 struct Localm18;
 
-struct Object
+struct ObstacleMovingSphere
 {
 	float f0;
 	float f4;
@@ -380,7 +380,7 @@ struct Localm18
 extern char NiMatrix3_IDENTITY[];
 void BSGeometryConstructor_AddCircle(unsigned __int64, float, void*, unsigned __int64, void*);
 
-void VelocityObstacle_ObstacleMovingSphere_CreateDebugGeometry(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void VelocityObstacle_ObstacleMovingSphere_CreateDebugGeometry(ObstacleMovingSphere* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	Localm18 kLocalm18;
 	BSGeometryConstructor_AddCircle(auiArg1, apThis->fc, apThis, auiArg2, NiMatrix3_IDENTITY);
@@ -402,7 +402,7 @@ struct Member98
 	char data[0x8];
 };
 
-struct Object
+struct ObstaclePolygon
 {
 	volatile unsigned int u0;
 	volatile unsigned int u4;
@@ -417,7 +417,7 @@ struct Object
 };
 void BSTArrayBase_ctor(void* apThis);
 
-Object* VelocityObstacle_ObstaclePolygon_ctor(Object* apThis)
+ObstaclePolygon* VelocityObstacle_ObstaclePolygon_ctor(ObstaclePolygon* apThis)
 {
 	apThis->u0 = 0x7f7fffff;
 	apThis->u4 = 0x7f7fffff;
@@ -692,7 +692,7 @@ bool Segment::VelocityObstacle_ObstaclePolygon_IsPointInside(TestSubject* subjec
 namespace ns_VelocityObstacle_ObstaclePolygon_Write {
 void VelocityObstacle_Polygon_Write(void* object, void* target);
 
-struct Target {
+struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -702,7 +702,7 @@ struct Target {
 
 // Runs VelocityObstacle_Polygon_Write for the object and the target, then hands the object's 32-bit value at +0xA0 to the target's
 // fifth virtual function.
-void VelocityObstacle_ObstaclePolygon_Write(char* object, Target* target)
+void VelocityObstacle_ObstaclePolygon_Write(char* object, BSPathingStreamWrite* target)
 {
     VelocityObstacle_Polygon_Write(object, target);
     target->Apply(*reinterpret_cast<uint32_t*>(object + 0xA0));
@@ -738,7 +738,7 @@ void VelocityObstacle_ObstaclePolygon_Invariant()
 // @f4 0x1425641d0
 namespace ns_VelocityObstacle_Utilities_RaySphereIntersection {
 struct Arg1;
-struct Object;
+struct NiPoint3;
 struct Localm18;
 
 struct Arg1
@@ -748,11 +748,11 @@ struct Arg1
 	float f8;
 };
 
-struct Object
+struct NiPoint3
 {
 	float f0;
 	float f4;
-	float f8;
+	float z;
 };
 
 struct Localm18
@@ -764,14 +764,14 @@ struct Localm18
 
 void BSNavmeshMath_RaySphereIntersection(float, void*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void VelocityObstacle_Utilities_RaySphereIntersection(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
+void VelocityObstacle_Utilities_RaySphereIntersection(NiPoint3* apThis, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
 {
 	Localm18 kLocalm18;
 	float v0 = apArg1->f4 - apThis->f4;
 	kLocalm18.f0 = apArg1->f0 - apThis->f0;
 	float v1 = apArg1->f8;
 	kLocalm18.f4 = v0;
-	float v2 = v1 - apThis->f8;
+	float v2 = v1 - apThis->z;
 	kLocalm18.f8 = v2;
 	BSNavmeshMath_RaySphereIntersection(v2, &kLocalm18, auiArg2, auiArg3, auiArg4, auiArg5);
 }
@@ -779,26 +779,26 @@ void VelocityObstacle_Utilities_RaySphereIntersection(Object* apThis, Arg1* apAr
 
 // @f4 0x142564230
 namespace ns_VelocityObstacle_Utilities_RayMovingSphereIntersection {
-struct Vec3
+struct NiPoint3
 {
     float x, y, z;
-    Vec3() {}
-    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3() {}
+    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
 };
 
-struct Shape
+struct MovingSphere
 {
     char pad00[0xc];
     float radius;               // 0x0c
-    Vec3 center;      // 0x10
+    NiPoint3 center;      // 0x10
 };
 
-void* BSNavmeshMath_RaySphereIntersection(Vec3* origin, Vec3* offset, Shape* shape, float radius, void* e, void* f);
+void* BSNavmeshMath_RaySphereIntersection(NiPoint3* origin, NiPoint3* offset, MovingSphere* shape, float radius, void* e, void* f);
 
-void* VelocityObstacle_Utilities_RayMovingSphereIntersection(Vec3* origin, Vec3* point, Shape* shape, void* e, void* f)
+void* VelocityObstacle_Utilities_RayMovingSphereIntersection(NiPoint3* origin, NiPoint3* point, MovingSphere* shape, void* e, void* f)
 {
-    Vec3 offset = *point - shape->center - *origin;
+    NiPoint3 offset = *point - shape->center - *origin;
     return BSNavmeshMath_RaySphereIntersection(origin, &offset, shape, shape->radius, e, f);
 }
 }   // namespace ns_VelocityObstacle_Utilities_RayMovingSphereIntersection
@@ -1549,7 +1549,7 @@ uint32_t BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add
 // @f4 0x142566c70
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add {
 struct Object;
-struct Arg1;
+struct BSFastNavmeshVertHandle;
 struct Elem2_8;
 
 struct Object
@@ -1558,7 +1558,7 @@ struct Object
 	BSTArrayBase k18;
 };
 
-struct Arg1
+struct BSFastNavmeshVertHandle
 {
 	unsigned __int64 u0;
 	unsigned short u8;
@@ -1571,7 +1571,7 @@ struct Elem2_8
 	char pad0a[0x6];
 };
 
-unsigned int BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add(Object* apThis, BSFastNavmeshVertHandle* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
@@ -1599,13 +1599,13 @@ struct AllocatorFunctor {
     void* m_o8;
 };
 
-struct Elem12 {
-    uint32_t m_o0;
-    uint32_t m_o4;
-    uint32_t m_o8;
+struct NiPoint3 {
+    uint32_t x;
+    uint32_t y;
+    uint32_t z;
 };
 
-uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Add(void* pThis, const Elem12* pSrc) {
+uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Add(void* pThis, const NiPoint3* pSrc) {
     uint32_t uSize = *(uint32_t*)pThis & 0x7FFFFFFF;
     AllocatorFunctor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
@@ -1614,11 +1614,11 @@ uint32_t BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_Add(void* pThis, const
     uint32_t uIdx = BSTArrayBase_AddUninitialized((char*)pThis + 0x80, &functor, uSize, 0xC);
     if (uIdx != 0xFFFFFFFF) {
         void* pData = (*(uint32_t*)pThis & 0x80000000) ? (void*)((char*)pThis + 8) : *(void**)((char*)pThis + 8);
-        Elem12* pElem = (Elem12*)((char*)pData + (uint64_t)uIdx * 0xC);
+        NiPoint3* pElem = (NiPoint3*)((char*)pData + (uint64_t)uIdx * 0xC);
         if (pElem) {
-            pElem->m_o0 = pSrc->m_o0;
-            pElem->m_o4 = pSrc->m_o4;
-            pElem->m_o8 = pSrc->m_o8;
+            pElem->x = pSrc->x;
+            pElem->y = pSrc->y;
+            pElem->z = pSrc->z;
         }
     }
     return uIdx;

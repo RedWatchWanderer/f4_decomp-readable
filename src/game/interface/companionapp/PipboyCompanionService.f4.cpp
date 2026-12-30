@@ -489,14 +489,14 @@ public:
     void Close();
 };
 
-struct Helper18 {
-    virtual ~Helper18();
+struct BSCompanionConnection {
+    virtual ~BSCompanionConnection();
     virtual bool VF1();
     virtual void VF2();
 };
 
-struct Helper40 {
-    virtual ~Helper40();
+struct BSCompanionIListener {
+    virtual ~BSCompanionIListener();
 };
 
 class Target {
@@ -505,12 +505,12 @@ public:
     uint32_t m_unk08;
     BSSpinLock m_lock;
     uint32_t m_unk14;
-    Helper18* m_unk18;
+    BSCompanionConnection* m_unk18;
     uint64_t m_unk20;
     uint64_t m_unk28;
     uint64_t m_unk30;
     uint64_t m_unk38;
-    Helper40* m_unk40;
+    BSCompanionIListener* m_unk40;
     BSCompanionThread m_thread48;
     bool m_unkA8;
     BSCompanionThread m_threadB0;

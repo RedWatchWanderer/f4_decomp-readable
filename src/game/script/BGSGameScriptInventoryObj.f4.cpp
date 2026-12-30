@@ -10,17 +10,17 @@
 
 // @f4 0x1412c65e0
 namespace ns_GameScript_CreateVarFromValue_FormOrInventoryObj {
-struct TypeInfo { virtual void DeleteThis(uint32_t flags); long refCount; };
+struct ObjectTypeInfo { virtual void DeleteThis(uint32_t flags); long refCount; };
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
+        ObjectTypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) p->DeleteThis(1);
     }
 };
-struct LocalVariable { VarType type; uint64_t value; };
-struct Form {
+struct Variable { VarType type; uint64_t value; };
+struct TESForm {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
@@ -34,20 +34,20 @@ struct Form {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual Form* GetContainer();
+    virtual TESForm* GetContainer();
     uint8_t pad08[0x0c];
-    uint32_t formId;
+    uint32_t iFormID;
 };
-struct FormOrInv {
-    Form* pForm;
+struct FormOrInventoryObj {
+    TESForm* pForm;
     uint16_t uiUniqueId;
-    Form* GetContainer() const { return (uiUniqueId != 0) ? pForm->GetContainer() : 0; }
+    TESForm* GetContainer() const { return (uiUniqueId != 0) ? pForm->GetContainer() : 0; }
 };
-struct LocalVM {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -60,15 +60,15 @@ struct LocalVM {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-LocalVariable* BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(LocalVariable* out, Form* form, LocalVM* vm);
+Variable* BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(Variable* out, TESForm* form, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 void* GameScript_HandlePolicy_GetHandleForInventoryID(uint16_t uniqueId, uint32_t formId);
 const char* BSFixedString_QString(void* p);
-void GameScript_BindCObject_FormOrInventoryObj(void** objPtr, const FormOrInv* obj, LocalVM* vm);
+void GameScript_BindCObject_FormOrInventoryObj(void** objPtr, const FormOrInventoryObj* obj, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
-void BSScript_Variable_Cleanup(LocalVariable* v);
-void BSScript_Variable_FromObject_BSScriptVariable(LocalVariable* dst, void** objPtr);
+void BSScript_Variable_Cleanup(Variable* v);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
@@ -90,10 +90,10 @@ struct ObjPtr {
     }
 };
 static inline void InitType(VarType* t) { t->raw64 = 0; t->raw = 0; }
-static inline void ResetVar(LocalVariable* v, const VarType& t) {
-    LocalVariable old; old.type = v->type; v->type = t; old.value = v->value; v->value = 0; BSScript_Variable_Cleanup(&old);
+static inline void ResetVar(Variable* v, const VarType& t) {
+    Variable old; old.type = v->type; v->type = t; old.value = v->value; v->value = 0; BSScript_Variable_Cleanup(&old);
 }
-static inline void MoveAssignVar(LocalVariable* dst, LocalVariable* src) {
+static inline void MoveAssignVar(Variable* dst, Variable* src) {
     VarType t = dst->type;
     VarType st = src->type;
     src->type = t;
@@ -106,11 +106,11 @@ static inline void MoveAssignVar(LocalVariable* dst, LocalVariable* src) {
 
 // Creates a BSScript Variable from a FormOrInventoryObj.
 // src: PC_PDB_2019 0x1412c65e0
-LocalVariable* CreateVarFromValue(LocalVariable* out, const FormOrInv& obj, LocalVM& vm) {
+Variable* CreateVarFromValue(Variable* out, const FormOrInventoryObj& obj, IVirtualMachine& vm) {
     InitType(&out->type);
     out->value = 0;
     if (obj.uiUniqueId == 0 && obj.pForm) {
-        LocalVariable tmp;
+        Variable tmp;
         BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(&tmp, obj.pForm, &vm);
         MoveAssignVar(out, &tmp);
         BSScript_Variable_Cleanup(&tmp);
@@ -124,7 +124,7 @@ LocalVariable* CreateVarFromValue(LocalVariable* out, const FormOrInv& obj, Loca
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = GameScript_HandlePolicy_GetHandleForInventoryID(obj.uiUniqueId, obj.GetContainer()->formId);
+        void* handle = GameScript_HandlePolicy_GetHandleForInventoryID(obj.uiUniqueId, obj.GetContainer()->iFormID);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!vm.FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (vm.CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
@@ -143,23 +143,23 @@ LocalVariable* CreateVarFromValue(LocalVariable* out, const FormOrInv& obj, Loca
 
 // @f4 0x1412c6850
 namespace ns_GameScript_CreateVarFromValue_RefrOrInventoryObj {
-struct TypeInfo { virtual void DeleteThis(uint32_t flags); long refCount; };
+struct ObjectTypeInfo { virtual void DeleteThis(uint32_t flags); long refCount; };
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
+        ObjectTypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) p->DeleteThis(1);
     }
 };
-struct LocalVariable { VarType type; uint64_t value; };
+struct Variable { VarType type; uint64_t value; };
 struct Form { uint8_t pad00[0x14]; uint32_t formId; };
-struct RefrOrInv { void* pRefr; Form* pContainer; uint16_t uiUniqueId; };
-struct LocalVM {
+struct RefrOrInventoryObj { void* pRefr; Form* pContainer; uint16_t uiUniqueId; };
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -172,15 +172,15 @@ struct LocalVM {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-LocalVariable* BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(LocalVariable* out, void* refr, LocalVM* vm);
+Variable* BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(Variable* out, void* refr, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 void* GameScript_HandlePolicy_GetHandleForInventoryID(uint16_t uniqueId, uint32_t formId);
 const char* BSFixedString_QString(void* p);
-void GameScript_BindCObject_RefrOrInventoryObj(void** objPtr, const RefrOrInv* obj, LocalVM* vm);
+void GameScript_BindCObject_RefrOrInventoryObj(void** objPtr, const RefrOrInventoryObj* obj, IVirtualMachine* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
-void BSScript_Variable_Cleanup(LocalVariable* v);
-void BSScript_Variable_FromObject_BSScriptVariable(LocalVariable* dst, void** objPtr);
+void BSScript_Variable_Cleanup(Variable* v);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
@@ -202,10 +202,10 @@ struct ObjPtr {
     }
 };
 static inline void InitType(VarType* t) { t->raw64 = 0; t->raw = 0; }
-static inline void ResetVar(LocalVariable* v, const VarType& t) {
-    LocalVariable old; old.type = v->type; v->type = t; old.value = v->value; v->value = 0; BSScript_Variable_Cleanup(&old);
+static inline void ResetVar(Variable* v, const VarType& t) {
+    Variable old; old.type = v->type; v->type = t; old.value = v->value; v->value = 0; BSScript_Variable_Cleanup(&old);
 }
-static inline void MoveAssignVar(LocalVariable* dst, LocalVariable* src) {
+static inline void MoveAssignVar(Variable* dst, Variable* src) {
     VarType t = dst->type;
     VarType st = src->type;
     src->type = t;
@@ -218,11 +218,11 @@ static inline void MoveAssignVar(LocalVariable* dst, LocalVariable* src) {
 
 // Creates a BSScript Variable from a RefrOrInventoryObj.
 // src: PC_PDB_2019 0x1412c6850
-LocalVariable* CreateVarFromValue(LocalVariable* out, const RefrOrInv& obj, LocalVM& vm) {
+Variable* CreateVarFromValue(Variable* out, const RefrOrInventoryObj& obj, IVirtualMachine& vm) {
     InitType(&out->type);
     out->value = 0;
     if (obj.pRefr) {
-        LocalVariable tmp;
+        Variable tmp;
         BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(&tmp, obj.pRefr, &vm);
         MoveAssignVar(out, &tmp);
         BSScript_Variable_Cleanup(&tmp);
@@ -707,17 +707,17 @@ void GameScript::BindCObject(const BSTSmartPointer<BSScript::Object, BSTSmartPoi
 
 // @f4 0x1412c6e80
 namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        ObjectTypeInfo* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -738,7 +738,7 @@ struct LocalVM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -846,17 +846,17 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
 
 // @f4 0x1412c7180
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        ObjectTypeInfo* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -877,7 +877,7 @@ struct LocalVM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -985,17 +985,17 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
 
 // @f4 0x1412c76d0
 namespace ns_BSScript_TypeTraits_TESObjectREFR_QTypeInfo_BGSGameScriptInventoryObj {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        ObjectTypeInfo* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -1011,7 +1011,7 @@ struct LocalVM {
     virtual void v6();
     virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
 };
 
 

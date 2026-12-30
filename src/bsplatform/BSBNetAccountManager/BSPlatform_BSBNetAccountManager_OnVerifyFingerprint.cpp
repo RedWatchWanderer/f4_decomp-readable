@@ -44,19 +44,19 @@ struct VerifyRequest
 };
 
 // BSPlatform::BSBNetAccountManager  // src: PDB 1.10.155
-struct AccountManager
+struct BSBNetAccountManager
 {
-    void* parent;
+    void* pParent;
 
     // BSPlatform::BSBNetAccountManager::OnVerifyFingerprint  // src: PDB 1.10.155
     void BSPlatform_BSBNetAccountManager_OnVerifyFingerprint(__int64 operationId, bool result, BNetError errorCode, const void* httpResponse);
 };
 
-void AccountManager::BSPlatform_BSBNetAccountManager_OnVerifyFingerprint(__int64 operationId, bool result, BNetError errorCode, const void* httpResponse)
+void BSBNetAccountManager::BSPlatform_BSBNetAccountManager_OnVerifyFingerprint(__int64 operationId, bool result, BNetError errorCode, const void* httpResponse)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(operationId, errorCode, httpResponse);
 
-    void* request = BSPlatform_BSBethesdaPlatform_GetRequest(this->parent, operationId);
+    void* request = BSPlatform_BSBethesdaPlatform_GetRequest(this->pParent, operationId);
     if (request != nullptr)
     {
         int bnetResult = 0;  // BNET_SUCCESS
@@ -76,6 +76,6 @@ void AccountManager::BSPlatform_BSBNetAccountManager_OnVerifyFingerprint(__int64
                 verifyRequest->callback(&resultSlot, ids);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(this->parent, operationId);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(this->pParent, operationId);
     }
 }

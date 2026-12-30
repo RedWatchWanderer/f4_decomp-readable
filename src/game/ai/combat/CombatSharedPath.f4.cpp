@@ -41,13 +41,13 @@ public:
     CombatMovementRequest* spRequest;
 };
 
-struct CombatInfo { char pad00[0x48]; uint32_t flags; };
+struct CombatBlackboard { char pad00[0x48]; uint32_t flags; };
 
 class CombatController
 {
 public:
     char pad00[0x58];
-    CombatInfo* pInfo;    // 0x58
+    CombatBlackboard* pInfo;    // 0x58
 
     bool CombatEventSource_NotifyInternal_CombatMovementRequestEvent(const CombatMovementRequestEvent& arEvent) throw();
 };
@@ -245,7 +245,7 @@ extern uint32_t CombatEventT_CombatMovementRequestEvent_uiEventID;
 
 bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
-struct LockedTable
+struct CombatEventSource
 {
     bool CombatEventSource_IsRegistered_CombatMovementRequestEvent(Argument* argument);
 
@@ -254,7 +254,7 @@ struct LockedTable
     BSSpinLock lock;
 };
 
-bool LockedTable::CombatEventSource_IsRegistered_CombatMovementRequestEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatMovementRequestEvent(Argument* argument)
 {
     AutoLock guard(lock);
     bool result = false;
@@ -269,7 +269,7 @@ bool LockedTable::CombatEventSource_IsRegistered_CombatMovementRequestEvent(Argu
 // @f4 0x1409b4ac0
 namespace ns_CombatEventSource_NotifyInternal_CombatMovementRequestEvent {
 struct Callback;
-struct CallbackTable;
+struct CombatEventSource;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -277,7 +277,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
-bool CombatEventSource_IsRegistered_CombatMovementRequestEvent(CallbackTable* table, Callback* callback);
+bool CombatEventSource_IsRegistered_CombatMovementRequestEvent(CombatEventSource* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatMovementRequestEvent_uiEventID;
 
@@ -352,22 +352,22 @@ struct TableLookup {
     bool found;
 };
 
-struct CallbackTable {
+struct CombatEventSource {
     uint8_t field_00[0xc];
-    uint32_t capacity;
+    uint32_t Map_uiSize;
     uint8_t field_10[0x8];
-    TableEntry* sentinel;
+    TableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
-    TableEntry* entries;
+    TableEntry* Map_pTable;
     BSSpinLock lock;
-    uint32_t enabledMask;
-    uint32_t stamp;
+    uint32_t uiRegisteredEvents;
+    uint32_t uiModifiedCount;
 
     TableEntry* entryFor(uint32_t key, uint32_t hash)
     {
         TableEntry* result = NULL;
-        if (entries) {
-            TableEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -375,7 +375,7 @@ struct CallbackTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         return result;
@@ -391,14 +391,14 @@ struct CallbackTable {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatMovementRequestEvent(CallbackTable* table, void* argument)
+bool CombatEventSource_NotifyInternal_CombatMovementRequestEvent(CombatEventSource* table, void* argument)
 {
     bool called = false;
-    if ((table->enabledMask & (1 << CombatEventT_CombatMovementRequestEvent_uiEventID)) > 0) {
+    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatMovementRequestEvent_uiEventID)) > 0) {
         ScopedLock guard(&table->lock);
 
         uint32_t key = CombatEventT_CombatMovementRequestEvent_uiEventID;
-        uint32_t stamp = table->stamp;
+        uint32_t stamp = table->uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
@@ -410,7 +410,7 @@ bool CombatEventSource_NotifyInternal_CombatMovementRequestEvent(CallbackTable* 
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->stamp == stamp || CombatEventSource_IsRegistered_CombatMovementRequestEvent(table, callback)) {
+                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatMovementRequestEvent(table, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }

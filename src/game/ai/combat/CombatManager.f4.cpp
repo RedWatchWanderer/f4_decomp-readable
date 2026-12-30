@@ -144,17 +144,17 @@ CombatManager::CombatManager()
 namespace ns_CombatManager_Update {
 struct Child;
 
-struct Lock {
+struct BSReadWriteLock {
     char state;
 };
 
-struct Container {
+struct CombatManager {
     char pad[0x10];
-    Child** children;
+    Child** CombatGroups_m_pBase;
     char pad2[0x2];
-    uint16_t childCount;
+    uint16_t CombatGroups_m_usSize;
     char pad3[0x30 - 0x1c];
-    Lock lock;
+    BSReadWriteLock CombatGroupLock;
 };
 
 extern __declspec(thread) int etMemContextS;
@@ -163,8 +163,8 @@ extern void* pPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern float appTimer_fDelta;
 
-void BSReadWriteLock_LockForWrite(Lock* lock);
-void BSReadWriteLock_UnlockWrite(Lock* lock);
+void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
 bool CombatGroup_IsEmpty(Child* child);
 void CombatGroup_Update(Child* child);
 float VATS_GetPlayerUpdateMult(void* object);
@@ -182,8 +182,8 @@ struct AllocationTagScope {
 };
 
 struct LockGuard {
-    Lock* lock;
-    LockGuard(Lock* target)
+    BSReadWriteLock* lock;
+    LockGuard(BSReadWriteLock* target)
     {
         lock = target;
         BSReadWriteLock_LockForWrite(target);
@@ -201,13 +201,13 @@ inline void ApplyScaled(void* target, void* source, float factor)
     PlayerCharacter_UpdatePlayerCombat(target, VATS_GetPlayerUpdateMult(source) * factor);
 }
 
-void CombatManager_Update(Container* container, bool skip)
+void CombatManager_Update(CombatManager* container, bool skip)
 {
     AllocationTagScope tag(0x71);
     if (!skip) {
-        LockGuard guard(&container->lock);
-        for (uint32_t index = 0; index < container->childCount; ++index) {
-            Child* child = container->children[index];
+        LockGuard guard(&container->CombatGroupLock);
+        for (uint32_t index = 0; index < container->CombatGroups_m_usSize; ++index) {
+            Child* child = container->CombatGroups_m_pBase[index];
             if (child && !CombatGroup_IsEmpty(child)) {
                 CombatGroup_Update(child);
             }

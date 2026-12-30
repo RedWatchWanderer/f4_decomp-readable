@@ -297,27 +297,27 @@ void LocalLoadedAreaBound::LoadedAreaBound_InitSDM()
 
 // @f4 0x140637b80
 namespace ns_LoadedAreaBound_CheckForDynamicBodiesOutsideBound {
-struct ResolvedSource {
+struct bhkWorld {
     char pad0[0x60];
     void* target;
 };
 
-struct DeferredTargetLink {
+struct LoadedAreaBound {
     char pad0[0x10];
     char payload[0x20];
     void* sourceKey;
     void* target;
 };
 
-ResolvedSource* TESObjectCELL_GetbhkWorld(void* key);
-void LoadedAreaBound_WarpBodiesNotOverlappingBound(DeferredTargetLink* link, void* payload);
+bhkWorld* TESObjectCELL_GetbhkWorld(void* key);
+void LoadedAreaBound_WarpBodiesNotOverlappingBound(LoadedAreaBound* link, void* payload);
 
 // Resolves the target on first use and applies the payload to it
 // src: reasoned name
-void LoadedAreaBound_CheckForDynamicBodiesOutsideBound(DeferredTargetLink* link)
+void LoadedAreaBound_CheckForDynamicBodiesOutsideBound(LoadedAreaBound* link)
 {
     if (!link->target) {
-        ResolvedSource* source = TESObjectCELL_GetbhkWorld(link->sourceKey);
+        bhkWorld* source = TESObjectCELL_GetbhkWorld(link->sourceKey);
         link->target = source ? source->target : 0;
     }
     if (link->target) {
@@ -472,16 +472,16 @@ void LoadedAreaBound::WarpBodiesNotOverlappingBound(
 
 // @f4 0x1406388a0
 namespace ns_LoadedAreaBound_WarpActor {
-struct Target {
+struct Actor {
     void** vtbl;
 };
-void LoadedAreaBound_FindWarpLocation(void* self, Target* target, void* field, void* output, void* value);
-void* Actor_GetCharController(Target* target);
-void LoadedAreaBound_WarpActor(void* self, Target* target, void* value)
+void LoadedAreaBound_FindWarpLocation(void* self, Actor* target, void* field, void* output, void* value);
+void* Actor_GetCharController(Actor* target);
+void LoadedAreaBound_WarpActor(void* self, Actor* target, void* value)
 {
     void* output[2];
     LoadedAreaBound_FindWarpLocation(self, target, reinterpret_cast<char*>(target) + 0xd0, output, value);
-    typedef void (__fastcall *Function)(Target*, void*, bool);
+    typedef void (__fastcall *Function)(Actor*, void*, bool);
     reinterpret_cast<Function>(target->vtbl[202])(target, output, true);
     void* result = Actor_GetCharController(target);
     if (result)
@@ -1190,7 +1190,7 @@ union Element
 #pragma pack(pop)
 
 // The shared state the values are written to.  src: reasoned name
-struct SharedState
+struct hkAabb
 {
     uint8_t m_auGap00[0x18];
     float m_fField18;  // 0x18
@@ -1199,7 +1199,7 @@ struct SharedState
 // The holder of the shared state.  src: reasoned name
 struct StateHolder
 {
-    SharedState* m_pState;  // 0x00
+    hkAabb* m_pState;  // 0x00
 };
 
 // The array of elements.  src: reasoned name
@@ -1237,7 +1237,7 @@ int32_t BSTArray_ForEach_GridCellArray(ElementArray* self, StateHolder* holder)
             float value = 0.0f;
             if (TESObjectCELL_GetMaxHeight(object, &value))
             {
-                SharedState* state = holder->m_pState;
+                hkAabb* state = holder->m_pState;
                 float scaled = value * fBS2HkScaleSC_LoadedAreaBound;
                 float current = state->m_fField18;
                 state->m_fField18 = (scaled > current) ? scaled : current;
@@ -2372,19 +2372,19 @@ private:
     ReadAccessGuard& operator=(const ReadAccessGuard&);
 };
 
-struct LocalHknpWorld {
+struct hknpWorld {
     char pad000[0x20];
-    hknpBody* bodies;
+    hknpBody* m_bodyManager_m_bodies_m_data;
     char pad028[0x690 - 0x28];
     mutable hknpThreadSafetyCheck safetyCheck;
 
     const hknpBody& hknpWorld_accessBody(hknpBodyId bodyId) const;
 };
 
-const hknpBody& LocalHknpWorld::hknpWorld_accessBody(hknpBodyId bodyId) const
+const hknpBody& hknpWorld::hknpWorld_accessBody(hknpBodyId bodyId) const
 {
     ReadAccessGuard guard(safetyCheck);
-    return bodies[bodyId.value];
+    return m_bodyManager_m_bodies_m_data[bodyId.value];
 }
 }   // namespace ns_hknpWorld_accessBody
 
@@ -2392,17 +2392,17 @@ const hknpBody& LocalHknpWorld::hknpWorld_accessBody(hknpBodyId bodyId) const
 namespace ns_hkRefPtr_hknpConvexShape_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hknpConvexShape
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hknpConvexShape();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -2411,18 +2411,18 @@ public:
     };
 };
 
-void hkRefPtr_hknpConvexShape_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hknpConvexShape_setAndDontIncrementRefCount(hknpConvexShape** slot, hknpConvexShape* object)
 {
-    RefCountedObject* old = *slot;
+    hknpConvexShape* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }

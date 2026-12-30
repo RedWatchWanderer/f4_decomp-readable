@@ -124,9 +124,9 @@ extern "C" TESLevItem* TESLevItem_ctor(TESLevItem* self)
 
 // @f4 0x14031c770
 namespace ns_TESLevItem_dtor {
-struct Object;
+struct TESLevItem;
 
-struct Object
+struct TESLevItem
 {
     void* m0; // +0x0
     uint8_t pad8[0x60];
@@ -140,9 +140,9 @@ extern void* AllOverrideNamesMap_pTable;
 void TESLeveledList_dtor(void*);
 void BSTScatterTableKernel_ConditionalRemoveAt_TESLevItem_BGSLocalizedString(void*, void*, int, void*, void*);
 void TESBoundObject_dtor(void*);
-void BSCRC32_GenerateCRC_uint64(void*, Object*, int);
+void BSCRC32_GenerateCRC_uint64(void*, TESLevItem*, int);
 
-void TESLevItem_dtor(Object* apArg1)
+void TESLevItem_dtor(TESLevItem* apArg1)
 {
     {
         void* tmp;
@@ -726,21 +726,21 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
-struct NameKey
+struct BGSLocalizedString
 {
-    void* data;
+    void* StringData;
 };
 
-void BSFixedStringCS_dtor(NameKey* a_key);
+void BSFixedStringCS_dtor(BGSLocalizedString* a_key);
 
 struct NameEntry
 {
     void* value;
-    NameKey key;
+    BGSLocalizedString key;
     NameEntry* next;
 };
 
-typedef void (*EntryVisitor)(NameEntry* a_entry, NameKey* a_key);
+typedef void (*EntryVisitor)(NameEntry* a_entry, BGSLocalizedString* a_key);
 
 struct NameMap
 {
@@ -786,24 +786,24 @@ void BSTScatterTableBase_KillTable_TESLevItem_BGSLocalizedString(NameMap* a_map,
 
 // @f4 0x14031d180
 namespace ns_BSTScatterTableKernel_SetAt_TESLevItem_BGSLocalizedString_NoOpPreviousValueFunctor {
-struct ValObj {
-    uint64_t data;
+struct BGSLocalizedString {
+    uint64_t StringData;
 };
 
 extern "C" {
-void BSFixedStringCS_ctor_2(ValObj* dst, const ValObj* src);
-void BSFixedStringCS_operator_assign(ValObj* dst, const ValObj* src);
+void BSFixedStringCS_ctor_2(BGSLocalizedString* dst, const BGSLocalizedString* src);
+void BSFixedStringCS_operator_assign(BGSLocalizedString* dst, const BGSLocalizedString* src);
 }
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_TESLevItem(ScatterEntry* dst, ScatterEntry* next, const uint64_t* key, const ValObj* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_TESLevItem(ScatterEntry* dst, ScatterEntry* next, const uint64_t* key, const BGSLocalizedString* value);
 
 struct ScatterEntry {
     uint64_t key;
-    ValObj value;
+    BGSLocalizedString value;
     ScatterEntry* next;
 
-    ScatterEntry(ScatterEntry* nextEntry, const uint64_t& newKey, const ValObj& newValue) {
+    ScatterEntry(ScatterEntry* nextEntry, const uint64_t& newKey, const BGSLocalizedString& newValue) {
         key = newKey;
         BSFixedStringCS_ctor_2(&value, &newValue);
         next = nextEntry;
@@ -820,11 +820,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValObj* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const BGSLocalizedString* value);
 };
 
 // src: PC_PDB_2019 0x14031d180
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValObj* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const BGSLocalizedString* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];

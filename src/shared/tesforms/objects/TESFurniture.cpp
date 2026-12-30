@@ -150,7 +150,7 @@ struct LocalBSTArray {
     uint8_t pad08[8];
     uint32_t size;
 };
-struct Furniture {
+struct TESFurniture {
     void* vtable00;
     uint8_t pad08[0x60];
     void* vtable68;
@@ -169,12 +169,12 @@ struct Furniture {
     uint8_t pad108[8];
     void* vtable110;
     uint8_t pad118[0x30];
-    LocalBSTArray array148;
+    LocalBSTArray EntryPointDataArray;
     uint8_t unk160[0x28];
-    LocalBSTArray array188;
+    LocalBSTArray MarkersArray;
 };
 
-void TESFurniture_dtor(Furniture* object)  // src: PC_PDB_2019 0x1403143b0
+void TESFurniture_dtor(TESFurniture* object)  // src: PC_PDB_2019 0x1403143b0
 {
     object->vtable00 = TESFurniture_vftable_TESBoundAnimObject;
     object->vtable68 = TESFurniture_vftable_TESFullName;
@@ -188,13 +188,13 @@ void TESFurniture_dtor(Furniture* object)  // src: PC_PDB_2019 0x1403143b0
     object->vtable110 = TESFurniture_vftable_BGSNativeTerminalForm;
 
     TESObjectACTI_ClearData(object);
-    LocalBSTArray* first = &object->array148;
-    LocalBSTArray* second = &object->array188;
+    LocalBSTArray* first = &object->EntryPointDataArray;
+    LocalBSTArray* second = &object->MarkersArray;
     if (first->data != 0) { BSTArrayHeapAllocator_Deallocate(first); first->size = 0; }
     TESFurniture_ClearContainer(object);
     if (second->data != 0) { BSTArrayHeapAllocator_Deallocate(second); second->size = 0; }
-    BSTArrayBase_dtor(&object->array188.size);
-    BSTArrayHeapAllocator_dtor(&object->array188);
+    BSTArrayBase_dtor(&object->MarkersArray.size);
+    BSTArrayHeapAllocator_dtor(&object->MarkersArray);
     BGSAttachParentArray_dtor(&object->unk160);
     if (first->data != 0) { BSTArrayHeapAllocator_Deallocate(first); first->size = 0; }
     BSTArrayBase_dtor(&first->size);
@@ -221,18 +221,18 @@ struct EntryPointDataArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct LocalTESFurniture {
+struct TESFurniture {
     void TESFurniture_InitializeData();
 
     uint8_t pad000[0x17c];
-    uint32_t unk17c;
-    uint64_t unk180;
+    uint32_t iFurnFlags;
+    uint64_t pAssociatedForm;
     EntryPointDataArray entryPointDataArray;
 };
 
-void LocalTESFurniture::TESFurniture_InitializeData() {
-    unk17c = 0;
-    unk180 = 0;
+void TESFurniture::TESFurniture_InitializeData() {
+    iFurnFlags = 0;
+    pAssociatedForm = 0;
     entryPointDataArray.Clear();
     TESObjectACTI_InitializeData(this);
 }
@@ -541,17 +541,17 @@ bool TESFurniture::IsSpecial()
 
 // @f4 0x140315170
 namespace ns_TESFurniture_GetMarkerEnabled {
-struct Object {
+struct TESFurniture {
     uint8_t unk000[0x17c];
-    uint32_t mask;
+    uint32_t iFurnFlags;
 };
 
 // True when bit 'index' (0..21) of the mask is set.
-bool TESFurniture_GetMarkerEnabled(Object* object, uint32_t index)
+bool TESFurniture_GetMarkerEnabled(TESFurniture* object, uint32_t index)
 {
     bool result = false;
     if (index < 22) {
-        if (object->mask & (1 << index))
+        if (object->iFurnFlags & (1 << index))
             result = true;
     }
     return result;
@@ -741,7 +741,7 @@ struct SubObject
     virtual bool unknown008(GlobalData* value, int flags);
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint8_t unknown000[0x50];
     SubObject unknown050;
@@ -749,7 +749,7 @@ struct Object
 
 extern GlobalData* KeywordFurnitureThirdPersonOnlyDO_SC_pForm;
 
-bool TESFurniture_IsThirdOnly(Object* object)
+bool TESFurniture_IsThirdOnly(TESObjectREFR* object)
 {
     GlobalData* value = KeywordFurnitureThirdPersonOnlyDO_SC_pForm;
     if (value == NULL || value->unknown01a != 4)
@@ -772,7 +772,7 @@ struct SubObject
     virtual bool unknown008(GlobalData* value, int flags);
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint8_t unknown000[0x50];
     SubObject unknown050;
@@ -780,7 +780,7 @@ struct Object
 
 extern GlobalData* KeywordPlayerShouldPathToFurnitureDO_SC_pForm;
 
-bool TESFurniture_ShouldPlayerPathTo(Object* object)
+bool TESFurniture_ShouldPlayerPathTo(TESObjectREFR* object)
 {
     GlobalData* value = KeywordPlayerShouldPathToFurnitureDO_SC_pForm;
     if (value == NULL || value->unknown01a != 4)
@@ -803,7 +803,7 @@ struct SubObject
     virtual bool unknown008(GlobalData* value, int flags);
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint8_t unknown000[0x50];
     SubObject unknown050;
@@ -811,7 +811,7 @@ struct Object
 
 extern GlobalData* KeywordCanUseThisFurnitureForCombatDO_SC_pForm;
 
-bool TESFurniture_CanUseForCombat(Object* object)
+bool TESFurniture_CanUseForCombat(TESObjectREFR* object)
 {
     GlobalData* value = KeywordCanUseThisFurnitureForCombatDO_SC_pForm;
     if (value == NULL || value->unknown01a != 4)
@@ -876,14 +876,14 @@ struct Entry {
     void* unk18;
 };
 
-struct Owner {
+struct TESFurniture {
     uint8_t unk000[0x188];
     BSTArrayHeapAllocator entries;
     BSTArrayBase entryCount;
 };
 
 // The value of the entry at the index, or nothing past the end.
-void* TESFurniture_GetMarkerActorMustHaveKeyword(Owner* owner, uint32_t index)
+void* TESFurniture_GetMarkerActorMustHaveKeyword(TESFurniture* owner, uint32_t index)
 {
     if (index < owner->entryCount.size)
         return static_cast<Entry*>(owner->entries.data)[index].value;
@@ -901,7 +901,7 @@ struct TESFurniture_SetMarkerActorMustHaveKeyword_Entry
 };
 
 // Reasoned: sets the object of entry i (32-byte entries at 0x188).
-struct TESFurniture_SetMarkerActorMustHaveKeyword_Table
+struct TESFurniture
 {
     void TESFurniture_SetMarkerActorMustHaveKeyword(uint32_t index, void* object);
 
@@ -909,7 +909,7 @@ struct TESFurniture_SetMarkerActorMustHaveKeyword_Table
     TESFurniture_SetMarkerActorMustHaveKeyword_Entry* entries; // 0x188
 };
 
-void TESFurniture_SetMarkerActorMustHaveKeyword_Table::TESFurniture_SetMarkerActorMustHaveKeyword(uint32_t index, void* object)
+void TESFurniture::TESFurniture_SetMarkerActorMustHaveKeyword(uint32_t index, void* object)
 {
     entries[index].object = object;
 }
@@ -1227,20 +1227,20 @@ public:
 };
 
 // Object with an embedded condition and a flag (bit 28) that bypasses it.
-struct ConditionalObject
+struct TESFurniture
 {
     uint8_t headerData[0xd8];
     ConditionCheck condition;   // 0xd8
     uint8_t pade0[0x17c - 0xe0];
-    uint32_t flags;             // 0x17c
+    uint32_t iFurnFlags;             // 0x17c
 
-    bool IsAlwaysTrue() const { return (flags >> 28) & 1; }
+    bool IsAlwaysTrue() const { return (iFurnFlags >> 28) & 1; }
 };
 
-ConditionTarget* PowerArmor_GetFurnitureKeyword(ConditionalObject* object);
+ConditionTarget* PowerArmor_GetFurnitureKeyword(TESFurniture* object);
 
 // True when the bypass flag is set or the condition passes for the object's target.
-bool TESFurniture_ShouldIgnoreNavmeshObstacleCutting(ConditionalObject* object)
+bool TESFurniture_ShouldIgnoreNavmeshObstacleCutting(TESFurniture* object)
 {
     return object->IsAlwaysTrue() || object->condition.Evaluate(PowerArmor_GetFurnitureKeyword(object), 0);
 }
@@ -1500,22 +1500,22 @@ public:
 };
 
 // The looked-up record.  src: reasoned name
-struct Record
+struct TESForm
 {
     char pad000[0x1a];
-    unsigned char m_type;   // 0x1a
+    unsigned char cFormType;   // 0x1a
 };
 
 // Looks the record up by name.  src: reasoned name
-extern "C" Record* TESForm_GetFormByEditorID_BSFixedString(BSFixedString& aName);
+extern "C" TESForm* TESForm_GetFormByEditorID_BSFixedString(BSFixedString& aName);
 
 // Looks up the named record and keeps it only when it has the wanted type.
 // src: reasoned name
-Record* LookupKeyword(const char* apKeywordName)
+TESForm* LookupKeyword(const char* apKeywordName)
 {
-    Record* result = NULL;
-    Record* r = TESForm_GetFormByEditorID_BSFixedString(BSFixedString(apKeywordName));
-    if (r != NULL && r->m_type == 4)
+    TESForm* result = NULL;
+    TESForm* r = TESForm_GetFormByEditorID_BSFixedString(BSFixedString(apKeywordName));
+    if (r != NULL && r->cFormType == 4)
         result = r;
     return result;
 }
@@ -2439,18 +2439,18 @@ struct Object {
     uint32_t flags;
 };
 
-struct Owner {
+struct BGSObjectInstanceExtra {
     uint8_t pad[0x18];
-    Source* source;
+    Source* pValues;
 };
 
 extern Object* BGSObjectInstanceExtra_GetModFromID(uint32_t id);
 extern int TESFurniture_lambda_5ceb06b2_operator_call(void* target, Object* object, uint8_t arg);
 
 // Visits each item of a packed table until a visitor stops it.
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_218a9c1c(Owner* self, Context** context)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_218a9c1c(BGSObjectInstanceExtra* self, Context** context)
 {
-    Source* source = self->source;
+    Source* source = self->pValues;
     if (!source)
         return;
     uint8_t* data = source->data;
@@ -3955,9 +3955,9 @@ void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_BGSObjectInstanc
 
 // @f4 0x140319720
 namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_Mod {
-struct Object
+struct Mod
 {
-    uint64_t unk00;
+    uint64_t Data;
     uint32_t type;
     uint32_t unk0c;
 };
@@ -3986,13 +3986,13 @@ public:
     virtual void unk90(void* context);
 };
 
-typedef void (*Callback)(Target* target, Object* entry, void* context, bool flag);
+typedef void (*Callback)(Target* target, Mod* entry, void* context, bool flag);
 
 extern Callback BGSMod_Property_Bridge_TESFurniture_InstanceData_PropertyA[];
 
-void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_Mod(void* unused, Target* target, Object* entries, void* context, uint32_t count)
+void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_Mod(void* unused, Target* target, Mod* entries, void* context, uint32_t count)
 {
-    Object* entry = entries;
+    Mod* entry = entries;
     for (uint32_t i = 0; i < count; ++i)
     {
         uint32_t index = entry->type & 0x7ff;
@@ -4905,14 +4905,14 @@ void BSTScatterTableKernel_NoOpFunctor_TESFurniture()
 
 // @f4 0x14031a0f0
 namespace ns_BSFurnitureMarker_QActorMustHaveKeyword {
-struct UnkObject {
+struct BSFurnitureMarker {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* pActorMustHaveKeyword;
 };
 
-void* BSFurnitureMarker_QActorMustHaveKeyword(UnkObject* self) {
-    return self->unk10;
+void* BSFurnitureMarker_QActorMustHaveKeyword(BSFurnitureMarker* self) {
+    return self->pActorMustHaveKeyword;
 }
 }   // namespace ns_BSFurnitureMarker_QActorMustHaveKeyword
 
@@ -4924,7 +4924,7 @@ void* TESFurniture_QAttachParents(void* object)
 
 // @f4 0x14031a110
 namespace ns_PlayerCharacter_QDaysInJail {
-struct C {
+struct PlayerCharacter {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -5251,12 +5251,12 @@ struct C {
     long long unka18;
     long long unka20;
     long long unka28;
-    unsigned int unka30;
+    unsigned int iJailSentence;
 };
 
-unsigned int PlayerCharacter_QDaysInJail(C* self)
+unsigned int PlayerCharacter_QDaysInJail(PlayerCharacter* self)
 {
-    return self->unka30;
+    return self->iJailSentence;
 }
 }   // namespace ns_PlayerCharacter_QDaysInJail
 
@@ -5327,12 +5327,12 @@ float Owner::BGSMod_Property_Bridge_Entry_QDisplayScale() const
 
 // @f4 0x14031a160
 namespace ns_TESFurniture_QDropStaticAvoidNode {
-struct Obj {
+struct TESFurniture {
     char m_pad_0x0[0x17c];
-    unsigned m_value;
+    unsigned iFurnFlags;
 };
 
-unsigned TESFurniture_QDropStaticAvoidNode(Obj* self) { return (self->m_value >> 28) & 1; }
+unsigned TESFurniture_QDropStaticAvoidNode(TESFurniture* self) { return (self->iFurnFlags >> 28) & 1; }
 }   // namespace ns_TESFurniture_QDropStaticAvoidNode
 
 // @f4 0x14031a170

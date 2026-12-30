@@ -26,7 +26,7 @@ extern int (*imp_rand)(void);
 extern const float real_38000100;
 extern const float real_42c80000;
 
-class RefObj
+class NiInterpolator
 {
 public:
     virtual void v00();
@@ -63,18 +63,18 @@ public:
     virtual void v17();
     virtual void v18();
     virtual void v19();
-    virtual RefObj* Get(void* arg);   // 0xd0
+    virtual NiInterpolator* Get(void* arg);   // 0xd0
 };
 
-class Dst
+class NiPSysEmitterCtlr
 {
 public:
     char pad00[0x10];
     uint32_t flags;                   // 0x10
     char pad14[4];
-    float value;                      // 0x18
+    float m_fPhase;                      // 0x18
     char pad1c[0x44];
-    RefObj* ref;            // 0x60
+    NiInterpolator* m_spEmitterActiveInterpolator;            // 0x60
 };
 
 class Owner
@@ -83,28 +83,28 @@ public:
     char pad00[0x60];
     Source* source;         // 0x60
 
-    void NiPSysEmitterCtlr_CopyMembers(Dst* dst, void* arg);
-    void NiPSysModifierCtlr_CopyMembers(Dst* dst, void* arg);
+    void NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlr* dst, void* arg);
+    void NiPSysModifierCtlr_CopyMembers(NiPSysEmitterCtlr* dst, void* arg);
 };
 
-void Owner::NiPSysEmitterCtlr_CopyMembers(Dst* dst, void* arg)
+void Owner::NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlr* dst, void* arg)
 {
     NiPSysModifierCtlr_CopyMembers(dst, arg);
     if (source)
     {
-        RefObj* newRef = source->Get(arg);
-        RefObj* old = dst->ref;
+        NiInterpolator* newRef = source->Get(arg);
+        NiInterpolator* old = dst->m_spEmitterActiveInterpolator;
         if (old != newRef)
         {
             if (newRef)
                 _InterlockedIncrement(&newRef->refCount);
-            dst->ref = newRef;
+            dst->m_spEmitterActiveInterpolator = newRef;
             if (old && AtomicDecrement(&old->refCount) == 0)
                 old->Destroy();
         }
     }
-    if (!(dst->flags & 6) && 0.0f == dst->value)
-        dst->value = (float)imp_rand() * real_38000100 * real_42c80000;
+    if (!(dst->flags & 6) && 0.0f == dst->m_fPhase)
+        dst->m_fPhase = (float)imp_rand() * real_38000100 * real_42c80000;
 }
 }   // namespace ns_NiPSysEmitterCtlr_CopyMembers
 

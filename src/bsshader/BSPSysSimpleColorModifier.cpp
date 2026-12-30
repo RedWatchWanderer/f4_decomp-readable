@@ -12,10 +12,10 @@
 
 // @f4 0x1428c6c10
 namespace ns_BSPSysSimpleColorModifier_CopyMembers {
-struct Object;
+struct BSPSysSimpleColorModifier;
 struct Arg1;
 
-struct Object
+struct BSPSysSimpleColorModifier
 {
 	char pad00[0x30];
 	unsigned int u30;
@@ -35,7 +35,7 @@ struct Object
 	unsigned int u68;
 	unsigned int u6c;
 	unsigned int u70;
-	unsigned int u74;
+	unsigned int fColor3StartPct;
 };
 
 struct Arg1
@@ -63,7 +63,7 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSPSysSimpleColorModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSPSysSimpleColorModifier_CopyMembers(BSPSysSimpleColorModifier* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
 	apArg1->u30 = apThis->u30;
@@ -83,7 +83,7 @@ void BSPSysSimpleColorModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u68 = apThis->u68;
 	apArg1->u6c = apThis->u6c;
 	apArg1->u70 = apThis->u70;
-	unsigned int u742 = apThis->u74;
+	unsigned int u742 = apThis->fColor3StartPct;
 	apArg1->u74 = u742;
 }
 }   // namespace ns_BSPSysSimpleColorModifier_CopyMembers
@@ -373,10 +373,10 @@ public:
     virtual const NiRTTI* GetRTTI();   // 0x10
 };
 
-struct ParticleSystem
+struct NiParticleSystem
 {
     char pad000[0x160];
-    NiObject* colorSource;  // 0x160
+    NiObject* m_spModelData;  // 0x160
 };
 
 extern NiRTTI NiMeshPSysData_ms_RTTI;
@@ -398,7 +398,7 @@ class BSPSysSimpleColorModifier
 {
 public:
     char pad00[0x20];
-    ParticleSystem* target;   // 0x20
+    NiParticleSystem* target;   // 0x20
     char pad28[0x78 - 0x28];
     uint8_t sourceIsKind;               // 0x78
 
@@ -412,13 +412,13 @@ void BSPSysSimpleColorModifier::SetSystemPointer()
 {
     NiPSysModifier_SetSystemPointer(this);
     if (target)
-        sourceIsKind = IsKindOf(&NiMeshPSysData_ms_RTTI, target->colorSource);
+        sourceIsKind = IsKindOf(&NiMeshPSysData_ms_RTTI, target->m_spModelData);
 }
 }   // namespace ns_BSPSysSimpleColorModifier_SetSystemPointer
 
 // @f4 0x1428c74d0
 namespace ns_BSPSysSimpleColorModifier_ctor {
-struct Object
+struct BSPSysSimpleColorModifier
 {
 	void** pVtable;
 	char pad08[0x28];
@@ -431,12 +431,12 @@ struct Object
 	unsigned __int64 u60;
 	unsigned __int64 u68;
 	unsigned __int64 u70;
-	unsigned char u78;
+	unsigned char bSetupSystem;
 };
 extern void* BSPSysSimpleColorModifier_vftable[];
-void NiPSysModifier_ctor(Object* apThis);
+void NiPSysModifier_ctor(BSPSysSimpleColorModifier* apThis);
 
-Object* BSPSysSimpleColorModifier_ctor(Object* apThis)
+BSPSysSimpleColorModifier* BSPSysSimpleColorModifier_ctor(BSPSysSimpleColorModifier* apThis)
 {
 	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = BSPSysSimpleColorModifier_vftable;
@@ -449,7 +449,7 @@ Object* BSPSysSimpleColorModifier_ctor(Object* apThis)
 	apThis->u60 = 0;
 	apThis->u68 = 0;
 	apThis->u70 = 0;
-	apThis->u78 = 0;
+	apThis->bSetupSystem = 0;
 	return apThis;
 }
 }   // namespace ns_BSPSysSimpleColorModifier_ctor

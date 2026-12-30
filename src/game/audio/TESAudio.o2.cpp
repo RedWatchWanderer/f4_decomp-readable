@@ -58,11 +58,11 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct SpeechEntry {
     volatile long refCount;
 };
 
-extern "C" void BSTSmartPointerIntrusiveRefCount_Release_TESAudio(RefCounted* self)
+extern "C" void BSTSmartPointerIntrusiveRefCount_Release_TESAudio(SpeechEntry* self)
 {
     if (self == nullptr) {
         return;
@@ -1990,48 +1990,48 @@ extern bool TESAudio_DuckingMgmt_DialogueMenuDuckingQueued;
 
 extern BSSpinLock TESAudio_DuckingMgmt_DuckingLock;
 
-struct BSActiveTimeState
+struct DuckingModeManager
 {
-    uint64_t startTime;   // 00
-    uint32_t timeout;     // 08
-    uint32_t mode;        // 0C
-    bool active;          // 10
+    uint64_t CooldownStartTick;   // 00
+    uint32_t CooldownMS;     // 08
+    uint32_t DuckingType;        // 0C
+    bool CurrentlyDucking;          // 10
 };
 
 void BSReadWriteLock_LockForWrite(BSSpinLock* lock);
 void BSReadWriteLock_UnlockWrite(BSSpinLock* lock);
 void TESAudio_DuckingMgmt_AddRemoveCategoryDucking(uint32_t mode, bool active);
 
-void TESAudio_VoiceCategoryMgmt_DuckingModeManager_Update(BSActiveTimeState* state, int32_t force)
+void TESAudio_VoiceCategoryMgmt_DuckingModeManager_Update(DuckingModeManager* state, int32_t force)
 {
     bool active = force != 0;
     if (active) {
-        if (state->startTime != 0)
-            state->startTime = 0;
+        if (state->CooldownStartTick != 0)
+            state->CooldownStartTick = 0;
     } else {
-        if (state->startTime == 0) {
-            state->startTime = GetTickCount64();
+        if (state->CooldownStartTick == 0) {
+            state->CooldownStartTick = GetTickCount64();
             active = true;
-        } else if (state->active) {
-            uint64_t elapsed = GetTickCount64() - state->startTime;
-            if (elapsed < state->timeout)
+        } else if (state->CurrentlyDucking) {
+            uint64_t elapsed = GetTickCount64() - state->CooldownStartTick;
+            if (elapsed < state->CooldownMS)
                 active = true;
         }
     }
 
-    if (state->active == active)
+    if (state->CurrentlyDucking == active)
         return;
 
     if (active) {
-        if (state->mode == 2) {
+        if (state->DuckingType == 2) {
             BSReadWriteLock_LockForWrite(&TESAudio_DuckingMgmt_DuckingLock);
             TESAudio_DuckingMgmt_DialogueMenuDuckingQueued = true;
             BSReadWriteLock_UnlockWrite(&TESAudio_DuckingMgmt_DuckingLock);
         } else {
-            TESAudio_DuckingMgmt_AddRemoveCategoryDucking(state->mode, true);
+            TESAudio_DuckingMgmt_AddRemoveCategoryDucking(state->DuckingType, true);
         }
     } else {
-        uint32_t mode = state->mode;
+        uint32_t mode = state->DuckingType;
         if (mode == 2) {
             BSReadWriteLock_LockForWrite(&TESAudio_DuckingMgmt_DuckingLock);
             TESAudio_DuckingMgmt_DialogueMenuDuckingQueued = false;
@@ -2039,7 +2039,7 @@ void TESAudio_VoiceCategoryMgmt_DuckingModeManager_Update(BSActiveTimeState* sta
         }
         TESAudio_DuckingMgmt_AddRemoveCategoryDucking(mode, false);
     }
-    state->active = active;
+    state->CurrentlyDucking = active;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_DuckingModeManager_Update
 

@@ -324,7 +324,7 @@ struct EditorNavMeshBoundsTriangle
 template <>
 bool BSTArray<EditorNavMeshBoundsVertex*, BSScrapArrayAllocator>::SetSize(uint32_t auiNewSize);
 
-struct BSNavmeshBoundsTriangle
+struct NavMeshBoundsTriangle
 {
     uint16_t usVertices[3];
 };
@@ -333,7 +333,7 @@ class BSNavmeshBounds
 {
 public:
     char pad00[0x18];
-    BSNavmeshBoundsTriangle* pTriangles;
+    NavMeshBoundsTriangle* pTriangles;
     NiPoint3* pVertices;
     uint16_t usTriangleCount;
     uint16_t usVertexCount;

@@ -78,7 +78,7 @@ extern "C" uint8_t BGSNote_vftable_TESIcon[];
 extern "C" uint8_t BGSNote_vftable_BGSPickupPutdownSounds[];
 extern "C" uint8_t BaseFormComponent_vftable[];
 
-struct Cls {
+struct BGSNote {
     uint8_t unk00[0x68];
     uint8_t unk68[0x10];
     uint8_t unk78[0x10];
@@ -90,7 +90,7 @@ struct Cls {
     uint8_t unk_f0[0x8];
 };
 
-extern "C" void BGSNote_dtor(Cls* self)
+extern "C" void BGSNote_dtor(BGSNote* self)
 {
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x00) = BGSNote_vftable_TESBoundObject;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x68) = BGSNote_vftable_TESWeightForm;
@@ -251,19 +251,19 @@ namespace ns_BGSNote_GetNoteScene {
 void* TESForm_GetFormByNumericID(uint32_t id); // looks an object up by id
 
 // Reasoned: the object for the id at 0xf8 while the mode (0x100) is 1, else NULL.
-struct BGSNote_GetNoteScene_Object
+struct BGSNote
 {
     void* BGSNote_GetNoteScene() const;
 
     uint8_t  unk000[0xf8];
     uint32_t id;   // 0xf8
     uint32_t unkFC;
-    uint8_t  mode; // 0x100
+    uint8_t  cType; // 0x100
 };
 
-void* BGSNote_GetNoteScene_Object::BGSNote_GetNoteScene() const
+void* BGSNote::BGSNote_GetNoteScene() const
 {
-    if (mode == 1)
+    if (cType == 1)
         return TESForm_GetFormByNumericID(id);
     return NULL;
 }
@@ -271,14 +271,14 @@ void* BGSNote_GetNoteScene_Object::BGSNote_GetNoteScene() const
 
 // @f4 0x14056ea90
 namespace ns_BGSNote_GetNoteProgram {
-struct Object;
+struct BGSNote;
 
-struct Object
+struct BGSNote
 {
     uint8_t pad0[0xf0];
     unsigned char mf0; // +0xf0
     uint8_t padf1[0xf];
-    unsigned char m100; // +0x100
+    unsigned char cType; // +0x100
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -288,9 +288,9 @@ void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void* BGSNote_GetNoteProgram(Object* apArg1)
+void* BGSNote_GetNoteProgram(BGSNote* apArg1)
 {
-    if (apArg1->m100 == 2)
+    if (apArg1->cType == 2)
     {
         return &apArg1->mf0;
     }
@@ -309,19 +309,19 @@ namespace ns_BGSNote_GetNoteTerminal {
 void* TESForm_GetFormByNumericID(uint32_t id); // looks an object up by id
 
 // Reasoned: the object for the id at 0xf8 while the mode (0x100) is 3, else NULL.
-struct BGSNote_GetNoteTerminal_Object
+struct BGSNote
 {
     void* BGSNote_GetNoteTerminal() const;
 
     uint8_t  unk000[0xf8];
     uint32_t id;   // 0xf8
     uint32_t unkFC;
-    uint8_t  mode; // 0x100
+    uint8_t  cType; // 0x100
 };
 
-void* BGSNote_GetNoteTerminal_Object::BGSNote_GetNoteTerminal() const
+void* BGSNote::BGSNote_GetNoteTerminal() const
 {
-    if (mode == 3)
+    if (cType == 3)
         return TESForm_GetFormByNumericID(id);
     return NULL;
 }

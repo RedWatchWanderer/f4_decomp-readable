@@ -41,17 +41,17 @@ namespace ns_BGSFootstepSet_FindFootstep {
 // addr: 0x1404aa740
 // src: public symbol (BGSFootstepSet::FindFootstep)
 
-struct LocalBSFixedString {
+struct BSFixedString {
     const void* pData;
 
-    bool operator==(const LocalBSFixedString& rhs) const { return pData == rhs.pData; }
+    bool operator==(const BSFixedString& rhs) const { return pData == rhs.pData; }
 };
 
 class BGSImpactDataSet;
 class BGSFootstep {
 public:
     uint8_t base[0x20];
-    LocalBSFixedString TagString;
+    BSFixedString TagString;
     BGSImpactDataSet* pImpactSet;
 };
 
@@ -62,16 +62,16 @@ struct LocalBSTArray : BSTArrayHeapAllocator, BSTArrayBase {
     T* end() const { return empty() ? nullptr : (T*)data + size; }
 };
 
-class LocalBGSFootstepSet {
+class BGSFootstepSet {
 public:
-    virtual ~LocalBGSFootstepSet();
-    BGSFootstep* BGSFootstepSet_FindFootstep(uint32_t auiMode, const LocalBSFixedString& arTag) const;
+    virtual ~BGSFootstepSet();
+    BGSFootstep* BGSFootstepSet_FindFootstep(uint32_t auiMode, const BSFixedString& arTag) const;
 
     uint8_t base[0x18];
     LocalBSTArray<BGSFootstep*> EntriesA[5];
 };
 
-BGSFootstep* LocalBGSFootstepSet::BGSFootstepSet_FindFootstep(uint32_t auiMode, const LocalBSFixedString& arTag) const
+BGSFootstep* BGSFootstepSet::BGSFootstepSet_FindFootstep(uint32_t auiMode, const BSFixedString& arTag) const
 {
     BGSFootstep* result = nullptr;
     if (auiMode < 5) {

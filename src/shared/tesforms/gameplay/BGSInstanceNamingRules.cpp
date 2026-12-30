@@ -485,7 +485,7 @@ void BGSInstanceNamingRules::Copy(TESForm* apCopy)
 
 // @f4 0x1402d2fc0
 namespace ns_BGSInstanceNamingRules_RuleData_ctor {
-struct Obj
+struct RuleData
 {
     char pad00[0x08];
     char member08[0x20];    // 0x08
@@ -497,7 +497,7 @@ struct Obj
 void BGSLocalizedString_ctor(void* self) throw();
 void BGSKeywordForm_ctor(void* self) throw();
 
-Obj* BGSInstanceNamingRules_RuleData_ctor(Obj* self)
+RuleData* BGSInstanceNamingRules_RuleData_ctor(RuleData* self)
 {
     BGSLocalizedString_ctor(self);
     BGSKeywordForm_ctor(self->member08);
@@ -510,17 +510,17 @@ Obj* BGSInstanceNamingRules_RuleData_ctor(Obj* self)
 
 // @f4 0x1402d3000
 namespace ns_BGSInstanceNamingRules_RuleData_ctor_TESFile {
-struct Object;
+struct RuleData;
 
-struct Member8_Object
+struct BGSKeywordForm
 {
 	char data[0x20];
 };
 
-struct Object
+struct RuleData
 {
 	char pad00[0x8];
-	Member8_Object k8;
+	BGSKeywordForm k8;
 	unsigned int u28;
 	unsigned int u2c;
 	unsigned char u30;
@@ -528,9 +528,9 @@ struct Object
 
 void BGSLocalizedString_ctor();
 void BGSKeywordForm_ctor(void*);
-void BGSLocalizedString_LoadChunk(Object*, unsigned __int64);
+void BGSLocalizedString_LoadChunk(RuleData*, unsigned __int64);
 
-Object* BGSInstanceNamingRules_RuleData_ctor_TESFile(Object* apThis, unsigned __int64 auiArg1)
+RuleData* BGSInstanceNamingRules_RuleData_ctor_TESFile(RuleData* apThis, unsigned __int64 auiArg1)
 {
 	BGSLocalizedString_ctor();
 	BGSKeywordForm_ctor(&apThis->k8);
@@ -617,13 +617,13 @@ Record& Record::operator=(const Record& other)
 
 // @f4 0x1402d3120
 namespace ns_BGSInstanceNamingRules_GenerateName {
-struct Object;
+struct TESBoundObject;
 struct BGSInstanceNamingRules;
 
-struct Object
+struct TESBoundObject
 {
     uint8_t pad0[0x1a];
-    unsigned char m1a;
+    unsigned char cFormType;
 };
 
 
@@ -637,7 +637,7 @@ struct StackObj30
     void** m8;
     TBO_InstanceData** m10;
     const BGSInstanceNamingRules* m18;
-    const Object* m20;
+    const TESBoundObject* m20;
     void* m28;
     bool* m30;
 };
@@ -649,16 +649,16 @@ struct BGSInstanceNamingRules
     uint8_t pad24[0x4];
     RuleSet pRuleSetA[10];
 
-    bool GenerateName(const Object& arObj, TBO_InstanceData* apInstanceData, void* arOut) const;
+    bool GenerateName(const TESBoundObject& arObj, TBO_InstanceData* apInstanceData, void* arOut) const;
 };
 
 void* TESForm_GetFormComponent(const void*, int);
 int BGSInstanceNamingRules_lambda_95f940ff_operator_call(void*, void*);
 
-bool BGSInstanceNamingRules::GenerateName(const Object& arObj, TBO_InstanceData* apInstanceData, void* arOut) const
+bool BGSInstanceNamingRules::GenerateName(const TESBoundObject& arObj, TBO_InstanceData* apInstanceData, void* arOut) const
 {
     bool bvalidName = false;
-    if (apInstanceData == 0 || arObj.m1a != m20)
+    if (apInstanceData == 0 || arObj.cFormType != m20)
     {
         return false;
     }
@@ -712,16 +712,16 @@ struct TableRecord {
 };
 
 // The table: a heap block and its capacity, then the live element count.
-struct RecordTable {
+struct RuleSet {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(RecordTable* table, uint32_t index);
+void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_Insert(RuleSet* table, uint32_t index);
 
 // Finds where a key belongs in the sorted table, makes room for it and stores
 // the key in the new record. Returns the record index.
-uint32_t BGSInstanceNamingRules_RuleSet_InsertNewData(RecordTable* table, uint16_t key)
+uint32_t BGSInstanceNamingRules_RuleSet_InsertNewData(RuleSet* table, uint16_t key)
 {
     uint32_t index = 0;
 
@@ -770,16 +770,16 @@ public:
 };
 
 
-class LocalBGSInstanceNamingRules;
+class BGSInstanceNamingRules;
 
 // The capture of the rule merge visitor: the form to merge into and the rule set in progress.
 struct RuleMergeContext
 {
-    LocalBGSInstanceNamingRules* pForm;   // 0x00
+    BGSInstanceNamingRules* pForm;   // 0x00
     uint32_t* puiRuleSet;            // 0x08
 };
 
-class LocalBGSInstanceNamingRules : public TESForm
+class BGSInstanceNamingRules : public TESForm
 {
 public:
     // One naming rule of a rule set.
@@ -803,9 +803,9 @@ public:
 
     uint32_t eType;            // 0x20
     RuleSet pRuleSetA[10];     // 0x28
-    BSTArray<LocalBGSInstanceNamingRules const*, BSTArrayHeapAllocator> MergeSourceA;   // 0x118
+    BSTArray<BGSInstanceNamingRules const*, BSTArrayHeapAllocator> MergeSourceA;   // 0x118
 
-    void BGSInstanceNamingRules_MergeWith(LocalBGSInstanceNamingRules const& arSourceForm);   // MergeWith
+    void BGSInstanceNamingRules_MergeWith(BGSInstanceNamingRules const& arSourceForm);   // MergeWith
 };
 
 // The save game manager, the singleton that decides whether a merge is recorded.
@@ -819,14 +819,14 @@ public:
 extern BGSSaveLoadGame* pSaveLoadGame;
 
 // The rule merge visitor, one rule at a time; it returns 1 when the rule was taken.
-int BGSInstanceNamingRules_lambda_586ec1f8_operator_call(RuleMergeContext& arContext, LocalBGSInstanceNamingRules::RuleData const& arRule);
+int BGSInstanceNamingRules_lambda_586ec1f8_operator_call(RuleMergeContext& arContext, BGSInstanceNamingRules::RuleData const& arRule);
 
 inline bool TestFlagBit(uint32_t auiFlags, uint32_t auiBit)
 {
     return ((auiFlags >> auiBit) & 1) != 0;
 }
 
-void LocalBGSInstanceNamingRules::BGSInstanceNamingRules_MergeWith(LocalBGSInstanceNamingRules const& arSourceForm)
+void BGSInstanceNamingRules::BGSInstanceNamingRules_MergeWith(BGSInstanceNamingRules const& arSourceForm)
 {
     uint32_t uiruleset = 0;
     if (uiruleset < 10)
@@ -849,12 +849,12 @@ void LocalBGSInstanceNamingRules::BGSInstanceNamingRules_MergeWith(LocalBGSInsta
     // Bit 1 of the save manager's flag word: merges are not recorded while it is set.
     if (!TestFlagBit(pSaveLoadGame->uiFlags360, 1))
     {
-        BSTArray<LocalBGSInstanceNamingRules const*, BSTArrayHeapAllocator>& kSources = MergeSourceA;
+        BSTArray<BGSInstanceNamingRules const*, BSTArrayHeapAllocator>& kSources = MergeSourceA;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kFunctor(&kSources);
         uint32_t uiIndex = kSources.BSTArrayBase::AddUninitialized(kFunctor, kSources.capacity,
-            sizeof(LocalBGSInstanceNamingRules const*));
-        LocalBGSInstanceNamingRules const** ppItem =
-            &static_cast<LocalBGSInstanceNamingRules const**>(kSources.data)[uiIndex];
+            sizeof(BGSInstanceNamingRules const*));
+        BGSInstanceNamingRules const** ppItem =
+            &static_cast<BGSInstanceNamingRules const**>(kSources.data)[uiIndex];
         if (ppItem)
             *ppItem = &arSourceForm;
 
@@ -921,11 +921,11 @@ namespace ns_BGSInstanceNamingRules_LoadGame {
 #define LocalBGSLoadFormBuffer BGSLoadFormBuffer
 #define LocalBSTArray BSTArray
 
-class LocalTESForm
+class TESForm
 {
 public:
-	virtual ~LocalTESForm();
-	static LocalTESForm* GetFormByNumericID(unsigned int auiFormID);
+	virtual ~TESForm();
+	static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
 class LocalBGSLoadGameBuffer
@@ -939,7 +939,7 @@ public:
 	{
 		unsigned int uiFormID = 0;
 		bool bResult = LoadFormID(uiFormID);
-		arpForm = dynamic_cast<T*>(LocalTESForm::GetFormByNumericID(uiFormID));
+		arpForm = dynamic_cast<T*>(TESForm::GetFormByNumericID(uiFormID));
 		return bResult;
 	}
 };
@@ -950,7 +950,7 @@ public:
 	char pad[40];
 };
 
-class LocalBGSLoadFormBuffer : public LocalBGSLoadGameBuffer, public LocalBGSLoadFormData
+class BGSLoadFormBuffer : public LocalBGSLoadGameBuffer, public LocalBGSLoadFormData
 {
 };
 
@@ -971,16 +971,16 @@ public:
 	}
 };
 
-class LocalBGSInstanceNamingRules : public LocalTESForm
+class BGSInstanceNamingRules : public TESForm
 {
 public:
-	virtual void LoadGame(LocalBGSLoadFormBuffer* apLoadGameBuffer);
+	virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
 	char pad_0008[0x118 - 0x08];
-	LocalBSTArray<const LocalBGSInstanceNamingRules*, BSTArrayHeapAllocator> MergeSourceA;
+	LocalBSTArray<const BGSInstanceNamingRules*, BSTArrayHeapAllocator> MergeSourceA;
 };
 
-void LocalBGSInstanceNamingRules::LoadGame(LocalBGSLoadFormBuffer* apLoadGameBuffer)
+void BGSInstanceNamingRules::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	unsigned int uiCount = apLoadGameBuffer->LoadVariableSizedValue();
 	MergeSourceA.SetSize(uiCount);
@@ -1199,7 +1199,7 @@ struct NamedEntry
 };
 
 // BSTArray<NamedEntry>: the shared heap block followed by the element count.
-struct NamedEntryArray : BSTArrayHeapAllocator, BSTArrayBase
+struct RuleSet : BSTArrayHeapAllocator, BSTArrayBase
 {
     NamedEntry* items() const { return static_cast<NamedEntry*>(data); }
 
@@ -1214,7 +1214,7 @@ inline void DestroyElements(NamedEntry* elements, uint32_t count)
 }
 
 // Destroys every element and frees the block; always reports success.
-int NamedEntryArray::BGSInstanceNamingRules_lambda_d40a7e52_helper_func_cdecl()
+int RuleSet::BGSInstanceNamingRules_lambda_d40a7e52_helper_func_cdecl()
 {
     if (data)
     {
@@ -2285,14 +2285,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int BGSInstanceNamingRules_lambda_24a47a5a_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_24a47a5a(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_24a47a5a(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && BGSInstanceNamingRules_lambda_24a47a5a_operator_call(context, item) == 0) {
@@ -2494,25 +2494,25 @@ struct KeywordEntry
     uint64_t unknown30;
 };
 
-struct KeywordEntries
+struct RuleSet
 {
-    KeywordEntry* entries;
-    uint32_t capacity;
+    KeywordEntry* pBuffer;
+    uint32_t iAllocSize;
     uint32_t allocationFlags;
-    uint32_t count;
+    uint32_t iSize;
 };
 
-struct KeywordGroups
+struct BGSInstanceNamingRules
 {
     void* virtualFunctions;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint64_t unknown18;
     uint64_t unknown20;
-    KeywordEntries groups[10];
+    RuleSet groups[10];
 
-    bool GetGroup(uint32_t index, KeywordEntries*& group)
+    bool GetGroup(uint32_t index, RuleSet*& group)
     {
         if (index >= 10)
         {
@@ -2525,14 +2525,14 @@ struct KeywordGroups
 
 void BGSKeywordForm_dtor(KeywordComponent* keywords);
 void BSFixedStringCS_dtor(InternedName* name);
-void BSTArrayHeapAllocator_Deallocate(KeywordEntries* entries);
+void BSTArrayHeapAllocator_Deallocate(RuleSet* entries);
 
-inline void ClearEntries(KeywordEntries& group)
+inline void ClearEntries(RuleSet& group)
 {
-    KeywordEntry* entry = group.entries;
+    KeywordEntry* entry = group.pBuffer;
     if (entry)
     {
-        uint32_t count = group.count;
+        uint32_t count = group.iSize;
         if (count)
         {
             size_t remaining = count;
@@ -2544,14 +2544,14 @@ inline void ClearEntries(KeywordEntries& group)
             } while (--remaining);
         }
         BSTArrayHeapAllocator_Deallocate(&group);
-        group.count = 0;
+        group.iSize = 0;
     }
 }
 
-void BGSInstanceNamingRules_ForEachRuleSet_lambda_d40a7e52(KeywordGroups* form)
+void BGSInstanceNamingRules_ForEachRuleSet_lambda_d40a7e52(BGSInstanceNamingRules* form)
 {
     uint32_t index = 0;
-    KeywordEntries* group;
+    RuleSet* group;
     while (form->GetGroup(index, group))
     {
         ClearEntries(*group);
@@ -2637,9 +2637,9 @@ ConcreteFormFactory<BGSInstanceNamingRules, 147>::ConcreteFormFactory(const char
 namespace ns_BGSInstanceNamingRules_RuleSet_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+struct RuleSet { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BGSInstanceNamingRules_RuleSet_ctor(Obj* self)
+RuleSet* BGSInstanceNamingRules_RuleSet_ctor(RuleSet* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
@@ -2825,7 +2825,7 @@ void BSFixedStringCS_dtor(FixedString* string);
 void BGSKeywordForm_dtor(void* member);
 
 // A named entry: the name, then its data.
-struct NamedEntry {
+struct RuleData {
     FixedString name;  // 00
     char data[8];               // 08
 
@@ -2833,7 +2833,7 @@ struct NamedEntry {
 };
 
 // Destructor: destroy the data, then the name.
-void NamedEntry::BGSInstanceNamingRules_RuleData_dtor()
+void RuleData::BGSInstanceNamingRules_RuleData_dtor()
 {
     BGSKeywordForm_dtor(data);
     BSFixedStringCS_dtor(&name);

@@ -119,7 +119,7 @@ struct hknpAabbQuery {
 };
 
 
-struct QueryResult {
+struct hknpCollisionResult {
     uint8_t unk00[0x40];
     hknpBodyId bodyId;
     uint8_t unk44[0x1c];
@@ -136,13 +136,13 @@ public:
     hknpUniqueBodyIdHitCollector();
     virtual ~hknpUniqueBodyIdHitCollector();
 
-    QueryResult* data;
+    hknpCollisionResult* data;
     int32_t size;
     uint32_t capacityAndFlags;
-    QueryResult inlineHits[10];
+    hknpCollisionResult inlineHits[10];
     void* spLatentWorld;
 };
-static_assert(sizeof(QueryResult) == 0x60, "collision result stride");
+static_assert(sizeof(hknpCollisionResult) == 0x60, "collision result stride");
 static_assert(offsetof(hknpUniqueBodyIdHitCollector, inlineHits) == 0x30, "collector inline capacity");
 static_assert(offsetof(hknpUniqueBodyIdHitCollector, spLatentWorld) == 0x3f0, "collector world member");
 static_assert(sizeof(hknpUniqueBodyIdHitCollector) == 0x400, "collector object extent");
@@ -471,7 +471,7 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                 if (i < collector.size) {
                     int32_t byteOffset = 0;
                     do {
-                        const QueryResult* hit = reinterpret_cast<const QueryResult*>(
+                        const hknpCollisionResult* hit = reinterpret_cast<const hknpCollisionResult*>(
                             reinterpret_cast<const char*>(collector.data) + byteOffset);
                         // Q14: Copy the body ID by value and keep the set key separate from the current reference.
                         TESObjectREFR* ref = TESHavokUtilities::FindBodyIdRef(*world, hknpBodyId(hit->bodyId));
@@ -555,7 +555,7 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                         if (lowerY >= candPos.y) lowerY = candPos.y;
                         if (!(upperX > candRot.x)) upperX = candRot.x;
                         if (!(upperY > candRot.y)) upperY = candRot.y;
-                    } while (++i, byteOffset += sizeof(QueryResult), i < collector.size);
+                    } while (++i, byteOffset += sizeof(hknpCollisionResult), i < collector.size);
                 }
             }
         }

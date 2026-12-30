@@ -64,10 +64,10 @@ struct EntryArray {
 };
 
 // The registry guarded by the global lock.  src: reasoned name
-struct Registry {
+struct SubtitleManager {
     char pad00[8];
-    EntryArray array;   // +0x08
-    uint32_t id;        // +0x20
+    EntryArray SubtitlePriorityArray;   // +0x08
+    uint32_t hCurrentSpeaker;        // +0x20
     char pad24[4];
     void* field28;      // +0x28
 };
@@ -82,27 +82,27 @@ extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* lock);
-extern "C" void SubtitleManager_ApplyDistanceCheck(Registry* self);
-extern "C" void QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator(EntryArray* array, Registry* self);
-extern "C" bool SubtitleManager_DisplayNextSubtitle(Registry* self);
+extern "C" void SubtitleManager_ApplyDistanceCheck(SubtitleManager* self);
+extern "C" void QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator(EntryArray* array, SubtitleManager* self);
+extern "C" bool SubtitleManager_DisplayNextSubtitle(SubtitleManager* self);
 extern "C" void BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValueIfHasValue(void* field);
 
 // Drops stale entries from the registry, then refreshes its current id.
 // src: reasoned name
-void SubtitleManager_UpdateSubtitles(Registry* self)
+void SubtitleManager_UpdateSubtitles(SubtitleManager* self)
 {
     BSReadWriteLock_LockForWrite(nsSubtitleMgr_SubtitleLock);
 
-    if (self->array.count != 0) {
+    if (self->SubtitlePriorityArray.count != 0) {
         IdSnapshot saved;
-        saved.value = self->id;
+        saved.value = self->hCurrentSpeaker;
 
         SubtitleManager_ApplyDistanceCheck(self);
-        QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator(&self->array, self);
+        QuickSort_SubtitleInfo_SubtitleManager_BSTArrayHeapAllocator(&self->SubtitlePriorityArray, self);
 
         if (!SubtitleManager_DisplayNextSubtitle(self)) {
             uint32_t current = BSUntypedPointerHandle_21_5_hNull;
-            if (saved.value != current || self->id != current)
+            if (saved.value != current || self->hCurrentSpeaker != current)
                 BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValueIfHasValue(&self->field28);
         }
     }
@@ -773,7 +773,7 @@ struct Handle {
     uint64_t value;
 };
 
-struct Pair {
+struct HUDSubtitleDisplayData {
     Handle first;       // 00
     Handle second;      // 08
 };
@@ -787,12 +787,12 @@ struct Optional {
 void BSFixedStringCS_operator_assign(Handle* dest, const Handle* src) throw();
 void BSFixedStringCS_ctor_2(Handle* dest, const Handle* src) throw();
 
-static inline bool Equal(Optional* self, const Pair* other)
+static inline bool Equal(Optional* self, const HUDSubtitleDisplayData* other)
 {
     return self->hasValue && self->first.value == other->first.value && self->second.value == other->second.value;
 }
 
-bool BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent(Optional* self, const Pair* other)
+bool BSTOptional_HUDSubtitleDisplayData_SetValueIfDifferent(Optional* self, const HUDSubtitleDisplayData* other)
 {
     bool changed = !Equal(self, other);
     if (changed) {

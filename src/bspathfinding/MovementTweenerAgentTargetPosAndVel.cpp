@@ -164,7 +164,7 @@ struct NiPoint3
 };
 
 // src: PDB 1.10.155
-struct MovementTweenerAgentTargetPosAndVelStateData
+struct StateData
 {
 	NiPoint3 PreviousLocation;
 	NiPoint3 PreviousEuler;
@@ -192,7 +192,7 @@ struct BSPathingStreamRead
 struct MovementTweenerAgentTargetPosAndVel
 {
 	unsigned char baseClasses[0x30];
-	MovementTweenerAgentTargetPosAndVelStateData State;
+	StateData State;
 	NiPoint3 GoalLocation;
 	NiPoint3 EndVelocity;
 	NiPoint3 GoalRotation;
@@ -234,19 +234,19 @@ class MovementTweenerAgentTargetPosAndVel;
 extern const void* IMovementSetCorrectionData_TypeString;  // an interface id
 extern const void* IMovementQueryTweenerState_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Find(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementTweenerAgentTargetPosAndVel's vtable); the function's name is not known. Keeps the registry at +0x98 and asks it
 // for its two interfaces, stored at +0x20 and +0x28.
-void MovementTweenerAgentTargetPosAndVel_RegisterWithController(MovementTweenerAgentTargetPosAndVel* object, Registry* registry)
+void MovementTweenerAgentTargetPosAndVel_RegisterWithController(MovementTweenerAgentTargetPosAndVel* object, IMovementControllerRegisterInterface* registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<Registry**>(bytes + 0x98) = registry;
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x98) = registry;
     registry->Find(&IMovementSetCorrectionData_TypeString, bytes + 0x20);
-    (*reinterpret_cast<Registry**>(bytes + 0x98))->Find(&IMovementQueryTweenerState_TypeString, bytes + 0x28);
+    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x98))->Find(&IMovementQueryTweenerState_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_RegisterWithController
 
@@ -263,7 +263,7 @@ struct InterfaceID
 extern InterfaceID IMovementSetCorrectionData_TypeString;
 extern InterfaceID IMovementQueryTweenerState_TypeString;
 
-class MovementControllerHost
+class IMovementControllerRegisterInterface
 {
 public:
     virtual void Unk_00();
@@ -279,7 +279,7 @@ public:
     void UnregisterWithController();
 
     unsigned char pad00[0x98];
-    MovementControllerHost* controller;
+    IMovementControllerRegisterInterface* controller;
 };
 
 void MovementTweenerAgentTargetPosAndVel::UnregisterWithController()
@@ -343,41 +343,41 @@ unsigned char MovementTweenerAgentTargetPosAndVel_QClassAgentSaveType() { return
 
 // @f4 0x14254ffb0
 namespace ns_MovementTweenerAgentTargetPosAndVel_SaveGame {
-struct Object;
-class Arg1;
+struct MovementTweenerAgentTargetPosAndVel;
+class BSPathingStreamWrite;
 
-struct Object
+struct MovementTweenerAgentTargetPosAndVel
 {
 	char pad00[0x30];
-	float f30;
-	float f34;
-	float f38;
-	float f3c;
-	float f40;
-	float f44;
-	float f48;
-	float f4c;
-	float f50;
-	float f54;
-	float f58;
-	float f5c;
-	float f60;
-	float f64;
-	float f68;
-	float f6c;
-	float f70;
-	float f74;
-	float f78;
+	float State_PreviousLocation_x;
+	float State_PreviousLocation_y;
+	float State_PreviousLocation_z;
+	float State_PreviousEuler_x;
+	float State_PreviousEuler_y;
+	float State_PreviousEuler_z;
+	float State_fCurrentTime;
+	float GoalLocation_x;
+	float GoalLocation_y;
+	float GoalLocation_z;
+	float EndVelocity_x;
+	float EndVelocity_y;
+	float EndVelocity_z;
+	float GoalRotation_x;
+	float GoalRotation_y;
+	float GoalRotation_z;
+	float EndRotSpeed_x;
+	float EndRotSpeed_y;
+	float EndRotSpeed_z;
 	char pad7c[0x4];
-	float f80;
-	float f84;
-	float f88;
-	float f8c;
-	float f90;
-	unsigned char u94;
+	float fStartTime;
+	float fEndTime;
+	float fStartTimeRotate;
+	float fEndTimeRotate;
+	float fClipTime;
+	unsigned char UpdateToFaceTarget;
 };
 
-class Arg1
+class BSPathingStreamWrite
 {
 
 public:
@@ -394,33 +394,33 @@ public:
 	virtual void V10(unsigned int);
 };
 
-void MovementTweenerAgentTargetPosAndVel_SaveGame(Object* apThis, Arg1* apArg1)
+void MovementTweenerAgentTargetPosAndVel_SaveGame(MovementTweenerAgentTargetPosAndVel* apThis, BSPathingStreamWrite* apArg1)
 {
-	apArg1->V1(apThis->f4c);
-	apArg1->V1(apThis->f50);
-	apArg1->V1(apThis->f54);
-	apArg1->V1(apThis->f58);
-	apArg1->V1(apThis->f5c);
-	apArg1->V1(apThis->f60);
-	apArg1->V1(apThis->f64);
-	apArg1->V1(apThis->f68);
-	apArg1->V1(apThis->f6c);
-	apArg1->V1(apThis->f70);
-	apArg1->V1(apThis->f74);
-	apArg1->V1(apThis->f78);
-	apArg1->V1(apThis->f80);
-	apArg1->V1(apThis->f84);
-	apArg1->V1(apThis->f90);
-	apArg1->V1(apThis->f48);
-	apArg1->V1(apThis->f30);
-	apArg1->V1(apThis->f34);
-	apArg1->V1(apThis->f38);
-	apArg1->V1(apThis->f3c);
-	apArg1->V1(apThis->f40);
-	apArg1->V1(apThis->f44);
-	apArg1->V10(apThis->u94);
-	apArg1->V1(apThis->f88);
-	apArg1->V1(apThis->f8c);
+	apArg1->V1(apThis->GoalLocation_x);
+	apArg1->V1(apThis->GoalLocation_y);
+	apArg1->V1(apThis->GoalLocation_z);
+	apArg1->V1(apThis->EndVelocity_x);
+	apArg1->V1(apThis->EndVelocity_y);
+	apArg1->V1(apThis->EndVelocity_z);
+	apArg1->V1(apThis->GoalRotation_x);
+	apArg1->V1(apThis->GoalRotation_y);
+	apArg1->V1(apThis->GoalRotation_z);
+	apArg1->V1(apThis->EndRotSpeed_x);
+	apArg1->V1(apThis->EndRotSpeed_y);
+	apArg1->V1(apThis->EndRotSpeed_z);
+	apArg1->V1(apThis->fStartTime);
+	apArg1->V1(apThis->fEndTime);
+	apArg1->V1(apThis->fClipTime);
+	apArg1->V1(apThis->State_fCurrentTime);
+	apArg1->V1(apThis->State_PreviousLocation_x);
+	apArg1->V1(apThis->State_PreviousLocation_y);
+	apArg1->V1(apThis->State_PreviousLocation_z);
+	apArg1->V1(apThis->State_PreviousEuler_x);
+	apArg1->V1(apThis->State_PreviousEuler_y);
+	apArg1->V1(apThis->State_PreviousEuler_z);
+	apArg1->V10(apThis->UpdateToFaceTarget);
+	apArg1->V1(apThis->fStartTimeRotate);
+	apArg1->V1(apThis->fEndTimeRotate);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_SaveGame
 
@@ -511,40 +511,40 @@ void MovementTweenerAgentTargetPosAndVel::LoadGame(BSPathingStreamRead& arStream
 
 // @f4 0x1425502d0
 namespace ns_MovementTweenerAgentTargetPosAndVel_SetCorrectionData {
-struct Vec3
+struct NiPoint3
 {
     float x, y, z;
 };
 
-struct Params
+struct MovementCorrectionData
 {
     char pad00[0x0c];
-    Vec3 position;        // 0x0c
+    NiPoint3 TargetRotation;        // 0x0c
     char pad18[0x3c - 0x18];
-    Vec3 velocity;        // 0x3c
+    NiPoint3 EndVelocity;        // 0x3c
     char pad48[0x54 - 0x48];
-    Vec3 target;          // 0x54
+    NiPoint3 EndRotSpeed;          // 0x54
     float values[5];                // 0x60
 };
 
-struct LocalAgent
+struct MovementTweenerAgentTargetPosAndVel
 {
     char pad00[0x20];
 };
 
-void MovementTweenerAgentTargetPosAndVel_SetCorrection(LocalAgent* self, Params* params, Vec3* position,
-                   Vec3* velocity, Vec3* target,
+void MovementTweenerAgentTargetPosAndVel_SetCorrection(MovementTweenerAgentTargetPosAndVel* self, MovementCorrectionData* params, NiPoint3* position,
+                   NiPoint3* velocity, NiPoint3* target,
                    float a, float b, float c, float d, float e);
 
 struct Tweener
 {
-    LocalAgent* Agent() { return (LocalAgent*)(this - 0x20); }
-    void MovementTweenerAgentTargetPosAndVel_SetCorrectionData(Params* p);
+    MovementTweenerAgentTargetPosAndVel* Agent() { return (MovementTweenerAgentTargetPosAndVel*)(this - 0x20); }
+    void MovementTweenerAgentTargetPosAndVel_SetCorrectionData(MovementCorrectionData* p);
 };
 
-void Tweener::MovementTweenerAgentTargetPosAndVel_SetCorrectionData(Params* p)
+void Tweener::MovementTweenerAgentTargetPosAndVel_SetCorrectionData(MovementCorrectionData* p)
 {
-    MovementTweenerAgentTargetPosAndVel_SetCorrection(Agent(), p, &p->position, &p->velocity, &p->target,
+    MovementTweenerAgentTargetPosAndVel_SetCorrection(Agent(), p, &p->TargetRotation, &p->EndVelocity, &p->EndRotSpeed,
                   p->values[0], p->values[1], p->values[2], p->values[3], p->values[4]);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_SetCorrectionData
@@ -582,47 +582,47 @@ float MovementTweenerAgentTargetPosAndVel_GetTweenerTimeRemaining(MovementTweene
 
 // @f4 0x142550370
 namespace ns_MovementTweenerAgentTargetPosAndVel_SetCorrection {
-struct Object;
-struct Object2;
+struct NiPoint3;
+struct MovementTweenerAgentTargetPosAndVel;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct IMovementState;
 
-struct Object
+struct NiPoint3
 {
-    int m0;
-    int m4;
-    int m8;
+    int x;
+    int y;
+    int z;
 };
 
-struct Object2
+struct MovementTweenerAgentTargetPosAndVel
 {
     uint8_t pad0[0x10];
-    Object6* m10;
+    IMovementState* pMovementState;
     uint8_t pad18[0x18];
     unsigned char m30;
     uint8_t pad31[0xb];
     unsigned char m3c;
     uint8_t pad3d[0xf];
-    int m4c;
-    int m50;
-    int m54;
-    int m58;
-    int m5c;
-    int m60;
-    int m64;
-    int m68;
-    int m6c;
-    int m70;
-    int m74;
-    int m78;
+    int GoalLocation_x;
+    int GoalLocation_y;
+    int GoalLocation_z;
+    int EndVelocity_x;
+    int EndVelocity_y;
+    int EndVelocity_z;
+    int GoalRotation_x;
+    int GoalRotation_y;
+    int GoalRotation_z;
+    int EndRotSpeed_x;
+    int EndRotSpeed_y;
+    int EndRotSpeed_z;
     uint8_t pad7c[0x4];
-    float m80;
-    float m84;
-    float m88;
-    float m8c;
-    float m90;
+    float fStartTime;
+    float fEndTime;
+    float fStartTimeRotate;
+    float fEndTimeRotate;
+    float fClipTime;
 };
 
 struct Object3
@@ -646,7 +646,7 @@ struct Object5
     int m8;
 };
 
-struct Object6
+struct IMovementState
 {
     virtual void vf0();
     virtual void vf1();
@@ -655,28 +655,28 @@ struct Object6
     virtual void vf4(void*);
 };
 
-void MovementTweenerAgentTargetPosAndVel_SetCorrection(Object2* apArg1, Object* apArg2, Object3* apArg3, Object4* apArg4, Object5* apArg5, float apArg6, float apArg7, float apArg8, float apArg9, float apArg10)
+void MovementTweenerAgentTargetPosAndVel_SetCorrection(MovementTweenerAgentTargetPosAndVel* apArg1, NiPoint3* apArg2, Object3* apArg3, Object4* apArg4, Object5* apArg5, float apArg6, float apArg7, float apArg8, float apArg9, float apArg10)
 {
-    apArg1->m4c = apArg2->m0;
-    apArg1->m50 = apArg2->m4;
-    apArg1->m54 = apArg2->m8;
-    apArg1->m64 = apArg3->m0;
-    apArg1->m68 = apArg3->m4;
-    apArg1->m6c = apArg3->m8;
-    apArg1->m58 = apArg4->m0;
-    apArg1->m5c = apArg4->m4;
-    apArg1->m60 = apArg4->m8;
-    apArg1->m70 = apArg5->m0;
-    apArg1->m74 = apArg5->m4;
-    (&apArg1->m78)[0] = apArg5->m8;
-    Object6* value2 = apArg1->m10;
-    apArg1->m80 = apArg6;
-    apArg1->m84 = apArg7;
-    apArg1->m88 = apArg8;
-    apArg1->m8c = apArg9;
-    apArg1->m90 = apArg10;
+    apArg1->GoalLocation_x = apArg2->x;
+    apArg1->GoalLocation_y = apArg2->y;
+    apArg1->GoalLocation_z = apArg2->z;
+    apArg1->GoalRotation_x = apArg3->m0;
+    apArg1->GoalRotation_y = apArg3->m4;
+    apArg1->GoalRotation_z = apArg3->m8;
+    apArg1->EndVelocity_x = apArg4->m0;
+    apArg1->EndVelocity_y = apArg4->m4;
+    apArg1->EndVelocity_z = apArg4->m8;
+    apArg1->EndRotSpeed_x = apArg5->m0;
+    apArg1->EndRotSpeed_y = apArg5->m4;
+    (&apArg1->EndRotSpeed_z)[0] = apArg5->m8;
+    IMovementState* value2 = apArg1->pMovementState;
+    apArg1->fStartTime = apArg6;
+    apArg1->fEndTime = apArg7;
+    apArg1->fStartTimeRotate = apArg8;
+    apArg1->fEndTimeRotate = apArg9;
+    apArg1->fClipTime = apArg10;
     value2->vf3(&apArg1->m30, apArg3, apArg4);
-    apArg1->m10->vf4(&apArg1->m3c);
+    apArg1->pMovementState->vf4(&apArg1->m3c);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_SetCorrection
 
@@ -717,9 +717,9 @@ public:
     virtual void GetAnimDeltas(float time, NiPoint3A& outDelta, NiPoint3A& outRotDelta) = 0;  // +0x10
 };
 
-class IMovementQueryInterface {
+class IMovementState {
 public:
-    virtual ~IMovementQueryInterface() {}
+    virtual ~IMovementState() {}
     virtual void vf1() = 0;
     virtual void vf2() = 0;
     virtual void GetCurrentLocation(NiPoint3A& out) = 0;  // +0x18
@@ -730,7 +730,7 @@ class MovementTweenerAgent {
 public:
     virtual ~MovementTweenerAgent() {}
     uint64_t field08;
-    IMovementQueryInterface* pQuery;
+    IMovementState* pQuery;
     uint64_t field18;
 };
 
@@ -1112,33 +1112,33 @@ void BSTDerivedCreator_Destroy_MovementTweenerAgentTargetPosAndVel(void*, Moveme
 
 // @f4 0x142550950
 namespace ns_MovementTweenerAgentTargetPosAndVel_StateData_Init {
-struct Object;
+struct StateData;
 
-struct Object
+struct StateData
 {
-	float f0;
-	float f4;
-	float f8;
-	float fc;
-	float f10;
-	float f14;
-	unsigned int u18;
+	float PreviousLocation_x;
+	float PreviousLocation_y;
+	float PreviousLocation_z;
+	float PreviousEuler_x;
+	float PreviousEuler_y;
+	float PreviousEuler_z;
+	unsigned int fCurrentTime;
 };
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void MovementTweenerAgentTargetPosAndVel_StateData_Init(Object* apThis)
+void MovementTweenerAgentTargetPosAndVel_StateData_Init(StateData* apThis)
 {
-	apThis->u18 = 0;
-	apThis->f0 = NiPoint3_ZERO;
-	apThis->f4 = NiPoint3_ZERO_y;
-	apThis->f8 = NiPoint3_ZERO_z;
-	apThis->fc = NiPoint3_ZERO;
+	apThis->fCurrentTime = 0;
+	apThis->PreviousLocation_x = NiPoint3_ZERO;
+	apThis->PreviousLocation_y = NiPoint3_ZERO_y;
+	apThis->PreviousLocation_z = NiPoint3_ZERO_z;
+	apThis->PreviousEuler_x = NiPoint3_ZERO;
 	float v0 = NiPoint3_ZERO_y;
-	apThis->f10 = v0;
-	apThis->f14 = NiPoint3_ZERO_z;
+	apThis->PreviousEuler_y = v0;
+	apThis->PreviousEuler_z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_StateData_Init
 

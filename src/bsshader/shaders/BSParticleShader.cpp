@@ -303,16 +303,16 @@ struct ParticleMaterial {
     void*& Texture() { return RenderField<void*>(this, 0x178); }
 };
 
-struct ParticlePass {
+struct BSRenderPass {
     ParticleMaterial*& Material() { return RenderField<ParticleMaterial*>(this, 0x10); }
 };
 
 struct BSParticleShader {
     uint32_t& Technique() { return RenderField<uint32_t>(this, 0x118); }
-    void RestoreGeometry(ParticlePass* pass);
+    void RestoreGeometry(BSRenderPass* pass);
 };
 
-void BSParticleShader::RestoreGeometry(ParticlePass* pass)
+void BSParticleShader::RestoreGeometry(BSRenderPass* pass)
 {
     ParticleMaterial* material = pass->Material();
     if (!((material->Flags() & 0x80000000ull) > 0))

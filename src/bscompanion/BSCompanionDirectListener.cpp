@@ -26,12 +26,12 @@ uint64_t BSCompanionDirectListener_dtor(uint64_t self)
 
 // @f4 0x141b0cbd0
 namespace ns_BSCompanionDirectListener_Accept {
-struct Object;
+struct BSCompanionDirectListener;
 struct Local10;
 struct Local8;
 struct Arg1;
 
-struct Object
+struct BSCompanionDirectListener
 {
 	char pad00[0x8];
 	Member8_Object k8;
@@ -61,7 +61,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned int BSCompanionDirectConnection_ctor(unsigned __int64, unsigned __int64);
 void BSListenSocket_Renew(void*);
 
-unsigned int BSCompanionDirectListener_Accept(Object* apThis, Arg1* apArg1)
+unsigned int BSCompanionDirectListener_Accept(BSCompanionDirectListener* apThis, Arg1* apArg1)
 {
 	Local8 kLocal8;
 	Local10 kLocal10;
@@ -94,9 +94,9 @@ unsigned int BSCompanionDirectListener_Accept(Object* apThis, Arg1* apArg1)
 
 // @f4 0x141b0cca0
 namespace ns_BSCompanionDirectListener_scalar_deleting_dtor {
-struct Object;
+struct BSCompanionDirectListener;
 
-struct Object
+struct BSCompanionDirectListener
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -114,7 +114,7 @@ void* BSFixedString_dtor(void*);
 void* BSSocket_Disconnect(void*, int);
 void* BSSocket_Close(void*);
 
-void* BSCompanionDirectListener_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSCompanionDirectListener_scalar_deleting_dtor(BSCompanionDirectListener* apArg1, int apArg2)
 {
     apArg1->m0 = BSCompanionDirectListener_vftable;
     BSSocket_Disconnect(&apArg1->m8, apArg2);

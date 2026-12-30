@@ -224,12 +224,12 @@ struct OldAttractionRuleData
     float m_maxDelay;
 };
 
-struct AttractionRuleData
+struct ATTRACTION_RULE_DATA
 {
-    float m_radius;         // 20
-    float m_minDelay;       // 24
-    float m_maxDelay;       // 28
-    bool m_requiresLineOfSight; // 2c
+    float fRadius;         // 20
+    float fMinDelay;       // 24
+    float fMaxDelay;       // 28
+    bool bRequiresLOS; // 2c
 };
 
 class BGSAttractionRule : public TESForm
@@ -237,7 +237,7 @@ class BGSAttractionRule : public TESForm
 public:
     bool Load(TESFile* file);
 
-    AttractionRuleData m_data;  // 20
+    ATTRACTION_RULE_DATA m_data;  // 20
 };
 
 // src: RTTI (BGSAttractionRule vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -279,10 +279,10 @@ bool BGSAttractionRule::Load(TESFile* file)
             old.m_minDelay = 0.0f;
             old.m_maxDelay = 0.0f;
             file->GetChunkData(&old, sizeof(old));
-            m_data.m_radius = old.m_radius;
-            m_data.m_maxDelay = old.m_maxDelay;
-            m_data.m_requiresLineOfSight = false;
-            m_data.m_minDelay = old.m_minDelay;
+            m_data.fRadius = old.m_radius;
+            m_data.fMaxDelay = old.m_maxDelay;
+            m_data.bRequiresLOS = false;
+            m_data.fMinDelay = old.m_minDelay;
             break;
         }
         case CHUNK_AOR2:
@@ -533,9 +533,9 @@ Result1* ConcreteFormFactory_BGSAttractionRule_151_Create()
 
 // @f4 0x1402a2b90
 namespace ns_BGSAttractionRule_GetFormEditorID {
-struct Object;
+struct BGSAttractionRule;
 
-struct Object
+struct BGSAttractionRule
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -543,7 +543,7 @@ struct Object
 
 void* BSFixedString_QString(void*);
 
-void BGSAttractionRule_GetFormEditorID(Object* apArg1)
+void BGSAttractionRule_GetFormEditorID(BGSAttractionRule* apArg1)
 {
     BSFixedString_QString(&apArg1->m30);
 }

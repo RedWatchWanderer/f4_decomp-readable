@@ -167,7 +167,7 @@ namespace ns_BGSProcedureSit_CreateExecState {
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
-class LocalIProcedureTreeExecState;
+class IProcedureTreeExecState;
 
 // BSFixedString::BSFixedString
 void BSFixedString_ctor(void* apString) throw();
@@ -189,7 +189,7 @@ public:
     const char* m_pData;
 };
 
-class LocalIProcedureTreeExecState
+class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
@@ -205,7 +205,7 @@ public:
 struct LocalIBSTCreator
 {
     virtual void Unk00();
-    virtual LocalIProcedureTreeExecState* Create() const throw();
+    virtual IProcedureTreeExecState* Create() const throw();
 };
 
 struct FactoryEntry
@@ -261,11 +261,11 @@ LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState()
 
 extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 
-struct LocalBGSProcedureLock { void* pad[7]; LocalIProcedureTreeExecState* BGSProcedureSit_CreateExecState(); };
-LocalIProcedureTreeExecState* LocalBGSProcedureLock::BGSProcedureSit_CreateExecState()
+struct BGSProcedureSit { void* pad[7]; IProcedureTreeExecState* BGSProcedureSit_CreateExecState(); };
+IProcedureTreeExecState* BGSProcedureSit::BGSProcedureSit_CreateExecState()
 {
     unsigned int uiHash;
-    LocalIProcedureTreeExecState* pState = 0;
+    IProcedureTreeExecState* pState = 0;
     const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().FindEntry(BGSTypedItem_TypeName_BGSProcedureSitSleepExecState, uiHash);
     if (pEntry)
     {
@@ -284,7 +284,7 @@ struct Result
     void* unknown000;
 };
 
-struct Object
+struct IProcedureTreeExecState
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -296,7 +296,7 @@ struct Object
 
 extern void* BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 
-bool BGSProcedureSit_ValidateExecState(void* context, Object* object)
+bool BGSProcedureSit_ValidateExecState(void* context, IProcedureTreeExecState* object)
 {
     Result* result = object->unknown028();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
@@ -631,7 +631,7 @@ namespace ns_BGSProcedureSleep_CreateExecState {
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
-class LocalIProcedureTreeExecState;
+class IProcedureTreeExecState;
 
 // BSFixedString::BSFixedString
 void BSFixedString_ctor(void* apString) throw();
@@ -653,7 +653,7 @@ public:
     const char* m_pData;
 };
 
-class LocalIProcedureTreeExecState
+class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
@@ -669,7 +669,7 @@ public:
 struct LocalIBSTCreator
 {
     virtual void Unk00();
-    virtual LocalIProcedureTreeExecState* Create() const throw();
+    virtual IProcedureTreeExecState* Create() const throw();
 };
 
 struct FactoryEntry
@@ -725,11 +725,11 @@ LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState()
 
 extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 
-struct LocalBGSProcedureLock { void* pad[7]; LocalIProcedureTreeExecState* BGSProcedureSleep_CreateExecState(); };
-LocalIProcedureTreeExecState* LocalBGSProcedureLock::BGSProcedureSleep_CreateExecState()
+struct BGSProcedureSleep { void* pad[7]; IProcedureTreeExecState* BGSProcedureSleep_CreateExecState(); };
+IProcedureTreeExecState* BGSProcedureSleep::BGSProcedureSleep_CreateExecState()
 {
     unsigned int uiHash;
-    LocalIProcedureTreeExecState* pState = 0;
+    IProcedureTreeExecState* pState = 0;
     const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().FindEntry(BGSTypedItem_TypeName_BGSProcedureSitSleepExecState, uiHash);
     if (pEntry)
     {
@@ -748,7 +748,7 @@ struct Result
     void* unknown000;
 };
 
-struct Object
+struct IProcedureTreeExecState
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -760,7 +760,7 @@ struct Object
 
 extern void* BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 
-bool BGSProcedureSleep_ValidateExecState(void* context, Object* object)
+bool BGSProcedureSleep_ValidateExecState(void* context, IProcedureTreeExecState* object)
 {
     Result* result = object->unknown028();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
@@ -789,29 +789,29 @@ struct ProcedureState {
     bool instanceCreated;
 };
 
-struct ProcedureOwner {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* target;
+struct BGSProcessParams {
+    uint64_t rProcessingActor;
+    uint64_t pQuest;
+    void* PackageData;
 };
 
-struct ProcedureContext {
-    ProcedureOwner* owner;
-    ProcedureState* state;
+struct BGSProcessContext {
+    BGSProcessParams* rParams;
+    ProcedureState* rExecState;
 };
 
 // The sleep procedure.  src: RTTI (the class owning this virtual function)
 class BGSProcedureSleep : public ProcedureHeader, public ProcedureTreeItem {
 public:
-    void InitExecState(ProcedureContext* context);
+    void InitExecState(BGSProcessContext* context);
 };
 
 // Makes sure the context's state has its procedure instance: creates it for the owner's target when it is missing.
-void BGSProcedureSleep::InitExecState(ProcedureContext* context)
+void BGSProcedureSleep::InitExecState(BGSProcessContext* context)
 {
-    ProcedureState* state = context->state;
+    ProcedureState* state = context->rExecState;
     if (!state->instance) {
-        void* target = context->owner->target;
+        void* target = context->rParams->PackageData;
         state->instance = static_cast<BGSProcedureSleep*>(BGSProcedureBase_ParameterArray_GetParam_2(0, target));
         state->instanceCreated = true;
     }
@@ -1010,22 +1010,22 @@ BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState() : m8(0), m10(0), 
 
 // @f4 0x1406ffdd0
 namespace ns_BGSProcedureSitSleepExecState_InitSit {
-struct Object;
-struct Object2;
+struct BGSProcedureSitSleepExecState;
+struct BGSProcedureActivateExecState;
 struct Object3;
-struct Object4;
+struct BSPathingRequest;
 
-struct Object
+struct BGSProcedureSitSleepExecState
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
-    Object2* m10; // +0x10
-    Object4* m18; // +0x18
+    BGSProcedureActivateExecState* m10; // +0x10
+    BSPathingRequest* m18; // +0x18
     uint8_t m20;
     uint8_t m20_hi; // +0x20
 };
 
-struct Object2
+struct BGSProcedureActivateExecState
 {
     virtual void vf0();
     virtual void vf1();
@@ -1042,17 +1042,17 @@ struct Object3
     virtual void* vf2(void*);
 };
 
-struct Object4
+struct BSPathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
 Object3* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void*, void*);
 void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 
-void BGSProcedureSitSleepExecState_InitSit(Object* apArg1, void* apArg2)
+void BGSProcedureSitSleepExecState_InitSit(BGSProcedureSitSleepExecState* apArg1, void* apArg2)
 {
     void* value6 = apArg1->m10;
     if (apArg1->m10 != 0)
@@ -1071,9 +1071,9 @@ void BGSProcedureSitSleepExecState_InitSit(Object* apArg1, void* apArg2)
     (&apArg1->m10)[0] = 0;
     if (apArg1->m18 != 0)
     {
-        Object4* value7 = apArg1->m18;
+        BSPathingRequest* value7 = apArg1->m18;
         apArg1->m18 = 0;
-        if (_InterlockedDecrement((long*)&value7->m8) == 0)
+        if (_InterlockedDecrement((long*)&value7->uiRefCount) == 0)
         {
             value7->vf0(1);
             apArg1->m20 = 0x0; apArg1->m20_hi = 0x0;
@@ -1090,7 +1090,7 @@ struct Owner;
 void* ScatterTableFindValue(Owner* owner, const uint64_t& key);
 Owner* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 
-class KeyedObject
+class BGSProcedureActivateExecState
 {
 public:
     virtual void Slot00();
@@ -1106,7 +1106,7 @@ class KeyedHandler
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Release(KeyedObject* object);  // slot 2
+    virtual void Release(BGSProcedureActivateExecState* object);  // slot 2
 };
 
 
@@ -1126,11 +1126,11 @@ struct RefPointer
     }
 };
 
-struct KeyedSlot
+struct BGSProcedureSitSleepExecState
 {
     void* unk00;              // 00
     void* owner;              // 08
-    KeyedObject* object;      // 10
+    BGSProcedureActivateExecState* object;      // 10
     RefPointer reference;     // 18
     bool unk20;               // 20
     bool unk21;               // 21
@@ -1139,9 +1139,9 @@ struct KeyedSlot
 };
 
 // Hands the held object back to its handler, then resets the slot for a new owner.
-void KeyedSlot::BGSProcedureSitSleepExecState_InitSleep(void* newOwner)
+void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_InitSleep(void* newOwner)
 {
-    KeyedObject* current = object;
+    BGSProcedureActivateExecState* current = object;
     if (current)
     {
         const uint64_t& key = current->GetKey();
@@ -1163,13 +1163,13 @@ extern "C" void BGSProcedureActivateExecState_SetExternalTarget(void* self, void
 extern "C" void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern "C" void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* a, void* b);
 
-struct Cls {
+struct BGSProcedureSitSleepExecState {
     uint8_t unk00[8];
     void* unk08;
     void* unk10;
 };
 
-extern "C" void BGSProcedureSitSleepExecState_SetExternalTarget(Cls* self, void* arg)
+extern "C" void BGSProcedureSitSleepExecState_SetExternalTarget(BGSProcedureSitSleepExecState* self, void* arg)
 {
     void* rdi = self->unk10;
     self->unk08 = arg;
@@ -1222,7 +1222,7 @@ struct SmartPointer {
 struct Listener;
 void BGSProcedureActivateExecState_SetPathRequest(Listener* listener, const SmartPointer<RefCounted>* value);
 
-struct Binding {
+struct BGSProcedureSitSleepExecState {
     void BGSProcedureSitSleepExecState_SetPathRequest(const SmartPointer<RefCounted>* value);
 
     uint8_t unk00[0x10];
@@ -1231,7 +1231,7 @@ struct Binding {
 };
 
 // Stores value and notifies the listener.
-void Binding::BGSProcedureSitSleepExecState_SetPathRequest(const SmartPointer<RefCounted>* incoming) {
+void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_SetPathRequest(const SmartPointer<RefCounted>* incoming) {
     value = *incoming;
     if (listener) {
         BGSProcedureActivateExecState_SetPathRequest(listener, incoming);
@@ -1288,12 +1288,12 @@ void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_dtor()
 // @f4 0x140700050
 namespace ns_BGSProcedureSitSleepExecState_RecycleChildren {
 // Object with a virtual table; slot 0x28 yields the lookup key.
-struct KeyOwner;
+struct BGSProcedureActivateExecState;
 struct KeyOwnerVtbl {
     char pad00[0x28];
-    void* (*getKey)(KeyOwner* self);   // +0x28
+    void* (*getKey)(BGSProcedureActivateExecState* self);   // +0x28
 };
-struct KeyOwner {
+struct BGSProcedureActivateExecState {
     KeyOwnerVtbl* vtbl;   // +0x00
 };
 
@@ -1301,17 +1301,17 @@ struct KeyOwner {
 struct Entry;
 struct EntryVtbl {
     char pad00[0x10];
-    void (*finish)(Entry* self, KeyOwner* owner);   // +0x10
+    void (*finish)(Entry* self, BGSProcedureActivateExecState* owner);   // +0x10
 };
 struct Entry {
     EntryVtbl* vtbl;   // +0x00
 };
 
 // The manager whose current object is being dropped.  src: reasoned name
-struct Manager {
+struct BGSProcedureSitSleepExecState {
     char     pad00[0x08];
     void*    field08;    // +0x08
-    KeyOwner* current;   // +0x10
+    BGSProcedureActivateExecState* current;   // +0x10
     char     pad18[0x08];
     uint8_t  field20;    // +0x20
 };
@@ -1321,9 +1321,9 @@ Entry* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* map, void* key
 
 // Clears the manager's current object and unregisters it from the global
 // table.  src: reasoned name
-void BGSProcedureSitSleepExecState_RecycleChildren(Manager* self)
+void BGSProcedureSitSleepExecState_RecycleChildren(BGSProcedureSitSleepExecState* self)
 {
-    KeyOwner* owner = self->current;
+    BGSProcedureActivateExecState* owner = self->current;
     self->field08 = NULL;
     self->field20 = 1;
 
@@ -2286,11 +2286,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -2299,7 +2299,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2346,11 +2346,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -2359,7 +2359,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2389,9 +2389,9 @@ namespace ns_BGSProcedureSit_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -2417,7 +2417,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -2443,9 +2443,9 @@ namespace ns_BGSProcedureSleep_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -2471,7 +2471,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -2792,8 +2792,8 @@ extern "C" void* IProcedureTreeExecState_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
-    void (__fastcall **vtable)(RefCounted*, uint32_t);
+struct BSPathingRequest {
+    void (__fastcall **vtable)(BSPathingRequest*, uint32_t);
     volatile long refCount;
 };
 
@@ -2801,14 +2801,14 @@ struct BGSProcedureSitSleepExecState {
     void* vtable;
     uint64_t pFurniture;
     uint64_t pActivateExecState;
-    RefCounted* ref18;
+    BSPathingRequest* ref18;
 };
 
 extern "C" BGSProcedureSitSleepExecState* BGSProcedureSitSleepExecState_scalar_deleting_dtor(BGSProcedureSitSleepExecState* self, uint32_t flags)
 {
     self->vtable = &BGSProcedureSitSleepExecState_vftable;
     BGSProcedureSitSleepExecState_RecycleChildren(self);
-    RefCounted* ref = self->ref18;
+    BSPathingRequest* ref = self->ref18;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             ref->vtable[0](ref, 1);
@@ -3113,34 +3113,34 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureSleepParamTypes_QTypeS()
 
 // @f4 0x140702000
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyLand_Release {
-struct RefCounted
+struct PathingRequestFlyLand
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyLand_Release(RefCounted* apObject)
+void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyLand_Release(PathingRequestFlyLand* apObject)
 {
-	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyLand_Release
 
 // @f4 0x140702020
 namespace ns_PathingRequestFlyLand_SetLandingRef {
-struct Object
+struct PathingRequestFlyLand
 {
     void PathingRequestFlyLand_SetLandingRef(const uint32_t& value);
 
     uint8_t unk00[0x160];
-    uint32_t value; // 0x160
+    uint32_t hLandingRef; // 0x160
 };
 
 // Sets the value.
-void Object::PathingRequestFlyLand_SetLandingRef(const uint32_t& value)
+void PathingRequestFlyLand::PathingRequestFlyLand_SetLandingRef(const uint32_t& value)
 {
-    this->value = value;
+    this->hLandingRef = value;
 }
 }   // namespace ns_PathingRequestFlyLand_SetLandingRef
 

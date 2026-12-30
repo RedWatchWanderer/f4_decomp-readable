@@ -200,7 +200,7 @@ struct Table
 
 bool BSTScatterTableKernel_GetAt_AnimationStanceDataSingleton(Table* table, void* entries, uint32_t hash, const uint64_t* key, void** out) throw();
 
-struct Owner
+struct AnimationStanceDataHelperSingleton
 {
     char pad00[0x10];
     Table table;              // 0x10
@@ -208,7 +208,7 @@ struct Owner
     bool AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph(const uint64_t* key, void** out);
 };
 
-bool Owner::AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph(const uint64_t* key, void** out)
+bool AnimationStanceDataHelperSingleton::AnimationStanceDataHelperSingleton_GetStanceDataForSubgraph(const uint64_t* key, void** out)
 {
     bool result;
     {

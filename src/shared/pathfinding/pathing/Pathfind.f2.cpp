@@ -16,7 +16,7 @@ struct Point {
     }
 };
 struct MeshInfo;
-struct PathLocation {
+struct BSPathingLocation {
     Point position; MeshInfo* mesh; void* world; void* cell; unsigned short triangle, flags;
 };
 struct Door { char referenceData[0xd0]; Point position; };
@@ -34,7 +34,7 @@ struct DoorResults {
 };
 class BSPathingLockData;
 struct TeleportDoorSearch {
-    char traversal[0x158]; void* origin[3]; PathLocation destination;
+    char traversal[0x158]; void* origin[3]; BSPathingLocation destination;
     unsigned char useTarget; void* target[2]; unsigned flags; float cost;
     BSPathingLockData* context; unsigned mode;
 };
@@ -45,25 +45,25 @@ struct BSNavmeshInfoSearch {
 };
 struct RouteManager;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-bool BSPathingLocation_ResolveNavMeshInfo(const PathLocation*);
+bool BSPathingLocation_ResolveNavMeshInfo(const BSPathingLocation*);
 void BSScrapNavmeshInfoPath_ctor(Route*);
 void BSTArray_dtor_BSTSmartPointer_BSPathingDoor(ScrapArray<NavLink*>*);
 void BSScrapArrayAllocator_Deallocate(ScrapArray<void*>*);
 void BSTArrayBase_dtor(unsigned*);
 bool BSPathing_BuildNavmeshInfoPathUsingPrecomputedPaths(RouteManager*, unsigned, const Point*, MeshInfo*, const Point*, MeshInfo*, Route*, unsigned);
-float BSPathing_ComputeApproxPathLengthFromInfoSearchResults(RouteManager*, const PathLocation*, const PathLocation*, const Route*);
+float BSPathing_ComputeApproxPathLengthFromInfoSearchResults(RouteManager*, const BSPathingLocation*, const BSPathingLocation*, const Route*);
 ObjectHandle* PathingDoor_QDoor(NavLink*, ObjectHandle*);
 void TeleportDoorSearch_ctor(TeleportDoorSearch*);
 void TeleportDoorSearch_dtor(TeleportDoorSearch*);
 void TeleportPath_ctor(DoorResults*);
 void TeleportPath_dtor(DoorResults*);
-bool TeleportDoorSearch_BuildNodePath(TeleportDoorSearch*, const PathLocation*, const PathLocation*, DoorResults*, unsigned, float, void*, unsigned);
+bool TeleportDoorSearch_BuildNodePath(TeleportDoorSearch*, const BSPathingLocation*, const BSPathingLocation*, DoorResults*, unsigned, float, void*, unsigned);
 ObjectHandle* TESObjectREFR_GetHandle(Door*, ObjectHandle*);
 void BSNavmeshInfoSearch_ctor(BSNavmeshInfoSearch*);
 void BSNavmeshInfoSearch_dtor(BSNavmeshInfoSearch*);
 void Pathing_GetPathingCell_TESObjectREFR(RouteManager*, Door*, AttachedData**);
-void BSPathingLocation_ctor_BSTSmartPointer(PathLocation*, const Point*, AttachedData**);
-void BSPathingLocation_dtor(PathLocation*);
+void BSPathingLocation_ctor_BSTSmartPointer(BSPathingLocation*, const Point*, AttachedData**);
+void BSPathingLocation_dtor(BSPathingLocation*);
 bool BSNavmeshInfoSearch_Pathfind(BSNavmeshInfoSearch*, unsigned, const Point*, MeshInfo*, const Point*, MeshInfo*, Route*, unsigned, bool);
 const Point* TESObjectREFR_GetLinkedDoorTeleportPosition(Door*);
 void* TESObjectREFR_GetTeleport(Door*);
@@ -79,7 +79,7 @@ static inline void clearRoute(Route& route) {
 }
 
 // Finds the next door on a route and optionally measures the distance to the destination.
-bool Pathing_FindFirstDoorToGoal(RouteManager* manager, const PathLocation* start, const PathLocation* end, void* context,
+bool Pathing_FindFirstDoorToGoal(RouteManager* manager, const BSPathingLocation* start, const BSPathingLocation* end, void* context,
                    ObjectHandle* outHandle, unsigned mode, float* distance) {
     outHandle->value = BSUntypedPointerHandle_21_5_hNull;
     bool found = false, searchDoors = true;
@@ -124,7 +124,7 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, const PathLocation* star
                     BSScrapNavmeshInfoPath_ctor(&route);
                     AttachedData* attached = 0;
                     Pathing_GetPathingCell_TESObjectREFR(manager, first, &attached);
-                    PathLocation atDoor;
+                    BSPathingLocation atDoor;
                     BSPathingLocation_ctor_BSTSmartPointer(&atDoor, &first->position, &attached);
                     AttachedData* held = attached;
                     if (held && !_InterlockedDecrement(&held->references))

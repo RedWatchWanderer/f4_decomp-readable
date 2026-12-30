@@ -152,8 +152,8 @@ BSExtraData* ExtraDataList_GetExtraData(class ExtraDataList* apList, uint8_t aeT
 class NavMesh;
 
 // Reasoned layout.
-struct NavMeshPortalData {
-    NavMeshPortalData(const NavMeshPortalData& arData) : pNavMesh(arData.pNavMesh), usTriangle(arData.usTriangle) {}
+struct NAVMESH_PORTAL {
+    NAVMESH_PORTAL(const NAVMESH_PORTAL& arData) : pNavMesh(arData.pNavMesh), usTriangle(arData.usTriangle) {}
 
     NavMesh* pNavMesh;    // 00
     uint16_t usTriangle;  // 08
@@ -162,10 +162,10 @@ struct NavMeshPortalData {
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class ExtraNavMeshPortal : public BSExtraData {
 public:
-    explicit ExtraNavMeshPortal(NavMeshPortalData aData) : BSExtraData(kExtraData_NavMeshPortal), kData(aData) {}
+    explicit ExtraNavMeshPortal(NAVMESH_PORTAL aData) : BSExtraData(kExtraData_NavMeshPortal), kData(aData) {}
     virtual ~ExtraNavMeshPortal();
 
-    NavMeshPortalData kData;  // 18
+    NAVMESH_PORTAL kData;  // 18
 };
 
 // src: PC_PDB_2019 (class and member names)

@@ -478,24 +478,24 @@ OBJECT_TYPE GetObjectType(const BGSStoryManagerEventNodeObjectFactory*)
 
 // @f4 0x1407f1d70
 namespace ns_BGSStoryManagerEventNode_QEvent {
-struct UnkObject {
+struct BGSStoryManagerEventNode {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pParent;
+    uint64_t pPrevSibling;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t Conditions;
+    uint64_t Children_pBuffer;
     uint64_t unk50;
     uint64_t unk58;
-    void* unk60;
+    void* pEvent;
 };
 
-void* BGSStoryManagerEventNode_QEvent(UnkObject* self) {
-    return self->unk60;
+void* BGSStoryManagerEventNode_QEvent(BGSStoryManagerEventNode* self) {
+    return self->pEvent;
 }
 }   // namespace ns_BGSStoryManagerEventNode_QEvent
 

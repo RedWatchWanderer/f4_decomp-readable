@@ -100,21 +100,21 @@ struct BSPointerHandle {
 };
 
 
-struct LocalCombatViewControllerGlance {
+struct CombatViewControllerGlance {
     char pad00[0x30];
-    BSPointerHandle hTarget;
+    BSPointerHandle hRef;
     AITimer Timer;
 };
 
-void CombatViewController_SaveGame(const LocalCombatViewControllerGlance* apThis, void* apSaveGameBuffer);
+void CombatViewController_SaveGame(const CombatViewControllerGlance* apThis, void* apSaveGameBuffer);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle& ahRef, TESObjectREFR*& aspOut);
 void BGSSaveGameBuffer_SaveFormID_TESForm(void* apSaveGameBuffer, const TESObjectREFR* apForm, uint32_t auiFlags);
 void AITimer_SaveGame(const AITimer* apTimer, void* apSaveGameBuffer);
 
-void CombatViewControllerGlance_SaveGame(const LocalCombatViewControllerGlance* apThis, void* apSaveGameBuffer) {
+void CombatViewControllerGlance_SaveGame(const CombatViewControllerGlance* apThis, void* apSaveGameBuffer) {
     CombatViewController_SaveGame(apThis, apSaveGameBuffer);
     {
-        BSPointerHandle hRef = apThis->hTarget;
+        BSPointerHandle hRef = apThis->hRef;
         TESObjectREFR* raw = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hRef, raw);
         NiPointer spRef;

@@ -2879,10 +2879,10 @@ BSHash::BSHash(const char* apString, HASHPROCESS aeProcess)
 
 // @f4 0x141b696a0
 namespace ns_BSHash_Create {
-struct FileNameHash { unsigned char unk00,unk01,unk02,unk03; unsigned int unk04; };
+struct BSHash { unsigned char unk00,unk01,unk02,unk03; unsigned int unk04; };
 extern "C" __declspec(dllimport) int __cdecl tolower(int);
 extern char HashFileExtensionStrings[6][10];
-void __cdecl BSHash_Create(const unsigned char* name, const unsigned char* extension, FileNameHash* out)
+void __cdecl BSHash_Create(const unsigned char* name, const unsigned char* extension, BSHash* out)
 {
     const unsigned char* p;
     unsigned int hash4;

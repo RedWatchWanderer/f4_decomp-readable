@@ -226,12 +226,12 @@ template <class T> struct RequestPtr {
       delete old;
   }
 };
-struct BGSProcessData {
-  Actor *pActor;
+struct BGSProcessParams {
+  Actor *rProcessingActor;
 };
 class BGSProcessContext {
 public:
-  BGSProcessData *pData;
+  BGSProcessParams *pData;
 };
 class IPackageDataAIWorldLocationHandle;
 class BGSProcedureTravelExecState {
@@ -260,7 +260,7 @@ extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *, const RequestPtr<B
 
 // src: PC_PDB_2019 0x140703940
 void BGSProcedureTravelExecState::ProcessNonHighFlight(BGSProcessContext &arContext) {
-  Actor *actor = arContext.pData->pActor;
+  Actor *actor = arContext.pData->rProcessingActor;
   RequestPtr<BSPathingRequest> spcurRequest;
   Actor_GetCurrentPathingRequest(actor, spcurRequest);
   if (spRequest.ptr && spRequest.ptr == spcurRequest.ptr) {
@@ -1008,12 +1008,12 @@ struct UnkArray
     BSTArrayBase base;
 };
 
-struct UnkList
+struct ParameterArray
 {
-    UnkList() { unk18 = false; }
+    ParameterArray() { bPointerMode = false; }
 
-    UnkArray unk00;
-    bool unk18;
+    UnkArray ParametersA;
+    bool bPointerMode;
 };
 
 class BGSProcedureBase
@@ -1030,7 +1030,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList unk08;
+    ParameterArray unk08;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

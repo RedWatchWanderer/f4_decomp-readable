@@ -125,7 +125,7 @@ void ActorMagicCaster::InterruptCastImpl(bool abRefund)
 // @f4 0x140c53360
 namespace ns_ActorMagicCaster_CheckCast {
 struct ActorValueInfo;
-struct EntryRecord;
+struct EffectItem;
 
 struct ActorValueOwner
 {
@@ -152,46 +152,46 @@ struct Actor : ActorHeader, ActorValueOwner
 {
 };
 
-struct ObjectReference
+struct MagicItem
 {
     uint8_t header[0x98];
-    EntryRecord** entries;
+    EffectItem** listOfEffects_pBuffer;
     uint64_t unknownA0;
-    uint32_t entryCount;
+    uint32_t listOfEffects_iSize;
 
     int32_t State()
     {
-        typedef int32_t (*Getter)(ObjectReference*);
+        typedef int32_t (*Getter)(MagicItem*);
         Getter** table = reinterpret_cast<Getter**>(this);
         return (*table)[0x338 / sizeof(Getter)](this);
     }
     int32_t Mode()
     {
-        typedef int32_t (*Getter)(ObjectReference*);
+        typedef int32_t (*Getter)(MagicItem*);
         Getter** table = reinterpret_cast<Getter**>(this);
         return (*table)[0x348 / sizeof(Getter)](this);
     }
     bool IsLocked()
     {
-        typedef bool (*Getter)(ObjectReference*);
+        typedef bool (*Getter)(MagicItem*);
         Getter** table = reinterpret_cast<Getter**>(this);
         return (*table)[0x388 / sizeof(Getter)](this);
     }
 };
 
-struct EntryTarget
+struct EffectSetting
 {
     uint8_t header[0xd0];
-    uint32_t flags;
+    uint32_t data_eArchetype;
     uint8_t unknownD4[0x20];
-    uint32_t ownerIndex;
+    uint32_t data_eDelivery;
 };
 
-struct EntryRecord
+struct EffectItem
 {
     uint64_t unknown00;
     uint64_t unknown08;
-    EntryTarget* target;
+    EffectSetting* pEffectSetting;
 };
 
 struct Settings
@@ -204,7 +204,7 @@ struct ActorMagicCaster
 {
     void* vtable;
     uint8_t unknown08[0x20];
-    ObjectReference* defaultReference;
+    MagicItem* defaultReference;
     int32_t requirementType;
     uint8_t unknown34[0x84];
     Actor* actor;
@@ -221,26 +221,26 @@ struct ActorMagicCaster
         return (*table)[0xb8 / sizeof(Getter)](this);
     }
 
-    bool CheckCast(ObjectReference* reference, bool useBonus, float* value, uint32_t* reason, bool useBase);
+    bool CheckCast(MagicItem* reference, bool useBonus, float* value, uint32_t* reason, bool useBase);
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
 
 bool PlayerCharacter_IsGodMode();
-ActorValueInfo* MagicUtilities_GetAssociatedResource(ObjectReference* reference, uint32_t slot);
-float MagicItem_GetCost(ObjectReference* reference, Actor* actor);
+ActorValueInfo* MagicUtilities_GetAssociatedResource(MagicItem* reference, uint32_t slot);
+float MagicItem_GetCost(MagicItem* reference, Actor* actor);
 float MagicFormulas_CalcDualCastCost(ActorValueOwner* owner, float value);
-bool MagicUtilities_UsesResourceWhileCasting(ObjectReference* reference, uint32_t slot);
-bool MagicUtilities_UsesResourceOnRelease(ObjectReference* reference, uint32_t slot);
-bool ActiveEffectFactory_CheckCast(ActorMagicCaster* caster, ObjectReference* reference, EntryRecord* entry, uint32_t* reason);
+bool MagicUtilities_UsesResourceWhileCasting(MagicItem* reference, uint32_t slot);
+bool MagicUtilities_UsesResourceOnRelease(MagicItem* reference, uint32_t slot);
+bool ActiveEffectFactory_CheckCast(ActorMagicCaster* caster, MagicItem* reference, EffectItem* entry, uint32_t* reason);
 uint8_t Actor_WhoIsCasting(Actor* actor);
 bool EffectArchetypes_IsFlagSet(uint32_t flags, uint32_t mask);
-uint32_t MagicUtilities_GetAssociatedResourceReason(ObjectReference* reference, uint32_t slot);
-bool Actor_IsInCastPowerList(Actor* actor, ObjectReference* reference);
+uint32_t MagicUtilities_GetAssociatedResourceReason(MagicItem* reference, uint32_t slot);
+bool Actor_IsInCastPowerList(Actor* actor, MagicItem* reference);
 Settings* BSTSingletonImplicit_ActorValue_QInstance();
 float MagicFormulas_GetWortcraftEffectStrength(float scalar);
 
-bool ActorMagicCaster::CheckCast(ObjectReference* reference, bool useBonus, float* value, uint32_t* reason, bool useBase)
+bool ActorMagicCaster::CheckCast(MagicItem* reference, bool useBonus, float* value, uint32_t* reason, bool useBase)
 {
     bool result = true;
     if (!IsInactive()) {
@@ -250,7 +250,7 @@ bool ActorMagicCaster::CheckCast(ObjectReference* reference, bool useBonus, floa
             result = false;
         } else {
             const bool unrestricted = actor == TESObjectREFR_pPlayerRefr && PlayerCharacter_IsGodMode();
-            ObjectReference* target = reference;
+            MagicItem* target = reference;
             if (!reference) {
                 target = defaultReference;
                 useBonus = UsesBonus();
@@ -296,8 +296,8 @@ bool ActorMagicCaster::CheckCast(ObjectReference* reference, bool useBonus, floa
             bool failed = false;
             if (scan) {
                 uint32_t failure = 0;
-                for (uint32_t i = 0; i < target->entryCount && !blocked; ++i) {
-                    EntryRecord* entry = target->entries[i];
+                for (uint32_t i = 0; i < target->listOfEffects_iSize && !blocked; ++i) {
+                    EffectItem* entry = target->listOfEffects_pBuffer[i];
                     if (!ActiveEffectFactory_CheckCast(this, reference, entry, &failure)) {
                         failed = true;
                         if (reason)
@@ -306,8 +306,8 @@ bool ActorMagicCaster::CheckCast(ObjectReference* reference, bool useBonus, floa
                     }
                     if (entry) {
                         const uint8_t mask = Actor_WhoIsCasting(actor);
-                        EntryTarget* entryTarget = entry->target;
-                        if (entryTarget->ownerIndex == 0 && EffectArchetypes_IsFlagSet(entryTarget->flags, 0x20))
+                        EffectSetting* entryTarget = entry->pEffectSetting;
+                        if (entryTarget->data_eDelivery == 0 && EffectArchetypes_IsFlagSet(entryTarget->data_eArchetype, 0x20))
                         {
                             const uint8_t bit = static_cast<uint8_t>(1 << slot);
                             blocked = (mask & static_cast<uint8_t>(~bit)) != 0;

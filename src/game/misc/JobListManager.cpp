@@ -442,26 +442,26 @@ void JobListManager_Trees()
 
 // @f4 0x140cbd450
 namespace ns_JobListManager_MainRenderAEnd {
-struct SnapshotPoint3 {
+struct NiPoint3 {
   float x;
   float y;
   float z;
 };
-struct ReferencePositionSnapshot {
-  SnapshotPoint3 position;
-  SnapshotPoint3 rotation;
-  uint32_t state;
-  void *parent;
-  void *context;
+struct ContextData {
+  NiPoint3 LookPos;
+  NiPoint3 LookDir;
+  uint32_t fZAngle;
+  void *pParentCell;
+  void *pWorldSpace;
 };
-static_assert(sizeof(ReferencePositionSnapshot) == 0x30,
+static_assert(sizeof(ContextData) == 0x30,
               "reference snapshot layout");
 extern void *pPlayer_2;
 extern void *BSTSingletonImplicit_MemoryLevelManager_QInstance();
 extern void MemoryLevelManager_CheckMemoryLevel(void *manager, bool enabled);
 extern bool Workshop_QEnabled();
-extern void Workshop_ContextData_ctor(ReferencePositionSnapshot *snapshot, void *reference);
-extern void Workshop_Update(ReferencePositionSnapshot *snapshot);
+extern void Workshop_ContextData_ctor(ContextData *snapshot, void *reference);
+extern void Workshop_Update(ContextData *snapshot);
 extern void BSThreadStagesManager_SetThreadStage(uint32_t operation);
 extern void Workshop_UpdateOffline();
 // src: reasoned — applies a reference-position snapshot when the active mode
@@ -469,7 +469,7 @@ extern void Workshop_UpdateOffline();
 void ApplyCurrentReferenceSnapshot() {
   MemoryLevelManager_CheckMemoryLevel(BSTSingletonImplicit_MemoryLevelManager_QInstance(), true);
   if (Workshop_QEnabled()) {
-    ReferencePositionSnapshot snapshot;
+    ContextData snapshot;
     Workshop_ContextData_ctor(&snapshot, pPlayer_2);
     Workshop_Update(&snapshot);
     BSThreadStagesManager_SetThreadStage(3);
@@ -503,11 +503,11 @@ void JobListManager_AsyncCollisionQuery()
 // @f4 0x140cbd4f0
 namespace ns_JobListManager_TESAnimations {
 // The four-field block passed to the two exchange routines.  src: reasoned name
-struct Params {
-    float a;      // +0x00
-    float b;      // +0x04
-    void* p1;     // +0x08
-    void* p2;     // +0x10
+struct RunAnimationsParams {
+    float fDeltaTime;      // +0x00
+    float fElapsedTime;      // +0x04
+    void* pAnimJobList;     // +0x08
+    void* pPostRenderJobList;     // +0x10
 };
 
 extern "C" float Main_fFrameAnimTime;
@@ -523,22 +523,22 @@ extern "C" void JobListManager_AsyncCollisionQuery();
 extern "C" char str_UI[];
 
 extern "C" void BSJobs_JobList_AddJob(void* entry, void* callback, int32_t zero, void* data);
-extern "C" void Projectile_Manager_Update_RunAnimationsParams(void* owner, Params* params);
-extern "C" void TES_RunAnimations(void* owner, Params* params);
+extern "C" void Projectile_Manager_Update_RunAnimationsParams(void* owner, RunAnimationsParams* params);
+extern "C" void TES_RunAnimations(void* owner, RunAnimationsParams* params);
 extern "C" void BSThreadStagesManager_SetThreadStage(int32_t eventId);
 
 // Fills the exchange parameters from the global table and runs the handlers.
 // src: reasoned name
 void JobListManager_TESAnimations(void)
 {
-    Params params = { Main_fFrameAnimTime, fCellAppTime };
+    RunAnimationsParams params = { Main_fFrameAnimTime, fCellAppTime };
 
     void** table = JobListManager_pJobListA;
-    params.p1 = table[JobListManager_ActorProcessJobListIndex];
-    params.p2 = table[JobListManager_DynamicJobListIndex];
+    params.pAnimJobList = table[JobListManager_ActorProcessJobListIndex];
+    params.pPostRenderJobList = table[JobListManager_DynamicJobListIndex];
 
-    BSJobs_JobList_AddJob(params.p1, &JobListManager_UIJob, 0, str_UI);
-    BSJobs_JobList_AddJob(params.p2, &JobListManager_AsyncCollisionQuery, 0, 0);
+    BSJobs_JobList_AddJob(params.pAnimJobList, &JobListManager_UIJob, 0, str_UI);
+    BSJobs_JobList_AddJob(params.pPostRenderJobList, &JobListManager_AsyncCollisionQuery, 0, 0);
 
     Projectile_Manager_Update_RunAnimationsParams(BSTSingletonSDMBase_pinstanceS_Projectile, &params);
     TES_RunAnimations(tes_2, &params);
@@ -2183,14 +2183,14 @@ extern "C" void* imp_CloseHandle;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* vtable;
-    void* handle;
+struct ManagerJL {
+    void* pJob;
+    void* JobsDone;
 };
 
-extern "C" Cls* JobListManager_ManagerJL_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" ManagerJL* JobListManager_ManagerJL_scalar_deleting_dtor(ManagerJL* self, uint32_t flags)
 {
-    CloseHandle(self->handle);
+    CloseHandle(self->JobsDone);
     BSJobs_JobList_dtor(self);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2204,14 +2204,14 @@ extern "C" Cls* JobListManager_ManagerJL_scalar_deleting_dtor(Cls* self, uint32_
 
 // @f4 0x140cbfb90
 namespace ns_JobListManager_ServingThread_scalar_deleting_dtor {
-struct Object;
+struct ServingThread;
 
-struct Object
+struct ServingThread
 {
     void* m0; // +0x0
     uint8_t pad8[0x50];
-    void* m58; // +0x58
-    void* m60; // +0x60
+    void* NewWork; // +0x58
+    void* WorkDone; // +0x60
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2223,11 +2223,11 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSThread_dtor(void*);
 
-void* JobListManager_ServingThread_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* JobListManager_ServingThread_scalar_deleting_dtor(ServingThread* apArg1, int apArg2)
 {
     apArg1->m0 = JobListManager_ServingThread_vftable;
-    CloseHandle(apArg1->m60);
-    CloseHandle(apArg1->m58);
+    CloseHandle(apArg1->WorkDone);
+    CloseHandle(apArg1->NewWork);
     BSTSingletonSDMBase_pinstanceS_JobListManager = 0;
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -2633,22 +2633,22 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiSlot) {
 namespace ns_JobListManager_ManagerJL_Run {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
 
-struct Thread;
-void BSJobs_JobList_Submit(Thread* thread, void* a, void* b); // signal
+struct ManagerJL;
+void BSJobs_JobList_Submit(ManagerJL* thread, void* a, void* b); // signal
 
-struct Thread
+struct ManagerJL
 {
     void JobListManager_ManagerJL_Run(); // stop and wait
 
-    void*  unk00;
-    void*  handle;               // 0x08
+    void*  pJob;
+    void*  JobsDone;               // 0x08
     void (**onStopped)(void*);   // 0x10
 };
 
-void Thread::JobListManager_ManagerJL_Run()
+void ManagerJL::JobListManager_ManagerJL_Run()
 {
     BSJobs_JobList_Submit(this, NULL, NULL);
-    WaitForSingleObjectEx(handle, 0xffffffff, 0);
+    WaitForSingleObjectEx(JobsDone, 0xffffffff, 0);
     if (onStopped)
     {
         (*onStopped)(NULL);
@@ -2672,24 +2672,24 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 // A worker thread with start/stop events.
-struct Worker
+struct ServingThread
 {
     void JobListManager_ServingThread_Stop(); // stop
 
     uint8_t       unk00[0x58];
-    void*         stopEvent;  // 0x58
-    void*         doneEvent;  // 0x60
+    void*         NewWork;  // 0x58
+    void*         WorkDone;  // 0x60
     uint8_t       unk68[4];
-    bool          stopping;   // 0x6c
-    bool          unk6D;
+    bool          bShutDown;   // 0x6c
+    bool          bProcessing;
     volatile bool running;    // 0x6e
 };
 
-void Worker::JobListManager_ServingThread_Stop()
+void ServingThread::JobListManager_ServingThread_Stop()
 {
-    WaitForSingleObjectEx(doneEvent, 0xffffffff, 0);
-    stopping = true;
-    SetEvent(stopEvent);
+    WaitForSingleObjectEx(WorkDone, 0xffffffff, 0);
+    bShutDown = true;
+    SetEvent(NewWork);
     while (running)
     {
         Sleep(0);
@@ -2716,7 +2716,7 @@ const DWORD infiniteWait = ~0ul;
 struct ThreadContext;
 extern ThreadContext BSGraphics_gRenderer;
 
-struct EventWorker
+struct ServingThread
 {
     enum Command
     {
@@ -2729,17 +2729,17 @@ struct EventWorker
     HANDLE workComplete;
     Command command;
     volatile bool stopRequested;
-    bool wakeRequested;
+    bool bProcessing;
     volatile bool running;
 };
 
 void BSSystemFileStreamer_SetThreadEventFlag(HANDLE* threadEvent);
 void BSGraphics_Renderer_SetContext(ThreadContext* context, void* threadState);
-void JobListManager_ServingThread_RunJobLists(EventWorker* worker);
-void JobListManager_ServingThread_DisplayLoadingScreen(EventWorker* worker);
+void JobListManager_ServingThread_RunJobLists(ServingThread* worker);
+void JobListManager_ServingThread_DisplayLoadingScreen(ServingThread* worker);
 void BSSystemFileStreamer_WaitInactive(DWORD timeout);
 
-DWORD JobListManager_ServingThread_ThreadProc(EventWorker* worker)
+DWORD JobListManager_ServingThread_ThreadProc(ServingThread* worker)
 {
     HANDLE threadEvent = CreateEventA(0, 0, 0, 0);
     BSSystemFileStreamer_SetThreadEventFlag(&threadEvent);
@@ -2752,10 +2752,10 @@ DWORD JobListManager_ServingThread_ThreadProc(EventWorker* worker)
         ResetEvent(worker->workComplete);
         switch (worker->command)
         {
-        case EventWorker::ProcessQueued:
+        case ServingThread::ProcessQueued:
             JobListManager_ServingThread_RunJobLists(worker);
             break;
-        case EventWorker::FlushQueued:
+        case ServingThread::FlushQueued:
             JobListManager_ServingThread_DisplayLoadingScreen(worker);
             break;
         }

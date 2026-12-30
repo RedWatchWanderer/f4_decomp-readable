@@ -432,8 +432,8 @@ void hknpCvxCompositeTimers::exportTimers(hkMonitorStream* stream)
 
 // @f4 0x1419d2140
 namespace ns_hknpCompositeCompositeTimers_exportTimers {
-struct Object;
-struct Object2;
+struct hknpCompositeCompositeTimers;
+struct hkMonitorStream;
 struct Object3;
 
 struct Object3
@@ -443,7 +443,7 @@ struct Object3
     uint64_t m10;
 };
 
-struct Object
+struct hknpCompositeCompositeTimers
 {
     uint8_t pad0[0x8];
     void* m8;
@@ -464,7 +464,7 @@ struct Object
     int m1a0;
 };
 
-struct Object2
+struct hkMonitorStream
 {
     uint8_t pad0[0x8];
     Object3* m8;
@@ -475,7 +475,7 @@ struct Object2
 extern const char str_Wt[];
 void hknpCvxCompositeKeysTimers_exportTimers(void*, void*);
 
-void hknpCompositeCompositeTimers_exportTimers(Object* apArg1, Object2* apArg2)
+void hknpCompositeCompositeTimers_exportTimers(hknpCompositeCompositeTimers* apArg1, hkMonitorStream* apArg2)
 {
     if (apArg1->m10 != 0)
     {
@@ -642,9 +642,9 @@ void hknpCollideTimers::clear(bool enabled)
 
 // @f4 0x1419d24c0
 namespace ns_hknpCollideTimers_exportTimers {
-struct Object;
+struct hknpCollideTimers;
 
-struct Object
+struct hknpCollideTimers
 {
     uint8_t pad0[0xa8];
     unsigned char ma8; // +0xa8
@@ -653,17 +653,17 @@ struct Object
     uint8_t padd9[0x18f];
     unsigned char m268; // +0x268
     uint8_t pad269[0x1a7];
-    unsigned char m410; // +0x410
+    unsigned char m_enabled; // +0x410
 };
 
-void hknpCvxCvxDetectorTimers_exportTimers(Object*, void*);
+void hknpCvxCvxDetectorTimers_exportTimers(hknpCollideTimers*, void*);
 void hknpSdfDetectorTimers_exportTimers(void*, void*);
 void hknpCvxCompositeTimers_exportTimers(void*, void*);
 void hknpCompositeCompositeTimers_exportTimers(void*, void*);
 
-void hknpCollideTimers_exportTimers(Object* apArg1, void* apArg2)
+void hknpCollideTimers_exportTimers(hknpCollideTimers* apArg1, void* apArg2)
 {
-    if (apArg1->m410 != 0)
+    if (apArg1->m_enabled != 0)
     {
         hknpCvxCvxDetectorTimers_exportTimers(apArg1, apArg2);
         hknpSdfDetectorTimers_exportTimers(&apArg1->ma8, apArg2);

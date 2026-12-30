@@ -665,7 +665,7 @@ public:
   } *impl;
   void getAllDeclaredMemberInfo(hkArrayBase<MemberInfo> &) const;
 };
-struct Indenter {
+struct Context {
   hkArray<char> text;
   int spaces;
   void push();
@@ -675,7 +675,7 @@ struct Indenter {
   }
 };
 extern const char str_empty_56[], str_empty_57[], str_s_class[];
-void Context_writeClass(Indenter &indent, const hkDataClass &klass,
+void Context_writeClass(Context &indent, const hkDataClass &klass,
                    hkOstream &stream) {
   klass.impl->getVersion();
   int version = klass.impl->getVersion();

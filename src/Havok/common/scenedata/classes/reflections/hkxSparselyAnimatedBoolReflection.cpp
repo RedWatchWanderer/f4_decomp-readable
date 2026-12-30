@@ -74,16 +74,16 @@ hkArrayBase_hkBool_ctor::hkArrayBase_hkBool_ctor()
 
 // @f4 0x141ab8680
 namespace ns_hkxSparselyAnimatedBool_ctor {
-struct Object;
+struct hkxSparselyAnimatedBool;
 
-struct Object
+struct hkxSparselyAnimatedBool
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkxSparselyAnimatedBool_vftable[];
 
-Object* hkxSparselyAnimatedBool_ctor(Object* apArg1)
+hkxSparselyAnimatedBool* hkxSparselyAnimatedBool_ctor(hkxSparselyAnimatedBool* apArg1)
 {
     apArg1->m0 = hkxSparselyAnimatedBool_vftable;
     return apArg1;
@@ -92,19 +92,19 @@ Object* hkxSparselyAnimatedBool_ctor(Object* apArg1)
 
 // @f4 0x141ab8690
 namespace ns_hkxSparselyAnimatedBool_dtor {
-struct Object;
+struct hkxSparselyAnimatedBool;
 struct Object2;
 
-struct Object
+struct hkxSparselyAnimatedBool
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
-    void* m20; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
+    void* m_bools_m_data; // +0x10
+    int m_bools_m_size; // +0x18
+    int m_bools_m_capacityAndFlags; // +0x1c
+    void* m_times_m_data; // +0x20
+    int m_times_m_size; // +0x28
+    int m_times_m_capacityAndFlags; // +0x2c
 };
 
 struct Object2
@@ -119,24 +119,24 @@ struct Object2
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hkxSparselyAnimatedBool_dtor(Object* apArg1)
+void* hkxSparselyAnimatedBool_dtor(hkxSparselyAnimatedBool* apArg1)
 {
-    int value = apArg1->m2c;
-    apArg1->m28 = 0;
+    int value = apArg1->m_times_m_capacityAndFlags;
+    apArg1->m_times_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m20, (value & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_times_m_data, (value & 0x3fffffff) * 4);
     }
-    apArg1->m20 = 0;
-    apArg1->m2c = 0x80000000;
-    int value2 = (&apArg1->m1c)[0];
-    apArg1->m18 = 0;
+    apArg1->m_times_m_data = 0;
+    apArg1->m_times_m_capacityAndFlags = 0x80000000;
+    int value2 = (&apArg1->m_bools_m_capacityAndFlags)[0];
+    apArg1->m_bools_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m10, value2 & 0x3fffffff);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_bools_m_data, value2 & 0x3fffffff);
     }
-    apArg1->m10 = 0;
-    (&apArg1->m1c)[0] = 0x80000000;
+    apArg1->m_bools_m_data = 0;
+    (&apArg1->m_bools_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

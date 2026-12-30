@@ -215,9 +215,9 @@ struct ContextSave
     uint32_t old;
 };
 
-struct ScrapBuffer
+struct AutoScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
 
@@ -282,8 +282,8 @@ int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
 bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void    TESForm_LoadVMData(TESRegion* form, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
-void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    TESForm_LoadSoundTagComponent(TESRegion* form, TESFile* file);
 void    TESRegionPointList_LoadPoints(TESRegionData* data, TESFile* file);
@@ -325,9 +325,9 @@ bool TESRegion::Load(TESFile* file)
         case 0x44494445:
             {
                 ContextSave context(0x62);
-                ScrapBuffer buffer;
+                AutoScrapBuffer buffer;
                 MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-                char* text = buffer.data;
+                char* text = buffer.pPtr;
                 TESFile_GetChunkData_uint(file, text, file->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -552,7 +552,7 @@ public:
 	void SetHasBorderRegion(bool a_arg);
 };
 
-class FormListener
+class TESRegionData
 {
 public:
 	virtual void Unk00();
@@ -560,10 +560,10 @@ public:
 	virtual void OnFormInit(TESForm* a_form);  // 10
 };
 
-struct ListenerNode
+struct TESRegionDataList
 {
-	FormListener* item;   // 00
-	ListenerNode* next;   // 08
+	TESRegionData* m_item;   // 00
+	TESRegionDataList* m_pkNext;   // 08
 };
 
 struct GameState
@@ -1090,7 +1090,7 @@ extern GameState* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void* TESForm_AddCompileIndex(uint32_t* a_formID, void* a_file);
 TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
-class Form : public TESForm
+class TESRegion : public TESForm
 {
 public:
 	void TESRegion_InitItemImpl();
@@ -1100,15 +1100,15 @@ public:
 	bool IsDeleted() const { return ((flags >> 3) & 1) != 0; }
 	bool IsFlag6() const { return ((flags >> 6) & 1) != 0; }
 
-	ListenerNode* listeners;  // 20
-	uint64_t unk28;           // 28
+	TESRegionDataList* pDataList;  // 20
+	uint64_t pPointLists;           // 28
 	union {
 		uint32_t worldSpaceID;
-		TESWorldSpace* worldSpace;
+		TESWorldSpace* pWorldSpace;
 	};                        // 30
 };
 
-void Form::TESRegion_InitItemImpl()
+void TESRegion::TESRegion_InitItemImpl()
 {
 	if (IsDeleted())
 		return;
@@ -1116,12 +1116,12 @@ void Form::TESRegion_InitItemImpl()
 	TESForm_AddCompileIndex(&formID, TESForm_GetFile(-1));
 	TESWorldSpace* resolved = dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(formID));
 	if (resolved) {
-		worldSpace = resolved;
+		pWorldSpace = resolved;
 		if (IsFlag6() && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->shuttingDown)
 			resolved->SetHasBorderRegion(true);
 	}
-	for (ListenerNode* node = listeners; node && node->item; node = node->next)
-		node->item->OnFormInit(this);
+	for (TESRegionDataList* node = pDataList; node && node->m_item; node = node->m_pkNext)
+		node->m_item->OnFormInit(this);
 	TESForm_SetInitialized(true);
 }
 }   // namespace ns_TESRegion_InitItemImpl
@@ -1134,14 +1134,14 @@ extern "C" void* TESRegionDataList_Find(void* self, int type);
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flag);
 extern "C" void* TESWeatherList_GetWeatherOfType(void* self, int value);
 
-struct Cls {
+struct TESRegion {
     uint8_t unk00[0x20];
-    void* ptr20;
+    void* pDataList;
 };
 
-extern "C" void* TESRegion_GetWeatherOfType(Cls* self, int value)
+extern "C" void* TESRegion_GetWeatherOfType(TESRegion* self, int value)
 {
-    void* p = self->ptr20;
+    void* p = self->pDataList;
     if (p != nullptr) {
         void* obj = TESRegionDataList_Find(p, 3);
         void* result = RTDynamicCast(obj, nullptr, &TESRegionData_RTTI_Type_Descriptor, &TESRegionDataWeather_RTTI_Type_Descriptor, 0);
@@ -1165,32 +1165,32 @@ ListEntry* TESRegionDataList_Find(EntryList* list, uint32_t type);
 bool TESWeatherList_UsesWeather(void* data, void* candidate);
 void* TESWeatherList_GetRandomWeather(void* data);
 
-struct Selector {
+struct TESRegion {
     void TESRegion_SetCurrentWeather(void* candidate);
 
     uint8_t unk00[0x20];
-    EntryList* list;
+    EntryList* pDataList;
     uint8_t unk28[0x10];
-    void* current;
+    void* pCurrentWeather;
 };
 
 // Selects the candidate when the type-3 entry accepts it, else that entry's default.
-void Selector::TESRegion_SetCurrentWeather(void* candidate) {
-    if (list) {
-        ListEntry* entry = TESRegionDataList_Find(list, 3);
+void TESRegion::TESRegion_SetCurrentWeather(void* candidate) {
+    if (pDataList) {
+        ListEntry* entry = TESRegionDataList_Find(pDataList, 3);
         if (entry && TESWeatherList_UsesWeather(entry->data, candidate)) {
-            current = candidate;
+            pCurrentWeather = candidate;
             return;
         }
     }
     void* result = 0;
-    if (list) {
-        ListEntry* entry = TESRegionDataList_Find(list, 3);
+    if (pDataList) {
+        ListEntry* entry = TESRegionDataList_Find(pDataList, 3);
         if (entry) {
             result = TESWeatherList_GetRandomWeather(entry->data);
         }
     }
-    current = result;
+    pCurrentWeather = result;
 }
 }   // namespace ns_TESRegion_SetCurrentWeather
 
@@ -1202,10 +1202,10 @@ struct Inner
     char sub[1];            // 0x10
 };
 
-struct Child
+struct TESRegion
 {
     char pad00[0x20];
-    void* child;            // 0x20
+    void* pDataList;            // 0x20
 
     void* TESRegion_SelectWeather();
 };
@@ -1213,11 +1213,11 @@ struct Child
 Inner* TESRegionDataList_Find(void* child, uint32_t type);
 void* TESWeatherList_GetRandomWeather(void* sub);
 
-void* Child::TESRegion_SelectWeather()
+void* TESRegion::TESRegion_SelectWeather()
 {
-    if (child)
+    if (pDataList)
     {
-        Inner* inner = TESRegionDataList_Find(child, 3);
+        Inner* inner = TESRegionDataList_Find(pDataList, 3);
         if (inner)
             return TESWeatherList_GetRandomWeather(inner->sub);
     }
@@ -1255,16 +1255,16 @@ struct Node
     Node* unknown008;
 };
 
-struct Object
+struct TESRegion
 {
     uint8_t unknown000[0x28];
-    Node* unknown028;
+    Node* pPointLists;
 };
 
-float TESRegion_GetRegionMaxX(Object* object)
+float TESRegion_GetRegionMaxX(TESRegion* object)
 {
     float best = real_ff7fffff;
-    for (Node* node = object->unknown028; node; node = node->unknown008) {
+    for (Node* node = object->pPointLists; node; node = node->unknown008) {
         void* entry = node->unknown000;
         if (!entry)
             break;
@@ -1286,14 +1286,14 @@ struct Node {
     Node* next;
 };
 
-struct Cls {
+struct TESRegion {
     uint8_t unk00[0x28];
-    Node* head;
+    Node* pPointLists;
 };
 
-extern "C" float TESRegion_GetRegionMaxY(Cls* self)
+extern "C" float TESRegion_GetRegionMaxY(TESRegion* self)
 {
-    Node* node = self->head;
+    Node* node = self->pPointLists;
     float best = real_ff7fffff;
     if (node != nullptr) {
         do {
@@ -1686,15 +1686,15 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
-class CombatValueNode
+class TESRegionPointList
 {
 public:
-    virtual CombatValueNode* TESRegionPointList_scalar_deleting_dtor(unsigned int a_flags);
+    virtual TESRegionPointList* TESRegionPointList_scalar_deleting_dtor(unsigned int a_flags);
 
     void TESRegionPointList_dtor();
 };
 
-CombatValueNode* CombatValueNode::TESRegionPointList_scalar_deleting_dtor(unsigned int a_flags)
+TESRegionPointList* TESRegionPointList::TESRegionPointList_scalar_deleting_dtor(unsigned int a_flags)
 {
     TESRegionPointList_dtor();
     if (a_flags & 1) {
@@ -1842,9 +1842,9 @@ void* BSSimpleList_TESRegionPointList_GetNext(UnkObject* self) {
 
 // @f4 0x14028c1b0
 namespace ns_TESRegionDataWeather_GetRandomWeather {
-struct Object;
+struct TESRegionDataWeather;
 
-struct Object
+struct TESRegionDataWeather
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -1852,7 +1852,7 @@ struct Object
 
 void TESWeatherList_GetRandomWeather(void*);
 
-void TESRegionDataWeather_GetRandomWeather(Object* apArg1)
+void TESRegionDataWeather_GetRandomWeather(TESRegionDataWeather* apArg1)
 {
     TESWeatherList_GetRandomWeather(&apArg1->m10);
 }
@@ -1860,16 +1860,16 @@ void TESRegionDataWeather_GetRandomWeather(Object* apArg1)
 
 // @f4 0x14028c1c0
 namespace ns_TESRegion_GetRegionDataList {
-struct UnkObject {
+struct TESRegion {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pDataList;
 };
 
-void* TESRegion_GetRegionDataList(UnkObject* self) {
-    return self->unk20;
+void* TESRegion_GetRegionDataList(TESRegion* self) {
+    return self->pDataList;
 }
 }   // namespace ns_TESRegion_GetRegionDataList
 
@@ -1883,25 +1883,25 @@ void* TESDataHandler_GetRegionDataManager(Obj* self) { return self->m_value; }
 
 // @f4 0x14028c1e0
 namespace ns_TESRegion_GetRegionPointLists {
-struct UnkObject {
+struct TESRegion {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+    uint64_t pDataList;
+    void* pPointLists;
 };
 
-void* TESRegion_GetRegionPointLists(UnkObject* self) {
-    return self->unk28;
+void* TESRegion_GetRegionPointLists(TESRegion* self) {
+    return self->pPointLists;
 }
 }   // namespace ns_TESRegion_GetRegionPointLists
 
 // @f4 0x14028c1f0
 namespace ns_TESRegionDataWeather_GetWeatherOfType {
-struct Object;
+struct TESRegionDataWeather;
 
-struct Object
+struct TESRegionDataWeather
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -1909,7 +1909,7 @@ struct Object
 
 void TESWeatherList_GetWeatherOfType(void*);
 
-void TESRegionDataWeather_GetWeatherOfType(Object* apArg1)
+void TESRegionDataWeather_GetWeatherOfType(TESRegionDataWeather* apArg1)
 {
     TESWeatherList_GetWeatherOfType(&apArg1->m10);
 }
@@ -1917,18 +1917,18 @@ void TESRegionDataWeather_GetWeatherOfType(Object* apArg1)
 
 // @f4 0x14028c200
 namespace ns_TESRegion_GetWorldSpace {
-struct UnkObject {
+struct TESRegion {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+    uint64_t pDataList;
+    uint64_t pPointLists;
+    void* pWorldSpace;
 };
 
-void* TESRegion_GetWorldSpace(UnkObject* self) {
-    return self->unk30;
+void* TESRegion_GetWorldSpace(TESRegion* self) {
+    return self->pWorldSpace;
 }
 }   // namespace ns_TESRegion_GetWorldSpace
 

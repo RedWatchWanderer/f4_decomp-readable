@@ -1155,13 +1155,13 @@ struct ConstructorState
     : topExp(top), unk78(0), unk80(0), pc(codePc), unk108(0) {}
 };
 
-struct StructTypeInfo
+struct StructProto
 {
   uint8_t pad00[0x14];
-  uint16_t id;
+  uint16_t m_protoIndex;
 };
 
-struct CodeGenState
+struct CodeGenerator
 {
   uint8_t pad00[0x28];
   int32_t flag28;
@@ -1169,23 +1169,23 @@ struct CodeGenState
   uint8_t ctorStates[0x470];
   ConstructorState *currentCtor;
   uint8_t pad4c8[0x8e50];
-  StructTypeInfo *structType;
+  StructProto *structType;
 };
 
-extern ExpDescription *hkbInternal_hks_CodeGenerator_getTopExp(CodeGenState *);
-extern uint32_t hkbInternal_hks_CodeGenerator_appendCodeABC(CodeGenState *, uint32_t, int32_t, int32_t, int32_t);
-extern uint32_t hkbInternal_hks_CodeGenerator_appendCodeABx(CodeGenState *, uint32_t, int32_t, uint32_t);
-extern void hkbInternal_hks_CodeGenerator_fixExpressionToNextRegister(CodeGenState *, ExpDescription *);
+extern ExpDescription *hkbInternal_hks_CodeGenerator_getTopExp(CodeGenerator *);
+extern uint32_t hkbInternal_hks_CodeGenerator_appendCodeABC(CodeGenerator *, uint32_t, int32_t, int32_t, int32_t);
+extern uint32_t hkbInternal_hks_CodeGenerator_appendCodeABx(CodeGenerator *, uint32_t, int32_t, uint32_t);
+extern void hkbInternal_hks_CodeGenerator_fixExpressionToNextRegister(CodeGenerator *, ExpDescription *);
 extern ConstructorState *hkbInternal_hks_HksDynamicVector_increment_ConstructorState(void *);
 
 inline void *operator new(size_t, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 
-void hkbInternal_hks_CodeGenerator_onConstructorStart(CodeGenState *self)
+void hkbInternal_hks_CodeGenerator_onConstructorStart(CodeGenerator *self)
 {
   if (self->flag28 != 0 && self->structType != 0) {
     uint32_t pc = hkbInternal_hks_CodeGenerator_appendCodeABC(self, 0x4b, 0, 0, 0);
-    hkbInternal_hks_CodeGenerator_appendCodeABx(self, 0x4c, 0, self->structType->id);
+    hkbInternal_hks_CodeGenerator_appendCodeABx(self, 0x4c, 0, self->structType->m_protoIndex);
     ConstructorState *state = hkbInternal_hks_HksDynamicVector_increment_ConstructorState(self->ctorStates);
     if (state != 0) {
       new (state) ConstructorState(hkbInternal_hks_CodeGenerator_getTopExp(self), pc);

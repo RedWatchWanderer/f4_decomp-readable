@@ -18,26 +18,26 @@ namespace ns_NiSegment_LoadBinary {
 struct Arg;
 
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
 
 // An object with a member at +0xc.  src: reasoned name
-struct Owner {
+struct NiSegment {
     char unknown000[0xc];
-    Member member;
+    NiPoint3 m_kDirection;
 
     void NiSegment_LoadBinary(Arg* arg);
 };
 
-void NiPoint3_LoadBinary(Owner* owner, Arg* arg);
-void NiPoint3_LoadBinary(Member* member, Arg* arg);
+void NiPoint3_LoadBinary(NiSegment* owner, Arg* arg);
+void NiPoint3_LoadBinary(NiPoint3* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::NiSegment_LoadBinary(Arg* arg)
+void NiSegment::NiSegment_LoadBinary(Arg* arg)
 {
     NiPoint3_LoadBinary(this, arg);
-    NiPoint3_LoadBinary(&member, arg);
+    NiPoint3_LoadBinary(&m_kDirection, arg);
 }
 }   // namespace ns_NiSegment_LoadBinary
 
@@ -46,25 +46,25 @@ namespace ns_NiSegment_SaveBinary {
 struct Arg;
 
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
 
 // An object with a member at +0xc.  src: reasoned name
-struct Owner {
+struct NiSegment {
     char unknown000[0xc];
-    Member member;
+    NiPoint3 m_kDirection;
 
     void NiSegment_SaveBinary(Arg* arg);
 };
 
-void NiPoint3_SaveBinary(Owner* owner, Arg* arg);
-void NiPoint3_SaveBinary(Member* member, Arg* arg);
+void NiPoint3_SaveBinary(NiSegment* owner, Arg* arg);
+void NiPoint3_SaveBinary(NiPoint3* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::NiSegment_SaveBinary(Arg* arg)
+void NiSegment::NiSegment_SaveBinary(Arg* arg)
 {
     NiPoint3_SaveBinary(this, arg);
-    NiPoint3_SaveBinary(&member, arg);
+    NiPoint3_SaveBinary(&m_kDirection, arg);
 }
 }   // namespace ns_NiSegment_SaveBinary

@@ -268,9 +268,9 @@ LockpickingMenu::~LockpickingMenu()
 namespace ns_LockpickingMenu_ProcessMessage {
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct LockMenuMessage {
+struct UIMessage {
     char unknown[0x10];
-    uint32_t type;
+    uint32_t eType;
 };
 
 struct ScopedLockMenuMemory {
@@ -288,16 +288,16 @@ struct ScopedLockMenuMemory {
 };
 
 struct LockpickingMenu {
-    int ProcessMessage(LockMenuMessage* message);
+    int ProcessMessage(UIMessage* message);
 };
 
 void LockpickingMenu_CreateSweetSpot(LockpickingMenu* menu) throw();
-int IMenu_ProcessMessage(LockpickingMenu* menu, LockMenuMessage* message) throw();
+int IMenu_ProcessMessage(LockpickingMenu* menu, UIMessage* message) throw();
 
-int LockpickingMenu::ProcessMessage(LockMenuMessage* message)
+int LockpickingMenu::ProcessMessage(UIMessage* message)
 {
     ScopedLockMenuMemory memory;
-    switch (message->type) {
+    switch (message->eType) {
     case 1:
         LockpickingMenu_CreateSweetSpot(this);
         return 0;
@@ -363,16 +363,16 @@ class BSFixedString;
 class LockpickingMenu;
 
 // src: modding community (ButtonEvent: slot 2 gives the control name; +0x24 marks it handled, the value at +0x38)
-class LockpickingButtonEvent {
+class ThumbstickEvent {
 public:
     virtual void v00();
     virtual void v01();
     virtual const BSFixedString* v02();
 
     uint8_t unk08[0x1c];
-    uint32_t handled;   // 24
+    uint32_t eHandled;   // 24
     uint8_t unk28[0x10];
-    float value;        // 38
+    float fXValue;        // 38
 };
 
 // src: RTTI (LockpickingMenu's input handler base at +0x10)
@@ -394,19 +394,19 @@ void LockpickingMenu_RotateLockInputHelper(LockpickingMenu* menu, float value); 
 // src: RTTI (slot 4 of LockpickingMenu's vtable for its input handler at +0x10); the function's name is not known.
 // Rotates the lock by the cubed thumbstick value (scaled by speed and frame time) for the rotate control, or turns the
 // pick for the pick control, and marks the event handled.
-void LockpickingMenu_HandleEvent_ThumbstickEvent(LockpickingInputHandler* handler, LockpickingButtonEvent* event)
+void LockpickingMenu_HandleEvent_ThumbstickEvent(LockpickingInputHandler* handler, ThumbstickEvent* event)
 {
     if (!reinterpret_cast<LockpickingInputHandlerView*>(handler)->unk1A2 &&
         *reinterpret_cast<const void* const*>(event->v02()) == strRotatePick) {
-        float value = event->value;
+        float value = event->fXValue;
         LockpickingMenu_RotateLockpick(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), value * value * value * fPickRotationSpeed_uValue_str * appTimer_fRealTimeDelta);
-        event->handled = 2;
+        event->eHandled = 2;
         return;
     }
     if (*reinterpret_cast<const void* const*>(event->v02()) == strRotateLock) {
-        LockpickingMenu_RotateLockInputHelper(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), event->value);
+        LockpickingMenu_RotateLockInputHelper(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), event->fXValue);
     }
-    event->handled = 2;
+    event->eHandled = 2;
 }
 }   // namespace ns_LockpickingMenu_HandleEvent_ThumbstickEvent
 
@@ -465,16 +465,16 @@ class BSFixedString;
 class LockpickingMenu;
 
 // src: modding community (ButtonEvent: slot 2 gives the control name; +0x24 marks it handled, the value at +0x38)
-class LockpickingButtonEvent {
+class ButtonEvent {
 public:
     virtual void v00();
     virtual void v01();
     virtual const BSFixedString* v02();
 
     uint8_t unk08[0x1c];
-    uint32_t handled;   // 24
+    uint32_t eHandled;   // 24
     uint8_t unk28[0x10];
-    float value;        // 38
+    float fValue;        // 38
 };
 
 // src: RTTI (LockpickingMenu's input handler base at +0x10)
@@ -482,16 +482,16 @@ class LockpickingInputHandler;
 
 extern const void* strRotateLock;   // the control handled here (a BSFixedString)
 void LockpickingMenu_RotateLockInputHelper(LockpickingMenu* menu, float value);                                   // turns the pick
-bool IMenu_ShouldHandleEvent(LockpickingInputHandler* handler, LockpickingButtonEvent* event);       // the base check
-void IMenu_HandleEvent(LockpickingInputHandler* handler, LockpickingButtonEvent* event);       // the base handling
+bool IMenu_ShouldHandleEvent(LockpickingInputHandler* handler, ButtonEvent* event);       // the base check
+void IMenu_HandleEvent(LockpickingInputHandler* handler, ButtonEvent* event);       // the base handling
 
 // src: RTTI (slot 8 of LockpickingMenu's vtable for its input handler at +0x10); the function's name is not known.
 // For its control, turns the pick by the event's value and marks the event handled; other events go to the base.
-void LockpickingMenu_HandleEvent_ButtonEvent(LockpickingInputHandler* handler, LockpickingButtonEvent* event)
+void LockpickingMenu_HandleEvent_ButtonEvent(LockpickingInputHandler* handler, ButtonEvent* event)
 {
     if (*reinterpret_cast<const void* const*>(event->v02()) == strRotateLock) {
-        LockpickingMenu_RotateLockInputHelper(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), event->value);
-        event->handled = 2;
+        LockpickingMenu_RotateLockInputHelper(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), event->fValue);
+        event->eHandled = 2;
         return;
     }
     if (IMenu_ShouldHandleEvent(handler, event)) {
@@ -540,7 +540,7 @@ bool LockpickingMenu_OnButtonEventRelease(char* self, char* arEventName)
 
 // @f4 0x14129d2b0
 namespace ns_LockpickingMenu_CleanupMenu {
-struct Object;
+struct LockpickingMenu;
 
 struct Member168_Object
 {
@@ -552,20 +552,20 @@ struct Member170_Object
 	char data[0x28];
 };
 
-struct Member198_Object
+struct BSSoundHandle
 {
 	char data[0x18];
 };
 
-struct Object
+struct LockpickingMenu
 {
 	char pad00[0x168];
-	Member168_Object k168;
-	Member170_Object k170;
-	Member198_Object k198;
-	unsigned char u1b0;
+	Member168_Object hLockModel;
+	Member170_Object hPickModel;
+	BSSoundHandle hPickTensionSound;
+	unsigned char bModelsInit;
 	char pad1b1[0x2];
-	unsigned char u1b3;
+	unsigned char bMenuCleanedUp;
 };
 
 extern unsigned int LockpickingMenu_uiPickDamageRumbleID_S;
@@ -580,15 +580,15 @@ unsigned __int64 Interface3D_Renderer_GetByName(unsigned __int64);
 void Interface3D_Renderer_Release(unsigned __int64);
 void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void*, unsigned int);
 
-void LockpickingMenu_CleanupMenu(Object* apThis)
+void LockpickingMenu_CleanupMenu(LockpickingMenu* apThis)
 {
-	if (!apThis->u1b3)
+	if (!apThis->bMenuCleanedUp)
 	{
 	Rumble_ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, 0.0f);
 	Rumble_ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, 0.0f);
 	unsigned __int64 lockpickingMode = HUDMode_QLockpickingMode();
 	SendHUDMessage_PopHudMode(lockpickingMode);
-	BSSoundHandle_Release(&apThis->k198, 1);
+	BSSoundHandle_Release(&apThis->hPickTensionSound, 1);
 	unsigned __int64 lockpickingMenu3D = InterfaceStrings_QLockpickingMenu3D();
 	unsigned __int64 byName = Interface3D_Renderer_GetByName(lockpickingMenu3D);
 	if (byName)
@@ -596,13 +596,13 @@ void LockpickingMenu_CleanupMenu(Object* apThis)
 	Interface3D_Renderer_Release(byName);
 	}
 	LockpickingMenu_eLockLevel_S = 9;
-	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&apThis->k170, 0);
-	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&apThis->k168, 0);
-	apThis->u1b0 = 0;
-	apThis->u1b3 = 1;
+	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&apThis->hPickModel, 0);
+	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&apThis->hLockModel, 0);
+	apThis->bModelsInit = 0;
+	apThis->bMenuCleanedUp = 1;
 	return;
 	}
-	apThis->u1b3 = 1;
+	apThis->bMenuCleanedUp = 1;
 }
 }   // namespace ns_LockpickingMenu_CleanupMenu
 
@@ -723,21 +723,21 @@ extern float real_3f800000;
 
 void NiControllerSequence_Activate(void* p, int a, bool b, float d, float e, long long f, bool g);
 
-struct ItemTarget
+struct LockpickingMenu
 {
     char pad0[0x120];
-    void* p120;
+    void* pLockAnimManager;
     char pad128[0x30];
-    void* p158;
-    void* p160;
+    void* pCurrPickAnim;
+    void* pCurrLockAnim;
     char pad168[0x18];
-    int i180;
-    int i184;
+    int fCurrPickAnimElapsedSecs;
+    int fCurrLockAnimElapsedSecs;
     char pad188[0x29];
-    bool b1b1;
+    bool bAnimating;
 };
 
-void LockpickingMenu_PlayAnimation(ItemTarget* self, void* key, void* obj)
+void LockpickingMenu_PlayAnimation(LockpickingMenu* self, void* key, void* obj)
 {
     if (!key)
         return;
@@ -746,17 +746,17 @@ void LockpickingMenu_PlayAnimation(ItemTarget* self, void* key, void* obj)
 
     NiControllerSequence_Activate(obj, 0, true, real_3f800000, 0.0f, 0, false);
 
-    if (key == self->p120)
+    if (key == self->pLockAnimManager)
     {
-        self->p160 = obj;
-        self->i184 = 0;
+        self->pCurrLockAnim = obj;
+        self->fCurrLockAnimElapsedSecs = 0;
     }
     else
     {
-        self->p158 = obj;
-        self->i180 = 0;
+        self->pCurrPickAnim = obj;
+        self->fCurrPickAnimElapsedSecs = 0;
     }
-    self->b1b1 = true;
+    self->bAnimating = true;
 }
 }   // namespace ns_LockpickingMenu_PlayAnimation
 
@@ -819,23 +819,23 @@ extern "C" void NiControllerSequence_SetPhase(void* self, float phase, bool imme
 extern "C" void NiAVObject_Update(void* target, const void* request);
 extern const float fLockMaxAngle_uValue_str;
 
-struct Seq
+struct NiControllerSequence
 {
     char   pad[0x48];
-    float  start;
-    float  end;
+    float  m_fBeginKeyTime;
+    float  m_fEndKeyTime;
 };
 struct Forwarder
 {
     char   pad[0x20];
     void*  target;
 };
-struct Menu
+struct LockpickingMenu
 {
     char       pad[0x130];
-    Seq*       seq;
+    NiControllerSequence*       pLockRotateAnim;
     char       pad2[0x168 - 0x138];
-    Forwarder* forwarder;
+    Forwarder* hLockModel;
 };
 struct Request
 {
@@ -845,11 +845,11 @@ struct Request
     uint32_t f18;
 };
 
-void LockpickingMenu_RotateLockModel(Menu* self, float angle)
+void LockpickingMenu_RotateLockModel(LockpickingMenu* self, float angle)
 {
-    if (!self->forwarder || !self->forwarder->target)
+    if (!self->hLockModel || !self->hLockModel->target)
         return;
-    Seq* seq = self->seq;
+    NiControllerSequence* seq = self->pLockRotateAnim;
     Request req;
     *(float*)((char*)&req + 0x00) = 0.0f;
     *(uint64_t*)((char*)&req + 0x08) = 0;
@@ -858,9 +858,9 @@ void LockpickingMenu_RotateLockModel(Menu* self, float angle)
     if (!seq)
         return;
     float ratio = angle / fLockMaxAngle_uValue_str;
-    float phase = (seq->end - seq->start) * ratio + seq->start;
+    float phase = (seq->m_fEndKeyTime - seq->m_fBeginKeyTime) * ratio + seq->m_fBeginKeyTime;
     NiControllerSequence_SetPhase(seq, phase, false);
-    NiAVObject_Update(self->forwarder->target, &req);
+    NiAVObject_Update(self->hLockModel->target, &req);
 }
 }   // namespace ns_LockpickingMenu_RotateLockModel
 
@@ -889,9 +889,9 @@ public:
   char refState[0xe0 - sizeof(TESForm)];
   TESBoundObject *pObjectReference;
 };
-struct PrisonData {
+struct TESFaction {
   char pad[0xa0];
-  unsigned short usCount;
+  unsigned short CrimeData_Crimevalues_iEscapeCrimeGold;
 };
 class Actor : public TESObjectREFR {
 public:
@@ -901,7 +901,7 @@ class PlayerCharacter : public Actor {
 public:
   void SetEscaping(bool abFlag, bool abEscaped) throw();
   char playerState[0xa28 - sizeof(Actor)];
-  PrisonData *pPrison;
+  TESFaction *pPrison;
 };
 class ProcessLists {
 public:
@@ -968,7 +968,7 @@ bool LockpickingMenu::CheckForLockpickingCrime() {
       BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kLockpickingCrimeChance, pPlayer_2, &lockInstance, &fchance);
       if (!(BSRandom::Float0To1() >= fchance)) {
         PlayerCharacter *pPlayer = pPlayer_2;
-        if (pPlayer->pPrison && pPlayer->pPrison->usCount > 0) {
+        if (pPlayer->pPrison && pPlayer->pPrison->CrimeData_Crimevalues_iEscapeCrimeGold > 0) {
           pPlayer->SetEscaping(true, false);
         } else {
           pPlayer->TrespassAlarm(LockpickingMenu_pLockTarget_S, pOwner, -1);
@@ -1033,15 +1033,15 @@ EventSource* LocksPicked_QEventSource()
 // @f4 0x14129edf0
 namespace ns_LocksPicked_NotifyOfLockPicked {
 // An empty tag object.
-struct Tag {
+struct Event {
 };
 // Get the target.
 void* LocksPicked_QEventSource();
-void BSTEventSource_LocksPicked_Event_Notify(void* target, const Tag& tag);
+void BSTEventSource_LocksPicked_Event_Notify(void* target, const Event& tag);
 
 void LocksPicked_NotifyOfLockPicked()
 {
-    BSTEventSource_LocksPicked_Event_Notify(LocksPicked_QEventSource(), Tag());
+    BSTEventSource_LocksPicked_Event_Notify(LocksPicked_QEventSource(), Event());
 }
 }   // namespace ns_LocksPicked_NotifyOfLockPicked
 

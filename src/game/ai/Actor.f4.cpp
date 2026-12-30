@@ -1566,11 +1566,11 @@ struct Unknown_Ref {
     Unknown_Data* data;
 };
 
-class Unknown;
+class Actor;
 
 // What the visit at 0x140dd6f10 hands to its callback.
 struct Unknown_Context {
-    Unknown* owner;
+    Actor* owner;
     Unknown_Ref* first;
     Unknown_Ref* second;
 };
@@ -1583,7 +1583,7 @@ class LocalUnknown;
 void AIProcess_ForEachEquippedItem_lambda_345806c1(LocalUnknown* target, uint8_t kind, Unknown_Visitor* visitor);
 
 // The owner; the class is not identified yet.
-class Unknown {
+class Actor {
 public:
     virtual void Unk000();
     virtual void Unk008();
@@ -1788,7 +1788,7 @@ public:
     virtual void Unk640();
     virtual void Unk648(bool unk);
 
-    uint64_t unk008;
+    uint64_t SourceFiles;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
@@ -1810,19 +1810,19 @@ public:
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
-    uint64_t unk0b8;
+    uint64_t pParentCell;
     uint64_t unk0c0;
     uint64_t unk0c8;
     uint64_t unk0d0;
     uint64_t unk0d8;
-    uint64_t unk0e0;
+    uint64_t data_pObjectReference;
     uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint32_t unk130;
@@ -1867,14 +1867,14 @@ public:
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk288;
     uint64_t unk290;
-    uint64_t unk298;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk2a0;
     uint64_t unk2a8;
-    uint64_t unk2b0;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk2b8;
     uint64_t unk2c0;
     uint64_t unk2c8;
@@ -1882,21 +1882,21 @@ public:
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
-    LocalUnknown* unk300;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    LocalUnknown* pCurrentProcess;
 
     void Actor_UpdateWeaponState();
 };
 
 // Notifies itself of states 1 and 4, then visits the object at 0x300 with both of its references.
-void Unknown::Actor_UpdateWeaponState()
+void Actor::Actor_UpdateWeaponState()
 {
     uint32_t state = (unk134 >> 1) & 7;
     if (state == 1 || state == 4) {
         Unk648(state == 1);
     }
-    if (unk300) {
+    if (pCurrentProcess) {
         Unknown_Ref first(*Unk508(true));
         Unknown_Ref second(*Unk508(false));
         Unknown_Context context;
@@ -1905,7 +1905,7 @@ void Unknown::Actor_UpdateWeaponState()
         context.second = &second;
         Unknown_Visitor visitor;
         visitor.context = &context;
-        AIProcess_ForEachEquippedItem_lambda_345806c1(unk300, 0x2B, &visitor);
+        AIProcess_ForEachEquippedItem_lambda_345806c1(pCurrentProcess, 0x2B, &visitor);
     }
 }
 }   // namespace ns_Actor_UpdateWeaponState
@@ -3615,13 +3615,13 @@ public:
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arManager) const;
 };
 
-struct LoadedRefData
+struct LOADED_REF_DATA
 {
-    void* pReserved00;
-    void* pReserved08;
-    void* pReserved10;
+    void* HandleList;
+    void* m_spData3D;
+    void* pCurrentWaterType;
     void* pReserved18;
-    uint16_t usFlags;
+    uint16_t iFlags;
 };
 
 class TESObjectREFR : public TESForm,
@@ -3636,7 +3636,7 @@ public:
     bool Get3D(BSScrapArray<NiAVObject*>& arObjects) const;
 
     void* pReserved50[20];
-    LoadedRefData* pLoadedData;
+    LOADED_REF_DATA* pLoadedData;
 };
 
 class hknpBSWorld
@@ -3739,7 +3739,7 @@ bool Actor::DetachHavok(NiAVObject* ap3d)
         }
 
         if (pLoadedData)
-            pLoadedData->usFlags &= 0xfffe;
+            pLoadedData->iFlags &= 0xfffe;
     }
 
     if (p3D)
@@ -5209,44 +5209,44 @@ struct ScopedReadLock {
     }
 };
 
-struct Inner100 {
+struct ExtraDataList {
     uint8_t unk00[8];
     uint8_t sub8[0x18];
     BSReadWriteLock lock20;
 };
 
-struct ObjD7eb20 {
+struct Actor {
     uint8_t unk00[0x48];
     uint8_t sub48[0xb8];
-    Inner100* inner100;
+    ExtraDataList* spExtraList;
     uint8_t unk108[0x2c];
     uint32_t flags134;
     uint8_t unk138[0x1c8];
-    void* ptr300;
+    void* pCurrentProcess;
 };
 
 extern bool IAnimationGraphManagerHolder_HasAnimationGraphManager(void* sub48);
 extern bool AIProcess_CurrentlyLoadingWeaponSet(void* p300);
 extern bool AIProcess_IsItemEquipQueued(void* p300);
-extern bool ActorUtils_InCanUseForCombatFurniture(ObjD7eb20* self);
-extern void AIProcess_SetWeaponBonesCulled(void* p300, ObjD7eb20* self, uint8_t a, uint32_t b);
-extern bool AIProcess_RequestLoadAnimationsForWeaponChange(void* p300, ObjD7eb20* self);
-extern void Actor_PollItemEquip(ObjD7eb20* self, uint8_t flag);
+extern bool ActorUtils_InCanUseForCombatFurniture(Actor* self);
+extern void AIProcess_SetWeaponBonesCulled(void* p300, Actor* self, uint8_t a, uint32_t b);
+extern bool AIProcess_RequestLoadAnimationsForWeaponChange(void* p300, Actor* self);
+extern void Actor_PollItemEquip(Actor* self, uint8_t flag);
 extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
-extern void ExtraAnimGraphPreload_ReloadWeaponGraph(void* e, ObjD7eb20* self);
+extern void ExtraAnimGraphPreload_ReloadWeaponGraph(void* e, Actor* self);
 
 // src: PC_PDB_2019 0x140d7eb20
-void LocalFn(ObjD7eb20* self, uint8_t flag) {
-    if (!self->ptr300 || !IAnimationGraphManagerHolder_HasAnimationGraphManager(self->sub48)) {
+void LocalFn(Actor* self, uint8_t flag) {
+    if (!self->pCurrentProcess || !IAnimationGraphManagerHolder_HasAnimationGraphManager(self->sub48)) {
         return;
     }
-    if (flag && !AIProcess_CurrentlyLoadingWeaponSet(self->ptr300) && !AIProcess_IsItemEquipQueued(self->ptr300) &&
+    if (flag && !AIProcess_CurrentlyLoadingWeaponSet(self->pCurrentProcess) && !AIProcess_IsItemEquipQueued(self->pCurrentProcess) &&
         !ActorUtils_InCanUseForCombatFurniture(self) && (self->flags134 & 0xe) != 0xa) {
-        AIProcess_SetWeaponBonesCulled(self->ptr300, self, 1, 2);
+        AIProcess_SetWeaponBonesCulled(self->pCurrentProcess, self, 1, 2);
     }
-    bool b = AIProcess_RequestLoadAnimationsForWeaponChange(self->ptr300, self);
+    bool b = AIProcess_RequestLoadAnimationsForWeaponChange(self->pCurrentProcess, self);
     Actor_PollItemEquip(self, !b);
-    Inner100* inner = self->inner100;
+    ExtraDataList* inner = self->spExtraList;
     void* e;
     {
         ScopedReadLock guard(&inner->lock20);
@@ -11960,15 +11960,15 @@ struct ScopedReadLock {
     }
 };
 
-struct Inner100 {
+struct ExtraDataList {
     uint8_t unk00[8];
     uint8_t sub8[0x18];
     BSReadWriteLock lock20;
 };
 
-struct EntryD87950 {
+struct ExtraDismemberedLimbs {
     uint8_t unk00[0x1c];
-    uint8_t b1c;
+    uint8_t bEaten;
 };
 
 struct ObjD87950 {
@@ -11998,32 +11998,32 @@ struct ObjD87950 {
     virtual void v190(); virtual void v191();
     virtual bool vfn600(uint32_t a);
     uint8_t unk08[0xf8];
-    Inner100* inner100;
+    ExtraDataList* inner100;
 };
 
 extern bool BaseExtraList_HasExtra(void* sub, uint8_t key);
-extern void* ExtraDataList_AddDismembermentExtra(Inner100* inner);
-extern EntryD87950* ExtraDataList_GetDismembermentExtra(Inner100* inner);
+extern void* ExtraDataList_AddDismembermentExtra(ExtraDataList* inner);
+extern ExtraDismemberedLimbs* ExtraDataList_GetDismembermentExtra(ExtraDataList* inner);
 
 // src: PC_PDB_2019 0x140d87950
 void LocalFn(ObjD87950* self, uint8_t val) {
     if (!self->vfn600(0)) {
         return;
     }
-    Inner100* inner = self->inner100;
+    ExtraDataList* inner = self->inner100;
     bool b;
     {
         ScopedReadLock guard(&inner->lock20);
         b = BaseExtraList_HasExtra(inner->sub8, 0x5c);
     }
-    EntryD87950* e;
+    ExtraDismemberedLimbs* e;
     if (!b) {
-        e = (EntryD87950*)ExtraDataList_AddDismembermentExtra(self->inner100);
+        e = (ExtraDismemberedLimbs*)ExtraDataList_AddDismembermentExtra(self->inner100);
         self->vfn68(0x20000);
     } else {
         e = ExtraDataList_GetDismembermentExtra(self->inner100);
     }
-    e->b1c = val;
+    e->bEaten = val;
 }
 }   // namespace ns_Actor_SetHasBeenEaten
 
@@ -12468,14 +12468,14 @@ namespace ns_Actor_CollectPickNodes {
 class NiAVObject;
 struct ExtraDataList;
 
-struct ScrapAllocator;
-void BSTObjectArenaScrapAllocBase_ctor(ScrapAllocator* allocator);
+struct BSTObjectArenaScrapAllocBase;
+void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase* allocator);
 
 // The allocator an arena takes its pages from; set up by the engine's own code.
-struct ScrapAllocator {
-    ScrapAllocator() { BSTObjectArenaScrapAllocBase_ctor(this); }
+struct BSTObjectArenaScrapAllocBase {
+    BSTObjectArenaScrapAllocBase() { BSTObjectArenaScrapAllocBase_ctor(this); }
 
-    void* heap;
+    void* pScrapHeap;
 };
 
 struct NodeArena;
@@ -12494,7 +12494,7 @@ struct NodeArena {
     NodeArena() : head(0), tail(&head), free(0), position(), last(0), size(0) {}
     ~NodeArena() { BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor(this); }
 
-    ScrapAllocator allocator;
+    BSTObjectArenaScrapAllocBase allocator;
     void* head;
     void** tail;
     void* free;
@@ -15132,7 +15132,7 @@ struct ModelEntry
 };
 
 // Q14: stand-in for BSModelDB::DBTraits::ArgsType (two 32-bit LOD fields, 6 option bits, ctor/dtor).
-struct LoadArgs
+struct ArgsType
 {
     uint32_t uiLODFadeMult;
     uint32_t uiLoadLevel;
@@ -15142,7 +15142,7 @@ struct LoadArgs
     uint8_t bFlag3 : 1;
     uint8_t bFlag4 : 1;
     uint8_t bFlag5 : 1;
-    LoadArgs(uint32_t auiLODFadeMult = 0)
+    ArgsType(uint32_t auiLODFadeMult = 0)
         : uiLODFadeMult(auiLODFadeMult)
         , uiLoadLevel(0)
         , bFlag0(1)
@@ -15153,7 +15153,7 @@ struct LoadArgs
         , bFlag5(1)
     {
     }
-    ~LoadArgs() {}
+    ~ArgsType() {}
 };
 
 struct QueueEntry
@@ -15165,7 +15165,7 @@ struct QueueEntry
 void BSResource_EntryQueue_Push_NiNode(QueueEntry* apQueue, ModelEntry* apEntry);
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(ModelEntry* apEntry);
 bool BSModelDB_GetCached(const char* apName, ModelEntry** appEntry);
-int BSModelDB_Demand_BSResource(const char* apName, ModelEntry** appEntry, const LoadArgs& arArgs);
+int BSModelDB_Demand_BSResource(const char* apName, ModelEntry** appEntry, const ArgsType& arArgs);
 
 struct ModelQueue
 {
@@ -15432,7 +15432,7 @@ void Actor::DoCommand(TESObjectREFR* apRef)
         NiAVObject* pModel = 0;
         if (BSModelDB_GetCached(TESObject_GetModelFileName(pItem, 0), &handle.entry))
             pModel = handle.entry->pModel;
-        if (!pModel && BSModelDB_Demand_BSResource(TESObject_GetModelFileName(pItem, 0), &handle.entry, LoadArgs(7)) == 0 && handle.entry)
+        if (!pModel && BSModelDB_Demand_BSResource(TESObject_GetModelFileName(pItem, 0), &handle.entry, ArgsType(7)) == 0 && handle.entry)
             pModel = handle.entry->pModel;
         if (pModel)
             QueueAttachDogObject((ENUM_FORM_ID)apRef->pObjectReference->cFormType, pModel, pItem);
@@ -25435,9 +25435,9 @@ void BSReadWriteLock_UnlockRead(void* lock);
 void BGSPerkRankArray_ForEachPerk(void* target, void* value);
 void Perks_ForEachPerk(void* object, void* value);
 
-struct LockField
+struct BSReadWriteLock
 {
-    uint32_t data;
+    uint32_t uiWriterThread;
 };
 
 struct ScopedLock
@@ -25462,24 +25462,24 @@ struct SubObject
     void* field188;
 };
 
-struct Owner
+struct Actor
 {
     char unk00[0xe0];
-    SubObject* subObject;
+    SubObject* data_pObjectReference;
     char unke8[0x338];
-    void* ptr420;
+    void* pPerks;
     char unk428[0xc];
-    LockField lock;
+    BSReadWriteLock PerkArrayLock;
 };
 
-void Actor_ForEachPerk(Owner* self, void* value)
+void Actor_ForEachPerk(Actor* self, void* value)
 {
-    ScopedLock scopedLock(&self->lock);
+    ScopedLock scopedLock(&self->PerkArrayLock);
 
-    BGSPerkRankArray_ForEachPerk(&self->subObject->field188, value);
+    BGSPerkRankArray_ForEachPerk(&self->data_pObjectReference->field188, value);
 
-    if (self->ptr420 != 0)
-        Perks_ForEachPerk(self->ptr420, value);
+    if (self->pPerks != 0)
+        Perks_ForEachPerk(self->pPerks, value);
 }
 }   // namespace ns_Actor_ForEachPerk
 
@@ -25495,28 +25495,28 @@ struct ScopedWriteLock {
     ~ScopedWriteLock() { if (lock) BSReadWriteLock_UnlockWrite(lock); }
 };
 
-struct SubDa6400 {
+struct Perks {
     uint64_t q0;
     uint64_t q8;
     uint64_t q10;
-    SubDa6400() : q0(0), q8(0), q10(0) {}
+    Perks() : q0(0), q8(0), q10(0) {}
 };
 
-struct MsgDa6400 {
+struct PerkValueChangedEvent {
     uint16_t w0;
     uint16_t pad2;
     uint32_t id4;
     void* p8;
     uint8_t b10;
-    MsgDa6400(uint16_t w, uint32_t id, void* p, uint8_t b) : w0(w), id4(id), p8(p), b10(b) {}
+    PerkValueChangedEvent(uint16_t w, uint32_t id, void* p, uint8_t b) : w0(w), id4(id), p8(p), b10(b) {}
 };
 
-struct ObjDa6400 {
+struct Actor {
     uint8_t unk00[0x28];
-    uint32_t flags28;
+    uint32_t m_uiRefCount;
     uint8_t unk2c[0x19c];
     uint8_t sub1c8[0x258];
-    SubDa6400* p420;
+    Perks* pPerks;
     uint8_t unk428[0xc];
     BSReadWriteLock lock434;
 };
@@ -25526,18 +25526,18 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern void MemoryManager_UpdateInitState(void* mm, uint32_t* pId);
 extern void* MemoryManager_Allocate(void* mm, size_t sz, uint32_t align, uint8_t flag);
-extern void Perks_AddTemporaryPerk(SubDa6400* sub, ObjDa6400* self, void* arg2);
-extern void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* pOut, ObjDa6400* self);
-extern void BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(void* sub, MsgDa6400* msg);
+extern void Perks_AddTemporaryPerk(Perks* sub, Actor* self, void* arg2);
+extern void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* pOut, Actor* self);
+extern void BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(void* sub, PerkValueChangedEvent* msg);
 
 // src: PC_PDB_2019 0x140da6400
-void LocalFn(ObjDa6400* self, void* arg2) {
+void LocalFn(Actor* self, void* arg2) {
     ScopedWriteLock guard(&self->lock434);
-    if (!self->p420) {
+    if (!self->pPerks) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        SubDa6400* mem = (SubDa6400*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        Perks* mem = (Perks*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, 0);
         if (mem) {
             mem->q0 = 0;
             mem->q8 = 0;
@@ -25545,18 +25545,18 @@ void LocalFn(ObjDa6400* self, void* arg2) {
         } else {
             mem = 0;
         }
-        self->p420 = mem;
+        self->pPerks = mem;
     }
-    Perks_AddTemporaryPerk(self->p420, self, arg2);
+    Perks_AddTemporaryPerk(self->pPerks, self, arg2);
     uint32_t id;
-    if ((self->flags28 & 0x3ff) == 0) {
+    if ((self->m_uiRefCount & 0x3ff) == 0) {
         id = BSUntypedPointerHandle_21_5_hNull;
     } else {
         uint32_t tmp;
         BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp, self);
         id = tmp;
     }
-    MsgDa6400 msg(0, id, arg2, 1);
+    PerkValueChangedEvent msg(0, id, arg2, 1);
     BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(self->sub1c8, &msg);
 }
 }   // namespace ns_Actor_AddTemporaryPerk
@@ -28021,45 +28021,45 @@ struct AvoidArray
     volatile long iRefCount;
 };
 
-struct Request
+struct BSPathingRequest
 {
     char Unk00[0x98];
-    AvoidArray* spAvoidNodeArray;
+    AvoidArray* Restrictions_spAvoidNodeArray;
 };
 
 struct Ref
 {
-    Request* pPtr;
+    BSPathingRequest* pPtr;
 };
 
 struct Mover;
 struct Ref;
 bool BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(AvoidArray* p);
 
-struct LocalActor
+struct Actor
 {
     char Unk000[0x300];
     void* pCurrentProcess;
 };
 
-Mover* Actor_GetCurrentActorMover(LocalActor* self);
+Mover* Actor_GetCurrentActorMover(Actor* self);
 bool ActorMover_SetGoal_BSTSmartPointer(Mover* mover, const Ref& req);
 
-bool Actor_SetPathfindingGoal_BSTSmartPointer(LocalActor* self, const Ref& aspPathingRequest)
+bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor* self, const Ref& aspPathingRequest)
 {
     Scope scope(0x4a);
     if (aspPathingRequest.pPtr && self->pCurrentProcess)
     {
-        AvoidArray* p = aspPathingRequest.pPtr->spAvoidNodeArray;
+        AvoidArray* p = aspPathingRequest.pPtr->Restrictions_spAvoidNodeArray;
         if (p)
             _InterlockedIncrement(&p->iRefCount);
-        Request* req = aspPathingRequest.pPtr;
-        AvoidArray* old = req->spAvoidNodeArray;
+        BSPathingRequest* req = aspPathingRequest.pPtr;
+        AvoidArray* old = req->Restrictions_spAvoidNodeArray;
         if (old != p)
         {
             if (p)
                 _InterlockedIncrement(&p->iRefCount);
-            req->spAvoidNodeArray = p;
+            req->Restrictions_spAvoidNodeArray = p;
             if (old)
                 BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(old);
         }
@@ -28556,21 +28556,21 @@ bool Actor::IsOnWaterTriangle() const {
 namespace ns_Actor_IsOnInvalidTriangle {
 extern const float real_42800000;   // 64.0f
 
-struct Location;
-void BSPathingLocation_dtor(Location* location);
+struct BSPathingLocation;
+void BSPathingLocation_dtor(BSPathingLocation* location);
 
 // A navmesh location (0x30 bytes); its destructor is out of line.
-struct Location
+struct BSPathingLocation
 {
     char pad00[0x28];
-    uint16_t triangle;           // 0x28: 0xffff when not on a navmesh
+    uint16_t usTriangle;           // 0x28: 0xffff when not on a navmesh
     char pad2a[6];
 
-    ~Location() { BSPathingLocation_dtor(this); }
+    ~BSPathingLocation() { BSPathingLocation_dtor(this); }
 };
 
 // Search parameters (0x18 bytes).
-struct SearchParams
+struct FindTriangleForLocationFilter
 {
     char data[0x18];
 };
@@ -28589,10 +28589,10 @@ struct NavMesh
 };
 
 // A triangle reference: navmesh and triangle index.
-struct TriangleRef
+struct BSFastNavmeshTriLocation
 {
-    NavMesh* navMesh;  // 0x00
-    uint16_t index;              // 0x08
+    NavMesh* pNavMesh;  // 0x00
+    uint16_t usTriangle;              // 0x08
     char pad0a[0x16];
 };
 
@@ -28600,16 +28600,16 @@ struct Actor;
 
 struct LocationFinder
 {
-    Location Pathing_MakePathingLocation_Actor(Actor* actor);
+    BSPathingLocation Pathing_MakePathingLocation_Actor(Actor* actor);
 };
 
 extern LocationFinder* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 uint8_t Actor_GetTraversalFlags(Actor* actor);
-void FindTriangleForLocationTraversableFilter_ctor(SearchParams* params, uint8_t flags, float minDistance, float maxDistance);
-Location BSPathingLocation_ctor_FindTriangleForLocationFilter(void* position, const Location& start, const SearchParams& params);
-bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(Location* location, const SearchParams& params);
-bool BSPathingLocation_GetFastNavMeshTriLocation(Location* location, TriangleRef* triangle);
+void FindTriangleForLocationTraversableFilter_ctor(FindTriangleForLocationFilter* params, uint8_t flags, float minDistance, float maxDistance);
+BSPathingLocation BSPathingLocation_ctor_FindTriangleForLocationFilter(void* position, const BSPathingLocation& start, const FindTriangleForLocationFilter& params);
+bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(BSPathingLocation* location, const FindTriangleForLocationFilter& params);
+bool BSPathingLocation_GetFastNavMeshTriLocation(BSPathingLocation* location, BSFastNavmeshTriLocation* triangle);
 
 struct Process
 {
@@ -28632,15 +28632,15 @@ bool Actor::Actor_IsOnInvalidTriangle()
     bool result = false;
     if ((uint8_t)(process->flags >> 11) & 1)
     {
-        Location current = BSTSingletonSDMBase_pinstanceS_Pathing->Pathing_MakePathingLocation_Actor(this);
-        if (current.triangle == 0xffff)
+        BSPathingLocation current = BSTSingletonSDMBase_pinstanceS_Pathing->Pathing_MakePathingLocation_Actor(this);
+        if (current.usTriangle == 0xffff)
         {
-            SearchParams params;
+            FindTriangleForLocationFilter params;
             FindTriangleForLocationTraversableFilter_ctor(&params, Actor_GetTraversalFlags(this) & 0xef, 0.0f, real_42800000);
-            Location nearest = BSPathingLocation_ctor_FindTriangleForLocationFilter(position, current, params);
-            TriangleRef triangle;
+            BSPathingLocation nearest = BSPathingLocation_ctor_FindTriangleForLocationFilter(position, current, params);
+            BSFastNavmeshTriLocation triangle;
             if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&nearest, params) && BSPathingLocation_GetFastNavMeshTriLocation(&nearest, &triangle))
-                result = triangle.navMesh->triangles[triangle.index].flags & 1;
+                result = triangle.pNavMesh->triangles[triangle.usTriangle].flags & 1;
         }
     }
     return result;
@@ -29349,23 +29349,23 @@ BSContainer::ForEachResult Actor::OnNewPath(const MovementMessageNewPath& arNewP
 
 // @f4 0x140db1db0
 namespace ns_Actor_OnPathComplete {
-struct Target_140db1db0;
+struct BSPathingRequest;
 
-struct Manager_140db1db0
+struct MovementControllerNPC
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
-    virtual Target_140db1db0* unk18(void* key) = 0;
+    virtual BSPathingRequest* unk18(void* key) = 0;
 };
 
-struct Target_140db1db0
+struct BSPathingRequest
 {
     virtual void unk00(uint32_t flags) = 0;
     virtual uint32_t unk08() = 0;
     virtual void unk10() = 0;
-    virtual void unk18(Target_140db1db0** target) = 0;
-    uint32_t refCount;
+    virtual void unk18(BSPathingRequest** target) = 0;
+    uint32_t uiRefCount;
 };
 
 struct Ref_140db1db0
@@ -29373,24 +29373,24 @@ struct Ref_140db1db0
     Ref_140db1db0() : object(0) {}
     ~Ref_140db1db0()
     {
-        Target_140db1db0* held = object;
-        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0)
+        BSPathingRequest* held = object;
+        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0)
             held->unk00(1);
     }
-    Target_140db1db0* object;
+    BSPathingRequest* object;
 };
 
-struct Arg_140db1db0
+struct MovementMessagePathComplete
 {
     uint64_t unk00;
     uint64_t unk08;
-    Target_140db1db0* target;
+    BSPathingRequest* spRequest;
 };
 
-struct Self_140db1db0
+struct Actor
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -29412,19 +29412,19 @@ struct Self_140db1db0
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t pParentCell;
     uint64_t unkc0;
     uint64_t unkc8;
     uint64_t unkd0;
     uint64_t unkd8;
-    uint64_t unke0;
+    uint64_t data_pObjectReference;
     uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint32_t flags;
@@ -29469,14 +29469,14 @@ struct Self_140db1db0
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk288;
     uint64_t unk290;
-    uint64_t unk298;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk2a0;
     uint64_t unk2a8;
-    uint64_t unk2b0;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk2b8;
     uint64_t unk2c0;
     uint64_t unk2c8;
@@ -29484,12 +29484,12 @@ struct Self_140db1db0
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    Manager_140db1db0* manager;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    uint64_t pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    MovementControllerNPC* spMovementController;
 };
 
 extern char IMovementSetWarp_TypeString;
@@ -29501,22 +29501,22 @@ uint32_t PathingRequestFlyTakeOff_GetClassType();
 uint32_t PathingRequestFlyHover_GetClassType();
 uint32_t PathingRequestFlyLand_GetClassType();
 uint32_t PathingRequestFlyAction_GetClassType();
-void Actor_StartFlight(Self_140db1db0* self, int mode);
-void Actor_StopHover(Self_140db1db0* self);
-void Actor_StartHover(Self_140db1db0* self);
-void Actor_StopFlight(Self_140db1db0* self, int mode);
-void Actor_StartFlightActionEntry(Self_140db1db0* self);
-void BSPathEventManager_TriggerEvents(void* global, Target_140db1db0* target, bool flag);
+void Actor_StartFlight(Actor* self, int mode);
+void Actor_StopHover(Actor* self);
+void Actor_StartHover(Actor* self);
+void Actor_StopFlight(Actor* self, int mode);
+void Actor_StartFlightActionEntry(Actor* self);
+void BSPathEventManager_TriggerEvents(void* global, BSPathingRequest* target, bool flag);
 
-int Actor_OnPathComplete(Self_140db1db0* self, Arg_140db1db0* arg)
+int Actor_OnPathComplete(Actor* self, MovementMessagePathComplete* arg)
 {
     Ref_140db1db0 ref;
     void* token = Actor_GetCurrentActorMover();
     ActorMover_GetCurrentRequest(token, &ref);
 
-    if (arg->target != 0 && (!ref.object || arg->target == ref.object))
+    if (arg->spRequest != 0 && (!ref.object || arg->spRequest == ref.object))
     {
-        if (arg->target->unk08() == PathingRequestFlyTakeOff_GetClassType())
+        if (arg->spRequest->unk08() == PathingRequestFlyTakeOff_GetClassType())
         {
             uint32_t mode = (self->flags >> 14) & 7;
             switch (mode)
@@ -29532,26 +29532,26 @@ int Actor_OnPathComplete(Self_140db1db0* self, Arg_140db1db0* arg)
                 break;
             }
         }
-        else if (arg->target->unk08() == PathingRequestFlyHover_GetClassType())
+        else if (arg->spRequest->unk08() == PathingRequestFlyHover_GetClassType())
         {
             Actor_StartHover(self);
         }
-        else if (arg->target->unk08() == PathingRequestFlyLand_GetClassType())
+        else if (arg->spRequest->unk08() == PathingRequestFlyLand_GetClassType())
         {
             Actor_StopFlight(self, 0);
         }
-        else if (arg->target->unk08() == PathingRequestFlyAction_GetClassType())
+        else if (arg->spRequest->unk08() == PathingRequestFlyAction_GetClassType())
         {
             Actor_StartFlightActionEntry(self);
         }
     }
 
-    Manager_140db1db0* manager = self->manager;
-    Target_140db1db0* found = manager->unk18(&IMovementSetWarp_TypeString);
+    MovementControllerNPC* manager = self->spMovementController;
+    BSPathingRequest* found = manager->unk18(&IMovementSetWarp_TypeString);
     if (found != 0)
-        found->unk18(&arg->target);
+        found->unk18(&arg->spRequest);
 
-    BSPathEventManager_TriggerEvents(BSTSingletonSDMBase_pinstanceS_BSPathEventManager, arg->target, true);
+    BSPathEventManager_TriggerEvents(BSTSingletonSDMBase_pinstanceS_BSPathEventManager, arg->spRequest, true);
 
     return 1;
 }
@@ -30786,11 +30786,11 @@ struct ContextScope {
     uint32_t saved;
 };
 
-struct Unknown_Inner {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+struct AIProcess {
+    void* pMiddleLow;
+    void* pMiddleHigh;
+    void* pHigh;
+    void* CurrentPackage_PackageLock;
     void* unk20;
 };
 
@@ -30841,7 +30841,7 @@ struct Unknown_Temp2 {
 
 class Unknown_Other;
 
-class Unknown {
+class Actor {
 public:
     virtual void Unk000();
     virtual void Unk008();
@@ -31095,7 +31095,7 @@ public:
     virtual void Unk7C8();
     virtual void Unk7D0(Unknown_Message* message, bool arg1, bool arg2, bool arg3);
 
-    uint64_t unk008;
+    uint64_t SourceFiles;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
@@ -31117,19 +31117,19 @@ public:
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t pParentCell;
     uint64_t unk0C0;
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
-    uint64_t unk0E0;
+    uint64_t data_pObjectReference;
     uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -31173,14 +31173,14 @@ public:
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk288;
     uint64_t unk290;
-    uint64_t unk298;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk2A0;
     uint64_t unk2A8;
-    uint64_t unk2B0;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk2B8;
     uint64_t unk2C0;
     uint64_t unk2C8;
@@ -31188,40 +31188,40 @@ public:
     uint64_t unk2D8;
     uint64_t unk2E0;
     uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    Unknown_Inner* unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    Unknown_Other* unk328;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    AIProcess* pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController;
+    uint64_t pInitialPackage;
+    Unknown_Other* pCombatController;
 
     void Actor_InitiateClearPowerArmorExit();
 };
 
 Unknown_Message* TESPackage_CreatePackage(uint32_t kind);
 void PackageLocation_ctor(Unknown_Temp1* temp);
-void PackageLocation_SetLocReference(Unknown_Temp1* temp, Unknown* object);
+void PackageLocation_SetLocReference(Unknown_Temp1* temp, Actor* object);
 void PackageLocation_dtor(Unknown_Temp1* temp);
 void TESPackage_SetPackageLocation(Unknown_Message* message, Unknown_Temp1* temp);
 void PackageTarget_ctor(Unknown_Temp2* temp);
 void PackageTarget_dtor(Unknown_Temp2* temp);
 void TESPackage_SetPackageTarget(Unknown_Message* message, Unknown_Temp2* temp);
 void PackageTarget_SetTargType(Unknown_Part* part, uint32_t value);
-void PackageTarget_SetTargReference(Unknown_Part* part, Unknown* object);
+void PackageTarget_SetTargReference(Unknown_Part* part, Actor* object);
 void TESPackage_CopyAllFlags(Unknown_Message* message, void* value);
-void AIProcess_ComputeLastTimeProcessed(Unknown_Inner* inner);
-bool AIProcess_GetIgnoringCombat(Unknown_Inner* inner);
-void AIProcess_SetIgnoringCombat(Unknown_Inner* inner, bool value);
+void AIProcess_ComputeLastTimeProcessed(AIProcess* inner);
+bool AIProcess_GetIgnoringCombat(AIProcess* inner);
+void AIProcess_SetIgnoringCombat(AIProcess* inner, bool value);
 void CombatController_PauseCombat(Unknown_Other* other);
-void Actor_PerformAction_uint(Unknown* object, uint32_t id, uint32_t arg);
+void Actor_PerformAction_uint(Actor* object, uint32_t id, uint32_t arg);
 
 // Builds a message for the object, hands it to the object and finishes the inner state.
-void Unknown::Actor_InitiateClearPowerArmorExit()
+void Actor::Actor_InitiateClearPowerArmorExit()
 {
     ContextScope context(0x6d);
-    if (unk300) {
+    if (pCurrentProcess) {
         Unknown_Message* message = TESPackage_CreatePackage(0x2c);
         message->flags &= ~6u;
         message->flags |= 0x100000;
@@ -31235,15 +31235,15 @@ void Unknown::Actor_InitiateClearPowerArmorExit()
         message->unkC0 = 0x33;
         PackageTarget_SetTargType(message->unk40, 0);
         PackageTarget_SetTargReference(message->unk40, this);
-        if (unk300->unk20) {
-            TESPackage_CopyAllFlags(message, unk300->unk20);
+        if (pCurrentProcess->unk20) {
+            TESPackage_CopyAllFlags(message, pCurrentProcess->unk20);
         }
-        AIProcess_ComputeLastTimeProcessed(unk300);
+        AIProcess_ComputeLastTimeProcessed(pCurrentProcess);
         Unk7D0(message, true, true, false);
-        if (!AIProcess_GetIgnoringCombat(unk300)) {
-            AIProcess_SetIgnoringCombat(unk300, true);
-            if (unk328) {
-                CombatController_PauseCombat(unk328);
+        if (!AIProcess_GetIgnoringCombat(pCurrentProcess)) {
+            AIProcess_SetIgnoringCombat(pCurrentProcess, true);
+            if (pCombatController) {
+                CombatController_PauseCombat(pCombatController);
                 Actor_PerformAction_uint(this, 0x95, 0);
             }
         }
@@ -31274,24 +31274,24 @@ struct WriteLocker
     BSReadWriteLock* lock;
 };
 
-struct Data
+struct ExtraDataList
 {
     void*           unk00;
     uint8_t         list[0x18]; // 0x08
     BSReadWriteLock lock;       // 0x20
 };
 
-struct Object
+struct Actor
 {
     void Actor_RemoveExtraArrows3D();
 
     uint8_t    unk000[0x100];
-    Data*   data; // 0x100
+    ExtraDataList*   spExtraList; // 0x100
 };
 
-void Object::Actor_RemoveExtraArrows3D()
+void Actor::Actor_RemoveExtraArrows3D()
 {
-    Data* d = data;
+    ExtraDataList* d = spExtraList;
     WriteLocker locker(&d->lock);
     BaseExtraList_RemoveExtra_uchar(d->list, 0x98);
 }
@@ -31545,24 +31545,24 @@ struct WriteLocker
     BSReadWriteLock* lock;
 };
 
-struct Data
+struct ExtraDataList
 {
     void*           unk00;
     uint8_t         list[0x18]; // 0x08
     BSReadWriteLock lock;       // 0x20
 };
 
-struct Object
+struct Actor
 {
     void Actor_UnloadRaceData();
 
     uint8_t    unk000[0x100];
-    Data*   data; // 0x100
+    ExtraDataList*   spExtraList; // 0x100
 };
 
-void Object::Actor_UnloadRaceData()
+void Actor::Actor_UnloadRaceData()
 {
-    Data* d = data;
+    ExtraDataList* d = spExtraList;
     WriteLocker locker(&d->lock);
     BaseExtraList_RemoveExtra_uchar(d->list, 0xb1);
 }
@@ -31687,30 +31687,30 @@ namespace ns_Actor_GetMovementType {
 #define LocalActorVtbl ActorVtbl
 #define LocalBSTSmartPointer_AnimGraph BSTSmartPointer_AnimGraph
 
-class LocalBSFixedString
+class BSFixedString
 {
 public:
-    LocalBSFixedString();
-    ~LocalBSFixedString();
-    void* data;
+    BSFixedString();
+    ~BSFixedString();
+    void* pData;
 };
 
-class LocalBGSMovementType
+class BGSMovementType
 {
 public:
     enum LocalBaseMoveType
     {
         BMT_WALK = 0
     };
-    static LocalBGSMovementType* GetMovementTypeFromID(const LocalBSFixedString& id);
-    static LocalBGSMovementType* GetDefaultMovementType(LocalBaseMoveType type);
+    static BGSMovementType* GetMovementTypeFromID(const BSFixedString& id);
+    static BGSMovementType* GetDefaultMovementType(LocalBaseMoveType type);
 };
 
 namespace AnimationSystemUtils
 {
     struct LocalGetMotionStateFunctor
     {
-        LocalBSFixedString* pString;
+        BSFixedString* pString;
         bool bFound;
     };
 }
@@ -31741,28 +31741,28 @@ public:
 class LocalTESRace
 {
 public:
-    LocalBGSMovementType* GetBaseMovementType(LocalBGSMovementType::LocalBaseMoveType type) const;
+    BGSMovementType* GetBaseMovementType(BGSMovementType::LocalBaseMoveType type) const;
 };
 
-class LocalActor
+class Actor
 {
 public:
     virtual void Vfn000();
     uint8_t pad08[0x40];
     LocalIAnimationGraphManagerHolder graphHolder;
-    LocalBGSMovementType::LocalBaseMoveType GetCurrentMovementType() const;
+    BGSMovementType::LocalBaseMoveType GetCurrentMovementType() const;
 };
 
 struct LocalActorVtbl
 {
     void* slots[145];
-    LocalTESRace* (*GetVisualsRace)(const LocalActor*);
+    LocalTESRace* (*GetVisualsRace)(const Actor*);
 };
 
-LocalBGSMovementType* Actor_GetMovementType(const LocalActor* actor)
+BGSMovementType* Actor_GetMovementType(const Actor* actor)
 {
-    LocalBGSMovementType* result = 0;
-    LocalBSFixedString currentMovementStateString;
+    BGSMovementType* result = 0;
+    BSFixedString currentMovementStateString;
     bool found = false;
     {
         LocalBSTSmartPointer_AnimGraph manager;
@@ -31782,12 +31782,12 @@ LocalBGSMovementType* Actor_GetMovementType(const LocalActor* actor)
                 delete p;
         }
     }
-    if (!found || (result = LocalBGSMovementType::GetMovementTypeFromID(currentMovementStateString)) == 0)
+    if (!found || (result = BGSMovementType::GetMovementTypeFromID(currentMovementStateString)) == 0)
     {
-        LocalBGSMovementType::LocalBaseMoveType type = actor->GetCurrentMovementType();
+        BGSMovementType::LocalBaseMoveType type = actor->GetCurrentMovementType();
         LocalTESRace* race = (*(LocalActorVtbl* const*)actor)->GetVisualsRace(actor);
         if (!race || (result = race->GetBaseMovementType(type)) == 0)
-            LocalBGSMovementType::GetDefaultMovementType(type);
+            BGSMovementType::GetDefaultMovementType(type);
     }
     return result;
 }
@@ -32883,8 +32883,8 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Config{char fields[0x1a0];unsigned flags;bool HasFlag()const{return(flags>>7)&1;}};struct Provider{char fields[0x1b8];Config* config;};
 struct Created_BShkbAnimationGraph_ctor {virtual void Destroy(unsigned);long count;char fields[0x3c4];Created_BShkbAnimationGraph_ctor(void*,bool);static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,16,true);}};
-struct Owner{char fields[0x98];Provider* provider;char rest[0x330];Config* config;bool Actor_ConstructAnimationGraph(Created_BShkbAnimationGraph_ctor**);};
-bool Owner::Actor_ConstructAnimationGraph(Created_BShkbAnimationGraph_ctor** output){if(provider)config=provider->config;Created_BShkbAnimationGraph_ctor* result=new Created_BShkbAnimationGraph_ctor((char*)this-0x48,!config->HasFlag());Created_BShkbAnimationGraph_ctor* old=*output;if(result!=old){if(result)_InterlockedIncrement(&result->count);*output=result;if(old&&!_InterlockedDecrement(&old->count))old->Destroy(1);}return *output!=0;}
+struct Actor{char fields[0x98];Provider* provider;char rest[0x330];Config* config;bool Actor_ConstructAnimationGraph(Created_BShkbAnimationGraph_ctor**);};
+bool Actor::Actor_ConstructAnimationGraph(Created_BShkbAnimationGraph_ctor** output){if(provider)config=provider->config;Created_BShkbAnimationGraph_ctor* result=new Created_BShkbAnimationGraph_ctor((char*)this-0x48,!config->HasFlag());Created_BShkbAnimationGraph_ctor* old=*output;if(result!=old){if(result)_InterlockedIncrement(&result->count);*output=result;if(old&&!_InterlockedDecrement(&old->count))old->Destroy(1);}return *output!=0;}
 }   // namespace ns_Actor_ConstructAnimationGraph
 
 // @f4 0x140dbb9d0
@@ -35188,18 +35188,18 @@ struct ActorStateData
     uint64_t unk08;
 };
 
-struct ActorValueStorageData
+struct ActorValueStorage
 {
-    uint64_t unk00;
+    uint64_t BaseValuesA_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t ModifiersA_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t AVLock;
 };
 
-struct ActorPoint3
+struct NiPoint3
 {
     float x;
     float y;
@@ -35265,8 +35265,8 @@ public:
     ActorEventSource kActorCPMSource;
     uint32_t uiFlags;
     float fUpdateTargetTimer;
-    ActorPoint3 kEditorLocCoord;
-    ActorPoint3 kEditorLocRot;
+    NiPoint3 kEditorLocCoord;
+    NiPoint3 kEditorLocRot;
     TESForm* pEditorLocForm;
     BGSLocation* pEditorLocation;
     AIProcess* pCurrentProcess;
@@ -35276,7 +35276,7 @@ public:
     TESPackage* pInitialPackage;
     CombatController* pCombatController;
     TESFaction* pVendorFaction;
-    ActorValueStorageData kAVStorage;
+    ActorValueStorage kAVStorage;
     BGSDialogueBranch* pExclusiveBranch;
     uint32_t eCriticalStage;
     uint32_t hDialogueItemTarget;
@@ -35830,12 +35830,12 @@ public:
 };
 
 // src: PC_PDB_2019 (TESObjectWEAP::InstanceData), only the fields used here
-struct WeaponInstanceData
+struct Data
 {
     char pad000[0xf8];
-    float fChargeTime;          // 0f8
+    float fFullPowerSeconds;          // 0f8
     char pad0fc[0x137 - 0xfc];
-    unsigned char ucType;       // 137
+    unsigned char eType;       // 137
 };
 
 // src: PC_PDB_2019 (TESObjectWEAP), only the fields used here
@@ -35843,7 +35843,7 @@ class TESObjectWEAP
 {
 public:
     char pad000[0x198];
-    WeaponInstanceData weaponData;   // 198
+    Data weaponData;   // 198
 };
 
 // src: PC_PDB_2019 (BGSObjectInstance)
@@ -35896,8 +35896,8 @@ BSContainer::ForEachResult Actor_lambda_05b5fd17_operator_call(const ChargeCaptu
     BGSObjectInstance kInstance(arItem.kItem);
     if (kInstance.pObject) {
         TESObjectWEAP* weap = (TESObjectWEAP*)kInstance.pObject;
-        if (weap->weaponData.ucType == 7
-            || (kInstance.spInstanceData ? ((const WeaponInstanceData*)kInstance.spInstanceData)->fChargeTime : weap->weaponData.fChargeTime) > 0.0f) {
+        if (weap->weaponData.eType == 7
+            || (kInstance.spInstanceData ? ((const Data*)kInstance.spInstanceData)->fFullPowerSeconds : weap->weaponData.fFullPowerSeconds) > 0.0f) {
             float fProgress = GetEquippedWeaponChargeProgress(&arItem, apCaptures->pActor, false);
             if (*apCaptures->ppBiped)
                 (*apCaptures->ppBiped)->SetBipObjectGraphVar(BIPED_OBJECT_WEAPON, FixedStrings_strWeaponPower, fProgress);
@@ -37556,9 +37556,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -37587,14 +37587,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = Actor_lambda_45bbf941_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = Actor_lambda_45bbf941_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941
@@ -37611,9 +37611,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -37642,14 +37642,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments
@@ -37666,9 +37666,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -37697,14 +37697,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollInstanceCreated(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_RagdollInstanceCreated(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_RagdollInstanceCreated_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_RagdollInstanceCreated_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollInstanceCreated
@@ -37721,9 +37721,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -37752,14 +37752,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor
@@ -37776,9 +37776,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -37807,14 +37807,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor
@@ -37831,9 +37831,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -37862,14 +37862,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_SetRagdollGraphSyncFunctor_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_SetRagdollGraphSyncFunctor_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor
@@ -37886,9 +37886,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -37917,14 +37917,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue
@@ -37941,9 +37941,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -37972,14 +37972,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor
@@ -37996,9 +37996,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -38027,14 +38027,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_UpdateRagdollConstraints_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_UpdateRagdollConstraints_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints
@@ -38168,9 +38168,9 @@ public:
     NiPoint3 scale;
 };
 
-struct BodyPartData {
+struct BGSBodyPart {
     unsigned char pad_0000[0x120];
-    unsigned char limbIndex;
+    unsigned char Data_cGeometrySegmentIndex;
 };
 
 struct CloneVisitor {
@@ -38197,7 +38197,7 @@ extern void BipedAnim_AttachToSkeleton(NiNode* apSkeleton, NiAVObject* apSkin, N
 struct DismemberClosure {
     NiAVObject*& rpSkipObject;
     Actor* pActor;
-    BodyPartData*& rpPartData;
+    BGSBodyPart*& rpPartData;
     bool& rbCripple;
     bool& rbExplode;
     int& riMode;
@@ -38216,13 +38216,13 @@ static __forceinline bhkWorld* GetbhkWorld(const Actor* apActor)
 static __forceinline ForEachResult DismemberChild(const DismemberClosure& aClosure, NiAVObject* apChild)
 {
     if (apChild != aClosure.rpSkipObject && apChild->GetRTTI() != &BSFlattenedBoneTree_ms_RTTI &&
-        Actor_IsSkinnedToLimb(aClosure.pActor, apChild, aClosure.rpPartData->limbIndex)) {
+        Actor_IsSkinnedToLimb(aClosure.pActor, apChild, aClosure.rpPartData->Data_cGeometrySegmentIndex)) {
         NiControllerManager* pmanager = NiControllerManager_GetNiControllerManager(apChild);
         if (aClosure.rbCripple) {
             if (aClosure.rbExplode) {
-                BGSBodyPart_HideLimb(aClosure.rpPartData->limbIndex, apChild);
+                BGSBodyPart_HideLimb(aClosure.rpPartData->Data_cGeometrySegmentIndex, apChild);
                 if (aClosure.riMode)
-                    BGSBodyPart_HideShowMeatcap(apChild, aClosure.rpPartData->limbIndex, 101, false, false);
+                    BGSBodyPart_HideShowMeatcap(apChild, aClosure.rpPartData->Data_cGeometrySegmentIndex, 101, false, false);
             }
             if (!aClosure.riMode)
                 apChild->SetAppCulled(true);
@@ -38235,13 +38235,13 @@ static __forceinline ForEachResult DismemberChild(const DismemberClosure& aClosu
                 pworld,
                 aClosure.rpParentNode, aClosure.rpSkeleton, cloning, aClosure.pData};
             BSVisit_TraverseScenegraphGeometries_lambda_dd887424(pclone, visitor);
-            BGSBodyPart_HideLimb(aClosure.rpPartData->limbIndex, apChild);
-            BGSBodyPart_ShowLimb(aClosure.rpPartData->limbIndex, pclone);
+            BGSBodyPart_HideLimb(aClosure.rpPartData->Data_cGeometrySegmentIndex, apChild);
+            BGSBodyPart_ShowLimb(aClosure.rpPartData->Data_cGeometrySegmentIndex, pclone);
             BipedAnim_AddMissingBones(aClosure.rpSkeleton, pclone, aClosure.rpParentNode);
             aClosure.rpSkeleton->AttachChild(pclone, true);
             BipedAnim_AttachToSkeleton(aClosure.rpSkeleton, pclone, aClosure.rpSkeleton, false);
-            BGSBodyPart_HideShowMeatcap(pclone, aClosure.rpPartData->limbIndex, 100, false, false);
-            BGSBodyPart_HideShowMeatcap(apChild, aClosure.rpPartData->limbIndex, 101, false, false);
+            BGSBodyPart_HideShowMeatcap(pclone, aClosure.rpPartData->Data_cGeometrySegmentIndex, 100, false, false);
+            BGSBodyPart_HideShowMeatcap(apChild, aClosure.rpPartData->Data_cGeometrySegmentIndex, 101, false, false);
         }
     }
     return kContinue;
@@ -39590,29 +39590,29 @@ void TESObjectREFR_ForEachInteraction_lambda_f2f103e8(void* key, void* value)
 // @f4 0x140dd9180
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_2a1e788c {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_2a1e788c(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -39620,8 +39620,8 @@ void TESContainer_ForEachContainerObject_lambda_9511011f(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -39631,11 +39631,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_2a1e788c(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_2a1e788c(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_2a1e788c(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_2a1e788c(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -39651,29 +39651,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_2a1e788c(Holder* holder, void* va
 // @f4 0x140dd9210
 namespace ns_TESObjectREFR_ForEachInventoryItem_EquipActorOutfitItemsFunctor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_EquipActorOutfitItemsFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -39681,8 +39681,8 @@ void TESContainer_ForEachContainerObject_lambda_f674fdb0(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -39692,11 +39692,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_EquipActorOutfitItemsFunctor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_EquipActorOutfitItemsFunctor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_EquipActorOutfitItemsFunctor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_EquipActorOutfitItemsFunctor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -39712,29 +39712,29 @@ void TESObjectREFR_ForEachInventoryItem_EquipActorOutfitItemsFunctor(Holder* hol
 // @f4 0x140dd92a0
 namespace ns_TESObjectREFR_ForEachInventoryItem_FindObjRefIDFunctor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_FindObjRefIDFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -39742,8 +39742,8 @@ void TESContainer_ForEachContainerObject_lambda_dc0542dd(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -39753,11 +39753,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_FindObjRefIDFunctor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_FindObjRefIDFunctor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_FindObjRefIDFunctor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_FindObjRefIDFunctor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -39773,29 +39773,29 @@ void TESObjectREFR_ForEachInventoryItem_FindObjRefIDFunctor(Holder* holder, void
 // @f4 0x140dd9330
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetBestFoodItemFunctor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_GetBestFoodItemFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -39803,8 +39803,8 @@ void TESContainer_ForEachContainerObject_lambda_36dd7852(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -39814,11 +39814,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_GetBestFoodItemFunctor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_GetBestFoodItemFunctor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_GetBestFoodItemFunctor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_GetBestFoodItemFunctor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -39834,29 +39834,29 @@ void TESObjectREFR_ForEachInventoryItem_GetBestFoodItemFunctor(Holder* holder, v
 // @f4 0x140dd93c0
 namespace ns_TESObjectREFR_ForEachInventoryItem_HasObjectsFunctor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_HasObjectsFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -39864,8 +39864,8 @@ void TESContainer_ForEachContainerObject_lambda_5b78de36(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -39875,11 +39875,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_HasObjectsFunctor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_HasObjectsFunctor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_HasObjectsFunctor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_HasObjectsFunctor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -39895,29 +39895,29 @@ void TESObjectREFR_ForEachInventoryItem_HasObjectsFunctor(Holder* holder, void* 
 // @f4 0x140dd9450
 namespace ns_TESObjectREFR_ForEachInventoryItem_BGSInventoryList_IsQuestObjectFunctor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_IsQuestObjectFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -39925,8 +39925,8 @@ void TESContainer_ForEachContainerObject_lambda_2e089f5d(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -39936,11 +39936,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_BGSInventoryList_IsQuestObjectFunctor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_BGSInventoryList_IsQuestObjectFunctor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_IsQuestObjectFunctor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_IsQuestObjectFunctor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -39956,29 +39956,29 @@ void TESObjectREFR_ForEachInventoryItem_BGSInventoryList_IsQuestObjectFunctor(Ho
 // @f4 0x140dd94e0
 namespace ns_TESObjectREFR_ForEachInventoryItem_PutItemInReferenceFunctor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_PutItemInReferenceFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -39986,8 +39986,8 @@ void TESContainer_ForEachContainerObject_lambda_f7f223bd(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -39997,11 +39997,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_PutItemInReferenceFunctor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_PutItemInReferenceFunctor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_PutItemInReferenceFunctor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_PutItemInReferenceFunctor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -40206,7 +40206,7 @@ public:
     template <class T>
     void ForEachAnimationGraph(T& arFunctor);
 
-    void ForEachSubGraphManager(struct SetSubGraphFloatVariableFunctorFwd& arFunctor);
+    void ForEachSubGraphManager(struct SetSubGraphFloatVariableFunctor& arFunctor);
 
     volatile long iRefCount;                    // 0x08
     char cPad0C[0x58 - 0x0C];
@@ -40218,7 +40218,7 @@ public:
     unsigned int uiGenerateDepth;               // 0xDC
 };
 
-struct SetSubGraphFloatVariableFunctorFwd : public AnimationSystemUtils::SetGraphVariableFunctor<float>
+struct SetSubGraphFloatVariableFunctor : public AnimationSystemUtils::SetGraphVariableFunctor<float>
 {
     void operator()(BSAnimationGraphManager& arManager)
     {
@@ -40233,7 +40233,7 @@ struct Holder : BSTIteratorBase
 };
 
 // src: PC_PDB_2019 0x140dd9ee0
-void BSAnimationGraphManager::ForEachSubGraphManager(SetSubGraphFloatVariableFunctorFwd& arFunctor)
+void BSAnimationGraphManager::ForEachSubGraphManager(SetSubGraphFloatVariableFunctor& arFunctor)
 {
     MemoryContextScope kContext(0x73);
     BSAutoLock<BSSpinLock> kLock(slDependentManagerLock);
@@ -40447,7 +40447,7 @@ extern uint32_t CombatEventT_CombatAnimationEvent_uiEventID;
 
 bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
-struct LockedTable
+struct CombatEventSource
 {
     bool CombatEventSource_IsRegistered_CombatAnimationEvent_Actor(Argument* argument);
 
@@ -40456,7 +40456,7 @@ struct LockedTable
     BSSpinLock lock;
 };
 
-bool LockedTable::CombatEventSource_IsRegistered_CombatAnimationEvent_Actor(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatAnimationEvent_Actor(Argument* argument)
 {
     AutoLock guard(lock);
     bool result = false;
@@ -40570,7 +40570,7 @@ extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;
 
 bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
-struct LockedTable
+struct CombatEventSource
 {
     bool CombatEventSource_IsRegistered_CombatNonSupportContactEvent(Argument* argument);
 
@@ -40579,7 +40579,7 @@ struct LockedTable
     BSSpinLock lock;
 };
 
-bool LockedTable::CombatEventSource_IsRegistered_CombatNonSupportContactEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatNonSupportContactEvent(Argument* argument)
 {
     AutoLock guard(lock);
     bool result = false;
@@ -40693,7 +40693,7 @@ extern uint32_t CombatEventT_CombatPathStartedEvent_uiEventID;
 
 bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
-struct LockedTable
+struct CombatEventSource
 {
     bool CombatEventSource_IsRegistered_CombatPathStartedEvent(Argument* argument);
 
@@ -40702,7 +40702,7 @@ struct LockedTable
     BSSpinLock lock;
 };
 
-bool LockedTable::CombatEventSource_IsRegistered_CombatPathStartedEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatPathStartedEvent(Argument* argument)
 {
     AutoLock guard(lock);
     bool result = false;
@@ -40816,7 +40816,7 @@ extern uint32_t CombatEventT_CombatAnimationEvent_uiEventID;
 
 bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
-struct LockedTable
+struct CombatEventSource
 {
     bool CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2(Argument* argument);
 
@@ -40825,7 +40825,7 @@ struct LockedTable
     BSSpinLock lock;
 };
 
-bool LockedTable::CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2(Argument* argument)
 {
     AutoLock guard(lock);
     bool result = false;
@@ -40840,7 +40840,7 @@ bool LockedTable::CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2(Ar
 // @f4 0x140ddba30
 namespace ns_CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor {
 struct Callback;
-struct CallbackTable;
+struct CombatEventSource;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -40848,7 +40848,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
-bool CombatEventSource_IsRegistered_CombatAnimationEvent_Actor(CallbackTable* table, Callback* callback);
+bool CombatEventSource_IsRegistered_CombatAnimationEvent_Actor(CombatEventSource* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatAnimationEvent_uiEventID;
 
@@ -40923,22 +40923,22 @@ struct TableLookup {
     bool found;
 };
 
-struct CallbackTable {
+struct CombatEventSource {
     uint8_t field_00[0xc];
-    uint32_t capacity;
+    uint32_t Map_uiSize;
     uint8_t field_10[0x8];
-    TableEntry* sentinel;
+    TableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
-    TableEntry* entries;
+    TableEntry* Map_pTable;
     BSSpinLock lock;
-    uint32_t enabledMask;
-    uint32_t stamp;
+    uint32_t uiRegisteredEvents;
+    uint32_t uiModifiedCount;
 
     TableEntry* entryFor(uint32_t key, uint32_t hash)
     {
         TableEntry* result = NULL;
-        if (entries) {
-            TableEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -40946,7 +40946,7 @@ struct CallbackTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         return result;
@@ -40962,14 +40962,14 @@ struct CallbackTable {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor(CallbackTable* table, void* argument)
+bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor(CombatEventSource* table, void* argument)
 {
     bool called = false;
-    if ((table->enabledMask & (1 << CombatEventT_CombatAnimationEvent_uiEventID)) > 0) {
+    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatAnimationEvent_uiEventID)) > 0) {
         ScopedLock guard(&table->lock);
 
         uint32_t key = CombatEventT_CombatAnimationEvent_uiEventID;
-        uint32_t stamp = table->stamp;
+        uint32_t stamp = table->uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
@@ -40981,7 +40981,7 @@ bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor(CallbackTable* 
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->stamp == stamp || CombatEventSource_IsRegistered_CombatAnimationEvent_Actor(table, callback)) {
+                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatAnimationEvent_Actor(table, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -40995,7 +40995,7 @@ bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor(CallbackTable* 
 // @f4 0x140ddbc20
 namespace ns_CombatEventSource_NotifyInternal_CombatNonSupportContactEvent {
 struct Callback;
-struct CallbackTable;
+struct CombatEventSource;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -41003,7 +41003,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
-bool CombatEventSource_IsRegistered_CombatNonSupportContactEvent(CallbackTable* table, Callback* callback);
+bool CombatEventSource_IsRegistered_CombatNonSupportContactEvent(CombatEventSource* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;
 
@@ -41078,22 +41078,22 @@ struct TableLookup {
     bool found;
 };
 
-struct CallbackTable {
+struct CombatEventSource {
     uint8_t field_00[0xc];
-    uint32_t capacity;
+    uint32_t Map_uiSize;
     uint8_t field_10[0x8];
-    TableEntry* sentinel;
+    TableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
-    TableEntry* entries;
+    TableEntry* Map_pTable;
     BSSpinLock lock;
-    uint32_t enabledMask;
-    uint32_t stamp;
+    uint32_t uiRegisteredEvents;
+    uint32_t uiModifiedCount;
 
     TableEntry* entryFor(uint32_t key, uint32_t hash)
     {
         TableEntry* result = NULL;
-        if (entries) {
-            TableEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -41101,7 +41101,7 @@ struct CallbackTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         return result;
@@ -41117,14 +41117,14 @@ struct CallbackTable {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatNonSupportContactEvent(CallbackTable* table, void* argument)
+bool CombatEventSource_NotifyInternal_CombatNonSupportContactEvent(CombatEventSource* table, void* argument)
 {
     bool called = false;
-    if ((table->enabledMask & (1 << CombatEventT_CombatNonSupportContactEvent_uiEventID)) > 0) {
+    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatNonSupportContactEvent_uiEventID)) > 0) {
         ScopedLock guard(&table->lock);
 
         uint32_t key = CombatEventT_CombatNonSupportContactEvent_uiEventID;
-        uint32_t stamp = table->stamp;
+        uint32_t stamp = table->uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
@@ -41136,7 +41136,7 @@ bool CombatEventSource_NotifyInternal_CombatNonSupportContactEvent(CallbackTable
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->stamp == stamp || CombatEventSource_IsRegistered_CombatNonSupportContactEvent(table, callback)) {
+                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatNonSupportContactEvent(table, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -41150,7 +41150,7 @@ bool CombatEventSource_NotifyInternal_CombatNonSupportContactEvent(CallbackTable
 // @f4 0x140ddbe10
 namespace ns_CombatEventSource_NotifyInternal_CombatPathStartedEvent {
 struct Callback;
-struct CallbackTable;
+struct CombatEventSource;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -41158,7 +41158,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
-bool CombatEventSource_IsRegistered_CombatPathStartedEvent(CallbackTable* table, Callback* callback);
+bool CombatEventSource_IsRegistered_CombatPathStartedEvent(CombatEventSource* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatPathStartedEvent_uiEventID;
 
@@ -41233,22 +41233,22 @@ struct TableLookup {
     bool found;
 };
 
-struct CallbackTable {
+struct CombatEventSource {
     uint8_t field_00[0xc];
-    uint32_t capacity;
+    uint32_t Map_uiSize;
     uint8_t field_10[0x8];
-    TableEntry* sentinel;
+    TableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
-    TableEntry* entries;
+    TableEntry* Map_pTable;
     BSSpinLock lock;
-    uint32_t enabledMask;
-    uint32_t stamp;
+    uint32_t uiRegisteredEvents;
+    uint32_t uiModifiedCount;
 
     TableEntry* entryFor(uint32_t key, uint32_t hash)
     {
         TableEntry* result = NULL;
-        if (entries) {
-            TableEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -41256,7 +41256,7 @@ struct CallbackTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         return result;
@@ -41272,14 +41272,14 @@ struct CallbackTable {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatPathStartedEvent(CallbackTable* table, void* argument)
+bool CombatEventSource_NotifyInternal_CombatPathStartedEvent(CombatEventSource* table, void* argument)
 {
     bool called = false;
-    if ((table->enabledMask & (1 << CombatEventT_CombatPathStartedEvent_uiEventID)) > 0) {
+    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatPathStartedEvent_uiEventID)) > 0) {
         ScopedLock guard(&table->lock);
 
         uint32_t key = CombatEventT_CombatPathStartedEvent_uiEventID;
-        uint32_t stamp = table->stamp;
+        uint32_t stamp = table->uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
@@ -41291,7 +41291,7 @@ bool CombatEventSource_NotifyInternal_CombatPathStartedEvent(CallbackTable* tabl
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->stamp == stamp || CombatEventSource_IsRegistered_CombatPathStartedEvent(table, callback)) {
+                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatPathStartedEvent(table, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -41305,7 +41305,7 @@ bool CombatEventSource_NotifyInternal_CombatPathStartedEvent(CallbackTable* tabl
 // @f4 0x140ddc000
 namespace ns_CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor_2 {
 struct Callback;
-struct CallbackTable;
+struct CombatEventSource;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -41313,7 +41313,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
-bool CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2(CallbackTable* table, Callback* callback);
+bool CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2(CombatEventSource* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatAnimationEvent_uiEventID;
 
@@ -41388,22 +41388,22 @@ struct TableLookup {
     bool found;
 };
 
-struct CallbackTable {
+struct CombatEventSource {
     uint8_t field_00[0xc];
-    uint32_t capacity;
+    uint32_t Map_uiSize;
     uint8_t field_10[0x8];
-    TableEntry* sentinel;
+    TableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
-    TableEntry* entries;
+    TableEntry* Map_pTable;
     BSSpinLock lock;
-    uint32_t enabledMask;
-    uint32_t stamp;
+    uint32_t uiRegisteredEvents;
+    uint32_t uiModifiedCount;
 
     TableEntry* entryFor(uint32_t key, uint32_t hash)
     {
         TableEntry* result = NULL;
-        if (entries) {
-            TableEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -41411,7 +41411,7 @@ struct CallbackTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         return result;
@@ -41427,14 +41427,14 @@ struct CallbackTable {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor_2(CallbackTable* table, void* argument)
+bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor_2(CombatEventSource* table, void* argument)
 {
     bool called = false;
-    if ((table->enabledMask & (1 << CombatEventT_CombatAnimationEvent_uiEventID)) > 0) {
+    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatAnimationEvent_uiEventID)) > 0) {
         ScopedLock guard(&table->lock);
 
         uint32_t key = CombatEventT_CombatAnimationEvent_uiEventID;
-        uint32_t stamp = table->stamp;
+        uint32_t stamp = table->uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
@@ -41446,7 +41446,7 @@ bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor_2(CallbackTable
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->stamp == stamp || CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2(table, callback)) {
+                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2(table, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -41914,40 +41914,40 @@ extern __declspec(thread) uint32_t etMemContextS;
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 void AnimationSystemUtils_GetMotionStateFunctor_operator_call(void* target, uint64_t* entry);
 
-struct Owner {
+struct BSAnimationGraphManager {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spBoundChannelA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t spBumpedChannelA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
     uint32_t capacityAndFlags;
     uint32_t unk44;
     union {
-        uint64_t* heapEntries;
+        uint64_t* spGraphA_ExtendedBuffer_Core_Buffer;
         uint64_t localEntries[1];
     };
-    uint32_t entryCount;
+    uint32_t spGraphA_iSize;
     uint32_t unk54;
-    uint64_t unk58;
+    uint64_t spSubManagersA_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t EventQueueA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t VariableCache_VariableCacheA_pBuffer;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t VariableCache_VariableQuickLookupA_pBuffer;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t VariableCache_rLock;
+    uint64_t VariableCache_spGraphToCacheFor;
     BSSpinLock lock;
-    uint64_t unkD0;
-    uint32_t currentIndex;
+    uint64_t slDependentManagerLock;
+    uint32_t uiActiveGraph;
 };
 
 struct ContextScope {
@@ -41975,13 +41975,13 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_GetMotionStateFunctor(Owner* self, void* target)
+void BSAnimationGraphManager_VisitActiveGraph_GetMotionStateFunctor(BSAnimationGraphManager* self, void* target)
 {
     ContextScope context(0x73);
     Locker locker(&self->lock);
-    uint32_t index = self->currentIndex;
-    if (index < self->entryCount) {
-        uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->heapEntries;
+    uint32_t index = self->uiActiveGraph;
+    if (index < self->spGraphA_iSize) {
+        uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->spGraphA_ExtendedBuffer_Core_Buffer;
         AnimationSystemUtils_GetMotionStateFunctor_operator_call(target, &entries[index]);
     }
 }
@@ -41994,40 +41994,40 @@ extern __declspec(thread) uint32_t etMemContextS;
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 void RemoveSinksVisitor_operator_call(void* target, uint64_t* entry);
 
-struct Owner {
+struct BSAnimationGraphManager {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spBoundChannelA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t spBumpedChannelA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
     uint32_t capacityAndFlags;
     uint32_t unk44;
     union {
-        uint64_t* heapEntries;
+        uint64_t* spGraphA_ExtendedBuffer_Core_Buffer;
         uint64_t localEntries[1];
     };
-    uint32_t entryCount;
+    uint32_t spGraphA_iSize;
     uint32_t unk54;
-    uint64_t unk58;
+    uint64_t spSubManagersA_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t EventQueueA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t VariableCache_VariableCacheA_pBuffer;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t VariableCache_VariableQuickLookupA_pBuffer;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t VariableCache_rLock;
+    uint64_t VariableCache_spGraphToCacheFor;
     BSSpinLock lock;
-    uint64_t unkD0;
-    uint32_t currentIndex;
+    uint64_t slDependentManagerLock;
+    uint32_t uiActiveGraph;
 };
 
 struct ContextScope {
@@ -42055,13 +42055,13 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_RemoveSinksVisitor(Owner* self, void* target)
+void BSAnimationGraphManager_VisitActiveGraph_RemoveSinksVisitor(BSAnimationGraphManager* self, void* target)
 {
     ContextScope context(0x73);
     Locker locker(&self->lock);
-    uint32_t index = self->currentIndex;
-    if (index < self->entryCount) {
-        uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->heapEntries;
+    uint32_t index = self->uiActiveGraph;
+    if (index < self->spGraphA_iSize) {
+        uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->spGraphA_ExtendedBuffer_Core_Buffer;
         RemoveSinksVisitor_operator_call(target, &entries[index]);
     }
 }

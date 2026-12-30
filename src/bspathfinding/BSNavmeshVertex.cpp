@@ -9,33 +9,33 @@
 #include <intrin.h>
 
 // @f4 0x14255afc0
-struct FloatWriter {
+struct BSPathingStreamWrite {
     virtual void Finish();
     virtual void WriteFloat(float value);
 };
 
-struct Vector3 {
-    float x;
-    float y;
-    float z;
-    void BSNavmeshVertex_Write(FloatWriter* writer) const;
+struct BSNavmeshVertex {
+    float Location_x;
+    float Location_y;
+    float Location_z;
+    void BSNavmeshVertex_Write(BSPathingStreamWrite* writer) const;
 };
 
-void Vector3::BSNavmeshVertex_Write(FloatWriter* writer) const
+void BSNavmeshVertex::BSNavmeshVertex_Write(BSPathingStreamWrite* writer) const
 {
-    writer->WriteFloat(x);
-    writer->WriteFloat(y);
-    return writer->WriteFloat(z);
+    writer->WriteFloat(Location_x);
+    writer->WriteFloat(Location_y);
+    return writer->WriteFloat(Location_z);
 }
 
 // @f4 0x14255b010
-struct Stream {
+struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Transfer(void* value);
 };
 
 // Hands each of the record's three 32-bit values to the stream's second virtual function in turn.
-void BSNavmeshVertex_Read(uint32_t* values, Stream* stream)
+void BSNavmeshVertex_Read(uint32_t* values, BSPathingStreamRead* stream)
 {
     stream->Transfer(values);
     stream->Transfer(values + 1);

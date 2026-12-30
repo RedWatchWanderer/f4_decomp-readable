@@ -194,9 +194,9 @@ public:
 };
 
 // The object at +0x140 of BSShaderData that also receives the alpha property.  src: reasoned name
-class BSShaderDataTarget {
+class BSNiAlphaPropertyTestRefController {
 public:
-    virtual ~BSShaderDataTarget();
+    virtual ~BSNiAlphaPropertyTestRefController();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -302,7 +302,7 @@ public:
     uint64_t pEffectColorControllerA_pBuffer;
     uint64_t unk130;
     uint64_t unk138;
-    BSShaderDataTarget* pAlphaRefTestController;
+    BSNiAlphaPropertyTestRefController* pAlphaRefTestController;
 };
 
 // src: PC_PDB_2019 0x1427bdcc0

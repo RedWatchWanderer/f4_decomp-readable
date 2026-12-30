@@ -32,23 +32,23 @@ extern "C" void NiObject_CopyMembers(void* key, void* value, void* container);
 extern "C" void* BSFixedString_operator_assign(void* dest, const void* source);
 
 // A reference-counted pointer slot.  src: reasoned name
-struct RefPointer
+struct BSFixedString
 {
-    void* object;   // 0x00
+    void* pData;   // 0x00
 };
 
 // An entry with a reference-counted pointer at +0x10.  src: reasoned name
-struct Entry
+struct NiExtraData
 {
     uint8_t unknown000[0x10];   // 0x00
-    RefPointer pointer;         // 0x10
+    BSFixedString m_kName;         // 0x10
 };
 
 // Copies this entry's pointer into another entry.  src: reasoned name
-void* NiExtraData_CopyMembers(Entry* self, Entry* dest, void* container)
+void* NiExtraData_CopyMembers(NiExtraData* self, NiExtraData* dest, void* container)
 {
     NiObject_CopyMembers(self, dest, container);
-    return BSFixedString_operator_assign(&dest->pointer, &self->pointer);
+    return BSFixedString_operator_assign(&dest->m_kName, &self->m_kName);
 }
 }   // namespace ns_NiExtraData_CopyMembers
 
@@ -324,35 +324,35 @@ bool NiExtraData::NiExtraData_IsEqual(NiObject* object)
 
 // @f4 0x141b965e0
 namespace ns_NiExtraData_ctor {
-struct Member10
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct NiExtraData
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
+	BSFixedString m_kName;
 };
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(NiExtraData* apThis);
 extern void* NiExtraData_vftable[];
 void BSFixedString_ctor(void* apThis);
 
-Object* NiExtraData_ctor(Object* apThis)
+NiExtraData* NiExtraData_ctor(NiExtraData* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiExtraData_vftable;
-	BSFixedString_ctor(&apThis->k10);
+	BSFixedString_ctor(&apThis->m_kName);
 	return apThis;
 }
 }   // namespace ns_NiExtraData_ctor
 
 // @f4 0x141b96610
 namespace ns_NiExtraData_ctor_BSFixedString {
-struct Object;
+struct NiExtraData;
 
-struct Object
+struct NiExtraData
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -364,7 +364,7 @@ void NiObject_ctor();
 void BSFixedString_ctor(void*);
 void BSFixedString_operator_assign(void*, unsigned __int64);
 
-Object* NiExtraData_ctor_BSFixedString(Object* apThis, unsigned __int64 auiArg1)
+NiExtraData* NiExtraData_ctor_BSFixedString(NiExtraData* apThis, unsigned __int64 auiArg1)
 {
 	NiObject_ctor();
 	apThis->pVtable = NiExtraData_vftable;
@@ -414,9 +414,9 @@ void* NiExtraData_GetName(UnkObject* self) {
 
 // @f4 0x141b966c0
 namespace ns_NiExtraData_SetName {
-struct Object;
+struct NiExtraData;
 
-struct Object
+struct NiExtraData
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -424,7 +424,7 @@ struct Object
 
 void BSFixedString_operator_assign(void*);
 
-void NiExtraData_SetName(Object* apArg1)
+void NiExtraData_SetName(NiExtraData* apArg1)
 {
     BSFixedString_operator_assign(&apArg1->m10);
 }
@@ -548,22 +548,22 @@ struct BSAutoWriteLock_141b96980
     BSReadWriteLock* lock;
 };
 
-class Container_141b96980
+class NiExtraDataContainer
 {
 public:
     bool NiExtraDataContainer_Remove(uint32_t count);
     void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(uint32_t count, uint32_t flag) throw();
 
     char pad00[0x10];
-    uint32_t size;          // 0x10
+    uint32_t ExtraA_iSize;          // 0x10
     uint32_t pad14;
-    BSReadWriteLock lock;   // 0x18
+    BSReadWriteLock Lock;   // 0x18
 };
 
-bool Container_141b96980::NiExtraDataContainer_Remove(uint32_t count)
+bool NiExtraDataContainer::NiExtraDataContainer_Remove(uint32_t count)
 {
-    BSAutoWriteLock_141b96980 guard(&lock);
-    bool result = count < size;
+    BSAutoWriteLock_141b96980 guard(&Lock);
+    bool result = count < ExtraA_iSize;
     if (result)
         BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(count, 1);
     return result;
@@ -707,16 +707,16 @@ struct MessageListenerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct MessageListenerRegistry {
+struct NiExtraDataContainer {
     MessageListenerArray listeners;
-    BSReadWriteLock lock;
+    BSReadWriteLock Lock;
 
     void NiExtraDataContainer_RegisterStreamables(void* message);
 };
 
 // Passes the message to every active listener under the write lock.
-void MessageListenerRegistry::NiExtraDataContainer_RegisterStreamables(void* message) {
-    WriteLockScope scope = {&lock};
+void NiExtraDataContainer::NiExtraDataContainer_RegisterStreamables(void* message) {
+    WriteLockScope scope = {&Lock};
     scope.lock->BSReadWriteLock_LockForRead();
     for (MessageListener*& listener : listeners) {
         if (listener && listener->IsActive())
@@ -753,16 +753,16 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-struct NiExtraData_141b970b0 {
+struct NiExtraData {
     void* vtable;
     uint64_t unk08;
-    void* vtable10;
+    void* m_kName;
 };
 
-extern "C" NiExtraData_141b970b0* NiExtraData_scalar_deleting_dtor(NiExtraData_141b970b0* self, uint32_t flags)
+extern "C" NiExtraData* NiExtraData_scalar_deleting_dtor(NiExtraData* self, uint32_t flags)
 {
     self->vtable = &NiExtraData_vftable;
-    BSFixedString_dtor(&self->vtable10);
+    BSFixedString_dtor(&self->m_kName);
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {

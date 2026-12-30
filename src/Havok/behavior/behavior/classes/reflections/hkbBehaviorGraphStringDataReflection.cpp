@@ -54,16 +54,16 @@ void* getVtablehkbBehaviorGraphStringData()
 
 // @f4 0x141a6a550
 namespace ns_hkbBehaviorGraphStringData_ctor {
-struct Object;
+struct hkbBehaviorGraphStringData;
 
-struct Object
+struct hkbBehaviorGraphStringData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbBehaviorGraphStringData_vftable[];
 
-Object* hkbBehaviorGraphStringData_ctor(Object* apArg1)
+hkbBehaviorGraphStringData* hkbBehaviorGraphStringData_ctor(hkbBehaviorGraphStringData* apArg1)
 {
     apArg1->m0 = hkbBehaviorGraphStringData_vftable;
     return apArg1;

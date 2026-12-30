@@ -121,16 +121,16 @@ BGSScenePhase::BGSScenePhase()
 
 // @f4 0x14059ed90
 namespace ns_BGSScenePhase_dtor {
-struct Object {
+struct BGSScenePhase {
     uint8_t pad0[0x8];
     uintptr_t vtable;
 };
 
-void TESCondition_dtor(Object* obj);
+void TESCondition_dtor(BGSScenePhase* obj);
 
-void BGSScenePhase_dtor(Object* obj)
+void BGSScenePhase_dtor(BGSScenePhase* obj)
 {
-    TESCondition_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
+    TESCondition_dtor(reinterpret_cast<BGSScenePhase*>(reinterpret_cast<uintptr_t>(obj) + 8));
     TESCondition_dtor(obj);
 }
 }   // namespace ns_BGSScenePhase_dtor
@@ -294,17 +294,17 @@ extern "C" void TESCondition_ClearAllConditionItems(void* self);
 extern "C" void BGSScenePhase_SetQuestStages(void* self, uint16_t a, uint16_t b);
 extern "C" uint16_t TESQuestStage_usInvalidStageIndexC;
 
-struct Cls {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
+struct BGSScenePhase {
+    uint64_t StartConditions;
+    uint64_t CompletionConditions;
+    uint16_t iPhaseFlags;
 };
 
-extern "C" void BGSScenePhase_ClearData(Cls* self)
+extern "C" void BGSScenePhase_ClearData(BGSScenePhase* self)
 {
     TESCondition_ClearAllConditionItems(self);
-    TESCondition_ClearAllConditionItems(&self->unk08);
-    self->unk10 = 0;
+    TESCondition_ClearAllConditionItems(&self->CompletionConditions);
+    self->iPhaseFlags = 0;
     uint16_t v = TESQuestStage_usInvalidStageIndexC;
     BGSScenePhase_SetQuestStages(self, v, v);
 }
@@ -733,7 +733,7 @@ extern "C" void BGSScenePhase_CheckStartConditions(void* self, void* obj)
 
 // @f4 0x14059f770
 namespace ns_BGSScenePhase_LoadGame {
-struct Object;
+struct BGSScenePhase;
 
 struct Member12_Object
 {
@@ -750,7 +750,7 @@ struct Member14_Object
 	char data[0x8];
 };
 
-struct Object
+struct BGSScenePhase
 {
 	char pad00[0x12];
 	Member12_Object k12;
@@ -760,7 +760,7 @@ struct Object
 
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void BGSScenePhase_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void BGSScenePhase_LoadGame(BGSScenePhase* apThis, unsigned __int64 auiArg1)
 {
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k14, 1, 1);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k13, 1, 1);
@@ -1789,12 +1789,12 @@ void BSTScatterTableKernel_NoOpFunctor_BGSScenePhase()
 
 // @f4 0x1405a0890
 namespace ns_BGSScenePhase_QCompletionConditions {
-struct UnkObject {
-    uint64_t unk00;
+struct BGSScenePhase {
+    uint64_t StartConditions;
     uint8_t unk08;
 };
 
-void* BGSScenePhase_QCompletionConditions(UnkObject* self) {
+void* BGSScenePhase_QCompletionConditions(BGSScenePhase* self) {
     return &self->unk08;
 }
 }   // namespace ns_BGSScenePhase_QCompletionConditions
@@ -2020,13 +2020,13 @@ struct FormIndex {
     void BGSNumericIDIndex_SetNumericID(uint32_t a_formID);  // sets it from a form ID
 };
 
-struct StorageBuffer {
-    uint64_t unk00;   // 00
-    uint64_t unk08;   // 08
-    uint8_t* cursor;  // 10
+struct StreamBuffer {
+    uint64_t Capacity;   // 00
+    uint64_t Buffer;   // 08
+    uint8_t* pHead;  // 10
 };
 
-class Storage {
+class BSStorage {
 public:
     virtual void    Unk00();
     virtual void    Unk01();
@@ -2040,46 +2040,46 @@ public:
     template <class T>
     int32_t WriteValue(const T& a_value)
     {
-        if (direct && buffer) {
+        if (UseStreamBuffer && buffer) {
             int32_t result = BSStorage_PrepareStreamBuffer(sizeof(T));
             if (result != 0) {
                 return result;
             }
-            StorageBuffer* buf = buffer;
-            *reinterpret_cast<T*>(buf->cursor) = a_value;
-            buf->cursor += sizeof(T);
+            StreamBuffer* buf = buffer;
+            *reinterpret_cast<T*>(buf->pHead) = a_value;
+            buf->pHead += sizeof(T);
             return 0;
         }
         return Write(sizeof(T), &a_value);
     }
 
     uint64_t                 unk08;   // 08
-    StorageBuffer* buffer;  // 10
-    bool                     direct;  // 18
+    StreamBuffer* buffer;  // 10
+    bool                     UseStreamBuffer;  // 18
 };
 
 class Base {
 public:
-    bool REFREventCallbacks_IEventCallback_Save(Storage* a_storage);  // saves the base part
+    bool REFREventCallbacks_IEventCallback_Save(BSStorage* a_storage);  // saves the base part
 };
 
-class Object : public Base {
+class ScenePhaseResultsCallBack : public Base {
 public:
-    bool ScenePhaseResultsCallBack_Save(Storage* a_storage);
+    bool ScenePhaseResultsCallBack_Save(BSStorage* a_storage);
 
     uint64_t unk00;   // 00
     uint64_t unk08;   // 08
-    uint32_t formID;  // 10
-    uint32_t value;   // 14
+    uint32_t uiSceneFormID;  // 10
+    uint32_t uiPhaseID;   // 14
 };
 
-bool Object::ScenePhaseResultsCallBack_Save(Storage* a_storage)
+bool ScenePhaseResultsCallBack::ScenePhaseResultsCallBack_Save(BSStorage* a_storage)
 {
     bool saved = REFREventCallbacks_IEventCallback_Save(a_storage);
     FormIndex index;
-    index.BGSNumericIDIndex_SetNumericID(formID);
+    index.BGSNumericIDIndex_SetNumericID(uiSceneFormID);
     if (saved && a_storage->Write(3, &index) == 0) {
-        uint32_t v = value;
+        uint32_t v = uiPhaseID;
         if (a_storage->WriteValue(v) == 0) {
             return true;
         }

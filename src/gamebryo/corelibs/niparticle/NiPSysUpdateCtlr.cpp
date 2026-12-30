@@ -148,17 +148,17 @@ void NiPSysUpdateCtlr_SetTarget(Node* self, Node* parent)
 namespace ns_NiPSysUpdateCtlr_TargetIsRequiredType {
 struct Node;
 
-struct Child
+struct NiObjectNET
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual Node* unknown010();
 };
 
-struct Object
+struct NiPSysUpdateCtlr
 {
     uint8_t unknown000[0x38];
-    Child* unknown038;
+    NiObjectNET* m_pkTarget;
 };
 
 struct Node
@@ -169,9 +169,9 @@ struct Node
 
 extern Node NiParticleSystem_ms_RTTI;
 
-bool NiPSysUpdateCtlr_TargetIsRequiredType(Object* object)
+bool NiPSysUpdateCtlr_TargetIsRequiredType(NiPSysUpdateCtlr* object)
 {
-    Child* child = object->unknown038;
+    NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
     Node* node = child->unknown010();

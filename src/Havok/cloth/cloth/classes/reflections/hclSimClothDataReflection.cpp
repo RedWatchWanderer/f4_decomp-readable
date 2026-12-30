@@ -127,24 +127,24 @@ uint64_t getVtablehclSimClothData()
 
 // @f4 0x141e00300
 namespace ns_hclSimClothData_ctor_hkFinishLoadedObjectFlag {
-struct Member30
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct hclSimClothData
 {
 	void** pVtable;
 	char pad08[0x28];
-	Member30 k30;
+	hkStringPtr m_name;
 };
 extern void* hclSimClothData_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-Object* hclSimClothData_ctor(Object* apThis)
+hclSimClothData* hclSimClothData_ctor(hclSimClothData* apThis)
 {
 	apThis->pVtable = hclSimClothData_vftable;
-	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->k30);
+	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->m_name);
 	return apThis;
 }
 }   // namespace ns_hclSimClothData_ctor_hkFinishLoadedObjectFlag
@@ -270,18 +270,18 @@ void hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_dtor(PhysicsA
 
 // @f4 0x141e004f0
 namespace ns_hclSimClothData_CollidableTransformMap_dtor {
-struct Object;
+struct CollidableTransformMap;
 struct Object2;
 
-struct Object
+struct CollidableTransformMap
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
+    void* m_transformIndices_m_data; // +0x8
+    int m_transformIndices_m_size; // +0x10
+    int m_transformIndices_m_capacityAndFlags; // +0x14
+    void* m_offsets_m_data; // +0x18
+    int m_offsets_m_size; // +0x20
+    int m_offsets_m_capacityAndFlags; // +0x24
 };
 
 struct Object2
@@ -295,24 +295,24 @@ struct Object2
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void hclSimClothData_CollidableTransformMap_dtor(Object* apArg1)
+void hclSimClothData_CollidableTransformMap_dtor(CollidableTransformMap* apArg1)
 {
-    int value = apArg1->m24;
-    apArg1->m20 = 0;
+    int value = apArg1->m_offsets_m_capacityAndFlags;
+    apArg1->m_offsets_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m18, (value & 0x3fffffff) * 0x40);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_offsets_m_data, (value & 0x3fffffff) * 0x40);
     }
-    apArg1->m18 = 0;
-    apArg1->m24 = 0x80000000;
-    int value2 = (&apArg1->m14)[0];
-    apArg1->m10 = 0;
+    apArg1->m_offsets_m_data = 0;
+    apArg1->m_offsets_m_capacityAndFlags = 0x80000000;
+    int value2 = (&apArg1->m_transformIndices_m_capacityAndFlags)[0];
+    apArg1->m_transformIndices_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m8, (value2 & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_transformIndices_m_data, (value2 & 0x3fffffff) * 4);
     }
-    (&apArg1->m14)[0] = 0x80000000;
-    apArg1->m8 = 0;
+    (&apArg1->m_transformIndices_m_capacityAndFlags)[0] = 0x80000000;
+    apArg1->m_transformIndices_m_data = 0;
 }
 }   // namespace ns_hclSimClothData_CollidableTransformMap_dtor
 
@@ -421,7 +421,7 @@ void* DeletehclSimClothData(void* object, uint32_t flags) {
 // @f4 0x141e00720
 namespace ns_hkArrayBase_hclConstraintSet_clearAndDeallocate {
 typedef void* Element;
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -432,10 +432,10 @@ struct Array {
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hclConstraintSet_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclConstraintSet_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclConstraintSet_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hclConstraintSet_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
         allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
@@ -448,7 +448,7 @@ void Array::hkArrayBase_hclConstraintSet_clearAndDeallocate(Allocator& allocator
 namespace ns_hkArrayBase_hclSimClothPose_clearAndDeallocate {
 typedef void* Element;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -461,10 +461,10 @@ struct Array
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hclSimClothPose_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclSimClothPose_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclSimClothPose_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hclSimClothPose_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
@@ -477,7 +477,7 @@ void Array::hkArrayBase_hclSimClothPose_clearAndDeallocate(Allocator& allocator)
 // @f4 0x141e007e0
 namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate {
 typedef void* Element;
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -488,10 +488,10 @@ struct Array {
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
         allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));

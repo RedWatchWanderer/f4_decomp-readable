@@ -428,7 +428,7 @@ struct Unknown_ContextScope
     uint32_t saved;
 };
 
-class Unknown_Owner
+class MenuEventHandler
 {
 public:
     bool GameScript_MenuEventHandler_LoadGame(Unknown_HandleSource* handles, Unknown_Argument* argument, Unknown_Storage* storage,
@@ -438,7 +438,7 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pVM;
     BSSpinLock firstLock;
     Unknown_Table firstTable;
     BSSpinLock listLock;
@@ -447,7 +447,7 @@ public:
     Unknown_Table secondTable;
 };
 
-bool Unknown_Owner::GameScript_MenuEventHandler_LoadGame(Unknown_HandleSource* handles, Unknown_Argument* argument, Unknown_Storage* storage,
+bool MenuEventHandler::GameScript_MenuEventHandler_LoadGame(Unknown_HandleSource* handles, Unknown_Argument* argument, Unknown_Storage* storage,
                                           uint16_t version, Unknown_Extra* extra)
 {
     Unknown_ContextScope context(18);
@@ -847,14 +847,14 @@ struct Unknown_RefArray : BSTArrayHeapAllocator, BSTArrayBase
     }
 };
 
-class Unknown_Owner;
+class MenuEventHandler;
 
 // The visitor applied to each object.
 struct Unknown_Visitor
 {
     int BGSGameScriptMenuEventHandler_lambda_fa07bce2_operator_call(Unknown_Ref object);
 
-    Unknown_Owner* owner;
+    MenuEventHandler* owner;
     Unknown_Arg* argument;
 };
 
@@ -881,7 +881,7 @@ public:
     virtual int GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent(Unknown_Arg* argument) = 0;
 };
 
-class Unknown_Owner : public Unknown_Base0, public Unknown_Base1
+class MenuEventHandler : public Unknown_Base0, public Unknown_Base1
 {
 public:
     int GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent(Unknown_Arg* argument);
@@ -900,7 +900,7 @@ public:
     Unknown_RefArray objects;
 };
 
-int Unknown_Owner::GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent(Unknown_Arg* argument)
+int MenuEventHandler::GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent(Unknown_Arg* argument)
 {
     BSAutoLock guard(lock);
     Unknown_Visitor visitor = { this, argument };
@@ -1180,7 +1180,7 @@ struct Visitor {
 // Returns 1 to keep walking.
 int BGSGameScriptMenuEventHandler_lambda_74e9058b_operator_call(Visitor* visitor, Entry* entry);
 
-class Unknown_Table {
+class EventRegistrationObjectList {
 public:
     Iterator begin()
     {
@@ -1199,7 +1199,7 @@ public:
     Entry* entries;
 };
 
-void GameScript_Internal_EventRegistrationObjectList_HandleEvent(Unknown_Table* table, Unknown_Vm* vm, Unknown_Arg* argument, Unknown_Value* value)
+void GameScript_Internal_EventRegistrationObjectList_HandleEvent(EventRegistrationObjectList* table, Unknown_Vm* vm, Unknown_Arg* argument, Unknown_Value* value)
 {
     ContextScope context(18);
     Visitor visitor = { vm, argument, &value };

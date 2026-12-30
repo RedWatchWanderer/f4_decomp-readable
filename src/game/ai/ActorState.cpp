@@ -107,16 +107,16 @@ uint16_t ActorState_GetMoveModeForMaxSpeed(FlagsHolder* holder, uint8_t mode)
 
 // @f4 0x140e22eb0
 namespace ns_ActorState_SetGunState {
-struct Object;
+struct ActorState;
 
-struct Object
+struct ActorState
 {
     uint8_t pad0[0xc];
     int mc;
     void ActorState_SetGunState(int apArg2, unsigned char apArg3);
 };
 
-void Object::ActorState_SetGunState(int apArg2, uint8_t apArg3)
+void ActorState::ActorState_SetGunState(int apArg2, uint8_t apArg3)
 {
     if (apArg3)
     {
@@ -170,9 +170,9 @@ void Object::ActorState_SetGunState(int apArg2, uint8_t apArg3)
 
 // @f4 0x140e22fb0
 namespace ns_ActorState_ctor {
-struct Object;
+struct ActorState;
 
-struct Object
+struct ActorState
 {
 	void** pVtable;
 	unsigned int u8;
@@ -181,7 +181,7 @@ struct Object
 
 extern void* ActorState_vftable[];
 
-Object* ActorState_ctor(Object* apThis)
+ActorState* ActorState_ctor(ActorState* apThis)
 {
 	apThis->uc = apThis->uc & 0xfff00100;
 	apThis->uc = apThis->uc | 0x100100;
@@ -290,13 +290,13 @@ bool ActorState::DoClearMoveModeBits(uint16_t bits)
 
 // @f4 0x140e23040
 namespace ns_ActorState_DoGetMoveMode {
-struct Self {
+struct ActorState {
     void* f00;
     unsigned int value;
 };
 
 // src: reasoned — 14-bit field read
-unsigned int ActorState_DoGetMoveMode(Self* self)
+unsigned int ActorState_DoGetMoveMode(ActorState* self)
 {
     return self->value & 0x3fff;
 }
@@ -354,13 +354,13 @@ void ActorState_SetReloadingImpl(Actor* object)
 
 // @f4 0x140e230a0
 namespace ns_ActorState_DoGetSprinting {
-struct Self {
+struct ActorState {
     void* f00;
     unsigned int value;
 };
 
 // src: reasoned — flag bit 8 of the dword at 0x8
-bool ActorState_DoGetSprinting(Self* self)
+bool ActorState_DoGetSprinting(ActorState* self)
 {
     if ((self->value >> 8) & 1)
         return true;

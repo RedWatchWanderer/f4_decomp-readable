@@ -208,52 +208,52 @@ inline long AtomicDecrement(volatile long* v)
     return count;
 }
 
-struct KeyData
+struct NiFloatData
 {
     virtual void Slot0();
     virtual void DeleteThis();
     volatile long refCount;     // 0x08
     char pad0c[4];
-    uint32_t count;             // 0x10
+    uint32_t m_uiNumKeys;             // 0x10
     char pad14[4];
-    char* keys;                 // 0x18
-    uint32_t keyType;           // 0x20
-    uint8_t keySize;            // 0x24
+    char* m_pkKeys;                 // 0x18
+    uint32_t m_eType;           // 0x20
+    uint8_t m_ucKeySize;            // 0x24
 };
 
 struct DataPtr
 {
-    KeyData* p;
+    NiFloatData* p;
     void Reset()
     {
-        KeyData* old = p;
+        NiFloatData* old = p;
         p = 0;
         if (old && AtomicDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
 };
 
-struct Interpolator
+struct NiFloatInterpolator
 {
     char pad00[0x18];
-    float value;                // 0x18
+    float m_fFloatValue;                // 0x18
     char pad1c[4];
-    DataPtr data;     // 0x20
+    DataPtr m_spFloatData;     // 0x20
 };
 
-void NiFloatInterpolator_Collapse(Interpolator* self)
+void NiFloatInterpolator_Collapse(NiFloatInterpolator* self)
 {
-    KeyData* data = self->data.p;
+    NiFloatData* data = self->m_spFloatData.p;
     if (!data)
         return;
-    uint32_t count = data->count;
-    uint32_t type = data->keyType;
-    uint8_t size = data->keySize;
-    char* keys = data->keys;
+    uint32_t count = data->m_uiNumKeys;
+    uint32_t type = data->m_eType;
+    uint8_t size = data->m_ucKeySize;
+    char* keys = data->m_pkKeys;
     if (count == 0)
     {
-        self->data.Reset();
-        self->value = NiInterpolator_INVALID_FLOAT;
+        self->m_spFloatData.Reset();
+        self->m_fFloatValue = NiInterpolator_INVALID_FLOAT;
         return;
     }
     float first = *(float*)(keys + 4);
@@ -274,8 +274,8 @@ void NiFloatInterpolator_Collapse(Interpolator* self)
         if (!same)
             return;
     }
-    self->data.Reset();
-    self->value = first;
+    self->m_spFloatData.Reset();
+    self->m_fFloatValue = first;
 }
 }   // namespace ns_NiFloatInterpolator_Collapse
 

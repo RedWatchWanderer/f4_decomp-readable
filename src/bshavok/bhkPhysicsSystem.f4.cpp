@@ -63,20 +63,20 @@ inline MemoryManager* GetMemoryManager() {
     return &MemoryManager_Instance_cbuffer;
 }
 
-class bhkPhysicsSystemBase;
-void NiObject_ctor(bhkPhysicsSystemBase* system);
+class NiObject;
+void NiObject_ctor(NiObject* system);
 
-class __declspec(novtable) bhkPhysicsSystemBase {
+class __declspec(novtable) NiObject {
 public:
-    __forceinline bhkPhysicsSystemBase() {
+    __forceinline NiObject() {
         NiObject_ctor(this);
     }
-    virtual ~bhkPhysicsSystemBase();
+    virtual ~NiObject();
 
     uint64_t unk08;
 };
 
-class bhkPhysicsSystem : public bhkPhysicsSystemBase {
+class bhkPhysicsSystem : public NiObject {
 public:
     __forceinline bhkPhysicsSystem() {}
     virtual ~bhkPhysicsSystem();

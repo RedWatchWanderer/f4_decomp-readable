@@ -731,15 +731,15 @@ Scaleform::String& Scaleform::String::StripExtension() {
 
 // @f4 0x1421264f0
 namespace ns_Scaleform_String_StripProtocol {
-struct StringSlot
+struct String
 {
     uintptr_t unk00;
 };
 
 char* Scaleform_ScanPathProtocol(uintptr_t key);
-void Scaleform_String_AssignString(StringSlot* self, const char* text, size_t length);
+void Scaleform_String_AssignString(String* self, const char* text, size_t length);
 
-StringSlot* Scaleform_String_StripProtocol(StringSlot* self)
+String* Scaleform_String_StripProtocol(String* self)
 {
     char* text = Scaleform_ScanPathProtocol((self->unk00 & ~3ull) + 0xc);
     if (text != 0)

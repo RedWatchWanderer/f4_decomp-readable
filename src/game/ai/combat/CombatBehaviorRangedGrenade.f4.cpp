@@ -1201,16 +1201,16 @@ struct BehaviorFrames {
     BehaviorFrame local[1];
   };
 };
-struct BehaviorCursor {
-  BehaviorFrames *frames;
-  unsigned index;
+struct ObjectPtr {
+  BehaviorFrames *pThread;
+  unsigned uiStackIndex;
   unsigned depth;
 };
 class CombatBehaviorThread {
 public:
   char stack[0x128];
-  BehaviorCursor current;
-  char pad[0x158 - 0x128 - sizeof(BehaviorCursor)];
+  ObjectPtr current;
+  char pad[0x158 - 0x128 - sizeof(ObjectPtr)];
   CombatBehaviorController *pController;
   void SetFailed(bool abFailed) throw();
   void Ascend() throw();
@@ -1222,12 +1222,12 @@ static inline CombatController *CurrentController() throw() {
 template <class T> class CombatBehaviorContext {
 public:
   static T *GetContext() throw() {
-    BehaviorCursor current = CombatBehaviorController_pCurrentThread->current;
-    BehaviorFrames *frames = current.frames;
+    ObjectPtr current = CombatBehaviorController_pCurrentThread->current;
+    BehaviorFrames *frames = current.pThread;
     BehaviorFrame *entries =
         (frames->capacity & 0x80000000u) ? frames->local : frames->heap;
     return reinterpret_cast<T *>(frames->stack.pBuffer +
-                                 entries[current.index].stackOffset);
+                                 entries[current.uiStackIndex].stackOffset);
   }
 };
 
@@ -1449,16 +1449,16 @@ struct BehaviorFrames {
     BehaviorFrame local[1];
   };
 };
-struct BehaviorCursor {
-  BehaviorFrames *frames;
-  unsigned index;
+struct ObjectPtr {
+  BehaviorFrames *pThread;
+  unsigned uiStackIndex;
   unsigned depth;
 };
 class CombatBehaviorThread {
 public:
   char stack[0x128];
-  BehaviorCursor current;
-  char pad[0x158 - 0x128 - sizeof(BehaviorCursor)];
+  ObjectPtr current;
+  char pad[0x158 - 0x128 - sizeof(ObjectPtr)];
   CombatBehaviorController *pController;
   void SetFailed(bool abFailed);
   void Ascend();
@@ -1468,10 +1468,10 @@ static inline CombatController *CurrentController() { return CombatBehaviorContr
 template <class T> class CombatBehaviorContext {
 public:
   static T *GetContext() {
-    BehaviorCursor current = CombatBehaviorController_pCurrentThread->current;
-    BehaviorFrames *frames = current.frames;
+    ObjectPtr current = CombatBehaviorController_pCurrentThread->current;
+    BehaviorFrames *frames = current.pThread;
     BehaviorFrame *entries = (frames->capacity & 0x80000000u) ? frames->local : frames->heap;
-    return reinterpret_cast<T *>(frames->stack.pBuffer + entries[current.index].stackOffset);
+    return reinterpret_cast<T *>(frames->stack.pBuffer + entries[current.uiStackIndex].stackOffset);
   }
 };
 

@@ -51,16 +51,16 @@ void* getVtablehkbEventDrivenModifierInternalState()
 
 // @f4 0x141de2790
 namespace ns_hkbEventDrivenModifierInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbEventDrivenModifierInternalState;
 
-struct Object
+struct hkbEventDrivenModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbEventDrivenModifierInternalState_vftable[];
 
-Object* hkbEventDrivenModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbEventDrivenModifierInternalState* hkbEventDrivenModifierInternalState_ctor_hkFinishLoadedObjectFlag(hkbEventDrivenModifierInternalState* apArg1)
 {
     apArg1->m0 = hkbEventDrivenModifierInternalState_vftable;
     return apArg1;
@@ -69,16 +69,16 @@ Object* hkbEventDrivenModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object
 
 // @f4 0x141de27a0
 namespace ns_hkbEventDrivenModifierInternalState_dtor {
-struct Object;
+struct hkbEventDrivenModifierInternalState;
 
-struct Object
+struct hkbEventDrivenModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbEventDrivenModifierInternalState_dtor(Object* apArg1)
+void* hkbEventDrivenModifierInternalState_dtor(hkbEventDrivenModifierInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

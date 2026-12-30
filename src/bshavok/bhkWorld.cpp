@@ -94,12 +94,12 @@ struct RegisteredObjects
     uint32_t capacityAndFlags;
 };
 
-struct ObjectRegistry
+struct hclBSWorld
 {
     const void* vtable;
-    uint32_t referenceCount;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0C;
-    RegisteredObjects registered;
+    RegisteredObjects m_clothInstances;
     unsigned char pad20[0x80];
     BSSpinLock lock;
 };
@@ -114,7 +114,7 @@ struct CursorContext
     PhysicsObject* const* current;
 };
 
-void hclBSWorld_RemoveClothInstances(ObjectRegistry* registry, const ObjectList& objects)
+void hclBSWorld_RemoveClothInstances(hclBSWorld* registry, const ObjectList& objects)
 {
     LockContext lockContext;
     CursorContext cursor;
@@ -128,9 +128,9 @@ void hclBSWorld_RemoveClothInstances(ObjectRegistry* registry, const ObjectList&
     {
         PhysicsObject* object = *cursor.current;
         int32_t index = -1;
-        for (int32_t scan = 0; scan < registry->registered.count; ++scan)
+        for (int32_t scan = 0; scan < registry->m_clothInstances.count; ++scan)
         {
-            if (registry->registered.objects[scan] == object)
+            if (registry->m_clothInstances.objects[scan] == object)
             {
                 index = scan;
                 break;
@@ -561,20 +561,20 @@ void hknpBSWorld::setBodyLinearVelocity(hknpBodyId bodyId, const hkVector4f& lin
 
 // @f4 0x141d6d120
 namespace ns_hknpBSWorld_setBodyAngularVelocity {
-struct TransformController;
-struct BodyId { int32_t index; };
+struct hknpBSWorld;
+struct hknpBodyId { int32_t index; };
 extern const __m128 g_vectorfConstants_2_m128_f32_0;
 extern const __m128 g_vectorfConstants_35_m128_f32_0;
 
-void hknpWorld_setBodyAngularVelocity(TransformController* controller, BodyId body, const __m128& scale);
-void hknpBSWorld_deferActivationForPendingBody(TransformController* controller, BodyId body);
+void hknpWorld_setBodyAngularVelocity(hknpBSWorld* controller, hknpBodyId body, const __m128& scale);
+void hknpBSWorld_deferActivationForPendingBody(hknpBSWorld* controller, hknpBodyId body);
 
-struct TransformController
+struct hknpBSWorld
 {
-    void hknpBSWorld_setBodyAngularVelocity(BodyId body, const __m128& scale);
+    void hknpBSWorld_setBodyAngularVelocity(hknpBodyId body, const __m128& scale);
 };
 
-void TransformController::hknpBSWorld_setBodyAngularVelocity(BodyId body, const __m128& scale)
+void hknpBSWorld::hknpBSWorld_setBodyAngularVelocity(hknpBodyId body, const __m128& scale)
 {
     hknpWorld_setBodyAngularVelocity(this, body, scale);
     const __m128 difference = _mm_sub_ps(scale, g_vectorfConstants_2_m128_f32_0);
@@ -589,13 +589,13 @@ void TransformController::hknpBSWorld_setBodyAngularVelocity(BodyId body, const 
 // @f4 0x141d6d180
 namespace ns_hknpBSWorld_applyBodyLinearImpulse {
 // A 4-byte value passed by value.
-struct Value {
-    int value;
+struct hknpBodyId {
+    int m_value;
 };
 void hknpWorld_applyBodyLinearImpulse(void* object);
-void hknpBSWorld_deferActivationForPendingBody(void* object, Value value);
+void hknpBSWorld_deferActivationForPendingBody(void* object, hknpBodyId value);
 
-void hknpBSWorld_applyBodyLinearImpulse(void* object, Value value)
+void hknpBSWorld_applyBodyLinearImpulse(void* object, hknpBodyId value)
 {
     hknpWorld_applyBodyLinearImpulse(object);
     hknpBSWorld_deferActivationForPendingBody(object, value);
@@ -605,13 +605,13 @@ void hknpBSWorld_applyBodyLinearImpulse(void* object, Value value)
 // @f4 0x141d6d1b0
 namespace ns_hknpBSWorld_applyBodyAngularImpulse {
 // A 4-byte value passed by value.
-struct Value {
-    int value;
+struct hknpBodyId {
+    int m_value;
 };
 void hknpWorld_applyBodyAngularImpulse(void* object);
-void hknpBSWorld_deferActivationForPendingBody(void* object, Value value);
+void hknpBSWorld_deferActivationForPendingBody(void* object, hknpBodyId value);
 
-void hknpBSWorld_applyBodyAngularImpulse(void* object, Value value)
+void hknpBSWorld_applyBodyAngularImpulse(void* object, hknpBodyId value)
 {
     hknpWorld_applyBodyAngularImpulse(object);
     hknpBSWorld_deferActivationForPendingBody(object, value);
@@ -621,13 +621,13 @@ void hknpBSWorld_applyBodyAngularImpulse(void* object, Value value)
 // @f4 0x141d6d1e0
 namespace ns_hknpBSWorld_applyBodyImpulseAt {
 // A 4-byte value passed by value.
-struct Value {
-    int value;
+struct hknpBodyId {
+    int m_value;
 };
 void hknpWorld_applyBodyImpulseAt(void* object);
-void hknpBSWorld_deferActivationForPendingBody(void* object, Value value);
+void hknpBSWorld_deferActivationForPendingBody(void* object, hknpBodyId value);
 
-void hknpBSWorld_applyBodyImpulseAt(void* object, Value value)
+void hknpBSWorld_applyBodyImpulseAt(void* object, hknpBodyId value)
 {
     hknpWorld_applyBodyImpulseAt(object);
     hknpBSWorld_deferActivationForPendingBody(object, value);
@@ -1092,9 +1092,9 @@ void hknpBSWorld_getActionManager(void)
 
 // @f4 0x141d6d890
 namespace ns_hknpBSWorld_markForWrite {
-struct Object;
+struct hknpBSWorld;
 
-struct Object
+struct hknpBSWorld
 {
     uint8_t pad0[0x6d8];
     unsigned char m6d8; // +0x6d8
@@ -1102,7 +1102,7 @@ struct Object
 
 void BSReadWriteLock_LockForWrite(void*);
 
-void hknpBSWorld_markForWrite(Object* apArg1)
+void hknpBSWorld_markForWrite(hknpBSWorld* apArg1)
 {
     BSReadWriteLock_LockForWrite(&apArg1->m6d8);
 }
@@ -1110,9 +1110,9 @@ void hknpBSWorld_markForWrite(Object* apArg1)
 
 // @f4 0x141d6d8b0
 namespace ns_hknpBSWorld_unmarkForWrite {
-struct Object;
+struct hknpBSWorld;
 
-struct Object
+struct hknpBSWorld
 {
     uint8_t pad0[0x6d8];
     unsigned char m6d8; // +0x6d8
@@ -1120,7 +1120,7 @@ struct Object
 
 void BSReadWriteLock_UnlockWrite(void*);
 
-void hknpBSWorld_unmarkForWrite(Object* apArg1)
+void hknpBSWorld_unmarkForWrite(hknpBSWorld* apArg1)
 {
     BSReadWriteLock_UnlockWrite(&apArg1->m6d8);
 }
@@ -1128,9 +1128,9 @@ void hknpBSWorld_unmarkForWrite(Object* apArg1)
 
 // @f4 0x141d6d8d0
 namespace ns_hknpBSWorld_markForRead {
-struct Object;
+struct hknpBSWorld;
 
-struct Object
+struct hknpBSWorld
 {
     uint8_t pad0[0x6d8];
     unsigned char m6d8; // +0x6d8
@@ -1138,7 +1138,7 @@ struct Object
 
 void BSReadWriteLock_LockForRead(void*);
 
-void hknpBSWorld_markForRead(Object* apArg1)
+void hknpBSWorld_markForRead(hknpBSWorld* apArg1)
 {
     BSReadWriteLock_LockForRead(&apArg1->m6d8);
 }
@@ -1146,9 +1146,9 @@ void hknpBSWorld_markForRead(Object* apArg1)
 
 // @f4 0x141d6d8f0
 namespace ns_hknpBSWorld_unmarkForRead {
-struct Object;
+struct hknpBSWorld;
 
-struct Object
+struct hknpBSWorld
 {
     uint8_t pad0[0x6d8];
     unsigned char m6d8; // +0x6d8
@@ -1156,7 +1156,7 @@ struct Object
 
 void BSReadWriteLock_UnlockRead(void*);
 
-void hknpBSWorld_unmarkForRead(Object* apArg1)
+void hknpBSWorld_unmarkForRead(hknpBSWorld* apArg1)
 {
     BSReadWriteLock_UnlockRead(&apArg1->m6d8);
 }
@@ -1418,11 +1418,11 @@ void hknpBSWorld::activatePendingBodiesPostCollide(hknpWorld* world, hknpSolverD
 
 // @f4 0x141d6dfb0
 namespace ns_hknpBSWorld_addConstraintBodyMapEntry {
-struct Pair
+struct hknpConstraintCinfo
 {
     uint8_t  unk00[8];
-    uint32_t a; // 0x08
-    uint32_t b; // 0x0c
+    uint32_t m_bodyA; // 0x08
+    uint32_t m_bodyB; // 0x0c
 };
 
 void hkMultiMap_insert_uint(void* links, uint32_t from, uint32_t to);
@@ -1433,19 +1433,19 @@ struct Arg
     void* value;
 };
 
-struct Object
+struct hknpBSWorld
 {
-    void hknpBSWorld_addConstraintBodyMapEntry(Arg unused, const Pair* pair);
+    void hknpBSWorld_addConstraintBodyMapEntry(Arg unused, const hknpConstraintCinfo* pair);
 
     uint8_t unk000[0x718];
     uint8_t links[8]; // 0x718
 };
 
 // Links the pair both ways.
-void Object::hknpBSWorld_addConstraintBodyMapEntry(Arg unused, const Pair* pair)
+void hknpBSWorld::hknpBSWorld_addConstraintBodyMapEntry(Arg unused, const hknpConstraintCinfo* pair)
 {
-    hkMultiMap_insert_uint(links, pair->a, pair->b);
-    hkMultiMap_insert_uint(links, pair->b, pair->a);
+    hkMultiMap_insert_uint(links, pair->m_bodyA, pair->m_bodyB);
+    hkMultiMap_insert_uint(links, pair->m_bodyB, pair->m_bodyA);
 }
 }   // namespace ns_hknpBSWorld_addConstraintBodyMapEntry
 
@@ -1748,15 +1748,15 @@ float bhkWorld_SethkOrigin(__int64 self, __int64 arOrigin)
 namespace ns_bhkWorld_FinishClothStep {
 void hclWorld_firePostSimulateCallback(void* target, float value);
 
-struct Object {
+struct bhkWorld {
     char unk000[0x148];
-    void* target;  // 148
+    void* spClothWorld;  // 148
 };
 
 // src: reasoned; hclWorld_firePostSimulateCallback on the target with 0.016 (one 60 Hz frame), when there is one. Name unknown.
-void bhkWorld_FinishClothStep(const Object* object)
+void bhkWorld_FinishClothStep(const bhkWorld* object)
 {
-    void* target = object->target;
+    void* target = object->spClothWorld;
     if (target) {
         hclWorld_firePostSimulateCallback(target, 0.016f);
     }
@@ -2824,7 +2824,7 @@ void WalkTree(Node* node, WalkArg* arg, WalkCallback callback)
 
 // @f4 0x141d71de0
 namespace ns_bhkWorld_RemoveObject {
-class Node {
+class bhkNPCollisionObject {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2875,15 +2875,15 @@ public:
     virtual void Slot46();
     virtual void Slot47();
     void* unk08;
-    void* unk10;
-    unsigned short flags;  // 18
+    void* m_pkSceneObject;
+    unsigned short m_uFlags;  // 18
 };
 
 // src: reasoned; sets flag 0x80 and runs vtable slot 47, when there is a node. Name unknown.
-void bhkWorld_RemoveObject(Node* node)
+void bhkWorld_RemoveObject(bhkNPCollisionObject* node)
 {
     if (node) {
-        node->flags |= 0x80;
+        node->m_uFlags |= 0x80;
         node->Slot47();
     }
 }
@@ -2913,13 +2913,13 @@ struct Node {
     unsigned short flags;  // 18
 };
 
-struct Source {
+struct ObjectRecData {
     char unk00[0x10];
     int enabled;  // 10
 };
 
 // src: reasoned; copies the source enabled state into flag 0x800. Name unknown.
-void bhkWorld_DismemberedLimbObject(Node* node, const Source* source)
+void bhkWorld_DismemberedLimbObject(Node* node, const ObjectRecData* source)
 {
     if (source->enabled) {
         node->flags |= 0x800;
@@ -2931,9 +2931,9 @@ void bhkWorld_DismemberedLimbObject(Node* node, const Source* source)
 
 // @f4 0x141d71e40
 namespace ns_bhkWorld_KillHavokOnObject {
-struct Cls {
+struct bhkNPCollisionObject {
     uint8_t unk00[0x10];
-    void* ptr10;
+    void* m_pkSceneObject;
 };
 
 struct Ref {
@@ -2943,9 +2943,9 @@ struct Ref {
     void* owner;
 };
 
-extern "C" void bhkWorld_KillHavokOnObject(Cls* self)
+extern "C" void bhkWorld_KillHavokOnObject(bhkNPCollisionObject* self)
 {
-    void* p = self->ptr10;
+    void* p = self->m_pkSceneObject;
     if (p == nullptr) {
         return;
     }
@@ -2972,10 +2972,10 @@ extern "C" void bhkWorld_KillHavokOnObject(Cls* self)
 // @f4 0x141d71eb0
 namespace ns_bhkWorld_SetMotionOnObject {
 // Argument block read by the forwarder; only the field at 0x10 is used here.
-struct ForwardedParam {
+struct ObjectRecData {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t eAction;
     uint32_t unk0C;
     uint32_t unk10;
 };
@@ -2983,7 +2983,7 @@ struct ForwardedParam {
 void bhkNPCollisionObject_SetMotionType(void* target, uint32_t value);
 
 // Forwards the field at 0x10 of the second argument to the handler.
-void bhkWorld_SetMotionOnObject(void* target, ForwardedParam* param) {
+void bhkWorld_SetMotionOnObject(void* target, ObjectRecData* param) {
     bhkNPCollisionObject_SetMotionType(target, param->unk10);
 }
 }   // namespace ns_bhkWorld_SetMotionOnObject
@@ -3014,19 +3014,19 @@ extern "C" void bhkWorld_GroupObject(void* self, void* arg)
 namespace ns_bhkWorld_QActiveObject {
 bool bhkNPCollisionObject_IsActive(void* a, void* b);
 
-struct State {
+struct ObjectRecData {
     char unk00[0x10];
     int count;      // 10
     char unk14[0x24];
-    bool pending;   // 38
+    bool bRecurse;   // 38
 };
 
 // src: reasoned; on bhkNPCollisionObject_IsActive success, counts the state and clears its pending flag. Name unknown.
-void bhkWorld_QActiveObject(void* a, State* state)
+void bhkWorld_QActiveObject(void* a, ObjectRecData* state)
 {
     if (bhkNPCollisionObject_IsActive(a, state)) {
         ++state->count;
-        state->pending = false;
+        state->bRecurse = false;
     }
 }
 }   // namespace ns_bhkWorld_QActiveObject
@@ -3055,29 +3055,29 @@ extern "C" void bhkWorld_ActivateObject(void* self)
 
 // @f4 0x141d71f90
 namespace ns_bhkWorld_DoEnableCollision {
-struct PhysicsObject;
+struct bhkNPCollisionObject;
 
 struct PhysicsDispatch
 {
     void* inheritedMethods[48];
-    void (*setFlags)(PhysicsObject* object, uint32_t flags);
+    void (*setFlags)(bhkNPCollisionObject* object, uint32_t flags);
 };
 
-struct PhysicsObject
+struct bhkNPCollisionObject
 {
     PhysicsDispatch* dispatch;
 };
 
-struct ShapeState
+struct ObjectRecData
 {
-    void* body;
+    void* pWorld;
     void* shape;
     uint32_t activeCount;
 };
 
-uint32_t* bhkNPCollisionObject_GetCollisionFilterInfo(PhysicsObject* object, uint32_t* flags);
+uint32_t* bhkNPCollisionObject_GetCollisionFilterInfo(bhkNPCollisionObject* object, uint32_t* flags);
 
-void bhkWorld_DoEnableCollision(PhysicsObject* object, const ShapeState* shapeState)
+void bhkWorld_DoEnableCollision(bhkNPCollisionObject* object, const ObjectRecData* shapeState)
 {
     if (object)
     {
@@ -3095,15 +3095,15 @@ void bhkWorld_DoEnableCollision(PhysicsObject* object, const ShapeState* shapeSt
 
 // @f4 0x141d71ff0
 namespace ns_bhkWorld_SaveSnapshot {
-struct Object;
+struct bhkWorld;
 struct Localm158;
 struct Local8;
 struct Result1;
 
-struct Object
+struct bhkWorld
 {
 	char pad00[0x60];
-	unsigned __int64 u60;
+	unsigned __int64 spWorldNP;
 };
 
 struct Localm158
@@ -3125,11 +3125,11 @@ void hknpWorldSnapshot_ctor_hknpWorld(void*, unsigned __int64);
 Result1* hknpWorldSnapshot_save_char(void*, void*, unsigned __int64);
 void hknpWorldSnapshot_dtor(void*);
 
-unsigned char bhkWorld_SaveSnapshot(Object* apThis, unsigned __int64 auiArg1)
+unsigned char bhkWorld_SaveSnapshot(bhkWorld* apThis, unsigned __int64 auiArg1)
 {
 	Localm158 kLocalm158;
 	Local8 kLocal8;
-	unsigned __int64 u602 = apThis->u60;
+	unsigned __int64 u602 = apThis->spWorldNP;
 	if (u602)
 	{
 	hknpWorldSnapshot_ctor_hknpWorld(&kLocalm158, u602);
@@ -3507,10 +3507,10 @@ struct WorldLockScope
 
 struct PhysicsSystemData;
 struct PhysicsTransform;
-struct PhysicsSystem
+struct hknpPhysicsSystem
 {
     const void* dispatch;
-    uint32_t references;
+    uint32_t m_memSizeAndRefCount;
     PhysicsSystemData* data;
     PhysicsWorld* world;
     struct IndexArray
@@ -3523,24 +3523,24 @@ struct PhysicsSystem
     IndexArray constraints;
 };
 
-PhysicsSystem* hknpPhysicsSystem_ctor(void* storage, PhysicsSystemData* data, PhysicsWorld* world,
+hknpPhysicsSystem* hknpPhysicsSystem_ctor(void* storage, PhysicsSystemData* data, PhysicsWorld* world,
     const PhysicsTransform* transform, uint32_t collisionFilter, bool activate, uint32_t options);
 
-struct PhysicsContext
+struct bhkWorld
 {
     uint8_t contextState[0x60];
     PhysicsWorld* world;
 
-    PhysicsSystem* bhkWorld_CreatePhysicsSystemInstance(PhysicsSystemData* data, const PhysicsTransform* transform);
+    hknpPhysicsSystem* bhkWorld_CreatePhysicsSystemInstance(PhysicsSystemData* data, const PhysicsTransform* transform);
 };
 
-PhysicsSystem* PhysicsContext::bhkWorld_CreatePhysicsSystemInstance(PhysicsSystemData* data, const PhysicsTransform* transform)
+hknpPhysicsSystem* bhkWorld::bhkWorld_CreatePhysicsSystemInstance(PhysicsSystemData* data, const PhysicsTransform* transform)
 {
     WorldLockScope scope;
     scope.Enter(world);
     ThreadData* thread = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* storage = thread->allocator->Allocate(sizeof(PhysicsSystem));
-    PhysicsSystem* system = storage ? hknpPhysicsSystem_ctor(storage, data, world, transform, 0, false, 5) : 0;
+    void* storage = thread->allocator->Allocate(sizeof(hknpPhysicsSystem));
+    hknpPhysicsSystem* system = storage ? hknpPhysicsSystem_ctor(storage, data, world, transform, 0, false, 5) : 0;
     scope.Leave();
     return system;
 }
@@ -3721,16 +3721,16 @@ void bhkWorld::ScaleSolverInfo()
 
 // @f4 0x141d72b30
 namespace ns_bhkWorld_ResizeClothBuffer {
-struct Object;
+struct bhkWorld;
 struct Result1;
 struct Result3;
 
-struct Object
+struct bhkWorld
 {
 	char pad00[0x148];
-	unsigned __int64 u148;
-	unsigned __int64 u150;
-	unsigned int u158;
+	unsigned __int64 spClothWorld;
+	unsigned __int64 pClothStepBuffer;
+	unsigned int iClothStepBufferSize;
 };
 
 struct Result1
@@ -3751,13 +3751,13 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 void hkMemoryRouter_alignedFree(unsigned __int64, unsigned __int64);
 unsigned __int64 hkMemoryRouter_alignedAlloc(unsigned __int64, unsigned int, unsigned int);
 
-void bhkWorld_ResizeClothBuffer(Object* apThis)
+void bhkWorld_ResizeClothBuffer(bhkWorld* apThis)
 {
-	unsigned int u1482 = hclWorld_calcStepBufferSize(apThis->u148);
+	unsigned int u1482 = hclWorld_calcStepBufferSize(apThis->spClothWorld);
 	unsigned int v0 = (unsigned int)u1482;
-	if ((int)((unsigned int)u1482) > (int)apThis->u158)
+	if ((int)((unsigned int)u1482) > (int)apThis->iClothStepBufferSize)
 	{
-	unsigned __int64 u1502 = apThis->u150;
+	unsigned __int64 u1502 = apThis->pClothStepBuffer;
 	if (u1502)
 	{
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -3765,67 +3765,67 @@ void bhkWorld_ResizeClothBuffer(Object* apThis)
 	}
 	Result3* r3 = (Result3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	unsigned __int64 alignedAlloc = hkMemoryRouter_alignedAlloc(r3->u58, v0, 0x10);
-	apThis->u158 = v0;
-	apThis->u150 = alignedAlloc;
+	apThis->iClothStepBufferSize = v0;
+	apThis->pClothStepBuffer = alignedAlloc;
 	}
 }
 }   // namespace ns_bhkWorld_ResizeClothBuffer
 
 // @f4 0x141d72be0
 namespace ns_bhkPickData_Reset {
-struct Object;
-struct Object2;
+struct bhkPickData;
+struct hknpCollisionQueryCollector;
 
-struct Object
+struct bhkPickData
 {
     uint8_t pad0[0x60];
     __m128 m60; // +0x60
     __m128 m70; // +0x70
-    int m80; // +0x80
+    int npResult_m_fraction; // +0x80
     uint8_t pad84[0x4];
-    int m88; // +0x88
-    unsigned short m8c; // +0x8c
+    int npResult_m_queryBodyInfo_m_bodyId; // +0x88
+    unsigned short npResult_m_queryBodyInfo_m_shapeMaterialId; // +0x8c
     uint8_t pad8e[0x2];
-    unsigned int m90; // +0x90
-    int m94; // +0x94
-    void* m98; // +0x98
-    int ma0; // +0xa0
-    unsigned short ma4; // +0xa4
+    unsigned int npResult_m_queryBodyInfo_m_shapeKey; // +0x90
+    int npResult_m_queryBodyInfo_m_shapeCollisionFilterInfo; // +0x94
+    void* npResult_m_queryBodyInfo_m_shapeUserData; // +0x98
+    int npResult_m_hitBodyInfo_m_bodyId; // +0xa0
+    unsigned short npResult_m_hitBodyInfo_m_shapeMaterialId; // +0xa4
     uint8_t pada6[0x2];
-    unsigned int ma8; // +0xa8
-    int mac; // +0xac
-    void* mb0; // +0xb0
+    unsigned int npResult_m_hitBodyInfo_m_shapeKey; // +0xa8
+    int npResult_m_hitBodyInfo_m_shapeCollisionFilterInfo; // +0xac
+    void* npResult_m_hitBodyInfo_m_shapeUserData; // +0xb0
     void* mb8; // +0xb8
     uint8_t padc0[0x10];
-    Object2* md0; // +0xd0
+    hknpCollisionQueryCollector* pnpCollector; // +0xd0
 };
 
-struct Object2
+struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
     virtual int vf2(int);
 };
 
-void bhkPickData_Reset(Object* apArg1)
+void bhkPickData_Reset(bhkPickData* apArg1)
 {
-    apArg1->m80 = 0x7f7fffee;
+    apArg1->npResult_m_fraction = 0x7f7fffee;
     (&apArg1->mb8)[0] = 0;
     apArg1->m60 = _mm_setzero_ps();
     apArg1->m70 = _mm_setzero_ps();
-    (&apArg1->m88)[0] = 0x7fffffff;
-    apArg1->m90 = 0xffffffff;
-    apArg1->m8c = 0xffff;
-    apArg1->m94 = 0;
-    apArg1->m98 = 0;
-    apArg1->ma0 = 0x7fffffff;
-    apArg1->ma8 = 0xffffffff;
-    apArg1->ma4 = 0xffff;
-    apArg1->mac = 0;
-    apArg1->mb0 = 0;
-    if (apArg1->md0 != 0)
+    (&apArg1->npResult_m_queryBodyInfo_m_bodyId)[0] = 0x7fffffff;
+    apArg1->npResult_m_queryBodyInfo_m_shapeKey = 0xffffffff;
+    apArg1->npResult_m_queryBodyInfo_m_shapeMaterialId = 0xffff;
+    apArg1->npResult_m_queryBodyInfo_m_shapeCollisionFilterInfo = 0;
+    apArg1->npResult_m_queryBodyInfo_m_shapeUserData = 0;
+    apArg1->npResult_m_hitBodyInfo_m_bodyId = 0x7fffffff;
+    apArg1->npResult_m_hitBodyInfo_m_shapeKey = 0xffffffff;
+    apArg1->npResult_m_hitBodyInfo_m_shapeMaterialId = 0xffff;
+    apArg1->npResult_m_hitBodyInfo_m_shapeCollisionFilterInfo = 0;
+    apArg1->npResult_m_hitBodyInfo_m_shapeUserData = 0;
+    if (apArg1->pnpCollector != 0)
     {
-        apArg1->md0->vf2(0); return;
+        apArg1->pnpCollector->vf2(0); return;
     }
 }
 }   // namespace ns_bhkPickData_Reset
@@ -3996,7 +3996,7 @@ NiAVObject* bhkPickData::GetNiAVObject(const hknpRayCastQueryResult& arResult) c
 
 // @f4 0x141d72e40
 namespace ns_bhkPickData_GetAllCollectorRayHitSize {
-class Target {
+class hknpCollisionQueryCollector {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -4006,17 +4006,17 @@ public:
     virtual void* Slot05();
 };
 
-struct Object {
+struct bhkPickData {
     char unk00[0xd0];
-    Target* target;  // d0
-    int disabled;              // d8
+    hknpCollisionQueryCollector* pnpCollector;  // d0
+    int eCollectorType;              // d8
 };
 
 // src: reasoned; slot 5 of the target unless disabled (then null). Name unknown.
-void* bhkPickData_GetAllCollectorRayHitSize(const Object* object)
+void* bhkPickData_GetAllCollectorRayHitSize(const bhkPickData* object)
 {
-    if (object->disabled == 0) {
-        return object->target->Slot05();
+    if (object->eCollectorType == 0) {
+        return object->pnpCollector->Slot05();
     }
     return 0;
 }
@@ -4091,24 +4091,24 @@ bool bhkPickData::GetAllCollectorRayHitAt(unsigned int index, hknpRayCastQueryRe
 namespace ns_bhkPickData_SortAllCollectorHits {
 void hknpAllHitsCollector_sortHits(void* target);
 
-struct Object {
+struct bhkPickData {
     char unk00[0xd0];
-    void* target;   // d0
-    int disabled;   // d8
+    void* pnpCollector;   // d0
+    int eCollectorType;   // d8
 };
 
 // src: reasoned; hknpAllHitsCollector_sortHits on the target unless disabled. Name unknown.
-void bhkPickData_SortAllCollectorHits(const Object* object)
+void bhkPickData_SortAllCollectorHits(const bhkPickData* object)
 {
-    if (object->disabled == 0) {
-        hknpAllHitsCollector_sortHits(object->target);
+    if (object->eCollectorType == 0) {
+        hknpAllHitsCollector_sortHits(object->pnpCollector);
     }
 }
 }   // namespace ns_bhkPickData_SortAllCollectorHits
 
 // @f4 0x141d72f80
 namespace ns_bhkPickData_AddAllCollectorRayHit {
-class Target {
+class hknpCollisionQueryCollector {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -4116,17 +4116,17 @@ public:
     virtual void Slot03();
 };
 
-struct Object {
+struct bhkPickData {
     char unk00[0xd0];
-    Target* target;  // d0
-    int disabled;              // d8
+    hknpCollisionQueryCollector* pnpCollector;  // d0
+    int eCollectorType;              // d8
 };
 
 // src: reasoned; slot 3 of the target unless disabled or missing. Name unknown.
-void bhkPickData_AddAllCollectorRayHit(const Object* object)
+void bhkPickData_AddAllCollectorRayHit(const bhkPickData* object)
 {
-    if (object->disabled == 0) {
-        Target* target = object->target;
+    if (object->eCollectorType == 0) {
+        hknpCollisionQueryCollector* target = object->pnpCollector;
         if (target) {
             target->Slot03();
         }
@@ -4148,10 +4148,10 @@ float bhkPickData_SetHitFraction(uint64_t self, float afFraction)
 namespace ns_bhkPickData_HasHit {
 // bhkPickData_HasHit: whether the 32-bit value at +0xBC is not zero.
 // src: reasoned (name unknown)
-struct Object {
-    uint64_t unk00;  // 00
+struct bhkPickData {
+    uint64_t npCastQuery_m_filter;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t npCastQuery_m_filterData_m_userData;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
@@ -4168,19 +4168,19 @@ struct Object {
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t npResult_m_queryBodyInfo_m_shapeUserData;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint32_t unkB8;  // B8
-    uint32_t value;  // BC
+    uint64_t npResult_m_hitBodyInfo_m_shapeUserData;  // B0
+    uint32_t npResult_m_queryType;  // B8
+    uint32_t npResult_m_hitResult;  // BC
 
     bool bhkPickData_HasHit();
 };
 
-bool Object::bhkPickData_HasHit()
+bool bhkPickData::bhkPickData_HasHit()
 {
-    return value != 0;
+    return npResult_m_hitResult != 0;
 }
 }   // namespace ns_bhkPickData_HasHit
 
@@ -4188,17 +4188,17 @@ bool Object::bhkPickData_HasHit()
 namespace ns_bhkPickData_GetHitFraction_bhkWorld {
 extern "C" __m128 hkMath_hkSse_floatTwo;
 
-struct QuaternionSource
+struct bhkPickData
 {
     uint8_t unknown000[0x30];
     __m128 components;
     uint8_t unknown040[0x40];
-    float scalar;
+    float npResult_m_fraction;
 };
 
-extern "C" __m128 bhkPickData_GetHitFraction_bhkWorld(QuaternionSource* object)
+extern "C" __m128 bhkPickData_GetHitFraction_bhkWorld(bhkPickData* object)
 {
-    float scalar = object->scalar;
+    float scalar = object->npResult_m_fraction;
     __m128 components = object->components;
     __m128 scalarVector = _mm_load_ss(&scalar);
     __m128 zero = _mm_setzero_ps();
@@ -4218,21 +4218,21 @@ extern "C" __m128 bhkPickData_GetHitFraction_bhkWorld(QuaternionSource* object)
 namespace ns_bhkPickData_GetHitFraction_hknpRayCastQueryResult {
 extern "C" __m128 hkMath_hkSse_floatTwo;
 
-struct Source
+struct hknpRayCastQueryResult
 {
     uint8_t unknown000[0x20];
-    float numerator;
+    float m_fraction;
 };
 
-struct Object
+struct bhkPickData
 {
     uint8_t unknown000[0x30];
     __m128 denominator;
 };
 
-__m128 bhkPickData_GetHitFraction_hknpRayCastQueryResult(Object* object, Source* source)
+__m128 bhkPickData_GetHitFraction_hknpRayCastQueryResult(bhkPickData* object, hknpRayCastQueryResult* source)
 {
-    float numerator = source->numerator;
+    float numerator = source->m_fraction;
     __m128 denominator = object->denominator;
     __m128 numeratorVector = _mm_load_ss(&numerator);
     __m128 zero = _mm_setzero_ps();
@@ -4613,9 +4613,9 @@ extern "C" int32_t bhkWorld_lambda_d08994a9_operator_call(Object* self, Object* 
 
 // @f4 0x141d73f90
 namespace ns_bhkWorld_lambda_d08994a9_helper_func_cdecl {
-struct Cls;
+struct NiAVObject;
 
-struct RefCounted {
+struct NiCollisionObject {
     virtual void Unk00();
     virtual void Unk08();
     virtual void Unk10();
@@ -4656,29 +4656,29 @@ struct RefCounted {
     virtual void Unk128();
     virtual void Unk130();
     virtual void Unk138();
-    virtual void Unk140(Cls* obj);
+    virtual void Unk140(NiAVObject* obj);
 
     volatile long refCount;
     uint32_t unk0c;
-    Cls* owner;
+    NiAVObject* m_pkSceneObject;
 };
 
-struct Cls {
+struct NiAVObject {
     uint8_t unk00[0x100];
-    RefCounted* ptr100;
+    NiCollisionObject* m_spCollisionObject;
 };
 
-extern "C" uint32_t bhkWorld_lambda_d08994a9_helper_func_cdecl(Cls* self)
+extern "C" uint32_t bhkWorld_lambda_d08994a9_helper_func_cdecl(NiAVObject* self)
 {
-    RefCounted* p = self->ptr100;
+    NiCollisionObject* p = self->m_spCollisionObject;
     if (p != nullptr) {
-        self->ptr100 = nullptr;
+        self->m_spCollisionObject = nullptr;
         if (_InterlockedDecrement(&p->refCount) == 0) {
             p->Unk08();
         }
     }
-    RefCounted* q = self->ptr100;
-    if (q != nullptr && q->owner != self) {
+    NiCollisionObject* q = self->m_spCollisionObject;
+    if (q != nullptr && q->m_pkSceneObject != self) {
         q->Unk140(self);
     }
     return 0;
@@ -4844,21 +4844,21 @@ uint32_t bhkWorld_lambda_dfcf8f7c_operator_call(void* visitor, char* object)
 
 // @f4 0x141d74700
 namespace ns_bhkWorld_lambda_dfcf8f7c_helper_func_cdecl {
-struct Member6d8
+struct BSReadWriteLock
 {
 	char data[0x8];
 };
 
-struct Object
+struct hknpBSWorld
 {
 	char pad00[0x6d8];
-	Member6d8 k6d8;
+	BSReadWriteLock WorldLock;
 };
 void BSReadWriteLock_LockForWrite(void* apThis);
 
-int bhkWorld_lambda_dfcf8f7c_helper_func_cdecl(Object* apThis)
+int bhkWorld_lambda_dfcf8f7c_helper_func_cdecl(hknpBSWorld* apThis)
 {
-	BSReadWriteLock_LockForWrite(&apThis->k6d8);
+	BSReadWriteLock_LockForWrite(&apThis->WorldLock);
 	return 1;
 }
 }   // namespace ns_bhkWorld_lambda_dfcf8f7c_helper_func_cdecl
@@ -4970,7 +4970,7 @@ public:
     }
 };
 
-class Owner : public Shared
+class hknpBSWorld : public Shared
 {
 public:
     char pad[0x6d8 - 0x10];
@@ -4979,7 +4979,7 @@ public:
     int bhkWorld_lambda_7f50d2d3_helper_func_cdecl() throw();
 };
 
-int Owner::bhkWorld_lambda_7f50d2d3_helper_func_cdecl() throw()
+int hknpBSWorld::bhkWorld_lambda_7f50d2d3_helper_func_cdecl() throw()
 {
     lock.UnlockWrite();
     Release();
@@ -6372,7 +6372,7 @@ void StepHelper_lambda_eb280a05(Queue* queue, Pool* pool, uint32_t limit, bool f
 
 // @f4 0x141d75e30
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9 {
-struct SceneObject;
+struct NiAVObject;
 struct SceneNode;
 
 // Reference-counted base: the count follows the vtable and slot 1 frees the object.
@@ -6391,7 +6391,7 @@ struct RefCountedObject
 };
 
 // The object attached to a scene object at 0x100; it points back at its owner.
-struct AttachedObject : RefCountedObject
+struct NiCollisionObject : RefCountedObject
 {
     virtual void Slot10();
     virtual void Slot18();
@@ -6431,12 +6431,12 @@ struct AttachedObject : RefCountedObject
     virtual void Slot128();
     virtual void Slot130();
     virtual void Slot138();
-    virtual void SetOwner(SceneObject* owner);
+    virtual void SetOwner(NiAVObject* owner);
 
-    SceneObject* owner;
+    NiAVObject* m_pkSceneObject;
 };
 
-struct SceneObject : RefCountedObject
+struct NiAVObject : RefCountedObject
 {
     virtual void Slot10();
     virtual void Slot18();
@@ -6444,29 +6444,29 @@ struct SceneObject : RefCountedObject
 
     void ClearAttached()
     {
-        AttachedObject* old = attached;
+        NiCollisionObject* old = attached;
         if (old != NULL)
         {
             attached = NULL;
             old->DecRefCount();
         }
-        if (attached != NULL && attached->owner != this)
+        if (attached != NULL && attached->m_pkSceneObject != this)
             attached->SetOwner(this);
     }
 
     uint8_t unknown010[0xF0];
-    AttachedObject* attached;
+    NiCollisionObject* attached;
 };
 
-struct SceneNode : SceneObject
+struct SceneNode : NiAVObject
 {
     uint8_t unknown108[0x20];
-    SceneObject** children;
+    NiAVObject** children;
     unsigned short capacity;
     unsigned short childCount;
 };
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(SceneObject* object, void* context)
+int BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(NiAVObject* object, void* context)
 {
     int result = 0;
     if (object != NULL)
@@ -6479,7 +6479,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(SceneObject* object, voi
             unsigned int count = node->childCount;
             for (unsigned int i = 0; i < count && result != 1; ++i)
             {
-                SceneObject* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(child, context);
             }
         }
@@ -6490,46 +6490,46 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9(SceneObject* object, voi
 
 // @f4 0x141d75f20
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16 {
-struct Node;
+struct NiAVObject;
 struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    NiAVObject* (*getOwner)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*queryChild)(NiAVObject* self);
 };
 
-struct Node {
+struct NiAVObject {
     NodeVtable* vtable;
     char pad_08[0xf8];
-    Node* child;
+    NiAVObject* m_spCollisionObject;
     char pad_108[0x20];
-    Node** items;
+    NiAVObject** items;
     char pad_130[2];
     unsigned short itemCount;
 };
 
-int bhkWorld_lambda_298d2b16_operator_call(Context* context, Node* node);
+int bhkWorld_lambda_298d2b16_operator_call(Context* context, NiAVObject* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16(NiAVObject* node, Context* context)
 {
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        Node* child = node->child;
+        NiAVObject* child = node->m_spCollisionObject;
         if (child && child->vtable->queryChild(child)) {
             result = bhkWorld_lambda_298d2b16_operator_call(context, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            NiAVObject* owner = node->vtable->getOwner(node);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                    NiAVObject* item = owner->items[index];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_298d2b16(item, context);
                 }
             }
@@ -7562,15 +7562,15 @@ Command<hknpBSScaleConvexShapeCommand>::Command(
 
 // @f4 0x141d76c90
 namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyMassCommand_ctor {
-struct Arg1;
+struct hknpSetBodyMassCommand;
 struct Object;
 
-struct Arg1
+struct hknpSetBodyMassCommand
 {
 	unsigned int u0;
 	unsigned int u4;
 	unsigned int u8;
-	unsigned int uc;
+	unsigned int m_massOrNegativeDensity;
 };
 
 struct Object
@@ -7582,12 +7582,12 @@ struct Object
 	unsigned __int64 u10;
 };
 
-Object* DeferredPhysicsWorld_Command_hknpSetBodyMassCommand_ctor(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+Object* DeferredPhysicsWorld_Command_hknpSetBodyMassCommand_ctor(Object* apThis, hknpSetBodyMassCommand* apArg1, unsigned __int64 auiArg2)
 {
 	apThis->u0 = apArg1->u0;
 	apThis->u4 = apArg1->u4;
 	apThis->u8 = apArg1->u8;
-	unsigned int v0 = apArg1->uc;
+	unsigned int v0 = apArg1->m_massOrNegativeDensity;
 	apThis->u10 = auiArg2;
 	apThis->uc = v0;
 	return apThis;
@@ -7677,30 +7677,30 @@ Base* DeferredPhysicsWorld_Command_hknpSetBodyTransformCommand_ctor_bhkWorld(Bas
 // @f4 0x141d76d60
 namespace ns_DeferredPhysicsWorld_Command_hknpSetBodyTransformCommand_ctor_hknpBSWorld {
 // src: reasoned name. Copies a fixed-size header block and stores a trailing id.
-struct Base
+struct hknpSetBodyTransformCommand
 {
     int field00;    // 0x00
     int field04;    // 0x04
-    int field08;    // 0x08
-    int field0C;    // 0x0C
+    int m_bodyId;    // 0x08
+    int m_activationBehavior;    // 0x0C
     __m128 v10;     // 0x10
     __m128 v20;     // 0x20
     __m128 v30;     // 0x30
     __m128 v40;     // 0x40
 };
 
-struct Big : Base
+struct Big : hknpSetBodyTransformCommand
 {
     uint64_t field50;  // 0x50
 };
 
-Big* DeferredPhysicsWorld_Command_hknpSetBodyTransformCommand_ctor_hknpBSWorld(Big* self, Base* src, uint64_t id)
+Big* DeferredPhysicsWorld_Command_hknpSetBodyTransformCommand_ctor_hknpBSWorld(Big* self, hknpSetBodyTransformCommand* src, uint64_t id)
 {
     uint64_t* tail = &self->field50;
     self->field00 = src->field00;
     self->field04 = src->field04;
-    self->field08 = src->field08;
-    self->field0C = src->field0C;
+    self->m_bodyId = src->m_bodyId;
+    self->m_activationBehavior = src->m_activationBehavior;
     __m128 a = src->v20;
     __m128 b = src->v30;
     __m128 c = src->v40;
@@ -8535,8 +8535,8 @@ public:
 BSSpinLock* BSReadWriteLock_ctor(BSSpinLock*);
 void hkMultiMap_ctor_uint(void*);
 
-struct LocalWorldLock {
-    LocalWorldLock() { *BSReadWriteLock_ctor(&lock); }
+struct BSReadWriteLock {
+    BSReadWriteLock() { *BSReadWriteLock_ctor(&lock); }
     BSSpinLock lock;
 };
 
@@ -8562,7 +8562,7 @@ public:
     hknpBSWorld(const hknpWorldCinfo& arInfo);
 
     void* m_userData;
-    LocalWorldLock WorldLock;
+    BSReadWriteLock WorldLock;
     BodySet ActivateBodyPostCollideSet;
     BSSpinLock ActivateBodyPostCollideLock;
     char ConstrainedBodyFromBody[0x10];
@@ -9310,7 +9310,7 @@ extern "C" long _InterlockedCompareExchange(long volatile* destination, long exc
 
 // src: reasoned name. Intrusively reference-counted node: a 16-bit count packed next to a
 // 16-bit flag word, destroyed through its fourth virtual function when the count reaches zero.
-class RefCountedObject {
+class hclBSWorld {
 public:
     virtual void Fn0();
     virtual void Fn1();
@@ -9331,12 +9331,12 @@ class RefCountedHandle {
 public:
     void hkRefPtr_hclBSWorld_dtor();
 
-    RefCountedObject* m_ptr;
+    hclBSWorld* m_ptr;
 };
 
 void RefCountedHandle::hkRefPtr_hclBSWorld_dtor()
 {
-    RefCountedObject* old = m_ptr;
+    hclBSWorld* old = m_ptr;
     if (old != 0 && old->m_parts.m_flags != 0) {
         long oldValue;
         long newValue;
@@ -9385,32 +9385,32 @@ public:
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-struct RecordBuffer {
+struct DeferredHkObjectInteractionsCmd {
     uint32_t field00;
     uint32_t unk04;
-    void* data;
-    uint32_t field10;
-    int32_t count;
+    void* ObjectInteractionsA_m_data;
+    uint32_t ObjectInteractionsA_m_size;
+    int32_t ObjectInteractionsA_m_capacityAndFlags;
 };
 
-void bhkCharProxyManager_DeferredHkObjectInteractionsCmd_dtor(RecordBuffer* buffer)
+void bhkCharProxyManager_DeferredHkObjectInteractionsCmd_dtor(DeferredHkObjectInteractionsCmd* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field10 = 0;
+    int32_t count = buffer->ObjectInteractionsA_m_capacityAndFlags;
+    buffer->ObjectInteractionsA_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 48;
         Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->ObjectInteractionsA_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->ObjectInteractionsA_m_data = 0;
+    buffer->ObjectInteractionsA_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_bhkCharProxyManager_DeferredHkObjectInteractionsCmd_dtor
 
 // @f4 0x141d787c0
 namespace ns_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor {
-struct Object;
+struct ThreadLocalCharRBDeferredCmds;
 
 struct Member48_Object
 {
@@ -9422,21 +9422,21 @@ struct Member58_Object
 	char data[0x8];
 };
 
-struct Object
+struct ThreadLocalCharRBDeferredCmds
 {
-	unsigned __int64 u0;
+	unsigned __int64 HandleBumpedCharacterCmdA_pBuffer;
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int HandleBumpedCharacterCmdA_iSize;
 	char pad14[0x4];
-	unsigned __int64 u18;
+	unsigned __int64 AddDynamicBodyContactCmdA_pBuffer;
 	char pad20[0x8];
-	unsigned int u28;
+	unsigned int AddDynamicBodyContactCmdA_iSize;
 	char pad2c[0x4];
-	unsigned __int64 u30;
+	unsigned __int64 TriggerVolumeEventCmdA_pBuffer;
 	char pad38[0x8];
-	unsigned int u40;
+	unsigned int TriggerVolumeEventCmdA_iSize;
 	char pad44[0x4];
-	Member48_Object k48;
+	Member48_Object DeferredHkObjectInteractionsCmdA;
 	Member58_Object k58;
 };
 
@@ -9445,31 +9445,31 @@ void BSTArrayBase_dtor(void*);
 void BSTAlignedHeapArrayAllocatorBase_dtor(void*);
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void*);
 
-void bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor(Object* apThis)
+void bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor(ThreadLocalCharRBDeferredCmds* apThis)
 {
-	BSTArray_Clear_DeferredHkObjectInteractionsCmd(&apThis->k48, 1);
+	BSTArray_Clear_DeferredHkObjectInteractionsCmd(&apThis->DeferredHkObjectInteractionsCmdA, 1);
 	BSTArrayBase_dtor(&apThis->k58);
-	BSTAlignedHeapArrayAllocatorBase_dtor(&apThis->k48);
-	if (apThis->u30)
+	BSTAlignedHeapArrayAllocatorBase_dtor(&apThis->DeferredHkObjectInteractionsCmdA);
+	if (apThis->TriggerVolumeEventCmdA_pBuffer)
 	{
-	BSTAlignedHeapArrayAllocatorBase_Deallocate(&apThis->u30);
-	apThis->u40 = 0;
+	BSTAlignedHeapArrayAllocatorBase_Deallocate(&apThis->TriggerVolumeEventCmdA_pBuffer);
+	apThis->TriggerVolumeEventCmdA_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u40);
-	BSTAlignedHeapArrayAllocatorBase_dtor(&apThis->u30);
-	if (apThis->u18)
+	BSTArrayBase_dtor(&apThis->TriggerVolumeEventCmdA_iSize);
+	BSTAlignedHeapArrayAllocatorBase_dtor(&apThis->TriggerVolumeEventCmdA_pBuffer);
+	if (apThis->AddDynamicBodyContactCmdA_pBuffer)
 	{
-	BSTAlignedHeapArrayAllocatorBase_Deallocate(&apThis->u18);
-	apThis->u28 = 0;
+	BSTAlignedHeapArrayAllocatorBase_Deallocate(&apThis->AddDynamicBodyContactCmdA_pBuffer);
+	apThis->AddDynamicBodyContactCmdA_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u28);
-	BSTAlignedHeapArrayAllocatorBase_dtor(&apThis->u18);
-	if (apThis->u0)
+	BSTArrayBase_dtor(&apThis->AddDynamicBodyContactCmdA_iSize);
+	BSTAlignedHeapArrayAllocatorBase_dtor(&apThis->AddDynamicBodyContactCmdA_pBuffer);
+	if (apThis->HandleBumpedCharacterCmdA_pBuffer)
 	{
 	BSTAlignedHeapArrayAllocatorBase_Deallocate(apThis);
-	apThis->u10 = 0;
+	apThis->HandleBumpedCharacterCmdA_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u10);
+	BSTArrayBase_dtor(&apThis->HandleBumpedCharacterCmdA_iSize);
 	BSTAlignedHeapArrayAllocatorBase_dtor(apThis);
 }
 }   // namespace ns_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor
@@ -9546,26 +9546,26 @@ Owner::~Owner() throw()
 // @f4 0x141d78a00
 namespace ns_DeferredPhysicsWorld_hknpBSScaleConvexShapeCommand_dtor {
 // The vtable slots this function uses.  src: reasoned name
-struct RefThing;
+struct hknpScaledConvexShape;
 
 struct RefThingVtable
 {
     void* m_pUnused[3];
-    void (*m_pDeleteThis)(RefThing* aSelf);
+    void (*m_pDeleteThis)(hknpScaledConvexShape* aSelf);
 };
 
 // The reference-counted thing the owner holds.  src: reasoned name
-struct RefThing
+struct hknpScaledConvexShape
 {
     RefThingVtable* m_pVtable;      // +0x00
     volatile long m_uiRefAndFlags;  // +0x08 (low 16 bits are the count)
 };
 
 // The owner of the reference.  src: reasoned name
-struct RefHolder
+struct hknpBSScaleConvexShapeCommand
 {
     char pad0[0x20];
-    RefThing* m_pField20;  // +0x20
+    hknpScaledConvexShape* spScaledConvexShape;  // +0x20
 };
 
 // Lowers the low 16-bit count and returns the new whole word.
@@ -9584,16 +9584,16 @@ static __forceinline long DecRef16(volatile long* aValue)
 
 // Drops the held reference, deleting the thing when its count reaches zero.
 // src: reasoned name
-void DeferredPhysicsWorld_hknpBSScaleConvexShapeCommand_dtor(RefHolder* self)
+void DeferredPhysicsWorld_hknpBSScaleConvexShapeCommand_dtor(hknpBSScaleConvexShapeCommand* self)
 {
-    RefThing* thing = self->m_pField20;
+    hknpScaledConvexShape* thing = self->spScaledConvexShape;
     if (thing && *(unsigned short*)((char*)thing + 0x0A) != 0)
     {
         long value = DecRef16(&thing->m_uiRefAndFlags);
         if ((value & 0xFFFF) == 0)
             thing->m_pVtable->m_pDeleteThis(thing);
     }
-    self->m_pField20 = NULL;
+    self->spScaledConvexShape = NULL;
 }
 }   // namespace ns_DeferredPhysicsWorld_hknpBSScaleConvexShapeCommand_dtor
 
@@ -11202,8 +11202,8 @@ struct Entry {unsigned __int64 field0,field8,field10,field18,field20,field28;};
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void Free(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
 struct Array {Entry* data;int count;unsigned capacity;void Clear(Allocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->Free(data,(cap&0x3fffffff)*sizeof(Entry));data=0;capacity=0x80000000;}};
 struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;
-struct Object {void* field0;Array entries;Object* bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned);};
-Object* Object::bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned flags){entries.Clear(&hkContainerHeapAllocator_s_alloc);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+struct DeferredHkObjectInteractionsCmd {void* field0;Array entries;DeferredHkObjectInteractionsCmd* bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned);};
+DeferredHkObjectInteractionsCmd* DeferredHkObjectInteractionsCmd::bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned flags){entries.Clear(&hkContainerHeapAllocator_s_alloc);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }   // namespace ns_bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor
 
 // @f4 0x141d79d10
@@ -11567,12 +11567,12 @@ hknpBSShapeCodec g_shapeCodec;
 
 // @f4 0x141d7a180
 namespace ns_hknpBSWorld_scalar_deleting_dtor {
-struct Object;
+struct hknpBSWorld;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct hknpBSWorld
 {
     void* m0; // +0x0
     uint8_t pad8[2];
@@ -11580,9 +11580,9 @@ struct Object
     uint8_t padc[0x6dc];
     unsigned char m6e8; // +0x6e8
     uint8_t pad6e9[0x2f];
-    void* m718; // +0x718
-    int m720; // +0x720
-    int m724; // +0x724
+    void* ConstrainedBodyFromBody_m_elem; // +0x718
+    int ConstrainedBodyFromBody_m_numElems; // +0x720
+    int ConstrainedBodyFromBody_m_hashMod; // +0x724
 };
 
 struct Object2
@@ -11612,14 +11612,14 @@ void* BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy(void*);
 void* hknpWorld_dtor(void*);
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
-void* hknpBSWorld_scalar_deleting_dtor(Object* apArg1, unsigned int apArg2)
+void* hknpBSWorld_scalar_deleting_dtor(hknpBSWorld* apArg1, unsigned int apArg2)
 {
     apArg1->m0 = hknpBSWorld_vftable;
-    if (0 == ((&apArg1->m720)[0] & 0x80000000))
+    if (0 == ((&apArg1->ConstrainedBodyFromBody_m_numElems)[0] & 0x80000000))
     {
         auto t1 = (Object2*)hkContainerHeapAllocator_s_alloc;
-        auto t2 = apArg1->m718;
-        (t1)->vf2(t2, apArg1->m724 * 8 + 8);
+        auto t2 = apArg1->ConstrainedBodyFromBody_m_elem;
+        (t1)->vf2(t2, apArg1->ConstrainedBodyFromBody_m_hashMod * 8 + 8);
     }
     BSTScatterTableBase_dtor_hknpBodyId_BSTSetKeyValuePolicy(&apArg1->m6e8);
     hknpWorld_dtor(apArg1);
@@ -13651,40 +13651,40 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore,
 extern __declspec(thread) uint32_t etMemContextS;
 extern void* bhkTaskSchedule_TasksAvailSema;
 
-struct JobTask
+struct hkTask
 {
-    virtual ~JobTask();
+    virtual ~hkTask();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Run();
 };
 
-struct JobNode
+struct TaskDesc
 {
-    JobTask* task;
+    hkTask* pTask;
     volatile long remaining;
     volatile long dependencies;
-    uint32_t unk10;
-    uint16_t firstLink;
+    uint32_t TotalRuns;
+    uint16_t ChildLink;
 };
 
-struct JobGraph
+struct bhkTaskSchedule
 {
-    uint64_t unk00;
-    JobNode* nodes;
-    void* links;
+    uint64_t MemoryRoot;
+    TaskDesc* pTaskA;
+    void* pLinksA;
     uint32_t count;
     volatile long pending;
-    uint32_t unk20;
-    uint32_t workers;
+    uint32_t TotalRuns;
+    uint32_t ThreadCount;
 
-    void bhkTaskSchedule_OnTaskFinish(JobNode* node);
+    void bhkTaskSchedule_OnTaskFinish(TaskDesc* node);
     void bhkTaskSchedule_Process();
 };
 
 // Runs ready nodes until every node has finished or nothing is pending.
-void JobGraph::bhkTaskSchedule_Process()
+void bhkTaskSchedule::bhkTaskSchedule_Process()
 {
     uint32_t done = 0;
     SavedContext saved = { etMemContextS };
@@ -13696,7 +13696,7 @@ void JobGraph::bhkTaskSchedule_Process()
         WaitForSingleObject(bhkTaskSchedule_TasksAvailSema, 0xFFFFFFFF);
         for (uint32_t i = done; i < count && pending != 0; ++i)
         {
-            JobNode* node = &nodes[i];
+            TaskDesc* node = &pTaskA[i];
             if (node->remaining > 0)
             {
                 if (node->dependencies == 0)
@@ -13705,7 +13705,7 @@ void JobGraph::bhkTaskSchedule_Process()
                     if (left >= 0)
                     {
                         _mm_mfence();
-                        node->task->Run();
+                        node->pTask->Run();
                         if (left == 0)
                         {
                             if (_InterlockedDecrement(&pending) != 0)
@@ -13717,8 +13717,8 @@ void JobGraph::bhkTaskSchedule_Process()
                             else
                             {
                                 done = count;
-                                if (workers)
-                                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, workers - 1, 0);
+                                if (ThreadCount)
+                                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, ThreadCount - 1, 0);
                             }
                         }
                         i = count;
@@ -14161,23 +14161,23 @@ bool BSTArraySetSize::SetSize(uint32_t newSize) {
 
 // @f4 0x141d7c960
 namespace ns_bhkTaskSchedule_SetupThreads {
-struct SemaphoreData
+struct bhkTaskSchedule
 {
     uint8_t unknown000[0x24];
-    uint32_t count;
-    uint32_t releaseCount;
+    uint32_t ThreadCount;
+    uint32_t InitialRunnable;
 };
 
 extern HANDLE bhkTaskSchedule_TasksAvailSema;
 
-void bhkTaskSchedule_SetupThreads(SemaphoreData* object, uint32_t value)
+void bhkTaskSchedule_SetupThreads(bhkTaskSchedule* object, uint32_t value)
 {
-    object->count = value;
+    object->ThreadCount = value;
     if (value == 0)
         return;
     while (WaitForSingleObject(bhkTaskSchedule_TasksAvailSema, 0) != 0x102)
         ;
-    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, object->releaseCount, NULL);
+    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, object->InitialRunnable, NULL);
 }
 }   // namespace ns_bhkTaskSchedule_SetupThreads
 
@@ -14236,22 +14236,22 @@ bool PtrMultiProdCons<hkBlockStreamBase::Block, 4096, 0>::TryAdd(hkBlockStreamBa
 namespace ns_bhkMultithreadedSystem_WaitJobsComplete {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* handle, unsigned long milliseconds, int alertable);
 
-struct Thread {
+struct bhkMultithreadedSystem {
     char unk00[0x38];
-    void* handle;  // 38
+    void* JobsComplete;  // 38
 };
 
 // src: Windows import (WaitForSingleObjectEx); waits forever on the handle, not alertable. Name unknown.
-unsigned long bhkMultithreadedSystem_WaitJobsComplete(const Thread* thread)
+unsigned long bhkMultithreadedSystem_WaitJobsComplete(const bhkMultithreadedSystem* thread)
 {
-    return WaitForSingleObjectEx(thread->handle, 0xffffffff, 0);
+    return WaitForSingleObjectEx(thread->JobsComplete, 0xffffffff, 0);
 }
 }   // namespace ns_bhkMultithreadedSystem_WaitJobsComplete
 
 // @f4 0x141d7ca90
 namespace ns_hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate {
-struct Element { unsigned int values[12]; };
-struct Allocator
+struct ObjectInteraction { unsigned int values[12]; };
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -14261,18 +14261,18 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
+    ObjectInteraction* data;
     int count;
     int capacity;
-    void hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 
 // src: New Vegas Havok array release reference.
-void Array::hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ObjectInteraction));
     data = 0;
     capacity = 0x80000000;
 }
@@ -14280,9 +14280,9 @@ void Array::hkArrayBase_hknpCharacterProxy_ObjectInteraction_clearAndDeallocate(
 
 // @f4 0x141d7cae0
 namespace ns_hkArrayBase_hclFullClothJob_clearAndDeallocate {
-struct Element { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
+struct hclFullClothJob { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -14292,17 +14292,17 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
+    hclFullClothJob* data;
     int count;
     int capacity;
-    void hkArrayBase_hclFullClothJob_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclFullClothJob_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclFullClothJob_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hclFullClothJob_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hclFullClothJob));
     data = 0;
     capacity = 0x80000000;
 }
@@ -14742,35 +14742,35 @@ uint32_t hkArrayBase_hclFullClothJob_getCapacity(Object* obj)
 // @f4 0x141d7d860
 namespace ns_hclClothData_getClothState {
 // Reasoned: pointer i of the array at 0x58.
-struct hclClothData_getClothState_Object
+struct hclClothData
 {
     void* hclClothData_getClothState(int32_t index) const;
 
     uint8_t unk00[0x58];
-    void**  items; // 0x58
+    void**  m_clothStateDatas_m_data; // 0x58
 };
 
-void* hclClothData_getClothState_Object::hclClothData_getClothState(int32_t index) const
+void* hclClothData::hclClothData_getClothState(int32_t index) const
 {
-    return items[index];
+    return m_clothStateDatas_m_data[index];
 }
 }   // namespace ns_hclClothData_getClothState
 
 // @f4 0x141d7d870
 namespace ns_hclClothInstance_getCurrentState {
-struct UnknownRecord
+struct hclClothInstance
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_memSizeAndRefCount;
     int unk0c;
     int unk10;
     int unk14;
-    int unk18;
+    int m_currentState;
 };
-int hclClothInstance_getCurrentState(const UnknownRecord* record)
+int hclClothInstance_getCurrentState(const hclClothInstance* record)
 {
-    return record->unk18;
+    return record->m_currentState;
 }
 }   // namespace ns_hclClothInstance_getCurrentState
 
@@ -15108,7 +15108,7 @@ int hkSignal2_MemberSlot_matchMethod_hknpBodyId_hknpBSWorld(void* a, void* b, in
 // @f4 0x141d7dbf0
 namespace ns_bhkTrapListener_onBodyAddedSignal {
 // An interface with a function in its fifth virtual slot.
-struct Interface
+struct bhkTrapListener
 {
 	virtual void Unk00();
 	virtual void Unk08();
@@ -15126,7 +15126,7 @@ struct Handle
 };
 
 // Calls the object's fifth virtual function; the handle argument is unused.
-void bhkTrapListener_onBodyAddedSignal(Interface* a_object, Handle a_handle)
+void bhkTrapListener_onBodyAddedSignal(bhkTrapListener* a_object, Handle a_handle)
 {
 	a_object->Unk20();
 }
@@ -15135,7 +15135,7 @@ void bhkTrapListener_onBodyAddedSignal(Interface* a_object, Handle a_handle)
 // @f4 0x141d7dc00
 namespace ns_bhkTrapListener_onBodyRemovedSignal {
 // An interface with a function in its fifth virtual slot.
-struct Interface
+struct bhkTrapListener
 {
 	virtual void Unk00();
 	virtual void Unk08();
@@ -15153,7 +15153,7 @@ struct Handle
 };
 
 // Calls the object's fourth virtual function; the handle argument is unused.
-void bhkTrapListener_onBodyRemovedSignal(Interface* a_object, Handle a_handle)
+void bhkTrapListener_onBodyRemovedSignal(bhkTrapListener* a_object, Handle a_handle)
 {
 	a_object->Unk18();
 }

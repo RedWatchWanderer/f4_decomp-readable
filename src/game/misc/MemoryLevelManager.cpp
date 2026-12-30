@@ -677,7 +677,7 @@ namespace ns_BSResource_EntryBucketQueue_Process_lambda_14b3056f {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 // src: PC_PDB_2019 (BSNonReentrantSpinLock)
-class LocalBSNonReentrantSpinLock
+class BSNonReentrantSpinLock
 {
 public:
     void Lock()
@@ -736,7 +736,7 @@ struct Functor
 // BSResource::EntryQueue
 struct LocalEntryQueue
 {
-    LocalBSNonReentrantSpinLock kLock;
+    BSNonReentrantSpinLock kLock;
     LocalEntry* pHead;
     LocalEntry** ppTail;
 

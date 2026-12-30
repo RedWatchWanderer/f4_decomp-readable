@@ -115,7 +115,7 @@ struct SmallPathNodes {
   }
   const PathNode &operator[](unsigned i) const { return data()[i]; }
 };
-struct Path {
+struct BSPathingSolution {
   void *owner;
   SmallPathNodes points;
   const PathNode &operator[](unsigned i) const { return points[i]; }
@@ -126,7 +126,7 @@ struct Path {
   }
 };
 
-float BSPathingSolution_ComputeVirtualDistanceBetweenParameters(const Path &path, float start, float end) {
+float BSPathingSolution_ComputeVirtualDistanceBetweenParameters(const BSPathingSolution &path, float start, float end) {
   float total = 0.0f;
   if (path.points.count >= 2) {
     float span = end - start;
@@ -179,15 +179,15 @@ struct PathNodes : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct NavigationPath {
+struct BSPathingSolution {
     unsigned char pathState[0x90];
-    PathNodes nodes;
+    PathNodes CurrentPathingNodes;
 };
 
-float BSPathingSolution_ComputeDetailedPathLength(const NavigationPath* path) {
+float BSPathingSolution_ComputeDetailedPathLength(const BSPathingSolution* path) {
     float length = 0.0f;
-    for (unsigned i = 1; i < path->nodes.size; ++i) {
-        length += path->nodes[i].position.distanceTo(path->nodes[i - 1].position);
+    for (unsigned i = 1; i < path->CurrentPathingNodes.size; ++i) {
+        length += path->CurrentPathingNodes[i].position.distanceTo(path->CurrentPathingNodes[i - 1].position);
     }
     return length;
 }
@@ -217,14 +217,14 @@ struct PathNodes : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct NavigationPath {
+struct BSPathingSolution {
     unsigned char pathState[0x90];
     PathNodes nodes;
 };
 
-extern float BSPathingSolution_ComputeDetailedPathLength(const NavigationPath* path);
+extern float BSPathingSolution_ComputeDetailedPathLength(const BSPathingSolution* path);
 
-float BSPathingSolution_ComputeDistanceToNode(const NavigationPath* path, unsigned endIndex) {
+float BSPathingSolution_ComputeDistanceToNode(const BSPathingSolution* path, unsigned endIndex) {
     if (!path->nodes.size)
         return 0.0f;
     if (endIndex >= path->nodes.size - 1)
@@ -384,7 +384,7 @@ struct Key { char data[0x38]; };
 
 bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(Key* key);
 
-struct KeyTrack {
+struct BSPathingSolution {
     Key* Get(uint32_t i) { return &((Key*)GetData())[i]; }
     void* GetData() { return (capacity & 0x80000000) ? local : heap; }
     void BSPathingSolution_GetPrevAndNextNodeIndex(float time, uint32_t* index, uint32_t* nextIndex);
@@ -399,7 +399,7 @@ struct KeyTrack {
     uint32_t size;          // 0x80
 };
 
-void KeyTrack::BSPathingSolution_GetPrevAndNextNodeIndex(float time, uint32_t* index, uint32_t* nextIndex)
+void BSPathingSolution::BSPathingSolution_GetPrevAndNextNodeIndex(float time, uint32_t* index, uint32_t* nextIndex)
 {
     if (time == (float)(size - 1)) {
         *index = size - 2;
@@ -535,10 +535,10 @@ struct PathSurface {
       methods->destroy(this, 1);
   }
 };
-struct PathPoint {
+struct NiPoint3 {
   float x, y, z;
-  PathPoint operator-(const PathPoint &rhs) const {
-    PathPoint result = *this;
+  NiPoint3 operator-(const NiPoint3 &rhs) const {
+    NiPoint3 result = *this;
     result.x -= rhs.x;
     result.y -= rhs.y;
     result.z -= rhs.z;
@@ -551,20 +551,20 @@ struct PathPoint {
   }
   float length() const { return sqrtf(x * x + y * y + z * z); }
 };
-struct PathLocation {
-  PathPoint point;
+struct BSPathingLocation {
+  NiPoint3 Location;
   char locationData[0x30 - 12];
 };
-struct PathNode : PathLocation {
+struct PathNode : BSPathingLocation {
   void *link;
   PathSurface *const &BSPathingLocation_GetCell() const;
   bool BSVirtualPathingNode_IsVirtualTeleportDoorNode() const;
 };
-extern PathLocation *BSPathingLocation_ctor_NiPoint3(PathLocation *, const PathPoint &,
-                                   const PathLocation &);
-extern void BSPathingLocation_operator_assign(PathLocation *, const PathLocation &);
-extern void BSPathingLocation_dtor(PathLocation *);
-struct NavigationPath {
+extern BSPathingLocation *BSPathingLocation_ctor_NiPoint3(BSPathingLocation *, const NiPoint3 &,
+                                   const BSPathingLocation &);
+extern void BSPathingLocation_operator_assign(BSPathingLocation *, const BSPathingLocation &);
+extern void BSPathingLocation_dtor(BSPathingLocation *);
+struct BSPathingSolution {
   char pathHeader[8];
   unsigned flags;
   union {
@@ -577,11 +577,11 @@ struct NavigationPath {
     return (local() ? storage.inPlace : storage.allocated)[i];
   }
   bool BSPathingSolution_FindPointOnVirtualPath(float parameter, float distance, bool forward,
-                     float &outParameter, PathLocation &out);
+                     float &outParameter, BSPathingLocation &out);
 };
-bool NavigationPath::BSPathingSolution_FindPointOnVirtualPath(float parameter, float distance,
+bool BSPathingSolution::BSPathingSolution_FindPointOnVirtualPath(float parameter, float distance,
                                    bool forward, float &outParameter,
-                                   PathLocation &out) {
+                                   BSPathingLocation &out) {
   int first, second;
   if (parameter == float(count - 1)) {
     first = count - 2;
@@ -610,17 +610,17 @@ bool NavigationPath::BSPathingSolution_FindPointOnVirtualPath(float parameter, f
     if (surface)
       surface->retain();
     if (left && right && left->methods->connected(left, right)) {
-      const PathPoint &origin = start.point;
-      const PathPoint &finish = end.point;
-      PathPoint delta = finish - origin;
+      const NiPoint3 &origin = start.Location;
+      const NiPoint3 &finish = end.Location;
+      NiPoint3 delta = finish - origin;
       if (!forward)
         delta.scale(-1.0f);
       float remaining = delta.length() * (1.0f - fraction);
       if (remaining > distance) {
         float t = fraction + distance / remaining;
-        PathPoint point = {origin.x + delta.x * t, origin.y + delta.y * t,
+        NiPoint3 point = {origin.x + delta.x * t, origin.y + delta.y * t,
                            origin.z + delta.z * t};
-        PathLocation result;
+        BSPathingLocation result;
         BSPathingLocation_operator_assign(&out, *BSPathingLocation_ctor_NiPoint3(&result, point, start));
         BSPathingLocation_dtor(&result);
         outParameter = float(first) + t;
@@ -651,9 +651,9 @@ extern const float real_7f7fffff;
 
 struct PathSpaceRef;
 
-class PathSpace {
+class BSPathingCell {
 public:
-    virtual ~PathSpace();
+    virtual ~BSPathingCell();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -668,54 +668,54 @@ public:
 };
 
 struct PathSpaceRef {
-    PathSpace* object;
+    BSPathingCell* object;
 
-    PathSpace* operator->() const { return object; }
+    BSPathingCell* operator->() const { return object; }
 };
 
 // A position on a path together with the space it lies in.
-struct PathLocation {
+struct BSPathingLocation {
     float x;
     float y;
     float z;
     float unk0C;
-    void* unk10;
-    void* unk18;
-    PathSpaceRef space;
+    void* pNavMesh;
+    void* pNavMeshes;
+    PathSpaceRef spCell;
 
     const PathSpaceRef& BSPathingLocation_GetCell() const;
 };
 
-struct PathProjection {
+struct DistanceFromPointToPathInfo {
     float x;
     float y;
     float z;
-    float distance;
-    float horizontalDistance;
-    float distanceFromStart;
-    float distanceToEnd;
+    float fDistanceToPath;
+    float fDistanceToPathXY;
+    float fDistanceToStart;
+    float fDistanceToGoal;
 };
 
 struct PathLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
     uint32_t GetSize() const { return size; }
-    const PathLocation* GetData() const { return size == 0 ? 0 : static_cast<const PathLocation*>(data); }
+    const BSPathingLocation* GetData() const { return size == 0 ? 0 : static_cast<const BSPathingLocation*>(data); }
 };
 
 float FindClosestPointFunctor(const void* path, float parameter);
 
-class PathFollower {
+class BSPathingSolution {
 public:
-    bool BSPathingSolution_ComputeDistanceFromPathAndGoal(const PathLocation& location, PathProjection& projection);
+    bool BSPathingSolution_ComputeDistanceFromPathAndGoal(const BSPathingLocation& location, DistanceFromPointToPathInfo& projection);
 
-    void BSPathingSolution_FindClosestPointOnPathImpl(float (*distance)(const void*, float), const PathLocation& location, float start, float* parameter, PathProjection& projection);
+    void BSPathingSolution_FindClosestPointOnPathImpl(float (*distance)(const void*, float), const BSPathingLocation& location, float start, float* parameter, DistanceFromPointToPathInfo& projection);
     float BSPathingSolution_ComputeDistanceBetweenParameters(float from, float to);
 
     PathLocationArray& GetLocations() { return *reinterpret_cast<PathLocationArray*>(reinterpret_cast<uint8_t*>(this) + 0x90); }
 };
 
-bool PathFollower::BSPathingSolution_ComputeDistanceFromPathAndGoal(const PathLocation& location, PathProjection& projection) {
+bool BSPathingSolution::BSPathingSolution_ComputeDistanceFromPathAndGoal(const BSPathingLocation& location, DistanceFromPointToPathInfo& projection) {
     if (GetLocations().size != 0) {
-        PathSpace* space = location.BSPathingLocation_GetCell().object;
+        BSPathingCell* space = location.BSPathingLocation_GetCell().object;
         const PathSpaceRef& other = GetLocations().GetData()->BSPathingLocation_GetCell();
         if (space->IsCompatible(other)) {
             float parameter = real_7f7fffff;
@@ -723,10 +723,10 @@ bool PathFollower::BSPathingSolution_ComputeDistanceFromPathAndGoal(const PathLo
             float dx = projection.x - location.x;
             float dy = projection.y - location.y;
             float dz = projection.z - location.z;
-            projection.distance = sqrtf(dx * dx + dy * dy + dz * dz);
-            projection.horizontalDistance = sqrtf(dx * dx + dy * dy);
-            projection.distanceFromStart = BSPathingSolution_ComputeDistanceBetweenParameters(0.0f, parameter);
-            projection.distanceToEnd = BSPathingSolution_ComputeDistanceBetweenParameters(parameter, static_cast<float>(GetLocations().GetSize() - 1));
+            projection.fDistanceToPath = sqrtf(dx * dx + dy * dy + dz * dz);
+            projection.fDistanceToPathXY = sqrtf(dx * dx + dy * dy);
+            projection.fDistanceToStart = BSPathingSolution_ComputeDistanceBetweenParameters(0.0f, parameter);
+            projection.fDistanceToGoal = BSPathingSolution_ComputeDistanceBetweenParameters(parameter, static_cast<float>(GetLocations().GetSize() - 1));
             return true;
         }
     }
@@ -852,10 +852,10 @@ float BSPathingSolution::FindMaximumSpeedAtDistanceAheadOfParameter(float parame
 
 // @f4 0x1424a07f0
 namespace ns_FindClosestPointFunctor {
-struct Vec3 { float x, y, z; };
-void BSNavmeshMath_ProjectPointOntoSegment_float(Vec3* a, Vec3* b, Vec3* c, float* t, Vec3* out);
+struct NiPoint3 { float x, y, z; };
+void BSNavmeshMath_ProjectPointOntoSegment_float(NiPoint3* a, NiPoint3* b, NiPoint3* c, float* t, NiPoint3* out);
 
-bool FindClosestPointFunctor(Vec3* a, Vec3* b, Vec3* c, Vec3* closest, float* distance, float* t)
+bool FindClosestPointFunctor(NiPoint3* a, NiPoint3* b, NiPoint3* c, NiPoint3* closest, float* distance, float* t)
 {
     BSNavmeshMath_ProjectPointOntoSegment_float(a, b, c, t, closest);
     float dx = a->x - closest->x;
@@ -903,18 +903,18 @@ namespace
 
 // @f4 0x1424a0c20
 namespace ns_BSPathingSolution_FindClosestPointOnPathImpl {
-struct CurveVector
+struct NiPoint3
 {
     float x, y, z;
 
-    CurveVector()
+    NiPoint3()
     {
     }
-    CurveVector(const CurveVector &other) : x(other.x), y(other.y), z(other.z)
+    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z)
     {
     }
 
-    CurveVector &operator=(const CurveVector &other)
+    NiPoint3 &operator=(const NiPoint3 &other)
     {
         x = other.x;
         y = other.y;
@@ -923,16 +923,16 @@ struct CurveVector
     }
 };
 
-extern const CurveVector NiPoint3_ZERO;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const float real_41200000;
-extern const CurveVector NiPoint3_INFINITY_POINT3;
+extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 
 struct HermiteSegment;
-void BSPathingSpline_SetKeys_NiPoint3(HermiteSegment &, const CurveVector &, const CurveVector &, const CurveVector &,
-                   const CurveVector &, bool);
+void BSPathingSpline_SetKeys_NiPoint3(HermiteSegment &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &,
+                   const NiPoint3 &, bool);
 struct HermiteSegment
 {
-    CurveVector cubic, quadratic, linear, origin, displacement;
+    NiPoint3 cubic, quadratic, linear, origin, displacement;
     float inversePlanarLengthSquared;
     HermiteSegment()
         : cubic(NiPoint3_ZERO), quadratic(NiPoint3_ZERO), linear(NiPoint3_ZERO), origin(NiPoint3_ZERO),
@@ -943,43 +943,43 @@ struct HermiteSegment
 
 struct CurveKnot
 {
-    CurveVector position;
+    NiPoint3 position;
     unsigned char knotData[44];
-    CurveVector tangent;
+    NiPoint3 tangent;
     float parameter;
 };
-struct CurvePath
+struct BSPathingSolution
 {
     unsigned char pathData[0x90];
-    CurveKnot *knots;
-    unsigned capacity;
+    CurveKnot *CurrentPathingNodes_pBuffer;
+    unsigned CurrentPathingNodes_iAllocSize;
     unsigned allocationState;
-    unsigned count;
+    unsigned CurrentPathingNodes_iSize;
 };
 
-typedef bool (*CurveTest)(void*, const CurveVector&, const CurveVector&, CurveVector&, float&, float&);
-void BSPathingSpline_FindClosestPointOnSpline(const HermiteSegment*, CurveTest, void*, float, unsigned, float&, CurveVector&, float&);
+typedef bool (*CurveTest)(void*, const NiPoint3&, const NiPoint3&, NiPoint3&, float&, float&);
+void BSPathingSpline_FindClosestPointOnSpline(const HermiteSegment*, CurveTest, void*, float, unsigned, float&, NiPoint3&, float&);
 
-void BSPathingSolution_FindClosestPointOnPathImpl(const CurvePath* path, CurveTest test, CurveVector& query, float start,
-                   float& parameter, CurveVector& point)
+void BSPathingSolution_FindClosestPointOnPathImpl(const BSPathingSolution* path, CurveTest test, NiPoint3& query, float start,
+                   float& parameter, NiPoint3& point)
 {
-    unsigned count = path->count;
+    unsigned count = path->CurrentPathingNodes_iSize;
     unsigned initial = static_cast<unsigned>(start);
     if (initial + 1 < count) {
         unsigned key = initial;
         float local = start - static_cast<float>(key);
         float bestParameter = 0.0f;
-        CurveVector bestPoint = NiPoint3_INFINITY_POINT3;
+        NiPoint3 bestPoint = NiPoint3_INFINITY_POINT3;
         float bestDistance = FLT_MAX;
         bool searching = true;
         for (; key + 1 < count && searching; ++key) {
             HermiteSegment segment;
-            const CurveKnot& a = path->knots[key];
-            const CurveKnot& b = path->knots[key + 1];
+            const CurveKnot& a = path->CurrentPathingNodes_pBuffer[key];
+            const CurveKnot& b = path->CurrentPathingNodes_pBuffer[key + 1];
             BSPathingSpline_SetKeys_NiPoint3(segment, a.position, a.tangent, b.position, b.tangent, false);
             float fraction = 0.0f;
             float distance = 0.0f;
-            CurveVector hit;
+            NiPoint3 hit;
             BSPathingSpline_FindClosestPointOnSpline(&segment, test, &query, local, 10, fraction, hit, distance);
             if (distance <= bestDistance) {
                 bestDistance = distance;
@@ -997,7 +997,7 @@ void BSPathingSolution_FindClosestPointOnPathImpl(const CurvePath* path, CurveTe
         point = bestPoint;
     } else if (count) {
         parameter = static_cast<float>(count - 1);
-        point = path->knots[count - 1].position;
+        point = path->CurrentPathingNodes_pBuffer[count - 1].position;
     } else {
         parameter = 0.0f;
         point = query;
@@ -1007,27 +1007,27 @@ void BSPathingSolution_FindClosestPointOnPathImpl(const CurvePath* path, CurveTe
 
 // @f4 0x1424a0f20
 namespace ns_BSPathingSpline_FindClosestPointOnSpline {
-struct CurvePoint {
+struct NiPoint3 {
     float x, y, z;
-    CurvePoint() {}
-    CurvePoint(float a, float b, float c) : x(a), y(b), z(c) {}
-    CurvePoint operator+(const CurvePoint &p) const { return CurvePoint(x + p.x, y + p.y, z + p.z); }
-    CurvePoint operator*(float f) const { return CurvePoint(x * f, y * f, z * f); }
+    NiPoint3() {}
+    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+    NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
+    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
 
-    CurvePoint(const CurvePoint &p) : x(p.x), y(p.y), z(p.z) {}
-    CurvePoint &operator=(const CurvePoint &p) {
+    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
+    NiPoint3 &operator=(const NiPoint3 &p) {
         x = p.x;
         y = p.y;
         z = p.z;
         return *this;
     }
 };
-struct CubicPath {
-    CurvePoint cubic, quadratic, linear, origin;
-    CurvePoint plane;
+struct BSPathingSpline {
+    NiPoint3 cubic, quadratic, linear, origin;
+    NiPoint3 plane;
     float inverseNormal;
 
-    void evaluate(float t, CurvePoint &point) const {
+    void evaluate(float t, NiPoint3 &point) const {
         point = ((cubic * t + quadratic) * t + linear) * t;
         if (inverseNormal != FLT_MAX)
             point.z = (point.x * plane.x + point.y * plane.y) * plane.z * inverseNormal;
@@ -1036,26 +1036,26 @@ struct CubicPath {
         point.z += origin.z;
     }
 };
-extern void BSPathingSpline_Interpolate(const CubicPath *, float, CurvePoint &);
-typedef bool (*CurveTest)(void *, const CurvePoint &, const CurvePoint &, CurvePoint &, float &, float &);
+extern void BSPathingSpline_Interpolate(const BSPathingSpline *, float, NiPoint3 &);
+typedef bool (*CurveTest)(void *, const NiPoint3 &, const NiPoint3 &, NiPoint3 &, float &, float &);
 
-void BSPathingSpline_FindClosestPointOnSpline(const CubicPath *path, CurveTest test, void *context, float start,
-                   unsigned segments, float &parameter, CurvePoint &point, float &distance) {
+void BSPathingSpline_FindClosestPointOnSpline(const BSPathingSpline *path, CurveTest test, void *context, float start,
+                   unsigned segments, float &parameter, NiPoint3 &point, float &distance) {
     float bestParameter = -1.0f;
     float bestDistance = FLT_MAX;
-    CurvePoint bestPoint = path->origin;
+    NiPoint3 bestPoint = path->origin;
     if (segments < 1) segments = 1;
     else if (segments > 1000) segments = 1000;
     float step = 1.0f / segments;
     unsigned first = static_cast<unsigned>(start / step);
-    CurvePoint previous;
+    NiPoint3 previous;
     BSPathingSpline_Interpolate(path, start, previous);
     float nextT = (first + 1.0f) * step;
     float span = nextT - start;
     for (unsigned i = first; i < segments; ++i) {
-        CurvePoint next;
+        NiPoint3 next;
         path->evaluate(nextT, next);
-        CurvePoint hit = previous;
+        NiPoint3 hit = previous;
         float fraction = 0.0f, hitDistance = 0.0f;
         if (test(context, previous, next, hit, hitDistance, fraction) && hitDistance <= bestDistance) {
             bestDistance = hitDistance;

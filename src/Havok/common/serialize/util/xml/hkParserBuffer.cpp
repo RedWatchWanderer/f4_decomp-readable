@@ -14,17 +14,17 @@
 
 // @f4 0x1419419e0
 namespace ns_hkParserBuffer_dtor {
-struct Object;
+struct hkParserBuffer;
 struct Object2;
 
-struct Object
+struct hkParserBuffer
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
-    void* m30; // +0x30
+    void* m_buffer_m_data; // +0x20
+    int m_buffer_m_size; // +0x28
+    int m_buffer_m_capacityAndFlags; // +0x2c
+    void* m_reader; // +0x30
 };
 
 struct Object2
@@ -59,18 +59,18 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkParserBuffer_dtor(Object* apArg1)
+void* hkParserBuffer_dtor(hkParserBuffer* apArg1)
 {
     apArg1->m0 = hkParserBuffer_vftable;
-    HkRemoveReference(apArg1->m30);
-    int value = apArg1->m2c;
-    apArg1->m28 = 0;
+    HkRemoveReference(apArg1->m_reader);
+    int value = apArg1->m_buffer_m_capacityAndFlags;
+    apArg1->m_buffer_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m20, value & 0x3fffffff);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_buffer_m_data, value & 0x3fffffff);
     }
-    apArg1->m20 = 0;
-    apArg1->m2c = 0x80000000;
+    apArg1->m_buffer_m_data = 0;
+    apArg1->m_buffer_m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

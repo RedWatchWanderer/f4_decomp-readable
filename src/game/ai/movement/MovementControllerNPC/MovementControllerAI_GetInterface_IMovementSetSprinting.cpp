@@ -14,13 +14,13 @@ extern char atexit_IMovementSetSprinting_QClassType_typeString;
 __declspec(nothrow) void atexit_atonexit(char* aRegistry);
 }
 
-struct MovementListener {
+struct MovementControllerAI {
     virtual void onUnused0() = 0;
     virtual void onUnused1() = 0;
     virtual void onEvent(BSFixedString& aName) = 0;
 };
 
-void MovementControllerAI_GetInterface_IMovementSetSprinting_MovementControllerNPC_2(MovementListener* self)
+void MovementControllerAI_GetInterface_IMovementSetSprinting_MovementControllerNPC_2(MovementControllerAI* self)
 {
     const int guard = IMovementSetSprinting_QClassType_local_static_guard;
     if ((guard & 1) == 0) {

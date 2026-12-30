@@ -12,13 +12,13 @@
 
 // @f4 0x141bd0330
 namespace ns_NiBooleanExtraData_CopyMembers {
-struct Object;
+struct NiBooleanExtraData;
 struct Arg1;
 
-struct Object
+struct NiBooleanExtraData
 {
 	char pad00[0x18];
-	unsigned char u18;
+	unsigned char m_bValue;
 };
 
 struct Arg1
@@ -29,10 +29,10 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void NiBooleanExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiBooleanExtraData_CopyMembers(NiBooleanExtraData* apThis, Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
-	unsigned char u182 = apThis->u18;
+	unsigned char u182 = apThis->m_bValue;
 	apArg1->u18 = (unsigned char)u182;
 }
 }   // namespace ns_NiBooleanExtraData_CopyMembers
@@ -202,20 +202,20 @@ bool NiBooleanExtraData::NiBooleanExtraData_IsEqual(NiObject* object)
 
 // @f4 0x141bd0500
 namespace ns_NiBooleanExtraData_ctor {
-struct Object
+struct NiBooleanExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned char uiValue;
+	unsigned char m_bValue;
 };
 extern void* NiBooleanExtraData_vftable[];
-void NiExtraData_ctor(Object* apThis);
+void NiExtraData_ctor(NiBooleanExtraData* apThis);
 
-Object* NiBooleanExtraData_ctor(Object* apThis)
+NiBooleanExtraData* NiBooleanExtraData_ctor(NiBooleanExtraData* apThis)
 {
 	NiExtraData_ctor(apThis);
 	apThis->pVtable = NiBooleanExtraData_vftable;
-	apThis->uiValue = 0;
+	apThis->m_bValue = 0;
 	return apThis;
 }
 }   // namespace ns_NiBooleanExtraData_ctor

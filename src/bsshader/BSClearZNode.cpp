@@ -7,8 +7,8 @@
 // @f4 0x14289a480
 namespace ns_BSClearZNode_CreateClone {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-extern void* BSClearZNode_vftable[];struct Clone;struct Node{void* vtable;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;bool flag140,flag141;unsigned short field142;float value144,value148;void NiNode_ctor(unsigned);void NiNode_CopyMembers(Node*,Clone*);Node* BSClearZNode_CreateClone(Clone&);};
-Node* Node::BSClearZNode_CreateClone(Clone& clone){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);Node* result=(Node*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x150,16,true);if(result){result->NiNode_ctor(0);result->vtable=BSClearZNode_vftable;result->flag140=false;result->flag141=false;result->value148=100.0f;result->value144=283840.0f;}else result=0;NiNode_CopyMembers(result,&clone);return result;}
+extern void* BSClearZNode_vftable[];struct Clone;struct BSClearZNode{void* vtable;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;bool flag140,flag141;unsigned short field142;float value144,value148;void NiNode_ctor(unsigned);void NiNode_CopyMembers(BSClearZNode*,Clone*);BSClearZNode* BSClearZNode_CreateClone(Clone&);};
+BSClearZNode* BSClearZNode::BSClearZNode_CreateClone(Clone& clone){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);BSClearZNode* result=(BSClearZNode*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x150,16,true);if(result){result->NiNode_ctor(0);result->vtable=BSClearZNode_vftable;result->flag140=false;result->flag141=false;result->value148=100.0f;result->value144=283840.0f;}else result=0;NiNode_CopyMembers(result,&clone);return result;}
 }   // namespace ns_BSClearZNode_CreateClone
 
 // @f4 0x14289a540
@@ -81,17 +81,17 @@ BSClearZNode::BSClearZNode() : NiNode(0) {
 
 // @f4 0x14289a5c0
 namespace ns_BSClearZNode_scalar_deleting_dtor {
-struct Object;
+struct BSClearZNode;
 
-struct Object
+struct BSClearZNode
 {
     void* m0; // +0x0
     uint8_t pad8[0x138];
-    uint8_t m140;
-    uint8_t m140_hi; // +0x140
+    uint8_t bChangeFarClip;
+    uint8_t bChangeNearClip; // +0x140
     uint8_t pad142[0x2];
-    int m144; // +0x144
-    int m148; // +0x148
+    int fFarClip; // +0x144
+    int fNearClip; // +0x148
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -99,13 +99,13 @@ extern unsigned char BSClearZNode_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* NiNode_dtor(Object*, int);
+void* NiNode_dtor(BSClearZNode*, int);
 
-void* BSClearZNode_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSClearZNode_scalar_deleting_dtor(BSClearZNode* apArg1, int apArg2)
 {
-    apArg1->m140 = 0x0; apArg1->m140_hi = 0x0;
-    apArg1->m148 = 0x42c80000;
-    apArg1->m144 = 0x488a9800;
+    apArg1->bChangeFarClip = 0x0; apArg1->bChangeNearClip = 0x0;
+    apArg1->fNearClip = 0x42c80000;
+    apArg1->fFarClip = 0x488a9800;
     apArg1->m0 = BSClearZNode_vftable;
     NiNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)

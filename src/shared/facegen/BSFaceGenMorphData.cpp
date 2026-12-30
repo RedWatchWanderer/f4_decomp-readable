@@ -379,32 +379,32 @@ void*       BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(voi
 void        BSFixedString_ctor_2(void* dest, const void* source) throw();                        // copies a name
 
 // src: reasoned (the name table: count at 0x10)
-struct NameTable
+struct FffTriFileDataS
 {
     uint8_t  unk00[0x10];
     uint32_t count; // 0x10
 };
 
 // src: reasoned
-struct Owner
+struct BSFaceGenMorphDataHead
 {
     void BSFaceGenMorphDataHead_GetDiffMorphNames(void* list);
 
     uint8_t              unk00[0x10];
-    NameTable* table; // 0x10
+    FffTriFileDataS* rTri; // 0x10
 };
 
 // Copies up to 176 names from the table into the list, under the table lock.
-void Owner::BSFaceGenMorphDataHead_GetDiffMorphNames(void* list)
+void BSFaceGenMorphDataHead::BSFaceGenMorphDataHead_GetDiffMorphNames(void* list)
 {
     TableLock lock;
     CompactingStore_Accessor_ctor(&lock);
-    uint32_t count = table->count;
+    uint32_t count = rTri->count;
     if (count > 0xB0)
         count = 0xB0;
     for (uint32_t i = 0; i < count; ++i)
     {
-        const void* name = FffTriFileDataS_GetDiffMorph(table, &lock, i);
+        const void* name = FffTriFileDataS_GetDiffMorph(rTri, &lock, i);
         if (name)
         {
             void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(list);
@@ -453,43 +453,43 @@ void* LookupOwner::FindRecord(void* context, uint8_t key)
 
 // @f4 0x140684010
 namespace ns_BSFaceGenMorphDataHead_GetDynamicMorph {
-struct ModelKey {
-    uint64_t value;
+struct BSFixedString {
+    uint64_t pData;
 };
 
 class ModelDatabase;
 class ModelOwner;
-ModelKey* FffTriFileDataS_GetDiffMorph(ModelDatabase* database, ModelOwner* owner, uint32_t index);
-ModelKey* FffTriFileDataS_GetStatMorph(ModelDatabase* database, ModelOwner* owner, uint32_t index);
+BSFixedString* FffTriFileDataS_GetDiffMorph(ModelDatabase* database, ModelOwner* owner, uint32_t index);
+BSFixedString* FffTriFileDataS_GetStatMorph(ModelDatabase* database, ModelOwner* owner, uint32_t index);
 
-struct ModelIndexList {
+struct BSFaceGenMorphDataHead {
     uint8_t unk00[0x10];
-    ModelDatabase* database;
+    ModelDatabase* rTri;
     uint8_t unk18[0x78];
     uint32_t flags;
     uint32_t unk94;
     union {
-        uint8_t* heapBytes;
+        uint8_t* DynamicMorphA_ExtendedBuffer_Core_Buffer;
         uint8_t localBytes[8];
     };
-    uint32_t count;
+    uint32_t DynamicMorphA_iSize;
 
 };
 
 // Finds the listed model whose key equals key; indices below 0xb0 are primary, 0xb0 to 0xfe secondary.
-ModelKey* BSFaceGenMorphDataHead_GetDynamicMorph(ModelIndexList* list, ModelOwner* owner, const ModelKey* key) {
-    for (uint32_t i = 0; i < list->count; ++i) {
-        const uint8_t* bytes = (list->flags & 0x80000000) ? list->localBytes : list->heapBytes;
+BSFixedString* BSFaceGenMorphDataHead_GetDynamicMorph(BSFaceGenMorphDataHead* list, ModelOwner* owner, const BSFixedString* key) {
+    for (uint32_t i = 0; i < list->DynamicMorphA_iSize; ++i) {
+        const uint8_t* bytes = (list->flags & 0x80000000) ? list->localBytes : list->DynamicMorphA_ExtendedBuffer_Core_Buffer;
         uint32_t index = bytes[i];
-        ModelKey* model;
+        BSFixedString* model;
         if (index < 0xb0) {
-            model = FffTriFileDataS_GetDiffMorph(list->database, owner, index);
+            model = FffTriFileDataS_GetDiffMorph(list->rTri, owner, index);
         } else if (index < 0xff) {
-            model = FffTriFileDataS_GetStatMorph(list->database, owner, index - 0xb0);
+            model = FffTriFileDataS_GetStatMorph(list->rTri, owner, index - 0xb0);
         } else {
             continue;
         }
-        if (model && model->value == key->value) {
+        if (model && model->pData == key->pData) {
             return model;
         }
     }
@@ -503,39 +503,39 @@ extern "C" void* NiRefObject_vftable;
 extern "C" void* BSFaceGenMorphDataHair_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-struct BSFaceGenMorphDataHair_ctor_Struct {
+struct BSFaceGenMorphDataHair {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     uint32_t unk0c;
-    void* unk10;
-    uint32_t unk18;
+    void* rTri;
+    uint32_t uiHairMorphIndex;
 };
 
-extern "C" BSFaceGenMorphDataHair_ctor_Struct* BSFaceGenMorphDataHair_ctor(BSFaceGenMorphDataHair_ctor_Struct* self, void* param)
+extern "C" BSFaceGenMorphDataHair* BSFaceGenMorphDataHair_ctor(BSFaceGenMorphDataHair* self, void* param)
 {
     self->vtable = &NiRefObject_vftable;
-    self->unk08 = 0;
+    self->m_uiRefCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    self->unk10 = param;
+    self->rTri = param;
     self->vtable = &BSFaceGenMorphDataHair_vftable;
     uint32_t value = 0xFF;
     if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(param) + 0x10) > 0) {
         value = 0;
     }
-    self->unk18 = value;
+    self->uiHairMorphIndex = value;
     return self;
 }
 }   // namespace ns_BSFaceGenMorphDataHair_ctor
 
 // @f4 0x140684110
 namespace ns_BSFaceGenMorphDataHair_dtor {
-struct Obj {
+struct BSFaceGenMorphDataHair {
     void* m_vt;
 };
 extern "C" char NiRefObject_vftable;
 extern "C" long NiRefObject_ms_uiObjects;
 extern "C" long __cdecl _InterlockedDecrement(long volatile*);
-void BSFaceGenMorphDataHair_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
+void BSFaceGenMorphDataHair_dtor(BSFaceGenMorphDataHair* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace ns_BSFaceGenMorphDataHair_dtor
 
 // @f4 0x1406841f0
@@ -573,7 +573,7 @@ struct NiPoint3
     }
 };
 
-struct LocalBSFaceGenBaseMorphExtraData
+struct BSFaceGenBaseMorphExtraData
 {
     char pad[24];
     NiPoint3* pBaseVerts;
@@ -581,7 +581,7 @@ struct LocalBSFaceGenBaseMorphExtraData
     unsigned int iVertsModelCount;
 };
 
-void BSFaceGenBaseMorphExtraData_AllocateBaseVerts(LocalBSFaceGenBaseMorphExtraData* self)
+void BSFaceGenBaseMorphExtraData_AllocateBaseVerts(BSFaceGenBaseMorphExtraData* self)
 {
     if (self->iVertsCount)
         self->pBaseVerts = new NiPoint3[self->iVertsCount];
@@ -739,24 +739,24 @@ BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry* apMesh) thr
 
 // @f4 0x140684540
 namespace ns_BSFaceGenBaseMorphExtraData_dtor {
-struct Object;
+struct BSFaceGenBaseMorphExtraData;
 
-struct Object
+struct BSFaceGenBaseMorphExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned __int64 u18;
+	unsigned __int64 pBaseVerts;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSFaceGenBaseMorphExtraData_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void NiExtraData_dtor(Object*);
+void NiExtraData_dtor(BSFaceGenBaseMorphExtraData*);
 
-void BSFaceGenBaseMorphExtraData_dtor(Object* apThis)
+void BSFaceGenBaseMorphExtraData_dtor(BSFaceGenBaseMorphExtraData* apThis)
 {
-	unsigned __int64 u182 = apThis->u18;
+	unsigned __int64 u182 = apThis->pBaseVerts;
 	apThis->pVtable = BSFaceGenBaseMorphExtraData_vftable;
 	if (u182)
 	{
@@ -772,15 +772,15 @@ void BSFaceGenBaseMorphExtraData_dtor(Object* apThis)
 
 // @f4 0x1406845b0
 namespace ns_BSFaceGenBaseMorphExtraData_AccessBaseVerts {
-struct UnkObject {
+struct BSFaceGenBaseMorphExtraData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+    uint64_t m_kName;
+    void* pBaseVerts;
 };
 
-void* BSFaceGenBaseMorphExtraData_AccessBaseVerts(UnkObject* self) {
-    return self->unk18;
+void* BSFaceGenBaseMorphExtraData_AccessBaseVerts(BSFaceGenBaseMorphExtraData* self) {
+    return self->pBaseVerts;
 }
 }   // namespace ns_BSFaceGenBaseMorphExtraData_AccessBaseVerts
 
@@ -792,19 +792,19 @@ extern "C" void CompactingStore_Accessor_ctor(void* self);
 extern "C" void CompactingStore_Accessor_dtor(void* self);
 extern "C" void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(void* self, void* a, uint32_t b, uint32_t c);
 
-struct Cls {
+struct BSFaceGenBaseMorphExtraData {
     uint8_t unk00[0x18];
-    void* unk18;
+    void* pBaseVerts;
     uint8_t unk20[4];
-    uint32_t unk24;
+    uint32_t iVertsModelCount;
 };
 
-struct Cls_b {
+struct BSTriShape {
     uint8_t unk00[0x150];
     uint32_t unk150;
 };
 
-extern "C" void BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(Cls* self, Cls_b* other)
+extern "C" void BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(BSFaceGenBaseMorphExtraData* self, BSTriShape* other)
 {
     if (other == nullptr) {
         return;
@@ -814,7 +814,7 @@ extern "C" void BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(Cls* self, Cls_
     uint8_t local[0x10];
     ebx = (ebx >> 2) & 0x3c;
     CompactingStore_Accessor_ctor(local);
-    BSGraphics_Utility_ConvertHALFToNiPoint3Stream(rdi, self->unk18, self->unk24, static_cast<uint32_t>(ebx));
+    BSGraphics_Utility_ConvertHALFToNiPoint3Stream(rdi, self->pBaseVerts, self->iVertsModelCount, static_cast<uint32_t>(ebx));
     BSDynamicTriShape_UnlockDynamicData(other);
     CompactingStore_Accessor_dtor(local);
 }
@@ -866,7 +866,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -881,7 +881,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -890,7 +890,7 @@ struct Node {
 int ExtractWrinkleDataFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_ExtractWrinkleDataFunctor(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_ExtractWrinkleDataFunctor(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -901,7 +901,7 @@ int BSVisit_TraverseScenegraphGeometries_ExtractWrinkleDataFunctor(Object* objec
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_ExtractWrinkleDataFunctor(child, visitor);
             }
         }
@@ -1014,22 +1014,22 @@ void MemoryManager_UpdateInitState(void* manager, int32_t* guardState);
 void MemoryManager_Deallocate(void* manager, void* creator, bool remove);
 
 // Wrapper that owns the creator it registers with the manager.
-class CreatorHolder {
+class WrinkleWeightData {
 public:
     void WrinkleWeightData_dtor();
 
     void* owner;        // unread by this function
-    void* creator;      // registered with the factory manager
+    void* pfData;      // registered with the factory manager
 };
 
-void CreatorHolder::WrinkleWeightData_dtor()
+void WrinkleWeightData::WrinkleWeightData_dtor()
 {
-    void* creator = this->creator;
+    void* creator = this->pfData;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, false);
-    this->creator = 0;
+    this->pfData = 0;
 }
 }   // namespace ns_WrinkleWeightData_dtor
 
@@ -1095,14 +1095,14 @@ extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
 extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSFaceGenMorphData {
 public:
     void* vtbl;         // +0x00
 
-    Cls* BSFaceGenMorphData_scalar_deleting_dtor(int flags);
+    BSFaceGenMorphData* BSFaceGenMorphData_scalar_deleting_dtor(int flags);
 };
 
-Cls* Cls::BSFaceGenMorphData_scalar_deleting_dtor(int flags)
+BSFaceGenMorphData* BSFaceGenMorphData::BSFaceGenMorphData_scalar_deleting_dtor(int flags)
 {
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -1126,14 +1126,14 @@ extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
 extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSFaceGenMorphDataHair {
 public:
     void* vtbl;         // +0x00
 
-    Cls* BSFaceGenMorphDataHair_scalar_deleting_dtor(int flags);
+    BSFaceGenMorphDataHair* BSFaceGenMorphDataHair_scalar_deleting_dtor(int flags);
 };
 
-Cls* Cls::BSFaceGenMorphDataHair_scalar_deleting_dtor(int flags)
+BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::BSFaceGenMorphDataHair_scalar_deleting_dtor(int flags)
 {
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -1178,20 +1178,20 @@ extern int MemoryManager_Instance_uiinitFence;
 
 extern "C" void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 
-struct Object {
+struct WrinkleWeightData {
     void* unk00;
-    void* block;
+    void* pfData;
 };
 
-Object* WrinkleWeightData_scalar_deleting_dtor(Object* object, int flags)
+WrinkleWeightData* WrinkleWeightData_scalar_deleting_dtor(WrinkleWeightData* object, int flags)
 {
-    void* block = object->block;
+    void* block = object->pfData;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(block, false);
-    object->block = 0;
+    object->pfData = 0;
 
     if ((flags & 1) != 0)
     {
@@ -1578,13 +1578,13 @@ int BSFaceGenMorphData_IsbhkNPCollisionObject(const BSFaceGenMorphData*)
 // @f4 0x140685100
 namespace ns_FffTriFileDataS_NumAdditionalVerts {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner_140685100 {
+struct FffTriFileDataS {
     uint8_t unknown0[64];
-    int value;
+    int AdditionalVertA_iSize;
 };
 
 // Reads the value through argument 1.
-int FffTriFileDataS_NumAdditionalVerts(Owner_140685100* p) { return p->value; }
+int FffTriFileDataS_NumAdditionalVerts(FffTriFileDataS* p) { return p->AdditionalVertA_iSize; }
 }   // namespace ns_FffTriFileDataS_NumAdditionalVerts
 
 // @f4 0x140685110

@@ -110,7 +110,7 @@ class NiPSysModifier {
     unsigned char modifierFlags[8];
 };
 
-struct NiPSysParticleInfo {
+struct NiParticleInfo {
     NiPoint3 m_kVelocity;
     float m_fAge;
     float m_fLifeSpan;
@@ -123,7 +123,7 @@ class NiPSysData {
     unsigned char geometryState[0x14];
     unsigned short m_usActiveCount;
     unsigned char particleState[0x7a];
-    NiPSysParticleInfo *m_pkParticleInfo;
+    NiParticleInfo *m_pkParticleInfo;
 };
 
 class NiPSysDragModifier : public NiPSysModifier {
@@ -185,7 +185,7 @@ bool NiPSysDragModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
         for (unsigned short i = 0; i < pkData->m_usActiveCount; ++i) {
             NiPoint3 kDelta = apVerts[i];
             kDelta -= kDragToPSys.m_Translate;
-            NiPSysParticleInfo &kInfo = pkData->m_pkParticleInfo[i];
+            NiParticleInfo &kInfo = pkData->m_pkParticleInfo[i];
             float fTimeDelta = fTime - kInfo.m_fLastUpdate;
             float fDist = kDelta.Length();
             float fPercentage = m_fPercentage;

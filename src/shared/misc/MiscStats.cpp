@@ -100,7 +100,7 @@ int MiscStatManager__SetVal(void* astrID, int aiVal)
 
 // @f4 0x1401e1260
 namespace ns_MiscStatManager_ModVal {
-struct Key { uint64_t id; };
+struct BSFixedString { uint64_t id; };
 
 struct Slot
 {
@@ -115,9 +115,9 @@ extern bool bMiscStatsInitialized;
 extern Slot* MiscStatsA;
 extern uint32_t MiscStatsA_iSize;
 
-void TESObjectREFR_Events_SendTrackedStatsEvent(Key* key, uint32_t count);
+void TESObjectREFR_Events_SendTrackedStatsEvent(BSFixedString* key, uint32_t count);
 
-int MiscStatManager_ModVal(Key* key, uint32_t delta, bool notify)
+int MiscStatManager_ModVal(BSFixedString* key, uint32_t delta, bool notify)
 {
     int result = -1;
     if (bMiscStatsInitialized)
@@ -342,7 +342,7 @@ void MiscStatManager::VisitStats(IMiscStatVisitor& arVisitor)
 // @f4 0x1401e1590
 namespace ns_MiscStatManager_FindStatByCRC_Visit {
 struct Local8;
-struct Object;
+struct FindStatByCRC;
 
 struct Local8
 {
@@ -350,24 +350,24 @@ struct Local8
 	char pad04[0x4];
 };
 
-struct Object
+struct FindStatByCRC
 {
 	char pad00[0x8];
 	Member8_Object k8;
-	unsigned int u10;
+	unsigned int uiTargetCRC;
 };
 
 unsigned __int64 BSFixedString_QString(unsigned __int64);
 void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, unsigned __int64, unsigned int, unsigned int);
 void BSFixedString_operator_assign(void*, unsigned __int64);
 
-unsigned int MiscStatManager_FindStatByCRC_Visit(Object* apThis, unsigned __int64 auiArg1)
+unsigned int MiscStatManager_FindStatByCRC_Visit(FindStatByCRC* apThis, unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
 	kLocal8.u0 = 0;
 	unsigned __int64 string = BSFixedString_QString(auiArg1);
 	BSCRC32_GenerateCRC_char_ForceCaseMode(&kLocal8, string, 0, 0);
-	if (kLocal8.u0 == apThis->u10)
+	if (kLocal8.u0 == apThis->uiTargetCRC)
 	{
 	BSFixedString_operator_assign(&apThis->k8, auiArg1);
 	return 0;
@@ -394,14 +394,14 @@ extern "C" Entry* MiscStatsA;
 extern "C" unsigned int MiscStatsA_iSize;
 
 // The object being looked up.  src: reasoned name
-struct Self
+struct BSFixedString
 {
     void* m_p0;   // 0x00
 };
 
 // Finds the entry whose pointer matches and copies its value out.
 // src: reasoned name
-bool MiscStatManager_GetValue(Self* self, int* arVal)
+bool MiscStatManager_GetValue(BSFixedString* self, int* arVal)
 {
     bool found = false;
     for (unsigned int i = 0; i < MiscStatsA_iSize; ++i)
@@ -657,21 +657,21 @@ NamedEntry* NamedEntry::MiscStat_ctor_MiscStats(const NamedEntry& other)
 namespace ns_MiscStat_ctor_MiscStats_2 {
 // MiscStat_ctor_MiscStats_2: runs BSFixedString_ctor on itself and BSFixedString_ctor on its part at +0x08; returns itself.
 // src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
+struct BSFixedString {
+    uint64_t pData;  // 00
 
     void BSFixedString_ctor();
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Part part;  // 08
+struct MiscStat {
+    uint64_t strID;  // 00
+    BSFixedString part;  // 08
 
     void BSFixedString_ctor();
-    Object* MiscStat_ctor_MiscStats_2();
+    MiscStat* MiscStat_ctor_MiscStats_2();
 };
 
-Object* Object::MiscStat_ctor_MiscStats_2()
+MiscStat* MiscStat::MiscStat_ctor_MiscStats_2()
 {
     BSFixedString_ctor();
     part.BSFixedString_ctor();
@@ -714,16 +714,16 @@ void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 // @f4 0x1401e1cc0
 namespace ns_MiscStat_dtor {
-struct Object {
+struct MiscStat {
     uint8_t pad0[0x8];
     uintptr_t vtable;
 };
 
-void BSFixedString_dtor(Object* obj);
+void BSFixedString_dtor(MiscStat* obj);
 
-void MiscStat_dtor(Object* obj)
+void MiscStat_dtor(MiscStat* obj)
 {
-    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
+    BSFixedString_dtor(reinterpret_cast<MiscStat*>(reinterpret_cast<uintptr_t>(obj) + 8));
     BSFixedString_dtor(obj);
 }
 }   // namespace ns_MiscStat_dtor
@@ -783,20 +783,20 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 // A pair of interned strings.
-struct StringPair
+struct MiscStat
 {
-	BSFixedString first;   // 00
-	BSFixedString second;  // 08
+	BSFixedString strID;   // 00
+	BSFixedString strDisplayName;  // 08
 
-	StringPair* MiscStat_scalar_deleting_dtor(unsigned int a_flags);
+	MiscStat* MiscStat_scalar_deleting_dtor(unsigned int a_flags);
 };
 
 // The pair's deleting destructor: both strings are released (the second first), and with bit 0 of the flags the
 // object goes back to the game's memory manager, set up first if needed.
-StringPair* StringPair::MiscStat_scalar_deleting_dtor(unsigned int a_flags)
+MiscStat* MiscStat::MiscStat_scalar_deleting_dtor(unsigned int a_flags)
 {
-	second.~BSFixedString();
-	first.~BSFixedString();
+	strDisplayName.~BSFixedString();
+	strID.~BSFixedString();
 	if (a_flags & 1)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)

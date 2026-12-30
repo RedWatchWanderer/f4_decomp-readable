@@ -637,13 +637,13 @@ void Face(const NiBox &kBox, int i0, int i1, int i2, NiPoint3 &rkPnt, const NiPo
 
 // @f4 0x141bfd9e0
 namespace ns_Case0 {
-struct BoxAxes {
+struct NiBox {
     float center[3];
     float axis[3][3];
     float extent[3];
 };
 
-void Case0(const BoxAxes &box, int i, int j, int k, float point[3], const float direction[3],
+void Case0(const NiBox &box, int i, int j, int k, float point[3], const float direction[3],
                    float &parameter, float &distanceSquared) {
     float deltaI = point[i] - box.extent[i];
     float deltaJ = point[j] - box.extent[j];

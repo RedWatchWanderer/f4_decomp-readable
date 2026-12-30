@@ -290,7 +290,7 @@ void DebugText::VAPrintX(int32_t x, int32_t row, uint32_t color,
 
 // @f4 0x14211adc0
 namespace ns_DebugText_PrintLine {
-class Object
+class DebugText
 {
 public:
     virtual void v0();
@@ -304,7 +304,7 @@ public:
     void DebugText_PrintLine(void* a, void* b, uint64_t c, ...);
 };
 
-void Object::DebugText_PrintLine(void* a, void* b, uint64_t c, ...)
+void DebugText::DebugText_PrintLine(void* a, void* b, uint64_t c, ...)
 {
     va_list ap;
     va_start(ap, c);
@@ -318,24 +318,24 @@ namespace ns_DebugText_VAPrintLine {
 extern "C" __declspec(dllimport) int __cdecl _vsnprintf(char* buffer, size_t count, const char* format, va_list args);
 
 // src: RTTI (.?AVDebugText@@, an IDebugText); fields from this function
-struct DebugTextView {
+struct DebugText {
     uint8_t unk00[0x40];
-    int lineHeight;   // 40
+    int iFontHeight;   // 40
     int lineY[3];     // 44 the next line's position for each corner
     int lineX[3];     // 50
 };
 
-uint32_t DebugText_Print(DebugTextView* text, const char* line, float x, float y, uint32_t color, int unk1, float duration,
+uint32_t DebugText_Print(DebugText* text, const char* line, float x, float y, uint32_t color, int unk1, float duration,
                    int unk2, void* unk3);  // queues one line of debug text; returns its ID
 
 // src: RTTI (slot 7 of DebugText's vtable); the function's name is not known. Formats the line,
 // queues it at the corner's position, moves the corner down one line and returns the queued line's ID.
-uint32_t DebugText_VAPrintLine(DebugTextView* text, int corner, uint32_t color, const char* format, va_list args, void* extra)
+uint32_t DebugText_VAPrintLine(DebugText* text, int corner, uint32_t color, const char* format, va_list args, void* extra)
 {
     char line[256];
     _vsnprintf(line, sizeof(line), format, args);
     uint32_t id = DebugText_Print(text, line, (float)text->lineX[corner], (float)text->lineY[corner], color, -1, -1.0f, 0, extra);
-    text->lineY[corner] += text->lineHeight;
+    text->lineY[corner] += text->iFontHeight;
     return id;
 }
 }   // namespace ns_DebugText_VAPrintLine
@@ -412,7 +412,7 @@ void DebugText_PrintLineC(DebugText* self, int64_t iExtra, int iX, int iY,
 
 // @f4 0x14211af60
 namespace ns_DebugText_GetCurrentLine {
-struct Object
+struct DebugText
 {
     uint32_t DebugText_GetCurrentLine(int32_t index) const;
 
@@ -421,7 +421,7 @@ struct Object
 };
 
 // Returns the value at the index.
-uint32_t Object::DebugText_GetCurrentLine(int32_t index) const
+uint32_t DebugText::DebugText_GetCurrentLine(int32_t index) const
 {
     return values[index];
 }
@@ -429,16 +429,16 @@ uint32_t Object::DebugText_GetCurrentLine(int32_t index) const
 
 // @f4 0x14211af70
 namespace ns_DebugText_GetLineHeight {
-struct Object
+struct DebugText
 {
     uint8_t unk00[0x40];
-    uint32_t value; // 0x40
+    uint32_t iFontHeight; // 0x40
 };
 
 // Returns the 32-bit field at offset 0x40.
-uint32_t DebugText_GetLineHeight(const Object* object)
+uint32_t DebugText_GetLineHeight(const DebugText* object)
 {
-    return object->value;
+    return object->iFontHeight;
 }
 }   // namespace ns_DebugText_GetLineHeight
 
@@ -714,21 +714,21 @@ bool DebugText_AddFloatingText(DebugText_AddFloatingText_Object* object)
 
 // @f4 0x14211bdc0
 namespace ns_DebugText_GetFloatingText {
-struct SpinLock;
-void BSReadWriteLock_LockForRead(SpinLock* lock);
-void BSReadWriteLock_UnlockRead(SpinLock* lock);
+struct BSReadWriteLock;
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
-struct SpinLock
+struct BSReadWriteLock
 {
-    uint32_t ownerThread;
-    uint32_t lockCount;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
 struct ReadScope
 {
-    SpinLock* lock;
+    BSReadWriteLock* lock;
 
-    void Enter(SpinLock* lock)
+    void Enter(BSReadWriteLock* lock)
     {
         this->lock = lock;
         BSReadWriteLock_LockForRead(lock);
@@ -749,19 +749,19 @@ struct SceneType
 
 extern const SceneType DebugTextExtraData_ms_RTTI;
 
-struct SceneChild
+struct DebugTextExtraData
 {
-    virtual ~SceneChild();
+    virtual ~DebugTextExtraData();
     virtual void DeleteThis();
     virtual const SceneType* RuntimeType() const;
 
-    uint32_t referenceCount;
-    void* name;
-    void* controller;
-    void* parent;
+    uint32_t m_uiRefCount;
+    void* m_kName;
+    void* pBillboard;
+    void* xString_pString;
     void* properties;
-    uint32_t key;
-    uint32_t value;
+    uint32_t iHeight;
+    uint32_t iOldCenter;
 
     bool IsType(const SceneType* expected) const
     {
@@ -774,43 +774,43 @@ struct SceneChild
     }
 };
 
-struct ChildList
+struct NiExtraDataContainer
 {
-    SceneChild** entries;
+    DebugTextExtraData** ExtraA_pBuffer;
     size_t capacity;
-    uint32_t count;
+    uint32_t ExtraA_iSize;
     uint32_t allocationFlags;
-    SpinLock lock;
+    BSReadWriteLock Lock;
 };
 
-struct SceneParent
+struct NiNode
 {
     void* dispatch;
     void* name;
-    void* controller;
-    void* parent;
-    ChildList* children;
+    void* m_kName;
+    void* m_spControllers;
+    NiExtraDataContainer* pExtra;
 
     uint32_t ChildCount() const
     {
-        ChildList* list = children;
+        NiExtraDataContainer* list = pExtra;
         if (!list)
             return 0;
         ReadScope scope;
-        scope.Enter(&list->lock);
-        const uint32_t count = list->count;
+        scope.Enter(&list->Lock);
+        const uint32_t ExtraA_iSize = list->ExtraA_iSize;
         scope.Leave();
-        return count;
+        return ExtraA_iSize;
     }
 
-    SceneChild* ChildAt(uint16_t index) const
+    DebugTextExtraData* ChildAt(uint16_t index) const
     {
-        ChildList* list = children;
+        NiExtraDataContainer* list = pExtra;
         if (list)
         {
             ReadScope scope;
-            scope.Enter(&list->lock);
-            SceneChild* child = list->entries[index];
+            scope.Enter(&list->Lock);
+            DebugTextExtraData* child = list->ExtraA_pBuffer[index];
             scope.Leave();
             return child;
         }
@@ -818,22 +818,22 @@ struct SceneParent
     }
 };
 
-SceneChild* DebugText_GetFloatingText(const SceneParent* parent, const void* searchContext, uint32_t key, uint32_t* value)
+DebugTextExtraData* DebugText_GetFloatingText(const NiNode* parent, const void* searchContext, uint32_t key, uint32_t* value)
 {
     if (!parent)
         return 0;
 
     uint16_t index = 0;
-    SceneChild* result = 0;
+    DebugTextExtraData* result = 0;
     while (index < static_cast<uint16_t>(parent->ChildCount()))
     {
-        SceneChild* child = parent->ChildAt(index);
+        DebugTextExtraData* child = parent->ChildAt(index);
         ++index;
         if (child && child->IsType(&DebugTextExtraData_ms_RTTI))
         {
-            *value = child->value;
+            *value = child->iOldCenter;
             result = child;
-            if (key == child->key)
+            if (key == child->iHeight)
                 break;
             result = 0;
         }
@@ -1379,41 +1379,41 @@ void SetIndexedDword(unsigned int* values, int index, unsigned int value)
 
 // @f4 0x14211ccd0
 namespace ns_Scaleform_Render_Color_SetRGBAFloat {
-struct Object;
+struct Color;
 
-struct Object
+struct Color
 {
-	unsigned char u0;
-	unsigned char u1;
-	unsigned char u2;
-	unsigned char u3;
+	unsigned char Channels_Blue;
+	unsigned char Channels_Green;
+	unsigned char Channels_Red;
+	unsigned char Channels_Alpha;
 };
 
-void Scaleform_Render_Color_SetRGBAFloat(Object* apThis, float afArg1, float afArg2, float afArg3, float afArg4)
+void Scaleform_Render_Color_SetRGBAFloat(Color* apThis, float afArg1, float afArg2, float afArg3, float afArg4)
 {
-	apThis->u2 = (unsigned char)((__int64)(afArg1 * 255.0f));
-	apThis->u1 = (unsigned char)((__int64)(afArg2 * 255.0f));
-	apThis->u0 = (unsigned char)((__int64)(afArg3 * 255.0f));
-	apThis->u3 = (unsigned char)((__int64)(afArg4 * 255.0f));
+	apThis->Channels_Red = (unsigned char)((__int64)(afArg1 * 255.0f));
+	apThis->Channels_Green = (unsigned char)((__int64)(afArg2 * 255.0f));
+	apThis->Channels_Blue = (unsigned char)((__int64)(afArg3 * 255.0f));
+	apThis->Channels_Alpha = (unsigned char)((__int64)(afArg4 * 255.0f));
 }
 }   // namespace ns_Scaleform_Render_Color_SetRGBAFloat
 
 // @f4 0x14211cd10
 namespace ns_Scaleform_Render_Color_SetRGBFloat {
-struct Object;
+struct Color;
 
-struct Object
+struct Color
 {
-	unsigned char u0;
-	unsigned char u1;
-	unsigned char u2;
+	unsigned char Channels_Blue;
+	unsigned char Channels_Green;
+	unsigned char Channels_Red;
 };
 
-void Scaleform_Render_Color_SetRGBFloat(Object* apThis, float afArg1, float afArg2, float afArg3)
+void Scaleform_Render_Color_SetRGBFloat(Color* apThis, float afArg1, float afArg2, float afArg3)
 {
-	apThis->u2 = (unsigned char)((__int64)(afArg1 * 255.0f));
-	apThis->u1 = (unsigned char)((__int64)(afArg2 * 255.0f));
-	apThis->u0 = (unsigned char)((__int64)(afArg3 * 255.0f));
+	apThis->Channels_Red = (unsigned char)((__int64)(afArg1 * 255.0f));
+	apThis->Channels_Green = (unsigned char)((__int64)(afArg2 * 255.0f));
+	apThis->Channels_Blue = (unsigned char)((__int64)(afArg3 * 255.0f));
 }
 }   // namespace ns_Scaleform_Render_Color_SetRGBFloat
 

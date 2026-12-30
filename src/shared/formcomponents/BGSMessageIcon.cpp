@@ -14,12 +14,12 @@ namespace ns_BGSMessageIcon_ctor {
 extern "C" void* BGSMessageIcon_vftable;
 extern "C" void TESIcon_ctor(void* self);
 
-struct BGSMessageIcon_140142540 {
+struct BGSMessageIcon {
     void* vtable;
     void* unk08;
 };
 
-extern "C" BGSMessageIcon_140142540* BGSMessageIcon_ctor(BGSMessageIcon_140142540* self)
+extern "C" BGSMessageIcon* BGSMessageIcon_ctor(BGSMessageIcon* self)
 {
     self->vtable = &BGSMessageIcon_vftable;
     TESIcon_ctor(&self->unk08);
@@ -104,9 +104,9 @@ void BGSMessageIcon::BGSMessageIcon_ClearDataComponent()
 
 // @f4 0x140142610
 namespace ns_BGSMessageIcon_LoadMessageIcon {
-struct Object;
+struct BGSMessageIcon;
 
-struct Object
+struct BGSMessageIcon
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -114,7 +114,7 @@ struct Object
 
 void TESTexture_LoadTextureChunk(void*);
 
-void BGSMessageIcon_LoadMessageIcon(Object* apArg1)
+void BGSMessageIcon_LoadMessageIcon(BGSMessageIcon* apArg1)
 {
     TESTexture_LoadTextureChunk(&apArg1->m8);
 }
@@ -123,7 +123,7 @@ void BGSMessageIcon_LoadMessageIcon(Object* apArg1)
 // @f4 0x140142620
 namespace ns_BGSMessageIcon_CopyComponent {
 struct Object;
-struct Object2;
+struct BGSMessageIcon;
 
 struct Object
 {
@@ -131,7 +131,7 @@ struct Object
     unsigned char m10; // +0x10
 };
 
-struct Object2
+struct BGSMessageIcon
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -144,7 +144,7 @@ void* BSFixedString_operator_shl(void*, void*);
 void* BSFixedString_QString(void*);
 Object* RTDynamicCast(void*, int, void*, void*, int);
 
-void BGSMessageIcon_CopyComponent(Object2* apArg1, void* apArg2)
+void BGSMessageIcon_CopyComponent(BGSMessageIcon* apArg1, void* apArg2)
 {
     Object* result = (Object*)(RTDynamicCast(apArg2, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSMessageIcon_RTTI_Type_Descriptor, 0));
     if (result != 0)
@@ -274,7 +274,7 @@ extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state) th
 
 // The texture record embedded at offset 8; its fourth virtual (slot 3) is the
 // release hook the destructor runs first.  src: reasoned name
-struct TextureRef
+struct TESIcon
 {
     virtual void T0();
     virtual void T1();
@@ -284,18 +284,18 @@ struct TextureRef
 
 // A message icon: a vtable slot followed by the embedded texture.
 // src: reasoned name
-struct Owner
+struct BGSMessageIcon
 {
     void* m_pVtable;        // 0x00
-    TextureRef m_texture;   // 0x08
+    TESIcon Icon;   // 0x08
 };
 
 // src: reasoned name — destroys the message icon and frees it when requested.
-void* BGSMessageIcon_scalar_deleting_dtor(Owner* self, unsigned int flags)
+void* BGSMessageIcon_scalar_deleting_dtor(BGSMessageIcon* self, unsigned int flags)
 {
     self->m_pVtable = BGSMessageIcon_vftable;
-    self->m_texture.Unload();
-    TESTexture_dtor(&self->m_texture);
+    self->Icon.Unload();
+    TESTexture_dtor(&self->Icon);
     self->m_pVtable = BaseFormComponent_vftable;
 
     if ((flags & 1) != 0)

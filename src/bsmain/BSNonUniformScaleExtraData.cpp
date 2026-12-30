@@ -22,15 +22,15 @@ BSNonUniformScaleExtraData* BSNonUniformScaleExtraData_CreateClone(BSNonUniformS
 
 // @f4 0x141cff5a0
 namespace ns_BSNonUniformScaleExtraData_CopyMembers {
-struct Object;
+struct BSNonUniformScaleExtraData;
 struct Arg1;
 
-struct Object
+struct BSNonUniformScaleExtraData
 {
 	char pad00[0x18];
 	unsigned int u18;
 	unsigned int u1c;
-	unsigned int u20;
+	unsigned int Scale_z;
 };
 
 struct Arg1
@@ -43,12 +43,12 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void BSNonUniformScaleExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSNonUniformScaleExtraData_CopyMembers(BSNonUniformScaleExtraData* apThis, Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
 	apArg1->u18 = apThis->u18;
 	apArg1->u1c = apThis->u1c;
-	unsigned int u202 = apThis->u20;
+	unsigned int u202 = apThis->Scale_z;
 	apArg1->u20 = u202;
 }
 }   // namespace ns_BSNonUniformScaleExtraData_CopyMembers
@@ -192,15 +192,15 @@ void CreateNS_BSNonUniformScaleExtraData_Create(void)
 
 // @f4 0x141cff820
 namespace ns_BSNonUniformScaleExtraData_ctor {
-struct Object;
+struct BSNonUniformScaleExtraData;
 
-struct Object
+struct BSNonUniformScaleExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
-	float f18;
-	float f1c;
-	float f20;
+	float Scale_x;
+	float Scale_y;
+	float Scale_z;
 };
 
 extern float NiPoint3_UNIT_ALL;
@@ -209,17 +209,17 @@ extern float NiPoint3_UNIT_ALL_z;
 extern char BSNonUniformScaleExtraData_TagS[];
 extern void* BSNonUniformScaleExtraData_vftable[];
 void NiExtraData_ctor();
-void NiExtraData_SetName(Object*, void*);
+void NiExtraData_SetName(BSNonUniformScaleExtraData*, void*);
 
-Object* BSNonUniformScaleExtraData_ctor(Object* apThis)
+BSNonUniformScaleExtraData* BSNonUniformScaleExtraData_ctor(BSNonUniformScaleExtraData* apThis)
 {
 	NiExtraData_ctor();
 	apThis->pVtable = BSNonUniformScaleExtraData_vftable;
-	apThis->f18 = NiPoint3_UNIT_ALL;
+	apThis->Scale_x = NiPoint3_UNIT_ALL;
 	float v0 = NiPoint3_UNIT_ALL_y;
-	apThis->f1c = v0;
+	apThis->Scale_y = v0;
 	float v1 = NiPoint3_UNIT_ALL_z;
-	apThis->f20 = v1;
+	apThis->Scale_z = v1;
 	NiExtraData_SetName(apThis, BSNonUniformScaleExtraData_TagS);
 	return apThis;
 }

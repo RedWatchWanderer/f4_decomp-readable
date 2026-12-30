@@ -25,20 +25,20 @@ struct RefObj {
     volatile long refCount;
 };
 
-class Skin {
+class NiSkinInstance {
 public:
     void* vftable;
-    int unk08;
-    RefObj* ref10;
-    RefObj* ref18;
+    int m_uiRefCount;
+    RefObj* m_spSkinData;
+    RefObj* m_spSkinPartition;
     int unk20;
-    void* ptr28;
-    void* ptr30;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    void* ptr48;
+    void* m_ppkBones;
+    void* m_ppkBoneWorldTransforms;
+    int m_uiFrameID;
+    int m_uiNumMatrices;
+    int m_uiNumRegisters;
+    int m_uiAllocatedSize;
+    void* m_pvBoneMatrices;
     int unk50;
     int unk54;
     int unk58;
@@ -46,9 +46,9 @@ public:
     int unk60;
     int unk64;
     int sub68;
-    int unk6c;
-    int unk70;
-    int unk74;
+    int visdata_SegmentDeltas_uiSize;
+    int visdata_SegmentDeltas_uiFree;
+    int visdata_SegmentDeltas_uiLastFree;
     int unk78;
     int unk7c;
     int unk80;
@@ -59,22 +59,22 @@ public:
 
 };
 
-void NiSkinInstance_dtor(Skin* self) {
+void NiSkinInstance_dtor(NiSkinInstance* self) {
     self->vftable = NiSkinInstance_vftable;
-    NiFree(self->ptr28);
-    NiFree(self->ptr30);
-    NiAlignedFree(self->ptr48);
+    NiFree(self->m_ppkBones);
+    NiFree(self->m_ppkBoneWorldTransforms);
+    NiAlignedFree(self->m_pvBoneMatrices);
     BSFixedString_dtor(&self->sub90);
     BSTScatterTableBase_dtor_uint_BSFixedString(&self->sub68);
 
-    RefObj* first = self->ref18;
+    RefObj* first = self->m_spSkinPartition;
     if (first) {
         long remaining = _InterlockedDecrement(&first->refCount);
         if (!remaining)
             first->vtable->release(first);
     }
 
-    RefObj* second = self->ref10;
+    RefObj* second = self->m_spSkinData;
     if (second) {
         long remaining = _InterlockedDecrement(&second->refCount);
         if (!remaining)

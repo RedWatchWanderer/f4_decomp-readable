@@ -127,18 +127,18 @@ int BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl(Closable221* self)
 // @f4 0x141447d20
 namespace ns_GameScript_mem_Package_GetTemplate {
 // src: reasoned layout: the looked-up record keeps a pointer at +0x30
-struct Record {
+struct TESCustomPackageData {
     void* unk00[6];
-    void* value;  // 30
+    void* pTemplateParent;  // 30
 };
 
-Record* TESPackage_GetCustomPackageData(void* key);
+TESCustomPackageData* TESPackage_GetCustomPackageData(void* key);
 
 // src: reasoned; looks up the third argument and returns the record's +0x30 pointer, or null. Name unknown.
 void* GameScript_mem_Package_GetTemplate(void* unused0, void* unused1, void* key)
 {
-    Record* record = TESPackage_GetCustomPackageData(key);
-    return record ? record->value : 0;
+    TESCustomPackageData* record = TESPackage_GetCustomPackageData(key);
+    return record ? record->pTemplateParent : 0;
 }
 }   // namespace ns_GameScript_mem_Package_GetTemplate
 

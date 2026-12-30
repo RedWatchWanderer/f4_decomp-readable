@@ -1125,21 +1125,21 @@ void IOManager::CancelAllTasks()
 
 // @f4 0x141ca4550
 namespace ns_IOManager_RemoveSystemTask {
-struct Owner
+struct IOManager
 {
     char unk00[0x1398];
     CRITICAL_SECTION section;
     char unk13c0[0x20];
-    void* unk13e0;
+    void* pSystemTasks;
 };
 
-struct RefObject
+struct IOSystemTask
 {
     virtual void unk00(int flags) = 0;
-    long refCount;
+    long uiRefCount;
     char unk0c[4];
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pLeft;
+    uint64_t pRight;
 };
 
 struct SectionGuard
@@ -1149,35 +1149,35 @@ struct SectionGuard
     ~SectionGuard() { if (section) LeaveCriticalSection(section); }
 };
 
-void IOManager_RemoveSystemTask(Owner* self, RefObject* object)
+void IOManager_RemoveSystemTask(IOManager* self, IOSystemTask* object)
 {
     SectionGuard guard(&self->section);
-    self->unk13e0 = 0;
-    object->unk18 = 0;
-    object->unk10 = 0;
-    if (_InterlockedDecrement(&object->refCount) == 0)
+    self->pSystemTasks = 0;
+    object->pRight = 0;
+    object->pLeft = 0;
+    if (_InterlockedDecrement(&object->uiRefCount) == 0)
         object->unk00(1);
 }
 }   // namespace ns_IOManager_RemoveSystemTask
 
 // @f4 0x141ca4a40
 namespace ns_IOManager_OnProcessSystemTasks {
-struct ListNode
+struct IOSystemTask
 {
     virtual void unk00(int flags) = 0;
     virtual bool unk08() = 0;
-    long refCount;
+    long uiRefCount;
     uint32_t unk0c;
-    ListNode* prev;
-    ListNode* next;
+    IOSystemTask* pLeft;
+    IOSystemTask* pRight;
 };
 
-struct Owner
+struct IOManager
 {
     uint8_t unk00[0x1398];
     CRITICAL_SECTION criticalSection;
     uint8_t unk13c0[0x20];
-    ListNode* head;
+    IOSystemTask* pSystemTasks;
 };
 
 struct CriticalSectionGuard
@@ -1187,42 +1187,42 @@ struct CriticalSectionGuard
     CRITICAL_SECTION* section;
 };
 
-void IOManager_OnProcessSystemTasks(Owner* owner)
+void IOManager_OnProcessSystemTasks(IOManager* owner)
 {
     CriticalSectionGuard guard(&owner->criticalSection);
 
-    ListNode* current = owner->head;
-    ListNode* sentinel = current;
+    IOSystemTask* current = owner->pSystemTasks;
+    IOSystemTask* sentinel = current;
 
     while (current != 0)
     {
-        ListNode* next = current->next;
+        IOSystemTask* next = current->pRight;
         if (current->unk08())
         {
-            ListNode* removed = current;
+            IOSystemTask* removed = current;
             if (next == current)
             {
                 current = 0;
-                owner->head = 0;
+                owner->pSystemTasks = 0;
             }
             else
             {
-                next->prev = current->prev;
+                next->pLeft = current->pLeft;
                 if (current == sentinel)
                     sentinel = next;
-                current->prev->next = next;
+                current->pLeft->pRight = next;
                 current = next;
             }
-            removed->next = 0;
-            removed->prev = 0;
-            if (_InterlockedDecrement(&removed->refCount) == 0)
+            removed->pRight = 0;
+            removed->pLeft = 0;
+            if (_InterlockedDecrement(&removed->uiRefCount) == 0)
                 removed->unk00(1);
         }
         else
         {
             if (next == sentinel)
             {
-                owner->head = sentinel;
+                owner->pSystemTasks = sentinel;
                 break;
             }
             current = next;

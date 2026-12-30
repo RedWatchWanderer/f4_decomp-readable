@@ -13,38 +13,38 @@
 // @f4 0x141c34d30
 namespace ns_NiBSplineBasisData_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 4-byte field at +0x10.  src: reasoned name
-struct Record {
+struct NiBSplineBasisData {
     char unknown000[0x10];
-    uint32_t value;
+    uint32_t m_kBasisDegree3_m_iQuantity;
 
-    void NiBSplineBasisData_LoadBinary(File* file);
+    void NiBSplineBasisData_LoadBinary(NiStream* file);
 };
 
-void NiObject_LoadBinary(Record* record, File* file);
+void NiObject_LoadBinary(NiBSplineBasisData* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiBSplineBasisData_LoadBinary(File* file)
+void NiBSplineBasisData::NiBSplineBasisData_LoadBinary(NiStream* file)
 {
     NiObject_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_kBasisDegree3_m_iQuantity, 4);
 }
 }   // namespace ns_NiBSplineBasisData_LoadBinary
 
@@ -69,7 +69,7 @@ void NiBSplineBasisData_RegisterStreamables(void)
 // @f4 0x141c34da0
 namespace ns_NiBSplineBasisData_SaveBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -77,31 +77,31 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 // A record with a 4-byte field at +0x10.  src: reasoned name
-struct Record {
+struct NiBSplineBasisData {
     char unknown000[0x10];
-    uint32_t value;
+    uint32_t m_kBasisDegree3_m_iQuantity;
 
-    void NiBSplineBasisData_SaveBinary(File* file);
+    void NiBSplineBasisData_SaveBinary(NiStream* file);
 };
 
-void NiObject_SaveBinary(Record* record, File* file);
+void NiObject_SaveBinary(NiBSplineBasisData* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiBSplineBasisData_SaveBinary(File* file)
+void NiBSplineBasisData::NiBSplineBasisData_SaveBinary(NiStream* file)
 {
     NiObject_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_kBasisDegree3_m_iQuantity, 4);
 }
 }   // namespace ns_NiBSplineBasisData_SaveBinary
 
@@ -258,40 +258,40 @@ struct BaseObj {
     BaseObj() { NiObject_ctor(this); }
 };
 
-struct Obj : public BaseObj {
-    Basis basis;
-    Obj() {
+struct NiBSplineBasisData : public BaseObj {
+    Basis m_kBasisDegree3;
+    NiBSplineBasisData() {
         vtbl = NiBSplineBasisData_vftable;
     }
 };
 
 // Clones a NiBSplineBasisData instance under TLS category 0x74 and copies its basis state.
 // src: PC_PDB_2019 0x141c34ef0
-Obj* CreateClone(Obj* self, void* arg) {
+NiBSplineBasisData* CreateClone(NiBSplineBasisData* self, void* arg) {
     TlsGuard guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x30, 0, false);
-    Obj* obj = mem ? new (mem) Obj() : 0;
+    NiBSplineBasisData* obj = mem ? new (mem) NiBSplineBasisData() : 0;
     if (obj) {
-        obj->basis.uiQuantity = 0;
-        obj->basis.fLast = -1.0f;
-        obj->basis.uiMin = 0;
-        obj->basis.uiMax = 3;
+        obj->m_kBasisDegree3.uiQuantity = 0;
+        obj->m_kBasisDegree3.fLast = -1.0f;
+        obj->m_kBasisDegree3.uiMin = 0;
+        obj->m_kBasisDegree3.uiMax = 3;
     }
     NiObject_CopyMembers(self, obj, arg);
-    obj->basis = self->basis;
+    obj->m_kBasisDegree3 = self->m_kBasisDegree3;
     return obj;
 }
 }   // namespace ns_NiBSplineBasisData_CreateClone
 
 // @f4 0x141c35010
 namespace ns_NiBSplineBasisData_CopyMembers {
-struct Object;
+struct NiBSplineBasisData;
 struct Arg1;
 
-struct Object
+struct NiBSplineBasisData
 {
 	char pad00[0x10];
 	unsigned int u10;
@@ -301,7 +301,7 @@ struct Object
 	unsigned int u20;
 	unsigned int u24;
 	unsigned int u28;
-	unsigned int u2c;
+	unsigned int m_kBasisDegree3_m_iMax;
 };
 
 struct Arg1
@@ -319,7 +319,7 @@ struct Arg1
 
 void NiObject_CopyMembers();
 
-void NiBSplineBasisData_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiBSplineBasisData_CopyMembers(NiBSplineBasisData* apThis, Arg1* apArg1)
 {
 	NiObject_CopyMembers();
 	apArg1->u10 = apThis->u10;
@@ -329,34 +329,34 @@ void NiBSplineBasisData_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u20 = apThis->u20;
 	apArg1->u24 = apThis->u24;
 	apArg1->u28 = apThis->u28;
-	unsigned int u2c2 = apThis->u2c;
+	unsigned int u2c2 = apThis->m_kBasisDegree3_m_iMax;
 	apArg1->u2c = u2c2;
 }
 }   // namespace ns_NiBSplineBasisData_CopyMembers
 
 // @f4 0x141c35070
 namespace ns_NiBSplineBasisData_ctor {
-struct Object
+struct NiBSplineBasisData
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int m_kBasisDegree3_m_iQuantity;
 	char pad14[0x10];
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
+	unsigned int m_kBasisDegree3_m_fLastTime;
+	unsigned int m_kBasisDegree3_m_iMin;
+	unsigned int m_kBasisDegree3_m_iMax;
 };
 extern void* NiBSplineBasisData_vftable[];
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(NiBSplineBasisData* apThis);
 
-Object* NiBSplineBasisData_ctor(Object* apThis)
+NiBSplineBasisData* NiBSplineBasisData_ctor(NiBSplineBasisData* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiBSplineBasisData_vftable;
-	apThis->u24 = 0xbf800000;
-	apThis->u10 = 0;
-	apThis->u28 = 0;
-	apThis->u2c = 3;
+	apThis->m_kBasisDegree3_m_fLastTime = 0xbf800000;
+	apThis->m_kBasisDegree3_m_iQuantity = 0;
+	apThis->m_kBasisDegree3_m_iMin = 0;
+	apThis->m_kBasisDegree3_m_iMax = 3;
 	return apThis;
 }
 }   // namespace ns_NiBSplineBasisData_ctor
@@ -433,8 +433,8 @@ bool MatchReferencedDwords(const uint32_t* left, const uint32_t* right) {
 
 // @f4 0x141c351e0
 namespace ns_NiBSplineBasis_float_3_LoadBinary {
-struct InputStream;
-typedef size_t (*ReadBytes)(InputStream* stream, void* destination, size_t size);
+struct NiBinaryStream;
+typedef size_t (*ReadBytes)(NiBinaryStream* stream, void* destination, size_t size);
 
 struct InputStreamDispatch
 {
@@ -442,22 +442,22 @@ struct InputStreamDispatch
     ReadBytes read;
 };
 
-struct InputStream
+struct NiBinaryStream
 {
     const InputStreamDispatch* dispatch;
-    size_t bytesRead;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
-struct LoadContext
+struct NiStream
 {
     uint8_t serializationState[0x398];
-    InputStream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
-void NiBSplineBasis_float_3_LoadBinary(uint32_t* value, LoadContext* context)
+void NiBSplineBasis_float_3_LoadBinary(uint32_t* value, NiStream* context)
 {
-    InputStream* stream = context->stream;
-    stream->bytesRead += stream->dispatch->read(stream, value, sizeof(*value));
+    NiBinaryStream* stream = context->m_pkIstr;
+    stream->m_uiAbsoluteCurrentPos += stream->dispatch->read(stream, value, sizeof(*value));
 }
 }   // namespace ns_NiBSplineBasis_float_3_LoadBinary
 

@@ -20,7 +20,7 @@ void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignme
 void NiPSysFieldModifier_ctor(void* self);
 void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
 
-struct Point3_NiPSysDragFieldModifier_CreateClone
+struct NiPoint3
 {
 	float x;
 	float y;
@@ -29,7 +29,7 @@ struct Point3_NiPSysDragFieldModifier_CreateClone
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern const Point3_NiPSysDragFieldModifier_CreateClone NiPoint3_ZERO;  // default direction
+extern const NiPoint3 NiPoint3_ZERO;  // default direction
 extern void* NiPSysDragFieldModifier_vftable;  // NiPSysDragFieldModifier vtable
 
 struct NiObject;
@@ -47,7 +47,7 @@ struct NiPSysDragFieldModifier
 	void* vtbl;
 	char pad08[0x48];
 	bool useDirection;                // +0x50
-	Point3_NiPSysDragFieldModifier_CreateClone direction;   // +0x54
+	NiPoint3 direction;   // +0x54
 };
 
 NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiCloningProcess* cloning)
@@ -77,10 +77,10 @@ NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiC
 
 // @f4 0x141c6e1b0
 namespace ns_NiPSysDragFieldModifier_CopyMembers {
-struct Object;
+struct NiPSysDragFieldModifier;
 struct Arg1;
 
-struct Object
+struct NiPSysDragFieldModifier
 {
 	char pad00[0x50];
 	unsigned char u50;
@@ -102,7 +102,7 @@ struct Arg1
 
 void NiPSysFieldModifier_CopyMembers();
 
-void NiPSysDragFieldModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiPSysDragFieldModifier_CopyMembers(NiPSysDragFieldModifier* apThis, Arg1* apArg1)
 {
 	NiPSysFieldModifier_CopyMembers();
 	apArg1->u50 = (unsigned char)apThis->u50;
@@ -394,24 +394,24 @@ struct FieldModifier
 
 void NiPSysFieldModifier_ctor(FieldModifier* modifier);
 
-struct DragFieldModifier : FieldModifier
+struct NiPSysDragFieldModifier : FieldModifier
 {
-    bool useDirection;
-    float directionX;
-    float directionY;
-    float directionZ;
+    bool m_bUseDirection;
+    float m_kDirection_x;
+    float m_kDirection_y;
+    float m_kDirection_z;
 
-    DragFieldModifier* NiPSysDragFieldModifier_ctor();
+    NiPSysDragFieldModifier* NiPSysDragFieldModifier_ctor();
 };
 
-DragFieldModifier* DragFieldModifier::NiPSysDragFieldModifier_ctor()
+NiPSysDragFieldModifier* NiPSysDragFieldModifier::NiPSysDragFieldModifier_ctor()
 {
     NiPSysFieldModifier_ctor(this);
-    useDirection = false;
+    m_bUseDirection = false;
     dispatch = NiPSysDragFieldModifier_vftable;
-    directionX = NiPoint3_ZERO;
-    directionY = NiPoint3_ZERO_y;
-    directionZ = NiPoint3_ZERO_z;
+    m_kDirection_x = NiPoint3_ZERO;
+    m_kDirection_y = NiPoint3_ZERO_y;
+    m_kDirection_z = NiPoint3_ZERO_z;
     return this;
 }
 }   // namespace ns_NiPSysDragFieldModifier_ctor

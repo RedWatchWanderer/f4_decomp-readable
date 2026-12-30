@@ -125,15 +125,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Object
+struct BGSAction
 {
 	void** pVtable;
 };
 extern void* BGSAction_vftable[];
-void BGSKeyword_ClearData(Object* apThis);
-void BGSKeyword_dtor(Object* apThis);
+void BGSKeyword_ClearData(BGSAction* apThis);
+void BGSKeyword_dtor(BGSAction* apThis);
 
-Object* BGSAction_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BGSAction* BGSAction_scalar_deleting_dtor(BGSAction* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = BGSAction_vftable;
 	BGSKeyword_ClearData(apThis);

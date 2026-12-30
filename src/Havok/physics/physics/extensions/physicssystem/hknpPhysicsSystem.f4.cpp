@@ -1384,14 +1384,14 @@ struct SystemConstraintData {
     hkUint8 m_pad11[7];
 };
 
-struct SystemData {
+struct hknpPhysicsSystemData {
     hkUint8 m_pad0[0x50];
     hkArray<SystemConstraintData> m_constraints;
 };
 
-struct PhysicsSystem {
+struct hknpPhysicsSystem {
     hkUint8 m_pad0[0x10];
-    const SystemData* m_data;
+    const hknpPhysicsSystemData* m_data;
     hkUint8 m_pad18[8];
     hkArray<hknpBodyId> m_bodyIds;
     hkArray<hknpConstraintId> m_constraintIds;
@@ -1399,7 +1399,7 @@ struct PhysicsSystem {
     void createConstraints(hknpWorld* world, hkUint32 flags);
 };
 
-void PhysicsSystem::createConstraints(hknpWorld* world, hkUint32 flags) {
+void hknpPhysicsSystem::createConstraints(hknpWorld* world, hkUint32 flags) {
     m_constraintIds.reserve(m_data->m_constraints.getSize());
     for (int i = 0; i < m_data->m_constraints.getSize(); ++i) {
         const SystemConstraintData& c = m_data->m_constraints[i];

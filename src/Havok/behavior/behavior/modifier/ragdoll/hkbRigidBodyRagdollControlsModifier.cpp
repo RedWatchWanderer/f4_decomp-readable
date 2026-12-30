@@ -115,13 +115,13 @@ hkbRigidBodyRagdollControlsModifier::hkbRigidBodyRagdollControlsModifier()
 
 // @f4 0x141ef23a0
 namespace ns_hkbRigidBodyRagdollControlsModifier_dtor {
-struct Object;
+struct hkbRigidBodyRagdollControlsModifier;
 
-struct Object
+struct hkbRigidBodyRagdollControlsModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x98];
-    void* ma0; // +0xa0
+    void* m_bones; // +0xa0
 };
 
 extern unsigned char hkbRigidBodyRagdollControlsModifier_vftable[];
@@ -146,51 +146,51 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbRigidBodyRagdollControlsModifier_dtor(Object* apArg1)
+void hkbRigidBodyRagdollControlsModifier_dtor(hkbRigidBodyRagdollControlsModifier* apArg1)
 {
     apArg1->m0 = hkbRigidBodyRagdollControlsModifier_vftable;
-    if (apArg1->ma0 != 0)
+    if (apArg1->m_bones != 0)
     {
-        HkRemoveReference(apArg1->ma0);
+        HkRemoveReference(apArg1->m_bones);
     }
-    apArg1->ma0 = 0;
+    apArg1->m_bones = 0;
     hkbNode_dtor(apArg1);
 }
 }   // namespace ns_hkbRigidBodyRagdollControlsModifier_dtor
 
 // @f4 0x141ef2420
 namespace ns_hkbRigidBodyRagdollControlsModifier_collectBindables {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbBindableCollector;
+struct hkbRigidBodyRagdollControlsModifier;
+struct hkbBoneIndexArray;
 
-struct Object
+struct hkbBindableCollector
 {
     virtual void vf0(void*);
 };
 
-struct Object2
+struct hkbRigidBodyRagdollControlsModifier
 {
     uint8_t pad0[0xa0];
-    Object3* ma0; // +0xa0
+    hkbBoneIndexArray* m_bones; // +0xa0
 };
 
-struct Object3
+struct hkbBoneIndexArray
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(Object*);
+    virtual void vf4(hkbBindableCollector*);
 };
 
 
-void hkbRigidBodyRagdollControlsModifier_collectBindables(Object2* apArg1, Object* apArg2)
+void hkbRigidBodyRagdollControlsModifier_collectBindables(hkbRigidBodyRagdollControlsModifier* apArg1, hkbBindableCollector* apArg2)
 {
     apArg2->vf0(apArg1);
-    if (apArg1->ma0 != 0)
+    if (apArg1->m_bones != 0)
     {
-        apArg1->ma0->vf4(apArg2);
+        apArg1->m_bones->vf4(apArg2);
     }
 }
 }   // namespace ns_hkbRigidBodyRagdollControlsModifier_collectBindables

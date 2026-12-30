@@ -83,19 +83,19 @@ void hkbComputeRotationFromAxisAngleModifier_setInternalState(Target* target, co
 
 // @f4 0x141fcab00
 namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_ctor {
-struct Object;
+struct hkbComputeRotationFromAxisAngleModifierInternalState;
 
-struct Object
+struct hkbComputeRotationFromAxisAngleModifierInternalState
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbComputeRotationFromAxisAngleModifierInternalState_vftable[];
 
-Object* hkbComputeRotationFromAxisAngleModifierInternalState_ctor(Object* apArg1)
+hkbComputeRotationFromAxisAngleModifierInternalState* hkbComputeRotationFromAxisAngleModifierInternalState_ctor(hkbComputeRotationFromAxisAngleModifierInternalState* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbComputeRotationFromAxisAngleModifierInternalState_vftable;
     return apArg1;
 }

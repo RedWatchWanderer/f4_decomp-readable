@@ -57,17 +57,17 @@ void* getVtablehkaQuantizedAnimation()
 
 // @f4 0x141e13a40
 namespace ns_hkaQuantizedAnimation_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkaQuantizedAnimation;
 
-struct Object
+struct hkaQuantizedAnimation
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkaQuantizedAnimation_vftable[];
-void hkaQuantizedAnimation_handleEndian(Object*, int);
+void hkaQuantizedAnimation_handleEndian(hkaQuantizedAnimation*, int);
 
-void* hkaQuantizedAnimation_ctor(Object* apArg1, int apArg2)
+void* hkaQuantizedAnimation_ctor(hkaQuantizedAnimation* apArg1, int apArg2)
 {
     apArg1->m0 = hkaQuantizedAnimation_vftable;
     if (apArg2 != 0)

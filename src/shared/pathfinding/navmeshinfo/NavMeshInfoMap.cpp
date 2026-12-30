@@ -84,37 +84,37 @@ struct LockGuard {
     BSReadWriteLock* lock;
 };
 
-struct Owner {
+struct NavMeshInfoMap {
     uint8_t pad[0xa4];
-    uint32_t count;
+    uint32_t InfoMap_uiSize;
     uint8_t pad2[0x18];
-    Slot* slots;
+    Slot* InfoMap_pTable;
     uint8_t pad3[0x30];
     BSReadWriteLock lock;
 };
 
-void TESForm_SetAltered(Owner* o, bool b);
+void TESForm_SetAltered(NavMeshInfoMap* o, bool b);
 
 inline bool IsEmpty(const Slot* cur, const Slot* end)
 {
     return cur < end && cur->link == 0;
 }
 
-void NavMeshInfoMap_SetAltered(Owner* self, bool b)
+void NavMeshInfoMap_SetAltered(NavMeshInfoMap* self, bool b)
 {
     TESForm_SetAltered(self, b);
     if (!b) {
         LockGuard guard(&self->lock);
         Slot* it = 0;
         Slot* end = 0;
-        if (self->slots) {
-            it = self->slots;
-            end = self->slots + self->count;
+        if (self->InfoMap_pTable) {
+            it = self->InfoMap_pTable;
+            end = self->InfoMap_pTable + self->InfoMap_uiSize;
             while (IsEmpty(it, end)) ++it;
         }
         void* item;
         for (;;) {
-            Slot* cur = self->slots ? self->slots + self->count : 0;
+            Slot* cur = self->InfoMap_pTable ? self->InfoMap_pTable + self->InfoMap_uiSize : 0;
             if (it == cur) break;
             if (it) item = it->value;
             do ++it;
@@ -394,7 +394,7 @@ struct BSAutoLock
 };
 
 // Map guarded by a spin lock.
-struct LockedMapOwner
+struct NavMeshInfoMap
 {
     uint8_t pad00[0xa0];
     HandleMap map;      // 0xa0
@@ -404,7 +404,7 @@ struct LockedMapOwner
 };
 
 // Looks up key under the lock.
-bool LockedMapOwner::NavMeshInfoMap_GetNavmeshInfo_NavMeshInfo(uint32_t key, void* result)
+bool NavMeshInfoMap::NavMeshInfoMap_GetNavmeshInfo_NavMeshInfo(uint32_t key, void* result)
 {
     BSAutoLock locker(&lock);
     return BSTScatterTableBase_GetAtImpl_NavMeshInfo(&map, &key, result);
@@ -3353,38 +3353,38 @@ uint64_t* BSNavmeshInfo_QCell(Word50Holder* object)
 
 // @f4 0x1407540c0
 namespace ns_NavMeshInfo_QCell {
-struct UnkObject {
+struct NavMeshInfo {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pConnectedDoorsA;
+    uint64_t pAdjacentMeshesA;
+    uint64_t AdjacentDynamicMeshesA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* unk50;
+    uint64_t pNavMesh;
+    uint64_t pBounds;
+    void* spCell;
 };
 
-void* NavMeshInfo_QCell(UnkObject* self) {
-    return self->unk50;
+void* NavMeshInfo_QCell(NavMeshInfo* self) {
+    return self->spCell;
 }
 }   // namespace ns_NavMeshInfo_QCell
 
 // @f4 0x1407540d0
 namespace ns_PathingCellInfo_QCellKey {
 // An object with a 32-bit field at 0x04; the words above it are not read here.
-struct Word04Holder
+struct PathingCellInfo
 {
-    uint32_t unk00;
-    uint32_t word04;   // 0x04
+    uint32_t WorldSpaceID;
+    uint32_t iCellKey;   // 0x04
 };
 
 // Reads the object's 32-bit field at 0x04.
-uint32_t PathingCellInfo_QCellKey(Word04Holder* target)
+uint32_t PathingCellInfo_QCellKey(PathingCellInfo* target)
 {
-    return target->word04;
+    return target->iCellKey;
 }
 }   // namespace ns_PathingCellInfo_QCellKey
 
@@ -3410,7 +3410,7 @@ BSNavmeshInfo_QConnectedDoor_Entry* BSNavmeshInfo_QConnectedDoor_Table::BSNavmes
 
 // @f4 0x1407540f0
 namespace ns_BSNavmeshInfo_QHasPrecomputedPaths {
-struct Object
+struct BSNavmeshInfo
 {
     uint32_t BSNavmeshInfo_QHasPrecomputedPaths() const;
 
@@ -3420,7 +3420,7 @@ struct Object
 };
 
 // Returns flag bit 6.
-uint32_t Object::BSNavmeshInfo_QHasPrecomputedPaths() const
+uint32_t BSNavmeshInfo::BSNavmeshInfo_QHasPrecomputedPaths() const
 {
     return flag;
 }

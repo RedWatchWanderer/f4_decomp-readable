@@ -410,9 +410,9 @@ static inline Field& GeometryField(Object* object, size_t offset)
     return *reinterpret_cast<Field*>(reinterpret_cast<uint8_t*>(object) + offset);
 }
 
-struct BufferRange {
-    void* data;
-    uint32_t size;
+struct DynamicTriShapeDrawData {
+    void* pBuffer;
+    uint32_t Offset;
 };
 
 struct GeometryCountSource {
@@ -452,7 +452,7 @@ struct RenderGeometry {
     uint32_t& GetFrame() { return GeometryField<uint32_t>(this, 0x174); }
     uint32_t GetDataCount() { return GeometryField<uint32_t>(this, 0x178); }
     uint32_t GetItemCount() { return GeometryField<uint32_t>(this, 0x180); }
-    BufferRange* GetRange() { return &GeometryField<BufferRange>(this, 0x1a0); }
+    DynamicTriShapeDrawData* GetRange() { return &GeometryField<DynamicTriShapeDrawData>(this, 0x1a0); }
     void* GetSecondTexture() { return GeometryField<void*>(this, 0x1e0); }
     void* GetFirstTexture() { return GeometryField<void*>(this, 0x1e8); }
 };
@@ -461,7 +461,7 @@ struct PassShader {
     uint32_t GetKind() { return GeometryField<uint32_t>(this, 0x18); }
 };
 
-struct DrawPass {
+struct BSRenderPass {
     void BSBatchRenderer_Draw();
 
     PassShader* GetShader() { return GeometryField<PassShader*>(this, 0x8); }
@@ -478,10 +478,10 @@ extern uint32_t BSGraphics_gState_uiFrameCount;
 void NVFlex_DebrisInstanceGroupPass_Render(DrawGroupList* list);
 void BSInstanceGroupPass_Render(DrawGroup* group);
 VertexBuffer* BSGraphics_Renderer_GetParticlesDynamicTriShape(RendererData* renderer);
-void* BSGraphics_Renderer_MapDynamicTriShapeDynamicData(RendererData* renderer, RenderGeometry* geometry, VertexBuffer* buffer, BufferRange* range, uint32_t size);
+void* BSGraphics_Renderer_MapDynamicTriShapeDynamicData(RendererData* renderer, RenderGeometry* geometry, VertexBuffer* buffer, DynamicTriShapeDrawData* range, uint32_t size);
 void BSGraphics_Utility_PackDynamicParticleData(uint32_t count, RenderGeometry* geometry, void* target);
-void BSGraphics_Renderer_UnmapDynamicTriShapeDynamicData(RendererData* renderer, VertexBuffer* buffer, BufferRange* range);
-void BSGraphics_Renderer_DrawDynamicTriShape(RendererData* renderer, VertexBuffer* buffer, BufferRange* range, uint32_t start, uint32_t count, void* extra);
+void BSGraphics_Renderer_UnmapDynamicTriShapeDynamicData(RendererData* renderer, VertexBuffer* buffer, DynamicTriShapeDrawData* range);
+void BSGraphics_Renderer_DrawDynamicTriShape(RendererData* renderer, VertexBuffer* buffer, DynamicTriShapeDrawData* range, uint32_t start, uint32_t count, void* extra);
 void BSCombinedTriShape_SetupCombinedData(RenderGeometry* geometry);
 void BSGraphics_Renderer_VSSetStructuredBufferSR(RendererData* renderer, uint32_t slot, void* texture);
 void BSGraphics_Renderer_PSSetStructuredBufferSR(RendererData* renderer, uint32_t slot, void* texture);
@@ -490,7 +490,7 @@ void BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(RendererData* renderer,
 void BSGraphics_Renderer_DrawLineShape(RendererData* renderer, VertexBuffer* buffer, uint32_t count);
 void* BSDynamicTriShape_LockDynamicDataForRead(RenderGeometry* geometry);
 void BSDynamicTriShape_UnlockDynamicData(RenderGeometry* geometry);
-void DrawSegmentedShape(RenderGeometry* geometry, DrawPass* pass, BufferRange* range);
+void DrawSegmentedShape(RenderGeometry* geometry, BSRenderPass* pass, DynamicTriShapeDrawData* range);
 void* BSGraphics_Renderer_MapDynamicLineShapeDynamicData(RendererData* renderer, VertexBuffer* buffer, uint32_t flags);
 void* BSDynamicLines_LockDynamicData(RenderGeometry* geometry);
 void BSGraphics_Renderer_UnmapDynamicLineShapeDynamicData(RendererData* renderer, VertexBuffer* buffer);
@@ -507,7 +507,7 @@ void BSGraphics_Renderer_DrawTriShape_IndexBuffer(RendererData* renderer, Vertex
 void* BSGeometry_GetVertexDesc(RenderGeometry* geometry);
 void BSGraphics_Renderer_DrawInstancedTriShape(RendererData* renderer, VertexBuffer* buffer, uint32_t base, uint32_t count, uint32_t start, void* bones, void* data);
 
-void DrawPass::BSBatchRenderer_Draw()
+void BSRenderPass::BSBatchRenderer_Draw()
 {
     RenderGeometry* geometry = GetGeometry();
     if (GetGroupList()) {
@@ -524,9 +524,9 @@ void DrawPass::BSBatchRenderer_Draw()
         uint32_t count = geometry->GetCountSource()->GetCount();
         if (count) {
             VertexBuffer* buffer = BSGraphics_Renderer_GetParticlesDynamicTriShape(&BSGraphics_gRenderer);
-            BufferRange range;
-            range.data = 0;
-            range.size = 0;
+            DynamicTriShapeDrawData range;
+            range.pBuffer = 0;
+            range.Offset = 0;
             void* target = BSGraphics_Renderer_MapDynamicTriShapeDynamicData(&BSGraphics_gRenderer, 0, buffer, &range, count << 6);
             if (target) {
                 BSGraphics_Utility_PackDynamicParticleData(count, geometry, target);
@@ -768,17 +768,17 @@ public:
     void* pData;
 };
 
-struct ExtraDataArray
+struct NiExtraDataContainer
 {
     unsigned char pad00[0x10];
-    unsigned int uiSize;
+    unsigned int ExtraA_iSize;
     unsigned int pad14;
     BSReadWriteLock kLock;
 
     unsigned int QSize()
     {
         BSAutoReadLock lock(kLock);
-        return uiSize;
+        return ExtraA_iSize;
     }
 };
 
@@ -786,7 +786,7 @@ class NiObjectNET
 {
 public:
     unsigned char pad00[0x20];
-    ExtraDataArray* pExtraData;
+    NiExtraDataContainer* pExtraData;
 
     unsigned short GetExtraDataSize() const
     {
@@ -1032,10 +1032,10 @@ void BSBatchRenderer::RenderPassImmediatelySameTechnique(BSRenderPass* apRenderp
 
 // @f4 0x14287f9f0
 namespace ns_BSBatchRenderer_RenderPassInstanceGroup {
-struct Object;
+struct BSRenderPass;
 
 // The interface held by the object at +0x08.  src: reasoned name
-struct Impl
+struct BSShader
 {
     virtual void slot00();
     virtual void slot08();
@@ -1044,15 +1044,15 @@ struct Impl
     virtual void slot20(void* value);   // +0x20
     virtual void slot28();
     virtual void slot30();
-    virtual void slot38(Object* object);   // +0x38
-    virtual void slot40(Object* object);   // +0x40
+    virtual void slot38(BSRenderPass* object);   // +0x38
+    virtual void slot40(BSRenderPass* object);   // +0x40
 };
 
 // One linked node reached through +0x10.  src: reasoned name
-struct Node
+struct BSShaderProperty
 {
     uint8_t pad000[0x58];
-    Node*   next;   // +0x58
+    BSShaderProperty*   pMaterial;   // +0x58
 };
 
 // The state reached through +0x18.  src: reasoned name
@@ -1066,20 +1066,20 @@ struct Context
 };
 
 // The object reset here.  src: reasoned name
-struct Object
+struct BSRenderPass
 {
     uint8_t  pad000[8];
-    Impl*    impl;      // +0x08
-    Node*    node;      // +0x10
-    Context* context;   // +0x18
+    BSShader*    pShader;      // +0x08
+    BSShaderProperty*    pShaderProperty;      // +0x10
+    Context* pGeometry;   // +0x18
     uint8_t  pad020[0x28];
-    uint32_t field48;   // +0x48
+    uint32_t uiPassEnum;   // +0x48
 };
 
 // The identity globals this reset validates against.  src: reasoned name
 extern "C" uint32_t BSBatchRenderer_uiLastPass;
-extern "C" Impl*    BSBatchRenderer_pLastShader;
-extern "C" Node*    BSBatchRenderer_pLastMaterial;
+extern "C" BSShader*    BSBatchRenderer_pLastShader;
+extern "C" BSShaderProperty*    BSBatchRenderer_pLastMaterial;
 
 // The log/format sink and its tag.  src: reasoned name
 extern "C" char BSGraphics_gRenderer[];
@@ -1091,19 +1091,19 @@ extern "C" void BSGraphics_Renderer_DrawInstancedTriShape(void* sink, void* data
 
 // Rebinds the object to the current identity and reinitialises it.
 // src: reasoned name
-void BSBatchRenderer_RenderPassInstanceGroup(Object* self, uint32_t auiInstanceCount)
+void BSBatchRenderer_RenderPassInstanceGroup(BSRenderPass* self, uint32_t auiInstanceCount)
 {
-    Impl* impl = self->impl;
+    BSShader* impl = self->pShader;
 
-    if (BSBatchRenderer_uiLastPass != self->field48 || impl != BSBatchRenderer_pLastShader)
+    if (BSBatchRenderer_uiLastPass != self->uiPassEnum || impl != BSBatchRenderer_pLastShader)
     {
-        if (!BSBatchRenderer_BeginPass(self->field48, impl))
+        if (!BSBatchRenderer_BeginPass(self->uiPassEnum, impl))
             return;
     }
 
-    Node* node = self->node;
+    BSShaderProperty* node = self->pShaderProperty;
     if (node != NULL)
-        node = node->next;
+        node = node->pMaterial;
 
     if (node != BSBatchRenderer_pLastMaterial)
     {
@@ -1114,7 +1114,7 @@ void BSBatchRenderer_RenderPassInstanceGroup(Object* self, uint32_t auiInstanceC
 
     impl->slot38(self);
 
-    Context* context = self->context;
+    Context* context = self->pGeometry;
     uint32_t count = context->field160;
     void* data = context->field148;
     void* extra = BSGeometry_GetVertexDesc(context);
@@ -1141,21 +1141,21 @@ int BSBatchRenderer_InitSDM()
 
 // @f4 0x14287fb00
 namespace ns_BSBatchRenderer_BeginPass {
-struct Target {
+struct BSShader {
     virtual void v0();
     virtual void v1();
     virtual bool Accept(uint32_t id);
     virtual void Release(uint32_t id);
 };
 
-extern Target* BSBatchRenderer_pLastShader;
+extern BSShader* BSBatchRenderer_pLastShader;
 extern uint32_t BSBatchRenderer_uiLastPass;
 extern char BSBatchRenderer_bPIXEventStarted;
 extern void* BSBatchRenderer_pLastMaterial;
 extern char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_PopDebugMarker(void* p) throw();
 
-void BSBatchRenderer_BeginPass(uint32_t id, Target* target) {
+void BSBatchRenderer_BeginPass(uint32_t id, BSShader* target) {
     if (BSBatchRenderer_pLastShader)
         BSBatchRenderer_pLastShader->Release(BSBatchRenderer_uiLastPass);
     if (BSBatchRenderer_bPIXEventStarted)
@@ -1233,7 +1233,7 @@ struct Head
     uint32_t pad;
 };
 
-struct Table
+struct BSBatchRenderer
 {
     Bucket buckets[30];       // 0x000
     char pad2d0[0x10];
@@ -1242,7 +1242,7 @@ struct Table
     bool BSBatchRenderer_QPassesWithinRange(int index, uint32_t lo, uint32_t hi);
 };
 
-bool Table::BSBatchRenderer_QPassesWithinRange(int index, uint32_t lo, uint32_t hi)
+bool BSBatchRenderer::BSBatchRenderer_QPassesWithinRange(int index, uint32_t lo, uint32_t hi)
 {
     Bucket* b = &buckets[index];
     uint32_t i = heads[index].first;
@@ -1259,7 +1259,7 @@ bool Table::BSBatchRenderer_QPassesWithinRange(int index, uint32_t lo, uint32_t 
 // @f4 0x14287fd20
 namespace ns_BSBatchRenderer_RenderPassImmediately_Skinned {
 // Stand-in for the engine object the class forwards its work to.
-class SceneObject {
+class BSShader {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1273,17 +1273,17 @@ public:
 };
 
 // The object that owns the scene object and the two context pointers.
-class SceneObjectOwner {
+class BSRenderPass {
 public:
     void BSBatchRenderer_RenderPassImmediately_Skinned(bool flag);
 
-    void* unk00;           // 0x00
-    SceneObject* object;   // 0x08
-    void* context;         // 0x10
-    void* state;           // 0x18
+    void* pCommandBuffer;           // 0x00
+    BSShader* pShader;   // 0x08
+    void* pShaderProperty;         // 0x10
+    void* pGeometry;           // 0x18
 };
 
-extern SceneObject* BSSkyShader_pInstance;
+extern BSShader* BSSkyShader_pInstance;
 
 void BSShader_InvalidateSkinInstance();
 void* BSRenderPass_GetAlphaProperty(void* owner);
@@ -1291,14 +1291,14 @@ void BSShader_SetupGeometryAlphaBlending(void* object, void* key, void* value);
 void BSShader_FlushBoneMatrices(void* object, void* state);
 void BSBatchRenderer_Draw(void* owner);
 
-void SceneObjectOwner::BSBatchRenderer_RenderPassImmediately_Skinned(bool flag)
+void BSRenderPass::BSBatchRenderer_RenderPassImmediately_Skinned(bool flag)
 {
-    void* state = this->state;
-    SceneObject* object = this->object;
+    void* state = this->pGeometry;
+    BSShader* object = this->pShader;
 
     BSShader_InvalidateSkinInstance();
     if (object != BSSkyShader_pInstance && flag) {
-        BSShader_SetupGeometryAlphaBlending(object, BSRenderPass_GetAlphaProperty(this), this->context);
+        BSShader_SetupGeometryAlphaBlending(object, BSRenderPass_GetAlphaProperty(this), this->pShaderProperty);
     }
     object->Unk38(this);
     BSShader_FlushBoneMatrices(object, state);
@@ -1474,13 +1474,13 @@ found:
 
 // @f4 0x142880030
 namespace ns_BSBatchRenderer_RenderPassImpl {
-struct AnimNode {
+struct BSRenderPass {
     uint8_t unk00[0x40];
-    AnimNode* next;
+    BSRenderPass* pPassGroupNext;
 };
 
-bool BSBatchRenderer_RenderPassImmediately(AnimNode* node, uint32_t mode, bool force);
-void BSBatchRenderer_RenderPassImmediatelySameTechnique(AnimNode* node, bool force);
+bool BSBatchRenderer_RenderPassImmediately(BSRenderPass* node, uint32_t mode, bool force);
+void BSBatchRenderer_RenderPassImmediatelySameTechnique(BSRenderPass* node, bool force);
 
 class PendingTask {
 public:
@@ -1498,9 +1498,9 @@ extern uint8_t BSGraphics_gRenderer;
 void BSGraphics_Renderer_PopDebugMarker(uint8_t* event);
 
 // Applies the update to the node and its siblings, then finishes the pending task.
-uint32_t BSBatchRenderer_RenderPassImpl(void* unused, AnimNode* node, uint32_t mode, bool force) {
+uint32_t BSBatchRenderer_RenderPassImpl(void* unused, BSRenderPass* node, uint32_t mode, bool force) {
     if (BSBatchRenderer_RenderPassImmediately(node, mode, force)) {
-        for (AnimNode* sibling = node->next; sibling; sibling = sibling->next) {
+        for (BSRenderPass* sibling = node->pPassGroupNext; sibling; sibling = sibling->pPassGroupNext) {
             BSBatchRenderer_RenderPassImmediatelySameTechnique(sibling, force);
         }
     }
@@ -1654,21 +1654,21 @@ struct ActiveShader {
   virtual bool SetupTechnique(unsigned) = 0;
   virtual void RestoreTechnique(unsigned) = 0;
 };
-struct RenderMaterial {
+struct BSShaderProperty {
   char properties[0x30];
-  unsigned __int64 flags;
+  unsigned __int64 ulFlags;
 };
-struct RenderPass {
+struct BSRenderPass {
   char shaderData[0x10];
-  RenderMaterial *material;
-  void *geometry;
+  BSShaderProperty *pShaderProperty;
+  void *pGeometry;
   char passData[0x20];
-  RenderPass *next;
-  unsigned technique;
+  BSRenderPass *pPassGroupNext;
+  unsigned uiPassEnum;
 };
-struct PassList {
-  RenderPass *first;
-  RenderPass *last;
+struct PersistentPassList {
+  BSRenderPass *pHead;
+  BSRenderPass *pTail;
 };
 struct RenderManager;
 extern ActiveShader *BSBatchRenderer_pLastShader;
@@ -1678,7 +1678,7 @@ extern void *BSBatchRenderer_pLastMaterial;
 extern bool BSShaderManager_bUseDepthBias;
 extern RenderManager BSGraphics_gRenderer;
 extern void BSGraphics_Renderer_PopDebugMarker(RenderManager *);
-extern void BSBatchRenderer_RenderPassImmediately(RenderPass *, unsigned, unsigned char);
+extern void BSBatchRenderer_RenderPassImmediately(BSRenderPass *, unsigned, unsigned char);
 
 inline void EndTechnique() {
   if (BSBatchRenderer_pLastShader)
@@ -1714,22 +1714,22 @@ inline void setCullMode(unsigned value) {
   }
 }
 
-void BSBatchRenderer_RenderPersistentPassListImpl(PassList *list, unsigned char renderFlags) {
+void BSBatchRenderer_RenderPersistentPassListImpl(PersistentPassList *list, unsigned char renderFlags) {
   EndTechnique();
-  for (RenderPass *pass = list->first; pass; pass = pass->next) {
-    unsigned technique = pass->technique;
-    if (pass->geometry) {
-      RenderMaterial *material = pass->material;
-      bool decal = (material->flags & (1ULL << 26)) > 0 ||
-                   (material->flags & (1ULL << 27)) > 0;
+  for (BSRenderPass *pass = list->pHead; pass; pass = pass->pPassGroupNext) {
+    unsigned technique = pass->uiPassEnum;
+    if (pass->pGeometry) {
+      BSShaderProperty *material = pass->pShaderProperty;
+      bool decal = (material->ulFlags & (1ULL << 26)) > 0 ||
+                   (material->ulFlags & (1ULL << 27)) > 0;
       if (decal) {
         setDepthMode(1);
         setDepthBias(BSShaderManager_bUseDepthBias ? 1 : 0);
       }
-      if ((material->flags & (1ULL << 36)) > 0)
+      if ((material->ulFlags & (1ULL << 36)) > 0)
         setCullMode(0);
       BSBatchRenderer_RenderPassImmediately(pass, technique, renderFlags);
-      if ((material->flags & (1ULL << 36)) > 0)
+      if ((material->ulFlags & (1ULL << 36)) > 0)
         setCullMode(1);
       if (decal) {
         setDepthMode(3);
@@ -1737,8 +1737,8 @@ void BSBatchRenderer_RenderPersistentPassListImpl(PassList *list, unsigned char 
       }
     }
   }
-  list->first = 0;
-  list->last = 0;
+  list->pHead = 0;
+  list->pTail = 0;
   EndTechnique();
 }
 }   // namespace ns_BSBatchRenderer_RenderPersistentPassListImpl
@@ -2065,24 +2065,24 @@ namespace ns_BSBatchRenderer_RegisterAlphaPass {
 extern __declspec(thread) int32_t BSBatchRenderer_iGroupingAlphas;
 extern __declspec(thread) void* BSBatchRenderer_pCurrentAlphaGroup;
 
-struct Argument {
+struct BSRenderPass {
     uint8_t pad0[8];
-    void* first;
+    void* pShader;
     uint8_t pad1[8];
-    void* second;
+    void* pGeometry;
 };
 
-struct Handler {
+struct BSBatchRenderer {
     uint8_t pad[0x410];
     void* fallback;
 };
 
 void BSShader_SetupBoneMatrices(void* first, void* second, uint32_t a, uint32_t b, uint32_t c);
-void BSBatchRenderer_RegisterGeometryGroupPass(Handler* handler, Argument* argument, int32_t index, void* context, uint8_t flag);
+void BSBatchRenderer_RegisterGeometryGroupPass(BSBatchRenderer* handler, BSRenderPass* argument, int32_t index, void* context, uint8_t flag);
 
-void BSBatchRenderer_RegisterAlphaPass(Handler* handler, Argument* argument)
+void BSBatchRenderer_RegisterAlphaPass(BSBatchRenderer* handler, BSRenderPass* argument)
 {
-    BSShader_SetupBoneMatrices(argument->first, argument->second, 0, 0, 0);
+    BSShader_SetupBoneMatrices(argument->pShader, argument->pGeometry, 0, 0, 0);
     if (BSBatchRenderer_iGroupingAlphas > 0)
         BSBatchRenderer_RegisterGeometryGroupPass(handler, argument, -1, BSBatchRenderer_pCurrentAlphaGroup, 0);
     else
@@ -2098,24 +2098,24 @@ void BSBatchRenderer_ResetGroupingAlphaGroups(void* self)
 
 // @f4 0x142881360
 namespace ns_BSBatchRenderer_SortGroupingAlphaGroups {
-struct Object {
+struct BSBatchRenderer {
     char pad00[0x418];
-    uint32_t count;   // 418
+    uint32_t uiGroupingAlphasGroupCount;   // 418
     char pad41c[4];
-    void* entries;    // 420
+    void* pGroupingAlphasGroup;    // 420
 };
 int GroupingAlphaCompare(const void* a, const void* b);
 
 // Sorts the 0x28-byte entries with the comparison at 0x142882280.
-void BSBatchRenderer_SortGroupingAlphaGroups(Object* object)
+void BSBatchRenderer_SortGroupingAlphaGroups(BSBatchRenderer* object)
 {
-    qsort(object->entries, object->count, 0x28, GroupingAlphaCompare);
+    qsort(object->pGroupingAlphasGroup, object->uiGroupingAlphasGroupCount, 0x28, GroupingAlphaCompare);
 }
 }   // namespace ns_BSBatchRenderer_SortGroupingAlphaGroups
 
 // @f4 0x142881390
 namespace ns_BSBatchRenderer_GetNextGroupingAlphasGroup {
-struct Entry
+struct GeometryGroup
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -2124,14 +2124,14 @@ struct Entry
     uint64_t unk20;
 };
 
-struct Container
+struct BSBatchRenderer
 {
     uint8_t unk000[0x418];
     uint32_t count;
-    Entry* entries;
+    GeometryGroup* entries;
 };
 
-Entry* BSBatchRenderer_GetNextGroupingAlphasGroup(Container* self)
+GeometryGroup* BSBatchRenderer_GetNextGroupingAlphasGroup(BSBatchRenderer* self)
 {
     uint32_t index = self->count;
     if (index < 0x1ff)
@@ -2234,23 +2234,23 @@ struct RenderContext
     ShadowState stateBlock;     // 0x1b70
 };
 
-struct Point3
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 
-    float Dot(const Point3& other) const
+    float Dot(const NiPoint3& other) const
     {
         return x * other.x + y * other.y + z * other.z;
     }
 };
 
 // A plane: its normal and its distance along it.
-struct Plane
+struct NiBound
 {
-    Point3 planeNormal;
-    float planeOffset;
+    NiPoint3 m_kCenter;
+    float m_fRadius;
 };
 
 // An object the pass draws; its type and draw flags.
@@ -2266,34 +2266,34 @@ public:
 };
 
 // The geometry of a queued draw: its plane and the object it draws.
-struct QueuedGeometry
+struct BSGeometry
 {
     uint8_t unk000[0xb0];
-    Plane plane;                         // 0xb0
+    NiBound m_kWorldBound;                         // 0xb0
     uint8_t unkc0[0x138 - 0xc0];
     DrawableObject* object;              // 0x138
 };
 
 // One queued draw.
-struct QueuedDraw
+struct BSRenderPass
 {
     uint8_t unk00[0x18];
-    QueuedGeometry* geometry;            // 0x18
+    BSGeometry* geometry;            // 0x18
     uint8_t unk20[0x40 - 0x20];
-    QueuedDraw* next;                    // 0x40
-    uint32_t unk48;                      // 0x48
+    BSRenderPass* pPassGroupNext;                    // 0x40
+    uint32_t uiPassEnum;                      // 0x48
 };
 
 // A singly linked queue of draws.
-struct DrawQueue
+struct GeometryGroup
 {
     uint8_t unk00[0x08];
-    QueuedDraw* head;                    // 0x08
-    QueuedDraw* tail;                    // 0x10
+    BSRenderPass* head;                    // 0x08
+    BSRenderPass* PassList_pTail;                    // 0x10
     uint8_t unk18[0x1c - 0x18];
-    uint32_t count;                      // 0x1c
+    uint32_t uiCount;                      // 0x1c
 
-    QueuedGeometry* FrontGeometry() const
+    BSGeometry* FrontGeometry() const
     {
         return head != NULL ? head->geometry : NULL;
     }
@@ -2302,11 +2302,11 @@ struct DrawQueue
     {
         if (head != NULL)
         {
-            QueuedDraw* front = head;
-            --count;
-            head = front->next;
+            BSRenderPass* front = head;
+            --uiCount;
+            head = front->pPassGroupNext;
             if (head == NULL)
-                tail = NULL;
+                PassList_pTail = NULL;
         }
     }
 };
@@ -2319,24 +2319,24 @@ struct LayerSlot
 };
 
 // The owner of a pending layer.
-struct LayerOwner
+struct BSBatchRenderer
 {
     uint8_t unk000[0x2e0];
     LayerSlot slots[13];                 // 0x2e0
     uint8_t unk348[0x350 - 0x348];
-    bool unk350;                         // 0x350
+    bool bAutoClearPasses;                         // 0x350
 };
 
-struct LayerHandle
+struct PersistentPassList
 {
-    void* object;                        // 0x00
+    void* pHead;                        // 0x00
 };
 
 // A pending layer, sorted by distance.
 struct PendingLayer
 {
-    LayerOwner* owner;                   // 0x00
-    LayerHandle handle;                  // 0x08
+    BSBatchRenderer* owner;                   // 0x00
+    PersistentPassList handle;                  // 0x08
     uint8_t unk10[0x18 - 0x10];
     float distance;                      // 0x18
     uint32_t unk1c;                      // 0x1c
@@ -2349,7 +2349,7 @@ struct PendingLayer
 struct LayeredDrawPass
 {
     uint8_t unk000[0x410];
-    DrawQueue* queue;                    // 0x410
+    GeometryGroup* queue;                    // 0x410
     uint32_t pendingCount;               // 0x418
     PendingLayer* pending;               // 0x420
 };
@@ -2362,9 +2362,9 @@ extern uint8_t BSEffectShaderProperty_ms_RTTI;
 extern int32_t BSShaderManager_usRenderMode;
 extern const bool BSShaderManager_bUseDepthBias;
 
-void BSBatchRenderer_RenderPersistentPassListImpl(LayerHandle* handle, bool release);
-void BSBatchRenderer_RenderBatches(LayerOwner* owner, uint32_t slot, int flags, uint8_t mode);
-void BSBatchRenderer_RenderPassImmediately(QueuedDraw* draw, uint32_t pass, bool apply);
+void BSBatchRenderer_RenderPersistentPassListImpl(PersistentPassList* handle, bool release);
+void BSBatchRenderer_RenderBatches(BSBatchRenderer* owner, uint32_t slot, int flags, uint8_t mode);
+void BSBatchRenderer_RenderPassImmediately(BSRenderPass* draw, uint32_t pass, bool apply);
 
 static inline ShadowState* GetShadowState()
 {
@@ -2404,22 +2404,22 @@ static inline void SetShadowStateC0(uint32_t value)
 
 // Draws the queued geometry in front-to-back order, finishing every pending
 // layer that lies in front of the next draw first.
-void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const Point3& position, float radius, float limit)
+void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const NiPoint3& position, float radius, float limit)
 {
     float distance = 0.0f;
     bool drewAny = true;
     limit += real_ba83126f;
-    QueuedGeometry* front = pass->queue->FrontGeometry();
+    BSGeometry* front = pass->queue->FrontGeometry();
 
     while ((front != NULL || pass->pendingCount > 0) && drewAny)
     {
         drewAny = false;
-        DrawQueue* queue = pass->queue;
-        QueuedDraw* draw = queue->count > 0 ? queue->head : NULL;
+        GeometryGroup* queue = pass->queue;
+        BSRenderPass* draw = queue->uiCount > 0 ? queue->head : NULL;
         if (draw != NULL)
         {
-            const QueuedGeometry* geometry = draw->geometry;
-            distance = position.Dot(geometry->plane.planeNormal) - radius * geometry->plane.planeOffset;
+            const BSGeometry* geometry = draw->geometry;
+            distance = position.Dot(geometry->m_kWorldBound.m_kCenter) - radius * geometry->m_kWorldBound.m_fRadius;
         }
 
         for (; pass->pendingCount > 0; --pass->pendingCount)
@@ -2432,7 +2432,7 @@ void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const Point3& positi
 
             if ((layer.flags & 1) > 0)
             {
-                if (layer.handle.object != NULL)
+                if (layer.handle.pHead != NULL)
                     BSBatchRenderer_RenderPersistentPassListImpl(&layer.handle, true);
             }
             else if (layer.owner != NULL)
@@ -2443,11 +2443,11 @@ void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const Point3& positi
 
             if (layer.owner != NULL)
             {
-                if (!layer.owner->unk350)
+                if (!layer.owner->bAutoClearPasses)
                     continue;
                 for (uint32_t slot = 0; slot < 13; ++slot)
                 {
-                    LayerOwner* owner = layer.owner;
+                    BSBatchRenderer* owner = layer.owner;
                     owner->slots[slot].second = 0xffff;
                     owner->slots[slot].first = 0xffff;
                 }
@@ -2476,7 +2476,7 @@ void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const Point3& positi
 
             if ((object->flags & 0x1000000000) > 0)
                 SetShadowStateBC(0);
-            BSBatchRenderer_RenderPassImmediately(draw, draw->unk48, true);
+            BSBatchRenderer_RenderPassImmediately(draw, draw->uiPassEnum, true);
             if ((object->flags & 0x1000000000) > 0)
                 SetShadowStateBC(1);
 
@@ -2513,11 +2513,11 @@ void BSBatchRenderer_RegisterPass(void* first, void* second)
 
 // @f4 0x142881940
 namespace ns_BSBatchRenderer_RegisterGeometryGroupPass {
-struct Object
+struct BSRenderPass
 {
-    void* m0;
+    void* pCommandBuffer;
     uint8_t pad8[0x40];
-    int m48;
+    int uiPassEnum;
 };
 
 extern unsigned char BSBatchRenderer_bRegisterCommandBuffers;
@@ -2528,7 +2528,7 @@ void BSMTAManager_DeferRegisterGeometryGroupPass(void* a, void* b, int c, void* 
 void BSBatchRenderer_GeometryGroup_RegisterPass(void* a, void* b, unsigned char c, unsigned char d) throw();
 void BSBatchRenderer_UpdateCommandBufferPasses(void* a, int b, int c, void* d, int64_t e) throw();
 
-void BSBatchRenderer_RegisterGeometryGroupPass(void* apThis, Object* apRenderPass, int aGroup, void* apGeometryGroup, unsigned char aAddToFront)
+void BSBatchRenderer_RegisterGeometryGroupPass(void* apThis, BSRenderPass* apRenderPass, int aGroup, void* apGeometryGroup, unsigned char aAddToFront)
 {
     if (BSMTAManager_QEnabled(apThis) && BSMTAManager_QIsExecuting())
     {
@@ -2536,10 +2536,10 @@ void BSBatchRenderer_RegisterGeometryGroupPass(void* apThis, Object* apRenderPas
     }
     else
     {
-        if (apRenderPass->m0 != 0 && BSBatchRenderer_bRegisterCommandBuffers != 0)
+        if (apRenderPass->pCommandBuffer != 0 && BSBatchRenderer_bRegisterCommandBuffers != 0)
         {
             void* group = ((void**)((uint8_t*)apThis + 0x358))[aGroup];
-            int lastPass = apRenderPass->m48;
+            int lastPass = apRenderPass->uiPassEnum;
             void* passes = 0;
             void* vtbl = *(void**)group;
             int groupIdx = aGroup;
@@ -2547,7 +2547,7 @@ void BSBatchRenderer_RegisterGeometryGroupPass(void* apThis, Object* apRenderPas
             {
                 apThis = vtbl;
             }
-            BSBatchRenderer_UpdateCommandBufferPasses(apThis, groupIdx, lastPass, apRenderPass->m0, (int64_t)passes);
+            BSBatchRenderer_UpdateCommandBufferPasses(apThis, groupIdx, lastPass, apRenderPass->pCommandBuffer, (int64_t)passes);
         }
         BSBatchRenderer_GeometryGroup_RegisterPass(apGeometryGroup, apRenderPass, aAddToFront, 1);
     }
@@ -2556,31 +2556,31 @@ void BSBatchRenderer_RegisterGeometryGroupPass(void* apThis, Object* apRenderPas
 
 // @f4 0x142881a00
 namespace ns_BSBatchRenderer_RegisterPassImpl {
-struct HashOwner
+struct BSShader
 {
     void* unk00;
     void* unk08;
     void* unk10;
-    int tableIndex;
+    int iShaderType;
 };
 
-struct HashItem
+struct BSRenderPass
 {
-    void* data;
-    HashOwner* owner;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    HashItem* next;
-    unsigned int key;
+    void* pCommandBuffer;
+    BSShader* pShader;
+    void* pShaderProperty;
+    void* pGeometry;
+    void* pInstanceGroupPass;
+    void* pDebrisInstanceGroupPass;
+    void* ppSceneLights;
+    void* pNext;
+    BSRenderPass* pPassGroupNext;
+    unsigned int uiPassEnum;
 };
 
 struct HashBucket
 {
-    HashItem* head;
+    BSRenderPass* head;
     void* unk08;
 };
 
@@ -2593,29 +2593,29 @@ struct HashTable
 
 extern bool BSBatchRenderer_bRegisterCommandBuffers;
 
-struct HashTableSet
+struct BSBatchRenderer
 {
     void* unk00;
     HashTable tables[1];
 
     void BSBatchRenderer_AddToPassMap(unsigned int* slot, int tableIndex, unsigned int key);
     void BSBatchRenderer_UpdateCommandBufferPasses(int index, unsigned int key, void* data, HashBucket* bucket);
-    void BSBatchRenderer_RegisterPassImpl(HashItem* item);
+    void BSBatchRenderer_RegisterPassImpl(BSRenderPass* item);
 };
 
 // Finds the bucket for the item's key and pushes the item onto the front of that bucket's list.
-void HashTableSet::BSBatchRenderer_RegisterPassImpl(HashItem* item)
+void BSBatchRenderer::BSBatchRenderer_RegisterPassImpl(BSRenderPass* item)
 {
-    unsigned int key = item->key;
-    int tableIndex = item->owner->tableIndex;
+    unsigned int key = item->uiPassEnum;
+    int tableIndex = item->pShader->iShaderType;
     unsigned int slot = 0;
     BSBatchRenderer_AddToPassMap(&slot, tableIndex, key);
-    if (item->data && BSBatchRenderer_bRegisterCommandBuffers)
+    if (item->pCommandBuffer && BSBatchRenderer_bRegisterCommandBuffers)
     {
-        BSBatchRenderer_UpdateCommandBufferPasses(-1, item->key, item->data, &tables[item->owner->tableIndex].buckets[slot]);
+        BSBatchRenderer_UpdateCommandBufferPasses(-1, item->uiPassEnum, item->pCommandBuffer, &tables[item->pShader->iShaderType].buckets[slot]);
     }
-    HashBucket* bucket = &tables[item->owner->tableIndex].buckets[slot];
-    item->next = bucket->head;
+    HashBucket* bucket = &tables[item->pShader->iShaderType].buckets[slot];
+    item->pPassGroupNext = bucket->head;
     bucket->head = item;
 }
 }   // namespace ns_BSBatchRenderer_RegisterPassImpl
@@ -2624,35 +2624,35 @@ void HashTableSet::BSBatchRenderer_RegisterPassImpl(HashItem* item)
 namespace ns_BSBatchRenderer_RegisterGeometryGroupPassImpl {
 extern uint8_t BSBatchRenderer_bRegisterCommandBuffers;
 
-struct Holder
+struct GeometryGroup
 {
-    void* target;
+    void* pBatchRenderer;
 };
 
-struct Item
+struct BSRenderPass
 {
-    void* first;            // 0x00
+    void* pCommandBuffer;            // 0x00
     char pad08[0x48 - 0x8];
-    uint32_t value;         // 0x48
+    uint32_t uiPassEnum;         // 0x48
 };
 
-struct Owner
+struct BSBatchRenderer
 {
     char pad000[0x358];
-    Holder* holders[1];   // 0x358
+    GeometryGroup* holders[1];   // 0x358
 
-    void BSBatchRenderer_RegisterGeometryGroupPassImpl(Item* item, int slot, void* extra, uint8_t flag);
+    void BSBatchRenderer_RegisterGeometryGroupPassImpl(BSRenderPass* item, int slot, void* extra, uint8_t flag);
 };
 
 void BSBatchRenderer_UpdateCommandBufferPasses(void* target, int slot, uint32_t value, void* first, void* unused);
-void BSBatchRenderer_GeometryGroup_RegisterPass(void* extra, Item* item, uint8_t flag, bool enable);
+void BSBatchRenderer_GeometryGroup_RegisterPass(void* extra, BSRenderPass* item, uint8_t flag, bool enable);
 
-void Owner::BSBatchRenderer_RegisterGeometryGroupPassImpl(Item* item, int slot, void* extra, uint8_t flag)
+void BSBatchRenderer::BSBatchRenderer_RegisterGeometryGroupPassImpl(BSRenderPass* item, int slot, void* extra, uint8_t flag)
 {
-    void* first = item->first;
+    void* first = item->pCommandBuffer;
     if (first && BSBatchRenderer_bRegisterCommandBuffers) {
-        void* target = holders[slot]->target;
-        BSBatchRenderer_UpdateCommandBufferPasses(target ? target : this, slot, item->value, first, 0);
+        void* target = holders[slot]->pBatchRenderer;
+        BSBatchRenderer_UpdateCommandBufferPasses(target ? target : this, slot, item->uiPassEnum, first, 0);
     }
     BSBatchRenderer_GeometryGroup_RegisterPass(extra, item, flag, true);
 }
@@ -3415,14 +3415,14 @@ void BSBatchRenderer_PassGroupArray::BSTArray_BSBatchRenderer_PassGroup_BSTArray
 
 // @f4 0x142882770
 namespace ns_BSBatchRenderer_GeometryGroup_vector_deleting_dtor {
-struct RefObject {
+struct BSBatchRenderer {
     virtual void unk00(int flags) = 0;
 };
 
-struct RefElement {
-    RefObject* object;
-    uint64_t unk08;
-    uint64_t unk10;
+struct GeometryGroup {
+    BSBatchRenderer* pBatchRenderer;
+    uint64_t PassList_pHead;
+    uint64_t PassList_pTail;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -3436,20 +3436,20 @@ extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t*,int*);
 
-void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(RefElement* data, uint32_t flags)
+void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, uint32_t flags)
 {
     if (flags & 2)
     {
         int32_t index = reinterpret_cast<ArrayHeader*>(data)[-1].count;
-        RefElement* current = data + index;
+        GeometryGroup* current = data + index;
         for (--index; index >= 0; --index)
         {
             --current;
-            RefObject* object = current->object;
+            BSBatchRenderer* object = current->pBatchRenderer;
             if (object != 0)
             {
                 object->unk00(1);
-                current->object = 0;
+                current->pBatchRenderer = 0;
             }
         }
         ArrayHeader* header = reinterpret_cast<ArrayHeader*>(data) - 1;
@@ -3462,11 +3462,11 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(RefElement* data, uint3
         return header;
     }
 
-    RefObject* object = data->object;
+    BSBatchRenderer* object = data->pBatchRenderer;
     if (object != 0)
     {
         object->unk00(1);
-        data->object = 0;
+        data->pBatchRenderer = 0;
     }
     if (flags & 1)
     {
@@ -3568,15 +3568,15 @@ void* BSBatchRenderer_CommandBufferPassesDataEntry_scalar_deleting_dtor(void* ap
 
 // @f4 0x142882a00
 namespace ns_BSBatchRenderer_GeometryGroup_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct GeometryGroup;
+struct BSBatchRenderer;
 
-struct Object
+struct GeometryGroup
 {
-    Object2* m0; // +0x0
+    BSBatchRenderer* pBatchRenderer; // +0x0
 };
 
-struct Object2
+struct BSBatchRenderer
 {
     virtual void vf0(int);
 };
@@ -3586,12 +3586,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSBatchRenderer_GeometryGroup_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSBatchRenderer_GeometryGroup_scalar_deleting_dtor(GeometryGroup* apArg1, int apArg2)
 {
-    if (apArg1->m0 != 0)
+    if (apArg1->pBatchRenderer != 0)
     {
-        apArg1->m0->vf0(1);
-        apArg1->m0 = 0;
+        apArg1->pBatchRenderer->vf0(1);
+        apArg1->pBatchRenderer = 0;
     }
     if ((apArg2 & 1) != 0)
     {
@@ -4401,10 +4401,10 @@ void BSTSmallIndexScatterTable<
 
 // @f4 0x142883890
 namespace ns_BSBatchRenderer_ShaderSetup {
-class Arg1;
-struct Object;
+class BSShader;
+struct BSRenderPass;
 
-class Arg1
+class BSShader
 {
 
 public:
@@ -4415,24 +4415,24 @@ public:
 	virtual void V4();
 	virtual void V5();
 	virtual void V6();
-	virtual unsigned __int64 V7(Object*);
+	virtual unsigned __int64 V7(BSRenderPass*);
 };
 
-struct Object
+struct BSRenderPass
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pShaderProperty;
 };
 
-unsigned __int64 BSRenderPass_GetAlphaProperty(Object*);
-void BSShader_SetupGeometryAlphaBlending(Arg1*, unsigned __int64, unsigned __int64);
+unsigned __int64 BSRenderPass_GetAlphaProperty(BSRenderPass*);
+void BSShader_SetupGeometryAlphaBlending(BSShader*, unsigned __int64, unsigned __int64);
 
-void BSBatchRenderer_ShaderSetup(Object* apThis, Arg1* apArg1)
+void BSBatchRenderer_ShaderSetup(BSRenderPass* apThis, BSShader* apArg1)
 {
 	unsigned __int64 r0 = apArg1->V7(apThis);
 	unsigned __int64 v0 = r0;
 	unsigned __int64 alphaProperty = BSRenderPass_GetAlphaProperty(apThis);
-	BSShader_SetupGeometryAlphaBlending(apArg1, alphaProperty, apThis->u10);
+	BSShader_SetupGeometryAlphaBlending(apArg1, alphaProperty, apThis->pShaderProperty);
 }
 }   // namespace ns_BSBatchRenderer_ShaderSetup
 
@@ -4440,10 +4440,10 @@ void BSBatchRenderer_ShaderSetup(Object* apThis, Arg1* apArg1)
 namespace ns_BSBatchRenderer_ShaderSetup_bool {
 struct VisitState;
 struct VisitInfo;
-struct VisitOwner;
+struct BSRenderPass;
 
 // Node visited by the owner; only the virtual this function calls is named.
-class VisitedNode
+class BSShader
 {
 public:
     virtual void Slot00();
@@ -4453,26 +4453,26 @@ public:
     virtual void Slot04();
     virtual void Slot05();
     virtual void Slot06();
-    virtual void Accept(VisitOwner* owner);  // slot 7
+    virtual void Accept(BSRenderPass* owner);  // slot 7
 };
 
-struct VisitOwner
+struct BSRenderPass
 {
-    void* vtable;
-    uint64_t ownerData;
-    VisitState* state;  // 0x10
+    void* pCommandBuffer;
+    uint64_t pShader;
+    VisitState* pShaderProperty;  // 0x10
 };
 
-extern VisitedNode* BSSkyShader_pInstance;
+extern BSShader* BSSkyShader_pInstance;
 
-VisitInfo* BSRenderPass_GetAlphaProperty(VisitOwner* owner);
-void BSShader_SetupGeometryAlphaBlending(VisitedNode* node, VisitInfo* info, VisitState* state);
+VisitInfo* BSRenderPass_GetAlphaProperty(BSRenderPass* owner);
+void BSShader_SetupGeometryAlphaBlending(BSShader* node, VisitInfo* info, VisitState* state);
 
 // Records the visit (unless node is the shared placeholder or recording is off), then lets node accept the owner.
-void BSBatchRenderer_ShaderSetup_bool(VisitOwner* owner, VisitedNode* node, bool record)
+void BSBatchRenderer_ShaderSetup_bool(BSRenderPass* owner, BSShader* node, bool record)
 {
     if (node != BSSkyShader_pInstance && record)
-        BSShader_SetupGeometryAlphaBlending(node, BSRenderPass_GetAlphaProperty(owner), owner->state);
+        BSShader_SetupGeometryAlphaBlending(node, BSRenderPass_GetAlphaProperty(owner), owner->pShaderProperty);
     node->Accept(owner);
 }
 }   // namespace ns_BSBatchRenderer_ShaderSetup_bool

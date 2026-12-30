@@ -49,7 +49,7 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void* ThirdPersonState_vftable;
 extern "C" void* BSInputEventUser_vftable;
 
-struct RefCounted {
+struct NiAVObject {
     void** vtable;
     volatile long refCount;
 };
@@ -59,16 +59,16 @@ struct ThirdPersonState {
     uint8_t unk08[0xC0];
     void* AnimatedBoneName_pData;
     uint8_t unkD0[0x10];
-    RefCounted* spAnimatedBone_m_pObject;
+    NiAVObject* spAnimatedBone_m_pObject;
 };
 
 extern "C" void FurnitureCameraState_dtor(ThirdPersonState* self)
 {
     self->vtable = &ThirdPersonState_vftable;
-    RefCounted* ref = self->spAnimatedBone_m_pObject;
+    NiAVObject* ref = self->spAnimatedBone_m_pObject;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            reinterpret_cast<void(*)(RefCounted*)>(ref->vtable[1])(ref);
+            reinterpret_cast<void(*)(NiAVObject*)>(ref->vtable[1])(ref);
         }
     }
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0xC8);
@@ -316,21 +316,21 @@ void PlayerCamera_SetAllowAutoVanityMode(PlayerCamera* camera, bool flag) throw(
 void Actor_SetLooking(CameraTargetReference* target, float value) throw();      // a target update
 
 // src: RTTI (.?AVFurnitureCameraState@@, a ThirdPersonState); fields from this function
-struct FurnitureCameraStateView {
+struct FurnitureCameraState {
     uint8_t unk000[0x18];
-    PlayerCamera* camera;   // 18
+    PlayerCamera* rCamera;   // 18
     uint8_t unk020[0x136];
-    bool unk156;            // 156
+    bool bPrevAllowAutoVanity;            // 156
 };
 
 // src: RTTI (slot 10 of FurnitureCameraState's vtable); the function's name is not known. Updates the camera with the
 // flag at +0x156, then the camera's target (when it has one) with 0.
-void FurnitureCameraState_End(FurnitureCameraStateView* state)
+void FurnitureCameraState_End(FurnitureCameraState* state)
 {
-    PlayerCamera_SetAllowAutoVanityMode(state->camera, state->unk156);
+    PlayerCamera_SetAllowAutoVanityMode(state->rCamera, state->bPrevAllowAutoVanity);
     CameraTargetPointer target;
     target.object = 0;
-    if (PlayerCamera_GetCameraTarget(state->camera, &target)) {
+    if (PlayerCamera_GetCameraTarget(state->rCamera, &target)) {
         Actor_SetLooking(target.object, 0.0f);
     }
     target.Release();
@@ -601,40 +601,40 @@ struct CameraTargetPointer {
 class PlayerCamera;
 bool PlayerCamera_GetCameraTarget(PlayerCamera* camera, CameraTargetPointer* target) throw();  // the camera's target reference
 // src: modding community (NiQuaternion: four floats)
-struct CameraQuaternion {
-    float w;
-    float x;
-    float y;
-    float z;
+struct NiQuaternion {
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
-void NiQuaternion_FromEulerAnglesXYZ(CameraQuaternion* rotation, float x, float y, float z) throw();  // builds the rotation from angles
+void NiQuaternion_FromEulerAnglesXYZ(NiQuaternion* rotation, float x, float y, float z) throw();  // builds the rotation from angles
 
 // src: RTTI (.?AVFurnitureCameraState@@, a ThirdPersonState); fields from this function
-struct FurnitureCameraStateRotationView {
+struct FurnitureCameraState {
     uint8_t unk000[0x18];
-    PlayerCamera* camera;        // 18
+    PlayerCamera* rCamera;        // 18
     uint8_t unk020[8];
-    CameraQuaternion rotation;   // 28
+    NiQuaternion Rotation;   // 28
     uint8_t unk038[0x114];
-    float unk14C;                // 14C
-    float unk150;                // 150
-    uint8_t unk154;
-    bool unk155;                 // 155 (set: the rotation comes from the angles)
+    float fPitch;                // 14C
+    float fYaw;                // 150
+    uint8_t bIgnoreFurnitureEnterStop;
+    bool bUseCurrentHeading;                 // 155 (set: the rotation comes from the angles)
 };
 
 // src: RTTI (slot 12 of FurnitureCameraState's vtable); the function's name is not known. Gives the state's own
 // rotation, or (with +0x155 set) the rotation built from +0x14C, 0 and +0x150 plus the camera target's slot-199 value.
-void FurnitureCameraState_GetRotation(FurnitureCameraStateRotationView* state, CameraQuaternion* rotation)
+void FurnitureCameraState_GetRotation(FurnitureCameraState* state, NiQuaternion* rotation)
 {
-    if (state->unk155) {
+    if (state->bUseCurrentHeading) {
         CameraTargetPointer target;
         target.object = 0;
-        float value = PlayerCamera_GetCameraTarget(state->camera, &target) ? target.object->v199() : 0.0f;
-        NiQuaternion_FromEulerAnglesXYZ(rotation, state->unk14C, 0.0f, value + state->unk150);
+        float value = PlayerCamera_GetCameraTarget(state->rCamera, &target) ? target.object->v199() : 0.0f;
+        NiQuaternion_FromEulerAnglesXYZ(rotation, state->fPitch, 0.0f, value + state->fYaw);
         target.Release();
     } else {
-        *rotation = state->rotation;
+        *rotation = state->Rotation;
     }
 }
 }   // namespace ns_FurnitureCameraState_GetRotation

@@ -48,7 +48,7 @@ struct RecordTable
     TableEntry* entries;
 };
 
-struct RecordRegistry
+struct BGSAnimationSequencer
 {
     void* owner;
     void* context;
@@ -58,7 +58,7 @@ struct RecordRegistry
 void BSFixedString_dtor(const char** key);
 void BSTScatterTableBase_dtor_BGSActionData(RecordTable* table);
 
-void BGSAnimationSequencer_dtor(RecordRegistry* registry)
+void BGSAnimationSequencer_dtor(BGSAnimationSequencer* registry)
 {
     RecordTable& table = registry->table;
     TableEntry* entry = table.entries;
@@ -474,7 +474,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 // @f4 0x14016b630
 namespace ns_BSTScatterTableBase_KillTable_ClearFunctor {
 
-struct StoredValue
+struct BGSActionData
 {
     virtual void Delete(uint32_t flags);
 };
@@ -482,7 +482,7 @@ struct StoredValue
 struct Bucket
 {
     FixedString key;
-    StoredValue* value;
+    BGSActionData* value;
     Bucket* next;
 
     void Clear()
@@ -740,9 +740,9 @@ void* BSFixedStringBGSActionDataEntryAllocator::BSTScatterTableHeapAllocator_All
 
 // @f4 0x14016ba10
 namespace ns_ActionOutput_ClearAnimEvent {
-struct Object;
+struct ActionOutput;
 
-struct Object
+struct ActionOutput
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -756,7 +756,7 @@ void* BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void ActionOutput_ClearAnimEvent(Object* apArg1)
+void ActionOutput_ClearAnimEvent(ActionOutput* apArg1)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {

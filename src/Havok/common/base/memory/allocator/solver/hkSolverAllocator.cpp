@@ -20,7 +20,7 @@ public:
     uint64_t data[5];
 };
 
-struct hkSolverAllocatorElement {
+struct Element {
     uint64_t unk00;
     uint64_t unk08;
 };
@@ -48,8 +48,8 @@ public:
     int32_t m_numAllocatedBlocks;
     uint32_t pad24;
     uint64_t m_peakUse;
-    hkArrayBase<hkSolverAllocatorElement> m_freeElems;
-    hkSolverAllocatorElement m_elemsBuf[64];
+    hkArrayBase<Element> m_freeElems;
+    Element m_elemsBuf[64];
     hkCriticalSection m_criticalSection;
 };
 

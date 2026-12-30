@@ -327,30 +327,30 @@ void TESRegionList_Clear(TESRegionList* regionList)
 
 // @f4 0x1402926b0
 namespace ns_TESRegionList_Find_uint {
-struct Item {
+struct TESRegion {
     uint8_t unk00[0x14];
-    uint32_t id;
+    uint32_t iFormID;
 };
 
 // A node of a singly linked list whose first node is stored inline.
 struct ListNode {
-    Item* item;
+    TESRegion* item;
     ListNode* next;
 };
 
-struct Owner {
+struct TESRegionList {
     void* unk00;
     ListNode items;
 };
 
 // The item with the id in the owner's list, or nothing.
-Item* TESRegionList_Find_uint(Owner* owner, uint32_t id)
+TESRegion* TESRegionList_Find_uint(TESRegionList* owner, uint32_t id)
 {
     if (!owner)
         return nullptr;
     for (ListNode* node = &owner->items; node; node = node->next) {
-        Item* item = node->item;
-        if (item && item->id == id)
+        TESRegion* item = node->item;
+        if (item && item->iFormID == id)
             return item;
     }
     return nullptr;
@@ -374,7 +374,7 @@ void* TESRegionList_Find_BSStringT(void* self, const char** p)
 
 // @f4 0x140292710
 namespace ns_TESRegionList_Find_char {
-class NamedForm {
+class TESRegion {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -439,21 +439,21 @@ public:
 
 // A singly linked list node.  src: modding community (BSSimpleList)
 struct NamedNode {
-    NamedForm* item;
+    TESRegion* item;
     NamedNode* next;
 };
 
-struct NamedList {
+struct TESRegionList {
     uint64_t unk00;
     NamedNode head;
 };
 
 // Returns the list's form named name (case-insensitive), or null.
-NamedForm* TESRegionList_Find_char(NamedList* list, const char* name) {
+TESRegion* TESRegionList_Find_char(TESRegionList* list, const char* name) {
     NamedNode* node = list ? &list->head : 0;
     if (name && node) {
         do {
-            NamedForm* item = node->item;
+            TESRegion* item = node->item;
             if (item && !_stricmp(item->GetName(), name)) {
                 return node->item;
             }
@@ -492,7 +492,7 @@ uint8_t TESRegionList_HasData(int64_t self,uint32_t aeFind,char abValidate)
 // @f4 0x140292850
 namespace ns_TESRegionList_GetDerivedData_NiPoint2 {
 struct Local18;
-struct Arg2;
+struct NiPoint2;
 
 struct Local18
 {
@@ -500,21 +500,21 @@ struct Local18
 	float f4;
 };
 
-struct Arg2
+struct NiPoint2
 {
-	float f0;
-	float f4;
+	float x;
+	float y;
 };
 
 void TESRegionPoint_ctor(void*);
 void TESRegionList_GetDerivedData_TESRegionPoint(unsigned __int64, unsigned int, void*, unsigned __int64);
 
-void TESRegionList_GetDerivedData_NiPoint2(unsigned __int64 auiArg0, unsigned int auiArg1, Arg2* apArg2, unsigned __int64 auiArg3)
+void TESRegionList_GetDerivedData_NiPoint2(unsigned __int64 auiArg0, unsigned int auiArg1, NiPoint2* apArg2, unsigned __int64 auiArg3)
 {
 	Local18 kLocal18;
 	TESRegionPoint_ctor(&kLocal18);
-	float v0 = apArg2->f0;
-	float v1 = apArg2->f4;
+	float v0 = apArg2->x;
+	float v1 = apArg2->y;
 	kLocal18.f0 = v0;
 	kLocal18.f4 = v1;
 	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)auiArg1, &kLocal18, auiArg3);
@@ -524,7 +524,7 @@ void TESRegionList_GetDerivedData_NiPoint2(unsigned __int64 auiArg0, unsigned in
 // @f4 0x1402928c0
 namespace ns_TESRegionList_GetDerivedData_NiPoint3 {
 struct Local18;
-struct Arg2;
+struct NiPoint3;
 
 struct Local18
 {
@@ -532,21 +532,21 @@ struct Local18
 	float f4;
 };
 
-struct Arg2
+struct NiPoint3
 {
-	float f0;
-	float f4;
+	float x;
+	float y;
 };
 
 void TESRegionPoint_ctor(void*);
 void TESRegionList_GetDerivedData_TESRegionPoint(unsigned __int64, unsigned int, void*, unsigned __int64);
 
-void TESRegionList_GetDerivedData_NiPoint3(unsigned __int64 auiArg0, unsigned int auiArg1, Arg2* apArg2, unsigned __int64 auiArg3)
+void TESRegionList_GetDerivedData_NiPoint3(unsigned __int64 auiArg0, unsigned int auiArg1, NiPoint3* apArg2, unsigned __int64 auiArg3)
 {
 	Local18 kLocal18;
 	TESRegionPoint_ctor(&kLocal18);
-	float v0 = apArg2->f0;
-	float v1 = apArg2->f4;
+	float v0 = apArg2->x;
+	float v1 = apArg2->y;
 	kLocal18.f0 = v0;
 	kLocal18.f4 = v1;
 	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)auiArg1, &kLocal18, auiArg3);

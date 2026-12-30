@@ -282,28 +282,28 @@ struct InventoryEntry;
 struct InventoryHandle;
 struct InventoryItem;
 
-struct Form
+struct TESObjectREFR
 {
     void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadState;
-    uint8_t type;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 
     InventoryItem* AsItem()
     {
-        return type == 0x41 ? reinterpret_cast<InventoryItem*>(this) : 0;
+        return cFormType == 0x41 ? reinterpret_cast<InventoryItem*>(this) : 0;
     }
 };
 
 InventoryEntry* BGSInventoryInterface_RequestInventoryItem(Inventory* inventory, const InventoryHandle& handle);
-InventoryItem* TESObjectREFR_GetOwner(Form* form);
+InventoryItem* TESObjectREFR_GetOwner(TESObjectREFR* form);
 int32_t BGSInventoryItem_GetStealValue(InventoryEntry* entry, InventoryItem* item, uint32_t stackIndex,
                      uint32_t quantity, bool includeBase);
 
 int32_t BGSInventoryInterface_GetStealValue(Inventory* inventory, const InventoryHandle& handle, uint32_t stackIndex,
-                     Form* form, uint32_t quantity, bool includeBase)
+                     TESObjectREFR* form, uint32_t quantity, bool includeBase)
 {
     int32_t result = 0;
     if (form)
@@ -548,10 +548,10 @@ struct Owner
     void* source;                   // 0x00
 };
 
-struct Result
+struct EquippedItemData
 {
     char pad00[0x10];
-    uint32_t value;                 // 0x10
+    uint32_t uiStackCount;                 // 0x10
     uint32_t low;                   // 0x14
     uint8_t flagA;                  // 0x18
     uint8_t flagB;                  // 0x19
@@ -561,9 +561,9 @@ Owner* BGSInventoryInterface_RequestInventoryItem(void* a, void* b) throw();
 Entry* BGSInventoryItem_GetStackAt(Owner* owner, uint32_t id) throw();
 void* ExtraDataList_GetInstanceData(void* field) throw();
 Handle BGSObjectInstance_ctor_TESForm(void* source, void* extra) throw();
-void BGSObjectInstance_operator_assign(Result* out, const Handle& handle) throw();
+void BGSObjectInstance_operator_assign(EquippedItemData* out, const Handle& handle) throw();
 
-void BGSInventoryInterface_GetEquippedItemData(void* a, void* b, uint32_t id, Result* out)
+void BGSInventoryInterface_GetEquippedItemData(void* a, void* b, uint32_t id, EquippedItemData* out)
 {
     Owner* owner = BGSInventoryInterface_RequestInventoryItem(a, b);
     if (owner)
@@ -573,7 +573,7 @@ void BGSInventoryInterface_GetEquippedItemData(void* a, void* b, uint32_t id, Re
         BGSObjectInstance_operator_assign(out, BGSObjectInstance_ctor_TESForm(owner->source, extra));
         if (entry)
         {
-            out->value = entry->value;
+            out->uiStackCount = entry->value;
             out->low = entry->word.low;
             out->flagA = entry->byte.flagA;
             out->flagB = entry->byte.flagB;
@@ -752,12 +752,12 @@ extern "C" void* BGSInventoryInterface_RequestInventoryItem(void* self);
 extern "C" void BGSInventoryItem_SetQuickkeyIndex(void* self, uint32_t a, uint8_t b);
 extern "C" void BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(void* self, void** item);
 
-struct Cls {
+struct BGSInventoryInterface {
     uint8_t unk00[0x60];
     uint8_t unk60[0x10];
 };
 
-extern "C" void BGSInventoryInterface_SetQuickkeyIndex(Cls* self, uint32_t a, uint32_t b, uint8_t c)
+extern "C" void BGSInventoryInterface_SetQuickkeyIndex(BGSInventoryInterface* self, uint32_t a, uint32_t b, uint8_t c)
 {
     void* rbx = BGSInventoryInterface_RequestInventoryItem(self);
     if (rbx != nullptr) {
@@ -770,13 +770,13 @@ extern "C" void BGSInventoryInterface_SetQuickkeyIndex(Cls* self, uint32_t a, ui
 
 // @f4 0x1401a3ec0
 namespace ns_BGSInventoryInterface_ToggleFavorite {
-struct Obj { uint8_t unknown0[0x60]; void* f60; };
-void* BGSInventoryInterface_RequestInventoryItem(Obj* a);
+struct BGSInventoryInterface { uint8_t unknown0[0x60]; void* f60; };
+void* BGSInventoryInterface_RequestInventoryItem(BGSInventoryInterface* a);
 void BGSInventoryItem_ToggleFavorite(void* p, int c);
 void BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(void* slot, void** value);
 
 // Resolves a child, configures it, and links it into the object's slot.
-void BGSInventoryInterface_ToggleFavorite(Obj* a, void* b, int c)
+void BGSInventoryInterface_ToggleFavorite(BGSInventoryInterface* a, void* b, int c)
 {
     void* p = BGSInventoryInterface_RequestInventoryItem(a);
     if (p) {
@@ -845,7 +845,7 @@ struct AgentArrayType : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // src: PC_PDB_2019 0x1401a3f70
-class LocalBGSInventoryInterface
+class BGSInventoryInterface
 {
 public:
     void BGSInventoryInterface_RemoveAllAgents(BSPointerHandle ahListOwner);
@@ -854,7 +854,7 @@ public:
 
 };
 
-void LocalBGSInventoryInterface::BGSInventoryInterface_RemoveAllAgents(BSPointerHandle ahListOwner)
+void BGSInventoryInterface::BGSInventoryInterface_RemoveAllAgents(BSPointerHandle ahListOwner)
 {
     EnterCriticalSection(AgentLock_cs);
 
@@ -1019,15 +1019,15 @@ struct Array {
     Entry* data;
 };
 
-struct Object {
+struct BGSInventoryInterface {
     uint8_t data[0xb8];
-    Array entries;
+    Array AgentArray;
 };
 
-uint32_t FindFirstGreaterEqualSorted_BGSInventoryInterface(Array*, void*, Object*, bool*);
+uint32_t FindFirstGreaterEqualSorted_BGSInventoryInterface(Array*, void*, BGSInventoryInterface*, bool*);
 void BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_Remove(Array*, uint32_t, uint32_t);
 
-static inline void RemoveEntry(Array* arr, void* arg, Object* self)
+static inline void RemoveEntry(Array* arr, void* arg, BGSInventoryInterface* self)
 {
     bool found = false;
     uint32_t idx = FindFirstGreaterEqualSorted_BGSInventoryInterface(arr, arg, self, &found);
@@ -1044,10 +1044,10 @@ static inline void RemoveEntry(Array* arr, void* arg, Object* self)
     }
 }
 
-void BGSInventoryInterface_DecRefCount(Object* self, void* arg)
+void BGSInventoryInterface_DecRefCount(BGSInventoryInterface* self, void* arg)
 {
     EnterCriticalSection(&AgentLock_cs);
-    RemoveEntry(&self->entries, arg, self);
+    RemoveEntry(&self->AgentArray, arg, self);
     LeaveCriticalSection(&AgentLock_cs);
 }
 }   // namespace ns_BGSInventoryInterface_DecRefCount
@@ -1418,9 +1418,9 @@ struct ExtraBase {};
 enum EXTRA_FLAGS_ENUM : int { EF_20 = 0x20 };
 struct ExtraDataList : ExtraBase { bool GetExtraFlag(EXTRA_FLAGS_ENUM f) const; };
 struct Stack { void* pad0; void* pad1; Stack* next; ExtraDataList* extra; unsigned int count; };
-struct Item { void* obj; Stack* stacks; };
+struct BGSInventoryItem { void* obj; Stack* stacks; };
 struct LocalFn { unsigned int* a; unsigned int* b; unsigned int* c; };
-int BGSInventoryItem_ForEachStack_lambda_4d59f1ce(Item* self, LocalFn* fn)
+int BGSInventoryItem_ForEachStack_lambda_4d59f1ce(BGSInventoryItem* self, LocalFn* fn)
 {
  int r = 1;
  Stack* s = self->stacks;
@@ -1450,37 +1450,37 @@ public:
     virtual bool Check(void* filter, void* data);
 };
 
-struct CheckTarget {
+struct BGSKeywordForm {
     void* unk00;
     FormChecker checker;
 };
 
 struct SearchContext {
-    CheckTarget** target;
+    BGSKeywordForm** target;
     uint32_t* foundIndex;
     uint32_t* index;
 };
 
-struct FormNode {
+struct Stack {
     uint8_t unk00[0x10];
-    FormNode* next;
-    TESForm* form;
+    Stack* spNextStack;
+    TESForm* spExtra;
 };
 
-struct FormList {
+struct BGSInventoryItem {
     uint32_t BGSInventoryItem_ForEachStack_lambda_e2efda42(SearchContext* context);
 
-    void* unk00;
-    FormNode* head;
+    void* pObject;
+    Stack* spStackData;
 };
 
 // Finds the first form the checker accepts and records its index; 0 when found.
-uint32_t FormList::BGSInventoryItem_ForEachStack_lambda_e2efda42(SearchContext* context) {
+uint32_t BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_e2efda42(SearchContext* context) {
     uint32_t result = 1;
-    for (FormNode* node = head; result == 1 && node; node = node->next) {
+    for (Stack* node = spStackData; result == 1 && node; node = node->spNextStack) {
         bool accepted = false;
-        if (!ExtraDataList_GetExtraFlag(node->form, 0x20)) {
-            TESForm* form = node->form;
+        if (!ExtraDataList_GetExtraFlag(node->spExtra, 0x20)) {
+            TESForm* form = node->spExtra;
             void* filter = FeaturedItem_DO_pForm;
             accepted = (*context->target)->checker.Check(filter, ExtraDataList_GetInstanceData(form));
         }

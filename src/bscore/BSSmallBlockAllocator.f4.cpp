@@ -19,13 +19,13 @@ struct SectionLock {
     }
 };
 
-struct Heap {
+struct BSSmallBlockAllocator {
     char unk0000[0x1208];
     char section[0x28];  // 1208
 };
 
 // src: Windows import (Enter/LeaveCriticalSection); runs BSSmallBlockAllocator_PopUnusedBlockPages under the heap lock. Name unknown.
-void BSSmallBlockAllocator_RequestDecommit(Heap* heap)
+void BSSmallBlockAllocator_RequestDecommit(BSSmallBlockAllocator* heap)
 {
     SectionLock lock(heap->section);
     BSSmallBlockAllocator_PopUnusedBlockPages(heap);

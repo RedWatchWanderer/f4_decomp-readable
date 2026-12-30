@@ -69,12 +69,12 @@ int BSParticleShaderEmitter_GetBoundsObject(const BSParticleShaderEmitter*)
 
 // @f4 0x14284a8c0
 namespace ns_BSParticleShaderObjectEmitter_GetBoundsObject {
-struct Obj {
+struct BSParticleShaderObjectEmitter {
     char m_pad_0x0[0xed0];
-    void* m_value;
+    void* spBoundsObject;
 };
 
-void* BSParticleShaderObjectEmitter_GetBoundsObject(Obj* self) { return self->m_value; }
+void* BSParticleShaderObjectEmitter_GetBoundsObject(BSParticleShaderObjectEmitter* self) { return self->spBoundsObject; }
 }   // namespace ns_BSParticleShaderObjectEmitter_GetBoundsObject
 
 // @f4 0x14284a8d0
@@ -540,7 +540,7 @@ struct NodeHandle
 
 void NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_AddFirstEmpty(void* list, NodeHandle* handle) throw();
 
-class Walker
+class BSParticleShaderCollisionEmitter
 {
 public:
     virtual void Slot00();
@@ -553,7 +553,7 @@ public:
     char list[8];       // 0xee0
 };
 
-void Walker::BSParticleShaderCollisionEmitter_CollectObjects(Source* source, uint16_t minDepth, uint16_t depth, bool (*filter)(void*))
+void BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter_CollectObjects(Source* source, uint16_t minDepth, uint16_t depth, bool (*filter)(void*))
 {
     if (!source)
         return;
@@ -965,7 +965,7 @@ public:
 
 
 // A holder whose reference-counted pointer sits at +0.
-struct PointerHolder
+struct BSFlattenedBoneSmartRef
 {
 	NiPointer<NiRefObject> m_object;  // 00
 
@@ -974,7 +974,7 @@ struct PointerHolder
 
 // Releases the pointer, then sets it to null releasing what it held, then releases it once more (a teardown that
 // drops the reference, clears the pointer and runs the pointer's destructor).
-void PointerHolder::BSFlattenedBoneSmartRef_dtor()
+void BSFlattenedBoneSmartRef::BSFlattenedBoneSmartRef_dtor()
 {
 	NiRefObject* object = m_object.m_object;
 	if (object) {
@@ -1011,7 +1011,7 @@ public:
 
 
 // An owner of two reference-counted pointers, at +0 and +0x10.
-struct PointerPairOwner
+struct BonePair
 {
 	NiPointer<NiRefObject> m_first;  // 00
 	void* m_unk08;  // 08
@@ -1022,7 +1022,7 @@ struct PointerPairOwner
 
 // Tears down the pointer at +0x10, then the one at +0: each is released, then cleared to null releasing what it
 // held, then released once more (the same steps as BSFlattenedBoneSmartRef_dtor on each).
-void PointerPairOwner::BSParticleShaderGeometryEmitter_BonePair_dtor()
+void BonePair::BSParticleShaderGeometryEmitter_BonePair_dtor()
 {
 	NiRefObject* object = m_second.m_object;
 	if (object) {
@@ -1464,7 +1464,7 @@ bool BSFlattenedBoneRef::GetParent(BSFlattenedBoneRef *arOutParent, __int64 a3)
 // @f4 0x14284c180
 namespace ns_BSFlattenedBoneSmartRef_GetWorldRotate {
 // Opaque transform block.
-struct Transform
+struct NiMatrix3
 {
     float data[16];
 };
@@ -1473,14 +1473,14 @@ struct Transform
 struct TransformNode
 {
     uint8_t headerData[0x70];
-    Transform world;  // 0x70
+    NiMatrix3 world;  // 0x70
 };
 
 // Per-part record: local transform at 0x40, optional attached node at 0x88.
 struct PartRecord
 {
     uint8_t headerData[0x40];
-    Transform local;          // 0x40
+    NiMatrix3 local;          // 0x40
     uint8_t pad80[8];
     TransformNode* attached;  // 0x88
     uint8_t pad90[0x10];
@@ -1490,29 +1490,29 @@ struct PartRecord
 struct PartOwner
 {
     uint8_t headerData[0x70];
-    Transform world;          // 0x70
+    NiMatrix3 world;          // 0x70
     uint8_t padb0[0x98];
     PartRecord* parts;        // 0x148
 };
 
 // Handle to a part: the owner and the part index (negative for the owner itself).
-struct PartHandle
+struct BSFlattenedBoneSmartRef
 {
-    PartOwner* owner;
-    int index;  // 0x08
+    PartOwner* BaseRef_spBaseObj;
+    int BaseRef_iBone;  // 0x08
 };
 
-extern const Transform NiMatrix3_IDENTITY;
+extern const NiMatrix3 NiMatrix3_IDENTITY;
 
 // Transform the handle refers to; the shared default when the handle is empty.
-const Transform* BSFlattenedBoneSmartRef_GetWorldRotate(const PartHandle* handle)
+const NiMatrix3* BSFlattenedBoneSmartRef_GetWorldRotate(const BSFlattenedBoneSmartRef* handle)
 {
-    PartOwner* owner = handle->owner;
+    PartOwner* owner = handle->BaseRef_spBaseObj;
     if (owner)
     {
-        if (handle->index >= 0)
+        if (handle->BaseRef_iBone >= 0)
         {
-            PartRecord* part = &owner->parts[handle->index];
+            PartRecord* part = &owner->parts[handle->BaseRef_iBone];
             return part->attached ? &part->attached->world : &part->local;
         }
         return &owner->world;

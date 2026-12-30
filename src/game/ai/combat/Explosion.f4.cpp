@@ -625,7 +625,7 @@ struct MemContext {
     ~MemContext() throw() { etMemContextS = saved; }
 };
 
-struct ExplosionManager {
+struct Manager {
     void Explosion_Manager_RemoveAtChecked(uint32_t auiIndex);
 
     char pad00[4];
@@ -637,7 +637,7 @@ struct ExplosionManager {
     BSTArrayBase arr;
 };
 
-void ExplosionManager::Explosion_Manager_RemoveAtChecked(uint32_t auiIndex)
+void Manager::Explosion_Manager_RemoveAtChecked(uint32_t auiIndex)
 {
     MemContext ctx(0x5d);
     BSAutoLock<BSSpinLock> guard(lock);
@@ -1199,27 +1199,27 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-struct Shared
+struct ActorCause
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    long refCount;
+    uint32_t iActorCauseID;
+    long iRefCount;
 };
 
-Shared* ActorCause_GetActorCauseByID(uint32_t id);
-void ActorCause_DecRefCount(Shared* object);
+ActorCause* ActorCause_GetActorCauseByID(uint32_t id);
+void ActorCause_DecRefCount(ActorCause* object);
 
 struct SharedPtr
 {
-    Shared* ptr;
+    ActorCause* ptr;
 
-    SharedPtr& operator=(Shared* object)
+    SharedPtr& operator=(ActorCause* object)
     {
-        Shared* old = ptr;
+        ActorCause* old = ptr;
         if (object != old) {
             if (object) {
-                _InterlockedIncrement(&object->refCount);
+                _InterlockedIncrement(&object->iRefCount);
             }
             ptr = object;
             if (old) {
@@ -1314,7 +1314,7 @@ struct ContextScope
     uint32_t saved;
 };
 
-struct Vector
+struct NiPoint3A
 {
     float x;
     float y;
@@ -1322,10 +1322,10 @@ struct Vector
     float w;
 };
 
-struct Ref
+struct Explosion
 {
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
@@ -1336,33 +1336,33 @@ struct Ref
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t pParentCell;
     uint64_t unk0C0;
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
-    uint64_t unk0E0;
+    uint64_t data_pObjectReference;
     uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t Collector_m_hits_m_data;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
@@ -1484,85 +1484,85 @@ struct Ref
     uint64_t unk4E8;
     uint64_t unk4F0;
     uint64_t unk4F8;
-    uint64_t unk500;
+    uint64_t Collector_spLatentWorld;
     uint64_t unk508;
     uint64_t unk510;
     uint64_t unk518;
-    uint64_t unk520;
-    uint32_t unk528;
-    uint32_t unk52C;
-    uint32_t unk530;
-    uint32_t unk534;
-    uint32_t unk538;
-    uint32_t unk53C;
-    uint32_t unk540;
-    uint32_t unk544;
-    uint64_t unk548;
-    uint64_t unk550;
+    uint64_t hExplosionDBHandle;
+    uint32_t fAge;
+    uint32_t f3dLifetime;
+    uint32_t fAudioLifetime;
+    uint32_t fBuildTime;
+    uint32_t fInnerRadius;
+    uint32_t fOuterRadius;
+    uint32_t fImageSpaceRadius;
+    uint32_t fDamageMult;
+    uint64_t TargetList_m_item;
+    uint64_t TargetList_m_pkNext;
     uint64_t unk558;
-    uint64_t unk560;
+    uint64_t SoundHandleA_ExtendedBuffer_Core_Buffer;
     uint64_t unk568;
     uint64_t unk570;
     uint64_t unk578;
     uint64_t unk580;
-    uint64_t unk588;
-    uint32_t unk590;
-    uint32_t unk594;
-    uint32_t unk598;
+    uint64_t spLight;
+    uint32_t hOwner;
+    uint32_t hExplodedRef;
+    uint32_t hCreatedRef;
     uint32_t unk59C;
-    SharedPtr unk5A0;
-    NonActorMagicCaster* magicCaster;
-    Data unk5B0;
-    int32_t unk5C0;
+    SharedPtr spActorCause;
+    NonActorMagicCaster* pCaster;
+    Data WeaponSource;
+    int32_t iFrameCount;
     uint32_t unk5C4;
     uint64_t unk5C8;
-    Vector unk5D0;
-    Vector unk5E0;
-    uint32_t unk5F0;
-    uint32_t unk5F4;
-    uint32_t flags;
+    NiPoint3A ClosestPoint;
+    NiPoint3A ClosestPointNormal;
+    uint32_t fCalculatedDamage;
+    uint32_t fScale;
+    uint32_t uiFlags;
 };
 
-void TESObjectREFR_LoadGame(Ref* self, BGSLoadGameBuffer* buffer);
+void TESObjectREFR_LoadGame(Explosion* self, BGSLoadGameBuffer* buffer);
 
-void Explosion_LoadGame(Ref* self, BGSLoadGameBuffer* buffer)
+void Explosion_LoadGame(Explosion* self, BGSLoadGameBuffer* buffer)
 {
     ContextScope context(0x5d);
     TESObjectREFR_LoadGame(self, buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->unk528, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->unk52C, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->unk538, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->unk53C, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->unk540, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->flags, 4, 4);
-    self->flags &= ~0x40u;
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->unk5C0, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->unk534, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->unk544, 4, 4);
-    BGSLoadGameBuffer_LoadData_NiPoint3A(buffer, &self->unk5D0, 0x10);
-    BGSLoadGameBuffer_LoadData_NiPoint3A(buffer, &self->unk5E0, 0x10);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->unk5F0, 4, 4);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &self->unk590);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &self->unk594);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &self->unk598);
-    self->unk5B0.BGSObjectInstance_LoadGame_BGSLoadFormBuffer(buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->unk5F4, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fAge, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->f3dLifetime, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fInnerRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fOuterRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fImageSpaceRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->uiFlags, 4, 4);
+    self->uiFlags &= ~0x40u;
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->iFrameCount, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fBuildTime, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fDamageMult, 4, 4);
+    BGSLoadGameBuffer_LoadData_NiPoint3A(buffer, &self->ClosestPoint, 0x10);
+    BGSLoadGameBuffer_LoadData_NiPoint3A(buffer, &self->ClosestPointNormal, 0x10);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fCalculatedDamage, 4, 4);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &self->hOwner);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &self->hExplodedRef);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &self->hCreatedRef);
+    self->WeaponSource.BGSObjectInstance_LoadGame_BGSLoadFormBuffer(buffer);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &self->fScale, 4, 4);
 
     uint32_t id = 0xFFFFFFFF;
     BGSLoadGameBuffer_LoadDataEndian(buffer, &id, 4, 4);
-    self->unk5A0 = ActorCause_GetActorCauseByID(id);
+    self->spActorCause = ActorCause_GetActorCauseByID(id);
 
     bool hasCaster = true;
     BGSLoadGameBuffer_LoadDataEndian(buffer, &hasCaster, 1, 1);
     if (hasCaster) {
-        if (!self->magicCaster) {
-            self->magicCaster = new NonActorMagicCaster((TESObjectREFR*)self);
+        if (!self->pCaster) {
+            self->pCaster = new NonActorMagicCaster((TESObjectREFR*)self);
         }
-        self->magicCaster->LoadGame(buffer);
+        self->pCaster->LoadGame(buffer);
     }
 
-    if (self->unk5C0 > 0) {
-        self->flags |= 0xE;
+    if (self->iFrameCount > 0) {
+        self->uiFlags |= 0xE;
     }
 }
 }   // namespace ns_Explosion_LoadGame
@@ -1602,7 +1602,7 @@ public:
     volatile long uiRefCount;   // +0x08
 };
 
-class WeaponInstanceData : public TBO_InstanceData {
+class Data : public TBO_InstanceData {
 public:
     uint8_t pad010[0x110];
     ActorValueInfo* pSkill;   // +0x120
@@ -1612,7 +1612,7 @@ public:
 class TESObjectWEAP {
 public:
     uint8_t pad000[0x198];
-    WeaponInstanceData WeaponData;   // +0x198
+    Data WeaponData;   // +0x198
 };
 
 class BGSObjectInstance {
@@ -1634,7 +1634,7 @@ public:
     BGSObjectInstanceT(const BGSObjectInstance& other) : BGSObjectInstance(other) {}
     const ActorValueInfo* GetSkill() const
     {
-        return pInstanceData ? ((const WeaponInstanceData*)pInstanceData)->pSkill : ((T*)pObject)->WeaponData.pSkill;
+        return pInstanceData ? ((const Data*)pInstanceData)->pSkill : ((T*)pObject)->WeaponData.pSkill;
     }
 };
 
@@ -1736,7 +1736,7 @@ public:
     T* pPtr;
 };
 
-struct ClosestUniqueBodyIdHitCollectorData {
+struct hknpClosestUniqueBodyIdHitCollector {
     uint64_t entries[130];
 };
 
@@ -1749,7 +1749,7 @@ class Explosion : public TESObjectREFR {
 public:
     virtual void SetActorCause(ActorCause* apActorCause);
 
-    ClosestUniqueBodyIdHitCollectorData Collector;
+    hknpClosestUniqueBodyIdHitCollector Collector;
     void* hExplosionDBHandle;
     float fAge;
     float f3dLifetime;

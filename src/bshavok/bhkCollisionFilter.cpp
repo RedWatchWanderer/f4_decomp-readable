@@ -488,10 +488,10 @@ enum CollisionLayer {
 inline uint32_t PartBit(BodyPart part) { return uint32_t(1) << part; }
 inline uint64_t LayerBit(CollisionLayer layer) { return uint64_t(1) << layer; }
 
-struct CollisionFilter {
+struct bhkCollisionFilter {
     std::aligned_storage<0x18, 8>::type baseFilter;
     uint32_t systemGroup;
-    uint32_t nextSystemGroup;
+    uint32_t uiNextGroup;
     uint32_t partContacts[32];
     uint32_t layerResponse[64];
     uint64_t layerContacts[64];
@@ -523,10 +523,10 @@ struct CollisionFilter {
     }
 };
 
-void bhkCollisionFilter_SetLayerCollision(CollisionFilter* filter, CollisionLayer first, CollisionLayer second, bool enabled);
-void bhkCollisionFilter_SetMultiLayerCollision(CollisionFilter* filter, CollisionLayer layer, uint64_t mask);
+void bhkCollisionFilter_SetLayerCollision(bhkCollisionFilter* filter, CollisionLayer first, CollisionLayer second, bool enabled);
+void bhkCollisionFilter_SetMultiLayerCollision(bhkCollisionFilter* filter, CollisionLayer layer, uint64_t mask);
 
-void bhkCollisionFilter_InitFlags(CollisionFilter* filter)
+void bhkCollisionFilter_InitFlags(bhkCollisionFilter* filter)
 {
     memset(filter->partContacts, 0, sizeof(filter->partContacts));
     memset(filter->layerContacts, 0xff, sizeof(filter->layerContacts));
@@ -1048,14 +1048,14 @@ void bhkCollisionFilter_InitFlags(CollisionFilter* filter)
 // @f4 0x141d8b5b0
 namespace ns_bhkCollisionFilter_SetPartCollision {
 // Field subset of bhkCollisionFilter used here. // src: PDB 1.10.155
-struct CollisionFilter
+struct bhkCollisionFilter
 {
 	unsigned char reserved[0x20];
 	unsigned int uiPartFlagA[32]; // src: PDB 1.10.155
 };
 
 // bhkCollisionFilter::SetPartCollision // src: PDB 1.10.155
-void bhkCollisionFilter_SetPartCollision(CollisionFilter* filter, int partA, int partB, bool abSet)
+void bhkCollisionFilter_SetPartCollision(bhkCollisionFilter* filter, int partA, int partB, bool abSet)
 {
 	if ( abSet )
 	{
@@ -1072,11 +1072,11 @@ void bhkCollisionFilter_SetPartCollision(CollisionFilter* filter, int partA, int
 
 // @f4 0x141d8b620
 namespace ns_bhkCollisionFilter_SetLayerCollision {
-struct Matrix {
+struct bhkCollisionFilter {
     char pad[0x1a0]; unsigned __int64 rows[64];
     void bhkCollisionFilter_SetLayerCollision(int a, int b, bool set);
 };
-void Matrix::bhkCollisionFilter_SetLayerCollision(int a, int b, bool set) {
+void bhkCollisionFilter::bhkCollisionFilter_SetLayerCollision(int a, int b, bool set) {
     if (set) {
         rows[a] |= 1ULL << b;
         rows[b] |= 1ULL << a;
@@ -1089,13 +1089,13 @@ void Matrix::bhkCollisionFilter_SetLayerCollision(int a, int b, bool set) {
 
 // @f4 0x141d8b6a0
 namespace ns_bhkCollisionFilter_SetMultiLayerCollision {
-struct Object
+struct bhkCollisionFilter
 {
     uint8_t unknown000[0x1a0];
     uint64_t bits[0x2f];
 };
 
-void bhkCollisionFilter_SetMultiLayerCollision(Object* object, int index, uint64_t value)
+void bhkCollisionFilter_SetMultiLayerCollision(bhkCollisionFilter* object, int index, uint64_t value)
 {
     uint64_t mask = 1;
     uint64_t slot = mask << index;

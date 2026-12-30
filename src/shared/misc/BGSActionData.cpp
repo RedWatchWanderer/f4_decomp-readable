@@ -10,13 +10,13 @@
 
 // @f4 0x14016a880
 namespace ns_ActionInput_dtor {
-struct PackedReference {
+struct TESObjectREFR {
     char fields[0x20];
     RefCount handle;
 };
 
 struct HandleRef {
-    PackedReference* ref;
+    TESObjectREFR* ref;
 
     ~HandleRef() throw()
     {
@@ -55,26 +55,26 @@ struct Counted
     long refCount;
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint8_t unknown000[0x20];
     Counted counted;
 };
 
-struct Holder
+struct ActionInput
 {
     uint8_t unknown000[0x8];
-    Object* object;
+    TESObjectREFR* spRef;
 };
 
-void ActionInput_SetRef(Holder* holder, Object* object)
+void ActionInput_SetRef(ActionInput* holder, TESObjectREFR* object)
 {
-    Object* previous = holder->object;
+    TESObjectREFR* previous = holder->spRef;
     if (previous != object)
     {
         if (object != NULL)
             _InterlockedIncrement(&object->counted.refCount);
-        holder->object = object;
+        holder->spRef = object;
         if (previous != NULL)
         {
             Counted* oldCounted = &previous->counted;
@@ -95,26 +95,26 @@ struct Counted
     long refCount;
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint8_t unknown000[0x20];
     Counted counted;
 };
 
-struct RefPtr
+struct ActionInput
 {
     uint8_t unknown000[0x10];
-    Object* object;
+    TESObjectREFR* spTargetRef;
 };
 
-void ActionInput_SetTargetRef(RefPtr* reference, Object* object)
+void ActionInput_SetTargetRef(ActionInput* reference, TESObjectREFR* object)
 {
-    Object* oldObject = reference->object;
+    TESObjectREFR* oldObject = reference->spTargetRef;
     if (oldObject != object)
     {
         if (object != NULL)
             _InterlockedIncrement(&object->counted.refCount);
-        reference->object = object;
+        reference->spTargetRef = object;
         if (oldObject != NULL)
         {
             Counted* counted = &oldObject->counted;

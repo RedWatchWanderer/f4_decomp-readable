@@ -138,10 +138,10 @@ struct MemoryContextScope {
 };
 
 // A pooled string.
-struct Object {
-    const char* data;
+struct BSFixedString {
+    const char* pData;
 };
-const char* BSFixedString_QString(const Object* string);
+const char* BSFixedString_QString(const BSFixedString* string);
 
 // An error message that formats itself lazily from a text buffer: the interface part, the text, the cached string.
 struct ErrorMessage {
@@ -375,16 +375,16 @@ public:
     virtual bool Unk16(Variable& self, Internal::VirtualMachine& vm, uint32_t stackID, Variable& result,
                        const StackFrame* frame) const;
 
-    Object sName;
-    Object sObjName;
-    Object sStateName;
+    BSFixedString sName;
+    BSFixedString sObjName;
+    BSFixedString sStateName;
     TypeInfo kRetType;
     void* kDescTable[2];
     bool bStatic;
     bool bCallableFromTasklet;
     bool bLatent;
     uint32_t uiUserFlags;
-    Object sDocString;
+    BSFixedString sDocString;
 };
 
 }

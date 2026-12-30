@@ -377,20 +377,20 @@ namespace ns_BGSQuestInstanceText_AddGlobal {
 // memory context (TLS +0x9c0) set to 0x6c while it runs.
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct ValueSource_BGSQuestInstanceText_AddGlobal
+struct TESGlobal
 {
 	void* unk00;
-	void* unk08;
+	void* SourceFiles;
 	void* unk10;
 	void* unk18;
-	void* unk20;
+	void* cFormEditorID_pString;
 	void* unk28;
 	float value;
 };
 
 struct ValueEntry_BGSQuestInstanceText_AddGlobal
 {
-	ValueSource_BGSQuestInstanceText_AddGlobal* source;
+	TESGlobal* source;
 	float value;
 };
 
@@ -413,9 +413,9 @@ struct ContextSave_BGSQuestInstanceText_AddGlobal
 	uint32_t old;
 };
 
-struct ValueList_BGSQuestInstanceText_AddGlobal
+struct BGSQuestInstanceText
 {
-	void BGSQuestInstanceText_AddGlobal(ValueSource_BGSQuestInstanceText_AddGlobal* a_source);
+	void BGSQuestInstanceText_AddGlobal(TESGlobal* a_source);
 
 	void* unk00;
 	void* unk08;
@@ -424,7 +424,7 @@ struct ValueList_BGSQuestInstanceText_AddGlobal
 	ValueArray_BGSQuestInstanceText_AddGlobal entries;
 };
 
-void ValueList_BGSQuestInstanceText_AddGlobal::BGSQuestInstanceText_AddGlobal(ValueSource_BGSQuestInstanceText_AddGlobal* a_source)
+void BGSQuestInstanceText::BGSQuestInstanceText_AddGlobal(TESGlobal* a_source)
 {
 	ContextSave_BGSQuestInstanceText_AddGlobal save(0x6c);
 	if (a_source) {
@@ -877,29 +877,29 @@ struct PairList
     Pair* end() { return size == 0 ? 0 : data + size; }
 };
 
-struct Request
+struct QuestInstanceTextFindFunc
 {
     uint32_t key;               // 0x00
     char pad04[4];
-    void* result;               // 0x08
+    void* pForm;               // 0x08
 
     int Visit(const Pair* pair);
 };
 
 void* TESForm_GetFormByNumericID(uint32_t value) throw();
 
-inline int Request::Visit(const Pair* pair)
+inline int QuestInstanceTextFindFunc::Visit(const Pair* pair)
 {
     int status = 1;
     if (pair->key == key)
     {
-        result = TESForm_GetFormByNumericID(pair->value);
+        pForm = TESForm_GetFormByNumericID(pair->value);
         status = 0;
     }
     return status;
 }
 
-int BSTArray_ForEach_StringData(PairList* list, Request* request)
+int BSTArray_ForEach_StringData(PairList* list, QuestInstanceTextFindFunc* request)
 {
     Pair* it = list->begin();
     int result = 1;
@@ -1193,9 +1193,9 @@ void BGSQuestInstanceText_StringDataArray::BSTArray_BGSQuestInstanceText_StringD
 
 // @f4 0x1405760d0
 namespace ns_InstanceDataParserFunc_dtor {
-struct InstanceDataParserFunc_dtor_Object {
+struct InstanceDataParserFunc {
     uint8_t base[0x10];
-    void* buffer;
+    void* ValueString_pString;
 };
 
 void MemoryManager_UpdateInitState(void* pool, void* flag);
@@ -1205,15 +1205,15 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Frees the object's buffer through the pool allocator and clears the pointer.
-void InstanceDataParserFunc_dtor(InstanceDataParserFunc_dtor_Object* object)
+void InstanceDataParserFunc_dtor(InstanceDataParserFunc* object)
 {
-    void* buffer = object->buffer;
+    void* buffer = object->ValueString_pString;
     if (buffer) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, 0);
-        object->buffer = 0;
+        object->ValueString_pString = 0;
     }
 }
 }   // namespace ns_InstanceDataParserFunc_dtor
@@ -1281,9 +1281,9 @@ uint32_t QuestInstanceTextFindFunc_operator_call(uint64_t arg1, uint64_t arg2)
 // @f4 0x140576560
 namespace ns_BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
-struct PairEntry
+struct GlobalValueData
 {
-    void* first;
+    void* pGlobal;
     void* second;
 };
 
@@ -1293,12 +1293,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add(PairEntryArray* array, const PairEntry& value)
+uint32_t BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add(PairEntryArray* array, const GlobalValueData& value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
     if (index != uint32_t(-1))
-        ::new (static_cast<PairEntry*>(array->data) + index) PairEntry(value);
+        ::new (static_cast<GlobalValueData*>(array->data) + index) GlobalValueData(value);
     return index;
 }
 }   // namespace ns_BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add

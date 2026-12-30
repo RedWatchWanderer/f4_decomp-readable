@@ -2092,7 +2092,7 @@ enum NotifyControl {
     kNotifyStop = 1
 };
 
-struct UniqueIDEvent {
+struct TESUniqueIDChangeEvent {
     unsigned int uiOldBaseID;         // 0x00
     unsigned int uiNewBaseID;         // 0x04
     unsigned int uiObjectID;          // 0x08
@@ -2128,7 +2128,7 @@ struct HandlePolicy : HandlePolicyBase {
     unsigned char ucUnused[160];  // persist and remap maps
 };
 
-struct BindPolicy {
+struct ObjectBindPolicy {
     unsigned char ucUnused[216];
 };
 
@@ -2160,7 +2160,7 @@ struct TlsMarkerScope {
     ~TlsMarkerScope() { etMemContextS = iSaved; }
 };
 
-struct GameVMStub :
+struct GameVM :
     ClientVmBase,                                  // 0x00
     SaveInterfaceBase,                // 0x08
     EventSink<ScriptStatsEvent>,                   // 0x10
@@ -2170,7 +2170,7 @@ struct GameVMStub :
     EventSink<FormRemapEvent>,                  // 0x30
     EventSink<InitScriptEvent>,                   // 0x38
     EventSink<ResolveNpcEvent>,          // 0x40
-    EventSink<UniqueIDEvent>,               // 0x48
+    EventSink<TESUniqueIDChangeEvent>,               // 0x48
     SingletonStorage,                             // 0x50
     EventSourceOf<ScriptStatsEvent>                // 0x58
 {
@@ -2179,14 +2179,14 @@ struct GameVMStub :
     unsigned char ucScriptLoader[56];         // 0xF8
     unsigned char ucLogger[176];              // 0x130
     HandlePolicy kHandlePolicy;     // 0x1E0
-    BindPolicy kObjectBindPolicy;  // 0x288
+    ObjectBindPolicy kObjectBindPolicy;  // 0x288
 
-    NotifyControl ProcessEvent(const UniqueIDEvent& arEvt, EventSource<UniqueIDEvent>* apSource);
+    NotifyControl ProcessEvent(const TESUniqueIDChangeEvent& arEvt, EventSource<TESUniqueIDChangeEvent>* apSource);
 };
 
 // Handles a change of a reference's unique ID: releases the stale handle and rebinds or rewires the scripts.
 // GameVMStub::ProcessEvent  // src: PC_PDB_2019 0x1413737f0
-NotifyControl GameVMStub::ProcessEvent(const UniqueIDEvent& arEvt, EventSource<UniqueIDEvent>* apSource)
+NotifyControl GameVM::ProcessEvent(const TESUniqueIDChangeEvent& arEvt, EventSource<TESUniqueIDChangeEvent>* apSource)
 {
     TlsMarkerScope scope(18);
 
@@ -2598,7 +2598,7 @@ class ErrorLog;
 void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ErrorLog* log, ErrorText& error, int severity);
 void GameScript_ObjectBindPolicy_ResetAllScripts(void* p);
 
-class VMHost {
+class GameVM {
 public:
     void GameVM_DropAllRunningData();
     void GameVM_Revert();
@@ -2613,20 +2613,20 @@ public:
     void* unk40;
     void* unk48;
     void* unk50;
-    void* unk58;
-    void* unk60;
+    void* mLock;
+    void* pSinksA_pBuffer;
     void* unk68;
     void* unk70;
-    void* unk78;
+    void* pPendingRegistersA_pBuffer;
     void* unk80;
     void* unk88;
-    void* unk90;
+    void* pPendingUnregistersA_pBuffer;
     void* unk98;
     void* unkA0;
     void* unkA8;
-    void* unkB0;
-    void* unkB8;
-    void* unkC0;
+    void* pImpl;
+    void* pSaveLoadInterface;
+    void* pDebugInterface;
     void* unkC8;
     void* unkD0;
     void* unkD8;
@@ -2634,59 +2634,59 @@ public:
     void* unkE8;
     void* unkF0;
     void* unkF8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
-    void* unk118;
+    void* kScriptLoader_rErrorHandler;
+    void* kScriptLoader_pScriptStore;
+    void* kScriptLoader_StringTable_spScrapPages;
+    void* kScriptLoader_StringTable_spEntries;
     void* unk120;
     void* unk128;
     void* errorLog;
-    void* unk138;
-    void* unk140;
+    void* kLogger_mLock;
+    void* kLogger_pSinksA_pBuffer;
     void* unk148;
     void* unk150;
-    void* unk158;
+    void* kLogger_pPendingRegistersA_pBuffer;
     void* unk160;
     void* unk168;
-    void* unk170;
+    void* kLogger_pPendingUnregistersA_pBuffer;
     void* unk178;
     void* unk180;
     void* unk188;
-    void* unk190;
-    void* unk198;
+    void* kLogger_sLogName;
+    void* kLogger_DataLock;
     void* unk1A0;
     void* unk1A8;
     void* unk1B0;
-    void* unk1B8;
+    void* kLogger_ThreadErrors_pTerminator;
     void* unk1C0;
-    void* unk1C8;
-    void* unk1D0;
-    void* unk1D8;
+    void* kLogger_ThreadErrors_pTable;
+    void* kLogger_sLogFolder;
+    void* kLogger_pLog;
     void* unk1E0;
-    void* unk1E8;
+    void* kHandlePolicy_kPersistLock;
     void* unk1F0;
     void* unk1F8;
     void* unk200;
-    void* unk208;
+    void* kHandlePolicy_kPersistRefCount_pTerminator;
     void* unk210;
-    void* unk218;
+    void* kHandlePolicy_kPersistRefCount_pTable;
     void* unk220;
     void* unk228;
     void* unk230;
-    void* unk238;
+    void* kHandlePolicy_kQueuedPromotes_pTerminator;
     void* unk240;
-    void* unk248;
-    void* unk250;
+    void* kHandlePolicy_kQueuedPromotes_pTable;
+    void* kHandlePolicy_RemapLock;
     void* unk258;
     void* unk260;
     void* unk268;
-    void* unk270;
+    void* kHandlePolicy_ChangedFormIDs_pTerminator;
     void* unk278;
-    void* unk280;
+    void* kHandlePolicy_ChangedFormIDs_pTable;
     void* subsystem;
 };
 
-void VMHost::GameVM_Revert()
+void GameVM::GameVM_Revert()
 {
     {
         ErrorText error("Reverting game...");
@@ -2996,11 +2996,11 @@ struct CachedBufferErrorMessage : ICachedErrorMessage {
     BSFixedString sCached;
 };
 
-class ErrorLogger {
+class Logger {
 public:
     enum Severity { kInfo = 0, kWarning = 1, kError = 2 };
 };
-void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ErrorLogger* apLogger, const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(Logger* apLogger, const ICachedErrorMessage& arMessage, Logger::Severity aeSeverity);
 
 class BSStorage {
 public:
@@ -3130,7 +3130,7 @@ public:
     virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43(); virtual void V44(); virtual void V45(); virtual void V46(); virtual void V47();
     virtual void V48(); virtual void V49(); virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54(); virtual void V55();
     virtual void V56(); virtual void V57(); virtual void V58(); virtual void V59(); virtual void V60();
-    virtual void PostError(const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity);
+    virtual void PostError(const ICachedErrorMessage& arMessage, Logger::Severity aeSeverity);
 };
 
 class IVMSaveLoadInterface {
@@ -3157,7 +3157,7 @@ public:
     IVirtualMachine* pImpl;
     IVMSaveLoadInterface* pSaveLoadInterface;
     char pad0c0[0x130 - 0xc0];
-    ErrorLogger kLogger;
+    Logger kLogger;
     char pad131[0x288 - 0x131];
     char kObjectBindPolicy[0xd8];
     char pad360[0x619 - 0x360];
@@ -3170,7 +3170,7 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
 {
     MemoryContextScope scope(0x12);
     bool bsuccess = false;
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage(str_Starting_script_reload), ErrorLogger::kInfo);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage(str_Starting_script_reload), Logger::kInfo);
     uint32_t uiSucceeded = 0;
     uint32_t uiFailed = 0;
     BSStorage* pStorage = 0;
@@ -3200,12 +3200,12 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
             if (pTypeVM->ReloadType(pName)) {
                 BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), str_Reloaded_s, BSFixedString_QString(&rname));
                 IVirtualMachine* pVM = pImpl;
-                pVM->PostError(CachedBufferErrorMessage(sbuffer), ErrorLogger::kInfo);
+                pVM->PostError(CachedBufferErrorMessage(sbuffer), Logger::kInfo);
                 ++uiSucceeded;
             } else {
                 BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), str_Failed_to_reload_s, BSFixedString_QString(&rname));
                 IVirtualMachine* pVM = pImpl;
-                pVM->PostError(CachedBufferErrorMessage(sbuffer), ErrorLogger::kError);
+                pVM->PostError(CachedBufferErrorMessage(sbuffer), Logger::kError);
                 ++uiFailed;
             }
         }
@@ -3221,9 +3221,9 @@ void GameVM::ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHas
         GameVM_EndSaveLoad(this);
     delete pStorage;
     if (!bsuccess)
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage(str_Script_reload_FAILED), ErrorLogger::kError);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage(str_Script_reload_FAILED), Logger::kError);
     else
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage(str_Script_reload_SUCCESS), ErrorLogger::kInfo);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, CachedStringErrorMessage(str_Script_reload_SUCCESS), Logger::kInfo);
 
     if (apuiScriptsSucceeded)
         *apuiScriptsSucceeded = uiSucceeded;
@@ -3993,7 +3993,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -4059,7 +4059,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_83(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_83(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -4101,7 +4101,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -4167,7 +4167,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4483c9eb(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4483c9eb(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -4209,7 +4209,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -4275,7 +4275,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4b1b5559(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4b1b5559(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -4317,7 +4317,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -4383,7 +4383,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_70e12aa8(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_70e12aa8(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -4425,7 +4425,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -4491,7 +4491,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ad1e7e20(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ad1e7e20(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);

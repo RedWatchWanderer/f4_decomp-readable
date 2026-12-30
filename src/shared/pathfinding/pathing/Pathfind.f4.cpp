@@ -143,31 +143,31 @@ template<class T> struct NiPointer {
     T* object;
 };
 
-struct PathQuery {
-    NiPoint3 point;
+struct BSPathingLocation {
+    NiPoint3 Location;
     uint8_t unk0c[0x24];
 };
 
-void BSPathingLocation_ctor_BSTSmartPointer(PathQuery* query, void* start, void* end);
-bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(PathQuery* query, void* filter);
-bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(PathQuery* query, NiRefObject** result, uint32_t* extra);
-void BSPathingLocation_dtor(PathQuery* query);
+void BSPathingLocation_ctor_BSTSmartPointer(BSPathingLocation* query, void* start, void* end);
+bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(BSPathingLocation* query, void* filter);
+bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(BSPathingLocation* query, NiRefObject** result, uint32_t* extra);
+void BSPathingLocation_dtor(BSPathingLocation* query);
 
-struct PathFinder {
+struct Pathing {
     bool Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(void* end, void* start, void* filter, NiPoint3* point);
 };
 
 // Finds a point on the path between start and end.
-bool PathFinder::Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(void* end, void* start, void* filter, NiPoint3* point) {
+bool Pathing::Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(void* end, void* start, void* filter, NiPoint3* point) {
     bool found = false;
-    PathQuery query;
+    BSPathingLocation query;
     BSPathingLocation_ctor_BSTSmartPointer(&query, start, end);
     if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&query, filter)) {
         uint32_t extra;
         NiPointer<NiRefObject> result;
         result.object = 0;
         if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&query, &result.object, &extra)) {
-            *point = query.point;
+            *point = query.Location;
             found = true;
         }
     }

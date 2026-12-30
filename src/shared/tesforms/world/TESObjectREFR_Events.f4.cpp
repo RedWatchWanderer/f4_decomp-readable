@@ -603,10 +603,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -614,14 +614,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -669,10 +669,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -680,14 +680,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -736,10 +736,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -747,14 +747,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -803,10 +803,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -814,14 +814,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -870,10 +870,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -881,14 +881,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -937,10 +937,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -948,14 +948,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -1089,10 +1089,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -1100,14 +1100,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -1154,10 +1154,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -1165,14 +1165,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -1220,10 +1220,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -1231,14 +1231,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -1300,10 +1300,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -1311,14 +1311,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -1365,10 +1365,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -1376,14 +1376,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -1430,10 +1430,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -1441,14 +1441,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -1495,10 +1495,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -1506,14 +1506,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -1560,10 +1560,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -1571,14 +1571,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -1625,10 +1625,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -1636,14 +1636,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();
@@ -1690,10 +1690,10 @@ struct RefCounted
     }
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint64_t field_00;
-    uint64_t field_08;
+    uint64_t SourceFiles;
     uint64_t field_10;
     uint64_t field_18;
     RefCounted base;
@@ -1701,14 +1701,14 @@ struct Object
 
 struct ObjectRef
 {
-    Object* pointer;
+    TESObjectREFR* pointer;
 
     ObjectRef(const ObjectRef& other) : pointer(other.pointer)
     {
         Attach(other.pointer);
     }
 
-    void Attach(Object* object)
+    void Attach(TESObjectREFR* object)
     {
         if (object)
             object->base.AddRef();

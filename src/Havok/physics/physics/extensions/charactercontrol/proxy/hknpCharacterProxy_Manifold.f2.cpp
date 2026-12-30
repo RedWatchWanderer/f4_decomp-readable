@@ -2,12 +2,12 @@
 #include "f4_common.h"
 
 // @f4 0x141a8b890
-struct Candidate {
+struct Contact {
     uint8_t unk00[0x40];
 };
 
 struct CandidateList {
-    Candidate* data;
+    Contact* data;
     int32_t count;
 };
 
@@ -16,7 +16,7 @@ struct Context {
     int32_t limit;
 };
 
-float hknpCharacterProxyInternals_compareContacts(void* a, Context* context, Candidate* candidate);
+float hknpCharacterProxyInternals_compareContacts(void* a, Context* context, Contact* candidate);
 
 int32_t hknpCharacterProxyInternals_findContact(void* a, Context* context, CandidateList* list, float threshold)
 {
@@ -27,7 +27,7 @@ int32_t hknpCharacterProxyInternals_findContact(void* a, Context* context, Candi
         int32_t i = 0;
         while (i < list->count)
         {
-            Candidate* candidate = &list->data[i];
+            Contact* candidate = &list->data[i];
             float value = hknpCharacterProxyInternals_compareContacts(a, context, candidate);
             if (value < bestValue)
             {

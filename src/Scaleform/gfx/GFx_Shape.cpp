@@ -27,7 +27,7 @@ Object* Scaleform_GFx_PathAllocator_ctor(Object* apArg1, unsigned short apArg2)
 namespace ns_Scaleform_GFx_PathAllocator_dtor {
 class Manager;
 
-struct List
+struct PathAllocator
 {
     void* head;
     void* unk08;
@@ -54,7 +54,7 @@ public:
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_PathAllocator_dtor(List* list)
+void Scaleform_GFx_PathAllocator_dtor(PathAllocator* list)
 {
     void* item = list->head;
     if (item != 0)

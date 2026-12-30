@@ -68,7 +68,7 @@ bool NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_IsEqual(NiOb
 }
 
 // @f4 0x141c37470
-struct Spline {
+struct NiBSplineData {
     void NiBSplineData_GetCompactedValueDegree3(float time,float* output,int dimension,void* data,unsigned int start,float bias,float multiplier);
 };
 struct Interpolator {
@@ -77,7 +77,7 @@ struct Interpolator {
     float lastTime;
     int field14;
     float startTime,endTime;
-    Spline* spline;
+    NiBSplineData* spline;
     void* controlData;
     float cached;
     unsigned int startIndex;

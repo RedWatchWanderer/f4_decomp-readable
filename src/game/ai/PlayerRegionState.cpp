@@ -109,7 +109,7 @@ public:
 class TableVisitor;
 
 // A BSTArray of 16-byte entries.
-class TableEntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+class Data : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     // Calls the visitor on each entry until it asks to stop. The game keeps no unwind state across this call,
     // so it is declared as not throwing.
@@ -118,18 +118,18 @@ public:
 
 // src: reasoned name. An object that keeps a BSTArray of 16-byte entries at +0x18 behind a reader/writer lock
 // at +0x68 (the same shape as the locked entry list of the 0x140510000 block, other offsets).
-class LockedEntryTable {
+class PlayerRegionState {
 public:
     void PlayerRegionState_GetRegionSoundsCopy(TableVisitor& visitor);
 
     char unk00[0x18];
-    TableEntryArray entries;  // 18
+    Data entries;  // 18
     char unk30[0x38];
     BSReadWriteLock lock;     // 68
 };
 
 // Visits every entry while holding the read lock.
-void LockedEntryTable::PlayerRegionState_GetRegionSoundsCopy(TableVisitor& visitor)
+void PlayerRegionState::PlayerRegionState_GetRegionSoundsCopy(TableVisitor& visitor)
 {
     BSAutoReadLock locker(&lock);
     entries.BSTArray_CopyTo_TESRegionSound(visitor);

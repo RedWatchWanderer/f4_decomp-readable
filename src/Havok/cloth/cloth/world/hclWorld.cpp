@@ -33,16 +33,16 @@ FlagByte* hclWorld_Options_ctor(FlagByte* self)
 // @f4 0x141dcf0e0
 namespace ns_hclWorld_registerWithJobQueue {
 
-struct HookState {
-    void* target;
-    uint32_t mode;
-    void* handler;
-    void* context;
+struct hkJobHandlerFuncs {
+    void* m_processJobFuncs;
+    uint32_t m_numProcessJobFuncs;
+    void* m_popJobFunc;
+    void* m_finishJobFunc;
 };
 
 union Storage {
     MessageObject object;
-    HookState state;
+    hkJobHandlerFuncs state;
 };
 
 extern uint32_t str_Passing_NULL_job_queue_to_hclWorld_regis;
@@ -57,7 +57,7 @@ void hkErrStream_dtor(MessageObject* obj);
 void popClothJob();
 void hclFullClothJobCpu();
 void hclOperatorSequenceJobCpu();
-void hkJobQueue_registerJobHandler(void* arg, uint32_t size, HookState state);
+void hkJobQueue_registerJobHandler(void* arg, uint32_t size, hkJobHandlerFuncs state);
 
 void hclWorld_registerWithJobQueue(void* arg)
 {
@@ -70,10 +70,10 @@ void hclWorld_registerWithJobQueue(void* arg)
         hkError_messageWarning(0x7ffecf64, buffer, "World\\hclWorld.cpp", 0x79);
         hkErrStream_dtor(&storage.object);
     } else {
-        storage.state.mode = 2;
-        storage.state.context = &finishClothJob;
-        storage.state.handler = popClothJob;
-        storage.state.target = &s_clothProcessFuncs;
+        storage.state.m_numProcessJobFuncs = 2;
+        storage.state.m_finishJobFunc = &finishClothJob;
+        storage.state.m_popJobFunc = popClothJob;
+        storage.state.m_processJobFuncs = &s_clothProcessFuncs;
 
         s_clothProcessFuncs = hclFullClothJobCpu;
         s_clothProcessFuncs_1 = hclOperatorSequenceJobCpu;
@@ -254,10 +254,10 @@ public:
 	virtual void objectAdded(hkReferencedObject* a_object);
 };
 
-class hkObjectSet
+class hclWorld
 {
 public:
-	virtual ~hkObjectSet();
+	virtual ~hclWorld();
 
 	void hclWorld_registerWorldCollidable(hkReferencedObject* a_object);
 
@@ -270,7 +270,7 @@ public:
 	hkArray<hkObjectListener*> m_listeners;  // 40
 };
 
-void hkObjectSet::hclWorld_registerWorldCollidable(hkReferencedObject* a_object)
+void hclWorld::hclWorld_registerWorldCollidable(hkReferencedObject* a_object)
 {
 	if (m_objects.indexOf(a_object) >= 0) {
 		return;
@@ -287,8 +287,8 @@ void hkObjectSet::hclWorld_registerWorldCollidable(hkReferencedObject* a_object)
 namespace ns_hclWorld_unregisterWorldCollidable {
 // A reference-counted object: the word at 08 holds the reference count (low half) and the memory size (high half);
 // objects with no memory size are not counted.
-struct CountedEntry {
-    virtual ~CountedEntry();
+struct hclCollidable {
+    virtual ~hclCollidable();
     virtual void unk08();
     virtual void unk10();
     virtual void DeleteThis();  // 18
@@ -327,8 +327,8 @@ struct EntryListener {
     virtual ~EntryListener();
     virtual void unk08();
     virtual void unk10();
-    virtual void OnEntryAdded(CountedEntry* entry);    // 18
-    virtual void OnEntryRemoved(CountedEntry* entry);  // 20
+    virtual void OnEntryAdded(hclCollidable* entry);    // 18
+    virtual void OnEntryRemoved(hclCollidable* entry);  // 20
 };
 
 // A growable array: data, size, and the capacity with two flag bits on top.
@@ -370,21 +370,21 @@ struct PointerArray {
     }
 };
 
-struct EntryOwner {
+struct hclWorld {
     void* unk00;                            // 00
     void* unk08;                            // 08
     void* unk10;                            // 10
     void* unk18;                            // 18
-    PointerArray<CountedEntry*> entries;    // 20
+    PointerArray<hclCollidable*> entries;    // 20
     void* unk30;                            // 30
     void* unk38;                            // 38
     PointerArray<EntryListener*> listeners; // 40
 
-    void hclWorld_unregisterWorldCollidable(CountedEntry* entry);
+    void hclWorld_unregisterWorldCollidable(hclCollidable* entry);
 };
 
 // Drops the entry (the last one takes its slot), tells every listener, then releases the owner's reference.
-void EntryOwner::hclWorld_unregisterWorldCollidable(CountedEntry* entry)
+void hclWorld::hclWorld_unregisterWorldCollidable(hclCollidable* entry)
 {
     int32_t index = entries.IndexOf(entry);
     if (index >= 0) {
@@ -401,7 +401,7 @@ void EntryOwner::hclWorld_unregisterWorldCollidable(CountedEntry* entry)
 namespace ns_hclWorld_addClothJobs {
 struct Object;
 struct Object2;
-struct Object3;
+struct hclWorld;
 struct Object4;
 
 struct Object
@@ -420,7 +420,7 @@ struct Object2
     unsigned char m10;
 };
 
-struct Object3
+struct hclWorld
 {
     uint8_t pad0[0x40];
     void* m40;
@@ -444,10 +444,10 @@ extern unsigned char str_TtPre_Simulation_Callbacks[];
 extern unsigned char str_TtInitialize_Step[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-void hclWorld_allocateBuffers(Object3*, void*, int);
-void hclWorld_fullClothInitStep(Object3*, void*, float, bool, void*, void*);
+void hclWorld_allocateBuffers(hclWorld*, void*, int);
+void hclWorld_fullClothInitStep(hclWorld*, void*, float, bool, void*, void*);
 
-void hclWorld_addClothJobs(Object3* apArg1, void* apArg2, int apArg3, float apArg4, void* apArg5, void* apArg6)
+void hclWorld_addClothJobs(hclWorld* apArg1, void* apArg2, int apArg3, float apArg4, void* apArg5, void* apArg6)
 {
     Object* result = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -565,29 +565,29 @@ static inline void AddTraceMid(const char* name)
     }
 }
 
-struct HclWorld;
+struct hclWorld;
 
-struct Job
+struct hclWorldListener
 {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28(HclWorld* world, float value);
+    virtual void unk28(hclWorld* world, float value);
 };
 
-struct HclWorld
+struct hclWorld
 {
     uint8_t unk00[0x40];
-    Job** jobs;
+    hclWorldListener** jobs;
     int32_t jobCount;
 };
 
-extern "C" void hclWorld_allocateBuffers(HclWorld* world, void* context, int32_t count);
-extern "C" void hclWorld_fullClothInitStep(HclWorld* world, void* queue, float value, bool flag, void* context, void* array);
+extern "C" void hclWorld_allocateBuffers(hclWorld* world, void* context, int32_t count);
+extern "C" void hclWorld_fullClothInitStep(hclWorld* world, void* queue, float value, bool flag, void* context, void* array);
 
-void hclWorld_addValidClothJobs(HclWorld* world, void* queue, int32_t count, float value, void* context)
+void hclWorld_addValidClothJobs(hclWorld* world, void* queue, int32_t count, float value, void* context)
 {
     AddTrace(str_TtAdd_Cloth_Jobs);
     hclWorld_allocateBuffers(world, context, count);
@@ -827,7 +827,7 @@ struct PushArray {
     uint32_t capacity;
 };
 
-struct Owner {
+struct hclWorld {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -842,7 +842,7 @@ struct Owner {
 extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
 extern "C" char hkContainerHeapAllocator_s_alloc;
 
-void hclWorld_addWorldListener(Owner* self, void* value) {
+void hclWorld_addWorldListener(hclWorld* self, void* value) {
     PushArray* arr = &self->arr;
     if (arr->count == (int32_t)(arr->capacity & 0x3fffffff)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
@@ -859,7 +859,7 @@ extern "C" char hkContainerHeapAllocator_s_alloc[];
 
 // A key object with a 16-bit reference count beside a flag word.
 // src: reasoned name
-struct Entry
+struct hclAction
 {
     char pad0[8];
     volatile long m_uiRefAndFlags;  // +0x08 (low 16 bits are the count)
@@ -868,13 +868,13 @@ struct Entry
 // A counted array of entries.  src: reasoned name
 struct EntryArray
 {
-    Entry** m_pData;            // +0x00
+    hclAction** m_pData;            // +0x00
     int m_iCount;               // +0x08
     unsigned int m_uiCapacity;  // +0x0C (low 30 bits are the capacity)
 };
 
 // The owner of the array.  src: reasoned name
-struct ArrayOwner
+struct hclWorld
 {
     char pad0[0x30];
     EntryArray m_array;  // +0x30
@@ -895,7 +895,7 @@ static __forceinline void AddRef16(volatile long* aValue)
 
 // Keeps the entry alive and appends it to the owner's array.
 // src: reasoned name
-void hclWorld_addAction(ArrayOwner* self, Entry* aEntry)
+void hclWorld_addAction(hclWorld* self, hclAction* aEntry)
 {
     if (*(unsigned short*)((char*)aEntry + 0x0A) != 0)
         AddRef16(&aEntry->m_uiRefAndFlags);
@@ -983,13 +983,13 @@ struct hclWorldListener;
 struct hclClothState;
 
 // The table that owns the cloth states of one instance.
-struct hclClothStateTable {
+struct hclClothData {
     char m_padding[0x58];
-    hclClothState* const* m_states;
+    hclClothState* const* m_clothStateDatas_m_data;
 };
 
 struct hclClothInstance : hkReferencedObject {
-    hclClothStateTable* m_stateTable;          // 0x10
+    hclClothData* m_stateTable;          // 0x10
     int m_stateIndex;                          // 0x18
     int m_padding0;                            // 0x1c
     char m_padding1[0x10];                     // 0x20
@@ -1011,23 +1011,23 @@ struct hclWorld : hkReferencedObject {
 };
 
 // One entry of a state's action list: an index into the instance's action array.
-struct hclActionIndex {
+struct BufferAccess {
     int m_index;
     int m_padding[3];
 };
 
 // One entry of a state's listener list: an index into the instance's listener array.
-struct hclListenerIndex {
+struct TransformSetAccess {
     int m_index;
     int m_padding[7];
 };
 
 struct hclClothState {
     char m_padding0[0x28];
-    hclActionIndex const* m_actionIndices;     // 0x28
+    BufferAccess const* m_actionIndices;     // 0x28
     int m_numActionIndices;                    // 0x30
     int m_padding1;                            // 0x34
-    hclListenerIndex const* m_listenerIndices; // 0x38
+    TransformSetAccess const* m_listenerIndices; // 0x38
     int m_numListenerIndices;                  // 0x40
     int m_padding2;                            // 0x44
 };
@@ -1059,7 +1059,7 @@ void hclWorld::triggerPostStepNotifications() const
     for (int i = 0; i < m_clothInstances.m_size; ++i)
     {
         const hclClothInstance* instance = m_clothInstances.m_data[i];
-        const hclClothState* state = instance->m_stateTable->m_states[instance->m_stateIndex];
+        const hclClothState* state = instance->m_stateTable->m_clothStateDatas_m_data[instance->m_stateIndex];
         for (int a = 0; a < state->m_numActionIndices; ++a)
         {
             char result;
@@ -1076,7 +1076,7 @@ void hclWorld::triggerPostStepNotifications() const
 
 // @f4 0x141dd0240
 namespace ns_hclWorld_firePostSimulateCallback {
-struct ListenerBase {
+struct hclWorldListener {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1086,7 +1086,7 @@ struct ListenerBase {
     virtual void unk30(void* sender, float value);
 };
 
-struct Dispatcher {
+struct hclWorld {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1095,14 +1095,14 @@ struct Dispatcher {
     uint64_t unk28;
     uint64_t field30;
     uint64_t unk38;
-    ListenerBase** listeners;
+    hclWorldListener** listeners;
     int32_t listenerCount;
 };
 
-void hclWorld_firePostSimulateCallback(Dispatcher* dispatcher, float value)
+void hclWorld_firePostSimulateCallback(hclWorld* dispatcher, float value)
 {
     for (int32_t i = 0; i < dispatcher->listenerCount; ++i) {
-        ListenerBase* listener = dispatcher->listeners[i];
+        hclWorldListener* listener = dispatcher->listeners[i];
         listener->unk30(dispatcher, value);
     }
 }
@@ -1113,7 +1113,7 @@ namespace ns_hclWorld_getNextAvailableBuffer {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
-struct Pool
+struct hclWorld
 {
     char pad00[0x50];
     void** items;               // 0x50
@@ -1124,7 +1124,7 @@ struct Pool
     char lock[0x28];            // 0x70
 };
 
-void* hclWorld_getNextAvailableBuffer(Pool* pool)
+void* hclWorld_getNextAvailableBuffer(hclWorld* pool)
 {
     EnterCriticalSection(pool->lock);
     int i = 0;
@@ -1475,12 +1475,12 @@ void hclWorld::_fullClothInitStep(hkJobQueue* jobQueue, hkReal timestep, bool on
 
 // @f4 0x141dd0940
 namespace ns_hclWorld_calcBufferStrategy {
-struct Element;
-struct World;
-struct Group;
-struct LocalA;
+struct hclClothInstance;
+struct hclWorld;
+struct hclClothState;
+struct hclClothData;
 
-struct Item2
+struct hclBuffer
 {
     virtual void unk00();
     virtual void unk08();
@@ -1489,31 +1489,31 @@ struct Item2
     virtual uint32_t unk20();
 };
 
-struct Element
+struct hclClothInstance
 {
     uint8_t unk00[0x10];
-    LocalA* a;
-    int32_t aIndex;
+    hclClothData* m_clothData;
+    int32_t m_currentState;
     uint8_t unk1c[0x14];
-    Item2** b;
+    hclBuffer** m_buffers_m_data;
 };
 
-struct GroupEntry
+struct BufferAccess
 {
-    int32_t index;
+    int32_t m_bufferIndex;
     uint8_t unk04[0xc];
 };
 
-struct Group
+struct hclClothState
 {
     uint8_t unk00[0x18];
-    int32_t* firstIndices;
-    int32_t firstCount;
-    GroupEntry* secondEntries;
-    int32_t secondCount;
+    int32_t* m_operators_m_data;
+    int32_t m_operators_m_size;
+    BufferAccess* m_usedBuffers_m_data;
+    int32_t m_usedBuffers_m_size;
 };
 
-struct Item
+struct hclOperator
 {
     virtual void unk00();
     virtual void unk08();
@@ -1524,50 +1524,50 @@ struct Item
     virtual void unk30();
     virtual void unk38();
     virtual void unk40();
-    virtual uint32_t unk48(const World* world, Element* element);
+    virtual uint32_t unk48(const hclWorld* world, hclClothInstance* element);
     virtual void unk50();
-    virtual uint32_t unk58(Element* element);
+    virtual uint32_t unk58(hclClothInstance* element);
 };
 
-struct LocalA
+struct hclClothData
 {
     uint8_t unk00[0x48];
-    Item** itemTable;
+    hclOperator** m_operators_m_data;
     uint8_t unk50[0x8];
-    Group** groupTable;
+    hclClothState** m_clothStateDatas_m_data;
 };
 
-struct World
+struct hclWorld
 {
     uint8_t unk00[0x10];
-    Element** elements;
-    int32_t count;
+    hclClothInstance** m_clothInstances_m_data;
+    int32_t m_clothInstances_m_size;
 };
 
-void hclWorld_calcBufferStrategy(const World* world, int factor, bool& overflow, uint32_t& total)
+void hclWorld_calcBufferStrategy(const hclWorld* world, int factor, bool& overflow, uint32_t& total)
 {
     uint32_t maxValue = 0;
     uint32_t* totalPtr = &total;
     bool* overflowPtr = &overflow;
     *totalPtr = maxValue;
-    for (int32_t i = 0; i < world->count; ++i)
+    for (int32_t i = 0; i < world->m_clothInstances_m_size; ++i)
     {
         uint32_t maxItem = 0;
         uint32_t sum = 0;
-        Element* element = world->elements[i];
-        Group* group = element->a->groupTable[element->aIndex];
-        for (int32_t j = 0; j < group->firstCount; ++j)
+        hclClothInstance* element = world->m_clothInstances_m_data[i];
+        hclClothState* group = element->m_clothData->m_clothStateDatas_m_data[element->m_currentState];
+        for (int32_t j = 0; j < group->m_operators_m_size; ++j)
         {
-            Item* item = element->a->itemTable[group->firstIndices[j]];
+            hclOperator* item = element->m_clothData->m_operators_m_data[group->m_operators_m_data[j]];
             uint32_t value = item->unk58(element);
             if (value > maxItem)
                 maxItem = value;
             sum += item->unk48(world, element);
         }
         sum += maxItem;
-        for (int32_t k = 0; k < group->secondCount; ++k)
+        for (int32_t k = 0; k < group->m_usedBuffers_m_size; ++k)
         {
-            Item2* item2 = element->b[group->secondEntries[k].index];
+            hclBuffer* item2 = element->m_buffers_m_data[group->m_usedBuffers_m_data[k].m_bufferIndex];
             if (item2)
                 sum += item2->unk20();
         }
@@ -1786,7 +1786,7 @@ void* hclWorldListener_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141dd13a0
 namespace ns_hkArrayBase_hclClothInstance_clearAndDeallocate {
 typedef void* Element;
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -1797,10 +1797,10 @@ struct Array {
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hclClothInstance_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclClothInstance_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclClothInstance_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hclClothInstance_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
         allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
@@ -1811,7 +1811,7 @@ void Array::hkArrayBase_hclClothInstance_clearAndDeallocate(Allocator& allocator
 
 // @f4 0x141dd1400
 namespace ns_hkArrayBase_hclWorldListener_clearAndDeallocate {
-class Allocator
+class hkMemoryAllocator
 {
 public:
     virtual void Method0();
@@ -1828,7 +1828,7 @@ struct ArrayStorage
     int capacity;
 };
 
-void hkArrayBase_hclWorldListener_clearAndDeallocate(ArrayStorage *array, Allocator *allocator)
+void hkArrayBase_hclWorldListener_clearAndDeallocate(ArrayStorage *array, hkMemoryAllocator *allocator)
 {
     int capacity = array->capacity;
     array->size = 0;
@@ -1844,7 +1844,7 @@ void hkArrayBase_hclWorldListener_clearAndDeallocate(ArrayStorage *array, Alloca
 namespace ns_hkArrayBase_hclAction_clearAndDeallocate {
 typedef void* Element;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -1857,10 +1857,10 @@ struct Array
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hclAction_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclAction_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclAction_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hclAction_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
@@ -1873,7 +1873,7 @@ void Array::hkArrayBase_hclAction_clearAndDeallocate(Allocator& allocator)
 // @f4 0x141dd14c0
 namespace ns_hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld {
 typedef void* Element;
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -1884,10 +1884,10 @@ struct Array {
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld(Allocator& allocator);
+    void hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld(Allocator& allocator) {
+void Array::hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
         allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
@@ -1985,7 +1985,7 @@ struct hkMemoryAllocator;
 void hkArrayUtil_reserveMore(hkMemoryAllocator* a_allocator, void* a_array, int a_elementSize);
 
 // A 64-byte item of four SIMD vectors (a 4x4 matrix or transform).
-struct Matrix4 {
+struct hclFullClothJob {
     __m128 m_col0;
     __m128 m_col1;
     __m128 m_col2;
@@ -1998,19 +1998,19 @@ struct Matrix4Array {
 
     int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
 
-    void hkArrayBase_hclFullClothJob_pushBack(hkMemoryAllocator& a_allocator, const Matrix4& a_item);
+    void hkArrayBase_hclFullClothJob_pushBack(hkMemoryAllocator& a_allocator, const hclFullClothJob& a_item);
 
-    Matrix4* m_data;  // 00
+    hclFullClothJob* m_data;  // 00
     int m_size;                 // 08
     int m_capacityAndFlags;     // 0C
 };
 
 // Appends a copy of a_item, growing the storage through the allocator first when the array is full.
-void Matrix4Array::hkArrayBase_hclFullClothJob_pushBack(hkMemoryAllocator& a_allocator, const Matrix4& a_item)
+void Matrix4Array::hkArrayBase_hclFullClothJob_pushBack(hkMemoryAllocator& a_allocator, const hclFullClothJob& a_item)
 {
     if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(&a_allocator, this, sizeof(Matrix4));
-    new (m_data + m_size) Matrix4(a_item);
+        hkArrayUtil_reserveMore(&a_allocator, this, sizeof(hclFullClothJob));
+    new (m_data + m_size) hclFullClothJob(a_item);
     m_size++;
 }
 }   // namespace ns_hkArrayBase_hclFullClothJob_pushBack

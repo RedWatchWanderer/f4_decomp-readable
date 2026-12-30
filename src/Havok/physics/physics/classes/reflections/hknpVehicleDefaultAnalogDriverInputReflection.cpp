@@ -88,16 +88,16 @@ void* getVtablehknpVehicleDriverInputAnalogStatus()
 
 // @f4 0x141e07f70
 namespace ns_hknpVehicleDefaultAnalogDriverInput_ctor {
-struct Object;
+struct hknpVehicleDefaultAnalogDriverInput;
 
-struct Object
+struct hknpVehicleDefaultAnalogDriverInput
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleDefaultAnalogDriverInput_vftable[];
 
-Object* hknpVehicleDefaultAnalogDriverInput_ctor(Object* apArg1)
+hknpVehicleDefaultAnalogDriverInput* hknpVehicleDefaultAnalogDriverInput_ctor(hknpVehicleDefaultAnalogDriverInput* apArg1)
 {
     apArg1->m0 = hknpVehicleDefaultAnalogDriverInput_vftable;
     return apArg1;
@@ -106,16 +106,16 @@ Object* hknpVehicleDefaultAnalogDriverInput_ctor(Object* apArg1)
 
 // @f4 0x141e07f80
 namespace ns_hknpVehicleDriverInput_ctor {
-struct Object;
+struct hknpVehicleDriverInput;
 
-struct Object
+struct hknpVehicleDriverInput
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleDriverInput_vftable[];
 
-Object* hknpVehicleDriverInput_ctor(Object* apArg1)
+hknpVehicleDriverInput* hknpVehicleDriverInput_ctor(hknpVehicleDriverInput* apArg1)
 {
     apArg1->m0 = hknpVehicleDriverInput_vftable;
     return apArg1;
@@ -124,16 +124,16 @@ Object* hknpVehicleDriverInput_ctor(Object* apArg1)
 
 // @f4 0x141e07f90
 namespace ns_hknpVehicleDriverInputAnalogStatus_ctor {
-struct Object;
+struct hknpVehicleDriverInputAnalogStatus;
 
-struct Object
+struct hknpVehicleDriverInputAnalogStatus
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleDriverInputAnalogStatus_vftable[];
 
-Object* hknpVehicleDriverInputAnalogStatus_ctor(Object* apArg1)
+hknpVehicleDriverInputAnalogStatus* hknpVehicleDriverInputAnalogStatus_ctor(hknpVehicleDriverInputAnalogStatus* apArg1)
 {
     apArg1->m0 = hknpVehicleDriverInputAnalogStatus_vftable;
     return apArg1;
@@ -142,16 +142,16 @@ Object* hknpVehicleDriverInputAnalogStatus_ctor(Object* apArg1)
 
 // @f4 0x141e07fa0
 namespace ns_hknpVehicleDriverInputStatus_ctor {
-struct Object;
+struct hknpVehicleDriverInputStatus;
 
-struct Object
+struct hknpVehicleDriverInputStatus
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleDriverInputStatus_vftable[];
 
-Object* hknpVehicleDriverInputStatus_ctor(Object* apArg1)
+hknpVehicleDriverInputStatus* hknpVehicleDriverInputStatus_ctor(hknpVehicleDriverInputStatus* apArg1)
 {
     apArg1->m0 = hknpVehicleDriverInputStatus_vftable;
     return apArg1;
@@ -160,16 +160,16 @@ Object* hknpVehicleDriverInputStatus_ctor(Object* apArg1)
 
 // @f4 0x141e07fb0
 namespace ns_hknpVehicleDefaultAnalogDriverInput_dtor {
-struct Object;
+struct hknpVehicleDefaultAnalogDriverInput;
 
-struct Object
+struct hknpVehicleDefaultAnalogDriverInput
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpVehicleDefaultAnalogDriverInput_dtor(Object* apArg1)
+void* hknpVehicleDefaultAnalogDriverInput_dtor(hknpVehicleDefaultAnalogDriverInput* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -178,16 +178,16 @@ void* hknpVehicleDefaultAnalogDriverInput_dtor(Object* apArg1)
 
 // @f4 0x141e07fc0
 namespace ns_hknpVehicleDriverInput_dtor {
-struct Object;
+struct hknpVehicleDriverInput;
 
-struct Object
+struct hknpVehicleDriverInput
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpVehicleDriverInput_dtor(Object* apArg1)
+void* hknpVehicleDriverInput_dtor(hknpVehicleDriverInput* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -196,16 +196,16 @@ void* hknpVehicleDriverInput_dtor(Object* apArg1)
 
 // @f4 0x141e07fd0
 namespace ns_hknpVehicleDriverInputAnalogStatus_dtor {
-struct Object;
+struct hknpVehicleDriverInputAnalogStatus;
 
-struct Object
+struct hknpVehicleDriverInputAnalogStatus
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpVehicleDriverInputAnalogStatus_dtor(Object* apArg1)
+void* hknpVehicleDriverInputAnalogStatus_dtor(hknpVehicleDriverInputAnalogStatus* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -214,16 +214,16 @@ void* hknpVehicleDriverInputAnalogStatus_dtor(Object* apArg1)
 
 // @f4 0x141e07fe0
 namespace ns_hknpVehicleDriverInputStatus_dtor {
-struct Object;
+struct hknpVehicleDriverInputStatus;
 
-struct Object
+struct hknpVehicleDriverInputStatus
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpVehicleDriverInputStatus_dtor(Object* apArg1)
+void* hknpVehicleDriverInputStatus_dtor(hknpVehicleDriverInputStatus* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

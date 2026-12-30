@@ -112,12 +112,12 @@ public:
     float fSpeed, fDecel, fMoveDecel, fAngleAccel;
 };
 
-class AvoidNodesPtr
+class BSPathingRestrictions
 {
 public:
-    AvoidNodesPtr(BSPathingAvoidNodeArray* apNodes) : pPtr(apNodes) { if (pPtr) pPtr->IncRef(); }
-    ~AvoidNodesPtr() { if (pPtr) pPtr->DecRef(); }
-    AvoidNodesPtr& operator=(const AvoidNodesPtr& arOther)
+    BSPathingRestrictions(BSPathingAvoidNodeArray* apNodes) : pPtr(apNodes) { if (pPtr) pPtr->IncRef(); }
+    ~BSPathingRestrictions() { if (pPtr) pPtr->DecRef(); }
+    BSPathingRestrictions& operator=(const BSPathingRestrictions& arOther)
     {
         if (pPtr != arOther.pPtr) {
             BSPathingAvoidNodeArray* pold = pPtr;
@@ -166,7 +166,7 @@ public:
     char pad88[4];
     float fGoalRadius;                 // 0x8c
     char pad90[8];
-    AvoidNodesPtr spAvoid; // 0x98
+    BSPathingRestrictions spAvoid; // 0x98
     char padA0[0x10];
     float fRoadPenalty;                // 0xb0
     char padB4[6];
@@ -436,7 +436,7 @@ void ActorMover::BuildRequest(Actor* apActor, const BSTSmartPointer<BSPathingReq
                 ActorMover_AddFurnitureExitOptionalPathStarts(apActor, aspRequest, abWalkingExitsOnly);
         }
     }
-    aspRequest->spAvoid = AvoidNodesPtr(apAvoidNodes);
+    aspRequest->spAvoid = BSPathingRestrictions(apAvoidNodes);
     BSTSmartPointer<MovementParameters, BSTSmartPointerIntrusiveRefCount> spParams(new MovementParameters(Actor_GetNormalizedSpeedFromMoveMode(apActor, false, false), Actor_GetNormalizedAcceleration(apActor), Actor_GetNormalizedDeceleration(apActor), Actor_GetNormalizedAngleAcceleration(apActor)));
     aspRequest->spMoveParams = spParams;
     if (TestBoolFlag(apActor->uiFlags, 1)) {

@@ -136,27 +136,27 @@ uint32_t BGSProcedureFlightGrab::GetNumParamsExpected()
 
 // @f4 0x1406d8880
 namespace ns_BGSProcedureFlightGrab_InitActorLocation {
-struct Object;
-struct Object2;
+struct BGSVisitProceduresInitActorLocation;
+struct BGSProcessContext;
 struct Object3;
 struct Object4;
-struct Object5;
+struct BGSProcessParams;
 struct Object6;
-struct Object7;
+struct Actor;
 struct Object8;
 struct Object9;
 
-struct Object
+struct BGSVisitProceduresInitActorLocation
 {
     uint8_t pad0[0x1f];
-    unsigned char m1f; // +0x1f
-    unsigned char m20; // +0x20
+    unsigned char bLookingForSafePos; // +0x1f
+    unsigned char bAllowMovingToSafePos; // +0x20
 };
 
-struct Object2
+struct BGSProcessContext
 {
-    Object5* m0; // +0x0
-    Object3* m8; // +0x8
+    BGSProcessParams* m0; // +0x0
+    Object3* rExecState; // +0x8
 };
 
 struct Object3
@@ -175,9 +175,9 @@ struct Object4
     float md8; // +0xd8
 };
 
-struct Object5
+struct BGSProcessParams
 {
-    Object7* m0; // +0x0
+    Actor* m0; // +0x0
 };
 
 struct Object6
@@ -188,7 +188,7 @@ struct Object6
     void* mb8; // +0xb8
 };
 
-struct Object7
+struct Actor
 {
     virtual void vf1();
     virtual void vf0();
@@ -418,20 +418,20 @@ void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitiv
 void* TESObjectREFR_SetLocationOnReference(void*, void*);
 void* TESObjectREFR_MoveRefToNewSpace(void*, void*, void*);
 void* TESObjectREFR_GetWorldSpace(void*);
-void* BGSProcedureFlightGrab_UpdateExecState(void*, Object2*, Object*);
+void* BGSProcedureFlightGrab_UpdateExecState(void*, BGSProcessContext*, BGSVisitProceduresInitActorLocation*);
 void* TaskQueueInterface_QueueActorSetPosition(void*, void*, void*, void*, float, unsigned char, unsigned char);
 void* Actor_StartFlight(void*, int);
 
-void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, Object2* apArg2, Object* apArg3)
+void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* apArg2, BGSVisitProceduresInitActorLocation* apArg3)
 {
     Object4* tmp;
     StackObj40 tmp2;
-    if (apArg3->m1f != 0)
+    if (apArg3->bLookingForSafePos != 0)
     {
-        apArg3->m20 = 0;
+        apArg3->bAllowMovingToSafePos = 0;
         return;
     }
-    Object3* value = apArg2->m8;
+    Object3* value = apArg2->rExecState;
     BGSProcedureFlightGrab_UpdateExecState(apArg1, apArg2, apArg3);
     tmp = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&value->m8, &tmp);
@@ -439,7 +439,7 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, Object2* apArg2, Obj
     void* value24 = tmp;
     if (tmp != 0)
     {
-        Object7* value5 = apArg2->m0->m0;
+        Actor* value5 = apArg2->m0->m0;
         Object6* value8 = (Object6*)tmp;
         tmp2.m0 = tmp->md0;
         tmp2.m4 = tmp->md4;
@@ -626,21 +626,21 @@ void RegisterProcedureFlightGrabFactory() // src: RTTI
 
 // @f4 0x1406d9550
 namespace ns_BGSProcedureFlightGrabExecState_ctor {
-struct Object
+struct BGSProcedureFlightGrabExecState
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int hTarget;
 	char pad0c[0x4];
-	unsigned __int64 u10;
+	unsigned __int64 spPathRequest;
 	unsigned short u18;
 };
 extern void* BGSProcedureFlightGrabExecState_vftable[];
 
-Object* BGSProcedureFlightGrabExecState_ctor(Object* apThis)
+BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState_ctor(BGSProcedureFlightGrabExecState* apThis)
 {
 	apThis->pVtable = BGSProcedureFlightGrabExecState_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->hTarget = 0;
+	apThis->spPathRequest = 0;
 	apThis->u18 = 0;
 	return apThis;
 }
@@ -651,23 +651,23 @@ namespace ns_BGSProcedureFlightGrabExecState_dtor {
 extern "C" void* BGSProcedureFlightGrabExecState_vftable;
 extern "C" void* IProcedureTreeExecState_vftable;
 
-struct RefCounted {
+struct PathingRequest {
     virtual void Release(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
-struct Obj {
+struct BGSProcedureFlightGrabExecState {
     void* vtable;
     uint64_t unk08;
-    RefCounted* ref;
+    PathingRequest* spPathRequest;
 };
 
-extern "C" void BGSProcedureFlightGrabExecState_dtor(Obj* self)
+extern "C" void BGSProcedureFlightGrabExecState_dtor(BGSProcedureFlightGrabExecState* self)
 {
     self->vtable = &BGSProcedureFlightGrabExecState_vftable;
-    RefCounted* ref = self->ref;
+    PathingRequest* ref = self->spPathRequest;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
+        if (_InterlockedDecrement(&ref->uiRefCount) == 0) {
             ref->Release(1);
         }
     }
@@ -695,28 +695,28 @@ void BGSProcedureFlightGrabExecState::RecycleChildren()
 namespace ns_BGSProcedureFlightGrabExecState_CleanUp {
 extern "C" void Actor_StartFlight(void* self, int mode);
 
-struct Cls {
+struct BGSProcedureFlightGrabExecState {
     uint8_t unk00[0x10];
-    void* unk10;
-    uint8_t unk18;
-    uint8_t unk19;
+    void* spPathRequest;
+    uint8_t bInitInFlight;
+    uint8_t bGrabStarted;
 };
 
-extern "C" void BGSProcedureFlightGrabExecState_CleanUp(Cls* self, void** arg)
+extern "C" void BGSProcedureFlightGrabExecState_CleanUp(BGSProcedureFlightGrabExecState* self, void** arg)
 {
-    if (self->unk18 != 0 || self->unk19 != 0) {
+    if (self->bInitInFlight != 0 || self->bGrabStarted != 0) {
         void* obj = *arg;
         void** vtbl = *reinterpret_cast<void***>(obj);
         void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(obj);
         if (rax != nullptr) {
-            self->unk18 = 0;
-            self->unk19 = 0;
+            self->bInitInFlight = 0;
+            self->bGrabStarted = 0;
             Actor_StartFlight(*arg, 2);
         }
     }
-    void* ptr = self->unk10;
+    void* ptr = self->spPathRequest;
     if (ptr != nullptr) {
-        self->unk10 = nullptr;
+        self->spPathRequest = nullptr;
         RefCounted* rc = reinterpret_cast<RefCounted*>(ptr);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(ptr);
@@ -903,7 +903,7 @@ void BGSProcedureFlightGrabExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
 
 // @f4 0x1406d9790
 namespace ns_BGSProcedureFlightGrabExecState_LoadGame {
-struct RefObject
+struct PathingRequest
 {
     virtual void* Delete(uint32_t flags);
     volatile long refCount;         // 0x08
@@ -917,7 +917,7 @@ struct Reader
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
     virtual void v0c();
-    virtual void ReadObject(RefObject** out);     // slot 13 (+0x68)
+    virtual void ReadObject(PathingRequest** out);     // slot 13 (+0x68)
 };
 
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(Stream* stream, void* dest) throw();
@@ -932,7 +932,7 @@ public:
 
     uint8_t pad00[8];
     uint8_t base[8];                // 0x08
-    RefObject* object;    // 0x10
+    PathingRequest* object;    // 0x10
     bool flagA;                     // 0x18
     bool flagB;                     // 0x19
 };
@@ -943,10 +943,10 @@ void BGSProcedureFlightGrabExecState::LoadGame(Stream* stream) throw()
     uint64_t storage[2];
     Reader* reader = (Reader*)storage;
     PathingStreamLoadGame_ctor(storage, stream);
-    RefObject* loaded = 0;
+    PathingRequest* loaded = 0;
     reader->ReadObject(&loaded);
-    RefObject* p = loaded;
-    RefObject* old = object;
+    PathingRequest* p = loaded;
+    PathingRequest* old = object;
     if (p != old)
     {
         if (p)
@@ -957,7 +957,7 @@ void BGSProcedureFlightGrabExecState::LoadGame(Stream* stream) throw()
     }
     BGSLoadGameBuffer_LoadDataEndian(stream, &flagA, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(stream, &flagB, 1, 1);
-    RefObject* last = loaded;
+    PathingRequest* last = loaded;
     if (last && _InterlockedDecrement(&last->refCount) == 0)
         last->Delete(1);
     PathingStreamLoadGame_dtor(storage);
@@ -1270,11 +1270,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1283,7 +1283,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1313,9 +1313,9 @@ namespace ns_BGSProcedureFlightGrab_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1341,7 +1341,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -1545,7 +1545,7 @@ extern "C" {
     void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 }
 
-struct RefCounted {
+struct PathingRequest {
     void** vtable;
     volatile long refCount;
     uint32_t unk0c;
@@ -1554,16 +1554,16 @@ struct RefCounted {
 struct BGSProcedureFlightGrabExecState {
     void** vtable;
     uint64_t unk08;
-    RefCounted* spPathRequest_pPtr;
+    PathingRequest* spPathRequest_pPtr;
 };
 
 extern "C" BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState_scalar_deleting_dtor(BGSProcedureFlightGrabExecState* self, uint32_t flags)
 {
     self->vtable = (void**)&BGSProcedureFlightGrabExecState_vftable;
-    RefCounted* obj = self->spPathRequest_pPtr;
+    PathingRequest* obj = self->spPathRequest_pPtr;
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
-            typedef void (*Dtor)(RefCounted*, int);
+            typedef void (*Dtor)(PathingRequest*, int);
             Dtor dtor = reinterpret_cast<Dtor>(obj->vtable[0]);
             dtor(obj, 1);
         }
@@ -1727,102 +1727,102 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureFlightGrabParamTypes_QTypeS()
 
 // @f4 0x1406da330
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFly_Release {
-struct RefCounted
+struct PathingRequestFly
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequestFly_Release(RefCounted* apObject)
+void BSTSmartPointerIntrusiveRefCount_PathingRequestFly_Release(PathingRequestFly* apObject)
 {
-	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFly_Release
 
 // @f4 0x1406da350
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyAction_Release {
-struct RefCounted
+struct PathingRequestFlyAction
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyAction_Release(RefCounted* apObject)
+void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyAction_Release(PathingRequestFlyAction* apObject)
 {
-	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyAction_Release
 
 // @f4 0x1406da370
 namespace ns_PathingRequestFlyAction_SetActionType {
-struct Obj {
+struct PathingRequestFlyAction {
     char m_pad[0x160];
-    int m_value;
+    int eActionType;
 };
 
-void PathingRequestFlyAction_SetActionType(Obj* self, int v) { self->m_value = v; }
+void PathingRequestFlyAction_SetActionType(PathingRequestFlyAction* self, int v) { self->eActionType = v; }
 }   // namespace ns_PathingRequestFlyAction_SetActionType
 
 // @f4 0x1406da380
 namespace ns_BGSVisitProceduresInitActorLocation_SetAllowMovingToSafePos {
-struct Object
+struct BGSVisitProceduresInitActorLocation
 {
     uint8_t unk00[0x20];
-    uint8_t value; // 0x20
+    uint8_t bAllowMovingToSafePos; // 0x20
 };
 
 // Sets the 8-bit field at offset 0x20.
-void BGSVisitProceduresInitActorLocation_SetAllowMovingToSafePos(Object* object, uint8_t value)
+void BGSVisitProceduresInitActorLocation_SetAllowMovingToSafePos(BGSVisitProceduresInitActorLocation* object, uint8_t value)
 {
-    object->value = value;
+    object->bAllowMovingToSafePos = value;
 }
 }   // namespace ns_BGSVisitProceduresInitActorLocation_SetAllowMovingToSafePos
 
 // @f4 0x1406da390
 namespace ns_PathingRequestFlyAction_SetDisableCollisionChecks {
-struct Obj {
+struct PathingRequestFlyAction {
     char m_pad[0x190];
-    unsigned char m_value;
+    unsigned char bDisableCollisionChecks;
 };
 
-void PathingRequestFlyAction_SetDisableCollisionChecks(Obj* self, unsigned char v) { self->m_value = v; }
+void PathingRequestFlyAction_SetDisableCollisionChecks(PathingRequestFlyAction* self, unsigned char v) { self->bDisableCollisionChecks = v; }
 }   // namespace ns_PathingRequestFlyAction_SetDisableCollisionChecks
 
 // @f4 0x1406da3a0
 namespace ns_PathingRequestFly_SetRef {
-struct Object
+struct PathingRequestFly
 {
     void PathingRequestFly_SetRef(const uint32_t& value);
 
     uint8_t unk00[0x140];
-    uint32_t value; // 0x140
+    uint32_t hRef; // 0x140
 };
 
 // Sets the value.
-void Object::PathingRequestFly_SetRef(const uint32_t& value)
+void PathingRequestFly::PathingRequestFly_SetRef(const uint32_t& value)
 {
-    this->value = value;
+    this->hRef = value;
 }
 }   // namespace ns_PathingRequestFly_SetRef
 
 // @f4 0x1406da3b0
 namespace ns_PathingRequestFlyAction_SetTarget {
-struct Object
+struct PathingRequestFlyAction
 {
     void PathingRequestFlyAction_SetTarget(const uint32_t& value);
 
     uint8_t unk00[0x164];
-    uint32_t value; // 0x164
+    uint32_t hTarget; // 0x164
 };
 
 // Sets the value.
-void Object::PathingRequestFlyAction_SetTarget(const uint32_t& value)
+void PathingRequestFlyAction::PathingRequestFlyAction_SetTarget(const uint32_t& value)
 {
-    this->value = value;
+    this->hTarget = value;
 }
 }   // namespace ns_PathingRequestFlyAction_SetTarget
 

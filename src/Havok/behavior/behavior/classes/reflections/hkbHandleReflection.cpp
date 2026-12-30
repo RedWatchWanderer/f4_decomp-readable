@@ -50,16 +50,16 @@ void* getVtablehkbHandle()
 
 // @f4 0x141de4800
 namespace ns_hkbHandle_ctor {
-struct Object;
+struct hkbHandle;
 
-struct Object
+struct hkbHandle
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbHandle_vftable[];
 
-Object* hkbHandle_ctor(Object* apArg1)
+hkbHandle* hkbHandle_ctor(hkbHandle* apArg1)
 {
     apArg1->m0 = hkbHandle_vftable;
     return apArg1;

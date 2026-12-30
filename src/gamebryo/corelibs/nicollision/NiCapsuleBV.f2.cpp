@@ -15,25 +15,25 @@
 
 // @f4 0x141becf90
 namespace ns_NiCapsuleBV_CapsuleSphereTestIntersect {
-struct Point
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 
-    Point operator-(const Point& other) const
+    NiPoint3 operator-(const NiPoint3& other) const
     {
-        Point difference = {x - other.x, y - other.y, z - other.z};
+        NiPoint3 difference = {x - other.x, y - other.y, z - other.z};
         return difference;
     }
 
-    Point operator*(float scale) const
+    NiPoint3 operator*(float scale) const
     {
-        Point scaled = {x * scale, y * scale, z * scale};
+        NiPoint3 scaled = {x * scale, y * scale, z * scale};
         return scaled;
     }
 
-    bool operator==(const Point& other) const
+    bool operator==(const NiPoint3& other) const
     {
         return x == other.x && y == other.y && z == other.z;
     }
@@ -41,8 +41,8 @@ struct Point
 
 struct Segment
 {
-    Point start;
-    Point direction;
+    NiPoint3 start;
+    NiPoint3 direction;
 };
 
 struct CapsuleGeometry
@@ -51,7 +51,7 @@ struct CapsuleGeometry
     float radius;
 };
 
-struct CollisionCapsule
+struct NiBoundingVolume
 {
     const CapsuleGeometry& Geometry() const
     {
@@ -63,19 +63,19 @@ struct CollisionCapsule
 struct CollisionSphere
 {
     const void* dispatch;
-    Point center;
+    NiPoint3 center;
     float radius;
 };
 
-extern Point NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
-float NiSqrDistance_Compute_NiPoint3_NiSegment(const Point& point, const Segment& segment, float& segmentTime);
+float NiSqrDistance_Compute_NiPoint3_NiSegment(const NiPoint3& point, const Segment& segment, float& segmentTime);
 float NiSqrDistance_Compute_NiSegment(const Segment& moving, const Segment& target, float& movingTime, float& targetTime);
 
-bool NiCapsuleBV_CapsuleSphereTestIntersect(float fraction, const CollisionCapsule* capsule, const Point* start,
-                   const CollisionSphere* sphere, const Point* end)
+bool NiCapsuleBV_CapsuleSphereTestIntersect(float fraction, const NiBoundingVolume* capsule, const NiPoint3* start,
+                   const CollisionSphere* sphere, const NiPoint3* end)
 {
-    const Point delta = *end - *start;
+    const NiPoint3 delta = *end - *start;
     float movingTime;
     float targetTime;
     float distanceSquared;

@@ -118,7 +118,7 @@ namespace ns_BSQueuedResourceCollectionBase_DoOnQueueMe {
 extern "C" void IOManager_AddTask(void* manager, void* obj);
 extern "C" void* pIOManager_2;
 
-struct BSQueuedResourceCollectionBase_DoOnQueueMe_Struct {
+struct BSQueuedResourceCollectionBase {
     virtual void vfunc00();
     virtual void vfunc08();
     virtual void vfunc10();
@@ -136,33 +136,33 @@ struct BSQueuedResourceCollectionBase_DoOnQueueMe_Struct {
     virtual void vfunc70();
     virtual void vfunc78();
     virtual void vfunc80();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     volatile long unk30;
-    uint32_t unk34;
+    uint32_t eState;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t spParent;
+    uint64_t pChildren;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
-    uint32_t unk78;
+    uint64_t pNext;
+    uint32_t uiBusyCount;
 };
 
-extern "C" void BSQueuedResourceCollectionBase_DoOnQueueMe(BSQueuedResourceCollectionBase_DoOnQueueMe_Struct* self)
+extern "C" void BSQueuedResourceCollectionBase_DoOnQueueMe(BSQueuedResourceCollectionBase* self)
 {
     self->vfunc78();
-    if (self->unk78 != 0) {
+    if (self->uiBusyCount != 0) {
         _InterlockedIncrement(&self->unk30);
         IOManager_AddTask(pIOManager_2, self);
         self->vfunc80();
     } else {
-        self->unk34 = 5;
+        self->eState = 5;
     }
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_DoOnQueueMe
@@ -583,15 +583,15 @@ namespace ns_BSQueuedResourceCollection_lambda_4ac561ea_operator_call {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // src: reasoned (the renderer: a busy flag at 0x1438)
-struct Renderer
+struct IOManager
 {
     uint8_t unk0000[0x1438];
-    bool    busy; // 0x1438
+    bool    bTasksPaused; // 0x1438
 };
 
-extern Renderer* pIOManager_2;
+extern IOManager* pIOManager_2;
 
-unsigned long IOManager_GetThreadID(Renderer* renderer); // the render thread's id
+unsigned long IOManager_GetThreadID(IOManager* renderer); // the render thread's id
 
 // src: reasoned
 struct Settings
@@ -614,7 +614,7 @@ bool Owner::BSQueuedResourceCollection_lambda_4ac561ea_operator_call() const
     if (settings->deferred)
     {
         unsigned long thread = GetCurrentThreadId();
-        if (thread == IOManager_GetThreadID(pIOManager_2) && pIOManager_2->busy)
+        if (thread == IOManager_GetThreadID(pIOManager_2) && pIOManager_2->bTasksPaused)
             return false;
     }
     return true;

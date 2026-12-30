@@ -123,25 +123,25 @@ extern "C" uint32_t NiInterpolator_INVALID_COLORA_g;
 extern "C" uint32_t NiInterpolator_INVALID_COLORA_b;
 extern "C" uint32_t NiInterpolator_INVALID_COLORA_a;
 
-struct NiBlendColorInterpolator_141c31d30 {
+struct NiBlendColorInterpolator {
     void* vtable;
     uint8_t unk08[0x40];
-    uint32_t unk48;
-    uint32_t unk4c;
-    uint32_t unk50;
-    uint32_t unk54;
-    uint8_t unk58;
+    uint32_t m_kColorValue_r;
+    uint32_t m_kColorValue_g;
+    uint32_t m_kColorValue_b;
+    uint32_t m_kColorValue_a;
+    uint8_t m_bValidValue;
 };
 
-extern "C" NiBlendColorInterpolator_141c31d30* NiBlendColorInterpolator_ctor_bool(NiBlendColorInterpolator_141c31d30* self)
+extern "C" NiBlendColorInterpolator* NiBlendColorInterpolator_ctor_bool(NiBlendColorInterpolator* self)
 {
     NiBlendInterpolator_ctor_bool(self);
     self->vtable = &NiBlendColorInterpolator_vftable;
-    self->unk48 = NiInterpolator_INVALID_COLORA;
-    self->unk4c = NiInterpolator_INVALID_COLORA_g;
-    self->unk50 = NiInterpolator_INVALID_COLORA_b;
-    self->unk54 = NiInterpolator_INVALID_COLORA_a;
-    self->unk58 = 0;
+    self->m_kColorValue_r = NiInterpolator_INVALID_COLORA;
+    self->m_kColorValue_g = NiInterpolator_INVALID_COLORA_g;
+    self->m_kColorValue_b = NiInterpolator_INVALID_COLORA_b;
+    self->m_kColorValue_a = NiInterpolator_INVALID_COLORA_a;
+    self->m_bValidValue = 0;
     return self;
 }
 }   // namespace ns_NiBlendColorInterpolator_ctor_bool
@@ -152,32 +152,32 @@ class NiObjectNET;
 struct NiColorA;
 
 // src: RTTI (.?AVNiBlendColorInterpolator@@, a NiBlendInterpolator); fields from this function, names from the modding community (Gamebryo)
-struct NiBlendColorInterpolatorUpdateView {
+struct NiBlendColorInterpolator {
     void* vtable;
     void* unk08;
-    float lastTime;          // 10
+    float m_fLastTime;          // 10
     uint16_t unk14;
     uint16_t unk16;
     uint16_t unk18;
-    uint8_t interpCount;     // 1A
+    uint8_t m_ucInterpCount;     // 1A
 };
 
-bool NiBlendColorInterpolator_StoreSingleValue(NiBlendColorInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiColorA& value);  // StoreSingleValue
-void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendColorInterpolatorUpdateView* interpolator);                                                  // NiBlendInterpolator::ComputeNormalizedWeights
-bool NiBlendColorInterpolator_BlendValues(NiBlendColorInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiColorA& value);  // BlendValues
+bool NiBlendColorInterpolator_StoreSingleValue(NiBlendColorInterpolator* interpolator, float time, NiObjectNET* target, NiColorA& value);  // StoreSingleValue
+void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendColorInterpolator* interpolator);                                                  // NiBlendInterpolator::ComputeNormalizedWeights
+bool NiBlendColorInterpolator_BlendValues(NiBlendColorInterpolator* interpolator, float time, NiObjectNET* target, NiColorA& value);  // BlendValues
 
 // src: modding community (NiInterpolator::Update, slot 41, overridden by NiBlendColorInterpolator) and RTTI. One interpolator
 // stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendColorInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiColorA& value)
+bool Update(NiBlendColorInterpolator* interpolator, float time, NiObjectNET* target, NiColorA& value)
 {
     bool result = false;
-    if (interpolator->interpCount == 1) {
+    if (interpolator->m_ucInterpCount == 1) {
         result = NiBlendColorInterpolator_StoreSingleValue(interpolator, time, target, value);
-    } else if (interpolator->interpCount > 0) {
+    } else if (interpolator->m_ucInterpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
         result = NiBlendColorInterpolator_BlendValues(interpolator, time, target, value);
     }
-    interpolator->lastTime = time;
+    interpolator->m_fLastTime = time;
     return result;
 }
 }   // namespace ns_NiBlendColorInterpolator_Update_NiColorA
@@ -199,25 +199,25 @@ extern "C" uint32_t NiInterpolator_INVALID_COLORA_g;
 extern "C" uint32_t NiInterpolator_INVALID_COLORA_b;
 extern "C" uint32_t NiInterpolator_INVALID_COLORA_a;
 
-struct NiBlendColorInterpolator_141c31d30 {
+struct NiBlendColorInterpolator {
     void* vtable;
     uint8_t unk08[0x40];
-    uint32_t unk48;
-    uint32_t unk4c;
-    uint32_t unk50;
-    uint32_t unk54;
-    uint8_t unk58;
+    uint32_t m_kColorValue_r;
+    uint32_t m_kColorValue_g;
+    uint32_t m_kColorValue_b;
+    uint32_t m_kColorValue_a;
+    uint8_t m_bValidValue;
 };
 
-extern "C" NiBlendColorInterpolator_141c31d30* NiBlendColorInterpolator_ctor(NiBlendColorInterpolator_141c31d30* self)
+extern "C" NiBlendColorInterpolator* NiBlendColorInterpolator_ctor(NiBlendColorInterpolator* self)
 {
     NiBlendInterpolator_ctor(self);
     self->vtable = &NiBlendColorInterpolator_vftable;
-    self->unk48 = NiInterpolator_INVALID_COLORA;
-    self->unk4c = NiInterpolator_INVALID_COLORA_g;
-    self->unk50 = NiInterpolator_INVALID_COLORA_b;
-    self->unk54 = NiInterpolator_INVALID_COLORA_a;
-    self->unk58 = 0;
+    self->m_kColorValue_r = NiInterpolator_INVALID_COLORA;
+    self->m_kColorValue_g = NiInterpolator_INVALID_COLORA_g;
+    self->m_kColorValue_b = NiInterpolator_INVALID_COLORA_b;
+    self->m_kColorValue_a = NiInterpolator_INVALID_COLORA_a;
+    self->m_bValidValue = 0;
     return self;
 }
 }   // namespace ns_NiBlendColorInterpolator_ctor

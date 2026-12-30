@@ -276,7 +276,7 @@ extern NiPoint3 NiPoint3_ZERO;
 extern NiMatrix3 NiMatrix3_ZERO;
 
 // The object set up here: a transform (rotation, translation, scale), a point and three cleared values.
-struct TransformedPoint
+struct BoneData
 {
 	NiMatrix3 m_rotate;        // 00
 	NiPoint3 m_translate;      // 30
@@ -286,12 +286,12 @@ struct TransformedPoint
 	void* m_value50;           // 50
 	unsigned short m_value58;  // 58
 
-	TransformedPoint* NiSkinData_BoneData_ctor();
+	BoneData* NiSkinData_BoneData_ctor();
 };
 
 // Sets the object up: the point at the origin, the values cleared, the transform reset to the identity rotation
 // and the origin with a scale of 0; returns the object.
-TransformedPoint* TransformedPoint::NiSkinData_BoneData_ctor()
+BoneData* BoneData::NiSkinData_BoneData_ctor()
 {
 	m_scale = 1.0f;
 	m_point = NiPoint3_ZERO;
@@ -636,28 +636,28 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-struct Entry_141bcd5b0
+struct BoneData
 {
     char pad00[0x50];
     void* buffer;                   // 0x50
     char pad58[0x60 - 0x58];
 };
 
-struct Owner_141bcd5b0
+struct NiSkinData
 {
     void NiSkinData_FreeBoneVertData();
 
     char pad00[0x50];
-    Entry_141bcd5b0* entries;       // 0x50
-    uint32_t entryCount;            // 0x58
+    BoneData* entries;       // 0x50
+    uint32_t m_uiBones;            // 0x58
 };
 
 // Frees the buffer of every entry and clears the pointers.
-void Owner_141bcd5b0::NiSkinData_FreeBoneVertData()
+void NiSkinData::NiSkinData_FreeBoneVertData()
 {
     if (entries)
     {
-        for (uint32_t i = 0; i < entryCount; ++i)
+        for (uint32_t i = 0; i < m_uiBones; ++i)
         {
             void* buffer = entries[i].buffer;
             GetMemoryManager().Deallocate(buffer, false);

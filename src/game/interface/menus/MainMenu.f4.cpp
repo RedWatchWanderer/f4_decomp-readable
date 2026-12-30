@@ -480,24 +480,24 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
 
 // @f4 0x1412a1020
 namespace ns_MainMenu_Call {
-struct MovieInterface { void* methods; void* movie; };
-struct MovieValue;
-void Scaleform_GFx_Value_ObjectInterface_SetMember(MovieInterface*, void*, const char*, const MovieValue*, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieInterface*, MovieValue*, void*);
-void Scaleform_GFx_Value_ObjectInterface_Invoke(MovieInterface*, void*, MovieValue*, const char*, const MovieValue*, size_t, bool);
-void Scaleform_GFx_Value_ObjectInterface_RemoveElements(MovieInterface*, void*, uint32_t, int32_t);
-void Scaleform_GFx_Value_ObjectInterface_PushBack(MovieInterface*, void*, const MovieValue*);
-void Scaleform_GFx_Value_ObjectInterface_GetElement(MovieInterface*, void*, uint32_t, MovieValue*);
-void Scaleform_GFx_Value_ObjectInterface_SetElement(MovieInterface*, void*, uint32_t, const MovieValue*);
-struct MovieValue {
-    MovieInterface* objectInterface;
+struct ObjectInterface { void* methods; void* movie; };
+struct Value;
+void Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Value*, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
+void Scaleform_GFx_Value_ObjectInterface_Invoke(ObjectInterface*, void*, Value*, const char*, const Value*, size_t, bool);
+void Scaleform_GFx_Value_ObjectInterface_RemoveElements(ObjectInterface*, void*, uint32_t, int32_t);
+void Scaleform_GFx_Value_ObjectInterface_PushBack(ObjectInterface*, void*, const Value*);
+void Scaleform_GFx_Value_ObjectInterface_GetElement(ObjectInterface*, void*, uint32_t, Value*);
+void Scaleform_GFx_Value_ObjectInterface_SetElement(ObjectInterface*, void*, uint32_t, const Value*);
+struct Value {
+    ObjectInterface* objectInterface;
     enum Type { Undefined, Boolean = 2, Int = 3, UInt = 4, Number = 5, String = 6, Array = 9, Display = 10, Mask = 0x8f } type;
     union { uint32_t integer; double floating; void* object; bool boolean; const char* text; const char** managedText; } data;
     void* movieState;
-    MovieValue() : objectInterface(0), type(Undefined) {}
-    explicit MovieValue(bool v) : objectInterface(0), type(Boolean) { data.boolean = v; }
-    explicit MovieValue(const char* v) : objectInterface(0), type(String) { data.text = v; }
-    ~MovieValue() { Clear(); }
+    Value() : objectInterface(0), type(Undefined) {}
+    explicit Value(bool v) : objectInterface(0), type(Boolean) { data.boolean = v; }
+    explicit Value(const char* v) : objectInterface(0), type(String) { data.text = v; }
+    ~Value() { Clear(); }
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     void Clear() {
         if (IsManaged()) {
@@ -508,32 +508,32 @@ struct MovieValue {
     }
     Type GetType() const { return static_cast<Type>(type & Mask); }
     const char* GetString() const { return IsManaged() ? *data.managedText : data.text; }
-    void Set(const char* name, const MovieValue& value) {
+    void Set(const char* name, const Value& value) {
         Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, name, &value, (type & Mask) == Display);
     }
-    void Invoke(const char* name, MovieValue* result, const MovieValue* args, size_t count) {
+    void Invoke(const char* name, Value* result, const Value* args, size_t count) {
         Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, data.object, result, name, args, count, (type & Mask) == Display);
     }
     void RemoveElements(uint32_t index, int32_t count) { Scaleform_GFx_Value_ObjectInterface_RemoveElements(objectInterface, data.object, index, count); }
-    void PushBack(const MovieValue& value) { Scaleform_GFx_Value_ObjectInterface_PushBack(objectInterface, data.object, &value); }
-    void GetElement(uint32_t index, MovieValue* value) { Scaleform_GFx_Value_ObjectInterface_GetElement(objectInterface, data.object, index, value); }
-    void SetElement(uint32_t index, const MovieValue& value) { Scaleform_GFx_Value_ObjectInterface_SetElement(objectInterface, data.object, index, &value); }
+    void PushBack(const Value& value) { Scaleform_GFx_Value_ObjectInterface_PushBack(objectInterface, data.object, &value); }
+    void GetElement(uint32_t index, Value* value) { Scaleform_GFx_Value_ObjectInterface_GetElement(objectInterface, data.object, index, value); }
+    void SetElement(uint32_t index, const Value& value) { Scaleform_GFx_Value_ObjectInterface_SetElement(objectInterface, data.object, index, &value); }
 };
 
-struct CallParams {
-    MovieValue* result;
-    void* movie;
-    MovieValue* self;
-    MovieValue* argsWithSelf;
-    MovieValue* args;
-    uint32_t argCount;
-    void* userData;
+struct Params {
+    Value* pRetVal;
+    void* pMovie;
+    Value* pThis;
+    Value* pArgsWithThisRef;
+    Value* pArgs;
+    uint32_t ArgCount;
+    void* pUserData;
 };
 
 struct MainMenu {
     void* methods;
     uint8_t pad08[0x18];
-    MovieValue menuObject;
+    Value menuObject;
     void* movie;
     uint8_t pad48[0x10];
     uint32_t flags;
@@ -616,21 +616,21 @@ extern void* LoginFunctions_LoginObj;
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
-void StartMenuBase_Call(MainMenu*, CallParams*);
+void StartMenuBase_Call(MainMenu*, Params*);
 void MainMenu_CreateContinueConfirmation();
 void UISaveLoadManager_PerformSaveValidityChecks(void*, void (*)(), int);
 void MainMenu_NotifyMenuOfNewGame(MainMenu*);
 void MainMenu_ShowLoading(MainMenu*, bool);
 void UIUtils_PlayMenuSound_PreESM(void*, uint32_t);
 void AppResourceCaching_Pause();
-void StartMenuBase_OnSaveLoadPress(MainMenu*, MovieValue*, uint8_t, bool);
+void StartMenuBase_OnSaveLoadPress(MainMenu*, Value*, uint8_t, bool);
 void StartMenuBase_QuitToDesktop(MainMenu*);
 void IMenu_RefreshPlatform(MainMenu*);
 void MoviePlayer_StopCurrentMovie(void*);
 void* InterfaceStrings_QCreditsMenu();
 void UIMessageQueue_AddMessage(void*, void*, int);
 const char* BSGameDataSystemUtility_GetDLCMasterFile(uint32_t);
-void Scaleform_GFx_Movie_CreateObject(void*, MovieValue*, void*, void*, int);
+void Scaleform_GFx_Movie_CreateObject(void*, Value*, void*, void*, int);
 void* BSSystemUtility_QInstance();
 bool BSSystemUtility_GetAdditionalContentIsInstalled(void*, uint32_t);
 bool BSSystemUtility_GetAdditionalContentIsDownloaded(void*, uint32_t);
@@ -642,20 +642,20 @@ void MainMenu_EnableModManagerMusic(MainMenu*, bool);
 void BSSoundHandle_FadeOutAndRelease(void*, uint16_t);
 void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void*, void*, int);
 void BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(void*, int);
-void LoginFunctions_InitLoginObject(MovieValue*, MovieValue*);
-bool Scaleform_GFx_Value_operator_eq(MovieValue*, void*);
+void LoginFunctions_InitLoginObject(Value*, Value*);
+bool Scaleform_GFx_Value_operator_eq(Value*, void*);
 void LoginFunctions_AttemptLogin(const char*, const char*);
 void LoginFunctions_EnterEulaScreen();
 void ControlMap_SetTextEntryMode(void*, bool);
 void LoginFunctions_VirtualKeyboardDone();
 RequestSink* BSInputDeviceManager_QVkeyboard(void*);
-void LoginFunctions_CreateQuickAccount(MovieValue*, bool, bool);
+void LoginFunctions_CreateQuickAccount(Value*, bool, bool);
 void LoginFunctions_AcceptLegalDocument(uint32_t);
 
-void MainMenu_Call(MainMenu* menu, CallParams* params) {
+void MainMenu_Call(MainMenu* menu, Params* params) {
     ContextScope scope(0x44);
     StartMenuBase_Call(menu, params);
-    switch (static_cast<int32_t>(reinterpret_cast<intptr_t>(params->userData))) {
+    switch (static_cast<int32_t>(reinterpret_cast<intptr_t>(params->pUserData))) {
     case 0:
         if (menu->b27b)
             menu->b27b = false;
@@ -677,17 +677,17 @@ void MainMenu_Call(MainMenu* menu, CallParams* params) {
         menu->b275 = true;
         break;
     case 5:
-        if (params->argCount == 2 && params->args[0].GetType() == MovieValue::Array && params->args[1].GetType() == MovieValue::UInt)
-            StartMenuBase_OnSaveLoadPress(menu, &params->args[0], static_cast<uint8_t>(params->args[1].data.integer), true);
+        if (params->ArgCount == 2 && params->pArgs[0].GetType() == Value::Array && params->pArgs[1].GetType() == Value::UInt)
+            StartMenuBase_OnSaveLoadPress(menu, &params->pArgs[0], static_cast<uint8_t>(params->pArgs[1].data.integer), true);
         break;
     case 8:
-        if (params->argCount == 2 && params->args[0].GetType() == MovieValue::Array && params->args[1].GetType() == MovieValue::UInt)
-            StartMenuBase_OnSaveLoadPress(menu, &params->args[0], static_cast<uint8_t>(params->args[1].data.integer), false);
+        if (params->ArgCount == 2 && params->pArgs[0].GetType() == Value::Array && params->pArgs[1].GetType() == Value::UInt)
+            StartMenuBase_OnSaveLoadPress(menu, &params->pArgs[0], static_cast<uint8_t>(params->pArgs[1].data.integer), false);
         break;
     case 11:
-        if (params->argCount == 1 && params->args[0].GetType() == MovieValue::Int) {
+        if (params->ArgCount == 1 && params->pArgs[0].GetType() == Value::Int) {
             MainMenu_ShowLoading(menu, true);
-            menu->selectedIndex = params->args[0].data.integer;
+            menu->selectedIndex = params->pArgs[0].data.integer;
         }
         break;
     case 15:
@@ -709,40 +709,40 @@ void MainMenu_Call(MainMenu* menu, CallParams* params) {
     case 10:
     case 57:
     {
-        MovieValue* result = params->result;
+        Value* result = params->pRetVal;
         if (result->IsManaged()) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(result->objectInterface, result, result->data.object);
             result->objectInterface = 0;
         }
-        result->type = MovieValue::Boolean;
+        result->type = Value::Boolean;
         result->data.boolean = true;
         break;
     }
     case 58:
-        if (params->argCount == 2 && params->args[0].GetType() == MovieValue::Array) {
+        if (params->ArgCount == 2 && params->pArgs[0].GetType() == Value::Array) {
             MainMenu_AddonsMenuOpen = true;
-            int32_t index = params->args[1].data.integer;
+            int32_t index = params->pArgs[1].data.integer;
             if (index == -1) {
-                params->args[0].RemoveElements(0, -1);
-                MovieValue entry;
+                params->pArgs[0].RemoveElements(0, -1);
+                Value entry;
                 for (uint32_t i = 0; i < 7; ++i) {
                     const char* name = BSGameDataSystemUtility_GetDLCMasterFile(i);
                     Scaleform_GFx_Movie_CreateObject(menu->movie, &entry, 0, 0, 0);
-                    entry.Set("text", MovieValue(name));
+                    entry.Set("text", Value(name));
                     bool installed = BSSystemUtility_GetAdditionalContentIsInstalled(BSSystemUtility_QInstance(), i + 1) || BSSystemUtility_GetAdditionalContentIsDownloaded(BSSystemUtility_QInstance(), i + 1);
-                    entry.Set("installed", MovieValue(installed));
-                    entry.Set("available", MovieValue(BSSystemUtility_GetAdditionalContentIsAvailable(BSSystemUtility_QInstance(), i + 1)));
-                    entry.Set("disabled", MovieValue(!installed));
-                    params->args[0].PushBack(entry);
+                    entry.Set("installed", Value(installed));
+                    entry.Set("available", Value(BSSystemUtility_GetAdditionalContentIsAvailable(BSSystemUtility_QInstance(), i + 1)));
+                    entry.Set("disabled", Value(!installed));
+                    params->pArgs[0].PushBack(entry);
                 }
             } else {
-                MovieValue entry;
-                params->args[0].GetElement(index, &entry);
+                Value entry;
+                params->pArgs[0].GetElement(index, &entry);
                 bool installed = BSSystemUtility_GetAdditionalContentIsInstalled(BSSystemUtility_QInstance(), index + 1) || BSSystemUtility_GetAdditionalContentIsDownloaded(BSSystemUtility_QInstance(), index + 1);
-                entry.Set("installed", MovieValue(installed));
-                entry.Set("available", MovieValue(BSSystemUtility_GetAdditionalContentIsAvailable(BSSystemUtility_QInstance(), index + 1)));
-                entry.Set("disabled", MovieValue(!installed));
-                params->args[0].SetElement(index, entry);
+                entry.Set("installed", Value(installed));
+                entry.Set("available", Value(BSSystemUtility_GetAdditionalContentIsAvailable(BSSystemUtility_QInstance(), index + 1)));
+                entry.Set("disabled", Value(!installed));
+                params->pArgs[0].SetElement(index, entry);
             }
         }
         break;
@@ -763,8 +763,8 @@ void MainMenu_Call(MainMenu* menu, CallParams* params) {
         }
         break;
     }    case 59:
-        if (params->argCount == 1) {
-            uint32_t index = params->args[0].data.integer;
+        if (params->ArgCount == 1) {
+            uint32_t index = params->pArgs[0].data.integer;
             BSSystemUtility_DisplayMarketplaceDialog(BSSystemUtility_QInstance(), index + 1);
         }
         break;
@@ -779,25 +779,25 @@ void MainMenu_Call(MainMenu* menu, CallParams* params) {
         BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(BSTSingletonSDMBase_pinstanceS_BSPlatform, 0);
         break;
     case 62:
-        LoginFunctions_InitLoginObject(&params->args[0], &params->args[1]);
+        LoginFunctions_InitLoginObject(&params->pArgs[0], &params->pArgs[1]);
         break;
     case 46:
-        if (Scaleform_GFx_Value_operator_eq(&params->args[2], &LoginFunctions_LoginObj))
-            LoginFunctions_AttemptLogin(params->args[0].GetString(), params->args[1].GetString());
+        if (Scaleform_GFx_Value_operator_eq(&params->pArgs[2], &LoginFunctions_LoginObj))
+            LoginFunctions_AttemptLogin(params->pArgs[0].GetString(), params->pArgs[1].GetString());
         break;
     case 47:
-        if (Scaleform_GFx_Value_operator_eq(&params->args[0], &LoginFunctions_LoginObj))
+        if (Scaleform_GFx_Value_operator_eq(&params->pArgs[0], &LoginFunctions_LoginObj))
             LoginFunctions_EnterEulaScreen();
         break;
     case 48:
-        if (Scaleform_GFx_Value_operator_eq(&params->args[params->argCount - 1], &LoginFunctions_LoginObj)) {
+        if (Scaleform_GFx_Value_operator_eq(&params->pArgs[params->ArgCount - 1], &LoginFunctions_LoginObj)) {
             ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, true);
-            uint32_t count = params->argCount;
+            uint32_t count = params->ArgCount;
             LoginRequest request;
-            if (count >= 1 && params->args[0].GetType() == MovieValue::String)
-                request.text = params->args[0].GetString();
-            if (count >= 2 && params->args[1].GetType() == MovieValue::Boolean)
-                request.flag = params->args[1].data.boolean;
+            if (count >= 1 && params->pArgs[0].GetType() == Value::String)
+                request.text = params->pArgs[0].GetString();
+            if (count >= 2 && params->pArgs[1].GetType() == Value::Boolean)
+                request.flag = params->pArgs[1].data.boolean;
             request.size = 0x40;
             request.callback = LoginFunctions_VirtualKeyboardDone;
             request.id = 0x15e;
@@ -805,16 +805,16 @@ void MainMenu_Call(MainMenu* menu, CallParams* params) {
         }
         break;
     case 49:
-        if (Scaleform_GFx_Value_operator_eq(&params->args[0], &LoginFunctions_LoginObj))
+        if (Scaleform_GFx_Value_operator_eq(&params->pArgs[0], &LoginFunctions_LoginObj))
             ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, false);
         break;
     case 50:
-        if (Scaleform_GFx_Value_operator_eq(&params->args[3], &LoginFunctions_LoginObj))
-            LoginFunctions_CreateQuickAccount(&params->args[0], params->args[1].data.boolean, params->args[2].data.boolean);
+        if (Scaleform_GFx_Value_operator_eq(&params->pArgs[3], &LoginFunctions_LoginObj))
+            LoginFunctions_CreateQuickAccount(&params->pArgs[0], params->pArgs[1].data.boolean, params->pArgs[2].data.boolean);
         break;
     case 51:
-        if (Scaleform_GFx_Value_operator_eq(&params->args[1], &LoginFunctions_LoginObj))
-            LoginFunctions_AcceptLegalDocument(params->args[0].data.integer);
+        if (Scaleform_GFx_Value_operator_eq(&params->pArgs[1], &LoginFunctions_LoginObj))
+            LoginFunctions_AcceptLegalDocument(params->pArgs[0].data.integer);
         break;
     }
 }
@@ -1244,25 +1244,25 @@ void BSPlatform_BSBethesdaPlatform_GetMOTDAsync(void* manager, BNetMessageCallba
 void BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync(void* manager, BNetServerStatusCallback callback);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(void* a, void* b, void* c, const char* name, void* d, void* e, bool flag);
 
-class State
+class MainMenu
 {
 public:
     void MainMenu_ShowMenu();
 
     char pad00[0x20];
-    void* owner;        // 0x20
-    uint32_t flags;     // 0x28
-    void* data;         // 0x30
+    void* MenuObj_pObjectInterface;        // 0x20
+    uint32_t MenuObj_Type;     // 0x28
+    void* MenuObj_mValue;         // 0x30
 };
 
-void State::MainMenu_ShowMenu()
+void MainMenu::MainMenu_ShowMenu()
 {
     uint32_t savedContext = etMemContextS;
     etMemContextS = 0x44;
     nsMainMenu_MenuReadyForInput = true;
     BSPlatform_BSBethesdaPlatform_GetMOTDAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, BNetMessageCallback(LoginFunctions_MessageOfTheDayCallback));
     BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, BNetServerStatusCallback(LoginFunctions_BnetServerStatusCallback));
-    Scaleform_GFx_Value_ObjectInterface_Invoke(owner, data, 0, "ReturnToMainState", 0, 0, (flags & 0x8f) == 0xa);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj_pObjectInterface, MenuObj_mValue, 0, "ReturnToMainState", 0, 0, (MenuObj_Type & 0x8f) == 0xa);
     etMemContextS = savedContext;
 }
 }   // namespace ns_MainMenu_ShowMenu

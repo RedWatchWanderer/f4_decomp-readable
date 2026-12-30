@@ -439,7 +439,7 @@ public:
 void BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(LocalUnknown* queue, Unknown_Request* request) throw();
 
 // The owner; the class is not identified yet.
-class Unknown {
+class Renderer {
 public:
     virtual void Unk00();
 
@@ -512,7 +512,7 @@ public:
 };
 
 // Builds a new item from the arguments and queues it as a kind 2 request.
-void Unknown::Interface3D_Renderer_Offscreen_AddLight(const Unknown_Point& position, const Unknown_Point& unkB, const Unknown_Point& unkC, float unkD)
+void Renderer::Interface3D_Renderer_Offscreen_AddLight(const Unknown_Point& position, const Unknown_Point& unkB, const Unknown_Point& unkC, float unkD)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1936,13 +1936,13 @@ struct RenderPassContext {
     RenderPassState state;
 };
 
-struct RenderTargetData {
+struct RenderTargetProperties {
     unsigned uiWidth;
     char pad04[0x1c];
 };
 
 struct RenderTargetManager {
-    RenderTargetData RenderTargetDataA[100];
+    RenderTargetProperties RenderTargetDataA[100];
     char padc80[0xf88 - 0xc80];
     float fWidthRatio;
 };

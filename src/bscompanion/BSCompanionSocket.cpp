@@ -44,9 +44,9 @@ void BSCompanionSocket_dtor(BSCompanionSocket* self)
 
 // @f4 0x141b0d060
 namespace ns_BSCompanionSocket_RegisterOnDisconnect {
-struct Object;
+struct BSCompanionSocket;
 
-struct Object
+struct BSCompanionSocket
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -54,7 +54,7 @@ struct Object
 
 void BSTEventSource_OnCompanionDisconnected_Event_RegisterSink(void*);
 
-void BSCompanionSocket_RegisterOnDisconnect(Object* apArg1)
+void BSCompanionSocket_RegisterOnDisconnect(BSCompanionSocket* apArg1)
 {
     BSTEventSource_OnCompanionDisconnected_Event_RegisterSink(&apArg1->m10);
 }
@@ -62,9 +62,9 @@ void BSCompanionSocket_RegisterOnDisconnect(Object* apArg1)
 
 // @f4 0x141b0d070
 namespace ns_BSCompanionSocket_UnregisterOnDisconnect {
-struct Object;
+struct BSCompanionSocket;
 
-struct Object
+struct BSCompanionSocket
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -72,7 +72,7 @@ struct Object
 
 void BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink(void*);
 
-void BSCompanionSocket_UnregisterOnDisconnect(Object* apArg1)
+void BSCompanionSocket_UnregisterOnDisconnect(BSCompanionSocket* apArg1)
 {
     BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink(&apArg1->m10);
 }
@@ -169,24 +169,24 @@ struct CompanionConnectionEvent {
 void BSTEventSource_OnCompanionDisconnected_Event_Notify(void* connection, const CompanionConnectionEvent& event);  // sends the connection-state event
 
 // src: RTTI (.?AVBSCompanionSocket@@); fields from this function
-class CompanionSocketView {
+class BSCompanionSocket {
 public:
     CompanionSocketResult BSCompanionSocket_Receive(void* buffer, void* size, uint64_t* transferred);
     CompanionSocketResult BSSocket_Receive(void* buffer, void* size, uint64_t* transferred);  // the base socket's slot 1
 
     void* vtable;
-    void* unk08;
+    void* Socket;
     uint8_t connection[0x58];  // 10
-    bool connected;            // 68
+    bool bisConnected;            // 68
 };
 
 // src: RTTI (slot 1 of BSCompanionSocket's vtable); the function's name is not known. Runs the base socket's
 // transfer and, when nothing moved and the result is one of the disconnect codes, marks the companion disconnected.
-CompanionSocketResult CompanionSocketView::BSCompanionSocket_Receive(void* buffer, void* size, uint64_t* transferred)
+CompanionSocketResult BSCompanionSocket::BSCompanionSocket_Receive(void* buffer, void* size, uint64_t* transferred)
 {
     CompanionSocketResult result = BSSocket_Receive(buffer, size, transferred);
     if (*transferred == 0 && (BSSocketError_NONE == result.code || BSSocketError_NOTCONN == result.code || BSSocketError_CONNRESET == result.code)) {
-        connected = false;
+        bisConnected = false;
         CompanionConnectionEvent event = CompanionConnectionEvent();
         BSTEventSource_OnCompanionDisconnected_Event_Notify(connection, event);
     }
@@ -250,15 +250,15 @@ struct Tag {
 struct Member {
     uint64_t value;
 };
-struct Owner {
+struct BSCompanionSocket {
     uint8_t pad00[0x10];
-    Member member;   // 10
+    Member onDisconnectedEventSource;   // 10
 };
 void BSTEventSource_OnCompanionDisconnected_Event_Notify(Member* member, const Tag& tag);
 
-void BSCompanionSocket_NotifyOnDisconnect(Owner* owner)
+void BSCompanionSocket_NotifyOnDisconnect(BSCompanionSocket* owner)
 {
-    BSTEventSource_OnCompanionDisconnected_Event_Notify(&owner->member, Tag());
+    BSTEventSource_OnCompanionDisconnected_Event_Notify(&owner->onDisconnectedEventSource, Tag());
 }
 }   // namespace ns_BSCompanionSocket_NotifyOnDisconnect
 
@@ -488,13 +488,13 @@ void BSTEventSource_OnCompanionDisconnected_Event_dtor(Object* object) {
 
 // @f4 0x141b0d570
 namespace ns_BSCompanionSocket_scalar_deleting_dtor {
-struct Object;
+struct BSCompanionSocket;
 
-struct Object
+struct BSCompanionSocket
 {
     void* m0;
     uint8_t pad8[0x8];
-    uint32_t m10;
+    uint32_t onDisconnectedEventSource_mLock_OwningThread;
     uint8_t pad14[0x54];
     volatile unsigned char m68;
 };
@@ -507,7 +507,7 @@ void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSSocket_Disconnect(void*);
 
-void* BSCompanionSocket_scalar_deleting_dtor(Object* apArg1, uint32_t apArg2)
+void* BSCompanionSocket_scalar_deleting_dtor(BSCompanionSocket* apArg1, uint32_t apArg2)
 {
     apArg1->m0 = BSCompanionSocket_vftable;
     if (apArg1->m68 != 0)

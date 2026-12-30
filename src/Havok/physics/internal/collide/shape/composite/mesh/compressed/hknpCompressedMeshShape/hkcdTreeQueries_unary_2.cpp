@@ -730,7 +730,7 @@ public:
 	}
 };
 
-class hkBitFieldStandIn
+class hkBitField
 {
 public:
 	__forceinline int getSize() const { return m_numBits; }
@@ -744,7 +744,7 @@ class hknpCompressedMeshShape : public hknpShape
 {
 public:
 	hkUint8 m_compositeData[0x40];
-	hkBitFieldStandIn m_quadIsFlat;
+	hkBitField m_quadIsFlat;
 };
 
 struct hkcdRayQueryFlags

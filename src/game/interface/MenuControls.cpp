@@ -191,27 +191,27 @@ bool MenuControls_IsMultiScreenshotQueued(char* self)
 // @f4 0x1412a7c30
 namespace ns_MenuControls_QueueScreenshot {
 // The object reached through the +0x58 member carries a one-byte state flag at +0x10.
-struct FlagHolder {
+struct ScreenshotHandler {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    uint8_t flag; // +0x10
+    uint8_t bScreenshotQueued; // +0x10
 };
 
 // The receiver holds the FlagHolder pointer at offset 0x58.
-struct FlagOwner {
+struct MenuControls {
     char unk00[0x58];
-    FlagHolder* holder; // +0x58
+    ScreenshotHandler* pScreenshotHandler; // +0x58
 };
 
 // Atomically-style one-shot flag test and set: returns true only when it changes the flag.
-bool MenuControls_QueueScreenshot(FlagOwner* self)
+bool MenuControls_QueueScreenshot(MenuControls* self)
 {
-    FlagHolder* holder = self->holder;
-    if (holder != nullptr && holder->flag == 0)
+    ScreenshotHandler* holder = self->pScreenshotHandler;
+    if (holder != nullptr && holder->bScreenshotQueued == 0)
     {
-        holder->flag = 1;
+        holder->bScreenshotQueued = 1;
         return true;
     }
     return false;
@@ -413,35 +413,35 @@ struct Functor
 	void* m_o8;
 };
 
-struct Elem
+struct BSInputEventUser
 {
 	uint8_t m_o0[8];
-	uint8_t m_o8;
+	uint8_t InputEventHandlingEnabled;
 };
 
 struct Array
 {
-	Elem** m_o0;
+	BSInputEventUser** m_o0;
 	uint32_t m_o8;
 	uint32_t m_oc;
 	uint8_t m_o10[1];
 };
 
-struct Outer
+struct MenuControls
 {
 	uint8_t m_o0[0x18];
-	Array m_o18;
+	Array HandlersA;
 };
 
-void MenuControls_RegisterHandler(Outer* pThis, Elem* pElem)
+void MenuControls_RegisterHandler(MenuControls* pThis, BSInputEventUser* pElem)
 {
 	if (!pElem)
 	{
 		return;
 	}
 
-	pElem->m_o8 = 1;
-	Array* pArr = &pThis->m_o18;
+	pElem->InputEventHandlingEnabled = 1;
+	Array* pArr = &pThis->HandlersA;
 	Functor functor;
 	functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 	functor.m_o8 = pArr;
@@ -449,7 +449,7 @@ void MenuControls_RegisterHandler(Outer* pThis, Elem* pElem)
 	uint32_t idx = BSTArrayBase_AddUninitialized(pArr->m_o10, &functor, pArr->m_o8, 8);
 	if (idx != (uint32_t)-1)
 	{
-		Elem** pSlot = &pArr->m_o0[idx];
+		BSInputEventUser** pSlot = &pArr->m_o0[idx];
 		if (pSlot)
 		{
 			*pSlot = pElem;
@@ -460,19 +460,19 @@ void MenuControls_RegisterHandler(Outer* pThis, Elem* pElem)
 
 // @f4 0x1412a8010
 namespace ns_MenuControls_UnregisterHandler {
-struct Holder {
+struct MenuControls {
     uint8_t unk00[0x18];
-    uint64_t* data;
-    uint32_t capacity;
+    uint64_t* HandlersA_pBuffer;
+    uint32_t HandlersA_iAllocSize;
     uint32_t unk24;
     BSTArrayBase base;
 };
 
-void MenuControls_UnregisterHandler(Holder* obj, uint64_t val) {
+void MenuControls_UnregisterHandler(MenuControls* obj, uint64_t val) {
     uint32_t size = obj->base.size;
     int32_t idx = -1;
     for (uint32_t i = 0; i < size && idx == -1; ++i) {
-        if (obj->data[i] == val) {
+        if (obj->HandlersA_pBuffer[i] == val) {
             idx = (int32_t)i;
         }
     }
@@ -482,7 +482,7 @@ void MenuControls_UnregisterHandler(Holder* obj, uint64_t val) {
         if (rem < count) {
             count = rem;
         }
-        obj->base.MoveItems(obj->data, (uint32_t)idx, size - count, count, sizeof(uint64_t));
+        obj->base.MoveItems(obj->HandlersA_pBuffer, (uint32_t)idx, size - count, count, sizeof(uint64_t));
         obj->base.size--;
     }
 }
@@ -490,121 +490,121 @@ void MenuControls_UnregisterHandler(Holder* obj, uint64_t val) {
 
 // @f4 0x1412a8630
 namespace ns_MenuControls_UnregisterHandlers {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
-struct Object6;
-struct Object7;
-struct Object8;
-struct Object9;
+struct MenuControls;
+struct GFxConvertHandler;
+struct DisconnectHandler;
+struct ClickHandler;
+struct QuickSaveLoadHandler;
+struct MenuOpenHandler;
+struct ScreenshotHandler;
+struct CameraZoomHandler;
+struct PipboyHandler;
 
-struct Object
+struct MenuControls
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
-    Object3* m38; // +0x38
-    Object4* m40; // +0x40
-    Object5* m48; // +0x48
-    Object6* m50; // +0x50
-    Object7* m58; // +0x58
-    Object8* m60; // +0x60
-    Object9* m68; // +0x68
+    GFxConvertHandler* pConvertHandler; // +0x30
+    DisconnectHandler* pDisconnectHandler; // +0x38
+    ClickHandler* pClickHandler; // +0x40
+    QuickSaveLoadHandler* pQuickSaveLoadHandler; // +0x48
+    MenuOpenHandler* pMenuOpenHandler; // +0x50
+    ScreenshotHandler* pScreenshotHandler; // +0x58
+    CameraZoomHandler* pCameraZoomHandler; // +0x60
+    PipboyHandler* pPipboyHandler; // +0x68
 };
 
-struct Object2
+struct GFxConvertHandler
 {
     virtual void* vf0(int);
 };
 
-struct Object3
+struct DisconnectHandler
 {
     virtual void* vf0(int);
 };
 
-struct Object4
+struct ClickHandler
 {
     virtual void* vf0(int);
 };
 
-struct Object5
+struct QuickSaveLoadHandler
 {
     virtual void* vf0(int);
 };
 
-struct Object6
+struct MenuOpenHandler
 {
     virtual void* vf0(int);
 };
 
-struct Object7
+struct ScreenshotHandler
 {
     virtual void* vf0(int);
 };
 
-struct Object8
+struct CameraZoomHandler
 {
     virtual void* vf0(int);
 };
 
-struct Object9
+struct PipboyHandler
 {
     virtual void* vf0(int);
 };
 
-void* MenuControls_UnregisterHandler(Object*, void*);
+void* MenuControls_UnregisterHandler(MenuControls*, void*);
 
-void MenuControls_UnregisterHandlers(Object* apArg1)
+void MenuControls_UnregisterHandlers(MenuControls* apArg1)
 {
-    MenuControls_UnregisterHandler(apArg1, apArg1->m30);
-    MenuControls_UnregisterHandler(apArg1, apArg1->m38);
-    MenuControls_UnregisterHandler(apArg1, apArg1->m40);
-    MenuControls_UnregisterHandler(apArg1, apArg1->m48);
-    MenuControls_UnregisterHandler(apArg1, apArg1->m50);
-    MenuControls_UnregisterHandler(apArg1, apArg1->m58);
-    MenuControls_UnregisterHandler(apArg1, apArg1->m60);
-    MenuControls_UnregisterHandler(apArg1, apArg1->m68);
-    if (apArg1->m30 != 0)
+    MenuControls_UnregisterHandler(apArg1, apArg1->pConvertHandler);
+    MenuControls_UnregisterHandler(apArg1, apArg1->pDisconnectHandler);
+    MenuControls_UnregisterHandler(apArg1, apArg1->pClickHandler);
+    MenuControls_UnregisterHandler(apArg1, apArg1->pQuickSaveLoadHandler);
+    MenuControls_UnregisterHandler(apArg1, apArg1->pMenuOpenHandler);
+    MenuControls_UnregisterHandler(apArg1, apArg1->pScreenshotHandler);
+    MenuControls_UnregisterHandler(apArg1, apArg1->pCameraZoomHandler);
+    MenuControls_UnregisterHandler(apArg1, apArg1->pPipboyHandler);
+    if (apArg1->pConvertHandler != 0)
     {
-        apArg1->m30->vf0(1);
+        apArg1->pConvertHandler->vf0(1);
     }
-    (&apArg1->m30)[0] = 0;
-    if (apArg1->m38 != 0)
+    (&apArg1->pConvertHandler)[0] = 0;
+    if (apArg1->pDisconnectHandler != 0)
     {
-        apArg1->m38->vf0(0 + 1);
+        apArg1->pDisconnectHandler->vf0(0 + 1);
     }
-    (&apArg1->m38)[0] = 0;
-    if (apArg1->m40 != 0)
+    (&apArg1->pDisconnectHandler)[0] = 0;
+    if (apArg1->pClickHandler != 0)
     {
-        apArg1->m40->vf0(1);
+        apArg1->pClickHandler->vf0(1);
     }
-    (&apArg1->m40)[0] = 0;
-    if (apArg1->m48 != 0)
+    (&apArg1->pClickHandler)[0] = 0;
+    if (apArg1->pQuickSaveLoadHandler != 0)
     {
-        apArg1->m48->vf0(1);
+        apArg1->pQuickSaveLoadHandler->vf0(1);
     }
-    (&apArg1->m48)[0] = 0;
-    if (apArg1->m50 != 0)
+    (&apArg1->pQuickSaveLoadHandler)[0] = 0;
+    if (apArg1->pMenuOpenHandler != 0)
     {
-        apArg1->m50->vf0(1);
+        apArg1->pMenuOpenHandler->vf0(1);
     }
-    (&apArg1->m50)[0] = 0;
-    if (apArg1->m58 != 0)
+    (&apArg1->pMenuOpenHandler)[0] = 0;
+    if (apArg1->pScreenshotHandler != 0)
     {
-        apArg1->m58->vf0(1);
+        apArg1->pScreenshotHandler->vf0(1);
     }
-    (&apArg1->m58)[0] = 0;
-    if (apArg1->m60 != 0)
+    (&apArg1->pScreenshotHandler)[0] = 0;
+    if (apArg1->pCameraZoomHandler != 0)
     {
-        apArg1->m60->vf0(1);
+        apArg1->pCameraZoomHandler->vf0(1);
     }
-    (&apArg1->m60)[0] = 0;
-    if (apArg1->m68 != 0)
+    (&apArg1->pCameraZoomHandler)[0] = 0;
+    if (apArg1->pPipboyHandler != 0)
     {
-        apArg1->m68->vf0(1);
+        apArg1->pPipboyHandler->vf0(1);
     }
-    apArg1->m68 = 0;
+    apArg1->pPipboyHandler = 0;
 }
 }   // namespace ns_MenuControls_UnregisterHandlers
 
@@ -632,7 +632,7 @@ int MenuControls_lambda_3cde0ce5_operator_call(void* self, Closable21e* target)
 // @f4 0x1412a87a0
 namespace ns_MenuControls_lambda_3cde0ce5_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -643,7 +643,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int MenuControls_lambda_3cde0ce5_helper_func_cdecl(Closable221* self)
+int MenuControls_lambda_3cde0ce5_helper_func_cdecl(BGSBaseAlias* self)
 {
     if (self != NULL) {
         self->close();
@@ -1796,18 +1796,18 @@ public:
 };
 
 // Input user that shares a handler; the last release frees it.
-class SharedHandlerInputUser : public BSInputEventUser
+class CameraZoomHandler : public BSInputEventUser
 {
 public:
     void CameraZoomHandler_dtor();
 
-    SharedHandler* handler;  // 0x18
+    SharedHandler* spInputLayer;  // 0x18
 };
 
 // Destructor: releases the shared handler.
-void SharedHandlerInputUser::CameraZoomHandler_dtor()
+void CameraZoomHandler::CameraZoomHandler_dtor()
 {
-    SharedHandler* held = handler;
+    SharedHandler* held = spInputLayer;
     if (held && BSInputEnableLayer_DecRef(held) == 0)
         GameHeapFree(held);
     this->BSInputEventUser::~BSInputEventUser();
@@ -2104,16 +2104,16 @@ void* BSInputEventUser::MenuOpenHandler_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x1412aa100
 namespace ns_PipboyHandler_scalar_deleting_dtor {
-struct Object;
+struct PipboyHandler;
 struct Object2;
 
-struct Object
+struct PipboyHandler
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
     uint8_t pad20[0x1];
-    unsigned char m21; // +0x21
+    unsigned char BlockPipboyOpening_EventDataStruct_OptionalValue_hasValue; // +0x21
 };
 
 struct Object2
@@ -2132,16 +2132,16 @@ void* BSTEventSource_BlockPipboyOpeningEvent_UnregisterSink(void*, void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* PipboyHandler_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* PipboyHandler_scalar_deleting_dtor(PipboyHandler* apArg1, int apArg2)
 {
     apArg1->m18 = BSTValueEventSink_BlockPipboyOpeningEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent != 0)
     {
         BSTEventSource_BlockPipboyOpeningEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent->m10, &apArg1->m18);
     }
-    if (apArg1->m21 != 0)
+    if (apArg1->BlockPipboyOpening_EventDataStruct_OptionalValue_hasValue != 0)
     {
-        apArg1->m21 = 0;
+        apArg1->BlockPipboyOpening_EventDataStruct_OptionalValue_hasValue = 0;
     }
     apArg1->m18 = BSTEventSink_BlockPipboyOpeningEvent_vftable;
     apArg1->m0 = BSInputEventUser_vftable;
@@ -3440,10 +3440,10 @@ void BSTArray_BSInputEventUser_BSTArrayHeapAllocator_RemoveFast(void* storage, u
 
 // @f4 0x1412ac850
 namespace ns_CameraZoomHandler_ShouldHandleEvent {
-struct Object;
+struct InputEvent;
 struct Object2;
 
-struct Object
+struct InputEvent
 {
     virtual void vf0();
     virtual void vf1();
@@ -3464,7 +3464,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QZoomIn_ZoomInStr();
 void atexit_UserEvents_QZoomOut_ZoomOutStr();
 
-bool CameraZoomHandler_ShouldHandleEvent(void* apArg1, Object* apArg2)
+bool CameraZoomHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
 {
     if ((UserEvents_QZoomIn_local_static_guard & 1) == 0)
     {
@@ -3520,21 +3520,21 @@ bool ClickHandler_ShouldHandleEvent(char* self, char* apEvent)
 
 // @f4 0x1412ac960
 namespace ns_DisconnectHandler_ShouldHandleEvent {
-struct Other
+struct InputEvent
 {
     uint8_t unk00[0x10];
-    uint32_t state; // 0x10
+    uint32_t eEventType; // 0x10
 };
 
-struct Object
+struct DisconnectHandler
 {
-    bool DisconnectHandler_ShouldHandleEvent(const Other* other) const;
+    bool DisconnectHandler_ShouldHandleEvent(const InputEvent* other) const;
 };
 
 // Whether the other object is in state 5.
-bool Object::DisconnectHandler_ShouldHandleEvent(const Other* other) const
+bool DisconnectHandler::DisconnectHandler_ShouldHandleEvent(const InputEvent* other) const
 {
-    return other->state == 5;
+    return other->eEventType == 5;
 }
 }   // namespace ns_DisconnectHandler_ShouldHandleEvent
 
@@ -3574,13 +3574,13 @@ unsigned char GFxConvertHandler_ShouldHandleEvent(void*, Arg1* apArg1)
 
 // @f4 0x1412ac9a0
 namespace ns_MenuOpenHandler_ShouldHandleEvent {
-struct Object;
+struct InputEvent;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct InputEvent
 {
     virtual void vf0();
     virtual void vf1();
@@ -3619,7 +3619,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QCameraPath_CameraPathStr();
 void atexit_UserEvents_QPause_PauseStr();
 
-bool MenuOpenHandler_ShouldHandleEvent(void* apArg1, Object* apArg2)
+bool MenuOpenHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
 {
     if ((UserEvents_QCameraPath_local_static_guard & 1) == 0)
     {
@@ -3793,7 +3793,7 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
 // @f4 0x1412acbb0
 namespace ns_QuickSaveLoadHandler_ShouldHandleEvent {
 struct Object;
-struct Object2;
+struct InputEvent;
 struct Object3;
 struct Object4;
 
@@ -3803,7 +3803,7 @@ struct Object
     unsigned int m1e0; // +0x1e0
 };
 
-struct Object2
+struct InputEvent
 {
     virtual void vf0();
     virtual void vf1();
@@ -3828,7 +3828,7 @@ void* BSFixedString_ctor_char(void*, const char*);
 void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QQuicksave_QuicksaveStr();
 
-bool QuickSaveLoadHandler_ShouldHandleEvent(void* apArg1, Object2* apArg2)
+bool QuickSaveLoadHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
 {
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m1e0 <= 0)
     {
@@ -3856,11 +3856,11 @@ bool QuickSaveLoadHandler_ShouldHandleEvent(void* apArg1, Object2* apArg2)
 
 // @f4 0x1412acc50
 namespace ns_ScreenshotHandler_ShouldHandleEvent {
-struct Object;
+struct InputEvent;
 struct Object2;
 struct Object3;
 
-struct Object
+struct InputEvent
 {
     virtual void vf0();
     virtual void vf1();
@@ -3889,7 +3889,7 @@ Object3* BSGameStreamUtility_QInstance(void*);
 void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QScreenshot_ScreenshotStr();
 
-bool ScreenshotHandler_ShouldHandleEvent(void* apArg1, Object* apArg2)
+bool ScreenshotHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
 {
     if ((UserEvents_QScreenshot_local_static_guard & 1) == 0)
     {

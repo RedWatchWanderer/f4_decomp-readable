@@ -215,7 +215,7 @@ void hclClothInstance_setTransformSet(hclClothInstance* self, int index, hclTran
 
 // @f4 0x141ddc850
 namespace ns_hclClothInstance_addAction {
-class Shared
+class hclAction
 {
 public:
     void* vptr;                     // 0x00
@@ -248,23 +248,23 @@ extern char hkContainerHeapAllocator_s_alloc;
 
 struct PtrArray
 {
-    Shared** data;    // 0x00
+    hclAction** data;    // 0x00
     uint32_t pad08;
     uint32_t capacityAndFlags;  // 0x0c
 };
 
-struct Owner
+struct hclClothInstance
 {
     char pad00[0x50];
-    PtrArray items;   // 0x50
+    PtrArray m_actions;   // 0x50
 
-    void hclClothInstance_addAction(Shared* item);
+    void hclClothInstance_addAction(hclAction* item);
 };
 
-void Owner::hclClothInstance_addAction(Shared* item)
+void hclClothInstance::hclClothInstance_addAction(hclAction* item)
 {
     item->AddRef();
-    PtrArray* arr = &items;
+    PtrArray* arr = &m_actions;
     int* sizePtr = (int*)&arr->pad08;
     if (*sizePtr == (int)(arr->capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
@@ -727,10 +727,10 @@ static inline void PushTrace(const char* label)
     }
 }
 
-struct ClothInstance;
-struct World;
+struct hclClothInstance;
+struct hclWorld;
 struct SourceGroup;
-struct Item;
+struct hclBuffer;
 
 struct Link
 {
@@ -749,26 +749,26 @@ struct SourceGroup
     int32_t linkCount;
 };
 
-struct World
+struct hclWorld
 {
     uint8_t unk00[0x48];
-    Item** items;
+    hclBuffer** items;
     uint8_t unk50[0x08];
     SourceGroup** groups;
 };
 
-struct ClothInstance
+struct hclClothInstance
 {
     uint8_t unk00[0x10];
-    World* world;
-    int32_t worldIndex;
-    uint32_t unk1c;
-    uint64_t unk20;
+    hclWorld* m_clothData;
+    int32_t m_currentState;
+    uint32_t m_stateTiming;
+    uint64_t m_simClothInstances_m_data;
     uint64_t unk28;
-    Item** externalItems;
+    hclBuffer** m_buffers_m_data;
 };
 
-struct Item
+struct hclBuffer
 {
     virtual void unk00();
     virtual void unk08();
@@ -780,23 +780,23 @@ struct Item
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual uint32_t unk50(const World* world, const ClothInstance* instance, uint8_t* buffer);
-    virtual uint32_t unk58(const ClothInstance* instance);
-    virtual void unk60(const ClothInstance* instance, uint8_t* buffer);
+    virtual uint32_t unk50(const hclWorld* world, const hclClothInstance* instance, uint8_t* buffer);
+    virtual uint32_t unk58(const hclClothInstance* instance);
+    virtual void unk60(const hclClothInstance* instance, uint8_t* buffer);
 };
 
 // src: PC_PDB_2019 0x141ddd2f0
-void* hclClothInstance_prepareTempBuffers(const ClothInstance* instance, const World* world, void* buffer)
+void* hclClothInstance_prepareTempBuffers(const hclClothInstance* instance, const hclWorld* world, void* buffer)
 {
     PushTrace(str_TtRuntime_Buffers_Prepare);
 
-    SourceGroup* group = instance->world->groups[instance->worldIndex];
+    SourceGroup* group = instance->m_clothData->groups[instance->m_currentState];
     uint8_t* cursor = static_cast<uint8_t*>(buffer);
     uint32_t largest = 0;
 
     for (int32_t i = 0; i < group->itemCount; ++i)
     {
-        Item* item = instance->world->items[group->itemIndices[i]];
+        hclBuffer* item = instance->m_clothData->items[group->itemIndices[i]];
         cursor += item->unk50(world, instance, cursor);
         uint32_t value = item->unk58(instance);
         if (value > largest)
@@ -805,7 +805,7 @@ void* hclClothInstance_prepareTempBuffers(const ClothInstance* instance, const W
 
     for (int32_t i = 0; i < group->itemCount; ++i)
     {
-        Item* item = instance->world->items[group->itemIndices[i]];
+        hclBuffer* item = instance->m_clothData->items[group->itemIndices[i]];
         item->unk60(instance, cursor);
     }
 
@@ -814,7 +814,7 @@ void* hclClothInstance_prepareTempBuffers(const ClothInstance* instance, const W
     for (int32_t i = 0; i < group->linkCount; ++i)
     {
         int32_t itemIndex = *(const int32_t*)((uintptr_t)(i * 16) + (uintptr_t)group->links);
-        Item* item = instance->externalItems[itemIndex];
+        hclBuffer* item = instance->m_buffers_m_data[itemIndex];
         if (item)
             cursor = item->unk28(cursor);
     }
@@ -969,7 +969,7 @@ hclClothInstance* hclClothInstance::hclClothInstance_scalar_deleting_dtor(unsign
 // @f4 0x141ddd8d0
 namespace ns_hkArrayBase_hclBuffer_clearAndDeallocate {
 typedef void* Element;
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -980,10 +980,10 @@ struct Array {
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hclBuffer_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclBuffer_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclBuffer_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hclBuffer_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
         allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
@@ -996,7 +996,7 @@ void Array::hkArrayBase_hclBuffer_clearAndDeallocate(Allocator& allocator) {
 namespace ns_hkArrayBase_hclSimClothInstance_clearAndDeallocate {
 typedef void* Element;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -1009,10 +1009,10 @@ struct Array
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hclSimClothInstance_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclSimClothInstance_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclSimClothInstance_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hclSimClothInstance_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
@@ -1025,7 +1025,7 @@ void Array::hkArrayBase_hclSimClothInstance_clearAndDeallocate(Allocator& alloca
 // @f4 0x141ddd990
 namespace ns_hkArrayBase_hclTransformSet_clearAndDeallocate {
 typedef void* Element;
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -1036,10 +1036,10 @@ struct Array {
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hclTransformSet_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclTransformSet_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclTransformSet_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hclTransformSet_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
         allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));

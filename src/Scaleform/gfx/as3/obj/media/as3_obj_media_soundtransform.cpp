@@ -30,31 +30,31 @@
 
 // @f4 0x1423b8cf0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5 {
-struct Object {
+struct VM {
     char pad[0xa8];
     uint8_t disabled;
 };
 
-struct Source {
+struct Value {
     char pad[0x10];
-    int64_t base;
+    int64_t value_VNumber;
 };
 
 struct Request {
-    Object* object;
+    VM* object;
     void* target;
     double amount;
 };
 
-double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
+double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_5_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_5)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5(void* first, VM* object, Value* source, void* target, uint32_t count, void* context)
 {
-    int64_t base = source->base;
+    int64_t base = source->value_VNumber;
     Request request;
 
     request.amount = Scaleform_GFx_NumberUtil_NaN(first, object, source);
@@ -126,31 +126,31 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423b8df0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_7 {
-struct Object {
+struct VM {
     char pad[0xa8];
     uint8_t disabled;
 };
 
-struct Source {
+struct Value {
     char pad[0x10];
-    int64_t base;
+    int64_t value_VNumber;
 };
 
 struct Request {
-    Object* object;
+    VM* object;
     void* target;
     double amount;
 };
 
-double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
+double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_7_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_7)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_7(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_7(void* first, VM* object, Value* source, void* target, uint32_t count, void* context)
 {
-    int64_t base = source->base;
+    int64_t base = source->value_VNumber;
     Request request;
 
     request.amount = Scaleform_GFx_NumberUtil_NaN(first, object, source);
@@ -324,29 +324,29 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423b8fe0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_9 {
-struct Object {
+struct VM {
     char pad[0xa8];
     uint8_t disabled;
 };
 
-struct Source {
+struct Value {
     char pad[0x10];
     int64_t base;
 };
 
 struct Request {
-    Object* object;
+    VM* object;
     void* target;
     double amount;
 };
 
-double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
+double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_9_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_9)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_9(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_9(void* first, VM* object, Value* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -523,29 +523,29 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423b91c0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_11 {
-struct Object {
+struct VM {
     char pad[0xa8];
     uint8_t disabled;
 };
 
-struct Source {
+struct Value {
     char pad[0x10];
     int64_t base;
 };
 
 struct Request {
-    Object* object;
+    VM* object;
     void* target;
     double amount;
 };
 
-double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
+double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_11_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_11)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_11(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_11(void* first, VM* object, Value* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -567,7 +567,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_ulong {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong)(long long, unsigned int*);
 
-struct Context {
+struct VM {
     unsigned char field_00[0xa8];
     unsigned char disabled;
 };
@@ -578,27 +578,27 @@ struct Source {
     long long offset;
 };
 
-struct Value16 {
+struct VU {
     unsigned int code;
     unsigned int field_04;
     long long field_08;
 };
 
-struct Record {
+struct Value {
     unsigned int flags;
     unsigned int field_04;
     long long field_08;
-    Value16 value;
+    VU value;
 };
 
 struct Lookup {
-    Context* context;
-    Record* record;
+    VM* context;
+    Value* record;
     unsigned int code;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_0(void* unused, Context* context, Source* source, Record* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_0(void* unused, VM* context, Source* source, Value* record)
 {
     Lookup lookup;
     lookup.context = context;
@@ -606,11 +606,11 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_0(void* unused, Context* c
     lookup.code = 0;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_ulong_at_8) + source->offset, &lookup.code);
     if (lookup.context->disabled == 0) {
-        Record* target = lookup.record;
+        Value* target = lookup.record;
         unsigned int code = lookup.code;
         unsigned int flags = target->flags;
         target->flags = (flags & 0xffffffe3) | 3;
-        Value16 result;
+        VU result;
         result.code = code;
         target->value = result;
     }
@@ -622,7 +622,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_1 {
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1)(long long, unsigned int*);
 
-struct Context {
+struct VM {
     unsigned char field_00[0xa8];
     unsigned char disabled;
 };
@@ -633,27 +633,27 @@ struct Source {
     long long offset;
 };
 
-struct Value16 {
+struct VU {
     unsigned int code;
     unsigned int field_04;
     long long field_08;
 };
 
-struct Record {
+struct Value {
     unsigned int flags;
     unsigned int field_04;
     long long field_08;
-    Value16 value;
+    VU value;
 };
 
 struct Lookup {
-    Context* context;
-    Record* record;
+    VM* context;
+    Value* record;
     unsigned int code;
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_1(void* unused, Context* context, Source* source, Record* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_1(void* unused, VM* context, Source* source, Value* record)
 {
     Lookup lookup;
     lookup.context = context;
@@ -661,11 +661,11 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_1(void* unused, Context* c
     lookup.code = 0;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_1_at_8) + source->offset, &lookup.code);
     if (lookup.context->disabled == 0) {
-        Record* target = lookup.record;
+        Value* target = lookup.record;
         unsigned int code = lookup.code;
         unsigned int flags = target->flags;
         target->flags = (flags & 0xffffffe2) | 2;
-        Value16 result;
+        VU result;
         result.code = code;
         target->value = result;
     }
@@ -683,37 +683,37 @@ struct RefObject
     uint32_t refCount;  // 20
 };
 
-struct Holder
+struct Value
 {
     uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
+    uint64_t Bonus;
+    char* value_VNumber;
 };
 
-struct Context
+struct VM
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t MHeap;
+    uint64_t XMLSupport_;
+    uint64_t OpStack_pCurrent;
+    uint64_t OpStack_pStack;
+    uint64_t OpStack_pCurrentPage;
+    uint64_t OpStack_pReserved;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t RegisterFile_pRF;
     uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
+    uint64_t RegisterFile_pCurrentPage;
+    uint64_t RegisterFile_pReserved;
+    uint64_t ScopeStack_Data_Data;
+    uint64_t ScopeStack_Data_Size;
+    uint64_t ScopeStack_Data_Policy;
+    uint64_t ScopeStack_Data_pHeap;
+    bool HandleException;
 };
 
 typedef void (*LookupFn)(char* base, RefObject** out);
@@ -732,19 +732,19 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_ID3Info(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_ID3Info(void* unused, VM* ctx, Value* holder, void* target)
 {
     struct Locals
     {
-        Context* ctx;
+        VM* ctx;
         void* target;
         RefObject* obj;
     } l;
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_ID3Info(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_ID3Info_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_ID3Info(holder->value_VNumber + Scaleform_GFx_AS3_ThunkFunc0_Method_ID3Info_at_8, &l.obj);
+    if (!l.ctx->HandleException) {
         void* t = l.target;
         RefObject* arg = l.obj;
         if (arg) {
@@ -951,46 +951,46 @@ extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5_at_8;
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 
-struct RefObject {
+struct ASStringNode {
     uint8_t pad0[0x18];
-    int32_t refCount;
+    int32_t RefCount;
 
     void Release() {
-        if (--refCount == 0)
+        if (--RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(this);
     }
 };
 
-struct Attachment {
+struct ASStringManager {
     uint8_t pad0[0x40];
-    RefObject object;
+    ASStringNode object;
 };
 
-struct Node {
+struct StringManager {
     uint8_t pad0[0x208];
-    Attachment* attachment;
+    ASStringManager* attachment;
 };
 
-struct SceneObject {
+struct VM {
     uint8_t pad0[0x10];
-    Node* node;
+    StringManager* node;
     uint8_t pad1[0x90];
     bool visible;
 };
 
 struct Frame {
-    SceneObject* object;
+    VM* object;
     void* target;
-    RefObject* ref;
+    ASStringNode* ref;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_5(void* owner, SceneObject* object, AnimationContext* context, void* target) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_5(void* owner, VM* object, AnimationContext* context, void* target) {
     char* anchor = context->anchor;
     Frame frame;
     frame.object = object;
     frame.target = target;
     frame.ref = &frame.object->node->attachment->object;
-    ++frame.ref->refCount;
+    ++frame.ref->RefCount;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_5_at_8, &frame.ref);
     if (!frame.object->visible)
         Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(frame.target, &frame.ref);
@@ -1009,13 +1009,13 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_6(void* apA, void* apB, ch
 
 // @f4 0x1423b9630
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_media {
-struct Object
+struct VM
 {
     uint8_t unknown000[0xa8];
     uint8_t unknown0a8;
 };
 
-struct Source
+struct Value
 {
     uint8_t unknown000[0x10];
     uint8_t* unknown010;
@@ -1035,12 +1035,12 @@ struct Aux
     uint64_t unknown008;
 };
 
-void Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_media(Result* result, Object* object, uint64_t value, int32_t count, uint64_t extra, Aux* aux);
+void Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_media(Result* result, VM* object, uint64_t value, int32_t count, uint64_t extra, Aux* aux);
 
 extern int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_fl_media_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_media)(uint8_t*, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_fl_media(void* context, Object* object, Source* source, uint64_t value, int32_t count, uint64_t extra)
+void Scaleform_GFx_AS3_ThunkFunc2_Func_fl_media(void* context, VM* object, Value* source, uint64_t value, int32_t count, uint64_t extra)
 {
     uint8_t* data = source->unknown010;
     Result result;
@@ -1536,14 +1536,14 @@ struct RefObject
     uint32_t refCount;  // 20
 };
 
-struct Holder
+struct Value
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Bonus;
     char* unk10;
 };
 
-struct Context
+struct VM
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1585,11 +1585,11 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_SoundTransform(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_SoundTransform(void* unused, VM* ctx, Value* holder, void* target)
 {
     struct Locals
     {
-        Context* ctx;
+        VM* ctx;
         void* target;
         RefObject* obj;
     } l;
@@ -1653,14 +1653,14 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(MovieChild*, MovieLoadConte
 void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(MovieRoot*, MovieChild*);
 void Scaleform_GFx_AS3_Class_ctor(MovieWrapper*, MovieRoot*);
 
-struct MovieInstance
+struct VM
 {
     MovieRoot* root;
 
-    MovieInstance* Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_MakeClassTraits(MovieLoadContext* context);
+    VM* Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_MakeClassTraits(MovieLoadContext* context);
 };
 
-MovieInstance* MovieInstance::Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_MakeClassTraits(MovieLoadContext* context)
+VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_MakeClassTraits(MovieLoadContext* context)
 {
     MovieHeap* heap = context->heap;
     MovieRoot* newRoot = static_cast<MovieRoot*>(heap->Allocate(0xd0));
@@ -1858,29 +1858,29 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
 
 // @f4 0x1423b9fb0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_1 {
-struct Object {
+struct VM {
     char pad[0xa8];
     uint8_t disabled;
 };
 
-struct Source {
+struct Value {
     char pad[0x10];
     int64_t base;
 };
 
 struct Request {
-    Object* object;
+    VM* object;
     void* target;
     double amount;
 };
 
-double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
+double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_1_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_1)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_1(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_1(void* first, VM* object, Value* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -1959,7 +1959,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_3 {
 class __multiple_inheritance Target;
 struct Owner;
 
-struct Holder {
+struct Value {
     void* unk00;
     void* unk08;
     Target* target;
@@ -1969,7 +1969,7 @@ typedef void (Target::*Handler)(void* arg, double value);
 
 extern Handler Scaleform_GFx_AS3_ThunkFunc1_Method_fl_media_SoundTransform_3;
 
-double Scaleform_GFx_NumberUtil_NaN(void* context, Owner* owner, Holder* holder, void* arg);
+double Scaleform_GFx_NumberUtil_NaN(void* context, Owner* owner, Value* holder, void* arg);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* modifiers, uint32_t* count, double* value);
 
 struct Params {
@@ -1978,7 +1978,7 @@ struct Params {
     double value;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_3(void* context, Owner* owner, Holder* holder, void* arg, uint32_t count, void* modifiers)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_3(void* context, Owner* owner, Value* holder, void* arg, uint32_t count, void* modifiers)
 {
     Target* target = holder->target;
     Params params;
@@ -2734,29 +2734,29 @@ struct Result {
 };
 
 // src: reasoned name
-struct Context {
+struct VM {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t MHeap;
+    uint64_t XMLSupport_;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t OpStack_pStack;
+    uint64_t OpStack_pCurrentPage;
+    uint64_t OpStack_pReserved;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t RegisterFile_pRF;
     uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint8_t flag;   // 0xa8
+    uint64_t RegisterFile_pCurrentPage;
+    uint64_t RegisterFile_pReserved;
+    uint64_t ScopeStack_Data_Data;
+    uint64_t ScopeStack_Data_Size;
+    uint64_t ScopeStack_Data_Policy;
+    uint64_t ScopeStack_Data_pHeap;
+    uint8_t HandleException;   // 0xa8
 };
 
 // src: reasoned name
@@ -2775,8 +2775,8 @@ struct Variant {
     inline void Release();
 };
 
-Result* Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_double_long_ctor(Result* self, Context* context, void* arg3, uint32_t count, Frame* frame, Source* source);
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Context* context, const void* name, Variant* out, uint64_t* slot);
+Result* Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_double_long_ctor(Result* self, VM* context, void* arg3, uint32_t count, Frame* frame, Source* source);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* context, const void* name, Variant* out, uint64_t* slot);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
 extern char Scaleform_GFx_AS3_fl_media_SoundTransformTI;
@@ -2792,11 +2792,11 @@ inline void Variant::Release()
     }
 }
 
-Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_media(Result* self, Context* context, void* result, uint32_t count, Frame* frame, Source* source)
+Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_media(Result* self, VM* context, void* result, uint32_t count, Frame* frame, Source* source)
 {
     Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_double_long_ctor(self, context, result, count, frame, source);
     self->unk20 = source->unk10;
-    if (context->flag == 0 && count > 2) {
+    if (context->HandleException == 0 && count > 2) {
         Variant variant;
         variant.bits = 0;
         variant.value = 0;
@@ -2895,18 +2895,18 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_ID3Info_ctor {
 extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self);
 extern "C" float Scaleform_GFx_AS3_Instances_fl_media_ID3Info_vftable;
 
-struct Cls {
+struct ID3Info {
     void* vtable;
     uint8_t unk08[0x20];
-    void* unk28;
+    void* pTraits;
     uint8_t unk30[0x10];
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
+    void* album;
+    void* artist;
+    void* comment;
+    void* genre;
+    void* songName;
+    void* track;
+    void* year;
 };
 
 struct RefCounted {
@@ -2914,58 +2914,58 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" Cls* Scaleform_GFx_AS3_Instances_fl_media_ID3Info_ctor(Cls* self)
+extern "C" ID3Info* Scaleform_GFx_AS3_Instances_fl_media_ID3Info_ctor(ID3Info* self)
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(self);
     self->vtable = &Scaleform_GFx_AS3_Instances_fl_media_ID3Info_vftable;
 
-    void* a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->unk28) + 0x80);
+    void* a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pTraits) + 0x80);
     void* b = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0x10);
     void* c = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0x208);
     void* p = reinterpret_cast<uint8_t*>(c) + 0x40;
-    self->unk40 = p;
+    self->album = p;
     ++reinterpret_cast<RefCounted*>(p)->refCount;
 
-    a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->unk28) + 0x80);
+    a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pTraits) + 0x80);
     b = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0x10);
     c = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0x208);
     p = reinterpret_cast<uint8_t*>(c) + 0x40;
-    self->unk48 = p;
+    self->artist = p;
     ++reinterpret_cast<RefCounted*>(p)->refCount;
 
-    a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->unk28) + 0x80);
+    a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pTraits) + 0x80);
     b = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0x10);
     c = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0x208);
     p = reinterpret_cast<uint8_t*>(c) + 0x40;
-    self->unk50 = p;
+    self->comment = p;
     ++reinterpret_cast<RefCounted*>(p)->refCount;
 
-    a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->unk28) + 0x80);
+    a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pTraits) + 0x80);
     b = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0x10);
     c = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0x208);
     p = reinterpret_cast<uint8_t*>(c) + 0x40;
-    self->unk58 = p;
+    self->genre = p;
     ++reinterpret_cast<RefCounted*>(p)->refCount;
 
-    a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->unk28) + 0x80);
+    a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pTraits) + 0x80);
     b = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0x10);
     c = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0x208);
     p = reinterpret_cast<uint8_t*>(c) + 0x40;
-    self->unk60 = p;
+    self->songName = p;
     ++reinterpret_cast<RefCounted*>(p)->refCount;
 
-    a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->unk28) + 0x80);
+    a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pTraits) + 0x80);
     b = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0x10);
     c = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0x208);
     p = reinterpret_cast<uint8_t*>(c) + 0x40;
-    self->unk68 = p;
+    self->track = p;
     ++reinterpret_cast<RefCounted*>(p)->refCount;
 
-    a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->unk28) + 0x80);
+    a = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pTraits) + 0x80);
     b = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a) + 0x10);
     c = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0x208);
     p = reinterpret_cast<uint8_t*>(c) + 0x40;
-    self->unk70 = p;
+    self->year = p;
     ++reinterpret_cast<RefCounted*>(p)->refCount;
 
     return self;
@@ -3194,22 +3194,22 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_me
 
 // @f4 0x1423bace0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_ctor {
-struct Object
+struct SoundLoaderContext
 {
 	void** pVtable;
 	char pad08[0x38];
-	unsigned __int64 u40;
-	unsigned char u48;
+	unsigned __int64 bufferTime;
+	unsigned char checkPolicyFile;
 };
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(SoundLoaderContext* apThis);
 extern void* Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_vftable[];
 
-Object* Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_ctor(Object* apThis)
+SoundLoaderContext* Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_ctor(SoundLoaderContext* apThis)
 {
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_vftable;
-	apThis->u48 = 0;
-	apThis->u40 = 0x408f400000000000;
+	apThis->checkPolicyFile = 0;
+	apThis->bufferTime = 0x408f400000000000;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_ctor
@@ -3326,39 +3326,39 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_media_S
 
 // @f4 0x1423bae40
 namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_ID3Info {
-struct Context
+struct VM
 {
     char field_00[0xa8];
-    uint8_t skip;
+    uint8_t HandleException;
 };
 
-struct Object
+struct ID3Info
 {
     char field_00[0x20];
-    uint32_t refs;
+    uint32_t RefCount;
 };
 
 struct Holder
 {
-    Context* context;
+    VM* context;
     void* target;
-    Object* object;
+    ID3Info* object;
 };
 
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Object* object);
-extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Object* object);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, ID3Info* object);
+extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ID3Info* object);
 
-inline bool IsTagged(Object* object)
+inline bool IsTagged(ID3Info* object)
 {
     return (reinterpret_cast<uintptr_t>(object) & 1) != 0;
 }
 
-inline void Release(Object* object)
+inline void Release(ID3Info* object)
 {
     if (object && !IsTagged(object)) {
-        uint32_t refs = object->refs;
+        uint32_t refs = object->RefCount;
         if ((refs & 0x3fffff) != 0) {
-            object->refs = refs - 1;
+            object->RefCount = refs - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
         }
     }
@@ -3367,24 +3367,24 @@ inline void Release(Object* object)
 // Passes the held object to a handler, then releases the holder's reference.
 void Scaleform_GFx_AS3_UnboxArgV0_dtor_fl_media(Holder* holder)
 {
-    if (!holder->context->skip) {
+    if (!holder->context->HandleException) {
         void* target = holder->target;
-        Object* object = holder->object;
+        ID3Info* object = holder->object;
         if (object) {
-            object->refs = (object->refs + 1) & 0x8fbfffff;
+            object->RefCount = (object->RefCount + 1) & 0x8fbfffff;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, object);
         Release(object);
     }
-    Object* held = holder->object;
+    ID3Info* held = holder->object;
     if (held) {
         if (IsTagged(held)) {
-            holder->object = reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(held) - 1);
+            holder->object = reinterpret_cast<ID3Info*>(reinterpret_cast<uintptr_t>(held) - 1);
             return;
         }
-        uint32_t refs = held->refs;
+        uint32_t refs = held->RefCount;
         if ((refs & 0x3fffff) != 0) {
-            held->refs = refs - 1;
+            held->RefCount = refs - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(held);
         }
     }
@@ -3401,12 +3401,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct Camera {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_media_Camera_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_media_Camera_dtor(Camera* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -3434,12 +3434,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct ID3Info {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_dtor(ID3Info* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -3459,75 +3459,75 @@ void Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_dtor(Host* self) {
 
 // @f4 0x1423bb000
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_ID3Info_dtor {
-struct CountedRep {
-    void* field00;
-    void* field08;
-    void* field10;
-    int32_t refCount;
+struct ASStringNode {
+    void* pData;
+    void* pManager;
+    void* pLower;
+    int32_t RefCount;
 };
 
-struct HolderOfReps {
+struct ID3Info {
     void* field00;
-    void* field08;
-    void* field10;
-    void* field18;
+    void* _pRCC;
+    void* pNext;
+    void* pPrev;
     void* field20;
-    void* field28;
-    void* field30;
-    void* field38;
-    CountedRep* rep40;
-    CountedRep* rep48;
-    CountedRep* rep50;
-    CountedRep* rep58;
-    CountedRep* rep60;
-    CountedRep* rep68;
-    CountedRep* rep70;
+    void* pTraits;
+    void* DynAttrs;
+    void* pUserDataHolder;
+    ASStringNode* album;
+    ASStringNode* artist;
+    ASStringNode* comment;
+    ASStringNode* genre;
+    ASStringNode* songName;
+    ASStringNode* track;
+    ASStringNode* year;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(CountedRep* rep);
-void Scaleform_GFx_AS3_Instance_dtor(HolderOfReps* self);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* rep);
+void Scaleform_GFx_AS3_Instance_dtor(ID3Info* self);
 
-void Scaleform_GFx_AS3_Instances_fl_media_ID3Info_dtor(HolderOfReps* self)
+void Scaleform_GFx_AS3_Instances_fl_media_ID3Info_dtor(ID3Info* self)
 {
     {
-        CountedRep* rep = self->rep70;
-        if (--rep->refCount == 0) {
+        ASStringNode* rep = self->year;
+        if (--rep->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(rep);
         }
     }
     {
-        CountedRep* rep = self->rep68;
-        if (--rep->refCount == 0) {
+        ASStringNode* rep = self->track;
+        if (--rep->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(rep);
         }
     }
     {
-        CountedRep* rep = self->rep60;
-        if (--rep->refCount == 0) {
+        ASStringNode* rep = self->songName;
+        if (--rep->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(rep);
         }
     }
     {
-        CountedRep* rep = self->rep58;
-        if (--rep->refCount == 0) {
+        ASStringNode* rep = self->genre;
+        if (--rep->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(rep);
         }
     }
     {
-        CountedRep* rep = self->rep50;
-        if (--rep->refCount == 0) {
+        ASStringNode* rep = self->comment;
+        if (--rep->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(rep);
         }
     }
     {
-        CountedRep* rep = self->rep48;
-        if (--rep->refCount == 0) {
+        ASStringNode* rep = self->artist;
+        if (--rep->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(rep);
         }
     }
     {
-        CountedRep* rep = self->rep40;
-        if (--rep->refCount == 0) {
+        ASStringNode* rep = self->album;
+        if (--rep->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(rep);
         }
     }
@@ -3545,12 +3545,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct Microphone {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_dtor(Microphone* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -3578,12 +3578,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct Sound {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_media_Sound_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_media_Sound_dtor(Sound* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -3611,12 +3611,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct SoundChannel {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_dtor(SoundChannel* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -3644,12 +3644,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct SoundLoaderContext {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_dtor(SoundLoaderContext* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -3677,12 +3677,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct SoundMixer {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_dtor(SoundMixer* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -3710,12 +3710,12 @@ struct RefObj {
     uint32_t refCount;
 };
 
-struct Host {
+struct SoundTransform {
     uint64_t unk00[25];
     uintptr_t unkC8;
 };
 
-void Scaleform_GFx_AS3_ClassTraits_fl_media_SoundTransform_dtor(Host* self) {
+void Scaleform_GFx_AS3_ClassTraits_fl_media_SoundTransform_dtor(SoundTransform* self) {
     uintptr_t ptr = self->unkC8;
     if (ptr) {
         if (ptr & 1) {
@@ -3735,9 +3735,9 @@ void Scaleform_GFx_AS3_ClassTraits_fl_media_SoundTransform_dtor(Host* self) {
 
 // @f4 0x1423bb360
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Camera_scalar_deleting_dtor {
-struct Object {
+struct Camera {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -3756,17 +3756,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(Camera* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_media_Camera_scalar_deleting_dtor(Object* object, uint32_t flags)
+Camera* Scaleform_GFx_AS3_ClassTraits_fl_media_Camera_scalar_deleting_dtor(Camera* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -3856,42 +3856,42 @@ struct GcPointer
 
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 
-struct ScriptObject
+struct ID3Info
 {
     void* dispatch;
     uintptr_t collectorAndFlags;
-    GcObject* next;
-    GcObject* previous;
-    uint32_t referenceState;
+    GcObject* pNext;
+    GcObject* pPrev;
+    uint32_t RefCount;
     uint32_t objectFlags;
-    uint64_t objectData28;
-    uint64_t objectData30;
-    uint64_t propertyData38;
-    uint64_t propertyData40;
-    uint64_t propertyData48;
-    uint64_t propertyData50;
-    uint64_t propertyData58;
-    uint64_t propertyData60;
+    uint64_t FirstOwnSlotNum;
+    uint64_t Parent;
+    uint64_t VArray_Data_Data;
+    uint64_t VArray_Data_Size;
+    uint64_t VArray_Data_Policy;
+    uint64_t Set;
+    uint64_t FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber;
     uint64_t propertyData68;
-    uint64_t propertyData70;
+    uint64_t Flags;
     uint64_t propertyData78;
-    uint64_t propertyData80;
-    GcPointer objectLink;
-    GcPointer ownerLink;
-    uint64_t memberData98;
+    uint64_t pVM;
+    GcPointer pConstructor;
+    GcPointer pParent;
+    uint64_t pVTable_pObject;
     uint64_t memberDataA0;
-    void* memberStorage;
-    uint64_t memberStorageSize;
-    uint64_t objectDataB8;
-    uint64_t objectDataC0;
+    void* InitScope_Data_Data;
+    uint64_t InitScope_Data_Size;
+    uint64_t InitScope_Data_Policy;
+    uint64_t InitScope_Data_pHeap;
     GcPointer retainedObject;
 
-    ScriptObject* Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_scalar_deleting_dtor(unsigned deleteFlags);
+    ID3Info* Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_scalar_deleting_dtor(unsigned deleteFlags);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(ScriptObject* object);
+void Scaleform_GFx_AS3_Traits_dtor(ID3Info* object);
 
-ScriptObject* ScriptObject::Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_scalar_deleting_dtor(unsigned deleteFlags)
+ID3Info* ID3Info::Scaleform_GFx_AS3_ClassTraits_fl_media_ID3Info_scalar_deleting_dtor(unsigned deleteFlags)
 {
     retainedObject.Release();
     Scaleform_GFx_AS3_Traits_dtor(this);
@@ -3972,9 +3972,9 @@ void* Scaleform_GFx_AS3_Instances_fl_media_ID3Info_scalar_deleting_dtor(void* ap
 
 // @f4 0x1423bb500
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_scalar_deleting_dtor {
-struct Object {
+struct Microphone {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -3993,17 +3993,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(Microphone* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_scalar_deleting_dtor(Object* object, uint32_t flags)
+Microphone* Scaleform_GFx_AS3_ClassTraits_fl_media_Microphone_scalar_deleting_dtor(Microphone* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -4054,9 +4054,9 @@ void* Scaleform_GFx_AS3_Classes_fl_media_Microphone_scalar_deleting_dtor(void* a
 
 // @f4 0x1423bb5b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_Sound_scalar_deleting_dtor {
-struct Object {
+struct Sound {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -4075,17 +4075,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(Sound* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_media_Sound_scalar_deleting_dtor(Object* object, uint32_t flags)
+Sound* Scaleform_GFx_AS3_ClassTraits_fl_media_Sound_scalar_deleting_dtor(Sound* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -4183,41 +4183,41 @@ struct Allocator
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-struct Resource
+struct Traits
 {
     uint8_t  unk00[0x20];
-    uint32_t refCount; // 0x20, low 22 bits count references
+    uint32_t RefCount; // 0x20, low 22 bits count references
 };
 
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Resource* resource);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Traits* resource);
 
-struct Object
+struct SoundChannel
 {
-    Object* Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_scalar_deleting_dtor(uint32_t flags);
+    SoundChannel* Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_scalar_deleting_dtor(uint32_t flags);
 
     uint8_t unk00[0xC8];
     // 0xC8: a resource pointer, or a tagged value when the low bit is set
-    Resource* resource;
+    Traits* ITraits;
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object); // base destructor
+void Scaleform_GFx_AS3_Traits_dtor(SoundChannel* object); // base destructor
 
 // Deleting destructor: releases the resource, runs the base destructor and frees the object when bit 0 is set.
-Object* Object::Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_scalar_deleting_dtor(uint32_t flags)
+SoundChannel* SoundChannel::Scaleform_GFx_AS3_ClassTraits_fl_media_SoundChannel_scalar_deleting_dtor(uint32_t flags)
 {
-    Resource* r = resource;
+    Traits* r = ITraits;
     if (r)
     {
         if (reinterpret_cast<uintptr_t>(r) & 1)
         {
-            resource = reinterpret_cast<Resource*>(reinterpret_cast<uintptr_t>(r) - 1);
+            ITraits = reinterpret_cast<Traits*>(reinterpret_cast<uintptr_t>(r) - 1);
         }
         else
         {
-            uint32_t count = r->refCount;
+            uint32_t count = r->RefCount;
             if (count & 0x3FFFFF)
             {
-                r->refCount = count - 1;
+                r->RefCount = count - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(r);
             }
         }
@@ -4306,9 +4306,9 @@ Deletable* Deletable_ScalarDeletingDtor(Deletable* self, unsigned int flags)
 
 // @f4 0x1423bb790
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_scalar_deleting_dtor {
-struct Object {
+struct SoundLoaderContext {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -4327,17 +4327,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(SoundLoaderContext* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_scalar_deleting_dtor(Object* object, uint32_t flags)
+SoundLoaderContext* Scaleform_GFx_AS3_ClassTraits_fl_media_SoundLoaderContext_scalar_deleting_dtor(SoundLoaderContext* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -4425,9 +4425,9 @@ void* Scaleform_GFx_AS3_Instances_fl_media_SoundLoaderContext_scalar_deleting_dt
 
 // @f4 0x1423bb880
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_scalar_deleting_dtor {
-struct Object {
+struct SoundMixer {
     char field_00[0xc8];
-    int64_t tagged;
+    int64_t ITraits;
 };
 
 struct Allocator {
@@ -4446,17 +4446,17 @@ struct Allocator {
     virtual void Free(void* memory);
 };
 
-void Scaleform_GFx_AS3_Traits_dtor(Object* object);
+void Scaleform_GFx_AS3_Traits_dtor(SoundMixer* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* counted);
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // Drops a tagged reference held by the object, runs the base teardown and optionally frees the object.
-Object* Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_scalar_deleting_dtor(Object* object, uint32_t flags)
+SoundMixer* Scaleform_GFx_AS3_ClassTraits_fl_media_SoundMixer_scalar_deleting_dtor(SoundMixer* object, uint32_t flags)
 {
-    int64_t tagged = object->tagged;
+    int64_t tagged = object->ITraits;
     if (tagged != 0) {
         if ((tagged & 1) != 0) {
-            object->tagged = tagged - 1;
+            object->ITraits = tagged - 1;
         } else {
             Counted* counted = reinterpret_cast<Counted*>(tagged);
             uint32_t refs = counted->refs;
@@ -4629,14 +4629,14 @@ struct New151 {
 };
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class SoundChannel {
 public:
     void* f00;                  // +0x00 holder slot
 
-    Cls* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeInstance(void* p2);
+    SoundChannel* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeInstance(void* p2);
 };
 
-Cls* Cls::Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeInstance(void* t)
+SoundChannel* SoundChannel::Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeInstance(void* t)
 {
     New151* o = (New151*)Scaleform_GFx_AS3_Traits_Alloc(t);
     if (o) {
@@ -4829,10 +4829,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_Sound_bytesLoadedGet_is_not_i[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesLoadedGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesLoadedGet(const Sound* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_Sound_bytesLoadedGet_is_not_i);
 }
@@ -4847,10 +4847,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_Sound_bytesTotalGet_is_not_im[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesTotalGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesTotalGet(const Sound* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_Sound_bytesTotalGet_is_not_im);
 }
@@ -4865,10 +4865,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_Sound_close_is_not_implemente[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_close(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_Sound_close(const Sound* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_Sound_close_is_not_implemente);
 }
@@ -4883,10 +4883,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_Sound_id3Get_is_not_implement[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_SPtr(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_SPtr(const Sound* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_Sound_id3Get_is_not_implement);
 }
@@ -4901,10 +4901,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_Sound_isBufferingGet_is_not_i[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_isBufferingGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_Sound_isBufferingGet(const Sound* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_Sound_isBufferingGet_is_not_i);
 }
@@ -4919,10 +4919,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundChannel_leftPeakGet_is_n[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_leftPeakGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_leftPeakGet(const SoundChannel* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundChannel_leftPeakGet_is_n);
 }
@@ -4937,10 +4937,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundTransform_leftToLeftGet[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftGet(const SoundTransform* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundTransform_leftToLeftGet);
 }
@@ -4955,10 +4955,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundTransform_leftToLeftSet[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftSet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftSet(const SoundTransform* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundTransform_leftToLeftSet);
 }
@@ -4973,10 +4973,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundTransform_leftToRightGet[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightGet(const SoundTransform* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundTransform_leftToRightGet);
 }
@@ -4991,10 +4991,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundTransform_leftToRightSet[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightSet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightSet(const SoundTransform* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundTransform_leftToRightSet);
 }
@@ -5009,10 +5009,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_Sound_lengthGet_is_not_implem[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_lengthGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_Sound_lengthGet(const Sound* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_Sound_lengthGet_is_not_implem);
 }
@@ -5027,10 +5027,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_Sound_load_is_not_implemented[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_load(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_Sound_load(const Sound* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_Sound_load_is_not_implemented);
 }
@@ -5045,10 +5045,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundTransform_panGet_is_not[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panGet(const SoundTransform* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundTransform_panGet_is_not);
 }
@@ -5063,10 +5063,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundTransform_panSet_is_not[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panSet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panSet(const SoundTransform* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundTransform_panSet_is_not);
 }
@@ -5081,10 +5081,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_Sound_play_is_not_implemented[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_play(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_Sound_play(const Sound* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_Sound_play_is_not_implemented);
 }
@@ -5099,10 +5099,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundChannel_positionGet_is_n[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_positionGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_positionGet(const SoundChannel* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundChannel_positionGet_is_n);
 }
@@ -5117,10 +5117,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundChannel_rightPeakGet_is[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_rightPeakGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_rightPeakGet(const SoundChannel* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundChannel_rightPeakGet_is);
 }
@@ -5135,10 +5135,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundTransform_rightToLeftGet[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftGet(const SoundTransform* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundTransform_rightToLeftGet);
 }
@@ -5153,10 +5153,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundTransform_rightToLeftSet[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftSet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftSet(const SoundTransform* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundTransform_rightToLeftSet);
 }
@@ -5171,10 +5171,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundTransform_rightToRightGe[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightGet(const SoundTransform* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundTransform_rightToRightGe);
 }
@@ -5189,10 +5189,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundTransform_rightToRightSe[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightSet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightSet(const SoundTransform* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundTransform_rightToRightSe);
 }
@@ -5203,22 +5203,22 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet
 extern const char str_The_method_SoundChannel_soundTransformGe[];
 
 // Receives messages at a severity level.
-struct MessageSink
+struct FlashUI
 {
-    virtual ~MessageSink();
+    virtual ~FlashUI();
     virtual void Post(int level, const char* message);
 };
 
-struct SinkOwner
+struct VM
 {
     uint8_t pad00[0x20];
-    MessageSink* sink;  // 0x20
+    FlashUI* sink;  // 0x20
 };
 
-struct SystemContext
+struct Traits
 {
     uint8_t pad00[0x80];
-    SinkOwner* owner;  // 0x80
+    VM* owner;  // 0x80
 };
 
 // An empty result handle.
@@ -5229,19 +5229,19 @@ struct ResultHandle
     void* object;
 };
 
-struct UnsupportedQuery
+struct SoundChannel
 {
     uint8_t pad00[0x28];
-    SystemContext* context;  // 0x28
+    Traits* pTraits;  // 0x28
 
     ResultHandle Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_AS3_Obj_Media_All();
 };
 
 // Reports that the query is unsupported and returns an empty handle.
-ResultHandle UnsupportedQuery::Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_AS3_Obj_Media_All()
+ResultHandle SoundChannel::Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_AS3_Obj_Media_All()
 {
     ResultHandle result;
-    context->owner->sink->Post(2, str_The_method_SoundChannel_soundTransformGe);
+    pTraits->owner->sink->Post(2, str_The_method_SoundChannel_soundTransformGe);
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_AS3_Obj_Media_All
@@ -5255,10 +5255,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundChannel_soundTransformGe[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_SPtr(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_SPtr(const SoundChannel* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundChannel_soundTransformGe);
 }
@@ -5273,10 +5273,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundChannel_soundTransformSe[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformSet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformSet(const SoundChannel* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundChannel_soundTransformSe);
 }
@@ -5291,10 +5291,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundChannel_stop_is_not_impl[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_stop(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_stop(const SoundChannel* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundChannel_stop_is_not_impl);
 }
@@ -5309,10 +5309,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_Sound_urlGet_is_not_implement[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_urlGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_Sound_urlGet(const Sound* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_Sound_urlGet_is_not_implement);
 }
@@ -5327,10 +5327,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundTransform_volumeGet_is_n[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeGet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeGet(const SoundTransform* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundTransform_volumeGet_is_n);
 }
@@ -5345,10 +5345,10 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Binding { unsigned char unknown[0x28]; Runtime* runtime; };
+struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
 extern const char str_The_method_SoundTransform_volumeSet_is_n[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet(const Binding* binding)
+void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet(const SoundTransform* binding)
 {
     binding->runtime->services->log->Write(2, str_The_method_SoundTransform_volumeSet_is_n);
 }

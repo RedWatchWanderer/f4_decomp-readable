@@ -193,24 +193,24 @@ struct NiBlendTransformInterpolator {
   BlendMethods *methods;
   char blendState[0x40];
 };
-struct MultiTargetController {
+struct BSTransCon {
   char objectState[0x10];
-  unsigned short flags;
-  bool active() const { return (flags & 8) != 0; }
+  unsigned short m_uFlags;
+  bool active() const { return (m_uFlags & 8) != 0; }
   char controllerState[0x36];
-  NiBlendTransformInterpolator *interpolators;
-  NiAVObject **targets;
-  unsigned short count;
+  NiBlendTransformInterpolator *m_pkBlendInterps;
+  NiAVObject **m_ppkTargets;
+  unsigned short m_usNumInterps;
 };
-void BSTransCon_UpdateAllButTarget(MultiTargetController *controller, float time,
+void BSTransCon_UpdateAllButTarget(BSTransCon *controller, float time,
                    bool normalPass) {
-  if (!controller->active() || !controller->count)
+  if (!controller->active() || !controller->m_usNumInterps)
     return;
   NiQuatTransform value;
-  int last = controller->count - 1;
+  int last = controller->m_usNumInterps - 1;
   int i = 0;
   for (; i < last; ++i) {
-    NiAVObject *target = controller->targets[i];
+    NiAVObject *target = controller->m_ppkTargets[i];
     if (!target)
       continue;
     if (!normalPass) {
@@ -218,14 +218,14 @@ void BSTransCon_UpdateAllButTarget(MultiTargetController *controller, float time
         continue;
     } else if (target->selective())
       continue;
-    if (controller->interpolators[i].methods->update(
-            &controller->interpolators[i], time, target, &value))
+    if (controller->m_pkBlendInterps[i].methods->update(
+            &controller->m_pkBlendInterps[i], time, target, &value))
       value.apply(*target);
   }
-  NiAVObject *target = controller->targets[i];
+  NiAVObject *target = controller->m_ppkTargets[i];
   if (target && (normalPass || target->selective())) {
-    if (controller->interpolators[i].methods->update(
-            &controller->interpolators[i], time, target, &value))
+    if (controller->m_pkBlendInterps[i].methods->update(
+            &controller->m_pkBlendInterps[i], time, target, &value))
       value.apply(*target);
   }
 }

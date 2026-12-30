@@ -125,28 +125,28 @@ inline MemoryManager& GetMemoryManager()
 struct Entry;
 void* BSXFlags_ctor(void* memory);
 
-struct Map
+struct NiExtraDataContainer
 {
-    Entry** entries;  // 00
+    Entry** ExtraA_pBuffer;  // 00
     uint64_t capacity;          // 08
-    uint32_t size;              // 10
+    uint32_t ExtraA_iSize;              // 10
     uint32_t flags;             // 14
     BSReadWriteLock lock;       // 18
 
     Entry* NiExtraDataContainer_GetOrCreate_lambda_13df97d2(const void* key);
 };
 
-int NiExtraDataContainer_FindIndex(Map* map, const void* key);
-void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(Map* map, Entry* entry);
-void NiExtraDataContainer_CheckLargeSize(Map* map);
+int NiExtraDataContainer_FindIndex(NiExtraDataContainer* map, const void* key);
+void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtraDataContainer* map, Entry* entry);
+void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* map);
 
-Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_13df97d2(const void* key)
+Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_13df97d2(const void* key)
 {
     BSAutoWriteLock locker(&lock);
     Entry* result;
     int index = NiExtraDataContainer_FindIndex(this, key);
     if (index >= 0) {
-        result = entries[(uint32_t)index];
+        result = ExtraA_pBuffer[(uint32_t)index];
     } else {
         void* memory = GetMemoryManager().Allocate(0x20, 0, false);
         result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;
@@ -192,17 +192,17 @@ public:
     ~BSTArray();
 };
 
-struct ExtraDataHolder {
+struct NiExtraDataContainer {
     BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator> items;
     BSReadWriteLock lock;
 
-    ~ExtraDataHolder() {
+    ~NiExtraDataContainer() {
         BSAutoWriteLock guard(&lock);
     }
 };
 
-ExtraDataHolder* NiExtraDataContainer_scalar_deleting_dtor(ExtraDataHolder* self, uint32_t flags) {
-    self->~ExtraDataHolder();
+NiExtraDataContainer* NiExtraDataContainer_scalar_deleting_dtor(NiExtraDataContainer* self, uint32_t flags) {
+    self->~NiExtraDataContainer();
     if (flags & 1) {
         MemoryManagerHelper::Get()->Deallocate(self, false);
     }

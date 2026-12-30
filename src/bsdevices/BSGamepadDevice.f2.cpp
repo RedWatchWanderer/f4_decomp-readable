@@ -97,32 +97,32 @@ namespace ns_ThumbstickDirectionHandler_ShouldSendRepeatEvent {
 extern uint32_t uRepeatsUntilShort_uValue_str;
 extern float real_3f800000;
 
-struct Target
+struct ThumbstickDirectionHandler
 {
-    float value;
-    float minValue;
-    float maxValue;
+    float fRepeatTimer;
+    float fLongRepeatRate;
+    float fShortRepeatRate;
     uint8_t unknown00c[0x4];
-    uint32_t count;
+    uint32_t uiNumRepeats;
 };
 
-bool ThumbstickDirectionHandler_ShouldSendRepeatEvent(Target* object, float threshold)
+bool ThumbstickDirectionHandler_ShouldSendRepeatEvent(ThumbstickDirectionHandler* object, float threshold)
 {
-    float current = object->value;
+    float current = object->fRepeatTimer;
     if (threshold > current)
     {
         float factor;
         if (uRepeatsUntilShort_uValue_str > 0)
         {
-            ++object->count;
-            float ratio = (float)object->count / (float)uRepeatsUntilShort_uValue_str;
+            ++object->uiNumRepeats;
+            float ratio = (float)object->uiNumRepeats / (float)uRepeatsUntilShort_uValue_str;
             factor = ratio < real_3f800000 ? ratio : real_3f800000;
         }
         else
         {
             factor = real_3f800000;
         }
-        object->value = (object->maxValue - object->minValue) * factor + object->minValue + current;
+        object->fRepeatTimer = (object->fShortRepeatRate - object->fLongRepeatRate) * factor + object->fLongRepeatRate + current;
         return true;
     }
     return false;

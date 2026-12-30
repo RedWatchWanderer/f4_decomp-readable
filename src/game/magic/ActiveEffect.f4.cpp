@@ -482,22 +482,22 @@ void ActiveEffect::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 // @f4 0x140c50080
 namespace ns_ActiveEffect_GetDescription {
 struct ActiveEffect;
-struct Object2;
-struct Object3;
+struct EffectItem;
+struct EffectSetting;
 
 struct ActiveEffect
 {
     uint8_t pad0[0x50];
-    Object2* pEffect;
+    EffectItem* pEffect;
 };
 
-struct Object2
+struct EffectItem
 {
     uint8_t pad0[0x10];
-    Object3* m10;
+    EffectSetting* m10;
 };
 
-struct Object3
+struct EffectSetting
 {
     uint8_t pad0[0x198];
     unsigned char m198;

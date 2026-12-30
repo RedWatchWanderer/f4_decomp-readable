@@ -21,30 +21,30 @@ void NiPlane_ctor(void* plane);
 void NiTArray_SetSize_NiAVObject_NiTNewInterface(void* array, unsigned size);
 void NiNode_CopyMembers(void* source, void* node, void* cloning);
 
-struct NiPlane_141bd05b0 {
-    float x;
-    float y;
-    float z;
-    float w;
+struct NiPlane {
+    float m_kNormal_x;
+    float m_kNormal_y;
+    float m_kNormal_z;
+    float m_fConstant;
 
-    NiPlane_141bd05b0& operator=(const NiPlane_141bd05b0& other)
+    NiPlane& operator=(const NiPlane& other)
     {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        w = other.w;
+        m_kNormal_x = other.m_kNormal_x;
+        m_kNormal_y = other.m_kNormal_y;
+        m_kNormal_z = other.m_kNormal_z;
+        m_fConstant = other.m_fConstant;
         return *this;
     }
 };
 
-struct NiBSPNode_141bd05b0 {
+struct NiBSPNode {
     const void* vtbl;                     // +0x000
     unsigned char niNodeFields[0x118];    // +0x008
     unsigned char children[0x16];         // +0x120
-    uint16_t growBy;                      // +0x136
+    uint16_t m_kChildren_m_usGrowBy;                      // +0x136
     unsigned char reserved[8];            // +0x138
-    NiPlane_141bd05b0 modelPlane;         // +0x140
-    NiPlane_141bd05b0 worldPlane;         // +0x150
+    NiPlane m_kModelPlane;         // +0x140
+    NiPlane m_kWorldPlane;         // +0x150
 };
 
 struct SavedContext {
@@ -54,7 +54,7 @@ struct SavedContext {
 };
 
 // NiBSPNode::CreateClone  // src: PC_PDB_2019 0x141bd05b0
-NiBSPNode_141bd05b0* NiBSPNode_CreateClone(NiBSPNode_141bd05b0* source, void* cloning)
+NiBSPNode* NiBSPNode_CreateClone(NiBSPNode* source, void* cloning)
 {
     const bool initNeeded = MemoryManager_Instance_uiinitFence != 2;
     const SavedContext saved = { etMemContextS };
@@ -64,20 +64,20 @@ NiBSPNode_141bd05b0* NiBSPNode_CreateClone(NiBSPNode_141bd05b0* source, void* cl
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* allocated = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x160, 0x10, true);
-    NiBSPNode_141bd05b0* clone = (NiBSPNode_141bd05b0*)allocated;
+    NiBSPNode* clone = (NiBSPNode*)allocated;
     if (allocated) {
         NiNode_ctor(clone, 0);
         clone->vtbl = NiBSPNode_vftable;
-        NiPlane_ctor(&clone->modelPlane);
-        NiPlane_ctor(&clone->worldPlane);
+        NiPlane_ctor(&clone->m_kModelPlane);
+        NiPlane_ctor(&clone->m_kWorldPlane);
         NiTArray_SetSize_NiAVObject_NiTNewInterface(&clone->children, 2);
-        clone->growBy = 0;
+        clone->m_kChildren_m_usGrowBy = 0;
     } else {
         clone = 0;
     }
 
     NiNode_CopyMembers(source, clone, cloning);
-    clone->modelPlane = source->modelPlane;
+    clone->m_kModelPlane = source->m_kModelPlane;
 
     saved.restore();
     return clone;
@@ -86,16 +86,16 @@ NiBSPNode_141bd05b0* NiBSPNode_CreateClone(NiBSPNode_141bd05b0* source, void* cl
 
 // @f4 0x141bd06f0
 namespace ns_NiBSPNode_CopyMembers {
-struct Object;
+struct NiBSPNode;
 struct Arg1;
 
-struct Object
+struct NiBSPNode
 {
 	char pad00[0x140];
 	unsigned int u140;
 	unsigned int u144;
 	unsigned int u148;
-	unsigned int u14c;
+	unsigned int m_kModelPlane_m_fConstant;
 };
 
 struct Arg1
@@ -109,13 +109,13 @@ struct Arg1
 
 void NiNode_CopyMembers();
 
-void NiBSPNode_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiBSPNode_CopyMembers(NiBSPNode* apThis, Arg1* apArg1)
 {
 	NiNode_CopyMembers();
 	apArg1->u140 = apThis->u140;
 	apArg1->u144 = apThis->u144;
 	apArg1->u148 = apThis->u148;
-	unsigned int u14c2 = apThis->u14c;
+	unsigned int u14c2 = apThis->m_kModelPlane_m_fConstant;
 	apArg1->u14c = u14c2;
 }
 }   // namespace ns_NiBSPNode_CopyMembers
@@ -125,26 +125,26 @@ namespace ns_NiBSPNode_LoadBinary {
 struct Arg;
 
 // src: reasoned name
-struct Member {
+struct NiPlane {
     char unknown000[1];
 };
 
 // An object with a member at +0x140.  src: reasoned name
-struct Owner {
+struct NiBSPNode {
     char unknown000[0x140];
-    Member member;
+    NiPlane m_kModelPlane;
 
     void NiBSPNode_LoadBinary(Arg* arg);
 };
 
-void NiNode_LoadBinary(Owner* owner, Arg* arg);
-void NiPlane_LoadBinary(Member* member, Arg* arg);
+void NiNode_LoadBinary(NiBSPNode* owner, Arg* arg);
+void NiPlane_LoadBinary(NiPlane* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::NiBSPNode_LoadBinary(Arg* arg)
+void NiBSPNode::NiBSPNode_LoadBinary(Arg* arg)
 {
     NiNode_LoadBinary(this, arg);
-    NiPlane_LoadBinary(&member, arg);
+    NiPlane_LoadBinary(&m_kModelPlane, arg);
 }
 }   // namespace ns_NiBSPNode_LoadBinary
 
@@ -171,26 +171,26 @@ namespace ns_NiBSPNode_SaveBinary {
 struct Arg;
 
 // src: reasoned name
-struct Member {
+struct NiPlane {
     char unknown000[1];
 };
 
 // An object with a member at +0x140.  src: reasoned name
-struct Owner {
+struct NiBSPNode {
     char unknown000[0x140];
-    Member member;
+    NiPlane m_kModelPlane;
 
     void NiBSPNode_SaveBinary(Arg* arg);
 };
 
-void NiNode_SaveBinary(Owner* owner, Arg* arg);
-void NiPlane_SaveBinary(Member* member, Arg* arg);
+void NiNode_SaveBinary(NiBSPNode* owner, Arg* arg);
+void NiPlane_SaveBinary(NiPlane* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::NiBSPNode_SaveBinary(Arg* arg)
+void NiBSPNode::NiBSPNode_SaveBinary(Arg* arg)
 {
     NiNode_SaveBinary(this, arg);
-    NiPlane_SaveBinary(&member, arg);
+    NiPlane_SaveBinary(&m_kModelPlane, arg);
 }
 }   // namespace ns_NiBSPNode_SaveBinary
 
@@ -207,13 +207,13 @@ void NiBSPNode_UpdateWorldData(void* apArg1)
 // @f4 0x141bd0ab0
 namespace ns_NiBSPNode_UpdateWorldPlane {
 // Reference: FNV nibspnode.cpp; target uses scalar float precision.
-struct Vector {float x,y,z;Vector(){}Vector& operator=(const Vector& v){x=v.x;y=v.y;z=v.z;return *this;}Vector(float a,float b,float c):x(a),y(b),z(c){}float Dot(const Vector& b)const{return x*b.x+y*b.y+z*b.z;}};
-struct PlaneValue {Vector normal;float constant;PlaneValue(){}PlaneValue(const Vector& n,float c):normal(n),constant(c){}};
-struct Matrix {Vector a;float padA;Vector b;float padB;Vector c;float padC;Vector operator*(const Vector& v)const{return Vector(a.x*v.x+b.x*v.y+c.x*v.z,a.y*v.x+b.y*v.y+c.y*v.z,a.z*v.x+b.z*v.y+c.z*v.z);}};
-struct Plane {
+struct NiMatrix3 {float x,y,z;NiMatrix3(){}NiMatrix3& operator=(const NiMatrix3& v){x=v.x;y=v.y;z=v.z;return *this;}NiMatrix3(float a,float b,float c):x(a),y(b),z(c){}float Dot(const NiMatrix3& b)const{return x*b.x+y*b.y+z*b.z;}};
+struct PlaneValue {NiMatrix3 normal;float constant;PlaneValue(){}PlaneValue(const NiMatrix3& n,float c):normal(n),constant(c){}};
+struct NiTransform {NiMatrix3 a;float padA;NiMatrix3 b;float padB;NiMatrix3 c;float padC;NiMatrix3 operator*(const NiMatrix3& v)const{return NiMatrix3(a.x*v.x+b.x*v.y+c.x*v.z,a.y*v.x+b.y*v.y+c.y*v.z,a.z*v.x+b.z*v.y+c.z*v.z);}};
+struct NiBSPNode {
 unsigned int field0;
 unsigned int field4;
-unsigned int field8;
+unsigned int m_uiRefCount;
 unsigned int fieldc;
 unsigned int field10;
 unsigned int field14;
@@ -235,15 +235,15 @@ unsigned int field50;
 unsigned int field54;
 unsigned int field58;
 unsigned int field5c;
-unsigned int field60;
-unsigned int field64;
-unsigned int field68;
-unsigned int field6c;
-Matrix rotation;Vector translation;float scale;
-unsigned int fieldb0;
-unsigned int fieldb4;
-unsigned int fieldb8;
-unsigned int fieldbc;
+unsigned int m_kLocal_m_Translate_x;
+unsigned int m_kLocal_m_Translate_y;
+unsigned int m_kLocal_m_Translate_z;
+unsigned int m_kLocal_m_fScale;
+NiTransform m_kWorld;NiMatrix3 translation;float scale;
+unsigned int m_kWorldBound_m_kCenter_x;
+unsigned int m_kWorldBound_m_kCenter_y;
+unsigned int m_kWorldBound_m_kCenter_z;
+unsigned int m_kWorldBound_m_fRadius;
 unsigned int fieldc0;
 unsigned int fieldc4;
 unsigned int fieldc8;
@@ -256,17 +256,17 @@ unsigned int fielde0;
 unsigned int fielde4;
 unsigned int fielde8;
 unsigned int fieldec;
-unsigned int fieldf0;
-unsigned int fieldf4;
-unsigned int fieldf8;
-unsigned int fieldfc;
+unsigned int m_kPreviousWorld_m_Translate_x;
+unsigned int m_kPreviousWorld_m_Translate_y;
+unsigned int m_kPreviousWorld_m_Translate_z;
+unsigned int m_kPreviousWorld_m_fScale;
 unsigned int field100;
 unsigned int field104;
 unsigned int field108;
 unsigned int field10c;
 unsigned int field110;
 unsigned int field114;
-unsigned int field118;
+unsigned int fFadeAmount;
 unsigned int field11c;
 unsigned int field120;
 unsigned int field124;
@@ -274,12 +274,12 @@ unsigned int field128;
 unsigned int field12c;
 unsigned int field130;
 unsigned int field134;
-unsigned int field138;
-unsigned int field13c;
+unsigned int DirtyState;
+unsigned int fMeshLODFadeAmount;
 PlaneValue model,world;
  void NiBSPNode_UpdateWorldPlane();
 };
-void Plane::NiBSPNode_UpdateWorldPlane(){Vector normal=rotation*model.normal;float constant=translation.Dot(normal);world=PlaneValue(normal,constant+scale*model.constant);}
+void NiBSPNode::NiBSPNode_UpdateWorldPlane(){NiMatrix3 normal=m_kWorld*model.normal;float constant=translation.Dot(normal);world=PlaneValue(normal,constant+scale*model.constant);}
 }   // namespace ns_NiBSPNode_UpdateWorldPlane
 
 // @f4 0x141bd0bc0
@@ -289,24 +289,24 @@ extern "C" void NiNode_ctor(void* self, uint32_t flags);
 extern "C" void NiPlane_ctor(void* self);
 extern "C" void NiTArray_SetSize_NiAVObject_NiTNewInterface(void* self, uint32_t value);
 
-struct NiBSPNode_141bd0bc0 {
+struct NiBSPNode {
     void* vtable;
     uint8_t unk08[0x118];
     uint8_t unk120[0x16];
-    uint16_t unk136;
+    uint16_t m_kChildren_m_usGrowBy;
     uint8_t unk138[0x08];
     uint8_t unk140[0x10];
     uint8_t unk150[0x08];
 };
 
-extern "C" NiBSPNode_141bd0bc0* NiBSPNode_ctor(NiBSPNode_141bd0bc0* self)
+extern "C" NiBSPNode* NiBSPNode_ctor(NiBSPNode* self)
 {
     NiNode_ctor(self, 0);
     self->vtable = &NiBSPNode_vftable;
     NiPlane_ctor(&self->unk140);
     NiPlane_ctor(&self->unk150);
     NiTArray_SetSize_NiAVObject_NiTNewInterface(&self->unk120, 2);
-    self->unk136 = 0;
+    self->m_kChildren_m_usGrowBy = 0;
     return self;
 }
 }   // namespace ns_NiBSPNode_ctor

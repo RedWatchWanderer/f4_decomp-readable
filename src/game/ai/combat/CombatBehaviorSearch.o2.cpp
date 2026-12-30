@@ -770,11 +770,11 @@ extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 extern "C" void CombatNavmeshSearch_dtor(void* self);
 
 // A reference-counted engine object.  src: reasoned name
-struct Reference
+struct CombatCoverSearch
 {
-    virtual ~Reference();
+    virtual ~CombatCoverSearch();
     virtual void Release();
-    long m_lRefCount;   // 0x08
+    long m_uiRefCount;   // 0x08
 };
 
 // The navmesh search tunnel object.  src: RTTI
@@ -782,16 +782,16 @@ struct Reference
 struct Tunnel
 {
     uint8_t m_auGap000[0x1d8];
-    Reference* m_pRef;   // 0x1d8
+    CombatCoverSearch* m_pRef;   // 0x1d8
 };
 
 // src: reasoned name — destroys the tunnel and frees it when requested.
 void* CombatNavmeshSearchTunnel_scalar_deleting_dtor_CombatPathingGoalPolicyInvestigateLocation(Tunnel* self, unsigned int flags)
 {
-    Reference* ref = self->m_pRef;
+    CombatCoverSearch* ref = self->m_pRef;
     if (ref != NULL)
     {
-        long count = _InterlockedDecrement(&ref->m_lRefCount);
+        long count = _InterlockedDecrement(&ref->m_uiRefCount);
         if (count == 0)
             ref->Release();
     }
@@ -881,7 +881,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member80
+struct CombatRayCastPath
 {
 	char data[0x8];
 };
@@ -889,7 +889,7 @@ struct Member80
 struct Object
 {
 	char pad00[0x80];
-	Member80 k80;
+	CombatRayCastPath k80;
 };
 void CombatRayCastPath_dtor(void* apThis);
 void CombatPathBuilder_dtor(Object* apThis);
@@ -914,7 +914,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member80
+struct CombatRayCastPath
 {
 	char data[0x8];
 };
@@ -922,7 +922,7 @@ struct Member80
 struct Object
 {
 	char pad00[0x80];
-	Member80 k80;
+	CombatRayCastPath k80;
 };
 void CombatRayCastPath_dtor(void* apThis);
 void CombatPathBuilder_dtor(Object* apThis);
@@ -948,24 +948,24 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-struct PathSearch {
+struct CombatRayCastPath {
     uint8_t searchState[0x70];
-    void* nodes;
-    uint32_t capacity;
+    void* PathNodeArray_pBuffer;
+    uint32_t PathNodeArray_iAllocSize;
     uint32_t allocatorState;
-    uint32_t count;
+    uint32_t PathNodeArray_iSize;
 };
 struct CombatPathBuilder {
     uint8_t builderState[0x80];
 };
 
 struct CombatPathBuilderWithSearch : CombatPathBuilder {
-    PathSearch search;
+    CombatRayCastPath search;
 
     CombatPathBuilderWithSearch* CombatPathBuilderT_scalar_deleting_dtor_CombatPathingGoalPolicySearchWander(uint32_t flags);
 };
 
-void CombatRayCastPath_dtor(PathSearch* search);
+void CombatRayCastPath_dtor(CombatRayCastPath* search);
 void CombatPathBuilder_dtor(CombatPathBuilder* builder);
 
 CombatPathBuilderWithSearch* CombatPathBuilderWithSearch::CombatPathBuilderT_scalar_deleting_dtor_CombatPathingGoalPolicySearchWander(uint32_t flags)
@@ -1488,11 +1488,11 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 
 // A reference-counted engine object.  src: reasoned name
-struct Reference
+struct CombatCoverSearch
 {
-    virtual ~Reference();
+    virtual ~CombatCoverSearch();
     virtual void Release();
-    long m_lRefCount;   // 0x08
+    long m_uiRefCount;   // 0x08
 };
 
 // The pathing request object.  src: RTTI
@@ -1500,7 +1500,7 @@ struct Reference
 struct CombatPathingRequestGeneric
 {
     uint8_t    m_auGap000[0x170];
-    Reference* m_pRef;   // 0x170
+    CombatCoverSearch* m_pRef;   // 0x170
 };
 
 // Tears down the request's search data.  src: reasoned name
@@ -1509,10 +1509,10 @@ extern "C" void CombatPathingRequest_dtor(void* self);
 // src: reasoned name — destroys the request and frees it when requested.
 void* CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicyInvestigateLocation(CombatPathingRequestGeneric* self, unsigned int flags)
 {
-    Reference* ref = self->m_pRef;
+    CombatCoverSearch* ref = self->m_pRef;
     if (ref != NULL)
     {
-        long count = _InterlockedDecrement(&ref->m_lRefCount);
+        long count = _InterlockedDecrement(&ref->m_uiRefCount);
         if (count == 0)
             ref->Release();
     }
@@ -1536,7 +1536,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member168
+struct CombatPathingGoalPolicySearch
 {
 	char data[0x8];
 };
@@ -1544,7 +1544,7 @@ struct Member168
 struct Object
 {
 	char pad00[0x168];
-	Member168 k168;
+	CombatPathingGoalPolicySearch k168;
 };
 void CombatPathingGoalPolicySearch_dtor(void* apThis);
 void CombatPathingRequest_dtor(Object* apThis);
@@ -1569,7 +1569,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member168
+struct CombatPathingGoalPolicySearchWander
 {
 	char data[0x8];
 };
@@ -1577,7 +1577,7 @@ struct Member168
 struct Object
 {
 	char pad00[0x168];
-	Member168 k168;
+	CombatPathingGoalPolicySearchWander k168;
 };
 void CombatPathingGoalPolicySearchWander_dtor(void* apThis);
 void CombatPathingRequest_dtor(Object* apThis);
@@ -1628,22 +1628,22 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct RefCounted {
+struct CombatPath {
     virtual void Destroy();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
-struct Holder {
-    RefCounted* object;
+struct CombatBehaviorSearch {
+    CombatPath* spPath;
 };
 
 // Releases the held object, then frees the holder when the low flag bit is set.
-Holder* CombatBehaviorSearch_scalar_deleting_dtor(Holder* holder, uint32_t flags)
+CombatBehaviorSearch* CombatBehaviorSearch_scalar_deleting_dtor(CombatBehaviorSearch* holder, uint32_t flags)
 {
-    RefCounted* object = holder->object;
+    CombatPath* object = holder->spPath;
     if (object) {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
             object->DeleteThis();
     }
 
@@ -1702,22 +1702,22 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct RefCounted {
+struct CombatPath {
     virtual void Destroy();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
-struct Holder {
-    RefCounted* object;
+struct CombatBehaviorSearchInvestigateDoor {
+    CombatPath* spPath;
 };
 
 // Releases the held object, then frees the holder when the low flag bit is set.
-Holder* CombatBehaviorSearchInvestigateDoor_scalar_deleting_dtor(Holder* holder, uint32_t flags)
+CombatBehaviorSearchInvestigateDoor* CombatBehaviorSearchInvestigateDoor_scalar_deleting_dtor(CombatBehaviorSearchInvestigateDoor* holder, uint32_t flags)
 {
-    RefCounted* object = holder->object;
+    CombatPath* object = holder->spPath;
     if (object) {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
             object->DeleteThis();
     }
 
@@ -1744,16 +1744,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct CombatBehaviorSearchInvestigateFromCover
 {
 	char pad00[0x8];
-	NiRefObject* p8;
+	NiRefObject* spAimController;
 };
 
 
-Object* CombatBehaviorSearchInvestigateFromCover_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+CombatBehaviorSearchInvestigateFromCover* CombatBehaviorSearchInvestigateFromCover_scalar_deleting_dtor(CombatBehaviorSearchInvestigateFromCover* apThis, unsigned int auiFlags)
 {
-	if (NiRefObject* p8 = apThis->p8)
+	if (NiRefObject* p8 = apThis->spAimController)
 	{
 		if (_InterlockedDecrement(&p8->m_uiRefCount) == 0)
 			p8->DeleteThis();
@@ -1823,22 +1823,22 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct RefCounted {
+struct CombatPath {
     virtual void Destroy();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
-struct Holder {
-    RefCounted* object;
+struct CombatBehaviorSearchWander {
+    CombatPath* spPath;
 };
 
 // Releases the held object, then frees the holder when the low flag bit is set.
-Holder* CombatBehaviorSearchWander_scalar_deleting_dtor(Holder* holder, uint32_t flags)
+CombatBehaviorSearchWander* CombatBehaviorSearchWander_scalar_deleting_dtor(CombatBehaviorSearchWander* holder, uint32_t flags)
 {
-    RefCounted* object = holder->object;
+    CombatPath* object = holder->spPath;
     if (object) {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
             object->DeleteThis();
     }
 
@@ -1914,14 +1914,14 @@ void Worker::CombatBehaviorContext_CombatBehaviorContextSearch_Abort()
 
 // @f4 0x1411a8700
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_Abort {
-struct Ptr {
-    unsigned __int64 m_base;
+struct CombatBehaviorThread {
+    unsigned __int64 Stack_pBuffer;
     char m_pad_0x8[0x118];
-    unsigned m_off;
+    unsigned uiStackPosition;
 };
 
-extern "C" void CombatBehaviorContext_CombatBehaviorContextSearch_Abort(unsigned __int64, Ptr*);
-void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_Abort(int, Ptr* p) { CombatBehaviorContext_CombatBehaviorContextSearch_Abort(p->m_off + p->m_base, p); }
+extern "C" void CombatBehaviorContext_CombatBehaviorContextSearch_Abort(unsigned __int64, CombatBehaviorThread*);
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_Abort(int, CombatBehaviorThread* p) { CombatBehaviorContext_CombatBehaviorContextSearch_Abort(p->uiStackPosition + p->Stack_pBuffer, p); }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_Abort
 
 // @f4 0x1411a8710
@@ -2142,12 +2142,12 @@ Obj* BSTSmartPointerIntrusiveRefCount_Acquire_CombatPathingGoalPolicySearchWande
 // @f4 0x1411a8890
 namespace ns_BSTSmartPointerIntrusiveRefCount_CombatSearchLockData_Acquire {
 extern "C" long _InterlockedIncrement(long volatile*);
-struct Obj {
+struct CombatSearchLockData {
     char m_pad_0x0[0x8];
-    long m_refs;
+    long uiRefCount;
 };
 
-Obj* BSTSmartPointerIntrusiveRefCount_CombatSearchLockData_Acquire(Obj* self) { if (self) _InterlockedIncrement(&self->m_refs); return self; }
+CombatSearchLockData* BSTSmartPointerIntrusiveRefCount_CombatSearchLockData_Acquire(CombatSearchLockData* self) { if (self) _InterlockedIncrement(&self->uiRefCount); return self; }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_CombatSearchLockData_Acquire
 
 // @f4 0x1411aa920
@@ -3003,7 +3003,7 @@ namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyInvestiga
 struct Object;
 struct Arg1;
 
-struct Member168_Object
+struct CombatPathingGoalPolicyInvestigateLocation
 {
 	char data[0x40];
 };
@@ -3011,7 +3011,7 @@ struct Member168_Object
 struct Object
 {
 	char pad00[0x168];
-	Member168_Object k168;
+	CombatPathingGoalPolicyInvestigateLocation k168;
 	unsigned __int64 u1a8;
 	unsigned __int64 u1b0;
 	unsigned __int64 u1b8;
@@ -3050,7 +3050,7 @@ namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicySearch {
 struct Object;
 struct Arg1;
 
-struct Member168_Object
+struct CombatPathingGoalPolicySearch
 {
 	char data[0x50];
 };
@@ -3058,7 +3058,7 @@ struct Member168_Object
 struct Object
 {
 	char pad00[0x168];
-	Member168_Object k168;
+	CombatPathingGoalPolicySearch k168;
 	unsigned __int64 u1b8;
 	unsigned __int64 u1c0;
 	unsigned __int64 u1c8;
@@ -3097,7 +3097,7 @@ namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicySearchWan
 struct Object;
 struct Arg1;
 
-struct Member168_Object
+struct CombatPathingGoalPolicySearchWander
 {
 	char data[0x30];
 };
@@ -3105,7 +3105,7 @@ struct Member168_Object
 struct Object
 {
 	char pad00[0x168];
-	Member168_Object k168;
+	CombatPathingGoalPolicySearchWander k168;
 	unsigned __int64 u198;
 	unsigned __int64 u1a0;
 	unsigned __int64 u1a8;
@@ -3773,9 +3773,9 @@ BSPathingRequest* Create(BSTDerivedCreator<CombatPathingRequestGeneric<CombatPat
 
 // @f4 0x1411abde0
 namespace ns_BSTDerivedCreator_CombatSearchLockData_BSPathingLockData_Create {
-struct Result1;
+struct BSPathingLockData;
 
-struct Result1
+struct BSPathingLockData
 {
 	void** pVtable;
 };
@@ -3784,15 +3784,15 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* CombatSearchLockData_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void PathingLockData_ctor(Result1*);
+void PathingLockData_ctor(BSPathingLockData*);
 
-Result1* BSTDerivedCreator_CombatSearchLockData_BSPathingLockData_Create()
+BSPathingLockData* BSTDerivedCreator_CombatSearchLockData_BSPathingLockData_Create()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false));
+	BSPathingLockData* r1 = static_cast<BSPathingLockData*>(MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false));
 	if (r1)
 	{
 	PathingLockData_ctor(r1);
@@ -3962,29 +3962,29 @@ extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyInvestigate
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
-struct Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation
+struct CombatPathingRequest
 {
     char pad[0x144];
-    int flags;
+    int Flags;
 };
 
 struct PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation
 {
     void* vtbl;
-    Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation* owner;
+    CombatPathingRequest* owner;
 };
 
-struct Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation
+struct CombatNavmeshSearch
 {
     void* vtbl;
 };
 
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation* builder, Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation** owner);
-Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation* builder, Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation** owner);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation* builder, CombatPathingRequest** owner);
+CombatNavmeshSearch* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation* builder, CombatPathingRequest** owner);
 
-Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation(PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation* self)
+CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation(PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation* self)
 {
-    switch ((self->owner->flags >> 30) & 3)
+    switch ((self->owner->Flags >> 30) & 3)
     {
     case 0:
         {
@@ -4001,7 +4001,7 @@ Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigate
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation* search = (Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyInvestigateLocation*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x230, 0, false);
+            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x230, 0, false);
             if (search)
             {
                 CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel(search, self, &self->owner);
@@ -4029,29 +4029,29 @@ extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicySearch;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
-struct Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch
+struct CombatPathingRequest
 {
     char pad[0x144];
-    int flags;
+    int Flags;
 };
 
 struct PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch
 {
     void* vtbl;
-    Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch* owner;
+    CombatPathingRequest* owner;
 };
 
-struct Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch
+struct CombatNavmeshSearch
 {
     void* vtbl;
 };
 
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch* builder, Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch** owner);
-Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch* builder, Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch** owner);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch* builder, CombatPathingRequest** owner);
+CombatNavmeshSearch* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch* builder, CombatPathingRequest** owner);
 
-Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch(PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch* self)
+CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch(PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch* self)
 {
-    switch ((self->owner->flags >> 30) & 3)
+    switch ((self->owner->Flags >> 30) & 3)
     {
     case 0:
         {
@@ -4068,7 +4068,7 @@ Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch* Com
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch* search = (Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearch*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x240, 0, false);
+            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x240, 0, false);
             if (search)
             {
                 CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel(search, self, &self->owner);
@@ -4096,29 +4096,29 @@ extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicySearchWande
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
-struct Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander
+struct CombatPathingRequest
 {
     char pad[0x144];
-    int flags;
+    int Flags;
 };
 
 struct PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander
 {
     void* vtbl;
-    Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander* owner;
+    CombatPathingRequest* owner;
 };
 
-struct Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander
+struct CombatNavmeshSearch
 {
     void* vtbl;
 };
 
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander* builder, Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander** owner);
-Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander* builder, Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander** owner);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander* builder, CombatPathingRequest** owner);
+CombatNavmeshSearch* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander* builder, CombatPathingRequest** owner);
 
-Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander(PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander* self)
+CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander(PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander* self)
 {
-    switch ((self->owner->flags >> 30) & 3)
+    switch ((self->owner->Flags >> 30) & 3)
     {
     case 0:
         {
@@ -4135,7 +4135,7 @@ Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWande
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander* search = (Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicySearchWander*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x220, 0, false);
+            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x220, 0, false);
             if (search)
             {
                 CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel(search, self, &self->owner);
@@ -4158,10 +4158,10 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for the created object; its constructor is CombatPathingRequestGeneric_ctor_CombatBehaviorSearch.
-class Created_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch
+class CombatPathingRequest
 {
 public:
-    virtual ~Created_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch();
+    virtual ~CombatPathingRequest();
 
     static void* operator new(size_t size)
     {
@@ -4178,22 +4178,22 @@ public:
     char pad0c[0x1c0 - 0xc];
 };
 
-Created_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch* CombatPathingRequestGeneric_ctor_CombatBehaviorSearch(void* self, void* first, void* second) throw();
+CombatPathingRequest* CombatPathingRequestGeneric_ctor_CombatBehaviorSearch(void* self, void* first, void* second) throw();
 
 struct Owner
 {
-    Created_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch* CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyInvestigateLocation();
+    CombatPathingRequest* CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyInvestigateLocation();
 
-    Created_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch* created;      // 0x00
+    CombatPathingRequest* created;      // 0x00
     char first[0x40];                    // 0x08
     char second[8];                      // 0x48
 };
 
-Created_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch* Owner::CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyInvestigateLocation()
+CombatPathingRequest* Owner::CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyInvestigateLocation()
 {
-    void* memory = Created_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch::operator new(0x1c0);
-    Created_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch* object = memory ? CombatPathingRequestGeneric_ctor_CombatBehaviorSearch(memory, first, second) : 0;
-    Created_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch* old = created;
+    void* memory = CombatPathingRequest::operator new(0x1c0);
+    CombatPathingRequest* object = memory ? CombatPathingRequestGeneric_ctor_CombatBehaviorSearch(memory, first, second) : 0;
+    CombatPathingRequest* old = created;
     if (object != old)
     {
         if (object)
@@ -4821,12 +4821,12 @@ struct Cls {
     uint8_t unk30;
 };
 
-struct Cls_arg {
+struct CombatBehaviorThread {
     uint8_t unk00[0x148];
-    uint32_t unk148;
+    uint32_t eStatus;
 };
 
-extern "C" void CombatBehaviorTreeConditionalNode_Enter_Actor_ActorState(Cls* self, Cls_arg* arg)
+extern "C" void CombatBehaviorTreeConditionalNode_Enter_Actor_ActorState(Cls* self, CombatBehaviorThread* arg)
 {
     void* rax = CombatBehaviorController_GetCurrentAttacker(self);
     void* rcx;
@@ -4840,7 +4840,7 @@ extern "C" void CombatBehaviorTreeConditionalNode_Enter_Actor_ActorState(Cls* se
         return;
     }
     if (self->unk30 != 0) {
-        arg->unk148 = 1;
+        arg->eStatus = 1;
     }
     CombatBehaviorThread_Ascend(arg);
 }
@@ -4877,11 +4877,11 @@ extern "C" void CombatBehaviorTreeConditionalNode_Enter_CombatGroup(Cls* self, v
 
 // @f4 0x1411ade00
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorFunc2 {
-struct Object
+struct CombatBehaviorThread
 {
-    uint8_t* data;
-    uint32_t unk08;
-    uint32_t count;
+    uint8_t* Stack_pBuffer;
+    uint32_t Stack_uiBufferSize;
+    uint32_t Stack_uiSize;
 };
 
 struct Context
@@ -4896,18 +4896,18 @@ struct Context
     uint8_t unk31;
 };
 
-void CombatBehaviorStack_CheckBuffer(Object* buffer, uint32_t size);
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* buffer, uint32_t size);
 void* CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(uint8_t* field);
 void* CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(uint8_t* field);
 void CombatBehaviorIdle_ctor(uint8_t* dest, double value);
 
-void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorIdle(Context* context, Object* buffer)
+void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorIdle(Context* context, CombatBehaviorThread* buffer)
 {
-    uint32_t newCount = buffer->count + 8;
+    uint32_t newCount = buffer->Stack_uiSize + 8;
     CombatBehaviorStack_CheckBuffer(buffer, newCount);
-    uint32_t oldCount = buffer->count;
-    buffer->count = newCount;
-    uint8_t* dest = buffer->data + oldCount;
+    uint32_t oldCount = buffer->Stack_uiSize;
+    buffer->Stack_uiSize = newCount;
+    uint8_t* dest = buffer->Stack_pBuffer + oldCount;
     if (dest != 0)
     {
         void* key = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(&context->unk31);
@@ -4920,16 +4920,16 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorIdle(Context* context, Ob
 
 // @f4 0x1411ade80
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearch {
-struct Arg1;
+struct CombatBehaviorThread;
 struct Object;
 
-struct Arg1
+struct CombatBehaviorThread
 {
-	unsigned __int64 u0;
+	unsigned __int64 Stack_pBuffer;
 	char pad08[0x4];
-	unsigned int uc;
+	unsigned int Stack_uiSize;
 	char pad10[0x110];
-	unsigned int u120;
+	unsigned int uiStackPosition;
 };
 
 struct Object
@@ -4938,22 +4938,22 @@ struct Object
 	unsigned int u28;
 };
 
-void CombatBehaviorStack_CheckBuffer(Arg1*, unsigned int);
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread*, unsigned int);
 void CombatBehaviorSearch_ctor_uint(unsigned __int64, unsigned int);
 void CombatBehaviorSearch_Enter(unsigned __int64);
 
-void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearch(Object* apThis, Arg1* apArg1)
+void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearch(Object* apThis, CombatBehaviorThread* apArg1)
 {
-	unsigned int v0 = apArg1->uc + 0x10;
+	unsigned int v0 = apArg1->Stack_uiSize + 0x10;
 	CombatBehaviorStack_CheckBuffer(apArg1, v0);
-	unsigned int v1 = apArg1->uc;
-	apArg1->uc = v0;
-	unsigned __int64 v2 = (unsigned __int64)v1 + apArg1->u0;
+	unsigned int v1 = apArg1->Stack_uiSize;
+	apArg1->Stack_uiSize = v0;
+	unsigned __int64 v2 = (unsigned __int64)v1 + apArg1->Stack_pBuffer;
 	if ((v2))
 	{
 	CombatBehaviorSearch_ctor_uint(v2, apThis->u28);
 	}
-	CombatBehaviorSearch_Enter((unsigned __int64)apArg1->u120 + apArg1->u0);
+	CombatBehaviorSearch_Enter((unsigned __int64)apArg1->uiStackPosition + apArg1->Stack_pBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearch
 
@@ -4965,28 +4965,28 @@ struct CombatSearchState
     CombatSearchLocation* location;
 };
 
-struct BehaviorArena
+struct CombatBehaviorThread
 {
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t usedSize;
+    uint8_t* Stack_pBuffer;
+    uint32_t Stack_uiBufferSize;
+    uint32_t Stack_uiSize;
 
     void CombatBehaviorStack_CheckBuffer(uint32_t requiredSize);
 
     void* Reserve(uint32_t size)
     {
-        const uint32_t newSize = usedSize + size;
+        const uint32_t newSize = Stack_uiSize + size;
         CombatBehaviorStack_CheckBuffer(newSize);
-        const uint32_t offset = usedSize;
-        usedSize = newSize;
-        return data + offset;
+        const uint32_t offset = Stack_uiSize;
+        Stack_uiSize = newSize;
+        return Stack_pBuffer + offset;
     }
 
     CombatSearchState* CurrentState() const
     {
         const size_t stateOffset = 0x120;
         const uint8_t* fields = reinterpret_cast<const uint8_t*>(this);
-        return reinterpret_cast<CombatSearchState*>(data + *reinterpret_cast<const uint32_t*>(fields + stateOffset));
+        return reinterpret_cast<CombatSearchState*>(Stack_pBuffer + *reinterpret_cast<const uint32_t*>(fields + stateOffset));
     }
 };
 
@@ -4999,13 +4999,13 @@ struct CombatBehaviorSearchCenter
         return *reinterpret_cast<const uint32_t*>(fields + priorityOffset);
     }
 
-    void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearchCenter(BehaviorArena* arena);
+    void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearchCenter(CombatBehaviorThread* arena);
 };
 
 void CombatBehaviorSearchCenter_ctor_uint(CombatSearchState* state, uint32_t priority);
 void CombatBehaviorSearchCenter_Enter(CombatSearchState* state);
 
-void CombatBehaviorSearchCenter::CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearchCenter(BehaviorArena* arena)
+void CombatBehaviorSearchCenter::CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearchCenter(CombatBehaviorThread* arena)
 {
     CombatSearchState* state = static_cast<CombatSearchState*>(arena->Reserve(sizeof(CombatSearchState)));
     if (state)
@@ -5101,27 +5101,27 @@ struct Context
     uint32_t unknown028;
 };
 
-struct Object
+struct CombatBehaviorThread
 {
-    uint8_t* base;
+    uint8_t* Stack_pBuffer;
     uint8_t unknown008[4];
-    uint32_t unknown00c;
+    uint32_t Stack_uiSize;
     uint8_t unknown010[0x110];
-    uint32_t unknown120;
+    uint32_t uiStackPosition;
 };
 
-void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearchWander(Context* context, Object* object)
+void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearchWander(Context* context, CombatBehaviorThread* object)
 {
-    uint32_t nextOffset = object->unknown00c + 8;
+    uint32_t nextOffset = object->Stack_uiSize + 8;
     CombatBehaviorStack_CheckBuffer(object, nextOffset);
-    uint32_t currentOffset = object->unknown00c;
-    object->unknown00c = nextOffset;
-    uint8_t* element = object->base + currentOffset;
+    uint32_t currentOffset = object->Stack_uiSize;
+    object->Stack_uiSize = nextOffset;
+    uint8_t* element = object->Stack_pBuffer + currentOffset;
     if (element != nullptr)
     {
         CombatBehaviorSearchWander_ctor_uint(element, context->unknown028);
     }
-    CombatBehaviorSearchWander_Enter(object->base + object->unknown120);
+    CombatBehaviorSearchWander_Enter(object->Stack_pBuffer + object->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearchWander
 
@@ -5171,8 +5171,8 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 // A time in the combat code; it starts as never.  src: reasoned
-struct CombatTime {
-    CombatTime() : time(-FLT_MAX) {}
+struct AITimer {
+    AITimer() : time(-FLT_MAX) {}
 
     float time;
 };
@@ -5196,8 +5196,8 @@ public:
 
     CombatPath* door;
     uint32_t state;
-    CombatTime startTime;
-    CombatTime doneTime;
+    AITimer startTime;
+    AITimer doneTime;
     uint8_t pad14[4];  // src: reasoned (not set by the constructor)
 };
 
@@ -5345,9 +5345,9 @@ public:
 
 
 // What a behavior thread belongs to.  src: reasoned (the combat controller at +0x68)
-struct CombatBehaviorOwner {
+struct CombatBehaviorController {
     uint8_t pad000[0x68];
-    CombatController* controller;
+    CombatController* pCombatController;
 };
 
 // One running behavior tree.  src: RTTI
@@ -5365,7 +5365,7 @@ public:
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
     uint8_t pad14c[0xC];
-    CombatBehaviorOwner* owner;  // src: reasoned (leads to the combat controller)
+    CombatBehaviorController* owner;  // src: reasoned (leads to the combat controller)
 };
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
@@ -5597,18 +5597,18 @@ struct PopStackElement8 {
 };
 
 // src: reasoned layout from this function: a byte stack (data, capacity, used size)
-struct PopStack8 {
-    uint8_t* data;       // 00
-    uint32_t capacity;   // 08
-    uint32_t size;       // 0C
+struct CombatBehaviorThread {
+    uint8_t* Stack_pBuffer;       // 00
+    uint32_t Stack_uiBufferSize;   // 08
+    uint32_t Stack_uiSize;       // 0C
 };
 
 // src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_Exit(void* owner, PopStack8* stack)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_Exit(void* owner, CombatBehaviorThread* stack)
 {
-    reinterpret_cast<PopStackElement8*>(stack->data + static_cast<uint32_t>(stack->size - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
-    stack->size -= sizeof(PopStackElement8);
+    reinterpret_cast<PopStackElement8*>(stack->Stack_pBuffer + static_cast<uint32_t>(stack->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    stack->Stack_uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_Exit
 
@@ -5671,9 +5671,9 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateDoor>::Exit
 
 // @f4 0x1411ae380
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorSearchInvestigateFromCover {
-struct CombatBehaviorContext {
+struct CombatBehaviorController {
     unsigned char behaviorData[0x68];
-    CombatController* controller;
+    CombatController* pCombatController;
 };
 
 struct CombatBehaviorThread {
@@ -5681,7 +5681,7 @@ struct CombatBehaviorThread {
     unsigned int capacity;
     unsigned int size;
     unsigned char executionState[0x148];
-    CombatBehaviorContext* context;
+    CombatBehaviorController* context;
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -5709,7 +5709,7 @@ template <>
 void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchInvestigateFromCover>::Exit(
     CombatBehaviorThread* apThread) const
 {
-    CombatController_ClearStance(CombatBehaviorController_pCurrentThread->context->controller);
+    CombatController_ClearStance(CombatBehaviorController_pCurrentThread->context->pCombatController);
     CombatBehaviorSearchInvestigateFromCover* frame = reinterpret_cast<CombatBehaviorSearchInvestigateFromCover*>(
         apThread->stack + (apThread->size - static_cast<unsigned int>(sizeof(CombatBehaviorSearchInvestigateFromCover))));
     frame->~CombatBehaviorSearchInvestigateFromCover();
@@ -5722,11 +5722,11 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_Exit 
 struct Elem90 { char data[0x90]; };
 void CombatBehaviorSearchLocation_dtor(Elem90* e);
 
-struct ElemStack
+struct CombatBehaviorThread
 {
-    char* data;
-    uint32_t pad;
-    uint32_t size;
+    char* Stack_pBuffer;
+    uint32_t Stack_uiBufferSize;
+    uint32_t Stack_uiSize;
 };
 
 class NodeBase_1411ae3e0
@@ -5735,21 +5735,21 @@ public:
     virtual void Dummy0();
     virtual void Dummy1();
     virtual void Dummy2();
-    void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_Exit(ElemStack* s);
+    void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_Exit(CombatBehaviorThread* s);
 };
 
-void NodeBase_1411ae3e0::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_Exit(ElemStack* s)
+void NodeBase_1411ae3e0::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_Exit(CombatBehaviorThread* s)
 {
-    CombatBehaviorSearchLocation_dtor((Elem90*)(s->data + (s->size - 0x90)));
-    s->size -= 0x90;
+    CombatBehaviorSearchLocation_dtor((Elem90*)(s->Stack_pBuffer + (s->Stack_uiSize - 0x90)));
+    s->Stack_uiSize -= 0x90;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchLocation_Exit
 
 // @f4 0x1411ae410
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_Exit {
-struct CombatBehaviorContext {
+struct CombatBehaviorController {
     unsigned char behaviorData[0x68];
-    CombatController* controller;
+    CombatController* pCombatController;
 };
 
 struct CombatBehaviorThread {
@@ -5759,7 +5759,7 @@ struct CombatBehaviorThread {
     unsigned char executionState[0x110];
     unsigned int currentFrame;
     unsigned char frameState[0x34];
-    CombatBehaviorContext* context;
+    CombatBehaviorController* context;
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -5788,7 +5788,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchTakeCover>::Exit(
     CombatBehaviorSearchTakeCover* current = reinterpret_cast<CombatBehaviorSearchTakeCover*>(apThread->stack + apThread->currentFrame);
     if (current->cover)
         CombatPath_Fail(current->cover);
-    CombatController_ClearStance(CombatBehaviorController_pCurrentThread->context->controller);
+    CombatController_ClearStance(CombatBehaviorController_pCurrentThread->context->pCombatController);
     CombatBehaviorSearchTakeCover* frame = reinterpret_cast<CombatBehaviorSearchTakeCover*>(
         apThread->stack + (apThread->size - static_cast<unsigned int>(sizeof(CombatBehaviorSearchTakeCover))));
     CombatBehaviorSearchTakeCover_dtor(frame);
@@ -5812,18 +5812,18 @@ struct PopStackElement8 {
 };
 
 // src: reasoned layout from this function: a byte stack (data, capacity, used size)
-struct PopStack8 {
-    uint8_t* data;       // 00
-    uint32_t capacity;   // 08
-    uint32_t size;       // 0C
+struct CombatBehaviorThread {
+    uint8_t* Stack_pBuffer;       // 00
+    uint32_t Stack_uiBufferSize;   // 08
+    uint32_t Stack_uiSize;       // 0C
 };
 
 // src: the function's name is not known. Pops the stack's last 8-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_Exit(void* owner, PopStack8* stack)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_Exit(void* owner, CombatBehaviorThread* stack)
 {
-    reinterpret_cast<PopStackElement8*>(stack->data + static_cast<uint32_t>(stack->size - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
-    stack->size -= sizeof(PopStackElement8);
+    reinterpret_cast<PopStackElement8*>(stack->Stack_pBuffer + static_cast<uint32_t>(stack->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    stack->Stack_uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_Exit
 
@@ -5851,24 +5851,24 @@ struct ScrapStackEntryArray_1411ae4c0
     ScrapStackEntry_1411ae4c0& operator[](unsigned int i) { return GetData()[i]; }
 };
 
-struct ScrapStack_1411ae4c0
+struct CombatBehaviorThread
 {
-    char* base;                   // 000
+    char* Stack_pBuffer;                   // 000
     unsigned long long unk08;     // 008
-    ScrapStackEntryArray_1411ae4c0 entries; // 010
+    ScrapStackEntryArray_1411ae4c0 StackFrameArray; // 010
 };
 
-__declspec(thread) extern ScrapStack_1411ae4c0* CombatBehaviorController_pCurrentThread;
+__declspec(thread) extern CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-void CombatBehaviorThread_SetFailed(ScrapStack_1411ae4c0* stack, bool flag);
-void CombatBehaviorThread_Ascend(ScrapStack_1411ae4c0* stack);
-void CombatBehaviorThread_Abort(ScrapStack_1411ae4c0* stack);
+void CombatBehaviorThread_SetFailed(CombatBehaviorThread* stack, bool flag);
+void CombatBehaviorThread_Ascend(CombatBehaviorThread* stack);
+void CombatBehaviorThread_Abort(CombatBehaviorThread* stack);
 
 void CombatBehaviorContext_CombatBehaviorContextSearch_Fail(void* address)
 {
-    ScrapStack_1411ae4c0* stack = CombatBehaviorController_pCurrentThread;
-    unsigned int index = stack->entries.size - 1;
-    if (stack->base + stack->entries[index].offset == address)
+    CombatBehaviorThread* stack = CombatBehaviorController_pCurrentThread;
+    unsigned int index = stack->StackFrameArray.size - 1;
+    if (stack->Stack_pBuffer + stack->StackFrameArray[index].offset == address)
     {
         CombatBehaviorThread_SetFailed(stack, true);
         CombatBehaviorThread_Ascend(stack);
@@ -5908,7 +5908,7 @@ Entry* CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorContextSearch(
 
 // @f4 0x1411ae5b0
 namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel {
-struct Handler_1411ae5b0 {
+struct CombatPathingRequest {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -5924,7 +5924,7 @@ struct Handler_1411ae5b0 {
 
 struct ComponentState_1411ae5b0 {
     char unk00[0x170];
-    Handler_1411ae5b0* handler;
+    CombatPathingRequest* handler;
     char unk178[0x50];
     int state;
     char unk1cc[0xc];
@@ -5944,7 +5944,7 @@ void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyInvestigateLocatio
 
 // @f4 0x1411ae5f0
 namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyStandard {
-struct Handler_1411ae5f0 {
+struct CombatPathingRequest {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -5960,7 +5960,7 @@ struct Handler_1411ae5f0 {
 
 struct ComponentState_1411ae5f0 {
     char unk00[0x170];
-    Handler_1411ae5f0* handler;
+    CombatPathingRequest* handler;
     char unk178[0x50];
     int state;
     char unk1cc[0xc];
@@ -5980,7 +5980,7 @@ void CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyInvestigateLocatio
 
 // @f4 0x1411ae630
 namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel {
-struct Handler
+struct CombatPathingRequest
 {
     virtual bool unk00();
     virtual bool unk08();
@@ -5998,7 +5998,7 @@ struct Handler
 struct State
 {
     char unk00[0x170];
-    Handler* handler;
+    CombatPathingRequest* handler;
     char unk178[0x50];
     int status;
 };
@@ -7549,7 +7549,7 @@ struct Entry
     char pad0c[12];
 };
 
-struct Table
+struct BSNavmesh
 {
     char pad00[0x28];
     Entry* entries;   // 0x28
@@ -7557,7 +7557,7 @@ struct Table
     uint32_t BSNavmesh_GetNeighborCount(uint16_t index);
 };
 
-uint32_t Table::BSNavmesh_GetNeighborCount(uint16_t index)
+uint32_t BSNavmesh::BSNavmesh_GetNeighborCount(uint16_t index)
 {
     uint8_t count = 0;
     const uint16_t* p = entries[index].slots;
@@ -9036,14 +9036,14 @@ void CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathin
 
 // @f4 0x1411b3110
 namespace ns_CombatGroup_GetSearchCenter {
-struct Obj { char m_pad[1]; };
-Obj* CombatGroup_GetSearchCenter(Obj* self) { return (Obj*)(self + 0xc0); }
+struct CombatGroup { char m_pad[1]; };
+CombatGroup* CombatGroup_GetSearchCenter(CombatGroup* self) { return (CombatGroup*)(self + 0xc0); }
 }   // namespace ns_CombatGroup_GetSearchCenter
 
 // @f4 0x1411b3120
 namespace ns_CombatGroup_GetSearchLOSGridMap {
-struct Obj { char m_pad[1]; };
-Obj* CombatGroup_GetSearchLOSGridMap(Obj* self) { return (Obj*)(self + 0xa0); }
+struct CombatGroup { char m_pad[1]; };
+CombatGroup* CombatGroup_GetSearchLOSGridMap(CombatGroup* self) { return (CombatGroup*)(self + 0xa0); }
 }   // namespace ns_CombatGroup_GetSearchLOSGridMap
 
 // @f4 0x1411b3130
@@ -9481,12 +9481,12 @@ extern unsigned int CombatSearchLockData_GetClassType_uiclassType;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int mode, unsigned int seed);
 
 // A CombatSearchLockData type object's CRC getter (it does not use the object).
-struct LocalCombatSearchLockData {
+struct CombatSearchLockData {
     unsigned int GetTypeCRC() const;
 };
 
 // src: string (CRC32 of "CombatSearchLockData", cached in a function-local static; another copy hashes the same string, so the address is appended)
-unsigned int LocalCombatSearchLockData::GetTypeCRC() const
+unsigned int CombatSearchLockData::GetTypeCRC() const
 {
     if (!(CombatSearchLockData_GetClassType_local_static_guard & 1))
     {
@@ -9737,13 +9737,13 @@ public:
     volatile long refCount;         // 0x08
 };
 
-struct BehaviorStack
+struct CombatBehaviorThread
 {
-    char* data;                     // 0x000
-    uint32_t pad08;
-    uint32_t top;                   // 0x00C
+    char* Stack_pBuffer;                     // 0x000
+    uint32_t Stack_uiBufferSize;
+    uint32_t Stack_uiSize;                   // 0x00C
     char pad010[0x120 - 0x10];
-    uint32_t frame;                 // 0x120
+    uint32_t uiStackPosition;                 // 0x120
 };
 
 struct Frame
@@ -9753,19 +9753,19 @@ struct Frame
     char next[4];                   // 0x0C
 };
 
-void CombatBehaviorStack_CheckBuffer(BehaviorStack* stack, uint32_t size);
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* stack, uint32_t size);
 Counted* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* argument);
 void AITimer_LoadGame(void* next, void* argument);
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* argument, void* next);
 
-void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSearchInvestigateDoor(void* node, BehaviorStack* stack, void* argument)
+void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSearchInvestigateDoor(void* node, CombatBehaviorThread* stack, void* argument)
 {
-    uint32_t top = stack->top + sizeof(SearchState);
+    uint32_t top = stack->Stack_uiSize + sizeof(SearchState);
     CombatBehaviorStack_CheckBuffer(stack, top);
-    uint32_t offset = stack->top;
-    stack->top = top;
-    new (stack->data + offset) SearchState;
-    Frame* frame = (Frame*)(stack->data + stack->frame);
+    uint32_t offset = stack->Stack_uiSize;
+    stack->Stack_uiSize = top;
+    new (stack->Stack_pBuffer + offset) SearchState;
+    Frame* frame = (Frame*)(stack->Stack_pBuffer + stack->uiStackPosition);
     Counted* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(argument);
     Counted* old = frame->target;
     if (old != object)
@@ -9799,28 +9799,28 @@ uint64_t CombatBehaviorIdle_ctor(uint64_t, float);
 
 extern float real_3e800000;
 
-struct ObservedLayout2 {
-    uint64_t field0;
+struct CombatBehaviorThread {
+    uint64_t Stack_pBuffer;
     uint8_t unknown8[4];
-    uint32_t fieldc;
+    uint32_t Stack_uiSize;
     uint8_t unknown10[272];
-    uint32_t field120;
+    uint32_t uiStackPosition;
 };
 
-uint64_t CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSearchInvestigateFromCover(uint64_t self, ObservedLayout2* typed2, uint64_t apLoadGameBuffer)
+uint64_t CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSearchInvestigateFromCover(uint64_t self, CombatBehaviorThread* typed2, uint64_t apLoadGameBuffer)
 {
-    const uint32_t value151 = typed2->fieldc;
+    const uint32_t value151 = typed2->Stack_uiSize;
     CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (value151 + 16));
-    const uint32_t value371 = typed2->fieldc;
-    typed2->fieldc = (value151 + 16);
-    const uint64_t value451 = typed2->field0;
+    const uint32_t value371 = typed2->Stack_uiSize;
+    typed2->Stack_uiSize = (value151 + 16);
+    const uint64_t value451 = typed2->Stack_pBuffer;
     if (!((static_cast<uint64_t>(value371) + value451) == 0)) {
         const float value501 = real_3e800000;
         CombatBehaviorIdle_ctor((static_cast<uint64_t>(value371) + value451), value501);
         *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value371) + value451) + 0x8) = 0;
     }
-    const uint32_t value741 = typed2->field120;
-    const uint64_t value831 = typed2->field0;
+    const uint32_t value741 = typed2->uiStackPosition;
+    const uint64_t value831 = typed2->Stack_pBuffer;
     CombatBehaviorIdle_LoadGame((static_cast<uint64_t>(value741) + value831), apLoadGameBuffer);
     const uint64_t callResult971 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     const uint64_t value1021 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value741) + value831) + 0x8);
@@ -10054,12 +10054,12 @@ void SavedState::CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyInvest
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicySearch {
 struct Object;
 
-struct Member8_Object
+struct CombatPathingGoalPolicySearch
 {
 	char data[0x50];
 };
 
-struct Member58_Object
+struct CombatPathingSearchPolicyStandard
 {
 	char data[0x8];
 };
@@ -10067,8 +10067,8 @@ struct Member58_Object
 struct Object
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	Member58_Object k58;
+	CombatPathingGoalPolicySearch k8;
+	CombatPathingSearchPolicyStandard k58;
 };
 
 void CombatPathRequest_LoadGame_CombatPathingGoalPolicySearch();
@@ -13311,12 +13311,12 @@ void CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, Com
 namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicySearch {
 struct Object;
 
-struct Member168_Object
+struct CombatPathingGoalPolicySearch
 {
 	char data[0x50];
 };
 
-struct Member1b8_Object
+struct CombatPathingSearchPolicyStandard
 {
 	char data[0x8];
 };
@@ -13324,8 +13324,8 @@ struct Member1b8_Object
 struct Object
 {
 	char pad00[0x168];
-	Member168_Object k168;
-	Member1b8_Object k1b8;
+	CombatPathingGoalPolicySearch k168;
+	CombatPathingSearchPolicyStandard k1b8;
 };
 
 void CombatPathingRequest_LoadGame();
@@ -13439,15 +13439,15 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextSearch(void* 
 namespace ns_CombatBehaviorContextSearch_QCurrentSearchPriority {
 // Same code as 0x142136180 (matched). Original name unknown.
 
-struct Obj
+struct CombatBehaviorContextSearch
 {
     char pad[44];
-    int f;
+    int uiCurrentSearchPriority;
 };
 
-int CombatBehaviorContextSearch_QCurrentSearchPriority(Obj* p)
+int CombatBehaviorContextSearch_QCurrentSearchPriority(CombatBehaviorContextSearch* p)
 {
-    return p->f;
+    return p->uiCurrentSearchPriority;
 }
 }   // namespace ns_CombatBehaviorContextSearch_QCurrentSearchPriority
 
@@ -13553,29 +13553,29 @@ namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicySearchWander {
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-struct PathRequestObject  // src: PDB 1.10.155
+struct CombatPathingRequest  // src: PDB 1.10.155
 {
-    virtual ~PathRequestObject() {}  // vtable slot 0: scalar deleting destructor
+    virtual ~CombatPathingRequest() {}  // vtable slot 0: scalar deleting destructor
     volatile long m_uiRefCount;      // 0x08
 };
 
-extern bool CombatPathManager_QueuePath(unsigned __int64 manager, void* path, PathRequestObject** request);
+extern bool CombatPathManager_QueuePath(unsigned __int64 manager, void* path, CombatPathingRequest** request);
 
 struct CombatPathRequest  // src: PDB 1.10.155
 {
-    PathRequestObject* spRequestPtr;  // 0x00: spRequest.pPtr
+    CombatPathingRequest* spRequestPtr;  // 0x00: spRequest.pPtr
 };
 
 bool CombatPathRequest_Queue_CombatPathingGoalPolicySearchWander(CombatPathRequest* self, void* apPath)
 {
-    PathRequestObject* request = self->spRequestPtr;
-    PathRequestObject* held = request;
+    CombatPathingRequest* request = self->spRequestPtr;
+    CombatPathingRequest* held = request;
     if (request != nullptr)
         _InterlockedIncrement(&request->m_uiRefCount);
 
     bool queued = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, &held);
 
-    PathRequestObject* release = held;
+    CombatPathingRequest* release = held;
     bool result = queued;
     if (release != nullptr && _InterlockedDecrement(&release->m_uiRefCount) == 0)
         delete release;
@@ -13934,14 +13934,14 @@ void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_SaveGame(vo
 
 // @f4 0x1411b6720
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_SaveGame {
-struct SaveBuffer
+struct BGSSaveFormBuffer
 {
 	void CombatObjectT_Save_CombatObject(void* a_value);
 };
 
 struct SearchState
 {
-	void AITimer_SaveGame(SaveBuffer* a_buffer);  // save
+	void AITimer_SaveGame(BGSSaveFormBuffer* a_buffer);  // save
 };
 
 struct SearchNodeData
@@ -13950,12 +13950,12 @@ struct SearchNodeData
 	SearchState state;   // 08
 };
 
-struct BehaviorContext
+struct CombatBehaviorThread
 {
-	uint8_t* stack;  // 000
+	uint8_t* Stack_pBuffer;  // 000
 	uint64_t unk008;  // 008
 	uint64_t unk010;  // 010
-	uint64_t unk018;  // 018
+	uint64_t StackFrameArray_ExtendedBuffer_Core_Buffer;  // 018
 	uint64_t unk020;  // 020
 	uint64_t unk028;  // 028
 	uint64_t unk030;  // 030
@@ -13988,19 +13988,19 @@ struct BehaviorContext
 	uint64_t unk108;  // 108
 	uint64_t unk110;  // 110
 	uint64_t unk118;  // 118
-	uint32_t frame;  // 120
+	uint32_t uiStackPosition;  // 120
 };
 
 // src: RTTI owner (CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearch>, virtual function slot 6) - saves node data
 class CombatBehaviorTreeNodeSearch
 {
 public:
-	void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_SaveGame(BehaviorContext* a_context, SaveBuffer* a_buffer);
+	void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_SaveGame(CombatBehaviorThread* a_context, BGSSaveFormBuffer* a_buffer);
 };
 
-void CombatBehaviorTreeNodeSearch::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_SaveGame(BehaviorContext* a_context, SaveBuffer* a_buffer)
+void CombatBehaviorTreeNodeSearch::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_SaveGame(CombatBehaviorThread* a_context, BGSSaveFormBuffer* a_buffer)
 {
-	SearchNodeData* data = reinterpret_cast<SearchNodeData*>(a_context->stack + a_context->frame);
+	SearchNodeData* data = reinterpret_cast<SearchNodeData*>(a_context->Stack_pBuffer + a_context->uiStackPosition);
 	a_buffer->CombatObjectT_Save_CombatObject(data->target);
 	data->state.AITimer_SaveGame(a_buffer);
 }

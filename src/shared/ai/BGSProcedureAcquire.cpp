@@ -585,17 +585,17 @@ void BGSProcedureAcquire::SubProcedureComplete(BGSProcessContext& context, bool 
 
 // @f4 0x1406c24f0
 namespace ns_BGSProcedureAcquireExecState_ctor {
-struct Object;
+struct BGSProcedureAcquireExecState;
 
-struct Object
+struct BGSProcedureAcquireExecState
 {
     void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
+    int uiAcquireCount; // +0x8
+    int hAcquireRef; // +0xc
+    int uiAcquireType; // +0x10
     uint8_t pad14[0x4];
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* pAcquireObject; // +0x18
+    void* pActivateExecState; // +0x20
     void* m28; // +0x28
     void* m30; // +0x30
 };
@@ -606,14 +606,14 @@ extern unsigned char BGSPackageDataRef_vftable_IPackageData[];
 extern unsigned char BGSProcedureAcquireExecState_vftable[];
 void BGSPackageDataPointerTemplate_ctor_IAITarget(void*);
 
-Object* BGSProcedureAcquireExecState_ctor(Object* apArg1)
+BGSProcedureAcquireExecState* BGSProcedureAcquireExecState_ctor(BGSProcedureAcquireExecState* apArg1)
 {
-    apArg1->m8 = 0x7fffffff;
+    apArg1->uiAcquireCount = 0x7fffffff;
     (&apArg1->m0)[0] = BGSProcedureAcquireExecState_vftable;
-    apArg1->mc = BSUntypedPointerHandle_21_5_hNull;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
+    apArg1->hAcquireRef = BSUntypedPointerHandle_21_5_hNull;
+    apArg1->uiAcquireType = 0;
+    apArg1->pAcquireObject = 0;
+    apArg1->pActivateExecState = 0;
     BGSPackageDataPointerTemplate_ctor_IAITarget(&apArg1->m28);
     apArg1->m28 = BGSPackageDataRef_vftable_IAIWorldLocationHandle;
     apArg1->m30 = BGSPackageDataRef_vftable_IPackageData;
@@ -623,27 +623,27 @@ Object* BGSProcedureAcquireExecState_ctor(Object* apArg1)
 
 // @f4 0x1406c2560
 namespace ns_BGSProcedureAcquireExecState_dtor {
-struct Member28
+struct BGSPackageDataRef
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSProcedureAcquireExecState
 {
 	void** pVtable;
 	char pad08[0x20];
-	Member28 k28;
+	BGSPackageDataRef TargetWrapper;
 };
 extern void* BGSProcedureAcquireExecState_vftable[];
-void BGSProcedureAcquireExecState_RecycleChildren(Object* apThis);
+void BGSProcedureAcquireExecState_RecycleChildren(BGSProcedureAcquireExecState* apThis);
 void BGSPackageDataPointerTemplate_dtor_IAITarget(void* apThis);
 extern void* IProcedureTreeExecState_vftable[];
 
-void BGSProcedureAcquireExecState_dtor(Object* apThis)
+void BGSProcedureAcquireExecState_dtor(BGSProcedureAcquireExecState* apThis)
 {
 	apThis->pVtable = BGSProcedureAcquireExecState_vftable;
 	BGSProcedureAcquireExecState_RecycleChildren(apThis);
-	BGSPackageDataPointerTemplate_dtor_IAITarget(&apThis->k28);
+	BGSPackageDataPointerTemplate_dtor_IAITarget(&apThis->TargetWrapper);
 	apThis->pVtable = IProcedureTreeExecState_vftable;
 }
 }   // namespace ns_BGSProcedureAcquireExecState_dtor
@@ -673,18 +673,18 @@ void BGSProcedureAcquireExecState_CleanUp(void*, Arg1* apArg1)
 
 // @f4 0x1406c25c0
 namespace ns_BGSProcedureAcquireExecState_RecycleChildren {
-struct Object;
-struct Object2;
+struct BGSProcedureAcquireExecState;
+struct BGSProcedureActivateExecState;
 struct Object3;
 
-struct Object
+struct BGSProcedureAcquireExecState
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
-    Object2* m20; // +0x20
+    void* pAcquireObject; // +0x18
+    BGSProcedureActivateExecState* pActivateExecState; // +0x20
 };
 
-struct Object2
+struct BGSProcedureActivateExecState
 {
     virtual void unk0();
     virtual void unk8();
@@ -704,10 +704,10 @@ struct Object3
 Object3* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void*, void*);
 void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 
-void BGSProcedureAcquireExecState_RecycleChildren(Object* apArg1)
+void BGSProcedureAcquireExecState_RecycleChildren(BGSProcedureAcquireExecState* apArg1)
 {
-    Object2* value = apArg1->m20;
-    apArg1->m18 = 0;
+    BGSProcedureActivateExecState* value = apArg1->pActivateExecState;
+    apArg1->pAcquireObject = 0;
     if (value != 0)
     {
         void* result = value->unk28();
@@ -718,7 +718,7 @@ void BGSProcedureAcquireExecState_RecycleChildren(Object* apArg1)
             result3->unk10(value);
         }
     }
-    apArg1->m20 = 0;
+    apArg1->pActivateExecState = 0;
 }
 }   // namespace ns_BGSProcedureAcquireExecState_RecycleChildren
 
@@ -912,7 +912,7 @@ class TESBoundObject : public TESForm {
 };
 
 // An object made by a factory: slot 7 (vtable offset 0x38) loads it.
-class L2B90Object {
+class BGSProcedureActivateExecState {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -928,7 +928,7 @@ public:
 class L2B90Factory {
 public:
     virtual void Unk00();
-    virtual L2B90Object* Create();  // 1
+    virtual BGSProcedureActivateExecState* Create();  // 1
 };
 
 // One registry entry (24 bytes): its key, factory and chain link.
@@ -949,14 +949,14 @@ struct L2B90Registry {
 };
 
 // The data loaded here.
-struct L2B90Data {
+struct BGSProcedureAcquireExecState {
     char unk00[0x08];            // 00
-    uint32_t unk08;              // 08
-    uint32_t handle;             // 0C
-    uint32_t unk10;              // 10
+    uint32_t uiAcquireCount;              // 08
+    uint32_t hAcquireRef;             // 0C
+    uint32_t uiAcquireType;              // 10
     char unk14[0x04];            // 14
-    TESBoundObject* object;      // 18
-    L2B90Object* procedure;      // 20
+    TESBoundObject* pAcquireObject;      // 18
+    BGSProcedureActivateExecState* pActivateExecState;      // 20
 };
 
 // A pooled type name.
@@ -996,9 +996,9 @@ __forceinline L2B90Entry* L2B90Find(L2B90Registry* registry, const L2B90Name& ke
 }
 
 // Makes an object through the factory registered under a name, or returns NULL.
-__forceinline L2B90Object* L2B90Make(L2B90Registry* registry, const L2B90Name& name)
+__forceinline BGSProcedureActivateExecState* L2B90Make(L2B90Registry* registry, const L2B90Name& name)
 {
-    L2B90Object* object = NULL;
+    BGSProcedureActivateExecState* object = NULL;
     L2B90Entry* entry = L2B90Find(registry, name);
     if (entry && entry->factory) {
         object = entry->factory->Create();
@@ -1009,22 +1009,22 @@ __forceinline L2B90Object* L2B90Make(L2B90Registry* registry, const L2B90Name& n
 // src: reasoned name (loads procedure data; the real name is not known yet).
 // Reads the data's values, handle and bound object; when the save says it had a procedure object, makes one of the
 // registered type and lets it load itself.
-void BGSProcedureAcquireExecState_LoadGame(L2B90Data* data, L2B90Loader* loader, void* unk)
+void BGSProcedureAcquireExecState_LoadGame(BGSProcedureAcquireExecState* data, L2B90Loader* loader, void* unk)
 {
     bool hasProcedure = false;
-    BGSLoadGameBuffer_LoadDataEndian(loader, &data->unk08, 4, 4);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(loader, &data->handle);
-    BGSLoadGameBuffer_LoadDataEndian(loader, &data->unk10, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(loader, &data->uiAcquireCount, 4, 4);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(loader, &data->hAcquireRef);
+    BGSLoadGameBuffer_LoadDataEndian(loader, &data->uiAcquireType, 4, 4);
     {
         uint32_t formID = 0;
         BGSLoadGameBuffer_LoadFormID(loader, &formID);
-        data->object = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(formID));
+        data->pAcquireObject = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(formID));
     }
-    data->procedure = NULL;
+    data->pActivateExecState = NULL;
     BGSLoadGameBuffer_LoadDataEndian(loader, &hasProcedure, 1, 1);
     if (hasProcedure) {
-        data->procedure = L2B90Make(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), BGSTypedItem_TypeName_BGSProcedureActivateExecState);
-        data->procedure->Load(loader, unk);
+        data->pActivateExecState = L2B90Make(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), BGSTypedItem_TypeName_BGSProcedureActivateExecState);
+        data->pActivateExecState->Load(loader, unk);
     }
 }
 }   // namespace ns_BGSProcedureAcquireExecState_LoadGame
@@ -1035,22 +1035,22 @@ extern "C" void PackageTarget_SetTargType(void* self, uint32_t value);
 extern "C" void PackageTarget_SetTargReference_BSPointerHandle(void* self, void* value);
 extern "C" void BGSProcedureActivateExecState_SetExternalTarget(void* self, void* value);
 
-struct Cls {
+struct BGSProcedureAcquireExecState {
     uint8_t unk00[0xc];
-    uint32_t unk0c;
+    uint32_t hAcquireRef;
     uint8_t unk10[0x10];
-    void* unk20;
+    void* pActivateExecState;
     uint8_t unk28[0x18];
-    void* unk40;
+    void* TargetWrapper_Pointer;
 };
 
-extern "C" void BGSProcedureAcquireExecState_InitLoadGame(Cls* self)
+extern "C" void BGSProcedureAcquireExecState_InitLoadGame(BGSProcedureAcquireExecState* self)
 {
-    void* rbx = self->unk40;
+    void* rbx = self->TargetWrapper_Pointer;
     PackageTarget_SetTargType(rbx, 0);
-    uint32_t value = self->unk0c;
+    uint32_t value = self->hAcquireRef;
     PackageTarget_SetTargReference_BSPointerHandle(rbx, &value);
-    void* p = self->unk20;
+    void* p = self->pActivateExecState;
     if (p != nullptr) {
         BGSProcedureActivateExecState_SetExternalTarget(p, &self->unk28);
     }
@@ -1428,11 +1428,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1441,7 +1441,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1533,9 +1533,9 @@ namespace ns_BGSProcedureAcquire_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1561,7 +1561,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -1901,28 +1901,28 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureAcquireParamType
 
 // @f4 0x1406c3840
 namespace ns_BGSProcessContext_QIsNodeDone {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+struct BGSProcessContext {
+    uint64_t rParams;
+    uint64_t rExecState;
+    uint8_t bNodeDone;
 };
 
-unsigned int BGSProcessContext_QIsNodeDone(UnkObject* self) {
-    return self->unk10;
+unsigned int BGSProcessContext_QIsNodeDone(BGSProcessContext* self) {
+    return self->bNodeDone;
 }
 }   // namespace ns_BGSProcessContext_QIsNodeDone
 
 // @f4 0x1406c3850
 namespace ns_BGSProcessContext_QNodeSucceeded {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-    uint8_t unk11;
+struct BGSProcessContext {
+    uint64_t rParams;
+    uint64_t rExecState;
+    uint8_t bNodeDone;
+    uint8_t bNodeSucceeded;
 };
 
-unsigned int BGSProcessContext_QNodeSucceeded(UnkObject* self) {
-    return self->unk11;
+unsigned int BGSProcessContext_QNodeSucceeded(BGSProcessContext* self) {
+    return self->bNodeSucceeded;
 }
 }   // namespace ns_BGSProcessContext_QNodeSucceeded
 

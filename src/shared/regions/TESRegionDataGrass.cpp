@@ -47,14 +47,14 @@ TESRegionDataGrass::TESRegionDataGrass() throw()
 
 // @f4 0x14028c620
 namespace ns_TESRegionDataGrass_ctor_2 {
-struct Object;
+struct TESRegionDataGrass;
 struct Arg1;
 
-struct Object
+struct TESRegionDataGrass
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned __int64 u10;
+	unsigned __int64 pObjects;
 };
 
 struct Arg1
@@ -67,12 +67,12 @@ extern void* TESRegionDataGrass_vftable[];
 void TESRegionData_ctor_2();
 unsigned __int64 TESRegionGrassObjectList_Copy(unsigned __int64, unsigned int);
 
-Object* TESRegionDataGrass_ctor_2(Object* apThis, Arg1* apArg1)
+TESRegionDataGrass* TESRegionDataGrass_ctor_2(TESRegionDataGrass* apThis, Arg1* apArg1)
 {
 	TESRegionData_ctor_2();
 	apThis->pVtable = TESRegionDataGrass_vftable;
 	unsigned __int64 copy = TESRegionGrassObjectList_Copy(apArg1->u10, 0);
-	apThis->u10 = copy;
+	apThis->pObjects = copy;
 	return apThis;
 }
 }   // namespace ns_TESRegionDataGrass_ctor_2
@@ -88,20 +88,20 @@ extern "C" uint8_t TESRegionDataGrass_vftable;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct TESRegionDataGrass {
     void* vtable;
     uint8_t unk08[8];
-    void* unk10;
+    void* pObjects;
 };
 
-extern "C" void* TESRegionDataGrass_ctor_TESRegionData(Cls* self, void* arg)
+extern "C" void* TESRegionDataGrass_ctor_TESRegionData(TESRegionDataGrass* self, void* arg)
 {
     TESRegionData_ctor_2(self);
     self->vtable = &TESRegionDataGrass_vftable;
     void** vtbl = *reinterpret_cast<void***>(arg);
     uint32_t type = reinterpret_cast<uint32_t(*)(void*)>(vtbl[3])(arg);
     if (type == 6) {
-        self->unk10 = TESRegionGrassObjectList_Copy(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg) + 0x10), 0);
+        self->pObjects = TESRegionGrassObjectList_Copy(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg) + 0x10), 0);
         return self;
     }
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -114,7 +114,7 @@ extern "C" void* TESRegionDataGrass_ctor_TESRegionData(Cls* self, void* arg)
     } else {
         result = mem;
     }
-    self->unk10 = result;
+    self->pObjects = result;
     return self;
 }
 }   // namespace ns_TESRegionDataGrass_ctor_TESRegionData
@@ -187,20 +187,20 @@ TESRegionDataGrass* TESRegionDataGrass_Copy(const TESRegionDataGrass& source)
 
 // @f4 0x14028c980
 namespace ns_TESRegionDataGrass_Blend {
-struct Object
+struct TESRegionDataGrass
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
     virtual void unknown018();
-    virtual Object* unknown020();
+    virtual TESRegionDataGrass* unknown020();
     virtual void unknown028();
     virtual void unknown030(void* source, int value);
 };
 
-Object* TESRegionDataGrass_Blend(Object* object, void* source)
+TESRegionDataGrass* TESRegionDataGrass_Blend(TESRegionDataGrass* object, void* source)
 {
-    Object* result = object->unknown020();
+    TESRegionDataGrass* result = object->unknown020();
     result->unknown030(source, 2);
     return result;
 }
@@ -260,40 +260,40 @@ unsigned int TESRegionDataGrass_GetID(const TESRegionDataGrass*)
 
 // @f4 0x14028cc40
 namespace ns_TESRegionDataGrass_GetObjectList {
-struct Object
+struct TESRegionDataGrass
 {
     uint8_t unk00[0x10];
-    uint64_t value; // 0x10
+    uint64_t pObjects; // 0x10
 };
 
 // Returns the 64-bit field at offset 0x10.
-uint64_t TESRegionDataGrass_GetObjectList(const Object* object)
+uint64_t TESRegionDataGrass_GetObjectList(const TESRegionDataGrass* object)
 {
-    return object->value;
+    return object->pObjects;
 }
 }   // namespace ns_TESRegionDataGrass_GetObjectList
 
 // @f4 0x14028cc50
 namespace ns_TESRegionData_GetOverride {
-struct UnkObject {
+struct TESRegionData {
     uint64_t unk00;
-    uint8_t unk08;
+    uint8_t bOverride;
 };
 
-unsigned int TESRegionData_GetOverride(UnkObject* self) {
-    return self->unk08;
+unsigned int TESRegionData_GetOverride(TESRegionData* self) {
+    return self->bOverride;
 }
 }   // namespace ns_TESRegionData_GetOverride
 
 // @f4 0x14028cc60
 namespace ns_TESRegionData_GetPriority {
-struct UnkObject {
+struct TESRegionData {
     uint64_t unk00;
     uint16_t unk08;
-    uint8_t unk0A;
+    uint8_t cPriority;
 };
 
-unsigned int TESRegionData_GetPriority(UnkObject* self) {
-    return self->unk0A;
+unsigned int TESRegionData_GetPriority(TESRegionData* self) {
+    return self->cPriority;
 }
 }   // namespace ns_TESRegionData_GetPriority

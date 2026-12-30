@@ -61,43 +61,43 @@ bool HUDCompassMarker_lambda_4b841932_operator_call(void* context, ManagedObject
 // @f4 0x140a21450
 namespace ns_HUDCompassMarkerBase_SetCompassMarkerColor {
 // src: reasoned name. An object with a byte at +0xb0.
-struct ByteAtb0 {
+struct HUDCompassMarkerBase {
     char unk00[0xb0];
-    uint8_t value;  // b0
+    uint8_t bShowHUDWarningColor;  // b0
 };
 
-void BSGFxShaderFXTarget_SetToHUDColor(ByteAtb0* object, uint8_t value);  // takes the object and the byte
+void BSGFxShaderFXTarget_SetToHUDColor(HUDCompassMarkerBase* object, uint8_t value);  // takes the object and the byte
 
 // src: reasoned name (one instance of a forwarding template). Calls 0x1420f1d40 with the object and its byte at +0xb0.
-void HUDCompassMarkerBase_SetCompassMarkerColor(ByteAtb0* object)
+void HUDCompassMarkerBase_SetCompassMarkerColor(HUDCompassMarkerBase* object)
 {
-    BSGFxShaderFXTarget_SetToHUDColor(object, object->value);
+    BSGFxShaderFXTarget_SetToHUDColor(object, object->bShowHUDWarningColor);
 }
 }   // namespace ns_HUDCompassMarkerBase_SetCompassMarkerColor
 
 // @f4 0x140a21470
 namespace ns_HUDCompassMarkerBase_ctor {
-struct Object;
+struct HUDCompassMarkerBase;
 
-struct Object
+struct HUDCompassMarkerBase
 {
 	void** pVtable;
 	char pad08[0x48];
 	void** pVtable50;
 	char pad58[0x58];
-	unsigned char ub0;
+	unsigned char bShowHUDWarningColor;
 };
 
 extern void* HUDCompassMarkerBase_vftable_BSGFxDisplayObject[];
 extern void* HUDCompassMarkerBase_vftable_BSTEventSink[];
 void BSGFxShaderFXTarget_ctor_BSGFxDisplayObject();
-void BSGFxShaderFXTarget_SetToHUDColor(Object*, unsigned int);
+void BSGFxShaderFXTarget_SetToHUDColor(HUDCompassMarkerBase*, unsigned int);
 
-Object* HUDCompassMarkerBase_ctor(Object* apThis)
+HUDCompassMarkerBase* HUDCompassMarkerBase_ctor(HUDCompassMarkerBase* apThis)
 {
 	BSGFxShaderFXTarget_ctor_BSGFxDisplayObject();
 	apThis->pVtable = HUDCompassMarkerBase_vftable_BSGFxDisplayObject;
-	apThis->ub0 = 0;
+	apThis->bShowHUDWarningColor = 0;
 	apThis->pVtable50 = HUDCompassMarkerBase_vftable_BSTEventSink;
 	BSGFxShaderFXTarget_SetToHUDColor(apThis, 0);
 	return apThis;
@@ -209,17 +209,17 @@ HUDCompassDirectionMarker* HUDCompassDirectionMarker_ctor(HUDCompassDirectionMar
 namespace ns_HUDCompassMarker_SetCompassMarkerDataInvalid {
 // HUDCompassMarker_SetCompassMarkerDataInvalid: sets the 32-bit value at +0xDC to zero.
 // src: reasoned (name unknown)
-struct Object {
+struct HUDCompassMarker {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t pObjectInterface;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t mValue;  // 18
+    uint64_t DataAux;  // 20
+    uint64_t pFunctionsA_pBuffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pParentDisplayObject;  // 40
+    uint64_t InitialState;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
@@ -228,24 +228,24 @@ struct Object {
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t ShaderFXObjectsA_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
+    uint64_t CompassMarkerData_MovieCoords;  // C8
     uint64_t unkD0;  // D0
-    uint32_t unkD8;  // D8
-    uint32_t value;  // DC
+    uint32_t CompassMarkerData_fMarkerDisplayDistance;  // D8
+    uint32_t CompassMarkerData_eMarkerIconType;  // DC
 
     void HUDCompassMarker_SetCompassMarkerDataInvalid();
 };
 
-void Object::HUDCompassMarker_SetCompassMarkerDataInvalid()
+void HUDCompassMarker::HUDCompassMarker_SetCompassMarkerDataInvalid()
 {
-    value = 0;
+    CompassMarkerData_eMarkerIconType = 0;
 }
 }   // namespace ns_HUDCompassMarker_SetCompassMarkerDataInvalid
 
@@ -424,13 +424,13 @@ Obj::Obj(const Obj& o) {
 namespace ns_HUDCompassDirectionMarker_dtor {
 // HUDCompassDirectionMarker_dtor: runs BSGFxDisplayObject_dtor on its part at +0xB8, then BSGFxShaderFXTarget_dtor on itself.
 // src: reasoned (name unknown)
-struct Inner {
+struct BSGFxDisplayObject {
     uint64_t unk00;  // 00
 
     void BSGFxDisplayObject_dtor();
 };
 
-struct Object {
+struct HUDCompassDirectionMarker {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -454,13 +454,13 @@ struct Object {
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
-    Inner part;  // B8
+    BSGFxDisplayObject part;  // B8
 
     void BSGFxShaderFXTarget_dtor();
     void HUDCompassDirectionMarker_dtor();
 };
 
-void Object::HUDCompassDirectionMarker_dtor()
+void HUDCompassDirectionMarker::HUDCompassDirectionMarker_dtor()
 {
     part.BSGFxDisplayObject_dtor();
     BSGFxShaderFXTarget_dtor();
@@ -469,36 +469,36 @@ void Object::HUDCompassDirectionMarker_dtor()
 
 // @f4 0x140a221d0
 namespace ns_HUDCompassMarker_dtor {
-struct Component
+struct BSGFxDisplayObject
 {
-    virtual ~Component();
+    virtual ~BSGFxDisplayObject();
 };
 
-struct InternedName
+struct BSFixedStringCS
 {
-    const wchar_t* text;
+    const wchar_t* pData;
 };
 
-struct NamedResources
+struct HUDCompassMarker
 {
     uint8_t baseState[0xf0];
-    InternedName name;
-    InternedName description;
-    Component* primary;
-    Component* secondary;
+    BSFixedStringCS MajorFrameLabel;
+    BSFixedStringCS MinorFrameLabel;
+    BSGFxDisplayObject* primary;
+    BSGFxDisplayObject* secondary;
 
     void HUDCompassMarker_dtor();
 };
 
-void BSFixedStringCS_dtor(InternedName* name);
-void BSGFxShaderFXTarget_dtor(NamedResources* resources);
+void BSFixedStringCS_dtor(BSFixedStringCS* name);
+void BSGFxShaderFXTarget_dtor(HUDCompassMarker* resources);
 
-void NamedResources::HUDCompassMarker_dtor()
+void HUDCompassMarker::HUDCompassMarker_dtor()
 {
     delete secondary;
     delete primary;
-    BSFixedStringCS_dtor(&description);
-    BSFixedStringCS_dtor(&name);
+    BSFixedStringCS_dtor(&MinorFrameLabel);
+    BSFixedStringCS_dtor(&MajorFrameLabel);
     BSGFxShaderFXTarget_dtor(this);
 }
 }   // namespace ns_HUDCompassMarker_dtor
@@ -611,7 +611,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: RTTI (HUDCompassDirectionMarker), seen only as the member destroyed at +0xb8.
-struct HUDCompassDirectionMarkerView {
+struct HUDCompassDirectionMarker {
     char unk000[0xb8];
     char member[8];  // b8
 };
@@ -621,7 +621,7 @@ void BSGFxShaderFXTarget_dtor(void* object);  // the base part (destructor of th
 
 // src: RTTI (slot 0 of HUDCompassDirectionMarker's vtable: its scalar deleting destructor, written out). Destroys the member at
 // +0xb8 and the base part (destructor of the base class), then returns the memory to the engine heap when bit 0 of flags is set.
-void* HUDCompassDirectionMarker_scalar_deleting_dtor(HUDCompassDirectionMarkerView* object, unsigned int flags)
+void* HUDCompassDirectionMarker_scalar_deleting_dtor(HUDCompassDirectionMarker* object, unsigned int flags)
 {
     BSGFxDisplayObject_dtor(object->member);
     BSGFxShaderFXTarget_dtor(object);
@@ -637,22 +637,22 @@ void* HUDCompassDirectionMarker_scalar_deleting_dtor(HUDCompassDirectionMarkerVi
 
 // @f4 0x140a223d0
 namespace ns_HUDCompassMarker_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct HUDCompassMarker;
+struct BSGFxDisplayObject;
 struct Object3;
 
-struct Object
+struct HUDCompassMarker
 {
     uint8_t pad0[0xf0];
     unsigned char mf0; // +0xf0
     uint8_t padf1[0x7];
     unsigned char mf8; // +0xf8
     uint8_t padf9[0x7];
-    Object3* m100; // +0x100
-    Object2* m108; // +0x108
+    Object3* spLocationIcon_mc; // +0x100
+    BSGFxDisplayObject* spMarkerShape_mc; // +0x108
 };
 
-struct Object2
+struct BSGFxDisplayObject
 {
     virtual void* vf0(int);
 };
@@ -669,15 +669,15 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedStringCS_dtor(void*);
 void* BSGFxShaderFXTarget_dtor(void*);
 
-void* HUDCompassMarker_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* HUDCompassMarker_scalar_deleting_dtor(HUDCompassMarker* apArg1, int apArg2)
 {
-    if (apArg1->m108 != 0)
+    if (apArg1->spMarkerShape_mc != 0)
     {
-        apArg1->m108->vf0(1);
+        apArg1->spMarkerShape_mc->vf0(1);
     }
-    if (apArg1->m100 != 0)
+    if (apArg1->spLocationIcon_mc != 0)
     {
-        apArg1->m100->vf0(1);
+        apArg1->spLocationIcon_mc->vf0(1);
     }
     BSFixedStringCS_dtor(&apArg1->mf8);
     BSFixedStringCS_dtor(&apArg1->mf0);
@@ -731,17 +731,17 @@ bool HUDCompassDirectionMarker_CanBeVisible(const HUDCompassDirectionMarker*)
 namespace ns_HUDCompassMarker_CanBeVisible {
 // HUDCompassMarker_CanBeVisible: whether the 32-bit value at +0xDC is not zero.
 // src: reasoned (name unknown)
-struct Object {
+struct HUDCompassMarker {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t pObjectInterface;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t mValue;  // 18
+    uint64_t DataAux;  // 20
+    uint64_t pFunctionsA_pBuffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pParentDisplayObject;  // 40
+    uint64_t InitialState;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
@@ -750,24 +750,24 @@ struct Object {
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t ShaderFXObjectsA_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
+    uint64_t CompassMarkerData_MovieCoords;  // C8
     uint64_t unkD0;  // D0
-    uint32_t unkD8;  // D8
-    uint32_t value;  // DC
+    uint32_t CompassMarkerData_fMarkerDisplayDistance;  // D8
+    uint32_t CompassMarkerData_eMarkerIconType;  // DC
 
     bool HUDCompassMarker_CanBeVisible();
 };
 
-bool Object::HUDCompassMarker_CanBeVisible()
+bool HUDCompassMarker::HUDCompassMarker_CanBeVisible()
 {
-    return value != 0;
+    return CompassMarkerData_eMarkerIconType != 0;
 }
 }   // namespace ns_HUDCompassMarker_CanBeVisible
 
@@ -878,20 +878,20 @@ bool HUDCompassMarker_IsDirectionMarker(const HUDCompassMarker*)
 namespace ns_HUDMarkerData_IsTargetTypeValid {
 // HUDMarkerData_IsTargetTypeValid: whether the 32-bit value at +0x24 is not zero.
 // src: reasoned (name unknown)
-struct Object {
+struct HUDMarkerData {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t MovieCoords;  // 10
     uint64_t unk18;  // 18
-    uint32_t unk20;  // 20
-    uint32_t value;  // 24
+    uint32_t fMarkerDisplayDistance;  // 20
+    uint32_t eMarkerIconType;  // 24
 
     bool HUDMarkerData_IsTargetTypeValid();
 };
 
-bool Object::HUDMarkerData_IsTargetTypeValid()
+bool HUDMarkerData::HUDMarkerData_IsTargetTypeValid()
 {
-    return value != 0;
+    return eMarkerIconType != 0;
 }
 }   // namespace ns_HUDMarkerData_IsTargetTypeValid
 

@@ -21,30 +21,30 @@
 
 // @f4 0x1401e3110
 namespace ns_RagDollData_ctor {
-struct Object;
+struct RagDollData;
 
-struct Object
+struct RagDollData
 {
-	unsigned char u0;
+	unsigned char iBoneCount;
 	char pad01[0x7];
-	unsigned __int64 u8;
-	float f10;
-	float f14;
-	float f18;
+	unsigned __int64 pBoneArray;
+	float Bip01Rot_x;
+	float Bip01Rot_y;
+	float Bip01Rot_z;
 };
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-Object* RagDollData_ctor(Object* apThis)
+RagDollData* RagDollData_ctor(RagDollData* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->f10 = NiPoint3_ZERO;
-	apThis->f14 = NiPoint3_ZERO_y;
+	apThis->iBoneCount = 0;
+	apThis->pBoneArray = 0;
+	apThis->Bip01Rot_x = NiPoint3_ZERO;
+	apThis->Bip01Rot_y = NiPoint3_ZERO_y;
 	float v0 = NiPoint3_ZERO_z;
-	apThis->f18 = v0;
+	apThis->Bip01Rot_z = v0;
 	return apThis;
 }
 }   // namespace ns_RagDollData_ctor
@@ -154,7 +154,7 @@ bool RagDollData::UpdateDataFromReference(TESObjectREFR *apRef) {
 
 // @f4 0x1401e3970
 namespace ns_RagDollData_CountRagDollBones {
-struct Object;
+struct NiNode;
 
 struct Object2
 {
@@ -162,7 +162,7 @@ struct Object2
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual Object* unk20() = 0;
+    virtual NiNode* unk20() = 0;
 };
 
 struct ObjectBase
@@ -176,18 +176,18 @@ struct ObjectBase
     virtual void* unk30() = 0;
 };
 
-struct Object : ObjectBase
+struct NiNode : ObjectBase
 {
     uint8_t unk08[0x100];
     int32_t flags;
     uint8_t unk10c[0x1c];
-    Object2** entries;
+    Object2** m_kChildren_m_pBase;
     uint8_t unk130[2];
-    uint16_t count;
+    uint16_t m_kChildren_m_usSize;
 };
 
-void* bhkNPCollisionObject_GetbhkNPCollisionObject(Object* object);
-uint8_t RagDollData_CountRagDollBones(Object* obj)
+void* bhkNPCollisionObject_GetbhkNPCollisionObject(NiNode* object);
+uint8_t RagDollData_CountRagDollBones(NiNode* obj)
 {
     uint8_t result = 0;
     if (obj == 0)
@@ -204,13 +204,13 @@ uint8_t RagDollData_CountRagDollBones(Object* obj)
         result = 1;
     }
 
-    uint32_t count = obj->count;
+    uint32_t count = obj->m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        Object2* entry = obj->entries[i];
+        Object2* entry = obj->m_kChildren_m_pBase[i];
         if (entry != 0)
         {
-            Object* sub = entry->unk20();
+            NiNode* sub = entry->unk20();
             if (sub != 0)
                 result += RagDollData_CountRagDollBones(sub);
         }
@@ -1017,7 +1017,7 @@ public:
 
 void BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(Result* a_result, void* a_arg);
 
-class Object {
+class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1028,7 +1028,7 @@ public:
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor(void* a_arg);
 };
 
-void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor(void* a_arg)
 {
     Result* result = 0;
     if (Unk04(&result)) {
@@ -1056,7 +1056,7 @@ public:
 
 void BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(Result* a_result, void* a_arg);
 
-class Object {
+class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1067,7 +1067,7 @@ public:
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFunctor(void* a_arg);
 };
 
-void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFunctor(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFunctor(void* a_arg)
 {
     Result* result = 0;
     if (Unk04(&result)) {
@@ -1083,61 +1083,61 @@ void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFu
 // @f4 0x1401e47b0
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_10e70517 {
 struct SceneRTTI;
-struct SceneNode;
+struct NiNode;
 struct SceneController;
 struct SceneExtraData;
-struct SceneCollision;
+struct NiCollisionObject;
 struct CollisionVisitContext;
 
-struct SceneTransform
+struct NiTransform
 {
     float rotation[3][4];
     float translation[3];
-    float scale;
+    float m_fScale;
 };
 
-struct SceneBounds
+struct NiBound
 {
     float center[3];
-    float radius;
+    float m_fRadius;
 };
 
-struct SceneObject
+struct NiAVObject
 {
-    virtual ~SceneObject();
+    virtual ~NiAVObject();
     virtual void DeleteThis() throw();
     virtual const SceneRTTI* GetRTTI() const;
-    virtual const SceneNode* AsNodeConst() const;
-    virtual SceneNode* AsNode();
+    virtual const NiNode* AsNodeConst() const;
+    virtual NiNode* AsNode();
 
-    long referenceCount;
-    const char* name;
-    SceneController* controllers;
-    SceneExtraData* extraData;
-    SceneNode* parent;
-    SceneTransform local;
-    SceneTransform world;
-    SceneBounds worldBounds;
-    SceneTransform previousWorld;
-    SceneCollision* collision;
-    uint64_t flags;
+    long m_uiRefCount;
+    const char* m_kName;
+    SceneController* m_spControllers;
+    SceneExtraData* pExtra;
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
+    NiBound m_kWorldBound;
+    NiTransform m_kPreviousWorld;
+    NiCollisionObject* m_spCollisionObject;
+    uint64_t m_uFlags;
 };
 
 struct CollisionDispatch
 {
     void (*objectCallbacks[25])();
-    void* (*GetPhysicsObject)(SceneCollision* collision);
+    void* (*GetPhysicsObject)(NiCollisionObject* collision);
 };
 
-struct SceneCollision
+struct NiCollisionObject
 {
     const CollisionDispatch* dispatch;
 };
 
 struct SceneChild
 {
-    SceneObject* object;
-    SceneObject* Get() const { return object; }
+    NiAVObject* object;
+    NiAVObject* Get() const { return object; }
 };
 
 struct SceneChildArray
@@ -1148,11 +1148,11 @@ struct SceneChildArray
     uint16_t firstFreeEntry;
 };
 
-struct SceneNode : SceneObject
+struct NiNode : NiAVObject
 {
-    void* userData;
-    uint32_t updateFrame;
-    SceneChildArray children;
+    void* uiUserData;
+    uint32_t fFadeAmount;
+    SceneChildArray m_kChildren;
 };
 
 enum VisitResult
@@ -1161,25 +1161,25 @@ enum VisitResult
     StopVisit
 };
 
-void bhkNPCollisionObject_ForceNoSync(SceneCollision* collision);
+void bhkNPCollisionObject_ForceNoSync(NiCollisionObject* collision);
 
-VisitResult BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(SceneObject* object, const CollisionVisitContext& context)
+VisitResult BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(NiAVObject* object, const CollisionVisitContext& context)
 {
     uint32_t index = 0;
     VisitResult result = ContinueVisit;
 
     if (object)
     {
-        SceneCollision* collision = object->collision;
+        NiCollisionObject* collision = object->m_spCollisionObject;
         if (collision && collision->dispatch->GetPhysicsObject(collision))
             bhkNPCollisionObject_ForceNoSync(collision);
 
-        SceneNode* node = object->AsNode();
+        NiNode* node = object->AsNode();
         if (node)
         {
-            const uint32_t count = node->children.firstFreeEntry;
+            const uint32_t count = node->m_kChildren.firstFreeEntry;
             for (; index < count && result != StopVisit; ++index)
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(node->children.entries[index].Get(), context);
+                result = BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(node->m_kChildren.entries[index].Get(), context);
         }
     }
     return result;

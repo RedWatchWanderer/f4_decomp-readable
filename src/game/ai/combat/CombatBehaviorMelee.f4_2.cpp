@@ -150,7 +150,7 @@ CombatBehaviorContextMelee::~CombatBehaviorContextMelee()
 
 // @f4 0x141169130
 namespace ns_BSTArray_Add_CombatAttackData_BGSAttackData {
-struct RefCounted_141169130
+struct BGSAttackData
 {
     virtual void Unk00();
     virtual void Release();         // slot 1
@@ -161,21 +161,21 @@ struct SmartPointer_141169130
 {
     SmartPointer_141169130(const SmartPointer_141169130& other)
     {
-        RefCounted_141169130* p = other.pointer;
+        BGSAttackData* p = other.pointer;
         if (p)
             _InterlockedIncrement(&p->refCount);
         pointer = p;
     }
     ~SmartPointer_141169130()
     {
-        RefCounted_141169130* p = pointer;
+        BGSAttackData* p = pointer;
         if (p) {
             if (_InterlockedDecrement(&p->refCount) == 0)
                 p->Release();
         }
     }
 
-    RefCounted_141169130* pointer;
+    BGSAttackData* pointer;
 };
 
 struct ItemArray_141169130 : public BSTArrayHeapAllocator
@@ -185,7 +185,7 @@ struct ItemArray_141169130 : public BSTArrayHeapAllocator
 
 struct RawPointer_141169130
 {
-    RefCounted_141169130* pointer;
+    BGSAttackData* pointer;
 };
 
 void BSTArray_ConstructItems_CombatAttackData(ItemArray_141169130* self, uint32_t index, uint32_t count, RawPointer_141169130* item);
@@ -198,7 +198,7 @@ uint32_t BSTArray_Add_CombatAttackData_BGSAttackData(ItemArray_141169130* self, 
     if (index != 0xffffffff)
     {
         RawPointer_141169130 copy;
-        RefCounted_141169130* p = item.pointer;
+        BGSAttackData* p = item.pointer;
         if (p)
             _InterlockedIncrement(&p->refCount);
         copy.pointer = p;

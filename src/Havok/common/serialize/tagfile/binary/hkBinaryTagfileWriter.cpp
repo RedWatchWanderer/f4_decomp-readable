@@ -237,7 +237,7 @@ struct Elem24
     uint8_t pad[0x18];
 };
 
-struct Object
+struct Writer
 {
     uint8_t pad0[0x20];
     unsigned char m20;
@@ -251,7 +251,7 @@ struct Object
     unsigned char m88;
 };
 
-void Writer_dtor(Object* apArg1)
+void Writer_dtor(Writer* apArg1)
 {
     Writer_ListenerCache_dtor(&apArg1->m88);
     apArg1->m78.~hkArray();
@@ -530,7 +530,7 @@ namespace ns_hkArrayBase_hkDataObject_clearAndDeallocate_hkBinaryTagfileWriter {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -539,7 +539,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkDataObject_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkDataObject_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1182,7 +1182,7 @@ Dummy* hkMapBase::findKey(hkDataObject_Handle key) const
 // @f4 0x1417ea530
 namespace ns_hkMap_findOrInsertKey_Writer {
 // The key a map stores: 16 bytes, always taken by value.
-class MapKey
+class hkDataObject_Handle
 {
 public:
     unsigned char Data[16];
@@ -1201,20 +1201,20 @@ extern MapGlobal hkContainerHeapAllocator_s_alloc;
 class MapBase
 {
 public:
-    void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_findOrInsertKey(MapGlobal& global, MapKey key, int value);
+    void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_findOrInsertKey(MapGlobal& global, hkDataObject_Handle key, int value);
 };
 
 // A map of one key type.
 class Map : public MapBase
 {
 public:
-    void hkMap_findOrInsertKey_Writer(MapKey key, int value);
+    void hkMap_findOrInsertKey_Writer(hkDataObject_Handle key, int value);
 };
 
 // src: PC_PDB_2019 0x1417ea530
 
 // src: PC_PDB_2019 0x1417ea530
-void Map::hkMap_findOrInsertKey_Writer(MapKey key, int value)
+void Map::hkMap_findOrInsertKey_Writer(hkDataObject_Handle key, int value)
 {
     hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_findOrInsertKey(hkContainerHeapAllocator_s_alloc, key, value);
 }
@@ -1412,15 +1412,15 @@ store:
 
 // @f4 0x1417ea9a0
 namespace ns_hkDataObject_getMemberValue {
-struct Object;
-struct Object2;
+struct hkDataObject;
+struct hkDataObjectImpl;
 
-struct Object
+struct hkDataObject
 {
-    Object2* m0; // +0x0
+    hkDataObjectImpl* m_impl; // +0x0
 };
 
-struct Object2
+struct hkDataObjectImpl
 {
     virtual void vf0();
     virtual void vf1();
@@ -1435,9 +1435,9 @@ struct Object2
 };
 
 
-void* hkDataObject_getMemberValue(Object* apArg1, void* apArg2)
+void* hkDataObject_getMemberValue(hkDataObject* apArg1, void* apArg2)
 {
-    apArg1->m0->vf9(apArg2);
+    apArg1->m_impl->vf9(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkDataObject_getMemberValue
@@ -1488,7 +1488,7 @@ struct LookupSource
     virtual long long unk10();
 };
 
-struct SearchContext
+struct Writer
 {
     char unk00[0x38];
     long long unk38;
@@ -1496,7 +1496,7 @@ struct SearchContext
 
 long long hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(long long* slot, long long key, long long notFound);
 
-long long Writer_getWrittenClassId(SearchContext* context, LookupSource** source)
+long long Writer_getWrittenClassId(Writer* context, LookupSource** source)
 {
     LookupSource* provider = *source;
     if (provider == 0)
@@ -2039,7 +2039,7 @@ void Writer::MemberWriteFlags::toBytes(unsigned char* out)
 // @f4 0x1417ec080
 namespace ns_hkMap_tryInsert_Writer {
 // The key a map stores: 16 bytes, always taken by value.
-class MapKey
+class hkDataObject_Handle
 {
 public:
     unsigned char Data[16];
@@ -2053,10 +2053,10 @@ public:
 };
 
 // What a failed insert reports.
-class HkResult
+class hkResult
 {
 public:
-    int Value;          // 0x00
+    int m_enum;          // 0x00
 };
 
 extern MapGlobal hkContainerHeapAllocator_s_alloc;
@@ -2065,18 +2065,18 @@ extern MapGlobal hkContainerHeapAllocator_s_alloc;
 class MapBase
 {
 public:
-    unsigned int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(MapGlobal& global, MapKey key, int value, HkResult& result);
+    unsigned int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(MapGlobal& global, hkDataObject_Handle key, int value, hkResult& result);
 };
 
 // A map of one key type.
 class Map : public MapBase
 {
 public:
-    unsigned int hkMap_tryInsert_Writer(MapKey key, int value, HkResult& result);
+    unsigned int hkMap_tryInsert_Writer(hkDataObject_Handle key, int value, hkResult& result);
 };
 
 // src: PC_PDB_2019 0x1417ec080
-unsigned int Map::hkMap_tryInsert_Writer(MapKey key, int value, HkResult& result)
+unsigned int Map::hkMap_tryInsert_Writer(hkDataObject_Handle key, int value, hkResult& result)
 {
     return hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(hkContainerHeapAllocator_s_alloc, key, value, result);
 }
@@ -2444,22 +2444,22 @@ public:
     }
 };
 
-struct RememberedObject {
-    uint64_t f00;
-    uint64_t f08;
+struct ObjectDetails {
+    uint64_t handle_p0;
+    uint64_t handle_p1;
     uint64_t f10;
 };
 
 class Writer;
 
 extern int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault(const void* apMap, hkDataObject_Handle aKey, int aDefault);
-extern void Writer_writeMembersCommon(Writer* apSelf, const hkDataObject& arObj, const RememberedObject& arRemembered);
+extern void Writer_writeMembersCommon(Writer* apSelf, const hkDataObject& arObj, const ObjectDetails& arRemembered);
 
 class Writer {
 public:
     uint8_t pad00[0x58];
     uint8_t m_objectMap[0x20];
-    RememberedObject* m_rememberedObjects;
+    ObjectDetails* m_rememberedObjects;
 
     void writeStructReal(const hkDataObject& obj);
 };

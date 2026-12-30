@@ -80,9 +80,9 @@ bool WorkshopMenu_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140befce0
 namespace ns_WorkshopMenu_PreDisplay {
-struct Object;
+struct WorkshopMenu;
 
-struct Object
+struct WorkshopMenu
 {
     uint8_t pad0[0x1b0];
     unsigned char m8; // +0x8
@@ -90,7 +90,7 @@ struct Object
 
 void Inventory3DManager_Display(void*);
 
-void WorkshopMenu_PreDisplay(Object* apArg1)
+void WorkshopMenu_PreDisplay(WorkshopMenu* apArg1)
 {
     Inventory3DManager_Display(&apArg1->m8);
 }
@@ -138,7 +138,7 @@ struct WorkshopListener {
     virtual void OnWorkshopClosed();
 };
 
-struct LocalWorkshopMenu {
+struct WorkshopMenu {
     void WorkshopMenu_AdvanceMovie();
 };
 
@@ -146,7 +146,7 @@ extern bool ExamineConfirmMenu_ConfirmDebounce;
 extern WorkshopListener* ExamineConfirmMenu_pConfirmCallback;
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 // The base menu's slot 4.
-void IMenu_AdvanceMovie(LocalWorkshopMenu* menu);
+void IMenu_AdvanceMovie(WorkshopMenu* menu);
 void* InterfaceStrings_QExamineConfirmMenu();
 bool UI_GetMenuOpen_BSFixedString(void* manager, void* menuName);
 bool ExamineConfirmMenu_QLastResult();
@@ -154,7 +154,7 @@ void ExamineConfirmMenu_SetConfirmCallback(bool value);
 
 // src: RTTI - WorkshopMenu, virtual function slot 4: after the base menu's handling, notify the listener once
 // (unless suppressed by ExamineConfirmMenu_ConfirmDebounce or the menu is still open) and reset the workshop state.
-void LocalWorkshopMenu::WorkshopMenu_AdvanceMovie()
+void WorkshopMenu::WorkshopMenu_AdvanceMovie()
 {
     IMenu_AdvanceMovie(this);
     bool suppressed = ExamineConfirmMenu_ConfirmDebounce;
@@ -253,12 +253,12 @@ struct WorkshopAutoLock {
 };
 
 // src: reasoned layout from this function: the event (its source first)
-struct WorkshopMenuEvent {
+struct BSFixedString {
     void* source;   // 00
 };
 
 // src: RTTI (.?AVWorkshopMenu@@); fields from this function
-struct WorkshopMenuView {
+struct WorkshopMenu {
     uint8_t unk000[0x48];
     void* source;          // 48 (the menu's own source)
     uint8_t unk050[0x128];
@@ -270,11 +270,11 @@ struct WorkshopMenuView {
 extern void* strWorkshopMenu3D;                                                // the workshop event source
 WorkshopEventTarget* Interface3D_Renderer_GetByName(void* source) throw();                        // the source's current target
 void Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer(WorkshopEventTarget* target, void* first, void* second) throw(); // fills the target from the two lists
-void GameMenuBase_TransferCachedShaderFXQuadsForRenderer(WorkshopMenuView* menu, const WorkshopMenuEvent* event); // the menu's own event handling
+void GameMenuBase_TransferCachedShaderFXQuadsForRenderer(WorkshopMenu* menu, const BSFixedString* event); // the menu's own event handling
 
 // src: RTTI (slot 17 of WorkshopMenu's vtable); the function's name is not known. Handles events from the menu's own
 // source; for workshop events, fills the current target from the lists at +0x178 and +0x190 under the lock at +0x1A8.
-void WorkshopMenu_TransferCachedShaderFXQuadsForRenderer(WorkshopMenuView* menu, const WorkshopMenuEvent* event)
+void WorkshopMenu_TransferCachedShaderFXQuadsForRenderer(WorkshopMenu* menu, const BSFixedString* event)
 {
     if (event->source == menu->source) {
         GameMenuBase_TransferCachedShaderFXQuadsForRenderer(menu, event);
@@ -293,17 +293,17 @@ void WorkshopMenu_TransferCachedShaderFXQuadsForRenderer(WorkshopMenuView* menu,
 // @f4 0x140bf1bf0
 namespace ns_WorkshopMenu_ResetOnInput {
 struct Localm38;
-struct Object;
+struct WorkshopMenu;
 
 struct Localm38
 {
 	char pad00[0x30];
 };
 
-struct Object
+struct WorkshopMenu
 {
 	char pad00[0x42e];
-	unsigned char u42e;
+	unsigned char bInEditMode;
 };
 
 extern unsigned __int64 pPlayer_2;
@@ -316,7 +316,7 @@ void Workshop_ToggleEditMode(void*);
 unsigned char Workshop_HasActiveEditItem();
 void Workshop_CancelActiveEdit(void*);
 
-void WorkshopMenu_ResetOnInput(Object* apThis)
+void WorkshopMenu_ResetOnInput(WorkshopMenu* apThis)
 {
 	Localm38 kLocalm38;
 	Workshop_ContextData_ctor(&kLocalm38, pPlayer_2);
@@ -333,7 +333,7 @@ void WorkshopMenu_ResetOnInput(Object* apThis)
 	Workshop_CancelActiveEdit(&kLocalm38);
 	}
 	}
-	apThis->u42e = 0;
+	apThis->bInEditMode = 0;
 	unsigned int v0 = BSUntypedPointerHandle_21_5_hNull;
 	Workshop_bMenuModeFlag = 0;
 	Workshop_hPlacementItem = v0;
@@ -630,7 +630,7 @@ void WorkshopMenu_OnMenuStackChanged(void* object)
 
 // @f4 0x140bf5480
 namespace ns_WorkshopMenu_PlaceAndAttachItem {
-struct Target
+struct NiNode
 {
     virtual void slot00();
     virtual void slot01();
@@ -693,40 +693,40 @@ struct Target
     virtual void Notify(void* item, bool flag);
 };
 
-struct Holder
+struct WorkshopMenuGeometry
 {
     char pad00[0x28];
-    Target* target;       // 0x28
+    NiNode* target;       // 0x28
 };
 
-struct Owner
+struct WorkshopMenu
 {
     char pad00[0x380];
-    Holder* holder;       // 0x380
+    WorkshopMenuGeometry* spDisplayGeometry;       // 0x380
 
     void WorkshopMenu_SetPositionRotationAndStoredItemCount(void* a, void* b, void* c, uint32_t d, float e);
     void WorkshopMenu_PlaceAndAttachItem(void* a, void* b, void* c, uint32_t d, float e);
 };
 
-void Owner::WorkshopMenu_PlaceAndAttachItem(void* a, void* b, void* c, uint32_t d, float e)
+void WorkshopMenu::WorkshopMenu_PlaceAndAttachItem(void* a, void* b, void* c, uint32_t d, float e)
 {
     WorkshopMenu_SetPositionRotationAndStoredItemCount(a, b, c, d, e);
-    holder->target->Notify(b, true);
+    spDisplayGeometry->target->Notify(b, true);
 }
 }   // namespace ns_WorkshopMenu_PlaceAndAttachItem
 
 // @f4 0x140bf5ae0
 namespace ns_WorkshopMenu_SetItemIsNew {
-struct ScriptHandle2 {
-    uint32_t id;
+struct ValueUnion {
+    uint32_t IValue;
     uint32_t aux;
 };
 
-struct ScriptArg {
+struct Value {
     void* value;
     uint32_t kind;
     uint32_t reserved;
-    ScriptHandle2 handle;
+    ValueUnion handle;
     uint64_t spare;
     bool NeedsCleanup() const { return ((kind >> 6) & 1) != 0; }
 };
@@ -736,23 +736,23 @@ struct ScriptHandle {
     uint32_t aux;
 };
 
-struct ScriptTarget {
+struct WorkshopMenu {
     char pad[0x20];
-    void* vm;
-    uint32_t flags;
-    void* object;
+    void* MenuObj_pObjectInterface;
+    uint32_t MenuObj_Type;
+    void* MenuObj_mValue;
 };
 
-void Scaleform_GFx_Value_ObjectInterface_Invoke(void* vm, void* object, void* result, const char* name, ScriptArg* args, int64_t count, bool flag);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* value, ScriptArg* arg, ScriptHandle2 extra);
+void Scaleform_GFx_Value_ObjectInterface_Invoke(void* vm, void* object, void* result, const char* name, Value* args, int64_t count, bool flag);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* value, Value* arg, ValueUnion extra);
 
-void WorkshopMenu_SetItemIsNew(ScriptTarget* self, uint32_t id) {
-    ScriptArg arg;
+void WorkshopMenu_SetItemIsNew(WorkshopMenu* self, uint32_t id) {
+    Value arg;
     arg.value = 0;
     arg.kind = 4;
-    arg.handle.id = id;
-    bool flag = (self->flags & 0x8f) == 10;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(self->vm, self->object, 0, "SetItemIsNew", &arg, 1, flag);
+    arg.handle.IValue = id;
+    bool flag = (self->MenuObj_Type & 0x8f) == 10;
+    Scaleform_GFx_Value_ObjectInterface_Invoke(self->MenuObj_pObjectInterface, self->MenuObj_mValue, 0, "SetItemIsNew", &arg, 1, flag);
     if (arg.NeedsCleanup()) Scaleform_GFx_Value_ObjectInterface_ObjectRelease(arg.value, &arg, arg.handle);
 }
 }   // namespace ns_WorkshopMenu_SetItemIsNew
@@ -1285,24 +1285,24 @@ public:
     virtual bool unknown008(uint64_t value, bool flag);
 };
 
-class Object
+class TESObjectREFR
 {
 public:
     uint8_t unknown000[0x1a];
-    uint8_t unknown01a;
+    uint8_t cFormType;
     uint8_t unknown01b[0x35];
     Inner050 unknown050;
 };
 
 extern "C" uint64_t WorkshopNoRepairKeyword_DO_pForm;
 
-uint64_t Workshop_IsTurret(Object* object);
+uint64_t Workshop_IsTurret(TESObjectREFR* object);
 
-bool nsWorkshopMenu_ItemCanBeRepaired(Object* object)
+bool nsWorkshopMenu_ItemCanBeRepaired(TESObjectREFR* object)
 {
     if (object)
     {
-        Object* checked = (object->unknown01a == 0x41) ? object : nullptr;
+        TESObjectREFR* checked = (object->cFormType == 0x41) ? object : nullptr;
         if (checked && !Workshop_IsTurret(object))
             return false;
         uint64_t value = WorkshopNoRepairKeyword_DO_pForm;
@@ -1513,19 +1513,19 @@ struct Functor {
     void* allocator;
 };
 
-struct Node {
-    Node* m_o0;
-    uint64_t m_o8;
+struct TESConditionItem {
+    TESConditionItem* pNext;
+    uint64_t Data_pGlobal;
     uint64_t m_o10;
-    uint16_t m_o18;
+    uint16_t Data_FunctionData_iFunction;
     uint16_t m_o1a;
     uint32_t m_o1c;
     void* m_o20;
 };
 
-struct Obj {
+struct BGSConstructibleObject {
     uint8_t m_o0[0x58];
-    Node* m_o58;
+    TESConditionItem* Conditions;
 };
 
 struct Array {
@@ -1536,10 +1536,10 @@ struct Array {
     uint32_t m_o18;
 };
 
-void nsWorkshopMenu_CollectPerksFromRecipe(Obj* pThis, Array* pArray) {
-    Node* node = pThis->m_o58;
+void nsWorkshopMenu_CollectPerksFromRecipe(BGSConstructibleObject* pThis, Array* pArray) {
+    TESConditionItem* node = pThis->Conditions;
     while (node) {
-        if (static_cast<uint32_t>(node->m_o18) + 0x1000u == 0x11C0u) {
+        if (static_cast<uint32_t>(node->Data_FunctionData_iFunction) + 0x1000u == 0x11C0u) {
             void* val = node->m_o20;
             if (val) {
                 Functor functor;
@@ -1555,7 +1555,7 @@ void nsWorkshopMenu_CollectPerksFromRecipe(Obj* pThis, Array* pArray) {
                 }
             }
         }
-        node = node->m_o0;
+        node = node->pNext;
     }
 }
 }   // namespace ns_nsWorkshopMenu_CollectPerksFromRecipe
@@ -2062,7 +2062,7 @@ enum GFxValueType : unsigned int
     kTypeMask = 0x8F,
 };
 
-union GFxValueData
+union ValueUnion
 {
     bool BValue;
     unsigned int UIValue;
@@ -2071,12 +2071,12 @@ union GFxValueData
 };
 
 // src: PDB 1.10.155 (Scaleform::GFx::Value)
-struct GFxValue
+struct Value
 {
     void* pObjectInterface;    // 0x00
     unsigned int Type;         // 0x08
     unsigned int pad0C;        // 0x0C
-    GFxValueData mValue;       // 0x10
+    ValueUnion mValue;       // 0x10
     unsigned __int64 DataAux;  // 0x18
 };
 
@@ -2102,11 +2102,11 @@ extern "C"
     unsigned int TESObjectREFR_GetComponentItemCount(void* pRef, void* apForm, bool abIncludeScrap);            // TESObjectREFR::GetComponentItemCount
     bool PlayerCharacter_IsGodMode();                                                                // PlayerCharacter::IsGodMode
     bool FavoritesManager_IsComponentFavorite(void* pFavoritesManager, void* apForm);                            // FavoritesManager::IsComponentFavorite
-    void UIUtils_CreateManagedString(void* pMovie, GFxValue* pValue, const char* apText);               // UIUtils::CreateManagedString
+    void UIUtils_CreateManagedString(void* pMovie, Value* pValue, const char* apText);               // UIUtils::CreateManagedString
     void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* pObjectInterface, void* pValue, void* pData);                // GFx::Value::ObjectInterface::ObjectRelease
-    void Scaleform_GFx_Value_ObjectInterface_PushBack(void* pObjectInterface, void* pData, const GFxValue* pValue);      // GFx::Value::ObjectInterface::PushBack
-    void Scaleform_GFx_Value_ObjectInterface_SetMember(void* pObjectInterface, void* pData, const char* apName, const GFxValue* pValue, bool abIsDisplayObject);  // SetMember
-    void Scaleform_GFx_Movie_CreateObject(void* pMovie, GFxValue* pValue, const char* apClassName, const void* apArgs, int aiArgCount);  // Movie::CreateObject
+    void Scaleform_GFx_Value_ObjectInterface_PushBack(void* pObjectInterface, void* pData, const Value* pValue);      // GFx::Value::ObjectInterface::PushBack
+    void Scaleform_GFx_Value_ObjectInterface_SetMember(void* pObjectInterface, void* pData, const char* apName, const Value* pValue, bool abIsDisplayObject);  // SetMember
+    void Scaleform_GFx_Movie_CreateObject(void* pMovie, Value* pValue, const char* apClassName, const void* apArgs, int aiArgCount);  // Movie::CreateObject
     void memset_2(void* apDest, int aiValue, unsigned int auiCount);                 // memset
 }
 
@@ -2170,7 +2170,7 @@ struct lambda_5eb2d4b77f96aff595f427b1c2191fe2
     const bool& rbShowComponentCounts;     // 0x18
     Workshop*& rpWorkshop;                 // 0x20
     const int& riMode;                     // 0x28
-    GFxValue& rArray;                      // 0x30
+    Value& rArray;                      // 0x30
 
     // src: PC_PDB_2019 0x140bf8c50
     unsigned int operator()(BGSComponent* apComponent, unsigned int auiCount) const;
@@ -2184,7 +2184,7 @@ unsigned int lambda_5eb2d4b77f96aff595f427b1c2191fe2::operator()(BGSComponent* a
         (rbScrapping && apComponent->formType == kCMPO && apComponent->scrapItem == nullptr))
         return 1;
 
-    GFxValue obj;
+    Value obj;
     obj.pObjectInterface = nullptr;
     obj.Type = kUndefined;
     Scaleform_GFx_Movie_CreateObject(rMenu.pMovie, &obj, nullptr, nullptr, 0);
@@ -2213,8 +2213,8 @@ unsigned int lambda_5eb2d4b77f96aff595f427b1c2191fe2::operator()(BGSComponent* a
 
     if (riMode != 3)
     {
-        GFxValue str;
-        GFxValue value;
+        Value str;
+        Value value;
         char tmp[260];
 
         strcpy(tmp, "/0");
@@ -3805,13 +3805,13 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-class Owner;
+class BSGFxObject;
 
 // Stand-in for the created object; its constructor is BSGFxShaderFXTarget_ctor_Value_char.
 class Created_BSGFxShaderFXTarget_ctor_Value_char
 {
 public:
-    Created_BSGFxShaderFXTarget_ctor_Value_char(Owner* owner, void* argument) throw();
+    Created_BSGFxShaderFXTarget_ctor_Value_char(BSGFxObject* owner, void* argument) throw();
 
     static void* operator new(size_t size)
     {
@@ -3831,14 +3831,14 @@ struct Handle
     Handle(Created_BSGFxShaderFXTarget_ctor_Value_char* created) : object(created) {}
 };
 
-class Owner
+class BSGFxObject
 {
 public:
     Handle BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_38(void* argument);
 };
 
 // Creates the owner's 0xB0-byte object for the argument.
-Handle Owner::BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_38(void* argument)
+Handle BSGFxObject::BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_38(void* argument)
 {
     return Handle(new Created_BSGFxShaderFXTarget_ctor_Value_char(this, argument));
 }
@@ -4038,7 +4038,7 @@ namespace ns_AddUnique_NiPointer {
 // src: public symbol name, PC_PDB_2019 0x140bfbb40
 // addr: 0x140bfbb40
 
-struct LoadTaskObj {
+struct NewInventoryMenuItemLoadTask {
     uint8_t pad0[0xD0];
     void* key;
     uint8_t pad1[0x14];
@@ -4046,7 +4046,7 @@ struct LoadTaskObj {
 };
 
 struct Elem {
-    LoadTaskObj* task;
+    NewInventoryMenuItemLoadTask* task;
     float v[3];
 };
 
@@ -4064,8 +4064,8 @@ uint32_t AddUnique_BSTTuple(ElemArray* arr, const Elem* v) {
     uint32_t i = 0;
     while (i < arr->size) {
         if (found != 0xFFFFFFFF) break;
-        LoadTaskObj* a = arr->data[i].task;
-        LoadTaskObj* b = v->task;
+        NewInventoryMenuItemLoadTask* a = arr->data[i].task;
+        NewInventoryMenuItemLoadTask* b = v->task;
         if (a->key == b->key && a->sub == b->sub) found = i;
         ++i;
     }
@@ -4500,7 +4500,7 @@ unsigned int Find_lambda_248698bd(const LoadTaskArray& arArray, const LoadTaskEn
 
 // @f4 0x140bfc300
 namespace ns_Find_lambda_b7182151 {
-struct Object
+struct NewInventoryMenuItemLoadTask
 {
     char pad000[0xd0];
     void* owner;                // 0xD0
@@ -4510,7 +4510,7 @@ struct Object
 
 struct Entry
 {
-    Object* object;   // 0x00
+    NewInventoryMenuItemLoadTask* object;   // 0x00
     char pad08[0x10];
 };
 
@@ -4637,11 +4637,11 @@ struct TupleItem
 struct TupleArray;
 uint32_t BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(TupleArray* arr, const TupleItem& item);
 
-struct Manager;
+struct WorkshopMenu;
 
 struct AddTaskFunctor
 {
-    Manager* mgr;
+    WorkshopMenu* mgr;
 };
 
 struct TupleArray
@@ -4658,10 +4658,10 @@ struct TupleArray
     uint32_t BSTArray_ForEach_nsInventory3DManager(const AddTaskFunctor& functor);
 };
 
-struct Manager
+struct WorkshopMenu
 {
     uint8_t pad00[0x2F0];
-    TupleArray tasks;
+    TupleArray spLoadTaskA;
 };
 
 uint32_t TupleArray::BSTArray_ForEach_nsInventory3DManager(const AddTaskFunctor& functor)
@@ -4670,7 +4670,7 @@ uint32_t TupleArray::BSTArray_ForEach_nsInventory3DManager(const AddTaskFunctor&
     TupleItem* endIt = end();
     for (; it != endIt; ++it)
     {
-        TupleArray& tasks = functor.mgr->tasks;
+        TupleArray& tasks = functor.mgr->spLoadTaskA;
         uint32_t found = 0xFFFFFFFF;
         for (uint32_t i = 0; i < tasks.size && found == 0xFFFFFFFF; ++i)
         {
@@ -4691,16 +4691,16 @@ uint32_t TupleArray::BSTArray_ForEach_nsInventory3DManager(const AddTaskFunctor&
 // @f4 0x140bfc540
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_039ecf35 {
 
-struct WorkshopExtra {
+struct WorkshopMenuNode {
     uint8_t unknown00[0x40];
-    uint32_t field_40;
-    uint16_t field_44;
-    uint16_t field_46;
+    uint32_t uiUniqueID;
+    uint16_t uiRow;
+    uint16_t uiColumn;
 };
 
 struct WorkshopLambda {
     void* field_0;
-    WorkshopExtra** field_8;
+    WorkshopMenuNode** field_8;
     uint8_t* field_10;
     uint16_t* field_18;
 };
@@ -4727,11 +4727,11 @@ void TESDataHandler_ForEachFormOfType_lambda_039ecf35(TESDataHandler* handler, E
     for (; current != end; ++current) {
         void* form = *current;
         if (form && Workshop_GetIsWireArt(form)) {
-            WorkshopExtra* extra = *arFunc.field_8;
+            WorkshopMenuNode* extra = *arFunc.field_8;
             uint8_t flag = *arFunc.field_10;
-            uint32_t value = extra->field_40;
-            uint16_t field44 = extra->field_44;
-            uint16_t field46 = extra->field_46;
+            uint32_t value = extra->uiUniqueID;
+            uint16_t field44 = extra->uiRow;
+            uint16_t field46 = extra->uiColumn;
             WorkshopMenu_lambda_f900566a_operator_call(arFunc.field_0, form, field44, field46, value, flag);
             ++*arFunc.field_18;
             break;
@@ -4866,14 +4866,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int WorkshopMenu_lambda_0ff4a838_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_0ff4a838(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_0ff4a838(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && WorkshopMenu_lambda_0ff4a838_operator_call(context, item) == 0) {
@@ -4891,14 +4891,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int WorkshopMenu_lambda_15081e6c_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_15081e6c(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_15081e6c(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && WorkshopMenu_lambda_15081e6c_operator_call(context, item) == 0) {
@@ -5023,14 +5023,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int WorkshopMenu_lambda_6041d409_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_6041d409(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_6041d409(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && WorkshopMenu_lambda_6041d409_operator_call(context, item) == 0) {
@@ -5048,14 +5048,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int WorkshopMenu_lambda_6287f404_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_6287f404(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_6287f404(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && WorkshopMenu_lambda_6287f404_operator_call(context, item) == 0) {
@@ -5073,14 +5073,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int WorkshopMenu_lambda_9d17101f_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_9d17101f(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_9d17101f(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && WorkshopMenu_lambda_9d17101f_operator_call(context, item) == 0) {
@@ -5093,18 +5093,18 @@ void TESDataHandler_ForEachFormOfType_lambda_9d17101f(ListOwner* owner, int inde
 // @f4 0x140bfca20
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_bd00ecd3 {
 
-struct Item
+struct WorkshopMenuNode
 {
     uint8_t pad0[0x40];
-    uint32_t m40;
-    uint16_t m44;
-    uint16_t m46;
+    uint32_t uiUniqueID;
+    uint16_t uiRow;
+    uint16_t uiColumn;
 };
 
 struct Lambda
 {
     void* m0;
-    Item** m8;
+    WorkshopMenuNode** m8;
     uint8_t* m10;
     uint16_t* m18;
 };
@@ -5140,8 +5140,8 @@ void TESDataHandler::ForEachFormOfType(int aeType, Lambda& arFunc)
     {
         if (form != 0 && Workshop_GetIsWireArt(form) != 0)
         {
-            Item* item = *arFunc.m8;
-            WorkshopMenu_lambda_433b68d9_operator_call(arFunc.m0, form, item->m44, item->m46, item->m40, *arFunc.m10);
+            WorkshopMenuNode* item = *arFunc.m8;
+            WorkshopMenu_lambda_433b68d9_operator_call(arFunc.m0, form, item->uiRow, item->uiColumn, item->uiUniqueID, *arFunc.m10);
             ++*arFunc.m18;
             break;
         }
@@ -5157,14 +5157,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int WorkshopMenu_lambda_d1ab9ddc_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_d1ab9ddc(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_d1ab9ddc(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && WorkshopMenu_lambda_d1ab9ddc_operator_call(context, item) == 0) {
@@ -5254,7 +5254,7 @@ struct Context
     uint32_t* continueFlag;
 };
 
-struct Container
+struct BGSKeywordForm
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -5265,18 +5265,18 @@ struct Container
     virtual void unk30() = 0;
     virtual void* unk38() = 0;
     uint64_t reserved;
-    Element** items;
-    uint32_t count;
+    Element** pKeywordsA;
+    uint32_t uiNumKeywords;
 };
 
 void WorkshopMenu_lambda_433b68d9_operator_call(void* arg1, void* arg2, uint16_t arg3, uint16_t arg4, uint32_t arg5, uint8_t arg6);
 void WorkshopMenu_lambda_000af948_operator_call(void* context, void* item);
 
-void BGSKeywordForm_ForEachKeyword_lambda_000af948(Container* container, Context* context)
+void BGSKeywordForm_ForEachKeyword_lambda_000af948(BGSKeywordForm* container, Context* context)
 {
-    for (uint32_t index = 0; index < container->count; )
+    for (uint32_t index = 0; index < container->uiNumKeywords; )
     {
-        Element* item = container->items[index];
+        Element* item = container->pKeywordsA[index];
         if (context->holder->middle->sub.unk08(item, 0))
         {
             if (*context->flag != 0)
@@ -5305,7 +5305,7 @@ void BGSKeywordForm_ForEachKeyword_lambda_000af948(Container* container, Context
             *context->continueFlag = 0;
         }
         if (*context->continueFlag != 1)
-            index = container->count;
+            index = container->uiNumKeywords;
         ++index;
     }
     void* next = container->unk38();
@@ -5411,7 +5411,7 @@ struct Matcher
     virtual bool Matches(void* key, int flags);     // 0x08
 };
 
-struct Owner
+struct BGSArtObject
 {
     char pad00[0x70];
     Matcher matcher;                      // 0x70
@@ -5424,20 +5424,20 @@ struct Entry
     uint16_t valueB;                                // 0x44
 };
 
-struct Table
+struct WorkshopMenuNode
 {
     char pad00[0x10];
-    Entry** entries;                      // 0x10
+    Entry** ChildA_pBuffer;                      // 0x10
 };
 
 struct Context
 {
-    Owner** owner;                        // 0x00
+    BGSArtObject** owner;                        // 0x00
     bool* found;                                    // 0x08
     int* result;                                    // 0x10
     void* sink;                                     // 0x18
     void** argument;                                // 0x20
-    Table** table;                        // 0x28
+    WorkshopMenuNode** table;                        // 0x28
     uint32_t* index;                                // 0x30
     uint16_t* counter;                              // 0x38
     uint8_t* extra;                                 // 0x40
@@ -5462,7 +5462,7 @@ void BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_9ec0138a(Array* array, Co
             *ctx->found = true;
             *ctx->result = 0;
             uint32_t order = *ctx->counter; *ctx->counter = (uint16_t)(order + 1);
-            Entry* entry = (*ctx->table)->entries[*ctx->index];
+            Entry* entry = (*ctx->table)->ChildA_pBuffer[*ctx->index];
             WorkshopMenu_lambda_433b68d9_operator_call(ctx->sink, *ctx->argument, entry->valueB, order, entry->valueA, *ctx->extra);
             return;
         }
@@ -5478,21 +5478,21 @@ struct SubObject
     virtual bool unk08(void* item, uint32_t flags);
 };
 
-struct Wrapper
+struct BGSArtObject
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk68;
     SubObject subObject;
 };
@@ -5512,20 +5512,20 @@ struct Object
     uint16_t field46;
 };
 
-struct Container
+struct WorkshopMenuNode
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    Object** entries;
+    uint64_t pFilterKeyword;
+    uint64_t pParent;
+    Object** ChildA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint32_t field40;
+    uint64_t pRecipe;
+    uint64_t pSourceFormListRecipe;
+    uint64_t pForm;
+    uint32_t uiUniqueID;
 };
 
-struct Owner
+struct BGSKeywordForm
 {
     virtual void unk00();
     virtual void unk08();
@@ -5536,17 +5536,17 @@ struct Owner
     virtual void unk30();
     virtual void* unk38();
     uint64_t opaque08;
-    void** items;
-    uint32_t count;
+    void** pKeywordsA;
+    uint32_t uiNumKeywords;
 };
 
 struct Context
 {
-    Wrapper** wrapperPtr;
+    BGSArtObject** wrapperPtr;
     uint8_t* flag;
     void* ptr10;
     void** ptr18;
-    Container** containerPtr;
+    WorkshopMenuNode** containerPtr;
     uint32_t* indexPtr;
     uint8_t* bytePtr;
     uint16_t* counterPtr;
@@ -5558,17 +5558,17 @@ struct Context
 void WorkshopMenu_lambda_f900566a_operator_call(void* a, void* b, uint16_t c, uint16_t d, uint32_t e, uint8_t f);
 void WorkshopMenu_lambda_e9665da7_operator_call(void* a, void* b);
 
-void BGSKeywordForm_ForEachKeyword_lambda_e9665da7(Owner* owner, Context* ctx)
+void BGSKeywordForm_ForEachKeyword_lambda_e9665da7(BGSKeywordForm* owner, Context* ctx)
 {
-    for (uint32_t index = 0; index < owner->count; ++index)
+    for (uint32_t index = 0; index < owner->uiNumKeywords; ++index)
     {
-        void* item = owner->items[index];
-        Wrapper* wrapper = *ctx->wrapperPtr;
+        void* item = owner->pKeywordsA[index];
+        BGSArtObject* wrapper = *ctx->wrapperPtr;
         if (wrapper->subObject.unk08(item, 0))
         {
             if (*ctx->flag)
             {
-                Object* entry = (*ctx->containerPtr)->entries[*ctx->indexPtr];
+                Object* entry = (*ctx->containerPtr)->ChildA_pBuffer[*ctx->indexPtr];
                 WorkshopMenu_lambda_f900566a_operator_call(ctx->ptr10, *ctx->ptr18, entry->field44, entry->field46, entry->field40, *ctx->bytePtr);
                 ++*ctx->counterPtr;
             }
@@ -5576,13 +5576,13 @@ void BGSKeywordForm_ForEachKeyword_lambda_e9665da7(Owner* owner, Context* ctx)
             {
                 uint16_t oldCount = *ctx->counterPtr;
                 *ctx->counterPtr = oldCount + 1;
-                WorkshopMenu_lambda_f900566a_operator_call(ctx->ptr10, *ctx->ptr18, *ctx->ptr40, oldCount, (*ctx->containerPtr)->field40, *ctx->bytePtr);
+                WorkshopMenu_lambda_f900566a_operator_call(ctx->ptr10, *ctx->ptr18, *ctx->ptr40, oldCount, (*ctx->containerPtr)->uiUniqueID, *ctx->bytePtr);
             }
             *ctx->flag48Ptr = 1;
             *ctx->flag50Ptr = 0;
         }
         if (*ctx->flag50Ptr != 1)
-            index = owner->count;
+            index = owner->uiNumKeywords;
     }
     void* result = owner->unk38();
     if (result)
@@ -5923,7 +5923,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -5938,7 +5938,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -5947,7 +5947,7 @@ struct Node {
 int WorkshopMenu_lambda_aedd03bc_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_aedd03bc(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_aedd03bc(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -5958,7 +5958,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_aedd03bc(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_aedd03bc(child, visitor);
             }
         }
@@ -5974,19 +5974,19 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-class Object_WorkshopMenu_FXWorkshopMenu_ctor
+class FXWorkshopMenu
 {
 public:
-    Object_WorkshopMenu_FXWorkshopMenu_ctor(void* arg) throw();
-    virtual ~Object_WorkshopMenu_FXWorkshopMenu_ctor() throw();
+    FXWorkshopMenu(void* arg) throw();
+    virtual ~FXWorkshopMenu() throw();
     char body[0x1e8 - 8];
 };
 
 struct OwnedPtr
 {
-    Object_WorkshopMenu_FXWorkshopMenu_ctor* p;
+    FXWorkshopMenu* p;
 
-    explicit OwnedPtr(Object_WorkshopMenu_FXWorkshopMenu_ctor* object) throw() : p(object) {}
+    explicit OwnedPtr(FXWorkshopMenu* object) throw() : p(object) {}
     ~OwnedPtr() throw() { if (p) delete p; }
     OwnedPtr& operator=(OwnedPtr& other) throw()
     {
@@ -6008,7 +6008,7 @@ void BSGFxObject_make_unique_ptr_WorkshopMenu(OwnedPtr* dst, void* arg)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x1e8, 0, false);
-    OwnedPtr made(memory ? new (memory) Object_WorkshopMenu_FXWorkshopMenu_ctor(arg) : 0);
+    OwnedPtr made(memory ? new (memory) FXWorkshopMenu(arg) : 0);
     *dst = made;
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_WorkshopMenu
@@ -6195,41 +6195,41 @@ extern "C" bool TESForm_IsCreated(void* self);
 extern "C" void BGSCreatedObjectManager_IncrementRef(void* self, void* ptr);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
-struct Cls {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
+struct BaseLoadedInventoryModel {
+    void* spItemBase;
+    void* pModelObj;
+    void* spModel;
+    void* PanMinima;
+    void* PanMaxima;
+    uint32_t fInitialDistance;
+    uint32_t fBoundRadius;
+    uint32_t HorizontalBound;
+    uint32_t VerticalBound;
+    uint32_t VerticalBoundOffset;
 };
 
-extern "C" Cls* BaseLoadedInventoryModel_ctor_WorkshopMenu(Cls* self, Cls* src)
+extern "C" BaseLoadedInventoryModel* BaseLoadedInventoryModel_ctor_WorkshopMenu(BaseLoadedInventoryModel* self, BaseLoadedInventoryModel* src)
 {
-    self->unk00 = src->unk00;
-    void* rsi = src->unk00;
+    self->spItemBase = src->spItemBase;
+    void* rsi = src->spItemBase;
     if (rsi != nullptr && TESForm_IsCreated(rsi) && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rsi) + 0x1a) == 0x30) {
         BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, rsi);
     }
-    self->unk08 = src->unk08;
-    self->unk10 = src->unk10;
-    void* rax = src->unk10;
+    self->pModelObj = src->pModelObj;
+    self->spModel = src->spModel;
+    void* rax = src->spModel;
     if (rax != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(rax);
         _InterlockedIncrement(&rc->refCount);
     }
-    self->unk10 = rax;
-    self->unk18 = src->unk18;
-    self->unk20 = src->unk20;
-    self->unk28 = src->unk28;
-    self->unk2c = src->unk2c;
-    self->unk30 = src->unk30;
-    self->unk34 = src->unk34;
-    self->unk38 = src->unk38;
+    self->spModel = rax;
+    self->PanMinima = src->PanMinima;
+    self->PanMaxima = src->PanMaxima;
+    self->fInitialDistance = src->fInitialDistance;
+    self->fBoundRadius = src->fBoundRadius;
+    self->HorizontalBound = src->HorizontalBound;
+    self->VerticalBound = src->VerticalBound;
+    self->VerticalBoundOffset = src->VerticalBoundOffset;
     return self;
 }
 }   // namespace ns_BaseLoadedInventoryModel_ctor_WorkshopMenu
@@ -6238,23 +6238,23 @@ extern "C" Cls* BaseLoadedInventoryModel_ctor_WorkshopMenu(Cls* self, Cls* src)
 namespace ns_DisplayItemModel_ctor_WorkshopMenu {
 extern "C" void BaseLoadedInventoryModel_ctor_WorkshopMenu(void* self, void* other);
 
-struct Obj {
+struct DisplayItemModel {
     uint8_t unk00[0x40];
-    uint32_t unk40;
-    uint32_t unk44;
-    uint16_t unk48;
-    uint16_t unk4a;
-    uint16_t unk4c;
+    uint32_t fItemRotation;
+    uint32_t uiUniqueIndex;
+    uint16_t uiColumn;
+    uint16_t uiIndex;
+    uint16_t uiRow;
 };
 
-extern "C" Obj* DisplayItemModel_ctor(Obj* self, Obj* other)
+extern "C" DisplayItemModel* DisplayItemModel_ctor(DisplayItemModel* self, DisplayItemModel* other)
 {
     BaseLoadedInventoryModel_ctor_WorkshopMenu(self, other);
-    self->unk40 = other->unk40;
-    self->unk44 = other->unk44;
-    self->unk48 = other->unk48;
-    self->unk4a = other->unk4a;
-    self->unk4c = other->unk4c;
+    self->fItemRotation = other->fItemRotation;
+    self->uiUniqueIndex = other->uiUniqueIndex;
+    self->uiColumn = other->uiColumn;
+    self->uiIndex = other->uiIndex;
+    self->uiRow = other->uiRow;
     return self;
 }
 }   // namespace ns_DisplayItemModel_ctor_WorkshopMenu
@@ -7408,22 +7408,22 @@ void *ObjectStub::WorkshopMenu_scalar_deleting_dtor(unsigned int flag)
 
 // @f4 0x140bff710
 namespace ns_WorkshopMenuGeometry_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct WorkshopMenuGeometry;
+struct NiNode;
 struct Object3;
 
-struct Object
+struct WorkshopMenuGeometry
 {
     uint8_t pad0[0x20];
-    Object3* m20; // +0x20
-    Object2* m28; // +0x28
+    Object3* spdbGlass; // +0x20
+    NiNode* spDisplay3DRoot; // +0x28
 };
 
-struct Object2
+struct NiNode
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
@@ -7440,21 +7440,21 @@ void* SimpleAnimationGraphManagerHolder_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* WorkshopMenuGeometry_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* WorkshopMenuGeometry_scalar_deleting_dtor(WorkshopMenuGeometry* apArg1, int apArg2)
 {
-    if (apArg1->m28 != 0)
+    if (apArg1->spDisplay3DRoot != 0)
     {
-        Object2* value = apArg1->m28;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m28->m8);
+        NiNode* value = apArg1->spDisplay3DRoot;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spDisplay3DRoot->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1(apArg2);
         }
     }
-    if (apArg1->m20 != 0)
+    if (apArg1->spdbGlass != 0)
     {
-        Object3* value3 = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->m8) == 0)
+        Object3* value3 = apArg1->spdbGlass;
+        if (_InterlockedDecrement((long*)&apArg1->spdbGlass->m8) == 0)
         {
             value3->vf1();
         }
@@ -7585,7 +7585,7 @@ namespace ns_BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask {
 struct Object;
 struct Arg1;
 struct Elem2_0;
-struct Type3_0;
+struct NewInventoryMenuItemLoadTask;
 
 struct Object
 {
@@ -7595,7 +7595,7 @@ struct Object
 
 struct Arg1
 {
-	Type3_0* p0;
+	NewInventoryMenuItemLoadTask* p0;
 	unsigned int u8;
 	unsigned int uc;
 	unsigned int u10;
@@ -7603,14 +7603,14 @@ struct Arg1
 
 struct Elem2_0
 {
-	Type3_0* p0;
+	NewInventoryMenuItemLoadTask* p0;
 	unsigned int u8;
 	unsigned int uc;
 	unsigned int u10;
 	char pad14[0x4];
 };
 
-struct Type3_0
+struct NewInventoryMenuItemLoadTask
 {
 	char pad00[0x30];
 	volatile long u30;
@@ -7628,7 +7628,7 @@ unsigned int BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(Obje
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	Type3_0* v3 = (Type3_0*)apArg1->p0;
+	NewInventoryMenuItemLoadTask* v3 = (NewInventoryMenuItemLoadTask*)apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u30);
@@ -8444,7 +8444,7 @@ void nsWorkshopMenu_WorkshopMenuPromptRequest_onPromptPressed(void*)
 
 // @f4 0x140c00960
 namespace ns_std_unique_ptr_reset_WorkshopMenu {
-class Owned
+class FXWorkshopMenu
 {
 public:
     virtual void* DeletingDtor(uint32_t flags);
@@ -8452,10 +8452,10 @@ public:
 
 struct Holder
 {
-    Owned* ptr;
+    FXWorkshopMenu* ptr;
 };
 
-void std_unique_ptr_reset_WorkshopMenu(Holder* self, Owned* value)
+void std_unique_ptr_reset_WorkshopMenu(Holder* self, FXWorkshopMenu* value)
 {
     if (value != self->ptr)
     {

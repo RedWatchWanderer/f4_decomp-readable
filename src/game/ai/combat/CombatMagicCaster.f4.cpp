@@ -2453,7 +2453,7 @@ public:
 };
 
 // src: reasoned name (the magic item's first effect: its setting at 0x10)
-struct Effect
+struct EffectItem
 {
     char cPad00[0x10];
     EffectSetting* pEffectSetting;   // 0x10
@@ -2488,7 +2488,7 @@ public:
     virtual MagicItem* GetMagicItem() const;   // slot 22 (+0xb0)
 
     char cItemData[0x38 - 0x8];
-    Effect* pEffect;   // 0x38
+    EffectItem* pEffect;   // 0x38
 };
 
 // src: PC_PDB_2019 (CombatMagicCaster: the protected static checks bound in the map)
@@ -6037,16 +6037,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6054,9 +6054,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6100,16 +6100,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6117,9 +6117,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6163,16 +6163,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6180,9 +6180,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6226,16 +6226,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6243,9 +6243,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6289,16 +6289,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6306,9 +6306,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6352,16 +6352,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6369,9 +6369,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6415,16 +6415,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6432,9 +6432,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6478,16 +6478,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6495,9 +6495,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6541,16 +6541,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6558,9 +6558,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6604,16 +6604,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6621,9 +6621,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6667,16 +6667,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6684,9 +6684,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6730,16 +6730,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6747,9 +6747,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6793,16 +6793,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6810,9 +6810,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6856,16 +6856,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6873,9 +6873,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6919,16 +6919,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6936,9 +6936,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -6982,16 +6982,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -6999,9 +6999,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7045,16 +7045,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7062,9 +7062,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7108,16 +7108,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7125,9 +7125,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7171,16 +7171,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7188,9 +7188,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7234,16 +7234,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7251,9 +7251,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7297,16 +7297,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7314,9 +7314,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7360,16 +7360,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7377,9 +7377,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7423,16 +7423,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7440,9 +7440,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7486,16 +7486,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7503,9 +7503,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7549,16 +7549,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7566,9 +7566,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7612,16 +7612,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7629,9 +7629,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7675,16 +7675,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7692,9 +7692,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7738,16 +7738,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7755,9 +7755,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7801,16 +7801,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7818,9 +7818,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7864,16 +7864,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7881,9 +7881,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7927,16 +7927,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -7944,9 +7944,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -7990,16 +7990,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8007,9 +8007,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8053,16 +8053,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8070,9 +8070,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8116,16 +8116,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8133,9 +8133,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8179,16 +8179,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8196,9 +8196,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8242,16 +8242,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8259,9 +8259,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8305,16 +8305,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8322,9 +8322,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8368,16 +8368,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8385,9 +8385,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8431,16 +8431,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8448,9 +8448,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8494,16 +8494,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8511,9 +8511,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8557,16 +8557,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8574,9 +8574,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8620,16 +8620,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8637,9 +8637,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8683,16 +8683,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8700,9 +8700,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8746,16 +8746,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8763,9 +8763,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8809,16 +8809,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8826,9 +8826,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8872,16 +8872,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8889,9 +8889,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8935,16 +8935,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -8952,9 +8952,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -8998,16 +8998,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -9015,9 +9015,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -9061,16 +9061,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -9078,9 +9078,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -9124,16 +9124,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -9141,9 +9141,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -9187,16 +9187,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -9204,9 +9204,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -9250,16 +9250,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -9267,9 +9267,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -9313,16 +9313,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -9330,9 +9330,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -9376,16 +9376,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -9393,9 +9393,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -9439,16 +9439,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -9456,9 +9456,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -9502,16 +9502,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -9519,9 +9519,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -9565,16 +9565,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -9582,9 +9582,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -9670,16 +9670,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -9687,9 +9687,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)
@@ -9723,16 +9723,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct ItemData
+struct BGSObjectInstance
 {
 	char data[0x14];
-	ItemData() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
+	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
-struct Pair
+struct CombatInventoryItemSlot
 {
 	void* p;
 	int i;
-	Pair() : p(0), i(0) {}
+	CombatInventoryItemSlot() : p(0), i(0) {}
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -9740,9 +9740,9 @@ class CombatInventoryItem : public NiRefObject
 public:
 	CombatInventoryItem() : i24(0) {}
 	virtual ~CombatInventoryItem();
-	ItemData kData;
+	BGSObjectInstance kData;
 	int i24;
-	Pair kPair;
+	CombatInventoryItemSlot kPair;
 };
 
 #pragma pack(push, 4)

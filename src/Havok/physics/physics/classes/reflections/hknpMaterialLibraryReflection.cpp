@@ -62,9 +62,9 @@ void* getVtablehknpMaterialLibrary()
 
 // @f4 0x141e066b0
 namespace ns_hknpMaterialLibrary_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpMaterialLibrary;
 
-struct Object
+struct hknpMaterialLibrary
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -75,7 +75,7 @@ struct Object
 
 extern unsigned char hknpMaterialLibrary_vftable[];
 
-Object* hknpMaterialLibrary_ctor(Object* apArg1)
+hknpMaterialLibrary* hknpMaterialLibrary_ctor(hknpMaterialLibrary* apArg1)
 {
     apArg1->m0 = hknpMaterialLibrary_vftable;
     apArg1->m10 = 0;

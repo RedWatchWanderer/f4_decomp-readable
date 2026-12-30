@@ -10,23 +10,23 @@
 
 // @f4 0x140d069a0
 namespace ns_BGSLoadGameBuffer_ctor {
-struct Object
+struct BGSLoadGameBuffer
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
+	unsigned __int64 Buffer_pBuffer;
+	unsigned __int64 Buffer_pScrapHeap;
+	unsigned int Buffer_uiSize;
 	char pad1c[0x4];
 	unsigned __int64 u20;
 };
 extern void* BGSLoadGameBuffer_vftable[];
 
-Object* BGSLoadGameBuffer_ctor(Object* apThis)
+BGSLoadGameBuffer* BGSLoadGameBuffer_ctor(BGSLoadGameBuffer* apThis)
 {
 	apThis->pVtable = BGSLoadGameBuffer_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->Buffer_pBuffer = 0;
+	apThis->Buffer_pScrapHeap = 0;
+	apThis->Buffer_uiSize = 0;
 	apThis->u20 = 0;
 	return apThis;
 }
@@ -73,23 +73,23 @@ struct Scope
 void BGSSaveLoadScrapBuffer_AllocateBuffer(void* buffer, uint32_t count) throw();
 void BGSSaveLoadFile_Read(void* dst, void* src, uint32_t count) throw();
 
-struct Obj
+struct BGSLoadGameBuffer
 {
     uint64_t pad0;
-    void* data;
-    uint64_t pad10;
+    void* Buffer_pBuffer;
+    uint64_t Buffer_pScrapHeap;
     uint64_t pad18;
-    uint32_t count;
+    uint32_t iBufferSize;
 
     void BGSLoadGameBuffer_Load_uint(void* dst, uint32_t n);
 };
 
-void Obj::BGSLoadGameBuffer_Load_uint(void* dst, uint32_t n)
+void BGSLoadGameBuffer::BGSLoadGameBuffer_Load_uint(void* dst, uint32_t n)
 {
     Scope scope(0x58);
-    count = n;
-    BGSSaveLoadScrapBuffer_AllocateBuffer(&data, n);
-    BGSSaveLoadFile_Read(dst, data, count);
+    iBufferSize = n;
+    BGSSaveLoadScrapBuffer_AllocateBuffer(&Buffer_pBuffer, n);
+    BGSSaveLoadFile_Read(dst, Buffer_pBuffer, iBufferSize);
 }
 }   // namespace ns_BGSLoadGameBuffer_Load_uint
 
@@ -348,24 +348,24 @@ void BGSLoadGameBuffer_LoadData_NiMatrix3(BGSLoadGameBuffer* self, NiMatrix3* ou
 // @f4 0x140d06ee0
 namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3A {
 
-struct Buffer
+struct BGSLoadGameBuffer
 {
     uint8_t pad[8];
-    uint8_t* data;
+    uint8_t* Buffer_pBuffer;
     uint8_t pad2[0x14];
-    uint32_t offset;
+    uint32_t iBufferPosition;
 };
 
-void BGSLoadGameBuffer_LoadData(Buffer* self, NiPoint3A* apData, unsigned int auiSize)
+void BGSLoadGameBuffer_LoadData(BGSLoadGameBuffer* self, NiPoint3A* apData, unsigned int auiSize)
 {
     unsigned int n = auiSize >> 4;
     for (unsigned int i = 0; i < n; ++i)
     {
-        uint8_t* src = self->data + self->offset;
+        uint8_t* src = self->Buffer_pBuffer + self->iBufferPosition;
         uint8_t* dst = (uint8_t*)apData + i * 0x10;
         *(uint64_t*)dst = *(uint64_t*)src;
         *(uint32_t*)(dst + 8) = *(uint32_t*)(src + 8);
-        self->offset += 0xc;
+        self->iBufferPosition += 0xc;
     }
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3A
@@ -477,14 +477,14 @@ void BGSLoadGameBuffer_LoadDataFromBuffer(ByteStream* self, void* destination, u
 
 // @f4 0x140d07050
 namespace ns_BGSLoadGameBuffer_scalar_deleting_dtor {
-struct Object;
+struct BGSLoadGameBuffer;
 
-struct Object
+struct BGSLoadGameBuffer
 {
     void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    int m18; // +0x18
+    void* Buffer_pBuffer; // +0x8
+    void* Buffer_pScrapHeap; // +0x10
+    int Buffer_uiSize; // +0x18
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -494,13 +494,13 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* ScrapHeap_Deallocate(void*, void*);
 
-void* BGSLoadGameBuffer_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSLoadGameBuffer_scalar_deleting_dtor(BGSLoadGameBuffer* apArg1, int apArg2)
 {
     apArg1->m0 = BGSLoadGameBuffer_vftable;
-    ScrapHeap_Deallocate(apArg1->m10, (&apArg1->m8)[0]);
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
+    ScrapHeap_Deallocate(apArg1->Buffer_pScrapHeap, (&apArg1->Buffer_pBuffer)[0]);
+    apArg1->Buffer_pBuffer = 0;
+    apArg1->Buffer_pScrapHeap = 0;
+    apArg1->Buffer_uiSize = 0;
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)

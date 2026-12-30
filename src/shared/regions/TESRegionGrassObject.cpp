@@ -37,10 +37,10 @@ void TESForm_AddCompileIndex(uint32_t* formID, void* fileInfo);
 Form* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Saved form ids of a region grass object.
-struct RegionGrassData
+struct REGION_GRASS_OBJECT_FILE_DATA
 {
-    uint32_t grassID;
-    uint32_t modelID;
+    uint32_t iFormID;
+    uint32_t iParentFormID;
 };
 
 // Grass object of a region: the grass form and, when the grass is valid, its model form.
@@ -53,12 +53,12 @@ public:
     Form* model;
 
     TESRegionGrassObject() {}
-    TESRegionGrassObject* TESRegionGrassObject_ctor(const RegionGrassData* data);
+    TESRegionGrassObject* TESRegionGrassObject_ctor(const REGION_GRASS_OBJECT_FILE_DATA* data);
 
 };
 
 // Constructs the grass object in place from its saved form ids.
-TESRegionGrassObject* TESRegionGrassObject::TESRegionGrassObject_ctor(const RegionGrassData* data)
+TESRegionGrassObject* TESRegionGrassObject::TESRegionGrassObject_ctor(const REGION_GRASS_OBJECT_FILE_DATA* data)
 {
     this->TESRegionGrassObject::TESRegionGrassObject(); // installs the vtable
     Form* grassForm;
@@ -66,18 +66,18 @@ TESRegionGrassObject* TESRegionGrassObject::TESRegionGrassObject_ctor(const Regi
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader && BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader->GetCurrentFile())
     {
         SourceFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader->GetCurrentFile();
-        uint32_t formID = data->grassID;
+        uint32_t formID = data->iFormID;
         void* fileInfo = TESForm_GetFile(file, -1);
         TESForm_AddCompileIndex(&formID, fileInfo);
         grassForm = TESForm_GetFormByNumericID(formID);
-        formID = data->modelID;
+        formID = data->iParentFormID;
         TESForm_AddCompileIndex(&formID, fileInfo);
         modelForm = TESForm_GetFormByNumericID(formID);
     }
     else
     {
-        grassForm = TESForm_GetFormByNumericID(data->grassID);
-        modelForm = TESForm_GetFormByNumericID(data->modelID);
+        grassForm = TESForm_GetFormByNumericID(data->iFormID);
+        modelForm = TESForm_GetFormByNumericID(data->iParentFormID);
     }
     grass = 0;
     if (grassForm && grassForm->formType == 0x27)
@@ -260,39 +260,39 @@ unsigned int TESRegionGrassObject_GetID(const TESRegionGrassObject*)
 
 // @f4 0x140291500
 namespace ns_TESRegionGrassObject_GetObjectA {
-struct UnkObject {
+struct TESRegionGrassObject {
     uint64_t unk00;
-    void* unk08;
+    void* pObject;
 };
 
-void* TESRegionGrassObject_GetObjectA(UnkObject* self) {
-    return self->unk08;
+void* TESRegionGrassObject_GetObjectA(TESRegionGrassObject* self) {
+    return self->pObject;
 }
 }   // namespace ns_TESRegionGrassObject_GetObjectA
 
 // @f4 0x140291510
 namespace ns_TESRegionGrassObject_GetParentTexture {
-struct UnkObject {
+struct TESRegionGrassObject {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t pObject;
+    void* pParent;
 };
 
-void* TESRegionGrassObject_GetParentTexture(UnkObject* self) {
-    return self->unk10;
+void* TESRegionGrassObject_GetParentTexture(TESRegionGrassObject* self) {
+    return self->pParent;
 }
 }   // namespace ns_TESRegionGrassObject_GetParentTexture
 
 // @f4 0x140291520
 namespace ns_TESRegionGrassObject_SetParentTexture {
-struct UnkObject {
+struct TESRegionGrassObject {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t pObject;
+    void* pParent;
 };
 
-void TESRegionGrassObject_SetParentTexture(UnkObject* self, void* value) {
-    self->unk10 = value;
+void TESRegionGrassObject_SetParentTexture(TESRegionGrassObject* self, void* value) {
+    self->pParent = value;
 }
 }   // namespace ns_TESRegionGrassObject_SetParentTexture
 

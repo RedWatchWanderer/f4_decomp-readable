@@ -227,7 +227,7 @@ struct AllocationContext
 };
 
 // Type descriptor of a script value: a primitive kind, or a pointer to a complex type.
-struct ScriptType
+struct TypeInfo
 {
     enum Kind
     {
@@ -251,9 +251,9 @@ struct ScriptType
         Primitive primitive;
     };
 
-    ScriptType() {}
-    explicit ScriptType(Kind kind) : encoding(0) { primitive.kind = kind; }
-    ScriptType& operator=(const ScriptType& other)
+    TypeInfo() {}
+    explicit TypeInfo(Kind kind) : encoding(0) { primitive.kind = kind; }
+    TypeInfo& operator=(const TypeInfo& other)
     {
         encoding = other.encoding;
         return *this;
@@ -263,7 +263,7 @@ struct ScriptType
 struct ScriptParameter
 {
     const char* name;
-    ScriptType type;
+    TypeInfo type;
 };
 
 typedef void (*NativeCallback)();
@@ -276,7 +276,7 @@ struct NativeFunction
     const char* name;
     const char* scriptClass;
     const char* stateName;
-    ScriptType returnType;
+    TypeInfo returnType;
     ScriptParameter* parameters;
     uint16_t parameterCount;
     uint16_t parameterCapacity;
@@ -328,7 +328,7 @@ NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_
 extern const void* const BSScript_NativeFunction0_BGSScene_void_vftable[];
 void GameScript_mem_Scene_ForceStart();
 extern const void* const BSScript_NativeFunction0_BGSScene_TESQuest_vftable[];
-const ScriptType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ScriptType* result, ScriptTypeInfo* const* info, bool array);
+const TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* result, ScriptTypeInfo* const* info, bool array);
 void GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_GetOwningQuest_address();
 extern const void* const BSScript_NativeFunction1_BGSScene_bool_unsigned_int_vftable[];
 void GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete_address();
@@ -340,60 +340,60 @@ void GameScript_mem_Scene_Start();
 void GameScript_mem_Scene_Stop();
 
 inline NativeFunction* ConstructFunction0(NativeFunction* function, const char* name, const char* scriptClass,
-                                          bool isStatic, NativeCallback callback, const void* dispatch, ScriptType::Kind result)
+                                          bool isStatic, NativeCallback callback, const void* dispatch, TypeInfo::Kind result)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, scriptClass, isStatic, 0);
     function->dispatch = dispatch;
     function->callback = callback;
     AllocationContext context;
     context.Enter(0x12);
-    function->returnType = ScriptType(result);
+    function->returnType = TypeInfo(result);
     context.Leave();
     return function;
 }
 
 inline NativeFunction* NewFunction0(const char* name, const char* scriptClass, bool isStatic, NativeCallback callback,
-                                    const void* dispatch, ScriptType::Kind result)
+                                    const void* dispatch, TypeInfo::Kind result)
 {
     NativeFunction* function = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
     return function ? ConstructFunction0(function, name, scriptClass, isStatic, callback, dispatch, result) : 0;
 }
 
 inline NativeFunction* ConstructFunction1(NativeFunction* function, const char* name, const char* scriptClass,
-                                          bool isStatic, NativeCallback callback, const void* dispatch, ScriptType::Kind result,
-                                          ScriptType::Kind first)
+                                          bool isStatic, NativeCallback callback, const void* dispatch, TypeInfo::Kind result,
+                                          TypeInfo::Kind first)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, scriptClass, isStatic, 1);
     function->dispatch = dispatch;
     function->callback = callback;
     AllocationContext context;
     context.Enter(0x12);
-    function->returnType = ScriptType(result);
-    function->parameters[0].type = ScriptType(first);
+    function->returnType = TypeInfo(result);
+    function->parameters[0].type = TypeInfo(first);
     context.Leave();
     return function;
 }
 
 inline NativeFunction* NewFunction1(const char* name, const char* scriptClass, bool isStatic, NativeCallback callback,
-                                    const void* dispatch, ScriptType::Kind result, ScriptType::Kind first)
+                                    const void* dispatch, TypeInfo::Kind result, TypeInfo::Kind first)
 {
     NativeFunction* function = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
     return function ? ConstructFunction1(function, name, scriptClass, isStatic, callback, dispatch, result, first) : 0;
 }
 
-inline ScriptType QuestType(VirtualMachine* registry) {
+inline TypeInfo QuestType(VirtualMachine* registry) {
     ScriptTypeInfo* info = 0;
-    ScriptType resolved;
-    ScriptType fallback;
-    const ScriptType* type;
+    TypeInfo resolved;
+    TypeInfo fallback;
+    const TypeInfo* type;
     if (registry->GetType(0x50, &info))
         type = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&resolved, &info, false);
     else {
         fallback.encoding = 0;
-        fallback.primitive.kind = ScriptType::kObject;
+        fallback.primitive.kind = TypeInfo::kObject;
         type = &fallback;
     }
-    ScriptType selected;
+    TypeInfo selected;
     selected = *type;
     ScriptTypeInfo* retained = info;
     if (retained && !_InterlockedDecrement(&retained->references))
@@ -406,7 +406,7 @@ void GameScript_BindBGSSceneToScript(VirtualMachine*& machine)
     AllocationContext context;
     context.Enter(0x17);
 
-    machine->BindNativeMethod(NewFunction0("ForceStart", "Scene", false, GameScript_mem_Scene_ForceStart, BSScript_NativeFunction0_BGSScene_void_vftable, ScriptType::kNone));
+    machine->BindNativeMethod(NewFunction0("ForceStart", "Scene", false, GameScript_mem_Scene_ForceStart, BSScript_NativeFunction0_BGSScene_void_vftable, TypeInfo::kNone));
     {
         NativeFunction* function = static_cast<NativeFunction*>(AllocateScriptMemory(sizeof(NativeFunction)));
         NativeFunction* registration;
@@ -424,11 +424,11 @@ void GameScript_BindBGSSceneToScript(VirtualMachine*& machine)
         }
         machine->BindNativeMethod(registration);
     }
-    machine->BindNativeMethod(NewFunction1("IsActionComplete", "Scene", false, GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete_address, BSScript_NativeFunction1_BGSScene_bool_unsigned_int_vftable, ScriptType::kBoolean, ScriptType::kInteger));
-    machine->BindNativeMethod(NewFunction0("IsPlaying", "Scene", false, GameScript_BindBGSSceneToScript_mem_Scene_IsPlaying_Scene_IsPlaying, BSScript_NativeFunction0_BGSScene_bool_vftable, ScriptType::kBoolean));
-    machine->BindNativeMethod(NewFunction1("Pause", "Scene", false, GameScript_BindBGSSceneToScript_mem_Scene_Pause_Scene_Pause, BSScript_NativeFunction1_BGSScene_void_bool_vftable, ScriptType::kNone, ScriptType::kBoolean));
-    machine->BindNativeMethod(NewFunction0("Start", "Scene", false, GameScript_mem_Scene_Start, BSScript_NativeFunction0_BGSScene_void_vftable, ScriptType::kNone));
-    machine->BindNativeMethod(NewFunction0("Stop", "Scene", false, GameScript_mem_Scene_Stop, BSScript_NativeFunction0_BGSScene_void_vftable, ScriptType::kNone));
+    machine->BindNativeMethod(NewFunction1("IsActionComplete", "Scene", false, GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete_address, BSScript_NativeFunction1_BGSScene_bool_unsigned_int_vftable, TypeInfo::kBoolean, TypeInfo::kInteger));
+    machine->BindNativeMethod(NewFunction0("IsPlaying", "Scene", false, GameScript_BindBGSSceneToScript_mem_Scene_IsPlaying_Scene_IsPlaying, BSScript_NativeFunction0_BGSScene_bool_vftable, TypeInfo::kBoolean));
+    machine->BindNativeMethod(NewFunction1("Pause", "Scene", false, GameScript_BindBGSSceneToScript_mem_Scene_Pause_Scene_Pause, BSScript_NativeFunction1_BGSScene_void_bool_vftable, TypeInfo::kNone, TypeInfo::kBoolean));
+    machine->BindNativeMethod(NewFunction0("Start", "Scene", false, GameScript_mem_Scene_Start, BSScript_NativeFunction0_BGSScene_void_vftable, TypeInfo::kNone));
+    machine->BindNativeMethod(NewFunction0("Stop", "Scene", false, GameScript_mem_Scene_Stop, BSScript_NativeFunction0_BGSScene_void_vftable, TypeInfo::kNone));
 
     context.Leave();
 }
@@ -596,21 +596,21 @@ bool BGSBGSSceneBindings_lambda_70d01690_helper_func_cdecl(void* apArg)
 
 // @f4 0x1413b64a0
 namespace ns_BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings {
-struct RefObj
+struct ObjectTypeInfo
 {
-	virtual ~RefObj();
-	int refCount;
+	virtual ~ObjectTypeInfo();
+	int uiRefCount;
 	int unk0C;
 	int unk10;
 };
 
-struct Holder
+struct Object
 {
 	void* unk00;
-	RefObj* obj;
+	ObjectTypeInfo* pType;
 };
 
-struct Target
+struct IObjectHandlePolicy
 {
 	virtual void Unk00();
 	virtual bool Unk01(unsigned int a_id, void* a_value);
@@ -622,7 +622,7 @@ struct Target
 	virtual void* Unk07(unsigned int a_type, void* a_arg);
 };
 
-struct Source
+struct IVirtualMachine
 {
 	virtual void Unk00();
 	virtual void Unk01();
@@ -684,17 +684,17 @@ void BSScript_ObjectBindPolicy_BindObject(void* a_mgr, void* a_owner, void* a_va
 
 struct Owner
 {
-	Holder* holder;
-	void BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* a_arg, Target* a_target, Source* a_source);
+	Object* holder;
+	void BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* a_arg, IObjectHandlePolicy* a_target, IVirtualMachine* a_source);
 };
 
-void Owner::BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* a_arg, Target* a_target, Source* a_source)
+void Owner::BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* a_arg, IObjectHandlePolicy* a_target, IVirtualMachine* a_source)
 {
-	RefObj* obj = 0;
+	ObjectTypeInfo* obj = 0;
 	unsigned int id = 0;
-	if (holder->obj) {
-		obj = holder->obj;
-		_InterlockedIncrement((long*)&obj->refCount);
+	if (holder->pType) {
+		obj = holder->pType;
+		_InterlockedIncrement((long*)&obj->uiRefCount);
 	}
 	if (a_source->Unk0C(&obj->unk10, &id)) {
 		void* value = a_target->Unk07(0x50, a_arg);
@@ -702,7 +702,7 @@ void Owner::BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* a_a
 			BSScript_ObjectBindPolicy_BindObject(a_source->Unk35(), this, value);
 		}
 	}
-	if (obj && _InterlockedDecrement((long*)&obj->refCount) == 0) {
+	if (obj && _InterlockedDecrement((long*)&obj->uiRefCount) == 0) {
 		delete obj;
 	}
 }
@@ -783,14 +783,14 @@ extern char BSScript_NativeFunction0_BGSScene_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
 
-struct TypeCode {
+struct TypeInfo {
     struct Fields {
         uint32_t type;
         uint32_t field_04;
     };
-    TypeCode() { raw = 0; }
+    TypeInfo() { uData = 0; }
     union {
-        uint64_t raw;
+        uint64_t uData;
         Fields fields;
     };
 };
@@ -807,7 +807,7 @@ struct ScopedTag {
 struct Function {
     void* vtable;
     char field_08[0x20];
-    TypeCode returnType;
+    TypeInfo returnType;
     char field_30[0x20];
     void* callback;
 };
@@ -817,7 +817,7 @@ Function* BSScript_NativeFunction0_BGSScene_bool_ctor(Function* object, void* fi
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_BGSScene_bool_vftable;
-    TypeCode code;
+    TypeInfo code;
     code.fields.type = 5;
     ScopedTag scope(5);
     object->returnType = code;
@@ -831,32 +831,32 @@ extern char BSScript_NativeFunction1_BGSScene_void_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
-    uint64_t raw;
+union TypeInfo {
+    uint64_t uData;
 
     struct {
         uint32_t type;
         uint32_t reserved;
     } value;
 
-    explicit TypeDesc(uint32_t code) {
-        raw = 0;
+    explicit TypeInfo(uint32_t code) {
+        uData = 0;
         value.type = code;
     }
 
-    ~TypeDesc() { raw = 0; }
-    TypeDesc& operator=(const TypeDesc& other) { raw = other.raw; return *this; }
+    ~TypeInfo() { uData = 0; }
+    TypeInfo& operator=(const TypeInfo& other) { uData = other.uData; return *this; }
 };
 
 struct SlotOwner {
     uint64_t field_00;
-    TypeDesc type;
+    TypeInfo type;
 };
 
 struct ScopeObject {
     void* vtable;
     uint8_t field_08[0x20];
-    TypeDesc field_28;
+    TypeInfo field_28;
     SlotOwner* field_30;
     uint8_t field_38[0x18];
     void* field_50;
@@ -880,9 +880,9 @@ ScopeObject* BSScript_NativeFunction1_BGSScene_void_bool_ctor(ScopeObject* objec
     object->vtable = &BSScript_NativeFunction1_BGSScene_void_bool_vftable;
     object->field_50 = extra;
     AllocationTagScope scope(0x12);
-    object->field_28 = TypeDesc(0);
+    object->field_28 = TypeInfo(0);
     SlotOwner* owner = object->field_30;
-    owner->type = TypeDesc(5);
+    owner->type = TypeInfo(5);
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSScene_void_bool_ctor
@@ -908,17 +908,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -931,7 +931,7 @@ NativeFunction* BSScript_NativeFunction1_BGSScene_bool_unsigned_int_ctor(NativeF
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(5);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(3);
 	}
 	return apThis;

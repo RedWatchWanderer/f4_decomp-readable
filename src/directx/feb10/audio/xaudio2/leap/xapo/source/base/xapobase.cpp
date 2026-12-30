@@ -733,7 +733,7 @@ enum WaveFormatTags {
 #pragma pack(push, 1)
 
 // A wave format header, byte-packed as the Windows headers declare it.  src: Windows mmreg.h (WAVEFORMATEX)
-struct WaveFormatEx {
+struct tWAVEFORMATEX {
     uint16_t wFormatTag;
     uint16_t nChannels;
     uint32_t nSamplesPerSec;
@@ -758,15 +758,15 @@ struct PcmWaveFormat {
 // Size in bytes of a wave format: XMA2 formats take 0x20 bytes, a PCM format takes the size of the extended header
 // when bFlag is set and of the plain PCM header otherwise, and every other format the header plus its extra bytes.
 // src: PC_PDB_2019 0x141b014dc
-size_t XAPOBaseWaveHlpNameSpace_GetWaveFormatSize(const WaveFormatEx* pWaveFormat, BOOL bFlag)
+size_t XAPOBaseWaveHlpNameSpace_GetWaveFormatSize(const tWAVEFORMATEX* pWaveFormat, BOOL bFlag)
 {
     if (pWaveFormat->wFormatTag == WAVE_FORMAT_XMA2) {
         return 0x20;
     }
     if (pWaveFormat->wFormatTag == WAVE_FORMAT_PCM) {
-        return bFlag ? sizeof(WaveFormatEx) : sizeof(PcmWaveFormat);
+        return bFlag ? sizeof(tWAVEFORMATEX) : sizeof(PcmWaveFormat);
     }
-    return sizeof(WaveFormatEx) + pWaveFormat->cbSize;
+    return sizeof(tWAVEFORMATEX) + pWaveFormat->cbSize;
 }
 }   // namespace ns_XAPOBaseWaveHlpNameSpace_GetWaveFormatSize
 
@@ -1721,7 +1721,7 @@ typedef struct tWAVEFORMATEX
     WORD cbSize;
 } WAVEFORMATEX;
 
-struct GUID
+struct _GUID
 {
     DWORD Data1;
     WORD Data2;
@@ -1739,14 +1739,14 @@ typedef struct
         WORD wReserved;
     } Samples;
     DWORD dwChannelMask;
-    GUID SubFormat;
+    _GUID SubFormat;
 } WAVEFORMATEXTENSIBLE;
 #pragma pack(pop)
 
 #pragma pack(push, 1)
 struct XAPO_REGISTRATION_PROPERTIES
 {
-    GUID clsid;
+    _GUID clsid;
     wchar_t FriendlyName[256];
     wchar_t CopyrightInfo[256];
     UINT32 MajorVersion;

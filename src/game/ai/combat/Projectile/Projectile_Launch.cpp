@@ -104,26 +104,26 @@ class TESObjectWEAP {
     }
 };
 extern bool TESObjectWEAP_IsVariablePowerWeapon(const TESObjectWEAP *self, const TESObjectWEAP::InstanceData *apData);
-struct WeaponInstance;
+struct BGSObjectInstance;
 // The copy and initialization calls receive the embedded instance as their destination.
-extern WeaponInstance *BGSObjectInstance_ctor(WeaponInstance *self, const WeaponInstance &other);
-extern WeaponInstance *BGSObjectInstance_ctor_TESForm(WeaponInstance *self, void *apForm, void *apData);
-struct WeaponInstance {
-    TESObjectWEAP *object;
+extern BGSObjectInstance *BGSObjectInstance_ctor(BGSObjectInstance *self, const BGSObjectInstance &other);
+extern BGSObjectInstance *BGSObjectInstance_ctor_TESForm(BGSObjectInstance *self, void *apForm, void *apData);
+struct BGSObjectInstance {
+    TESObjectWEAP *pObject;
     WeaponInstanceData *instanceData;
-    WeaponInstance(const WeaponInstance &other) { BGSObjectInstance_ctor(this, other); }
-    WeaponInstance(void *apForm, void *apData) { BGSObjectInstance_ctor_TESForm(this, apForm, apData); }
-    ~WeaponInstance() {
+    BGSObjectInstance(const BGSObjectInstance &other) { BGSObjectInstance_ctor(this, other); }
+    BGSObjectInstance(void *apForm, void *apData) { BGSObjectInstance_ctor_TESForm(this, apForm, apData); }
+    ~BGSObjectInstance() {
         if (instanceData)
             instanceData->DecRef();
     }
 };
-struct EquipData {
-    virtual ~EquipData();
+struct EquippedItemData {
+    virtual ~EquippedItemData();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
     void DecRef() {
-        if (_InterlockedDecrement(&refCount) == 0)
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
     }
 };
@@ -137,10 +137,10 @@ struct BGSEquipIndexDefault : BGSEquipIndex {
 class BGSEquipSlot;
 class EquippedWeapon {
   public:
-    WeaponInstance item;
+    BGSObjectInstance item;
     BGSEquipSlot* equipSlot;
     BGSEquipIndexDefault equipIndex;
-    EquipData *spData;
+    EquippedItemData *spData;
     EquippedWeapon() : item(0, 0), equipSlot(0), spData(0) {}
     ~EquippedWeapon() {
         if (spData)
@@ -157,7 +157,7 @@ class ProjectileLaunchData {
     BGSProjectile *pProjectileBase;
     TESObjectREFR *pShooter;
     CombatController *pShooterCombatController;
-    WeaponInstance FromWeapon;
+    BGSObjectInstance FromWeapon;
     TESAmmo* pFromAmmo;
     BGSEquipIndex EquipIndex;
     char angles[0xc];
@@ -279,7 +279,7 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
     if (arData.pProjectileBase) {
         switch (arData.pProjectileBase->GetType()) {
         case 0x10000:
-            if (arData.FromWeapon.object && arData.FromWeapon.object->type == 7) {
+            if (arData.FromWeapon.pObject && arData.FromWeapon.pObject->type == 7) {
                 void *storage = TESObjectREFR_operator_new(0x2d0);
                 spProjectile = storage ? ArrowProjectile_ctor_ProjectileLaunchData(storage, arData) : 0;
             } else {
@@ -389,15 +389,15 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
                     TESObjectREFR_SetOwner(spProjectile, owner);
             }
             if (process) {
-                WeaponInstance weapon(arData.FromWeapon);
-                if (weapon.object && weapon.object->type >= 7 && weapon.object->type <= 9 &&
-                    TESObjectWEAP_IsVariablePowerWeapon(weapon.object, weapon.instanceData)) {
+                BGSObjectInstance weapon(arData.FromWeapon);
+                if (weapon.pObject && weapon.pObject->type >= 7 && weapon.pObject->type <= 9 &&
+                    TESObjectWEAP_IsVariablePowerWeapon(weapon.pObject, weapon.instanceData)) {
                     EquippedWeapon equippedWeap;
                     float power = AIProcess_GetEquippedWeapon(process, arData.EquipIndex, equippedWeap)
                                       ? CombatFormulas_CalcWeaponPower(equippedWeap, *actor, true)
                                       : 1.0f;
                     float minPower = weapon.instanceData ? weapon.instanceData->minPowerPerShot
-                                                         : weapon.object->minPowerPerShot;
+                                                         : weapon.pObject->minPowerPerShot;
                     if (power > 1.0f)
                         power = 1.0f;
                     else if (power < minPower)
@@ -423,7 +423,7 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
             else
                 spProjectile->pExplosion = arData.pProjectileBase->pExplosion;
             if (actor) {
-                const TESObjectWEAP *weapon = arData.FromWeapon.object;
+                const TESObjectWEAP *weapon = arData.FromWeapon.pObject;
                 if (weapon && (weapon->type == 7 || weapon->type == 9) &&
                     weapon->TestFlag(arData.FromWeapon.instanceData, 3) && actor->pCurrentProcess)
                     spProjectile->fPower *= static_cast<float>(

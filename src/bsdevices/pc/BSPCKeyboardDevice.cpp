@@ -86,16 +86,16 @@ void BSPCKeyboardDevice_ClearInputState(State* state)
 
 // @f4 0x141b2f180
 namespace ns_BSPCKeyboardDevice_ProcessWinPCRawInput {
-struct RawKeyboardInput
+struct tagRAWINPUT
 {
     uint8_t header[0x18];
-    uint16_t makeCode;
-    uint16_t flags;
-    uint16_t reserved;
-    uint16_t virtualKey;
+    uint16_t data_mouse_usFlags;
+    uint16_t data_keyboard_Flags;
+    uint16_t data_mouse_usButtonFlags;
+    uint16_t data_mouse_usButtonData;
 };
 
-struct KeyboardState
+struct BSPCKeyboardDevice
 {
     uint8_t unk00[0x170];
     uint8_t keys[0x100];
@@ -103,11 +103,11 @@ struct KeyboardState
 
 extern uint32_t (*imp_MapVirtualKeyA)(uint32_t code, uint32_t mapType);
 
-void BSPCKeyboardDevice_ProcessWinPCRawInput(KeyboardState* keyboard, const RawKeyboardInput* input)
+void BSPCKeyboardDevice_ProcessWinPCRawInput(BSPCKeyboardDevice* keyboard, const tagRAWINPUT* input)
 {
-    uint32_t key = input->virtualKey;
-    uint32_t flags = input->flags;
-    uint32_t makeCode = input->makeCode;
+    uint32_t key = input->data_mouse_usButtonData;
+    uint32_t flags = input->data_keyboard_Flags;
+    uint32_t makeCode = input->data_mouse_usFlags;
 
     if (key == 0xff)
         return;

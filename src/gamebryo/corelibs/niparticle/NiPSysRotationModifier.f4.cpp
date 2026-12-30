@@ -72,7 +72,7 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
 
 // @f4 0x141c78500
 namespace ns_NiPSysRotationModifier_ctor_char {
-struct Object;
+struct NiPSysRotationModifier;
 struct Arg8;
 
 class BSFixedString
@@ -84,19 +84,19 @@ public:
 	void* data;
 };
 
-struct Object
+struct NiPSysRotationModifier
 {
 	void** pVtable;
 	char pad08[0x28];
-	float f30;
-	float f34;
-	float f38;
-	float f3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned char u4c;
-	unsigned char u4d;
+	float m_fInitialRotSpeed;
+	float m_fInitialRotSpeedVar;
+	float m_fInitialRotAngle;
+	float m_fInitialRotAngleVar;
+	unsigned int m_kInitialAxis_x;
+	unsigned int m_kInitialAxis_y;
+	unsigned int m_kInitialAxis_z;
+	unsigned char m_bRandomInitialAxis;
+	unsigned char m_bRandomRotSpeedSign;
 };
 
 struct Arg8
@@ -107,21 +107,21 @@ struct Arg8
 };
 
 extern void* NiPSysRotationModifier_vftable[];
-void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned int);
+void NiPSysModifier_ctor_BSFixedString(NiPSysRotationModifier*, const BSFixedString&, unsigned int);
 
-Object* NiPSysRotationModifier_ctor(Object* apThis, const char* apArg1, float afArg2, float afArg3, unsigned char auiArg4, float afArg5, float afArg6, unsigned char auiArg7, Arg8* apArg8)
+NiPSysRotationModifier* NiPSysRotationModifier_ctor(NiPSysRotationModifier* apThis, const char* apArg1, float afArg2, float afArg3, unsigned char auiArg4, float afArg5, float afArg6, unsigned char auiArg7, Arg8* apArg8)
 {
 	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0xbb8);
-	apThis->f30 = afArg2;
+	apThis->m_fInitialRotSpeed = afArg2;
 	apThis->pVtable = NiPSysRotationModifier_vftable;
-	apThis->f34 = afArg3;
-	apThis->f38 = afArg5;
-	apThis->f3c = afArg6;
-	apThis->u40 = apArg8->u0;
-	apThis->u44 = apArg8->u4;
-	apThis->u48 = apArg8->u8;
-	apThis->u4c = (unsigned char)((unsigned char)auiArg7);
-	apThis->u4d = (unsigned char)((unsigned char)auiArg4);
+	apThis->m_fInitialRotSpeedVar = afArg3;
+	apThis->m_fInitialRotAngle = afArg5;
+	apThis->m_fInitialRotAngleVar = afArg6;
+	apThis->m_kInitialAxis_x = apArg8->u0;
+	apThis->m_kInitialAxis_y = apArg8->u4;
+	apThis->m_kInitialAxis_z = apArg8->u8;
+	apThis->m_bRandomInitialAxis = (unsigned char)((unsigned char)auiArg7);
+	apThis->m_bRandomRotSpeedSign = (unsigned char)((unsigned char)auiArg4);
 	return apThis;
 }
 }   // namespace ns_NiPSysRotationModifier_ctor_char

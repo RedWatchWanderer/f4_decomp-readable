@@ -181,13 +181,13 @@ struct TaskManager
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-struct Handle
+struct Section
 {
-    RefObject* first;
-    RefObject* second;
-    void* context;
-    uint32_t count;
-    uint32_t flags;
+    RefObject* m_vertexBuffer;
+    RefObject* m_material;
+    void* m_boneMatrixMap_m_mapping_m_data;
+    uint32_t m_boneMatrixMap_m_mapping_m_size;
+    uint32_t m_boneMatrixMap_m_mapping_m_capacityAndFlags;
 };
 
 static inline void ReleaseRef(RefObject* object)
@@ -209,22 +209,22 @@ static inline void ReleaseRef(RefObject* object)
         object->release();
 }
 
-void hkMemoryMeshShape_Section_dtor(Handle* handle)
+void hkMemoryMeshShape_Section_dtor(Section* handle)
 {
-    uint32_t flags = handle->flags;
-    handle->count = 0;
+    uint32_t flags = handle->m_boneMatrixMap_m_mapping_m_capacityAndFlags;
+    handle->m_boneMatrixMap_m_mapping_m_size = 0;
 
     if ((flags & 0x80000000u) == 0)
-        (*reinterpret_cast<TaskManager*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(reinterpret_cast<TaskManager*>(&hkContainerHeapAllocator_s_alloc), handle->context, (flags & 0x3fffffffu) * 2u);
+        (*reinterpret_cast<TaskManager*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(reinterpret_cast<TaskManager*>(&hkContainerHeapAllocator_s_alloc), handle->m_boneMatrixMap_m_mapping_m_data, (flags & 0x3fffffffu) * 2u);
 
-    handle->context = 0;
-    (&handle->flags)[0] = 0x80000000u;
+    handle->m_boneMatrixMap_m_mapping_m_data = 0;
+    (&handle->m_boneMatrixMap_m_mapping_m_capacityAndFlags)[0] = 0x80000000u;
 
-    ReleaseRef(handle->second);
-    (&handle->second)[0] = 0;
+    ReleaseRef(handle->m_material);
+    (&handle->m_material)[0] = 0;
 
-    ReleaseRef(handle->first);
-    handle->first = 0;
+    ReleaseRef(handle->m_vertexBuffer);
+    handle->m_vertexBuffer = 0;
 }
 }   // namespace ns_hkMemoryMeshShape_Section_dtor
 

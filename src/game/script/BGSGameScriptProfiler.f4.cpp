@@ -1517,17 +1517,17 @@ struct QueueItem1343c50 {
         : vftable(&GameScript_ProfileCallQueryTranslator_vftable), ref(ptr), b10(0) {}
 };
 
-struct Obj1343c50 {
+struct Profiler {
     uint8_t unk00[8];
     BSSpinLock lock8;
 };
 
-extern bool GameScript_Profiler_MatchesStackRoots(Obj1343c50* self, QueueItem1343c50* item);
-extern void GameScript_Profiler_RegisterStackForProfile(Obj1343c50* self, uint32_t id);
-extern void GameScript_Profiler_EvaluateStackMessage(Obj1343c50* self, const char* msg, uint32_t id, uint32_t flag, QueueItem1343c50* item);
+extern bool GameScript_Profiler_MatchesStackRoots(Profiler* self, QueueItem1343c50* item);
+extern void GameScript_Profiler_RegisterStackForProfile(Profiler* self, uint32_t id);
+extern void GameScript_Profiler_EvaluateStackMessage(Profiler* self, const char* msg, uint32_t id, uint32_t flag, QueueItem1343c50* item);
 
 // src: PC_PDB_2019 0x141343c50
-void LocalFn(Obj1343c50* self, uint32_t id, uint32_t flag, RefObj1343c50** ppObj) {
+void LocalFn(Profiler* self, uint32_t id, uint32_t flag, RefObj1343c50** ppObj) {
     QueueItem1343c50 item(*ppObj);
     {
         BSAutoLock<BSSpinLock> guard(self->lock8);

@@ -431,7 +431,7 @@ public:
     unsigned char ucFlags;
 };
 
-class CombatNavmeshEdge
+class BSNavmeshInfo
 {
 public:
     unsigned char pad[0x50];
@@ -441,7 +441,7 @@ public:
 class CombatCoverEdge
 {
 public:
-    CombatNavmeshEdge* hEdge;
+    BSNavmeshInfo* hEdge;
     unsigned char pad[0x30 - 8];
     NiPoint3 Normal;
     NiPoint3 EdgeVector;

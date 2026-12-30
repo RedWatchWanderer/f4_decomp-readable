@@ -110,18 +110,18 @@ void* AllocAndConstruct(void* arg) {
 
 // @f4 0x141f771b0
 namespace ns_DynamicAnimationTaggingGenerator_getMaxNumChildren {
-struct Obj {
+struct DynamicAnimationTaggingGenerator {
     char m_pad_0x0[0x90];
-    void* m_value;
+    void* m_pDefaultGenerator;
 };
 
 #ifdef __clang__
 // GraphTraverser::Next reads the full child count in EAX.
-int DynamicAnimationTaggingGenerator_getMaxNumChildren(Obj* self)
+int DynamicAnimationTaggingGenerator_getMaxNumChildren(DynamicAnimationTaggingGenerator* self)
     __asm__("?DynamicAnimationTaggingGenerator_getMaxNumChildren@ns_DynamicAnimationTaggingGenerator_getMaxNumChildren@@YA_NPEAUObj@1@@Z");
-int DynamicAnimationTaggingGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
+int DynamicAnimationTaggingGenerator_getMaxNumChildren(DynamicAnimationTaggingGenerator* self) { return self->m_pDefaultGenerator != 0; }
 #else
-bool DynamicAnimationTaggingGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
+bool DynamicAnimationTaggingGenerator_getMaxNumChildren(DynamicAnimationTaggingGenerator* self) { return self->m_pDefaultGenerator != 0; }
 #endif
 }   // namespace ns_DynamicAnimationTaggingGenerator_getMaxNumChildren
 
@@ -193,11 +193,11 @@ void DynamicAnimationTaggingGenerator::getChildren(int, hkbNode::ChildrenInfo& a
 
 // @f4 0x141f772b0
 namespace ns_DynamicAnimationTaggingGenerator_isValid {
-struct Obj { uint8_t unknown0[0x90]; void* f90; };
+struct DynamicAnimationTaggingGenerator { uint8_t unknown0[0x90]; void* f90; };
 void hkStringPtr_operator_assign_char(void* ctx, const char* msg);
 int hkStringPtr_getLength(void* ctx);
 // Warns when no default generator is set, then reports whether the context is empty.
-bool DynamicAnimationTaggingGenerator_isValid(Obj* a, void* b, void* ctx)
+bool DynamicAnimationTaggingGenerator_isValid(DynamicAnimationTaggingGenerator* a, void* b, void* ctx)
 {
     if (!a->f90)
         hkStringPtr_operator_assign_char(ctx, "Default Generator not set.");
@@ -289,53 +289,53 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-struct SubObj {
+struct hkbGeneratorSyncInfo {
     uint64_t unk00[15];
     void* unk78;
     uint64_t unk80;
-    uint32_t unk88;
+    uint32_t m_playbackSpeed;
     uint16_t unk8c;
-    uint8_t flag8e;
+    uint8_t m_isMirrored;
 };
 
-struct ArgVtbl {
+struct hkbCharacter {
     void* fn[16];
-    void* fn80;
+    void* m_behaviorGraph;
 };
 
-struct Arg2 {
-    ArgVtbl* vtbl;
-    void* cached;
+struct hkbContext {
+    hkbCharacter* m_character;
+    void* m_rootBehavior;
 };
 
-struct Host {
+struct DynamicAnimationTaggingGenerator {
     uint64_t unk00[15];
-    SubObj* obj78;
+    hkbGeneratorSyncInfo* m_syncInfo;
     uint64_t unk80[2];
-    void* unk90;
+    void* m_pDefaultGenerator;
 };
 
-extern "C" SubObj* hkbBehaviorGraph_getNodeClone(void* a, void* b);
-extern "C" SubObj* hkbGeneratorSyncInfo_ctor(void* mem);
-extern "C" void hkString_memCpy(SubObj* dst, void* src, uint32_t sz);
-extern "C" void hkbGenerator_updateSync(Host* self);
+extern "C" hkbGeneratorSyncInfo* hkbBehaviorGraph_getNodeClone(void* a, void* b);
+extern "C" hkbGeneratorSyncInfo* hkbGeneratorSyncInfo_ctor(void* mem);
+extern "C" void hkString_memCpy(hkbGeneratorSyncInfo* dst, void* src, uint32_t sz);
+extern "C" void hkbGenerator_updateSync(DynamicAnimationTaggingGenerator* self);
 
-void DynamicAnimationTaggingGenerator_updateSync(Host* self, Arg2* arContext) {
-    void* p90 = self->unk90;
+void DynamicAnimationTaggingGenerator_updateSync(DynamicAnimationTaggingGenerator* self, hkbContext* arContext) {
+    void* p90 = self->m_pDefaultGenerator;
     if (p90) {
-        void* key = arContext->cached;
+        void* key = arContext->m_rootBehavior;
         if (!key) {
-            key = arContext->vtbl->fn80;
+            key = arContext->m_character->m_behaviorGraph;
         }
         void* src = hkbBehaviorGraph_getNodeClone(key, p90)->unk78;
-        if (!self->obj78) {
+        if (!self->m_syncInfo) {
             hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mem = r->m_heap->blockAlloc(0xa8);
-            self->obj78 = mem ? hkbGeneratorSyncInfo_ctor(mem) : 0;
+            self->m_syncInfo = mem ? hkbGeneratorSyncInfo_ctor(mem) : 0;
         }
-        SubObj* dst = self->obj78;
+        hkbGeneratorSyncInfo* dst = self->m_syncInfo;
         hkString_memCpy(dst, src, 0xa8);
-        dst->flag8e = 0;
+        dst->m_isMirrored = 0;
     } else {
         hkbGenerator_updateSync(self);
     }

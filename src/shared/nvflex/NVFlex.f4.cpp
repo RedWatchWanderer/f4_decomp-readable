@@ -328,7 +328,7 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSec
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSectionStandIn* section);
 
 
-struct BSIntrusiveRefCountedObject {
+struct TBO_InstanceData {
     virtual void DeleteThis(uint32_t flags);
     volatile long refCount;
 };
@@ -344,11 +344,11 @@ struct BGSProjectile {
 
 struct BGSObjectInstance {
     TESObjectWEAP* object;
-    BSIntrusiveRefCountedObject* instanceData;
+    TBO_InstanceData* instanceData;
 
     ~BGSObjectInstance()
     {
-        BSIntrusiveRefCountedObject* pData = instanceData;
+        TBO_InstanceData* pData = instanceData;
         if (pData && _InterlockedDecrement(&pData->refCount) == 0)
             pData->DeleteThis(1);
     }
@@ -411,7 +411,7 @@ extern CriticalSectionStandIn NVFlex_spawnCritSec;
 
 void ProjectileLaunchData_ctor_TESDataHandler(ProjectileLaunchData* launchData);
 CreatureTemplate* NVFlex_GetCreatureTemplate(const char* className);
-BGSProjectile* TESObjectWEAP_GetProjectile(TESObjectWEAP* weapon, TESAmmo* ammo, BSIntrusiveRefCountedObject* instanceData);
+BGSProjectile* TESObjectWEAP_GetProjectile(TESObjectWEAP* weapon, TESAmmo* ammo, TBO_InstanceData* instanceData);
 const char* Actor_GetClassFullName(Actor* actor);
 TESAmmo* Actor_GetCurrentAmmo(Actor* actor, BGSEquipIndex equipIndex);
 bool Projectile_SetOriginAndDirection(ProjectileLaunchData& launchData);

@@ -54,9 +54,9 @@ TESRegionDataMap::TESRegionDataMap()
 // @f4 0x14028e690
 namespace ns_TESRegionDataMap_ctor_2 {
 struct Arg1;
-struct Object;
+struct TESRegionDataMap;
 
-struct Member10_Arg1
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
@@ -64,10 +64,10 @@ struct Member10_Arg1
 struct Arg1
 {
 	char pad00[0x10];
-	Member10_Arg1 k10;
+	BGSLocalizedString k10;
 };
 
-struct Object
+struct TESRegionDataMap
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -78,7 +78,7 @@ extern void* TESRegionDataMap_vftable[];
 void TESRegionData_ctor_2();
 void BSFixedStringCS_ctor_2(void*, void*);
 
-Object* TESRegionDataMap_ctor_2(Object* apThis, Arg1* apArg1)
+TESRegionDataMap* TESRegionDataMap_ctor_2(TESRegionDataMap* apThis, Arg1* apArg1)
 {
 	TESRegionData_ctor_2();
 	apThis->pVtable = TESRegionDataMap_vftable;
@@ -127,11 +127,11 @@ namespace ns_TESRegionDataMap_dtor {
 // TESRegionDataMap_dtor: TESRegionDataMap destructor body: releases the map name and runs the
 // TESRegionData base teardown.
 
-struct RegionMapName
+struct BGSLocalizedString
 {
     void BSFixedStringCS_dtor();
 
-    void* data;
+    void* StringData;
 };
 
 class TESRegionDataMap
@@ -143,7 +143,7 @@ public:
     void TESRegionData_dtor();
 
     unsigned char pad08[0x8];
-    RegionMapName mapName;
+    BGSLocalizedString mapName;
 };
 
 void TESRegionDataMap::TESRegionDataMap_dtor()

@@ -189,42 +189,42 @@ struct Point16 {
 };
 
 // src: reasoned layout: two 32-bit coordinates at +0x7c
-struct Object {
+struct BSPCMouseDevice {
     char unk00[0x7c];
-    int x;   // 7c
-    int y;   // 80
+    int uiCurrCursorPosX;   // 7c
+    int uiCurrCursorPosY;   // 80
 };
 
 // src: reasoned; widens and stores the two coordinates. Name unknown.
-void BSPCMouseDevice_ProcessWinPCStandardInput(Object* object, void* unused, Point16 point)
+void BSPCMouseDevice_ProcessWinPCStandardInput(BSPCMouseDevice* object, void* unused, Point16 point)
 {
-    object->x = point.x;
-    object->y = point.y;
+    object->uiCurrCursorPosX = point.x;
+    object->uiCurrCursorPosY = point.y;
 }
 }   // namespace ns_BSPCMouseDevice_ProcessWinPCStandardInput
 
 // @f4 0x141b2f5c0
 namespace ns_BSPCMouseDevice_PerFrameReset {
-struct Object;
+struct BSPCMouseDevice;
 
 #pragma pack(push, 1)
-struct Object
+struct BSPCMouseDevice
 {
 	char pad00[0x70];
-	unsigned char u70;
-	unsigned char u71;
-	unsigned short u72;
+	unsigned char byPrevButtonFlags;
+	unsigned char byCurrButtonFlags;
+	unsigned short sWheelDelta;
 	unsigned __int64 u74;
 	unsigned __int64 u7c;
 };
 #pragma pack(pop)
 
-void BSPCMouseDevice_PerFrameReset(Object* apThis)
+void BSPCMouseDevice_PerFrameReset(BSPCMouseDevice* apThis)
 {
 	apThis->u7c = 0xffffffffffffffff;
-	apThis->u72 = 0;
+	apThis->sWheelDelta = 0;
 	apThis->u74 = 0;
-	unsigned char u712 = apThis->u71;
-	apThis->u70 = (unsigned char)u712;
+	unsigned char u712 = apThis->byCurrButtonFlags;
+	apThis->byPrevButtonFlags = (unsigned char)u712;
 }
 }   // namespace ns_BSPCMouseDevice_PerFrameReset

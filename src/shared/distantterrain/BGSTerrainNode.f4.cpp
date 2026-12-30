@@ -147,9 +147,9 @@ class BGSDistantObjectBlock;
 
 
 // src: PC_PDB_2019 (class name).  Reasoned: the culling setter is virtual slot 45.
-class NiAVObjectVirtuals {
+class NiNode {
 public:
-    virtual ~NiAVObjectVirtuals();
+    virtual ~NiNode();
     virtual void VirtualFunction01();
     virtual void VirtualFunction02();
     virtual void VirtualFunction03();
@@ -202,7 +202,7 @@ class BGSDistantObjectBlock {
 public:
     void UpdateToggles();
     BGSTerrainNode* pUnk00;
-    NiAVObjectVirtuals* pNode;
+    NiNode* pNode;
     uint8_t pad10[0x19];
     bool bHasToggles;
 };
@@ -650,9 +650,9 @@ class BGSDistantObjectBlock;
 
 
 // src: PC_PDB_2019 (class name).  Reasoned: the culling setter is virtual slot 45.
-class NiAVObjectVirtuals {
+class NiNode {
 public:
-    virtual ~NiAVObjectVirtuals();
+    virtual ~NiNode();
     virtual void VirtualFunction01();
     virtual void VirtualFunction02();
     virtual void VirtualFunction03();
@@ -704,7 +704,7 @@ public:
 class BGSDistantObjectBlock {
 public:
     BGSTerrainNode* pUnk00;
-    NiAVObjectVirtuals* pNode;
+    NiNode* pNode;
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -1055,10 +1055,10 @@ void BGSDistantTreeBlock_Detach(ResourceData* data);
 void BSResource_RHandleType_operator_assign_BGSDistantTreeBlock(ResourceHandle* handle, void* replacement);
 
 // An object whose resources stream in and out.
-struct StreamedResources {
+struct BGSTerrainNode {
     void BGSTerrainNode_UnloadData(uint32_t which);
 
-    uint64_t unknown00;
+    uint64_t pManager;
     ResourceHandle first;
     ResourceHandle second;
     ResourceHandle third;
@@ -1074,7 +1074,7 @@ struct StreamedResources {
 };
 
 // Releases the resources selected by which and marks them as unloaded.
-void StreamedResources::BGSTerrainNode_UnloadData(uint32_t which)
+void BGSTerrainNode::BGSTerrainNode_UnloadData(uint32_t which)
 {
     MemoryContextScope context(0x51);
     if (which & 1) {
@@ -1125,14 +1125,14 @@ public:
     BSGeometrySegmentData *(*GetSegmentData)(BSSubIndexTriShape *);
   } *methods;
 };
-struct MeshNode {
+struct NiNode {
   char objectState[0x134];
-  unsigned short meshCount;
+  unsigned short m_kChildren_m_usESize;
 };
 class BGSDistantObjectBlock {
 public:
   void *pNode;
-  MeshNode *spNode;
+  NiNode *spNode;
   BSSubIndexTriShape *GetMesh(const unsigned &) const;
   void UpdateInstanceVisibility(bool);
 };
@@ -1190,7 +1190,7 @@ void BGSTerrainNode::UpdateBlockVisibility() {
   const bool &active = HasState(14);
   const bool &hideLOD = active && !tes_2->pInteriorCell;
   unsigned i;
-  unsigned meshCount = block->spNode->meshCount;
+  unsigned meshCount = block->spNode->m_kChildren_m_usESize;
   if (!hideLOD) {
     for (unsigned i = 0; i < meshCount; ++i) {
       BSSubIndexTriShape *mesh = block->GetMesh(i);

@@ -288,19 +288,19 @@ struct String140262570
     }
 };
 
-struct Owner_1414a0f20
+struct BuiltStyledStreamWriter
 {
     char pad00[0x28];
-    String140262570 text;       // 0x28
+    String140262570 indentString_;       // 0x28
     char pad48[0x18];
-    uint64_t trim;              // 0x60
+    uint64_t indentation___Mysize;              // 0x60
 };
 
-void Json_BuiltStyledStreamWriter_unindent(Owner_1414a0f20* self)
+void Json_BuiltStyledStreamWriter_unindent(BuiltStyledStreamWriter* self)
 {
-    if (!(self->text.size >= self->trim))
+    if (!(self->indentString_.size >= self->indentation___Mysize))
         _wassert((const wchar_t*)str_indentString_size_indentat, (const wchar_t*)str_src_lib_json_jsoncpp_cpp, 0x1360);
-    self->text.Resize(self->text.size - self->trim, 0);
+    self->indentString_.Resize(self->indentString_.size - self->indentation___Mysize, 0);
 }
 }   // namespace ns_Json_BuiltStyledStreamWriter_unindent
 

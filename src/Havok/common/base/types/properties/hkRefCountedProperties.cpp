@@ -33,14 +33,14 @@ extern "C" TargetStruct* hkRefCountedProperties_ctor(TargetStruct* self)
 
 // @f4 0x1414d7370
 namespace ns_hkRefCountedProperties_ctor_2 {
-struct Object;
+struct hkRefCountedProperties;
 struct Arg1;
 
-struct Object
+struct hkRefCountedProperties
 {
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
+	unsigned __int64 m_entries_m_data;
+	unsigned int m_entries_m_size;
+	unsigned int m_entries_m_capacityAndFlags;
 };
 
 struct Arg1
@@ -50,13 +50,13 @@ struct Arg1
 };
 
 extern char hkContainerHeapAllocator_s_alloc[];
-void hkArrayBase_hkRefCountedProperties_Entry_append(Object*, void*, unsigned __int64, unsigned int);
+void hkArrayBase_hkRefCountedProperties_Entry_append(hkRefCountedProperties*, void*, unsigned __int64, unsigned int);
 
-Object* hkRefCountedProperties_ctor_2(Object* apThis, Arg1* apArg1)
+hkRefCountedProperties* hkRefCountedProperties_ctor_2(hkRefCountedProperties* apThis, Arg1* apArg1)
 {
-	apThis->uc = 0x80000000;
-	apThis->u0 = 0;
-	apThis->u8 = 0;
+	apThis->m_entries_m_capacityAndFlags = 0x80000000;
+	apThis->m_entries_m_data = 0;
+	apThis->m_entries_m_size = 0;
 	hkArrayBase_hkRefCountedProperties_Entry_append(apThis, hkContainerHeapAllocator_s_alloc, apArg1->u0, apArg1->u8);
 	return apThis;
 }
@@ -104,14 +104,14 @@ struct hkReferencedObject : hkBaseObject {
 };
 
 // One property slot: a referenced object plus its key and flags. // src: PDB 1.10.155
-struct PropertyEntry {
+struct Entry {
     hkReferencedObject* m_object;  // 0x00 (hkRefPtr<hkReferencedObject>::m_pntr)
     uint16_t m_key;                // 0x08
     uint16_t m_flags;              // 0x0a
 };
 
 struct PropertyArray {
-    PropertyEntry* m_data;         // 0x00
+    Entry* m_data;         // 0x00
     int m_size;                    // 0x08
     int m_capacityAndFlags;        // 0x0c
 };
@@ -124,12 +124,12 @@ struct hkRefCountedProperties {
 // src: PDB 1.10.155 (hkRefCountedProperties::~hkRefCountedProperties)
 void hkRefCountedProperties_dtor(hkRefCountedProperties* properties)
 {
-    PropertyEntry* entries = properties->m_entries.m_data;
+    Entry* entries = properties->m_entries.m_data;
     int last = properties->m_entries.m_size - 1;
     __int64 index = last;
     if (last >= 0)
     {
-        PropertyEntry* entry = &entries[index];
+        Entry* entry = &entries[index];
         do
         {
             hkReferencedObject* object = entry->m_object;

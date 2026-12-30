@@ -15,24 +15,24 @@
 
 // @f4 0x140169080
 namespace ns_TESTexture_ctor {
-struct Member8
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct TESTexture
 {
 	void** pVtable;
-	Member8 k8;
+	BSFixedString TextureName;
 };
 extern void* TESTexture_vftable[];
 void BSFixedString_ctor(void* apThis);
-void TESTexture_InitializeDataComponent(Object* apThis);
+void TESTexture_InitializeDataComponent(TESTexture* apThis);
 
-Object* TESTexture_ctor(Object* apThis)
+TESTexture* TESTexture_ctor(TESTexture* apThis)
 {
 	apThis->pVtable = TESTexture_vftable;
-	BSFixedString_ctor(&apThis->k8);
+	BSFixedString_ctor(&apThis->TextureName);
 	TESTexture_InitializeDataComponent(apThis);
 	return apThis;
 }
@@ -65,13 +65,13 @@ struct BSFixedString {
 };
 
 // Stand-in for the subobject at offset 8 of the item.
-struct ItemSubobject {
+struct TESFileContainer {
     void BSFixedString_operator_assign(const BSFixedString& text);
 };
 
 struct AlchemyItem {
     void* vtable;                 // 0x00
-    ItemSubobject sub;            // 0x08
+    TESFileContainer sub;            // 0x08
 
     void TESTexture_InitializeDataComponent();
 };

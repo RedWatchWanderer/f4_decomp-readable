@@ -14,28 +14,28 @@
 
 // @f4 0x140a013e0
 namespace ns_ButtonHintBar_ctor {
-struct Object
+struct ButtonHintBar
 {
 	void** pVtable;
 	char pad08[0x48];
 	void** pVtable50;
 	char pad58[0x58];
-	unsigned __int64 ub0;
-	unsigned int ub8;
+	unsigned __int64 SourceButtons_pObjectInterface;
+	unsigned int SourceButtons_Type;
 	char padbc[0x14];
 	unsigned short ud0;
 };
 extern void* ButtonHintBar_vftable_BSGFxDisplayObject[];
-void BSGFxShaderFXTarget_ctor_Scaleform_Value(Object* apThis);
+void BSGFxShaderFXTarget_ctor_Scaleform_Value(ButtonHintBar* apThis);
 extern void* ButtonHintBar_vftable_BSTEventSink[];
 
-Object* ButtonHintBar_ctor(Object* apThis)
+ButtonHintBar* ButtonHintBar_ctor(ButtonHintBar* apThis)
 {
 	BSGFxShaderFXTarget_ctor_Scaleform_Value(apThis);
 	apThis->pVtable = ButtonHintBar_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = ButtonHintBar_vftable_BSTEventSink;
-	apThis->ub0 = 0;
-	apThis->ub8 = 0;
+	apThis->SourceButtons_pObjectInterface = 0;
+	apThis->SourceButtons_Type = 0;
 	apThis->ud0 = 0;
 	return apThis;
 }
@@ -70,27 +70,27 @@ void SwitchedObject::ButtonHintBar_SetIsTopButtonBar(bool on)
 // @f4 0x140a01540
 namespace ns_ButtonHintBar_Redirect_SetButtonHintData {
 // src: reasoned name. What arrives: a value at +0x20.
-struct ArrivedEvent {
+struct Params {
     char unk00[0x20];
-    void* value;  // 20
+    void* pArgs;  // 20
 };
 
 // src: reasoned name. An object with a part at +0xb0 and a mode byte at +0xd1.
-struct TwoWayUpdater {
+struct ButtonHintBar {
     char unk00[0xb0];
     char part[0x21];  // B0
-    bool alternate;   // D1
+    bool bIsTopButtonBar;   // D1
 };
 
 void Scaleform_GFx_Value_operator_assign(void* part, void* value);  // updates the part
-void nsButtonBarMenu_SetButtonHintData(TwoWayUpdater* updater);   // the alternate step
-void nsButtonBarMenu_HideButtons(TwoWayUpdater* updater);   // the normal step
+void nsButtonBarMenu_SetButtonHintData(ButtonHintBar* updater);   // the alternate step
+void nsButtonBarMenu_HideButtons(ButtonHintBar* updater);   // the normal step
 
 // src: reasoned name. Updates the part with the event's value, then runs the alternate or the normal step.
-void ButtonHintBar_Redirect_SetButtonHintData(TwoWayUpdater* updater, const ArrivedEvent* event)
+void ButtonHintBar_Redirect_SetButtonHintData(ButtonHintBar* updater, const Params* event)
 {
-    Scaleform_GFx_Value_operator_assign(updater->part, event->value);
-    if (updater->alternate) {
+    Scaleform_GFx_Value_operator_assign(updater->part, event->pArgs);
+    if (updater->bIsTopButtonBar) {
         nsButtonBarMenu_SetButtonHintData(updater);
     } else {
         nsButtonBarMenu_HideButtons(updater);
@@ -290,12 +290,12 @@ struct GFxValue {
         type = 0;
     }
 };
-struct Menu {
+struct ButtonHintBar {
     char pad[0xb0]; GFxValue value;
     void BSGFxShaderFXTarget_dtor();
     void ButtonHintBar_dtor();
 };
-void Menu::ButtonHintBar_dtor() {
+void ButtonHintBar::ButtonHintBar_dtor() {
     value.Release();
     BSGFxShaderFXTarget_dtor();
 }
@@ -307,7 +307,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* manager, void* valu
 
 // src: reasoned name (a Scaleform GFx::Value-like holder: its manager, a type word and its data). The type's bit 6
 // marks a managed value.
-struct ManagedValue {
+struct Value {
     void* manager;  // 00
     uint32_t type;  // 08
     char unk0C[4];
@@ -317,7 +317,7 @@ struct ManagedValue {
 };
 
 // src: reasoned name. Releases the value if it is managed, then makes it undefined.
-void Scaleform_GFx_Value_dtor(ManagedValue* value)
+void Scaleform_GFx_Value_dtor(Value* value)
 {
     if (value->IsManaged()) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value->manager, value, value->data);
@@ -470,26 +470,26 @@ struct LocalObject;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct SubObject
+struct Value
 {
-    void* unk00;
-    uint32_t flags;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    void* unk10;
+    void* mValue;
 };
 
-struct Object
+struct ButtonHintBar
 {
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t pObjectInterface;
     uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t mValue;
+    uint64_t DataAux;
+    uint64_t pFunctionsA_pBuffer;
     uint64_t unk030;
     uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
+    uint64_t pParentDisplayObject;
+    uint64_t InitialState;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
@@ -498,30 +498,30 @@ struct Object
     uint64_t unk078;
     uint64_t unk080;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk098;
     uint64_t unk0A0;
     uint64_t unk0A8;
-    SubObject subobject;
+    Value SourceButtons;
 };
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, Object* object, int mode);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* target, SubObject* sub, void* context);
+void MemoryManager_Deallocate(uint64_t* heap, ButtonHintBar* object, int mode);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* target, Value* sub, void* context);
 void BSGFxShaderFXTarget_dtor(LocalObject*);
 
-void* ButtonHintBar_scalar_deleting_dtor(Object* object, uint32_t flags)
+void* ButtonHintBar_scalar_deleting_dtor(ButtonHintBar* object, uint32_t flags)
 {
-    SubObject* sub = &object->subobject;
-    uint32_t state = sub->flags;
+    Value* sub = &object->SourceButtons;
+    uint32_t state = sub->Type;
 
     if (((uint8_t)(state >> 6) & 1) != 0)
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sub->unk00, sub, sub->unk10);
-        sub->unk00 = 0;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sub->pObjectInterface, sub, sub->mValue);
+        sub->pObjectInterface = 0;
     }
 
-    sub->flags = 0;
+    sub->Type = 0;
     BSGFxShaderFXTarget_dtor((LocalObject*)object);
 
     if ((flags & 1) != 0)
@@ -569,7 +569,7 @@ void BSTFunction_ButtonHintBar_CallFlashFunction(BoundMemberCall* call)
 
 // @f4 0x140a01cb0
 namespace ns_Scaleform_GFx_Value_IsManagedValue {
-struct Object
+struct Value
 {
     uint32_t Scaleform_GFx_Value_IsManagedValue() const;
 
@@ -579,7 +579,7 @@ struct Object
 };
 
 // Returns flag bit 6.
-uint32_t Object::Scaleform_GFx_Value_IsManagedValue() const
+uint32_t Value::Scaleform_GFx_Value_IsManagedValue() const
 {
     return flag;
 }
@@ -601,19 +601,19 @@ uint8_t ButtonHintBar_QIsTopButtonBar(const FieldHolder_u8_d1* holder)
 // @f4 0x140a01cd0
 namespace ns_Scaleform_GFx_Value_ReleaseManagedValue {
 // src: reasoned name. The fields this function touches.
-struct Record {
-    void* handle;  // 0
+struct Value {
+    void* pObjectInterface;  // 0
     char unk8[0x8];
-    void* context;  // 10
+    void* mValue;  // 10
 };
 
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* handle, Record* record, void* context);  // closes the handle
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* handle, Value* record, void* context);  // closes the handle
 
 // src: reasoned name. Closes the handle with the record and its context, then forgets it.
-void Scaleform_GFx_Value_ReleaseManagedValue(Record* record)
+void Scaleform_GFx_Value_ReleaseManagedValue(Value* record)
 {
-    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(record->handle, record, record->context);
-    record->handle = 0;
+    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(record->pObjectInterface, record, record->mValue);
+    record->pObjectInterface = 0;
 }
 }   // namespace ns_Scaleform_GFx_Value_ReleaseManagedValue
 

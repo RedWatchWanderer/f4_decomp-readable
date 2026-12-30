@@ -245,14 +245,14 @@ struct FlameProjectileTracker {
 extern FlameProjectileTracker* BSTSingletonSDMBase_pinstanceS_VATS;
 
 // src: RTTI (.?AVFlameProjectile@@, a Projectile); fields from this function
-struct FlameProjectileView {
+struct FlameProjectile {
     uint8_t unk000[0x1a8];
     FlameRefHandle shooter;  // 1A8
 };
 
 // src: RTTI (slot 233 of FlameProjectile's vtable); the function's name is not known. True when the tracker holds
 // this projectile (in mode 1) and the projectile's shooter is the player.
-bool FlameProjectile_ShouldUseDesiredTarget(FlameProjectileView* projectile)
+bool FlameProjectile_ShouldUseDesiredTarget(FlameProjectile* projectile)
 {
     bool result = false;
     FlameProjectileTracker* tracker = BSTSingletonSDMBase_pinstanceS_VATS;

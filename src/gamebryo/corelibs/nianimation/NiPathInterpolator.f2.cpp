@@ -142,12 +142,12 @@ struct NiQuatTransform {
   }
 };
 extern const NiPoint3 NiInterpolator_INVALID_POINT3;
-struct KeyData {
+struct NiFloatData {
   char object[0x10];
-  unsigned count;
-  const char *keys;
-  int type;
-  unsigned char stride;
+  unsigned m_uiNumKeys;
+  const char *m_pkKeys;
+  int m_eType;
+  unsigned char m_ucKeySize;
 };
 typedef void (*PositionInterpolation)(float, const char *, const char *,
                                       NiPoint3 &);
@@ -161,7 +161,7 @@ struct NiPathInterpolator {
   unsigned short flags;
   char pathSettings[6];
   unsigned lastIndex;
-  KeyData *path, *percent;
+  NiFloatData *path, *percent;
   char curveSettings[0x20];
   NiQuaternion rotation;
   NiPoint3 position;
@@ -188,11 +188,11 @@ bool NiPathInterpolator::Update(float sampleTime, void *target,
   }
   if (!percent)
     return false;
-  const char *keys = percent->keys;
-  unsigned count = percent->count;
-  int type = percent->type;
-  unsigned char stride = percent->stride;
-  if (!keys || !path || !path->keys)
+  const char *keys = percent->m_pkKeys;
+  unsigned count = percent->m_uiNumKeys;
+  int type = percent->m_eType;
+  unsigned char stride = percent->m_ucKeySize;
+  if (!keys || !path || !path->m_pkKeys)
     return false;
   float value = NiFloatKey_GenInterp(sampleTime, keys, type, count, lastIndex, stride);
   unsigned first, second;
@@ -209,9 +209,9 @@ bool NiPathInterpolator::Update(float sampleTime, void *target,
   }
   keys = 0;
   if (path) {
-    type = path->type;
-    stride = path->stride;
-    keys = path->keys;
+    type = path->m_eType;
+    stride = path->m_ucKeySize;
+    keys = path->m_pkKeys;
   } else {
     type = 0;
     stride = 0;
@@ -232,26 +232,26 @@ namespace ns_NiPathInterpolator_GetPercentLoc {
 struct PathVector {
   float x, y, z;
 };
-struct PositionData {
+struct NiPosData {
   void *objectState[2];
-  unsigned count;
-  unsigned char *keys;
-  int type;
-  unsigned char stride;
+  unsigned m_uiNumKeys;
+  unsigned char *m_pkKeys;
+  int m_eType;
+  unsigned char m_ucKeySize;
 };
-struct AnimationPath {
+struct NiPathInterpolator {
   void *interpolatorState[5];
-  PositionData *data;
-  void *percentData;
-  float *lengths;
-  float totalLength;
+  NiPosData *m_spPathData;
+  void *m_spPctData;
+  float *m_pfPartialLength;
+  float m_fTotalLength;
 };
-extern float NiPathInterpolator_PathLength(AnimationPath *, unsigned, unsigned, float);
+extern float NiPathInterpolator_PathLength(NiPathInterpolator *, unsigned, unsigned, float);
 typedef void (*PathDerivative)(float, const void *, const void *, PathVector &);
 extern PathDerivative NiAnimationKey_ms_interpd1s_6[];
-void NiPathInterpolator_GetPercentLoc(AnimationPath *path, float fraction, unsigned &first,
+void NiPathInterpolator_GetPercentLoc(NiPathInterpolator *path, float fraction, unsigned &first,
                    unsigned &second, float &position) {
-  unsigned count = path->data ? path->data->count : 0;
+  unsigned count = path->m_spPathData ? path->m_spPathData->m_uiNumKeys : 0;
   if (fraction == 0.0f) {
     first = 0;
     second = 1;
@@ -268,13 +268,13 @@ void NiPathInterpolator_GetPercentLoc(AnimationPath *path, float fraction, unsig
   }
   if (fraction > 1.0f)
     fraction = fmodf(fraction, 1.0f);
-  float distance = fraction * path->totalLength;
+  float distance = fraction * path->m_fTotalLength;
   float localDistance = 0.0f, t = 0.0f;
   unsigned start = 0, end = 1;
   for (; start < count - 1; ++start, ++end) {
-    if (distance <= path->lengths[end]) {
-      localDistance = distance - path->lengths[start];
-      t = localDistance / (path->lengths[end] - path->lengths[start]);
+    if (distance <= path->m_pfPartialLength[end]) {
+      localDistance = distance - path->m_pfPartialLength[start];
+      t = localDistance / (path->m_pfPartialLength[end] - path->m_pfPartialLength[start]);
       break;
     }
   }
@@ -285,10 +285,10 @@ void NiPathInterpolator_GetPercentLoc(AnimationPath *path, float fraction, unsig
     unsigned char *keys = 0;
     int type;
     unsigned char stride;
-    if (path->data) {
-      type = path->data->type;
-      stride = path->data->stride;
-      keys = path->data->keys;
+    if (path->m_spPathData) {
+      type = path->m_spPathData->m_eType;
+      stride = path->m_spPathData->m_ucKeySize;
+      keys = path->m_spPathData->m_pkKeys;
     } else {
       type = 0;
       stride = 0;
@@ -480,35 +480,35 @@ void NiPathInterpolator::GetLoc(float fTime, unsigned int& uiI1, unsigned int& u
 
 // @f4 0x141c23300
 namespace ns_NiPathInterpolator_PathSpeed {
-struct SampleStorage
+struct NiPosData
 {
     void* owner;
     void* format;
     void* allocator;
-    const uint8_t* samples;
-    int32_t interpolation;
-    uint8_t stride;
+    const uint8_t* m_pkKeys;
+    int32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
-struct SampleTrack
+struct NiPathInterpolator
 {
     uint8_t trackState[0x28];
-    const SampleStorage* storage;
+    const NiPosData* m_spPathData;
 };
 
 typedef void (*Interpolator)(float weight, const uint8_t* first, const uint8_t* second, Vector3* result);
 extern Interpolator NiAnimationKey_ms_interpd1s_6[];
 
-float NiPathInterpolator_PathSpeed(const SampleTrack* track, uint32_t first, uint32_t second, float weight)
+float NiPathInterpolator_PathSpeed(const NiPathInterpolator* track, uint32_t first, uint32_t second, float weight)
 {
     const uint8_t* samples = 0;
     uint8_t stride;
     int32_t interpolation;
-    if (track->storage)
+    if (track->m_spPathData)
     {
-        interpolation = track->storage->interpolation;
-        stride = track->storage->stride;
-        samples = track->storage->samples;
+        interpolation = track->m_spPathData->m_eType;
+        stride = track->m_spPathData->m_ucKeySize;
+        samples = track->m_spPathData->m_pkKeys;
     }
     else
     {

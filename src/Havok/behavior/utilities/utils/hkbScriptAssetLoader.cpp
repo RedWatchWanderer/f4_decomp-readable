@@ -45,9 +45,9 @@ hkbScriptAssetLoader::hkbScriptAssetLoader()
 
 // @f4 0x141a5daf0
 namespace ns_hkbScriptAssetLoader_dtor {
-struct Object;
+struct hkbScriptAssetLoader;
 
-struct Object
+struct hkbScriptAssetLoader
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -57,10 +57,10 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkbScriptAssetLoader_vftable[];
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
-void hkbScriptAssetLoader_clearEntries(Object*);
+void hkbScriptAssetLoader_clearEntries(hkbScriptAssetLoader*);
 void hkStorageStringMap_clear_hkbScriptAssetLoader(void*);
 
-void* hkbScriptAssetLoader_dtor(Object* apArg1)
+void* hkbScriptAssetLoader_dtor(hkbScriptAssetLoader* apArg1)
 {
     apArg1->m0 = hkbScriptAssetLoader_vftable;
     hkbScriptAssetLoader_clearEntries(apArg1);
@@ -245,7 +245,7 @@ extern char hkContainerHeapAllocator_s_alloc;
 
 void hkStringPtr_dtor(void* obj);
 
-struct Object {
+struct ScriptEntry {
     uint32_t field00;
     uint32_t unk04;
     void* data;
@@ -255,7 +255,7 @@ struct Object {
     uint32_t unk1c;
 };
 
-void hkbScriptAssetLoader_ScriptEntry_dtor(Object* buffer)
+void hkbScriptAssetLoader_ScriptEntry_dtor(ScriptEntry* buffer)
 {
     hkStringPtr_dtor(&buffer->unk18);
 

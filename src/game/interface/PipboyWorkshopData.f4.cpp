@@ -621,23 +621,23 @@ struct NameTarget;
 const char* ActorValueInfo_GetActorValueName(NameSource* source);
 
 // A counted name string.
-struct NameString {
-    explicit NameString(const char* text) { BSFixedStringCS_ctor_char(this, text); }
-    ~NameString() { BSFixedStringCS_dtor(this); }
+struct BSFixedStringCS {
+    explicit BSFixedStringCS(const char* text) { BSFixedStringCS_ctor_char(this, text); }
+    ~BSFixedStringCS() { BSFixedStringCS_dtor(this); }
 
-    static void BSFixedStringCS_ctor_char(NameString* string, const char* text);
-    static void BSFixedStringCS_dtor(NameString* string);
+    static void BSFixedStringCS_ctor_char(BSFixedStringCS* string, const char* text);
+    static void BSFixedStringCS_dtor(BSFixedStringCS* string);
 
-    const char* data;
+    const char* pData;
 };
 
-void PipboyWorkshopData_PopulateEntry_BSFixedStringCS(NameTarget* target, const NameString& name, uint32_t value, void* unused, void* extra);
+void PipboyWorkshopData_PopulateEntry_BSFixedStringCS(NameTarget* target, const BSFixedStringCS& name, uint32_t value, void* unused, void* extra);
 
 typedef uint32_t (*ValueGetter)(NameTarget* target);
 
 // Applies the source's name with the getter's value to target.
 void PipboyWorkshopData_PopulateEntry_ActorValueInfo(void* unused, NameTarget* target, NameSource* source, ValueGetter* getter, void* extra) {
-    NameString name(ActorValueInfo_GetActorValueName(source));
+    BSFixedStringCS name(ActorValueInfo_GetActorValueName(source));
     PipboyWorkshopData_PopulateEntry_BSFixedStringCS(target, name, (*getter)(target), 0, extra);
 }
 }   // namespace ns_PipboyWorkshopData_PopulateEntry_ActorValueInfo

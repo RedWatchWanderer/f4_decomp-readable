@@ -96,30 +96,30 @@ void hkFixedBlockStreamAllocator::blockFreeBatch(hkBlockStreamBase::Block** bloc
 
 // @f4 0x1419bf220
 namespace ns_hkFixedBlockStreamAllocator_getBytesUsed {
-struct UnkObject {
+struct hkFixedBlockStreamAllocator {
     uint8_t unk00[0x50];
-    uint32_t unk50;
-    uint32_t unk54;
-    uint32_t unk58;
+    uint32_t m_freeList_m_size;
+    uint32_t m_freeList_m_capacityAndFlags;
+    uint32_t m_capacity;
 };
 
-uint64_t hkFixedBlockStreamAllocator_getBytesUsed(UnkObject* obj)
+uint64_t hkFixedBlockStreamAllocator_getBytesUsed(hkFixedBlockStreamAllocator* obj)
 {
-    return (uint64_t)(uint32_t)(obj->unk58 - obj->unk50) << 12;
+    return (uint64_t)(uint32_t)(obj->m_capacity - obj->m_freeList_m_size) << 12;
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_getBytesUsed
 
 // @f4 0x1419bf240
 namespace ns_hkFixedBlockStreamAllocator_getMaxBytesUsed {
-struct UnkObject {
+struct hkFixedBlockStreamAllocator {
     uint8_t unk00[0x58];
-    int unk58;
-    int unk5c;
+    int m_capacity;
+    int m_minFreeListSize;
 };
 
-uint64_t hkFixedBlockStreamAllocator_getMaxBytesUsed(UnkObject* obj)
+uint64_t hkFixedBlockStreamAllocator_getMaxBytesUsed(hkFixedBlockStreamAllocator* obj)
 {
-    return (uint64_t)(uint32_t)(obj->unk58 - obj->unk5c) << 12;
+    return (uint64_t)(uint32_t)(obj->m_capacity - obj->m_minFreeListSize) << 12;
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_getMaxBytesUsed
 
@@ -246,39 +246,39 @@ void hkFixedBlockStreamAllocator_clear(int64_t self)
 
 // @f4 0x1419bf370
 namespace ns_hkFixedBlockStreamAllocator_freeAllRemainingAllocations {
-struct Object {
+struct hkFixedBlockStreamAllocator {
     char pad00[0x50];
-    uint32_t field50;
-    uint32_t field54;
-    uint32_t field58;
+    uint32_t m_freeList_m_size;
+    uint32_t m_freeList_m_capacityAndFlags;
+    uint32_t m_capacity;
 };
 
-void hkFixedBlockStreamAllocator_rebuildFreelist(Object* object);
+void hkFixedBlockStreamAllocator_rebuildFreelist(hkFixedBlockStreamAllocator* object);
 
-void hkFixedBlockStreamAllocator_freeAllRemainingAllocations(Object* object)
+void hkFixedBlockStreamAllocator_freeAllRemainingAllocations(hkFixedBlockStreamAllocator* object)
 {
-    uint32_t value = object->field58;
-    if (object->field50 != value)
+    uint32_t value = object->m_capacity;
+    if (object->m_freeList_m_size != value)
         hkFixedBlockStreamAllocator_rebuildFreelist(object);
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_freeAllRemainingAllocations
 
 // @f4 0x1419bf390
 namespace ns_hkFixedBlockStreamAllocator_ctor {
-struct Object;
+struct hkFixedBlockStreamAllocator;
 
-struct Object
+struct hkFixedBlockStreamAllocator
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x2f];
-    void* m40; // +0x40
-    void* m48; // +0x48
-    int m50; // +0x50
-    unsigned int m54; // +0x54
-    int m58; // +0x58
+    void* m_blocks; // +0x40
+    void* m_freeList_m_data; // +0x48
+    int m_freeList_m_size; // +0x50
+    unsigned int m_freeList_m_capacityAndFlags; // +0x54
+    int m_capacity; // +0x58
     uint8_t pad5c[0x4];
     unsigned short m60; // +0x60
 };
@@ -287,17 +287,17 @@ extern unsigned char hkFixedBlockStreamAllocator_vftable[];
 void hkCriticalSection_ctor(void*, int);
 void hkFixedBlockStreamAllocator_init(void*, int);
 
-void* hkFixedBlockStreamAllocator_ctor(Object* apArg1, int apArg2)
+void* hkFixedBlockStreamAllocator_ctor(hkFixedBlockStreamAllocator* apArg1, int apArg2)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkFixedBlockStreamAllocator_vftable;
     hkCriticalSection_ctor(&apArg1->m10, 0xfa0);
-    apArg1->m54 = 0x80000000;
-    apArg1->m48 = 0;
-    apArg1->m50 = 0;
-    apArg1->m58 = 0;
+    apArg1->m_freeList_m_capacityAndFlags = 0x80000000;
+    apArg1->m_freeList_m_data = 0;
+    apArg1->m_freeList_m_size = 0;
+    apArg1->m_capacity = 0;
     apArg1->m60 = 0;
-    apArg1->m40 = 0;
+    apArg1->m_blocks = 0;
     if (apArg2 != 0)
     {
         hkFixedBlockStreamAllocator_init(apArg1, apArg2);
@@ -308,18 +308,18 @@ void* hkFixedBlockStreamAllocator_ctor(Object* apArg1, int apArg2)
 
 // @f4 0x1419bf400
 namespace ns_hkFixedBlockStreamAllocator_dtor {
-struct Object;
+struct hkFixedBlockStreamAllocator;
 struct Object2;
 
-struct Object
+struct hkFixedBlockStreamAllocator
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
     unsigned char m10; // +0x10
     uint8_t pad11[0x37];
-    void* m48; // +0x48
-    int m50; // +0x50
-    int m54; // +0x54
+    void* m_freeList_m_data; // +0x48
+    int m_freeList_m_size; // +0x50
+    int m_freeList_m_capacityAndFlags; // +0x54
 };
 
 struct Object2
@@ -335,20 +335,20 @@ extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkFixedBlockStreamAllocator_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
-void hkFixedBlockStreamAllocator_clear(Object*);
+void hkFixedBlockStreamAllocator_clear(hkFixedBlockStreamAllocator*);
 
-void* hkFixedBlockStreamAllocator_dtor(Object* apArg1)
+void* hkFixedBlockStreamAllocator_dtor(hkFixedBlockStreamAllocator* apArg1)
 {
     apArg1->m0 = hkFixedBlockStreamAllocator_vftable;
     hkFixedBlockStreamAllocator_clear(apArg1);
-    int value2 = apArg1->m54;
-    apArg1->m50 = 0;
+    int value2 = apArg1->m_freeList_m_capacityAndFlags;
+    apArg1->m_freeList_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m48, (value2 & 0x3fffffff) * 8);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_freeList_m_data, (value2 & 0x3fffffff) * 8);
     }
-    apArg1->m48 = 0;
-    apArg1->m54 = 0x80000000;
+    apArg1->m_freeList_m_data = 0;
+    apArg1->m_freeList_m_capacityAndFlags = 0x80000000;
     DeleteCriticalSection(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

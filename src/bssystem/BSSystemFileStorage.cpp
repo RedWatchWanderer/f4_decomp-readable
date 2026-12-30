@@ -79,25 +79,25 @@ BSSystemFileStorage::BSSystemFileStorage(const char* path, uint32_t accessMode, 
 
 // @f4 0x141b62ae0
 namespace ns_BSSystemFileStorage_dtor {
-struct Member20
+struct BSSystemFile
 {
 	char data[0x8];
 };
 
-struct Object
+struct BSSystemFileStorage
 {
 	void** pVtable;
 	char pad08[0x18];
-	Member20 k20;
+	BSSystemFile TheFile;
 };
 extern void* BSSystemFileStorage_vftable[];
 void BSSystemFile_dtor(void* apThis);
-void BSStorage_dtor(Object* apThis);
+void BSStorage_dtor(BSSystemFileStorage* apThis);
 
-void BSSystemFileStorage_dtor(Object* apThis)
+void BSSystemFileStorage_dtor(BSSystemFileStorage* apThis)
 {
 	apThis->pVtable = BSSystemFileStorage_vftable;
-	BSSystemFile_dtor(&apThis->k20);
+	BSSystemFile_dtor(&apThis->TheFile);
 	BSStorage_dtor(apThis);
 }
 }   // namespace ns_BSSystemFileStorage_dtor
@@ -105,47 +105,47 @@ void BSSystemFileStorage_dtor(Object* apThis)
 // @f4 0x141b62b10
 namespace ns_BSSystemFileStorage_IsGood {
 // src: reasoned layout from this function
-struct Object {
+struct BSSystemFileStorage {
     char unk00[0x20];
-    unsigned int count;  // 20
+    unsigned int TheFile_uiFlags;  // 20
     char unk24[0xe];
-    bool active;         // 32
+    bool FileIsGood;         // 32
 };
 
 // src: reasoned; true when active and the 30-bit count is zero. Name unknown.
-bool BSSystemFileStorage_IsGood(const Object* object)
+bool BSSystemFileStorage_IsGood(const BSSystemFileStorage* object)
 {
-    return object->active && (object->count & 0x3fffffff) == 0;
+    return object->FileIsGood && (object->TheFile_uiFlags & 0x3fffffff) == 0;
 }
 }   // namespace ns_BSSystemFileStorage_IsGood
 
 // @f4 0x141b62b30
 namespace ns_BSSystemFileStorage_GetSize {
-struct Object
+struct BSSystemFileStorage
 {
     uint8_t unknown000[0x20];
-    uint32_t unknown020;
+    uint32_t TheFile_uiFlags;
     uint8_t unknown024[0xe];
-    uint8_t unknown032;
+    uint8_t FileIsGood;
 };
 
 extern "C" uint32_t BSSystemFile_DoGetSize(uint32_t* flags, uint64_t* result);
 
-uint64_t BSSystemFileStorage_GetSize(Object* object)
+uint64_t BSSystemFileStorage_GetSize(BSSystemFileStorage* object)
 {
     uint64_t result = 0;
-    if (object->unknown032 != 0)
+    if (object->FileIsGood != 0)
     {
-        uint32_t value = BSSystemFile_DoGetSize(&object->unknown020, &result);
-        object->unknown020 &= 0x80000000;
-        object->unknown020 |= value;
+        uint32_t value = BSSystemFile_DoGetSize(&object->TheFile_uiFlags, &result);
+        object->TheFile_uiFlags &= 0x80000000;
+        object->TheFile_uiFlags |= value;
         if (value == 0)
         {
-            object->unknown032 = 1;
+            object->FileIsGood = 1;
             return result;
         }
     }
-    object->unknown032 = 0;
+    object->FileIsGood = 0;
     return result;
 }
 }   // namespace ns_BSSystemFileStorage_GetSize
@@ -154,34 +154,34 @@ uint64_t BSSystemFileStorage_GetSize(Object* object)
 namespace ns_BSSystemFileStorage_GetPosition {
 enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
 
-struct ArrayHdr {
+struct BSSystemFile {
     int capacityAndFlags;
 };
 
-struct Storage {
+struct BSSystemFileStorage {
     char pad0[0x20];
-    ArrayHdr hdr;
+    BSSystemFile TheFile;
     char pad[0xe];
-    bool active;
+    bool FileIsGood;
 
     void* BSSystemFileStorage_GetPosition();
 };
 
-uint32_t BSSystemFile_DoSeek(ArrayHdr* array, int a, int b, void** out);
+uint32_t BSSystemFile_DoSeek(BSSystemFile* array, int a, int b, void** out);
 
-void* Storage::BSSystemFileStorage_GetPosition()
+void* BSSystemFileStorage::BSSystemFileStorage_GetPosition()
 {
     void* out = 0;
-    if (active) {
-        uint32_t n = BSSystemFile_DoSeek(&hdr, 0, 1, &out);
-        hdr.capacityAndFlags &= DONT_DEALLOCATE_FLAG;
-        hdr.capacityAndFlags |= n;
+    if (FileIsGood) {
+        uint32_t n = BSSystemFile_DoSeek(&TheFile, 0, 1, &out);
+        TheFile.capacityAndFlags &= DONT_DEALLOCATE_FLAG;
+        TheFile.capacityAndFlags |= n;
         if (n == 0) {
-            active = true;
+            FileIsGood = true;
             return out;
         }
     }
-    active = false;
+    FileIsGood = false;
     return out;
 }
 }   // namespace ns_BSSystemFileStorage_GetPosition

@@ -2696,13 +2696,13 @@ void TESObjectREFR::ForEachLocRefType(LocRefFunctor* functor) {
 
 // @f4 0x140386890
 namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_EnableParentData_NoOpPreviousValueFunctor {
-struct ValT { uint32_t a; uint8_t b; ValT(const ValT& o) : a(o.a), b(o.b) {} ValT& operator=(const ValT& o) { a = o.a; b = o.b; return *this; } };
+struct EnableParentData { uint32_t a; uint8_t b; EnableParentData(const EnableParentData& o) : a(o.a), b(o.b) {} EnableParentData& operator=(const EnableParentData& o) { a = o.a; b = o.b; return *this; } };
 
 struct ScatterEntry {
     uint32_t key;
-    ValT value;
+    EnableParentData value;
     ScatterEntry* next;
-    ScatterEntry(const uint32_t& newKey, const ValT& newValue, ScatterEntry* nextEntry)
+    ScatterEntry(const uint32_t& newKey, const EnableParentData& newValue, ScatterEntry* nextEntry)
         : key(newKey), value(newValue), next(nextEntry) {}
 };
 
@@ -2716,11 +2716,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const ValT* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const EnableParentData* value);
 };
 
 // src: PC_PDB_2019 0x140386890
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const ValT* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const EnableParentData* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];

@@ -140,14 +140,14 @@ public:
   virtual void calcSize();
   virtual void ApplyTransform(const hkTransformf &arTransform, void *apArg) const;
 };
-struct BodyHolder {
+struct NiAVObject {
   unsigned char bodyState[0x70];
   NiTransform transform;
 };
 class bhkNPCollisionObject {
 public:
   unsigned char collisionState[0x10];
-  BodyHolder *body;
+  NiAVObject *body;
   const hknpShape *GetShape() const;
 };
 // The reference supplies the receiver and the transform is an output parameter.
@@ -168,7 +168,7 @@ lambda_4a399da025e423ff516b92432ed4f5c3::operator()(const bhkNPCollisionObject *
   if (apColObj) {
     const hknpShape *shape = apColObj->GetShape();
     if (shape) {
-      const BodyHolder *body = apColObj->body;
+      const NiAVObject *body = apColObj->body;
       NiTransform refrTransf;
       NiTransform refrTransfInv;
       refrTransf.m_fScale = 1.0f;

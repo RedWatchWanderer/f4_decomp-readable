@@ -313,25 +313,25 @@ bool NiLookAtInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, NiQu
 
 // @f4 0x141c3f3a0
 namespace ns_NiLookAtInterpolator_GetActiveTimeRangeImpl {
-struct BoundObject {
+struct NiInterpolator {
     virtual void unk00();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Owner {
+struct NiLookAtInterpolator {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_pkLookAt;
+    uint64_t m_kLookAtName;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    BoundObject* bounds[3];
+    NiInterpolator* bounds[3];
 };
 
 static inline float MinValue(float first, float second)
@@ -339,20 +339,20 @@ static inline float MinValue(float first, float second)
     return second < first ? second : first;
 }
 
-void NiInterpolator_GetActiveTimeRange(BoundObject* bound, float* minimum, float* maximum, uint32_t flags);
+void NiInterpolator_GetActiveTimeRange(NiInterpolator* bound, float* minimum, float* maximum, uint32_t flags);
 
-void NiLookAtInterpolator_GetActiveTimeRangeImpl(Owner* owner, float* minimum, float* maximum)
+void NiLookAtInterpolator_GetActiveTimeRangeImpl(NiLookAtInterpolator* owner, float* minimum, float* maximum)
 {
     *minimum = 3.402823466e38f;
     *maximum = -3.402823466e38f;
 
-    BoundObject** current = owner->bounds;
-    BoundObject** end = current + 3;
+    NiInterpolator** current = owner->bounds;
+    NiInterpolator** end = current + 3;
 
     while (current != end) {
-        BoundObject* bound = *current;
+        NiInterpolator* bound = *current;
         if (bound) {
-            _InterlockedIncrement(&bound->refCount);
+            _InterlockedIncrement(&bound->m_uiRefCount);
 
             float localMin = 0.0f;
             float localMax = 0.0f;
@@ -361,7 +361,7 @@ void NiLookAtInterpolator_GetActiveTimeRangeImpl(Owner* owner, float* minimum, f
             *minimum = MinValue(*minimum, localMin);
             *maximum = localMax > *maximum ? localMax : *maximum;
 
-            long count0 = _InterlockedDecrement(&bound->refCount);
+            long count0 = _InterlockedDecrement(&bound->m_uiRefCount);
             if (count0 == 0)
                 bound->DeleteThis();
         }

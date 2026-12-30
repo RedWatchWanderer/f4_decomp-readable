@@ -230,7 +230,7 @@ public:
 
 class TESClimate;
 
-struct WeatherList
+struct TESWeatherList
 {
     void TESWeatherList_LoadWeatherListChunk(TESFile* file, TESClimate* climate);      // loads WLST
 
@@ -259,7 +259,7 @@ public:
     bool Load(TESFile* file);
 
     TESModel m_skyModel;            // 20
-    WeatherList m_weathers;         // 50
+    TESWeatherList m_weathers;         // 50
     TESTexture m_textures[2];       // 60 sun, glare
     ClimateTiming m_timing;         // 80
 };

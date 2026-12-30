@@ -95,14 +95,14 @@ extern const void* const hkxVertexAnimation_vftable[];
 
 extern "C" void hkxVertexBuffer_ctor(void* self, hkFinishLoadedObjectFlag flag);
 
-struct LocalHkxVertexAnimation
+struct hkxVertexAnimation
 {
     const void* m_vtable;
     uint8_t m_pad[0x10];
     uint8_t m_vertData[0x88];
 };
 
-void* hkxVertexAnimation_ctor(LocalHkxVertexAnimation* self, hkFinishLoadedObjectFlag flag)
+void* hkxVertexAnimation_ctor(hkxVertexAnimation* self, hkFinishLoadedObjectFlag flag)
 {
     self->m_vtable = hkxVertexAnimation_vftable;
     hkxVertexBuffer_ctor(&self->m_vertData, flag);
@@ -197,10 +197,10 @@ void hkArray_hkxVertexAnimation_UsageMap_hkContainerHeapAllocator_dtor(ValueBuff
 
 // @f4 0x141a98ba0
 namespace ns_hkxVertexAnimation_dtor {
-struct Object;
+struct hkxVertexAnimation;
 struct Object2;
 
-struct Object
+struct hkxVertexAnimation
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -210,12 +210,12 @@ struct Object
     uint8_t pad29[0x67];
     unsigned char m90; // +0x90
     uint8_t pad91[0xf];
-    void* ma0; // +0xa0
-    int ma8; // +0xa8
-    int mac; // +0xac
-    void* mb0; // +0xb0
-    int mb8; // +0xb8
-    int mbc; // +0xbc
+    void* m_vertexIndexMap_m_data; // +0xa0
+    int m_vertexIndexMap_m_size; // +0xa8
+    int m_vertexIndexMap_m_capacityAndFlags; // +0xac
+    void* m_componentMap_m_data; // +0xb0
+    int m_componentMap_m_size; // +0xb8
+    int m_componentMap_m_capacityAndFlags; // +0xbc
 };
 
 struct Object2
@@ -232,24 +232,24 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkxVertexBuffer_VertexData_dtor(void*);
 void hkxVertexDescription_dtor(void*);
 
-void* hkxVertexAnimation_dtor(Object* apArg1)
+void* hkxVertexAnimation_dtor(hkxVertexAnimation* apArg1)
 {
-    int value = apArg1->mbc;
-    apArg1->mb8 = 0;
+    int value = apArg1->m_componentMap_m_capacityAndFlags;
+    apArg1->m_componentMap_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->mb0, (value & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_componentMap_m_data, (value & 0x3fffffff) * 4);
     }
-    apArg1->mb0 = 0;
-    apArg1->mbc = 0x80000000;
-    int value2 = (&apArg1->mac)[0];
-    apArg1->ma8 = 0;
+    apArg1->m_componentMap_m_data = 0;
+    apArg1->m_componentMap_m_capacityAndFlags = 0x80000000;
+    int value2 = (&apArg1->m_vertexIndexMap_m_capacityAndFlags)[0];
+    apArg1->m_vertexIndexMap_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->ma0, (value2 & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_vertexIndexMap_m_data, (value2 & 0x3fffffff) * 4);
     }
-    apArg1->ma0 = 0;
-    apArg1->mac = 0x80000000;
+    apArg1->m_vertexIndexMap_m_data = 0;
+    apArg1->m_vertexIndexMap_m_capacityAndFlags = 0x80000000;
     hkxVertexDescription_dtor(&apArg1->m90);
     hkxVertexBuffer_VertexData_dtor(&apArg1->m28);
     apArg1->m18 = hkBaseObject_vftable;
@@ -260,9 +260,9 @@ void* hkxVertexAnimation_dtor(Object* apArg1)
 
 // @f4 0x141a98c70
 namespace ns_hkxVertexBuffer_dtor {
-struct Object;
+struct hkxVertexBuffer;
 
-struct Object
+struct hkxVertexBuffer
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -275,7 +275,7 @@ extern unsigned char hkBaseObject_vftable[];
 void hkxVertexBuffer_VertexData_dtor(void*);
 void hkxVertexDescription_dtor(void*);
 
-void* hkxVertexBuffer_dtor(Object* apArg1)
+void* hkxVertexBuffer_dtor(hkxVertexBuffer* apArg1)
 {
     hkxVertexDescription_dtor(&apArg1->m78);
     hkxVertexBuffer_VertexData_dtor(&apArg1->m10);

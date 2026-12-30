@@ -9,10 +9,10 @@
 
 // @f4 0x141c371c0
 namespace ns_NiBSplineCompFloatInterpolator_CopyMembers {
-struct Object;
+struct NiBSplineCompFloatInterpolator;
 struct Arg1;
 
-struct Object
+struct NiBSplineCompFloatInterpolator
 {
 	char pad00[0x38];
 	unsigned int u38;
@@ -28,7 +28,7 @@ struct Arg1
 
 void NiBSplineFloatInterpolator_CopyMembers();
 
-void NiBSplineCompFloatInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiBSplineCompFloatInterpolator_CopyMembers(NiBSplineCompFloatInterpolator* apThis, Arg1* apArg1)
 {
 	NiBSplineFloatInterpolator_CopyMembers();
 	apArg1->u38 = apThis->u38;
@@ -40,38 +40,38 @@ void NiBSplineCompFloatInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x141c37200
 namespace ns_NiBSplineCompFloatInterpolator_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 8-byte field at +0x38.  src: reasoned name
-struct Record {
+struct NiBSplineCompFloatInterpolator {
     char unknown000[0x38];
-    uint64_t value;
+    uint64_t m_afCompScalars;
 
-    void NiBSplineCompFloatInterpolator_LoadBinary(File* file);
+    void NiBSplineCompFloatInterpolator_LoadBinary(NiStream* file);
 };
 
-void NiBSplineFloatInterpolator_LoadBinary(Record* record, File* file);
+void NiBSplineFloatInterpolator_LoadBinary(NiBSplineCompFloatInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiBSplineCompFloatInterpolator_LoadBinary(File* file)
+void NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_LoadBinary(NiStream* file)
 {
     NiBSplineFloatInterpolator_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 8);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_afCompScalars, 8);
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_LoadBinary
 
@@ -96,7 +96,7 @@ bool NiBSplineCompFloatInterpolator_RegisterStreamables()
 // @f4 0x141c37280
 namespace ns_NiBSplineCompFloatInterpolator_SaveBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -104,70 +104,70 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 // A record with a 8-byte field at +0x38.  src: reasoned name
-struct Record {
+struct NiBSplineCompFloatInterpolator {
     char unknown000[0x38];
-    uint64_t value;
+    uint64_t m_afCompScalars;
 
-    void NiBSplineCompFloatInterpolator_SaveBinary(File* file);
+    void NiBSplineCompFloatInterpolator_SaveBinary(NiStream* file);
 };
 
-void NiBSplineFloatInterpolator_SaveBinary(Record* record, File* file);
+void NiBSplineFloatInterpolator_SaveBinary(NiBSplineCompFloatInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiBSplineCompFloatInterpolator_SaveBinary(File* file)
+void NiBSplineCompFloatInterpolator::NiBSplineCompFloatInterpolator_SaveBinary(NiStream* file)
 {
     NiBSplineFloatInterpolator_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 8);
+    NiBinaryStream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_afCompScalars, 8);
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_SaveBinary
 
 // @f4 0x141c373f0
 namespace ns_NiBSplineCompFloatInterpolator_ctor_NiBSplineData {
-struct Object
+struct NiBSplineCompFloatInterpolator
 {
 	void** pVtable;
 	char pad08[0x30];
-	unsigned __int64 u38;
+	unsigned __int64 m_afCompScalars;
 };
-void NiBSplineFloatInterpolator_ctor_NiBSplineData(Object* apThis);
+void NiBSplineFloatInterpolator_ctor_NiBSplineData(NiBSplineCompFloatInterpolator* apThis);
 extern void* NiBSplineCompFloatInterpolator_vftable[];
 
-Object* NiBSplineCompFloatInterpolator_ctor_NiBSplineData(Object* apThis)
+NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator_ctor_NiBSplineData(NiBSplineCompFloatInterpolator* apThis)
 {
 	NiBSplineFloatInterpolator_ctor_NiBSplineData(apThis);
 	apThis->pVtable = NiBSplineCompFloatInterpolator_vftable;
-	apThis->u38 = 0x7f7fffff7f7fffff;
+	apThis->m_afCompScalars = 0x7f7fffff7f7fffff;
 	return apThis;
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_ctor_NiBSplineData
 
 // @f4 0x141c37430
 namespace ns_NiBSplineCompFloatInterpolator_ctor_float {
-struct Object
+struct NiBSplineCompFloatInterpolator
 {
 	void** pVtable;
 	char pad08[0x30];
-	unsigned __int64 u38;
+	unsigned __int64 m_afCompScalars;
 };
-void NiBSplineFloatInterpolator_ctor_float(Object* apThis);
+void NiBSplineFloatInterpolator_ctor_float(NiBSplineCompFloatInterpolator* apThis);
 extern void* NiBSplineCompFloatInterpolator_vftable[];
 
-Object* NiBSplineCompFloatInterpolator_ctor_float(Object* apThis)
+NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator_ctor_float(NiBSplineCompFloatInterpolator* apThis)
 {
 	NiBSplineFloatInterpolator_ctor_float(apThis);
 	apThis->pVtable = NiBSplineCompFloatInterpolator_vftable;
-	apThis->u38 = 0x7f7fffff7f7fffff;
+	apThis->m_afCompScalars = 0x7f7fffff7f7fffff;
 	return apThis;
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_ctor_float

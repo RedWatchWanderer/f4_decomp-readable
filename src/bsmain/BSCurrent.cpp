@@ -612,13 +612,13 @@ extern "C" uint32_t BSCurrent_Action_Size;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct ActionArray {
     void* data;
     uint32_t unk08;
     uint32_t unk0c;
 };
 
-extern "C" Cls* BSCurrent_ActionArray_ctor(Cls* self, uint32_t count)
+extern "C" ActionArray* BSCurrent_ActionArray_ctor(ActionArray* self, uint32_t count)
 {
     self->data = nullptr;
     uint32_t total = BSCurrent_Action_Size + count;
@@ -675,14 +675,14 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-struct AlignedBuffer
+struct ActionArray
 {
     void* allocation;
 
     void BSCurrent_ActionArray_dtor();
 };
 
-void AlignedBuffer::BSCurrent_ActionArray_dtor()
+void ActionArray::BSCurrent_ActionArray_dtor()
 {
     void* buffer = allocation;
     if (buffer)

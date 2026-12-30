@@ -734,12 +734,12 @@ inline hkMemoryAllocator& getAllocator()
     return hkContainerTempAllocator_s_alloc;
 }
 
-struct Element {
+struct AabbInt {
     char bytes[0x20];
 };
 
 struct Array {
-    Element* m_data;   // 00
+    AabbInt* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
 };
@@ -752,11 +752,11 @@ Array* hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_ctor(Array* array, 
     array->m_size = 0;
     array->m_capacityAndFlags = 0x80000000;
     int size = n;
-    Element* data = 0;
+    AabbInt* data = 0;
     if (n) {
-        int numBytes = n * (int)sizeof(Element);
-        data = (Element*)getAllocator().bufAlloc(numBytes);
-        n = numBytes / (int)sizeof(Element);
+        int numBytes = n * (int)sizeof(AabbInt);
+        data = (AabbInt*)getAllocator().bufAlloc(numBytes);
+        n = numBytes / (int)sizeof(AabbInt);
     }
     array->m_size = size;
     array->m_data = data;

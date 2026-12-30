@@ -77,7 +77,7 @@ Result* Scaleform_Render_Rect_long_ctor(Result* out, Pair* a, Pair* b)
 
 // @f4 0x1423fb4f0
 namespace ns_Scaleform_Render_ImageSwizzlerContext_ctor {
-struct Obj {
+struct ImageSwizzlerContext {
     void* unk00;
     void* unk08;
     void* unk10;
@@ -87,7 +87,7 @@ struct Obj {
     void* unk28;
 };
 
-extern "C" Obj* Scaleform_Render_ImageSwizzlerContext_ctor(Obj* self, void* swizzler, void* d)
+extern "C" ImageSwizzlerContext* Scaleform_Render_ImageSwizzlerContext_ctor(ImageSwizzlerContext* self, void* swizzler, void* d)
 {
     self->unk00 = swizzler;
     self->unk10 = d;
@@ -96,7 +96,7 @@ extern "C" Obj* Scaleform_Render_ImageSwizzlerContext_ctor(Obj* self, void* swiz
     self->unk20 = nullptr;
     self->unk28 = nullptr;
     void** vtable = *reinterpret_cast<void***>(swizzler);
-    typedef void (*VFunc)(void*, Obj*);
+    typedef void (*VFunc)(void*, ImageSwizzlerContext*);
     VFunc func = reinterpret_cast<VFunc>(vtable[1]);
     func(swizzler, self);
     return self;
@@ -133,28 +133,28 @@ struct Writer
     virtual void Cell(Ctx* ctx, uint32_t col, uint32_t value);
 };
 
-struct Dims
+struct ImagePlane
 {
     uint32_t cols;                    // 0x00
     uint32_t rows;                    // 0x04
 };
 
-struct Grid
+struct ImageData
 {
     char pad00[0x10];
-    Dims* dims;             // 0x10
+    ImagePlane* dims;             // 0x10
 };
 
 struct Ctx
 {
     Writer* writer;         // 0x00
     void* a;                          // 0x08
-    Grid* grid;             // 0x10
+    ImageData* grid;             // 0x10
     uint32_t n;                       // 0x18
     void* b;                          // 0x20
     void* c;                          // 0x28
 
-    Ctx(Writer* w, Grid* g) throw() : writer(w), a(0), grid(g), n(0), b(0), c(0) {}
+    Ctx(Writer* w, ImageData* g) throw() : writer(w), a(0), grid(g), n(0), b(0), c(0) {}
 };
 
 struct Provider
@@ -177,7 +177,7 @@ struct Provider
     virtual Writer* GetWriter();
 };
 
-struct Source
+struct HAL
 {
     virtual void v0();
     virtual void v1();
@@ -243,26 +243,26 @@ struct Source
     virtual Provider* GetProvider();
 };
 
-struct Holder
+struct DICommandContext
 {
     char pad00[8];
-    Source* source;         // 0x08
+    HAL* source;         // 0x08
 };
 
-struct Self
+struct DICommand_Clear
 {
     char pad00[0x10];
-    uint32_t value;                   // 0x10
+    uint32_t FillColor;                   // 0x10
 
-    void Scaleform_Render_DICommand_Clear_ExecuteSW(Holder* holder, Grid* grid);
+    void Scaleform_Render_DICommand_Clear_ExecuteSW(DICommandContext* holder, ImageData* grid);
 };
 
-void Self::Scaleform_Render_DICommand_Clear_ExecuteSW(Holder* holder, Grid* grid)
+void DICommand_Clear::Scaleform_Render_DICommand_Clear_ExecuteSW(DICommandContext* holder, ImageData* grid)
 {
     Writer* writer = holder->source->GetProvider()->GetWriter();
     Ctx ctx(writer, grid);
     writer->Begin(&ctx);
-    uint32_t v = value;
+    uint32_t v = FillColor;
     for (uint32_t row = 0; row < grid->dims->rows; ++row)
     {
         ctx.writer->Row(&ctx, row);
@@ -1338,21 +1338,21 @@ void Scaleform_Render_DICommand_GetPixel32_ExecuteSW(DrawOperation* operation, c
 
 // @f4 0x1423fd340
 namespace ns_Scaleform_Render_DICommand_GetPixels_ExecuteSW {
-struct Object;
-struct Object2;
+struct DICommandContext;
+struct HAL;
 struct Object3;
 struct Object4;
-struct Object5;
+struct DICommand_GetPixels;
 struct Object6;
-struct Object7;
+struct DIPixelProvider;
 
-struct Object
+struct DICommandContext
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    HAL* m8; // +0x8
 };
 
-struct Object2
+struct HAL
 {
     virtual void vf0();
     virtual void vf1();
@@ -1415,7 +1415,7 @@ struct Object2
     virtual void vf58();
     virtual void vf59();
     virtual void vf60();
-    virtual Object3* vf61(Object*, void*);
+    virtual Object3* vf61(DICommandContext*, void*);
 };
 
 struct Object3
@@ -1444,14 +1444,14 @@ struct Object4
     virtual void* vf1(void*);
 };
 
-struct Object5
+struct DICommand_GetPixels
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
-    int m14; // +0x14
+    int SourceRect_x1; // +0x10
+    int SourceRect_y1; // +0x14
     int m18; // +0x18
-    int m1c; // +0x1c
-    Object7* m20; // +0x20
+    int SourceRect_y2; // +0x1c
+    DIPixelProvider* m20; // +0x20
 };
 
 struct Object6
@@ -1464,7 +1464,7 @@ struct Object6
     virtual void* vf5(void*, void*, int);
 };
 
-struct Object7
+struct DIPixelProvider
 {
     virtual void vf0();
     virtual void vf1();
@@ -1484,7 +1484,7 @@ struct StackObj20
 };
 
 
-void Scaleform_Render_DICommand_GetPixels_ExecuteSW(Object5* apArg1, Object* apArg2, void* apArg3)
+void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1, DICommandContext* apArg2, void* apArg3)
 {
     StackObj20 tmp;
     int tmp2;
@@ -1498,16 +1498,16 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(Object5* apArg1, Object* apA
     tmp.m0 = (Object6*)result2;
     result2->vf1(&tmp);
     unsigned __int64 value11 = (unsigned __int64)apArg3;
-    int value12 = apArg1->m14;
-    if (apArg1->m14 < apArg1->m1c)
+    int value12 = apArg1->SourceRect_y1;
+    if (apArg1->SourceRect_y1 < apArg1->SourceRect_y2)
     {
-        int value4 = apArg1->m14;
+        int value4 = apArg1->SourceRect_y1;
         int cur = value4;
         int cur2;
         do
         {
             tmp.m0->vf2(&tmp, cur);
-            int value7 = apArg1->m10;
+            int value7 = apArg1->SourceRect_x1;
             cur2 = value7;
             while ((cur2) < apArg1->m18)
             {
@@ -1516,7 +1516,7 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(Object5* apArg1, Object* apA
                 cur2 = cur2 + 1;
             }
             cur = cur + 1;
-        } while ((cur) < apArg1->m1c);
+        } while ((cur) < apArg1->SourceRect_y2);
         value11 = cur2;
         value12 = cur;
     }
@@ -3058,7 +3058,7 @@ struct Format {
 };
 
 // Only slot 0x1e8 / 8 = 61 is used: it returns the pixel format.
-struct ImageObject {
+struct HAL {
     virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
     virtual void v020(); virtual void v028(); virtual void v030(); virtual void v038();
     virtual void v040(); virtual void v048(); virtual void v050(); virtual void v058();
@@ -3078,31 +3078,31 @@ struct ImageObject {
     virtual Format* GetFormat();
 };
 
-struct ImageHolder {
-    void* vtable;
-    ImageObject* image;
+struct DICommandContext {
+    void* pR2D;
+    HAL* image;
 };
 
 // A source of colours read one after another.
-struct ColorSource {
+struct DIPixelProvider {
     virtual void v00();
     virtual size_t GetCount();
     virtual uint32_t Next();
 };
 
-struct RegionFill {
+struct DICommand_SetPixels {
     uint8_t pad[0x10];
-    int left;
-    int top;
-    int right;
-    int bottom;
-    ColorSource* source;
-    bool* result;
+    int DestRect_x1;
+    int DestRect_y1;
+    int DestRect_x2;
+    int DestRect_y2;
+    DIPixelProvider* Provider;
+    bool* Result;
 };
 
 // Fills the rectangle [left,right) x [top,bottom) of the image row by row with colours from the source; the result
 // flag is cleared when the source runs out before the rectangle is full and set otherwise.
-void Scaleform_Render_DICommand_SetPixels_ExecuteSW(RegionFill* fill, ImageHolder* holder, void* image)
+void Scaleform_Render_DICommand_SetPixels_ExecuteSW(DICommand_SetPixels* fill, DICommandContext* holder, void* image)
 {
     PixelAccess access;
     access.writer = holder->image->GetFormat()->GetWriter();
@@ -3113,21 +3113,21 @@ void Scaleform_Render_DICommand_SetPixels_ExecuteSW(RegionFill* fill, ImageHolde
     access.extra = 0;
     access.writer->Begin(&access);
     uint32_t index = 0;
-    for (int y = fill->top; y < fill->bottom; ++y) {
+    for (int y = fill->DestRect_y1; y < fill->DestRect_y2; ++y) {
         access.writer->SetRow(&access, y);
-        for (int x = fill->left; x < fill->right; ++x) {
-            if (index >= fill->source->GetCount()) {
-                if (fill->result)
-                    *fill->result = false;
+        for (int x = fill->DestRect_x1; x < fill->DestRect_x2; ++x) {
+            if (index >= fill->Provider->GetCount()) {
+                if (fill->Result)
+                    *fill->Result = false;
                 return;
             }
-            uint32_t color = fill->source->Next();
+            uint32_t color = fill->Provider->Next();
             access.writer->SetPixel(&access, x, color);
             ++index;
         }
     }
-    if (fill->result)
-        *fill->result = true;
+    if (fill->Result)
+        *fill->Result = true;
 }
 }   // namespace ns_Scaleform_Render_DICommand_SetPixels_ExecuteSW
 

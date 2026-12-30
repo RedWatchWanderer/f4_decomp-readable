@@ -236,9 +236,9 @@ void* getVtablehkMemoryResourceHandle()
 
 // @f4 0x141de9140
 namespace ns_hkMemoryResourceHandle_ExternalLink_dtor {
-struct Object;
+struct ExternalLink;
 
-struct Object
+struct ExternalLink
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -246,7 +246,7 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void hkMemoryResourceHandle_ExternalLink_dtor(Object* apArg1)
+void hkMemoryResourceHandle_ExternalLink_dtor(ExternalLink* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m8);
     hkStringPtr_dtor(apArg1);

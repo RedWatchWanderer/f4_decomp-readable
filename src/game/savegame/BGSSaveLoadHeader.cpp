@@ -71,7 +71,7 @@ struct AllocationContextScope {
 
 struct SaveLoader;
 struct RecordReader;
-struct LoadedRecord;
+struct BGSSaveLoadFileEntry;
 
 void BGSSaveLoadFile_SeekSet(SaveLoader* loader, int32_t flags);
 void BGSSaveLoadFile_Read(SaveLoader* loader, char* buffer, size_t length);
@@ -83,11 +83,11 @@ void BGSLoadGameBuffer_LoadDataEndian(RecordReader* reader, void* destination, u
 const char* BGSLoadGameBuffer_LoadStringA_char(RecordReader* reader, char* buffer);
 void* TESForm_GetFormByEditorID_char(const char* editorID);
 char* operator_new_array(size_t size);
-void BGSSaveLoadFileEntry_SetPlayerName(LoadedRecord* record, const char* text);
-void BGSSaveLoadFileEntry_SetLocation(LoadedRecord* record, const char* text);
-void BGSSaveLoadFileEntry_SetPlayTime(LoadedRecord* record, const char* text);
-void BGSSaveLoadFileEntry_SetRaceName(LoadedRecord* record, char* name);
-void BGSSaveLoadFileEntry_SetSaveTime(LoadedRecord* record, int32_t first, int32_t second);
+void BGSSaveLoadFileEntry_SetPlayerName(BGSSaveLoadFileEntry* record, const char* text);
+void BGSSaveLoadFileEntry_SetLocation(BGSSaveLoadFileEntry* record, const char* text);
+void BGSSaveLoadFileEntry_SetPlayTime(BGSSaveLoadFileEntry* record, const char* text);
+void BGSSaveLoadFileEntry_SetRaceName(BGSSaveLoadFileEntry* record, char* name);
+void BGSSaveLoadFileEntry_SetSaveTime(BGSSaveLoadFileEntry* record, int32_t first, int32_t second);
 
 struct RecordReader {
     void* stream;
@@ -126,30 +126,30 @@ struct Point2 {
     Point2() : x(0.0f), y(0.0f) {}
 };
 
-struct LoadedRecord {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    int32_t version;    // 0x30
-    int32_t unk34;
-    int32_t unk38;
+struct BGSSaveLoadFileEntry {
+    void* pFileName;
+    uint64_t pPlayerName;
+    uint64_t pPlayerTitle;
+    uint64_t pLocation;
+    uint64_t pPlayTime;
+    uint64_t pRaceName;
+    int32_t iVersion;    // 0x30
+    int32_t uiSaveGameNumber;
+    int32_t iPlayerLevel;
     Point2 offset;      // 0x3c
-    int32_t unk44;
-    int32_t unk48;
-    int32_t unk4C;
-    int32_t unk50;
-    int32_t unk54;
-    int32_t unk58;
-    int32_t unk5C;
-    int32_t unk60;
-    uint8_t unk64;
-    bool invalid;       // 0x65
+    int32_t iScreenshotWidth;
+    int32_t iScreenshotHeight;
+    int32_t iScreenshotOffset;
+    int32_t FileTime_dwLowDateTime;
+    int32_t FileTime_dwHighDateTime;
+    int32_t SaveTime_dwLowDateTime;
+    int32_t SaveTime_dwHighDateTime;
+    int32_t iDeviceID;
+    uint8_t bLoaded;
+    bool bCorrupt;       // 0x65
 };
 
-void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* loader, LoadedRecord* record)
+void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* loader, BGSSaveLoadFileEntry* record)
 {
     AllocationContextScope scope;
     scope.Enter(0x58);
@@ -157,22 +157,22 @@ void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* loader, LoadedRecord* record)
     char header[260] = "";
     BGSSaveLoadFile_Read(loader, header, static_cast<uint32_t>(strlen(pSaveGameHeaderString)));
     if (strcmp(header, pSaveGameHeaderString) != 0) {
-        record->invalid = true;
+        record->bCorrupt = true;
     } else {
         RecordReader reader;
         BGSLoadGameBuffer_ctor(&reader);
         BGSLoadGameBuffer_Load(&reader, loader);
         int32_t version;
         reader.Read(version);
-        record->version = version;
+        record->iVersion = version;
         if (version >= 11) {
             int32_t unk34 = 0;
             reader.Read(unk34);
-            record->unk34 = unk34;
+            record->uiSaveGameNumber = unk34;
             BGSSaveLoadFileEntry_SetPlayerName(record, BGSLoadGameBuffer_LoadStringA_char(&reader, 0));
             int32_t unk38 = 0;
             reader.Read(unk38);
-            record->unk38 = unk38;
+            record->iPlayerLevel = unk38;
             BGSSaveLoadFileEntry_SetLocation(record, BGSLoadGameBuffer_LoadStringA_char(&reader, 0));
             BGSSaveLoadFileEntry_SetPlayTime(record, BGSLoadGameBuffer_LoadStringA_char(&reader, 0));
             NamedForm* form = static_cast<NamedForm*>(TESForm_GetFormByEditorID_char(BGSLoadGameBuffer_LoadStringA_char(&reader, header)));
@@ -201,9 +201,9 @@ void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* loader, LoadedRecord* record)
             pair.second = BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO.second;
             reader.Read(pair.first);
             reader.Read(pair.second);
-            record->unk44 = pair.first;
-            record->unk48 = pair.second;
-            record->unk4C = BGSSaveLoadFile_GetFilePosition(loader);
+            record->iScreenshotWidth = pair.first;
+            record->iScreenshotHeight = pair.second;
+            record->iScreenshotOffset = BGSSaveLoadFile_GetFilePosition(loader);
         }
         BGSLoadGameBuffer_dtor(&reader);
     }
@@ -225,31 +225,31 @@ extern const char* sSaveGameFaceScreenshotName_uValue_str;
 extern const char* sSaveGameScreenshotName_uValue_str;
 
 // A reference-counted texture object.
-struct Texture {
-    virtual ~Texture();
+struct NiTexture {
+    virtual ~NiTexture();
     virtual void DeleteThis();
 
-    long refCount;          // 08
+    long m_uiRefCount;          // 08
     uint32_t unk0c;         // 0c
-    void* unk10;            // 10
+    void* m_kName;            // 10
     void* unk18;            // 18
-    void* unk20;            // 20
-    void* unk28;            // 28
-    void* unk30;            // 30
-    void* rendererTexture;  // 38
+    void* m_pkPrev;            // 20
+    void* m_pkNext;            // 28
+    void* spStream;            // 30
+    void* pRendererTexture;  // 38
 };
 
 // A smart pointer to a texture.
 struct TexturePointer {
-    Texture* object;
+    NiTexture* object;
 
-    TexturePointer& operator=(Texture* texture)
+    TexturePointer& operator=(NiTexture* texture)
     {
-        Texture* old = object;
+        NiTexture* old = object;
         if (old != texture) {
-            _InterlockedIncrement(&texture->refCount);
+            _InterlockedIncrement(&texture->m_uiRefCount);
             object = texture;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+            if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
                 old->DeleteThis();
         }
         return *this;
@@ -264,7 +264,7 @@ void BGSSaveLoadFile_SeekSet(ImageReader* reader, uint32_t level);
 void BGSSaveLoadFile_Read(ImageReader* reader, void* buffer, uint32_t size);
 FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
 void BSFixedString_dtor(FixedString* string);
-Texture* NiTexture_CreateEmpty(const FixedString* name, uint32_t flags, uint32_t extra);
+NiTexture* NiTexture_CreateEmpty(const FixedString* name, uint32_t flags, uint32_t extra);
 void* BSGraphics_Renderer_CreateTextureFromBuffer(RendererTextures* textures, uint32_t width, uint32_t height, const void* pixels, bool a, bool b, uint32_t format, uint32_t usage, bool c);
 
 // Reads one level of an image into scrap memory and wraps it in a new renderer texture.
@@ -276,14 +276,14 @@ void BGSSaveLoadHeader_LoadScreenshot(TexturePointer* out, ImageReader* reader, 
     uint32_t size = width * height * 4;
     void* pixels = ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), size, 8);
     BGSSaveLoadFile_Read(reader, pixels, size);
-    Texture* texture;
+    NiTexture* texture;
     {
         // The texture's name string only lives for the create call.
         FixedString name;
         texture = NiTexture_CreateEmpty(BSFixedString_ctor_char(&name, alternate == 0 ? sSaveGameScreenshotName_uValue_str : sSaveGameFaceScreenshotName_uValue_str), 0, 0);
         BSFixedString_dtor(&name);
     }
-    texture->rendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, pixels, false, false, format, 0x1c, false);
+    texture->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, pixels, false, false, format, 0x1c, false);
     *out = texture;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -403,22 +403,22 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct BGSSaveLoadFileEntry_SetLocation_Struct
+struct BGSSaveLoadFileEntry
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+    uint64_t pFileName;
+    uint64_t pPlayerName;
+    uint64_t pPlayerTitle;
+    void* pLocation;
 };
 
-extern "C" void BGSSaveLoadFileEntry_SetLocation(BGSSaveLoadFileEntry_SetLocation_Struct* self, void* apString)
+extern "C" void BGSSaveLoadFileEntry_SetLocation(BGSSaveLoadFileEntry* self, void* apString)
 {
-    void* old = self->unk18;
+    void* old = self->pLocation;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
-    self->unk18 = apString;
+    self->pLocation = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetLocation
 

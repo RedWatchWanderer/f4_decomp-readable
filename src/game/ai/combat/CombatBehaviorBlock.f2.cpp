@@ -42,7 +42,7 @@ public:
 };
 
 // The current context: the stack that holds it and its entry index (names are guesses).
-struct CombatBehaviorContextRef
+struct ObjectPtr
 {
     CombatBehaviorContextStack* pStack;  // +00
     uint32_t uiIndex;                    // +08
@@ -94,14 +94,14 @@ public:
     uint64_t uiUnknown110;  // meaning unknown
     uint64_t uiUnknown118;  // meaning unknown
     uint64_t uiUnknown120;  // meaning unknown
-    CombatBehaviorContextRef kContext;              // +128
+    ObjectPtr kContext;              // +128
 
     void Ascend();
 
     template <class T>
     T* GetCurrentContext() const
     {
-        CombatBehaviorContextRef kRef = kContext;
+        ObjectPtr kRef = kContext;
         return kRef.Get<T>();
     }
 };

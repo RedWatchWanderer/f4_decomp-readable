@@ -50,12 +50,12 @@ extern "C" void BGSSceneActionTimer_UpdateAction(BGSSceneActionTimer_UpdateActio
 // @f4 0x14059d5e0
 namespace ns_BGSSceneActionTimer_ComputeSeconds {
 // An interpolator keeping its current and target values.  src: reasoned name
-struct Interpolator {
+struct BGSSceneActionTimer {
     uint8_t pad00[0x20];
-    float   current;   // +0x20
-    float   target;    // +0x24
+    float   fSeconds;   // +0x20
+    float   fMinSeconds;    // +0x24
     uint8_t pad28[8];
-    float   output;    // +0x30
+    float   fCurrentSeconds;    // +0x30
 };
 
 // src: reasoned name
@@ -63,12 +63,12 @@ extern "C" float CombatFormulas_GetRandomBetween(float target, float current);
 
 // Seeds the output from the current value and recomputes it when the target
 // differs.  src: reasoned name
-void BGSSceneActionTimer_ComputeSeconds(Interpolator* self)
+void BGSSceneActionTimer_ComputeSeconds(BGSSceneActionTimer* self)
 {
-    float current = self->current;
-    float target = self->target;
-    self->output = current;
+    float current = self->fSeconds;
+    float target = self->fMinSeconds;
+    self->fCurrentSeconds = current;
     if (current != target)
-        self->output = CombatFormulas_GetRandomBetween(target, current);
+        self->fCurrentSeconds = CombatFormulas_GetRandomBetween(target, current);
 }
 }   // namespace ns_BGSSceneActionTimer_ComputeSeconds

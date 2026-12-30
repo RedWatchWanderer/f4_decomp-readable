@@ -7,18 +7,18 @@
 
 // @f4 0x142020580
 namespace ns_hkbCpuUtils_canModifyOnSpu {
-struct Object;
+struct hkbModifier;
 
-struct Object
+struct hkbModifier
 {
     uint8_t pad0[0x43];
-    unsigned char m43; // +0x43
+    unsigned char m_type; // +0x43
 };
 
 
-bool hkbCpuUtils_canModifyOnSpu(Object* apArg1)
+bool hkbCpuUtils_canModifyOnSpu(hkbModifier* apArg1)
 {
-    return (apArg1->m43 < 0x5c);
+    return (apArg1->m_type < 0x5c);
 }
 }   // namespace ns_hkbCpuUtils_canModifyOnSpu
 
@@ -183,20 +183,20 @@ struct hkbGenerator
     uint8_t pad00[0xc8];
 };
 
-struct hkbBehaviorGraphSpuData
+struct hkbBehaviorGraphData
 {
     uint8_t pad00[0x18];
-    int m_numNodes;
+    int m_attributeDefaults_m_size;
     uint8_t pad1c[0xc];
-    int m_numTransitions;
+    int m_variableInfos_m_size;
     uint8_t pad2c[0xc];
-    int m_numStateMachines;
+    int m_characterPropertyInfos_m_size;
 };
 
 struct hkbBehaviorGraph
 {
     hkbGenerator base;
-    hkbBehaviorGraphSpuData* m_spuData;
+    hkbBehaviorGraphData* m_spuData;
 };
 
 class hkbCpuUtils
@@ -209,12 +209,12 @@ public:
 int hkbCpuUtils::computeSpuBytesForBehavior(hkbBehaviorGraph const& behavior)
 {
     int totalBytes = 0;
-    hkbBehaviorGraphSpuData const* data = behavior.m_spuData;
+    hkbBehaviorGraphData const* data = behavior.m_spuData;
     if (data)
     {
-        const int transitionCount = data->m_numTransitions;
-        const int stateMachineCount = data->m_numStateMachines;
-        totalBytes += (data->m_numNodes * 4 + 127) & ~127;
+        const int transitionCount = data->m_variableInfos_m_size;
+        const int stateMachineCount = data->m_characterPropertyInfos_m_size;
+        totalBytes += (data->m_attributeDefaults_m_size * 4 + 127) & ~127;
         totalBytes += (transitionCount * 6 + 127) & ~127;
         totalBytes += (transitionCount * 4 + 127) & ~127;
         totalBytes += (stateMachineCount * 6 + 127) & ~127;
@@ -235,7 +235,7 @@ int64_t hkbCpuUtils_computeSpuBytesForMirroredSkeleton(int64_t animationSkeleton
 
 // @f4 0x142020e30
 namespace ns_hkbCpuUtils_flattenModifiers {
-struct Object3;
+struct hkbModifier;
 struct BehaviorGraph;
 
 struct Object
@@ -245,34 +245,34 @@ struct Object
     int mc;
 };
 
-struct Object2
+struct hkbNodeInfo
 {
     uint8_t pad0[0x28];
-    void* m28;
-    int32_t m30;
+    void* m_activeChildren_m_data;
+    int32_t m_activeChildren_m_size;
 };
 
-struct Object3
+struct hkbModifier
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* m_variableBindingSet;
     uint8_t pad18[0x2b];
-    uint8_t m43;
+    uint8_t m_type;
     uint8_t pad44[0x4];
-    Object2* m48;
-    uint8_t m50;
+    hkbNodeInfo* m_nodeInfo;
+    uint8_t m_enable;
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkbCpuUtils_flattenModifiers(Object3* __restrict rootModifierClone, BehaviorGraph& rootBehavior, Object* modifiersLeafFirst)
+void hkbCpuUtils_flattenModifiers(hkbModifier* __restrict rootModifierClone, BehaviorGraph& rootBehavior, Object* modifiersLeafFirst)
 {
-    Object2* behaviorData = rootModifierClone->m48;
-    int count = behaviorData->m30;
+    hkbNodeInfo* behaviorData = rootModifierClone->m_nodeInfo;
+    int count = behaviorData->m_activeChildren_m_size;
     if (0 == count)
     {
-        int key = rootModifierClone->m43;
+        int key = rootModifierClone->m_type;
         switch (key)
         {
         case 64: case 73: case 74: case 83: case 89:
@@ -284,21 +284,21 @@ void hkbCpuUtils_flattenModifiers(Object3* __restrict rootModifierClone, Behavio
         {
             hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, modifiersLeafFirst, 8);
         }
-        *(Object3**)((uint8_t*)modifiersLeafFirst->m0 + (int64_t)modifiersLeafFirst->m8 * 8) = rootModifierClone;
+        *(hkbModifier**)((uint8_t*)modifiersLeafFirst->m0 + (int64_t)modifiersLeafFirst->m8 * 8) = rootModifierClone;
         modifiersLeafFirst->m8 = 1 + (modifiersLeafFirst->m8);
         return;
     }
-    if (rootModifierClone->m50 == 0)
+    if (rootModifierClone->m_enable == 0)
     {
         return;
     }
-    if (rootModifierClone->m10 != 0)
+    if (rootModifierClone->m_variableBindingSet != 0)
     {
         if ((&modifiersLeafFirst->m8)[0] == (modifiersLeafFirst->mc & 0x3fffffff))
         {
             hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, modifiersLeafFirst, 8);
         }
-        *(Object3**)((uint8_t*)modifiersLeafFirst->m0 + (int64_t)modifiersLeafFirst->m8 * 8) = rootModifierClone;
+        *(hkbModifier**)((uint8_t*)modifiersLeafFirst->m0 + (int64_t)modifiersLeafFirst->m8 * 8) = rootModifierClone;
         modifiersLeafFirst->m8 = modifiersLeafFirst->m8 + 1;
     }
     int64_t remaining = count;
@@ -308,8 +308,8 @@ void hkbCpuUtils_flattenModifiers(Object3* __restrict rootModifierClone, Behavio
         offset = 0;
         do
         {
-            Object3* child;
-            child = *(Object3**)((uint8_t*)behaviorData->m28 + offset + 8);
+            hkbModifier* child;
+            child = *(hkbModifier**)((uint8_t*)behaviorData->m_activeChildren_m_data + offset + 8);
             hkbCpuUtils_flattenModifiers(child, rootBehavior, modifiersLeafFirst);
             offset += 0x18;
         } while (--remaining != 0);

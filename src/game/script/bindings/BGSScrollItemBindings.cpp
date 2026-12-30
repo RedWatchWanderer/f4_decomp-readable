@@ -564,17 +564,17 @@ void ScrollCastFunctorFactory_Destruct(ScrollCastFunctorFactory* factory)
 // @f4 0x1413e6600
 namespace ns_GameScript_ScrollCastFunctor_dtor {
 // An object holding a counted pointer at +0x20.  src: reasoned name
-struct Holder {
+struct ScrollCastFunctor {
     char unknown000[0x20];
     RefObject* object;
 
     void GameScript_ScrollCastFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(ScrollCastFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_ScrollCastFunctor_dtor()
+void ScrollCastFunctor::GameScript_ScrollCastFunctor_dtor()
 {
     if (RefObject* held = object) {
         if (_InterlockedDecrement(&held->refCount) == 0)

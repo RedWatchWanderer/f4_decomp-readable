@@ -78,16 +78,16 @@ bool AimModelPlayerComponent_lambda_4b841932_operator_call(void* context, Entry*
 namespace ns_AimModelPlayerComponent_ctor {
 // The pair of aim offsets a player component starts from.  src: reasoned name (the aim update adds this pair to a
 // caller's two offsets and restores the pair from it).
-struct AimOffset {
-    float horizontal;
-    float vertical;
+struct NiPoint2 {
+    float x;
+    float y;
 };
 
 // The per-actor aim model a player component owns; its own constructor builds it, so this unit only lays the block
 // out.  src: reasoned name (the aim state the component's update walks entry by entry).
-struct AimModelData {
+struct ActorTargetCollector {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Actors_ExtendedBuffer_Core_Buffer;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -105,10 +105,10 @@ struct AimModelData {
 };
 
 // The aim offsets every component starts with.
-extern AimOffset NiPoint2_ZERO;
+extern NiPoint2 NiPoint2_ZERO;
 
 // Builds the aim model that begins at the given address.
-void AimModelPlayerComponent_ActorTargetCollector_ctor(AimModelData* aimModel);
+void AimModelPlayerComponent_ActorTargetCollector_ctor(ActorTargetCollector* aimModel);
 
 // src: RTTI (class key AimModelPlayerComponent; its vtable holds the destroy, update and offset-add entries)
 class Actor;
@@ -121,7 +121,7 @@ public:
     AimModelPlayerComponent(void* owner);
 
     void* owner;              // 0x008, the actor that owns this component
-    AimModelData aimModel;    // 0x010
+    ActorTargetCollector aimModel;    // 0x010
     uint64_t unk90;           // 0x090
     uint64_t unk98;           // 0x098
     uint64_t unkA0;           // 0x0a0
@@ -133,7 +133,7 @@ public:
     uint64_t unkD0;           // 0x0d0
     uint64_t unkD8;           // 0x0d8
     Actor* target;             // 0x0e0, the actor aimed at, released when tracking ends
-    AimOffset aimOffset;      // 0x0e8, accumulated aim drift
+    NiPoint2 aimOffset;      // 0x0e8, accumulated aim drift
     float aimTime;            // 0x0f0, how long the current target has been tracked
     bool tracking;            // 0x0f4
 };
@@ -152,18 +152,18 @@ AimModelPlayerComponent::AimModelPlayerComponent(void* owner) : owner(owner)
 namespace ns_AimModelPlayerComponent_ApplyAimAdjust {
 extern uint64_t NiPoint2_ZERO;
 
-struct TransformState
+struct AimModelPlayerComponent
 {
     char pad00[0xe8];
-    float offsetX;
-    float offsetY;
+    float SnapAimAdjustRad_x;
+    float SnapAimAdjustRad_y;
 };
 
-void AimModelPlayerComponent_ApplyAimAdjust(TransformState* state, Point3* point)
+void AimModelPlayerComponent_ApplyAimAdjust(AimModelPlayerComponent* state, Point3* point)
 {
-    point->x = point->x + state->offsetX;
-    point->y = state->offsetY + point->y;
-    *(uint64_t*)&state->offsetX = NiPoint2_ZERO;
+    point->x = point->x + state->SnapAimAdjustRad_x;
+    point->y = state->SnapAimAdjustRad_y + point->y;
+    *(uint64_t*)&state->SnapAimAdjustRad_x = NiPoint2_ZERO;
 }
 }   // namespace ns_AimModelPlayerComponent_ApplyAimAdjust
 
@@ -662,21 +662,21 @@ template unsigned int FindFirstGreaterEqualSorted<ActorTarget, ActorTargetCompar
 
 // @f4 0x140845590
 namespace ns_ProcessLists_ForHighProcessArray_AimModelPlayerComponent {
-struct Object
+struct ProcessLists
 {
     uint8_t unknown000[0x40];
-    uint32_t* items;
+    uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unknown048[0x8];
-    uint32_t count;
+    uint32_t HighActorHandleArray_iSize;
 };
 
 bool AimModelPlayerComponent_ActorTargetCollector_operator_call(void* destination, uint32_t* element, uint32_t* items);
 
-void ProcessLists_ForHighProcessArray_AimModelPlayerComponent(Object* object, void* destination)
+void ProcessLists_ForHighProcessArray_AimModelPlayerComponent(ProcessLists* object, void* destination)
 {
     bool keepGoing = true;
-    for (uint32_t index = 0; index < object->count && keepGoing; ++index)
-        keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(destination, &object->items[index], object->items);
+    for (uint32_t index = 0; index < object->HighActorHandleArray_iSize && keepGoing; ++index)
+        keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(destination, &object->HighActorHandleArray_pBuffer[index], object->HighActorHandleArray_pBuffer);
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_AimModelPlayerComponent
 
@@ -844,27 +844,27 @@ public:
 };
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
-struct HandleTargetReference {
+struct Actor {
     uint8_t unk00[0x20];
     HandleRefObject handleRef;  // 20
 };
 
 // src: reasoned name. An object with a member at +0x10 and a reference at +0xe0.
-struct ReferenceKeeperE0 {
+struct AimModelPlayerComponent {
     char unk00[0x10];
     char member[8];                    // 10
     char unk18[0xc8];
-    HandleTargetReference* reference;  // E0
+    Actor* spSnapTarget;  // E0
 };
 
 void BSTArray_dtor_AimModelPlayerComponent(void* member);           // the member's destructor
-void AimModel_Component_dtor(ReferenceKeeperE0* object);  // the base part's destructor
+void AimModel_Component_dtor(AimModelPlayerComponent* object);  // the base part's destructor
 
 // src: reasoned name (a destructor, written out). Drops the reference, destroys the member, then the base part.
-void AimModelPlayerComponent_dtor(ReferenceKeeperE0* object)
+void AimModelPlayerComponent_dtor(AimModelPlayerComponent* object)
 {
-    if (object->reference) {
-        HandleRefObject* ref = &object->reference->handleRef;
+    if (object->spSnapTarget) {
+        HandleRefObject* ref = &object->spSnapTarget->handleRef;
         if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
             ref->DeleteThis();
         }
@@ -912,20 +912,20 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
-struct RefCounted {
+struct Actor {
     void** vtable;
     volatile long refCount;
 };
 
-struct NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct {
-    RefCounted* ptr;
+struct ActorTarget {
+    Actor* ptr;
 };
 
-extern "C" NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* AimModelPlayerComponent_ActorTarget_scalar_deleting_dtor(NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* self, int flags)
+extern "C" ActorTarget* AimModelPlayerComponent_ActorTarget_scalar_deleting_dtor(ActorTarget* self, int flags)
 {
-    RefCounted* obj = self->ptr;
+    Actor* obj = self->ptr;
     if (obj != nullptr) {
-        RefCounted* base = reinterpret_cast<RefCounted*>(
+        Actor* base = reinterpret_cast<Actor*>(
             reinterpret_cast<uint8_t*>(obj) + 0x20);
         long prev = _InterlockedExchangeAdd(&base->refCount, -1);
         if (((prev - 1) & 0x3ff) == 0) {
@@ -946,19 +946,19 @@ extern "C" NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* AimModelPlayerCo
 
 // @f4 0x140845a10
 namespace ns_AimModelPlayerComponent_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct AimModelPlayerComponent;
+struct Actor;
 struct Object3;
 
-struct Object
+struct AimModelPlayerComponent
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0xcf];
-    Object2* me0; // +0xe0
+    Actor* spSnapTarget; // +0xe0
 };
 
-struct Object2
+struct Actor
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -979,11 +979,11 @@ void* BSTArray_dtor_AimModelPlayerComponent(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* AimModelPlayerComponent_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* AimModelPlayerComponent_scalar_deleting_dtor(AimModelPlayerComponent* apArg1, int apArg2)
 {
-    if (apArg1->me0 != 0)
+    if (apArg1->spSnapTarget != 0)
     {
-        Object3* sub = (Object3*)&apArg1->me0->m20;
+        Object3* sub = (Object3*)&apArg1->spSnapTarget->m20;
         long result = _InterlockedExchangeAdd((long*)&sub->m8, -1);
         if (((result - 1) & 0x3ff) == 0)
         {
@@ -1196,18 +1196,18 @@ public:
     };                          // 0x08
 };
 
-struct Shared
+struct Actor
 {
     char pad00[0x28];
     volatile long refCount;     // 0x28
 };
 
-struct Element
+struct ActorTarget
 {
-    Element(const Element& other)
+    ActorTarget(const ActorTarget& other)
     {
         shared = other.shared;
-        Shared* p = other.shared;
+        Actor* p = other.shared;
         if (p)
             _InterlockedIncrement(&p->refCount);
         shared = p;
@@ -1217,7 +1217,7 @@ struct Element
         flagB = other.flagB;
     }
 
-    Shared* shared;   // 0x00
+    Actor* shared;   // 0x00
     void* second;               // 0x08
     uint32_t third;             // 0x10
     uint8_t flagA;              // 0x14
@@ -1228,22 +1228,22 @@ struct ElementArray : public BSTSmallArrayHeapAllocator<0x60>
 {
     BSTArrayBase base;          // 0x68
 
-    bool BSTArray_Insert_AimModelPlayerComponent(uint32_t index, const Element* element);
+    bool BSTArray_Insert_AimModelPlayerComponent(uint32_t index, const ActorTarget* element);
 };
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool ElementArray::BSTArray_Insert_AimModelPlayerComponent(uint32_t index, const Element* element)
+bool ElementArray::BSTArray_Insert_AimModelPlayerComponent(uint32_t index, const ActorTarget* element)
 {
     uint32_t capacity = GetCapacity();
     void* data = GetData();
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x60> > functor(this);
-    bool ok = BSTArrayBase_InsertUninitialized(&base, &functor, data, capacity, index, sizeof(Element));
+    bool ok = BSTArrayBase_InsertUninitialized(&base, &functor, data, capacity, index, sizeof(ActorTarget));
     if (ok)
     {
-        Element* slot = &((Element*)GetData())[index];
+        ActorTarget* slot = &((ActorTarget*)GetData())[index];
         if (slot)
-            new (slot) Element(*element);
+            new (slot) ActorTarget(*element);
     }
     return ok;
 }

@@ -522,14 +522,14 @@ void* nsHUDMarkerData_QCSQuestDoor()
 
 // @f4 0x140a393e0
 namespace ns_nsHUDMarkerData_QCSPlayerSet {
-struct Obj { uint8_t unknown0[8]; };
+struct BSFixedStringCS { uint8_t unknown0[8]; };
 extern int S5_HUDMarkerData;
-extern Obj PlayerSetStr;
+extern BSFixedStringCS PlayerSetStr;
 extern void* atexit_nsHUDMarkerData_QCSPlayerSet_PlayerSetStr;
-void BSFixedStringCS_ctor_char(Obj* obj, const char* name);
+void BSFixedStringCS_ctor_char(BSFixedStringCS* obj, const char* name);
 void atexit_atonexit(void* reg);
 // Returns the singleton, constructing it on first use.
-Obj* nsHUDMarkerData_QCSPlayerSet()
+BSFixedStringCS* nsHUDMarkerData_QCSPlayerSet()
 {
     if (!(S5_HUDMarkerData & 1)) {
         S5_HUDMarkerData |= 1;
@@ -1125,14 +1125,14 @@ void* nsHUDMarkerData_QCSAirfieldMarker()
 
 // @f4 0x140a39f20
 namespace ns_nsHUDMarkerData_QCSBunkerHillMarker {
-struct Obj { uint8_t unknown0[8]; };
+struct BSFixedStringCS { uint8_t unknown0[8]; };
 extern int S35_HUDMarkerData;
-extern Obj BunkerHillMarkerStr;
+extern BSFixedStringCS BunkerHillMarkerStr;
 extern void* atexit_nsHUDMarkerData_QCSBunkerHillMarker_BunkerHillMarkerStr;
-void BSFixedStringCS_ctor_char(Obj* obj, const char* name);
+void BSFixedStringCS_ctor_char(BSFixedStringCS* obj, const char* name);
 void atexit_atonexit(void* reg);
 // Returns the singleton, constructing it on first use.
-Obj* nsHUDMarkerData_QCSBunkerHillMarker()
+BSFixedStringCS* nsHUDMarkerData_QCSBunkerHillMarker()
 {
     if (!(S35_HUDMarkerData & 1)) {
         S35_HUDMarkerData |= 1;
@@ -1812,19 +1812,19 @@ void* nsHUDMarkerData_QCSSubmarineMarker()
 
 // @f4 0x140a3abe0
 namespace ns_nsHUDMarkerData_QCSSwanPondMarker {
-struct nsHUDMarkerData_QCSSwanPondMarker_String {
-    const char* data;
+struct BSFixedStringCS {
+    const char* pData;
 };
 
-nsHUDMarkerData_QCSSwanPondMarker_String* BSFixedStringCS_ctor_char(nsHUDMarkerData_QCSSwanPondMarker_String* string, const char* text);
+BSFixedStringCS* BSFixedStringCS_ctor_char(BSFixedStringCS* string, const char* text);
 int atexit_atonexit(void (*handler)());
 void atexit_nsHUDMarkerData_QCSSwanPondMarker_SwanPondMarkerStr();
 
-extern nsHUDMarkerData_QCSSwanPondMarker_String SwanPondMarkerStr;
+extern BSFixedStringCS SwanPondMarkerStr;
 extern uint32_t S69_HUDMarkerData;
 
 // Returns the shared "SwanPondMarker" string, creating it and registering its exit-time destructor on first use.
-nsHUDMarkerData_QCSSwanPondMarker_String* nsHUDMarkerData_QCSSwanPondMarker()
+BSFixedStringCS* nsHUDMarkerData_QCSSwanPondMarker()
 {
     if (!(S69_HUDMarkerData & 1)) {
         S69_HUDMarkerData |= 1;

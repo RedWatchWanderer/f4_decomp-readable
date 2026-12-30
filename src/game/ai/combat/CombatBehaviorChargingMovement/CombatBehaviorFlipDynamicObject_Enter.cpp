@@ -877,11 +877,11 @@ public:
     Actor* pCachedTarget;                                   // +0x180
 };
 
-class CombatBehaviorContextData
+class CombatBehaviorController
 {
 public:
     unsigned long long BehaviorData[13];                    // +0x000
-    CombatController* pActorContext;                      // +0x068
+    CombatController* pCombatController;                      // +0x068
 };
 
 // The offset of one behaviour context in the thread's context buffer.
@@ -913,7 +913,7 @@ public:
     CombatBehaviorContextStack* pContextStack;               // +0x128
     unsigned long long uiContextIndex;                       // +0x130
     unsigned long long ThreadData138[4];                     // +0x138
-    CombatBehaviorContextData* pContextData;                 // +0x158
+    CombatBehaviorController* pContextData;                 // +0x158
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -1058,7 +1058,7 @@ public:
 
     static CombatController* GetActorContext()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pActorContext;
+        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController;
     }
 
     static CombatActorRef GetAttackerRef()

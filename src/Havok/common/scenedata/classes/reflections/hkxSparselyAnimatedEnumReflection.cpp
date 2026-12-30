@@ -120,16 +120,16 @@ void* getVtablehkxSparselyAnimatedEnum()
 namespace ns_hkArrayUtil_destruct_hkxEnum_Item {
 void hkStringPtr_dtor(void* entry);
 
-struct Entry {
+struct hkStringPtr {
     char unk00[0x10];
 };
 
-struct Table {
+struct Item {
     uint64_t unk00;
-    Entry entries[1];
+    hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkxEnum_Item(Table* table, int count)
+void hkArrayUtil_destruct_hkxEnum_Item(Item* table, int count)
 {
     for (int index = count - 1; index >= 0; --index)
     {
@@ -140,9 +140,9 @@ void hkArrayUtil_destruct_hkxEnum_Item(Table* table, int count)
 
 // @f4 0x141ab8af0
 namespace ns_hkxEnum_Item_ctor {
-struct Object;
+struct Item;
 
-struct Object
+struct Item
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -150,7 +150,7 @@ struct Object
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkxEnum_Item_ctor(Object* apArg1)
+void* hkxEnum_Item_ctor(Item* apArg1)
 {
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m8);
     return apArg1;
@@ -240,12 +240,12 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x141ab8ce0
 namespace ns_hkxSparselyAnimatedEnum_dtor {
-struct Object;
+struct hkxSparselyAnimatedEnum;
 
-struct Object
+struct hkxSparselyAnimatedEnum
 {
     uint8_t pad0[0x30];
-    void* m30; // +0x30
+    void* m_enum; // +0x30
 };
 
 void hkxSparselyAnimatedInt_dtor(void*);
@@ -269,13 +269,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkxSparselyAnimatedEnum_dtor(Object* apArg1)
+void hkxSparselyAnimatedEnum_dtor(hkxSparselyAnimatedEnum* apArg1)
 {
-    if (apArg1->m30 != 0)
+    if (apArg1->m_enum != 0)
     {
-        HkRemoveReference(apArg1->m30);
+        HkRemoveReference(apArg1->m_enum);
     }
-    apArg1->m30 = 0;
+    apArg1->m_enum = 0;
     hkxSparselyAnimatedInt_dtor(apArg1);
 }
 }   // namespace ns_hkxSparselyAnimatedEnum_dtor
@@ -344,11 +344,11 @@ void hkxSparselyAnimatedEnum_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x141ab8e50
 namespace ns_hkxEnum_Item_scalar_deleting_dtor {
-struct Object;
+struct Item;
 struct Object2;
 struct Object3;
 
-struct Object
+struct Item
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -371,7 +371,7 @@ extern int hkMemoryRouter_s_memoryRouter;
 void hkStringPtr_dtor(void*, int);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkxEnum_Item_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* hkxEnum_Item_scalar_deleting_dtor(Item* apArg1, int apArg2)
 {
     hkStringPtr_dtor(&apArg1->m8, apArg2);
     if ((apArg2 & 1) != 0)
@@ -418,17 +418,17 @@ void* hkxEnum_scalar_deleting_dtor(hkReferencedObject* self, unsigned int flags)
 
 // @f4 0x141ab8f00
 namespace ns_hkxSparselyAnimatedEnum_scalar_deleting_dtor {
-struct Object;
+struct hkxSparselyAnimatedEnum;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkxSparselyAnimatedEnum
 {
     void* m0;
     uint8_t pad8[0x2];
     unsigned short ma;
     uint8_t padc[0x24];
-    void* m30;
+    void* m_enum;
 };
 
 struct Object2
@@ -441,7 +441,7 @@ struct Object3
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void vf2(hkxSparselyAnimatedEnum*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -467,15 +467,15 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-extern "C" void hkxSparselyAnimatedInt_dtor(Object* a);
+extern "C" void hkxSparselyAnimatedInt_dtor(hkxSparselyAnimatedEnum* a);
 
-Object* hkxSparselyAnimatedEnum_scalar_deleting_dtor(Object* apArg1, int apArg2)
+hkxSparselyAnimatedEnum* hkxSparselyAnimatedEnum_scalar_deleting_dtor(hkxSparselyAnimatedEnum* apArg1, int apArg2)
 {
-    if (apArg1->m30 != 0)
+    if (apArg1->m_enum != 0)
     {
-        HkRemoveReference(apArg1->m30);
+        HkRemoveReference(apArg1->m_enum);
     }
-    apArg1->m30 = 0;
+    apArg1->m_enum = 0;
     hkxSparselyAnimatedInt_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

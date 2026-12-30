@@ -13,27 +13,27 @@
 
 // @f4 0x14251a590
 namespace ns_BSNavmeshSearch_ctor {
-struct Object;
+struct BSNavmeshSearch;
 
-struct Object
+struct BSNavmeshSearch
 {
 	void** pVtable;
 	char pad08[0x1a0];
-	unsigned __int64 u1a8;
-	float f1b0;
+	unsigned __int64 pFilters;
+	float fPreferredTriangleMultiplier;
 };
 
 extern float fPreferredTriangleMultiplierSC_uValue_str;
 extern void* BSNavmeshSearch_vftable[];
 void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor();
 
-Object* BSNavmeshSearch_ctor(Object* apThis)
+BSNavmeshSearch* BSNavmeshSearch_ctor(BSNavmeshSearch* apThis)
 {
 	AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor();
 	apThis->pVtable = BSNavmeshSearch_vftable;
-	apThis->u1a8 = 0;
+	apThis->pFilters = 0;
 	float v0 = fPreferredTriangleMultiplierSC_uValue_str;
-	apThis->f1b0 = v0;
+	apThis->fPreferredTriangleMultiplier = v0;
 	return apThis;
 }
 }   // namespace ns_BSNavmeshSearch_ctor

@@ -37,15 +37,15 @@ void BSPSysSubTexModifier_CopyMembers(CopyableRecord* source, CopyableRecord* de
 namespace ns_BSPSysSubTexModifier_LoadBinary {
 extern "C" void NiPSysModifier_LoadBinary(void* self);
 
-struct Cls {
+struct BSPSysSubTexModifier {
     uint8_t unk00[0x30];
-    uint32_t u30;
-    uint32_t u34;
-    uint32_t u38;
-    uint32_t u3c;
-    uint32_t u40;
-    uint32_t u44;
-    uint32_t u48;
+    uint32_t fStartFrame;
+    uint32_t fStartFrameFudge;
+    uint32_t fEndFrame;
+    uint32_t fLoopStartFrame;
+    uint32_t fLoopStartFrameFudge;
+    uint32_t fFrameCount;
+    uint32_t fFrameCountFudge;
 };
 
 struct Vtbl {
@@ -53,40 +53,40 @@ struct Vtbl {
     void* (__fastcall* fn28)(void* self, void* dest, uint32_t size);
 };
 
-struct Obj {
+struct NiBinaryStream {
     Vtbl* vtable;
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Ctx {
+struct NiStream {
     uint8_t unk00[0x398];
-    Obj* obj;
+    NiBinaryStream* m_pkIstr;
 };
 
-extern "C" void BSPSysSubTexModifier_LoadBinary(Cls* self, Ctx* ctx)
+extern "C" void BSPSysSubTexModifier_LoadBinary(BSPSysSubTexModifier* self, NiStream* ctx)
 {
     NiPSysModifier_LoadBinary(self);
-    Obj* obj = ctx->obj;
-    void* r = obj->vtable->fn28(obj, &self->u30, 4);
-    obj->unk08 += reinterpret_cast<uint64_t>(r);
-    obj = ctx->obj;
-    r = obj->vtable->fn28(obj, &self->u34, 4);
-    obj->unk08 += reinterpret_cast<uint64_t>(r);
-    obj = ctx->obj;
-    r = obj->vtable->fn28(obj, &self->u38, 4);
-    obj->unk08 += reinterpret_cast<uint64_t>(r);
-    obj = ctx->obj;
-    r = obj->vtable->fn28(obj, &self->u3c, 4);
-    obj->unk08 += reinterpret_cast<uint64_t>(r);
-    obj = ctx->obj;
-    r = obj->vtable->fn28(obj, &self->u40, 4);
-    obj->unk08 += reinterpret_cast<uint64_t>(r);
-    obj = ctx->obj;
-    r = obj->vtable->fn28(obj, &self->u44, 4);
-    obj->unk08 += reinterpret_cast<uint64_t>(r);
-    obj = ctx->obj;
-    r = obj->vtable->fn28(obj, &self->u48, 4);
-    obj->unk08 += reinterpret_cast<uint64_t>(r);
+    NiBinaryStream* obj = ctx->m_pkIstr;
+    void* r = obj->vtable->fn28(obj, &self->fStartFrame, 4);
+    obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
+    obj = ctx->m_pkIstr;
+    r = obj->vtable->fn28(obj, &self->fStartFrameFudge, 4);
+    obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
+    obj = ctx->m_pkIstr;
+    r = obj->vtable->fn28(obj, &self->fEndFrame, 4);
+    obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
+    obj = ctx->m_pkIstr;
+    r = obj->vtable->fn28(obj, &self->fLoopStartFrame, 4);
+    obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
+    obj = ctx->m_pkIstr;
+    r = obj->vtable->fn28(obj, &self->fLoopStartFrameFudge, 4);
+    obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
+    obj = ctx->m_pkIstr;
+    r = obj->vtable->fn28(obj, &self->fFrameCount, 4);
+    obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
+    obj = ctx->m_pkIstr;
+    r = obj->vtable->fn28(obj, &self->fFrameCountFudge, 4);
+    obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
 }
 }   // namespace ns_BSPSysSubTexModifier_LoadBinary
 
@@ -226,19 +226,19 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void NiPSysModifier_ctor_BSFixedString(void* self, void* name, uint32_t flags);
 extern "C" uint8_t BSPSysSubTexModifier_vftable[];
 
-struct Cls {
+struct BSPSysSubTexModifier {
     void* vftable;
     uint8_t unk08[0x28];
-    float unk30;
-    float unk34;
-    float unk38;
-    float unk3c;
-    float unk40;
-    float unk44;
-    float unk48;
+    float fStartFrame;
+    float fStartFrameFudge;
+    float fEndFrame;
+    float fLoopStartFrame;
+    float fLoopStartFrameFudge;
+    float fFrameCount;
+    float fFrameCountFudge;
 };
 
-extern "C" Cls* BSPSysSubTexModifier_ctor_char(Cls* self, const char* name, float a, float b,
+extern "C" BSPSysSubTexModifier* BSPSysSubTexModifier_ctor_char(BSPSysSubTexModifier* self, const char* name, float a, float b,
                                         float c, float d, float e, float f, float g)
 {
     uint8_t buf[8];
@@ -246,13 +246,13 @@ extern "C" Cls* BSPSysSubTexModifier_ctor_char(Cls* self, const char* name, floa
     NiPSysModifier_ctor_BSFixedString(self, str, 0xbb8);
     BSFixedString_dtor(buf);
     self->vftable = BSPSysSubTexModifier_vftable;
-    self->unk30 = a;
-    self->unk34 = b;
-    self->unk38 = c;
-    self->unk3c = d;
-    self->unk40 = e;
-    self->unk44 = f;
-    self->unk48 = g;
+    self->fStartFrame = a;
+    self->fStartFrameFudge = b;
+    self->fEndFrame = c;
+    self->fLoopStartFrame = d;
+    self->fLoopStartFrameFudge = e;
+    self->fFrameCount = f;
+    self->fFrameCountFudge = g;
     return self;
 }
 }   // namespace ns_BSPSysSubTexModifier_ctor_char

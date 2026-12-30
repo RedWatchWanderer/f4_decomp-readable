@@ -668,27 +668,27 @@ struct Shape
     int type;                   // 0x34
 };
 
-struct Body
+struct NiAVObject
 {
     char pad00[0x100];
-    Shape* shape;     // 0x100
+    Shape* m_spCollisionObject;     // 0x100
 };
 
-struct Object
+struct Record
 {
     char pad00[0x10];
-    Body* body;       // 0x10
+    NiAVObject* body;       // 0x10
 };
 
-void NiCollisionTraversals_TestPropagateCollisions(float t, Object* a, Object* b, bool* out);
-int NiCollisionTraversals_TestHandleCollisions(Shape* shape, Object* a, Object* b, bool* out);
-void NiCollisionTraversals_TestCollisionDataAndCollisions(float t, Object* a, Object* b, bool* out);
+void NiCollisionTraversals_TestPropagateCollisions(float t, Record* a, Record* b, bool* out);
+int NiCollisionTraversals_TestHandleCollisions(Shape* shape, Record* a, Record* b, bool* out);
+void NiCollisionTraversals_TestCollisionDataAndCollisions(float t, Record* a, Record* b, bool* out);
 
-bool NiCollisionTraversals_TestCollisions(float t, Object* a, Object* b)
+bool NiCollisionTraversals_TestCollisions(float t, Record* a, Record* b)
 {
     bool result = false;
-    Shape* shapeA = a->body->shape;
-    Shape* shapeB = b->body->shape;
+    Shape* shapeA = a->body->m_spCollisionObject;
+    Shape* shapeB = b->body->m_spCollisionObject;
     if (shapeA && shapeB)
     {
         int typeA = shapeA->type;
@@ -715,7 +715,7 @@ bool NiCollisionTraversals_TestCollisions(float t, Object* a, Object* b)
 // @f4 0x141bdce80
 namespace ns_NiCollisionTraversals_TestCollisions_bool {
 struct Object;
-struct Entry;
+struct NiAVObject;
 struct Node;
 struct Item;
 struct Record;
@@ -724,13 +724,13 @@ struct Element;
 struct Object
 {
     uint8_t unknown000[0x10];
-    Entry* unknown010;
+    NiAVObject* unknown010;
 };
 
-struct Entry
+struct NiAVObject
 {
     uint8_t unknown000[0x100];
-    Record* unknown100;
+    Record* m_spCollisionObject;
 };
 
 struct Node
@@ -773,7 +773,7 @@ int NiCollisionTraversals::TestCollisions(float deltaTime, Object* record0, Node
     Element* element;
     int count;
 
-    record = record0->unknown010->unknown100;
+    record = record0->unknown010->m_spCollisionObject;
     element = record1->unknown010->unknown100;
     if (record == 0 || element == 0)
     {
@@ -2543,16 +2543,16 @@ struct CollisionState {
     int NiCollisionData_TestCollisionProcessing(uint32_t layerA, uint32_t layerB);
 };
 
-struct CollisionBody {
+struct NiAVObject {
     CollisionState* GetState() const {
         return *reinterpret_cast<CollisionState* const*>(reinterpret_cast<const uint8_t*>(this) + 0x100);
     }
 };
 
-bool NiCollisionUtils_BoundingVolumeTestIntersect(float time, CollisionBody* bodyA, CollisionBody* bodyB);
+bool NiCollisionUtils_BoundingVolumeTestIntersect(float time, NiAVObject* bodyA, NiAVObject* bodyB);
 
 // Tests the pair at the given time; reports a contact and whether the pair's layers collide.
-int NiCollisionTraversals_Test_NIBOUNDvsNIBOUND(float time, CollisionBody* bodyA, CollisionBody* bodyB, bool* contact) {
+int NiCollisionTraversals_Test_NIBOUNDvsNIBOUND(float time, NiAVObject* bodyA, NiAVObject* bodyB, bool* contact) {
     if (NiCollisionUtils_BoundingVolumeTestIntersect(time, bodyA, bodyB)) {
         *contact = true;
         CollisionState* state = bodyA->GetState();
@@ -2714,12 +2714,12 @@ int TestIntersection(float distance, CollisionSource* first,
 
 // @f4 0x141bde650
 namespace ns_NiCollisionTraversals_Test_TRIvsTRI {
-struct Arg1;
+struct NiAVObject;
 struct Type1_100;
 struct Arg2;
 struct Type3_100;
 
-struct Arg1
+struct NiAVObject
 {
 	char pad00[0x100];
 	Type1_100* p100;
@@ -2745,9 +2745,9 @@ struct Type3_100
 
 void NiCollisionData_CreateWorldVertices(void*);
 void NiCollisionData_UpdateWorldVertices(void*);
-void NiCollisionUtils_TriTriTestIntersect(float, Arg1*, Arg2*, unsigned __int64);
+void NiCollisionUtils_TriTriTestIntersect(float, NiAVObject*, Arg2*, unsigned __int64);
 
-void NiCollisionTraversals_Test_TRIvsTRI(float afArg0, Arg1* apArg1, Arg2* apArg2, unsigned __int64 auiArg3)
+void NiCollisionTraversals_Test_TRIvsTRI(float afArg0, NiAVObject* apArg1, Arg2* apArg2, unsigned __int64 auiArg3)
 {
 	Type1_100* p1002 = apArg1->p100;
 	Type3_100* p1003 = apArg2->p100;
@@ -3070,40 +3070,40 @@ int32_t PointerArray::Find_BSTSmartPointer_NiCollisionTraversals_IFindIntersecti
 // @f4 0x141bdeae0
 namespace ns_BSTArray_ForEach_NiCollisionTraversals {
 struct Key;
-struct Entry
+struct IFindIntersections
 {
-    virtual ~Entry();
+    virtual ~IFindIntersections();
     virtual bool Matches(const Key* key);
     long references;
 };
 struct EntryArray
 {
-    Entry** data;
+    IFindIntersections** data;
     uint64_t capacity;
     uint32_t count;
 };
-struct Search
+struct FindApplicableTest
 {
-    const Key* key;
-    Entry* selected;
+    const Key* pNode;
+    IFindIntersections* pApplicableTest;
 
-    void Select(Entry* entry)
+    void Select(IFindIntersections* entry)
     {
-        Entry* previous = selected;
+        IFindIntersections* previous = pApplicableTest;
         if (entry != previous)
         {
             if (entry)
                 _InterlockedIncrement(&entry->references);
-            selected = entry;
+            pApplicableTest = entry;
             if (previous && _InterlockedDecrement(&previous->references) == 0)
                 delete previous;
         }
     }
 
-    uint32_t Visit(Entry* const& slot)
+    uint32_t Visit(IFindIntersections* const& slot)
     {
         uint32_t result = 1;
-        if (slot->Matches(key))
+        if (slot->Matches(pNode))
         {
             Select(slot);
             result = 0;
@@ -3114,15 +3114,15 @@ struct Search
 
 struct EntryIterator
 {
-    Entry** position;
+    IFindIntersections** position;
 
-    explicit EntryIterator(Entry** start) : position(start) {}
-    Entry*& operator*() const { return *position; }
+    explicit EntryIterator(IFindIntersections** start) : position(start) {}
+    IFindIntersections*& operator*() const { return *position; }
     void operator++() { ++position; }
     bool operator!=(const EntryIterator& end) const { return position != end.position; }
 };
 
-uint32_t BSTArray_ForEach_NiCollisionTraversals(const EntryArray* entries, Search* search)
+uint32_t BSTArray_ForEach_NiCollisionTraversals(const EntryArray* entries, FindApplicableTest* search)
 {
     EntryIterator current(entries->count == 0 ? 0 : entries->data);
     EntryIterator end(entries->count == 0 ? 0 : entries->data + entries->count);
@@ -3606,22 +3606,22 @@ uint32_t NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_Add(Object* 
 
 // @f4 0x141bdf2e0
 namespace ns_NiCollisionTraversals_InstalledIntersectionTests_AddIntersectionTest {
-struct PointerArray
+struct InstalledIntersectionTests
 {
-    void** data;
-    uint32_t unk08;
+    void** pTestsA_pBuffer;
+    uint32_t pTestsA_iAllocSize;
     uint32_t unk0c;
-    uint32_t size;
+    uint32_t pTestsA_iSize;
 };
 
-uint32_t BSTArray_Add_NiCollisionTraversals(PointerArray* array, void* const& entry);
+uint32_t BSTArray_Add_NiCollisionTraversals(InstalledIntersectionTests* array, void* const& entry);
 
-uint32_t NiCollisionTraversals_InstalledIntersectionTests_AddIntersectionTest(PointerArray* array, void* const& entry)
+uint32_t NiCollisionTraversals_InstalledIntersectionTests_AddIntersectionTest(InstalledIntersectionTests* array, void* const& entry)
 {
     uint32_t found = UINT32_MAX;
-    for (uint32_t index = 0; index < array->size && found == UINT32_MAX; ++index)
+    for (uint32_t index = 0; index < array->pTestsA_iSize && found == UINT32_MAX; ++index)
     {
-        if (array->data[index] == entry)
+        if (array->pTestsA_pBuffer[index] == entry)
             found = index;
     }
 
@@ -3634,39 +3634,39 @@ uint32_t NiCollisionTraversals_InstalledIntersectionTests_AddIntersectionTest(Po
 
 // @f4 0x141bdf340
 namespace ns_NiPick_Results_AddNew {
-struct Object3
+struct NiAVObject
 {
     uint8_t pad0[0x8];
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void* vf1(Object3*);
+    virtual void* vf1(NiAVObject*);
     int m8;
 };
 
-struct Object5
+struct NiNode
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
-struct Object2
+struct Record
 {
-    Object4* m0;
+    Object4* m_spObject;
     uint8_t pad8[0x28];
-    Object5* m30;
+    NiNode* m_spProxyParent;
 
-    Object2* NiPick_Record_ctor(Object3*);
+    Record* NiPick_Record_ctor(NiAVObject*);
 };
 
 struct NiTArray
 {
     virtual void vf0();
-    Object2** m8;
+    Record** m8;
     unsigned short m10;
     unsigned short m12;
     unsigned short m14;
@@ -3675,34 +3675,34 @@ struct NiTArray
     void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(unsigned int);
 };
 
-struct Object : NiTArray
+struct Results : NiTArray
 {
-    unsigned int m18;
+    unsigned int m_uiValidResults;
 
-    Object2* NiPick_Results_AddNew(Object3* apArg2);
+    Record* NiPick_Results_AddNew(NiAVObject* apArg2);
 };
 
 void* NiBSScrapAdapter_AllocateFromBSScrap(unsigned int);
 
-Object2* Object::NiPick_Results_AddNew(Object3* apArg2)
+Record* Results::NiPick_Results_AddNew(NiAVObject* apArg2)
 {
-    Object2* result3;
+    Record* result3;
     unsigned int uiIndex;
     unsigned int uiMaxSize;
-    Object2* sub;
+    Record* sub;
     Object4* value4;
-    Object5* value7;
-    if (m18 < (unsigned int)m12)
+    NiNode* value7;
+    if (m_uiValidResults < (unsigned int)m12)
     {
-        sub = m8[(unsigned int)m18];
-        if ((void*)sub->m0 != (void*)apArg2)
+        sub = m8[(unsigned int)m_uiValidResults];
+        if ((void*)sub->m_spObject != (void*)apArg2)
         {
-            value4 = sub->m0;
+            value4 = sub->m_spObject;
             if (apArg2 != 0)
             {
-                _InterlockedIncrement((long*)&apArg2->m8);
+                _InterlockedIncrement((long*)&apArg2->m_uiRefCount);
             }
-            sub->m0 = (Object4*)apArg2;
+            sub->m_spObject = (Object4*)apArg2;
             if (value4 != 0)
             {
                 long count0 = _InterlockedDecrement((long*)&value4->m8);
@@ -3712,16 +3712,16 @@ Object2* Object::NiPick_Results_AddNew(Object3* apArg2)
                 }
             }
         }
-        if (sub->m30 == 0)
+        if (sub->m_spProxyParent == 0)
         {
-            ++m18;
+            ++m_uiValidResults;
             return sub;
         }
-        value7 = sub->m30;
-        sub->m30 = 0;
-        if (_InterlockedDecrement((long*)&value7->m8) != 0)
+        value7 = sub->m_spProxyParent;
+        sub->m_spProxyParent = 0;
+        if (_InterlockedDecrement((long*)&value7->m_uiRefCount) != 0)
         {
-            ++m18;
+            ++m_uiValidResults;
             return sub;
         }
         value7->vf1();
@@ -3729,7 +3729,7 @@ Object2* Object::NiPick_Results_AddNew(Object3* apArg2)
     }
     else
     {
-        result3 = (Object2*)NiBSScrapAdapter_AllocateFromBSScrap(0x50);
+        result3 = (Record*)NiBSScrapAdapter_AllocateFromBSScrap(0x50);
         if (result3 != 0)
         {
             result3->NiPick_Record_ctor(apArg2);
@@ -3761,7 +3761,7 @@ Object2* Object::NiPick_Results_AddNew(Object3* apArg2)
         }
         m8[uiIndex] = result3;
     }
-    ++m18;
+    ++m_uiValidResults;
     return result3;
 }
 }   // namespace ns_NiPick_Results_AddNew
@@ -3922,21 +3922,21 @@ void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
 
 // @f4 0x141bdf760
 namespace ns_NiCollisionTraversals_InstalledIntersectionTests_RemoveIntersectionTest {
-struct PointerList {
-    void** data;
-    uint32_t unk08;
+struct InstalledIntersectionTests {
+    void** pTestsA_pBuffer;
+    uint32_t pTestsA_iAllocSize;
     uint32_t unk0c;
-    uint32_t size;
+    uint32_t pTestsA_iSize;
 };
 
-void BSTArray_RemoveFast_NiCollisionTraversals(PointerList* list, uint32_t index, int count);
+void BSTArray_RemoveFast_NiCollisionTraversals(InstalledIntersectionTests* list, uint32_t index, int count);
 
-void NiCollisionTraversals_InstalledIntersectionTests_RemoveIntersectionTest(PointerList* list, void** value)
+void NiCollisionTraversals_InstalledIntersectionTests_RemoveIntersectionTest(InstalledIntersectionTests* list, void** value)
 {
-    uint32_t count = list->size;
+    uint32_t count = list->pTestsA_iSize;
     uint32_t index = ~0u;
     for (uint32_t i = 0; i < count && index == ~0u; ++i) {
-        if (list->data[i] == *value)
+        if (list->pTestsA_pBuffer[i] == *value)
             index = i;
     }
 

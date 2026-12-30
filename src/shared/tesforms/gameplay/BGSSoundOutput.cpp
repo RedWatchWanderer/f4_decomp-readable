@@ -69,7 +69,7 @@ BGSSoundOutput::BGSSoundOutput()
 
 // @f4 0x1404bfbe0
 namespace ns_BGSSoundOutput_dtor {
-struct Object
+struct BGSSoundOutput
 {
 	void** pVtable;
 	char pad08[0x18];
@@ -77,11 +77,11 @@ struct Object
 };
 extern void* BGSSoundOutput_vftable_TESForm[];
 extern void* BGSSoundOutput_vftable_BSISoundOutputModel[];
-void BGSSoundOutput_ClearData(Object* apThis);
+void BGSSoundOutput_ClearData(BGSSoundOutput* apThis);
 void BSISoundOutputModel_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSSoundOutput* apThis);
 
-void BGSSoundOutput_dtor(Object* apThis)
+void BGSSoundOutput_dtor(BGSSoundOutput* apThis)
 {
 	apThis->pVtable = BGSSoundOutput_vftable_TESForm;
 	apThis->pVtable20 = BGSSoundOutput_vftable_BSISoundOutputModel;
@@ -612,9 +612,9 @@ float BGSSoundOutput_DynamicAttenuationCharacteristics_GetMaxDistance(uint64_t s
 namespace ns_BGSSoundOutput_DoGetUsesHRTF {
 // BGSSoundOutput_DoGetUsesHRTF: whether the 32-bit value at +0x24 is zero.
 // src: reasoned (name unknown)
-struct Object {
+struct BGSSoundOutput {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint32_t unk20;  // 20
@@ -623,7 +623,7 @@ struct Object {
     bool BGSSoundOutput_DoGetUsesHRTF();
 };
 
-bool Object::BGSSoundOutput_DoGetUsesHRTF()
+bool BGSSoundOutput::BGSSoundOutput_DoGetUsesHRTF()
 {
     return value == 0;
 }
@@ -631,17 +631,17 @@ bool Object::BGSSoundOutput_DoGetUsesHRTF()
 
 // @f4 0x1404c0840
 namespace ns_BGSSoundOutput_DoGetHasSpeakerBias {
-struct Record
+struct BGSSoundOutput
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned int unk20;
     unsigned int value;
 };
 
-bool BGSSoundOutput_DoGetHasSpeakerBias(const Record* record)
+bool BGSSoundOutput_DoGetHasSpeakerBias(const BGSSoundOutput* record)
 {
     return record->value == 1;
 }
@@ -657,19 +657,19 @@ unsigned int BGSSoundOutput_DoGetSupportedInputChannels(const BGSSoundOutput*)
 
 // @f4 0x1404c0860
 namespace ns_BGSSoundOutput_DoGetAttenuatesWithDistance {
-struct Record
+struct BGSSoundOutput
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
     unsigned int unk18;
     unsigned int unk1c;
     unsigned int unk20;
 };
-unsigned int BGSSoundOutput_DoGetAttenuatesWithDistance(const Record* record)
+unsigned int BGSSoundOutput_DoGetAttenuatesWithDistance(const BGSSoundOutput* record)
 {
     return record->unk20 & 0x1u;
 }
@@ -677,13 +677,13 @@ unsigned int BGSSoundOutput_DoGetAttenuatesWithDistance(const Record* record)
 
 // @f4 0x1404c0870
 namespace ns_BGSSoundOutput_DoGetUseDoppler {
-struct Flags
+struct BGSSoundOutput
 {
 	char pad00[0x20];
 	unsigned int uiFlags;
 };
 
-unsigned int BGSSoundOutput_DoGetUseDoppler(const Flags* apThis)
+unsigned int BGSSoundOutput_DoGetUseDoppler(const BGSSoundOutput* apThis)
 {
 	return (apThis->uiFlags >> 2) & 0x1;
 }
@@ -691,13 +691,13 @@ unsigned int BGSSoundOutput_DoGetUseDoppler(const Flags* apThis)
 
 // @f4 0x1404c0880
 namespace ns_BGSSoundOutput_DoGetUseSoSDelay {
-struct Flags
+struct BGSSoundOutput
 {
 	char pad00[0x20];
 	unsigned int uiFlags;
 };
 
-unsigned int BGSSoundOutput_DoGetUseSoSDelay(const Flags* apThis)
+unsigned int BGSSoundOutput_DoGetUseSoSDelay(const BGSSoundOutput* apThis)
 {
 	return (apThis->uiFlags >> 3) & 0x1;
 }
@@ -705,13 +705,13 @@ unsigned int BGSSoundOutput_DoGetUseSoSDelay(const Flags* apThis)
 
 // @f4 0x1404c0890
 namespace ns_BGSSoundOutput_DoGetAttenuation {
-struct UnkObject {
+struct BGSSoundOutput {
     uint64_t unk00;
-    void* unk08;
+    void* SourceFiles;
 };
 
-void* BGSSoundOutput_DoGetAttenuation(UnkObject* self) {
-    return self->unk08;
+void* BGSSoundOutput_DoGetAttenuation(BGSSoundOutput* self) {
+    return self->SourceFiles;
 }
 }   // namespace ns_BGSSoundOutput_DoGetAttenuation
 
@@ -724,16 +724,16 @@ struct SpeakerBias
     uint8_t percentages[8];
 };
 
-struct SoundOutputModel
+struct BGSSoundOutput
 {
     void* vtable;
-    AttenuationCharacteristics* attenuation;
+    AttenuationCharacteristics* SourceFiles;
     const SpeakerBias* speakerBias;
 
     bool BGSSoundOutput_DoGetSpeakerBias(uint32_t sourceChannels, uint32_t channel, float (&levels)[8]) const;
 };
 
-bool SoundOutputModel::BGSSoundOutput_DoGetSpeakerBias(uint32_t sourceChannels, uint32_t channel, float (&levels)[8]) const
+bool BGSSoundOutput::BGSSoundOutput_DoGetSpeakerBias(uint32_t sourceChannels, uint32_t channel, float (&levels)[8]) const
 {
     const SpeakerBias* bias = speakerBias;
     if (bias && sourceChannels <= 2)
@@ -890,16 +890,16 @@ bool BGSSoundOutput_DoGetSupportsMonitor(BGSSoundOutput* self, uint32_t uValue)
 
 // @f4 0x1404c0a60
 namespace ns_BGSSoundOutput_DoGetStaticAttenuation {
-struct UnkObject {
+struct BGSSoundOutput {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint16_t unk28;
 };
 
-unsigned int BGSSoundOutput_DoGetStaticAttenuation(UnkObject* self) {
+unsigned int BGSSoundOutput_DoGetStaticAttenuation(BGSSoundOutput* self) {
     return self->unk28;
 }
 }   // namespace ns_BGSSoundOutput_DoGetStaticAttenuation
@@ -1005,15 +1005,15 @@ void BGSSoundOutput_DoGetDebugID(VirtualObject* self)
 
 // @f4 0x1404c0ab0
 namespace ns_BGSSoundOutput_DoGetTryPlayThroughController {
-struct Record
+struct BGSSoundOutput
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned int flags;
 };
-unsigned char BGSSoundOutput_DoGetTryPlayThroughController(const Record* record)
+unsigned char BGSSoundOutput_DoGetTryPlayThroughController(const BGSSoundOutput* record)
 {
     unsigned char bits = static_cast<unsigned char>(record->flags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
@@ -1870,13 +1870,13 @@ unsigned int IncrementForSelectorTwo(const void*, unsigned int selector, unsigne
 
 // @f4 0x1404c1760
 namespace ns_BGSSoundOutput_QCanRumble {
-struct Flags
+struct BGSSoundOutput
 {
 	char pad00[0x40];
 	unsigned int uiFlags;
 };
 
-unsigned int BGSSoundOutput_QCanRumble(const Flags* apThis)
+unsigned int BGSSoundOutput_QCanRumble(const BGSSoundOutput* apThis)
 {
 	return (apThis->uiFlags >> 1) & 0x1;
 }
@@ -1899,63 +1899,63 @@ bool NiAVObject::BSTObjectArena_QEmpty_BSISoundOutputModel()
 
 // @f4 0x1404c1780
 namespace ns_BGSSoundOutput_QHasSpeakerBias {
-struct Record
+struct BGSSoundOutput
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned int unk40;
-    unsigned int value;
+    unsigned __int64 pAttenuation;
+    unsigned __int64 pSpeakerOutputArrays;
+    unsigned __int64 pEffectChain;
+    unsigned int uiFlags;
+    unsigned int eMode;
 };
-bool BGSSoundOutput_QHasSpeakerBias(const Record* record)
+bool BGSSoundOutput_QHasSpeakerBias(const BGSSoundOutput* record)
 {
-    return record->value == 0x1u;
+    return record->eMode == 0x1u;
 }
 }   // namespace ns_BGSSoundOutput_QHasSpeakerBias
 
 // @f4 0x1404c1790
 namespace ns_BGSSoundOutput_QPlayThroughController {
-struct Record
+struct BGSSoundOutput
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned int flags;
+    unsigned __int64 pAttenuation;
+    unsigned __int64 pSpeakerOutputArrays;
+    unsigned __int64 pEffectChain;
+    unsigned int uiFlags;
 };
-unsigned char BGSSoundOutput_QPlayThroughController(const Record* record)
+unsigned char BGSSoundOutput_QPlayThroughController(const BGSSoundOutput* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 5);
+    unsigned char bits = static_cast<unsigned char>(record->uiFlags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSSoundOutput_QPlayThroughController
 
 // @f4 0x1404c17a0
 namespace ns_BGSSoundOutput_QReverbSendLevel {
-struct UnkObject {
+struct BGSSoundOutput {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pAttenuation;
+    uint64_t pSpeakerOutputArrays;
+    uint64_t pEffectChain;
     uint16_t unk40;
     uint8_t unk42;
     uint8_t unk43;
 };
 
-unsigned int BGSSoundOutput_QReverbSendLevel(UnkObject* self) {
+unsigned int BGSSoundOutput_QReverbSendLevel(BGSSoundOutput* self) {
     return self->unk43;
 }
 }   // namespace ns_BGSSoundOutput_QReverbSendLevel
@@ -1972,13 +1972,13 @@ int BSTObjectArena_QSize_BSISoundOutputModel(Owner* p) { return p->value; }
 
 // @f4 0x1404c17c0
 namespace ns_BGSSoundOutput_QUseDoppler {
-struct Flags
+struct BGSSoundOutput
 {
 	char pad00[0x40];
 	unsigned int uiFlags;
 };
 
-unsigned int BGSSoundOutput_QUseDoppler(const Flags* apThis)
+unsigned int BGSSoundOutput_QUseDoppler(const BGSSoundOutput* apThis)
 {
 	return (apThis->uiFlags >> 2) & 0x1;
 }
@@ -1986,13 +1986,13 @@ unsigned int BGSSoundOutput_QUseDoppler(const Flags* apThis)
 
 // @f4 0x1404c17d0
 namespace ns_BGSSoundOutput_QUseSoSDelay {
-struct Flags
+struct BGSSoundOutput
 {
 	char pad00[0x40];
 	unsigned int uiFlags;
 };
 
-unsigned int BGSSoundOutput_QUseSoSDelay(const Flags* apThis)
+unsigned int BGSSoundOutput_QUseSoSDelay(const BGSSoundOutput* apThis)
 {
 	return (apThis->uiFlags >> 3) & 0x1;
 }
@@ -2002,24 +2002,24 @@ unsigned int BGSSoundOutput_QUseSoSDelay(const Flags* apThis)
 namespace ns_BGSSoundOutput_QUsesHRTF {
 // BGSSoundOutput_QUsesHRTF: whether the 32-bit value at +0x44 is zero.
 // src: reasoned (name unknown)
-struct Object {
+struct BGSSoundOutput {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint32_t unk40;  // 40
-    uint32_t value;  // 44
+    uint64_t pAttenuation;  // 28
+    uint64_t pSpeakerOutputArrays;  // 30
+    uint64_t pEffectChain;  // 38
+    uint32_t uiFlags;  // 40
+    uint32_t eMode;  // 44
 
     bool BGSSoundOutput_QUsesHRTF();
 };
 
-bool Object::BGSSoundOutput_QUsesHRTF()
+bool BGSSoundOutput::BGSSoundOutput_QUsesHRTF()
 {
-    return value == 0;
+    return eMode == 0;
 }
 }   // namespace ns_BGSSoundOutput_QUsesHRTF
 

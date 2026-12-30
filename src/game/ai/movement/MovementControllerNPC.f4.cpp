@@ -1142,9 +1142,9 @@ public:
 void MovementArbiter_GetTypeFromSaveType(bool value, BSFixedString* string);
 
 // A reference-counted object whose count sits at 0x08.
-class Unknown_Object {
+class MovementArbiter {
 public:
-    virtual ~Unknown_Object();
+    virtual ~MovementArbiter();
     virtual void Unk08();
     virtual void Unk10();
     virtual void Unk18();
@@ -1160,7 +1160,7 @@ public:
     virtual void Unk68();
     virtual void Unk70(Unknown_Arg* arg);
 
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 // Holds a reference to an Unknown_Object.
@@ -1169,33 +1169,33 @@ public:
     Unknown_Ptr() : object(nullptr) {}
     ~Unknown_Ptr()
     {
-        Unknown_Object* held = object;
-        if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->refCount))) {
+        MovementArbiter* held = object;
+        if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount))) {
             delete held;
         }
     }
-    Unknown_Ptr& operator=(Unknown_Object* other)
+    Unknown_Ptr& operator=(MovementArbiter* other)
     {
         if (other != object) {
-            Unknown_Object* old = object;
+            MovementArbiter* old = object;
             if (other) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&other->refCount));
+                _InterlockedIncrement(reinterpret_cast<long*>(&other->uiRefCount));
             }
             object = other;
-            if (old && !_InterlockedDecrement(reinterpret_cast<long*>(&old->refCount))) {
+            if (old && !_InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount))) {
                 delete old;
             }
         }
         return *this;
     }
 
-    Unknown_Object* object;
+    MovementArbiter* object;
 };
 
 class Unknown_Value {
 public:
     virtual void Unk00();
-    virtual Unknown_Object* Unk08();
+    virtual MovementArbiter* Unk08();
 };
 
 struct Unknown_Entry {
@@ -1263,7 +1263,7 @@ int Unknown::LoadArbiter_operator_call(Unknown_Arg* arg)
     MovementArbiter_GetTypeFromSaveType(flag, &name);
     Unknown_Ptr object;
     if (!MovementControllerAI_GetMovementArbiter(unk00, &name, &object)) {
-        Unknown_Object* found = nullptr;
+        MovementArbiter* found = nullptr;
         Unknown_Entry* entry = BSTSingletonImplicit_QInstance_MovementArbiter()->Find(name);
         if (entry) {
             Unknown_Value* value = entry->value;

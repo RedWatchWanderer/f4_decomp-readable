@@ -31,11 +31,11 @@ inline RefHandle RefHandle::get(TESObjectREFR *ref) {
     return BSUntypedPointerHandle_21_5_hNull;
   return BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ref);
 }
-struct FixedString {
-  const char *entry;
+struct BSFixedString {
+  const char *pData;
 };
-extern void BSFixedString_operator_assign(FixedString *, const FixedString *);
-extern unsigned BSFixedString_QLength(const FixedString *);
+extern void BSFixedString_operator_assign(BSFixedString *, const BSFixedString *);
+extern unsigned BSFixedString_QLength(const BSFixedString *);
 struct NiRTTI {
   const char *name;
   const NiRTTI *parent;
@@ -98,7 +98,7 @@ public:
   virtual void SetName();
   virtual void GetSize();
   virtual const char *GetModel() const;
-  FixedString cModel;
+  BSFixedString cModel;
   char resources[32];
 };
 struct CameraNodePtr {
@@ -124,7 +124,7 @@ struct BGSCameraShotContext {
   CameraNodePtr spCameraNode;
   NiAVObject* spImagespaceTarget;
   LoadedModel *hCameraHandle;
-  FixedString PrevCameraModel;
+  BSFixedString PrevCameraModel;
   unsigned eCamUser;
   float fTargetOffscreenBorder, fCameraPosPitch, fCameraPosYaw;
   signed char cCameraHasRotation;
@@ -183,7 +183,7 @@ void BGSCameraShot::InitCamera(TESObjectREFR *apAttackerRef,
   BGSCameraShot_rContext->hAttackerRef = RefHandle::get(apAttackerRef);
   BGSCameraShot_rContext->hTargetRef = RefHandle::get(apTargetRef);
   BGSCameraShot_rContext->bResetSprings =
-      BGSCameraShot_rContext->PrevCameraModel.entry != model.cModel.entry ||
+      BGSCameraShot_rContext->PrevCameraModel.pData != model.cModel.pData ||
       followsPlayback();
   BSFixedString_operator_assign(&BGSCameraShot_rContext->PrevCameraModel, &model.cModel);
   if (BSFixedString_QLength(&model.cModel) &&

@@ -340,7 +340,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, void* state);
 
-struct PlatformServices {
+struct BSBethesdaPlatform {
     uint8_t unk00[0xa0];
     void* accountManager;
     void* modsManager;
@@ -361,7 +361,7 @@ void BSPlatform_BSModsManager_dtor(void* manager);
 void BSPlatform_BSBNetAccountManager_dtor(void* manager);
 
 // Shuts down the platform services, then destroys and frees each manager.
-void BSPlatform_BSBethesdaPlatform_Shutdown(PlatformServices* services)
+void BSPlatform_BSBethesdaPlatform_Shutdown(BSBethesdaPlatform* services)
 {
     BSPlatform_BSBizIntEventManager_HandleBNetShutdown(services->eventManager);
     if (services->coreServices) {
@@ -419,9 +419,9 @@ void BSPlatform_BSBethesdaPlatform_Shutdown(PlatformServices* services)
 
 // @f4 0x1425728f0
 namespace ns_BSPlatform_BSBethesdaPlatform_Update {
-struct Object;
+struct BSBethesdaPlatform;
 
-struct Object
+struct BSBethesdaPlatform
 {
 	char pad00[0x9];
 	unsigned char u9;
@@ -439,7 +439,7 @@ void BSPlatform_BSModsManager_Update(unsigned __int64);
 void BSPlatform_BSCreationClubManager_Update(unsigned __int64);
 void BSPlatform_BSCoreServicesManager_Update(unsigned __int64);
 
-void BSPlatform_BSBethesdaPlatform_Update(Object* apThis)
+void BSPlatform_BSBethesdaPlatform_Update(BSBethesdaPlatform* apThis)
 {
 	if (apThis->u9)
 	{
@@ -504,20 +504,20 @@ bool BSPlatform_BSBethesdaPlatform_IsLoggedIn(const UpdateState* state, bool adv
 namespace ns_BSPlatform_BSBethesdaPlatform_Login {
 extern int BSPlatform_BSBNetAccountManager_Login(void* object);
 
-class Object
+class BSBethesdaPlatform
 {
 public:
     int BSPlatform_BSBethesdaPlatform_Login();
 
     uint8_t unknown000[0x9];
-    uint8_t unknown009;
+    uint8_t bEnablePlatform;
     uint8_t unknown00a[0x96];
     void* unknown0a0;
 };
 
-int Object::BSPlatform_BSBethesdaPlatform_Login()
+int BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_Login()
 {
-    if (unknown009 != 0) {
+    if (bEnablePlatform != 0) {
         if (unknown0a0 != NULL)
             return BSPlatform_BSBNetAccountManager_Login(unknown0a0);
         return 6;
@@ -693,7 +693,7 @@ uint64_t Platform::LoginXboxOneAsync(Fn_t cb) {
 
 // @f4 0x142572dd0
 namespace ns_BSPlatform_BSBethesdaPlatform_Logout {
-struct BSPlatform_BSBethesdaPlatform_Logout_Target
+struct BSBethesdaPlatform
 {
     uint8_t unk00[0x9];
     uint8_t flag;
@@ -703,7 +703,7 @@ struct BSPlatform_BSBethesdaPlatform_Logout_Target
 
 extern "C" int32_t BSPlatform_BSBNetAccountManager_Logout(void* self);
 
-extern "C" int32_t BSPlatform_BSBethesdaPlatform_Logout(BSPlatform_BSBethesdaPlatform_Logout_Target* self)
+extern "C" int32_t BSPlatform_BSBethesdaPlatform_Logout(BSBethesdaPlatform* self)
 {
     if (self->flag != 0)
     {
@@ -724,19 +724,19 @@ namespace ns_BSPlatform_BSBethesdaPlatform_GetDefaultNewsOptIn {
 extern const char str_empty;
 extern const char* bnet_CountryEnumToString(uint32_t id);
 
-struct LocalizedForm
+struct BSBethesdaPlatform
 {
     uint8_t unk00[0x80];
     const char* name;
     uint16_t nameLength;
 };
 
-static inline const char* nameOf(LocalizedForm* form)
+static inline const char* nameOf(BSBethesdaPlatform* form)
 {
     return form->name != 0 ? form->name : &str_empty;
 }
 
-bool BSPlatform_BSBethesdaPlatform_GetDefaultNewsOptIn(LocalizedForm* form)
+bool BSPlatform_BSBethesdaPlatform_GetDefaultNewsOptIn(BSBethesdaPlatform* form)
 {
     bool result = false;
     if (form->nameLength != 0) {
@@ -2183,7 +2183,7 @@ uint64_t Platform::GetBlacklistAsync(Fn_t cb) {
 namespace ns_BSPlatform_BSBethesdaPlatform_GetCreation {
 extern int BSPlatform_BSCreationClubManager_GetCreation(void* object);
 
-class Object
+class BSBethesdaPlatform
 {
 public:
     int BSPlatform_BSBethesdaPlatform_GetCreation();
@@ -2194,7 +2194,7 @@ public:
     void* unknown0b0;
 };
 
-int Object::BSPlatform_BSBethesdaPlatform_GetCreation()
+int BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_GetCreation()
 {
     if (unknown009 != 0) {
         if (unknown0b0 != NULL)
@@ -2680,7 +2680,7 @@ unsigned __int64 BSPlatform::BSBethesdaPlatform::GetCreationClubCategoriesListAs
 
 // @f4 0x142575b40
 namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListCached {
-struct TargetStruct
+struct BSBethesdaPlatform
 {
     uint8_t unk00[0x09];
     uint8_t flag;
@@ -2690,7 +2690,7 @@ struct TargetStruct
 
 extern "C" uint32_t BSPlatform_BSCreationClubManager_GetCategoriesListCached(void* self);
 
-extern "C" uint32_t BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListCached(TargetStruct* self)
+extern "C" uint32_t BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListCached(BSBethesdaPlatform* self)
 {
     if (self->flag != 0)
     {
@@ -3337,7 +3337,7 @@ struct CSLock {
     }
 };
 
-struct Plat {
+struct BSBethesdaPlatform {
     uint8_t pad00[9];
     bool bInitialized;
     uint8_t pad0a[0x13e];
@@ -3349,7 +3349,7 @@ struct Plat {
     void CancelRequest(uint64_t reqId);
 };
 
-void Plat::CancelRequest(uint64_t reqId) {
+void BSBethesdaPlatform::CancelRequest(uint64_t reqId) {
     if (bInitialized) {
         BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetResult(reqId, 0xf, str_User_Cancelled);
         CSLock lock(csBuf);
@@ -3468,9 +3468,9 @@ extern "C" void BSPlatform_BSBethesdaPlatform_HandleAppConstrained(void* self, u
 
 // @f4 0x142576c90
 namespace ns_BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent {
-struct Object;
+struct BSBethesdaPlatform;
 
-struct Object
+struct BSBethesdaPlatform
 {
     uint8_t pad0[0xc0];
     unsigned char mc0; // +0xc0
@@ -3478,7 +3478,7 @@ struct Object
 
 void BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(void*);
 
-void BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(Object* apArg1)
+void BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(BSBethesdaPlatform* apArg1)
 {
     BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(&apArg1->mc0);
 }
@@ -3579,7 +3579,7 @@ struct FixedString {
     }
 };
 
-struct Target {
+struct BSBethesdaPlatform {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -3603,7 +3603,7 @@ extern const char str_empty[];
 
 char* bnet_CountryEnumToString(uint32_t id);
 
-void BSPlatform_BSBethesdaPlatform_SetCountryCode(Target* object, const char* suppliedName)
+void BSPlatform_BSBethesdaPlatform_SetCountryCode(BSBethesdaPlatform* object, const char* suppliedName)
 {
     FixedString* name = &object->name;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(name, str_empty, 0);
@@ -3660,7 +3660,7 @@ const char* bnet_LanguageEnumToString(int32_t a_id);  // language code
 
 extern const char str_empty[];  // ""
 
-class LanguageSettings
+class BSBethesdaPlatform
 {
 public:
 	void BSPlatform_BSBethesdaPlatform_SetLanguageCode(const char* a_language);
@@ -3669,7 +3669,7 @@ public:
 	BSString language;  // 90
 };
 
-void LanguageSettings::BSPlatform_BSBethesdaPlatform_SetLanguageCode(const char* a_language)
+void BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_SetLanguageCode(const char* a_language)
 {
 	language.Set(str_empty, 0);
 	if (a_language && *a_language)

@@ -8,30 +8,30 @@
 #include "BSSimpleList.h"
 
 // @f4 0x140c8d940
-struct Object
+struct BGSSoundKeywordMapping
 {
     bool TESAudio_GetAttackDescriptor(float distance, void** model, bool* near);
 
     uint8_t unk00[0x80];
-    void*   farModel;  // 0x80
+    void*   pDescriptor;  // 0x80
     uint8_t unk88[8];
-    void*   nearModel; // 0x90
-    float   nearRange; // 0x98
+    void*   pVATSDescriptor; // 0x90
+    float   fVATSDescThreshold; // 0x98
 };
 
 // Picks the near model within its range, otherwise the far one; true when one was found.
-bool Object::TESAudio_GetAttackDescriptor(float distance, void** model, bool* near)
+bool BGSSoundKeywordMapping::TESAudio_GetAttackDescriptor(float distance, void** model, bool* near)
 {
     void* m;
     bool n;
-    if (nearModel && !(distance > nearRange))
+    if (pVATSDescriptor && !(distance > fVATSDescThreshold))
     {
-        m = nearModel;
+        m = pVATSDescriptor;
         n = true;
     }
     else
     {
-        m = farModel;
+        m = pDescriptor;
         n = false;
     }
     *model = m;

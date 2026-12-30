@@ -31,31 +31,31 @@ InitRecord* BSPathingSearchParameters_ctor(InitRecord* record) {
 
 // @f4 0x142562460
 namespace ns_BSPathingSearchParameters_Write {
-struct Cls {
-    float f00;
-    float f04;
-    uint16_t u08;
-    uint16_t u0a;
+struct BSPathingSearchParameters {
+    float fPreferredCostFactor;
+    float fTangentSmoothingFactor;
+    uint16_t uiRetryCount;
+    uint16_t uiFlags;
 };
 
-extern "C" void BSPathingSearchParameters_Write(Cls* self, void* obj)
+extern "C" void BSPathingSearchParameters_Write(BSPathingSearchParameters* self, void* obj)
 {
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void (*Fn8)(void*, float);
-    reinterpret_cast<Fn8>(vtable[1])(obj, self->f00);
+    reinterpret_cast<Fn8>(vtable[1])(obj, self->fPreferredCostFactor);
     vtable = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<Fn8>(vtable[1])(obj, self->f04);
+    reinterpret_cast<Fn8>(vtable[1])(obj, self->fTangentSmoothingFactor);
     vtable = *reinterpret_cast<void***>(obj);
     typedef void (*Fn30)(void*, uint16_t);
-    reinterpret_cast<Fn30>(vtable[6])(obj, self->u08);
+    reinterpret_cast<Fn30>(vtable[6])(obj, self->uiRetryCount);
     vtable = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<Fn30>(vtable[6])(obj, self->u0a);
+    reinterpret_cast<Fn30>(vtable[6])(obj, self->uiFlags);
 }
 }   // namespace ns_BSPathingSearchParameters_Write
 
 // @f4 0x1425624c0
 namespace ns_BSPathingSearchParameters_Read {
-struct Cls {
+struct BSPathingSearchParameters {
     uint8_t unk00;
     uint8_t unk01;
     uint8_t unk02;
@@ -69,7 +69,7 @@ struct Cls {
     uint8_t unk0a;
 };
 
-extern "C" void BSPathingSearchParameters_Read(Cls* self, void* reader)
+extern "C" void BSPathingSearchParameters_Read(BSPathingSearchParameters* self, void* reader)
 {
     void** vtable = *reinterpret_cast<void***>(reader);
     typedef void (*Fn8)(void*, void*);

@@ -128,14 +128,14 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct ObjectBindPolicy {
     uint8_t unk00[0x50];
     BSSpinLock lock;
     uint8_t flag58;
     uint8_t flag59;
 };
 
-void GameScript_ObjectBindPolicy_StartSaveLoad(Obj* self) {
+void GameScript_ObjectBindPolicy_StartSaveLoad(ObjectBindPolicy* self) {
     LockGuard guard(&self->lock);
     self->flag58 = 0;
     self->flag59 = 1;
@@ -156,16 +156,16 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct ObjectBindPolicy {
     uint8_t unk00[0x50];
     BSSpinLock lock;
     uint8_t flag58;
     uint8_t flag59;
 };
 
-extern "C" void GameScript_ObjectBindPolicy_ResolveScriptProperties(Obj* self);
+extern "C" void GameScript_ObjectBindPolicy_ResolveScriptProperties(ObjectBindPolicy* self);
 
-void GameScript_ObjectBindPolicy_EndSaveLoad(Obj* self) {
+void GameScript_ObjectBindPolicy_EndSaveLoad(ObjectBindPolicy* self) {
     LockGuard guard(&self->lock);
     self->flag59 = 0;
     GameScript_ObjectBindPolicy_ResolveScriptProperties(self);
@@ -738,12 +738,12 @@ struct VTable2 {
     void* (__fastcall* func198)(void* self);
 };
 
-struct Obj {
+struct ObjectBindPolicy {
     uint64_t unk00;
     void* inner;
 };
 
-extern "C" void* GameScript_ObjectBindPolicy_PostBindObject(Obj* self, void* arg)
+extern "C" void* GameScript_ObjectBindPolicy_PostBindObject(ObjectBindPolicy* self, void* arg)
 {
     void* inner = self->inner;
     VTable2* vt2 = *reinterpret_cast<VTable2**>(inner);
@@ -940,14 +940,14 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct ObjectBindPolicy {
     uint8_t unk00[0x50];
     BSSpinLock lock;
     uint8_t flag58;
     bool flag59;
 };
 
-bool GameScript_ObjectBindPolicy_IsIgnoringClear(Obj* self) {
+bool GameScript_ObjectBindPolicy_IsIgnoringClear(ObjectBindPolicy* self) {
     LockGuard guard(&self->lock);
     return self->flag59;
 }
@@ -1065,30 +1065,30 @@ struct PreparedArguments
     ArgumentTable table;
 };
 
-struct ScriptDispatcher;
+struct IVMObjectBindInterface;
 struct DispatcherOperations
 {
     void (*reserved[10])();
-    void (*dispatch)(ScriptDispatcher*, ScriptContext*, const PreparedArguments*, uint32_t, bool);
+    void (*dispatch)(IVMObjectBindInterface*, ScriptContext*, const PreparedArguments*, uint32_t, bool);
 };
 
-struct ScriptDispatcher
+struct IVMObjectBindInterface
 {
     const DispatcherOperations* operations;
 };
 
-struct ScriptCall;
+struct ObjectBindPolicy;
 struct ScriptCallOperations
 {
     void (*reserved[14])();
-    void (*prepare)(ScriptCall*, ScriptRequest*, const ArgumentList*, bool, PreparedArguments*, uint32_t*);
+    void (*prepare)(ObjectBindPolicy*, ScriptRequest*, const ArgumentList*, bool, PreparedArguments*, uint32_t*);
 };
 
-struct ScriptCall
+struct ObjectBindPolicy
 {
     const ScriptCallOperations* operations;
     void* owner;
-    ScriptDispatcher* dispatcher;
+    IVMObjectBindInterface* dispatcher;
 
     void GameScript_ObjectBindPolicy_ResolveProperties_MergedBoundScript(ScriptRequest* request, ScriptContext* context,
                        const ArgumentList* arguments, bool deferred);
@@ -1098,7 +1098,7 @@ uint32_t BSScript_MergedBoundScript_GetMaxPropertyCount(const ArgumentList* argu
 void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(ArgumentTable* table, uint32_t capacity);
 void BSTScatterTableBase_dtor_Variable(ArgumentTable* table);
 
-void ScriptCall::GameScript_ObjectBindPolicy_ResolveProperties_MergedBoundScript(ScriptRequest* request, ScriptContext* context,
+void ObjectBindPolicy::GameScript_ObjectBindPolicy_ResolveProperties_MergedBoundScript(ScriptRequest* request, ScriptContext* context,
                               const ArgumentList* arguments, bool deferred)
 {
     PreparedArguments prepared;
@@ -1114,7 +1114,7 @@ void ScriptCall::GameScript_ObjectBindPolicy_ResolveProperties_MergedBoundScript
 // @f4 0x14131e460
 namespace ns_GameScript_ObjectBindPolicy_ReadAliases {
 // A stream that saved data is read from.
-class SaveReader {
+class BSStorage {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1147,7 +1147,7 @@ public:
 };
 
 // The script machine; only the function that gives the handle policy is used here.
-class ScriptMachine {
+class IVirtualMachine {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1205,19 +1205,19 @@ public:
 
 struct LoadContext;
 
-void BSScript_ObjectBindPolicy_ReadObjectHandle(SaveReader* reader, LoadContext* context, uint16_t version, uint64_t* handle);
+void BSScript_ObjectBindPolicy_ReadObjectHandle(BSStorage* reader, LoadContext* context, uint16_t version, uint64_t* handle);
 
 // Loads saved objects into the script machine.
-struct ObjectLoader {
-    void GameScript_ObjectBindPolicy_ReadAliases(LoadContext* context, uint16_t version, SaveReader* reader);
-    void BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(uint64_t handle, LoadContext* context, SaveReader* reader);
+struct ObjectBindPolicy {
+    void GameScript_ObjectBindPolicy_ReadAliases(LoadContext* context, uint16_t version, BSStorage* reader);
+    void BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(uint64_t handle, LoadContext* context, BSStorage* reader);
 
     uint64_t unk00;
-    ScriptMachine* machine;
+    IVirtualMachine* machine;
 };
 
 // Reads a count, then that many handles, loading the object behind each one.
-void ObjectLoader::GameScript_ObjectBindPolicy_ReadAliases(LoadContext* context, uint16_t version, SaveReader* reader)
+void ObjectBindPolicy::GameScript_ObjectBindPolicy_ReadAliases(LoadContext* context, uint16_t version, BSStorage* reader)
 {
     uint16_t count = reader->ReadCount();
     uint64_t handle = machine->GetHandlePolicy()->EmptyHandle();
@@ -2360,7 +2360,7 @@ BSContainer::ForEachResult Array::ForEach(const Functor& functor)
 
 // @f4 0x141321790
 namespace ns_BSTSmallSharedArray_ForEach_lambda_a06d8d10 {
-struct Elem
+struct QueuedObject
 {
     char pad00[8];
     uint64_t key;               // 0x08
@@ -2376,9 +2376,9 @@ struct SmallArray
 {
     uint32_t size;              // 0x00
     char pad04[4];
-    Elem* external;   // 0x08 (inline storage starts here when size <= 1)
+    QueuedObject* external;   // 0x08 (inline storage starts here when size <= 1)
 
-    Elem* data() { return size > 1 ? external : (Elem*)&external; }
+    QueuedObject* data() { return size > 1 ? external : (QueuedObject*)&external; }
 
     int BSTSmallSharedArray_ForEach_lambda_a06d8d10(void* visitor);
 };
@@ -2394,7 +2394,7 @@ uint64_t* BSScript_MergedBoundScript_GetType(void* p) throw();
 int SmallArray::BSTSmallSharedArray_ForEach_lambda_a06d8d10(void* visitorPtr)
 {
     Visitor* visitor = (Visitor*)visitorPtr;
-    Elem* base = data();
+    QueuedObject* base = data();
     int result = 1;
     for (uint32_t i = 0; i < size && result == 1; ++i)
     {
@@ -2481,7 +2481,7 @@ namespace ns_BSTArray_ForEach_RemoveDiskLoadedAliasFunctor {
 struct BGSBaseAlias;
 struct ObjectBindPolicy;
 
-struct ObjectHandlePolicy {
+struct IObjectHandlePolicy {
     virtual void VFunc00();
     virtual void VFunc01();
     virtual void VFunc02();
@@ -2496,7 +2496,7 @@ void BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo(ObjectBindPolicy* apPoli
 
 struct RemoveDiskLoadedAliasFunctor {
     ObjectBindPolicy* pBindPolicy;
-    ObjectHandlePolicy* pHandlePolicy;
+    IObjectHandlePolicy* pHandlePolicy;
 };
 
 struct AliasArray {
@@ -2532,7 +2532,7 @@ int32_t AliasArray::BSTArray_ForEach_RemoveDiskLoadedAliasFunctor(RemoveDiskLoad
 
 // @f4 0x1413219f0
 namespace ns_BSTSmallSharedArray_ForEach_ResolveQueuedObjectFunctor {
-struct Item {
+struct QueuedObject {
     void* unk00;
     void* unk08;
     void* unk10;
@@ -2542,12 +2542,12 @@ struct ItemList {
     uint32_t count;
     uint8_t unk04[4];
     union {
-        Item* items;
-        Item inlineItem;
+        QueuedObject* items;
+        QueuedObject inlineItem;
     };
 };
 
-struct Callback {
+struct ObjectBindPolicy {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -2560,26 +2560,26 @@ struct Callback {
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void invoke(void* context, Item* item, void** values, bool flag) = 0;
+    virtual void invoke(void* context, QueuedObject* item, void** values, bool flag) = 0;
 };
 
-struct Target {
+struct ResolveQueuedObjectFunctor {
     void* unk00;
-    Callback* unk08;
+    ObjectBindPolicy* unk08;
 };
 
 // src: PC_PDB_2019 0x1413219f0
-int BSTSmallSharedArray_ForEach_ResolveQueuedObjectFunctor(ItemList* list, Target* target)
+int BSTSmallSharedArray_ForEach_ResolveQueuedObjectFunctor(ItemList* list, ResolveQueuedObjectFunctor* target)
 {
     uint32_t count = list->count;
-    Item* items;
+    QueuedObject* items;
     if (count > 1)
         items = list->items;
     else
         items = &list->inlineItem;
 
     for (uint32_t index = 0; index < list->count; ++index) {
-        Item* item = &items[index];
+        QueuedObject* item = &items[index];
         if (item->unk00 != 0) {
             void** values = &item->unk08;
             if (values[0] != 0 || values[1] != 0)
@@ -3087,8 +3087,8 @@ bool ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTS
 // @f4 0x141321e80
 namespace ns_BSTScatterTableBase_KillTable_SimpleValue {
 struct Heap;
-struct ScatterKey {
-    const void* name;
+struct BSFixedString {
+    const void* pData;
     void BSFixedString_dtor();
 };
 struct ScatterValue {
@@ -3101,12 +3101,12 @@ struct ScatterLink {
     ScatterEntry* next;
 };
 struct ScatterEntry {
-    ScatterKey key;
+    BSFixedString key;
     ScatterLink link;
 };
 
 void ScrapHeap_Deallocate(Heap*, ScatterEntry* entries);
-typedef void (*EntryCleanup)(ScatterKey* key, ScatterValue* value);
+typedef void (*EntryCleanup)(BSFixedString* key, ScatterValue* value);
 
 struct ScatterTable {
     uint32_t settings;
@@ -3159,7 +3159,7 @@ namespace ns_BSTScatterTableBase_KillTable_Variable {
 struct Variable;
 
 // A script value. src: reasoned name
-struct LocalVariable
+struct Variable
 {
     uint64_t unk00;                 // 0x00
     uint64_t unk08;                 // 0x08
@@ -3171,7 +3171,7 @@ void BSScript_Variable_Cleanup(Variable*);
 struct MapEntry
 {
     void* key;                      // 0x00
-    LocalVariable value;       // 0x08
+    Variable value;       // 0x08
     MapEntry* next;       // 0x18
 };
 
@@ -3188,7 +3188,7 @@ struct HashMap
     MapEntry* buckets;    // 0x20
 };
 
-typedef void (*EntryCallback)(MapEntry* entry, LocalVariable* value);
+typedef void (*EntryCallback)(MapEntry* entry, Variable* value);
 
 void ScrapHeap_Deallocate(void* allocator, void* memory);
 
@@ -3425,7 +3425,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -3498,7 +3498,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_512(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_512(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -3513,7 +3513,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_512(Target* target, char* t
 
 // @f4 0x141322250
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy {
-struct ScriptMachine;
+struct IVirtualMachine;
 
 struct CachedErrorMessage
 {
@@ -3529,16 +3529,16 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* error);
 void BSFixedString_ctor(FixedString* text);
 void BSFixedString_dtor(FixedString* text);
 
-struct ScriptMachine
+struct IVirtualMachine
 {
-    typedef void (*ReportError)(ScriptMachine*, CachedErrorMessage*, uint32_t);
+    typedef void (*ReportError)(IVirtualMachine*, CachedErrorMessage*, uint32_t);
     static const size_t reportErrorSlot = 61;
     const ReportError* dispatch;
 
     void BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(const char* message, uint32_t severity);
 };
 
-void ScriptMachine::BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(const char* message, uint32_t severity)
+void IVirtualMachine::BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(const char* message, uint32_t severity)
 {
     CachedErrorMessage error;
     BSScript_ICachedErrorMessage_ctor(&error);
@@ -3559,7 +3559,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -3632,7 +3632,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_033381a3(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_033381a3(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -3653,7 +3653,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -3726,7 +3726,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_172af002(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_172af002(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -3747,7 +3747,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -3820,7 +3820,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_83812416(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_83812416(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -3841,7 +3841,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -3914,7 +3914,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9ca7a24b(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9ca7a24b(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -3935,7 +3935,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -4008,7 +4008,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ba40e40a(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ba40e40a(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -4029,7 +4029,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -4102,7 +4102,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_cf21a741(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_cf21a741(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -4123,7 +4123,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -4196,7 +4196,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d261d8e3(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d261d8e3(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -4211,7 +4211,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d261d8e3(Target* target, 
 
 // @f4 0x141322650
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ed07b502 {
-struct ScriptMachine;
+struct IVirtualMachine;
 
 struct CachedErrorMessage
 {
@@ -4227,16 +4227,16 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* error);
 void BSFixedString_ctor(FixedString* text);
 void BSFixedString_dtor(FixedString* text);
 
-struct ScriptMachine
+struct IVirtualMachine
 {
-    typedef void (*ReportError)(ScriptMachine*, CachedErrorMessage*, uint32_t);
+    typedef void (*ReportError)(IVirtualMachine*, CachedErrorMessage*, uint32_t);
     static const size_t reportErrorSlot = 61;
     const ReportError* dispatch;
 
     void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ed07b502(const char* message, uint32_t severity);
 };
 
-void ScriptMachine::BSScript_IVirtualMachine_PostErrorToLogger_lambda_ed07b502(const char* message, uint32_t severity)
+void IVirtualMachine::BSScript_IVirtualMachine_PostErrorToLogger_lambda_ed07b502(const char* message, uint32_t severity)
 {
     CachedErrorMessage error;
     BSScript_ICachedErrorMessage_ctor(&error);
@@ -5007,18 +5007,18 @@ extern "C" void BSScript_Variable_Assign(void* pInner, void* pArg);
 
 // The inner object: two overlapping zero views and a second word.
 // src: reasoned name
-struct InnerObject {
+struct Variable {
     union {
-        uint64_t m_uField00;   // +0x00
-        uint32_t m_uField00b;  // +0x00
+        uint64_t VarType;   // +0x00
+        uint32_t VarType_uData_eRawType;  // +0x00
     };
-    uint64_t m_uField08;       // +0x08
+    uint64_t uiValue;       // +0x08
 };
 
 // The object holding the string and the inner object.  src: reasoned name
 struct StringAndInner {
     uint64_t m_string;         // +0x00
-    InnerObject m_inner;       // +0x08
+    Variable m_inner;       // +0x08
 };
 
 // Copies the string and initialises the inner object.  src: reasoned name
@@ -5026,10 +5026,10 @@ StringAndInner* BSTScatterTableDefaultKVStorage_BSFixedString_BSScript_Variable_
 {
     BSFixedString_ctor_2(self, pSource);
 
-    InnerObject* pInner = &self->m_inner;
-    pInner->m_uField00 = 0;
-    pInner->m_uField00b = 0;
-    pInner->m_uField08 = 0;
+    Variable* pInner = &self->m_inner;
+    pInner->VarType = 0;
+    pInner->VarType_uData_eRawType = 0;
+    pInner->uiValue = 0;
 
     BSScript_Variable_Assign(pInner, pArg);
     return self;
@@ -5982,18 +5982,18 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-class Member_BSScript_MergedBoundScript_dtor
+class MergedBoundScript
 {
 public:
-    ~Member_BSScript_MergedBoundScript_dtor() throw();
+    ~MergedBoundScript() throw();
 
-    void* data;
+    void* pkChildScript;
 };
 
-class Shared_BSScript_Object_dtor
+class Object
 {
 public:
-    ~Shared_BSScript_Object_dtor() throw();
+    ~Object() throw();
     int BSScript_Object_DecRef() throw();
 
     static void operator delete(void* memory)
@@ -6004,16 +6004,16 @@ public:
     }
 };
 
-struct Holder
+struct QueuedObject
 {
-    Shared_BSScript_Object_dtor* shared;   // 0x00
-    Member_BSScript_MergedBoundScript_dtor member;    // 0x08
+    Object* shared;   // 0x00
+    MergedBoundScript member;    // 0x08
 };
 
-void GameScript_ObjectBindPolicy_QueuedObject_dtor(Holder* holder)
+void GameScript_ObjectBindPolicy_QueuedObject_dtor(QueuedObject* holder)
 {
-    holder->member.~Member_BSScript_MergedBoundScript_dtor();
-    Shared_BSScript_Object_dtor* shared = holder->shared;
+    holder->member.~MergedBoundScript();
+    Object* shared = holder->shared;
     if (shared && shared->BSScript_Object_DecRef() == 0)
         delete shared;
 }
@@ -6327,14 +6327,14 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ObjectBindPolicy(QueuedObjectEnt
 // @f4 0x141324470
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_BoundScript {
 struct Object;
-struct Object2;
+struct BoundScript;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    BoundScript* m0; // +0x0
 };
 
-struct Object2
+struct BoundScript
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
@@ -6354,7 +6354,7 @@ Object* BSTSmartPointer_scalar_deleting_dtor_BoundScript(Object* apArg1, int apA
     void* value6 = apArg1->m0;
     if (apArg1->m0 != 0)
     {
-        Object2* value = apArg1->m0;
+        BoundScript* value = apArg1->m0;
         if (_InterlockedDecrement((long*)&apArg1->m0->m0) == 0)
         {
             BSScript_BoundScript_ClearProperties(value, apArg2);
@@ -6732,31 +6732,31 @@ void* BSScript_Struct_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1413249d0
 namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BGSGameScriptObjectBindPolicy {
 
-struct RefObject {
+struct BoundScript {
     volatile long refCount;
 };
 
-struct Element {
-    RefObject* first;
-    RefObject* second;
+struct MergedBoundScript {
+    BoundScript* pkChildScript;
+    BoundScript* pkParentScript;
 };
 
 struct ElementArray : BSScrapArrayAllocator, BSTArrayBase {
 };
 
-uint32_t BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BGSGameScriptObjectBindPolicy(ElementArray* array, Element* source)
+uint32_t BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BGSGameScriptObjectBindPolicy(ElementArray* array, MergedBoundScript* source)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(Element));
-    Element* destination = (Element*)array->data + index;
+    uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(MergedBoundScript));
+    MergedBoundScript* destination = (MergedBoundScript*)array->data + index;
     if (destination) {
-        destination->first = source->first;
-        if (source->first) {
-            _InterlockedIncrement(&source->first->refCount);
+        destination->pkChildScript = source->pkChildScript;
+        if (source->pkChildScript) {
+            _InterlockedIncrement(&source->pkChildScript->refCount);
         }
-        destination->second = source->second;
-        if (source->second) {
-            _InterlockedIncrement(&source->second->refCount);
+        destination->pkParentScript = source->pkParentScript;
+        if (source->pkParentScript) {
+            _InterlockedIncrement(&source->pkParentScript->refCount);
         }
     }
     return index;
@@ -8042,27 +8042,27 @@ void BSTScatterTableKernel_NoOpFunctor_Variable()
 
 // @f4 0x141325b70
 namespace ns_BSScript_BoundScript_SimpleValue_QDiffType {
-struct UnkObject {
+struct SimpleValue {
     uint16_t unk00;
     int16_t unk02;
 };
 
-int BSScript_BoundScript_SimpleValue_QDiffType(UnkObject* self) {
+int BSScript_BoundScript_SimpleValue_QDiffType(SimpleValue* self) {
     return self->unk02;
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_QDiffType
 
 // @f4 0x141325b80
 namespace ns_BSScript_MergedBoundScript_QHasData {
-struct Object
+struct MergedBoundScript
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
+    uint64_t pkChildScript;
+    uint64_t pkParentScript;
 };
 
-bool BSScript_MergedBoundScript_QHasData(Object* object)
+bool BSScript_MergedBoundScript_QHasData(MergedBoundScript* object)
 {
-    if (object->unknown000 == 0 && object->unknown008 == 0)
+    if (object->pkChildScript == 0 && object->pkParentScript == 0)
         return false;
     return true;
 }
@@ -8118,13 +8118,13 @@ void* BSTScatterTableEntry_QKey_ObjectBindPolicy(void* value)
 
 // @f4 0x141325c20
 namespace ns_BSScript_StructTypeInfo_QName {
-struct UnkObject {
+struct StructTypeInfo {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* BSScript_StructTypeInfo_QName(UnkObject* self) {
+void* BSScript_StructTypeInfo_QName(StructTypeInfo* self) {
     return &self->unk10;
 }
 }   // namespace ns_BSScript_StructTypeInfo_QName
@@ -8192,32 +8192,32 @@ void* BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_QPtr_BGSGameS
 
 // @f4 0x141325c80
 namespace ns_BSScript_Struct_QStructType {
-struct RefCounted
+struct StructTypeInfo
 {
     virtual void Release(int flags) = 0;
 
-    long refCount;
+    long uiRefCount;
 };
 
-struct Holder
+struct Struct
 {
     uint8_t unk00[0x10];
-    RefCounted* object;
+    StructTypeInfo* pType;
 };
 
-void BSScript_Struct_QStructType(Holder* holder, RefCounted** slot)
+void BSScript_Struct_QStructType(Struct* holder, StructTypeInfo** slot)
 {
-    RefCounted* incoming = holder->object;
-    RefCounted* previous = *slot;
+    StructTypeInfo* incoming = holder->pType;
+    StructTypeInfo* previous = *slot;
 
     if (incoming != previous)
     {
         if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
 
         *slot = incoming;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
             previous->Release(1);
     }
 }
@@ -8252,12 +8252,12 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Va
 
 // @f4 0x141325cd0
 namespace ns_BSScript_BoundScript_QType {
-struct UnkObject {
+struct BoundScript {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSScript_BoundScript_QType(UnkObject* self) {
+void* BSScript_BoundScript_QType(BoundScript* self) {
     return &self->unk08;
 }
 }   // namespace ns_BSScript_BoundScript_QType
@@ -8551,19 +8551,19 @@ void BSTScatterTableBase_Rehash_ObjectBindPolicy(Table_BSTScatterTableBase_Rehas
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Struct_Release {
 class MemoryManager;
 
-struct ReferencedResourceStorag {
+struct Struct {
     volatile long referenceCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void BSScript_Struct_dtor(ReferencedResourceStorag* resource);
+void BSScript_Struct_dtor(Struct* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ReferencedResourceStorag* resource)
+void ReleaseReferencedResourceStorage(Struct* resource)
 {
     if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
         BSScript_Struct_dtor(resource);

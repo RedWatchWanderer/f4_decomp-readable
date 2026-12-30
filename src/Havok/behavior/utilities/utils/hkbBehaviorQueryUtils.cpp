@@ -42,7 +42,7 @@ int hkbBehaviorQueryUtils::getLoadedAnimations(hkbAnimationBindingSet const* abs
 // @f4 0x141a7f6e0
 namespace ns_hkbBehaviorQueryUtils_getLoadedBundles {
 struct Object;
-struct Object2;
+struct hkbAnimationBindingSet;
 
 struct Object
 {
@@ -51,35 +51,35 @@ struct Object
     int mc;
 };
 
-struct Object2
+struct hkbAnimationBindingSet
 {
     uint8_t pad0[0x20];
-    void* m20;
-    int m28;
+    void* m_assetBundles_m_data;
+    int m_assetBundles_m_size;
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void* hkArrayUtil_reserve(void*, void*, Object*, int, int);
 void* hkArrayUtil_reserveMore(void*, void*, int);
 
-int hkbBehaviorQueryUtils_getLoadedBundles(Object2* apArg1, Object* apArg2)
+int hkbBehaviorQueryUtils_getLoadedBundles(hkbAnimationBindingSet* apArg1, Object* apArg2)
 {
     __int64 tmp;
     int result = 0;
     apArg2->m8 = 0;
     if (apArg1 != 0)
     {
-        if (((int)(apArg2->mc & 0x3fffffff)) < apArg1->m28)
+        if (((int)(apArg2->mc & 0x3fffffff)) < apArg1->m_assetBundles_m_size)
         {
-            hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg2, apArg1->m28, 8);
+            hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg2, apArg1->m_assetBundles_m_size, 8);
         }
-        if (apArg1->m28 > 0)
+        if (apArg1->m_assetBundles_m_size > 0)
         {
             int cur = 0;
             __int64 cur2 = 0;
             do
             {
-                void* value = (*(void**)((uint8_t*)apArg1->m20 + cur2));
+                void* value = (*(void**)((uint8_t*)apArg1->m_assetBundles_m_data + cur2));
                 if (value != 0)
                 {
                     if (apArg2->m8 == (apArg2->mc & 0x3fffffff))
@@ -91,7 +91,7 @@ int hkbBehaviorQueryUtils_getLoadedBundles(Object2* apArg1, Object* apArg2)
                 }
                 cur = cur + 1;
                 cur2 = cur2 + 8;
-            } while ((cur) < apArg1->m28);
+            } while ((cur) < apArg1->m_assetBundles_m_size);
             result = apArg2->m8;
         }
         else
@@ -130,7 +130,7 @@ struct Node {
     uint64_t m90;
 };
 
-struct BehaviorGraph {
+struct hkbBehaviorGraph {
     uint8_t pad0[0xc0];
     void* m_c0;
 };
@@ -158,7 +158,7 @@ __declspec(noalias) void hkArrayUtil_reserveMore(void*, OutArray*, int);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, void*, void*);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 
-int hkbBehaviorQueryUtils_getReferencedAssetsToLoad(BehaviorGraph* behavior, OutArray* out)
+int hkbBehaviorQueryUtils_getReferencedAssetsToLoad(hkbBehaviorGraph* behavior, OutArray* out)
 {
     int ret_p2;
     out->m_size = 0;
@@ -236,7 +236,7 @@ int hkbBehaviorQueryUtils_getReferencedAssetsToLoad(BehaviorGraph* behavior, Out
 // @f4 0x141a7f9e0
 namespace ns_hkbBehaviorQueryUtils_getReferencedAnimations {
 struct Object;
-struct Object2;
+struct hkbBehaviorGraph;
 struct Object3;
 struct NodeBehaviorPair;
 struct Object4;
@@ -249,7 +249,7 @@ struct Object
     int mc;
 };
 
-struct Object2
+struct hkbBehaviorGraph
 {
     uint8_t pad0[0xc0];
     void* mc0;
@@ -295,7 +295,7 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, unsigned char*, void*);
 void hkbUtils_collectNodesLeafFirst(void*, void*, int, void*);
 
-int hkbBehaviorQueryUtils_getReferencedAnimations(Object2* behavior, Object* referencedAnimationsOut)
+int hkbBehaviorQueryUtils_getReferencedAnimations(hkbBehaviorGraph* behavior, Object* referencedAnimationsOut)
 {
     StackObj20 nodeInfos;
     unsigned char animationNameMap[32];
@@ -524,24 +524,24 @@ struct ActiveNodeInfo {
     const hkbBehaviorGraph* m_behavior;
 };
 
-struct VariableValueSet {
+struct hkbBehaviorGraphData {
     hkUint8 m_pad0[0x28];
-    int m_numVars;
+    int m_variableInfos_m_size;
 };
 
-struct EventIdMapData {
+struct hkbSymbolIdMap {
     hkUint8 m_pad0[0x18];
-    int m_numEvents;
+    int m_internalToExternalMap_m_size;
 };
 
 class hkbBehaviorGraph {
 public:
     hkUint8 m_pad0[0xc8];
-    const VariableValueSet* m_variableValueSet;
+    const hkbBehaviorGraphData* m_variableValueSet;
     hkUint8 m_padD0[0x10];
     const hkArray<ActiveNodeInfo*>* m_activeNodes;
     hkUint8 m_padE8[8];
-    const EventIdMapData* m_eventIdMap;
+    const hkbSymbolIdMap* m_eventIdMap;
     hkUint8 m_padF8[8];
     const hkbSymbolIdMap* m_variableIdMap;
     hkUint8 m_pad108[0xa2];
@@ -587,10 +587,10 @@ extern "C" void hkbBehaviorQueryUtils_getActiveEventsAndVariables(const hkbBehav
         return;
     }
 
-    int numEvents = behavior->m_eventIdMap->m_numEvents;
+    int numEvents = behavior->m_eventIdMap->m_internalToExternalMap_m_size;
     int numVars = 0;
     if (behavior->m_variableValueSet) {
-        numVars = behavior->m_variableValueSet->m_numVars;
+        numVars = behavior->m_variableValueSet->m_variableInfos_m_size;
     }
 
     hkPointerMap<int, bool> eventMap;
@@ -706,24 +706,24 @@ template class hkStringMap<bool, hkContainerHeapAllocator>;
 
 // @f4 0x141a81490
 namespace ns_hkbAssetBundleStringData_ctor_hkbBehaviorQueryUtils {
-struct Object;
+struct hkbAssetBundleStringData;
 
-struct Object
+struct hkbAssetBundleStringData
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
-    unsigned int m14; // +0x14
+    void* m_assetNames_m_data; // +0x8
+    int m_assetNames_m_size; // +0x10
+    unsigned int m_assetNames_m_capacityAndFlags; // +0x14
 };
 
 void hkStringPtr_ctor(void*);
 
-void* hkbAssetBundleStringData_ctor_hkbBehaviorQueryUtils(Object* apArg1)
+void* hkbAssetBundleStringData_ctor_hkbBehaviorQueryUtils(hkbAssetBundleStringData* apArg1)
 {
     hkStringPtr_ctor(apArg1);
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    apArg1->m14 = 0x80000000;
+    apArg1->m_assetNames_m_data = 0;
+    apArg1->m_assetNames_m_size = 0;
+    apArg1->m_assetNames_m_capacityAndFlags = 0x80000000;
     return apArg1;
 }
 }   // namespace ns_hkbAssetBundleStringData_ctor_hkbBehaviorQueryUtils
@@ -835,21 +835,21 @@ template hkbFootIkTransforms& hkArrayBase<hkbFootIkTransforms>::_expandOne(hkMem
 
 // @f4 0x141a81720
 namespace ns_hkArrayBase_hkbHandIkTransforms_expandOne {
-struct Element
+struct hkbHandIkTransforms
 {
     uint8_t data[0xf0];
 };
 
 struct Object
 {
-    Element* data;
+    hkbHandIkTransforms* data;
     int32_t size;
     uint32_t flags;
 };
 
 void hkArrayUtil_reserveMore(void* lock, Object* array, uint32_t itemSize);
 
-Element* hkArrayBase_hkbHandIkTransforms_expandOne(Object* array, void* lock)
+hkbHandIkTransforms* hkArrayBase_hkbHandIkTransforms_expandOne(Object* array, void* lock)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0xf0);
@@ -1208,14 +1208,14 @@ hkbFootIkTransforms& hkbFootIkTransformArray::expandOne()
 namespace ns_hkArray_hkbHandIkTransforms_hkContainerHeapAllocator_expandOne {
 struct Object;
 
-struct Element
+struct hkbHandIkTransforms
 {
     uint8_t data[0xf0];
 };
 
 struct LocalObject
 {
-    Element* data;
+    hkbHandIkTransforms* data;
     int32_t size;
     uint32_t flags;
 };
@@ -1223,7 +1223,7 @@ struct LocalObject
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,Object*,uint32_t);
 
-Element* hkArray_hkbHandIkTransforms_hkContainerHeapAllocator_expandOne(LocalObject* array)
+hkbHandIkTransforms* hkArray_hkbHandIkTransforms_hkContainerHeapAllocator_expandOne(LocalObject* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (Object*)array, 0xf0);

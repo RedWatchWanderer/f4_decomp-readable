@@ -571,7 +571,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Stream_1608e00 {
+struct IAnimationStreamWrite {
     virtual void v0();
     virtual void v8();
     virtual void v10();
@@ -606,9 +606,9 @@ struct Obj_1608e00 {
 
 extern "C" void* __fastcall BShkbAnimationGraph_GetGraphTypeImpl(void* item);
 extern "C" uint64_t __fastcall BSFixedString_QString(void* p);
-extern "C" uint8_t __fastcall BShkbAnimationGraph_SaveImpl(void* item, Stream_1608e00* s, uint8_t flag);
+extern "C" uint8_t __fastcall BShkbAnimationGraph_SaveImpl(void* item, IAnimationStreamWrite* s, uint8_t flag);
 
-uint8_t __fastcall LocalTarget(Obj_1608e00* self, Stream_1608e00* s, uint8_t flag) {
+uint8_t __fastcall LocalTarget(Obj_1608e00* self, IAnimationStreamWrite* s, uint8_t flag) {
     uint8_t ok = 1;
     LockGuard guard(&self->lock);
     uint32_t sz = self->size;

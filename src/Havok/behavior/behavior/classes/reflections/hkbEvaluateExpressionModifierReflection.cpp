@@ -119,15 +119,15 @@ void* getVtablehkbExpressionDataArray()
 namespace ns_hkArrayUtil_destruct_hkbExpressionData {
 void hkStringPtr_dtor(void* entry);
 
-struct Entry {
+struct hkStringPtr {
     char unk00[0x18];
 };
 
-struct Table {
-    Entry entries[1];
+struct hkbExpressionData {
+    hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkbExpressionData(Table* table, int count)
+void hkArrayUtil_destruct_hkbExpressionData(hkbExpressionData* table, int count)
 {
     for (int index = count - 1; index >= 0; --index)
     {

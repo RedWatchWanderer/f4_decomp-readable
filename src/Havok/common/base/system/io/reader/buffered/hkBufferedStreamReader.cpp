@@ -13,20 +13,20 @@
 
 // @f4 0x141749970
 namespace ns_hkBufferedStreamReader_ctor {
-struct Object;
-struct Object2;
+struct hkBufferedStreamReader;
+struct hkStreamReader;
 
-struct Object
+struct hkBufferedStreamReader
 {
     void* m0; // +0x0
     unsigned int m8; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* m_stream; // +0x10
     void* m18; // +0x18
     unsigned char m20; // +0x20
 };
 
-struct Object2
+struct hkStreamReader
 {
     virtual void vf0();
     virtual void vf1();
@@ -36,7 +36,7 @@ struct Object2
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void* vf8(Object2*, int);
+    virtual void* vf8(hkStreamReader*, int);
 };
 
 extern unsigned char hkBufferedStreamReader_vftable[];
@@ -57,23 +57,23 @@ static inline void HkAddReference(void* p)
     }
 }
 
-Object* hkBufferedStreamReader_ctor(Object* apArg1, Object2* apArg2, int apArg3)
+hkBufferedStreamReader* hkBufferedStreamReader_ctor(hkBufferedStreamReader* apArg1, hkStreamReader* apArg2, int apArg3)
 {
     apArg1->m8 = 0xffff0001;
-    apArg1->m10 = apArg2;
+    apArg1->m_stream = apArg2;
     apArg1->m0 = hkBufferedStreamReader_vftable;
     apArg1->m18 = (apArg2->vf8(apArg2, apArg3));
     hkBufferedStreamReader_Buffer_ctor(&apArg1->m20, apArg3);
-    HkAddReference(apArg1->m10);
+    HkAddReference(apArg1->m_stream);
     return apArg1;
 }
 }   // namespace ns_hkBufferedStreamReader_ctor
 
 // @f4 0x1417499f0
 namespace ns_hkBufferedStreamReader_dtor {
-struct Object;
+struct hkBufferedStreamReader;
 
-struct Object
+struct hkBufferedStreamReader
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -105,7 +105,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkBufferedStreamReader_dtor(Object* apArg1)
+void* hkBufferedStreamReader_dtor(hkBufferedStreamReader* apArg1)
 {
     apArg1->m0 = hkBufferedStreamReader_vftable;
     HkRemoveReference(apArg1->m10);
@@ -117,7 +117,7 @@ void* hkBufferedStreamReader_dtor(Object* apArg1)
 
 // @f4 0x141749a70
 namespace ns_hkBufferedStreamReader_read {
-struct BufferedStream
+struct hkBufferedStreamReader
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -131,7 +131,7 @@ struct BufferedStream
 void hkString_memCpy(void*,const void*,uint32_t);
 int32_t refillBuffer(void* reader, uint8_t* buffer, int32_t capacity);
 
-int32_t hkBufferedStreamReader_read(BufferedStream* stream, uint8_t* dest, int32_t count)
+int32_t hkBufferedStreamReader_read(hkBufferedStreamReader* stream, uint8_t* dest, int32_t count)
 {
     int32_t available = stream->end - stream->position;
     int32_t remaining = count;
@@ -330,16 +330,16 @@ void* hkBufferedStreamReader_isOk(Object* apArg1, Object4* apArg2)
 
 // @f4 0x141749d10
 namespace ns_hkBufferedStreamReader_isSeekTellSupported {
-struct Object;
+struct hkBufferedStreamReader;
 
-struct Object
+struct hkBufferedStreamReader
 {
     uint8_t pad0[0x18];
     void* m18; // +0x18
 };
 
 
-Object* hkBufferedStreamReader_isSeekTellSupported(Object* apArg1)
+hkBufferedStreamReader* hkBufferedStreamReader_isSeekTellSupported(hkBufferedStreamReader* apArg1)
 {
     return (apArg1->m18 != 0 ? apArg1 : 0);
 }
@@ -490,10 +490,10 @@ void hkBufferedStreamReader_Buffer_dtor(uint64_t *self)
 
 // @f4 0x141749e20
 namespace ns_refillBuffer {
-struct Object;
+struct hkStreamReader;
 struct Object2;
 
-struct Object
+struct hkStreamReader
 {
     virtual void vf0();
     virtual void vf1();
@@ -509,7 +509,7 @@ struct Object2
 };
 
 
-int refillBuffer(Object* apArg1, void* apArg2, int apArg3)
+int refillBuffer(hkStreamReader* apArg1, void* apArg2, int apArg3)
 {
     __int64 tmp;
     Object2* result = (Object2*)(apArg1->vf4(&tmp, apArg3));

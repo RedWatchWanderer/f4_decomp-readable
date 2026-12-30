@@ -118,7 +118,7 @@ struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,u
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
-struct Object{void* field00;void* field08;void* field10;void* field18;ArrayStorage first;ArrayStorage second;void hclConstraintSet_dtor();void hclBendStiffnessConstraintSetMx_dtor();};void Object::hclBendStiffnessConstraintSetMx_dtor(){second.release(48);first.release(768);hclConstraintSet_dtor();}
+struct hclBendStiffnessConstraintSetMx{void* field00;void* field08;void* field10;void* field18;ArrayStorage first;ArrayStorage second;void hclConstraintSet_dtor();void hclBendStiffnessConstraintSetMx_dtor();};void hclBendStiffnessConstraintSetMx::hclBendStiffnessConstraintSetMx_dtor(){second.release(48);first.release(768);hclConstraintSet_dtor();}
 }   // namespace ns_hclBendStiffnessConstraintSetMx_dtor
 
 // @f4 0x141df53b0

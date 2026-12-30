@@ -206,27 +206,27 @@ struct Entry
     char pad20[0x20];
 };
 
-class Table
+class HelpMessageManager
 {
 public:
     void HelpMessageManager_Revert();
 
     char pad00[0x20];
     BSTArrayHeapAllocator allocator;    // 0x20
-    uint32_t size;                      // 0x30
+    uint32_t ActiveArray_iSize;                      // 0x30
     uint32_t pad34;
-    int32_t current;                    // 0x38
-    uint32_t field3c;                   // 0x3c
+    int32_t uiCurrentMessageIndex;                    // 0x38
+    uint32_t iCurrentMessageGroup;                   // 0x3c
     BSSpinLock lock;                    // 0x40
 };
 
-void Table::HelpMessageManager_Revert()
+void HelpMessageManager::HelpMessageManager_Revert()
 {
     BSAutoLock guard(&lock);
     if (allocator.data)
     {
         Entry* e = (Entry*)allocator.data;
-        uint32_t n = size;
+        uint32_t n = ActiveArray_iSize;
         if (n)
         {
             uint64_t i = n;
@@ -240,10 +240,10 @@ void Table::HelpMessageManager_Revert()
             } while (i != 0);
         }
         allocator.Deallocate();
-        size = 0;
+        ActiveArray_iSize = 0;
     }
-    current = -1;
-    field3c = 0;
+    uiCurrentMessageIndex = -1;
+    iCurrentMessageGroup = 0;
 }
 }   // namespace ns_HelpMessageManager_Revert
 
@@ -347,54 +347,54 @@ void HelpMessageManager::PerformInputProcessing(InputEvent const* apQueueHead)
 
 // @f4 0x141277260
 namespace ns_HelpMessageManager_ShowHelpMessage {
-struct Object
+struct Data
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pMessageForm;
+    uint64_t strEvent;
+    uint64_t strMsg;
+    uint64_t strContext;
     uint64_t unk20;
     uint32_t nextFree;
     uint32_t refCount;
-    uint32_t unk30;
+    uint32_t uiMessageConversionFailures;
     uint32_t generation;
     uint32_t unk38;
     uint32_t unk3c;
 };
 
-struct Manager
+struct HelpMessageManager
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    Object* entries;
+    Data* ActiveArray_pBuffer;
     uint64_t unk28;
-    uint32_t count;
+    uint32_t ActiveArray_iSize;
     uint32_t unk34;
-    uint32_t freeIndex;
-    uint32_t generation;
+    uint32_t uiCurrentMessageIndex;
+    uint32_t iCurrentMessageGroup;
     BSSpinLock lock;
 };
 
-bool HelpMessageManager_Data_IsInContext(Object* entry);
+bool HelpMessageManager_Data_IsInContext(Data* entry);
 
-void HelpMessageManager_ShowHelpMessage(Manager* manager, uint32_t index)
+void HelpMessageManager_ShowHelpMessage(HelpMessageManager* manager, uint32_t index)
 {
     BSAutoLock<BSSpinLock> guard(manager->lock);
 
-    uint32_t count = manager->count;
-    if (manager->freeIndex >= count && index < count)
+    uint32_t count = manager->ActiveArray_iSize;
+    if (manager->uiCurrentMessageIndex >= count && index < count)
     {
-        Object* entry = &manager->entries[index];
+        Data* entry = &manager->ActiveArray_pBuffer[index];
         if (HelpMessageManager_Data_IsInContext(entry))
         {
-            uint32_t generation = manager->generation;
-            if (generation == 0 || generation == entry->generation)
+            uint32_t iCurrentMessageGroup = manager->iCurrentMessageGroup;
+            if (iCurrentMessageGroup == 0 || iCurrentMessageGroup == entry->generation)
             {
                 --entry->refCount;
                 entry->nextFree = 0;
-                manager->freeIndex = index;
+                manager->uiCurrentMessageIndex = index;
             }
         }
     }

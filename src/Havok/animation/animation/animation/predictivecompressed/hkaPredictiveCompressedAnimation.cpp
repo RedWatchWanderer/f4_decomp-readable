@@ -123,7 +123,7 @@ int hkaPredictiveCompressedAnimation_getNumDataChunks()
 // @f4 0x1420169d0
 namespace ns_hkaPredictiveCompressedAnimation_getDataChunks {
 struct Object;
-struct Object2;
+struct hkaPredictiveCompressedAnimation;
 
 struct Object
 {
@@ -140,43 +140,43 @@ struct Object
     int m38; // +0x38
 };
 
-struct Object2
+struct hkaPredictiveCompressedAnimation
 {
     uint8_t pad0[0x38];
-    void* m38; // +0x38
+    void* m_compressedData_m_data; // +0x38
     uint8_t pad40[0x8];
-    void* m48; // +0x48
-    int m50; // +0x50
+    void* m_intData_m_data; // +0x48
+    int m_intData_m_size; // +0x50
     uint8_t pad54[0x2c];
-    void* m80; // +0x80
-    int m88; // +0x88
+    void* m_floatData_m_data; // +0x80
+    int m_floatData_m_size; // +0x88
 };
 
 void hkaPredictiveCompressedAnimation_getCompressedDataOffset(void*, void*, void*, void*);
 
-int hkaPredictiveCompressedAnimation_getDataChunks(Object2* apArg1, void* apArg2, void* apArg3, Object* apArg4)
+int hkaPredictiveCompressedAnimation_getDataChunks(hkaPredictiveCompressedAnimation* apArg1, void* apArg2, void* apArg3, Object* apArg4)
 {
     int tmp;
     int tmp2;
     apArg4->m0 = apArg1;
     apArg4->m8 = 0xc0;
     hkaPredictiveCompressedAnimation_getCompressedDataOffset(apArg1, apArg2, &tmp2, &tmp);
-    apArg4->m10 = ((uint8_t*)apArg1->m38 + ((unsigned __int64)(unsigned int)tmp2));
+    apArg4->m10 = ((uint8_t*)apArg1->m_compressedData_m_data + ((unsigned __int64)(unsigned int)tmp2));
     apArg4->m18 = tmp - tmp2;
     void* value = 0;
-    if (apArg1->m50 != 0)
+    if (apArg1->m_intData_m_size != 0)
     {
-        value = apArg1->m48;
+        value = apArg1->m_intData_m_data;
     }
-    int value2 = apArg1->m50;
+    int value2 = apArg1->m_intData_m_size;
     apArg4->m20 = value;
     apArg4->m28 = value2 + value2;
     void* value3 = 0;
-    if (apArg1->m88 != 0)
+    if (apArg1->m_floatData_m_size != 0)
     {
-        value3 = apArg1->m80;
+        value3 = apArg1->m_floatData_m_data;
     }
-    int value4 = apArg1->m88 * 4;
+    int value4 = apArg1->m_floatData_m_size * 4;
     apArg4->m30 = value3;
     apArg4->m38 = value4;
     return value4;
@@ -279,35 +279,35 @@ bool hkaPredictiveCompressedAnimation_requiresSkeleton()
 
 // @f4 0x142016b20
 namespace ns_hkaPredictiveCompressedAnimation_getSkeleton {
-struct Object;
+struct hkaPredictiveCompressedAnimation;
 
-struct Object
+struct hkaPredictiveCompressedAnimation
 {
     uint8_t pad0[0xb0];
-    void* mb0; // +0xb0
+    void* m_skeleton; // +0xb0
 };
 
 
-void* hkaPredictiveCompressedAnimation_getSkeleton(Object* apArg1)
+void* hkaPredictiveCompressedAnimation_getSkeleton(hkaPredictiveCompressedAnimation* apArg1)
 {
-    return apArg1->mb0;
+    return apArg1->m_skeleton;
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_getSkeleton
 
 // @f4 0x142016b30
 namespace ns_hkaPredictiveCompressedAnimation_setSkeleton {
-struct Object;
+struct hkaPredictiveCompressedAnimation;
 
-struct Object
+struct hkaPredictiveCompressedAnimation
 {
     uint8_t pad0[0xb0];
-    void* mb0; // +0xb0
+    void* m_skeleton; // +0xb0
 };
 
 
-void hkaPredictiveCompressedAnimation_setSkeleton(Object* apArg1, void* apArg2)
+void hkaPredictiveCompressedAnimation_setSkeleton(hkaPredictiveCompressedAnimation* apArg1, void* apArg2)
 {
-    apArg1->mb0 = apArg2;
+    apArg1->m_skeleton = apArg2;
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_setSkeleton
 
@@ -904,7 +904,7 @@ extern "C" void hkLocalBuffer_unsigned_char_dtor(hkLocalBuffer<unsigned char>* p
 // @f4 0x14201a3a0
 namespace ns_hkArrayBase_pushBack_hkaPredictiveCompressedAnimation {
 struct Object;
-struct Object2;
+struct TrackCompressionParams;
 struct Object3;
 
 struct Object
@@ -914,7 +914,7 @@ struct Object
     int mc;
 };
 
-struct Object2
+struct TrackCompressionParams
 {
     int m0;
     int m4;
@@ -940,7 +940,7 @@ struct Object3
 
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_pushBack_hkaPredictiveCompressedAnimation(Object* apArg1, void* apArg2, Object2* apArg3)
+void hkArrayBase_pushBack_hkaPredictiveCompressedAnimation(Object* apArg1, void* apArg2, TrackCompressionParams* apArg3)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -965,7 +965,7 @@ void hkArrayBase_pushBack_hkaPredictiveCompressedAnimation(Object* apArg1, void*
 // @f4 0x14201a490
 namespace ns_hkArray_pushBack_hkaPredictiveCompressedAnimation {
 struct Object;
-struct Object2;
+struct TrackCompressionParams;
 struct Object3;
 
 struct Object
@@ -975,7 +975,7 @@ struct Object
     int mc;
 };
 
-struct Object2
+struct TrackCompressionParams
 {
     int m0;
     int m4;
@@ -1002,7 +1002,7 @@ struct Object3
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArray_pushBack_hkaPredictiveCompressedAnimation(Object* apArg1, Object2* apArg2)
+void hkArray_pushBack_hkaPredictiveCompressedAnimation(Object* apArg1, TrackCompressionParams* apArg2)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {

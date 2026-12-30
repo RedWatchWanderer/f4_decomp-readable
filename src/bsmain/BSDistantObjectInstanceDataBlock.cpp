@@ -62,23 +62,23 @@ uint64_t BSDistantObjectInstanceDataBlock_ctor_uint(uint64_t self, uint32_t auiO
 
 // @f4 0x141d026c0
 namespace ns_BSDistantObjectInstanceDataBlock_ctor {
-struct Object
+struct BSDistantObjectInstanceDataBlock
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 pData;
+	unsigned __int64 pIDs;
 	unsigned __int64 u20;
 };
 extern void* BSDistantObjectInstanceDataBlock_vftable[];
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(BSDistantObjectInstanceDataBlock* apThis);
 
-Object* BSDistantObjectInstanceDataBlock_ctor(Object* apThis)
+BSDistantObjectInstanceDataBlock* BSDistantObjectInstanceDataBlock_ctor(BSDistantObjectInstanceDataBlock* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = BSDistantObjectInstanceDataBlock_vftable;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->pData = 0;
+	apThis->pIDs = 0;
 	apThis->u20 = 0;
 	return apThis;
 }
@@ -86,26 +86,26 @@ Object* BSDistantObjectInstanceDataBlock_ctor(Object* apThis)
 
 // @f4 0x141d027a0
 namespace ns_BSDistantObjectInstanceDataBlock_SetInstance {
-struct Record
+struct Instance
 {
     std::aligned_storage<32, 8>::type payload;
 };
 
-struct RecordTable
+struct BSDistantObjectInstanceDataBlock
 {
     void* allocator;
-    uint32_t count;
+    uint32_t m_uiRefCount;
     uint32_t capacity;
-    Record* records;
-    uint32_t* identifiers;
+    Instance* pData;
+    uint32_t* pIDs;
 
-    void BSDistantObjectInstanceDataBlock_SetInstance(uint32_t index, const Record& record, uint32_t identifier);
+    void BSDistantObjectInstanceDataBlock_SetInstance(uint32_t index, const Instance& record, uint32_t identifier);
 };
 
-void RecordTable::BSDistantObjectInstanceDataBlock_SetInstance(uint32_t index, const Record& record, uint32_t identifier)
+void BSDistantObjectInstanceDataBlock::BSDistantObjectInstanceDataBlock_SetInstance(uint32_t index, const Instance& record, uint32_t identifier)
 {
-    memcpy_s(&records[index], sizeof(Record), &record, sizeof(Record));
-    identifiers[index] = identifier;
+    memcpy_s(&pData[index], sizeof(Instance), &record, sizeof(Instance));
+    pIDs[index] = identifier;
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_SetInstance
 
@@ -360,7 +360,7 @@ struct Instance {
     uint64_t unk18;
 };
 
-struct Record {
+struct BSDistantObjectInstanceDataBlock {
     uint64_t unk00;
     uint64_t unk08;
     Instance* pData;
@@ -369,7 +369,7 @@ struct Record {
     uint32_t uiObject;
 };
 
-class StreamWriter {
+class NiBinaryStream {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -379,10 +379,10 @@ public:
     virtual void unk28();
     virtual uint64_t unk30(const void* buffer, uint32_t size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Stream {
+struct NiStream {
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
@@ -442,7 +442,7 @@ struct Stream {
     uint64_t unk1c0;
     uint64_t unk1c8;
     uint64_t unk1d0;
-    uint64_t unk1d8;
+    uint64_t m_kGroups_ExtendedBuffer_Core_Buffer;
     uint64_t unk1e0;
     uint64_t unk1e8;
     uint64_t unk1f0;
@@ -481,45 +481,45 @@ struct Stream {
     uint64_t unk2f8;
     uint64_t unk300;
     uint64_t unk308;
-    uint64_t unk310;
+    uint64_t m_pkSearchPath;
     uint64_t unk318;
-    uint64_t unk320;
+    uint64_t m_kObjects_m_pBase;
     uint64_t unk328;
     uint64_t unk330;
     uint64_t unk338;
-    uint64_t unk340;
+    uint64_t m_kObjectSizes_m_pBase;
     uint64_t unk348;
     uint64_t unk350;
     uint64_t unk358;
-    uint64_t unk360;
+    uint64_t m_kTopObjects_m_pBase;
     uint64_t unk368;
     uint64_t unk370;
     uint64_t unk378;
-    uint64_t unk380;
+    uint64_t m_kFixedStrings_m_pBase;
     uint64_t unk388;
     uint64_t unk390;
-    uint64_t unk398;
-    StreamWriter* writer;
+    uint64_t m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
-static inline void WriteBytes(Stream* stream, const void* buffer, uint32_t size)
+static inline void WriteBytes(NiStream* stream, const void* buffer, uint32_t size)
 {
-    StreamWriter* writer = stream->writer;
-    writer->position += writer->unk30(buffer, size);
+    NiBinaryStream* writer = stream->m_pkOstr;
+    writer->m_uiAbsoluteCurrentPos += writer->unk30(buffer, size);
 }
 
 template <typename T>
-static inline void WriteArray(Stream* stream, Record* record, T* data)
+static inline void WriteArray(NiStream* stream, BSDistantObjectInstanceDataBlock* record, T* data)
 {
-    StreamWriter* writer = stream->writer;
+    NiBinaryStream* writer = stream->m_pkOstr;
     uint64_t count = record->uiInstanceCount;
-    writer->position += writer->unk30(data, static_cast<uint32_t>(count * sizeof(T)));
+    writer->m_uiAbsoluteCurrentPos += writer->unk30(data, static_cast<uint32_t>(count * sizeof(T)));
 }
 
-void NiObject_SaveBinary(Record* record, Stream* stream);
+void NiObject_SaveBinary(BSDistantObjectInstanceDataBlock* record, NiStream* stream);
 
 // src: PC_PDB_2019 0x141d02b70
-void BSDistantObjectInstanceDataBlock_SaveBinary(Record* record, Stream* stream)
+void BSDistantObjectInstanceDataBlock_SaveBinary(BSDistantObjectInstanceDataBlock* record, NiStream* stream)
 {
     NiObject_SaveBinary(record, stream);
     WriteBytes(stream, &record->uiObject, 4);

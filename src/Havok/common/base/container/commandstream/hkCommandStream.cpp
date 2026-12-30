@@ -43,14 +43,14 @@ hkBlockStreamCommandWriter::hkBlockStreamCommandWriter()
 
 // @f4 0x141769700
 namespace ns_hkBlockStreamCommandWriter_exec {
-struct Object;
+struct hkCommand;
 struct hkBlockStreamCommandWriter;
 struct Object3;
 struct Object4;
 
-struct Object
+struct hkCommand
 {
-    unsigned short m0;
+    unsigned short m_sizePaddedTo16;
 };
 
 struct hkBlockStreamCommandWriter
@@ -73,34 +73,34 @@ struct Object4
     unsigned char m20;
 };
 
-void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Object3*, Object*);
+void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Object3*, hkCommand*);
 
-void hkBlockStreamCommandWriter_exec(hkBlockStreamCommandWriter* apThis, Object* command)
+void hkBlockStreamCommandWriter_exec(hkBlockStreamCommandWriter* apThis, hkCommand* command)
 {
     Object3* sub = (Object3*)&apThis->m10;
     void* value5;
     int value6;
-    if (((int)(sub->m10 + (&command->m0)[0])) <= 0xfe0)
+    if (((int)(sub->m10 + (&command->m_sizePaddedTo16)[0])) <= 0xfe0)
     {
         value5 = (uint8_t*)&sub->m8->m20 + (__int64)sub->m10;
-        value6 = command->m0;
+        value6 = command->m_sizePaddedTo16;
     }
     else
     {
-        int value2 = command->m0;
+        int value2 = command->m_sizePaddedTo16;
         void* result = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(sub, command);
         value5 = result;
         value6 = value2;
     }
     if ((value6 >> 2) > 0)
     {
-        Object* cur = command;
+        hkCommand* cur = command;
         __int64 base = (uint8_t*)value5 - (uint8_t*)command;
         unsigned __int64 cur2 = (unsigned int)(value6 >> 2);
         do
         {
-            (*(int*)((uint8_t*)cur + 4 + base + -0x4)) = (*(int*)&cur->m0);
-            cur = (Object*)((uint8_t*)cur + 4);
+            (*(int*)((uint8_t*)cur + 4 + base + -0x4)) = (*(int*)&cur->m_sizePaddedTo16);
+            cur = (hkCommand*)((uint8_t*)cur + 4);
             cur2 = cur2 - 1;
         } while ((cur2) != 0);
     }
@@ -111,14 +111,14 @@ void hkBlockStreamCommandWriter_exec(hkBlockStreamCommandWriter* apThis, Object*
 
 // @f4 0x141769780
 namespace ns_hkBlockStreamCommandWriter_append {
-struct Object;
+struct hkCommand;
 struct hkBlockStreamCommandWriter;
 struct Object3;
 struct Object4;
 
-struct Object
+struct hkCommand
 {
-    unsigned short m0;
+    unsigned short m_sizePaddedTo16;
 };
 
 struct hkBlockStreamCommandWriter
@@ -141,34 +141,34 @@ struct Object4
     unsigned char m20;
 };
 
-void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Object3*, Object*);
+void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Object3*, hkCommand*);
 
-void hkBlockStreamCommandWriter_append(hkBlockStreamCommandWriter* apThis, Object* command)
+void hkBlockStreamCommandWriter_append(hkBlockStreamCommandWriter* apThis, hkCommand* command)
 {
     Object3* sub = (Object3*)&apThis->m10;
     void* value5;
     int value6;
-    if (((int)(sub->m10 + (&command->m0)[0])) <= 0xfe0)
+    if (((int)(sub->m10 + (&command->m_sizePaddedTo16)[0])) <= 0xfe0)
     {
         value5 = (uint8_t*)&sub->m8->m20 + (__int64)sub->m10;
-        value6 = command->m0;
+        value6 = command->m_sizePaddedTo16;
     }
     else
     {
-        int value2 = command->m0;
+        int value2 = command->m_sizePaddedTo16;
         void* result = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(sub, command);
         value5 = result;
         value6 = value2;
     }
     if ((value6 >> 2) > 0)
     {
-        Object* cur = command;
+        hkCommand* cur = command;
         __int64 base = (uint8_t*)value5 - (uint8_t*)command;
         unsigned __int64 cur2 = (unsigned int)(value6 >> 2);
         do
         {
-            (*(int*)((uint8_t*)cur + 4 + base + -0x4)) = (*(int*)&cur->m0);
-            cur = (Object*)((uint8_t*)cur + 4);
+            (*(int*)((uint8_t*)cur + 4 + base + -0x4)) = (*(int*)&cur->m_sizePaddedTo16);
+            cur = (hkCommand*)((uint8_t*)cur + 4);
             cur2 = cur2 - 1;
         } while ((cur2) != 0);
     }
@@ -219,12 +219,12 @@ public:
     virtual void* Slot04(const Message* message);
 };
 
-struct Dispatcher {
+struct hkPrimaryCommandDispatcher {
     Handler* handlers[1];
 };
 
 // src: reasoned; passes the message to slot 4 of the handler its kind selects. Name unknown.
-void* hkPrimaryCommandDispatcher_exec(const Dispatcher* dispatcher, const Message* message)
+void* hkPrimaryCommandDispatcher_exec(const hkPrimaryCommandDispatcher* dispatcher, const Message* message)
 {
     return dispatcher->handlers[message->kind]->Slot04(message);
 }
@@ -248,12 +248,12 @@ public:
     virtual void* Slot05(const Message* message);
 };
 
-struct Dispatcher {
+struct hkPrimaryCommandDispatcher {
     Handler* handlers[1];
 };
 
 // src: reasoned; passes the message to slot 5 of the handler its kind selects. Name unknown.
-void* hkPrimaryCommandDispatcher_print(const Dispatcher* dispatcher, const Message* message)
+void* hkPrimaryCommandDispatcher_print(const hkPrimaryCommandDispatcher* dispatcher, const Message* message)
 {
     return dispatcher->handlers[message->kind]->Slot05(message);
 }
@@ -261,16 +261,16 @@ void* hkPrimaryCommandDispatcher_print(const Dispatcher* dispatcher, const Messa
 
 // @f4 0x141769a20
 namespace ns_ErrorCommandDispatcher_ctor {
-struct Object
+struct ErrorCommandDispatcher
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 };
 extern void* ErrorCommandDispatcher_vftable[];
 
-Object* ErrorCommandDispatcher_ctor(Object* apThis)
+ErrorCommandDispatcher* ErrorCommandDispatcher_ctor(ErrorCommandDispatcher* apThis)
 {
-	apThis->u8 = 0xffff0001;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = ErrorCommandDispatcher_vftable;
 	return apThis;
 }
@@ -285,14 +285,14 @@ Pointer* hkBlockStream_Writer_ctor(Pointer* ptr)
 
 // @f4 0x141769a50
 namespace ns_ErrorCommandDispatcher_dtor {
-struct LocalC {
+struct ErrorCommandDispatcher {
     char* vptr;               // 0x00
 };
 
 // src: reasoned - constructor/destructor step that installs a vtable
 extern "C" char hkBaseObject_vftable;
 
-void ErrorCommandDispatcher_dtor(LocalC* self)
+void ErrorCommandDispatcher_dtor(ErrorCommandDispatcher* self)
 {
     self->vptr = &hkBaseObject_vftable;
 }

@@ -56,12 +56,12 @@ void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_Render_StateData_Interface_vftable;
 
-struct UnkObject {
+struct Interface {
     void *vftable;   // 00
 };
 
 // Releases the object when the delete flag is set.
-UnkObject *Scaleform_Render_StateData_Interface_scalar_deleting_dtor(UnkObject *object, unsigned char flags)
+Interface *Scaleform_Render_StateData_Interface_scalar_deleting_dtor(Interface *object, unsigned char flags)
 {
     object->vftable = &Scaleform_Render_StateData_Interface_vftable;
     if (flags & 1)

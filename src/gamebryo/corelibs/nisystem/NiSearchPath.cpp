@@ -11,7 +11,7 @@
 
 // @f4 0x141b3fd70
 namespace ns_NiSearchPath_ctor {
-struct Object
+struct NiSearchPath
 {
 	void** pVtable;
 	volatile unsigned int u8;
@@ -21,7 +21,7 @@ struct Object
 };
 extern void* NiSearchPath_vftable[];
 
-Object* NiSearchPath_ctor(Object* apThis)
+NiSearchPath* NiSearchPath_ctor(NiSearchPath* apThis)
 {
 	apThis->u8 = 0;
 	apThis->pVtable = NiSearchPath_vftable;
@@ -67,12 +67,12 @@ void NiFilename_ctor(void*);
 void NiFilename_GetFullPath(void*, void*, int);
 void NiPath_Standardize(void*);
 
-struct Object {
+struct NiSearchPath {
     uint8_t pad0[0x110];
     char path[0x104];
 };
 
-void NiSearchPath_SetReferencePath(Object* obj, const char* name)
+void NiSearchPath_SetReferencePath(NiSearchPath* obj, const char* name)
 {
     if (name != nullptr && *name != 0)
     {
@@ -94,16 +94,16 @@ void NiSearchPath_SetReferencePath(Object* obj, const char* name)
 namespace ns_NiSearchPath_Reset {
 // NiSearchPath_Reset: sets the 32-bit value at +0x08 to zero.
 // src: reasoned (name unknown)
-struct Object {
+struct NiSearchPath {
     uint64_t unk00;  // 00
-    uint32_t value;  // 08
+    uint32_t m_uiNextPath;  // 08
 
     void NiSearchPath_Reset();
 };
 
-void Object::NiSearchPath_Reset()
+void NiSearchPath::NiSearchPath_Reset()
 {
-    value = 0;
+    m_uiNextPath = 0;
 }
 }   // namespace ns_NiSearchPath_Reset
 

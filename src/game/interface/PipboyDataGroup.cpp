@@ -106,9 +106,9 @@ void PipboyDataGroup_Clear(char* self)
 
 // @f4 0x140c05110
 namespace ns_PipboyDataGroup_LockDataGroup {
-struct Object;
+struct PipboyDataGroup;
 
-struct Object
+struct PipboyDataGroup
 {
     uint8_t pad0[0x60];
     unsigned char m60; // +0x60
@@ -116,7 +116,7 @@ struct Object
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 
-void PipboyDataGroup_LockDataGroup(Object* apArg1)
+void PipboyDataGroup_LockDataGroup(PipboyDataGroup* apArg1)
 {
     EnterCriticalSection(&apArg1->m60);
 }
@@ -124,9 +124,9 @@ void PipboyDataGroup_LockDataGroup(Object* apArg1)
 
 // @f4 0x140c05130
 namespace ns_PipboyDataGroup_UnlockDataGroup {
-struct Object;
+struct PipboyDataGroup;
 
-struct Object
+struct PipboyDataGroup
 {
     uint8_t pad0[0x60];
     unsigned char m60; // +0x60
@@ -134,7 +134,7 @@ struct Object
 
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
-void PipboyDataGroup_UnlockDataGroup(Object* apArg1)
+void PipboyDataGroup_UnlockDataGroup(PipboyDataGroup* apArg1)
 {
     LeaveCriticalSection(&apArg1->m60);
 }
@@ -143,29 +143,29 @@ void PipboyDataGroup_UnlockDataGroup(Object* apArg1)
 // @f4 0x140c05150
 namespace ns_PipboyDataGroup_DispatchChanges {
 // src: reasoned name
-struct Settings {
+struct PipboyValue {
     char unknown000[0xc];
     bool enabled;
 };
 
-struct Tag {};
+struct PipboyValueChangedEvent {};
 
-struct Object {
+struct PipboyDataGroup {
     void* unknown000;
     Part part;
     char unknown009[0x87];
-    Settings* settings;
+    PipboyValue* rRootValue;
 
     void PipboyDataGroup_DispatchChanges();
 };
 
-void BSTEventSource_PipboyValueChangedEvent_Notify(Part* part, const Tag* tag);
+void BSTEventSource_PipboyValueChangedEvent_Notify(Part* part, const PipboyValueChangedEvent* tag);
 
 // Updates the part when enabled.
-void Object::PipboyDataGroup_DispatchChanges()
+void PipboyDataGroup::PipboyDataGroup_DispatchChanges()
 {
-    if (settings->enabled)
-        BSTEventSource_PipboyValueChangedEvent_Notify(&part, &Tag());
+    if (rRootValue->enabled)
+        BSTEventSource_PipboyValueChangedEvent_Notify(&part, &PipboyValueChangedEvent());
 }
 }   // namespace ns_PipboyDataGroup_DispatchChanges
 
@@ -401,9 +401,9 @@ uint64_t PipboyDataGroup_dtor(uint64_t self)
 
 // @f4 0x140c05540
 namespace ns_PipboyDataGroup_scalar_deleting_dtor {
-struct Object;
+struct PipboyDataGroup;
 
-struct Object
+struct PipboyDataGroup
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -419,7 +419,7 @@ void* BSTEventSource_PipboyValueChangedEvent_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* PipboyDataGroup_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* PipboyDataGroup_scalar_deleting_dtor(PipboyDataGroup* apArg1, int apArg2)
 {
     apArg1->m0 = PipboyDataGroup_vftable;
     DeleteCriticalSection(&apArg1->m60);

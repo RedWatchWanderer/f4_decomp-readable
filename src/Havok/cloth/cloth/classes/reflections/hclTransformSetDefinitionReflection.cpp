@@ -114,11 +114,11 @@ void hclTransformSetDefinition_operator_delete(void* p, hk_size_t nbytes)
 
 // @f4 0x141e03c50
 namespace ns_hclTransformSetDefinition_scalar_deleting_dtor {
-struct Object;
+struct hclTransformSetDefinition;
 struct Result1;
 class Type2_58;
 
-struct Object
+struct hclTransformSetDefinition
 {
 	void** pVtable;
 	char pad08[0x2];
@@ -139,7 +139,7 @@ class Type2_58
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2(Object*, unsigned int);
+	virtual void V2(hclTransformSetDefinition*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -147,7 +147,7 @@ extern void* hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-Object* hclTransformSetDefinition_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+hclTransformSetDefinition* hclTransformSetDefinition_scalar_deleting_dtor(hclTransformSetDefinition* apThis, unsigned int auiArg1)
 {
 	hkStringPtr_dtor(&apThis->k10);
 	apThis->pVtable = hkBaseObject_vftable;

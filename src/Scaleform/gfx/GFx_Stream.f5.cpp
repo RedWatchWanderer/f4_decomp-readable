@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x1422fa590
-struct StreamSource
+struct File
 {
     virtual int32_t unk00() = 0;
     virtual int32_t unk08() = 0;
@@ -17,79 +17,79 @@ struct StreamSource
     virtual int32_t read(void* dest, int32_t count) = 0;
 };
 
-struct BufferedStream
+struct Stream
 {
     uint8_t unk00[0x20];
-    StreamSource* source;
+    File* pInput;
     uint8_t unk28[0x24];
-    uint32_t begin;
-    uint32_t end;
-    uint32_t offset;
-    bool flag;
+    uint32_t Pos;
+    uint32_t DataSize;
+    uint32_t FilePos;
+    bool ResyncFile;
     uint8_t unk59[7];
-    uint8_t* buffer;
-    uint32_t capacity;
+    uint8_t* pBuffer;
+    uint32_t BufferSize;
     uint8_t inlineBuffer[0x200];
 };
 
-bool Scaleform_GFx_Stream_PopulateBuffer(BufferedStream* self, int32_t requested)
+bool Scaleform_GFx_Stream_PopulateBuffer(Stream* self, int32_t requested)
 {
-    BufferedStream* stream = self;
+    Stream* stream = self;
 
-    if (self->end == 0)
+    if (self->DataSize == 0)
     {
-        StreamSource* initialSource = stream->source;
+        File* initialSource = stream->pInput;
         if (initialSource != nullptr)
         {
             int32_t value = initialSource->unk20();
-            stream->flag = false;
-            stream->offset = value;
+            stream->ResyncFile = false;
+            stream->FilePos = value;
         }
     }
 
-    if (stream->begin < stream->end)
+    if (stream->Pos < stream->DataSize)
     {
-        memmove(stream->buffer, stream->buffer + stream->begin, stream->end - stream->begin);
-        stream->end -= stream->begin;
-        stream->begin = 0;
+        memmove(stream->pBuffer, stream->pBuffer + stream->Pos, stream->DataSize - stream->Pos);
+        stream->DataSize -= stream->Pos;
+        stream->Pos = 0;
     }
     else
     {
-        stream->begin = 0;
-        stream->end = 0;
+        stream->Pos = 0;
+        stream->DataSize = 0;
     }
 
-    StreamSource* source = stream->source;
+    File* source = stream->pInput;
     if (source != nullptr)
     {
-        int32_t space = (int32_t)(stream->capacity - stream->end);
-        int32_t read = source->read(stream->buffer + stream->end, space);
+        int32_t space = (int32_t)(stream->BufferSize - stream->DataSize);
+        int32_t read = source->read(stream->pBuffer + stream->DataSize, space);
         if (read < space)
         {
             if (read > 0)
             {
-                stream->end += read;
-                stream->offset += read;
+                stream->DataSize += read;
+                stream->FilePos += read;
             }
-            memset(stream->buffer + stream->end, 0, stream->capacity - stream->end);
-            int32_t available = (int32_t)(stream->end - stream->begin);
+            memset(stream->pBuffer + stream->DataSize, 0, stream->BufferSize - stream->DataSize);
+            int32_t available = (int32_t)(stream->DataSize - stream->Pos);
             bool enough = requested <= available;
             if (available < requested)
-                stream->end = stream->begin + requested;
+                stream->DataSize = stream->Pos + requested;
             return enough;
         }
-        stream->end += read;
-        stream->offset += read;
+        stream->DataSize += read;
+        stream->FilePos += read;
         return true;
     }
     else
     {
-        stream->buffer = stream->inlineBuffer;
-        stream->capacity = 0x200;
+        stream->pBuffer = stream->inlineBuffer;
+        stream->BufferSize = 0x200;
         memset(stream->inlineBuffer, 0, 0x200);
-        stream->begin = 0;
-        stream->end = stream->capacity;
-        stream->offset += stream->capacity;
+        stream->Pos = 0;
+        stream->DataSize = stream->BufferSize;
+        stream->FilePos += stream->BufferSize;
         return false;
     }
 }

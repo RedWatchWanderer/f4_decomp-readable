@@ -232,25 +232,25 @@ void ExtraMissingRefIDs_SetEnableParentID(StatusRecord* record, uint32_t status)
 // @f4 0x1400b5e10
 namespace ns_ExtraEssentialProtected_SetEssential {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct ExtraEssentialProtected {
     uint8_t unknown0[24];
-    bool value;
+    bool Essential;
 };
 
 // Stores the incoming value into the object's field.
-void ExtraEssentialProtected_SetEssential(Owner* self, bool value) { self->value = value; }
+void ExtraEssentialProtected_SetEssential(ExtraEssentialProtected* self, bool value) { self->Essential = value; }
 }   // namespace ns_ExtraEssentialProtected_SetEssential
 
 // @f4 0x1400b5e20
 namespace ns_BSExtraData_SetExtraType {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BSExtraData {
     uint8_t unknown0[18];
-    bool value;
+    bool cEtype;
 };
 
 // Stores the incoming value into the object's field.
-void BSExtraData_SetExtraType(Owner* self, bool value) { self->value = value; }
+void BSExtraData_SetExtraType(BSExtraData* self, bool value) { self->cEtype = value; }
 }   // namespace ns_BSExtraData_SetExtraType
 
 // @f4 0x1400b5e30
@@ -269,28 +269,28 @@ void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
 // @f4 0x1400b5e60
 namespace ns_MapMarkerData_SetFlags {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct MapMarkerData {
     uint8_t unknown0[16];
-    bool value;
+    bool cFlags;
 };
 
 // Stores the incoming value into the object's field.
-void MapMarkerData_SetFlags(Owner* self, bool value) { self->value = value; }
+void MapMarkerData_SetFlags(MapMarkerData* self, bool value) { self->cFlags = value; }
 }   // namespace ns_MapMarkerData_SetFlags
 
 // @f4 0x1400b5e70
 namespace ns_BGSSaveFormBuffer_SetForm {
-struct UnkObject {
+struct BGSSaveFormBuffer {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Buffer;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    void* unk28;
+    void* pForm;
 };
 
-void BGSSaveFormBuffer_SetForm(UnkObject* self, void* value) {
-    self->unk28 = value;
+void BGSSaveFormBuffer_SetForm(BGSSaveFormBuffer* self, void* value) {
+    self->pForm = value;
 }
 }   // namespace ns_BGSSaveFormBuffer_SetForm
 
@@ -382,88 +382,88 @@ void SetIndexedSlot34(unsigned __int64* values, int index, unsigned __int64 valu
 
 // @f4 0x1400b5f10
 namespace ns_BGSLoadFormData_SetLoadingPackageFromExtraData {
-struct LocalS {
+struct BGSLoadFormData {
     unsigned char unk00[0x20];
-    unsigned short flags;   // 0x20
+    unsigned short usFlags;   // 0x20
 };
 
-void BGSLoadFormData_SetLoadingPackageFromExtraData(LocalS* self, bool set)
+void BGSLoadFormData_SetLoadingPackageFromExtraData(BGSLoadFormData* self, bool set)
 {
     if (set)
-        self->flags |= 0x20;
+        self->usFlags |= 0x20;
     else
-        self->flags &= (unsigned short)0xffdf;
+        self->usFlags &= (unsigned short)0xffdf;
 }
 }   // namespace ns_BGSLoadFormData_SetLoadingPackageFromExtraData
 
 // @f4 0x1400b5f30
 namespace ns_BSPortal_SetMultiBoundRoomLeft {
-struct Obj {
+struct BSPortal {
     char m_pad_0x0[0x130];
     void* m_value;
 };
 
-void BSPortal_SetMultiBoundRoomLeft(Obj* self, void* v) { self->m_value = v; }
+void BSPortal_SetMultiBoundRoomLeft(BSPortal* self, void* v) { self->m_value = v; }
 }   // namespace ns_BSPortal_SetMultiBoundRoomLeft
 
 // @f4 0x1400b5f40
 namespace ns_BSPortal_SetMultiBoundRoomRight {
-struct Obj {
+struct BSPortal {
     char m_pad_0x0[0x138];
     void* m_value;
 };
 
-void BSPortal_SetMultiBoundRoomRight(Obj* self, void* v) { self->m_value = v; }
+void BSPortal_SetMultiBoundRoomRight(BSPortal* self, void* v) { self->m_value = v; }
 }   // namespace ns_BSPortal_SetMultiBoundRoomRight
 
 // @f4 0x1400b5f50
 namespace ns_ExtraOcclusionPlaneRefData_SetOcclusionPlaneLinkedRefData {
-struct UnkObject {
+struct ExtraOcclusionPlaneRefData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    void* unk18;
+    void* pData;
 };
 
-void ExtraOcclusionPlaneRefData_SetOcclusionPlaneLinkedRefData(UnkObject* self, void* value) {
-    self->unk18 = value;
+void ExtraOcclusionPlaneRefData_SetOcclusionPlaneLinkedRefData(ExtraOcclusionPlaneRefData* self, void* value) {
+    self->pData = value;
 }
 }   // namespace ns_ExtraOcclusionPlaneRefData_SetOcclusionPlaneLinkedRefData
 
 // @f4 0x1400b5f60
 namespace ns_BGSLoadFormData_SetOldChangeFlags {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BGSLoadFormData {
     uint8_t unknown0[28];
-    int value;
+    int iOldChangeFlags;
 };
 
 // Stores the incoming value into the object's field.
-void BGSLoadFormData_SetOldChangeFlags(Owner* self, int value) { self->value = value; }
+void BGSLoadFormData_SetOldChangeFlags(BGSLoadFormData* self, int value) { self->iOldChangeFlags = value; }
 }   // namespace ns_BGSLoadFormData_SetOldChangeFlags
 
 // @f4 0x1400b5f70
 namespace ns_ExtraReferenceHandles_SetOrigReference {
 // ExtraReferenceHandles_SetOrigReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
-struct Self {
+struct ExtraReferenceHandles {
     void* f00; void* f08; void* f10;
-    int value;
+    int hOriginalRef;
 };
-void ExtraReferenceHandles_SetOrigReference(Self* self, int* src) { self->value = *src; }
+void ExtraReferenceHandles_SetOrigReference(ExtraReferenceHandles* self, int* src) { self->hOriginalRef = *src; }
 }   // namespace ns_ExtraReferenceHandles_SetOrigReference
 
 // @f4 0x1400b5f80
 namespace ns_ExtraPatrolRefData_SetPatrolRefData {
-struct UnkObject {
+struct ExtraPatrolRefData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    void* unk18;
+    void* pPatrolData;
 };
 
-void ExtraPatrolRefData_SetPatrolRefData(UnkObject* self, void* value) {
-    self->unk18 = value;
+void ExtraPatrolRefData_SetPatrolRefData(ExtraPatrolRefData* self, void* value) {
+    self->pPatrolData = value;
 }
 }   // namespace ns_ExtraPatrolRefData_SetPatrolRefData
 
@@ -505,43 +505,43 @@ void SetThirdFlag(Record* record, bool enabled)
 
 // @f4 0x1400b5fb0
 namespace ns_ExtraPortalRefData_SetPortalLinkedRefData {
-struct UnkObject {
+struct ExtraPortalRefData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    void* unk18;
+    void* pData;
 };
 
-void ExtraPortalRefData_SetPortalLinkedRefData(UnkObject* self, void* value) {
-    self->unk18 = value;
+void ExtraPortalRefData_SetPortalLinkedRefData(ExtraPortalRefData* self, void* value) {
+    self->pData = value;
 }
 }   // namespace ns_ExtraPortalRefData_SetPortalLinkedRefData
 
 // @f4 0x1400b5fc0
 namespace ns_ExtraEssentialProtected_SetProtected {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct ExtraEssentialProtected {
     uint8_t unknown0[25];
-    bool value;
+    bool Protected;
 };
 
 // Stores the incoming value into the object's field.
-void ExtraEssentialProtected_SetProtected(Owner* self, bool value) { self->value = value; }
+void ExtraEssentialProtected_SetProtected(ExtraEssentialProtected* self, bool value) { self->Protected = value; }
 }   // namespace ns_ExtraEssentialProtected_SetProtected
 
 // @f4 0x1400b5fd0
 namespace ns_BGSLoadFormData_SetReconstructedForm {
-struct LocalS {
+struct BGSLoadFormData {
     unsigned char unk00[0x20];
-    unsigned short flags;   // 0x20
+    unsigned short usFlags;   // 0x20
 };
 
-void BGSLoadFormData_SetReconstructedForm(LocalS* self, bool set)
+void BGSLoadFormData_SetReconstructedForm(BGSLoadFormData* self, bool set)
 {
     if (set)
-        self->flags |= 8;
+        self->usFlags |= 8;
     else
-        self->flags &= (unsigned short)0xfff7;
+        self->usFlags &= (unsigned short)0xfff7;
 }
 }   // namespace ns_BGSLoadFormData_SetReconstructedForm
 
@@ -549,11 +549,11 @@ void BGSLoadFormData_SetReconstructedForm(LocalS* self, bool set)
 namespace ns_ExtraOriginalReference_SetReference {
 // ExtraOriginalReference_SetReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
-struct Self {
+struct ExtraOriginalReference {
     void* f00; void* f08; void* f10;
-    int value;
+    int hReference;
 };
-void ExtraOriginalReference_SetReference(Self* self, int* src) { self->value = *src; }
+void ExtraOriginalReference_SetReference(ExtraOriginalReference* self, int* src) { self->hReference = *src; }
 }   // namespace ns_ExtraOriginalReference_SetReference
 
 // @f4 0x1400b6000
@@ -564,15 +564,15 @@ void BSTBTreePolicy_Node_SetRightEntryNode_BSPointerHandle(unsigned __int64* val
 
 // @f4 0x1400b6010
 namespace ns_ExtraRoomRefData_SetRoomLinkedRefData {
-struct UnkObject {
+struct ExtraRoomRefData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    void* unk18;
+    void* pData;
 };
 
-void ExtraRoomRefData_SetRoomLinkedRefData(UnkObject* self, void* value) {
-    self->unk18 = value;
+void ExtraRoomRefData_SetRoomLinkedRefData(ExtraRoomRefData* self, void* value) {
+    self->pData = value;
 }
 }   // namespace ns_ExtraRoomRefData_SetRoomLinkedRefData
 
@@ -1008,17 +1008,17 @@ bool BSTArray_AITimeStamp_BSTArrayHeapAllocator_SetSize(FloatArray_BSTArray_AITi
 
 // @f4 0x1400b6610
 namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_SetSize {
-struct RefCountedObject
+struct TBO_InstanceData
 {
     virtual void vf0(int);
-    long refCount;
+    long uiRefCount;
 };
 
 class TESForm;
 struct BGSObjectInstance
 {
     TESForm* pObject;
-    RefCountedObject* spInstanceData_pPtr;
+    TBO_InstanceData* spInstanceData_pPtr;
 };
 
 extern "C" void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_ConstructDefaultItems(void*, uint32_t, uint32_t);
@@ -1045,10 +1045,10 @@ bool BSTArray_BGSObjectInstance::BSTArray_BGSObjectInstance_BSTArrayHeapAllocato
                 uint64_t count = size;
                 do
                 {
-                    RefCountedObject* obj = entry->spInstanceData_pPtr;
+                    TBO_InstanceData* obj = entry->spInstanceData_pPtr;
                     if (obj != nullptr)
                     {
-                        if (_InterlockedDecrement(&obj->refCount) == 0)
+                        if (_InterlockedDecrement(&obj->uiRefCount) == 0)
                         {
                             obj->vf0(1);
                         }
@@ -1216,13 +1216,13 @@ void MagicCaster_SetSkipCheckCast()
 // @f4 0x1400b6810
 namespace ns_ExtraSayToTopicInfo_SetSoundID {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct ExtraSayToTopicInfo {
     uint8_t unknown0[84];
-    int value;
+    int SoundID;
 };
 
 // Stores the incoming value into the object's field.
-void ExtraSayToTopicInfo_SetSoundID(Owner* self, int value) { self->value = value; }
+void ExtraSayToTopicInfo_SetSoundID(ExtraSayToTopicInfo* self, int value) { self->SoundID = value; }
 }   // namespace ns_ExtraSayToTopicInfo_SetSoundID
 
 // @f4 0x1400b6820
@@ -1244,11 +1244,11 @@ void BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTable
 namespace ns_ExtraHeadingTarget_SetTarget {
 // ExtraHeadingTarget_SetTarget: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
-struct Self {
+struct ExtraHeadingTarget {
     void* f00; void* f08; void* f10;
-    int value;
+    int hTarget;
 };
-void ExtraHeadingTarget_SetTarget(Self* self, int* src) { self->value = *src; }
+void ExtraHeadingTarget_SetTarget(ExtraHeadingTarget* self, int* src) { self->hTarget = *src; }
 }   // namespace ns_ExtraHeadingTarget_SetTarget
 
 // @f4 0x1400b68f0
@@ -1355,18 +1355,18 @@ struct ScopedReadLock  // src: reasoned
 	}
 };
 
-struct ExtraDataHolder  // src: reasoned
+struct ExtraDataList  // src: reasoned
 {
 	void* vftable;
 	BaseExtraList extraData;
-	uint64_t lockStorage;
+	uint64_t ExtraRWLock;
 
 	void* ExtraDataList_UnlinkExtra( uint8_t type );  // src: reasoned
 };
 
-void* ExtraDataHolder::ExtraDataList_UnlinkExtra( uint8_t type )
+void* ExtraDataList::ExtraDataList_UnlinkExtra( uint8_t type )
 {
-	ScopedReadLock guard( &lockStorage );
+	ScopedReadLock guard( &ExtraRWLock );
 	if ( extraData.HasType( type ) )
 	{
 		return BaseExtraList_UnlinkExtra( &extraData, type );

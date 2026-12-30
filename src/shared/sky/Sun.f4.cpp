@@ -7,14 +7,14 @@
 
 // @f4 0x1406599a0
 namespace ns_Sun_ctor {
-struct RefObj {
+struct NiNode {
     virtual void Unused() = 0;
     virtual void DeleteThis() = 0;
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct NullRef {
-    RefObj* p;
+    NiNode* p;
     NullRef() : p(0) {}
 };
 
@@ -24,12 +24,12 @@ public:
     virtual ~SunBase_SkyObject_ctor();
 };
 
-static inline void Release(RefObj*& slot)
+static inline void Release(NiNode*& slot)
 {
-    RefObj* old = slot;
+    NiNode* old = slot;
     if (old) {
         slot = 0;
-        uint32_t n = _InterlockedDecrement((long*)&old->refCount);
+        uint32_t n = _InterlockedDecrement((long*)&old->m_uiRefCount);
         if (n == 0)
             old->DeleteThis();
     }
@@ -40,7 +40,7 @@ public:
     Sun();
     virtual ~Sun();
 
-    RefObj* texture08;
+    NiNode* texture08;
     NullRef unk10;
     NullRef unk18;
     NullRef unk20;

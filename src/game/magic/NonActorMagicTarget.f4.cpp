@@ -11,8 +11,8 @@ void BSTArrayBase_ctor(void* array);
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
 // An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
+struct ActiveEffectList {
+    ActiveEffectList() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -47,7 +47,7 @@ public:
 
     ~NonActorMagicTarget();
     TESObjectREFR* ref;
-    BSTArray effectList;
+    ActiveEffectList effectList;
     bool processing;
 };
 
@@ -66,8 +66,8 @@ void BSTArrayBase_ctor(void* array);
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
 // An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
+struct ActiveEffectList {
+    ActiveEffectList() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -102,7 +102,7 @@ public:
 
     ~NonActorMagicTarget();
     TESObjectREFR* ref;
-    BSTArray effectList;
+    ActiveEffectList effectList;
     bool processing;
 };
 

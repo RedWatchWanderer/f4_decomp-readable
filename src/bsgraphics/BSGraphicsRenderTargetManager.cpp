@@ -20,9 +20,9 @@
 
 // @f4 0x141d30db0
 namespace ns_BSGraphics_RenderTargetManager_ctor {
-struct Object;
+struct RenderTargetManager;
 
-struct Object
+struct RenderTargetManager
 {
     uint8_t pad0[0xf88];
     int mf88; // +0xf88
@@ -41,9 +41,9 @@ struct Object
     void* mfb8; // +0xfb8
 };
 
-void BSGraphics_RenderTargetManager_InitializeTargets(Object*);
+void BSGraphics_RenderTargetManager_InitializeTargets(RenderTargetManager*);
 
-Object* BSGraphics_RenderTargetManager_ctor(Object* apArg1)
+RenderTargetManager* BSGraphics_RenderTargetManager_ctor(RenderTargetManager* apArg1)
 {
     apArg1->mf88 = 0x3f800000;
     apArg1->mf8c = 0x3f800000;
@@ -1472,14 +1472,14 @@ inline uint8_t* GetShadowState()
 }
 
 // Holds a table of values (at +0xF84) indexed by a renderer state index.
-struct PerModeValues {
+struct RenderTargetManager {
     const uint32_t* GetValues() const { return reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0xf84); }
 
     uint32_t BSGraphics_RenderTargetManager_QCurrentPlatformCubeMapRenderTarget() const;
 };
 
 // The table entry selected by the index at +0x8C of the calling thread's renderer state block.
-uint32_t PerModeValues::BSGraphics_RenderTargetManager_QCurrentPlatformCubeMapRenderTarget() const
+uint32_t RenderTargetManager::BSGraphics_RenderTargetManager_QCurrentPlatformCubeMapRenderTarget() const
 {
     int32_t mode = *reinterpret_cast<const int32_t*>(GetShadowState() + 0x8c);
     return GetValues()[mode];
@@ -3064,12 +3064,12 @@ void BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensi
 
 // @f4 0x141d31b80
 namespace ns_BSGraphics_RenderTargetManager_SetUseDynamicResolutionViewportAsDefaultViewport {
-struct Obj {
+struct RenderTargetManager {
     char m_pad[0xfa7];
     unsigned char m_value;
 };
 
-void BSGraphics_RenderTargetManager_SetUseDynamicResolutionViewportAsDefaultViewport(Obj* self, unsigned char v) { self->m_value = v; }
+void BSGraphics_RenderTargetManager_SetUseDynamicResolutionViewportAsDefaultViewport(RenderTargetManager* self, unsigned char v) { self->m_value = v; }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetUseDynamicResolutionViewportAsDefaultViewport
 
 // @f4 0x141d31e20
@@ -3926,7 +3926,7 @@ struct RenderContext {
 };
 
 // An object mapping indices to resource-table rows at +0xf54.  src: reasoned name
-struct ResourceUser {
+struct RenderTargetManager {
     char unknown000[0xf54];
     int32_t rows[1];
 
@@ -3938,7 +3938,7 @@ extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
 extern RenderContext* BSGraphics_pDefaultContext;
 
 // Binds the indexed resource to a slot of the pending renderer state, marking the slot changed.
-void ResourceUser::BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(uint32_t slot, int32_t index)
+void RenderTargetManager::BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(uint32_t slot, int32_t index)
 {
     void* resource = BSGraphics_gRenderer_Data_pDepthStencilTargetsA_0_pSRViewDepth[rows[index]].resource;
     RenderContext* context = BSGraphics_pCurContext;
@@ -4014,7 +4014,7 @@ extern __declspec(thread) ShaderRenderContext* BSGraphics_pCurContext;
 extern ShaderRenderContext* BSGraphics_pDefaultContext;
 extern SlotEntry BSGraphics_gRenderer_Data_pDepthStencilTargetsA_0_pSRViewDepth[];
 
-struct ShaderManager
+struct RenderTargetManager
 {
     char pad[0xf54];
     int32_t slotMap[32];
@@ -4022,7 +4022,7 @@ struct ShaderManager
     void BSGraphics_RenderTargetManager_SetTextureDepth_TextureAddressMode(uint32_t index, int32_t which, uint32_t value);
 };
 
-void ShaderManager::BSGraphics_RenderTargetManager_SetTextureDepth_TextureAddressMode(uint32_t index, int32_t which, uint32_t value)
+void RenderTargetManager::BSGraphics_RenderTargetManager_SetTextureDepth_TextureAddressMode(uint32_t index, int32_t which, uint32_t value)
 {
     void* slot = BSGraphics_gRenderer_Data_pDepthStencilTargetsA_0_pSRViewDepth[slotMap[which]].slot;
     ShaderRenderContext* a = BSGraphics_pCurContext;
@@ -4062,7 +4062,7 @@ struct RenderContext {
 };
 
 // An object mapping indices to resource-table rows at +0xf54.  src: reasoned name
-struct ResourceUser {
+struct RenderTargetManager {
     char unknown000[0xf54];
     int32_t rows[1];
 
@@ -4074,7 +4074,7 @@ extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
 extern RenderContext* BSGraphics_pDefaultContext;
 
 // Binds the indexed resource to a slot of the pending renderer state, marking the slot changed.
-void ResourceUser::BSGraphics_RenderTargetManager_SetTextureStencil(uint32_t slot, int32_t index)
+void RenderTargetManager::BSGraphics_RenderTargetManager_SetTextureStencil(uint32_t slot, int32_t index)
 {
     void* resource = BSGraphics_gRenderer_Data_pDepthStencilTargetsA_0_pSRViewStencil[rows[index]].resource;
     RenderContext* context = BSGraphics_pCurContext;
@@ -7331,7 +7331,7 @@ struct RenderContext {
 };
 
 // An object mapping indices to resource-table rows at +0xf54.  src: reasoned name
-struct ResourceUser {
+struct RenderTargetManager {
     char unknown000[0xf54];
     int32_t rows[1];
 
@@ -7343,7 +7343,7 @@ extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
 extern RenderContext* BSGraphics_pDefaultContext;
 
 // Binds the indexed resource to a slot of the pending renderer state, marking the slot changed.
-void ResourceUser::BSGraphics_RenderTargetManager_SetVSTextureDepthStencil(uint32_t slot, int32_t index)
+void RenderTargetManager::BSGraphics_RenderTargetManager_SetVSTextureDepthStencil(uint32_t slot, int32_t index)
 {
     void* resource = BSGraphics_gRenderer_Data_pDepthStencilTargetsA_0_pSRViewDepth[rows[index]].resource;
     RenderContext* context = BSGraphics_pCurContext;
@@ -7786,7 +7786,7 @@ struct RenderContext {
 };
 
 // An object mapping indices to resource-table rows at +0xf54.  src: reasoned name
-struct ResourceUser {
+struct RenderTargetManager {
     char unknown000[0xf54];
     int32_t rows[1];
 
@@ -7798,7 +7798,7 @@ extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
 extern RenderContext* BSGraphics_pDefaultContext;
 
 // Binds the indexed resource to a slot of the pending renderer state, marking the slot changed.
-void ResourceUser::BSGraphics_RenderTargetManager_SetCSTextureDepthStencil(uint32_t slot, int32_t index)
+void RenderTargetManager::BSGraphics_RenderTargetManager_SetCSTextureDepthStencil(uint32_t slot, int32_t index)
 {
     void* resource = BSGraphics_gRenderer_Data_pDepthStencilTargetsA_0_pSRViewDepth[rows[index]].resource;
     RenderContext* context = BSGraphics_pCurContext;
@@ -7896,11 +7896,11 @@ namespace ns_BSGraphics_RenderTargetManager_SaveRenderTargetToFile {
 struct Renderer { char pad[0x10]; };
 extern Renderer BSGraphics_gRenderer;
 void BSGraphics_Renderer_SaveRenderTargetToFile(Renderer*, unsigned int, void*, void*, bool);
-struct State {
+struct RenderTargetManager {
     char pad[0xdc4]; unsigned int ids[8];
     void BSGraphics_RenderTargetManager_SaveRenderTargetToFile(int index, void* a, void* b, bool c);
 };
-void State::BSGraphics_RenderTargetManager_SaveRenderTargetToFile(int index, void* a, void* b, bool c) {
+void RenderTargetManager::BSGraphics_RenderTargetManager_SaveRenderTargetToFile(int index, void* a, void* b, bool c) {
     BSGraphics_Renderer_SaveRenderTargetToFile(&BSGraphics_gRenderer, ids[index], a, b, c);
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_SaveRenderTargetToFile
@@ -7983,7 +7983,7 @@ void BSRenderTargetManager::SetCurrentRenderTarget(int slot, void* arg1, void* a
 
 // @f4 0x141d32990
 namespace ns_BSGraphics_RenderTargetManager_CopyRenderTargetToClipboard {
-struct Object
+struct RenderTargetManager
 {
     uint8_t unknown000[0xdc4];
     uint32_t unknownDC4[1];
@@ -7993,7 +7993,7 @@ extern unsigned char BSGraphics_gRenderer[];
 
 void BSGraphics_Renderer_CopyRenderTargetToClipboard(unsigned char*, uint32_t);
 
-void BSGraphics_RenderTargetManager_CopyRenderTargetToClipboard(Object* object, int index)
+void BSGraphics_RenderTargetManager_CopyRenderTargetToClipboard(RenderTargetManager* object, int index)
 {
     BSGraphics_Renderer_CopyRenderTargetToClipboard(BSGraphics_gRenderer, object->unknownDC4[index]);
 }
@@ -8038,23 +8038,23 @@ struct GlobalTable {
 
 extern "C" GlobalTable lambda_1472f570_operator_call_helper;
 
-struct ObjectRecord {
+struct RenderTargetProperties {
     uint8_t unknown000[0x20];
 };
 
-struct Object {
-    ObjectRecord unknown000[1];
+struct RenderTargetManager {
+    RenderTargetProperties unknown000[1];
     uint8_t unknown020[0xda4];
     uint32_t unknown0dc4[1];
 };
 
-extern "C" void BSGraphics_RenderTargetManager_AcquireTarget_RenderTargetProperties(Object* object, int index, uint16_t size, ObjectRecord* source, uint32_t* dest, uint64_t* table, uint64_t value);
+extern "C" void BSGraphics_RenderTargetManager_AcquireTarget_RenderTargetProperties(RenderTargetManager* object, int index, uint16_t size, RenderTargetProperties* source, uint32_t* dest, uint64_t* table, uint64_t value);
 
-void BSGraphics_RenderTargetManager_AcquireRenderTarget(Object* object, int index)
+void BSGraphics_RenderTargetManager_AcquireRenderTarget(RenderTargetManager* object, int index)
 {
     int64_t wideIndex = index;
     uint64_t value = lambda_1472f570_operator_call_helper.unknown65422d0[wideIndex];
-    ObjectRecord* source = &object->unknown000[wideIndex];
+    RenderTargetProperties* source = &object->unknown000[wideIndex];
     uint32_t* dest = &object->unknown0dc4[wideIndex];
     uint64_t* table = &lambda_1472f570_operator_call_helper.unknown6542660[wideIndex];
     uint16_t size = lambda_1472f570_operator_call_helper.unknown65429e0[wideIndex];
@@ -8122,7 +8122,7 @@ void BSGraphics_RenderTargetManager_ReleaseRenderTarget(void* manager, int aCube
 
 // @f4 0x141d32ae0
 namespace ns_BSGraphics_RenderTargetManager_AcquireDepthStencil {
-struct Object
+struct RenderTargetManager
 {
     uint8_t unknown000[0xc80];
     uint8_t unknownc80[1][0x18];
@@ -8142,9 +8142,9 @@ struct Table
 
 extern Table lambda_1472f570_operator_call_helper;
 
-void BSGraphics_RenderTargetManager_AcquireTarget_DepthStencilTargetProperties(Object* object, int index, uint16_t value, void* elements, void* entries, void* tablePointer, uint64_t tableValue);
+void BSGraphics_RenderTargetManager_AcquireTarget_DepthStencilTargetProperties(RenderTargetManager* object, int index, uint16_t value, void* elements, void* entries, void* tablePointer, uint64_t tableValue);
 
-void BSGraphics_RenderTargetManager_AcquireDepthStencil(Object* object, int index)
+void BSGraphics_RenderTargetManager_AcquireDepthStencil(RenderTargetManager* object, int index)
 {
     BSGraphics_RenderTargetManager_AcquireTarget_DepthStencilTargetProperties(object, index, lambda_1472f570_operator_call_helper.unknown6542aa8[index],
                   &object->unknownc80[index], &object->unknownf54[index],
@@ -8178,7 +8178,7 @@ extern ResourceInfo DepthStencilTargetPersistencyA[37];     // per index: kind a
 extern ResourcePool BSGraphics_gRenderer;
 
 // src: reasoned - drops this owner's use of resource a_index and frees its slot when it was the last one.
-struct ResourceUser
+struct RenderTargetManager
 {
 	void BSGraphics_RenderTargetManager_ReleaseDepthStencil(int32_t a_index);
 
@@ -8186,7 +8186,7 @@ struct ResourceUser
 	uint32_t slots[1];  // F54
 };
 
-void ResourceUser::BSGraphics_RenderTargetManager_ReleaseDepthStencil(int32_t a_index)
+void RenderTargetManager::BSGraphics_RenderTargetManager_ReleaseDepthStencil(int32_t a_index)
 {
 	SharedResource* resource = DepthStencilTargetReservationA[a_index];
 	uint32_t* slot = &slots[a_index];
@@ -8210,7 +8210,7 @@ void ResourceUser::BSGraphics_RenderTargetManager_ReleaseDepthStencil(int32_t a_
 
 // @f4 0x141d32bf0
 namespace ns_BSGraphics_RenderTargetManager_AcquireCubemap {
-struct Object
+struct RenderTargetManager
 {
     uint32_t unknown000[1];
     uint8_t unknown004[0xf80];
@@ -8230,7 +8230,7 @@ extern DataTable lambda_1472f570_operator_call_helper;
 
 extern "C" void BSGraphics_RenderTargetManager_AcquireTarget_CubeMapRenderTargetProperties(void* object, int32_t count, uint16_t value, void* third, void* first, void* second, uint64_t stored);
 
-void BSGraphics_RenderTargetManager_AcquireCubemap(Object* object, int32_t index)
+void BSGraphics_RenderTargetManager_AcquireCubemap(RenderTargetManager* object, int32_t index)
 {
     uint64_t i = (uint64_t)index;
     DataTable* table = &lambda_1472f570_operator_call_helper;
@@ -8304,13 +8304,13 @@ void BSGraphics_RenderTargetManager_ReleaseCubemap(void* manager, int aCubemapTa
 
 // @f4 0x141d32d00
 namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget {
-struct Object {
+struct RenderTargetManager {
     char unk000[0xdc4];
     int ids[1];  // dc4
 };
 
 // src: reasoned; true when id i is set (not -1). Name unknown.
-bool BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(const Object* object, int i)
+bool BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(const RenderTargetManager* object, int i)
 {
     return object->ids[i] != -1;
 }
@@ -8318,13 +8318,13 @@ bool BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(const Object* object
 
 // @f4 0x141d32d20
 namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil {
-struct Object {
+struct RenderTargetManager {
     char unk000[0xf54];
     int ids[1];  // f54
 };
 
 // src: reasoned; true when id i of the second table is set (not -1). Name unknown.
-bool BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(const Object* object, int i)
+bool BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(const RenderTargetManager* object, int i)
 {
     return object->ids[i] != -1;
 }
@@ -8332,13 +8332,13 @@ bool BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(const Object* object
 
 // @f4 0x141d32d40
 namespace ns_BSGraphics_RenderTargetManager_QIsAcquiredCubemap {
-struct Object {
+struct RenderTargetManager {
     char unk000[0xf84];
     int ids[1];  // f84
 };
 
 // src: reasoned; true when id i of the third table is set (not -1). Name unknown.
-bool BSGraphics_RenderTargetManager_QIsAcquiredCubemap(const Object* object, int i)
+bool BSGraphics_RenderTargetManager_QIsAcquiredCubemap(const RenderTargetManager* object, int i)
 {
     return object->ids[i] != -1;
 }
@@ -8624,7 +8624,7 @@ void RenderTargetManager::DestroyRenderTargets()
 
 // @f4 0x141d33110
 namespace ns_BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget {
-struct Object
+struct RenderTargetManager
 {
     uint32_t BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(int32_t index) const;
 
@@ -8633,7 +8633,7 @@ struct Object
 };
 
 // Returns the value at the index.
-uint32_t Object::BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(int32_t index) const
+uint32_t RenderTargetManager::BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarget(int32_t index) const
 {
     return values[index];
 }
@@ -8641,7 +8641,7 @@ uint32_t Object::BSGraphics_RenderTargetManager_GetPlatformTargetFromRenderTarge
 
 // @f4 0x141d33130
 namespace ns_BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget {
-struct Object
+struct RenderTargetManager
 {
     uint32_t BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(int32_t index) const;
 
@@ -8650,7 +8650,7 @@ struct Object
 };
 
 // Returns the value at the index.
-uint32_t Object::BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(int32_t index) const
+uint32_t RenderTargetManager::BSGraphics_RenderTargetManager_GetPlatformTargetFromDepthStencilTarget(int32_t index) const
 {
     return values[index];
 }
@@ -9747,35 +9747,35 @@ namespace ns_BSGraphics_RenderTargetManager_ReleaseTarget_CubeMapRenderTargetPro
 extern int BSGraphics_gRenderer;
 int BSGraphics_Renderer_DestroyCubeMapRenderTarget(int*, uint32_t);
 
-struct Mode {
-    uint8_t state;
-    uint8_t flag;
+struct Persistency {
+    uint8_t m_Persistency;
+    uint8_t m_KeepTarget;
 };
 
-struct Block {
-    long first;
-    long count;
-    long owner;
+struct TargetHandle {
+    long TargetId;
+    long AcquireCount;
+    long Reserved;
 };
 
-void BSGraphics_RenderTargetManager_ReleaseTarget_CubeMapRenderTargetProperties(void* unused, long expected, Mode mode, uint32_t* slot, Block* blk)
+void BSGraphics_RenderTargetManager_ReleaseTarget_CubeMapRenderTargetProperties(void* unused, long expected, Persistency mode, uint32_t* slot, TargetHandle* blk)
 {
     long remaining = 0;
     if ((uintptr_t)blk != (uintptr_t)-1)
     {
-        if (mode.state != 2)
+        if (mode.m_Persistency != 2)
         {
-            remaining = _InterlockedExchangeAdd(&blk->count, -1) - 1;
+            remaining = _InterlockedExchangeAdd(&blk->AcquireCount, -1) - 1;
         }
-        if (mode.state != 1 && mode.flag == 0 && remaining == 0)
+        if (mode.m_Persistency != 1 && mode.m_KeepTarget == 0 && remaining == 0)
         {
-            if (mode.state == 2)
+            if (mode.m_Persistency == 2)
             {
                 BSGraphics_Renderer_DestroyCubeMapRenderTarget(&BSGraphics_gRenderer, *slot);
                 *slot = 0xffffffffu;
                 return;
             }
-            _InterlockedCompareExchange(&blk->owner, -1, expected);
+            _InterlockedCompareExchange(&blk->Reserved, -1, expected);
             *slot = 0xffffffffu;
         }
     }
@@ -9784,32 +9784,32 @@ void BSGraphics_RenderTargetManager_ReleaseTarget_CubeMapRenderTargetProperties(
 
 // @f4 0x141d33ee0
 namespace ns_BSGraphics_RenderTargetManager_ReleaseTarget_DepthStencilTargetProperties {
-struct Obj {
-    uint32_t pad0;
+struct TargetHandle {
+    uint32_t TargetId;
     volatile long refs;
     volatile long slot;
 };
 
-struct Mode {
-    uint8_t kind;
-    uint8_t extra;
+struct Persistency {
+    uint8_t m_Persistency;
+    uint8_t m_KeepTarget;
 };
 
 extern uint8_t BSGraphics_gRenderer;
 void BSGraphics_Renderer_DestroyDepthStencilTarget(void*, int);
 
-void BSGraphics_RenderTargetManager_ReleaseTarget_DepthStencilTargetProperties(void* a, int b, Mode m, uint32_t* handle, Obj* obj)
+void BSGraphics_RenderTargetManager_ReleaseTarget_DepthStencilTargetProperties(void* a, int b, Persistency m, uint32_t* handle, TargetHandle* obj)
 {
     long count = 0;
-    if (obj != (Obj*)(intptr_t)-1)
+    if (obj != (TargetHandle*)(intptr_t)-1)
     {
-        if (m.kind != 2)
+        if (m.m_Persistency != 2)
         {
             count = _InterlockedExchangeAdd(&obj->refs, -1) - 1;
         }
-        if (m.kind != 1 && m.extra == 0 && count == 0)
+        if (m.m_Persistency != 1 && m.m_KeepTarget == 0 && count == 0)
         {
-            if (m.kind == 2)
+            if (m.m_Persistency == 2)
             {
                 BSGraphics_Renderer_DestroyDepthStencilTarget(&BSGraphics_gRenderer, (int)*handle);
             }
@@ -9825,38 +9825,38 @@ void BSGraphics_RenderTargetManager_ReleaseTarget_DepthStencilTargetProperties(v
 
 // @f4 0x141d33f60
 namespace ns_BSGraphics_RenderTargetManager_ReleaseTarget_RenderTargetProperties {
-struct Block {
-    uint32_t id;
-    long refCount;
-    long state;
+struct TargetHandle {
+    uint32_t TargetId;
+    long AcquireCount;
+    long Reserved;
 };
 
-struct Flags {
-    uint8_t mode;
-    uint8_t extra;
+struct Persistency {
+    uint8_t m_Persistency;
+    uint8_t m_KeepTarget;
 };
 
 extern uint8_t BSGraphics_gRenderer;
 void BSGraphics_Renderer_DestroyRenderTarget(void*, uint32_t);
 
-void BSGraphics_RenderTargetManager_ReleaseTarget_RenderTargetProperties(void* unused, long expected, Flags flags, uint32_t* handle, Block* block)
+void BSGraphics_RenderTargetManager_ReleaseTarget_RenderTargetProperties(void* unused, long expected, Persistency flags, uint32_t* handle, TargetHandle* block)
 {
     long count = 0;
-    if (block != (Block*)-1)
+    if (block != (TargetHandle*)-1)
     {
-        if (flags.mode != 2)
+        if (flags.m_Persistency != 2)
         {
-            count = _InterlockedExchangeAdd(&block->refCount, -1) - 1;
+            count = _InterlockedExchangeAdd(&block->AcquireCount, -1) - 1;
         }
-        if (flags.mode != 1 && flags.extra == 0 && count == 0)
+        if (flags.m_Persistency != 1 && flags.m_KeepTarget == 0 && count == 0)
         {
-            if (flags.mode == 2)
+            if (flags.m_Persistency == 2)
             {
                 BSGraphics_Renderer_DestroyRenderTarget(&BSGraphics_gRenderer, *handle);
                 *handle = 0xffffffff;
                 return;
             }
-            _InterlockedCompareExchange(&block->state, -1, expected);
+            _InterlockedCompareExchange(&block->Reserved, -1, expected);
             *handle = 0xffffffff;
         }
     }
@@ -10466,7 +10466,7 @@ long BSTAtomicValue_int_Increment(volatile long* count)
 namespace ns_BSGraphics_RenderTargetManager_QGetEnableDynamicResolution {
 // BSGraphics_RenderTargetManager_QGetEnableDynamicResolution: whether the 32-bit value at +0xFB4 is zero.
 // src: reasoned (name unknown)
-struct Object {
+struct RenderTargetManager {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -10969,15 +10969,15 @@ struct Object {
     uint64_t unkF98;  // F98
     uint64_t unkFA0;  // FA0
     uint64_t unkFA8;  // FA8
-    uint32_t unkFB0;  // FB0
-    uint32_t value;  // FB4
+    uint32_t iNbFramesSinceLastIncrease;  // FB0
+    uint32_t uiDynamicResolutionDisabled;  // FB4
 
     bool BSGraphics_RenderTargetManager_QGetEnableDynamicResolution();
 };
 
-bool Object::BSGraphics_RenderTargetManager_QGetEnableDynamicResolution()
+bool RenderTargetManager::BSGraphics_RenderTargetManager_QGetEnableDynamicResolution()
 {
-    return value == 0;
+    return uiDynamicResolutionDisabled == 0;
 }
 }   // namespace ns_BSGraphics_RenderTargetManager_QGetEnableDynamicResolution
 
@@ -11074,13 +11074,13 @@ namespace BSGraphics
 
 // @f4 0x141d34c10
 namespace ns_BSGraphics_RendererShadowState_SetCSTextureDirty {
-struct Object {
+struct RendererShadowState {
     char unk00[0x1c];
     unsigned int mask;  // 1c
 };
 
 // src: reasoned; sets bit n of the +0x1c mask. Name unknown.
-void BSGraphics_RendererShadowState_SetCSTextureDirty(Object* object, unsigned int n)
+void BSGraphics_RendererShadowState_SetCSTextureDirty(RendererShadowState* object, unsigned int n)
 {
     object->mask |= 1 << n;
 }
@@ -12157,7 +12157,7 @@ struct TextureEntry {
     uint64_t unk28;
 };
 
-struct TextureTable {
+struct Renderer {
     void BSGraphics_Renderer_SetCSTextureRenderTarget(uint32_t slot, uint32_t index, bool alternate);
 
     uint64_t unk00;
@@ -12501,7 +12501,7 @@ struct TextureTable {
 
 // Binds texture `index` (or its alternate) to slot `slot` of the current context's shadow state, marking the slot
 // dirty and resetting its sampler mode.
-void TextureTable::BSGraphics_Renderer_SetCSTextureRenderTarget(uint32_t slot, uint32_t index, bool alternate)
+void Renderer::BSGraphics_Renderer_SetCSTextureRenderTarget(uint32_t slot, uint32_t index, bool alternate)
 {
     void* texture = alternate ? entries[index].alternate : entries[index].texture;
     RenderContext* context = BSGraphics_pCurContext;
@@ -12520,13 +12520,13 @@ void TextureTable::BSGraphics_Renderer_SetCSTextureRenderTarget(uint32_t slot, u
 
 // @f4 0x141d34cd0
 namespace ns_BSGraphics_RendererShadowState_SetCSTextureStateDirty {
-struct Object {
+struct RendererShadowState {
     char unk00[0x20];
     unsigned int mask;  // 20
 };
 
 // src: reasoned; sets bit n of the +0x20 mask. Name unknown.
-void BSGraphics_RendererShadowState_SetCSTextureStateDirty(Object* object, unsigned int n)
+void BSGraphics_RendererShadowState_SetCSTextureStateDirty(RendererShadowState* object, unsigned int n)
 {
     object->mask |= 1 << n;
 }
@@ -12534,13 +12534,13 @@ void BSGraphics_RendererShadowState_SetCSTextureStateDirty(Object* object, unsig
 
 // @f4 0x141d34cf0
 namespace ns_BSGraphics_RendererShadowState_SetCSUAVDirty {
-struct Object {
+struct RendererShadowState {
     char unk00[0x24];
     unsigned int mask;  // 24
 };
 
 // src: reasoned; sets bit n of the +0x24 mask. Name unknown.
-void BSGraphics_RendererShadowState_SetCSUAVDirty(Object* object, unsigned int n)
+void BSGraphics_RendererShadowState_SetCSUAVDirty(RendererShadowState* object, unsigned int n)
 {
     object->mask |= 1 << n;
 }
@@ -16633,7 +16633,7 @@ struct Slot {
     char unknown10[0x20];
 };
 
-struct Source {
+struct Renderer {
     char unknown00[0xa80];
     Slot slots[1];
 };
@@ -16655,7 +16655,7 @@ struct Context {
 extern __declspec(thread) Context* BSGraphics_pCurContext;
 extern Context* BSGraphics_pDefaultContext;
 
-void BSGraphics_Renderer_SetVSTextureRenderTarget(Source* source, uint32_t index, int slotIndex, bool useSecond)
+void BSGraphics_Renderer_SetVSTextureRenderTarget(Renderer* source, uint32_t index, int slotIndex, bool useSecond)
 {
     void* resource = useSecond ? source->slots[slotIndex].second : source->slots[slotIndex].first;
     RenderState& s = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
@@ -16674,15 +16674,15 @@ void BSGraphics_Renderer_SetVSTextureRenderTarget(Source* source, uint32_t index
 
 // @f4 0x141d35590
 namespace ns_BSGraphics_RendererShadowState_SetVSTextureStateDirty {
-struct Object {
+struct RendererShadowState {
     void* unk00;        // 00
-    unsigned int mask;  // 08
+    unsigned int uiVSTextureStateDirty;  // 08
 };
 
 // src: reasoned; sets bit n of the +8 mask. Name unknown.
-void BSGraphics_RendererShadowState_SetVSTextureStateDirty(Object* object, unsigned int n)
+void BSGraphics_RendererShadowState_SetVSTextureStateDirty(RendererShadowState* object, unsigned int n)
 {
-    object->mask |= 1 << n;
+    object->uiVSTextureStateDirty |= 1 << n;
 }
 }   // namespace ns_BSGraphics_RendererShadowState_SetVSTextureStateDirty
 

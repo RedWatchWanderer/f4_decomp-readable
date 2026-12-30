@@ -46,9 +46,9 @@ struct BSPackedTask {
     uint64_t m_payload[13];
 };
 
-class TaskQueueBase {
+class BSPackedTaskQueue {
 public:
-    virtual ~TaskQueueBase();
+    virtual ~BSPackedTaskQueue();
     virtual bool Enqueue(const BSPackedTask& task);
 };
 
@@ -59,7 +59,7 @@ public:
 
     uint64_t m_vtable;
     uint64_t m_unk08;
-    TaskQueueBase* m_queue;
+    BSPackedTaskQueue* m_queue;
 };
 
 void TaskQueueInterface::QueueHitData(TESObjectREFR* target, const HitData& hit) {

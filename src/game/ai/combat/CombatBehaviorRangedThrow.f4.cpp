@@ -593,7 +593,7 @@ struct BehaviorFrames {
     BehaviorFrame local[1];
   };
 };
-struct BehaviorCursor {
+struct ObjectPtr {
   BehaviorFrames *frames;
   unsigned index;
   unsigned depth;
@@ -601,8 +601,8 @@ struct BehaviorCursor {
 class CombatBehaviorThread {
 public:
   char stack[0x128];
-  BehaviorCursor current;
-  char pad[0x158 - 0x128 - sizeof(BehaviorCursor)];
+  ObjectPtr current;
+  char pad[0x158 - 0x128 - sizeof(ObjectPtr)];
   CombatBehaviorController *pController;
   void SetFailed(bool abFailed) throw();
   void Ascend() throw();
@@ -614,7 +614,7 @@ static inline CombatController *CurrentController() throw() {
 template <class T> class CombatBehaviorContext {
 public:
   static T *GetContext() throw() {
-    BehaviorCursor current = CombatBehaviorController_pCurrentThread->current;
+    ObjectPtr current = CombatBehaviorController_pCurrentThread->current;
     BehaviorFrames *frames = current.frames;
     BehaviorFrame *entries =
         (frames->capacity & 0x80000000u) ? frames->local : frames->heap;
@@ -834,7 +834,7 @@ struct CombatBehaviorStack
 	template <class T> T* GetData(uint32_t uiFrame) { return (T*)(pDataBuffer + GetFrames()[uiFrame].uiDataOffset); }
 };
 
-struct CombatBehaviorStackObjectPtr
+struct ObjectPtr
 {
 	CombatBehaviorStack* pStack;
 	uint32_t uiIndex;
@@ -847,10 +847,10 @@ class CombatBehaviorThread
 public:
 	bool GetInitialUpdate() const;
 	void Ascend();
-	CombatBehaviorStackObjectPtr GetCurrentObject() const { return kCurrentObject; }
+	ObjectPtr GetCurrentObject() const { return kCurrentObject; }
 
 	uint8_t pad00[0x128];
-	CombatBehaviorStackObjectPtr kCurrentObject;
+	ObjectPtr kCurrentObject;
 	uint8_t pad138[0x20];
 	CombatBehaviorTree* pTree;
 };

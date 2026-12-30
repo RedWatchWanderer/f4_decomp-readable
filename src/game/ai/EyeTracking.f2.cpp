@@ -853,41 +853,41 @@ void EyeTrackingService::UpdateEyeTracking(float afTime) {
 
 // @f4 0x1409c0fd0
 namespace ns_BSShaderProperty_SetTexCoordOffset {
-struct FloatPair
+struct NiPoint2
 {
     float x;
     float y;
 };
 
-struct StoredData
+struct BSShaderMaterial
 {
     uint8_t unknown000[0xc];
-    FloatPair field00c;
-    FloatPair field014;
+    NiPoint2 field00c;
+    NiPoint2 field014;
 };
 
-struct Target
+struct BSShaderProperty
 {
     uint8_t unknown000[0x2c];
-    int field02c;
+    int iLastRenderPassState;
     uint8_t unknown030[0x28];
-    StoredData* field058;
+    BSShaderMaterial* pMaterial;
 };
 
 extern float NiPoint2_ZERO;
 extern float NiPoint2_ZERO_y;
 
-void BSShaderProperty_SetTexCoordOffset(Target* object, const FloatPair& value)
+void BSShaderProperty_SetTexCoordOffset(BSShaderProperty* object, const NiPoint2& value)
 {
-    if (NiPoint2_ZERO == object->field058->field00c.x &&
-        NiPoint2_ZERO_y == object->field058->field00c.y &&
-        NiPoint2_ZERO == object->field058->field014.x &&
-        NiPoint2_ZERO_y == object->field058->field014.y &&
+    if (NiPoint2_ZERO == object->pMaterial->field00c.x &&
+        NiPoint2_ZERO_y == object->pMaterial->field00c.y &&
+        NiPoint2_ZERO == object->pMaterial->field014.x &&
+        NiPoint2_ZERO_y == object->pMaterial->field014.y &&
         !(NiPoint2_ZERO == value.x && NiPoint2_ZERO_y == value.y))
     {
-        object->field02c = 0x7fffffff;
+        object->iLastRenderPassState = 0x7fffffff;
     }
-    object->field058->field00c = value;
-    object->field058->field014 = value;
+    object->pMaterial->field00c = value;
+    object->pMaterial->field014 = value;
 }
 }   // namespace ns_BSShaderProperty_SetTexCoordOffset

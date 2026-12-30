@@ -16,16 +16,16 @@ struct CharacterData {
   char model[0x98];
   void *footIKInfo;
 };
-struct BehaviorCharacter {
+struct hkbCharacterSetup {
   char characterFields[0x40];
-  CharacterData *data;
+  CharacterData *m_data;
 };
 class BShkbAnimationGraph {
 public:
   char characterState[0x220];
   hkbFootIkDriver *footIKDriver;
   char graphState[0x18];
-  BehaviorCharacter *character;
+  hkbCharacterSetup *character;
   char controls[0x181];
   bool bFootIKEnabled;
 };
@@ -63,8 +63,8 @@ struct FootIKUtilFunctor {
 BSContainer::ForEachResult
 FootIKUtilFunctor::operator()(BShkbAnimationGraph &arhkbGraph) {
   if (arhkbGraph.bFootIKEnabled) {
-    if (arhkbGraph.character && arhkbGraph.character->data &&
-        arhkbGraph.character->data->footIKInfo && arhkbGraph.footIKDriver) {
+    if (arhkbGraph.character && arhkbGraph.character->m_data &&
+        arhkbGraph.character->m_data->footIKInfo && arhkbGraph.footIKDriver) {
       bool bdisableFootIK = false;
       float fspeed = 0;
       if (BShkbAnimationGraph_GetVariableImpl_bool(&arhkbGraph, humanoidFootIKDisableNameSC, bdisableFootIK)) {

@@ -430,20 +430,20 @@ static inline TESForm* ReadForm(Reader* reader)
     return TESForm_GetFormByNumericID(formID);
 }
 
-struct IdleLoadData
+struct BGSProcedurePlayIdleExecState
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    TESIdleForm* idle;
-    uint32_t unk20;
+    TESIdleForm* pCurrentIdle;
+    uint32_t uiIdlesPlayed;
 };
 
-void BGSProcedurePlayIdleExecState_LoadGame(IdleLoadData* data, Reader* reader)
+void BGSProcedurePlayIdleExecState_LoadGame(BGSProcedurePlayIdleExecState* data, Reader* reader)
 {
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &data->unk10);
-    data->idle = dynamic_cast<TESIdleForm*>(ReadForm(reader));
-    return BGSLoadGameBuffer_LoadFormID(reader, &data->unk20);
+    data->pCurrentIdle = dynamic_cast<TESIdleForm*>(ReadForm(reader));
+    return BGSLoadGameBuffer_LoadFormID(reader, &data->uiIdlesPlayed);
 }
 }   // namespace ns_BGSProcedurePlayIdleExecState_LoadGame
 
@@ -828,11 +828,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -841,7 +841,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -944,9 +944,9 @@ namespace ns_BGSProcedurePlayIdle_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -972,7 +972,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -1080,13 +1080,13 @@ void BSTArray_unsigned_int_BSScrapArrayAllocator_dtor(Holder* holder)
 namespace ns_ActionOutput_dtor {
 void BSFixedString_dtor(void* object);
 
-struct Object
+struct ActionOutput
 {
     uint8_t unknown000[0x8];
     uint8_t unknown008;
 };
 
-void ActionOutput_dtor(Object* object)
+void ActionOutput_dtor(ActionOutput* object)
 {
     BSFixedString_dtor(&object->unknown008);
     BSFixedString_dtor(object);
@@ -1825,12 +1825,12 @@ uint8_t ByteTable::BGSProcedureTyped_GetParamRequired_kProcedurePlayIdleParamTyp
 
 // @f4 0x1400146f0
 namespace ns_Actor_GetShouldRotateToTrack {
-struct Obj {
+struct Actor {
     char m_pad_0x0[0x2d0];
-    unsigned m_value;
+    unsigned m_uFlags;
 };
 
-unsigned Actor_GetShouldRotateToTrack(Obj* self) { return (self->m_value >> 22) & 1; }
+unsigned Actor_GetShouldRotateToTrack(Actor* self) { return (self->m_uFlags >> 22) & 1; }
 }   // namespace ns_Actor_GetShouldRotateToTrack
 
 // @f4 0x140014700

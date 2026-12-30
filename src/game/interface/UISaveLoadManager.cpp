@@ -425,11 +425,11 @@ struct SaveEntry {
     SaveEntry* next;
 };
 
-struct SaveManager {
+struct BGSSaveLoadManager {
     uint8_t unk00[0x7c];
-    uint32_t entryCount;
+    uint32_t PlayerIDNameMap_uiSize;
     uint8_t unk80[0x18];
-    SaveEntry* entries;
+    SaveEntry* PlayerIDNameMap_pTable;
 };
 
 struct CallbackContext {
@@ -456,14 +456,14 @@ public:
 };
 
 extern const char str_id[];
-extern SaveManager* pSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 bool Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* object, void* data, uint32_t count, int mode);
 void Scaleform_GFx_Movie_CreateObject(void* movie, GfxValue* value, uint32_t arg2, uint32_t arg3, uint32_t arg4);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* object, void* data, const char* name, const GfxValue* value, bool flag);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* object, GfxValue* value, void* data);
 bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* object, void* data, const GfxValue* value);
-void BGSSaveLoadManager_FillPlayerIDNameMap(SaveManager* manager);
+void BGSSaveLoadManager_FillPlayerIDNameMap(BGSSaveLoadManager* manager);
 int UISaveLoadManager_lambda_1f2d4251_operator_call(CallbackContext* context, uint64_t id, void* data);
 
 struct SaveEntryIter {
@@ -521,7 +521,7 @@ void UISaveLoadManager::FillCharacterList(Scaleform::GFx::Movie& arMovie, Scalef
     BGSSaveLoadManager_FillPlayerIDNameMap(pSaveLoadManager);
 
     {
-    SaveEntry* begin = pSaveLoadManager->entries;
+    SaveEntry* begin = pSaveLoadManager->PlayerIDNameMap_pTable;
     CallbackContext context;
     context.movie = &arMovie;
     context.value = &obj;
@@ -533,7 +533,7 @@ void UISaveLoadManager::FillCharacterList(Scaleform::GFx::Movie& arMovie, Scalef
     if (begin) {
         SaveEntryIter i;
         i.cur = begin;
-        i.end = i.cur + pSaveLoadManager->entryCount;
+        i.end = i.cur + pSaveLoadManager->PlayerIDNameMap_uiSize;
         while (i.atEmpty())
             ++i.cur;
         it = i.cur;
@@ -541,7 +541,7 @@ void UISaveLoadManager::FillCharacterList(Scaleform::GFx::Movie& arMovie, Scalef
     }
     SaveEntry* stop = 0;
     if (begin)
-        stop = begin + pSaveLoadManager->entryCount;
+        stop = begin + pSaveLoadManager->PlayerIDNameMap_uiSize;
     int result = 1;
     while (it != stop) {
         if (result != 1)
@@ -694,13 +694,13 @@ extern EntryStack* pSaveLoadManager;
 
 void BGSSaveLoadFileEntry_SaveGame(StackEntry* entry);
 
-struct EntryStackView
+struct UISaveLoadManager
 {
     void UISaveLoadManager_OverwriteSave(int depth);
 };
 
 // Activates the entry depth places below the top of the global stack, if there is one.
-void EntryStackView::UISaveLoadManager_OverwriteSave(int depth)
+void UISaveLoadManager::UISaveLoadManager_OverwriteSave(int depth)
 {
     if (depth >= 0)
     {
@@ -873,27 +873,27 @@ struct GlobalItemList {
     void** items;
 };
 
-struct ActiveItem {
+struct UISaveLoadManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t SaveLoadEntryList_pObjectInterface;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    int32_t refCount;
-    uint64_t unk50;
-    uint8_t unk58;
-    uint8_t flagged;
+    uint64_t SaveLoadEntryList_mValue;
+    uint64_t SaveLoadEntryList_DataAux;
+    int32_t uiCurrIndex;
+    uint64_t uiLastBatchUpdateTime;
+    uint8_t byBatchSize;
+    uint8_t bLoadingSaves;
 };
 
 extern GlobalItemList* pSaveLoadManager;
 
 void BGSSaveLoadFileEntry_DeleteGame(void* item);
 
-void UISaveLoadManager_DeleteSave(ActiveItem* owner, int32_t index)
+void UISaveLoadManager_DeleteSave(UISaveLoadManager* owner, int32_t index)
 {
     if (index < 0)
         return;
@@ -910,8 +910,8 @@ void UISaveLoadManager_DeleteSave(ActiveItem* owner, int32_t index)
 
     BGSSaveLoadFileEntry_DeleteGame(item);
 
-    if (owner->flagged != 0)
-        owner->refCount--;
+    if (owner->bLoadingSaves != 0)
+        owner->uiCurrIndex--;
 }
 }   // namespace ns_UISaveLoadManager_DeleteSave
 
@@ -965,20 +965,20 @@ bool UISaveLoadManager::ParseDateString(BGSSaveLoadFileEntry* apSaveEntry, BSStr
 
 // @f4 0x1412bd0b0
 namespace ns_UISaveLoadManager_QueueLoadGame {
-struct SoundEvent
+struct BGSSaveLoadFileEntry
 {
-    const char* resourceName;
+    const char* pFileName;
     uint8_t initializationState[0x30];
-    uint32_t instanceId;
-    float volume;
-    float pitch;
+    uint32_t iPlayerLevel;
+    float fLevelProgress;
+    float fLevelThreshold;
 };
 
 struct AudioManager
 {
     uint8_t managerState[0x40];
     uint32_t flags;
-    SoundEvent* activeEvent;
+    BGSSaveLoadFileEntry* activeEvent;
 };
 
 struct AudioEventVisitor;
@@ -988,16 +988,16 @@ extern uint32_t LoadingMenu_uiLoadGameLevel;
 extern float LoadingMenu_fLoadGameLevelProgress;
 extern float LoadingMenu_fLoadGameLevelThreshold;
 
-void BGSSaveLoadFileEntry_LoadData(SoundEvent* event);
-uint32_t BGSSaveLoadFileEntry_GetPlayerLevel(SoundEvent* event);
+void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* event);
+uint32_t BGSSaveLoadFileEntry_GetPlayerLevel(BGSSaveLoadFileEntry* event);
 
-void UISaveLoadManager_QueueLoadGame(AudioEventVisitor* visitor, SoundEvent* event)
+void UISaveLoadManager_QueueLoadGame(AudioEventVisitor* visitor, BGSSaveLoadFileEntry* event)
 {
     if (event)
     {
         BGSSaveLoadFileEntry_LoadData(event);
-        const float pitch = event->pitch;
-        const float volume = event->volume;
+        const float pitch = event->fLevelThreshold;
+        const float volume = event->fLevelProgress;
         LoadingMenu_uiLoadGameLevel = BGSSaveLoadFileEntry_GetPlayerLevel(event);
         LoadingMenu_fLoadGameLevelProgress = volume;
         LoadingMenu_fLoadGameLevelThreshold = pitch;

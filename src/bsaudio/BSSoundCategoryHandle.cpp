@@ -29,16 +29,16 @@ inline void ChangePlayback(PlayingSound* sound, SoundAction action,
     BSAudioManager_CategoryFade(BSAudioManager_QInstance(), sound, action, timeout, transitionTime);
 }
 
-struct SoundHandle
+struct BSSoundCategoryHandle
 {
-    PlayingSound* sound;
+    PlayingSound* pCategory;
 
     void BSSoundCategoryHandle_Pause(bool resume, uint16_t transitionTime);
 };
 
-void SoundHandle::BSSoundCategoryHandle_Pause(bool resume, uint16_t transitionTime)
+void BSSoundCategoryHandle::BSSoundCategoryHandle_Pause(bool resume, uint16_t transitionTime)
 {
-    PlayingSound* playing = sound;
+    PlayingSound* playing = pCategory;
     if (playing)
         ChangePlayback(playing, resume ? ResumeSound : PauseSound, 4000, transitionTime);
 }
@@ -69,15 +69,15 @@ struct SoundSource;
 SoundManager* BSAudioManager_QInstance();
 void BSAudioManager_CategoryFade(SoundManager* manager, SoundSource* source, uint32_t priority, uint16_t fadeTime, uint16_t flags);
 
-struct SoundHandle {
+struct BSSoundCategoryHandle {
     void BSSoundCategoryHandle_Mute(bool important, uint16_t flags);
 
-    SoundSource* source;
+    SoundSource* pCategory;
 };
 
 // Queues the source with a priority depending on importance.
-void SoundHandle::BSSoundCategoryHandle_Mute(bool important, uint16_t flags) {
-    SoundSource* current = source;
+void BSSoundCategoryHandle::BSSoundCategoryHandle_Mute(bool important, uint16_t flags) {
+    SoundSource* current = pCategory;
     if (current) {
         uint32_t priority = important ? 2 : 5;
         uint16_t fadeTime = 4000;
@@ -119,16 +119,16 @@ struct ObjectManager
 
 ObjectManager* BSAudioManager_QInstance();
 
-struct ManagedObjectRef
+struct BSSoundCategoryHandle
 {
     void BSSoundCategoryHandle_FadeTo(bool a_flag, unsigned short a_param1, unsigned short a_param2);
 
-    ManagedObject* object;
+    ManagedObject* pCategory;
 };
 
-void ManagedObjectRef::BSSoundCategoryHandle_FadeTo(bool a_flag, unsigned short a_param1, unsigned short a_param2)
+void BSSoundCategoryHandle::BSSoundCategoryHandle_FadeTo(bool a_flag, unsigned short a_param1, unsigned short a_param2)
 {
-    ManagedObject* held = object;
+    ManagedObject* held = pCategory;
     if (held) {
         unsigned int mode = a_flag ? 0 : 3;
         BSAudioManager_QInstance()->BSAudioManager_CategoryFade(held, mode, a_param1, a_param2);
@@ -138,7 +138,7 @@ void ManagedObjectRef::BSSoundCategoryHandle_FadeTo(bool a_flag, unsigned short 
 
 // @f4 0x141aee320
 namespace ns_BSSoundCategoryHandle_SetVolume {
-class Target
+class BSISoundCategory
 {
 public:
     virtual void Unknown00();
@@ -147,9 +147,9 @@ public:
     virtual void Detach();      // 0x18
 };
 
-struct Holder
+struct BSSoundCategoryHandle
 {
-    Target* target;   // 0x00
+    BSISoundCategory* pCategory;   // 0x00
 };
 
 extern char NiPoint3_ZERO;
@@ -158,11 +158,11 @@ void* BSAudioManager_QInstance();
 void BSAudioManager_ComposeMessage(void* manager, uint32_t type, void* first, void* second, void* third, void* fourth, void* source);
 
 // Detaches the held target and posts event 0x11 from NiPoint3_ZERO to the manager.
-void BSSoundCategoryHandle_SetVolume(Holder* holder)
+void BSSoundCategoryHandle_SetVolume(BSSoundCategoryHandle* holder)
 {
-    if (holder->target)
+    if (holder->pCategory)
     {
-        holder->target->Detach();
+        holder->pCategory->Detach();
         BSAudioManager_ComposeMessage(BSAudioManager_QInstance(), 0x11, 0, 0, 0, 0, &NiPoint3_ZERO);
     }
 }

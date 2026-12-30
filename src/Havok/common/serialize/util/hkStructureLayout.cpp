@@ -13,41 +13,41 @@
 
 // @f4 0x1417fa0a0
 namespace ns_hkStructureLayout_ctor {
-struct Object;
+struct hkStructureLayout;
 
-struct Object
+struct hkStructureLayout
 {
-    int m0; // +0x0
+    int m_rules; // +0x0
 };
 
 extern int hkStructureLayout_HostLayoutRules;
 
-Object* hkStructureLayout_ctor(Object* apArg1)
+hkStructureLayout* hkStructureLayout_ctor(hkStructureLayout* apArg1)
 {
-    apArg1->m0 = hkStructureLayout_HostLayoutRules;
+    apArg1->m_rules = hkStructureLayout_HostLayoutRules;
     return apArg1;
 }
 }   // namespace ns_hkStructureLayout_ctor
 
 // @f4 0x1417fa0c0
 namespace ns_hkStructureLayout_ctor_LayoutRules {
-struct Object;
-struct Object2;
+struct LayoutRules;
+struct hkStructureLayout;
 
-struct Object
+struct LayoutRules
 {
     int m0; // +0x0
 };
 
-struct Object2
+struct hkStructureLayout
 {
-    int m0; // +0x0
+    int m_rules; // +0x0
 };
 
 
-Object2* hkStructureLayout_ctor_LayoutRules(Object2* apArg1, Object* apArg2)
+hkStructureLayout* hkStructureLayout_ctor_LayoutRules(hkStructureLayout* apArg1, LayoutRules* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
+    apArg1->m_rules = apArg2->m0;
     return apArg1;
 }
 }   // namespace ns_hkStructureLayout_ctor_LayoutRules
@@ -173,7 +173,7 @@ namespace ns_hkArrayBase_hkClass_clearAndDeallocate_hkStructureLayout {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -182,7 +182,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkClass_clearAndDeallocate_hkStructureLayout(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkClass_clearAndDeallocate_hkStructureLayout(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

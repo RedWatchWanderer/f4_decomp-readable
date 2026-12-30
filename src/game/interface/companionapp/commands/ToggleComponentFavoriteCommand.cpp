@@ -76,30 +76,30 @@ ToggleComponentFavoriteCommand::ToggleComponentFavoriteCommand(unsigned int auiI
 
 // @f4 0x1409fb290
 namespace ns_ToggleComponentFavoriteCommand_Init {
-struct Object;
+struct ToggleComponentFavoriteCommand;
 
-struct Object
+struct ToggleComponentFavoriteCommand
 {
 	char pad00[0x28];
-	unsigned int u28;
-	unsigned int u2c;
+	unsigned int uiInventoryVersion;
+	unsigned int uiComponentID;
 };
 
 unsigned __int64 Json_Value_operator_index_uint_jsoncpp(unsigned __int64, unsigned int);
 unsigned int Json_Value_asUInt(unsigned __int64);
 
-void ToggleComponentFavoriteCommand_Init(Object* apThis, unsigned __int64 auiArg1)
+void ToggleComponentFavoriteCommand_Init(ToggleComponentFavoriteCommand* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 jsoncpp = Json_Value_operator_index_uint_jsoncpp(auiArg1, 0);
 	unsigned __int64 v0 = jsoncpp;
 	unsigned int asUInt = Json_Value_asUInt(v0);
-	apThis->u2c = (unsigned int)asUInt;
+	apThis->uiComponentID = (unsigned int)asUInt;
 	unsigned __int64 v1 = asUInt;
 	unsigned __int64 jsoncpp2 = Json_Value_operator_index_uint_jsoncpp(auiArg1, 1);
 	unsigned __int64 v2 = jsoncpp2;
 	unsigned int asUInt2 = Json_Value_asUInt(v2);
 	unsigned __int64 v3 = asUInt2;
-	apThis->u28 = (unsigned int)v3;
+	apThis->uiInventoryVersion = (unsigned int)v3;
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_Init
 
@@ -113,11 +113,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(LocalMemoryManager*,int32_t*);
 void* MemoryManager_Allocate(LocalMemoryManager*,size_t,uint32_t,bool);
 
-struct Request {
+struct ToggleComponentFavoriteCommand {
     uint8_t unk00[8];
-    uint32_t id;
+    uint32_t uiId;
     uint8_t unk0c[0x1c];
-    uint32_t expected;
+    uint32_t uiInventoryVersion;
 };
 
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
@@ -125,28 +125,28 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 uint32_t PipboyInventoryData_QInventoryVersion(void* source);
 void* PipboyCommandResult_ctor(void* object, uint32_t id, bool satisfied, uint32_t flags);
 
-void* ToggleComponentFavoriteCommand_DoValidate(Request* request)
+void* ToggleComponentFavoriteCommand_DoValidate(ToggleComponentFavoriteCommand* request)
 {
-    bool satisfied = request->expected == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358);
+    bool satisfied = request->uiInventoryVersion == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState((LocalMemoryManager*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate((LocalMemoryManager*)&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     if (memory)
-        return PipboyCommandResult_ctor(memory, request->id, satisfied, 0);
+        return PipboyCommandResult_ctor(memory, request->uiId, satisfied, 0);
     return 0;
 }
 }   // namespace ns_ToggleComponentFavoriteCommand_DoValidate
 
 // @f4 0x1409fb370
 namespace ns_ToggleComponentFavoriteCommand_DoExecute {
-struct Object;
+struct ToggleComponentFavoriteCommand;
 
-struct Object
+struct ToggleComponentFavoriteCommand
 {
 	char pad00[0x8];
-	unsigned int u8;
+	unsigned int uiId;
 	char pad0c[0x20];
-	unsigned int u2c;
+	unsigned int uiComponentID;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -155,9 +155,9 @@ void PipboyInventoryMenu_ToggleComponentFavorite(unsigned int);
 void MemoryManager_UpdateInitState(void*, void*);
 void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, unsigned int);
 
-void ToggleComponentFavoriteCommand_DoExecute(Object* apThis)
+void ToggleComponentFavoriteCommand_DoExecute(ToggleComponentFavoriteCommand* apThis)
 {
-	PipboyInventoryMenu_ToggleComponentFavorite(apThis->u2c);
+	PipboyInventoryMenu_ToggleComponentFavorite(apThis->uiComponentID);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -165,7 +165,7 @@ void ToggleComponentFavoriteCommand_DoExecute(Object* apThis)
 	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
 	if (r2)
 	{
-	PipboyCommandResult_ctor(r2, apThis->u8, 1, 0);
+	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
 	return;
 	}
 }

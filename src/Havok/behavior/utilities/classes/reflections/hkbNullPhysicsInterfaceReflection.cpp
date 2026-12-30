@@ -63,9 +63,9 @@ void* getVtablehkbNullPhysicsInterface()
 
 // @f4 0x141dee7d0
 namespace ns_hkbNullPhysicsInterface_ctor {
-struct Object;
+struct hkbNullPhysicsInterface;
 
-struct Object
+struct hkbNullPhysicsInterface
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -75,7 +75,7 @@ struct Object
 extern unsigned char hkbNullPhysicsInterface_vftable_hkReferencedObject[];
 extern unsigned char hkbNullPhysicsInterface_vftable_hkbSpatialQueryInterface[];
 
-Object* hkbNullPhysicsInterface_ctor(Object* apArg1)
+hkbNullPhysicsInterface* hkbNullPhysicsInterface_ctor(hkbNullPhysicsInterface* apArg1)
 {
     apArg1->m0 = hkbNullPhysicsInterface_vftable_hkReferencedObject;
     apArg1->m10 = hkbNullPhysicsInterface_vftable_hkbSpatialQueryInterface;
@@ -85,9 +85,9 @@ Object* hkbNullPhysicsInterface_ctor(Object* apArg1)
 
 // @f4 0x141dee7f0
 namespace ns_hkbNullPhysicsInterface_dtor {
-struct Object;
+struct hkbNullPhysicsInterface;
 
-struct Object
+struct hkbNullPhysicsInterface
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -97,7 +97,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkaRaycastInterface_vftable[];
 
-void* hkbNullPhysicsInterface_dtor(Object* apArg1)
+void* hkbNullPhysicsInterface_dtor(hkbNullPhysicsInterface* apArg1)
 {
     apArg1->m10 = hkaRaycastInterface_vftable;
     apArg1->m0 = hkBaseObject_vftable;
@@ -134,11 +134,11 @@ void hkbNullPhysicsInterface_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x141dee880
 namespace ns_hkbNullPhysicsInterface_scalar_deleting_dtor {
-struct Object;
+struct hkbNullPhysicsInterface;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkbNullPhysicsInterface
 {
     void* m0; // +0x0
     uint8_t pad8[0x2];
@@ -165,7 +165,7 @@ extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkaRaycastInterface_vftable[];
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int, unsigned char);
 
-void* hkbNullPhysicsInterface_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* hkbNullPhysicsInterface_scalar_deleting_dtor(hkbNullPhysicsInterface* apArg1, unsigned char apArg2)
 {
     apArg1->m10 = hkaRaycastInterface_vftable;
     apArg1->m0 = hkBaseObject_vftable;

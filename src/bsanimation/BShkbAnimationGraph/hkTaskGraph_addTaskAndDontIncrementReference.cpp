@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-class LocalShared
+class hkTask
 {
 public:
     virtual void v0();
@@ -35,12 +35,12 @@ public:
     }
 };
 
-struct LocalEntry
+struct TaskInfo
 {
-    LocalEntry() throw() : ptr(0) {}
+    TaskInfo() throw() : ptr(0) {}
 
-    LocalShared* ptr;
-    uint32_t value;
+    hkTask* ptr;
+    uint32_t m_multiplicity;
     uint32_t pad;
 };
 
@@ -49,28 +49,28 @@ inline void* operator new(size_t, void* p) throw() { return p; }
 void hkArrayUtil_reserveMore(void* allocator, void* array, int elemSize);
 extern char hkContainerHeapAllocator_s_alloc;
 
-struct LocalArray
+struct hkTaskGraph
 {
-    LocalEntry* data;      // 0x00
-    uint32_t pad08;
-    uint32_t capacityAndFlags;  // 0x0c
+    TaskInfo* m_tasks_m_data;      // 0x00
+    uint32_t m_tasks_m_size;
+    uint32_t m_tasks_m_capacityAndFlags;  // 0x0c
 
-    uint16_t* hkTaskGraph_addTaskAndDontIncrementReference(uint16_t* outSize, LocalShared* ptr, uint32_t value);
+    uint16_t* hkTaskGraph_addTaskAndDontIncrementReference(uint16_t* outSize, hkTask* ptr, uint32_t value);
 };
 
-uint16_t* LocalArray::hkTaskGraph_addTaskAndDontIncrementReference(uint16_t* outSize, LocalShared* ptr, uint32_t value)
+uint16_t* hkTaskGraph::hkTaskGraph_addTaskAndDontIncrementReference(uint16_t* outSize, hkTask* ptr, uint32_t value)
 {
-    int* sizePtr = (int*)&pad08;
+    int* sizePtr = (int*)&m_tasks_m_size;
     *outSize = (uint16_t)*sizePtr;
-    if (*sizePtr == (int)(capacityAndFlags & 0x3fffffff))
+    if (*sizePtr == (int)(m_tasks_m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, 0x10);
-    new (&data[*sizePtr]) LocalEntry();
-    LocalEntry* e = &data[*sizePtr];
+    new (&m_tasks_m_data[*sizePtr]) TaskInfo();
+    TaskInfo* e = &m_tasks_m_data[*sizePtr];
     ++*sizePtr;
-    LocalShared* old = e->ptr;
+    hkTask* old = e->ptr;
     if (old && old != ptr)
         old->Release();
     e->ptr = ptr;
-    e->value = value;
+    e->m_multiplicity = value;
     return outSize;
 }

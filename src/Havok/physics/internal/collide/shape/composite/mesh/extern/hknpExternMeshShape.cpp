@@ -91,10 +91,10 @@ __m128* hkVector4UtilInternal_surfaceArea(__m128* out, const __m128* points)
 
 // @f4 0x14165dd70
 namespace ns_hknpExternMeshShape_swapRebuildBuffers {
-struct Manager
+struct hknpExternMeshShape
 {
     uint8_t unk00[0x68];
-    void* child;
+    void* m_boundingVolumeData;
 };
 
 struct Child
@@ -106,11 +106,11 @@ struct Child
 extern "C" void hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap(void* first, void* second);
 void hkSignal1_unsigned_char_fire(void* state, uint8_t mode);
 
-void hknpExternMeshShape_swapRebuildBuffers(Manager* manager)
+void hknpExternMeshShape_swapRebuildBuffers(hknpExternMeshShape* manager)
 {
-    Child* child = (Child*)manager->child;
+    Child* child = (Child*)manager->m_boundingVolumeData;
     hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap((uint8_t*)child + 0x48, (uint8_t*)child->state + 0x38);
-    Child* again = (Child*)manager->child;
+    Child* again = (Child*)manager->m_boundingVolumeData;
     return hkSignal1_unsigned_char_fire((uint8_t*)again->state + 0x48, 3);
 }
 }   // namespace ns_hknpExternMeshShape_swapRebuildBuffers
@@ -124,16 +124,16 @@ struct hknpShapeSignals
     uint8_t unknown000[0x48];
 };
 
-struct hknpShapeSignalsHolder
+struct hknpExternMeshShapeBuildContext
 {
     uint8_t unknown000[0x48];
-    hknpShapeSignals unknown048;
+    hknpShapeSignals m_signals;
 };
 
 struct hknpExternMeshShapeData
 {
     uint8_t unknown000[0x58];
-    hknpShapeSignalsHolder* m_buildContext;
+    hknpExternMeshShapeBuildContext* m_buildContext;
 };
 
 struct hknpExternMeshShape
@@ -145,9 +145,9 @@ struct hknpExternMeshShape
 hknpShapeSignals* hknpExternMeshShape_getMutationSignals(hknpExternMeshShape* object)
 {
     hknpExternMeshShapeData* data = object->m_boundingVolumeData;
-    hknpShapeSignalsHolder* holder = data->m_buildContext;
+    hknpExternMeshShapeBuildContext* holder = data->m_buildContext;
     if (holder != NULL)
-        return &holder->unknown048;
+        return &holder->m_signals;
     return NULL;
 }
 }   // namespace ns_hknpExternMeshShape_getMutationSignals
@@ -290,15 +290,15 @@ int hknpExternMeshShape::getShapeKeys(unsigned *shapeKeysOut, int capacity,
 namespace ns_hknpExternMeshShape_castRayImpl {
 struct hknpExternMeshShape;
 struct hknpCollisionQueryContext;
-struct Object3;
-struct Object4;
+struct hknpExternMeshShapeData;
+struct hknpRayCastQuery;
 struct Object5;
 struct hknpCollisionQueryCollector;
 
 struct hknpExternMeshShape
 {
     uint8_t pad0[0x68];
-    Object3* m_boundingVolumeData; // +0x68
+    hknpExternMeshShapeData* m_boundingVolumeData; // +0x68
 };
 
 class hknpShapeTagCodec;
@@ -308,17 +308,17 @@ struct hknpCollisionQueryContext
     hknpShapeTagCodec* m_shapeTagCodec; // +0x8
 };
 
-struct Object3
+struct hknpExternMeshShapeData
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0x2f];
     unsigned char m40; // +0x40
     uint8_t pad41[0x7];
-    Object5* m48; // +0x48
+    Object5* m_simdTree_m_nodes_m_data; // +0x48
 };
 
-struct Object4
+struct hknpRayCastQuery
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -352,11 +352,11 @@ struct StackObj30
 void hkcdSimdTree_rayCast_hknpExternMeshShapeInternals_RayCastQuery(void*, void*, void*, uint8_t, int);
 void hkcdTreeQueries_rayCastExternal_hkcdStaticTree(void*, void*, void*, void*);
 
-void hknpExternMeshShape_castRayImpl(hknpExternMeshShape* apThis, hknpCollisionQueryContext* queryContext, Object4* query, void* targetShapeFilterData, void* targetShapeInfo, hknpCollisionQueryCollector* collector)
+void hknpExternMeshShape_castRayImpl(hknpExternMeshShape* apThis, hknpCollisionQueryContext* queryContext, hknpRayCastQuery* query, void* targetShapeFilterData, void* targetShapeInfo, hknpCollisionQueryCollector* collector)
 {
     StackObj30 tmp;
     tmp.m0 = apThis;
-    Object3* value = apThis->m_boundingVolumeData;
+    hknpExternMeshShapeData* value = apThis->m_boundingVolumeData;
     tmp.m20 = targetShapeInfo;
     void* value2 = queryContext->m_shapeTagCodec;
     tmp.m28 = targetShapeFilterData;
@@ -364,7 +364,7 @@ void hknpExternMeshShape_castRayImpl(hknpExternMeshShape* apThis, hknpCollisionQ
     tmp.m8 = queryContext;
     tmp.m18 = value2;
     tmp.m30 = collector;
-    __m128 value3 = _mm_cmple_ps(value->m48->m70, value->m48->m80);
+    __m128 value3 = _mm_cmple_ps(value->m_simdTree_m_nodes_m_data->m70, value->m_simdTree_m_nodes_m_data->m80);
     if (_mm_movemask_ps(value3) != 0)
     {
         hkcdSimdTree_rayCast_hknpExternMeshShapeInternals_RayCastQuery(&value->m40, &query->m20, &tmp, collector->m8 & 1, 1);
@@ -899,7 +899,7 @@ namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShape {
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 // A sub-shape key and the number of bits it uses so far.
-struct KeyPath
+struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
     void Append(int index, int numBits)
@@ -935,14 +935,14 @@ struct Shape
 };
 
 // The shape a child is unpacked into.
-struct ChildShape
+struct hknpTriangleShape
 {
     char pad00[0x14];
     unsigned int filterInfo;    // 0x14
 };
 
 // The query being run (0x38 bytes).
-struct Query
+struct hknpClosestPointsQuery
 {
     void* unk00;                // 0x00
     void* unk08;                // 0x08
@@ -954,9 +954,9 @@ struct Query
 };
 
 // The per-shape context of the query (0x60 bytes).
-struct Context
+struct hknpShapeQueryInfo
 {
-    Context(const Context& other)
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
         : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
           unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
     {
@@ -967,7 +967,7 @@ struct Context
     void* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
-    KeyPath path;     // 0x18
+    hknpShapeKeyPath path;     // 0x18
     void* unk20;                // 0x20
     void* unk28;                // 0x28
     int unk30;                  // 0x30
@@ -977,14 +977,14 @@ struct Context
     __m128 unk50;               // 0x50
 };
 
-struct Filter
+struct hknpShape
 {
     char pad00[0x14];
     unsigned int filterInfo;    // 0x14
 };
 
 // Told about each child before it is processed.
-struct ChildListener
+struct hknpShapeTagCodec
 {
     virtual void Unk00();
     virtual void Unk08();
@@ -992,17 +992,17 @@ struct ChildListener
     virtual void Unk18();
     virtual void Unk20();
     virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
-                         unsigned int key, ChildShape* child, void** queryData);
+                         unsigned int key, hknpTriangleShape* child, void** queryData);
 };
 
-struct Walker
+struct hknpCollisionQueryContext
 {
     void* dispatcher;                       // 0x00
-    ChildListener* listener;      // 0x08
-    ChildShape* childShape;       // 0x10
+    hknpShapeTagCodec* listener;      // 0x08
+    hknpTriangleShape* childShape;       // 0x10
 };
 
-struct ChildData
+struct hkVector4f
 {
     __m128 unk00;
 };
@@ -1010,33 +1010,33 @@ struct ChildData
 // The bounds of a child: lower and upper corner.
 struct ChildBounds
 {
-    ChildData lower;
-    ChildData upper;
+    hkVector4f lower;
+    hkVector4f upper;
 };
 
-void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
-                   ChildData* out1);
-void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
+void hknpTriangleShape_setVertices(hknpTriangleShape* child, hkVector4f* data, hkVector4f* out0,
+                   hkVector4f* out1);
+void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, hknpCollisionQueryContext* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
+                   const hknpShape* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShape(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
+void hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShape(hknpCollisionQueryContext* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
+                   const hknpShape* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
-        ChildData data;
+        hkVector4f data;
         children->GetChild(i, &data);
-        ChildShape* child = walker->childShape;
+        hknpTriangleShape* child = walker->childShape;
         ChildBounds bounds;
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        Context childContext(*context);
+        hknpShapeQueryInfo childContext(*context);
         childContext.path.Append(i, shape->keyBits);
 
-        Query childQuery = *query;
+        hknpClosestPointsQuery childQuery = *query;
         childQuery.shape = child;
 
         if (walker->listener)
@@ -1169,13 +1169,13 @@ struct hknpQueryFilterData {
     uint64_t q1;
 };
 
-struct QueryTarget {
-    uint64_t q00;                       // 00
+struct hknpClosestPointsQuery {
+    uint64_t m_filter;                       // 00
     hknpQueryFilterData m_filterData;   // 08
     uint64_t q18;                       // 18
     const hknpShape* m_shape;           // 20
     uint64_t q28;                       // 28
-    uint64_t q30;                       // 30
+    uint64_t m_body;                       // 30
 };
 
 // stand-in: hknpShapeTagCodec
@@ -1194,7 +1194,7 @@ struct hknpCollisionQueryContext;
 // stand-in: the dispatcher of shape queries
 struct hknpCollisionQueryDispatcher {
     // runs the query against a shape (not bound yet)
-    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
         const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget,
         bool swapped, void* collector);
 };
@@ -1205,7 +1205,7 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShape(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
+void hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShape(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
     const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
     void* collector)
 {
@@ -1236,7 +1236,7 @@ void hknpClosestPointFuncs_compoundVsShape_hknpExternMeshShape(hknpCollisionQuer
             instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        QueryTarget instanceTarget = target;
+        hknpClosestPointsQuery instanceTarget = target;
         instanceTarget.m_shape = childShape;
         if (context->m_shapeTagCodec)
             context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
@@ -1386,7 +1386,7 @@ void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb(v
 
 // @f4 0x1416617c0
 namespace ns_hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb {
-struct VectorPair
+struct hkAabb
 {
     __m128 first;
     __m128 second;
@@ -1404,7 +1404,7 @@ struct BroadcastAxes
 
 void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb(void* arg1, BroadcastAxes* axes, void* arg3, void* arg4);
 
-void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(void* self, VectorPair* vectors, void* query, void* root)
+void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(void* self, hkAabb* vectors, void* query, void* root)
 {
     BroadcastAxes axes;
     __m128 first = vectors->first;
@@ -1433,7 +1433,7 @@ void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb(void)
 
 // @f4 0x141661830
 namespace ns_hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb {
-struct VectorPair
+struct hkAabb
 {
     __m128 first;
     __m128 second;
@@ -1451,7 +1451,7 @@ struct BroadcastAxes
 
 void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb(void* arg1, BroadcastAxes* axes, void* arg3, void* arg4);
 
-void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb(void* self, VectorPair* vectors, void* query, void* root)
+void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb(void* self, hkAabb* vectors, void* query, void* root)
 {
     BroadcastAxes axes;
     __m128 first = vectors->first;
@@ -2611,7 +2611,7 @@ struct hknpBody {
     hknpBodyId m_id;
 };
 
-struct hknpMaterialGeom {
+struct hknpExternMeshShapeGeometry {
     virtual void u0();
     virtual void u1();
     virtual void u2();
@@ -2625,7 +2625,7 @@ struct hknpExternMeshShape {
     unsigned char m_header[0x12];
     unsigned char m_numShapeKeyBits;
     unsigned char m_fields[0x4d];
-    hknpMaterialGeom* m_geometry;
+    hknpExternMeshShapeGeometry* m_geometry;
 };
 
 struct hknpFilterInfo {
@@ -2943,7 +2943,7 @@ struct hkcdRay
     hkVector4f m_invDirection;
 };
 
-struct hknpCollisionQueryCollector_
+struct hknpCollisionQueryCollector
 {
     void* vfptr;
     int m_hints;
@@ -2953,7 +2953,7 @@ struct hknpCollisionQueryCollector_
 struct ShapeCastQueryUnscaled
 {
     unsigned char pad[0x88];
-    hknpCollisionQueryCollector_* m_collector;
+    hknpCollisionQueryCollector* m_collector;
 };
 
 struct AabbCastWrapperExternal
@@ -3144,7 +3144,7 @@ struct hkcdRay
     hkVector4f m_invDirection;
 };
 
-struct hknpCollisionQueryCollector_
+struct hknpCollisionQueryCollector
 {
     void* vfptr;
     int m_hints;
@@ -3154,7 +3154,7 @@ struct hknpCollisionQueryCollector_
 struct ShapeCastQueryUnscaled
 {
     unsigned char pad[0x88];
-    hknpCollisionQueryCollector_* m_collector;
+    hknpCollisionQueryCollector* m_collector;
 };
 
 struct AabbCastWrapperExternal
@@ -3976,7 +3976,7 @@ struct hkcdRay
     hkVector4f m_invDirection;
 };
 
-struct hknpCollisionQueryCollector_
+struct hknpCollisionQueryCollector
 {
     void* vfptr;
     int m_hints;
@@ -3986,7 +3986,7 @@ struct hknpCollisionQueryCollector_
 struct ShapeCastQueryUnscaled
 {
     unsigned char pad[0x88];
-    hknpCollisionQueryCollector_* m_collector;
+    hknpCollisionQueryCollector* m_collector;
 };
 
 struct AabbCastWrapperExternal
@@ -6724,17 +6724,17 @@ struct ResultArray
 };
 
 // Object at query+0x20.
-struct MeshData
+struct hknpShapeQueryInfo
 {
-    void* first;                 // 0x00
-    void* second;                // 0x08
+    void* m_body;                 // 0x00
+    void* m_rootShape;                // 0x08
     unsigned char reserved[0x18 - 0x10];
-    unsigned int mask;           // 0x18
-    int shiftBase;               // 0x1c
+    unsigned int m_shapeKeyPath_m_key;           // 0x18
+    int m_shapeKeyPath_m_size;               // 0x1c
 };
 
 // Object reached through query+0x00; virtual slot 6 decodes a triangle.
-struct MeshAccessor
+struct hknpExternMeshShapeGeometry
 {
     virtual void v00();
     virtual void v01();
@@ -6746,31 +6746,31 @@ struct MeshAccessor
 };
 
 // Object at query+0x00.
-struct QueryState
+struct hknpExternMeshShape
 {
     void* vtable;                // 0x00
     unsigned char reserved0[0x12 - 0x08];
-    unsigned char depth;         // 0x12
+    unsigned char m_numShapeKeyBits;         // 0x12
     unsigned char reserved1[0x60 - 0x13];
-    MeshAccessor* accessor;      // 0x60
+    hknpExternMeshShapeGeometry* m_geometry;      // 0x60
 };
 
 // 16-byte compressed AABB read from query+0x30.
-struct CompressedAabb
+struct hknpQueryFilterData
 {
-    unsigned short minLow;       // 0x00
-    unsigned int minHigh;        // 0x04
+    unsigned short m_materialId;       // 0x00
+    unsigned int m_collisionFilterInfo;        // 0x04
     unsigned long long extent;   // 0x08
 };
 
-struct QueryHolder
+struct hknpCollisionQueryContext
 {
     unsigned long long reserved; // 0x00
     unsigned long long present;  // 0x08
 };
 
 // Virtual slot 5 of the object at query+0x28.
-struct BroadphaseCalls
+struct hknpShapeTagCodec
 {
     virtual void v00();
     virtual void v01();
@@ -6778,7 +6778,7 @@ struct BroadphaseCalls
     virtual void v03();
     virtual void v04();
     virtual void v05(unsigned short triangle, int count, void* first, void* second,
-                     QueryState* state, int key, void* unused, const CompressedAabb* aabb);
+                     hknpExternMeshShape* state, int key, void* unused, const hknpQueryFilterData* aabb);
 };
 
 // Virtual slot 5 of the callback held by the object at query+0x10.
@@ -6813,7 +6813,7 @@ struct CombinedInfo
     AabbInfo aabbInfo;           // 0x38
 };
 
-struct LeafCallback
+struct hknpCollisionFilter
 {
     virtual void v00();
     virtual void v01();
@@ -6823,12 +6823,12 @@ struct LeafCallback
     virtual bool v05(int count, bool earlyOut, const LeafInfo& info, const AabbInfo& aabbInfo);
 };
 
-struct CallbackHolder
+struct hknpAabbQuery
 {
-    LeafCallback* callback;      // 0x00
-    unsigned short short8;       // 0x08
-    unsigned int intC;           // 0x0c
-    void* ptr10;                 // 0x10
+    hknpCollisionFilter* m_filter;      // 0x00
+    unsigned short m_filterData_m_materialId;       // 0x08
+    unsigned int m_filterData_m_collisionFilterInfo;           // 0x0c
+    void* m_filterData_m_userData;                 // 0x10
 };
 
 struct SourceData
@@ -6841,13 +6841,13 @@ struct SourceData
 
 struct QueryObject
 {
-    QueryState* state;           // 0x00
-    QueryHolder* holder;         // 0x08
-    CallbackHolder* callbacks;   // 0x10
+    hknpExternMeshShape* state;           // 0x00
+    hknpCollisionQueryContext* holder;         // 0x08
+    hknpAabbQuery* callbacks;   // 0x10
     SourceData* source;          // 0x18
-    MeshData* mesh;              // 0x20
-    BroadphaseCalls* calls;      // 0x28
-    CompressedAabb* aabb;        // 0x30
+    hknpShapeQueryInfo* mesh;              // 0x20
+    hknpShapeTagCodec* calls;      // 0x28
+    hknpQueryFilterData* aabb;        // 0x30
     ResultArray* results;        // 0x38
 };
 
@@ -6863,22 +6863,22 @@ void Wrapper::hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper_processLeaf_hkArra
     QueryObject* s = object;
     const Codec3Axis6* node = leaf.node;
     unsigned int key = ((unsigned int)node->keyHigh << 16) | (unsigned int)node->keyLow;
-    int base = s->mesh->shiftBase;
-unsigned int sum = (unsigned int)s->state->depth + (unsigned int)base;
+    int base = s->mesh->m_shapeKeyPath_m_size;
+unsigned int sum = (unsigned int)s->state->m_numShapeKeyBits + (unsigned int)base;
     unsigned __int64 shift = 0x20ull - sum;
     unsigned int leafKey = ((key + 1) << shift) - 1;
-    leafKey |= (unsigned int)hknpShapeKeyPath_usedBitsMaskTable[base] & s->mesh->mask;
+    leafKey |= (unsigned int)hknpShapeKeyPath_usedBitsMaskTable[base] & s->mesh->m_shapeKeyPath_m_key;
 
     if (s->holder->present != 0)
     {
         void* zero = nullptr;
-        CompressedAabb aabb = *s->aabb;
-        unsigned int triangle = s->state->accessor->v06(key);
-        s->calls->v05((unsigned short)triangle, 5, s->mesh->first,
-                             s->mesh->second, s->state, (int)leafKey, zero, &aabb);
+        hknpQueryFilterData aabb = *s->aabb;
+        unsigned int triangle = s->state->m_geometry->v06(key);
+        s->calls->v05((unsigned short)triangle, 5, s->mesh->m_body,
+                             s->mesh->m_rootShape, s->state, (int)leafKey, zero, &aabb);
 
-        CallbackHolder* holder = s->callbacks;
-        LeafCallback* cb = holder->callback;
+        hknpAabbQuery* holder = s->callbacks;
+        hknpCollisionFilter* cb = holder->m_filter;
         if (cb == nullptr) goto mainAppend;
         CombinedInfo combined;
         LeafInfo& info = combined.info;
@@ -6886,20 +6886,20 @@ unsigned int sum = (unsigned int)s->state->depth + (unsigned int)base;
         info.int4 = 0;
         info.qword8 = 0;
         info.short0 = 0xffff;
-        info.short0 = holder->short8;
-        info.int4 = holder->intC;
-        info.qword8 = (unsigned long long)holder->ptr10;
+        info.short0 = holder->m_filterData_m_materialId;
+        info.int4 = holder->m_filterData_m_collisionFilterInfo;
+        info.qword8 = (unsigned long long)holder->m_filterData_m_userData;
         info.qword10 = s->source->qword0;
         info.qword18 = s->source->qword8;
         info.qword20 = s->source->qword10;
         info.int28 = s->source->int18;
         info.ptr30 = zero;
 
-        aabbInfo.short0 = aabb.minLow;
-        aabbInfo.int4 = aabb.minHigh;
+        aabbInfo.short0 = aabb.m_materialId;
+        aabbInfo.int4 = aabb.m_collisionFilterInfo;
         aabbInfo.qword8 = aabb.extent;
-        aabbInfo.qword10 = (unsigned long long)s->mesh->first;
-        aabbInfo.qword18 = (unsigned long long)s->mesh->second;
+        aabbInfo.qword10 = (unsigned long long)s->mesh->m_body;
+        aabbInfo.qword18 = (unsigned long long)s->mesh->m_rootShape;
         aabbInfo.qword20 = (unsigned long long)s->state;
         aabbInfo.int28 = (unsigned int)leafKey;
         aabbInfo.ptr30 = zero;
@@ -7368,17 +7368,17 @@ struct ResultArray
 };
 
 // Object at query+0x20.
-struct MeshData
+struct hknpShapeQueryInfo
 {
-    void* first;                 // 0x00
-    void* second;                // 0x08
+    void* m_body;                 // 0x00
+    void* m_rootShape;                // 0x08
     unsigned char reserved[0x18 - 0x10];
-    unsigned int mask;           // 0x18
-    int shiftBase;               // 0x1c
+    unsigned int m_shapeKeyPath_m_key;           // 0x18
+    int m_shapeKeyPath_m_size;               // 0x1c
 };
 
 // Object reached through query+0x00; virtual slot 6 decodes a triangle.
-struct MeshAccessor
+struct hknpExternMeshShapeGeometry
 {
     virtual void v00();
     virtual void v01();
@@ -7390,31 +7390,31 @@ struct MeshAccessor
 };
 
 // Object at query+0x00.
-struct QueryState
+struct hknpExternMeshShape
 {
     void* vtable;                // 0x00
     unsigned char reserved0[0x12 - 0x08];
-    unsigned char depth;         // 0x12
+    unsigned char m_numShapeKeyBits;         // 0x12
     unsigned char reserved1[0x60 - 0x13];
-    MeshAccessor* accessor;      // 0x60
+    hknpExternMeshShapeGeometry* m_geometry;      // 0x60
 };
 
 // 16-byte compressed AABB read from query+0x30.
-struct CompressedAabb
+struct hknpQueryFilterData
 {
-    unsigned short minLow;       // 0x00
-    unsigned int minHigh;        // 0x04
+    unsigned short m_materialId;       // 0x00
+    unsigned int m_collisionFilterInfo;        // 0x04
     unsigned long long extent;   // 0x08
 };
 
-struct QueryHolder
+struct hknpCollisionQueryContext
 {
     unsigned long long reserved; // 0x00
     unsigned long long present;  // 0x08
 };
 
 // Virtual slot 5 of the object at query+0x28.
-struct BroadphaseCalls
+struct hknpShapeTagCodec
 {
     virtual void v00();
     virtual void v01();
@@ -7422,7 +7422,7 @@ struct BroadphaseCalls
     virtual void v03();
     virtual void v04();
     virtual void v05(unsigned short triangle, int count, void* first, void* second,
-                     QueryState* state, int key, void* unused, const CompressedAabb* aabb);
+                     hknpExternMeshShape* state, int key, void* unused, const hknpQueryFilterData* aabb);
 };
 
 // Virtual slot 5 of the callback held by the object at query+0x10.
@@ -7457,7 +7457,7 @@ struct CombinedInfo
     AabbInfo aabbInfo;           // 0x38
 };
 
-struct LeafCallback
+struct hknpCollisionFilter
 {
     virtual void v00();
     virtual void v01();
@@ -7467,12 +7467,12 @@ struct LeafCallback
     virtual bool v05(int count, bool earlyOut, const LeafInfo& info, const AabbInfo& aabbInfo);
 };
 
-struct CallbackHolder
+struct hknpAabbQuery
 {
-    LeafCallback* callback;      // 0x00
-    unsigned short short8;       // 0x08
-    unsigned int intC;           // 0x0c
-    void* ptr10;                 // 0x10
+    hknpCollisionFilter* m_filter;      // 0x00
+    unsigned short m_filterData_m_materialId;       // 0x08
+    unsigned int m_filterData_m_collisionFilterInfo;           // 0x0c
+    void* m_filterData_m_userData;                 // 0x10
 };
 
 struct SourceData
@@ -7485,13 +7485,13 @@ struct SourceData
 
 struct QueryObject
 {
-    QueryState* state;           // 0x00
-    QueryHolder* holder;         // 0x08
-    CallbackHolder* callbacks;   // 0x10
+    hknpExternMeshShape* state;           // 0x00
+    hknpCollisionQueryContext* holder;         // 0x08
+    hknpAabbQuery* callbacks;   // 0x10
     SourceData* source;          // 0x18
-    MeshData* mesh;              // 0x20
-    BroadphaseCalls* calls;      // 0x28
-    CompressedAabb* aabb;        // 0x30
+    hknpShapeQueryInfo* mesh;              // 0x20
+    hknpShapeTagCodec* calls;      // 0x28
+    hknpQueryFilterData* aabb;        // 0x30
     ResultArray* results;        // 0x38
 };
 
@@ -7506,22 +7506,22 @@ void Wrapper::hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper_processLeaf_hkArray
     QueryObject* s = object;
     const Codec3Axis6* node = leaf.node;
     unsigned int key = ((unsigned int)node->keyHigh << 16) | (unsigned int)node->keyLow;
-    int base = s->mesh->shiftBase;
-unsigned int sum = (unsigned int)s->state->depth + (unsigned int)base;
+    int base = s->mesh->m_shapeKeyPath_m_size;
+unsigned int sum = (unsigned int)s->state->m_numShapeKeyBits + (unsigned int)base;
     unsigned __int64 shift = 0x20ull - sum;
     unsigned int leafKey = ((key + 1) << shift) - 1;
-    leafKey |= (unsigned int)hknpShapeKeyPath_usedBitsMaskTable[base] & s->mesh->mask;
+    leafKey |= (unsigned int)hknpShapeKeyPath_usedBitsMaskTable[base] & s->mesh->m_shapeKeyPath_m_key;
 
     if (s->holder->present != 0)
     {
         void* zero = nullptr;
-        CompressedAabb aabb = *s->aabb;
-        unsigned int triangle = s->state->accessor->v06(key);
-        s->calls->v05((unsigned short)triangle, 5, s->mesh->first,
-                             s->mesh->second, s->state, (int)leafKey, zero, &aabb);
+        hknpQueryFilterData aabb = *s->aabb;
+        unsigned int triangle = s->state->m_geometry->v06(key);
+        s->calls->v05((unsigned short)triangle, 5, s->mesh->m_body,
+                             s->mesh->m_rootShape, s->state, (int)leafKey, zero, &aabb);
 
-        CallbackHolder* holder = s->callbacks;
-        LeafCallback* cb = holder->callback;
+        hknpAabbQuery* holder = s->callbacks;
+        hknpCollisionFilter* cb = holder->m_filter;
         if (cb == nullptr) goto mainAppend;
         CombinedInfo combined;
         LeafInfo& info = combined.info;
@@ -7529,20 +7529,20 @@ unsigned int sum = (unsigned int)s->state->depth + (unsigned int)base;
         info.int4 = 0;
         info.qword8 = 0;
         info.short0 = 0xffff;
-        info.short0 = holder->short8;
-        info.int4 = holder->intC;
-        info.qword8 = (unsigned long long)holder->ptr10;
+        info.short0 = holder->m_filterData_m_materialId;
+        info.int4 = holder->m_filterData_m_collisionFilterInfo;
+        info.qword8 = (unsigned long long)holder->m_filterData_m_userData;
         info.qword10 = s->source->qword0;
         info.qword18 = s->source->qword8;
         info.qword20 = s->source->qword10;
         info.int28 = s->source->int18;
         info.ptr30 = zero;
 
-        aabbInfo.short0 = aabb.minLow;
-        aabbInfo.int4 = aabb.minHigh;
+        aabbInfo.short0 = aabb.m_materialId;
+        aabbInfo.int4 = aabb.m_collisionFilterInfo;
         aabbInfo.qword8 = aabb.extent;
-        aabbInfo.qword10 = (unsigned long long)s->mesh->first;
-        aabbInfo.qword18 = (unsigned long long)s->mesh->second;
+        aabbInfo.qword10 = (unsigned long long)s->mesh->m_body;
+        aabbInfo.qword18 = (unsigned long long)s->mesh->m_rootShape;
         aabbInfo.qword20 = (unsigned long long)s->state;
         aabbInfo.int28 = (unsigned int)leafKey;
         aabbInfo.ptr30 = zero;
@@ -16988,12 +16988,12 @@ inline hkMemoryAllocator& getAllocator()
     return hkContainerTempAllocator_s_alloc;
 }
 
-struct Element {
+struct hkAabb {
     char bytes[0x20];
 };
 
 struct Array {
-    Element* m_data;   // 00
+    hkAabb* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
 };
@@ -17006,11 +17006,11 @@ Array* hkArray_hkAabb_hkContainerTempAllocator_ctor(Array* array, int n)
     array->m_size = 0;
     array->m_capacityAndFlags = 0x80000000;
     int size = n;
-    Element* data = 0;
+    hkAabb* data = 0;
     if (n) {
-        int numBytes = n * (int)sizeof(Element);
-        data = (Element*)getAllocator().bufAlloc(numBytes);
-        n = numBytes / (int)sizeof(Element);
+        int numBytes = n * (int)sizeof(hkAabb);
+        data = (hkAabb*)getAllocator().bufAlloc(numBytes);
+        n = numBytes / (int)sizeof(hkAabb);
     }
     array->m_size = size;
     array->m_data = data;
@@ -17021,24 +17021,24 @@ Array* hkArray_hkAabb_hkContainerTempAllocator_ctor(Array* array, int n)
 
 // @f4 0x14168d5e0
 namespace ns_hknpExternMeshShapeBuildContext_ctor {
-struct Object;
+struct hknpExternMeshShapeBuildContext;
 struct Object2;
 
-struct Object
+struct hknpExternMeshShapeBuildContext
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_parallel; // +0x8
     __int64 m10; // +0x10
-    int m18; // +0x18
-    unsigned char m1c; // +0x1c
+    int m_singlePassThreshold; // +0x18
+    unsigned char m_refitOnly; // +0x1c
     uint8_t pad1d[0x3];
-    void* m20; // +0x20
-    int m28; // +0x28
-    unsigned int m2c; // +0x2c
+    void* m_points_m_data; // +0x20
+    int m_points_m_size; // +0x28
+    unsigned int m_points_m_capacityAndFlags; // +0x2c
     unsigned char m30; // +0x30
     uint8_t pad31[0x17];
-    void* m48; // +0x48
-    void* m50; // +0x50
+    void* m_signals_m_shapeMutated; // +0x48
+    void* m_signals_m_shapeDestroyed; // +0x50
 };
 
 struct Object2
@@ -17053,15 +17053,15 @@ extern unsigned char hkcdSimdTree_vftable[];
 extern unsigned char hknpExternMeshShapeBuildContext_vftable[];
 void hkcdSimdTree_clear(Object2*);
 
-Object* hknpExternMeshShapeBuildContext_ctor(Object* apArg1)
+hknpExternMeshShapeBuildContext* hknpExternMeshShapeBuildContext_ctor(hknpExternMeshShapeBuildContext* apArg1)
 {
     apArg1->m10 = 1;
-    (&apArg1->m18)[0] = 0x20;
-    apArg1->m8 = 0;
-    apArg1->m1c = 0;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
-    (&apArg1->m2c)[0] = 0x80000000;
+    (&apArg1->m_singlePassThreshold)[0] = 0x20;
+    apArg1->m_parallel = 0;
+    apArg1->m_refitOnly = 0;
+    apArg1->m_points_m_data = 0;
+    apArg1->m_points_m_size = 0;
+    (&apArg1->m_points_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->m0 = hknpExternMeshShapeBuildContext_vftable;
     Object2* sub = (Object2*)&apArg1->m30;
     sub->m0 = hkcdSimdTree_vftable;
@@ -17069,8 +17069,8 @@ Object* hknpExternMeshShapeBuildContext_ctor(Object* apArg1)
     sub->m10 = 0;
     sub->m14 = 0x80000000;
     hkcdSimdTree_clear(sub);
-    apArg1->m48 = 0;
-    apArg1->m50 = 0;
+    apArg1->m_signals_m_shapeMutated = 0;
+    apArg1->m_signals_m_shapeDestroyed = 0;
     return apArg1;
 }
 }   // namespace ns_hknpExternMeshShapeBuildContext_ctor
@@ -17478,10 +17478,10 @@ void hkInplaceArray_unsigned_int_64_hkContainerHeapAllocator_dtor(ValueBuffer* b
 
 // @f4 0x14168dae0
 namespace ns_hkcdSimdTree_BuildContext_dtor {
-struct Object;
+struct BuildContext;
 struct Object2;
 
-struct Object
+struct BuildContext
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -17502,7 +17502,7 @@ struct Object2
 extern unsigned char hkcdSimdTree_BuildContext_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void hkcdSimdTree_BuildContext_dtor(Object* apArg1)
+void hkcdSimdTree_BuildContext_dtor(BuildContext* apArg1)
 {
     apArg1->m0 = hkcdSimdTree_BuildContext_vftable;
     int value = (&apArg1->m2c)[0];
@@ -17640,7 +17640,7 @@ extern unsigned char hkcdSimdTree_vftable[];
 extern unsigned char hknpExternMeshShapeData_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-struct Object2
+struct hknpExternMeshShapeBuildContext
 {
     virtual void vf0(int);
 };
@@ -17701,7 +17701,7 @@ struct hknpExternMeshShapeData : hkBaseObject
     hkArray<6> m_triangles;
     uint8_t pad20[0x20];
     hkcdSimdTree m_tree;
-    Object2* m_mesh;
+    hknpExternMeshShapeBuildContext* m_mesh;
 
     void hknpExternMeshShapeData_dtor();
 };
@@ -23603,15 +23603,15 @@ static_assert(sizeof(hknpExternMeshShapeInternals::ShapeCastQueryBase)==160,"Lea
 
 // @f4 0x1416933e0
 namespace ns_hknpExternMeshShapeInternals_AabbOverlaps_processSimdTreeLeaves_hkArray {
-struct Key
+struct hknpQueryFilterData
 {
     uint16_t unk00;
     uint32_t unk04;
     uint64_t unk08;
 
-    Key() : unk00(0xffff), unk04(0), unk08(0) {}
+    hknpQueryFilterData() : unk00(0xffff), unk04(0), unk08(0) {}
 
-    Key& operator=(const Key& other)
+    hknpQueryFilterData& operator=(const hknpQueryFilterData& other)
     {
         unk00 = other.unk00;
         unk04 = other.unk04;
@@ -23620,14 +23620,14 @@ struct Key
     }
 };
 
-struct Body
+struct hknpShapeQueryInfo
 {
     uint64_t unk00;
     uint64_t unk08;
     void* unk10;
     uint32_t unk18;
 
-    Body& operator=(const Body& other)
+    hknpShapeQueryInfo& operator=(const hknpShapeQueryInfo& other)
     {
         unk00 = other.unk00;
         unk08 = other.unk08;
@@ -23648,13 +23648,13 @@ struct Context
 
 struct HitInfo
 {
-    Key key;
-    Body body;
+    hknpQueryFilterData key;
+    hknpShapeQueryInfo body;
     uint64_t unk30;
 
     HitInfo() {}
 
-    HitInfo(const Key& hitKey, const Context* context, void* shape, uint32_t shapeKey)
+    HitInfo(const hknpQueryFilterData& hitKey, const Context* context, void* shape, uint32_t shapeKey)
     {
         key = hitKey;
         body.unk00 = context->unk00;
@@ -23665,7 +23665,7 @@ struct HitInfo
     }
 };
 
-struct Filter
+struct hknpCollisionFilter
 {
     virtual void Unk00();
     virtual void Unk08();
@@ -23675,13 +23675,13 @@ struct Filter
     virtual bool Accept(int type, bool flag, const HitInfo* first, const HitInfo* second);
 };
 
-struct FilterRef
+struct hknpAabbQuery
 {
-    Filter* object;
-    Key key;
+    hknpCollisionFilter* m_filter;
+    hknpQueryFilterData key;
 };
 
-struct Listener
+struct hknpShapeTagCodec
 {
     virtual void Unk00();
     virtual void Unk08();
@@ -23689,10 +23689,10 @@ struct Listener
     virtual void Unk18();
     virtual void Unk20();
     virtual void AddHit(uint16_t material, int type, uint64_t context0, uint64_t context8, void* shape, uint32_t key,
-                        void* extra, const Key* hitKey);
+                        void* extra, const hknpQueryFilterData* hitKey);
 };
 
-struct MaterialSource
+struct hknpExternMeshShapeGeometry
 {
     virtual void Unk00();
     virtual void Unk08();
@@ -23703,27 +23703,27 @@ struct MaterialSource
     virtual uint16_t GetMaterial(uint32_t index);
 };
 
-struct Shape
+struct hknpExternMeshShape
 {
     void* unk00;
     uint64_t unk08;
     uint16_t unk10;
-    uint8_t unk12;
-    uint8_t unk13;
-    uint32_t unk14;
+    uint8_t m_numShapeKeyBits;
+    uint8_t m_dispatchType;
+    uint32_t m_convexRadius;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_properties;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_edgeWeldingMap_m_primaryKeyToIndex_m_data;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_edgeWeldingMap_m_valueAndSecondaryKeys_m_data;
     uint64_t unk50;
     uint64_t unk58;
-    MaterialSource* unk60;
+    hknpExternMeshShapeGeometry* m_geometry;
 };
 
-struct Collector
+struct hknpCollisionQueryContext
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -23738,13 +23738,13 @@ struct KeyArray
 
 struct Captures
 {
-    Shape* shape;
-    Collector* collector;
-    FilterRef* filter;
-    Body* body;
+    hknpExternMeshShape* shape;
+    hknpCollisionQueryContext* collector;
+    hknpAabbQuery* filter;
+    hknpShapeQueryInfo* body;
     Context* context;
-    Listener* listener;
-    Key* hitKey;
+    hknpShapeTagCodec* listener;
+    hknpQueryFilterData* hitKey;
     KeyArray* keys;
 };
 
@@ -23755,25 +23755,25 @@ void hkArrayUtil_reserveMore(void* allocator, KeyArray* array, int elementSize);
 static __forceinline void AddKey(Captures* captures, uint32_t index)
 {
     Context* context = captures->context;
-    Shape* shape = captures->shape;
+    hknpExternMeshShape* shape = captures->shape;
     const int contextBits = context->unk1c;
-    const int keyBits = shape->unk12 + contextBits;
+    const int keyBits = shape->m_numShapeKeyBits + contextBits;
     uint32_t key = (((index + 1) << (sizeof(uint32_t) * 8 - keyBits)) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[contextBits] & context->unk18);
     if (captures->collector->unk08)
     {
-        Key hitKey = *captures->hitKey;
-        uint16_t material = captures->shape->unk60->GetMaterial(index);
+        hknpQueryFilterData hitKey = *captures->hitKey;
+        uint16_t material = captures->shape->m_geometry->GetMaterial(index);
         captures->listener->AddHit(material, 5, captures->context->unk00, captures->context->unk08, captures->shape, key, 0,
                                    &hitKey);
-        FilterRef* filter = captures->filter;
-        if (filter->object)
+        hknpAabbQuery* filter = captures->filter;
+        if (filter->m_filter)
         {
             HitInfo first;
             first.key = captures->filter->key;
             first.body = *captures->body;
             first.unk30 = 0;
             HitInfo second(hitKey, captures->context, captures->shape, key);
-            if (!filter->object->Accept(5, true, &first, &second))
+            if (!filter->m_filter->Accept(5, true, &first, &second))
                 return;
         }
     }

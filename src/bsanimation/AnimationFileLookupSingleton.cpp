@@ -114,7 +114,7 @@ struct SinkManager {
     void* dispatcher;
 };
 
-struct HelperObject {
+struct AnimationFileLookupSingletonHelper {
     void* setupSinkVtable;
     void* cleanupSinkVtable;
     EightBytes unk10;
@@ -155,7 +155,7 @@ extern "C" SinkManager* BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_cto
 extern "C" void BSTEventSource_AnimationDataSetupEvent_RegisterSink(void* dispatcher, void* sink);
 extern "C" void BSTEventSource_AnimationDataCleanupEvent_RegisterSink(void* dispatcher, void* sink);
 
-HelperObject* AnimationFileLookupSingletonHelper_ctor(HelperObject* self)
+AnimationFileLookupSingletonHelper* AnimationFileLookupSingletonHelper_ctor(AnimationFileLookupSingletonHelper* self)
 {
     void* base = &self->unk10;
     if (base != 0)
@@ -430,8 +430,8 @@ bool AnimationFileLookupSingletonHelper::GetProjectRootBehavior(const BSFixedStr
 
 // @f4 0x1416e8c80
 namespace ns_AnimationFileLookupSingletonHelper_GetBehaviorProjectFilenames {
-struct Arg1;
-struct Object;
+struct BSFixedString;
+struct AnimationFileLookupSingletonHelper;
 
 void BSCRC32_GenerateCRC_uint64(unsigned int*, unsigned __int64, unsigned int);
 
@@ -494,13 +494,13 @@ __forceinline bool Get(HashTable0& aTable, const unsigned __int64& arKey, unsign
 	return found;
 }
 
-struct Arg1
+struct BSFixedString
 {
-	unsigned __int64 u0;
+	unsigned __int64 pData;
 };
 
 #pragma pack(push, 1)
-struct Object
+struct AnimationFileLookupSingletonHelper
 {
 	char pad00[0x18];
 	HashTable0 k18;
@@ -509,11 +509,11 @@ struct Object
 
 extern char EmptyAS[];
 
-unsigned __int64 AnimationFileLookupSingletonHelper_GetBehaviorProjectFilenames(Object* apThis, Arg1* apArg1)
+unsigned __int64 AnimationFileLookupSingletonHelper_GetBehaviorProjectFilenames(AnimationFileLookupSingletonHelper* apThis, BSFixedString* apArg1)
 {
 	unsigned __int64 hv0;
 	hv0 = 0;
-	Get(apThis->k18, apArg1->u0, hv0);
+	Get(apThis->k18, apArg1->pData, hv0);
 	return hv0 ? hv0 : (unsigned __int64)EmptyAS;
 }
 }   // namespace ns_AnimationFileLookupSingletonHelper_GetBehaviorProjectFilenames
@@ -577,7 +577,7 @@ inline bool Get(Table* table, const uint64_t& key, void*& out)
     return false;
 }
 
-struct Owner
+struct AnimationFileLookupSingletonHelper
 {
     char pad00[0x50];
     Table table;            // 0x50
@@ -585,7 +585,7 @@ struct Owner
     void* AnimationFileLookupSingletonHelper_GetSubgraphFilenames(const uint64_t& key);
 };
 
-void* Owner::AnimationFileLookupSingletonHelper_GetSubgraphFilenames(const uint64_t& key)
+void* AnimationFileLookupSingletonHelper::AnimationFileLookupSingletonHelper_GetSubgraphFilenames(const uint64_t& key)
 {
     void* value = 0;
     Get(&table, key, value);

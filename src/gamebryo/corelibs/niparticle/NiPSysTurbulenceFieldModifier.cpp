@@ -621,11 +621,11 @@ struct NiPSysTurbulenceFieldModifier {
   float maximumDistanceSquared;
 };
 
-struct Particle {
-  NiPoint3 velocity;
-  float age;
-  float lifespan;
-  float lastUpdate;
+struct NiParticleInfo {
+  NiPoint3 m_kVelocity;
+  float m_fAge;
+  float m_fLifeSpan;
+  float m_fLastUpdate;
   unsigned char particleState[8];
 };
 
@@ -633,7 +633,7 @@ struct NiPSysData {
   unsigned char geometryState[0x14];
   unsigned short activeCount;
   unsigned char particleState[0x7a];
-  Particle *particles;
+  NiParticleInfo *particles;
 };
 
 extern float BSRandom_Float(float minimum, float maximum);
@@ -648,7 +648,7 @@ void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
   NiTransform relative;
   relative = inverse * field;
   for (unsigned short i = 0; i < data.activeCount; ++i) {
-    Particle &particle = data.particles[i];
+    NiParticleInfo &particle = data.particles[i];
     if (relative.translation.displacementTo(positions[i]).lengthSquared() >
         modifier.maximumDistanceSquared)
       continue;
@@ -656,7 +656,7 @@ void ApplyTurbulenceWithinRadius(const NiPSysTurbulenceFieldModifier &modifier,
     direction.x = BSRandom_Float(-1.0f, 1.0f);
     direction.y = BSRandom_Float(-1.0f, 1.0f);
     direction.z = BSRandom_Float(-1.0f, 1.0f);
-    particle.velocity = particle.velocity + direction * modifier.magnitude;
+    particle.m_kVelocity = particle.m_kVelocity + direction * modifier.magnitude;
   }
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_UpateNoAttenuation

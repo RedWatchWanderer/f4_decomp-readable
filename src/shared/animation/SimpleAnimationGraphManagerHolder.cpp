@@ -14,63 +14,63 @@
 
 // @f4 0x1408216e0
 namespace ns_SimpleAnimationGraphManagerHolder_ctor {
-struct Object
+struct SimpleAnimationGraphManagerHolder
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 spAnimationGraphManager;
+	unsigned __int64 spLoadingTask;
 };
 extern void* SimpleAnimationGraphManagerHolder_vftable[];
-void IAnimationGraphManagerHolder_ctor(Object* apThis);
+void IAnimationGraphManagerHolder_ctor(SimpleAnimationGraphManagerHolder* apThis);
 
-Object* SimpleAnimationGraphManagerHolder_ctor(Object* apThis)
+SimpleAnimationGraphManagerHolder* SimpleAnimationGraphManagerHolder_ctor(SimpleAnimationGraphManagerHolder* apThis)
 {
 	IAnimationGraphManagerHolder_ctor(apThis);
 	apThis->pVtable = SimpleAnimationGraphManagerHolder_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->spAnimationGraphManager = 0;
+	apThis->spLoadingTask = 0;
 	return apThis;
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_ctor
 
 // @f4 0x140821720
 namespace ns_SimpleAnimationGraphManagerHolder_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct SimpleAnimationGraphManagerHolder;
+struct BSAnimationGraphManager;
+struct SimpleAnimationGraphManagerLoadingTask;
 
-struct Object
+struct SimpleAnimationGraphManagerHolder
 {
     void* m0; // +0x0
-    Object2* m8; // +0x8
-    Object3* m10; // +0x10
+    BSAnimationGraphManager* m8; // +0x8
+    SimpleAnimationGraphManagerLoadingTask* spLoadingTask; // +0x10
 };
 
-struct Object2
+struct BSAnimationGraphManager
 {
     virtual void vf0(int);
     int m8; // +0x8
 };
 
-struct Object3
+struct SimpleAnimationGraphManagerLoadingTask
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 
 extern unsigned char SimpleAnimationGraphManagerHolder_vftable[];
 void IAnimationGraphManagerHolder_dtor(void*);
-void SimpleAnimationGraphManagerHolder_ClearLoadingTask(Object*);
+void SimpleAnimationGraphManagerHolder_ClearLoadingTask(SimpleAnimationGraphManagerHolder*);
 
-void SimpleAnimationGraphManagerHolder_dtor(Object* apArg1)
+void SimpleAnimationGraphManagerHolder_dtor(SimpleAnimationGraphManagerHolder* apArg1)
 {
     apArg1->m0 = SimpleAnimationGraphManagerHolder_vftable;
     SimpleAnimationGraphManagerHolder_ClearLoadingTask(apArg1);
     if (apArg1->m8 != 0)
     {
-        Object2* value2 = apArg1->m8;
+        BSAnimationGraphManager* value2 = apArg1->m8;
         apArg1->m8 = 0;
         long count0 = _InterlockedDecrement((long*)&value2->m8);
         if (count0 == 0)
@@ -78,17 +78,17 @@ void SimpleAnimationGraphManagerHolder_dtor(Object* apArg1)
             value2->vf0(1);
         }
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->spLoadingTask != 0)
     {
-        Object3* value4 = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m30) == 0)
+        SimpleAnimationGraphManagerLoadingTask* value4 = apArg1->spLoadingTask;
+        if (_InterlockedDecrement((long*)&apArg1->spLoadingTask->iRefCount) == 0)
         {
             value4->vf0(1);
         }
     }
     if (apArg1->m8 != 0)
     {
-        Object2* value6 = apArg1->m8;
+        BSAnimationGraphManager* value6 = apArg1->m8;
         if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
         {
             value6->vf0(1);
@@ -102,17 +102,17 @@ void SimpleAnimationGraphManagerHolder_dtor(Object* apArg1)
 namespace ns_SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask {
 // SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask: whether the pointer at +0x10 is set.
 // src: reasoned (name unknown)
-struct Object {
+struct SimpleAnimationGraphManagerHolder {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    void*    value;  // 10
+    uint64_t spAnimationGraphManager;  // 08
+    void*    spLoadingTask;  // 10
 
     bool SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask();
 };
 
-bool Object::SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask()
+bool SimpleAnimationGraphManagerHolder::SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask()
 {
-    return value != 0;
+    return spLoadingTask != 0;
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask
 
@@ -152,16 +152,16 @@ void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(void)
 
 // @f4 0x140821ac0
 namespace ns_SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl {
-struct RefCounted {
+struct SimpleAnimationGraphManagerHolder {
     void** vtable;
     volatile long refCount;
     uint32_t unk0c;
 };
 
-extern "C" bool SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(RefCounted* self, RefCounted** other)
+extern "C" bool SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(SimpleAnimationGraphManagerHolder* self, SimpleAnimationGraphManagerHolder** other)
 {
-    RefCounted* incoming = *(RefCounted* *)&((fields::SimpleAnimationGraphManagerHolder *)self)->spAnimationGraphManager_pPtr;
-    RefCounted* cur = *other;
+    SimpleAnimationGraphManagerHolder* incoming = *(SimpleAnimationGraphManagerHolder* *)&((fields::SimpleAnimationGraphManagerHolder *)self)->spAnimationGraphManager_pPtr;
+    SimpleAnimationGraphManagerHolder* cur = *other;
     if (incoming != cur) {
         if (incoming != nullptr) {
             _InterlockedIncrement(&incoming->refCount);
@@ -169,7 +169,7 @@ extern "C" bool SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(R
         *other = incoming;
         if (cur != nullptr) {
             if (_InterlockedDecrement(&cur->refCount) == 0) {
-                typedef void (*Dtor)(RefCounted*, int);
+                typedef void (*Dtor)(SimpleAnimationGraphManagerHolder*, int);
                 Dtor dtor = reinterpret_cast<Dtor>(cur->vtable[0]);
                 dtor(cur, 1);
             }
@@ -250,7 +250,7 @@ public:
 
 Graph* BShkbAnimationGraph_ctor(Graph* self, int a, int b);
 
-class Holder
+class SimpleAnimationGraphManagerHolder
 {
 public:
     virtual void v0();
@@ -263,7 +263,7 @@ public:
     virtual bool SimpleAnimationGraphManagerHolder_ConstructAnimationGraph(Graph** out);
 };
 
-bool Holder::SimpleAnimationGraphManagerHolder_ConstructAnimationGraph(Graph** out)
+bool SimpleAnimationGraphManagerHolder::SimpleAnimationGraphManagerHolder_ConstructAnimationGraph(Graph** out)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -290,40 +290,40 @@ void SimpleAnimationGraphManagerHolder_BackgroundTaskFinishedLoading()
 
 // @f4 0x140821c20
 namespace ns_SimpleAnimationGraphManagerHolder_ClearLoadingTask {
-struct Object;
-struct Object2;
+struct SimpleAnimationGraphManagerHolder;
+struct SimpleAnimationGraphManagerLoadingTask;
 
-struct Object
+struct SimpleAnimationGraphManagerHolder
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    SimpleAnimationGraphManagerLoadingTask* spLoadingTask; // +0x10
 };
 
-struct Object2
+struct SimpleAnimationGraphManagerLoadingTask
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
     uint8_t pad34[0x2dc];
-    int m310; // +0x310
+    int uiState; // +0x310
 };
 
 
 void IAnimationGraphManagerLoadingTask_CancelLoadingTask(void*);
 extern "C" __declspec(dllimport) void __stdcall Sleep(int);
 
-void SimpleAnimationGraphManagerHolder_ClearLoadingTask(Object* apArg1)
+void SimpleAnimationGraphManagerHolder_ClearLoadingTask(SimpleAnimationGraphManagerHolder* apArg1)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->spLoadingTask != 0)
     {
-        if (apArg1->m10->m310 != 3)
+        if (apArg1->spLoadingTask->uiState != 3)
         {
-            IAnimationGraphManagerLoadingTask_CancelLoadingTask(apArg1->m10);
+            IAnimationGraphManagerLoadingTask_CancelLoadingTask(apArg1->spLoadingTask);
         }
-        if (apArg1->m10->m310 != 4)
+        if (apArg1->spLoadingTask->uiState != 4)
         {
             int cur = 0;
-            while (apArg1->m10->m310 != 3)
+            while (apArg1->spLoadingTask->uiState != 3)
             {
                 int value4;
                 int value5;
@@ -342,11 +342,11 @@ void SimpleAnimationGraphManagerHolder_ClearLoadingTask(Object* apArg1)
             }
         }
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->spLoadingTask != 0)
     {
-        Object2* value6 = apArg1->m10;
-        apArg1->m10 = 0;
-        long count0 = _InterlockedDecrement((long*)&value6->m30);
+        SimpleAnimationGraphManagerLoadingTask* value6 = apArg1->spLoadingTask;
+        apArg1->spLoadingTask = 0;
+        long count0 = _InterlockedDecrement((long*)&value6->iRefCount);
         if (count0 == 0)
         {
             value6->vf0(1);
@@ -544,25 +544,25 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_add39a4f(Group* se
 
 // @f4 0x1408220e0
 namespace ns_SimpleAnimationGraphManagerLoadingTask_ctor {
-struct Object;
+struct SimpleAnimationGraphManagerLoadingTask;
 
-struct Object
+struct SimpleAnimationGraphManagerLoadingTask
 {
 	void** pVtable;
 	char pad08[0x58];
 	void** pVtable60;
 	char pad68[0x2b0];
-	unsigned __int64 u318;
+	unsigned __int64 rSimpleAnimGraphHolder;
 };
 
 extern void* SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile[];
 extern void* SimpleAnimationGraphManagerLoadingTask_vftable_BSResource[];
-void IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(Object*, unsigned __int64, unsigned int);
+void IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(SimpleAnimationGraphManagerLoadingTask*, unsigned __int64, unsigned int);
 
-Object* SimpleAnimationGraphManagerLoadingTask_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_ctor(SimpleAnimationGraphManagerLoadingTask* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
 {
 	IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(apThis, auiArg2, (unsigned int)auiArg3);
-	apThis->u318 = auiArg1;
+	apThis->rSimpleAnimGraphHolder = auiArg1;
 	apThis->pVtable = SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile;
 	apThis->pVtable60 = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;
 	return apThis;
@@ -638,13 +638,13 @@ void* SimpleAnimationGraphManagerHolder_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x140822260
 namespace ns_SimpleAnimationGraphManagerLoadingTask_scalar_deleting_dtor {
-struct Object;
+struct SimpleAnimationGraphManagerLoadingTask;
 
-struct Object
+struct SimpleAnimationGraphManagerLoadingTask
 {
     void* m0; // +0x0
     uint8_t pad8[0x2c];
-    int m34; // +0x34
+    int eState; // +0x34
     uint8_t pad38[0x28];
     void* m60; // +0x60
 };
@@ -653,16 +653,16 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile[];
 extern unsigned char SimpleAnimationGraphManagerLoadingTask_vftable_BSResource[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* IAnimationGraphManagerLoadingTask_dtor(Object*);
-void* IAnimationGraphManagerLoadingTask_CancelLoadingTask(Object*, int);
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* IAnimationGraphManagerLoadingTask_dtor(SimpleAnimationGraphManagerLoadingTask*);
+void* IAnimationGraphManagerLoadingTask_CancelLoadingTask(SimpleAnimationGraphManagerLoadingTask*, int);
+void* MemoryManager_Deallocate(void*, SimpleAnimationGraphManagerLoadingTask*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-Object* SimpleAnimationGraphManagerLoadingTask_scalar_deleting_dtor(Object* apArg1, int apArg2)
+SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_scalar_deleting_dtor(SimpleAnimationGraphManagerLoadingTask* apArg1, int apArg2)
 {
     apArg1->m0 = SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile;
     apArg1->m60 = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;
-    if (apArg1->m34 < 4)
+    if (apArg1->eState < 4)
     {
         IAnimationGraphManagerLoadingTask_CancelLoadingTask(apArg1, apArg2);
     }

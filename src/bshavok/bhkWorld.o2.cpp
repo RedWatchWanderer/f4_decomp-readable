@@ -98,17 +98,17 @@ template void hkRefPtr<hkReferencedObject>::setAndDontIncrementRefCount(hkRefere
 namespace ns_hkRefPtr_hclBSWorld_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hclBSWorld
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hclBSWorld();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -117,18 +117,18 @@ public:
     };
 };
 
-void hkRefPtr_hclBSWorld_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hclBSWorld_setAndDontIncrementRefCount(hclBSWorld** slot, hclBSWorld* object)
 {
-    RefCountedObject* old = *slot;
+    hclBSWorld* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -140,17 +140,17 @@ void hkRefPtr_hclBSWorld_setAndDontIncrementRefCount(RefCountedObject** slot, Re
 namespace ns_hkRefPtr_hkTaskQueue_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkTaskQueue
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkTaskQueue();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -159,18 +159,18 @@ public:
     };
 };
 
-void hkRefPtr_hkTaskQueue_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkTaskQueue_setAndDontIncrementRefCount(hkTaskQueue** slot, hkTaskQueue* object)
 {
-    RefCountedObject* old = *slot;
+    hkTaskQueue* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -182,17 +182,17 @@ void hkRefPtr_hkTaskQueue_setAndDontIncrementRefCount(RefCountedObject** slot, R
 namespace ns_hkRefPtr_hkbnpPhysicsInterface_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkbnpPhysicsInterface
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkbnpPhysicsInterface();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -201,18 +201,18 @@ public:
     };
 };
 
-void hkRefPtr_hkbnpPhysicsInterface_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkbnpPhysicsInterface_setAndDontIncrementRefCount(hkbnpPhysicsInterface** slot, hkbnpPhysicsInterface* object)
 {
-    RefCountedObject* old = *slot;
+    hkbnpPhysicsInterface* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -224,17 +224,17 @@ void hkRefPtr_hkbnpPhysicsInterface_setAndDontIncrementRefCount(RefCountedObject
 namespace ns_hkRefPtr_hknpBSWorld_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hknpBSWorld
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hknpBSWorld();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -243,18 +243,18 @@ public:
     };
 };
 
-void hkRefPtr_hknpBSWorld_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hknpBSWorld_setAndDontIncrementRefCount(hknpBSWorld** slot, hknpBSWorld* object)
 {
-    RefCountedObject* old = *slot;
+    hknpBSWorld* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }

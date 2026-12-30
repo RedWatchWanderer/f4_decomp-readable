@@ -183,16 +183,16 @@ struct NiFixedName;
 extern RTTIEntry BSBound_ms_RTTI;
 extern NiFixedName BSBound_TagS;
 
-struct ListOwner
+struct BSBound
 {
     virtual void*      Unknown0();
     virtual void*      Unknown1() throw();
     virtual RTTIEntry* GetList();
 };
 
-ListOwner* NiObjectNET_GetExtraData(NiObjectNET* object, NiFixedName* name) throw();
+BSBound* NiObjectNET_GetExtraData(NiObjectNET* object, NiFixedName* name) throw();
 
-inline bool HasEntry(ListOwner* owner)
+inline bool HasEntry(BSBound* owner)
 {
     RTTIEntry* entry = owner->GetList();
     if (entry != nullptr)
@@ -207,16 +207,16 @@ inline bool HasEntry(ListOwner* owner)
     return false;
 }
 
-inline ListOwner* DynamicCast(ListOwner* owner)
+inline BSBound* DynamicCast(BSBound* owner)
 {
     if (!owner)
         return 0;
     return HasEntry(owner) ? owner : 0;
 }
 
-ListOwner* BSBound_Find(NiObjectNET* object)
+BSBound* BSBound_Find(NiObjectNET* object)
 {
-    ListOwner* result = 0;
+    BSBound* result = 0;
 
     if (object)
         result = DynamicCast(NiObjectNET_GetExtraData(object, &BSBound_TagS));

@@ -1230,9 +1230,9 @@ FuncClass* std_function_ctor_lambda_fb41d256(FuncClass* self, Lambda&& func)
 
 // @f4 0x1425b7c70
 namespace ns_bnet_ExternalAuthInfo_ctor_FixedString {
-struct Object;
+struct ExternalAuthInfo;
 
-struct Object
+struct ExternalAuthInfo
 {
 	void** pVtable;
 	unsigned int u8;
@@ -1243,7 +1243,7 @@ struct Object
 extern void* bnet_ExternalAuthInfo_vftable[];
 void bnet_impl_detail_FixedString_ctor_char_1024(void*, unsigned __int64);
 
-Object* bnet_ExternalAuthInfo_ctor_FixedString(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+ExternalAuthInfo* bnet_ExternalAuthInfo_ctor_FixedString(ExternalAuthInfo* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
 	apThis->u8 = (unsigned int)auiArg1;
 	apThis->pVtable = bnet_ExternalAuthInfo_vftable;
@@ -2645,14 +2645,14 @@ void Callback<UniquePtr<AccountResult>, AccountAuthenticationStatus>::DefaultDat
 
 // @f4 0x1425b8ff0
 namespace ns_bnet_impl_Memory_Delete_bnet_SteamExternalAuthInfo {
-class RuntimeObjectForRelease {
+class SteamExternalAuthInfo {
 public:
     virtual void Destroy(bool releaseStorage);
 };
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_bnet_SteamExternalAuthInfo(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_bnet_SteamExternalAuthInfo(SteamExternalAuthInfo* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
@@ -2849,14 +2849,14 @@ void bnet_impl_Memory_Delete_bool(RuntimeObjectForRelease* object) {
 
 // @f4 0x1425b9230
 namespace ns_bnet_impl_Memory_Deleter_bnet_SteamExternalAuthInfo {
-class RuntimeObjectForRelease {
+class SteamExternalAuthInfo {
 public:
     virtual void Destroy(bool releaseStorage);
 };
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_bnet_SteamExternalAuthInfo(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_bnet_SteamExternalAuthInfo(SteamExternalAuthInfo* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
@@ -4923,9 +4923,9 @@ struct EntitlementList;
 struct CallbackOperations;
 enum class BNetResult : int32_t;
 
-struct AccountManager {};
+struct BSBNetAccountManager {};
 
-typedef void (AccountManager::*EntitlementHandler)(BNetResult, uint64_t, const EntitlementList&,
+typedef void (BSBNetAccountManager::*EntitlementHandler)(BNetResult, uint64_t, const EntitlementList&,
                                                   BNetResult*, EntitlementList*);
 
 struct EntitlementCallback
@@ -4936,7 +4936,7 @@ struct EntitlementCallback
     __declspec(align(8)) std::_Ph<3> entitlements;
     __declspec(align(8)) std::_Ph<2> requestId;
     __declspec(align(8)) std::_Ph<1> result;
-    AccountManager* accountManager;
+    BSBNetAccountManager* accountManager;
 
     EntitlementCallback(const EntitlementCallback& source) throw()
         : handler(source.handler), entitlementOutput(source.entitlementOutput),
@@ -5227,9 +5227,9 @@ struct EntitlementList;
 struct CallbackOperations;
 enum class BNetResult : int32_t;
 
-struct AccountManager {};
+struct BSBNetAccountManager {};
 
-typedef void (AccountManager::*AccountHandler)(BNetResult, uint64_t, BNetResult*);
+typedef void (BSBNetAccountManager::*AccountHandler)(BNetResult, uint64_t, BNetResult*);
 
 struct AccountCallback
 {
@@ -5237,7 +5237,7 @@ struct AccountCallback
     BNetResult* resultOutput;
     __declspec(align(8)) std::_Ph<2> requestId;
     __declspec(align(8)) std::_Ph<1> result;
-    AccountManager* accountManager;
+    BSBNetAccountManager* accountManager;
 
     AccountCallback(const AccountCallback& source) throw()
         : handler(source.handler),
@@ -7835,7 +7835,7 @@ public:
     bool m_dataSet;
 };
 
-class CallbackStatus
+class AccountAuthenticationStatus
 {
 public:
     char m_data[0x258];
@@ -7850,7 +7850,7 @@ class CallbackState : public BaseCallback
 public:
     virtual ~CallbackState()
     {
-        eh_vector_destructor_iterator(m_status, sizeof(CallbackStatus), 5, bnet_AccountAuthenticationStatus_System_dtor);
+        eh_vector_destructor_iterator(m_status, sizeof(AccountAuthenticationStatus), 5, bnet_AccountAuthenticationStatus_System_dtor);
         if (m_deleter)
             m_deleter(m_ptr);
         m_ptr = nullptr;
@@ -7859,7 +7859,7 @@ public:
     AccountResult* m_ptr;
     void (*m_deleter)(AccountResult*);
     unsigned __int64 m_error;
-    CallbackStatus m_status[5];
+    AccountAuthenticationStatus m_status[5];
 };
 
 // src: PC_PDB_2019 0x1425bd950
@@ -8696,22 +8696,22 @@ namespace std
 }
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
 
-struct Vector3P : std::_Container_base0
+struct DocumentFormat : std::_Container_base0
 {
-	void* pFirst;
-	void* pLast;
-	void* pEnd;
+	void* m_format_m_dynamicBuffer__Myfirst;
+	void* m_format_m_dynamicBuffer__Mylast;
+	void* m_format_m_dynamicBuffer__Myend;
 };
 
-void bnet_Legal_DocumentFormat_dtor(Vector3P* apThis)
+void bnet_Legal_DocumentFormat_dtor(DocumentFormat* apThis)
 {
-	if (apThis->pFirst)
+	if (apThis->m_format_m_dynamicBuffer__Myfirst)
 	{
 		apThis->_Orphan_all();
-		bnet_impl_detail_ToValue_ctor_helper(apThis->pFirst);
-		apThis->pFirst = 0;
-		apThis->pLast = 0;
-		apThis->pEnd = 0;
+		bnet_impl_detail_ToValue_ctor_helper(apThis->m_format_m_dynamicBuffer__Myfirst);
+		apThis->m_format_m_dynamicBuffer__Myfirst = 0;
+		apThis->m_format_m_dynamicBuffer__Mylast = 0;
+		apThis->m_format_m_dynamicBuffer__Myend = 0;
 	}
 }
 }   // namespace ns_bnet_Legal_DocumentFormat_dtor
@@ -8729,18 +8729,18 @@ struct Object
     void* limit;
 };
 
-struct AuthInfo
+struct ExternalAuthInfo
 {
     const void* const* vtable;
     uint64_t unk08;
-    Object buffer;
+    Object m_payload;
 };
 
-void bnet_ExternalAuthInfo_dtor(AuthInfo* object)
+void bnet_ExternalAuthInfo_dtor(ExternalAuthInfo* object)
 {
     object->vtable = bnet_ExternalAuthInfo_vftable;
 
-    Object* buffer = &object->buffer;
+    Object* buffer = &object->m_payload;
     if (buffer->begin != 0)
     {
         imp_Orphan_all_Container_base0_std_QEAAXXZ(buffer);
@@ -8781,7 +8781,7 @@ struct Vector
 };
 
 // src: RTTI (bnet::ExternalAuthInfo)
-struct LocalExternalAuthInfo
+struct SteamExternalAuthInfo
 {
     void bnet_SteamExternalAuthInfo_dtor(); // destructor
 
@@ -8790,7 +8790,7 @@ struct LocalExternalAuthInfo
     Vector data;   // 0x10
 };
 
-void LocalExternalAuthInfo::bnet_SteamExternalAuthInfo_dtor()
+void SteamExternalAuthInfo::bnet_SteamExternalAuthInfo_dtor()
 {
     vtable = bnet_ExternalAuthInfo_vftable;
     data.Tidy();
@@ -8802,7 +8802,7 @@ namespace ns_bnet_AccountAuthenticationStatus_System_dtor {
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
 extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 
-struct Cls {
+struct System {
     uint8_t unk00[0x18];
     void* unk18;
     void* unk20;
@@ -8813,7 +8813,7 @@ struct Cls {
     void* unk148;
 };
 
-extern "C" void bnet_AccountAuthenticationStatus_System_dtor(Cls* self)
+extern "C" void bnet_AccountAuthenticationStatus_System_dtor(System* self)
 {
     void* rbx = &self->unk138;
     void* rdi = self;
@@ -9856,7 +9856,7 @@ void* BSPlatform_BSEntitlement_scalar_deleting_dtor(void* self, int flags)
 
 // @f4 0x1425bf3d0
 namespace ns_bnet_ExternalAuthInfo_scalar_deleting_dtor {
-extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);extern void* bnet_ExternalAuthInfo_vftable[];extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;struct Buffer{void* data;void* last;void* end;~Buffer(){if(data){imp_Orphan_all_Container_base0_std_QEAAXXZ(this);bnet_impl_detail_ToValue_ctor_helper(data);data=0;last=0;end=0;}}};struct Object{void* vtable;void* field8;Buffer buffer;~Object(){vtable=bnet_ExternalAuthInfo_vftable;}Object* bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned);};Object* Object::bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned flags){this->~Object();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);extern void* bnet_ExternalAuthInfo_vftable[];extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;struct Buffer{void* data;void* last;void* end;~Buffer(){if(data){imp_Orphan_all_Container_base0_std_QEAAXXZ(this);bnet_impl_detail_ToValue_ctor_helper(data);data=0;last=0;end=0;}}};struct ExternalAuthInfo{void* vtable;void* field8;Buffer buffer;~ExternalAuthInfo(){vtable=bnet_ExternalAuthInfo_vftable;}ExternalAuthInfo* bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned);};ExternalAuthInfo* ExternalAuthInfo::bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned flags){this->~ExternalAuthInfo();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_bnet_ExternalAuthInfo_scalar_deleting_dtor
 
 // @f4 0x1425bf460
@@ -9865,8 +9865,8 @@ namespace ns_bnet_SteamExternalAuthInfo_scalar_deleting_dtor {
 struct Buffer;extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(Buffer*);extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);extern const unsigned char bnet_ExternalAuthInfo_vftable[];
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct Buffer{void* first;void* last;void* end;void clear(){if(first){imp_Orphan_all_Container_base0_std_QEAAXXZ(this);bnet_impl_detail_ToValue_ctor_helper(first);first=0;last=0;end=0;}}};
-struct ExternalAuthView{const void* vptr;void* field8;Buffer data;ExternalAuthView* bnet_SteamExternalAuthInfo_scalar_deleting_dtor(unsigned);};
-ExternalAuthView* ExternalAuthView::bnet_SteamExternalAuthInfo_scalar_deleting_dtor(unsigned flags){vptr=bnet_ExternalAuthInfo_vftable;data.clear();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+struct SteamExternalAuthInfo{const void* vptr;void* field8;Buffer data;SteamExternalAuthInfo* bnet_SteamExternalAuthInfo_scalar_deleting_dtor(unsigned);};
+SteamExternalAuthInfo* SteamExternalAuthInfo::bnet_SteamExternalAuthInfo_scalar_deleting_dtor(unsigned flags){vptr=bnet_ExternalAuthInfo_vftable;data.clear();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }   // namespace ns_bnet_SteamExternalAuthInfo_scalar_deleting_dtor
 
 // @f4 0x1425bf4f0
@@ -10883,13 +10883,13 @@ void CallbackBind::Call() {
 
 // @f4 0x1425c04b0
 namespace ns_bnet_CallbackBind_Call_bool {
-struct OperationResult
+struct HttpResponseInfo
 {
     uint8_t payload[0x428];
 };
 
 typedef void (*OperationCallback)(void* context, uint64_t operationId,
-    bool success, void* userData, const OperationResult& result);
+    bool success, void* userData, const HttpResponseInfo& result);
 
 struct OnlineOperation
 {
@@ -10898,7 +10898,7 @@ struct OnlineOperation
     bool hasResult;
     bool success;
     void* userData;
-    OperationResult result;
+    HttpResponseInfo result;
     void* callbackContext;
     OperationCallback callback;
 

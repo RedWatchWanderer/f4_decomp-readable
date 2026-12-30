@@ -139,7 +139,7 @@ void* hkMemoryMeshMaterial_createCompatibleVertexFormat(void* apArg1, Object* ap
 
 // @f4 0x141f59ca0
 namespace ns_hkMemoryMeshMaterial_createCompatibleVertexBuffer {
-struct Obj
+struct hkMeshVertexBuffer
 {
     unsigned __int64 m_data;
     unsigned short m_low;
@@ -147,7 +147,7 @@ struct Obj
 };
 
 // src: PC_PDB_2019 0x141f59ca0
-Obj* hkMemoryMeshMaterial_createCompatibleVertexBuffer(void* self, Obj* value)
+hkMeshVertexBuffer* hkMemoryMeshMaterial_createCompatibleVertexBuffer(void* self, hkMeshVertexBuffer* value)
 {
     if (value->m_state != 0)
     {
@@ -183,9 +183,9 @@ void hkMemoryMeshMaterial_isCompatible(uint64_t self,int64_t *buffer)
 
 // @f4 0x141f59e50
 namespace ns_hkMemoryMeshMaterial_setName {
-struct Object;
+struct hkMemoryMeshMaterial;
 
-struct Object
+struct hkMemoryMeshMaterial
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -193,7 +193,7 @@ struct Object
 
 void hkStringPtr_operator_assign_char(void*);
 
-void hkMemoryMeshMaterial_setName(Object* apArg1)
+void hkMemoryMeshMaterial_setName(hkMemoryMeshMaterial* apArg1)
 {
     hkStringPtr_operator_assign_char(&apArg1->m10);
 }
@@ -254,10 +254,10 @@ void hkMemoryMeshMaterial_addTexture(int64_t *self,uint64_t texture)
 
 // @f4 0x141f59ee0
 namespace ns_hkMemoryMeshMaterial_setTexture {
-struct Object;
+struct hkMemoryMeshMaterial;
 struct Object2;
 
-struct Object
+struct hkMemoryMeshMaterial
 {
     uint8_t pad0[0x18];
     void* m18; // +0x18
@@ -302,7 +302,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkMemoryMeshMaterial_setTexture(Object* apArg1, int apArg2, void* apArg3)
+void hkMemoryMeshMaterial_setTexture(hkMemoryMeshMaterial* apArg1, int apArg2, void* apArg3)
 {
     Object2* value3 = (Object2*)((uint8_t*)apArg1->m18 + (__int64)apArg2 * 8);
     if (apArg3 != 0)

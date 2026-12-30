@@ -3413,10 +3413,10 @@ public:
     hknpBody* m_bodies;
 };
 
-class SignalBase
+class hknpBroadPhase
 {
 public:
-    virtual ~SignalBase();
+    virtual ~hknpBroadPhase();
     virtual void op1();
     virtual void op2();
     virtual void fire(hknpBodyId* bodyId, int value);
@@ -3434,8 +3434,8 @@ public:
     unsigned char m_base[0x10];
     hknpBodyManager m_bodyManager;
     unsigned char m_mid[0x178 - 0x10 - sizeof(hknpBodyManager)];
-    SignalBase* m_signal;
-    unsigned char m_mid2[0x538 - 0x178 - sizeof(SignalBase*)];
+    hknpBroadPhase* m_signal;
+    unsigned char m_mid2[0x538 - 0x178 - sizeof(hknpBroadPhase*)];
     hkSignal2<hknpWorld*, hknpBodyId> m_bodySpuFlagsChangedSignal;
     unsigned char m_mid3[0x690 - 0x538 - sizeof(hkSignal2<hknpWorld*, hknpBodyId>)];
     hknpThreadSafetyCheck m_threadSafetyCheck;
@@ -3515,10 +3515,10 @@ public:
     hknpBody* m_bodies;
 };
 
-class SignalBase
+class hknpBroadPhase
 {
 public:
-    virtual ~SignalBase();
+    virtual ~hknpBroadPhase();
     virtual void op1();
     virtual void op2();
     virtual void fire(hknpBodyId* bodyId, int value);
@@ -3536,8 +3536,8 @@ public:
     unsigned char m_base[0x10];
     hknpBodyManager m_bodyManager;
     unsigned char m_mid[0x178 - 0x10 - sizeof(hknpBodyManager)];
-    SignalBase* m_signal;
-    unsigned char m_mid2[0x538 - 0x178 - sizeof(SignalBase*)];
+    hknpBroadPhase* m_signal;
+    unsigned char m_mid2[0x538 - 0x178 - sizeof(hknpBroadPhase*)];
     hkSignal2<hknpWorld*, hknpBodyId> m_bodySpuFlagsChangedSignal;
     unsigned char m_mid3[0x690 - 0x538 - sizeof(hkSignal2<hknpWorld*, hknpBodyId>)];
     hknpThreadSafetyCheck m_threadSafetyCheck;

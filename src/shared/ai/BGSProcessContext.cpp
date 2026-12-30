@@ -93,28 +93,28 @@ bool BGSProcessContext_lambda_4b841932_operator_call(void* context, ManagedObjec
 
 // @f4 0x140716db0
 namespace ns_BGSVisitProceduresProcess_Visit {
-struct Info
+struct ActorPackage
 {
     char pad00[0x24];
-    uint32_t flags;             // 0x24
+    uint32_t iModifiedPackageFlag;             // 0x24
 
-    bool IsActive() const { return (uint8_t)(flags >> 3) & 1; }
+    bool IsActive() const { return (uint8_t)(iModifiedPackageFlag >> 3) & 1; }
 };
 
-struct Node
+struct BGSProcessParams
 {
     char pad00[0x18];
-    Info* info;       // 0x18
+    ActorPackage* info;       // 0x18
     char pad20[0x33 - 0x20];
     uint8_t stop;               // 0x33
 };
 
-struct Item
+struct BGSProcessContext
 {
-    Node* node;       // 0x00
+    BGSProcessParams* rParams;       // 0x00
 };
 
-class Visitor
+class IProcedure
 {
 public:
     virtual void v00();
@@ -129,24 +129,24 @@ public:
     virtual void v09();
     virtual void v10();
     virtual void v11();
-    virtual void Visit(Item* item);   // slot 12
+    virtual void Visit(BGSProcessContext* item);   // slot 12
 };
 
 class BGSVisitProceduresProcess
 {
 public:
     virtual void v00();
-    virtual void BGSVisitProceduresProcess_Visit(Visitor* visitor, Item* item);   // slot 1
+    virtual void BGSVisitProceduresProcess_Visit(IProcedure* visitor, BGSProcessContext* item);   // slot 1
 
     bool active;                // 0x08
 };
 
-void BGSVisitProceduresProcess::BGSVisitProceduresProcess_Visit(Visitor* visitor, Item* item)
+void BGSVisitProceduresProcess::BGSVisitProceduresProcess_Visit(IProcedure* visitor, BGSProcessContext* item)
 {
-    if (item->node->info->IsActive())
+    if (item->rParams->info->IsActive())
         active = true;
     visitor->Visit(item);
-    if (item->node->stop)
+    if (item->rParams->stop)
         active = false;
 }
 }   // namespace ns_BGSVisitProceduresProcess_Visit
@@ -191,9 +191,9 @@ struct Ctx {
     uint8_t flag;
 };
 
-struct Visitor;
+struct BGSVisitProceduresInitActorLocation;
 
-struct Target {
+struct IProcedure {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -204,20 +204,20 @@ struct Target {
     virtual void v7();
     virtual void v8();
     virtual void v9();
-    virtual void Process(Ctx** ctx, Visitor* visitor);
+    virtual void Process(Ctx** ctx, BGSVisitProceduresInitActorLocation* visitor);
 };
 
-struct Visitor {
+struct BGSVisitProceduresInitActorLocation {
     virtual void v0();
-    virtual void BGSVisitProceduresInitActorLocation_Visit(Target* target, Ctx** ctx);
+    virtual void BGSVisitProceduresInitActorLocation_Visit(IProcedure* target, Ctx** ctx);
     char pad[0x21 - 0x8];
-    uint8_t stop;
+    uint8_t bLocationFound;
 };
 
-void Visitor::BGSVisitProceduresInitActorLocation_Visit(Target* target, Ctx** ctx) {
-    if (!stop) {
+void BGSVisitProceduresInitActorLocation::BGSVisitProceduresInitActorLocation_Visit(IProcedure* target, Ctx** ctx) {
+    if (!bLocationFound) {
         target->Process(ctx, this);
-        if (stop)
+        if (bLocationFound)
             (*ctx)->flag = 0;
     }
 }
@@ -297,11 +297,11 @@ struct HandleEntry {
 
 extern "C" HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-struct HandleOwner {
+struct BGSVisitProceduresInitActorLocation {
     uint8_t pad00[0x18];
-    uint32_t handle;
+    uint32_t hInitialRef;
     uint8_t pad1c[5];
-    uint8_t valid;
+    uint8_t bLocationFound;
 };
 
 static __forceinline bool IsValidHandle(uint32_t h) {
@@ -316,11 +316,11 @@ static __forceinline bool IsValidHandle(uint32_t h) {
     return (e.obj->refFlags >> 11) == idx;
 }
 
-extern "C" void BGSVisitProceduresInitActorLocation_SetInitialRef(HandleOwner* self, const uint32_t* handlePtr) {
+extern "C" void BGSVisitProceduresInitActorLocation_SetInitialRef(BGSVisitProceduresInitActorLocation* self, const uint32_t* handlePtr) {
     uint32_t h = *handlePtr;
     if (IsValidHandle(h)) {
-        self->handle = h;
-        self->valid = 1;
+        self->hInitialRef = h;
+        self->bLocationFound = 1;
     }
 }
 }   // namespace ns_BGSVisitProceduresInitActorLocation_SetInitialRef
@@ -353,21 +353,21 @@ void BGSVisitProceduresInitActorAnimPose_Visit(void*, Arg1* apArg1, unsigned __i
 
 // @f4 0x140717010
 namespace ns_BGSVisitProceduresCheckGuardWarnTarget_ctor {
-struct Object;
+struct BGSVisitProceduresCheckGuardWarnTarget;
 
-struct Object
+struct BGSVisitProceduresCheckGuardWarnTarget
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned char u10;
+	unsigned __int64 rFormList;
+	unsigned char bResult;
 };
 
 extern void* BGSVisitProceduresCheckGuardWarnTarget_vftable[];
 
-Object* BGSVisitProceduresCheckGuardWarnTarget_ctor(Object* apThis, unsigned __int64 auiArg1)
+BGSVisitProceduresCheckGuardWarnTarget* BGSVisitProceduresCheckGuardWarnTarget_ctor(BGSVisitProceduresCheckGuardWarnTarget* apThis, unsigned __int64 auiArg1)
 {
-	apThis->u8 = auiArg1;
-	apThis->u10 = 0;
+	apThis->rFormList = auiArg1;
+	apThis->bResult = 0;
 	apThis->pVtable = BGSVisitProceduresCheckGuardWarnTarget_vftable;
 	return apThis;
 }
@@ -375,14 +375,14 @@ Object* BGSVisitProceduresCheckGuardWarnTarget_ctor(Object* apThis, unsigned __i
 
 // @f4 0x140717030
 namespace ns_BGSVisitProceduresCheckGuardWarnTarget_Visit {
-struct Object
+struct BGSVisitProceduresCheckGuardWarnTarget
 {
     uint8_t unknown000[8];
-    void* unknown008;
-    uint8_t unknown010;
+    void* rFormList;
+    uint8_t bResult;
 };
 
-struct Interface
+struct IProcedure
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -402,10 +402,10 @@ struct Interface
     virtual uint8_t unknown078(void* context, void* value);
 };
 
-void BGSVisitProceduresCheckGuardWarnTarget_Visit(Object* object, Interface* index, void* context)
+void BGSVisitProceduresCheckGuardWarnTarget_Visit(BGSVisitProceduresCheckGuardWarnTarget* object, IProcedure* index, void* context)
 {
-    if (object->unknown010 == 0)
-        object->unknown010 = index->unknown078(context, object->unknown008);
+    if (object->bResult == 0)
+        object->bResult = index->unknown078(context, object->rFormList);
 }
 }   // namespace ns_BGSVisitProceduresCheckGuardWarnTarget_Visit
 

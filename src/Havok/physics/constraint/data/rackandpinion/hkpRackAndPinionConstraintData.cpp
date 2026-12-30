@@ -238,9 +238,9 @@ hkBool hkpRackAndPinionConstraintData::isValid() const
 
 // @f4 0x141f77030
 namespace ns_hkpRackAndPinionConstraintData_getConstraintInfo {
-struct Object;
+struct hkpRackAndPinionConstraintData;
 
-struct Object
+struct hkpRackAndPinionConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -248,7 +248,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpRackAndPinionConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpRackAndPinionConstraintData_getConstraintInfo(hkpRackAndPinionConstraintData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xa0, apArg2);
 }
@@ -256,19 +256,19 @@ void hkpRackAndPinionConstraintData_getConstraintInfo(Object* apArg1, void* apAr
 
 // @f4 0x141f77050
 namespace ns_hkpRackAndPinionConstraintData_getRuntimeInfo {
-struct Object;
+struct RuntimeInfo;
 
-struct Object
+struct RuntimeInfo
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int m_sizeOfExternalRuntime; // +0x0
+    int m_numSolverResults; // +0x4
 };
 
 
-void hkpRackAndPinionConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
+void hkpRackAndPinionConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
-    apArg3->m4 = 1;
-    apArg3->m0 = 0x14;
+    apArg3->m_numSolverResults = 1;
+    apArg3->m_sizeOfExternalRuntime = 0x14;
 }
 }   // namespace ns_hkpRackAndPinionConstraintData_getRuntimeInfo
 
@@ -290,15 +290,15 @@ Record* hkpRackAndPinionConstraintData_Atoms_ctor(Record* self)
 
 // @f4 0x141f77080
 namespace ns_hkpRackAndPinionConstraintAtom_ctor {
-struct Object
+struct hkpRackAndPinionConstraintAtom
 {
-	unsigned short u0;
+	unsigned short m_type;
 };
 
 
-Object* hkpRackAndPinionConstraintAtom_ctor(Object* apThis)
+hkpRackAndPinionConstraintAtom* hkpRackAndPinionConstraintAtom_ctor(hkpRackAndPinionConstraintAtom* apThis)
 {
-	apThis->u0 = 0x15;
+	apThis->m_type = 0x15;
 	return apThis;
 }
 }   // namespace ns_hkpRackAndPinionConstraintAtom_ctor

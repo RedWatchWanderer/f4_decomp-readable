@@ -118,7 +118,7 @@ namespace ns_hknpContactJacobianUtil_getCellIndexB {
 
 class hknpWorld;
 
-struct hknpContactJacobian
+struct hknpStreamContactJacobian
 {
     unsigned char pad00[0x19];
     unsigned char m_cellIndexB;   // 0x19
@@ -135,19 +135,19 @@ public:
 };
 
 extern unsigned char hknpStreamContactJacobianUtil_getCellIndexB(const hknpWorld* world,
-                                   const hknpContactJacobian* jac);
+                                   const hknpStreamContactJacobian* jac);
 
 class hknpContactJacobianUtil
 {
 public:
     static unsigned char getCellIndexB(hknpContactSolverType::Enum solverType,
                                        const hknpWorld* world,
-                                       const hknpContactJacobian* jac);
+                                       const hknpStreamContactJacobian* jac);
 };
 
 unsigned char hknpContactJacobianUtil::getCellIndexB(hknpContactSolverType::Enum solverType,
                                                      const hknpWorld* world,
-                                                     const hknpContactJacobian* jac)
+                                                     const hknpStreamContactJacobian* jac)
 {
     if (solverType == hknpContactSolverType::SOLVER_TYPE_1)
         return jac->m_cellIndexB;

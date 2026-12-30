@@ -208,9 +208,9 @@ hkLocalFrameGroup::hkLocalFrameGroup(hkFinishLoadedObjectFlag flag)
 
 // @f4 0x1419bee10
 namespace ns_hkSimpleLocalFrame_ctor {
-struct Object;
+struct hkSimpleLocalFrame;
 
-struct Object
+struct hkSimpleLocalFrame
 {
     void* m0; // +0x0
     uint8_t pad8[0x68];
@@ -220,7 +220,7 @@ struct Object
 extern unsigned char hkSimpleLocalFrame_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkSimpleLocalFrame_ctor(Object* apArg1)
+void* hkSimpleLocalFrame_ctor(hkSimpleLocalFrame* apArg1)
 {
     apArg1->m0 = hkSimpleLocalFrame_vftable;
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m70);
@@ -230,9 +230,9 @@ void* hkSimpleLocalFrame_ctor(Object* apArg1)
 
 // @f4 0x1419bee40
 namespace ns_hkLocalFrameGroup_dtor {
-struct Object;
+struct hkLocalFrameGroup;
 
-struct Object
+struct hkLocalFrameGroup
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -242,7 +242,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkLocalFrameGroup_dtor(Object* apArg1)
+void* hkLocalFrameGroup_dtor(hkLocalFrameGroup* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;

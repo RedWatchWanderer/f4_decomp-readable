@@ -409,14 +409,14 @@ bool IProcedureTreeItem_GetCombatProcedure(const IProcedureTreeItem*)
 
 // @f4 0x1406bea50
 namespace ns_BGSProcedureDialogueExecState_GetDialogueTopicSelection {
-struct UnkObject {
+struct BGSProcedureDialogueExecState {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t hTargetActor;
     uint8_t unk14;
 };
 
-void* BGSProcedureDialogueExecState_GetDialogueTopicSelection(UnkObject* self) {
+void* BGSProcedureDialogueExecState_GetDialogueTopicSelection(BGSProcedureDialogueExecState* self) {
     return &self->unk14;
 }
 }   // namespace ns_BGSProcedureDialogueExecState_GetDialogueTopicSelection
@@ -424,7 +424,7 @@ void* BGSProcedureDialogueExecState_GetDialogueTopicSelection(UnkObject* self) {
 // @f4 0x1406bea60
 namespace ns_BGSProcedureTreeOneChildExecState_GetDialogueTopicSelection {
 // Hands out a value.  src: reasoned name
-struct Part {
+struct IProcedureTreeExecState {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -432,15 +432,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct BGSProcedureTreeOneChildExecState {
     char unknown000[0x8];
-    Part* part;
+    IProcedureTreeExecState* part;
 
     void* BGSProcedureTreeOneChildExecState_GetDialogueTopicSelection();
 };
 
 // The part's value, or null when there is no part.
-void* Owner::BGSProcedureTreeOneChildExecState_GetDialogueTopicSelection()
+void* BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_GetDialogueTopicSelection()
 {
     return part ? part->Get() : 0;
 }
@@ -553,37 +553,37 @@ int BGSProcedureTreeBranch_GetFlagOverrides(const BGSProcedureTreeBranch*)
 
 // @f4 0x1406beb80
 namespace ns_BGSProcedureTreeSimultaneous_GetFlagOverrides {
-struct UnkObject {
+struct BGSProcedureTreeSimultaneous {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Condition;
+    uint64_t ChildrenA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    void* unk30;
+    void* pFlagOverrides;
 };
 
-void* BGSProcedureTreeSimultaneous_GetFlagOverrides(UnkObject* self) {
-    return self->unk30;
+void* BGSProcedureTreeSimultaneous_GetFlagOverrides(BGSProcedureTreeSimultaneous* self) {
+    return self->pFlagOverrides;
 }
 }   // namespace ns_BGSProcedureTreeSimultaneous_GetFlagOverrides
 
 // @f4 0x1406beb90
 namespace ns_BGSProcedureHoldPositionExecState_GetHoldPositionLocation {
-struct UnkObject {
+struct BGSProcedureHoldPositionExecState {
     uint64_t unk00;
-    void* unk08;
+    void* pHoldLocation;
 };
 
-void* BGSProcedureHoldPositionExecState_GetHoldPositionLocation(UnkObject* self) {
-    return self->unk08;
+void* BGSProcedureHoldPositionExecState_GetHoldPositionLocation(BGSProcedureHoldPositionExecState* self) {
+    return self->pHoldLocation;
 }
 }   // namespace ns_BGSProcedureHoldPositionExecState_GetHoldPositionLocation
 
 // @f4 0x1406beba0
 namespace ns_BGSProcedureTreeOneChildExecState_GetHoldPositionLocation {
 // Hands out a value.  src: reasoned name
-struct Part {
+struct IProcedureTreeExecState {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -592,15 +592,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct BGSProcedureTreeOneChildExecState {
     char unknown000[0x8];
-    Part* part;
+    IProcedureTreeExecState* part;
 
     void* BGSProcedureTreeOneChildExecState_GetHoldPositionLocation();
 };
 
 // The part's value, or null when there is no part.
-void* Owner::BGSProcedureTreeOneChildExecState_GetHoldPositionLocation()
+void* BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_GetHoldPositionLocation()
 {
     return part ? part->Get() : 0;
 }

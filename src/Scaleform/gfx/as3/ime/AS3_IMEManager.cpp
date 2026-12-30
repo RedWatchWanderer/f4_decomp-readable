@@ -20,10 +20,10 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IMEManager_ctor(ObjectSlot* slot, vo
 
 // @f4 0x142419850
 namespace ns_Scaleform_GFx_AS3_IMEManager_ctor {
-struct Object;
+struct IMEManager;
 struct Object2;
 
-struct Object
+struct IMEManager
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -52,7 +52,7 @@ extern unsigned char Scaleform_GFx_AS3_IMEManager_vftable[];
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, Object2*, void*) throw();
 void Scaleform_GFx_ASIMEManager_ctor(void*);
 
-void* Scaleform_GFx_AS3_IMEManager_ctor(Object* apArg1)
+void* Scaleform_GFx_AS3_IMEManager_ctor(IMEManager* apArg1)
 {
     Scaleform_GFx_ASIMEManager_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_IMEManager_vftable;
@@ -78,20 +78,20 @@ void* Scaleform_GFx_AS3_IMEManager_ctor(Object* apArg1)
 
 // @f4 0x142419900
 namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ctor {
-struct Object;
-struct Object2;
+struct NotifyLoadInitCandidateList;
+struct Loader;
 
-struct Object
+struct NotifyLoadInitCandidateList
 {
     void* m0; // +0x0
     volatile int m8; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* pMovieRoot; // +0x10
     void* volatile m18; // +0x18
-    void* m20; // +0x20
+    void* pASIMEManager; // +0x20
 };
 
-struct Object2
+struct Loader
 {
     uint8_t pad0[0x20];
     int m20; // +0x20
@@ -99,13 +99,13 @@ struct Object2
 
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern bool Scaleform_GFx_AS3_NotifyLoadInitCandidateList_vftable[];
-void Scaleform_RefCountImpl_AddRef(void*, void*, Object2*, void*);
+void Scaleform_RefCountImpl_AddRef(void*, void*, Loader*, void*);
 
-Object* Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ctor(Object* apArg1, void* apArg2, Object2* apArg3, void* apArg4)
+NotifyLoadInitCandidateList* Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ctor(NotifyLoadInitCandidateList* apArg1, void* apArg2, Loader* apArg3, void* apArg4)
 {
     (&apArg1->m0)[0] = Scaleform_RefCountImplCore_vftable;
     (&apArg1->m8)[0] = 1;
-    (&apArg1->m10)[0] = apArg2;
+    (&apArg1->pMovieRoot)[0] = apArg2;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_NotifyLoadInitCandidateList_vftable;
     (&apArg1->m18)[0] = apArg3;
 
@@ -117,37 +117,37 @@ Object* Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ctor(Object* apArg1, void*
     {
         Scaleform_RefCountImpl_AddRef(apArg4, apArg2, apArg3, apArg4);
     }
-    (&apArg1->m20)[0] = apArg4;
+    (&apArg1->pASIMEManager)[0] = apArg4;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ctor
 
 // @f4 0x142419a30
 namespace ns_Scaleform_GFx_ASIMEManager_dtor {
-struct Object;
+struct ASIMEManager;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct ASIMEManager
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* CandidateSwfPath; // +0x10
+    void* CandidateSwfErrorMsg; // +0x18
     uint8_t pad20[0x8];
-    void* m28; // +0x28
-    unsigned int m30; // +0x30
+    void* pLangContext_pObjectInterface; // +0x28
+    unsigned int pLangContext_Type; // +0x30
     uint8_t pad34[0x4];
-    void* m38; // +0x38
+    void* pLangContext_mValue; // +0x38
     uint8_t pad40[0x18];
-    void* m58; // +0x58
-    unsigned int m60; // +0x60
+    void* pStatusContext_pObjectInterface; // +0x58
+    unsigned int pStatusContext_Type; // +0x60
     uint8_t pad64[0x4];
-    void* m68; // +0x68
+    void* pStatusContext_mValue; // +0x68
     uint8_t pad70[0x18];
-    void* m88; // +0x88
-    void* m90; // +0x90
+    void* CustomFuncCandList; // +0x88
+    void* CustomFuncLanguageBar; // +0x90
 };
 
 struct Object2
@@ -186,35 +186,35 @@ void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
 void Scaleform_RefCountImplCore_dtor(void*);
 void* Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_GFx_ASIMEManager_dtor(Object* apArg1)
+void Scaleform_GFx_ASIMEManager_dtor(ASIMEManager* apArg1)
 {
     apArg1->m0 = Scaleform_GFx_ASIMEManager_vftable;
-    if (apArg1->m90 != 0)
+    if (apArg1->CustomFuncLanguageBar != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m90);
+        Scaleform_RefCountImpl_Release(apArg1->CustomFuncLanguageBar);
     }
-    if (apArg1->m88 != 0)
+    if (apArg1->CustomFuncCandList != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m88);
+        Scaleform_RefCountImpl_Release(apArg1->CustomFuncCandList);
     }
-    if ((((uint8_t)(apArg1->m60 >> 6) & 1)) != 0)
+    if ((((uint8_t)(apArg1->pStatusContext_Type >> 6) & 1)) != 0)
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(apArg1->m58, &apArg1->m58, apArg1->m68);
-        apArg1->m58 = 0;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(apArg1->pStatusContext_pObjectInterface, &apArg1->pStatusContext_pObjectInterface, apArg1->pStatusContext_mValue);
+        apArg1->pStatusContext_pObjectInterface = 0;
     }
-    apArg1->m60 = 0;
-    if ((((uint8_t)((&apArg1->m30)[0] >> 6) & 1)) != 0)
+    apArg1->pStatusContext_Type = 0;
+    if ((((uint8_t)((&apArg1->pLangContext_Type)[0] >> 6) & 1)) != 0)
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(apArg1->m28, &apArg1->m28, apArg1->m38);
-        apArg1->m28 = 0;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(apArg1->pLangContext_pObjectInterface, &apArg1->pLangContext_pObjectInterface, apArg1->pLangContext_mValue);
+        apArg1->pLangContext_pObjectInterface = 0;
     }
-    (&apArg1->m30)[0] = 0;
-    Object2* sub = (Object2*)(((unsigned __int64)apArg1->m18) & 0xfffffffffffffffc);
+    (&apArg1->pLangContext_Type)[0] = 0;
+    Object2* sub = (Object2*)(((unsigned __int64)apArg1->CandidateSwfErrorMsg) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
         Scaleform_Memory_pGlobalHeap->vf12(sub);
     }
-    Object4* sub2 = (Object4*)(((unsigned __int64)apArg1->m10) & 0xfffffffffffffffc);
+    Object4* sub2 = (Object4*)(((unsigned __int64)apArg1->CandidateSwfPath) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub2->m8) == 0)
     {
         Scaleform_Memory_pGlobalHeap->vf12(sub2);
@@ -543,10 +543,10 @@ uint64_t Scaleform_GFx_AS3_NotifyLoadInitCandidateList_scalar_deleting_dtor(uint
 
 // @f4 0x142419e60
 namespace ns_Scaleform_GFx_URLBuilder_scalar_deleting_dtor {
-struct Object;
+struct URLBuilder;
 class Type;
 
-struct Object
+struct URLBuilder
 {
 	void** pVtable;
 };
@@ -567,14 +567,14 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(Object*);
+	virtual void V12(URLBuilder*);
 };
 
 extern Type* Scaleform_Memory_pGlobalHeap;
 extern void* Scaleform_GFx_State_vftable[];
 void Scaleform_RefCountImplCore_dtor();
 
-Object* Scaleform_GFx_URLBuilder_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+URLBuilder* Scaleform_GFx_URLBuilder_scalar_deleting_dtor(URLBuilder* apThis, unsigned int auiArg1)
 {
 	apThis->pVtable = Scaleform_GFx_State_vftable;
 	Scaleform_RefCountImplCore_dtor();
@@ -986,23 +986,23 @@ void StatusWindowSetCurrentLanguage(void* first, void* second)
 
 // @f4 0x14241a930
 namespace ns_Scaleform_GFx_IMEManagerBase_CheckCandListExists {
-struct UnkObject {
+struct IMEManagerBase {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pASIMEManager;
+    uint64_t pMovie;
+    uint64_t pLoader;
+    uint64_t pTextField;
+    uint64_t CursorPosition;
+    uint64_t CandidateSwfPath;
     uint64_t unk48;
-    uint64_t unk50;
-    uint8_t unk58;
+    uint64_t MovieASIMEManagerHash;
+    uint8_t bCheckIMEExists;
 };
 
-unsigned int Scaleform_GFx_IMEManagerBase_CheckCandListExists(UnkObject* self) {
-    return self->unk58;
+unsigned int Scaleform_GFx_IMEManagerBase_CheckCandListExists(IMEManagerBase* self) {
+    return self->bCheckIMEExists;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_CheckCandListExists
 
@@ -1310,49 +1310,49 @@ void Scaleform_GFx_AS3_SPtr_Release(uint64_t self)
 
 // @f4 0x14241be30
 namespace ns_Scaleform_GFx_AS3_IMEManager_Reset {
-struct Object
+struct IMEManager
 {
 	char pad00[0x20];
-	unsigned __int64 u20;
+	unsigned __int64 pMovie;
 	char pad28[0x58];
-	unsigned __int64 u80;
+	unsigned __int64 pTextField;
 };
 
 
-void Scaleform_GFx_AS3_IMEManager_Reset(Object* apThis)
+void Scaleform_GFx_AS3_IMEManager_Reset(IMEManager* apThis)
 {
-	apThis->u80 = 0;
-	apThis->u20 = 0;
+	apThis->pTextField = 0;
+	apThis->pMovie = 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_Reset
 
 // @f4 0x14241be40
 namespace ns_Scaleform_GFx_ASIMEManager_SetActiveMovie {
-struct UnkObject {
+struct ASIMEManager {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t CandidateSwfPath;
+    uint64_t CandidateSwfErrorMsg;
+    void* pMovie;
 };
 
-void Scaleform_GFx_ASIMEManager_SetActiveMovie(UnkObject* self, void* value) {
-    self->unk20 = value;
+void Scaleform_GFx_ASIMEManager_SetActiveMovie(ASIMEManager* self, void* value) {
+    self->pMovie = value;
 }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_SetActiveMovie
 
 // @f4 0x14241be50
 namespace ns_Scaleform_GFx_AS3_IMEManager_SetActiveMovie {
-struct UnkObject {
+struct IMEManager {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t CandidateSwfPath;
+    uint64_t CandidateSwfErrorMsg;
+    void* pMovie;
 };
 
-void Scaleform_GFx_AS3_IMEManager_SetActiveMovie(UnkObject* self, void* value) {
-    self->unk20 = value;
+void Scaleform_GFx_AS3_IMEManager_SetActiveMovie(IMEManager* self, void* value) {
+    self->pMovie = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_SetActiveMovie
 
@@ -1384,9 +1384,9 @@ void Scaleform_GFx_AS3_IMEManager_SetIMEMoviePath(void* self, const char* text) 
 
 // @f4 0x14241bea0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_IMEEventEx_SetMessage {
-struct Object;
+struct IMEEventEx;
 
-struct Object
+struct IMEEventEx
 {
     uint8_t pad0[0x60];
     unsigned char m60; // +0x60
@@ -1394,7 +1394,7 @@ struct Object
 
 void Scaleform_GFx_ASString_operator_assign_char(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_gfx_IMEEventEx_SetMessage(Object* apArg1)
+void Scaleform_GFx_AS3_Instances_fl_gfx_IMEEventEx_SetMessage(IMEEventEx* apArg1)
 {
     Scaleform_GFx_ASString_operator_assign_char(&apArg1->m60);
 }
@@ -1423,7 +1423,7 @@ struct ResourceReference
     }
 };
 
-struct ResourceOwner
+struct LoadQueueEntry
 {
     ResourceReference& StoredResource()
     {
@@ -1434,7 +1434,7 @@ struct ResourceOwner
     void Scaleform_GFx_AS3_LoadQueueEntry_SetNotifyLoadInitCInterface(ResourceReference& incoming);
 };
 
-void ResourceOwner::Scaleform_GFx_AS3_LoadQueueEntry_SetNotifyLoadInitCInterface(ResourceReference& incoming)
+void LoadQueueEntry::Scaleform_GFx_AS3_LoadQueueEntry_SetNotifyLoadInitCInterface(ResourceReference& incoming)
 {
     incoming.Retain();
     StoredResource().Release();
@@ -1447,19 +1447,19 @@ void ResourceOwner::Scaleform_GFx_AS3_LoadQueueEntry_SetNotifyLoadInitCInterface
 namespace ns_Scaleform_GFx_ASIMEManager_ShutDown {
 // Scaleform_GFx_ASIMEManager_ShutDown: clears the pointer at +0x20.
 // src: reasoned (name unknown)
-struct Object {
+struct ASIMEManager {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    void*    value;  // 20
+    uint64_t CandidateSwfPath;  // 10
+    uint64_t CandidateSwfErrorMsg;  // 18
+    void*    pMovie;  // 20
 
     void Scaleform_GFx_ASIMEManager_ShutDown();
 };
 
-void Object::Scaleform_GFx_ASIMEManager_ShutDown()
+void ASIMEManager::Scaleform_GFx_ASIMEManager_ShutDown()
 {
-    value = 0;
+    pMovie = 0;
 }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_ShutDown
 
@@ -1475,10 +1475,10 @@ struct Handle
     void* unk10;
 };
 
-struct Owner
+struct IMEManager
 {
     char pad00[0x20];
-    void* unk20;
+    void* pMovie;
 };
 
 struct Holder
@@ -1487,7 +1487,7 @@ struct Holder
     Handle handle;
 };
 
-void Scaleform_GFx_AS3_IMEManager_ShutDown(Owner* self)
+void Scaleform_GFx_AS3_IMEManager_ShutDown(IMEManager* self)
 {
     Handle* handle = &((Holder*)self)->handle;
     if ((uint8_t)(handle->flags >> 6) & 1)
@@ -1495,12 +1495,12 @@ void Scaleform_GFx_AS3_IMEManager_ShutDown(Owner* self)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(handle->unk00, handle, handle->unk10);
         handle->unk00 = 0;
         handle->flags = 0;
-        self->unk20 = 0;
+        self->pMovie = 0;
     }
     else
     {
         handle->flags = 0;
-        self->unk20 = 0;
+        self->pMovie = 0;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_ShutDown

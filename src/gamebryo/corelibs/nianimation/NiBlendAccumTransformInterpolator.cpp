@@ -176,7 +176,7 @@ namespace ns_NiBlendAccumTransformInterpolator_SaveBinary {
 class NiBlendStream;
 
 // src: reasoned layout from this function: the interpolator's 0x80-byte blend items
-struct NiBlendAccumItem {
+struct AccumArrayItem {
     uint8_t unk00[4];
     uint8_t unk04[0x20];   // 04
     uint8_t unk24[0x2c];   // 24
@@ -184,25 +184,25 @@ struct NiBlendAccumItem {
 };
 
 // src: RTTI (.?AVNiBlendAccumTransformInterpolator@@, an NiBlendInterpolator); the fields this function streams
-struct NiBlendAccumTransformInterpolatorView {
+struct NiBlendAccumTransformInterpolator {
     uint8_t unk00[0x19];
-    uint8_t itemCount;          // 19
+    uint8_t m_ucArraySize;          // 19
     uint8_t unk1A[0x2e];
     uint8_t unk48[0x20];        // 48
-    NiBlendAccumItem* items;    // 68
+    AccumArrayItem* m_pkAccumArray;    // 68
 };
 
-void NiBlendInterpolator_SaveBinary(NiBlendAccumTransformInterpolatorView* interpolator, NiBlendStream& stream);  // the base interpolator's step
+void NiBlendInterpolator_SaveBinary(NiBlendAccumTransformInterpolator* interpolator, NiBlendStream& stream);  // the base interpolator's step
 void NiQuatTransform_SaveBinary(void* value, NiBlendStream& stream);                                          // streams a transform value
 void NiMatrix3_SaveBinary(void* value, NiBlendStream& stream);                                          // streams a matrix
 
 // src: RTTI (slot 30 of NiBlendAccumTransformInterpolator's vtable); the function's name is not known. Runs the base
 // step, streams the two transform values and the matrix of each blend item, then the accumulated value at +0x48.
-void NiBlendAccumTransformInterpolator_SaveBinary(NiBlendAccumTransformInterpolatorView* interpolator, NiBlendStream& stream)
+void NiBlendAccumTransformInterpolator_SaveBinary(NiBlendAccumTransformInterpolator* interpolator, NiBlendStream& stream)
 {
     NiBlendInterpolator_SaveBinary(interpolator, stream);
-    for (uint8_t i = 0; i < interpolator->itemCount; ++i) {
-        NiBlendAccumItem* item = &interpolator->items[i];
+    for (uint8_t i = 0; i < interpolator->m_ucArraySize; ++i) {
+        AccumArrayItem* item = &interpolator->m_pkAccumArray[i];
         NiQuatTransform_SaveBinary(item->unk04, stream);
         NiQuatTransform_SaveBinary(item->unk24, stream);
         NiMatrix3_SaveBinary(item->unk50, stream);
@@ -263,24 +263,24 @@ bool BlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_IsEqual(
 
 // @f4 0x141c27c80
 namespace ns_NiBlendAccumTransformInterpolator_dtor {
-struct Object;
+struct NiBlendAccumTransformInterpolator;
 
-struct Object
+struct NiBlendAccumTransformInterpolator
 {
 	void** pVtable;
 	char pad08[0x60];
-	unsigned __int64 u68;
+	unsigned __int64 m_pkAccumArray;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* NiBlendAccumTransformInterpolator_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void NiBlendInterpolator_dtor(Object*);
+void NiBlendInterpolator_dtor(NiBlendAccumTransformInterpolator*);
 
-void NiBlendAccumTransformInterpolator_dtor(Object* apThis)
+void NiBlendAccumTransformInterpolator_dtor(NiBlendAccumTransformInterpolator* apThis)
 {
-	unsigned __int64 u682 = apThis->u68;
+	unsigned __int64 u682 = apThis->m_pkAccumArray;
 	apThis->pVtable = NiBlendAccumTransformInterpolator_vftable;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -303,7 +303,7 @@ bool NiBlendAccumTransformInterpolator_IsTransformValueSupported(const NiBlendAc
 namespace ns_NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType {
 // NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType: calls virtual function 51 of the given object (this object is not used).
 // src: reasoned (name unknown)
-class Inner {
+class NiInterpolator {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -359,13 +359,13 @@ public:
     virtual void Unk33();  // 198
 };
 
-struct Object {
+struct NiBlendAccumTransformInterpolator {
     uint64_t unk00;  // 00
 
-    void NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(Inner* a_object);
+    void NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void Object::NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(Inner* a_object)
+void NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object)
 {
     a_object->Unk33();
 }

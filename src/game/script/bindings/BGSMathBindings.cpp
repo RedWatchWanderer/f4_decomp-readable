@@ -291,7 +291,7 @@ struct NativeFloatFunction;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeFloatFunction* function, const char* name,
                     const char* scriptClass, bool isStatic, uint32_t parameterCount);
 
-struct ScriptType
+struct TypeInfo
 {
     enum Kind { kInteger = 3, kFloat = 4 };
 
@@ -307,13 +307,13 @@ struct ScriptType
         Primitive primitive;
     };
 
-    ScriptType& operator=(const ScriptType& other)
+    TypeInfo& operator=(const TypeInfo& other)
     {
         encoding = other.encoding;
         return *this;
     }
 
-    explicit ScriptType(Kind kind) : encoding(0)
+    explicit TypeInfo(Kind kind) : encoding(0)
     {
         primitive.kind = kind;
     }
@@ -322,7 +322,7 @@ struct ScriptType
 struct ScriptParameter
 {
     const char* name;
-    ScriptType type;
+    TypeInfo type;
 };
 
 struct AllocationContextScope
@@ -348,7 +348,7 @@ struct NativeFloatFunction
     const char* name;
     const char* scriptClass;
     const char* stateName;
-    ScriptType returnType;
+    TypeInfo returnType;
     ScriptParameter* parameters;
     uint32_t parameterCount;
     uint32_t parameterCapacity;
@@ -369,8 +369,8 @@ NativeFloatFunction* NativeFloatFunction::BSScript_NativeFunction1_BSScript_Stat
 
     AllocationContextScope scope;
     scope.Enter(0x12);
-    returnType = ScriptType(ScriptType::kInteger);
-    parameters[0].type = ScriptType(ScriptType::kFloat);
+    returnType = TypeInfo(TypeInfo::kInteger);
+    parameters[0].type = TypeInfo(TypeInfo::kFloat);
     scope.Leave();
     return this;
 }
@@ -397,17 +397,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -420,7 +420,7 @@ NativeFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_float_float_
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(4);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(4);
 	}
 	return apThis;
@@ -448,17 +448,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -471,7 +471,7 @@ NativeFunction* BSScript_NativeFunction2_ctor_BGSMathBindings(NativeFunction* ap
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(4);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(4);
 		kArray[1].kType = TypeInfo(4);
 	}
@@ -570,7 +570,7 @@ union TypeInfo {
     TypeFields fields;
 };
 
-struct LocalVariable {
+struct Variable {
     TypeInfo type;
     uint64_t value;
 };
@@ -587,13 +587,13 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(
     float p1,
     void* vm,
     uint32_t stackId,
-    LocalVariable* retValue)
+    Variable* retValue)
 {
     int result = stub(vm, stackId, 0, p1);
 
     TypeInfo info = {};
     info.fields.rawType = 3;
-    LocalVariable local;
+    Variable local;
     local.type = info;
     (&local.value)[0] = 0;
 

@@ -56,7 +56,7 @@ CountedRecord* Scaleform_Construct_Scaleform_Render_MeshKey(void* a_memory)
 
 // @f4 0x14236d740
 namespace ns_Scaleform_SIMD_SSE_InstructionSet_PrefetchObj_Scaleform_Render_MeshBase {
-struct Object {
+struct MeshBase {
     char unknown000[0x20];
     char unknown020[0x20];
     char unknown040[0x20];
@@ -64,7 +64,7 @@ struct Object {
     char unknown080[0x20];
 };
 
-void Scaleform_SIMD_SSE_InstructionSet_PrefetchObj_Scaleform_Render_MeshBase(Object* object)
+void Scaleform_SIMD_SSE_InstructionSet_PrefetchObj_Scaleform_Render_MeshBase(MeshBase* object)
 {
     _mm_prefetch(object->unknown080, _MM_HINT_T1);
     _mm_prefetch(object->unknown060, _MM_HINT_T1);
@@ -155,10 +155,10 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_MeshKeyManager_ctor(Object*
 
 // @f4 0x14236d820
 namespace ns_Scaleform_Render_MeshKeySet_ctor {
-struct Object;
+struct MeshKeySet;
 struct Object2;
 
-struct Object
+struct MeshKeySet
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -176,7 +176,7 @@ struct Object2
 extern unsigned char Scaleform_Render_MeshKeySet_vftable[];
 void Scaleform_RefCountImpl_AddRef(void*, void*, void*);
 
-void* Scaleform_Render_MeshKeySet_ctor(Object* apArg1, void* apArg2, void* apArg3)
+void* Scaleform_Render_MeshKeySet_ctor(MeshKeySet* apArg1, void* apArg2, void* apArg3)
 {
     apArg1->m0 = Scaleform_Render_MeshKeySet_vftable;
     if (apArg2 != 0)
@@ -215,10 +215,10 @@ uint64_t Scaleform_Render_MeshKeySet_dtor(uint64_t self)
 
 // @f4 0x14236d900
 namespace ns_Scaleform_Render_MeshKeySet_scalar_deleting_dtor {
-struct Object;
+struct MeshKeySet;
 class Type;
 
-struct Object
+struct MeshKeySet
 {
 	char* p0;
 	char pad08[0x10];
@@ -241,7 +241,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(Object*);
+	virtual void V12(MeshKeySet*);
 };
 
 extern char Scaleform_Render_MeshKeySet_vftable[];
@@ -250,7 +250,7 @@ extern Type* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_MeshKeySet_DestroyAllKeys();
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-Object* Scaleform_Render_MeshKeySet_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+MeshKeySet* Scaleform_Render_MeshKeySet_scalar_deleting_dtor(MeshKeySet* apThis, unsigned int auiArg1)
 {
 	apThis->p0 = Scaleform_Render_MeshKeySet_vftable;
 	Scaleform_Render_MeshKeySet_DestroyAllKeys();
@@ -396,7 +396,7 @@ void Scaleform_Ptr_Scaleform_Render_MeshBase_Clear(void** param) {
 namespace ns_Scaleform_Ptr_Scaleform_Render_MeshProvider_Clear {
 // Scaleform_Ptr_Scaleform_Render_MeshProvider_Clear: tells the object it holds to release itself (virtual function 2) and clears the pointer.
 // src: reasoned (name unknown)
-class Inner {
+class MeshProvider {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -404,7 +404,7 @@ public:
 };
 
 struct Object {
-    Inner* object;  // 00
+    MeshProvider* object;  // 00
 
     void Scaleform_Ptr_Scaleform_Render_MeshProvider_Clear();
 };
@@ -947,21 +947,21 @@ struct VirtualObject
     virtual void unknown030();
 };
 
-struct Inner
+struct MeshProvider_KeySupport
 {
     uint8_t unknown000[0x10];
     VirtualObject unknown010;
 };
 
-struct Outer
+struct MeshKeySet
 {
     uint8_t unknown000[0x20];
-    Inner* unknown020;
+    MeshProvider_KeySupport* unknown020;
 };
 
-void* Scaleform_Render_MeshKeySet_GetBounds(Outer* object, void* result)
+void* Scaleform_Render_MeshKeySet_GetBounds(MeshKeySet* object, void* result)
 {
-    Inner* inner = object->unknown020;
+    MeshProvider_KeySupport* inner = object->unknown020;
     inner->unknown010.unknown030();
     return result;
 }
@@ -1078,7 +1078,7 @@ public:
 };
 
 // The shared part the owner points to.
-struct Shared
+struct MeshProvider_KeySupport
 {
 	void* m_first;                    // 00
 	void* m_second;                   // 08
@@ -1086,19 +1086,19 @@ struct Shared
 };
 
 // The owner: the shared part's pointer at +0x20.
-struct Owner
+struct MeshKeySet
 {
 	void* m_00;                  // 00
 	void* m_08;                  // 08
 	void* m_10;                  // 10
 	void* m_18;                  // 18
-	Shared* m_shared;  // 20
+	MeshProvider_KeySupport* m_shared;  // 20
 
 	void Scaleform_Render_MeshKeySet_GetFillCount();
 };
 
 // Forwards to slot 10 of the shared part's interface.
-void Owner::Scaleform_Render_MeshKeySet_GetFillCount()
+void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillCount()
 {
 	m_shared->m_interface.Slot10();
 }
@@ -1125,7 +1125,7 @@ public:
 };
 
 // The shared part the owner points to.
-struct Shared
+struct MeshProvider_KeySupport
 {
 	void* m_first;                    // 00
 	void* m_second;                   // 08
@@ -1133,19 +1133,19 @@ struct Shared
 };
 
 // The owner: the shared part's pointer at +0x20.
-struct Owner
+struct MeshKeySet
 {
 	void* m_00;                  // 00
 	void* m_08;                  // 08
 	void* m_10;                  // 10
 	void* m_18;                  // 18
-	Shared* m_shared;  // 20
+	MeshProvider_KeySupport* m_shared;  // 20
 
 	void Scaleform_Render_MeshKeySet_GetFillData(void* a_first, void* a_second, void* a_third, void* a_fourth);
 };
 
 // Forwards to slot 11 of the shared part's interface.
-void Owner::Scaleform_Render_MeshKeySet_GetFillData(void* a_first, void* a_second, void* a_third, void* a_fourth)
+void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillData(void* a_first, void* a_second, void* a_third, void* a_fourth)
 {
 	m_shared->m_interface.Slot11(a_first, a_second, a_third, a_fourth);
 }
@@ -1173,7 +1173,7 @@ public:
 };
 
 // The shared part the owner points to.
-struct Shared
+struct MeshProvider_KeySupport
 {
 	void* m_first;                    // 00
 	void* m_second;                   // 08
@@ -1181,19 +1181,19 @@ struct Shared
 };
 
 // The owner: the shared part's pointer at +0x20.
-struct Owner
+struct MeshKeySet
 {
 	void* m_00;                  // 00
 	void* m_08;                  // 08
 	void* m_10;                  // 10
 	void* m_18;                  // 18
-	Shared* m_shared;  // 20
+	MeshProvider_KeySupport* m_shared;  // 20
 
 	void Scaleform_Render_MeshKeySet_GetFillMatrix(void* a_first, void* a_second, void* a_third, void* a_fourth);
 };
 
 // Forwards to slot 12 of the shared part's interface.
-void Owner::Scaleform_Render_MeshKeySet_GetFillMatrix(void* a_first, void* a_second, void* a_third, void* a_fourth)
+void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillMatrix(void* a_first, void* a_second, void* a_third, void* a_fourth)
 {
 	m_shared->m_interface.Slot12(a_first, a_second, a_third, a_fourth);
 }
@@ -1296,7 +1296,7 @@ public:
 };
 
 // The shared part the owner points to.
-struct Shared
+struct MeshProvider_KeySupport
 {
 	void* m_first;                    // 00
 	void* m_second;                   // 08
@@ -1304,19 +1304,19 @@ struct Shared
 };
 
 // The owner: the shared part's pointer at +0x20.
-struct Owner
+struct MeshKeySet
 {
 	void* m_00;                  // 00
 	void* m_08;                  // 08
 	void* m_10;                  // 10
 	void* m_18;                  // 18
-	Shared* m_shared;  // 20
+	MeshProvider_KeySupport* m_shared;  // 20
 
 	void Scaleform_Render_MeshKeySet_GetLayerCount();
 };
 
 // Forwards to slot 9 of the shared part's interface.
-void Owner::Scaleform_Render_MeshKeySet_GetLayerCount()
+void MeshKeySet::Scaleform_Render_MeshKeySet_GetLayerCount()
 {
 	m_shared->m_interface.Slot09();
 }
@@ -1458,7 +1458,7 @@ bool Scaleform_List_Scaleform_Render_MeshKey_Scaleform_Render_MeshKey_IsNull(con
 
 // @f4 0x14236e4a0
 namespace ns_Scaleform_Render_MeshKeySet_IsValid {
-struct Object
+struct MeshKeySet
 {
     bool Scaleform_Render_MeshKeySet_IsValid() const;
 
@@ -1467,7 +1467,7 @@ struct Object
 };
 
 // Compares the field with zero.
-bool Object::Scaleform_Render_MeshKeySet_IsValid() const
+bool MeshKeySet::Scaleform_Render_MeshKeySet_IsValid() const
 {
     return value != NULL;
 }
@@ -1678,15 +1678,15 @@ struct Node {
     int32_t count;         // 24
 };
 
-struct Owner {
+struct MeshKeySet {
     char pad00[0x28];
     Node anchor;  // 28
     void Scaleform_Render_MeshKeySet_OnEvict(void* key);
 };
 
-void Scaleform_Render_MeshKeySet_DestroyKey(Owner* self, Node* node, void* key);
+void Scaleform_Render_MeshKeySet_DestroyKey(MeshKeySet* self, Node* node, void* key);
 
-void Owner::Scaleform_Render_MeshKeySet_OnEvict(void* key)
+void MeshKeySet::Scaleform_Render_MeshKeySet_OnEvict(void* key)
 {
     for (Node* n = anchor.next; n != &anchor; n = n->next) {
         if (key == n->key) {
@@ -1707,7 +1707,7 @@ struct Vtbl {
     uint8_t (*unk08)(void*);
 };
 
-struct Obj {
+struct MeshKey {
     uint64_t unk00;
     uint64_t unk08;
     void* unk10;
@@ -1717,7 +1717,7 @@ struct Obj {
     uint32_t unk24;
 };
 
-extern "C" void Scaleform_Render_MeshKey_Release(Obj* self)
+extern "C" void Scaleform_Render_MeshKey_Release(MeshKey* self)
 {
     if (--self->unk24 != 0) {
         return;

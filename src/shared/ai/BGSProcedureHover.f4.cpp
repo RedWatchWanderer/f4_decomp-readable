@@ -251,10 +251,10 @@ public:
     BSTSmartPointer<PathingRequest> activeRequest;
 };
 
-struct BGSProcessData {
-    Actor* actor;
-    void* package;
-    BGSPackageDataList* customData;
+struct BGSProcessParams {
+    Actor* rProcessingActor;
+    void* pQuest;
+    BGSPackageDataList* PackageData;
 };
 
 void* PackageDataArray_GetAt(void* data, unsigned index, void* customData);
@@ -262,8 +262,8 @@ void* PackageDataArray_GetAt(void* data, unsigned index, void* customData);
 class BGSProcessContext {
 public:
     void SetNodeSucceeded();
-    BGSPackageDataList* GetCustomData() const { return processData->customData; }
-    BGSProcessData* processData;
+    BGSPackageDataList* GetCustomData() const { return processData->PackageData; }
+    BGSProcessParams* processData;
     BGSProcedureHoverExecState* execState;
 };
 
@@ -274,14 +274,14 @@ struct BGSProcedureHoverVTable {
 
 struct BGSPackageDataFloat;
 
-struct PackageDataArray {
+struct ParameterArray {
     const BGSPackageDataFloat* GetFloat(unsigned index, BGSPackageDataList* customData) const {
         return static_cast<const BGSPackageDataFloat*>(PackageDataArray_GetAt(
-            const_cast<PackageDataArray*>(this), index, customData));
+            const_cast<ParameterArray*>(this), index, customData));
     }
-    void* data;
+    void* ParametersA_pBuffer;
     char indexData[0x10];
-    bool usesUniqueIDs;
+    bool bPointerMode;
 };
 struct BGSPackageDataFloat {
     char packageData[0x10];
@@ -292,7 +292,7 @@ class BGSProcedureHover {
 protected:
     void ProcessHigh(BGSProcessContext& context) const;
     const BGSProcedureHoverVTable* vtable;
-    PackageDataArray params;
+    ParameterArray params;
 };
 
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
@@ -312,7 +312,7 @@ extern "C" void UpdateActorSpeed(Actor* actor);
 
 // src: PC_PDB_2019 0x1406e5650
 void BGSProcedureHover::ProcessHigh(BGSProcessContext& context) const {
-    Actor* actor = context.processData->actor;
+    Actor* actor = context.processData->rProcessingActor;
     BGSProcedureHoverExecState* state = context.execState;
     if (!actor->currentProcess) {
         return;
@@ -633,17 +633,17 @@ public:
     BSTSmartPointer<PathingRequest> activeRequest;
 };
 
-struct BGSProcessData {
-    Actor* actor;
-    void* package;
-    CustomActorPackageData* customData;
+struct BGSProcessParams {
+    Actor* rProcessingActor;
+    void* pQuest;
+    CustomActorPackageData* PackageData;
 };
 
 class BGSProcessContext {
 public:
     void SetNodeSucceeded();
 
-    BGSProcessData* processData;
+    BGSProcessParams* processData;
     BGSProcedureHoverExecState* execState;
 };
 
@@ -654,10 +654,10 @@ struct BGSPackageDataFloat {
 
 void* PackageDataArray_GetAt(void* data, unsigned index, void* customData);
 
-struct PackageDataArray {
+struct ParameterArray {
     const BGSPackageDataFloat* GetFloat(unsigned index, CustomActorPackageData* customData) const {
         return static_cast<const BGSPackageDataFloat*>(
-            PackageDataArray_GetAt(const_cast<PackageDataArray*>(this), index, customData));
+            PackageDataArray_GetAt(const_cast<ParameterArray*>(this), index, customData));
     }
 
     BSTArrayHeapAllocator allocator;
@@ -677,7 +677,7 @@ protected:
     virtual void ReservedProcedureSlot8() = 0;
     virtual void UpdateExecState(BGSProcessContext& context) const = 0;
 
-    PackageDataArray params;
+    ParameterArray params;
 };
 
 class BGSProcedureHover : public BGSProcedureBase {
@@ -703,7 +703,7 @@ extern "C" void UpdateActorSpeed(Actor* actor);
 
 // src: shared symbol map, BGSProcedureHover::ProcessLow
 void BGSProcedureHover::ProcessLow(BGSProcessContext& context) const {
-    Actor* actor = context.processData->actor;
+    Actor* actor = context.processData->rProcessingActor;
     BGSProcedureHoverExecState* state = context.execState;
     if (!actor->currentProcess) {
         return;
@@ -716,7 +716,7 @@ void BGSProcedureHover::ProcessLow(BGSProcessContext& context) const {
     const IAIWorldLocation* location = state->location;
     NiPoint3 position = location->GetPosition();
     const bool hasPosition = location->HasPosition();
-    const BGSPackageDataFloat* height = params.GetFloat(1, context.processData->customData);
+    const BGSPackageDataFloat* height = params.GetFloat(1, context.processData->PackageData);
     const float altitude = hasPosition && height ? height->value : 0.0f;
     const float baseZ = position.z;
     const uint32_t stateBits = actor->actorState.stateBits;
@@ -898,12 +898,12 @@ struct UnkArray
     BSTArrayBase base;
 };
 
-struct UnkList
+struct ParameterArray
 {
-    UnkList() { unk18 = false; }
+    ParameterArray() { bPointerMode = false; }
 
-    UnkArray unk00;
-    bool unk18;
+    UnkArray ParametersA;
+    bool bPointerMode;
 };
 
 class BGSProcedureBase
@@ -920,7 +920,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList unk08;
+    ParameterArray unk08;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

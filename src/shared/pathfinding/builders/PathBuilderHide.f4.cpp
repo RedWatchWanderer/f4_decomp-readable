@@ -135,18 +135,18 @@ public:
     unsigned BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(NiPoint3, const BSNavmeshInfo *) throw();
   } virtualNodes;
 };
-struct PathFilter {
-  virtual ~PathFilter();
+struct BSPathingLockData {
+  virtual ~BSPathingLockData();
   volatile long refCount;
 };
 
 struct BSPathSmootherRayCastParams {
   float weight;
-  PathFilter *filter;
+  BSPathingLockData *filter;
   unsigned char mode, policy;
   BSPathSmootherRayCastParams() : filter(0) {}
   ~BSPathSmootherRayCastParams() {
-    PathFilter *p = filter;
+    BSPathingLockData *p = filter;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
       delete p;
   }

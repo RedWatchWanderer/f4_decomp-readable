@@ -723,47 +723,47 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // The pending model data (+0x1B8): its node at +0xA0.
-struct C9F0Model {
+struct TESRace {
     char unk00[0xA0];   // 00
-    void* node;         // A0
+    void* spAttackDataMap;         // A0
 };
 
 // The object being updated.
-struct C9F0Object {
+struct TESNPC {
     char unk000[0x68];          // 000
     char part68[0x08];          // 068
     uint8_t unk70;              // 070
     char unk071[0x107];         // 071
     char part178[0x40];         // 178
-    C9F0Model* model;           // 1B8
+    TESRace* pFormRace;           // 1B8
     char unk1C0[0x88];          // 1C0
-    void* cache;                // 248
+    void* pHeadRelatedData;                // 248
     char unk250[0x18];          // 250
-    C9F0Model* pendingModel;    // 268
+    TESRace* pOriginalRace;    // 268
     char unk270[0x14];          // 270
-    float scaleA;               // 284
-    float scaleB;               // 288
+    float fHeight;               // 284
+    float fHeightMax;               // 288
 };
 
 // The change record: the old flags at +0x40 and the new flags at +0x44.
-struct C9F0Changes {
+struct BGSLoadFormBuffer {
     char unk00[0x40];       // 00
-    uint32_t oldFlags;      // 40
-    uint32_t newFlags;      // 44
+    uint32_t iChangeFlags;      // 40
+    uint32_t iOldChangeFlags;      // 44
 };
 
 struct C9F0DataHandler;
 
 extern C9F0DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;  // the data handler
 
-void TESActorBase_Revert(C9F0Object* object, C9F0Changes* changes);      // applies the base changes
-void TESNPC_SetAlternateHeadPartList(C9F0Object* object, void* unk1, void* unk2);     // rebuilds the model
+void TESActorBase_Revert(TESNPC* object, BGSLoadFormBuffer* changes);      // applies the base changes
+void TESNPC_SetAlternateHeadPartList(TESNPC* object, void* unk1, void* unk2);     // rebuilds the model
 void BGSAttackDataForm_SetAttackDataMap(void* part, void* node);                         // attaches a node
-void TESNPC_ResetMorphSliderValues(C9F0Object* object);                             // rebuilds the first part
-void TESNPC_ClearHeadParts(C9F0Object* object);                             // rebuilds the second part
+void TESNPC_ResetMorphSliderValues(TESNPC* object);                             // rebuilds the first part
+void TESNPC_ClearHeadParts(TESNPC* object);                             // rebuilds the second part
 void TESActorBaseData_SetFlagBit(void* part, uint32_t unk1, bool enable, bool unk2);  // updates the +0x68 part
-void TESActorBase_Reset3DForLoadedActors(C9F0Object* object, uint32_t changed);           // reports what changed
-void TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(C9F0DataHandler* handler, uint32_t event, C9F0Object** object);  // sends an event
+void TESActorBase_Reset3DForLoadedActors(TESNPC* object, uint32_t changed);           // reports what changed
+void TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(C9F0DataHandler* handler, uint32_t event, TESNPC** object);  // sends an event
 
 // Whether a bit is set.
 inline bool C9F0Bit(uint32_t value, int bit)
@@ -772,40 +772,40 @@ inline bool C9F0Bit(uint32_t value, int bit)
 }
 
 // Whether a flag bit has just been set.
-inline bool C9F0Became(const C9F0Changes* changes, int bit)
+inline bool C9F0Became(const BGSLoadFormBuffer* changes, int bit)
 {
-    return C9F0Bit(changes->newFlags, bit) && !C9F0Bit(changes->oldFlags, bit);
+    return C9F0Bit(changes->iOldChangeFlags, bit) && !C9F0Bit(changes->iChangeFlags, bit);
 }
 
 // src: reasoned name (applies flag changes to an object; the real name is not known yet).
 // Applies the base changes, then for each newly set flag: bit 25 swaps in the pending model, bit 11 drops the cache
 // and rebuilds two parts, bit 24 updates the +0x68 part. Zero scales become one. What changed is reported, and flags
 // 11, 14 or 24 in the old set send event 0x2D.
-void TESNPC_Revert(C9F0Object* object, C9F0Changes* changes)
+void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* changes)
 {
     TESActorBase_Revert(object, changes);
     uint8_t changed = 0;
-    if (C9F0Became(changes, 25) && object->pendingModel) {
-        object->model = object->pendingModel;
-        object->pendingModel = NULL;
+    if (C9F0Became(changes, 25) && object->pOriginalRace) {
+        object->pFormRace = object->pOriginalRace;
+        object->pOriginalRace = NULL;
         TESNPC_SetAlternateHeadPartList(object, NULL, NULL);
         changed = 0x3B;
-        BGSAttackDataForm_SetAttackDataMap(object->part178, object->model->node);
+        BGSAttackDataForm_SetAttackDataMap(object->part178, object->pFormRace->spAttackDataMap);
     }
-    if (0.0f == object->scaleA) {
-        object->scaleA = 1.0f;
+    if (0.0f == object->fHeight) {
+        object->fHeight = 1.0f;
     }
-    if (0.0f == object->scaleB) {
-        object->scaleB = 1.0f;
+    if (0.0f == object->fHeightMax) {
+        object->fHeightMax = 1.0f;
     }
     if (C9F0Became(changes, 11)) {
-        void* cache = object->cache;
+        void* cache = object->pHeadRelatedData;
         if (cache) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(cache, false);
-            object->cache = NULL;
+            object->pHeadRelatedData = NULL;
         }
         changed |= 8;
         TESNPC_ResetMorphSliderValues(object);
@@ -818,8 +818,8 @@ void TESNPC_Revert(C9F0Object* object, C9F0Changes* changes)
     if (changed) {
         TESActorBase_Reset3DForLoadedActors(object, changed);
     }
-    if (changes->oldFlags & 0x1004800) {
-        C9F0Object* sent = object;
+    if (changes->iChangeFlags & 0x1004800) {
+        TESNPC* sent = object;
         TESDataHandler_ForEachFormOfType_lambda_3e80dd2d(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0x2D, &sent);
     }
 }

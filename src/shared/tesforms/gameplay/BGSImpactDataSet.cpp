@@ -1043,14 +1043,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int ImpactDataSetUtilFunctor_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_ImpactDataSetUtilFunctor(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_ImpactDataSetUtilFunctor(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && ImpactDataSetUtilFunctor_operator_call(context, item) == 0) {
@@ -2290,7 +2290,7 @@ ImpactDataSetFactory* ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_scalar
 // @f4 0x1404af040
 namespace ns_BGSImpactDataSet_scalar_deleting_dtor {
 struct ImpactEntryTable;
-struct ImpactDataSet;
+struct BGSImpactDataSet;
 struct MemoryManager;
 
 extern const void* const BGSImpactDataSet_vftable_TESForm[];
@@ -2300,7 +2300,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSTScatterTableBase_dtor_BGSImpactData(ImpactEntryTable* table);
-void TESForm_dtor(ImpactDataSet* form);
+void TESForm_dtor(BGSImpactDataSet* form);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
@@ -2309,7 +2309,7 @@ struct ImpactEntryTable
     uint32_t policy;
 };
 
-struct ImpactDataSet
+struct BGSImpactDataSet
 {
     const void* const* formDispatch;
     uint64_t formState[3];
@@ -2327,7 +2327,7 @@ struct ImpactDataSet
     }
 };
 
-ImpactDataSet* BGSImpactDataSet_scalar_deleting_dtor(ImpactDataSet* form, unsigned int flags)
+BGSImpactDataSet* BGSImpactDataSet_scalar_deleting_dtor(BGSImpactDataSet* form, unsigned int flags)
 {
     form->Destroy();
     if (flags & 1)

@@ -573,14 +573,14 @@ template TESForm* ConcreteFormFactory<TESGlobal, 11>::Create();
 // @f4 0x1404df640
 namespace ns_TESGlobal_GetFormEditorID {
 extern const char str_empty[];
-class TESGlobal_Stub {
+class TESGlobal {
 public:
     virtual void v0();
     char pad[0x18];
-    const char* name;
+    const char* cFormEditorID_pString;
     unsigned long long raw;
 };
-const char* TESGlobal_GetFormEditorID(TESGlobal_Stub* self) { return (unsigned long long)self->name >= 1 ? self->name : str_empty; }
+const char* TESGlobal_GetFormEditorID(TESGlobal* self) { return (unsigned long long)self->cFormEditorID_pString >= 1 ? self->cFormEditorID_pString : str_empty; }
 }   // namespace ns_TESGlobal_GetFormEditorID
 
 // @f4 0x1404df660

@@ -18,24 +18,24 @@ void* operator new[](size_t size)
     return LocalAllocate(size);
 }
 
-struct PointerArray
+struct Data
 {
     char pad00[0x18];
-    void** data;        // 0x18
+    void** pNameKeywordA;        // 0x18
     char pad20[8];
-    uint8_t count;      // 0x28
+    uint8_t cKeywords;      // 0x28
 
     void BGSMod_Template_Item_Data_CloneNameKeywords();
 };
 
 // Reallocates the pointer array and copies the old contents into it.
-void PointerArray::BGSMod_Template_Item_Data_CloneNameKeywords()
+void Data::BGSMod_Template_Item_Data_CloneNameKeywords()
 {
-    if (count)
+    if (cKeywords)
     {
-        void** old = data;
-        data = new void*[count];
-        for (uint32_t i = 0; i < count; ++i)
-            data[i] = old[i];
+        void** old = pNameKeywordA;
+        pNameKeywordA = new void*[cKeywords];
+        for (uint32_t i = 0; i < cKeywords; ++i)
+            pNameKeywordA[i] = old[i];
     }
 }

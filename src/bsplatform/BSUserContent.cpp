@@ -286,13 +286,13 @@ extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, cons
 extern "C" void* imp_strtoi64;
 extern "C" char str_empty;
 
-struct Cls {
+struct BSUserContent {
     uint8_t unk00[0x48];
     uint8_t unk48[0x10];
     uint32_t unk58;
 };
 
-extern "C" void BSPlatform_BSUserContent_SetContentIdString(Cls* self, const char* str)
+extern "C" void BSPlatform_BSUserContent_SetContentIdString(BSUserContent* self, const char* str)
 {
     if (str != nullptr && *str != 0) {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk48, str, 0);
@@ -316,8 +316,8 @@ struct BSTArrayAllocatorFunctor_ap {
     void* allocator;
 };
 
-struct BSTArrayBase_ap {
-    uint32_t size;
+struct BSTArrayBase {
+    uint32_t iSize;
 };
 
 struct PlatformArray_ap {
@@ -335,16 +335,16 @@ extern "C" {
 extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 Iterator_ap* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent(PlatformArray_ap* array, Iterator_ap* result);
 Iterator_ap* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(PlatformArray_ap* array, Iterator_ap* result);
-uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase_ap* base, BSTArrayAllocatorFunctor_ap* functor, uint32_t capacity, uint32_t itemSize);
+uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, BSTArrayAllocatorFunctor_ap* functor, uint32_t capacity, uint32_t itemSize);
 }
 
-struct BSUserContent_ap {
+struct BSUserContent {
     uint8_t pad[0xE0];
     PlatformArray_ap Platforms;
 };
 
 // src: PC_PDB_2019 0x14256d250
-void BSPlatform_BSUserContent_AddPlatform(BSUserContent_ap* self, BNetPlatform_ap aPlatform)
+void BSPlatform_BSUserContent_AddPlatform(BSUserContent* self, BNetPlatform_ap aPlatform)
 {
     try {
         PlatformArray_ap* platforms = &self->Platforms;
@@ -371,7 +371,7 @@ void BSPlatform_BSUserContent_AddPlatform(BSUserContent_ap* self, BNetPlatform_a
         BSTArrayAllocatorFunctor_ap functor;
         functor.vftable = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functor.allocator = platforms;
-        uint32_t index = BSTArrayBase_AddUninitialized((BSTArrayBase_ap*)((char*)platforms + 0x10), &functor,
+        uint32_t index = BSTArrayBase_AddUninitialized((BSTArrayBase*)((char*)platforms + 0x10), &functor,
                                        platforms->capacity, 4);
         __nop();
         if (index != (uint32_t)-1) {
@@ -386,11 +386,11 @@ void BSPlatform_BSUserContent_AddPlatform(BSUserContent_ap* self, BNetPlatform_a
 
 // @f4 0x14256d320
 namespace ns_BSPlatform_BSUserContent_RemovePlatform {
-struct Object;
+struct BSUserContent;
 struct Object2;
 struct Object3;
 
-struct Object
+struct BSUserContent
 {
     uint8_t pad0[0xe0];
     unsigned char me0; // +0xe0
@@ -410,7 +410,7 @@ void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_RemoveAt(void*, void
 void BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent(void*, void*);
 Object2* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(void*, void*);
 
-void BSPlatform_BSUserContent_RemovePlatform(Object* apArg1, int apArg2)
+void BSPlatform_BSUserContent_RemovePlatform(BSUserContent* apArg1, int apArg2)
 {
     void* tmp;
     __int64 tmp2;
@@ -442,9 +442,9 @@ void BSPlatform_BSUserContent_RemovePlatform(Object* apArg1, int apArg2)
 
 // @f4 0x14256d3b0
 namespace ns_BSPlatform_BSUserContent_GetPlatforms {
-struct Object;
+struct BSUserContent;
 
-struct Object
+struct BSUserContent
 {
     uint8_t pad0[0xe0];
     unsigned char me0; // +0xe0
@@ -452,7 +452,7 @@ struct Object
 
 void BSTArray_CopyTo_BNetPlatform(void*);
 
-void BSPlatform_BSUserContent_GetPlatforms(Object* apArg1)
+void BSPlatform_BSUserContent_GetPlatforms(BSUserContent* apArg1)
 {
     BSTArray_CopyTo_BNetPlatform(&apArg1->me0);
 }
@@ -493,7 +493,7 @@ void BSTArray_begin_MainMenu_ModManager(List* list, Entry** begin);
 Entry** BSTArray_end_MainMenu_ModManager(List* list, Entry** end);
 void BSTArray_Add_BSUserContent(List* list, const char* name);
 
-class Registry
+class BSUserContent
 {
 public:
     void BSPlatform_BSUserContent_AddCategory(const char* name);
@@ -503,7 +503,7 @@ public:
 };
 
 // Adds the name to the list unless an entry with the same name (case-insensitive) exists.
-void Registry::BSPlatform_BSUserContent_AddCategory(const char* name)
+void BSUserContent::BSPlatform_BSUserContent_AddCategory(const char* name)
 {
     if (name && *name)
     {
@@ -636,9 +636,9 @@ void BSPlatform::BSUserContent::RemoveCategory(char const* apCategory)
 
 // @f4 0x14256d570
 namespace ns_BSPlatform_BSUserContent_GetCategories {
-struct Object;
+struct BSUserContent;
 
-struct Object
+struct BSUserContent
 {
     uint8_t pad0[0xf8];
     unsigned char mf8; // +0xf8
@@ -646,7 +646,7 @@ struct Object
 
 void BSTArray_CopyTo_BSStringT(void*);
 
-void BSPlatform_BSUserContent_GetCategories(Object* apArg1)
+void BSPlatform_BSUserContent_GetCategories(BSUserContent* apArg1)
 {
     BSTArray_CopyTo_BSStringT(&apArg1->mf8);
 }
@@ -677,7 +677,7 @@ public:
     BSTArrayBase base;      // 0x10
 };
 
-class Owner
+class BSUserContent
 {
 public:
     void BSPlatform_BSUserContent_ClearCategories();
@@ -686,7 +686,7 @@ public:
     PointerArray entries;     // 0xf8
 };
 
-void Owner::BSPlatform_BSUserContent_ClearCategories()
+void BSUserContent::BSPlatform_BSUserContent_ClearCategories()
 {
     PointerArray* arr = &entries;
     Entry* element = (Entry*)arr->data;
@@ -737,7 +737,7 @@ struct NameTable
 };
 
 // The owner of the name table.  src: reasoned name
-struct NameTableOwner
+struct BSUserContent
 {
     uint8_t m_auGap00[0x110];
     NameTable m_kTable;  // 0x110
@@ -746,7 +746,7 @@ struct NameTableOwner
 extern "C" void BSTArray_Add_BSUserContent(NameTable* table, const char* name);
 
 // src: reasoned name — registers a name unless the table already holds it.
-void BSPlatform_BSUserContent_AddRequiredMod(NameTableOwner* self, const char* name)
+void BSPlatform_BSUserContent_AddRequiredMod(BSUserContent* self, const char* name)
 {
     if (!name || !*name)
         return;
@@ -786,7 +786,7 @@ struct NameList {
     uint8_t state[0x10];
 };
 
-struct NameOwner {
+struct BSUserContent {
     uint8_t pad[0x110];
     NameList names;         // +0x110
 };
@@ -795,7 +795,7 @@ void BSTArray_begin_MainMenu_ModManager(NameList* list, NameIter* out);
 NameIter* BSTArray_end_MainMenu_ModManager(NameList* list, NameIter* out);
 void BSTArray_RemoveAt_BSStringT(NameList* list, NameIter* out, NameIter* position);
 
-void BSPlatform_BSUserContent_RemoveRequiredMod(NameOwner* self, const char* name)
+void BSPlatform_BSUserContent_RemoveRequiredMod(BSUserContent* self, const char* name)
 {
     if (!name || !*name)
         return;
@@ -823,9 +823,9 @@ void BSPlatform_BSUserContent_RemoveRequiredMod(NameOwner* self, const char* nam
 
 // @f4 0x14256d770
 namespace ns_BSPlatform_BSUserContent_GetRequiredMods {
-struct Object;
+struct BSUserContent;
 
-struct Object
+struct BSUserContent
 {
     uint8_t pad0[0x110];
     unsigned char m110; // +0x110
@@ -833,7 +833,7 @@ struct Object
 
 void BSTArray_CopyTo_BSStringT(void*);
 
-void BSPlatform_BSUserContent_GetRequiredMods(Object* apArg1)
+void BSPlatform_BSUserContent_GetRequiredMods(BSUserContent* apArg1)
 {
     BSTArray_CopyTo_BSStringT(&apArg1->m110);
 }
@@ -986,7 +986,7 @@ IdIterator* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_begin_Ma
 IdIterator* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_end_MainMenu_ModManager(IdList* list, IdIterator* result);
 IdIterator* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_RemoveAt(IdList* list, IdIterator* result, IdIterator* where);
 
-struct Owner {
+struct BSUserContent {
     char pad000[0x128];
     char ids[0x18];  // 128
 
@@ -994,7 +994,7 @@ struct Owner {
 };
 
 // Remove the first occurrence of `id` from the id list (nothing for id 0).
-void Owner::BSPlatform_BSUserContent_RemoveRequiredDLC(uint32_t id)
+void BSUserContent::BSPlatform_BSUserContent_RemoveRequiredDLC(uint32_t id)
 {
     if (id == 0)
     {
@@ -1025,9 +1025,9 @@ void Owner::BSPlatform_BSUserContent_RemoveRequiredDLC(uint32_t id)
 
 // @f4 0x14256d970
 namespace ns_BSPlatform_BSUserContent_GetRequiredDLC {
-struct Object;
+struct BSUserContent;
 
-struct Object
+struct BSUserContent
 {
     uint8_t pad0[0x128];
     unsigned char m128; // +0x128
@@ -1035,7 +1035,7 @@ struct Object
 
 void BSTArray_CopyTo_DLC(void*);
 
-void BSPlatform_BSUserContent_GetRequiredDLC(Object* apArg1)
+void BSPlatform_BSUserContent_GetRequiredDLC(BSUserContent* apArg1)
 {
     BSTArray_CopyTo_DLC(&apArg1->m128);
 }
@@ -1891,7 +1891,7 @@ void BSTArray_begin_MainMenu_ModManager(List* list, Entry** begin);
 Entry** BSTArray_end_MainMenu_ModManager(List* list, Entry** end);
 void BSTArray_Add_BSUserContent(List* list, const char* name);
 
-class Registry
+class BSCreation
 {
 public:
     void BSPlatform_BSCreation_AddCategory(const char* name);
@@ -1901,7 +1901,7 @@ public:
 };
 
 // Adds the name to the list unless an entry with the same name (case-insensitive) exists.
-void Registry::BSPlatform_BSCreation_AddCategory(const char* name)
+void BSCreation::BSPlatform_BSCreation_AddCategory(const char* name)
 {
     if (name && *name)
     {
@@ -1937,7 +1937,7 @@ struct CategoriesArray {
     uint64_t unk08;
 };
 
-struct Creation {
+struct BSCreation {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1962,7 +1962,7 @@ CategoryString** BSTArray_end_MainMenu_ModManager(CategoriesArray* array, Catego
 void BSTArray_RemoveAt_BSStringT(CategoriesArray* array, CategoryString** end, CategoryString** iter);
 
 // src: PC_PDB_2019 0x14256ed00
-void BSPlatform_BSCreation_RemoveCategory(Creation* creation, const char* category)
+void BSPlatform_BSCreation_RemoveCategory(BSCreation* creation, const char* category)
 {
     if (!category || !*category)
         return;
@@ -1989,9 +1989,9 @@ void BSPlatform_BSCreation_RemoveCategory(Creation* creation, const char* catego
 
 // @f4 0x14256edc0
 namespace ns_BSPlatform_BSCreation_GetCategories {
-struct Object;
+struct BSCreation;
 
-struct Object
+struct BSCreation
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
@@ -1999,7 +1999,7 @@ struct Object
 
 void BSTArray_CopyTo_BSStringT(void*);
 
-void BSPlatform_BSCreation_GetCategories(Object* apArg1)
+void BSPlatform_BSCreation_GetCategories(BSCreation* apArg1)
 {
     BSTArray_CopyTo_BSStringT(&apArg1->m80);
 }
@@ -2068,7 +2068,7 @@ namespace ns_BSPlatform_BSCreation_SetContentIdString {
 struct BSFixedString;
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSFixedString* string, const char* text, bool caseSensitive);
 
-struct IntSetting {
+struct BSCreation {
     void BSPlatform_BSCreation_SetContentIdString(const char* text);
 
     uint8_t unk00[0x98];
@@ -2077,7 +2077,7 @@ struct IntSetting {
 };
 
 // Stores the text and its integer value.
-void IntSetting::BSPlatform_BSCreation_SetContentIdString(const char* text) {
+void BSCreation::BSPlatform_BSCreation_SetContentIdString(const char* text) {
     if (text && *text) {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<BSFixedString*>(name), text, false);
         value = static_cast<int32_t>(_strtoi64(text, 0, 10));
@@ -2579,24 +2579,24 @@ void BSTArray_begin_MainMenu_ModManager(List* list, Entry** begin);
 Entry** BSTArray_end_MainMenu_ModManager(List* list, Entry** end);
 void BSTArray_Add_BSUserContent(List* list, const char* name);
 
-class Registry
+class BSSearchParams
 {
 public:
     void BSPlatform_BSSearchParams_AddCategory(const char* name);
 
     char pad00[0x30];
-    List names;               // 0x30
+    List Categories;               // 0x30
 };
 
 // Adds the name to the list unless an entry with the same name (case-insensitive) exists.
-void Registry::BSPlatform_BSSearchParams_AddCategory(const char* name)
+void BSSearchParams::BSPlatform_BSSearchParams_AddCategory(const char* name)
 {
     if (name && *name)
     {
         Entry* first;
         Entry* end;
-        BSTArray_begin_MainMenu_ModManager(&names, &first);
-        Entry** last = BSTArray_end_MainMenu_ModManager(&names, &end);
+        BSTArray_begin_MainMenu_ModManager(&Categories, &first);
+        Entry** last = BSTArray_end_MainMenu_ModManager(&Categories, &end);
         Entry* it = first;
         while (it != *last)
         {
@@ -2604,18 +2604,18 @@ void Registry::BSPlatform_BSSearchParams_AddCategory(const char* name)
             if (_stricmp(entryName, name) == 0)
                 return;
             ++it;
-            last = BSTArray_end_MainMenu_ModManager(&names, &end);
+            last = BSTArray_end_MainMenu_ModManager(&Categories, &end);
         }
-        BSTArray_Add_BSUserContent(&names, name);
+        BSTArray_Add_BSUserContent(&Categories, name);
     }
 }
 }   // namespace ns_BSPlatform_BSSearchParams_AddCategory
 
 // @f4 0x14256f770
 namespace ns_BSPlatform_BSSearchParams_GetCategories {
-struct Object;
+struct BSSearchParams;
 
-struct Object
+struct BSSearchParams
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -2623,7 +2623,7 @@ struct Object
 
 void BSTArray_CopyTo_BSStringT(void*);
 
-void BSPlatform_BSSearchParams_GetCategories(Object* apArg1)
+void BSPlatform_BSSearchParams_GetCategories(BSSearchParams* apArg1)
 {
     BSTArray_CopyTo_BSStringT(&apArg1->m30);
 }
@@ -2631,14 +2631,14 @@ void BSPlatform_BSSearchParams_GetCategories(Object* apArg1)
 
 // @f4 0x14256f780
 namespace ns_BSPlatform_BSSearchParams_ClearCategories {
-struct Object;
+struct BSSearchParams;
 struct Object2;
 struct Object3;
 
-struct Object
+struct BSSearchParams
 {
     uint8_t pad0[0x30];
-    void* m30; // +0x30
+    void* Categories_pBuffer; // +0x30
 };
 
 struct Object2
@@ -2655,17 +2655,17 @@ struct Object3
 void operator_delete_array(void*);
 void BSTArrayHeapAllocator_Deallocate(Object2*);
 
-void BSPlatform_BSSearchParams_ClearCategories(Object* apArg1)
+void BSPlatform_BSSearchParams_ClearCategories(BSSearchParams* apArg1)
 {
-    Object3* value7 = (Object3*)apArg1->m30;
-    Object2* value8 = (Object2*)&apArg1->m30;
-    if (apArg1->m30 != 0)
+    Object3* value7 = (Object3*)apArg1->Categories_pBuffer;
+    Object2* value8 = (Object2*)&apArg1->Categories_pBuffer;
+    if (apArg1->Categories_pBuffer != 0)
     {
-        Object2* sub = (Object2*)&apArg1->m30;
-        Object3* value6 = (Object3*)apArg1->m30;
+        Object2* sub = (Object2*)&apArg1->Categories_pBuffer;
+        Object3* value6 = (Object3*)apArg1->Categories_pBuffer;
         if (sub->m10 != 0)
         {
-            void* value2 = apArg1->m30;
+            void* value2 = apArg1->Categories_pBuffer;
             int value3 = sub->m10;
             Object3* cur = (Object3*)value2;
             unsigned __int64 cur2 = (unsigned int)value3;
@@ -3407,24 +3407,24 @@ BSTArray::BSTArray() {}
 
 // @f4 0x142570290
 namespace ns_BSPlatform_BNetImage_ctor_char {
-struct Object;
+struct BNetImage;
 
-struct Object
+struct BNetImage
 {
 	unsigned __int64 u0;
 	unsigned int u8;
 	char pad0c[0x4];
-	unsigned __int64 u10;
+	unsigned __int64 uiImageSize;
 };
 
-void BSStringT_char_1_DynamicMemoryManagementPol_Set(Object*, unsigned __int64, unsigned int);
+void BSStringT_char_1_DynamicMemoryManagementPol_Set(BNetImage*, unsigned __int64, unsigned int);
 
-Object* BSPlatform_BNetImage_ctor_char(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+BNetImage* BSPlatform_BNetImage_ctor_char(BNetImage* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 0;
 	BSStringT_char_1_DynamicMemoryManagementPol_Set(apThis, auiArg1, 0);
-	apThis->u10 = auiArg2;
+	apThis->uiImageSize = auiArg2;
 	return apThis;
 }
 }   // namespace ns_BSPlatform_BNetImage_ctor_char
@@ -3664,18 +3664,18 @@ uint32_t BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator>::Add(BSPlatfo
 
 // @f4 0x142570650
 namespace ns_BSPlatform_BNetImage_Clear {
-struct Object;
+struct BNetImage;
 
-struct Object
+struct BNetImage
 {
 	char pad00[0x10];
 	unsigned __int64 u10;
 };
 
 extern char str_empty[];
-unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(Object*, void*, unsigned int);
+unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(BNetImage*, void*, unsigned int);
 
-void BSPlatform_BNetImage_Clear(Object* apThis)
+void BSPlatform_BNetImage_Clear(BNetImage* apThis)
 {
 	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(apThis, str_empty, 0);
 	unsigned __int64 v0 = set;
@@ -3788,7 +3788,7 @@ struct Item {
 };
 
 // Two item pointers and inline storage.  src: reasoned name
-struct Slots {
+struct UgcContent {
     char unknown000[0x2128];
     Item* first;
     char unknown2130[0x8];
@@ -3800,7 +3800,7 @@ struct Slots {
 };
 
 // The first item, or the inline storage when both pointers agree.
-Item* Slots::bnet_UgcContent_GetAuthorId()
+Item* UgcContent::bnet_UgcContent_GetAuthorId()
 {
     return other != first ? first : &storage;
 }
@@ -3808,7 +3808,7 @@ Item* Slots::bnet_UgcContent_GetAuthorId()
 
 // @f4 0x1425707e0
 namespace ns_bnet_UgcContent_GetBranchId {
-struct Object
+struct UgcContent
 {
     uint32_t bnet_UgcContent_GetBranchId() const;
 
@@ -3817,7 +3817,7 @@ struct Object
 };
 
 // Returns the value at 0x21D4.
-uint32_t Object::bnet_UgcContent_GetBranchId() const
+uint32_t UgcContent::bnet_UgcContent_GetBranchId() const
 {
     return value;
 }
@@ -3825,13 +3825,13 @@ uint32_t Object::bnet_UgcContent_GetBranchId() const
 
 // @f4 0x1425707f0
 namespace ns_bnet_UgcContent_GetCategories {
-struct Obj { char m_pad[1]; };
-Obj* bnet_UgcContent_GetCategories(Obj* self) { return (Obj*)((char*)self + 0x420); }
+struct UgcContent { char m_pad[1]; };
+UgcContent* bnet_UgcContent_GetCategories(UgcContent* self) { return (UgcContent*)((char*)self + 0x420); }
 }   // namespace ns_bnet_UgcContent_GetCategories
 
 // @f4 0x142570800
 namespace ns_bnet_UgcContent_GetContentId {
-struct StandInStruct {
+struct UgcContent {
     void* field0;
     uint8_t pad8[0x8];
     void* field10;
@@ -3839,7 +3839,7 @@ struct StandInStruct {
     void* field20;
 };
 
-void* bnet_UgcContent_GetContentId(StandInStruct* obj)
+void* bnet_UgcContent_GetContentId(UgcContent* obj)
 {
     void* rax = obj->field0;
     if (obj->field10 != rax) {
@@ -3851,12 +3851,12 @@ void* bnet_UgcContent_GetContentId(StandInStruct* obj)
 
 // @f4 0x142570810
 namespace ns_bnet_UgcContent_GetCreationClubCatalogItemId {
-struct Obj {
+struct UgcContent {
     char m_pad_0x0[0x8734];
     int m_value;
 };
 
-int bnet_UgcContent_GetCreationClubCatalogItemId(Obj* self) { return self->m_value; }
+int bnet_UgcContent_GetCreationClubCatalogItemId(UgcContent* self) { return self->m_value; }
 }   // namespace ns_bnet_UgcContent_GetCreationClubCatalogItemId
 
 // @f4 0x142570820

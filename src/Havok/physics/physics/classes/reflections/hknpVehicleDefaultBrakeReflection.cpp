@@ -82,16 +82,16 @@ void* Obj::hkArrayBase_hknpVehicleDefaultBrake_WheelBrakingProperties_ctor()
 
 // @f4 0x141e08370
 namespace ns_hknpVehicleBrake_ctor {
-struct Object;
+struct hknpVehicleBrake;
 
-struct Object
+struct hknpVehicleBrake
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleBrake_vftable[];
 
-Object* hknpVehicleBrake_ctor(Object* apArg1)
+hknpVehicleBrake* hknpVehicleBrake_ctor(hknpVehicleBrake* apArg1)
 {
     apArg1->m0 = hknpVehicleBrake_vftable;
     return apArg1;
@@ -100,16 +100,16 @@ Object* hknpVehicleBrake_ctor(Object* apArg1)
 
 // @f4 0x141e08380
 namespace ns_hknpVehicleDefaultBrake_ctor {
-struct Object;
+struct hknpVehicleDefaultBrake;
 
-struct Object
+struct hknpVehicleDefaultBrake
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleDefaultBrake_vftable[];
 
-Object* hknpVehicleDefaultBrake_ctor(Object* apArg1)
+hknpVehicleDefaultBrake* hknpVehicleDefaultBrake_ctor(hknpVehicleDefaultBrake* apArg1)
 {
     apArg1->m0 = hknpVehicleDefaultBrake_vftable;
     return apArg1;
@@ -156,16 +156,16 @@ template struct hkArray<Elem>;
 
 // @f4 0x141e08410
 namespace ns_hknpVehicleDefaultBrake_dtor {
-struct Object;
+struct hknpVehicleDefaultBrake;
 struct Object2;
 
-struct Object
+struct hknpVehicleDefaultBrake
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
+    void* m_wheelBrakingProperties_m_data; // +0x10
+    int m_wheelBrakingProperties_m_size; // +0x18
+    int m_wheelBrakingProperties_m_capacityAndFlags; // +0x1c
 };
 
 struct Object2
@@ -180,16 +180,16 @@ struct Object2
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hknpVehicleDefaultBrake_dtor(Object* apArg1)
+void* hknpVehicleDefaultBrake_dtor(hknpVehicleDefaultBrake* apArg1)
 {
-    int value = apArg1->m1c;
-    apArg1->m18 = 0;
+    int value = apArg1->m_wheelBrakingProperties_m_capacityAndFlags;
+    apArg1->m_wheelBrakingProperties_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m10, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_wheelBrakingProperties_m_data, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 4);
     }
-    apArg1->m10 = 0;
-    apArg1->m1c = 0x80000000;
+    apArg1->m_wheelBrakingProperties_m_data = 0;
+    apArg1->m_wheelBrakingProperties_m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

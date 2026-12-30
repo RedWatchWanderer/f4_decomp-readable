@@ -774,10 +774,10 @@ void BSTEventSource_Trespass_Event_dtor(Object* object) {
 
 // @f4 0x140f5c810
 namespace ns_TrespassPackage_scalar_deleting_dtor {
-struct Object;
+struct TrespassPackage;
 struct Object2;
 
-struct Object
+struct TrespassPackage
 {
     void* m0; // +0x0
 };
@@ -797,7 +797,7 @@ void* TESPackage_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* TrespassPackage_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* TrespassPackage_scalar_deleting_dtor(TrespassPackage* apArg1, int apArg2)
 {
     apArg1->m0 = TrespassPackage_vftable;
     if (pPlayer_2 != 0)

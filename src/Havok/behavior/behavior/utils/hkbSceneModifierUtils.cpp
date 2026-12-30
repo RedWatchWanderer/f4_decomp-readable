@@ -23,22 +23,22 @@
 
 // @f4 0x1419b7f90
 namespace ns_hkbAttachmentSceneModifier_ctor {
-struct Object;
+struct hkbAttachmentSceneModifier;
 
-struct Object
+struct hkbAttachmentSceneModifier
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* m_attachmentManager; // +0x10
 };
 
 extern unsigned char hkbAttachmentSceneModifier_vftable[];
 
-Object* hkbAttachmentSceneModifier_ctor(Object* apArg1)
+hkbAttachmentSceneModifier* hkbAttachmentSceneModifier_ctor(hkbAttachmentSceneModifier* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 0;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_attachmentManager = 0;
     apArg1->m0 = hkbAttachmentSceneModifier_vftable;
     return apArg1;
 }
@@ -88,22 +88,22 @@ void hkbAttachmentSceneModifier::modify(hkbSceneCharacters &sceneCharacters, flo
 
 // @f4 0x1419b7ff0
 namespace ns_hkbAttachmentFixupSceneModifier_ctor {
-struct Object;
+struct hkbAttachmentFixupSceneModifier;
 
-struct Object
+struct hkbAttachmentFixupSceneModifier
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* m_attachmentManager; // +0x10
 };
 
 extern unsigned char hkbAttachmentFixupSceneModifier_vftable[];
 
-Object* hkbAttachmentFixupSceneModifier_ctor(Object* apArg1)
+hkbAttachmentFixupSceneModifier* hkbAttachmentFixupSceneModifier_ctor(hkbAttachmentFixupSceneModifier* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 0;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_attachmentManager = 0;
     apArg1->m0 = hkbAttachmentFixupSceneModifier_vftable;
     return apArg1;
 }
@@ -153,22 +153,22 @@ void hkbAttachmentFixupSceneModifier::modify(hkbSceneCharacters &sceneCharacters
 
 // @f4 0x1419b8050
 namespace ns_hkbRagdollSceneModifier_ctor {
-struct Object;
+struct hkbRagdollSceneModifier;
 
-struct Object
+struct hkbRagdollSceneModifier
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* m_physicsInterface; // +0x10
 };
 
 extern unsigned char hkbRagdollSceneModifier_vftable[];
 
-Object* hkbRagdollSceneModifier_ctor(Object* apArg1)
+hkbRagdollSceneModifier* hkbRagdollSceneModifier_ctor(hkbRagdollSceneModifier* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 0;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_physicsInterface = 0;
     apArg1->m0 = hkbRagdollSceneModifier_vftable;
     return apArg1;
 }
@@ -178,11 +178,11 @@ Object* hkbRagdollSceneModifier_ctor(Object* apArg1)
 namespace ns_hkbRagdollSceneModifier_modify {
 struct Object;
 struct Object2;
-struct Object3;
-struct Object4;
+struct hkbRagdollSceneModifier;
+struct hkbSceneCharacters;
 struct Object5;
 struct Object6;
-struct Object7;
+struct hkbPhysicsInterface;
 struct Object8;
 struct Object9;
 
@@ -202,17 +202,17 @@ struct Object2
     unsigned char m10;
 };
 
-struct Object3
+struct hkbRagdollSceneModifier
 {
     uint8_t pad0[0x10];
-    Object7* m10;
+    hkbPhysicsInterface* m_physicsInterface;
 };
 
-struct Object4
+struct hkbSceneCharacters
 {
     uint8_t pad0[0x10];
-    void* m10;
-    int m18;
+    void* m_characterInfos_m_data;
+    int m_characterInfos_m_size;
     uint8_t pad1c[0x4];
     unsigned char m20;
 };
@@ -230,7 +230,7 @@ struct Object6
     void* m40;
 };
 
-struct Object7
+struct hkbPhysicsInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -265,7 +265,7 @@ extern void* imp_TlsGetValue[];
 void* hkbRagdollDriver_driveToPose(void*, float, void*, void*);
 void* hkbRagdollDriver_postPhysics(void*, void*, float, void*);
 
-void hkbRagdollSceneModifier_modify(Object3* apArg1, Object4* apArg2, float apArg3)
+void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCharacters* apArg2, float apArg3)
 {
     Object* result = ((Object* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -275,45 +275,45 @@ void hkbRagdollSceneModifier_modify(Object3* apArg1, Object4* apArg2, float apAr
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->m_physicsInterface != 0)
     {
         int value7 = 0;
         int index = 0;
-        if (apArg2->m18 > 0)
+        if (apArg2->m_characterInfos_m_size > 0)
         {
             __int64 cur = 0;
             do
             {
-                Object5* sub = (Object5*)(*(void**)((uint8_t*)apArg2->m10 + cur));
+                Object5* sub = (Object5*)(*(void**)((uint8_t*)apArg2->m_characterInfos_m_data + cur));
                 if (sub->m0->m40 != 0)
                 {
                     hkbRagdollDriver_driveToPose(sub->m0->m40, apArg3, sub->m10, sub->m8);
                 }
                 cur = cur + 8;
                 index = index + 1;
-            } while (index < apArg2->m18);
+            } while (index < apArg2->m_characterInfos_m_size);
             value7 = index;
         }
         if (apArg2->m20 == 0)
         {
             if (apArg3 > 0.0f)
             {
-                apArg1->m10->vf10(apArg3);
+                apArg1->m_physicsInterface->vf10(apArg3);
             }
         }
         int value13 = 0;
-        if (apArg2->m18 > 0)
+        if (apArg2->m_characterInfos_m_size > 0)
         {
             int cur3 = 0;
             do
             {
-                Object8* sub2 = (Object8*)(*(void**)((uint8_t*)apArg2->m10 + (cur3 * 8)));
+                Object8* sub2 = (Object8*)(*(void**)((uint8_t*)apArg2->m_characterInfos_m_data + (cur3 * 8)));
                 if (sub2->m0->m40 != 0)
                 {
                     hkbRagdollDriver_postPhysics(sub2->m0->m40, sub2->m10, 0.0f, sub2->m8);
                 }
                 cur3 = cur3 + 1;
-            } while (cur3 < apArg2->m18);
+            } while (cur3 < apArg2->m_characterInfos_m_size);
             value13 = cur3;
         }
     }
@@ -329,25 +329,25 @@ void hkbRagdollSceneModifier_modify(Object3* apArg1, Object4* apArg2, float apAr
 
 // @f4 0x1419b81f0
 namespace ns_hkbCharacterControllerSceneModifier_ctor {
-struct Object;
+struct hkbCharacterControllerSceneModifier;
 
-struct Object
+struct hkbCharacterControllerSceneModifier
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
+    void* m_physicsInterface; // +0x10
+    unsigned char m_stepPhysicsOnlyIfNecessary; // +0x18
 };
 
 extern unsigned char hkbCharacterControllerSceneModifier_vftable[];
 
-Object* hkbCharacterControllerSceneModifier_ctor(Object* apArg1)
+hkbCharacterControllerSceneModifier* hkbCharacterControllerSceneModifier_ctor(hkbCharacterControllerSceneModifier* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 0;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_physicsInterface = 0;
     apArg1->m0 = hkbCharacterControllerSceneModifier_vftable;
-    apArg1->m18 = 0;
+    apArg1->m_stepPhysicsOnlyIfNecessary = 0;
     return apArg1;
 }
 }   // namespace ns_hkbCharacterControllerSceneModifier_ctor
@@ -356,11 +356,11 @@ Object* hkbCharacterControllerSceneModifier_ctor(Object* apArg1)
 namespace ns_hkbCharacterControllerSceneModifier_modify {
 struct Object;
 struct Object2;
-struct Object3;
-struct Object4;
+struct hkbCharacterControllerSceneModifier;
+struct hkbSceneCharacters;
 struct Object5;
 struct Object6;
-struct Object7;
+struct hkbPhysicsInterface;
 struct Object8;
 struct Object9;
 
@@ -380,20 +380,20 @@ struct Object2
     unsigned char m10;
 };
 
-struct Object3
+struct hkbCharacterControllerSceneModifier
 {
     uint8_t pad0[0x10];
-    Object7* m10;
-    unsigned char m18;
+    hkbPhysicsInterface* m10;
+    unsigned char m_stepPhysicsOnlyIfNecessary;
 };
 
-struct Object4
+struct hkbSceneCharacters
 {
     uint8_t pad0[0x10];
     void* m10;
-    int m18;
+    int m_characterInfos_m_size;
     uint8_t pad1c[0x4];
-    unsigned char m20;
+    unsigned char m_isPhysicsUpdated;
 };
 
 struct Object5
@@ -409,7 +409,7 @@ struct Object6
     void* m50;
 };
 
-struct Object7
+struct hkbPhysicsInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -445,7 +445,7 @@ void hkbCharacterControllerDriver_drive(void*, float, void*, void*);
 void hkbCharacterControllerDriver_postPhysics(void*, float, void*, void*);
 unsigned char hkbCharacterControllerDriver_isIntegratedWithPhysics(void*);
 
-void hkbCharacterControllerSceneModifier_modify(Object3* apArg1, Object4* apArg2, float apArg3)
+void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModifier* apArg1, hkbSceneCharacters* apArg2, float apArg3)
 {
     Object* tls;
     Object2* entry;
@@ -467,7 +467,7 @@ void hkbCharacterControllerSceneModifier_modify(Object3* apArg1, Object4* apArg2
 
     if (apArg1->m10 != 0 && apArg3 > 0.0f)
     {
-        count = apArg2->m18;
+        count = apArg2->m_characterInfos_m_size;
         integrated = 0;
         i = 0;
         if (count > 0)
@@ -485,10 +485,10 @@ void hkbCharacterControllerSceneModifier_modify(Object3* apArg1, Object4* apArg2
             } while (i < count);
         }
 
-        if (integrated != 0 || apArg1->m18 == 0)
+        if (integrated != 0 || apArg1->m_stepPhysicsOnlyIfNecessary == 0)
         {
             apArg1->m10->vf10(apArg3);
-            apArg2->m20 = 1;
+            apArg2->m_isPhysicsUpdated = 1;
         }
 
         j = 0;

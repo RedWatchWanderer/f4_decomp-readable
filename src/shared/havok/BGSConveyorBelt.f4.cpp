@@ -33,32 +33,32 @@ struct BSAutoReadLock {
 
 struct ExtraEntry;
 struct ExtraPart;
-struct ExtraOwner;
+struct TESObjectREFR;
 
-struct ExtraList {
+struct ExtraDataList {
     uint64_t unk00;
     uint8_t data[0x18];
-    BSReadWriteLock lock;
+    BSReadWriteLock ExtraRWLock;
 };
 
 ExtraEntry* BaseExtraList_GetExtraData(void* data, uint8_t type);
 ExtraPart* ExtraInitActions_Find(ExtraEntry* entry, uint32_t kind);
-uint32_t BGSConveyorBelt_ConveyorBelt_Remove(ExtraPart* part, ExtraOwner* owner);
-void ExtraInitActions_RemoveAction(ExtraOwner* owner, ExtraPart* part);
+uint32_t BGSConveyorBelt_ConveyorBelt_Remove(ExtraPart* part, TESObjectREFR* owner);
+void ExtraInitActions_RemoveAction(TESObjectREFR* owner, ExtraPart* part);
 
-struct ExtraOwner {
+struct TESObjectREFR {
     uint32_t BGSConveyorBelt_Remove();
 
     uint8_t unk00[0x100];
-    ExtraList* extra;
+    ExtraDataList* spExtraList;
 };
 
 // Applies the owner's type-0x16 extra data, or returns 5 when there is none.
-uint32_t ExtraOwner::BGSConveyorBelt_Remove() {
-    ExtraList* list = extra;
+uint32_t TESObjectREFR::BGSConveyorBelt_Remove() {
+    ExtraDataList* list = spExtraList;
     ExtraEntry* entry;
     {
-        BSAutoReadLock guard(&list->lock);
+        BSAutoReadLock guard(&list->ExtraRWLock);
         entry = BaseExtraList_GetExtraData(list->data, 0x16);
     }
     if (entry) {
@@ -317,31 +317,31 @@ struct BSAutoWriteLock
 
 struct Result;
 
-struct Table
+struct ExtraDataList
 {
     char pad00[8];
     char entries[0x18];         // 0x08
-    BSReadWriteLock lock;     // 0x20
+    BSReadWriteLock ExtraRWLock;     // 0x20
 };
 
 struct Found;
 Found* BaseExtraList_GetExtraData(void* entries, uint8_t kind);
 Result* ExtraInitActions_Find(Found* found, int arg);
 
-struct Owner
+struct TESObjectREFR
 {
     char pad00[0x100];
-    Table* table;     // 0x100
+    ExtraDataList* spExtraList;     // 0x100
 
     Result* BGSConveyorBelt_GetConveyorBelt();
 };
 
-Result* Owner::BGSConveyorBelt_GetConveyorBelt()
+Result* TESObjectREFR::BGSConveyorBelt_GetConveyorBelt()
 {
-    Table* t = table;
+    ExtraDataList* t = spExtraList;
     Found* found;
     {
-        BSAutoWriteLock guard(&t->lock);
+        BSAutoWriteLock guard(&t->ExtraRWLock);
         found = BaseExtraList_GetExtraData(t->entries, 0x16);
     }
     if (found)
@@ -521,12 +521,12 @@ struct NiPointer {
 };
 
 struct Process;
-struct ItemHandle {
+struct BSFlattenedBoneRef {
     NiPointer<NiRefObject> item;
-    int32_t index;
+    int32_t iBone;
 };
 
-bool BSFlattenedBoneTree_GetBoneByName(Process* process, void* key, ItemHandle* handle);
+bool BSFlattenedBoneTree_GetBoneByName(Process* process, void* key, BSFlattenedBoneRef* handle);
 
 class Actor {
 public:
@@ -673,15 +673,15 @@ public:
     virtual Process* GetProcess();
 };
 
-struct ItemQuery;
+struct ConveyorBelt;
 struct QueryContext {
-    ItemQuery* query;
+    ConveyorBelt* query;
     uint32_t* result;
 };
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(NiRefObject* item, QueryContext* context);
 
-struct ItemQuery {
+struct ConveyorBelt {
     uint32_t BGSConveyorBelt_ConveyorBelt_OnInit(Actor* actor);
 
     uint8_t unk00[0x18];
@@ -689,12 +689,12 @@ struct ItemQuery {
 };
 
 // Runs the query against the actor's item (1 = continue, 2 = done).
-uint32_t ItemQuery::BGSConveyorBelt_ConveyorBelt_OnInit(Actor* actor) {
+uint32_t ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnInit(Actor* actor) {
     uint32_t result = 1;
     Process* process = actor->GetProcess();
     if (process) {
-        ItemHandle handle;
-        handle.index = -1;
+        BSFlattenedBoneRef handle;
+        handle.iBone = -1;
         if (BSFlattenedBoneTree_GetBoneByName(process, key, &handle)) {
             QueryContext context;
             context.query = this;

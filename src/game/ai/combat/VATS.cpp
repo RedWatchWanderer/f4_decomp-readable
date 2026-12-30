@@ -339,9 +339,9 @@ struct NiPointer {
 
 extern "C" void HitData_ctor_2(void* dst, const void* src);
 
-struct SubObj20 {
+struct HitData {
     uint8_t uiRefCount[0xE0];
-    SubObj20(const SubObj20& rhs) {
+    HitData(const HitData& rhs) {
         HitData_ctor_2(this, &rhs);
     }
 };
@@ -354,7 +354,7 @@ public:
     uint32_t eLimb;
     NiPointer<RefObj_fdf8a0> unk10;
     uint64_t unk18;
-    SubObj20 unk20;
+    HitData unk20;
     uint64_t pMeleeImpactEffect;
     uint32_t fActionPointCost;
     uint32_t fMinActionTime;
@@ -418,18 +418,18 @@ namespace ns_VATSCommand_dtor {
 extern "C" void HitData_dtor(void* self);
 
 
-struct Object {
+struct VATSCommand {
     uint64_t unk00;
     uint64_t unk08;
-    RefCounted* unk10;
+    RefCounted* spAimAtObj;
     uint64_t unk18;
     uint64_t unk20;
 };
 
-extern "C" void VATSCommand_dtor(Object* self)
+extern "C" void VATSCommand_dtor(VATSCommand* self)
 {
     HitData_dtor(reinterpret_cast<uint8_t*>(self) + 0x20);
-    RefCounted* ref = self->unk10;
+    RefCounted* ref = self->spAimAtObj;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             void** vtable = *reinterpret_cast<void***>(ref);
@@ -614,34 +614,34 @@ struct RefCountedObject {
     volatile long refCount;  // +8
 };
 
-struct VATSObject {
+struct VATS {
     void* weaponFiredVtable;          // 0x00
     void* projectileBeginVtable;      // 0x08
     void* hitVtable;                  // 0x10
     void* deathVtable;                // 0x18
     char pad20[8];                    // 0x20
-    void* commandsData;               // 0x28
-    unsigned int commandsCapacity;    // 0x30
+    void* CommandsA_pBuffer;               // 0x28
+    unsigned int CommandsA_iAllocSize;    // 0x30
     char pad34[4];                    // 0x34
-    unsigned int commandsSize;        // 0x38
+    unsigned int CommandsA_iSize;        // 0x38
     char pad3c[0x0c];                 // 0x3c
-    void* cameraContext;              // 0x48
+    void* rCameraContext;              // 0x48
     char pad50[8];                    // 0x50
-    void* firstProjectile;            // 0x58
-    void* lastProjectile;             // 0x60
+    void* spFirstProjectile;            // 0x58
+    void* spLastProjectile;             // 0x60
     char pad68[0x10];                 // 0x68
-    void* vatsLight;                  // 0x78
+    void* spVATSLight;                  // 0x78
     char pad80[0x10];                 // 0x80
-    void* vatsTarget;                 // 0x90
-    void* vatsAttacker;               // 0x98
-    void* stranger;                   // 0xa0
-    void* predictionProjectile;       // 0xa8
-    void* reloadCommand;              // 0xb0
-    void* sightedCommand;             // 0xb8
+    void* spVATSTarget;                 // 0x90
+    void* spVATSAttacker;               // 0x98
+    void* spStranger;                   // 0xa0
+    void* spPredictionProjectile;       // 0xa8
+    void* spReloadCommand;              // 0xb0
+    void* spSightedCommand;             // 0xb8
 };
 
 // src: PC_PDB_2019 0x140fdfd00 - real name VATS::~VATS
-void VATS_dtor(VATSObject* self)
+void VATS_dtor(VATS* self)
 {
     // Install this class's event-sink vtables.
     self->weaponFiredVtable = (void*)&VATS_vftable_WeaponFiredEvent;
@@ -651,83 +651,83 @@ void VATS_dtor(VATSObject* self)
 
     SettingHandlerMap_UninstallSettingHandler((void*)&bVATSCriticalDeathPlayback_2, (void*)&VATSUtils_OnINIChange);
     VATS_ClearCommandList(self);
-    VATSCameraContext_ClearContext(self->cameraContext);
+    VATSCameraContext_ClearContext(self->rCameraContext);
 
-    BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(self->sightedCommand);
-    BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(self->reloadCommand);
+    BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(self->spSightedCommand);
+    BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(self->spReloadCommand);
 
     // Release the prediction projectile.
-    if (self->predictionProjectile != nullptr)
+    if (self->spPredictionProjectile != nullptr)
     {
-        HandleSubObject* ref = (HandleSubObject*)((char*)self->predictionProjectile + 0x20);
+        HandleSubObject* ref = (HandleSubObject*)((char*)self->spPredictionProjectile + 0x20);
         uint32_t newRefCount = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
         if ((newRefCount & 0x3ff) == 0)
             ((void (**)(HandleSubObject*))ref->vtable)[1](ref);
     }
 
     // Release the stranger.
-    if (self->stranger != nullptr)
+    if (self->spStranger != nullptr)
     {
-        HandleSubObject* ref = (HandleSubObject*)((char*)self->stranger + 0x20);
+        HandleSubObject* ref = (HandleSubObject*)((char*)self->spStranger + 0x20);
         uint32_t newRefCount = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
         if ((newRefCount & 0x3ff) == 0)
             ((void (**)(HandleSubObject*))ref->vtable)[1](ref);
     }
 
     // Release the attacker.
-    if (self->vatsAttacker != nullptr)
+    if (self->spVATSAttacker != nullptr)
     {
-        HandleSubObject* ref = (HandleSubObject*)((char*)self->vatsAttacker + 0x20);
+        HandleSubObject* ref = (HandleSubObject*)((char*)self->spVATSAttacker + 0x20);
         uint32_t newRefCount = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
         if ((newRefCount & 0x3ff) == 0)
             ((void (**)(HandleSubObject*))ref->vtable)[1](ref);
     }
 
     // Release the target.
-    if (self->vatsTarget != nullptr)
+    if (self->spVATSTarget != nullptr)
     {
-        HandleSubObject* ref = (HandleSubObject*)((char*)self->vatsTarget + 0x20);
+        HandleSubObject* ref = (HandleSubObject*)((char*)self->spVATSTarget + 0x20);
         uint32_t newRefCount = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
         if ((newRefCount & 0x3ff) == 0)
             ((void (**)(HandleSubObject*))ref->vtable)[1](ref);
     }
 
     // Release the VATS light.
-    if (self->vatsLight != nullptr)
+    if (self->spVATSLight != nullptr)
     {
-        RefCountedObject* light = (RefCountedObject*)self->vatsLight;
+        RefCountedObject* light = (RefCountedObject*)self->spVATSLight;
         uint32_t newRefCount = _InterlockedDecrement(&light->refCount);
         if (newRefCount == 0)
             ((void (**)(RefCountedObject*))light->vtable)[1](light);
     }
 
     // Release the last projectile.
-    if (self->lastProjectile != nullptr)
+    if (self->spLastProjectile != nullptr)
     {
-        HandleSubObject* ref = (HandleSubObject*)((char*)self->lastProjectile + 0x20);
+        HandleSubObject* ref = (HandleSubObject*)((char*)self->spLastProjectile + 0x20);
         uint32_t newRefCount = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
         if ((newRefCount & 0x3ff) == 0)
             ((void (**)(HandleSubObject*))ref->vtable)[1](ref);
     }
 
     // Release the first projectile.
-    if (self->firstProjectile != nullptr)
+    if (self->spFirstProjectile != nullptr)
     {
-        HandleSubObject* ref = (HandleSubObject*)((char*)self->firstProjectile + 0x20);
+        HandleSubObject* ref = (HandleSubObject*)((char*)self->spFirstProjectile + 0x20);
         uint32_t newRefCount = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
         if ((newRefCount & 0x3ff) == 0)
             ((void (**)(HandleSubObject*))ref->vtable)[1](ref);
     }
 
     // Destroy the command array.
-    if (self->commandsData != nullptr)
+    if (self->CommandsA_pBuffer != nullptr)
     {
-        BSTArray_DestructItems_VATSCommand(&self->commandsData, 0, self->commandsSize);
-        BSTArrayHeapAllocator_Deallocate(&self->commandsData);
-        self->commandsSize = 0;
+        BSTArray_DestructItems_VATSCommand(&self->CommandsA_pBuffer, 0, self->CommandsA_iSize);
+        BSTArrayHeapAllocator_Deallocate(&self->CommandsA_pBuffer);
+        self->CommandsA_iSize = 0;
     }
-    BSTArrayBase_dtor(&self->commandsSize);
-    BSTArrayHeapAllocator_dtor(&self->commandsData);
+    BSTArrayBase_dtor(&self->CommandsA_iSize);
+    BSTArrayHeapAllocator_dtor(&self->CommandsA_pBuffer);
 
     // Restore the base event-sink vtables.
     self->deathVtable = (void*)&BSTEventSink_TESDeathEvent_vftable;
@@ -773,19 +773,19 @@ struct Lookup
 void Actor_GetCurrentWeapon(void* table, Lookup* out, uint32_t key) throw();
 int MapCategoryToGroup(int category) throw();
 
-struct Entry
+struct VATSCommand
 {
     char pad00[4];
-    int group;              // 0x04
-    uint32_t id;            // 0x08
+    int eAction;              // 0x04
+    uint32_t hTarget;            // 0x08
     char pad0c[0x114];
-    uint8_t flags120;       // 0x120
+    uint8_t ucFireShots;       // 0x120
     uint8_t flags121;       // 0x121
 
     void VATS_InitializeCommand(const uint32_t* id, int category);
 };
 
-void Entry::VATS_InitializeCommand(const uint32_t* idPtr, int category)
+void VATSCommand::VATS_InitializeCommand(const uint32_t* idPtr, int category)
 {
     Form* form;
     {
@@ -795,25 +795,25 @@ void Entry::VATS_InitializeCommand(const uint32_t* idPtr, int category)
     }
     if (category == 12)
         category = MapCategoryToGroup(form ? form->category : 12);
-    group = category;
-    id = *idPtr;
+    eAction = category;
+    hTarget = *idPtr;
     uint8_t* f = &flags121;
     *f &= 0xef;
-    flags120 = 1;
+    ucFireShots = 1;
 }
 }   // namespace ns_VATS_InitializeCommand
 
 // @f4 0x140fe0300
 namespace ns_VATS_IsValidForCritical {
-struct Object;
+struct VATSCommand;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct VATSCommand
 {
     uint8_t pad0[0x4];
-    int m4; // +0x4
+    int eAction; // +0x4
     unsigned char m8; // +0x8
     uint8_t pad9[0x119];
     unsigned char m122; // +0x122
@@ -1033,7 +1033,7 @@ struct Object4
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 unsigned char ActionPoints_IsAttackAction(int);
 
-unsigned char VATS_IsValidForCritical(Object* apArg1)
+unsigned char VATS_IsValidForCritical(VATSCommand* apArg1)
 {
     Object2* tmp;
     void* value2;
@@ -1047,7 +1047,7 @@ unsigned char VATS_IsValidForCritical(Object* apArg1)
     if (tmp != 0)
     {
         value = tmp;
-        if (!((((tmp->vf192(0) == 0 && ActionPoints_IsAttackAction(apArg1->m4) != 0) && (apArg1->m122 & 2) == 0) && (apArg1->m122 & 1) == 0) && (apArg1->m122 & 4) == 0))
+        if (!((((tmp->vf192(0) == 0 && ActionPoints_IsAttackAction(apArg1->eAction) != 0) && (apArg1->m122 & 2) == 0) && (apArg1->m122 & 1) == 0) && (apArg1->m122 & 4) == 0))
         {
             value2 = value;
             goto L_64;
@@ -1079,11 +1079,11 @@ unsigned char VATS_IsValidForCritical(Object* apArg1)
 namespace ns_VATS_SetupSightedCommand {
 // src: PC_PDB_2019 0x140fe04d0
 
-struct RefCounted
+struct NiAVObject
 {
 	virtual void vf00(unsigned int flags);
 	virtual void vf08();
-	long refCount;  // 08
+	long m_uiRefCount;  // 08
 };
 
 struct BSUntypedPointerHandle
@@ -1099,18 +1099,18 @@ struct BSPointerHandle
 
 struct NiPointer
 {
-	RefCounted* object;
+	NiAVObject* object;
 
 	NiPointer& operator=(const NiPointer& o)
 	{
-		RefCounted* old = object;
-		RefCounted* n = o.object;
+		NiAVObject* old = object;
+		NiAVObject* n = o.object;
 		if (old != n) {
 			if (n)
-				_InterlockedIncrement(&n->refCount);
+				_InterlockedIncrement(&n->m_uiRefCount);
 			object = n;
 			if (old) {
-				if (_InterlockedDecrement(&old->refCount) == 0)
+				if (_InterlockedDecrement(&old->m_uiRefCount) == 0)
 					old->vf08();
 			}
 		}
@@ -1209,7 +1209,7 @@ class BGSObjectInstanceT
 {
 public:
 	T* object;
-	RefCounted* instanceData;
+	NiAVObject* instanceData;
 };
 
 class Actor
@@ -1233,9 +1233,9 @@ void VATS::VATS_SetupSightedCommand(const SmartPointerCommand& aspSightCommand, 
 	VATSCommand* cmd = aspSightCommand.object;
 	BGSEquipIndex equip = { BGSEquipIndex_DEFAULT };
 	BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(equip);
-	RefCounted* instance = weapon.instanceData;
+	NiAVObject* instance = weapon.instanceData;
 	if (instance) {
-		if (_InterlockedDecrement(&instance->refCount) == 0)
+		if (_InterlockedDecrement(&instance->m_uiRefCount) == 0)
 			instance->vf00(1);
 	}
 	cmd->type = 0xb;
@@ -1386,7 +1386,7 @@ struct ObjectRefPointer
     ObjectRefPointer& NiPointer_Actor_operator_assign_BGSProcedureRange(TESObjectREFR* ref);
 };
 
-struct RefTracker
+struct VATS
 {
     uint8_t unk00[0xa0];
     ObjectRefPointer ref;
@@ -1395,7 +1395,7 @@ struct RefTracker
 };
 
 // Takes the candidate reference when none is held yet and its field at +0xe0 is the expected one.
-void RefTracker::VATS_InitVATSActor(TESObjectREFR* candidate)
+void VATS::VATS_InitVATSActor(TESObjectREFR* candidate)
 {
     if (!ref.object && candidate && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(candidate) + 0xe0) == VATSMysteriousStranger_pForm)
         ref.NiPointer_Actor_operator_assign_BGSProcedureRange(candidate);
@@ -1439,14 +1439,14 @@ extern "C" float real_3f800000;
 extern "C" void* InterfaceStrings_QVATSMenu();
 extern "C" bool UI_GetMenuOpen_BSFixedString(void* a, void* b);
 
-struct Cls {
+struct VATS {
     uint8_t unk00[0x40];
-    uint32_t f40;
+    uint32_t eMode;
 };
 
-extern "C" float VATS_GetPlayerDamageTakenMult(Cls* self)
+extern "C" float VATS_GetPlayerDamageTakenMult(VATS* self)
 {
-    if (self->f40 != 0) {
+    if (self->eMode != 0) {
         return fVATSPlayerDamageMult_uValue_str;
     }
     void* rbx = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -1540,8 +1540,8 @@ namespace ns_VATS_QueueAction {
 // src: PC_PDB_2019 0x140fe2070
 // src: reasoned from disassembly
 
-struct Action {
-    long m_uiRefCount;
+struct VATSCommand {
+    long uiRefCount;
 };
 
 struct ActionArray : public BSTArrayHeapAllocator {
@@ -1550,24 +1550,24 @@ struct ActionArray : public BSTArrayHeapAllocator {
 
 class VATS {
 public:
-    void VATS_QueueAction(Action* arCommand);
+    void VATS_QueueAction(VATSCommand* arCommand);
 
     char pad0[0x28];
     ActionArray kActions;
 };
 
-void VATS::VATS_QueueAction(Action* arCommand)
+void VATS::VATS_QueueAction(VATSCommand* arCommand)
 {
     ActionArray* pArray = &kActions;
     uint32_t uiCapacity = pArray->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kFunctor(pArray);
     uint32_t uiIndex = pArray->base.AddUninitialized(kFunctor, uiCapacity, 8);
     if (uiIndex != 0xFFFFFFFF) {
-        Action** ppSlot = static_cast<Action**>(pArray->data) + uiIndex;
+        VATSCommand** ppSlot = static_cast<VATSCommand**>(pArray->data) + uiIndex;
         if (ppSlot) {
             *ppSlot = arCommand;
             if (arCommand)
-                _InterlockedIncrement(&arCommand->m_uiRefCount);
+                _InterlockedIncrement(&arCommand->uiRefCount);
         }
     }
 }
@@ -1595,26 +1595,26 @@ struct Inner {
     Ref* ptr0;
 };
 
-struct Obj {
+struct VATS {
     uint8_t unk00[0x28];
-    Inner* ptr28;
+    Inner* CommandsA_pBuffer;
     uint8_t unk30[8];
-    uint32_t count38;
+    uint32_t CommandsA_iSize;
     uint8_t unk3c[0x94];
     BSSpinLock lock;
 };
 
 extern "C" void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(Ref* p);
 
-bool VATS_GetCurrentAction(Obj* self, Ref** out) {
+bool VATS_GetCurrentAction(VATS* self, Ref** out) {
     LockGuard guard(&self->lock);
     if (*out) {
         Ref* old = *out;
         *out = 0;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(old);
     }
-    if (self->count38) {
-        Ref* p = self->ptr28->ptr0;
+    if (self->CommandsA_iSize) {
+        Ref* p = self->CommandsA_pBuffer->ptr0;
         Ref* cur = *out;
         if (p != cur) {
             if (p) {
@@ -1924,28 +1924,28 @@ public:
 };
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
-struct HandleTargetReference {
+struct Projectile {
     uint8_t unk00[0x20];
     HandleRefObject handleRef;  // 20
 };
 
 // src: reasoned name. An object holding a reference at +0x60.
-struct ReferenceHolder180 {
+struct VATS {
     char unk000[0x60];
-    HandleTargetReference* reference;  // 60
+    Projectile* spLastProjectile;  // 60
 };
 
 // src: reasoned name (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
 // stores it and drops the old one's reference.
-void VATS_SetLastProjectile(ReferenceHolder180* holder, HandleTargetReference* const* source)
+void VATS_SetLastProjectile(VATS* holder, Projectile* const* source)
 {
-    HandleTargetReference* object = *source;
-    HandleTargetReference* old = holder->reference;
+    Projectile* object = *source;
+    Projectile* old = holder->spLastProjectile;
     if (old != object) {
         if (object) {
             _InterlockedIncrement(&object->handleRef.handleRefCount);
         }
-        holder->reference = object;
+        holder->spLastProjectile = object;
         if (old) {
             HandleRefObject* ref = &old->handleRef;
             if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
@@ -2078,25 +2078,25 @@ namespace ns_VATS_GetUpdateMult {
 
 extern Form* TESObjectREFR_pPlayerRefr; // the player
 
-struct Object;
-void VATS_GetPlayerUpdateMult(Object* object, Form* form);
-void VATS_GetTargetUpdateMult(Object* object, Form* form);
+struct VATS;
+void VATS_GetPlayerUpdateMult(VATS* object, Form* form);
+void VATS_GetTargetUpdateMult(VATS* object, Form* form);
 
-struct Object
+struct VATS
 {
     void VATS_GetUpdateMult(Form* form);
 
     uint8_t         unk00[0xa0];
-    Form* target; // 0xa0
+    Form* spStranger; // 0xa0
 };
 
 // Takes the first path for the player or this object's target actor, the second for everything else.
-void Object::VATS_GetUpdateMult(Form* form)
+void VATS::VATS_GetUpdateMult(Form* form)
 {
     if (form)
     {
         Form* actor = form->formType == 0x41 ? form : NULL;
-        if (actor && (actor == TESObjectREFR_pPlayerRefr || (target && actor == target)))
+        if (actor && (actor == TESObjectREFR_pPlayerRefr || (spStranger && actor == spStranger)))
         {
             VATS_GetPlayerUpdateMult(this, form);
             return;
@@ -2161,17 +2161,17 @@ public:
     volatile long refCount;     // 0x08
 };
 
-struct Holder
+struct VATSCommand
 {
     char pad00[0x10];
-    NiRefObject* object;  // 0x10
+    NiRefObject* spAimAtObj;  // 0x10
 
     void Clear() throw()
     {
-        NiRefObject* o = object;
+        NiRefObject* o = spAimAtObj;
         if (o)
         {
-            object = 0;
+            spAimAtObj = 0;
             if (AtomicDecrement(&o->refCount) == 0)
                 o->DeleteThis();
         }
@@ -2200,24 +2200,24 @@ inline void ItemArray::Clear() throw()
     }
 }
 
-struct Queue
+struct VATS
 {
     char pad00[0x28];
     ItemArray items;      // 0x28
     char pad40[0x30];
-    void* pending;                  // 0x70
+    void* pMeleeAttack;                  // 0x70
     char pad78[0x20];
-    void* target;                   // 0x98
+    void* spVATSAttacker;                   // 0x98
     char pada0[0x10];
-    Holder* holderB;      // 0xb0
-    Holder* holderA;      // 0xb8
+    VATSCommand* holderB;      // 0xb0
+    VATSCommand* holderA;      // 0xb8
     char padc0[0x10];
     BSSpinLock lock;                // 0xd0
 
     void VATS_ClearCommandList();
 };
 
-void Queue::VATS_ClearCommandList()
+void VATS::VATS_ClearCommandList()
 {
     ItemPtr first;
     bool hasFirst;
@@ -2231,10 +2231,10 @@ void Queue::VATS_ClearCommandList()
         }
         hasFirst = first.ptr != 0;
     }
-    if (hasFirst && target)
-        VATSUtils_StopCommandAction(first.ptr, target);
-    if (pending)
-        pending = 0;
+    if (hasFirst && spVATSAttacker)
+        VATSUtils_StopCommandAction(first.ptr, spVATSAttacker);
+    if (pMeleeAttack)
+        pMeleeAttack = 0;
     if (holderA)
         holderA->Clear();
     if (holderB)
@@ -2245,69 +2245,69 @@ void Queue::VATS_ClearCommandList()
 
 // @f4 0x140fe3f80
 namespace ns_VATS_GetCurrentCamera {
-struct Inner {
-    void* f00;
-    void* f08;
-    void* f10;
-    void* value;
+struct VATSCameraContext {
+    void* pForceCameraPath;
+    void* pCameraPath;
+    void* pCameraList;
+    void* pCamera;
 };
 
-struct Self {
+struct VATS {
     void* f00; void* f08; void* f10; void* f18; void* f20;
-    void* f28; void* f30; void* f38; void* f40;
-    Inner* inner;
+    void* CommandsA_pBuffer; void* f30; void* f38; void* f40;
+    VATSCameraContext* rCameraContext;
 };
 
 // src: reasoned — returns a pointer held by a sub-object
-void* VATS_GetCurrentCamera(Self* self)
+void* VATS_GetCurrentCamera(VATS* self)
 {
-    return self->inner->value;
+    return self->rCameraContext->pCamera;
 }
 }   // namespace ns_VATS_GetCurrentCamera
 
 // @f4 0x140fe3f90
 namespace ns_VATS_GetCurrentCameraTimer {
-struct Inner
+struct VATSCameraContext
 {
     uint8_t unk00[0x48];
     float value; // 0x48
 };
 
-struct Object
+struct VATS
 {
     float VATS_GetCurrentCameraTimer() const;
 
     uint8_t unk00[0x48];
-    Inner* inner; // 0x48
+    VATSCameraContext* rCameraContext; // 0x48
 };
 
 // Returns the inner object's value.
-float Object::VATS_GetCurrentCameraTimer() const
+float VATS::VATS_GetCurrentCameraTimer() const
 {
-    return inner->value;
+    return rCameraContext->value;
 }
 }   // namespace ns_VATS_GetCurrentCameraTimer
 
 // @f4 0x140fe3fa0
 namespace ns_VATS_GetCurrentCameraMinTimer {
-struct Inner
+struct VATSCameraContext
 {
     uint8_t unk00[0x4C];
     float value; // 0x4C
 };
 
-struct Object
+struct VATS
 {
     float VATS_GetCurrentCameraMinTimer() const;
 
     uint8_t unk00[0x48];
-    Inner* inner; // 0x48
+    VATSCameraContext* rCameraContext; // 0x48
 };
 
 // Returns the inner object's value.
-float Object::VATS_GetCurrentCameraMinTimer() const
+float VATS::VATS_GetCurrentCameraMinTimer() const
 {
-    return inner->value;
+    return rCameraContext->value;
 }
 }   // namespace ns_VATS_GetCurrentCameraMinTimer
 
@@ -2332,7 +2332,7 @@ struct PendingEntry {
 
 // Owner of the pending queue.  The queue is a run of entry pointers with a
 // separate count; the trailing flag is set once an entry has been consumed.
-struct QueueOwner {
+struct VATS {
     PendingEntry** begin() const { return count == 0 ? nullptr : entries; }
     PendingEntry** end() const { return count == 0 ? nullptr : entries + count; }
     bool isConsumed() const { return consumed; }
@@ -2342,19 +2342,19 @@ struct QueueOwner {
     uint32_t count;
     uint32_t r_03c;
     uint64_t r_040; uint64_t r_048; uint64_t r_050; uint64_t r_058;
-    uint64_t r_060; uint64_t r_068; uint64_t r_070; uint64_t r_078;
+    uint64_t spLastProjectile; uint64_t r_068; uint64_t r_070; uint64_t r_078;
     uint64_t r_080; uint64_t r_088; uint64_t r_090; uint64_t r_098;
-    uint64_t r_0a0; uint64_t r_0a8; uint64_t r_0b0; uint64_t r_0b8;
-    uint32_t r_0c0;
-    uint32_t r_0c4;
-    uint8_t r_0c8;
+    uint64_t spStranger; uint64_t r_0a8; uint64_t r_0b0; uint64_t r_0b8;
+    uint32_t fVATSPlaybackTimer;
+    uint32_t fVATSCommandTimer;
+    uint8_t bProjectileNearTarget;
     bool consumed;
 };
 
 bool VATS_IsValidForCritical(PendingEntry* entry);
 
 // Tries to consume the next pending entry, updating the owner's consumed flag.
-bool VATS_ApplyCritical(QueueOwner* owner)
+bool VATS_ApplyCritical(VATS* owner)
 {
     bool wasConsumed = owner->isConsumed();
     if (!owner->consumed) {
@@ -2379,15 +2379,15 @@ bool VATS_ApplyCritical(QueueOwner* owner)
 
 // @f4 0x140fe4d90
 namespace ns_VATS_CreateVATSLight {
-struct Object;
+struct VATS;
 struct Object2;
-struct Object3;
+struct BSLight;
 struct Object4;
 
-struct Object
+struct VATS
 {
     uint8_t pad0[0x78];
-    Object3* m78; // +0x78
+    BSLight* spVATSLight; // +0x78
 };
 
 struct Object2
@@ -2396,11 +2396,11 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct BSLight
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
@@ -2475,9 +2475,9 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* NiPointLight_ctor(void*);
 Object2* ShadowSceneNode_AddLight_NiLight(void*, void*, unsigned char);
 
-void VATS_CreateVATSLight(Object* apArg1)
+void VATS_CreateVATSLight(VATS* apArg1)
 {
-    if (apArg1->m78 == 0)
+    if (apArg1->spVATSLight == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -2495,19 +2495,19 @@ void VATS_CreateVATSLight(Object* apArg1)
             value5 = 0;
         }
         Object2* result4 = (Object2*)(ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, value5, 1));
-        if ((void*)apArg1->m78 != (void*)result4)
+        if ((void*)apArg1->spVATSLight != (void*)result4)
         {
-            Object3* value8 = apArg1->m78;
+            BSLight* value8 = apArg1->spVATSLight;
             if (result4 != 0)
             {
-                void* value7 = apArg1->m78;
+                void* value7 = apArg1->spVATSLight;
                 _InterlockedIncrement((long*)&result4->m8);
-                value8 = (Object3*)value7;
+                value8 = (BSLight*)value7;
             }
-            apArg1->m78 = (Object3*)result4;
+            apArg1->spVATSLight = (BSLight*)result4;
             if (value8 != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&value8->m8);
+                long count0 = _InterlockedDecrement((long*)&value8->m_uiRefCount);
                 if (count0 == 0)
                 {
                     value8->vf1();
@@ -3317,35 +3317,35 @@ struct ReferenceCount
     long count;
 };
 
-struct ObjectReference
+struct Projectile
 {
     uint8_t formData[0x20];
     ReferenceCount references;
 };
-struct ReferenceOwner
+struct VATS
 {
     uint8_t ownerData[0xa8];
-    ObjectReference* reference;
+    Projectile* spPredictionProjectile;
 };
 
-void Projectile_Kill(ObjectReference* reference);
-uint32_t* TESObjectREFR_GetHandle(ObjectReference* reference, uint32_t* handle);
+void Projectile_Kill(Projectile* reference);
+uint32_t* TESObjectREFR_GetHandle(Projectile* reference, uint32_t* handle);
 void DeferredDeleter_Add_BSPointerHandle(const uint32_t* handle);
 
-void VATS_KillPredictionProjectile(ReferenceOwner* owner)
+void VATS_KillPredictionProjectile(VATS* owner)
 {
-    if (owner->reference)
+    if (owner->spPredictionProjectile)
     {
-        Projectile_Kill(owner->reference);
+        Projectile_Kill(owner->spPredictionProjectile);
         {
             uint32_t handle;
-            DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(owner->reference, &handle));
+            DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(owner->spPredictionProjectile, &handle));
         }
 
-        if (owner->reference)
+        if (owner->spPredictionProjectile)
         {
-            ReferenceCount* references = &owner->reference->references;
-            owner->reference = 0;
+            ReferenceCount* references = &owner->spPredictionProjectile->references;
+            owner->spPredictionProjectile = 0;
             if (!(_InterlockedDecrement(&references->count) & 0x3ff))
                 return references->DeleteThis();
         }
@@ -3719,19 +3719,19 @@ EventSource* QVATSCommandSource()
 // @f4 0x140fe73f0
 namespace ns_NotifyModeChange {
 // src: reasoned layout from this function: the pair passed on
-struct IntPairArgument {
-    int32_t first;    // 00
-    int32_t second;   // 04
+struct ModeChange {
+    int32_t eOldMode;    // 00
+    int32_t eNewMode;   // 04
 };
 
 class PairHandler;
 PairHandler* QModeChangeSource();                                          // the handler
-void BSTEventSource_VATSEvents_ModeChange_Notify(PairHandler* handler, IntPairArgument* argument);   // takes the pair
+void BSTEventSource_VATSEvents_ModeChange_Notify(PairHandler* handler, ModeChange* argument);   // takes the pair
 
 // src: the function's name is not known. Passes the two arguments, as a pair, to the handler from QModeChangeSource.
 void NotifyModeChange(int32_t first, int32_t second)
 {
-    IntPairArgument argument = { first, second };
+    ModeChange argument = { first, second };
     BSTEventSource_VATSEvents_ModeChange_Notify(QModeChangeSource(), &argument);
 }
 }   // namespace ns_NotifyModeChange
@@ -4058,30 +4058,30 @@ extern "C" void VATSUtils_WarpAttacker(void** self, void** a, void* b)
 // @f4 0x140fe8410
 namespace ns_VATSUtils_ApplyPathStraightLine {
 struct Arg1;
-struct Type1_0;
+struct TESObjectREFR;
 struct Object;
-class Type3_0;
+class Actor;
 struct Localm18;
 
 struct Arg1
 {
-	Type1_0* p0;
+	TESObjectREFR* p0;
 };
 
-struct Type1_0
+struct TESObjectREFR
 {
 	char pad00[0xd0];
-	float fd0;
-	float fd4;
-	float fd8;
+	float data_Location_x;
+	float data_Location_y;
+	float data_Location_z;
 };
 
 struct Object
 {
-	Type3_0* p0;
+	Actor* p0;
 };
 
-class Type3_0
+class Actor
 {
 
 public:
@@ -4299,9 +4299,9 @@ struct Localm18
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
-unsigned char Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(unsigned __int64, Type3_0*, Type1_0*, float, void*);
-void Actor_SetHeading_TESObjectREFR(Type3_0*, Type1_0*);
-void Actor_SettleActorAtLocation(Type3_0*);
+unsigned char Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(unsigned __int64, Actor*, TESObjectREFR*, float, void*);
+void Actor_SetHeading_TESObjectREFR(Actor*, TESObjectREFR*);
+void Actor_SettleActorAtLocation(Actor*);
 
 void VATSUtils_ApplyPathStraightLine(Object* apThis, Arg1* apArg1, float afArg2)
 {
@@ -4309,14 +4309,14 @@ void VATSUtils_ApplyPathStraightLine(Object* apThis, Arg1* apArg1, float afArg2)
 	unsigned char tESObjectREFR = Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, apThis->p0, apArg1->p0, afArg2, &kLocalm18);
 	if (!(unsigned char)tESObjectREFR)
 	{
-	Type1_0* v0 = apArg1->p0;
-	kLocalm18.f0 = apArg1->p0->fd0;
-	float fd42 = v0->fd4;
+	TESObjectREFR* v0 = apArg1->p0;
+	kLocalm18.f0 = apArg1->p0->data_Location_x;
+	float fd42 = v0->data_Location_y;
 	kLocalm18.f4 = fd42;
-	float fd82 = v0->fd8;
+	float fd82 = v0->data_Location_z;
 	kLocalm18.f8 = fd82;
 	}
-	Type3_0* v3 = apThis->p0;
+	Actor* v3 = apThis->p0;
 	if (v3)
 	{
 	if (apArg1->p0)
@@ -4333,13 +4333,13 @@ void VATSUtils_ApplyPathStraightLine(Object* apThis, Arg1* apArg1, float afArg2)
 namespace ns_VATSUtils_OnINIChange {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
-struct Object;
+struct Setting;
 struct Object2;
 
-struct Object
+struct Setting
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int uValue_i; // +0x8
 };
 
 struct Object2
@@ -4353,11 +4353,11 @@ extern int bVATSCriticalDeathPlayback_uValue_str;
 void TESObjectREFR_Events_RegisterForHit(void*);
 void TESObjectREFR_Events_UnregisterForHit(void*);
 
-void VATSUtils_OnINIChange(Object* apArg1)
+void VATSUtils_OnINIChange(Setting* apArg1)
 {
-    if (apArg1->m8 == bVATSCriticalDeathPlayback_uValue_str)
+    if (apArg1->uValue_i == bVATSCriticalDeathPlayback_uValue_str)
     {
-        if ((*(unsigned char*)&apArg1->m8) != 0)
+        if ((*(unsigned char*)&apArg1->uValue_i) != 0)
         {
             if (BSTSingletonSDMBase_pinstanceS_VATS != 0)
             {
@@ -4439,9 +4439,9 @@ bool VATS_lambda_bbf9dfaf_operator_call(Object3* apArg1, Object* apArg2)
 namespace ns_VATSUtils_CreatePredictionProjectile {
 struct PhysicsWorld;
 struct PhysicsSystem;
-struct CollisionObject;
+struct bhkNPCollisionObject;
 class ProjectileLaunchData;
-struct PhysicsSystemData;
+struct hknpPhysicsSystemData;
 class Projectile;
 template <class T> class NiPointer;
 
@@ -4459,11 +4459,11 @@ extern Projectile* ArrowProjectile_ctor_ProjectileLaunchData(void* storage, cons
 extern Projectile* BeamProjectile_ctor(void* storage, const ProjectileLaunchData* setup);
 extern Projectile* MissileProjectile_ctor_ProjectileLaunchData(void* storage, const ProjectileLaunchData* setup);
 extern NiPointer<Projectile>* NiPointer_Projectile_operator_assign_TESObjectWEAP(NiPointer<Projectile>* pointer, Projectile* projectile);
-extern PhysicsSystemData* hknpPhysicsSystemData_ctor_CellHfCollision(void* storage);
-extern PhysicsSystem* bhkPhysicsSystem_ctor_hknpPhysicsSystemData(void* storage, PhysicsSystemData* data);
-extern CollisionObject* bhkNPCollisionObject_ctor(void* storage, uint32_t flags, PhysicsSystem* system);
+extern hknpPhysicsSystemData* hknpPhysicsSystemData_ctor_CellHfCollision(void* storage);
+extern PhysicsSystem* bhkPhysicsSystem_ctor_hknpPhysicsSystemData(void* storage, hknpPhysicsSystemData* data);
+extern bhkNPCollisionObject* bhkNPCollisionObject_ctor(void* storage, uint32_t flags, PhysicsSystem* system);
 extern uint32_t Projectile_GetCollisionLayer(Projectile* projectile);
-extern void Projectile_SetCollisionController(Projectile* projectile, CollisionObject* collision);
+extern void Projectile_SetCollisionController(Projectile* projectile, bhkNPCollisionObject* collision);
 extern void Projectile_SetPosition(Projectile* projectile, void* launchPosition);
 extern const void* Projectile_GetProjectileBase(Projectile* projectile);
 extern PhysicsWorld* TESObjectCELL_GetbhkWorld(void* worldOwner);
@@ -4629,12 +4629,12 @@ struct __declspec(align(16)) PhysicsBodyInfo {
     unsigned char settings[0x48];
 };
 
-struct PhysicsSystemData : HavokReference {
+struct hknpPhysicsSystemData : HavokReference {
     HavokArray<PhysicsMaterial> materials;
-    HavokArrayStorage motionProperties;
-    HavokArrayStorage motions;
+    HavokArrayStorage m_motionProperties;
+    HavokArrayStorage m_motionCinfos;
     HavokArray<PhysicsBodyInfo> bodies;
-    HavokArrayStorage constraints;
+    HavokArrayStorage m_constraintCinfos;
     HavokArray<HavokReference*> referencedObjects;
 };
 
@@ -4661,11 +4661,11 @@ struct WorldState {
 
 extern WorldState* pPlayer_2;
 
-struct CollisionObject {
+struct bhkNPCollisionObject {
     const uintptr_t* dispatch;
 
     void Attach(void* worldOwner) {
-        typedef void (*AttachToWorld)(CollisionObject*, PhysicsWorld*);
+        typedef void (*AttachToWorld)(bhkNPCollisionObject*, PhysicsWorld*);
         if (worldOwner && TESObjectCELL_GetbhkWorld(worldOwner)) {
             const uintptr_t* methods = dispatch;
             PhysicsWorld* world = TESObjectCELL_GetbhkWorld(worldOwner);
@@ -4729,7 +4729,7 @@ void VATSUtils::CreatePredictionProjectile(BGSProjectile::BGSProjectileFlags aeM
 
         HavokMemoryRouter* router = static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         void* dataStorage = router->Heap().Allocate(0x78);
-        PhysicsSystemData* data = dataStorage ? hknpPhysicsSystemData_ctor_CellHfCollision(dataStorage) : 0;
+        hknpPhysicsSystemData* data = dataStorage ? hknpPhysicsSystemData_ctor_CellHfCollision(dataStorage) : 0;
         PhysicsBodyInfo* bodySlot = data->bodies.EndSlot();
         if (bodySlot)
             hknpBodyCinfo_ctor(bodySlot);
@@ -4765,7 +4765,7 @@ void VATSUtils::CreatePredictionProjectile(BGSProjectile::BGSProjectileFlags aeM
         AllocationContext collisionContext;
         collisionContext.Enter(0x41);
         void* collisionStorage = Allocate(0x30, 0, false);
-        CollisionObject* collision = collisionStorage ? bhkNPCollisionObject_ctor(collisionStorage, 0, system) : 0;
+        bhkNPCollisionObject* collision = collisionStorage ? bhkNPCollisionObject_ctor(collisionStorage, 0, system) : 0;
         Projectile_SetCollisionController(aspProjectile.object, collision);
         collision->Attach(worldOwner);
         collisionContext.Leave();
@@ -5084,18 +5084,18 @@ __int64 VATS_lambda_4d7d0ad2_operator_call(const EquippedItem* arEquippedItem, c
 // @f4 0x140fe9c80
 namespace ns_BSTArray_Add_VATS {
 // A reference-counted object the array keeps pointers to.
-struct ReferencedObject {
-    long referenceCount;
+struct VATSCommand {
+    long uiRefCount;
 };
 
 // The array's element: keeps its object alive for as long as it is stored.
 struct LocalObjectPointer {
-    ReferencedObject* object;
+    VATSCommand* object;
 
-    explicit LocalObjectPointer(ReferencedObject* value) : object(value)
+    explicit LocalObjectPointer(VATSCommand* value) : object(value)
     {
         if (value)
-            _InterlockedIncrement(&value->referenceCount);
+            _InterlockedIncrement(&value->uiRefCount);
     }
 };
 
@@ -5105,7 +5105,7 @@ struct ObjectPointerArray : BSTArrayHeapAllocator {
 };
 
 // Appends an object pointer, growing the block when needed; returns its index, or -1.
-uint32_t BSTArray_Add_VATSCommand(ObjectPointerArray* array, ReferencedObject* object)
+uint32_t BSTArray_Add_VATSCommand(ObjectPointerArray* array, VATSCommand* object)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     uint32_t index = array->base.AddUninitialized(allocator, array->capacity, sizeof(LocalObjectPointer));
@@ -5184,27 +5184,27 @@ unsigned AddUnique<BSPointerHandle<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32>
 
 // @f4 0x140fe9d40
 namespace ns_BSTArray_ConditionalRemove_VATSCommand {
-struct CommandOwner {
-  virtual ~CommandOwner();
+struct NiAVObject {
+  virtual ~NiAVObject();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
 };
-struct CommandAction {
+struct HitData {
   unsigned char data[0x78];
 };
 struct VATSCommand {
   long references;
   unsigned char state[12];
-  CommandOwner *owner;
+  NiAVObject *owner;
   void *context;
-  CommandAction action;
+  HitData action;
   VATSCommand *linkedCommand;
 };
 struct CommandHeap;
 extern CommandHeap MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern void HitData_ClearVATSCommand(CommandAction *);
-extern void HitData_dtor(CommandAction *);
+extern void HitData_ClearVATSCommand(HitData *);
+extern void HitData_dtor(HitData *);
 extern void MemoryManager_UpdateInitState(CommandHeap *, int *);
 extern void MemoryManager_Deallocate(CommandHeap *, void *, bool);
 
@@ -5251,8 +5251,8 @@ void BSTArray_ConditionalRemove_VATSCommand(CommandList *list, CommandVisitor *v
             HitData_ClearVATSCommand(&command->action);
           if (_InterlockedDecrement(&command->references) == 0) {
             HitData_dtor(&command->action);
-            CommandOwner *owner = command->owner;
-            if (owner && _InterlockedDecrement(&owner->references) == 0)
+            NiAVObject *owner = command->owner;
+            if (owner && _InterlockedDecrement(&owner->m_uiRefCount) == 0)
               owner->DeleteThis();
             if (MemoryManager_Instance_uiinitFence != 2)
               MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5280,8 +5280,8 @@ void BSTArray_ConditionalRemove_VATSCommand(CommandList *list, CommandVisitor *v
                 HitData_ClearVATSCommand(&command->action);
               if (_InterlockedDecrement(&command->references) == 0) {
                 HitData_dtor(&command->action);
-                CommandOwner *owner = command->owner;
-                if (owner && _InterlockedDecrement(&owner->references) == 0)
+                NiAVObject *owner = command->owner;
+                if (owner && _InterlockedDecrement(&owner->m_uiRefCount) == 0)
                   owner->DeleteThis();
                 if (MemoryManager_Instance_uiinitFence != 2)
                   MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5481,7 +5481,7 @@ namespace ns_BSTArray_ForEach_lambda_373211b8 {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct VATS;
 struct Object5;
 
 struct Object
@@ -5498,13 +5498,13 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    VATS* m0; // +0x0
 };
 
-struct Object4
+struct VATS
 {
     uint8_t pad0[0xc9];
-    unsigned char mc9; // +0xc9
+    unsigned char bApplyCritical; // +0xc9
 };
 
 struct Object5
@@ -5547,8 +5547,8 @@ int BSTArray_ForEach_lambda_373211b8(Object* apArg1, Object3* apArg2)
         do
         {
             value5 = apArg2->m0;
-            apArg2->m0->mc9 = VATS_IsValidForCritical(cur->m0);
-            if (!((apArg2->m0->mc9 == 0 && (cur->m0->m122 & 2) == 0) && (cur->m0->m122 & 4) == 0))
+            apArg2->m0->bApplyCritical = VATS_IsValidForCritical(cur->m0);
+            if (!((apArg2->m0->bApplyCritical == 0 && (cur->m0->m122 & 2) == 0) && (cur->m0->m122 & 4) == 0))
             {
                 goto L_89;
             }
@@ -5730,11 +5730,11 @@ struct Item
 };
 
 // src: reasoned (the accumulation context)
-struct Total
+struct VATSCalculator
 {
-    void*    subject; // 0x00
+    void*    rTarget; // 0x00
     uint32_t ownerID; // 0x08
-    float    total;   // 0x0C
+    float    fEnemyDamage;   // 0x0C
 };
 
 float HitData_PredictVATSCommandHealthDamage(Item** item);
@@ -5743,7 +5743,7 @@ float Actor_DifficultyLevelAdjustHealthModifier(void* subject, float value);
 // src: reasoned (an array of item pointers: data at 0x00, size at 0x10)
 struct ItemArray
 {
-    int32_t BSTArray_ForEach_VATSCalculator(Total* total);
+    int32_t BSTArray_ForEach_VATSCalculator(VATSCalculator* total);
 
     Item** data; // 0x00
     uint64_t         unk08;
@@ -5751,14 +5751,14 @@ struct ItemArray
 };
 
 // Adds up the weighted values of the items with the context's owner. Always continues.
-int32_t ItemArray::BSTArray_ForEach_VATSCalculator(Total* total)
+int32_t ItemArray::BSTArray_ForEach_VATSCalculator(VATSCalculator* total)
 {
     Item** it = size == 0 ? NULL : data;
     Item** end = size == 0 ? NULL : data + size;
     for (; it != end; ++it)
     {
         if (*it && (*it)->ownerID == total->ownerID)
-            total->total += Actor_DifficultyLevelAdjustHealthModifier(total->subject, HitData_PredictVATSCommandHealthDamage(it));
+            total->fEnemyDamage += Actor_DifficultyLevelAdjustHealthModifier(total->rTarget, HitData_PredictVATSCommandHealthDamage(it));
     }
     return 1;
 }
@@ -5768,26 +5768,26 @@ int32_t ItemArray::BSTArray_ForEach_VATSCalculator(Total* total)
 namespace ns_CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor {
 struct Item;
 
-struct Container {
+struct CombatManager {
     uint8_t pad0[0x10];
-    Item** items;
+    Item** CombatGroups_m_pBase;
     uint8_t pad18[0x2];
-    uint16_t count;
+    uint16_t CombatGroups_m_usSize;
 };
 
 bool CombatGroup_IsTarget(Item* item, void* arg);
 int IdentifyNearestCombatantFunctor_operator_call(void* visitor, Item* item);
 
-int CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor(Container* self, void* visitor, void* arg)
+int CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor(CombatManager* self, void* visitor, void* arg)
 {
     int result = 1;
-    for (uint32_t i = 0; i < self->count; i++)
+    for (uint32_t i = 0; i < self->CombatGroups_m_usSize; i++)
     {
         if (result != 1)
         {
             break;
         }
-        Item* item = self->items[i];
+        Item* item = self->CombatGroups_m_pBase[i];
         if (item && CombatGroup_IsTarget(item, arg))
         {
             result = IdentifyNearestCombatantFunctor_operator_call(visitor, item);
@@ -5805,26 +5805,26 @@ int CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunct
 namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor {
 struct Item;
 
-struct Container {
+struct CombatManager {
     uint8_t pad0[0x10];
-    Item** items;
+    Item** CombatGroups_m_pBase;
     uint8_t pad18[0x2];
-    uint16_t count;
+    uint16_t CombatGroups_m_usSize;
 };
 
 bool CombatGroup_IsTarget(Item* item, void* arg);
 int WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call(void* visitor, Item* item);
 
-int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor(Container* self, void* visitor, void* arg)
+int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor(CombatManager* self, void* visitor, void* arg)
 {
     int result = 1;
-    for (uint32_t i = 0; i < self->count; i++)
+    for (uint32_t i = 0; i < self->CombatGroups_m_usSize; i++)
     {
         if (result != 1)
         {
             break;
         }
-        Item* item = self->items[i];
+        Item* item = self->CombatGroups_m_pBase[i];
         if (item && CombatGroup_IsTarget(item, arg))
         {
             result = WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call(visitor, item);
@@ -5842,26 +5842,26 @@ int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlready
 namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor {
 struct Item;
 
-struct Container {
+struct CombatManager {
     uint8_t pad0[0x10];
-    Item** items;
+    Item** CombatGroups_m_pBase;
     uint8_t pad18[0x2];
-    uint16_t count;
+    uint16_t CombatGroups_m_usSize;
 };
 
 bool CombatGroup_IsTarget(Item* item, void* arg);
 int WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call(void* visitor, Item* item);
 
-int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor(Container* self, void* visitor, void* arg)
+int CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor(CombatManager* self, void* visitor, void* arg)
 {
     int result = 1;
-    for (uint32_t i = 0; i < self->count; i++)
+    for (uint32_t i = 0; i < self->CombatGroups_m_usSize; i++)
     {
         if (result != 1)
         {
             break;
         }
-        Item* item = self->items[i];
+        Item* item = self->CombatGroups_m_pBase[i];
         if (item && CombatGroup_IsTarget(item, arg))
         {
             result = WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call(visitor, item);
@@ -6037,7 +6037,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -6050,7 +6050,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_VATSEvents_ModeChange_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -6089,17 +6089,17 @@ struct WorkArray
     ArraySize size;
 };
 
-struct QueueLock
+struct BSSpinLock
 {
     uint32_t owner;
     volatile uint32_t depth;
 
-    QueueLock() : owner(0), depth(0) {}
+    BSSpinLock() : owner(0), depth(0) {}
 };
 
 struct WorkQueues
 {
-    QueueLock lock;
+    BSSpinLock lock;
     WorkArray pending;
     WorkArray running;
     WorkArray completed;
@@ -6137,46 +6137,46 @@ namespace ns_IdentifyNearestCombatantFunctor_ctor {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* out, void* self);
 
-struct IdentifyNearestCombatantFunctor_ctor_Struct {
-    uint64_t unk00;
-    uint32_t unk08;
+struct IdentifyNearestCombatantFunctor {
+    uint64_t spNearest;
+    uint32_t fNearestDistSq;
     uint32_t unk0c;
 };
 
-extern "C" IdentifyNearestCombatantFunctor_ctor_Struct* IdentifyNearestCombatantFunctor_ctor(IdentifyNearestCombatantFunctor_ctor_Struct* self)
+extern "C" IdentifyNearestCombatantFunctor* IdentifyNearestCombatantFunctor_ctor(IdentifyNearestCombatantFunctor* self)
 {
     uint32_t value = BSUntypedPointerHandle_21_5_hNull;
-    self->unk00 = 0;
+    self->spNearest = 0;
     uint32_t local = value;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&local, self);
-    self->unk08 = 0x4abebc20U;
+    self->fNearestDistSq = 0x4abebc20U;
     return self;
 }
 }   // namespace ns_IdentifyNearestCombatantFunctor_ctor
 
 // @f4 0x140feac70
 namespace ns_VATSCalculator_ctor {
-struct Object;
+struct VATSCalculator;
 
 struct Member8_Object
 {
 	char data[0x4];
 };
 
-struct Object
+struct VATSCalculator
 {
-	unsigned __int64 u0;
-	Member8_Object k8;
-	unsigned int uc;
+	unsigned __int64 rTarget;
+	Member8_Object hTarget;
+	unsigned int fEnemyDamage;
 };
 
 void TESObjectREFR_GetHandle(unsigned __int64, void*);
 
-Object* VATSCalculator_ctor(Object* apThis, unsigned __int64 auiArg1)
+VATSCalculator* VATSCalculator_ctor(VATSCalculator* apThis, unsigned __int64 auiArg1)
 {
-	apThis->u0 = auiArg1;
-	TESObjectREFR_GetHandle(auiArg1, &apThis->k8);
-	apThis->uc = 0;
+	apThis->rTarget = auiArg1;
+	TESObjectREFR_GetHandle(auiArg1, &apThis->hTarget);
+	apThis->fEnemyDamage = 0;
 	return apThis;
 }
 }   // namespace ns_VATSCalculator_ctor
@@ -6203,34 +6203,34 @@ struct VATSCameraContext_ctor_Ptr
 };
 
 // Reasoned: the VATS camera state, reset when VATS ends.
-struct VATSCameraContext_ctor_Camera
+struct VATSCameraContext
 {
-    VATSCameraContext_ctor_Camera* VATSCameraContext_ctor();
+    VATSCameraContext* VATSCameraContext_ctor();
     void VATSCameraContext_ClearContext(); // finishes the reset
 
-    void*   unk00;        // 0x00
+    void*   pForceCameraPath;        // 0x00
     uint8_t unk08[0x30];
     VATSCameraContext_ctor_Ptr target;    // 0x38
     VATSCameraContext_ctor_Ptr secondary; // 0x40
     uint8_t unk48[0x24];
-    uint8_t unk6C;        // 0x6c
-    bool    unk6D;        // 0x6d
+    uint8_t bCalculateHitFrame;        // 0x6c
+    bool    bForce1stPerson;        // 0x6d
     uint8_t unk6E[0x1b];
-    bool    cameraActive; // 0x89
+    bool    bPlayCameraZoomSounds; // 0x89
 };
 
-VATSCameraContext_ctor_Camera* VATSCameraContext_ctor_Camera::VATSCameraContext_ctor()
+VATSCameraContext* VATSCameraContext::VATSCameraContext_ctor()
 {
-    unk00 = NULL;
+    pForceCameraPath = NULL;
     target.ptr = NULL;
     secondary.ptr = NULL;
-    unk6D = false;
-    if (cameraActive)
+    bForce1stPerson = false;
+    if (bPlayCameraZoomSounds)
     {
-        cameraActive = false;
+        bPlayCameraZoomSounds = false;
         UIUtils_PlayMenuSound_char(str_UIVATSCameraOut);
     }
-    unk6C = 0;
+    bCalculateHitFrame = 0;
     target.Reset();
     secondary.Reset();
     VATSCameraContext_ClearContext();
@@ -6437,20 +6437,20 @@ struct CameraNode;
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(CameraNode* node);
 void UIUtils_PlayMenuSound_char(const char* eventName);
 
-struct VATSCamera
+struct VATSCameraContext
 {
     char cameraState[0x38];
-    CameraNode* focusNode;
-    CameraNode* trackingNode;
+    CameraNode* spCameraCommand;
+    CameraNode* spPreviousCommand;
     char trackingState[0x24];
-    bool tracking;
+    bool bCalculateHitFrame;
     char transitionState[0x1c];
-    bool playingExitCue;
+    bool bPlayCameraZoomSounds;
 
     void VATSCameraContext_dtor();
 };
 
-void VATSCameraContext_ClearContext(VATSCamera* camera);
+void VATSCameraContext_ClearContext(VATSCameraContext* camera);
 
 inline void ClearCameraNode(CameraNode*& node)
 {
@@ -6461,20 +6461,20 @@ inline void ClearCameraNode(CameraNode*& node)
     }
 }
 
-void VATSCamera::VATSCameraContext_dtor()
+void VATSCameraContext::VATSCameraContext_dtor()
 {
-    if (playingExitCue)
+    if (bPlayCameraZoomSounds)
     {
-        playingExitCue = false;
+        bPlayCameraZoomSounds = false;
         UIUtils_PlayMenuSound_char("UIVATSCameraOut");
     }
 
-    tracking = false;
-    ClearCameraNode(focusNode);
-    ClearCameraNode(trackingNode);
+    bCalculateHitFrame = false;
+    ClearCameraNode(spCameraCommand);
+    ClearCameraNode(spPreviousCommand);
     VATSCameraContext_ClearContext(this);
-    BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(trackingNode);
-    return BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(focusNode);
+    BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(spPreviousCommand);
+    return BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(spCameraCommand);
 }
 }   // namespace ns_VATSCameraContext_dtor
 
@@ -7093,12 +7093,12 @@ private:
     void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
 };
 
-struct RefCountedHandle
+struct NiAVObject
 {
     virtual void unk00();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct HitData
@@ -7126,7 +7126,7 @@ public:
     long refCount;
     uint32_t eAction;
     uint64_t unk08;
-    RefCountedHandle* handle;
+    NiAVObject* handle;
     uint64_t unk18;
     HitData hitData;
     VATSCommand* self;
@@ -7162,10 +7162,10 @@ void BSTArray<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>, BS
                 {
                     HitData_dtor(&object->hitData);
 
-                    RefCountedHandle* handle = object->handle;
+                    NiAVObject* handle = object->handle;
                     if (handle)
                     {
-                        if (_InterlockedDecrement(&handle->refCount) == 0)
+                        if (_InterlockedDecrement(&handle->m_uiRefCount) == 0)
                             handle->DeleteThis();
                     }
 
@@ -7187,37 +7187,37 @@ extern "C" void UIUtils_PlayMenuSound_char(const char* name);
 extern "C" void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* ptr);
 extern "C" void VATSCameraContext_ClearContext(void* self);
 
-struct Cls {
+struct VATSCameraContext {
     uint8_t unk00[0x38];
-    void* unk38;
-    void* unk40;
+    void* spCameraCommand;
+    void* spPreviousCommand;
     uint8_t unk48[0x24];
-    uint8_t unk6c;
-    uint8_t unk6d;
+    uint8_t bCalculateHitFrame;
+    uint8_t bForce1stPerson;
     uint8_t unk6e[0x1b];
-    uint8_t unk89;
+    uint8_t bPlayCameraZoomSounds;
 };
 
-extern "C" void VATSCameraContext_EndPlayback(Cls* self)
+extern "C" void VATSCameraContext_EndPlayback(VATSCameraContext* self)
 {
-    if (self->unk89 != 0) {
-        self->unk89 = 0;
+    if (self->bPlayCameraZoomSounds != 0) {
+        self->bPlayCameraZoomSounds = 0;
         UIUtils_PlayMenuSound_char("UIVATSCameraOut");
     }
-    self->unk6c = 0;
+    self->bCalculateHitFrame = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    void* p38 = self->unk38;
+    void* p38 = self->spCameraCommand;
     if (p38 != nullptr) {
-        self->unk38 = nullptr;
+        self->spCameraCommand = nullptr;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(p38);
     }
-    void* p40 = self->unk40;
+    void* p40 = self->spPreviousCommand;
     if (p40 != nullptr) {
-        self->unk40 = nullptr;
+        self->spPreviousCommand = nullptr;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(p40);
     }
     VATSCameraContext_ClearContext(self);
-    self->unk6d = 0;
+    self->bForce1stPerson = 0;
 }
 }   // namespace ns_VATSCameraContext_EndPlayback
 
@@ -7284,17 +7284,17 @@ void* VATSCameraContext_GetNextCamera(List* list, void* key)
 
 // @f4 0x140fec370
 namespace ns_BGSCameraShot_GetNoTracer {
-struct Self {
+struct BGSCameraShot {
     void* f00; void* f08; void* f10; void* f18; void* f20;
-    void* f28; void* f30; void* f38; void* f40; void* f48;
+    void* cModel; void* f30; void* f38; void* f40; void* f48;
     void* f50; void* f58; void* f60;
-    int f68;
+    int Data_eTarget;
     unsigned int low : 4;
     unsigned int value : 1;
 };
 
 // src: reasoned - flag bit 4 of the dword at 0x6c
-bool BGSCameraShot_GetNoTracer(Self* self)
+bool BGSCameraShot_GetNoTracer(BGSCameraShot* self)
 {
     return self->value ? true : false;
 }
@@ -8253,26 +8253,26 @@ VatsCameraState* VatsCameraState::Clear() {
 
 // @f4 0x140fed800
 namespace ns_VATSCameraContext_ScaleByInversePlayerMult {
-struct Source
+struct BGSCameraShot
 {
     char pad00[0x70];
-    float base;         // 0x70
+    float Data_fPlayerTimeMult;         // 0x70
     char pad74[4];
-    float scale;        // 0x78
+    float Data_fGlobalTimeMult;        // 0x78
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 
 float VATS_GetPlayerUpdateMult(void* object);
 
-float VATSCameraContext_ScaleByInversePlayerMult(float value, Source* source, bool useGlobal)
+float VATSCameraContext_ScaleByInversePlayerMult(float value, BGSCameraShot* source, bool useGlobal)
 {
     float divisor;
     if (useGlobal)
         divisor = VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS);
     else
-        divisor = source->base;
-    divisor *= source->scale;
+        divisor = source->Data_fPlayerTimeMult;
+    divisor *= source->Data_fGlobalTimeMult;
     if (divisor > 0.0f)
         value /= divisor;
     return value;
@@ -8285,23 +8285,23 @@ extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 
 float VATS_GetPlayerUpdateMult(void* source);
 
-struct ScaleSource
+struct BGSCameraShot
 {
     uint8_t unk00[0x70];
-    float baseScale;
+    float Data_fPlayerTimeMult;
     uint8_t unk74[0x78 - 0x74];
-    float scaleFactor;
+    float Data_fGlobalTimeMult;
 };
 
-float VATSCameraContext_ScaleByPlayerMult(float value, ScaleSource* target, uint8_t useGlobal)
+float VATSCameraContext_ScaleByPlayerMult(float value, BGSCameraShot* target, uint8_t useGlobal)
 {
     float scale;
     if (useGlobal)
         scale = VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS);
     else
-        scale = target->baseScale;
+        scale = target->Data_fPlayerTimeMult;
 
-    scale *= target->scaleFactor;
+    scale *= target->Data_fGlobalTimeMult;
 
     if (scale > 0.0f)
         value *= scale;
@@ -8395,49 +8395,49 @@ void UIUtils_PlayMenuSound_char(const char* name);
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* object);
 void VATSCameraContext_ClearContext(void* self);
 
-struct Created
+struct ImageSpaceModifierInstanceRB
 {
     char pad00[0x24];
     uint32_t flags;             // 0x24
 };
 
-Created* ImageSpaceModifierInstanceRB_Trigger(float a, float b, float c, float d, float e, float* size, float f);
+ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB_Trigger(float a, float b, float c, float d, float e, float* size, float f);
 
 struct Handle
 {
     void* object;
     void Reset() { if (object) { void* p = object; object = 0; BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(p); } }
 };
-struct Menu
+struct VATSCameraContext
 {
     char pad00[0x28];
-    Created* created; // 0x28
+    ImageSpaceModifierInstanceRB* pTransitionImagespaceMod; // 0x28
     char pad30[8];
     Handle object38;  // 0x38
     Handle object40;  // 0x40
     char pad48[0x6c - 0x48];
-    uint8_t flag6c;             // 0x6c
+    uint8_t bCalculateHitFrame;             // 0x6c
     char pad6d[0x89 - 0x6d];
-    uint8_t flag89;             // 0x89
+    uint8_t bPlayCameraZoomSounds;             // 0x89
 
     void VATSCameraContext_StartPlayback();
 };
 
-void Menu::VATSCameraContext_StartPlayback()
+void VATSCameraContext::VATSCameraContext_StartPlayback()
 {
-    if (flag89)
+    if (bPlayCameraZoomSounds)
     {
-        flag89 = 0;
+        bPlayCameraZoomSounds = 0;
         UIUtils_PlayMenuSound_char("UIVATSCameraOut");
     }
-    flag6c = 0;
+    bCalculateHitFrame = 0;
     object38.Reset();
     object40.Reset();
     VATSCameraContext_ClearContext(this);
     float size[2] = { 0.5f, 0.5f };
-    created = ImageSpaceModifierInstanceRB_Trigger(0.0f, fVATSCamTransRBRampup_uValue_str, fVATSCamTransRBStart_uValue_str, fVATSCamTransRBRampDown_uValue_str, fVATSCamTransRBDownStart_uValue_str, size, 0.0f);
-    if (created)
-        created->flags |= 1;
+    pTransitionImagespaceMod = ImageSpaceModifierInstanceRB_Trigger(0.0f, fVATSCamTransRBRampup_uValue_str, fVATSCamTransRBStart_uValue_str, fVATSCamTransRBRampDown_uValue_str, fVATSCamTransRBDownStart_uValue_str, size, 0.0f);
+    if (pTransitionImagespaceMod)
+        pTransitionImagespaceMod->flags |= 1;
 }
 }   // namespace ns_VATSCameraContext_StartPlayback
 

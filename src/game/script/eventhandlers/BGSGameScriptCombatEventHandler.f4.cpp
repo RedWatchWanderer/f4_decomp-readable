@@ -134,7 +134,7 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-class Unknown {
+class CombatEventHandler {
 public:
     uint64_t unk00;
     uint64_t unk08;
@@ -162,7 +162,7 @@ public:
 };
 
 // Runs the three handler lists in turn, each under its own lock, and stops at the first one that declines.
-bool Unknown::GameScript_CombatEventHandler_SaveGame(Unknown_Arg* arg, void* first, void* second)
+bool CombatEventHandler::GameScript_CombatEventHandler_SaveGame(Unknown_Arg* arg, void* first, void* second)
 {
     ContextScope context(0x12);
     Unknown_Pair pair;
@@ -290,7 +290,7 @@ struct Arguments
 struct Map;
 void GameScript_AddToMapAndCall_HitRegistrationList(Map* map, void** arg3, Arguments* arguments);
 
-struct Owner
+struct CombatEventHandler
 {
     char pad00[0x28];
     BSSpinLock lock;             // 0x28
@@ -300,7 +300,7 @@ struct Owner
 };
 
 // Under the lock (and with the thread-local state set to 0x12), forwards a non-null key and the arguments to the map.
-void Owner::GameScript_CombatEventHandler_RegisterForHitEvent(void** key, void* apObject, void* ahTarget, void* ahCauseFilter, void* apSourceFilter, void* apProjectileFilter, void* aePowerHitFilter, void* aeSneakHitFilter, void* aeBashHitFilter, void* aeBlockHitFilter)
+void CombatEventHandler::GameScript_CombatEventHandler_RegisterForHitEvent(void** key, void* apObject, void* ahTarget, void* ahCauseFilter, void* apSourceFilter, void* apProjectileFilter, void* aePowerHitFilter, void* aeSneakHitFilter, void* aeBashHitFilter, void* aeBlockHitFilter)
 {
     if (*key)
     {
@@ -573,7 +573,7 @@ struct BSAutoLock
 };
 
 
-class Source
+class IVirtualMachine
 {
 public:
     virtual void v00();
@@ -633,19 +633,19 @@ public:
 struct Table;
 void GameScript_UnregisterForAllEvents_MagicEffectApplyRegistrationList(void** a, void* b, void* c, Table* table) throw();
 
-class Owner
+class CombatEventHandler
 {
 public:
     void GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(void** a, void* b);
 
     char pad00[0x20];
-    Source* source;       // 0x20
+    IVirtualMachine* source;       // 0x20
     char pad28[0x60 - 0x28];
     BSSpinLock lock;                // 0x60
     char table[1];                  // 0x68
 };
 
-void Owner::GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(void** a, void* b)
+void CombatEventHandler::GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(void** a, void* b)
 {
     if (*a)
     {
@@ -705,7 +705,7 @@ public:
     virtual void* GetValue() throw(); // 0x30
 };
 
-class GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Source
+class IVirtualMachine
 {
 public:
     virtual void Unk00();
@@ -770,18 +770,18 @@ struct GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Targe
 void GameScript_UnregisterForAllEvents_RadiationDamageRegistrationList(GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Target* target, void* value, GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Data* data, void* extra) throw();
 
 // Reasoned: under the owner's lock and memory context 0x12, hands the source's data to the target.
-struct GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Owner
+struct CombatEventHandler
 {
     void GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Target* target);
 
     uint8_t               unk00[0x20];
-    GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Source* source; // 0x20
+    IVirtualMachine* source; // 0x20
     uint8_t               unk28[0x70];
     BSSpinLock            lock;   // 0x98
     uint8_t               extra[8]; // 0xa0
 };
 
-void GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Owner::GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Target* target)
+void CombatEventHandler::GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Target* target)
 {
     if (target->object)
     {
@@ -795,7 +795,7 @@ void GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents_Owner::
 
 // @f4 0x1412ebea0
 namespace ns_GameScript_CombatEventHandler_ForceReleaseObject {
-struct Obj {
+struct CombatEventHandler {
     uint64_t unk00[5];
     BSSpinLock lock_28;
     uint64_t unk30;
@@ -824,7 +824,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-void __fastcall GameScript_CombatEventHandler_ForceReleaseObject(Obj* self, void* arg) {
+void __fastcall GameScript_CombatEventHandler_ForceReleaseObject(CombatEventHandler* self, void* arg) {
     {
         LockGuard guard(&self->lock_28);
         void* a = arg;
@@ -2352,7 +2352,7 @@ struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // The magic effect filters of a script event registration.  src: PC_PDB_2019 0x1412edf00 (MagicEffectApplyFilterSet)
-class Unknown_FilterSet {
+class MagicEffectApplyFilterSet {
 public:
     bool GameScript_MagicEffectApplyFilterSet_Load(const BSScript::IVMSaveLoadInterface& __formal, const BSScript::IHandleReaderWriter& aHandleReaderWriter, const BSStorage& aStorage, bool& newFilter);
 
@@ -2362,7 +2362,7 @@ public:
 
 // Reads the filters from a saved game: the count, then for each its handle, effect form and match flag.
 // src: PC_PDB_2019 0x1412edf00 (MagicEffectApplyFilterSet::Load)
-bool Unknown_FilterSet::GameScript_MagicEffectApplyFilterSet_Load(const BSScript::IVMSaveLoadInterface&, const BSScript::IHandleReaderWriter& aHandleReaderWriter, const BSStorage& aStorage, bool&)
+bool MagicEffectApplyFilterSet::GameScript_MagicEffectApplyFilterSet_Load(const BSScript::IVMSaveLoadInterface&, const BSScript::IHandleReaderWriter& aHandleReaderWriter, const BSStorage& aStorage, bool&)
 {
     uint32_t count;
     uint32_t total = 0;
@@ -2516,17 +2516,17 @@ void CombatEventRegistrationDescriber::BGSGameScriptCombatEventHandler_lambda_46
 
 // @f4 0x1412f1330
 namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptCombatEventHandler {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        ObjectTypeInfo* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -2547,7 +2547,7 @@ struct LocalVM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -2655,17 +2655,17 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
 
 // @f4 0x1412f1560
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSProjectile {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        ObjectTypeInfo* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -2686,7 +2686,7 @@ struct LocalVM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -2794,17 +2794,17 @@ Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
 
 // @f4 0x1412f1790
 namespace ns_BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        ObjectTypeInfo* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -2825,7 +2825,7 @@ struct LocalVM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();

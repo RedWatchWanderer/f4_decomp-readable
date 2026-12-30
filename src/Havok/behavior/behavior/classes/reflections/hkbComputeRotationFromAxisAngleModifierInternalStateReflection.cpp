@@ -50,16 +50,16 @@ void* getVtablehkbComputeRotationFromAxisAngleModifierInternalState()
 
 // @f4 0x141de1420
 namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbComputeRotationFromAxisAngleModifierInternalState;
 
-struct Object
+struct hkbComputeRotationFromAxisAngleModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbComputeRotationFromAxisAngleModifierInternalState_vftable[];
 
-Object* hkbComputeRotationFromAxisAngleModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbComputeRotationFromAxisAngleModifierInternalState* hkbComputeRotationFromAxisAngleModifierInternalState_ctor_hkFinishLoadedObjectFlag(hkbComputeRotationFromAxisAngleModifierInternalState* apArg1)
 {
     apArg1->m0 = hkbComputeRotationFromAxisAngleModifierInternalState_vftable;
     return apArg1;
@@ -68,16 +68,16 @@ Object* hkbComputeRotationFromAxisAngleModifierInternalState_ctor_hkFinishLoaded
 
 // @f4 0x141de1430
 namespace ns_hkbComputeRotationFromAxisAngleModifierInternalState_dtor {
-struct Object;
+struct hkbComputeRotationFromAxisAngleModifierInternalState;
 
-struct Object
+struct hkbComputeRotationFromAxisAngleModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbComputeRotationFromAxisAngleModifierInternalState_dtor(Object* apArg1)
+void* hkbComputeRotationFromAxisAngleModifierInternalState_dtor(hkbComputeRotationFromAxisAngleModifierInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

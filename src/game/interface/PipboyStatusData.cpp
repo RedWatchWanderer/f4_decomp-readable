@@ -574,20 +574,20 @@ void PipboyObject_AddMember(PipboyObject* object, BSFixedString* name, PipboyArr
 void PipboyArray_CreateElement_unsigned_int(PipboyArray* array, uint32_t value);
 
 // The block of a BSScrapArray.
-struct ScrapArrayAllocator
+struct BSScrapArrayAllocator
 {
-    void*     heap;
-    uint32_t* data;              // +0x08
-    uint32_t  capacity;          // +0x10
+    void*     pScrapHeap;
+    uint32_t* pBuffer;              // +0x08
+    uint32_t  uiAllocSize;          // +0x10
 };
 
-struct ScrapArray : ScrapArrayAllocator, BSTArrayBase
+struct ScrapArray : BSScrapArrayAllocator, BSTArrayBase
 {
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSScrapArrayAllocator_Deallocate(ScrapArrayAllocator* allocator);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
 void PipboyStatusDataUtils_GetMinigameHolotapeFormIDs(ScrapArray* array);
 
 class PipboyStatusData : public PipboyDataBase, public StatusSink98, public StatusSinkA0, public StatusSinkA8,
@@ -640,14 +640,14 @@ void PipboyStatusData::Populate(bool full)
         PipboyObject_AddMember(parent, &PipboyStatusData_MinigameFormIdArrayKeySC, array);
 
         ScrapArray list;
-        list.heap = 0;
-        list.data = 0;
-        list.capacity = 0;
+        list.pScrapHeap = 0;
+        list.pBuffer = 0;
+        list.uiAllocSize = 0;
         BSTArrayBase_ctor(&list);
         PipboyStatusDataUtils_GetMinigameHolotapeFormIDs(&list);
         for (uint32_t i = 0; i < list.size; ++i)
-            PipboyArray_CreateElement_unsigned_int(array, list.data[i]);
-        if (list.data) {
+            PipboyArray_CreateElement_unsigned_int(array, list.pBuffer[i]);
+        if (list.pBuffer) {
             BSScrapArrayAllocator_Deallocate(&list);
             list.size = 0;
         }
@@ -801,7 +801,7 @@ struct Listener;
 struct Registry;
 struct Player;
 
-struct Owner {
+struct PipboyStatusData {
     uint8_t unk00[0x98];
     uint64_t unk98;
     uint64_t unka0;
@@ -829,7 +829,7 @@ void LoadingStatusChanged_UnregisterForEvent(uint64_t* slot);
 void VATSEvents_UnregisterForModeChange(uint64_t* slot);
 void BSInputEnableManager_UnregisterForUserEventEnabled(void* registry, uint64_t* slot);
 
-void PipboyStatusData_DoClearSink(Owner* owner)
+void PipboyStatusData_DoClearSink(PipboyStatusData* owner)
 {
     PlayerLifeStateChanged_UnregisterSink(owner ? &owner->unk98 : 0);
     PlayerInDialogueChanged_UnregisterSink(owner ? &owner->unka0 : 0);
@@ -1469,23 +1469,23 @@ extern "C" void* PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(void* self
 extern "C" void PipboyStatusData_UpdateMenuOpened(void* self);
 extern "C" void* PipboyStatusData_IsInVatsKeySC;
 
-struct Cls {
+struct PipboyStatusData {
     uint8_t unk00[0x28];
-    void* f28;
+    void* pPendingRegistersA_pBuffer;
 };
 
-struct Key {
-    void* f00;
-    uint8_t f08;
+struct MenuOpenCloseEvent {
+    void* MenuName;
+    uint8_t bOpening;
 };
 
-extern "C" int PipboyStatusData_ProcessEvent_MenuOpenCloseEvent(Cls* self, Key* key)
+extern "C" int PipboyStatusData_ProcessEvent_MenuOpenCloseEvent(PipboyStatusData* self, MenuOpenCloseEvent* key)
 {
     void* p = InterfaceStrings_QVATSMenu();
     void* v = *reinterpret_cast<void**>(p);
-    if (key->f00 == v) {
-        uint8_t b = key->f08;
-        void* obj = PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(self->f28, &PipboyStatusData_IsInVatsKeySC);
+    if (key->MenuName == v) {
+        uint8_t b = key->bOpening;
+        void* obj = PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(self->pPendingRegistersA_pBuffer, &PipboyStatusData_IsInVatsKeySC);
         if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x18) != b) {
             void** vt = *reinterpret_cast<void***>(obj);
             *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x18) = b;
@@ -1966,27 +1966,27 @@ struct PipboyObject
     MemberEntry* entries;         // 0x40
 };
 
-struct StatusEvent
+struct UserEventEnabledEvent
 {
-    uint32_t flags;
+    uint32_t iNewUserEventFlag;
 };
 
 // src: RTTI (class name; event sink at virtual slot 1)
 class PipboyStatusData
 {
 public:
-    int ProcessEvent(const StatusEvent& event);
+    int ProcessEvent(const UserEventEnabledEvent& event);
 
     void* vtable;                           // 0x00
     PipboyObject* object;         // 0x08
 };
 
 // Mirrors the two status flags of the event into the Pipboy data object.
-int PipboyStatusData::ProcessEvent(const StatusEvent& event)
+int PipboyStatusData::ProcessEvent(const UserEventEnabledEvent& event)
 {
-    uint32_t flags = event.flags;
+    uint32_t flags = event.iNewUserEventFlag;
     *static_cast<PipboyBool*>(object->GetMember(PipboyStatusData_IsPlayerMovementLockedSC)) = (~flags & 1) != 0;
-    flags = event.flags;
+    flags = event.iNewUserEventFlag;
     *static_cast<PipboyBool*>(object->GetMember(PipboyStatusData_IsPlayerPipboyLockedSC)) = (~(flags >> 8) & 1) != 0;
     return 0;
 }
@@ -3093,7 +3093,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3104,7 +3104,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_bf5eea74(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_bf5eea74(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(items, argument);
@@ -3159,7 +3159,7 @@ struct ContainerObject
 };
 
 // One stack of an inventory item.
-struct InventoryStack
+struct Stack
 {
     void SetCount(uint32_t auiCount) { uiCount = auiCount; }
 
@@ -3167,7 +3167,7 @@ struct InventoryStack
     uint32_t uiCount;
 };
 
-struct InventoryItem
+struct BGSInventoryItem
 {
     void Set(TESBoundObject* apObject, uint32_t auiCount)
     {
@@ -3177,7 +3177,7 @@ struct InventoryItem
     }
 
     TESBoundObject* pObject;
-    InventoryStack* pStackData;
+    Stack* pStackData;
 };
 
 inline bool IsOtherAvailableObject(const TESBoundObject* apObject, uint32_t auiValue)
@@ -3189,7 +3189,7 @@ inline bool IsOtherAvailableObject(const TESBoundObject* apObject, uint32_t auiV
 // Stops at the first item that is available at the captured value and is not the excluded object.
 struct FindAvailableItemFunctor
 {
-    BSContainer::ForEachResult operator()(InventoryItem& arItem) const
+    BSContainer::ForEachResult operator()(BGSInventoryItem& arItem) const
     {
         const TESBoundObject* pObject = arItem.pObject;
         if (IsOtherAvailableObject(pObject, *pValue))
@@ -3214,7 +3214,7 @@ struct ContainerObjectFunctor
         return (*pItemFunctor)(*pItem);
     }
 
-    InventoryItem* pItem;
+    BGSInventoryItem* pItem;
     const FindAvailableItemFunctor* pItemFunctor;
 };
 

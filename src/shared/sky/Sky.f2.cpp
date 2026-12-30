@@ -27,10 +27,10 @@ class BF20SoundObject;
 class BF20AudioManager;
 
 // A sound handle as this code uses it: the sound object at +0x10 and its state at +0x18.
-struct BF20SoundHandle {
+struct SkySound {
     char unk00[0x10];             // 00
-    BF20SoundObject* object;      // 10
-    uint32_t state;               // 18
+    BF20SoundObject* pSoundForm;      // 10
+    uint32_t eSoundType;               // 18
 };
 
 // The settings that can silence sounds: a count at +0x1E0.
@@ -42,27 +42,27 @@ struct BF20SoundSettings {
 extern BF20SoundSettings* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;  // the sound settings
 extern bool TES_bLoadingMenuOpen;                // whether sounds are off
 
-bool BSSoundHandle_IsValid(BF20SoundHandle* handle);                     // whether the handle's sound is ready
+bool BSSoundHandle_IsValid(SkySound* handle);                     // whether the handle's sound is ready
 BF20AudioManager* BSAudioManager_QInstance();                               // the audio manager
-void BSAudioManager_GetSoundHandle(BF20AudioManager* manager, BF20SoundHandle* handle, void* source, float delay, uint32_t flags,
+void BSAudioManager_GetSoundHandle(BF20AudioManager* manager, SkySound* handle, void* source, float delay, uint32_t flags,
                    void* unk);                                   // starts the sound
-bool SkySound_HandleCheckTime(BF20SoundHandle* handle, uint32_t timeout);   // waits for the sound
-bool BSSoundHandle_IsPlaying(BF20SoundHandle* handle);                     // whether the sound is playing
-void BSSoundHandle_Play(BF20SoundHandle* handle);                     // plays the sound
-float BSSoundHandle_GetVolume(BF20SoundHandle* handle);                    // the sound's volume
-void BSSoundHandle_SetVolume(BF20SoundHandle* handle, float volume);       // sets the sound's volume
+bool SkySound_HandleCheckTime(SkySound* handle, uint32_t timeout);   // waits for the sound
+bool BSSoundHandle_IsPlaying(SkySound* handle);                     // whether the sound is playing
+void BSSoundHandle_Play(SkySound* handle);                     // plays the sound
+float BSSoundHandle_GetVolume(SkySound* handle);                    // the sound's volume
+void BSSoundHandle_SetVolume(SkySound* handle, float volume);       // sets the sound's volume
 
 // src: reasoned name (plays a sound at a volume; the real name is not known yet).
 // Unless sounds are muted or off: makes sure the handle's sound is started and playing, then sets its volume when it
 // differs by more than 0.01.
-void SkySound_Play(BF20SoundHandle* handle, float volume)
+void SkySound_Play(SkySound* handle, float volume)
 {
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->muteCount > 0 || TES_bLoadingMenuOpen) {
         return;
     }
-    const bool notReady = handle->state != 3;
-    if (handle->object && !BSSoundHandle_IsValid(handle)) {
-        void* source = handle->object ? reinterpret_cast<char*>(handle->object) + 0x20 : NULL;
+    const bool notReady = handle->eSoundType != 3;
+    if (handle->pSoundForm && !BSSoundHandle_IsValid(handle)) {
+        void* source = handle->pSoundForm ? reinterpret_cast<char*>(handle->pSoundForm) + 0x20 : NULL;
         const uint32_t flags = notReady ? 0x800 : 0;
         BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), handle, source, 0.0f, flags, NULL);
     }
@@ -599,15 +599,15 @@ struct Block512 {
     Block64 b0, b1, b2, b3, b4, b5, b6, b7;
 };
 
-struct ClimateWeatherList {
-    uint64_t unk00;
+struct TESWeatherList {
+    uint64_t m_item;
 };
 
 struct TESClimate {
     Block64 unk00;
     uint64_t mNightSky_pAddonsA;
     uint64_t unk48;
-    ClimateWeatherList weatherList;
+    TESWeatherList weatherList;
 };
 
 struct TESWeather {
@@ -716,8 +716,8 @@ extern void TESRegion_SetCurrentWeather(TESRegion* region, TESWeather* weather);
 extern TESWeather* TESRegion_SelectWeather(TESRegion* region);
 extern bool TESRegion_UsesWeather(TESRegion* region, TESWeather* weather);
 extern TESRegion* TESObjectCELL_GetSkyRegion(void* holder);
-extern TESWeather* TESWeatherList_GetRandomWeather(ClimateWeatherList* list);
-extern bool TESWeatherList_UsesWeather(ClimateWeatherList* list, TESWeather* weather);
+extern TESWeather* TESWeatherList_GetRandomWeather(TESWeatherList* list);
+extern bool TESWeatherList_UsesWeather(TESWeatherList* list, TESWeather* weather);
 extern void Clouds_ClearTransTextures(void* clouds);
 extern void Precipitation_ToggleRainOcclusion();
 extern void Precipitation_FlushAll(void* precipitation);
@@ -1247,7 +1247,7 @@ void Sky::UpdateFog() {
 
 // @f4 0x140650190
 namespace ns_Sky_UpdateWind {
-struct WeatherWind {
+struct TESWeather {
   unsigned char weatherData[0xa6c];
   unsigned char speed;
   unsigned char weatherSettings[0x10];
@@ -1255,7 +1255,7 @@ struct WeatherWind {
 };
 struct Sky {
   unsigned char sceneAndClimate[0x48];
-  WeatherWind *currentWeather, *lastWeather;
+  TESWeather *currentWeather, *lastWeather;
   unsigned char skyLighting[0x31c - 0x58];
   float windSpeed, windAngle, windTurbulence;
   float fogDistances[8], fogHeight, fogPower, fogClamp, fogHighDensityScale;
@@ -2238,51 +2238,51 @@ struct TESWeather {
   char visualSettings[0xdb8 - 0xa7d];
   MagicItem *spell;
 };
-struct Controller;
-struct Effect;
+struct SkyEffectController;
+struct ReferenceEffect;
 struct EffectMethods {
-  void (*destroy)(Effect *);
-  void (*deleteThis)(Effect *);
+  void (*destroy)(ReferenceEffect *);
+  void (*deleteThis)(ReferenceEffect *);
   void *entries[42];
-  Effect *(*asModel)(Effect *);
-  void (*setActive)(Effect *, bool);
+  ReferenceEffect *(*asModel)(ReferenceEffect *);
+  void (*setActive)(ReferenceEffect *, bool);
 };
-struct Effect {
+struct ReferenceEffect {
   EffectMethods *methods;
-  long refCount;
+  long m_uiRefCount;
   char state[0x24];
-  Controller *controller;
+  SkyEffectController *pController;
   void release() {
-    const unsigned newCount = _InterlockedDecrement(&refCount);
+    const unsigned newCount = _InterlockedDecrement(&m_uiRefCount);
     if (newCount == 0)
       methods->deleteThis(this);
   }
 };
 struct EffectPtr {
-  Effect *p;
+  ReferenceEffect *p;
   void clear() {
     if (p) {
-      Effect *old = p;
+      ReferenceEffect *old = p;
       p = 0;
       old->release();
     }
   }
   void set(const EffectPtr &rhs) {
-    Effect *old = p;
-    Effect *value = rhs.p;
+    ReferenceEffect *old = p;
+    ReferenceEffect *value = rhs.p;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(&value->m_uiRefCount);
       p = value;
       if (old)
         old->release();
     }
   }
 };
-struct Controller {
+struct SkyEffectController {
   struct Methods {
     void *entries[12];
-    void *(*getEffect)(Controller *);
+    void *(*getEffect)(SkyEffectController *);
   } *methods;
 };
 class Player {
@@ -2301,9 +2301,9 @@ struct ActorHandle {
   ActorHandle(const ActorHandle &h) : value(h.value) {}
 };
 extern bool MagicTarget_Dispel_BSPointerHandle(void *, const MagicItem *, ActorHandle, void *);
-extern void ReferenceEffect_InstantiateHitEffects(Controller &, BSSimpleList<Effect *> *);
-extern void *NiPointer_ReferenceEffect_operator_assign_Sky_2(EffectPtr *, Effect *);
-extern void BSSimpleList_ReferenceEffect_dtor(BSSimpleList<Effect *> *);
+extern void ReferenceEffect_InstantiateHitEffects(SkyEffectController &, BSSimpleList<ReferenceEffect *> *);
+extern void *NiPointer_ReferenceEffect_operator_assign_Sky_2(EffectPtr *, ReferenceEffect *);
+extern void BSSimpleList_ReferenceEffect_dtor(BSSimpleList<ReferenceEffect *> *);
 struct Sky {
   char skyState[0x48];
   TESWeather *pCurrentWeather, *pLastWeather;
@@ -2315,7 +2315,7 @@ struct Sky {
   unsigned uiFlags;
   char extraState[0x420 - 0x398];
   EffectPtr spCurrentReferenceEffect, spLastReferenceEffect;
-  Controller EffectController;
+  SkyEffectController EffectController;
   void UpdateEffects();
 };
 // src: PC_PDB_2019 0x140655280
@@ -2324,7 +2324,7 @@ void Sky::UpdateEffects() {
     return;
   if ((uiFlags & 3) > 0) {
     if (spLastReferenceEffect.p) {
-      spLastReferenceEffect.p->controller = 0;
+      spLastReferenceEffect.p->pController = 0;
       spLastReferenceEffect.clear();
     }
     spLastReferenceEffect.set(spCurrentReferenceEffect);
@@ -2344,7 +2344,7 @@ void Sky::UpdateEffects() {
   if (!spCurrentReferenceEffect.p && pCurrentWeather &&
       EffectController.methods->getEffect(&EffectController) &&
       pCurrentWeather->fadeIn * (1.f / 255.f) <= fCurrentWeatherPct) {
-    BSSimpleList<Effect *> TmpList;
+    BSSimpleList<ReferenceEffect *> TmpList;
     TmpList.m_item = 0;
     TmpList.m_pkNext = 0;
     ReferenceEffect_InstantiateHitEffects(EffectController, &TmpList);
@@ -2354,17 +2354,17 @@ void Sky::UpdateEffects() {
   if (spLastReferenceEffect.p &&
       (pLastWeather ? pLastWeather->fadeOut * (1.f / 255.f) : -1.f) <=
           fCurrentWeatherPct) {
-    spLastReferenceEffect.p->controller = 0;
+    spLastReferenceEffect.p->pController = 0;
     spLastReferenceEffect.clear();
   }
   if (spCurrentReferenceEffect.p) {
-    Effect *model = spCurrentReferenceEffect.p->methods->asModel(
+    ReferenceEffect *model = spCurrentReferenceEffect.p->methods->asModel(
         spCurrentReferenceEffect.p);
     if (model)
       model->methods->setActive(model, !Sky_EffectsEnabled);
   }
   if (spLastReferenceEffect.p) {
-    Effect *model =
+    ReferenceEffect *model =
         spLastReferenceEffect.p->methods->asModel(spLastReferenceEffect.p);
     if (model)
       model->methods->setActive(model, !Sky_EffectsEnabled);
@@ -2875,14 +2875,14 @@ struct HourWindow {
     float endHour;     // 0x04
 };
 
-struct ScheduledObject {
+struct Sky {
     const HourWindow& GetWindow() const { return *reinterpret_cast<const HourWindow*>(reinterpret_cast<const uint8_t*>(this) + 0x358); }
 
     float Sky_GetCurrentWeatherTimeElapsed() const;
 };
 
 // Hours from the end hour to the start hour, wrapping past midnight.
-float ScheduledObject::Sky_GetCurrentWeatherTimeElapsed() const
+float Sky::Sky_GetCurrentWeatherTimeElapsed() const
 {
     const HourWindow& window = GetWindow();
     float wrap = window.startHour < window.endHour ? real_41c00000 : 0.0f;
@@ -3014,11 +3014,11 @@ struct ColorRGB {
     float red, green, blue;
 };
 
-struct ColorLab {
+struct NiColor {
     float lightness, a, b;
 };
 
-void ColorRGBtoCIELab(const ColorRGB& rgb, ColorLab& lab) {
+void ColorRGBtoCIELab(const ColorRGB& rgb, NiColor& lab) {
     float r = rgb.red;
     float g = rgb.green;
     float b = rgb.blue;
@@ -3048,23 +3048,23 @@ extern float Sky_fDaytimeColorExtension_uValue_str;
 extern float Sky_GetSunriseBegin_fcache;
 extern float Sky_GetBeginSunriseColors_fcache;
 
-struct Source
+struct TESClimate
 {
     char pad[0x80];
     uint8_t value;   // 0x80
 };
 
-struct Owner
+struct Sky
 {
     char pad0[0x40];
-    Source* source;   // 0x40
+    TESClimate* source;   // 0x40
     char pad1[0x394 - 0x48];
     uint32_t flags;             // 0x394
 
     float Sky_GetBeginSunriseColors();
 };
 
-float Owner::Sky_GetBeginSunriseColors()
+float Sky::Sky_GetBeginSunriseColors()
 {
     if (flags & 0x2000)
     {

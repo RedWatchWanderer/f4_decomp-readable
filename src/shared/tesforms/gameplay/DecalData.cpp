@@ -10,32 +10,32 @@
 // @f4 0x1404c48c0
 // src: reasoned name - init of a bounds/limits record, returns the object
 
-struct Set {
-    float minX;      // 0x00
-    float maxX;      // 0x04
-    float minY;      // 0x08
-    float maxY;      // 0x0c
-    float width;     // 0x10
-    float step;      // 0x14
-    float scale;     // 0x18
-    uint8_t  mode;   // 0x1c
-    uint8_t  flags;  // 0x1d
+struct DecalData {
+    float Data_fDecalMinWidth;      // 0x00
+    float Data_fDecalMaxWidth;      // 0x04
+    float Data_fDecalMinHeight;      // 0x08
+    float Data_fDecalMaxHeight;      // 0x0c
+    float Data_fDepth;     // 0x10
+    float Data_fShininess;      // 0x14
+    float Data_fParallaxScale;     // 0x18
+    uint8_t  Data_cParallaxPasses;   // 0x1c
+    uint8_t  Data_cFlags;  // 0x1d
     uint16_t reserved1e;
-    uint32_t handle; // 0x20
+    uint32_t Data_iColor; // 0x20
 };
 
-Set* DecalData_ctor(Set* self)
+DecalData* DecalData_ctor(DecalData* self)
 {
-    self->minY = 8.0f;
-    self->maxY = 32.0f;
-    self->minX = 8.0f;
-    self->maxX = 32.0f;
-    self->mode = 0x48;
-    self->flags = 0;
-    self->scale = 1.0f;
-    self->width = 32.0f;
-    self->step = 4.0f;
-    self->handle = 0xffffffff;
+    self->Data_fDecalMinHeight = 8.0f;
+    self->Data_fDecalMaxHeight = 32.0f;
+    self->Data_fDecalMinWidth = 8.0f;
+    self->Data_fDecalMaxWidth = 32.0f;
+    self->Data_cParallaxPasses = 0x48;
+    self->Data_cFlags = 0;
+    self->Data_fParallaxScale = 1.0f;
+    self->Data_fDepth = 32.0f;
+    self->Data_fShininess = 4.0f;
+    self->Data_iColor = 0xffffffff;
     return self;
 }
 

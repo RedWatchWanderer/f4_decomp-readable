@@ -60,17 +60,17 @@ typedef BSScript::Internal::CachedErrorMessageImpl<char*> ErrorText;
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-struct SaveBuffer {
+struct StreamBuffer {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t* cur;                           // +0x10
 };
 
-class SaveStream;
-int BSStorage_PrepareStreamBuffer(SaveStream* stream, uint32_t size);
-int BSStorage_Write_unsigned_int(SaveStream* stream, uint32_t value);
+class BSStorage;
+int BSStorage_PrepareStreamBuffer(BSStorage* stream, uint32_t size);
+int BSStorage_Write_unsigned_int(BSStorage* stream, uint32_t value);
 
-class SaveStream {
+class BSStorage {
 public:
     virtual void V00();
     virtual void V01();
@@ -79,11 +79,11 @@ public:
     virtual void V04();
     virtual int WriteBytes(uint32_t size, const void* data);
 
-    bool CanBuffer() const { return buffered && buffer; }
+    bool CanBuffer() const { return UseStreamBuffer && buffer; }
     template <class T>
     void Put(const T& value)
     {
-        SaveBuffer* out = buffer;
+        StreamBuffer* out = buffer;
         *(T*)out->cur = value;
         out->cur += sizeof(T);
     }
@@ -99,11 +99,11 @@ public:
         return WriteBytes(sizeof(T), &value) == 0;
     }
     uint64_t unk08;
-    SaveBuffer* buffer;                     // +0x10
-    bool buffered;                          // +0x18
+    StreamBuffer* buffer;                     // +0x10
+    bool UseStreamBuffer;                          // +0x18
 };
 
-class ErrorLog {
+class IVirtualMachine {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
     virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
@@ -135,7 +135,7 @@ public:
 
 extern ObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
-class VMState {
+class IVMSaveLoadInterface {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
     virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
@@ -145,10 +145,10 @@ public:
     virtual void* GetTypeTable();                                    // +0x98
 };
 
-struct ScriptType {
+struct ObjectTypeInfo {
     void* unk00;
     void* unk08;
-    BSFixedString name;                     // +0x10
+    BSFixedString sName;                     // +0x10
 };
 
 struct ScriptVariable {
@@ -156,10 +156,10 @@ struct ScriptVariable {
     void* unk08;
 };
 
-bool BSScript_Internal_WritableStringTable_WriteString(void* table, SaveStream* stream, void* typeRef);
-uint32_t BSScript_ObjectTypeInfo_GetVariableCount(ScriptType* type);
-void BSScript_ObjectTypeInfo_GetNameForVariable(ScriptType* type, BSFixedString* name, uint32_t index);
-bool BSScript_Variable_WriteVariable(ScriptVariable* variable, SaveStream* stream, VMState* vm);
+bool BSScript_Internal_WritableStringTable_WriteString(void* table, BSStorage* stream, void* typeRef);
+uint32_t BSScript_ObjectTypeInfo_GetVariableCount(ObjectTypeInfo* type);
+void BSScript_ObjectTypeInfo_GetNameForVariable(ObjectTypeInfo* type, BSFixedString* name, uint32_t index);
+bool BSScript_Variable_WriteVariable(ScriptVariable* variable, BSStorage* stream, IVMSaveLoadInterface* vm);
 
 extern "C" const char str_Failed_to_write_basic_script_data_for_s[];
 extern "C" const char str_Failed_to_write_variable_s_on_script_s_a[];
@@ -167,7 +167,7 @@ extern "C" const char str_unknown_variable[];
 
 class ScriptObject {
 public:
-    bool BSScript_Object_SaveObject(SaveStream* stream, VMState* vm, ErrorLog* log);
+    bool BSScript_Object_SaveObject(BSStorage* stream, IVMSaveLoadInterface* vm, IVirtualMachine* log);
     uint8_t PackFlags(const void* bound) const
     {
         uint32_t bits = flags;
@@ -187,7 +187,7 @@ public:
 
     uint32_t flags;                         // +0x00
     uint32_t unk04;
-    ScriptType* type;                       // +0x08
+    ObjectTypeInfo* type;                       // +0x08
     void* typeRef;                          // +0x10
     union {
         uint64_t boundBits;                 // +0x18: bound data pointer, low bit a flag
@@ -203,7 +203,7 @@ struct BoundObject {
     uint32_t id80;
 };
 
-bool ScriptObject::BSScript_Object_SaveObject(SaveStream* stream, VMState* vm, ErrorLog* log)
+bool ScriptObject::BSScript_Object_SaveObject(BSStorage* stream, IVMSaveLoadInterface* vm, IVirtualMachine* log)
 {
     char buffer[1024];
     uint32_t* bound = (uint32_t*)(boundBits & ~(uint64_t)1);
@@ -216,7 +216,7 @@ bool ScriptObject::BSScript_Object_SaveObject(SaveStream* stream, VMState* vm, E
         {
             CachedString_BSFixedString_ctor typeName;
             BSScript_Object_pHandlePolicy->GetTypeName(handle, &typeName.str);
-            FormatTextBuffer(buffer, 0x400, str_Failed_to_write_basic_script_data_for_s, BSFixedString_QString(&type->name), BSFixedString_QString(&typeName.str));
+            FormatTextBuffer(buffer, 0x400, str_Failed_to_write_basic_script_data_for_s, BSFixedString_QString(&type->sName), BSFixedString_QString(&typeName.str));
             ErrorText error(buffer);
             log->PostError(error, 2);
         }
@@ -233,7 +233,7 @@ bool ScriptObject::BSScript_Object_SaveObject(SaveStream* stream, VMState* vm, E
                 BSScript_Object_pHandlePolicy->GetTypeName(handle, &typeName.str);
                 BSFixedString varName(str_unknown_variable);
                 BSScript_ObjectTypeInfo_GetNameForVariable(type, &varName, i);
-                FormatTextBuffer(buffer, 0x400, str_Failed_to_write_variable_s_on_script_s_a, BSFixedString_QString(&varName), BSFixedString_QString(&type->name), BSFixedString_QString(&typeName.str));
+                FormatTextBuffer(buffer, 0x400, str_Failed_to_write_variable_s_on_script_s_a, BSFixedString_QString(&varName), BSFixedString_QString(&type->sName), BSFixedString_QString(&typeName.str));
                 ErrorText error(buffer);
                 log->PostError(error, 2);
             }

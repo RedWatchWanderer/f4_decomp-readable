@@ -14,7 +14,7 @@
 namespace ns_hkbContext_ctor {
 // Shared object with a 16-bit use count in the low half of its counter word; the high half
 // is nonzero while the object takes part in counting.
-struct CountedShared
+struct hkbPhysicsInterface
 {
     virtual void Unk00();
     virtual void Unk01();
@@ -26,7 +26,7 @@ struct CountedShared
 };
 
 // Adds one to the low 16 bits of the counter word, leaving the high half alone.
-__forceinline void AddUse(CountedShared* object)
+__forceinline void AddUse(hkbPhysicsInterface* object)
 {
     if (object && object->counted) {
         long* word = (long*)&object->useCount;
@@ -38,7 +38,7 @@ __forceinline void AddUse(CountedShared* object)
 }
 
 // Removes one from the low 16 bits; deletes the object when they reach zero.
-__forceinline void ReleaseUse(CountedShared* object)
+__forceinline void ReleaseUse(hkbPhysicsInterface* object)
 {
     if (object && object->counted) {
         long* word = (long*)&object->useCount;
@@ -66,46 +66,46 @@ struct CountedSharedPtr
         return *this;
     }
 
-    CountedShared* object;
+    hkbPhysicsInterface* object;
 };
 
 struct Owner;
-void hkbAttachmentManager_setPhysicsInterface(Owner* owner, CountedShared* object);
+void hkbAttachmentManager_setPhysicsInterface(Owner* owner, hkbPhysicsInterface* object);
 
 // Record with a counted shared object and an owner that is told about it.
-struct LocalRecord
+struct hkbContext
 {
-    LocalRecord* hkbContext_ctor(const LocalRecord& other);
+    hkbContext* hkbContext_ctor(const hkbContext& other);
 
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    bool unk40;
-    uint64_t unk48;
+    uint64_t m_character;
+    uint64_t m_rootBehavior;
+    uint64_t m_behavior;
+    uint64_t m_nodeToIndexMap;
+    uint64_t m_eventQueue;
+    uint64_t m_sharedEventQueue;
+    uint64_t m_generatorOutputListener;
+    uint64_t m_syncVariableSetup;
+    bool m_eventTriggeredTransition;
+    uint64_t m_nodeIdToInternalState;
     CountedSharedPtr shared;  // 50
     Owner* owner;    // 58
 };
 
 // Copy-constructs this record from another: copies the plain fields, takes a use on the
 // shared object and registers it with the owner when there is one.
-LocalRecord* LocalRecord::hkbContext_ctor(const LocalRecord& other)
+hkbContext* hkbContext::hkbContext_ctor(const hkbContext& other)
 {
     shared.object = 0;
-    unk00 = other.unk00;
-    unk08 = other.unk08;
-    unk10 = other.unk10;
-    unk18 = other.unk18;
-    unk20 = other.unk20;
-    unk28 = other.unk28;
-    unk30 = other.unk30;
-    unk38 = other.unk38;
-    unk40 = other.unk40;
-    unk48 = other.unk48;
+    m_character = other.m_character;
+    m_rootBehavior = other.m_rootBehavior;
+    m_behavior = other.m_behavior;
+    m_nodeToIndexMap = other.m_nodeToIndexMap;
+    m_eventQueue = other.m_eventQueue;
+    m_sharedEventQueue = other.m_sharedEventQueue;
+    m_generatorOutputListener = other.m_generatorOutputListener;
+    m_syncVariableSetup = other.m_syncVariableSetup;
+    m_eventTriggeredTransition = other.m_eventTriggeredTransition;
+    m_nodeIdToInternalState = other.m_nodeIdToInternalState;
     shared = other.shared;
     owner = other.owner;
     if (owner) {
@@ -219,20 +219,20 @@ hkbContext::hkbContext(
 
 // @f4 0x1417205b0
 namespace ns_hkbContext_dtor {
-struct RefCounted {
+struct hkbPhysicsInterface {
     void** vtable;
     uint16_t refCount;
     uint16_t unk0a;
 };
 
-struct Object {
+struct hkbContext {
     uint64_t unk00[10];
-    RefCounted* ptr50;
+    hkbPhysicsInterface* m_physicsInterface;
 };
 
-extern "C" void hkbContext_dtor(Object* self)
+extern "C" void hkbContext_dtor(hkbContext* self)
 {
-    RefCounted* p = self->ptr50;
+    hkbPhysicsInterface* p = self->m_physicsInterface;
     if (p != nullptr && p->unk0a != 0) {
         uint32_t oldVal;
         uint32_t newVal;
@@ -243,11 +243,11 @@ extern "C" void hkbContext_dtor(Object* self)
         } while (_InterlockedCompareExchange((long*)&p->refCount, (long)newVal, (long)oldVal) != (long)oldVal);
         if ((uint16_t)newVal == 0) {
             void** vt = p->vtable;
-            typedef void (*Dtor)(RefCounted*);
+            typedef void (*Dtor)(hkbPhysicsInterface*);
             ((Dtor)vt[3])(p);
         }
     }
-    self->ptr50 = nullptr;
+    self->m_physicsInterface = nullptr;
 }
 }   // namespace ns_hkbContext_dtor
 
@@ -270,34 +270,34 @@ uint64_t hkbContext_getPhysicsInterface(uint64_t self)
 // @f4 0x141720650
 namespace ns_hkbContext_getWorldUpWS {
 // src: reasoned layout: the fallback record keeps its value at +0x10
-struct Record {
+struct hkbProjectData {
     void* unk00;  // 00
     void* unk08;  // 08
     char value[8];  // 10
 };
 
-struct Inner {
+struct hkbCharacter {
     char unk00[0x88];
-    Record* fallback;  // 88
+    hkbProjectData* m_projectData;  // 88
     char unk90[0x10];
-    void* primary;               // a0
+    void* m_world;               // a0
 };
 
-struct Handle {
-    Inner* inner;  // 00
+struct hkbContext {
+    hkbCharacter* m_character;  // 00
 };
 
 void* hkbWorld_getUp(void* primary);
 
 // src: reasoned; hkbWorld_getUp on the primary object, or the fallback record's +0x10 value. Name unknown.
-void* hkbContext_getWorldUpWS(const Handle* handle)
+void* hkbContext_getWorldUpWS(const hkbContext* handle)
 {
-    Inner* inner = handle->inner;
-    void* primary = inner->primary;
+    hkbCharacter* inner = handle->m_character;
+    void* primary = inner->m_world;
     if (primary) {
         return hkbWorld_getUp(primary);
     }
-    return inner->fallback->value;
+    return inner->m_projectData->value;
 }
 }   // namespace ns_hkbContext_getWorldUpWS
 
@@ -319,13 +319,13 @@ uint64_t hkbContext_getAttachmentManager(uint64_t self)
 
 // @f4 0x1417206b0
 namespace ns_hkbContext_setPhysicsInterface {
-struct Object;
+struct hkbContext;
 
-struct Object
+struct hkbContext
 {
     uint8_t pad0[0x50];
-    void* m50; // +0x50
-    void* m58; // +0x58
+    void* m_physicsInterface; // +0x50
+    void* m_attachmentManager; // +0x58
 };
 
 
@@ -374,20 +374,20 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbContext_setPhysicsInterface(Object* apArg1, void* apArg2)
+void hkbContext_setPhysicsInterface(hkbContext* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m50 != 0)
+    if (apArg1->m_physicsInterface != 0)
     {
-        HkRemoveReference(apArg1->m50);
+        HkRemoveReference(apArg1->m_physicsInterface);
     }
-    (&apArg1->m50)[0] = apArg2;
-    if (apArg1->m58 != 0)
+    (&apArg1->m_physicsInterface)[0] = apArg2;
+    if (apArg1->m_attachmentManager != 0)
     {
-        hkbAttachmentManager_setPhysicsInterface(apArg1->m58, apArg2);
+        hkbAttachmentManager_setPhysicsInterface(apArg1->m_attachmentManager, apArg2);
     }
 }
 }   // namespace ns_hkbContext_setPhysicsInterface
@@ -612,31 +612,31 @@ void* hkPointerMap_hkbNode_int_hkContainerHeapAllocator_StoreCast_hkbNode(void* 
 
 // @f4 0x141720950
 namespace ns_hkArrayUtil_constructWithCopy_hkbSharedEventQueue_QueueEntry {
-struct Record
+struct QueueEntry
 {
-    uint32_t unknown000;
+    uint32_t m_event_m_id;
     uint8_t unknown004[4];
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint64_t unknown018;
-    uint32_t unknown020;
+    uint64_t m_event_m_payload;
+    uint64_t m_event_m_sender;
+    uint64_t m_character;
+    uint32_t m_characterId;
 };
 
-void hkArrayUtil_constructWithCopy_hkbSharedEventQueue_QueueEntry(Record* buffer, int count, const Record* source)
+void hkArrayUtil_constructWithCopy_hkbSharedEventQueue_QueueEntry(QueueEntry* buffer, int count, const QueueEntry* source)
 {
     int64_t index = count;
     if (count > 0)
     {
-        Record* current = buffer;
+        QueueEntry* current = buffer;
         for (; index != 0; --index)
         {
             if (current != nullptr)
             {
-                current->unknown000 = source->unknown000;
-                current->unknown008 = source->unknown008;
-                current->unknown010 = source->unknown010;
-                current->unknown018 = source->unknown018;
-                current->unknown020 = source->unknown020;
+                current->m_event_m_id = source->m_event_m_id;
+                current->m_event_m_payload = source->m_event_m_payload;
+                current->m_event_m_sender = source->m_event_m_sender;
+                current->m_character = source->m_character;
+                current->m_characterId = source->m_characterId;
             }
             ++current;
         }
@@ -826,30 +826,30 @@ struct Cls {
     uint32_t flags;
 };
 
-struct Elem {
-    uint32_t unk00;
+struct QueueEntry {
+    uint32_t m_event_m_id;
     uint32_t pad04;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
+    uint64_t m_event_m_payload;
+    uint64_t m_event_m_sender;
+    uint64_t m_character;
+    uint32_t m_characterId;
 };
 
-extern "C" void hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack(Cls* self, void* a, Elem* src)
+extern "C" void hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack(Cls* self, void* a, QueueEntry* src)
 {
     uint32_t cap = self->flags & 0x3fffffff;
     if (static_cast<uint32_t>(self->size) == cap) {
         hkArrayUtil_reserveMore(a, self, 0x28);
     }
     int64_t idx = self->size;
-    Elem* dst = reinterpret_cast<Elem*>(
+    QueueEntry* dst = reinterpret_cast<QueueEntry*>(
         static_cast<uint8_t*>(self->data) + (idx + idx * 4) * 8);
     if (dst != nullptr) {
-        dst->unk00 = src->unk00;
-        dst->unk08 = src->unk08;
-        dst->unk10 = src->unk10;
-        dst->unk18 = src->unk18;
-        dst->unk20 = src->unk20;
+        dst->m_event_m_id = src->m_event_m_id;
+        dst->m_event_m_payload = src->m_event_m_payload;
+        dst->m_event_m_sender = src->m_event_m_sender;
+        dst->m_character = src->m_character;
+        dst->m_characterId = src->m_characterId;
     }
     ++self->size;
 }
@@ -862,10 +862,10 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
 extern "C" float hkContainerHeapAllocator_s_alloc;
 
-struct Cls {
-    void* data;
-    int32_t count;
-    uint32_t unk0c;
+struct hkbSharedEventQueue {
+    void* m_queue_m_data;
+    int32_t m_queue_m_size;
+    uint32_t m_queue_m_capacityAndFlags;
     uint8_t cs[0x28];
 };
 
@@ -878,19 +878,19 @@ struct Entry {
     uint32_t unk20;
 };
 
-extern "C" void hkbSharedEventQueue_enqueue(Cls* self, const uint64_t* key, void* value)
+extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uint64_t* key, void* value)
 {
     uint64_t rbp = key[0];
     void* r14 = *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(key) + 8);
     void* r15 = *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(key) + 0x10);
     EnterCriticalSection(self->cs);
-    uint32_t eax = self->unk0c & 0x3fffffffU;
-    if (static_cast<uint32_t>(self->count) == eax) {
+    uint32_t eax = self->m_queue_m_capacityAndFlags & 0x3fffffffU;
+    if (static_cast<uint32_t>(self->m_queue_m_size) == eax) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, self, 0x28);
     }
-    int64_t idx = self->count;
+    int64_t idx = self->m_queue_m_size;
     Entry* entry = reinterpret_cast<Entry*>(
-        reinterpret_cast<uint8_t*>(self->data) + idx * 0x28);
+        reinterpret_cast<uint8_t*>(self->m_queue_m_data) + idx * 0x28);
     if (entry != nullptr) {
         entry->unk00 = static_cast<uint32_t>(rbp);
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 8) = r14;
@@ -898,7 +898,7 @@ extern "C" void hkbSharedEventQueue_enqueue(Cls* self, const uint64_t* key, void
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 0x18) = value;
         entry->unk20 = 0xffffffffU;
     }
-    ++self->count;
+    ++self->m_queue_m_size;
     LeaveCriticalSection(self->cs);
 }
 }   // namespace ns_hkbSharedEventQueue_enqueue
@@ -912,11 +912,11 @@ struct VTable {
     uint32_t (*func20)(void* self, uint32_t value);
 };
 
-struct Object {
+struct hkbSymbolIdMap {
     VTable* vtable;
 };
 
-extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEvent(void* self, uint32_t* value, Object* obj)
+extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEvent(void* self, uint32_t* value, hkbSymbolIdMap* obj)
 {
     if (obj != nullptr) {
         uint32_t result = obj->vtable->func20(obj, *value);
@@ -945,16 +945,16 @@ bool* hkPointerMap_hkbNode_int_hkContainerHeapAllocator_hasKey(Object* object, b
 
 // @f4 0x141720e60
 namespace ns_hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_pushBack {
-struct Entry {
-    uint32_t key;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t value;
+struct QueueEntry {
+    uint32_t m_event_m_id;
+    uint64_t m_event_m_payload;
+    uint64_t m_event_m_sender;
+    uint64_t m_character;
+    uint32_t m_characterId;
 };
 
 struct EntryArray {
-    Entry* items;
+    QueueEntry* items;
     int32_t size;
     uint32_t sizeAndFlags;
 };
@@ -963,19 +963,19 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, EntryArray* array, int32_t itemSize);
 
-void hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_pushBack(EntryArray* array, const Entry* entry)
+void hkArray_hkbSharedEventQueue_QueueEntry_hkContainerHeapAllocator_pushBack(EntryArray* array, const QueueEntry* entry)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x28);
 
-    Entry* slot = &array->items[array->size];
+    QueueEntry* slot = &array->items[array->size];
     if (slot != 0)
     {
-        slot->key = entry->key;
-        slot->unk08 = entry->unk08;
-        slot->unk10 = entry->unk10;
-        slot->unk18 = entry->unk18;
-        slot->value = entry->value;
+        slot->m_event_m_id = entry->m_event_m_id;
+        slot->m_event_m_payload = entry->m_event_m_payload;
+        slot->m_event_m_sender = entry->m_event_m_sender;
+        slot->m_character = entry->m_character;
+        slot->m_characterId = entry->m_characterId;
     }
     ++array->size;
 }

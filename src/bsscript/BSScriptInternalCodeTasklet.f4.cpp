@@ -8372,16 +8372,16 @@ extern int BSFixedString_QEmptyString_local_static_guard;
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*a_function)());
 
-struct ScriptContext
+struct CodeTasklet
 {
 	void* m_unk00;
 	void* m_unk08;
-	void* m_unk10;
+	void* pStack;
 };
 
 struct ScriptOwner
 {
-	ScriptContext* m_context;
+	CodeTasklet* m_context;
 };
 
 void BSScript_FormatError_Stack(void* a_source, const char* a_message, int a_kind, char* a_buffer, int a_bufferSize);
@@ -8410,7 +8410,7 @@ void BooleanComparisonError::BSScript_Internal_CachedErrorMessageImpl_lambda_a13
 	if (m_name.m_data == BSFixedString_QEmptyString_empty.m_data)
 	{
 		char buffer[1024];
-		BSScript_FormatError_Stack(m_owner->m_context->m_unk10, "Boolean values cannot be greater than another", 2, buffer, 1024);
+		BSScript_FormatError_Stack(m_owner->m_context->pStack, "Boolean values cannot be greater than another", 2, buffer, 1024);
 		m_name = buffer;
 	}
 	BSFixedString_operator_assign(a_result, &m_name);
@@ -8457,15 +8457,15 @@ static inline const BSFixedString& EmptyString()
 
 class MessageTable;
 
-struct Messages
+struct CodeTasklet
 {
     uint8_t unknown000[0x10];
-    MessageTable* table;
+    MessageTable* pStack;
 };
 
 struct MessageSource
 {
-    Messages* messages;
+    CodeTasklet* messages;
 };
 
 struct ErrorValue
@@ -8485,7 +8485,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->table, "Array start index must be an integer", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Array start index must be an integer", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -8533,15 +8533,15 @@ static inline const BSFixedString& EmptyString()
 
 class MessageTable;
 
-struct Messages
+struct CodeTasklet
 {
     uint8_t unknown000[0x10];
-    MessageTable* table;
+    MessageTable* pStack;
 };
 
 struct MessageSource
 {
-    Messages* messages;
+    CodeTasklet* messages;
 };
 
 struct ErrorValue
@@ -8561,7 +8561,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->table, "Struct values cannot be greater than another", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Struct values cannot be greater than another", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -8609,15 +8609,15 @@ static inline const BSFixedString& EmptyString()
 
 class MessageTable;
 
-struct Messages
+struct CodeTasklet
 {
     uint8_t unknown000[0x10];
-    MessageTable* table;
+    MessageTable* pStack;
 };
 
 struct MessageSource
 {
-    Messages* messages;
+    CodeTasklet* messages;
 };
 
 struct ErrorValue
@@ -8637,7 +8637,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->table, "Array add count must be an integer", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Array add count must be an integer", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -8685,15 +8685,15 @@ static inline const BSFixedString& EmptyString()
 
 class MessageTable;
 
-struct Messages
+struct CodeTasklet
 {
     uint8_t unknown000[0x10];
-    MessageTable* table;
+    MessageTable* pStack;
 };
 
 struct MessageSource
 {
-    Messages* messages;
+    CodeTasklet* messages;
 };
 
 struct ErrorValue
@@ -8713,7 +8713,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->table, "Variable isn't an array and cannot cleared", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Variable isn't an array and cannot cleared", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -8761,15 +8761,15 @@ static inline const BSFixedString& EmptyString()
 
 class MessageTable;
 
-struct Messages
+struct CodeTasklet
 {
     uint8_t unknown000[0x10];
-    MessageTable* table;
+    MessageTable* pStack;
 };
 
 struct MessageSource
 {
-    Messages* messages;
+    CodeTasklet* messages;
 };
 
 struct ErrorValue
@@ -8789,7 +8789,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->table, "Object values cannot be less than another", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Object values cannot be less than another", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -8837,15 +8837,15 @@ static inline const BSFixedString& EmptyString()
 
 class MessageTable;
 
-struct Messages
+struct CodeTasklet
 {
     uint8_t unknown000[0x10];
-    MessageTable* table;
+    MessageTable* pStack;
 };
 
 struct MessageSource
 {
-    Messages* messages;
+    CodeTasklet* messages;
 };
 
 struct ErrorValue
@@ -8865,7 +8865,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->table, "Cannot access a variable of a None struct", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Cannot access a variable of a None struct", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -8913,15 +8913,15 @@ static inline const BSFixedString& EmptyString()
 
 class MessageTable;
 
-struct Messages
+struct CodeTasklet
 {
     uint8_t unknown000[0x10];
-    MessageTable* table;
+    MessageTable* pStack;
 };
 
 struct MessageSource
 {
-    Messages* messages;
+    CodeTasklet* messages;
 };
 
 struct ErrorValue
@@ -8941,7 +8941,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->table, "Object values cannot be greater than another", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Object values cannot be greater than another", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -8989,15 +8989,15 @@ static inline const BSFixedString& EmptyString()
 
 class MessageTable;
 
-struct Messages
+struct CodeTasklet
 {
     uint8_t unknown000[0x10];
-    MessageTable* table;
+    MessageTable* pStack;
 };
 
 struct MessageSource
 {
-    Messages* messages;
+    CodeTasklet* messages;
 };
 
 struct ErrorValue
@@ -9017,7 +9017,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->table, "Array element index must be an integer", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Array element index must be an integer", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -9065,15 +9065,15 @@ static inline const BSFixedString& EmptyString()
 
 class MessageTable;
 
-struct Messages
+struct CodeTasklet
 {
     uint8_t unknown000[0x10];
-    MessageTable* table;
+    MessageTable* pStack;
 };
 
 struct MessageSource
 {
-    Messages* messages;
+    CodeTasklet* messages;
 };
 
 struct ErrorValue
@@ -9093,7 +9093,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->table, "Struct values cannot be less than another", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Struct values cannot be less than another", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -9141,15 +9141,15 @@ static inline const BSFixedString& EmptyString()
 
 class MessageTable;
 
-struct Messages
+struct CodeTasklet
 {
     uint8_t unknown000[0x10];
-    MessageTable* table;
+    MessageTable* pStack;
 };
 
 struct MessageSource
 {
-    Messages* messages;
+    CodeTasklet* messages;
 };
 
 struct ErrorValue
@@ -9169,7 +9169,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->table, "Variable isn't an array and cannot be added to", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Variable isn't an array and cannot be added to", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -9217,15 +9217,15 @@ static inline const BSFixedString& EmptyString()
 
 class MessageTable;
 
-struct Messages
+struct CodeTasklet
 {
     uint8_t unknown000[0x10];
-    MessageTable* table;
+    MessageTable* pStack;
 };
 
 struct MessageSource
 {
-    Messages* messages;
+    CodeTasklet* messages;
 };
 
 struct ErrorValue
@@ -9245,7 +9245,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->table, "Variable isn't an array and cannot be indexed", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Variable isn't an array and cannot be indexed", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -9293,15 +9293,15 @@ static inline const BSFixedString& EmptyString()
 
 class MessageTable;
 
-struct Messages
+struct CodeTasklet
 {
     uint8_t unknown000[0x10];
-    MessageTable* table;
+    MessageTable* pStack;
 };
 
 struct MessageSource
 {
-    Messages* messages;
+    CodeTasklet* messages;
 };
 
 struct ErrorValue
@@ -9321,7 +9321,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->table, "Cannot compare non-identical types", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Cannot compare non-identical types", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }

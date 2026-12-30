@@ -255,9 +255,9 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct ThreadData
+struct PerThreadErrorCounts
 {
-    ThreadData() throw() : first(0), second(0), third(0) {}
+    PerThreadErrorCounts() throw() : first(0), second(0), third(0) {}
 
     uint32_t first;
     uint32_t second;
@@ -267,7 +267,7 @@ struct ThreadData
 struct Entry
 {
     uint32_t key;                       // 0x00: thread id
-    ThreadData value;         // 0x04
+    PerThreadErrorCounts value;         // 0x04
     Entry* next;              // 0x10: null when the slot is empty
 };
 
@@ -295,7 +295,7 @@ static Entry* Find(Entry* entries, uint32_t capacity, Entry* sentinel,
     return result;
 }
 
-struct Owner
+struct ErrorLogger
 {
     uint32_t BSScript_ErrorLogger_GetThreadErrorCount();
 
@@ -310,10 +310,10 @@ struct Owner
 };
 
 // Under the lock, looks up the current thread's data and returns its second field (0 when absent).
-uint32_t Owner::BSScript_ErrorLogger_GetThreadErrorCount()
+uint32_t ErrorLogger::BSScript_ErrorLogger_GetThreadErrorCount()
 {
     BSAutoLock guard(&lock);
-    ThreadData data;
+    PerThreadErrorCounts data;
     uint32_t threadId = GetCurrentThreadId();
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, threadId, 0);
@@ -1610,15 +1610,15 @@ void BSTScatterTableBase_KillTable_PerThreadErrorCounts(HashMap* map, EntryCallb
 
 // @f4 0x14270bc10
 namespace ns_BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpPreviousValueFunctor {
-struct Value {
-    uint32_t first;
-    uint32_t second;
-    uint32_t third;
+struct PerThreadErrorCounts {
+    uint32_t uiFatalCount;
+    uint32_t uiErrorCount;
+    uint32_t uiWarningCount;
 };
 
 struct Entry {
     uint32_t key;
-    Value value;
+    PerThreadErrorCounts value;
     Entry* next;
 };
 
@@ -1633,7 +1633,7 @@ struct Table {
 Entry* BSTScatterTableKernel_GetNewEntry_PerThreadErrorCounts(Table* table, Entry* entries);
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, int flags);
 
-inline void Fill(Entry* entry, Entry* next, const uint32_t* key, const Value* value)
+inline void Fill(Entry* entry, Entry* next, const uint32_t* key, const PerThreadErrorCounts* value)
 {
     entry->key = *key;
     entry->value = *value;
@@ -1653,7 +1653,7 @@ inline Entry* Find(Table* table, Entry* start, const uint32_t* key)
 }
 
 // Inserts or updates an entry in a chained scatter table.
-bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpPreviousValueFunctor(Table* table, Entry* entries, uint32_t hash, const uint32_t* key, const Value* value)
+bool BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_NoOpPreviousValueFunctor(Table* table, Entry* entries, uint32_t hash, const uint32_t* key, const PerThreadErrorCounts* value)
 {
     bool inserted = false;
     if (entries) {
@@ -1755,7 +1755,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -1768,7 +1768,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_BSScript_LogEvent_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -1836,26 +1836,26 @@ Object* BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_ctor(Object* ap
 
 // @f4 0x14270c080
 namespace ns_BSScript_LogEvent_ctor {
-struct Name_BSFixedString_ctor_2
+struct BSFixedString
 {
-    const char* data;
+    const char* pData;
 };
 
-void BSFixedString_ctor_2(Name_BSFixedString_ctor_2* self, const char* s) throw();
+void BSFixedString_ctor_2(BSFixedString* self, const char* s) throw();
 
-struct Obj
+struct LogEvent
 {
-    void* owner;            // 0x00
-    uint32_t id;            // 0x08
+    void* ErrorMsg;            // 0x00
+    uint32_t eSeverity;            // 0x08
     uint32_t pad0c;
-    Name_BSFixedString_ctor_2 name;   // 0x10
+    BSFixedString sLogName;   // 0x10
 };
 
-Obj* BSScript_LogEvent_ctor(Obj* self, void* owner, uint32_t id, const char* name)
+LogEvent* BSScript_LogEvent_ctor(LogEvent* self, void* owner, uint32_t id, const char* name)
 {
-    self->owner = owner;
-    self->id = id;
-    BSFixedString_ctor_2(&self->name, name);
+    self->ErrorMsg = owner;
+    self->eSeverity = id;
+    BSFixedString_ctor_2(&self->sLogName, name);
     return self;
 }
 }   // namespace ns_BSScript_LogEvent_ctor
@@ -2120,9 +2120,9 @@ CachedErrorMessageImpl_c7936a9e* CachedErrorMessageImpl_c7936a9e::ScalarDeleting
 
 // @f4 0x14270c580
 namespace ns_BSScript_ErrorLogger_scalar_deleting_dtor {
-struct Object;
+struct ErrorLogger;
 
-struct Object
+struct ErrorLogger
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -2141,7 +2141,7 @@ void* BSFixedString_dtor(void*);
 void* BSTEventSource_BSScript_LogEvent_dtor(void*);
 void* BSTScatterTableBase_dtor_PerThreadErrorCounts(void*, int);
 
-void* BSScript_ErrorLogger_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSScript_ErrorLogger_scalar_deleting_dtor(ErrorLogger* apArg1, int apArg2)
 {
     apArg1->m0 = BSScript_ErrorLogger_vftable;
     BSTScatterTableBase_dtor_PerThreadErrorCounts(&apArg1->m78, apArg2);
@@ -2324,7 +2324,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSScrip
 
 // @f4 0x14270c910
 namespace ns_BSTScatterTableBase_GetAtImpl_PerThreadErrorCounts {
-struct Value
+struct PerThreadErrorCounts
 {
     uint32_t a, b, c;
 };
@@ -2332,7 +2332,7 @@ struct Value
 struct Entry
 {
     uint32_t key;               // 0x00
-    Value value;      // 0x04
+    PerThreadErrorCounts value;      // 0x04
     Entry* next;      // 0x10
 };
 
@@ -2370,7 +2370,7 @@ static inline Entry* Find(Table* table, Entry* entries, uint32_t hash, const uin
     return result;
 }
 
-bool BSTScatterTableBase_GetAtImpl_PerThreadErrorCounts(Table* table, const uint32_t* key, Value* out)
+bool BSTScatterTableBase_GetAtImpl_PerThreadErrorCounts(Table* table, const uint32_t* key, PerThreadErrorCounts* out)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *key, 0);
@@ -2411,19 +2411,19 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_GetErrorMsg(Messa
 
 // @f4 0x14270ca30
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg {
-struct InternedName
+struct BSFixedString
 {
-    const char* entry;
+    const char* pData;
 };
 
 struct NameSource;
 
-extern InternedName BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
-void BSFixedString_ctor_char(InternedName* name, const char* text);
-InternedName& BSFixedString_operator_assign(InternedName* name, const InternedName& source);
-void BSScriptErrorLogger_lambda_c7936a9e_operator_call(NameSource* source, InternedName& name);
+void BSFixedString_ctor_char(BSFixedString* name, const char* text);
+BSFixedString& BSFixedString_operator_assign(BSFixedString* name, const BSFixedString& source);
+void BSScriptErrorLogger_lambda_c7936a9e_operator_call(NameSource* source, BSFixedString& name);
 int atexit_atonexit(void (*cleanup)());
 void atexit_BSFixedString_QEmptyString_empty();
 
@@ -2431,12 +2431,12 @@ struct NamedObject
 {
     const void* vtable;
     NameSource* source;
-    InternedName name;
+    BSFixedString name;
 
-    InternedName& BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg(InternedName& output);
+    BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg(BSFixedString& output);
 };
 
-InternedName& NamedObject::BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg(InternedName& output)
+BSFixedString& NamedObject::BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_GetErrorMsg(BSFixedString& output)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -2445,7 +2445,7 @@ InternedName& NamedObject::BSScript_Internal_CachedErrorMessageImpl_lambda_c7936
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
 
-    if (name.entry == BSFixedString_QEmptyString_empty.entry)
+    if (name.pData == BSFixedString_QEmptyString_empty.pData)
         BSScriptErrorLogger_lambda_c7936a9e_operator_call(source, name);
 
     return BSFixedString_operator_assign(&output, name);

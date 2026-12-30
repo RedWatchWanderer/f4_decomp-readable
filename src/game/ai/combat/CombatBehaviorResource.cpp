@@ -470,26 +470,26 @@ inline void PendingRequests::Push(ScriptRequest* request)
         new (entries + index) PendingRequest(request);
 }
 
-struct ScriptRequestQueue
+struct CombatBehaviorResource
 {
     unsigned char schedulerState[0x20];
-    ScriptThread* activeThread;
-    ScriptThread** threads;
-    uint32_t threadCapacity;
+    ScriptThread* pOwner;
+    ScriptThread** InterruptedThreadStack_pBuffer;
+    uint32_t InterruptedThreadStack_iAllocSize;
     uint32_t allocatorFlags;
-    uint32_t threadCount;
+    uint32_t InterruptedThreadStack_iSize;
     PendingRequests pending;
 
     bool CombatBehaviorResource_ResetResource(ScriptRequest* request);
 };
 
-void CombatBehaviorResource_ClearOwner(ScriptRequestQueue* queue, ScriptThread* activeThread);
+void CombatBehaviorResource_ClearOwner(CombatBehaviorResource* queue, ScriptThread* activeThread);
 
-bool ScriptRequestQueue::CombatBehaviorResource_ResetResource(ScriptRequest* request)
+bool CombatBehaviorResource::CombatBehaviorResource_ResetResource(ScriptRequest* request)
 {
     pending.Push(request);
-    bool wasIdle = threadCount == 0;
-    CombatBehaviorResource_ClearOwner(this, activeThread);
+    bool wasIdle = InterruptedThreadStack_iSize == 0;
+    CombatBehaviorResource_ClearOwner(this, pOwner);
     return wasIdle;
 }
 }   // namespace ns_CombatBehaviorResource_ResetResource
@@ -658,23 +658,23 @@ uint32_t CombatBehaviorResource::ChangePriority(const CombatBehaviorThread& arTh
 namespace ns_CombatBehaviorResource_SetOwner {
 extern "C" bool CombatBehaviorThread_CheckParent(void* self, void* arg);
 
-struct CombatBehaviorResource_SetOwner_Struct {
+struct CombatBehaviorResource {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t pController;
+    uint64_t ResourceID;
+    void* pOwner;
 };
 
-extern "C" void CombatBehaviorResource_SetOwner(CombatBehaviorResource_SetOwner_Struct* self, void* arg)
+extern "C" void CombatBehaviorResource_SetOwner(CombatBehaviorResource* self, void* arg)
 {
-    void* existing = self->unk20;
+    void* existing = self->pOwner;
     if (existing != nullptr) {
         if (CombatBehaviorThread_CheckParent(arg, existing)) {
             return;
         }
     }
-    self->unk20 = arg;
+    self->pOwner = arg;
 }
 }   // namespace ns_CombatBehaviorResource_SetOwner
 
@@ -699,30 +699,30 @@ struct Arr_CombatBehaviorResource_ClearOwner
     T& back() { return data[size - 1]; }
 };
 
-struct Owner_CombatBehaviorResource_ClearOwner
+struct CombatBehaviorResource
 {
     char pad0[0x20];
-    void* current;                                  // 0x20
+    void* pOwner;                                  // 0x20
     Arr_CombatBehaviorResource_ClearOwner<void*> stack;                 // 0x28 (data,cap,size at 0x38)
     Arr_CombatBehaviorResource_ClearOwner<Entry_CombatBehaviorResource_ClearOwner> entries; // 0x40
 
     void CombatBehaviorResource_ClearOwner(void* item);
 };
 
-void Owner_CombatBehaviorResource_ClearOwner::CombatBehaviorResource_ClearOwner(void* item)
+void CombatBehaviorResource::CombatBehaviorResource_ClearOwner(void* item)
 {
-    if (item == current)
+    if (item == pOwner)
     {
-        current = 0;
+        pOwner = 0;
         if (!entries.empty())
         {
             void* x = entries.back().second;
             if (!stack.empty())
             {
-                current = stack.back();
-                CombatBehaviorThread_Unsuspend(current);
-                if (!CombatBehaviorThread_CheckRelated(current, x))
-                    CombatBehaviorThread_Abort(current);
+                pOwner = stack.back();
+                CombatBehaviorThread_Unsuspend(pOwner);
+                if (!CombatBehaviorThread_CheckRelated(pOwner, x))
+                    CombatBehaviorThread_Abort(pOwner);
                 --stack.size;
             }
             else
@@ -968,18 +968,18 @@ void CombatBehaviorResource::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x1410c62f0
 namespace ns_CombatBehaviorAcquireResource_ctor_CombatBehaviorResource {
-struct Object
+struct CombatBehaviorAcquireResource
 {
-    uint64_t unknown000;
+    uint64_t spResource;
     uint64_t unknown008;
-    uint64_t unknown010;
+    uint64_t pChildThread;
 };
 
-Object* CombatBehaviorAcquireResource_ctor_CombatBehaviorResource(Object* object)
+CombatBehaviorAcquireResource* CombatBehaviorAcquireResource_ctor_CombatBehaviorResource(CombatBehaviorAcquireResource* object)
 {
-    object->unknown000 = 0;
+    object->spResource = 0;
     object->unknown008 = 0;
-    object->unknown010 = 0;
+    object->pChildThread = 0;
     return object;
 }
 }   // namespace ns_CombatBehaviorAcquireResource_ctor_CombatBehaviorResource
@@ -1302,33 +1302,33 @@ void ForwardWithThreadContext(void** self) { CombatBehaviorResource_ReleaseResou
 // @f4 0x1410c6620
 namespace ns_CombatBehaviorAcquireResource_Abort {
 // Thread-local combat state; its layout is known by offset from the engine's usage.
-struct ThreadData
+struct CombatBehaviorThread
 {
     char padding[0x138];
-    void* currentTask;          // +0x138
+    void* pCurrentNode;          // +0x138
     char padding2[0x10];        // +0x140
-    uint32_t flags;             // +0x150
+    uint32_t Flags;             // +0x150
 };
 
 // Owner object holding a pointer to the thread data at +0x10.
-struct Owner
+struct CombatBehaviorAcquireResource
 {
     char padding[0x10];
-    ThreadData* threadData;     // +0x10
+    CombatBehaviorThread* pChildThread;     // +0x10
 };
 
-extern __declspec(thread) ThreadData* CombatBehaviorController_pCurrentThread;
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-void CombatBehaviorThread_Abort(ThreadData* data);
-void CombatBehaviorThread_Ascend(ThreadData* data);
+void CombatBehaviorThread_Abort(CombatBehaviorThread* data);
+void CombatBehaviorThread_Ascend(CombatBehaviorThread* data);
 
-void CombatBehaviorAcquireResource_Abort(Owner* owner)
+void CombatBehaviorAcquireResource_Abort(CombatBehaviorAcquireResource* owner)
 {
-    ThreadData* data = owner->threadData;
-    if (data != nullptr && data->currentTask != nullptr)
+    CombatBehaviorThread* data = owner->pChildThread;
+    if (data != nullptr && data->pCurrentNode != nullptr)
     {
         CombatBehaviorThread_Abort(data);
-        CombatBehaviorController_pCurrentThread->flags |= 1;
+        CombatBehaviorController_pCurrentThread->Flags |= 1;
     }
     else
     {
@@ -1345,36 +1345,36 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" void CombatFlagsT_int_SaveGame(void* self, void* dst);
 extern "C" void CombatBehaviorThread_Save(void* self, void* src);
 
-struct Src {
-    void* ptr00;
-    uint32_t unk08;
-    uint32_t flags0c;
-    void* unk10;
+struct CombatBehaviorAcquireResource {
+    void* spResource;
+    uint32_t uiPriority;
+    uint32_t Flags;
+    void* pChildThread;
 };
 
-struct Dst {
+struct BGSSaveFormBuffer {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void CombatBehaviorAcquireResource_SaveGame(Src* self, Dst* dst)
+extern "C" void CombatBehaviorAcquireResource_SaveGame(CombatBehaviorAcquireResource* self, BGSSaveFormBuffer* dst)
 {
-    void* r = BSFixedString_QString(reinterpret_cast<uint8_t*>(self->ptr00) + 0x18);
+    void* r = BSFixedString_QString(reinterpret_cast<uint8_t*>(self->spResource) + 0x18);
     BGSSaveGameBuffer_SaveString(dst, r, 0);
 
-    uint32_t idx = dst->size + 4;
-    uint32_t v = self->unk08;
-    if (idx > dst->capacity) {
+    uint32_t idx = dst->iBufferPosition + 4;
+    uint32_t v = self->uiPriority;
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v;
-    dst->size = idx;
+    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = v;
+    dst->iBufferPosition = idx;
 
-    CombatFlagsT_int_SaveGame(&self->flags0c, dst);
-    if (self->flags0c & 0x80000000U) {
-        CombatBehaviorThread_Save(dst, self->unk10);
+    CombatFlagsT_int_SaveGame(&self->Flags, dst);
+    if (self->Flags & 0x80000000U) {
+        CombatBehaviorThread_Save(dst, self->pChildThread);
     }
 }
 }   // namespace ns_CombatBehaviorAcquireResource_SaveGame
@@ -1435,19 +1435,19 @@ void ForwardWithThreadContext(void** self) { CombatBehaviorResource_FinishReset(
 
 // @f4 0x1410c6960
 namespace ns_CombatBehaviorResetResource_SaveGame {
-struct Object;
+struct CombatBehaviorResetResource;
 
-struct Object
+struct CombatBehaviorResetResource
 {
-	unsigned __int64 u0;
+	unsigned __int64 spResource;
 };
 
 unsigned __int64 BSFixedString_QString(unsigned __int64);
 void BGSSaveGameBuffer_SaveString(unsigned __int64, unsigned __int64, unsigned int);
 
-void CombatBehaviorResetResource_SaveGame(Object* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorResetResource_SaveGame(CombatBehaviorResetResource* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 string = BSFixedString_QString(apThis->u0 + 0x18);
+	unsigned __int64 string = BSFixedString_QString(apThis->spResource + 0x18);
 	BGSSaveGameBuffer_SaveString(auiArg1, string, 0);
 }
 }   // namespace ns_CombatBehaviorResetResource_SaveGame
@@ -1455,10 +1455,10 @@ void CombatBehaviorResetResource_SaveGame(Object* apThis, unsigned __int64 auiAr
 // @f4 0x1410c6a10
 namespace ns_CombatBehaviorChangeResourcePriority_ctor {
 struct VariableKey;
-struct VariableRef;
+struct CombatBehaviorChangeResourcePriority;
 
 struct VariableTable {
-    void CombatBehaviorController_GetResource(const VariableKey& key, VariableRef* ref);
+    void CombatBehaviorController_GetResource(const VariableKey& key, CombatBehaviorChangeResourcePriority* ref);
 };
 
 struct BehaviorThread {
@@ -1467,22 +1467,22 @@ struct BehaviorThread {
 
 extern __declspec(thread) BehaviorThread* CombatBehaviorController_pCurrentThread;
 
-struct VariableRef {
-    void* entry;
-    uint32_t type;
-    uint32_t index;
+struct CombatBehaviorChangeResourcePriority {
+    void* spResource;
+    uint32_t uiPriority;
+    uint32_t uiPreviousPriority;
 
 
-    VariableRef* CombatBehaviorChangeResourcePriority_ctor(const VariableKey& key, uint32_t variableType);
+    CombatBehaviorChangeResourcePriority* CombatBehaviorChangeResourcePriority_ctor(const VariableKey& key, uint32_t variableType);
 };
 
 // Initialises the reference and binds it to the named variable of the running behavior thread.
-VariableRef* VariableRef::CombatBehaviorChangeResourcePriority_ctor(const VariableKey& key, uint32_t variableType)
+CombatBehaviorChangeResourcePriority* CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_ctor(const VariableKey& key, uint32_t variableType)
 {
-    void** slot = &entry;
+    void** slot = &spResource;
     *slot = 0;
-    type = variableType;
-    index = 0;
+    uiPriority = variableType;
+    uiPreviousPriority = 0;
     CombatBehaviorController_pCurrentThread->GetTable()->CombatBehaviorController_GetResource(key, this);
     return this;
 }
@@ -1498,19 +1498,19 @@ extern void CombatBehaviorThread_SetFailed(void*, bool);
 extern void CombatBehaviorThread_Ascend(void*);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class CombatBehaviorChangeResourcePriority {
 public:
-    void* f00;          // +0x00
-    uint32_t f08;       // +0x08
-    int f0c;            // +0x0c
+    void* spResource;          // +0x00
+    uint32_t uiPriority;       // +0x08
+    int uiPreviousPriority;            // +0x0c
 
     void CombatBehaviorChangeResourcePriority_Enter();
 };
 
-void Cls::CombatBehaviorChangeResourcePriority_Enter()
+void CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_Enter()
 {
-    f0c = CombatBehaviorResource_ChangePriority(f00, CombatBehaviorController_pCurrentThread, f08);
-    if (f0c != 0) {
+    uiPreviousPriority = CombatBehaviorResource_ChangePriority(spResource, CombatBehaviorController_pCurrentThread, uiPriority);
+    if (uiPreviousPriority != 0) {
         CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, 0);
     } else {
         void* v = CombatBehaviorController_pCurrentThread;
@@ -1552,48 +1552,48 @@ void CombatBehaviorChangeResourcePriority::Exit()
 
 // @f4 0x1410c6b20
 namespace ns_CombatBehaviorChangeResourcePriority_SaveGame {
-struct ByteWriter
+struct BGSSaveFormBuffer
 {
     char pad00[8];
-    uint8_t* data;              // 0x08
-    uint32_t capacity;          // 0x10
-    uint32_t size;              // 0x14
+    uint8_t* Buffer;              // 0x08
+    uint32_t iBufferSize;          // 0x10
+    uint32_t iBufferPosition;              // 0x14
 };
 
 const char* BSFixedString_QString(void* str);
-void BGSSaveGameBuffer_SaveString(ByteWriter* writer, const char* str, int flags);
-void BGSSaveGameBuffer_ExpandBuffer(ByteWriter* writer, uint32_t newCapacity);
+void BGSSaveGameBuffer_SaveString(BGSSaveFormBuffer* writer, const char* str, int flags);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* writer, uint32_t newCapacity);
 
-struct Owner
+struct CombatBehaviorResource
 {
     char pad00[0x18];
     char name[8];               // 0x18
 };
 
-struct Record
+struct CombatBehaviorChangeResourcePriority
 {
-    Owner* owner;     // 0x00
-    uint32_t value08;           // 0x08
-    uint32_t value0c;           // 0x0c
+    CombatBehaviorResource* owner;     // 0x00
+    uint32_t uiPriority;           // 0x08
+    uint32_t uiPreviousPriority;           // 0x0c
 
-    void CombatBehaviorChangeResourcePriority_SaveGame(ByteWriter* writer);
+    void CombatBehaviorChangeResourcePriority_SaveGame(BGSSaveFormBuffer* writer);
 };
 
-void Record::CombatBehaviorChangeResourcePriority_SaveGame(ByteWriter* writer)
+void CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_SaveGame(BGSSaveFormBuffer* writer)
 {
     BGSSaveGameBuffer_SaveString(writer, BSFixedString_QString(owner->name), 0);
-    uint32_t a = value08;
-    uint32_t newSize = writer->size + 4;
-    if (newSize > writer->capacity)
+    uint32_t a = uiPriority;
+    uint32_t newSize = writer->iBufferPosition + 4;
+    if (newSize > writer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    *(uint32_t*)(writer->data + writer->size) = a;
-    writer->size = newSize;
-    uint32_t b = value0c;
+    *(uint32_t*)(writer->Buffer + writer->iBufferPosition) = a;
+    writer->iBufferPosition = newSize;
+    uint32_t b = uiPreviousPriority;
     newSize += 4;
-    if (newSize > writer->capacity)
+    if (newSize > writer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    *(uint32_t*)(writer->data + writer->size) = b;
-    writer->size = newSize;
+    *(uint32_t*)(writer->Buffer + writer->iBufferPosition) = b;
+    writer->iBufferPosition = newSize;
 }
 }   // namespace ns_CombatBehaviorChangeResourcePriority_SaveGame
 
@@ -1603,33 +1603,33 @@ struct SaveStream;
 struct Owner { char pad[0x158]; void* handler; };
 struct Thread;
 
-struct Key { void* v; };
-void BSFixedString_ctor(Key* key);
-void BSFixedString_dtor(Key* key);
-void BGSLoadGameBuffer_LoadStringA_BSFixedString(SaveStream* stream, Key* key);
+struct BSFixedString { void* v; };
+void BSFixedString_ctor(BSFixedString* key);
+void BSFixedString_dtor(BSFixedString* key);
+void BGSLoadGameBuffer_LoadStringA_BSFixedString(SaveStream* stream, BSFixedString* key);
 void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* buffer, uint32_t size, uint32_t elementSize);
 
 struct Handler;
-void CombatBehaviorController_GetResource(Handler* h, Key* key, void* obj);
+void CombatBehaviorController_GetResource(Handler* h, BSFixedString* key, void* obj);
 
 struct ThreadCtx { char pad[0x158]; Handler* handler; };
 extern __declspec(thread) ThreadCtx* CombatBehaviorController_pCurrentThread;
 
-struct Saved {
+struct CombatBehaviorChangeResourcePriority {
     void CombatBehaviorChangeResourcePriority_LoadGame(SaveStream* stream);
     char pad[8];
-    float a;
-    float b;
+    float uiPriority;
+    float uiPreviousPriority;
 };
 
-void Saved::CombatBehaviorChangeResourcePriority_LoadGame(SaveStream* stream)
+void CombatBehaviorChangeResourcePriority::CombatBehaviorChangeResourcePriority_LoadGame(SaveStream* stream)
 {
-    Key key;
+    BSFixedString key;
     BSFixedString_ctor(&key);
     BGSLoadGameBuffer_LoadStringA_BSFixedString(stream, &key);
     CombatBehaviorController_GetResource(CombatBehaviorController_pCurrentThread->handler, &key, this);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &a, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &b, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &uiPriority, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &uiPreviousPriority, 4, 4);
     BSFixedString_dtor(&key);
 }
 }   // namespace ns_CombatBehaviorChangeResourcePriority_LoadGame

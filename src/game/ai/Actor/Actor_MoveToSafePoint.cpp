@@ -594,10 +594,10 @@ public:
     unsigned char unknown008[0x1a0];
 };
 
-class VisitorLocation
+class IAIWorldLocation
 {
 public:
-    virtual ~VisitorLocation();
+    virtual ~IAIWorldLocation();
     virtual void unknownVirtual008();
     virtual void unknownVirtual010();
     virtual void unknownVirtual018();
@@ -643,7 +643,7 @@ public:
         bLocationFound = false;
     }
     virtual ~BGSVisitProceduresInitActorLocation();
-    VisitorLocation* unknown008;
+    IAIWorldLocation* unknown008;
     IAITarget* unknown010;
     unsigned int unknown018;
     bool bRandomizeLocationInInterior;
@@ -1097,7 +1097,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                     AIProcess_VisitProcedureTree(pCurrentProcess, *this, *pRunningPackage, initActorLocationVisitor, appTimer_fDelta, true, false, true);
                     if (!initActorLocationVisitor.bAllowMovingToSafePos)
                         goto CleanupVisitor;
-                    VisitorLocation* pResult = initActorLocationVisitor.unknown008;
+                    IAIWorldLocation* pResult = initActorLocationVisitor.unknown008;
                     if (initActorLocationVisitor.bRandomizeLocationInInterior)
                     {
                         if (pResult)

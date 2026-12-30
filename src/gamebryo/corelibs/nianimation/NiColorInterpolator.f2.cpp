@@ -171,13 +171,13 @@ bool NiColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiCol
 
 // @f4 0x141c1f360
 namespace ns_NiColorInterpolator_GetChannelPosed {
-struct ColorInterpolator {
+struct NiColorInterpolator {
     char base[0x18];
-    float red;
-    float green;
-    float blue;
-    float alpha;
-    void* keyframes;
+    float m_kColorValue_r;
+    float m_kColorValue_g;
+    float m_kColorValue_b;
+    float m_kColorValue_a;
+    void* m_spColorData;
 };
 
 extern float NiInterpolator_INVALID_COLORA;
@@ -185,13 +185,13 @@ extern float NiInterpolator_INVALID_COLORA_g;
 extern float NiInterpolator_INVALID_COLORA_b;
 extern float NiInterpolator_INVALID_COLORA_a;
 
-bool NiColorInterpolator_GetChannelPosed(const ColorInterpolator* interpolator)
+bool NiColorInterpolator_GetChannelPosed(const NiColorInterpolator* interpolator)
 {
-    if (interpolator->keyframes)
+    if (interpolator->m_spColorData)
         return false;
 
-    if (NiInterpolator_INVALID_COLORA == interpolator->red && NiInterpolator_INVALID_COLORA_g == interpolator->green &&
-        NiInterpolator_INVALID_COLORA_b == interpolator->blue && NiInterpolator_INVALID_COLORA_a == interpolator->alpha)
+    if (NiInterpolator_INVALID_COLORA == interpolator->m_kColorValue_r && NiInterpolator_INVALID_COLORA_g == interpolator->m_kColorValue_g &&
+        NiInterpolator_INVALID_COLORA_b == interpolator->m_kColorValue_b && NiInterpolator_INVALID_COLORA_a == interpolator->m_kColorValue_a)
         return false;
 
     return true;

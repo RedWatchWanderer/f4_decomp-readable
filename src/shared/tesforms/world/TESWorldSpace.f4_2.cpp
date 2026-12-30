@@ -639,9 +639,9 @@ public:
 
 // An object the worldspace owns through a pointer (deleted through its virtual destructor); the class is not
 // identified yet.
-class Unknown_Object {
+class TESObjectCELL {
 public:
-    virtual ~Unknown_Object();
+    virtual ~TESObjectCELL();
 };
 
 // A heap block the worldspace owns; the member's type is not identified yet, so this stands in for it with the
@@ -685,7 +685,7 @@ protected:
 public:
     uint64_t unk040;
     BSTHashMap<int, TESObjectCELL*> cellMap;                                                // 048
-    Unknown_Object* pPersistentCell;                                                         // 070
+    TESObjectCELL* pPersistentCell;                                                         // 070
     BGSTerrainManager* terrainManager;                                                      // 078
     uint64_t pClimate;
     uint64_t unk088;
@@ -695,7 +695,7 @@ public:
     BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> unk0c8;                       // 0c8
     uint64_t unk0e0;
     BSTHashMap<uint32_t, BSSimpleList<TESObjectREFR*>*> unk0e8;                             // 0e8
-    Unknown_Object* pSkyCell;                                                         // 110
+    TESObjectCELL* pSkyCell;                                                         // 110
     uint64_t unk118;
     BSTHashMap<uint32_t, BGSLocation*> unk120;                                              // 120
     BSTArray<uint32_t, BSTArrayHeapAllocator> unk148;                                       // 148

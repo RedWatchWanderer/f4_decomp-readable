@@ -5,22 +5,22 @@
 
 // @f4 0x1409e5950
 namespace ns_BackgroundScreenModel_ctor {
-struct Screen
+struct BackgroundScreenModel
 {
     char pad00[8];
-    void* model;                    // 0x08
-    void* second;                   // 0x10
-    void* third;                    // 0x18
-    uint8_t flag;                   // 0x20
+    void* hModel;                    // 0x08
+    void* hModelTranslucent;                   // 0x10
+    void* spNode;                    // 0x18
+    uint8_t bShowing;                   // 0x20
 };
 
-struct Node
+struct Renderer
 {
     char pad00[0x4e];
-    uint8_t flag;                   // 0x4e
+    uint8_t bHideScreenWhenDisabled;                   // 0x4e
 };
 
-struct LoadOptions
+struct ArgsType
 {
     void* parent;
     uint8_t a : 1;
@@ -31,25 +31,25 @@ struct LoadOptions
     uint8_t f : 1;
 };
 
-extern Screen* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
+extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
 extern const char str_Interface_Objects_LoadScreen_LoadScreenT[];
 
 void* InterfaceStrings_QBackgroundScreenModel();
-Node* Interface3D_Renderer_Create(void* manager, int id, float scale, bool flag);
+Renderer* Interface3D_Renderer_Create(void* manager, int id, float scale, bool flag);
 void NiTexture_SetAllowDegrade(bool flag);
-void BSModelDB_Demand_BSResource(const char* path, void** out, LoadOptions* options);
-void BackgroundScreenModel_InitModels(Screen* self);
+void BSModelDB_Demand_BSResource(const char* path, void** out, ArgsType* options);
+void BackgroundScreenModel_InitModels(BackgroundScreenModel* self);
 
-Screen* BackgroundScreenModel_ctor(Screen* self)
+BackgroundScreenModel* BackgroundScreenModel_ctor(BackgroundScreenModel* self)
 {
     BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel = self;
-    self->model = 0;
-    self->second = 0;
-    self->third = 0;
-    self->flag = 0;
-    Node* node = Interface3D_Renderer_Create(InterfaceStrings_QBackgroundScreenModel(), 13, 0.0f, true);
-    node->flag = 0;
-    LoadOptions options;
+    self->hModel = 0;
+    self->hModelTranslucent = 0;
+    self->spNode = 0;
+    self->bShowing = 0;
+    Renderer* node = Interface3D_Renderer_Create(InterfaceStrings_QBackgroundScreenModel(), 13, 0.0f, true);
+    node->bHideScreenWhenDisabled = 0;
+    ArgsType options;
     options.parent = 0;
     options.a = 1;
     options.b = 0;
@@ -58,8 +58,8 @@ Screen* BackgroundScreenModel_ctor(Screen* self)
     options.e = 1;
     options.f = 1;
     NiTexture_SetAllowDegrade(false);
-    BSModelDB_Demand_BSResource("Interface/Objects/LoadScreen/LoadScreen02.nif", &self->model, &options);
-    BSModelDB_Demand_BSResource(str_Interface_Objects_LoadScreen_LoadScreenT, &self->second, &options);
+    BSModelDB_Demand_BSResource("Interface/Objects/LoadScreen/LoadScreen02.nif", &self->hModel, &options);
+    BSModelDB_Demand_BSResource(str_Interface_Objects_LoadScreen_LoadScreenT, &self->hModelTranslucent, &options);
     BackgroundScreenModel_InitModels(self);
     NiTexture_SetAllowDegrade(true);
     return self;
@@ -168,14 +168,14 @@ void BackgroundScreenModel_GetRenderer(void* a_value)
 
 // @f4 0x1409e5b20
 namespace ns_BackgroundScreenModel_Show {
-struct View
+struct NiNode
 {
     enum { kSetEnabledSlot = 45 };
     const void* const* dispatch;
 
     void SetEnabled(bool enabled)
     {
-        typedef void (*SetEnabledFunction)(View*, bool);
+        typedef void (*SetEnabledFunction)(NiNode*, bool);
         reinterpret_cast<SetEnabledFunction>(dispatch[kSetEnabledSlot])(this, enabled);
     }
 };
@@ -186,7 +186,7 @@ struct ViewOwner
     void* owner;
     uintptr_t viewFlags;
     void* viewData;
-    View* view;
+    NiNode* view;
 };
 
 struct InterfaceManager;
@@ -196,25 +196,25 @@ InterfaceManager* InterfaceStrings_QBackgroundScreenModel();
 InterfaceState* Interface3D_Renderer_GetByName(InterfaceManager* manager);
 void Interface3D_Renderer_Enable(InterfaceState* state, bool updateCurrent);
 
-struct ViewSwitcher
+struct BackgroundScreenModel
 {
     const void* vtable;
     ViewOwner* primary;
     ViewOwner* secondary;
-    void* switchContext;
-    bool initialized;
+    void* spNode;
+    bool bShowing;
 
     void BackgroundScreenModel_Show(bool enablePrimary, bool forceUpdate);
 };
 
-void ViewSwitcher::BackgroundScreenModel_Show(bool enablePrimary, bool forceUpdate)
+void BackgroundScreenModel::BackgroundScreenModel_Show(bool enablePrimary, bool forceUpdate)
 {
-    if (!initialized || forceUpdate)
+    if (!bShowing || forceUpdate)
     {
         secondary->view->SetEnabled(!enablePrimary);
         primary->view->SetEnabled(enablePrimary);
         Interface3D_Renderer_Enable(Interface3D_Renderer_GetByName(InterfaceStrings_QBackgroundScreenModel()), false);
-        initialized = true;
+        bShowing = true;
     }
 }
 }   // namespace ns_BackgroundScreenModel_Show
@@ -226,17 +226,17 @@ void* Interface3D_Renderer_GetByName(void* top);    // its part
 void Interface3D_Renderer_Disable(void* part);    // handles the part
 
 // src: reasoned name. An object with a pending flag at +0x20.
-struct PendingFlagOwner {
+struct BackgroundScreenModel {
     char unk00[0x20];
-    bool pending;  // 20
+    bool bShowing;  // 20
 };
 
 // src: reasoned name. Handles the pending work once and clears the flag.
-void BackgroundScreenModel_Hide(PendingFlagOwner* owner)
+void BackgroundScreenModel_Hide(BackgroundScreenModel* owner)
 {
-    if (owner->pending) {
+    if (owner->bShowing) {
         Interface3D_Renderer_Disable(Interface3D_Renderer_GetByName(InterfaceStrings_QBackgroundScreenModel()));
-        owner->pending = false;
+        owner->bShowing = false;
     }
 }
 }   // namespace ns_BackgroundScreenModel_Hide

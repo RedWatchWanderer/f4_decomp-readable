@@ -89,12 +89,12 @@ struct FILE_HEADER
     uint32_t nextFormID;
 };
 
-struct FileInfo
+struct Info
 {
-    uint64_t accessTime;
-    uint64_t modifyTime;
-    uint64_t createTime;
-    uint64_t fileSize;
+    uint64_t AccessTime;
+    uint64_t ModifyTime;
+    uint64_t CreateTime;
+    uint64_t uiFileSize;
 };
 
 struct FileString
@@ -213,7 +213,7 @@ public:
     uint32_t      m_savechunkoffset;           // +0x2e8
     BSSimpleList<FORM_GROUP*> m_grouplist;     // +0x2f0
     bool          bHasGroups;                  // +0x300
-    FileInfo      m_FileInfo;                  // +0x308
+    Info      m_FileInfo;                  // +0x308
     FILE_HEADER   fileHeaderInfo;              // +0x328
     uint32_t      m_Flags;                     // +0x334
     BSSimpleList<char*> listMasters;           // +0x338
@@ -310,7 +310,7 @@ TESFile::TESFile(const char* ppath, const char* pfilename, unsigned int auiBuffe
     fileHeaderInfo.version = 1.0f;
     if (OpenTES(ppath, pfilename, accessmode, false))
     {
-        if (m_FileInfo.fileSize)
+        if (m_FileInfo.uiFileSize)
             LoadTESInfo(apParentFile);
         CloseFile(false);
     }

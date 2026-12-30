@@ -510,16 +510,16 @@ struct Elem
 };
 
 // The owner.  src: reasoned name
-struct Self
+struct FUNCTION_DATA
 {
-    unsigned short m_w0;  // 0x00
+    unsigned short iFunction;  // 0x00
 };
 
 // Tests whether the index maps to an allowed value.
 // src: reasoned name
-bool TESParameters_GetParamIsReference(Self* self, unsigned int aiParam)
+bool TESParameters_GetParamIsReference(FUNCTION_DATA* self, unsigned int aiParam)
 {
-    unsigned long long i = (unsigned long long)self->m_w0 * 10;
+    unsigned long long i = (unsigned long long)self->iFunction * 10;
     char* base = scriptFunctions_2;
     if (aiParam < *(unsigned short*)(base + i * 8 + 0x22))
     {
@@ -581,16 +581,16 @@ struct TableEntry
     uint8_t  m_auGap30[0x20];
 };
 
-struct Self
+struct FUNCTION_DATA
 {
-    uint16_t m_uField0;    // 0x00
+    uint16_t iFunction;    // 0x00
 };
 
 extern "C" TableEntry scriptFunctions_2[];
 
-bool TESParameters_GetParamIsVMScriptVariable(Self* self, uint32_t idx)
+bool TESParameters_GetParamIsVMScriptVariable(FUNCTION_DATA* self, uint32_t idx)
 {
-    uint32_t n = self->m_uField0;
+    uint32_t n = self->iFunction;
     if (idx < scriptFunctions_2[n].m_uCount)
     {
         Item* p = scriptFunctions_2[n].m_pItems;
@@ -673,7 +673,7 @@ struct Object {
     void* pParam[2];
 };
 
-class Object2 {
+class FUNCTION_DATA {
 public:
     static void* GetParameter(const Object& arFuncData, unsigned int auiParam);
 };
@@ -687,7 +687,7 @@ struct FunctionInfo {
 extern FunctionInfo scriptFunctions_0_sParamCount[];
 
 // src: PC_PDB_2019 0x14072de60
-void* Object2::GetParameter(const Object& arFuncData, unsigned int auiParam)
+void* FUNCTION_DATA::GetParameter(const Object& arFuncData, unsigned int auiParam)
 {
     void* result = 0;
     if (scriptFunctions_0_sParamCount[arFuncData.iFunction].paramCount <= 2) {
@@ -739,8 +739,8 @@ struct ConditionString {
 };
 
 // A condition's function and its parameters.
-struct ConditionData {
-    uint16_t function;   // 00
+struct FUNCTION_DATA {
+    uint16_t iFunction;   // 00
     char unk02[0x06];    // 02
     void* params[2];     // 08
 };
@@ -756,9 +756,9 @@ void BSFixedString_dtor(ConditionString* string);                             //
 // Sets one parameter of a condition. Functions with more than two parameters pack the first two as 16-bit halves
 // and keep the third whole. Otherwise a string parameter keeps its own heap string (made, reassigned or freed when
 // the text is empty), and any other parameter is stored as given.
-void TESParameters_SetParameter(ConditionData* condition, uint32_t index, void* value)
+void TESParameters_SetParameter(FUNCTION_DATA* condition, uint32_t index, void* value)
 {
-    const uint16_t function = condition->function;
+    const uint16_t function = condition->iFunction;
     if (scriptFunctions_2[function].paramCount <= 2) {
         if (index < scriptFunctions_2[function].paramCount) {
             const uint32_t type = scriptFunctions_2[function].params[index].type;

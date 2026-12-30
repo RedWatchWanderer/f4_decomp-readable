@@ -71,26 +71,26 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* ProcessObjectsLocal_vftable_TextureUpdateStage[];
 extern "C" void* ProcessObjectsLocal_vftable_BSShaderProperty[];
 
-struct Cls {
+struct ProcessObjectsLocal {
     void* vtable0;
     void* vtable1;
     uint8_t unk10[0x20];
-    void* unk30;
+    void* pRoot;
     uint8_t unk38[0x18];
     uint16_t unk50;
 };
 
-struct Result {
-    Cls* ptr;
-    uint8_t flag;
+struct ProcessObjectsCheck {
+    ProcessObjectsLocal* pProcess;
+    uint8_t bRunning;
 };
 
-extern "C" Result* ProcessObjectsCheck_ctor(Result* self)
+extern "C" ProcessObjectsCheck* ProcessObjectsCheck_ctor(ProcessObjectsCheck* self)
 {
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Cls* obj = static_cast<Cls*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, false, false));
+    ProcessObjectsLocal* obj = static_cast<ProcessObjectsLocal*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, false, false));
     void* zero = nullptr;
     if (obj != nullptr) {
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x10) = zero;
@@ -101,12 +101,12 @@ extern "C" Result* ProcessObjectsCheck_ctor(Result* self)
         obj->vtable1 = ProcessObjectsLocal_vftable_BSShaderProperty;
         BSTextureStreamer_TextureModifyBatch_ctor(reinterpret_cast<uint8_t*>(obj) + 0x38);
         obj->unk50 = 0;
-        obj->unk30 = zero;
+        obj->pRoot = zero;
     } else {
-        obj = static_cast<Cls*>(zero);
+        obj = static_cast<ProcessObjectsLocal*>(zero);
     }
-    self->ptr = obj;
-    self->flag = 0;
+    self->pProcess = obj;
+    self->bRunning = 0;
     return self;
 }
 }   // namespace ns_ProcessObjectsCheck_ctor
@@ -729,17 +729,17 @@ struct Backoff {
     }
 };
 
-struct Target {
+struct ProcessObjectsLocal {
     virtual void Slot0();
     virtual void Slot1();
     uint8_t pad[0x28];
-    void* pData;
+    void* pRoot;
 };
 
 struct ProcessObjectsCheck {
     static bool Main_UpgradeTexturesAndCheck(ProcessObjectsCheck& arProcess);
 
-    Target* pTarget;
+    ProcessObjectsLocal* pTarget;
     bool bDone;
 };
 
@@ -747,7 +747,7 @@ extern SpinLock TextureUpdateInProgress;
 
 bool ProcessObjectsCheck::Main_UpgradeTexturesAndCheck(ProcessObjectsCheck& arProcess)
 {
-    if (!arProcess.bDone && arProcess.pTarget && arProcess.pTarget->pData) {
+    if (!arProcess.bDone && arProcess.pTarget && arProcess.pTarget->pRoot) {
         SpinLock& kLock = TextureUpdateInProgress;
         uint32_t tid = GetCurrentThreadId();
         if (kLock.owningThread == tid) {
@@ -1286,19 +1286,19 @@ uint32_t BSTArray_ForEach_ProcessObjectsDecals(ItemArray* items, Context* contex
 namespace ns_NiNode_ForEachChild_lambda_2968b4ad {
 extern "C" int32_t ProcessObjects_UpdateRec(void* self, void* param);
 
-struct NiNode_ForEachChild_lambda_2968b4ad_Struct {
+struct NiNode {
     uint8_t unk00[0x128];
-    void** unk128;
-    uint16_t unk130;
-    uint16_t unk132;
+    void** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
-extern "C" uint32_t NiNode_ForEachChild_lambda_2968b4ad(NiNode_ForEachChild_lambda_2968b4ad_Struct* self, void** param)
+extern "C" uint32_t NiNode_ForEachChild_lambda_2968b4ad(NiNode* self, void** param)
 {
     uint32_t result = 1;
     uint32_t i = 0;
-    while (i < self->unk132) {
-        void* ptr = self->unk128[i];
+    while (i < self->m_kChildren_m_usSize) {
+        void* ptr = self->m_kChildren_m_pBase[i];
         if (ptr != nullptr) {
             int32_t val = ProcessObjects_UpdateRec(param[1], ptr);
             *(int32_t*)param[0] = val;
@@ -1318,30 +1318,30 @@ extern "C" uint32_t NiNode_ForEachChild_lambda_2968b4ad(NiNode_ForEachChild_lamb
 namespace ns_NiNode_ForEachChild_lambda_16a078ab {
 struct Item;
 
-struct Owner
+struct NiNode
 {
     char pad00[0x128];
-    Item** items;     // 0x128
-    uint16_t pad130;
-    uint16_t count;             // 0x132
+    Item** m_kChildren_m_pBase;     // 0x128
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;             // 0x132
 
     int NiNode_ForEachChild_lambda_16a078ab();
 };
 
 void ResetToggle(Item* item);
 
-int Owner::NiNode_ForEachChild_lambda_16a078ab()
+int NiNode::NiNode_ForEachChild_lambda_16a078ab()
 {
     uint32_t i = 0;
     bool done = false;
     while (!done)
     {
-        if (i >= count)
+        if (i >= m_kChildren_m_usSize)
             done = true;
         else
         {
-            if (items[i])
-                ResetToggle(items[i]);
+            if (m_kChildren_m_pBase[i])
+                ResetToggle(m_kChildren_m_pBase[i]);
             ++i;
         }
     }
@@ -1353,19 +1353,19 @@ int Owner::NiNode_ForEachChild_lambda_16a078ab()
 namespace ns_NiNode_ForEachChild_lambda_5c1e66f3 {
 extern "C" int32_t ProcessObjects_UpdateRec(void* self, void* param);
 
-struct NiNode_ForEachChild_lambda_2968b4ad_Struct {
+struct NiNode {
     uint8_t unk00[0x128];
-    void** unk128;
-    uint16_t unk130;
-    uint16_t unk132;
+    void** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
-extern "C" uint32_t NiNode_ForEachChild_lambda_5c1e66f3(NiNode_ForEachChild_lambda_2968b4ad_Struct* self, void** param)
+extern "C" uint32_t NiNode_ForEachChild_lambda_5c1e66f3(NiNode* self, void** param)
 {
     uint32_t result = 1;
     uint32_t i = 0;
-    while (i < self->unk132) {
-        void* ptr = self->unk128[i];
+    while (i < self->m_kChildren_m_usSize) {
+        void* ptr = self->m_kChildren_m_pBase[i];
         if (ptr != nullptr) {
             int32_t val = ProcessObjects_UpdateRec(param[1], ptr);
             *(int32_t*)param[0] = val;
@@ -1595,9 +1595,9 @@ char* ProcessObjectsLocal_ctor(char* self, char* apRoot, uint8_t aUndo, uint8_t 
 
 // @f4 0x140d6b1c0
 namespace ns_ArchiveCacheEvent_dtor {
-struct Object;
+struct ArchiveCacheEvent;
 
-struct Object
+struct ArchiveCacheEvent
 {
 	void** pVtable;
 };
@@ -1606,9 +1606,9 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent;
 extern void* ArchiveCacheEvent_vftable[];
 extern void* BSTEventSink_BSResource_CacheEvent_vftable[];
 unsigned __int64 BSResource_QCacheEventSource();
-void BSTEventSource_BSResource_CacheEvent_UnregisterSink(unsigned __int64, Object*);
+void BSTEventSource_BSResource_CacheEvent_UnregisterSink(unsigned __int64, ArchiveCacheEvent*);
 
-void ArchiveCacheEvent_dtor(Object* apThis)
+void ArchiveCacheEvent_dtor(ArchiveCacheEvent* apThis)
 {
 	apThis->pVtable = ArchiveCacheEvent_vftable;
 	unsigned __int64 cacheEventSource = BSResource_QCacheEventSource();
@@ -1962,9 +1962,9 @@ void* ScalarDeletingDestructor(BSTEventSink<BSResource::CacheEvent>* object, uns
 
 // @f4 0x140d6b760
 namespace ns_ArchiveCacheEvent_scalar_deleting_dtor {
-struct Object;
+struct ArchiveCacheEvent;
 
-struct Object
+struct ArchiveCacheEvent
 {
     void* m0; // +0x0
 };
@@ -1977,9 +1977,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent;
 void* BSTEventSource_BSResource_CacheEvent_UnregisterSink(void*, void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* BSResource_QCacheEventSource(Object*, int);
+void* BSResource_QCacheEventSource(ArchiveCacheEvent*, int);
 
-void* ArchiveCacheEvent_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ArchiveCacheEvent_scalar_deleting_dtor(ArchiveCacheEvent* apArg1, int apArg2)
 {
     apArg1->m0 = ArchiveCacheEvent_vftable;
     void* result = BSResource_QCacheEventSource(apArg1, apArg2);
@@ -2407,19 +2407,19 @@ namespace ns_BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_Create {
 extern void* ArchiveCacheEvent_vftable[]; // ??_7ArchiveCacheEvent@?A0x7dc506ac@@6B@
 
 // src: RTTI (ArchiveCacheEvent sink in an anonymous namespace): a static event sink object.
-struct LocalArchiveCacheEvent
+struct ArchiveCacheEvent
 {
     void** vtable;
 };
 
-extern LocalArchiveCacheEvent  BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer; // the sink
-extern LocalArchiveCacheEvent* BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent; // pointer to it
+extern ArchiveCacheEvent  BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer; // the sink
+extern ArchiveCacheEvent* BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent; // pointer to it
 
 void* BSResource_QCacheEventSource(); // event source
-void  BSTEventSource_BSResource_CacheEvent_RegisterSink(void* source, LocalArchiveCacheEvent* sink); // register
+void  BSTEventSource_BSResource_CacheEvent_RegisterSink(void* source, ArchiveCacheEvent* sink); // register
 
 // Builds the static sink and registers it with the event source.
-LocalArchiveCacheEvent* BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_Create()
+ArchiveCacheEvent* BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_Create()
 {
     BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = &BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer;
     BSTSingletonSDMOpStaticBuffer_ArchiveCacheEvent_QBuffer_cBuffer.vtable = ArchiveCacheEvent_vftable;
@@ -2723,24 +2723,24 @@ struct FormIDList
 
 extern FormIDList DetachedCellIDA[2];
 
-struct CellDetachEvent
+struct CellAttachDetachEvent
 {
-    TESObjectREFR* reference;   // 00
-    uint32_t kind;                       // 08
+    TESObjectREFR* rCell;   // 00
+    uint32_t eType;                       // 08
 };
 
-class LocalCellDetachWatcher
+class CellDetachWatcher
 {
 public:
-    virtual ~LocalCellDetachWatcher();
-    virtual int ProcessEvent(const CellDetachEvent& event, void* source);   // slot 1
+    virtual ~CellDetachWatcher();
+    virtual int ProcessEvent(const CellAttachDetachEvent& event, void* source);   // slot 1
 };
 
-int LocalCellDetachWatcher::ProcessEvent(const CellDetachEvent& event, void* source)
+int CellDetachWatcher::ProcessEvent(const CellAttachDetachEvent& event, void* source)
 {
-    if (event.kind == 3 && event.reference->TESObjectCELL_Get3D()) {
-        uint32_t formID = event.reference->formID;
-        DetachedCellIDA[!event.reference->TESObjectCELL_Get3D()->IsBit43Set()].AddUnique_unsigned_int_BSTArrayHeapAllocator(formID);
+    if (event.eType == 3 && event.rCell->TESObjectCELL_Get3D()) {
+        uint32_t formID = event.rCell->formID;
+        DetachedCellIDA[!event.rCell->TESObjectCELL_Get3D()->IsBit43Set()].AddUnique_unsigned_int_BSTArrayHeapAllocator(formID);
     }
     return 0;
 }
@@ -3006,11 +3006,11 @@ public:
     virtual void* GetHand(bool left);
 };
 
-struct ProcessObjects_ResetFrame_Object {
+struct ProcessObjects {
     char unknown0[0x10];
-    void* first;
-    void* second;
-    uint32_t state;
+    void* pPlayer3d;
+    void* pPlayer3d1stPerson;
+    uint32_t uiWantState;
 
     void ProcessObjects_ResetFrame();
 };
@@ -3018,11 +3018,11 @@ struct ProcessObjects_ResetFrame_Object {
 extern ProcessObjects_ResetFrame_Player* pPlayer_2;
 
 // Resets the state and caches both hand objects from the player.
-void ProcessObjects_ResetFrame_Object::ProcessObjects_ResetFrame()
+void ProcessObjects::ProcessObjects_ResetFrame()
 {
-    state = 0;
-    first = pPlayer_2->GetHand(false);
-    second = pPlayer_2->GetHand(true);
+    uiWantState = 0;
+    pPlayer3d = pPlayer_2->GetHand(false);
+    pPlayer3d1stPerson = pPlayer_2->GetHand(true);
 }
 }   // namespace ns_ProcessObjects_ResetFrame
 
@@ -3781,22 +3781,22 @@ extern Player* pPlayer_2;
 extern uint32_t TextureUpdateStage_uiUpdateStageS;
 extern uint32_t TextureUpdateStage_uiFuncCountS;
 
-class PickTracker {
+class ProcessObjects {
 public:
     virtual void Unk00();
     virtual int32_t GetState();
 
     uint64_t unk08;
-    void* primary;
-    void* secondary;
-    uint32_t count;
+    void* pPlayer3d;
+    void* pPlayer3d1stPerson;
+    uint32_t uiWantState;
 };
 
 // Captures the player's two targets; outside state 1, advances the shared counter, wrapping it at the limit.
-bool ProcessObjects_Update(PickTracker* tracker) {
-    tracker->count = 0;
-    tracker->primary = pPlayer_2->GetTarget(false);
-    tracker->secondary = pPlayer_2->GetTarget(true);
+bool ProcessObjects_Update(ProcessObjects* tracker) {
+    tracker->uiWantState = 0;
+    tracker->pPlayer3d = pPlayer_2->GetTarget(false);
+    tracker->pPlayer3d1stPerson = pPlayer_2->GetTarget(true);
     bool active = tracker->GetState() == 1;
     if (!active) {
         uint32_t counter = ++TextureUpdateStage_uiUpdateStageS;

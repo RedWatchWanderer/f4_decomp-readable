@@ -216,7 +216,7 @@ Container::~Container()
 
 // @f4 0x14249c6f0
 namespace ns_BSPathingSolution_Write {
-struct SaveWriter
+struct BSPathingStreamWrite
 {
     virtual void Unk00();
     virtual void WriteFloat(float value);
@@ -236,9 +236,9 @@ struct Entry
     uint64_t unk00[9];
 };
 
-void BSPathingNode_Write(Entry* entry, SaveWriter* writer) throw();
+void BSPathingNode_Write(Entry* entry, BSPathingStreamWrite* writer) throw();
 void BSPathingNode_dtor(Entry* entry) throw();
-void BSPathingStream_Trait_Write_BSVirtualPathingNode(SaveWriter* writer, void* header) throw();
+void BSPathingStream_Trait_Write_BSVirtualPathingNode(BSPathingStreamWrite* writer, void* header) throw();
 void BSTArrayBase_ctor(BSTArrayBase*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 
@@ -265,33 +265,33 @@ struct ScrapEntryArray : BSScrapArrayAllocator
     BSTArrayBase base;
 };
 
-struct Owner
+struct BSPathingSolution
 {
     void* vtable;
     uint64_t header;
     uint64_t pad10[15];
-    uint32_t value88;
-    uint32_t value8c;
+    uint32_t iFirstLoadedVirtualNodeIndex;
+    uint32_t iLastLoadedVirtualNodeIndex;
     EntryArray entries;
-    float valueA8;
-    bool flagAC;
-    bool flagAD;
+    float fGoalRadius;
+    bool bIncompletePath;
+    bool bRequestGoalUnused;
 
-    void BSPathingSolution_Write(SaveWriter* writer);
+    void BSPathingSolution_Write(BSPathingStreamWrite* writer);
 };
 
-void Owner::BSPathingSolution_Write(SaveWriter* writer)
+void BSPathingSolution::BSPathingSolution_Write(BSPathingStreamWrite* writer)
 {
     BSPathingStream_Trait_Write_BSVirtualPathingNode(writer, &header);
-    writer->WriteUInt(value88);
-    writer->WriteUInt(value8c);
+    writer->WriteUInt(iFirstLoadedVirtualNodeIndex);
+    writer->WriteUInt(iLastLoadedVirtualNodeIndex);
     uint32_t count = entries.size;
     writer->WriteCount(count);
     for (uint32_t i = 0; i < count; ++i)
         BSPathingNode_Write(&entries.data[i], writer);
-    writer->WriteFloat(valueA8);
-    writer->WriteBool(flagAC);
-    writer->WriteBool(flagAD);
+    writer->WriteFloat(fGoalRadius);
+    writer->WriteBool(bIncompletePath);
+    writer->WriteBool(bRequestGoalUnused);
 
     ScrapEntryArray extra;
     extra.heap = 0;
@@ -449,18 +449,18 @@ void BSPathingSolution_SetLoadedVirtualNodeIndices(void* self, unsigned int a, u
 // @f4 0x14249cba0
 namespace ns_BSPathingSolution_ComputeVirtualPathLength {
 // Reasoned: BSPathingSolution_ComputeVirtualPathLength_uint over all but the last point (count at 0x80), or 0 with fewer than two.
-struct BSPathingSolution_ComputeVirtualPathLength_Path
+struct BSPathingSolution
 {
     float BSPathingSolution_ComputeVirtualPathLength_uint(uint32_t first, uint32_t last);
     float BSPathingSolution_ComputeVirtualPathLength();
 
     uint8_t  unk00[0x80];
-    uint32_t count; // 0x80
+    uint32_t VirtualPathingNodes_iSize; // 0x80
 };
 
-float BSPathingSolution_ComputeVirtualPathLength_Path::BSPathingSolution_ComputeVirtualPathLength()
+float BSPathingSolution::BSPathingSolution_ComputeVirtualPathLength()
 {
-    uint32_t n = count;
+    uint32_t n = VirtualPathingNodes_iSize;
     if (n > 1)
         return BSPathingSolution_ComputeVirtualPathLength_uint(0, n - 1);
     return 0.0f;
@@ -533,7 +533,7 @@ struct PathKnot {
   PathPoint tangent;
   float parameter;
 };
-struct Path {
+struct BSPathingSolution {
   unsigned char pathData[0x90];
   BSTArrayHeapAllocator storage;
   BSTArrayBase knots;
@@ -547,7 +547,7 @@ struct Path {
   float BSPathingSolution_ComputeDistanceBetweenParameters(float start, float end) const;
 };
 
-float Path::BSPathingSolution_ComputeDistanceBetweenParameters(float start, float end) const {
+float BSPathingSolution::BSPathingSolution_ComputeDistanceBetweenParameters(float start, float end) const {
   float result;
   if (knots.size && end - start > 0.0001f) {
     unsigned first = static_cast<unsigned>(start);
@@ -679,12 +679,12 @@ float BSPathingSolution::ComputeDistanceToParameter(float afParameter) const
 
 // @f4 0x14249df60
 namespace ns_BSPathingSolution_FindPointOnPath {
-struct Object;
+struct BSPathingSolution;
 
-struct Object
+struct BSPathingSolution
 {
     uint8_t pad0[0xa0];
-    unsigned int ma0;
+    unsigned int CurrentPathingNodes_iSize;
 };
 
 struct StackObj80
@@ -692,14 +692,14 @@ struct StackObj80
     void* m0;
 };
 
-bool BSPathingSolution_ComputeLocationFromParameter(Object*, float, void*);
-bool BSPathingSolution_FindPointOnPathImpl_BSPathingSpline(Object*, void*, float, float, unsigned char, void*, void*, float);
+bool BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*, float, void*);
+bool BSPathingSolution_FindPointOnPathImpl_BSPathingSpline(BSPathingSolution*, void*, float, float, unsigned char, void*, void*, float);
 
-bool BSPathingSolution_FindPointOnPath(Object* apArg1, float apArg2, float apArg3, unsigned char apArg4, void* apArg5, void* apArg6, float apArg7)
+bool BSPathingSolution_FindPointOnPath(BSPathingSolution* apArg1, float apArg2, float apArg3, unsigned char apArg4, void* apArg5, void* apArg6, float apArg7)
 {
     unsigned char tmp[12];
     StackObj80 tmp2;
-    bool result = apArg1->ma0 > 0;
+    bool result = apArg1->CurrentPathingNodes_iSize > 0;
     if (result)
     {
         BSPathingSolution_ComputeLocationFromParameter(apArg1, apArg2, tmp);
@@ -912,7 +912,7 @@ void BSPathingSolution_FindClosestPointOnPathXY(unsigned __int64 auiArg0, unsign
 
 // @f4 0x14249f280
 namespace ns_BSPathingSolution_CopyTo {
-struct Object;
+struct BSPathingSolution;
 struct Arg1;
 
 struct Member8_Object
@@ -925,13 +925,13 @@ struct Member90_Object
 	char data[0x1c];
 };
 
-struct Object
+struct BSPathingSolution
 {
 	char pad00[0x8];
-	Member8_Object k8;
+	Member8_Object VirtualPathingNodes;
 	unsigned int u88;
 	unsigned int u8c;
-	Member90_Object k90;
+	Member90_Object CurrentPathingNodes;
 	unsigned char uac;
 	unsigned char uad;
 };
@@ -961,7 +961,7 @@ extern __declspec(thread) unsigned int etMemContextS;
 void BSTArray_CopyTo_BSVirtualPathingNode(void*, void*);
 void BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(void*, void*);
 
-void BSPathingSolution_CopyTo(Object* apThis, Arg1* apArg1)
+void BSPathingSolution_CopyTo(BSPathingSolution* apThis, Arg1* apArg1)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x4a;
@@ -969,8 +969,8 @@ void BSPathingSolution_CopyTo(Object* apThis, Arg1* apArg1)
 	apArg1->u8c = apThis->u8c;
 	apArg1->uac = (unsigned char)apThis->uac;
 	apArg1->uad = (unsigned char)apThis->uad;
-	BSTArray_CopyTo_BSVirtualPathingNode(&apThis->k8, &apArg1->k8);
-	BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(&apThis->k90, &apArg1->k90);
+	BSTArray_CopyTo_BSVirtualPathingNode(&apThis->VirtualPathingNodes, &apArg1->k8);
+	BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(&apThis->CurrentPathingNodes, &apArg1->k90);
 	etMemContextS = v0;
 }
 }   // namespace ns_BSPathingSolution_CopyTo
@@ -1727,7 +1727,7 @@ struct Arg2 {
     uint32_t count;
 };
 
-struct Obj {
+struct BSPathingStreamWrite {
     virtual void vfn0() = 0;
     virtual void vfn1() = 0;
     virtual void vfn2() = 0;
@@ -1735,10 +1735,10 @@ struct Obj {
     virtual void vfn4(uint32_t n) = 0;
 };
 
-extern void BSPathingNode_Write(Item48* it, Obj* obj);
+extern void BSPathingNode_Write(Item48* it, BSPathingStreamWrite* obj);
 
 // src: reasoned from disassembly
-bool BSPathingStreamWrite_Write_BSTArray_BSPathingNode_BSScrapArrayAllocator(Obj* obj, Arg2* arVal) {
+bool BSPathingStreamWrite_Write_BSTArray_BSPathingNode_BSScrapArrayAllocator(BSPathingStreamWrite* obj, Arg2* arVal) {
     uint32_t n = arVal->count;
     obj->vfn4(n);
     for (uint32_t i = 0; i < n; ++i) {
@@ -2688,22 +2688,22 @@ void ElementArray::BSTArray_DestructItems_BSVirtualPathingNode(uint32_t firstInd
 
 // @f4 0x1424a3700
 namespace ns_BSPathingSolution_GetFirstNode {
-struct BSPathingSolution_GetFirstNode_Struct
+struct BSPathingSolution
 {
     uint8_t unk00[0x90];
-    uint64_t unk90;
+    uint64_t CurrentPathingNodes_pBuffer;
     uint8_t unk98[0x08];
-    uint32_t unka0;
+    uint32_t CurrentPathingNodes_iSize;
 };
 
-extern "C" uint64_t BSPathingSolution_GetFirstNode(BSPathingSolution_GetFirstNode_Struct* self)
+extern "C" uint64_t BSPathingSolution_GetFirstNode(BSPathingSolution* self)
 {
-    if (self->unka0 == 0)
+    if (self->CurrentPathingNodes_iSize == 0)
     {
         return 0;
     }
 
-    return self->unk90;
+    return self->CurrentPathingNodes_pBuffer;
 }
 }   // namespace ns_BSPathingSolution_GetFirstNode
 
@@ -2730,30 +2730,30 @@ BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Entry* BS
 
 // @f4 0x1424a3740
 namespace ns_BSPathingSolution_GetLastNode {
-struct Entry {
+struct BSPathingNode {
     uint8_t data[72];
 };
 
 struct Array {
-    Entry* entries;
+    BSPathingNode* entries;
     uint8_t pad8[0x8];
     uint32_t count;
 
     bool Empty() const { return count == 0; }
-    Entry* Last() { return &entries[count - 1]; }
+    BSPathingNode* Last() { return &entries[count - 1]; }
 };
 
-struct Container {
+struct BSPathingSolution {
     uint8_t pad0[0x90];
-    Array array;
+    Array CurrentPathingNodes;
 };
 
-Entry* BSPathingSolution_GetLastNode(Container* container)
+BSPathingNode* BSPathingSolution_GetLastNode(BSPathingSolution* container)
 {
-    if (container->array.Empty()) {
+    if (container->CurrentPathingNodes.Empty()) {
         return nullptr;
     }
-    return container->array.Last();
+    return container->CurrentPathingNodes.Last();
 }
 }   // namespace ns_BSPathingSolution_GetLastNode
 
@@ -2803,7 +2803,7 @@ void MoveHeapArrayItemsOfSize48(uint8_t* array, uint32_t dest, uint32_t source, 
 
 // @f4 0x1424a38b0
 namespace ns_BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Read {
-struct Source {
+struct BSPathingStreamRead {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -2823,7 +2823,7 @@ struct Item {
 void BSTArray_BSPathingNode_BSScrapArrayAllocator_SetSize(Target* target, uint32_t count);
 void BSPathingNode_Read(Item* item, void* source);
 
-bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Read(Source* source, Target* target)
+bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Read(BSPathingStreamRead* source, Target* target)
 {
     uint32_t count;
     source->unk20(&count);
@@ -2852,7 +2852,7 @@ struct Vtable {
     void (*slot4)(void* self, uint32_t* out);
 };
 
-struct Object {
+struct BSPathingStreamRead {
     Vtable* vtable;
 };
 
@@ -2860,7 +2860,7 @@ struct Container {
     void* data;
 };
 
-extern "C" bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Read(Object* self, Container* container)
+extern "C" bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Read(BSPathingStreamRead* self, Container* container)
 {
     uint32_t count;
     self->vtable->slot4(self, &count);
@@ -3317,7 +3317,7 @@ struct Arg2 {
     uint32_t count;
 };
 
-struct Obj {
+struct BSPathingStreamWrite {
     virtual void vfn0() = 0;
     virtual void vfn1() = 0;
     virtual void vfn2() = 0;
@@ -3325,10 +3325,10 @@ struct Obj {
     virtual void vfn4(uint32_t n) = 0;
 };
 
-extern void BSPathingNode_Write(Item48* it, Obj* obj);
+extern void BSPathingNode_Write(Item48* it, BSPathingStreamWrite* obj);
 
 // src: reasoned from disassembly
-bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Write(Obj* obj, Arg2* arVal) {
+bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Write(BSPathingStreamWrite* obj, Arg2* arVal) {
     uint32_t n = arVal->count;
     obj->vfn4(n);
     for (uint32_t i = 0; i < n; ++i) {
@@ -3341,7 +3341,7 @@ bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Write(Ob
 // @f4 0x1424a41d0
 namespace ns_BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Write {
 // Output stream; slot 4 writes a 32-bit count.
-struct OutputStream
+struct BSPathingStreamWrite
 {
     virtual void Function00();
     virtual void Function01();
@@ -3356,7 +3356,7 @@ struct Record
     uint8_t data[0x48];
 };
 
-void BSPathingNode_Write(Record* record, OutputStream* stream);
+void BSPathingNode_Write(Record* record, BSPathingStreamWrite* stream);
 
 struct RecordArray
 {
@@ -3366,7 +3366,7 @@ struct RecordArray
 };
 
 // Writes the record count followed by every record.
-bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Write(OutputStream* stream, RecordArray* records)
+bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Write(BSPathingStreamWrite* stream, RecordArray* records)
 {
     uint32_t count = records->count;
     stream->WriteCount(count);

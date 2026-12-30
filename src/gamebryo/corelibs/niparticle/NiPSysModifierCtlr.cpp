@@ -19,7 +19,7 @@
 
 // @f4 0x141c647e0
 namespace ns_NiPSysModifierCtlr_CopyMembers {
-struct Object;
+struct NiPSysModifierCtlr;
 struct Arg1;
 
 struct Member50_Object
@@ -27,13 +27,13 @@ struct Member50_Object
 	char data[0x8];
 };
 
-struct Object
+struct NiPSysModifierCtlr
 {
 	char pad00[0x50];
 	Member50_Object k50;
 };
 
-struct Member50_Arg1
+struct BSFixedString
 {
 	char data[0x8];
 };
@@ -41,13 +41,13 @@ struct Member50_Arg1
 struct Arg1
 {
 	char pad00[0x50];
-	Member50_Arg1 k50;
+	BSFixedString k50;
 };
 
 void NiSingleInterpController_CopyMembers();
 void BSFixedString_operator_assign(void*, void*);
 
-void NiPSysModifierCtlr_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiPSysModifierCtlr_CopyMembers(NiPSysModifierCtlr* apThis, Arg1* apArg1)
 {
 	NiSingleInterpController_CopyMembers();
 	BSFixedString_operator_assign(&apArg1->k50, &apThis->k50);
@@ -86,20 +86,20 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 
 void NiStream_ReadLinkID(NiStream* stream);
 void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
-struct NiFixedString
+struct BSFixedString
 {
-	const char* data;
+	const char* pData;
 };
 
 struct NiPSysModifierCtlr
 {
 	char pad00[0x50];
-	NiFixedString modifierName;  // +0x50
+	BSFixedString modifierName;  // +0x50
 };
 
 void NiSingleInterpController_LoadBinary(NiPSysModifierCtlr* self, NiStream* stream);
-void NiStream_LoadFixedString(NiStream* stream, NiFixedString* str);
-void NiStream_LoadCStringAsFixedString(NiStream* stream, NiFixedString* str);
+void NiStream_LoadFixedString(NiStream* stream, BSFixedString* str);
+void NiStream_LoadCStringAsFixedString(NiStream* stream, BSFixedString* str);
 
 void NiPSysModifierCtlr_LoadBinary(NiPSysModifierCtlr* self, NiStream* stream)
 {
@@ -131,26 +131,26 @@ void NiPSysModifierCtlr_RegisterStreamables(void)
 
 // @f4 0x141c64890
 namespace ns_NiPSysModifierCtlr_SaveBinary {
-struct Object;
+struct NiPSysModifierCtlr;
 
-struct Member50_Object
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct NiPSysModifierCtlr
 {
 	char pad00[0x50];
-	Member50_Object k50;
+	BSFixedString m_kModifierName;
 };
 
 void NiSingleInterpController_SaveBinary();
 void NiStream_SaveFixedString(unsigned __int64, void*);
 
-void NiPSysModifierCtlr_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
+void NiPSysModifierCtlr_SaveBinary(NiPSysModifierCtlr* apThis, unsigned __int64 auiArg1)
 {
 	NiSingleInterpController_SaveBinary();
-	NiStream_SaveFixedString(auiArg1, &apThis->k50);
+	NiStream_SaveFixedString(auiArg1, &apThis->m_kModifierName);
 }
 }   // namespace ns_NiPSysModifierCtlr_SaveBinary
 
@@ -351,9 +351,9 @@ void NiPSysModifierCtlr_HandleReset(NiPSysEmitterCtlr*)
 
 // @f4 0x141c64a20
 namespace ns_NiPSysModifierCtlr_GetCtlrID {
-struct Object;
+struct NiPSysModifierCtlr;
 
-struct Object
+struct NiPSysModifierCtlr
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
@@ -361,7 +361,7 @@ struct Object
 
 void* BSFixedString_QString(void*);
 
-void NiPSysModifierCtlr_GetCtlrID(Object* apArg1)
+void NiPSysModifierCtlr_GetCtlrID(NiPSysModifierCtlr* apArg1)
 {
     BSFixedString_QString(&apArg1->m50);
 }
@@ -503,19 +503,19 @@ void NiPSysModifierCtlr::PostLinkObject(NiStream& kStream)
 
 // @f4 0x141c64bb0
 namespace ns_NiPSysModifierCtlr_ctor_BSFixedString {
-struct Object;
+struct NiPSysModifierCtlr;
 
-struct Member50_Object
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct NiPSysModifierCtlr
 {
 	void** pVtable;
 	char pad08[0x48];
-	Member50_Object k50;
-	unsigned __int64 u58;
+	BSFixedString m_kModifierName;
+	unsigned __int64 m_pkModifier;
 };
 
 extern void* NiPSysModifierCtlr_vftable[];
@@ -523,41 +523,41 @@ void NiSingleInterpController_ctor();
 void BSFixedString_ctor(void*);
 void BSFixedString_operator_assign(void*, unsigned __int64);
 
-Object* NiPSysModifierCtlr_ctor_BSFixedString(Object* apThis, unsigned __int64 auiArg1)
+NiPSysModifierCtlr* NiPSysModifierCtlr_ctor_BSFixedString(NiPSysModifierCtlr* apThis, unsigned __int64 auiArg1)
 {
 	NiSingleInterpController_ctor();
 	apThis->pVtable = NiPSysModifierCtlr_vftable;
-	BSFixedString_ctor(&apThis->k50);
-	apThis->u58 = 0;
-	BSFixedString_operator_assign(&apThis->k50, auiArg1);
+	BSFixedString_ctor(&apThis->m_kModifierName);
+	apThis->m_pkModifier = 0;
+	BSFixedString_operator_assign(&apThis->m_kModifierName, auiArg1);
 	return apThis;
 }
 }   // namespace ns_NiPSysModifierCtlr_ctor_BSFixedString
 
 // @f4 0x141c64c10
 namespace ns_NiPSysModifierCtlr_ctor {
-struct Member50
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct NiPSysModifierCtlr
 {
 	void** pVtable;
 	char pad08[0x48];
-	Member50 k50;
-	unsigned __int64 u58;
+	BSFixedString m_kModifierName;
+	unsigned __int64 m_pkModifier;
 };
-void NiSingleInterpController_ctor(Object* apThis);
+void NiSingleInterpController_ctor(NiPSysModifierCtlr* apThis);
 extern void* NiPSysModifierCtlr_vftable[];
 void BSFixedString_ctor(void* apThis);
 
-Object* NiPSysModifierCtlr_ctor(Object* apThis)
+NiPSysModifierCtlr* NiPSysModifierCtlr_ctor(NiPSysModifierCtlr* apThis)
 {
 	NiSingleInterpController_ctor(apThis);
 	apThis->pVtable = NiPSysModifierCtlr_vftable;
-	BSFixedString_ctor(&apThis->k50);
-	apThis->u58 = 0;
+	BSFixedString_ctor(&apThis->m_kModifierName);
+	apThis->m_pkModifier = 0;
 	return apThis;
 }
 }   // namespace ns_NiPSysModifierCtlr_ctor
@@ -701,22 +701,22 @@ bool NiPSysModifierCtlr::InterpTargetIsCorrectType(NiObjectNET* pkTarget) const
 
 // @f4 0x141c64d10
 namespace ns_NiPSysModifierCtlr_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct NiPSysModifierCtlr;
+struct NiInterpolator;
 
-struct Object
+struct NiPSysModifierCtlr
 {
     void* m0; // +0x0
     uint8_t pad8[0x40];
-    Object2* m48; // +0x48
+    NiInterpolator* m_spInterpolator; // +0x48
     unsigned char m50; // +0x50
 };
 
-struct Object2
+struct NiInterpolator
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -728,14 +728,14 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 void* NiTimeController_dtor(void*);
 
-void* NiPSysModifierCtlr_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiPSysModifierCtlr_scalar_deleting_dtor(NiPSysModifierCtlr* apArg1, int apArg2)
 {
     apArg1->m0 = NiPSysModifierCtlr_vftable;
     BSFixedString_dtor(&apArg1->m50, apArg2);
-    if (apArg1->m48 != 0)
+    if (apArg1->m_spInterpolator != 0)
     {
-        Object2* value2 = apArg1->m48;
-        if (_InterlockedDecrement((long*)&apArg1->m48->m8) == 0)
+        NiInterpolator* value2 = apArg1->m_spInterpolator;
+        if (_InterlockedDecrement((long*)&apArg1->m_spInterpolator->m_uiRefCount) == 0)
         {
             value2->vf1();
         }
@@ -771,9 +771,9 @@ const NiRTTI* NiPSysModifierCtlr::GetRTTI() const
 
 // @f4 0x141c64df0
 namespace ns_NiPSysModifierCtlr_SetModifierName {
-struct Object;
+struct NiPSysModifierCtlr;
 
-struct Object
+struct NiPSysModifierCtlr
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
@@ -781,7 +781,7 @@ struct Object
 
 void BSFixedString_operator_assign(void*);
 
-void NiPSysModifierCtlr_SetModifierName(Object* apArg1)
+void NiPSysModifierCtlr_SetModifierName(NiPSysModifierCtlr* apArg1)
 {
     BSFixedString_operator_assign(&apArg1->m50);
 }

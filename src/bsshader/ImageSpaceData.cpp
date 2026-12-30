@@ -7,7 +7,7 @@
 // @f4 0x14284c680
 namespace ns_ImageSpaceBaseData_ctor {
 #pragma pack(push, 1)
-struct Object
+struct ImageSpaceBaseData
 {
 	unsigned int u0;
 	unsigned int u4;
@@ -29,7 +29,7 @@ struct Object
 };
 #pragma pack(pop)
 
-Object* ImageSpaceBaseData_ctor(Object* apThis)
+ImageSpaceBaseData* ImageSpaceBaseData_ctor(ImageSpaceBaseData* apThis)
 {
 	apThis->u0 = 0x40400000;
 	apThis->u4 = 0x40e00000;
@@ -80,7 +80,7 @@ struct Object2
     float m54;
 };
 
-struct Object
+struct ImageSpaceBaseData
 {
     float m0;
     float m4;
@@ -106,7 +106,7 @@ struct Object
     float m54;
 };
 
-void ImageSpaceBaseData_WeightedAdd(Object2* apArg1, Object* apArg2, float apArg3)
+void ImageSpaceBaseData_WeightedAdd(Object2* apArg1, ImageSpaceBaseData* apArg2, float apArg3)
 {
     apArg1->m0 = (apArg3 * apArg2->m0) + apArg1->m0;
     apArg1->m4 = (apArg3 * apArg2->m4) + apArg1->m4;
@@ -215,7 +215,7 @@ void InitializeFieldsACAnd58And60And68And70And8CAndA4And98(uint8_t* fields) {
 
 // @f4 0x14284cb60
 namespace ns_ImageSpaceData_SetBaseData {
-struct LightParams {
+struct ImageSpaceBaseData {
     uint32_t values[22];
 };
 
@@ -231,11 +231,11 @@ struct Color {
     float blue;
 };
 
-struct LightState {
-    void ImageSpaceData_SetBaseData(const LightParams& params);
+struct ImageSpaceData {
+    void ImageSpaceData_SetBaseData(const ImageSpaceBaseData& params);
 
     union {
-        LightParams params;
+        ImageSpaceBaseData kBaseData;
         struct {
             uint8_t unk00[0x30];
             float intensity;
@@ -243,14 +243,14 @@ struct LightState {
         };
     };
     uint8_t unk58[0x50];
-    float savedIntensity;
+    float fHighestTintAmount;
 };
 
 // Copies the parameters and premultiplies the colour by the intensity.
-void LightState::ImageSpaceData_SetBaseData(const LightParams& source) {
-    params = source;
-    savedIntensity = intensity;
-    color *= savedIntensity;
+void ImageSpaceData::ImageSpaceData_SetBaseData(const ImageSpaceBaseData& source) {
+    kBaseData = source;
+    fHighestTintAmount = intensity;
+    color *= fHighestTintAmount;
 }
 }   // namespace ns_ImageSpaceData_SetBaseData
 

@@ -6,38 +6,38 @@
 
 // @f4 0x1409f99a0
 namespace ns_PipboyCommandResult_ctor {
-struct Object;
+struct PipboyCommandResult;
 
-struct Object
+struct PipboyCommandResult
 {
 	void** pVtable;
-	unsigned int u8;
-	unsigned char uc;
-	unsigned char ud;
+	unsigned int uiCommandId;
+	unsigned char bSucceeded;
+	unsigned char bShouldReply;
 };
 
 extern void* PipboyCommandResult_vftable[];
 
-Object* PipboyCommandResult_ctor(Object* apThis, unsigned int auiArg1, unsigned char auiArg2, unsigned char auiArg3)
+PipboyCommandResult* PipboyCommandResult_ctor(PipboyCommandResult* apThis, unsigned int auiArg1, unsigned char auiArg2, unsigned char auiArg3)
 {
-	apThis->u8 = (unsigned int)auiArg1;
-	apThis->uc = (unsigned char)auiArg2;
+	apThis->uiCommandId = (unsigned int)auiArg1;
+	apThis->bSucceeded = (unsigned char)auiArg2;
 	apThis->pVtable = PipboyCommandResult_vftable;
-	apThis->ud = (unsigned char)auiArg3;
+	apThis->bShouldReply = (unsigned char)auiArg3;
 	return apThis;
 }
 }   // namespace ns_PipboyCommandResult_ctor
 
 // @f4 0x1409f99c0
 namespace ns_PipboyCommandResult_Serialize {
-struct Object;
+struct PipboyCommandResult;
 struct Localm38;
 
-struct Object
+struct PipboyCommandResult
 {
 	char pad00[0x8];
-	unsigned int u8;
-	unsigned char uc;
+	unsigned int uiCommandId;
+	unsigned char bSucceeded;
 };
 
 struct Localm38
@@ -53,15 +53,15 @@ unsigned __int64 Json_Value_operator_index_char_jsoncpp(unsigned __int64, unsign
 void Json_Value_operator_assign(unsigned __int64, unsigned __int64);
 unsigned __int64 Json_Value_ctor_bool(void*, unsigned int);
 
-void PipboyCommandResult_Serialize(Object* apThis, unsigned __int64 auiArg1)
+void PipboyCommandResult_Serialize(PipboyCommandResult* apThis, unsigned __int64 auiArg1)
 {
 	Localm38 kLocalm38;
 	unsigned __int64 string = BSFixedStringCS_QString(PipboyCommandResult_CommandIdKeySC);
-	unsigned __int64 r1 = Json_Value_ctor_uint(&kLocalm38, apThis->u8);
+	unsigned __int64 r1 = Json_Value_ctor_uint(&kLocalm38, apThis->uiCommandId);
 	unsigned __int64 jsoncpp = Json_Value_operator_index_char_jsoncpp(auiArg1, string);
 	Json_Value_operator_assign(jsoncpp, r1);
 	unsigned __int64 string2 = BSFixedStringCS_QString(PipboyCommandResult_CommandSuccessKeySC);
-	unsigned __int64 r5 = Json_Value_ctor_bool(&kLocalm38, apThis->uc);
+	unsigned __int64 r5 = Json_Value_ctor_bool(&kLocalm38, apThis->bSucceeded);
 	unsigned __int64 jsoncpp2 = Json_Value_operator_index_char_jsoncpp(auiArg1, string2);
 	Json_Value_operator_assign(jsoncpp2, r5);
 }

@@ -721,13 +721,13 @@ void MagicCaster::FindExplosionTargets(BSScrapArray<NiPointer<TESObjectREFR> >& 
 
 // @f4 0x140c68b00
 namespace ns_MagicCaster_PostCreationCallback_ModifyActiveEffect {
-struct SharedObject {
+struct NiNode {
     virtual void Destroy();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
-struct PlacedRef {
+struct ActiveEffect {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -740,10 +740,10 @@ struct PlacedRef {
     virtual void Slot9();
     virtual void SetTarget(void* target);
     uint8_t unknown_08[0x38];
-    SharedObject* sharedData;
+    NiNode* spSourceNode;
     uint8_t unknown_48[0x38];
-    float scale;
-    uint32_t flags;
+    float fMagnitude;
+    uint32_t uiFlags;
 };
 
 struct CasterSource {
@@ -762,7 +762,7 @@ struct CasterSource {
     virtual void Slot12();
     virtual void Slot13();
     virtual void Slot14();
-    virtual SharedObject* GetSharedData();
+    virtual NiNode* GetSharedData();
     virtual void Slot16();
     virtual void Slot17();
     virtual void Slot18();
@@ -776,7 +776,7 @@ struct CasterSource {
     virtual void Slot26();
     virtual void Slot27();
     virtual void Slot28();
-    virtual void Apply(PlacedRef* placed, float amount, bool flag);
+    virtual void Apply(ActiveEffect* placed, float amount, bool flag);
     uint8_t unknown_08[0x34];
     float scale;
 };
@@ -788,12 +788,12 @@ struct CasterState {
 };
 
 extern void* TESObjectREFR_pPlayerRefr;
-void ActiveEffect_SetLoadCasting(PlacedRef* placed, bool flag);
+void ActiveEffect_SetLoadCasting(ActiveEffect* placed, bool flag);
 
 struct MagicCaster {
     struct PostCreationCallback {
         virtual void Slot0();
-        virtual void Run(PlacedRef* placed);
+        virtual void Run(ActiveEffect* placed);
 
         CasterSource* caster;
         uint8_t unknown_10[0x10];
@@ -807,38 +807,38 @@ struct MagicCaster {
     };
 };
 
-void MagicCaster::PostCreationCallback::Run(PlacedRef* placed)
+void MagicCaster::PostCreationCallback::Run(ActiveEffect* placed)
 {
     if (!placed) {
         return;
     }
     if (!state) {
         if (caster->GetFlag()) {
-            placed->flags |= 0x1000;
+            placed->uiFlags |= 0x1000;
         } else {
-            placed->flags &= ~0x1000u;
+            placed->uiFlags &= ~0x1000u;
         }
         float scale = caster->scale;
         if (scale != 0.0f) {
-            placed->scale = scale;
+            placed->fMagnitude = scale;
         }
-        SharedObject* newData = caster->GetSharedData();
-        SharedObject* oldData = placed->sharedData;
+        NiNode* newData = caster->GetSharedData();
+        NiNode* oldData = placed->spSourceNode;
         if (oldData != newData) {
             if (newData) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&newData->refCount));
+                _InterlockedIncrement(reinterpret_cast<long*>(&newData->m_uiRefCount));
             }
-            placed->sharedData = newData;
+            placed->spSourceNode = newData;
             if (oldData) {
-                if (_InterlockedDecrement(reinterpret_cast<long*>(&oldData->refCount)) == 0) {
+                if (_InterlockedDecrement(reinterpret_cast<long*>(&oldData->m_uiRefCount)) == 0) {
                     oldData->DeleteThis();
                 }
             }
         }
     } else if (state->IsBit28()) {
-        placed->flags |= 0x1000;
+        placed->uiFlags |= 0x1000;
     } else {
-        placed->flags &= ~0x1000u;
+        placed->uiFlags &= ~0x1000u;
     }
     if (option) {
         ActiveEffect_SetLoadCasting(placed, true);

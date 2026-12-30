@@ -6,22 +6,22 @@
 
 // @f4 0x140b88720
 namespace ns_nsPipboy_LocalMap_GetLocalMapCameraExtents {
-struct Point3 {
+struct NiPoint3 {
   float x, y, z;
-  Point3() {}
-  Point3(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point3(const Point3 &b) : x(b.x), y(b.y), z(b.z) {}
-  Point3 &operator=(const Point3 &b) {
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &b) : x(b.x), y(b.y), z(b.z) {}
+  NiPoint3 &operator=(const NiPoint3 &b) {
     x = b.x;
     y = b.y;
     z = b.z;
     return *this;
   }
-  Point3 operator+(const Point3 &b) const {
-    return Point3(x + b.x, y + b.y, z + b.z);
+  NiPoint3 operator+(const NiPoint3 &b) const {
+    return NiPoint3(x + b.x, y + b.y, z + b.z);
   }
-  Point3 operator*(float s) const { return Point3(x * s, y * s, z * s); }
-  bool operator==(const Point3 &b) const {
+  NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
+  bool operator==(const NiPoint3 &b) const {
     return x == b.x && y == b.y && z == b.z;
   }
 };
@@ -31,7 +31,7 @@ struct Frustum {
 };
 struct Camera {
   char cameraState[0x80];
-  __declspec(align(16)) Point3 up, right, position;
+  __declspec(align(16)) NiPoint3 up, right, position;
   char projectionState[0xb4];
   Frustum frustum;
 };
@@ -44,7 +44,7 @@ struct CameraNode {
       destroy();
   }
   char transformState[0x54];
-  Point3 translation;
+  NiPoint3 translation;
 };
 struct CameraController {
   virtual ~CameraController();
@@ -60,11 +60,11 @@ struct Viewport {
 };
 extern Viewport *nsPipboy_LocalMap_pMapRenderer;
 extern BSSpinLock nsPipboy_LocalMap_RendererLock;
-extern const Point3 NiPoint3_ZERO;
+extern const NiPoint3 NiPoint3_ZERO;
 extern void BSSpinLock_Lock(BSSpinLock *, const char *);
 extern bool TESCamera_GetCameraRoot(CameraController *, CameraNode **);
 
-void nsPipboy_LocalMap_GetLocalMapCameraExtents(Point3 &topLeft, Point3 &topRight, Point3 &bottomLeft) {
+void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3 &topLeft, NiPoint3 &topRight, NiPoint3 &bottomLeft) {
   if (nsPipboy_LocalMap_pMapRenderer) {
     BSSpinLock_Lock(&nsPipboy_LocalMap_RendererLock, 0);
     CameraNode *node = 0;
@@ -73,9 +73,9 @@ void nsPipboy_LocalMap_GetLocalMapCameraExtents(Point3 &topLeft, Point3 &topRigh
         nsPipboy_LocalMap_pMapRenderer->controller.initialize();
       Camera *camera = nsPipboy_LocalMap_pMapRenderer->camera;
       Frustum f = camera->frustum;
-      Point3 right = camera->right;
-      Point3 pos = camera->position;
-      Point3 up = camera->up;
+      NiPoint3 right = camera->right;
+      NiPoint3 pos = camera->position;
+      NiPoint3 up = camera->up;
       topLeft = pos + right * f.left + up * f.top;
       topRight = pos + right * f.right + up * f.top;
       bottomLeft = pos + right * f.left + up * f.bottom;

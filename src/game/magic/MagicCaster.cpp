@@ -1206,22 +1206,22 @@ extern "C" bool MagicCaster_FindTargets_uint(void* self, float scale, int* state
 extern "C" void MagicCaster_InterruptCast(void* self, int value);
 extern "C" bool MagicCaster_ReleaseCast(void* self, void* data, int value);
 
-struct SelfState
+struct MagicCaster
 {
     void** unk00;
-    uint64_t unk08;
+    uint64_t hSounds_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    void* unk28;
-    uint32_t unk30;
-    uint32_t unk34;
-    float unk38;
-    uint32_t pad3c;
-    uint32_t unk40;
+    void* pCurrentSpell;
+    uint32_t eState;
+    uint32_t fCastingTimer;
+    float fCurrentSpellCost;
+    uint32_t fMagnitudeOverride;
+    uint32_t fNextTargetUpdate;
 };
 
-struct CallParams
+struct QuickReleaseParameters
 {
     void* unk00;
     void* unk08;
@@ -1236,29 +1236,29 @@ struct VTableObject
     void** unk00;
 };
 
-typedef void (__fastcall* SelfCallFn)(SelfState* self);
-typedef void (__fastcall* SelfCallArgFn)(SelfState* self, void* arg);
-typedef SelfState* (__fastcall* SelfFetchFn)(SelfState* self);
+typedef void (__fastcall* SelfCallFn)(MagicCaster* self);
+typedef void (__fastcall* SelfCallArgFn)(MagicCaster* self, void* arg);
+typedef MagicCaster* (__fastcall* SelfFetchFn)(MagicCaster* self);
 typedef uint32_t (__fastcall* TargetCheckFn)(VTableObject* target);
 typedef VTableObject* (__fastcall* ProviderGetFn)(VTableObject* provider);
 typedef void (__fastcall* CompletionFn)(void* target, void* provider, uint32_t arg);
 
-void MagicCaster_ProcessQuickRelease(SelfState* self, CallParams* params)
+void MagicCaster_ProcessQuickRelease(MagicCaster* self, QuickReleaseParameters* params)
 {
     if (params->unk00 == 0)
         return;
 
     uint32_t zero = 0;
     void* spell = params->unk00;
-    self->unk28 = spell;
+    self->pCurrentSpell = spell;
     if (spell != 0)
         ((SelfCallFn)self->unk00[0x15])(self);
     else {
-        self->unk40 = zero;
-        self->unk34 = zero;
-        self->unk38 = 1.0f;
+        self->fNextTargetUpdate = zero;
+        self->fCastingTimer = zero;
+        self->fCurrentSpellCost = 1.0f;
     }
-    self->unk30 = zero;
+    self->eState = zero;
     ((SelfCallArgFn)self->unk00[0x11])(self, spell);
     MagicCaster_SetDesiredTarget(self, params->unk08);
 
@@ -3029,18 +3029,18 @@ void MagicCaster::PlaySound(MagicSystem::SoundID aeID)
 
 // @f4 0x140c66b20
 namespace ns_MagicCaster_ReleaseSound {
-struct IndexedHandles {
+struct MagicCaster {
     uintptr_t header;
-    uint64_t* handles;
+    uint64_t* hSounds_pBuffer;
 };
 
 extern bool BSSoundHandle_IsValid(const uint64_t* handle);
 extern bool BSSoundHandle_Release(uint64_t* handle, bool release);
 
-void MagicCaster_ReleaseSound(IndexedHandles* table, uint32_t index)
+void MagicCaster_ReleaseSound(MagicCaster* table, uint32_t index)
 {
-    if (BSSoundHandle_IsValid(&table->handles[index])) {
-        BSSoundHandle_Release(&table->handles[index], true);
+    if (BSSoundHandle_IsValid(&table->hSounds_pBuffer[index])) {
+        BSSoundHandle_Release(&table->hSounds_pBuffer[index], true);
     }
 }
 }   // namespace ns_MagicCaster_ReleaseSound
@@ -4233,7 +4233,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -4247,7 +4247,7 @@ struct Source {
 void BSTArray_ForEach_lambda_6aec5a6b(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_6aec5a6b(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_lambda_6aec5a6b(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -4287,28 +4287,28 @@ struct SlotEntry
 bool BSSoundHandle_IsValid(SlotEntry* entry);
 void BSSoundHandle_Release(SlotEntry* entry, uint8_t flag);
 
-struct SlotTable
+struct MagicCaster
 {
     uint8_t    unk00[8];
-    SlotEntry* entries;
+    SlotEntry* hSounds_pBuffer;
 };
 
-struct SlotWalker
+struct ReleaseSoundFunctor
 {
-    SlotTable* table;
+    MagicCaster* rCaster;
 
     void EffectSetting_ForEachCastingSound_ReleaseSoundFunctor();
 };
 
-void SlotWalker::EffectSetting_ForEachCastingSound_ReleaseSoundFunctor()
+void ReleaseSoundFunctor::EffectSetting_ForEachCastingSound_ReleaseSoundFunctor()
 {
     int i = 0;
     do
     {
-        SlotTable* t = table;
-        SlotEntry* e = t->entries + static_cast<uint32_t>(i);
+        MagicCaster* t = rCaster;
+        SlotEntry* e = t->hSounds_pBuffer + static_cast<uint32_t>(i);
         if (BSSoundHandle_IsValid(e))
-            BSSoundHandle_Release(t->entries + static_cast<uint32_t>(i), 1);
+            BSSoundHandle_Release(t->hSounds_pBuffer + static_cast<uint32_t>(i), 1);
         ++i;
     } while (i <= 4);
 }

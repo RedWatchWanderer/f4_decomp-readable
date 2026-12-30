@@ -129,38 +129,38 @@ void BSLightingShaderPropertyUShortController_CopyMembers(TargetObject* self, Ta
 // @f4 0x1428c5000
 namespace ns_BSLightingShaderPropertyUShortController_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 4-byte field at +0x50.  src: reasoned name
-struct Record {
+struct BSLightingShaderPropertyUShortController {
     char unknown000[0x50];
-    uint32_t value;
+    uint32_t uiType;
 
-    void BSLightingShaderPropertyUShortController_LoadBinary(File* file);
+    void BSLightingShaderPropertyUShortController_LoadBinary(NiStream* file);
 };
 
-void NiFloatInterpController_LoadBinary(Record* record, File* file);
+void NiFloatInterpController_LoadBinary(BSLightingShaderPropertyUShortController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::BSLightingShaderPropertyUShortController_LoadBinary(File* file)
+void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_LoadBinary(NiStream* file)
 {
     NiFloatInterpController_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_LoadBinary
 
@@ -193,7 +193,7 @@ void BSLightingShaderPropertyUShortController_RegisterStreamables(void)
 // @f4 0x1428c50b0
 namespace ns_BSLightingShaderPropertyUShortController_SaveBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -201,31 +201,31 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 // A record with a 4-byte field at +0x50.  src: reasoned name
-struct Record {
+struct BSLightingShaderPropertyUShortController {
     char unknown000[0x50];
-    uint32_t value;
+    uint32_t uiType;
 
-    void BSLightingShaderPropertyUShortController_SaveBinary(File* file);
+    void BSLightingShaderPropertyUShortController_SaveBinary(NiStream* file);
 };
 
-void NiFloatInterpController_SaveBinary(Record* record, File* file);
+void NiFloatInterpController_SaveBinary(BSLightingShaderPropertyUShortController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::BSLightingShaderPropertyUShortController_SaveBinary(File* file)
+void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_SaveBinary(NiStream* file)
 {
     NiFloatInterpController_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_SaveBinary
 
@@ -354,10 +354,10 @@ void BSLightingShaderPropertyUShortController_InitSDM()
 namespace ns_BSLightingShaderPropertyUShortController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; TypeInfo* parent; };
 extern TypeInfo BSLightingShaderProperty_ms_RTTI;
-struct Object { virtual void slot0(); virtual void slot1(); virtual TypeInfo* getType(); };
-struct Controller { bool BSLightingShaderPropertyUShortController_InterpTargetIsCorrectType(Object* object) const; };
+struct NiObjectNET { virtual void slot0(); virtual void slot1(); virtual TypeInfo* getType(); };
+struct BSLightingShaderPropertyUShortController { bool BSLightingShaderPropertyUShortController_InterpTargetIsCorrectType(NiObjectNET* object) const; };
 // Checks the object's runtime type and its ancestors.
-bool Controller::BSLightingShaderPropertyUShortController_InterpTargetIsCorrectType(Object* object) const {
+bool BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_InterpTargetIsCorrectType(NiObjectNET* object) const {
  if(object) {
   TypeInfo* type=object->getType();
   if(type) { do { if(type==&BSLightingShaderProperty_ms_RTTI) return true; type=type->parent; } while(type); }
@@ -369,10 +369,10 @@ bool Controller::BSLightingShaderPropertyUShortController_InterpTargetIsCorrectT
 // @f4 0x1428c5280
 namespace ns_BSLightingShaderPropertyUShortController_GetTargetFloatValue {
 struct Inner { uint8_t unknown0[0x58]; uint16_t* f58; };
-struct Obj { uint8_t unknown0[0x38]; Inner* f38; uint8_t unknown40[0x10]; uint32_t f50; };
+struct BSLightingShaderPropertyUShortController { uint8_t unknown0[0x38]; Inner* f38; uint8_t unknown40[0x10]; uint32_t f50; };
 extern uint32_t BSLightingShaderPropertyUShortController_uiUShortOffsetTableA[];
 // Looks up the indexed word and writes it to out as a float.
-void BSLightingShaderPropertyUShortController_GetTargetFloatValue(Obj* a, float* out)
+void BSLightingShaderPropertyUShortController_GetTargetFloatValue(BSLightingShaderPropertyUShortController* a, float* out)
 {
     uint32_t idx = BSLightingShaderPropertyUShortController_uiUShortOffsetTableA[a->f50];
     uint16_t v = a->f38->f58[idx];
@@ -437,22 +437,22 @@ bool BSLightingShaderPropertyUShortController_lambda_60c118ec_helper_func_cdecl(
 
 // @f4 0x1428c53b0
 namespace ns_BSLightingShaderPropertyUShortController_dtor {
-struct RefCounted
+struct NiInterpolator
 {
-	virtual ~RefCounted() {}
+	virtual ~NiInterpolator() {}
 	virtual void DeleteThis() {}
-	long refCount;
+	long m_uiRefCount;
 
 	void DecRef()
 	{
-		if ( _InterlockedDecrement( &refCount ) == 0 )
+		if ( _InterlockedDecrement( &m_uiRefCount ) == 0 )
 		{
 			DeleteThis();
 		}
 	}
 };
 
-struct Container
+struct BSLightingShaderPropertyUShortController
 {
 	uint64_t unk_field_1;
 	uint64_t unk_field_2;
@@ -461,16 +461,16 @@ struct Container
 	uint64_t unk_field_5;
 	uint64_t unk_field_6;
 	uint64_t unk_field_7;
-	uint64_t unk_field_8;
-	uint64_t unk_field_9;
-	RefCounted* refCountedPtr;
+	uint64_t m_pkTarget;
+	uint64_t m_spNext;
+	NiInterpolator* m_spInterpolator;
 };
 
 extern "C" void NiTimeController_dtor(void* param);
 
-void BSLightingShaderPropertyUShortController_dtor(Container* container)
+void BSLightingShaderPropertyUShortController_dtor(BSLightingShaderPropertyUShortController* container)
 {
-	RefCounted* ptr = container->refCountedPtr;
+	NiInterpolator* ptr = container->m_spInterpolator;
 	if ( ptr )
 	{
 		ptr->DecRef();
@@ -511,15 +511,15 @@ void* BSLightingShaderPropertyUShortController_scalar_deleting_dtor(void** self,
 // @f4 0x1428c5450
 namespace ns_BSLightingShaderPropertyUShortController_GetCtlrID {
 extern void* BSLightingShaderPropertyUShortController_GetCtlrID_pID2Str[];
-struct Object {
+struct BSLightingShaderPropertyUShortController {
     char pad00[0x50];
-    uint32_t kind;  // 50
+    uint32_t uiType;  // 50
 };
 
 // Looks up the object's kind (+0x50) in the table at 0x1438cb110.
-void* BSLightingShaderPropertyUShortController_GetCtlrID(Object* object)
+void* BSLightingShaderPropertyUShortController_GetCtlrID(BSLightingShaderPropertyUShortController* object)
 {
-    return BSLightingShaderPropertyUShortController_GetCtlrID_pID2Str[object->kind];
+    return BSLightingShaderPropertyUShortController_GetCtlrID_pID2Str[object->uiType];
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_GetCtlrID
 
@@ -543,24 +543,24 @@ struct Inner {
     char pad00[0x58];
     uint16_t* base;  // 58
 };
-struct Object {
+struct BSLightingShaderPropertyUShortController {
     char pad00[0x38];
-    Inner* inner;  // 38
+    Inner* m_pkTarget;  // 38
     char pad40[0x10];
-    uint32_t kind;           // 50
+    uint32_t uiType;           // 50
 };
 
 // The inner object's 16-bit element the table at 0x146733270 gives for the kind.
-uint16_t* BSLightingShaderPropertyUShortController_QTarget(Object* object)
+uint16_t* BSLightingShaderPropertyUShortController_QTarget(BSLightingShaderPropertyUShortController* object)
 {
-    uint32_t index = BSLightingShaderPropertyUShortController_uiUShortOffsetTableA[object->kind];
-    return &object->inner->base[index];
+    uint32_t index = BSLightingShaderPropertyUShortController_uiUShortOffsetTableA[object->uiType];
+    return &object->m_pkTarget->base[index];
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_QTarget
 
 // @f4 0x1428c5490
 namespace ns_BSLightingShaderPropertyUShortController_QType {
-struct UnkObject {
+struct BSLightingShaderPropertyUShortController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -568,20 +568,20 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext;
+    uint64_t m_spInterpolator;
+    int uiType;
 };
 
-int BSLightingShaderPropertyUShortController_QType(UnkObject* self) {
-    return self->unk50;
+int BSLightingShaderPropertyUShortController_QType(BSLightingShaderPropertyUShortController* self) {
+    return self->uiType;
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_QType
 
 // @f4 0x1428c54a0
 namespace ns_BSLightingShaderPropertyUShortController_SetType {
-struct UnkObject {
+struct BSLightingShaderPropertyUShortController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -589,14 +589,14 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext;
+    uint64_t m_spInterpolator;
+    int uiType;
 };
 
-void BSLightingShaderPropertyUShortController_SetType(UnkObject* self, int value) {
-    self->unk50 = value;
+void BSLightingShaderPropertyUShortController_SetType(BSLightingShaderPropertyUShortController* self, int value) {
+    self->uiType = value;
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_SetType
 

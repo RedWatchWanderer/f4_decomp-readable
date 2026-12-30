@@ -713,7 +713,7 @@ class BSShaderProperty {
     bool GetFlag(unsigned __int64 auiMask) const { return (uiFlags & auiMask) > 0; }
 };
 
-struct TriShapeRendererData {
+struct TriShape {
     unsigned __int64 uiVertexDesc; // 0x0
     void *pVB;                     // 0x8
     void *pIB;                     // 0x10
@@ -759,7 +759,7 @@ extern unsigned __int64 BSGraphics_Utility_InsertSameVertexColorForAllVertices(c
                                       const NiColorA &arColorC, unsigned char *apDest);
 extern void BSShaderProperty_SetFlag(BSShaderProperty *self, unsigned int aiFlag, bool abSetFlag);
 // The result supplies the descriptor and both buffer pointers.
-extern TriShapeRendererData *BSGraphics_Renderer_CreateTriShape_uint_ushort(void *self, unsigned int &arDataSize, void *apVertexData,
+extern TriShape *BSGraphics_Renderer_CreateTriShape_uint_ushort(void *self, unsigned int &arDataSize, void *apVertexData,
                                            unsigned __int64 auiVertexDesc, unsigned short *apIndices,
                                            unsigned int auiIndexCount);
 extern void BSMergeInstancedTriShape_SetupShapeDataBuffer(BSMergeInstancedTriShape *self, void *apShapeData, unsigned int aShapeCount);
@@ -771,7 +771,7 @@ extern void BSMergeInstancedTriShape_SetupVertexShaderConstants(BSMergeInstanced
                           unsigned int aIndexAlignment);
 extern void BSGraphics_WaitBufferUntilReady_bool(void *apBuffer, bool aShouldEscalateRequest);
 // The second argument is the newly created renderer object. The shape is passed without a base adjustment.
-extern void BSGeometry_SetRendererData(BSMergeInstancedTriShape *self, TriShapeRendererData *apData);
+extern void BSGeometry_SetRendererData(BSMergeInstancedTriShape *self, TriShape *apData);
 // The object base for RemoveExtraData has the same address as the shape.
 extern bool NiObjectNET_RemoveExtraData(BSMergeInstancedTriShape *self, const BSFixedString &kKey);
 
@@ -1127,7 +1127,7 @@ void BSPackedCombinedGeomDataExtra::BuildMergeInstancedTriShapeData(BSMergeInsta
     }
 
     unsigned int uitotalSize = uitotalVerts * vertexSize;
-    TriShapeRendererData *ptriShape =
+    TriShape *ptriShape =
         BSGraphics_Renderer_CreateTriShape_uint_ushort(BSGraphics_gRenderer, uitotalSize, pvertexBuffer, uidesc, pindexBuffer, uitotalIndices);
     arShape.usNumVerts = static_cast<unsigned short>(uitotalVerts);
     arShape.uiTotalAlignedTris = uitotalTris;

@@ -76,9 +76,9 @@ const void* getVtablehkbHoldFromBlendingTransitionEffect()
 
 // @f4 0x141dee670
 namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbHoldFromBlendingTransitionEffect;
 
-struct Object
+struct hkbHoldFromBlendingTransitionEffect
 {
     void* m0; // +0x0
 };
@@ -86,7 +86,7 @@ struct Object
 extern unsigned char hkbHoldFromBlendingTransitionEffect_vftable[];
 void hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkbHoldFromBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkbHoldFromBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(hkbHoldFromBlendingTransitionEffect* apArg1)
 {
     hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(apArg1);
     apArg1->m0 = hkbHoldFromBlendingTransitionEffect_vftable;

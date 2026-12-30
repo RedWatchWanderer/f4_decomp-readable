@@ -199,18 +199,18 @@ struct LinkData {
     SourceForm* source;
 };
 
-struct FormLink {
+struct EscortActorPackageData {
     void EscortActorPackageData_Init(const uint32_t& id, SourceForm* source);
 
     uint64_t unk00;
     LinkData data;
-    void* resolved;
+    void* pPackageData;
 };
 
 // Initialises the link and resolves its source.
-void FormLink::EscortActorPackageData_Init(const uint32_t& id, SourceForm* source) {
+void EscortActorPackageData::EscortActorPackageData_Init(const uint32_t& id, SourceForm* source) {
     data.LinkData::LinkData(id, source);
-    resolved = TESPackage_GetEscortPackageData(source);
+    pPackageData = TESPackage_GetEscortPackageData(source);
 }
 }   // namespace ns_EscortActorPackageData_Init
 
@@ -328,9 +328,9 @@ class EscortPackageBuffer;
 
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject count, low 10 bits, at +0x28)
-struct EscortReference {
+struct Actor {
     uint8_t unk00[0x28];
-    uint32_t handleRefCount;   // 28
+    uint32_t m_uiRefCount;   // 28
 };
 
 // src: modding community (ObjectRefHandle: a 32-bit handle; a reference with no handle count gets the null handle)
@@ -339,45 +339,45 @@ struct EscortRefHandle {
 };
 
 // src: reasoned layout from this function: the load context, the buffer first; the buffer's +0x28 holds the reference
-struct EscortPackageContext {
-    EscortPackageBuffer* buffer;
+struct ActorPackageLoadFormBuffer {
+    EscortPackageBuffer* pBuffer;
 };
 
 void BGSLoadGameBuffer_LoadFormID(EscortPackageBuffer* buffer, uint32_t* formID);                       // reads a form ID
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                    // TESForm::GetFormByID (modding-community name)
 void* TESPackage_GetEscortPackageData(TESPackage* package);                                                // the package's value kept at +0x18
-EscortReference* BGSLoadFormData_GetActor(void* value);                                             // the reference the buffer holds
-void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(EscortRefHandle* handle, EscortReference* reference);                 // makes a handle for the reference
+Actor* BGSLoadFormData_GetActor(void* value);                                             // the reference the buffer holds
+void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(EscortRefHandle* handle, Actor* reference);                 // makes a handle for the reference
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;                                                           // the null reference handle
 
 // src: RTTI (.?AVEscortActorPackageData@@); fields from this function
-struct EscortActorPackageDataView {
+struct EscortActorPackageData {
     void* vtable;
-    uint32_t handle;         // 08
+    uint32_t hActor;         // 08
     uint32_t unk0C;
-    TESPackage* package;     // 10
-    void* unk18;             // 18
+    TESPackage* pPackage;     // 10
+    void* pPackageData;             // 18
 };
 
 // src: RTTI (slot 6 of EscortActorPackageData's vtable); the function's name is not known. Reads the package (as a
 // form ID, cast to TESPackage), keeps TESPackage_GetEscortPackageData's value for it at +0x18, and stores the handle of the reference
 // the buffer holds at +0x08 (the null handle when it has none).
-void EscortActorPackageData_LoadGame(EscortActorPackageDataView* data, EscortPackageContext* context)
+void EscortActorPackageData_LoadGame(EscortActorPackageData* data, ActorPackageLoadFormBuffer* context)
 {
-    EscortPackageBuffer* buffer = context->buffer;
+    EscortPackageBuffer* buffer = context->pBuffer;
     {
         uint32_t formID = 0;
         BGSLoadGameBuffer_LoadFormID(buffer, &formID);
-        data->package = dynamic_cast<TESPackage*>(static_cast<TESForm*>(TESForm_GetFormByNumericID(formID)));
+        data->pPackage = dynamic_cast<TESPackage*>(static_cast<TESForm*>(TESForm_GetFormByNumericID(formID)));
     }
-    data->unk18 = data->package ? TESPackage_GetEscortPackageData(data->package) : 0;
-    EscortReference* reference = BGSLoadFormData_GetActor(reinterpret_cast<char*>(buffer) + 0x28);
-    if (reference && !(reference->handleRefCount & 0x3FF)) {
-        data->handle = BSUntypedPointerHandle_21_5_hNull;
+    data->pPackageData = data->pPackage ? TESPackage_GetEscortPackageData(data->pPackage) : 0;
+    Actor* reference = BGSLoadFormData_GetActor(reinterpret_cast<char*>(buffer) + 0x28);
+    if (reference && !(reference->m_uiRefCount & 0x3FF)) {
+        data->hActor = BSUntypedPointerHandle_21_5_hNull;
     } else {
         EscortRefHandle handle;
         BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&handle, reference);
-        data->handle = handle.value;
+        data->hActor = handle.value;
     }
 }
 }   // namespace ns_EscortActorPackageData_LoadGame

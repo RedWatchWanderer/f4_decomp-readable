@@ -90,10 +90,10 @@ void hkThreadMemory::blockFree(void * p, int nbytes)
 
 // @f4 0x141e21030
 namespace ns_hkThreadMemory_bufAlloc {
-struct Object;
+struct hkThreadMemory;
 struct Object2;
 
-struct Object
+struct hkThreadMemory
 {
     virtual void vf0();
     virtual void vf1(int);
@@ -105,7 +105,7 @@ struct Object2
 };
 
 
-void hkThreadMemory_bufAlloc(Object* apArg1, Object2* apArg2)
+void hkThreadMemory_bufAlloc(hkThreadMemory* apArg1, Object2* apArg2)
 {
     apArg1->vf1(apArg2->m0);
 }
@@ -190,10 +190,10 @@ void hkThreadMemory::blockAllocBatch(void** ptrsOut, int numPtrs, int blockSize)
 
 // @f4 0x141e21170
 namespace ns_hkThreadMemory_blockFreeBatch {
-class hkMemoryAllocator_e21170
+class hkMemoryAllocator
 {
 public:
-    virtual ~hkMemoryAllocator_e21170();
+    virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
     virtual void blockFree(void* p, int numBytes);
     virtual void* bufAlloc(int& reqNumBytesInOut);
@@ -203,13 +203,13 @@ public:
     virtual void blockFreeBatch(void** ptrs, int numPtrs, int blockSize);
 };
 
-class hkThreadMemory_e21170 : public hkMemoryAllocator_e21170
+class hkThreadMemory : public hkMemoryAllocator
 {
 public:
     virtual void blockFreeBatch(void** ptrsIn, int numPtrs, int blockSize);
 
 private:
-    hkMemoryAllocator_e21170* m_memory;
+    hkMemoryAllocator* m_memory;
     int m_maxNumElemsOnFreeList;
     unsigned char m_free_list[272];
     int m_row_to_size_lut[17];
@@ -218,7 +218,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x141e21170
-void hkThreadMemory_e21170::blockFreeBatch(void** ptrsIn, int numPtrs, int blockSize)
+void hkThreadMemory::blockFreeBatch(void** ptrsIn, int numPtrs, int blockSize)
 {
     if (blockSize <= 0x2000)
     {
@@ -235,28 +235,28 @@ void hkThreadMemory_e21170::blockFreeBatch(void** ptrsIn, int numPtrs, int block
 namespace ns_hkThreadMemory_ctor {
 extern const char hkThreadMemory_vftable;
 
-struct ThreadMemoryBlock
+struct FreeList
 {
     void* ptr;
     uint32_t size;
 };
 
-struct ThreadMemory
+struct hkThreadMemory
 {
     const void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    ThreadMemoryBlock blocks[17];
+    FreeList blocks[17];
 };
 
-void hkThreadMemory_initLookupTables(ThreadMemory* self);
-void hkThreadMemory_setMemory(ThreadMemory* self, uint32_t first, uint32_t second);
+void hkThreadMemory_initLookupTables(hkThreadMemory* self);
+void hkThreadMemory_setMemory(hkThreadMemory* self, uint32_t first, uint32_t second);
 
-ThreadMemory* hkThreadMemory_ctor(ThreadMemory* self)
+hkThreadMemory* hkThreadMemory_ctor(hkThreadMemory* self)
 {
     self->vtable = &hkThreadMemory_vftable;
     int index = 16;
-    ThreadMemoryBlock* block = self->blocks;
+    FreeList* block = self->blocks;
     do {
         --index;
         block->ptr = 0;
@@ -276,7 +276,7 @@ extern const char hkThreadMemory_vftable;
 void hkThreadMemory_initLookupTables(void* self);
 void hkThreadMemory_setMemory(void* self, void* arg, int count);
 
-struct hkThreadMemory1
+struct hkThreadMemory
 {
     void* vtable;
     void* m_memory;
@@ -289,10 +289,10 @@ struct hkThreadMemory1
     } m_free_list[17];
 };
 
-hkThreadMemory1* hkThreadMemory_ctor_hkMemoryAllocator(hkThreadMemory1* self, void* arg)
+hkThreadMemory* hkThreadMemory_ctor_hkMemoryAllocator(hkThreadMemory* self, void* arg)
 {
     self->vtable = (void*)&hkThreadMemory_vftable;
-    hkThreadMemory1::FreeList1* bucket = self->m_free_list;
+    hkThreadMemory::FreeList1* bucket = self->m_free_list;
     for (int i = 16; i >= 0; --i, ++bucket)
     {
         bucket->ptr = nullptr;
@@ -306,9 +306,9 @@ hkThreadMemory1* hkThreadMemory_ctor_hkMemoryAllocator(hkThreadMemory1* self, vo
 
 // @f4 0x141e212e0
 namespace ns_hkThreadMemory_setMemory {
-struct Object;
+struct hkThreadMemory;
 
-struct Object
+struct hkThreadMemory
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -316,7 +316,7 @@ struct Object
 };
 
 
-void hkThreadMemory_setMemory(Object* apArg1, void* apArg2, int apArg3)
+void hkThreadMemory_setMemory(hkThreadMemory* apArg1, void* apArg2, int apArg3)
 {
     if (apArg2 != 0)
     {
@@ -881,7 +881,7 @@ void NodeStack::hkThreadMemory_FreeList_put(ListNode* a_node)
 
 // @f4 0x141e21b00
 namespace ns_hkThreadMemory_rowToSize {
-struct Object
+struct hkThreadMemory
 {
     uint32_t hkThreadMemory_rowToSize(int32_t index) const;
 
@@ -890,7 +890,7 @@ struct Object
 };
 
 // Returns the value at the index.
-uint32_t Object::hkThreadMemory_rowToSize(int32_t index) const
+uint32_t hkThreadMemory::hkThreadMemory_rowToSize(int32_t index) const
 {
     return values[index];
 }

@@ -83,9 +83,9 @@ const void* getVtablehkpCogWheelConstraintData()
 
 // @f4 0x141df1ce0
 namespace ns_hkpCogWheelConstraintData_ctor {
-struct Object;
+struct hkpCogWheelConstraintData;
 
-struct Object
+struct hkpCogWheelConstraintData
 {
     void* m0; // +0x0
 };
@@ -93,7 +93,7 @@ struct Object
 extern unsigned char hkpCogWheelConstraintData_vftable[];
 void hkpConstraintData_ctor(void*);
 
-void* hkpCogWheelConstraintData_ctor(Object* apArg1)
+void* hkpCogWheelConstraintData_ctor(hkpCogWheelConstraintData* apArg1)
 {
     hkpConstraintData_ctor(apArg1);
     apArg1->m0 = hkpCogWheelConstraintData_vftable;

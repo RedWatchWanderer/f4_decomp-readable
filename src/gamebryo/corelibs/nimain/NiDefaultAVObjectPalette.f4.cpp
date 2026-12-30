@@ -167,7 +167,7 @@ private:
     const void* m_kHandle;
 };
 
-class NiStreamReader
+class NiBinaryStream
 {
 public:
     virtual void Unused0();
@@ -178,7 +178,7 @@ public:
     virtual size_t Read(void* apDestination, size_t auiSize);
 
 private:
-    size_t m_uiPosition;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream
@@ -187,14 +187,14 @@ public:
     void LoadCStringAsFixedString(BSFixedString& arString);
     NiObject* ResolveLinkID();
 
-    NiStreamReader* GetReader()
+    NiBinaryStream* GetReader()
     {
         return m_pReader;
     }
 
 private:
     unsigned char _pad0000[0x398];
-    NiStreamReader* m_pReader;
+    NiBinaryStream* m_pReader;
 };
 
 class NiAVObjectPalette
@@ -233,7 +233,7 @@ void NiDefaultAVObjectPalette::LoadBinary(NiStream& arStream)
     m_pkScene = reinterpret_cast<NiAVObject*>(arStream.ResolveLinkID());
 
     unsigned int uiCount = 0;
-    NiStreamReader* pReader = arStream.GetReader();
+    NiBinaryStream* pReader = arStream.GetReader();
     size_t uiRead = pReader->Read(&uiCount, sizeof(uiCount));
     *reinterpret_cast<size_t*>(reinterpret_cast<unsigned char*>(pReader) + sizeof(void*)) += uiRead;
 

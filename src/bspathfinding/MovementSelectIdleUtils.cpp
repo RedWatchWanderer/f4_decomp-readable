@@ -64,7 +64,7 @@ void ISelectIdleFilter_dtor(void* self)
 namespace ns_IMovementSelectIdle_PlayIdle {
 extern char* BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS;  // a manager singleton
 
-struct Self {
+struct IMovementSelectIdle {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -72,7 +72,7 @@ struct Self {
 };
 
 // Calls the object's fourth virtual function with its three arguments and the member at +0x28 of BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS.
-void IMovementSelectIdle_PlayIdle(Self* object, void* first, void* second, void* third)
+void IMovementSelectIdle_PlayIdle(IMovementSelectIdle* object, void* first, void* second, void* third)
 {
     object->Run(first, second, third, BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS + 0x28);
 }
@@ -191,13 +191,13 @@ struct ObjectA;
 struct ObjectB;
 struct ObjectC;
 
-struct ObjectD
+struct IMovementSelectIdle
 {
     virtual void unk00();
     virtual bool unk08(void* data, void* selection, void* result);
 };
 
-struct ObjectE
+struct IdleResultMovementData
 {
     float position[3];
     uint32_t unk0c;
@@ -243,7 +243,7 @@ static inline float ScaledLength(const float* values, __m128 mask)
 
 bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
     ObjectA* state,
-    ObjectD* selector,
+    IMovementSelectIdle* selector,
     ObjectB* query,
     ObjectC* data,
     float speed,
@@ -251,7 +251,7 @@ bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
     float targetDistance,
     bool flag1,
     bool flag2,
-    ObjectE& result)
+    IdleResultMovementData& result)
 {
     MovementSelectIdleUtils::SelectClosestIdleToMovementSelectionData selection;
     selection.rIdleSelectionMovementDataC = data;
@@ -478,7 +478,7 @@ bool PickAndPlayLargeDeltaWithoutPathIdle(
 
 // @f4 0x1424f4530
 namespace ns_IdleResultMovementData_Write {
-struct Stream {
+struct BSPathingStreamWrite {
     virtual void Write(void* value);
     virtual void Unused1();
     virtual void Unused2();
@@ -487,7 +487,7 @@ struct Stream {
 };
 
 // Writes the object's member at +0xD0 (the stream's first virtual function) and its 32-bit value at +0xD8.
-void IdleResultMovementData_Write(char* object, Stream* stream)
+void IdleResultMovementData_Write(char* object, BSPathingStreamWrite* stream)
 {
     stream->Write(object + 0xD0);
     stream->WriteValue(*reinterpret_cast<uint32_t*>(object + 0xD8));
@@ -496,7 +496,7 @@ void IdleResultMovementData_Write(char* object, Stream* stream)
 
 // @f4 0x1424f4570
 namespace ns_IdleResultMovementData_Read {
-struct Stream {
+struct BSPathingStreamRead {
     virtual void Read(void* value);
     virtual void Unused1();
     virtual void Unused2();
@@ -505,7 +505,7 @@ struct Stream {
 };
 
 // Reads the object's member at +0xD0 (the stream's first virtual function) and its value at +0xD8 (the fifth).
-void IdleResultMovementData_Read(char* object, Stream* stream)
+void IdleResultMovementData_Read(char* object, BSPathingStreamRead* stream)
 {
     stream->Read(object + 0xD0);
     stream->ReadValue(object + 0xD8);

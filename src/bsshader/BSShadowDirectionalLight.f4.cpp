@@ -41,8 +41,8 @@ class BSShaderAccumulator;
 class BSPortalGraphEntry { public: BSPortalGraphEntry(); };
 class NiCamera : public NiRefObject { public: NiCamera(); };
 
-struct CullingPlane { NiPoint3 normal; float constant; };
-struct FrustumPlanes { CullingPlane planes[6]; unsigned int activePlanes; unsigned int pad64[3]; };
+struct NiPlane { NiPoint3 normal; float constant; };
+struct NiFrustumPlanes { NiPlane planes[6]; unsigned int activePlanes; unsigned int pad64[3]; };
 class NiCullingProcess {
 public:
     virtual ~NiCullingProcess();
@@ -50,7 +50,7 @@ public:
     NiVisibleArray* visibleSet;
     NiCamera* camera;
     NiFrustum frustum;
-    FrustumPlanes planes, customCullPlanes;
+    NiFrustumPlanes planes, customCullPlanes;
     bool cameraRelatedUpdates, updateAccumulateFlag, ignorePreprocess, bCustomCullPlanes;
 };
 class BSCullingProcess : public NiCullingProcess {
@@ -137,7 +137,7 @@ public:
         NiCamera* camera;
         BSShaderAccumulator* accumulator;
         unsigned int depthStencilTarget, arraySlice;
-        FrustumPlanes clipPlanes;
+        NiFrustumPlanes clipPlanes;
         float worldUnitsPerTexel;
         int gridQuantizer;
         int viewport[4];
@@ -248,14 +248,14 @@ BSShadowDirectionalLight::BSShadowDirectionalLight(unsigned int aiSplitCount) {
 // @f4 0x1428ca7d0
 namespace ns_BSShadowDirectionalLight_AccumulateFromLists {
 struct NiCamera;
-struct NiPlane_ctor_ {
+struct NiPlane {
     float normal[3];
-    float constant;
-    NiPlane_ctor_();
+    float m_fConstant;
+    NiPlane();
 };
 
 struct NiFrustumPlanes {
-    NiPlane_ctor_ planes[6];
+    NiPlane planes[6];
     uint32_t activePlanes;
     uint32_t basePlanes;
 
@@ -321,7 +321,7 @@ struct ShadowSceneState {
     NiCamera* camera;
 };
 
-struct ShadowMapData {
+struct BSGeometryListCullingProcess {
     uint8_t data00[0x18];
     NiCamera* camera;
     uint8_t data20[0x8c];
@@ -341,11 +341,11 @@ struct ShadowEntry {
     NiCamera* camera;
     ShadowSceneState* state;
     uint8_t data50[0x90];
-    ShadowMapData* data;
+    BSGeometryListCullingProcess* data;
     uint8_t datae8[8];
 };
 
-void BSGeometryListCullingProcess_ClearCollectedGeometry(ShadowMapData* renderer);
+void BSGeometryListCullingProcess_ClearCollectedGeometry(BSGeometryListCullingProcess* renderer);
 bool BSPreCulledObjects_QEnabled();
 void BSPreCulledObjects_SetTempDisabled(bool begin, bool flag);
 void BSPreCulledObjects_AddToShadowCullingGroup(BSShaderAccumulator* accumulator);
@@ -360,20 +360,20 @@ static inline uint8_t* NiCameraField(NiCamera* camera, size_t offset)
     return reinterpret_cast<uint8_t*>(camera) + offset;
 }
 
-struct ShadowLightState {
+struct BSShadowDirectionalLight {
     uint8_t data00[0x173];
     bool unk173;
     uint8_t data174[0x1c];
-    uint32_t entryCount;
+    uint32_t uiShadowMapCount;
     ShadowEntry* entries;
     uint8_t data1a0[0x120];
     NiCamera* camera;
-    ShadowMapData* renderer;
+    BSGeometryListCullingProcess* renderer;
 
     void BSShadowDirectionalLight_AccumulateFromLists(BSShaderAccumulator* accumulator);
 };
 
-void ShadowLightState::BSShadowDirectionalLight_AccumulateFromLists(BSShaderAccumulator* accumulator)
+void BSShadowDirectionalLight::BSShadowDirectionalLight_AccumulateFromLists(BSShaderAccumulator* accumulator)
 {
     BSGeometryListCullingProcess_ClearCollectedGeometry(renderer);
     renderer->mode = unk173 ? 4 : 3;
@@ -385,19 +385,19 @@ void ShadowLightState::BSShadowDirectionalLight_AccumulateFromLists(BSShaderAccu
         BSShaderAccumulator local;
         local.BSCullingGroup_StartAdding(camera);
         BSCullingGroup_SetCompoundFrustum(&local, renderer->unk188);
-        ShadowMapData* state = renderer;
+        BSGeometryListCullingProcess* state = renderer;
         if (state->hasClipPlanes)
             local.BSCullingGroup_SetClipPlanes(state->clipPlanes);
         BSPreCulledObjects_SetTempDisabled(true, false);
         BSPreCulledObjects_AddToShadowCullingGroup(&local);
-        for (uint32_t i = 0; i < entryCount; ++i) {
+        for (uint32_t i = 0; i < uiShadowMapCount; ++i) {
             BSShaderAccumulator_ClearDebugStats(entries[i].state);
             NiCamera* entryCamera = entries[i].camera;
             local.camera = entryCamera;
             NiFrustumPlanes planes;
             planes.Set(NiCameraField(entryCamera, 0x160), NiCameraField(entryCamera, 0x70));
             local.BSCullingGroup_SetClipPlanes(&planes);
-            ShadowMapData* data = entries[i].data;
+            BSGeometryListCullingProcess* data = entries[i].data;
             if (data->hasClipPlanes)
                 local.BSCullingGroup_SetClipPlanes(data->clipPlanes);
             local.BSCullingGroup_Process(false);
@@ -407,26 +407,26 @@ void ShadowLightState::BSShadowDirectionalLight_AccumulateFromLists(BSShaderAccu
     } else {
         accumulator->BSCullingGroup_SetCamera(camera);
         BSCullingGroup_SetCompoundFrustum(accumulator, renderer->unk188);
-        ShadowMapData* state = renderer;
+        BSGeometryListCullingProcess* state = renderer;
         if (state->hasClipPlanes)
             accumulator->BSCullingGroup_SetClipPlanes(state->clipPlanes);
         if (CullingJob_QBatchEnabled()) {
             CullingJob_BeginBatch();
             accumulator->CullingJob_AddGroupToBatch(true, false, 0, 0, 0);
-            for (uint32_t i = 0; i < entryCount; ++i) {
+            for (uint32_t i = 0; i < uiShadowMapCount; ++i) {
                 BSShaderAccumulator_ClearDebugStats(entries[i].state);
-                ShadowMapData* data = entries[i].data;
+                BSGeometryListCullingProcess* data = entries[i].data;
                 accumulator->CullingJob_AddGroupToBatch(false, true, entries[i].state, entries[i].camera, data->hasClipPlanes ? data->clipPlanes : 0);
             }
             CullingJob_EndBatch();
         } else {
             accumulator->BSCullingGroup_Process(true);
             accumulator->renderingShadows = true;
-            for (uint32_t i = 0; i < entryCount; ++i) {
+            for (uint32_t i = 0; i < uiShadowMapCount; ++i) {
                 BSShaderAccumulator_ClearDebugStats(entries[i].state);
                 accumulator->BSCullingGroup_SetCamera(entries[i].camera);
                 entries[i].state->camera = entries[i].camera;
-                ShadowMapData* data = entries[i].data;
+                BSGeometryListCullingProcess* data = entries[i].data;
                 if (data->hasClipPlanes)
                     accumulator->BSCullingGroup_SetClipPlanes(data->clipPlanes);
                 accumulator->BSCullingGroup_Process(false);

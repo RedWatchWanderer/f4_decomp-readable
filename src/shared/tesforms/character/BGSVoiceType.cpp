@@ -31,13 +31,13 @@ uint64_t * BGSVoiceType_ctor(uint64_t *self)
 
 // @f4 0x1405a12b0
 namespace ns_BGSVoiceType_dtor {
-struct Object;
+struct BGSVoiceType;
 
-struct Object
+struct BGSVoiceType
 {
 	void** pVtable;
 	char pad08[0x20];
-	unsigned __int64 u28;
+	unsigned __int64 cFormEditorID_pString;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -45,13 +45,13 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BGSVoiceType_vftable[];
 void TESForm_ClearData();
 void MemoryManager_UpdateInitState(void*, void*);
-void TESForm_dtor(Object*);
+void TESForm_dtor(BGSVoiceType*);
 
-void BGSVoiceType_dtor(Object* apThis)
+void BGSVoiceType_dtor(BGSVoiceType* apThis)
 {
 	apThis->pVtable = BGSVoiceType_vftable;
 	TESForm_ClearData();
-	unsigned __int64 u282 = apThis->u28;
+	unsigned __int64 u282 = apThis->cFormEditorID_pString;
 	if (u282)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -59,7 +59,7 @@ void BGSVoiceType_dtor(Object* apThis)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u282, false);
-	apThis->u28 = 0;
+	apThis->cFormEditorID_pString = 0;
 	}
 	TESForm_dtor(apThis);
 }

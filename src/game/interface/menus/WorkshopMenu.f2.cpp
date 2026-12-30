@@ -30,35 +30,35 @@ void UpdateItemHoldDistance(const ContextData& arContext, bool abNegative, float
 
 
 // WorkshopMenu as seen through its BSInputEventUser base (this = WorkshopMenu + 0x10).
-class WorkshopMenuInputUser {
+class WorkshopMenu {
 public:
     virtual void HandleEvent(const MouseMoveEvent* apEvent);
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pFilterHolder;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -76,23 +76,23 @@ public:
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
-    uint64_t unk160;
+    uint64_t DisplayItemModelsA_pBuffer;
     uint64_t unk168;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t IconBG_CachedColorFXInfosA_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t IconBG_CachedBackgroundFXInfosA_pBuffer;
     uint64_t unk198;
     uint64_t unk1a0;
-    uint64_t unk1a8;
+    uint64_t IconBG_CachedQuadsLock;
     uint64_t unk1b0;
     uint64_t unk1b8;
     uint64_t unk1c0;
     uint64_t unk1c8;
     uint64_t unk1d0;
     uint64_t unk1d8;
-    uint64_t unk1e0;
+    uint64_t _3DModelManager_LoadedModelsA_pBuffer;
     uint64_t unk1e8;
     uint64_t unk1f0;
     uint64_t unk1f8;
@@ -106,27 +106,27 @@ public:
     uint64_t unk238;
     uint64_t unk240;
     uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
+    uint64_t _3DModelManager_PreviousInput;
+    uint64_t _3DModelManager_spLoadTask;
+    uint64_t _3DModelManager_pTempRef;
+    uint64_t _3DModelManager_spOriginalExtra;
+    uint64_t _3DModelManager_str3DRendererName;
+    uint64_t _3DModelManager_QueuedDisplayItem_pObject;
+    uint64_t _3DModelManager_QueuedDisplayItem_spStackData;
     uint64_t unk288;
-    uint64_t unk290;
+    uint64_t _3DModelManager_pItemBase;
     uint64_t unk298;
     uint64_t unk2a0;
     uint64_t unk2a8;
     uint64_t unk2b0;
-    uint64_t unk2b8;
+    uint64_t _3DModelManager_DisableRendererUsers_pTerminator;
     uint64_t unk2c0;
-    uint64_t unk2c8;
+    uint64_t _3DModelManager_DisableRendererUsers_pTable;
     uint64_t unk2d0;
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
+    uint64_t spLoadTaskA_pBuffer;
     uint64_t unk2f8;
     uint64_t unk300;
     uint64_t unk308;
@@ -144,31 +144,31 @@ public:
     uint64_t unk368;
     uint64_t unk370;
     uint64_t unk378;
-    uint64_t unk380;
-    uint64_t unk388;
+    uint64_t spDisplayGeometry;
+    uint64_t DPadInput;
     uint64_t unk390;
-    uint64_t unk398;
+    uint64_t IncludeList_SourceFiles;
     uint64_t unk3a0;
     uint64_t unk3a8;
-    uint64_t unk3b0;
+    uint64_t IncludeList_ArrayOfForms_pBuffer;
     uint64_t unk3b8;
     uint64_t unk3c0;
-    uint64_t unk3c8;
+    uint64_t IncludeList_pScriptAddedTempFormA;
     uint64_t unk3d0;
     uint64_t unk3d8;
-    uint64_t unk3e0;
+    uint64_t ExcludeList_SourceFiles;
     uint64_t unk3e8;
     uint64_t unk3f0;
-    uint64_t unk3f8;
+    uint64_t ExcludeList_ArrayOfForms_pBuffer;
     uint64_t unk400;
     uint64_t unk408;
-    uint64_t unk410;
+    uint64_t ExcludeList_pScriptAddedTempFormA;
     uint16_t unk418;
     bool bInputAdjustMode;   // 41a (WorkshopMenu + 0x42a)
 };
 
 // src: PC_PDB_2019 0x140bf18c0 (WorkshopMenu::HandleEvent(MouseMoveEvent const*))
-void WorkshopMenuInputUser::HandleEvent(const MouseMoveEvent* apEvent) {
+void WorkshopMenu::HandleEvent(const MouseMoveEvent* apEvent) {
     if (bInputAdjustMode) {
         Workshop::ContextData kContext(*reinterpret_cast<const Actor*>(pPlayer_2));
         float fX = static_cast<float>(apEvent->iMouseInputX);
@@ -204,7 +204,7 @@ enum GFxValueType : unsigned int
     kTypeMask = 0x8F,
 };
 
-struct GFxValue
+struct Value
 {
     void* pObjectInterface;  // 0x00
     unsigned int Type;       // 0x08
@@ -298,7 +298,7 @@ protected:
 
     // IMenu / GameMenuBase and the workshop members, at the offsets of the class layout
     char pad00[0x20];                                            // 0x00
-    GFxValue MenuObj;                                            // 0x20
+    Value MenuObj;                                            // 0x20
     char pad38[0x2D0];                                           // 0x38
     FloatAnimationInterpolator UpDownGlassAnimationInterpolator;  // 0x308
     FloatAnimationInterpolator LeftRightGlassAnimationInterpolator[4];  // 0x320
@@ -322,7 +322,7 @@ void WorkshopMenu::DPadUp()
 
         UpDownGlassAnimationInterpolator.StartInterpolation(0.0f, 1.0f, fWorkshopAnimTime_uValue_str, kAnimStartPercent);
 
-        GFxValue value;
+        Value value;
         value.pObjectInterface = nullptr;
         value.mValue.UIValue = 2;
         value.Type = kUInt;

@@ -40,14 +40,14 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_GetErrorMsg(Messa
 
 // @f4 0x142784f10
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_GetErrorMsg {
-struct MessageContext {
+struct CodeTasklet {
     void* field_00;
     void* field_08;
-    void* sink;
+    void* pStack;
 };
 
 struct NameHolder {
-    MessageContext* context;
+    CodeTasklet* context;
 };
 
 struct MessageObject {
@@ -77,7 +77,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Cannot_remove_values_from_an_array_with, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, &str_Cannot_remove_values_from_an_array_with, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(result, &cached->message);
@@ -88,9 +88,9 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_GetErrorMs
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg {
 struct InternedText;
 
-struct FixedString
+struct BSFixedString
 {
-    const InternedText* text;
+    const InternedText* pData;
 };
 
 struct ErrorFormatter;
@@ -103,17 +103,17 @@ struct ScriptErrorContext
     ErrorFormatter* formatter;
 };
 
-extern FixedString BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
-void BSFixedString_ctor_char(FixedString* destination, const char* text);
-FixedString* BSFixedString_operator_assign(FixedString* destination, const FixedString* source);
+void BSFixedString_ctor_char(BSFixedString* destination, const char* text);
+BSFixedString* BSFixedString_operator_assign(BSFixedString* destination, const BSFixedString* source);
 void BSScript_FormatError_Stack(ErrorFormatter* formatter, const char* message, int32_t severity, char* buffer, uint32_t capacity);
-void BSFixedString_operator_shl(FixedString* destination, const char* text);
+void BSFixedString_operator_shl(BSFixedString* destination, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*cleanup)());
 
-inline const FixedString& EmptyMessage()
+inline const BSFixedString& EmptyMessage()
 {
     const uint32_t initialized = 1;
     if (!(BSFixedString_QEmptyString_local_static_guard & initialized))
@@ -129,14 +129,14 @@ struct CachedErrorMessage
 {
     virtual ~CachedErrorMessage();
     ScriptErrorContext* const* context;
-    FixedString message;
+    BSFixedString message;
 
-    FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg(FixedString* output);
+    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg(BSFixedString* output);
 };
 
-FixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg(FixedString* output)
+BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg(BSFixedString* output)
 {
-    if (message.text == EmptyMessage().text)
+    if (message.pData == EmptyMessage().pData)
     {
         char buffer[1024];
         BSScript_FormatError_Stack((*context)->formatter, "Cannot add values to an array with a negative or zero count", 2, buffer, sizeof(buffer));
@@ -149,14 +149,14 @@ FixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda
 
 // @f4 0x142785070
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_GetErrorMsg {
-struct MessageContext {
+struct CodeTasklet {
     void* field_00;
     void* field_08;
-    void* sink;
+    void* pStack;
 };
 
 struct NameHolder {
-    MessageContext* context;
+    CodeTasklet* context;
 };
 
 struct MessageObject {
@@ -186,7 +186,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Cannot_create_a_struct_into_a_non_struct, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, &str_Cannot_create_a_struct_into_a_non_struct, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(result, &cached->message);
@@ -292,7 +292,7 @@ extern BSFixedString BSFixedString_QEmptyString_empty;           // the shared e
 class BSScriptStack;
 
 // The tasklet the failing comparison ran in. // src: PDB 1.10.155
-struct ScriptTasklet
+struct CodeTasklet
 {
 	void* vfptr;                 // +0x00
 	void* pad08;                 // +0x08
@@ -302,7 +302,7 @@ struct ScriptTasklet
 // The lambda the message template captured: it keeps the tasklet. // src: PDB 1.10.155
 struct StackErrorReporter
 {
-	ScriptTasklet* __this;       // +0x00 the captured tasklet
+	CodeTasklet* __this;       // +0x00 the captured tasklet
 };
 
 // A script error message formatted on first use and cached afterwards. // src: PDB 1.10.155
@@ -428,14 +428,14 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x142785430
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_GetErrorMsg {
-struct MessageContext {
+struct CodeTasklet {
     void* field_00;
     void* field_08;
-    void* sink;
+    void* pStack;
 };
 
 struct NameHolder {
-    MessageContext* context;
+    CodeTasklet* context;
 };
 
 struct MessageObject {
@@ -465,7 +465,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Variable_isn_t_a_struct_and_therefore_ha, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, &str_Variable_isn_t_a_struct_and_therefore_ha, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(result, &cached->message);
@@ -485,13 +485,13 @@ BSFixedString& BSFixedString_operator_assign(BSFixedString* destination, const B
 void atexit_atonexit(void* destructor);
 void BSScript_FormatError_Stack(void* formatter, const char* reason, int kind, char* buffer, int size);
 
-struct MessageInner {
+struct CodeTasklet {
     char pad[0x10];
-    void* formatter;
+    void* pStack;
 };
 
 struct MessageOuter {
-    MessageInner* inner;
+    CodeTasklet* inner;
 };
 
 struct CachedErrorMessage {
@@ -511,8 +511,8 @@ BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_GetError
     if (self->cachedMessage.pData == BSFixedString_QEmptyString_empty.pData) {
         char buffer[0x400];
         MessageOuter* outer = self->outer;
-        MessageInner* inner = outer->inner;
-        BSScript_FormatError_Stack(inner->formatter, "Struct variable name must be a string", 2, buffer, 0x400);
+        CodeTasklet* inner = outer->inner;
+        BSScript_FormatError_Stack(inner->pStack, "Struct variable name must be a string", 2, buffer, 0x400);
         BSFixedString_operator_shl(&self->cachedMessage, buffer);
     }
     return BSFixedString_operator_assign(&out, &self->cachedMessage);
@@ -521,14 +521,14 @@ BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_GetError
 
 // @f4 0x142785590
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_GetErrorMsg {
-struct MessageContext {
+struct CodeTasklet {
     void* field_00;
     void* field_08;
-    void* sink;
+    void* pStack;
 };
 
 struct NameHolder {
-    MessageContext* context;
+    CodeTasklet* context;
 };
 
 struct MessageObject {
@@ -558,7 +558,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Cannot_access_a_member_variable_of_a_non, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, &str_Cannot_access_a_member_variable_of_a_non, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(result, &cached->message);
@@ -649,9 +649,9 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg {
 struct InternedText;
 
-struct FixedString
+struct BSFixedString
 {
-    const InternedText* text;
+    const InternedText* pData;
 };
 
 struct ErrorFormatter;
@@ -664,17 +664,17 @@ struct ScriptErrorContext
     ErrorFormatter* formatter;
 };
 
-extern FixedString BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
-void BSFixedString_ctor_char(FixedString* destination, const char* text);
-FixedString* BSFixedString_operator_assign(FixedString* destination, const FixedString* source);
+void BSFixedString_ctor_char(BSFixedString* destination, const char* text);
+BSFixedString* BSFixedString_operator_assign(BSFixedString* destination, const BSFixedString* source);
 void BSScript_FormatError_Stack(ErrorFormatter* formatter, const char* message, int32_t severity, char* buffer, uint32_t capacity);
-void BSFixedString_operator_shl(FixedString* destination, const char* text);
+void BSFixedString_operator_shl(BSFixedString* destination, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*cleanup)());
 
-inline const FixedString& EmptyMessage()
+inline const BSFixedString& EmptyMessage()
 {
     const uint32_t initialized = 1;
     if (!(BSFixedString_QEmptyString_local_static_guard & initialized))
@@ -690,14 +690,14 @@ struct CachedErrorMessage
 {
     virtual ~CachedErrorMessage();
     ScriptErrorContext* const* context;
-    FixedString message;
+    BSFixedString message;
 
-    FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg(FixedString* output);
+    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg(BSFixedString* output);
 };
 
-FixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg(FixedString* output)
+BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg(BSFixedString* output)
 {
-    if (message.text == EmptyMessage().text)
+    if (message.pData == EmptyMessage().pData)
     {
         char buffer[1024];
         BSScript_FormatError_Stack((*context)->formatter, "Arrays cannot be greater than another", 2, buffer, sizeof(buffer));
@@ -710,14 +710,14 @@ FixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda
 
 // @f4 0x142785820
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_GetErrorMsg {
-struct MessageContext {
+struct CodeTasklet {
     void* field_00;
     void* field_08;
-    void* sink;
+    void* pStack;
 };
 
 struct NameHolder {
-    MessageContext* context;
+    CodeTasklet* context;
 };
 
 struct MessageObject {
@@ -747,7 +747,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Cannot_create_an_array_into_a_non_array, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, &str_Cannot_create_an_array_into_a_non_array, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(result, &cached->message);
@@ -932,7 +932,7 @@ extern BSFixedString BSFixedString_QEmptyString_empty;           // the shared e
 class BSScriptStack;
 
 // The tasklet the failing comparison ran in. // src: PDB 1.10.155
-struct ScriptTasklet
+struct CodeTasklet
 {
 	void* vfptr;                 // +0x00
 	void* pad08;                 // +0x08
@@ -942,7 +942,7 @@ struct ScriptTasklet
 // The lambda the message template captured: it keeps the tasklet. // src: PDB 1.10.155
 struct StackErrorReporter
 {
-	ScriptTasklet* __this;       // +0x00 the captured tasklet
+	CodeTasklet* __this;       // +0x00 the captured tasklet
 };
 
 // A script error message formatted on first use and cached afterwards. // src: PDB 1.10.155
@@ -1137,13 +1137,13 @@ struct Str {
     void* ptr;
 };
 
-struct Node {
+struct CodeTasklet {
     char pad00[0x10];
-    void* data;
+    void* pStack;
 };
 
 struct Holder {
-    Node* node;
+    CodeTasklet* node;
 };
 
 struct Self {
@@ -1152,11 +1152,11 @@ struct Self {
     Str str;
 };
 
-struct Lambda {
+struct BSFixedString {
     Str str;
 };
 
-void BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_GetErrorMsg(Self* self, Lambda* lambda)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_GetErrorMsg(Self* self, BSFixedString* lambda)
 {
     int32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if (!(guard & 1)) {
@@ -1167,8 +1167,8 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_GetErrorMsg(Self* 
 
     if (self->str.ptr == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        Node* node = self->holder->node;
-        BSScript_FormatError_Stack(node->data, &str_Self_variable_is_read_only_cannot_assign, 2, buffer, 0x400);
+        CodeTasklet* node = self->holder->node;
+        BSScript_FormatError_Stack(node->pStack, &str_Self_variable_is_read_only_cannot_assign, 2, buffer, 0x400);
         BSFixedString_operator_shl(&self->str, buffer);
     }
 
@@ -1231,30 +1231,30 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 
 // @f4 0x142785ed0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg {
-struct FixedString { const char* value; };
-struct ErrorDetails { void* context; void* source; void* arguments; };
-struct ErrorSource { ErrorDetails* details; };
+struct BSFixedString { const char* value; };
+struct CodeTasklet { void* context; void* source; void* arguments; };
+struct ErrorSource { CodeTasklet* details; };
 struct CachedErrorMessage
 {
     void* dispatch;
     ErrorSource* source;
-    FixedString message;
+    BSFixedString message;
 
-    FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg(FixedString* result);
+    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg(BSFixedString* result);
 };
 
-extern FixedString BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern int32_t BSFixedString_QEmptyString_local_static_guard;
 extern const char str_empty[];
 extern const char str_Variable_isn_t_an_array_and_cannot_be_in[];
 void atexit_BSFixedString_QEmptyString_empty();
 void atexit_atonexit(void (*cleanup)());
-void BSFixedString_ctor_char(FixedString*, const char*);
-void BSFixedString_operator_shl(FixedString*, const char*);
-FixedString* BSFixedString_operator_assign(FixedString*, const FixedString*);
+void BSFixedString_ctor_char(BSFixedString*, const char*);
+void BSFixedString_operator_shl(BSFixedString*, const char*);
+BSFixedString* BSFixedString_operator_assign(BSFixedString*, const BSFixedString*);
 void BSScript_FormatError_Stack(void*, const char*, uint32_t, char*, uint32_t);
 
-FixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg(FixedString* result)
+BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg(BSFixedString* result)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -1330,31 +1330,31 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_GetErrorMs
 struct StringEntry;
 struct ErrorContext;
 
-struct FixedString
+struct BSFixedString
 {
-    StringEntry* entry;
+    StringEntry* pData;
 };
 
 struct CachedErrorMessage
 {
     const void* dispatch;
     ErrorContext* context;
-    FixedString message;
+    BSFixedString message;
 
-    FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_GetErrorMsg(FixedString* output);
+    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_GetErrorMsg(BSFixedString* output);
 };
 
-extern FixedString BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern const char str_empty[];
 
-void BSFixedString_ctor_char(FixedString* string, const char* text);
-FixedString* BSFixedString_operator_assign(FixedString* output, const FixedString* source);
-void BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(ErrorContext* context, FixedString* message);
+void BSFixedString_ctor_char(BSFixedString* string, const char* text);
+BSFixedString* BSFixedString_operator_assign(BSFixedString* output, const BSFixedString* source);
+void BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(ErrorContext* context, BSFixedString* message);
 int atexit_atonexit(void (*cleanup)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-FixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_GetErrorMsg(FixedString* output)
+BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_GetErrorMsg(BSFixedString* output)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -1362,7 +1362,7 @@ FixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (message.entry == BSFixedString_QEmptyString_empty.entry)
+    if (message.pData == BSFixedString_QEmptyString_empty.pData)
         BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(context, &message);
     return BSFixedString_operator_assign(output, &message);
 }
@@ -1533,9 +1533,9 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_GetErrorMs
 struct StringEntry;
 struct ErrorFormatter;
 
-struct ScriptString
+struct BSFixedString
 {
-    StringEntry* entry;
+    StringEntry* pData;
 };
 
 struct ScriptErrorContext
@@ -1549,24 +1549,24 @@ struct CachedErrorMessage
 {
     void* vtable;
     ScriptErrorContext** context;
-    ScriptString message;
+    BSFixedString message;
 
-    ScriptString* BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_GetErrorMsg(ScriptString* output);
+    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_GetErrorMsg(BSFixedString* output);
 };
 
-extern ScriptString BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern const char str_empty[];
 
-void BSFixedString_ctor_char(ScriptString* string, const char* text);
-void BSFixedString_operator_shl(ScriptString* string, const char* text);
-ScriptString* BSFixedString_operator_assign(ScriptString* output, const ScriptString* source);
+void BSFixedString_ctor_char(BSFixedString* string, const char* text);
+void BSFixedString_operator_shl(BSFixedString* string, const char* text);
+BSFixedString* BSFixedString_operator_assign(BSFixedString* output, const BSFixedString* source);
 void BSScript_FormatError_Stack(ErrorFormatter* formatter, const char* format, int32_t severity,
                    char* buffer, uint32_t capacity);
 int atexit_atonexit(void (*callback)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-ScriptString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_GetErrorMsg(ScriptString* output)
+BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_GetErrorMsg(BSFixedString* output)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -1574,7 +1574,7 @@ ScriptString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambd
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (message.entry == BSFixedString_QEmptyString_empty.entry)
+    if (message.pData == BSFixedString_QEmptyString_empty.pData)
     {
         char buffer[1024];
         BSScript_FormatError_Stack((*context)->formatter, "Array start index must be an integer", 2, buffer, sizeof(buffer));
@@ -1616,9 +1616,9 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_GetErrorMs
 struct StringEntry;
 struct ErrorFormatter;
 
-struct ScriptString
+struct BSFixedString
 {
-    StringEntry* entry;
+    StringEntry* pData;
 };
 
 struct ScriptErrorContext
@@ -1632,24 +1632,24 @@ struct CachedErrorMessage
 {
     void* vtable;
     ScriptErrorContext** context;
-    ScriptString message;
+    BSFixedString message;
 
-    ScriptString* BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_GetErrorMsg(ScriptString* output);
+    BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_GetErrorMsg(BSFixedString* output);
 };
 
-extern ScriptString BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern const char str_empty[];
 
-void BSFixedString_ctor_char(ScriptString* string, const char* text);
-void BSFixedString_operator_shl(ScriptString* string, const char* text);
-ScriptString* BSFixedString_operator_assign(ScriptString* output, const ScriptString* source);
+void BSFixedString_ctor_char(BSFixedString* string, const char* text);
+void BSFixedString_operator_shl(BSFixedString* string, const char* text);
+BSFixedString* BSFixedString_operator_assign(BSFixedString* output, const BSFixedString* source);
 void BSScript_FormatError_Stack(ErrorFormatter* formatter, const char* format, int32_t severity,
                    char* buffer, uint32_t capacity);
 int atexit_atonexit(void (*callback)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-ScriptString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_GetErrorMsg(ScriptString* output)
+BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_GetErrorMsg(BSFixedString* output)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -1657,7 +1657,7 @@ ScriptString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambd
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (message.entry == BSFixedString_QEmptyString_empty.entry)
+    if (message.pData == BSFixedString_QEmptyString_empty.pData)
     {
         char buffer[1024];
         BSScript_FormatError_Stack((*context)->formatter, "Type of element to find doesn't match array element type", 2, buffer, sizeof(buffer));
@@ -1696,14 +1696,14 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_GetErrorMsg(Messa
 
 // @f4 0x142786830
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_GetErrorMsg {
-struct MessageContext {
+struct CodeTasklet {
     void* field_00;
     void* field_08;
-    void* sink;
+    void* pStack;
 };
 
 struct NameHolder {
-    MessageContext* context;
+    CodeTasklet* context;
 };
 
 struct MessageObject {
@@ -1733,7 +1733,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Variable_isn_t_an_array_of_structs_and_c, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, &str_Variable_isn_t_an_array_of_structs_and_c, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(result, &cached->message);
@@ -1769,14 +1769,14 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_GetErrorMsg(Messa
 
 // @f4 0x142786b70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_GetErrorMsg {
-struct MessageContext {
+struct CodeTasklet {
     void* field_00;
     void* field_08;
-    void* sink;
+    void* pStack;
 };
 
 struct NameHolder {
-    MessageContext* context;
+    CodeTasklet* context;
 };
 
 struct MessageObject {
@@ -1806,7 +1806,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Cannot_insert_a_value_into_an_array_with, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, &str_Cannot_insert_a_value_into_an_array_with, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(result, &cached->message);
@@ -1908,14 +1908,14 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_GetErrorMsg(ErrorC
 
 // @f4 0x142786eb0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_GetErrorMsg {
-struct MessageContext {
+struct CodeTasklet {
     void* field_00;
     void* field_08;
-    void* sink;
+    void* pStack;
 };
 
 struct NameHolder {
-    MessageContext* context;
+    CodeTasklet* context;
 };
 
 struct CachedErrorMessage {
@@ -1945,7 +1945,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Variable_isn_t_an_array_and_cannot_be_re, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, &str_Variable_isn_t_an_array_and_cannot_be_re, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(result, &cached->message);
@@ -1981,14 +1981,14 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_GetErrorMsg(Messa
 
 // @f4 0x1427872a0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_GetErrorMsg {
-struct MessageContext {
+struct CodeTasklet {
     void* field_00;
     void* field_08;
-    void* sink;
+    void* pStack;
 };
 
 struct NameHolder {
-    MessageContext* context;
+    CodeTasklet* context;
 };
 
 struct MessageObject {
@@ -2018,7 +2018,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Variable_isn_t_an_array_and_cannot_be_re, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, &str_Variable_isn_t_an_array_and_cannot_be_re, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(result, &cached->message);
@@ -2140,7 +2140,7 @@ void BSScript_VariableArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, ui
 
 // @f4 0x142787580
 namespace ns_BSScript_Stack_QReturnValue {
-struct Value {
+struct Variable {
     uint32_t type;   // 00
     char pad04[4];
     void* data;      // 08
@@ -2149,10 +2149,10 @@ struct Object {
     char pad00[0x70];
     char member[1];  // 70
 };
-void BSScript_Variable_Assign(Value* value, void* member);
+void BSScript_Variable_Assign(Variable* value, void* member);
 
 // Builds the value from the member at +0x70.
-Value* BSScript_Stack_QReturnValue(Object* object, Value* value)
+Variable* BSScript_Stack_QReturnValue(Object* object, Variable* value)
 {
     *reinterpret_cast<uint64_t*>(value) = 0;
     value->type = 0;
@@ -2244,20 +2244,20 @@ struct ScriptValue {
 
 void BSScript_Variable_Cleanup(ScriptValue*);
 
-struct ScriptValueStack {
+struct Array {
     uint64_t stackState[3];
-    ScriptValue* values;
-    uint32_t capacity;
+    ScriptValue* ElementsA_pBuffer;
+    uint32_t ElementsA_iAllocSize;
     uint32_t storageFlags;
-    uint32_t size;
+    uint32_t ElementsA_iSize;
 
     void BSScript_Array_RemoveLastElement();
 };
 
-void ScriptValueStack::BSScript_Array_RemoveLastElement()
+void Array::BSScript_Array_RemoveLastElement()
 {
-    BSScript_Variable_Cleanup(&values[size - 1]);
-    --size;
+    BSScript_Variable_Cleanup(&ElementsA_pBuffer[ElementsA_iSize - 1]);
+    --ElementsA_iSize;
 }
 }   // namespace ns_BSScript_Array_RemoveLastElement
 

@@ -241,16 +241,16 @@ bool hkbGeneratorSyncInfo::computeActiveIntervalFromOther(const hkbGeneratorSync
 
 // @f4 0x1418bc550
 namespace ns_hkbReferencedGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbReferencedGeneratorSyncInfo;
 
-struct Object
+struct hkbReferencedGeneratorSyncInfo
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbReferencedGeneratorSyncInfo_vftable[];
 
-Object* hkbReferencedGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbReferencedGeneratorSyncInfo* hkbReferencedGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag(hkbReferencedGeneratorSyncInfo* apArg1)
 {
     apArg1->m0 = hkbReferencedGeneratorSyncInfo_vftable;
     return apArg1;
@@ -281,12 +281,12 @@ hkbGeneratorSyncInfo_SyncPoint_ctor::hkbGeneratorSyncInfo_SyncPoint_ctor()
 
 // @f4 0x1418bc580
 namespace ns_hkbGeneratorSyncInfo_ctor_2 {
-struct Object;
+struct hkbGeneratorSyncInfo;
 
-struct Object
+struct hkbGeneratorSyncInfo
 {
     uint8_t pad0[0x8e];
-    unsigned char m8e; // +0x8e
+    unsigned char m_isMirrored; // +0x8e
     uint8_t pad8f[0x1];
     unsigned char m90; // +0x90
 };
@@ -294,11 +294,11 @@ struct Object
 void hkString_memCpy(void*, void*, int);
 void hkbGeneratorSyncInfo_ActiveInterval_ctor(void*, void*);
 
-void* hkbGeneratorSyncInfo_ctor_2(Object* apArg1, void* apArg2)
+void* hkbGeneratorSyncInfo_ctor_2(hkbGeneratorSyncInfo* apArg1, void* apArg2)
 {
     hkbGeneratorSyncInfo_ActiveInterval_ctor(&apArg1->m90, apArg2);
     hkString_memCpy(apArg1, apArg2, 0xa8);
-    apArg1->m8e = 0;
+    apArg1->m_isMirrored = 0;
     return apArg1;
 }
 }   // namespace ns_hkbGeneratorSyncInfo_ctor_2

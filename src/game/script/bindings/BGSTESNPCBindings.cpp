@@ -381,13 +381,13 @@ namespace ns_GameScript_BindTESNPCToScript_mem_ActorBase_SetProtected_ActorBase_
 extern "C" void TESActorBaseData_SetFlagBit(void* sub, uint32_t mask, bool value, bool force);
 
 // The owner.  src: reasoned name
-struct Self {
+struct TESNPC {
     uint8_t m_pad000[0x68];
     uint8_t m_sub68;   // +0x68
 };
 
 // Updates the sub-object flags, twice when forced.  src: reasoned name
-void GameScript_BindTESNPCToScript_mem_ActorBase_SetProtected_ActorBase_SetProtected(void* a1, void* a2, Self* self, bool force)
+void GameScript_BindTESNPCToScript_mem_ActorBase_SetProtected_ActorBase_SetProtected(void* a1, void* a2, TESNPC* self, bool force)
 {
     void* sub = &self->m_sub68;
 
@@ -919,7 +919,7 @@ struct PayloadLink {
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
-struct PayloadResolver {
+struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool vm01(int id, void* payload);   // +0x08
     virtual void vm02();
@@ -932,7 +932,7 @@ struct PayloadResolver {
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
 // slot 53 returns the service the dispatch is forwarded to.
-struct PayloadSource {
+struct IVirtualMachine {
     virtual void vm00();
     virtual void vm01();
     virtual void vm02();
@@ -993,8 +993,8 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_TESClass(PayloadLink** self, void* key, PayloadResolver* resolver,
-                   PayloadSource* source)
+void BSScript_Internal_BindCObject_TESClass(PayloadLink** self, void* key, IObjectHandlePolicy* resolver,
+                   IVirtualMachine* source)
 {
     int id = 0;
     Payload* held = 0;
@@ -1035,7 +1035,7 @@ struct PayloadLink {
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
-struct PayloadResolver {
+struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool vm01(int id, void* payload);   // +0x08
     virtual void vm02();
@@ -1048,7 +1048,7 @@ struct PayloadResolver {
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
 // slot 53 returns the service the dispatch is forwarded to.
-struct PayloadSource {
+struct IVirtualMachine {
     virtual void vm00();
     virtual void vm01();
     virtual void vm02();
@@ -1109,8 +1109,8 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_BGSListForm(PayloadLink** self, void* key, PayloadResolver* resolver,
-                   PayloadSource* source)
+void BSScript_Internal_BindCObject_BGSListForm(PayloadLink** self, void* key, IObjectHandlePolicy* resolver,
+                   IVirtualMachine* source)
 {
     int id = 0;
     Payload* held = 0;
@@ -1151,7 +1151,7 @@ struct PayloadLink {
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
-struct PayloadResolver {
+struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool vm01(int id, void* payload);   // +0x08
     virtual void vm02();
@@ -1164,7 +1164,7 @@ struct PayloadResolver {
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
 // slot 53 returns the service the dispatch is forwarded to.
-struct PayloadSource {
+struct IVirtualMachine {
     virtual void vm00();
     virtual void vm01();
     virtual void vm02();
@@ -1225,8 +1225,8 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_TESRace_BGSTESNPCBindings(PayloadLink** self, void* key, PayloadResolver* resolver,
-                   PayloadSource* source)
+void BSScript_Internal_BindCObject_TESRace_BGSTESNPCBindings(PayloadLink** self, void* key, IObjectHandlePolicy* resolver,
+                   IVirtualMachine* source)
 {
     int id = 0;
     Payload* held = 0;
@@ -1250,42 +1250,42 @@ void BSScript_Internal_BindCObject_TESRace_BGSTESNPCBindings(PayloadLink** self,
 
 // @f4 0x1413f5c10
 namespace ns_BSScript_Internal_BindCObject_Actor_BGSTESNPCBindings {
-struct SharedCounted;
+struct ObjectTypeInfo;
 struct SharedCountedVTable {
-    void (*destroy)(SharedCounted* self, uint32_t flags);
+    void (*destroy)(ObjectTypeInfo* self, uint32_t flags);
 };
-struct SharedCounted {
+struct ObjectTypeInfo {
     SharedCountedVTable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
-    void* payload;
+    void* sName;
 };
 
-struct Pair {
+struct Object {
     void* field_00;
-    SharedCounted* shared;
+    ObjectTypeInfo* pType;
 };
 
 struct Holder {
-    Pair* pair;
+    Object* pair;
 };
 
-struct Sink;
+struct IObjectHandlePolicy;
 struct SinkVTable {
     void* slot_00;
-    bool (*accept)(Sink* self, uint32_t value, void* item);
+    bool (*accept)(IObjectHandlePolicy* self, uint32_t value, void* item);
     void* slot_10;
     void* slot_18;
     void* slot_20;
     void* slot_28;
-    void* (*current)(Sink* self);
-    void* (*open)(Sink* self, uint32_t kind, void* context);
+    void* (*current)(IObjectHandlePolicy* self);
+    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
-struct Sink {
+struct IObjectHandlePolicy {
     SinkVTable* vtable;
 };
 
-struct Source;
+struct IVirtualMachine;
 struct SourceVTable {
     void* slot_00;
     void* slot_08;
@@ -1299,7 +1299,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(Source* self, void* payload, uint32_t* result);
+    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -1340,31 +1340,31 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(Source* self);
+    void* (*target)(IVirtualMachine* self);
 };
-struct Source {
+struct IVirtualMachine {
     SourceVTable* vtable;
 };
 
 void BSScript_ObjectBindPolicy_BindObject(void* object, Holder* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSTESNPCBindings(Holder* holder, void* context, Sink* sink, Source* source)
+void BSScript_Internal_BindCObject_Actor_BGSTESNPCBindings(Holder* holder, void* context, IObjectHandlePolicy* sink, IVirtualMachine* source)
 {
-    SharedCounted* held = 0;
+    ObjectTypeInfo* held = 0;
     uint32_t value = 0;
-    if (holder->pair->shared) {
-        held = holder->pair->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&held->refCount));
+    if (holder->pair->pType) {
+        held = holder->pair->pType;
+        _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (source->vtable->probe(source, &held->payload, &value)) {
+    if (source->vtable->probe(source, &held->sName, &value)) {
         void* item = sink->vtable->open(sink, 0x41, context);
         if (sink->vtable->accept(sink, value, item) || item == sink->vtable->current(sink)) {
             BSScript_ObjectBindPolicy_BindObject(source->vtable->target(source), holder, item);
         }
     }
     if (held) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             held->vtable->destroy(held, 1);
         }
     }
@@ -1384,7 +1384,7 @@ extern __declspec(thread) int32_t etMemContextS;
 NativeNpcFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeNpcFunction* function, const char* name,
                                    const char* scriptClass, bool isStatic, uint32_t parameterCount);
 
-struct ScriptType
+struct TypeInfo
 {
     enum PrimitiveKind { kInteger = 3 };
 
@@ -1400,7 +1400,7 @@ struct ScriptType
         Primitive primitive;
     };
 
-    explicit ScriptType(PrimitiveKind kind)
+    explicit TypeInfo(PrimitiveKind kind)
         : encoding(0)
     {
         primitive.kind = kind;
@@ -1422,7 +1422,7 @@ struct NativeNpcFunction
     const char* name;
     const char* scriptClass;
     const char* stateName;
-    ScriptType returnType;
+    TypeInfo returnType;
     void* parameters;
     uint32_t parameterCount;
     uint32_t parameterCapacity;
@@ -1443,7 +1443,7 @@ NativeNpcFunction* NativeNpcFunction::BSScript_NativeFunction0_TESNPC_int_ctor(c
 
     AllocationContextScope scope;
     scope.Enter();
-    returnType = ScriptType(ScriptType::kInteger);
+    returnType = TypeInfo(TypeInfo::kInteger);
     scope.Leave();
     return this;
 }
@@ -1470,17 +1470,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1504,14 +1504,14 @@ extern char BSScript_NativeFunction0_TESNPC_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
 
-struct TypeCode {
+struct TypeInfo {
     struct Fields {
         uint32_t type;
         uint32_t field_04;
     };
-    TypeCode() { raw = 0; }
+    TypeInfo() { uData = 0; }
     union {
-        uint64_t raw;
+        uint64_t uData;
         Fields fields;
     };
 };
@@ -1528,7 +1528,7 @@ struct ScopedTag {
 struct Function {
     void* vtable;
     char field_08[0x20];
-    TypeCode returnType;
+    TypeInfo returnType;
     char field_30[0x20];
     void* callback;
 };
@@ -1538,7 +1538,7 @@ Function* BSScript_NativeFunction0_TESNPC_bool_ctor(Function* object, void* firs
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_TESNPC_bool_vftable;
-    TypeCode code;
+    TypeInfo code;
     code.fields.type = 5;
     ScopedTag scope(5);
     object->returnType = code;
@@ -1552,32 +1552,32 @@ extern char BSScript_NativeFunction1_TESNPC_void_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
-    uint64_t raw;
+union TypeInfo {
+    uint64_t uData;
 
     struct {
         uint32_t type;
         uint32_t reserved;
     } value;
 
-    explicit TypeDesc(uint32_t code) {
-        raw = 0;
+    explicit TypeInfo(uint32_t code) {
+        uData = 0;
         value.type = code;
     }
 
-    ~TypeDesc() { raw = 0; }
-    TypeDesc& operator=(const TypeDesc& other) { raw = other.raw; return *this; }
+    ~TypeInfo() { uData = 0; }
+    TypeInfo& operator=(const TypeInfo& other) { uData = other.uData; return *this; }
 };
 
 struct SlotOwner {
     uint64_t field_00;
-    TypeDesc type;
+    TypeInfo type;
 };
 
 struct ScopeObject {
     void* vtable;
     uint8_t field_08[0x20];
-    TypeDesc field_28;
+    TypeInfo field_28;
     SlotOwner* field_30;
     uint8_t field_38[0x18];
     void* field_50;
@@ -1601,9 +1601,9 @@ ScopeObject* BSScript_NativeFunction1_TESNPC_void_bool_ctor(ScopeObject* object,
     object->vtable = &BSScript_NativeFunction1_TESNPC_void_bool_vftable;
     object->field_50 = extra;
     AllocationTagScope scope(0x12);
-    object->field_28 = TypeDesc(0);
+    object->field_28 = TypeInfo(0);
     SlotOwner* owner = object->field_30;
-    owner->type = TypeDesc(5);
+    owner->type = TypeInfo(5);
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction1_TESNPC_void_bool_ctor
@@ -1831,23 +1831,23 @@ void* BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_scalar_deleting_dtor(v
 // @f4 0x1413f6b90
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESNPC_BGSOutfit {
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
-    uint64_t raw;
+union TypeInfo {
+    uint64_t uData;
 
     struct {
         uint32_t type;
         uint32_t reserved;
     } value;
 
-    explicit TypeDesc(uint32_t code) {
-        raw = 0;
+    explicit TypeInfo(uint32_t code) {
+        uData = 0;
         value.type = code;
     }
 };
 
 // A script variable: type descriptor and an eight byte value.
 struct Variable {
-    TypeDesc type;
+    TypeInfo type;
     uint64_t data;
 
     Variable() : type(0) { data = 0; }
@@ -1888,7 +1888,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESNPC_BGSOutfit(Context* con
     }
     if ((BSScript_Variable_QNoneValue_local_static_guard & 1) == 0) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        BSScript_Variable_QNoneValue_noneVar.type.raw = 0;
+        BSScript_Variable_QNoneValue_noneVar.type.uData = 0;
         BSScript_Variable_QNoneValue_noneVar.type.value.type = 0;
         BSScript_Variable_QNoneValue_noneVar.data = 0;
         atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar_address);
@@ -2991,14 +2991,14 @@ public:
 extern LocalE* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(LocalE*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class IVirtualMachine {
 public:
     LocalE f00;         // +0x00 result store
 
-    Cls* BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings(LocalV9* p2);
+    IVirtualMachine* BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings(LocalV9* p2);
 };
 
-Cls* Cls::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings(LocalV9* arVM)
+IVirtualMachine* IVirtualMachine::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings(LocalV9* arVM)
 {
     uint64_t slot = 0;
     bool ok = arVM->Slot9(13, &slot);
@@ -3083,14 +3083,14 @@ public:
 extern LocalE* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(LocalE*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class IVirtualMachine {
 public:
     LocalE f00;         // +0x00 result store
 
-    Cls* BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2(LocalV9* p2);
+    IVirtualMachine* BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2(LocalV9* p2);
 };
 
-Cls* Cls::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2(LocalV9* arVM)
+IVirtualMachine* IVirtualMachine::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2(LocalV9* arVM)
 {
     uint64_t slot = 0;
     bool ok = arVM->Slot9(13, &slot);

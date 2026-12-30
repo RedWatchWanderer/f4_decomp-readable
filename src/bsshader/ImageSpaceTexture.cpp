@@ -13,81 +13,81 @@ void ImageSpaceTexture_dtor(void* rcx)
 
 // @f4 0x1428cd920
 namespace ns_ImageSpaceTexture_SetTextureRenderTarget {
-struct Object;
+struct ImageSpaceTexture;
 
 #pragma pack(push, 1)
-struct Object
+struct ImageSpaceTexture
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 pTexture;
+	unsigned int iRenderTarget;
 	unsigned __int64 u14;
 };
 #pragma pack(pop)
 
-void ImageSpaceTexture_SetTextureRenderTarget(Object* apThis, unsigned int auiArg1)
+void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture* apThis, unsigned int auiArg1)
 {
-	apThis->u10 = (unsigned int)auiArg1;
-	apThis->u8 = 0;
+	apThis->iRenderTarget = (unsigned int)auiArg1;
+	apThis->pTexture = 0;
 	apThis->u14 = 0xffffffffffffffff;
 }
 }   // namespace ns_ImageSpaceTexture_SetTextureRenderTarget
 
 // @f4 0x1428cd940
 namespace ns_ImageSpaceTexture_SetTextureDepthBuffer {
-struct Object {
+struct ImageSpaceTexture {
     char pad00[8];
-    void* data;      // 08
-    int32_t first;   // 10
-    uint32_t kind;   // 14
-    int32_t second;  // 18
+    void* pTexture;      // 08
+    int32_t iRenderTarget;   // 10
+    uint32_t iDepthBuffer;   // 14
+    int32_t iStencilBuffer;  // 18
 };
 
 // Initializes to the kind with no data and two invalid indices.
-void ImageSpaceTexture_SetTextureDepthBuffer(Object* object, uint32_t kind)
+void ImageSpaceTexture_SetTextureDepthBuffer(ImageSpaceTexture* object, uint32_t kind)
 {
-    object->first = -1;
-    object->second = -1;
-    object->data = 0;
-    object->kind = kind;
+    object->iRenderTarget = -1;
+    object->iStencilBuffer = -1;
+    object->pTexture = 0;
+    object->iDepthBuffer = kind;
 }
 }   // namespace ns_ImageSpaceTexture_SetTextureDepthBuffer
 
 // @f4 0x1428cd960
 namespace ns_ImageSpaceTexture_SetTextureStencilBuffer {
-struct Object;
+struct ImageSpaceTexture;
 
-struct Object
+struct ImageSpaceTexture
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pTexture;
 	unsigned __int64 u10;
-	unsigned int u18;
+	unsigned int iStencilBuffer;
 };
 
-void ImageSpaceTexture_SetTextureStencilBuffer(Object* apThis, unsigned int auiArg1)
+void ImageSpaceTexture_SetTextureStencilBuffer(ImageSpaceTexture* apThis, unsigned int auiArg1)
 {
 	apThis->u10 = 0xffffffffffffffff;
-	apThis->u8 = 0;
-	apThis->u18 = (unsigned int)auiArg1;
+	apThis->pTexture = 0;
+	apThis->iStencilBuffer = (unsigned int)auiArg1;
 }
 }   // namespace ns_ImageSpaceTexture_SetTextureStencilBuffer
 
 // @f4 0x1428cd980
 namespace ns_ImageSpaceTexture_SetTexture {
-struct Object {
+struct ImageSpaceTexture {
     char pad00[8];
-    void* data;      // 08
+    void* pTexture;      // 08
     int64_t handle;  // 10
-    int32_t index;   // 18
+    int32_t iStencilBuffer;   // 18
 };
 
 // Initializes with the data, an invalid handle and an invalid index.
-void ImageSpaceTexture_SetTexture(Object* object, void* data)
+void ImageSpaceTexture_SetTexture(ImageSpaceTexture* object, void* data)
 {
-    object->data = data;
+    object->pTexture = data;
     object->handle = -1;
-    object->index = -1;
+    object->iStencilBuffer = -1;
 }
 }   // namespace ns_ImageSpaceTexture_SetTexture
 
@@ -95,42 +95,42 @@ void ImageSpaceTexture_SetTexture(Object* object, void* data)
 namespace ns_ImageSpaceTexture_GetDimensions {
 extern int32_t BSGraphics_gRenderTargetManager[];
 
-struct IndexedPairTable {
+struct ImageSpaceTexture {
     uint64_t unk00;
-    uint64_t unk08;
-    int32_t indexA;
-    int32_t indexB;
-    int32_t indexC;
+    uint64_t pTexture;
+    int32_t iRenderTarget;
+    int32_t iDepthBuffer;
+    int32_t iStencilBuffer;
 };
 
-void ImageSpaceTexture_GetDimensions(IndexedPairTable* table, int32_t* outFirst, int32_t* outSecond)
+void ImageSpaceTexture_GetDimensions(ImageSpaceTexture* table, int32_t* outFirst, int32_t* outSecond)
 {
-    if (table->unk08 != 0)
+    if (table->pTexture != 0)
         return;
 
-    if (table->indexA >= 0)
+    if (table->iRenderTarget >= 0)
     {
-        int64_t index = (int64_t)table->indexA;
+        int64_t index = (int64_t)table->iRenderTarget;
         *outFirst = BSGraphics_gRenderTargetManager[index * 8];
-        index = (int64_t)table->indexA;
+        index = (int64_t)table->iRenderTarget;
         *outSecond = BSGraphics_gRenderTargetManager[index * 8 + 1];
         return;
     }
 
-    if (table->indexB >= 0)
+    if (table->iDepthBuffer >= 0)
     {
-        int64_t index = (int64_t)table->indexB;
+        int64_t index = (int64_t)table->iDepthBuffer;
         *outFirst = BSGraphics_gRenderTargetManager[index * 6 + 800];
-        index = (int64_t)table->indexB;
+        index = (int64_t)table->iDepthBuffer;
         *outSecond = BSGraphics_gRenderTargetManager[index * 6 + 801];
         return;
     }
 
-    if (table->indexC >= 0)
+    if (table->iStencilBuffer >= 0)
     {
-        int64_t index = (int64_t)table->indexC;
+        int64_t index = (int64_t)table->iStencilBuffer;
         *outFirst = BSGraphics_gRenderTargetManager[index * 6 + 800];
-        index = (int64_t)table->indexC;
+        index = (int64_t)table->iStencilBuffer;
         *outSecond = BSGraphics_gRenderTargetManager[index * 6 + 801];
     }
 }
@@ -145,94 +145,94 @@ void* ImageSpaceTexture_GetTexture(void** block)
 
 // @f4 0x1428cda60
 namespace ns_ImageSpaceTexture_GetRenderTarget {
-struct UnkObject {
+struct ImageSpaceTexture {
     uint64_t unk00;
-    uint64_t unk08;
-    int unk10;
+    uint64_t pTexture;
+    int iRenderTarget;
 };
 
-int ImageSpaceTexture_GetRenderTarget(UnkObject* self) {
-    return self->unk10;
+int ImageSpaceTexture_GetRenderTarget(ImageSpaceTexture* self) {
+    return self->iRenderTarget;
 }
 }   // namespace ns_ImageSpaceTexture_GetRenderTarget
 
 // @f4 0x1428cda70
 namespace ns_ImageSpaceTexture_GetDepthBuffer {
-struct UnkObject {
+struct ImageSpaceTexture {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    int unk14;
+    uint64_t pTexture;
+    uint32_t iRenderTarget;
+    int iDepthBuffer;
 };
 
-int ImageSpaceTexture_GetDepthBuffer(UnkObject* self) {
-    return self->unk14;
+int ImageSpaceTexture_GetDepthBuffer(ImageSpaceTexture* self) {
+    return self->iDepthBuffer;
 }
 }   // namespace ns_ImageSpaceTexture_GetDepthBuffer
 
 // @f4 0x1428cda80
 namespace ns_ImageSpaceTexture_GetStencilBuffer {
-struct UnkObject {
+struct ImageSpaceTexture {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pTexture;
     uint64_t unk10;
-    int unk18;
+    int iStencilBuffer;
 };
 
-int ImageSpaceTexture_GetStencilBuffer(UnkObject* self) {
-    return self->unk18;
+int ImageSpaceTexture_GetStencilBuffer(ImageSpaceTexture* self) {
+    return self->iStencilBuffer;
 }
 }   // namespace ns_ImageSpaceTexture_GetStencilBuffer
 
 // @f4 0x1428cda90
 namespace ns_ImageSpaceTexture_ClearTexture {
 #pragma pack(push, 4)
-struct Object {
+struct ImageSpaceTexture {
     char pad00[8];
-    void* data;      // 08
+    void* pTexture;      // 08
     int64_t handle;  // 10
-    int32_t index;   // 18
+    int32_t iStencilBuffer;   // 18
     void* extra;     // 1C
 };
 #pragma pack(pop)
 
 // Initializes with no data, an invalid handle and index, and no extra data.
-void ImageSpaceTexture_ClearTexture(Object* object)
+void ImageSpaceTexture_ClearTexture(ImageSpaceTexture* object)
 {
     object->handle = -1;
-    object->index = -1;
-    object->data = 0;
+    object->iStencilBuffer = -1;
+    object->pTexture = 0;
     object->extra = 0;
 }
 }   // namespace ns_ImageSpaceTexture_ClearTexture
 
 // @f4 0x1428cdab0
 namespace ns_ImageSpaceTexture_SetFilterMode {
-struct UnkObject {
+struct ImageSpaceTexture {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pTexture;
     uint64_t unk10;
-    uint32_t unk18;
-    int unk1C;
+    uint32_t iStencilBuffer;
+    int iFilterMode;
 };
 
-void ImageSpaceTexture_SetFilterMode(UnkObject* self, int value) {
-    self->unk1C = value;
+void ImageSpaceTexture_SetFilterMode(ImageSpaceTexture* self, int value) {
+    self->iFilterMode = value;
 }
 }   // namespace ns_ImageSpaceTexture_SetFilterMode
 
 // @f4 0x1428cdac0
 namespace ns_ImageSpaceTexture_SetClampMode {
-struct UnkObject {
+struct ImageSpaceTexture {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pTexture;
     uint64_t unk10;
     uint64_t unk18;
-    int unk20;
+    int iClampMode;
 };
 
-void ImageSpaceTexture_SetClampMode(UnkObject* self, int value) {
-    self->unk20 = value;
+void ImageSpaceTexture_SetClampMode(ImageSpaceTexture* self, int value) {
+    self->iClampMode = value;
 }
 }   // namespace ns_ImageSpaceTexture_SetClampMode
 
@@ -1684,61 +1684,61 @@ Object* ImageSpaceTexture_operator_assign(Object* apThis, Arg1* apArg1)
 // @f4 0x1428cdf00
 namespace ns_ImageSpaceTexture_QIsDepthBuffer {
 // An object with signed 32-bit values at +0x14 and +0x18 (the fields before them are not known here).
-struct Signed
+struct ImageSpaceTexture
 {
 	void* unk00;
-	void* unk08;
-	int unk10;
-	int m_first;   // 14
-	int m_second;  // 18
+	void* pTexture;
+	int iRenderTarget;
+	int iDepthBuffer;   // 14
+	int iStencilBuffer;  // 18
 
 	int ImageSpaceTexture_QIsDepthBuffer();
 	int ImageSpaceTexture_QIsStencilBuffer();
 };
 
 // Is the value at +0x14 zero or more?
-int Signed::ImageSpaceTexture_QIsDepthBuffer()
+int ImageSpaceTexture::ImageSpaceTexture_QIsDepthBuffer()
 {
-	return m_first >= 0;
+	return iDepthBuffer >= 0;
 }
 }   // namespace ns_ImageSpaceTexture_QIsDepthBuffer
 
 // @f4 0x1428cdf10
 namespace ns_ImageSpaceTexture_QIsStencilBuffer {
 // An object with signed 32-bit values at +0x14 and +0x18 (the fields before them are not known here).
-struct Signed
+struct ImageSpaceTexture
 {
 	void* unk00;
-	void* unk08;
-	int unk10;
-	int m_first;   // 14
-	int m_second;  // 18
+	void* pTexture;
+	int iRenderTarget;
+	int iDepthBuffer;   // 14
+	int iStencilBuffer;  // 18
 
 	int ImageSpaceTexture_QIsDepthBuffer();
 	int ImageSpaceTexture_QIsStencilBuffer();
 };
 
 // Is the value at +0x18 zero or more?
-int Signed::ImageSpaceTexture_QIsStencilBuffer()
+int ImageSpaceTexture::ImageSpaceTexture_QIsStencilBuffer()
 {
-	return m_second >= 0;
+	return iStencilBuffer >= 0;
 }
 }   // namespace ns_ImageSpaceTexture_QIsStencilBuffer
 
 // @f4 0x1428cdf20
 namespace ns_ImageSpaceTexture_QIsTexture {
-struct Object
+struct ImageSpaceTexture
 {
     bool ImageSpaceTexture_QIsTexture() const;
 
     uint8_t unk00[0x8];
-    void* value; // 0x08
+    void* pTexture; // 0x08
 };
 
 // Compares the field with zero.
-bool Object::ImageSpaceTexture_QIsTexture() const
+bool ImageSpaceTexture::ImageSpaceTexture_QIsTexture() const
 {
-    return value != NULL;
+    return pTexture != NULL;
 }
 }   // namespace ns_ImageSpaceTexture_QIsTexture
 
@@ -1908,12 +1908,12 @@ inline ShaderState* GetShaderState()
     return reinterpret_cast<ShaderState*>(BSGraphics_pDefaultContext + 0x1B70);
 }
 
-struct RendererInterface {
+struct Renderer {
     void BSGraphics_Renderer_SetVSTextureMode(uint32_t slot, uint32_t address, uint32_t filter);
 };
 
 // Sets a sampler slot's two modes, marking the slot dirty when either changes.
-void RendererInterface::BSGraphics_Renderer_SetVSTextureMode(uint32_t slot, uint32_t address, uint32_t filter)
+void Renderer::BSGraphics_Renderer_SetVSTextureMode(uint32_t slot, uint32_t address, uint32_t filter)
 {
     ShaderState* state = GetShaderState();
     if (state->addressMode[slot] != address) {

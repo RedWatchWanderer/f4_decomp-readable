@@ -60,38 +60,38 @@ __forceinline XMVECTOR UnitCross(FXMVECTOR akA, FXMVECTOR akB, FXMVECTOR kZero)
 }
 
 // Q14: AlignedPoint is our aligned form of NiPoint3A for the 16-byte vector loads and stores.
-class __declspec(align(16)) AlignedPoint : public NiPoint3
+class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 public:
-    AlignedPoint() {}
-    AlignedPoint(float afX, float afY, float afZ) : NiPoint3(afX, afY, afZ) {}
+    NiPoint3A() {}
+    NiPoint3A(float afX, float afY, float afZ) : NiPoint3(afX, afY, afZ) {}
     // Q14: Offset is our name. Each plane takes an aligned position with three scalar components.
-    static AlignedPoint Offset(const NiPoint3& akPosition, const NiPoint3& akDelta)
+    static NiPoint3A Offset(const NiPoint3& akPosition, const NiPoint3& akDelta)
     {
-        return AlignedPoint(akPosition.x + akDelta.x, akPosition.y + akDelta.y, akPosition.z + akDelta.z);
+        return NiPoint3A(akPosition.x + akDelta.x, akPosition.y + akDelta.y, akPosition.z + akDelta.z);
     }
-    AlignedPoint(const NiPoint3& akPoint) : NiPoint3(akPoint) {}
-    AlignedPoint(FXMVECTOR akV) { XMStoreFloat4A(reinterpret_cast<XMFLOAT4A*>(this), akV); }
-    const AlignedPoint& operator=(const AlignedPoint& akPoint) { XMStoreFloat4A(reinterpret_cast<XMFLOAT4A*>(this), akPoint); return *this; }
-    const AlignedPoint& operator=(FXMVECTOR akV) { XMStoreFloat4A(reinterpret_cast<XMFLOAT4A*>(this), akV); return *this; }
+    NiPoint3A(const NiPoint3& akPoint) : NiPoint3(akPoint) {}
+    NiPoint3A(FXMVECTOR akV) { XMStoreFloat4A(reinterpret_cast<XMFLOAT4A*>(this), akV); }
+    const NiPoint3A& operator=(const NiPoint3A& akPoint) { XMStoreFloat4A(reinterpret_cast<XMFLOAT4A*>(this), akPoint); return *this; }
+    const NiPoint3A& operator=(FXMVECTOR akV) { XMStoreFloat4A(reinterpret_cast<XMFLOAT4A*>(this), akV); return *this; }
     operator XMVECTOR() const { return XMLoadFloat4A(reinterpret_cast<const XMFLOAT4A*>(this)); }
 
-    AlignedPoint operator+(const AlignedPoint& akPoint) const { return AlignedPoint(XMVECTOR(*this) + XMVECTOR(akPoint)); }
-    AlignedPoint operator-(const AlignedPoint& akPoint) const { return AlignedPoint(XMVECTOR(*this) - XMVECTOR(akPoint)); }
-    AlignedPoint operator*(float afScale) const { return AlignedPoint(XMVECTOR(*this) * afScale); }
-    const AlignedPoint& operator*=(FXMVECTOR akScale) { return *this = XMVectorMultiply(*this, akScale); }
-    AlignedPoint operator-() const { return AlignedPoint(-XMVECTOR(*this)); }
+    NiPoint3A operator+(const NiPoint3A& akPoint) const { return NiPoint3A(XMVECTOR(*this) + XMVECTOR(akPoint)); }
+    NiPoint3A operator-(const NiPoint3A& akPoint) const { return NiPoint3A(XMVECTOR(*this) - XMVECTOR(akPoint)); }
+    NiPoint3A operator*(float afScale) const { return NiPoint3A(XMVECTOR(*this) * afScale); }
+    const NiPoint3A& operator*=(FXMVECTOR akScale) { return *this = XMVectorMultiply(*this, akScale); }
+    NiPoint3A operator-() const { return NiPoint3A(-XMVECTOR(*this)); }
 };
 
 // Q14: MakeLightBasis is our name. Use the same global infinity vector for both axes.
-inline void MakeLightBasis(const AlignedPoint& kX, AlignedPoint& kZ, AlignedPoint& kY, FXMVECTOR kZero)
+inline void MakeLightBasis(const NiPoint3A& kX, NiPoint3A& kZ, NiPoint3A& kY, FXMVECTOR kZero)
 {
     const XMVECTOR kAxis = XMVector3Cross(g_XMIdentityR1, kX);
     const XMVECTOR kLength = XMVectorSqrt(XMVector3Dot(kAxis, kAxis));
     XMVECTOR kResult = XMVectorDivide(kAxis, kLength);
     kResult = XMVectorAndInt(kResult, XMVectorNotEqual(kLength, kZero));
-    kZ = -AlignedPoint(XMVectorAndInt(kResult, XMVectorNotEqual(kLength, DirectX_g_XMInfinity)));
-    kY = -AlignedPoint(UnitCross(kX, kZ, kZero));
+    kZ = -NiPoint3A(XMVectorAndInt(kResult, XMVectorNotEqual(kLength, DirectX_g_XMInfinity)));
+    kY = -NiPoint3A(UnitCross(kX, kZ, kZero));
 }
 
 class NiMatrix3
@@ -124,14 +124,14 @@ public:
         NiMatrix3 kTranspose;
         return GetTranspose(kTranspose);
     }
-    AlignedPoint operator*(const AlignedPoint& akV) const
+    NiPoint3A operator*(const NiPoint3A& akV) const
     {
         const XMVECTOR kV = akV;
         // Q14: Splat each component with a shuffle so inlining stops at the last viewport subscript.
         const XMVECTOR kX = _mm_mul_ps(_mm_shuffle_ps(kV, kV, _MM_SHUFFLE(0, 0, 0, 0)), GetRow(0));
         const XMVECTOR kY = _mm_mul_ps(_mm_shuffle_ps(kV, kV, _MM_SHUFFLE(1, 1, 1, 1)), GetRow(1));
         const XMVECTOR kZ = _mm_mul_ps(_mm_shuffle_ps(kV, kV, _MM_SHUFFLE(2, 2, 2, 2)), GetRow(2));
-        return AlignedPoint(_mm_add_ps(_mm_add_ps(kX, kY), kZ));
+        return NiPoint3A(_mm_add_ps(_mm_add_ps(kX, kY), kZ));
     }
 
     NiPoint4 m_pEntry[3];
@@ -499,7 +499,7 @@ public:
     ShadowSceneNode* pActiveShadowSceneNode;
     BSShaderManager::etRenderMode eRenderMode;
     NiPointer<class BSLight> spShadowLight;
-    AlignedPoint kEyePosition;
+    NiPoint3A kEyePosition;
     unsigned uiDepthPassIndex;
 };
 static_assert(offsetof(BSShaderAccumulator, uiSunPixelCount) == 0x58, "sun pixel count");
@@ -571,7 +571,7 @@ public:
     unsigned usFrustumCull;
     XMFLOAT4X4A kGoboProjection;
     NiMatrix3 kShapeRotation;
-    AlignedPoint bPointPosition;
+    NiPoint3A bPointPosition;
     float fCenterAndHalfExtents[6];
     NiPointer<NiLight> spLight;
     FadeNodeList lFadeNodeList;
@@ -611,11 +611,11 @@ public:
 class BSShadowDirectionalLight : public BSShadowLight
 {
 public:
-    AlignedPoint kSunVector;                                   // 0x200
-    AlignedPoint kLastSunVector;                               // 0x210
+    NiPoint3A kSunVector;                                   // 0x200
+    NiPoint3A kLastSunVector;                               // 0x210
     float fSunUpdate;                                       // 0x220
-    AlignedPoint kLastViewVector;                              // 0x230
-    AlignedPoint kLastViewPos;                                 // 0x240
+    NiPoint3A kLastViewVector;                              // 0x230
+    NiPoint3A kLastViewPos;                                 // 0x240
     float fsplits[4];                                       // 0x250
     NiPoint3 splitbounds[4][2];                             // 0x260
     NiPointer<NiCamera> spFullFrustumCamera;                          // 0x2c0
@@ -639,7 +639,7 @@ extern float BSShaderManager_St_fTimerValues_3;   // frame time
 namespace
 {
 // The four corners of a cross section of the view frustum, relative to the view camera.
-inline void SetFrustumCorners(AlignedPoint* apCorners, const AlignedPoint& akRight, const AlignedPoint& akUp, const AlignedPoint& akView, float afDistance)
+inline void SetFrustumCorners(NiPoint3A* apCorners, const NiPoint3A& akRight, const NiPoint3A& akUp, const NiPoint3A& akView, float afDistance)
 {
     apCorners[0] = akRight * afDistance + akUp * afDistance + akView * afDistance;
     apCorners[1] = -akRight * afDistance + akUp * afDistance + akView * afDistance;
@@ -692,9 +692,9 @@ void NiCamera_SetViewPort(NiCamera* camera, const NiRect<float>& port)
 }
 
 // @f4-second-body 0x1428ccda0
-void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(BSShadowDirectionalLight *, NiFrustumPlanes &volume, const AlignedPoint *vertices,
+void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(BSShadowDirectionalLight *, NiFrustumPlanes &volume, const NiPoint3A *vertices,
                    const unsigned *indices, unsigned count,
-                   const AlignedPoint &direction, const AlignedPoint &translation,
+                   const NiPoint3A &direction, const NiPoint3A &translation,
                    unsigned faceVertex) {
   volume.m_uiActivePlanes = 0;
   float lengths[5];
@@ -745,9 +745,9 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         kfrustum.m_fFar = BSShadowLight_fDirShadowDistance;
 
     // In perspective, the side axes reach the edges of the frustum at unit distance.
-    AlignedPoint V = AlignedPoint(DirectX_g_XMZero);
-    AlignedPoint U = AlignedPoint(DirectX_g_XMZero);
-    AlignedPoint R = AlignedPoint(DirectX_g_XMZero);
+    NiPoint3A V = NiPoint3A(DirectX_g_XMZero);
+    NiPoint3A U = NiPoint3A(DirectX_g_XMZero);
+    NiPoint3A R = NiPoint3A(DirectX_g_XMZero);
     NiTransform ktransform;
     ktransform = apViewCamera->GetWorldTransform();
     V = ktransform.m_Rotate.GetRow(0);
@@ -764,13 +764,13 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
     }
 
     // The light's axes. The direction follows the sun in steps that are blended over time.
-    AlignedPoint korthoZ = AlignedPoint(DirectX_g_XMZero);
-    AlignedPoint korthoY = AlignedPoint(DirectX_g_XMZero);
+    NiPoint3A korthoZ = NiPoint3A(DirectX_g_XMZero);
+    NiPoint3A korthoY = NiPoint3A(DirectX_g_XMZero);
     // Q14: Take one reference to the light rotation for all three axes.
     const NiMatrix3& kLightRotation = spLight->GetWorldRotate();
     korthoZ = kLightRotation.GetRow(2);
     korthoY = kLightRotation.GetRow(1);
-    AlignedPoint korthoX = AlignedPoint(DirectX_g_XMZero);
+    NiPoint3A korthoX = NiPoint3A(DirectX_g_XMZero);
     // Q14: Reuse the axis vector for the normalized sun direction before processing the splits.
     kAxisVector = Normalize(kLightRotation.GetRow(0));
     korthoX = kAxisVector;
@@ -815,15 +815,15 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
 
     // Build the far corners first, then the near corners, relative to the view camera.
     // Q14: Use the frustum distances directly to preserve the address order on later map writes.
-    AlignedPoint kfrustCorners[8];
+    NiPoint3A kfrustCorners[8];
     // Q14: Expand each group of four corners with the same inline helper.
     SetFrustumCorners(kfrustCorners, R, U, V, kfrustum.m_fFar);
     SetFrustumCorners(kfrustCorners + 4, R, U, V, kfrustum.m_fNear);
 
     // One camera that sees all cascades.
     float fMaxDistance = fCasterDistance;
-    AlignedPoint kcampos(apViewCamera->GetWorldTranslate());
-    const AlignedPoint kprojpos = kcampos - korthoX * fMaxDistance;
+    NiPoint3A kcampos(apViewCamera->GetWorldTranslate());
+    const NiPoint3A kprojpos = kcampos - korthoX * fMaxDistance;
     spFullFrustumCamera->SetTranslate(kprojpos);
     spFullFrustumCamera->SetRotate(kprojrot);
     // Q14: Extend the full frustum temporary through the function to retain its stack slot.
@@ -840,7 +840,7 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
     NiPoint3 kMaxScreen(-FLT_MAX, -FLT_MAX, -FLT_MAX);
     for (unsigned int i = 0; i < 8; i++)
     {
-        AlignedPoint kcorner = kfrustCorners[i] + kcampos;
+        NiPoint3A kcorner = kfrustCorners[i] + kcampos;
         // We infer that the PDB local ktransf holds the projected corner.
         NiPoint3 ktransf = NiPoint3::ZERO;
         spFullFrustumCamera->WorldPtToScreenPt3(kcorner, ktransf.x, ktransf.y, ktransf.z);
@@ -871,7 +871,7 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
 
     // Bounds of each cascade in the light's space.
     NiFrustum knfrustum(0.0f, 1.0f, 1.0f, 0.0f, 10.0f, fMaxDistance, true);
-    AlignedPoint kfrustCornerOffsets[4];
+    NiPoint3A kfrustCornerOffsets[4];
     SetFrustumCorners(kfrustCornerOffsets, R, U, V, BSShadowLight_fSunShadowBlend);
     for (unsigned int i = 0; i < uiShadowMapCount; i++)
     {
@@ -919,7 +919,7 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
             kfrustCorners[0] = kfrustCorners[4] - kfrustCornerOffsets[0] * 2.0f;
             kfrustCorners[1] = kfrustCorners[5] - kfrustCornerOffsets[1] * 2.0f;
             kfrustCorners[2] = kfrustCorners[6] - kfrustCornerOffsets[2] * 2.0f;
-            kfrustCorners[3] = kfrustCorners[7] - AlignedPoint(kLowerLeft * 2.0f);
+            kfrustCorners[3] = kfrustCorners[7] - NiPoint3A(kLowerLeft * 2.0f);
         }
         kAxisVector = XMVectorReplicate(fSplit);
         // Q14: Use the vector operators for split distances and far corners to preserve the near plane address order.
@@ -934,7 +934,7 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
 
         NiPoint3 kMin(FLT_MAX, FLT_MAX, FLT_MAX);
         NiPoint3 kMax(-FLT_MAX, -FLT_MAX, -FLT_MAX);
-        AlignedPoint ktransformedCorners[8];
+        NiPoint3A ktransformedCorners[8];
         for (unsigned int j = 0; j < 8; j++)
         {
             const XMVECTOR kCorner = XMVector4Transform(XMVectorSetW(kfrustCorners[j], 1.0f), lightproj);
@@ -975,8 +975,8 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         pCamera->UpdateWorldData(&kupdate);
 
         // Q14: Read the camera translation directly when computing the two clip planes.
-        lShadowMapData[i].kClipPlanes.m_akCullingPlanes[0] = NiPlane(V, AlignedPoint::Offset(apViewCamera->m_kWorld.m_Translate, V * fStart));
-        lShadowMapData[i].kClipPlanes.m_akCullingPlanes[1] = NiPlane(-V, AlignedPoint::Offset(apViewCamera->m_kWorld.m_Translate, V * fEnd));
+        lShadowMapData[i].kClipPlanes.m_akCullingPlanes[0] = NiPlane(V, NiPoint3A::Offset(apViewCamera->m_kWorld.m_Translate, V * fStart));
+        lShadowMapData[i].kClipPlanes.m_akCullingPlanes[1] = NiPlane(-V, NiPoint3A::Offset(apViewCamera->m_kWorld.m_Translate, V * fEnd));
 
         lShadowMapData[i].kShadowMapRect.m_left = 0;
         lShadowMapData[i].kShadowMapRect.m_right = uiMapSize;
@@ -1026,9 +1026,9 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         NiMatrix3 kprojinv = kortholight.GetTranspose();
         // Q14: Copy the position before applying the transpose so the input and result have distinct lifetimes.
         // Q14: kposition is our stack local. The PDB does not list it.
-        AlignedPoint kposition;
+        NiPoint3A kposition;
         kposition = kprojpos;
-        AlignedPoint projoffset = kprojinv * kposition;
+        NiPoint3A projoffset = kprojinv * kposition;
         const int iTexelScale = lShadowMapData[i].iUnitsPerTexel;
         fScale = static_cast<float>(iTexelScale);
         // Q14: Compute the reciprocal separately for each positive snap. Both negative paths divide directly.

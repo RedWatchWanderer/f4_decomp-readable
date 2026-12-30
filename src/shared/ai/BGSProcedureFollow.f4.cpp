@@ -539,16 +539,16 @@ public:
   bool bProtectLeader;
 };
 
-struct PackageContext {
+struct BGSProcessParams {
   Actor *actor;
   TESPackage *package;
-  BGSPackageDataList *data;
+  BGSPackageDataList *PackageData;
 };
 class BGSProcessContext {
 public:
-  PackageContext *package;
+  BGSProcessParams *package;
   BGSProcedureFollowToExecState *state;
-  BGSPackageDataList &Data() const { return *package->data; }
+  BGSPackageDataList &Data() const { return *package->PackageData; }
   void SetNodeFailed();
 };
 class BGSProcedureBase {
@@ -686,23 +686,23 @@ IInterfaceSource** Actor_QMovementControllerNPC(HandlerSource* a_source);
 extern const uint8_t IMovementSetGoal_TypeString;  // interface id
 
 // src: reasoned - hands the current data to the source's sink, then makes the queued data current.
-struct HandlerSlot
+struct BGSProcedureFollowExecState
 {
 	void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData();
 	void BGSProcedureFollowExecState_UseTargetNotFollowingPathRequest(HandlerSource* a_source);
 
 	uint64_t                     unk00;    // 00
 	uint64_t                     unk08;    // 08
-	uint64_t                     unk10;    // 10
-	uint64_t                     unk18;    // 18
-	uint64_t                     unk20;    // 20
+	uint64_t                     pEndWhenFollowerAtLocation;    // 10
+	uint64_t                     pEndWhenLeaderAtLocation;    // 18
+	uint64_t                     pEndWhenLeaderLeavesLocation;    // 20
 	BSTSmartPointer<HandlerData> queued;   // 28
-	uint64_t                     unk30;    // 30
+	uint64_t                     spTargetNotFollowingPathBuildingQueue;    // 30
 	BSTSmartPointer<HandlerData> current;  // 38
 	uint8_t                      key[8];   // 40
 };
 
-void HandlerSlot::BGSProcedureFollowExecState_UseTargetNotFollowingPathRequest(HandlerSource* a_source)
+void BGSProcedureFollowExecState::BGSProcedureFollowExecState_UseTargetNotFollowingPathRequest(HandlerSource* a_source)
 {
 	current->pending = 0;
 	if (*Actor_QMovementControllerNPC(a_source)) {
@@ -736,9 +736,9 @@ struct UnkArray
     BSTArrayBase base;
 };
 
-struct UnkList
+struct ParameterArray
 {
-    UnkList() { unk18 = false; }
+    ParameterArray() { unk18 = false; }
 
     UnkArray unk00;
     bool unk18;
@@ -758,7 +758,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList unk08;
+    ParameterArray unk08;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

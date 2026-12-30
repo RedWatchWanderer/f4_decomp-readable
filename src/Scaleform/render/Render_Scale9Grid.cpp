@@ -1245,15 +1245,15 @@ bool Scaleform_Render_Scale9GridTess_cmpCodes(const unsigned* left, const unsign
 namespace ns_Scaleform_Render_Scale9GridTess_cmpSlopes {
 // Same code as 0x142377440 (matched). Original name unknown.
 
-struct FloatKey
+struct TmpVertexType
 {
 	void* unk00;
 	float m_key;
 
-	bool Scaleform_Render_Scale9GridTess_cmpSlopes(const FloatKey& a_other) const;
+	bool Scaleform_Render_Scale9GridTess_cmpSlopes(const TmpVertexType& a_other) const;
 };
 
-bool FloatKey::Scaleform_Render_Scale9GridTess_cmpSlopes(const FloatKey& a_other) const
+bool TmpVertexType::Scaleform_Render_Scale9GridTess_cmpSlopes(const TmpVertexType& a_other) const
 {
 	return a_other.m_key > m_key;
 }

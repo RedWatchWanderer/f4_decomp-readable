@@ -5,9 +5,9 @@
 
 // @f4 0x140722e10
 // An object a package data owns and deletes through its virtual destructor.  src: reasoned
-class PackageDataOwnedObject {
+class PackageLocation {
 public:
-    virtual ~PackageDataOwnedObject();
+    virtual ~PackageLocation();
 };
 
 // src: RTTI (TESPackageData)
@@ -21,7 +21,7 @@ class TESEatPackageData : public TESPackageData {
 public:
     virtual ~TESEatPackageData();
 
-    PackageDataOwnedObject* owned;
+    PackageLocation* owned;
 };
 
 // src: RTTI (TESEatPackageData vtable, then the TESPackageData base's)

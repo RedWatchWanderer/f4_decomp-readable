@@ -242,7 +242,7 @@ struct ObjectRefHandle
 	uint32_t handle;  // 00
 };
 
-struct HandleSource
+struct TESObjectREFR
 {
 	ObjectRefHandle* TESObjectREFR_GetHandle(ObjectRefHandle* a_out) throw();  // the object's handle
 };
@@ -288,9 +288,9 @@ struct SpinLockGuard
 	LockedSpinLock* lock;
 };
 
-struct HandleValueTable
+struct Manager
 {
-	void Explosion_Manager_AddTransientRef(HandleSource* a_source, float a_value);
+	void Explosion_Manager_AddTransientRef(TESObjectREFR* a_source, float a_value);
 
 	uint32_t unk00;          // 00
 	LockedSpinLock lock;     // 04
@@ -301,7 +301,7 @@ struct HandleValueTable
 	HandleValueMap values;   // 28
 };
 
-void HandleValueTable::Explosion_Manager_AddTransientRef(HandleSource* a_source, float a_value)
+void Manager::Explosion_Manager_AddTransientRef(TESObjectREFR* a_source, float a_value)
 {
 	SpinLockGuard guard(&lock);
 	ObjectRefHandle handle;
@@ -325,7 +325,7 @@ struct Record {
     uint32_t second;
 };
 
-struct Owner {
+struct Manager {
     uint8_t unk00[0x28];
     Record* records;
 };
@@ -335,7 +335,7 @@ void BSTArray_SetSize_Explosion(Record** array, uint32_t count);
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* stream, Record* record);
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* destination, uint32_t size, uint32_t count);
 
-void Explosion_Manager_LoadGame(Owner* owner, void* stream)
+void Explosion_Manager_LoadGame(Manager* owner, void* stream)
 {
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
     BSTArray_SetSize_Explosion(&owner->records, count);
@@ -752,9 +752,9 @@ Explosion::~Explosion() throw() {
 
 // @f4 0x140fac070
 namespace ns_Explosion_Kill {
-class Object;
+class Explosion;
 
-class Object
+class Explosion
 {
 
 public:
@@ -800,21 +800,21 @@ public:
 	virtual void V39();
 	virtual unsigned int V40(unsigned char);
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int iFormFlags;
 };
 
 extern unsigned __int64 TaskQueueInterface_pInstance;
-void TaskQueueInterface_QueueSet3DNull(unsigned __int64, Object*);
+void TaskQueueInterface_QueueSet3DNull(unsigned __int64, Explosion*);
 
-unsigned int Explosion_Kill(Object* apThis)
+unsigned int Explosion_Kill(Explosion* apThis)
 {
-	if (!((unsigned char)(apThis->u10 >> 5) & 1))
+	if (!((unsigned char)(apThis->iFormFlags >> 5) & 1))
 	{
 	TaskQueueInterface_QueueSet3DNull(TaskQueueInterface_pInstance, apThis);
 	return apThis->V40(1);
 
 	}
-	return apThis->u10 >> 5;
+	return apThis->iFormFlags >> 5;
 }
 }   // namespace ns_Explosion_Kill
 
@@ -841,10 +841,10 @@ extern "C" void Explosion_InitHavok(void* rcx)
 
 // @f4 0x140fac420
 namespace ns_Explosion_AttachDistant {
-class Object;
+class Explosion;
 class Type;
 
-class Object
+class Explosion
 {
 
 public:
@@ -1061,7 +1061,7 @@ extern Type* BGSTerrainManager_spLODRoot;
 unsigned __int64 TES_GetWorldSpace(unsigned __int64);
 unsigned __int64 TESWorldSpace_GetTerrainManager(unsigned __int64, unsigned int);
 
-void Explosion_AttachDistant(Object* apThis)
+void Explosion_AttachDistant(Explosion* apThis)
 {
 	unsigned __int64 r0 = apThis->V140();
 	if (r0)
@@ -1614,11 +1614,11 @@ void Explosion_FinishLoadGame(void* apArg1)
 
 // @f4 0x140fad0d0
 namespace ns_Explosion_GetOwnerActor {
-struct Object;
+struct Explosion;
 struct Object2;
 struct Object3;
 
-struct Object
+struct Explosion
 {
     uint8_t pad0[0x590];
     unsigned char m590; // +0x590
@@ -1643,7 +1643,7 @@ struct Object3
 extern "C" void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 
 // src: PC_PDB_2019 0x140fad0d0
-void* Explosion_GetOwnerActor(Object* apArg1)
+void* Explosion_GetOwnerActor(Explosion* apArg1)
 {
     Object2* tmp = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&apArg1->m590, &tmp);
@@ -1673,38 +1673,38 @@ long long Explosion_GetActorCause(void* self) { return *(long long*)((char*)self
 
 // @f4 0x140faf910
 namespace ns_Explosion_PushActor {
-struct Arg1;
-struct Object;
+struct Actor;
+struct Explosion;
 
-struct Arg1
+struct Actor
 {
 	char pad00[0x300];
-	unsigned __int64 u300;
+	unsigned __int64 pCurrentProcess;
 };
 
-struct Memberd0_Object
+struct NiPoint3A
 {
 	char data[0x8];
 };
 
-struct Object
+struct Explosion
 {
 	char pad00[0xd0];
-	Memberd0_Object kd0;
+	NiPoint3A data_Location;
 };
 
-void AIProcess_KnockExplosion(unsigned __int64, Arg1*, void*, float);
+void AIProcess_KnockExplosion(unsigned __int64, Actor*, void*, float);
 
-void Explosion_PushActor(Object* apThis, Arg1* apArg1, float afArg2)
+void Explosion_PushActor(Explosion* apThis, Actor* apArg1, float afArg2)
 {
 	if (apArg1)
 	{
-	unsigned __int64 u3002 = apArg1->u300;
+	unsigned __int64 u3002 = apArg1->pCurrentProcess;
 	if (u3002)
 	{
 	if (afArg2 > 0.15f)
 	{
-	AIProcess_KnockExplosion(u3002, apArg1, &apThis->kd0, 0.0f);
+	AIProcess_KnockExplosion(u3002, apArg1, &apThis->data_Location, 0.0f);
 	return;
 	}
 	}
@@ -1813,7 +1813,7 @@ bool Explosion_AddSound(Explosion* self, const BGSSoundDescriptorForm& arSound)
 
 // @f4 0x140fafa90
 namespace ns_Explosion_StartSounds {
-struct Unk_Object;
+struct Explosion;
 
 struct Unk_Pair
 {
@@ -1856,17 +1856,17 @@ struct Unk_Owner
 
 extern Unk_Owner* pWaterExplosion;
 
-void Explosion_StopSounds(Unk_Object* self);
-bool Explosion_AddSound(Unk_Object* self, void* entry);
+void Explosion_StopSounds(Explosion* self);
+bool Explosion_AddSound(Explosion* self, void* entry);
 
-struct Unk_Object
+struct Explosion
 {
     bool Explosion_StartSounds();
 
-    bool HasFlag20() const { return (flags >> 5) & 1; }
+    bool HasFlag20() const { return (uiFlags >> 5) & 1; }
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -1877,33 +1877,33 @@ struct Unk_Object
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    void* unkB8;
+    void* pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
     Unk_Owner* owner;
     uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t Collector_m_hits_m_data;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
@@ -2025,30 +2025,30 @@ struct Unk_Object
     uint64_t unk4E8;
     uint64_t unk4F0;
     uint64_t unk4F8;
-    uint64_t unk500;
+    uint64_t Collector_spLatentWorld;
     uint64_t unk508;
     uint64_t unk510;
     uint64_t unk518;
-    uint64_t unk520;
+    uint64_t hExplosionDBHandle;
     uint64_t unk528;
     uint64_t unk530;
     uint64_t unk538;
     uint64_t unk540;
-    uint64_t unk548;
-    uint64_t unk550;
+    uint64_t TargetList_m_item;
+    uint64_t TargetList_m_pkNext;
     uint64_t unk558;
-    uint64_t unk560;
+    uint64_t SoundHandleA_ExtendedBuffer_Core_Buffer;
     uint64_t unk568;
     uint64_t unk570;
     uint64_t unk578;
     uint64_t unk580;
-    uint64_t unk588;
+    uint64_t spLight;
     uint64_t unk590;
     uint64_t unk598;
-    uint64_t unk5A0;
-    uint64_t unk5A8;
-    uint64_t unk5B0;
-    uint64_t unk5B8;
+    uint64_t spActorCause;
+    uint64_t pCaster;
+    uint64_t WeaponSource_pObject;
+    uint64_t WeaponSource_spInstanceData;
     uint64_t unk5C0;
     uint64_t unk5C8;
     uint64_t unk5D0;
@@ -2056,10 +2056,10 @@ struct Unk_Object
     uint64_t unk5E0;
     uint64_t unk5E8;
     uint64_t unk5F0;
-    uint32_t flags;
+    uint32_t uiFlags;
 };
 
-bool Unk_Object::Explosion_StartSounds()
+bool Explosion::Explosion_StartSounds()
 {
     Explosion_StopSounds(this);
     bool found = false;
@@ -2070,7 +2070,7 @@ bool Unk_Object::Explosion_StartSounds()
         found = first && Explosion_AddSound(this, first);
         found = (second && Explosion_AddSound(this, second)) || found;
     }
-    if (unkB8 && HasFlag20() && pWaterExplosion)
+    if (pParentCell && HasFlag20() && pWaterExplosion)
     {
         void* first = pWaterExplosion->pair.first;
         void* second = pWaterExplosion->pair.second;
@@ -2086,33 +2086,33 @@ namespace ns_Explosion_StopSounds {
 extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" void BSSoundHandle_Stop(void* self);
 
-struct Cls {
+struct Explosion {
     uint8_t unk00[0x558];
     uint32_t flags;
     uint8_t unk55c[4];
-    void* data;
+    void* SoundHandleA_ExtendedBuffer_Core_Buffer;
     uint8_t unk568[0x18];
-    uint32_t count;
+    uint32_t SoundHandleA_iSize;
 };
 
-extern "C" void Explosion_StopSounds(Cls* self)
+extern "C" void Explosion_StopSounds(Explosion* self)
 {
-    uint32_t eax = self->count;
+    uint32_t eax = self->SoundHandleA_iSize;
     void* rbx;
     if (eax == 0) {
         rbx = nullptr;
     } else if (self->flags & 0x80000000U) {
-        rbx = &self->data;
+        rbx = &self->SoundHandleA_ExtendedBuffer_Core_Buffer;
     } else {
-        rbx = self->data;
+        rbx = self->SoundHandleA_ExtendedBuffer_Core_Buffer;
     }
     void* rdi = nullptr;
     if (eax != 0) {
         void* rcx;
         if (self->flags & 0x80000000U) {
-            rcx = &self->data;
+            rcx = &self->SoundHandleA_ExtendedBuffer_Core_Buffer;
         } else {
-            rcx = self->data;
+            rcx = self->SoundHandleA_ExtendedBuffer_Core_Buffer;
         }
         rdi = reinterpret_cast<uint8_t*>(rcx) + static_cast<uint64_t>(eax) * 8;
     }
@@ -2155,39 +2155,39 @@ struct ValidityVisitor
 };
 
 // Owner of the tracked items and the timing derived from them.
-struct ItemTracker
+struct Explosion
 {
     uint8_t headerData[0x528];
-    float baseDelay;          // 0x528
+    float fAge;          // 0x528
     uint8_t pad52c[4];
-    float delay;              // 0x530
+    float fAudioLifetime;              // 0x530
     uint8_t pad534[0x24];
-    ItemSmallArray items;     // 0x558
+    ItemSmallArray SoundHandleA;     // 0x558
     uint8_t pad588[0x70];
-    uint32_t flags;           // 0x5f8
+    uint32_t uiFlags;           // 0x5f8
 };
 
 void BSTArray_ForEach_lambda_6b8bcab9(ItemSmallArray* items, ValidityVisitor* visitor);
 uint64_t BSSoundHandle_GetDuration(TrackedItem* const* item);
 
 // When every item is valid, marks the tracker ready and sets the delay from the longest item time (in ms).
-void Explosion_UpdateAudioLifetime(ItemTracker* tracker)
+void Explosion_UpdateAudioLifetime(Explosion* tracker)
 {
     bool allValid = true;
     ValidityVisitor visitor = { &allValid };
-    BSTArray_ForEach_lambda_6b8bcab9(&tracker->items, &visitor);
+    BSTArray_ForEach_lambda_6b8bcab9(&tracker->SoundHandleA, &visitor);
     if (allValid)
     {
-        tracker->flags |= 0x200;
+        tracker->uiFlags |= 0x200;
         uint64_t longest = 0;
-        TrackedItem** item = tracker->items.begin();
-        TrackedItem** end = tracker->items.end();
+        TrackedItem** item = tracker->SoundHandleA.begin();
+        TrackedItem** end = tracker->SoundHandleA.end();
         for (; item != end; ++item)
         {
             if (BSSoundHandle_GetDuration(item) > longest)
                 longest = BSSoundHandle_GetDuration(item);
         }
-        tracker->delay = (float)longest * 0.001f + tracker->baseDelay;
+        tracker->fAudioLifetime = (float)longest * 0.001f + tracker->fAge;
     }
 }
 }   // namespace ns_Explosion_UpdateAudioLifetime
@@ -2195,31 +2195,31 @@ void Explosion_UpdateAudioLifetime(ItemTracker* tracker)
 // @f4 0x140fafe70
 namespace ns_Explosion_DetachLight {
 // A reference-counted scene object (refcount after the vtable, deleted through DeleteThis).
-class SharedSceneObject
+class NiLight
 {
 public:
-    virtual ~SharedSceneObject();
+    virtual ~NiLight();
     virtual void DeleteThis();
 
     volatile long refCount;
 };
 
-struct SceneObjectOwner {
+struct Explosion {
     uint8_t unknown000[0x588];
-    SharedSceneObject* attachedObject;
+    NiLight* spLight;
 };
 
 extern void* BSShaderManager_St;
-void ShadowSceneNode_RemoveLight_NiLight(void* manager, SharedSceneObject* object);
+void ShadowSceneNode_RemoveLight_NiLight(void* manager, NiLight* object);
 
 // src: reasoned name (unregisters the attached object from its manager and drops the owner's reference)
-void Explosion_DetachLight(SceneObjectOwner* owner)
+void Explosion_DetachLight(Explosion* owner)
 {
-    if (owner->attachedObject) {
-        ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, owner->attachedObject);
-        SharedSceneObject* object = owner->attachedObject;
+    if (owner->spLight) {
+        ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, owner->spLight);
+        NiLight* object = owner->spLight;
         if (object) {
-            owner->attachedObject = nullptr;
+            owner->spLight = nullptr;
             if (_InterlockedDecrement(&object->refCount) == 0) {
                 object->DeleteThis();
             }
@@ -2291,26 +2291,26 @@ BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator> const* Explosion::GetAf
 // @f4 0x140faff50
 namespace ns_Explosion_GetMagicCaster {
 // src: reasoned name
-struct Member {
+struct MagicCaster {
     char unknown000[1];
 };
 
 // The part's member at +0x18.  src: reasoned name
-struct Part {
+struct NonActorMagicCaster {
     char unknown000[0x18];
-    Member member;
+    MagicCaster member;
 };
 
 // An object with an optional part at +0x5a8.  src: reasoned name
-struct Owner {
+struct Explosion {
     char unknown000[0x5a8];
-    Part* part;
+    NonActorMagicCaster* part;
 
-    Member* Explosion_GetMagicCaster() const;
+    MagicCaster* Explosion_GetMagicCaster() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::Explosion_GetMagicCaster() const
+MagicCaster* Explosion::Explosion_GetMagicCaster() const
 {
     return part ? &part->member : 0;
 }
@@ -2333,15 +2333,15 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-struct Counted {
+struct NiLight {
     virtual void Unk00();
     virtual void Destroy();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
-struct ExplosionRef {
+struct Explosion {
     void** vtable;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -2352,33 +2352,33 @@ struct ExplosionRef {
     void* unk48;
     void* unk50;
     void* unk58;
-    void* unk60;
-    void* unk68;
+    void* mLock;
+    void* pSinksA_pBuffer;
     void* unk70;
     void* unk78;
-    void* unk80;
+    void* pPendingRegistersA_pBuffer;
     void* unk88;
     void* unk90;
-    void* unk98;
+    void* pPendingUnregistersA_pBuffer;
     void* unka0;
     void* unka8;
     void* unkb0;
-    TESObjectCELL* cell;
+    TESObjectCELL* pParentCell;
     void* unk0c0;
     void* unk0c8;
     void* unk0d0;
     void* unk0d8;
-    void* unk0e0;
+    void* data_pObjectReference;
     void* unk0e8;
-    void* unk0f0;
-    void* unk0f8;
-    void* unk100;
+    void* pLoadedData;
+    void* pInventoryList;
+    void* spExtraList;
     void* unk108;
     void* unk110;
     void* unk118;
     void* unk120;
     void* unk128;
-    void* unk130;
+    void* Collector_m_hits_m_data;
     void* unk138;
     void* unk140;
     void* unk148;
@@ -2500,57 +2500,57 @@ struct ExplosionRef {
     void* unk4e8;
     void* unk4f0;
     void* unk4f8;
-    void* unk500;
+    void* Collector_spLatentWorld;
     void* unk508;
     void* unk510;
     void* unk518;
-    void* unk520;
+    void* hExplosionDBHandle;
     void* unk528;
     void* unk530;
     void* unk538;
     void* unk540;
-    void* unk548;
-    void* unk550;
+    void* TargetList_m_item;
+    void* TargetList_m_pkNext;
     void* unk558;
-    void* unk560;
+    void* SoundHandleA_ExtendedBuffer_Core_Buffer;
     void* unk568;
     void* unk570;
     void* unk578;
     void* unk580;
-    Counted* held;
+    NiLight* spLight;
 };
 
 extern void* BSShaderManager_St;
-void TESObjectREFR_Release3DRelatedData(ExplosionRef* self);
+void TESObjectREFR_Release3DRelatedData(Explosion* self);
 bool TESObjectREFR_HasAddonFlags(void* p);
 void TESObjectREFR_RemoveMasterParticleAddonNodes(void* p);
 void ShadowSceneNode_RemoveLight_NiLight(void* a, void* b);
-void Explosion_StopSounds(ExplosionRef* self);
+void Explosion_StopSounds(Explosion* self);
 void* TESObjectCELL_GetPortalGraph(TESObjectCELL* cell);
 void BSPortalGraph_DetachAlwaysRenderChild(void* a, void* b);
 void bhkWorld_RemoveObjects(void* p, bool a, uint32_t b);
 
-void Explosion_Release3DRelatedData(ExplosionRef* self)
+void Explosion_Release3DRelatedData(Explosion* self)
 {
     TESObjectREFR_Release3DRelatedData(self);
-    void* target = ((void* (*)(ExplosionRef*))self->vtable[0x460 / 8])(self);
+    void* target = ((void* (*)(Explosion*))self->vtable[0x460 / 8])(self);
     if (target) {
         ContextSave context(0x5d);
         void* part = ((void* (*)(void*))(*(void***)target)[4])(target);
         if (part && TESObjectREFR_HasAddonFlags(part))
             TESObjectREFR_RemoveMasterParticleAddonNodes(part);
-        if (self->held) {
-            ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, self->held);
-            if (self->held) {
-                Counted* old = self->held;
-                self->held = 0;
-                uint32_t n = _InterlockedDecrement((long*)&old->refCount);
+        if (self->spLight) {
+            ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, self->spLight);
+            if (self->spLight) {
+                NiLight* old = self->spLight;
+                self->spLight = 0;
+                uint32_t n = _InterlockedDecrement((long*)&old->m_uiRefCount);
                 if (n == 0)
                     old->Destroy();
             }
         }
         Explosion_StopSounds(self);
-        TESObjectCELL* cell = self->cell;
+        TESObjectCELL* cell = self->pParentCell;
         if (cell) {
             void* thing = TESObjectCELL_GetPortalGraph(cell);
             if (thing)
@@ -2993,7 +2993,7 @@ namespace ns_hknpClosestPointFuncs_externMeshVsShape_Explosion {
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 // A sub-shape key and the number of bits it uses so far.
-struct KeyPath
+struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
     void Append(int index, int numBits)
@@ -3008,7 +3008,7 @@ struct KeyPath
 };
 
 // The query being run (0x38 bytes).
-struct Query
+struct hknpClosestPointsQuery
 {
     void* unk00;                // 0x00
     void* unk08;                // 0x08
@@ -3020,9 +3020,9 @@ struct Query
 };
 
 // The per-shape context of the query (0x60 bytes).
-struct Context
+struct hknpShapeQueryInfo
 {
-    Context(const Context& other)
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
         : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
           unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
     {
@@ -3033,7 +3033,7 @@ struct Context
     void* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
-    KeyPath path;     // 0x18
+    hknpShapeKeyPath path;     // 0x18
     void* unk20;                // 0x20
     void* unk28;                // 0x28
     int unk30;                  // 0x30
@@ -3045,10 +3045,10 @@ struct Context
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
                    ChildData* out1);
-void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
+void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_Explosion(Walker* walker, const Query* query, const Context* context,
+void hknpClosestPointFuncs_externMeshVsShape_Explosion(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
                    const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
@@ -3062,10 +3062,10 @@ void hknpClosestPointFuncs_externMeshVsShape_Explosion(Walker* walker, const Que
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        Context childContext(*context);
+        hknpShapeQueryInfo childContext(*context);
         childContext.path.Append(i, shape->keyBits);
 
-        Query childQuery = *query;
+        hknpClosestPointsQuery childQuery = *query;
         childQuery.shape = child;
 
         if (walker->listener)
@@ -3091,15 +3091,15 @@ struct hkVector4 {
 };
 
 // stand-in: hkTransform (rotation columns, then the translation)
-struct hkTransform {
+struct hkTransformf {
     // sets this to the transform from the query space into the instance space (not bound yet)
-    void hkTransformf_setMul(const hkTransform& a, const hkTransform& b);
+    void hkTransformf_setMul(const hkTransformf& a, const hkTransformf& b);
 
     hkVector4 m_col[4];
 };
 
 // aTc = aTb * bTc
-inline void SetMul(hkTransform& out, const hkTransform& aTb, const hkTransform& bTc)
+inline void SetMul(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const __m128 c0 = aTb.m_col[0].m_quad;
     const __m128 c1 = aTb.m_col[1].m_quad;
@@ -3128,7 +3128,7 @@ struct hknpShape {
 
 // stand-in: hknpShapeInstance (0x80 bytes)
 struct hknpShapeInstance {
-    hkTransform m_transform;            // 00 (w of the first column holds flags)
+    hkTransformf m_transform;            // 00 (w of the first column holds flags)
     hkVector4 m_scale;                  // 40
     const hknpShape* m_shape;           // 50
     uint16_t m_shapeTag;                // 58
@@ -3198,7 +3198,7 @@ struct hknpShapeQueryInfo {
     hkPadSpu<const hknpShape*> m_rootShape;       // 08
     hkPadSpu<const hknpShape*> m_parentShape;     // 10
     hknpShapeKeyPath m_shapeKeyPath;    // 18
-    hkPadSpu<const hkTransform*> m_shapeToWorld;  // 20
+    hkPadSpu<const hkTransformf*> m_shapeToWorld;  // 20
     hkPadSpu<const void*> m_shapeAabb;            // 28
     hkPadSpu<float> m_shapeConvexRadius;          // 30
     hkPadSpu<int> m_shapeIsScaled;                // 34
@@ -3208,13 +3208,13 @@ struct hknpShapeQueryInfo {
 };
 
 
-struct QueryTarget {
-    uint64_t q00;                       // 00
+struct hknpClosestPointsQuery {
+    uint64_t m_filter;                       // 00
     hknpQueryFilterData m_filterData;   // 08
     uint64_t q18;                       // 18
     const hknpShape* m_shape;           // 20
     uint64_t q28;                       // 28
-    uint64_t q30;                       // 30
+    uint64_t m_body;                       // 30
 };
 
 // stand-in: hknpShapeTagCodec
@@ -3233,8 +3233,8 @@ struct hknpCollisionQueryContext;
 // stand-in: the dispatcher of shape queries
 struct hknpCollisionQueryDispatcher {
     // runs the query against a shape (not bound yet)
-    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget,
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
+        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget,
         bool swapped, void* collector);
 };
 
@@ -3244,18 +3244,18 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_Explosion(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget, bool swapped,
+void hknpClosestPointFuncs_compoundVsShape_Explosion(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
+    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
     void* collector)
 {
     const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
     for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
         const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
 
-        hkTransform queryToInstance;
+        hkTransformf queryToInstance;
         queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
 
-        hkTransform instanceToWorld;
+        hkTransformf instanceToWorld;
         SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
 
         const hknpShape* childShape = instance.m_shape;
@@ -3275,7 +3275,7 @@ void hknpClosestPointFuncs_compoundVsShape_Explosion(hknpCollisionQueryContext* 
             instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        QueryTarget instanceTarget = target;
+        hknpClosestPointsQuery instanceTarget = target;
         instanceTarget.m_shape = childShape;
         if (context->m_shapeTagCodec)
             context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
@@ -4301,9 +4301,9 @@ template void BSTArray<Explosion::Manager::TransientRefData, BSTArrayHeapAllocat
 namespace ns_Find_ExplodedLimb {
 struct Entry { uint8_t unknown0[8]; void* f8; uint8_t unknown10[8]; };
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
-struct Key { void* f0; void* f8; };
+struct ExplodedLimb { void* f0; void* f8; };
 // Finds the first entry at or after start whose key matches, returning its index or -1.
-int Find_Explosion(Arr* arr, Key* key, uint32_t start)
+int Find_Explosion(Arr* arr, ExplodedLimb* key, uint32_t start)
 {
     int result = -1;
     uint32_t count = arr->count;
@@ -4673,18 +4673,18 @@ int BSTArray_ForEach_lambda_78e2b824(SmallArray* self)
 
 // @f4 0x140fb42c0
 namespace ns_BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect {
-struct BodyId {
-    uint32_t id;
+struct hknpBodyId {
+    uint32_t m_value;
 };
 
 struct BTreeNode {
-    BodyId entries[8];
+    hknpBodyId entries[8];
     BTreeNode* children[9];
     uint32_t count;
 };
 
 struct EntryAccum {
-    BodyId entry;
+    hknpBodyId entry;
     uint32_t unk04;
     BTreeNode* rightChild;
 };
@@ -4696,7 +4696,7 @@ struct PrevValDetect {
 
 struct BTree {
     bool InsertEntry(BTreeNode* node, uint32_t& splitFlag, EntryAccum& outAccum,
-                     const BodyId& key, const BodyId& val,
+                     const hknpBodyId& key, const hknpBodyId& val,
                      PrevValDetect& prevVal, bool failIfPresent);
 };
 
@@ -4709,22 +4709,22 @@ void BSTBTreePolicy_MoveToNode_hknpBodyId(BTreeNode* dst, uint32_t dstIdx, BTree
 
 // src: PC_PDB_2019 0x140fb42c0
 bool BTree::InsertEntry(BTreeNode* node, uint32_t& splitFlag, EntryAccum& outAccum,
-                                  const BodyId& key, const BodyId& val,
+                                  const hknpBodyId& key, const hknpBodyId& val,
                                   PrevValDetect& prevVal, bool failIfPresent) {
     uint32_t count = node->count;
     uint32_t lo = 0;
     uint32_t hi = count;
     if (count != 0) {
-        uint32_t k = key.id;
+        uint32_t k = key.m_value;
         do {
             uint32_t mid = (lo + hi) >> 1;
-            if (k <= node->entries[mid].id) {
+            if (k <= node->entries[mid].m_value) {
                 hi = mid;
             } else {
                 lo = mid + 1;
             }
         } while (lo < hi);
-        if (hi < count && node->entries[hi].id == k) {
+        if (hi < count && node->entries[hi].m_value == k) {
             if (!failIfPresent) {
                 prevVal.notFound = 0;
                 return true;
@@ -4743,13 +4743,13 @@ bool BTree::InsertEntry(BTreeNode* node, uint32_t& splitFlag, EntryAccum& outAcc
             return ret;
         }
     } else {
-        childAccum.entry.id = key.id;
+        childAccum.entry.m_value = key.m_value;
         splitFlag = 1;
     }
 
     if (count < 8) {
         BSTBTreePolicy_ShiftRight_hknpBodyId(node, hi, count);
-        new (&node->entries[hi]) BodyId(childAccum.entry);
+        new (&node->entries[hi]) hknpBodyId(childAccum.entry);
         node->children[hi + 1] = childAccum.rightChild;
         node->count = count + 1;
         splitFlag = 0;
@@ -4761,16 +4761,16 @@ bool BTree::InsertEntry(BTreeNode* node, uint32_t& splitFlag, EntryAccum& outAcc
         BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(&outAccum, node, 3);
         uint32_t moveCount = 3 - hi;
         if (moveCount != 0) {
-            BodyId* ep = &node->entries[hi];
-            memmove_s(ep + 1, moveCount * sizeof(BodyId),
-                      ep, moveCount * sizeof(BodyId));
+            hknpBodyId* ep = &node->entries[hi];
+            memmove_s(ep + 1, moveCount * sizeof(hknpBodyId),
+                      ep, moveCount * sizeof(hknpBodyId));
             memmove_s((node->children + 2) + hi, moveCount * sizeof(BTreeNode*),
                       (node->children + 1) + hi, moveCount * sizeof(BTreeNode*));
         }
-        new (&node->entries[hi]) BodyId(childAccum.entry);
+        new (&node->entries[hi]) hknpBodyId(childAccum.entry);
         node->children[hi + 1] = childAccum.rightChild;
-        memcpy_s(&newNode->entries[0], 4 * sizeof(BodyId),
-                 &node->entries[4], 4 * sizeof(BodyId));
+        memcpy_s(&newNode->entries[0], 4 * sizeof(hknpBodyId),
+                 &node->entries[4], 4 * sizeof(hknpBodyId));
         memcpy_s(&newNode->children[1], 4 * sizeof(BTreeNode*),
                  &node->children[5], 4 * sizeof(BTreeNode*));
     } else {
@@ -4780,7 +4780,7 @@ bool BTree::InsertEntry(BTreeNode* node, uint32_t& splitFlag, EntryAccum& outAcc
             BSTBTreePolicy_EntryAccum_AdoptNodeEntry_hknpBodyId(&outAccum, node, 4);
             uint32_t insIdx = rIdx - 1;
             BSTBTreePolicy_MoveToNode_hknpBodyId(newNode, 0, node, 5, insIdx);
-            new (&newNode->entries[insIdx]) BodyId(childAccum.entry);
+            new (&newNode->entries[insIdx]) hknpBodyId(childAccum.entry);
             newNode->children[insIdx + 1] = childAccum.rightChild;
             copyStart = rIdx;
         } else {
@@ -5110,46 +5110,46 @@ int32_t SortedInsert_Explosion(SortedArray* entries, const ArrayEntry& entry, En
 
 // @f4 0x140fb48c0
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_306420c5 {
-struct Node;
+struct NiAVObject;
 struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    NiAVObject* (*getOwner)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*queryChild)(NiAVObject* self);
 };
 
-struct Node {
+struct NiAVObject {
     NodeVtable* vtable;
     char pad_08[0xf8];
-    Node* child;
+    NiAVObject* m_spCollisionObject;
     char pad_108[0x20];
-    Node** items;
+    NiAVObject** items;
     char pad_130[2];
     unsigned short itemCount;
 };
 
-int Explosion_lambda_306420c5_operator_call(Context* context, Node* node);
+int Explosion_lambda_306420c5_operator_call(Context* context, NiAVObject* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(NiAVObject* node, Context* context)
 {
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        Node* child = node->child;
+        NiAVObject* child = node->m_spCollisionObject;
         if (child && child->vtable->queryChild(child)) {
             result = Explosion_lambda_306420c5_operator_call(context, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            NiAVObject* owner = node->vtable->getOwner(node);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                    NiAVObject* item = owner->items[index];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(item, context);
                 }
             }
@@ -5220,11 +5220,11 @@ struct hkVector4
     __m128 m_quad;
 };
 
-struct hkTransform
+struct hkTransformf
 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
+    hkVector4 m_rotation;
+    hkVector4 m_rotation_m_col1;
+    hkVector4 m_rotation_m_col2;
     hkVector4 m_translation;
 };
 
@@ -5259,17 +5259,17 @@ public:
 };
 
 void hknpClosestPointFuncs_compoundVsShape_Explosion(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
-                   const QueryFilterData* queryFilterData, void* targetShape, hkTransform* queryToTarget, bool flipped,
+                   const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
 void hknpClosestPointFuncs_getClosestPointsFlipped_Explosion(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransform* queryToTarget,
+                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
                    bool flipped, hknpCollisionQueryCollector* collector)
 {
-    hkTransform targetToQuery;
-    __m128 c0 = queryToTarget->m_col0.m_quad;
-    __m128 c1 = queryToTarget->m_col1.m_quad;
-    __m128 c2 = queryToTarget->m_col2.m_quad;
+    hkTransformf targetToQuery;
+    __m128 c0 = queryToTarget->m_rotation.m_quad;
+    __m128 c1 = queryToTarget->m_rotation_m_col1.m_quad;
+    __m128 c2 = queryToTarget->m_rotation_m_col2.m_quad;
     __m128 lo = _mm_unpacklo_ps(c0, c1);
     __m128 hi = _mm_unpackhi_ps(c0, c1);
     c0 = _mm_movelh_ps(lo, c2);
@@ -5277,9 +5277,9 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_Explosion(CollisionDetector* 
     c1 = _mm_movehl_ps(c0, lo);
     c1 = _mm_shuffle_ps(c1, c2, _MM_SHUFFLE(3, 1, 1, 0));
     c2 = hi;
-    targetToQuery.m_col0.m_quad = c0;
-    targetToQuery.m_col1.m_quad = c1;
-    targetToQuery.m_col2.m_quad = c2;
+    targetToQuery.m_rotation.m_quad = c0;
+    targetToQuery.m_rotation_m_col1.m_quad = c1;
+    targetToQuery.m_rotation_m_col2.m_quad = c2;
 
     __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0));
     __m128 t = _mm_xor_ps(queryToTarget->m_translation.m_quad, signMask);
@@ -5842,9 +5842,9 @@ struct Array {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10
 };
-struct Object {
+struct ExplosionTarget {
     char pad00[0x10];
-    Array array;  // 10
+    Array LimbArray;  // 10
 };
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -5861,9 +5861,9 @@ inline void DestroyArray(Array* array)
 }
 
 // Destroys the array at +0x10.
-void Explosion_ExplosionTarget_dtor(Object* object)
+void Explosion_ExplosionTarget_dtor(ExplosionTarget* object)
 {
-    DestroyArray(&object->array);
+    DestroyArray(&object->LimbArray);
 }
 }   // namespace ns_Explosion_ExplosionTarget_dtor
 
@@ -6345,7 +6345,7 @@ struct ItemArray : BSTArrayHeapAllocator {
     }
 };
 
-struct Object {
+struct ExplosionTarget {
     uint64_t unk00;
     uint64_t unk08;
     ItemArray items;
@@ -6356,7 +6356,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 
-Object* Explosion_ExplosionTarget_scalar_deleting_dtor(Object* object, int flags)
+ExplosionTarget* Explosion_ExplosionTarget_scalar_deleting_dtor(ExplosionTarget* object, int flags)
 {
     object->items.Destroy();
 
@@ -6622,7 +6622,7 @@ struct BSHandleRefObject {
     }
 };
 
-struct Object {
+struct Explosion {
     uint8_t pad00[0x20];
     BSHandleRefObject kRefObj;
 };
@@ -6646,7 +6646,7 @@ void __fastcall BSReadWriteLock_UnlockWrite(void* lock);
 void __fastcall NiPointer_BSHandleRefObject_operator_assign(void** dst, BSHandleRefObject* obj);
 }
 
-__forceinline BSPointerHandle GetHandle(Object* apObject) {
+__forceinline BSPointerHandle GetHandle(Explosion* apObject) {
     BSPointerHandle h;
     if (apObject->kRefObj.IsHandleValid()) {
         uint32_t idx = apObject->kRefObj.GetHandleEntryIndex();
@@ -6657,7 +6657,7 @@ __forceinline BSPointerHandle GetHandle(Object* apObject) {
 
 // Acquires or allocates a managed pointer handle for the target handle-ref object.
 // src: PC_PDB_2019 0x140fb5cb0
-BSPointerHandle __fastcall CreateHandle(Object* apObject) {
+BSPointerHandle __fastcall CreateHandle(Explosion* apObject) {
     BSPointerHandle outHandle;
     if (apObject) {
         outHandle = GetHandle(apObject);

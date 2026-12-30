@@ -10,8 +10,8 @@
 namespace ns_StartMenuBase_SendGameplayOptions {
 struct MovieObjectInterface;
 
-struct MovieValue {
-    MovieObjectInterface* objectInterface;
+struct Value {
+    MovieObjectInterface* pObjectInterface;
     enum ValueType {
         Undefined = 0,
         Boolean = 2,
@@ -30,41 +30,41 @@ struct MovieValue {
         void* object;
         const char* text;
     } data;
-    void* movie;
+    void* DataAux;
 
     bool IsDisplayObject() const { return (type & TypeMask) == DisplayObject; }
     bool IsManaged() const { return (type & ManagedBit) != 0; }
     void Release();
 };
 
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieObjectInterface*, MovieValue* reference, void* object);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(MovieObjectInterface*, void* object, const char* name, MovieValue*, bool isDisplayObject);
-bool Scaleform_GFx_Value_ObjectInterface_GetElement(MovieObjectInterface*, void* array, uint32_t index, MovieValue*);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieObjectInterface*, Value* reference, void* object);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(MovieObjectInterface*, void* object, const char* name, Value*, bool isDisplayObject);
+bool Scaleform_GFx_Value_ObjectInterface_GetElement(MovieObjectInterface*, void* array, uint32_t index, Value*);
 
-inline void MovieValue::Release()
+inline void Value::Release()
 {
     if (IsManaged())
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, data.object);
 }
 
 struct OptionList {
-    MovieValue option;
-    MovieValue property;
+    Value option;
+    Value property;
 
-    void Read(const MovieValue* args, uint32_t index)
+    void Read(const Value* args, uint32_t index)
     {
-        Scaleform_GFx_Value_ObjectInterface_GetElement(args->objectInterface, args->data.object, index, &option);
+        Scaleform_GFx_Value_ObjectInterface_GetElement(args->pObjectInterface, args->data.object, index, &option);
     }
 
     void Set(const char* name, const char* text)
     {
-        property.objectInterface = nullptr;
-        property.type = MovieValue::String;
+        property.pObjectInterface = nullptr;
+        property.type = Value::String;
         property.data.text = text;
         SetProperty(name);
     }
 
-    void Get(const MovieValue* args, uint32_t index, uint32_t id)
+    void Get(const Value* args, uint32_t index, uint32_t id)
     {
         Read(args, index);
         Set("ID", id);
@@ -72,31 +72,31 @@ struct OptionList {
 
     void Set(const char* name, uint32_t number)
     {
-        property.objectInterface = nullptr;
-        property.type = MovieValue::UInt;
+        property.pObjectInterface = nullptr;
+        property.type = Value::UInt;
         property.data.integer = number;
         SetProperty(name);
     }
 
     void Set(const char* name, double number)
     {
-        property.objectInterface = nullptr;
-        property.type = MovieValue::Number;
+        property.pObjectInterface = nullptr;
+        property.type = Value::Number;
         property.data.number = number;
         SetProperty(name);
     }
 
     void Set(const char* name, bool enabled)
     {
-        property.objectInterface = nullptr;
-        property.type = MovieValue::Boolean;
+        property.pObjectInterface = nullptr;
+        property.type = Value::Boolean;
         property.data.boolean = enabled;
         SetProperty(name);
     }
 
     void SetProperty(const char* name)
     {
-        Scaleform_GFx_Value_ObjectInterface_SetMember(option.objectInterface, option.data.object, name, &property, option.IsDisplayObject());
+        Scaleform_GFx_Value_ObjectInterface_SetMember(option.pObjectInterface, option.data.object, name, &property, option.IsDisplayObject());
         property.Release();
     }
 };
@@ -125,11 +125,11 @@ unsigned StartMenuBase_GetMenuDifficultyLevel(void*);
 
 // Populates the gameplay settings shown in the options menu.
 // src: difficulty guide text and autosave interval choices
-void StartMenuBase_SendGameplayOptions(void* menu, const MovieValue* options)
+void StartMenuBase_SendGameplayOptions(void* menu, const Value* options)
 {
     OptionList list;
-    list.option.objectInterface = nullptr;
-    list.option.type = MovieValue::Undefined;
+    list.option.pObjectInterface = nullptr;
+    list.option.type = Value::Undefined;
     uint32_t difficulty = StartMenuBase_GetMenuDifficultyLevel(menu);
     list.Get(options, 0, 0);
     list.Set("value", difficulty);

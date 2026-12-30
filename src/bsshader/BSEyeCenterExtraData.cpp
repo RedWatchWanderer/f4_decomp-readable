@@ -201,22 +201,22 @@ void CreateNS_BSEyeCenterExtraData_Create(void)
 
 // @f4 0x1428a2ad0
 namespace ns_BSEyeCenterExtraData_ctor {
-struct Object
+struct BSEyeCenterExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
+	unsigned int m_uiSize;
 	char pad1c[0x4];
-	unsigned __int64 u20;
+	unsigned __int64 m_pfValue;
 };
-void NiExtraData_ctor(Object* apThis);
+void NiExtraData_ctor(BSEyeCenterExtraData* apThis);
 extern void* BSEyeCenterExtraData_vftable[];
 
-Object* BSEyeCenterExtraData_ctor(Object* apThis)
+BSEyeCenterExtraData* BSEyeCenterExtraData_ctor(BSEyeCenterExtraData* apThis)
 {
 	NiExtraData_ctor(apThis);
-	apThis->u20 = 0;
-	apThis->u18 = 0;
+	apThis->m_pfValue = 0;
+	apThis->m_uiSize = 0;
 	apThis->pVtable = BSEyeCenterExtraData_vftable;
 	return apThis;
 }
@@ -239,13 +239,13 @@ uint64_t BSEyeCenterExtraData_dtor(uint64_t self)
 
 // @f4 0x1428a2b40
 namespace ns_BSEyeCenterExtraData_scalar_deleting_dtor {
-struct Object;
+struct BSEyeCenterExtraData;
 
-struct Object
+struct BSEyeCenterExtraData
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* m_pfValue; // +0x20
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -256,11 +256,11 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 void* NiExtraData_dtor(void*);
 
-void* BSEyeCenterExtraData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSEyeCenterExtraData_scalar_deleting_dtor(BSEyeCenterExtraData* apArg1, int apArg2)
 {
     apArg1->m0 = NiFloatsExtraData_vftable;
-    NiFree_NiMemoryDefines(apArg1->m20, apArg2);
-    apArg1->m20 = 0;
+    NiFree_NiMemoryDefines(apArg1->m_pfValue, apArg2);
+    apArg1->m_pfValue = 0;
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

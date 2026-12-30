@@ -21,13 +21,13 @@ PathingSpace::PathingSpace() : m10(0), m18(0xffffffff) {}
 namespace ns_PathingSpace_ctor_TESWorldSpace {
 struct WorldSpace;
 
-struct Cell
+struct TESObjectCELL
 {
     void* vtable;
     uint8_t formState[0x38];
-    uint16_t flags;
+    uint16_t sCellFlags;
     uint8_t cellState[0x86];
-    WorldSpace* worldSpace;
+    WorldSpace* pWorldSpace;
 };
 
 struct PathingReference
@@ -48,13 +48,13 @@ struct PathingSpace : PathingReference
     };
 
     virtual ~PathingSpace();
-    PathingSpace(WorldSpace* worldSpace, Cell* cell);
+    PathingSpace(WorldSpace* worldSpace, TESObjectCELL* cell);
 
     void* space;
     Kind kind;
 };
 
-inline PathingSpace::PathingSpace(WorldSpace* worldSpace, Cell* cell)
+inline PathingSpace::PathingSpace(WorldSpace* worldSpace, TESObjectCELL* cell)
     : kind(Invalid)
 {
     if (worldSpace)
@@ -64,9 +64,9 @@ inline PathingSpace::PathingSpace(WorldSpace* worldSpace, Cell* cell)
         return;
     }
 
-    if (!(cell->flags & 1))
+    if (!(cell->sCellFlags & 1))
     {
-        WorldSpace* cellWorld = cell->worldSpace;
+        WorldSpace* cellWorld = cell->pWorldSpace;
         if (cellWorld)
         {
             space = cellWorld;
@@ -79,7 +79,7 @@ inline PathingSpace::PathingSpace(WorldSpace* worldSpace, Cell* cell)
     kind = PathingSpace::InteriorCell;
 }
 
-PathingSpace* PathingSpace_ctor(PathingSpace* pathingSpace, WorldSpace* worldSpace, Cell* cell)
+PathingSpace* PathingSpace_ctor(PathingSpace* pathingSpace, WorldSpace* worldSpace, TESObjectCELL* cell)
 {
     pathingSpace->PathingSpace::PathingSpace(worldSpace, cell);
     return pathingSpace;

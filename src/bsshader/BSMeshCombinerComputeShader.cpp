@@ -230,37 +230,37 @@ extern char BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS[16];
 
 int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* fmt, ...); // src: symbol in executable
 
-struct Entry
+struct ShaderMacro
 {
-    const char* name;
-    const char* value;
+    const char* Name;
+    const char* Definition;
 };
 
-void BSMeshCombinerComputeShader_PrepareIndexBufferCopyMacros(unsigned int flags, Entry* out)
+void BSMeshCombinerComputeShader_PrepareIndexBufferCopyMacros(unsigned int flags, ShaderMacro* out)
 {
     unsigned int idx = 1;
-    out[0].name = "GROUP_DIM_X";
+    out[0].Name = "GROUP_DIM_X";
     FormatTextBuffer(BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS, 10, str_u, 1u << BSMeshCombinerComputeShader_Threads2ExponentS);
-    out[0].value = BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS;
+    out[0].Definition = BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS;
     if (flags & 1u)
     {
-        out[idx].name = Macros_BSMeshCombinerComputeShader_2;
-        out[idx].value = str_empty;
+        out[idx].Name = Macros_BSMeshCombinerComputeShader_2;
+        out[idx].Definition = str_empty;
         ++idx;
     }
     if (flags & 2u)
     {
-        out[idx].name = Macros_1;
-        out[idx].value = str_empty;
+        out[idx].Name = Macros_1;
+        out[idx].Definition = str_empty;
         ++idx;
     }
     if (flags & 4u)
     {
-        out[idx].name = Macros_2;
-        out[idx].value = str_empty;
+        out[idx].Name = Macros_2;
+        out[idx].Definition = str_empty;
         ++idx;
     }
-    out[idx].name = nullptr;
+    out[idx].Name = nullptr;
 }
 }   // namespace ns_BSMeshCombinerComputeShader_PrepareIndexBufferCopyMacros
 

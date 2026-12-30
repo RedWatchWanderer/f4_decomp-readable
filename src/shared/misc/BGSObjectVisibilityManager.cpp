@@ -90,7 +90,7 @@ struct Member58
 	char data[0x8];
 };
 
-struct Object
+struct BGSObjectVisibilityManager
 {
 	void** pVtable;
 	char pad08[0x20];
@@ -98,12 +98,12 @@ struct Object
 	Member58 k58;
 };
 extern void* BGSObjectVisibilityManager_vftable[];
-void BGSObjectVisibilityManager_ClearData(Object* apThis);
+void BGSObjectVisibilityManager_ClearData(BGSObjectVisibilityManager* apThis);
 void BSTScatterTableBase_dtor_CombatMathUtilities(void* apThis);
 void BSTScatterTableBase_dtor_BGSObjectVisibilityManager(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSObjectVisibilityManager* apThis);
 
-void BGSObjectVisibilityManager_dtor(Object* apThis)
+void BGSObjectVisibilityManager_dtor(BGSObjectVisibilityManager* apThis)
 {
 	apThis->pVtable = BGSObjectVisibilityManager_vftable;
 	BGSObjectVisibilityManager_ClearData(apThis);
@@ -341,27 +341,27 @@ inline void FreeMemory(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-struct TableOwner
+struct BGSObjectVisibilityManager
 {
     uint8_t reserved00[0x28];
     uint32_t reserved28;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t growth;
-    TableEntry* sentinel;
+    uint32_t ObjectVisibilityMap_uiSize;
+    uint32_t ObjectVisibilityMap_uiFree;
+    uint32_t ObjectVisibilityMap_uiLastFree;
+    TableEntry* ObjectVisibilityMap_pTerminator;
     uint64_t allocator;
-    TableEntry* entries;
+    TableEntry* ObjectVisibilityMap_pTable;
 
     void BGSObjectVisibilityManager_ClearData();
 };
 
 // Destroys every used entry, releases the entry storage and leaves the table empty.
-void TableOwner::BGSObjectVisibilityManager_ClearData()
+void BGSObjectVisibilityManager::BGSObjectVisibilityManager_ClearData()
 {
-    if (entries)
+    if (ObjectVisibilityMap_pTable)
     {
-        TableEntry* entry = entries;
-        for (uint32_t remaining = capacity; remaining;)
+        TableEntry* entry = ObjectVisibilityMap_pTable;
+        for (uint32_t remaining = ObjectVisibilityMap_uiSize; remaining;)
         {
             --remaining;
             if (entry->next)
@@ -371,59 +371,59 @@ void TableOwner::BGSObjectVisibilityManager_ClearData()
             }
             ++entry;
         }
-        FreeMemory(entries);
-        capacity = 0;
-        freeCount = 0;
-        entries = 0;
+        FreeMemory(ObjectVisibilityMap_pTable);
+        ObjectVisibilityMap_uiSize = 0;
+        ObjectVisibilityMap_uiFree = 0;
+        ObjectVisibilityMap_pTable = 0;
     }
     else
     {
-        capacity = 0;
-        freeCount = 0;
+        ObjectVisibilityMap_uiSize = 0;
+        ObjectVisibilityMap_uiFree = 0;
     }
-    growth = 0;
+    ObjectVisibilityMap_uiLastFree = 0;
 }
 }   // namespace ns_BGSObjectVisibilityManager_ClearData
 
 // @f4 0x1401b9080
 namespace ns_BGSObjectVisibilityManager_RemoveReference {
-struct Def {
+struct TESBoundObject {
 	char pad[0x18];
 	uint16_t flag0 : 1;
 	uint16_t enabled : 1;
 	bool IsEnabled() const { return enabled; }
 };
-struct Source {
+struct TESObjectREFR {
 	char pad[0xe0];
-	Def* def;
+	TESBoundObject* data_pObjectReference;
 };
 
 struct Table {
 	int x;
 };
 
-uint32_t* TESObjectREFR_GetHandle(Source* src, uint32_t* out);
+uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* src, uint32_t* out);
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t id, int flag);
 void BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(Table* table, void* a, uint32_t b, uint32_t* c, uint8_t* out);
 
-struct Owner {
+struct BGSObjectVisibilityManager {
 	char pad0[0x58];
 	Table table;
 	char pad1[0x78 - 0x58 - sizeof(Table)];
-	void* member78;
+	void* ReferenceVisibilityMap_pTable;
 
-	void BGSObjectVisibilityManager_RemoveReference(Source* src);
+	void BGSObjectVisibilityManager_RemoveReference(TESObjectREFR* src);
 };
 
-void Owner::BGSObjectVisibilityManager_RemoveReference(Source* src)
+void BGSObjectVisibilityManager::BGSObjectVisibilityManager_RemoveReference(TESObjectREFR* src)
 {
-	if (src->def->IsEnabled()) {
+	if (src->data_pObjectReference->IsEnabled()) {
 		uint32_t tmp1;
 		uint32_t* id = TESObjectREFR_GetHandle(src, &tmp1);
 		uint32_t converted;
 		BSCRC32_GenerateCRC_2(&converted, *id, 0);
 		uint8_t tmp2;
-		BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(&table, member78, converted, id, &tmp2);
+		BSTScatterTableKernel_ConditionalRemoveAt_CombatMathUtilities(&table, ReferenceVisibilityMap_pTable, converted, id, &tmp2);
 	}
 }
 }   // namespace ns_BGSObjectVisibilityManager_RemoveReference
@@ -456,14 +456,14 @@ struct SegmentVisitor
 };
 
 struct SegmentTable;
-struct SegmentIndex
+struct BGSObjectVisibilityManager
 {
     uint32_t BGSObjectVisibilityManager_CalculateVisibilityCount(const Point3& start, const Point3& end, uint32_t filter);
 };
 
 void BSTScatterTableBase_ForEachImpl_CombatMathUtilities(SegmentTable* table, const SegmentVisitor& visitor);
 
-uint32_t SegmentIndex::BGSObjectVisibilityManager_CalculateVisibilityCount(const Point3& start, const Point3& end, uint32_t filter)
+uint32_t BGSObjectVisibilityManager::BGSObjectVisibilityManager_CalculateVisibilityCount(const Point3& start, const Point3& end, uint32_t filter)
 {
     const SegmentQuery query(start, end);
     uint32_t result = 0;
@@ -642,14 +642,14 @@ int32_t BGSObjectVisibilityManager_lambda_731d8674_helper_func_cdecl(uint32_t fo
 
 // @f4 0x1401b92e0
 namespace ns_BGSObjectVisibilityManager_lambda_66bfe804_operator_call {
-struct SphereQuery {
-    uint16_t flags;
-    uint8_t layer;
-    uint8_t mode;
-    float x;
-    float y;
-    float z;
-    float radius;
+struct Sphere {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
+    float Center_x;
+    float Center_y;
+    float Center_z;
+    float fRadius;
 };
 
 struct QueryTarget {
@@ -670,20 +670,20 @@ struct CountingVisitor {
 };
 
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
-bool CombatMathUtilities_CheckIntersection_LineSegment_Sphere(void* context, SphereQuery* query);
+bool CombatMathUtilities_CheckIntersection_LineSegment_Sphere(void* context, Sphere* query);
 bool CombatMathUtilities_CheckIntersection_LineSegment_Box(void* context, QueryTarget* target);
 
 // src: reasoned name (counts targets that pass both tests; keeps going while under the limit)
 int CountingVisitor::Visit(void* unused, QueryTarget& target)
 {
-    SphereQuery query;
-    query.flags = 0;
-    query.layer = CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
-    query.mode = 0;
-    query.x = target.x;
-    query.y = target.y;
-    query.z = target.z;
-    query.radius = target.radius;
+    Sphere query;
+    query.usID = 0;
+    query.ucType = CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
+    query.Flags = 0;
+    query.Center_x = target.x;
+    query.Center_y = target.y;
+    query.Center_z = target.z;
+    query.fRadius = target.radius;
     if (CombatMathUtilities_CheckIntersection_LineSegment_Sphere(context, &query) && CombatMathUtilities_CheckIntersection_LineSegment_Box(context, &target))
         ++*found;
     return *found < *limit;
@@ -1797,7 +1797,7 @@ struct Member58
 	char data[0x8];
 };
 
-struct Object
+struct BGSObjectVisibilityManager
 {
 	void** pVtable;
 	char pad08[0x20];
@@ -1805,12 +1805,12 @@ struct Object
 	Member58 k58;
 };
 extern void* BGSObjectVisibilityManager_vftable[];
-void BGSObjectVisibilityManager_ClearData(Object* apThis);
+void BGSObjectVisibilityManager_ClearData(BGSObjectVisibilityManager* apThis);
 void BSTScatterTableBase_dtor_CombatMathUtilities(void* apThis);
 void BSTScatterTableBase_dtor_BGSObjectVisibilityManager(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSObjectVisibilityManager* apThis);
 
-Object* BGSObjectVisibilityManager_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BGSObjectVisibilityManager* BGSObjectVisibilityManager_scalar_deleting_dtor(BGSObjectVisibilityManager* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = BGSObjectVisibilityManager_vftable;
 	BGSObjectVisibilityManager_ClearData(apThis);
@@ -2394,7 +2394,7 @@ void BSTScatterTableKernel_NoOpFunctor_CombatMathUtilities()
 
 // @f4 0x1401bb240
 namespace ns_CombatMathUtilities_Box_QCenter {
-struct UnkObject {
+struct Box {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -2406,7 +2406,7 @@ struct UnkObject {
     uint8_t unk40;
 };
 
-void* CombatMathUtilities_Box_QCenter(UnkObject* self) {
+void* CombatMathUtilities_Box_QCenter(Box* self) {
     return &self->unk40;
 }
 }   // namespace ns_CombatMathUtilities_Box_QCenter
@@ -2414,12 +2414,12 @@ void* CombatMathUtilities_Box_QCenter(UnkObject* self) {
 // @f4 0x1401bb250
 namespace ns_CombatMathUtilities_Shape_QID {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
-    uint16_t value;
+struct Shape {
+    uint16_t usID;
 };
 
 // Reads the value through argument 1.
-uint16_t CombatMathUtilities_Shape_QID(Owner* p) { return p->value; }
+uint16_t CombatMathUtilities_Shape_QID(Shape* p) { return p->usID; }
 }   // namespace ns_CombatMathUtilities_Shape_QID
 
 // @f4 0x1401bb260

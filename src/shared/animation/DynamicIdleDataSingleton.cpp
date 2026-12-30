@@ -74,12 +74,12 @@ bool HolderStub::DynamicIdleDataSingleton_lambda_3763db3e_operator_call(void **i
 
 // @f4 0x140037740
 namespace ns_IForEachDynamicIdleInDir_ctor {
-struct Obj {
+struct IForEachDynamicIdleInDir {
     void* m_value;
 };
 
 extern "C" char IForEachDynamicIdleInDir_vftable;
-Obj* IForEachDynamicIdleInDir_ctor(Obj* self) { self->m_value = &IForEachDynamicIdleInDir_vftable; return self; }
+IForEachDynamicIdleInDir* IForEachDynamicIdleInDir_ctor(IForEachDynamicIdleInDir* self) { self->m_value = &IForEachDynamicIdleInDir_vftable; return self; }
 }   // namespace ns_IForEachDynamicIdleInDir_ctor
 
 // @f4 0x140037760
@@ -1345,7 +1345,7 @@ void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1
 
 // @f4 0x140038e90
 namespace ns_DynamicIdleDataSingletonHelper_FileInfo_ctor {
-struct Object
+struct FileInfo
 {
     uint8_t unknown000[0x8];
     uint64_t unknown008;
@@ -1353,7 +1353,7 @@ struct Object
 
 void BSFixedString_ctor_2(void* object, void* source);
 
-Object* DynamicIdleDataSingletonHelper_FileInfo_ctor(Object* object, Object* source)
+FileInfo* DynamicIdleDataSingletonHelper_FileInfo_ctor(FileInfo* object, FileInfo* source)
 {
     BSFixedString_ctor_2(object, source);
     BSFixedString_ctor_2(&object->unknown008, &source->unknown008);
@@ -1955,8 +1955,8 @@ namespace ns_DynamicIdleDataSingletonHelper_AddFilesToLookup {
 void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockWrite(void* lock);
 
-struct Owner;
-void DynamicIdleDataSingletonHelper_AddFileToLookup(Owner* owner, void* entry);
+struct DynamicIdleDataSingletonHelper;
+void DynamicIdleDataSingletonHelper_AddFileToLookup(DynamicIdleDataSingletonHelper* owner, void* entry);
 
 // One entry of the chunked array.
 struct Entry
@@ -2034,7 +2034,7 @@ struct ChunkedArray
     }
 };
 
-struct Owner
+struct DynamicIdleDataSingletonHelper
 {
     void* unk00;
     void* unk08;
@@ -2042,10 +2042,10 @@ struct Owner
     void* unk18;
     void* unk20;
     void* unk28;
-    void* unk30;
+    void* DirectoryToFileLookup_pTerminator;
     void* unk38;
-    void* unk40;
-    void* lock;
+    void* DirectoryToFileLookup_pTable;
+    void* DataLock;
 };
 
 
@@ -2067,10 +2067,10 @@ struct LockScope
 };
 
 // Passes every entry of the array to the owner while the owner's lock is held.
-void DynamicIdleDataSingletonHelper_AddFilesToLookup(Owner* owner, ChunkedArray* array)
+void DynamicIdleDataSingletonHelper_AddFilesToLookup(DynamicIdleDataSingletonHelper* owner, ChunkedArray* array)
 {
     LockScope scope;
-    scope.Enter(&owner->lock);
+    scope.Enter(&owner->DataLock);
     for (Cursor it = array->Begin(), end = array->End(); it != end; ++it)
     {
         DynamicIdleDataSingletonHelper_AddFileToLookup(owner, it.entry);

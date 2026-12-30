@@ -203,13 +203,13 @@ struct ObjectRefHandle {
 };
 
 // Two values cleared by a helper.  src: reasoned
-struct Record {
-    uint32_t first;
-    uint32_t second;
+struct BGSTopicSubtypeUnion {
+    uint32_t eMode;
+    uint32_t eGeneralTopicSubtype;
 };
 
 // Clears a record.  src: reasoned
-Record* ClearRecordFields(Record* record);
+BGSTopicSubtypeUnion* ClearRecordFields(BGSTopicSubtypeUnion* record);
 
 // What the dialogue procedure keeps while it runs.  src: RTTI (vtable name); layout src: reasoned
 class BGSProcedureDialogueExecState : public IProcedureTreeExecState {
@@ -224,7 +224,7 @@ public:
     uint32_t state;
     ObjectRefHandle speaker;
     ObjectRefHandle target;
-    Record topic;
+    BGSTopicSubtypeUnion topic;
     bool done;
 };
 

@@ -417,17 +417,17 @@ namespace ns_BGSMusicSingleTrack_DoPlay {
 struct AudioManager;
 struct MusicRoute { void* dispatch; };
 
-struct SoundHandle
+struct BSSoundHandle
 {
-    uint32_t id;
+    uint32_t iSoundID;
     uint16_t flags;
 };
 
-struct MusicFade
+struct LoopData
 {
-    float start;
-    float end;
-    uint32_t duration;
+    float fLoopBegin;
+    float fLoopEnd;
+    uint32_t uiLoopCount;
 };
 
 struct AudioOutput
@@ -442,49 +442,49 @@ struct GameAudio
     AudioOutput* output;
 };
 
-struct MusicTrack
+struct BGSMusicSingleTrack
 {
     void* dispatch;
-    uint32_t state;
+    uint32_t eTrackStatus;
     uint8_t baseTrackState[0xc];
     const char* soundPath;
     const char* alternatePath;
     const char* outroPath;
-    void* cueTimes;
-    uint32_t cueCapacity;
+    void* CuePointsA_pBuffer;
+    uint32_t CuePointsA_iAllocSize;
     uint32_t cueCount;
-    uint32_t cueIndex;
+    uint32_t CuePointsA_iSize;
     uint32_t cueFlags;
-    uint32_t fadeFlags;
-    uint32_t fadeDuration;
-    uint32_t lastUpdate;
-    MusicFade* fade;
-    SoundHandle sound;
-    SoundHandle alternateSound;
+    uint32_t uiNextCuePoint;
+    uint32_t uiLoopsRemaining;
+    uint32_t uiLastKnownPlaybackPosition;
+    LoopData* pLoopData;
+    BSSoundHandle hTrackHandle;
+    BSSoundHandle hFinaleHandle;
 };
 
-bool BSSoundHandle_IsValid(SoundHandle*);
+bool BSSoundHandle_IsValid(BSSoundHandle*);
 AudioManager* BSAudioManager_QInstance();
-void BSAudioManager_GetSoundHandleByFile(AudioManager*, SoundHandle*, const char* const*, uint32_t, uint8_t, void*);
+void BSAudioManager_GetSoundHandleByFile(AudioManager*, BSSoundHandle*, const char* const*, uint32_t, uint8_t, void*);
 GameAudio* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-void BSSoundHandle_SetSoundCategory(SoundHandle*, MusicRoute*, uint16_t);
-void BSSoundHandle_Play(SoundHandle*);
+void BSSoundHandle_SetSoundCategory(BSSoundHandle*, MusicRoute*, uint16_t);
+void BSSoundHandle_Play(BSSoundHandle*);
 
-void BGSMusicSingleTrack_DoPlay(MusicTrack* track)
+void BGSMusicSingleTrack_DoPlay(BGSMusicSingleTrack* track)
 {
-    if (!BSSoundHandle_IsValid(&track->sound))
+    if (!BSSoundHandle_IsValid(&track->hTrackHandle))
     {
-        BSAudioManager_GetSoundHandleByFile(BSAudioManager_QInstance(), &track->sound, &track->soundPath, 0xb2, 0x40, 0);
+        BSAudioManager_GetSoundHandleByFile(BSAudioManager_QInstance(), &track->hTrackHandle, &track->soundPath, 0xb2, 0x40, 0);
         AudioOutput* output = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->output;
-        BSSoundHandle_SetSoundCategory(&track->sound, output ? &output->musicRoute : 0, 1000);
+        BSSoundHandle_SetSoundCategory(&track->hTrackHandle, output ? &output->musicRoute : 0, 1000);
     }
 
-    const MusicFade* fade = track->fade;
-    if (fade && fade->end > fade->start && fade->end > 0.0f)
-        track->fadeDuration = fade->duration;
+    const LoopData* fade = track->pLoopData;
+    if (fade && fade->fLoopEnd > fade->fLoopBegin && fade->fLoopEnd > 0.0f)
+        track->uiLoopsRemaining = fade->uiLoopCount;
 
-    BSSoundHandle_Play(&track->sound);
-    track->state = 1;
+    BSSoundHandle_Play(&track->hTrackHandle);
+    track->eTrackStatus = 1;
 }
 }   // namespace ns_BGSMusicSingleTrack_DoPlay
 

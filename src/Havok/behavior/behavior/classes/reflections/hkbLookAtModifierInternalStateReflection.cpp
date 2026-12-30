@@ -50,16 +50,16 @@ void* getVtablehkbLookAtModifierInternalState()
 
 // @f4 0x141de5200
 namespace ns_hkbLookAtModifierInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbLookAtModifierInternalState;
 
-struct Object
+struct hkbLookAtModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbLookAtModifierInternalState_vftable[];
 
-Object* hkbLookAtModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbLookAtModifierInternalState* hkbLookAtModifierInternalState_ctor_hkFinishLoadedObjectFlag(hkbLookAtModifierInternalState* apArg1)
 {
     apArg1->m0 = hkbLookAtModifierInternalState_vftable;
     return apArg1;
@@ -68,16 +68,16 @@ Object* hkbLookAtModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* apA
 
 // @f4 0x141de5210
 namespace ns_hkbLookAtModifierInternalState_dtor {
-struct Object;
+struct hkbLookAtModifierInternalState;
 
-struct Object
+struct hkbLookAtModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbLookAtModifierInternalState_dtor(Object* apArg1)
+void* hkbLookAtModifierInternalState_dtor(hkbLookAtModifierInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

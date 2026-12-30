@@ -148,7 +148,7 @@ struct PowerGridArray : BSTArrayHeapAllocator, BSTArrayBase
     }
 };
 // Workshop::ExtraData (extra data type 0xBF): the fields this function reads.
-struct WorkshopExtraDataLayout : public BSExtraData
+struct ExtraData : public BSExtraData
 {
     PowerUtils::PowerGrid* pCurrentPowerGrid;   // 0x18
     PowerGridArray PowerGridA;   // 0x20
@@ -198,11 +198,11 @@ struct GridConnectionArray : BSScrapArrayAllocator, BSTArrayBase
     }
 };
 TESObjectREFR* TESForm_GetFormByNumericID(unsigned int auiFormID);
-PowerUtils::PowerGrid* Workshop_ExtraData_GetPowerGrid(WorkshopExtraDataLayout* apExtraData, TESObjectREFR* apItem);
-void Workshop_ExtraData_ForEachPowerGrid_lambda_de8d0b38(WorkshopExtraDataLayout* apExtraData, PowerGridVisitor* apVisitor);
+PowerUtils::PowerGrid* Workshop_ExtraData_GetPowerGrid(ExtraData* apExtraData, TESObjectREFR* apItem);
+void Workshop_ExtraData_ForEachPowerGrid_lambda_de8d0b38(ExtraData* apExtraData, PowerGridVisitor* apVisitor);
 void PowerUtils_PowerGrid_GatherDirectlyConnected(PowerUtils::PowerGrid* apGrid, unsigned int auiFormID, GridConnectionArray* apConnections);
-void Workshop_ExtraData_RemoveConnection(WorkshopExtraDataLayout* apExtraData, TESObjectREFR* apItem, TESObjectREFR* apConnectedItem, TESObjectREFR* apConnectionItem, bool abUpdatePower);
-void PowerUtils_UpdateMovingWirelessItem(TESObjectREFR* apItem, WorkshopExtraDataLayout* apExtraData);
+void Workshop_ExtraData_RemoveConnection(ExtraData* apExtraData, TESObjectREFR* apItem, TESObjectREFR* apConnectedItem, TESObjectREFR* apConnectionItem, bool abUpdatePower);
+void PowerUtils_UpdateMovingWirelessItem(TESObjectREFR* apItem, ExtraData* apExtraData);
 TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR* apItem, void* apKeyword);
 void PowerUtils_PowerGrid_GatherAndCachePowered(PowerUtils::PowerGrid* apGrid, ScrapSet* apSet);
 void TerminalUtils_EstablishTerminalLinks(TESObjectREFR* apItem);
@@ -238,10 +238,10 @@ namespace Workshop
             if (spworkshop.m_pObject != nullptr)
             {
                 ExtraDataList* pExtraList = spworkshop.m_pObject->spExtraList.pPtr;
-                WorkshopExtraDataLayout* pExtraData = nullptr;
+                ExtraData* pExtraData = nullptr;
                 {
                     ExtraDataReadLock autoLock(&pExtraList->ExtraRWLock);
-                    pExtraData = static_cast<WorkshopExtraDataLayout*>(BaseExtraList_GetExtraData(&pExtraList->ExtraData, 0xBF));
+                    pExtraData = static_cast<ExtraData*>(BaseExtraList_GetExtraData(&pExtraList->ExtraData, 0xBF));
                 }
                 if (pExtraData != nullptr)
                 {

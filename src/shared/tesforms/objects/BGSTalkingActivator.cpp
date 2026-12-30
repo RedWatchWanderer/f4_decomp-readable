@@ -62,67 +62,67 @@ extern const void* BGSTalkingActivator_vftable_BGSPropertySheet;
 extern const void* BGSTalkingActivator_vftable_BGSForcedLocRefType;
 extern const void* BGSTalkingActivator_vftable_BGSNativeTerminalForm;
 
-struct TalkingActivator
+struct BGSTalkingActivator
 {
     const void* const* formVtable;
-    uint64_t sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t runtimeFlags;
-    uint8_t formType;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     uint64_t objectData;
     uint64_t bounds;
     uint64_t modelData;
-    uint64_t instanceData;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t keywords;
     uint64_t keywordCount;
     uint64_t properties;
-    uint64_t interactionData;
-    uint64_t objectFlags;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     const void* const* nameVtable;
-    const char* fullName;
+    const char* strFullName;
     const void* const* modelVtable;
-    const char* modelPath;
-    void* modelMaterials;
-    void* modelTextures;
-    void* modelAddons;
+    const char* cModel;
+    void* pTexturesA;
+    void* pMaterialsA;
+    void* pAddonsA;
     uint32_t modelFlags;
     uint32_t modelTextureCount;
-    void* destructionData;
+    void* pSwapForm;
     void* modelSwapData;
     const void* const* destructionVtable;
-    void* destructionStages;
+    void* pData;
     const void* const* openCloseVtable;
     const void* const* keywordVtable;
     const void* const* propertyVtable;
-    void* propertySheet;
-    uint32_t propertyCount;
+    void* pKeywordsA;
+    uint32_t uiNumKeywords;
     const void* const* soundVtable;
-    void* loopingSound;
+    void* pProperties;
     const void* const* activationVtable;
-    const char* activationText;
+    const char* pForcedType;
     const void* const* interactionVtable;
-    void* interactionKeyword;
-    void* waterType;
-    void* activateSound;
-    void* dialogueTopic;
-    void* activationConditions;
+    void* pTerminal;
+    void* spEmbeddedNavmesh;
+    void* pSoundLoop;
+    void* pSoundActivate;
+    void* pWaterForm;
     uint64_t activationFlags;
-    uint64_t dialogueFlags;
-    void* voiceType;
+    uint64_t pTempRef;
+    void* pVoiceType;
 };
 
-void TESObjectACTI_ctor(TalkingActivator* activator);
-void TESObjectACTI_InitializeData(TalkingActivator* activator);
+void TESObjectACTI_ctor(BGSTalkingActivator* activator);
+void TESObjectACTI_InitializeData(BGSTalkingActivator* activator);
 
-TalkingActivator* BGSTalkingActivator_ctor(TalkingActivator* activator)
+BGSTalkingActivator* BGSTalkingActivator_ctor(BGSTalkingActivator* activator)
 {
     TESObjectACTI_ctor(activator);
     activator->formVtable = &BGSTalkingActivator_vftable_TESBoundAnimObject;
     activator->nameVtable = &BGSTalkingActivator_vftable_TESFullName;
-    activator->formType = 0x1c;
+    activator->cFormType = 0x1c;
     activator->modelVtable = &BGSTalkingActivator_vftable_BGSModelMaterialSwap;
-    activator->voiceType = 0;
+    activator->pVoiceType = 0;
     activator->destructionVtable = &BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
     activator->openCloseVtable = &BGSTalkingActivator_vftable_BGSOpenCloseForm;
     activator->keywordVtable = &BGSTalkingActivator_vftable_BaseFormComponent;
@@ -332,12 +332,12 @@ void SetOptionalForm65(void *object, void *form) {
 
 // @f4 0x140306380
 namespace ns_BGSTalkingActivator_GetTempRef {
-struct Obj {
+struct BGSTalkingActivator {
     char m_pad_0x0[0x148];
-    void* m_value;
+    void* pTempRef;
 };
 
-void* BGSTalkingActivator_GetTempRef(Obj* self) { return self->m_value; }
+void* BGSTalkingActivator_GetTempRef(BGSTalkingActivator* self) { return self->pTempRef; }
 }   // namespace ns_BGSTalkingActivator_GetTempRef
 
 // @f4 0x140306390
@@ -388,23 +388,23 @@ void BGSTalkingActivator_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 namespace ns_BGSTalkingActivator_Revert {
 extern "C" void TESForm_Revert(void* self);
 
-struct Obj {
+struct BGSTalkingActivator {
     uint8_t unk000[0x148];
-    uint64_t unk148;
+    uint64_t pTempRef;
 };
 
-struct Param {
+struct BGSLoadFormBuffer {
     uint8_t unk00[0x44];
-    uint32_t flags44;
+    uint32_t iOldChangeFlags;
 };
 
-extern "C" void BGSTalkingActivator_Revert(Obj* self, Param* param)
+extern "C" void BGSTalkingActivator_Revert(BGSTalkingActivator* self, BGSLoadFormBuffer* param)
 {
     TESForm_Revert(self);
-    uint32_t v = param->flags44;
+    uint32_t v = param->iOldChangeFlags;
     v = v >> 0x17;
     if ((uint8_t)v & 1) {
-        self->unk148 = 0;
+        self->pTempRef = 0;
     }
 }
 }   // namespace ns_BGSTalkingActivator_Revert
@@ -934,20 +934,20 @@ void *BGSTalkingActivator_GetObjectVoiceType(const void *object) {
 
 // @f4 0x140306bf0
 namespace ns_TESTopic_GetOwnerQuest {
-struct UnkObject {
+struct TESTopic {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+    uint64_t pOwnerBranch;
+    void* pOwnerQuest;
 };
 
-void* TESTopic_GetOwnerQuest(UnkObject* self) {
-    return self->unk40;
+void* TESTopic_GetOwnerQuest(TESTopic* self) {
+    return self->pOwnerQuest;
 }
 }   // namespace ns_TESTopic_GetOwnerQuest
 

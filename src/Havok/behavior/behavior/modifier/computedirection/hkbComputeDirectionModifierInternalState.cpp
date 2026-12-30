@@ -46,14 +46,14 @@ hkReferencedObject* hkbComputeDirectionModifier::createInternalState()
 
 // @f4 0x141fca3c0
 namespace ns_hkbComputeDirectionModifier_getInternalState {
-struct Source
+struct hkbComputeDirectionModifier
 {
     uint8_t unknown000[0x70];
     __m128 unknown070;
-    uint32_t unknown080;
-    uint32_t unknown084;
+    uint32_t m_groundAngleOut;
+    uint32_t m_upAngleOut;
     uint8_t unknown088[0x9];
-    uint8_t unknown091;
+    uint8_t m_computedOutput;
 };
 
 struct Destination
@@ -65,12 +65,12 @@ struct Destination
     uint8_t unknown028;
 };
 
-void hkbComputeDirectionModifier_getInternalState(const Source* source, Destination* destination)
+void hkbComputeDirectionModifier_getInternalState(const hkbComputeDirectionModifier* source, Destination* destination)
 {
     destination->unknown010 = source->unknown070;
-    destination->unknown020 = source->unknown080;
-    destination->unknown024 = source->unknown084;
-    destination->unknown028 = source->unknown091;
+    destination->unknown020 = source->m_groundAngleOut;
+    destination->unknown024 = source->m_upAngleOut;
+    destination->unknown028 = source->m_computedOutput;
 }
 }   // namespace ns_hkbComputeDirectionModifier_getInternalState
 
@@ -85,23 +85,23 @@ struct Source
     uint8_t unk28;
 };
 
-struct Dest
+struct hkbComputeDirectionModifier
 {
     uint8_t unk00[0x70];
     uint8_t vec70[0x10];
-    uint32_t unk80;
-    uint32_t unk84;
+    uint32_t m_groundAngleOut;
+    uint32_t m_upAngleOut;
     uint8_t unk88[9];
-    uint8_t unk91;
+    uint8_t m_computedOutput;
 };
 
-void hkbComputeDirectionModifier_setInternalState(Dest* dest, Source* src)
+void hkbComputeDirectionModifier_setInternalState(hkbComputeDirectionModifier* dest, Source* src)
 {
     __m128 vec = _mm_load_ps((const float*)&src->vec10[0]);
     _mm_store_ps((float*)&dest->vec70[0], vec);
-    dest->unk80 = src->unk20;
-    dest->unk84 = src->unk24;
-    dest->unk91 = src->unk28;
+    dest->m_groundAngleOut = src->unk20;
+    dest->m_upAngleOut = src->unk24;
+    dest->m_computedOutput = src->unk28;
 }
 }   // namespace ns_hkbComputeDirectionModifier_setInternalState
 

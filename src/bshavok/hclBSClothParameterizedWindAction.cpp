@@ -11,9 +11,9 @@
 
 // @f4 0x141dd6e70
 namespace ns_hclBSClothParameterizedWindAction_ctor {
-struct Object;
+struct hclBSClothParameterizedWindAction;
 
-struct Object
+struct hclBSClothParameterizedWindAction
 {
 	void** pVtable;
 	char pad08[0x48];
@@ -25,7 +25,7 @@ extern void* hclBSClothParameterizedWindAction_vftable[];
 void goodNoiseFunction_float();
 void hclSimpleWindAction_ctor_hkVector4f();
 
-Object* hclBSClothParameterizedWindAction_ctor(Object* apThis)
+hclBSClothParameterizedWindAction* hclBSClothParameterizedWindAction_ctor(hclBSClothParameterizedWindAction* apThis)
 {
 	hclSimpleWindAction_ctor_hkVector4f();
 	apThis->pVtable = hclBSClothParameterizedWindAction_vftable;

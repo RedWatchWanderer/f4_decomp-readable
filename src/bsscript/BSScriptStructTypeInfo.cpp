@@ -75,7 +75,7 @@ TypeInfo::RawType GetRawType(const StructTypeInfo*)
 
 // @f4 0x142719cc0
 namespace ns_BSScript_StructTypeInfo_GetUserFlagValue {
-struct Object {
+struct StructTypeInfo {
     char pad00[0x18];
     void* child;       // 18
     char pad20[0x48];
@@ -85,7 +85,7 @@ struct Object {
 
 uint64_t BSScript_ObjectTypeInfo_GetUserFlagValue(void* child);
 
-uint64_t Object::BSScript_StructTypeInfo_GetUserFlagValue(void* unused, bool force)
+uint64_t StructTypeInfo::BSScript_StructTypeInfo_GetUserFlagValue(void* unused, bool force)
 {
     if (state == 3 || !force) {
         void* c = child;
@@ -98,7 +98,7 @@ uint64_t Object::BSScript_StructTypeInfo_GetUserFlagValue(void* unused, bool for
 
 // @f4 0x142719cf0
 namespace ns_BSScript_StructTypeInfo_HasVariable {
-struct Object {
+struct StructTypeInfo {
     char pad00[0x40];
     char member[0x28];  // 40
     int32_t state;      // 68
@@ -106,7 +106,7 @@ struct Object {
 bool BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint(void* member, void* key, bool flag);
 
 // False when not in state 3 and the flag is set; otherwise asks BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint for the member at +0x40.
-bool BSScript_StructTypeInfo_HasVariable(Object* object, void* key, bool flag)
+bool BSScript_StructTypeInfo_HasVariable(StructTypeInfo* object, void* key, bool flag)
 {
     if (object->state != 3 && flag) {
         return false;
@@ -397,7 +397,7 @@ struct MapEntry
 };
 
 // The map header.  src: reasoned name
-struct HashMap
+struct StructTypeInfo
 {
     uint8_t   m_auGap00[0x20];
     void*     m_pArray;         // +0x20
@@ -415,7 +415,7 @@ struct HashMap
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* pOut, uint64_t uiKey, uint32_t uiSeed);
 
 // Walks one bucket chain and reports the matching bucket.  src: reasoned name
-static __forceinline bool FindEntry(HashMap* self, uint32_t uiHash, const uint64_t* pKey,
+static __forceinline bool FindEntry(StructTypeInfo* self, uint32_t uiHash, const uint64_t* pKey,
                                     MapEntry** ppFound)
 {
     MapEntry* pEntry = self->m_pBuckets;
@@ -453,7 +453,7 @@ struct MapRecord
 
 // Looks the key up and returns the stride field of the record it names.
 // src: reasoned name
-uint32_t BSScript_StructTypeInfo_GetVariableUserFlags(HashMap* self, const uint64_t* pKey, bool bSkip)
+uint32_t BSScript_StructTypeInfo_GetVariableUserFlags(StructTypeInfo* self, const uint64_t* pKey, bool bSkip)
 {
     if (self->m_uiState == 3 || !bSkip)
     {
@@ -725,7 +725,7 @@ struct Entry {
     bool flag;  // 24
     char pad25[3];
 };
-struct Object {
+struct StructTypeInfo {
     char pad00[0x20];
     Entry* entries;  // 20
     char pad28[8];
@@ -735,7 +735,7 @@ struct Object {
 };
 
 // The flag of entry index; false when out of range, or when "any" is set outside state 3.
-bool BSScript_StructTypeInfo_GetVariableIsConst(Object* object, uint32_t index, bool any)
+bool BSScript_StructTypeInfo_GetVariableIsConst(StructTypeInfo* object, uint32_t index, bool any)
 {
     if (object->state != 3 && any) {
         return false;
@@ -752,14 +752,14 @@ namespace ns_BSScript_StructTypeInfo_VariableHasUserFlag {
 extern "C" int BSScript_ObjectTypeInfo_GetUserFlagValue(void* self, void* a, uint8_t b);
 extern "C" int BSScript_StructTypeInfo_GetVariableUserFlags(void* self, void* a, uint8_t b);
 
-struct Cls {
+struct StructTypeInfo {
     uint8_t unk00[0x18];
     void* unk18;
     uint8_t unk20[0x48];
     int unk68;
 };
 
-extern "C" bool BSScript_StructTypeInfo_VariableHasUserFlag(Cls* self, void* a, void* b, uint8_t c)
+extern "C" bool BSScript_StructTypeInfo_VariableHasUserFlag(StructTypeInfo* self, void* a, void* b, uint8_t c)
 {
     int ebp = 0;
     if (self->unk68 != 3 && c != 0) {
@@ -1341,13 +1341,13 @@ struct ValueFinder {
 
 void BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0(void* entries, ValueFinder* finder);
 
-struct FinderOwner {
+struct StructTypeInfo {
     uint8_t unk00[0x40];
     uint8_t entries[8];
 };
 
 // True when the owner's entries hold value under key.
-bool BSScript_StructTypeInfo_GetNameForVariable(FinderOwner* owner, const void* key, uint32_t value) {
+bool BSScript_StructTypeInfo_GetNameForVariable(StructTypeInfo* owner, const void* key, uint32_t value) {
     bool found = false;
     ValueFinder finder = { &found, &value, key };
     BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0(owner->entries, &finder);
@@ -1357,9 +1357,9 @@ bool BSScript_StructTypeInfo_GetNameForVariable(FinderOwner* owner, const void* 
 
 // @f4 0x14271a260
 namespace ns_BSScript_StructTypeInfo_GetVariableHash {
-struct Object;
+struct StructTypeInfo;
 
-struct Object
+struct StructTypeInfo
 {
     uint8_t pad0[0x38];
     unsigned char m38; // +0x38
@@ -1367,7 +1367,7 @@ struct Object
 
 void BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable(void*);
 
-void BSScript_StructTypeInfo_GetVariableHash(Object* apArg1)
+void BSScript_StructTypeInfo_GetVariableHash(StructTypeInfo* apArg1)
 {
     BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable(&apArg1->m38);
 }
@@ -1398,7 +1398,7 @@ struct ScriptProperty {
 };
 
 // The script type object holding both arrays.  src: reasoned name
-struct ScriptType {
+struct StructTypeInfo {
     uint8_t m_pad00[0x20];
     BSTArrayHeapAllocator m_alloc20;  // +0x20
     BSTArrayBase m_base30;            // +0x30
@@ -1416,7 +1416,7 @@ extern "C" void BSScript_Variable_Cleanup(ScriptVariable* variable);
 extern "C" void BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint(ScriptProperty* property, void* value);
 
 // Clears the type's variable array and property array.  src: reasoned name
-void ClearScriptType(ScriptType* self)
+void ClearScriptType(StructTypeInfo* self)
 {
     ScriptVariable* variable = (ScriptVariable*)self->m_alloc20.data;
     if (variable != 0) {
@@ -2066,27 +2066,27 @@ namespace ns_BSScript_StructTypeInfo_StructVar_ctor_BSScriptStructTypeInfo {
 extern "C" void BSScript_Variable_Assign(void* self);
 extern "C" void BSFixedString_ctor_2(void* dst, void* src);
 
-struct Cls {
-    uint32_t unk00;
+struct StructVar {
+    uint32_t InitialValue_VarType_uData_eRawType;
     uint32_t unk04;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+    uint64_t InitialValue_uiValue;
+    uint64_t VarType;
+    uint64_t sDocString;
+    uint32_t uiUserFlags;
+    uint8_t bIsConst;
 };
 
-extern "C" Cls* BSScript_StructTypeInfo_StructVar_ctor_BSScriptStructTypeInfo(Cls* self, Cls* src)
+extern "C" StructVar* BSScript_StructTypeInfo_StructVar_ctor_BSScriptStructTypeInfo(StructVar* self, StructVar* src)
 {
     uint64_t zero = 0;
     *(uint64_t*)self = zero;
-    self->unk00 = 0;
-    self->unk08 = zero;
+    self->InitialValue_VarType_uData_eRawType = 0;
+    self->InitialValue_uiValue = zero;
     BSScript_Variable_Assign(self);
-    self->unk10 = src->unk10;
-    BSFixedString_ctor_2(&self->unk18, &src->unk18);
-    self->unk20 = src->unk20;
-    self->unk24 = src->unk24;
+    self->VarType = src->VarType;
+    BSFixedString_ctor_2(&self->sDocString, &src->sDocString);
+    self->uiUserFlags = src->uiUserFlags;
+    self->bIsConst = src->bIsConst;
     return self;
 }
 }   // namespace ns_BSScript_StructTypeInfo_StructVar_ctor_BSScriptStructTypeInfo
@@ -2120,27 +2120,27 @@ struct Variable
     uint64_t           value; // 0x08
 };
 
-struct Record
+struct StructVar
 {
-    Record* BSScript_StructTypeInfo_StructVar_ctor_TypeInfo(void* const& owner, uint32_t index, bool flag, Variable* value, const BSFixedString& name);
+    StructVar* BSScript_StructTypeInfo_StructVar_ctor_TypeInfo(void* const& owner, uint32_t index, bool flag, Variable* value, const BSFixedString& name);
 
     Variable value; // 0x00
-    void*              owner; // 0x10
-    void*              name;  // 0x18, a BSFixedString
-    uint32_t           index; // 0x20
-    bool               flag;  // 0x24
+    void*              VarType; // 0x10
+    void*              sDocString;  // 0x18, a BSFixedString
+    uint32_t           uiUserFlags; // 0x20
+    bool               bIsConst;  // 0x24
 };
 
 // Constructor, written out by hand; the value is passed by value and destroyed here.
-Record* Record::BSScript_StructTypeInfo_StructVar_ctor_TypeInfo(void* const& owner, uint32_t index, bool flag, Variable* value, const BSFixedString& name)
+StructVar* StructVar::BSScript_StructTypeInfo_StructVar_ctor_TypeInfo(void* const& owner, uint32_t index, bool flag, Variable* value, const BSFixedString& name)
 {
     this->value.type.TypeInfo::TypeInfo(0);
     this->value.value = 0;
     this->value.BSScript_Variable_Assign(value);
-    this->owner = owner;
-    BSFixedString_ctor_2(&this->name, name);
-    this->index = index;
-    this->flag = flag;
+    this->VarType = owner;
+    BSFixedString_ctor_2(&this->sDocString, name);
+    this->uiUserFlags = index;
+    this->bIsConst = flag;
     value->BSScript_Variable_Cleanup();
     return this;
 }

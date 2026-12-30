@@ -12,32 +12,32 @@
 
 // @f4 0x140722760
 namespace ns_TESDialoguePackageData_ctor_PackageDataDialogue {
-struct Object
+struct TESDialoguePackageData
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int fFov;
 	char pad0c[0x4];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 ptopic;
+	unsigned __int64 pTargetLocation;
 	unsigned short u20;
 	char pad22[0x2];
-	unsigned int u24;
-	unsigned char u28;
+	unsigned int fDistanceStartTalking;
+	unsigned char bSayTo;
 	char pad29[0x3];
-	unsigned int u2c;
+	unsigned int eTriggerType;
 };
 extern void* TESDialoguePackageData_vftable[];
 
-Object* TESDialoguePackageData_ctor_PackageDataDialogue(Object* apThis)
+TESDialoguePackageData* TESDialoguePackageData_ctor_PackageDataDialogue(TESDialoguePackageData* apThis)
 {
-	apThis->u8 = 0x42c80000;
+	apThis->fFov = 0x42c80000;
 	apThis->pVtable = TESDialoguePackageData_vftable;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->ptopic = 0;
+	apThis->pTargetLocation = 0;
 	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u2c = 0;
-	apThis->u24 = 0;
+	apThis->bSayTo = 0;
+	apThis->eTriggerType = 0;
+	apThis->fDistanceStartTalking = 0;
 	return apThis;
 }
 }   // namespace ns_TESDialoguePackageData_ctor_PackageDataDialogue
@@ -125,8 +125,8 @@ extern "C" void TESDialoguePackageData_dtor(TESDialoguePackageData* self)
 // @f4 0x140722830
 namespace ns_TESDialoguePackageData_Copy {
 struct Object;
-struct Object2;
-struct Object3;
+struct TESDialoguePackageData;
+struct PackageLocation;
 
 struct Object
 {
@@ -144,23 +144,23 @@ struct Object
     int m2c; // +0x2c
 };
 
-struct Object2
+struct TESDialoguePackageData
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int fFov; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    Object3* m18; // +0x18
-    unsigned char m20; // +0x20
-    unsigned char m21; // +0x21
+    void* ptopic; // +0x10
+    PackageLocation* m18; // +0x18
+    unsigned char bNOHeadtracking; // +0x20
+    unsigned char bDoNotControlTarget; // +0x21
     uint8_t pad22[0x2];
-    int m24; // +0x24
-    unsigned char m28; // +0x28
+    int fDistanceStartTalking; // +0x24
+    unsigned char bSayTo; // +0x28
     uint8_t pad29[0x3];
-    int m2c; // +0x2c
+    int eTriggerType; // +0x2c
 };
 
-struct Object3
+struct PackageLocation
 {
     virtual void* vf0(int);
 };
@@ -175,15 +175,15 @@ void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 Object* RTDynamicCast(void*, int, void*, void*, int);
 
-void TESDialoguePackageData_Copy(Object2* apArg1, void* apArg2)
+void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apArg2)
 {
     Object* result = (Object*)(RTDynamicCast(apArg2, 0, TESPackageData_RTTI_Type_Descriptor, TESDialoguePackageData_RTTI_Type_Descriptor, 0));
     void* value10 = 0;
     if (result != 0)
     {
-        apArg1->m8 = result->m8;
-        apArg1->m24 = result->m24;
-        apArg1->m20 = result->m20;
+        apArg1->fFov = result->m8;
+        apArg1->fDistanceStartTalking = result->m24;
+        apArg1->bNOHeadtracking = result->m20;
         if (apArg1->m18 != 0)
         {
             apArg1->m18->vf0(0 + 1);
@@ -203,14 +203,14 @@ void TESDialoguePackageData_Copy(Object2* apArg1, void* apArg2)
                 void* result5 = PackageLocation_ctor(result4);
                 value7 = result5;
             }
-            apArg1->m18 = (Object3*)value7;
+            apArg1->m18 = (PackageLocation*)value7;
             PackageLocation_Copy(value7, result->m18, 0);
             value9 = value7;
         }
-        apArg1->m10 = result->m10;
-        apArg1->m21 = result->m21;
-        apArg1->m28 = result->m28;
-        apArg1->m2c = result->m2c;
+        apArg1->ptopic = result->m10;
+        apArg1->bDoNotControlTarget = result->m21;
+        apArg1->bSayTo = result->m28;
+        apArg1->eTriggerType = result->m2c;
         value10 = value9;
     }
 }
@@ -350,9 +350,9 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct DialogueCondition
+struct PackageLocation
 {
-    virtual ~DialogueCondition() throw();
+    virtual ~PackageLocation() throw();
 };
 
 class TESPackageData
@@ -372,7 +372,7 @@ public:
     }
 
     TESDialoguePackageData* TESDialoguePackageData_scalar_deleting_dtor(uint32_t flags);
-    DialogueCondition* condition;
+    PackageLocation* condition;
 };
 
 TESDialoguePackageData* TESDialoguePackageData::TESDialoguePackageData_scalar_deleting_dtor(uint32_t flags)

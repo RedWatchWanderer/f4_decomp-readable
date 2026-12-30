@@ -118,17 +118,17 @@ extern unsigned char CombatTargetSelector_vftable[];
 void CombatController_RemoveTargetSelector(void* object, void* selector);
 void CombatObjectBase_dtor(void* object);
 
-struct SelectorData
+struct CombatTargetSelector
 {
     void* unknown000;
     uint8_t unknown008[0x8];
-    void* unknown010;
+    void* pCombatController;
 };
 
-void CombatTargetSelector_dtor(SelectorData* object)
+void CombatTargetSelector_dtor(CombatTargetSelector* object)
 {
     object->unknown000 = CombatTargetSelector_vftable;
-    void* source = object->unknown010;
+    void* source = object->pCombatController;
     if (source != NULL)
         CombatController_RemoveTargetSelector(source, object);
     CombatObjectBase_dtor(object);
@@ -144,16 +144,16 @@ void CombatTargetSelector_Update()
 // @f4 0x1410a2b30
 namespace ns_CombatTargetSelector_IsValidTarget {
 // Stand-in types for the objects this check walks.  Field offsets mirror their use in the game.
-struct SourceInner {
+struct CombatController {
     char pad00[0x40];
-    void* unk40;
+    void* pCombatGroup;
 };
 
-struct Source {
+struct Actor {
     char pad00[0x2d0];
-    uint32_t flags2d0;
+    uint32_t m_uFlags;
     char pad_d4[0x328 - 0x2d4];
-    SourceInner* unk328;
+    CombatController* pCombatController;
 };
 
 struct TargetVTable {
@@ -170,13 +170,13 @@ extern bool bEncounterZoneTargetRestrict_uValue_str;
 bool CombatGroup_CheckTargetValid(void* p);
 void* TESObjectREFR_GetSpace(void* p);
 void* TESObjectREFR_GetLocationEncounterZone(Target* p);
-bool CombatUtilities_CheckEncounterZoneBoundary(Source* s, void* p);
+bool CombatUtilities_CheckEncounterZoneBoundary(Actor* s, void* p);
 
-bool CombatTargetSelector_IsValidTarget(Source* src, Target* target)
+bool CombatTargetSelector_IsValidTarget(Actor* src, Target* target)
 {
     if (target) {
-        SourceInner* inner = src->unk328;
-        void* arg = inner->unk40;
+        CombatController* inner = src->pCombatController;
+        void* arg = inner->pCombatGroup;
         if (CombatGroup_CheckTargetValid(arg)) {
             if (bEncounterZoneTargetRestrict_uValue_str) {
                 void* left = TESObjectREFR_GetSpace(src);
@@ -184,7 +184,7 @@ bool CombatTargetSelector_IsValidTarget(Source* src, Target* target)
                 if (left != right && !CombatUtilities_CheckEncounterZoneBoundary(src, TESObjectREFR_GetLocationEncounterZone(target)))
                     return false;
             }
-            unsigned char bit = (unsigned char)(src->flags2d0 >> 26);
+            unsigned char bit = (unsigned char)(src->m_uFlags >> 26);
             if ((bit & 1) && target->vtable->canMatch(target))
                 return false;
             return true;
@@ -305,27 +305,27 @@ void CombatTargetSelector::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 namespace ns_CombatTargetSelector_LoadGame {
 class BGSLoadFormBuffer;
 
-struct SavedTargetData {
+struct CombatTargetSelector {
     uint8_t unknown00[0x10];
-    void* cachedTarget;
-    uint32_t targetFormID;
-    uint32_t value1C;
+    void* pCombatController;
+    uint32_t hTarget;
+    uint32_t ePriority;
     uint8_t value20[8];
 };
 
-void CombatObjectT_LoadGame_CombatObject(SavedTargetData* data, BGSLoadFormBuffer* buffer);
+void CombatObjectT_LoadGame_CombatObject(CombatTargetSelector* data, BGSLoadFormBuffer* buffer);
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer* buffer, uint32_t* formID);
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);
 void CombatFlagsT_int_LoadGame(void* field, BGSLoadFormBuffer* buffer);
 
 // src: reasoned name (loads the saved fields after the base data: clears the cached target, reads its form id, a
 // 32-bit value and the trailing member)
-void CombatTargetSelector_LoadGame(SavedTargetData* data, BGSLoadFormBuffer* buffer)
+void CombatTargetSelector_LoadGame(CombatTargetSelector* data, BGSLoadFormBuffer* buffer)
 {
     CombatObjectT_LoadGame_CombatObject(data, buffer);
-    data->cachedTarget = nullptr;
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &data->targetFormID);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &data->value1C, 4, 4);
+    data->pCombatController = nullptr;
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &data->hTarget);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &data->ePriority, 4, 4);
     CombatFlagsT_int_LoadGame(data->value20, buffer);
 }
 }   // namespace ns_CombatTargetSelector_LoadGame
@@ -354,20 +354,20 @@ uint32_t CombatTargetSelector_GetObjectType() {
 
 // @f4 0x1410a2d40
 namespace ns_CombatTargetSelectorStandard_ctor {
-struct Object;
+struct CombatTargetSelectorStandard;
 
-struct Object
+struct CombatTargetSelectorStandard
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
-    int m20; // +0x20
+    void* pCombatController; // +0x10
+    int hTarget; // +0x18
+    int ePriority; // +0x1c
+    int Flags; // +0x20
     uint8_t pad24[0x4];
-    unsigned int m28; // +0x28
-    unsigned int m2c; // +0x2c
+    unsigned int UpdateTimer_fStartTime; // +0x28
+    unsigned int UpdateTimer_fTargetTime; // +0x2c
 };
 
 struct StackObj20
@@ -387,23 +387,23 @@ void CombatController_AddTargetSelector(void*, void*, int);
 void CombatPtr_ctor(void*, void*);
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard();
 
-void* CombatTargetSelectorStandard_ctor(Object* apArg1, void* apArg2, int apArg3)
+void* CombatTargetSelectorStandard_ctor(CombatTargetSelectorStandard* apArg1, void* apArg2, int apArg3)
 {
     StackObj20 tmp;
     apArg1->m0 = NiRefObject_vftable;
-    apArg1->m8 = 0;
+    apArg1->m_uiRefCount = 0;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
-    apArg1->m10 = apArg2;
+    apArg1->pCombatController = apArg2;
     (&apArg1->m0)[0] = CombatTargetSelector_vftable;
-    apArg1->m18 = 0;
-    apArg1->m1c = apArg3;
-    apArg1->m20 = 1;
-    CombatController_AddTargetSelector((&apArg1->m10)[0], apArg1, apArg3);
+    apArg1->hTarget = 0;
+    apArg1->ePriority = apArg3;
+    apArg1->Flags = 1;
+    CombatController_AddTargetSelector((&apArg1->pCombatController)[0], apArg1, apArg3);
     (&apArg1->m0)[0] = CombatTargetSelectorStandard_vftable;
-    apArg1->m28 = 0xff7fffff;
-    apArg1->m2c = 0xff7fffff;
+    apArg1->UpdateTimer_fStartTime = 0xff7fffff;
+    apArg1->UpdateTimer_fTargetTime = 0xff7fffff;
     CombatPtr_ctor(&tmp, apArg1);
-    void* value = apArg1->m10;
+    void* value = apArg1->pCombatController;
     tmp.m10 = CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard;
     CombatEventSource_Register(value, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, &tmp);
     return apArg1;
@@ -446,13 +446,13 @@ extern "C" void CombatTargetSelectorStandard_dtor(CombatTargetSelectorStandard* 
 
 // @f4 0x1410a2fc0
 namespace ns_CombatTargetSelectorStandard_ClearCombatController {
-struct Object;
+struct CombatTargetSelectorStandard;
 struct Localm18;
 
-struct Object
+struct CombatTargetSelectorStandard
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pCombatController;
 };
 
 struct Localm18
@@ -461,20 +461,20 @@ struct Localm18
 };
 
 extern unsigned int CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
-void CombatPtr_ctor(void*, Object*);
+void CombatPtr_ctor(void*, CombatTargetSelectorStandard*);
 void CombatEventSource_Unregister(unsigned __int64, unsigned int, void*);
 
-void CombatTargetSelectorStandard_ClearCombatController(Object* apThis)
+void CombatTargetSelectorStandard_ClearCombatController(CombatTargetSelectorStandard* apThis)
 {
 	Localm18 kLocalm18;
-	if (apThis->u10)
+	if (apThis->pCombatController)
 	{
 	CombatPtr_ctor(&kLocalm18, apThis);
-	CombatEventSource_Unregister(apThis->u10, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, &kLocalm18);
-	apThis->u10 = 0;
+	CombatEventSource_Unregister(apThis->pCombatController, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, &kLocalm18);
+	apThis->pCombatController = 0;
 	return;
 	}
-	apThis->u10 = 0;
+	apThis->pCombatController = 0;
 }
 }   // namespace ns_CombatTargetSelectorStandard_ClearCombatController
 
@@ -483,32 +483,32 @@ namespace ns_CombatTargetSelectorStandard_SaveGame {
 struct Arg;
 
 // src: reasoned name
-struct Member {
+struct AITimer {
     char unknown000[1];
 };
 
 // An object with a member at +0x28.  src: reasoned name
-struct Owner {
+struct CombatTargetSelectorStandard {
     char unknown000[0x28];
-    Member member;
+    AITimer UpdateTimer;
 
     void CombatTargetSelectorStandard_SaveGame(Arg* arg);
 };
 
-void CombatTargetSelector_SaveGame(Owner* owner, Arg* arg);
-void AITimer_SaveGame(Member* member, Arg* arg);
+void CombatTargetSelector_SaveGame(CombatTargetSelectorStandard* owner, Arg* arg);
+void AITimer_SaveGame(AITimer* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::CombatTargetSelectorStandard_SaveGame(Arg* arg)
+void CombatTargetSelectorStandard::CombatTargetSelectorStandard_SaveGame(Arg* arg)
 {
     CombatTargetSelector_SaveGame(this, arg);
-    AITimer_SaveGame(&member, arg);
+    AITimer_SaveGame(&UpdateTimer, arg);
 }
 }   // namespace ns_CombatTargetSelectorStandard_SaveGame
 
 // @f4 0x1410a3060
 namespace ns_CombatTargetSelectorStandard_LoadGame {
-struct Object;
+struct CombatTargetSelectorStandard;
 
 struct Member18_Object
 {
@@ -520,11 +520,11 @@ struct Member1c_Object
 	char data[0x4];
 };
 
-struct Object
+struct CombatTargetSelectorStandard
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
-	Member18_Object k18;
+	unsigned __int64 pCombatController;
+	Member18_Object hTarget;
 	Member1c_Object k1c;
 	Member20_Object k20;
 	Member28_Object k28;
@@ -536,11 +536,11 @@ void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, uns
 void CombatFlagsT_int_LoadGame(void*, unsigned __int64);
 void AITimer_LoadGame(void*, unsigned __int64);
 
-void CombatTargetSelectorStandard_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void CombatTargetSelectorStandard_LoadGame(CombatTargetSelectorStandard* apThis, unsigned __int64 auiArg1)
 {
 	CombatObjectT_LoadGame_CombatObject();
-	apThis->u10 = 0;
-	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &apThis->k18);
+	apThis->pCombatController = 0;
+	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &apThis->hTarget);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k1c, 4, 4);
 	CombatFlagsT_int_LoadGame(&apThis->k20, auiArg1);
 	AITimer_LoadGame(&apThis->k28, auiArg1);
@@ -549,13 +549,13 @@ void CombatTargetSelectorStandard_LoadGame(Object* apThis, unsigned __int64 auiA
 
 // @f4 0x1410a30d0
 namespace ns_CombatTargetSelectorStandard_FinishLoadGame {
-struct Object;
+struct CombatTargetSelectorStandard;
 struct Localm28;
 
-struct Object
+struct CombatTargetSelectorStandard
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pCombatController;
 };
 
 struct Localm28
@@ -567,17 +567,17 @@ struct Localm28
 
 extern unsigned int CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard();
-void CombatPtr_ctor(void*, Object*);
+void CombatPtr_ctor(void*, CombatTargetSelectorStandard*);
 void CombatEventSource_Register(unsigned __int64, unsigned int, void*);
 
-void CombatTargetSelectorStandard_FinishLoadGame(Object* apThis)
+void CombatTargetSelectorStandard_FinishLoadGame(CombatTargetSelectorStandard* apThis)
 {
 	Localm28 kLocalm28;
-	if (apThis->u10)
+	if (apThis->pCombatController)
 	{
 	CombatPtr_ctor(&kLocalm28, apThis);
 	unsigned int v0 = CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
-	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 u102 = apThis->pCombatController;
 	kLocalm28.pfn10 = CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard;
 	CombatEventSource_Register(u102, v0, &kLocalm28);
 	}
@@ -609,8 +609,8 @@ namespace ns_CombatTargetSelectorStandard_CheckAcquiringTargetDetection {
 
 
 // src: Reasoned name from the range comparison. The preceding fields are unresolved.
-class CombatDetectionData {
-    uint64_t unk000;
+class CombatInventory {
+    uint64_t pCombatController;
     uint64_t unk008;
     uint64_t unk010;
     uint64_t unk018;
@@ -632,47 +632,47 @@ class CombatDetectionData {
     uint64_t unk098;
     uint64_t unk0A0;
     uint64_t unk0A8;
-    uint64_t unk0B0;
+    uint64_t PrimaryItemArray_pBuffer;
     uint64_t unk0B8;
     uint64_t unk0C0;
-    uint64_t unk0C8;
+    uint64_t SecondaryItemArray_pBuffer;
     uint64_t unk0D0;
     uint64_t unk0D8;
-    uint64_t unk0E0;
+    uint64_t pEquipSlotArray;
     uint64_t unk0E8;
     uint64_t unk0F0;
     uint64_t unk0F8;
-    uint64_t unk100;
+    uint64_t ItemDataMap_Map_pTerminator;
     uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
+    uint64_t ItemDataMap_Map_pTable;
+    uint64_t DefaultEquipmentArray_pBuffer;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t DesiredEquipment_ItemArray_pBuffer;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
-    uint64_t unk160;
+    uint64_t CurrentEquipment_ItemArray_pBuffer;
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t EquippedItemArray_pBuffer;
     uint64_t unk198;
     uint64_t unk1A0;
-    uint64_t unk1A8;
+    uint64_t UpdateTimer;
     uint64_t unk1B0;
     uint64_t unk1B8;
     uint64_t unk1C0;
     uint64_t unk1C8;
     uint64_t unk1D0;
-    uint32_t unk1D8;
+    uint32_t fOptimalRangeMult;
 
 public:
-    float detectionRadius;
+    float fDetectionRange;
 };
 
 // src: PC_PDB_2019 0x14089c630
@@ -689,7 +689,7 @@ class CombatController {
 
 public:
     CombatState* state;
-    CombatDetectionData* detectionData;
+    CombatInventory* detectionData;
 };
 
 // src: PC_PDB_2019 0x1408c0660
@@ -741,7 +741,7 @@ bool CombatTargetSelectorStandard::CheckAcquiringTargetDetection(Actor& arAttack
     NiPoint3 targetLocation = NiPoint3::ZERO;
     const CombatState& state = *controller->state;
     if (state.GetTargetLastSuspectedLocation(targetLocation)) {
-        const float radius = controller->detectionData->detectionRadius;
+        const float radius = controller->detectionData->fDetectionRange;
         struct DetectionDistances {
             float attackerSquared;
             float radiusSquared;
@@ -769,8 +769,8 @@ bool CombatTargetSelectorStandard::CheckAcquiringTargetDetection(Actor& arAttack
 // @f4 0x1410a3d70
 namespace ns_CombatTargetSelectorStandard_ProcessEvent {
 struct Local8;
-struct Arg1;
-struct Object;
+struct CombatUnreachableTargetAddedEvent;
+struct CombatTargetSelectorStandard;
 struct Result0;
 
 struct Local8
@@ -778,18 +778,18 @@ struct Local8
 	char pad00[0x8];
 };
 
-struct Arg1
+struct CombatUnreachableTargetAddedEvent
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pUnreachableTarget;
 };
 
-struct Object
+struct CombatTargetSelectorStandard
 {
 	char pad00[0x18];
-	unsigned int u18;
+	unsigned int hTarget;
 	char pad1c[0x10];
-	unsigned int u2c;
+	unsigned int UpdateTimer_fTargetTime;
 };
 
 struct Result0
@@ -799,13 +799,13 @@ struct Result0
 
 Result0* Actor_GetActorHandle(unsigned __int64, void*);
 
-Result0* CombatTargetSelectorStandard_ProcessEvent(Object* apThis, Arg1* apArg1)
+Result0* CombatTargetSelectorStandard_ProcessEvent(CombatTargetSelectorStandard* apThis, CombatUnreachableTargetAddedEvent* apArg1)
 {
 	Local8 kLocal8;
-	Result0* actorHandle = Actor_GetActorHandle(apArg1->u8, &kLocal8);
-	if (actorHandle->u0 == apThis->u18)
+	Result0* actorHandle = Actor_GetActorHandle(apArg1->pUnreachableTarget, &kLocal8);
+	if (actorHandle->u0 == apThis->hTarget)
 	{
-	apThis->u2c = 0xbf800000;
+	apThis->UpdateTimer_fTargetTime = 0xbf800000;
 	}
 	return actorHandle;
 }
@@ -887,23 +887,23 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 void BGSSaveGameBuffer_SaveFormID_TESForm(PreferredSaveBuffer* buffer, PreferrededReference* reference, int unk) throw();      // writes a reference
 void AITimer_SaveGame(void* value, PreferredSaveBuffer* buffer);  // saves the member at +0x28
 // src: RTTI (.?AVCombatTargetSelectorPreferred@@, a CombatTargetSelector); fields from this function
-struct PreferredSaveView {
+struct CombatTargetSelectorPreferred {
     uint8_t unk00[0x28];
     uint8_t unk28[8];             // 28
-    PreferredRefHandle preferred; // 30
+    PreferredRefHandle hPreferredTarget; // 30
 };
 
-void CombatTargetSelector_SaveGame(PreferredSaveView* selector, PreferredSaveBuffer* buffer);  // the base selector's save
+void CombatTargetSelector_SaveGame(CombatTargetSelectorPreferred* selector, PreferredSaveBuffer* buffer);  // the base selector's save
 
 // src: RTTI (slot 3 of CombatTargetSelectorPreferred's vtable); the function's name is not known. Saves the base
 // selector, the member at +0x28, then the preferred target (looked up from its handle).
-void CombatTargetSelectorPreferred_SaveGame(PreferredSaveView* object, PreferredSaveBuffer* buffer)
+void CombatTargetSelectorPreferred_SaveGame(CombatTargetSelectorPreferred* object, PreferredSaveBuffer* buffer)
 {
     CombatTargetSelector_SaveGame(object, buffer);
     AITimer_SaveGame(object->unk28, buffer);
     PreferrededReferencePointer target;
     target.object = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(PreferredRefHandle(object->preferred), target);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(PreferredRefHandle(object->hPreferredTarget), target);
     PreferrededReference* reference = target.object;
     BGSSaveGameBuffer_SaveFormID_TESForm(buffer, reference, 0);
     // the NiPointer's release
@@ -925,31 +925,31 @@ void CombatFlagsT_int_LoadGame(void* value, SelectorLoadBuffer* buffer);        
 void AITimer_LoadGame(void* value, SelectorLoadBuffer* buffer);                                 // loads the member at +0x28
 
 // src: RTTI (.?AVCombatTargetSelectorPreferred@@, a CombatTargetSelector); fields from this function
-struct TargetSelectorPreferredLoadView {
+struct CombatTargetSelectorPreferred {
     void* vtable;
     void* unk08;
-    void* unk10;          // 10 (cleared before loading)
-    uint32_t unk18;       // 18 (a form ID)
-    uint32_t unk1C;       // 1C
+    void* pCombatController;          // 10 (cleared before loading)
+    uint32_t hTarget;       // 18 (a form ID)
+    uint32_t ePriority;       // 1C
     uint8_t unk20[8];     // 20
     uint8_t unk28[8];     // 28
-    uint32_t unk30;       // 30 (a form ID)
+    uint32_t hPreferredTarget;       // 30 (a form ID)
 };
 
-void CombatObjectT_LoadGame_CombatObject(TargetSelectorPreferredLoadView* selector, SelectorLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatObject(CombatTargetSelectorPreferred* selector, SelectorLoadBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatTargetSelectorPreferred's vtable); the function's name is not known. Loads the base object,
 // clears +0x10, then reads the form ID at +0x18, the value at +0x1C, the members at +0x20 and +0x28 and the form ID
 // at +0x30.
-void CombatTargetSelectorPreferred_LoadGame(TargetSelectorPreferredLoadView* selector, SelectorLoadBuffer* buffer)
+void CombatTargetSelectorPreferred_LoadGame(CombatTargetSelectorPreferred* selector, SelectorLoadBuffer* buffer)
 {
     CombatObjectT_LoadGame_CombatObject(selector, buffer);
-    selector->unk10 = 0;
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &selector->unk18);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &selector->unk1C, 4, 4);
+    selector->pCombatController = 0;
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &selector->hTarget);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &selector->ePriority, 4, 4);
     CombatFlagsT_int_LoadGame(selector->unk20, buffer);
     AITimer_LoadGame(selector->unk28, buffer);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &selector->unk30);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &selector->hPreferredTarget);
 }
 }   // namespace ns_CombatTargetSelectorPreferred_LoadGame
 
@@ -974,22 +974,22 @@ namespace ns_CombatTargetSelectorPreferred_CalculateTargetScore {
 extern const float real_ff7fffff;
 extern const float fCombatTargetSelectorScorePreferredTarget_uValue_str;
 
-struct Object;
-float CombatTargetSelectorStandard_CalculateTargetScore(Object* object, void* a, const uint32_t* id);
+struct CombatTargetSelectorPreferred;
+float CombatTargetSelectorStandard_CalculateTargetScore(CombatTargetSelectorPreferred* object, void* a, const uint32_t* id);
 
-struct Object
+struct CombatTargetSelectorPreferred
 {
     float CombatTargetSelectorPreferred_CalculateTargetScore(void* a, const uint32_t* id);
 
     uint8_t  unk00[0x30];
-    uint32_t id; // 0x30
+    uint32_t hPreferredTarget; // 0x30
 };
 
 // The base value, with a bonus when it is positive enough and the id is this object's.
-float Object::CombatTargetSelectorPreferred_CalculateTargetScore(void* a, const uint32_t* other)
+float CombatTargetSelectorPreferred::CombatTargetSelectorPreferred_CalculateTargetScore(void* a, const uint32_t* other)
 {
     float value = CombatTargetSelectorStandard_CalculateTargetScore(this, a, other);
-    if (value > real_ff7fffff && *other == id)
+    if (value > real_ff7fffff && *other == hPreferredTarget)
     {
         value += fCombatTargetSelectorScorePreferredTarget_uValue_str;
     }
@@ -1111,43 +1111,43 @@ uint32_t CombatTargetSelectorFixed_GetObjectType() {
 // @f4 0x1410a4330
 namespace ns_CombatTargetSelectorRandom_SaveGame {
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
-struct TargetSelectorSaveBuffer {
+struct BGSSaveGameBuffer {
     void* vtable;
-    char* data;         // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;  // 10
+    uint32_t iBufferPosition;      // 14
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(TargetSelectorSaveBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
 
 // src: reasoned name: appends one value to the buffer, growing it first when needed
 template <class T>
-inline void TargetSelectorWrite(TargetSelectorSaveBuffer* buffer, T value)
+inline void TargetSelectorWrite(BGSSaveGameBuffer* buffer, T value)
 {
-    uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
+    uint32_t size = buffer->iBufferPosition + sizeof(T);
+    if (size > buffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, size);
     }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
-    buffer->size = size;
+    *reinterpret_cast<T*>(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = size;
 }
 
 // src: RTTI (.?AVCombatTargetSelectorRandom@@, a CombatTargetSelector); fields from this function
-struct TargetSelectorRandomSaveView {
+struct CombatTargetSelectorRandom {
     uint8_t unk00[0x30];
-    float unk30;  // 30
-    float unk34;  // 34
+    float Chance;  // 30
+    float Interval;  // 34
 };
 
-void CombatTargetSelector_SaveGame(TargetSelectorRandomSaveView* selector, TargetSelectorSaveBuffer* buffer);  // the base selector's save
+void CombatTargetSelector_SaveGame(CombatTargetSelectorRandom* selector, BGSSaveGameBuffer* buffer);  // the base selector's save
 
 // src: RTTI (slot 3 of CombatTargetSelectorRandom's vtable); the function's name is not known. Saves the base
 // selector, then its two floats at +0x30 and +0x34.
-void CombatTargetSelectorRandom_SaveGame(TargetSelectorRandomSaveView* selector, TargetSelectorSaveBuffer* buffer)
+void CombatTargetSelectorRandom_SaveGame(CombatTargetSelectorRandom* selector, BGSSaveGameBuffer* buffer)
 {
     CombatTargetSelector_SaveGame(selector, buffer);
-    TargetSelectorWrite(buffer, selector->unk30);
-    TargetSelectorWrite(buffer, selector->unk34);
+    TargetSelectorWrite(buffer, selector->Chance);
+    TargetSelectorWrite(buffer, selector->Interval);
 }
 }   // namespace ns_CombatTargetSelectorRandom_SaveGame
 
@@ -1159,30 +1159,30 @@ void BGSLoadGameBuffer_LoadDataEndian(SelectorLoadBuffer* buffer, void* data, ui
 void CombatFlagsT_int_LoadGame(void* value, SelectorLoadBuffer* buffer);                                 // loads the member at +0x20
 
 // src: RTTI (.?AVCombatTargetSelectorRandom@@, a CombatTargetSelector); fields from this function
-struct TargetSelectorRandomLoadView {
+struct CombatTargetSelectorRandom {
     void* vtable;
     void* unk08;
-    void* unk10;          // 10 (cleared before loading)
-    uint32_t unk18;       // 18 (a form ID)
-    uint32_t unk1C;       // 1C
+    void* pCombatController;          // 10 (cleared before loading)
+    uint32_t hTarget;       // 18 (a form ID)
+    uint32_t ePriority;       // 1C
     uint8_t unk20[0x10];  // 20
-    float unk30;          // 30
-    float unk34;          // 34
+    float Chance;          // 30
+    float Interval;          // 34
 };
 
-void CombatObjectT_LoadGame_CombatObject(TargetSelectorRandomLoadView* selector, SelectorLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatObject(CombatTargetSelectorRandom* selector, SelectorLoadBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatTargetSelectorRandom's vtable); the function's name is not known. Loads the base object,
 // clears +0x10, then reads the form ID at +0x18, the value at +0x1C, the member at +0x20 and the floats at +0x30/+0x34.
-void CombatTargetSelectorRandom_LoadGame(TargetSelectorRandomLoadView* selector, SelectorLoadBuffer* buffer)
+void CombatTargetSelectorRandom_LoadGame(CombatTargetSelectorRandom* selector, SelectorLoadBuffer* buffer)
 {
     CombatObjectT_LoadGame_CombatObject(selector, buffer);
-    selector->unk10 = 0;
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &selector->unk18);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &selector->unk1C, 4, 4);
+    selector->pCombatController = 0;
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &selector->hTarget);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &selector->ePriority, 4, 4);
     CombatFlagsT_int_LoadGame(selector->unk20, buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &selector->unk30, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &selector->unk34, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &selector->Chance, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &selector->Interval, 4, 4);
 }
 }   // namespace ns_CombatTargetSelectorRandom_LoadGame
 
@@ -1321,19 +1321,19 @@ struct Target {
     float value;
 };
 
-struct Arg {
+struct CombatUnreachableTargetAddedEvent {
     char pad[8];
-    void* key;
+    void* pUnreachableTarget;
 };
 
 Target* CombatPtr_GetObjectA(void* self);
 uint32_t* Actor_GetActorHandle(void* key, uint32_t* out);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard(void* self, Arg* arg)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard(void* self, CombatUnreachableTargetAddedEvent* arg)
 {
     Target* t = CombatPtr_GetObjectA(self);
     uint32_t tmp;
-    if (*Actor_GetActorHandle(arg->key, &tmp) == t->id)
+    if (*Actor_GetActorHandle(arg->pUnreachableTarget, &tmp) == t->id)
         t->value = -1.0f;
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard
@@ -1918,17 +1918,17 @@ extern unsigned char CombatTargetSelector_vftable[];
 void CombatController_RemoveTargetSelector(void* object, void* selector);
 void CombatObjectBase_dtor(void* object);
 
-struct SelectorData
+struct CombatTargetSelectorFixed
 {
     void* unknown000;
     uint8_t unknown008[0x8];
-    void* unknown010;
+    void* pCombatController;
 };
 
-void CombatTargetSelectorFixed_dtor(SelectorData* object)
+void CombatTargetSelectorFixed_dtor(CombatTargetSelectorFixed* object)
 {
     object->unknown000 = CombatTargetSelector_vftable;
-    void* source = object->unknown010;
+    void* source = object->pCombatController;
     if (source != NULL)
         CombatController_RemoveTargetSelector(source, object);
     CombatObjectBase_dtor(object);
@@ -1976,17 +1976,17 @@ extern unsigned char CombatTargetSelector_vftable[];
 void CombatController_RemoveTargetSelector(void* object, void* selector);
 void CombatObjectBase_dtor(void* object);
 
-struct SelectorData
+struct CombatTargetSelectorRandom
 {
     void* unknown000;
     uint8_t unknown008[0x8];
-    void* unknown010;
+    void* pCombatController;
 };
 
-void CombatTargetSelectorRandom_dtor(SelectorData* object)
+void CombatTargetSelectorRandom_dtor(CombatTargetSelectorRandom* object)
 {
     object->unknown000 = CombatTargetSelector_vftable;
-    void* source = object->unknown010;
+    void* source = object->pCombatController;
     if (source != NULL)
         CombatController_RemoveTargetSelector(source, object);
     CombatObjectBase_dtor(object);
@@ -2998,13 +2998,13 @@ CombatTargetSelector* CombatTargetSelectorFixed_scalar_deleting_dtor(CombatTarge
 
 // @f4 0x1410a5b70
 namespace ns_CombatTargetSelectorPreferred_scalar_deleting_dtor {
-struct Object;
+struct CombatTargetSelectorPreferred;
 
-struct Object
+struct CombatTargetSelectorPreferred
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* pCombatController; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3013,22 +3013,22 @@ extern unsigned char CombatTargetSelector_vftable[];
 extern unsigned char CombatTargetSelectorStandard_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* CombatEventSource_Unregister(void*, int, void*);
-void* CombatController_RemoveTargetSelector(void*, Object*);
-void* CombatPtr_ctor(void*, Object*);
-void* CombatObjectBase_dtor(Object*);
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* CombatController_RemoveTargetSelector(void*, CombatTargetSelectorPreferred*);
+void* CombatPtr_ctor(void*, CombatTargetSelectorPreferred*);
+void* CombatObjectBase_dtor(CombatTargetSelectorPreferred*);
+void* MemoryManager_Deallocate(void*, CombatTargetSelectorPreferred*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-Object* CombatTargetSelectorPreferred_scalar_deleting_dtor(Object* apArg1, int apArg2)
+CombatTargetSelectorPreferred* CombatTargetSelectorPreferred_scalar_deleting_dtor(CombatTargetSelectorPreferred* apArg1, int apArg2)
 {
     unsigned char tmp[16];
     apArg1->m0 = CombatTargetSelectorStandard_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->pCombatController != 0)
     {
         CombatPtr_ctor(tmp, apArg1);
-        CombatEventSource_Unregister(apArg1->m10, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, tmp);
+        CombatEventSource_Unregister(apArg1->pCombatController, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, tmp);
     }
-    void* value3 = apArg1->m10;
+    void* value3 = apArg1->pCombatController;
     apArg1->m0 = CombatTargetSelector_vftable;
     if (value3 != 0)
     {
@@ -3341,8 +3341,8 @@ public:
     uint32_t unk24;
 };
 
-struct SelectorTimes {
-    SelectorTimes() : lastTime(-FLT_MAX), nextTime(-FLT_MAX) {}
+struct AITimer {
+    AITimer() : lastTime(-FLT_MAX), nextTime(-FLT_MAX) {}
 
     float lastTime;
     float nextTime;
@@ -3354,7 +3354,7 @@ public:
     CombatTargetSelectorRandom() : minInterval(0.1f), chance(0.5f) {}
     virtual ~CombatTargetSelectorRandom();
 
-    SelectorTimes times;
+    AITimer times;
     float minInterval;
     float chance;
 };
@@ -3393,8 +3393,8 @@ public:
     uint32_t refCount;
 };
 
-struct FloatRange {
-    __forceinline FloatRange() : minimum(-3.402823466e+38f), maximum(-3.402823466e+38f) {}
+struct AITimer {
+    __forceinline AITimer() : minimum(-3.402823466e+38f), maximum(-3.402823466e+38f) {}
 
     float minimum;
     float maximum;
@@ -3416,7 +3416,7 @@ public:
     __forceinline CombatTargetSelectorStandard() {}
     virtual ~CombatTargetSelectorStandard();
 
-    FloatRange range;
+    AITimer range;
 };
 
 // Allocates a new CombatTargetSelectorStandard.
@@ -3578,39 +3578,39 @@ uint32_t CombatTargetSelectorStandard_GetClassType() {
 
 // @f4 0x1410a6130
 namespace ns_CombatGroup_GetMemberTotalHealth {
-struct Object;
+struct CombatGroup;
 
-struct Object
+struct CombatGroup
 {
 	char pad00[0x80];
-	float f80;
+	float fMemberTotalHealth;
 };
 
 void CombatGroup_UpdateCombatStrength();
 
-float CombatGroup_GetMemberTotalHealth(Object* apThis)
+float CombatGroup_GetMemberTotalHealth(CombatGroup* apThis)
 {
 	CombatGroup_UpdateCombatStrength();
-	return apThis->f80;
+	return apThis->fMemberTotalHealth;
 }
 }   // namespace ns_CombatGroup_GetMemberTotalHealth
 
 // @f4 0x1410a6150
 namespace ns_CombatGroup_GetTargetWeightedDPS {
-struct Object;
+struct CombatGroup;
 
-struct Object
+struct CombatGroup
 {
 	char pad00[0x90];
-	float f90;
+	float fTargetWeightedDPS;
 };
 
 void CombatGroup_UpdateCombatStrength();
 
-float CombatGroup_GetTargetWeightedDPS(Object* apThis)
+float CombatGroup_GetTargetWeightedDPS(CombatGroup* apThis)
 {
 	CombatGroup_UpdateCombatStrength();
-	return apThis->f90;
+	return apThis->fTargetWeightedDPS;
 }
 }   // namespace ns_CombatGroup_GetTargetWeightedDPS
 

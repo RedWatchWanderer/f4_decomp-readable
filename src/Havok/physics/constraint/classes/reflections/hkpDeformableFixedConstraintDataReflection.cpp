@@ -67,9 +67,9 @@ void* getVtablehkpDeformableFixedConstraintData()
 
 // @f4 0x141df1f30
 namespace ns_hkpDeformableFixedConstraintData_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkpDeformableFixedConstraintData;
 
-struct Object
+struct hkpDeformableFixedConstraintData
 {
     void* m0; // +0x0
 };
@@ -77,7 +77,7 @@ struct Object
 extern unsigned char hkpDeformableFixedConstraintData_vftable[];
 void hkpConstraintData_ctor(void*);
 
-void* hkpDeformableFixedConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkpDeformableFixedConstraintData_ctor_hkFinishLoadedObjectFlag(hkpDeformableFixedConstraintData* apArg1)
 {
     hkpConstraintData_ctor(apArg1);
     apArg1->m0 = hkpDeformableFixedConstraintData_vftable;

@@ -98,17 +98,17 @@ void hknpNarrowPhaseTask_ThreadOutput_clear(int64_t self,int64_t threadContext,i
 
 // @f4 0x1418fb1d0
 namespace ns_hknpNarrowPhaseTask_getName {
-struct Object
+struct hknpNarrowPhaseTask
 {
     uint8_t unk00[0xc0];
-    int mode;
+    int m_inputType;
 };
 
 void hkStringBuf_operator_assign_char(void* target, const char* name);
 
-void hknpNarrowPhaseTask_getName(Object* self, void* target)
+void hknpNarrowPhaseTask_getName(hknpNarrowPhaseTask* self, void* target)
 {
-    const char* name = self->mode == 1 ? "Collide Existing Pairs" : "Collide New Pairs";
+    const char* name = self->m_inputType == 1 ? "Collide Existing Pairs" : "Collide New Pairs";
     hkStringBuf_operator_assign_char(target, name);
 }
 }   // namespace ns_hknpNarrowPhaseTask_getName
@@ -170,13 +170,13 @@ namespace ns_hkAlgorithm_quickSort_hknpNarrowPhaseTask_ExistingPairsSubTask {
 // addr: 0x1418fb330
 // src: reasoned name
 
-struct SubTask
+struct ExistingPairsSubTask
 {
 };
 
-extern "C" void hkAlgorithm_quickSortRecursive_hknpNarrowPhaseTask(SubTask* arr, int low, int high, Less comp);
+extern "C" void hkAlgorithm_quickSortRecursive_hknpNarrowPhaseTask(ExistingPairsSubTask* arr, int low, int high, Less comp);
 
-void hkAlgorithm_quickSort_hknpNarrowPhaseTask_ExistingPairsSubTask(SubTask* arr, int size)
+void hkAlgorithm_quickSort_hknpNarrowPhaseTask_ExistingPairsSubTask(ExistingPairsSubTask* arr, int size)
 {
     Less comp = {};
     if (size > 1)
@@ -322,52 +322,52 @@ ThreadOutput* ThreadOutput::hknpNarrowPhaseTask_ThreadOutput_ctor()
 
 // @f4 0x1418fb5d0
 namespace ns_hknpNarrowPhaseWriters_ctor {
-struct Object;
+struct hknpNarrowPhaseWriters;
 
-struct Object
+struct hknpNarrowPhaseWriters
 {
-    void* m0; // +0x0
+    void* m_cacheWriter_m_blockStream; // +0x0
     uint8_t pad8[0x20];
-    void* m28; // +0x28
+    void* m_childCacheWriter_m_blockStream; // +0x28
     uint8_t pad30[0x20];
-    void* m50; // +0x50
+    void* m_inactiveCacheWriter_m_blockStream; // +0x50
     uint8_t pad58[0x20];
-    void* m78; // +0x78
+    void* m_inactiveChildCacheWriter_m_blockStream; // +0x78
     uint8_t pad80[0x20];
-    void* ma0; // +0xa0
+    void* m_movingJacobianWriter_m_blockStream; // +0xa0
     uint8_t pada8[0x20];
-    void* mc8; // +0xc8
-    void* md0; // +0xd0
+    void* m_movingJacobianWriter_m_solveStateInfo; // +0xc8
+    void* m_fixedJacobianWriter_m_blockStream; // +0xd0
     uint8_t padd8[0x20];
-    void* mf8; // +0xf8
-    void* m100; // +0x100
+    void* m_fixedJacobianWriter_m_solveStateInfo; // +0xf8
+    void* m_activePairWriter_m_blockStream; // +0x100
     uint8_t pad108[0x20];
-    void* m128; // +0x128
+    void* m_crossGridCacheWriter_m_blockStream; // +0x128
     uint8_t pad130[0x20];
-    void* m150; // +0x150
+    void* m_crossGridChildCacheWriter_m_blockStream; // +0x150
     uint8_t pad158[0x20];
-    void* m178; // +0x178
+    void* m_crossGridJacobianWriter_m_blockStream; // +0x178
     uint8_t pad180[0x20];
-    void* m1a0; // +0x1a0
+    void* m_crossGridJacobianWriter_m_solveStateInfo; // +0x1a0
 };
 
-void hknpNarrowPhaseWriters_init(Object*, void*, void*, void*, int);
+void hknpNarrowPhaseWriters_init(hknpNarrowPhaseWriters*, void*, void*, void*, int);
 
-void* hknpNarrowPhaseWriters_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5)
+void* hknpNarrowPhaseWriters_ctor(hknpNarrowPhaseWriters* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5)
 {
-    apArg1->m0 = 0;
-    apArg1->m28 = 0;
-    apArg1->m50 = 0;
-    apArg1->m78 = 0;
-    apArg1->ma0 = 0;
-    apArg1->mc8 = 0;
-    apArg1->md0 = 0;
-    apArg1->mf8 = 0;
-    apArg1->m100 = 0;
-    apArg1->m128 = 0;
-    apArg1->m150 = 0;
-    apArg1->m178 = 0;
-    apArg1->m1a0 = 0;
+    apArg1->m_cacheWriter_m_blockStream = 0;
+    apArg1->m_childCacheWriter_m_blockStream = 0;
+    apArg1->m_inactiveCacheWriter_m_blockStream = 0;
+    apArg1->m_inactiveChildCacheWriter_m_blockStream = 0;
+    apArg1->m_movingJacobianWriter_m_blockStream = 0;
+    apArg1->m_movingJacobianWriter_m_solveStateInfo = 0;
+    apArg1->m_fixedJacobianWriter_m_blockStream = 0;
+    apArg1->m_fixedJacobianWriter_m_solveStateInfo = 0;
+    apArg1->m_activePairWriter_m_blockStream = 0;
+    apArg1->m_crossGridCacheWriter_m_blockStream = 0;
+    apArg1->m_crossGridChildCacheWriter_m_blockStream = 0;
+    apArg1->m_crossGridJacobianWriter_m_blockStream = 0;
+    apArg1->m_crossGridJacobianWriter_m_solveStateInfo = 0;
     hknpNarrowPhaseWriters_init(apArg1, apArg2, apArg3, apArg4, apArg5);
     return apArg1;
 }
@@ -760,20 +760,20 @@ void hknpSimulationThreadContext::endCommandsManual(hkBlockStreamBase::LinkedRan
 
 // @f4 0x1418fbc80
 namespace ns_hknpNarrowPhaseWriters_init {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct hknpSimulationThreadContext;
+struct hknpNarrowPhaseWriters;
+struct ThreadData;
+struct ThreadOutput;
 
-struct Object
+struct hknpSimulationThreadContext
 {
     uint8_t pad0[0x270];
-    void* m270; // +0x270
-    void* m278; // +0x278
-    void* m280; // +0x280
+    void* m_tempAllocator; // +0x270
+    void* m_heapAllocator; // +0x278
+    void* m_jacobianAllocator; // +0x280
 };
 
-struct Object2
+struct hknpNarrowPhaseWriters
 {
     uint8_t pad0[0x28];
     unsigned char m28; // +0x28
@@ -795,7 +795,7 @@ struct Object2
     unsigned char m178; // +0x178
 };
 
-struct Object3
+struct ThreadData
 {
     uint8_t pad0[0x100];
     unsigned char m100; // +0x100
@@ -803,7 +803,7 @@ struct Object3
     unsigned char m200; // +0x200
 };
 
-struct Object4
+struct ThreadOutput
 {
     uint8_t pad0[0x100];
     unsigned char m100; // +0x100
@@ -821,20 +821,20 @@ struct Object4
 
 void* hkBlockStreamBase_Writer_setToEndOfStream(void*, void*, void*);
 
-void hknpNarrowPhaseWriters_init(Object2* apArg1, Object* apArg2, Object3* apArg3, Object4* apArg4, int apArg5)
+void hknpNarrowPhaseWriters_init(hknpNarrowPhaseWriters* apArg1, hknpSimulationThreadContext* apArg2, ThreadData* apArg3, ThreadOutput* apArg4, int apArg5)
 {
-    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m100, apArg2->m270, apArg3);
-    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->ma0, apArg2->m280, &apArg3->m100);
-    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->md0, apArg2->m280, &apArg3->m200);
-    hkBlockStreamBase_Writer_setToEndOfStream(apArg1, apArg2->m278, apArg4);
-    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m28, apArg2->m278, &apArg4->m100);
-    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m50, apArg2->m278, &apArg4->m200);
-    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m78, apArg2->m278, &apArg4->m300);
+    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m100, apArg2->m_tempAllocator, apArg3);
+    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->ma0, apArg2->m_jacobianAllocator, &apArg3->m100);
+    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->md0, apArg2->m_jacobianAllocator, &apArg3->m200);
+    hkBlockStreamBase_Writer_setToEndOfStream(apArg1, apArg2->m_heapAllocator, apArg4);
+    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m28, apArg2->m_heapAllocator, &apArg4->m100);
+    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m50, apArg2->m_heapAllocator, &apArg4->m200);
+    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m78, apArg2->m_heapAllocator, &apArg4->m300);
     if (apArg5 == 1)
     {
-        hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m178, apArg2->m280, &apArg4->m600);
-        hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m128, apArg2->m278, &apArg4->m400);
-        hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m150, apArg2->m278, &apArg4->m500);
+        hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m178, apArg2->m_jacobianAllocator, &apArg4->m600);
+        hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m128, apArg2->m_heapAllocator, &apArg4->m400);
+        hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m150, apArg2->m_heapAllocator, &apArg4->m500);
     }
 }
 }   // namespace ns_hknpNarrowPhaseWriters_init

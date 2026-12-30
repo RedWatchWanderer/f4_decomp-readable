@@ -153,9 +153,9 @@ hkbCharacterData::hkbCharacterData(hkFinishLoadedObjectFlag flag)
 
 // @f4 0x14198de10
 namespace ns_hkbCharacterControllerSetup_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbCharacterControllerSetup;
 
-struct Object
+struct hkbCharacterControllerSetup
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -163,7 +163,7 @@ struct Object
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkbCharacterControllerSetup_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkbCharacterControllerSetup_ctor_hkFinishLoadedObjectFlag(hkbCharacterControllerSetup* apArg1)
 {
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m10);
     return apArg1;
@@ -187,9 +187,9 @@ uint32_t * hkbCharacterControllerSetup_ctor_hkbCharacterData(uint32_t *self)
 
 // @f4 0x14198de70
 namespace ns_hkbRigidBodySetup_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbRigidBodySetup;
 
-struct Object
+struct hkbRigidBodySetup
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -197,7 +197,7 @@ struct Object
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkbRigidBodySetup_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkbRigidBodySetup_ctor_hkFinishLoadedObjectFlag(hkbRigidBodySetup* apArg1)
 {
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m10);
     return apArg1;
@@ -220,9 +220,9 @@ uint32_t * hkbRigidBodySetup_ctor_hkbCharacterData(uint32_t *self)
 
 // @f4 0x14198dee0
 namespace ns_hkbShapeSetup_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbShapeSetup;
 
-struct Object
+struct hkbShapeSetup
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -230,7 +230,7 @@ struct Object
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkbShapeSetup_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkbShapeSetup_ctor_hkFinishLoadedObjectFlag(hkbShapeSetup* apArg1)
 {
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m8);
     return apArg1;
@@ -239,25 +239,25 @@ void* hkbShapeSetup_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 
 // @f4 0x14198df00
 namespace ns_hkbShapeSetup_ctor_hkbCharacterData {
-struct Object;
+struct hkbShapeSetup;
 
-struct Object
+struct hkbShapeSetup
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int m_capsuleHeight; // +0x0
+    int m_capsuleRadius; // +0x4
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
+    unsigned char m_type; // +0x10
 };
 
 void hkStringPtr_ctor(void*);
 
-void* hkbShapeSetup_ctor_hkbCharacterData(Object* apArg1)
+void* hkbShapeSetup_ctor_hkbCharacterData(hkbShapeSetup* apArg1)
 {
-    apArg1->m0 = 0x3fd9999a;
-    apArg1->m4 = 0x3ecccccd;
+    apArg1->m_capsuleHeight = 0x3fd9999a;
+    apArg1->m_capsuleRadius = 0x3ecccccd;
     hkStringPtr_ctor(&apArg1->m8);
-    apArg1->m10 = 0;
+    apArg1->m_type = 0;
     return apArg1;
 }
 }   // namespace ns_hkbShapeSetup_ctor_hkbCharacterData

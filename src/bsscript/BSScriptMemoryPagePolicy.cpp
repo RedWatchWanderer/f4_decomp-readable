@@ -94,17 +94,17 @@ int BSScript_SimpleAllocMemoryPagePolicy_MaximumPageSize(int* block)
 
 // @f4 0x14271d340
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_MaximumStackDepth {
-struct Obj
+struct SimpleAllocMemoryPagePolicy
 {
     void* unk00;
     void* unk08;
-    int unk10;
-    int value14;
+    int uiMaxAllocatedMemoryC;
+    int MaxStackDepthC;
 };
 
-int BSScript_SimpleAllocMemoryPagePolicy_MaximumStackDepth(const Obj* self)
+int BSScript_SimpleAllocMemoryPagePolicy_MaximumStackDepth(const SimpleAllocMemoryPagePolicy* self)
 {
-    return self->value14;
+    return self->MaxStackDepthC;
 }
 }   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_MaximumStackDepth
 
@@ -176,23 +176,23 @@ struct BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Block
 };
 
 // Reasoned: a pool that tracks the bytes it has handed out (lock at 0x1c, total at 0x24).
-struct BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Pool
+struct SimpleAllocMemoryPagePolicy
 {
     void BSScript_SimpleAllocMemoryPagePolicy_DisposePage(BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Block** block);
 
     uint8_t    unk00[0x1c];
     BSSpinLock lock;      // 0x1c
-    uint32_t   allocated; // 0x24
+    uint32_t   uiCurrentMemorySize; // 0x24
 };
 
 // Returns a block to the pool: subtracts its size, clears it and frees it.
-void BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Pool::BSScript_SimpleAllocMemoryPagePolicy_DisposePage(BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Block** block)
+void SimpleAllocMemoryPagePolicy::BSScript_SimpleAllocMemoryPagePolicy_DisposePage(BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Block** block)
 {
     MemoryContextScope context(0x12);
     if (*block)
     {
         Locker locker(&lock);
-        allocated -= (*block)->size;
+        uiCurrentMemorySize -= (*block)->size;
         if (*block)
             (*block)->size = 0;
         BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Block* freed = *block;

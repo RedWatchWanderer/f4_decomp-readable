@@ -29,7 +29,7 @@ namespace ns_BSScript_BoundScript_SimpleValue_ctor_TypeInfo {
 extern "C" void* BSFixedString_QEmptyString();
 extern "C" void BSFixedString_ctor_2(void* self, void* ptr);
 
-struct Cls {
+struct SimpleValue {
     uint16_t unk00;
     uint16_t unk02;
     uint32_t unk04;
@@ -37,7 +37,7 @@ struct Cls {
     void* unk10;
 };
 
-extern "C" Cls* BSScript_BoundScript_SimpleValue_ctor_TypeInfo(Cls* self, uint32_t mode)
+extern "C" SimpleValue* BSScript_BoundScript_SimpleValue_ctor_TypeInfo(SimpleValue* self, uint32_t mode)
 {
     self->unk00 = static_cast<uint16_t>(mode);
     self->unk02 = 1;
@@ -108,13 +108,13 @@ void* BSScript_BoundScript_SimpleValue_operator_assign(void* apArg1, void* apArg
 
 // @f4 0x1426fd680
 namespace ns_BSScript_BoundScript_SimpleValue_FromNone {
-struct Object {
+struct SimpleValue {
     uint16_t kind;  // 00
 };
-void BSScript_BoundScript_SimpleValue_DestructValue(Object* object);
+void BSScript_BoundScript_SimpleValue_DestructValue(SimpleValue* object);
 
 // Releases the contents (BSScript_BoundScript_SimpleValue_DestructValue) and resets the kind to 0.
-void BSScript_BoundScript_SimpleValue_FromNone(Object* object)
+void BSScript_BoundScript_SimpleValue_FromNone(SimpleValue* object)
 {
     BSScript_BoundScript_SimpleValue_DestructValue(object);
     object->kind = 0;
@@ -127,15 +127,15 @@ extern "C" {
     void BSScript_BoundScript_SimpleValue_DestructValue(void* self, void* arg);
 }
 
-struct TargetObject {
+struct SimpleValue {
     uint16_t flags;
     uint8_t unk02[6];
     void* volatile unk08;
 };
 
-void BSScript_BoundScript_SimpleValue_FromObjectHandle(TargetObject* self, void* arg_rdx) {
+void BSScript_BoundScript_SimpleValue_FromObjectHandle(SimpleValue* self, void* arg_rdx) {
     void* rdi = arg_rdx;
-    TargetObject* rbx = self;
+    SimpleValue* rbx = self;
 
     BSScript_BoundScript_SimpleValue_DestructValue(rbx, rdi);
 
@@ -180,9 +180,9 @@ void BSScript::Variable::BSScript_BoundScript_SimpleValue_FromInt(int32_t newVal
 
 // @f4 0x1426fd710
 namespace ns_BSScript_BoundScript_SimpleValue_FromFloat {
-struct Object;
+struct SimpleValue;
 
-struct Object
+struct SimpleValue
 {
 	unsigned short u0;
 	char pad02[0x6];
@@ -191,7 +191,7 @@ struct Object
 
 void BSScript_BoundScript_SimpleValue_DestructValue();
 
-void BSScript_BoundScript_SimpleValue_FromFloat(Object* apThis, float afArg1)
+void BSScript_BoundScript_SimpleValue_FromFloat(SimpleValue* apThis, float afArg1)
 {
 	BSScript_BoundScript_SimpleValue_DestructValue();
 	apThis->f8 = afArg1;
@@ -244,16 +244,16 @@ namespace ns_BSScript_BoundScript_SimpleValue_FromBool {
 // offset 8. Only the fields written are modelled; the shared
 // headers do not define the enclosing class yet.
 
-struct TaggedObject
+struct SimpleValue
 {
     unsigned short tag;
     char reserved[6];
     unsigned char flagByte;
 };
 
-void BSScript_BoundScript_SimpleValue_DestructValue(TaggedObject* object);
+void BSScript_BoundScript_SimpleValue_DestructValue(SimpleValue* object);
 
-void BSScript_BoundScript_SimpleValue_FromBool(TaggedObject* object, unsigned char flag)
+void BSScript_BoundScript_SimpleValue_FromBool(SimpleValue* object, unsigned char flag)
 {
     BSScript_BoundScript_SimpleValue_DestructValue(object);
     object->tag = 5;
@@ -263,14 +263,14 @@ void BSScript_BoundScript_SimpleValue_FromBool(TaggedObject* object, unsigned ch
 
 // @f4 0x1426fdc30
 namespace ns_BSScript_BoundScript_SimpleValue_AsObjectHandle {
-struct Variant {
+struct SimpleValue {
     uint16_t type;  // 00
     char pad02[6];
     void* value;    // 08
 };
 
 // The pointer when the variant holds type 1, otherwise null.
-void BSScript_BoundScript_SimpleValue_AsObjectHandle(const Variant* variant, void** result)
+void BSScript_BoundScript_SimpleValue_AsObjectHandle(const SimpleValue* variant, void** result)
 {
     if (variant->type == 1) {
         *result = variant->value;
@@ -282,14 +282,14 @@ void BSScript_BoundScript_SimpleValue_AsObjectHandle(const Variant* variant, voi
 
 // @f4 0x1426fdc50
 namespace ns_BSScript_BoundScript_SimpleValue_AsInt {
-struct Variant {
+struct SimpleValue {
     uint16_t type;   // 00
     char pad02[6];
     uint32_t value;  // 08
 };
 
 // The value when the variant holds type 3, otherwise 0.
-void BSScript_BoundScript_SimpleValue_AsInt(const Variant* variant, uint32_t* result)
+void BSScript_BoundScript_SimpleValue_AsInt(const SimpleValue* variant, uint32_t* result)
 {
     if (variant->type == 3) {
         *result = variant->value;
@@ -325,7 +325,7 @@ extern void atexit_atonexit(char*);
 extern void* BSFixedString_operator_assign(void*, void*);
 
 // Stand-in for the cache owner (Q5 flagged until include/ has the class).
-class Cache {
+class SimpleValue {
 public:
     uint16_t w00;      // +0x00
     uint16_t unk02;    // +0x02
@@ -335,7 +335,7 @@ public:
     void* BSScript_BoundScript_SimpleValue_AsString(void* a2);
 };
 
-void* Cache::BSScript_BoundScript_SimpleValue_AsString(void* self)
+void* SimpleValue::BSScript_BoundScript_SimpleValue_AsString(void* self)
 {
     void* p;
     if (w00 == 2) {
@@ -355,14 +355,14 @@ void* Cache::BSScript_BoundScript_SimpleValue_AsString(void* self)
 
 // @f4 0x1426fdd00
 namespace ns_BSScript_BoundScript_SimpleValue_AsBool {
-struct Variant {
+struct SimpleValue {
     uint16_t type;  // 00
     char pad02[6];
     bool value;     // 08
 };
 
 // True when the variant holds type 5 with a set flag.
-void BSScript_BoundScript_SimpleValue_AsBool(const Variant* variant, bool* result)
+void BSScript_BoundScript_SimpleValue_AsBool(const SimpleValue* variant, bool* result)
 {
     if (variant->type == 5 && variant->value) {
         *result = true;
@@ -1076,26 +1076,26 @@ EntryList* BSScript_BoundScript_ctor(EntryList* self, const void* source, uint32
 
 // @f4 0x1426ff5d0
 namespace ns_BSScript_MergedBoundScript_GetType {
-struct TargetObject
+struct MergedBoundScript
 {
-    void* vtable;
-    void* unk08;
+    void* pkChildScript;
+    void* pkParentScript;
 };
 
 extern "C" void* BSFixedString_QEmptyString(void* self);
 
-extern "C" void* BSScript_MergedBoundScript_GetType(TargetObject* self)
+extern "C" void* BSScript_MergedBoundScript_GetType(MergedBoundScript* self)
 {
-    void* vtable = self->vtable;
+    void* vtable = self->pkChildScript;
 
     if (vtable != nullptr)
     {
         return (void*)((uintptr_t)vtable + 8);
     }
 
-    if (self->unk08 != nullptr)
+    if (self->pkParentScript != nullptr)
     {
-        return (void*)((uintptr_t)self->unk08 + 8);
+        return (void*)((uintptr_t)self->pkParentScript + 8);
     }
 
     return BSFixedString_QEmptyString(self);
@@ -1104,27 +1104,27 @@ extern "C" void* BSScript_MergedBoundScript_GetType(TargetObject* self)
 
 // @f4 0x1426ff600
 namespace ns_BSScript_MergedBoundScript_GetDiffType {
-struct Entry
+struct BoundScript
 {
     uint8_t unknown000[0x10];
     uint32_t flags;
 };
 
-struct Container
+struct MergedBoundScript
 {
-    Entry* first;
-    Entry* second;
+    BoundScript* pkChildScript;
+    BoundScript* pkParentScript;
 };
 
-int32_t BSScript_MergedBoundScript_GetDiffType(Container* object)
+int32_t BSScript_MergedBoundScript_GetDiffType(MergedBoundScript* object)
 {
-    Entry* first = object->first;
+    BoundScript* first = object->pkChildScript;
     int32_t result = 3;
-    if (first != NULL && object->second != NULL)
+    if (first != NULL && object->pkParentScript != NULL)
     {
         return (int32_t)(first->flags << 29) >> 29;
     }
-    Entry* second = object->second;
+    BoundScript* second = object->pkParentScript;
     if (second != NULL)
     {
         if ((second->flags & 7) != result)
@@ -1141,16 +1141,16 @@ int32_t BSScript_MergedBoundScript_GetDiffType(Container* object)
 
 // @f4 0x1426ff660
 namespace ns_BSScript_MergedBoundScript_GetProperties {
-struct Object {
-    void* first;   // 00
-    void* second;  // 08
+struct MergedBoundScript {
+    void* pkChildScript;   // 00
+    void* pkParentScript;  // 08
 };
 void BSScript_MergeScripts(void* first, void* second, void* argument);
 
 // Calls BSScript_MergeScripts with the object's two pointers and the argument.
-void BSScript_MergedBoundScript_GetProperties(Object* object, void* argument)
+void BSScript_MergedBoundScript_GetProperties(MergedBoundScript* object, void* argument)
 {
-    BSScript_MergeScripts(object->first, object->second, argument);
+    BSScript_MergeScripts(object->pkChildScript, object->pkParentScript, argument);
 }
 }   // namespace ns_BSScript_MergedBoundScript_GetProperties
 
@@ -1560,34 +1560,34 @@ public:
 
 void BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(void* dst, const void* src) throw();
 
-struct Value
+struct SimpleValue
 {
     char data[0x18];
 };
 
-struct Entry
+struct PropertySetting
 {
-    Entry(const Entry& other) throw() : name(other.name)
+    PropertySetting(const PropertySetting& other) throw() : name(other.name)
     {
         BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(&value, &other.value);
     }
 
     BSFixedString name;     // 0x00
-    Value value;  // 0x08
+    SimpleValue value;  // 0x08
 };
 
 struct EntryArray
 {
     void* unknown00;
-    Entry* data;  // 0x08
+    PropertySetting* data;  // 0x08
 };
 
-void BSTArray_ConstructItems_BoundScript(EntryArray* array, uint32_t index, uint32_t count, const Entry* source)
+void BSTArray_ConstructItems_BoundScript(EntryArray* array, uint32_t index, uint32_t count, const PropertySetting* source)
 {
-    Entry* dest = array->data + index;
+    PropertySetting* dest = array->data + index;
     for (uint32_t i = 0; i < count; ++i)
     {
-        new (dest) Entry(*source);
+        new (dest) PropertySetting(*source);
         ++dest;
     }
 }
@@ -1927,15 +1927,15 @@ void* BSTBTreePolicy_EntryAccum_ctor_BSFixedString_BSTScrapSet(void* apArg1)
 
 // @f4 0x1427009f0
 namespace ns_BSScript_BoundScript_PropertySetting_ctor_BSScriptBoundScript {
-struct Object {
+struct PropertySetting {
     char head[8];
     char value[1];  // 08
 };
-void BSFixedString_ctor_2(Object* object);
+void BSFixedString_ctor_2(PropertySetting* object);
 void BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(void* value, void* source);
 
 // Copy-constructs the object: its head through BSFixedString_ctor_2, its value at +8 through BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript.
-Object* BSScript_BoundScript_PropertySetting_ctor(Object* object, Object* other)
+PropertySetting* BSScript_BoundScript_PropertySetting_ctor(PropertySetting* object, PropertySetting* other)
 {
     BSFixedString_ctor_2(object);
     BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(object->value, other->value);
@@ -1976,15 +1976,15 @@ Entry::Entry()
 
 // @f4 0x142700a50
 namespace ns_BSScript_StructElement_ctor_BSFixedString {
-struct Object {
+struct StructElement {
     char head[8];
     char value[1];  // 08
 };
-void BSFixedString_ctor_2(Object* object);
+void BSFixedString_ctor_2(StructElement* object);
 void BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(void* value, void* source);
 
 // Constructs the object (BSFixedString_ctor_2) with its value at +8 built from the source.
-Object* BSScript_StructElement_ctor_BSFixedString(Object* object, void* unused, void* source)
+StructElement* BSScript_StructElement_ctor_BSFixedString(StructElement* object, void* unused, void* source)
 {
     BSFixedString_ctor_2(object);
     BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(object->value, source);
@@ -1994,7 +1994,7 @@ Object* BSScript_StructElement_ctor_BSFixedString(Object* object, void* unused, 
 
 // @f4 0x142700a80
 namespace ns_BSScript_StructElement_ctor_BSScriptBoundScript {
-struct Object
+struct StructElement
 {
     uint8_t unknown000[0x8];
     uint16_t unknown008;
@@ -2004,9 +2004,9 @@ struct Object
     void* unknown018;
 };
 
-void BSFixedString_ctor(Object* object);
+void BSFixedString_ctor(StructElement* object);
 
-Object* BSScript_StructElement_ctor_BSScriptBoundScript(Object* object)
+StructElement* BSScript_StructElement_ctor_BSScriptBoundScript(StructElement* object)
 {
     BSFixedString_ctor(object);
     object->unknown008 = 0;
@@ -2155,7 +2155,7 @@ void BSFixedString_dtor(FixedString* string);
 void BSScript_BoundScript_SimpleValue_DestructValue(void* member);
 
 // A named entry: the name, then its data.
-struct NamedEntry {
+struct PropertySetting {
     FixedString name;  // 00
     char data[8];               // 08
 
@@ -2163,7 +2163,7 @@ struct NamedEntry {
 };
 
 // Destructor: destroy the data, then the name.
-void NamedEntry::BSScript_BoundScript_PropertySetting_dtor()
+void PropertySetting::BSScript_BoundScript_PropertySetting_dtor()
 {
     BSScript_BoundScript_SimpleValue_DestructValue(data);
     BSFixedString_dtor(&name);
@@ -2178,7 +2178,7 @@ void BSFixedString_dtor(FixedString* string);
 void BSScript_BoundScript_SimpleValue_DestructValue(void* member);
 
 // A named entry: the name, then its data.
-struct NamedEntry {
+struct StructElement {
     FixedString name;  // 00
     char data[8];               // 08
 
@@ -2186,7 +2186,7 @@ struct NamedEntry {
 };
 
 // Destructor: destroy the data, then the name.
-void NamedEntry::BSScript_StructElement_dtor()
+void StructElement::BSScript_StructElement_dtor()
 {
     BSScript_BoundScript_SimpleValue_DestructValue(data);
     BSFixedString_dtor(&name);
@@ -2425,9 +2425,9 @@ struct StringSlot {
     void* unk00;
 };
 
-struct Element {
-    StringSlot unk00;
-    StringSlot unk08;
+struct StructElement {
+    StringSlot sName;
+    StringSlot Value;
     uint64_t unk10;
     uint64_t unk18;
 };
@@ -2452,24 +2452,24 @@ static inline void releaseBlock(void* block)
     MemoryManager_Deallocate((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), block, 0);
 }
 
-void* BSScript_StructElement_vector_deleting_dtor(Element* data, int flags)
+void* BSScript_StructElement_vector_deleting_dtor(StructElement* data, int flags)
 {
     if (flags & 2)
     {
         int32_t remaining = reinterpret_cast<const CountHeader*>(data)[-1].count;
-        Element* end = data + remaining;
+        StructElement* end = data + remaining;
         while (--remaining >= 0)
         {
             --end;
-            BSScript_BoundScript_SimpleValue_DestructValue(&end->unk08);
-            BSFixedString_dtor((Scratch*)&end->unk00);
+            BSScript_BoundScript_SimpleValue_DestructValue(&end->Value);
+            BSFixedString_dtor((Scratch*)&end->sName);
         }
         if (flags & 1)
             releaseBlock(reinterpret_cast<CountHeader*>(data) - 1);
         return reinterpret_cast<CountHeader*>(data) - 1;
     }
-    BSScript_BoundScript_SimpleValue_DestructValue(&data->unk08);
-    BSFixedString_dtor((Scratch*)&data->unk00);
+    BSScript_BoundScript_SimpleValue_DestructValue(&data->Value);
+    BSFixedString_dtor((Scratch*)&data->sName);
     if (flags & 1)
         releaseBlock(data);
     return data;

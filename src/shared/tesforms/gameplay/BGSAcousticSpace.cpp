@@ -35,22 +35,22 @@ struct TemplateItemAllocation {
     uint32_t capacity;
 };
 
-struct TemplateItems {
+struct Items {
     const void* dispatch;
-    TemplateItemAllocation storage;
-    uint32_t size;
+    TemplateItemAllocation ItemA;
+    uint32_t ItemA_iSize;
 };
 
-struct PreviewTransform {
+struct BGSPreviewTransform {
     const void* dispatch;
-    BGSTransform* transform;
+    BGSTransform* pTransform;
 };
 
 struct TESBoundObject : FormHeader {
     int16_t boundMin[3];
     int16_t boundMax[3];
-    TemplateItems objectTemplate;
-    PreviewTransform previewTransform;
+    Items objectTemplate;
+    BGSPreviewTransform previewTransform;
     const void* soundTagDispatch;
 };
 
@@ -948,76 +948,76 @@ void BGSAcousticSpace_SetIsInterior(Obj* self, unsigned char v) { self->m_value 
 
 // @f4 0x14049f2f0
 namespace ns_BGSAcousticSpace_SetLoopingSound {
-struct UnkObject {
+struct BGSAcousticSpace {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    void* unk68;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
+    void* pLoopingSound;
 };
 
-void BGSAcousticSpace_SetLoopingSound(UnkObject* self, void* value) {
-    self->unk68 = value;
+void BGSAcousticSpace_SetLoopingSound(BGSAcousticSpace* self, void* value) {
+    self->pLoopingSound = value;
 }
 }   // namespace ns_BGSAcousticSpace_SetLoopingSound
 
 // @f4 0x14049f300
 namespace ns_BGSAcousticSpace_SetRegion {
-struct UnkObject {
+struct BGSAcousticSpace {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
+    uint64_t pLoopingSound;
+    void* pSoundRegion;
 };
 
-void BGSAcousticSpace_SetRegion(UnkObject* self, void* value) {
-    self->unk70 = value;
+void BGSAcousticSpace_SetRegion(BGSAcousticSpace* self, void* value) {
+    self->pSoundRegion = value;
 }
 }   // namespace ns_BGSAcousticSpace_SetRegion
 
 // @f4 0x14049f310
 namespace ns_BGSAcousticSpace_SetReverbType {
-struct UnkObject {
+struct BGSAcousticSpace {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
+    uint64_t pLoopingSound;
+    uint64_t pSoundRegion;
+    void* pReverbType;
 };
 
-void BGSAcousticSpace_SetReverbType(UnkObject* self, void* value) {
-    self->unk78 = value;
+void BGSAcousticSpace_SetReverbType(BGSAcousticSpace* self, void* value) {
+    self->pReverbType = value;
 }
 }   // namespace ns_BGSAcousticSpace_SetReverbType
 

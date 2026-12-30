@@ -513,18 +513,18 @@ BSAsyncRequestBase::BSAsyncRequestBase(BSAsyncRequestBase&& other)
 
 // @f4 0x1425e66d0
 namespace ns_BSPlatform_BSUploadRequest_dtor {
-struct Object;
-class Type1_60;
+struct BSUploadRequest;
+class BSStorage;
 
-struct Object
+struct BSUploadRequest
 {
 	char pad00[0x60];
-	Type1_60* p60;
+	BSStorage* upSource;
 	char pad68[0x8];
-	unsigned __int64 u70;
+	unsigned __int64 upChunkBuffer;
 };
 
-class Type1_60
+class BSStorage
 {
 
 public:
@@ -534,17 +534,17 @@ public:
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
-void BSPlatform_BSAsyncRequest_dtor_BSModsManager(Object*);
+void BSPlatform_BSAsyncRequest_dtor_BSModsManager(BSUploadRequest*);
 
-void BSPlatform_BSUploadRequest_dtor(Object* apThis)
+void BSPlatform_BSUploadRequest_dtor(BSUploadRequest* apThis)
 {
-	unsigned __int64 u702 = apThis->u70;
+	unsigned __int64 u702 = apThis->upChunkBuffer;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u702, false);
-	Type1_60* p602 = apThis->p60;
+	BSStorage* p602 = apThis->upSource;
 	if (p602)
 	{
 	p602->V0(1);

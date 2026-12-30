@@ -57,27 +57,27 @@ struct FlagSet {
 };
 
 // The animation state block the flags and the lock live in.  src: reasoned name
-struct AnimationState {
+struct HUDFatigueWarning {
     uint8_t m_pad000[0x260];
-    FlagSet m_flags;        // 0x260
+    FlagSet ShowFatigueWarning_EventDataStruct;        // 0x260
     BSSpinLock m_lock;      // 0x264
 };
 
 // Applies the pending state change under the lock and restarts the timer.
 // src: reasoned name
-void HUDFatigueWarning_UpdateDisplayObject(AnimationState* self)
+void HUDFatigueWarning_UpdateDisplayObject(HUDFatigueWarning* self)
 {
     uint8_t saved[3];
     {
         ScopedLock guard(&self->m_lock);
         // The flag block is also written and read as plain bytes.
-        uint8_t* flags = (uint8_t*)&self->m_flags;
-        if (self->m_flags.m_bEnabled)
-            saved[0] = self->m_flags.m_bValue;
+        uint8_t* flags = (uint8_t*)&self->ShowFatigueWarning_EventDataStruct;
+        if (self->ShowFatigueWarning_EventDataStruct.m_bEnabled)
+            saved[0] = self->ShowFatigueWarning_EventDataStruct.m_bValue;
         saved[2] = flags[2];
         flags[2] = 0;
-        if (self->m_flags.m_bEnabled)
-            self->m_flags.m_bEnabled = 0;
+        if (self->ShowFatigueWarning_EventDataStruct.m_bEnabled)
+            self->ShowFatigueWarning_EventDataStruct.m_bEnabled = 0;
     }
 
     if (saved[2] != 0 && saved[0] != 0)

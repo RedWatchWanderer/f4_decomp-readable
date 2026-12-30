@@ -17,7 +17,7 @@ public:
     uint64_t m_userData;  // +0x10
 };
 
-struct hkVector4
+struct hkVector4f
 {
     void setZero() { m_quad = _mm_setzero_ps(); }
 
@@ -35,16 +35,16 @@ struct hkpSetLocalTranslationsConstraintAtom : public hkpConstraintAtom
 {
     hkpSetLocalTranslationsConstraintAtom() : hkpConstraintAtom(3) {}
 
-    hkVector4 m_translationA;  // +0x10
-    hkVector4 m_translationB;  // +0x20
+    hkVector4f m_translationA;  // +0x10
+    hkVector4f m_translationB;  // +0x20
 };
 
 struct hkpPulleyConstraintAtom : public hkpConstraintAtom
 {
     hkpPulleyConstraintAtom() : hkpConstraintAtom(0x14) {}
 
-    hkVector4 m_fixedPivotAinWorld;  // +0x10
-    hkVector4 m_fixedPivotBinWorld;  // +0x20
+    hkVector4f m_fixedPivotAinWorld;  // +0x10
+    hkVector4f m_fixedPivotBinWorld;  // +0x20
     float m_ropeLength;              // +0x30
     float m_leverageOnBodyB;         // +0x34
 };
@@ -136,9 +136,9 @@ void hkpPulleyConstraintData::getRuntimeInfo(hkBool wantRuntime, hkpConstraintDa
 
 // @f4 0x141930e90
 namespace ns_hkpPulleyConstraintData_Atoms_ctor {
-struct Object;
+struct Atoms;
 
-struct Object
+struct Atoms
 {
     unsigned short m0; // +0x0
     uint8_t pad2[0x2e];
@@ -146,7 +146,7 @@ struct Object
 };
 
 
-Object* hkpPulleyConstraintData_Atoms_ctor(Object* apArg1)
+Atoms* hkpPulleyConstraintData_Atoms_ctor(Atoms* apArg1)
 {
     apArg1->m0 = 3;
     apArg1->m30 = 0x14;
@@ -156,33 +156,33 @@ Object* hkpPulleyConstraintData_Atoms_ctor(Object* apArg1)
 
 // @f4 0x141930eb0
 namespace ns_hkpPulleyConstraintAtom_ctor {
-struct Object;
+struct hkpPulleyConstraintAtom;
 
-struct Object
+struct hkpPulleyConstraintAtom
 {
-    unsigned short m0; // +0x0
+    unsigned short m_type; // +0x0
 };
 
 
-Object* hkpPulleyConstraintAtom_ctor(Object* apArg1)
+hkpPulleyConstraintAtom* hkpPulleyConstraintAtom_ctor(hkpPulleyConstraintAtom* apArg1)
 {
-    apArg1->m0 = 0x14;
+    apArg1->m_type = 0x14;
     return apArg1;
 }
 }   // namespace ns_hkpPulleyConstraintAtom_ctor
 
 // @f4 0x141930ec0
 namespace ns_hkpPulleyConstraintData_dtor {
-struct Object;
+struct hkpPulleyConstraintData;
 
-struct Object
+struct hkpPulleyConstraintData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkpPulleyConstraintData_dtor(Object* apArg1)
+void* hkpPulleyConstraintData_dtor(hkpPulleyConstraintData* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

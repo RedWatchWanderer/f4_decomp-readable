@@ -47,7 +47,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
 
-struct Item
+struct TESRegionData
 {
     virtual void v00();
     virtual void v08();
@@ -57,10 +57,10 @@ struct Item
 
 struct Node
 {
-    Item* item;
+    TESRegionData* item;
     Node* next;
 
-    Node(Item* i) : item(i), next(0) {}
+    Node(TESRegionData* i) : item(i), next(0) {}
     static void* operator new(size_t size)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -69,28 +69,28 @@ struct Node
     }
 };
 
-struct Holder
+struct TESRegionDataList
 {
-    Item* current;
-    Node* history;
+    TESRegionData* m_item;
+    Node* m_pkNext;
 };
 
-void* TESRegionDataList_Find(Holder* self, uint32_t key);
+void* TESRegionDataList_Find(TESRegionDataList* self, uint32_t key);
 
-bool TESRegionDataList_Add(Holder* self, Item* item)
+bool TESRegionDataList_Add(TESRegionDataList* self, TESRegionData* item)
 {
     if (item)
     {
         uint32_t key = item->GetKey();
         if (!TESRegionDataList_Find(self, key))
         {
-            if (self->current)
+            if (self->m_item)
             {
-                Node* node = new Node(self->current);
-                node->next = self->history;
-                self->history = node;
+                Node* node = new Node(self->m_item);
+                node->next = self->m_pkNext;
+                self->m_pkNext = node;
             }
-            self->current = item;
+            self->m_item = item;
             return true;
         }
     }
@@ -100,7 +100,7 @@ bool TESRegionDataList_Add(Holder* self, Item* item)
 
 // @f4 0x14028d5f0
 namespace ns_TESRegionDataList_RemoveRDL_TESRegionData {
-struct Object
+struct TESRegionData
 {
     virtual void unk00(uint32_t flags) = 0;
     virtual void unk08() = 0;
@@ -110,18 +110,18 @@ struct Object
 
 struct Node
 {
-    Object* object;
+    TESRegionData* object;
     Node* next;
 };
 
-struct List : Node
+struct TESRegionDataList : Node
 {
-    uint8_t flag;
+    uint8_t bOwnsDataMemory;
 };
 
 extern "C" {
 
-Object* TESRegionDataList_Find(List* list, uint32_t id);
+TESRegionData* TESRegionDataList_Find(TESRegionDataList* list, uint32_t id);
 void BSSimpleList_TESRegionData_RemoveAll(Node* node, uint32_t a, uint32_t b);
 }
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -129,12 +129,12 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_Deallocate(void*,void*,bool);
 void MemoryManager_UpdateInitState(void*,int*);
 
-bool TESRegionDataList_RemoveRDL(List* list, Object* object)
+bool TESRegionDataList_RemoveRDL(TESRegionDataList* list, TESRegionData* object)
 {
     if (object == 0)
         return false;
 
-    Object* target = object;
+    TESRegionData* target = object;
     Node* it = list;
     if (list != 0)
     {
@@ -192,7 +192,7 @@ found:
         }
     }
 
-    if (list->flag != 0)
+    if (list->bOwnsDataMemory != 0)
         target->unk00(1);
     return true;
 }
@@ -293,25 +293,25 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* unk00;
-    void* unk08;
-    uint8_t unk10;
+struct TESRegionDataList {
+    void* m_item;
+    void* m_pkNext;
+    uint8_t bOwnsDataMemory;
 };
 
-extern "C" void TESRegionDataList_Clear(Cls* self)
+extern "C" void TESRegionDataList_Clear(TESRegionDataList* self)
 {
     if (BSSimpleList_TESRegionData_ItemsInList(self) == 0) {
         return;
     }
     for (;;) {
-        void* rdi = self->unk08;
-        void* rsi = self->unk00;
+        void* rdi = self->m_pkNext;
+        void* rsi = self->m_item;
         if (rdi != nullptr) {
             void* rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdi) + 8);
-            self->unk08 = rax;
+            self->m_pkNext = rax;
             void* rax2 = *reinterpret_cast<void**>(rdi);
-            self->unk00 = rax2;
+            self->m_item = rax2;
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdi) + 8) = nullptr;
             BSSimpleList_TESRegionData_RemoveAll(rdi, nullptr, nullptr);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -319,9 +319,9 @@ extern "C" void TESRegionDataList_Clear(Cls* self)
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
         } else {
-            self->unk00 = nullptr;
+            self->m_item = nullptr;
         }
-        if (self->unk10 != 0 && rsi != nullptr) {
+        if (self->bOwnsDataMemory != 0 && rsi != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(rsi);
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rsi, 1);
         }
@@ -337,12 +337,12 @@ namespace ns_TESRegionDataList_Copy {
 struct TESRegionDataList;
 struct Object2;
 struct Object3;
-struct Object4;
+struct TESRegionData;
 struct Object5;
 
 struct TESRegionDataList
 {
-    Object4* m_item; // +0x0
+    TESRegionData* m_item; // +0x0
     void* m_pkNext; // +0x8
     unsigned char bOwnsDataMemory; // +0x10
 };
@@ -360,7 +360,7 @@ struct Object3
     unsigned char m10; // +0x10
 };
 
-struct Object4
+struct TESRegionData
 {
     virtual void vf0();
     virtual void vf1();
@@ -443,33 +443,33 @@ void* TESRegionDataList_Copy(TESRegionDataList* apThis, void* apCopyIntoList)
 
 // @f4 0x14028da80
 namespace ns_TESRegionDataList_Find {
-struct Node
+struct TESRegionData
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual uint32_t unknown010();
     virtual uint32_t unknown018();
-    Node* next;
+    TESRegionData* next;
 };
 
-struct Entry
+struct TESRegionDataList
 {
-    Node* node;
-    Entry* next;
+    TESRegionData* m_item;
+    TESRegionDataList* m_pkNext;
 };
 
-Node* TESRegionDataList_Find(Entry* object, uint32_t count)
+TESRegionData* TESRegionDataList_Find(TESRegionDataList* object, uint32_t count)
 {
-    Entry* current = object;
+    TESRegionDataList* current = object;
     while (current != nullptr)
     {
-        Node* node = current->node;
+        TESRegionData* node = current->m_item;
         if (node != nullptr)
         {
             if (node->unknown018() == count)
                 return node;
         }
-        current = current->next;
+        current = current->m_pkNext;
     }
     return nullptr;
 }
@@ -477,7 +477,7 @@ Node* TESRegionDataList_Find(Entry* object, uint32_t count)
 
 // @f4 0x14028daf0
 namespace ns_TESRegionDataList_Validate {
-class Node
+class TESRegionData
 {
 public:
     virtual void unk00();
@@ -490,12 +490,12 @@ public:
     virtual bool unk38();
 };
 
-struct Container
+struct TESRegionDataList
 {
-    Node* node;
+    TESRegionData* m_item;
 };
 
-bool TESRegionDataList_Validate(Container* container)
+bool TESRegionDataList_Validate(TESRegionDataList* container)
 {
     if (container == 0)
         return true;
@@ -503,9 +503,9 @@ bool TESRegionDataList_Validate(Container* container)
     bool again = true;
     do
     {
-        if (container->node == 0)
+        if (container->m_item == 0)
             return true;
-        again = container->node->unk38();
+        again = container->m_item->unk38();
     } while (again);
 
     return false;

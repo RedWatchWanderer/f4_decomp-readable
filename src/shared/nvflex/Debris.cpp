@@ -370,9 +370,9 @@ NVFlex::CreatureTemplate* NVFlex::GetCreatureTemplate(const char* creatureName)
 
 // @f4 0x14025f930
 namespace ns_NVFlex_UnloadDebris {
-struct Object;
+struct DebrisTemplate;
 
-struct Object
+struct DebrisTemplate
 {
     void* m0; // +0x0
     void* m8; // +0x8
@@ -384,7 +384,7 @@ void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void flexExtDestroyAsset(void*);
 
-void NVFlex_UnloadDebris(Object* apArg1)
+void NVFlex_UnloadDebris(DebrisTemplate* apArg1)
 {
     if (apArg1 != 0)
     {
@@ -996,9 +996,9 @@ Object* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint6
 namespace ns_NVFlex_CollectMeshes_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+struct CollectMeshes { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* NVFlex_CollectMeshes_ctor(Obj* self)
+CollectMeshes* NVFlex_CollectMeshes_ctor(CollectMeshes* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
@@ -1325,11 +1325,11 @@ void std_basic_ofstream_char_std_char_traits_char_dtor(__int64 obj)
 
 // @f4 0x1402610b0
 namespace ns_NVFlex_CollectMeshes_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct CollectMeshes : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(CollectMeshes* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void NVFlex_CollectMeshes_dtor(Arr* self)
+void NVFlex_CollectMeshes_dtor(CollectMeshes* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -1696,7 +1696,7 @@ void* std_Generic_error_category_scalar_deleting_dtor(PolymorphicObject* object,
 namespace ns_std_Iostream_error_category_scalar_deleting_dtor {
 struct MemoryManager;
 
-struct ErrorCategory
+struct _Iostream_error_category
 {
     const void* const* vtable;
 };
@@ -1708,7 +1708,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-ErrorCategory* std_Iostream_error_category_scalar_deleting_dtor(ErrorCategory* category, uint32_t deletionFlags)
+_Iostream_error_category* std_Iostream_error_category_scalar_deleting_dtor(_Iostream_error_category* category, uint32_t deletionFlags)
 {
     category->vtable = std_error_category_vftable;
     if (deletionFlags & 1)
@@ -2844,12 +2844,12 @@ FileBuffer* FileBuffer::std_basic_filebuf_char_std_char_traits_char_close()
 
 // @f4 0x140262b20
 namespace ns_std_error_category_default_error_condition {
-struct ErrorCategory : std::error_category
+struct error_category : std::error_category
 {
     std::error_condition std_error_category_default_error_condition(int value) const;
 };
 
-std::error_condition ErrorCategory::std_error_category_default_error_condition(int value) const
+std::error_condition error_category::std_error_category_default_error_condition(int value) const
 {
     return std::error_condition(value, *this);
 }
@@ -2956,13 +2956,13 @@ struct StrRep {
 
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* self, const char* s, uint64_t n);
 
-struct Generic_error_category {
+struct _Generic_error_category {
     virtual void v0();
     virtual void v1();
     StrRep* message(StrRep* out, int err);
 };
 
-StrRep* Generic_error_category::message(StrRep* out, int err)
+StrRep* _Generic_error_category::message(StrRep* out, int err)
 {
     const char* s = std::_Syserror_map(err);
     if (!s) s = "unknown error";

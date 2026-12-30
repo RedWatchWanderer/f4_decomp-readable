@@ -231,9 +231,9 @@ struct ContextSave
     uint32_t old;
 };
 
-struct ScrapBuffer
+struct AutoScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
 
@@ -318,16 +318,16 @@ struct FileDataHeader
     uint64_t value;
 };
 
-struct EffectSettingFileData
+struct EffectSettingDataSaveStruct
 {
     FileDataHeader header;
-    uint32_t unk08;
-    uint32_t secondaryValue;     // +0x0c
-    uint32_t primaryValue;       // +0x10
+    uint32_t uiAssociatedForm;
+    uint32_t uiAssociatedSkill;     // +0x0c
+    uint32_t uiResistVariable;       // +0x10
     uint8_t  unk14[0x30];
-    uint32_t resistValue;        // +0x44
+    uint32_t uiPrimaryAV;        // +0x44
     uint8_t  unk48[0x10];
-    uint32_t skillValue;         // +0x58
+    uint32_t uiSecondaryAV;         // +0x58
     uint8_t  unk5c[0x3c];
 };
 
@@ -350,15 +350,15 @@ int32_t  TESFile_GetTESForm(TESFile* file);
 int32_t  TESFile_GetTESChunk(TESFile* file);
 bool     TESFile_NextChunk(TESFile* file);
 bool     TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
-void     MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
-void     MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+void     MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint32_t size, uint32_t align);
+void     MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 void     BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void     TESFullName_LoadFullNameChunk(TESFullName* fullName, TESFile* file);
 void     BGSLocalizedString_LoadChunk(void* description, TESFile* file);
 void     TESCondition_Load(void* conditions, TESFile* file);
 TESForm* ActorValue_RemapActorValueIndex(uint32_t index);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-void     EffectSettingDataSaveStruct_CopyTo(EffectSettingFileData* source, EffectSettingData* dest);
+void     EffectSettingDataSaveStruct_CopyTo(EffectSettingDataSaveStruct* source, EffectSettingData* dest);
 void     TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(TESFile* file, SoundPair* pairs, uint32_t count);
 void     BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add(SoundArray* sounds, SoundPair* pair);
 
@@ -390,15 +390,15 @@ bool EffectSetting::Load(TESFile* file)
             break;
         case 'ATAD':
             {
-                EffectSettingFileData fileData;
+                EffectSettingDataSaveStruct fileData;
                 fileData.header = FileDataHeader();
                 TESFile_GetChunkData_uint(file, &fileData, sizeof(fileData));
                 memset(&data, 0, sizeof(data));
                 if (file->version < 0x4e) {
-                    fileData.resistValue = ValueFormID(fileData.resistValue);
-                    fileData.skillValue = ValueFormID(fileData.skillValue);
-                    fileData.primaryValue = ValueFormID(fileData.primaryValue);
-                    fileData.secondaryValue = ValueFormID(fileData.secondaryValue);
+                    fileData.uiPrimaryAV = ValueFormID(fileData.uiPrimaryAV);
+                    fileData.uiSecondaryAV = ValueFormID(fileData.uiSecondaryAV);
+                    fileData.uiResistVariable = ValueFormID(fileData.uiResistVariable);
+                    fileData.uiAssociatedSkill = ValueFormID(fileData.uiAssociatedSkill);
                 }
                 EffectSettingDataSaveStruct_CopyTo(&fileData, &data);
                 SetKnownFlag(0);
@@ -436,9 +436,9 @@ bool EffectSetting::Load(TESFile* file)
         case 'DIDE':
             {
                 ContextSave context(0x62);
-                ScrapBuffer buffer;
+                AutoScrapBuffer buffer;
                 MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-                char* text = buffer.data;
+                char* text = buffer.pPtr;
                 TESFile_GetChunkData_uint(file, text, file->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -577,8 +577,8 @@ union FormLink
 
 bool EffectArchetypes_IsFlagSet(uint32_t archetype, uint32_t attribute);
 ActorValueInfo* EffectArchetypes_GetFixedActorValue(uint32_t archetype);
-struct Conditions;
-void TESCondition_InitItem(Conditions*, TESForm* owner);
+struct TESCondition;
+void TESCondition_InitItem(TESCondition*, TESForm* owner);
 void TESForm_SetInitialized(TESForm* form, bool linked);
 
 struct EffectSound {
@@ -602,7 +602,7 @@ struct SoundList {
     }
 };
 
-struct Conditions { void* head; };
+struct TESCondition { void* head; };
 
 class EffectSetting : public TESForm {
 public:
@@ -637,7 +637,7 @@ public:
     char effectParameters[0x20];
     SoundList sounds;
     char effectDescription[0x10];
-    Conditions conditions;
+    TESCondition conditions;
 };
 
 void EffectSetting_InitItemImpl(EffectSetting* effect) {
@@ -1127,24 +1127,24 @@ struct Other {
     void* field20;
 };
 
-struct Self {
+struct EffectSetting {
     char pad[0x78];
-    Other* ptr78;
+    Other* data_pAssociatedForm;
     char pad2[8];
-    void* field88;
+    void* data_pResistVariable;
     char pad3[0x40];
-    int fieldD0;
+    int data_eArchetype;
 };
 
-void* EffectSetting_GetResistanceVariable(Self* self)
+void* EffectSetting_GetResistanceVariable(EffectSetting* self)
 {
-    if (self->fieldD0 == 0x2d) {
-        Other* o = self->ptr78;
+    if (self->data_eArchetype == 0x2d) {
+        Other* o = self->data_pAssociatedForm;
         if (o)
             return o->field20;
         return 0;
     }
-    return self->field88;
+    return self->data_pResistVariable;
 }
 }   // namespace ns_EffectSetting_GetResistanceVariable
 
@@ -1213,30 +1213,30 @@ struct EffectKeywords
     uint32_t count;
 };
 
-struct EffectProperties
+struct EffectSettingData
 {
-    uint32_t flags;
-    float baseCost;
-    const void* associatedForm;
-    const void* associatedSkill;
-    const void* resistance;
-    uint16_t counterEffectCount;
-    const void* light;
-    float taperWeight;
-    const void* effectShader;
-    const void* enchantmentShader;
-    int32_t minimumSkill;
-    int32_t craftingArea;
-    float craftingChargeTime;
-    float taperCurve;
-    float taperDuration;
-    float secondaryValueWeight;
-    int32_t archetype;
-    const void* primaryActorValue;
-    const void* projectile;
-    const void* explosion;
-    int32_t castingType;
-    int32_t delivery;
+    uint32_t iFlags;
+    float fBaseCost;
+    const void* pAssociatedForm;
+    const void* pAssociatedSkill;
+    const void* pResistVariable;
+    uint16_t iNumCounterEffects;
+    const void* pLight;
+    float fTaperWeight;
+    const void* pEffectShader;
+    const void* pEnchantEffect;
+    int32_t iMinimumSkill;
+    int32_t iSpellmakingArea;
+    float fSpellmakingChargeTime;
+    float fTaperCurve;
+    float fTaperDuration;
+    float fSecondaryAVWeight;
+    int32_t eArchetype;
+    const void* pPrimaryAV;
+    const void* pProjectileBase;
+    const void* pExplosion;
+    int32_t eCastingType;
+    int32_t eDelivery;
 };
 
 struct EffectSetting
@@ -1247,7 +1247,7 @@ struct EffectSetting
     EffectKeywords keywords;
     bool (*validateFilter)(EffectSetting* candidate, void* context);
     void* filterContext;
-    EffectProperties properties;
+    EffectSettingData properties;
 };
 
 // EffectSetting::FilterCompare (this = the candidate); the low byte of the 0/1 result is returned.
@@ -1261,26 +1261,26 @@ uint8_t EffectSetting_FilterCompare(EffectSetting* candidate, const EffectSettin
     uint32_t accepted = 0;
     if (!filter->validateFilter || filter->validateFilter(candidate, filter->filterContext))
     {
-        const uint32_t requiredFlags = filter->properties.flags;
+        const uint32_t requiredFlags = filter->properties.iFlags;
         bool flagsMatch = true;
         if (requiredFlags)
         {
             if (matchAnyFlag)
-                flagsMatch = (candidate->properties.flags & requiredFlags) != 0;
+                flagsMatch = (candidate->properties.iFlags & requiredFlags) != 0;
             else
-                flagsMatch = (candidate->properties.flags & requiredFlags) == requiredFlags;
+                flagsMatch = (candidate->properties.iFlags & requiredFlags) == requiredFlags;
         }
 
         if (flagsMatch)
         {
             uint32_t passesExclusion = 1;
             if (excludedFlags)
-                passesExclusion = (candidate->properties.flags & excludedFlags) != excludedFlags;
+                passesExclusion = (candidate->properties.iFlags & excludedFlags) != excludedFlags;
 
             if (passesExclusion)
-                accepted = candidate->properties.associatedSkill == filter->properties.associatedSkill &&
-                    candidate->properties.castingType == filter->properties.castingType &&
-                    candidate->properties.delivery == filter->properties.delivery;
+                accepted = candidate->properties.pAssociatedSkill == filter->properties.pAssociatedSkill &&
+                    candidate->properties.eCastingType == filter->properties.eCastingType &&
+                    candidate->properties.eDelivery == filter->properties.eDelivery;
         }
     }
     return static_cast<uint8_t>(accepted);
@@ -1321,25 +1321,25 @@ const char* EffectSetting_GetObjectTypeName(const void* effectSetting)
 namespace ns_EffectSetting_GetImpactData {
 extern "C" void* BGSImpactDataSet_GetImpactData_uint(void* a, unsigned int b);
 
-struct Other {
+struct BGSDualCastData {
     char pad[0x88];
-    void* field88;
+    void* Data_pImpactDataSet;
 };
 
-struct Self {
+struct EffectSetting {
     char pad[0x110];
-    void* field110;
+    void* data_pImpactDataSet;
     char pad2[8];
-    Other* ptr120;
+    BGSDualCastData* data_pDualCastData;
 };
 
-void* EffectSetting_GetImpactData(Self* self, bool useAlt, unsigned int c)
+void* EffectSetting_GetImpactData(EffectSetting* self, bool useAlt, unsigned int c)
 {
-    void* result = self->field110;
+    void* result = self->data_pImpactDataSet;
     if (useAlt) {
-        Other* o = self->ptr120;
+        BGSDualCastData* o = self->data_pDualCastData;
         if (o) {
-            void* alt = o->field88;
+            void* alt = o->Data_pImpactDataSet;
             if (alt)
                 result = alt;
         }
@@ -1352,20 +1352,20 @@ void* EffectSetting_GetImpactData(Self* self, bool useAlt, unsigned int c)
 
 // @f4 0x14006fd30
 namespace ns_EffectSetting_GetAssociatedKeyword {
-struct Other {
+struct TESForm {
     char pad[0x1a];
-    unsigned char byte1A;
+    unsigned char cFormType;
 };
 
-struct Self {
+struct EffectSetting {
     char pad[0x78];
-    Other* ptr78;
+    TESForm* data_pAssociatedForm;
 };
 
-void* EffectSetting_GetAssociatedKeyword(Self* self)
+void* EffectSetting_GetAssociatedKeyword(EffectSetting* self)
 {
-    Other* o = self->ptr78;
-    if (o && o->byte1A == 4)
+    TESForm* o = self->data_pAssociatedForm;
+    if (o && o->cFormType == 4)
         return o;
     return 0;
 }
@@ -1376,22 +1376,22 @@ namespace ns_EffectSetting_HasKeyword {
 struct PluginFileList;
 struct KeywordQueryContext;
 
-struct Form
+struct BGSKeyword
 {
     void** dispatch;
-    PluginFileList* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t runtimeFlags;
-    uint8_t type;
+    PluginFileList* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 struct EffectSetting
 {
-    const Form* GetAssociatedForm() const
+    const BGSKeyword* GetAssociatedForm() const
     {
         const size_t associatedFormOffset = 0x30;
-        return *reinterpret_cast<const Form* const*>(reinterpret_cast<const char*>(this) + associatedFormOffset);
+        return *reinterpret_cast<const BGSKeyword* const*>(reinterpret_cast<const char*>(this) + associatedFormOffset);
     }
 
     int32_t GetArchetype() const
@@ -1400,19 +1400,19 @@ struct EffectSetting
         return *reinterpret_cast<const int32_t*>(reinterpret_cast<const char*>(this) + archetypeOffset);
     }
 
-    bool HasKeyword(const Form* keyword, const KeywordQueryContext* context) const;
+    bool HasKeyword(const BGSKeyword* keyword, const KeywordQueryContext* context) const;
 };
 
-bool BGSKeywordForm_HasKeyword(const EffectSetting* effect, const Form* keyword, const KeywordQueryContext* context);
+bool BGSKeywordForm_HasKeyword(const EffectSetting* effect, const BGSKeyword* keyword, const KeywordQueryContext* context);
 uint32_t EffectArchetypes_GetAssociatedFormType(int32_t archetype);
 
-bool EffectSetting::HasKeyword(const Form* keyword, const KeywordQueryContext* context) const
+bool EffectSetting::HasKeyword(const BGSKeyword* keyword, const KeywordQueryContext* context) const
 {
     bool hasKeyword = BGSKeywordForm_HasKeyword(this, keyword, context);
     if (!hasKeyword && EffectArchetypes_GetAssociatedFormType(GetArchetype()) == 4 && keyword)
     {
-        const Form* associated = GetAssociatedForm();
-        if (!associated || associated->type != 4)
+        const BGSKeyword* associated = GetAssociatedForm();
+        if (!associated || associated->cFormType != 4)
             associated = 0;
         hasKeyword = keyword == associated;
     }
@@ -1422,16 +1422,16 @@ bool EffectSetting::HasKeyword(const Form* keyword, const KeywordQueryContext* c
 
 // @f4 0x14006fdd0
 namespace ns_EffectSetting_GetSound {
-struct Cls {
+struct EffectSetting {
     uint8_t unk00[0x180];
-    uint8_t* unk180;
+    uint8_t* EffectSounds_pBuffer;
     uint8_t unk188[8];
-    uint32_t unk190;
+    uint32_t EffectSounds_iSize;
 };
 
-extern "C" void* EffectSetting_GetSound(Cls* self, uint32_t key)
+extern "C" void* EffectSetting_GetSound(EffectSetting* self, uint32_t key)
 {
-    uint32_t count = self->unk190;
+    uint32_t count = self->EffectSounds_iSize;
     void* result = nullptr;
     uint32_t i = 0;
     do {
@@ -1439,8 +1439,8 @@ extern "C" void* EffectSetting_GetSound(Cls* self, uint32_t key)
             break;
         }
         uint64_t idx = static_cast<uint64_t>(i) + static_cast<uint64_t>(i);
-        if (*reinterpret_cast<uint32_t*>(self->unk180 + idx * 8) == key) {
-            result = *reinterpret_cast<void**>(self->unk180 + idx * 8 + 8);
+        if (*reinterpret_cast<uint32_t*>(self->EffectSounds_pBuffer + idx * 8) == key) {
+            result = *reinterpret_cast<void**>(self->EffectSounds_pBuffer + idx * 8 + 8);
         }
         ++i;
     } while (result == nullptr);
@@ -1513,25 +1513,25 @@ void EffectSetting::SetSound(MagicSystem::SoundID aeID, BGSSoundDescriptorForm* 
 
 // @f4 0x14006fea0
 namespace ns_EffectSetting_GetProjectile {
-struct Other {
+struct BGSDualCastData {
     char pad[0x68];
-    void* field68;
+    void* Data_pProjectile;
 };
 
-struct Self {
+struct EffectSetting {
     char pad[0xe0];
-    void* defaultE0;
+    void* data_pProjectileBase;
     char pad2[0x38];
-    Other* ptr120;
+    BGSDualCastData* data_pDualCastData;
 };
 
-void* EffectSetting_GetProjectile(Self* self, bool useAlt)
+void* EffectSetting_GetProjectile(EffectSetting* self, bool useAlt)
 {
-    void* result = self->defaultE0;
+    void* result = self->data_pProjectileBase;
     if (useAlt) {
-        Other* o = self->ptr120;
+        BGSDualCastData* o = self->data_pDualCastData;
         if (o) {
-            void* alt = o->field68;
+            void* alt = o->Data_pProjectile;
             if (alt)
                 result = alt;
         }
@@ -1542,25 +1542,25 @@ void* EffectSetting_GetProjectile(Self* self, bool useAlt)
 
 // @f4 0x14006fed0
 namespace ns_EffectSetting_GetExplosion {
-struct Other {
+struct BGSDualCastData {
     char pad[0x70];
-    void* field70;
+    void* Data_pExplosion;
 };
 
-struct Self {
+struct EffectSetting {
     char pad[0xe8];
-    void* defaultE8;
+    void* data_pExplosion;
     char pad2[0x30];
-    Other* ptr120;
+    BGSDualCastData* data_pDualCastData;
 };
 
-void* EffectSetting_GetExplosion(Self* self, bool useAlt)
+void* EffectSetting_GetExplosion(EffectSetting* self, bool useAlt)
 {
-    void* result = self->defaultE8;
+    void* result = self->data_pExplosion;
     if (useAlt) {
-        Other* o = self->ptr120;
+        BGSDualCastData* o = self->data_pDualCastData;
         if (o) {
-            void* alt = o->field70;
+            void* alt = o->Data_pExplosion;
             if (alt)
                 result = alt;
         }
@@ -1571,36 +1571,36 @@ void* EffectSetting_GetExplosion(Self* self, bool useAlt)
 
 // @f4 0x14006ff00
 namespace ns_EffectSetting_GetEffectShader {
-struct Holder {
+struct BGSReferenceEffect {
     char pad[0x28];
-    void* field28;
+    void* tData_pEffectShader;
 };
 
-struct Other {
+struct BGSDualCastData {
     char pad[0x78];
-    void* field78;
+    void* Data_pEffectShader;
 };
 
-struct Self {
+struct EffectSetting {
     char pad[0xa8];
-    void* fieldA8;
+    void* data_pEffectShader;
     char pad2[0x70];
-    Other* ptr120;
+    BGSDualCastData* data_pDualCastData;
     char pad3[0x10];
-    Holder* ptr138;
+    BGSReferenceEffect* data_pHitVisuals;
 };
 
-void* EffectSetting_GetEffectShader(Self* self, bool useAlt)
+void* EffectSetting_GetEffectShader(EffectSetting* self, bool useAlt)
 {
     void* result;
-    if (self->ptr138)
-        result = self->ptr138->field28;
+    if (self->data_pHitVisuals)
+        result = self->data_pHitVisuals->tData_pEffectShader;
     else
-        result = self->fieldA8;
+        result = self->data_pEffectShader;
     if (useAlt) {
-        Other* o = self->ptr120;
+        BGSDualCastData* o = self->data_pDualCastData;
         if (o) {
-            void* alt = o->field78;
+            void* alt = o->Data_pEffectShader;
             if (alt)
                 result = alt;
         }
@@ -1611,36 +1611,36 @@ void* EffectSetting_GetEffectShader(Self* self, bool useAlt)
 
 // @f4 0x14006ff40
 namespace ns_EffectSetting_GetHitEffectArt {
-struct Holder {
+struct BGSReferenceEffect {
     char pad[0x20];
-    void* field20;
+    void* tData_pArtObject;
 };
 
-struct Other {
+struct BGSDualCastData {
     char pad[0x80];
-    void* field80;
+    void* Data_pHitEffectArt;
 };
 
-struct Self {
+struct EffectSetting {
     char pad[0x108];
-    void* field108;
+    void* data_pHitEffectArt;
     char pad2[0x10];
-    Other* ptr120;
+    BGSDualCastData* data_pDualCastData;
     char pad3[0x10];
-    Holder* ptr138;
+    BGSReferenceEffect* data_pHitVisuals;
 };
 
-void* EffectSetting_GetHitEffectArt(Self* self, bool useAlt)
+void* EffectSetting_GetHitEffectArt(EffectSetting* self, bool useAlt)
 {
     void* result;
-    if (self->ptr138)
-        result = self->ptr138->field20;
+    if (self->data_pHitVisuals)
+        result = self->data_pHitVisuals->tData_pArtObject;
     else
-        result = self->field108;
+        result = self->data_pHitEffectArt;
     if (useAlt) {
-        Other* o = self->ptr120;
+        BGSDualCastData* o = self->data_pDualCastData;
         if (o) {
-            void* alt = o->field80;
+            void* alt = o->Data_pHitEffectArt;
             if (alt)
                 result = alt;
         }
@@ -1651,25 +1651,25 @@ void* EffectSetting_GetHitEffectArt(Self* self, bool useAlt)
 
 // @f4 0x14006ff80
 namespace ns_EffectSetting_GetImpactDataSet {
-struct Other {
+struct BGSDualCastData {
     char pad[0x88];
-    void* field88;
+    void* Data_pImpactDataSet;
 };
 
-struct Self {
+struct EffectSetting {
     char pad[0x110];
-    void* field110;
+    void* data_pImpactDataSet;
     char pad2[8];
-    Other* ptr120;
+    BGSDualCastData* data_pDualCastData;
 };
 
-void* EffectSetting_GetImpactDataSet(Self* self, bool useAlt)
+void* EffectSetting_GetImpactDataSet(EffectSetting* self, bool useAlt)
 {
-    void* result = self->field110;
+    void* result = self->data_pImpactDataSet;
     if (useAlt) {
-        Other* o = self->ptr120;
+        BGSDualCastData* o = self->data_pDualCastData;
         if (o) {
-            void* alt = o->field88;
+            void* alt = o->Data_pImpactDataSet;
             if (alt)
                 result = alt;
         }
@@ -1680,21 +1680,21 @@ void* EffectSetting_GetImpactDataSet(Self* self, bool useAlt)
 
 // @f4 0x14006ffb0
 namespace ns_EffectSetting_DoesExplosionHandleMagicFindTargets {
-struct Other {
+struct BGSExplosion {
     char pad[0x134];
-    unsigned int flags;
+    unsigned int Data_uiFlags;
 };
 
-struct Self {
+struct EffectSetting {
     char pad[0xe8];
-    Other* ptrE8;
+    BGSExplosion* data_pExplosion;
 };
 
-bool EffectSetting_DoesExplosionHandleMagicFindTargets(Self* self)
+bool EffectSetting_DoesExplosionHandleMagicFindTargets(EffectSetting* self)
 {
-    Other* o = self->ptrE8;
+    BGSExplosion* o = self->data_pExplosion;
     if (o) {
-        unsigned int bits = o->flags;
+        unsigned int bits = o->Data_uiFlags;
         unsigned char bit = (unsigned char)(bits >> 7);
         if (bit & 1)
             return true;
@@ -1728,24 +1728,24 @@ bool EffectSetting_IsHitEffectArtScaleOverridden(const ObjectReference* referenc
 
 // @f4 0x140070010
 namespace ns_EffectSetting_IsProjectileScaleOverridden {
-struct Other {
+struct BGSDualCastData {
     char pad[0x68];
-    void* ptr68;
+    void* Data_pProjectile;
     char pad2[0x20];
-    unsigned int dword90;
+    unsigned int Data_uiFlags;
 };
 
-struct Self {
+struct EffectSetting {
     char pad[0x120];
-    Other* ptr120;
+    BGSDualCastData* data_pDualCastData;
 };
 
-bool EffectSetting_IsProjectileScaleOverridden(Self* self)
+bool EffectSetting_IsProjectileScaleOverridden(EffectSetting* self)
 {
-    Other* o = self->ptr120;
+    BGSDualCastData* o = self->data_pDualCastData;
     if (o) {
-        if (o->ptr68) {
-            unsigned int bits = o->dword90;
+        if (o->Data_pProjectile) {
+            unsigned int bits = o->Data_uiFlags;
             unsigned char bit = (unsigned char)(bits >> 1);
             if (!(bit & 1))
                 return true;
@@ -1757,24 +1757,24 @@ bool EffectSetting_IsProjectileScaleOverridden(Self* self)
 
 // @f4 0x140070040
 namespace ns_EffectSetting_IsExplosionScaleOverridden {
-struct Other {
+struct BGSDualCastData {
     char pad[0x70];
-    void* ptr70;
+    void* Data_pExplosion;
     char pad2[0x18];
-    unsigned int dword90;
+    unsigned int Data_uiFlags;
 };
 
-struct Self {
+struct EffectSetting {
     char pad[0x120];
-    Other* ptr120;
+    BGSDualCastData* data_pDualCastData;
 };
 
-bool EffectSetting_IsExplosionScaleOverridden(Self* self)
+bool EffectSetting_IsExplosionScaleOverridden(EffectSetting* self)
 {
-    Other* o = self->ptr120;
+    BGSDualCastData* o = self->data_pDualCastData;
     if (o) {
-        if (o->ptr70) {
-            unsigned int bits = o->dword90;
+        if (o->Data_pExplosion) {
+            unsigned int bits = o->Data_uiFlags;
             unsigned char bit = (unsigned char)(bits >> 2);
             if (!(bit & 1))
                 return true;
@@ -1789,23 +1789,23 @@ namespace ns_EffectSetting_RewardsSkillUseWithoutTarget {
 bool EffectArchetypes_IsFlagSet(int index, int mask);
 
 // Stand-in for the owner class until include/ defines it.
-struct FlagTestOwner {
+struct EffectSetting {
     uint8_t unknown0[0xd0];
-    int flagIndex; // selects an entry in the global flag array
+    int data_eArchetype; // selects an entry in the global flag array
 };
 
 // Tests whether flag 0x100 is set on the entry this object indexes.
-bool EffectSetting_RewardsSkillUseWithoutTarget(FlagTestOwner* self)
+bool EffectSetting_RewardsSkillUseWithoutTarget(EffectSetting* self)
 {
-    return EffectArchetypes_IsFlagSet(self->flagIndex, 0x100);
+    return EffectArchetypes_IsFlagSet(self->data_eArchetype, 0x100);
 }
 }   // namespace ns_EffectSetting_RewardsSkillUseWithoutTarget
 
 // @f4 0x140070090
 namespace ns_EffectSetting_CheckConditions {
-struct Object;
+struct EffectSetting;
 
-struct Object
+struct EffectSetting
 {
     uint8_t pad0[0x1a8];
     unsigned char m8; // +0x8
@@ -1813,7 +1813,7 @@ struct Object
 
 void TESCondition_IsTrue_TESObjectREFR(void*);
 
-void EffectSetting_CheckConditions(Object* apArg1)
+void EffectSetting_CheckConditions(EffectSetting* apArg1)
 {
     TESCondition_IsTrue_TESObjectREFR(&apArg1->m8);
 }
@@ -1853,9 +1853,9 @@ int FUN_1400700F0(S1A4* self)
 
 // @f4 0x140070120
 namespace ns_EffectSetting_DecAssociatedItemLoadedCount {
-struct S1A4 { char pad[0x1a4]; int v; };
+struct EffectSetting { char pad[0x1a4]; int v; };
 
-int EffectSetting_DecAssociatedItemLoadedCount(S1A4* self)
+int EffectSetting_DecAssociatedItemLoadedCount(EffectSetting* self)
 {
     int v = self->v;
     if (v < 0) { v++; self->v = v; return v; }
@@ -1876,9 +1876,9 @@ void EffectSetting_QueueAssociatedItem(char* self)
 
 // @f4 0x140070170
 namespace ns_EffectSetting_QueueAssociatedItemFinished {
-struct S1A4 { char pad[0x1a4]; int v; };
+struct EffectSetting { char pad[0x1a4]; int v; };
 
-int EffectSetting_QueueAssociatedItemFinished(S1A4* self)
+int EffectSetting_QueueAssociatedItemFinished(EffectSetting* self)
 {
     int v = self->v;
     v = abs(v);
@@ -1921,9 +1921,9 @@ int FUN_1400701D0(S1A0* self)
 
 // @f4 0x140070200
 namespace ns_EffectSetting_DecEffectLoadedCount {
-struct S1A0 { char pad[0x1a0]; int v; };
+struct EffectSetting { char pad[0x1a0]; int v; };
 
-int EffectSetting_DecEffectLoadedCount(S1A0* self)
+int EffectSetting_DecEffectLoadedCount(EffectSetting* self)
 {
     int v = self->v;
     if (v < 0) { v++; self->v = v; return v; }
@@ -1934,9 +1934,9 @@ int EffectSetting_DecEffectLoadedCount(S1A0* self)
 
 // @f4 0x140070230
 namespace ns_EffectSetting_QueueEffect {
-struct S1A0 { char pad[0x1a0]; int v; };
+struct EffectSetting { char pad[0x1a0]; int v; };
 
-int EffectSetting_QueueEffect(S1A0* self)
+int EffectSetting_QueueEffect(EffectSetting* self)
 {
     int v = self->v;
     if (v <= 0) { v--; self->v = v; }
@@ -1946,9 +1946,9 @@ int EffectSetting_QueueEffect(S1A0* self)
 
 // @f4 0x140070250
 namespace ns_EffectSetting_QueueEffectFinished {
-struct S1A0 { char pad[0x1a0]; int v; };
+struct EffectSetting { char pad[0x1a0]; int v; };
 
-int EffectSetting_QueueEffectFinished(S1A0* self)
+int EffectSetting_QueueEffectFinished(EffectSetting* self)
 {
     int v = self->v;
     v = abs(v);
@@ -2038,87 +2038,87 @@ struct EffectSettingData {
     float aiDelayTime;
 };
 
-struct EffectSettingRecord {
-    unsigned flags;
-    float baseCost;
-    unsigned associatedForm;
-    unsigned associatedSkill;
-    unsigned resistVariable;
-    short numCounterEffects;
-    unsigned light;
-    float taperWeight;
-    unsigned effectShader;
-    unsigned enchantEffect;
-    unsigned minimumSkill;
-    unsigned spellmakingArea;
-    float spellmakingChargeTime;
-    float taperCurve;
-    float taperDuration;
-    float secondaryAVWeight;
-    unsigned archetype;
-    unsigned primaryAV;
-    unsigned projectileBase;
-    unsigned explosion;
-    unsigned castingType;
-    unsigned delivery;
-    unsigned secondaryAV;
-    unsigned castingArt;
-    unsigned hitEffectArt;
-    unsigned impactDataSet;
-    float skillUsageMult;
-    unsigned dualCastData;
-    float dualCastScale;
-    unsigned enchantEffectArt;
-    unsigned hitVisuals;
-    unsigned enchantVisuals;
-    unsigned equipAbility;
-    unsigned imageSpaceMod;
-    unsigned perk;
-    unsigned castingSoundLevel;
-    float aiScore;
-    float aiDelayTime;
+struct EffectSettingDataSaveStruct {
+    unsigned iFlags;
+    float fBaseCost;
+    unsigned uiAssociatedForm;
+    unsigned uiAssociatedSkill;
+    unsigned uiResistVariable;
+    short iNumCounterEffects;
+    unsigned uiLight;
+    float fTaperWeight;
+    unsigned uiEffectShader;
+    unsigned uiEnchantEffect;
+    unsigned iMinimumSkill;
+    unsigned iSpellmakingArea;
+    float fSpellmakingChargeTime;
+    float fTaperCurve;
+    float fTaperDuration;
+    float fSecondaryAVWeight;
+    unsigned eArchetype;
+    unsigned uiPrimaryAV;
+    unsigned uiProjectileBase;
+    unsigned uiExplosion;
+    unsigned eCastingType;
+    unsigned eDelivery;
+    unsigned uiSecondaryAV;
+    unsigned uiCastingArt;
+    unsigned uiHitEffectArt;
+    unsigned uiImpactDataSet;
+    float fSkillUsageMult;
+    unsigned uiDualCastData;
+    float fDualCastScale;
+    unsigned uiEnchantEffectArt;
+    unsigned uiHitVisuals;
+    unsigned uiEnchantVisuals;
+    unsigned uiEquipAbility;
+    unsigned uiImageSpaceMod;
+    unsigned uiPerk;
+    unsigned eCastingSoundLevel;
+    float fAIScore;
+    float fAIDelayTime;
 };
 
-EffectSettingRecord* EffectSettingDataSaveStruct_ctor(EffectSettingRecord* record, const EffectSettingData* data)
+EffectSettingDataSaveStruct* EffectSettingDataSaveStruct_ctor(EffectSettingDataSaveStruct* record, const EffectSettingData* data)
 {
-    record->flags = data->flags;
-    record->baseCost = data->baseCost;
-    record->associatedForm = data->associatedForm ? data->associatedForm->formID : 0;
-    record->associatedSkill = data->associatedSkill ? data->associatedSkill->formID : 0;
-    record->resistVariable = data->resistVariable ? data->resistVariable->formID : 0;
-    record->numCounterEffects = data->numCounterEffects;
-    record->light = data->light ? data->light->formID : 0;
-    record->taperWeight = data->taperWeight;
-    record->effectShader = data->effectShader ? data->effectShader->formID : 0;
-    record->enchantEffect = data->enchantEffect ? data->enchantEffect->formID : 0;
-    record->minimumSkill = data->minimumSkill;
-    record->spellmakingArea = data->spellmakingArea;
-    record->spellmakingChargeTime = data->spellmakingChargeTime;
-    record->taperCurve = data->taperCurve;
-    record->taperDuration = data->taperDuration;
-    record->secondaryAVWeight = data->secondaryAVWeight;
-    record->archetype = data->archetype;
-    record->primaryAV = data->primaryAV ? data->primaryAV->formID : 0;
-    record->projectileBase = data->projectileBase ? data->projectileBase->formID : 0;
-    record->explosion = data->explosion ? data->explosion->formID : 0;
-    record->castingType = data->castingType;
-    record->delivery = data->delivery;
-    record->secondaryAV = data->secondaryAV ? data->secondaryAV->formID : 0;
-    record->castingArt = data->castingArt ? data->castingArt->formID : 0;
-    record->hitEffectArt = data->hitEffectArt ? data->hitEffectArt->formID : 0;
-    record->impactDataSet = data->impactDataSet ? data->impactDataSet->formID : 0;
-    record->skillUsageMult = data->skillUsageMult;
-    record->dualCastData = data->dualCastData ? data->dualCastData->formID : 0;
-    record->dualCastScale = data->dualCastScale;
-    record->enchantEffectArt = data->enchantEffectArt ? data->enchantEffectArt->formID : 0;
-    record->hitVisuals = data->hitVisuals ? data->hitVisuals->formID : 0;
-    record->enchantVisuals = data->enchantVisuals ? data->enchantVisuals->formID : 0;
-    record->equipAbility = data->equipAbility ? data->equipAbility->formID : 0;
-    record->imageSpaceMod = data->imageSpaceMod ? data->imageSpaceMod->formID : 0;
-    record->perk = data->perk ? data->perk->formID : 0;
-    record->castingSoundLevel = data->castingSoundLevel;
-    record->aiScore = data->aiScore;
-    record->aiDelayTime = data->aiDelayTime;
+    record->iFlags = data->flags;
+    record->fBaseCost = data->baseCost;
+    record->uiAssociatedForm = data->associatedForm ? data->associatedForm->formID : 0;
+    record->uiAssociatedSkill = data->associatedSkill ? data->associatedSkill->formID : 0;
+    record->uiResistVariable = data->resistVariable ? data->resistVariable->formID : 0;
+    record->iNumCounterEffects = data->numCounterEffects;
+    record->uiLight = data->light ? data->light->formID : 0;
+    record->fTaperWeight = data->taperWeight;
+    record->uiEffectShader = data->effectShader ? data->effectShader->formID : 0;
+    record->uiEnchantEffect = data->enchantEffect ? data->enchantEffect->formID : 0;
+    record->iMinimumSkill = data->minimumSkill;
+    record->iSpellmakingArea = data->spellmakingArea;
+    record->fSpellmakingChargeTime = data->spellmakingChargeTime;
+    record->fTaperCurve = data->taperCurve;
+    record->fTaperDuration = data->taperDuration;
+    record->fSecondaryAVWeight = data->secondaryAVWeight;
+    record->eArchetype = data->archetype;
+    record->uiPrimaryAV = data->primaryAV ? data->primaryAV->formID : 0;
+    record->uiProjectileBase = data->projectileBase ? data->projectileBase->formID : 0;
+    record->uiExplosion = data->explosion ? data->explosion->formID : 0;
+    record->eCastingType = data->castingType;
+    record->eDelivery = data->delivery;
+    record->uiSecondaryAV = data->secondaryAV ? data->secondaryAV->formID : 0;
+    record->uiCastingArt = data->castingArt ? data->castingArt->formID : 0;
+    record->uiHitEffectArt = data->hitEffectArt ? data->hitEffectArt->formID : 0;
+    record->uiImpactDataSet = data->impactDataSet ? data->impactDataSet->formID : 0;
+    record->fSkillUsageMult = data->skillUsageMult;
+    record->uiDualCastData = data->dualCastData ? data->dualCastData->formID : 0;
+    record->fDualCastScale = data->dualCastScale;
+    record->uiEnchantEffectArt = data->enchantEffectArt ? data->enchantEffectArt->formID : 0;
+    record->uiHitVisuals = data->hitVisuals ? data->hitVisuals->formID : 0;
+    record->uiEnchantVisuals = data->enchantVisuals ? data->enchantVisuals->formID : 0;
+    record->uiEquipAbility = data->equipAbility ? data->equipAbility->formID : 0;
+    record->uiImageSpaceMod = data->imageSpaceMod ? data->imageSpaceMod->formID : 0;
+    record->uiPerk = data->perk ? data->perk->formID : 0;
+    record->eCastingSoundLevel = data->castingSoundLevel;
+    record->fAIScore = data->aiScore;
+    record->fAIDelayTime = data->aiDelayTime;
     return record;
 }
 }   // namespace ns_EffectSettingDataSaveStruct_ctor_EffectSetting
@@ -2390,10 +2390,10 @@ struct SubrecordReader
     }
 };
 
-struct LoadedEntry
+struct SoundPair
 {
     uint8_t payload[4];
-    uint64_t identifier;
+    uint64_t pSound;
 };
 
 struct BufferedSubrecord
@@ -2406,7 +2406,7 @@ void BSStreamer_ScrapAllocator_Allocate(BufferedSubrecord* buffer);
 void BSStreamer_ScrapAllocator_Free(BufferedSubrecord* buffer);
 bool TESFile_GetChunkData_uint(PluginFile* file, void* buffer, uint32_t size);
 
-bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(PluginFile* file, LoadedEntry* entries, uint32_t count)
+bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(PluginFile* file, SoundPair* entries, uint32_t count)
 {
     const SubrecordHeader& subrecord = *reinterpret_cast<const SubrecordHeader*>(
         reinterpret_cast<const uint8_t*>(file) + 0x2b0);
@@ -2424,7 +2424,7 @@ bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(PluginFile* f
             uint32_t identifier = 0;
             buffer.reader.ReadWord(entries[index].payload);
             buffer.reader.ReadWord(&identifier);
-            entries[index].identifier = identifier;
+            entries[index].pSound = identifier;
         }
     }
 
@@ -2634,7 +2634,7 @@ struct Form;
 struct LoadBuffer;
 struct LoadContext;
 
-union FormHandle
+union TESForm
 {
     uint32_t serializedId;
     Form* form;
@@ -2646,7 +2646,7 @@ LoadBuffer* TESForm_GetFile(LoadContext* context, int32_t sourceIndex);
 void TESForm_AddCompileIndex(uint32_t* id, LoadBuffer* buffer);
 Form* TESForm_GetFormByNumericID(uint32_t id);
 
-bool FormHandle::TESForm_InitItemTT_TESForm_TESForm_DefaultFormIDResolver_TESForm(uint32_t& id, LoadContext* context)
+bool TESForm::TESForm_InitItemTT_TESForm_TESForm_DefaultFormIDResolver_TESForm(uint32_t& id, LoadContext* context)
 {
     id = serializedId;
     if (id && context)
@@ -3220,10 +3220,10 @@ bool TESForm_Activate()
 // @f4 0x140071850
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
-struct PairEntry
+struct SoundPair
 {
     void* first;
-    void* second;
+    void* pSound;
 };
 
 // BSTArray<PairEntry, BSTArrayHeapAllocator>
@@ -3232,12 +3232,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add(PairEntryArray* array, const PairEntry& value)
+uint32_t BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add(PairEntryArray* array, const SoundPair& value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
     if (index != uint32_t(-1))
-        ::new (static_cast<PairEntry*>(array->data) + index) PairEntry(value);
+        ::new (static_cast<SoundPair*>(array->data) + index) SoundPair(value);
     return index;
 }
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add
@@ -3579,15 +3579,15 @@ uint32_t BGSExplosion_GetType(const EffectSetting* setting)
 namespace ns_EffectSetting_IsAssociatedActorValueUsed {
 bool EffectArchetypes_IsFlagSet(uint32_t index, uint32_t mask);
 
-struct Object {
+struct EffectSetting {
     uint8_t unk000[0xd0];
-    uint32_t typeIndex;
+    uint32_t data_eArchetype;
 };
 
 // Whether the entry this object's type index points at has flag 2 set.
-bool EffectSetting_IsAssociatedActorValueUsed(Object* object)
+bool EffectSetting_IsAssociatedActorValueUsed(EffectSetting* object)
 {
-    return EffectArchetypes_IsFlagSet(object->typeIndex, 2);
+    return EffectArchetypes_IsFlagSet(object->data_eArchetype, 2);
 }
 }   // namespace ns_EffectSetting_IsAssociatedActorValueUsed
 

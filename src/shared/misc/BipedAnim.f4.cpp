@@ -1266,7 +1266,7 @@ public:
     ModelEntry* pEntry;
 };
 
-struct ModelArgsType
+struct ArgsType
 {
     unsigned int uiLODFadeMult;   // 0x0
     unsigned int uiTextureLoadLevel;   // 0x4
@@ -1278,8 +1278,8 @@ struct ModelArgsType
     unsigned char bUseErrorMarker : 1;
 };
 
-int BSModelDB_Request(const char* apName, ModelHandle& arHandle, const ModelArgsType& arArgs, unsigned int auiPriority);
-int BSModelDB_Demand_BSResource(const char* apName, ModelHandle& arHandle, const ModelArgsType& arArgs);
+int BSModelDB_Request(const char* apName, ModelHandle& arHandle, const ArgsType& arArgs, unsigned int auiPriority);
+int BSModelDB_Demand_BSResource(const char* apName, ModelHandle& arHandle, const ArgsType& arArgs);
 
 struct HandleListHead
 {
@@ -2510,7 +2510,7 @@ namespace bhkWorld_
 }
 bool bhkWorld_SetMotion(NiAVObject* apObject, int aePreset, bool abA, bool abB, bool abC);
 void BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap(NiAVObject* apObject, const BGSModelMaterialSwap* apSwap, const void* apMaterialSwap, const TBO_InstanceData* apData, void* apQueued);
-const BGSObjectInstanceExtra* AttachModsForBipedObject(BIPED_OBJECT aeBipedObject, Actor& arActor, NiNode* apNode, const ModelArgsType& arArgs, bool abFirstPerson, const BGSObjectInstance& arInstance, HandleListHead* apList);
+const BGSObjectInstanceExtra* AttachModsForBipedObject(BIPED_OBJECT aeBipedObject, Actor& arActor, NiNode* apNode, const ArgsType& arArgs, bool abFirstPerson, const BGSObjectInstance& arInstance, HandleListHead* apList);
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 struct HandleEntry
@@ -2717,7 +2717,7 @@ void BipedAnim::LoadBipedParts()
                     NiPointer<NiNode> spNode;
                     unsigned int uiTexLevel = ModelLoader_uiTextureLoadLevel;
                     unsigned int bFaceGen = (object[i].pPartModel && (object[i].pPartModel->ucFlags & 1)) ? 1u : 0u;
-                    ModelArgsType argstype;
+                    ArgsType argstype;
                     argstype.uiLODFadeMult = 3;
                     argstype.uiTextureLoadLevel = uiTexLevel;
                     argstype.bPostProcess = false;
@@ -6852,19 +6852,19 @@ int Object::BipedAnim_lambda_46f8217d_operator_call(Ref* ref)
 // @f4 0x1401c4890
 namespace ns_BipedAnim_lambda_46f8217d_helper_func_cdecl {
 
-struct Ref
+struct BSGeometry
 {
     uint8_t unk000[0x10];
     uint8_t name[0x130]; // 0x10
-    void*   unk140;      // 0x140
+    void*   spSkinInstance;      // 0x140
 };
 
 BSFixedString StripFaceBonesName(const void* name);
-void          NiObjectNET_SetName_2(Ref* ref, const BSFixedString& name);
+void          NiObjectNET_SetName_2(BSGeometry* ref, const BSFixedString& name);
 
-int BipedAnim_lambda_46f8217d_helper_func_cdecl(Ref* ref)
+int BipedAnim_lambda_46f8217d_helper_func_cdecl(BSGeometry* ref)
 {
-    if (ref && ref->unk140)
+    if (ref && ref->spSkinInstance)
     {
         NiObjectNET_SetName_2(ref, StripFaceBonesName(ref->name));
     }
@@ -7306,12 +7306,12 @@ class NiNode : public NiAVObject
 };
 
 // src: PC_PDB_2019 BSFlattenedBoneTree::BoneData (0xa0 bytes)
-struct BSFlattenedBoneData
+struct FlattenedBone
 {
     unsigned char unk00[0x40];
     NiTransform kWorld;              // 0x40
     unsigned char unk80[0x8];
-    NiAVObject* pNode;               // 0x88
+    NiAVObject* spGBNode;               // 0x88
     unsigned char unk90[0x10];
 };
 
@@ -7323,13 +7323,13 @@ public:
     static bool GetBoneByName(NiAVObject* apRoot, const BSFixedString& arName, BSFlattenedBoneRef& arBoneRef);
 
     unsigned char unkb0[0x98];
-    BSFlattenedBoneData* pBones;   // 0x148
+    FlattenedBone* pBones;   // 0x148
 
     // src: reasoned (the transform twin of GetBoneWorldTranslate 0x140e0d6c0)
     const NiTransform& GetBoneWorldTransform(int aiBone) const
     {
-        const BSFlattenedBoneData& kBone = pBones[aiBone];
-        return kBone.pNode ? kBone.pNode->m_kWorld : kBone.kWorld;
+        const FlattenedBone& kBone = pBones[aiBone];
+        return kBone.spGBNode ? kBone.spGBNode->m_kWorld : kBone.kWorld;
     }
 };
 

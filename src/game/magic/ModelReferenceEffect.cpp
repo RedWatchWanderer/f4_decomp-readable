@@ -75,9 +75,9 @@ bool ModelReferenceEffect_lambda_4b841932_operator_call(void* context, ManagedOb
 
 // @f4 0x140c74890
 namespace ns_ModelReferenceEffect_ctor {
-struct Object;
+struct ModelReferenceEffect;
 
-struct Object
+struct ModelReferenceEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0x40];
@@ -85,22 +85,22 @@ struct Object
     uint8_t pad50[0x10];
     void* m60; // +0x60
     void* m68; // +0x68
-    void* m70; // +0x70
-    void* m78; // +0x78
-    int m80; // +0x80
+    void* HitEffectArtData_spRoot; // +0x70
+    void* HitEffectArtData_spAttaching; // +0x78
+    int HitEffectArtData_uiAttachPoint; // +0x80
     uint8_t pad84[0x4];
-    void* m88; // +0x88
-    void* m90; // +0x90
-    void* m98; // +0x98
-    int ma0; // +0xa0
+    void* HitEffectArtData_pObject; // +0x88
+    void* HitEffectArtData_pRace; // +0x90
+    void* HitEffectArtData_pHavokWorld; // +0x98
+    int HitEffectArtData_uiCollisionGroup; // +0xa0
     uint8_t pada4[0x4];
     unsigned char ma8; // +0xa8
     uint8_t pada9[0x7];
-    void* mb0; // +0xb0
-    void* mb8; // +0xb8
-    void* mc0; // +0xc0
-    void* mc8; // +0xc8
-    int md0; // +0xd0
+    void* LoadedDataSubBuffer; // +0xb0
+    void* pArtObject; // +0xb8
+    void* spCloneTask; // +0xc0
+    void* spArtObject3D; // +0xc8
+    int uiFlags; // +0xd0
 };
 
 extern unsigned char RefAttachTechniqueInput_vftable[];
@@ -111,27 +111,27 @@ void SimpleAnimationGraphManagerHolder_ctor(void*);
 void ReferenceEffect_ctor(void*);
 void BSFixedString_ctor(void*);
 
-void* ModelReferenceEffect_ctor(Object* apArg1)
+void* ModelReferenceEffect_ctor(ModelReferenceEffect* apArg1)
 {
     ReferenceEffect_ctor(apArg1);
     SimpleAnimationGraphManagerHolder_ctor(&apArg1->m48);
     apArg1->m0 = ModelReferenceEffect_vftable_ReferenceEffect;
     apArg1->m48 = ModelReferenceEffect_vftable_SimpleAnimationGraphManagerHolder;
     apArg1->m60 = ModelReferenceEffect_vftable_BSTEventSink;
-    (&apArg1->m70)[0] = 0;
-    (&apArg1->m78)[0] = 0;
-    apArg1->m80 = 0;
-    apArg1->m88 = 0;
-    apArg1->m90 = 0;
-    apArg1->m98 = 0;
-    apArg1->ma0 = 0;
+    (&apArg1->HitEffectArtData_spRoot)[0] = 0;
+    (&apArg1->HitEffectArtData_spAttaching)[0] = 0;
+    apArg1->HitEffectArtData_uiAttachPoint = 0;
+    apArg1->HitEffectArtData_pObject = 0;
+    apArg1->HitEffectArtData_pRace = 0;
+    apArg1->HitEffectArtData_pHavokWorld = 0;
+    apArg1->HitEffectArtData_uiCollisionGroup = 0;
     apArg1->m68 = RefAttachTechniqueInput_vftable;
     BSFixedString_ctor(&apArg1->ma8);
-    apArg1->mb0 = 0;
-    apArg1->mb8 = 0;
-    apArg1->mc0 = 0;
-    apArg1->mc8 = 0;
-    apArg1->md0 = 0;
+    apArg1->LoadedDataSubBuffer = 0;
+    apArg1->pArtObject = 0;
+    apArg1->spCloneTask = 0;
+    apArg1->spArtObject3D = 0;
+    apArg1->uiFlags = 0;
     return apArg1;
 }
 }   // namespace ns_ModelReferenceEffect_ctor
@@ -272,12 +272,12 @@ LocalModelReferenceEffect::LocalModelReferenceEffect(ReferenceEffectController& 
 
 // @f4 0x140c74ae0
 namespace ns_ModelReferenceEffect_Get3D {
-struct Obj {
+struct ModelReferenceEffect {
     char m_pad_0x0[0xc8];
-    void* m_value;
+    void* spArtObject3D;
 };
 
-void* ModelReferenceEffect_Get3D(Obj* self) { return self->m_value; }
+void* ModelReferenceEffect_Get3D(ModelReferenceEffect* self) { return self->spArtObject3D; }
 }   // namespace ns_ModelReferenceEffect_Get3D
 
 // @f4 0x140c74c00
@@ -959,12 +959,12 @@ struct ModelReferenceEffect_ProcessEvent_Sub {
     void** vtable;
 };
 
-struct ModelReferenceEffect_ProcessEvent_Obj {
+struct ModelReferenceEffect {
     uint8_t unk00[0x70];
     uint32_t flags;
 };
 
-extern "C" int32_t ModelReferenceEffect_ProcessEvent(ModelReferenceEffect_ProcessEvent_Obj* self, uint8_t* param)
+extern "C" int32_t ModelReferenceEffect_ProcessEvent(ModelReferenceEffect* self, uint8_t* param)
 {
     ModelReferenceEffect_ProcessEvent_Sub* sub = *reinterpret_cast<ModelReferenceEffect_ProcessEvent_Sub**>(reinterpret_cast<uint8_t*>(self) - 0x30);
     if (sub != nullptr) {
@@ -1347,21 +1347,21 @@ namespace ns_ModelReferenceEffect_DetachHitEffectArt {
 extern "C" void BGSAttachTechniques_DetachItem(void* self);
 extern "C" void* ReferenceEffect_GetTargetActor(void* self);
 
-struct Sub {
+struct RefAttachTechniqueInput {
     void* vtable;
 };
 
-struct Obj {
+struct ModelReferenceEffect {
     uint8_t unk00[0x68];
-    Sub sub68;
+    RefAttachTechniqueInput HitEffectArtData;
 };
 
-extern "C" void ModelReferenceEffect_DetachHitEffectArt(Obj* self)
+extern "C" void ModelReferenceEffect_DetachHitEffectArt(ModelReferenceEffect* self)
 {
-    BGSAttachTechniques_DetachItem(&self->sub68);
-    Sub* sub = &self->sub68;
+    BGSAttachTechniques_DetachItem(&self->HitEffectArtData);
+    RefAttachTechniqueInput* sub = &self->HitEffectArtData;
     void** vtbl = reinterpret_cast<void**>(sub->vtable);
-    reinterpret_cast<void(*)(Sub*)>(vtbl[1])(sub);
+    reinterpret_cast<void(*)(RefAttachTechniqueInput*)>(vtbl[1])(sub);
     void* result = ReferenceEffect_GetTargetActor(self);
     if (result != nullptr) {
         void** rvtbl = *reinterpret_cast<void***>(result);
@@ -1571,17 +1571,17 @@ public:
 };
 
 // Listener notified with the stored data and the new item.
-class TargetListener
+class ReferenceEffectController
 {
 public:
-    virtual ~TargetListener();
+    virtual ~ReferenceEffectController();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Notify(void* data, TargetItem* item);
 };
 
-struct TargetSlot
+struct RefAttachTechniqueInput
 {
     const void* const* vtable;
     void* data;
@@ -1591,33 +1591,33 @@ struct TargetSlot
 
 extern Actor* TESObjectREFR_pPlayerRefr;
 
-struct TargetTracker
+struct ModelReferenceEffect
 {
     void* unk00;
     void* unk08;
     void* unk10;
-    void* unk18;
+    void* pCell;
     void* unk20;
     void* unk28;
-    TargetListener* listener;
+    ReferenceEffectController* listener;
     void* unk38;
     void* unk40;
     void* unk48;
-    void* unk50;
-    void* unk58;
+    void* spAnimationGraphManager;
+    void* spLoadingTask;
     void* unk60;
-    TargetSlot slot;
-    void* unk78;
+    RefAttachTechniqueInput slot;
+    void* HitEffectArtData_spAttaching;
     void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
+    void* HitEffectArtData_pObject;
+    void* HitEffectArtData_pRace;
+    void* HitEffectArtData_pHavokWorld;
     void* unkA0;
-    void* unkA8;
-    void* unkB0;
-    void* unkB8;
-    void* unkC0;
-    void* unkC8;
+    void* HitEffectArtData_TechniqueSuffix;
+    void* LoadedDataSubBuffer;
+    void* pArtObject;
+    void* spCloneTask;
+    void* spArtObject3D;
     uint8_t flags;
 
     Actor* ReferenceEffect_GetTargetActor();
@@ -1627,7 +1627,7 @@ struct TargetTracker
 };
 
 // Refreshes the tracked item when the owner actor is the global actor and tells the listener.
-void TargetTracker::ModelReferenceEffect_SwitchFirstThirdPerson()
+void ModelReferenceEffect::ModelReferenceEffect_SwitchFirstThirdPerson()
 {
     if ((flags & 1) && listener)
     {
@@ -1708,25 +1708,25 @@ void ModelReferenceEffect_PostChangeAnimationManager(void* base, void** first, v
 // @f4 0x140c76440
 namespace ns_ModelReferenceEffect_SetupAnimEventSinks {
 struct Object;
-struct Object2;
-struct Object3;
+struct ModelReferenceEffect;
+struct BShkbAnimationGraph;
 struct Object4;
 struct Object5;
 struct Object6;
 
 struct Object
 {
-    Object3* m0; // +0x0
+    BShkbAnimationGraph* m0; // +0x0
 };
 
-struct Object2
+struct ModelReferenceEffect
 {
     int m0; // +0x0
     uint8_t pad4[0x24];
     unsigned char m28; // +0x28
 };
 
-struct Object3
+struct BShkbAnimationGraph
 {
     uint8_t pad0[0x68];
     unsigned char m68; // +0x68
@@ -1755,7 +1755,7 @@ struct Object6
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 void* BSTEventSource_BSAnimationGraphEvent_RegisterSink(void*, void*);
 
-bool ModelReferenceEffect_SetupAnimEventSinks(Object2* apArg1, Object* apArg2)
+bool ModelReferenceEffect_SetupAnimEventSinks(ModelReferenceEffect* apArg1, Object* apArg2)
 {
     Object4* tmp;
     int tmp2;
@@ -1764,14 +1764,14 @@ bool ModelReferenceEffect_SetupAnimEventSinks(Object2* apArg1, Object* apArg2)
         void* value;
         if (((uint8_t*)apArg1 - 0x48) != 0)
         {
-            value = &((Object2*)((uint8_t*)apArg1 - 0x10))->m28;
+            value = &((ModelReferenceEffect*)((uint8_t*)apArg1 - 0x10))->m28;
         }
         else
         {
             value = 0;
         }
         BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->m0->m68, value);
-        tmp2 = ((Object2*)((uint8_t*)apArg1 - 0x10))->m0;
+        tmp2 = ((ModelReferenceEffect*)((uint8_t*)apArg1 - 0x10))->m0;
         tmp = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &tmp);
         void* value10 = tmp;
@@ -1800,7 +1800,7 @@ struct LoadBuffer {
     uint8_t unk08[0x20];
 };
 
-struct SubObject {
+struct BGSLoadFormData {
     uint8_t unk00[0x28];
 };
 
@@ -1812,16 +1812,16 @@ struct StreamObject {
 struct Locals {
     StreamObject stream;
     LoadBuffer buffer;
-    SubObject sub;
+    BGSLoadFormData sub;
 };
 
-struct Owner {
+struct ModelReferenceEffect {
     uint8_t unk00[0x48];
     void* stream;
     uint8_t unk50[0x60];
-    void* buffer;
+    void* LoadedDataSubBuffer;
     uint8_t unkb8[0x10];
-    void* fallback;
+    void* spArtObject3D;
 };
 
 extern "C" {
@@ -1834,7 +1834,7 @@ extern void* AnimationStreamLoadGame_vftable[];
 
 void MemoryManager_UpdateInitState(void* allocator, void* state);
 void BGSLoadGameBuffer_ctor(LoadBuffer* buffer);
-void BGSLoadFormData_ctor(SubObject* sub);
+void BGSLoadFormData_ctor(BGSLoadFormData* sub);
 void BGSLoadGameSubBuffer_CreateLoadFormData(void** slot, LoadBuffer* buffer, int flags);
 bool IAnimationGraphManagerHolder_LoadAnimationGraphManager(void* stream, StreamObject* source);
 void* NiControllerManager_GetNiControllerManager(void* handle);
@@ -1842,9 +1842,9 @@ void TESObjectREFR_LoadControllerManager(void* obj, LoadBuffer* buffer, float va
 void AnimationStreamLoadGame_dtor(StreamObject* stream);
 void BGSLoadGameBuffer_dtor(LoadBuffer* buffer);
 
-void ModelReferenceEffect_RestoreLoadedAnimationData(Owner* owner)
+void ModelReferenceEffect_RestoreLoadedAnimationData(ModelReferenceEffect* owner)
 {
-    void** bufferSlot = &owner->buffer;
+    void** bufferSlot = &owner->LoadedDataSubBuffer;
 
     if (*bufferSlot != 0) {
         Locals locals;
@@ -1856,7 +1856,7 @@ void ModelReferenceEffect_RestoreLoadedAnimationData(Owner* owner)
         locals.stream.vtbl = AnimationStreamLoadGame_vftable;
         locals.stream.buffer = &locals.buffer;
         if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager(&owner->stream, &locals.stream)) {
-            void* obj = NiControllerManager_GetNiControllerManager(owner->fallback);
+            void* obj = NiControllerManager_GetNiControllerManager(owner->spArtObject3D);
             if (obj != 0)
                 TESObjectREFR_LoadControllerManager(obj, &locals.buffer, real_bf800000);
         }
@@ -2068,45 +2068,45 @@ bool ModelReferenceEffect_lambda_c1ca08a1_helper_func_cdecl(ManagedObject* const
 // @f4 0x140c76a10
 namespace ns_BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor {
 struct Node;
-struct Object;
+struct NiAVObject;
 
 struct Vtable {
     void* unk00;
     void* unk08;
     void* unk10;
     void* unk18;
-    Node* (*unk20)(Object*);
+    Node* (*unk20)(NiAVObject*);
 };
 
-struct Object {
+struct NiAVObject {
     Vtable* vtable;
     uint8_t unk08[0xb4];
-    float unkbc;
+    float m_kWorldBound_m_fRadius;
     uint8_t unkc0[0x48];
-    uint64_t unk108;
+    uint64_t m_uFlags;
 };
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;
+    NiAVObject** children;
     uint16_t capacity;
     uint16_t count;
 };
 
-int BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
-        object->unk108 |= 0x800;
+        object->m_uFlags |= 0x800;
         Vtable* vtable = (&object->vtable)[0];
-        object->unkbc = 1.0f;
+        object->m_kWorldBound_m_fRadius = 1.0f;
         Node* node = vtable->unk20(object);
         if (node) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor(child, visitor);
             }
         }
@@ -2378,62 +2378,62 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct ReferenceEffect {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t pCell;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint32_t handle;  // 38
+    uint64_t pController;  // 30
+    uint32_t hTarget;  // 38
 
     Handle ReferenceEffect_QTarget();
 };
 
-Handle Object::ReferenceEffect_QTarget()
+Handle ReferenceEffect::ReferenceEffect_QTarget()
 {
-    return Handle(handle);
+    return Handle(hTarget);
 }
 }   // namespace ns_ReferenceEffect_QTarget
 
 // @f4 0x140c76d50
 namespace ns_BGSArtObjectCloneTask_SetFlag {
 // An object with 32-bit flags at +0xc8.  src: reasoned name
-struct Flags {
+struct BGSArtObjectCloneTask {
     char unknown000[0xc8];
-    uint32_t bits;
+    uint32_t uiFlags;
 
     void BGSArtObjectCloneTask_SetFlag(uint32_t mask, bool on);
 };
 
 // Sets or clears the masked flags.
-void Flags::BGSArtObjectCloneTask_SetFlag(uint32_t mask, bool on)
+void BGSArtObjectCloneTask::BGSArtObjectCloneTask_SetFlag(uint32_t mask, bool on)
 {
     if (on)
-        bits |= mask;
+        uiFlags |= mask;
     else
-        bits &= ~mask;
+        uiFlags &= ~mask;
 }
 }   // namespace ns_BGSArtObjectCloneTask_SetFlag
 
 // @f4 0x140c76d70
 namespace ns_ModelReferenceEffect_SetFlag {
 // An object with 32-bit flags at +0xd0.  src: reasoned name
-struct Flags {
+struct ModelReferenceEffect {
     char unknown000[0xd0];
-    uint32_t bits;
+    uint32_t uiFlags;
 
     void ModelReferenceEffect_SetFlag(uint32_t mask, bool on);
 };
 
 // Sets or clears the masked flags.
-void Flags::ModelReferenceEffect_SetFlag(uint32_t mask, bool on)
+void ModelReferenceEffect::ModelReferenceEffect_SetFlag(uint32_t mask, bool on)
 {
     if (on)
-        bits |= mask;
+        uiFlags |= mask;
     else
-        bits &= ~mask;
+        uiFlags &= ~mask;
 }
 }   // namespace ns_ModelReferenceEffect_SetFlag
 

@@ -402,20 +402,20 @@ public:
     ~BSFixedString();
 };
 
-struct MessageBase;
-void BSScript_ICachedErrorMessage_ctor(MessageBase* message);
-void BSScript_ICachedErrorMessage_dtor(MessageBase* message);
+struct ICachedErrorMessage;
+void BSScript_ICachedErrorMessage_ctor(ICachedErrorMessage* message);
+void BSScript_ICachedErrorMessage_dtor(ICachedErrorMessage* message);
 void BSFixedString_ctor(BSFixedString* string);
 
-struct MessageBase {
+struct ICachedErrorMessage {
     void* vtable;
-    MessageBase() { BSScript_ICachedErrorMessage_ctor(this); }
-    ~MessageBase() { BSScript_ICachedErrorMessage_dtor(this); }
+    ICachedErrorMessage() { BSScript_ICachedErrorMessage_ctor(this); }
+    ~ICachedErrorMessage() { BSScript_ICachedErrorMessage_dtor(this); }
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
-struct ErrorMessage : MessageBase {
+struct ErrorMessage : ICachedErrorMessage {
     const char* text;
     BSFixedString name;
     ErrorMessage(const char* messageText)
@@ -426,9 +426,9 @@ struct ErrorMessage : MessageBase {
     }
 };
 
-struct MessageBase;
+struct ICachedErrorMessage;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -490,11 +490,11 @@ public:
     virtual void Slot39();
     virtual void Slot3A();
     virtual void Slot3B();
-    virtual void Report(MessageBase* message, uint32_t severity, uint32_t flags);
+    virtual void Report(ICachedErrorMessage* message, uint32_t severity, uint32_t flags);
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_32_uint(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_32_uint(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);

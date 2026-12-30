@@ -178,25 +178,25 @@ void hkProcessFactorycreate(void)
 
 // @f4 0x1419d1240
 namespace ns_hkArrayUtil_construct_hkProcessFactory_ProcessIdPair {
-struct Item24
+struct ProcessIdPair
 {
     uint8_t unk00[0x18];
 };
 
-void hkStringPtr_ctor(Item24* item);
+void hkStringPtr_ctor(ProcessIdPair* item);
 
-void hkArrayUtil_construct_hkProcessFactory_ProcessIdPair(Item24* items, int count)
+void hkArrayUtil_construct_hkProcessFactory_ProcessIdPair(ProcessIdPair* items, int count)
 {
     if (count <= 0)
         return;
 
     uint64_t remaining = (uint32_t)count;
-    Item24* current = items;
+    ProcessIdPair* current = items;
     do
     {
         if (current != 0)
             hkStringPtr_ctor(current);
-        current = (Item24*)((uint8_t*)current + 0x18);
+        current = (ProcessIdPair*)((uint8_t*)current + 0x18);
         --remaining;
     } while (remaining != 0);
 }
@@ -206,15 +206,15 @@ void hkArrayUtil_construct_hkProcessFactory_ProcessIdPair(Item24* items, int cou
 namespace ns_hkArrayUtil_destruct_hkProcessFactory_ProcessIdPair {
 void hkStringPtr_dtor(void* entry);
 
-struct Entry {
+struct hkStringPtr {
     char unk00[0x18];
 };
 
-struct Table {
-    Entry entries[1];
+struct ProcessIdPair {
+    hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkProcessFactory_ProcessIdPair(Table* table, int count)
+void hkArrayUtil_destruct_hkProcessFactory_ProcessIdPair(ProcessIdPair* table, int count)
 {
     for (int index = count - 1; index >= 0; --index)
     {
@@ -568,7 +568,7 @@ void hkArrayBase<hkProcessFactory::ProcessIdPair>::clear()
 namespace ns_hkArray_clearAndDeallocate_hkProcessFactory {
 extern "C" void hkStringPtr_dtor(void* a) throw();
 
-struct Node {
+struct ProcessIdPair {
     uint8_t data[0x18];
 };
 
@@ -583,7 +583,7 @@ struct Allocator {
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Array {
-    Node* data;
+    ProcessIdPair* data;
     int32_t size;
     int32_t capacityAndFlags;
 
@@ -592,13 +592,13 @@ struct Array {
 
 void Array::hkArray_clearAndDeallocate_hkProcessFactory()
 {
-    Node* arr = data;
+    ProcessIdPair* arr = data;
     for (int i = size - 1; i >= 0; --i) {
         hkStringPtr_dtor(&arr[i]);
     }
     size = 0;
     if (capacityAndFlags >= 0) {
-        ((Allocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(Node));
+        ((Allocator*)&hkContainerHeapAllocator_s_alloc)->Free(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(ProcessIdPair));
     }
     data = 0;
     capacityAndFlags = (int32_t)0x80000000;

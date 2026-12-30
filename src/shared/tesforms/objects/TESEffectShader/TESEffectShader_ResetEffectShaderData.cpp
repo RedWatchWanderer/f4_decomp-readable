@@ -16,12 +16,12 @@ static inline void setTexture(NiPointer<NiTexture>& texture, NiTexture* replacem
     }
 }
 
-struct Color {
+struct NiColorA {
     float r, g, b, a;
-    Color(float red, float green, float blue, float alpha) : r(red), g(green), b(blue), a(alpha) {}
+    NiColorA(float red, float green, float blue, float alpha) : r(red), g(green), b(blue), a(alpha) {}
 
-    Color operator*(float scale) const {
-        Color result = *this;
+    NiColorA operator*(float scale) const {
+        NiColorA result = *this;
         result.r *= scale;
         result.g *= scale;
         result.b *= scale;
@@ -42,37 +42,37 @@ static unsigned char blue(unsigned color) {
     return static_cast<unsigned char>(color >> 16);
 }
 
-struct ShaderForm {
+struct TESEffectShader {
     unsigned char formAndTextures[0x50];
     int sourceBlend, blendOperation, depthCompare;
-    unsigned fillColor;
+    unsigned Data_uiFillColor1;
     float fillFadeIn, fillHold, fillFadeOut, fillPersistentRatio;
     float fillPulseAmplitude, fillPulseFrequency, textureSpeedU, textureSpeedV;
     float edgeFalloff;
-    unsigned edgeColor;
+    unsigned Data_uiEdgeColor;
     float edgeFadeIn, edgeHold, edgeFadeOut, edgePersistentRatio;
     float edgePulseAmplitude, edgePulseFrequency, fillAlpha, edgeAlpha;
     int destinationBlend;
     unsigned char particleSettings[8];
     float alphaTest;
     unsigned char animationSettings[0x30];
-    unsigned flags;
+    unsigned Data_uiFlags;
     float scaleU, scaleV;
 
-    bool flag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+    bool flag(unsigned bit) const { return ((Data_uiFlags >> bit) & 1) != 0; }
 };
 
-struct EffectContext {
+struct NiAVObject {
     unsigned char effectData[0xbc];
-    float radius;
+    float m_kWorldBound_m_fRadius;
 };
 
-struct ShaderMaterial {
-    unsigned references;
-    void* owner;
+struct BSEffectShaderData {
+    unsigned uiRefCount;
+    void* pNodeFilterFunction;
     NiPointer<NiTexture> fillTexture, paletteTexture, holesTexture;
-    unsigned textureMode;
-    Color fill, edge;
+    unsigned eTextureClampMode;
+    NiColorA fill, edge;
     float baseAlpha, fillLevel, edgeLevel;
     NiPoint2 offset;
     float scaleU, scaleV;
@@ -86,11 +86,11 @@ extern NiTexture* BSGraphics_gState_pDefaultTexEffectMap_m_pObject;
 extern NiTexture* BSGraphics_gState_pDefaultTextureBlack_m_pObject;
 extern unsigned BlendModeTranslate[], ZTestTranslate[];
 
-void TESEffectShader_ResetEffectShaderData(const ShaderForm& form, ShaderMaterial& material, const EffectContext* context,
+void TESEffectShader_ResetEffectShaderData(const TESEffectShader& form, BSEffectShaderData& material, const NiAVObject* context,
                    NiTexture* fillTexture, NiTexture* holesTexture, NiTexture* paletteTexture)
 {
-    unsigned fill = form.fillColor;
-    unsigned edge = form.edgeColor;
+    unsigned fill = form.Data_uiFillColor1;
+    unsigned edge = form.Data_uiEdgeColor;
     if (fillTexture)
         setTexture(material.fillTexture, fillTexture);
     else
@@ -103,8 +103,8 @@ void TESEffectShader_ResetEffectShaderData(const ShaderForm& form, ShaderMateria
         setTexture(material.holesTexture, holesTexture);
 
     const float channelScale = 1.0f / 255.0f;
-    material.fill = Color(red(fill), green(fill), blue(fill), 0.0f) * channelScale;
-    material.edge = Color(red(edge), green(edge), blue(edge), 0.0f) * channelScale;
+    material.fill = NiColorA(red(fill), green(fill), blue(fill), 0.0f) * channelScale;
+    material.edge = NiColorA(red(edge), green(edge), blue(edge), 0.0f) * channelScale;
     material.fillLevel = form.fillFadeIn == 0.0f && form.fillHold == 0.0f ? form.fillAlpha : 0.0f;
     material.edgeLevel = form.edgeFadeIn == 0.0f && form.edgeHold == 0.0f ? form.edgeAlpha : 0.0f;
     material.offset.x = 0.0f;
@@ -113,7 +113,7 @@ void TESEffectShader_ResetEffectShaderData(const ShaderForm& form, ShaderMateria
     material.scaleV = form.scaleV;
     material.edgeFalloff = form.edgeFalloff;
     if (context)
-        material.diameter = context->radius * 2.0f;
+        material.diameter = context->m_kWorldBound_m_fRadius * 2.0f;
     material.sourceBlend = BlendModeTranslate[form.sourceBlend];
     material.destinationBlend = BlendModeTranslate[form.destinationBlend];
     material.depthCompare = ZTestTranslate[form.depthCompare];
@@ -126,7 +126,7 @@ void TESEffectShader_ResetEffectShaderData(const ShaderForm& form, ShaderMateria
     material.option9 = form.flag(9);
     material.option11 = form.flag(11);
     if (form.flag(4))
-        material.edge = Color(red(edge) - 255.0f, green(edge) - 255.0f, blue(edge) - 255.0f, 0.0f) * channelScale;
+        material.edge = NiColorA(red(edge) - 255.0f, green(edge) - 255.0f, blue(edge) - 255.0f, 0.0f) * channelScale;
     else
-        material.edge = Color(red(edge), green(edge), blue(edge), 0.0f) * channelScale;
+        material.edge = NiColorA(red(edge), green(edge), blue(edge), 0.0f) * channelScale;
 }

@@ -12,17 +12,17 @@
 
 // @f4 0x1417225a0
 namespace ns_hknpMotionCinfo_ctor {
-struct Object;
+struct hknpMotionCinfo;
 
-struct Object
+struct hknpMotionCinfo
 {
-    unsigned short m0;
-    unsigned char m2;
+    unsigned short m_motionPropertiesId;
+    unsigned char m_enableDeactivation;
     uint8_t pad3[0x1];
-    int m4;
-    int m8;
-    int mc;
-    int m10;
+    int m_inverseMass;
+    int m_massFactor;
+    int m_maxLinearAccelerationDistancePerStep;
+    int m_maxRotationToPreventTunneling;
     uint8_t pad14[0xc];
     __m128 m20;
     __m128 m30;
@@ -34,15 +34,15 @@ struct Object
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 
-Object* hknpMotionCinfo_ctor(Object* apArg1)
+hknpMotionCinfo* hknpMotionCinfo_ctor(hknpMotionCinfo* apArg1)
 {
-    apArg1->m0 = 0xffff;
-    (&apArg1->m2)[0] = 1;
-    apArg1->m4 = 0x3f800000;
-    apArg1->m8 = 0x3f800000;
+    apArg1->m_motionPropertiesId = 0xffff;
+    (&apArg1->m_enableDeactivation)[0] = 1;
+    apArg1->m_inverseMass = 0x3f800000;
+    apArg1->m_massFactor = 0x3f800000;
     __m128 value1 = g_vectorfConstants_3_m128_f32_0;
-    apArg1->mc = 0x5f7ffff0;
-    apArg1->m10 = 0x5f7ffff0;
+    apArg1->m_maxLinearAccelerationDistancePerStep = 0x5f7ffff0;
+    apArg1->m_maxRotationToPreventTunneling = 0x5f7ffff0;
     apArg1->m20 = value1;
     apArg1->m30 = _mm_setzero_ps();
     __m128 value2 = g_vectorfConstants_32_m128_f32_0;

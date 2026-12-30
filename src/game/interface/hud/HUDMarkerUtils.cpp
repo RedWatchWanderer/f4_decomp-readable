@@ -399,7 +399,7 @@ uint32_t SlotSixVisitor::HUDMarkerUtils_lambda_ac010ba8_operator_call(SlotSixObj
 // @f4 0x140a3ca00
 namespace ns_HUDMarkerUtils_lambda_ac010ba8_helper_func_cdecl {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class SlotSixObject {
+class BGSBaseAlias {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -412,7 +412,7 @@ public:
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t HUDMarkerUtils_lambda_ac010ba8_helper_func_cdecl(SlotSixObject* object)
+uint32_t HUDMarkerUtils_lambda_ac010ba8_helper_func_cdecl(BGSBaseAlias* object)
 {
     if (object) {
         object->Slot06();
@@ -834,7 +834,7 @@ public:
 };
 
 // src: reasoned name. An object with a spin lock at +0x628 and the part worked on under it at +0xc80.
-struct LockedWorkOwner_628_c80 {
+struct PlayerCharacter {
     char unk000[0x628];
     BSSpinLock lock;  // 628
     char unk630[0x650];
@@ -845,7 +845,7 @@ void BSTArray_ForEach_lambda_67e68ebd(void* part, void* argument) throw();  // t
 
 // src: reasoned name (one instance of a template). Runs 0x140a3d2f0 on the part at +0xc80 with the argument while
 // holding the object's lock.
-void PlayerCharacter_ForEachActorToDisplayOnTheHUD_lambda_67e68ebd(LockedWorkOwner_628_c80* owner, void* argument)
+void PlayerCharacter_ForEachActorToDisplayOnTheHUD_lambda_67e68ebd(PlayerCharacter* owner, void* argument)
 {
     BSAutoSpinLock locker(&owner->lock);
     BSTArray_ForEach_lambda_67e68ebd(owner->part, argument);
@@ -950,18 +950,18 @@ struct Block {
     uint32_t d;
 };
 
-struct Entry {
-    Block blk;
-    uint64_t e;
-    uint32_t f;
-    uint32_t g;
-    uint32_t h;
-    uint32_t i;
-    uint32_t j;
-    uint32_t k;
-    uint32_t l;
-    uint8_t m;
-    uint8_t n;
+struct HUDMarkerData {
+    Block hMarkerTarget;
+    uint64_t MovieCoords;
+    uint32_t fHeading;
+    uint32_t fDistanceToPlayerSqr;
+    uint32_t fMarkerDisplayDistance;
+    uint32_t eMarkerIconType;
+    uint32_t eRelativeMarkerHeight;
+    uint32_t eMapMarkerSubCategories;
+    uint32_t eMapMarkerType;
+    uint8_t bShowFloatingQuestMarker;
+    uint8_t bHostile;
 };
 
 struct Container {
@@ -969,23 +969,23 @@ struct Container {
     int32_t count;
 };
 
-extern "C" Entry* BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve(Container* c);
+extern "C" HUDMarkerData* BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve(Container* c);
 
-int BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add(Container* self, Entry* src)
+int BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add(Container* self, HUDMarkerData* src)
 {
-    Entry* dst = BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve(self);
+    HUDMarkerData* dst = BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve(self);
     if (dst) {
-        dst->blk = src->blk;
-        dst->e = src->e;
-        dst->f = src->f;
-        dst->g = src->g;
-        dst->h = src->h;
-        dst->i = src->i;
-        dst->j = src->j;
-        dst->k = src->k;
-        dst->l = src->l;
-        dst->m = src->m;
-        dst->n = src->n;
+        dst->hMarkerTarget = src->hMarkerTarget;
+        dst->MovieCoords = src->MovieCoords;
+        dst->fHeading = src->fHeading;
+        dst->fDistanceToPlayerSqr = src->fDistanceToPlayerSqr;
+        dst->fMarkerDisplayDistance = src->fMarkerDisplayDistance;
+        dst->eMarkerIconType = src->eMarkerIconType;
+        dst->eRelativeMarkerHeight = src->eRelativeMarkerHeight;
+        dst->eMapMarkerSubCategories = src->eMapMarkerSubCategories;
+        dst->eMapMarkerType = src->eMapMarkerType;
+        dst->bShowFloatingQuestMarker = src->bShowFloatingQuestMarker;
+        dst->bHostile = src->bHostile;
     }
     return self->count - 1;
 }

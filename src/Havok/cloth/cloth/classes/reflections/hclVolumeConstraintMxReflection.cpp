@@ -197,8 +197,8 @@ struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,u
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
-struct ArrayOwner{unsigned char base[0x20];ArrayStorage d,c,b,a;void hclConstraintSet_dtor();void hclVolumeConstraintMx_dtor();};
-void ArrayOwner::hclVolumeConstraintMx_dtor(){a.release(32);b.release(352);c.release(32);d.release(352);hclConstraintSet_dtor();}
+struct hclVolumeConstraintMx{unsigned char base[0x20];ArrayStorage d,c,b,a;void hclConstraintSet_dtor();void hclVolumeConstraintMx_dtor();};
+void hclVolumeConstraintMx::hclVolumeConstraintMx_dtor(){a.release(32);b.release(352);c.release(32);d.release(352);hclConstraintSet_dtor();}
 }   // namespace ns_hclVolumeConstraintMx_dtor
 
 // @f4 0x141e05590
@@ -280,7 +280,7 @@ hclVolumeConstraintMx* hclVolumeConstraintMx::hclVolumeConstraintMx_scalar_delet
 
 // @f4 0x141e05640
 namespace ns_hkArrayBase_hclVolumeConstraintMx_ApplyBatchData_clearAndDeallocate {
-class Allocator
+class hkMemoryAllocator
 {
 public:
     virtual void Method0();
@@ -297,7 +297,7 @@ struct ArrayStorage
     int capacity;
 };
 
-void hkArrayBase_hclVolumeConstraintMx_ApplyBatchData_clearAndDeallocate(ArrayStorage *array, Allocator *allocator)
+void hkArrayBase_hclVolumeConstraintMx_ApplyBatchData_clearAndDeallocate(ArrayStorage *array, hkMemoryAllocator *allocator)
 {
     int capacity = array->capacity;
     array->size = 0;
@@ -311,8 +311,8 @@ void hkArrayBase_hclVolumeConstraintMx_ApplyBatchData_clearAndDeallocate(ArraySt
 
 // @f4 0x141e056a0
 namespace ns_hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate {
-struct Element { const char* name; int type; const char* valueClass; int flags; };
-struct Allocator {
+struct ApplySingleData { const char* name; int type; const char* valueClass; int flags; };
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -320,16 +320,16 @@ struct Allocator {
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
-    Element* data;
+    ApplySingleData* data;
     int count;
     int capacity;
-    void hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ApplySingleData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -337,7 +337,7 @@ void Array::hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocate
 
 // @f4 0x141e05700
 namespace ns_hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocate {
-class MemoryAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
@@ -347,7 +347,7 @@ public:
     virtual void unknown020(void* buffer, int32_t numBytes);
 };
 
-struct Element
+struct FrameBatchData
 {
     unsigned char unknown000[0x160];
 };
@@ -361,19 +361,19 @@ public:
         kDontDeallocate = (int32_t)0x80000000
     };
 
-    void hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocate(MemoryAllocator& allocator);
+    void hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocate(hkMemoryAllocator& allocator);
 
-    Element* _data;
+    FrameBatchData* _data;
     int32_t _size;
     int32_t _capacityAndFlags;
 };
 
-void hkArray::hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocate(MemoryAllocator& allocator)
+void hkArray::hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
     {
-        allocator.unknown020(_data, (_capacityAndFlags & kCapacityMask) * sizeof(Element));
+        allocator.unknown020(_data, (_capacityAndFlags & kCapacityMask) * sizeof(FrameBatchData));
         _data = 0;
         _capacityAndFlags = kDontDeallocate;
     }
@@ -387,9 +387,9 @@ void hkArray::hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocat
 
 // @f4 0x141e05760
 namespace ns_hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate {
-struct Element { const char* name; int type; const char* valueClass; int flags; };
+struct FrameSingleData { const char* name; int type; const char* valueClass; int flags; };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -399,17 +399,17 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
+    FrameSingleData* data;
     int count;
     int capacity;
-    void hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hclVolumeConstraintMx_FrameSingleData_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(FrameSingleData));
     data = 0;
     capacity = 0x80000000;
 }

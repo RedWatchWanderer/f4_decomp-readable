@@ -52,18 +52,18 @@ void BSBlendTreadTransfInterpolator_IsEqual(void)
 
 // @f4 0x141c2b7a0
 namespace ns_BSBlendTreadTransfInterpolator_CopyMembers {
-struct Object
+struct BSBlendTreadTransfInterpolator
 {
     uint8_t unknown000[0x48];
-    uint32_t unknown048;
+    uint32_t fCurrLerp;
 };
 
-void NiBlendInterpolator_CopyMembers(Object* object, Object* source);
+void NiBlendInterpolator_CopyMembers(BSBlendTreadTransfInterpolator* object, BSBlendTreadTransfInterpolator* source);
 
-void BSBlendTreadTransfInterpolator_CopyMembers(Object* object, Object* source)
+void BSBlendTreadTransfInterpolator_CopyMembers(BSBlendTreadTransfInterpolator* object, BSBlendTreadTransfInterpolator* source)
 {
     NiBlendInterpolator_CopyMembers(object, source);
-    source->unknown048 = object->unknown048;
+    source->fCurrLerp = object->fCurrLerp;
 }
 }   // namespace ns_BSBlendTreadTransfInterpolator_CopyMembers
 
@@ -107,13 +107,13 @@ BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator() : value(0)
 
 // @f4 0x141c2b800
 namespace ns_BSBlendTreadTransfInterpolator_dtor {
-struct Obj {
+struct BSBlendTreadTransfInterpolator {
     void* m_value;
 };
 
 extern "C" char BSBlendTreadTransfInterpolator_vftable;
-extern "C" void NiBlendInterpolator_dtor(Obj*);
-void BSBlendTreadTransfInterpolator_dtor(Obj* self) { self->m_value = &BSBlendTreadTransfInterpolator_vftable; NiBlendInterpolator_dtor(self); }
+extern "C" void NiBlendInterpolator_dtor(BSBlendTreadTransfInterpolator*);
+void BSBlendTreadTransfInterpolator_dtor(BSBlendTreadTransfInterpolator* self) { self->m_value = &BSBlendTreadTransfInterpolator_vftable; NiBlendInterpolator_dtor(self); }
 }   // namespace ns_BSBlendTreadTransfInterpolator_dtor
 
 // @f4 0x141c2b820
@@ -154,7 +154,7 @@ bool Update(BSBlendTreadTransfInterpolatorUpdateView* interpolator, float time, 
 namespace ns_BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType {
 // BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType: calls virtual function 51 of the given object (this object is not used).
 // src: reasoned (name unknown)
-class Inner {
+class NiInterpolator {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -210,13 +210,13 @@ public:
     virtual void Unk33();  // 198
 };
 
-struct Object {
+struct BSBlendTreadTransfInterpolator {
     uint64_t unk00;  // 00
 
-    void BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(Inner* a_object);
+    void BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void Object::BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(Inner* a_object)
+void BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object)
 {
     a_object->Unk33();
 }

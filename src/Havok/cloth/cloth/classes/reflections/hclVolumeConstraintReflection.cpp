@@ -145,8 +145,8 @@ namespace ns_hclVolumeConstraint_dtor {
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
 template<class T>struct Array {T* data;int count;unsigned capacity;void Clear(Allocator* allocator){count=0;if((capacity&0x80000000)==0)allocator->ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 struct Entry {unsigned __int64 field0,field8,field10,field18;};
-struct Object {void* field0;void* field8;void* field10;void* field18;Array<Entry> first;Array<Entry> second;void hclConstraintSet_dtor();void hclVolumeConstraint_dtor();};
-void Object::hclVolumeConstraint_dtor(){second.Clear(&hkContainerHeapAllocator_s_alloc);first.Clear(&hkContainerHeapAllocator_s_alloc);hclConstraintSet_dtor();}
+struct hclVolumeConstraint {void* field0;void* field8;void* field10;void* field18;Array<Entry> first;Array<Entry> second;void hclConstraintSet_dtor();void hclVolumeConstraint_dtor();};
+void hclVolumeConstraint::hclVolumeConstraint_dtor(){second.Clear(&hkContainerHeapAllocator_s_alloc);first.Clear(&hkContainerHeapAllocator_s_alloc);hclConstraintSet_dtor();}
 }   // namespace ns_hclVolumeConstraint_dtor
 
 // @f4 0x141e04da0
@@ -201,8 +201,8 @@ void* DeletehclVolumeConstraint(void* object, uint32_t flags) {
 
 // @f4 0x141e04e50
 namespace ns_hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate {
-struct Element { const char* name; int type; const char* valueClass; int flags; };
-struct Allocator {
+struct ApplyData { const char* name; int type; const char* valueClass; int flags; };
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -210,16 +210,16 @@ struct Allocator {
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
-    Element* data;
+    ApplyData* data;
     int count;
     int capacity;
-    void hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ApplyData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -227,9 +227,9 @@ void Array::hkArrayBase_hclVolumeConstraint_ApplyData_clearAndDeallocate(Allocat
 
 // @f4 0x141e04eb0
 namespace ns_hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate {
-struct Element { const char* name; int type; const char* valueClass; int flags; };
+struct FrameData { const char* name; int type; const char* valueClass; int flags; };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -239,17 +239,17 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
+    FrameData* data;
     int count;
     int capacity;
-    void hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hclVolumeConstraint_FrameData_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(FrameData));
     data = 0;
     capacity = 0x80000000;
 }

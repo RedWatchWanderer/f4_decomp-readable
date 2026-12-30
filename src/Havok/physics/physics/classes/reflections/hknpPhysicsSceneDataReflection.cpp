@@ -116,9 +116,9 @@ void* getVtablehknpRefWorldCinfo()
 
 // @f4 0x141e06f60
 namespace ns_hknpRefWorldCinfo_dtor {
-struct Object;
+struct hknpRefWorldCinfo;
 
-struct Object
+struct hknpRefWorldCinfo
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -128,7 +128,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hknpWorldCinfo_dtor(void*);
 
-void* hknpRefWorldCinfo_dtor(Object* apArg1)
+void* hknpRefWorldCinfo_dtor(hknpRefWorldCinfo* apArg1)
 {
     hknpWorldCinfo_dtor(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;
@@ -158,7 +158,7 @@ void hknpWorldCinfo_dtor(void* self);
 extern char hkBaseObject_vftable;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Object
+struct hknpRefWorldCinfo
 {
     void* vtable;
     char unk08[0x2];
@@ -178,7 +178,7 @@ struct TlsVtable
     virtual void unk10(void* object, uint32_t size);
 };
 
-Object* hknpRefWorldCinfo_scalar_deleting_dtor(Object* self, int flags)
+hknpRefWorldCinfo* hknpRefWorldCinfo_scalar_deleting_dtor(hknpRefWorldCinfo* self, int flags)
 {
     hknpWorldCinfo_dtor((char*)self + 0x10);
     self->vtable = &hkBaseObject_vftable;

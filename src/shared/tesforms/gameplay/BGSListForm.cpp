@@ -333,20 +333,20 @@ struct SimpleArray {
 
 // The form list the target walks: its own form array, plus a pointer to the
 // array of form IDs that scripts added later.
-struct FormList {
+struct BGSListForm {
     uint8_t header[0x20];
     SimpleArray<TESForm*> forms;
-    SimpleArray<uint32_t>* addedIDs;
+    SimpleArray<uint32_t>* pScriptAddedTempFormA;
 };
 
-TESForm* BGSListForm_GetItemAtIndex(FormList* list, uint32_t index)
+TESForm* BGSListForm_GetItemAtIndex(BGSListForm* list, uint32_t index)
 {
     TESForm* form = 0;
     uint32_t count = 0;
-    if (list->addedIDs) {
-        count = list->addedIDs->size();
+    if (list->pScriptAddedTempFormA) {
+        count = list->pScriptAddedTempFormA->size();
         if (index < count) {
-            form = TESForm_GetFormByNumericID((*list->addedIDs)[index]);
+            form = TESForm_GetFormByNumericID((*list->pScriptAddedTempFormA)[index]);
             if (form)
                 return form;
         }
@@ -375,13 +375,13 @@ struct SimpleArray {
 
 // The form list the target walks: its own form array, plus a pointer to the
 // array of form IDs that scripts added later.
-struct FormList {
+struct BGSListForm {
     uint8_t header[0x20];
     SimpleArray<TESForm*> forms;
     SimpleArray<uint32_t>* addedIDs;
 };
 
-TESForm* BGSListForm_GetItemAtIndex_2(FormList* list, uint32_t index)
+TESForm* BGSListForm_GetItemAtIndex_2(BGSListForm* list, uint32_t index)
 {
     TESForm* form = 0;
     uint32_t count = 0;
@@ -555,7 +555,7 @@ struct LocalBSTArray : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
 
-struct LocalBGSListForm
+struct BGSListForm
 {
     char pad00[0x20];
     LocalBSTArray<LocalTESForm*> ArrayOfForms;        // 0x20
@@ -563,12 +563,12 @@ struct LocalBGSListForm
     uint32_t iScriptAddedFormCount;                             // 0x40
 };
 
-void TESForm_SaveGame(LocalBGSListForm* form, BGSSaveFormBuffer* apSaveGameBuffer);
+void TESForm_SaveGame(BGSListForm* form, BGSSaveFormBuffer* apSaveGameBuffer);
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t aiNewSize);
 void BGSSaveGameBuffer_SaveFormID(BGSSaveFormBuffer* buffer, uint32_t aiFormID, uint32_t aiMetaData);
 void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer* buffer, const LocalTESForm* apForm, uint32_t aiMetaData);
 
-void BGSListForm_SaveGame(LocalBGSListForm* form, BGSSaveFormBuffer* apSaveGameBuffer)
+void BGSListForm_SaveGame(BGSListForm* form, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     TESForm_SaveGame(form, apSaveGameBuffer);
     if (apSaveGameBuffer->flags & 0x80000000)
@@ -850,20 +850,20 @@ struct SimpleArray {
 
 // The form list the target walks: its own form array, plus a pointer to the
 // array of form IDs that scripts added later.
-struct FormList {
+struct BGSListForm {
     uint8_t header[0x20];
     SimpleArray<TESForm*> forms;
-    SimpleArray<uint32_t>* addedIDs;
+    SimpleArray<uint32_t>* pScriptAddedTempFormA;
 };
 
-TESForm* BGSListForm_FindItemAtIndex(FormList* list, uint32_t index)
+TESForm* BGSListForm_FindItemAtIndex(BGSListForm* list, uint32_t index)
 {
     TESForm* form = 0;
     uint32_t count = 0;
-    if (list->addedIDs) {
-        count = list->addedIDs->size();
+    if (list->pScriptAddedTempFormA) {
+        count = list->pScriptAddedTempFormA->size();
         if (index < count) {
-            form = TESForm_GetFormByNumericID((*list->addedIDs)[index]);
+            form = TESForm_GetFormByNumericID((*list->pScriptAddedTempFormA)[index]);
             if (form)
                 return form;
         }

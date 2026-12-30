@@ -7,7 +7,7 @@
 
 // @f4 0x14253a220
 namespace ns_MovementAvoidancePriority_Write {
-class Stream
+class BSPathingStreamWrite
 {
 public:
     virtual void Slot0();
@@ -17,24 +17,24 @@ public:
     virtual void WriteUInt32(uint32_t value);
 };
 
-struct Pair
+struct MovementAvoidancePriority
 {
-    void MovementAvoidancePriority_Write(Stream* stream);
+    void MovementAvoidancePriority_Write(BSPathingStreamWrite* stream);
 
-    uint32_t first;
-    uint32_t second;
+    uint32_t iPriority;
+    uint32_t iTieBreaker;
 };
 
-void Pair::MovementAvoidancePriority_Write(Stream* stream)
+void MovementAvoidancePriority::MovementAvoidancePriority_Write(BSPathingStreamWrite* stream)
 {
-    stream->WriteUInt32(first);
-    stream->WriteUInt32(second);
+    stream->WriteUInt32(iPriority);
+    stream->WriteUInt32(iTieBreaker);
 }
 }   // namespace ns_MovementAvoidancePriority_Write
 
 // @f4 0x14253a260
 namespace ns_MovementAvoidancePriority_Read {
-struct Stream {
+struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -43,7 +43,7 @@ struct Stream {
 };
 
 // Writes the object's first two 32-bit members to the stream, one after the other (its fifth virtual function).
-void MovementAvoidancePriority_Read(uint32_t* object, Stream* stream)
+void MovementAvoidancePriority_Read(uint32_t* object, BSPathingStreamRead* stream)
 {
     stream->Write(object);
     stream->Write(object + 1);

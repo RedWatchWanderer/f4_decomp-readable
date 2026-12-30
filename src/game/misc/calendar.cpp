@@ -261,21 +261,21 @@ struct Member {
 };
 
 // The part's value at +0x30.  src: reasoned name
-struct Part {
+struct TESGlobal {
     char unknown000[0x30];
     float value;
 };
 
 // An object with an optional part at +0x20.  src: reasoned name
-struct Owner {
+struct Calendar {
     char unknown000[0x20];
-    Part* part;
+    TESGlobal* part;
 
     float Calendar_GetHour() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::Calendar_GetHour() const
+float Calendar::Calendar_GetHour() const
 {
     return part ? part->value : 12.0f;
 }
@@ -285,25 +285,25 @@ float Owner::Calendar_GetHour() const
 namespace ns_Calendar_GetDaysPassed {
 extern float real_3f800000; // the default
 
-struct Calendar_GetDaysPassed_Data
+struct TESGlobal
 {
     uint8_t unk00[0x30];
     float   value; // 0x30
 };
 
 // Reasoned: the data's value (0x28) as an integer, or the default.
-struct Calendar_GetDaysPassed_Owner
+struct Calendar
 {
     int64_t Calendar_GetDaysPassed() const;
 
     uint8_t             unk00[0x28];
-    Calendar_GetDaysPassed_Data* data; // 0x28
+    TESGlobal* pGameDaysPassed; // 0x28
 };
 
-int64_t Calendar_GetDaysPassed_Owner::Calendar_GetDaysPassed() const
+int64_t Calendar::Calendar_GetDaysPassed() const
 {
-    if (data)
-        return (int64_t)data->value;
+    if (pGameDaysPassed)
+        return (int64_t)pGameDaysPassed->value;
     return (int64_t)real_3f800000;
 }
 }   // namespace ns_Calendar_GetDaysPassed
@@ -316,21 +316,21 @@ struct Member {
 };
 
 // The part's value at +0x30.  src: reasoned name
-struct Part {
+struct TESGlobal {
     char unknown000[0x30];
     float value;
 };
 
 // An object with an optional part at +0x28.  src: reasoned name
-struct Owner {
+struct Calendar {
     char unknown000[0x28];
-    Part* part;
+    TESGlobal* part;
 
     float Calendar_GetDaysPassedExact() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::Calendar_GetDaysPassedExact() const
+float Calendar::Calendar_GetDaysPassedExact() const
 {
     return part ? part->value : 1.0f;
 }
@@ -341,23 +341,23 @@ namespace ns_Calendar_GetHoursPassedExact {
 extern float real_41c00000;
 extern float real_3f800000;
 
-struct Inner
+struct TESGlobal
 {
     char pad[0x30];
-    float value;
+    float fValue;
 };
 
-struct Owner
+struct Calendar
 {
     char pad[0x28];
-    Inner* inner;
+    TESGlobal* pGameDaysPassed;
 };
 
 // Returns the optional child's value scaled by the global factor, with a unit fallback.
-float Calendar_GetHoursPassedExact(Owner* self)
+float Calendar_GetHoursPassedExact(Calendar* self)
 {
-    if (self->inner) {
-        __m128 value = _mm_load_ss(&self->inner->value);
+    if (self->pGameDaysPassed) {
+        __m128 value = _mm_load_ss(&self->pGameDaysPassed->fValue);
         __m128 scale = _mm_load_ss(&real_41c00000);
         return _mm_cvtss_f32(_mm_mul_ss(value, scale));
     }
@@ -395,24 +395,24 @@ int Calendar_GetMidnightsPassed(const UnknownRecord* record)
 namespace ns_Calendar_GetDayOfTheWeek {
 extern float real_3f800000;
 
-struct Value
+struct TESGlobal
 {
     uint8_t unknown000[0x30];
-    float field030;
+    float fValue;
 };
 
-struct Object
+struct Calendar
 {
     uint8_t unknown000[0x28];
-    Value* value;
+    TESGlobal* pGameDaysPassed;
 };
 
-uint32_t Calendar_GetDayOfTheWeek(const Object* object)
+uint32_t Calendar_GetDayOfTheWeek(const Calendar* object)
 {
     float value;
-    Value* data = object->value;
+    TESGlobal* data = object->pGameDaysPassed;
     if (data != NULL)
-        value = data->field030;
+        value = data->fValue;
     else
         value = real_3f800000;
     int64_t index = static_cast<int64_t>(value);
@@ -422,16 +422,16 @@ uint32_t Calendar_GetDayOfTheWeek(const Object* object)
 
 // @f4 0x140d1dc30
 namespace ns_Calendar_GetDayOfWeekString {
-struct DayHolder
+struct TESGlobal
 {
     uint8_t unknown000[0x30];
-    float value;
+    float fValue;
 };
 
-struct Object
+struct Calendar
 {
     uint8_t unknown000[0x28];
-    DayHolder* holder;
+    TESGlobal* pGameDaysPassed;
 };
 
 struct DayEntry
@@ -443,12 +443,12 @@ struct DayEntry
 extern float real_3f800000;
 extern DayEntry* pGSDay[];
 
-const char* Calendar_GetDayOfWeekString(Object* object)
+const char* Calendar_GetDayOfWeekString(Calendar* object)
 {
-    DayHolder* holder = object->holder;
+    TESGlobal* holder = object->pGameDaysPassed;
     float value;
     if (holder != 0)
-        value = holder->value;
+        value = holder->fValue;
     else
         value = real_3f800000;
 
@@ -464,24 +464,24 @@ const char* Calendar_GetDayOfWeekString(Object* object)
 
 // @f4 0x140d1dc90
 namespace ns_Calendar_GetTimeScale {
-struct Inner
+struct TESGlobal
 {
     uint8_t unk00[0x30];
     float value; // 0x30
 };
 
-struct Object
+struct Calendar
 {
     float Calendar_GetTimeScale() const;
 
     uint8_t unk00[0x30];
-    Inner* inner; // 0x30
+    TESGlobal* pTimeScale; // 0x30
 };
 
 // Returns the inner object's value.
-float Object::Calendar_GetTimeScale() const
+float Calendar::Calendar_GetTimeScale() const
 {
-    return inner->value;
+    return pTimeScale->value;
 }
 }   // namespace ns_Calendar_GetTimeScale
 

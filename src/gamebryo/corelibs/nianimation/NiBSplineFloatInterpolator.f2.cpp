@@ -18,7 +18,7 @@ bool NiBSplineFloatInterpolator_IsEqual(const NiBSplineFloatInterpolator* self, 
 }
 
 // @f4 0x141c38930
-struct Spline {
+struct NiBSplineData {
     void NiBSplineData_GetValueDegree3(float time,float* output,int dimension,void* data,unsigned int start);
 };
 struct Interpolator {
@@ -27,7 +27,7 @@ struct Interpolator {
     float lastTime;
     int field14;
     float startTime,endTime;
-    Spline* spline;
+    NiBSplineData* spline;
     void* controlData;
     float cached;
     unsigned int startIndex;

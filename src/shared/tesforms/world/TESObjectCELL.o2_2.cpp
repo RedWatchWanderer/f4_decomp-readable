@@ -144,13 +144,13 @@ uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFC(const uint64_t* fields) {
 // @f4 0x1403df290
 namespace ns_hknpRayCastQueryResult_getShapeCollisionFilterInfo {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct hknpRayCastQueryResult {
     uint8_t unknown0[76];
-    int value;
+    int m_hitBodyInfo_m_shapeCollisionFilterInfo;
 };
 
 // Reads the value through argument 1.
-int hknpRayCastQueryResult_getShapeCollisionFilterInfo(Owner* p) { return p->value; }
+int hknpRayCastQueryResult_getShapeCollisionFilterInfo(hknpRayCastQueryResult* p) { return p->m_hitBodyInfo_m_shapeCollisionFilterInfo; }
 }   // namespace ns_hknpRayCastQueryResult_getShapeCollisionFilterInfo
 
 // @f4 0x1403df2a0

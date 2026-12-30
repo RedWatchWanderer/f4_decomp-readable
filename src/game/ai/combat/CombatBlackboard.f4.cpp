@@ -126,21 +126,21 @@ struct ScatterTable
     }
 };
 
-struct BlackboardBuffer
+struct CombatBehaviorStack
 {
-    uint8_t* data;     // +0x00 (at +0x30)
+    uint8_t* pBuffer;     // +0x00 (at +0x30)
     uint64_t capacity; // +0x08 (at +0x38)
 
     void Clear()
     {
-        DeallocateMemory(data);
-        data = 0;
+        DeallocateMemory(pBuffer);
+        pBuffer = 0;
         capacity = 0;
     }
 
-    ~BlackboardBuffer()
+    ~CombatBehaviorStack()
     {
-        DeallocateMemory(data);
+        DeallocateMemory(pBuffer);
     }
 };
 
@@ -149,7 +149,7 @@ class CombatBlackboard
 public:
     uint64_t unk00;          // +0x00
     ScatterTable members;    // +0x08
-    BlackboardBuffer buffer; // +0x30
+    CombatBehaviorStack buffer; // +0x30
 
     ~CombatBlackboard();
 };
@@ -168,7 +168,7 @@ CombatBlackboard::~CombatBlackboard()
         }
         if ((offset & 0xf0000000u) == 0)
         {
-            member->DestroyValue(buffer.data + offset);
+            member->DestroyValue(buffer.pBuffer + offset);
         }
     }
     buffer.Clear();

@@ -172,14 +172,14 @@ bool NiQuaternionInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, 
 
 // @f4 0x141c43b20
 namespace ns_NiQuaternionInterpolator_GetChannelPosed {
-struct Object
+struct NiQuaternionInterpolator
 {
     uint8_t unknown000[0x18];
-    float field018;
-    float field01c;
-    float field020;
-    float field024;
-    void* field028;
+    float m_kQuaternionValue_m_fW;
+    float m_kQuaternionValue_m_fX;
+    float m_kQuaternionValue_m_fY;
+    float m_kQuaternionValue_m_fZ;
+    void* m_spQuaternionData;
 };
 
 extern float NiInterpolator_INVALID_QUATERNION;
@@ -187,15 +187,15 @@ extern float NiInterpolator_INVALID_QUATERNION_m_fX;
 extern float NiInterpolator_INVALID_QUATERNION_m_fY;
 extern float NiInterpolator_INVALID_QUATERNION_m_fZ;
 
-bool NiQuaternionInterpolator_GetChannelPosed(const Object* object)
+bool NiQuaternionInterpolator_GetChannelPosed(const NiQuaternionInterpolator* object)
 {
-    if (object->field028 != nullptr)
+    if (object->m_spQuaternionData != nullptr)
         return false;
 
-    if (NiInterpolator_INVALID_QUATERNION != object->field018 ||
-        NiInterpolator_INVALID_QUATERNION_m_fX != object->field01c ||
-        NiInterpolator_INVALID_QUATERNION_m_fY != object->field020 ||
-        NiInterpolator_INVALID_QUATERNION_m_fZ != object->field024)
+    if (NiInterpolator_INVALID_QUATERNION != object->m_kQuaternionValue_m_fW ||
+        NiInterpolator_INVALID_QUATERNION_m_fX != object->m_kQuaternionValue_m_fX ||
+        NiInterpolator_INVALID_QUATERNION_m_fY != object->m_kQuaternionValue_m_fY ||
+        NiInterpolator_INVALID_QUATERNION_m_fZ != object->m_kQuaternionValue_m_fZ)
         return true;
 
     return false;

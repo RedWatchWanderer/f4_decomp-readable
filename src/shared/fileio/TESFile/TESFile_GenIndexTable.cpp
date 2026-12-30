@@ -60,22 +60,22 @@ struct Unknown_NameNode {
     Unknown_NameNode* next;
 };
 
-class Unknown {
+class TESFile {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pThreadSafeParent;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t ThreadSafeFileMap_pTerminator;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t ThreadSafeFileMap_pTable;
+    uint64_t spPageCache;
+    uint64_t m_pLockedFile;
+    uint64_t m_pFile;
+    uint64_t pFormUserDataBitArray;
+    uint64_t pFormVersionBitArray;
+    uint64_t pFormIDBitArray;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
@@ -141,10 +141,10 @@ public:
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
+    uint64_t m_pBuffer;
     uint64_t unk280;
     uint64_t unk288;
-    uint64_t unk290;
+    uint64_t m_pCurrCell;
     uint64_t unk298;
     uint64_t unk2A0;
     uint64_t unk2A8;
@@ -156,41 +156,41 @@ public:
     uint64_t unk2D8;
     uint64_t unk2E0;
     uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
+    uint64_t m_grouplist_m_item;
+    uint64_t m_grouplist_m_pkNext;
     uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
+    uint64_t m_FileInfo_AccessTime;
+    uint64_t m_FileInfo_ModifyTime;
+    uint64_t m_FileInfo_CreateTime;
+    uint64_t m_FileInfo_uiFileSize;
     uint64_t unk328;
     uint64_t unk330;
-    Unknown_NameNode unk338;
-    uint64_t unk348;
-    uint64_t unk350;
-    uint32_t unk358;
+    Unknown_NameNode listMasters;
+    uint64_t listMastersData_m_item;
+    uint64_t listMastersData_m_pkNext;
+    uint32_t iMasterCount;
     uint32_t unk35C;
-    Unknown_Item** unk360;
+    Unknown_Item** m_pMasterPtrs;
 
     bool TESFile_GenIndexTable(Unknown_ItemNode* items);
 };
 
-bool Unknown::TESFile_GenIndexTable(Unknown_ItemNode* items)
+bool TESFile::TESFile_GenIndexTable(Unknown_ItemNode* items)
 {
     Unknown_ContextScope context(0x61);
-    Unknown_NameNode* names = &unk338;
-    uint32_t count = unk358;
-    if (unk360) {
-        operator delete[](unk360, MemoryManager_Instance_cbuffer);
+    Unknown_NameNode* names = &listMasters;
+    uint32_t count = iMasterCount;
+    if (m_pMasterPtrs) {
+        operator delete[](m_pMasterPtrs, MemoryManager_Instance_cbuffer);
     }
-    unk360 = nullptr;
+    m_pMasterPtrs = nullptr;
     if (!count) {
         return true;
     }
     Unknown_Item** found = new (MemoryManager_Instance_cbuffer) Unknown_Item*[count];
     uint32_t index = 0;
     bool result = true;
-    unk360 = found;
+    m_pMasterPtrs = found;
     for (; names && names->item; names = names->next, ++index) {
         Unknown_ItemNode* node = items;
         while (node && node->item) {

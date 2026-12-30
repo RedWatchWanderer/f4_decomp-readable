@@ -162,26 +162,26 @@ public:
 	void CopyMembers(NiTimeController* a_dest, NiCloningProcess& a_cloning);
 };
 
-class MultiInterpController : public NiTimeController
+class BSProceduralLightningController : public NiTimeController
 {
 public:
-	void BSProceduralLightningController_CopyMembers(MultiInterpController* a_dest, NiCloningProcess& a_cloning);
+	void BSProceduralLightningController_CopyMembers(BSProceduralLightningController* a_dest, NiCloningProcess& a_cloning);
 
 	uint8_t   unk008[0x120];
 	NiObject* interpolators[9];  // 128
 	uint32_t  unk170;            // 170
-	uint16_t  unk174;            // 174
+	uint16_t  GenParams_usNumBranchesVar;            // 174
 	uint16_t  pad176;            // 176
-	uint32_t  unk178;            // 178
-	uint32_t  unk17C;            // 17C
-	uint32_t  unk180;            // 180
-	uint32_t  unk184;            // 184
-	uint32_t  unk188;            // 188
-	uint32_t  unk18C;            // 18C
+	uint32_t  ProcParams_fLength;            // 178
+	uint32_t  ProcParams_fLengthVar;            // 17C
+	uint32_t  ProcParams_fWidth;            // 180
+	uint32_t  ProcParams_fChildWidthMultiplier;            // 184
+	uint32_t  ProcParams_fArcOffset;            // 188
+	uint32_t  ProcParams_fAnimatedArcScale;            // 18C
 	uint32_t  unk190;            // 190
 };
 
-void MultiInterpController::BSProceduralLightningController_CopyMembers(MultiInterpController* a_dest, NiCloningProcess& a_cloning)
+void BSProceduralLightningController::BSProceduralLightningController_CopyMembers(BSProceduralLightningController* a_dest, NiCloningProcess& a_cloning)
 {
 	NiTimeController::CopyMembers(a_dest, a_cloning);
 	for (uint16_t i = 0; i < 9; ++i) {
@@ -189,13 +189,13 @@ void MultiInterpController::BSProceduralLightningController_CopyMembers(MultiInt
 			a_dest->SetInterpolator(static_cast<NiInterpolator*>(static_cast<void*>(interpolators[i]->CreateSharedClone(a_cloning))), i);
 	}
 	a_dest->unk170 = unk170;
-	a_dest->unk174 = unk174;
-	a_dest->unk178 = unk178;
-	a_dest->unk17C = unk17C;
-	a_dest->unk180 = unk180;
-	a_dest->unk184 = unk184;
-	a_dest->unk188 = unk188;
-	a_dest->unk18C = unk18C;
+	a_dest->GenParams_usNumBranchesVar = GenParams_usNumBranchesVar;
+	a_dest->ProcParams_fLength = ProcParams_fLength;
+	a_dest->ProcParams_fLengthVar = ProcParams_fLengthVar;
+	a_dest->ProcParams_fWidth = ProcParams_fWidth;
+	a_dest->ProcParams_fChildWidthMultiplier = ProcParams_fChildWidthMultiplier;
+	a_dest->ProcParams_fArcOffset = ProcParams_fArcOffset;
+	a_dest->ProcParams_fAnimatedArcScale = ProcParams_fAnimatedArcScale;
 	a_dest->unk190 = unk190;
 }
 }   // namespace ns_BSProceduralLightningController_CopyMembers
@@ -217,7 +217,7 @@ public:
 };
 
 // The part at +0x170 of the controller (its type is not named by an allowed source)
-struct ProceduralLightningPart170
+struct GenerationParams
 {
     void BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(NiStream& stream);
 
@@ -225,7 +225,7 @@ struct ProceduralLightningPart170
 };
 
 // The part at +0x178 of the controller (its type is not named by an allowed source)
-struct ProceduralLightningPart178
+struct ProcessParams
 {
     void BSProceduralGeometry_Lightning_ProcessParams_LoadBinary(NiStream& stream);
 
@@ -249,8 +249,8 @@ public:
     void LoadBinary(NiStream& stream);   // src: CommonLibF4 NiObject.h (NiObject slot 1B; vtable from the f4decomp symbol map)
 
     unsigned char unknown048[0x128];
-    ProceduralLightningPart170 unknown170;   // 170
-    ProceduralLightningPart178 unknown178;   // 178
+    GenerationParams unknown170;   // 170
+    ProcessParams unknown178;   // 178
 };
 
 void BSProceduralLightningController::LoadBinary(NiStream& stream)
@@ -653,16 +653,16 @@ const char* GetProcLightningControllerName()
 
 // @f4 0x141cf5dd0
 namespace ns_BSProceduralLightningController_TargetIsRequiredType {
-struct Object;
-class Type1_38;
+struct BSProceduralLightningController;
+class NiObjectNET;
 
-struct Object
+struct BSProceduralLightningController
 {
 	char pad00[0x38];
-	Type1_38* p38;
+	NiObjectNET* m_pkTarget;
 };
 
-class Type1_38
+class NiObjectNET
 {
 
 public:
@@ -673,9 +673,9 @@ public:
 	virtual unsigned __int64 V4();
 };
 
-unsigned char BSProceduralLightningController_TargetIsRequiredType(Object* apThis)
+unsigned char BSProceduralLightningController_TargetIsRequiredType(BSProceduralLightningController* apThis)
 {
-	Type1_38* p382 = apThis->p38;
+	NiObjectNET* p382 = apThis->m_pkTarget;
 	if (p382)
 	{
 	unsigned __int64 r0 = p382->V4();
@@ -726,7 +726,7 @@ unsigned short __fastcall fn_141cf5e30(void* a1, const char* name) {
 
 // @f4 0x141cf5ea0
 namespace ns_BSProceduralLightningController_GetInterpolatorIndexFx {
-struct Controller {
+struct BSProceduralLightningController {
     virtual void unk000();
     virtual void unk008();
     virtual void unk010();
@@ -785,7 +785,7 @@ struct Controller {
 void* BSFixedString_QString(void* key);
 
 // BSProceduralLightningController_GetInterpolatorIndexFx: BSProceduralLightningController virtual function slot 53; converts its argument and forwards it to slot 52.  src: RTTI (class and slot), placeholder name
-void BSProceduralLightningController_GetInterpolatorIndexFx(Controller* self, void* key)
+void BSProceduralLightningController_GetInterpolatorIndexFx(BSProceduralLightningController* self, void* key)
 {
     void* value = BSFixedString_QString(key);
     self->unk1a0(value);
@@ -822,31 +822,31 @@ namespace ns_BSProceduralLightningController_SetInterpolator {
 extern "C" long _InterlockedIncrement(long* addend);
 extern "C" long _InterlockedDecrement(long* addend);
 
-struct RefCounted
+struct NiInterpolator
 {
     virtual void unknown000();
     virtual void unknown008();
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Table
+struct BSProceduralLightningController
 {
     uint8_t unknown000[0x128];
-    RefCounted* objects[1];
+    NiInterpolator* objects[1];
 };
 
-void BSProceduralLightningController_SetInterpolator(Table* table, RefCounted* object, uint16_t index)
+void BSProceduralLightningController_SetInterpolator(BSProceduralLightningController* table, NiInterpolator* object, uint16_t index)
 {
-    RefCounted*& slot = table->objects[index];
-    RefCounted* previous = slot;
+    NiInterpolator*& slot = table->objects[index];
+    NiInterpolator* previous = slot;
     if (previous != object)
     {
         if (object != NULL)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(&object->m_uiRefCount);
         slot = object;
         if (previous != NULL)
         {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
+            if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
                 previous->unknown008();
         }
     }
@@ -1370,7 +1370,7 @@ public:
     virtual bool Update(float time, void* target, float& value);
 };
 
-struct ControllerOwner
+struct BSProceduralLightningController
 {
     char field_0[0x150];
     FloatController* firstController;
@@ -1378,24 +1378,24 @@ struct ControllerOwner
     FloatController* thirdController;
     FloatController* fourthController;
     char field_170[0x8];
-    float firstValue;
-    float secondValue;
-    float thirdValue;
-    float field_184;
-    float fourthValue;
+    float ProcParams_fLength;
+    float ProcParams_fLengthVar;
+    float ProcParams_fWidth;
+    float ProcParams_fChildWidthMultiplier;
+    float ProcParams_fArcOffset;
 };
 
-void BSProceduralLightningController_UpdateProcessParams(ControllerOwner* owner, float time)
+void BSProceduralLightningController_UpdateProcessParams(BSProceduralLightningController* owner, float time)
 {
     float value = 0.0f;
     if (owner->firstController && owner->firstController->Update(time, nullptr, value))
-        owner->firstValue = value;
+        owner->ProcParams_fLength = value;
     if (owner->secondController && owner->secondController->Update(time, nullptr, value))
-        owner->secondValue = value;
+        owner->ProcParams_fLengthVar = value;
     if (owner->thirdController && owner->thirdController->Update(time, nullptr, value))
-        owner->thirdValue = value;
+        owner->ProcParams_fWidth = value;
     if (owner->fourthController && owner->fourthController->Update(time, nullptr, value))
-        owner->fourthValue = value;
+        owner->ProcParams_fArcOffset = value;
 }
 }   // namespace ns_BSProceduralLightningController_UpdateProcessParams
 
@@ -1436,7 +1436,7 @@ struct Group
     uint16_t count;
 };
 
-struct Provider
+struct NiObjectNET
 {
     virtual void v0();
     virtual void v1();
@@ -1445,15 +1445,15 @@ struct Provider
     virtual Group* GetGroup();
 };
 
-struct Owner
+struct BSProceduralLightningController
 {
     char pad[0x38];
-    Provider* provider;
+    NiObjectNET* provider;
 
     void* BSProceduralLightningController_GetPropertyHolder();
 };
 
-void* Owner::BSProceduralLightningController_GetPropertyHolder()
+void* BSProceduralLightningController::BSProceduralLightningController_GetPropertyHolder()
 {
     if (provider)
     {
@@ -1522,7 +1522,7 @@ struct Ptr
     T* ptr;
 };
 
-struct Owner
+struct BSProceduralLightningController
 {
     char pad000[0x170];
     char first[0x8];                     // 0x170
@@ -1531,7 +1531,7 @@ struct Owner
     Ptr<Created_BSProceduralLightningTasklet_ctor> created;      // 0x198
 };
 
-void BSProceduralLightningController_AddTasklet(Owner* owner)
+void BSProceduralLightningController_AddTasklet(BSProceduralLightningController* owner)
 {
     if (!owner->created)
     {
@@ -1961,17 +1961,17 @@ struct HeapArray {
 };
 
 // An object whose array sits at +0x50.  src: reasoned name
-struct ArrayOwner {
+struct Instance {
     char unknown000[0x50];
     HeapArray array;
 
     void BSProceduralGeometry_Lightning_Instance_dtor();
 };
 
-void BSProceduralGeometry_Geometry_Clear(ArrayOwner* owner);
+void BSProceduralGeometry_Geometry_Clear(Instance* owner);
 
 // Tears the array down, then runs the base teardown.
-void ArrayOwner::BSProceduralGeometry_Lightning_Instance_dtor()
+void Instance::BSProceduralGeometry_Lightning_Instance_dtor()
 {
     array.Destroy();
     BSProceduralGeometry_Geometry_Clear(this);
@@ -2179,32 +2179,32 @@ const NiRTTI* BSProceduralLightningController_GetRTTI(const BSProceduralLightnin
 
 // @f4 0x141cf7040
 namespace ns_BSProceduralLightningTasklet_GetShape {
-struct RefCounted
+struct BSDynamicTriShape
 {
     virtual void Unk00();
     virtual void Release();
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Holder
+struct BSProceduralLightningTasklet
 {
     uint8_t unk00[0x90];
-    RefCounted* object;
+    BSDynamicTriShape* spShape;
 };
 
-void BSProceduralLightningTasklet_GetShape(Holder* holder, RefCounted** slot)
+void BSProceduralLightningTasklet_GetShape(BSProceduralLightningTasklet* holder, BSDynamicTriShape** slot)
 {
-    RefCounted* previous = *slot;
-    RefCounted* incoming = holder->object;
+    BSDynamicTriShape* previous = *slot;
+    BSDynamicTriShape* incoming = holder->spShape;
 
     if (previous != incoming)
     {
         if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->m_uiRefCount);
 
         *slot = incoming;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->Release();
     }
 }
@@ -2212,13 +2212,13 @@ void BSProceduralLightningTasklet_GetShape(Holder* holder, RefCounted** slot)
 
 // @f4 0x141cf7080
 namespace ns_BSProceduralLightningTasklet_IncRef {
-struct Object {
+struct BSProceduralLightningTasklet {
     char unk00[0xbc];
     volatile long refCount;  // bc
 };
 
 // src: reasoned; atomically increments the +0xbc count and returns the new value. Name unknown.
-long BSProceduralLightningTasklet_IncRef(Object* object)
+long BSProceduralLightningTasklet_IncRef(BSProceduralLightningTasklet* object)
 {
     return _InterlockedIncrement(&object->refCount);
 }
@@ -2278,7 +2278,7 @@ extern LightningRTTI NiBoolTimelineInterpolator_ms_RTTI;  // the exact interpola
 extern LightningRTTI NiFloatInterpolator_ms_RTTI;  // NiFloatInterpolator::ms_RTTI
 
 // src: modding community (Gamebryo NiObject: GetRTTI is vtable slot 2)
-class LightningInterpolator {
+class NiInterpolator {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2286,7 +2286,7 @@ public:
 };
 
 // src: modding community (Gamebryo NiIsKindOf, inlined)
-inline bool IsKindOf(const LightningRTTI* rtti, LightningInterpolator* object)
+inline bool IsKindOf(const LightningRTTI* rtti, NiInterpolator* object)
 {
     if (!object) {
         return false;
@@ -2300,7 +2300,7 @@ inline bool IsKindOf(const LightningRTTI* rtti, LightningInterpolator* object)
 }
 
 // src: modding community (Gamebryo NiIsExactKindOf, inlined)
-inline bool IsExactKindOf(const LightningRTTI* rtti, LightningInterpolator* object)
+inline bool IsExactKindOf(const LightningRTTI* rtti, NiInterpolator* object)
 {
     if (!object) {
         return false;
@@ -2313,7 +2313,7 @@ class BSProceduralLightningController;
 // src: modding community (NiInterpController::InterpolatorIsCorrectType(interpolator, index), slot 62, overridden by
 // BSProceduralLightningController) and RTTI. Targets 0 and 1 take one exact interpolator class, 2 to 8 any float
 // interpolator.
-bool InterpolatorIsCorrectType(BSProceduralLightningController* controller, LightningInterpolator* interpolator, unsigned short index)
+bool InterpolatorIsCorrectType(BSProceduralLightningController* controller, NiInterpolator* interpolator, unsigned short index)
 {
     switch (index) {
     case 0:

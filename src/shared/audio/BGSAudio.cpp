@@ -320,7 +320,7 @@ bool FindCachedEntry(KeyedEntrySource* source, void** result)
 namespace ns_BGSAudio_GetSoundKeywordPriority {
 extern char str_empty[];
 
-struct NameSource {
+struct BGSKeyword {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -382,7 +382,7 @@ struct NameSource {
     virtual const char* unk1d0();
 };
 
-int BGSAudio_GetSoundKeywordPriority(NameSource* source)
+int BGSAudio_GetSoundKeywordPriority(BGSKeyword* source)
 {
     const char* name = source->unk1d0();
     const char* cursor = name ? name : str_empty;
@@ -515,7 +515,7 @@ namespace ns_BGSAudio_PlayOneShot_char {
 extern "C" const char* BSResource_PrepareName(char* apBuffer, int aBufferSize, const char* apName, const char* apPrefix);
 
 // BSResource::ID: file, extension and directory hashes of a path. // src: PDB 1.10.155
-struct BSResourceID
+struct ID
 {
     unsigned int uiFile;
     unsigned int uiExt;
@@ -523,14 +523,14 @@ struct BSResourceID
 };
 
 // BSResource::ID::ID(ID* apID, const char* apName): fills the ID, returns `apID`. // src: PDB 1.10.155
-extern "C" BSResourceID* BSResource_ID_ctor_char_BSResourceID(BSResourceID* apID, const char* apName);
+extern "C" ID* BSResource_ID_ctor_char_BSResourceID(ID* apID, const char* apName);
 
 // BSAudioManager::QInstance: returns the audio manager singleton. // src: PDB 1.10.155
 extern "C" void* BSAudioManager_QInstance();
 
 
 // BSAudioManager::GetSoundHandleByFile: resolves a sound handle by resource ID. // src: PDB 1.10.155
-extern "C" void BSAudioManager_GetSoundHandleByFile(void* apManager, BSSoundHandle* apSound, BSResourceID* apID, int aOtherFlags, unsigned char aUnk, const char* apFilename);
+extern "C" void BSAudioManager_GetSoundHandleByFile(void* apManager, BSSoundHandle* apSound, ID* apID, int aOtherFlags, unsigned char aUnk, const char* apFilename);
 
 // BSSoundHandle::Play: starts playback of the handle. // src: PDB 1.10.155
 extern "C" void BSSoundHandle_Play(BSSoundHandle* apSound);
@@ -555,7 +555,7 @@ void BGSAudio_PlayOneShot_char(const char* apFilename, unsigned int aiOtherFlags
     const char* prepared = BSResource_PrepareName(nameCtx.cBuff, 260, apFilename, str_sound);
     nameCtx.pName = prepared;
 
-    BSResourceID tmpID;
+    ID tmpID;
     BSResource_ID_ctor_char_BSResourceID(&tmpID, prepared);
 
     BSAudioManager_GetSoundHandleByFile(BSAudioManager_QInstance(), &soundHand, &tmpID, aiOtherFlags | 0x10, 0x80, apFilename);
@@ -1668,15 +1668,15 @@ inline MemoryManager& GetMemoryManager() {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-struct HandleArray {
+struct KeywordStringSearchNode {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-void KeywordStringSearchNode_ClearAllChildren(HandleArray* array);
+void KeywordStringSearchNode_ClearAllChildren(KeywordStringSearchNode* array);
 
 // Releases the array's entries and frees it; always continues.
-uint32_t BGSAudio_lambda_e6371a22_operator_call(void* unused, HandleArray* array) {
+uint32_t BGSAudio_lambda_e6371a22_operator_call(void* unused, KeywordStringSearchNode* array) {
     KeywordStringSearchNode_ClearAllChildren(array);
     if (array) {
         if (array->allocator.data) {
@@ -1827,21 +1827,21 @@ uint32_t BGSAudio_lambda_58e8db15_operator_call(uint64_t self, uint64_t apForm)
 // @f4 0x140830880
 namespace ns_BGSAudio_lambda_58e8db15_helper_func_cdecl {
 struct Registry;
-struct Entry;
+struct TESForm;
 
 extern Registry SKMSearchTree;
-void KeywordStringSearchTree_Insert(Registry* registry, Entry* entry);
+void KeywordStringSearchTree_Insert(Registry* registry, TESForm* entry);
 
-struct Entry {
+struct TESForm {
     void* unk00;
-    void* unk08;
-    uint32_t flags;
+    void* SourceFiles;
+    uint32_t iFormFlags;
 
-    bool IsSkipped() const { return (flags >> 5) & 1; }
+    bool IsSkipped() const { return (iFormFlags >> 5) & 1; }
 };
 
 // Registers the entry with the global registry unless it is marked as skipped.
-int BGSAudio_lambda_58e8db15_helper_func_cdecl(Entry* entry)
+int BGSAudio_lambda_58e8db15_helper_func_cdecl(TESForm* entry)
 {
     if (!entry->IsSkipped())
         KeywordStringSearchTree_Insert(&SKMSearchTree, entry);
@@ -2539,11 +2539,11 @@ uint32_t ItemArray::BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_6c0
 
 // @f4 0x140831190
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_ForEach_lambda_29b20eac {
-struct KeywordNode;
+struct KeywordStringSearchNode;
 
 struct KeywordNodeArray
 {
-    KeywordNode** data;
+    KeywordStringSearchNode** data;
     uint32_t capacity;
     uint32_t pad0c;
     uint32_t size;
@@ -2551,7 +2551,7 @@ struct KeywordNodeArray
     uint32_t Find(const BGSKeyword* keyword) const;
 };
 
-struct KeywordNode
+struct KeywordStringSearchNode
 {
     KeywordNodeArray children;
     const BGSKeyword* keyword;
@@ -2568,7 +2568,7 @@ inline uint32_t KeywordNodeArray::Find(const BGSKeyword* keyword) const
     return index;
 }
 
-uint32_t KeywordStringSearchNode_AddChild(KeywordNode* node, const BGSKeyword* keyword);
+uint32_t KeywordStringSearchNode_AddChild(KeywordStringSearchNode* node, const BGSKeyword* keyword);
 
 enum ForEachResult
 {
@@ -2578,11 +2578,11 @@ enum ForEachResult
 
 struct DescendKeywordTree
 {
-    KeywordNode** ppNode;
+    KeywordStringSearchNode** ppNode;
 
     ForEachResult operator()(const BGSKeyword* keyword) const
     {
-        KeywordNode* node = *ppNode;
+        KeywordStringSearchNode* node = *ppNode;
         uint32_t index = node->children.Find(keyword);
         if (index == 0xFFFFFFFF)
             index = KeywordStringSearchNode_AddChild(node, keyword);
@@ -2812,9 +2812,9 @@ Obj* BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1408316a0
 namespace ns_KeywordStringSearchNode_ctor {
-struct Object;
+struct KeywordStringSearchNode;
 
-struct Object
+struct KeywordStringSearchNode
 {
 	char pad00[0x10];
 	Member10_Object k10;
@@ -2825,7 +2825,7 @@ struct Object
 void BSTArrayHeapAllocator_ctor();
 void BSTArrayBase_ctor(void*);
 
-Object* KeywordStringSearchNode_ctor(Object* apThis, unsigned __int64 auiArg1)
+KeywordStringSearchNode* KeywordStringSearchNode_ctor(KeywordStringSearchNode* apThis, unsigned __int64 auiArg1)
 {
 	BSTArrayHeapAllocator_ctor();
 	BSTArrayBase_ctor(&apThis->k10);
@@ -2838,10 +2838,10 @@ Object* KeywordStringSearchNode_ctor(Object* apThis, unsigned __int64 auiArg1)
 // @f4 0x1408316e0
 namespace ns_KeywordStringSearchTree_ctor {
 // src: reasoned name. The fields this function touches.
-struct Record {
-    void* allocator;  // 0
+struct KeywordStringSearchTree {
+    void* Root_ChildrenA_pBuffer;  // 0
     char unk8[0x8];
-    uint32_t base;  // 10
+    uint32_t Root_ChildrenA_iSize;  // 10
     char unk14[0x4];
     void* first;  // 18
     void* second;  // 20
@@ -2851,10 +2851,10 @@ void BSTArrayHeapAllocator_ctor(void* allocator);  // sets the allocator up
 void BSTArrayBase_ctor(void* base);  // BSTArrayBase's constructor (empty)
 
 // src: reasoned name. Sets up the array parts, clears the two pointers and returns the record (a constructor, written out).
-Record* KeywordStringSearchTree_ctor(Record* record)
+KeywordStringSearchTree* KeywordStringSearchTree_ctor(KeywordStringSearchTree* record)
 {
-    BSTArrayHeapAllocator_ctor(&record->allocator);
-    BSTArrayBase_ctor(&record->base);
+    BSTArrayHeapAllocator_ctor(&record->Root_ChildrenA_pBuffer);
+    BSTArrayBase_ctor(&record->Root_ChildrenA_iSize);
     record->first = 0;
     record->second = 0;
     return record;
@@ -2914,11 +2914,11 @@ void Anonymous_namespace_KeywordStringSearchNodePtrArray::BSTArray_KeywordString
 
 // @f4 0x140831800
 namespace ns_KeywordStringSearchNode_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct KeywordStringSearchNode : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(KeywordStringSearchNode* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void KeywordStringSearchNode_dtor(Arr* self)
+void KeywordStringSearchNode_dtor(KeywordStringSearchNode* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -2983,9 +2983,9 @@ Holder::~Holder() throw()
 
 // @f4 0x1408318a0
 namespace ns_LooseAudioRegistrar_dtor {
-struct Object;
+struct LooseAudioRegistrar;
 
-struct Object
+struct LooseAudioRegistrar
 {
 	void** pVtable;
 };
@@ -2995,7 +2995,7 @@ extern void* LooseAudioRegistrar_vftable[];
 extern void* BSTEventSink_BSResource_NameFoundEvent_vftable[];
 void BSResource_UnregisterNameFoundEventSink();
 
-void LooseAudioRegistrar_dtor(Object* apThis)
+void LooseAudioRegistrar_dtor(LooseAudioRegistrar* apThis)
 {
 	apThis->pVtable = LooseAudioRegistrar_vftable;
 	BSResource_UnregisterNameFoundEventSink();
@@ -3069,9 +3069,9 @@ PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
 
 // @f4 0x140831a10
 namespace ns_LooseAudioRegistrar_scalar_deleting_dtor {
-struct Object;
+struct LooseAudioRegistrar;
 
-struct Object
+struct LooseAudioRegistrar
 {
     void* m0; // +0x0
 };
@@ -3083,9 +3083,9 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar;
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* BSResource_UnregisterNameFoundEventSink(Object*, int);
+void* BSResource_UnregisterNameFoundEventSink(LooseAudioRegistrar*, int);
 
-void* LooseAudioRegistrar_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* LooseAudioRegistrar_scalar_deleting_dtor(LooseAudioRegistrar* apArg1, int apArg2)
 {
     apArg1->m0 = LooseAudioRegistrar_vftable;
     BSResource_UnregisterNameFoundEventSink(apArg1, apArg2);
@@ -3166,7 +3166,7 @@ void Anonymous_namespace_KeywordStringSearchNodePtrArray::Clear(bool freeMemory)
 // @f4 0x140831c60
 namespace ns_KeywordStringSearchNode_ClearAllChildren {
 // src: reasoned name. A heap array of items with a cursor after it.
-struct ClearedHeapArray {
+struct KeywordStringSearchNode {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10
     char unk14[0xc];
@@ -3178,11 +3178,11 @@ struct DestroyItemsTag {
     char unk;
 };
 
-void BSTArray_ForEach_KeywordStringSearchNode(ClearedHeapArray* array, DestroyItemsTag* tag);  // destroys the items
+void BSTArray_ForEach_KeywordStringSearchNode(KeywordStringSearchNode* array, DestroyItemsTag* tag);  // destroys the items
 
 // src: reasoned name (BSTArray<T>::clear with the block freed, one instance of the template). Destroys the items and
 // frees the block, emptying the array.
-void KeywordStringSearchNode_ClearAllChildren(ClearedHeapArray* array)
+void KeywordStringSearchNode_ClearAllChildren(KeywordStringSearchNode* array)
 {
     DestroyItemsTag tag;
     BSTArray_ForEach_KeywordStringSearchNode(array, &tag);
@@ -3196,7 +3196,7 @@ void KeywordStringSearchNode_ClearAllChildren(ClearedHeapArray* array)
 // @f4 0x140831c90
 namespace ns_KeywordStringSearchTree_ClearAllData {
 // src: reasoned name. A heap array of items with a cursor after it.
-struct ClearedHeapArray {
+struct KeywordStringSearchTree {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10
     char unk14[0xc];
@@ -3208,11 +3208,11 @@ struct DestroyItemsTag {
     char unk;
 };
 
-void BSTArray_ForEach_KeywordStringSearchNode(ClearedHeapArray* array, DestroyItemsTag* tag);  // destroys the items
+void BSTArray_ForEach_KeywordStringSearchNode(KeywordStringSearchTree* array, DestroyItemsTag* tag);  // destroys the items
 
 // src: reasoned name (one instance of a template). Destroys the items, frees the block (emptying the array) and clears
 // the cursor.
-void KeywordStringSearchTree_ClearAllData(ClearedHeapArray* array)
+void KeywordStringSearchTree_ClearAllData(KeywordStringSearchTree* array)
 {
     DestroyItemsTag tag;
     BSTArray_ForEach_KeywordStringSearchNode(array, &tag);
@@ -3257,7 +3257,7 @@ struct Entry
 };
 
 // A BSTArray of entry pointers.
-struct Array
+struct KeywordStringSearchNode
 {
     int32_t KeywordStringSearchNode_FindChild(void* key) const;
 
@@ -3267,7 +3267,7 @@ struct Array
     uint32_t           size;     // 0x10
 };
 
-int32_t Array::KeywordStringSearchNode_FindChild(void* key) const
+int32_t KeywordStringSearchNode::KeywordStringSearchNode_FindChild(void* key) const
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < size; ++i)
@@ -3446,20 +3446,20 @@ void BSTArrayBase_dtor(void* pBase);
 void BSScrapArrayAllocator_Deallocate(void* pAllocator);
 }
 
-struct LocalKeywordStringSearchTree {
-    LocalKeywordStringSearchTree** children;
+struct KeywordStringSearchTree {
+    KeywordStringSearchTree** Root_ChildrenA_pBuffer;
     uint64_t childCapacity;
-    uint32_t childCount;
+    uint32_t Root_ChildrenA_iSize;
     uint32_t pad14;
     const BGSKeyword* keyword;
-    const BGSSoundKeywordMapping* mapping;
+    const BGSSoundKeywordMapping* Root_pValue;
 
     uint32_t GetChildIndex(const BGSKeyword* apKeyword)
     {
         uint32_t index = 0xffffffffu;
-        const uint32_t count = childCount;
+        const uint32_t count = Root_ChildrenA_iSize;
         for (uint32_t i = 0; i < count && index == 0xffffffffu; ++i) {
-            if (children[i]->keyword == apKeyword)
+            if (Root_ChildrenA_pBuffer[i]->keyword == apKeyword)
                 index = i;
         }
         return index;
@@ -3482,7 +3482,7 @@ struct SortedKeywordIterator {
     SortedKeywordIterator& operator++() { ++ptr; return *this; }
 };
 
-void LocalKeywordStringSearchTree::KeywordStringSearchTree_Insert(const BGSSoundKeywordMapping& arMapping)
+void KeywordStringSearchTree::KeywordStringSearchTree_Insert(const BGSSoundKeywordMapping& arMapping)
 {
     SortedKeywordArray sortedKeywords;
     sortedKeywords.allocatorData = 0;
@@ -3497,15 +3497,15 @@ void LocalKeywordStringSearchTree::KeywordStringSearchTree_Insert(const BGSSound
     it.ptr = (sortedKeywords.size == 0) ? 0 : it.ptr;
     if (sortedKeywords.size)
         pEnd = sortedKeywords.data + sortedKeywords.size;
-    LocalKeywordStringSearchTree* pNode = this;
+    KeywordStringSearchTree* pNode = this;
     for (; it.ptr != pEnd; ++it) {
         const BGSKeyword* pKeyword = *it;
         uint32_t index = pNode->GetChildIndex(pKeyword);
         if (index == 0xffffffffu)
             index = static_cast<uint32_t>(KeywordStringSearchNode_AddChild(pNode, pKeyword));
-        pNode = pNode->children[index];
+        pNode = pNode->Root_ChildrenA_pBuffer[index];
     }
-    pNode->mapping = &arMapping;
+    pNode->Root_pValue = &arMapping;
     if (sortedKeywords.data != 0) {
         BSScrapArrayAllocator_Deallocate(&sortedKeywords);
         sortedKeywords.size = 0;

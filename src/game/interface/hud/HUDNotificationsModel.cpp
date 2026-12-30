@@ -408,14 +408,14 @@ uint32_t Obj::target(const float* v) {
 namespace ns_HUDNotificationsModel_ProcessEvent_HUDModeEvent {
 extern "C" void HUDModes_OnHUDModesChanged(void* self, void* arg);
 
-struct Cls {
+struct HUDNotificationsModel {
     uint8_t unk00[0x28];
     uint8_t field28[0x20];
     uint8_t field48[0x20];
     uint8_t field68[0x20];
 };
 
-extern "C" uint32_t HUDNotificationsModel_ProcessEvent(Cls* self, void** arg)
+extern "C" uint32_t HUDNotificationsModel_ProcessEvent(HUDNotificationsModel* self, void** arg)
 {
     void* value = *arg;
     HUDModes_OnHUDModesChanged(self->field28, value);
@@ -441,9 +441,9 @@ extern "C" void HUDNotificationsModel_UpdateQuestVignette(void* self);
 extern "C" void HUDNotificationsModel_UpdateLocationVignette(void* self);
 extern "C" uint64_t appTimer_uiLastTime;
 
-struct Cls {
+struct HUDNotificationsModel {
     uint8_t unk00[0x98];
-    uint8_t* unk98;
+    uint8_t* NotificationsA_pBuffer;
 };
 
 struct Sub {
@@ -453,11 +453,11 @@ struct Sub {
     uint8_t unk50;
 };
 
-extern "C" void HUDNotificationsModel_UpdateNotificationVignette(Cls* self)
+extern "C" void HUDNotificationsModel_UpdateNotificationVignette(HUDNotificationsModel* self)
 {
     uint8_t buf[8];
-    BSFixedString_ctor_2(buf, self->unk98 + 0x30);
-    Sub* sub = reinterpret_cast<Sub*>(self->unk98);
+    BSFixedString_ctor_2(buf, self->NotificationsA_pBuffer + 0x30);
+    Sub* sub = reinterpret_cast<Sub*>(self->NotificationsA_pBuffer);
     bool bl;
     if (sub->unk50 != 0 && appTimer_uiLastTime >= sub->unk48) {
         bl = true;
@@ -549,75 +549,75 @@ void HUDNotificationsModel_UpdateDisplayTimers(void* self, uint32_t a, uint32_t 
 extern uint32_t uObjectiveVignetteDisplayTime_Min_uValue_str;
 extern uint32_t uObjectiveVignetteDisplayTime_Max_uValue_str;
 
-struct ObjectiveDisplay_HUDNotificationsModel_UpdateObjectivesVignette {
+struct HUDNotificationsModel {
     void* unk000;
     void* unk008;
     void* unk010;
-    void* unk018;
+    void* QuestUpdateModes_ValidHUDModesA_pBuffer;
     void* unk020;
     void* unk028;
     void* unk030;
-    void* unk038;
+    void* ExperienceMeterModes_ValidHUDModesA_pBuffer;
     void* unk040;
     void* unk048;
     void* unk050;
-    void* unk058;
+    void* TutorialTextModes_ValidHUDModesA_pBuffer;
     void* unk060;
     void* unk068;
     void* unk070;
-    void* unk078;
+    void* MessagesModes_ValidHUDModesA_pBuffer;
     void* unk080;
     void* unk088;
     void* unk090;
-    ObjectiveHolder* holder;
+    ObjectiveHolder* NotificationsA_pBuffer;
     void* unkA0;
-    uint32_t count;
+    uint32_t NotificationsA_iSize;
     uint32_t unkAC;
-    void* unk0B0;
+    void* NotificationsArrayLock;
     void* unk0B8;
-    void* unk0C0;
+    void* TutorialText_OptionalValue_AlignedBuffer;
     void* unk0C8;
-    void* unk0D0;
+    void* TutorialText_DataLock;
     BSTValueEventSource<HUDObjectiveDisplayEvent> events;
     uint8_t flagA;
-    uint8_t flagB;
+    uint8_t CanShowNextObjective_EventDataStruct_OptionalValue_hasValue;
     uint16_t unk16A;
     BSSpinLock lock;
     uint32_t unk174;
     uint32_t unk178;
     uint32_t unk17C;
     uint32_t unk180;
-    uint32_t unk184;
-    uint32_t unk188;
+    uint32_t HasHUDMessages_DataLock_OwningThread;
+    uint32_t HasHUDMessages_DataLock_uiLockCount;
     uint32_t unk18C;
     uint32_t unk190;
     uint32_t unk194;
     uint32_t unk198;
-    uint32_t unk19C;
-    uint32_t unk1A0;
+    uint32_t ShowingFeaturedItemVaultBoy_DataLock_OwningThread;
+    uint32_t ShowingFeaturedItemVaultBoy_DataLock_uiLockCount;
     uint32_t unk1A4;
-    uint32_t unk1A8;
-    uint32_t unk1AC;
-    uint8_t dirty;
+    uint32_t DisplayTimer_TimeRemaining;
+    uint32_t DisplayTimer_CountdownDuration;
+    uint8_t DisplayTimer_IsActive;
 };
 
-void HUDNotificationsModel_UpdateObjectivesVignette(ObjectiveDisplay_HUDNotificationsModel_UpdateObjectivesVignette* self)
+void HUDNotificationsModel_UpdateObjectivesVignette(HUDNotificationsModel* self)
 {
-    if (self->holder->state != 0) {
+    if (self->NotificationsA_pBuffer->state != 0) {
         LockGuard guard(&self->lock);
         bool pending = false;
-        if (self->flagB != 0)
+        if (self->CanShowNextObjective_EventDataStruct_OptionalValue_hasValue != 0)
             pending = self->flagA == 1;
         guard.Release();
         if (pending) {
-            self->events.SetValue(*self->holder->data);
-            BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Remove(&self->holder->data, 0, 1);
-            self->dirty = 0;
+            self->events.SetValue(*self->NotificationsA_pBuffer->data);
+            BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Remove(&self->NotificationsA_pBuffer->data, 0, 1);
+            self->DisplayTimer_IsActive = 0;
         }
     }
-    if (self->holder->state == 0) {
-        if (self->count > 1 && nsHUDNotifications_IsObjectiveNotification(&self->holder->list)) {
-            BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Remove(&self->holder, 0, 1);
+    if (self->NotificationsA_pBuffer->state == 0) {
+        if (self->NotificationsA_iSize > 1 && nsHUDNotifications_IsObjectiveNotification(&self->NotificationsA_pBuffer->list)) {
+            BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Remove(&self->NotificationsA_pBuffer, 0, 1);
             return;
         }
         HUDNotificationsModel_UpdateDisplayTimers(self, uObjectiveVignetteDisplayTime_Min_uValue_str, uObjectiveVignetteDisplayTime_Max_uValue_str);
@@ -669,24 +669,24 @@ uint64_t HUDNotificationsModel_UpdateQuestVignette(uint64_t self)
 // @f4 0x140a66a70
 namespace ns_HUDNotificationsModel_CanDisplayXPChange {
 // src: reasoned name. What is matched: a required flag at +0xc.
-struct MatchedValue {
+struct ExperienceModelData {
     char unk00[0xc];
-    bool required;  // 0C
+    bool ChangeData_SyncedXP;  // 0C
 };
 
-bool XPChangeData_operator_eq(const void* key, const MatchedValue* value);  // compares the key with the value
+bool XPChangeData_operator_eq(const void* key, const ExperienceModelData* value);  // compares the key with the value
 
 // src: reasoned name. An object with a key at +0x230 and a has-key flag at +0x240.
-struct KeyedMatcher {
+struct HUDNotificationsModel {
     char unk000[0x230];
     char key[0x10];   // 230
-    bool hasKey;      // 240
+    bool CurrentSyncedXP_hasValue;      // 240
 };
 
 // src: reasoned name. True when the value is not required, or the matcher has a key equal to it.
-bool HUDNotificationsModel_CanDisplayXPChange(KeyedMatcher* matcher, const MatchedValue* value)
+bool HUDNotificationsModel_CanDisplayXPChange(HUDNotificationsModel* matcher, const ExperienceModelData* value)
 {
-    return !value->required || (matcher->hasKey && XPChangeData_operator_eq(matcher->key, value));
+    return !value->ChangeData_SyncedXP || (matcher->CurrentSyncedXP_hasValue && XPChangeData_operator_eq(matcher->key, value));
 }
 }   // namespace ns_HUDNotificationsModel_CanDisplayXPChange
 
@@ -838,14 +838,14 @@ void HUDNotificationsModel::OnExperienceRollupComplete()
 
 // @f4 0x140a66c90
 namespace ns_HUDNotificationsModel_OnNextExperienceDisplayed {
-struct TimedObject {
+struct HUDNotificationsModel {
     uint8_t unk000[0x250];
-    float timer250;
-    float timer254;
-    uint8_t flag258;
+    float ExperienceSoundDelayTimer_TimeRemaining;
+    float ExperienceSoundDelayTimer_CountdownDuration;
+    uint8_t ExperienceSoundDelayTimer_IsActive;
     uint8_t unk259[0x270 - 0x259];
-    uint64_t counter270;
-    uint8_t flag278;
+    uint64_t ExperienceSoundCooldownTimer_EndTime;
+    uint8_t ExperienceSoundCooldownTimer_IsActive;
 };
 
 extern uint8_t bCanPlayAnotherSoundIfAlreadyDisplaying_uValue_str;
@@ -853,12 +853,12 @@ extern uint32_t uDelayBeforePlayingXPSoundMS_uValue_str;
 extern uint64_t appTimer_uiLastTime;
 extern float real_3a83126f;
 
-void HUDNotificationsModel_OnNextExperienceDisplayed(TimedObject* object, bool force)
+void HUDNotificationsModel_OnNextExperienceDisplayed(HUDNotificationsModel* object, bool force)
 {
     if (force) {
         if (bCanPlayAnotherSoundIfAlreadyDisplaying_uValue_str != 0) {
-            if (object->flag278 != 0) {
-                uint64_t counter = object->counter270;
+            if (object->ExperienceSoundCooldownTimer_IsActive != 0) {
+                uint64_t counter = object->ExperienceSoundCooldownTimer_EndTime;
                 if (appTimer_uiLastTime < counter)
                     return;
             }
@@ -866,12 +866,12 @@ void HUDNotificationsModel_OnNextExperienceDisplayed(TimedObject* object, bool f
             return;
         }
     }
-    if (object->flag258 == 0 || object->timer250 <= 0.0f) {
+    if (object->ExperienceSoundDelayTimer_IsActive == 0 || object->ExperienceSoundDelayTimer_TimeRemaining <= 0.0f) {
         uint32_t ticks = uDelayBeforePlayingXPSoundMS_uValue_str;
-        object->flag258 = 1;
+        object->ExperienceSoundDelayTimer_IsActive = 1;
         float seconds = (float)(int64_t)ticks * real_3a83126f;
-        object->timer250 = seconds;
-        object->timer254 = seconds;
+        object->ExperienceSoundDelayTimer_TimeRemaining = seconds;
+        object->ExperienceSoundDelayTimer_CountdownDuration = seconds;
     }
 }
 }   // namespace ns_HUDNotificationsModel_OnNextExperienceDisplayed
@@ -880,34 +880,34 @@ void HUDNotificationsModel_OnNextExperienceDisplayed(TimedObject* object, bool f
 namespace ns_HUDNotificationsModel_SetSyncedXPUpdate {
 extern float real_3a83126f;
 
-struct Target
+struct HUDNotificationsModel
 {
     uint8_t unk00[0x230];
-    float a;
+    float CurrentSyncedXP_AlignedBuffer__Val;
     float b;
     float c;
     float d;
-    uint8_t initialized;
+    uint8_t CurrentSyncedXP_hasValue;
     uint8_t unk241[0x25c - 0x241];
-    float e;
-    float f;
-    uint8_t flag;
+    float ExperienceDisplayCooldownTimer_TimeRemaining;
+    float ExperienceDisplayCooldownTimer_CountdownDuration;
+    uint8_t ExperienceDisplayCooldownTimer_IsActive;
 };
 
-void HUDNotificationsModel_SetSyncedXPUpdate(Target* self, const float* values, unsigned int milliseconds)
+void HUDNotificationsModel_SetSyncedXPUpdate(HUDNotificationsModel* self, const float* values, unsigned int milliseconds)
 {
-    self->a = values[0];
+    self->CurrentSyncedXP_AlignedBuffer__Val = values[0];
     self->b = values[1];
     self->c = values[2];
     self->d = values[3];
 
-    if (!self->initialized)
-        self->initialized = 1;
+    if (!self->CurrentSyncedXP_hasValue)
+        self->CurrentSyncedXP_hasValue = 1;
 
-    self->flag = 1;
+    self->ExperienceDisplayCooldownTimer_IsActive = 1;
     float seconds = (float)(int64_t)milliseconds * real_3a83126f;
-    self->e = seconds;
-    self->f = seconds;
+    self->ExperienceDisplayCooldownTimer_TimeRemaining = seconds;
+    self->ExperienceDisplayCooldownTimer_CountdownDuration = seconds;
 }
 }   // namespace ns_HUDNotificationsModel_SetSyncedXPUpdate
 
@@ -1010,7 +1010,7 @@ uint32_t SlotSixVisitor::HUDNotificationsModel_lambda_1a1336f5_operator_call(Slo
 // @f4 0x140a67080
 namespace ns_HUDNotificationsModel_lambda_1a1336f5_helper_func_cdecl {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class SlotSixObject {
+class BGSBaseAlias {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1023,7 +1023,7 @@ public:
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t HUDNotificationsModel_lambda_1a1336f5_helper_func_cdecl(SlotSixObject* object)
+uint32_t HUDNotificationsModel_lambda_1a1336f5_helper_func_cdecl(BGSBaseAlias* object)
 {
     if (object) {
         object->Slot06();
@@ -2867,7 +2867,7 @@ struct Array
     unsigned int size;
 };
 
-struct EventData
+struct HUDNotificationEvent
 {
     unsigned char pad00[0x10];
     unsigned long long handle;
@@ -2876,7 +2876,7 @@ struct EventData
 struct Functor
 {
     void* field00;
-    EventData* event;
+    HUDNotificationEvent* event;
     bool* found;
 };
 
@@ -4956,7 +4956,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -4969,7 +4969,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -5034,7 +5034,7 @@ LockedLists140A6A910::LockedLists140A6A910() : flag(false)
 
 // @f4 0x140a6a980
 namespace ns_BSTEventSource_CanDisplayNextHUDObjective_ctor {
-struct DispatchLock
+struct BSSpinLock
 {
     union
     {
@@ -5068,7 +5068,7 @@ struct ListenerArray
 
 struct EventSource
 {
-    DispatchLock lock;
+    BSSpinLock lock;
     ListenerArray listeners;
     ListenerArray pendingAdds;
     ListenerArray pendingRemoves;
@@ -5825,21 +5825,21 @@ NiObject* HUDNotificationDisplayData_ctor_HUDNotificationsModel(NiObject* object
 namespace ns_HUDNotificationDisplayData_ctor_HUDNotificationsModel_2 {
 // HUDNotificationDisplayData_ctor_HUDNotificationsModel_2: runs BSFixedStringCS_ctor on itself and BSFixedStringCS_ctor on its part at +0x08; returns itself.
 // src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
+struct BSFixedStringCS {
+    uint64_t pData;  // 00
 
     void BSFixedStringCS_ctor();
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Part part;  // 08
+struct HUDNotificationDisplayData {
+    uint64_t PrefixText;  // 00
+    BSFixedStringCS part;  // 08
 
     void BSFixedStringCS_ctor();
-    Object* HUDNotificationDisplayData_ctor_HUDNotificationsModel_2();
+    HUDNotificationDisplayData* HUDNotificationDisplayData_ctor_HUDNotificationsModel_2();
 };
 
-Object* Object::HUDNotificationDisplayData_ctor_HUDNotificationsModel_2()
+HUDNotificationDisplayData* HUDNotificationDisplayData::HUDNotificationDisplayData_ctor_HUDNotificationsModel_2()
 {
     BSFixedStringCS_ctor();
     part.BSFixedStringCS_ctor();
@@ -5872,27 +5872,27 @@ namespace ns_HUDNotificationEvent_ctor_HUDNotificationsModel {
 struct Entry;
 struct Key;
 
-struct CopyTarget
+struct HUDNotificationEvent
 {
     BSFixedString name;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
+    uint64_t MessageTitle;
+    uint64_t pQuest;
+    uint64_t pObjective;
+    uint64_t pMarkerData;
+    uint32_t XPChange_AlignedBuffer__Val;
     uint32_t unk2c;
     uint32_t unk30;
     uint32_t unk34;
-    bool hasExtra;
+    bool XPChange_hasValue;
     uint8_t unk39;
     uint8_t unk3a;
     uint8_t unk3b;
-    uint8_t unk3c;
+    uint8_t SuppressNotification;
 };
 void BSFixedString_ctor_2(Entry*,Key*);
 void BSFixedStringCS_ctor_2(uint64_t* dest, uint64_t* src);
 
-CopyTarget* HUDNotificationEvent_ctor_HUDNotificationsModel(CopyTarget* dest, const CopyTarget* src)
+HUDNotificationEvent* HUDNotificationEvent_ctor_HUDNotificationsModel(HUDNotificationEvent* dest, const HUDNotificationEvent* src)
 {
     uint8_t* out = (uint8_t*)dest;
     const uint8_t* in = (const uint8_t*)src;
@@ -5951,19 +5951,19 @@ extern "C" BSTOptional_nsHUDTypes_ObjectiveData_ctor_HUDNotificationsModel_Struc
 // @f4 0x140a6c0e0
 namespace ns_HUDQuestVaultBoySwfName_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x8.
-struct OptionalInPlaceF8 {
+struct HUDQuestVaultBoySwfName {
     char value[0x8];  // 00
-    bool present;       // 8
+    bool OptionalValue_hasValue;       // 8
 };
 
-void BSFixedString_ctor_2(OptionalInPlaceF8* optional);  // constructs the value in place
+void BSFixedString_ctor_2(HUDQuestVaultBoySwfName* optional);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceF8* HUDQuestVaultBoySwfName_ctor(OptionalInPlaceF8* optional)
+HUDQuestVaultBoySwfName* HUDQuestVaultBoySwfName_ctor(HUDQuestVaultBoySwfName* optional)
 {
-    optional->present = false;
+    optional->OptionalValue_hasValue = false;
     BSFixedString_ctor_2(optional);
-    optional->present = true;
+    optional->OptionalValue_hasValue = true;
     return optional;
 }
 }   // namespace ns_HUDQuestVaultBoySwfName_ctor
@@ -5971,19 +5971,19 @@ OptionalInPlaceF8* HUDQuestVaultBoySwfName_ctor(OptionalInPlaceF8* optional)
 // @f4 0x140a6c110
 namespace ns_HUDTutorialTextEvent_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x8.
-struct OptionalInPlaceF8 {
+struct HUDTutorialTextEvent {
     char value[0x8];  // 00
-    bool present;       // 8
+    bool OptionalValue_hasValue;       // 8
 };
 
-void BSFixedString_ctor_2(OptionalInPlaceF8* optional);  // constructs the value in place
+void BSFixedString_ctor_2(HUDTutorialTextEvent* optional);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceF8* HUDTutorialTextEvent_ctor(OptionalInPlaceF8* optional)
+HUDTutorialTextEvent* HUDTutorialTextEvent_ctor(HUDTutorialTextEvent* optional)
 {
-    optional->present = false;
+    optional->OptionalValue_hasValue = false;
     BSFixedString_ctor_2(optional);
-    optional->present = true;
+    optional->OptionalValue_hasValue = true;
     return optional;
 }
 }   // namespace ns_HUDTutorialTextEvent_ctor
@@ -5991,21 +5991,21 @@ OptionalInPlaceF8* HUDTutorialTextEvent_ctor(OptionalInPlaceF8* optional)
 // @f4 0x140a6c150
 namespace ns_nsHUDTypes_ObjectiveData_ctor_HUDNotificationsModel {
 // src: reasoned name. A string followed by two bytes.
-struct StringWithTwoBytes {
-    void* string;   // 00
-    uint8_t first;  // 08
-    uint8_t second; // 09
+struct ObjectiveData {
+    void* strObjectiveName;   // 00
+    uint8_t bCompleted;  // 08
+    uint8_t OrWithPrevious; // 09
 };
 
 void BSFixedStringCS_ctor_2(void* string, const void* other);  // copies the string
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies the string and
 // both bytes and returns the copy.
-StringWithTwoBytes* nsHUDTypes_ObjectiveData_ctor_HUDNotificationsModel(StringWithTwoBytes* value, const StringWithTwoBytes* other)
+ObjectiveData* nsHUDTypes_ObjectiveData_ctor_HUDNotificationsModel(ObjectiveData* value, const ObjectiveData* other)
 {
-    BSFixedStringCS_ctor_2(&value->string, &other->string);
-    value->first = other->first;
-    value->second = other->second;
+    BSFixedStringCS_ctor_2(&value->strObjectiveName, &other->strObjectiveName);
+    value->bCompleted = other->bCompleted;
+    value->OrWithPrevious = other->OrWithPrevious;
     return value;
 }
 }   // namespace ns_nsHUDTypes_ObjectiveData_ctor_HUDNotificationsModel
@@ -7360,7 +7360,7 @@ public:
     virtual ~BSTEventSink() {}
 };
 
-struct Member
+struct BSSpinLock
 {
     void BSTEventSource_HUDNotificationEvent_dtor(); // destructor
 
@@ -7377,7 +7377,7 @@ struct Manager : BSTEventSink<BSTGlobalEvent::KillSDMEvent>
     void BSTGlobalEvent_EventSource_HUDNotificationEvent_dtor();
 
     uint64_t         unk08;
-    Member member; // 0x10
+    BSSpinLock member; // 0x10
 };
 
 // Destructor: destroys the member, runs the sink destructor and clears the singleton.
@@ -7607,16 +7607,16 @@ void InitSink(SinkObject* self)
 
 // @f4 0x140a6d990
 namespace ns_HUDNotificationDisplayData_dtor {
-struct Object {
+struct HUDNotificationDisplayData {
     uint8_t pad0[0x8];
     uintptr_t vtable;
 };
 
-void BSFixedStringCS_dtor(Object* obj);
+void BSFixedStringCS_dtor(HUDNotificationDisplayData* obj);
 
-void HUDNotificationDisplayData_dtor(Object* obj)
+void HUDNotificationDisplayData_dtor(HUDNotificationDisplayData* obj)
 {
-    BSFixedStringCS_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
+    BSFixedStringCS_dtor(reinterpret_cast<HUDNotificationDisplayData*>(reinterpret_cast<uintptr_t>(obj) + 8));
     BSFixedStringCS_dtor(obj);
 }
 }   // namespace ns_HUDNotificationDisplayData_dtor
@@ -7659,16 +7659,16 @@ uint64_t HUDNotificationEvent_dtor(uint64_t self)
 namespace ns_HUDObjectiveDisplayEvent_dtor {
 extern "C" void BSFixedStringCS_dtor(void* param);
 
-struct TargetObject {
-    uint64_t unk_field_1;
+struct HUDObjectiveDisplayEvent {
+    uint64_t OptionalValue_AlignedBuffer__Val;
     uint64_t unk_field_2;
-    uint8_t flag_10;
+    uint8_t OptionalValue_hasValue;
 };
 
-void HUDObjectiveDisplayEvent_dtor(TargetObject* self) {
-    if (self->flag_10 != 0) {
+void HUDObjectiveDisplayEvent_dtor(HUDObjectiveDisplayEvent* self) {
+    if (self->OptionalValue_hasValue != 0) {
         BSFixedStringCS_dtor(self);
-        self->flag_10 = 0;
+        self->OptionalValue_hasValue = 0;
     }
 }
 }   // namespace ns_HUDObjectiveDisplayEvent_dtor
@@ -9706,9 +9706,9 @@ struct TaskManager
 };
 
 // Word plus reference count kept at 0x18 of the publisher.
-struct RefBlock
+struct BSSpinLock
 {
-    uint32_t unk00;       // 00
+    uint32_t OwningThread;       // 00
     volatile long count;  // 04
 };
 
@@ -9722,7 +9722,7 @@ struct Publisher
     uint8_t unk11;
     uint16_t unk12;
     uint32_t unk14;
-    RefBlock blocker;  // 18
+    BSSpinLock blocker;  // 18
 };
 
 void BSSpinLock_Lock(Blocker* blocker, int mode);
@@ -9738,7 +9738,7 @@ extern TaskManager* BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEv
 // Publishes a work request to the second manager, then drops the publisher's block reference.
 void BSTValueEventSource_HUDTutorialTextEvent_BroadcastEvent(Publisher* self)
 {
-    RefBlock* blocker = &self->blocker;
+    BSSpinLock* blocker = &self->blocker;
     BSSpinLock_Lock((Blocker*)blocker, 0);
 
     if (self->enabled) {
@@ -9769,7 +9769,7 @@ void BSTValueEventSource_HUDTutorialTextEvent_BroadcastEvent(Publisher* self)
         long expected = blocker->count;
         long next = expected - 1;
         if (next == 0) {
-            blocker->unk00 = 0;
+            blocker->OwningThread = 0;
             _mm_mfence();
             _InterlockedCompareExchange(&blocker->count, next, expected);
         } else {

@@ -84,18 +84,18 @@ extern void hkaNpRagdollPenetrationDetector_resetBoneStates(RagdollDetector* det
 extern int64_t BSPrecisionTimer_GetTimer();
 
 // src: PDB 1.10.155
-struct RagdollPenetrationUtil {
+struct bhkRagdollPenetrationUtil {
     char BaseSubobjects[0x10];
     ActiveSystemArray ActiveSystems;
     const void* pWorld;
-    int64_t iStartTime;
-    int64_t iTargetTime;
+    int64_t DetectionTimer_iStartTime;
+    int64_t DetectionTimer_iTargetTime;
 
     // bhkRagdollPenetrationUtil::ResetSystems  // src: PDB 1.10.155
     void bhkRagdollPenetrationUtil_ResetSystems();
 };
 
-void RagdollPenetrationUtil::bhkRagdollPenetrationUtil_ResetSystems()
+void bhkRagdollPenetrationUtil::bhkRagdollPenetrationUtil_ResetSystems()
 {
     for (uint32_t i = 0; i < ActiveSystems.size; ++i) {
         ((RagdollConstrainedSystem**)ActiveSystems.data)[i]->bPenetrating = true;
@@ -103,8 +103,8 @@ void RagdollPenetrationUtil::bhkRagdollPenetrationUtil_ResetSystems()
     }
 
     float scaledUpdateTime = real_447a0000 * bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec_uValue_str;
-    iStartTime = BSPrecisionTimer_GetTimer();
-    iTargetTime = (int64_t)(BSPrecisionTimer_fFrequencyMS * scaledUpdateTime);
+    DetectionTimer_iStartTime = BSPrecisionTimer_GetTimer();
+    DetectionTimer_iTargetTime = (int64_t)(BSPrecisionTimer_fFrequencyMS * scaledUpdateTime);
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_ResetSystems
 
@@ -603,7 +603,7 @@ struct hknpBSWorldUserData
     hknpBSWorld* m_world;
 };
 
-struct hknpBodyInfo
+struct BodyInfo
 {
     int m_bodyId;
     unsigned short m_shapeMaterialId;
@@ -617,8 +617,8 @@ struct hknpCollisionResult
     hkVector4f m_position;
     hkVector4f m_normal;
     float m_fraction;
-    hknpBodyInfo m_queryBodyInfo;
-    hknpBodyInfo m_hitBodyInfo;
+    BodyInfo m_queryBodyInfo;
+    BodyInfo m_hitBodyInfo;
     int m_queryType;
     unsigned int m_hitResult;
 };
@@ -1025,20 +1025,20 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
 
 // @f4 0x141db7240
 namespace ns_bhkPhysicsSystem_ForEachBody_lambda_f184a036 {
-struct Container {
+struct hknpPhysicsSystem {
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* lookup;
-    uint32_t* elements;
-    int count;
+    void* m_data;
+    void* m_world;
+    uint32_t* m_bodyIds_m_data;
+    int m_bodyIds_m_size;
 };
 
-struct Self {
+struct bhkPhysicsSystem {
     void* unk00;
     void* unk08;
-    void* unk10;
-    Container* container;
+    void* spSystemData;
+    hknpPhysicsSystem* spSystemInstance;
 };
 
 struct Result {
@@ -1048,17 +1048,17 @@ struct Result {
 void* bhkNPCollisionObject_Getbhk_hknpBSWorld(void* lookup, uint32_t* element);
 bool bhkNPCollisionObject_IsBodyStaticOrKeyframed(void* item);
 
-void bhkPhysicsSystem_ForEachBody_lambda_f184a036(Self* self, Result* result)
+void bhkPhysicsSystem_ForEachBody_lambda_f184a036(bhkPhysicsSystem* self, Result* result)
 {
-    Container* container = self->container;
+    hknpPhysicsSystem* container = self->spSystemInstance;
     if (!container)
         return;
 
     int proceed = 1;
-    for (int index = 0; index < container->count && proceed == 1; ++index)
+    for (int index = 0; index < container->m_bodyIds_m_size && proceed == 1; ++index)
     {
-        uint32_t* element = &container->elements[index];
-        void* lookup = self->container->lookup;
+        uint32_t* element = &container->m_bodyIds_m_data[index];
+        void* lookup = self->spSystemInstance->m_world;
         void* item = bhkNPCollisionObject_Getbhk_hknpBSWorld(lookup, element);
         if (item)
         {
@@ -1097,7 +1097,7 @@ struct SystemView
     hkArray<int, hkContainerHeapAllocator> m_boneIndices;        // 0x48
 };
 
-struct RagdollView
+struct bhkRagdollSystem
 {
     uint8_t pad00[0x18];
     hkRefPtr<SystemView> spSystemInstance;                       // 0x18
@@ -1105,7 +1105,7 @@ struct RagdollView
 
 // src: PC_PDB_2019 0x141db72e0
 void bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_058319d3(
-    RagdollView* this_,
+    bhkRagdollSystem* this_,
     bool aIncludeBodiesNotInSkeleton,
     const ForEachBoneLambda& arFunctor)
 {
@@ -1166,7 +1166,7 @@ struct SystemView
     hkArray<int, hkContainerHeapAllocator> m_boneIndices;        // 0x48
 };
 
-struct RagdollView
+struct bhkRagdollSystem
 {
     uint8_t pad00[0x18];
     hkRefPtr<SystemView> spSystemInstance;                       // 0x18
@@ -1174,7 +1174,7 @@ struct RagdollView
 
 // src: PC_PDB_2019 0x141db72e0
 void bhkRagdollSystem_ForEachBoneIdxAndBody_lambda_b0ca7cc4(
-    RagdollView* this_,
+    bhkRagdollSystem* this_,
     bool aIncludeBodiesNotInSkeleton,
     const ForEachBoneLambda& arFunctor)
 {
@@ -1559,14 +1559,14 @@ template hkArrayOut<hkaNpRagdollPenetrationDetector::BonePenetration, hkContaine
 namespace ns_hkaNpRagdollPenetrationDetector_Output_dtor {
 // src: reasoned name unknown; kept as the placeholder.
 
-struct Elem;
-void hkaNpRagdollPenetrationDetector_BonePenetration_dtor(Elem* elem);
+struct BonePenetration;
+void hkaNpRagdollPenetrationDetector_BonePenetration_dtor(BonePenetration* elem);
 
 // Element of 0x30 bytes whose destructor is hkaNpRagdollPenetrationDetector_BonePenetration_dtor.
-struct Elem {
+struct BonePenetration {
     uint8_t unk00[0x30];
 
-    ~Elem() { hkaNpRagdollPenetrationDetector_BonePenetration_dtor(this); }
+    ~BonePenetration() { hkaNpRagdollPenetrationDetector_BonePenetration_dtor(this); }
 };
 
 // Global heap allocator; the fifth virtual frees a buffer of a given byte size.
@@ -1590,33 +1590,33 @@ inline void DestructRange(T* t, int32_t count)
 }
 
 // Array with data pointer, signed count and capacity; the capacity's top bit marks memory it does not own.
-struct LocalArray {
-    Elem* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct Output {
+    BonePenetration* m_penetrations_m_data;
+    int32_t m_penetrations_m_size;
+    int32_t m_penetrations_m_capacityAndFlags;
 
     void Clear()
     {
-        DestructRange(data, size);
-        size = 0;
+        DestructRange(m_penetrations_m_data, m_penetrations_m_size);
+        m_penetrations_m_size = 0;
     }
 
-    int32_t GetCapacity() const { return capacityAndFlags & 0x3fffffff; }
+    int32_t GetCapacity() const { return m_penetrations_m_capacityAndFlags & 0x3fffffff; }
 
     void ClearAndDeallocate(Allocator& alloc)
     {
         Clear();
-        if ((capacityAndFlags & 0x80000000) == 0) {
-            alloc.BufFree(data, GetCapacity() * (int32_t)sizeof(Elem));
+        if ((m_penetrations_m_capacityAndFlags & 0x80000000) == 0) {
+            alloc.BufFree(m_penetrations_m_data, GetCapacity() * (int32_t)sizeof(BonePenetration));
         }
-        data = 0;
-        capacityAndFlags = 0x80000000;
+        m_penetrations_m_data = 0;
+        m_penetrations_m_capacityAndFlags = 0x80000000;
     }
 
     void hkaNpRagdollPenetrationDetector_Output_dtor();
 };
 
-void LocalArray::hkaNpRagdollPenetrationDetector_Output_dtor()
+void Output::hkaNpRagdollPenetrationDetector_Output_dtor()
 {
     ClearAndDeallocate(hkContainerHeapAllocator_s_alloc);
 }
@@ -1861,15 +1861,15 @@ void* bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor(void* apA
 
 // @f4 0x141db8040
 namespace ns_bhkRagdollPenetrationUtil_scalar_deleting_dtor {
-struct Object;
+struct bhkRagdollPenetrationUtil;
 
-struct Object
+struct bhkRagdollPenetrationUtil
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* ActiveSystems_pBuffer; // +0x10
     uint8_t pad18[0x8];
-    int m20; // +0x20
+    int ActiveSystems_iSize; // +0x20
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1881,19 +1881,19 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
-void* bhkRagdollPenetrationUtil_Clear(Object*, int);
+void* bhkRagdollPenetrationUtil_Clear(bhkRagdollPenetrationUtil*, int);
 
-void* bhkRagdollPenetrationUtil_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* bhkRagdollPenetrationUtil_scalar_deleting_dtor(bhkRagdollPenetrationUtil* apArg1, int apArg2)
 {
     apArg1->m0 = bhkRagdollPenetrationUtil_vftable;
     bhkRagdollPenetrationUtil_Clear(apArg1, apArg2);
-    if (apArg1->m10 != 0)
+    if (apArg1->ActiveSystems_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m10);
-        apArg1->m20 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->ActiveSystems_pBuffer);
+        apArg1->ActiveSystems_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m20);
-    BSTArrayHeapAllocator_dtor(&apArg1->m10);
+    BSTArrayBase_dtor(&apArg1->ActiveSystems_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->ActiveSystems_pBuffer);
     apArg1->m0 = hkaNpRagdollRaycastInterface_vftable;
     if ((apArg2 & 1) != 0)
     {

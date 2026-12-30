@@ -16,7 +16,7 @@ extern "C" __declspec(align(16)) const hkUint32 hkIntVector_setConvertF32toS32_t
 extern "C" const hkVector4f g_vectorfConstants_48_m128_f32_0;
 extern "C" const hkUint32 hkPackedUnitVector_m_offset_2[4];
 
-struct Src {
+struct hkDiagonalizedMassProperties {
     hkUint32 m_0;
     hkUint32 m_4;
     hkUint64 m_8;
@@ -25,17 +25,17 @@ struct Src {
     hkVector4f m_30;
 };
 
-struct Dst {
+struct hkCompressedMassProperties {
     hkPackedVector3 m_0;
     hkPackedVector3 m_8;
     hkUint16 m_10[4];
     hkUint32 m_18;
     hkUint32 m_1c;
 
-    void hkCompressedMassProperties_pack(const Src& src);
+    void hkCompressedMassProperties_pack(const hkDiagonalizedMassProperties& src);
 };
 
-void Dst::hkCompressedMassProperties_pack(const Src& src) {
+void hkCompressedMassProperties::hkCompressedMassProperties_pack(const hkDiagonalizedMassProperties& src) {
     m_0.pack(src.m_10);
     m_8.pack(src.m_20);
     hkVector4f v;

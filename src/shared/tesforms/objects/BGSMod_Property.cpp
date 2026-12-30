@@ -144,7 +144,7 @@ public:
     const char* data;
 };
 
-struct Object
+struct Mod
 {
     BSFixedString name;     // 0x00
     uint32_t flags;         // 0x08
@@ -152,9 +152,9 @@ struct Object
     void BGSMod_Property_Mod_Set(const char* string, uint32_t type);
 };
 
-void BGSMod_Property_Mod_ClearData(Object* self);
+void BGSMod_Property_Mod_ClearData(Mod* self);
 
-void Object::BGSMod_Property_Mod_Set(const char* string, uint32_t type)
+void Mod::BGSMod_Property_Mod_Set(const char* string, uint32_t type)
 {
     BGSMod_Property_Mod_ClearData(this);
     name = string;

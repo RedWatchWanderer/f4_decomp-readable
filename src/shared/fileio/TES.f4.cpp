@@ -493,16 +493,16 @@ namespace BSPrecomputedVisibility
 }
 
 
-struct ExteriorCellData
+struct bhkWorldM
 {
     char pad00[0x172];
-    bool bExteriorLoaded;
+    bool bEnabled;
 };
 
 class ExteriorCellSingleton
 {
 public:
-    ExteriorCellData* pData;
+    bhkWorldM* pData;
 };
 
 class BGSSaveLoadGame
@@ -643,7 +643,7 @@ extern SettingT<INISettingCollection> iLargeIntRefCount;
 void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
 {
     QueuedCellAttachDetachGuard QueuedGuard(pGridCellA);
-    BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pData->bExteriorLoaded = false;
+    BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pData->bEnabled = false;
     TESObjectCELL* poldcell = pInteriorCell;
     if (poldcell == apNewInterior) {
         UpdateCurrentGridCell(*apPos, false, 0);
@@ -932,16 +932,16 @@ namespace BSTextureDB
     void PurgeUnusedTextures(bool abFlag);
 }
 
-struct ExteriorCellData
+struct bhkWorldM
 {
     char pad00[0x172];
-    bool bExteriorLoaded;
+    bool bEnabled;
 };
 
 class ExteriorCellSingleton
 {
 public:
-    ExteriorCellData* pData;
+    bhkWorldM* pData;
 };
 
 class TESWaterSystem
@@ -1067,7 +1067,7 @@ void TES::LeaveInterior(const NiPoint3* apPos)
 {
     QueuedCellAttachDetachGuard QueuedGuard(pGridCellA);
     BSShaderManager::SetInterior(false);
-    BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pData->bExteriorLoaded = true;
+    BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pData->bEnabled = true;
     TESObjectCELL* pcell = pInteriorCell;
     if (pcell) {
         BSPortalGraph* pgraph = BSShaderManager_St->pPortalGraph;
@@ -2557,7 +2557,7 @@ void TES::PreloadForms() {
 
 // @f4 0x1400fdf30
 namespace ns_TES_SetNavMeshInfoMap {
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct Renderer{virtual ~Renderer();};struct Owner{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;Renderer* renderer;void TES_SetNavMeshInfoMap(Renderer*);};void Owner::TES_SetNavMeshInfoMap(Renderer* value){if(renderer){ {Tag tag(0x49);delete renderer;}renderer=value;}else renderer=value;}
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct NavMeshInfoMap{virtual ~NavMeshInfoMap();};struct TES{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;NavMeshInfoMap* renderer;void TES_SetNavMeshInfoMap(NavMeshInfoMap*);};void TES::TES_SetNavMeshInfoMap(NavMeshInfoMap* value){if(renderer){ {Tag tag(0x49);delete renderer;}renderer=value;}else renderer=value;}
 }   // namespace ns_TES_SetNavMeshInfoMap
 
 // @f4 0x1400fdfd0
@@ -3320,7 +3320,7 @@ class Visitor;
 
 uint32_t TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences(Visitor& visitor, void* item);
 
-struct LockedItemList
+struct TESObjectCELL
 {
     uint32_t TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(Visitor& visitor);
 
@@ -3331,7 +3331,7 @@ struct LockedItemList
     BSSpinLock lock;
 };
 
-uint32_t LockedItemList::TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(Visitor& visitor)
+uint32_t TESObjectCELL::TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(Visitor& visitor)
 {
     AutoLock guard(lock);
     uint32_t result = 1;
@@ -3354,9 +3354,9 @@ struct ItemArray {
     BSTArrayBase base;
 };
 
-struct LockedContainer {
+struct TESObjectCELL {
     char field_00[0x70];
-    ItemArray items;
+    ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
 };
@@ -3377,12 +3377,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference(LockedContainer* container, void* context)
+int TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference(TESObjectCELL* container, void* context)
 {
     SpinLockGuard guard(&container->lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->items.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->items.allocator.data)[index];
+    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
         result = TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference(context, item);
     }
     return result;
@@ -3399,9 +3399,9 @@ struct ItemArray {
     BSTArrayBase base;
 };
 
-struct LockedContainer {
+struct TESObjectCELL {
     char field_00[0x70];
-    ItemArray items;
+    ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
 };
@@ -3422,12 +3422,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(LockedContainer* container, void* context)
+int TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(TESObjectCELL* container, void* context)
 {
     SpinLockGuard guard(&container->lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->items.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->items.allocator.data)[index];
+    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
         result = TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(context, item);
     }
     return result;
@@ -3444,9 +3444,9 @@ struct ItemArray {
     BSTArrayBase base;
 };
 
-struct LockedContainer {
+struct TESObjectCELL {
     char field_00[0x70];
-    ItemArray items;
+    ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
 };
@@ -3467,12 +3467,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences(LockedContainer* container, void* context)
+int TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences(TESObjectCELL* container, void* context)
 {
     SpinLockGuard guard(&container->lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->items.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->items.allocator.data)[index];
+    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
         result = TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences(context, item);
     }
     return result;
@@ -3518,7 +3518,7 @@ enum Unknown_Result {
 };
 
 // Collects the references whose model is queued.  src: PC_PDB_2019 (anonymous namespace)::GatherQueuedRefFunctor
-struct Unknown_Gather {
+struct GatherQueuedRefFunctor {
     Unknown_Result operator()(TESObjectREFR* apRef)
     {
         if (apRef->eModelState == 1) {
@@ -3539,7 +3539,7 @@ class NavMeshArray;
 class TESObjectCELL {
 public:
     // Visits every reference of the cell, last first.  src: PC_PDB_2019 0x140104160 (TESObjectCELL::ForEachReference)
-    Unknown_Result ForEachReference(Unknown_Gather& aFunc);
+    Unknown_Result ForEachReference(GatherQueuedRefFunctor& aFunc);
 
     void* vtable;
     TESFileArray* SourceFiles_pArray;
@@ -3571,7 +3571,7 @@ public:
     BSSpinLock kSpinLock;
 };
 
-Unknown_Result TESObjectCELL::ForEachReference(Unknown_Gather& aFunc)
+Unknown_Result TESObjectCELL::ForEachReference(GatherQueuedRefFunctor& aFunc)
 {
     BSAutoLock<BSSpinLock> kLock(kSpinLock);
     Unknown_Result eResult = kContinue;
@@ -3789,13 +3789,13 @@ public:
     T* object;
 };
 
-struct LocalSetCullMarkersMultiBoundFunctor {
-    void* form;
-    bool flag;
+struct SetCullMarkersMultiBoundFunctor {
+    void* pBoundMarker;
+    bool bCull;
 };
 
 struct TESObjectCELL {
-    uint32_t ForEachReference(const LocalSetCullMarkersMultiBoundFunctor& a_functor);
+    uint32_t ForEachReference(const SetCullMarkersMultiBoundFunctor& a_functor);
 
     uint8_t unk00[0x70];
     NiPointer<TESObjectREFR>* refs;   // +0x70
@@ -3808,13 +3808,13 @@ struct TESObjectCELL {
 // TESObjectCELL::ForEachReference<(anonymous namespace)::SetCullMarkersMultiBoundFunctor> in the 2019 build's
 // symbols (the functor's type has internal linkage, so this keeps its placeholder name). For every reference whose
 // base is the functor's multibound (last first, under the cell lock): sets its cull-marker flag.
-uint32_t TESObjectCELL::ForEachReference(const LocalSetCullMarkersMultiBoundFunctor& a_functor)
+uint32_t TESObjectCELL::ForEachReference(const SetCullMarkersMultiBoundFunctor& a_functor)
 {
     BSAutoLock<BSSpinLock> guard(lock);
     for (int64_t i = static_cast<int32_t>(count - 1); i >= 0; --i) {
         NiPointer<TESObjectREFR>& ref = refs[i];
-        if (ref.object && ref.object->AsActor() && ref.object->baseObject == a_functor.form) {
-            ref.object->AsActor()->SetFlag(a_functor.flag);
+        if (ref.object && ref.object->AsActor() && ref.object->baseObject == a_functor.pBoundMarker) {
+            ref.object->AsActor()->SetFlag(a_functor.bCull);
         }
     }
     return 1;
@@ -3834,23 +3834,23 @@ namespace TESObjectREFR_Events {
     void SendInitScript(const NiPointer<TESObjectREFR>& a_ref);
 }
 
-struct LocalTESObjectCELL {
+struct TESObjectCELL {
     uint8_t unk00[0x70];
-    NiPointer<TESObjectREFR>* refs;   // +0x70
+    NiPointer<TESObjectREFR>* ReferencesA_pBuffer;   // +0x70
     uint64_t capacity;                // +0x78
-    uint32_t count;                   // +0x80
+    uint32_t ReferencesA_iSize;                   // +0x80
     uint8_t unk84[0xc0 - 0x84];
     BSSpinLock lock;                  // +0xc0
 };
 
 // TESObjectCELL::ForEachReference<lambda> in the 2019 build's symbols (a lambda instantiation has no name to give it
 // here). Sends the init-script event to every reference in the cell, last first, under the cell's lock.
-uint32_t TESObjectCELL_ForEachReference_lambda_563a471e(LocalTESObjectCELL* a_cell)
+uint32_t TESObjectCELL_ForEachReference_lambda_563a471e(TESObjectCELL* a_cell)
 {
     BSAutoLock<BSSpinLock> guard(a_cell->lock);
-    for (int64_t i = static_cast<int32_t>(a_cell->count - 1); i >= 0; --i) {
-        if (a_cell->refs[i].object) {
-            TESObjectREFR_Events::SendInitScript(a_cell->refs[i]);
+    for (int64_t i = static_cast<int32_t>(a_cell->ReferencesA_iSize - 1); i >= 0; --i) {
+        if (a_cell->ReferencesA_pBuffer[i].object) {
+            TESObjectREFR_Events::SendInitScript(a_cell->ReferencesA_pBuffer[i]);
         }
     }
     return 1;

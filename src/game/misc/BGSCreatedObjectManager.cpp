@@ -770,7 +770,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct BGSCreatedObjectManager {
     uint8_t unk00[8];
     uint8_t sub8[0xc0];
     BSSpinLock lock;
@@ -781,7 +781,7 @@ void MagicItemCreationHelpers_CreateNewEnchantment();
 void* MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem(void* sub8, void* arg, void (*cb)(), uint8_t flag);
 }
 
-void* BGSCreatedObjectManager_AddWeaponEnchantment(Obj* self, void* arg) {
+void* BGSCreatedObjectManager_AddWeaponEnchantment(BGSCreatedObjectManager* self, void* arg) {
     LockGuard guard(&self->lock);
     return MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem(self->sub8, arg, MagicItemCreationHelpers_CreateNewEnchantment, 1);
 }
@@ -801,7 +801,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct BGSCreatedObjectManager {
     uint8_t unk00[0x20];
     uint8_t sub20[0xa8];
     BSSpinLock lock;
@@ -812,7 +812,7 @@ void MagicItemCreationHelpers_CreateNewEnchantment();
 void* MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem(void* sub20, void* arg, void (*cb)(), uint8_t flag);
 }
 
-void* BGSCreatedObjectManager_AddArmorEnchantment(Obj* self, void* arg) {
+void* BGSCreatedObjectManager_AddArmorEnchantment(BGSCreatedObjectManager* self, void* arg) {
     LockGuard guard(&self->lock);
     return MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem(self->sub20, arg, MagicItemCreationHelpers_CreateNewEnchantment, 0);
 }
@@ -832,7 +832,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct BGSCreatedObjectManager {
     uint8_t unk00[0x38];
     uint8_t sub38[0x90];
     BSSpinLock lock;
@@ -843,7 +843,7 @@ void MagicItemCreationHelpers_CreateNewPotion();
 void MagicItemCreationHelpers_AddCreatedItem(void* arg1, void* sub38, void* arg2, void (*cb)(), bool flag);
 }
 
-void BGSCreatedObjectManager_AddPotion(Obj* self, void* aspCreatedItem, void* arEffectDataA) {
+void BGSCreatedObjectManager_AddPotion(BGSCreatedObjectManager* self, void* aspCreatedItem, void* arEffectDataA) {
     LockGuard guard(&self->lock);
     MagicItemCreationHelpers_AddCreatedItem(aspCreatedItem, self->sub38, arEffectDataA, MagicItemCreationHelpers_CreateNewPotion, false);
 }
@@ -863,7 +863,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct BGSCreatedObjectManager {
     uint8_t unk00[0x68];
     uint8_t sub68[0x60];
     BSSpinLock lock;
@@ -874,7 +874,7 @@ void MagicItemCreationHelpers_CreateNewPotion();
 void MagicItemCreationHelpers_AddCreatedItem(void* arg1, void* sub68, void* arg2, void (*cb)(), bool flag);
 }
 
-void BGSCreatedObjectManager_AddPoison(Obj* self, void* aspCreatedItem, void* arEffectDataA) {
+void BGSCreatedObjectManager_AddPoison(BGSCreatedObjectManager* self, void* aspCreatedItem, void* arEffectDataA) {
     LockGuard guard(&self->lock);
     MagicItemCreationHelpers_AddCreatedItem(aspCreatedItem, self->sub68, arEffectDataA, MagicItemCreationHelpers_CreateNewPotion, true);
 }
@@ -926,23 +926,23 @@ struct EntryArray
 bool CreatedEnchantmentFinder(Entry* entry, void* key) throw();
 void MagicItemCreationHelpers_DestroyCreatedItem(EntryArray* array, uint32_t index) throw();
 
-struct Owner
+struct BGSCreatedObjectManager
 {
     char pad00[8];
-    EntryArray first;     // 0x08
-    EntryArray second;    // 0x20
+    EntryArray WeaponEnchantmentsA;     // 0x08
+    EntryArray ArmorEnchantmentsA;    // 0x20
     char pad38[0xc8 - 0x38];
     BSSpinLock lock;                // 0xc8
 
     void BGSCreatedObjectManager_DestroyEnchantment(void* key, bool useFirst);
 };
 
-void Owner::BGSCreatedObjectManager_DestroyEnchantment(void* key, bool useFirst)
+void BGSCreatedObjectManager::BGSCreatedObjectManager_DestroyEnchantment(void* key, bool useFirst)
 {
     if (!key)
         return;
     BSAutoLock guard(&lock);
-    EntryArray* array = useFirst ? &first : &second;
+    EntryArray* array = useFirst ? &WeaponEnchantmentsA : &ArmorEnchantmentsA;
     uint32_t count = array->size;
     uint32_t found = 0xffffffff;
     for (uint32_t i = 0; i < count && found == 0xffffffff; ++i)
@@ -1048,28 +1048,28 @@ void BGSCreatedObjectManager_InitEnchantment(EnchantmentItem* arEnchantment, con
 
 // @f4 0x140d14fa0
 namespace ns_BGSCreatedObjectManager_SetEffectItemData {
-struct Element
+struct EffectItem
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pEffectSetting;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Conditions;
 };
 
 struct Source
 {
-    Element* elements;
+    EffectItem* elements;
     uint64_t unk08;
     uint32_t count;
 };
 
-struct Destination
+struct MagicItem
 {
     uint8_t unk00[0x98];
-    void** items;
+    void** listOfEffects_pBuffer;
     uint64_t unkA0;
-    uint32_t count;
+    uint32_t listOfEffects_iSize;
 };
 
 extern "C" {
@@ -1079,22 +1079,22 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern "C" {
 void MemoryManager_UpdateInitState(void* allocator, void* state);
-void EffectItem_Copy(void* item, Element* element);
-void* EffectItem_ctor(void* storage, Element* element);
+void EffectItem_Copy(void* item, EffectItem* element);
+void* EffectItem_ctor(void* storage, EffectItem* element);
 void EffectItem_SetConditions(void* item, int flags);
-void MagicItem_AddEffect(Destination* destination, void* item);
-void MagicItem_RemoveEffect(Destination* destination, void* item);
+void MagicItem_AddEffect(MagicItem* destination, void* item);
+void MagicItem_RemoveEffect(MagicItem* destination, void* item);
 }
 
-void BGSCreatedObjectManager_SetEffectItemData(Source* source, Destination* destination)
+void BGSCreatedObjectManager_SetEffectItemData(Source* source, MagicItem* destination)
 {
     uint32_t index = 0;
 
     for (; index < source->count; ++index)
     {
-        if (index < destination->count)
+        if (index < destination->listOfEffects_iSize)
         {
-            void* existing = destination->items[index];
+            void* existing = destination->listOfEffects_pBuffer[index];
             if (existing != 0)
             {
                 EffectItem_Copy(existing, &source->elements[index]);
@@ -1109,7 +1109,7 @@ void BGSCreatedObjectManager_SetEffectItemData(Source* source, Destination* dest
         void* item;
         if (storage != 0)
         {
-            Element* base = source->elements;
+            EffectItem* base = source->elements;
             item = EffectItem_ctor(storage, &base[index]);
         }
         else
@@ -1121,8 +1121,8 @@ void BGSCreatedObjectManager_SetEffectItemData(Source* source, Destination* dest
         MagicItem_AddEffect(destination, item);
     }
 
-    for (; index < destination->count; ++index)
-        MagicItem_RemoveEffect(destination, destination->items[index]);
+    for (; index < destination->listOfEffects_iSize; ++index)
+        MagicItem_RemoveEffect(destination, destination->listOfEffects_pBuffer[index]);
 }
 }   // namespace ns_BGSCreatedObjectManager_SetEffectItemData
 
@@ -1373,30 +1373,30 @@ bool CreatedAlchemyItemFinder(const unsigned __int64* value, unsigned __int64 ex
 
 // @f4 0x140d15990
 namespace ns_MagicItemCreationHelpers_SaveCreatedItem {
-struct Object;
-struct Object2;
-struct Object3;
+struct CreatedMagicItemData;
+struct BGSSaveGameBuffer;
+struct MagicItem;
 
-struct Object
+struct CreatedMagicItemData
 {
-    Object3* m0;
+    MagicItem* m0;
     uint32_t m8;
 };
 
-struct Object2
+struct BGSSaveGameBuffer
 {
     void* m0;
-    void* m8;
-    uint32_t m10;
-    uint32_t m14;
+    void* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-struct Object3
+struct MagicItem
 {
     void* m0[19];
-    void** m98;
+    void** listOfEffects_pBuffer;
     void* ma0;
-    uint32_t ma8;
+    uint32_t listOfEffects_iSize;
 };
 
 void EffectItem_SaveGame(void*, void*);
@@ -1404,25 +1404,25 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(void*, void*, uint32_t);
 void BGSSaveGameBuffer_SaveVariableSizedValue(void*, uint32_t);
 void BGSSaveGameBuffer_ExpandBuffer(void*, uint32_t);
 
-void MagicItemCreationHelpers_SaveCreatedItem(Object2* apArg1, const Object& apArg2)
+void MagicItemCreationHelpers_SaveCreatedItem(BGSSaveGameBuffer* apArg1, const CreatedMagicItemData& apArg2)
 {
     if (apArg2.m0 != 0)
     {
         BGSSaveGameBuffer_SaveFormID_TESForm(apArg1, apArg2.m0, 0);
-        uint32_t value5 = apArg1->m14 + 4;
+        uint32_t value5 = apArg1->iBufferPosition + 4;
         uint32_t value6 = apArg2.m8;
-        if (value5 > apArg1->m10)
+        if (value5 > apArg1->iBufferSize)
         {
             BGSSaveGameBuffer_ExpandBuffer(apArg1, value5);
         }
-        (*(uint32_t*)((uint8_t*)apArg1->m8 + apArg1->m14)) = value6;
-        apArg1->m14 = value5;
-        uint32_t count = apArg2.m0->ma8;
+        (*(uint32_t*)((uint8_t*)apArg1->Buffer + apArg1->iBufferPosition)) = value6;
+        apArg1->iBufferPosition = value5;
+        uint32_t count = apArg2.m0->listOfEffects_iSize;
         BGSSaveGameBuffer_SaveVariableSizedValue(apArg1, count);
         for (uint32_t i = 0; i < count; ++i)
         {
-            Object3* obj = apArg2.m0;
-            void* item = (i < obj->ma8) ? obj->m98[i] : 0;
+            MagicItem* obj = apArg2.m0;
+            void* item = (i < obj->listOfEffects_iSize) ? obj->listOfEffects_pBuffer[i] : 0;
             if (item != 0)
             {
                 EffectItem_SaveGame(item, apArg1);
@@ -1736,16 +1736,16 @@ bool BGSCreatedObjectManager_lambda_892cd199_helper_func_cdecl(ManagedObject* co
 
 // @f4 0x140d163f0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSCreatedObjectManager {
-struct Pair16 { uint64_t a; uint64_t b; };
+struct CreatedMagicItemData { uint64_t a; uint64_t b; };
 
 struct ScatterEntry {
     uint32_t key;
-    Pair16 val;
+    CreatedMagicItemData val;
     ScatterEntry* next;
 };
 
 struct OutFunctor {
-    Pair16* outVal;
+    CreatedMagicItemData* outVal;
 };
 
 struct ScatterTable {
@@ -3311,12 +3311,12 @@ struct HashTable {
     HashEntry* entries;  // +0x20
 };
 
-struct HashValue {
-    void* first;
+struct CreatedMagicItemData {
+    void* pCreatedItem;
     void* second;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSCreatedObjectManager(HashTable* table, const uint32_t& key, HashValue* out)
+bool BSTScatterTableBase_GetAtImpl_BGSCreatedObjectManager(HashTable* table, const uint32_t& key, CreatedMagicItemData* out)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
@@ -3337,7 +3337,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSCreatedObjectManager(HashTable* table, con
 
     bool ok = found != 0;
     if (ok) {
-        out->first = found->first;
+        out->pCreatedItem = found->first;
         out->second = found->second;
     }
     return ok;

@@ -73,7 +73,7 @@ public:
   }
 };
 
-struct hkaSkeletonX {
+struct hkaSkeleton {
   struct LocalFrameOnBone {
     const hkLocalFrame *m_localFrame;
     short m_boneIndex;
@@ -81,14 +81,14 @@ struct hkaSkeletonX {
   char pad[0x68];
   hkArray<LocalFrameOnBone> m_localFrames;
 };
-struct hkbCharacterSetupX {
+struct hkbCharacterSetup {
   char pad[0x20];
-  hkaSkeletonX *m_skeleton;
+  hkaSkeleton *m_animationSkeleton;
 };
 class hkbCharacter {
 public:
   char pad[0x78];
-  hkbCharacterSetupX *m_setup;
+  hkbCharacterSetup *m_setup;
 };
 class hkbContext {
 public:
@@ -103,7 +103,7 @@ public:
 // src: PC_PDB_2019 0x14198bc80
 bool hkbHandleUtils::getHandleOnSkeleton(const hkbContext &context, const char *localFrameName, hkbHandle &handleOut) throw() {
   handleOut.clear();
-  const hkaSkeletonX *skeleton = context.m_character->m_setup->m_skeleton;
+  const hkaSkeleton *skeleton = context.m_character->m_setup->m_animationSkeleton;
   if (!localFrameName || !localFrameName[0]) {
     return false;
   }
@@ -111,7 +111,7 @@ bool hkbHandleUtils::getHandleOnSkeleton(const hkbContext &context, const char *
     const hkLocalFrame *localFrame = skeleton->m_localFrames[i].m_localFrame;
     hkVector4f target = hkVector4f::getZero();
     hkbClosestLocalFrameCollector collector(localFrameName);
-    const hkaSkeletonX::LocalFrameOnBone &lf = skeleton->m_localFrames[i];
+    const hkaSkeleton::LocalFrameOnBone &lf = skeleton->m_localFrames[i];
     collector.setCharacterAndBone(context.m_character, lf.m_boneIndex);
     localFrame->getNearby(target, 3.40282e+38f, collector);
     if (collector.m_handle.isValid()) {

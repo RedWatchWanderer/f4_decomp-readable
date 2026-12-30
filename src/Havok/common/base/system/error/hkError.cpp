@@ -144,18 +144,18 @@ hkErrStream* hkErrStream_ctor(hkErrStream* stream, void* buf, int bufSize)
 
 // @f4 0x1416de130
 namespace ns_hkErrStream_dtor {
-struct Object
+struct hkErrStream
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned __int64 u10;
+	unsigned __int64 m_writer;
 };
 extern void* hkErrStream_vftable[];
-void hkOstream_dtor(Object* apThis);
+void hkOstream_dtor(hkErrStream* apThis);
 
-void hkErrStream_dtor(Object* apThis)
+void hkErrStream_dtor(hkErrStream* apThis)
 {
-	apThis->u10 = 0;
+	apThis->m_writer = 0;
 	apThis->pVtable = hkErrStream_vftable;
 	hkOstream_dtor(apThis);
 }

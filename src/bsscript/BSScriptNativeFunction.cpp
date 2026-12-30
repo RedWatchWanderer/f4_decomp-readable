@@ -11,42 +11,42 @@
 
 // @f4 0x14270d330
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetName {
-struct UnkObject {
+struct NativeFunctionBase {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* BSScript_NF_util_NativeFunctionBase_GetName(UnkObject* self) {
+void* BSScript_NF_util_NativeFunctionBase_GetName(NativeFunctionBase* self) {
     return &self->unk10;
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetName
 
 // @f4 0x14270d340
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetObjectTypeName {
-struct UnkObject {
+struct NativeFunctionBase {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t sName;
     uint8_t unk18;
 };
 
-void* BSScript_NF_util_NativeFunctionBase_GetObjectTypeName(UnkObject* self) {
+void* BSScript_NF_util_NativeFunctionBase_GetObjectTypeName(NativeFunctionBase* self) {
     return &self->unk18;
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetObjectTypeName
 
 // @f4 0x14270d350
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetStateName {
-struct UnkObject {
+struct NativeFunctionBase {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t sName;
+    uint64_t sObjName;
     uint8_t unk20;
 };
 
-void* BSScript_NF_util_NativeFunctionBase_GetStateName(UnkObject* self) {
+void* BSScript_NF_util_NativeFunctionBase_GetStateName(NativeFunctionBase* self) {
     return &self->unk20;
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetStateName
@@ -69,7 +69,7 @@ void** BSScript_NF_util_NativeFunctionBase_GetReturnType(Object* object, void** 
 // @f4 0x14270d380
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetParamCount {
 // A record whose word-sized counter sits at offset 0x3a.
-struct WordCountedRecordA {
+struct NativeFunctionBase {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -82,7 +82,7 @@ struct WordCountedRecordA {
 };
 
 // Returns the record's word-sized counter.
-uint16_t BSScript_NF_util_NativeFunctionBase_GetParamCount(WordCountedRecordA* self)
+uint16_t BSScript_NF_util_NativeFunctionBase_GetParamCount(NativeFunctionBase* self)
 {
     return self->count;
 }
@@ -90,9 +90,9 @@ uint16_t BSScript_NF_util_NativeFunctionBase_GetParamCount(WordCountedRecordA* s
 
 // @f4 0x14270d390
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetParam {
-struct Object;
+struct NativeFunctionBase;
 
-struct Object
+struct NativeFunctionBase
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -100,7 +100,7 @@ struct Object
 
 void BSScript_Internal_VDescTable_GetParam(void*);
 
-void BSScript_NF_util_NativeFunctionBase_GetParam(Object* apArg1)
+void BSScript_NF_util_NativeFunctionBase_GetParam(NativeFunctionBase* apArg1)
 {
     BSScript_Internal_VDescTable_GetParam(&apArg1->m30);
 }
@@ -109,20 +109,20 @@ void BSScript_NF_util_NativeFunctionBase_GetParam(Object* apArg1)
 // @f4 0x14270d3a0
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetStackFrameSize {
 // A record whose word-sized counter sits at offset 0x3a.
-struct WordCountedRecordB {
+struct NativeFunctionBase {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
+    uint16_t kDescTable_usParamCount;
     uint16_t count;
 };
 
 // Returns the record's word-sized counter.
-uint16_t BSScript_NF_util_NativeFunctionBase_GetStackFrameSize(WordCountedRecordB* self)
+uint16_t BSScript_NF_util_NativeFunctionBase_GetStackFrameSize(NativeFunctionBase* self)
 {
     return self->count;
 }
@@ -146,20 +146,20 @@ bool GetIsNative(const NativeFunctionBase*)
 // @f4 0x14270d3c0
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetIsStatic {
 // A record whose byte-sized flag sits at offset 0x40.
-struct FlaggedRecord {
+struct NativeFunctionBase {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint8_t flag;
 };
 
 // Returns the record's byte-sized flag.
-uint8_t BSScript_NF_util_NativeFunctionBase_GetIsStatic(FlaggedRecord* self)
+uint8_t BSScript_NF_util_NativeFunctionBase_GetIsStatic(NativeFunctionBase* self)
 {
     return self->flag;
 }
@@ -213,7 +213,7 @@ uint32_t BSScript_NF_util_NativeFunctionBase_GetUserFlags(void* self)
 
 // @f4 0x14270d400
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetDocString {
-struct UnkObject {
+struct NativeFunctionBase {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -226,7 +226,7 @@ struct UnkObject {
     uint8_t unk48;
 };
 
-void* BSScript_NF_util_NativeFunctionBase_GetDocString(UnkObject* self) {
+void* BSScript_NF_util_NativeFunctionBase_GetDocString(NativeFunctionBase* self) {
     return &self->unk48;
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_GetDocString
@@ -279,7 +279,7 @@ bool BSScript_NF_util_NativeFunctionBase_TranslateIPToLineNumber(void* object, v
 // @f4 0x14270d530
 namespace ns_BSScript_NF_util_NativeFunctionBase_CanBeCalledFromTasklets {
 // Owner of a one-byte flag at 0x41; the class is not identified yet.
-class Unknown {
+class NativeFunctionBase {
 public:
     void* unk00;
     void* unk08;
@@ -287,18 +287,18 @@ public:
     void* unk18;
     void* unk20;
     void* unk28;
-    void* unk30;
+    void* kDescTable_pEntries;
     void* unk38;
     unsigned char unk40;
-    bool unk41;
+    bool bCallableFromTasklet;
 
     bool BSScript_NF_util_NativeFunctionBase_CanBeCalledFromTasklets();
 };
 
 // Returns the flag stored at 0x41.
-bool Unknown::BSScript_NF_util_NativeFunctionBase_CanBeCalledFromTasklets()
+bool NativeFunctionBase::BSScript_NF_util_NativeFunctionBase_CanBeCalledFromTasklets()
 {
-    return unk41;
+    return bCallableFromTasklet;
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_CanBeCalledFromTasklets
 
@@ -315,50 +315,50 @@ void BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets(void* self, cha
 
 // @f4 0x14270d970
 namespace ns_BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction {
-class Object {
+class BSFixedString {
 public:
-    void* data;
+    void* pData;
 };
 
-void BSFixedString_ctor_char(Object* self, const char* text);
-void BSFixedString_ctor_2(Object* self, const Object* source);
+void BSFixedString_ctor_char(BSFixedString* self, const char* text);
+void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* source);
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern char str_empty;
 extern char atexit_BSFixedString_QEmptyString_empty_address;
-extern Object BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern const void* BSScript_NF_util_NativeFunctionBase_vftable[];
 
-struct Unknown30 {
-    uint64_t unk00;
+struct VDescTable {
+    uint64_t pEntries;
     uint64_t unk08;
 };
 
-struct NativeFunctionState {
+struct NativeFunctionBase {
     const void* vtable;
     uint32_t flags;
     uint32_t unk0c;
-    Object name;
-    Object displayName;
-    Object description;
+    BSFixedString sName;
+    BSFixedString sDocString;
+    BSFixedString description;
     union {
         void* pointer28;
         uint32_t dword28;
     };
-    Unknown30 unk30;
+    VDescTable unk30;
     uint8_t flag40;
-    uint8_t unk41;
+    uint8_t bCallableFromTasklet;
     uint8_t unk42;
     uint8_t unk43;
     uint32_t dword44;
-    Object globalName;
+    BSFixedString globalName;
 };
 
-void BSScript_Internal_VDescTable_ctor_uint(Unknown30* object, uint32_t value, int zero);
+void BSScript_Internal_VDescTable_ctor_uint(VDescTable* object, uint32_t value, int zero);
 void atexit_atonexit(void*);
-void BSScript_NF_util_NativeFunctionBase_InitParamNames(NativeFunctionState* object, uint32_t value);
+void BSScript_NF_util_NativeFunctionBase_InitParamNames(NativeFunctionBase* object, uint32_t value);
 
-NativeFunctionState* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction(NativeFunctionState* function,
+NativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction(NativeFunctionBase* function,
                                               const char* nameText,
                                               const char* displayText,
                                               const char* descriptionText,
@@ -367,15 +367,15 @@ NativeFunctionState* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunc
 {
     function->flags = 0;
     (&function->vtable)[0] = BSScript_NF_util_NativeFunctionBase_vftable;
-    BSFixedString_ctor_char(&function->name, nameText);
-    BSFixedString_ctor_char(&function->displayName, displayText);
+    BSFixedString_ctor_char(&function->sName, nameText);
+    BSFixedString_ctor_char(&function->sDocString, displayText);
     BSFixedString_ctor_char(&function->description, descriptionText);
     uint32_t storedValue = value;
     function->pointer28 = 0;
     function->dword28 = 0;
     BSScript_Internal_VDescTable_ctor_uint(&function->unk30, storedValue, 0);
     function->flag40 = flagValue;
-    *(uint16_t*)&function->unk41 = 0;
+    *(uint16_t*)&function->bCallableFromTasklet = 0;
     function->dword44 = 0;
     if ((BSFixedString_QEmptyString_local_static_guard & 1u) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1u;
@@ -390,51 +390,51 @@ NativeFunctionState* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunc
 
 // @f4 0x14270da50
 namespace ns_BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2 {
-struct String {
-    void* unk00;
+struct BSFixedString {
+    void* pData;
 };
 
-struct AuxObject {
-    uint64_t unk00;
+struct VDescTable {
+    uint64_t pEntries;
     uint64_t unk08;
 };
 
-struct NativeFunction {
+struct NativeFunctionBase {
     const void* vtable;
     uint32_t index;
     uint32_t unk0c;
-    String name;
-    String typeName;
-    String defaultName;
+    BSFixedString sName;
+    BSFixedString typeName;
+    BSFixedString defaultName;
     union {
         uint64_t unk28;
         uint32_t unk28Low;
     };
-    AuxObject aux;
+    VDescTable aux;
     uint8_t flag;
     uint8_t unk41[2];
     uint8_t unk43;
-    uint32_t unk44;
-    String displayName;
+    uint32_t uiUserFlags;
+    BSFixedString displayName;
 };
 
 extern "C" {
 extern const void* const BSScript_NF_util_NativeFunctionBase_vftable[];
-extern String sEmptyStateNameC_BSScriptNativeFunction;
+extern BSFixedString sEmptyStateNameC_BSScriptNativeFunction;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern String BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern const char str_empty[];
 extern char atexit_BSFixedString_QEmptyString_empty_address[];
 
-void BSFixedString_ctor_char(String* s, const char* text);
-void BSFixedString_ctor_2(String* s, const String& other);
+void BSFixedString_ctor_char(BSFixedString* s, const char* text);
+void BSFixedString_ctor_2(BSFixedString* s, const BSFixedString& other);
 void BSScript_Internal_VDescTable_ctor_uint(void* obj, uint32_t arg, void* unused);
-void BSScript_NF_util_NativeFunctionBase_InitParamNames(NativeFunction* state, uint32_t arg);
+void BSScript_NF_util_NativeFunctionBase_InitParamNames(NativeFunctionBase* state, uint32_t arg);
 }
 
 // src: PC_PDB_2019 0x14270da50 - BSScript::NF_util::NativeFunctionBase::NativeFunctionBase
-NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(
-    NativeFunction* state,
+NativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(
+    NativeFunctionBase* state,
     const char* name,
     const char* typeName,
     uint8_t flag,
@@ -442,7 +442,7 @@ NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_
 {
     state->index = 0;
     (&state->vtable)[0] = BSScript_NF_util_NativeFunctionBase_vftable;
-    BSFixedString_ctor_char(&state->name, name);
+    BSFixedString_ctor_char(&state->sName, name);
     BSFixedString_ctor_char(&state->typeName, typeName);
     BSFixedString_ctor_2(&state->defaultName, sEmptyStateNameC_BSScriptNativeFunction);
     state->unk28 = 0;
@@ -451,7 +451,7 @@ NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_
     state->flag = flag;
     state->unk41[0] = 0;
     state->unk41[1] = 0;
-    state->unk44 = 0;
+    state->uiUserFlags = 0;
     uint32_t bits = BSFixedString_QEmptyString_local_static_guard;
     if ((bits & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = bits | 1;
@@ -613,9 +613,9 @@ void* BSScript_IFunction_scalar_deleting_dtor(void** self, uint32_t flags) {
 
 // @f4 0x14270dd50
 namespace ns_BSScript_NF_util_NativeFunctionBase_scalar_deleting_dtor {
-struct Object;
+struct NativeFunctionBase;
 
-struct Object
+struct NativeFunctionBase
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -639,7 +639,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSScript_Internal_VDescTable_dtor(void*);
 
-void* BSScript_NF_util_NativeFunctionBase_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSScript_NF_util_NativeFunctionBase_scalar_deleting_dtor(NativeFunctionBase* apArg1, int apArg2)
 {
     apArg1->m0 = BSScript_NF_util_NativeFunctionBase_vftable;
     BSFixedString_dtor(&apArg1->m48);
@@ -668,10 +668,10 @@ struct Element
     uint64_t value;
 };
 
-struct Container
+struct VDescTable
 {
-    Element* elements;
-    uint16_t count;
+    Element* pEntries;
+    uint16_t usParamCount;
 };
 
 union InitData
@@ -689,12 +689,12 @@ void BSFixedString_ctor(Element* element);
 void BSFixedString_operator_assign(void* context, Element* element);
 void atexit_atonexit(void* data);
 
-uint64_t BSScript_Internal_VDescTable_GetParam(Container* container, uint32_t index, void* context, uint64_t* out)
+uint64_t BSScript_Internal_VDescTable_GetParam(VDescTable* container, uint32_t index, void* context, uint64_t* out)
 {
     Element* element;
-    if (index < container->count)
+    if (index < container->usParamCount)
     {
-        element = &container->elements[index];
+        element = &container->pEntries[index];
     }
     else
     {

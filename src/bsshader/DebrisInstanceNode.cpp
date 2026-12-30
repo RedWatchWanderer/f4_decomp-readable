@@ -135,16 +135,16 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct DebrisInstanceNode
 {
 	void** pVtable;
 	char pad08[0x140];
 	NiRefObject* p148;
 };
 extern void* NVFlex_DebrisInstanceNode_vftable[];
-void BSNiNode_dtor(Object* apThis);
+void BSNiNode_dtor(DebrisInstanceNode* apThis);
 
-void NVFlex_DebrisInstanceNode_dtor(Object* apThis)
+void NVFlex_DebrisInstanceNode_dtor(DebrisInstanceNode* apThis)
 {
 	apThis->pVtable = NVFlex_DebrisInstanceNode_vftable;
 	if (NiRefObject* p148 = apThis->p148)
@@ -158,35 +158,35 @@ void NVFlex_DebrisInstanceNode_dtor(Object* apThis)
 
 // @f4 0x142834880
 namespace ns_NVFlex_DebrisInstanceNode_UpdateDownwardPass {
-struct RenderUpdate
+struct NiUpdateData
 {
     unsigned char updateContext[0x10];
     uint8_t flags;
 };
 
-struct RenderState
+struct BSGeometry
 {
     unsigned char sceneState[0x108];
-    uint64_t flags;
+    uint64_t m_uFlags;
 
     bool NeedsRefresh() const
     {
-        return (static_cast<uint8_t>(flags >> 46) & 1) != 0;
+        return (static_cast<uint8_t>(m_uFlags >> 46) & 1) != 0;
     }
 };
 
-struct RenderObject
+struct DebrisInstanceNode
 {
     unsigned char objectState[0x148];
-    RenderState* state;
+    BSGeometry* state;
 
-    void NVFlex_DebrisInstanceNode_UpdateDownwardPass(RenderUpdate* update, uint32_t phase);
+    void NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData* update, uint32_t phase);
 };
 
-void NiNode_UpdateDownwardPass(RenderObject* object, RenderUpdate* update, uint32_t phase);
-void NVFlex_DebrisInstanceNode_CacheProperties(RenderObject* object);
+void NiNode_UpdateDownwardPass(DebrisInstanceNode* object, NiUpdateData* update, uint32_t phase);
+void NVFlex_DebrisInstanceNode_CacheProperties(DebrisInstanceNode* object);
 
-void RenderObject::NVFlex_DebrisInstanceNode_UpdateDownwardPass(RenderUpdate* update, uint32_t phase)
+void DebrisInstanceNode::NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData* update, uint32_t phase)
 {
     NiNode_UpdateDownwardPass(this, update, phase);
     if ((update->flags & 1) && state->NeedsRefresh())
@@ -245,7 +245,7 @@ public:
 void NiNode_UpdateRigidDownwardPass(BSNiNode* node, NiUpdateData& data, unsigned int flags);
 void NVFlex_DebrisInstanceNode_CacheProperties(BSNiNode* node);
 
-class NVFlexDebrisInstanceNode_142834920 : public BSNiNode
+class DebrisInstanceNode : public BSNiNode
 {
 public:
     uint8_t pad008[0x100];
@@ -255,7 +255,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x142834920
-void UpdateRigidDownwardPass(NVFlexDebrisInstanceNode_142834920* node, NiUpdateData& data, unsigned int flags)
+void UpdateRigidDownwardPass(DebrisInstanceNode* node, NiUpdateData& data, unsigned int flags)
 {
     NiNode_UpdateRigidDownwardPass(node, data, flags);
     if (((uint8_t)(node->m_flags >> 3) & 1) != 0) {
@@ -269,7 +269,7 @@ void UpdateRigidDownwardPass(NVFlexDebrisInstanceNode_142834920* node, NiUpdateD
 
 // @f4 0x142834970
 namespace ns_NVFlex_DebrisInstanceNode_UpdateWorldData {
-struct AffineTransform
+struct DebrisData
 {
     union
     {
@@ -278,19 +278,19 @@ struct AffineTransform
     };
 };
 
-struct TransformTracker
+struct DebrisInstanceNode
 {
     uint8_t trackingState[0x150];
-    AffineTransform current;
-    AffineTransform previous;
+    DebrisData current;
+    DebrisData previous;
 
     void NVFlex_DebrisInstanceNode_UpdateWorldData();
 };
 
-void NiAVObject_UpdateWorldData(TransformTracker* tracker);
-void NVFlex_DebrisInstanceNode_CacheWorldTransform(TransformTracker* tracker);
+void NiAVObject_UpdateWorldData(DebrisInstanceNode* tracker);
+void NVFlex_DebrisInstanceNode_CacheWorldTransform(DebrisInstanceNode* tracker);
 
-void TransformTracker::NVFlex_DebrisInstanceNode_UpdateWorldData()
+void DebrisInstanceNode::NVFlex_DebrisInstanceNode_UpdateWorldData()
 {
     NiAVObject_UpdateWorldData(this);
     previous = current;
@@ -300,9 +300,9 @@ void TransformTracker::NVFlex_DebrisInstanceNode_UpdateWorldData()
 
 // @f4 0x1428349f0
 namespace ns_NVFlex_DebrisInstanceNode_ctor {
-struct Object;
+struct DebrisInstanceNode;
 
-struct Object
+struct DebrisInstanceNode
 {
     void* m0; // +0x0
     uint8_t pad8[0x140];
@@ -320,7 +320,7 @@ void BSFixedString_dtor(void*);
 void NiObjectNET_SetName_2(void*, void*);
 void BSNiNode_ctor(void*);
 
-void* NVFlex_DebrisInstanceNode_ctor(Object* apArg1)
+void* NVFlex_DebrisInstanceNode_ctor(DebrisInstanceNode* apArg1)
 {
     __int64 tmp;
     BSNiNode_ctor(apArg1);

@@ -159,9 +159,9 @@ void BSTextureDB_Demand(const char*, RefObject**, bool, bool, int, bool, bool, b
 extern RefObject* BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
 
 // One texture file name of a texture set.
-struct TextureName_BSFixedString_ctor {
-    TextureName_BSFixedString_ctor();
-    const char* name;
+struct BSFixedString {
+    BSFixedString();
+    const char* pData;
 };
 
 // The texture set base (NiObject + texture lookups).
@@ -220,7 +220,7 @@ public:
 class BSShaderTextureSet : public BSTextureSet_NiObject_ctor {
 public:
     BSShaderTextureSet() {}
-    TextureName_BSFixedString_ctor textures[10];
+    BSFixedString textures[10];
 };
 
 extern BSTArrayHeapAllocator BSShaderManager_DismembermentTextureArray;

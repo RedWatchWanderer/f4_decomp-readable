@@ -2531,15 +2531,15 @@ struct IdSource {
 };
 
 // A node of the chain the final predicate walks.  src: reasoned name
-struct ChainNode {
+struct BGSScene {
     unsigned char unknown000[0xb0];  // 0x000
-    ChainNode* parent;               // 0x0b0
-    uint32_t flags;                  // 0x0b8
+    BGSScene* pTemplateScene;               // 0x0b0
+    uint32_t uiFlags;                  // 0x0b8
 };
 
 extern "C" IdSource* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-extern "C" ChainNode** BSTCachedCalculation_lambda_711500ec_operator_call(void* handle);
-extern "C" bool BGSScene_QPlayerDialogueScene(ChainNode* node);
+extern "C" BGSScene** BSTCachedCalculation_lambda_711500ec_operator_call(void* handle);
+extern "C" bool BGSScene_QPlayerDialogueScene(BGSScene* node);
 
 // Checks that the cached id matches the compared object and that the chain node
 // derived from the handle is flagged.  src: reasoned name
@@ -2556,13 +2556,13 @@ bool CheckCachedNode(OwnerObject* self)
     if (*BSTCachedCalculation_lambda_711500ec_operator_call(self->handle) == 0)
         goto fail;
     {
-        ChainNode* node = *BSTCachedCalculation_lambda_711500ec_operator_call(self->handle);
+        BGSScene* node = *BSTCachedCalculation_lambda_711500ec_operator_call(self->handle);
         bool ok;
-        if (node->parent) {
-            ok = BGSScene_QPlayerDialogueScene(node->parent);
+        if (node->pTemplateScene) {
+            ok = BGSScene_QPlayerDialogueScene(node->pTemplateScene);
             goto done;
         }
-        ok = (node->flags >> 5) & 1;
+        ok = (node->uiFlags >> 5) & 1;
 done:
         if (!ok)
             goto fail;

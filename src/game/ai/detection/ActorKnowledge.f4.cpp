@@ -52,10 +52,10 @@ struct NiPointer {
     NiPointer() : ptr(0) {}
 };
 
-struct ActorKnowledgeLock {
+struct BSSpinLock {
     uint32_t owningThread;
     volatile uint32_t lockCount;
-    ActorKnowledgeLock() : owningThread(0), lockCount(0) {}
+    BSSpinLock() : owningThread(0), lockCount(0) {}
 };
 
 enum FIGHT_REACTION {
@@ -81,7 +81,7 @@ public:
     DetectionListenerArray ListenerArray;
     int iFlags;
     AITimeStamp fDetectionQueuedTimeStamp;
-    ActorKnowledgeLock Lock;
+    BSSpinLock Lock;
 };
 
 // src: PC_PDB_2019 0x140f5d220
@@ -625,7 +625,7 @@ struct Array
     BSTArrayBase base;
 };
 
-struct Owner
+struct ActorKnowledge
 {
     uint8_t unk00[0x30];
     Array items;
@@ -635,7 +635,7 @@ struct Owner
     void ActorKnowledge_ForceAddDetectionListener(RefObject* object);
 };
 
-void Owner::ActorKnowledge_ForceAddDetectionListener(RefObject* object)
+void ActorKnowledge::ActorKnowledge_ForceAddDetectionListener(RefObject* object)
 {
     AutoLock guard(&lock);
     items.push_back(object);

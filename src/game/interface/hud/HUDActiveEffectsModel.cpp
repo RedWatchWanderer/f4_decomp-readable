@@ -132,19 +132,19 @@ uint64_t PlayerActiveEffectData_ctor(uint64_t self, uint64_t arspEffect)
 
 // @f4 0x140a09dc0
 namespace ns_PlayerActiveEffectData_ShouldDisplayOnPipboy {
-struct MagicItemData
+struct EffectSetting
 {
     char pad00[0x70];
-    uint32_t flags;                   // 0x70
+    uint32_t data_iFlags;                   // 0x70
     char pad74[0xc8 - 0x74];
-    float baseDuration;               // 0xc8
+    float data_fTaperDuration;               // 0xc8
 };
 
 class EffectItem
 {
 public:
     char pad00[0x10];
-    MagicItemData* setting; // 0x10
+    EffectSetting* setting; // 0x10
     int GetDuration() const throw();
 };
 
@@ -177,7 +177,7 @@ bool PlayerActiveEffectData::ShouldDisplayOnPipboy() const
     if (spEffect.ptr && spEffect.ptr->pEffect)
     {
         EffectItem* item = spEffect.ptr->pEffect;
-        float base = (item->setting->flags & 0x600) == 0 ? item->setting->baseDuration : 0.0f;
+        float base = (item->setting->data_iFlags & 0x600) == 0 ? item->setting->data_fTaperDuration : 0.0f;
         duration = (float)item->GetDuration() + base;
     }
     return nsPipboyStatsData_ShouldDisplayEffect(spEffect, duration);
@@ -275,7 +275,7 @@ bool PlayerActiveEffectIcons_operator_eq(const ComparedBlock20* first, const Com
 // @f4 0x140a0a140
 namespace ns_PlayerActiveEffectIcons_HasIcons {
 // src: reasoned name. The fields this function touches.
-struct Record {
+struct PlayerActiveEffectIcons {
     uint64_t word0;  // 0
     uint64_t word1;  // 8
     uint64_t word2;  // 10
@@ -283,7 +283,7 @@ struct Record {
 };
 
 // src: reasoned name. Whether any of the four words has a bit set.
-bool PlayerActiveEffectIcons_HasIcons(const Record* record)
+bool PlayerActiveEffectIcons_HasIcons(const PlayerActiveEffectIcons* record)
 {
     return (record->word3 | record->word2 | record->word1 | record->word0) != 0;
 }
@@ -292,7 +292,7 @@ bool PlayerActiveEffectIcons_HasIcons(const Record* record)
 // @f4 0x140a0a160
 namespace ns_PlayerActiveEffectIcons_GetMergedField {
 // src: reasoned name. The fields this function touches.
-struct Record {
+struct PlayerActiveEffectIcons {
     uint64_t word0;  // 0
     uint64_t word1;  // 8
     uint64_t word2;  // 10
@@ -300,7 +300,7 @@ struct Record {
 };
 
 // src: reasoned name. Returns the four words or-ed together.
-uint64_t PlayerActiveEffectIcons_GetMergedField(const Record* record)
+uint64_t PlayerActiveEffectIcons_GetMergedField(const PlayerActiveEffectIcons* record)
 {
     return record->word3 | record->word2 | record->word1 | record->word0;
 }
@@ -592,20 +592,20 @@ struct EntryList
     }
 };
 
-struct EntryLock
+struct BSSpinLock
 {
-    uint32_t ownerThread;
-    long depth;
+    uint32_t OwningThread;
+    long uiLockCount;
 };
 
-void BSSpinLock_Lock(EntryLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 void BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(EntryList* entries, EntryKey* const& key);
 
 struct EntryLockScope
 {
-    EntryLock* lock;
+    BSSpinLock* lock;
 
-    void Enter(EntryLock* target)
+    void Enter(BSSpinLock* target)
     {
         lock = target;
         BSSpinLock_Lock(lock, 0);
@@ -615,36 +615,36 @@ struct EntryLockScope
     {
         if (lock)
         {
-            const long depth = lock->depth;
+            const long depth = lock->uiLockCount;
             if (depth - 1 == 0)
             {
-                lock->ownerThread = 0;
+                lock->OwningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange(&lock->depth, 0, depth);
+                _InterlockedCompareExchange(&lock->uiLockCount, 0, depth);
             }
             else
             {
-                _InterlockedDecrement(&lock->depth);
+                _InterlockedDecrement(&lock->uiLockCount);
             }
         }
     }
 };
 
-struct EntryRegistry
+struct HUDActiveEffectsModel
 {
     void* dispatch;
     void* allocator;
-    EntryList entries;
-    EntryLock lock;
+    EntryList PlayerActiveEffectsA;
+    BSSpinLock PlayerActiveEffectsLock;
 };
 
-void HUDActiveEffectsModel_AddActiveEffect(EntryRegistry* registry, EntryKey* const& key)
+void HUDActiveEffectsModel_AddActiveEffect(HUDActiveEffectsModel* registry, EntryKey* const& key)
 {
     EntryLockScope scope;
-    scope.Enter(&registry->lock);
-    if (registry->entries.Find(key) == -1)
+    scope.Enter(&registry->PlayerActiveEffectsLock);
+    if (registry->PlayerActiveEffectsA.Find(key) == -1)
     {
-        BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(&registry->entries, key);
+        BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(&registry->PlayerActiveEffectsA, key);
     }
     scope.Leave();
 }
@@ -1218,7 +1218,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1232,7 +1232,7 @@ struct Source {
 void BSTArray_ForEach_lambda_7136aa7d(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_lambda_7136aa7d(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_lambda_7136aa7d(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -1416,22 +1416,22 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t 
                                                       size_t count);
 
 // src: reasoned name. A 0x20-byte value copied whole.
-struct CopiedBlock20 {
+struct PlayerActiveEffectIcons {
     char bytes[0x20];  // 00
 };
 
 // src: reasoned name. An optional 0x20-byte value with its flag at +0x20.
 struct OptionalBlock20 {
-    CopiedBlock20 value;  // 00
+    PlayerActiveEffectIcons value;  // 00
     bool present;         // 20
 };
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in with
 // memcpy_s and marks the optional held; returns it.
-OptionalBlock20* BSTOptional_PlayerActiveEffectIcons_ctor_HUDActiveEffectsModel(OptionalBlock20* optional, const CopiedBlock20* value)
+OptionalBlock20* BSTOptional_PlayerActiveEffectIcons_ctor_HUDActiveEffectsModel(OptionalBlock20* optional, const PlayerActiveEffectIcons* value)
 {
     optional->present = false;
-    memcpy_s(&optional->value, sizeof(CopiedBlock20), value, sizeof(CopiedBlock20));
+    memcpy_s(&optional->value, sizeof(PlayerActiveEffectIcons), value, sizeof(PlayerActiveEffectIcons));
     optional->present = true;
     return optional;
 }
@@ -1472,22 +1472,22 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t 
                                                       size_t count);
 
 // src: reasoned name. A 0x20-byte value copied whole.
-struct CopiedBlock20 {
+struct PlayerActiveEffectIcons {
     char bytes[0x20];  // 00
 };
 
 // src: reasoned name. An optional 0x20-byte value with its flag at +0x20.
 struct OptionalBlock20 {
-    CopiedBlock20 value;  // 00
+    PlayerActiveEffectIcons value;  // 00
     bool present;         // 20
 };
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in with
 // memcpy_s and marks the optional held; returns it.
-OptionalBlock20* BSTValueEvent_PlayerActiveEffectIcons_ctor(OptionalBlock20* optional, const CopiedBlock20* value)
+OptionalBlock20* BSTValueEvent_PlayerActiveEffectIcons_ctor(OptionalBlock20* optional, const PlayerActiveEffectIcons* value)
 {
     optional->present = false;
-    memcpy_s(&optional->value, sizeof(CopiedBlock20), value, sizeof(CopiedBlock20));
+    memcpy_s(&optional->value, sizeof(PlayerActiveEffectIcons), value, sizeof(PlayerActiveEffectIcons));
     optional->present = true;
     return optional;
 }
@@ -1538,23 +1538,23 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t 
                                                       size_t count);
 
 // src: reasoned name. A 0x20-byte value copied whole.
-struct CopiedBlock20 {
+struct PlayerActiveEffectIcons {
     char bytes[0x20];  // 00
 };
 
 // src: reasoned name. An optional 0x20-byte value with its flag at +0x20.
-struct OptionalBlock20 {
-    CopiedBlock20 value;  // 00
-    bool present;         // 20
+struct PlayerActiveEffectIconsEvent {
+    PlayerActiveEffectIcons OptionalValue;  // 00
+    bool OptionalValue_hasValue;         // 20
 };
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in with
 // memcpy_s and marks the optional held; returns it.
-OptionalBlock20* PlayerActiveEffectIconsEvent_ctor(OptionalBlock20* optional, const CopiedBlock20* value)
+PlayerActiveEffectIconsEvent* PlayerActiveEffectIconsEvent_ctor(PlayerActiveEffectIconsEvent* optional, const PlayerActiveEffectIcons* value)
 {
-    optional->present = false;
-    memcpy_s(&optional->value, sizeof(CopiedBlock20), value, sizeof(CopiedBlock20));
-    optional->present = true;
+    optional->OptionalValue_hasValue = false;
+    memcpy_s(&optional->OptionalValue, sizeof(PlayerActiveEffectIcons), value, sizeof(PlayerActiveEffectIcons));
+    optional->OptionalValue_hasValue = true;
     return optional;
 }
 }   // namespace ns_PlayerActiveEffectIconsEvent_ctor
@@ -1963,16 +1963,16 @@ void* HUDActiveEffectsModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_PlayerActiveEffectData_scalar_deleting_dtor {
 // src: modding community (BSIntrusiveRefCounted: a reference count at +8 of an object deleted through its virtual
 // destructor when the count reaches zero)
-class IntrusiveCountedObject {
+class ActiveEffect {
 public:
-    virtual ~IntrusiveCountedObject();
+    virtual ~ActiveEffect();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // src: modding community (BSTSmartPointer with the intrusive reference count: one counted reference)
-struct IntrusiveCountedPointer {
-    IntrusiveCountedObject* object;
+struct PlayerActiveEffectData {
+    ActiveEffect* spEffect;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -1983,10 +1983,10 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
-IntrusiveCountedPointer* PlayerActiveEffectData_scalar_deleting_dtor(IntrusiveCountedPointer* holder, uint32_t flags)
+PlayerActiveEffectData* PlayerActiveEffectData_scalar_deleting_dtor(PlayerActiveEffectData* holder, uint32_t flags)
 {
-    IntrusiveCountedObject* object = holder->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    ActiveEffect* object = holder->spEffect;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         delete object;
     }
     if (flags & 1) {
@@ -2075,28 +2075,28 @@ public:
     }
 };
 
-struct RefCountedValue
+struct ActiveEffect
 {
     void* dispatch;
-    long references;
+    long uiRefCount;
 };
 
 struct SharedValue
 {
-    RefCountedValue* value;
+    ActiveEffect* value;
 
     SharedValue(const SharedValue& other) : value(other.value)
     {
         if (other.value)
-            _InterlockedIncrement(&other.value->references);
+            _InterlockedIncrement(&other.value->uiRefCount);
     }
 };
 
-struct Entry
+struct PlayerActiveEffectData
 {
-    SharedValue value;
-    uint32_t firstIndex;
-    uint32_t secondIndex;
+    SharedValue spEffect;
+    uint32_t eEffectID;
+    uint32_t eColor;
 };
 
 struct EntryArray
@@ -2104,16 +2104,16 @@ struct EntryArray
     BSTSmallArrayHeapAllocator<1024> storage;
     BSTArrayBase count;
 
-    uint32_t BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(const Entry& entry);
+    uint32_t BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(const PlayerActiveEffectData& entry);
 };
 
-uint32_t EntryArray::BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(const Entry& entry)
+uint32_t EntryArray::BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add(const PlayerActiveEffectData& entry)
 {
     const uint32_t capacity = storage.capacityAndMode & 0x7fffffffu;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<1024> > allocator(&storage);
-    const uint32_t index = count.AddUninitialized(allocator, capacity, sizeof(Entry));
+    const uint32_t index = count.AddUninitialized(allocator, capacity, sizeof(PlayerActiveEffectData));
     if (index != uint32_t(-1))
-        new (static_cast<Entry*>(storage.Data()) + index) Entry(entry);
+        new (static_cast<PlayerActiveEffectData*>(storage.Data()) + index) PlayerActiveEffectData(entry);
     return index;
 }
 }   // namespace ns_BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_Add
@@ -2468,28 +2468,28 @@ void BSTArray_DestructItems_PlayerActiveEffectData(SlotArrayHeader* header, uint
 // @f4 0x140a0c6f0
 namespace ns_EffectItem_GetFullDuration {
 // src: reasoned name. The record: flags at +0x70 and a base value at +0xc8.
-struct BaseValueRecord {
+struct EffectSetting {
     char unk00[0x70];
-    uint32_t flags;     // 70
+    uint32_t data_iFlags;     // 70
     char unk74[0x54];
-    float baseValue;    // C8
+    float data_fTaperDuration;    // C8
 };
 
 // src: reasoned name. An object with its record at +0x10.
-struct RecordedObject {
+struct EffectItem {
     char unk00[0x10];
-    BaseValueRecord* record;  // 10
+    EffectSetting* pEffectSetting;  // 10
 };
 
-int32_t EffectItem_GetDuration(RecordedObject* object);  // the whole-number part
+int32_t EffectItem_GetDuration(EffectItem* object);  // the whole-number part
 
 // src: reasoned name. The whole-number part plus the record's base value (none when flags 0x600 are set).
-float EffectItem_GetFullDuration(RecordedObject* object)
+float EffectItem_GetFullDuration(EffectItem* object)
 {
-    BaseValueRecord* record = object->record;
+    EffectSetting* record = object->pEffectSetting;
     float base;
-    if (!(record->flags & 0x600)) {
-        base = record->baseValue;
+    if (!(record->data_iFlags & 0x600)) {
+        base = record->data_fTaperDuration;
     } else {
         base = 0.0f;
     }

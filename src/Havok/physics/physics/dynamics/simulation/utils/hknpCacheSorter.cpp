@@ -241,7 +241,7 @@ namespace ns_hknpCacheSorter_sortAndCopyDeactivatedCaches {
 class hkThreadLocalBlockStreamAllocator;
 
 // src: PC_PDB_2019 callee symbols
-class hkBlockStreamBase
+class hknpCollisionCacheRange
 {
 public:
     struct Block;
@@ -319,11 +319,11 @@ public:
     };
 };
 
-class hknpCollisionCacheStream : public hkBlockStreamBase::Stream
+class hknpCollisionCacheStream : public hknpCollisionCacheRange::Stream
 {
 };
 
-class hknpCollisionCacheWriter : public hkBlockStreamBase::Writer
+class hknpCollisionCacheWriter : public hknpCollisionCacheRange::Writer
 {
 };
 
@@ -333,8 +333,8 @@ struct hknpBodyIdPair;
 class hknpDeactivatedIsland
 {
 public:
-    hkBlockStreamBase::Range m_collisionCaches;
-    hkBlockStreamBase::Range m_childCollisionCaches;
+    hknpCollisionCacheRange::Range m_collisionCaches;
+    hknpCollisionCacheRange::Range m_childCollisionCaches;
     hkArray<hkUint32> m_bodyIds;
     hkArray<hkUint32> m_activationInfo;
     hkArray<hknpBodyIdPair> m_deletedCachePairs;
@@ -1513,18 +1513,18 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418eec40
 namespace ns_hkBlockStreamBase_Range_setEndPointExclusive {
-struct Data {
+struct Writer {
     uint8_t unk00[0x10];
-    int32_t value10;
+    int32_t m_currentByteLocation;
 };
 
-void hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Data* data);
-void hkBlockStreamBase_Range_setEndPoint(void* object, Data* data);
+void hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Writer* data);
+void hkBlockStreamBase_Range_setEndPoint(void* object, Writer* data);
 
-void hkBlockStreamBase_Range_setEndPointExclusive(void* object, Data* data)
+void hkBlockStreamBase_Range_setEndPointExclusive(void* object, Writer* data)
 {
-    if (data->value10 != 0) {
-        data->value10 = 0xfe0;
+    if (data->m_currentByteLocation != 0) {
+        data->m_currentByteLocation = 0xfe0;
         hkBlockStreamBase_Writer_allocateAndAccessNewBlock(data);
     }
     return hkBlockStreamBase_Range_setEndPoint(object, data);
@@ -1535,35 +1535,35 @@ void hkBlockStreamBase_Range_setEndPointExclusive(void* object, Data* data)
 namespace ns_hkBlockStreamBase_Range_setStartPointExclusive {
 struct Data;
 
-struct Source {
-    void* unk00;
-    void* unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+struct Writer {
+    void* m_blockStream;
+    void* m_currentBlock;
+    uint32_t m_currentByteLocation;
+    uint32_t m_currentBlockNumElems;
 };
 
-struct Result {
-    void* unk00;
-    uint16_t unk08;
-    uint16_t unk0a;
-    int32_t unk0c;
+struct Range {
+    void* m_startBlock;
+    uint16_t m_startByteLocation;
+    uint16_t m_startBlockNumElements;
+    int32_t m_numElements;
 };
 void hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Data*);
 
-void hkBlockStreamBase_Range_setStartPointExclusive(Result* result, Source* source)
+void hkBlockStreamBase_Range_setStartPointExclusive(Range* result, Writer* source)
 {
-    if (source->unk10 != 0)
+    if (source->m_currentByteLocation != 0)
     {
-        source->unk10 = 0xfe0;
+        source->m_currentByteLocation = 0xfe0;
         hkBlockStreamBase_Writer_allocateAndAccessNewBlock((Data*)source);
     }
 
     int32_t offset = *(int32_t*)((uint8_t*)*(void**)source + 8);
-    offset += source->unk14;
+    offset += source->m_currentBlockNumElems;
 
-    result->unk00 = source->unk08;
-    result->unk08 = (uint16_t)source->unk10;
-    result->unk0a = (uint16_t)source->unk14;
-    result->unk0c = -offset;
+    result->m_startBlock = source->m_currentBlock;
+    result->m_startByteLocation = (uint16_t)source->m_currentByteLocation;
+    result->m_startBlockNumElements = (uint16_t)source->m_currentBlockNumElems;
+    result->m_numElements = -offset;
 }
 }   // namespace ns_hkBlockStreamBase_Range_setStartPointExclusive

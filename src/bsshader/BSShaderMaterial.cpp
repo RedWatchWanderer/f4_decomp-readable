@@ -160,11 +160,11 @@ void BSShaderMaterial_CopyMembers(Record* destination, const Record& source)
 
 // @f4 0x14283ad90
 namespace ns_BSShaderMaterial_ComputeCRC32 {
-class Object;
+class BSShaderMaterial;
 struct Localm28;
 
 #pragma pack(push, 1)
-class Object
+class BSShaderMaterial
 {
 
 public:
@@ -193,7 +193,7 @@ struct Localm28
 void BSCRC32_GenerateCRC_2(void*, unsigned int, unsigned int);
 void BSCRC32_GenerateCRC(void*, void*, unsigned int, unsigned int);
 
-unsigned int BSShaderMaterial_ComputeCRC32(Object* apThis, unsigned int auiArg1)
+unsigned int BSShaderMaterial_ComputeCRC32(BSShaderMaterial* apThis, unsigned int auiArg1)
 {
 	Localm28 kLocalm28;
 	kLocalm28.u10 = auiArg1;

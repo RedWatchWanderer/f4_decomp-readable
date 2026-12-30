@@ -14,9 +14,9 @@ private:
 };
 }
 
-struct ErrorLoggerHolder {
+struct VirtualMachine {
     char pad0[0x80];
-    BSScript::ErrorLogger* logger;
+    BSScript::ErrorLogger* rkErrorLogger;
 };
 
 struct StringHolder {
@@ -80,14 +80,14 @@ template <class T> struct BSTScatterTableDefaultHashPolicy {};
 
 struct DumpFunctor {
     unsigned __int64 value;
-    ErrorLoggerHolder* loggerHolder;
+    VirtualMachine* loggerHolder;
     StringHolder* stringHolder;
 
     void operator()(unsigned __int64 const&, AttachedScriptArray const& scripts) const
     {
         unsigned int count = scripts.size;
         unsigned __int64 callbackValue = value;
-        ErrorLoggerHolder* loggerSource = loggerHolder;
+        VirtualMachine* loggerSource = loggerHolder;
         StringHolder* stringSource = stringHolder;
         unsigned long long* data;
         if (count > 1)
@@ -99,7 +99,7 @@ struct DumpFunctor {
             BSScript::Object* object = (BSScript::Object*)(data[i] & ~1ull);
             if (object) {
                 char const* text = stringSource->text;
-                BSScript::ErrorLogger* logger = loggerSource->logger;
+                BSScript::ErrorLogger* logger = loggerSource->rkErrorLogger;
                 char const* message = text ? text : "";
                 object->DumpVarsPointingAtObjToLog(message, callbackValue, *logger);
             }

@@ -139,8 +139,8 @@ extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;  // 
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;  // the UI message queue (modding community: UIMessageQueue::GetSingleton)
 
 // src: reasoned layout from this function: the menu event (the menu's name first)
-struct MultiActivateMenuEvent {
-    const void* menuName;   // 00 (a BSFixedString)
+struct MenuOpenCloseEvent {
+    const void* MenuName;   // 00 (a BSFixedString)
 };
 
 const BSFixedString& InterfaceStrings_QMultiActivateMenu();                 // the multi-activate menu's name
@@ -150,9 +150,9 @@ void MultiActivateManager_ClearButtons(MultiActivateManager* manager);    // cle
 // src: RTTI (slot 1 of MultiActivateManager's vtable, its event sink); the function's name is not known. For an
 // event about another menu, unless the menu stays up, clears the choices and hides the open multi-activate menu
 // (message 3). Continues the event chain (0).
-uint32_t MultiActivateManager_ProcessEvent(MultiActivateManager* manager, const MultiActivateMenuEvent* event)
+uint32_t MultiActivateManager_ProcessEvent(MultiActivateManager* manager, const MenuOpenCloseEvent* event)
 {
-    if (event->menuName != *reinterpret_cast<const void* const*>(&InterfaceStrings_QMultiActivateMenu()) && !nsMultiActivateMenu_CanShowMenu()) {
+    if (event->MenuName != *reinterpret_cast<const void* const*>(&InterfaceStrings_QMultiActivateMenu()) && !nsMultiActivateMenu_CanShowMenu()) {
         MultiActivateManager_ClearButtons(manager);
         UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (ui->GetMenuOpen(InterfaceStrings_QMultiActivateMenu())) {
@@ -175,24 +175,24 @@ struct BSStringT
     void Set(const char* text, uint32_t size);
 };
 
-struct NamedEntry
+struct ButtonInfo
 {
     BSStringT name;
-    void* unk10;
-    uint32_t unk18;
+    void* spCallbackObj;
+    uint32_t eButtonIndex;
     bool unk1C;
 
-    NamedEntry* MultiActivateManager_ButtonInfo_ctor_MultiActivateMenu();
+    ButtonInfo* MultiActivateManager_ButtonInfo_ctor_MultiActivateMenu();
 };
 
-NamedEntry* NamedEntry::MultiActivateManager_ButtonInfo_ctor_MultiActivateMenu()
+ButtonInfo* ButtonInfo::MultiActivateManager_ButtonInfo_ctor_MultiActivateMenu()
 {
     name.data = 0;
     name.length = 0;
     name.maxLength = 0;
     name.Set("", 0);
-    unk10 = 0;
-    unk18 = 4;
+    spCallbackObj = 0;
+    eButtonIndex = 4;
     unk1C = true;
     return this;
 }
@@ -312,7 +312,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct MultiActivateManager {
     char pad00[0x14];
     ReadWriteLock lock;  // 14
     char pad1c[0x1c];
@@ -324,7 +324,7 @@ struct Collection {
 void BSTArray_CopyTo_MultiActivateManager(void* items, void* argument) throw();
 
 // Run BSTArray_CopyTo_MultiActivateManager on the items under the read lock.
-void Collection::MultiActivateManager_CopyOutButtonDataArray(void* argument)
+void MultiActivateManager::MultiActivateManager_CopyOutButtonDataArray(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_CopyTo_MultiActivateManager(items, argument);
@@ -345,14 +345,14 @@ void GameMenuBase_dtor(void* object);
 
 void* HUDMode_QDialogueMode();
 
-struct Object
+struct MultiActivateMenu
 {
     void* codeFunctionHandlerVtable;
     uint64_t unk08;
     void* inputEventUserVtable;
 };
 
-void MultiActivateMenu_dtor(Object* self)
+void MultiActivateMenu_dtor(MultiActivateMenu* self)
 {
     self->codeFunctionHandlerVtable = &MultiActivateMenu_vftable_SWFToCodeFunctionHandler;
     self->inputEventUserVtable = &MultiActivateMenu_vftable_BSInputEventUser;
@@ -487,17 +487,17 @@ void MultiActivateMenu_MapCodeObjectFunctions(void* apArg1)
 
 // @f4 0x140b7ba50
 namespace ns_MultiActivateMenu_Call {
-struct ActivationArgument {
+struct Value {
     char unknown0[8];
-    unsigned type;
+    unsigned Type;
     char unknown1[4];
-    unsigned integer;
+    unsigned mValue_IValue;
 };
 
-struct ActivationRequest {
+struct Params {
     char unknown0[0x20];
-    const ActivationArgument* argument;
-    unsigned argumentCount;
+    const Value* pArgs;
+    unsigned ArgCount;
     char unknown1[4];
     unsigned command;
 };
@@ -507,15 +507,15 @@ extern MultiActivateMenu* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;
 void MultiActivateManager_OnButtonRelease(MultiActivateMenu*, unsigned);
 
 struct MultiActivateMenu {
-    void Call(const ActivationRequest& request);
+    void Call(const Params& request);
 };
 
-void MultiActivateMenu::Call(const ActivationRequest& request)
+void MultiActivateMenu::Call(const Params& request)
 {
     switch (request.command) {
     case 1:
-        if (request.argumentCount == 1 && (request.argument->type & 0x8f) == 4) {
-            MultiActivateManager_OnButtonRelease(BSTSingletonSDMBase_pinstanceS_MultiActivateManager, request.argument->integer);
+        if (request.ArgCount == 1 && (request.pArgs->Type & 0x8f) == 4) {
+            MultiActivateManager_OnButtonRelease(BSTSingletonSDMBase_pinstanceS_MultiActivateManager, request.pArgs->mValue_IValue);
         }
         break;
     }
@@ -524,19 +524,19 @@ void MultiActivateMenu::Call(const ActivationRequest& request)
 
 // @f4 0x140b7ba90
 namespace ns_MultiActivateMenu_ShouldHandleEvent {
-struct Entry {
+struct InputEvent {
     char pad[0x10];
-    int kind;
+    int eEventType;
 };
 struct Owner;
 struct Manager;
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 bool BSInputDeviceManager_QUsingGamepad(Manager* m);
-bool IMenu_ShouldHandleEvent(Owner* o, Entry* e);
+bool IMenu_ShouldHandleEvent(Owner* o, InputEvent* e);
 
-bool MultiActivateMenu_ShouldHandleEvent(Owner* self, Entry* e) {
-    if (e->kind != 2 || BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
+bool MultiActivateMenu_ShouldHandleEvent(Owner* self, InputEvent* e) {
+    if (e->eEventType != 2 || BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         if (!IMenu_ShouldHandleEvent(self, e))
             return false;
     }
@@ -749,19 +749,19 @@ bool MultiActivateMenu_lambda_a3ddd793_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140b7bf80
 namespace ns_BSTArray_Add_ActivateChoiceListener {
-struct RefCounted {
+struct ActivateChoiceListener {
     void* field_00;
-    unsigned int refCount;
+    unsigned int uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(ActivateChoiceListener* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
-    RefCounted* object;
+    ActivateChoiceListener* object;
 };
 
 struct RefArray {
@@ -770,7 +770,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_ActivateChoiceListener(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_ActivateChoiceListener(RefArray* array, ActivateChoiceListener* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -783,19 +783,19 @@ unsigned int BSTArray_Add_ActivateChoiceListener(RefArray* array, RefCounted* it
 
 // @f4 0x140b7bff0
 namespace ns_BSTArray_Add_CompanionListener {
-struct RefCounted {
+struct CompanionListener {
     void* field_00;
-    unsigned int refCount;
+    unsigned int uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(CompanionListener* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
-    RefCounted* object;
+    CompanionListener* object;
 };
 
 struct RefArray {
@@ -804,7 +804,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_CompanionListener(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_CompanionListener(RefArray* array, CompanionListener* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -1278,7 +1278,7 @@ struct Member38
 	char data[0x8];
 };
 
-struct Object
+struct ActivateChoiceListener
 {
 	void** pVtable;
 	volatile unsigned int u8;
@@ -1291,7 +1291,7 @@ struct Object
 extern void* ActivateChoiceListener_vftable[];
 void BSTArrayBase_ctor(void* apThis);
 
-Object* ActivateChoiceListener_ctor(Object* apThis)
+ActivateChoiceListener* ActivateChoiceListener_ctor(ActivateChoiceListener* apThis)
 {
 	apThis->u8 = 0;
 	apThis->pVtable = ActivateChoiceListener_vftable;
@@ -1551,20 +1551,20 @@ struct Member18
 	char data[0x8];
 };
 
-struct Object
+struct CompanionListener
 {
 	void** pVtable;
 	char pad08[0x10];
-	Member18 k18;
+	Member18 _IsEnabled;
 };
 extern void* CompanionListener_vftable[];
 void BSTValueEventSource_CompanionMenuEnabled_dtor(void* apThis);
 extern void* IMultiActivateUser_vftable[];
 
-void CompanionListener_dtor(Object* apThis)
+void CompanionListener_dtor(CompanionListener* apThis)
 {
 	apThis->pVtable = CompanionListener_vftable;
-	BSTValueEventSource_CompanionMenuEnabled_dtor(&apThis->k18);
+	BSTValueEventSource_CompanionMenuEnabled_dtor(&apThis->_IsEnabled);
 	apThis->pVtable = IMultiActivateUser_vftable;
 }
 }   // namespace ns_CompanionListener_dtor
@@ -1779,20 +1779,20 @@ struct Member18
 	char data[0x8];
 };
 
-struct Object
+struct CompanionListener
 {
 	void** pVtable;
 	char pad08[0x10];
-	Member18 k18;
+	Member18 _IsEnabled;
 };
 extern void* CompanionListener_vftable[];
 void BSTValueEventSource_CompanionMenuEnabled_dtor(void* apThis);
 extern void* IMultiActivateUser_vftable[];
 
-Object* CompanionListener_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+CompanionListener* CompanionListener_scalar_deleting_dtor(CompanionListener* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = CompanionListener_vftable;
-	BSTValueEventSource_CompanionMenuEnabled_dtor(&apThis->k18);
+	BSTValueEventSource_CompanionMenuEnabled_dtor(&apThis->_IsEnabled);
 	apThis->pVtable = IMultiActivateUser_vftable;
 	if (auiFlags & 1)
 	{
@@ -1865,13 +1865,13 @@ extern "C" void MultiActivateMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct MultiActivateMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *MultiActivateMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::MultiActivateMenu_scalar_deleting_dtor(unsigned int flag)
+void *MultiActivateMenu::MultiActivateMenu_scalar_deleting_dtor(unsigned int flag)
 {
     MultiActivateMenu_dtor(this);
 

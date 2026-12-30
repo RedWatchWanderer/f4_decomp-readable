@@ -566,11 +566,11 @@ public:
     uint64_t unk018;
 };
 
-struct ActorData
+struct OBJ_REFR
 {
     NiPoint3A Angle;
     NiPoint3A Location;
-    void* unknown020;
+    void* pObjectReference;
 };
 
 class Actor : public BaseFormStandin, public BSHandleRefObject
@@ -599,7 +599,7 @@ public:
     uint64_t unk0a8;
     uint64_t unk0b0;
     uint64_t pParentCell;
-    ActorData data;
+    OBJ_REFR data;
 };
 
 class CombatState
@@ -1764,7 +1764,7 @@ extern unsigned int MaintainOptimalRangeRestrictionTimer_uiOffset;
 extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
 
-struct CombatBehaviorFramePtr
+struct ObjectPtr
 {
     CombatBehaviorStack* pStack;
     unsigned int uiIndex;
@@ -1779,7 +1779,7 @@ public:
     template <class T>
     T* GetCurrentContext()
     {
-        CombatBehaviorFramePtr frame = CurrentFrame;
+        ObjectPtr frame = CurrentFrame;
         return reinterpret_cast<T*>(frame.pStack->pData + frame.pStack->GetFrame(frame.uiIndex).uiDataOffset + MaintainOptimalRangeRestrictionTimer_uiOffset);
     }
     uint64_t Stack_pBuffer;
@@ -1819,7 +1819,7 @@ public:
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
-    CombatBehaviorFramePtr CurrentFrame;
+    ObjectPtr CurrentFrame;
     uint64_t pCurrentNode;
     uint64_t pPreviousNode;
     uint64_t unk148;

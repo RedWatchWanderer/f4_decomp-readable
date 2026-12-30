@@ -122,46 +122,46 @@ bool CombatBehaviorMagic_lambda_4b841932_operator_call(void* context, ManagedObj
 
 // @f4 0x14115e7d0
 namespace ns_CombatBehaviorContextMagic_ctor_CombatBehaviorMagic {
-struct Object
+struct CombatBehaviorContextMagic
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 spCaster;
+	unsigned __int64 spAimController;
 };
-void CombatStaticBlackboard_ctor_CombatBehaviorContextMagic(Object* apThis);
+void CombatStaticBlackboard_ctor_CombatBehaviorContextMagic(CombatBehaviorContextMagic* apThis);
 
-Object* CombatBehaviorContextMagic_ctor_CombatBehaviorMagic(Object* apThis)
+CombatBehaviorContextMagic* CombatBehaviorContextMagic_ctor_CombatBehaviorMagic(CombatBehaviorContextMagic* apThis)
 {
 	CombatStaticBlackboard_ctor_CombatBehaviorContextMagic(apThis);
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->spCaster = 0;
+	apThis->spAimController = 0;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorContextMagic_ctor_CombatBehaviorMagic
 
 // @f4 0x14115ebd0
 namespace ns_CombatBehaviorContextMagic_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct CombatBehaviorContextMagic;
+struct CombatProjectileAimController;
+struct CombatMagicCaster;
 struct Object4;
 struct Object5;
 
-struct Object
+struct CombatBehaviorContextMagic
 {
     uint8_t pad0[0x10];
-    Object3* m10;
-    Object2* m18;
+    CombatMagicCaster* spCaster;
+    CombatProjectileAimController* spAimController;
 };
 
-struct Object2
+struct CombatProjectileAimController
 {
     virtual void vf0();
     virtual void vf1();
     int m8;
 };
 
-struct Object3
+struct CombatMagicCaster
 {
     virtual void vf0();
     virtual void vf1();
@@ -188,21 +188,21 @@ struct Object5
 
 Object4* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
 
-void CombatBehaviorContextMagic_dtor(Object* apArg1)
+void CombatBehaviorContextMagic_dtor(CombatBehaviorContextMagic* apArg1)
 {
-    if (apArg1->m18 != 0)
+    if (apArg1->spAimController != 0)
     {
-        Object2* value = apArg1->m18;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m18->m8);
+        CombatProjectileAimController* value = apArg1->spAimController;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spAimController->m8);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->spCaster != 0)
     {
-        Object3* value3 = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
+        CombatMagicCaster* value3 = apArg1->spCaster;
+        if (_InterlockedDecrement((long*)&apArg1->spCaster->m8) == 0)
         {
             value3->vf1();
         }
@@ -492,17 +492,17 @@ public:
 };
 
 // src: PC_PDB_2019 (the behavior tree's current context; its controller at 0x68)
-struct CombatBehaviorTreeContext
+struct CombatBehaviorController
 {
     char cData[0x68];
-    CombatController* pController;          // 0x68
+    CombatController* pCombatController;          // 0x68
 };
 
 // src: PC_PDB_2019 (CombatBehaviorThread: the tree context at 0x158)
 struct CombatBehaviorThread
 {
     char cData[0x158];
-    CombatBehaviorTreeContext* pContext;    // 0x158
+    CombatBehaviorController* pContext;    // 0x158
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;   // the thread's current combat behavior thread
@@ -539,9 +539,9 @@ public:
 bool CombatBehaviorContextMagic::CheckDetection() const
 {
     bool bDetected = true;
-    const CombatTargetPtrProxy kTarget = spCaster->GetTarget(CombatBehaviorController_pCurrentThread->pContext->pController);
+    const CombatTargetPtrProxy kTarget = spCaster->GetTarget(CombatBehaviorController_pCurrentThread->pContext->pCombatController);
     CombatTargetPtr sptarget(kTarget);
-    CombatController* pController = CombatBehaviorController_pCurrentThread->pContext->pController;
+    CombatController* pController = CombatBehaviorController_pCurrentThread->pContext->pCombatController;
     if (sptarget.pActor)
     {
         const unsigned int uiTarget = pController->hTarget.kHandle.uiBits;
@@ -712,11 +712,11 @@ public:
     virtual void unkVirtual07();
     virtual bool CheckCast(CombatController* controller);       // slot 8
 };
-struct CombatBehaviorOwner
+struct CombatBehaviorController
 {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
-    CombatController* controller;       // 0x68
+    uint64_t pDefaultThread;
+    CombatController* pCombatController;       // 0x68
 };
 class CombatBehaviorThread
 {
@@ -725,7 +725,7 @@ public:
     uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
     uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8, unk100, unk108, unk110, unk118;
     uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150;
-    CombatBehaviorOwner* behavior;      // 0x158
+    CombatBehaviorController* behavior;      // 0x158
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;      // the combat behavior thread that runs now
 
@@ -741,7 +741,7 @@ public:
 // Asks the caster with the combat controller of the behavior that runs now.
 bool CombatBehaviorContextMagic::CalcCastMagicChance() const
 {
-    CombatController* controller = CombatBehaviorController_pCurrentThread->behavior->controller;
+    CombatController* controller = CombatBehaviorController_pCurrentThread->behavior->pCombatController;
     return caster->CheckCast(controller);
 }
 }   // namespace ns_CombatBehaviorContextMagic_CalcCastMagicChance
@@ -760,7 +760,7 @@ struct FirstVtbl {
     int (*isReady)(void* self);         // +0xb0
 };
 
-struct First {
+struct ActorMagicCaster {
     FirstVtbl* vtable;
 };
 
@@ -770,24 +770,24 @@ struct SecondVtbl {
     float (*sample)(void* self, void* context); // +0x40
 };
 
-struct Second {
+struct CombatMagicCaster {
     SecondVtbl* vtable;
 };
 
 // Object sampled by this function.  src: reasoned name
-struct Sampler {
-    First* first;       // +0
+struct CombatBehaviorContextMagic {
+    ActorMagicCaster* pMagicCaster;       // +0
     char pad008[8];
-    Second* second;     // +0x10
+    CombatMagicCaster* spCaster;     // +0x10
 };
 
 // Returns the scaled sample from the thread's world state.  src: reasoned name
-float CombatBehaviorContextMagic_CalcDualCastMagicChance(Sampler* self)
+float CombatBehaviorContextMagic_CalcDualCastMagicChance(CombatBehaviorContextMagic* self)
 {
-    First* first = self->first;
+    ActorMagicCaster* first = self->pMagicCaster;
     if (!first->vtable->isReady(first)) {
         float scale = fCombatMagicDualCastChance_uValue_str;
-        Second* second = self->second;
+        CombatMagicCaster* second = self->spCaster;
         void* world = CombatBehaviorController_pCurrentThread;
         void* holder = *(void**)((char*)world + 0x158);
         void* context = *(void**)((char*)holder + 0x68);
@@ -805,7 +805,7 @@ struct SavedPathA;
 struct SavedPathB;
 
 // Object with a numeric ID at virtual slot 22.
-class IdentifiedObject
+class ActorMagicCaster
 {
 public:
     virtual void Unk00();
@@ -838,27 +838,27 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(SaveStream* stream, SavedReference* re
 void CombatObjectT_Save_CombatFormObject(SaveStream* stream, SavedPathA* path);
 void CombatObjectT_Save_CombatObject(SaveStream* stream, SavedPathB* path);
 
-struct PathSaveState
+struct CombatBehaviorContextMagic
 {
-    IdentifiedObject* owner;
-    SavedReference* reference;  // 0x08
-    SavedPathA* firstPath;      // 0x10
-    SavedPathB* secondPath;     // 0x18
+    ActorMagicCaster* owner;
+    SavedReference* pMagic;  // 0x08
+    SavedPathA* spCaster;      // 0x10
+    SavedPathB* spAimController;     // 0x18
 
     void CombatBehaviorContextMagic_SaveGame(SaveStream* stream);
 };
 
-void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(PathSaveState* state, SaveStream* stream);
+void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(CombatBehaviorContextMagic* state, SaveStream* stream);
 
 // Writes the base state, the owner ID, the reference and both paths.
-void PathSaveState::CombatBehaviorContextMagic_SaveGame(SaveStream* stream)
+void CombatBehaviorContextMagic::CombatBehaviorContextMagic_SaveGame(SaveStream* stream)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(this, stream);
     uint32_t ownerID = owner->GetID();
     BGSSaveGameBuffer_SaveDataEndian(stream, &ownerID, 4, 4, 0);
-    BGSSaveGameBuffer_SaveFormID_TESForm(stream, reference, 0);
-    CombatObjectT_Save_CombatFormObject(stream, firstPath);
-    CombatObjectT_Save_CombatObject(stream, secondPath);
+    BGSSaveGameBuffer_SaveFormID_TESForm(stream, pMagic, 0);
+    CombatObjectT_Save_CombatFormObject(stream, spCaster);
+    CombatObjectT_Save_CombatObject(stream, spAimController);
 }
 }   // namespace ns_CombatBehaviorContextMagic_SaveGame
 
@@ -921,10 +921,10 @@ struct CombatBehaviorStack
 };
 
 // src: PC_PDB_2019 (the behavior tree's current context; its controller at 0x68)
-struct CombatBehaviorTreeContext
+struct CombatBehaviorController
 {
     char cData[0x68];
-    CombatController* pController;          // 0x68
+    CombatController* pCombatController;          // 0x68
 };
 
 // src: PC_PDB_2019 (CombatBehaviorThread: the context stack at 0x128, the current index at 0x130, the tree context at 0x158)
@@ -940,7 +940,7 @@ public:
     CombatBehaviorStack* pStack;            // 0x128
     unsigned int uiStackIndex;              // 0x130
     char cThreadData2[0x158 - 0x134];
-    CombatBehaviorTreeContext* pContext;    // 0x158
+    CombatBehaviorController* pContext;    // 0x158
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;   // the thread's current combat behavior thread
@@ -976,7 +976,7 @@ namespace ns_CombatBehaviorCastImmediateSpell_Update {
 struct CombatBehaviorThread;
 
 
-struct CombatBehaviorObjectPtr
+struct ObjectPtr
 {
     CombatBehaviorThread* pThread;   // 0x00
     union
@@ -1027,7 +1027,7 @@ struct CombatBehaviorThread   // src: PDB 1.10.155
     CombatBehaviorStackFrameArray StackFrameArray; // 0x010
     unsigned int uiStackPosition;                  // 0x120
     unsigned int uiReserved;                       // 0x124
-    CombatBehaviorObjectPtr ContextPtr;            // 0x128
+    ObjectPtr ContextPtr;            // 0x128
     unsigned __int8 gapAfterContext[0x158 - 0x138];
     CombatBehaviorController* pController;         // 0x158
 };
@@ -1177,44 +1177,44 @@ void CombatBehaviorCastImmediateSpell::Update()
 // @f4 0x14115fd50
 namespace ns_CombatBehaviorCastImmediateSpell_SaveGame {
 // The source object whose byte value is appended.  src: reasoned name
-struct Source {
+struct CombatBehaviorCastImmediateSpell {
     char pad00[8];
-    uint8_t value;        // +0x08
+    uint8_t bDualCast;        // +0x08
 };
 
 // A growable array of bytes.  src: reasoned name
-struct ByteArray {
+struct BGSSaveFormBuffer {
     char pad00[8];
-    uint8_t* data;        // +0x08
-    uint32_t capacity;    // +0x10
-    uint32_t count;       // +0x14
+    uint8_t* Buffer;        // +0x08
+    uint32_t iBufferSize;    // +0x10
+    uint32_t iBufferPosition;       // +0x14
 };
 
-extern "C" void AITimer_SaveGame(Source* self);
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(ByteArray* array, uint32_t count);
+extern "C" void AITimer_SaveGame(CombatBehaviorCastImmediateSpell* self);
+extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* array, uint32_t count);
 
 // Appends the source's byte value to the array, growing it when full.
 // src: reasoned name
-void CombatBehaviorCastImmediateSpell_SaveGame(Source* self, ByteArray* array)
+void CombatBehaviorCastImmediateSpell_SaveGame(CombatBehaviorCastImmediateSpell* self, BGSSaveFormBuffer* array)
 {
     AITimer_SaveGame(self);
 
-    uint8_t value = self->value;
-    uint32_t newCount = array->count + 1;
+    uint8_t value = self->bDualCast;
+    uint32_t newCount = array->iBufferPosition + 1;
 
-    if (newCount > array->capacity)
+    if (newCount > array->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(array, newCount);
 
-    array->data[array->count] = value;
-    array->count = newCount;
+    array->Buffer[array->iBufferPosition] = value;
+    array->iBufferPosition = newCount;
 }
 }   // namespace ns_CombatBehaviorCastImmediateSpell_SaveGame
 
 // @f4 0x14115fdb0
 namespace ns_CombatBehaviorCastImmediateSpell_LoadGame {
-struct Object;
+struct CombatBehaviorCastImmediateSpell;
 
-struct Object
+struct CombatBehaviorCastImmediateSpell
 {
 	char pad00[0x8];
 	Member8_Object k8;
@@ -1223,7 +1223,7 @@ struct Object
 void AITimer_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CombatBehaviorCastImmediateSpell_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorCastImmediateSpell_LoadGame(CombatBehaviorCastImmediateSpell* apThis, unsigned __int64 auiArg1)
 {
 	AITimer_LoadGame();
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 1, 1);
@@ -1237,9 +1237,9 @@ namespace ns_CombatBehaviorCastConcentrationSpell_Enter {
 struct TlsHolder;
 
 // The resolved display object.  src: reasoned name
-struct DisplayObject {
+struct CombatBehaviorContextMagic {
     uint8_t pad000[0x18];
-    void* m_pLinked;            // 0x18
+    void* spAimController;            // 0x18
 };
 
 // The container that owns the indexed entry table.  src: reasoned name
@@ -1265,10 +1265,10 @@ struct TlsHolder {
 };
 
 // The two-value result written on success.  src: reasoned name
-struct PointResult {
-    float m_fX;                 // 0x00
-    float m_fY;                 // 0x04
-    uint8_t m_bMode;            // 0x08
+struct CombatBehaviorCastConcentrationSpell {
+    float CheckCastTimer_fStartTime;                 // 0x00
+    float CheckCastTimer_fTargetTime;                 // 0x04
+    uint8_t bDualCast;            // 0x08
 };
 
 // Threshold and result constants.  src: reasoned name
@@ -1279,30 +1279,30 @@ extern "C" float AITimer_fTimer;
 extern "C" __declspec(thread) TlsHolder* CombatBehaviorController_pCurrentThread;
 
 extern "C" bool CombatProjectileAimController_CheckRange(void* linked);
-extern "C" bool CombatBehaviorContextMagic_CheckStartCast(DisplayObject* object);
-extern "C" bool CombatBehaviorContextMagic_CheckDetection(DisplayObject* object);
-extern "C" bool CombatBehaviorContextMagic_CheckAim(DisplayObject* object, float limit);
-extern "C" bool CombatBehaviorContextMagic_CastSpell(DisplayObject* object, uint8_t mode);
+extern "C" bool CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorContextMagic* object);
+extern "C" bool CombatBehaviorContextMagic_CheckDetection(CombatBehaviorContextMagic* object);
+extern "C" bool CombatBehaviorContextMagic_CheckAim(CombatBehaviorContextMagic* object, float limit);
+extern "C" bool CombatBehaviorContextMagic_CastSpell(CombatBehaviorContextMagic* object, uint8_t mode);
 extern "C" void CombatBehaviorThread_SetFailed(TlsHolder* holder, bool flag);
 extern "C" void CombatBehaviorThread_Ascend(TlsHolder* holder);
 
 // Resolves the current entry and writes its position when it is displayable.
 // src: reasoned name
-void CombatBehaviorCastConcentrationSpell_Enter(PointResult* result)
+void CombatBehaviorCastConcentrationSpell_Enter(CombatBehaviorCastConcentrationSpell* result)
 {
     TlsHolder* holder = CombatBehaviorController_pCurrentThread;
     EntryContainer* container = holder->m_pContainer;
     Entry* pEntries = (container->m_uiFlags & 0x80000000) ? (Entry*)&container->m_pInline : (Entry*)container->m_pInline;
-    DisplayObject* object = (DisplayObject*)(holder->m_pContainer->m_pBase + pEntries[holder->m_uiIndex].m_uiOffset);
+    CombatBehaviorContextMagic* object = (CombatBehaviorContextMagic*)(holder->m_pContainer->m_pBase + pEntries[holder->m_uiIndex].m_uiOffset);
 
-    if ((object->m_pLinked == 0 || CombatProjectileAimController_CheckRange(object->m_pLinked))
+    if ((object->spAimController == 0 || CombatProjectileAimController_CheckRange(object->spAimController))
         && CombatBehaviorContextMagic_CheckStartCast(object)
         && CombatBehaviorContextMagic_CheckDetection(object)
         && CombatBehaviorContextMagic_CheckAim(object, fCombatMagicProjectileFiringArc_uValue_str)
-        && CombatBehaviorContextMagic_CastSpell(object, result->m_bMode))
+        && CombatBehaviorContextMagic_CastSpell(object, result->bDualCast))
     {
-        result->m_fX = AITimer_fTimer;
-        result->m_fY = 1.0f;
+        result->CheckCastTimer_fStartTime = AITimer_fTimer;
+        result->CheckCastTimer_fTargetTime = 1.0f;
     }
     else
     {
@@ -1363,7 +1363,7 @@ struct CombatBehaviorContextMagic
 
 
 // src: PDB 1.10.155
-struct CombatBehaviorObjectPtr
+struct ObjectPtr
 {
     struct CombatBehaviorThread* pThread;  // 0x00
     unsigned int uiStackIndex;             // 0x08
@@ -1414,7 +1414,7 @@ struct CombatBehaviorThread
     CombatBehaviorStackFrameArray StackFrameArray;  // 0x010
     unsigned int uiStackPosition;                   // 0x120
     unsigned int uiReserved;                        // 0x124
-    CombatBehaviorObjectPtr ContextPtr;             // 0x128
+    ObjectPtr ContextPtr;             // 0x128
     const CombatBehaviorTreeNode* pCurrentNode;                       // 0x138
     const CombatBehaviorTreeNode* pPreviousNode;                      // 0x140
     int eStatus;                                    // 0x148
@@ -1484,50 +1484,50 @@ void CombatBehaviorCastConcentrationSpell::Update()
 // @f4 0x141160050
 namespace ns_CombatBehaviorCastConcentrationSpell_SaveGame {
 // Growable byte buffer that values are appended to.
-struct WriteBuffer
+struct BGSSaveFormBuffer
 {
     void* owner;        // 0x00
-    uint8_t* data;      // 0x08
-    uint32_t capacity;  // 0x10
-    uint32_t size;      // 0x14
+    uint8_t* Buffer;      // 0x08
+    uint32_t iBufferSize;  // 0x10
+    uint32_t iBufferPosition;      // 0x14
 
     void Write(uint8_t value);
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(WriteBuffer* buffer, uint32_t newCapacity);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t newCapacity);
 
-inline void WriteBuffer::Write(uint8_t value)
+inline void BGSSaveFormBuffer::Write(uint8_t value)
 {
-    uint32_t newSize = size + 1;
-    if (newSize > capacity)
+    uint32_t newSize = iBufferPosition + 1;
+    if (newSize > iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(this, newSize);
-    data[size] = value;
-    size = newSize;
+    Buffer[iBufferPosition] = value;
+    iBufferPosition = newSize;
 }
 
-struct SavedRecord
+struct CombatBehaviorCastConcentrationSpell
 {
-    void* vtable;    // 0x00
-    uint8_t value;   // 0x08
+    void* CheckCastTimer;    // 0x00
+    uint8_t bDualCast;   // 0x08
 
-    void CombatBehaviorCastConcentrationSpell_SaveGame(WriteBuffer* buffer);
+    void CombatBehaviorCastConcentrationSpell_SaveGame(BGSSaveFormBuffer* buffer);
 };
 
-void AITimer_SaveGame(SavedRecord* record, WriteBuffer* buffer);
+void AITimer_SaveGame(CombatBehaviorCastConcentrationSpell* record, BGSSaveFormBuffer* buffer);
 
 // Writes the base record, then appends the one-byte value.
-void SavedRecord::CombatBehaviorCastConcentrationSpell_SaveGame(WriteBuffer* buffer)
+void CombatBehaviorCastConcentrationSpell::CombatBehaviorCastConcentrationSpell_SaveGame(BGSSaveFormBuffer* buffer)
 {
     AITimer_SaveGame(this, buffer);
-    buffer->Write(value);
+    buffer->Write(bDualCast);
 }
 }   // namespace ns_CombatBehaviorCastConcentrationSpell_SaveGame
 
 // @f4 0x1411600b0
 namespace ns_CombatBehaviorCastConcentrationSpell_LoadGame {
-struct Object;
+struct CombatBehaviorCastConcentrationSpell;
 
-struct Object
+struct CombatBehaviorCastConcentrationSpell
 {
 	char pad00[0x8];
 	Member8_Object k8;
@@ -1536,7 +1536,7 @@ struct Object
 void AITimer_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void CombatBehaviorCastConcentrationSpell_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorCastConcentrationSpell_LoadGame(CombatBehaviorCastConcentrationSpell* apThis, unsigned __int64 auiArg1)
 {
 	AITimer_LoadGame();
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 1, 1);
@@ -2463,11 +2463,11 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorCastI
 
 // @f4 0x141161d40
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCastImmediateSpell_bool {
-struct BehaviorBuffer;
+struct CombatBehaviorStack;
 
 struct SampleHandle
 {
-    BehaviorBuffer* buffer;
+    CombatBehaviorStack* buffer;
     uint32_t offset;
 };
 
@@ -2481,25 +2481,25 @@ struct SampleState
         : minimum(-FLT_MAX), maximum(-FLT_MAX), mode(sampleMode) {}
 };
 
-struct BehaviorBuffer
+struct CombatBehaviorStack
 {
-    uint8_t* bytes;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
 
     SampleHandle CombatBehaviorStack_Allocate_CombatBehaviorCastImmediateSpell_bool(const uint8_t& mode);
 };
 
-void CombatBehaviorStack_CheckBuffer(BehaviorBuffer* buffer, uint32_t requiredCapacity);
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* buffer, uint32_t requiredCapacity);
 
-SampleHandle BehaviorBuffer::CombatBehaviorStack_Allocate_CombatBehaviorCastImmediateSpell_bool(const uint8_t& mode)
+SampleHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorCastImmediateSpell_bool(const uint8_t& mode)
 {
-    const uint32_t newSize = size + sizeof(SampleState);
+    const uint32_t newSize = uiSize + sizeof(SampleState);
     CombatBehaviorStack_CheckBuffer(this, newSize);
-    const uint32_t offset = size;
+    const uint32_t offset = uiSize;
     SampleHandle result = { this, offset };
-    size = newSize;
-    new (bytes + offset) SampleState(mode);
+    uiSize = newSize;
+    new (pBuffer + offset) SampleState(mode);
     return result;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCastImmediateSpell_bool
@@ -2523,24 +2523,24 @@ struct Entry
     void* next;
 };
 
-struct EntryArena;
+struct CombatBehaviorStack;
 struct EntryHandle
 {
-    EntryArena* arena;
+    CombatBehaviorStack* arena;
     uint32_t offset;
 };
 
-struct EntryArena
+struct CombatBehaviorStack
 {
-    uint8_t* storage;
-    uint32_t capacity;
-    uint32_t used;
+    uint8_t* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
 
     EntryHandle CombatBehaviorStack_Allocate_CombatBehaviorContextMagic();
 };
 
 const PayloadLayout* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
-void CombatBehaviorStack_CheckBuffer(EntryArena* arena, uint32_t capacity);
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* arena, uint32_t capacity);
 void CombatStaticBlackboard_ctor_CombatBehaviorContextMagic(Entry* entry);
 
 inline uint32_t AlignToWord(uint32_t size)
@@ -2548,17 +2548,17 @@ inline uint32_t AlignToWord(uint32_t size)
     return (size + 3) & ~3u;
 }
 
-EntryHandle EntryArena::CombatBehaviorStack_Allocate_CombatBehaviorContextMagic()
+EntryHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContextMagic()
 {
     const uint32_t payloadSize = AlignToWord(BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic()->payloadSize);
-    const uint32_t newSize = used + AlignToWord(sizeof(Entry) + payloadSize);
+    const uint32_t newSize = uiSize + AlignToWord(sizeof(Entry) + payloadSize);
     CombatBehaviorStack_CheckBuffer(this, newSize);
 
-    const uint32_t offset = used;
-    used = newSize;
+    const uint32_t offset = uiSize;
+    uiSize = newSize;
     EntryHandle handle = { this, offset };
 
-    Entry* entry = reinterpret_cast<Entry*>(reinterpret_cast<uintptr_t>(storage) + offset);
+    Entry* entry = reinterpret_cast<Entry*>(reinterpret_cast<uintptr_t>(pBuffer) + offset);
     if (entry)
     {
         CombatStaticBlackboard_ctor_CombatBehaviorContextMagic(entry);
@@ -2607,16 +2607,16 @@ struct Callback {
     void** (*fn)(void*);
 };
 
-struct Buffer {
-    uint8_t* data;
-    uint32_t pad8;
-    uint32_t used;
+struct CombatBehaviorStack {
+    uint8_t* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
 
     Ret CombatBehaviorStack_Allocate_CombatBehaviorContextMagic_NiPointer(Callback* cb);
 };
 
-Info* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(Buffer* b) throw();
-void CombatBehaviorStack_CheckBuffer(Buffer* b, uint32_t size) throw();
+Info* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(CombatBehaviorStack* b) throw();
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* b, uint32_t size) throw();
 void CombatBehaviorContextMagic_ctor_CombatInventoryItem(void* p, void* val) throw();
 
 static inline uint32_t Align4(uint32_t v)
@@ -2624,17 +2624,17 @@ static inline uint32_t Align4(uint32_t v)
     return (v + 3) & 0xfffffffc;
 }
 
-Ret Buffer::CombatBehaviorStack_Allocate_CombatBehaviorContextMagic_NiPointer(Callback* cb)
+Ret CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContextMagic_NiPointer(Callback* cb)
 {
     Info* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(this);
-    uint32_t newUsed = Align4(Align4(info->size) + 0x20) + this->used;
+    uint32_t newUsed = Align4(Align4(info->size) + 0x20) + this->uiSize;
     CombatBehaviorStack_CheckBuffer(this, newUsed);
-    uint32_t oldUsed = this->used;
-    this->used = newUsed;
+    uint32_t oldUsed = this->uiSize;
+    this->uiSize = newUsed;
     Ret r;
     r.buf = this;
     r.offset = oldUsed;
-    uint8_t* ptr = this->data + oldUsed;
+    uint8_t* ptr = this->pBuffer + oldUsed;
     if (ptr) {
         ThreadData* td = CombatBehaviorController_pCurrentThread;
         Table* table = td->table;
@@ -2954,11 +2954,11 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorPrep
 
 // @f4 0x1411622f0
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextMagic {
-struct Header
+struct CombatBehaviorStack
 {
-    uint8_t* base;
+    uint8_t* pBuffer;
     uint8_t unknown008[4];
-    uint32_t size;
+    uint32_t uiSize;
 };
 
 struct Info
@@ -2971,14 +2971,14 @@ Info* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
 
 void CombatBehaviorContextMagic_dtor(void* buffer);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorContextMagic(Header* object)
+void CombatBehaviorStack_Deallocate_CombatBehaviorContextMagic(CombatBehaviorStack* object)
 {
     Info* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
     uint32_t blockSize = (info->length + 3) & 0xfffffffc;
     blockSize += 0x20;
-    void* buffer = object->base + (object->size - blockSize);
+    void* buffer = object->pBuffer + (object->uiSize - blockSize);
     CombatBehaviorContextMagic_dtor(buffer);
-    object->size -= (blockSize + 3) & 0xfffffffc;
+    object->uiSize -= (blockSize + 3) & 0xfffffffc;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextMagic
 
@@ -2999,7 +2999,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_e857d47e(PointerL
 
 // @f4 0x1411623c0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -3007,27 +3007,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -3036,7 +3036,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a
 
@@ -3090,25 +3090,25 @@ extern "C" uint32_t CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorCon
 
 // @f4 0x141162610
 namespace ns_CombatObjectT_Load_CombatMagicCaster {
-struct RefCounted
+struct CombatFormObject
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
-RefCounted* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(void* apThis);
+CombatFormObject* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(void* apThis);
 
-void CombatObjectT_Load_CombatMagicCaster(void* apThis, RefCounted** apOut)
+void CombatObjectT_Load_CombatMagicCaster(void* apThis, CombatFormObject** apOut)
 {
-	RefCounted* pNew = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apThis);
-	RefCounted* pOld = *apOut;
+	CombatFormObject* pNew = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apThis);
+	CombatFormObject* pOld = *apOut;
 	if (pOld != pNew)
 	{
 		if (pNew)
-			_InterlockedIncrement(&pNew->iRefCount);
+			_InterlockedIncrement(&pNew->m_uiRefCount);
 		*apOut = pNew;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+		if (pOld && !_InterlockedDecrement(&pOld->m_uiRefCount))
 			pOld->DeleteThis();
 	}
 }
@@ -4196,16 +4196,16 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCa
 namespace ns_NiPointer_CombatMagicCaster_Acquire {
 extern "C" long _InterlockedIncrement(long* addend);
 
-struct Counted
+struct CombatMagicCaster
 {
     uint8_t unknown000[8];
-    long unknown008;
+    long m_uiRefCount;
 };
 
-Counted* NiPointer_CombatMagicCaster_Acquire(void* context, Counted* object)
+CombatMagicCaster* NiPointer_CombatMagicCaster_Acquire(void* context, CombatMagicCaster* object)
 {
     if (object != NULL)
-        _InterlockedIncrement(&object->unknown008);
+        _InterlockedIncrement(&object->m_uiRefCount);
     return object;
 }
 }   // namespace ns_NiPointer_CombatMagicCaster_Acquire
@@ -4270,14 +4270,14 @@ struct RecordCursor
 
 extern __declspec(thread) RecordCursor* CombatBehaviorController_pCurrentThread;
 
-struct TraversalState
+struct CombatBehaviorThread
 {
     uint8_t traversalData[0x148];
-    uint32_t skipChildren;
+    uint32_t eStatus;
 };
 
-void CombatBehaviorThread_Ascend(TraversalState* traversal);
-void CombatBehaviorThread_Descend_uint(TraversalState* traversal, uint32_t childIndex);
+void CombatBehaviorThread_Ascend(CombatBehaviorThread* traversal);
+void CombatBehaviorThread_Descend_uint(CombatBehaviorThread* traversal, uint32_t childIndex);
 
 struct TraversalVisitor
 {
@@ -4286,10 +4286,10 @@ struct TraversalVisitor
     void (*VisitRecord)(void* record);
     bool skipChildren;
 
-    void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextMagic(TraversalState* traversal);
+    void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextMagic(CombatBehaviorThread* traversal);
 };
 
-void TraversalVisitor::CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextMagic(TraversalState* traversal)
+void TraversalVisitor::CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextMagic(CombatBehaviorThread* traversal)
 {
     RecordCursor* cursor = CombatBehaviorController_pCurrentThread;
     RecordStorage* storage = cursor->storage;
@@ -4298,7 +4298,7 @@ void TraversalVisitor::CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorCon
         return CombatBehaviorThread_Descend_uint(traversal, 0);
 
     if (skipChildren)
-        traversal->skipChildren = 1;
+        traversal->eStatus = 1;
     return CombatBehaviorThread_Ascend(traversal);
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextMagic
@@ -4421,13 +4421,13 @@ template class CombatBehaviorTreeCreateContextNode1<
 // @f4 0x141163680
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCastConcentrationSpell {
 // The behavior stack the node appends its state to.  src: reasoned name
-struct BehaviorStack
+struct CombatBehaviorThread
 {
-    uint8_t* m_pData;        // 0x00
-    uint32_t m_uiCapacity;   // 0x08
-    uint32_t m_uiSize;       // 0x0c
+    uint8_t* Stack_pBuffer;        // 0x00
+    uint32_t Stack_uiBufferSize;   // 0x08
+    uint32_t Stack_uiSize;       // 0x0c
     uint8_t m_auGap10[0x110];
-    uint32_t m_uiOffset120;  // 0x120
+    uint32_t uiStackPosition;  // 0x120
 };
 
 // One appended stack element: two coordinates and the node type.
@@ -4448,19 +4448,19 @@ struct BehaviorNode
 };
 
 // Grows the stack's data buffer to at least the requested size.  src: reasoned name
-extern "C" void CombatBehaviorStack_CheckBuffer(BehaviorStack* stack, uint32_t size);
+extern "C" void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* stack, uint32_t size);
 
 // Processes the stack's active element.  src: reasoned name
 extern "C" void CombatBehaviorCastConcentrationSpell_Enter(uint8_t* element);
 
 // src: reasoned name — pushes the node's state onto the behavior stack.
-void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCastConcentrationSpell(BehaviorNode* self, BehaviorStack* stack)
+void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCastConcentrationSpell(BehaviorNode* self, CombatBehaviorThread* stack)
 {
-    uint32_t newSize = stack->m_uiSize + 12;
+    uint32_t newSize = stack->Stack_uiSize + 12;
     CombatBehaviorStack_CheckBuffer(stack, newSize);
 
-    StackEntry* entry = (StackEntry*)(stack->m_pData + stack->m_uiSize);
-    stack->m_uiSize = newSize;
+    StackEntry* entry = (StackEntry*)(stack->Stack_pBuffer + stack->Stack_uiSize);
+    stack->Stack_uiSize = newSize;
 
     if (entry != NULL)
     {
@@ -4469,7 +4469,7 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCastConcentrationSpell(Be
         entry->m_fB = -FLT_MAX;
     }
 
-    CombatBehaviorCastConcentrationSpell_Enter(stack->m_pData + stack->m_uiOffset120);
+    CombatBehaviorCastConcentrationSpell_Enter(stack->Stack_pBuffer + stack->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCastConcentrationSpell
 
@@ -4483,29 +4483,29 @@ struct Cls {
     uint8_t unk28;
 };
 
-struct Cls_b {
-    void* unk00;
+struct CombatBehaviorThread {
+    void* Stack_pBuffer;
     uint8_t unk08[0x4];
-    uint32_t unk0c;
+    uint32_t Stack_uiSize;
     uint8_t unk10[0x110];
-    uint32_t unk120;
+    uint32_t uiStackPosition;
 };
 
-extern "C" void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCastImmediateSpell(Cls* self, Cls_b* other)
+extern "C" void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCastImmediateSpell(Cls* self, CombatBehaviorThread* other)
 {
-    uint32_t ebx = other->unk0c + 0xc;
+    uint32_t ebx = other->Stack_uiSize + 0xc;
     CombatBehaviorStack_CheckBuffer(other, ebx);
-    uint32_t edx = other->unk0c;
-    other->unk0c = ebx;
-    uint8_t* rdx = static_cast<uint8_t*>(other->unk00) + edx;
+    uint32_t edx = other->Stack_uiSize;
+    other->Stack_uiSize = ebx;
+    uint8_t* rdx = static_cast<uint8_t*>(other->Stack_pBuffer) + edx;
     if (rdx != nullptr) {
         uint8_t al = self->unk28;
         *reinterpret_cast<uint32_t*>(rdx) = 0xff7fffff;
         *reinterpret_cast<uint32_t*>(rdx + 4) = 0xff7fffff;
         rdx[8] = al;
     }
-    uint32_t ecx = other->unk120;
-    void* rcx = static_cast<uint8_t*>(other->unk00) + ecx;
+    uint32_t ecx = other->uiStackPosition;
+    void* rcx = static_cast<uint8_t*>(other->Stack_pBuffer) + ecx;
     CombatBehaviorCastImmediateSpell_Enter(rcx);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCastImmediateSpell
@@ -4567,29 +4567,29 @@ struct Element
     uint8_t unknown008;
 };
 
-struct Object
+struct CombatBehaviorThread
 {
-    uint8_t* base;
+    uint8_t* Stack_pBuffer;
     uint8_t unknown008[4];
-    uint32_t unknown00c;
+    uint32_t Stack_uiSize;
     uint8_t unknown010[0x110];
-    uint32_t unknown120;
+    uint32_t uiStackPosition;
 };
 
-void CombatBehaviorTreeNodeObject_CombatBehaviorCastImmediateSpell_Enter(void* context, Object* object)
+void CombatBehaviorTreeNodeObject_CombatBehaviorCastImmediateSpell_Enter(void* context, CombatBehaviorThread* object)
 {
-    uint32_t nextOffset = object->unknown00c + 0xc;
+    uint32_t nextOffset = object->Stack_uiSize + 0xc;
     CombatBehaviorStack_CheckBuffer(object, nextOffset);
-    uint32_t currentOffset = object->unknown00c;
-    object->unknown00c = nextOffset;
-    Element* element = (Element*)(object->base + currentOffset);
+    uint32_t currentOffset = object->Stack_uiSize;
+    object->Stack_uiSize = nextOffset;
+    Element* element = (Element*)(object->Stack_pBuffer + currentOffset);
     if (element != nullptr)
     {
         element->unknown000 = 0xff7fffff;
         element->unknown004 = 0xff7fffff;
         element->unknown008 = 0;
     }
-    CombatBehaviorCastImmediateSpell_Enter(object->base + object->unknown120);
+    CombatBehaviorCastImmediateSpell_Enter(object->Stack_pBuffer + object->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCastImmediateSpell_Enter
 
@@ -4862,7 +4862,7 @@ struct BehaviorFrames {
     };
 };
 
-struct BehaviorCursor {
+struct ObjectPtr {
     BehaviorFrames* frames;
     unsigned index;
     unsigned depth;
@@ -4871,8 +4871,8 @@ struct BehaviorCursor {
 struct CombatBehaviorThread {
     CombatBehaviorStack stack;
     unsigned char executionState[0x118];
-    BehaviorCursor current;
-    BehaviorCursor GetCurrent() const { return current; }
+    ObjectPtr current;
+    ObjectPtr GetCurrent() const { return current; }
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -4899,7 +4899,7 @@ public:
 template <>
 // src: PC_PDB_2019 0x141163970
 void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>::Exit(CombatBehaviorThread* apThread) const {
-    BehaviorCursor current = CombatBehaviorController_pCurrentThread->GetCurrent();
+    ObjectPtr current = CombatBehaviorController_pCurrentThread->GetCurrent();
     BehaviorFrames* frames = current.frames;
     BehaviorFrame* entries = (frames->capacity & 0x80000000u) ? frames->local : frames->heap;
     SpellContext* context = reinterpret_cast<SpellContext*>(frames->stack.pBuffer + entries[current.index].stackOffset);
@@ -4956,19 +4956,19 @@ struct RecordCursor
 extern __declspec(thread) RecordCursor* CombatBehaviorController_pCurrentThread;
 void CombatBehaviorContextMagic_StopCast(CombatSpellRecord* spell);
 
-struct TraversalState
+struct CombatBehaviorThread
 {
-    void* data;
-    uint32_t depth;
-    uint32_t byteOffset;
+    void* Stack_pBuffer;
+    uint32_t Stack_uiBufferSize;
+    uint32_t Stack_uiSize;
 };
 
 struct ImmediateSpellBehavior
 {
-    void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastImmediateSpell_Exit(TraversalState& traversal);
+    void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastImmediateSpell_Exit(CombatBehaviorThread& traversal);
 };
 
-void ImmediateSpellBehavior::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastImmediateSpell_Exit(TraversalState& traversal)
+void ImmediateSpellBehavior::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastImmediateSpell_Exit(CombatBehaviorThread& traversal)
 {
     RecordCursor* cursor = CombatBehaviorController_pCurrentThread;
     RecordStorage* storage = cursor->storage;
@@ -4978,7 +4978,7 @@ void ImmediateSpellBehavior::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCast
     if (spell->action->activeCount != 0)
         CombatBehaviorContextMagic_StopCast(spell);
 
-    traversal.byteOffset -= 12;
+    traversal.Stack_uiSize -= 12;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCastImmediateSpell_Exit
 
@@ -5029,24 +5029,24 @@ struct ScrapStackEntryArray
     ScrapStackEntry& operator[](unsigned int i) { return GetData()[i]; }
 };
 
-struct ScrapStack
+struct CombatBehaviorThread
 {
-    char* base;                   // 000
+    char* Stack_pBuffer;                   // 000
     unsigned long long unk08;     // 008
-    ScrapStackEntryArray entries; // 010
+    ScrapStackEntryArray StackFrameArray; // 010
 };
 
-__declspec(thread) extern ScrapStack* CombatBehaviorController_pCurrentThread;
+__declspec(thread) extern CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-void CombatBehaviorThread_SetFailed(ScrapStack* stack, bool flag);
-void CombatBehaviorThread_Ascend(ScrapStack* stack);
-void CombatBehaviorThread_Abort(ScrapStack* stack);
+void CombatBehaviorThread_SetFailed(CombatBehaviorThread* stack, bool flag);
+void CombatBehaviorThread_Ascend(CombatBehaviorThread* stack);
+void CombatBehaviorThread_Abort(CombatBehaviorThread* stack);
 
 void CombatBehaviorContext_CombatBehaviorContextMagic_Fail(void* address)
 {
-    ScrapStack* stack = CombatBehaviorController_pCurrentThread;
-    unsigned int index = stack->entries.size - 1;
-    if (stack->base + stack->entries[index].offset == address)
+    CombatBehaviorThread* stack = CombatBehaviorController_pCurrentThread;
+    unsigned int index = stack->StackFrameArray.size - 1;
+    if (stack->Stack_pBuffer + stack->StackFrameArray[index].offset == address)
     {
         CombatBehaviorThread_SetFailed(stack, true);
         CombatBehaviorThread_Ascend(stack);
@@ -5460,8 +5460,8 @@ void CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObjectBase_LoadGame_Com
 
 // @f4 0x141164180
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastImmediateSpell {
-struct ScriptStack;
-void CombatBehaviorStack_CheckBuffer(ScriptStack* stack, uint32_t size);
+struct CombatBehaviorThread;
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* stack, uint32_t size);
 
 struct StackBounds {
     __forceinline StackBounds() : minimum(-3.402823466e+38f), maximum(-3.402823466e+38f), valid(false) {}
@@ -5471,12 +5471,12 @@ struct StackBounds {
     bool valid;
 };
 
-struct ScriptStack {
-    uint8_t* base;
-    uint32_t unk08;
-    uint32_t top;
+struct CombatBehaviorThread {
+    uint8_t* Stack_pBuffer;
+    uint32_t Stack_uiBufferSize;
+    uint32_t Stack_uiSize;
     uint8_t unk10[0x110];
-    uint32_t frameOffset;
+    uint32_t uiStackPosition;
 };
 
 struct StackFrame;
@@ -5485,17 +5485,17 @@ void AITimer_LoadGame(StackFrame* frame, ScriptArgs* args);
 void BGSLoadGameBuffer_LoadDataEndian(ScriptArgs* args, void* data, uint32_t a, uint32_t b);
 
 struct BoundsPusher {
-    void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastImmediateSpell(ScriptStack* stack, ScriptArgs* args);
+    void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastImmediateSpell(CombatBehaviorThread* stack, ScriptArgs* args);
 };
 
 // Pushes empty bounds and binds the arguments to the current frame.
-void BoundsPusher::CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastImmediateSpell(ScriptStack* stack, ScriptArgs* args) {
-    uint32_t newTop = stack->top + sizeof(StackBounds);
+void BoundsPusher::CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastImmediateSpell(CombatBehaviorThread* stack, ScriptArgs* args) {
+    uint32_t newTop = stack->Stack_uiSize + sizeof(StackBounds);
     CombatBehaviorStack_CheckBuffer(stack, newTop);
-    uint32_t offset = stack->top;
-    stack->top = newTop;
-    new (stack->base + offset) StackBounds();
-    StackFrame* frame = reinterpret_cast<StackFrame*>(stack->base + stack->frameOffset);
+    uint32_t offset = stack->Stack_uiSize;
+    stack->Stack_uiSize = newTop;
+    new (stack->Stack_pBuffer + offset) StackBounds();
+    StackFrame* frame = reinterpret_cast<StackFrame*>(stack->Stack_pBuffer + stack->uiStackPosition);
     AITimer_LoadGame(frame, args);
     BGSLoadGameBuffer_LoadDataEndian(args, reinterpret_cast<uint8_t*>(frame) + 8, 1, 1);
 }
@@ -5635,12 +5635,12 @@ SingletonArray* GetSingletonArray()
 // @f4 0x141164460
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_SaveGame {
 // Table that holds a base pointer and a 32-bit element index at 0x120.
-struct LookupSource
+struct CombatBehaviorThread
 {
-    void* unk000;   // 0x000
+    void* Stack_pBuffer;   // 0x000
     void* unk008;   // 0x008
     void* unk010;   // 0x010
-    void* unk018;   // 0x018
+    void* StackFrameArray_ExtendedBuffer_Core_Buffer;   // 0x018
     void* unk020;   // 0x020
     void* unk028;   // 0x028
     void* unk030;   // 0x030
@@ -5673,29 +5673,29 @@ struct LookupSource
     void* unk108;   // 0x108
     void* unk110;   // 0x110
     void* unk118;   // 0x118
-    uint32_t unk120;   // 0x120
+    uint32_t uiStackPosition;   // 0x120
 };
 
 // Consumes one element of the table together with the caller's argument.
 void CombatBehaviorContextMagic_SaveGame(void* element, void* arg);
 
 // Resolves the source's element and forwards it.
-void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_SaveGame(void* unused, LookupSource* source, void* arg)
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_SaveGame(void* unused, CombatBehaviorThread* source, void* arg)
 {
-    CombatBehaviorContextMagic_SaveGame(static_cast<char*>(source->unk000) + source->unk120, arg);
+    CombatBehaviorContextMagic_SaveGame(static_cast<char*>(source->Stack_pBuffer) + source->uiStackPosition, arg);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_SaveGame
 
 // @f4 0x141164480
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastConcentrationSpell {
-struct ByteBuffer;
-void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer* buffer, uint32_t size);
+struct BGSSaveFormBuffer;
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t size);
 
-struct ByteBuffer {
+struct BGSSaveFormBuffer {
     uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 struct SavedField {
@@ -5703,25 +5703,25 @@ struct SavedField {
     uint8_t value;
 };
 
-void AITimer_SaveGame(SavedField* field, ByteBuffer* buffer);
+void AITimer_SaveGame(SavedField* field, BGSSaveFormBuffer* buffer);
 
-struct SavedRecord {
-    uint8_t* base;
+struct CombatBehaviorThread {
+    uint8_t* Stack_pBuffer;
     uint8_t unk008[0x118];
-    uint32_t fieldOffset;
+    uint32_t uiStackPosition;
 };
 
 // Writes the record's field header, then its one-byte value.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastConcentrationSpell(void* unused, SavedRecord* record, ByteBuffer* buffer) {
-    SavedField* field = reinterpret_cast<SavedField*>(record->base + record->fieldOffset);
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastConcentrationSpell(void* unused, CombatBehaviorThread* record, BGSSaveFormBuffer* buffer) {
+    SavedField* field = reinterpret_cast<SavedField*>(record->Stack_pBuffer + record->uiStackPosition);
     AITimer_SaveGame(field, buffer);
     uint8_t value = field->value;
-    uint32_t newSize = buffer->size + 1;
-    if (newSize > buffer->capacity) {
+    uint32_t newSize = buffer->iBufferPosition + 1;
+    if (newSize > buffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
     }
-    buffer->data[buffer->size] = value;
-    buffer->size = newSize;
+    buffer->Buffer[buffer->iBufferPosition] = value;
+    buffer->iBufferPosition = newSize;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastConcentrationSpell
 
@@ -5757,16 +5757,16 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_SaveGame()
 
 // @f4 0x141164550
 namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic {
-struct Stream {
+struct BGSSaveGameBuffer {
     uint8_t field_00[0x14];
-    uint32_t position;
+    uint32_t iBufferPosition;
 };
 
 struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, Stream* stream, uintptr_t base);
+    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -5786,13 +5786,13 @@ struct Owner;
 
 EntryList* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(Owner* owner);
 void* BSFixedString_QString(void* object);
-void BGSSaveGameBuffer_SaveString(Stream* stream, void* value, int flag);
-uint32_t BGSSaveGameBuffer_StartVariableSizedValue(Stream* stream);
-void BGSSaveGameBuffer_SaveVariableSizedValue(Stream* stream, uint32_t count);
-void BGSSaveGameBuffer_SaveVariableSizedValue_2(Stream* stream, uint32_t size, uint32_t mark);
+void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* stream, void* value, int flag);
+uint32_t BGSSaveGameBuffer_StartVariableSizedValue(BGSSaveGameBuffer* stream);
+void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* stream, uint32_t count);
+void BGSSaveGameBuffer_SaveVariableSizedValue_2(BGSSaveGameBuffer* stream, uint32_t size, uint32_t mark);
 
 // Writes every entry of the owner's list to a stream, bracketed by its element count.
-void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(Owner* owner, Stream* stream)
+void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(Owner* owner, BGSSaveGameBuffer* stream)
 {
     EntryList* list = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(owner);
     BGSSaveGameBuffer_SaveVariableSizedValue(stream, list->base.size);
@@ -5800,9 +5800,9 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic(Owner* owner, St
         Entry* entry = list->begin()[index];
         BGSSaveGameBuffer_SaveString(stream, BSFixedString_QString(&entry->field_08), 0);
         uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(stream);
-        uint32_t start = stream->position;
+        uint32_t start = stream->iBufferPosition;
         entry->vtable->write(entry, stream, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(stream, stream->position - start, mark);
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(stream, stream->iBufferPosition - start, mark);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorContextMagic
@@ -5871,23 +5871,23 @@ void CreateContextNode_Magic_SyncThreadSlot() { CombatBehaviorController_pCurren
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextMagic {
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextMagic: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
 // src: reasoned (name unknown)
-struct Other {
+struct CombatBehaviorTreeNode {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint32_t value;  // 20
+    uint64_t Name;  // 08
+    uint64_t pParent;  // 10
+    uint64_t pChildArray;  // 18
+    uint32_t uiChildCount;  // 20
 };
 
 struct Object {
     uint64_t unk00;  // 00
 
-    bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextMagic(const Other* a_other);
+    bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextMagic(const CombatBehaviorTreeNode* a_other);
 };
 
-bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextMagic(const Other* a_other)
+bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextMagic(const CombatBehaviorTreeNode* a_other)
 {
-    return a_other->value == 1;
+    return a_other->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextMagic
 
@@ -5895,23 +5895,23 @@ bool Object::CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextMag
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Validate {
 // CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Validate: whether the given object's 32-bit value at +0x20 is 1 (this object is not used).
 // src: reasoned (name unknown)
-struct Other {
+struct CombatBehaviorTreeNode {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint32_t value;  // 20
+    uint64_t Name;  // 08
+    uint64_t pParent;  // 10
+    uint64_t pChildArray;  // 18
+    uint32_t uiChildCount;  // 20
 };
 
 struct Object {
     uint64_t unk00;  // 00
 
-    bool CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Validate(const Other* a_other);
+    bool CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Validate(const CombatBehaviorTreeNode* a_other);
 };
 
-bool Object::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Validate(const Other* a_other)
+bool Object::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Validate(const CombatBehaviorTreeNode* a_other)
 {
-    return a_other->value == 1;
+    return a_other->uiChildCount == 1;
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Validate
 

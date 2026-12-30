@@ -44,58 +44,58 @@ static __forceinline void HkAssignZero(void*& ref)
     (&ref)[0] = 0;
 }
 
-struct Collector
+struct hkbClosestLocalFrameCollector
 {
     void* m0;
     unsigned int m8;
     uint8_t padc[0x4];
     void* m10;
-    unsigned int m18;
+    unsigned int m_handle_m_memSizeAndRefCount;
     uint8_t pad1c[0x4];
-    void* m20;
-    void* m28;
-    void* m30;
-    short m38;
+    void* m_handle_m_frame;
+    void* m_handle_m_rigidBody;
+    void* m_handle_m_character;
+    short m_handle_m_animationBoneIndex;
     uint8_t pad3a[0x6];
-    unsigned int m40;
+    unsigned int m_closestDist;
     uint8_t pad44[0x4];
     void* m48;
-    unsigned int m50;
+    unsigned int m_defaultHandle_m_memSizeAndRefCount;
     uint8_t pad54[0x4];
-    void* m58;
-    void* m60;
-    void* m68;
-    short m70;
+    void* m_defaultHandle_m_frame;
+    void* m_defaultHandle_m_rigidBody;
+    void* m_defaultHandle_m_character;
+    short m_defaultHandle_m_animationBoneIndex;
     uint8_t pad72[0x6];
-    unsigned int m78;
+    unsigned int m_minDistance;
     uint8_t pad7c[0x4];
-    const char* m80;
-    void* m88;
+    const char* m_localFrameName;
+    void* m_group;
 };
 
-Collector* hkbClosestLocalFrameCollector_ctor(Collector* collector, const char* localFrameName)
+hkbClosestLocalFrameCollector* hkbClosestLocalFrameCollector_ctor(hkbClosestLocalFrameCollector* collector, const char* localFrameName)
 {
     collector->m8 = 0xffff0001;
     void* zero = 0;
     (&collector->m0)[0] = hkbClosestLocalFrameCollector_vftable;
-    collector->m18 = 0xffff0001;
+    collector->m_handle_m_memSizeAndRefCount = 0xffff0001;
     collector->m10 = hkbHandle_vftable;
-    (&collector->m28)[0] = zero;
-    collector->m40 = 0x7f7fffee;
-    collector->m50 = 0xffff0001;
+    (&collector->m_handle_m_rigidBody)[0] = zero;
+    collector->m_closestDist = 0x7f7fffee;
+    collector->m_defaultHandle_m_memSizeAndRefCount = 0xffff0001;
     collector->m48 = hkbHandle_vftable;
-    (&collector->m60)[0] = zero;
-    collector->m78 = 0;
-    (&collector->m80)[0] = localFrameName;
-    (&collector->m88)[0] = zero;
-    (&collector->m20)[0] = zero;
-    HkAssignZero(collector->m28);
-    collector->m30 = zero;
-    collector->m38 = -1;
-    collector->m58 = zero;
-    HkAssignZero(collector->m60);
-    collector->m68 = zero;
-    collector->m70 = -1;
+    (&collector->m_defaultHandle_m_rigidBody)[0] = zero;
+    collector->m_minDistance = 0;
+    (&collector->m_localFrameName)[0] = localFrameName;
+    (&collector->m_group)[0] = zero;
+    (&collector->m_handle_m_frame)[0] = zero;
+    HkAssignZero(collector->m_handle_m_rigidBody);
+    collector->m_handle_m_character = zero;
+    collector->m_handle_m_animationBoneIndex = -1;
+    collector->m_defaultHandle_m_frame = zero;
+    HkAssignZero(collector->m_defaultHandle_m_rigidBody);
+    collector->m_defaultHandle_m_character = zero;
+    collector->m_defaultHandle_m_animationBoneIndex = -1;
     return collector;
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_ctor
@@ -204,15 +204,15 @@ void hkbClosestLocalFrameCollector::addFrame(const hkLocalFrame* frame, hkReal d
 
 // @f4 0x1419f7500
 namespace ns_hkbClosestLocalFrameCollector_setRigidBody {
-struct Object;
+struct hkbClosestLocalFrameCollector;
 
-struct Object
+struct hkbClosestLocalFrameCollector
 {
     int8_t pad0[88];
-    void* m58; // +0x58
-    void* m60; // +0x60
-    void* m68; // +0x68
-    int16_t m70; // +0x70
+    void* m_defaultHandle_m_frame; // +0x58
+    void* m_defaultHandle_m_rigidBody; // +0x60
+    void* m_defaultHandle_m_character; // +0x68
+    int16_t m_defaultHandle_m_animationBoneIndex; // +0x70
 };
 
 
@@ -251,39 +251,39 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbClosestLocalFrameCollector_setRigidBody(Object* apArg1, void* __restrict apArg2)
+void hkbClosestLocalFrameCollector_setRigidBody(hkbClosestLocalFrameCollector* apArg1, void* __restrict apArg2)
 {
-    apArg1->m58 = 0;
-    if ((&apArg1->m60)[0])
+    apArg1->m_defaultHandle_m_frame = 0;
+    if ((&apArg1->m_defaultHandle_m_rigidBody)[0])
     {
-        HkRemoveReference((apArg1->m60));
+        HkRemoveReference((apArg1->m_defaultHandle_m_rigidBody));
     }
-    apArg1->m60 = 0;
-    apArg1->m68 = 0;
-    apArg1->m70 = 0xffffu;
+    apArg1->m_defaultHandle_m_rigidBody = 0;
+    apArg1->m_defaultHandle_m_character = 0;
+    apArg1->m_defaultHandle_m_animationBoneIndex = 0xffffu;
     if (apArg2 != nullptr)
     {
         HkAddReference(apArg2);
     }
-    if ((&apArg1->m60)[0] != 0)
+    if ((&apArg1->m_defaultHandle_m_rigidBody)[0] != 0)
     {
-        HkRemoveReference(((&apArg1->m60)[0]));
+        HkRemoveReference(((&apArg1->m_defaultHandle_m_rigidBody)[0]));
     }
-    apArg1->m60 = apArg2;
+    apArg1->m_defaultHandle_m_rigidBody = apArg2;
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_setRigidBody
 
 // @f4 0x1419f75f0
 namespace ns_hkbClosestLocalFrameCollector_setCharacterAndBone {
-struct Object;
+struct hkbClosestLocalFrameCollector;
 
-struct Object
+struct hkbClosestLocalFrameCollector
 {
     uint8_t pad0[0x58];
-    void* m58; // +0x58
-    void* m60; // +0x60
-    void* m68; // +0x68
-    uint16_t m70; // +0x70
+    void* m_defaultHandle_m_frame; // +0x58
+    void* m_defaultHandle_m_rigidBody; // +0x60
+    void* m_defaultHandle_m_character; // +0x68
+    uint16_t m_defaultHandle_m_animationBoneIndex; // +0x70
 };
 
 
@@ -308,17 +308,17 @@ static inline void HkRemoveReference(void* __restrict p)
     }
 }
 
-void hkbClosestLocalFrameCollector_setCharacterAndBone(Object* apArg1, void* apArg2, unsigned short apArg3)
+void hkbClosestLocalFrameCollector_setCharacterAndBone(hkbClosestLocalFrameCollector* apArg1, void* apArg2, unsigned short apArg3)
 {
-    apArg1->m58 = 0;
-    if ((&apArg1->m60)[0] != 0)
+    apArg1->m_defaultHandle_m_frame = 0;
+    if ((&apArg1->m_defaultHandle_m_rigidBody)[0] != 0)
     {
-        HkRemoveReference((((&apArg1->m60)[0])));
+        HkRemoveReference((((&apArg1->m_defaultHandle_m_rigidBody)[0])));
     }
-    (&apArg1->m60)[0] = 0;
-    (&apArg1->m68)[0] = 0;
-    apArg1->m70 = apArg3;
-    apArg1->m68 = apArg2;
+    (&apArg1->m_defaultHandle_m_rigidBody)[0] = 0;
+    (&apArg1->m_defaultHandle_m_character)[0] = 0;
+    apArg1->m_defaultHandle_m_animationBoneIndex = apArg3;
+    apArg1->m_defaultHandle_m_character = apArg2;
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_setCharacterAndBone
 
@@ -341,36 +341,36 @@ void hkbClosestLocalFrameCollector_setMinimumDistance(hkbClosestLocalFrameCollec
 
 // @f4 0x1419f76a0
 namespace ns_hkbClosestLocalFrameCollector_setGroup {
-struct Object;
+struct hkbClosestLocalFrameCollector;
 
-struct Object
+struct hkbClosestLocalFrameCollector
 {
     uint8_t pad0[0x88];
-    void* m88; // +0x88
+    void* m_group; // +0x88
 };
 
 
-void hkbClosestLocalFrameCollector_setGroup(Object* apArg1, void* apArg2)
+void hkbClosestLocalFrameCollector_setGroup(hkbClosestLocalFrameCollector* apArg1, void* apArg2)
 {
-    apArg1->m88 = apArg2;
+    apArg1->m_group = apArg2;
 }
 }   // namespace ns_hkbClosestLocalFrameCollector_setGroup
 
 // @f4 0x1419f76b0
 namespace ns_hkLocalFrameCollector_ctor {
-struct Object;
+struct hkLocalFrameCollector;
 
-struct Object
+struct hkLocalFrameCollector
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkLocalFrameCollector_vftable[];
 
-Object* hkLocalFrameCollector_ctor(Object* apArg1)
+hkLocalFrameCollector* hkLocalFrameCollector_ctor(hkLocalFrameCollector* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkLocalFrameCollector_vftable;
     return apArg1;
 }

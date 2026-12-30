@@ -54,14 +54,14 @@ inline bool workshopBoundsValid() {
 struct BGSDecalManager;
 class BGSInventoryList;
 class BGSLocation;
-struct BGSMod__Template__Items;
+struct Items;
 class BGSSoundTagComponent;
 struct BGSTransform;
 struct BGSWaterCollisionManager__AutoWater;
 struct BSConnectPoint__Parent;
 class BSFixedStringCS;
 struct BSJobs__JobList;
-struct BSModelDB__HandleListHead;
+struct HandleListHead;
 struct BSModelDB__HandleListHead__HandleList;
 struct BSNavmeshMath__OrientedBoundingBox;
 struct BSPerformanceTimer;
@@ -175,7 +175,7 @@ struct PowerUtils__PowerGrid;
 struct QueuedPromoteLocationReferencesTask;
 struct ScrapHeap;
 class TESBoundObject;
-struct TESBoundObject__BOUND_DATA;
+struct BOUND_DATA;
 class TESFaction;
 class TESFileArray;
 class TESObjectCELL;
@@ -282,38 +282,38 @@ struct hknpSolverSumVelocity;
 struct hknpSolverVelocity;
 struct hknpSpaceSplitter;
 struct hknpThreadSafetyCheck;
-struct hknpThreadSafetyCheck__State;
+struct State;
 struct hknpWorld;
 struct hknpWorldSignals;
-struct hknpWorldSignals__BodyAddedSignal;
-struct hknpWorldSignals__BodyAttachToCompoundSignal;
-struct hknpWorldSignals__BodyBufferChangedSignal;
-struct hknpWorldSignals__BodyBufferFullSignal;
-struct hknpWorldSignals__BodyChangedSignal;
-struct hknpWorldSignals__BodyCreatedSignal;
-struct hknpWorldSignals__BodyDestroyedSignal;
-struct hknpWorldSignals__BodyDetachToCompoundSignal;
-struct hknpWorldSignals__BodyRemovedSignal;
-struct hknpWorldSignals__BodyShapeSetSignal;
-struct hknpWorldSignals__BodySwitchStaticDynamicSignal;
-struct hknpWorldSignals__ConstraintBufferChangedSignal;
-struct hknpWorldSignals__ConstraintBufferFullSignal;
-struct hknpWorldSignals__ConstraintCreatedSignal;
-struct hknpWorldSignals__ConstraintDestroyedSignal;
-struct hknpWorldSignals__ConstraintDisabledSignal;
-struct hknpWorldSignals__ConstraintEnabledSignal;
-struct hknpWorldSignals__ImmediateConstraintAddedSignal;
-struct hknpWorldSignals__MotionBufferChangedSignal;
-struct hknpWorldSignals__MotionBufferFullSignal;
-struct hknpWorldSignals__MotionCreatedSignal;
-struct hknpWorldSignals__MotionDestroyedSignal;
-struct hknpWorldSignals__PostCollideSignal;
-struct hknpWorldSignals__PostSolveSignal;
-struct hknpWorldSignals__PreCollideSignal;
-struct hknpWorldSignals__PreSolveSignal;
-struct hknpWorldSignals__StaticBodyMovedSignal;
-struct hknpWorldSignals__WorldDestroyedSignal;
-struct hknpWorldSignals__WorldShiftedSignal;
+struct BodyAddedSignal;
+struct BodyAttachToCompoundSignal;
+struct BodyBufferChangedSignal;
+struct BodyBufferFullSignal;
+struct BodyChangedSignal;
+struct BodyCreatedSignal;
+struct BodyDestroyedSignal;
+struct BodyDetachToCompoundSignal;
+struct BodyRemovedSignal;
+struct BodyShapeSetSignal;
+struct BodySwitchStaticDynamicSignal;
+struct ConstraintBufferChangedSignal;
+struct ConstraintBufferFullSignal;
+struct ConstraintCreatedSignal;
+struct ConstraintDestroyedSignal;
+struct ConstraintDisabledSignal;
+struct ConstraintEnabledSignal;
+struct ImmediateConstraintAddedSignal;
+struct MotionBufferChangedSignal;
+struct MotionBufferFullSignal;
+struct MotionCreatedSignal;
+struct MotionDestroyedSignal;
+struct PostCollideSignal;
+struct PostSolveSignal;
+struct PreCollideSignal;
+struct PreSolveSignal;
+struct StaticBodyMovedSignal;
+struct WorldDestroyedSignal;
+struct WorldShiftedSignal;
 
 struct BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_ {
     ExtraDataList *pPtr;
@@ -457,7 +457,7 @@ struct BSTArray_BGSMod__Template__Item___BSTArrayHeapAllocator_ {
     BSTArrayBase base_BSTArrayBase;
     uint8_t pad_14[4];
 };
-struct BGSMod__Template__Items {
+struct Items {
     uint8_t pad_0[8];
     BSTArray_BGSMod__Template__Item___BSTArrayHeapAllocator_ ItemA;
 };
@@ -469,7 +469,7 @@ class BGSSoundTagComponent {
 public:
     uint8_t pad_0[8];
 };
-struct BSModelDB__HandleListHead {
+struct HandleListHead {
     BSModelDB__HandleListHead__HandleList *pHead;
 };
 struct __declspec(align(16)) LocalNiTransform {
@@ -751,7 +751,7 @@ struct NiPointer_NiAVObject_ {
     NiAVObject *m_pObject;
 };
 struct LOADED_REF_DATA {
-    BSModelDB__HandleListHead HandleList;
+    HandleListHead HandleList;
     NiPointer_NiAVObject_ m_spData3D;
     TESWaterForm *pCurrentWaterType;
     float fRelevantWaterHeight;
@@ -843,7 +843,7 @@ struct PowerUtils__PowerGrid {
     float fLoad;
 };
 static_assert(sizeof(PowerUtils__PowerGrid) == 112, "size of PowerUtils__PowerGrid");
-struct TESBoundObject__BOUND_DATA {
+struct BOUND_DATA {
     NiNPShortPoint3 BoundMin;
     NiNPShortPoint3 BoundMax;
 };
@@ -856,9 +856,9 @@ public:
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
     uint8_t pad_1b[5];
-    TESBoundObject__BOUND_DATA BoundData;
+    BOUND_DATA BoundData;
     uint8_t pad_2c[4];
-    BGSMod__Template__Items ObjectTemplate;
+    Items ObjectTemplate;
     BGSPreviewTransform PreviewTransform;
     BGSSoundTagComponent SoundTagComponent;
 };
@@ -1248,123 +1248,123 @@ struct hknpConstraintManager {
     hkHandle_unsigned_int_2_hknpConstraintIdDiscriminant m_peakConstraintId;
     uint8_t pad_2c[4];
 };
-struct hknpWorldSignals__WorldDestroyedSignal {
+struct WorldDestroyedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__WorldShiftedSignal {
+struct WorldShiftedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__BodyBufferFullSignal {
+struct BodyBufferFullSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__BodyBufferChangedSignal {
+struct BodyBufferChangedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__BodyCreatedSignal {
+struct BodyCreatedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__BodyAddedSignal {
+struct BodyAddedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__BodyRemovedSignal {
+struct BodyRemovedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__BodyDestroyedSignal {
+struct BodyDestroyedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__MotionBufferFullSignal {
+struct MotionBufferFullSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__MotionBufferChangedSignal {
+struct MotionBufferChangedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__MotionCreatedSignal {
+struct MotionCreatedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__MotionDestroyedSignal {
+struct MotionDestroyedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__StaticBodyMovedSignal {
+struct StaticBodyMovedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__BodySwitchStaticDynamicSignal {
+struct BodySwitchStaticDynamicSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__BodyAttachToCompoundSignal {
+struct BodyAttachToCompoundSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__BodyDetachToCompoundSignal {
+struct BodyDetachToCompoundSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__BodyShapeSetSignal {
+struct BodyShapeSetSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__BodyChangedSignal {
+struct BodyChangedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__ConstraintBufferFullSignal {
+struct ConstraintBufferFullSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__ConstraintBufferChangedSignal {
+struct ConstraintBufferChangedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__ConstraintCreatedSignal {
+struct ConstraintCreatedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__ConstraintDestroyedSignal {
+struct ConstraintDestroyedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__ConstraintEnabledSignal {
+struct ConstraintEnabledSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__ConstraintDisabledSignal {
+struct ConstraintDisabledSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__ImmediateConstraintAddedSignal {
+struct ImmediateConstraintAddedSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__PreCollideSignal {
+struct PreCollideSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__PostCollideSignal {
+struct PostCollideSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__PreSolveSignal {
+struct PreSolveSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
-struct hknpWorldSignals__PostSolveSignal {
+struct PostSolveSignal {
     hkPtrAndInt_hkSlot_unsigned_int_3_ m_slots;
 };
 struct hknpWorldSignals {
-    hknpWorldSignals__WorldDestroyedSignal m_worldDestroyed;
-    hknpWorldSignals__WorldShiftedSignal m_worldShifted;
-    hknpWorldSignals__BodyBufferFullSignal m_bodyBufferFull;
-    hknpWorldSignals__BodyBufferChangedSignal m_bodyBufferChanged;
-    hknpWorldSignals__BodyCreatedSignal m_bodyCreated;
-    hknpWorldSignals__BodyAddedSignal m_bodyAdded;
-    hknpWorldSignals__BodyRemovedSignal m_bodyRemoved;
-    hknpWorldSignals__BodyDestroyedSignal m_bodyDestroyed;
-    hknpWorldSignals__MotionBufferFullSignal m_motionBufferFull;
-    hknpWorldSignals__MotionBufferChangedSignal m_motionBufferChanged;
-    hknpWorldSignals__MotionCreatedSignal m_motionCreated;
-    hknpWorldSignals__MotionDestroyedSignal m_motionDestroyed;
-    hknpWorldSignals__StaticBodyMovedSignal m_staticBodyMoved;
-    hknpWorldSignals__BodySwitchStaticDynamicSignal m_bodySwitchStaticDynamic;
-    hknpWorldSignals__BodyAttachToCompoundSignal m_bodyAttached;
-    hknpWorldSignals__BodyDetachToCompoundSignal m_bodyDetached;
-    hknpWorldSignals__BodyShapeSetSignal m_bodyShapeChanged;
-    hknpWorldSignals__BodyChangedSignal m_bodyChanged;
-    hknpWorldSignals__ConstraintBufferFullSignal m_constraintBufferFull;
-    hknpWorldSignals__ConstraintBufferChangedSignal m_constraintBufferChanged;
-    hknpWorldSignals__ConstraintCreatedSignal m_constraintCreated;
-    hknpWorldSignals__ConstraintDestroyedSignal m_constraintDestroyed;
-    hknpWorldSignals__ConstraintEnabledSignal m_constraintEnabled;
-    hknpWorldSignals__ConstraintDisabledSignal m_constraintDisabled;
-    hknpWorldSignals__ImmediateConstraintAddedSignal m_immediateConstraintAdded;
-    hknpWorldSignals__PreCollideSignal m_preCollide;
-    hknpWorldSignals__PostCollideSignal m_postCollide;
-    hknpWorldSignals__PreSolveSignal m_preSolve;
-    hknpWorldSignals__PostSolveSignal m_postSolve;
+    WorldDestroyedSignal m_worldDestroyed;
+    WorldShiftedSignal m_worldShifted;
+    BodyBufferFullSignal m_bodyBufferFull;
+    BodyBufferChangedSignal m_bodyBufferChanged;
+    BodyCreatedSignal m_bodyCreated;
+    BodyAddedSignal m_bodyAdded;
+    BodyRemovedSignal m_bodyRemoved;
+    BodyDestroyedSignal m_bodyDestroyed;
+    MotionBufferFullSignal m_motionBufferFull;
+    MotionBufferChangedSignal m_motionBufferChanged;
+    MotionCreatedSignal m_motionCreated;
+    MotionDestroyedSignal m_motionDestroyed;
+    StaticBodyMovedSignal m_staticBodyMoved;
+    BodySwitchStaticDynamicSignal m_bodySwitchStaticDynamic;
+    BodyAttachToCompoundSignal m_bodyAttached;
+    BodyDetachToCompoundSignal m_bodyDetached;
+    BodyShapeSetSignal m_bodyShapeChanged;
+    BodyChangedSignal m_bodyChanged;
+    ConstraintBufferFullSignal m_constraintBufferFull;
+    ConstraintBufferChangedSignal m_constraintBufferChanged;
+    ConstraintCreatedSignal m_constraintCreated;
+    ConstraintDestroyedSignal m_constraintDestroyed;
+    ConstraintEnabledSignal m_constraintEnabled;
+    ConstraintDisabledSignal m_constraintDisabled;
+    ImmediateConstraintAddedSignal m_immediateConstraintAdded;
+    PreCollideSignal m_preCollide;
+    PostCollideSignal m_postCollide;
+    PreSolveSignal m_preSolve;
+    PostSolveSignal m_postSolve;
 };
 struct hknpShapeManager {
     hkArray_hknpShapeManager__MutableShapeInfo___hkContainerHeapAllocator_ m_mutableShapeInfos;
@@ -1372,11 +1372,11 @@ struct hknpShapeManager {
     hkBool m_isAnyShapeMutated;
     uint8_t pad_21[7];
 };
-struct hknpThreadSafetyCheck__State {
+struct State {
     uint32_t bits_0x0;
 };
 struct hknpThreadSafetyCheck {
-    hknpThreadSafetyCheck__State m_state;
+    State m_state;
     uint8_t pad_4[4];
     hkCriticalSection m_criticalSection;
     hkBool m_enabled;

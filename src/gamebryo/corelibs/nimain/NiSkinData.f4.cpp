@@ -7,18 +7,18 @@
 #include <string.h>
 
 // @f4 0x141bcc810
-struct BinaryInput {
+struct NiBinaryStream {
     struct Methods {
         void* unknown[5];
-        size_t (*read)(BinaryInput*, void*, size_t);
+        size_t (*read)(NiBinaryStream*, void*, size_t);
     };
 
     const Methods* methods;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     template<class T>
     void Read(T& value) {
-        position += methods->read(this, &value, sizeof(value));
+        m_uiAbsoluteCurrentPos += methods->read(this, &value, sizeof(value));
     }
 };
 
@@ -29,7 +29,7 @@ struct NiStream {
     uint32_t userVersion;
     char sourceName[260];
     uint8_t objectState[0x8c];
-    BinaryInput* input;
+    NiBinaryStream* input;
     uint8_t loadState[0x148];
     uint32_t error;
 };

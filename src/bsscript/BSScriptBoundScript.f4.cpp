@@ -700,10 +700,10 @@ extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-struct Ref_BSScript_BoundScript_ctor {long count;Ref_BSScript_BoundScript_ctor(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
+struct BoundScript {long count;BoundScript(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
 struct Source {char fields[0x10];unsigned packed;char unknown[4];char entries;};
-struct Owner {Ref_BSScript_BoundScript_ctor* ref;void BSScript_BoundScript_Create(void*,unsigned,unsigned,void*);};
-void Owner::BSScript_BoundScript_Create(void* arg,unsigned value,unsigned n,void* entries){Context scope(0x16);Ref_BSScript_BoundScript_ctor* result=new(n) Ref_BSScript_BoundScript_ctor(arg,value,n,entries);Ref_BSScript_BoundScript_ctor* old=ref;if(result!=old){if(result)_InterlockedIncrement(&result->count);ref=result;if(old&&!_InterlockedDecrement(&old->count))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
+struct Owner {BoundScript* ref;void BSScript_BoundScript_Create(void*,unsigned,unsigned,void*);};
+void Owner::BSScript_BoundScript_Create(void* arg,unsigned value,unsigned n,void* entries){Context scope(0x16);BoundScript* result=new(n) BoundScript(arg,value,n,entries);BoundScript* old=ref;if(result!=old){if(result)_InterlockedIncrement(&result->count);ref=result;if(old&&!_InterlockedDecrement(&old->count))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
 }   // namespace ns_BSScript_BoundScript_Create_uint
 
 // @f4 0x1426fe820
@@ -863,10 +863,10 @@ extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-struct Ref_BSScript_BoundScript_ctor {long count;Ref_BSScript_BoundScript_ctor(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
+struct BoundScript {long count;BoundScript(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
 struct Source {char fields[0x10];unsigned packed;char unknown[4];char entries;};
-struct Owner {Ref_BSScript_BoundScript_ctor* ref;void BSScript_BoundScript_Copy(Source*);};
-void Owner::BSScript_BoundScript_Copy(Source* source){Context scope(0x16);unsigned n=source->packed>>3;Ref_BSScript_BoundScript_ctor* result=new(n) Ref_BSScript_BoundScript_ctor(&source->fields[8],(int)(source->packed<<29)>>29,n,n?&source->entries:0);Ref_BSScript_BoundScript_ctor* old=ref;if(result!=old){if(result)_InterlockedIncrement(&result->count);ref=result;if(old&&!_InterlockedDecrement(&old->count))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
+struct Owner {BoundScript* ref;void BSScript_BoundScript_Copy(Source*);};
+void Owner::BSScript_BoundScript_Copy(Source* source){Context scope(0x16);unsigned n=source->packed>>3;BoundScript* result=new(n) BoundScript(&source->fields[8],(int)(source->packed<<29)>>29,n,n?&source->entries:0);BoundScript* old=ref;if(result!=old){if(result)_InterlockedIncrement(&result->count);ref=result;if(old&&!_InterlockedDecrement(&old->count))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
 }   // namespace ns_BSScript_BoundScript_Copy
 
 // @f4 0x1426fee70

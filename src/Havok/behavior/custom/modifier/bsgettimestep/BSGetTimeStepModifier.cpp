@@ -6,9 +6,9 @@
 
 // @f4 0x141f67ad0
 namespace ns_BSGetTimeStepModifier_ctor {
-struct Object;
+struct BSGetTimeStepModifier;
 
-struct Object
+struct BSGetTimeStepModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
@@ -22,7 +22,7 @@ struct Object
 extern unsigned char BSGetTimeStepModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* BSGetTimeStepModifier_ctor(Object* apArg1)
+void* BSGetTimeStepModifier_ctor(BSGetTimeStepModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x6f);
     apArg1->m50 = 1;
@@ -58,23 +58,23 @@ struct HavokModifierBase
 
 // hkFinishLoadingFlag: Havok's finish-loading constructor tag (m_finishing is non-zero when an object loaded in place
 // is being finished).
-struct HavokFinishLoadingFlag
+struct hkFinishLoadedObjectFlag
 {
 	int m_finishing;  // 00
 };
 
 // The base constructor taking the finish-loading flag.
-void hkbNode_ctor_hkFinishLoadedObjectFlag(HavokModifierBase* a_modifier, HavokFinishLoadingFlag a_flag);
+void hkbNode_ctor_hkFinishLoadedObjectFlag(HavokModifierBase* a_modifier, hkFinishLoadedObjectFlag a_flag);
 
 // BSGetTimeStepModifier: the modifier with nothing of its own touched here.
-struct GetTimeStepModifier : HavokModifierBase
+struct BSGetTimeStepModifier : HavokModifierBase
 {
-	GetTimeStepModifier* BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag a_flag);
+	BSGetTimeStepModifier* BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag);
 };
 
 // The finish-loading constructor: builds the base, sets this class's flag bits, installs this class's vtable and, when
 // finishing, writes the node type.
-GetTimeStepModifier* GetTimeStepModifier::BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag a_flag)
+BSGetTimeStepModifier* BSGetTimeStepModifier::BSGetTimeStepModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag)
 {
 	hkbNode_ctor_hkFinishLoadedObjectFlag(this, a_flag);
 	m_flags |= 2;
@@ -146,18 +146,18 @@ void BSGetTimeStepModifier::update(float a, float b)
 
 // @f4 0x141f67bb0
 namespace ns_BSGetTimeStepModifier_ctor_2 {
-struct Object;
+struct BSGetTimeStepModifier;
 struct Arg1;
 
-struct Object
+struct BSGetTimeStepModifier
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned __int64 u30;
+	unsigned __int64 m_userData;
 	char pad38[0x18];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
-	unsigned int u58;
+	unsigned int m_timeStep;
 };
 
 struct Arg1
@@ -172,15 +172,15 @@ extern void* hkbModifier_vftable[];
 extern void* BSGetTimeStepModifier_vftable[];
 void hkbNode_ctor();
 
-Object* BSGetTimeStepModifier_ctor_2(Object* apThis, Arg1* apArg1)
+BSGetTimeStepModifier* BSGetTimeStepModifier_ctor_2(BSGetTimeStepModifier* apThis, Arg1* apArg1)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->u50 = (unsigned char)apArg1->u50;
+	apThis->m_enable = (unsigned char)apArg1->u50;
 	apThis->pVtable = BSGetTimeStepModifier_vftable;
 	unsigned int u582 = apArg1->u58;
-	apThis->u30 = apThis->u30 | 2;
-	apThis->u58 = u582;
+	apThis->m_userData = apThis->m_userData | 2;
+	apThis->m_timeStep = u582;
 	return apThis;
 }
 }   // namespace ns_BSGetTimeStepModifier_ctor_2

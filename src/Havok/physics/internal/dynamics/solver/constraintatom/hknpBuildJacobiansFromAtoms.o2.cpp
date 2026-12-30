@@ -208,7 +208,7 @@ struct hkpConstraintQueryIn : hkpConstraintQueryStepInfo {
   hkPadSpu<float> m_tau;
 };
 
-struct AngularLimitInfo {
+struct hkp1dAngularLimitInfo {
   hkVector4f axis;
   float minAngle, maxAngle, angle, tau;
 };
@@ -243,7 +243,7 @@ namespace NpJacobianBuilder {
 // src: PC_PDB_2019 0x1419d91f0
 hkResult bulidJacobianFromTwistLimitAtom(
     const hkpTwistLimitConstraintAtom &atom, const hkpConstraintQueryIn &in,
-    const hkRotationf &baseA, const hkRotationf &baseB, AngularLimitInfo &ali,
+    const hkRotationf &baseA, const hkRotationf &baseB, hkp1dAngularLimitInfo &ali,
     hkpConstraintQueryOut *out) {
 
   ali.axis = baseA.getColumn(atom.m_twistAxis);
@@ -304,7 +304,7 @@ struct hkpConstraintQueryIn : hkpConstraintQueryStepInfo {
   hkPadSpu<float> m_tau;
 };
 
-struct AngularLimitInfo {
+struct hkp1dAngularLimitInfo {
   hkVector4f axis;
   float minAngle, maxAngle, angle, tau;
 };
@@ -320,7 +320,7 @@ hkResult buildJacobianFromConeLimitAtom(const hkpConeLimitConstraintAtom &atom,
                                         const hkpConstraintQueryIn &in,
                                         const hkRotationf &baseA,
                                         const hkRotationf &baseB,
-                                        AngularLimitInfo &ali,
+                                        hkp1dAngularLimitInfo &ali,
                                         hkpConstraintQueryOut *out) {
 
   const hkVector4f &twistRef = baseA.getColumn(atom.m_twistAxisInA);

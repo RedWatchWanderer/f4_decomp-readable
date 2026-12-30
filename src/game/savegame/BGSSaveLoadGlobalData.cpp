@@ -342,12 +342,12 @@ namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile {
 
 struct SaveFile;
 
-struct LoadContext {
+struct BGSLoadGameBuffer {
     char pad00[0x28];
 };
-void BGSLoadGameBuffer_ctor(LoadContext* context);
-void BGSLoadGameBuffer_dtor(LoadContext* context);
-void BGSLoadGameBuffer_Load(LoadContext* context, SaveFile* file);
+void BGSLoadGameBuffer_ctor(BGSLoadGameBuffer* context);
+void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* context);
+void BGSLoadGameBuffer_Load(BGSLoadGameBuffer* context, SaveFile* file);
 
 struct LoadStream {
     char pad00[0x38];
@@ -355,7 +355,7 @@ struct LoadStream {
 void LoadStorageWrapper_ctor(LoadStream* stream, SaveFile* file);
 void BSStorage_dtor(LoadStream* stream);
 
-void BGSSaveLoadGlobalData_LoadGlobalData_BGSLoadGameBuffer(uint32_t type, LoadContext* context);
+void BGSSaveLoadGlobalData_LoadGlobalData_BGSLoadGameBuffer(uint32_t type, BGSLoadGameBuffer* context);
 void LoadGameDataFromFileFunction(SaveFile* file, void* value, uint32_t size);
 uint32_t BGSSaveLoadFile_GetFilePosition(SaveFile* file);
 void BGSSaveLoadFile_SeekSet(SaveFile* file, uint32_t offset);
@@ -388,7 +388,7 @@ static inline void LoadSizedData(uint32_t type, SaveFile* file)
 void BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile(SaveFile* file, uint32_t count)
 {
     for (uint32_t i = 0; i < count; ++i) {
-        LoadContext context;
+        BGSLoadGameBuffer context;
         BGSLoadGameBuffer_ctor(&context);
         uint32_t type = 0;
         LoadGameDataFromFileFunction(file, &type, 4);
@@ -654,22 +654,22 @@ void BGSSaveLoadGlobalData_InitGlobalDataRange(uint32_t first, uint32_t last)
 namespace ns_BGSSaveLoadGlobalData_InitGlobalData {
 // Runs the step for one system id with a work context; returns false for ids with no step, reporting unknown ids.
 
-struct StepContext {
+struct BGSLoadGameBuffer {
     char pad00[0x30];
 };
-void BGSLoadGameBuffer_ctor(StepContext* context);
-void BGSLoadGameBuffer_dtor(StepContext* context);
+void BGSLoadGameBuffer_ctor(BGSLoadGameBuffer* context);
+void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* context);
 
-void TES_FinishLoadGame(void* system, StepContext* context);
-void CombatManager_FinishLoadGame(void* system, StepContext* context);
-void UISaveLoadStaticData_FinishLoadGame(StepContext* context);
+void TES_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
+void CombatManager_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
+void UISaveLoadStaticData_FinishLoadGame(BGSLoadGameBuffer* context);
 void BGSCreatedObjectManager_PerformQueuedDeletes(void* system);
 void* Sky_GetInstance();
-void Sky_FinishLoadGame(void* system, StepContext* context);
+void Sky_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
 void AnimationObjects_FinishLoadGame(void* system);
-void PlayerControls_FinishLoadGame(void* system, StepContext* context);
-void MenuTopicManager_FinishLoadGame(void* system, StepContext* context);
-void ProcessLists_FinishLoadTempEffects(void* system, StepContext* context);
+void PlayerControls_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
+void MenuTopicManager_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
+void ProcessLists_FinishLoadTempEffects(void* system, BGSLoadGameBuffer* context);
 void SaveGameWarning_char(const char* format, ...);
 
 extern void* tes_2;
@@ -682,12 +682,12 @@ extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern "C" const char str_Unknown_global_data_type_u_in_InitGlobal[];
 
 // Steps 1001 and 1003-1007 do no work in this build.
-static inline void SkipStep(StepContext*, int) {}
+static inline void SkipStep(BGSLoadGameBuffer*, int) {}
 
-void ProcessLists_InitLoadGame(void* system, StepContext* context);
-void ActorCause_InitLoadActorCausesList(StepContext* context);
+void ProcessLists_InitLoadGame(void* system, BGSLoadGameBuffer* context);
+void ActorCause_InitLoadActorCausesList(BGSLoadGameBuffer* context);
 
-bool BGSSaveLoadGlobalData_InitGlobalData(uint32_t id, StepContext* context)
+bool BGSSaveLoadGlobalData_InitGlobalData(uint32_t id, BGSLoadGameBuffer* context)
 {
     switch (id) {
     case 100:
@@ -806,22 +806,22 @@ void BGSSaveLoadGlobalData_FinishLoadGlobalDataRange(uint32_t first, uint32_t la
 namespace ns_BGSSaveLoadGlobalData_FinishLoadGlobalData {
 // Runs the step for one system id with a work context; returns false for ids with no step, reporting unknown ids.
 
-struct StepContext {
+struct BGSLoadGameBuffer {
     char pad00[0x30];
 };
-void BGSLoadGameBuffer_ctor(StepContext* context);
-void BGSLoadGameBuffer_dtor(StepContext* context);
+void BGSLoadGameBuffer_ctor(BGSLoadGameBuffer* context);
+void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* context);
 
-void TES_FinishLoadGame(void* system, StepContext* context);
-void CombatManager_FinishLoadGame(void* system, StepContext* context);
-void UISaveLoadStaticData_FinishLoadGame(StepContext* context);
+void TES_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
+void CombatManager_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
+void UISaveLoadStaticData_FinishLoadGame(BGSLoadGameBuffer* context);
 void BGSCreatedObjectManager_PerformQueuedDeletes(void* system);
 void* Sky_GetInstance();
-void Sky_FinishLoadGame(void* system, StepContext* context);
+void Sky_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
 void AnimationObjects_FinishLoadGame(void* system);
-void PlayerControls_FinishLoadGame(void* system, StepContext* context);
-void MenuTopicManager_FinishLoadGame(void* system, StepContext* context);
-void ProcessLists_FinishLoadTempEffects(void* system, StepContext* context);
+void PlayerControls_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
+void MenuTopicManager_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
+void ProcessLists_FinishLoadTempEffects(void* system, BGSLoadGameBuffer* context);
 void SaveGameWarning_char(const char* format, ...);
 
 extern void* tes_2;
@@ -834,9 +834,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern "C" const char str_Unknown_global_data_type_u_in_FinishLoad[];
 
 // Steps 1001-1007 do no work in this build.
-static inline void SkipStep(StepContext*, int) {}
+static inline void SkipStep(BGSLoadGameBuffer*, int) {}
 
-bool BGSSaveLoadGlobalData_FinishLoadGlobalData(uint32_t id, StepContext* context)
+bool BGSSaveLoadGlobalData_FinishLoadGlobalData(uint32_t id, BGSLoadGameBuffer* context)
 {
     switch (id) {
     case 2:
@@ -1966,14 +1966,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int AddToGlobalsMapFunctor_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_AddToGlobalsMapFunctor(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_AddToGlobalsMapFunctor(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && AddToGlobalsMapFunctor_operator_call(context, item) == 0) {

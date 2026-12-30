@@ -313,7 +313,7 @@ void NiPSysCollider_SaveBinary(Collider* self, ColContext* ctx)
 
 // @f4 0x141c81020
 namespace ns_NiPSysCollider_Resolve {
-struct Object
+struct NiPSysCollider
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -361,12 +361,12 @@ struct Object
 struct Container
 {
     uint8_t unknown000[0x38];
-    Object* object;
+    NiPSysCollider* object;
 };
 
 void* NiPSysCollider_Resolve(Container* container, double first, double second, double third, uint16_t value, void* pointer)
 {
-    Object* object = container->object;
+    NiPSysCollider* object = container->object;
     if (object != nullptr)
     {
         void* result = object->unknown140(first, second, third, value, pointer);
@@ -379,7 +379,7 @@ void* NiPSysCollider_Resolve(Container* container, double first, double second, 
 
 // @f4 0x141c81060
 namespace ns_NiPSysCollider_Update {
-struct Vec3 { float x, y, z; };
+struct NiPoint3 { float x, y, z; };
 
 struct Body { char pad[0x20]; void* shapeKey; };
 
@@ -429,10 +429,10 @@ struct Listener {
     virtual void d42();
     virtual void d43();
     virtual void d44();
-    virtual void Notify(Body* body, float f, uint16_t idx, void* shapeKey, Vec3* out, void* extra);
+    virtual void Notify(Body* body, float f, uint16_t idx, void* shapeKey, NiPoint3* out, void* extra);
 };
 
-struct Handler {
+struct NiPSysData {
     virtual void d0();
     virtual void d1();
     virtual void d2();
@@ -488,10 +488,10 @@ struct NiPSysCollider {
     float radius;
     Body* body;
 
-    void Update(void* unused, Handler* handler, uint16_t idx, Vec3* out, void* unused2, void* extra);
+    void Update(void* unused, NiPSysData* handler, uint16_t idx, NiPoint3* out, void* unused2, void* extra);
 };
 
-void NiPSysCollider::Update(void* unused, Handler* handler, uint16_t idx, Vec3* out, void* unused2, void* extra)
+void NiPSysCollider::Update(void* unused, NiPSysData* handler, uint16_t idx, NiPoint3* out, void* unused2, void* extra)
 {
     out[idx].x = pos[0];
     out[idx].y = pos[1];
@@ -731,14 +731,14 @@ NiPSysCollider::NiPSysCollider() throw()
 
 // @f4 0x141c813c0
 namespace ns_NiPSysCollider_scalar_deleting_dtor {
-struct Object;
+struct NiPSysCollider;
 struct Object2;
 
-struct Object
+struct NiPSysCollider
 {
     void* m0; // +0x0
     uint8_t pad8[0x30];
-    Object2* m38; // +0x38
+    Object2* m_spNext; // +0x38
 };
 
 struct Object2
@@ -756,12 +756,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* NiPSysCollider_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiPSysCollider_scalar_deleting_dtor(NiPSysCollider* apArg1, int apArg2)
 {
-    if (apArg1->m38 != 0)
+    if (apArg1->m_spNext != 0)
     {
-        Object2* value = apArg1->m38;
-        if (_InterlockedDecrement((long*)&apArg1->m38->m8) == 0)
+        Object2* value = apArg1->m_spNext;
+        if (_InterlockedDecrement((long*)&apArg1->m_spNext->m8) == 0)
         {
             value->vf1(apArg2);
         }

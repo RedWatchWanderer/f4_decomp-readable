@@ -1518,7 +1518,7 @@ namespace ns_VATS_SetProjectileLaunchData {
 // Partial engine declarations. Field names and inline operations outside
 // the PDB layouts are inferred from the access patterns in the launch path.
 class TESObjectWEAP;
-struct WeaponFiringData
+struct RangedData
 {
     unsigned char pad000[0x2c];
     unsigned char ucNumProjectiles;    // 0x2c
@@ -1531,7 +1531,7 @@ public:
     virtual void Release(uint32_t auiFlags);
     uint32_t uiRefCount;    // 0x8
     unsigned char pad00c[0x8c];
-    WeaponFiringData* pFiringData;   // 0x98
+    RangedData* pFiringData;   // 0x98
     unsigned char pad0a0[0x70];
     uint32_t uiWeaponFlags;    // 0x110
 };
@@ -1811,12 +1811,12 @@ class TESObjectWEAP : public TESForm
 {
 public:
     unsigned char pad020[0x210];
-    WeaponFiringData* pFiringData;  // 0x230
+    RangedData* pFiringData;  // 0x230
     unsigned char pad238[0x70];
     uint32_t uiWeaponFlags;    // 0x2a8
     unsigned char GetNumProjectiles(const TBO_InstanceData* info) const
     {
-        const WeaponFiringData* data;
+        const RangedData* data;
         unsigned char count = TESObjectWEAP_ucDefaultNumProjectiles;
         if (info && (data = info->pFiringData) != 0)
             count = data->ucNumProjectiles;

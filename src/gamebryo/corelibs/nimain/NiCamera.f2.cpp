@@ -198,9 +198,9 @@ struct CameraRow {
     }
 };
 
-struct CameraSphere {
-    CameraPoint center;
-    float radius;
+struct NiBound {
+    CameraPoint m_kCenter;
+    float m_fRadius;
 };
 
 struct CameraProjection {
@@ -213,11 +213,11 @@ struct CameraProjection {
     bool orthographic;
 };
 
-void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const CameraSphere& bound,
+void NiCamera_ScreenSpaceBoundBound(const CameraProjection& camera, const NiBound& bound,
                    CameraPoint& lower, CameraPoint& upper, float tolerance)
 {
-    const float radius = bound.radius;
-    const CameraPoint center = bound.center;
+    const float radius = bound.m_fRadius;
+    const CameraPoint center = bound.m_kCenter;
     const CameraPoint delta = center - camera.translation;
     const float nearDepth = camera.nearDepth;
     const float reciprocal = 1.0f / (camera.farDepth - nearDepth);

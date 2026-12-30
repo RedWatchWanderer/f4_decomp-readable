@@ -76,25 +76,25 @@ hkcdDynamicAabbTree::hkcdDynamicAabbTree() throw()
 
 // @f4 0x141f350b0
 namespace ns_hkcdDynamicAabbTree_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkcdDynamicAabbTree;
 
-struct Object
+struct hkcdDynamicAabbTree
 {
     void* m0; // +0x0
     uint8_t pad8[0x2];
     unsigned short ma; // +0xa
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    unsigned char m_shouldDeleteTree; // +0x10
 };
 
 extern unsigned char hkcdDynamicAabbTree_vftable[];
 
-Object* hkcdDynamicAabbTree_ctor(Object* apArg1, int apArg2)
+hkcdDynamicAabbTree* hkcdDynamicAabbTree_ctor(hkcdDynamicAabbTree* apArg1, int apArg2)
 {
     apArg1->m0 = hkcdDynamicAabbTree_vftable;
     if (apArg2 != 0)
     {
-        apArg1->m10 = (apArg1->ma != 0);
+        apArg1->m_shouldDeleteTree = (apArg1->ma != 0);
     }
     return apArg1;
 }
@@ -102,29 +102,29 @@ Object* hkcdDynamicAabbTree_ctor(Object* apArg1, int apArg2)
 
 // @f4 0x141f350e0
 namespace ns_hkcdDynamicAabbTree_dtor {
-struct Object;
+struct hkcdDynamicAabbTree;
 
-struct Object
+struct hkcdDynamicAabbTree
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_shouldDeleteTree; // +0x10
     uint8_t pad11[0x7];
-    void* m18; // +0x18
+    void* m_treePtr; // +0x18
 };
 
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkcdDynamicAabbTree_vftable[];
 void hkcdDynamicTree_DefaultTree48Storage_scalar_deleting_dtor(void*, int);
 
-void* hkcdDynamicAabbTree_dtor(Object* apArg1)
+void* hkcdDynamicAabbTree_dtor(hkcdDynamicAabbTree* apArg1)
 {
     apArg1->m0 = hkcdDynamicAabbTree_vftable;
-    if (apArg1->m18 != 0)
+    if (apArg1->m_treePtr != 0)
     {
-        if (apArg1->m10 != 0)
+        if (apArg1->m_shouldDeleteTree != 0)
         {
-            hkcdDynamicTree_DefaultTree48Storage_scalar_deleting_dtor(apArg1->m18, 1);
+            hkcdDynamicTree_DefaultTree48Storage_scalar_deleting_dtor(apArg1->m_treePtr, 1);
         }
     }
     apArg1->m0 = hkBaseObject_vftable;
@@ -465,16 +465,16 @@ struct Inner {
     uint32_t unk20;
 };
 
-struct Outer {
+struct hkcdDynamicAabbTree {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    Inner* inner;
+    Inner* m_treePtr;
 };
 
-void hkcdDynamicAabbTree_clear(Outer* outer)
+void hkcdDynamicAabbTree_clear(hkcdDynamicAabbTree* outer)
 {
-    Inner* inner = outer->inner;
+    Inner* inner = outer->m_treePtr;
     int32_t count = inner->count;
     inner->size = 0;
     if (count >= 0)
@@ -511,15 +511,15 @@ namespace hkcdDynamicTree { class DefaultTree48Storage; }
 template <typename T>
 hkResult hkcdAabbTree_queryAabbHits(const void*, const hkAabb&, hkArray<unsigned int, hkContainerTempAllocator>&);
 
-struct Source
+struct hkcdDynamicAabbTree
 {
     char unk00[0x18];
-    const void* tree;
+    const void* m_treePtr;
 };
 
-void* hkcdDynamicAabbTree_queryAabb(Source* src, void* out, hkArray<unsigned int, hkContainerTempAllocator>& arr)
+void* hkcdDynamicAabbTree_queryAabb(hkcdDynamicAabbTree* src, void* out, hkArray<unsigned int, hkContainerTempAllocator>& arr)
 {
-    const void* tree = src->tree;
+    const void* tree = src->m_treePtr;
     if (!tree)
     {
         *(int*)out = 1;
@@ -1991,23 +1991,23 @@ namespace ns_hkDeallocateStack_DefaultTree48Storage {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_DefaultTree48Storage(void* ptr, int n) {
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -2814,7 +2814,7 @@ int SphereCastW::processChildren<hkcdDynamicTree::DefaultTree48Storage, NodeCont
 // @f4 0x141f388a0
 namespace ns_hkcdDynamicTree_Tree_processLeaf_WrappedAabbQuery {
 
-struct LeafQuery
+struct AabbCollector
 {
     virtual void Reserved0();
     virtual int processLeaf(uint32_t leafData, const hkAabb& aabb);
@@ -2837,7 +2837,7 @@ struct NodeContext
 
 struct WrappedAabbQuery
 {
-    LeafQuery* m_query;
+    AabbCollector* m_query;
 
     int processLeaf(const NodeContext& leaf) { return m_query->processLeaf(leaf.m_node->getLeafData(), leaf.m_aabb); }
 };
@@ -3033,24 +3033,24 @@ void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::processLeaf(
 
 // @f4 0x141f38a40
 namespace ns_hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdDynamicTree {
-struct Holder {
+struct RaycastCollector {
     virtual void unk00() = 0;
     virtual uint32_t unk08(uint32_t arg, void* source, __m128* w) = 0;
 };
 
 struct Inner {
-    Holder* holder;
+    RaycastCollector* holder;
     uint32_t flags;
 };
 
-struct BSub {
+struct CodecRawUint {
     uint8_t unk00[0x28];
     uint32_t value;
 };
 
 struct BStruct {
     uint8_t unk00[0x20];
-    BSub* unk20;
+    CodecRawUint* unk20;
 };
 
 struct Outer {
@@ -3063,8 +3063,8 @@ void hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdDynamicTree(Outer* outer, BS
 {
     __m128 vec = outer->vec;
     Inner* inner = outer->inner;
-    BSub* sub = source->unk20;
-    Holder* holder = inner->holder;
+    CodecRawUint* sub = source->unk20;
+    RaycastCollector* holder = inner->holder;
     __m128 w = _mm_shuffle_ps(vec, vec, 0xff);
     uint32_t value = sub->value;
     uint32_t result = holder->unk08(value, source, &w);
@@ -3253,7 +3253,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTramp
 
 // @f4 0x141f38b80
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_DefaultTree48Storage_RayCastWrapper {
-struct Object
+struct RaycastCollector
 {
     virtual void unk00() = 0;
     virtual uint32_t calculate(int value, void* context, __m128& out) = 0;
@@ -3261,7 +3261,7 @@ struct Object
 
 struct Holder
 {
-    Object* object;
+    RaycastCollector* object;
     uint32_t flags;
     uint32_t unk0c;
 };
@@ -3299,7 +3299,7 @@ void hkcdTreeQueries_UnaryTrampoline_processLeaf_RayCastWrapper(void* unused1, v
     Holder* holder = wrapper->holder;
     __m128 original = wrapper->vec;
     uint64_t valueHolderAddress = context->valueHolderAddress;
-    Object* object = holder->object;
+    RaycastCollector* object = holder->object;
 
     __m128 out = _mm_shuffle_ps(original, original, 0xff);
     int value = ((ValueHolder*)valueHolderAddress)->value;
@@ -3315,7 +3315,7 @@ void hkcdTreeQueries_UnaryTrampoline_processLeaf_RayCastWrapper(void* unused1, v
 
 // @f4 0x141f38be0
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_DefaultTree48Storage_SphereCastWrapper {
-struct Object
+struct RaycastCollector
 {
     virtual void unk00() = 0;
     virtual uint32_t unk08(int value, void* context, __m128& out) = 0;
@@ -3323,7 +3323,7 @@ struct Object
 
 struct Holder
 {
-    Object* object;
+    RaycastCollector* object;
     uint32_t flags;
     uint32_t unk0c;
 };
@@ -3361,7 +3361,7 @@ void hkcdTreeQueries_UnaryTrampoline_processLeaf_SphereCastWrapper(void* unused1
     Holder* holder = wrapper->holder;
     __m128 original = wrapper->vec;
     uint64_t valueHolderAddress = context->valueHolderAddress;
-    Object* object = holder->object;
+    RaycastCollector* object = holder->object;
 
     __m128 out = _mm_shuffle_ps(original, original, 0xff);
     int value = ((ValueHolder*)valueHolderAddress)->value;
@@ -3377,23 +3377,23 @@ void hkcdTreeQueries_UnaryTrampoline_processLeaf_SphereCastWrapper(void* unused1
 
 // @f4 0x141f38c40
 namespace ns_hkcdTreeQueries_AllPairsWrapper_processLeaves_DefaultTree48Storage {
-struct InnerContext {
+struct CodecRawUint {
     uint8_t unknown000[0x28];
     uint32_t unknown028;
 };
 
 struct Context {
     uint8_t unknown000[0x20];
-    InnerContext* unknown020;
+    CodecRawUint* unknown020;
 };
 
-struct Target {
+struct AllPairsCollector {
     virtual void unknown000();
     virtual void unknown008(uint32_t firstValue, Context* context, uint32_t secondValue, Context* source);
 };
 
 struct Holder {
-    Target* unknown000;
+    AllPairsCollector* unknown000;
 };
 
 struct Wrapper {
@@ -3403,9 +3403,9 @@ struct Wrapper {
 void hkcdTreeQueries_AllPairsWrapper_processLeaves_DefaultTree48Storage(Wrapper* wrapper, Context* context, Context* source)
 {
     Holder* holder = wrapper->unknown000;
-    InnerContext* inner = context->unknown020;
-    Target* target = holder->unknown000;
-    InnerContext* sourceInner = source->unknown020;
+    CodecRawUint* inner = context->unknown020;
+    AllPairsCollector* target = holder->unknown000;
+    CodecRawUint* sourceInner = source->unknown020;
     uint32_t firstValue = inner->unknown028;
     target->unknown008(firstValue, context, sourceInner->unknown028, source);
 }
@@ -6824,7 +6824,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_DefaultTree48Storage {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -6833,7 +6833,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_DefaultTree48Storage(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_DefaultTree48Storage(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -7485,39 +7485,39 @@ namespace ns_WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLea
 struct State;
 struct Source;
 
-struct Object {
+struct RaycastCollector {
     virtual void unk00();
     virtual uint32_t unk08(uint32_t value, Source* source, __m128* output);
 };
 
 struct State {
-    Object* object;
+    RaycastCollector* object;
     uint32_t flags;
 };
 
-struct SubObject {
+struct CodecRawUint {
     uint8_t unk00[0x28];
     uint32_t value;
 };
 
 struct Source {
     uint8_t unk00[0x20];
-    SubObject* subObject;
+    CodecRawUint* subObject;
 };
 
-struct Data {
+struct hkcdRay {
     uint8_t unk00[0x10];
     __m128 vector;
 };
 
-uint32_t WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(State* state, Source* source, Data* data)
+uint32_t WrappedRaycastQuery_hkcdDynamicTree_DefaultTree48Storage_processLeaf(State* state, Source* source, hkcdRay* data)
 {
     __m128 original = data->vector;
     __m128 broadcast = _mm_shuffle_ps(original, original, 0xff);
     __m128 output;
     _mm_store_ps(reinterpret_cast<float*>(&output), broadcast);
 
-    Object* object = state->object;
+    RaycastCollector* object = state->object;
     uint32_t result = object->unk08(source->subObject->value, source, &output);
     state->flags |= result;
 

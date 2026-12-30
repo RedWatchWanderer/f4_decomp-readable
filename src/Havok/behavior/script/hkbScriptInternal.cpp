@@ -90,7 +90,7 @@ struct HksObject
     uint64_t value;
 };
 
-struct LuaState
+struct lua_State
 {
     uint8_t unk00[0x48];
     HksObject* stack;
@@ -98,7 +98,7 @@ struct LuaState
     HksObject global;
 };
 
-struct LuaDebug
+struct lua_Debug
 {
     uint8_t unk00[0x20];
     const char* source;
@@ -107,29 +107,29 @@ struct LuaDebug
     uint8_t unk3c[0x214];
 };
 
-struct StringPtr
+struct hkStringPtr
 {
-    void* data;
+    void* m_stringAndFlag;
 };
 
-struct FileInfo
+struct LuaFileInfo
 {
-    StringPtr file;
-    int line;
+    hkStringPtr m_fileName;
+    int m_lineNumber;
 };
 
-LuaState* hkbLuaBase_convertToLuaState(void* vL);
-void hkbInternal_hksi_lua_pushlstring(LuaState* state, const char* text, uint64_t length);
-HksObject hkbInternal_hks_obj_getfield(LuaState* state, HksObject object, HksObject key);
-int hkbInternal_lua_getinfo(LuaState* state, const int32_t& level, LuaDebug* debug);
-void hkStringPtr_operator_assign_char(StringPtr* destination, const char* source);
+lua_State* hkbLuaBase_convertToLuaState(void* vL);
+void hkbInternal_hksi_lua_pushlstring(lua_State* state, const char* text, uint64_t length);
+HksObject hkbInternal_hks_obj_getfield(lua_State* state, HksObject object, HksObject key);
+int hkbInternal_lua_getinfo(lua_State* state, const int32_t& level, lua_Debug* debug);
+void hkStringPtr_operator_assign_char(hkStringPtr* destination, const char* source);
 
 extern int32_t str_S_2;
 
 // src: PC_PDB_2019 0x141a02b90
-int hkbLuaBase_getFileInfoFromFunction(void* vL, const char* functionName, FileInfo* result)
+int hkbLuaBase_getFileInfoFromFunction(void* vL, const char* functionName, LuaFileInfo* result)
 {
-    LuaState* state = hkbLuaBase_convertToLuaState(vL);
+    lua_State* state = hkbLuaBase_convertToLuaState(vL);
     HksObject global = state->global;
 
     if (functionName == 0)
@@ -150,13 +150,13 @@ int hkbLuaBase_getFileInfoFromFunction(void* vL, const char* functionName, FileI
     stack = state->stack;
     stack[-1] = field;
 
-    LuaDebug debug;
+    lua_Debug debug;
     state->stack = stack;
     int status = hkbInternal_lua_getinfo(state, str_S_2, &debug);
     if (status != 0)
     {
-        hkStringPtr_operator_assign_char(&result->file, debug.source);
-        result->line = debug.line;
+        hkStringPtr_operator_assign_char(&result->m_fileName, debug.source);
+        result->m_lineNumber = debug.line;
     }
     return status;
 }
@@ -552,25 +552,25 @@ extern void hkbInternal_hks_defaultAllocator();
 extern uint8_t hkbInternal_hks_defaultOutOfMemory;
 extern uint8_t hkbInternal_hks_defaultLowWarn;
 
-struct InitObject
+struct HksFixedHeapSettings
 {
-    uint64_t unk00;
-    void* unk08;
-    uint64_t unk10;
-    void* unk18;
-    uint32_t unk20;
+    uint64_t m_size;
+    void* m_allocator;
+    uint64_t m_userdata;
+    void* m_outofmemory;
+    uint32_t m_lowMemoryWarningPercent;
     uint32_t unk24;
-    void* unk28;
+    void* m_lowMemoryWarn;
 };
 
-InitObject* hkbInternal_HksFixedHeapSettings_ctor(InitObject* object)
+HksFixedHeapSettings* hkbInternal_HksFixedHeapSettings_ctor(HksFixedHeapSettings* object)
 {
-    object->unk00 = 0x200000;
-    object->unk10 = 0;
-    object->unk08 = (void*)&hkbInternal_hks_defaultAllocator;
-    object->unk20 = 0x64;
-    object->unk18 = &hkbInternal_hks_defaultOutOfMemory;
-    object->unk28 = &hkbInternal_hks_defaultLowWarn;
+    object->m_size = 0x200000;
+    object->m_userdata = 0;
+    object->m_allocator = (void*)&hkbInternal_hks_defaultAllocator;
+    object->m_lowMemoryWarningPercent = 0x64;
+    object->m_outofmemory = &hkbInternal_hks_defaultOutOfMemory;
+    object->m_lowMemoryWarn = &hkbInternal_hks_defaultLowWarn;
     return object;
 }
 }   // namespace ns_hkbInternal_HksFixedHeapSettings_ctor
@@ -775,9 +775,9 @@ void* hkbInternal_hks_fixedheapallocator(State* state, void* tag, uint64_t oldVa
 
 // @f4 0x141a03140
 namespace ns_hkbInternal_hks_HksGcWeights_initialize {
-struct Object;
+struct HksGcWeights;
 
-struct Object
+struct HksGcWeights
 {
     int m0; // +0x0
     int m4; // +0x4
@@ -794,7 +794,7 @@ struct Object
 };
 
 
-void hkbInternal_hks_HksGcWeights_initialize(Object* apArg1)
+void hkbInternal_hks_HksGcWeights_initialize(HksGcWeights* apArg1)
 {
     apArg1->m0 = 0x3c;
     apArg1->m4 = 0x54;
@@ -846,18 +846,18 @@ namespace hkbInternal
 namespace ns_hkbInternal_lua_close {
 struct Container;
 
-struct Inner;
+struct HksGlobal;
 
-struct Object
+struct lua_State
 {
     uint64_t unk00;
     uint64_t unk08;
-    Inner* inner;
+    HksGlobal* inner;
 };
 
-struct Inner
+struct HksGlobal
 {
-    void (*unk00)(void* arg, Inner* self, int code, int flags);
+    void (*unk00)(void* arg, HksGlobal* self, int code, int flags);
     void* unk08;
     uint8_t unk10[0x48];
     uint8_t unk58;
@@ -871,14 +871,14 @@ struct Inner
     int32_t unk590;
 };
 
-void hkbInternal_hksi_hks_dumpstats(Object* object);
+void hkbInternal_hksi_hks_dumpstats(lua_State* object);
 void hkbInternal_LuaPlus_LuaObject_Reset(void* item);
 void hkbInternal_hks_GarbageCollector_shutdown(void* part);
-void hkbInternal_hks_MemoryManager_release(Inner* inner, void* data, uint64_t flags, int count);
-void hkbInternal_hks_StringTable_shutdown(void* part, Object* object);
+void hkbInternal_hks_MemoryManager_release(HksGlobal* inner, void* data, uint64_t flags, int count);
+void hkbInternal_hks_StringTable_shutdown(void* part, lua_State* object);
 void hkbInternal_hks_MemoryManager_shutdown(Container*);
 
-void hkbInternal_lua_close(Object* object)
+void hkbInternal_lua_close(lua_State* object)
 {
     object->inner->unk590 = -1;
     hkbInternal_hksi_hks_dumpstats(object);
@@ -894,11 +894,11 @@ void hkbInternal_lua_close(Object* object)
 
     hkbInternal_hks_MemoryManager_release(object->inner, object->inner->unk1d8, (uint64_t)object->inner->unk1e2 << 3, 0x13);
 
-    Inner* inner = object->inner;
+    HksGlobal* inner = object->inner;
     hkbInternal_hks_StringTable_shutdown(&inner->unk1a8, object);
 
     void* arg = inner->unk08;
-    void (*callback)(void*, Inner*, int, int) = inner->unk00;
+    void (*callback)(void*, HksGlobal*, int, int) = inner->unk00;
     hkbInternal_hks_MemoryManager_shutdown(reinterpret_cast<Container*>(inner));
     return callback(arg, inner, 0x5a8, 0);
 }
@@ -1711,12 +1711,12 @@ namespace hkbInternal
 
 // @f4 0x141a03820
 namespace ns_hkbInternal_hksi_lua_cpcall {
-struct StampEntry {
+struct HksObject {
     uint32_t kind;
     void* object;
 };
 
-struct OwnerData {
+struct lua_State {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1726,17 +1726,17 @@ struct OwnerData {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    StampEntry* entry;
+    HksObject* entry;
 };
 
 void hkbInternal_hksi_hks_pushcclosure(void* self, void* arg, void* unused, uint32_t zero, uint32_t zeroStack, uint32_t zeroStack2);
 void hkbInternal_hksi_lua_pcall(void* self, uint32_t count, void* unused, uint32_t zero);
 
-void hkbInternal_hksi_lua_cpcall(OwnerData* owner, void* arg, void* object)
+void hkbInternal_hksi_lua_cpcall(lua_State* owner, void* arg, void* object)
 {
     hkbInternal_hksi_hks_pushcclosure(owner, arg, 0, 0, 0, 0);
 
-    StampEntry* entry = owner->entry;
+    HksObject* entry = owner->entry;
     entry->object = object;
     entry->kind = 2;
     owner->entry = entry + 1;
@@ -3028,25 +3028,25 @@ namespace hkbInternal
 
 // @f4 0x141a04170
 namespace ns_hkbInternal_hksi_lua_setallocf {
-struct Object;
-struct Object2;
+struct lua_State;
+struct HksGlobal;
 
-struct Object
+struct lua_State
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    HksGlobal* m10; // +0x10
 };
 
-struct Object2
+struct HksGlobal
 {
     void* m0; // +0x0
     void* m8; // +0x8
 };
 
 
-void* hkbInternal_hksi_lua_setallocf(Object* apArg1, void* apArg2, void* apArg3)
+void* hkbInternal_hksi_lua_setallocf(lua_State* apArg1, void* apArg2, void* apArg3)
 {
-    Object2* value = apArg1->m10;
+    HksGlobal* value = apArg1->m10;
     apArg1->m10->m0 = apArg2;
     value->m8 = apArg3;
     return value;
@@ -4127,16 +4127,16 @@ void hkbInternal_hksi_hks_memorystats(void* owner, void* visitor)
 
 // @f4 0x141a04ad0
 namespace ns_hkbInternal_hksi_lua_gethook {
-struct Object;
+struct lua_State;
 
-struct Object
+struct lua_State
 {
     uint8_t pad0[0xc8];
     void* mc8; // +0xc8
 };
 
 
-void* hkbInternal_hksi_lua_gethook(Object* apArg1)
+void* hkbInternal_hksi_lua_gethook(lua_State* apArg1)
 {
     return apArg1->mc8;
 }
@@ -4144,7 +4144,7 @@ void* hkbInternal_hksi_lua_gethook(Object* apArg1)
 
 // @f4 0x141a04ae0
 namespace ns_hkbInternal_hksi_lua_gethookcount {
-struct Record
+struct lua_State
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
@@ -4175,7 +4175,7 @@ struct Record
     unsigned int unkd0;
     int value;
 };
-int hkbInternal_hksi_lua_gethookcount(const Record* record)
+int hkbInternal_hksi_lua_gethookcount(const lua_State* record)
 {
     return record->value;
 }
@@ -4183,9 +4183,9 @@ int hkbInternal_hksi_lua_gethookcount(const Record* record)
 
 // @f4 0x141a04af0
 namespace ns_hkbInternal_hksi_lua_gethookmask {
-struct Record
+struct lua_State
 {
-    unsigned __int64 unk00;
+    unsigned __int64 m_flags;
     unsigned __int64 unk08;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
@@ -4198,7 +4198,7 @@ struct Record
     unsigned __int64 unk50;
     unsigned __int64 unk58;
     unsigned __int64 unk60;
-    unsigned __int64 unk68;
+    unsigned __int64 pending;
     unsigned __int64 unk70;
     unsigned __int64 unk78;
     unsigned __int64 unk80;
@@ -4213,7 +4213,7 @@ struct Record
     unsigned __int64 unkc8;
     int value;
 };
-int hkbInternal_hksi_lua_gethookmask(const Record* record)
+int hkbInternal_hksi_lua_gethookmask(const lua_State* record)
 {
     return record->value;
 }
@@ -4221,9 +4221,9 @@ int hkbInternal_hksi_lua_gethookmask(const Record* record)
 
 // @f4 0x141a04b00
 namespace ns_hkbInternal_hksi_lua_sethook {
-struct Object;
+struct lua_State;
 
-struct Object
+struct lua_State
 {
     uint8_t pad0[0xc8];
     void* mc8; // +0xc8
@@ -4235,7 +4235,7 @@ struct Object
 };
 
 
-int hkbInternal_hksi_lua_sethook(Object* apArg1, void* apArg2, int apArg3, int apArg4)
+int hkbInternal_hksi_lua_sethook(lua_State* apArg1, void* apArg2, int apArg3, int apArg4)
 {
     apArg1->md4 = apArg4;
     apArg1->me0 = 0;
@@ -4882,7 +4882,7 @@ const char* hksi_lua_setupvalue(lua_State* s, int funcindex, int n)
 
 // @f4 0x141a05240
 namespace ns_hkbInternal_hksi_hks_error {
-struct Context {
+struct lua_State {
     uint64_t unk00;
     uint64_t unk08;
     void* unk10;
@@ -5088,13 +5088,13 @@ struct Inner {
     uint64_t unk568;
     uint64_t unk570;
     uint64_t unk578;
-    void (*unk580)(Context*);
+    void (*unk580)(lua_State*);
 };
 
 void hkbInternal_hks_GarbageCollector_clearTableValue(void* target);
-void hkbInternal_hksDefaultPanic(Context* context);
+void hkbInternal_hksDefaultPanic(lua_State* context);
 
-void hkbInternal_hksi_hks_error(Context* context, int code)
+void hkbInternal_hksi_hks_error(lua_State* context, int code)
 {
     void* jmpBuf = context->unk90;
     Inner* inner = (Inner*)context->unk10;
@@ -5105,7 +5105,7 @@ void hkbInternal_hksi_hks_error(Context* context, int code)
         longjmp(*(jmp_buf*)jmpBuf, code);
     }
     Inner* inner2 = (Inner*)context->unk10;
-    void (*callback)(Context*) = inner2->unk580;
+    void (*callback)(lua_State*) = inner2->unk580;
     if (callback != 0)
         callback(context);
     hkbInternal_hksDefaultPanic(context);
@@ -5531,16 +5531,16 @@ int hksi_hks_debugbreakpoint(lua_State* s, const char* message)
 
 // @f4 0x141a05480
 namespace ns_hkbInternal_hksi_hks_setgcweights {
-struct Object;
-struct Object2;
+struct lua_State;
+struct HksGlobal;
 
-struct Object
+struct lua_State
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    HksGlobal* m10; // +0x10
 };
 
-struct Object2
+struct HksGlobal
 {
     uint8_t pad0[0x58];
     unsigned char m58; // +0x58
@@ -5548,7 +5548,7 @@ struct Object2
 
 void hkbInternal_hks_GarbageCollector_setWeights(void*);
 
-void hkbInternal_hksi_hks_setgcweights(Object* apArg1)
+void hkbInternal_hksi_hks_setgcweights(lua_State* apArg1)
 {
     hkbInternal_hks_GarbageCollector_setWeights(&apArg1->m10->m58);
 }
@@ -5556,23 +5556,23 @@ void hkbInternal_hksi_hks_setgcweights(Object* apArg1)
 
 // @f4 0x141a054a0
 namespace ns_hkbInternal_hksi_hks_getgcweights {
-struct Object;
-struct Object2;
+struct lua_State;
+struct HksGlobal;
 
-struct Object
+struct lua_State
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    HksGlobal* m10; // +0x10
 };
 
-struct Object2
+struct HksGlobal
 {
     uint8_t pad0[0x64];
     unsigned char m64; // +0x64
 };
 
 
-void* hkbInternal_hksi_hks_getgcweights(Object* apArg1)
+void* hkbInternal_hksi_hks_getgcweights(lua_State* apArg1)
 {
     return &apArg1->m10->m64;
 }
@@ -6379,7 +6379,7 @@ struct Node
     Node* next;
 };
 
-struct Container
+struct MemoryManager
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -6394,9 +6394,9 @@ struct Container
     uint64_t unk50;
 };
 
-void hkbInternal_hks_MemoryManager_SweepChunk(Container* self, Node* node);
+void hkbInternal_hks_MemoryManager_SweepChunk(MemoryManager* self, Node* node);
 
-void hkbInternal_hks_MemoryManager_shutdown(Container* self)
+void hkbInternal_hks_MemoryManager_shutdown(MemoryManager* self)
 {
     self->unk50 = 0;
 
@@ -6468,7 +6468,7 @@ void hkbInternal_hks_MemoryManager_allocateNonSweptMemory(int64_t self,int64_t n
 
 // @f4 0x141a06180
 namespace ns_hkbInternal_hks_MemoryManager_allocateNoHeader {
-struct Stream
+struct MemoryManager
 {
     void* (*read)(void* context, uint64_t offset, uint32_t flags, uint64_t size);
     void* context;
@@ -6477,7 +6477,7 @@ struct Stream
     uint64_t maxPosition;
 };
 
-void hkbInternal_hks_MemoryManager_allocateNoHeader(Stream* stream, uint64_t size)
+void hkbInternal_hks_MemoryManager_allocateNoHeader(MemoryManager* stream, uint64_t size)
 {
     void* result = stream->read(stream->context, 0, 0, size);
     if (result != nullptr)
@@ -6929,7 +6929,7 @@ void hkbInternal_hks_StringTable_internHashed(void* a, void* b, void* c, void* d
 
 // @f4 0x141a06770
 namespace ns_hkbInternal_hks_StringTable_const_intern_inplace {
-struct Arg
+struct InternString
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -6938,7 +6938,7 @@ struct Arg
 };
 void hkbInternal_hks_StringTable_real_intern_inplace(void*,void*,void*,void*,void*,uint32_t);
 
-void hkbInternal_hks_StringTable_const_intern_inplace(void* self, void* s, Arg* new_str, void* length)
+void hkbInternal_hks_StringTable_const_intern_inplace(void* self, void* s, InternString* new_str, void* length)
 {
     uint32_t value = new_str->unk10;
     hkbInternal_hks_StringTable_real_intern_inplace(self, s, new_str, (void*)&new_str->unk14, length, value);
@@ -7256,23 +7256,23 @@ StringPinner* StringTable::pushPinnedStack(lua_State* s)
 
 // @f4 0x141a06d60
 namespace ns_hkbInternal_hks_StringTable_popPinnedStack {
-struct Object;
-struct Object2;
-struct Object3;
+struct StringTable;
+struct StringPinner;
+struct lua_State;
 
-struct Object
+struct StringTable
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    StringPinner* m10; // +0x10
 };
 
-struct Object2
+struct StringPinner
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* m_prev; // +0x8
 };
 
-struct Object3
+struct lua_State
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
@@ -7281,12 +7281,12 @@ struct Object3
 void hkbInternal_hks_MemoryManager_release(void*, void*, int, int);
 void hkbInternal_hks_StringPinner_dtor(void*, void*);
 
-void hkbInternal_hks_StringTable_popPinnedStack(Object* apArg1, Object3* apArg2)
+void hkbInternal_hks_StringTable_popPinnedStack(StringTable* apArg1, lua_State* apArg2)
 {
-    void* value = apArg1->m10->m8;
+    void* value = apArg1->m10->m_prev;
     hkbInternal_hks_StringPinner_dtor(apArg1->m10, apArg2);
     hkbInternal_hks_MemoryManager_release(apArg2->m10, apArg1->m10, 0x128, 0x1e);
-    apArg1->m10 = (Object2*)value;
+    apArg1->m10 = (StringPinner*)value;
 }
 }   // namespace ns_hkbInternal_hks_StringTable_popPinnedStack
 
@@ -8722,7 +8722,7 @@ void hkbInternal_hks_CallStack_init(CallStack* self, lua_State* callingState)
 // @f4 0x141a07640
 namespace ns_hkbInternal_hks_CallStack_initApiStack {
 struct Object;
-struct Object2;
+struct lua_State;
 
 struct Object
 {
@@ -8730,7 +8730,7 @@ struct Object
     unsigned char m320; // +0x320
 };
 
-struct Object2
+struct lua_State
 {
     uint8_t pad0[0x48];
     void* m48; // +0x48
@@ -8742,7 +8742,7 @@ struct Object2
 Object* hkbInternal_hks_getMemoryNoHeader(void*, uint32_t, int);
 void memset_2(Object*, unsigned int, int);
 
-void hkbInternal_hks_CallStack_initApiStack(void* apArg1, void* __restrict apArg2, Object2* apArg3)
+void hkbInternal_hks_CallStack_initApiStack(void* apArg1, void* __restrict apArg2, lua_State* apArg3)
 {
     Object* result;
     result = (Object*)(hkbInternal_hks_getMemoryNoHeader(apArg2, 0x370, 0xf));
@@ -9076,19 +9076,19 @@ void* hkbInternal_hks_CallStack_getLuaFunction()
 
 // @f4 0x141a07bc0
 namespace ns_hkbInternal_hks_CallStack_getTailCallDepth {
-struct Object
+struct ActivationRecord
 {
     uint64_t unk00;
     uint64_t unk08;
     int16_t value;
 };
 
-struct Container
+struct CallStack
 {
-    Object* entries;
+    ActivationRecord* entries;
 };
 
-int hkbInternal_hks_CallStack_getTailCallDepth(Container* self, int index)
+int hkbInternal_hks_CallStack_getTailCallDepth(CallStack* self, int index)
 {
     return self->entries[index].value;
 }
@@ -9128,16 +9128,16 @@ int64_t hkbInternal_hks_CallStack_getPC(int64_t *self,int64_t s,int level)
 
 // @f4 0x141a07cd0
 namespace ns_hkbInternal_hks_CallStack_containsAnyLua {
-struct Container
+struct CallStack
 {
     void* begin;
     void* unk08;
     void* end;
 };
 
-bool hkbInternal_hks_CallStack_isLua(Container* container, void* item, uint32_t index);
+bool hkbInternal_hks_CallStack_isLua(CallStack* container, void* item, uint32_t index);
 
-bool hkbInternal_hks_CallStack_containsAnyLua(Container* container, void* item)
+bool hkbInternal_hks_CallStack_containsAnyLua(CallStack* container, void* item)
 {
     int64_t count = ((char*)container->end - (char*)container->begin) / 24;
     int index = (int)count;
@@ -9272,49 +9272,49 @@ namespace hkbInternal
 
 // @f4 0x141a07d90
 namespace ns_hkbInternal_hks_closePendingUpvalues {
-struct Node
+struct UpValue
 {
-    uint64_t unk00;
+    uint64_t m_flags;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t key;
-    Node* next;
+    uint64_t m_storage_v;
+    uint64_t loc;
+    UpValue* m_next;
 };
 
-struct Object
+struct lua_State
 {
     uint8_t unk00[0x68];
-    Node* head;
+    UpValue* head;
 };
 
-void hkbInternal_hks_UpValue_close(Node* node, Object* tree);
+void hkbInternal_hks_UpValue_close(UpValue* node, lua_State* tree);
 
-void hkbInternal_hks_closePendingUpvalues(Object* tree, uint64_t key)
+void hkbInternal_hks_closePendingUpvalues(lua_State* tree, uint64_t key)
 {
-    Node* node = tree->head;
-    Node* prev = node;
+    UpValue* node = tree->head;
+    UpValue* prev = node;
     while (node != 0)
     {
-        if (node->key >= key)
+        if (node->loc >= key)
         {
             hkbInternal_hks_UpValue_close(node, tree);
-            Node* head = tree->head;
+            UpValue* head = tree->head;
             if (node == head)
             {
-                prev = head->next;
+                prev = head->m_next;
                 tree->head = prev;
             }
             else
             {
-                prev->next = node->next;
+                prev->m_next = node->m_next;
             }
         }
         else
         {
             prev = node;
         }
-        node = node->next;
+        node = node->m_next;
     }
 }
 }   // namespace ns_hkbInternal_hks_closePendingUpvalues
@@ -9850,12 +9850,12 @@ int GarbageCollector::markMethod(Method* m)
 
 // @f4 0x141a08390
 namespace ns_hkbInternal_hks_GarbageCollector_markGreyStack {
-struct Item {
+struct HksObject {
     uint64_t first;
     uint64_t* flags;
 };
 
-struct Manager {
+struct GarbageCollector {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -9871,7 +9871,7 @@ struct Manager {
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    Item* items;
+    HksObject* items;
     uint64_t itemCount;
     uint64_t unk88;
     uint64_t** sorted;
@@ -9882,17 +9882,17 @@ struct Manager {
 extern "C" int hkbInternal_hks_remarkStackCompare(const void* a, const void* b);
 extern "C" void (__cdecl *imp_qsort)(void* base, size_t count, size_t size, int (__cdecl *compare)(const void*, const void*));
 
-void hkbInternal_hks_GarbageCollector_markTObject(Manager* self, Item* entry, int index, uint64_t param);
-void hkbInternal_hks_GarbageCollector_markTable_extend(Manager* self, uint64_t* key, int index, uint64_t param);
+void hkbInternal_hks_GarbageCollector_markTObject(GarbageCollector* self, HksObject* entry, int index, uint64_t param);
+void hkbInternal_hks_GarbageCollector_markTable_extend(GarbageCollector* self, uint64_t* key, int index, uint64_t param);
 
-void hkbInternal_hks_GarbageCollector_markGreyStack(Manager* self, uint64_t depthCount)
+void hkbInternal_hks_GarbageCollector_markGreyStack(GarbageCollector* self, uint64_t depthCount)
 {
     if (self->items != nullptr)
     {
-        Item* item = self->items + self->itemCount - 1;
+        HksObject* item = self->items + self->itemCount - 1;
         while (item >= self->items)
         {
-            Item entry;
+            HksObject entry;
             entry.first = item->first;
             uint64_t* flags = item->flags;
             *flags &= ~1ULL;
@@ -10087,19 +10087,19 @@ namespace hks
 
 // @f4 0x141a085c0
 namespace ns_hkbInternal_hks_GarbageCollector_markState_extend {
-struct State {
+struct lua_State {
     union { uintptr_t markBits; unsigned char markByte; };
     char stackAndGlobals[0x60];
     void* pending;
     char environment[0x38];
     void* name;
     void* owner;
-    State* next;
+    lua_State* next;
 };
-struct VisitHeader { VisitHeader* previous; };
-struct StateVisit : VisitHeader {
+struct VisitData_Header { VisitData_Header* previous; };
+struct StateVisit : VisitData_Header {
     int type;
-    State* state;
+    lua_State* state;
     int stage;
     void* pending;
 };
@@ -10109,14 +10109,14 @@ struct GarbageCollector {
     char costTable[0x18];
     int stateCost;
     char collectorState[0xac];
-    State* head;
-    State* tail;
-    void hkbInternal_hks_GarbageCollector_checkDepth(size_t depth, VisitHeader*);
-    void hkbInternal_hks_GarbageCollector_markState_common(State*, StateVisit*, size_t);
-    __declspec(noreturn) void hkbInternal_hks_GarbageCollector_yield(VisitHeader*);
-    void hkbInternal_hks_GarbageCollector_markState_extend(State*, VisitHeader*, size_t);
+    lua_State* head;
+    lua_State* tail;
+    void hkbInternal_hks_GarbageCollector_checkDepth(size_t depth, VisitData_Header*);
+    void hkbInternal_hks_GarbageCollector_markState_common(lua_State*, StateVisit*, size_t);
+    __declspec(noreturn) void hkbInternal_hks_GarbageCollector_yield(VisitData_Header*);
+    void hkbInternal_hks_GarbageCollector_markState_extend(lua_State*, VisitData_Header*, size_t);
 };
-void GarbageCollector::hkbInternal_hks_GarbageCollector_markState_extend(State* state, VisitHeader* previous, size_t depth) {
+void GarbageCollector::hkbInternal_hks_GarbageCollector_markState_extend(lua_State* state, VisitData_Header* previous, size_t depth) {
     if (state->markByte & 1)
         return;
     state->markBits |= 1;
@@ -10202,23 +10202,23 @@ switchD_caseD_4:
 
 // @f4 0x141a087f0
 namespace ns_hkbInternal_hks_GarbageCollector_markStructProto {
-struct Item {
+struct StructSlot {
     void* target;
     void* unk08;
     void* unk10;
 };
 
-struct Object {
+struct StructProto {
     uint64_t count;
     uint64_t unk08;
     uint64_t unk10;
     void* first;
-    Item items[1];
+    StructSlot items[1];
 };
 
 void hkbInternal_hks_GarbageCollector_markInternString(void* target);
 
-void hkbInternal_hks_GarbageCollector_markStructProto(void* unused, Object* object)
+void hkbInternal_hks_GarbageCollector_markStructProto(void* unused, StructProto* object)
 {
     hkbInternal_hks_GarbageCollector_markInternString(object->first);
     for (uint64_t i = 0; i < object->count; ++i) {
@@ -10237,7 +10237,7 @@ struct GarbageCollector {
     int unk20;
 };
 
-struct CClosure {
+struct cclosure {
     union {
         uint64_t flags;
         uint8_t mark;
@@ -10246,19 +10246,19 @@ struct CClosure {
     int16_t unk20;
 };
 
-struct VisitData {
+struct VisitData_CClosure {
     void* prev;
     uint32_t unk08;
-    CClosure* cc;
+    cclosure* cc;
     int32_t unk18;
 };
 
-void hkbInternal_hks_GarbageCollector_checkDepth(GarbageCollector* collector, uint64_t depthCount, VisitData* visitData);
-void hkbInternal_hks_GarbageCollector_markCClosure_common(GarbageCollector* collector, CClosure* cc, VisitData* visitData, uint64_t depthCount);
-__declspec(noreturn) void hkbInternal_hks_GarbageCollector_yield(GarbageCollector* collector, VisitData* visitData);
+void hkbInternal_hks_GarbageCollector_checkDepth(GarbageCollector* collector, uint64_t depthCount, VisitData_CClosure* visitData);
+void hkbInternal_hks_GarbageCollector_markCClosure_common(GarbageCollector* collector, cclosure* cc, VisitData_CClosure* visitData, uint64_t depthCount);
+__declspec(noreturn) void hkbInternal_hks_GarbageCollector_yield(GarbageCollector* collector, VisitData_CClosure* visitData);
 
 // src: PC_PDB_2019 0x141a08840
-void hkbInternal_hks_GarbageCollector_markCClosure_extend(GarbageCollector* collector, CClosure* cc, void* prev, uint64_t depthCount)
+void hkbInternal_hks_GarbageCollector_markCClosure_extend(GarbageCollector* collector, cclosure* cc, void* prev, uint64_t depthCount)
 {
     if (cc->mark & 1)
         return;
@@ -10266,7 +10266,7 @@ void hkbInternal_hks_GarbageCollector_markCClosure_extend(GarbageCollector* coll
     cc->flags |= 1;
 
     int16_t count = cc->unk20;
-    VisitData visitData;
+    VisitData_CClosure visitData;
     (&visitData.prev)[0] = prev;
     visitData.unk18 = count;
     int stepsLeft = collector->m_stepsLeft;
@@ -10286,16 +10286,16 @@ void hkbInternal_hks_GarbageCollector_markCClosure_extend(GarbageCollector* coll
 
 // @f4 0x141a088d0
 namespace ns_hkbInternal_hks_GarbageCollector_markCClosure_common {
-struct Object;
-struct Object2;
+struct VisitData_CClosure;
+struct cclosure;
 
-struct Object
+struct VisitData_CClosure
 {
     uint8_t pad0[0x18];
     int m18; // +0x18
 };
 
-struct Object2
+struct cclosure
 {
     uint8_t pad0[0x18];
     void* m18; // +0x18
@@ -10304,10 +10304,10 @@ struct Object2
 };
 
 void hkbInternal_hks_GarbageCollector_markInternString(void*);
-void hkbInternal_hks_GarbageCollector_markTable_extend(void*, void*, Object*, void*);
-void hkbInternal_hks_GarbageCollector_markTObject(void*, void*, Object*, void*);
+void hkbInternal_hks_GarbageCollector_markTable_extend(void*, void*, VisitData_CClosure*, void*);
+void hkbInternal_hks_GarbageCollector_markTObject(void*, void*, VisitData_CClosure*, void*);
 
-void hkbInternal_hks_GarbageCollector_markCClosure_common(void* apArg1, Object2* apArg2, Object* apArg3, void* apArg4)
+void hkbInternal_hks_GarbageCollector_markCClosure_common(void* apArg1, cclosure* apArg2, VisitData_CClosure* apArg3, void* apArg4)
 {
     int value5 = apArg3->m18;
     if (apArg3->m18 != 0)
@@ -10758,12 +10758,12 @@ void GarbageCollector::markWeakTable(HashTable* h, VisitData_Table* visitData, u
 
 // @f4 0x141a08d50
 namespace ns_hkbInternal_hks_GarbageCollector_markStruct_extend {
-struct Writer
+struct GarbageCollector
 {
     int limit;
     int position;
-    int unk08;
-    int unk0c;
+    int m_stepLimit;
+    int m_costs_m_removeString;
     int unk10;
     int unk14;
     int unk18;
@@ -10771,7 +10771,7 @@ struct Writer
     int start;
 };
 
-struct Record
+struct VisitData_StructInst
 {
     void* item;
     uint32_t unk08;
@@ -10784,17 +10784,17 @@ struct FlagByte
     uint8_t flag;
 };
 
-extern "C" void hkbInternal_hks_GarbageCollector_checkDepth(Writer* writer, void* arg, Record* record);
-extern "C" void hkbInternal_hks_GarbageCollector_markStruct_common(Writer* writer, uint64_t* state, Record* record, void* arg);
-extern "C" __declspec(noreturn) void hkbInternal_hks_GarbageCollector_yield(Writer* writer, Record* record);
+extern "C" void hkbInternal_hks_GarbageCollector_checkDepth(GarbageCollector* writer, void* arg, VisitData_StructInst* record);
+extern "C" void hkbInternal_hks_GarbageCollector_markStruct_common(GarbageCollector* writer, uint64_t* state, VisitData_StructInst* record, void* arg);
+extern "C" __declspec(noreturn) void hkbInternal_hks_GarbageCollector_yield(GarbageCollector* writer, VisitData_StructInst* record);
 
-void hkbInternal_hks_GarbageCollector_markStruct_extend(Writer* writer, uint64_t* state, void* item, void* arg)
+void hkbInternal_hks_GarbageCollector_markStruct_extend(GarbageCollector* writer, uint64_t* state, void* item, void* arg)
 {
     if ((((FlagByte*)state)->flag & 1) == 0)
     {
         *state |= 1;
         int available = writer->position - writer->start;
-        Record record = { item, 12, state, 0 };
+        VisitData_StructInst record = { item, 12, state, 0 };
         if (available >= writer->limit)
         {
             writer->position = available;
@@ -11594,10 +11594,10 @@ void GarbageCollector::markTRegister(HksObject obj, VisitData_Header* prev, unsi
 
 // @f4 0x141a096a0
 namespace ns_hkbInternal_hks_GarbageCollector_markStateStacks {
-struct Object;
+struct GarbageCollector;
 struct Object2;
 
-struct Object
+struct GarbageCollector
 {
     uint8_t pad0[0xd0];
     void* md0;
@@ -11622,9 +11622,9 @@ struct Slot
     uint8_t pad0[0x10];
 };
 
-void hkbInternal_hks_GarbageCollector_markTObject(Object*, void*, int, unsigned __int64);
+void hkbInternal_hks_GarbageCollector_markTObject(GarbageCollector*, void*, int, unsigned __int64);
 
-void hkbInternal_hks_GarbageCollector_markStateStacks(Object* apArg1, unsigned __int64 apArg2)
+void hkbInternal_hks_GarbageCollector_markStateStacks(GarbageCollector* apArg1, unsigned __int64 apArg2)
 {
     if (apArg1->md0 != 0)
     {
@@ -11911,11 +11911,11 @@ struct Context {
     uint64_t counter;
 };
 
-struct AllocatedObject {
-    uint64_t unk00;
+struct lua_State {
+    uint64_t m_flags;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_callStack_m_records;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -11925,7 +11925,7 @@ struct AllocatedObject {
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pending;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
@@ -11936,7 +11936,7 @@ struct AllocatedObject {
     void* unkA8;
 };
 
-struct FunctionState {
+struct GarbageCollector {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -11947,19 +11947,19 @@ struct FunctionState {
     uint64_t unk38;
     uint64_t unk40;
     Context* context;
-    AllocatedObject* object;
+    lua_State* object;
 };
 
 extern "C" uint8_t hkbInternal_hks_StaticStringCache_s_strings_22_m_flags;
 extern "C" uint8_t str_GarbageCollector_luaWrapper_finalizeUser;
 extern "C" uint8_t hkbInternal_hks_GarbageCollector_luaWrapper_finalizeUserdata_address;
 
-AllocatedObject* hkbInternal_hksi_lua_newthread(Context* context);
-void hkbInternal_hksi_hks_pushnamedcclosure(AllocatedObject* object, void* callback, int arg, void* name, int flags);
+lua_State* hkbInternal_hksi_lua_newthread(Context* context);
+void hkbInternal_hksi_hks_pushnamedcclosure(lua_State* object, void* callback, int arg, void* name, int flags);
 
-void hkbInternal_hks_GarbageCollector_createFinalizerState(FunctionState* state)
+void hkbInternal_hks_GarbageCollector_createFinalizerState(GarbageCollector* state)
 {
-    AllocatedObject* object = hkbInternal_hksi_lua_newthread(state->context);
+    lua_State* object = hkbInternal_hksi_lua_newthread(state->context);
     state->object = object;
     object->unkA8 = &hkbInternal_hks_StaticStringCache_s_strings_22_m_flags;
     hkbInternal_hksi_hks_pushnamedcclosure(state->object, &hkbInternal_hks_GarbageCollector_luaWrapper_finalizeUserdata_address, 0, &str_GarbageCollector_luaWrapper_finalizeUser, 0);
@@ -12080,16 +12080,16 @@ void GarbageCollector::finalizeUserdata(lua_State* callingState)
 
 // @f4 0x141a09ee0
 namespace ns_hkbInternal_hks_GarbageCollector_luaWrapper_finalizeUserdata {
-struct Object;
-struct Object2;
+struct lua_State;
+struct HksGlobal;
 
-struct Object
+struct lua_State
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    HksGlobal* m10; // +0x10
 };
 
-struct Object2
+struct HksGlobal
 {
     uint8_t pad0[0x58];
     unsigned char m58; // +0x58
@@ -12100,7 +12100,7 @@ struct Object2
 void hkbInternal_hks_GarbageCollector_finalizeUserdataWorker(void*, void*);
 void hkbInternal_hks_GarbageCollector_finalizeALLUserdataWorker(void*, void*);
 
-int hkbInternal_hks_GarbageCollector_luaWrapper_finalizeUserdata(Object* apArg1)
+int hkbInternal_hks_GarbageCollector_luaWrapper_finalizeUserdata(lua_State* apArg1)
 {
     if ((unsigned __int64)apArg1->m10->m98 != -1)
     {
@@ -12301,7 +12301,7 @@ struct Stream;
 void* hkbInternal_hks_MemoryManager_allocateNoHeader(Stream* allocator, uint64_t size, uint32_t type);
 int hkbInternal_hks_OutOfMemoryError(void* state, uint64_t size);
 
-struct Allocator
+struct GarbageCollector
 {
     uint8_t unk00[0x48];
     void* unk48;
@@ -12314,7 +12314,7 @@ struct Allocator
 };
 
 // src: PC_PDB_2019 0x141a0a0f0
-void hkbInternal_hks_GarbageCollector_initVisitStack(Allocator* self)
+void hkbInternal_hks_GarbageCollector_initVisitStack(GarbageCollector* self)
 {
     void* buffer;
     for (;;)
@@ -12650,13 +12650,13 @@ void hkbInternal_hks_GarbageCollector_saveValue(hkbInternal::hks::GarbageCollect
 
 // @f4 0x141a0a3f0
 namespace ns_hkbInternal_hks_GarbageCollector_clearValue {
-struct Object
+struct GarbageCollector
 {
     uint8_t unk000[0xe8];
     uint32_t unk0e8;
 };
 
-void hkbInternal_hks_GarbageCollector_clearValue(Object* object)
+void hkbInternal_hks_GarbageCollector_clearValue(GarbageCollector* object)
 {
     object->unk0e8 = 0;
 }
@@ -12666,7 +12666,7 @@ void hkbInternal_hks_GarbageCollector_clearValue(Object* object)
 namespace ns_hkbInternal_hks_GarbageCollector_checkStep {
 struct LocalObject;
 
-struct Stream {
+struct GarbageCollector {
     uint8_t unk00[4];
     uint32_t unk04;
     uint8_t unk08[0x34];
@@ -12690,7 +12690,7 @@ struct Object {
 };
 int hkbInternal_hks_GarbageCollector_increment(LocalObject*,void*,int,int);
 
-void hkbInternal_hks_GarbageCollector_checkStep(Stream* stream, void* data, uint32_t amount)
+void hkbInternal_hks_GarbageCollector_checkStep(GarbageCollector* stream, void* data, uint32_t amount)
 {
     stream->unk130 -= amount;
     Object* buffer = stream->unk58;
@@ -12783,7 +12783,7 @@ void hkbInternal_hks_GarbageCollector_tableRehashBarrier(void* a, uint8_t* flags
 
 // @f4 0x141a0a520
 namespace ns_hkbInternal_hks_GarbageCollector_setStepMul {
-struct State
+struct GarbageCollector
 {
     int32_t unk00;
     int32_t unk04;
@@ -12794,7 +12794,7 @@ struct State
     int32_t unk114;
 };
 
-int32_t hkbInternal_hks_GarbageCollector_setStepMul(State* state, int32_t count)
+int32_t hkbInternal_hks_GarbageCollector_setStepMul(GarbageCollector* state, int32_t count)
 {
     int32_t previous = state->unk114;
 
@@ -12822,7 +12822,7 @@ int32_t hkbInternal_hks_GarbageCollector_setStepMul(State* state, int32_t count)
 
 // @f4 0x141a0a570
 namespace ns_hkbInternal_hks_GarbageCollector_stepNonIncremental {
-struct LocalObject
+struct GarbageCollector
 {
     int flags;
     uint8_t unk04[0x44];
@@ -12831,9 +12831,9 @@ struct LocalObject
     int (*callback)(void*);
 };
 
-int hkbInternal_hks_GarbageCollector_increment(LocalObject* object, void* arg, int count, int flags);
+int hkbInternal_hks_GarbageCollector_increment(GarbageCollector* object, void* arg, int count, int flags);
 
-int hkbInternal_hks_GarbageCollector_stepNonIncremental(LocalObject* object, void* arg, int count)
+int hkbInternal_hks_GarbageCollector_stepNonIncremental(GarbageCollector* object, void* arg, int count)
 {
     if (object->callback != 0)
     {
@@ -13884,12 +13884,12 @@ struct Node {
     uint64_t unk78;
 };
 
-struct Context {
+struct lua_State {
     uint8_t unk00[0x10];
     uint8_t* unk10;
 };
 
-struct Event {
+struct HksObject {
     uint32_t type;
     uint8_t unk04[4];
     Node* node;
@@ -13902,7 +13902,7 @@ struct Payload {
 
 void hkbInternal_hks_GarbageCollector_writeBarrier(void* lock, Node* node);
 
-int hkbInternal_hks_obj_setfenv(Context* context, Event* event, Payload* payload)
+int hkbInternal_hks_obj_setfenv(lua_State* context, HksObject* event, Payload* payload)
 {
     uint32_t type = event->type & 0xf;
 
@@ -14910,7 +14910,7 @@ void hks_obj_rawset(lua_State* s, HksObject const* tbl, HksObject const* key, Hk
 
 // @f4 0x141a0b9d0
 namespace ns_hkbInternal_hks_obj_rawseti {
-struct Arg {
+struct HksObject {
     uint32_t type;
     uint32_t unk04;
     void* object;
@@ -14919,7 +14919,7 @@ struct Arg {
 void* hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(void* object, void* first, uint32_t zero1, uint32_t zero2, uint32_t value);
 void* hkbInternal_hks_HashTable_insertInteger(void* result, void* first, uint32_t value, void* fourth);
 
-void* hkbInternal_hks_obj_rawseti(void* first, Arg* arg, uint32_t value, void* fourth)
+void* hkbInternal_hks_obj_rawseti(void* first, HksObject* arg, uint32_t value, void* fourth)
 {
     if ((arg->type & 0xf) == 5)
         return hkbInternal_hks_HashTable_insertInteger(arg->object, first, value, fourth);
@@ -14930,11 +14930,11 @@ void* hkbInternal_hks_obj_rawseti(void* first, Arg* arg, uint32_t value, void* f
 
 // @f4 0x141a0ba30
 namespace ns_hkbInternal_hks_obj_next {
-struct Object;
+struct HksObject;
 struct Object2;
 struct Object3;
 
-struct Object
+struct HksObject
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
@@ -14961,7 +14961,7 @@ struct StackObj20
 void hkbInternal_hks_StructInst_getNext(void*, void*, void*);
 void hkbInternal_hks_HashTable_getNext(void*, void*);
 
-void* hkbInternal_hks_obj_next(void* apArg1, Object* apArg2, Object3* apArg3, Object2* apArg4)
+void* hkbInternal_hks_obj_next(void* apArg1, HksObject* apArg2, Object3* apArg3, Object2* apArg4)
 {
     StackObj20 tmp;
     if ((apArg2->m0 & 0xf) == 5)
@@ -15068,7 +15068,7 @@ struct Inner
     int unk60;
 };
 
-struct Outer
+struct lua_State
 {
     char pad00[0x10];
     char* unk10;
@@ -15076,7 +15076,7 @@ struct Outer
 
 void hkbInternal_hks_GarbageCollector_writeBarrier(void* arg);
 
-void hkbInternal_hks_obj_gc_write_barrier(Outer* outer)
+void hkbInternal_hks_obj_gc_write_barrier(lua_State* outer)
 {
     Inner* inner = (Inner*)(outer->unk10 + 0x58);
     if (inner->unk60 == 1)
@@ -15432,9 +15432,9 @@ HksObject hks_obj_rawget_array(lua_State* s, const HksObject* objectToGet, int a
 
 // @f4 0x141a0be20
 namespace ns_hkbInternal_hks_obj_rawset_array {
-struct Object;
+struct HksObject;
 
-struct Object
+struct HksObject
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
@@ -15445,7 +15445,7 @@ void hkbInternal_hks_HashTable_insertInteger(void*, void*, int, void*);
 void hkbInternal_hks_HashTable_insertValueIntoArrayPart(void*, void*, int, void*);
 void* hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(void*, void*, int, int, int);
 
-void hkbInternal_hks_obj_rawset_array(void* apArg1, Object* apArg2, int apArg3, void* apArg4)
+void hkbInternal_hks_obj_rawset_array(void* apArg1, HksObject* apArg2, int apArg3, void* apArg4)
 {
     if ((apArg2->m0 & 0xf) == 5)
     {
@@ -15604,14 +15604,14 @@ cclosure* cclosure::Create(lua_State* s, int (*function)(lua_State*), int num_up
 
 // @f4 0x141a0c060
 namespace ns_hkbInternal_hks_StructSlot_getUserFriendlyName {
-struct Object
+struct StructSlot
 {
     uint8_t* data;
     uint32_t unk08;
     uint32_t kind;
 };
 
-const char* hkbInternal_hks_StructSlot_getUserFriendlyName(Object* obj)
+const char* hkbInternal_hks_StructSlot_getUserFriendlyName(StructSlot* obj)
 {
     switch (obj->kind)
     {
@@ -15678,15 +15678,15 @@ hkbInternal::hks::StructProto::StructProto(lua_State* s,InternString* name):m_sl
 
 // @f4 0x141a0c190
 namespace ns_hkbInternal_hks_StructProto_canAddSlot {
-struct Object;
+struct StructProto;
 
-struct Object
+struct StructProto
 {
     void* __restrict m0; // +0x0
 };
 
 
-uint32_t hkbInternal_hks_StructProto_canAddSlot(Object* __restrict apArg1)
+uint32_t hkbInternal_hks_StructProto_canAddSlot(StructProto* __restrict apArg1)
 {
     auto t1 = apArg1->m0;
     return ((unsigned __int64)(((((((((t1))))))))) < 0xe0);
@@ -15733,9 +15733,9 @@ void hkbInternal_hks_StructProto_addSlot_HksObjectType(void* apArg1, void* apArg
 
 // @f4 0x141a0c220
 namespace ns_hkbInternal_hks_StructProto_addSlot_hkbScriptInternal_2 {
-struct Object;
+struct StructProto;
 
-struct Object
+struct StructProto
 {
     uint8_t pad0[0x14];
     unsigned short m14; // +0x14
@@ -15743,7 +15743,7 @@ struct Object
 
 void hkbInternal_hks_StructProto_addSlotImpl(void*, void*, int, int);
 
-void hkbInternal_hks_StructProto_addSlot_hkbScriptInternal_2(void* apArg1, void* apArg2, Object* apArg3)
+void hkbInternal_hks_StructProto_addSlot_hkbScriptInternal_2(void* apArg1, void* apArg2, StructProto* apArg3)
 {
     hkbInternal_hks_StructProto_addSlotImpl(apArg1, apArg2, 0xc, apArg3->m14);
 }
@@ -15751,16 +15751,16 @@ void hkbInternal_hks_StructProto_addSlot_hkbScriptInternal_2(void* apArg1, void*
 
 // @f4 0x141a0c240
 namespace ns_hkbInternal_hks_StructProto_enableBacking {
-struct Object;
+struct StructProto;
 
-struct Object
+struct StructProto
 {
     uint8_t pad0[0xc];
     int mc; // +0xc
 };
 
 
-void hkbInternal_hks_StructProto_enableBacking(Object* apArg1)
+void hkbInternal_hks_StructProto_enableBacking(StructProto* apArg1)
 {
     apArg1->mc = 1;
 }
@@ -15769,7 +15769,7 @@ void hkbInternal_hks_StructProto_enableBacking(Object* apArg1)
 // @f4 0x141a0c250
 namespace ns_hkbInternal_hks_StructProto_enableMeta_hkbScriptInternal {
 struct Object;
-struct Object2;
+struct StructProto;
 
 struct Object
 {
@@ -15778,17 +15778,17 @@ struct Object
     char padc[0x34];
     unsigned short m40; // +0x40
     unsigned char m42; // +0x42
-    int hkbInternal_hks_StructProto_enableMeta(Object2* apArg2) throw();
+    int hkbInternal_hks_StructProto_enableMeta(StructProto* apArg2) throw();
 };
 
-struct Object2
+struct StructProto
 {
     uint8_t pad0[20];
     unsigned short m14; // +0x14
 };
 
 
-int Object::hkbInternal_hks_StructProto_enableMeta(Object2* apArg2)
+int Object::hkbInternal_hks_StructProto_enableMeta(StructProto* apArg2)
 {
     this->m8 = 1;
     this->m42 = 0xc;
@@ -16163,7 +16163,7 @@ struct ResultState
     void* object;
 };
 
-struct SourceData
+struct HashTable
 {
     uint32_t unk00;
     uint32_t unk04;
@@ -16178,20 +16178,20 @@ struct SourceData
     void hkbInternal_hks_HashTable_getNext(ResultState* result, SearchState* search);
 };
 
-struct Context
+struct lua_State
 {
     void* hkbInternal_hks_HashTable_Create(uint32_t first, uint32_t count);
     void* hkbInternal_hks_StructUtil_findProto_uint(uint16_t value);
     void hkbInternal_hks_StructProto_dumpPrototype(void* item, void* target, void* found);
 };
 
-struct Target
+struct BytecodeWriter
 {
     void hkbInternal_hks_BytecodeWriter_dumpInt(uint32_t flags);
     void hkbInternal_hks_BytecodeWriter_dumpString(uint32_t flags);
 };
 
-void hkbInternal_hks_StructProto_dumpPrototypes(Context* context, SourceData* source, Target* target, uint32_t enabled)
+void hkbInternal_hks_StructProto_dumpPrototypes(lua_State* context, HashTable* source, BytecodeWriter* target, uint32_t enabled)
 {
     target->hkbInternal_hks_BytecodeWriter_dumpInt(1);
 
@@ -16392,16 +16392,16 @@ void hkbInternal::hks::StructProto::addMeta(hkbInternal::lua_State* state, hkbIn
 namespace ns_hkbInternal_hks_StructProto_addBacking {
 extern uint8_t hkbInternal_hks_StaticStringCache_s_strings_24_m_flags;
 
-struct Object {
+struct StructProto {
     uint8_t unk00[0x0c];
     uint32_t state;
     uint8_t unk10[0x1c];
     uint32_t entries[1];
 };
 
-uint8_t hkbInternal_hks_StructProto_addSlotImpl(Object* self, const void* table, int a3, int a4);
+uint8_t hkbInternal_hks_StructProto_addSlotImpl(StructProto* self, const void* table, int a3, int a4);
 
-void hkbInternal_hks_StructProto_addBacking(Object* self)
+void hkbInternal_hks_StructProto_addBacking(StructProto* self)
 {
     uint8_t index = hkbInternal_hks_StructProto_addSlotImpl(self, &hkbInternal_hks_StaticStringCache_s_strings_24_m_flags, 5, 0xffff);
     self->entries[index * 6] = 2;
@@ -16423,7 +16423,7 @@ struct NameHolder {
     uint8_t name;
 };
 
-struct Node {
+struct StructSlot {
     uint64_t unk00;
     uint16_t id;
     uint8_t kind;
@@ -16438,27 +16438,27 @@ struct Context {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    Node node;
+    StructSlot node;
 };
 
-struct Extra {
+struct HashTable {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t unk10;
     uint16_t code;
 };
 
-struct SourceObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    Extra* extra;
+struct cclosure {
+    uint64_t m_flags;
+    uint64_t m_next;
+    uint64_t m_function;
+    HashTable* m_env;
 };
 
-struct Argument {
+struct HksObject {
     uint32_t type;
     uint32_t unk04;
-    SourceObject* object;
+    cclosure* object;
 };
 
 struct Owner {
@@ -16471,21 +16471,21 @@ struct Owner {
 
 extern "C" {
 void hkbInternal_hksi_luaL_error(void* arg2, void* data, void* name);
-void hkbInternal_hks_StructUtil_throwTypeError_lua_State(void* arg2, Node* node, Argument* arg3, void* data, void* name);
+void hkbInternal_hks_StructUtil_throwTypeError_lua_State(void* arg2, StructSlot* node, HksObject* arg3, void* data, void* name);
 }
 
-void hkbInternal_hks_StructInst_setMetaSlot(Owner* owner, void* s, Argument* obj)
+void hkbInternal_hks_StructInst_setMetaSlot(Owner* owner, void* s, HksObject* obj)
 {
     if (owner->context->count == 0)
         hkbInternal_hksi_luaL_error(s, &str_Cannot_set_meta_slot_as_it_is_not_define, &owner->context->nameHolder->name);
 
-    Node* node = &owner->context->node;
+    StructSlot* node = &owner->context->node;
     uint32_t selector = obj->type & 0xf;
 
     if (selector != 0) {
         uint8_t kind = node->kind;
         if (kind != 0) {
-            if (selector != kind || (kind == 0xc && obj->object->extra->code != node->id))
+            if (selector != kind || (kind == 0xc && obj->object->m_env->code != node->id))
                 hkbInternal_hks_StructUtil_throwTypeError_lua_State(s, node, obj, &str_Type_check_failed_when_setting_meta_slot, &owner->context->nameHolder->name);
         }
     }
@@ -16741,7 +16741,7 @@ struct Variant
     void* payload;
 };
 
-struct Holder
+struct lua_State
 {
     uint8_t unk00[0x10];
     void* inner;
@@ -16755,7 +16755,7 @@ struct Inner
 
 void hkbInternal_hks_HashTable_getByString(void* target, Variant* out, Variant* in);
 
-void* hkbInternal_hks_StructUtil_findProto_InternString(Holder* holder, void* payload)
+void* hkbInternal_hks_StructUtil_findProto_InternString(lua_State* holder, void* payload)
 {
     Inner* inner = (Inner*)holder->inner;
 
@@ -16808,24 +16808,24 @@ StructProto const* hkbInternal_hks_StructUtil_findProto_uint(lua_State* state, u
 
 // @f4 0x141a0df20
 namespace ns_hkbInternal_hks_StructUtil_findProtoSafe {
-struct EntryArray
+struct HksGlobal
 {
     char pad00[0x1d8];
     void** entries;
     uint16_t count;
 };
 
-struct Owner
+struct lua_State
 {
     char pad00[0x10];
-    EntryArray* array;
+    HksGlobal* array;
 };
 
-void* hkbInternal_hks_StructUtil_findProtoSafe(Owner* owner, uint32_t index)
+void* hkbInternal_hks_StructUtil_findProtoSafe(lua_State* owner, uint32_t index)
 {
     if (index != 0)
     {
-        EntryArray* array = owner->array;
+        HksGlobal* array = owner->array;
         if (index <= array->count)
             return array->entries[index - 1];
     }
@@ -16947,16 +16947,16 @@ int canAddAnotherProto(lua_State* s)
 
 // @f4 0x141a0e180
 namespace ns_hkbInternal_hks_StructUtil_newInstance_uint {
-struct SubObject
+struct HksGlobal
 {
     uint8_t unk00[0x58];
     uint64_t unk58;
 };
 
-struct Context
+struct lua_State
 {
     uint8_t unk00[0x10];
-    SubObject* sub;
+    HksGlobal* sub;
 };
 
 struct Element
@@ -16966,11 +16966,11 @@ struct Element
     uint8_t unk02[0x16];
 };
 
-struct Param
+struct StructProto
 {
-    uint64_t index;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint64_t m_slotsSize;
+    uint32_t m_hasMeta;
+    uint32_t m_hasBacking;
     uint8_t unk10[0x08];
     Element elements[1];
 };
@@ -16979,7 +16979,7 @@ struct Result
 {
     uint8_t unk00[0x10];
     void* unk10;
-    Param* unk18;
+    StructProto* unk18;
     uint8_t unk20[0x08];
     void* unk28;
 };
@@ -16987,26 +16987,26 @@ struct Result
 extern "C" {
 extern uint8_t str_Attempt_to_create_a_struct_instance_with;
 
-void* hkbInternal_hks_StructUtil_newInstance_hkbScriptInternal(Context* context, Param* param, uint32_t arg3, uint32_t arg4);
-void hkbInternal_hksi_luaL_error(Context* context, void* message);
-void* hkbInternal_hks_HashTable_Create(Context* context, uint32_t arg3, uint32_t arg4);
+void* hkbInternal_hks_StructUtil_newInstance_hkbScriptInternal(lua_State* context, StructProto* param, uint32_t arg3, uint32_t arg4);
+void hkbInternal_hksi_luaL_error(lua_State* context, void* message);
+void* hkbInternal_hks_HashTable_Create(lua_State* context, uint32_t arg3, uint32_t arg4);
 void hkbInternal_hks_GarbageCollector_saveValue(void* slot, void* value);
-Result* hkbInternal_hks_getMemory(Context* context, uint64_t size, uint32_t flags);
+Result* hkbInternal_hks_getMemory(lua_State* context, uint64_t size, uint32_t flags);
 void hkbInternal_hks_GarbageCollector_clearValue(void* slot);
 }
 
-void* hkbInternal_hks_StructUtil_newInstance_uint(Context* context, Param* param, uint32_t arraySize, uint32_t hashSize)
+void* hkbInternal_hks_StructUtil_newInstance_uint(lua_State* context, StructProto* param, uint32_t arraySize, uint32_t hashSize)
 {
     if (arraySize == 0 && hashSize == 0)
         return hkbInternal_hks_StructUtil_newInstance_hkbScriptInternal(context, param, arraySize, hashSize);
 
-    if (param->unk0c == 0)
+    if (param->m_hasBacking == 0)
         hkbInternal_hksi_luaL_error(context, &str_Attempt_to_create_a_struct_instance_with);
 
     void* value = hkbInternal_hks_HashTable_Create(context, arraySize, hashSize);
     hkbInternal_hks_GarbageCollector_saveValue(&context->sub->unk58, value);
 
-    uint64_t index = param->index;
+    uint64_t index = param->m_slotsSize;
     uint32_t code = param->elements[index].unk01;
     uint64_t size = (uint64_t)code * 8 + 0x18;
     Result* result = hkbInternal_hks_getMemory(context, size, 20);
@@ -17028,29 +17028,29 @@ void* hkbInternal_hks_StructUtil_newInstance_uint(Context* context, Param* param
 
 // @f4 0x141a0e270
 namespace ns_hkbInternal_hks_StructUtil_newInstance_hkbScriptInternal {
-struct Source {
-    uint64_t count;
+struct StructProto {
+    uint64_t m_slotsSize;
     uint8_t unk08[0x11];
     uint8_t field19;
 };
 
-struct Result {
-    uint64_t unk00;
-    uint64_t unk08;
+struct StructInst {
+    uint64_t m_flags;
+    uint64_t m_next;
     uint64_t unk10;
-    Source* source;
+    StructProto* source;
 };
 
 void* hkbInternal_hks_getMemory(void* allocator, uint64_t size, uint32_t align);
 
-Result* hkbInternal_hks_StructUtil_newInstance_hkbScriptInternal(void* allocator, Source* source)
+StructInst* hkbInternal_hks_StructUtil_newInstance_hkbScriptInternal(void* allocator, StructProto* source)
 {
-    uint64_t index = source->count;
+    uint64_t index = source->m_slotsSize;
     uint64_t extra = index * 3;
     uint8_t field = *(uint8_t*)((uint8_t*)source + extra * 8 + 0x19);
     uint64_t size = (uint64_t)field * 8 + 0x18;
 
-    Result* result = (Result*)hkbInternal_hks_getMemory(allocator, size, 0x14);
+    StructInst* result = (StructInst*)hkbInternal_hks_getMemory(allocator, size, 0x14);
     if (result)
     {
         result->unk10 = 0;
@@ -17984,13 +17984,13 @@ namespace hkbInternal
 
 // @f4 0x141a0f170
 namespace ns_hkbInternal_hksi_luaL_addchar {
-struct ByteWriter {
+struct luaL_Buffer {
     uint8_t* cursor;
 };
 
 void hkbInternal_hksi_bufferToStack();
 
-void hkbInternal_hksi_luaL_addchar(ByteWriter* writer, uint8_t value)
+void hkbInternal_hksi_luaL_addchar(luaL_Buffer* writer, uint8_t value)
 {
     if ((uint64_t)((uint8_t*)writer - writer->cursor + 0x218) < 1)
         hkbInternal_hksi_bufferToStack();
@@ -18311,23 +18311,23 @@ namespace hkbInternal
 
 // @f4 0x141a0f550
 namespace ns_hkbInternal_hksi_luaL_buffinit {
-struct Object;
+struct luaL_Buffer;
 
-struct Object
+struct luaL_Buffer
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* p; // +0x0
+    int lvl; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* L; // +0x10
     unsigned char m18; // +0x18
 };
 
 
-void* hkbInternal_hksi_luaL_buffinit(void* apArg1, Object* apArg2)
+void* hkbInternal_hksi_luaL_buffinit(void* apArg1, luaL_Buffer* apArg2)
 {
-    apArg2->m10 = apArg1;
-    apArg2->m8 = 0;
-    apArg2->m0 = &apArg2->m18;
+    apArg2->L = apArg1;
+    apArg2->lvl = 0;
+    apArg2->p = &apArg2->m18;
     return &apArg2->m18;
 }
 }   // namespace ns_hkbInternal_hksi_luaL_buffinit
@@ -18889,7 +18889,7 @@ const char* luaL_findtable(lua_State* s, int idx, const char* fname, int szhint)
 namespace ns_hkbInternal_luaL_gsub {
 extern char* (*imp_strstr)(const char* text, const char* needle);
 
-struct StringStore
+struct lua_State
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -18913,13 +18913,13 @@ struct StringBuilder
     uint64_t unk218;
 };
 
-void hkbInternal_luaL_buffinit(StringStore* store, StringBuilder* builder);
+void hkbInternal_luaL_buffinit(lua_State* store, StringBuilder* builder);
 void hkbInternal_luaL_addlstring(StringBuilder* builder, const char* text, size_t length);
 void hkbInternal_luaL_addstring(StringBuilder* builder, const char* text);
 void hkbInternal_luaL_pushresult(StringBuilder* builder);
-void* hkbInternal_hks_obj_tolstring(StringStore* store, uint64_t size, uint32_t flags);
+void* hkbInternal_hks_obj_tolstring(lua_State* store, uint64_t size, uint32_t flags);
 
-void* hkbInternal_luaL_gsub(StringStore* store, const char* text, const char* needle, const char* replacement)
+void* hkbInternal_luaL_gsub(lua_State* store, const char* text, const char* needle, const char* replacement)
 {
     size_t needleLength = strlen(needle);
     const char* found = imp_strstr(text, needle);
@@ -18971,24 +18971,24 @@ void hkbInternal_hksi_luaL_loadbuffer(int64_t s,uint64_t buff,uint64_t sz,uint64
 
 // @f4 0x141a0fe70
 namespace ns_hkbInternal_luaL_loadfile {
-struct Object;
-struct Object2;
+struct lua_State;
+struct HksGlobal;
 
-struct Object
+struct lua_State
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    HksGlobal* m10; // +0x10
 };
 
-struct Object2
+struct HksGlobal
 {
     uint8_t pad0[0x558];
     unsigned char m558; // +0x558
 };
 
-void hkbInternal_hksL_loadfile(Object*, void*, void*);
+void hkbInternal_hksL_loadfile(lua_State*, void*, void*);
 
-void hkbInternal_luaL_loadfile(Object* apArg1, void* apArg2)
+void hkbInternal_luaL_loadfile(lua_State* apArg1, void* apArg2)
 {
     hkbInternal_hksL_loadfile(apArg1, &apArg1->m10->m558, apArg2);
 }
@@ -19007,24 +19007,24 @@ void hkbInternal_luaL_loadstring(void)
 
 // @f4 0x141a0fea0
 namespace ns_hkbInternal_hksi_luaL_loadstring {
-struct Object;
-struct Object2;
+struct lua_State;
+struct HksGlobal;
 
-struct Object
+struct lua_State
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    HksGlobal* m10; // +0x10
 };
 
-struct Object2
+struct HksGlobal
 {
     uint8_t pad0[0x558];
     unsigned char m558; // +0x558
 };
 
-void hkbInternal_hksi_hksL_loadstring(Object*, void*, void*);
+void hkbInternal_hksi_hksL_loadstring(lua_State*, void*, void*);
 
-void hkbInternal_hksi_luaL_loadstring(Object* apArg1, void* apArg2)
+void hkbInternal_hksi_luaL_loadstring(lua_State* apArg1, void* apArg2)
 {
     hkbInternal_hksi_hksL_loadstring(apArg1, &apArg1->m10->m558, apArg2);
 }
@@ -19283,20 +19283,20 @@ void hkbInternal_luaL_prepbuffer(void)
 
 // @f4 0x141a10160
 namespace ns_hkbInternal_hksi_luaL_prepbuffer {
-struct Object;
+struct luaL_Buffer;
 
-struct Object
+struct luaL_Buffer
 {
-    void* m0; // +0x0
+    void* p; // +0x0
     uint8_t pad8[0x10];
     unsigned char m18; // +0x18
 };
 
-void hkbInternal_hksi_bufferToStack(Object*);
+void hkbInternal_hksi_bufferToStack(luaL_Buffer*);
 
-void* hkbInternal_hksi_luaL_prepbuffer(Object* apArg1)
+void* hkbInternal_hksi_luaL_prepbuffer(luaL_Buffer* apArg1)
 {
-    if (apArg1->m0 != &apArg1->m18)
+    if (apArg1->p != &apArg1->m18)
     {
         hkbInternal_hksi_bufferToStack(apArg1);
     }
@@ -19317,23 +19317,23 @@ void hkbInternal_luaL_pushresult(void)
 
 // @f4 0x141a101a0
 namespace ns_hkbInternal_hksi_luaL_pushresult {
-struct Object;
+struct luaL_Buffer;
 
-struct Object
+struct luaL_Buffer
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int lvl; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* L; // +0x10
 };
 
 void hkbInternal_hksi_lua_concat(void*, int);
 void hkbInternal_hksi_bufferToStack(void*);
 
-void hkbInternal_hksi_luaL_pushresult(Object* apArg1)
+void hkbInternal_hksi_luaL_pushresult(luaL_Buffer* apArg1)
 {
     hkbInternal_hksi_bufferToStack(apArg1);
-    hkbInternal_hksi_lua_concat(apArg1->m10, apArg1->m8);
+    hkbInternal_hksi_lua_concat(apArg1->L, apArg1->lvl);
 }
 }   // namespace ns_hkbInternal_hksi_luaL_pushresult
 
@@ -19558,17 +19558,17 @@ namespace hkbInternal
 
 // @f4 0x141a10460
 namespace ns_hkbInternal_hksi_luaL_unref {
-struct Container
+struct lua_State
 {
     uint8_t unk00[0x48];
     uint64_t end;
     uint64_t begin;
 };
 
-void* hkbInternal_hksi_lua_rawget_array_lud(Container* container, int index, int mode);
-void hkbInternal_hksi_lua_rawset_array_lud(Container* container, int index, int mode, int64_t value);
+void* hkbInternal_hksi_lua_rawget_array_lud(lua_State* container, int index, int mode);
+void hkbInternal_hksi_lua_rawset_array_lud(lua_State* container, int index, int mode, int64_t value);
 
-void hkbInternal_hksi_luaL_unref(Container* container, int index, int count)
+void hkbInternal_hksi_luaL_unref(lua_State* container, int index, int count)
 {
     if (count < 0)
         return;
@@ -21082,15 +21082,15 @@ int64_t hkbInternal_hks_BreakpointList_Find(int64_t self,uint64_t file,uint32_t 
 
 // @f4 0x141a11250
 namespace ns_hkbInternal_hks_BreakpointList_ValidateContainedBreakpoints {
-struct Object;
+struct BreakpointList;
 struct Object2;
-struct Object3;
+struct Debugger;
 
-struct Object
+struct BreakpointList
 {
     uint8_t pad0[0x400];
-    Object3* m400;
-    void* m408;
+    Debugger* m_parent;
+    void* m_first;
 };
 
 struct Object2
@@ -21101,7 +21101,7 @@ struct Object2
     int m424;
 };
 
-struct Object3
+struct Debugger
 {
     virtual void vf0();
     virtual void vf1();
@@ -21124,11 +21124,11 @@ struct Object3
 
 extern "C" int hkbInternal_hks_Breakpoint_containedInMethod(void*, void*);
 
-int hkbInternal_hks_BreakpointList_ValidateContainedBreakpoints(Object* apArg1, unsigned char apArg2, void* apArg3)
+int hkbInternal_hks_BreakpointList_ValidateContainedBreakpoints(BreakpointList* apArg1, unsigned char apArg2, void* apArg3)
 {
     int value6 = 0;
     unsigned char value2 = apArg2;
-    Object2* value5 = (Object2*)apArg1->m408;
+    Object2* value5 = (Object2*)apArg1->m_first;
     while (value5 != 0)
     {
         if (hkbInternal_hks_Breakpoint_containedInMethod(value5, apArg3) != 0)
@@ -21136,7 +21136,7 @@ int hkbInternal_hks_BreakpointList_ValidateContainedBreakpoints(Object* apArg1, 
             if (value2 != 0)
             {
                 ++value5->m424;
-                apArg1->m400->vf16(value5, value2);
+                apArg1->m_parent->vf16(value5, value2);
                 value6 = 1;
             }
             else
@@ -21151,7 +21151,7 @@ int hkbInternal_hks_BreakpointList_ValidateContainedBreakpoints(Object* apArg1, 
                 }
                 else
                 {
-                    apArg1->m400->vf16(value5, 0);
+                    apArg1->m_parent->vf16(value5, 0);
                     value6 = 1;
                 }
             }
@@ -21258,9 +21258,9 @@ bool DebugInstance::SteppingTest(lua_State* state, int line)
 
 // @f4 0x141a114b0
 namespace ns_hkbInternal_hks_DebugInstance_CFunctionCall {
-struct Object;
+struct DebugInstance;
 
-struct Object
+struct DebugInstance
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -21269,13 +21269,13 @@ struct Object
     int m20; // +0x20
 };
 
-void hkbInternal_hks_DebugInstance_SaveStateForDebugging(Object*, void*, void*);
-void hkbInternal_hks_DebugInstance_RestoreStateAfterDebugging(Object*, void*);
-void hkbInternal_hks_DebugInstance_SteppingCallHandler(Object*, void*, void*, void*);
-int hkbInternal_hks_Debugger_OnCFunctionCall(void*, Object*, void*);
-void hkbInternal_hks_Debugger_OnPaused(void*, Object*);
+void hkbInternal_hks_DebugInstance_SaveStateForDebugging(DebugInstance*, void*, void*);
+void hkbInternal_hks_DebugInstance_RestoreStateAfterDebugging(DebugInstance*, void*);
+void hkbInternal_hks_DebugInstance_SteppingCallHandler(DebugInstance*, void*, void*, void*);
+int hkbInternal_hks_Debugger_OnCFunctionCall(void*, DebugInstance*, void*);
+void hkbInternal_hks_Debugger_OnPaused(void*, DebugInstance*);
 
-void hkbInternal_hks_DebugInstance_CFunctionCall(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void hkbInternal_hks_DebugInstance_CFunctionCall(DebugInstance* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if (apArg1->m20 == 0)
     {
@@ -21501,45 +21501,45 @@ void hkbInternal_hks_DebugInstance_Exception(int64_t self,int64_t s,uint32_t err
 
 // @f4 0x141a11900
 namespace ns_hkbInternal_hks_DebugInstance_SendRuntimeProfileStats {
-struct Record
+struct RuntimeProfilerStats
 {
-    int32_t elapsed0;
-    int32_t elapsed1;
-    int32_t elapsed2;
-    int32_t elapsed3;
+    int32_t hksTime;
+    int32_t callbackTime;
+    int32_t gcTime;
+    int32_t cFinalizerTime;
     uint64_t marker;
     uint64_t value0;
     uint64_t value1;
 };
 
-struct Counters
+struct RuntimeProfileData
 {
     uint8_t unk00[0x18];
-    uint64_t counter0;
-    uint64_t counter1;
-    uint64_t counter2;
-    uint64_t counter3;
+    uint64_t frameStats_hksTime;
+    uint64_t frameStats_callbackTime;
+    uint64_t frameStats_gcTime;
+    uint64_t frameStats_cFinalizerTime;
     uint8_t unk38[0x18];
     uint32_t value0;
     uint8_t unk54[0x04];
     uint32_t value1;
 };
 
-struct Inner
+struct HksGlobal
 {
     uint8_t unk00[0x18];
     uint64_t marker;
     uint8_t unk20[0x488];
-    Counters counters;
+    RuntimeProfileData m_runProfilerData;
 };
 
-struct Source
+struct lua_State
 {
     uint8_t unk00[0x10];
-    Inner* inner;
+    HksGlobal* inner;
 };
 
-struct Context
+struct DebugInstance
 {
     uint8_t unk00[0x08];
     void* current;
@@ -21549,10 +21549,10 @@ struct Context
     uint8_t unk24[0x2c];
     int32_t count;
     uint8_t unk54[0x04];
-    Record records[30];
+    RuntimeProfilerStats records[30];
 };
 
-void hkbInternal_hks_Debugger_OnRuntimeProfileStats(void* callback, Context* context, Record* records);
+void hkbInternal_hks_Debugger_OnRuntimeProfileStats(void* callback, DebugInstance* context, RuntimeProfilerStats* records);
 double hkbInternal_hks_calculateFrequency();
 
 static inline double UnsignedToDouble(uint64_t value)
@@ -21560,7 +21560,7 @@ static inline double UnsignedToDouble(uint64_t value)
     return (double)value;
 }
 
-void hkbInternal_hks_DebugInstance_SendRuntimeProfileStats(Context* context, Source* source)
+void hkbInternal_hks_DebugInstance_SendRuntimeProfileStats(DebugInstance* context, lua_State* source)
 {
     if (context->guard != 0)
         return;
@@ -21575,15 +21575,15 @@ void hkbInternal_hks_DebugInstance_SendRuntimeProfileStats(Context* context, Sou
         context->count = 0;
     }
 
-    Counters* counters = &source->inner->counters;
+    RuntimeProfileData* counters = &source->inner->m_runProfilerData;
     double frequency = hkbInternal_hks_calculateFrequency();
-    uint64_t first = counters->counter0;
+    uint64_t first = counters->frameStats_hksTime;
     double scale = 1.0 / frequency;
 
-    context->records[context->count].elapsed0 = (int32_t)(UnsignedToDouble(first) * scale * 1000.0);
-    context->records[context->count].elapsed1 = (int32_t)(UnsignedToDouble(counters->counter1) * scale * 1000.0);
-    context->records[context->count].elapsed2 = (int32_t)(UnsignedToDouble(counters->counter2) * scale * 1000.0);
-    context->records[context->count].elapsed3 = (int32_t)(UnsignedToDouble(counters->counter3) * scale * 1000.0);
+    context->records[context->count].hksTime = (int32_t)(UnsignedToDouble(first) * scale * 1000.0);
+    context->records[context->count].callbackTime = (int32_t)(UnsignedToDouble(counters->frameStats_callbackTime) * scale * 1000.0);
+    context->records[context->count].gcTime = (int32_t)(UnsignedToDouble(counters->frameStats_gcTime) * scale * 1000.0);
+    context->records[context->count].cFinalizerTime = (int32_t)(UnsignedToDouble(counters->frameStats_cFinalizerTime) * scale * 1000.0);
 
     context->records[context->count].marker = source->inner->marker;
     context->records[context->count].value0 = counters->value0;
@@ -21596,7 +21596,7 @@ void hkbInternal_hks_DebugInstance_SendRuntimeProfileStats(Context* context, Sou
 
 // @f4 0x141a11a90
 namespace ns_hkbInternal_hks_DebugInstance_FileLoadEvent {
-struct Holder {
+struct DebugInstance {
     uint64_t unk00;
     void* value;
     uint64_t unk10;
@@ -21604,9 +21604,9 @@ struct Holder {
     int depth;
 };
 
-void hkbInternal_hks_Debugger_OnFileLoad(void* target, Holder* holder);
+void hkbInternal_hks_Debugger_OnFileLoad(void* target, DebugInstance* holder);
 
-void hkbInternal_hks_DebugInstance_FileLoadEvent(Holder* holder, void* value) {
+void hkbInternal_hks_DebugInstance_FileLoadEvent(DebugInstance* holder, void* value) {
     int depth = holder->depth;
     if (depth <= 0) {
         holder->value = value;

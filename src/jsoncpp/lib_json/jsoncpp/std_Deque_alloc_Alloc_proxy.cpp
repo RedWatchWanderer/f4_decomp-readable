@@ -12,9 +12,9 @@ namespace std
 struct ContainerBase;
 
 // std::_Container_proxy-style record: owning container + first iterator
-struct Proxy
+struct _Container_proxy
 {
-	Proxy() : cont(0), firstIter(0) {}
+	_Container_proxy() : cont(0), firstIter(0) {}
 
 	ContainerBase* cont;  // 0x00
 	void* firstIter;                // 0x08
@@ -44,15 +44,15 @@ struct LocalAllocator
 
 struct ContainerBase
 {
-	Proxy* proxy;         // 0x00
+	_Container_proxy* proxy;         // 0x00
 
 	void std_Deque_alloc_Alloc_proxy();  // allocate the iterator-debug proxy
 };
 
 void ContainerBase::std_Deque_alloc_Alloc_proxy()
 {
-	LocalAllocator<Proxy> alproxy;
+	LocalAllocator<_Container_proxy> alproxy;
 	proxy = alproxy.allocate(1);
-	alproxy.construct(proxy, Proxy());
+	alproxy.construct(proxy, _Container_proxy());
 	proxy->cont = this;
 }

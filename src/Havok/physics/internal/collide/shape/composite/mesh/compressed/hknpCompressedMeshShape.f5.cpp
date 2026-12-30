@@ -2452,7 +2452,7 @@ class hknpShapeUtil
 			hkVector4f* __restrict offsetOut);
 };
 
-class hkBitFieldStandIn
+class hkBitField
 {
 	public:
 
@@ -2468,7 +2468,7 @@ class hknpCompressedMeshShape : public hknpShape
 	public:
 
 		hkUint8 m_compositeData[0x40];
-		hkBitFieldStandIn m_quadIsFlat;
+		hkBitField m_quadIsFlat;
 };
 
 namespace hknpCompressedMeshShapeInternals
@@ -3539,7 +3539,7 @@ class hknpShapeUtil
 			hkVector4f* __restrict offsetOut);
 };
 
-class hkBitFieldStandIn
+class hkBitField
 {
 	public:
 
@@ -3555,7 +3555,7 @@ class hknpCompressedMeshShape : public hknpShape
 	public:
 
 		hkUint8 m_compositeData[0x40];
-		hkBitFieldStandIn m_quadIsFlat;
+		hkBitField m_quadIsFlat;
 };
 
 namespace hknpCompressedMeshShapeInternals
@@ -4661,7 +4661,7 @@ class hknpShapeUtil
 			hkVector4f* __restrict offsetOut);
 };
 
-class hkBitFieldStandIn
+class hkBitField
 {
 	public:
 
@@ -4678,7 +4678,7 @@ class hknpCompressedMeshShape : public hknpShape
 
 		hkUint8 m_compositeData[0x40];
 		__forceinline hkBool32 isTrianglePartOfQuad(hknpShapeKey key) const { return m_quadIsFlat.getSize() && m_quadIsFlat.get(key >> 1); }
-		hkBitFieldStandIn m_quadIsFlat;
+		hkBitField m_quadIsFlat;
 };
 
 namespace hknpCompressedMeshShapeInternals
@@ -5691,7 +5691,7 @@ class hknpShapeUtil
 			hkVector4f* __restrict offsetOut);
 };
 
-class hkBitFieldStandIn
+class hkBitField
 {
 	public:
 
@@ -5707,7 +5707,7 @@ class hknpCompressedMeshShape : public hknpShape
 	public:
 
 		hkUint8 m_compositeData[0x40];
-		hkBitFieldStandIn m_quadIsFlat;
+		hkBitField m_quadIsFlat;
 };
 
 namespace hknpCompressedMeshShapeInternals
@@ -6783,7 +6783,7 @@ class hknpShapeUtil
 			hkVector4f* __restrict offsetOut);
 };
 
-class hkBitFieldStandIn
+class hkBitField
 {
 	public:
 
@@ -6799,7 +6799,7 @@ class hknpCompressedMeshShape : public hknpShape
 	public:
 
 		hkUint8 m_compositeData[0x40];
-		hkBitFieldStandIn m_quadIsFlat;
+		hkBitField m_quadIsFlat;
 };
 
 namespace hknpCompressedMeshShapeInternals
@@ -10832,7 +10832,7 @@ class hknpShapeUtil
 			hkVector4f* __restrict offsetOut);
 };
 
-class hkBitFieldStandIn
+class hkBitField
 {
 	public:
 
@@ -10848,7 +10848,7 @@ class hknpCompressedMeshShape : public hknpShape
 	public:
 
 		hkUint8 m_compositeData[0x40];
-		hkBitFieldStandIn m_quadIsFlat;
+		hkBitField m_quadIsFlat;
 };
 
 namespace hknpCompressedMeshShapeInternals
@@ -11867,7 +11867,7 @@ class hknpShapeUtil
 			hkVector4f* __restrict offsetOut);
 };
 
-class hkBitFieldStandIn
+class hkBitField
 {
 	public:
 
@@ -11883,7 +11883,7 @@ class hknpCompressedMeshShape : public hknpShape
 	public:
 
 		hkUint8 m_compositeData[0x40];
-		hkBitFieldStandIn m_quadIsFlat;
+		hkBitField m_quadIsFlat;
 };
 
 namespace hknpCompressedMeshShapeInternals
@@ -12932,7 +12932,7 @@ class hknpShapeUtil
 			hkVector4f* __restrict offsetOut);
 };
 
-class hkBitFieldStandIn
+class hkBitField
 {
 	public:
 
@@ -12948,7 +12948,7 @@ class hknpCompressedMeshShape : public hknpShape
 	public:
 
 		hkUint8 m_compositeData[0x40];
-		hkBitFieldStandIn m_quadIsFlat;
+		hkBitField m_quadIsFlat;
 };
 
 namespace hknpCompressedMeshShapeInternals

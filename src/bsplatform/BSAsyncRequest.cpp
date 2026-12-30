@@ -42,20 +42,20 @@ uint64_t std_vector_char_bnet_impl_StdAllocator_char_reserve(uint64_t arg1, uint
 
 // @f4 0x1425e5f50
 namespace ns_BSPlatform_BSUploadRequest_ctor_BSAsyncRequest {
-struct Object;
+struct BSUploadRequest;
 struct Arg1;
 
-struct Object
+struct BSUploadRequest
 {
 	void** pVtable;
 	char pad08[0x58];
-	unsigned __int64 u60;
-	unsigned __int64 u68;
-	unsigned __int64 u70;
-	unsigned __int64 u78;
-	unsigned __int64 u80;
-	unsigned __int64 u88;
-	unsigned __int64 u90;
+	unsigned __int64 upSource;
+	unsigned __int64 uiUploadDataSize;
+	unsigned __int64 upChunkBuffer;
+	unsigned __int64 uiCurrentChunkSize;
+	unsigned __int64 uiTotalChunks;
+	unsigned __int64 uiTotalBytesUploaded;
+	unsigned __int64 uiTotalChunksUploaded;
 };
 
 struct Arg1
@@ -73,21 +73,21 @@ struct Arg1
 extern void* BSPlatform_BSUploadRequest_vftable[];
 void BSPlatform_BSAsyncRequest_ctor();
 
-Object* BSPlatform_BSUploadRequest_ctor_BSAsyncRequest(Object* apThis, Arg1* apArg1)
+BSUploadRequest* BSPlatform_BSUploadRequest_ctor_BSAsyncRequest(BSUploadRequest* apThis, Arg1* apArg1)
 {
 	BSPlatform_BSAsyncRequest_ctor();
 	apThis->pVtable = BSPlatform_BSUploadRequest_vftable;
 	unsigned __int64 u602 = apArg1->u60;
 	apArg1->u60 = 0;
-	apThis->u60 = u602;
-	apThis->u68 = apArg1->u68;
+	apThis->upSource = u602;
+	apThis->uiUploadDataSize = apArg1->u68;
 	unsigned __int64 u702 = apArg1->u70;
 	apArg1->u70 = 0;
-	apThis->u70 = u702;
-	apThis->u78 = apArg1->u78;
-	apThis->u80 = apArg1->u80;
-	apThis->u88 = apArg1->u88;
-	apThis->u90 = apArg1->u90;
+	apThis->upChunkBuffer = u702;
+	apThis->uiCurrentChunkSize = apArg1->u78;
+	apThis->uiTotalChunks = apArg1->u80;
+	apThis->uiTotalBytesUploaded = apArg1->u88;
+	apThis->uiTotalChunksUploaded = apArg1->u90;
 	apArg1->u68 = 0;
 	apArg1->u78 = 0;
 	apArg1->u80 = 0;

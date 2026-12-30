@@ -61,30 +61,30 @@ int Sun_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* ite
 
 // @f4 0x1406598e0
 namespace ns_Sun_GetSunOcclusionPercent {
-struct Object;
-struct Object2;
+struct Sun;
+struct BSShaderAccumulator;
 
-struct Object
+struct Sun
 {
     uint8_t pad0[0x50];
-    Object2* m50; // +0x50
+    BSShaderAccumulator* spSunAccumulator; // +0x50
 };
 
-struct Object2
+struct BSShaderAccumulator
 {
     uint8_t pad0[0x60];
-    float m60; // +0x60
+    float fPercentSunOccludedStored; // +0x60
 };
 
 extern __declspec(thread) int etMemContextS;
 
-float Sun_GetSunOcclusionPercent(Object* apArg1)
+float Sun_GetSunOcclusionPercent(Sun* apArg1)
 {
     int value = etMemContextS;
     etMemContextS = 0x5a;
-    if (apArg1->m50 != 0)
+    if (apArg1->spSunAccumulator != 0)
     {
-        float value3 = apArg1->m50->m60;
+        float value3 = apArg1->spSunAccumulator->fPercentSunOccludedStored;
         etMemContextS = value;
         return value3;
     }
@@ -119,43 +119,43 @@ void Sun_CalcDirectionalAmbient(Float3* out, const Float3* scale, const Color32*
 // @f4 0x140659ad0
 namespace ns_Sun_dtor {
 struct Sun;
-struct Object2;
-struct Object3;
+struct NiNode;
+struct NiBillboardNode;
 struct Object4;
-struct Object5;
+struct BSTriShape;
 struct Object6;
 struct Object7;
-struct Object8;
+struct NiDirectionalLight;
 struct Object9;
-struct Object10;
+struct BSShaderAccumulator;
 
 struct Sun
 {
     void* m0; // +0x0
-    Object2* spRoot_m_pObject; // +0x8
-    Object3* spSunBaseNode_m_pObject; // +0x10
+    NiNode* spRoot_m_pObject; // +0x8
+    NiBillboardNode* spSunBaseNode_m_pObject; // +0x10
     Object4* spSunGlareNode_m_pObject; // +0x18
-    Object5* spSunBase_m_pObject; // +0x20
+    BSTriShape* spSunBase_m_pObject; // +0x20
     Object6* spSunQuery_m_pObject; // +0x28
     Object7* spSunGlare_m_pObject; // +0x30
-    Object8* spLight_m_pObject; // +0x38
+    NiDirectionalLight* spLight_m_pObject; // +0x38
     Object9* spCloudLight_m_pObject; // +0x40
     uint8_t pad48[0x8];
-    Object10* spSunAccumulator_m_pObject; // +0x50
+    BSShaderAccumulator* spSunAccumulator_m_pObject; // +0x50
 };
 
-struct Object2
+struct NiNode
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiBillboardNode
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
@@ -165,11 +165,11 @@ struct Object4
     int m8; // +0x8
 };
 
-struct Object5
+struct BSTriShape
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object6
@@ -186,11 +186,11 @@ struct Object7
     int m8; // +0x8
 };
 
-struct Object8
+struct NiDirectionalLight
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object9
@@ -200,11 +200,11 @@ struct Object9
     int m8; // +0x8
 };
 
-struct Object10
+struct BSShaderAccumulator
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -216,9 +216,9 @@ void Sun_dtor(Sun* apThis)
     apThis->m0 = Sun_vftable;
     if (apThis->spRoot_m_pObject != 0)
     {
-        Object2* value = apThis->spRoot_m_pObject;
+        NiNode* value = apThis->spRoot_m_pObject;
         apThis->spRoot_m_pObject = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
@@ -226,9 +226,9 @@ void Sun_dtor(Sun* apThis)
     }
     if (apThis->spSunBaseNode_m_pObject != 0)
     {
-        Object3* value3 = apThis->spSunBaseNode_m_pObject;
+        NiBillboardNode* value3 = apThis->spSunBaseNode_m_pObject;
         apThis->spSunBaseNode_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value3->m8) == 0)
+        if (_InterlockedDecrement((long*)&value3->m_uiRefCount) == 0)
         {
             value3->vf1();
         }
@@ -244,9 +244,9 @@ void Sun_dtor(Sun* apThis)
     }
     if (apThis->spSunBase_m_pObject != 0)
     {
-        Object5* value7 = apThis->spSunBase_m_pObject;
+        BSTriShape* value7 = apThis->spSunBase_m_pObject;
         apThis->spSunBase_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value7->m8) == 0)
+        if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
         {
             value7->vf1();
         }
@@ -271,9 +271,9 @@ void Sun_dtor(Sun* apThis)
     }
     if (apThis->spLight_m_pObject != 0)
     {
-        Object8* value13 = apThis->spLight_m_pObject;
+        NiDirectionalLight* value13 = apThis->spLight_m_pObject;
         apThis->spLight_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value13->m8) == 0)
+        if (_InterlockedDecrement((long*)&value13->m_uiRefCount) == 0)
         {
             value13->vf1();
         }
@@ -289,17 +289,17 @@ void Sun_dtor(Sun* apThis)
     }
     if (apThis->spSunAccumulator_m_pObject != 0)
     {
-        Object10* value17 = apThis->spSunAccumulator_m_pObject;
+        BSShaderAccumulator* value17 = apThis->spSunAccumulator_m_pObject;
         apThis->spSunAccumulator_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value17->m8) == 0)
+        if (_InterlockedDecrement((long*)&value17->m_uiRefCount) == 0)
         {
             value17->vf1();
         }
     }
     if (apThis->spSunAccumulator_m_pObject != 0)
     {
-        Object10* value19 = apThis->spSunAccumulator_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spSunAccumulator_m_pObject->m8) == 0)
+        BSShaderAccumulator* value19 = apThis->spSunAccumulator_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spSunAccumulator_m_pObject->m_uiRefCount) == 0)
         {
             value19->vf1();
         }
@@ -314,8 +314,8 @@ void Sun_dtor(Sun* apThis)
     }
     if (apThis->spLight_m_pObject != 0)
     {
-        Object8* value23 = apThis->spLight_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spLight_m_pObject->m8) == 0)
+        NiDirectionalLight* value23 = apThis->spLight_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spLight_m_pObject->m_uiRefCount) == 0)
         {
             value23->vf1();
         }
@@ -338,8 +338,8 @@ void Sun_dtor(Sun* apThis)
     }
     if (apThis->spSunBase_m_pObject != 0)
     {
-        Object5* value29 = apThis->spSunBase_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spSunBase_m_pObject->m8) == 0)
+        BSTriShape* value29 = apThis->spSunBase_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spSunBase_m_pObject->m_uiRefCount) == 0)
         {
             value29->vf1();
         }
@@ -354,8 +354,8 @@ void Sun_dtor(Sun* apThis)
     }
     if (apThis->spSunBaseNode_m_pObject != 0)
     {
-        Object3* value33 = apThis->spSunBaseNode_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spSunBaseNode_m_pObject->m8) == 0)
+        NiBillboardNode* value33 = apThis->spSunBaseNode_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spSunBaseNode_m_pObject->m_uiRefCount) == 0)
         {
             value33->vf1();
         }
@@ -387,22 +387,22 @@ struct QueryObject : IQueryable {
 };
 
 // Intermediate object holding the queryable pointer.
-struct Holder {
+struct BSTriShape {
     char padding[0x138];
     QueryObject* queryable;
 };
 
 // Owning object holding the intermediate pointer.
-struct Owner {
+struct Sun {
     char padding[0x30];
-    Holder* holder;
+    BSTriShape* spSunGlare;
 };
 
-float Sun_GetIntensity(Owner* self) {
-    if (self->holder->queryable != nullptr &&
-        self->holder->queryable->getType() == &BSSkyShaderProperty_ms_RTTI &&
-        self->holder->queryable != nullptr)
-        return self->holder->queryable->value;
+float Sun_GetIntensity(Sun* self) {
+    if (self->spSunGlare->queryable != nullptr &&
+        self->spSunGlare->queryable->getType() == &BSSkyShaderProperty_ms_RTTI &&
+        self->spSunGlare->queryable != nullptr)
+        return self->spSunGlare->queryable->value;
     return 0.0f;
 }
 }   // namespace ns_Sun_GetIntensity
@@ -449,16 +449,16 @@ struct Holder {
     uint64_t unk98;
 };
 
-struct Intermediate {
+struct BSTriShape {
     uint8_t unk00[0x138];
     Holder* target;
 };
 
-struct Object {
+struct Sun {
     uint8_t unk00[0x20];
-    Intermediate* primary;
+    BSTriShape* spSunBase;
     uint8_t pad28[0x8];
-    Intermediate* secondary;
+    BSTriShape* spSunGlare;
 };
 
 static __forceinline bool IsMatchingType(Holder* holder)
@@ -497,38 +497,38 @@ static __forceinline void ProcessHolder(Holder* holder)
     }
 }
 
-void Sun_RemoveTextures(Object* object)
+void Sun_RemoveTextures(Sun* object)
 {
-    ProcessHolder(object->primary->target);
-    ProcessHolder(object->secondary->target);
+    ProcessHolder(object->spSunBase->target);
+    ProcessHolder(object->spSunGlare->target);
 }
 }   // namespace ns_Sun_RemoveTextures
 
 // @f4 0x14065bb70
 namespace ns_Sun_SetAccumulator {
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct BSShaderAccumulator {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long refCount;
 };
 
 // An object holding a counted pointer at +0x50.  src: reasoned name
-struct Holder {
+struct Sun {
     char unknown000[0x50];
-    RefObject* object;
+    BSShaderAccumulator* spSunAccumulator;
 
-    void Sun_SetAccumulator(RefObject* other);
+    void Sun_SetAccumulator(BSShaderAccumulator* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::Sun_SetAccumulator(RefObject* other)
+void Sun::Sun_SetAccumulator(BSShaderAccumulator* other)
 {
-    RefObject* old = object;
+    BSShaderAccumulator* old = spSunAccumulator;
     if (old != other) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        spSunAccumulator = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }

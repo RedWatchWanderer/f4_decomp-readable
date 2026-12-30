@@ -87,39 +87,39 @@ uint64_t BGSAIOperationsMeter_ctor(uint64_t self)
 namespace ns_BGSAIOperationsMeter_NewFrame {
 extern uint32_t iPathRequestsAllowedPerFrame_uValue_str;
 
-struct StreamState
+struct BGSAIOperationsMeter
 {
     uint32_t unk00;
-    uint32_t position;
-    uint32_t generation;
-    uint32_t pending;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t highWater;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
+    uint32_t uiPathRequestsAllowedThisFrame;
+    uint32_t uiPathRequestsAllowedPerFrame;
+    uint32_t uiPathRequestsDeniedThisFrame;
+    uint32_t uiPathRequestsUnskippableThisFrame;
+    uint32_t uiPathRequestsDeniedTotal;
+    uint32_t uiMaxPathRequestsAllowed;
+    uint32_t uiEnumRefsAllowedThisFrame;
+    uint32_t uiEnumRefsAllowedPerFrame;
+    uint32_t uiEnumRefsDeniedThisFrame;
+    uint32_t uiEnumRefsDeniedTotal;
+    uint32_t uiUpdateDetectionsAllowedThisFrame;
 };
 
-void BGSAIOperationsMeter_NewFrame(StreamState* state)
+void BGSAIOperationsMeter_NewFrame(BGSAIOperationsMeter* state)
 {
-    uint32_t high = state->position;
-    if (state->highWater > high)
-        high = state->highWater;
-    state->highWater = high;
+    uint32_t high = state->uiPathRequestsAllowedThisFrame;
+    if (state->uiMaxPathRequestsAllowed > high)
+        high = state->uiMaxPathRequestsAllowed;
+    state->uiMaxPathRequestsAllowed = high;
 
-    if (state->pending > 0)
-        ++state->generation;
+    if (state->uiPathRequestsDeniedThisFrame > 0)
+        ++state->uiPathRequestsAllowedPerFrame;
     else
-        state->generation = iPathRequestsAllowedPerFrame_uValue_str;
+        state->uiPathRequestsAllowedPerFrame = iPathRequestsAllowedPerFrame_uValue_str;
 
-    state->position = 0;
-    state->pending = 0;
-    state->unk1c = 0;
-    state->unk24 = 0;
-    state->unk2c = 0;
+    state->uiPathRequestsAllowedThisFrame = 0;
+    state->uiPathRequestsDeniedThisFrame = 0;
+    state->uiEnumRefsAllowedThisFrame = 0;
+    state->uiEnumRefsDeniedThisFrame = 0;
+    state->uiUpdateDetectionsAllowedThisFrame = 0;
 }
 }   // namespace ns_BGSAIOperationsMeter_NewFrame
 
@@ -152,35 +152,35 @@ extern "C" bool BGSAIOperationsMeter_CheckPermissionForPathing(BGSAIOperationsMe
 // @f4 0x1406a2df0
 namespace ns_BGSAIOperationsMeter_LogPathing {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BGSAIOperationsMeter {
     uint8_t unknown0[4];
-    int value;
+    int uiPathRequestsAllowedThisFrame;
 };
 
 // Updates the object's field in place.
-void BGSAIOperationsMeter_LogPathing(Owner* p) { p->value++; }
+void BGSAIOperationsMeter_LogPathing(BGSAIOperationsMeter* p) { p->uiPathRequestsAllowedThisFrame++; }
 }   // namespace ns_BGSAIOperationsMeter_LogPathing
 
 // @f4 0x1406a2e00
 namespace ns_BGSAIOperationsMeter_CheckAndLogPermissionForPathing {
-struct Counter {
+struct BGSAIOperationsMeter {
     uint8_t pad0[0x4];
-    uint32_t current;
-    uint32_t limit;
-    uint32_t overflowA;
+    uint32_t uiPathRequestsAllowedThisFrame;
+    uint32_t uiPathRequestsAllowedPerFrame;
+    uint32_t uiPathRequestsDeniedThisFrame;
     uint8_t pad10[0x4];
-    uint32_t overflowB;
+    uint32_t uiPathRequestsDeniedTotal;
 };
 
-bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(Counter* obj)
+bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BGSAIOperationsMeter* obj)
 {
-    uint32_t cur = obj->current;
-    bool ok = cur < obj->limit;
+    uint32_t cur = obj->uiPathRequestsAllowedThisFrame;
+    bool ok = cur < obj->uiPathRequestsAllowedPerFrame;
     if (ok) {
-        obj->current = cur + 1;
+        obj->uiPathRequestsAllowedThisFrame = cur + 1;
     } else {
-        obj->overflowA++;
-        obj->overflowB++;
+        obj->uiPathRequestsDeniedThisFrame++;
+        obj->uiPathRequestsDeniedTotal++;
     }
     return ok;
 }
@@ -188,22 +188,22 @@ bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(Counter* obj)
 
 // @f4 0x1406a2e20
 namespace ns_BGSAIOperationsMeter_CheckPermissionForEnumRefs {
-struct Counter
+struct BGSAIOperationsMeter
 {
     uint8_t unknown000[0x1c];
-    uint32_t limit;
-    uint32_t value;
-    uint32_t firstCount;
-    uint32_t secondCount;
+    uint32_t uiEnumRefsAllowedThisFrame;
+    uint32_t uiEnumRefsAllowedPerFrame;
+    uint32_t uiEnumRefsDeniedThisFrame;
+    uint32_t uiEnumRefsDeniedTotal;
 };
 
-bool BGSAIOperationsMeter_CheckPermissionForEnumRefs(Counter* counter)
+bool BGSAIOperationsMeter_CheckPermissionForEnumRefs(BGSAIOperationsMeter* counter)
 {
-    bool limitExceeded = counter->limit < counter->value;
+    bool limitExceeded = counter->uiEnumRefsAllowedThisFrame < counter->uiEnumRefsAllowedPerFrame;
     if (!limitExceeded)
     {
-        ++counter->firstCount;
-        ++counter->secondCount;
+        ++counter->uiEnumRefsDeniedThisFrame;
+        ++counter->uiEnumRefsDeniedTotal;
     }
     return limitExceeded;
 }
@@ -212,13 +212,13 @@ bool BGSAIOperationsMeter_CheckPermissionForEnumRefs(Counter* counter)
 // @f4 0x1406a2e40
 namespace ns_BGSAIOperationsMeter_LogEnumRefs {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BGSAIOperationsMeter {
     uint8_t unknown0[28];
-    int value;
+    int uiEnumRefsAllowedThisFrame;
 };
 
 // Updates the object's field in place.
-void BGSAIOperationsMeter_LogEnumRefs(Owner* p) { p->value++; }
+void BGSAIOperationsMeter_LogEnumRefs(BGSAIOperationsMeter* p) { p->uiEnumRefsAllowedThisFrame++; }
 }   // namespace ns_BGSAIOperationsMeter_LogEnumRefs
 
 // @f4 0x1406a2e50
@@ -253,13 +253,13 @@ bool BGSAIOperationsMeter_CheckAndLogPermissionForEnumRefs(Obj* self)
 // @f4 0x1406a2e70
 namespace ns_BGSAIOperationsMeter_LogUpdateDetection {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BGSAIOperationsMeter {
     uint8_t unknown0[44];
-    int value;
+    int uiUpdateDetectionsAllowedThisFrame;
 };
 
 // Updates the object's field in place.
-void BGSAIOperationsMeter_LogUpdateDetection(Owner* p) { p->value++; }
+void BGSAIOperationsMeter_LogUpdateDetection(BGSAIOperationsMeter* p) { p->uiUpdateDetectionsAllowedThisFrame++; }
 }   // namespace ns_BGSAIOperationsMeter_LogUpdateDetection
 
 // @f4 0x1406a2e80

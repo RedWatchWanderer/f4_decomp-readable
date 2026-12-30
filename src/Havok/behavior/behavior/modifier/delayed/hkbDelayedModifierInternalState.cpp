@@ -61,7 +61,7 @@ hkReferencedObject* hkbDelayedModifier::createInternalState()
 
 // @f4 0x141fcb2f0
 namespace ns_hkbDelayedModifier_getInternalState {
-struct Source
+struct hkbDelayedModifier
 {
     uint8_t unk00[0x68];
     uint32_t value;
@@ -75,7 +75,7 @@ struct Dest
     uint8_t flag;
 };
 
-void hkbDelayedModifier_getInternalState(const Source* source, Dest* dest)
+void hkbDelayedModifier_getInternalState(const hkbDelayedModifier* source, Dest* dest)
 {
     dest->value = source->value;
     dest->flag = source->flag;
@@ -91,17 +91,17 @@ struct Source
     uint8_t flag;
 };
 
-struct Dest
+struct hkbDelayedModifier
 {
     uint8_t unk00[0x68];
-    uint32_t value;
-    uint8_t flag;
+    uint32_t m_secondsElapsed;
+    uint8_t m_isActive;
 };
 
-void hkbDelayedModifier_setInternalState(Dest* dest, const Source* source)
+void hkbDelayedModifier_setInternalState(hkbDelayedModifier* dest, const Source* source)
 {
-    dest->value = source->value;
-    dest->flag = source->flag;
+    dest->m_secondsElapsed = source->value;
+    dest->m_isActive = source->flag;
 }
 }   // namespace ns_hkbDelayedModifier_setInternalState
 

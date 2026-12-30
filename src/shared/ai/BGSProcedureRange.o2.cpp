@@ -79,18 +79,18 @@ int hknpClosestHitCollector_getNumHits(const hknpClosestHitCollector* object)
 
 // @f4 0x140027260
 namespace ns_hknpClosestHitCollector_hasHit {
-struct Object;
+struct hknpClosestHitCollector;
 
-struct Object
+struct hknpClosestHitCollector
 {
     uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
+    unsigned char m_hasHit; // +0x80
 };
 
 
-bool hknpClosestHitCollector_hasHit(Object* apArg1)
+bool hknpClosestHitCollector_hasHit(hknpClosestHitCollector* apArg1)
 {
-    return (apArg1->m80 != 0);
+    return (apArg1->m_hasHit != 0);
 }
 }   // namespace ns_hknpClosestHitCollector_hasHit
 
@@ -215,53 +215,53 @@ void hkReferencedObject::removeReference() const
 
 // @f4 0x1400273f0
 namespace ns_hknpClosestHitCollector_reset {
-struct Object;
+struct hknpClosestHitCollector;
 
-struct Object
+struct hknpClosestHitCollector
 {
     uint8_t pad0[0x10];
     __m128 m10; // +0x10
     __m128 m20; // +0x20
     __m128 m30; // +0x30
-    int m40; // +0x40
+    int m_hit_m_fraction; // +0x40
     uint8_t pad44[0x4];
-    int m48; // +0x48
-    unsigned short m4c; // +0x4c
+    int m_hit_m_queryBodyInfo_m_bodyId; // +0x48
+    unsigned short m_hit_m_queryBodyInfo_m_shapeMaterialId; // +0x4c
     uint8_t pad4e[0x2];
-    unsigned int m50; // +0x50
-    int m54; // +0x54
-    void* m58; // +0x58
-    int m60; // +0x60
-    unsigned short m64; // +0x64
+    unsigned int m_hit_m_queryBodyInfo_m_shapeKey; // +0x50
+    int m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo; // +0x54
+    void* m_hit_m_queryBodyInfo_m_shapeUserData; // +0x58
+    int m_hit_m_hitBodyInfo_m_bodyId; // +0x60
+    unsigned short m_hit_m_hitBodyInfo_m_shapeMaterialId; // +0x64
     uint8_t pad66[0x2];
-    unsigned int m68; // +0x68
-    int m6c; // +0x6c
-    void* m70; // +0x70
+    unsigned int m_hit_m_hitBodyInfo_m_shapeKey; // +0x68
+    int m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo; // +0x6c
+    void* m_hit_m_hitBodyInfo_m_shapeUserData; // +0x70
     void* m78; // +0x78
-    unsigned char m80; // +0x80
+    unsigned char m_hasHit; // +0x80
 };
 
 
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 
-int hknpClosestHitCollector_reset(Object* apArg1)
+int hknpClosestHitCollector_reset(hknpClosestHitCollector* apArg1)
 {
     apArg1->m10 = g_vectorfConstants_34_m128_f32_0;
     apArg1->m78 = 0;
-    apArg1->m40 = 0x7f7fffee;
+    apArg1->m_hit_m_fraction = 0x7f7fffee;
     apArg1->m20 = _mm_setzero_ps();
     apArg1->m30 = _mm_setzero_ps();
-    (&apArg1->m48)[0] = 0x7fffffff;
-    apArg1->m50 = 0xffffffff;
-    apArg1->m4c = 0xffff;
-    apArg1->m54 = 0;
-    apArg1->m58 = 0;
-    apArg1->m60 = 0x7fffffff;
-    apArg1->m68 = 0xffffffff;
-    apArg1->m64 = 0xffff;
-    apArg1->m6c = 0;
-    apArg1->m70 = 0;
-    apArg1->m80 = 0;
+    (&apArg1->m_hit_m_queryBodyInfo_m_bodyId)[0] = 0x7fffffff;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeKey = 0xffffffff;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeMaterialId = 0xffff;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo = 0;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeUserData = 0;
+    apArg1->m_hit_m_hitBodyInfo_m_bodyId = 0x7fffffff;
+    apArg1->m_hit_m_hitBodyInfo_m_shapeKey = 0xffffffff;
+    apArg1->m_hit_m_hitBodyInfo_m_shapeMaterialId = 0xffff;
+    apArg1->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo = 0;
+    apArg1->m_hit_m_hitBodyInfo_m_shapeUserData = 0;
+    apArg1->m_hasHit = 0;
     return 0xffff;
 }
 }   // namespace ns_hknpClosestHitCollector_reset

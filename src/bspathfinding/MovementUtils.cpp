@@ -60,12 +60,12 @@ extern "C" float real_40c90fdb;
 extern "C" float real_40490fdb;
 extern "C" float real_c0c90fdb;
 
-struct Vec2 {
+struct NiPoint3 {
     float x;
     float y;
 };
 
-extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(const Vec2* a, const Vec2* b)
+extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(const NiPoint3* a, const NiPoint3* b)
 {
     float angle = atan2f_2(b->x, b->y);
     float result = angle - atan2f_2(a->x, a->y);
@@ -867,7 +867,7 @@ struct NiPoint3 {
   float length() const { return sqrtf(dot(*this)); }
 };
 
-struct MovementAxis {
+struct NiPoint3A {
   union {
     __m128 packed;
     struct {
@@ -882,30 +882,30 @@ struct MovementBasis {
 void MovementUtils_ComputeRotationFromEulerAngles(float yaw, float pitch, float roll, MovementBasis &basis);
 extern const NiPoint3 NiPoint3_ZERO;
 
-struct Movement {
-  MovementAxis angles;
-  float speed;
+struct MovementVector {
+  NiPoint3A angles;
+  float fSpeed;
 
   NiPoint3 velocity() const {
-    if (speed > 0) {
+    if (fSpeed > 0) {
       MovementBasis basis;
       MovementUtils_ComputeRotationFromEulerAngles(angles.z, angles.x, angles.y, basis);
       NiPoint3 forward = basis.forward;
-      return forward * speed;
+      return forward * fSpeed;
     }
     return NiPoint3_ZERO;
   }
 };
 
-void MovementUtils_DampenMovementVector(const Movement &current, const Movement &desired,
+void MovementUtils_DampenMovementVector(const MovementVector &current, const MovementVector &desired,
                    float acceleration, float deceleration, float dt,
-                   Movement &result) {
+                   MovementVector &result) {
   NiPoint3 from = current.velocity();
   NiPoint3 to = desired.velocity();
   NiPoint3 change = to - from;
   bool speedingUp =
-      (current.speed == 0 || (desired.speed > 0 && from.dot(to) > 0)) &&
-      desired.speed > current.speed;
+      (current.fSpeed == 0 || (desired.fSpeed > 0 && from.dot(to) > 0)) &&
+      desired.fSpeed > current.fSpeed;
   float limit = (speedingUp ? acceleration : deceleration) * dt;
   float length = change.length();
   if (length > limit) {
@@ -917,10 +917,10 @@ void MovementUtils_DampenMovementVector(const Movement &current, const Movement 
         -atan2f(change.z, sqrtf(change.x * change.x + change.y * change.y));
     result.angles.y = 0;
     result.angles.z = atan2f(change.x, change.y);
-    result.speed = change.length();
+    result.fSpeed = change.length();
   } else {
     result.angles.packed = desired.angles.packed;
-    result.speed = desired.speed;
+    result.fSpeed = desired.fSpeed;
   }
 }
 }   // namespace ns_MovementUtils_DampenMovementVector

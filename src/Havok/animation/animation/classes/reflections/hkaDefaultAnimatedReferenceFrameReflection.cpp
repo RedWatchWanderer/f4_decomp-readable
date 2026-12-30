@@ -101,20 +101,20 @@ hkaAnimatedReferenceFrame::hkaAnimatedReferenceFrame(hkFinishLoadedObjectFlag fl
 
 // @f4 0x141e128a0
 namespace ns_hkaDefaultAnimatedReferenceFrame_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkaDefaultAnimatedReferenceFrame;
 
-struct Object
+struct hkaDefaultAnimatedReferenceFrame
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_frameType; // +0x10
 };
 
 extern unsigned char hkaDefaultAnimatedReferenceFrame_vftable[];
 
-Object* hkaDefaultAnimatedReferenceFrame_ctor_hkFinishLoadedObjectFlag(Object* apArg1, void* apArg2, unsigned char apArg3)
+hkaDefaultAnimatedReferenceFrame* hkaDefaultAnimatedReferenceFrame_ctor_hkFinishLoadedObjectFlag(hkaDefaultAnimatedReferenceFrame* apArg1, void* apArg2, unsigned char apArg3)
 {
-    apArg1->m10 = apArg3;
+    apArg1->m_frameType = apArg3;
     apArg1->m0 = hkaDefaultAnimatedReferenceFrame_vftable;
     return apArg1;
 }
@@ -122,16 +122,16 @@ Object* hkaDefaultAnimatedReferenceFrame_ctor_hkFinishLoadedObjectFlag(Object* a
 
 // @f4 0x141e128c0
 namespace ns_hkaAnimatedReferenceFrame_dtor {
-struct Object;
+struct hkaAnimatedReferenceFrame;
 
-struct Object
+struct hkaAnimatedReferenceFrame
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkaAnimatedReferenceFrame_dtor(Object* apArg1)
+void* hkaAnimatedReferenceFrame_dtor(hkaAnimatedReferenceFrame* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -154,7 +154,7 @@ public:
 extern Allocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
-struct Object {
+struct hkaDefaultAnimatedReferenceFrame {
     const void* const* vtable;
     uint64_t unk08;
     uint64_t unk10;
@@ -164,23 +164,23 @@ struct Object {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* items;
-    uint32_t unk50;
-    int32_t count;
+    void* m_referenceFrameSamples_m_data;
+    uint32_t m_referenceFrameSamples_m_size;
+    int32_t m_referenceFrameSamples_m_capacityAndFlags;
 };
 
-void hkaDefaultAnimatedReferenceFrame_dtor(Object* buffer)
+void hkaDefaultAnimatedReferenceFrame_dtor(hkaDefaultAnimatedReferenceFrame* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk50 = 0;
+    int32_t count = buffer->m_referenceFrameSamples_m_capacityAndFlags;
+    buffer->m_referenceFrameSamples_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 16;
         LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->items, bytes);
+        allocator->unk20(buffer->m_referenceFrameSamples_m_data, bytes);
     }
-    buffer->items = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_referenceFrameSamples_m_data = 0;
+    buffer->m_referenceFrameSamples_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     buffer->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hkaDefaultAnimatedReferenceFrame_dtor

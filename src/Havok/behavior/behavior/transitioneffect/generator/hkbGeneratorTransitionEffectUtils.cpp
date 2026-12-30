@@ -5,29 +5,29 @@
 #include <windows.h>
 
 // @f4 0x1419bec40
-struct Layout
+struct hkbGeneratorTransitionEffect
 {
     char pad00[0xc0];
-    float total;
-    float first;
-    float second;
+    float m_duration;
+    float m_effectiveBlendInDuration;
+    float m_effectiveBlendOutDuration;
 };
 
-void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(Layout* layout, float* outFirst, float* outSecond)
+void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(hkbGeneratorTransitionEffect* layout, float* outFirst, float* outSecond)
 {
-    float first = layout->first;
-    float sum = first + layout->second;
+    float first = layout->m_effectiveBlendInDuration;
+    float sum = first + layout->m_effectiveBlendOutDuration;
 
-    if (sum > layout->total)
+    if (sum > layout->m_duration)
     {
-        float scaled = layout->total / sum * first;
+        float scaled = layout->m_duration / sum * first;
         *outFirst = scaled;
-        *outSecond = layout->total - scaled;
+        *outSecond = layout->m_duration - scaled;
     }
     else
     {
         *outFirst = first;
-        *outSecond = layout->second;
+        *outSecond = layout->m_effectiveBlendOutDuration;
     }
 }
 

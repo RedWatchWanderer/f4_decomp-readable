@@ -104,9 +104,9 @@ FUNCTION_DATA::~FUNCTION_DATA() throw()
 // @f4 0x14072bc20
 namespace ns_CONDITION_ITEM_DATA_Copy {
 struct Arg1;
-struct Object;
+struct CONDITION_ITEM_DATA;
 
-struct Member10_Arg1
+struct FUNCTION_DATA
 {
 	char data[0x18];
 };
@@ -116,7 +116,7 @@ struct Arg1
 	unsigned __int64 u0;
 	unsigned int u8;
 	unsigned int uc;
-	Member10_Arg1 k10;
+	FUNCTION_DATA k10;
 	unsigned char u28;
 	unsigned char u29;
 };
@@ -126,7 +126,7 @@ struct Member10_Object
 	char data[0x18];
 };
 
-struct Object
+struct CONDITION_ITEM_DATA
 {
 	unsigned __int64 u0;
 	unsigned int u8;
@@ -138,7 +138,7 @@ struct Object
 
 void TESParameters_Copy(void*, void*);
 
-void CONDITION_ITEM_DATA_Copy(Object* apThis, Arg1* apArg1)
+void CONDITION_ITEM_DATA_Copy(CONDITION_ITEM_DATA* apThis, Arg1* apArg1)
 {
 	apThis->u0 = apArg1->u0;
 	apThis->u8 = apArg1->u8;
@@ -196,14 +196,14 @@ namespace ns_CONDITION_ITEM_DATA_GetLinkedKeyword {
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 
 // src: reasoned name
-struct Result
+struct BGSKeyword
 {
     uint8_t m_auGap00[0x1a];
-    uint8_t m_byte1a;  // 0x1a
+    uint8_t cFormType;  // 0x1a
 };
 
 // src: reasoned name
-struct Self
+struct CONDITION_ITEM_DATA
 {
     uint8_t  m_auGap00[0xc];
     uint32_t m_uField0c;  // 0x0c
@@ -212,13 +212,13 @@ struct Self
 };
 
 // src: reasoned name
-Result* CONDITION_ITEM_DATA_GetLinkedKeyword(Self* self)
+BGSKeyword* CONDITION_ITEM_DATA_GetLinkedKeyword(CONDITION_ITEM_DATA* self)
 {
-    Result* result = NULL;
+    BGSKeyword* result = NULL;
     if (self->m_byte29 == 4)
     {
-        Result* candidate = (Result*)TESForm_GetFormByNumericID(self->m_uField0c);
-        if (candidate && candidate->m_byte1a == 4)
+        BGSKeyword* candidate = (BGSKeyword*)TESForm_GetFormByNumericID(self->m_uField0c);
+        if (candidate && candidate->cFormType == 4)
             result = candidate;
     }
     return result;
@@ -245,9 +245,9 @@ uint64_t * TESConditionItem_ctor(uint64_t *self)
 
 // @f4 0x14072bd60
 namespace ns_TESConditionItem_dtor {
-struct Object;
+struct TESConditionItem;
 
-struct Object
+struct TESConditionItem
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -255,7 +255,7 @@ struct Object
 
 void FUNCTION_DATA_dtor(void*);
 
-void TESConditionItem_dtor(Object* apArg1)
+void TESConditionItem_dtor(TESConditionItem* apArg1)
 {
     FUNCTION_DATA_dtor(&apArg1->m18);
 }
@@ -442,7 +442,7 @@ struct BF40Handle {
 };
 
 // A form as this fixup reads it: its type at +0x1A; slot 51 (vtable offset 0x198) gives its reference.
-class BF40Form {
+class TESGlobal {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -498,13 +498,13 @@ public:
     virtual void* GetReference();  // 51
 
     char unk08[0x12];        // 08
-    uint8_t formType;        // 1A
+    uint8_t cFormType;        // 1A
 };
 
 // The data fixed up after loading.
-struct BF40Data {
+struct TESConditionItem {
     char unk00[0x08];        // 00
-    BF40Form* form;          // 08 (a form id until fixed up)
+    TESGlobal* form;          // 08 (a form id until fixed up)
     BF40Handle target;       // 10 (a form id, then a handle)
     uint32_t extraID;        // 14
     char unk18[0x18];        // 18
@@ -517,7 +517,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the invalid handle
 void TESParameters_InitItem(BF40Loader* loader, void* part, uint32_t mode);   // fixes up the part at +0x18
 void* TESForm_GetFile(BF40Loader* loader, int32_t unk);                 // the loader's id map
 void TESForm_AddCompileIndex(uint32_t* formID, void* map);                      // remaps a form id
-BF40Form* TESForm_GetFormByNumericID(uint32_t formID);                             // looks a form up
+TESGlobal* TESForm_GetFormByNumericID(uint32_t formID);                             // looks a form up
 // A reference handle.
 struct T93F0Handle {
     uint32_t value;   // 00
@@ -533,7 +533,7 @@ inline bool BF40Bit(uint32_t flags, int bit)
 // src: reasoned name (fixes up loaded data; the real name is not known yet).
 // After loading: fixes up the part at +0x18, turns the target id into a handle (invalid when it does not name a
 // reference), remaps the extra id for kind 4 and resolves the form id (kept only for type 0x0B forms).
-void TESConditionItem_InitItem(BF40Data* data, BF40Loader* loader)
+void TESConditionItem_InitItem(TESConditionItem* data, BF40Loader* loader)
 {
     uint32_t mode = 0;
     if (BF40Bit(data->flags, 1)) {
@@ -545,7 +545,7 @@ void TESConditionItem_InitItem(BF40Data* data, BF40Loader* loader)
     uint32_t targetID = data->target.value;
     if (targetID) {
         TESForm_AddCompileIndex(&targetID, TESForm_GetFile(loader, -1));
-        BF40Form* form = TESForm_GetFormByNumericID(targetID);
+        TESGlobal* form = TESForm_GetFormByNumericID(targetID);
         void* reference;
         BF40Handle found;
         const BF40Handle handle = form && (reference = form->GetReference()) != NULL
@@ -560,8 +560,8 @@ void TESConditionItem_InitItem(BF40Data* data, BF40Loader* loader)
     if (BF40Bit(data->flags, 2) && data->form) {
         uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data->form));
         TESForm_AddCompileIndex(&formID, TESForm_GetFile(loader, -1));
-        BF40Form* form = TESForm_GetFormByNumericID(formID);
-        data->form = form && form->formType == 0x0B ? form : NULL;
+        TESGlobal* form = TESForm_GetFormByNumericID(formID);
+        data->form = form && form->cFormType == 0x0B ? form : NULL;
     }
 }
 }   // namespace ns_TESConditionItem_InitItem
@@ -572,7 +572,7 @@ extern "C" void TESParameters_Copy(const void* source, void* dest);
 
 // A copyable record with a small payload and a sub-object in the middle.
 // src: reasoned name
-struct CopiedRecord
+struct TESConditionItem
 {
     uint8_t m_auGap00[8];        // 0x00
     void* m_pField08;            // 0x08
@@ -584,7 +584,7 @@ struct CopiedRecord
 };
 
 // src: reasoned name — copies the payload and then the sub-object at 0x18.
-void CopyRecord(CopiedRecord* self, const CopiedRecord* other)
+void CopyRecord(TESConditionItem* self, const TESConditionItem* other)
 {
     self->m_pField08 = other->m_pField08;
     self->m_uiField10 = other->m_uiField10;
@@ -598,9 +598,9 @@ void CopyRecord(CopiedRecord* self, const CopiedRecord* other)
 // @f4 0x14072c0d0
 namespace ns_TESConditionItem_Compare {
 struct Arg1;
-struct Object;
+struct TESConditionItem;
 
-struct Member18_Arg1
+struct FUNCTION_DATA
 {
 	char data[0x18];
 };
@@ -611,7 +611,7 @@ struct Arg1
 	unsigned __int64 u8;
 	unsigned int u10;
 	unsigned int u14;
-	Member18_Arg1 k18;
+	FUNCTION_DATA k18;
 	unsigned char u30;
 	unsigned char u31;
 };
@@ -621,7 +621,7 @@ struct Member18_Object
 	char data[0x18];
 };
 
-struct Object
+struct TESConditionItem
 {
 	char pad00[0x8];
 	unsigned __int64 u8;
@@ -634,7 +634,7 @@ struct Object
 
 unsigned char TESParameters_Compare(void*, void*, Arg1*);
 
-unsigned char TESConditionItem_Compare(Object* apThis, Arg1* apArg1)
+unsigned char TESConditionItem_Compare(TESConditionItem* apThis, Arg1* apArg1)
 {
 	if (apArg1)
 	{
@@ -773,17 +773,17 @@ void TESConditionItem::SetFunction(int command) {
 
 // @f4 0x14072c360
 namespace ns_TESConditionItem_SetHasAliasParams {
-struct Self
+struct TESConditionItem
 {
     char pad000[0x20];
     void* volatile m_p20;  // 0x20
     void* volatile m_p28;  // 0x28
-    char m_b30;            // 0x30
+    char Data_iFlags;            // 0x30
 };
 
-void TESConditionItem_SetHasAliasParams(Self* self, unsigned char abVal)
+void TESConditionItem_SetHasAliasParams(TESConditionItem* self, unsigned char abVal)
 {
-    int flags = self->m_b30;
+    int flags = self->Data_iFlags;
     unsigned char bit = (unsigned char)(((unsigned int)flags >> 1) & 1);
     if (abVal == bit)
         return;
@@ -791,14 +791,14 @@ void TESConditionItem_SetHasAliasParams(Self* self, unsigned char abVal)
     if (abVal)
     {
         flags |= 2;
-        self->m_b30 = (char)flags;
+        self->Data_iFlags = (char)flags;
         self->m_p20 = NULL;
         self->m_p28 = NULL;
         return;
     }
 
     flags &= ~2;
-    self->m_b30 = (char)flags;
+    self->Data_iFlags = (char)flags;
     self->m_p20 = NULL;
     self->m_p28 = NULL;
 }
@@ -807,7 +807,7 @@ void TESConditionItem_SetHasAliasParams(Self* self, unsigned char abVal)
 // @f4 0x14072c3b0
 namespace ns_TESConditionItem_SetHasPackDataParams {
 // The owner.  src: reasoned name
-struct Self
+struct TESConditionItem
 {
     char pad000[0x20];
     void* volatile m_p20;  // 0x20
@@ -817,7 +817,7 @@ struct Self
 
 // Sets or clears the third state bit and resets the two pointers.
 // src: reasoned name
-void TESConditionItem_SetHasPackDataParams(Self* self, unsigned char abVal)
+void TESConditionItem_SetHasPackDataParams(TESConditionItem* self, unsigned char abVal)
 {
     int flags = self->m_b30;
     unsigned char bit = (unsigned char)(((unsigned int)flags >> 3) & 1);
@@ -842,7 +842,7 @@ void TESConditionItem_SetHasPackDataParams(Self* self, unsigned char abVal)
 
 // @f4 0x14072c400
 namespace ns_TESConditionItem_SetValueIsGlobal {
-struct Object
+struct TESConditionItem
 {
     uint8_t unknown000[0x8];
     void* unknown008;
@@ -850,7 +850,7 @@ struct Object
     uint8_t flags;
 };
 
-void TESConditionItem_SetValueIsGlobal(Object* object, uint8_t value)
+void TESConditionItem_SetValueIsGlobal(TESConditionItem* object, uint8_t value)
 {
     int8_t flags = object->flags;
     uint8_t bit = (static_cast<uint32_t>(flags) >> 2) & 1;

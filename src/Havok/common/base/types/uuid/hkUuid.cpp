@@ -425,18 +425,18 @@ extern clock_t (*imp_clock)();
 void hkMT19937RandomGenerator_ctor(void* state);
 void hkMT19937RandomGenerator_initialize(void* state, uint32_t seed);
 
-struct Object
+struct hkUuidPseudoRandomGenerator
 {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
     uint64_t state;
 };
 
-Object* hkUuidPseudoRandomGenerator_ctor(Object* generator)
+hkUuidPseudoRandomGenerator* hkUuidPseudoRandomGenerator_ctor(hkUuidPseudoRandomGenerator* generator)
 {
     void* vtable = &hkUuidPseudoRandomGenerator_vftable;
-    generator->unk08 = 0xffff0001;
+    generator->m_memSizeAndRefCount = 0xffff0001;
     generator->vtable = vtable;
     hkMT19937RandomGenerator_ctor(&generator->state);
 
@@ -451,9 +451,9 @@ Object* hkUuidPseudoRandomGenerator_ctor(Object* generator)
 
 // @f4 0x141ef75c0
 namespace ns_hkUuidPseudoRandomGenerator_dtor {
-struct Object;
+struct hkUuidPseudoRandomGenerator;
 
-struct Object
+struct hkUuidPseudoRandomGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -463,7 +463,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkMT19937RandomGenerator_dtor(void*);
 
-void* hkUuidPseudoRandomGenerator_dtor(Object* apArg1)
+void* hkUuidPseudoRandomGenerator_dtor(hkUuidPseudoRandomGenerator* apArg1)
 {
     hkMT19937RandomGenerator_dtor(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;

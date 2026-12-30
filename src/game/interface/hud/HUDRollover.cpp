@@ -26,21 +26,21 @@
 
 // @f4 0x140ab19d0
 namespace ns_HUDRollover_ShowRollover {
-struct Object;
+struct ShowRolloverParameters;
 struct HUDRollover;
 
-struct Object
+struct ShowRolloverParameters
 {
     uint8_t pad0[0x8];
     unsigned char m8;
     uint8_t pad9[0x7];
     unsigned char m10;
     uint8_t pad11[0x7];
-    unsigned char m18;
-    unsigned char m19;
-    unsigned char m1a;
-    unsigned char m1b;
-    unsigned char m1c;
+    unsigned char ActivateButtonEnabled;
+    unsigned char SecondaryButtonEnabled;
+    unsigned char Holotape;
+    unsigned char Legendary;
+    unsigned char TaggedForSearch;
 };
 
 struct HUDRollover
@@ -76,7 +76,7 @@ void* BSGFxDisplayObjectScopedUpdate_ctor(void*, void*);
 void BSGFxDisplayObjectScopedUpdate_dtor(void*);
 void BSGFxDisplayObjectScopedUpdate_SetVisible(void*, unsigned char);
 
-void HUDRollover_ShowRollover(HUDRollover* apThis, Object* arRolloverParams)
+void HUDRollover_ShowRollover(HUDRollover* apThis, ShowRolloverParameters* arRolloverParams)
 {
     HUDComponentBase_EnableWidgetDisplay(apThis, arRolloverParams);
     uint32_t result2 = BSFixedString_QLength(&arRolloverParams->m8);
@@ -94,7 +94,7 @@ void HUDRollover_ShowRollover(HUDRollover* apThis, Object* arRolloverParams)
             void* result6 = BSFixedStringCS_ctor_char(&tmp, result4);
             ButtonHintData_SetButtonText(&apThis->m3e0, result6);
             BSFixedStringCS_dtor(&tmp);
-            ButtonHintData_SetButtonDisabled(&apThis->m3e0, (arRolloverParams->m18 == 0));
+            ButtonHintData_SetButtonDisabled(&apThis->m3e0, (arRolloverParams->ActivateButtonEnabled == 0));
         }
         uint32_t result10 = BSFixedString_QLength(arRolloverParams);
         if (result10 == 0)
@@ -118,28 +118,28 @@ void HUDRollover_ShowRollover(HUDRollover* apThis, Object* arRolloverParams)
             void* result21 = BSFixedStringCS_ctor_char(&tmp, result19);
             ButtonHintData_SetButtonText(&apThis->m478, result21);
             BSFixedStringCS_dtor(&tmp);
-            ButtonHintData_SetButtonDisabled(&apThis->m478, (arRolloverParams->m19 == 0));
+            ButtonHintData_SetButtonDisabled(&apThis->m478, (arRolloverParams->SecondaryButtonEnabled == 0));
         }
         else
         {
-            if (arRolloverParams->m1a != 0)
+            if (arRolloverParams->Holotape != 0)
             {
                 ButtonHintData_SetButtonVisible(&apThis->m478, 1);
                 void* result26 = BSFixedStringCS_ctor_char(&tmp, str_PLAY);
                 ButtonHintData_SetButtonText(&apThis->m478, result26);
                 BSFixedStringCS_dtor(&tmp);
-                ButtonHintData_SetButtonDisabled(&apThis->m478, (arRolloverParams->m18 == 0));
+                ButtonHintData_SetButtonDisabled(&apThis->m478, (arRolloverParams->ActivateButtonEnabled == 0));
             }
             else
             {
                 ButtonHintData_SetButtonVisible(&apThis->m478, 0);
             }
         }
-        uint8_t value35 = arRolloverParams->m1b;
+        uint8_t value35 = arRolloverParams->Legendary;
         BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &apThis->m280);
         BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, value35);
         BSGFxDisplayObjectScopedUpdate_dtor(tmp2);
-        uint8_t value39 = arRolloverParams->m1c;
+        uint8_t value39 = arRolloverParams->TaggedForSearch;
         BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &apThis->m330);
         BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, value39);
         BSGFxDisplayObjectScopedUpdate_dtor(tmp2);
@@ -160,7 +160,7 @@ void BSGFxDisplayObjectScopedUpdate_dtor(DisplayObjectView* view);              
 void BSGFxDisplayObjectScopedUpdate_SetVisible(DisplayObjectView* view, bool visible);  // shows or hides it
 
 // src: reasoned name. A panel: its display at +0xf8 and two parts at +0x3e0 and +0x478.
-struct HiddenPanel {
+struct HUDRollover {
     char unk000[0xf8];
     char display[8];   // 0F8
     char unk100[0x2e0];
@@ -170,10 +170,10 @@ struct HiddenPanel {
 };
 
 void ButtonHintData_SetButtonVisible(void* part, bool shown);  // shows or hides a part
-void HUDComponentBase_DisableWidgetDisplay(HiddenPanel* panel);      // finishes hiding the panel
+void HUDComponentBase_DisableWidgetDisplay(HUDRollover* panel);      // finishes hiding the panel
 
 // src: reasoned name. Hides the panel's display (through a temporary view) and both parts, then finishes hiding it.
-void HUDRollover_HideRollover(HiddenPanel* panel)
+void HUDRollover_HideRollover(HUDRollover* panel)
 {
     {
         DisplayObjectView view;
@@ -189,18 +189,18 @@ void HUDRollover_HideRollover(HiddenPanel* panel)
 
 // @f4 0x140ab1ca0
 namespace ns_HUDRollover_ShowActivateButton {
-struct Object;
+struct HUDRollover;
 struct Local8;
 
-struct Member3e0_Object
+struct ButtonHintData
 {
 	char data[0x8];
 };
 
-struct Object
+struct HUDRollover
 {
 	char pad00[0x3e0];
-	Member3e0_Object k3e0;
+	ButtonHintData ActivateButton;
 };
 
 struct Local8
@@ -213,30 +213,30 @@ unsigned __int64 BSFixedStringCS_ctor_char(void*, unsigned __int64);
 void ButtonHintData_SetButtonText(void*, unsigned __int64);
 void BSFixedStringCS_dtor(void*);
 
-void HUDRollover_ShowActivateButton(Object* apThis, unsigned __int64 auiArg1)
+void HUDRollover_ShowActivateButton(HUDRollover* apThis, unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
-	ButtonHintData_SetButtonVisible(&apThis->k3e0, 1);
+	ButtonHintData_SetButtonVisible(&apThis->ActivateButton, 1);
 	unsigned __int64 r1 = BSFixedStringCS_ctor_char(&kLocal8, auiArg1);
-	ButtonHintData_SetButtonText(&apThis->k3e0, r1);
+	ButtonHintData_SetButtonText(&apThis->ActivateButton, r1);
 	BSFixedStringCS_dtor(&kLocal8);
 }
 }   // namespace ns_HUDRollover_ShowActivateButton
 
 // @f4 0x140ab1d20
 namespace ns_HUDRollover_ShowSecondaryButton {
-struct Object;
+struct HUDRollover;
 struct Local8;
 
-struct Member478_Object
+struct ButtonHintData
 {
 	char data[0x8];
 };
 
-struct Object
+struct HUDRollover
 {
 	char pad00[0x478];
-	Member478_Object k478;
+	ButtonHintData SecondaryButton;
 };
 
 struct Local8
@@ -249,12 +249,12 @@ unsigned __int64 BSFixedStringCS_ctor_char(void*, unsigned __int64);
 void ButtonHintData_SetButtonText(void*, unsigned __int64);
 void BSFixedStringCS_dtor(void*);
 
-void HUDRollover_ShowSecondaryButton(Object* apThis, unsigned __int64 auiArg1)
+void HUDRollover_ShowSecondaryButton(HUDRollover* apThis, unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
-	ButtonHintData_SetButtonVisible(&apThis->k478, 1);
+	ButtonHintData_SetButtonVisible(&apThis->SecondaryButton, 1);
 	unsigned __int64 r1 = BSFixedStringCS_ctor_char(&kLocal8, auiArg1);
-	ButtonHintData_SetButtonText(&apThis->k478, r1);
+	ButtonHintData_SetButtonText(&apThis->SecondaryButton, r1);
 	BSFixedStringCS_dtor(&kLocal8);
 }
 }   // namespace ns_HUDRollover_ShowSecondaryButton
@@ -272,13 +272,13 @@ void BSGFxDisplayObjectScopedUpdate_dtor(DisplayObjectView* view);              
 void BSGFxDisplayObjectScopedUpdate_SetVisible(DisplayObjectView* view, bool visible);  // shows or hides it
 
 // src: reasoned name. An object with a display member at +0x280.
-struct DisplayOwner280 {
+struct HUDRollover {
     char unk000[0x280];
     char member[8];  // 280
 };
 
 // src: reasoned name (one instance of a template). Shows or hides the display member through a temporary view.
-void HUDRollover_SetLegendaryIconVisible(DisplayOwner280* owner, bool visible)
+void HUDRollover_SetLegendaryIconVisible(HUDRollover* owner, bool visible)
 {
     DisplayObjectView view;
     BSGFxDisplayObjectScopedUpdate_ctor(&view, owner->member);
@@ -300,13 +300,13 @@ void BSGFxDisplayObjectScopedUpdate_dtor(DisplayObjectView* view);              
 void BSGFxDisplayObjectScopedUpdate_SetVisible(DisplayObjectView* view, bool visible);  // shows or hides it
 
 // src: reasoned name. An object with a display member at +0x330.
-struct DisplayOwner330 {
+struct HUDRollover {
     char unk000[0x330];
     char member[8];  // 330
 };
 
 // src: reasoned name (one instance of a template). Shows or hides the display member through a temporary view.
-void HUDRollover_SetTaggedForSearchIconVisible(DisplayOwner330* owner, bool visible)
+void HUDRollover_SetTaggedForSearchIconVisible(HUDRollover* owner, bool visible)
 {
     DisplayObjectView view;
     BSGFxDisplayObjectScopedUpdate_ctor(&view, owner->member);
@@ -327,7 +327,7 @@ void BSGFxDisplayObjectScopedUpdate_dtor(DisplayObjectView* view);              
 void BSGFxDisplayObjectScopedUpdate_SetVisible(DisplayObjectView* view, bool visible);  // shows or hides it
 
 // src: reasoned name. A panel: its display at +0xf8 and the text it shows at +0x100.
-struct TextPanel {
+struct HUDRollover {
     char unk000[0xf8];
     char display[8];  // 0F8
     char text[8];     // 100
@@ -336,7 +336,7 @@ struct TextPanel {
 void UIUtils_SetText(void* text, const void* source, void* extra, bool update);  // sets the text
 
 // src: reasoned name. Shows the panel's display and, while the view is held, sets its text from the source.
-void HUDRollover_ShowRolloverNoun(TextPanel* panel, const void* source)
+void HUDRollover_ShowRolloverNoun(HUDRollover* panel, const void* source)
 {
     DisplayObjectView view;
     BSGFxDisplayObjectScopedUpdate_ctor(&view, panel->display);
@@ -359,13 +359,13 @@ void BSGFxDisplayObjectScopedUpdate_dtor(DisplayObjectView* view);              
 void BSGFxDisplayObjectScopedUpdate_SetVisible(DisplayObjectView* view, bool visible);  // shows or hides it
 
 // src: reasoned name. An object with a display member at +0xf8.
-struct DisplayOwnerF8 {
+struct HUDRollover {
     char unk000[0xf8];
     char member[8];  // F8
 };
 
 // src: reasoned name. Hides the display member through a temporary view.
-void HUDRollover_HideRolloverNoun(DisplayOwnerF8* owner)
+void HUDRollover_HideRolloverNoun(HUDRollover* owner)
 {
     DisplayObjectView view;
     BSGFxDisplayObjectScopedUpdate_ctor(&view, owner->member);
@@ -382,9 +382,9 @@ struct Object
     uint32_t lock;
 };
 
-struct EntryList
+struct BSFixedStringCS
 {
-    void* unk00;
+    void* pData;
 };
 
 extern "C" {
@@ -400,15 +400,15 @@ extern char str_ReadyWeapon;
 
 void BSFixedString_ctor_char(Object* str, const char* text);
 void atexit_atonexit(void* pool);
-void BSFixedStringCS_ctor(EntryList* list);
-void BSFixedStringCS_dtor(EntryList* list);
-void UIUtils_GetAllButtonsForUserEvent(Object* name, EntryList* first, EntryList* second);
-void ButtonHintData_SetButtonIcons(void* target, EntryList* first, EntryList* second, EntryList* third);
+void BSFixedStringCS_ctor(BSFixedStringCS* list);
+void BSFixedStringCS_dtor(BSFixedStringCS* list);
+void UIUtils_GetAllButtonsForUserEvent(Object* name, BSFixedStringCS* first, BSFixedStringCS* second);
+void ButtonHintData_SetButtonIcons(void* target, BSFixedStringCS* first, BSFixedStringCS* second, BSFixedStringCS* third);
 
 void HUDRollover_RefreshRolloverIconsFromMappings(uint64_t* owner)
 {
-    EntryList list1;
-    EntryList list2;
+    BSFixedStringCS list1;
+    BSFixedStringCS list2;
 
     BSFixedStringCS_ctor(&list2);
     BSFixedStringCS_ctor(&list1);
@@ -1458,32 +1458,32 @@ namespace ns_ShowRolloverParameters_ctor_HUDRollover {
 void BSFixedString_ctor_2(void* string, const void* other);  // the string's copy constructor
 
 // src: reasoned name. A record of three BSFixedStrings, five flag bytes and a word.
-struct ThreeStringRecord {
-    void* first;     // 00 (a BSFixedString)
-    void* second;    // 08 (a BSFixedString)
-    void* third;     // 10 (a BSFixedString)
-    uint8_t flag18;  // 18
-    uint8_t flag19;  // 19
-    uint8_t flag1a;  // 1a
-    uint8_t flag1b;  // 1b
-    uint8_t flag1c;  // 1c
+struct ShowRolloverParameters {
+    void* RolloverNoun;     // 00 (a BSFixedString)
+    void* ActivateButtonText;    // 08 (a BSFixedString)
+    void* ActivateButtonTextSecondary;     // 10 (a BSFixedString)
+    uint8_t ActivateButtonEnabled;  // 18
+    uint8_t SecondaryButtonEnabled;  // 19
+    uint8_t Holotape;  // 1a
+    uint8_t Legendary;  // 1b
+    uint8_t TaggedForSearch;  // 1c
     char pad1d[3];   // 1d
-    uint32_t word20; // 20
+    uint32_t InputContextOverride; // 20
 };
 
 // src: reasoned name (the record's copy constructor, written out). Copy-constructs the three strings and copies the rest member by
 // member; returns this.
-ThreeStringRecord* ShowRolloverParameters_ctor_HUDRollover(ThreeStringRecord* record, const ThreeStringRecord* other)
+ShowRolloverParameters* ShowRolloverParameters_ctor_HUDRollover(ShowRolloverParameters* record, const ShowRolloverParameters* other)
 {
-    BSFixedString_ctor_2(&record->first, &other->first);
-    BSFixedString_ctor_2(&record->second, &other->second);
-    BSFixedString_ctor_2(&record->third, &other->third);
-    record->flag18 = other->flag18;
-    record->flag19 = other->flag19;
-    record->flag1a = other->flag1a;
-    record->flag1b = other->flag1b;
-    record->flag1c = other->flag1c;
-    record->word20 = other->word20;
+    BSFixedString_ctor_2(&record->RolloverNoun, &other->RolloverNoun);
+    BSFixedString_ctor_2(&record->ActivateButtonText, &other->ActivateButtonText);
+    BSFixedString_ctor_2(&record->ActivateButtonTextSecondary, &other->ActivateButtonTextSecondary);
+    record->ActivateButtonEnabled = other->ActivateButtonEnabled;
+    record->SecondaryButtonEnabled = other->SecondaryButtonEnabled;
+    record->Holotape = other->Holotape;
+    record->Legendary = other->Legendary;
+    record->TaggedForSearch = other->TaggedForSearch;
+    record->InputContextOverride = other->InputContextOverride;
     return record;
 }
 }   // namespace ns_ShowRolloverParameters_ctor_HUDRollover
@@ -1902,14 +1902,14 @@ struct ListenerSingleton
     ~ListenerSingleton() { BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent = 0; }
 };
 
-struct ListenerData;
+struct BSSpinLock;
 
-void BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_dtor(ListenerData* data) throw();
+void BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_dtor(BSSpinLock* data) throw();
 
 // Listener state torn down by its own routine.
-struct ListenerData
+struct BSSpinLock
 {
-    ~ListenerData() { BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_dtor(this); }
+    ~BSSpinLock() { BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_dtor(this); }
 
     uint8_t bytes[0x10];
 };
@@ -1921,7 +1921,7 @@ public:
     void BSTGlobalEvent_EventSource_dtor_MultiActivateUseRolloverEvent();
 
     void* unk08;        // 0x08
-    ListenerData data;  // 0x10
+    BSSpinLock data;  // 0x10
 };
 
 // Destructor: tears down the listener state and the sink, then clears the instance pointer.
@@ -2121,20 +2121,20 @@ template struct Owner<HUDRollover>;
 // @f4 0x140ab3e10
 namespace ns_ShowRolloverParameters_dtor {
 // src: reasoned name. A record of three parts.
-struct ThreePartRecord_0_8_10 {
-    void* part0;  // 0
-    void* part8;  // 8
-    void* part10;  // 10
+struct ShowRolloverParameters {
+    void* RolloverNoun;  // 0
+    void* ActivateButtonText;  // 8
+    void* ActivateButtonTextSecondary;  // 10
 };
 
 void BSFixedString_dtor(void* part);  // destroys one part
 
 // src: reasoned name (one instance of a destructor, written out as a free function). Destroys the three parts, last first.
-void ShowRolloverParameters_dtor(ThreePartRecord_0_8_10* record)
+void ShowRolloverParameters_dtor(ShowRolloverParameters* record)
 {
-    BSFixedString_dtor(&record->part10);
-    BSFixedString_dtor(&record->part8);
-    BSFixedString_dtor(&record->part0);
+    BSFixedString_dtor(&record->ActivateButtonTextSecondary);
+    BSFixedString_dtor(&record->ActivateButtonText);
+    BSFixedString_dtor(&record->RolloverNoun);
 }
 }   // namespace ns_ShowRolloverParameters_dtor
 
@@ -2512,9 +2512,9 @@ void* HUDRollover_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140ab43f0
 namespace ns_ShowRolloverParameters_scalar_deleting_dtor {
-struct Object;
+struct ShowRolloverParameters;
 
-struct Object
+struct ShowRolloverParameters
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -2528,7 +2528,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-void* ShowRolloverParameters_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ShowRolloverParameters_scalar_deleting_dtor(ShowRolloverParameters* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->m10);
     BSFixedString_dtor(&apArg1->m8);

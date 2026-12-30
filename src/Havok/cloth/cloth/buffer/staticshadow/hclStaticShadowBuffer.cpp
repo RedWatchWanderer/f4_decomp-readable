@@ -8,94 +8,94 @@
 
 // @f4 0x141fae280
 namespace ns_hclStaticShadowBuffer_ctor {
-struct Object;
-struct Arg1;
+struct hclStaticShadowBuffer;
+struct hclStaticShadowBufferDefinition;
 
-struct Object
+struct hclStaticShadowBuffer
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned __int64 u10;
-	unsigned int u18;
-	unsigned char u1c;
+	unsigned __int64 m_positions_m_bufferStart;
+	unsigned int m_positions_m_numElements;
+	unsigned char m_positions_m_stride;
 	char pad1d[0x3];
-	unsigned int u20;
+	unsigned int m_positions_m_flags;
 	char pad24[0x4];
-	unsigned __int64 u28;
-	unsigned int u30;
-	unsigned char u34;
-	unsigned char u35;
+	unsigned __int64 m_triangles_m_bufferStart;
+	unsigned int m_triangles_m_numElements;
+	unsigned char m_triangles_m_stride;
+	unsigned char m_triangles_m_use16BitsIndices;
 	char pad36[0x2];
-	unsigned __int64 u38;
-	unsigned int u40;
-	unsigned char u44;
+	unsigned __int64 m_normals_m_bufferStart;
+	unsigned int m_normals_m_numElements;
+	unsigned char m_normals_m_stride;
 	char pad45[0x3];
-	unsigned int u48;
+	unsigned int m_normals_m_flags;
 	char pad4c[0x4];
-	unsigned __int64 u50;
-	unsigned int u58;
-	unsigned char u5c;
+	unsigned __int64 m_tangents_m_bufferStart;
+	unsigned int m_tangents_m_numElements;
+	unsigned char m_tangents_m_stride;
 	char pad5d[0x3];
-	unsigned int u60;
+	unsigned int m_tangents_m_flags;
 	char pad64[0x4];
-	unsigned __int64 u68;
-	unsigned int u70;
-	unsigned char u74;
+	unsigned __int64 m_biTangents_m_bufferStart;
+	unsigned int m_biTangents_m_numElements;
+	unsigned char m_biTangents_m_stride;
 	char pad75[0x3];
-	unsigned int u78;
+	unsigned int m_biTangents_m_flags;
 };
 
-struct Arg1
+struct hclStaticShadowBufferDefinition
 {
 	char pad00[0x24];
-	unsigned int u24;
+	unsigned int m_numTriangles;
 	char pad28[0x20];
-	unsigned __int64 u48;
-	unsigned int u50;
+	unsigned __int64 m_staticPositions_m_data;
+	unsigned int m_staticPositions_m_size;
 	char pad54[0x4];
-	unsigned __int64 u58;
-	unsigned int u60;
+	unsigned __int64 m_staticNormals_m_data;
+	unsigned int m_staticNormals_m_size;
 	char pad64[0x4];
-	unsigned __int64 u68;
-	unsigned int u70;
+	unsigned __int64 m_staticTangents_m_data;
+	unsigned int m_staticTangents_m_size;
 	char pad74[0x4];
-	unsigned __int64 u78;
-	unsigned int u80;
+	unsigned __int64 m_staticBiTangents_m_data;
+	unsigned int m_staticBiTangents_m_size;
 	char pad84[0x4];
-	unsigned __int64 u88;
+	unsigned __int64 m_triangleIndices_m_data;
 };
 
 extern void* hclStaticShadowBuffer_vftable[];
 void hclBuffer_ctor();
 
-Object* hclStaticShadowBuffer_ctor(Object* apThis, Arg1* apArg1)
+hclStaticShadowBuffer* hclStaticShadowBuffer_ctor(hclStaticShadowBuffer* apThis, hclStaticShadowBufferDefinition* apArg1)
 {
 	hclBuffer_ctor();
 	apThis->pVtable = hclStaticShadowBuffer_vftable;
-	apThis->u18 = apArg1->u50;
-	unsigned __int64 u482 = apArg1->u48;
-	apThis->u1c = 0x10;
-	apThis->u10 = u482;
-	apThis->u20 = 1;
-	apThis->u40 = apArg1->u60;
-	unsigned __int64 u582 = apArg1->u58;
-	apThis->u44 = 0x10;
-	apThis->u38 = u582;
-	apThis->u48 = 1;
-	apThis->u58 = apArg1->u70;
-	unsigned __int64 u682 = apArg1->u68;
-	apThis->u5c = 0x10;
-	apThis->u50 = u682;
-	apThis->u60 = 1;
-	apThis->u70 = apArg1->u80;
-	unsigned __int64 u782 = apArg1->u78;
-	apThis->u74 = 0x10;
-	apThis->u68 = u782;
-	apThis->u78 = 1;
-	apThis->u28 = apArg1->u88;
-	apThis->u34 = 6;
-	apThis->u30 = apArg1->u24;
-	apThis->u35 = 1;
+	apThis->m_positions_m_numElements = apArg1->m_staticPositions_m_size;
+	unsigned __int64 u482 = apArg1->m_staticPositions_m_data;
+	apThis->m_positions_m_stride = 0x10;
+	apThis->m_positions_m_bufferStart = u482;
+	apThis->m_positions_m_flags = 1;
+	apThis->m_normals_m_numElements = apArg1->m_staticNormals_m_size;
+	unsigned __int64 u582 = apArg1->m_staticNormals_m_data;
+	apThis->m_normals_m_stride = 0x10;
+	apThis->m_normals_m_bufferStart = u582;
+	apThis->m_normals_m_flags = 1;
+	apThis->m_tangents_m_numElements = apArg1->m_staticTangents_m_size;
+	unsigned __int64 u682 = apArg1->m_staticTangents_m_data;
+	apThis->m_tangents_m_stride = 0x10;
+	apThis->m_tangents_m_bufferStart = u682;
+	apThis->m_tangents_m_flags = 1;
+	apThis->m_biTangents_m_numElements = apArg1->m_staticBiTangents_m_size;
+	unsigned __int64 u782 = apArg1->m_staticBiTangents_m_data;
+	apThis->m_biTangents_m_stride = 0x10;
+	apThis->m_biTangents_m_bufferStart = u782;
+	apThis->m_biTangents_m_flags = 1;
+	apThis->m_triangles_m_bufferStart = apArg1->m_triangleIndices_m_data;
+	apThis->m_triangles_m_stride = 6;
+	apThis->m_triangles_m_numElements = apArg1->m_numTriangles;
+	apThis->m_triangles_m_use16BitsIndices = 1;
 	return apThis;
 }
 }   // namespace ns_hclStaticShadowBuffer_ctor

@@ -804,15 +804,15 @@ template bool Alg::QuickSortSlicedSafe<
 
 // @f4 0x14217d760
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3toDateString {
-struct Object;
+struct Date;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
-struct Object7;
+struct ASString;
+struct ASStringNode;
 
-struct Object
+struct Date
 {
     uint8_t pad0[0x28];
     Object2* m28;
@@ -844,12 +844,12 @@ struct Object5
     int m18;
 };
 
-struct Object6
+struct ASString
 {
-    Object7* m0;
+    ASStringNode* m0;
 };
 
-struct Object7
+struct ASStringNode
 {
     uint8_t pad0[0x18];
     int m18;
@@ -860,19 +860,19 @@ extern "C" void* Scaleform_GFx_AS3_Instances_fl_Date_formatDateTimeString(void*,
 extern "C" Object5* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void*, void*, void*);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_Date_AS3toDateString(Object* apArg1, Object6* apArg2)
+void Scaleform_GFx_AS3_Instances_fl_Date_AS3toDateString(Date* apArg1, ASString* apArg2)
 {
     char out[128];
     int localTZA = Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(apArg1, apArg2);
     uint64_t len = (uint64_t)(Scaleform_GFx_AS3_Instances_fl_Date_formatDateTimeString(out, 0x80, apArg1->m48, localTZA, true, false, false));
     Object5* node = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(apArg1->m28->m80->m10->m208, out, (void*)len);
     node->m18 += 2;
-    Object7* oldNode = apArg2->m0;
+    ASStringNode* oldNode = apArg2->m0;
     if (--oldNode->m18 == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(oldNode);
     }
-    apArg2->m0 = (Object7*)node;
+    apArg2->m0 = (ASStringNode*)node;
     if (--node->m18 == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(node);

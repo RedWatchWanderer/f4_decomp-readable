@@ -34,35 +34,35 @@ void ConstructIKeywordFormBase(IKeywordFormBase* object)
 
 // @f4 0x140140f00
 namespace ns_BGSKeywordForm_ctor {
-struct Object
+struct BGSKeywordForm
 {
 	void** pVtable;
 	void** pVtable8;
-	unsigned __int64 u10;
-	unsigned int u18;
+	unsigned __int64 pKeywordsA;
+	unsigned int uiNumKeywords;
 };
 extern void* BGSKeywordForm_vftable_BaseFormComponent[];
 extern void* BGSKeywordForm_vftable_IKeywordFormBase[];
 
-Object* BGSKeywordForm_ctor(Object* apThis)
+BGSKeywordForm* BGSKeywordForm_ctor(BGSKeywordForm* apThis)
 {
 	apThis->pVtable = BGSKeywordForm_vftable_BaseFormComponent;
 	apThis->pVtable8 = BGSKeywordForm_vftable_IKeywordFormBase;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->pKeywordsA = 0;
+	apThis->uiNumKeywords = 0;
 	return apThis;
 }
 }   // namespace ns_BGSKeywordForm_ctor
 
 // @f4 0x140140f30
 namespace ns_BGSKeywordForm_dtor {
-struct Object;
+struct BGSKeywordForm;
 
-struct Object
+struct BGSKeywordForm
 {
 	void** pVtable;
 	void** pVtable8;
-	unsigned __int64 u10;
+	unsigned __int64 pKeywordsA;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -73,9 +73,9 @@ extern void* IKeywordFormBase_vftable[];
 extern void* BaseFormComponent_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BGSKeywordForm_dtor(Object* apThis)
+void BGSKeywordForm_dtor(BGSKeywordForm* apThis)
 {
-	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 u102 = apThis->pKeywordsA;
 	apThis->pVtable = BGSKeywordForm_vftable_BaseFormComponent;
 	apThis->pVtable8 = BGSKeywordForm_vftable_IKeywordFormBase;
 	if (u102)
@@ -305,27 +305,27 @@ public:
     void Deallocate(void* block, bool aligned) throw();
 };
 
-struct Buffer_140141640
+struct BGSKeywordForm
 {
     char pad00[0x10];
-    void* data;                 // 0x10
-    uint32_t count;             // 0x18
+    void* pKeywordsA;                 // 0x10
+    uint32_t uiNumKeywords;             // 0x18
 
     void BGSKeywordForm_ClearAllKeywords();
 };
 
-void Buffer_140141640::BGSKeywordForm_ClearAllKeywords()
+void BGSKeywordForm::BGSKeywordForm_ClearAllKeywords()
 {
     ScopedMemoryContext_140141640 scope(0x62);
-    void* block = data;
+    void* block = pKeywordsA;
     if (block)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(block, false);
-        data = 0;
+        pKeywordsA = 0;
     }
-    count = 0;
+    uiNumKeywords = 0;
 }
 }   // namespace ns_BGSKeywordForm_ClearAllKeywords
 
@@ -333,26 +333,26 @@ void Buffer_140141640::BGSKeywordForm_ClearAllKeywords()
 namespace ns_BGSKeywordForm_RemoveKeyword {
 extern "C" uint32_t KeywordIndex(void* self, void* item);
 
-struct Container_140141840 {
+struct BGSKeywordForm {
     uint64_t unk00;
     uint64_t unk08;
-    void** data;
-    uint32_t size;
+    void** pKeywordsA;
+    uint32_t uiNumKeywords;
     uint32_t pad1c;
 };
 
-extern "C" void BGSKeywordForm_RemoveKeyword(Container_140141840* self, void* item)
+extern "C" void BGSKeywordForm_RemoveKeyword(BGSKeywordForm* self, void* item)
 {
     if (item == nullptr) {
         return;
     }
     uint32_t index = KeywordIndex(self, item);
     if (index != 0xFFFFFFFF) {
-        uint32_t count = self->size;
-        void** data = self->data;
+        uint32_t count = self->uiNumKeywords;
+        void** data = self->pKeywordsA;
         void* last = data[count - 1];
         data[index] = last;
-        --self->size;
+        --self->uiNumKeywords;
     }
 }
 }   // namespace ns_BGSKeywordForm_RemoveKeyword
@@ -384,22 +384,22 @@ struct TESBoundObject : TESForm // src: PDB 1.10.155
 };
 
 
-union ModData // src: PDB 1.10.155
+union DATATYPE // src: PDB 1.10.155
 {
   BGSKeyword *pform;
-  unsigned __int64 raw;
+  unsigned __int64 fakeBSFixedString;
 };
 
-struct BGSModPropertyMod // src: PDB 1.10.155 (BGSMod::Property::Mod)
+struct Mod // src: PDB 1.10.155 (BGSMod::Property::Mod)
 {
-  ModData Data; // 0x00
+  DATATYPE Data; // 0x00
   unsigned int uiTarget : 11; // 0x08
   unsigned int eOp : 2;
   unsigned int eType : 3;
   short sStep; // 0x0c
 };
 
-typedef BGSKeywordForm *(*GetKeywordDataFn)(TBO_InstanceData *, const BGSModPropertyMod *, const TESBoundObject *, __int64);
+typedef BGSKeywordForm *(*GetKeywordDataFn)(TBO_InstanceData *, const Mod *, const TESBoundObject *, __int64);
 typedef BGSKeywordForm *(*GetKeywordData1Fn)(TBO_InstanceData *);
 typedef void (*InstanceFn)(TBO_InstanceData *);
 typedef void (*CopyComponentFn)(BGSKeywordForm *, BaseFormComponent *);
@@ -411,7 +411,7 @@ void BGSKeywordForm_AddKeyword(BGSKeywordForm *form, BGSKeyword *keyword);
 void BGSKeywordForm_RemoveKeyword(BGSKeywordForm *form, BGSKeyword *keyword);
 
 // Adds or removes a keyword on the form's instance data. // src: PDB 1.10.155 (BGSKeywordForm::ModKeywords)
-void BGSKeywordForm_ModKeywords(TBO_InstanceData *arData, const BGSModPropertyMod *arMod, const TESBoundObject *apObj, __int64 acRank)
+void BGSKeywordForm_ModKeywords(TBO_InstanceData *arData, const Mod *arMod, const TESBoundObject *apObj, __int64 acRank)
 {
   BGSKeyword *pform = arMod->Data.pform;
   if (pform == nullptr || pform->cFormType != 4)
@@ -747,7 +747,7 @@ struct VisitContext {
     VisitorHolder* holder;
 };
 
-class FormGroup {
+class BGSKeywordForm {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -761,14 +761,14 @@ public:
     void BGSKeywordForm_ForEachKeyword_lambda_2134234a(VisitContext* context);
 
     uint64_t unk08;
-    VisitedForm** forms;
-    uint32_t count;
+    VisitedForm** pKeywordsA;
+    uint32_t uiNumKeywords;
 };
 
 // Visits every form and the extra one.
-void FormGroup::BGSKeywordForm_ForEachKeyword_lambda_2134234a(VisitContext* context) {
-    for (uint32_t i = 0; i < count; ++i) {
-        VisitedForm* form = forms[i];
+void BGSKeywordForm::BGSKeywordForm_ForEachKeyword_lambda_2134234a(VisitContext* context) {
+    for (uint32_t i = 0; i < uiNumKeywords; ++i) {
+        VisitedForm* form = pKeywordsA[i];
         if (form) {
             BGSKeywordForm_AddKeyword(context->holder->visitor, form);
         }

@@ -31,7 +31,7 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
-class FormReference : public TESForm {
+class BGSDefaultObject : public TESForm {
 public:
     void BGSDefaultObject_InitItemImpl();
 
@@ -43,7 +43,7 @@ public:
 };
 
 // Resolves the loaded target ID to a form of the expected type.
-void FormReference::BGSDefaultObject_InitItemImpl() {
+void BGSDefaultObject::BGSDefaultObject_InitItemImpl() {
     if (!target) {
         return;
     }
@@ -67,12 +67,12 @@ void FormReference::BGSDefaultObject_InitItemImpl() {
 
 // @f4 0x1402d2020
 namespace ns_BGSDefaultObject_ClearDataComponent {
-struct Obj {
+struct BGSDefaultObject {
     char m_pad_0x0[0x20];
-    void* m_value;
+    void* pForm;
 };
 
-void BGSDefaultObject_ClearDataComponent(Obj* self) { self->m_value = 0; }
+void BGSDefaultObject_ClearDataComponent(BGSDefaultObject* self) { self->pForm = 0; }
 }   // namespace ns_BGSDefaultObject_ClearDataComponent
 
 // @f4 0x1402d2030
@@ -336,9 +336,9 @@ void DefaultObjectFormFactory_Create()
 
 // @f4 0x1402d2460
 namespace ns_BGSDefaultObject_GetFormEditorID {
-struct Object;
+struct BGSDefaultObject;
 
-struct Object
+struct BGSDefaultObject
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -346,7 +346,7 @@ struct Object
 
 void* BSFixedString_QString(void*);
 
-void BGSDefaultObject_GetFormEditorID(Object* apArg1)
+void BGSDefaultObject_GetFormEditorID(BGSDefaultObject* apArg1)
 {
     BSFixedString_QString(&apArg1->m30);
 }

@@ -583,20 +583,20 @@ PointerEntryArray* BSTPriorityQueue_ctor_BSIMusicType(PointerEntryArray* array, 
 
 // @f4 0x142487b70
 namespace ns_NoMusic_ctor {
-struct Object
+struct NoMusic
 {
 	void** pVtable;
 	char pad08[0x4];
-	unsigned char uiValue;
+	unsigned char ucPriority;
 };
 extern void* NoMusic_vftable[];
-void BSIMusicType_ctor(Object* apThis);
+void BSIMusicType_ctor(NoMusic* apThis);
 
-Object* NoMusic_ctor(Object* apThis)
+NoMusic* NoMusic_ctor(NoMusic* apThis)
 {
 	BSIMusicType_ctor(apThis);
 	apThis->pVtable = NoMusic_vftable;
-	apThis->uiValue = 0x64;
+	apThis->ucPriority = 0x64;
 	return apThis;
 }
 }   // namespace ns_NoMusic_ctor

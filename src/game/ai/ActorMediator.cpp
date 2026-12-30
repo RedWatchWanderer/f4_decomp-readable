@@ -95,9 +95,9 @@ ActorMediator* ActorMediator_ctor(ActorMediator* object)
 
 // @f4 0x140e20f90
 namespace ns_ActorMediator_dtor {
-struct Object;
+struct ActorMediator;
 
-struct Object
+struct ActorMediator
 {
 	void** pVtable;
 };
@@ -105,7 +105,7 @@ struct Object
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorMediator;
 extern void* BSTEventSink_BSAnimationGraphEvent_vftable[];
 
-void ActorMediator_dtor(Object* apThis)
+void ActorMediator_dtor(ActorMediator* apThis)
 {
 	apThis->pVtable = BSTEventSink_BSAnimationGraphEvent_vftable;
 	BSTSingletonSDMBase_pinstanceS_ActorMediator = 0;
@@ -116,38 +116,38 @@ void ActorMediator_dtor(Object* apThis)
 namespace ns_ActorMediator_DoAction {
 struct Context;
 
-struct ChildObject
+struct TESObjectREFR
 {
     uint8_t unk00[0x48];
     uint8_t unk48;
 };
 
-struct Record
+struct BGSActionData
 {
     void* unk00;
-    ChildObject* child;
+    TESObjectREFR* spRef;
     uint8_t unk10[0x48];
-    uint32_t flags;
+    uint32_t uiFlags;
 };
 
 bool IAnimationGraphManagerHolder_HasAnimationGraphManager(void* object);
-bool ActorMediator_DoActionGetEvent(Context* context, Record* record);
-bool ActorMediator_DoActionRunEvent(Context* context, Record* record);
-void ActorStateManager_SetStatesBeforeAction(Record* record);
-void ActorStateManager_SetStatesAfterAction(Record* record, int flags);
+bool ActorMediator_DoActionGetEvent(Context* context, BGSActionData* record);
+bool ActorMediator_DoActionRunEvent(Context* context, BGSActionData* record);
+void ActorStateManager_SetStatesBeforeAction(BGSActionData* record);
+void ActorStateManager_SetStatesAfterAction(BGSActionData* record, int flags);
 
-bool ActorMediator_DoAction(Context* context, Record* record)
+bool ActorMediator_DoAction(Context* context, BGSActionData* record)
 {
-    if (record->child != 0 && !IAnimationGraphManagerHolder_HasAnimationGraphManager(&record->child->unk48))
+    if (record->spRef != 0 && !IAnimationGraphManagerHolder_HasAnimationGraphManager(&record->spRef->unk48))
         return false;
 
     bool success = ActorMediator_DoActionGetEvent(context, record);
     if (success) {
-        if ((record->flags & 1) != 0)
-            record->flags = 2;
+        if ((record->uiFlags & 1) != 0)
+            record->uiFlags = 2;
         else
             success = ActorMediator_DoActionRunEvent(context, record);
-    } else if ((record->flags & 1) == 0) {
+    } else if ((record->uiFlags & 1) == 0) {
         ActorStateManager_SetStatesBeforeAction(record);
         ActorStateManager_SetStatesAfterAction(record, 0);
     }
@@ -167,12 +167,12 @@ namespace ns_ActorMediator_ProcessEvent {
 extern "C" void* BGSAnimationSequencer_TriggerNextAnim(void* self, void* arg);
 extern "C" void ActorMediator_DoAction(void* self, void* arg);
 
-struct Cls {
+struct ActorMediator {
     uint8_t unk00[0x10];
     void (*unk10)(void*, void*);
 };
 
-extern "C" void ActorMediator_ProcessEvent(Cls* self, void* a, void* b)
+extern "C" void ActorMediator_ProcessEvent(ActorMediator* self, void* a, void* b)
 {
     void* rbx = BGSAnimationSequencer_TriggerNextAnim(a, b);
     if (rbx != nullptr) {

@@ -12,40 +12,40 @@
 
 // @f4 0x141f9dc90
 namespace ns_hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame {
-struct Object;
+struct hkaAngularReferenceFrame;
 
-struct Object
+struct hkaAngularReferenceFrame
 {
     void* m0;
-    uint32_t m8;
+    uint32_t m_memSizeAndRefCount;
     uint8_t padc[0x4];
-    unsigned char m10;
+    unsigned char m_frameType;
     int8_t pad11[0x37];
-    void* m48;
-    uint32_t m50;
-    unsigned int m54;
+    void* m_referenceFrameSamples_m_data;
+    uint32_t m_referenceFrameSamples_m_size;
+    unsigned int m_referenceFrameSamples_m_capacityAndFlags;
 };
 
 extern uint8_t hkaParameterizedReferenceFrame_vftable[];
 extern unsigned char hkaAngularReferenceFrame_vftable[];
-void hkaAngularReferenceFrame_initialize(Object*, void*);
-void hkaDefaultAnimatedReferenceFrame_operator_assign(Object*, void*);
+void hkaAngularReferenceFrame_initialize(hkaAngularReferenceFrame*, void*);
+void hkaDefaultAnimatedReferenceFrame_operator_assign(hkaAngularReferenceFrame*, void*);
 
-Object* hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame(Object* apArg1, void* apArg2)
+hkaAngularReferenceFrame* hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame(hkaAngularReferenceFrame* apArg1, void* apArg2)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 1;
-    (&apArg1->m48)[0] = 0;
-    (&apArg1->m50)[0] = 0;
-    (&apArg1->m54)[0] = 0x80000000;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_frameType = 1;
+    (&apArg1->m_referenceFrameSamples_m_data)[0] = 0;
+    (&apArg1->m_referenceFrameSamples_m_size)[0] = 0;
+    (&apArg1->m_referenceFrameSamples_m_capacityAndFlags)[0] = 0x80000000;
     void* vft = hkaParameterizedReferenceFrame_vftable;
-    Object* self = apArg1;
+    hkaAngularReferenceFrame* self = apArg1;
     (&self->m0)[0] = vft;
     void* base;
     base = apArg2;
     hkaDefaultAnimatedReferenceFrame_operator_assign(self, base);
     self->m0 = hkaAngularReferenceFrame_vftable;
-    self->m10 = 2;
+    self->m_frameType = 2;
     hkaAngularReferenceFrame_initialize(self, base);
     return self;
 }
@@ -53,20 +53,20 @@ Object* hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame(Object* a
 
 // @f4 0x141f9dd00
 namespace ns_hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkaAngularReferenceFrame;
 
-struct Object
+struct hkaAngularReferenceFrame
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_frameType; // +0x10
 };
 
 extern unsigned char hkaAngularReferenceFrame_vftable[];
 
-Object* hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkaAngularReferenceFrame* hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag(hkaAngularReferenceFrame* apArg1)
 {
-    apArg1->m10 = 2;
+    apArg1->m_frameType = 2;
     apArg1->m0 = hkaAngularReferenceFrame_vftable;
     return apArg1;
 }
@@ -221,9 +221,9 @@ void hkaAngularReferenceFrame::initialize(const hkaDefaultAnimatedReferenceFrame
 
 // @f4 0x141f9dfa0
 namespace ns_hkaParameterizedReferenceFrame_ctor_MotionExtractionOptions {
-struct Object;
+struct hkaParameterizedReferenceFrame;
 
-struct Object
+struct hkaParameterizedReferenceFrame
 {
     void* m0; // +0x0
 };
@@ -231,7 +231,7 @@ struct Object
 extern unsigned char hkaParameterizedReferenceFrame_vftable[];
 void hkaDefaultAnimatedReferenceFrame_ctor_MotionExtractionOptions(void*, void*, int);
 
-void* hkaParameterizedReferenceFrame_ctor(Object* apArg1, void* apArg2)
+void* hkaParameterizedReferenceFrame_ctor(hkaParameterizedReferenceFrame* apArg1, void* apArg2)
 {
     hkaDefaultAnimatedReferenceFrame_ctor_MotionExtractionOptions(apArg1, apArg2, 2);
     apArg1->m0 = hkaParameterizedReferenceFrame_vftable;
@@ -241,16 +241,16 @@ void* hkaParameterizedReferenceFrame_ctor(Object* apArg1, void* apArg2)
 
 // @f4 0x141f9e030
 namespace ns_hkaAngularReferenceFrame_dtor {
-struct Object;
+struct hkaAngularReferenceFrame;
 struct Object2;
 
-struct Object
+struct hkaAngularReferenceFrame
 {
     void* m0; // +0x0
     uint8_t pad8[0x40];
-    void* m48; // +0x48
-    int m50; // +0x50
-    int m54; // +0x54
+    void* m_referenceFrameSamples_m_data; // +0x48
+    int m_referenceFrameSamples_m_size; // +0x50
+    int m_referenceFrameSamples_m_capacityAndFlags; // +0x54
 };
 
 struct Object2
@@ -266,17 +266,17 @@ extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkaParameterizedReferenceFrame_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hkaAngularReferenceFrame_dtor(Object* apArg1)
+void* hkaAngularReferenceFrame_dtor(hkaAngularReferenceFrame* apArg1)
 {
     apArg1->m0 = hkaParameterizedReferenceFrame_vftable;
-    int value = (&apArg1->m54)[0];
-    apArg1->m50 = 0;
+    int value = (&apArg1->m_referenceFrameSamples_m_capacityAndFlags)[0];
+    apArg1->m_referenceFrameSamples_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m48, (value & 0x3fffffff) * 0x10);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_referenceFrameSamples_m_data, (value & 0x3fffffff) * 0x10);
     }
-    apArg1->m48 = 0;
-    apArg1->m54 = 0x80000000;
+    apArg1->m_referenceFrameSamples_m_data = 0;
+    apArg1->m_referenceFrameSamples_m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -418,7 +418,7 @@ struct hkContainerHeapAllocator
 };
 
 
-struct hkVec16 { char data[16]; };
+struct hkVector4f { char data[16]; };
 
 struct hkArrayVec16
 {
@@ -427,11 +427,11 @@ struct hkArrayVec16
     {
         m_size = 0;
         if (m_capacityAndFlags >= 0)
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(hkVec16));
+            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(hkVector4f));
         m_data = 0;
         m_capacityAndFlags = 0x80000000;
     }
-    hkVec16* m_data;
+    hkVector4f* m_data;
     int m_size;
     int m_capacityAndFlags;
 };

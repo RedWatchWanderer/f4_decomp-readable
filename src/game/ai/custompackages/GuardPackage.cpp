@@ -105,7 +105,7 @@ extern "C" void GuardPackageData_SaveGame(Src* src, Dst* dst)
 
 // @f4 0x140f568a0
 namespace ns_GuardPackageData_LoadGame {
-struct Object;
+struct GuardPackageData;
 
 struct Member8_Object
 {
@@ -117,7 +117,7 @@ struct Memberc_Object
 	char data[0x4];
 };
 
-struct Object
+struct GuardPackageData
 {
 	char pad00[0x8];
 	Member8_Object k8;
@@ -127,7 +127,7 @@ struct Object
 
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void GuardPackageData_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void GuardPackageData_LoadGame(GuardPackageData* apThis, unsigned __int64 auiArg1)
 {
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->kc, 4, 4);
@@ -176,23 +176,23 @@ extern "C" GuardActorPackageData* GuardActorPackageData_ctor(GuardActorPackageDa
 
 // @f4 0x140f56950
 namespace ns_GuardActorPackageData_dtor {
-struct Object;
-class Type1_20;
+struct GuardActorPackageData;
+class IAIWorldLocation;
 class Type2_18;
 class Type3_28;
 
-struct Object
+struct GuardActorPackageData
 {
 	void** pVtable;
 	char pad08[0x10];
-	Type2_18* p18;
-	Type1_20* p20;
-	Type3_28* p28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
+	Type2_18* pWarnOnlyArea;
+	IAIWorldLocation* pWarnAndAttackArea;
+	Type3_28* pAttackImmediatelyArea;
+	unsigned __int64 pSuspiciousOf;
+	unsigned __int64 pWarnFromLoc;
 };
 
-class Type1_20
+class IAIWorldLocation
 {
 
 public:
@@ -218,11 +218,11 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* GuardActorPackageData_vftable[];
 void PackageTarget_dtor(unsigned __int64);
 void MemoryManager_UpdateInitState(void*, void*);
-void ActorPackageData_dtor(Object*);
+void ActorPackageData_dtor(GuardActorPackageData*);
 
-void GuardActorPackageData_dtor(Object* apThis)
+void GuardActorPackageData_dtor(GuardActorPackageData* apThis)
 {
-	unsigned __int64 u302 = apThis->u30;
+	unsigned __int64 u302 = apThis->pSuspiciousOf;
 	apThis->pVtable = GuardActorPackageData_vftable;
 	if (u302)
 	{
@@ -233,25 +233,25 @@ void GuardActorPackageData_dtor(Object* apThis)
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
 	}
-	Type1_20* p202 = apThis->p20;
-	apThis->u30 = 0;
+	IAIWorldLocation* p202 = apThis->pWarnAndAttackArea;
+	apThis->pSuspiciousOf = 0;
 	if (p202)
 	{
 	p202->V0(1);
 	}
-	Type2_18* p182 = apThis->p18;
-	apThis->u38 = 0;
+	Type2_18* p182 = apThis->pWarnOnlyArea;
+	apThis->pWarnFromLoc = 0;
 	if (p182)
 	{
 	p182->V0(1);
 	}
-	Type3_28* p282 = apThis->p28;
-	apThis->u38 = 0;
+	Type3_28* p282 = apThis->pAttackImmediatelyArea;
+	apThis->pWarnFromLoc = 0;
 	if (p282)
 	{
 	p282->V0(1);
 	}
-	apThis->u38 = 0;
+	apThis->pWarnFromLoc = 0;
 	ActorPackageData_dtor(apThis);
 }
 }   // namespace ns_GuardActorPackageData_dtor

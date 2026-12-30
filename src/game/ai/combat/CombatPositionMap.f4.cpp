@@ -1665,15 +1665,15 @@ struct Key
     Key(const Key& o) : a(o.a), b(o.b) {}
 };
 
-struct Value
+struct CombatPosition
 {
     float v0;
     float v1;
     float v2;
     float v3;
 
-    Value(const Value& o) : v0(o.v0), v1(o.v1), v2(o.v2), v3(o.v3) {}
-    Value& operator=(const Value& o)
+    CombatPosition(const CombatPosition& o) : v0(o.v0), v1(o.v1), v2(o.v2), v3(o.v3) {}
+    CombatPosition& operator=(const CombatPosition& o)
     {
         v0 = o.v0;
         v1 = o.v1;
@@ -1686,10 +1686,10 @@ struct Value
 struct Entry
 {
     Key key;
-    Value value;
+    CombatPosition value;
     Entry* next;
 
-    Entry(const Key& newKey, const Value& newValue, Entry* nextEntry)
+    Entry(const Key& newKey, const CombatPosition& newValue, Entry* nextEntry)
         : key(newKey), value(newValue)
     {
         (&next)[0] = nextEntry;
@@ -1709,10 +1709,10 @@ struct Table
     uint32_t lastFreeIndex;
     Entry* sentinel;
 
-    bool SetAt(Entry* entries, uint32_t hash, const Key& key, const Value& value);
+    bool SetAt(Entry* entries, uint32_t hash, const Key& key, const CombatPosition& value);
 };
 
-bool Table::SetAt(Entry* entries, uint32_t hash, const Key& key, const Value& value)
+bool Table::SetAt(Entry* entries, uint32_t hash, const Key& key, const CombatPosition& value)
 {
     bool result = false;
     if (entries)

@@ -39,15 +39,15 @@ namespace ns_BSShaderProperty_CopyMembers {
 extern "C" void NiShadeProperty_CopyMembers(void* self, void* other);
 extern "C" void BSShaderProperty_SetMaterial(void* self, void* src, bool flag);
 
-struct Cls {
+struct BSShaderProperty {
     uint8_t unk00[0x18];
-    uint64_t unk18;
+    uint64_t m_spControllers;
     uint8_t unk20[8];
-    uint32_t unk28;
+    uint32_t fAlpha;
     uint8_t unk2c[4];
     uint64_t unk30;
     uint8_t unk38[0x20];
-    void* unk58;
+    void* pMaterial;
 };
 
 struct Cls_dst {
@@ -59,13 +59,13 @@ struct Cls_dst {
     void* unk58;
 };
 
-extern "C" void BSShaderProperty_CopyMembers(Cls* self, Cls_dst* dst)
+extern "C" void BSShaderProperty_CopyMembers(BSShaderProperty* self, Cls_dst* dst)
 {
     NiShadeProperty_CopyMembers(self, dst);
     dst->unk30 = self->unk30;
-    void* rdx = self->unk58;
+    void* rdx = self->pMaterial;
     if (rdx != nullptr) {
-        if (self->unk18 == 0 && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rdx) + 0x30) == 0) {
+        if (self->m_spControllers == 0 && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rdx) + 0x30) == 0) {
             BSShaderProperty_SetMaterial(dst, rdx, false);
         } else {
             BSShaderProperty_SetMaterial(dst, rdx, true);
@@ -73,7 +73,7 @@ extern "C" void BSShaderProperty_CopyMembers(Cls* self, Cls_dst* dst)
     } else {
         dst->unk58 = nullptr;
     }
-    uint32_t eax = self->unk28;
+    uint32_t eax = self->fAlpha;
     dst->unk2c = 0x7fffffff;
     dst->unk28 = eax;
 }
@@ -81,22 +81,22 @@ extern "C" void BSShaderProperty_CopyMembers(Cls* self, Cls_dst* dst)
 
 // @f4 0x1427bb7b0
 namespace ns_BSShaderProperty_LoadBinary {
-struct Object;
+struct BSShaderProperty;
 
-void BSShaderProperty_LoadBinary_BSShaderMaterial(Object* object, void* argument, void* member);
+void BSShaderProperty_LoadBinary_BSShaderMaterial(BSShaderProperty* object, void* argument, void* member);
 
-struct Object
+struct BSShaderProperty
 {
     void BSShaderProperty_LoadBinary(void* argument);
 
     uint8_t unk00[0x58];
-    void* member; // 0x58
+    void* pMaterial; // 0x58
 };
 
 // Forwards with the member.
-void Object::BSShaderProperty_LoadBinary(void* argument)
+void BSShaderProperty::BSShaderProperty_LoadBinary(void* argument)
 {
-    BSShaderProperty_LoadBinary_BSShaderMaterial(this, argument, member);
+    BSShaderProperty_LoadBinary_BSShaderMaterial(this, argument, pMaterial);
 }
 }   // namespace ns_BSShaderProperty_LoadBinary
 
@@ -246,41 +246,41 @@ struct NiPoint2 {
 };
 
 // Data block loaded with the shader: two points, each followed by a copy.
-struct ShaderTextureData {
+struct BSShaderMaterial {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t uiRefCount;
     NiPoint2 first;        // +0x0C
     NiPoint2 firstCopy;   // +0x14
     NiPoint2 second;         // +0x1C
     NiPoint2 secondCopy;    // +0x24
 };
 
-class ShaderProperty {
+class BSShaderProperty {
 public:
-    void NiShadeProperty_LoadBinary(NiStream& stream, ShaderTextureData* data);
-    void BSShaderProperty_LoadBinary_BSShaderMaterial(NiStream& stream, ShaderTextureData* data);
+    void NiShadeProperty_LoadBinary(NiStream& stream, BSShaderMaterial* data);
+    void BSShaderProperty_LoadBinary_BSShaderMaterial(NiStream& stream, BSShaderMaterial* data);
 
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    uint32_t unk28;
-    uint32_t unk2C;  // +0x2C
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    uint32_t fAlpha;
+    uint32_t iLastRenderPassState;  // +0x2C
     uint64_t flags;  // +0x30
 };
 
 // Loads the shader flags (clearing two retired bits from old files) and the two points of the data block.
-void ShaderProperty::BSShaderProperty_LoadBinary_BSShaderMaterial(NiStream& stream, ShaderTextureData* data) {
+void BSShaderProperty::BSShaderProperty_LoadBinary_BSShaderMaterial(NiStream& stream, BSShaderMaterial* data) {
     NiShadeProperty_LoadBinary(stream, data);
     stream.GetInput()->BinaryRead(&flags, sizeof(flags));
     if (stream.version < 0x6d) {
         if (flags & (1ull << 25))
-            unk2C = 0x7fffffff;
+            iLastRenderPassState = 0x7fffffff;
         flags &= ~(1ull << 25);
         if (flags & (1ull << 47))
-            unk2C = 0x7fffffff;
+            iLastRenderPassState = 0x7fffffff;
         flags &= ~(1ull << 47);
     }
     data->first.LoadBinary(stream);
@@ -309,32 +309,32 @@ extern "C" void NiObjectNET_dtor(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern "C" void* BSShaderProperty_vftable;
 
-struct RefCounted {
+struct BSEffectShaderData {
     volatile long refCount;
 };
 
-struct Cls {
+struct BSShaderProperty {
     void* vtable;
     uint8_t unk08[0x30];
     uint8_t unk38[8];
     uint8_t unk40[0x10];
-    RefCounted* unk50;
-    void* unk58;
+    BSEffectShaderData* pEffectData;
+    void* pMaterial;
 };
 
-extern "C" void BSShaderProperty_dtor(Cls* self)
+extern "C" void BSShaderProperty_dtor(BSShaderProperty* self)
 {
     self->vtable = &BSShaderProperty_vftable;
     BSShaderProperty_ClearRenderPasses(self);
-    void* p58 = self->unk58;
-    self->unk58 = nullptr;
+    void* p58 = self->pMaterial;
+    self->pMaterial = nullptr;
     if (p58 != nullptr) {
         BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, p58);
     }
-    RefCounted* p50 = self->unk50;
+    BSEffectShaderData* p50 = self->pEffectData;
     if (p50 != nullptr) {
         if (_InterlockedDecrement(&p50->refCount) == 0) {
-            RefCounted* q = self->unk50;
+            BSEffectShaderData* q = self->pEffectData;
             if (q != nullptr) {
                 BSEffectShaderData_scalar_deleting_dtor(q, 1);
             }
@@ -358,31 +358,31 @@ bool BSShaderProperty_SetupGeometry(const BSShaderProperty*)
 
 // @f4 0x1427bba60
 namespace ns_BSShaderProperty_RenderPassArray_Clear {
-struct Node;
-void BSRenderPass_dtor(Node* node);
-void BSRenderPass_operator_delete(Node* node, size_t size);
+struct BSRenderPass;
+void BSRenderPass_dtor(BSRenderPass* node);
+void BSRenderPass_operator_delete(BSRenderPass* node, size_t size);
 
-struct Node
+struct BSRenderPass
 {
     char pad[0x38];
-    Node* next;   // 0x38
+    BSRenderPass* pNext;   // 0x38
     char pad2[0x58 - 0x40];
 };
 
-struct List
+struct RenderPassArray
 {
-    Node* head;
+    BSRenderPass* head;
     void BSShaderProperty_RenderPassArray_Clear();
 };
 
-void List::BSShaderProperty_RenderPassArray_Clear()
+void RenderPassArray::BSShaderProperty_RenderPassArray_Clear()
 {
-    Node* node = head;
+    BSRenderPass* node = head;
     while (node)
     {
-        Node* next = node->next;
+        BSRenderPass* next = node->pNext;
         BSRenderPass_dtor(node);
-        BSRenderPass_operator_delete(node, sizeof(Node));
+        BSRenderPass_operator_delete(node, sizeof(BSRenderPass));
         node = next;
     }
     head = 0;
@@ -431,13 +431,13 @@ void BSShaderProperty_RenderPassArray_ClearAfter(void* owner, BSRenderPass* pass
 
 // @f4 0x1427bbb40
 namespace ns_BSShaderProperty_RenderPassArray_AddHead {
-struct List {
+struct RenderPassArray {
     void* head;
 };
 void BSRenderPass_SetNext(void* node, void* head);
 
 // Links the node in front of the head and makes it the head.
-void BSShaderProperty_RenderPassArray_AddHead(List* list, void* node)
+void BSShaderProperty_RenderPassArray_AddHead(RenderPassArray* list, void* node)
 {
     BSRenderPass_SetNext(node, list->head);
     list->head = node;
@@ -495,17 +495,17 @@ BSRenderPass* BSShaderProperty_RenderPassArray_Replace(BSShaderProperty::RenderP
 
 // @f4 0x1427bbd00
 namespace ns_BSShaderProperty_RenderPassArray_MoveHeadToOtherArray {
-struct Node {
+struct BSRenderPass {
     char pad00[0x38];
-    Node* next;  // 38
+    BSRenderPass* pNext;  // 38
 };
 void BSRenderPass_SetNext(void* node, void* head);
 
 // Takes the first free node, links it in front of the list in the slot (BSRenderPass_SetNext) and makes it the slot's head.
-Node* BSShaderProperty_RenderPassArray_MoveHeadToOtherArray(Node** head, void** slot)
+BSRenderPass* BSShaderProperty_RenderPassArray_MoveHeadToOtherArray(BSRenderPass** head, void** slot)
 {
-    Node* node = *head;
-    *head = node->next;
+    BSRenderPass* node = *head;
+    *head = node->pNext;
     BSRenderPass_SetNext(node, *slot);
     *slot = node;
     return node;
@@ -654,20 +654,20 @@ CachedRecordPtr* RecordSource::BSShaderProperty_GetSilhouetteRenderPass(void* a_
 
 // @f4 0x1427bc3a0
 namespace ns_BSShaderProperty_CanMerge {
-struct Object {
+struct BSShaderProperty {
     char pad00[0x10];
-    uint64_t b;  // 10
+    uint64_t m_kName;  // 10
     char pad18[0x18];
-    uint64_t a;  // 30
+    uint64_t ulFlags;  // 30
     char pad38[0x20];
-    void* c;     // 58
+    void* pMaterial;     // 58
 };
 bool BSShaderMaterial_IsCopy(void* a, void* b);
 
 // True when both objects agree on +0x30 and +0x10 and BSShaderMaterial_IsCopy accepts their +0x58 members.
-bool BSShaderProperty_CanMerge(const Object* first, const Object* second)
+bool BSShaderProperty_CanMerge(const BSShaderProperty* first, const BSShaderProperty* second)
 {
-    if (first->a == second->a && first->b == second->b && BSShaderMaterial_IsCopy(first->c, second->c)) {
+    if (first->ulFlags == second->ulFlags && first->m_kName == second->m_kName && BSShaderMaterial_IsCopy(first->pMaterial, second->pMaterial)) {
         return true;
     }
     return false;
@@ -939,19 +939,19 @@ extern "C" void BSMaterialManager_UnregisterMaterial(void* self, void* ptr);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 
 
-struct Target {
+struct BSShaderProperty {
     uint64_t unk00[11];
-    void* unk58;
+    void* pMaterial;
 };
 
-extern "C" void BSShaderProperty_SetPreRegisteredMaterial(Target* self, RefCounted* ptr)
+extern "C" void BSShaderProperty_SetPreRegisteredMaterial(BSShaderProperty* self, RefCounted* ptr)
 {
-    void* old = self->unk58;
+    void* old = self->pMaterial;
     _InterlockedIncrement(&ptr->refCount);
     if (old != nullptr) {
         BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, old);
     }
-    self->unk58 = ptr;
+    self->pMaterial = ptr;
 }
 }   // namespace ns_BSShaderProperty_SetPreRegisteredMaterial
 
@@ -1482,17 +1482,17 @@ int BSShaderProperty_GetWaterFogPassList(const BSShaderProperty*)
 
 // @f4 0x1427bcc80
 namespace ns_BSShaderProperty_RenderPassArray_IsEmpty {
-struct Object
+struct RenderPassArray
 {
     bool BSShaderProperty_RenderPassArray_IsEmpty() const;
 
-    void* value; // 0x00
+    void* pPassList; // 0x00
 };
 
 // Compares the field with zero.
-bool Object::BSShaderProperty_RenderPassArray_IsEmpty() const
+bool RenderPassArray::BSShaderProperty_RenderPassArray_IsEmpty() const
 {
-    return value == NULL;
+    return pPassList == NULL;
 }
 }   // namespace ns_BSShaderProperty_RenderPassArray_IsEmpty
 
@@ -1548,17 +1548,17 @@ Member* Owner::BSShaderProperty_QLightData() const
 // @f4 0x1427bccf0
 namespace ns_BSShaderPropertyLightData_QLightListChanged {
 // Reader of a 32-bit field at offset 8 of the object in rcx.
-class Object
+class BSShaderPropertyLightData
 {
 public:
-    int32_t unk00;
-    int32_t unk04;
-    int32_t value;
+    int32_t uiLightListFence;
+    int32_t uiShadowAccumFlags;
+    int32_t uiLightListChanged;
 };
 
-int32_t BSShaderPropertyLightData_QLightListChanged(Object *self)
+int32_t BSShaderPropertyLightData_QLightListChanged(BSShaderPropertyLightData *self)
 {
-    return self->value;
+    return self->uiLightListChanged;
 }
 }   // namespace ns_BSShaderPropertyLightData_QLightListChanged
 
@@ -1572,7 +1572,7 @@ float BSShaderProperty_QMaterialAlpha()
 
 // @f4 0x1427bcd10
 namespace ns_BSLightingShaderMaterialBase_QRimLightingTexture {
-struct UnkObject {
+struct BSLightingShaderMaterialBase {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1582,13 +1582,13 @@ struct UnkObject {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
+    uint64_t spDiffuseTexture;
+    uint64_t spNormalTexture;
+    void* spRimSoftLightingTexture;
 };
 
-void* BSLightingShaderMaterialBase_QRimLightingTexture(UnkObject* self) {
-    return self->unk58;
+void* BSLightingShaderMaterialBase_QRimLightingTexture(BSLightingShaderMaterialBase* self) {
+    return self->spRimSoftLightingTexture;
 }
 }   // namespace ns_BSLightingShaderMaterialBase_QRimLightingTexture
 
@@ -1604,7 +1604,7 @@ int BSShaderProperty_QShader(const BSShaderProperty*)
 
 // @f4 0x1427bcd30
 namespace ns_BSLightingShaderMaterialBase_QSoftLightingTexture {
-struct UnkObject {
+struct BSLightingShaderMaterialBase {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1614,13 +1614,13 @@ struct UnkObject {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
+    uint64_t spDiffuseTexture;
+    uint64_t spNormalTexture;
+    void* spRimSoftLightingTexture;
 };
 
-void* BSLightingShaderMaterialBase_QSoftLightingTexture(UnkObject* self) {
-    return self->unk58;
+void* BSLightingShaderMaterialBase_QSoftLightingTexture(BSLightingShaderMaterialBase* self) {
+    return self->spRimSoftLightingTexture;
 }
 }   // namespace ns_BSLightingShaderMaterialBase_QSoftLightingTexture
 

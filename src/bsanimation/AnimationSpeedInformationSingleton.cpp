@@ -491,26 +491,26 @@ struct Member8
 	char data[0x30];
 };
 
-struct Member38
+struct SubgraphIdentifier
 {
 	char data[0x8];
 };
 
-struct Object
+struct AnimationSpeedInformationDBData
 {
 	void** pVtable;
-	Member8 k8;
-	Member38 k38;
+	Member8 SpeedCountours;
+	SubgraphIdentifier IdentifierForData;
 };
 void AnimationSpeedInformation_ctor(void* apThis);
 extern void* AnimationSpeedInformationDBData_vftable[];
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(void* apThis);
 
-Object* AnimationSpeedInformationDBData_ctor(Object* apThis)
+AnimationSpeedInformationDBData* AnimationSpeedInformationDBData_ctor(AnimationSpeedInformationDBData* apThis)
 {
-	AnimationSpeedInformation_ctor(&apThis->k8);
+	AnimationSpeedInformation_ctor(&apThis->SpeedCountours);
 	apThis->pVtable = AnimationSpeedInformationDBData_vftable;
-	SubgraphIdentifier_ctor_BSSubGraphDataTypes(&apThis->k38);
+	SubgraphIdentifier_ctor_BSSubGraphDataTypes(&apThis->IdentifierForData);
 	return apThis;
 }
 }   // namespace ns_AnimationSpeedInformationDBData_ctor
@@ -743,25 +743,25 @@ void ScatterTable::BSTScatterTableBase_dtor_AnimationSpeedInformation()
 
 // @f4 0x14164ba80
 namespace ns_AnimationSpeedInformationDBData_dtor {
-struct Object2;
+struct AnimationSpeedInformationDBData;
 
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton;
 extern void* AnimationSpeedInformationDBData_vftable[];
 void AnimationSpeedInformationHelperSingleton_RemoveSpeedInformationForSubgraph(void* registry, void* key);
-void BSAnimationDBData_dtor(Object2* self);
+void BSAnimationDBData_dtor(AnimationSpeedInformationDBData* self);
 void* AnimationSpeedInformation_dtor(void* member);
 
-struct Object2 {
+struct AnimationSpeedInformationDBData {
     void* vtable;
     uint8_t unk08[0x30];
-    void* registryKey;
+    void* IdentifierForData;
 };
 
-void* AnimationSpeedInformationDBData_dtor(Object2* self)
+void* AnimationSpeedInformationDBData_dtor(AnimationSpeedInformationDBData* self)
 {
     self->vtable = AnimationSpeedInformationDBData_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton != 0 && self->registryKey != 0)
-        AnimationSpeedInformationHelperSingleton_RemoveSpeedInformationForSubgraph(BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton, &self->registryKey);
+    if (BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton != 0 && self->IdentifierForData != 0)
+        AnimationSpeedInformationHelperSingleton_RemoveSpeedInformationForSubgraph(BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton, &self->IdentifierForData);
     BSAnimationDBData_dtor(self);
     return AnimationSpeedInformation_dtor(&self->unk08);
 }
@@ -769,9 +769,9 @@ void* AnimationSpeedInformationDBData_dtor(Object2* self)
 
 // @f4 0x14164bad0
 namespace ns_AnimationSpeedInformationHelperSingleton_dtor {
-struct Object;
+struct AnimationSpeedInformationHelperSingleton;
 
-struct Object
+struct AnimationSpeedInformationHelperSingleton
 {
 	char pad00[0x10];
 	Member10_Object k10;
@@ -780,7 +780,7 @@ struct Object
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton;
 unsigned __int64 BSTScatterTableBase_dtor_AnimationSpeedInformation(void*);
 
-void AnimationSpeedInformationHelperSingleton_dtor(Object* apThis)
+void AnimationSpeedInformationHelperSingleton_dtor(AnimationSpeedInformationHelperSingleton* apThis)
 {
 	unsigned __int64 k102 = BSTScatterTableBase_dtor_AnimationSpeedInformation(&apThis->k10);
 	unsigned __int64 v0 = k102;
@@ -918,14 +918,14 @@ LinkedObject* BSTScatterTableEntry_scalar_deleting_dtor_AnimationSpeedInformatio
 
 // @f4 0x14164bc40
 namespace ns_AnimationSpeedInformationDBData_scalar_deleting_dtor {
-struct Object;
+struct AnimationSpeedInformationDBData;
 
-struct Object
+struct AnimationSpeedInformationDBData
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x2f];
-    void* m38; // +0x38
+    void* IdentifierForData; // +0x38
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -938,12 +938,12 @@ void* AnimationSpeedInformation_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* AnimationSpeedInformationDBData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* AnimationSpeedInformationDBData_scalar_deleting_dtor(AnimationSpeedInformationDBData* apArg1, int apArg2)
 {
     apArg1->m0 = AnimationSpeedInformationDBData_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton != 0 && apArg1->m38 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton != 0 && apArg1->IdentifierForData != 0)
     {
-        AnimationSpeedInformationHelperSingleton_RemoveSpeedInformationForSubgraph(BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton, &apArg1->m38);
+        AnimationSpeedInformationHelperSingleton_RemoveSpeedInformationForSubgraph(BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton, &apArg1->IdentifierForData);
     }
     BSAnimationDBData_dtor(apArg1);
     AnimationSpeedInformation_dtor(&apArg1->m8);
@@ -970,18 +970,18 @@ void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 // The singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton;
 
-struct Singleton {
+struct AnimationSpeedInformationHelperSingleton {
     void* vftable;       // 00
     char pad08[8];
     char source[0x50];   // 10
 
-    Singleton* AnimationSpeedInformationHelperSingleton_scalar_deleting_dtor(uint32_t flags);
+    AnimationSpeedInformationHelperSingleton* AnimationSpeedInformationHelperSingleton_scalar_deleting_dtor(uint32_t flags);
 };
 // Destructor of the member at +0x10.
 void BSTScatterTableBase_dtor_AnimationSpeedInformation(void* source);
 
 // Scalar deleting destructor of a singleton: destroy the member, clear the singleton pointer, free when asked.
-Singleton* Singleton::AnimationSpeedInformationHelperSingleton_scalar_deleting_dtor(uint32_t flags)
+AnimationSpeedInformationHelperSingleton* AnimationSpeedInformationHelperSingleton::AnimationSpeedInformationHelperSingleton_scalar_deleting_dtor(uint32_t flags)
 {
     BSTScatterTableBase_dtor_AnimationSpeedInformation(source);
     BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton = NULL;
@@ -1101,9 +1101,9 @@ void BSTDerivedCreator_Destroy_AnimationSpeedInformationDBData(void*, BSAnimatio
 
 // @f4 0x14164c030
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_AnimationSpeedInformationHelperSingleton {
-struct Object;
+struct AnimationSpeedInformationHelperSingleton;
 
-struct Object
+struct AnimationSpeedInformationHelperSingleton
 {
 	char pad00[0x10];
 	Member10_Object k10;
@@ -1112,7 +1112,7 @@ struct Object
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton;
 unsigned __int64 BSTScatterTableBase_dtor_AnimationSpeedInformation(void*);
 
-void BSTSingletonSDMOpStaticBuffer_Destroy_AnimationSpeedInformationHelperSingleton(Object* apThis)
+void BSTSingletonSDMOpStaticBuffer_Destroy_AnimationSpeedInformationHelperSingleton(AnimationSpeedInformationHelperSingleton* apThis)
 {
 	unsigned __int64 k102 = BSTScatterTableBase_dtor_AnimationSpeedInformation(&apThis->k10);
 	unsigned __int64 v0 = k102;
@@ -1264,9 +1264,9 @@ extern "C" void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* text, uint32_t seed);
 
 // An interned-string key.  src: reasoned name
-struct StringKey
+struct SubgraphIdentifier
 {
-    void* m_pData;  // 0x00
+    void* ulIdentifier;  // 0x00
 };
 
 // One chained map entry: key, value, next.  src: reasoned name
@@ -1278,14 +1278,14 @@ struct MapNode
 };
 
 // The locked map the lookup walks.  src: reasoned name
-struct LockedMap
+struct AnimationSpeedInformationHelperSingleton
 {
     uint8_t m_auGap00[0x14];
-    uint32_t m_uiCount;      // 0x14
+    uint32_t SpeedInfoMap_uiSize;      // 0x14
     uint8_t m_auGap18[8];
-    MapNode* m_pSentinel;    // 0x20
+    MapNode* SpeedInfoMap_pTerminator;    // 0x20
     uint8_t m_auGap28[8];
-    MapNode* m_pTable;       // 0x30
+    MapNode* SpeedInfoMap_pTable;       // 0x30
     BSSpinLock m_kLock;      // 0x38
 };
 
@@ -1308,31 +1308,31 @@ struct ScopedLock
 };
 
 // src: reasoned name — looks the key up under the map's lock and returns its value.
-uint64_t AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph(LockedMap* self, const StringKey* key)
+uint64_t AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph(AnimationSpeedInformationHelperSingleton* self, const SubgraphIdentifier* key)
 {
     ScopedLock guard(&self->m_kLock);
 
     uint64_t result = 0;
 
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key->m_pData, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key->ulIdentifier, 0);
 
     MapNode* found = NULL;
-    MapNode* table = self->m_pTable;
+    MapNode* table = self->SpeedInfoMap_pTable;
     if (table != NULL)
     {
-        MapNode* entry = &table[hash & (self->m_uiCount - 1)];
+        MapNode* entry = &table[hash & (self->SpeedInfoMap_uiSize - 1)];
         if (entry != NULL && entry->m_pNext != NULL)
         {
             do
             {
-                if (entry->m_uiKey == (uint64_t)key->m_pData)
+                if (entry->m_uiKey == (uint64_t)key->ulIdentifier)
                 {
                     found = entry;
                     break;
                 }
                 entry = entry->m_pNext;
-            } while (entry != NULL && entry != self->m_pSentinel);
+            } while (entry != NULL && entry != self->SpeedInfoMap_pTerminator);
         }
     }
 

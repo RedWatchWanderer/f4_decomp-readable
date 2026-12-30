@@ -4,7 +4,7 @@
 // @f4 0x1405a5510
 namespace ns_TESFaction_GetPCAnEnemy {
 // Object whose refresh request is stored as a single bit in its flag word.
-struct Refreshable {
+struct TESFaction {
     virtual void v00();
     virtual void v01();
     virtual void v02();
@@ -25,7 +25,7 @@ struct Refreshable {
     uint32_t pending : 1;
     uint32_t otherBits : 28;
     char pad1[0xa0];
-    float value;             // +0xfc
+    float fPCEnemyFlagTimeStamp;             // +0xfc
 };
 
 extern "C" const float real_7f7fffff;
@@ -39,14 +39,14 @@ extern "C" float Calendar_GetDaysPassedExact(void* obj);
 extern "C" void ProcessLists_RemoveCrimeFactionCrime(void* a, void* b);
 extern "C" void Actor_ClearCachedFactionFightReaction_bool(void* a, bool flag);
 
-bool TESFaction_GetPCAnEnemy(Refreshable* self)
+bool TESFaction_GetPCAnEnemy(TESFaction* self)
 {
     const bool pending = self->pending != 0;
     do {
         if (!pending)
             break;
 
-        const float v = self->value;
+        const float v = self->fPCEnemyFlagTimeStamp;
         if (v != real_7f7fffff) {
             const float adjusted = static_cast<float>(iCrimeEnemyCoolDownTimer_uValue_str) + v;
             const float scaled = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar) * real_41c00000;
@@ -68,9 +68,9 @@ bool TESFaction_GetPCAnEnemy(Refreshable* self)
 namespace ns_TESFaction_IsPlayerResistingArrest {
 // An object with a timeout stamp at +0xf8; the stamp holds either a recent
 // time value or the negative sentinel.  src: reasoned name
-struct TimedObject {
+struct TESFaction {
     char pad00[0xf8];
-    float stamp;  // +0xf8
+    float fResistArrestTimeStamp;  // +0xf8
 };
 
 // The current 1.0-scale value and the 300.0 limit used by the timeout test.
@@ -81,21 +81,21 @@ extern "C" float fResistArrestTimer_uValue_str;
 // The manager inspected by Actor_IsInCombatWithGuard.  src: reasoned name
 extern "C" void* pPlayer_2;
 
-extern "C" bool TESFaction_GetPCAnEnemy(TimedObject* self);
+extern "C" bool TESFaction_GetPCAnEnemy(TESFaction* self);
 extern "C" void* Actor_IsInCombatWithGuard(void* manager);
 
 // Reports whether the object may act: the negative sentinel means never, a
 // recent stamp means yes, and an expired one is checked against the manager.
 // A failed check restamps the object so it stays disabled.  src: reasoned name
-extern "C" bool TESFaction_IsPlayerResistingArrest(TimedObject* self)
+extern "C" bool TESFaction_IsPlayerResistingArrest(TESFaction* self)
 {
-    if (self->stamp == -3.4028234663852886e+38f)
+    if (self->fResistArrestTimeStamp == -3.4028234663852886e+38f)
         return false;
 
-    if (!(TESFaction_GetPCAnEnemy(self) && (AITimer_fTimer - self->stamp) < fResistArrestTimer_uValue_str)) {
+    if (!(TESFaction_GetPCAnEnemy(self) && (AITimer_fTimer - self->fResistArrestTimeStamp) < fResistArrestTimer_uValue_str)) {
         if (Actor_IsInCombatWithGuard(pPlayer_2) != NULL)
             return true;
-        self->stamp = -3.4028234663852886e+38f;
+        self->fResistArrestTimeStamp = -3.4028234663852886e+38f;
         return false;
     }
     return true;

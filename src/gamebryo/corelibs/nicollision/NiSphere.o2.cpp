@@ -5,45 +5,45 @@
 // @f4 0x141c026b0
 namespace ns_NiSphere_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 4-byte field at +0xc.  src: reasoned name
-struct Record {
+struct NiSphere {
     char unknown000[0xc];
-    uint32_t value;
+    uint32_t m_fRadius;
 
-    void NiSphere_LoadBinary(File* file);
+    void NiSphere_LoadBinary(NiStream* file);
 };
 
-void NiPoint3_LoadBinary(Record* record, File* file);
+void NiPoint3_LoadBinary(NiSphere* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiSphere_LoadBinary(File* file)
+void NiSphere::NiSphere_LoadBinary(NiStream* file)
 {
     NiPoint3_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_fRadius, 4);
 }
 }   // namespace ns_NiSphere_LoadBinary
 
 // @f4 0x141c02700
 namespace ns_NiSphere_SaveBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -51,30 +51,30 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 // A record with a 4-byte field at +0xc.  src: reasoned name
-struct Record {
+struct NiSphere {
     char unknown000[0xc];
-    uint32_t value;
+    uint32_t m_fRadius;
 
-    void NiSphere_SaveBinary(File* file);
+    void NiSphere_SaveBinary(NiStream* file);
 };
 
-void NiPoint3_SaveBinary(Record* record, File* file);
+void NiPoint3_SaveBinary(NiSphere* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiSphere_SaveBinary(File* file)
+void NiSphere::NiSphere_SaveBinary(NiStream* file)
 {
     NiPoint3_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_fRadius, 4);
 }
 }   // namespace ns_NiSphere_SaveBinary

@@ -50,22 +50,22 @@ class Object {
 public:
     virtual ~Object();
 };
-class Owner {
+class _Facet_base {
 public:
     virtual void Unk00();
     virtual void Unk01();
     virtual Object* Detach();  // slot 2
 };
-struct Node {
-    void* next;               // 00
-    Owner* owner;   // 08
+struct _Fac_node {
+    void* _Next;               // 00
+    _Facet_base* _Facptr;   // 08
 };
 void operator_delete_BGSAIWorldLocation(void* memory);
 
 // Destroys the node: its owner gives up its object (slot 2), which is deleted; frees the node when flags bit 0 is set.
-Node* std_Fac_node_scalar_deleting_dtor(Node* node, uint32_t flags)
+_Fac_node* std_Fac_node_scalar_deleting_dtor(_Fac_node* node, uint32_t flags)
 {
-    Object* object = node->owner->Detach();
+    Object* object = node->_Facptr->Detach();
     if (object) {
         delete object;
     }

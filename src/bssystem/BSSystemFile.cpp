@@ -105,15 +105,15 @@ int32_t BSSystemFile_DoTruncate(void* self, int64_t iDistance)
 
 // @f4 0x141b47070
 namespace ns_BSSystemFile_Invalidate {
-struct Object
+struct BSSystemFile
 {
-	unsigned int u0;
+	unsigned int uiFlags;
 };
-void BSSystemFile_InvalidateFile(Object* apThis);
+void BSSystemFile_InvalidateFile(BSSystemFile* apThis);
 
-void BSSystemFile_Invalidate(Object* apThis)
+void BSSystemFile_Invalidate(BSSystemFile* apThis)
 {
-	apThis->u0 = 1;
+	apThis->uiFlags = 1;
 	BSSystemFile_InvalidateFile(apThis);
 }
 }   // namespace ns_BSSystemFile_Invalidate
@@ -203,21 +203,21 @@ uint32_t BSSystemFile_ReadAsync(AsyncFileRead* request, void* buffer, uint32_t b
 
 // @f4 0x141b47370
 namespace ns_BSSystemFile_WriteAsync {
-struct Object;
+struct BSSystemFile;
 
-struct Object
+struct BSSystemFile
 {
-	unsigned int u0;
+	unsigned int uiFlags;
 };
 
-unsigned __int64 BSSystemFile_DoWriteAsync(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+unsigned __int64 BSSystemFile_DoWriteAsync(BSSystemFile*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void BSSystemFile_WriteAsync(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void BSSystemFile_WriteAsync(BSSystemFile* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
 	unsigned __int64 doWriteAsync = BSSystemFile_DoWriteAsync(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
 	unsigned __int64 v0 = doWriteAsync;
-	apThis->u0 = apThis->u0 & 0x80000000;
-	apThis->u0 = apThis->u0 | (unsigned int)v0;
+	apThis->uiFlags = apThis->uiFlags & 0x80000000;
+	apThis->uiFlags = apThis->uiFlags | (unsigned int)v0;
 }
 }   // namespace ns_BSSystemFile_WriteAsync
 

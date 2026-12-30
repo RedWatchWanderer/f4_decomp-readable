@@ -74,7 +74,7 @@ struct StreamBuffer
     uint8_t* current;
 };
 
-struct Storage
+struct BSStorage
 {
     virtual void unk00();
     virtual void unk08();
@@ -84,20 +84,20 @@ struct Storage
     virtual uint32_t unk28(size_t size, const void* data);
 
     uint64_t field08;
-    StreamBuffer* buffer;
-    uint8_t flags;
+    StreamBuffer* upStreamBuffer;
+    uint8_t UseStreamBuffer;
 };
 
-uint32_t BSStorage_PrepareStreamBuffer(Storage* storage, size_t size);
+uint32_t BSStorage_PrepareStreamBuffer(BSStorage* storage, size_t size);
 
 template <typename T>
-static inline bool writeValue(Storage* storage, T value)
+static inline bool writeValue(BSStorage* storage, T value)
 {
-    if (storage->flags != 0 && storage->buffer != 0)
+    if (storage->UseStreamBuffer != 0 && storage->upStreamBuffer != 0)
     {
         if (BSStorage_PrepareStreamBuffer(storage, sizeof(T)) != 0)
             return false;
-        StreamBuffer* buf = storage->buffer;
+        StreamBuffer* buf = storage->upStreamBuffer;
         *reinterpret_cast<T*>(buf->current) = value;
         buf->current += sizeof(T);
         return true;
@@ -107,14 +107,14 @@ static inline bool writeValue(Storage* storage, T value)
     return true;
 }
 
-static inline bool writeValue(Storage* storage, bool value)
+static inline bool writeValue(BSStorage* storage, bool value)
 {
     uint8_t local = value != 0;
-    if (storage->flags != 0 && storage->buffer != 0)
+    if (storage->UseStreamBuffer != 0 && storage->upStreamBuffer != 0)
     {
         if (BSStorage_PrepareStreamBuffer(storage, 1) == 0)
         {
-            StreamBuffer* buf = storage->buffer;
+            StreamBuffer* buf = storage->upStreamBuffer;
             *buf->current = local;
             ++buf->current;
             return true;
@@ -130,7 +130,7 @@ static inline bool writeValue(Storage* storage, bool value)
 
 struct QueryObject;
 
-bool BSScript_Internal_IFuncCallQuery_WriteQuery(QueryObject* query, Storage& storage, const Interface& interface);
+bool BSScript_Internal_IFuncCallQuery_WriteQuery(QueryObject* query, BSStorage& storage, const Interface& interface);
 
 struct MemberObject
 {
@@ -146,7 +146,7 @@ struct FunctionMessage
     QueryObject* query;
 };
 
-bool BSScript_Internal_FunctionMessage_WriteMessage(const FunctionMessage* function, Storage& storage, const Interface& interface)
+bool BSScript_Internal_FunctionMessage_WriteMessage(const FunctionMessage* function, BSStorage& storage, const Interface& interface)
 {
     bool ok = writeValue(&storage, function->firstByte)
            && writeValue(&storage, function->member->value);
@@ -166,7 +166,7 @@ bool BSScript_Internal_FunctionMessage_WriteMessage(const FunctionMessage* funct
 // @f4 0x1427307e0
 namespace ns_BSScript_Internal_FunctionMessage_ReadMessage {
 // The save storage: slot 4 reads size bytes, returning 0 on success.
-class Storage
+class BSStorage
 {
 public:
     virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03();
@@ -174,7 +174,7 @@ public:
 };
 
 // Resolves saved ids (slot 18).
-class Resolver
+class IVMSaveLoadInterface
 {
 public:
     virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
@@ -184,29 +184,29 @@ public:
     virtual bool Resolve(uint32_t id, void* out);                     // 0x90
 };
 
-class Value
+class IFuncCallQuery
 {
 public:
-    virtual ~Value();
+    virtual ~IFuncCallQuery();
     volatile long refCount;                                            // 0x08
 };
 
 struct Context;
 
-bool BSScript_Internal_IFuncCallQuery_ReadQuery(Storage* storage, Resolver* resolver, Context* context, bool* ok, Value** value);
+bool BSScript_Internal_IFuncCallQuery_ReadQuery(BSStorage* storage, IVMSaveLoadInterface* resolver, Context* context, bool* ok, IFuncCallQuery** value);
 
-struct SavedEntry
+struct FunctionMessage
 {
     uint32_t kind;                     // 0x00
     char pad04[4];
     char target[8];                    // 0x08
-    Value* value;            // 0x10
+    IFuncCallQuery* value;            // 0x10
 
-    bool BSScript_Internal_FunctionMessage_ReadMessage(Storage* storage, Resolver* resolver, Context* context, bool* ok);
+    bool BSScript_Internal_FunctionMessage_ReadMessage(BSStorage* storage, IVMSaveLoadInterface* resolver, Context* context, bool* ok);
 };
 
 // Loads the entry: a kind byte (0-2), the target id, and an optional value.
-bool SavedEntry::BSScript_Internal_FunctionMessage_ReadMessage(Storage* storage, Resolver* resolver, Context* context, bool* ok)
+bool FunctionMessage::BSScript_Internal_FunctionMessage_ReadMessage(BSStorage* storage, IVMSaveLoadInterface* resolver, Context* context, bool* ok)
 {
     uint8_t kind = 0;
     bool valid;
@@ -252,7 +252,7 @@ bool SavedEntry::BSScript_Internal_FunctionMessage_ReadMessage(Storage* storage,
     }
     else
         success = false;
-    Value* old = value;
+    IFuncCallQuery* old = value;
     if (old)
     {
         value = 0;
@@ -268,7 +268,7 @@ namespace ns_BSScript_Internal_SuspendedStack_WriteStack {
 
 // An output stream: writes go straight into its buffer when it has one, else through the stream's own routine.
 // Results are error codes, 0 for success.
-class Stream {
+class BSStorage {
 public:
     virtual void Unknown0();
     virtual void Unknown1();
@@ -284,7 +284,7 @@ public:
     int32_t Write(Type value)
     {
         int32_t error;
-        if (buffered && buffer) {
+        if (UseStreamBuffer && buffer) {
             error = BSStorage_PrepareStreamBuffer(sizeof(Type));
             if (error == 0) {
                 StreamBuffer* target = buffer;
@@ -299,7 +299,7 @@ public:
 
     void* unk08;
     StreamBuffer* buffer;
-    bool buffered;
+    bool UseStreamBuffer;
 };
 
 struct Header {
@@ -323,11 +323,11 @@ struct Header {
 };
 
 struct Child {
-    bool BSScript_Internal_IFuncCallQuery_WriteQuery(Stream* stream, void* context);
+    bool BSScript_Internal_IFuncCallQuery_WriteQuery(BSStorage* stream, void* context);
 };
 
 struct Node {
-    bool BSScript_Internal_SuspendedStack_WriteStack(Stream* stream, void* context);
+    bool BSScript_Internal_SuspendedStack_WriteStack(BSStorage* stream, void* context);
 
     Header* header;
     Child* child;
@@ -335,7 +335,7 @@ struct Node {
 
 // Saves the node: its header's id, a byte saying whether it has a child, and then the child itself. Returns false
 // as soon as a write fails.
-bool Node::BSScript_Internal_SuspendedStack_WriteStack(Stream* stream, void* context)
+bool Node::BSScript_Internal_SuspendedStack_WriteStack(BSStorage* stream, void* context)
 {
     int32_t error = stream->Write<uint32_t>(header->id);
     uint8_t hasChild = child != 0;
@@ -486,13 +486,13 @@ bool SuspendedStack::ReadStack(const BSStorage& akStorage, const IVMSaveLoadInte
 
 // @f4 0x142731670
 namespace ns_BSScript_Internal_VirtualMachine_Initialize {
-struct Object {
+struct VirtualMachine {
     char pad00[0x82bd];
     bool dirty;  // 82BD
 };
 
 // Sets the flag at +0x82bd and answers true.
-bool BSScript_Internal_VirtualMachine_Initialize(Object* object)
+bool BSScript_Internal_VirtualMachine_Initialize(VirtualMachine* object)
 {
     object->dirty = true;
     return true;
@@ -533,14 +533,14 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct VirtualMachine {
     uint8_t unk00[0xc0];
     BSSpinLock lock;
     uint8_t unkc8[0x20];
     void* ptr_e8;
 };
 
-void BSScript_Internal_VirtualMachine_SetLinkedCallback(Obj* self, void* val) {
+void BSScript_Internal_VirtualMachine_SetLinkedCallback(VirtualMachine* self, void* val) {
     LockGuard guard(&self->lock);
     self->ptr_e8 = val;
 }
@@ -548,12 +548,12 @@ void BSScript_Internal_VirtualMachine_SetLinkedCallback(Obj* self, void* val) {
 
 // @f4 0x142732080
 namespace ns_BSScript_Internal_VirtualMachine_SetOverstressed {
-struct Obj {
+struct VirtualMachine {
     char m_pad_0x0[0x82bc];
     unsigned char m_value;
 };
 
-void BSScript_Internal_VirtualMachine_SetOverstressed(Obj* self, unsigned char v) { self->m_value = v; }
+void BSScript_Internal_VirtualMachine_SetOverstressed(VirtualMachine* self, unsigned char v) { self->m_value = v; }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SetOverstressed
 
 // @f4 0x142732090
@@ -570,14 +570,14 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct VirtualMachine {
     uint8_t unk00[0xbdc4];
     BSSpinLock lock;
     uint8_t unk_bdcc[0x28];
     int32_t state;
 };
 
-bool BSScript_Internal_VirtualMachine_IsCompletelyFrozen(Obj* self) {
+bool BSScript_Internal_VirtualMachine_IsCompletelyFrozen(VirtualMachine* self) {
     LockGuard guard(&self->lock);
     return self->state == 2;
 }
@@ -705,7 +705,7 @@ extern void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);
 extern bool BSTScatterTableBase_GetAtImpl_BSFixedString_uint(void* apTable, void* apKey, unsigned int* outValue);
 
 // src: PDB 1.10.155
-struct BSScript_Internal_VirtualMachine
+struct VirtualMachine
 {
     char pad0[0xc0];
     BSSpinLock kTypeInfoLock;         // 0xc0
@@ -724,12 +724,12 @@ struct GuardHolder
 struct LockHolder
 {
     BSSpinLock* lock;
-    LockHolder(BSScript_Internal_VirtualMachine* apVM) : lock(&apVM->kTypeInfoLock) {}
+    LockHolder(VirtualMachine* apVM) : lock(&apVM->kTypeInfoLock) {}
 };
 
 // BSScript::Internal::VirtualMachine::GetTypeIDForScriptObject  // src: PDB 1.10.155
 bool BSScript_Internal_VirtualMachine_GetTypeIDForScriptObject(
-    BSScript_Internal_VirtualMachine* apVM,
+    VirtualMachine* apVM,
     void* asObjectTypeName,
     unsigned int* auiTypeID)
 {
@@ -1178,14 +1178,14 @@ public:
     virtual void Unk08();
     virtual bool Accept(void* item, void* reserved, void* value);  // slot 9
 };
-struct Object {
+struct VirtualMachine {
     char pad00[0x10];
     Handler handler;  // 10
 };
-void BSScript_Internal_VirtualMachine_CallOnInit(Object* object, void* value);
+void BSScript_Internal_VirtualMachine_CallOnInit(VirtualMachine* object, void* value);
 
 // Offers the item to the handler at +0x10 (slot 9); when accepted, records the value (BSScript_Internal_VirtualMachine_CallOnInit).
-bool BSScript_Internal_VirtualMachine_CreateObject_BSScriptInternalVirtualMachine(Object* object, void* item, void* value)
+bool BSScript_Internal_VirtualMachine_CreateObject_BSScriptInternalVirtualMachine(VirtualMachine* object, void* item, void* value)
 {
     bool accepted = object->handler.Accept(item, 0, value);
     if (accepted) {
@@ -1217,14 +1217,14 @@ struct Info {
     uint32_t lo;
 };
 
-struct RefObj {
+struct VirtualMachine {
     virtual void Destroy(int flag);
     uint32_t refCount;
     uint32_t padding;
     Inner inner;
 };
 
-bool BSScript_Internal_VirtualMachine_CreateObject_BSTScrapHashMap(RefObj* obj, void* unused, Info* info, void* arg)
+bool BSScript_Internal_VirtualMachine_CreateObject_BSTScrapHashMap(VirtualMachine* obj, void* unused, Info* info, void* arg)
 {
     if (obj) {
         _InterlockedIncrement((long*)&obj->refCount);
@@ -1273,11 +1273,11 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Variant
+struct TypeInfo
 {
     union
     {
-        uint64_t raw;
+        uint64_t uData;
         uint32_t type;
     };
 };
@@ -1291,24 +1291,24 @@ namespace Internal
 class VirtualMachine
 {
 public:
-    bool CreateArrayImpl(Variant* value, uint32_t arg, void* extra) throw();
-    bool CreateArray(Variant* value, uint32_t arg, void* extra);
+    bool CreateArrayImpl(TypeInfo* value, uint32_t arg, void* extra) throw();
+    bool CreateArray(TypeInfo* value, uint32_t arg, void* extra);
 
     char pad00[0xbe80];
     BSSpinLock lock;            // 0xbe80
 };
 
 // Virtual slot 25: normalizes the variant's type tag under the lock, then forwards it.
-bool VirtualMachine::CreateArray(Variant* value, uint32_t arg, void* extra)
+bool VirtualMachine::CreateArray(TypeInfo* value, uint32_t arg, void* extra)
 {
     BSAutoLock guard(&lock);
-    Variant local;
-    local.raw = value->raw;
+    TypeInfo local;
+    local.uData = value->uData;
     uint32_t type = local.type;
     if (type - 0xb <= 6 || (type >= 0x12 && (type & 1)))
     {
         if (type >= 0x12)
-            local.raw &= ~1ULL;
+            local.uData &= ~1ULL;
         else
         {
             if (type - 0xb <= 6)
@@ -1325,7 +1325,7 @@ bool VirtualMachine::CreateArray(Variant* value, uint32_t arg, void* extra)
 
 // @f4 0x142733b00
 namespace ns_BSScript_Internal_VirtualMachine_SetCallableFromTasklets_BSScriptInternalVirtualMachine {
-class Object {
+class VirtualMachine {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1359,7 +1359,7 @@ public:
 };
 
 // Forwards to slot 28 with a null second argument.
-void* BSScript_Internal_VirtualMachine_SetCallableFromTasklets(Object* object, void* a, void* b, bool flag)
+void* BSScript_Internal_VirtualMachine_SetCallableFromTasklets(VirtualMachine* object, void* a, void* b, bool flag)
 {
     return object->Call(a, 0, b, flag);
 }
@@ -1379,14 +1379,14 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct VirtualMachine {
     uint8_t unk00[0xbdf8];
     BSSpinLock lock;
 };
 
-extern "C" bool BSScript_Internal_VirtualMachine_FindBoundObjectImpl(Obj* self, void* a, void* b, uint8_t c, uint8_t e, void* d);
+extern "C" bool BSScript_Internal_VirtualMachine_FindBoundObjectImpl(VirtualMachine* self, void* a, void* b, uint8_t c, uint8_t e, void* d);
 
-bool BSScript_Internal_VirtualMachine_FindBoundObject(Obj* self, void* a, void* b, uint8_t c, void* d, uint8_t e) {
+bool BSScript_Internal_VirtualMachine_FindBoundObject(VirtualMachine* self, void* a, void* b, uint8_t c, void* d, uint8_t e) {
     LockGuard guard(&self->lock);
     return BSScript_Internal_VirtualMachine_FindBoundObjectImpl(self, a, b, c, e, d);
 }
@@ -1583,7 +1583,7 @@ void BSScript_Object_dtor(void*);
 void MemoryManager_UpdateInitState(void*, int*);
 void MemoryManager_Deallocate(uint64_t*, void*, int);
 
-struct Object {
+struct VirtualMachine {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -1624,7 +1624,7 @@ struct Object {
     virtual bool LocalRegister(void**, uint32_t, void*) = 0;
 };
 
-bool BSScript_Internal_VirtualMachine_GetVariableValue_uint64(Object* self, void* ahCObjHandle, void* asScriptName, uint32_t auiVarIndex, void* arkVar)
+bool BSScript_Internal_VirtualMachine_GetVariableValue_uint64(VirtualMachine* self, void* ahCObjHandle, void* asScriptName, uint32_t auiVarIndex, void* arkVar)
 {
     uint32_t flags = BSScript_Variable_QNoneValue_local_static_guard;
     if ((flags & 1) == 0) {
@@ -1675,7 +1675,7 @@ extern "C" uint32_t BSScript_ObjectTypeInfo_GetVariableCount(void* object);
 
 // A 16-byte script value: an 8-byte type tag and an 8-byte payload holding an
 // object, an array, a number or a string.  src: reasoned name (BSScript value)
-struct BSScriptVariable {
+struct Variable {
     union {
         uint64_t typeAndFlags;   // +0x00  the whole tag, padding included
         struct {
@@ -1686,14 +1686,14 @@ struct BSScriptVariable {
     void* value;   // +0x08  the payload
 
     // An unset value.
-    BSScriptVariable() : typeAndFlags(0), value(0) { type = 0; }
+    Variable() : typeAndFlags(0), value(0) { type = 0; }
 };
 
 // The process-wide empty value the VM hands out when a lookup fails.
-extern "C" BSScriptVariable BSScript_Variable_QNoneValue_noneVar;
+extern "C" Variable BSScript_Variable_QNoneValue_noneVar;
 
 // Copies one script value, with the reference counting its type needs.
-extern "C" void BSScript_Variable_Assign(BSScriptVariable* target, const BSScriptVariable* source);
+extern "C" void BSScript_Variable_Assign(Variable* target, const Variable* source);
 
 // Header of a reference-counted VM object.  src: reasoned name (BSScript object)
 struct BSScriptObject {
@@ -1707,13 +1707,13 @@ namespace Internal {
 // The script VM.  src: RTTI (BSScript::Internal::VirtualMachine)
 class VirtualMachine {
 public:
-    bool GetVariableValue(BSScriptVariable** frame, uint32_t index, BSScriptVariable* result);
+    bool GetVariableValue(Variable** frame, uint32_t index, Variable* result);
 };
 
 // Virtual function slot 37.  Copies the frame slot at `index` into `result`,
 // or leaves `result` holding the shared empty value when the frame has no such
 // slot.  The first frame slot holds the object the function runs on.  src: RTTI
-bool VirtualMachine::GetVariableValue(BSScriptVariable** frame, uint32_t index, BSScriptVariable* result)
+bool VirtualMachine::GetVariableValue(Variable** frame, uint32_t index, Variable* result)
 {
     // The shared empty value has a destructor, so it is built and registered
     // with the exit handler the first time any frame lookup needs it.
@@ -1728,7 +1728,7 @@ bool VirtualMachine::GetVariableValue(BSScriptVariable** frame, uint32_t index, 
     BSScript_Variable_Assign(result, &BSScript_Variable_QNoneValue_noneVar);
 
     bool found = false;
-    BSScriptVariable* self = *frame;
+    Variable* self = *frame;
     if (self != 0) {
         bool isObject = ((self->type >> 2) & 1) != 0;
         if (isObject) {
@@ -1839,12 +1839,12 @@ uint8_t __fastcall LocalTarget(Obj_2736de0* self, uint32_t key) {
 
 // @f4 0x142737530
 namespace ns_BSScript_Internal_VirtualMachine_GetErrorLogger {
-struct Object {
+struct VirtualMachine {
     uint8_t pad0[0x80];
     void* field;
 };
 
-void* BSScript_Internal_VirtualMachine_GetErrorLogger(Object* obj)
+void* BSScript_Internal_VirtualMachine_GetErrorLogger(VirtualMachine* obj)
 {
     return obj->field;
 }
@@ -1852,32 +1852,32 @@ void* BSScript_Internal_VirtualMachine_GetErrorLogger(Object* obj)
 
 // @f4 0x142737540
 namespace ns_BSScript_Internal_VirtualMachine_GetObjectHandlePolicy_BSScriptInternalVirtualMachine {
-struct Obj {
+struct VirtualMachine {
     char m_pad_0x0[0x90];
     void* m_value;
 };
 
-void* BSScript_Internal_VirtualMachine_GetObjectHandlePolicy_BSScriptInternalVirtualMachine(Obj* self) { return self->m_value; }
+void* BSScript_Internal_VirtualMachine_GetObjectHandlePolicy_BSScriptInternalVirtualMachine(VirtualMachine* self) { return self->m_value; }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetObjectHandlePolicy_BSScriptInternalVirtualMachine
 
 // @f4 0x142737550
 namespace ns_BSScript_Internal_VirtualMachine_GetObjectHandlePolicy_BSScriptInternalVirtualMachine_2 {
-struct Obj {
+struct VirtualMachine {
     char m_pad_0x0[0x90];
     void* m_value;
 };
 
-void* BSScript_Internal_VirtualMachine_GetObjectHandlePolicy_BSScriptInternalVirtualMachine_2(Obj* self) { return self->m_value; }
+void* BSScript_Internal_VirtualMachine_GetObjectHandlePolicy_BSScriptInternalVirtualMachine_2(VirtualMachine* self) { return self->m_value; }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetObjectHandlePolicy_BSScriptInternalVirtualMachine_2
 
 // @f4 0x142737560
 namespace ns_BSScript_Internal_VirtualMachine_GetObjectBindPolicy_BSScriptInternalVirtualMachine {
-struct Object {
+struct VirtualMachine {
     uint8_t pad0[0x98];
     void* field;
 };
 
-void* BSScript_Internal_VirtualMachine_GetObjectBindPolicy_BSScriptInternalVirtualMachine(Object* obj)
+void* BSScript_Internal_VirtualMachine_GetObjectBindPolicy_BSScriptInternalVirtualMachine(VirtualMachine* obj)
 {
     return obj->field;
 }
@@ -1885,12 +1885,12 @@ void* BSScript_Internal_VirtualMachine_GetObjectBindPolicy_BSScriptInternalVirtu
 
 // @f4 0x142737570
 namespace ns_BSScript_Internal_VirtualMachine_GetObjectBindPolicy_BSScriptInternalVirtualMachine_2 {
-struct Object {
+struct VirtualMachine {
     uint8_t pad0[0x98];
     void* field;
 };
 
-void* BSScript_Internal_VirtualMachine_GetObjectBindPolicy_BSScriptInternalVirtualMachine_2(Object* obj)
+void* BSScript_Internal_VirtualMachine_GetObjectBindPolicy_BSScriptInternalVirtualMachine_2(VirtualMachine* obj)
 {
     return obj->field;
 }
@@ -1898,12 +1898,12 @@ void* BSScript_Internal_VirtualMachine_GetObjectBindPolicy_BSScriptInternalVirtu
 
 // @f4 0x142737580
 namespace ns_BSScript_Internal_VirtualMachine_GetSavePatcherInterface {
-struct Object {
+struct VirtualMachine {
     uint8_t pad0[0xb8];
     void* field;
 };
 
-void* BSScript_Internal_VirtualMachine_GetSavePatcherInterface(Object* obj)
+void* BSScript_Internal_VirtualMachine_GetSavePatcherInterface(VirtualMachine* obj)
 {
     return obj->field;
 }
@@ -1916,14 +1916,14 @@ struct Inner {
     char pad00[8];
     char member[8];  // 08
 };
-struct Object {
+struct VirtualMachine {
     char pad00[0x80];
     Inner* inner;  // 80
 };
 void BSTEventSource_BSScript_LogEvent_RegisterSink(void* member, void* argument);
 
 // Runs BSTEventSource_BSScript_LogEvent_RegisterSink on the inner object's member at +8 in allocation context 0x12.
-void BSScript_Internal_VirtualMachine_RegisterForLogEvent(Object* object, void* argument)
+void BSScript_Internal_VirtualMachine_RegisterForLogEvent(VirtualMachine* object, void* argument)
 {
     const uint32_t savedContext = etMemContextS;
     etMemContextS = 0x12;
@@ -1939,14 +1939,14 @@ struct Inner {
     char pad00[8];
     char member[8];  // 08
 };
-struct Object {
+struct VirtualMachine {
     char pad00[0x80];
     Inner* inner;  // 80
 };
 void BSTEventSource_BSScript_LogEvent_UnregisterSink(void* member, void* argument);
 
 // Runs BSTEventSource_BSScript_LogEvent_UnregisterSink on the inner object's member at +8 in allocation context 0x12.
-void BSScript_Internal_VirtualMachine_UnregisterForLogEvent(Object* object, void* argument)
+void BSScript_Internal_VirtualMachine_UnregisterForLogEvent(VirtualMachine* object, void* argument)
 {
     const uint32_t savedContext = etMemContextS;
     etMemContextS = 0x12;
@@ -1958,14 +1958,14 @@ void BSScript_Internal_VirtualMachine_UnregisterForLogEvent(Object* object, void
 // @f4 0x142737650
 namespace ns_BSScript_Internal_VirtualMachine_RegisterForStatsEvent {
 extern __declspec(thread) uint32_t etMemContextS;
-struct Object {
+struct VirtualMachine {
     char pad00[0x28];
     char member[8];  // 28
 };
 void BSTEventSource_BSScript_StatsEvent_RegisterSink(void* member, void* argument);
 
 // Runs BSTEventSource_BSScript_StatsEvent_RegisterSink on the member at +0x28 in allocation context 0x12.
-void BSScript_Internal_VirtualMachine_RegisterForStatsEvent(Object* object, void* argument)
+void BSScript_Internal_VirtualMachine_RegisterForStatsEvent(VirtualMachine* object, void* argument)
 {
     const uint32_t savedContext = etMemContextS;
     etMemContextS = 0x12;
@@ -1982,7 +1982,7 @@ struct ScriptTask;
 extern __declspec(thread) int32_t etMemContextS;
 void BSTEventSource_BSScript_StatsEvent_UnregisterSink(ScriptTaskQueue* queue, ScriptTask* task);
 
-struct ScriptVirtualMachine
+struct VirtualMachine
 {
     ScriptTaskQueue* GetTaskQueue()
     {
@@ -1990,7 +1990,7 @@ struct ScriptVirtualMachine
     }
 };
 
-void BSScript_Internal_VirtualMachine_UnregisterForStatsEvent(ScriptVirtualMachine* machine, ScriptTask* task)
+void BSScript_Internal_VirtualMachine_UnregisterForStatsEvent(VirtualMachine* machine, ScriptTask* task)
 {
     const int32_t previousContext = etMemContextS;
     etMemContextS = 0x12;
@@ -2082,17 +2082,17 @@ public:
 }
 }
 
-struct SaveBuffer {
+struct StreamBuffer {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t* cur;                           // +0x10
+    uint8_t* pHead;                           // +0x10
 };
 
-class SaveStream;
-int BSStorage_PrepareStreamBuffer(SaveStream* stream, uint32_t size) throw();
-int BSStorage_Write_unsigned_int(SaveStream* stream, uint32_t value) throw();
+class BSStorage;
+int BSStorage_PrepareStreamBuffer(BSStorage* stream, uint32_t size) throw();
+int BSStorage_Write_unsigned_int(BSStorage* stream, uint32_t value) throw();
 
-class SaveStream {
+class BSStorage {
 public:
     virtual void V00();
     virtual void V01();
@@ -2105,12 +2105,12 @@ public:
     int Write(const T* value)
     {
         int result;
-        if (buffered && buffer) {
+        if (UseStreamBuffer && buffer) {
             result = BSStorage_PrepareStreamBuffer(this, sizeof(T));
             if (result == 0) {
-                SaveBuffer* out = buffer;
-                *(T*)out->cur = *value;
-                out->cur += sizeof(T);
+                StreamBuffer* out = buffer;
+                *(T*)out->pHead = *value;
+                out->pHead += sizeof(T);
             }
         } else {
             result = WriteBytes(sizeof(T), value);
@@ -2119,8 +2119,8 @@ public:
     }
 
     uint64_t unk08;
-    SaveBuffer* buffer;                     // +0x10
-    bool buffered;                          // +0x18
+    StreamBuffer* buffer;                     // +0x10
+    bool UseStreamBuffer;                          // +0x18
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();
@@ -2184,13 +2184,13 @@ struct ObjectTableData {
 class IVMSaveLoadInterface;
 
 struct ObjectTable {
-    bool BSScript_Internal_WritableStringTable_Write(SaveStream* stream) throw();
+    bool BSScript_Internal_WritableStringTable_Write(BSStorage* stream) throw();
     ObjectTableData* data;
 };
 
 struct TypeReloader {
     bool BSScript_Internal_WritableTypeTable_QEmpty() throw();
-    bool BSScript_Internal_WritableTypeTable_Write(SaveStream* stream, IVMSaveLoadInterface* saver) throw();
+    bool BSScript_Internal_WritableTypeTable_Write(BSStorage* stream, IVMSaveLoadInterface* saver) throw();
     uint64_t unk00;
 };
 
@@ -2209,7 +2209,7 @@ public:
 class IVMSaveLoadInterface {
 public:
     virtual void V00();
-    virtual bool SaveGame(SaveStream* stream, void* context, bool force);
+    virtual bool SaveGame(BSStorage* stream, void* context, bool force);
     virtual void V02();
     virtual void V03();
     virtual void V04();
@@ -2221,22 +2221,22 @@ public:
 
 class VirtualMachine : public VMBase, public IVMSaveLoadInterface {
 public:
-    bool SaveGame(SaveStream* stream, void* context, bool force);
+    bool SaveGame(BSStorage* stream, void* context, bool force);
 
     void PreSave() throw();
-    bool SaveObjectTable(SaveStream* stream, void* context) throw();
-    bool SaveStructTable(SaveStream* stream) throw();
-    bool SaveArrayTable(SaveStream* stream) throw();
-    bool SaveStackTable(SaveStream* stream) throw();
-    bool SaveObjects(SaveStream* stream) throw();
-    bool SaveStructs(SaveStream* stream) throw();
-    bool SaveArrays(SaveStream* stream) throw();
-    bool SaveStacks(SaveStream* stream) throw();
-    bool SaveFuncMsgQueue(SaveStream* stream) throw();
-    bool SaveSuspendQueues(SaveStream* stream) throw();
-    bool SavePendingLatentReturns(SaveStream* stream) throw();
-    bool SaveQueuedUnbindArray(SaveStream* stream) throw();
-    bool SaveEventRelays(SaveStream* stream, void* context) throw();
+    bool SaveObjectTable(BSStorage* stream, void* context) throw();
+    bool SaveStructTable(BSStorage* stream) throw();
+    bool SaveArrayTable(BSStorage* stream) throw();
+    bool SaveStackTable(BSStorage* stream) throw();
+    bool SaveObjects(BSStorage* stream) throw();
+    bool SaveStructs(BSStorage* stream) throw();
+    bool SaveArrays(BSStorage* stream) throw();
+    bool SaveStacks(BSStorage* stream) throw();
+    bool SaveFuncMsgQueue(BSStorage* stream) throw();
+    bool SaveSuspendQueues(BSStorage* stream) throw();
+    bool SavePendingLatentReturns(BSStorage* stream) throw();
+    bool SaveQueuedUnbindArray(BSStorage* stream) throw();
+    bool SaveEventRelays(BSStorage* stream, void* context) throw();
 
     uint64_t unk020[12];
     ErrorLogger* logger;                    // +0x80
@@ -2276,7 +2276,7 @@ public:
     TypeReloader reloader;                  // +0xc028
 };
 
-bool VirtualMachine::SaveGame(SaveStream* stream, void* context, bool force)
+bool VirtualMachine::SaveGame(BSStorage* stream, void* context, bool force)
 {
     uint16_t version = 3;
     bool ok = stream->Write(&version) == 0;
@@ -2477,8 +2477,8 @@ void BSScript_Internal_VirtualMachine_SetSaveHandleForArray()
 
 // @f4 0x14273cab0
 namespace ns_BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine {
-struct Obj { char m_pad[1]; };
-Obj* BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine(Obj* self) { return (Obj*)(self + 0xbfe0); }
+struct VirtualMachine { char m_pad[1]; };
+VirtualMachine* BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine(VirtualMachine* self) { return (VirtualMachine*)(self + 0xbfe0); }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine
 
 // @f4 0x14273cac0
@@ -2494,26 +2494,26 @@ void* BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVi
 
 // @f4 0x14273cad0
 namespace ns_BSScript_Internal_VirtualMachine_GetReadableStringTable {
-struct Obj { char m_pad[1]; };
-Obj* BSScript_Internal_VirtualMachine_GetReadableStringTable(Obj* self) { return (Obj*)(self + 0xbff8); }
+struct VirtualMachine { char m_pad[1]; };
+VirtualMachine* BSScript_Internal_VirtualMachine_GetReadableStringTable(VirtualMachine* self) { return (VirtualMachine*)(self + 0xbff8); }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetReadableStringTable
 
 // @f4 0x14273cae0
 namespace ns_BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine {
-struct Obj { char m_pad[1]; };
-Obj* BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine(Obj* self) { return (Obj*)(self + 0xc010); }
+struct VirtualMachine { char m_pad[1]; };
+VirtualMachine* BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine(VirtualMachine* self) { return (VirtualMachine*)(self + 0xc010); }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine
 
 // @f4 0x14273caf0
 namespace ns_BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine_2 {
-struct Obj { char m_pad[1]; };
-Obj* BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine_2(Obj* self) { return (Obj*)(self + 0xc010); }
+struct VirtualMachine { char m_pad[1]; };
+VirtualMachine* BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine_2(VirtualMachine* self) { return (VirtualMachine*)(self + 0xc010); }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine_2
 
 // @f4 0x14273cb00
 namespace ns_BSScript_Internal_VirtualMachine_GetReadableTypeTable {
-struct Obj { char m_pad[1]; };
-Obj* BSScript_Internal_VirtualMachine_GetReadableTypeTable(Obj* self) { return (Obj*)(self + 0xc020); }
+struct VirtualMachine { char m_pad[1]; };
+VirtualMachine* BSScript_Internal_VirtualMachine_GetReadableTypeTable(VirtualMachine* self) { return (VirtualMachine*)(self + 0xc020); }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetReadableTypeTable
 
 // @f4 0x14273cc00
@@ -3108,7 +3108,7 @@ struct ErrorData {
     uint32_t unk48;
 };
 
-struct Self {
+struct VirtualMachine {
     uint8_t unk00[0x60];
     Handler* handler;
     uint8_t unk68[0xbf28];
@@ -3121,7 +3121,7 @@ struct Prefix {
     uint8_t unk00[0x20];
 };
 
-struct Outer : Prefix, Self {
+struct Outer : Prefix, VirtualMachine {
 };
 
 struct CallArgs {
@@ -3144,7 +3144,7 @@ extern "C" void BSFixedString_dtor(Object* str);
 extern "C" void BSScript_ICachedErrorMessage_dtor(Message* message);
 void BSTScatterTableBase_ForEachImpl_lambda_ec1c822c(Target* target, CallArgs* args);
 
-void BSScript_Internal_VirtualMachine_DumpEventRelayInformationToLog(Self* self, void* apLinePrefix, void* aObject, void* aScriptName)
+void BSScript_Internal_VirtualMachine_DumpEventRelayInformationToLog(VirtualMachine* self, void* apLinePrefix, void* aObject, void* aScriptName)
 {
     ErrorData buffer;
     buffer.unk40 = 0;
@@ -3397,35 +3397,35 @@ bool VirtualMachine::GetProperty(const BSTSmartPointer<ObjectTypeInfo>& apObjTyp
 
 // @f4 0x14273d860
 namespace ns_BSScript_Internal_VirtualMachine_GetMethod {
-struct ResolveNode
+struct ObjectTypeInfo
 {
     virtual void unk00(int flags) = 0;
-    long refCount;
+    long uiRefCount;
     uint64_t unk10;
-    ResolveNode* unk18;
+    ObjectTypeInfo* unk18;
 };
 
-static inline void AddRef(ResolveNode* node)
+static inline void AddRef(ObjectTypeInfo* node)
 {
     if (node)
-        _InterlockedIncrement(&node->refCount);
+        _InterlockedIncrement(&node->uiRefCount);
 }
 
-static inline void ReleaseRef(ResolveNode* node)
+static inline void ReleaseRef(ObjectTypeInfo* node)
 {
-    if (node && _InterlockedDecrement(&node->refCount) == 0)
+    if (node && _InterlockedDecrement(&node->uiRefCount) == 0)
         node->unk00(1);
 }
 
-extern ResolveNode* sEmptyStateNameC_BSScriptInternalVirtualMachine;
+extern ObjectTypeInfo* sEmptyStateNameC_BSScriptInternalVirtualMachine;
 
-void BSScript_ObjectTypeInfo_GetStateFunction(ResolveNode* node, ResolveNode** context,
+void BSScript_ObjectTypeInfo_GetStateFunction(ObjectTypeInfo* node, ObjectTypeInfo** context,
                    void* userData, void** result, bool flag);
 
-bool BSScript_Internal_VirtualMachine_GetMethod(void* owner, ResolveNode** source, void* userData,
-                   ResolveNode** context, ResolveNode** output, void** result)
+bool BSScript_Internal_VirtualMachine_GetMethod(void* owner, ObjectTypeInfo** source, void* userData,
+                   ObjectTypeInfo** context, ObjectTypeInfo** output, void** result)
 {
-    ResolveNode* node = *source;
+    ObjectTypeInfo* node = *source;
     AddRef(node);
 
     bool found = false;
@@ -3434,7 +3434,7 @@ bool BSScript_Internal_VirtualMachine_GetMethod(void* owner, ResolveNode** sourc
         BSScript_ObjectTypeInfo_GetStateFunction(node, context, userData, result, true);
         if (*result != 0)
         {
-            ResolveNode* previous = *output;
+            ObjectTypeInfo* previous = *output;
             if (node != previous)
             {
                 AddRef(node);
@@ -3445,10 +3445,10 @@ bool BSScript_Internal_VirtualMachine_GetMethod(void* owner, ResolveNode** sourc
         }
         else
         {
-            ResolveNode* next = node->unk18;
+            ObjectTypeInfo* next = node->unk18;
             if (next != node)
             {
-                ResolveNode* previous = node;
+                ObjectTypeInfo* previous = node;
                 node = next;
                 AddRef(next);
                 ReleaseRef(previous);
@@ -3698,14 +3698,14 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Param {
+struct Stack {
     uint8_t unk00[0x6c];
     uint32_t state6c;
     uint8_t unk70[0x30];
     uint8_t sub_a0[8];
 };
 
-struct Obj {
+struct VirtualMachine {
     uint8_t unk00[0xbdc4];
     BSSpinLock lock;
     uint8_t unkbdcc[0x1c];
@@ -3715,10 +3715,10 @@ struct Obj {
 
 extern "C" {
 void BSTSmartPointer_operator_assign_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine(void* a, void* b);
-void BSTSmartPointer_operator_assign_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine_2(void* b, Param* p);
+void BSTSmartPointer_operator_assign_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine_2(void* b, Stack* p);
 }
 
-void BSScript_Internal_VirtualMachine_StackIsFrozen(Obj* self, Param* p) {
+void BSScript_Internal_VirtualMachine_StackIsFrozen(VirtualMachine* self, Stack* p) {
     p->state6c = 2;
     LockGuard guard(&self->lock);
     BSTSmartPointer_operator_assign_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine(p->sub_a0, self->sub_bde8);
@@ -3824,7 +3824,7 @@ bool BSScript::Internal::VirtualMachine::StartScriptExecution(BSScript::Stack* a
 
 // @f4 0x14273fbe0
 namespace ns_BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_BSScriptInternalVirtualMachine {
-struct Context
+struct VirtualMachine
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -3877,7 +3877,7 @@ extern "C" void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* h
 extern "C" void BSFixedString_dtor(Object* str);
 extern "C" void BSScript_ICachedErrorMessage_dtor(Message* message);
 
-void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_BSScriptInternalVirtualMachine(Context* context, void* text, uint32_t code)
+void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_BSScriptInternalVirtualMachine(VirtualMachine* context, void* text, uint32_t code)
 {
     void* handler = context->handler;
     Locals locals;
@@ -3958,16 +3958,16 @@ struct Node {
     char pad10[0x18];
     char key[8];           // 28
 };
-struct Object {
+struct Stack {
     char pad00[0x60];
     Node* nodes;  // 60
 };
 void** BSScript_Variable_AsObjectReference(void* key);
-void BSScript_Object_UnlockForRunning(void* handle, Object* object);
-void BSScript_Stack_PopFrame(Object* object);
+void BSScript_Object_UnlockForRunning(void* handle, Stack* object);
+void BSScript_Stack_PopFrame(Stack* object);
 
 // For each node: releases the handle its key resolves to (BSScript_Object_UnlockForRunning), then runs BSScript_Stack_PopFrame.
-void BSScript_Internal_VirtualMachine_EmptyStack(void* self, Object* object)
+void BSScript_Internal_VirtualMachine_EmptyStack(void* self, Stack* object)
 {
     Node* node = object->nodes;
     while (node) {
@@ -4449,7 +4449,7 @@ struct PendingArrays {
     void** end() const { void** p = nullptr; if (count) p = data + count; return p; }
 };
 
-struct SaveData {
+struct VirtualMachine {
     char pad0[0x18];
     void* context;
     char pad1[0xbe90 - 0x20];
@@ -4463,7 +4463,7 @@ struct WriteContext {
     bool success;
 };
 
-bool BSScript_Internal_VirtualMachine_SaveArrays(SaveData* self, void* akStorage) {
+bool BSScript_Internal_VirtualMachine_SaveArrays(VirtualMachine* self, void* akStorage) {
     WriteContext ctx;
     uintptr_t p = self ? reinterpret_cast<uintptr_t>(&self->context) : 0;
     ctx.second = reinterpret_cast<void*>(p);
@@ -4500,7 +4500,7 @@ bool BSScript_Internal_VirtualMachine_SaveArrays(SaveData* self, void* akStorage
 
 // @f4 0x142749700
 namespace ns_BSScript_Internal_VirtualMachine_SaveFuncMsgQueue {
-struct Object
+struct BSStorage
 {
     virtual void vf0();
     virtual void vf1();
@@ -4600,7 +4600,7 @@ struct VirtualMachine
     virtual void vf60();
     virtual void vf61(void*, int);
 
-    bool SaveFuncMsgQueue(Object& akStorage);
+    bool SaveFuncMsgQueue(BSStorage& akStorage);
 };
 
 struct WriteFunctor
@@ -4617,7 +4617,7 @@ struct WriteFunctor
 extern unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern unsigned char str_Failed_to_write_function_call_return_mes[];
 
-int BSStorage_PrepareStreamBuffer(Object*, uint64_t) throw();
+int BSStorage_PrepareStreamBuffer(BSStorage*, uint64_t) throw();
 void* BSFixedString_ctor(void*);
 void BSFixedString_dtor(void*) throw();
 void BSScript_ICachedErrorMessage_ctor(void*) throw();
@@ -4625,7 +4625,7 @@ void BSScript_ICachedErrorMessage_dtor(void*) throw();
 void BSTArray_ForEach_WriteFunctionMsgFunctor(void*, void*) throw();
 void BSTCommonLLMessageQueue_ForEach_WriteFunctionMsgFunctor(void*, void*) throw();
 
-bool VirtualMachine::SaveFuncMsgQueue(Object& akStorage)
+bool VirtualMachine::SaveFuncMsgQueue(BSStorage& akStorage)
 {
     VirtualMachineFields* fields = reinterpret_cast<VirtualMachineFields*>(this);
     StorageFields* storage = reinterpret_cast<StorageFields*>(&akStorage);
@@ -4674,7 +4674,7 @@ bool VirtualMachine::SaveFuncMsgQueue(Object& akStorage)
 
 // @f4 0x142749ac0
 namespace ns_BSScript_Internal_VirtualMachine_SaveQueuedUnbindArray {
-struct StreamBuf
+struct StreamBuffer
 {
     uint8_t pad0[0x10];
     int* cur; // +0x10
@@ -4686,7 +4686,7 @@ struct Entry
     uint32_t value; // +0x8
 };
 
-struct Storage
+struct BSStorage
 {
     virtual void s0();
     virtual void s1();
@@ -4695,8 +4695,8 @@ struct Storage
     virtual void s4();
     virtual int s5(int size, void* dst);
     uint8_t pad8[0x8];
-    StreamBuf* m10; // +0x10
-    unsigned char m18; // +0x18
+    StreamBuffer* upStreamBuffer; // +0x10
+    unsigned char UseStreamBuffer; // +0x18
 };
 
 struct SaveLoad
@@ -4780,7 +4780,7 @@ struct VMBase
     uint8_t pad18[0x10];
 };
 
-struct VM : VMBase, SaveLoad
+struct VirtualMachine : VMBase, SaveLoad
 {
     uint8_t pad20[0xbf78];
     Entry* entries; // +0xbf98
@@ -4806,10 +4806,10 @@ void BSFixedString_ctor(void*);
 void BSFixedString_dtor(void*);
 void BSScript_ICachedErrorMessage_dtor(void*);
 
-static inline bool WriteInt(Storage* storage, int& value)
+static inline bool WriteInt(BSStorage* storage, int& value)
 {
     int err;
-    if (storage->m18 == 0 || storage->m10 == 0)
+    if (storage->UseStreamBuffer == 0 || storage->upStreamBuffer == 0)
     {
         err = storage->s5(4, &value);
     }
@@ -4818,7 +4818,7 @@ static inline bool WriteInt(Storage* storage, int& value)
         err = BSStorage_PrepareStreamBuffer(storage, 4);
         if (err == 0)
         {
-            StreamBuf* buf = storage->m10;
+            StreamBuffer* buf = storage->upStreamBuffer;
             buf->cur[0] = value;
             (&buf->cur)[0] = (int*)((uint8_t*)buf->cur + 4);
         }
@@ -4826,10 +4826,10 @@ static inline bool WriteInt(Storage* storage, int& value)
     return err == 0;
 }
 
-static inline bool WritePtr(Storage* storage, void*& p)
+static inline bool WritePtr(BSStorage* storage, void*& p)
 {
     int err;
-    if (storage->m18 == 0 || storage->m10 == 0)
+    if (storage->UseStreamBuffer == 0 || storage->upStreamBuffer == 0)
     {
         err = storage->s5(8, &p);
     }
@@ -4838,7 +4838,7 @@ static inline bool WritePtr(Storage* storage, void*& p)
         err = BSStorage_PrepareStreamBuffer(storage, 8);
         if (err == 0)
         {
-            StreamBuf* buf = storage->m10;
+            StreamBuffer* buf = storage->upStreamBuffer;
             *(void**)buf->cur = p;
             buf->cur = (int*)((uint8_t*)buf->cur + 8);
         }
@@ -4846,13 +4846,13 @@ static inline bool WritePtr(Storage* storage, void*& p)
     return err == 0;
 }
 
-static inline bool WriteField(VM* vm, Storage* storage, unsigned int i, int& value)
+static inline bool WriteField(VirtualMachine* vm, BSStorage* storage, unsigned int i, int& value)
 {
     value = *(int*)((uint8_t*)vm->entries + (((unsigned __int64)i) << 4) + 8);
     return WriteInt(storage, value);
 }
 
-static __forceinline bool DoSave(VM* vm, Storage* storage)
+static __forceinline bool DoSave(VirtualMachine* vm, BSStorage* storage)
 {
     int value = (int)vm->count;
     bool ok = WriteInt(storage, value);
@@ -4879,7 +4879,7 @@ static __forceinline bool DoSave(VM* vm, Storage* storage)
     return ok;
 }
 
-bool BSScript_Internal_VirtualMachine_SaveQueuedUnbindArray(VM* vm, Storage* storage)
+bool BSScript_Internal_VirtualMachine_SaveQueuedUnbindArray(VirtualMachine* vm, BSStorage* storage)
 {
     return DoSave(vm, storage);
 }
@@ -5686,17 +5686,17 @@ void BSScriptInternalVirtualMachine_lambda_3a565003_operator_call(Owner* owner, 
 
 // @f4 0x14274c840
 namespace ns_BSScriptInternalVirtualMachine_lambda_5e7f647e_operator_call {
-struct Handle {
+struct Object {
     char pad00[0x18];
     uint64_t state;  // 18
 };
-void BSScript_Object_ClearCircularRefsToSelf(Handle* handle);
-bool BSScript_Object_GetInUse(Handle* handle, uint32_t flags);
+void BSScript_Object_ClearCircularRefsToSelf(Object* handle);
+bool BSScript_Object_GetInUse(Object* handle, uint32_t flags);
 
 // True when there is no handle, or when BSScript_Object_GetInUse fails for it (after BSScript_Object_ClearCircularRefsToSelf when its state is clear).
-bool BSScriptInternalVirtualMachine_lambda_5e7f647e_operator_call(void* self, Handle** handle)
+bool BSScriptInternalVirtualMachine_lambda_5e7f647e_operator_call(void* self, Object** handle)
 {
-    Handle* object = *handle;
+    Object* object = *handle;
     bool empty = object == 0;
     if (!empty) {
         if (!(object->state & ~static_cast<uint64_t>(1))) {
@@ -7028,16 +7028,16 @@ extern void BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Stack(void* entry
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-struct StackObj {
+struct Stack {
     volatile long refCount;
 };
 
 struct SmartPtr {
-    StackObj* ptr;
+    Stack* ptr;
 
     __forceinline SmartPtr& operator=(const SmartPtr& o) {
-        StackObj* np = o.ptr;
-        StackObj* old = ptr;
+        Stack* np = o.ptr;
+        Stack* old = ptr;
         if (np != old) {
             if (np) {
                 _InterlockedIncrement(&np->refCount);
@@ -7477,13 +7477,13 @@ struct RefObj {
     volatile long refCount;
 };
 
-struct Owner {
+struct VirtualMachine {
     uint8_t pad00[0x228];
     RefObj** arr;
 };
 
 struct MatchFn {
-    Owner* owner;
+    VirtualMachine* owner;
     uint32_t idx;
 };
 
@@ -8279,22 +8279,22 @@ namespace ns_BSTScrapSet_unsigned_int64_ForEach_lambda_51394d9e {
 // In-order walk of a B-tree node: each child subtree (BSTBTreePolicy_IterateNode_lambda_51394d9e, which returns 1 to go on), then each item,
 // which is handed to the visitor's second virtual function.
 
-class Visitor
+class ObjectBindPolicy
 {
 public:
     virtual void v00();
     virtual void Visit(void* item);
 };
 
-struct Target
+struct VirtualMachine
 {
     uint8_t unk00[0x98];
-    Visitor* visitor;
+    ObjectBindPolicy* visitor;
 };
 
 struct Holder
 {
-    Target* target;
+    VirtualMachine* target;
 };
 
 // The walk's functor, passed by value.
@@ -8401,32 +8401,32 @@ namespace ns_BSTSmallSharedArray_ForEach_BSScript_Internal_AttachedScript_BSScri
 // (go on); returns the last answer (1 for an empty array). The array keeps a single element in place and more on the
 // heap. The array, its elements and the visitor are private stand-ins in own words.
 
-struct ArrayElement
+struct AttachedScript
 {
     uint8_t unknown000[0x8];
 };
 
 class ElementVisitor;
 
-uint32_t BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call(ElementVisitor& visitor, ArrayElement* element);
+uint32_t BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call(ElementVisitor& visitor, AttachedScript* element);
 
 struct SmallArray
 {
     uint32_t BSTSmallSharedArray_ForEach_BSScript_Internal_AttachedScript_BSScriptInternalVirtualMachine(ElementVisitor& visitor);
 
-    ArrayElement* data() { return count > 1 ? heapElements : &localElement; }
+    AttachedScript* data() { return count > 1 ? heapElements : &localElement; }
 
     uint32_t count;
     union
     {
-        ArrayElement* heapElements;
-        ArrayElement localElement;
+        AttachedScript* heapElements;
+        AttachedScript localElement;
     };
 };
 
 uint32_t SmallArray::BSTSmallSharedArray_ForEach_BSScript_Internal_AttachedScript_BSScriptInternalVirtualMachine(ElementVisitor& visitor)
 {
-    ArrayElement* elements = data();
+    AttachedScript* elements = data();
     uint32_t result = 1;
     for (uint32_t i = 0; i < count && result == 1; ++i)
         result = BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call(visitor, &elements[i]);
@@ -8440,32 +8440,32 @@ namespace ns_BSTSmallSharedArray_ForEach_BSScript_Internal_AttachedScript_BSScri
 // (go on); returns the last answer (1 for an empty array). The array keeps a single element in place and more on the
 // heap. The array, its elements and the visitor are private stand-ins in own words.
 
-struct ArrayElement
+struct AttachedScript
 {
     uint8_t unknown000[0x8];
 };
 
 class ElementVisitor;
 
-uint32_t BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call(ElementVisitor& visitor, ArrayElement* element);
+uint32_t BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call(ElementVisitor& visitor, AttachedScript* element);
 
 struct SmallArray
 {
     uint32_t BSTSmallSharedArray_ForEach_BSScript_Internal_AttachedScript_BSScriptInternalVirtualMachine_2(ElementVisitor& visitor);
 
-    ArrayElement* data() { return count > 1 ? heapElements : &localElement; }
+    AttachedScript* data() { return count > 1 ? heapElements : &localElement; }
 
     uint32_t count;
     union
     {
-        ArrayElement* heapElements;
-        ArrayElement localElement;
+        AttachedScript* heapElements;
+        AttachedScript localElement;
     };
 };
 
 uint32_t SmallArray::BSTSmallSharedArray_ForEach_BSScript_Internal_AttachedScript_BSScriptInternalVirtualMachine_2(ElementVisitor& visitor)
 {
-    ArrayElement* elements = data();
+    AttachedScript* elements = data();
     uint32_t result = 1;
     for (uint32_t i = 0; i < count && result == 1; ++i)
         result = BSScriptInternalVirtualMachine_lambda_930cba5d_operator_call(visitor, &elements[i]);
@@ -8723,7 +8723,7 @@ struct Target
     int32_t unk80;
 };
 
-struct Context
+struct DumpEmptyWaitingCallsFunctor
 {
     void* unk00;
     void* unk08;
@@ -8732,7 +8732,7 @@ struct Context
 void BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(void* a, int* value, int* out);
 void BSScript_Stack_DumpDebugInfo_BSTSmartPointer(Target* target, uint64_t* value, void* arg);
 
-int BSTArray_ForEach_SuspendedStack_DumpEmptyWaitingCallsFunctor(EntryArray* array, Context* context)
+int BSTArray_ForEach_SuspendedStack_DumpEmptyWaitingCallsFunctor(EntryArray* array, DumpEmptyWaitingCallsFunctor* context)
 {
     Entry* end = 0;
     Entry* begin = 0;
@@ -9011,7 +9011,7 @@ class Element;
 
 extern "C" void BSScript_Array_PreSave(Element* element, void* visitor);
 
-class Visitor
+class PreSaveFunctor
 {
 public:
     void* visitorData;
@@ -9027,7 +9027,7 @@ public:
     uint32_t count;
 };
 
-uint32_t BSTArray_ForEach_Array_PreSaveFunctor(ElementArray* array, Visitor* visitor)
+uint32_t BSTArray_ForEach_Array_PreSaveFunctor(ElementArray* array, PreSaveFunctor* visitor)
 {
     Element** begin = array->count == 0 ? 0 : array->items;
     Element** end = array->count == 0 ? 0 : array->items + array->count;
@@ -9061,11 +9061,11 @@ int BSTArray_ForEach_Object_PreSaveFunctor(PointerList* list, void** value)
 // @f4 0x142750d10
 namespace ns_BSTArray_ForEach_Struct_PreSaveFunctor {
 class Node;
-class Processor;
+class PreSaveFunctor;
 
 extern "C" void BSScript_Struct_PreSave(Node* node, void* context);
 
-class Processor
+class PreSaveFunctor
 {
 public:
     void* unknown000;
@@ -9076,14 +9076,14 @@ public:
 class NodeArray
 {
 public:
-    uint32_t BSTArray_ForEach_Struct_PreSaveFunctor(Processor* processor);
+    uint32_t BSTArray_ForEach_Struct_PreSaveFunctor(PreSaveFunctor* processor);
 
     Node** items;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t NodeArray::BSTArray_ForEach_Struct_PreSaveFunctor(Processor* processor)
+uint32_t NodeArray::BSTArray_ForEach_Struct_PreSaveFunctor(PreSaveFunctor* processor)
 {
     Node** current = count == 0 ? 0 : items;
     Node** end = count == 0 ? 0 : items + count;
@@ -9419,7 +9419,7 @@ enum VisitResult
     kContinue
 };
 
-struct RecordWriter
+struct WriteFunctionMsgFunctor
 {
     SaveStream* stream;
     SaveContext* context;
@@ -9442,10 +9442,10 @@ struct RecordArray
     DataRecord* Begin() const { return count == 0 ? 0 : entries; }
     DataRecord* End() const { return count == 0 ? 0 : entries + count; }
 
-    VisitResult BSTArray_ForEach_WriteFunctionMsgFunctor(RecordWriter& writer) const;
+    VisitResult BSTArray_ForEach_WriteFunctionMsgFunctor(WriteFunctionMsgFunctor& writer) const;
 };
 
-VisitResult RecordArray::BSTArray_ForEach_WriteFunctionMsgFunctor(RecordWriter& writer) const
+VisitResult RecordArray::BSTArray_ForEach_WriteFunctionMsgFunctor(WriteFunctionMsgFunctor& writer) const
 {
     const DataRecord* current = Begin();
     const DataRecord* end = End();
@@ -9464,10 +9464,10 @@ VisitResult RecordArray::BSTArray_ForEach_WriteFunctionMsgFunctor(RecordWriter& 
 
 // @f4 0x1427511e0
 namespace ns_BSTCommonLLMessageQueue_ForEach_WriteFunctionMsgFunctor {
-struct VisitContext {
-    void* first;
-    void* second;
-    bool keepGoing;
+struct WriteFunctionMsgFunctor {
+    void* rkStorage;
+    void* kSaveLoadInterface;
+    bool bSuccess;
 };
 
 struct ListNode {
@@ -9477,7 +9477,7 @@ struct ListNode {
 };
 
 struct NodeList {
-    void BSTCommonLLMessageQueue_ForEach_WriteFunctionMsgFunctor(VisitContext& context);
+    void BSTCommonLLMessageQueue_ForEach_WriteFunctionMsgFunctor(WriteFunctionMsgFunctor& context);
 
     uint64_t unk00;
     volatile long lock;
@@ -9487,15 +9487,15 @@ struct NodeList {
 };
 
 // Visits the nodes under the spin lock while the context keeps going.
-void NodeList::BSTCommonLLMessageQueue_ForEach_WriteFunctionMsgFunctor(VisitContext& context) {
+void NodeList::BSTCommonLLMessageQueue_ForEach_WriteFunctionMsgFunctor(WriteFunctionMsgFunctor& context) {
     bool acquired;
     do {
         acquired = _InterlockedCompareExchange(&lock, 1, 0) == 0;
     } while (!acquired);
     _mm_mfence();
     for (ListNode* node = head; node; node = node->next) {
-        context.keepGoing = context.keepGoing && node->BSScript_Internal_FunctionMessage_WriteMessage(context.first, context.second);
-        if (!context.keepGoing) {
+        context.bSuccess = context.bSuccess && node->BSScript_Internal_FunctionMessage_WriteMessage(context.rkStorage, context.kSaveLoadInterface);
+        if (!context.bSuccess) {
             break;
         }
     }
@@ -9510,32 +9510,32 @@ namespace ns_BSTSmallSharedArray_ForEach_WriteObjectTableEntryFunctor {
 // (go on); returns the last answer (1 for an empty array). The array keeps a single element in place and more on the
 // heap. The array, its elements and the visitor are private stand-ins in own words.
 
-struct ArrayElement
+struct AttachedScript
 {
     uint8_t unknown000[0x8];
 };
 
 class ElementVisitor;
 
-uint32_t BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(ElementVisitor& visitor, ArrayElement* element);
+uint32_t BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(ElementVisitor& visitor, AttachedScript* element);
 
 struct SmallArray
 {
     uint32_t BSTSmallSharedArray_ForEach_WriteObjectTableEntryFunctor(ElementVisitor& visitor);
 
-    ArrayElement* data() { return count > 1 ? heapElements : &localElement; }
+    AttachedScript* data() { return count > 1 ? heapElements : &localElement; }
 
     uint32_t count;
     union
     {
-        ArrayElement* heapElements;
-        ArrayElement localElement;
+        AttachedScript* heapElements;
+        AttachedScript localElement;
     };
 };
 
 uint32_t SmallArray::BSTSmallSharedArray_ForEach_WriteObjectTableEntryFunctor(ElementVisitor& visitor)
 {
-    ArrayElement* elements = data();
+    AttachedScript* elements = data();
     uint32_t result = 1;
     for (uint32_t i = 0; i < count && result == 1; ++i)
         result = BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(visitor, &elements[i]);
@@ -10804,7 +10804,7 @@ struct Container
     Bucket* m_pData;
 };
 
-struct Ctx
+struct PreSaveFunctor
 {
     void* m_p0;
     char m_pad[8];
@@ -10813,7 +10813,7 @@ struct Ctx
 
 void BSScript_Object_PreSave(void* item, void* ctx);
 
-void BSTScatterTableBase_ForEachImpl_AttachedScript_PreSaveFunctor(Container* self, Ctx* ctx)
+void BSTScatterTableBase_ForEachImpl_AttachedScript_PreSaveFunctor(Container* self, PreSaveFunctor* ctx)
 {
     Bucket* data = self->m_pData;
     Bucket* p = 0;
@@ -12477,36 +12477,36 @@ inline void ReleaseMemory(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
 }
 
-struct InternedName
+struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 };
 
-void BSFixedString_dtor(InternedName* name);
+void BSFixedString_dtor(BSFixedString* name);
 
-struct SharedValue;
+struct ObjectTypeInfo;
 struct SharedValueDispatch
 {
-    void (*Destroy)(SharedValue* value, uint32_t flags);
+    void (*Destroy)(ObjectTypeInfo* value, uint32_t flags);
 };
-struct SharedValue
+struct ObjectTypeInfo
 {
     const SharedValueDispatch* dispatch;
     volatile long referenceCount;
 };
 
-typedef void (*EntryCallback)(const InternedName& name, SharedValue*& value);
+typedef void (*EntryCallback)(const BSFixedString& name, ObjectTypeInfo*& value);
 
 struct TableEntry
 {
-    InternedName name;
-    SharedValue* value;
+    BSFixedString name;
+    ObjectTypeInfo* value;
     TableEntry* next;
 
     void Clear(EntryCallback callback)
     {
         callback(name, value);
-        SharedValue* previous = value;
+        ObjectTypeInfo* previous = value;
         next = 0;
         if (previous && !_InterlockedDecrement(&previous->referenceCount))
             previous->dispatch->Destroy(previous, 1);
@@ -12727,8 +12727,8 @@ struct BSFixedString {
     ~BSFixedString();
 };
 
-struct RefTarget {
-    uint32_t refCount;
+struct TargetList {
+    uint32_t uiRefCount;
     uint32_t field_04;
     uint64_t field_08;
     uint64_t field_10;
@@ -12736,7 +12736,7 @@ struct RefTarget {
 
 struct TableEntry {
     BSFixedString name;
-    RefTarget* value;
+    TargetList* value;
     uint64_t flag;
 };
 
@@ -12750,7 +12750,7 @@ struct EntryTable {
     TableEntry* entries;
 };
 
-typedef void (*EntryCallback)(TableEntry* entry, RefTarget** value);
+typedef void (*EntryCallback)(TableEntry* entry, TargetList** value);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -12775,10 +12775,10 @@ void BSTScatterTableBase_KillTable_TargetList(EntryTable* table, EntryCallback c
                 --remaining;
                 if (entries->flag != 0) {
                     callback(entries, &entries->value);
-                    RefTarget* value = entries->value;
+                    TargetList* value = entries->value;
                     entries->flag = 0;
                     if (value) {
-                        if (_InterlockedDecrement(reinterpret_cast<long*>(&value->refCount)) == 0) {
+                        if (_InterlockedDecrement(reinterpret_cast<long*>(&value->uiRefCount)) == 0) {
                             BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&value->field_10, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
                             ReleaseStorage(value);
                         }
@@ -12855,21 +12855,21 @@ inline void HeapFree(void* memory)
     MemoryManager_Instance_cbuffer.Deallocate(memory, false);
 }
 
-struct ScriptObjectData {
-    long refCount;
+struct Array {
+    long uiRefCount;
 };
 
 // Destroys the object's members (the reference count has reached zero).
-void BSScript_Array_dtor(ScriptObjectData* object);
+void BSScript_Array_dtor(Array* object);
 
 struct ObjectEntry {
     void* key;
-    ScriptObjectData* value;
+    Array* value;
     void* unk10;
     ObjectEntry* next;
 };
 
-typedef void (*EntryVisitor)(ObjectEntry* entry, ScriptObjectData** value);
+typedef void (*EntryVisitor)(ObjectEntry* entry, Array** value);
 
 struct ObjectTable {
     uint32_t unk00;
@@ -12893,9 +12893,9 @@ void ObjectTable::BSTScatterTableBase_KillTable_VirtualMachine(EntryVisitor visi
             --remaining;
             if (entry->next) {
                 visitor(entry, &entry->value);
-                ScriptObjectData* object = entry->value;
+                Array* object = entry->value;
                 entry->next = 0;
-                if (object && _InterlockedDecrement(&object->refCount) == 0) {
+                if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
                     BSScript_Array_dtor(object);
                     HeapFree(object);
                 }
@@ -14094,7 +14094,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -14167,7 +14167,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_32_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_32_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -14188,7 +14188,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -14261,7 +14261,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_33_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_33_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -14282,7 +14282,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -14355,7 +14355,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_36_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_36_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -14376,7 +14376,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -14449,7 +14449,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_37_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_37_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -14471,7 +14471,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -14544,7 +14544,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_39_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_39_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -14566,7 +14566,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -14639,7 +14639,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_40_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_40_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -14661,7 +14661,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -14734,7 +14734,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_41_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_41_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -14756,7 +14756,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -14829,7 +14829,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_42_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_42_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -14851,7 +14851,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -14924,7 +14924,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_43_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_43_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -14946,7 +14946,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -15019,7 +15019,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_44_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_44_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -15040,7 +15040,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -15113,7 +15113,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_45_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_45_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -15134,7 +15134,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -15207,7 +15207,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_46_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_46_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -15228,7 +15228,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -15301,7 +15301,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_48_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_48_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -15322,7 +15322,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -15395,7 +15395,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_50_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_50_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -15416,7 +15416,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -15489,7 +15489,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_54_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_54_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -15510,7 +15510,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -15583,7 +15583,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_55_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_55_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -15604,7 +15604,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -15677,7 +15677,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_58_BSScriptInternalVirtualMachine(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_58_BSScriptInternalVirtualMachine(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -15699,13 +15699,13 @@ struct CachedErrorMessage {
     FixedString cachedText;
 };
 
-struct ScriptVM {
+struct IVirtualMachine {
     const void* const* dispatch;
 
     void ReportError(const CachedErrorMessage& message, uint32_t context)
     {
         enum { ReportErrorSlot = 61 };
-        typedef void (*ReportFunction)(ScriptVM*, const CachedErrorMessage&, uint32_t);
+        typedef void (*ReportFunction)(IVirtualMachine*, const CachedErrorMessage&, uint32_t);
         reinterpret_cast<ReportFunction>(dispatch[ReportErrorSlot])(this, message, context);
     }
 
@@ -15718,7 +15718,7 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
 void BSFixedString_ctor(FixedString* text);
 void BSFixedString_dtor(FixedString* text);
 
-void ScriptVM::BSScript_IVirtualMachine_PostErrorToLogger_char_59_BSScriptInternalVirtualMachine(const char* text, uint32_t context)
+void IVirtualMachine::BSScript_IVirtualMachine_PostErrorToLogger_char_59_BSScriptInternalVirtualMachine(const char* text, uint32_t context)
 {
     CachedErrorMessage message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -15739,7 +15739,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -15812,7 +15812,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_81(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_81(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -15833,7 +15833,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -15906,7 +15906,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_03937cd3(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_03937cd3(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -15969,7 +15969,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -16042,7 +16042,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_313bb608(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_313bb608(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -16063,7 +16063,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -16136,7 +16136,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_523ce1a6(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_523ce1a6(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -16157,7 +16157,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -16230,7 +16230,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_65ce5eb2(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_65ce5eb2(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -16251,7 +16251,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -16324,7 +16324,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7ae6587c(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7ae6587c(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -16345,7 +16345,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -16418,7 +16418,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7d3df9f8(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7d3df9f8(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -16439,7 +16439,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -16512,7 +16512,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_86ddea8a(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_86ddea8a(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -16533,7 +16533,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -16606,7 +16606,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_897dc3f8(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_897dc3f8(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -16627,7 +16627,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -16700,7 +16700,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9455d53f(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9455d53f(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -16736,12 +16736,12 @@ extern "C" void BSFixedString_ctor(void* handle);   // the handle constructor
 extern "C" void BSFixedString_dtor(void* handle);   // the handle release
 
 // The sink interface stand-in: the report virtual sits at dispatch-table slot 61.
-struct TheSink {
+struct IVirtualMachine {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s60();
     virtual void Report(LocalMsg* msg, int a3);
 };
 
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_94a0b9b0(TheSink* self, void* aFunctorOrString, int aSeverity) {
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_94a0b9b0(IVirtualMachine* self, void* aFunctorOrString, int aSeverity) {
     LocalMsg msg;
     BSScript_ICachedErrorMessage_ctor(&msg);
     msg.field08 = aFunctorOrString;
@@ -16762,7 +16762,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -16835,7 +16835,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9605dbb6(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9605dbb6(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -16856,7 +16856,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -16929,7 +16929,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9c72b51f(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9c72b51f(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -16950,7 +16950,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -17023,7 +17023,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d269bb3c(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d269bb3c(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -17044,7 +17044,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -17117,7 +17117,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d3213256(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d3213256(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -17138,7 +17138,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -17211,7 +17211,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ece9c0d9(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ece9c0d9(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -17232,7 +17232,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -17305,7 +17305,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_fb99de77(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_fb99de77(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -17810,7 +17810,7 @@ bool UintBSTSmartPointerBSScript_StackBSTSmartPointerIntrusiveRefCountEntryKerne
 
 // @f4 0x1427564b0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_2 {
-struct RefCounted {
+struct Stack {
     volatile long refCount;
 };
 
@@ -17818,15 +17818,15 @@ extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* state);
-void BSScript_Stack_dtor(RefCounted* obj);
+void BSScript_Stack_dtor(Stack* obj);
 }
 
 struct SmartPtr {
-    RefCounted* ptr;
+    Stack* ptr;
 
     __forceinline SmartPtr& operator=(const SmartPtr& other) {
-        RefCounted* old = ptr;
-        RefCounted* p = other.ptr;
+        Stack* old = ptr;
+        Stack* p = other.ptr;
         if (p != old) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
@@ -17924,13 +17924,13 @@ namespace ns_BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine {
 
 extern "C" void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 
-struct RefObj {
-    virtual ~RefObj();
+struct ObjectTypeInfo {
+    virtual ~ObjectTypeInfo();
     volatile long refCount;
 };
 
 struct SmartPtr {
-    RefObj* ptr;
+    ObjectTypeInfo* ptr;
 
     __forceinline void InitFrom(const SmartPtr& o) {
         ptr = o.ptr;
@@ -17940,8 +17940,8 @@ struct SmartPtr {
     }
 
     __forceinline void Assign(const SmartPtr& o) {
-        RefObj* old = ptr;
-        RefObj* np = o.ptr;
+        ObjectTypeInfo* old = ptr;
+        ObjectTypeInfo* np = o.ptr;
         if (np != old) {
             if (np) {
                 _InterlockedIncrement(&np->refCount);
@@ -18030,12 +18030,12 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x142756840
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_2 {
-struct FixedStr;
-extern "C" void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
+struct BSFixedString;
+extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
-struct FixedStr {
+struct BSFixedString {
     void* pData;
-    __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_2(this, &o); }
+    __forceinline BSFixedString(const BSFixedString& o) { BSFixedString_ctor_2(this, &o); }
 };
 
 extern "C" {
@@ -18073,14 +18073,14 @@ struct SmartPtr {
 };
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_ScriptNode(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_ScriptNode(ScatterEntry* dst, ScatterEntry* next, const BSFixedString* key, const SmartPtr* value);
 
 struct ScatterEntry {
-    FixedStr key;
+    BSFixedString key;
     SmartPtr value;
     ScatterEntry* next;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const SmartPtr& newValue)
+    __forceinline ScatterEntry(ScatterEntry* nextEntry, const BSFixedString& newKey, const SmartPtr& newValue)
         : key(newKey), value(newValue), next(nextEntry) {}
 };
 
@@ -18094,11 +18094,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const SmartPtr* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value);
 };
 
 // src: PC_PDB_2019 0x142756840
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const SmartPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
@@ -18411,11 +18411,11 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x142756f00
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_2 {
-struct ValObj { uint64_t unk00; };
-extern "C" void BSScript_Object_IncRef(ValObj* obj);
+struct Object { uint64_t unk00; };
+extern "C" void BSScript_Object_IncRef(Object* obj);
 
 struct SmartPtr {
-    ValObj* ptr;
+    Object* ptr;
     __forceinline SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
         if (other.ptr) {
             BSScript_Object_IncRef(other.ptr);
@@ -19352,7 +19352,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -19365,7 +19365,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_BSScript_StatsEvent_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -20623,13 +20623,13 @@ void* BSTLocklessQueue_PtrMultiProdCons_ctor_BSScript(void* apArg1)
 
 // @f4 0x14275a000
 namespace ns_BSScript_Internal_AttachedScript_ctor_BSScriptInternalVirtualMachine {
-struct Handle {
+struct AttachedScript {
     uintptr_t bits;
 };
 void BSScript_Object_IncRef(void* object);
 
 // Copy-constructs the tagged handle (when there is storage), adding a reference to the object.
-Handle* BSScript_Internal_AttachedScript_ctor_BSScriptInternalVirtualMachine(Handle* handle, const Handle* source)
+AttachedScript* BSScript_Internal_AttachedScript_ctor_BSScriptInternalVirtualMachine(AttachedScript* handle, const AttachedScript* source)
 {
     if (handle) {
         handle->bits = source->bits & ~static_cast<uintptr_t>(1);

@@ -59,22 +59,22 @@ void BSLookAtModifierUtils::GetBoneAngleOffsetFwd(const BSLookAtModifierBoneData
 namespace ns_BSLookAtModifierUtils_GetBoneAngleOffsetVert {
 struct Node;
 
-struct WorkData {
+struct hkVector4f {
     uint64_t unk00;
     float value;
     uint32_t unk0c;
 };
 
-void BSLookAtModifierBoneData_GetFwdAxisMS(Node* obj, Node* other, WorkData* out);
-void BSLookAtModifierBoneData_GetUpAxisMS(Node* obj, Node* other, WorkData* out);
-float GetVerticalPlaneAngleToTarget_hkVector4f(WorkData* a, WorkData* b);
+void BSLookAtModifierBoneData_GetFwdAxisMS(Node* obj, Node* other, hkVector4f* out);
+void BSLookAtModifierBoneData_GetUpAxisMS(Node* obj, Node* other, hkVector4f* out);
+float GetVerticalPlaneAngleToTarget_hkVector4f(hkVector4f* a, hkVector4f* b);
 
 void BSLookAtModifierUtils_GetBoneAngleOffsetVert(Node* obj1, Node* obj2, Node* obj3, Node* obj4, float* out)
 {
-    WorkData a;
-    WorkData b;
-    WorkData c;
-    WorkData d;
+    hkVector4f a;
+    hkVector4f b;
+    hkVector4f c;
+    hkVector4f d;
 
     BSLookAtModifierBoneData_GetFwdAxisMS(obj3, obj4, &d);
     BSLookAtModifierBoneData_GetUpAxisMS(obj3, obj4, &b);

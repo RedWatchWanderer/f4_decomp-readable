@@ -98,15 +98,15 @@ struct CameraVector2 {
     CameraVector2() {}
     CameraVector2(float a, float b) : x(a), y(b) {}
 };
-struct CameraPoint {
+struct NiPoint3 {
     float x, y, z;
-    CameraPoint &operator*=(float factor) {
+    NiPoint3 &operator*=(float factor) {
         x *= factor;
         y *= factor;
         z *= factor;
         return *this;
     }
-    CameraPoint &operator+=(const CameraPoint &delta) {
+    NiPoint3 &operator+=(const NiPoint3 &delta) {
         x += delta.x;
         y += delta.y;
         z += delta.z;
@@ -184,8 +184,8 @@ struct CameraMatrix {
         y = basis.y;
         z = basis.z;
     }
-    CameraPoint operator*(const CameraPoint &v) const {
-        CameraPoint result = {
+    NiPoint3 operator*(const NiPoint3 &v) const {
+        NiPoint3 result = {
             x.lanes.m128_f32[0] * v.x + y.lanes.m128_f32[0] * v.y + z.lanes.m128_f32[0] * v.z,
             x.lanes.m128_f32[1] * v.x + y.lanes.m128_f32[1] * v.y + z.lanes.m128_f32[1] * v.z,
             x.lanes.m128_f32[2] * v.x + y.lanes.m128_f32[2] * v.y + z.lanes.m128_f32[2] * v.z};
@@ -212,7 +212,7 @@ extern const CameraMatrix NiMatrix3_IDENTITY;
 
 struct FreeCameraState {
     unsigned char state[0x28];
-    CameraPoint translation;
+    NiPoint3 translation;
     CameraVector2 rotation, upDown, leftThumbstick, rightThumbstick;
     short worldZDirection;
     bool runInput, lockToZPlane;
@@ -232,7 +232,7 @@ void FreeCameraState::UpdateMovement() {
     float speed = fFreeCameraTranslationSpeed_G.value.number;
     if (runInput)
         speed *= fFreeCameraRunSpeed_G.value.number;
-    CameraPoint movement;
+    NiPoint3 movement;
     movement.z = upDown.x + upDown.y;
     CameraVector2 look;
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->usingController) {
@@ -261,7 +261,7 @@ void FreeCameraState::UpdateMovement() {
         pitch = turn;
     }
     CameraMatrix view = pitch * yaw;
-    CameraPoint delta = view * movement;
+    NiPoint3 delta = view * movement;
     if (worldZDirection) {
         delta.z = worldZDirection * fFreeCameraTranslationSpeed_G.value.number;
         if (runInput)

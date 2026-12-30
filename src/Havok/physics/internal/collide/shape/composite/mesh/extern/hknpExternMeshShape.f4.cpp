@@ -301,26 +301,26 @@ struct hkcdSimdTree {
   Node *m_nodes;
 };
 
-struct MeshTree {
+struct hknpExternMeshShapeData {
   char reference[16];
   char staticTree[48];
-  hkcdSimdTree simdTree;
+  hkcdSimdTree m_simdTree;
 };
-struct Shape {
+struct hknpExternMeshShape {
   char shapeData[0x68];
-  MeshTree *tree;
+  hknpExternMeshShapeData *m_boundingVolumeData;
 };
-struct Context {
-  void *dispatcher, *codec;
+struct hknpCollisionQueryContext {
+  void *dispatcher, *m_shapeTagCodec;
 };
-struct AabbQuery {
+struct hknpAabbQuery {
   char filter[32];
   hkAabb bounds;
 };
 struct MeshQuery {
-  const Shape *shape;
-  Context *context;
-  const AabbQuery *query;
+  const hknpExternMeshShape *shape;
+  hknpCollisionQueryContext *context;
+  const hknpAabbQuery *query;
   const void *queryInfo, *targetInfo, *codec, *filter;
   void *collector;
 };
@@ -358,18 +358,18 @@ struct OverlapWrapper {
   hkAabb m_aabb;
 };
 
-void hknpExternMeshShape_queryAabbImpl_hkArray(const Shape *shape, Context *context, const AabbQuery &query,
+void hknpExternMeshShape_queryAabbImpl_hkArray(const hknpExternMeshShape *shape, hknpCollisionQueryContext *context, const hknpAabbQuery &query,
                    const void *queryInfo, const void *filter,
                    const void *targetInfo, void *collector, hkAabb *nearMiss) {
-  MeshTree *tree = shape->tree;
+  hknpExternMeshShapeData *tree = shape->m_boundingVolumeData;
   MeshQuery callback = {shape,      context,        &query, queryInfo,
-                        targetInfo, context->codec, filter, collector};
-  if (_mm_movemask_ps(_mm_cmple_ps(tree->simdTree.m_nodes->lx,
-                                   tree->simdTree.m_nodes->hx))) {
+                        targetInfo, context->m_shapeTagCodec, filter, collector};
+  if (_mm_movemask_ps(_mm_cmple_ps(tree->m_simdTree.m_nodes->lx,
+                                   tree->m_simdTree.m_nodes->hx))) {
     if (nearMiss)
-      hkcdSimdTree_aabbOverlapsNearMiss_hkArray(&tree->simdTree, query.bounds, &callback, *nearMiss, 1);
+      hkcdSimdTree_aabbOverlapsNearMiss_hkArray(&tree->m_simdTree, query.bounds, &callback, *nearMiss, 1);
     else
-      hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(&tree->simdTree, query.bounds, &callback, 1);
+      hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(&tree->m_simdTree, query.bounds, &callback, 1);
   } else if (nearMiss)
     hkcdTreeQueries_aabbOverlapsNearMiss_hkcdStaticTree_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(tree->staticTree, query.bounds, &callback, *nearMiss);
   else {
@@ -395,26 +395,26 @@ struct hkcdSimdTree {
   Node *m_nodes;
 };
 
-struct MeshTree {
+struct hknpExternMeshShapeData {
   char reference[16];
   char staticTree[48];
   hkcdSimdTree simdTree;
 };
-struct Shape {
+struct hknpExternMeshShape {
   char shapeData[0x68];
-  MeshTree *tree;
+  hknpExternMeshShapeData *m_boundingVolumeData;
 };
-struct Context {
-  void *dispatcher, *codec;
+struct hknpCollisionQueryContext {
+  void *dispatcher, *m_shapeTagCodec;
 };
-struct AabbQuery {
+struct hknpAabbQuery {
   char filter[32];
   hkAabb bounds;
 };
 struct MeshQuery {
-  const Shape *shape;
-  Context *context;
-  const AabbQuery *query;
+  const hknpExternMeshShape *shape;
+  hknpCollisionQueryContext *context;
+  const hknpAabbQuery *query;
   const void *queryInfo, *targetInfo, *codec, *filter;
   void *collector;
 };
@@ -449,12 +449,12 @@ struct OverlapWrapper {
   hkAabb m_aabb;
 };
 
-void hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector(const Shape *shape, Context *context, const AabbQuery &query,
+void hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector(const hknpExternMeshShape *shape, hknpCollisionQueryContext *context, const hknpAabbQuery &query,
                    const void *queryInfo, const void *filter,
                    const void *targetInfo, void *collector, hkAabb *nearMiss) {
-  MeshTree *tree = shape->tree;
+  hknpExternMeshShapeData *tree = shape->m_boundingVolumeData;
   MeshQuery callback = {shape,      context,        &query, queryInfo,
-                        targetInfo, context->codec, filter, collector};
+                        targetInfo, context->m_shapeTagCodec, filter, collector};
   if (_mm_movemask_ps(_mm_cmple_ps(tree->simdTree.m_nodes->lx,
                                    tree->simdTree.m_nodes->hx))) {
     if (nearMiss)
@@ -522,7 +522,7 @@ struct hknpBody {
     hknpBodyId m_id;
 };
 
-struct hknpMaterialGeom {
+struct hknpExternMeshShapeGeometry {
     virtual void u0();
     virtual void u1();
     virtual void u2();
@@ -536,7 +536,7 @@ struct hknpExternMeshShape {
     unsigned char m_header[0x12];
     unsigned char m_numShapeKeyBits;
     unsigned char m_fields[0x4d];
-    hknpMaterialGeom* m_geometry;
+    hknpExternMeshShapeGeometry* m_geometry;
 };
 
 struct hknpFilterInfo {

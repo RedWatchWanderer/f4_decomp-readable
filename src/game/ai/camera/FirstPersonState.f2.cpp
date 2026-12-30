@@ -68,7 +68,7 @@ public:
     virtual int GetSitSleepState();
 };
 
-struct Player
+struct PlayerCharacter
 {
     char pad000[0x128];
     SitState sitState;   // 0x128
@@ -93,75 +93,75 @@ struct Furniture
     Seat* seat;          // 0x28
 };
 
-extern Player* pPlayer_2;
+extern PlayerCharacter* pPlayer_2;
 extern Input* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
-bool PlayerCharacter_GetUnderAIControl(Player* player);
+bool PlayerCharacter_GetUnderAIControl(PlayerCharacter* player);
 bool BSInputEnableManager_UserEventEnabled(void* controls, int context);
 Furniture* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
-struct SittingLook
+struct FirstPersonState
 {
     char pad00[0x60];
-    float yaw;                     // 0x60
-    float pitch;                   // 0x64
+    float fSittingRotation;                     // 0x60
+    float fSittingPitch;                   // 0x64
     char pad68[0x18];
-    bool disabled;                 // 0x80
+    bool bCameraOverride;                 // 0x80
 
     void FirstPersonState_UpdateSittingRotation();
 };
 
 // Updates the free-look yaw and pitch while sitting: follows the look input, or eases yaw back to zero, then clamps
 // both to the seat's limits.
-void SittingLook::FirstPersonState_UpdateSittingRotation()
+void FirstPersonState::FirstPersonState_UpdateSittingRotation()
 {
-    if (!disabled && (pPlayer_2->sitState.GetSitSleepState() == 3 || PlayerCharacter_GetUnderAIControl(pPlayer_2)))
+    if (!bCameraOverride && (pPlayer_2->sitState.GetSitSleepState() == 3 || PlayerCharacter_GetUnderAIControl(pPlayer_2)))
     {
         if (!BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 2))
         {
-            float current = yaw;
+            float current = fSittingRotation;
             if (current != 0.0f)
             {
                 if (current > 0.0f)
                 {
-                    yaw = current - fFirstPersonDisablePOVLerpDPS_G.uValue.f * appTimer_fDelta;
-                    if (yaw <= 0.0f)
-                        yaw = 0.0f;
+                    fSittingRotation = current - fFirstPersonDisablePOVLerpDPS_G.uValue.f * appTimer_fDelta;
+                    if (fSittingRotation <= 0.0f)
+                        fSittingRotation = 0.0f;
                 }
                 else
                 {
-                    yaw = current + fFirstPersonDisablePOVLerpDPS_G.uValue.f * appTimer_fDelta;
-                    if (yaw >= 0.0f)
-                        yaw = 0.0f;
+                    fSittingRotation = current + fFirstPersonDisablePOVLerpDPS_G.uValue.f * appTimer_fDelta;
+                    if (fSittingRotation >= 0.0f)
+                        fSittingRotation = 0.0f;
                 }
             }
         }
         else
         {
-            yaw += fFirstPersonSittingRotationSpeedX_G.uValue.f * BSTSingletonSDMBase_pinstanceS_PlayerControls->lookX;
-            pitch -= fFirstPersonSittingRotationSpeedY_G.uValue.f * BSTSingletonSDMBase_pinstanceS_PlayerControls->lookY;
+            fSittingRotation += fFirstPersonSittingRotationSpeedX_G.uValue.f * BSTSingletonSDMBase_pinstanceS_PlayerControls->lookX;
+            fSittingPitch -= fFirstPersonSittingRotationSpeedY_G.uValue.f * BSTSingletonSDMBase_pinstanceS_PlayerControls->lookY;
         }
         float maxYaw = fFirstPersonSittingAngleLimit_G.uValue.f;
         Seat* seat = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->seat;
         if (seat && seat->maxYaw > 0.0f)
             maxYaw = seat->maxYaw;
         float minYaw = -maxYaw;
-        if (yaw > maxYaw)
-            yaw = maxYaw;
-        else if (yaw < minYaw)
-            yaw = minYaw;
+        if (fSittingRotation > maxYaw)
+            fSittingRotation = maxYaw;
+        else if (fSittingRotation < minYaw)
+            fSittingRotation = minYaw;
         float maxDown = fSittingMaxLookingDown.uValue.f * DEG_TO_RAD_FirstPersonState;
         float maxUp = -(fPlayerMaxLookUp.uValue.f * DEG_TO_RAD_FirstPersonState);
-        if (pitch > maxDown)
-            pitch = maxDown;
-        else if (pitch < maxUp)
-            pitch = maxUp;
+        if (fSittingPitch > maxDown)
+            fSittingPitch = maxDown;
+        else if (fSittingPitch < maxUp)
+            fSittingPitch = maxUp;
     }
     else
     {
-        yaw = 0.0f;
-        pitch = 0.0f;
+        fSittingRotation = 0.0f;
+        fSittingPitch = 0.0f;
     }
 }
 }   // namespace ns_FirstPersonState_UpdateSittingRotation
@@ -305,20 +305,20 @@ void FirstPersonState::CalculatePitchOffsetMult(float target) {
 
 // @f4 0x141244a60
 namespace ns_FirstPersonState_UpdatePitchOffset {
-struct SceneNode {
+struct NiAVObject {
     char pad00[0x70];
     char localRotate[0x24];
 };
 
-struct HeadingTracker {
+struct FirstPersonState {
     char pad00[0x50];
-    SceneNode* node;
+    NiAVObject* p1stPersonCameraObj;
     char pad58[0xc];
-    float delay;
-    float scale;
+    float fSittingPitch;
+    float fCurrPitchOffsetMult;
     char pad6c[4];
-    float value;
-    float heading;
+    float fCurrentPitchOffset;
+    float fTargetPitchOffset;
 };
 
 struct PlayerCharacter {
@@ -331,21 +331,21 @@ extern float RAD_TO_DEG_FirstPersonState;
 extern char strPitchOffset[];
 void NiMatrix3_ToEulerAnglesZXY(void* rotate, float* x, float* y, float* z);
 float Actor_GetLooking(PlayerCharacter* player);
-void FirstPersonState_CalculatePitchOffsetChaseValue(HeadingTracker* tracker);
+void FirstPersonState_CalculatePitchOffsetChaseValue(FirstPersonState* tracker);
 void IAnimationGraphManagerHolder_SetGraphVariable_float(void* holder, void* variable, float value);
 
 // src: reasoned name (turns the node's heading plus the player's angle into a scaled heading and pushes the value)
-void UpdateHeading(HeadingTracker* tracker)
+void UpdateHeading(FirstPersonState* tracker)
 {
-    if (tracker->node && tracker->delay == 0.0f) {
+    if (tracker->p1stPersonCameraObj && tracker->fSittingPitch == 0.0f) {
         float y = 0.0f;
         float z = 0.0f;
         float x = 0.0f;
-        NiMatrix3_ToEulerAnglesZXY(tracker->node->localRotate, &x, &y, &z);
+        NiMatrix3_ToEulerAnglesZXY(tracker->p1stPersonCameraObj->localRotate, &x, &y, &z);
         y += Actor_GetLooking(pPlayer_2);
-        tracker->heading = -(y * tracker->scale * RAD_TO_DEG_FirstPersonState);
+        tracker->fTargetPitchOffset = -(y * tracker->fCurrPitchOffsetMult * RAD_TO_DEG_FirstPersonState);
         FirstPersonState_CalculatePitchOffsetChaseValue(tracker);
-        IAnimationGraphManagerHolder_SetGraphVariable_float(pPlayer_2->animGraphHolder, strPitchOffset, tracker->value);
+        IAnimationGraphManagerHolder_SetGraphVariable_float(pPlayer_2->animGraphHolder, strPitchOffset, tracker->fCurrentPitchOffset);
     }
 }
 }   // namespace ns_FirstPersonState_UpdatePitchOffset
@@ -361,48 +361,48 @@ extern float f1stPitchOffsetMouseMaxLag_uValue_str;   // largest allowed lag beh
 
 bool BSInputDeviceManager_QUsingGamepad(StateOwner* state);
 
-struct SmoothedValue {
+struct FirstPersonState {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t rCamera;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t p1stPersonCameraObj;
+    uint64_t p1stPersonFOVControl;
     uint64_t unk60;
     uint64_t unk68;
-    float current;   // +0x70
-    float target;    // +0x74
+    float fCurrentPitchOffset;   // +0x70
+    float fTargetPitchOffset;    // +0x74
 
     void FirstPersonState_CalculatePitchOffsetChaseValue();
 };
 
 // Moves the current value toward the target by a frame-scaled step, snapping when the step overshoots or when
 // BSInputDeviceManager_QUsingGamepad reports true, and keeps it within the allowed lag of the target.
-void SmoothedValue::FirstPersonState_CalculatePitchOffsetChaseValue() {
-    if (current != target) {
+void FirstPersonState::FirstPersonState_CalculatePitchOffsetChaseValue() {
+    if (fCurrentPitchOffset != fTargetPitchOffset) {
         if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
             float step = appTimer_fRealTimeDelta * f1stPitchOffsetMouseFollowSpeed_uValue_str;
-            if (fabsf(step) > fabsf(target - current)) {
-                current = target;
-            } else if (target < current) {
-                current = current - step;
+            if (fabsf(step) > fabsf(fTargetPitchOffset - fCurrentPitchOffset)) {
+                fCurrentPitchOffset = fTargetPitchOffset;
+            } else if (fTargetPitchOffset < fCurrentPitchOffset) {
+                fCurrentPitchOffset = fCurrentPitchOffset - step;
             } else {
-                current = current + step;
+                fCurrentPitchOffset = fCurrentPitchOffset + step;
             }
             float lag = f1stPitchOffsetMouseMaxLag_uValue_str;
-            if (current - target > lag) {
-                current = target + lag;
-            } else if (target - current > lag) {
-                current = target - lag;
+            if (fCurrentPitchOffset - fTargetPitchOffset > lag) {
+                fCurrentPitchOffset = fTargetPitchOffset + lag;
+            } else if (fTargetPitchOffset - fCurrentPitchOffset > lag) {
+                fCurrentPitchOffset = fTargetPitchOffset - lag;
             }
         } else {
-            current = target;
+            fCurrentPitchOffset = fTargetPitchOffset;
         }
     }
 }

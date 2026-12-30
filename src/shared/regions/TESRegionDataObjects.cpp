@@ -21,14 +21,14 @@ extern int MemoryManager_Instance_uiinitFence;               // MemoryManager si
 extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager singleton
 void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state) throw();
 
-class RegionObjectList;
-RegionObjectList* TESRegionObjectList_ctor(RegionObjectList* list, bool ownsObjects) throw();
+class TESRegionObjectList;
+TESRegionObjectList* TESRegionObjectList_ctor(TESRegionObjectList* list, bool ownsObjects) throw();
 
 // src: reasoned name (list of TESRegionDataObject entries)
-class RegionObjectList
+class TESRegionObjectList
 {
 public:
-    RegionObjectList(bool ownsObjects) { TESRegionObjectList_ctor(this, ownsObjects); }
+    TESRegionObjectList(bool ownsObjects) { TESRegionObjectList_ctor(this, ownsObjects); }
 
     static void* operator new(size_t size) throw()
     {
@@ -61,14 +61,14 @@ public:
     TESRegionDataObjects();
     virtual ~TESRegionDataObjects();
 
-    RegionObjectList* objects;   // 10
+    TESRegionObjectList* objects;   // 10
     bool bGeneratedObjects;                  // 18
 };
 
 TESRegionDataObjects::TESRegionDataObjects()
 {
-    void* block = RegionObjectList::operator new(sizeof(RegionObjectList));
-    objects = block ? TESRegionObjectList_ctor((RegionObjectList*)block, true) : 0;
+    void* block = TESRegionObjectList::operator new(sizeof(TESRegionObjectList));
+    objects = block ? TESRegionObjectList_ctor((TESRegionObjectList*)block, true) : 0;
     bGeneratedObjects = false;
 }
 }   // namespace ns_TESRegionDataObjects_ctor
@@ -149,17 +149,17 @@ TESRegionDataObjects* TESRegionDataObjects_ctor_TESRegionData(TESRegionDataObjec
 
 // @f4 0x14028ec30
 namespace ns_TESRegionDataObjects_dtor {
-struct Object;
-class Type1_10;
+struct TESRegionDataObjects;
+class TESRegionObjectList;
 
-struct Object
+struct TESRegionDataObjects
 {
 	void** pVtable;
 	char pad08[0x8];
-	Type1_10* p10;
+	TESRegionObjectList* pObjects;
 };
 
-class Type1_10
+class TESRegionObjectList
 {
 
 public:
@@ -167,12 +167,12 @@ public:
 };
 
 extern void* TESRegionDataObjects_vftable[];
-void TESRegionData_dtor(Object*);
+void TESRegionData_dtor(TESRegionDataObjects*);
 
-void TESRegionDataObjects_dtor(Object* apThis)
+void TESRegionDataObjects_dtor(TESRegionDataObjects* apThis)
 {
 	apThis->pVtable = TESRegionDataObjects_vftable;
-	Type1_10* p102 = apThis->p10;
+	TESRegionObjectList* p102 = apThis->pObjects;
 	if (p102)
 	{
 	p102->V0(1);
@@ -191,11 +191,11 @@ void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, boo
 void* TESRegionObjectList_Copy(void* source, int flags);
 
 // Stand-in for TESRegionData (src: RTTI); its copy constructor is TESRegionData_ctor_2.
-class TESRegionData_ctor_2_
+class TESRegionData
 {
 public:
-    TESRegionData_ctor_2_(const TESRegionData_ctor_2_& other) throw();
-    virtual ~TESRegionData_ctor_2_();
+    TESRegionData(const TESRegionData& other) throw();
+    virtual ~TESRegionData();
 
     static void* operator new(size_t size)
     {
@@ -208,23 +208,23 @@ public:
     char pad08[0x10 - 0x8];
 };
 
-class TESRegionDataObjects : public TESRegionData_ctor_2_
+class TESRegionDataObjects : public TESRegionData
 {
 public:
-    TESRegionDataObjects(const TESRegionDataObjects& other) throw() : TESRegionData_ctor_2_(other)
+    TESRegionDataObjects(const TESRegionDataObjects& other) throw() : TESRegionData(other)
     {
         objects = TESRegionObjectList_Copy(other.objects, 0);
         flag = other.flag;
     }
     virtual ~TESRegionDataObjects();
 
-    TESRegionData_ctor_2_* Copy() const;
+    TESRegionData* Copy() const;
 
     void* objects;      // 0x10
     uint8_t flag;       // 0x18
 };
 
-TESRegionData_ctor_2_* TESRegionDataObjects::Copy() const
+TESRegionData* TESRegionDataObjects::Copy() const
 {
     TESRegionDataObjects* copy = new TESRegionDataObjects(*this);
     return copy;
@@ -380,16 +380,16 @@ unsigned int TESRegionDataObjects_GetID(const TESRegionDataObjects*)
 
 // @f4 0x14028f690
 namespace ns_TESRegionDataObjects_GetObjectList {
-struct Object
+struct TESRegionDataObjects
 {
     uint8_t unk00[0x10];
-    uint64_t value; // 0x10
+    uint64_t pObjects; // 0x10
 };
 
 // Returns the 64-bit field at offset 0x10.
-uint64_t TESRegionDataObjects_GetObjectList(const Object* object)
+uint64_t TESRegionDataObjects_GetObjectList(const TESRegionDataObjects* object)
 {
-    return object->value;
+    return object->pObjects;
 }
 }   // namespace ns_TESRegionDataObjects_GetObjectList
 

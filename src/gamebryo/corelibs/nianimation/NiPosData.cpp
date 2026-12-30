@@ -10,7 +10,7 @@
 
 // @f4 0x141c2fba0
 namespace ns_NiPosData_LoadBinary {
-class StreamReader {
+class NiBinaryStream {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -19,16 +19,16 @@ public:
     virtual void Unk_04();
     virtual uint64_t Read(void* buffer, uint32_t size);
 
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-class Stream {
+class NiStream {
 public:
     uint64_t unk000[115];
-    StreamReader* reader;
+    NiBinaryStream* m_pkIstr;
 };
 
-typedef void* (*MakeFunc)(Stream*, uint32_t);
+typedef void* (*MakeFunc)(NiStream*, uint32_t);
 typedef void (*FillFunc)(void*, uint32_t, uint8_t);
 
 // Per value type: element size, construct and fill functions.
@@ -36,24 +36,24 @@ extern uint8_t NiAnimationKey_ms_keysizes_6;
 extern void* NiAnimationKey_ms_loaders_6;
 extern void* NiAnimationKey_ms_fillderived_6;
 
-void NiObject_LoadBinary(void* self, Stream* stream);
+void NiObject_LoadBinary(void* self, NiStream* stream);
 
-struct Value {
+struct NiPosData {
     uint64_t unk00, unk08, unk10, unk18;
     uint32_t unk20;
     uint8_t unk24;
 };
 
 // Takes over the data block.
-void NiPosData_ReplaceAnim(Value* value, void* data, int count, int type);
+void NiPosData_ReplaceAnim(NiPosData* value, void* data, int count, int type);
 
-static inline void ReadBytes(Stream* stream, void* buffer, uint32_t size)
+static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
 {
-    StreamReader* r = stream->reader;
-    r->unk08 += r->Read(buffer, size);
+    NiBinaryStream* r = stream->m_pkIstr;
+    r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
 }
 
-void NiPosData_LoadBinary(Value* self, Stream* stream)
+void NiPosData_LoadBinary(NiPosData* self, NiStream* stream)
 {
     int type;
     uint32_t count;
@@ -381,7 +381,7 @@ void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float
 // @f4 0x141c30010
 namespace ns_NiPosData_GetSequenceData {
 struct Object;
-struct Object2;
+struct NiPosData;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -393,13 +393,13 @@ struct Object
     int m8;
 };
 
-struct Object2
+struct NiPosData
 {
     uint8_t pad0[0x10];
-    int m10;
+    int m_uiNumKeys;
     uint8_t pad14[0x4];
-    void* m18;
-    int m20;
+    void* m_pkKeys;
+    int m_eType;
 };
 
 struct Object3
@@ -421,11 +421,11 @@ struct Object5
     int m8;
 };
 
-void NiObject_CreateDeepCopy(Object2*, Object**, float, void*);
+void NiObject_CreateDeepCopy(NiPosData*, Object**, float, void*);
 void NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*&, unsigned int&);
 void NiPosData_ReplaceAnim(Object4*, void*, unsigned int, int);
 
-void NiPosData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Object3* apArg4)
+void NiPosData_GetSequenceData(NiPosData* apArg1, float apArg2, float apArg3, Object3* apArg4)
 {
     Object* tmp;
     unsigned int tmp2;
@@ -437,15 +437,15 @@ void NiPosData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Obje
     {
         _InterlockedIncrement((long*)&value8->m8);
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->m_uiNumKeys != 0)
     {
-        int value2 = apArg1->m10;
-        void* value3 = apArg1->m18;
-        int value4 = apArg1->m20;
+        int value2 = apArg1->m_uiNumKeys;
+        void* value3 = apArg1->m_pkKeys;
+        int value4 = apArg1->m_eType;
         (&tmp3)[0] = 0;
         (&tmp2)[0] = 0;
         NiAnimationKey_CopySequence(1, value4, value3, value2, apArg2, apArg3, tmp3, tmp2);
-        NiPosData_ReplaceAnim(value8, tmp3, tmp2, apArg1->m20);
+        NiPosData_ReplaceAnim(value8, tmp3, tmp2, apArg1->m_eType);
     }
     if ((void*)apArg4->m0 != (void*)value8)
     {

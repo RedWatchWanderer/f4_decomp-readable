@@ -488,20 +488,20 @@ struct BGSProcedurePatrolExecState {
   char travelState[0x32];
   bool bStartFlight;
 };
-struct BGSProcessContextData {
-  Actor *pActor;
-  void *pPackage;
-  BGSPackageDataList *pPackageDataList;
+struct BGSProcessParams {
+  Actor *rProcessingActor;
+  void *pQuest;
+  BGSPackageDataList *PackageData;
   char processState[0x1c];
-  bool initPose;
+  bool bLoadIntoFurniture;
 };
 class BGSProcessContext {
 public:
-  BGSProcessContextData *pData;
+  BGSProcessParams *pData;
   BGSProcedurePatrolExecState *pExecState;
-  Actor &GetActor() const { return *pData->pActor; }
+  Actor &GetActor() const { return *pData->rProcessingActor; }
   BGSPackageDataList &GetPackageDataList() const {
-    return *pData->pPackageDataList;
+    return *pData->PackageData;
   }
 };
 struct IPackageData {
@@ -538,8 +538,8 @@ public:
 void BGSProcedurePatrol::InitActorAnimPose(BGSProcessContext &arContext) const
     throw() {
   BGSProcedurePatrolExecState *state = arContext.pExecState;
-  Actor *actor = arContext.pData->pActor;
-  if (!arContext.pData->initPose)
+  Actor *actor = arContext.pData->rProcessingActor;
+  if (!arContext.pData->bLoadIntoFurniture)
     return;
   if (!state->pPatrolData->QHasPatrolPoints())
     StartProcedure(arContext);
@@ -582,7 +582,7 @@ void BGSProcedurePatrol::InitActorAnimPose(BGSProcessContext &arContext) const
           state->pSitSleepState->InitSleep(&state->furniture);
         else
           state->pSitSleepState->InitSit(&state->furniture);
-        arContext.pData->pActor->UseFurniture(destination, marker);
+        arContext.pData->rProcessingActor->UseFurniture(destination, marker);
       }
     }
   }
@@ -597,17 +597,17 @@ struct Result
     uint8_t flags;
 };
 
-struct Worker
+struct Actor
 {
     uint8_t unk00[0x300];
-    uint64_t unk300;
+    uint64_t pCurrentProcess;
 };
 
-struct Inner
+struct BGSProcessParams
 {
-    Worker* worker;
+    Actor* rProcessingActor;
     uint8_t unk08[8];
-    void* selector;
+    void* PackageData;
 };
 
 struct Other
@@ -616,41 +616,41 @@ struct Other
     uint8_t flag79;
 };
 
-struct Context
+struct BGSProcessContext
 {
-    Inner* inner;
-    Other* other;
+    BGSProcessParams* rParams;
+    Other* rExecState;
 };
 
-struct Source
+struct BGSProcedurePatrol
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Parameters_ParametersA_pBuffer;
 };
 
 extern "C" Result* BGSProcedureBase_ParameterArray_GetParam_2(void* buffer, int type, void* selector);
-extern "C" int Actor_GetProcessLevel(Worker* worker);
-extern "C" void BGSProcedurePatrol_ProcessLow(Source* source, Context* context);
-extern "C" void BGSProcedurePatrol_ProcessHigh(Source* source, Context* context);
-extern "C" void BGSProcedurePatrol_ProcessStaticPath(Source* source, Context* context);
+extern "C" int Actor_GetProcessLevel(Actor* worker);
+extern "C" void BGSProcedurePatrol_ProcessLow(BGSProcedurePatrol* source, BGSProcessContext* context);
+extern "C" void BGSProcedurePatrol_ProcessHigh(BGSProcedurePatrol* source, BGSProcessContext* context);
+extern "C" void BGSProcedurePatrol_ProcessStaticPath(BGSProcedurePatrol* source, BGSProcessContext* context);
 
 // src: PC_PDB_2019 0x1406ec590
-void BGSProcedurePatrol_Process(Source* source, Context* context)
+void BGSProcedurePatrol_Process(BGSProcedurePatrol* source, BGSProcessContext* context)
 {
-    Inner* inner = context->inner;
-    void* selector = inner->selector;
-    Worker* worker = inner->worker;
+    BGSProcessParams* inner = context->rParams;
+    void* selector = inner->PackageData;
+    Actor* worker = inner->rProcessingActor;
 
-    Result* result = BGSProcedureBase_ParameterArray_GetParam_2(&source->unk08, 5, selector);
+    Result* result = BGSProcedureBase_ParameterArray_GetParam_2(&source->Parameters_ParametersA_pBuffer, 5, selector);
     uint8_t flag;
     if (result != 0)
         flag = (result->flags >> 1) & 1;
     else
         flag = 0;
 
-    Other* other = context->other;
+    Other* other = context->rExecState;
     if (flag == 0) {
-        if (worker->unk300 == 0)
+        if (worker->pCurrentProcess == 0)
             return;
         int kind = Actor_GetProcessLevel(worker);
         if (kind < 0)
@@ -1319,16 +1319,16 @@ inline ActorRace* GetRace(CheckedActor* actor) {
 
 extern float fAIPatrolMinSecondsAtNormalFurniture_uValue_str;
 
-struct ValueSource {
+struct BGSProcedurePatrol {
     uint64_t unk00;
-    ValueTable* tableStart;
+    ValueTable* Parameters_ParametersA_pBuffer;
 };
-inline ValueTable* Table(ValueSource* source) {
+inline ValueTable* Table(BGSProcedurePatrol* source) {
     return reinterpret_cast<ValueTable*>(reinterpret_cast<char*>(source) + 8);
 }
 
 // The actor's value: its own (clamped to 0), else the table entry for key, else a default for eligible actors.
-float BGSProcedurePatrol_GetWaitTimeForPatrolPoint(ValueSource* source, ValueKey* key, CheckedActor* actor) {
+float BGSProcedurePatrol_GetWaitTimeForPatrolPoint(BGSProcedurePatrol* source, ValueKey* key, CheckedActor* actor) {
     float result = 0.0f;
     if (actor) {
         const float* own = ExtraDataList_GetPatrolRefData(GetData(actor));
@@ -1351,38 +1351,38 @@ float BGSProcedurePatrol_GetWaitTimeForPatrolPoint(ValueSource* source, ValueKey
 
 // @f4 0x1406f0260
 namespace ns_BGSProcedurePatrolExecState_dtor {
-struct Object;
-struct Type1_70;
-class Type2_68;
+struct BGSProcedurePatrolExecState;
+struct BSActorPathingMessageQueue;
+class PathingRequest;
 class Type3_60;
-struct Type4_58;
+struct BSPathingSolution;
 class Type5_50;
 class Type6_48;
 
-struct Member28_Object
+struct BGSPackageDataRef
 {
 	char data[0x20];
 };
 
-struct Object
+struct BGSProcedurePatrolExecState
 {
 	void** pVtable;
 	char pad08[0x20];
-	Member28_Object k28;
-	Type6_48* p48;
-	Type5_50* p50;
-	Type4_58* p58;
-	Type3_60* p60;
-	Type2_68* p68;
-	Type1_70* p70;
+	BGSPackageDataRef FurnTarget;
+	Type6_48* spPathRequest;
+	Type5_50* spNextPathRequest;
+	BSPathingSolution* spNextPath;
+	Type3_60* spToOneAheadMarkerPathRequest;
+	PathingRequest* spOneToTwoAheadMarkerPathRequest;
+	BSActorPathingMessageQueue* spBuildingNextPathQueue;
 };
 
-struct Type1_70
+struct BSActorPathingMessageQueue
 {
 	volatile long u0;
 };
 
-class Type2_68
+class PathingRequest
 {
 
 public:
@@ -1398,7 +1398,7 @@ public:
 	volatile long u8;
 };
 
-struct Type4_58
+struct BSPathingSolution
 {
 	volatile long u0;
 };
@@ -1424,16 +1424,16 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BGSProcedurePatrolExecState_vftable[];
 extern void* IProcedureTreeExecState_vftable[];
 void BGSProcedurePatrolExecState_RecycleChildren();
-void BSActorPathingMessageQueue_scalar_deleting_dtor(Type1_70*, unsigned int);
-void BSPathingSolution_dtor(Type4_58*);
+void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue*, unsigned int);
+void BSPathingSolution_dtor(BSPathingSolution*);
 void MemoryManager_UpdateInitState(void*, void*);
 void BGSPackageDataPointerTemplate_dtor_IAITarget(void*);
 
-void BGSProcedurePatrolExecState_dtor(Object* apThis)
+void BGSProcedurePatrolExecState_dtor(BGSProcedurePatrolExecState* apThis)
 {
 	apThis->pVtable = BGSProcedurePatrolExecState_vftable;
 	BGSProcedurePatrolExecState_RecycleChildren();
-	Type1_70* p702 = apThis->p70;
+	BSActorPathingMessageQueue* p702 = apThis->spBuildingNextPathQueue;
 	if (p702)
 	{
 	if (!_InterlockedDecrement(&p702->u0))
@@ -1441,7 +1441,7 @@ void BGSProcedurePatrolExecState_dtor(Object* apThis)
 	BSActorPathingMessageQueue_scalar_deleting_dtor(p702, 1);
 	}
 	}
-	Type2_68* p682 = apThis->p68;
+	PathingRequest* p682 = apThis->spOneToTwoAheadMarkerPathRequest;
 	if (p682)
 	{
 	if (!_InterlockedDecrement(&p682->u8))
@@ -1449,7 +1449,7 @@ void BGSProcedurePatrolExecState_dtor(Object* apThis)
 	p682->V0(1);
 	}
 	}
-	Type3_60* p602 = apThis->p60;
+	Type3_60* p602 = apThis->spToOneAheadMarkerPathRequest;
 	if (p602)
 	{
 	if (!_InterlockedDecrement(&p602->u8))
@@ -1457,7 +1457,7 @@ void BGSProcedurePatrolExecState_dtor(Object* apThis)
 	p602->V0(1);
 	}
 	}
-	Type4_58* p582 = apThis->p58;
+	BSPathingSolution* p582 = apThis->spNextPath;
 	if (p582)
 	{
 	if (!_InterlockedDecrement(&p582->u0))
@@ -1470,7 +1470,7 @@ void BGSProcedurePatrolExecState_dtor(Object* apThis)
 	MemoryManager_Instance_cbuffer.Deallocate(p582, false);
 	}
 	}
-	Type5_50* p502 = apThis->p50;
+	Type5_50* p502 = apThis->spNextPathRequest;
 	if (p502)
 	{
 	if (!_InterlockedDecrement(&p502->u8))
@@ -1478,7 +1478,7 @@ void BGSProcedurePatrolExecState_dtor(Object* apThis)
 	p502->V0(1);
 	}
 	}
-	Type6_48* p482 = apThis->p48;
+	Type6_48* p482 = apThis->spPathRequest;
 	if (p482)
 	{
 	if (!_InterlockedDecrement(&p482->u8))
@@ -1486,7 +1486,7 @@ void BGSProcedurePatrolExecState_dtor(Object* apThis)
 	p482->V0(1);
 	}
 	}
-	BGSPackageDataPointerTemplate_dtor_IAITarget(&apThis->k28);
+	BGSPackageDataPointerTemplate_dtor_IAITarget(&apThis->FurnTarget);
 	apThis->pVtable = IProcedureTreeExecState_vftable;
 }
 }   // namespace ns_BGSProcedurePatrolExecState_dtor
@@ -1734,12 +1734,12 @@ void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFo
 namespace ns_BGSProcedurePatrolExecState_InitLoadGame {
 struct Handle { uint32_t value; };
 
-struct LocalBuffer {
-    uint64_t unk00;
-    uint64_t unk08;
+struct ActorPackageLoadFormBuffer {
+    uint64_t pBuffer;
+    uint64_t pPackage;
 };
 
-struct Handler {
+struct PatrolActorPackageData {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1747,7 +1747,7 @@ struct Handler {
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38(LocalBuffer* buffer);
+    virtual void unk38(ActorPackageLoadFormBuffer* buffer);
     struct Handle* PatrolActorPackageData_GetCurrentReference(struct Handle* out);
 };
 
@@ -1770,7 +1770,7 @@ struct NiPointer {
     NiPointer() : ptr(0) {}
 };
 
-struct Link {
+struct BGSProcedureSitSleepExecState {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1782,39 +1782,39 @@ struct Link {
 struct Match {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(Link* link);
+    virtual void unk10(BGSProcedureSitSleepExecState* link);
 };
 
-struct Task {
+struct BGSProcedurePatrolExecState {
     uint64_t unk00;
     uint64_t unk08;
-    Handler* handler;
-    uint64_t unk18;
-    Link* link;
+    PatrolActorPackageData* handler;
+    uint64_t pUseIdleMarkerExecState;
+    BGSProcedureSitSleepExecState* pSitSleepExecState;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    void* controller;
+    void* FurnTarget_Pointer;
 };
 
-void ActorPackageLoadFormBuffer_ctor_TESPackage(LocalBuffer* buffer, void* arg, bool flag);
+void ActorPackageLoadFormBuffer_ctor_TESPackage(ActorPackageLoadFormBuffer* buffer, void* arg, bool flag);
 
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const Handle& handle, NiPointer& out);
 bool TESObjectREFR_IsFurniture(Result* result);
 void PackageTarget_SetTargType(void* controller, int value);
 void PackageTarget_SetTargReference_BSPointerHandle(void* controller, const Handle& value);
-void BGSProcedureSitSleepExecState_SetExternalTarget(Link* link, uint64_t* field);
+void BGSProcedureSitSleepExecState_SetExternalTarget(BGSProcedureSitSleepExecState* link, uint64_t* field);
 void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* manager, void* key);
 
-void BGSProcedurePatrolExecState_InitLoadGame(Task* task, void* arg)
+void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task, void* arg)
 {
-    LocalBuffer buffer;
+    ActorPackageLoadFormBuffer buffer;
     ActorPackageLoadFormBuffer_ctor_TESPackage(&buffer, arg, false);
     task->handler->unk38(&buffer);
 
-    if (task->link != 0)
+    if (task->pSitSleepExecState != 0)
     {
 
         Handle first;
@@ -1825,15 +1825,15 @@ void BGSProcedurePatrolExecState_InitLoadGame(Task* task, void* arg)
 
         if (held.ptr != 0 && TESObjectREFR_IsFurniture(held.ptr))
         {
-            void* controller = task->controller;
+            void* controller = task->FurnTarget_Pointer;
             PackageTarget_SetTargType(controller, 0);
             Handle second;
             PackageTarget_SetTargReference_BSPointerHandle(controller, *task->handler->PatrolActorPackageData_GetCurrentReference(&second));
-            BGSProcedureSitSleepExecState_SetExternalTarget(task->link, &task->unk28);
+            BGSProcedureSitSleepExecState_SetExternalTarget(task->pSitSleepExecState, &task->unk28);
         }
         else
         {
-            Link* link = task->link;
+            BGSProcedureSitSleepExecState* link = task->pSitSleepExecState;
             if (link != 0)
             {
                 void* key = link->unk28();
@@ -1842,7 +1842,7 @@ void BGSProcedurePatrolExecState_InitLoadGame(Task* task, void* arg)
                 if (match != 0)
                     ((Match*)match)->unk10(link);
             }
-            task->link = 0;
+            task->pSitSleepExecState = 0;
         }
 
         if (held.ptr != 0)
@@ -2183,11 +2183,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -2196,7 +2196,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2295,9 +2295,9 @@ namespace ns_BGSProcedurePatrol_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -2323,7 +2323,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -2875,12 +2875,12 @@ uint64_t GetPtr_PathingRequest(const Object* object)
 
 // @f4 0x1406f1fe0
 namespace ns_PatrolRefData_GetTimeAtRef {
-struct UnkObject {
-    float unk00;
+struct PatrolRefData {
+    float fTimeAtRef;
 };
 
-float PatrolRefData_GetTimeAtRef(UnkObject* self) {
-    return self->unk00;
+float PatrolRefData_GetTimeAtRef(PatrolRefData* self) {
+    return self->fTimeAtRef;
 }
 }   // namespace ns_PatrolRefData_GetTimeAtRef
 
@@ -2960,42 +2960,42 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedurePatrolParamTypes
 
 // @f4 0x1406f2090
 namespace ns_BGSProcessContext_QLoadIntoFurniture {
-struct Inner {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
+struct BGSProcessParams {
+    void* rProcessingActor;
+    void* pQuest;
+    void* PackageData;
+    void* rActorPackage;
+    void* rVisitor;
     void* unk28;
     uint32_t unk30;
-    uint8_t value;
+    uint8_t bLoadIntoFurniture;
 };
 
-struct Outer {
-    Inner* inner;
+struct BGSProcessContext {
+    BGSProcessParams* rParams;
 };
 
-uint8_t BGSProcessContext_QLoadIntoFurniture(const Outer* self)
+uint8_t BGSProcessContext_QLoadIntoFurniture(const BGSProcessContext* self)
 {
-    return self->inner->value;
+    return self->rParams->bLoadIntoFurniture;
 }
 }   // namespace ns_BGSProcessContext_QLoadIntoFurniture
 
 // @f4 0x1406f20a0
 namespace ns_BGSProcessParams_QLoadIntoFurniture {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+struct BGSProcessParams {
+    uint64_t rProcessingActor;
+    uint64_t pQuest;
+    uint64_t PackageData;
+    uint64_t rActorPackage;
+    uint64_t rVisitor;
     uint64_t unk28;
     uint32_t unk30;
-    uint8_t unk34;
+    uint8_t bLoadIntoFurniture;
 };
 
-unsigned int BGSProcessParams_QLoadIntoFurniture(UnkObject* self) {
-    return self->unk34;
+unsigned int BGSProcessParams_QLoadIntoFurniture(BGSProcessParams* self) {
+    return self->bLoadIntoFurniture;
 }
 }   // namespace ns_BGSProcessParams_QLoadIntoFurniture
 
@@ -3095,20 +3095,20 @@ char *BGSProcessContext_SetProcedureControlsSpeedAtPathEnd(PointerAtStart *objec
 
 // @f4 0x1406f2110
 namespace ns_BGSProcessParams_SetProcedureControlsSpeedAtPathEnd {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+struct BGSProcessParams {
+    uint64_t rProcessingActor;
+    uint64_t pQuest;
+    uint64_t PackageData;
+    uint64_t rActorPackage;
+    uint64_t rVisitor;
     uint64_t unk28;
     uint16_t unk30;
-    uint8_t unk32;
-    uint8_t unk33;
+    uint8_t bContinueProcessing;
+    uint8_t bProcedureControlsSpeedAtPathEnd;
 };
 
-void BGSProcessParams_SetProcedureControlsSpeedAtPathEnd(UnkObject* self) {
-    self->unk33 = 1;
+void BGSProcessParams_SetProcedureControlsSpeedAtPathEnd(BGSProcessParams* self) {
+    self->bProcedureControlsSpeedAtPathEnd = 1;
 }
 }   // namespace ns_BGSProcessParams_SetProcedureControlsSpeedAtPathEnd
 

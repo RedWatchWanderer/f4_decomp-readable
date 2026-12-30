@@ -3,22 +3,22 @@
 #include <float.h>
 
 // @f4 0x14253b780
-struct PathVector {
+struct NiPoint3 {
     float x, y, z;
-    PathVector() {}
-    PathVector(float x, float y, float z) : x(x), y(y), z(z) {}
-    PathVector(const PathVector& v) : x(v.x), y(v.y), z(v.z) {}
-    PathVector operator-(const PathVector& v) const { return PathVector(x-v.x, y-v.y, z-v.z); }
-    PathVector operator+(const PathVector& v) const { return PathVector(x+v.x, y+v.y, z+v.z); }
+    NiPoint3() {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+    NiPoint3(const NiPoint3& v) : x(v.x), y(v.y), z(v.z) {}
+    NiPoint3 operator-(const NiPoint3& v) const { return NiPoint3(x-v.x, y-v.y, z-v.z); }
+    NiPoint3 operator+(const NiPoint3& v) const { return NiPoint3(x+v.x, y+v.y, z+v.z); }
     float squaredLength() const { return y*y + x*x + z*z; }
-    float dot(const PathVector& v) const { return x*v.x + y*v.y + z*v.z; }
+    float dot(const NiPoint3& v) const { return x*v.x + y*v.y + z*v.z; }
 };
 struct MovingObstacle {
-    PathVector position;
+    NiPoint3 position;
     float radius;
-    PathVector velocity;
+    NiPoint3 velocity;
     void VelocityObstacle_ObstacleMovingSphere_dtor();
-    bool VelocityObstacle_ObstacleMovingSphere_CheckVelocity(const PathVector&, const PathVector&, float&, float&) const;
+    bool VelocityObstacle_ObstacleMovingSphere_CheckVelocity(const NiPoint3&, const NiPoint3&, float&, float&) const;
 };
 struct ObstaclePage {
     MovingObstacle obstacles[32];
@@ -55,8 +55,8 @@ struct ObstacleList {
     }
 };
 extern float fMinMoveSpeedSqrS_MovementPlannerArbiter;
-bool MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(const ObstacleList& obstacles, const PathVector& position,
-                   const PathVector& velocity, bool movingOnly, float& time) {
+bool MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(const ObstacleList& obstacles, const NiPoint3& position,
+                   const NiPoint3& velocity, bool movingOnly, float& time) {
     float earliest = FLT_MAX;
     bool clear = true;
     for (ObstacleIterator it = obstacles.begin(), end = obstacles.end(); it.item != end.item; it.advance()) {

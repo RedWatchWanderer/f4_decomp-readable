@@ -233,26 +233,26 @@ bool Checker::TES_IsCellLoaded(Item* item, bool flag)
 namespace ns_TES_MoveInteriorCellToBufferPosition {
 extern uint32_t iInteriorBufferSize_uValue_str;
 
-struct SlotTable
+struct TES
 {
     uint8_t unk00[0x60];
-    void** slots;
+    void** pInteriorBuffer;
 };
 
-void TES_MoveInteriorCellToBufferPosition(SlotTable* table, void* value, uint32_t index)
+void TES_MoveInteriorCellToBufferPosition(TES* table, void* value, uint32_t index)
 {
     uint32_t count = iInteriorBufferSize_uValue_str;
     if (index >= count)
         return;
 
-    if (table->slots[index] == value)
+    if (table->pInteriorBuffer[index] == value)
         return;
 
     for (uint32_t i = 0; i < count; ++i) {
-        if (table->slots[i] == value) {
+        if (table->pInteriorBuffer[i] == value) {
             if (i != index) {
-                table->slots[i] = table->slots[index];
-                table->slots[index] = value;
+                table->pInteriorBuffer[i] = table->pInteriorBuffer[index];
+                table->pInteriorBuffer[index] = value;
             }
             break;
         }
@@ -313,25 +313,25 @@ void TES::GetLoadedAreaRect(tagRECT& aOutRect, float afOffsetInside)
 
 // @f4 0x1400f74c0
 namespace ns_TES_LineIntersectsLoadedCells {
-struct Vec2 { float x; float y; };
-struct Rect { int a; int b; int c; int d; };
+struct NiPoint3 { float x; float y; };
+struct tagRECT { int a; int b; int c; int d; };
 struct Flag { char pad[0x58]; void* active; };
-struct Obj { char pad0[0x48]; int cellX; int cellY; char pad1[0x88]; void* extra; };
+struct TES { char pad0[0x48]; int cellX; int cellY; char pad1[0x88]; void* extra; };
 
 extern Flag* tes_2;
 extern int uGridsToLoad_uValue_str;
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-bool TES_LineVsRect(Rect* r, void* a, void* b, Vec2* pos);
+bool TES_LineVsRect(tagRECT* r, void* a, void* b, NiPoint3* pos);
 void* TESDataHandler_GetCellFromWorldCoord(void* world, float x, float y, void* extra, uint8_t flag);
 
-void* TES_LineIntersectsLoadedCells(Obj* self, void* a, void* b, Vec2* pos, float margin)
+void* TES_LineIntersectsLoadedCells(TES* self, void* a, void* b, NiPoint3* pos, float margin)
 {
     if (tes_2->active)
         return 0;
     int m = (int)margin;
     int half = (unsigned)uGridsToLoad_uValue_str >> 1;
-    Rect r;
+    tagRECT r;
     r.a = ((self->cellX - half) << 12) + m;
     r.d = ((self->cellY - half) << 12) + m;
     r.c = ((half + 1 + self->cellX) << 12) - m;
@@ -345,14 +345,14 @@ void* TES_LineIntersectsLoadedCells(Obj* self, void* a, void* b, Vec2* pos, floa
 
 // @f4 0x1400f7a80
 namespace ns_TES_GetWorldSpace {
-struct Object {
+struct TES {
     uint8_t pad0[0xd8];
-    void* field;
+    void* pWorldSpace;
 };
 
-void* TES_GetWorldSpace(Object* obj)
+void* TES_GetWorldSpace(TES* obj)
 {
-    return obj->field;
+    return obj->pWorldSpace;
 }
 }   // namespace ns_TES_GetWorldSpace
 
@@ -577,7 +577,7 @@ extern "C" void* BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_vfta
 
 typedef void (*FUN_VTABLE_DTOR)(void*, int);
 
-struct RefCounted {
+struct TESQueuedHandles {
     void** vtable;
     uint32_t unk08;
     uint32_t unk0c;
@@ -594,17 +594,17 @@ struct RefCounted {
 
 struct Object {
     void** vtable;
-    RefCounted* ptr;
+    TESQueuedHandles* ptr;
 };
 
 extern "C" void BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_dtor(Object* self)
 {
     self->vtable = &BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_vftable;
-    RefCounted* p = self->ptr;
+    TESQueuedHandles* p = self->ptr;
     if (p != nullptr) {
         QueuedFile_QueueMe(p);
     }
-    RefCounted* q = self->ptr;
+    TESQueuedHandles* q = self->ptr;
     if (q != nullptr) {
         if (_InterlockedDecrement(&q->refCount) == 0) {
             FUN_VTABLE_DTOR dtor = reinterpret_cast<FUN_VTABLE_DTOR>(q->vtable[0]);
@@ -646,10 +646,10 @@ extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* state);
 
 // A reference-counted object whose second virtual slot releases it.  src: reasoned name
-struct RefCounted {
+struct ImageSpaceModifierInstance {
     virtual void slot0();
     virtual void DeleteThis();   // +0x08
-    int32_t refCount;            // +0x08
+    int32_t m_uiRefCount;            // +0x08
 };
 
 // A node of the intrusive list.  src: reasoned name
@@ -660,7 +660,7 @@ struct Node {
 
 // The owner destroyed here.  src: reasoned name
 struct Owner {
-    RefCounted* object;   // +0x00
+    ImageSpaceModifierInstance* object;   // +0x00
     Node* head;           // +0x08
 };
 
@@ -689,15 +689,15 @@ void BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor(Owner* self)
     }
 
     if (self->object != NULL) {
-        RefCounted* object = self->object;
+        ImageSpaceModifierInstance* object = self->object;
         self->object = NULL;
-        long count = _InterlockedDecrement((long*)&object->refCount);
+        long count = _InterlockedDecrement((long*)&object->m_uiRefCount);
         if (count == 0)
             object->DeleteThis();
     }
 
-    RefCounted* remaining = self->object;
-    if (remaining != NULL && _InterlockedDecrement((long*)&remaining->refCount) == 0)
+    ImageSpaceModifierInstance* remaining = self->object;
+    if (remaining != NULL && _InterlockedDecrement((long*)&remaining->m_uiRefCount) == 0)
         remaining->DeleteThis();
 }
 }   // namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor
@@ -1075,7 +1075,7 @@ RefPointer::~RefPointer()
 
 // @f4 0x140106700
 namespace ns_NiPointer_LoadedAreaBound_dtor {
-struct Ref { virtual void slot0();virtual void DeleteThis();long count; }; struct Handle { Ref* object;void NiPointer_LoadedAreaBound_dtor(); };void Handle::NiPointer_LoadedAreaBound_dtor(){ Ref* current=object; if(current && _InterlockedDecrement(&current->count)==0) current->DeleteThis(); }
+struct LoadedAreaBound { virtual void slot0();virtual void DeleteThis();long count; }; struct Handle { LoadedAreaBound* object;void NiPointer_LoadedAreaBound_dtor(); };void Handle::NiPointer_LoadedAreaBound_dtor(){ LoadedAreaBound* current=object; if(current && _InterlockedDecrement(&current->count)==0) current->DeleteThis(); }
 }   // namespace ns_NiPointer_LoadedAreaBound_dtor
 
 // @f4 0x140106720
@@ -1150,11 +1150,11 @@ void SettingT_INIPrefSettingCollection_dtor(Object* apThis)
 
 // @f4 0x1401067e0
 namespace ns_GatherQueuedRefFunctor_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct GatherQueuedRefFunctor : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(GatherQueuedRefFunctor* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void GatherQueuedRefFunctor_dtor(Arr* self)
+void GatherQueuedRefFunctor_dtor(GatherQueuedRefFunctor* self)
 {
     if (self->data) {
         self->Deallocate();

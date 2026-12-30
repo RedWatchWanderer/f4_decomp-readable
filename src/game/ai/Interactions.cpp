@@ -60,10 +60,10 @@ bool Interactions_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140e93910
 namespace ns_MountInteraction_ctor_Interactions {
-struct Object;
+struct MountInteraction;
 struct Object2;
 
-struct Object
+struct MountInteraction
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -89,7 +89,7 @@ void BSTArrayBase_ctor(void*);
 void BSTArrayBase_InitialReserve(void*, void*, int, int);
 void BSTArrayHeapAllocator_ctor(void*);
 
-void* MountInteraction_ctor_Interactions(Object* apArg1)
+void* MountInteraction_ctor_Interactions(MountInteraction* apArg1)
 {
     StackObj20 tmp;
     RefrInteraction_ctor(apArg1);
@@ -471,10 +471,10 @@ struct PackedReference
     }
 };
 
-struct SceneObject
+struct Actor
 {
     void* vtable;
-    void* owner;
+    void* SourceFiles;
     void* baseObject;
     void* state;
     PackedReference reference;
@@ -482,7 +482,7 @@ struct SceneObject
 
 struct ScenePointer
 {
-    SceneObject* object;
+    Actor* object;
 
     ScenePointer() : object(0) {}
     bool IsPresent() const { return object ? true : false; }
@@ -494,34 +494,34 @@ struct ScenePointer
     }
 };
 
-struct Request;
+struct MountInteraction;
 struct RequestPointer
 {
-    Request* request;
-    explicit RequestPointer(Request* value);
+    MountInteraction* request;
+    explicit RequestPointer(MountInteraction* value);
     void Release(unsigned flags);
 };
 
-struct Request
+struct MountInteraction
 {
     virtual void Destroy(unsigned flags);
-    long references;
+    long uiRefCount;
     uint32_t state;
     void* subject;
 
     unsigned MountInteraction_SyncImpl();
 };
 
-RequestPointer::RequestPointer(Request* value) : request(value)
+RequestPointer::RequestPointer(MountInteraction* value) : request(value)
 {
     if (request)
-        _InterlockedIncrement(&request->references);
+        _InterlockedIncrement(&request->uiRefCount);
 }
 
 void RequestPointer::Release(unsigned flags)
 {
-    Request* value = request;
-    if (value && _InterlockedDecrement(&value->references) == 0)
+    MountInteraction* value = request;
+    if (value && _InterlockedDecrement(&value->uiRefCount) == 0)
         value->Destroy(flags);
 }
 
@@ -529,13 +529,13 @@ struct RequestQueue;
 extern RequestQueue* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void** subject, ScenePointer* output);
-bool RefrInteraction_GetTargetAsActor(Request* request, ScenePointer* output);
-bool RefrInteraction_GetTargetHas3D(Request* request);
+bool RefrInteraction_GetTargetAsActor(MountInteraction* request, ScenePointer* output);
+bool RefrInteraction_GetTargetHas3D(MountInteraction* request);
 void ProcessLists_AddToSyncQueue(RequestQueue* queue, RequestPointer* request);
-unsigned MountInteraction_SyncWithMount(Request* request, const ScenePointer* subject, const ScenePointer* target);
+unsigned MountInteraction_SyncWithMount(MountInteraction* request, const ScenePointer* subject, const ScenePointer* target);
 
 // src: PC_PDB_2019 0x140e93ea0
-unsigned Request::MountInteraction_SyncImpl()
+unsigned MountInteraction::MountInteraction_SyncImpl()
 {
     unsigned result = 2;
     ScenePointer subjectReference;
@@ -1306,7 +1306,7 @@ struct Inner {
     void BSTArray_dtor_Interactions();
 };
 
-struct Object {
+struct MountInteraction {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -1317,7 +1317,7 @@ struct Object {
     void MountInteraction_dtor();
 };
 
-void Object::MountInteraction_dtor()
+void MountInteraction::MountInteraction_dtor()
 {
     part.BSTArray_dtor_Interactions();
     RefrInteraction_dtor();

@@ -68,16 +68,16 @@ public:
 
 
 
-struct DeltaState_MovementPostUpdateArbiter_StateData_ctor
+struct StateData
 {
-    DeltaState_MovementPostUpdateArbiter_StateData_ctor() throw();
+    StateData() throw();
 
     char pad00[0x60];
 };
 
-struct Vec3
+struct NiPoint3
 {
-    Vec3() throw() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
+    NiPoint3() throw() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
     float x, y, z;
 };
 
@@ -88,8 +88,8 @@ public:
     virtual void Dummy4();
 
     char pad28[0x30 - 0x28];
-    DeltaState_MovementPostUpdateArbiter_StateData_ctor deltas;    // 0x30
-    Vec3 vec;                 // 0x90
+    StateData deltas;    // 0x30
+    NiPoint3 vec;                 // 0x90
     uint8_t flag;                       // 0x9c
     char pad9d[3];
     uint64_t extra;                     // 0xa0
@@ -242,19 +242,19 @@ class MovementPostUpdateArbiter;
 extern const void* IMovementQueryDeltas_TypeString;  // an interface id
 extern const void* IMovementDeltaStore_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Find(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementPostUpdateArbiter's vtable); the function's name is not known. Keeps the registry at +0xA0 and asks it
 // for its two interfaces, stored at +0x18 and +0x20.
-void MovementPostUpdateArbiter_RegisterWithController(MovementPostUpdateArbiter* object, Registry* registry)
+void MovementPostUpdateArbiter_RegisterWithController(MovementPostUpdateArbiter* object, IMovementControllerRegisterInterface* registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<Registry**>(bytes + 0xA0) = registry;
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xA0) = registry;
     registry->Find(&IMovementQueryDeltas_TypeString, bytes + 0x18);
-    (*reinterpret_cast<Registry**>(bytes + 0xA0))->Find(&IMovementDeltaStore_TypeString, bytes + 0x20);
+    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xA0))->Find(&IMovementDeltaStore_TypeString, bytes + 0x20);
 }
 }   // namespace ns_MovementPostUpdateArbiter_RegisterWithController
 
@@ -289,7 +289,7 @@ void MovementPostUpdateArbiter_UnregisterWithController(MovementPostUpdateArbite
 // @f4 0x142539530
 namespace ns_MovementPostUpdateArbiter_Init {
 // Polymorphic helper held by the arbiter; the two calls below are virtual slots 3 and 4.
-struct PostUpdateHelper {
+struct IMovementState {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void slot2() = 0;
@@ -299,7 +299,7 @@ struct PostUpdateHelper {
 
 struct MovementPostUpdateArbiter {
     char reserved0[0x10];
-    PostUpdateHelper* helper;
+    IMovementState* helper;
     char reserved1[0x58];
     char collected[0xC];
     char finished[0x4];
@@ -313,41 +313,41 @@ void MovementPostUpdateArbiter_Init(MovementPostUpdateArbiter* self) {
 
 // @f4 0x142539570
 namespace ns_MovementPostUpdateArbiter_UpdateSmallDelta {
-struct Object;
-struct Object2;
-struct Object3;
+struct MovementPostUpdateArbiter;
+struct MovementUpdateDataSmallDelta;
+struct IMovementState;
 
-struct Object
+struct MovementPostUpdateArbiter
 {
     uint8_t pad0[0x10];
-    Object3* m10; // +0x10
+    IMovementState* pMovementState; // +0x10
     uint8_t pad18[0x18];
     __m128 m30; // +0x30
     __m128 m40; // +0x40
-    int m50; // +0x50
+    int State_LastOutputData_fMovementSpeed; // +0x50
     uint8_t pad54[0xc];
-    int m60; // +0x60
+    int State_LastOutputData_fTimeDelta; // +0x60
     uint8_t pad64[0xc];
     unsigned char m70; // +0x70
     uint8_t pad71[0xb];
     unsigned char m7c; // +0x7c
     uint8_t pad7d[0xb];
-    int m88; // +0x88
+    int State_fLastFrameDelta; // +0x88
     uint8_t pad8c[0x10];
-    unsigned char m9c; // +0x9c
+    unsigned char bLastDeltaRequestedStored; // +0x9c
 };
 
-struct Object2
+struct MovementUpdateDataSmallDelta
 {
     uint8_t pad0[0xf0];
     __m128 mf0; // +0xf0
     __m128 m100; // +0x100
-    int m110; // +0x110
+    int HandlerOutputData_fMovementSpeed; // +0x110
     uint8_t pad114[0xc];
-    int m120; // +0x120
+    int HandlerOutputData_fTimeDelta; // +0x120
 };
 
-struct Object3
+struct IMovementState
 {
     virtual void vf0();
     virtual void vf1();
@@ -356,16 +356,16 @@ struct Object3
     virtual void vf4(void*);
 };
 
-void MovementPostUpdateArbiter_UpdateSmallDelta(Object* apArg1, Object2* apArg2)
+void MovementPostUpdateArbiter_UpdateSmallDelta(MovementPostUpdateArbiter* apArg1, MovementUpdateDataSmallDelta* apArg2)
 {
-    apArg1->m9c = 0;
+    apArg1->bLastDeltaRequestedStored = 0;
     _mm_store_ps((float*)&apArg1->m30, _mm_load_ps((const float*)&apArg2->mf0));
     _mm_store_ps((float*)&apArg1->m40, _mm_load_ps((const float*)&apArg2->m100));
-    apArg1->m50 = apArg2->m110;
-    apArg1->m60 = apArg2->m120;
-    apArg1->m10->vf3(&apArg1->m70);
-    apArg1->m10->vf4(&apArg1->m7c);
-    apArg1->m88 = apArg2->m120;
+    apArg1->State_LastOutputData_fMovementSpeed = apArg2->HandlerOutputData_fMovementSpeed;
+    apArg1->State_LastOutputData_fTimeDelta = apArg2->HandlerOutputData_fTimeDelta;
+    apArg1->pMovementState->vf3(&apArg1->m70);
+    apArg1->pMovementState->vf4(&apArg1->m7c);
+    apArg1->State_fLastFrameDelta = apArg2->HandlerOutputData_fTimeDelta;
 }
 }   // namespace ns_MovementPostUpdateArbiter_UpdateSmallDelta
 
@@ -385,7 +385,7 @@ struct Point3
     }
 };
 
-struct MovementSource
+struct IMovementState
 {
     virtual void ReservedSlot0();
     virtual void ReservedSlot1();
@@ -400,7 +400,7 @@ struct MovementPostUpdateArbiter
 {
     void* dispatch;
     void* owner;
-    MovementSource* source;
+    IMovementState* source;
     std::aligned_storage<0x18, 8>::type arbitrationState;
     Point3 pendingPosition;
     float pendingPositionWeight;
@@ -434,37 +434,37 @@ void MovementPostUpdateArbiter::UpdateLargeDelta(const uint32_t& id)
 
 // @f4 0x1425396a0
 namespace ns_MovementPostUpdateArbiter_SaveGame {
-struct Object;
-class Arg1;
+struct MovementPostUpdateArbiter;
+class BSPathingStreamWrite;
 
-struct Object
+struct MovementPostUpdateArbiter
 {
 	char pad00[0x30];
-	float f30;
-	float f34;
-	float f38;
+	float State_LastOutputData_MovementRotation_x;
+	float State_LastOutputData_MovementRotation_y;
+	float State_LastOutputData_MovementRotation_z;
 	char pad3c[0x4];
-	float f40;
-	float f44;
-	float f48;
+	float State_LastOutputData_RotationSpeed_x;
+	float State_LastOutputData_RotationSpeed_y;
+	float State_LastOutputData_RotationSpeed_z;
 	char pad4c[0x4];
-	float f50;
+	float State_LastOutputData_fMovementSpeed;
 	char pad54[0x1c];
-	float f70;
-	float f74;
-	float f78;
-	float f7c;
-	float f80;
-	float f84;
-	float f88;
+	float State_LastLocation_x;
+	float State_LastLocation_y;
+	float State_LastLocation_z;
+	float State_LastOrientation_x;
+	float State_LastOrientation_y;
+	float State_LastOrientation_z;
+	float State_fLastFrameDelta;
 	char pad8c[0x4];
-	float f90;
-	float f94;
-	float f98;
-	unsigned char u9c;
+	float LastDeltaRequested_x;
+	float LastDeltaRequested_y;
+	float LastDeltaRequested_z;
+	unsigned char bLastDeltaRequestedStored;
 };
 
-class Arg1
+class BSPathingStreamWrite
 {
 
 public:
@@ -481,30 +481,30 @@ public:
 	virtual unsigned __int64 V10(unsigned int);
 };
 
-void MovementPostUpdateArbiter_SaveGame(Object* apThis, Arg1* apArg1)
+void MovementPostUpdateArbiter_SaveGame(MovementPostUpdateArbiter* apThis, BSPathingStreamWrite* apArg1)
 {
-	apArg1->V1(apThis->f30);
-	apArg1->V1(apThis->f34);
-	apArg1->V1(apThis->f38);
-	apArg1->V1(apThis->f50);
-	apArg1->V1(apThis->f40);
-	apArg1->V1(apThis->f44);
-	apArg1->V1(apThis->f48);
-	apArg1->V1(apThis->f70);
-	apArg1->V1(apThis->f74);
-	apArg1->V1(apThis->f78);
-	apArg1->V1(apThis->f7c);
-	apArg1->V1(apThis->f80);
-	apArg1->V1(apThis->f84);
-	apArg1->V1(apThis->f88);
-	unsigned __int64 u9c2 = apArg1->V10(apThis->u9c);
+	apArg1->V1(apThis->State_LastOutputData_MovementRotation_x);
+	apArg1->V1(apThis->State_LastOutputData_MovementRotation_y);
+	apArg1->V1(apThis->State_LastOutputData_MovementRotation_z);
+	apArg1->V1(apThis->State_LastOutputData_fMovementSpeed);
+	apArg1->V1(apThis->State_LastOutputData_RotationSpeed_x);
+	apArg1->V1(apThis->State_LastOutputData_RotationSpeed_y);
+	apArg1->V1(apThis->State_LastOutputData_RotationSpeed_z);
+	apArg1->V1(apThis->State_LastLocation_x);
+	apArg1->V1(apThis->State_LastLocation_y);
+	apArg1->V1(apThis->State_LastLocation_z);
+	apArg1->V1(apThis->State_LastOrientation_x);
+	apArg1->V1(apThis->State_LastOrientation_y);
+	apArg1->V1(apThis->State_LastOrientation_z);
+	apArg1->V1(apThis->State_fLastFrameDelta);
+	unsigned __int64 u9c2 = apArg1->V10(apThis->bLastDeltaRequestedStored);
 	unsigned __int64 v0;
 	v0 = u9c2;
-	if (apThis->u9c)
+	if (apThis->bLastDeltaRequestedStored)
 	{
-	apArg1->V1(apThis->f90);
-	apArg1->V1(apThis->f94);
-	unsigned __int64 f982 = apArg1->V1(apThis->f98);
+	apArg1->V1(apThis->LastDeltaRequested_x);
+	apArg1->V1(apThis->LastDeltaRequested_y);
+	unsigned __int64 f982 = apArg1->V1(apThis->LastDeltaRequested_z);
 	v0 = f982;
 	}
 }
@@ -573,30 +573,30 @@ float MovementPostUpdateArbiter_GetMovementSpeed(Obj* self) { return self->m_val
 
 // @f4 0x142539960
 namespace ns_MovementPostUpdateArbiter_GetMovementDirection {
-struct UnkObject {
+struct MovementPostUpdateArbiter {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint8_t unk18;
 };
 
-void* MovementPostUpdateArbiter_GetMovementDirection(UnkObject* self) {
+void* MovementPostUpdateArbiter_GetMovementDirection(MovementPostUpdateArbiter* self) {
     return &self->unk18;
 }
 }   // namespace ns_MovementPostUpdateArbiter_GetMovementDirection
 
 // @f4 0x142539970
 namespace ns_MovementPostUpdateArbiter_GetRotationSpeed {
-struct UnkObject {
+struct MovementPostUpdateArbiter {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     uint64_t unk20;
     uint8_t unk28;
 };
 
-void* MovementPostUpdateArbiter_GetRotationSpeed(UnkObject* self) {
+void* MovementPostUpdateArbiter_GetRotationSpeed(MovementPostUpdateArbiter* self) {
     return &self->unk28;
 }
 }   // namespace ns_MovementPostUpdateArbiter_GetRotationSpeed
@@ -861,60 +861,60 @@ CreatorObject* AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_ctor
 
 // @f4 0x142539d90
 namespace ns_MovementPostUpdateArbiter_StateData_ctor {
-struct Object;
+struct StateData;
 
-struct Object
+struct StateData
 {
-    float m0; // +0x0
-    float m4; // +0x4
-    float m8; // +0x8
+    float LastOutputData_MovementRotation_x; // +0x0
+    float LastOutputData_MovementRotation_y; // +0x4
+    float LastOutputData_MovementRotation_z; // +0x8
     uint8_t padc[0x4];
-    float m10; // +0x10
-    float m14; // +0x14
-    float m18; // +0x18
+    float LastOutputData_RotationSpeed_x; // +0x10
+    float LastOutputData_RotationSpeed_y; // +0x14
+    float LastOutputData_RotationSpeed_z; // +0x18
     uint8_t pad1c[0x4];
-    int m20; // +0x20
+    int LastOutputData_fMovementSpeed; // +0x20
     uint8_t pad24[0xc];
-    int m30; // +0x30
+    int LastOutputData_fTimeDelta; // +0x30
     uint8_t pad34[0xc];
-    float m40; // +0x40
-    float m44; // +0x44
-    float m48; // +0x48
-    float m4c; // +0x4c
-    float m50; // +0x50
-    float m54; // +0x54
-    int m58; // +0x58
+    float LastLocation_x; // +0x40
+    float LastLocation_y; // +0x44
+    float LastLocation_z; // +0x48
+    float LastOrientation_x; // +0x4c
+    float LastOrientation_y; // +0x50
+    float LastOrientation_z; // +0x54
+    int fLastFrameDelta; // +0x58
 };
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-Object* MovementPostUpdateArbiter_StateData_ctor(Object* apArg1)
+StateData* MovementPostUpdateArbiter_StateData_ctor(StateData* apArg1)
 {
-    apArg1->m0 = NiPoint3_ZERO;
-    apArg1->m4 = NiPoint3_ZERO_y;
-    apArg1->m8 = NiPoint3_ZERO_z;
-    apArg1->m10 = NiPoint3_ZERO;
-    apArg1->m14 = NiPoint3_ZERO_y;
-    (&apArg1->m18)[0] = NiPoint3_ZERO_z;
-    apArg1->m20 = 0;
-    apArg1->m30 = 0;
-    apArg1->m40 = NiPoint3_ZERO;
-    apArg1->m44 = NiPoint3_ZERO_y;
-    apArg1->m48 = NiPoint3_ZERO_z;
-    apArg1->m4c = NiPoint3_ZERO;
-    apArg1->m50 = NiPoint3_ZERO_y;
-    apArg1->m54 = NiPoint3_ZERO_z;
-    (&apArg1->m58)[0] = 0;
-    apArg1->m0 = NiPoint3_ZERO;
-    apArg1->m4 = NiPoint3_ZERO_y;
-    apArg1->m8 = NiPoint3_ZERO_z;
-    apArg1->m10 = NiPoint3_ZERO;
-    apArg1->m14 = NiPoint3_ZERO_y;
-    (&apArg1->m18)[0] = NiPoint3_ZERO_z;
-    apArg1->m20 = 0;
-    apArg1->m30 = 0;
+    apArg1->LastOutputData_MovementRotation_x = NiPoint3_ZERO;
+    apArg1->LastOutputData_MovementRotation_y = NiPoint3_ZERO_y;
+    apArg1->LastOutputData_MovementRotation_z = NiPoint3_ZERO_z;
+    apArg1->LastOutputData_RotationSpeed_x = NiPoint3_ZERO;
+    apArg1->LastOutputData_RotationSpeed_y = NiPoint3_ZERO_y;
+    (&apArg1->LastOutputData_RotationSpeed_z)[0] = NiPoint3_ZERO_z;
+    apArg1->LastOutputData_fMovementSpeed = 0;
+    apArg1->LastOutputData_fTimeDelta = 0;
+    apArg1->LastLocation_x = NiPoint3_ZERO;
+    apArg1->LastLocation_y = NiPoint3_ZERO_y;
+    apArg1->LastLocation_z = NiPoint3_ZERO_z;
+    apArg1->LastOrientation_x = NiPoint3_ZERO;
+    apArg1->LastOrientation_y = NiPoint3_ZERO_y;
+    apArg1->LastOrientation_z = NiPoint3_ZERO_z;
+    (&apArg1->fLastFrameDelta)[0] = 0;
+    apArg1->LastOutputData_MovementRotation_x = NiPoint3_ZERO;
+    apArg1->LastOutputData_MovementRotation_y = NiPoint3_ZERO_y;
+    apArg1->LastOutputData_MovementRotation_z = NiPoint3_ZERO_z;
+    apArg1->LastOutputData_RotationSpeed_x = NiPoint3_ZERO;
+    apArg1->LastOutputData_RotationSpeed_y = NiPoint3_ZERO_y;
+    (&apArg1->LastOutputData_RotationSpeed_z)[0] = NiPoint3_ZERO_z;
+    apArg1->LastOutputData_fMovementSpeed = 0;
+    apArg1->LastOutputData_fTimeDelta = 0;
     return apArg1;
 }
 }   // namespace ns_MovementPostUpdateArbiter_StateData_ctor

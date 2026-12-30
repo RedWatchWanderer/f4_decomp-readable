@@ -863,10 +863,10 @@ extern "C" const char* BSUtilityShaderSamplers_GetString(uint32_t index)
 
 // @f4 0x14291b550
 namespace ns_BSUtilityShaderMacros_Get {
-struct ShaderDefine
+struct ShaderMacro
 {
-    const char* name;
-    const char* definition;
+    const char* Name;
+    const char* Definition;
 };
 
 extern const char* maxInstances_BSUtilityShaderCommon;
@@ -874,136 +874,136 @@ extern unsigned S4_BSUtilityShaderCommon;
 extern char buffer_BSUtilityShaderCommon[20];
 extern "C" int snprintf_s_20(char* buffer, unsigned __int64 count, const char* format, ...);
 
-ShaderDefine* BSUtilityShaderMacros_Get(unsigned flags, ShaderDefine* defines)
+ShaderMacro* BSUtilityShaderMacros_Get(unsigned flags, ShaderMacro* defines)
 {
     unsigned count = 0;
     if (flags & (1u << 0)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "VC";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "VC";
+        define.Definition = "";
     }
     if (flags & (1u << 1)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "TEXTURE";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "TEXTURE";
+        define.Definition = "";
     }
     if (flags & (1u << 2)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "SKINNED";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "SKINNED";
+        define.Definition = "";
     }
     if (flags & (1u << 3)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "NORMALS";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "NORMALS";
+        define.Definition = "";
     }
     if (flags & (1u << 4)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "BINORMAL_TANGENT";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "BINORMAL_TANGENT";
+        define.Definition = "";
     }
     if (flags & (1u << 6)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "EYE";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "EYE";
+        define.Definition = "";
     }
     if (flags & (1u << 7)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "ALPHA_TEST";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "ALPHA_TEST";
+        define.Definition = "";
     }
     if ((flags & (1u << 9)) && !(flags & (1u << 12))) {
-        ShaderDefine& define = defines[count++];
-        define.name = "RENDER_NORMAL";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "RENDER_NORMAL";
+        define.Definition = "";
     }
     if (flags & (1u << 10)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "RENDER_NORMAL_FALLOFF";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "RENDER_NORMAL_FALLOFF";
+        define.Definition = "";
     }
     if (flags & (1u << 11)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "RENDER_NORMAL_CLAMP";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "RENDER_NORMAL_CLAMP";
+        define.Definition = "";
     }
     if ((flags & (1u << 12)) && !(flags & (1u << 9))) {
-        ShaderDefine& define = defines[count++];
-        define.name = "RENDER_NORMAL_CLEAR";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "RENDER_NORMAL_CLEAR";
+        define.Definition = "";
     }
     if (flags & (1u << 13)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "RENDER_DEPTH";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "RENDER_DEPTH";
+        define.Definition = "";
     }
     if (flags & 0x1C000u) {
-        ShaderDefine& define = defines[count++];
-        define.name = "RENDER_SHADOWMAP";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "RENDER_SHADOWMAP";
+        define.Definition = "";
     }
     if (flags & (1u << 15)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "RENDER_SHADOWMAP_CLAMPED";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "RENDER_SHADOWMAP_CLAMPED";
+        define.Definition = "";
     }
     if (flags & (1u << 16)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "RENDER_SHADOWMAP_PB";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "RENDER_SHADOWMAP_PB";
+        define.Definition = "";
     }
     if ((flags & (1u << 17)) || (flags & (1u << 19)) || (flags & (1u << 22))) {
-        ShaderDefine& define = defines[count++];
-        define.name = "DEBUG_COLOR";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "DEBUG_COLOR";
+        define.Definition = "";
     }
     if (flags & (1u << 18)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "DEBUG_SHADOWSPLIT";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "DEBUG_SHADOWSPLIT";
+        define.Definition = "";
     }
     if (flags & (1u << 20)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "GRAYSCALE_MASK";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "GRAYSCALE_MASK";
+        define.Definition = "";
     }
     if (flags & (1u << 25)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "RENDER_BASE_TEXTURE";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "RENDER_BASE_TEXTURE";
+        define.Definition = "";
     }
     if (flags & (1u << 26)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "TREE_ANIM";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "TREE_ANIM";
+        define.Definition = "";
     }
     if (flags & (1u << 27)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "LOD_OBJECT";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "LOD_OBJECT";
+        define.Definition = "";
     }
     if (flags & (1u << 24)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "VATS_MASK";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "VATS_MASK";
+        define.Definition = "";
     }
     if ((flags & (1u << 9)) && (flags & (1u << 12))) {
-        ShaderDefine& define = defines[count++];
-        define.name = "STENCIL_ABOVE_WATER";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "STENCIL_ABOVE_WATER";
+        define.Definition = "";
     }
     if (flags & (1u << 30)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "SPLINE";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "SPLINE";
+        define.Definition = "";
     }
     if (flags & (1u << 23)) {
-        ShaderDefine& instance = defines[count++];
-        instance.definition = "";
+        ShaderMacro& instance = defines[count++];
+        instance.Definition = "";
         if (flags & (1u << 21)) {
-            instance.name = "MERGE_INSTANCED";
+            instance.Name = "MERGE_INSTANCED";
         } else {
-            instance.name = "INSTANCED";
+            instance.Name = "INSTANCED";
             const char* batchLimit;
             if ((S4_BSUtilityShaderCommon & 1) == 0) {
                 S4_BSUtilityShaderCommon |= 1;
@@ -1013,33 +1013,33 @@ ShaderDefine* BSUtilityShaderMacros_Get(unsigned flags, ShaderDefine* defines)
             } else {
                 batchLimit = maxInstances_BSUtilityShaderCommon;
             }
-            ShaderDefine& batch = defines[count++];
-            batch.name = "WIN32_MAX_BATCH_INSTANCES";
-            batch.definition = batchLimit;
+            ShaderMacro& batch = defines[count++];
+            batch.Name = "WIN32_MAX_BATCH_INSTANCES";
+            batch.Definition = batchLimit;
         }
     } else if (flags & (1u << 21)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "COMBINED";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "COMBINED";
+        define.Definition = "";
     }
     if (flags & (1u << 28)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "ADDITIONAL_ALPHA_MASK";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "ADDITIONAL_ALPHA_MASK";
+        define.Definition = "";
     }
     if (flags & (1u << 29)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "VATS_DEBUG_COLOR";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "VATS_DEBUG_COLOR";
+        define.Definition = "";
     }
     if (flags & (1u << 8)) {
-        ShaderDefine& define = defines[count++];
-        define.name = "CLIP_VOLUME";
-        define.definition = "";
+        ShaderMacro& define = defines[count++];
+        define.Name = "CLIP_VOLUME";
+        define.Definition = "";
     }
-    ShaderDefine& end = defines[count++];
-    end.name = 0;
-    end.definition = 0;
+    ShaderMacro& end = defines[count++];
+    end.Name = 0;
+    end.Definition = 0;
     return defines;
 }
 }   // namespace ns_BSUtilityShaderMacros_Get

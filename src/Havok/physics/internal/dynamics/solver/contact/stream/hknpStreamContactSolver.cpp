@@ -31,16 +31,16 @@ void *hknpStreamContactJacobianUtil_getJacModHdr(void *object) {
 // @f4 0x1416b2a50
 namespace ns_hknpStreamContactJacobianUtil_getJacModSurfaceVel {
 // Stand-in (Q5 flagged until include/ has the class).
-struct Cls {
+struct JacModHdr {
     uint32_t f00;       // +0x00
     uint8_t f04;        // +0x04
 
-    Cls* hknpStreamContactJacobianUtil_getJacModSurfaceVel();
+    JacModHdr* hknpStreamContactJacobianUtil_getJacModSurfaceVel();
 };
 
-Cls* Cls::hknpStreamContactJacobianUtil_getJacModSurfaceVel()
+JacModHdr* JacModHdr::hknpStreamContactJacobianUtil_getJacModSurfaceVel()
 {
-    return (Cls*)((char*)this + (f04 ? 0x10 : 0));
+    return (JacModHdr*)((char*)this + (f04 ? 0x10 : 0));
 }
 }   // namespace ns_hknpStreamContactJacobianUtil_getJacModSurfaceVel
 
@@ -117,14 +117,14 @@ void* hknpStreamContactJacobianUtil_getPointRhs(char* object, int index)
 
 // @f4 0x1416b2ba0
 namespace ns_hknpStreamContactJacobianUtil_scaleFriction {
-struct Object;
+struct hknpStreamContactJacobian;
 struct Object2;
 
-struct Object
+struct hknpStreamContactJacobian
 {
     uint8_t pad0[0x2];
-    unsigned char m2; // +0x2
-    unsigned char m3; // +0x3
+    unsigned char m_numPoints; // +0x2
+    unsigned char m_frictionType; // +0x3
 };
 
 struct Object2
@@ -144,11 +144,11 @@ struct Object2
 };
 
 
-void hknpStreamContactJacobianUtil_scaleFriction(Object* apArg1, float apArg2, float apArg3)
+void hknpStreamContactJacobianUtil_scaleFriction(hknpStreamContactJacobian* apArg1, float apArg2, float apArg3)
 {
-    if (3 <= apArg1->m3)
+    if (3 <= apArg1->m_frictionType)
     {
-        Object2* sub = (Object2*)((uint8_t*)apArg1 + ((__int64)((apArg1->m2 + 2) << 5)));
+        Object2* sub = (Object2*)((uint8_t*)apArg1 + ((__int64)((apArg1->m_numPoints + 2) << 5)));
         float value4 = sub->m4c * apArg2;
         sub->m1c = apArg2 * sub->m1c;
         sub->m4c = value4;
@@ -165,14 +165,14 @@ void hknpStreamContactJacobianUtil_scaleFriction(Object* apArg1, float apArg2, f
 
 // @f4 0x1416b2c10
 namespace ns_hknpStreamContactJacobianUtil_disableContact {
-struct UnkObject {
+struct hknpStreamContactJacobian {
     uint32_t unk00;
-    uint8_t unk04;
-    uint8_t unk05;
+    uint8_t m_modTypes;
+    uint8_t m_manifoldType;
 };
 
-void hknpStreamContactJacobianUtil_disableContact(UnkObject* self) {
-    self->unk05 = 3;
+void hknpStreamContactJacobianUtil_disableContact(hknpStreamContactJacobian* self) {
+    self->m_manifoldType = 3;
 }
 }   // namespace ns_hknpStreamContactJacobianUtil_disableContact
 
@@ -1074,34 +1074,34 @@ hknpStreamContactJacobian* hknpStreamContactSolver::buildJacobianCacheless( hknp
 
 // @f4 0x1416b6800
 namespace ns_hknpStreamContactSolver_buildJacobian {
-struct Object
+struct hknpCsContactJacWriter
 {
     uint8_t unknown000[0x8];
-    uint64_t unknown008;
+    uint64_t m_currentBlock;
 };
 
-struct Target
+struct hknpManifoldCollisionCache
 {
     uint8_t unknown000[0x28];
-    uint64_t unknown028;
-    uint16_t unknown030;
+    uint64_t m_contactJacobianBlock;
+    uint16_t m_contactJacobianOffset;
 };
 
-struct Source
+struct hknpManifold
 {
     uint8_t unknown000[0xa8];
-    Target* unknown0a8;
+    hknpManifoldCollisionCache* m_collisionCache;
 };
 
-uint16_t StreamContactSolver_buildContact(void* object, Source* source, void* context, void* data, uint64_t first, uint64_t second, uint64_t third, Object* entry);
+uint16_t StreamContactSolver_buildContact(void* object, hknpManifold* source, void* context, void* data, uint64_t first, uint64_t second, uint64_t third, hknpCsContactJacWriter* entry);
 
-void hknpStreamContactSolver_buildJacobian(void* object, Source* source, void* context, void* data, uint64_t first, uint64_t second, uint64_t third, Object* entry)
+void hknpStreamContactSolver_buildJacobian(void* object, hknpManifold* source, void* context, void* data, uint64_t first, uint64_t second, uint64_t third, hknpCsContactJacWriter* entry)
 {
     uint16_t result = StreamContactSolver_buildContact(object, source, context, data, first, second, third, entry);
-    Target* target = source->unknown0a8;
-    uint64_t value = entry->unknown008;
-    target->unknown030 = static_cast<uint16_t>(result - static_cast<uint16_t>(value));
-    target->unknown028 = value;
+    hknpManifoldCollisionCache* target = source->m_collisionCache;
+    uint64_t value = entry->m_currentBlock;
+    target->m_contactJacobianOffset = static_cast<uint16_t>(result - static_cast<uint16_t>(value));
+    target->m_contactJacobianBlock = value;
 }
 }   // namespace ns_hknpStreamContactSolver_buildJacobian
 
@@ -1811,12 +1811,12 @@ void hknpStreamContactSolver::resetHintUsingSameBodies(hknpCsContactJacInjector*
 namespace ns_hknpStreamContactSolver_resetHintUsingSameBodies {
 struct hknpCsContactJacInjector;
 
-struct ContactSolverVariant
+struct hknpStreamContactSolver
 {
     virtual void hknpStreamContactSolver_resetHintUsingSameBodies(hknpCsContactJacInjector* injector);
 };
 
-void ContactSolverVariant::hknpStreamContactSolver_resetHintUsingSameBodies(hknpCsContactJacInjector*)
+void hknpStreamContactSolver::hknpStreamContactSolver_resetHintUsingSameBodies(hknpCsContactJacInjector*)
 {
 }
 }   // namespace ns_hknpStreamContactSolver_resetHintUsingSameBodies
@@ -12638,8 +12638,8 @@ void StreamContactSolver::SolveStateHdr::write<1>(hknpManifoldCollisionCache* ca
 // @f4 0x1416d1470
 namespace ns_StreamContactSolver_WriterHelper_1_ctor {
 struct Object;
-struct Object2;
-struct Object3;
+struct hknpCsContactJacWriter;
+struct Block;
 
 struct Object
 {
@@ -12648,22 +12648,22 @@ struct Object
     int m10; // +0x10
 };
 
-struct Object2
+struct hknpCsContactJacWriter
 {
     uint8_t pad0[0x8];
-    Object3* m8; // +0x8
+    Block* m8; // +0x8
     int m10; // +0x10
 };
 
-struct Object3
+struct Block
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
 };
 
-void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Object2*, Object2*, void*, int);
+void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(hknpCsContactJacWriter*, hknpCsContactJacWriter*, void*, int);
 
-void* StreamContactSolver_WriterHelper_1_ctor(Object* apArg1, Object2* apArg2, void* apArg3, int apArg4)
+void* StreamContactSolver_WriterHelper_1_ctor(Object* apArg1, hknpCsContactJacWriter* apArg2, void* apArg3, int apArg4)
 {
     apArg1->m0 = apArg2;
     apArg1->m10 = apArg4;
@@ -12804,49 +12804,49 @@ hknpCsContactJacRange::hknpCsContactJacRange()
 
 // @f4 0x1416d1620
 namespace ns_hknpCsJacAndTempsRange_ctor {
-struct Object;
+struct hknpCsJacAndTempsRange;
 
-struct Object
+struct hknpCsJacAndTempsRange
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
-    void* m10; // +0x10
+    int m_numElements; // +0xc
+    void* m_next; // +0x10
     uint8_t pad18[0x8];
-    unsigned char m20; // +0x20
+    unsigned char m_solverId; // +0x20
     uint8_t pad21[0x1b];
-    int m3c; // +0x3c
+    int m_tempsRange_m_numElements; // +0x3c
 };
 
 
-Object* hknpCsJacAndTempsRange_ctor(Object* apArg1, unsigned char apArg2)
+hknpCsJacAndTempsRange* hknpCsJacAndTempsRange_ctor(hknpCsJacAndTempsRange* apArg1, unsigned char apArg2)
 {
-    apArg1->m20 = apArg2;
-    apArg1->mc = 0;
-    apArg1->m10 = 0;
-    apArg1->m3c = 0;
+    apArg1->m_solverId = apArg2;
+    apArg1->m_numElements = 0;
+    apArg1->m_next = 0;
+    apArg1->m_tempsRange_m_numElements = 0;
     return apArg1;
 }
 }   // namespace ns_hknpCsJacAndTempsRange_ctor
 
 // @f4 0x1416d1640
 namespace ns_hknpCsJacRange_ctor {
-struct Object;
+struct hknpCsJacRange;
 
-struct Object
+struct hknpCsJacRange
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
-    void* m10; // +0x10
+    int m_numElements; // +0xc
+    void* m_next; // +0x10
     uint8_t pad18[0x8];
-    unsigned char m20; // +0x20
+    unsigned char m_solverId; // +0x20
 };
 
 
-Object* hknpCsJacRange_ctor(Object* apArg1, unsigned char apArg2)
+hknpCsJacRange* hknpCsJacRange_ctor(hknpCsJacRange* apArg1, unsigned char apArg2)
 {
-    apArg1->m20 = apArg2;
-    apArg1->mc = 0;
-    apArg1->m10 = 0;
+    apArg1->m_solverId = apArg2;
+    apArg1->m_numElements = 0;
+    apArg1->m_next = 0;
     return apArg1;
 }
 }   // namespace ns_hknpCsJacRange_ctor

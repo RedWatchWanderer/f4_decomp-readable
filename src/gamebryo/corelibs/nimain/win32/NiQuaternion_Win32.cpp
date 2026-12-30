@@ -7,11 +7,11 @@
 // src: reasoned name unknown; kept as the placeholder.
 
 // A rotation quaternion: w, then the vector part.
-class Type {
+class NiQuaternion {
 public:
-    Type(float afW, float afX, float afY, float afZ);
+    NiQuaternion(float afW, float afX, float afY, float afZ);
 
-    static Type NiQuaternion_Exp(const Type& q);
+    static NiQuaternion NiQuaternion_Exp(const NiQuaternion& q);
 
     float m_fW;
     float m_fX;
@@ -27,7 +27,7 @@ inline void SinCos(float fAngle, float& fSin, float& fCos)
 }
 
 // The exponential of a pure quaternion: (cos |v|, sin |v| * v / |v|).
-Type Type::NiQuaternion_Exp(const Type& q)
+NiQuaternion NiQuaternion::NiQuaternion_Exp(const NiQuaternion& q)
 {
     float fAngle = sqrtf(q.m_fX * q.m_fX + q.m_fY * q.m_fY + q.m_fZ * q.m_fZ);
     float fSin, fCos;
@@ -37,7 +37,7 @@ Type Type::NiQuaternion_Exp(const Type& q)
         fCoeff = 1.0f;
     else
         fCoeff = fSin / fAngle;
-    return Type(fCos, fCoeff * q.m_fX, fCoeff * q.m_fY, fCoeff * q.m_fZ);
+    return NiQuaternion(fCos, fCoeff * q.m_fX, fCoeff * q.m_fY, fCoeff * q.m_fZ);
 }
 
 // @f4 0x142aef9c0

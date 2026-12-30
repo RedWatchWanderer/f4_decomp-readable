@@ -226,10 +226,10 @@ public:
 };
 extern PlayerCharacter* pPlayer_2;   // PlayerCharacter::pinstanceS
 
-struct Color4 {
+struct NiQuaternion {
     float r, g, b, a;
 };
-extern const Color4 NiQuaternion_ZERO;
+extern const NiQuaternion NiQuaternion_ZERO;
 
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 
@@ -257,7 +257,7 @@ struct TerrainArray {
 class BSTerrainEffect : public BSTempEffect, public BSTEventSink<PositionPlayerEvent> {
 public:
     BSTerrainEffect();
-    Color4 kColor;            // 38
+    NiQuaternion kColor;            // 38
     NiPoint3 kPosition;       // 48
     uint32_t pad54;
     TerrainArray kArrayA;     // 58
@@ -1085,12 +1085,12 @@ class NiNode : public NiAVObject {};
 struct FileID {
   unsigned uiFile, uiExt;
 };
-struct ResourceID : FileID {
+struct ID : FileID {
   unsigned uiDir;
 };
 struct ResourceStream;
 struct ModelEntry {
-  ResourceID NameID;
+  ID NameID;
   volatile unsigned Ctrl;
   ResourceStream *pStream;
   ModelEntry *pNext;
@@ -1120,19 +1120,19 @@ struct ModelDBUtil {
   struct EntryCache {
     char state[0x80];
     static void BSResource_REntryCache_NoOpFunctor_NiNode(const ModelEntry &);
-    ModelEntry *BSResource_REntryCache_Acquire_NiNode_BSModelDB(const ResourceID &, void (&)(const ModelEntry &));
+    ModelEntry *BSResource_REntryCache_Acquire_NiNode_BSModelDB(const ID &, void (&)(const ModelEntry &));
   } ECache;
   char EStreamer[0x88500];
   __forceinline int DemandEntry(const char *, ModelEntry *, ModelHandle &,
                                 const ModelArgs &, bool);
-  __forceinline int Demand(const char *, const ResourceID &, ModelHandle &,
+  __forceinline int Demand(const char *, const ID &, ModelHandle &,
                            const ModelArgs &, bool);
 };
 struct IEntryDB {
   char interfaces[0x100];
 };
 struct ModelDatabase : IEntryDB, ModelDBUtil {
-  __forceinline int Demand(const ResourceID &id, ModelHandle &arResult,
+  __forceinline int Demand(const ID &id, ModelHandle &arResult,
                            bool abCreateIfNotExist, const ModelArgs &args) {
     return ModelDBUtil::Demand(0, id, arResult, args, abCreateIfNotExist);
   }
@@ -1284,10 +1284,10 @@ struct Reader {
   void *cursor;
   ~Reader() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(cursor); }
 };
-extern ModelEntry *BSResource_REntryCache_AcquireIfExist_NiNode(void *, const ResourceID &);
+extern ModelEntry *BSResource_REntryCache_AcquireIfExist_NiNode(void *, const ID &);
 extern Reader BSResource_SDirectory2_GetReader();
-extern bool BSResource_SDirectory2_Exists(void *, const ResourceID &);
-extern ModelEntry *BSResource_REntryCache_Acquire_lambda_d0f260b9(void *, const ResourceID &, Reader **);
+extern bool BSResource_SDirectory2_Exists(void *, const ID &);
+extern ModelEntry *BSResource_REntryCache_Acquire_lambda_d0f260b9(void *, const ID &, Reader **);
 enum RequestAction { NoAction, Create };
 extern int BSResource_EntryDBBaseUtil_DemandEntryAction(ModelDBUtil *, const char *, ModelEntry *,
                          StreamHandle &, RequestAction &, bool);
@@ -1315,7 +1315,7 @@ class BSTerrainEffect {
   NiPoint3 Position;
   AdjustmentArray TerrainAdjustmentsA, DynamicAdjustmentsA;
   NiPointer<NiNode> spModel;
-  ResourceID ModelID;
+  ID ModelID;
   bool InitializeModel(const char *apModelName);
 };
 
@@ -1340,7 +1340,7 @@ inline int ModelDBUtil::DemandEntry(const char *apNameText, ModelEntry *entry,
 
   return result;
 }
-inline int ModelDBUtil::Demand(const char *apNameText, const ResourceID &id,
+inline int ModelDBUtil::Demand(const char *apNameText, const ID &id,
                                ModelHandle &modelHandle, const ModelArgs &args,
                                bool abSearchIfNoStream) {
   int error = 1;
@@ -1376,7 +1376,7 @@ bool BSTerrainEffect::InitializeModel(const char *apModelName) {
     error = BSModelDB_Demand_BSResource(apModelName, modelHandle, ModelArgs());
   else
     error = BSTSingletonSDMBase_pinstanceS_BSModelDB->Demand(ModelID, modelHandle, false, ModelArgs());
-  const ResourceID &id = modelHandle.pEntry->NameID;
+  const ID &id = modelHandle.pEntry->NameID;
   ModelID.uiDir = id.uiDir;
   unsigned __int64 fileID =
       id.uiFile | (static_cast<unsigned __int64>(id.uiExt) << 32);

@@ -360,9 +360,9 @@ struct CameraStatePtr {
   }
 };
 
-struct Point3 {
+struct NiPoint3 {
   float x, y, z;
-  Point3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
 };
 
 class FirstPersonState : public TESCameraState {
@@ -373,7 +373,7 @@ public:
         headNode(0), neckNode(0), zoomA(1.0f), zoomB(1.0f), zoomC(0),
         offsetX(0), offsetY(0), fov(1.0f), flagA(false), flagB(false),
         flagC(true), flagD(false), flagE(false) {}
-  Point3 startPos;
+  NiPoint3 startPos;
   float startW;
   void *sittingNode;
   float quatW, quatX, quatY, quatZ;

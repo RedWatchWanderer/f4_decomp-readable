@@ -55,16 +55,16 @@ void* getVtablehknpDisableCollisionFilter()
 
 // @f4 0x141e05f40
 namespace ns_hknpDisableCollisionFilter_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpDisableCollisionFilter;
 
-struct Object
+struct hknpDisableCollisionFilter
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpDisableCollisionFilter_vftable[];
 
-Object* hknpDisableCollisionFilter_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hknpDisableCollisionFilter* hknpDisableCollisionFilter_ctor_hkFinishLoadedObjectFlag(hknpDisableCollisionFilter* apArg1)
 {
     apArg1->m0 = hknpDisableCollisionFilter_vftable;
     return apArg1;
@@ -73,16 +73,16 @@ Object* hknpDisableCollisionFilter_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 
 // @f4 0x141e05f50
 namespace ns_hknpDisableCollisionFilter_dtor {
-struct Object;
+struct hknpDisableCollisionFilter;
 
-struct Object
+struct hknpDisableCollisionFilter
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpDisableCollisionFilter_dtor(Object* apArg1)
+void* hknpDisableCollisionFilter_dtor(hknpDisableCollisionFilter* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

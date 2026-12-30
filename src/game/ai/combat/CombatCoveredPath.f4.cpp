@@ -216,9 +216,9 @@ public:
 };
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-struct AITimer_FUN {
-    float a;
-    float b;
+struct AITimer {
+    float fStartTime;
+    float fTargetTime;
 };
 
 // src: RTTI
@@ -232,7 +232,7 @@ public:
     NiPointer<CombatCoverLocation> spCoverLocation;     // 0x50
     NiPointer<CombatCoverSearchResult> spCoverSearchResult; // 0x58
     char pad60[0x10];
-    AITimer_FUN CoverTimer;                             // 0x70
+    AITimer CoverTimer;                             // 0x70
 };
 
 // src: PC_PDB_2019 0x1408acc50
@@ -249,8 +249,8 @@ bool CombatCoveredPath::StartCoveredPath()
     {
         float resetTime = fCombatCoveredPathCheckCoverLocationTime_uValue_str;
         float startTime = AITimer_fTimer;
-        CoverTimer.a = startTime;
-        CoverTimer.b = resetTime;
+        CoverTimer.fStartTime = startTime;
+        CoverTimer.fTargetTime = resetTime;
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->RemovePath(this);
     }
     else
@@ -1003,8 +1003,8 @@ namespace ns_BSTArray_AppendTo_CombatNavmeshSearchNode {
 // src: PC_PDB_2019 0x1408b0080
 #define BSTARRAY_SPECIAL_MEMBERS
 
-struct __declspec(align(8)) NodePosition {
-    NodePosition(const NodePosition& arSource) : uiX(arSource.uiX), uiY(arSource.uiY), uiZ(arSource.uiZ) {}
+struct __declspec(align(8)) NiPoint3 {
+    NiPoint3(const NiPoint3& arSource) : uiX(arSource.uiX), uiY(arSource.uiY), uiZ(arSource.uiZ) {}
     uint32_t uiX;
     uint32_t uiY;
     uint32_t uiZ;
@@ -1027,7 +1027,7 @@ public:
 
     BSNavmesh* pNavmesh;
     uint16_t usTriangle;
-    NodePosition Position;
+    NiPoint3 Position;
     NodeInfo Info;
 };
 
@@ -1565,24 +1565,24 @@ struct SharedRef {
 };
 
 // The 0xB0-byte request object, reference counted at 0x00.
-struct Request {
-    uint32_t unk00;                 // 0x00  reference count
+struct BSPathingSolution {
+    uint32_t uiRefCount;                 // 0x00  reference count
 };
 
-Request* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
-void BSPathingSolution_dtor(Request* request);         // destroys the request
+BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
+void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
 
 // Owning reference to a request; the last one destroys and frees it.
 struct RequestRef {
-    RequestRef(Request* target) : request(target)
+    RequestRef(BSPathingSolution* target) : request(target)
     {
         if (request)
-            _InterlockedIncrement(reinterpret_cast<long*>(&request->unk00));
+            _InterlockedIncrement(reinterpret_cast<long*>(&request->uiRefCount));
     }
     ~RequestRef()
     {
-        Request* held = request;
-        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->unk00)) == 0) {
+        BSPathingSolution* held = request;
+        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1590,7 +1590,7 @@ struct RequestRef {
         }
     }
 
-    Request* request;
+    BSPathingSolution* request;
 };
 
 // The object whose first field the request is made for.
@@ -2283,35 +2283,35 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::GetNode
 // @f4 0x1408bc4e0
 namespace ns_CombatPathRequest_CombatPathingRequestCovered_LoadGame {
 
-struct RefCounted;
+struct CombatPathingRequest;
 
 struct RefCountedVtable
 {
-    void* (*destroy)(RefCounted* object, uint32_t flags);
+    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
 };
 
-struct RefCounted
+struct CombatPathingRequest
 {
     const RefCountedVtable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
 };
 
 struct RefPtr
 {
-    RefCounted* object;
+    CombatPathingRequest* object;
 
     RefPtr() : object(0) {}
     RefPtr(const RefPtr& other) : object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     RefPtr& operator=(const RefPtr& other)
     {
         RefPtr copy(other);
-        RefCounted* previous = object;
+        CombatPathingRequest* previous = object;
         if (previous != copy.object) {
             object = copy.object;
             copy.object = previous;
@@ -2320,9 +2320,9 @@ struct RefPtr
     }
     ~RefPtr() { Release(object); }
 
-    static void Release(RefCounted* target)
+    static void Release(CombatPathingRequest* target)
     {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->refCount)) == 0) {
+        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
             target->vtable->destroy(target, 1);
         }
     }

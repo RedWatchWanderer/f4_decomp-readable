@@ -61,11 +61,11 @@ struct VftHolder {
     void* vftable;
 };
 
-struct BSFixedStringData {
-    void* data;
+struct BGSLocalizedString {
+    void* StringData;
 };
 
-struct TESTextureSub {
+struct TESIcon {
     void* vftable;
 };
 
@@ -95,8 +95,8 @@ struct AlchemyItem {
     char pad188[0x8];                 // 0x188
     VftHolder description;            // 0x190
     char pad198[0x30];                // 0x198
-    BSFixedStringData strAddictionNameStringData; // 0x1c8
-    TESTextureSub messageIcon;        // 0x1d0
+    BGSLocalizedString strAddictionNameStringData; // 0x1c8
+    TESIcon messageIcon;        // 0x1d0
 };
 
 void AlchemyItem_dtor(AlchemyItem* self)
@@ -139,23 +139,23 @@ void AlchemyItem_dtor(AlchemyItem* self)
 namespace ns_AlchemyItem_InitializeData {
 extern "C" void MagicItem_InitializeData(void*);
 
-struct S {
+struct AlchemyItem {
     char unk00[0x1a8];
-    int unk1a8;
-    int unk1ac;
-    uint64_t unk1b0;
-    int unk1b8;
+    int data_iCostOverride;
+    int data_iFlags;
+    uint64_t data_pAddictionItem;
+    int data_fAddictionChance;
     char unk1bc[4];
-    uint64_t unk1c0;
+    uint64_t data_pConsumptionSound;
 };
 
-void AlchemyItem_InitializeData(S* self)
+void AlchemyItem_InitializeData(AlchemyItem* self)
 {
-    self->unk1a8 = -1;
-    self->unk1ac = 0;
-    self->unk1b0 = 0;
-    self->unk1b8 = 0;
-    self->unk1c0 = 0;
+    self->data_iCostOverride = -1;
+    self->data_iFlags = 0;
+    self->data_pAddictionItem = 0;
+    self->data_fAddictionChance = 0;
+    self->data_pConsumptionSound = 0;
     MagicItem_InitializeData(self);
 }
 }   // namespace ns_AlchemyItem_InitializeData
@@ -334,14 +334,14 @@ void* AlchemyItem::GetAssociatedSkill() const
 namespace ns_AlchemyItem_InitFromChunk {
 extern "C" void TESFile_GetChunkDataStructStream_AlchemyItem_Data(void*, void*);
 
-struct S {
+struct AlchemyItem {
     char unk00[0x1a8];
-    int field;
+    int data_iCostOverride;
 };
 
-void AlchemyItem_InitFromChunk(S* a, void* b)
+void AlchemyItem_InitFromChunk(AlchemyItem* a, void* b)
 {
-    TESFile_GetChunkDataStructStream_AlchemyItem_Data(b, &a->field);
+    TESFile_GetChunkDataStructStream_AlchemyItem_Data(b, &a->data_iCostOverride);
 }
 }   // namespace ns_AlchemyItem_InitFromChunk
 
@@ -554,13 +554,13 @@ namespace ns_AlchemyItem_CopyMagicItemData {
 
 void BSFixedStringCS_operator_assign(NameString* a_dst, NameString* a_src);
 
-struct AlchemyItemData
+struct Data
 {
-    unsigned int value;
-    unsigned int flags;
-    void* addiction;
-    unsigned int addictionChance;
-    void* consumeSound;
+    unsigned int iCostOverride;
+    unsigned int iFlags;
+    void* pAddictionItem;
+    unsigned int fAddictionChance;
+    void* pConsumptionSound;
 };
 
 class AlchemyItem
@@ -573,18 +573,18 @@ public:
     unsigned char pad008[0x12];
     unsigned char formType;
     unsigned char pad01b[0x18d];
-    AlchemyItemData data;
+    Data data;
     NameString name;
 };
 
 void AlchemyItem::CopyMagicItemData(AlchemyItem* a_other)
 {
     if (a_other && a_other->formType == formType) {
-        data.value = a_other->data.value;
-        data.flags = a_other->data.flags;
-        data.addiction = a_other->data.addiction;
-        data.addictionChance = a_other->data.addictionChance;
-        data.consumeSound = a_other->data.consumeSound;
+        data.iCostOverride = a_other->data.iCostOverride;
+        data.iFlags = a_other->data.iFlags;
+        data.pAddictionItem = a_other->data.pAddictionItem;
+        data.fAddictionChance = a_other->data.fAddictionChance;
+        data.pConsumptionSound = a_other->data.pConsumptionSound;
         BSFixedStringCS_operator_assign(&name, &a_other->name);
     }
 }
@@ -595,30 +595,30 @@ namespace ns_AlchemyItem_Data_LoadFrom {
 // src: PC_PDB_2019 0x14006a1d0
 // src: PC_PDB_2019 0x14006a1d0
 
-struct LoadBuf {
-    uint64_t f0;
+struct ScrapStreamer {
+    uint64_t BufferA;
     uint64_t f8;
-    uint8_t* m_ptr;
+    uint8_t* pLoc;
 
     void Read(void* dst, uint32_t size) {
         for (uint32_t i = 0; i < size; ++i) {
-            ((uint8_t*)dst)[i] = *m_ptr++;
+            ((uint8_t*)dst)[i] = *pLoc++;
         }
     }
 };
 
-struct AlchemyData {
-    int32_t costOverride;
-    uint32_t flags;
+struct Data {
+    int32_t iCostOverride;
+    uint32_t iFlags;
     uint64_t pAddictionItem;
     float fAddictionChance;
     uint32_t f14;
     uint64_t pConsumptionSound;
 
-    void LoadFrom(LoadBuf* buf);
+    void LoadFrom(ScrapStreamer* buf);
 };
 
-void AlchemyData::LoadFrom(LoadBuf* buf) {
+void Data::LoadFrom(ScrapStreamer* buf) {
     uint32_t f1 = 0;
     uint32_t f2 = 0;
     uint32_t f3 = 0;
@@ -628,8 +628,8 @@ void AlchemyData::LoadFrom(LoadBuf* buf) {
     buf->Read(&f3, 4);
     buf->Read(&fAddictionChance, 4);
     buf->Read(&f4, 4);
-    costOverride = (int32_t)f1;
-    flags = f2;
+    iCostOverride = (int32_t)f1;
+    iFlags = f2;
     pAddictionItem = f3;
     pConsumptionSound = f4;
 }
@@ -899,25 +899,25 @@ ConcreteObjectFormFactory<AlchemyItem, 48, 17, 2>::ConcreteObjectFormFactory(con
 // @f4 0x14006a7f0
 namespace ns_AlchemyItem_Data_ctor {
 void BGSLocalizedString_ctor(void*);
-struct Obj {
-    uint32_t f0;
-    uint32_t f4;
-    uint64_t f8;
-    uint32_t f10;
+struct Data {
+    uint32_t iCostOverride;
+    uint32_t iFlags;
+    uint64_t pAddictionItem;
+    uint32_t fAddictionChance;
     char pad14[4];
-    uint64_t f18;
+    uint64_t pConsumptionSound;
 };
-Obj* AlchemyItem_Data_ctor(Obj* self)
+Data* AlchemyItem_Data_ctor(Data* self)
 {
     uint32_t z = 0;
-    self->f0 = 0xffffffff;
-    self->f4 = z;
+    self->iCostOverride = 0xffffffff;
+    self->iFlags = z;
     BGSLocalizedString_ctor((char*)self + 0x20);
-    self->f0 = 0xffffffff;
-    self->f4 = z;
-    self->f8 = z;
-    self->f10 = z;
-    self->f18 = z;
+    self->iCostOverride = 0xffffffff;
+    self->iFlags = z;
+    self->pAddictionItem = z;
+    self->fAddictionChance = z;
+    self->pConsumptionSound = z;
     return self;
 }
 }   // namespace ns_AlchemyItem_Data_ctor
@@ -1368,7 +1368,7 @@ bool TESForm::GetDangerous() const
 // @f4 0x14006aca0
 namespace ns_AlchemyItem_GetData {
 // An object with an embedded member at offset 0x1A8.
-struct Object {
+struct AlchemyItem {
     uint8_t unk000[0x1A8];
     uint8_t unk1A8[8];
 
@@ -1376,7 +1376,7 @@ struct Object {
 };
 
 // Returns the address of the embedded member at 0x1A8.
-void* Object::AlchemyItem_GetData()
+void* AlchemyItem::AlchemyItem_GetData()
 {
     return unk1A8;
 }
@@ -1384,8 +1384,8 @@ void* Object::AlchemyItem_GetData()
 
 // @f4 0x14006acb0
 namespace ns_AlchemyItem_GetData_2 {
-struct Obj { char m_pad[1]; };
-Obj* AlchemyItem_GetData_2(Obj* self) { return (Obj*)(self + 0x1a8); }
+struct AlchemyItem { char m_pad[1]; };
+AlchemyItem* AlchemyItem_GetData_2(AlchemyItem* self) { return (AlchemyItem*)(self + 0x1a8); }
 }   // namespace ns_AlchemyItem_GetData_2
 
 // @f4 0x14006acc0
@@ -1438,16 +1438,16 @@ TESFile* AlchemyItem::GetFile(int) {
 
 // @f4 0x14006ad10
 namespace ns_BGSEquipType_GetEquipSlot_TBO_InstanceData {
-struct Object
+struct BGSEquipType
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pEquipSlot; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
-uint64_t BGSEquipType_GetEquipSlot_TBO_InstanceData(const Object* object)
+uint64_t BGSEquipType_GetEquipSlot_TBO_InstanceData(const BGSEquipType* object)
 {
-    return object->value;
+    return object->pEquipSlot;
 }
 }   // namespace ns_BGSEquipType_GetEquipSlot_TBO_InstanceData
 
@@ -1467,7 +1467,7 @@ void* TESForm_GetFormEditorID()
 namespace ns_TESForm_GetFormEditorIDLength {
 extern bool TESForm_GetFormEditorIDLength_bcheckingLength;
 
-class FormWithName {
+class TESForm {
 public:
     virtual void UnusedSlot0();
     virtual void UnusedSlot1();
@@ -1530,7 +1530,7 @@ public:
     virtual const char* GetName() const;
 };
 
-size_t TESForm_GetFormEditorIDLength(const FormWithName* form) {
+size_t TESForm_GetFormEditorIDLength(const TESForm* form) {
     if (!TESForm_GetFormEditorIDLength_bcheckingLength) {
         TESForm_GetFormEditorIDLength_bcheckingLength = true;
         const char* name = form->GetName();
@@ -1670,9 +1670,9 @@ uint64_t ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectName(const Objec
 
 // @f4 0x14006ae10
 namespace ns_TESBoundObject_GetObjectTemplate {
-struct UnkObject {
+struct TESBoundObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -1680,7 +1680,7 @@ struct UnkObject {
     uint8_t unk30;
 };
 
-void* TESBoundObject_GetObjectTemplate(UnkObject* self) {
+void* TESBoundObject_GetObjectTemplate(TESBoundObject* self) {
     return &self->unk30;
 }
 }   // namespace ns_TESBoundObject_GetObjectTemplate
@@ -1788,34 +1788,34 @@ bool TESForm::GetPlayable(const TBO_InstanceData* data) const
 
 // @f4 0x14006ae80
 namespace ns_TESBoundObject_GetPreviewTransform {
-struct UnkObject {
+struct TESBoundObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint8_t unk50;
 };
 
-void* TESBoundObject_GetPreviewTransform(UnkObject* self) {
+void* TESBoundObject_GetPreviewTransform(TESBoundObject* self) {
     return &self->unk50;
 }
 }   // namespace ns_TESBoundObject_GetPreviewTransform
 
 // @f4 0x14006ae90
 namespace ns_TESForm_GetRandomAnim {
-struct Self {
+struct TESForm {
     void* f000; void* f008; short f010;
     unsigned char value;
 };
 
 // src: reasoned - low bit of the byte at 0x12
-bool TESForm_GetRandomAnim(Self* self)
+bool TESForm_GetRandomAnim(TESForm* self)
 {
     if (self->value & 1)
         return true;
@@ -1834,16 +1834,16 @@ int TESObject_GetRefCount()
 
 // @f4 0x14006aeb0
 namespace ns_TESForm_GetSavedFormType {
-struct UnkObject {
+struct TESForm {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
-    uint16_t unk18;
-    uint8_t unk1A;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
-unsigned int TESForm_GetSavedFormType(UnkObject* self) {
-    return self->unk1A;
+unsigned int TESForm_GetSavedFormType(TESForm* self) {
+    return self->cFormType;
 }
 }   // namespace ns_TESForm_GetSavedFormType
 
@@ -1904,17 +1904,17 @@ void HandleSlot::Reset()
 
 // @f4 0x14006af20
 namespace ns_MagicItem_Data_Initialize {
-struct Object
+struct Data
 {
-	unsigned int u0;
-	unsigned int u4;
+	unsigned int iCostOverride;
+	unsigned int iFlags;
 };
 
 
-void MagicItem_Data_Initialize(Object* apThis)
+void MagicItem_Data_Initialize(Data* apThis)
 {
-	apThis->u0 = 0xffffffff;
-	apThis->u4 = 0;
+	apThis->iCostOverride = 0xffffffff;
+	apThis->iFlags = 0;
 }
 }   // namespace ns_MagicItem_Data_Initialize
 
@@ -1990,9 +1990,9 @@ bool HasIndexedVirtualFlag(void *object, uint32_t index) {
 
 // @f4 0x14006afc0
 namespace ns_AlchemyItem_IsFood {
-struct S { void* vtbl; };
+struct AlchemyItem { void* vtbl; };
 
-bool AlchemyItem_IsFood(S* self)
+bool AlchemyItem_IsFood(AlchemyItem* self)
 {
     void** vt = *(void***)self;
     void* r = ((void*(*)(void*))vt[0x400/8])(self);
@@ -2049,11 +2049,11 @@ struct Vtable {
     Result* (*getResult)(void*);
 };
 
-struct Self {
+struct AlchemyItem {
     Vtable* vtable;
 };
 
-uint32_t AlchemyItem_IsMedicine(Self* self)
+uint32_t AlchemyItem_IsMedicine(AlchemyItem* self)
 {
     Result* result = self->vtable->getResult(self);
     return (result->flags >> 16) & 1u;
@@ -2071,7 +2071,7 @@ bool TESObject_IsObject()
 
 // @f4 0x14006b070
 namespace ns_AlchemyItem_IsPoison {
-struct I {
+struct AlchemyItem {
     virtual void* f0();
     virtual void* f1();
     virtual void* f2();
@@ -2203,7 +2203,7 @@ struct I {
     virtual void* f128();
 };
 
-uint32_t AlchemyItem_IsPoison(I* self)
+uint32_t AlchemyItem_IsPoison(AlchemyItem* self)
 {
     void* p = self->f128();
     uint32_t bits = *(uint32_t*)((char*)p + 4);
@@ -2238,9 +2238,9 @@ bool TESForm_IsWater()
 
 // @f4 0x14006b0c0
 namespace ns_AlchemyItem_Data_LoadAddictionName {
-struct Object;
+struct Data;
 
-struct Object
+struct Data
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -2248,7 +2248,7 @@ struct Object
 
 void BGSLocalizedString_LoadChunk(void*);
 
-void AlchemyItem_Data_LoadAddictionName(Object* apArg1)
+void AlchemyItem_Data_LoadAddictionName(Data* apArg1)
 {
     BGSLocalizedString_LoadChunk(&apArg1->m20);
 }
@@ -2363,16 +2363,16 @@ void* AlchemyItem_QConsumptionSound(const SharedEffectResources* resources)
 
 // @f4 0x14006b1c0
 namespace ns_AlchemyItem_Data_QConsumptionSound {
-struct Object
+struct Data
 {
     uint8_t unk00[0x18];
-    uint64_t value; // 0x18
+    uint64_t pConsumptionSound; // 0x18
 };
 
 // Returns the 64-bit field at offset 0x18.
-uint64_t AlchemyItem_Data_QConsumptionSound(const Object* object)
+uint64_t AlchemyItem_Data_QConsumptionSound(const Data* object)
 {
-    return object->value;
+    return object->pConsumptionSound;
 }
 }   // namespace ns_AlchemyItem_Data_QConsumptionSound
 
@@ -2550,25 +2550,25 @@ void TESForm_SavePreviewTransform()
 
 // @f4 0x14006b390
 namespace ns_AlchemyItem_SetAddictionItem {
-struct Obj {
+struct AlchemyItem {
     char m_pad_0x0[0x1b0];
-    void* m_value;
+    void* data_pAddictionItem;
 };
 
-void AlchemyItem_SetAddictionItem(Obj* self, void* v) { self->m_value = v; }
+void AlchemyItem_SetAddictionItem(AlchemyItem* self, void* v) { self->data_pAddictionItem = v; }
 }   // namespace ns_AlchemyItem_SetAddictionItem
 
 // @f4 0x14006b3a0
 namespace ns_AlchemyItem_Data_SetAddictionItem {
-struct Object
+struct Data
 {
     uint64_t unk00;
-    void*    unk08;
+    void*    pAddictionItem;
 };
 
-void AlchemyItem_Data_SetAddictionItem(Object* self, void* value)
+void AlchemyItem_Data_SetAddictionItem(Data* self, void* value)
 {
-    self->unk08 = value;
+    self->pAddictionItem = value;
 }
 }   // namespace ns_AlchemyItem_Data_SetAddictionItem
 
@@ -2584,40 +2584,40 @@ extern "C" void TESObject_SetAutoCalc(TESObject*, bool)
 namespace ns_BGSModelMaterialSwap_SetColorRemappingIndex {
 // BGSModelMaterialSwap_SetColorRemappingIndex: float setter at offset 0x38.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct BGSModelMaterialSwap {
     void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
+    void* cModel;
+    void* pTexturesA;
+    void* pMaterialsA;
+    void* pAddonsA;
     void* f28;
-    void* f30;
-    float value;
+    void* pSwapForm;
+    float fColorRemappingIndex;
 };
-void BGSModelMaterialSwap_SetColorRemappingIndex(Self* self, float v) { self->value = v; }
+void BGSModelMaterialSwap_SetColorRemappingIndex(BGSModelMaterialSwap* self, float v) { self->fColorRemappingIndex = v; }
 }   // namespace ns_BGSModelMaterialSwap_SetColorRemappingIndex
 
 // @f4 0x14006b3d0
 namespace ns_AlchemyItem_SetConsumptionSound {
-struct Obj {
+struct AlchemyItem {
     char m_pad_0x0[0x1c0];
-    void* m_value;
+    void* data_pConsumptionSound;
 };
 
-void AlchemyItem_SetConsumptionSound(Obj* self, void* v) { self->m_value = v; }
+void AlchemyItem_SetConsumptionSound(AlchemyItem* self, void* v) { self->data_pConsumptionSound = v; }
 }   // namespace ns_AlchemyItem_SetConsumptionSound
 
 // @f4 0x14006b3e0
 namespace ns_AlchemyItem_Data_SetConsumptionSound {
-struct UnkObject {
+struct Data {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pAddictionItem;
     uint64_t unk10;
-    void* unk18;
+    void* pConsumptionSound;
 };
 
-void AlchemyItem_Data_SetConsumptionSound(UnkObject* self, void* value) {
-    self->unk18 = value;
+void AlchemyItem_Data_SetConsumptionSound(Data* self, void* value) {
+    self->pConsumptionSound = value;
 }
 }   // namespace ns_AlchemyItem_Data_SetConsumptionSound
 
@@ -2632,15 +2632,15 @@ void MagicItem_Data_SetCostOverride(int* target, int value)
 
 // @f4 0x14006b400
 namespace ns_BGSEquipType_SetEquipSlot {
-struct ObjectB
+struct BGSEquipType
 {
     uint64_t unk00;
-    void*    unk08;
+    void*    pEquipSlot;
 };
 
-void BGSEquipType_SetEquipSlot(ObjectB* self, void* value)
+void BGSEquipType_SetEquipSlot(BGSEquipType* self, void* value)
 {
-    self->unk08 = value;
+    self->pEquipSlot = value;
 }
 }   // namespace ns_BGSEquipType_SetEquipSlot
 
@@ -2669,18 +2669,18 @@ void TESForm_SetFormType(uint8_t* object, uint8_t value)
 
 // @f4 0x14006b440
 namespace ns_BGSModelMaterialSwap_SetMaterialSwapForm {
-struct UnkObject {
+struct BGSModelMaterialSwap {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk28;
-    void* unk30;
+    void* pSwapForm;
 };
 
-void BGSModelMaterialSwap_SetMaterialSwapForm(UnkObject* self, void* value) {
-    self->unk30 = value;
+void BGSModelMaterialSwap_SetMaterialSwapForm(BGSModelMaterialSwap* self, void* value) {
+    self->pSwapForm = value;
 }
 }   // namespace ns_BGSModelMaterialSwap_SetMaterialSwapForm
 
@@ -2694,28 +2694,28 @@ void TESBoundObject_SetObjectVoiceType()
 
 // @f4 0x14006b460
 namespace ns_BGSPickupPutdownSounds_SetPickupSound {
-struct ObjectC
+struct BGSPickupPutdownSounds
 {
     void* unk00;
-    void* unk08;
+    void* pPickupSound;
 };
 
-void BGSPickupPutdownSounds_SetPickupSound(ObjectC* self, void* value)
+void BGSPickupPutdownSounds_SetPickupSound(BGSPickupPutdownSounds* self, void* value)
 {
-    self->unk08 = value;
+    self->pPickupSound = value;
 }
 }   // namespace ns_BGSPickupPutdownSounds_SetPickupSound
 
 // @f4 0x14006b470
 namespace ns_BGSPickupPutdownSounds_SetPutdownSound {
-struct UnkObject {
+struct BGSPickupPutdownSounds {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t pPickupSound;
+    void* pPutdownSound;
 };
 
-void BGSPickupPutdownSounds_SetPutdownSound(UnkObject* self, void* value) {
-    self->unk10 = value;
+void BGSPickupPutdownSounds_SetPutdownSound(BGSPickupPutdownSounds* self, void* value) {
+    self->pPutdownSound = value;
 }
 }   // namespace ns_BGSPickupPutdownSounds_SetPutdownSound
 

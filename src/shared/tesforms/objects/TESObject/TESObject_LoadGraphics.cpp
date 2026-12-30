@@ -10,7 +10,7 @@ struct BSMaterialObject
     char pad[0x34];
     int iSinglePassFlag;
 };
-struct MaterialHolder
+struct BGSMaterialObject
 {
     char pad[0x50];
     BSMaterialObject material;
@@ -151,7 +151,7 @@ class TESObjectSTAT : public TESBoundObject
 {
   public:
     char pad20[0xb0];
-    MaterialHolder* pMaterialHolder;
+    BGSMaterialObject* pMaterialHolder;
     float fThreshold;
 };
 
@@ -303,7 +303,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
         if (pBase && pBase->cFormType == 0x24)
         {
             TESObjectSTAT* pBaseMaterial = static_cast<TESObjectSTAT*>(pBase);
-            MaterialHolder* pHolder = pBaseMaterial->pMaterialHolder;
+            BGSMaterialObject* pHolder = pBaseMaterial->pMaterialHolder;
             bHasMaterial = pHolder != 0;
             pMaterial = pHolder ? &pHolder->material : nullptr;
             fThreshold = pBaseMaterial->fThreshold;

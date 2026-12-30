@@ -366,31 +366,31 @@ struct Item
     uint64_t unknown010;
 };
 
-struct Object
+struct bhkCharProxyManager
 {
     uint8_t unknown000[0x10];
-    uint64_t unknown010;
+    uint64_t ProxyControllersA_pBuffer;
     uint8_t unknown018[0x8];
-    uint32_t unknown020;
+    uint32_t ProxyControllersA_iSize;
     uint8_t unknown024[0x10];
-    uint32_t count;
-    uint32_t unknown038;
-    uint32_t unknown03c;
+    uint32_t mProxyControllerIndex_uiSize;
+    uint32_t mProxyControllerIndex_uiFree;
+    uint32_t mProxyControllerIndex_uiLastFree;
     uint8_t unknown040[0x10];
-    Item* items;
+    Item* mProxyControllerIndex_pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_bhkCharProxyController(Item* item, void** data);
 
-void bhkCharProxyManager_UnregisterAllCharProxyControllers(Object* object)
+void bhkCharProxyManager_UnregisterAllCharProxyControllers(bhkCharProxyManager* object)
 {
-    if (object->unknown010 != 0)
-        object->unknown020 = 0;
+    if (object->ProxyControllersA_pBuffer != 0)
+        object->ProxyControllersA_iSize = 0;
 
-    Item* items = object->items;
+    Item* items = object->mProxyControllerIndex_pTable;
     if (items != NULL)
     {
-        uint32_t remaining = object->count;
+        uint32_t remaining = object->mProxyControllerIndex_uiSize;
         while (remaining--)
         {
             if (items->unknown010 != 0)
@@ -403,12 +403,12 @@ void bhkCharProxyManager_UnregisterAllCharProxyControllers(Object* object)
     }
     else
     {
-        object->count = 0;
+        object->mProxyControllerIndex_uiSize = 0;
     }
 
-    uint32_t finalCount = object->count;
-    object->unknown038 = finalCount;
-    object->unknown03c = finalCount;
+    uint32_t finalCount = object->mProxyControllerIndex_uiSize;
+    object->mProxyControllerIndex_uiFree = finalCount;
+    object->mProxyControllerIndex_uiLastFree = finalCount;
 }
 }   // namespace ns_bhkCharProxyManager_UnregisterAllCharProxyControllers
 
@@ -420,7 +420,7 @@ struct hkArr {
     int32_t capacityAndFlags;
 };
 
-struct Obj {
+struct DeferredHkObjectInteractionsCmd {
     void* first;
     hkArr arr;
 };
@@ -428,7 +428,7 @@ struct Obj {
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayBase_hknpCharacterProxy_ObjectInteraction_append(hkArr* arr, void* typeInfo, void* srcData, int32_t srcSize);
 
-Obj* bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor(Obj* self, const Obj* src)
+DeferredHkObjectInteractionsCmd* bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor(DeferredHkObjectInteractionsCmd* self, const DeferredHkObjectInteractionsCmd* src)
 {
     self->first = src->first;
     hkArr* a = &self->arr;
@@ -1001,14 +1001,14 @@ struct ScrapArray {
     BSTArrayBase base;
 };
 
-struct ScrapArraySet {
-    ScrapArraySet* bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_ctor();
+struct ThreadLocalCharRBDeferredCmds {
+    ThreadLocalCharRBDeferredCmds* bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_ctor();
 
     ScrapArray arrays[4];
 };
 
 // Constructs the four scrap arrays in place.
-ScrapArraySet* ScrapArraySet::bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_ctor() {
+ThreadLocalCharRBDeferredCmds* ThreadLocalCharRBDeferredCmds::bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_ctor() {
     arrays[0].Construct();
     arrays[1].Construct();
     arrays[2].Construct();
@@ -1750,19 +1750,19 @@ struct ProxyRecord {
     unsigned char data[24];
 };
 
-struct TaskOwner {
+struct bhkCharProxyController {
     unsigned char unk00[0x8b8];
-    void* activeElement;
+    void* pDeferredCommands;
 };
 
-struct CharProxyTask {
+struct CharProxyBeforeWholePhysicsUpdateTask {
     unsigned char unk00[0x10];
-    TaskOwner* owner;
-    PhysicsRecord** physicsRecords;
-    ProxyRecord** proxyRecords;
+    bhkCharProxyController* pCharProxyController;
+    PhysicsRecord** pDeferredCommandsA;
+    ProxyRecord** pDeferredReleaseColObjs;
 };
 
-void CharProxyBeforeWholePhysicsUpdateTask_process(CharProxyTask* self)
+void CharProxyBeforeWholePhysicsUpdateTask_process(CharProxyBeforeWholePhysicsUpdateTask* self)
 {
     ProfileLog* log = (ProfileLog*)TlsGetValue(hkMonitorStream_m_instance);
     if (log->current < log->end) {
@@ -1775,9 +1775,9 @@ void CharProxyBeforeWholePhysicsUpdateTask_process(CharProxyTask* self)
     bhkAutoWorldMark_UseEmptyMarks[0] = 1;
 
     unsigned long index = hknpSimulationContext_getCurrentThreadNumber();
-    self->owner->activeElement = &(*self->physicsRecords)[index];
-    bhkCharProxyController_BeforeWholePhysicsUpdate(self->owner, &(*self->proxyRecords)[index]);
-    self->owner->activeElement = 0;
+    self->pCharProxyController->pDeferredCommands = &(*self->pDeferredCommandsA)[index];
+    bhkCharProxyController_BeforeWholePhysicsUpdate(self->pCharProxyController, &(*self->pDeferredReleaseColObjs)[index]);
+    self->pCharProxyController->pDeferredCommands = 0;
 
     bhkAutoWorldMark_UseEmptyMarks[0] = 0;
 
@@ -1820,15 +1820,15 @@ struct hkMonitorStream {
 
 struct hknpSimulationContext { static int getCurrentThreadNumber(); };
 
-struct hknpThreadData { char unknown00[0x60]; };
+struct ThreadLocalCharRBDeferredCmds { char unknown00[0x60]; };
 
 struct bhkCharProxyController {
     char unknown00[0x8B8];
-    hknpThreadData* pThreadData;                // +0x8B8
+    ThreadLocalCharRBDeferredCmds* pThreadData;                // +0x8B8
     void BeforeWholePhysicsUpdate_UpdateTriggersSeen();
 };
 
-struct hknpThreadDataArray { hknpThreadData* pFirst; };
+struct hknpThreadDataArray { ThreadLocalCharRBDeferredCmds* pFirst; };
 
 namespace {
 class CharProxyBeforeWholePhysicsUpdateTriggerSeenTask {

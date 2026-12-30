@@ -2304,7 +2304,7 @@ namespace Scaleform
 // @f4 0x142151cf0
 namespace ns_Scaleform_Render_D3D1x_HAL_SetRenderTarget {
 struct MatrixState;
-struct RefCountVImpl;
+struct RefCountImpl;
 struct RenderTargetEntry;
 struct RenderTargetArray;
 struct RenderContext;
@@ -2312,7 +2312,7 @@ struct HAL;
 
 void Scaleform_Render_MatrixState_ctor_Render_HAL(MatrixState* state);
 void Scaleform_RefCountImplCore_dtor(MatrixState* state);
-void Scaleform_RefCountImpl_Release(RefCountVImpl* object);
+void Scaleform_RefCountImpl_Release(RefCountImpl* object);
 void Scaleform_Render_HAL_RenderTargetEntry_operator_assign(RenderTargetEntry* destination, const RenderTargetEntry* source);
 void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(RenderTargetArray* array, const void* source, uint64_t count);
 void Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL(RenderTargetEntry* destination, const RenderTargetEntry* source);
@@ -2370,13 +2370,13 @@ struct RenderContext {
     virtual void unk108(uint32_t flags, void* data, void* extra) = 0;
 };
 
-struct RefCountVImpl {
+struct RefCountImpl {
     virtual void unk00() = 0;
 };
 
 struct MatrixState {
     uint8_t unk00[0x288];
-    RefCountVImpl* refCount;
+    RefCountImpl* refCount;
 };
 
 struct RenderTargetEntry {

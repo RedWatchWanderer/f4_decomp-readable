@@ -490,7 +490,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct VObj {
+struct IVMObjectBindInterface {
     virtual void vf0();
     virtual void vf8();
     virtual void vf10();
@@ -506,9 +506,9 @@ struct Entry {
     Entry* next;
 };
 
-struct Self {
+struct ObjectBindPolicy {
     uint8_t unk0[0x10];
-    VObj* p10;
+    IVMObjectBindInterface* p10;
     uint8_t unk18[0x50 - 0x18];
     BSSpinLock lock;
     uint8_t unk58[0xb4 - 0x58];
@@ -520,9 +520,9 @@ struct Self {
 };
 
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* out, void* key, uint32_t seed);
-extern void BSScript_ObjectBindPolicy_ClearBoundInfo(Self* self, void* key);
+extern void BSScript_ObjectBindPolicy_ClearBoundInfo(ObjectBindPolicy* self, void* key);
 
-void GameScript_ObjectBindPolicy_HandleObjectDeletion(Self* self, void* key) {
+void GameScript_ObjectBindPolicy_HandleObjectDeletion(ObjectBindPolicy* self, void* key) {
     self->p10->vf38();
     LockGuard guard(&self->lock);
     uint32_t h;

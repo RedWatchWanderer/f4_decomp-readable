@@ -7,7 +7,7 @@
 #include <cmath>
 
 // @f4 0x141c2be10
-struct RangeOwner {
+struct NiInterpolator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -70,7 +70,7 @@ struct RangeOwner {
     virtual bool unk1d8();
 };
 
-void NiInterpolator_GetActiveTimeRange(RangeOwner* owner, float* minValue, float* maxValue, bool clamp)
+void NiInterpolator_GetActiveTimeRange(NiInterpolator* owner, float* minValue, float* maxValue, bool clamp)
 {
     owner->unk1d8();
     if (clamp)

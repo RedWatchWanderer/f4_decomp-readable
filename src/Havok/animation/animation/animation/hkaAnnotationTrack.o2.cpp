@@ -3,23 +3,23 @@
 #include <windows.h>
 
 // @f4 0x141a84410
-struct Object;
+struct hkaAnnotationTrack;
 
-struct Object
+struct hkaAnnotationTrack
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
-    unsigned int m14; // +0x14
+    void* m_annotations_m_data; // +0x8
+    int m_annotations_m_size; // +0x10
+    unsigned int m_annotations_m_capacityAndFlags; // +0x14
 };
 
 void hkStringPtr_ctor(void*);
 
-void* hkaAnnotationTrack_ctor(Object* apArg1)
+void* hkaAnnotationTrack_ctor(hkaAnnotationTrack* apArg1)
 {
     hkStringPtr_ctor(apArg1);
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    apArg1->m14 = 0x80000000;
+    apArg1->m_annotations_m_data = 0;
+    apArg1->m_annotations_m_size = 0;
+    apArg1->m_annotations_m_capacityAndFlags = 0x80000000;
     return apArg1;
 }

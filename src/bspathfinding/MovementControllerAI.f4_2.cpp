@@ -61,8 +61,8 @@ private:
     }
 };
 
-struct MovementVector4 {
-    explicit MovementVector4(float delta) : time(delta), x(0.0f), y(0.0f), z(0.0f) {}
+struct MovementHandlerUpdateDataLargeDelta {
+    explicit MovementHandlerUpdateDataLargeDelta(float delta) : time(delta), x(0.0f), y(0.0f), z(0.0f) {}
 
     float time;
     float x, y, z;
@@ -81,7 +81,7 @@ struct MovementUpdateDataLargeDelta {
     float deltaTime;
     uint32_t stepCount;
     float stepDeltaTime;
-    MovementVector4 movement;
+    MovementHandlerUpdateDataLargeDelta movement;
     MovementHandlerOutputDataLargeDelta output;
 };
 

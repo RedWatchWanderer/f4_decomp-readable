@@ -115,7 +115,7 @@ void Obj::NiTCBPosKey_LoadBinary(NiStream* stream) {
 
 // @f4 0x141c53090
 namespace ns_NiTCBPosKey_SaveToStream {
-class Stream {
+class NiBinaryStream {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -125,12 +125,12 @@ public:
     virtual void Unk05();
     virtual uint64_t Read(void* destination, uint32_t size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Loader {
+struct NiStream {
     uint8_t unk00[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 struct Record {
@@ -141,20 +141,20 @@ struct Record {
     uint8_t unk1c[0x30];
 };
 
-void NiPosKey_SaveBinary(Loader* loader, Record* record);
+void NiPosKey_SaveBinary(NiStream* loader, Record* record);
 
-void NiTCBPosKey_SaveToStream(Loader* loader, Record* records, uint32_t count)
+void NiTCBPosKey_SaveToStream(NiStream* loader, Record* records, uint32_t count)
 {
     for (uint32_t i = 0; i < count; i++)
     {
         Record* record = &records[i];
         NiPosKey_SaveBinary(loader, record);
-        Stream* stream = loader->stream;
-        stream->position += stream->Read(&record->first, 4);
-        stream = loader->stream;
-        stream->position += stream->Read(&record->second, 4);
-        stream = loader->stream;
-        stream->position += stream->Read(&record->third, 4);
+        NiBinaryStream* stream = loader->m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->Read(&record->first, 4);
+        stream = loader->m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->Read(&record->second, 4);
+        stream = loader->m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->Read(&record->third, 4);
     }
 }
 }   // namespace ns_NiTCBPosKey_SaveToStream
@@ -368,103 +368,103 @@ void NiTCBPosKey::InterpolateD2(float fTime, const NiAnimationKey* pKey0, const 
 
 // @f4 0x141c53a20
 namespace ns_NiTCBPosKey_FillDerivedVals {
-struct CurveVector {
+struct NiPoint3 {
     float x, y, z;
 
-    CurveVector(float a, float b, float c) : x(a), y(b), z(c) {}
-    CurveVector(const CurveVector &other) : x(other.x), y(other.y), z(other.z) {}
+    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
 
-    CurveVector &operator=(const CurveVector &other) {
+    NiPoint3 &operator=(const NiPoint3 &other) {
         x = other.x;
         y = other.y;
         z = other.z;
         return *this;
     }
 
-    CurveVector operator-(const CurveVector &other) const {
-        return CurveVector(x - other.x, y - other.y, z - other.z);
+    NiPoint3 operator-(const NiPoint3 &other) const {
+        return NiPoint3(x - other.x, y - other.y, z - other.z);
     }
 
-    CurveVector operator+(const CurveVector &other) const {
-        return CurveVector(x + other.x, y + other.y, z + other.z);
+    NiPoint3 operator+(const NiPoint3 &other) const {
+        return NiPoint3(x + other.x, y + other.y, z + other.z);
     }
 
-    CurveVector operator*(float scale) const { return CurveVector(scale * x, scale * y, scale * z); }
+    NiPoint3 operator*(float scale) const { return NiPoint3(scale * x, scale * y, scale * z); }
 };
 
-struct TCBPositionKey {
-    float time;
-    CurveVector position;
+struct NiTCBPosKey {
+    float m_fTime;
+    NiPoint3 m_Pos;
     float tension, continuity, bias;
-    CurveVector incoming, outgoing, quadratic, cubic;
+    NiPoint3 incoming, outgoing, quadratic, cubic;
 };
 
-void NiTCBPosKey_CalculateDVals(TCBPositionKey *key, const CurveVector &previous, const CurveVector &next,
+void NiTCBPosKey_CalculateDVals(NiTCBPosKey *key, const NiPoint3 &previous, const NiPoint3 &next,
                    float previousInterval, float nextInterval);
 
 // src: reasoned from the registered TCB position-key tangent and coefficient calculations.
-void FillTCBPositionCoefficients(TCBPositionKey *keys, unsigned count) {
+void FillTCBPositionCoefficients(NiTCBPosKey *keys, unsigned count) {
     const unsigned last = count - 1;
     if (count >= 2) {
-        NiTCBPosKey_CalculateDVals(keys, keys[0].position * 2.0f - keys[1].position, keys[1].position, 1.0f, 1.0f);
+        NiTCBPosKey_CalculateDVals(keys, keys[0].m_Pos * 2.0f - keys[1].m_Pos, keys[1].m_Pos, 1.0f, 1.0f);
         for (unsigned i = 1, previousIndex = 0; i < last; ++i, ++previousIndex) {
-            TCBPositionKey &center = keys[i];
-            const TCBPositionKey &previous = keys[previousIndex];
-            const TCBPositionKey &following = keys[i + 1];
-            NiTCBPosKey_CalculateDVals(&center, previous.position, following.position, center.time - previous.time,
-                          following.time - center.time);
+            NiTCBPosKey &center = keys[i];
+            const NiTCBPosKey &previous = keys[previousIndex];
+            const NiTCBPosKey &following = keys[i + 1];
+            NiTCBPosKey_CalculateDVals(&center, previous.m_Pos, following.m_Pos, center.m_fTime - previous.m_fTime,
+                          following.m_fTime - center.m_fTime);
         }
         const unsigned penultimate = count - 2;
-        NiTCBPosKey_CalculateDVals(&keys[last], keys[penultimate].position,
-                      keys[last].position * 2.0f - keys[penultimate].position, 1.0f, 1.0f);
+        NiTCBPosKey_CalculateDVals(&keys[last], keys[penultimate].m_Pos,
+                      keys[last].m_Pos * 2.0f - keys[penultimate].m_Pos, 1.0f, 1.0f);
     }
     for (unsigned i = 0; i < last; ++i) {
-        TCBPositionKey &left = keys[i];
-        const TCBPositionKey &right = keys[i + 1];
-        const CurveVector &start = left.position;
-        left.quadratic = (right.position - start) * 3.0f - (left.outgoing * 2.0f + right.incoming);
-        left.cubic = (left.outgoing + right.incoming) - (right.position - start) * 2.0f;
+        NiTCBPosKey &left = keys[i];
+        const NiTCBPosKey &right = keys[i + 1];
+        const NiPoint3 &start = left.m_Pos;
+        left.quadratic = (right.m_Pos - start) * 3.0f - (left.outgoing * 2.0f + right.incoming);
+        left.cubic = (left.outgoing + right.incoming) - (right.m_Pos - start) * 2.0f;
     }
 }
 }   // namespace ns_NiTCBPosKey_FillDerivedVals
 
 // @f4 0x141c53cb0
 namespace ns_NiTCBPosKey_CalculateDVals {
-struct CurveVector {
+struct NiPoint3 {
     float x, y, z;
 
-    CurveVector(float a, float b, float c) : x(a), y(b), z(c) {}
-    CurveVector(const CurveVector& other) : x(other.x), y(other.y), z(other.z) {}
+    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
 
-    CurveVector& operator=(const CurveVector& other) {
+    NiPoint3& operator=(const NiPoint3& other) {
         x = other.x;
         y = other.y;
         z = other.z;
         return *this;
     }
 
-    CurveVector& operator+=(const CurveVector& other) {
+    NiPoint3& operator+=(const NiPoint3& other) {
         x += other.x;
         y += other.y;
         z += other.z;
         return *this;
     }
 
-    CurveVector operator-(const CurveVector& other) const {
-        return CurveVector(x - other.x, y - other.y, z - other.z);
+    NiPoint3 operator-(const NiPoint3& other) const {
+        return NiPoint3(x - other.x, y - other.y, z - other.z);
     }
 
-    CurveVector operator+(const CurveVector& other) const {
-        CurveVector result = *this;
+    NiPoint3 operator+(const NiPoint3& other) const {
+        NiPoint3 result = *this;
         result += other;
         return result;
     }
 
-    CurveVector operator*(float scale) const {
-        return CurveVector(scale * x, scale * y, scale * z);
+    NiPoint3 operator*(float scale) const {
+        return NiPoint3(scale * x, scale * y, scale * z);
     }
 
-    CurveVector& operator*=(float scale) {
+    NiPoint3& operator*=(float scale) {
         x *= scale;
         y *= scale;
         z *= scale;
@@ -472,18 +472,18 @@ struct CurveVector {
     }
 };
 
-struct TCBPositionKey {
-    float time;
-    CurveVector position;
+struct NiTCBPosKey {
+    float m_fTime;
+    NiPoint3 m_Pos;
     float tension, continuity, bias;
-    CurveVector incoming, outgoing;
+    NiPoint3 incoming, outgoing;
 };
 
-void NiTCBPosKey_CalculateDVals(TCBPositionKey* key, const CurveVector& previous, const CurveVector& next,
+void NiTCBPosKey_CalculateDVals(NiTCBPosKey* key, const NiPoint3& previous, const NiPoint3& next,
                    float previousInterval, float nextInterval)
 {
-    CurveVector before = key->position - previous;
-    CurveVector after = next - key->position;
+    NiPoint3 before = key->m_Pos - previous;
+    NiPoint3 after = next - key->m_Pos;
 
     float plusBias = 1.0f + key->bias;
     float minusBias = 1.0f - key->bias;

@@ -473,12 +473,12 @@ public:
 };
 
 #pragma pack(push, 1)
-struct BGSSaveFormHeader
+struct BGSSaveLoadFormHeader
 {
     uint8_t aNumericID[3];
     BGSChangeFlags ChangeFlags;
-    uint8_t cFormInfo;
-    uint8_t cMinorVersion;
+    uint8_t FormInfo;
+    uint8_t cVersion;
 };
 #pragma pack(pop)
 
@@ -493,7 +493,7 @@ public:
         ENUM_FORM_ID aeFormType,
         uint8_t acMinorVersion);
 
-    BGSSaveFormHeader Header;
+    BGSSaveLoadFormHeader Header;
     uint8_t aHeaderAlignment[7];
     TESForm* pForm;
 };
@@ -1684,7 +1684,7 @@ struct HashTable {
     void* field_20;
 };
 
-struct SaveLoadReferencesMap {
+struct BGSSaveLoadReferencesMap {
     char field_00[0x8];
     HashTable table;
     char field_30[0x60];
@@ -1701,7 +1701,7 @@ void BSCRC32_GenerateCRC_2(Key* result, uint32_t id, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(HashTable* table, void* first, uint32_t hash, uint32_t* key, uint32_t* value, void* extra);
 void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(HashTable* table);
 
-void BGSSaveLoadReferencesMap_AddMovedReference(SaveLoadReferencesMap* map, uint32_t id)
+void BGSSaveLoadReferencesMap_AddMovedReference(BGSSaveLoadReferencesMap* map, uint32_t id)
 {
     uint8_t previous;
     Key key;
@@ -1783,26 +1783,26 @@ struct Entry {
     Entry* next;
 };
 
-struct Self {
+struct BGSSaveLoadReferencesMap {
     uint8_t unk0[0x0c];
-    uint32_t capacity;
+    uint32_t MovedReferencesMap_uiSize;
     uint64_t unk10;
-    Entry* sentinel;
+    Entry* MovedReferencesMap_pTerminator;
     uint64_t unk20;
-    Entry* entries;
+    Entry* MovedReferencesMap_pTable;
     uint8_t unk30[0x90 - 0x30];
     BSSpinLock lock;
 };
 
 extern void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 
-bool BGSSaveLoadReferencesMap_GetMovedReference(Self* self, uint32_t key) {
+bool BGSSaveLoadReferencesMap_GetMovedReference(BGSSaveLoadReferencesMap* self, uint32_t key) {
     LockGuard guard(&self->lock);
     uint32_t h;
     BSCRC32_GenerateCRC_2(&h, key, 0);
     Entry* found = 0;
-    if (self->entries) {
-        Entry* e = &self->entries[h & (self->capacity - 1)];
+    if (self->MovedReferencesMap_pTable) {
+        Entry* e = &self->MovedReferencesMap_pTable[h & (self->MovedReferencesMap_uiSize - 1)];
         if (e && e->next) {
             do {
                 if (e->key == key) {
@@ -1810,7 +1810,7 @@ bool BGSSaveLoadReferencesMap_GetMovedReference(Self* self, uint32_t key) {
                     break;
                 }
                 e = e->next;
-            } while (e && e != self->sentinel);
+            } while (e && e != self->MovedReferencesMap_pTerminator);
         }
     }
     return found != 0;

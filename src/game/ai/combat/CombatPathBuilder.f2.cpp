@@ -435,9 +435,9 @@ void CombatPathBuilderOpen::ConstructDetailedPath() {
 
 // @f4 0x1411e97a0
 namespace ns_Find_CombatNavmeshSearchNode_ArrayEqualFunctor {
-struct PathPosition {
+struct NiPoint3 {
     float x, y, z;
-    bool operator==(const PathPosition &other) const {
+    bool operator==(const NiPoint3 &other) const {
         return x == other.x && y == other.y && z == other.z;
     }
 };
@@ -445,25 +445,25 @@ struct PathTriangle {
     const void *navigation;
     unsigned short triangle;
 };
-struct PathLocation {
+struct CombatNavmeshSearchNode {
     PathTriangle surface;
-    PathPosition position;
+    NiPoint3 Location;
     unsigned char traversalData[12];
 
-    bool operator==(const PathLocation &other) const {
+    bool operator==(const CombatNavmeshSearchNode &other) const {
         return surface.navigation == other.surface.navigation && surface.triangle == other.surface.triangle &&
-               position == other.position;
+               Location == other.Location;
     }
 };
-static_assert(sizeof(PathLocation) == 40, "path location layout");
+static_assert(sizeof(CombatNavmeshSearchNode) == 40, "path location layout");
 struct PathLocations : BSTArrayHeapAllocator, BSTArrayBase {
-    const PathLocation &operator[](unsigned index) const {
-        return static_cast<const PathLocation *>(data)[index];
+    const CombatNavmeshSearchNode &operator[](unsigned index) const {
+        return static_cast<const CombatNavmeshSearchNode *>(data)[index];
     }
 };
 
 // src: REASONED from the combat path caller and the location equality test.
-unsigned Find_CombatNavmeshSearchNode(const PathLocations &locations, const PathLocation &key, unsigned start) {
+unsigned Find_CombatNavmeshSearchNode(const PathLocations &locations, const CombatNavmeshSearchNode &key, unsigned start) {
     unsigned result = unsigned(-1);
     for (unsigned i = start; i < locations.size && result == unsigned(-1); ++i)
         if (locations[i] == key)

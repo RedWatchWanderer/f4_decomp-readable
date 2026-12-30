@@ -89,22 +89,22 @@ struct Str {
     uint64_t cap;    // +0x18
 };
 
-struct Self {
+struct FutBinaryFileC {
     char pad[0x28];
-    Str str;         // +0x28
-    void* field48;   // +0x48
+    Str fileId;         // +0x28
+    void* fptr;   // +0x48
 };
 
 void fr2Assert(const char*, int);
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(Str*, const Str*, uint64_t, uint64_t);
 
-void FutBinaryFileC_changeFileId(Self* self, Str* other)
+void FutBinaryFileC_changeFileId(FutBinaryFileC* self, Str* other)
 {
     if (other->size != 8)
         fr2Assert("binaryFile.cpp", 0x2d);
-    if (self->field48 != 0)
+    if (self->fptr != 0)
         fr2Assert("binaryFile.cpp", 0x2e);
-    Str* s = &self->str;
+    Str* s = &self->fileId;
     if (s != other)
         std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(s, other, 0, (uint64_t)-1);
     if (s->cap >= 0x10)

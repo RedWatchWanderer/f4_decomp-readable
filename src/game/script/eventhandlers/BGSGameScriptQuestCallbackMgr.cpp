@@ -735,7 +735,7 @@ struct StreamBuffer {
     uint8_t* pos;     // +0x10
 };
 
-struct Stream;
+struct BSStorage;
 
 struct StreamVtbl {
     void* unk00;
@@ -743,15 +743,15 @@ struct StreamVtbl {
     void* unk10;
     void* unk18;
     void* unk20;
-    uint32_t (*write)(Stream* self, uint32_t size, void* data);  // +0x28
+    uint32_t (*write)(BSStorage* self, uint32_t size, void* data);  // +0x28
 };
 
-struct Stream {
+struct BSStorage {
     StreamVtbl* vtbl;     // +0x00
-    uint32_t unk08;
+    uint32_t uiRefCount;
     uint32_t unk0C;
-    StreamBuffer* buffer; // +0x10
-    bool flag18;          // +0x18
+    StreamBuffer* upStreamBuffer; // +0x10
+    bool UseStreamBuffer;          // +0x18
 };
 
 // The per-context record that tracks pending writes.  src: modding community
@@ -767,7 +767,7 @@ struct WriteRecord {
     void* entries;      // +0x20
 };
 
-struct WriteContext {
+struct WaitingOnQuestStageScripts {
     uint64_t unk00;
     uint64_t unk08;
     WriteRecord record; // +0x10
@@ -778,21 +778,21 @@ struct NotifyArgs {
     bool flag1;     // +0x01
     uint16_t unk02;
     uint32_t unk04;
-    Stream* stream; // +0x08
+    BSStorage* stream; // +0x08
 };
 
-uint32_t BSStorage_PrepareStreamBuffer(Stream* stream, uint32_t size);
+uint32_t BSStorage_PrepareStreamBuffer(BSStorage* stream, uint32_t size);
 uint32_t BSTScatterTableBase_ForEachImpl_WaitingOnQuestStageItemScripts(WriteRecord* record, NotifyArgs* args);
 
-bool GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_Save(WriteContext* ctx, Stream* stream) {
+bool GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_Save(WaitingOnQuestStageScripts* ctx, BSStorage* stream) {
     WriteRecord* rec = &ctx->record;
     uint32_t value = rec->field04 - rec->field08;
     uint32_t r;
 
-    if (stream->flag18 && stream->buffer) {
+    if (stream->UseStreamBuffer && stream->upStreamBuffer) {
         r = BSStorage_PrepareStreamBuffer(stream, 4);
         if (r == 0) {
-            StreamBuffer* buf = stream->buffer;
+            StreamBuffer* buf = stream->upStreamBuffer;
             *(uint32_t*)buf->pos = value;
             buf->pos += 4;
         }
@@ -2292,7 +2292,7 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_WaitingOnQuestStartScripts(Cls
 
 // @f4 0x14134e500
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr {
-struct RefObj {
+struct WaitingOnProcessEventScripts {
     volatile long refCount;
     uint32_t unk04;
     uint64_t member08;
@@ -2306,11 +2306,11 @@ void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(uint64_t* m)
 }
 
 struct SmartPtr {
-    RefObj* ptr;
+    WaitingOnProcessEventScripts* ptr;
 
     __forceinline SmartPtr& operator=(const SmartPtr& other) {
-        RefObj* old = ptr;
-        RefObj* p = other.ptr;
+        WaitingOnProcessEventScripts* old = ptr;
+        WaitingOnProcessEventScripts* p = other.ptr;
         if (p != old) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
@@ -2579,7 +2579,7 @@ bool UintBSTSmartPointerGameScript_QuestMgrInternal_WaitingOnQuestStageScriptsBS
 
 // @f4 0x14134ea00
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_4 {
-struct RefObj {
+struct WaitingOnQuestStartScripts {
     volatile long refCount;
     uint32_t unk04;
     uint64_t member08;
@@ -2593,11 +2593,11 @@ void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(uint64_t* m)
 }
 
 struct SmartPtr {
-    RefObj* ptr;
+    WaitingOnQuestStartScripts* ptr;
 
     __forceinline SmartPtr& operator=(const SmartPtr& other) {
-        RefObj* old = ptr;
-        RefObj* p = other.ptr;
+        WaitingOnQuestStartScripts* old = ptr;
+        WaitingOnQuestStartScripts* p = other.ptr;
         if (p != old) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
@@ -3240,17 +3240,17 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct ValueList { void* entries; };
-struct SharedValues
+struct WaitingOnQuestStageScripts
 {
-    long references;
-    uint32_t flags;
+    long uiRefCount;
+    uint32_t uiQuestFormID;
     void* type;
     ValueList values;
 };
 struct ValueHandle
 {
     void* type;
-    SharedValues* shared;
+    WaitingOnQuestStageScripts* shared;
     void* value;
 };
 
@@ -3259,9 +3259,9 @@ void BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(ValueList* val
 
 void BSTScatterTableEntry_dtor_WaitingOnQuestStageScripts(ValueHandle* handle)
 {
-    SharedValues* shared = handle->shared;
+    WaitingOnQuestStageScripts* shared = handle->shared;
     handle->value = 0;
-    if (shared && !_InterlockedDecrement(&shared->references))
+    if (shared && !_InterlockedDecrement(&shared->uiRefCount))
     {
         BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(&shared->values, BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts, true);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3361,16 +3361,16 @@ void BSTSmartPointer_dtor_WaitingOnQuestStageItemScripts(char* self)
 // @f4 0x14134fe40
 namespace ns_BSTSmartPointer_dtor_WaitingOnQuestStageScripts {
 
-struct RefCounted
+struct WaitingOnQuestStageScripts
 {
-    long refCount;
+    long uiRefCount;
     uint8_t unknown004[0xC];
     uint8_t unknown010;
 };
 
 struct Reference
 {
-    RefCounted* object;
+    WaitingOnQuestStageScripts* object;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3385,10 +3385,10 @@ void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
 void BSTSmartPointer_dtor_WaitingOnQuestStageScripts(Reference* reference)
 {
-    RefCounted* object = reference->object;
+    WaitingOnQuestStageScripts* object = reference->object;
     if (object == NULL)
         return;
-    if (_InterlockedDecrement(&object->refCount) != 0)
+    if (_InterlockedDecrement(&object->uiRefCount) != 0)
         return;
     BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts_address, true);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -3400,7 +3400,7 @@ void BSTSmartPointer_dtor_WaitingOnQuestStageScripts(Reference* reference)
 // @f4 0x14134fea0
 namespace ns_BSTSmartPointer_dtor_WaitingOnQuestStartScripts {
 // A reference-counted record: the count is followed by the array payload.
-struct RefCountedArray {
+struct WaitingOnQuestStartScripts {
     volatile long refCount;
     uint32_t reserved;
     char array[8]; // payload managed by the array destructor
@@ -3408,7 +3408,7 @@ struct RefCountedArray {
 
 // Smart-pointer-like wrapper that owns one of these records.
 struct ArrayHandle {
-    RefCountedArray* record;
+    WaitingOnQuestStartScripts* record;
 };
 
 // Global memory manager and its one-time initialization state.
@@ -3423,7 +3423,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* block, uint32_t alig
 // last reference goes away.
 void BSTSmartPointer_dtor_WaitingOnQuestStartScripts(ArrayHandle* handle)
 {
-    RefCountedArray* record = handle->record;
+    WaitingOnQuestStartScripts* record = handle->record;
     if (record == nullptr)
         return;
 
@@ -3451,9 +3451,9 @@ struct Second {
 };
 
 // An object with members at +0x8 and +0x28.  src: reasoned name
-struct Owner {
+struct WaitingOnQuestStageItemScripts {
     char unknown000[0x8];
-    First first;
+    First kScripts;
     char unknown009[0x1f];
     Second second;
 
@@ -3464,10 +3464,10 @@ void BSTScatterTableBase_dtor_uint_bool(Second* second);
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(First* first);
 
 // Tears the members down, last first.
-void Owner::GameScript_WaitingOnQuestStageItemScripts_dtor()
+void WaitingOnQuestStageItemScripts::GameScript_WaitingOnQuestStageItemScripts_dtor()
 {
     BSTScatterTableBase_dtor_uint_bool(&second);
-    BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&first);
+    BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&kScripts);
 }
 }   // namespace ns_GameScript_WaitingOnQuestStageItemScripts_dtor
 
@@ -4252,23 +4252,23 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct IVirtualMachine {
     void** vtable;
     volatile long refCount;
 };
 
-struct Cls {
+struct ScriptWithStage {
     uint8_t unk00[0x10];
-    RefCounted* ref;
+    IVirtualMachine* ref;
 };
 
-extern "C" Cls* GameScript_ScriptWithStage_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" ScriptWithStage* GameScript_ScriptWithStage_scalar_deleting_dtor(ScriptWithStage* self, uint32_t flags)
 {
-    RefCounted* ref = self->ref;
+    IVirtualMachine* ref = self->ref;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             ref->vtable[0];
-            reinterpret_cast<void(*)(RefCounted*, int)>(ref->vtable[0])(ref, 1);
+            reinterpret_cast<void(*)(IVirtualMachine*, int)>(ref->vtable[0])(ref, 1);
         }
     }
     if (flags & 1) {
@@ -4290,7 +4290,7 @@ extern "C" void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);   
 extern "C" void MemoryManager_Deallocate(void* buffer, void* object, bool release); // MemoryManager::Deallocate  // src: PDB 1.10.155
 
 // Reference-counted script VM a suspended script keeps alive.  src: PDB 1.10.155
-struct ScriptVMHandle
+struct IVirtualMachine
 {
     virtual void Release(int releaseKind) = 0;  // vtable slot 0
     volatile long refCount;                     // offset 8
@@ -4300,13 +4300,13 @@ struct ScriptVMHandle
 struct SuspendedScript
 {
     uint32_t uiStackID;      // offset 0
-    ScriptVMHandle* pVM;     // offset 8
+    IVirtualMachine* pVM;     // offset 8
 };
 
 // GameScript::SuspendedScript::`scalar deleting destructor'  // src: PDB 1.10.155
 SuspendedScript* GameScript_SuspendedScript_scalar_deleting_dtor(SuspendedScript* self, int flags)
 {
-    ScriptVMHandle* vm = self->pVM;
+    IVirtualMachine* vm = self->pVM;
     if (vm && _InterlockedDecrement(&vm->refCount) == 0)
         vm->Release(1);
     if (flags & 1)
@@ -4332,16 +4332,16 @@ struct Member08
     void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor();
 };
 
-struct Owner
+struct WaitingOnProcessEventScripts
 {
     uint64_t unk00;
     Member08 member;
 
-    Owner* GameScript_QuestMgrInternal_WaitingOnProcessEventScripts_scalar_deleting_dtor(uint32_t flags);
+    WaitingOnProcessEventScripts* GameScript_QuestMgrInternal_WaitingOnProcessEventScripts_scalar_deleting_dtor(uint32_t flags);
 };
 
 // Scalar deleting destructor: destroys the member at +0x08, then frees the object when bit 0 is set.
-Owner* Owner::GameScript_QuestMgrInternal_WaitingOnProcessEventScripts_scalar_deleting_dtor(uint32_t flags)
+WaitingOnProcessEventScripts* WaitingOnProcessEventScripts::GameScript_QuestMgrInternal_WaitingOnProcessEventScripts_scalar_deleting_dtor(uint32_t flags)
 {
     member.BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor();
     if (flags & 1)
@@ -4370,19 +4370,19 @@ struct Member28
 	char data[0x8];
 };
 
-struct Object
+struct WaitingOnQuestStageItemScripts
 {
 	char pad00[0x8];
-	Member8 k8;
+	Member8 kScripts;
 	Member28 k28;
 };
 void BSTScatterTableBase_dtor_uint_bool(void* apThis);
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(void* apThis);
 
-Object* GameScript_WaitingOnQuestStageItemScripts_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+WaitingOnQuestStageItemScripts* GameScript_WaitingOnQuestStageItemScripts_scalar_deleting_dtor(WaitingOnQuestStageItemScripts* apThis, unsigned int auiFlags)
 {
 	BSTScatterTableBase_dtor_uint_bool(&apThis->k28);
-	BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&apThis->k8);
+	BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&apThis->kScripts);
 	if (auiFlags & 1)
 	{
 		if (MemoryManager_Instance_uiinitFence != 2)
@@ -4395,7 +4395,7 @@ Object* GameScript_WaitingOnQuestStageItemScripts_scalar_deleting_dtor(Object* a
 
 // @f4 0x141351030
 namespace ns_GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_scalar_deleting_dtor {
-struct ManagedObject {
+struct WaitingOnQuestStageScripts {
     uint8_t header[0x10];
     uint8_t members[0x10];
 };
@@ -4408,7 +4408,7 @@ void BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(void* members,
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
-void* GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
+void* GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_scalar_deleting_dtor(WaitingOnQuestStageScripts* object, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(object->members, BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts, true);
     if (flags & 1) {
@@ -4440,15 +4440,15 @@ struct ScriptEntryArray
 
 void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(ScriptEntryArray* entries);
 
-struct ScriptEntryOwner
+struct WaitingOnQuestStartScripts
 {
     const void* dispatch;
     ScriptEntryArray entries;
 
-    ScriptEntryOwner* GameScript_QuestMgrInternal_WaitingOnQuestStartScripts_scalar_deleting_dtor(uint32_t deleteFlags);
+    WaitingOnQuestStartScripts* GameScript_QuestMgrInternal_WaitingOnQuestStartScripts_scalar_deleting_dtor(uint32_t deleteFlags);
 };
 
-ScriptEntryOwner* ScriptEntryOwner::GameScript_QuestMgrInternal_WaitingOnQuestStartScripts_scalar_deleting_dtor(uint32_t deleteFlags)
+WaitingOnQuestStartScripts* WaitingOnQuestStartScripts::GameScript_QuestMgrInternal_WaitingOnQuestStartScripts_scalar_deleting_dtor(uint32_t deleteFlags)
 {
     BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(&entries);
     if (deleteFlags & 1)
@@ -4464,9 +4464,9 @@ ScriptEntryOwner* ScriptEntryOwner::GameScript_QuestMgrInternal_WaitingOnQuestSt
 // @f4 0x141351140
 namespace ns_BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGameScriptQuestCallbackMgr {
 struct Object;
-struct Arg1;
+struct ScriptWithStage;
 struct Elem2_0;
-struct Type3_10;
+struct IVirtualMachine;
 
 struct Object
 {
@@ -4474,14 +4474,14 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct ScriptWithStage
 {
 	unsigned char u0;
 	char pad01[0x3];
 	unsigned int u4;
 	unsigned int u8;
 	char pad0c[0x4];
-	Type3_10* p10;
+	IVirtualMachine* p10;
 };
 
 struct Elem2_0
@@ -4491,16 +4491,16 @@ struct Elem2_0
 	unsigned int u4;
 	unsigned int u8;
 	char pad0c[0x4];
-	Type3_10* p10;
+	IVirtualMachine* p10;
 };
 
-struct Type3_10
+struct IVirtualMachine
 {
 	char pad00[0x8];
 	volatile long u8;
 };
 
-unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGameScriptQuestCallbackMgr(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGameScriptQuestCallbackMgr(Object* apThis, ScriptWithStage* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -4513,7 +4513,7 @@ unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGa
 	v2->u4 = apArg1->u4;
 	v2->u8 = apArg1->u8;
 	v2->p10 = apArg1->p10;
-	Type3_10* p102 = apArg1->p10;
+	IVirtualMachine* p102 = apArg1->p10;
 	if (p102)
 	{
 	_InterlockedIncrement(&p102->u8);
@@ -4526,9 +4526,9 @@ unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGa
 // @f4 0x1413511c0
 namespace ns_BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGameScriptQuestCallbackMgr_2 {
 struct Object;
-struct Arg1;
+struct ScriptWithStage;
 struct Elem2_0;
-struct Type3_10;
+struct IVirtualMachine;
 
 struct Object
 {
@@ -4536,14 +4536,14 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct ScriptWithStage
 {
 	unsigned char u0;
 	char pad01[0x3];
 	unsigned int u4;
 	unsigned int u8;
 	char pad0c[0x4];
-	Type3_10* p10;
+	IVirtualMachine* p10;
 };
 
 struct Elem2_0
@@ -4553,16 +4553,16 @@ struct Elem2_0
 	unsigned int u4;
 	unsigned int u8;
 	char pad0c[0x4];
-	Type3_10* p10;
+	IVirtualMachine* p10;
 };
 
-struct Type3_10
+struct IVirtualMachine
 {
 	char pad00[0x8];
 	volatile long u8;
 };
 
-unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGameScriptQuestCallbackMgr_2(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGameScriptQuestCallbackMgr_2(Object* apThis, ScriptWithStage* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -4577,7 +4577,7 @@ unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGa
 	v2->u4 = apArg1->u4;
 	v2->u8 = apArg1->u8;
 	v2->p10 = apArg1->p10;
-	Type3_10* p102 = apArg1->p10;
+	IVirtualMachine* p102 = apArg1->p10;
 	if (p102)
 	{
 	_InterlockedIncrement(&p102->u8);
@@ -4591,9 +4591,9 @@ unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGa
 // @f4 0x141351250
 namespace ns_BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGameScriptQuestCallbackMgr {
 struct Object;
-struct Arg1;
+struct SuspendedScript;
 struct Elem2_0;
-struct Type3_8;
+struct IVirtualMachine;
 
 struct Object
 {
@@ -4601,27 +4601,27 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct SuspendedScript
 {
 	unsigned int u0;
 	char pad04[0x4];
-	Type3_8* p8;
+	IVirtualMachine* p8;
 };
 
 struct Elem2_0
 {
 	unsigned int u0;
 	char pad04[0x4];
-	Type3_8* p8;
+	IVirtualMachine* p8;
 };
 
-struct Type3_8
+struct IVirtualMachine
 {
 	char pad00[0x8];
 	volatile long u8;
 };
 
-unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGameScriptQuestCallbackMgr(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGameScriptQuestCallbackMgr(Object* apThis, SuspendedScript* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -4631,7 +4631,7 @@ unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGa
 	{
 	v1->u0 = apArg1->u0;
 	v1->p8 = apArg1->p8;
-	Type3_8* v2 = apArg1->p8;
+	IVirtualMachine* v2 = apArg1->p8;
 	if (v2)
 	{
 	_InterlockedIncrement(&v2->u8);
@@ -4764,7 +4764,7 @@ namespace GameScript
 // @f4 0x1413513e0
 namespace ns_GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript {
 // A reference-counted object (count at 0x08, deleting destructor first in the vtable).
-class GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript_RefObject
+class IVirtualMachine
 {
 public:
     virtual void DeleteThis(uint32_t flags) throw();
@@ -4774,7 +4774,7 @@ public:
 // src: Gamebryo NiPointer
 struct LocalNiPointer
 {
-    LocalNiPointer(GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript_RefObject* object) : object(object)
+    LocalNiPointer(IVirtualMachine* object) : object(object)
     {
         if (object)
             _InterlockedIncrement(&object->refCount);
@@ -4789,7 +4789,7 @@ struct LocalNiPointer
         if (object && _InterlockedDecrement(&object->refCount) == 0)
             object->DeleteThis(1);
     }
-    GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript_RefObject* object;
+    IVirtualMachine* object;
 };
 
 // An id with the object it names (16 bytes).
@@ -4813,15 +4813,15 @@ public:
 };
 
 // Reasoned: a list of objects by id (the array at 0x08).
-struct GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript_Registry
+struct WaitingOnQuestStageItemScripts
 {
-    void GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript(uint32_t id, GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript_RefObject* object);
+    void GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript(uint32_t id, IVirtualMachine* object);
 
     uint64_t            unk00;
     GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript_Array entries; // 0x08
 };
 
-void GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript_Registry::GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript(uint32_t id, GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript_RefObject* object)
+void WaitingOnQuestStageItemScripts::GameScript_WaitingOnQuestStageItemScripts_AddWaitingScript(uint32_t id, IVirtualMachine* object)
 {
     LocalNiPointer held(object);
     entries.Add(id, held);
@@ -6560,7 +6560,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_WaitingOnProcessEventScripts(char*
 
 // @f4 0x141352ca0
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_WaitingOnQuestStageItemScripts {
-struct BSTSmartPointerIntrusiveRefCount_Release_WaitingOnQuestStageItemScripts_Object {
+struct WaitingOnQuestStageItemScripts {
     volatile long refCount;
     uint8_t reserved0[4];
     uint8_t first[0x20];
@@ -6576,7 +6576,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Drops a reference; at zero destroys the two members and frees the object through the pool.
-void BSTSmartPointerIntrusiveRefCount_Release_WaitingOnQuestStageItemScripts(BSTSmartPointerIntrusiveRefCount_Release_WaitingOnQuestStageItemScripts_Object* object)
+void BSTSmartPointerIntrusiveRefCount_Release_WaitingOnQuestStageItemScripts(WaitingOnQuestStageItemScripts* object)
 {
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         BSTScatterTableBase_dtor_uint_bool(object->second);
@@ -6603,16 +6603,16 @@ void BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(void* contents
 void BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts_address(void* item);
 
 // A BSIntrusiveRefCounted container.
-struct Shared {
-    long refCount;      // 00
+struct WaitingOnQuestStageScripts {
+    long uiRefCount;      // 00
     char pad04[0xc];
     char contents[8];   // 10
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_Release_WaitingOnQuestStageScripts(Shared* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_WaitingOnQuestStageScripts(WaitingOnQuestStageScripts* shared)
 {
-    if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
+    if (shared != NULL && _InterlockedDecrement(&shared->uiRefCount) == 0)
     {
         BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(shared->contents, BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts_address, true);
         if (MemoryManager_Instance_uiinitFence != 2)

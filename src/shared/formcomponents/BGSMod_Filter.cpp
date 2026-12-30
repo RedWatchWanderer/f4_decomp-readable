@@ -59,25 +59,25 @@ inline MemoryManager& GetMemoryManager() {
 }
 
 // A buffer prefixed with its size.
-struct SizedBuffer {
-    explicit SizedBuffer(uint32_t size) : size(size) {}
+struct Data {
+    explicit Data(uint32_t size) : size(size) {}
 
     uint32_t size;
     char data[4];
 };
 
-struct BufferSource {
+struct TESFile {
     uint8_t unk00[0x2b8];
-    uint32_t dataSize;
+    uint32_t m_actualChunkSize;
 };
 
-void TESFile_GetChunkData_char(BufferSource* source, void* data);
+void TESFile_GetChunkData_char(TESFile* source, void* data);
 
 // Allocates a size-prefixed copy buffer for the source and fills it.
-SizedBuffer* BGSMod_Filter_Data_CreateAndLoad(BufferSource* source) {
-    uint32_t size = source->dataSize;
+Data* BGSMod_Filter_Data_CreateAndLoad(TESFile* source) {
+    uint32_t size = source->m_actualChunkSize;
     void* memory = GetMemoryManager().Allocate(static_cast<size_t>(size) + 4, 0, false);
-    SizedBuffer* buffer = memory ? new (memory) SizedBuffer(size) : 0;
+    Data* buffer = memory ? new (memory) Data(size) : 0;
     TESFile_GetChunkData_char(source, buffer->data);
     return buffer;
 }
@@ -220,14 +220,14 @@ struct SizedBuffer {
     char m_data[1];
 };
 
-struct Reader {
+struct Tester {
     SizedBuffer* m_pBuffer;
     uint32_t m_uPos;
     uint8_t m_pad00c[4];
     Context* m_pContext;
 };
 
-uint32_t BGSMod_Filter_Tester_PopProperty(Reader* self)
+uint32_t BGSMod_Filter_Tester_PopProperty(Tester* self)
 {
     int16_t len = 0;
     if (self->m_uPos < self->m_pBuffer->m_uSize) {

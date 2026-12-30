@@ -5,20 +5,20 @@
 #include <intrin.h>
 
 // @f4 0x141ab8490
-struct Object;
+struct hkxAttribute;
 
-struct Object
+struct hkxAttribute
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* m_value; // +0x8
 };
 
 void hkStringPtr_ctor(void*);
 
-void* hkxAttribute_ctor(Object* apArg1)
+void* hkxAttribute_ctor(hkxAttribute* apArg1)
 {
     hkStringPtr_ctor(apArg1);
-    apArg1->m8 = 0;
+    apArg1->m_value = 0;
     return apArg1;
 }
 

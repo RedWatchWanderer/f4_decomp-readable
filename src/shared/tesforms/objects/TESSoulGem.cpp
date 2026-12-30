@@ -62,59 +62,59 @@ int TESSoulGem_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, It
 // @f4 0x14035b6f0
 namespace ns_TESSoulGem_ctor {
 struct FormVTable;
-struct SoulGemForm
+struct TESSoulGem
 {
     const FormVTable* formVtable;
-    uint64_t unidentified08;
+    uint64_t SourceFiles;
     uint64_t unidentified10;
-    uint16_t unidentified18;
-    uint8_t formType;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     uint8_t unidentified1b;
     uint32_t unidentified1c;
     uint64_t unidentified20;
     uint64_t unidentified28;
     uint64_t unidentified30;
-    uint64_t unidentified38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unidentified40;
     uint64_t unidentified48;
     uint64_t unidentified50;
-    uint64_t unidentified58;
-    uint64_t unidentified60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     const FormVTable* componentVtable68;
-    uint64_t unidentified70;
+    uint64_t strFullName;
     const FormVTable* componentVtable78;
-    uint64_t unidentified80;
-    uint64_t unidentified88;
-    uint64_t unidentified90;
-    uint64_t unidentified98;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unidentifieda0;
-    uint64_t unidentifieda8;
+    uint64_t pSwapForm;
     uint64_t unidentifiedb0;
     const FormVTable* componentVtableB8;
-    uint64_t unidentifiedc0;
+    uint64_t TextureName;
     const FormVTable* componentVtableC8;
     uint64_t unidentifiedd0;
     const FormVTable* componentVtableD8;
     uint64_t unidentifiede0;
     const FormVTable* componentVtableE8;
-    uint64_t unidentifiedf0;
+    uint64_t pData;
     const FormVTable* componentVtableF8;
     uint64_t unidentified100;
-    uint64_t unidentified108;
+    uint64_t Icon_TextureName;
     const FormVTable* componentVtable110;
-    uint64_t unidentified118;
-    uint64_t unidentified120;
+    uint64_t pPickupSound;
+    uint64_t pPutdownSound;
     const FormVTable* componentVtable128;
     const FormVTable* componentVtable130;
-    uint64_t unidentified138;
+    uint64_t pKeywordsA;
     uint64_t unidentified140;
     const FormVTable* componentVtable148;
-    uint64_t unidentified150;
-    uint64_t unidentified158;
-    uint64_t unidentified160;
-    const SoulGemForm* linkedGem;
-    uint8_t containedSoul;
-    uint8_t capacity;
+    uint64_t pFeaturedItemMessage;
+    uint64_t pComponentDataA;
+    uint64_t pDisplayIndexA;
+    const TESSoulGem* pLinkedSoulGem;
+    uint8_t cCurrentSoul;
+    uint8_t cSoulCapacity;
 };
 
 extern const FormVTable TESSoulGem_vftable_TESBoundObject;
@@ -130,10 +130,10 @@ extern const FormVTable TESSoulGem_vftable_BaseFormComponent;
 extern const FormVTable TESSoulGem_vftable_IKeywordFormBase;
 extern const FormVTable TESSoulGem_vftable_BGSFeaturedItemMessage;
 
-void TESObjectMISC_ctor(SoulGemForm* gem);
-void TESForm_InitializeData(SoulGemForm* gem);
+void TESObjectMISC_ctor(TESSoulGem* gem);
+void TESForm_InitializeData(TESSoulGem* gem);
 
-SoulGemForm* TESSoulGem_ctor(SoulGemForm* gem)
+TESSoulGem* TESSoulGem_ctor(TESSoulGem* gem)
 {
     TESObjectMISC_ctor(gem);
     gem->formVtable = &TESSoulGem_vftable_TESBoundObject;
@@ -148,10 +148,10 @@ SoulGemForm* TESSoulGem_ctor(SoulGemForm* gem)
     gem->componentVtable128 = &TESSoulGem_vftable_BaseFormComponent;
     gem->componentVtable130 = &TESSoulGem_vftable_IKeywordFormBase;
     gem->componentVtable148 = &TESSoulGem_vftable_BGSFeaturedItemMessage;
-    gem->formType = 0x36;
-    gem->linkedGem = 0;
-    gem->containedSoul = 0;
-    gem->capacity = 0;
+    gem->cFormType = 0x36;
+    gem->pLinkedSoulGem = 0;
+    gem->cCurrentSoul = 0;
+    gem->cSoulCapacity = 0;
     TESForm_InitializeData(gem);
     return gem;
 }
@@ -171,8 +171,8 @@ extern void* TESSoulGem_vftable_BGSPickupPutdownSounds[];
 extern void* TESSoulGem_vftable_BaseFormComponent[];
 extern void* TESSoulGem_vftable_IKeywordFormBase[];
 extern void* TESSoulGem_vftable_BGSFeaturedItemMessage[];
-struct Form{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void TESObjectMISC_ClearData();void TESObjectMISC_dtor();void TESSoulGem_dtor();};
-void Form::TESSoulGem_dtor(){field0=TESSoulGem_vftable_TESBoundObject;field68=TESSoulGem_vftable_TESFullName;field78=TESSoulGem_vftable_BGSModelMaterialSwap;fieldb8=TESSoulGem_vftable_TESIcon;fieldc8=TESSoulGem_vftable_TESValueForm;fieldd8=TESSoulGem_vftable_TESWeightForm;fielde8=TESSoulGem_vftable_BGSDestructibleObjectForm;fieldf8=TESSoulGem_vftable_BGSMessageIcon;field110=TESSoulGem_vftable_BGSPickupPutdownSounds;field128=TESSoulGem_vftable_BaseFormComponent;field130=TESSoulGem_vftable_IKeywordFormBase;field148=TESSoulGem_vftable_BGSFeaturedItemMessage;TESObjectMISC_ClearData();TESObjectMISC_dtor();}
+struct TESSoulGem{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void TESObjectMISC_ClearData();void TESObjectMISC_dtor();void TESSoulGem_dtor();};
+void TESSoulGem::TESSoulGem_dtor(){field0=TESSoulGem_vftable_TESBoundObject;field68=TESSoulGem_vftable_TESFullName;field78=TESSoulGem_vftable_BGSModelMaterialSwap;fieldb8=TESSoulGem_vftable_TESIcon;fieldc8=TESSoulGem_vftable_TESValueForm;fieldd8=TESSoulGem_vftable_TESWeightForm;fielde8=TESSoulGem_vftable_BGSDestructibleObjectForm;fieldf8=TESSoulGem_vftable_BGSMessageIcon;field110=TESSoulGem_vftable_BGSPickupPutdownSounds;field128=TESSoulGem_vftable_BaseFormComponent;field130=TESSoulGem_vftable_IKeywordFormBase;field148=TESSoulGem_vftable_BGSFeaturedItemMessage;TESObjectMISC_ClearData();TESObjectMISC_dtor();}
 }   // namespace ns_TESSoulGem_dtor
 
 // @f4 0x14035b890

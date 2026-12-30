@@ -32,24 +32,24 @@
 
 // @f4 0x142557b50
 namespace ns_GroundPathRayValidator_ctor {
-struct Object
+struct GroundPathRayValidator
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int fGoalZDelta;
 };
 
-struct Source
+struct BSPathingRequest
 {
 	char pad00[0x88];
-	unsigned int u88;
+	unsigned int Goal_fZDelta;
 };
 
 extern void* GroundPathRayValidator_vftable[];
 
-Object* GroundPathRayValidator_ctor(Object* apThis, Source* apOther)
+GroundPathRayValidator* GroundPathRayValidator_ctor(GroundPathRayValidator* apThis, BSPathingRequest* apOther)
 {
 	apThis->pVtable = GroundPathRayValidator_vftable;
-	apThis->u8 = apOther->u88;
+	apThis->fGoalZDelta = apOther->Goal_fZDelta;
 	return apThis;
 }
 }   // namespace ns_GroundPathRayValidator_ctor
@@ -248,29 +248,29 @@ bool IPathingNodeGenerator::AddPathingNode(void* a_unused, const PathPoint* a_po
 
 // @f4 0x142558110
 namespace ns_GenerateNodeForArcParameters_ctor {
-struct Object;
+struct GenerateNodeForArcParameters;
 
-struct Object
+struct GenerateNodeForArcParameters
 {
-	float f0;
-	unsigned int u4;
-	float f8;
-	float fc;
+	float fMinThresholdAngle;
+	unsigned int fMinThresholdRadius;
+	float fMaxThresholdAngle;
+	float fStepAngle;
 };
 
 extern float fminThresholdAngleC;
 extern float fmaxThresholdAngleC;
 extern float fstepAngleC;
 
-Object* GenerateNodeForArcParameters_ctor(Object* apThis)
+GenerateNodeForArcParameters* GenerateNodeForArcParameters_ctor(GenerateNodeForArcParameters* apThis)
 {
 	float v0 = fminThresholdAngleC;
 	float v1 = fmaxThresholdAngleC;
-	apThis->u4 = 0x42480000;
-	apThis->f0 = v0;
+	apThis->fMinThresholdRadius = 0x42480000;
+	apThis->fMinThresholdAngle = v0;
 	float v2 = fstepAngleC;
-	apThis->f8 = v1;
-	apThis->fc = v2;
+	apThis->fMaxThresholdAngle = v1;
+	apThis->fStepAngle = v2;
 	return apThis;
 }
 }   // namespace ns_GenerateNodeForArcParameters_ctor
@@ -288,22 +288,22 @@ struct GroundPathPathingNodeGenerator {
     uint8_t bCanFloat;
 };
 
-struct Source {
+struct BSPathingRequest {
     uint8_t unk00[0xc0];
-    uint32_t unkC0;
-    uint32_t unkC4;
+    uint32_t ActorAttributes_fRadius;
+    uint32_t ActorAttributes_fHeight;
     uint8_t unkC8[0x14];
-    uint8_t unkDC;
+    uint8_t ActorAttributes_ucTraversalFlags;
 };
 
-extern "C" GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator_ctor(GroundPathPathingNodeGenerator* self, Source* src, void* arArcParameters, void* arOutNodes)
+extern "C" GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator_ctor(GroundPathPathingNodeGenerator* self, BSPathingRequest* src, void* arArcParameters, void* arOutNodes)
 {
     self->rOutNodes = arOutNodes;
     self->rArcParameters = arArcParameters;
     self->vtable = &GroundPathPathingNodeGenerator_vftable;
-    self->fActorRadius = src->unkC0;
-    self->fActorHeight = src->unkC4;
-    self->bCanFloat = static_cast<uint8_t>((src->unkDC >> 3) & 1);
+    self->fActorRadius = src->ActorAttributes_fRadius;
+    self->fActorHeight = src->ActorAttributes_fHeight;
+    self->bCanFloat = static_cast<uint8_t>((src->ActorAttributes_ucTraversalFlags >> 3) & 1);
     return self;
 }
 }   // namespace ns_GroundPathPathingNodeGenerator_ctor
@@ -321,10 +321,10 @@ struct Extra;
 struct Tag {};
 
 // src: reasoned name
-struct Context {
+struct GroundPathPathingNodeGenerator {
     void* unknown000;
     Inner* inner;
-    Extra* extra;
+    Extra* rArcParameters;
 };
 
 // Captured by reference.  src: reasoned name
@@ -336,48 +336,48 @@ struct Pack {
 void GenerateNodesForArc_GroundNodeAndTangentModifyFunctor(A* a, B* b, C* c, D* d, Extra* extra, Pack* pack);
 
 // Runs the worker with the context's parts captured.
-void GroundPathPathingNodeGenerator_GenerateNodesForArc(Context* context, A* a, B* b, C* c, D* d)
+void GroundPathPathingNodeGenerator_GenerateNodesForArc(GroundPathPathingNodeGenerator* context, A* a, B* b, C* c, D* d)
 {
     Tag tag;
     Pack pack = { context->inner, &tag };
-    GenerateNodesForArc_GroundNodeAndTangentModifyFunctor(a, b, c, d, context->extra, &pack);
+    GenerateNodesForArc_GroundNodeAndTangentModifyFunctor(a, b, c, d, context->rArcParameters, &pack);
 }
 }   // namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForArc
 
 // @f4 0x1425583f0
 namespace ns_WaterPathPathingNodeGenerator_ctor {
-struct Object;
-struct Arg1;
-struct Arg3;
+struct WaterPathPathingNodeGenerator;
+struct BSPathingRequest;
+struct NiPoint3;
 struct Arg4;
 
-struct Object
+struct WaterPathPathingNodeGenerator
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned int u30;
-	unsigned int u34;
+	unsigned __int64 rOutNodes;
+	unsigned __int64 rArcParameters;
+	unsigned int fActorRadius;
+	unsigned int fActorHeight;
+	unsigned int PlaneOrigin_x;
+	unsigned int PlaneOrigin_y;
+	unsigned int PlaneOrigin_z;
+	unsigned int PlaneNormal_x;
+	unsigned int PlaneNormal_y;
+	unsigned int PlaneNormal_z;
 };
 
-struct Arg1
+struct BSPathingRequest
 {
 	char pad00[0xc0];
-	unsigned int uc0;
-	unsigned int uc4;
+	unsigned int ActorAttributes_fRadius;
+	unsigned int ActorAttributes_fHeight;
 };
 
-struct Arg3
+struct NiPoint3
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int x;
+	unsigned int y;
+	unsigned int z;
 };
 
 struct Arg4
@@ -389,19 +389,19 @@ struct Arg4
 
 extern void* WaterPathPathingNodeGenerator_vftable[];
 
-Object* WaterPathPathingNodeGenerator_ctor(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, Arg3* apArg3, Arg4* apArg4, unsigned __int64 auiArg5)
+WaterPathPathingNodeGenerator* WaterPathPathingNodeGenerator_ctor(WaterPathPathingNodeGenerator* apThis, BSPathingRequest* apArg1, unsigned __int64 auiArg2, NiPoint3* apArg3, Arg4* apArg4, unsigned __int64 auiArg5)
 {
-	apThis->u10 = auiArg2;
-	apThis->u8 = auiArg5;
+	apThis->rArcParameters = auiArg2;
+	apThis->rOutNodes = auiArg5;
 	apThis->pVtable = WaterPathPathingNodeGenerator_vftable;
-	apThis->u18 = apArg1->uc0;
-	apThis->u1c = apArg1->uc4;
-	apThis->u20 = apArg3->u0;
-	apThis->u24 = apArg3->u4;
-	apThis->u28 = apArg3->u8;
-	apThis->u2c = apArg4->u0;
-	apThis->u30 = apArg4->u4;
-	apThis->u34 = apArg4->u8;
+	apThis->fActorRadius = apArg1->ActorAttributes_fRadius;
+	apThis->fActorHeight = apArg1->ActorAttributes_fHeight;
+	apThis->PlaneOrigin_x = apArg3->x;
+	apThis->PlaneOrigin_y = apArg3->y;
+	apThis->PlaneOrigin_z = apArg3->z;
+	apThis->PlaneNormal_x = apArg4->u0;
+	apThis->PlaneNormal_y = apArg4->u4;
+	apThis->PlaneNormal_z = apArg4->u8;
 	return apThis;
 }
 }   // namespace ns_WaterPathPathingNodeGenerator_ctor
@@ -1604,7 +1604,7 @@ void* ISmoothingRayValidator::WaterPathRayValidator_scalar_deleting_dtor(unsigne
 // @f4 0x14255aa30
 namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert {
 struct Object;
-struct Object2;
+struct BSFastNavmeshEdgeLocation;
 struct Object3;
 
 struct Object
@@ -1616,7 +1616,7 @@ struct Object
     unsigned char m18; // +0x18
 };
 
-struct Object2
+struct BSFastNavmeshEdgeLocation
 {
     void* m0; // +0x0
     unsigned short m8; // +0x8
@@ -1649,7 +1649,7 @@ struct StackObj30
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 unsigned char BSTArrayBase_InsertUninitialized(void*, void*, void*, int, int, int);
 
-int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(Object* apArg1, int apArg2, Object2* apArg3)
+int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(Object* apArg1, int apArg2, BSFastNavmeshEdgeLocation* apArg3)
 {
     StackObj30 tmp;
     int value = apArg1->m10;

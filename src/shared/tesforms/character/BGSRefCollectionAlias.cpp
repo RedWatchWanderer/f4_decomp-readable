@@ -91,60 +91,60 @@ int BGSRefCollectionAlias_lambda_9c86b252_helper_func_cdecl(Closable221* self)
 
 // @f4 0x1402abc50
 namespace ns_BGSRefCollectionAlias_ctor {
-struct Object
+struct BGSRefCollectionAlias
 {
 	void** pVtable;
 	char pad08[0x40];
-	unsigned char uiValue;
+	unsigned char ucMaxInitialCount;
 };
 extern void* BGSRefCollectionAlias_vftable[];
-void BGSRefAlias_ctor(Object* apThis);
+void BGSRefAlias_ctor(BGSRefCollectionAlias* apThis);
 
-Object* BGSRefCollectionAlias_ctor(Object* apThis)
+BGSRefCollectionAlias* BGSRefCollectionAlias_ctor(BGSRefCollectionAlias* apThis)
 {
 	BGSRefAlias_ctor(apThis);
 	apThis->pVtable = BGSRefCollectionAlias_vftable;
-	apThis->uiValue = 1;
+	apThis->ucMaxInitialCount = 1;
 	return apThis;
 }
 }   // namespace ns_BGSRefCollectionAlias_ctor
 
 // @f4 0x1402abc80
 namespace ns_BGSRefCollectionAlias_ctor_TESQuest_uint {
-struct Object
+struct BGSRefCollectionAlias
 {
 	void** pVtable;
 	char pad08[0x40];
-	unsigned char uiValue;
+	unsigned char ucMaxInitialCount;
 };
 extern void* BGSRefCollectionAlias_vftable[];
-void BGSRefAlias_ctor_TESQuest_uint(Object* apThis);
+void BGSRefAlias_ctor_TESQuest_uint(BGSRefCollectionAlias* apThis);
 
-Object* BGSRefCollectionAlias_ctor_TESQuest_uint(Object* apThis)
+BGSRefCollectionAlias* BGSRefCollectionAlias_ctor_TESQuest_uint(BGSRefCollectionAlias* apThis)
 {
 	BGSRefAlias_ctor_TESQuest_uint(apThis);
 	apThis->pVtable = BGSRefCollectionAlias_vftable;
-	apThis->uiValue = 1;
+	apThis->ucMaxInitialCount = 1;
 	return apThis;
 }
 }   // namespace ns_BGSRefCollectionAlias_ctor_TESQuest_uint
 
 // @f4 0x1402abcb0
 namespace ns_BGSRefCollectionAlias_ctor_BSFixedString {
-struct Object
+struct BGSRefCollectionAlias
 {
 	void** pVtable;
 	char pad08[0x40];
-	unsigned char uiValue;
+	unsigned char ucMaxInitialCount;
 };
 extern void* BGSRefCollectionAlias_vftable[];
-void BGSRefAlias_ctor_BSFixedString(Object* apThis);
+void BGSRefAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis);
 
-Object* BGSRefCollectionAlias_ctor_BSFixedString(Object* apThis)
+BGSRefCollectionAlias* BGSRefCollectionAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis)
 {
 	BGSRefAlias_ctor_BSFixedString(apThis);
 	apThis->pVtable = BGSRefCollectionAlias_vftable;
-	apThis->uiValue = 1;
+	apThis->ucMaxInitialCount = 1;
 	return apThis;
 }
 }   // namespace ns_BGSRefCollectionAlias_ctor_BSFixedString
@@ -575,17 +575,17 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_d437f942(const
 
 // @f4 0x1402ac6e0
 namespace ns_TESQuest_ForEachRefInCollection_lambda_1a7bc838 {
-struct Object;
+struct TESQuest;
 struct Type1_70;
 class Elem2_0;
 struct Result1;
 
-struct Object
+struct TESQuest
 {
 	char pad00[0x70];
-	Type1_70* p70;
+	Type1_70* pAliasesA_pBuffer;
 	char pad78[0x40];
-	unsigned __int64 ub8;
+	unsigned __int64 hAliasedHandlesA_pBuffer;
 };
 
 struct Type1_70
@@ -609,22 +609,22 @@ struct Result1
 };
 
 extern unsigned __int64 BGSRefAlias_CollType;
-unsigned int TESQuest_GetAliasIndex_uint(Object*, unsigned int);
+unsigned int TESQuest_GetAliasIndex_uint(TESQuest*, unsigned int);
 void BSTArray_ForEach_lambda_1a7bc838(unsigned __int64, unsigned __int64);
 
-void TESQuest_ForEachRefInCollection_lambda_1a7bc838(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+void TESQuest_ForEachRefInCollection_lambda_1a7bc838(TESQuest* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
 	unsigned int uint = TESQuest_GetAliasIndex_uint(apThis, (unsigned int)auiArg2);
 	if ((unsigned int)uint != 0xffffffff)
 	{
 	unsigned int v0 = (unsigned int)uint;
-	Elem2_0* v1 = apThis->p70->a0[(unsigned __int64)(v0)];
+	Elem2_0* v1 = apThis->pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
 	if (v1)
 	{
 	Result1* r1 = v1->V3();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
-	BSTArray_ForEach_lambda_1a7bc838(apThis->ub8 + (((unsigned __int64)v0 * 3) * 8), auiArg1);
+	BSTArray_ForEach_lambda_1a7bc838(apThis->hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), auiArg1);
 	}
 	}
 	}
@@ -633,17 +633,17 @@ void TESQuest_ForEachRefInCollection_lambda_1a7bc838(Object* apThis, unsigned __
 
 // @f4 0x1402ac750
 namespace ns_TESQuest_ForEachRefInCollection_lambda_d437f942 {
-struct Object;
+struct TESQuest;
 struct Type1_70;
 class Elem2_0;
 struct Result1;
 
-struct Object
+struct TESQuest
 {
 	char pad00[0x70];
-	Type1_70* p70;
+	Type1_70* pAliasesA_pBuffer;
 	char pad78[0x40];
-	unsigned __int64 ub8;
+	unsigned __int64 hAliasedHandlesA_pBuffer;
 };
 
 struct Type1_70
@@ -667,22 +667,22 @@ struct Result1
 };
 
 extern unsigned __int64 BGSRefAlias_CollType;
-unsigned int TESQuest_GetAliasIndex_uint(Object*, unsigned int);
+unsigned int TESQuest_GetAliasIndex_uint(TESQuest*, unsigned int);
 void BSTArray_ForEach_lambda_d437f942(unsigned __int64, unsigned __int64);
 
-void TESQuest_ForEachRefInCollection_lambda_d437f942(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+void TESQuest_ForEachRefInCollection_lambda_d437f942(TESQuest* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
 	unsigned int uint = TESQuest_GetAliasIndex_uint(apThis, (unsigned int)auiArg2);
 	if ((unsigned int)uint != 0xffffffff)
 	{
 	unsigned int v0 = (unsigned int)uint;
-	Elem2_0* v1 = apThis->p70->a0[(unsigned __int64)(v0)];
+	Elem2_0* v1 = apThis->pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
 	if (v1)
 	{
 	Result1* r1 = v1->V3();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
-	BSTArray_ForEach_lambda_d437f942(apThis->ub8 + (((unsigned __int64)v0 * 3) * 8), auiArg1);
+	BSTArray_ForEach_lambda_d437f942(apThis->hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), auiArg1);
 	}
 	}
 	}
@@ -839,11 +839,11 @@ struct VTable {
     void* (*getType)(void*);
 };
 
-struct Object {
+struct BGSBaseAlias {
     VTable* vtable;
 };
 
-extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias(Object* obj)
+extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias(BGSBaseAlias* obj)
 {
     void* result = nullptr;
     if (obj != nullptr) {

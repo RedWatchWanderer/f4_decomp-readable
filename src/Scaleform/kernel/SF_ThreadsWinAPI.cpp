@@ -344,11 +344,11 @@ extern "C" {
     extern uint8_t Scaleform_Thread_vftable_AcquireInterface[];
 }
 
-struct Object;
+struct Thread;
 
-typedef void (*Callback)(Object*, uint32_t);
+typedef void (*Callback)(Thread*, uint32_t);
 
-struct Object
+struct Thread
 {
     uint8_t* vptr;
     uint8_t unk08[0x10];
@@ -365,19 +365,19 @@ struct Object
     uint32_t unk58;
 };
 
-struct Source
+struct CreateParams
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
+    uint64_t threadFunction;
+    uint64_t userHandle;
+    uint64_t stackSize;
+    uint32_t processor;
+    uint32_t initialState;
+    uint32_t priority;
 };
 
-extern "C" void Scaleform_Waitable_ctor(Object* object, bool flag);
+extern "C" void Scaleform_Waitable_ctor(Thread* object, bool flag);
 
-Object* Scaleform_Thread_ctor_CreateParams(Object* object, const Source* source)
+Thread* Scaleform_Thread_ctor_CreateParams(Thread* object, const CreateParams* source)
 {
     Scaleform_Waitable_ctor(object, true);
     object->vptr = Scaleform_Thread_vftable_Waitable;
@@ -391,12 +391,12 @@ Object* Scaleform_Thread_ctor_CreateParams(Object* object, const Source* source)
     object->unk50 = 0;
     object->unk58 = 0;
     object->unk34 = 0;
-    object->unk38 = source->unk10;
-    object->unk40 = source->unk18;
-    object->unk44 = source->unk20;
-    object->unk20 = source->unk00;
-    object->unk28 = source->unk08;
-    uint32_t flags = source->unk1c;
+    object->unk38 = source->stackSize;
+    object->unk40 = source->processor;
+    object->unk44 = source->priority;
+    object->unk20 = source->threadFunction;
+    object->unk28 = source->userHandle;
+    uint32_t flags = source->initialState;
     if (flags)
     {
         Callback callback = *(Callback*)(object->vptr + 0x28);
@@ -413,7 +413,7 @@ extern uint8_t Scaleform_Thread_vftable_AcquireInterface[];
 
 void Scaleform_Waitable_ctor(void* object, bool immediate, int kind);
 
-struct FunctionObject
+struct Thread
 {
     const void* vtable;
     uint64_t unk08;
@@ -431,7 +431,7 @@ struct FunctionObject
     uint32_t unk58;
 };
 
-FunctionObject* Scaleform_Thread_ctor_uint64(FunctionObject* object, void* source, int kind)
+Thread* Scaleform_Thread_ctor_uint64(Thread* object, void* source, int kind)
 {
     Scaleform_Waitable_ctor(object, true, kind);
     object->vtable = Scaleform_Thread_vftable_Waitable;
@@ -523,9 +523,9 @@ Object** Scaleform_WaitCondition_ctor(Object** out)
 
 // @f4 0x14203ed90
 namespace ns_Scaleform_WaitConditionImpl_ctor {
-struct Object;
+struct WaitConditionImpl;
 
-struct Object
+struct WaitConditionImpl
 {
     uint8_t pad0[0x28];
     void* m28; // +0x28
@@ -535,7 +535,7 @@ struct Object
 
 void Scaleform_Lock_ctor(void*, int);
 
-void* Scaleform_WaitConditionImpl_ctor(Object* apArg1)
+void* Scaleform_WaitConditionImpl_ctor(WaitConditionImpl* apArg1)
 {
     Scaleform_Lock_ctor(apArg1, 0);
     apArg1->m28 = 0;
@@ -673,7 +673,7 @@ struct Scaleform__AcquireInterface
     void *pVtbl;
 };
 
-struct Scaleform__MutexImpl
+struct MutexImpl
 {
     void *hHandle;
     char pad_8[8];
@@ -697,18 +697,18 @@ struct GlobalHeap
     virtual void Free(void *block) {}
 };
 
-struct Scaleform__Mutex : Scaleform__Waitable
+struct Mutex : Scaleform__Waitable
 {
     char pad_8[16];
     Scaleform__AcquireInterface AcquireInterface;
-    Scaleform__MutexImpl *pImpl;
+    MutexImpl *pImpl;
 };
 
 void Scaleform_Waitable_dtor(Scaleform__Waitable *pThis);
 
-void Scaleform__Mutex__dtor(Scaleform__Mutex *pThis) // src: PC_PDB_2019 0x14203ee80
+void Scaleform__Mutex__dtor(Mutex *pThis) // src: PC_PDB_2019 0x14203ee80
 {
-    Scaleform__MutexImpl *pImpl = pThis->pImpl;
+    MutexImpl *pImpl = pThis->pImpl;
     pThis->vftable = (void *)Scaleform_Mutex_vftable_Waitable;
     pThis->AcquireInterface.pVtbl = (void *)Scaleform_Mutex_vftable_AcquireInterface;
     if (pImpl != nullptr)
@@ -743,7 +743,7 @@ extern void* Scaleform_AcquireInterface_vftable;
 extern void* imp_CloseHandle;
 void Scaleform_Waitable_dtor(void* object);
 
-struct UnkObject {
+struct Thread {
     void* vftable;
     uint64_t unk08;
     uint64_t unk10;
@@ -756,7 +756,7 @@ struct UnkObject {
     HANDLE handle;
 };
 
-void Scaleform_Thread_dtor(UnkObject* object)
+void Scaleform_Thread_dtor(Thread* object)
 {
     object->vftable = &Scaleform_Thread_vftable_Waitable;
     object->vftable18 = &Scaleform_Thread_vftable_AcquireInterface;
@@ -779,7 +779,7 @@ struct Object;
 
 void Scaleform_WaitConditionImpl_dtor(Object* object);
 
-struct Holder {
+struct WaitCondition {
     Object* object;
 };
 
@@ -801,7 +801,7 @@ struct Manager {
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_WaitCondition_dtor(Holder* holder) {
+void Scaleform_WaitCondition_dtor(WaitCondition* holder) {
     Object* object = holder->object;
     if (object != 0) {
         Scaleform_WaitConditionImpl_dtor(object);
@@ -923,14 +923,14 @@ struct Manager;
 extern Manager* Scaleform_Memory_pGlobalHeap;
 extern void* Scaleform_AcquireInterface_vftable;
 
-struct HandleOwner
+struct MutexImpl
 {
     HANDLE handle;
     uint64_t unk08;
     void* vtable;
 };
 
-HandleOwner* Scaleform_MutexImpl_scalar_deleting_dtor(HandleOwner* self, int flags)
+MutexImpl* Scaleform_MutexImpl_scalar_deleting_dtor(MutexImpl* self, int flags)
 {
     CloseHandle(self->handle);
     self->vtable = &Scaleform_AcquireInterface_vftable;
@@ -939,7 +939,7 @@ HandleOwner* Scaleform_MutexImpl_scalar_deleting_dtor(HandleOwner* self, int fla
     {
         void* manager = Scaleform_Memory_pGlobalHeap;
         void** vtbl = *(void***)manager;
-        ((void (*)(void*, HandleOwner*))vtbl[0x60 / 8])(manager, self);
+        ((void (*)(void*, MutexImpl*))vtbl[0x60 / 8])(manager, self);
     }
 
     return self;
@@ -948,17 +948,17 @@ HandleOwner* Scaleform_MutexImpl_scalar_deleting_dtor(HandleOwner* self, int fla
 
 // @f4 0x14203f230
 namespace ns_Scaleform_Mutex_AreadyLockedAcquireInterface_scalar_deleting_dtor {
-struct Object;
+struct Mutex_AreadyLockedAcquireInterface;
 
-struct Object
+struct Mutex_AreadyLockedAcquireInterface
 {
     void* m0; // +0x0
 };
 
 extern unsigned char Scaleform_AcquireInterface_vftable[];
-void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Mutex_AreadyLockedAcquireInterface*, unsigned char);
 
-void* Scaleform_Mutex_AreadyLockedAcquireInterface_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_Mutex_AreadyLockedAcquireInterface_scalar_deleting_dtor(Mutex_AreadyLockedAcquireInterface* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_AcquireInterface_vftable;
     if ((apArg2 & 1) != 0)
@@ -971,10 +971,10 @@ void* Scaleform_Mutex_AreadyLockedAcquireInterface_scalar_deleting_dtor(Object* 
 
 // @f4 0x14203f260
 namespace ns_Scaleform_Thread_scalar_deleting_dtor {
-struct Object;
+struct Thread;
 struct Object2;
 
-struct Object
+struct Thread
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -1007,7 +1007,7 @@ extern unsigned char Scaleform_Thread_vftable_AcquireInterface[];
 extern "C" __declspec(dllimport) void __stdcall CloseHandle(void*, int);
 void Scaleform_Waitable_dtor(void*);
 
-void* Scaleform_Thread_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_Thread_scalar_deleting_dtor(Thread* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_Thread_vftable_Waitable;
     apArg1->m18 = Scaleform_Thread_vftable_AcquireInterface;
@@ -1270,9 +1270,9 @@ void Scaleform_MutexImpl_DoLock(uint64_t *self)
 
 // @f4 0x14203f650
 namespace ns_Scaleform_Thread_Exit {
-struct Object;
+struct Thread;
 
-struct Object
+struct Thread
 {
     virtual void vf0();
     virtual void vf1();
@@ -1282,11 +1282,11 @@ struct Object
 };
 
 extern void* Scaleform_ThreadList_pRunningThreads;
-void Scaleform_Thread_FinishAndRelease(Object*);
-void Scaleform_ThreadList_removeThread(void*, Object*);
+void Scaleform_Thread_FinishAndRelease(Thread*);
+void Scaleform_ThreadList_removeThread(void*, Thread*);
 void endthreadex(int);
 
-void Scaleform_Thread_Exit(Object* apArg1, int apArg2)
+void Scaleform_Thread_Exit(Thread* apArg1, int apArg2)
 {
     apArg1->vf4(apArg2);
     Scaleform_Thread_FinishAndRelease(apArg1);
@@ -1514,16 +1514,16 @@ AcquireInterface* MutexImpl::GetAcquireInterface(Mutex* pmutex)
 
 // @f4 0x14203f890
 namespace ns_Scaleform_Thread_GetAcquireInterface {
-struct Object;
+struct Thread;
 
-struct Object
+struct Thread
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
 };
 
 
-void* Scaleform_Thread_GetAcquireInterface(Object* apArg1)
+void* Scaleform_Thread_GetAcquireInterface(Thread* apArg1)
 {
     if (apArg1 != 0)
     {
@@ -1578,24 +1578,24 @@ void* Scaleform::GetCurrentThreadId()
 namespace ns_Scaleform_WaitConditionImpl_GetNewEvent {
 struct Manager;
 
-struct EventNode
+struct EventPoolEntry
 {
     HANDLE event;
-    EventNode* next;
+    EventPoolEntry* next;
     uint64_t unk10;
 };
 
-struct EventPool
+struct WaitConditionImpl
 {
     uint8_t unk00[0x28];
-    EventNode* freeList;
+    EventPoolEntry* freeList;
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-EventNode* Scaleform_WaitConditionImpl_GetNewEvent(EventPool* pool)
+EventPoolEntry* Scaleform_WaitConditionImpl_GetNewEvent(WaitConditionImpl* pool)
 {
-    EventNode* node = pool->freeList;
+    EventPoolEntry* node = pool->freeList;
     if (node != 0)
     {
         pool->freeList = node->next;
@@ -1605,7 +1605,7 @@ EventNode* Scaleform_WaitConditionImpl_GetNewEvent(EventPool* pool)
     void* allocator = Scaleform_Memory_pGlobalHeap;
     void** vtable = *(void***)allocator;
     typedef void* (*AllocFn)(void*, size_t, int);
-    node = (EventNode*)((AllocFn)vtable[10])(allocator, 0x18, 0);
+    node = (EventPoolEntry*)((AllocFn)vtable[10])(allocator, 0x18, 0);
 
     node->next = 0;
     node->unk10 = 0;
@@ -1663,26 +1663,26 @@ bool Scaleform::Mutex::IsLockedByAnotherThread() {
 namespace ns_Scaleform_MutexImpl_IsLockedByAnotherThread {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* a_handle, unsigned long a_timeout);
 
-struct MutexImplFad0
+struct MutexImpl
 {
 	void* m_handle;                       // 00
 	bool m_recursive;                     // 08
 	volatile unsigned int m_lockCount;    // 0c
 };
 
-struct MutexFad0
+struct Mutex
 {
 	void* m_base00;              // 00
 	void* m_base08;              // 08
 	void* m_base10;              // 10
 	void* m_base18;              // 18
-	MutexImplFad0* m_pImpl;      // 20
+	MutexImpl* m_pImpl;      // 20
 };
 
-void Scaleform_MutexImpl_Unlock(MutexImplFad0* a_this, MutexFad0* a_mutex);
+void Scaleform_MutexImpl_Unlock(MutexImpl* a_this, Mutex* a_mutex);
 
 // src: PC_PDB_2019 0x14203fad0
-bool IsLockedByAnotherThread(MutexImplFad0* a_this, MutexFad0* pmutex)
+bool IsLockedByAnotherThread(MutexImpl* a_this, Mutex* pmutex)
 {
 	if (a_this->m_lockCount != 0)
 	{
@@ -1783,12 +1783,12 @@ bool Scaleform::Thread::Scaleform_MutexImpl_IsSignaled() const
 
 // @f4 0x14203fb40
 namespace ns_Scaleform_Thread_IsSignaled {
-struct UnkObject {
+struct Thread {
     uint8_t unk00[0x30];
     uint32_t flags;
 };
 
-uint32_t Scaleform_Thread_IsSignaled(UnkObject* obj)
+uint32_t Scaleform_Thread_IsSignaled(Thread* obj)
 {
     return (obj->flags >> 1) & 1;
 }
@@ -1999,20 +1999,20 @@ void WaitCondition::Notify()
 
 // @f4 0x14203fbe0
 namespace ns_Scaleform_WaitConditionImpl_Notify {
-struct Object;
-struct Object2;
+struct WaitConditionImpl;
+struct EventPoolEntry;
 struct Object3;
 struct Object4;
 
-struct Object
+struct WaitConditionImpl
 {
     int8_t pad0[0x30];
-    Object2* m30; // +0x30
+    EventPoolEntry* m30; // +0x30
     void* m38; // +0x38
     void Scaleform_WaitConditionImpl_Notify();
 };
 
-struct Object2
+struct EventPoolEntry
 {
     bool pad0[0x8u];
     Object3* m8; // +0x8
@@ -2033,16 +2033,16 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall SetEvent(void*);
 
-void Object::Scaleform_WaitConditionImpl_Notify()
+void WaitConditionImpl::Scaleform_WaitConditionImpl_Notify()
 {
     EnterCriticalSection(this);
-    Object2* hoist0 = this->m30;
+    EventPoolEntry* hoist0 = this->m30;
     if (0 != hoist0)
     {
         Object4* value4;
         if ((&hoist0->m8)[0] != 0) {
             Object3* __restrict hoist1 = this->m30->m8;
-            this->m30 = (Object2*)hoist1;
+            this->m30 = (EventPoolEntry*)hoist1;
             hoist1->m10 = 0;
         } else {
             this->m30 = 0;
@@ -2059,18 +2059,18 @@ void Object::Scaleform_WaitConditionImpl_Notify()
 
 // @f4 0x14203fc30
 namespace ns_Scaleform_WaitCondition_NotifyAll {
-struct Object;
+struct WaitCondition;
 
-struct Object
+struct WaitCondition
 {
-    void* m0; // +0x0
+    void* pImpl; // +0x0
 };
 
 void Scaleform_WaitConditionImpl_NotifyAll(void*);
 
-void Scaleform_WaitCondition_NotifyAll(Object* apArg1)
+void Scaleform_WaitCondition_NotifyAll(WaitCondition* apArg1)
 {
-    Scaleform_WaitConditionImpl_NotifyAll(apArg1->m0);
+    Scaleform_WaitConditionImpl_NotifyAll(apArg1->pImpl);
 }
 }   // namespace ns_Scaleform_WaitCondition_NotifyAll
 
@@ -2766,13 +2766,13 @@ struct LockObject
     uint32_t count;
 };
 
-struct LockHolder
+struct Mutex
 {
     void* unk00;
     LockObject* lock;
 };
 
-bool Scaleform_Mutex_TryAcquire(LockHolder* holder)
+bool Scaleform_Mutex_TryAcquire(Mutex* holder)
 {
     LockObject* lock = holder->lock;
     if (WaitForSingleObject(lock->handle, 0) != WAIT_OBJECT_0)
@@ -2911,21 +2911,21 @@ struct VTable {
     void* unk18;
 };
 
-struct Inner {
+struct Mutex {
     void* unk00;
     void* unk08;
     void* unk10;
     VTable* vtable;
 };
 
-struct Outer {
+struct Mutex_AreadyLockedAcquireInterface {
     void* unk00;
-    Inner* inner;
+    Mutex* pMutex;
 };
 
-void Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCommit(Outer* self)
+void Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCommit(Mutex_AreadyLockedAcquireInterface* self)
 {
-    Inner* inner = self->inner;
+    Mutex* inner = self->pMutex;
     VTable* vtable = inner->vtable;
     typedef void (*VirtualMethod)(VTable**);
     reinterpret_cast<VirtualMethod>(vtable->unk18)(&inner->vtable);
@@ -2934,25 +2934,25 @@ void Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCommit(Outer* self)
 
 // @f4 0x1420402a0
 namespace ns_Scaleform_Mutex_TryLock {
-struct LockObject
+struct MutexImpl
 {
     HANDLE handle;
     uint32_t unk08;
     uint32_t count;
 };
 
-struct Owner
+struct Mutex
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    LockObject* lock;
+    MutexImpl* lock;
 };
 
-bool Scaleform_Mutex_TryLock(Owner* owner)
+bool Scaleform_Mutex_TryLock(Mutex* owner)
 {
-    LockObject* lock = owner->lock;
+    MutexImpl* lock = owner->lock;
     if (WaitForSingleObject(lock->handle, 0) != WAIT_OBJECT_0)
         return false;
     ++lock->count;
@@ -2984,9 +2984,9 @@ bool Scaleform::MutexImpl::TryLock() {
 
 // @f4 0x142040300
 namespace ns_Scaleform_Mutex_Unlock {
-struct Object;
+struct Mutex;
 
-struct Object
+struct Mutex
 {
     uint8_t pad0[0x20];
     void* m20; // +0x20
@@ -2994,7 +2994,7 @@ struct Object
 
 void Scaleform_MutexImpl_Unlock(void*, void*);
 
-void Scaleform_Mutex_Unlock(Object* apArg1)
+void Scaleform_Mutex_Unlock(Mutex* apArg1)
 {
     Scaleform_MutexImpl_Unlock(apArg1->m20, apArg1);
 }
@@ -3040,16 +3040,16 @@ unsigned char UpperBit(unsigned __int64 val)
 
 // @f4 0x142040470
 namespace ns_Scaleform_WaitCondition_Wait {
-struct Object;
+struct WaitCondition;
 
-struct Object
+struct WaitCondition
 {
     void* m0; // +0x0
 };
 
 void Scaleform_WaitConditionImpl_Wait(void*);
 
-void Scaleform_WaitCondition_Wait(Object* apArg1)
+void Scaleform_WaitCondition_Wait(WaitCondition* apArg1)
 {
     Scaleform_WaitConditionImpl_Wait(apArg1->m0);
 }

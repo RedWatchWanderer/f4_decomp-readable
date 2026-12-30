@@ -777,15 +777,15 @@ namespace BSContainer
     };
 }
 
-struct CellForm
+struct TESObjectCELL
 {
     uint8_t pad0[0x44];
-    uint8_t formType;
+    uint8_t cCellState;
 };
 
 struct GridCell
 {
-    CellForm* pCell;
+    TESObjectCELL* pCell;
 };
 
 class GridCellArray
@@ -825,7 +825,7 @@ struct Context
 extern "C" float real_3f800000;
 
 BSContainer::ForEachResult PlayerCharacter_lambda_50357a28_operator_call(const void*, void*);
-BSContainer::ForEachResult PlayerCharacter_lambda_09d1b657_operator_call(const Context*, CellForm*);
+BSContainer::ForEachResult PlayerCharacter_lambda_09d1b657_operator_call(const Context*, TESObjectCELL*);
 
 // src: PC_PDB_2019 0x140ed0a20
 BSContainer::ForEachResult TES::ForEachLoadedCell(const void* arFunctor, const NiPoint3& arLocation, float afDistance) const
@@ -892,9 +892,9 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(const void* arFunctor, const N
                     if (result != static_cast<BSContainer::ForEachResult>(1))
                         break;
 
-                    CellForm* cell = cells->Get(static_cast<unsigned int>(row), column)->pCell;
+                    TESObjectCELL* cell = cells->Get(static_cast<unsigned int>(row), column)->pCell;
                     if (cell != 0)
-                        if (cell->formType == 8)
+                        if (cell->cCellState == 8)
                             result = PlayerCharacter_lambda_09d1b657_operator_call(&context, cell);
                     ++column;
                 } while (column < cells->iDimension);

@@ -65,7 +65,7 @@ void NiProperty_IsEqual(void)
 }
 
 // @f4 0x141baaf40
-struct Node {
+struct NiTimeController {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
@@ -73,27 +73,27 @@ struct Node {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    Node* next;
+    uint64_t m_pkTarget;
+    NiTimeController* m_spNext;
 };
 
-struct List {
+struct NiProperty {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    Node* head;
+    uint64_t m_kName;
+    NiTimeController* m_spControllers;
 };
 
-extern "C" void NiProperty_Update(List* self, void* arg)
+extern "C" void NiProperty_Update(NiProperty* self, void* arg)
 {
-    Node* node = self->head;
+    NiTimeController* node = self->m_spControllers;
     if (node != nullptr) {
         do {
             void** vtable = *reinterpret_cast<void***>(node);
-            typedef void (*Func)(Node*, void*);
+            typedef void (*Func)(NiTimeController*, void*);
             Func func = reinterpret_cast<Func>(vtable[0x150 / 8]);
             func(node, arg);
-            node = node->next;
+            node = node->m_spNext;
         } while (node != nullptr);
     }
 }

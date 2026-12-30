@@ -513,7 +513,7 @@ namespace ns_Scaleform_HashNode_ctor_Text_StyleSheet {
 struct Arg1;
 struct Object;
 
-struct Member8_Arg1
+struct StringLH
 {
 	char data[0x8];
 };
@@ -522,7 +522,7 @@ struct Arg1
 {
 	unsigned int u0;
 	char pad04[0x4];
-	Member8_Arg1 k8;
+	StringLH k8;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
 };
@@ -685,7 +685,7 @@ extern "C" Dst* Scaleform_HashsetNodeEntry_ctor_Text_StyleSheet(Dst* self, Src* 
 
 // @f4 0x1424541a0
 namespace ns_Scaleform_Render_Text_Style_ctor {
-struct Object
+struct Style
 {
 	char pad00[0x50];
 	unsigned __int64 u50;
@@ -695,9 +695,9 @@ struct Object
 	unsigned __int64 u68;
 	unsigned int u70;
 };
-void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Object* apThis);
+void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Style* apThis);
 
-Object* Scaleform_Render_Text_Style_ctor(Object* apThis)
+Style* Scaleform_Render_Text_Style_ctor(Style* apThis)
 {
 	Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(apThis);
 	apThis->u50 = 0;
@@ -746,14 +746,14 @@ struct RefCount {
     volatile long refCount;
 };
 
-struct Cls {
+struct StyleManager {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
     void* unk18;
 };
 
-extern "C" void Scaleform_GFx_Text_StyleManager_dtor(Cls* self)
+extern "C" void Scaleform_GFx_Text_StyleManager_dtor(StyleManager* self)
 {
     self->vtable = &Scaleform_GFx_Text_StyleManager_vftable;
     Scaleform_GFx_Text_StyleManager_ClearStyles(self);
@@ -892,12 +892,12 @@ extern "C" void Scaleform_Render_Text_ParagraphFormat_dtor(void* self);
 extern "C" void Scaleform_Render_Text_TextFormat_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Cls {
+struct Style {
     uint8_t unk00[0x50];
     uint8_t unk50[0x10];
 };
 
-extern "C" Cls* Scaleform_Render_Text_Style_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" Style* Scaleform_Render_Text_Style_scalar_deleting_dtor(Style* self, uint32_t flags)
 {
     Scaleform_Render_Text_ParagraphFormat_dtor(reinterpret_cast<uint8_t*>(self) + 0x50);
     Scaleform_Render_Text_TextFormat_dtor(self);
@@ -932,40 +932,40 @@ uint64_t Scaleform_Hash_Add_Text(uint64_t self, uint64_t key, uint64_t value)
 // @f4 0x142454650
 namespace ns_Scaleform_GFx_Text_StyleManager_AddStyle {
 struct CallbackTable;
-struct CallbackRegistry
+struct StyleManager
 {
     void* allocator;
     CallbackTable* table;
 };
 
-struct CallbackKey
+struct StyleKey
 {
     uint32_t flags;
-    const char* name;
-    size_t hash;
+    const char* Value;
+    size_t HashValue;
 };
 
 struct CallbackEntry;
 
 struct CallbackInsertion
 {
-    const CallbackKey* key;
+    const StyleKey* key;
     CallbackEntry** entry;
 };
 
 void Scaleform_HashSetBase_add_StyleKey(CallbackTable** table, const void* allocationContext,
     const CallbackInsertion* insertion, size_t hash);
 
-void Scaleform_GFx_Text_StyleManager_AddStyle(CallbackRegistry* registry, const CallbackKey* key, CallbackEntry* entry)
+void Scaleform_GFx_Text_StyleManager_AddStyle(StyleManager* registry, const StyleKey* key, CallbackEntry* entry)
 {
     CallbackInsertion insertion = { key, &entry };
-    Scaleform_HashSetBase_add_StyleKey(&registry->table, &registry->table, &insertion, key->hash);
+    Scaleform_HashSetBase_add_StyleKey(&registry->table, &registry->table, &insertion, key->HashValue);
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_AddStyle
 
 // @f4 0x142454690
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle {
-struct Request
+struct StyleKey
 {
     uint8_t unk00[0x10];
     void*   key; // 0x10
@@ -974,11 +974,11 @@ struct Request
 // What the inner call receives: the request and the extra value's address.
 struct Arguments
 {
-    Request* request;
+    StyleKey* request;
     void**             extra;
 };
 
-struct Table
+struct StyleManager
 {
     void*   unk00;
     uint8_t entries[8]; // 0x08
@@ -986,14 +986,14 @@ struct Table
 
 void Scaleform_HashSetBase_add_StyleKey(void* entries, void* where, Arguments* arguments, void* key);
 
-struct Object
+struct TextStyleParserHandlerBase
 {
-    void Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle(Request* request, void* extra);
+    void Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle(StyleKey* request, void* extra);
 
-    Table* table; // 0x00
+    StyleManager* table; // 0x00
 };
 
-void Object::Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle(Request* request, void* extra)
+void TextStyleParserHandlerBase::Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle(StyleKey* request, void* extra)
 {
     Arguments arguments = { request, &extra };
     void* entries = table->entries;
@@ -1531,23 +1531,23 @@ struct Table
     Entry entries[1]; // 0x18
 };
 
-struct Key
+struct StyleKey
 {
     uint8_t  unk00[0x10];
     uint64_t hash; // 0x10
 };
 
 struct Map;
-int64_t Scaleform_HashSetBase_findIndexCore_StyleKey(Map* map, const Key* key, uint64_t bucket);
+int64_t Scaleform_HashSetBase_findIndexCore_StyleKey(Map* map, const StyleKey* key, uint64_t bucket);
 
 struct Map
 {
-    void* Scaleform_Hash_Get_GFx_Text_StyleKey_Text_StyleSheet_2(const Key* key); // find value
+    void* Scaleform_Hash_Get_GFx_Text_StyleKey_Text_StyleSheet_2(const StyleKey* key); // find value
 
     Table* table; // 0x00
 };
 
-void* Map::Scaleform_Hash_Get_GFx_Text_StyleKey_Text_StyleSheet_2(const Key* key)
+void* Map::Scaleform_Hash_Get_GFx_Text_StyleKey_Text_StyleSheet_2(const StyleKey* key)
 {
     Table* t = table;
     if (t)
@@ -1803,11 +1803,11 @@ struct NameData {
 };
 
 // A tagged pointer to NameData.  src: reasoned name
-struct Name {
+struct String {
     uint64_t raw;
 };
 
-void Scaleform_String_operator_assign_SF_String(Name* name, const Name* other);
+void Scaleform_String_operator_assign_SF_String(String* name, const String* other);
 uint64_t Scaleform_String_BernsteinHashFunction(const char* chars, uint64_t length, uint32_t seed);
 
 // src: reasoned name
@@ -1851,17 +1851,17 @@ struct Map {
 };
 
 // A cached (type, name) lookup.  src: reasoned name
-struct Lookup {
+struct StyleManager {
     char unknown000[8];
     Map map;
     int32_t type;
     char unknown014[4];
-    Name name;
+    String name;
     uint64_t hash;
 };
 
 // Sets the key and finds its value in the table.  src: reasoned name
-void* Scaleform_GFx_Text_StyleManager_GetStyle_String(Lookup* lookup, int32_t type, const Name& name)
+void* Scaleform_GFx_Text_StyleManager_GetStyle_String(StyleManager* lookup, int32_t type, const String& name)
 {
     lookup->type = type;
     Scaleform_String_operator_assign_SF_String(&lookup->name, &name);
@@ -1879,7 +1879,7 @@ struct CountedObject {
     long refCount;
 };
 
-struct Subject {
+struct StyleManager {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -1906,7 +1906,7 @@ extern ReleaseManager* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_String_ctor_uint64(CountedObject** result, const char* string, size_t length);
 
-void* Scaleform_GFx_Text_StyleManager_GetStyle_char(Subject* subject, int value, const char* string, size_t length)
+void* Scaleform_GFx_Text_StyleManager_GetStyle_char(StyleManager* subject, int value, const char* string, size_t length)
 {
     CountedObject* handle;
 
@@ -1939,8 +1939,8 @@ struct StrData {
     volatile long refCount;
 };
 
-struct StrRef {
-    uint64_t bits;
+struct String {
+    uint64_t pData;
 };
 
 struct Heap {
@@ -1953,25 +1953,25 @@ struct Heap {
 extern Heap* Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_SFwcslen(const char* s);
-void Scaleform_String_ctor_SF_String_2(StrRef* s);
-void Scaleform_String_AppendString_wchar_t(StrRef* s, const char* str, uint64_t len);
+void Scaleform_String_ctor_SF_String_2(String* s);
+void Scaleform_String_AppendString_wchar_t(String* s, const char* str, uint64_t len);
 
-struct Obj {
+struct StyleManager {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void* Get(uint32_t id, StrRef* name);
+    virtual void* Get(uint32_t id, String* name);
 };
 
-void* Scaleform_GFx_Text_StyleManager_GetStyle_wchar_t(Obj* self, uint32_t id, const char* str, int64_t len)
+void* Scaleform_GFx_Text_StyleManager_GetStyle_wchar_t(StyleManager* self, uint32_t id, const char* str, int64_t len)
 {
     if (len == -1)
         len = Scaleform_SFwcslen(str);
-    StrRef name;
+    String name;
     Scaleform_String_ctor_SF_String_2(&name);
     Scaleform_String_AppendString_wchar_t(&name, str, len);
     void* result = self->Get(id, &name);
-    StrData* d = (StrData*)(name.bits & ~3ull);
+    StrData* d = (StrData*)(name.pData & ~3ull);
     if (_InterlockedDecrement(&d->refCount) == 0)
         Scaleform_Memory_pGlobalHeap->Free(d);
     return result;
@@ -1980,10 +1980,10 @@ void* Scaleform_GFx_Text_StyleManager_GetStyle_wchar_t(Obj* self, uint32_t id, c
 
 // @f4 0x142455420
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandlerBase_GetStyle {
-struct HashKey
+struct StyleKey
 {
     uint8_t unk00[0x10];
-    uint64_t hash;
+    uint64_t HashValue;
 };
 
 struct HashNode
@@ -2010,14 +2010,14 @@ struct NodeHashSet
 {
     HashTable* table;
 
-    intptr_t Scaleform_HashSetBase_findIndexCore_StyleKey(const HashKey& key, uint64_t hashValue) const;
+    intptr_t Scaleform_HashSetBase_findIndexCore_StyleKey(const StyleKey& key, uint64_t hashValue) const;
 
-    const HashNode* Get(const HashKey& key) const
+    const HashNode* Get(const StyleKey& key) const
     {
         HashTable* current = table;
         if (current)
         {
-            intptr_t index = Scaleform_HashSetBase_findIndexCore_StyleKey(key, current->sizeMask & key.hash);
+            intptr_t index = Scaleform_HashSetBase_findIndexCore_StyleKey(key, current->sizeMask & key.HashValue);
             if (index >= 0)
                 return &current->entries[index].value;
         }
@@ -2029,7 +2029,7 @@ struct NodeHash
 {
     NodeHashSet set;
 
-    void* const* Get(const HashKey& key) const
+    void* const* Get(const StyleKey& key) const
     {
         const HashNode* node = set.Get(key);
         if (node)
@@ -2038,20 +2038,20 @@ struct NodeHash
     }
 };
 
-struct NodeRegistry
+struct StyleManager
 {
     uint64_t unk00;
     NodeHash nodes;
 };
 
-struct NodeRegistryOwner
+struct TextStyleParserHandlerBase
 {
-    NodeRegistry* registry;
+    StyleManager* registry;
 
-    void* Scaleform_GFx_Text_TextStyleParserHandlerBase_GetStyle(const HashKey& key);
+    void* Scaleform_GFx_Text_TextStyleParserHandlerBase_GetStyle(const StyleKey& key);
 };
 
-void* NodeRegistryOwner::Scaleform_GFx_Text_TextStyleParserHandlerBase_GetStyle(const HashKey& key)
+void* TextStyleParserHandlerBase::Scaleform_GFx_Text_TextStyleParserHandlerBase_GetStyle(const StyleKey& key)
 {
     void* const* value = registry->nodes.Get(key);
     return value ? *value : 0;
@@ -2060,12 +2060,12 @@ void* NodeRegistryOwner::Scaleform_GFx_Text_TextStyleParserHandlerBase_GetStyle(
 
 // @f4 0x142455470
 namespace ns_Scaleform_GFx_Text_StyleManager_GetStyles {
-struct UnkObject {
+struct StyleManager {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* Scaleform_GFx_Text_StyleManager_GetStyles(UnkObject* self) {
+void* Scaleform_GFx_Text_StyleManager_GetStyles(StyleManager* self) {
     return &self->unk08;
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_GetStyles
@@ -2075,7 +2075,7 @@ namespace ns_Scaleform_GFx_Text_StyleManager_GetTempStyleKey {
 extern "C" void Scaleform_String_operator_assign_SF_String(void* self, void* src);
 extern "C" uint64_t Scaleform_String_BernsteinHashFunction(void* data, uint64_t len, uint32_t seed);
 
-struct Cls {
+struct StyleManager {
     uint8_t unk00[0x10];
     uint32_t f10;
     uint32_t pad14;
@@ -2083,7 +2083,7 @@ struct Cls {
     uint64_t f20;
 };
 
-extern "C" Cls* Scaleform_GFx_Text_StyleManager_GetTempStyleKey(Cls* self, uint32_t a, void* src)
+extern "C" StyleManager* Scaleform_GFx_Text_StyleManager_GetTempStyleKey(StyleManager* self, uint32_t a, void* src)
 {
     uint8_t* rdi = reinterpret_cast<uint8_t*>(self) + 0x10;
     *reinterpret_cast<uint32_t*>(rdi) = a;
@@ -2097,7 +2097,7 @@ extern "C" Cls* Scaleform_GFx_Text_StyleManager_GetTempStyleKey(Cls* self, uint3
     int64_t idx = *reinterpret_cast<int32_t*>(rdi);
     uint64_t result = static_cast<uint64_t>(idx) + rax;
     *reinterpret_cast<uint64_t*>(rdi + 0x10) = result;
-    return reinterpret_cast<Cls*>(rdi);
+    return reinterpret_cast<StyleManager*>(rdi);
 }
 }   // namespace ns_Scaleform_GFx_Text_StyleManager_GetTempStyleKey
 
@@ -4420,26 +4420,26 @@ struct StringData2
     char chars[1];              // 0x0c
 };
 
-struct StringRef
+struct String
 {
     uintptr_t bits;
 };
 
-struct Part { uint64_t v; };
+struct StringLH { uint64_t v; };
 
-void Scaleform_String_operator_assign_SF_String(Part* dst, const StringRef* src);
+void Scaleform_String_operator_assign_SF_String(StringLH* dst, const String* src);
 uint64_t Scaleform_String_BernsteinHashFunction(const char* chars, uint64_t length, uint32_t seed);
 
-struct Key
+struct StyleKey
 {
     int32_t type;               // 0x00
-    Part name;        // 0x08
+    StringLH name;        // 0x08
     int64_t hash;               // 0x10
 
-    void Scaleform_GFx_Text_StyleKey_Set(int32_t t, const StringRef& s);
+    void Scaleform_GFx_Text_StyleKey_Set(int32_t t, const String& s);
 };
 
-void Key::Scaleform_GFx_Text_StyleKey_Set(int32_t t, const StringRef& s)
+void StyleKey::Scaleform_GFx_Text_StyleKey_Set(int32_t t, const String& s)
 {
     type = t;
     Scaleform_String_operator_assign_SF_String(&name, &s);

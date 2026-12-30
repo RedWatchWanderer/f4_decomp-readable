@@ -373,7 +373,7 @@ struct EventMap {
     unsigned long long opaque;
 };
 
-struct PoseGenerator {
+struct hkbPoseMatchingGenerator {
     unsigned char pad00[0x100];      // +0x00 .. +0xff
     int m_startPlayingEventId;       // +0x100
 };
@@ -382,7 +382,7 @@ extern void hkMapBase_insert_uint64(EventMap* activeEvents, const void* table,
                           long long index, int one);
 
 // src: PC_PDB_2019 0x1419bcda0
-void hkbPoseMatchingGenerator_getActiveEvents(const PoseGenerator* self, EventMap* activeEvents)
+void hkbPoseMatchingGenerator_getActiveEvents(const hkbPoseMatchingGenerator* self, EventMap* activeEvents)
 {
     int raw = self->m_startPlayingEventId;
     if (raw < 0) {

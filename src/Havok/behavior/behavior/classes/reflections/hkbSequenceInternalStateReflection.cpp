@@ -47,16 +47,16 @@ void* getVtablehkbSequenceInternalState()
 
 // @f4 0x141de70b0
 namespace ns_hkbSequenceInternalState_ctor {
-struct Object;
+struct hkbSequenceInternalState;
 
-struct Object
+struct hkbSequenceInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbSequenceInternalState_vftable[];
 
-Object* hkbSequenceInternalState_ctor(Object* apArg1)
+hkbSequenceInternalState* hkbSequenceInternalState_ctor(hkbSequenceInternalState* apArg1)
 {
     apArg1->m0 = hkbSequenceInternalState_vftable;
     return apArg1;

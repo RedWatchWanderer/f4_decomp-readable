@@ -7,7 +7,7 @@ struct NodeName {
     uint8_t unk00;
 };
 
-struct ByteBuffer;
+struct CombatBehaviorStack;
 
 struct NodePair {
     __forceinline NodePair() : first(0), second(0) {}
@@ -16,7 +16,7 @@ struct NodePair {
 };
 
 struct BufferHandle {
-    ByteBuffer* buffer;
+    CombatBehaviorStack* buffer;
     uint32_t offset;
 };
 
@@ -40,25 +40,25 @@ struct TreeNode {
 
 inline void* operator new(size_t, void* where) { return where; }
 
-struct ByteBuffer {
+struct CombatBehaviorStack {
     void CombatBehaviorStack_CheckBuffer(uint32_t size);
     BufferHandle CombatBehaviorStack_Allocate_CombatBehaviorChargePast_bool(const uint8_t& kind);
 
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
 };
 
 // Appends a node and returns its handle.
-BufferHandle ByteBuffer::CombatBehaviorStack_Allocate_CombatBehaviorChargePast_bool(const uint8_t& kind) {
-    uint32_t newSize = size + sizeof(TreeNode);
+BufferHandle CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorChargePast_bool(const uint8_t& kind) {
+    uint32_t newSize = uiSize + sizeof(TreeNode);
     CombatBehaviorStack_CheckBuffer(newSize);
     BufferHandle handle;
     handle.buffer = this;
-    uint32_t offset = size;
+    uint32_t offset = uiSize;
     handle.offset = offset;
-    size = newSize;
-    void* where = data + offset;
+    uiSize = newSize;
+    void* where = pBuffer + offset;
     if (where) {
         new (where) TreeNode(kind);
     }

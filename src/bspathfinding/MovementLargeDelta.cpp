@@ -8,12 +8,12 @@
 
 // @f4 0x1424f3260
 namespace ns_MovementLargeDelta_CurrentState_SaveGame {
-struct Src {
+struct CurrentState {
     uint32_t unk00;
     uint32_t unk04;
 };
 
-extern "C" void MovementLargeDelta_CurrentState_SaveGame(Src* self, void* obj)
+extern "C" void MovementLargeDelta_CurrentState_SaveGame(CurrentState* self, void* obj)
 {
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void (*Func)(void*, uint32_t);
@@ -35,11 +35,11 @@ struct VTable {
     void (*func20)(void* self, uint32_t* out);
 };
 
-struct Object {
+struct BSPathingStreamRead {
     VTable* vtable;
 };
 
-extern "C" void MovementLargeDelta_CurrentState_LoadGame(uint32_t* out, Object* obj)
+extern "C" void MovementLargeDelta_CurrentState_LoadGame(uint32_t* out, BSPathingStreamRead* obj)
 {
     uint32_t value;
     obj->vtable->func20(obj, &value);
@@ -65,12 +65,12 @@ void MovementLargeDelta_DesiredState_Clear(PairOfUInt32* lock)
 
 // @f4 0x1424f3300
 namespace ns_MovementLargeDelta_DesiredState_SaveGame {
-struct Src {
+struct DesiredState {
     uint32_t unk00;
     uint32_t unk04;
 };
 
-extern "C" void MovementLargeDelta_DesiredState_SaveGame(Src* self, void* obj)
+extern "C" void MovementLargeDelta_DesiredState_SaveGame(DesiredState* self, void* obj)
 {
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void (*Func)(void*, uint32_t);
@@ -92,11 +92,11 @@ struct VTable {
     void (*func20)(void* self, uint32_t* out);
 };
 
-struct Object {
+struct BSPathingStreamRead {
     VTable* vtable;
 };
 
-extern "C" void MovementLargeDelta_DesiredState_LoadGame(uint32_t* out, Object* obj)
+extern "C" void MovementLargeDelta_DesiredState_LoadGame(uint32_t* out, BSPathingStreamRead* obj)
 {
     uint32_t value;
     obj->vtable->func20(obj, &value);
@@ -108,19 +108,19 @@ extern "C" void MovementLargeDelta_DesiredState_LoadGame(uint32_t* out, Object* 
 
 // @f4 0x1424f3390
 namespace ns_MovementLargeDelta_IdleSelectionData_Clear {
-struct Object
+struct IdleSelectionData
 {
     void MovementLargeDelta_IdleSelectionData_Clear();
 
-    void* first; // 0x00
-    void* second; // 0x08
+    void* FromState; // 0x00
+    void* ToState; // 0x08
 };
 
 // Clears both pointers.
-void Object::MovementLargeDelta_IdleSelectionData_Clear()
+void IdleSelectionData::MovementLargeDelta_IdleSelectionData_Clear()
 {
-    first = NULL;
-    second = NULL;
+    FromState = NULL;
+    ToState = NULL;
 }
 }   // namespace ns_MovementLargeDelta_IdleSelectionData_Clear
 
@@ -408,7 +408,7 @@ void MovementLargeDelta::ForEachPossibleToState(MovementLargeDelta::IEnumVisitor
 // @f4 0x1424f3ab0
 namespace ns_BSPathingStreamRead_ReadEnum_MovementLargeDelta_FROM_DIRECTION {
 // An object; slot 4 writes a 32-bit value and returns a status.
-struct Source {
+struct BSPathingStreamRead {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -417,7 +417,7 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementLargeDelta_FROM_DIRECTION(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementLargeDelta_FROM_DIRECTION(BSPathingStreamRead* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);
@@ -429,7 +429,7 @@ void* BSPathingStreamRead_ReadEnum_MovementLargeDelta_FROM_DIRECTION(Source* sou
 // @f4 0x1424f3ad0
 namespace ns_BSPathingStreamRead_ReadEnum_MovementLargeDelta_SPEED {
 // An object; slot 4 writes a 32-bit value and returns a status.
-struct Source {
+struct BSPathingStreamRead {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -438,7 +438,7 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementLargeDelta_SPEED(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementLargeDelta_SPEED(BSPathingStreamRead* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);

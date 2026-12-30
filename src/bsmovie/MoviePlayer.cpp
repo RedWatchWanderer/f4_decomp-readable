@@ -120,13 +120,13 @@ Object* Movie_PlaybackSettings_Create(Object* apThis, unsigned __int64 auiArg1, 
 // @f4 0x142483750
 namespace ns_Movie_ctor {
 #pragma pack(push, 1)
-struct Object
+struct Movie
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 pBink;
+	unsigned __int64 pTextureSet;
 	unsigned __int64 u18;
-	unsigned int u20;
+	unsigned int PreferredAudioTrack;
 	unsigned __int64 u24;
 	unsigned __int64 u2c;
 	unsigned short u34;
@@ -134,13 +134,13 @@ struct Object
 #pragma pack(pop)
 extern void* Movie_vftable[];
 
-Object* Movie_ctor(Object* apThis)
+Movie* Movie_ctor(Movie* apThis)
 {
-	apThis->u20 = 1;
+	apThis->PreferredAudioTrack = 1;
 	apThis->u24 = 0x3f800000;
 	apThis->pVtable = Movie_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->pBink = 0;
+	apThis->pTextureSet = 0;
 	apThis->u18 = 0;
 	apThis->u2c = 0;
 	apThis->u34 = 0;
@@ -150,9 +150,9 @@ Object* Movie_ctor(Object* apThis)
 
 // @f4 0x142483790
 namespace ns_Movie_dtor {
-struct Object;
+struct Movie;
 
-struct Object
+struct Movie
 {
 	void** pVtable;
 };
@@ -161,9 +161,9 @@ extern void* Movie_vftable[];
 extern void* BSTEventSink_BSAudioUtil_MasterVolumeChangedEvent_vftable[];
 unsigned __int64 Movie_Stop();
 unsigned __int64 BSAudioManager_QInstance();
-void BSAudioManager_MasterVolumeChangedSinkRegistrar(unsigned __int64, unsigned int, Object*);
+void BSAudioManager_MasterVolumeChangedSinkRegistrar(unsigned __int64, unsigned int, Movie*);
 
-void Movie_dtor(Object* apThis)
+void Movie_dtor(Movie* apThis)
 {
 	apThis->pVtable = Movie_vftable;
 	unsigned __int64 stop = Movie_Stop();
@@ -233,29 +233,29 @@ bool SessionProcessor::RunWithSessions(void* options)
 namespace ns_Movie_PlayBackground {
 extern "C" bool Movie_LoadBink(void* self);
 
-struct Cls {
+struct Movie {
     uint8_t unk00[0x30];
-    uint32_t field30;
-    uint8_t field34;
-    uint8_t field35;
+    uint32_t ePlayingState;
+    uint8_t bLoading;
+    uint8_t Loop;
 };
 
-struct Cls_arg {
+struct PlaybackSettings {
     uint8_t unk00[0x18];
     uint8_t field18;
 };
 
-extern "C" bool Movie_PlayBackground(Cls* self, Cls_arg* arg)
+extern "C" bool Movie_PlayBackground(Movie* self, PlaybackSettings* arg)
 {
-    self->field34 = 1;
+    self->bLoading = 1;
     bool result = Movie_LoadBink(self);
-    self->field34 = 0;
+    self->bLoading = 0;
     if (!result) {
         return false;
     }
     uint8_t v = arg->field18;
-    self->field30 = 2;
-    self->field35 = (v >> 1) & 1;
+    self->ePlayingState = 2;
+    self->Loop = (v >> 1) & 1;
     return true;
 }
 }   // namespace ns_Movie_PlayBackground
@@ -265,39 +265,39 @@ namespace ns_Movie_Stop {
 extern "C" __declspec(dllimport) int __stdcall BinkClose(void* bink);
 extern "C" void* pMoviePlayer;
 
-struct Cls {
+struct Movie {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* pBink;
+    void* pTextureSet;
     void* unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
+    uint32_t PreferredAudioTrack;
+    uint32_t fScale;
+    uint32_t fXCoordOffset;
+    uint32_t fYCoordOffset;
+    uint32_t ePlayingState;
     uint16_t unk34;
 };
 
-extern "C" void Movie_Stop(Cls* self)
+extern "C" void Movie_Stop(Movie* self)
 {
-    if (self->unk08 != nullptr) {
-        BinkClose(self->unk08);
-        self->unk08 = nullptr;
+    if (self->pBink != nullptr) {
+        BinkClose(self->pBink);
+        self->pBink = nullptr;
     }
-    if (self->unk10 != nullptr) {
+    if (self->pTextureSet != nullptr) {
         void* mgr = pMoviePlayer;
         void** vtbl = *reinterpret_cast<void***>(mgr);
-        reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, self->unk10);
-        self->unk10 = nullptr;
+        reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, self->pTextureSet);
+        self->pTextureSet = nullptr;
     }
-    self->unk08 = nullptr;
-    self->unk10 = nullptr;
+    self->pBink = nullptr;
+    self->pTextureSet = nullptr;
     self->unk18 = nullptr;
-    self->unk20 = 1;
-    self->unk24 = 0x3f800000U;
-    self->unk28 = 0;
-    self->unk2c = 0;
-    self->unk30 = 0;
+    self->PreferredAudioTrack = 1;
+    self->fScale = 0x3f800000U;
+    self->fXCoordOffset = 0;
+    self->fYCoordOffset = 0;
+    self->ePlayingState = 0;
     self->unk34 = 0;
 }
 }   // namespace ns_Movie_Stop
@@ -404,7 +404,7 @@ int Movie::Movie_ProcessEvent(const float* volume)
 // @f4 0x142483b60
 namespace ns_Movie_SetupAudioHandler {
 struct BinkMovie;
-struct MovieAudio;
+struct Movie;
 
 extern "C" __declspec(dllimport) void BinkSetVolume(BinkMovie*, uint32_t track, int32_t volume);
 
@@ -414,24 +414,24 @@ struct AudioSettings {
 };
 
 AudioSettings* BSAudioManager_QInstance();
-void BSAudioManager_MasterVolumeChangedSinkRegistrar(AudioSettings*, bool, MovieAudio*);
+void BSAudioManager_MasterVolumeChangedSinkRegistrar(AudioSettings*, bool, Movie*);
 float BSAudioUtil_AudioVolumeToSlider(float);
 
-struct MovieAudio {
+struct Movie {
     const void* dispatch;
-    BinkMovie* movie;
+    BinkMovie* pBink;
     uint64_t playbackState[2];
-    uint32_t track;
+    uint32_t PreferredAudioTrack;
 
     void Movie_SetupAudioHandler(uint32_t trackIndex);
 };
 
-void MovieAudio::Movie_SetupAudioHandler(uint32_t trackIndex)
+void Movie::Movie_SetupAudioHandler(uint32_t trackIndex)
 {
-    track = trackIndex;
+    PreferredAudioTrack = trackIndex;
     BSAudioManager_MasterVolumeChangedSinkRegistrar(BSAudioManager_QInstance(), true, this);
     const float volume = BSAudioUtil_AudioVolumeToSlider(BSAudioManager_QInstance()->movieVolume);
-    return BinkSetVolume(movie, track, static_cast<int32_t>(volume * 32768.0f));
+    return BinkSetVolume(pBink, PreferredAudioTrack, static_cast<int32_t>(volume * 32768.0f));
 }
 }   // namespace ns_Movie_SetupAudioHandler
 
@@ -444,20 +444,20 @@ extern float real_47000000; // the Bink volume scale (32768)
 float BSAudioUtil_AudioVolumeToSlider(float volume); // the curved volume
 
 // src: reasoned (a Bink movie player)
-struct BinkPlayer
+struct Movie
 {
     void Movie_SetSoundVolume(float volume);
 
     uint64_t unk00;
-    void*    bink;    // 0x08
+    void*    pBink;    // 0x08
     uint8_t  unk10[0x10];
-    uint32_t trackID; // 0x20
+    uint32_t PreferredAudioTrack; // 0x20
 };
 
 // Sets the movie's sound track volume.
-void BinkPlayer::Movie_SetSoundVolume(float volume)
+void Movie::Movie_SetSoundVolume(float volume)
 {
-    BinkSetVolume(bink, trackID, (long)(BSAudioUtil_AudioVolumeToSlider(volume) * real_47000000));
+    BinkSetVolume(pBink, PreferredAudioTrack, (long)(BSAudioUtil_AudioVolumeToSlider(volume) * real_47000000));
 }
 }   // namespace ns_Movie_SetSoundVolume
 
@@ -619,10 +619,10 @@ bool MoviePlayer::Update()
 namespace ns_MoviePlayer_Stop {
 struct BinkMovie;
 
-struct MovieSlot
+struct Movie
 {
     void** dispatch;
-    BinkMovie* movie;
+    BinkMovie* pBink;
 };
 
 struct MoviePlayer
@@ -630,29 +630,29 @@ struct MoviePlayer
     void* dispatch;
     void* playbackContext;
     void* movieName;
-    MovieSlot* playing;
-    MovieSlot* queued;
+    Movie* playing;
+    Movie* queued;
 };
 
 extern "C" __declspec(dllimport) void BinkPause(BinkMovie* movie, int32_t pause);
 
 void MoviePlayer_Stop(MoviePlayer* player)
 {
-    MovieSlot* playing = player->playing;
+    Movie* playing = player->playing;
     if (playing)
     {
-        typedef void (*ReleaseMovie)(MovieSlot*, uint32_t);
+        typedef void (*ReleaseMovie)(Movie*, uint32_t);
         reinterpret_cast<ReleaseMovie>(playing->dispatch[0])(playing, 1);
         player->playing = 0;
     }
     if (!player->playing)
     {
-        MovieSlot* queued = player->queued;
+        Movie* queued = player->queued;
         if (queued)
         {
             player->playing = queued;
             player->queued = 0;
-            BinkPause(queued->movie, 0);
+            BinkPause(queued->pBink, 0);
         }
     }
 }
@@ -682,29 +682,29 @@ namespace ns_MoviePlayer_Pause {
 extern "C" __declspec(dllimport) int BinkPause(void* bink, int pause);
 
 // A Bink movie slot: the Bink handle sits after a leading field.
-struct BinkMovieSlot
+struct Movie
 {
     void* unk00;
-    void* bink;    // 0x08
+    void* pBink;    // 0x08
 };
 
 // Owner of the current and previous Bink movie slots.
-struct BinkMovieOwner
+struct MoviePlayer
 {
     char  unk00[0x18];
-    BinkMovieSlot* current;   // 0x18
-    BinkMovieSlot* previous;  // 0x20
+    Movie* pCurrentMovie;   // 0x18
+    Movie* pPausedMovie;  // 0x20
 };
 
-void MoviePlayer_Pause(BinkMovieOwner* self)
+void MoviePlayer_Pause(MoviePlayer* self)
 {
-    if (self->current)
+    if (self->pCurrentMovie)
     {
-        BinkPause(self->current->bink, 1);
+        BinkPause(self->pCurrentMovie->pBink, 1);
 
-        BinkMovieSlot* old = self->current;
-        self->current = 0;
-        self->previous = old;
+        Movie* old = self->pCurrentMovie;
+        self->pCurrentMovie = 0;
+        self->pPausedMovie = old;
     }
 }
 }   // namespace ns_MoviePlayer_Pause
@@ -750,7 +750,7 @@ extern "C" void MoviePlayer_WaitForSequenceToBegin(MoviePlayer_WaitForSequenceTo
 
 // @f4 0x142484580
 namespace ns_MoviePlayer_CalculateScale {
-struct Object
+struct MoviePlayer
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -765,7 +765,7 @@ struct Object
     virtual uint32_t unknown050();
 };
 
-float MoviePlayer_CalculateScale(Object* object, uint32_t firstCount, uint32_t secondCount, bool useFirst)
+float MoviePlayer_CalculateScale(MoviePlayer* object, uint32_t firstCount, uint32_t secondCount, bool useFirst)
 {
     if (useFirst)
         return (float)object->unknown048() / (float)firstCount;
@@ -775,9 +775,9 @@ float MoviePlayer_CalculateScale(Object* object, uint32_t firstCount, uint32_t s
 
 // @f4 0x1424845d0
 namespace ns_MoviePlayer_CalculateXOffset {
-class Object;
+class MoviePlayer;
 
-class Object
+class MoviePlayer
 {
 
 public:
@@ -793,7 +793,7 @@ public:
 	virtual unsigned int V9();
 };
 
-float MoviePlayer_CalculateXOffset(Object* apThis, float afArg1, unsigned int auiArg2, unsigned char auiArg3)
+float MoviePlayer_CalculateXOffset(MoviePlayer* apThis, float afArg1, unsigned int auiArg2, unsigned char auiArg3)
 {
 	if ((unsigned char)auiArg3)
 	{
@@ -806,9 +806,9 @@ float MoviePlayer_CalculateXOffset(Object* apThis, float afArg1, unsigned int au
 
 // @f4 0x142484630
 namespace ns_MoviePlayer_CalculateYOffset {
-class Object;
+class MoviePlayer;
 
-class Object
+class MoviePlayer
 {
 
 public:
@@ -825,7 +825,7 @@ public:
 	virtual unsigned int V10();
 };
 
-float MoviePlayer_CalculateYOffset(Object* apThis, float afArg1, unsigned int auiArg2, unsigned char auiArg3)
+float MoviePlayer_CalculateYOffset(MoviePlayer* apThis, float afArg1, unsigned int auiArg2, unsigned char auiArg3)
 {
 	if (!(unsigned char)auiArg3)
 	{
@@ -1042,22 +1042,22 @@ unsigned long MoviePlayer::MovieLoadingThreadWithSettings(void* apSettings)
 
 // @f4 0x1424848c0
 namespace ns_MoviePlayer_SetThreadLoadedMovie {
-struct Object
+struct MoviePlayer
 {
     uint8_t unknown000[0x8];
-    uint64_t unknown008;
+    uint64_t hMovieLoadingThreadHandle;
     uint8_t unknown010[0x18];
-    void* source;
-    bool hasSource;
+    void* pThreadLoadedMovie;
+    bool bUseThreadLoadedMovie;
     uint8_t unknown031[0x7];
-    void (*callback)(Object* object);
+    void (*callback)(MoviePlayer* object);
 };
 
-void MoviePlayer_SetThreadLoadedMovie(Object* object, void* source)
+void MoviePlayer_SetThreadLoadedMovie(MoviePlayer* object, void* source)
 {
-    object->source = source;
-    object->hasSource = source != nullptr;
-    object->unknown008 = 0;
+    object->pThreadLoadedMovie = source;
+    object->bUseThreadLoadedMovie = source != nullptr;
+    object->hMovieLoadingThreadHandle = 0;
     object->callback(object);
     object->callback = nullptr;
 }
@@ -1230,9 +1230,9 @@ void* ScalarDeletingDestructor(BSTEventSink<BSAudioUtil::MasterVolumeChangedEven
 
 // @f4 0x142484b70
 namespace ns_Movie_scalar_deleting_dtor {
-struct Object;
+struct Movie;
 
-struct Object
+struct Movie
 {
     void* m0; // +0x0
 };
@@ -1245,9 +1245,9 @@ void* BSAudioManager_QInstance();
 void* BSAudioManager_MasterVolumeChangedSinkRegistrar(void*, int, void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* Movie_Stop(Object*, int);
+void* Movie_Stop(Movie*, int);
 
-void* Movie_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Movie_scalar_deleting_dtor(Movie* apArg1, int apArg2)
 {
     apArg1->m0 = Movie_vftable;
     Movie_Stop(apArg1, apArg2);
@@ -1268,13 +1268,13 @@ void* Movie_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x142484bf0
 namespace ns_MoviePlayer_scalar_deleting_dtor {
-struct Object;
+struct MoviePlayer;
 
-struct Object
+struct MoviePlayer
 {
     void* m0; // +0x0
     uint8_t pad8[0x40];
-    void* m48; // +0x48
+    void* OpenBinkSema; // +0x48
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1284,10 +1284,10 @@ extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* MoviePlayer_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* MoviePlayer_scalar_deleting_dtor(MoviePlayer* apArg1, int apArg2)
 {
     apArg1->m0 = MoviePlayer_vftable;
-    CloseHandle(apArg1->m48);
+    CloseHandle(apArg1->OpenBinkSema);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1445,20 +1445,20 @@ void Unknown::BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(const UnknownEv
 // @f4 0x142484f70
 namespace ns_MoviePlayer_SignalBinkOpen {
 // The object whose semaphore is released.  src: reasoned name
-struct Object
+struct MoviePlayer
 {
     uint8_t pad000[0x48];
-    void*   semaphore;   // +0x48
-    uint8_t released;    // +0x50
+    void*   OpenBinkSema;   // +0x48
+    uint8_t bBinkOpenSignaled;    // +0x50
 };
 
 // ReleaseSemaphore from the delay-loaded kernel import.  src: reasoned name
 extern "C" int (*imp_ReleaseSemaphore)(void* semaphore, int32_t count, int32_t* previous);
 
 // Releases one count and records that the object was released.  src: reasoned name
-void MoviePlayer_SignalBinkOpen(Object* self)
+void MoviePlayer_SignalBinkOpen(MoviePlayer* self)
 {
-    imp_ReleaseSemaphore(self->semaphore, 1, NULL);
-    self->released = 1;
+    imp_ReleaseSemaphore(self->OpenBinkSema, 1, NULL);
+    self->bBinkOpenSignaled = 1;
 }
 }   // namespace ns_MoviePlayer_SignalBinkOpen

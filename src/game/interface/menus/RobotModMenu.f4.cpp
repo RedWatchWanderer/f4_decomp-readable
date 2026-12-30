@@ -52,14 +52,14 @@ namespace ns_RobotModMenu_FillModSlotList {
 // given object, converts every stored entry into it, resets the item filter
 // and stores the list and its count back on the object.
 
-struct GFxValue;
-bool Scaleform_GFx_Value_ObjectInterface_GetMember(void* objInterface, void* data, const char* name, GFxValue* val, bool isDisplayObject);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const GFxValue* val, bool isDisplayObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
+struct Value;
+bool Scaleform_GFx_Value_ObjectInterface_GetMember(void* objInterface, void* data, const char* name, Value* val, bool isDisplayObject);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const Value* val, bool isDisplayObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Value* val, void* data);
 bool Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* objInterface, void* data, uint32_t index, int32_t count);
 uint32_t Scaleform_GFx_Value_ObjectInterface_GetArraySize(void* objInterface, void* data);
 
-struct GFxValue
+struct Value
 {
     void*    pObjectInterface;
     uint32_t type;
@@ -69,10 +69,10 @@ struct GFxValue
     } value;
     uint64_t dataAux;            // 18
 
-    GFxValue() : pObjectInterface(0), type(0) {}
-    GFxValue(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
+    Value() : pObjectInterface(0), type(0) {}
+    Value(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
 
-    ~GFxValue()
+    ~Value()
     {
         if (IsManagedValue()) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
@@ -85,12 +85,12 @@ struct GFxValue
     bool IsUndefined() const { return (type & 0x8f) == 0; }
     bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
 
-    bool GetMember(const char* name, GFxValue* val)
+    bool GetMember(const char* name, Value* val)
     {
         return Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface, value.pData, name, val, IsDisplayObject());
     }
 
-    bool SetMember(const char* name, const GFxValue& val)
+    bool SetMember(const char* name, const Value& val)
     {
         return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
     }
@@ -124,37 +124,37 @@ struct MenuEntryArray
     MenuEntry* end() { return size == 0 ? 0 : data + size; }
 };
 
-struct EntryMenu
+struct RobotModMenu
 {
     uint8_t        pad000[0x440];
-    MenuEntryArray entries;      // 440
+    MenuEntryArray SlotObjects;      // 440
 };
 
 struct EntryVisitor
 {
-    EntryMenu* menu;
-    GFxValue*  list;
+    RobotModMenu* menu;
+    Value*  list;
 };
 
 int RobotModMenu_lambda_b2d2a9ef_operator_call(EntryVisitor* visitor, MenuEntry entry);
 
-void RobotModMenu_FillModSlotList(EntryMenu* menu, GFxValue* object)
+void RobotModMenu_FillModSlotList(RobotModMenu* menu, Value* object)
 {
-    GFxValue entryList;
+    Value entryList;
     if (!object->IsUndefined() && object->GetMember("entryList", &entryList)) {
         entryList.ClearElements();
         {
             EntryVisitor visitor;
             visitor.menu = menu;
             visitor.list = &entryList;
-            MenuEntry* it = menu->entries.begin();
-            MenuEntry* end = menu->entries.end();
+            MenuEntry* it = menu->SlotObjects.begin();
+            MenuEntry* end = menu->SlotObjects.end();
             for (; it != end; ++it) {
                 if (RobotModMenu_lambda_b2d2a9ef_operator_call(&visitor, *it) != 1)
                     break;
             }
         }
-        GFxValue filterer;
+        Value filterer;
         object->GetMember("filterer", &filterer);
         filterer.SetMember("itemFilter", 1);
         object->SetMember("entryList", entryList);
@@ -4917,7 +4917,7 @@ namespace ns_RobotModMenu_lambda_b2d2a9ef_operator_call {
 // equipment slot entry unless a visitor already handled it, and appends it
 // to a Scaleform array.
 
-struct GFxValue;
+struct Value;
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
 struct FixedText
@@ -4958,12 +4958,12 @@ struct PipboyObject
     }
 };
 
-void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* out, const char* className, const GFxValue* args, uint32_t argCount);
-void Scaleform_GFx_Movie_CreateArray(void* movie, GFxValue* out);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const GFxValue* val, bool isDisplayObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
-bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const GFxValue* val);
-struct GFxValue
+void Scaleform_GFx_Movie_CreateObject(void* movie, Value* out, const char* className, const Value* args, uint32_t argCount);
+void Scaleform_GFx_Movie_CreateArray(void* movie, Value* out);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const Value* val, bool isDisplayObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Value* val, void* data);
+bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const Value* val);
+struct Value
 {
     void*    pObjectInterface;
     uint32_t type;
@@ -4975,16 +4975,16 @@ struct GFxValue
         const char* pString;
         void*       pData;
     } value;
-    uint64_t dataAux;            // 18
+    uint64_t DataAux;            // 18
 
-    GFxValue() : pObjectInterface(0), type(0) {}
-    GFxValue(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
-    GFxValue(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
-    GFxValue(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
-    GFxValue(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
-    GFxValue(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
+    Value() : pObjectInterface(0), type(0) {}
+    Value(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
+    Value(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
+    Value(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
+    Value(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
+    Value(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
 
-    ~GFxValue()
+    ~Value()
     {
         if (IsManagedValue()) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
@@ -4996,12 +4996,12 @@ struct GFxValue
     bool IsManagedValue() const { return (type & 0x40) != 0; }
     bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
 
-    bool SetMember(const char* name, const GFxValue& val)
+    bool SetMember(const char* name, const Value& val)
     {
         return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
     }
 
-    bool PushBack(const GFxValue& val)
+    bool PushBack(const Value& val)
     {
         return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
     }
@@ -5019,15 +5019,15 @@ struct EmptyText_BSFixedString_ctor : TextBase_BSFixedString_dtor
     EmptyText_BSFixedString_ctor();
 };
 
-struct SlotObject;
+struct BGSKeyword;
 
 struct SlotObjectVtbl
 {
     void*       unk000[58];
-    const char* (*GetTypeName)(SlotObject* self);    // 1D0
+    const char* (*GetTypeName)(BGSKeyword* self);    // 1D0
 };
 
-struct SlotObject
+struct BGSKeyword
 {
     SlotObjectVtbl* vtbl;
 };
@@ -5058,13 +5058,13 @@ struct SlotOwner
 struct SlotItem
 {
     FixedText   key;             // 00
-    SlotObject* object;          // 08
+    BGSKeyword* object;          // 08
 };
 
 struct SlotContext
 {
     SlotOwner* owner;            // 00
-    GFxValue*  list;             // 08
+    Value*  list;             // 08
 };
 
 struct SlotVisit
@@ -5072,8 +5072,8 @@ struct SlotVisit
     SlotItem*    item;
     uint8_t*     group;
     SlotContext* ctx;
-    GFxValue*    entry;
-    GFxValue*    list;
+    Value*    entry;
+    Value*    list;
     bool*        handled;
 };
 
@@ -5083,12 +5083,12 @@ struct SlotVisitRef
     SlotVisit* visit;
 };
 
-const char* BGSKeyword_GetDisplayName(SlotObject* object);
+const char* BGSKeyword_GetDisplayName(BGSKeyword* object);
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_42dfe06b(void* source, SlotVisitRef** visitor);
-void GetPrefixForKeywordAndIndex(SlotObject* object, uint8_t group, EmptyText_BSFixedString_ctor* out, bool flag);
+void GetPrefixForKeywordAndIndex(BGSKeyword* object, uint8_t group, EmptyText_BSFixedString_ctor* out, bool flag);
 uint32_t BSFixedString_QLength(const TextBase_BSFixedString_dtor* text);
 const char* BSFixedString_QString(const TextBase_BSFixedString_dtor* text);
-bool RobotModMenu_ShouldShowModSlot_uchar(SlotOwner* owner, SlotObject* object, uint8_t group);
+bool RobotModMenu_ShouldShowModSlot_uchar(SlotOwner* owner, BGSKeyword* object, uint8_t group);
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 extern "C" const char str_empty[];
 extern "C" const char str_empty_11[];
@@ -5101,10 +5101,10 @@ inline const char* DisplayName(SlotItem* item)
 
 int RobotModMenu_lambda_b2d2a9ef_operator_call(SlotContext* ctx, SlotItem* item)
 {
-    GFxValue entry;
+    Value entry;
     Scaleform_GFx_Movie_CreateObject(ctx->owner->movie, &entry, 0, 0, 0);
     bool handled = false;
-    GFxValue slotName(BGSKeyword_GetDisplayName(item->object));
+    Value slotName(BGSKeyword_GetDisplayName(item->object));
     entry.SetMember("slotName", slotName);
     entry.SetMember("enabled", true);
     uint8_t group;
@@ -5404,7 +5404,7 @@ struct PtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     return empty() ? 0 : static_cast<EnchantmentItem **>(data) + size;
   }
 };
-struct HolderPtr;
+struct RangedData;
 class TBO_InstanceData {
 public:
   struct Methods {
@@ -5416,7 +5416,7 @@ public:
   char pad[0x5c];
   TESAmmo *ammo;
   char pad2[0x28];
-  HolderPtr *ppHolder;
+  RangedData *ppHolder;
   char pad3[0x10];
   TupleArray *damageTypes;
   void release() {
@@ -5424,21 +5424,21 @@ public:
       methods->destroy(this, 1);
   }
 };
-struct Holder {
+struct BGSProjectile {
   char pad[0xe8];
-  TESForm *form;
-  TESForm *QForm() const { return form; }
+  TESForm *Data_pExplosionType;
+  TESForm *QForm() const { return Data_pExplosionType; }
 };
-struct HolderPtr {
-  Holder *p;
-  Holder *Get() const { return p; }
+struct RangedData {
+  BGSProjectile *pOverrideProjectile;
+  BGSProjectile *Get() const { return pOverrideProjectile; }
 };
 class TESObjectWEAP : public TESForm {
 public:
   char pad1[0x1e0];
   TESAmmo *ammo;
   char pad2[0x28];
-  HolderPtr *ppHolder;
+  RangedData *ppHolder;
   TBO_InstanceData *instance() {
     struct Methods {
       void *formMethods[87];
@@ -5552,7 +5552,7 @@ int lambda_699499244ecfb084a60abfa49fb3b0d2::operator()(TESForm *apObj) const {
       RobotModMenu_lambda_8dff298f_operator_call(&forEachEnchant2, ench->pEnchantment);
     }
     TESObjectWEAP *weap = static_cast<TESObjectWEAP *>(apObj);
-    Holder *h;
+    BGSProjectile *h;
     if (data->ppHolder)
       h = data->ppHolder->Get();
     else if (weap->ppHolder)
@@ -5670,29 +5670,29 @@ uint32_t MagicItemVisitor::RobotModMenu_lambda_8dff298f_operator_call(MagicItem*
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_8feaaf77 {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8feaaf77(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -5700,8 +5700,8 @@ void TESContainer_ForEachContainerObject_lambda_95d881d9(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -5711,11 +5711,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_8feaaf77(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_8feaaf77(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8feaaf77(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_8feaaf77(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {

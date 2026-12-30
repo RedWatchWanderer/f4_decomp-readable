@@ -83,25 +83,25 @@ const void* const* getVtablehclScratchBufferDefinition()
 
 // @f4 0x141dffbc0
 namespace ns_hclScratchBufferDefinition_ctor_hkFinishLoadedObjectFlag {
-struct Member10
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct hclScratchBufferDefinition
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
+	hkStringPtr m_name;
 };
 extern void* hclBufferDefinition_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 extern void* hclScratchBufferDefinition_vftable[];
 
-Object* hclScratchBufferDefinition_ctor_hkFinishLoadedObjectFlag(Object* apThis)
+hclScratchBufferDefinition* hclScratchBufferDefinition_ctor_hkFinishLoadedObjectFlag(hclScratchBufferDefinition* apThis)
 {
 	apThis->pVtable = hclBufferDefinition_vftable;
-	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->k10);
+	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->m_name);
 	apThis->pVtable = hclScratchBufferDefinition_vftable;
 	return apThis;
 }
@@ -124,13 +124,13 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A Havok object with a member at +0x10 and an hkArray<hkUint16> at +0x48.
-struct HavokObject {
+struct hclScratchBufferDefinition {
     const void* const* vftable;  // 00
     char pad08[8];
     char member[0x38];           // 10
-    uint16_t* indices;           // 48
-    int32_t indexCount;          // 50
-    int32_t indexCapacity;       // 54
+    uint16_t* m_triangleIndices_m_data;           // 48
+    int32_t m_triangleIndices_m_size;          // 50
+    int32_t m_triangleIndices_m_capacityAndFlags;       // 54
 
     void hclScratchBufferDefinition_dtor();
 };
@@ -138,15 +138,15 @@ struct HavokObject {
 void hkStringPtr_dtor(void* member);
 
 // Destructor: free the index array, destroy the member, then become an hkBaseObject.
-void HavokObject::hclScratchBufferDefinition_dtor()
+void hclScratchBufferDefinition::hclScratchBufferDefinition_dtor()
 {
-    indexCount = 0;
-    if (indexCapacity >= 0)
+    m_triangleIndices_m_size = 0;
+    if (m_triangleIndices_m_capacityAndFlags >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(indices, (indexCapacity & 0x3fffffff) * static_cast<int32_t>(sizeof(uint16_t)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(m_triangleIndices_m_data, (m_triangleIndices_m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(uint16_t)));
     }
-    indices = NULL;
-    indexCapacity = static_cast<int32_t>(0x80000000);
+    m_triangleIndices_m_data = NULL;
+    m_triangleIndices_m_capacityAndFlags = static_cast<int32_t>(0x80000000);
     hkStringPtr_dtor(member);
     vftable = hkBaseObject_vftable;
 }
@@ -202,15 +202,15 @@ void* field50;
 Callback* callback;};
 struct Member {void* field0;void hkStringPtr_dtor();};
 extern const unsigned char hkBaseObject_vftable[];
-struct Owner {const void* vtable;unsigned short field8,size;unsigned fieldc;Member member;
+struct hclScratchBufferDefinition {const void* vtable;unsigned short field8,size;unsigned fieldc;Member member;
 void* field18;
 void* field20;
 void* field28;
 void* field30;
-void* field38;
+void* m_bufferLayout_m_slots;
 void* field40;
-Array array;Owner* hclScratchBufferDefinition_scalar_deleting_dtor(unsigned);};
-Owner* Owner::hclScratchBufferDefinition_scalar_deleting_dtor(unsigned flags){array.Clear(&hkContainerHeapAllocator_s_alloc);member.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x60:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+Array array;hclScratchBufferDefinition* hclScratchBufferDefinition_scalar_deleting_dtor(unsigned);};
+hclScratchBufferDefinition* hclScratchBufferDefinition::hclScratchBufferDefinition_scalar_deleting_dtor(unsigned flags){array.Clear(&hkContainerHeapAllocator_s_alloc);member.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x60:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclScratchBufferDefinition_scalar_deleting_dtor
 
 // @f4 0x142b0d9d0

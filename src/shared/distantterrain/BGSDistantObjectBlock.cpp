@@ -349,7 +349,7 @@ void BGSBtoDB_OutputCache(__int64 apStream, int auiMinReferences)
 // @f4 0x1407a7490
 namespace ns_BGSBtoDB_Request {
 // The named object a request is for: slot 58 (vtable offset 0x1D0) gives its file name.
-class A7490Named {
+class TESWorldSpace {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -413,14 +413,14 @@ public:
 };
 
 // What the request's source points at: the named object at +0x08.
-struct A7490SourceData {
+struct BGSTerrainManager {
     void* unk00;          // 00
-    A7490Named* named;    // 08
+    TESWorldSpace* pWorld;    // 08
 };
 
 // The request's source.
-struct A7490Source {
-    A7490SourceData* data;  // 00
+struct BGSTerrainNode {
+    BGSTerrainManager* pManager;  // 00
 };
 
 // The request built for the loader (0x30 bytes).
@@ -445,7 +445,7 @@ extern A7490Manager* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;  // the loader man
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();      // what runs when the loader reports a failure
 
 void BGSTerrainUtils_BuildObjectMeshFileName(char* buffer, uint32_t size, const char* name, uint16_t unk1, uint16_t unk2, uint32_t unk3);  // builds the path
-void* BGSBtoDB_DBTraits_ArgsType_ctor(A7490Request* request, A7490Source* source, uint16_t unk1, uint16_t unk2);  // builds the request
+void* BGSBtoDB_DBTraits_ArgsType_ctor(A7490Request* request, BGSTerrainNode* source, uint16_t unk1, uint16_t unk2);  // builds the request
 A7490Key* BSResource_ID_ctor_char_BSResourceID(A7490Key* key, const char* path);                                                // the path's key
 uint32_t BSResource_EntryDBBase_Request_BGSBtoDB_ID_BGSDistantObjectBlock(void* queue, const char* path, A7490Key* key, A7490Owner* owner, bool unk1, uint32_t unk2,
                        void* request);                                                         // queues the load
@@ -455,10 +455,10 @@ void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObje
 // src: reasoned name (queues a file load; the real name is not known yet).
 // Builds the file's path from the source's name, queues the load for the owner and returns the queue's result; a
 // result of 6 runs the failure hook, and any result other than 0 or 6 resets the owner.
-uint32_t BGSBtoDB_Request(A7490Owner* owner, A7490Source* source, uint32_t unk3, uint16_t unk1, uint16_t unk2)
+uint32_t BGSBtoDB_Request(A7490Owner* owner, BGSTerrainNode* source, uint32_t unk3, uint16_t unk1, uint16_t unk2)
 {
     char path[0x104];
-    BGSTerrainUtils_BuildObjectMeshFileName(path, sizeof(path), source->data->named->GetFileName(), unk1, unk2, unk3);
+    BGSTerrainUtils_BuildObjectMeshFileName(path, sizeof(path), source->pManager->pWorld->GetFileName(), unk1, unk2, unk3);
     A7490Manager* manager = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
     A7490Request request;
     void* built = BGSBtoDB_DBTraits_ArgsType_ctor(&request, source, unk1, unk2);
@@ -485,7 +485,7 @@ struct Manager {
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 
-struct VirtualTarget {
+struct TESWorldSpace {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -547,13 +547,13 @@ struct VirtualTarget {
     virtual void* unk1d0() = 0;
 };
 
-struct InnerHolder {
+struct BGSTerrainManager {
     uint64_t unk00;
-    VirtualTarget* unk08;
+    TESWorldSpace* unk08;
 };
 
-struct Source {
-    InnerHolder* unk00;
+struct BGSTerrainNode {
+    BGSTerrainManager* unk00;
 };
 
 struct Local30 {
@@ -587,7 +587,7 @@ int BSResource_EntryDBBase_Demand_BGSBtoDB_ID_BGSDistantObjectBlock(void* manage
 void BGSBtoDB_DBTraits_ArgsType_dtor(WorkArea* area);
 void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(void* arg1, int mode);
 
-int BGSBtoDB_Demand(void* arResult, Source* apNode, uint32_t aiLevel, uint16_t asCellX, uint16_t asCellY)
+int BGSBtoDB_Demand(void* arResult, BGSTerrainNode* apNode, uint32_t aiLevel, uint16_t asCellX, uint16_t asCellY)
 {
     int result = (int)aiLevel;
     if (BSResource_IEntryDB_QCanRequestWait(arResult, apNode, aiLevel, asCellX))
@@ -598,7 +598,7 @@ int BGSBtoDB_Demand(void* arResult, Source* apNode, uint32_t aiLevel, uint16_t a
         return status;
     }
 
-    VirtualTarget* target = apNode->unk00->unk08;
+    TESWorldSpace* target = apNode->unk00->unk08;
     void* info = target->unk1d0();
 
     Local30 local;
@@ -983,9 +983,9 @@ void BGSDistantObjectBlock::UpdateInstanceVisibility(bool abShowAll)
 namespace ns_BGSDistantObjectBlock_UpdateLODFade {
 extern "C" void BSShaderProperty_SetFlag(void* self, uint32_t flag, bool value);
 
-struct Cls {
+struct BGSDistantObjectBlock {
     uint8_t unk00[8];
-    void* unk08;
+    void* spNode;
 };
 
 struct Sub {
@@ -1000,9 +1000,9 @@ struct Prop {
     float unk64;
 };
 
-extern "C" void BGSDistantObjectBlock_UpdateLODFade(Cls* self, float value, bool flag)
+extern "C" void BGSDistantObjectBlock_UpdateLODFade(BGSDistantObjectBlock* self, float value, bool flag)
 {
-    Sub* sub = static_cast<Sub*>(self->unk08);
+    Sub* sub = static_cast<Sub*>(self->spNode);
     uint32_t count = sub->unk134;
     uint32_t i = 0;
     if (count != 0) {
@@ -1023,7 +1023,7 @@ extern "C" void BGSDistantObjectBlock_UpdateLODFade(Cls* self, float value, bool
                 BSShaderProperty_SetFlag(prop, 0x3a, flag);
             }
         next:
-            sub = static_cast<Sub*>(self->unk08);
+            sub = static_cast<Sub*>(self->spNode);
             ++i;
             count = sub->unk134;
         } while (i < count);
@@ -1312,11 +1312,11 @@ struct BlockIter {
     uint32_t* cur;
 };
 
-struct BlockArray {
+struct BGSDistantObjectBlock {
     uint8_t pad0[16];
-    uint32_t* data;
+    uint32_t* pInstanceGroups_pBuffer;
     uint8_t gap1[0x8];
-    uint32_t count;
+    uint32_t pInstanceGroups_iSize;
 };
 
 static __forceinline void Help_1(BlockIter it)
@@ -1325,19 +1325,19 @@ static __forceinline void Help_1(BlockIter it)
     ++uiTotalRemoves;
 }
 
-void BGSDistantObjectBlock_RemoveInstanceGroups(BlockArray* arr)
+void BGSDistantObjectBlock_RemoveInstanceGroups(BGSDistantObjectBlock* arr)
 {
     BlockIter it;
     BlockIter last;
-    it.cur = arr->count == 0 ? 0 : arr->data;
+    it.cur = arr->pInstanceGroups_iSize == 0 ? 0 : arr->pInstanceGroups_pBuffer;
 
-    last.cur = arr->count == 0 ? 0 : arr->data + arr->count;
+    last.cur = arr->pInstanceGroups_iSize == 0 ? 0 : arr->pInstanceGroups_pBuffer + arr->pInstanceGroups_iSize;
     while (it.cur != last.cur) {
         Help_1(it);
         ++it.cur;
     }
-    if (arr->data) {
-        arr->count = 0;
+    if (arr->pInstanceGroups_pBuffer) {
+        arr->pInstanceGroups_iSize = 0;
     }
 }
 }   // namespace ns_BGSDistantObjectBlock_RemoveInstanceGroups
@@ -1364,9 +1364,9 @@ public:
     bool HasAttachedCombinedObjects() const;
 };
 
-struct ExtraData {
+struct TESBoundObject {
     char pad0[0x10];
-    unsigned int uiFlags;
+    unsigned int iFormFlags;
 };
 
 struct AttachData {
@@ -1382,7 +1382,7 @@ public:
     char pad1[0xa4];
     TESObjectCELL* pCell;
     char pad2[0x20];
-    ExtraData* pExtra;
+    TESBoundObject* pExtra;
 };
 
 struct TESDataHandler {
@@ -1404,8 +1404,8 @@ bool BGSDistantObjectBlock_lambda_dcc94a80_operator_call(void* pClosure, unsigne
         if (pForm) {
             pRefr = (TESObjectREFR*)((PFN_Object)pForm->vtbl[0x198 / 8])(pForm);
             if (pRefr) {
-                ExtraData* pExtra = pRefr->pExtra;
-                unsigned int uiHi = pExtra->uiFlags >> 0xf;
+                TESBoundObject* pExtra = pRefr->pExtra;
+                unsigned int uiHi = pExtra->iFormFlags >> 0xf;
                 bool bSet = (uiHi & 1) != 0;
                 if (!pExtra || !bSet)
                     pRefr = 0;
@@ -3413,7 +3413,7 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
 // @f4 0x1407aa4a0
 namespace ns_BSResource_StreamRequestGetStreamKey_BGSDistantObjectBlock {
 // Hands out a value.  src: reasoned name
-struct Part {
+struct Stream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -3423,7 +3423,7 @@ struct Part {
 // An object with an optional part at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
-    Part* part;
+    Stream* part;
 
     void* BSResource_StreamRequestGetStreamKey_BGSDistantObjectBlock();
 };
@@ -5033,27 +5033,27 @@ void Lock::WithReadLock(void* arg) {
 
 // @f4 0x1407abb10
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BGSDistantObjectBlock {
-struct Key
+struct ID
 {
-    uint32_t lo;    // 00
-    uint32_t hi;    // 04
-    uint32_t extra; // 08
+    uint32_t uiFile;    // 00
+    uint32_t uiExt;    // 04
+    uint32_t uiDir; // 08
 
-    uint64_t Wide() const { return ((uint64_t)hi << 32) | lo; }
-    bool operator==(const Key& a_rhs) const { return (Wide() == a_rhs.Wide()) & (extra == a_rhs.extra); }
+    uint64_t Wide() const { return ((uint64_t)uiExt << 32) | uiFile; }
+    bool operator==(const ID& a_rhs) const { return (Wide() == a_rhs.Wide()) & (uiDir == a_rhs.uiDir); }
 };
 
 struct Entry
 {
-    Key key;                // 00
+    ID key;                // 00
     volatile long refCount; // 0C
 };
 
 extern Entry BSResource_REntryCache_deadbeef_BGSDistantObjectBlock;
 
-Entry** BSResource_REntryCache_Search_BGSDistantObjectBlock(void* a_map, const Key* a_key, Entry* a_sentinel);
+Entry** BSResource_REntryCache_Search_BGSDistantObjectBlock(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSDistantObjectBlock(void* a_map, const Key* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSDistantObjectBlock(void* a_map, const ID* a_key)
 {
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_BGSDistantObjectBlock(a_map, a_key, &BSResource_REntryCache_deadbeef_BGSDistantObjectBlock);

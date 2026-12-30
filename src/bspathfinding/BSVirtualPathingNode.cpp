@@ -86,26 +86,26 @@ namespace ns_BSVirtualPathingNode_ctor_BSNavmeshInfo {
 extern "C" void BSPathingLocation_ctor(void* self);
 extern "C" void BSPathingLocation_SetNavMeshInfo(void* self, void* src);
 
-struct Cls {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+struct BSVirtualPathingNode {
+    uint32_t Location_Location_x;
+    uint32_t Location_Location_y;
+    uint32_t Location_Location_z;
     uint8_t unk0c[0x1f];
-    uint8_t unk2b;
+    uint8_t Location_uiClientData;
     uint8_t unk2c[0x4];
-    void* unk30;
+    void* spActionAtNode;
 };
 
-extern "C" Cls* BSVirtualPathingNode_ctor_BSNavmeshInfo(Cls* self, void* src)
+extern "C" BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSNavmeshInfo(BSVirtualPathingNode* self, void* src)
 {
     BSPathingLocation_ctor(self);
-    self->unk30 = nullptr;
+    self->spActionAtNode = nullptr;
     if (src != nullptr) {
-        self->unk2b = 1;
+        self->Location_uiClientData = 1;
         BSPathingLocation_SetNavMeshInfo(self, src);
-        self->unk00 = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(src) + 4);
-        self->unk04 = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(src) + 8);
-        self->unk08 = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(src) + 0xc);
+        self->Location_Location_x = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(src) + 4);
+        self->Location_Location_y = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(src) + 8);
+        self->Location_Location_z = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(src) + 0xc);
     }
     return self;
 }
@@ -178,13 +178,13 @@ struct DoorMessage
     const char* command;
 };
 
-struct Position
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 
-    void CopyFrom(const Position& source)
+    void CopyFrom(const NiPoint3& source)
     {
         x = source.x;
         y = source.y;
@@ -192,16 +192,16 @@ struct Position
     }
 };
 
-struct DoorRequest
+struct BSVirtualPathingNode
 {
-    Position position;
-    Door* target;
-    void* targetNode;
-    void* targetReference;
-    uint16_t targetIndex;
-    uint8_t flags;
-    uint8_t mode;
-    DoorMessage* message;
+    NiPoint3 Location;
+    Door* Location_pNavMesh;
+    void* Location_pNavMeshes;
+    void* Location_spCell;
+    uint16_t Location_usTriangle;
+    uint8_t Location_uiFlags;
+    uint8_t Location_uiClientData;
+    DoorMessage* spActionAtNode;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -209,8 +209,8 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 DoorMessage* MovementMessageActivateDoor_ctor(void* storage, const DoorHandle* handle);
-DoorRequest* BSPathingLocation_ctor(DoorRequest* request);
-void BSPathingLocation_SetNavMeshInfo(DoorRequest* request, Door* target);
+BSVirtualPathingNode* BSPathingLocation_ctor(BSVirtualPathingNode* request);
+void BSPathingLocation_SetNavMeshInfo(BSVirtualPathingNode* request, Door* target);
 
 inline void* AllocateDoorMessage()
 {
@@ -219,13 +219,13 @@ inline void* AllocateDoorMessage()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(DoorMessage), 0, false);
 }
 
-DoorRequest* BSVirtualPathingNode_ctor_BSTSmartPointer(DoorRequest* request, Door* target,
-                           const Position* position, const DoorHandle* handle)
+BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathingNode* request, Door* target,
+                           const NiPoint3* position, const DoorHandle* handle)
 {
     BSPathingLocation_ctor(request);
     void* storage = AllocateDoorMessage();
     DoorMessage* message = storage ? MovementMessageActivateDoor_ctor(storage, handle) : 0;
-    request->message = message;
+    request->spActionAtNode = message;
     if (message)
         _InterlockedIncrement(&message->references);
 
@@ -235,8 +235,8 @@ DoorRequest* BSVirtualPathingNode_ctor_BSTSmartPointer(DoorRequest* request, Doo
         mode = 7;
         BSPathingLocation_SetNavMeshInfo(request, target);
     }
-    request->position.CopyFrom(*position);
-    request->mode = mode;
+    request->Location.CopyFrom(*position);
+    request->Location_uiClientData = mode;
     return request;
 }
 }   // namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSTSmartPointer
@@ -244,30 +244,30 @@ DoorRequest* BSVirtualPathingNode_ctor_BSTSmartPointer(DoorRequest* request, Doo
 // @f4 0x1424fb780
 namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo {
 // A position in the world.  src: reasoned name
-struct Vec3 {
+struct NiPoint3 {
     int32_t x;  // +0x00
     int32_t y;  // +0x04
     int32_t z;  // +0x08
 };
 
 // An entry that keeps a position, a state code and an optional link.  src: reasoned name
-struct Entry {
-    Vec3 position;          // +0x00
+struct BSVirtualPathingNode {
+    NiPoint3 Location;          // +0x00
     char pad0c[0x2b - 0x0c];
     volatile uint8_t state; // +0x2b
     char pad2c[0x30 - 0x2c];
-    void* link;             // +0x30
+    void* spActionAtNode;             // +0x30
 };
 
-extern "C" void BSPathingLocation_ctor(Entry* self);
-extern "C" void BSPathingLocation_SetNavMeshInfo(Entry* self, void* target);
+extern "C" void BSPathingLocation_ctor(BSVirtualPathingNode* self);
+extern "C" void BSPathingLocation_SetNavMeshInfo(BSVirtualPathingNode* self, void* target);
 
 // Builds an entry from a position and an optional link.  src: reasoned name
-Entry* BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(Entry* self, const Vec3* position, void* target)
+BSVirtualPathingNode* BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(BSVirtualPathingNode* self, const NiPoint3* position, void* target)
 {
     BSPathingLocation_ctor(self);
 
-    self->link = NULL;
+    self->spActionAtNode = NULL;
 
     uint8_t state = 2;
     if (target != NULL) {
@@ -275,9 +275,9 @@ Entry* BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(Entry* self, const Vec3*
         BSPathingLocation_SetNavMeshInfo(self, target);
     }
 
-    self->position.x = position->x;
-    self->position.y = position->y;
-    self->position.z = position->z;
+    self->Location.x = position->x;
+    self->Location.y = position->y;
+    self->Location.z = position->z;
     self->state = state;
 
     return self;
@@ -358,43 +358,43 @@ void Owner_Configure(Owner* self, ConfigObject* object)
 
 // @f4 0x1424fb8f0
 namespace ns_BSVirtualPathingNode_Copy {
-struct Object;
+struct BSVirtualPathingNode;
 struct Object2;
-struct Object3;
+struct MovementMessage;
 
-struct Object
+struct BSVirtualPathingNode
 {
     uint8_t pad0[0x30];
-    Object3* spActionAtNode;
+    MovementMessage* spActionAtNode;
 };
 
 struct Object2
 {
     uint8_t pad0[0x30];
-    Object3* spActionAtNode;
+    MovementMessage* spActionAtNode;
 };
 
-struct Object3
+struct MovementMessage
 {
     uint8_t pad0[0x8];
-    int refCount;
+    int uiRefCount;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 Object2* MemoryManager_Allocate(void*, int, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void BSPathingLocation_ctor_2(Object2*, Object*);
-__forceinline void Help_1(Object2*& result2, Object3*& action)
+void BSPathingLocation_ctor_2(Object2*, BSVirtualPathingNode*);
+__forceinline void Help_1(Object2*& result2, MovementMessage*& action)
 {
     (&result2->spActionAtNode)[0] = action;
     if (0 != action)
     {
-        _InterlockedIncrement((long*)&action->refCount);
+        _InterlockedIncrement((long*)&action->uiRefCount);
     }
 }
 
-Object2* BSVirtualPathingNode_Copy(Object* apArg1)
+Object2* BSVirtualPathingNode_Copy(BSVirtualPathingNode* apArg1)
 {
     Object2* ret_p2;
     if (MemoryManager_Instance_uiinitFence != 2)

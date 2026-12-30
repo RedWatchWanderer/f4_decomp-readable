@@ -353,37 +353,37 @@ extern float real_3f000000;
 extern float real_40000000;
 extern float RAD_TO_DEG_TESObjectWEAP;
 
-struct Reference
+struct BGSZoomData
 {
     char pad00[0x20];
-    float scale;                // 0x20
+    float ZoomData_fFOVMult;                // 0x20
 };
 
-struct Target
+struct InstanceData
 {
     char pad00[0x90];
-    Reference* reference;      // 0x90
+    BGSZoomData* pZoomData;      // 0x90
 };
 
-struct Camera
+struct TESObjectWEAP
 {
     char pad00[0x228];
-    Reference* fallback;      // 0x228
+    BGSZoomData* WeaponData_pZoomData;      // 0x228
 
-    float TESObjectWEAP_CalcSightsAdjustedFOV(float value, Target* target);
+    float TESObjectWEAP_CalcSightsAdjustedFOV(float value, InstanceData* target);
 };
 
-float Camera::TESObjectWEAP_CalcSightsAdjustedFOV(float value, Target* target)
+float TESObjectWEAP::TESObjectWEAP_CalcSightsAdjustedFOV(float value, InstanceData* target)
 {
     float sentinel = BGSZoomData_fDefaultFOVMult;
     float scale = sentinel;
-    Reference* reference = 0;
+    BGSZoomData* reference = 0;
     if (target)
-        reference = target->reference;
+        reference = target->pZoomData;
     if (!reference)
-        reference = fallback;
+        reference = WeaponData_pZoomData;
     if (reference)
-        scale = reference->scale;
+        scale = reference->ZoomData_fFOVMult;
     if (scale > 0.0f && value != sentinel)
         return atanf(tanf(DEG_TO_RAD_TESObjectWEAP * value * real_3f000000) / scale) * real_40000000 * RAD_TO_DEG_TESObjectWEAP;
     return value;
@@ -399,7 +399,7 @@ enum WeaponFlagBit {
   notPlayable = 20,
   boltAction = 22
 };
-struct WeaponInstance {
+struct InstanceData {
   template <unsigned Bit> unsigned char bit() const {
     return static_cast<unsigned char>(flags >> Bit) & 1;
   }
@@ -410,18 +410,18 @@ struct WeaponInstance {
   char ammo[0x1c];
   unsigned short capacity;
 };
-struct Weapon {
+struct TESObjectWEAP {
   char form[0x2a8];
   unsigned flags;
   char ammunition[0x1c];
   unsigned short capacity;
   char timing[5];
-  signed char kind;
+  signed char WeaponData_eType;
   template <unsigned Bit> unsigned char bit() const {
     return static_cast<unsigned char>(flags >> Bit) & 1;
   }
   template <unsigned Bit>
-  unsigned char test(const WeaponInstance *instance) const {
+  unsigned char test(const InstanceData *instance) const {
     return instance ? instance->bit<Bit>() : bit<Bit>();
   }
 };
@@ -437,7 +437,7 @@ struct Actor {
 struct DataHandler;
 struct FindWeaponActor {
   ActorBase **result;
-  Weapon *weapon;
+  TESObjectWEAP *weapon;
 };
 extern DataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ActorBase *TESForm_GetFormByNumericID(unsigned);
@@ -453,11 +453,11 @@ struct AnimationTag {
 };
 extern const AnimationTag *BSFixedString_QEmptyString();
 extern AnimationTag FixedStrings_strWeaponFire, FixedStrings_strReloadEnd;
-extern float WeaponUtils_CalculateWeaponAnimationTime(ActorBase *, Actor *, Weapon *, void *, unsigned,
+extern float WeaponUtils_CalculateWeaponAnimationTime(ActorBase *, Actor *, TESObjectWEAP *, void *, unsigned,
                            const char *, const AnimationTag *);
 extern unsigned *TESObjectREFR_GetHandle(Actor *, unsigned *);
 extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(unsigned *);
-bool WeaponUtils_GetAnimationTimes(Weapon *weapon, WeaponInstance *instance, float &attack,
+bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *weapon, InstanceData *instance, float &attack,
                    float &fire, float &reload, float &bolt) {
   attack = fire = reload = bolt = -1.0f;
   if (!(weapon->test<unusedInCombat>(0))) {
@@ -477,9 +477,9 @@ bool WeaponUtils_GetAnimationTimes(Weapon *weapon, WeaponInstance *instance, flo
       actor->methods->setBase(actor, base);
       void *data = instance ? instance->animationData() : 0;
       unsigned action;
-      if (unsigned(int(weapon->kind) + 1) <= 7)
+      if (unsigned(int(weapon->WeaponData_eType) + 1) <= 7)
         action = 37;
-      else if (static_cast<unsigned char>(weapon->kind - 10) <= 1)
+      else if (static_cast<unsigned char>(weapon->WeaponData_eType - 10) <= 1)
         action = 118;
       else
         action = weapon->test<automatic>(instance) ? 116 : 113;
@@ -489,18 +489,18 @@ bool WeaponUtils_GetAnimationTimes(Weapon *weapon, WeaponInstance *instance, flo
       if (weapon->test<chargingAttack>(instance))
         action = 114;
       fire =
-          (weapon->kind == 7 || weapon->kind == 9) ||
-                  (static_cast<unsigned char>(weapon->kind - 10) <= 1)
+          (weapon->WeaponData_eType == 7 || weapon->WeaponData_eType == 9) ||
+                  (static_cast<unsigned char>(weapon->WeaponData_eType - 10) <= 1)
               ? WeaponUtils_CalculateWeaponAnimationTime(base, actor, weapon, data, action,
                               "length of fire animation",
                               action == 114 ? BSFixedString_QEmptyString() : &FixedStrings_strWeaponFire)
               : -1.0f;
-      reload = (weapon->kind == 7 || weapon->kind == 9) &&
+      reload = (weapon->WeaponData_eType == 7 || weapon->WeaponData_eType == 9) &&
                        (instance ? instance->capacity : weapon->capacity)
                    ? WeaponUtils_CalculateWeaponAnimationTime(base, actor, weapon, data, 108,
                                    "length of reload animation", &FixedStrings_strReloadEnd)
                    : -1.0f;
-      bolt = (weapon->kind == 7 || weapon->kind == 9) &&
+      bolt = (weapon->WeaponData_eType == 7 || weapon->WeaponData_eType == 9) &&
                      (weapon->test<boltAction>(instance))
                  ? WeaponUtils_CalculateWeaponAnimationTime(base, actor, weapon, data, 109,
                                  "length of bolt charge animation",

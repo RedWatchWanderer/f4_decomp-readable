@@ -1016,14 +1016,14 @@ template hkArray<hkbHandIkModifier::Hand, hkContainerHeapAllocator>::~hkArray();
 
 // @f4 0x141ee4530
 namespace ns_hkbHandIkModifier_InternalHandData_dtor {
-struct Object;
+struct InternalHandData;
 
-struct Object
+struct InternalHandData
 {
     uint8_t pad0[0x30];
     void* m30; // +0x30
     uint8_t pad38[0x10];
-    void* m48; // +0x48
+    void* m_localFrameHandle_m_rigidBody; // +0x48
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -1047,13 +1047,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbHandIkModifier_InternalHandData_dtor(Object* apArg1)
+void* hkbHandIkModifier_InternalHandData_dtor(InternalHandData* apArg1)
 {
-    if (apArg1->m48 != 0)
+    if (apArg1->m_localFrameHandle_m_rigidBody != 0)
     {
-        HkRemoveReference(apArg1->m48);
+        HkRemoveReference(apArg1->m_localFrameHandle_m_rigidBody);
     }
-    apArg1->m48 = 0;
+    apArg1->m_localFrameHandle_m_rigidBody = 0;
     apArg1->m30 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -1148,16 +1148,16 @@ uint8_t* hkbHandIkModifier_Hand_operator_assign(uint8_t* self, uint8_t* a1)
 
 // @f4 0x141ee4a90
 namespace ns_hkbHandIkModifier_InternalHandData_scalar_deleting_dtor {
-struct Object;
+struct InternalHandData;
 struct Object2;
 struct Object3;
 
-struct Object
+struct InternalHandData
 {
     uint8_t pad0[0x30];
     void* m30; // +0x30
     uint8_t pad38[0x10];
-    void* m48; // +0x48
+    void* m_localFrameHandle_m_rigidBody; // +0x48
 };
 
 struct Object2
@@ -1170,7 +1170,7 @@ struct Object3
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void vf2(InternalHandData*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1196,13 +1196,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkbHandIkModifier_InternalHandData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+InternalHandData* hkbHandIkModifier_InternalHandData_scalar_deleting_dtor(InternalHandData* apArg1, int apArg2)
 {
-    if (apArg1->m48 != 0)
+    if (apArg1->m_localFrameHandle_m_rigidBody != 0)
     {
-        HkRemoveReference(apArg1->m48);
+        HkRemoveReference(apArg1->m_localFrameHandle_m_rigidBody);
     }
-    apArg1->m48 = 0;
+    apArg1->m_localFrameHandle_m_rigidBody = 0;
     apArg1->m30 = hkBaseObject_vftable;
     if ((apArg2 & 1) != 0)
     {

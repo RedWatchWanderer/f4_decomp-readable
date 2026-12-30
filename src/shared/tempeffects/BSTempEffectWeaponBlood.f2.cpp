@@ -15,32 +15,32 @@ struct FadeTarget;
 void BSShaderUtil_SetWeaponBloodAmount(FadeTarget* target, float value);
 void BSEffectShader_SetBloodParams(float a, float b);
 
-struct FadeController {
+struct BSTempEffectWeaponBlood {
     void BSTempEffectWeaponBlood_SetBlood(float value, bool force);
 
     uint8_t unk00[0x10];
-    float fadeEnd;
+    float fLifetime;
     uint8_t unk14[0xc];
-    float fadeStart;
+    float fAge;
     uint8_t unk24[0xc];
-    FadeTarget* target;
-    float current;
+    FadeTarget* spWeapon;
+    float fBloodAmount;
 };
 
 // Sets the fade amount (clamped to 0..1).
-void FadeController::BSTempEffectWeaponBlood_SetBlood(float value, bool force) {
+void BSTempEffectWeaponBlood::BSTempEffectWeaponBlood_SetBlood(float value, bool force) {
     if (value > real_3f800000) {
         value = real_3f800000;
     } else if (!(value >= 0.0f)) {
         value = 0.0f;
     }
-    if (force || value < current) {
-        current = value;
-        BSShaderUtil_SetWeaponBloodAmount(target, value);
+    if (force || value < fBloodAmount) {
+        fBloodAmount = value;
+        BSShaderUtil_SetWeaponBloodAmount(spWeapon, value);
     }
     BSEffectShader_SetBloodParams(fWeaponBloodFalloffThreshold_uValue_str, fWeaponBloodAlphaToRGBScale_uValue_str);
     if (force) {
-        fadeEnd = fWeaponBloodLifetime_uValue_str + fadeStart;
+        fLifetime = fWeaponBloodLifetime_uValue_str + fAge;
     }
 }
 }   // namespace ns_BSTempEffectWeaponBlood_SetBlood
@@ -54,29 +54,29 @@ extern "C" float fWeaponBloodAlphaToRGBScale_uValue_str;
 extern "C" float fWeaponBloodFalloffThreshold_uValue_str;
 extern "C" float fWeaponBloodLifetime_uValue_str;
 
-struct Cls {
+struct BSTempEffectWeaponBlood {
     uint8_t unk00[0x10];
-    float unk10;
+    float fLifetime;
     uint8_t unk14[0xc];
-    float unk20;
+    float fAge;
     uint8_t unk24[0xc];
-    void* unk30;
-    float unk38;
+    void* spWeapon;
+    float fBloodAmount;
 };
 
-extern "C" void BSTempEffectWeaponBlood_AddBlood(Cls* self, float xmm1)
+extern "C" void BSTempEffectWeaponBlood_AddBlood(BSTempEffectWeaponBlood* self, float xmm1)
 {
-    float v = xmm1 + self->unk38;
+    float v = xmm1 + self->fBloodAmount;
     float one = real_3f800000;
     if (v > one) {
         v = one;
     } else if (v < 0.0f) {
         v = 0.0f;
     }
-    self->unk38 = v;
-    BSShaderUtil_SetWeaponBloodAmount(self->unk30, v);
+    self->fBloodAmount = v;
+    BSShaderUtil_SetWeaponBloodAmount(self->spWeapon, v);
     BSEffectShader_SetBloodParams(fWeaponBloodFalloffThreshold_uValue_str, fWeaponBloodAlphaToRGBScale_uValue_str);
-    self->unk10 = fWeaponBloodLifetime_uValue_str + self->unk20;
+    self->fLifetime = fWeaponBloodLifetime_uValue_str + self->fAge;
 }
 }   // namespace ns_BSTempEffectWeaponBlood_AddBlood
 

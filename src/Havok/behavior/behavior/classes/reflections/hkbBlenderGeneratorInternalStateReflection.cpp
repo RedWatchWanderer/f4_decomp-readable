@@ -70,16 +70,16 @@ hkArrayBase_hkbBlenderGenerator_ChildInternalState_ctor::hkArrayBase_hkbBlenderG
 
 // @f4 0x141de0530
 namespace ns_hkbBlenderGeneratorInternalState_ctor {
-struct Object;
+struct hkbBlenderGeneratorInternalState;
 
-struct Object
+struct hkbBlenderGeneratorInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbBlenderGeneratorInternalState_vftable[];
 
-Object* hkbBlenderGeneratorInternalState_ctor(Object* apArg1)
+hkbBlenderGeneratorInternalState* hkbBlenderGeneratorInternalState_ctor(hkbBlenderGeneratorInternalState* apArg1)
 {
     apArg1->m0 = hkbBlenderGeneratorInternalState_vftable;
     return apArg1;

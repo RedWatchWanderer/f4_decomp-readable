@@ -34,19 +34,19 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 struct PendingArrayView : BSTArrayHeapAllocator, BSTArrayBase {};
 
-struct Registry {
+struct Crime {
     uint32_t iRefCount;
     uint8_t unk04[0x24];
-    PendingArrayView pendingArray;
+    PendingArrayView pActorsknowofCrime;
     uint8_t unk40[0x3c];
     BSReadWriteLock lock;
 };
 
-void AddtoActorKnowList(Registry* registry, const ActorHandle& handle)
+void AddtoActorKnowList(Crime* registry, const ActorHandle& handle)
 {
     BSWriteLocker locker(&registry->lock);
 
-    PendingArrayView* array = &registry->pendingArray;
+    PendingArrayView* array = &registry->pActorsknowofCrime;
     const uint32_t count = array->size;
     uint32_t found = UINT32_MAX;
     for (uint32_t index = 0; index < count; ++index)

@@ -51,16 +51,16 @@ void* getVtablehkxSparselyAnimatedString()
 
 // @f4 0x141ab9190
 namespace ns_hkxSparselyAnimatedString_ctor {
-struct Object;
+struct hkxSparselyAnimatedString;
 
-struct Object
+struct hkxSparselyAnimatedString
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkxSparselyAnimatedString_vftable[];
 
-Object* hkxSparselyAnimatedString_ctor(Object* apArg1)
+hkxSparselyAnimatedString* hkxSparselyAnimatedString_ctor(hkxSparselyAnimatedString* apArg1)
 {
     apArg1->m0 = hkxSparselyAnimatedString_vftable;
     return apArg1;

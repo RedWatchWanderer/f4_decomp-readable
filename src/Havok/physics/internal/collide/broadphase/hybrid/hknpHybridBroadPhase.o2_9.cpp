@@ -4,21 +4,21 @@
 
 // @f4 0x14178afd0
 
-struct DirtyBodyBits
+struct hkBitField
 {
-    uint32_t* m_words;
-    int m_wordCount;
-    int m_capacityAndFlags;
-    int m_bitCount;
+    uint32_t* m_storage_m_words_m_data;
+    int m_storage_m_words_m_size;
+    int m_storage_m_words_m_capacityAndFlags;
+    int m_storage_m_numBits;
 
     void set(int index)
     {
-        uint32_t& word = m_words[index >> 5];
+        uint32_t& word = m_storage_m_words_m_data[index >> 5];
         word |= 1u << (index & 31);
     }
 };
 
-extern void hkBitFieldBase_setSizeAndFill(DirtyBodyBits*, int, int, int);
+extern void hkBitFieldBase_setSizeAndFill(hkBitField*, int, int, int);
 
 // src: PC_PDB_2019
 class hknpHybridBroadPhase
@@ -28,7 +28,7 @@ public:
 
 private:
     unsigned char m_broadPhaseState[0x70];
-    DirtyBodyBits m_dirtyBodies;
+    hkBitField m_dirtyBodies;
     uint32_t m_minDirtyBody;
     uint32_t m_maxDirtyBody;
 };
@@ -37,7 +37,7 @@ void hknpHybridBroadPhase::markBodiesDirty(hknpBodyId* ids, int numIds)
 {
     for (int64_t index = 0; index < numIds; ++index)
     {
-        if (ids[index].m_value >= static_cast<uint32_t>(m_dirtyBodies.m_bitCount))
+        if (ids[index].m_value >= static_cast<uint32_t>(m_dirtyBodies.m_storage_m_numBits))
             hkBitFieldBase_setSizeAndFill(&m_dirtyBodies, 0, (ids[index].m_value + 32) & ~31u, 0);
 
         m_dirtyBodies.set(ids[index].m_value);

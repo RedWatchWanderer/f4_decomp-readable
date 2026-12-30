@@ -47,7 +47,7 @@ class Value {
 };
 }
 }
-class GFxValue : public Scaleform::GFx::Value {};
+class Value : public Scaleform::GFx::Value {};
 
 class SWFToCodeFunctionHandler {
 public:
@@ -58,7 +58,7 @@ private:
 // Menu member names are inferred from their use.
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:
-    GFxValue menuObj;
+    Value menuObj;
     Scaleform::Ptr<Scaleform::GFx::Movie> uiMovie;
     BSFixedString customRendererName;
     BSFixedString menuName;
@@ -208,7 +208,7 @@ public:
     virtual ~Workshop_CaravanMenu();
     class FXWorkshopCaravanMenu : public BSGFxShaderFXTarget {
     public:
-        FXWorkshopCaravanMenu(const GFxValue&);
+        FXWorkshopCaravanMenu(const Value&);
     };
 private:
     nsWS_Caravan::MessageData CurrData;

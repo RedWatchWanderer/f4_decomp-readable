@@ -195,14 +195,14 @@ Object* Scaleform_ArrayLH_ID3D11View_72_Scaleform_ArrayConstPolicy_8_8_0_ctor(Ob
 
 // @f4 0x1421425a0
 namespace ns_Scaleform_Ptr_ID3D11Device_ctor {
-struct Object
+struct ID3D11Device
 {
     virtual void unknown000();
     virtual void unknown008();
 };
 
 
-ObjectSlot* Scaleform_Ptr_ID3D11Device_ctor(ObjectSlot* slot, Object* object)
+ObjectSlot* Scaleform_Ptr_ID3D11Device_ctor(ObjectSlot* slot, ID3D11Device* object)
 {
     if (object)
         object->unknown008();
@@ -240,21 +240,21 @@ Scaleform::Ptr<ID3D11DeviceContext>::Ptr(ID3D11DeviceContext* pobj) {
 
 // @f4 0x142142670
 namespace ns_Scaleform_Render_D3D1x_DepthStencilSurface_ctor {
-struct Object;
+struct DepthStencilSurface;
 struct Object2;
 
-struct Object
+struct DepthStencilSurface
 {
     void* volatile m0; // +0x0
     int m8; // +0x8
     uint8_t padc[0x14]; // +0xc
-    void* m20; // +0x20
+    void* pManagerLocks; // +0x20
     int m28; // +0x28
     int m2c; // +0x2c
     int m30; // +0x30
     uint8_t pad34[0x4]; // +0x34
-    void* m38; // +0x38
-    void* m40; // +0x40
+    void* pDepthStencilSurface; // +0x38
+    void* pDepthStencilSurfaceView; // +0x40
 };
 
 struct Object2
@@ -268,7 +268,7 @@ extern "C" unsigned char Scaleform_Render_DepthStencilSurface_vftable[];
 extern "C" unsigned char Scaleform_Render_D3D1x_DepthStencilSurface_vftable[];
 extern "C" void Scaleform_RefCountImpl_AddRef(void*, void*);
 
-Object* Scaleform_Render_D3D1x_DepthStencilSurface_ctor(Object* apArg1, void* apArg2, Object2* apArg3)
+DepthStencilSurface* Scaleform_Render_D3D1x_DepthStencilSurface_ctor(DepthStencilSurface* apArg1, void* apArg2, Object2* apArg3)
 {
     apArg1->m0 = Scaleform_RefCountImplCore_vftable;
     apArg1->m0 = Scaleform_Render_DepthStencilSurface_vftable;
@@ -277,13 +277,13 @@ Object* Scaleform_Render_D3D1x_DepthStencilSurface_ctor(Object* apArg1, void* ap
     {
         Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
     }
-    apArg1->m20 = apArg2;
+    apArg1->pManagerLocks = apArg2;
     apArg1->m28 = 0;
     int value = apArg3->m4;
     apArg1->m2c = apArg3->m0;
     (&apArg1->m30)[0] = value;
-    apArg1->m38 = 0;
-    apArg1->m40 = 0;
+    apArg1->pDepthStencilSurface = 0;
+    apArg1->pDepthStencilSurfaceView = 0;
     apArg1->m0 = Scaleform_Render_D3D1x_DepthStencilSurface_vftable;
     return apArg1;
 }
@@ -291,23 +291,23 @@ Object* Scaleform_Render_D3D1x_DepthStencilSurface_ctor(Object* apArg1, void* ap
 
 // @f4 0x1421427a0
 namespace ns_Scaleform_Render_D3D1x_Texture_ctor_ID3D11Texture2D {
-struct Object;
-struct Object2;
+struct Texture;
+struct ID3D11Texture2D;
 struct Object3;
-struct Object4;
+struct HWTextureDesc;
 struct Object5;
 
-struct Object
+struct Texture
 {
     void* m0;
     uint8_t pad8[0x38];
     unsigned char m40;
     uint8_t pad41[0x17];
-    Object4* m58;
+    HWTextureDesc* m58;
     uint8_t m60;
 };
 
-struct Object2
+struct ID3D11Texture2D
 {
     virtual void vf0();
     virtual void vf1();
@@ -319,7 +319,7 @@ struct Object3
     void* m8;
 };
 
-struct Object4
+struct HWTextureDesc
 {
     int m0;
     int m4;
@@ -339,7 +339,7 @@ extern "C" char str_Texture_CTOR_user_alloc[];
 extern "C" void Scaleform_Render_Texture_BGS_OnTextureConstructed(void*, const char*);
 extern "C" void Scaleform_Render_Texture_ctor(void*, void*, void*, uint32_t, unsigned short, void*, __int64);
 
-void* Scaleform_Render_D3D1x_Texture_ctor(Object* apArg1, void* __restrict apArg2, Object2* apArg3, Object5* apArg4, void* apArg5)
+void* Scaleform_Render_D3D1x_Texture_ctor(Texture* apArg1, void* __restrict apArg2, ID3D11Texture2D* apArg3, Object5* apArg4, void* apArg5)
 {
     Scaleform_Render_Texture_ctor(apArg1, apArg2, apArg4, 0, 0, apArg5, 0);
     apArg1->m0 = Scaleform_Render_D3D1x_Texture_vftable;
@@ -348,7 +348,7 @@ void* Scaleform_Render_D3D1x_Texture_ctor(Object* apArg1, void* __restrict apArg
     apArg3->vf1();
     unsigned char* hoist0;
     hoist0 = &apArg1->m60;
-    apArg1->m58 = (Object4*)hoist0;
+    apArg1->m58 = (HWTextureDesc*)hoist0;
     Object3* sub;
     sub = (Object3*)hoist0;
     (&sub->m8)[0] = apArg3;
@@ -364,28 +364,28 @@ void* Scaleform_Render_D3D1x_Texture_ctor(Object* apArg1, void* __restrict apArg
 
 // @f4 0x142142da0
 namespace ns_Scaleform_Render_D3D1x_DepthStencilSurface_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct DepthStencilSurface;
+struct ID3D11Texture2D;
+struct ID3D11DepthStencilView;
 
-struct Object
+struct DepthStencilSurface
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* pManagerLocks; // +0x20
     uint8_t pad28[0x10];
-    Object2* m38; // +0x38
-    Object3* m40; // +0x40
+    ID3D11Texture2D* m38; // +0x38
+    ID3D11DepthStencilView* m40; // +0x40
 };
 
-struct Object2
+struct ID3D11Texture2D
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
 };
 
-struct Object3
+struct ID3D11DepthStencilView
 {
     virtual void vf0();
     virtual void vf1();
@@ -396,7 +396,7 @@ extern unsigned char Scaleform_Render_D3D1x_DepthStencilSurface_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_Render_D3D1x_DepthStencilSurface_dtor(Object* apArg1)
+void Scaleform_Render_D3D1x_DepthStencilSurface_dtor(DepthStencilSurface* apArg1)
 {
     apArg1->m0 = Scaleform_Render_D3D1x_DepthStencilSurface_vftable;
     if (apArg1->m38 != 0)
@@ -407,9 +407,9 @@ void Scaleform_Render_D3D1x_DepthStencilSurface_dtor(Object* apArg1)
     {
         apArg1->m40->vf2();
     }
-    if (apArg1->m20 != 0)
+    if (apArg1->pManagerLocks != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m20);
+        Scaleform_RefCountImpl_Release(apArg1->pManagerLocks);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -417,22 +417,22 @@ void Scaleform_Render_D3D1x_DepthStencilSurface_dtor(Object* apArg1)
 
 // @f4 0x142142df0
 namespace ns_Scaleform_Render_DepthStencilSurface_dtor {
-struct Object;
+struct DepthStencilSurface;
 
-struct Object
+struct DepthStencilSurface
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* pManagerLocks; // +0x20
 };
 
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_Render_DepthStencilSurface_dtor(Object* apArg1)
+void Scaleform_Render_DepthStencilSurface_dtor(DepthStencilSurface* apArg1)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->pManagerLocks != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m20);
+        Scaleform_RefCountImpl_Release(apArg1->pManagerLocks);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -615,9 +615,9 @@ Scaleform::Render::D3D1x::Texture::~Texture() throw()
 
 // @f4 0x142142ee0
 namespace ns_Scaleform_Render_Texture_dtor {
-struct Object;
+struct Texture;
 
-struct Object
+struct Texture
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -628,7 +628,7 @@ extern unsigned char Scaleform_Render_Texture_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_Render_Texture_dtor(Object* apArg1)
+void Scaleform_Render_Texture_dtor(Texture* apArg1)
 {
     apArg1->m0 = Scaleform_Render_Texture_vftable;
     if (apArg1->m20 != 0)
@@ -641,24 +641,24 @@ void Scaleform_Render_Texture_dtor(Object* apArg1)
 
 // @f4 0x142142f30
 namespace ns_Scaleform_Render_D3D1x_TextureManager_dtor {
-struct Object;
-struct Object2;
+struct TextureManager;
+struct TextureManagerLocks;
 struct Object3;
-struct Object4;
+struct Palette;
 
-struct Object
+struct TextureManager
 {
     void* m0;
     uint8_t pad8[0x8];
     void* m10;
     uint8_t pad18[0x30];
-    Object2* m48;
+    TextureManagerLocks* m48;
     uint8_t pad50[0x70];
     void* mc0;
     uint8_t padc8[0x10];
     unsigned char md8;
     uint8_t padd9[0x17];
-    Object4* mf0;
+    Palette* mf0;
     uint8_t padf8[0xa0];
     void* m198;
     uint8_t pad1a0[0x10];
@@ -667,7 +667,7 @@ struct Object
     void Scaleform_Render_D3D1x_TextureManager_dtor();
 };
 
-struct Object2
+struct TextureManagerLocks
 {
     uint8_t pad0[0x10];
     void* m10;
@@ -692,9 +692,9 @@ struct Object3
     virtual void vf12(void*);
 };
 
-struct Object4
+struct Palette
 {
-    int m0;
+    int RefCount;
 };
 
 extern Object3* Scaleform_Memory_pGlobalHeap;
@@ -703,15 +703,15 @@ extern unsigned char Scaleform_Render_D3D1x_TextureManager_vftable_RefCountBase[
 extern unsigned char Scaleform_Render_D3D1x_TextureManager_vftable_ImageUpdateSync[];
 void Scaleform_Mutex_DoLock(void*);
 void Scaleform_Mutex_Unlock(void*);
-void Scaleform_Render_TextureManager_dtor(Object*);
+void Scaleform_Render_TextureManager_dtor(TextureManager*);
 void Scaleform_Render_ImageData_freePlanes(void*);
-void Scaleform_Render_D3D1x_TextureManager_Reset(Object*);
+void Scaleform_Render_D3D1x_TextureManager_Reset(TextureManager*);
 
-void Object::Scaleform_Render_D3D1x_TextureManager_dtor()
+void TextureManager::Scaleform_Render_D3D1x_TextureManager_dtor()
 {
     m0 = Scaleform_Render_D3D1x_TextureManager_vftable_RefCountBase;
     m10 = Scaleform_Render_D3D1x_TextureManager_vftable_ImageUpdateSync;
-    Object2* value = m48;
+    TextureManagerLocks* value = m48;
     Scaleform_Mutex_DoLock(&value->m40);
     Scaleform_Render_D3D1x_TextureManager_Reset(this);
     m48->m10 = 0;
@@ -723,7 +723,7 @@ void Object::Scaleform_Render_D3D1x_TextureManager_dtor()
     if (mf0 != 0)
     {
         void* value8 = mf0;
-        if (_InterlockedDecrement((long*)&mf0->m0) == 0)
+        if (_InterlockedDecrement((long*)&mf0->RefCount) == 0)
         {
             Scaleform_Memory_pGlobalHeap->vf12(value8);
         }
@@ -804,29 +804,29 @@ void* Scaleform_RefCountBase_Scaleform_Render_Texture_72_scalar_deleting_dtor(vo
 
 // @f4 0x1421430d0
 namespace ns_Scaleform_Render_D3D1x_DepthStencilSurface_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct DepthStencilSurface;
+struct ID3D11Texture2D;
+struct ID3D11DepthStencilView;
 struct Object4;
 
-struct Object
+struct DepthStencilSurface
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* pManagerLocks; // +0x20
     uint8_t pad28[0x10];
-    Object2* m38; // +0x38
-    Object3* m40; // +0x40
+    ID3D11Texture2D* m38; // +0x38
+    ID3D11DepthStencilView* m40; // +0x40
 };
 
-struct Object2
+struct ID3D11Texture2D
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(int);
 };
 
-struct Object3
+struct ID3D11DepthStencilView
 {
     virtual void vf0();
     virtual void vf1();
@@ -855,7 +855,7 @@ extern unsigned char Scaleform_Render_D3D1x_DepthStencilSurface_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Render_D3D1x_DepthStencilSurface_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_Render_D3D1x_DepthStencilSurface_scalar_deleting_dtor(DepthStencilSurface* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_Render_D3D1x_DepthStencilSurface_vftable;
     if (apArg1->m38 != 0)
@@ -866,9 +866,9 @@ void* Scaleform_Render_D3D1x_DepthStencilSurface_scalar_deleting_dtor(Object* ap
     {
         apArg1->m40->vf2();
     }
-    if (apArg1->m20 != 0)
+    if (apArg1->pManagerLocks != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m20);
+        Scaleform_RefCountImpl_Release(apArg1->pManagerLocks);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -881,10 +881,10 @@ void* Scaleform_Render_D3D1x_DepthStencilSurface_scalar_deleting_dtor(Object* ap
 
 // @f4 0x142143150
 namespace ns_Scaleform_Render_DepthStencilSurface_scalar_deleting_dtor {
-struct Object;
+struct DepthStencilSurface;
 struct Object2;
 
-struct Object
+struct DepthStencilSurface
 {
     uint8_t pad0[0x20];
     void* m20; // +0x20
@@ -911,7 +911,7 @@ extern Object2* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 
-void* Scaleform_Render_DepthStencilSurface_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_Render_DepthStencilSurface_scalar_deleting_dtor(DepthStencilSurface* apArg1, int apArg2)
 {
     if (apArg1->m20 != 0)
     {
@@ -963,10 +963,10 @@ void* Scaleform_Render_D3D1x_Texture_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1421431e0
 namespace ns_Scaleform_Render_Texture_scalar_deleting_dtor {
-struct Object;
+struct Texture;
 struct Object2;
 
-struct Object
+struct Texture
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -995,7 +995,7 @@ extern unsigned char Scaleform_Render_Texture_vftable[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 
-void* Scaleform_Render_Texture_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_Render_Texture_scalar_deleting_dtor(Texture* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_Render_Texture_vftable;
     if (apArg1->m20 != 0)
@@ -1013,10 +1013,10 @@ void* Scaleform_Render_Texture_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x142143240
 namespace ns_Scaleform_Render_D3D1x_TextureFormat_scalar_deleting_dtor {
-struct Object;
+struct TextureFormat;
 struct Object2;
 
-struct Object
+struct TextureFormat
 {
     void* m0; // +0x0
 };
@@ -1041,7 +1041,7 @@ struct Object2
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_TextureFormat_vftable[];
 
-void* Scaleform_Render_D3D1x_TextureFormat_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_Render_D3D1x_TextureFormat_scalar_deleting_dtor(TextureFormat* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_Render_TextureFormat_vftable;
     if ((apArg2 & 1) != 0)
@@ -1054,10 +1054,10 @@ void* Scaleform_Render_D3D1x_TextureFormat_scalar_deleting_dtor(Object* apArg1, 
 
 // @f4 0x142143280
 namespace ns_Scaleform_Render_TextureFormat_scalar_deleting_dtor {
-struct Object;
+struct TextureFormat;
 struct Object2;
 
-struct Object
+struct TextureFormat
 {
     void* m0; // +0x0
 };
@@ -1082,7 +1082,7 @@ struct Object2
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_TextureFormat_vftable[];
 
-void* Scaleform_Render_TextureFormat_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_Render_TextureFormat_scalar_deleting_dtor(TextureFormat* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_Render_TextureFormat_vftable;
     if ((apArg2 & 1) != 0)
@@ -1718,10 +1718,10 @@ namespace Scaleform {
 
 // @f4 0x142143660
 namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface_Size {
-struct Object;
+struct TextureManager;
 struct Object2;
 
-struct Object
+struct TextureManager
 {
     uint8_t pad0[0x48];
     void* m48; // +0x48
@@ -1745,14 +1745,14 @@ struct Object2
     virtual void vf9();
     virtual void vf12();
     virtual void vf13();
-    virtual void* vf14(Object*, int, void*);
+    virtual void* vf14(TextureManager*, int, void*);
 };
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
-int Scaleform_Render_TextureManager_postCreateDepthStencilSurface(Object*, void*);
+int Scaleform_Render_TextureManager_postCreateDepthStencilSurface(TextureManager*, void*);
 void* Scaleform_Render_D3D1x_DepthStencilSurface_ctor(void*, void*, void*);
 
-int32_t Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface(Object* apArg1, void* apArg2)
+int32_t Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface(TextureManager* apArg1, void* apArg2)
 {
     if (apArg1->mb0 == 0)
     {
@@ -2014,23 +2014,23 @@ namespace Scaleform
 
 // @f4 0x142143b50
 namespace ns_Scaleform_Render_D3D1x_Texture_GetManager {
-struct Object;
-struct Object2;
+struct Texture;
+struct TextureManagerLocks;
 
-struct Object
+struct Texture
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    TextureManagerLocks* m20; // +0x20
 };
 
-struct Object2
+struct TextureManagerLocks
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
 };
 
 
-void* Scaleform_Render_D3D1x_Texture_GetManager(Object* apArg1)
+void* Scaleform_Render_D3D1x_Texture_GetManager(Texture* apArg1)
 {
     return apArg1->m20->m10;
 }
@@ -2084,23 +2084,23 @@ void Scaleform_Render_TextureFormat_GetPlaneCount(int64_t *self)
 
 // @f4 0x142143bc0
 namespace ns_Scaleform_Render_D3D1x_TextureFormat_GetScanlineCopyFn {
-struct Object;
-struct Object2;
+struct TextureFormat;
+struct Mapping;
 
-struct Object
+struct TextureFormat
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    Mapping* m8; // +0x8
 };
 
-struct Object2
+struct Mapping
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
 };
 
 
-void* Scaleform_Render_D3D1x_TextureFormat_GetScanlineCopyFn(Object* apArg1)
+void* Scaleform_Render_D3D1x_TextureFormat_GetScanlineCopyFn(TextureFormat* apArg1)
 {
     return apArg1->m8->m10;
 }
@@ -2108,23 +2108,23 @@ void* Scaleform_Render_D3D1x_TextureFormat_GetScanlineCopyFn(Object* apArg1)
 
 // @f4 0x142143bd0
 namespace ns_Scaleform_Render_D3D1x_TextureFormat_GetScanlineUncopyFn {
-struct Object;
-struct Object2;
+struct TextureFormat;
+struct Mapping;
 
-struct Object
+struct TextureFormat
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    Mapping* m8; // +0x8
 };
 
-struct Object2
+struct Mapping
 {
     uint8_t pad0[0x18];
     void* m18; // +0x18
 };
 
 
-void* Scaleform_Render_D3D1x_TextureFormat_GetScanlineUncopyFn(Object* apArg1)
+void* Scaleform_Render_D3D1x_TextureFormat_GetScanlineUncopyFn(TextureFormat* apArg1)
 {
     return apArg1->m8->m18;
 }
@@ -2254,25 +2254,25 @@ Scaleform::Render::D3D1x::Texture::GetTextureFormat() const
 
 // @f4 0x142143c30
 namespace ns_Scaleform_Render_DepthStencilSurface_GetTextureManager {
-struct Inner
+struct TextureManagerLocks
 {
     uint64_t unk00;
     uint64_t unk08;
     void* unk10;
 };
 
-struct Outer
+struct DepthStencilSurface
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    Inner* unk20;
+    TextureManagerLocks* unk20;
 };
 
-void* Scaleform_Render_DepthStencilSurface_GetTextureManager(Outer* obj)
+void* Scaleform_Render_DepthStencilSurface_GetTextureManager(DepthStencilSurface* obj)
 {
-    Inner* inner = obj->unk20;
+    TextureManagerLocks* inner = obj->unk20;
     if (inner != 0)
         return inner->unk10;
     return inner;
@@ -2400,7 +2400,7 @@ struct Mat
     float M[2][4];
 };
 
-class Tex
+class Texture
 {
 public:
     virtual void Scaleform_Render_Texture_GetUVGenMatrix(Mat* mat) const;
@@ -2409,7 +2409,7 @@ public:
     unsigned long Height;
 };
 
-void Tex::Scaleform_Render_Texture_GetUVGenMatrix(Mat* mat) const
+void Texture::Scaleform_Render_Texture_GetUVGenMatrix(Mat* mat) const
 {
     float sx = 1.0f / (float)Width;
     float sy = 1.0f / (float)Height;
@@ -2585,16 +2585,16 @@ bool Scaleform_ConstructorMov_ID3D11View_IsMovable()
 
 // @f4 0x1421443d0
 namespace ns_Scaleform_Render_D3D1x_Texture_IsValid {
-struct Object;
+struct Texture;
 
-struct Object
+struct Texture
 {
     uint8_t pad0[0x58];
     void* m58; // +0x58
 };
 
 
-bool Scaleform_Render_D3D1x_Texture_IsValid(Object* apArg1)
+bool Scaleform_Render_D3D1x_Texture_IsValid(Texture* apArg1)
 {
     return (apArg1->m58 != 0);
 }

@@ -8,11 +8,11 @@
 #include <stdint.h>
 
 // @f4 0x14256bc60
-struct Cls {
-    float f00;
-    float f04;
-    float f08;
-    float f0c;
+struct BSPathingSearchAreaRestrictions {
+    float Center_x;
+    float Center_y;
+    float Center_z;
+    float fRadius;
 };
 
 struct Vtbl {
@@ -20,16 +20,16 @@ struct Vtbl {
     void (__fastcall* fn08)(void* self, float value);
 };
 
-extern "C" void BSPathingSearchAreaRestrictions_Write(Cls* self, void* obj)
+extern "C" void BSPathingSearchAreaRestrictions_Write(BSPathingSearchAreaRestrictions* self, void* obj)
 {
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj);
-    vtbl->fn08(obj, self->f00);
+    vtbl->fn08(obj, self->Center_x);
     vtbl = *reinterpret_cast<Vtbl**>(obj);
-    vtbl->fn08(obj, self->f04);
+    vtbl->fn08(obj, self->Center_y);
     vtbl = *reinterpret_cast<Vtbl**>(obj);
-    vtbl->fn08(obj, self->f08);
+    vtbl->fn08(obj, self->Center_z);
     vtbl = *reinterpret_cast<Vtbl**>(obj);
-    vtbl->fn08(obj, self->f0c);
+    vtbl->fn08(obj, self->fRadius);
 }
 
 // @f4 0x14256bcc0

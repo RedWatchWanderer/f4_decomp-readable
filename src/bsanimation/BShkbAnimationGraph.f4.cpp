@@ -320,12 +320,12 @@ public:
     uint8_t unk000[0x8];
 };
 
-struct PhysicsWorld {
+struct bhkWorld {
     uint8_t unk000[0x30];
-    hkbPhysicsInterface* physicsInterface;
+    hkbPhysicsInterface* spBehaviorInterface;
 };
 
-struct BehaviorGraph {
+struct hkbBehaviorGraph {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -344,9 +344,9 @@ public:
     uint8_t unk1d0[0x188];
     BSSpinLock swapDataLock;
     uint8_t unk360[0x18];
-    BehaviorGraph* behaviorGraph;
+    hkbBehaviorGraph* behaviorGraph;
     uint8_t unk380[0x38];
-    PhysicsWorld* physicsWorld;
+    bhkWorld* physicsWorld;
     uint8_t unk3c0[0xa];
     bool queuedRelink;
     uint8_t unk3cb[5];
@@ -381,7 +381,7 @@ void BShkbAnimationGraph::UpdateHavokState(float afDeltaTime)
 
     hkbContext context(
         &character,
-        physicsWorld ? physicsWorld->physicsInterface : 0,
+        physicsWorld ? physicsWorld->spBehaviorInterface : 0,
         0);
 
     {
@@ -399,11 +399,11 @@ void BShkbAnimationGraph::UpdateHavokState(float afDeltaTime)
 
 // @f4 0x14161cb60
 namespace ns_BShkbAnimationGraph_GenerateHavokBones {
-struct Object;
-struct Object2;
-struct Object3;
+struct BShkbAnimationGraph;
+struct bhkWorld;
+struct hkbGeneratorOutput;
 struct Object4;
-struct Object5;
+struct hkbCharacterSetup;
 struct Object6;
 struct Object7;
 
@@ -426,19 +426,19 @@ struct Object4
     int m38;
 };
 
-struct Object3
+struct hkbGeneratorOutput
 {
     Object4* m0;
     Entry& getTrack(int i) { return m0->m10[i]; }
 };
 
-struct Object2
+struct bhkWorld
 {
     uint8_t pad0[0x30];
     void* m30;
 };
 
-struct Object5
+struct hkbCharacterSetup
 {
     uint8_t pad0[0x20];
     void* m20;
@@ -455,7 +455,7 @@ struct Object7
     short m34;
 };
 
-struct Object
+struct BShkbAnimationGraph
 {
     virtual void vf0();
     virtual void vf1();
@@ -483,7 +483,7 @@ struct Object
     uint8_t pad1c9[0x2f];
     Object6* m1f8;
     uint8_t pad200[0x40];
-    Object5* m240;
+    hkbCharacterSetup* m240;
     uint8_t pad248[0x58];
     unsigned char m2a0;
     uint8_t pad2a1[0xbf];
@@ -491,14 +491,14 @@ struct Object
     uint8_t pad361[0x17];
     void* m378;
     uint8_t pad380[0x10];
-    Object3* m390;
+    hkbGeneratorOutput* m390;
     uint8_t pad398[0x20];
-    Object2* m3b8;
+    bhkWorld* m3b8;
     unsigned short m3c0;
 };
 
-void* BShkbAnimationGraph_SyncNonTransControllers(Object*, void*);
-void* BShkbAnimationGraph_InterpPose(Object*, int, int);
+void* BShkbAnimationGraph_SyncNonTransControllers(BShkbAnimationGraph*, void*);
+void* BShkbAnimationGraph_InterpPose(BShkbAnimationGraph*, int, int);
 void* SetNumData(void*, int, void*);
 void* BShkbUtils_SyncSceneGraphs(void*, void*, int, void*);
 void* hkbContext_ctor_hkbCharacter(void*, void*, void*, int) throw();
@@ -512,12 +512,12 @@ struct hkbContext
     ~hkbContext() throw() { hkbContext_dtor(this); }
 };
 
-void Object::BShkbAnimationGraph_GenerateHavokBones()
+void BShkbAnimationGraph::BShkbAnimationGraph_GenerateHavokBones()
 {
     hkbContext context(&m1c8, m3b8 != 0 ? m3b8->m30 : 0, 0);
     if (m390 != 0)
     {
-        Object3* value4 = m390;
+        hkbGeneratorOutput* value4 = m390;
         for (int i = 0; i < value4->m0->m4; i++)
         {
             value4->getTrack(i).m8 = 0;
@@ -809,9 +809,9 @@ inline hkMemoryAllocator* getHeap()
 void hkMemoryRouter_easyFree(hkMemoryAllocator* allocator, void* p);
 
 
-struct Cinfo
+struct OutputSetup
 {
-    Cinfo() : unk00(1), unk04(0), unk08(0), unk10(0), unk14(0x15), unk28(0) {}
+    OutputSetup() : unk00(1), unk04(0), unk08(0), unk10(0), unk14(0x15), unk28(0) {}
 
     int unk00;
     int unk04;
@@ -822,11 +822,11 @@ struct Cinfo
     int unk28;
 };
 
-struct Block
+struct hkbGeneratorOutput
 {
-    ~Block()
+    ~hkbGeneratorOutput()
     {
-        if (owned)
+        if (m_deleteTracks)
         {
             void* block = data;
             hkMemoryRouter_easyFree(getHeap(), block);
@@ -835,42 +835,42 @@ struct Block
 
     void operator delete(void* p)
     {
-        getHeap()->blockFree(p, sizeof(Block));
+        getHeap()->blockFree(p, sizeof(hkbGeneratorOutput));
     }
 
     void* data;
-    bool owned;
+    bool m_deleteTracks;
 };
 
-Block* hkbGeneratorOutput_ctor_OutputSetup(void* memory, Cinfo* cinfo);
+hkbGeneratorOutput* hkbGeneratorOutput_ctor_OutputSetup(void* memory, OutputSetup* cinfo);
 
-struct Shape
+struct hkaSkeleton
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_parentIndices_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_referencePose_m_data;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_referenceFloats_m_data;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_floatSlots_m_data;
     int unk60;
 };
 
-struct Collidable
+struct hkbCharacterSetup
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    Shape* unk20;
+    hkaSkeleton* unk20;
 };
 
-struct Entity
+struct hkbCharacter
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -878,23 +878,23 @@ struct Entity
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_generatorOutput;
+    uint64_t m_name;
+    uint64_t m_ragdollDriver;
+    uint64_t m_ragdollInterface;
+    uint64_t m_characterControllerDriver;
+    uint64_t m_footIkDriver;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    Collidable* unk78;
+    uint64_t m_dockingDriver;
+    uint64_t m_aiControlDriver;
+    hkbCharacterSetup* unk78;
 };
 
-void hkbCharacter_getOutputSetupInternal(Entity* entity, Cinfo* cinfo);
-void hkbCharacter_allocateOutput(Entity* entity);
-void SetNumData(Block* block, int flags, Shape* shape);
+void hkbCharacter_getOutputSetupInternal(hkbCharacter* entity, OutputSetup* cinfo);
+void hkbCharacter_allocateOutput(hkbCharacter* entity);
+void SetNumData(hkbGeneratorOutput* block, int flags, hkaSkeleton* shape);
 
-struct Owner
+struct BShkbAnimationGraph
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -942,77 +942,77 @@ struct Owner
     uint64_t unk158;
     uint64_t unk160;
     uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk198;
     uint64_t unk1a0;
-    uint64_t unk1a8;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk1b0;
     uint64_t unk1b8;
     uint64_t unk1c0;
-    Entity unk1c8;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
+    hkbCharacter unk1c8;
+    uint64_t CharacterInstance_m_behaviorGraph;
+    uint64_t CharacterInstance_m_projectData;
+    uint64_t CharacterInstance_m_animationBindingSet;
+    uint64_t CharacterInstance_m_spatialQueryInterface;
+    uint64_t CharacterInstance_m_world;
+    uint64_t CharacterInstance_m_boneAttachments_m_data;
     uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
+    uint64_t CharacterInstance_m_eventQueue;
+    uint64_t CharacterInstance_m_characterLuaState;
+    uint64_t CharacterInstance_m_assetManager;
     uint64_t unk298;
-    uint64_t unk2a0;
+    uint64_t BoneMappingA_pBuffer;
     uint64_t unk2a8;
     uint64_t unk2b0;
-    uint64_t unk2b8;
+    uint64_t NonTransControllerA_pBuffer;
     uint64_t unk2c0;
     uint64_t unk2c8;
-    uint64_t unk2d0;
+    uint64_t BoneLODA_pBuffer;
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
+    uint64_t LoadedEventPayloadA_ExtendedBuffer_Core_Buffer;
     uint64_t unk2f8;
     uint64_t unk300;
-    uint64_t unk308;
+    uint64_t iStateQueueA_ExtendedBuffer_Core_Buffer;
     uint64_t unk310;
     uint64_t unk318;
     uint64_t unk320;
     uint64_t unk328;
-    uint64_t unk330;
+    uint64_t SpeedContourQueueA_ExtendedBuffer_Core_Buffer;
     uint64_t unk338;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
-    uint64_t unk358;
-    uint64_t unk360;
-    uint64_t unk368;
-    uint64_t unk370;
-    uint64_t unk378;
-    uint64_t unk380;
-    uint64_t unk388;
-    Block* unk390;
-    Block* unk398;
+    uint64_t fInterpolationTimeOffsetA;
+    uint64_t SwapDataLock;
+    uint64_t ProjectName;
+    uint64_t ProjectHandle;
+    uint64_t pProjectDBData;
+    uint64_t sphkbBehaviorGraph;
+    uint64_t uiHolderID;
+    uint64_t spSkeletonRoot;
+    hkbGeneratorOutput* unk390;
+    hkbGeneratorOutput* unk398;
 
     void BShkbAnimationGraph_SetupGeneratorOutputs();
 };
 
-void Owner::BShkbAnimationGraph_SetupGeneratorOutputs()
+void BShkbAnimationGraph::BShkbAnimationGraph_SetupGeneratorOutputs()
 {
     delete unk390;
     delete unk398;
 
-    Cinfo cinfo;
+    OutputSetup cinfo;
     hkbCharacter_getOutputSetupInternal(&unk1c8, &cinfo);
     cinfo.unk10 = unk1c8.unk78->unk20->unk60;
 
-    void* memory = getHeap()->blockAlloc(sizeof(Block));
+    void* memory = getHeap()->blockAlloc(sizeof(hkbGeneratorOutput));
     unk390 = memory ? hkbGeneratorOutput_ctor_OutputSetup(memory, &cinfo) : 0;
-    memory = getHeap()->blockAlloc(sizeof(Block));
+    memory = getHeap()->blockAlloc(sizeof(hkbGeneratorOutput));
     unk398 = memory ? hkbGeneratorOutput_ctor_OutputSetup(memory, &cinfo) : 0;
 
     if (unk390)
@@ -1134,7 +1134,7 @@ public:
     void Remove(unsigned int auiIndex, unsigned int auiCount);
 };
 
-class AnimGraphExt {
+class ProjectDBData {
 public:
     char pad[0x138];
     SubgraphIdentifier Identifier;
@@ -1154,7 +1154,7 @@ public:
     char pad[0x328];
     BSTArray<PushedSpeedContourInfo, BSTSmallArrayHeapAllocator<24> > SpeedContourQueueA;
     char pad2[0x370 - 0x350];
-    AnimGraphExt* pExt;
+    ProjectDBData* pExt;
 };
 
 bool BShkbAnimationGraph::RemoveStateMachineFromContourQueue(const hkbContext& arContextC, const hkbStateMachine& arStateMachineC, PushedSpeedContourInfo& arContourInfo)
@@ -2892,11 +2892,11 @@ struct BSTMapTable
     }
 };
 
-struct BShkbHkxDBProjectData
+struct ProjectDBData
 {
     unsigned char pad00[0x78];
-    BSTMapTable variableMap;
-    BSTMapTable eventMap;
+    BSTMapTable mNameToVariableID;
+    BSTMapTable mNameToEventID;
 };
 
 struct ScrapTable
@@ -3228,7 +3228,7 @@ inline hkbEventQueue::~hkbEventQueue()
     }
 }
 
-struct hkbGeneratorOutputBlock
+struct Tracks
 {
     unsigned char pad00[0x14];
     short transformOffset;
@@ -3237,7 +3237,7 @@ struct hkbGeneratorOutputBlock
 class hkbGeneratorOutput
 {
 public:
-    hkbGeneratorOutputBlock* pTracks;
+    Tracks* pTracks;
 };
 
 // src: PC_PDB_2019 0x141741fb0
@@ -3275,7 +3275,7 @@ public:
     unsigned char m_boneAndControllerData[0x2e8 - 0x2a0];
     void* LoadedEventPayloadA;
     unsigned char m_unknown2f0[0x370 - 0x2f0];
-    BShkbHkxDBProjectData* pProjectDBData;
+    ProjectDBData* pProjectDBData;
     class hkbBehaviorGraph* sphkbBehaviorGraph;
     unsigned char m_unknown380[0x390 - 0x380];
     hkbGeneratorOutput* pOutput;
@@ -3287,7 +3287,7 @@ public:
 
     const BSTMapTable* GetEventMap() const
     {
-        return pProjectDBData ? &pProjectDBData->eventMap : nullptr;
+        return pProjectDBData ? &pProjectDBData->mNameToEventID : nullptr;
     }
 
 private:
@@ -3299,7 +3299,7 @@ private:
 
 inline void ResetWorldFromModel(hkbGeneratorOutput* apOutput)
 {
-    hkbGeneratorOutputBlock* pBlock = apOutput->pTracks;
+    Tracks* pBlock = apOutput->pTracks;
     hkQsTransform* pWorld = reinterpret_cast<hkQsTransform*>(reinterpret_cast<char*>(pBlock) + pBlock->transformOffset);
     pWorld->setIdentity();
 }
@@ -3515,7 +3515,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
             if (pVarSet)
             {
                 int iVarIdx;
-                if (pProjectDBData->variableMap.GetAt(loadedVarName, iVarIdx))
+                if (pProjectDBData->mNameToVariableID.GetAt(loadedVarName, iVarIdx))
                 {
                     if (iVarIdx >= 0 && iVarIdx < pVarSet->iCount)
                         pVarSet->pData[iVarIdx] = val;
@@ -3530,7 +3530,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
             if (pVarSet)
             {
                 int iVarIdx;
-                if (pProjectDBData->variableMap.GetAt(loadedVarName, iVarIdx))
+                if (pProjectDBData->mNameToVariableID.GetAt(loadedVarName, iVarIdx))
                     pVarSet->pQuadValues[pVarSet->pData[iVarIdx]] = _mm_load_ps(vecRead.v);
             }
         }
@@ -3725,11 +3725,11 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         {
             arReadFrom.ReadString(eventName);
             arReadFrom.ReadString(eventPayload);
-            BShkbHkxDBProjectData* pDB = pProjectDBData;
+            ProjectDBData* pDB = pProjectDBData;
             if (!pDB)
                 continue;
             int loadedEventID;
-            if (!pDB->eventMap.GetAt(eventName, loadedEventID))
+            if (!pDB->mNameToEventID.GetAt(eventName, loadedEventID))
                 continue;
             hkbStringEventPayload* pPayload = nullptr;
             if (eventPayload.QLength())
@@ -3984,7 +3984,7 @@ struct TlsGuard
 };
 
 // The context constructor writes its final pointer at offset 0x58.
-struct ScriptStack
+struct hkbContext
 {
 #ifdef __clang__
     alignas(8) uint8_t m_auBytes[0x60];
@@ -3993,12 +3993,12 @@ struct ScriptStack
 #endif
 };
 #ifdef __clang__
-static_assert(sizeof(ScriptStack) == 0x60, "Havok deactivation context");
+static_assert(sizeof(hkbContext) == 0x60, "Havok deactivation context");
 #endif
 
 // The handler stored at owner+0x378; only its slot 0x50 and flag byte are used.
 // src: reasoned name
-struct Handler
+struct hkbBehaviorGraph
 {
     virtual void v00();
     virtual void v08();
@@ -4010,50 +4010,50 @@ struct Handler
     virtual void v38();
     virtual void v40();
     virtual void v48();
-    virtual void v50(ScriptStack* pStack);   // +0x50
+    virtual void v50(hkbContext* pStack);   // +0x50
     uint8_t m_auGap08[0x1aa - 8];
-    uint8_t m_ucFlag1aa;                      // +0x1aa
+    uint8_t m_isActive;                      // +0x1aa
 };
 
 // The extra object stored at owner+0x3b8.  src: reasoned name
-struct Extra
+struct bhkWorld
 {
     uint8_t m_auGap00[0x30];
-    void*   m_pField30;   // +0x30
+    void*   spBehaviorInterface;   // +0x30
 };
 
 // The script owner.  src: reasoned name
-struct Owner
+struct BShkbAnimationGraph
 {
     uint8_t  m_auGap000[0x1c8];
     uint8_t  m_object1c8[0x378 - 0x1c8];   // +0x1c8
-    Handler* m_pHandler378;                // +0x378
+    hkbBehaviorGraph* sphkbBehaviorGraph;                // +0x378
     uint8_t  m_auGap380[0x3b8 - 0x380];
-    Extra*   m_pExtra3b8;                  // +0x3b8
+    bhkWorld*   pPhysicsWorld;                  // +0x3b8
 };
 
-extern "C" void BShkbAnimationGraph_ResetGeneratingInternals(Owner* self);
-extern "C" void hkbContext_ctor_hkbCharacter(ScriptStack* pStack, void* pSource, void* pObject, uint32_t uiFlags);
-extern "C" void hkbContext_dtor(ScriptStack* pStack);
-extern "C" void BShkbAnimationGraph_UseContextEventQueue(Owner* self, ScriptStack* pStack, void* pArg);
+extern "C" void BShkbAnimationGraph_ResetGeneratingInternals(BShkbAnimationGraph* self);
+extern "C" void hkbContext_ctor_hkbCharacter(hkbContext* pStack, void* pSource, void* pObject, uint32_t uiFlags);
+extern "C" void hkbContext_dtor(hkbContext* pStack);
+extern "C" void BShkbAnimationGraph_UseContextEventQueue(BShkbAnimationGraph* self, hkbContext* pStack, void* pArg);
 
 // Runs the pending script call through the handler, guarded by the thread flag.
 // src: reasoned name
-bool BShkbAnimationGraph_DeactivateImpl(Owner* self, void* pArg)
+bool BShkbAnimationGraph_DeactivateImpl(BShkbAnimationGraph* self, void* pArg)
 {
     TlsGuard guard(0x73);
 
-    if (self->m_pHandler378 != 0 && self->m_pHandler378->m_ucFlag1aa != 0)
+    if (self->sphkbBehaviorGraph != 0 && self->sphkbBehaviorGraph->m_isActive != 0)
     {
         BShkbAnimationGraph_ResetGeneratingInternals(self);
 
-        Extra* pExtra = self->m_pExtra3b8;
-        void* pObject = pExtra != 0 ? pExtra->m_pField30 : 0;
+        bhkWorld* pExtra = self->pPhysicsWorld;
+        void* pObject = pExtra != 0 ? pExtra->spBehaviorInterface : 0;
 
-        ScriptStack stack;
+        hkbContext stack;
         hkbContext_ctor_hkbCharacter(&stack, self->m_object1c8, pObject, 0);
 
-        self->m_pHandler378->v50(&stack);
+        self->sphkbBehaviorGraph->v50(&stack);
         BShkbAnimationGraph_UseContextEventQueue(self, &stack, pArg);
         hkbContext_dtor(&stack);
     }
@@ -6899,7 +6899,7 @@ hkArrayBase<hkaSkeleton::Partition>::copyFromArray(
 // @f4 0x141649ae0
 namespace ns_hkArrayBase_hkStringPtr_copyFromArray {
 // Allocator interface used by the array below.
-class IMemoryAllocator {
+class hkMemoryAllocator {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -6921,7 +6921,7 @@ struct ArrayStorage {
     int32_t capacity;
 };
 
-ArrayResult hkArrayUtil_reserve(IMemoryAllocator* allocator, ArrayStorage* array, int32_t capacity, int32_t itemSize);
+ArrayResult hkArrayUtil_reserve(hkMemoryAllocator* allocator, ArrayStorage* array, int32_t capacity, int32_t itemSize);
 
 // Reference-counted string handle; the low bit of the stored pointer is a tag.
 // The out-of-line bodies live at the FUN_ addresses below.
@@ -6967,7 +6967,7 @@ struct FlaggedArray {
     int32_t GetCapacity() const { return storage.capacity & 0x3FFFFFFF; }
     T* GetData() const { return static_cast<T*>(storage.data); }
 
-    void Reserve(IMemoryAllocator* allocator, int32_t count)
+    void Reserve(hkMemoryAllocator* allocator, int32_t count)
     {
         int32_t current = GetCapacity();
         if (current < count) {
@@ -6980,10 +6980,10 @@ struct FlaggedArray {
 };
 
 struct StringHandleArray : FlaggedArray<StringHandle> {
-    StringHandleArray& hkArrayBase_hkStringPtr_copyFromArray(IMemoryAllocator* allocator, const StringHandleArray& other);
+    StringHandleArray& hkArrayBase_hkStringPtr_copyFromArray(hkMemoryAllocator* allocator, const StringHandleArray& other);
 };
 
-StringHandleArray& StringHandleArray::hkArrayBase_hkStringPtr_copyFromArray(IMemoryAllocator* allocator, const StringHandleArray& other)
+StringHandleArray& StringHandleArray::hkArrayBase_hkStringPtr_copyFromArray(hkMemoryAllocator* allocator, const StringHandleArray& other)
 {
     int32_t newSize = other.storage.size;
     int32_t oldSize = storage.size;

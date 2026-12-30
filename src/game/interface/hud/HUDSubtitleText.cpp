@@ -1386,16 +1386,16 @@ void BSTValueEventSink_BSTEventValueData_dtor_HUDSubtitleDisplayEvent(char* self
 
 // @f4 0x140ad7190
 namespace ns_HUDSubtitleDisplayData_dtor {
-struct Object {
+struct HUDSubtitleDisplayData {
     uint8_t pad0[0x8];
     uintptr_t vtable;
 };
 
-void BSFixedStringCS_dtor(Object* obj);
+void BSFixedStringCS_dtor(HUDSubtitleDisplayData* obj);
 
-void HUDSubtitleDisplayData_dtor(Object* obj)
+void HUDSubtitleDisplayData_dtor(HUDSubtitleDisplayData* obj)
 {
-    BSFixedStringCS_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
+    BSFixedStringCS_dtor(reinterpret_cast<HUDSubtitleDisplayData*>(reinterpret_cast<uintptr_t>(obj) + 8));
     BSFixedStringCS_dtor(obj);
 }
 }   // namespace ns_HUDSubtitleDisplayData_dtor
@@ -1663,13 +1663,13 @@ void MemoryManager_Deallocate(void* a, void* b, int c);
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
-struct TaskObject {
+struct HUDSubtitleDisplayData {
     int unk00;
     int unk04;
     int unk08;
 };
 
-TaskObject* HUDSubtitleDisplayData_scalar_deleting_dtor(TaskObject* self, int flags)
+HUDSubtitleDisplayData* HUDSubtitleDisplayData_scalar_deleting_dtor(HUDSubtitleDisplayData* self, int flags)
 {
     BSFixedStringCS_dtor(&self->unk08);
     BSFixedStringCS_dtor(self);

@@ -7,13 +7,13 @@
 namespace ns_NiFixedAllocator_Chunk_Init {
 extern void* NiExternalAlignedMalloc(size_t size, uint32_t alignment);
 
-struct IndexedBuffer {
+struct Chunk {
     uint8_t* data;
     uint8_t unk08;
     uint8_t count;
 };
 
-void NiFixedAllocator_Chunk_Init(IndexedBuffer* self, size_t stride, uint8_t count)
+void NiFixedAllocator_Chunk_Init(Chunk* self, size_t stride, uint8_t count)
 {
     uint8_t* data = (uint8_t*)NiExternalAlignedMalloc((size_t)count * stride, 8);
     self->unk08 = 0;
@@ -35,26 +35,26 @@ void NiFixedAllocator_Chunk_Init(IndexedBuffer* self, size_t stride, uint8_t cou
 namespace ns_NiFixedAllocator_Push_Back {
 extern "C" void* NiExternalRealloc(void* ptr, uint64_t size);
 
-struct Cls {
+struct NiFixedAllocator {
     uint8_t unk00[0x10];
-    void* data;
-    uint64_t size;
-    uint64_t capacity;
+    void* m_pkChunks;
+    uint64_t m_stNumChunks;
+    uint64_t m_stMaxNumChunks;
 };
 
-extern "C" void NiFixedAllocator_Push_Back(Cls* self, const uint64_t* item)
+extern "C" void NiFixedAllocator_Push_Back(NiFixedAllocator* self, const uint64_t* item)
 {
-    uint64_t idx = self->size;
+    uint64_t idx = self->m_stNumChunks;
     uint64_t next = idx + 1;
-    if (next > self->capacity) {
-        void* p = NiExternalRealloc(self->data, next << 4);
-        self->capacity = next;
-        self->data = p;
+    if (next > self->m_stMaxNumChunks) {
+        void* p = NiExternalRealloc(self->m_pkChunks, next << 4);
+        self->m_stMaxNumChunks = next;
+        self->m_pkChunks = p;
     }
-    uint64_t* dst = static_cast<uint64_t*>(self->data);
+    uint64_t* dst = static_cast<uint64_t*>(self->m_pkChunks);
     dst[idx * 2] = item[0];
     dst[idx * 2 + 1] = item[1];
-    ++self->size;
+    ++self->m_stNumChunks;
 }
 }   // namespace ns_NiFixedAllocator_Push_Back
 
@@ -62,20 +62,20 @@ extern "C" void NiFixedAllocator_Push_Back(Cls* self, const uint64_t* item)
 namespace ns_NiFixedAllocator_Reserve {
 extern "C" void* NiExternalRealloc(void* ptr, uint64_t size);
 
-struct NiFixedAllocator_Reserve_Struct {
-    uint64_t unk00;
+struct NiFixedAllocator {
+    uint64_t m_stBlockSize;
     uint64_t unk08;
-    void* unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    void* m_pkChunks;
+    uint64_t m_stNumChunks;
+    uint64_t m_stMaxNumChunks;
 };
 
-extern "C" void NiFixedAllocator_Reserve(NiFixedAllocator_Reserve_Struct* self, uint64_t count)
+extern "C" void NiFixedAllocator_Reserve(NiFixedAllocator* self, uint64_t count)
 {
-    if (count > self->unk20) {
-        void* result = NiExternalRealloc(self->unk10, count << 4);
-        self->unk20 = count;
-        self->unk10 = result;
+    if (count > self->m_stMaxNumChunks) {
+        void* result = NiExternalRealloc(self->m_pkChunks, count << 4);
+        self->m_stMaxNumChunks = count;
+        self->m_pkChunks = result;
     }
 }
 }   // namespace ns_NiFixedAllocator_Reserve
@@ -84,7 +84,7 @@ extern "C" void NiFixedAllocator_Reserve(NiFixedAllocator_Reserve_Struct* self, 
 namespace ns_NiFixedAllocator_DoDeallocate {
 void NiExternalAlignedFree(void* memory) throw();
 
-struct Page
+struct Chunk
 {
     char* memory;                      // 0x00
     uint8_t freeHead;                  // 0x08
@@ -98,7 +98,7 @@ struct Page
     }
 };
 
-class Pool
+class NiFixedAllocator
 {
 public:
     void NiFixedAllocator_DoDeallocate(char* block);
@@ -106,35 +106,35 @@ public:
     uint64_t blockSize;                // 0x00
     uint8_t blocksPerPage;             // 0x08
     char pad09[7];
-    Page* pages;             // 0x10
-    uint64_t pageCount;                // 0x18
+    Chunk* m_pkChunks;             // 0x10
+    uint64_t m_stNumChunks;                // 0x18
     char pad20[8];
-    Page* last;              // 0x28
-    Page* current;           // 0x30
-    Page* emptyPage;         // 0x38
+    Chunk* last;              // 0x28
+    Chunk* current;           // 0x30
+    Chunk* emptyPage;         // 0x38
 };
 
-void Pool::NiFixedAllocator_DoDeallocate(char* block)
+void NiFixedAllocator::NiFixedAllocator_DoDeallocate(char* block)
 {
     current->Release(block, blockSize);
     if (current->freeCount == blocksPerPage)
     {
-        Page* empty = emptyPage;
+        Chunk* empty = emptyPage;
         if (empty)
         {
-            Page* back = &pages[pageCount - 1];
+            Chunk* back = &m_pkChunks[m_stNumChunks - 1];
             if (back == current)
             {
                 current = empty;
             }
             else if (back != empty)
             {
-                Page tmp = *empty;
+                Chunk tmp = *empty;
                 *empty = *back;
                 *back = tmp;
             }
             NiExternalAlignedFree(back->memory);
-            --pageCount;
+            --m_stNumChunks;
             last = current;
         }
         emptyPage = current;
@@ -222,29 +222,29 @@ NiFixedAllocator::Chunk* NiFixedAllocator::VicinityFind(void* p)
 namespace ns_NiFixedAllocator_ctor {
 extern "C" void* imp_InitializeCriticalSection;
 
-struct Cls {
-    void* unk00;
-    uint8_t unk08;
+struct NiFixedAllocator {
+    void* m_stBlockSize;
+    uint8_t m_ucNumBlocks;
     uint8_t unk09[7];
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
+    void* m_pkChunks;
+    void* m_stNumChunks;
+    void* m_stMaxNumChunks;
+    void* m_pkAllocChunk;
+    void* m_pkDeallocChunk;
+    void* m_pkEmptyChunk;
 };
 
-extern "C" Cls* NiFixedAllocator_ctor(Cls* self)
+extern "C" NiFixedAllocator* NiFixedAllocator_ctor(NiFixedAllocator* self)
 {
-    self->unk00 = nullptr;
-    self->unk08 = 0;
-    self->unk10 = nullptr;
-    self->unk18 = nullptr;
-    self->unk20 = nullptr;
-    self->unk28 = nullptr;
-    self->unk30 = nullptr;
-    self->unk38 = nullptr;
-    reinterpret_cast<void(__stdcall*)(void*)>(imp_InitializeCriticalSection)(&self->unk38 + 1);
+    self->m_stBlockSize = nullptr;
+    self->m_ucNumBlocks = 0;
+    self->m_pkChunks = nullptr;
+    self->m_stNumChunks = nullptr;
+    self->m_stMaxNumChunks = nullptr;
+    self->m_pkAllocChunk = nullptr;
+    self->m_pkDeallocChunk = nullptr;
+    self->m_pkEmptyChunk = nullptr;
+    reinterpret_cast<void(__stdcall*)(void*)>(imp_InitializeCriticalSection)(&self->m_pkEmptyChunk + 1);
     return self;
 }
 }   // namespace ns_NiFixedAllocator_ctor
@@ -255,7 +255,7 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* apCr
 void NiExternalAlignedFree(void* apMemory);
 void NiExternalFree(void* apMemory);
 
-struct NiFixedChunk
+struct Chunk
 {
     void* pData;
     uint64_t uiSize;
@@ -267,7 +267,7 @@ public:
     ~NiFixedAllocator();
 
     char pad0[0x10];
-    NiFixedChunk* m_pChunks;
+    Chunk* m_pChunks;
     size_t m_uiNumChunks;
     char pad20[0x20];
     char m_kCriticalSection[0x28];
@@ -285,14 +285,14 @@ NiFixedAllocator::~NiFixedAllocator()
 
 // @f4 0x141b41690
 namespace ns_NiFixedAllocator_Allocate {
-struct CRITICAL_SECTION {
-    void* DebugInfo;
+struct BSCriticalSection {
+    void* CriticalSection_DebugInfo;
     long LockCount, RecursionCount;
-    void *OwningThread, *LockSemaphore;
-    size_t SpinCount;
+    void *OwningThread, *CriticalSection_LockSemaphore;
+    size_t CriticalSection_SpinCount;
 };
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(BSCriticalSection*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalSection*);
 
 extern void* NiExternalRealloc(void* pvMem, size_t stSizeInBytes);
 extern void* NiExternalAlignedMalloc(size_t stSizeInBytes, size_t stAlignment);
@@ -323,7 +323,7 @@ class NiFixedAllocator {
     Chunk* m_pkChunks;
     size_t m_stNumChunks, m_stMaxNumChunks;
     Chunk *m_pkAllocChunk, *m_pkDeallocChunk, *m_pkEmptyChunk;
-    CRITICAL_SECTION m_kCriticalSection;
+    BSCriticalSection m_kCriticalSection;
     void Reserve(size_t count) {
         if (count > m_stMaxNumChunks) {
             m_pkChunks = static_cast<Chunk*>(NiExternalRealloc(m_pkChunks, count * sizeof(Chunk)));
@@ -375,17 +375,17 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" void* NiFixedAllocator_VicinityFind(void* self, void* arg);
 extern "C" void NiFixedAllocator_DoDeallocate(void* self, void* arg);
 
-struct Cls {
+struct NiFixedAllocator {
     uint8_t unk00[0x30];
-    void* field30;
+    void* m_pkDeallocChunk;
     uint8_t unk38[0x8];
     uint8_t cs40[0x28];
 };
 
-extern "C" void NiFixedAllocator_Deallocate(Cls* self, void* arg)
+extern "C" void NiFixedAllocator_Deallocate(NiFixedAllocator* self, void* arg)
 {
     EnterCriticalSection(self->cs40);
-    self->field30 = NiFixedAllocator_VicinityFind(self, arg);
+    self->m_pkDeallocChunk = NiFixedAllocator_VicinityFind(self, arg);
     NiFixedAllocator_DoDeallocate(self, arg);
     LeaveCriticalSection(self->cs40);
 }
@@ -395,12 +395,12 @@ extern "C" void NiFixedAllocator_Deallocate(Cls* self, void* arg)
 namespace ns_NiSmallObjectAllocator_ctor {
 extern "C" void* imp_InitializeCriticalSection;
 
-struct Cls {
+struct NiSmallObjectAllocator {
     uint8_t unk00[0x10];
     uint8_t unk10[0x68 * 0x100];
 };
 
-extern "C" Cls* NiSmallObjectAllocator_ctor(Cls* self)
+extern "C" NiSmallObjectAllocator* NiSmallObjectAllocator_ctor(NiSmallObjectAllocator* self)
 {
     uint8_t* rbx;
     int edi = 0xff;

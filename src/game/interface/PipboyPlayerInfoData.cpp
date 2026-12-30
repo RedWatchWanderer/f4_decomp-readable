@@ -112,32 +112,32 @@ PipboyPlayerInfoData::PipboyPlayerInfoData(PipboyDataGroupArg_PipboyDataGroup_ct
 namespace ns_PipboyPlayerInfoData_DoClearData {
 // PipboyPlayerInfoData_DoClearData: passes the call on to the object held at +0x100.
 // src: reasoned (name unknown)
-struct Inner {
+struct PipboyObject {
     uint64_t unk00;  // 00
 
     void PipboyObject_Clear();
 };
 
-struct Object {
+struct PipboyPlayerInfoData {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t mLock;  // 08
+    uint64_t pSinksA_pBuffer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t pPendingRegistersA_pBuffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
+    uint64_t pPendingUnregistersA_pBuffer;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t PipboyDataMutex_CriticalSection_OwningThread;  // 70
+    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;  // 78
+    uint64_t PipboyDataMutex_CriticalSection_SpinCount;  // 80
+    uint64_t rThrottleManager;  // 88
+    uint64_t rRootValue;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
@@ -151,12 +151,12 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    Inner* inner;  // 100
+    PipboyObject* inner;  // 100
 
     void PipboyPlayerInfoData_DoClearData();
 };
 
-void Object::PipboyPlayerInfoData_DoClearData()
+void PipboyPlayerInfoData::PipboyPlayerInfoData_DoClearData()
 {
     inner->PipboyObject_Clear();
 }
@@ -776,12 +776,12 @@ void PipboyPlayerInfoData::DoClearSink()
 
 // @f4 0x140c3bd00
 namespace ns_PipboyPlayerInfoData_QDataObject {
-struct Obj {
+struct PipboyPlayerInfoData {
     char m_pad_0x0[0x100];
-    void* m_value;
+    void* rPlayerInfoObject;
 };
 
-void* PipboyPlayerInfoData_QDataObject(Obj* self) { return self->m_value; }
+void* PipboyPlayerInfoData_QDataObject(PipboyPlayerInfoData* self) { return self->rPlayerInfoObject; }
 }   // namespace ns_PipboyPlayerInfoData_QDataObject
 
 // @f4 0x140c3bd10
@@ -1463,7 +1463,7 @@ struct LocalPipboyObject
 };
 
 // PipboyPlayerInfoData, seen through its event sink base
-struct LocalPipboyPlayerInfoData
+struct PipboyPlayerInfoData
 {
     char pad00[0x30];
     LocalPipboyObject* pPlayerInfoObject;  // +0x30
@@ -1474,7 +1474,7 @@ struct LocalPipboyPlayerInfoData
 extern Key PipboyPlayerInfoData_PlayerNameKeySC;
 extern LocalTESObjectREFR* pPlayer_2;
 
-int LocalPipboyPlayerInfoData::PipboyPlayerInfoData_ProcessEvent_SPECIALMenuEvent(const void* apEvent, void* apSource)
+int PipboyPlayerInfoData::PipboyPlayerInfoData_ProcessEvent_SPECIALMenuEvent(const void* apEvent, void* apSource)
 {
     LocalPipboyObject* pObject = pPlayerInfoObject;
     LocalTESObjectREFR* pPlayer = pPlayer_2;
@@ -1512,26 +1512,26 @@ class PipboyPlayerInfoData;
 class PipboyFormList;
 
 // src: reasoned layout from this function: a form (its type byte at +0x1A)
-struct PipboyInfoForm {
+struct TESObject {
     uint8_t unk00[0x1a];
-    uint8_t formType;   // 1A
+    uint8_t cFormType;   // 1A
 };
 
 // src: reasoned layout from this function: the inventory entry BGSInventoryInterface_RequestInventoryItem finds (its form first)
-struct PipboyInfoEntry {
-    PipboyInfoForm* form;   // 00
+struct BGSInventoryItem {
+    TESObject* pObject;   // 00
 };
 
 // src: reasoned layout from this function: the event (the owner's form ID, then the item's key)
-struct PipboyInfoEvent {
-    uint32_t ownerID;    // 00
+struct Event {
+    uint32_t hOwner;    // 00
     uint8_t key[4];      // 04
 };
 
 extern uint32_t hPlayer_2;              // the player's form ID
 extern PipboyFormList* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;       // the list the entry is looked up in
-PipboyInfoEntry* BGSInventoryInterface_RequestInventoryItem(PipboyFormList* list, const void* key);    // finds the entry
-bool TESContainer_IsGold(PipboyInfoForm* form);                                 // whether the form is a special item
+BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(PipboyFormList* list, const void* key);    // finds the entry
+bool TESContainer_IsGold(TESObject* form);                                 // whether the form is a special item
 void PipboyPlayerInfoData_UpdateGoldData(PipboyPlayerInfoData* data);                           // updates for a special item
 void PipboyPlayerInfoData_FillWeaponData(PipboyPlayerInfoData* data);                           // updates for type 0x2B
 void PipboyPlayerInfoData_FillArmorData(PipboyPlayerInfoData* data);                           // updates for type 0x1D
@@ -1539,15 +1539,15 @@ void PipboyPlayerInfoData_UpdateCarryWeightData(PipboyPlayerInfoData* data);    
 
 // src: RTTI (slot 1 of PipboyPlayerInfoData's vtable for its event sink at +0xE0); the function's name is not known.
 // For the player's events, runs the update for the entry's kind, then the common update. Continues the chain (0).
-uint32_t PipboyPlayerInfoData_ProcessEvent_BGSInventoryItemEvent(void* sink, const PipboyInfoEvent* event)
+uint32_t PipboyPlayerInfoData_ProcessEvent_BGSInventoryItemEvent(void* sink, const Event* event)
 {
-    if (event->ownerID == hPlayer_2) {
-        PipboyInfoEntry* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, event->key);
+    if (event->hOwner == hPlayer_2) {
+        BGSInventoryItem* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, event->key);
         if (entry) {
-            if (TESContainer_IsGold(entry->form)) {
+            if (TESContainer_IsGold(entry->pObject)) {
                 PipboyPlayerInfoData_UpdateGoldData(reinterpret_cast<PipboyPlayerInfoData*>(reinterpret_cast<char*>(sink) - 0xe0));
             } else {
-                uint8_t type = entry->form->formType;
+                uint8_t type = entry->pObject->cFormType;
                 if (type == 0x2b) {
                     PipboyPlayerInfoData_FillWeaponData(reinterpret_cast<PipboyPlayerInfoData*>(reinterpret_cast<char*>(sink) - 0xe0));
                 } else if (type == 0x1d) {
@@ -2108,7 +2108,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -2119,7 +2119,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_091428da(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_091428da on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_091428da(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_091428da(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_091428da(items, argument);
@@ -2262,7 +2262,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -2273,7 +2273,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_b416b61a(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_b416b61a(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a(items, argument);
@@ -2449,20 +2449,20 @@ struct ItemList {
     BSTArrayBase base;
 };
 
-struct Owner {
-    uint64_t field_00;
-    uint64_t field_08;
+struct TESDataHandler {
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t field_10;
     uint64_t field_18;
-    uint64_t field_20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t field_28;
     uint64_t field_30;
-    uint64_t field_38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t field_40;
     uint64_t field_48;
     uint64_t field_50;
     uint64_t field_58;
-    uint64_t field_60;
+    uint64_t pObjectList;
     ItemList lists[1];
 };
 
@@ -2474,7 +2474,7 @@ struct Query {
 int PipboyPlayerInfoData_lambda_bb1b755a_operator_call(void* target, Item* item);
 
 // Walks one list and stops at the first matching item the target rejects.
-void TESDataHandler_ForEachFormOfType_lambda_29995e81(Owner* owner, int index, Query* query) {
+void TESDataHandler_ForEachFormOfType_lambda_29995e81(TESDataHandler* owner, int index, Query* query) {
     for (Item* item : owner->lists[index]) {
         if (item) {
             int kind = *query->wanted;

@@ -27,9 +27,9 @@ Object* Scaleform_Render_FileHeaderReader_18_ctor(Object* apThis, unsigned __int
 
 // @f4 0x14241fb40
 namespace ns_Scaleform_Render_TGA_TGAFileImageSource_ctor {
-struct Object;
+struct TGAFileImageSource;
 
-struct Object
+struct TGAFileImageSource
 {
 	char* p0;
 	char pad08[0x30];
@@ -40,9 +40,9 @@ struct Object
 };
 
 extern char Scaleform_Render_TGA_TGAFileImageSource_vftable[];
-void Scaleform_Render_FileImageSource_ctor(Object*, unsigned __int64, unsigned __int64, unsigned int);
+void Scaleform_Render_FileImageSource_ctor(TGAFileImageSource*, unsigned __int64, unsigned __int64, unsigned int);
 
-Object* Scaleform_Render_TGA_TGAFileImageSource_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+TGAFileImageSource* Scaleform_Render_TGA_TGAFileImageSource_ctor(TGAFileImageSource* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	Scaleform_Render_FileImageSource_ctor(apThis, auiArg1, auiArg2, 0);
 	apThis->p0 = Scaleform_Render_TGA_TGAFileImageSource_vftable;
@@ -56,7 +56,7 @@ Object* Scaleform_Render_TGA_TGAFileImageSource_ctor(Object* apThis, unsigned __
 // @f4 0x14241fbb0
 namespace ns_Scaleform_Render_TGA_TGAFileImageSource_dtor {
 
-struct Owner
+struct TGAFileImageSource
 {
     uint8_t unk00[0x40];
     RefCountedBlock* block;
@@ -81,9 +81,9 @@ struct Allocator
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_FileImageSource_dtor(Owner* owner);
+void Scaleform_Render_FileImageSource_dtor(TGAFileImageSource* owner);
 
-void Scaleform_Render_TGA_TGAFileImageSource_dtor(Owner* owner)
+void Scaleform_Render_TGA_TGAFileImageSource_dtor(TGAFileImageSource* owner)
 {
     RefCountedBlock* block = owner->block;
     if (block != 0)

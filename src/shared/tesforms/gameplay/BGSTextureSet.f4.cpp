@@ -399,7 +399,7 @@ struct Slot
     char pad[8];
 };
 
-struct Owner
+struct BGSTextureSet
 {
     char pad[0x88];
     Slot slots[8];    // 0x88
@@ -407,7 +407,7 @@ struct Owner
     void BGSTextureSet_SetBGSTextureFilename(int index, const char* name);
 };
 
-void Owner::BGSTextureSet_SetBGSTextureFilename(int index, const char* name)
+void BGSTextureSet::BGSTextureSet_SetBGSTextureFilename(int index, const char* name)
 {
     ScopedMemoryContext outer(0x62);
     if (index < 8)

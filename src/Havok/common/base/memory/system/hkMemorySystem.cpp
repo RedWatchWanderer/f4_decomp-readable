@@ -13,16 +13,16 @@ unsigned int* hkMemorySystem_FrameInfo_ctor(unsigned int* destination, unsigned 
 
 // @f4 0x141a7ea10
 namespace ns_hkMemorySystem_dtor {
-struct Object;
+struct hkMemorySystem;
 
-struct Object
+struct hkMemorySystem
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkMemorySystem_vftable[];
 
-void* hkMemorySystem_dtor(Object* apArg1)
+void* hkMemorySystem_dtor(hkMemorySystem* apArg1)
 {
     apArg1->m0 = hkMemorySystem_vftable;
     return hkMemorySystem_vftable;
@@ -61,12 +61,12 @@ bool hkMemorySystem_solverCanAllocSingleBlock()
 
 // @f4 0x141a7ea60
 namespace ns_hkMemorySystem_heapCanAllocTotal {
-struct Obj
+struct hkMemorySystem
 {
     bool hkMemorySystem_heapCanAllocTotal();
 };
 
-bool Obj::hkMemorySystem_heapCanAllocTotal()
+bool hkMemorySystem::hkMemorySystem_heapCanAllocTotal()
 {
     return true;
 }
@@ -81,12 +81,12 @@ void hkMemorySystem::garbageCollectShared()
 
 // @f4 0x141a7ea80
 namespace ns_hkMemorySystem_garbageCollectShared {
-struct Obj
+struct hkMemorySystem
 {
     void hkMemorySystem_garbageCollectShared();
 };
 
-void Obj::hkMemorySystem_garbageCollectShared()
+void hkMemorySystem::hkMemorySystem_garbageCollectShared()
 {
 }
 }   // namespace ns_hkMemorySystem_garbageCollectShared
@@ -199,15 +199,15 @@ int hkMemorySystem_getDebugInterface()
 
 // @f4 0x141a7eb60
 namespace ns_hkMemorySystem_getMemorySnapshot {
-struct Object;
+struct hkMemorySnapshot;
 
-struct Object
+struct hkMemorySnapshot
 {
     int m0; // +0x0
 };
 
 
-Object* hkMemorySystem_getMemorySnapshot(void* apArg1, Object* apArg2)
+hkMemorySnapshot* hkMemorySystem_getMemorySnapshot(void* apArg1, hkMemorySnapshot* apArg2)
 {
     apArg2->m0 = 1;
     return apArg2;
@@ -223,12 +223,12 @@ int hkMemorySystem_isOk()
 
 // @f4 0x141a7eb80
 namespace ns_hkMemorySystem_setHeapScrubValues {
-struct Obj
+struct hkMemorySystem
 {
     void hkMemorySystem_setHeapScrubValues();
 };
 
-void Obj::hkMemorySystem_setHeapScrubValues()
+void hkMemorySystem::hkMemorySystem_setHeapScrubValues()
 {
 }
 }   // namespace ns_hkMemorySystem_setHeapScrubValues

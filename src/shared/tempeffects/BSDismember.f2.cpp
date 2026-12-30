@@ -351,15 +351,15 @@ public:
     virtual BSGeometrySegmentData* GetSegmentData();   // 0x1d8
 };
 
-struct CutData
+struct DISMEMBERMENT_CREATION_DATA
 {
     uint8_t pad[0x80];
-    float fOffset;          // 0x80
+    float fCutOffset;          // 0x80
     uint8_t pad2[0x10];
-    unsigned int uiBone;    // 0x94
+    unsigned int uiSeg;    // 0x94
 };
 
-struct Owner
+struct NiNode
 {
     uint8_t pad[0x10];
     BSFixedString name;
@@ -367,8 +367,8 @@ struct Owner
 
 struct Functor
 {
-    CutData* pCut;            // 0x00
-    Owner** ppNameOwner;              // 0x08
+    DISMEMBERMENT_CREATION_DATA* pCut;            // 0x00
+    NiNode** ppNameOwner;              // 0x08
     float* pfBest;                      // 0x10
     float* pfTolerance;                 // 0x18
     bool* pbFound;                      // 0x20
@@ -388,8 +388,8 @@ int BSTArray_ForEach_lambda_49bfad98(Array* self, const Functor* functor)
     LocalBSSubIndexTriShape** end = self->size == 0 ? 0 : self->data + self->size;
     for (; it != end; ++it) {
         BSGeometrySegmentData* seg = (*it)->GetSegmentData();
-        Owner* o = *functor->ppNameOwner;
-        float f = BSGeometrySegmentData_FindClosestValidCutOffset(seg, functor->pCut->uiBone, &o->name, functor->pCut->fOffset);
+        NiNode* o = *functor->ppNameOwner;
+        float f = BSGeometrySegmentData_FindClosestValidCutOffset(seg, functor->pCut->uiSeg, &o->name, functor->pCut->fCutOffset);
         if (f != 3.402823466e+38F) {
             float d = f - *functor->pfBest;
             if (!((d < 0.0f ? -d : d) >= *functor->pfTolerance)) {

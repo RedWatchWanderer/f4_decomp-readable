@@ -9,38 +9,38 @@
 // @f4 0x141bdafe0
 namespace ns_NiTriBasedGeomData_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 2-byte field at +0x70.  src: reasoned name
-struct Record {
+struct NiTriBasedGeomData {
     char unknown000[0x70];
-    uint16_t value;
+    uint16_t m_usTriangles;
 
-    void NiTriBasedGeomData_LoadBinary(File* file);
+    void NiTriBasedGeomData_LoadBinary(NiStream* file);
 };
 
-void NiGeometryData_LoadBinary(Record* record, File* file);
+void NiGeometryData_LoadBinary(NiTriBasedGeomData* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiTriBasedGeomData_LoadBinary(File* file)
+void NiTriBasedGeomData::NiTriBasedGeomData_LoadBinary(NiStream* file)
 {
     NiGeometryData_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 2);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_usTriangles, 2);
 }
 }   // namespace ns_NiTriBasedGeomData_LoadBinary
 
@@ -65,7 +65,7 @@ void NiTriBasedGeomData_RegisterStreamables(void)
 // @f4 0x141bdb050
 namespace ns_NiTriBasedGeomData_SaveBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -73,31 +73,31 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 // A record with a 2-byte field at +0x70.  src: reasoned name
-struct Record {
+struct NiTriBasedGeomData {
     char unknown000[0x70];
-    uint16_t value;
+    uint16_t m_usTriangles;
 
-    void NiTriBasedGeomData_SaveBinary(File* file);
+    void NiTriBasedGeomData_SaveBinary(NiStream* file);
 };
 
-void NiGeometryData_SaveBinary(Record* record, File* file);
+void NiGeometryData_SaveBinary(NiTriBasedGeomData* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiTriBasedGeomData_SaveBinary(File* file)
+void NiTriBasedGeomData::NiTriBasedGeomData_SaveBinary(NiStream* file)
 {
     NiGeometryData_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 2);
+    NiBinaryStream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_usTriangles, 2);
 }
 }   // namespace ns_NiTriBasedGeomData_SaveBinary
 
@@ -141,43 +141,43 @@ void NiTriBasedGeomData_GetStripData(NiTriBasedGeomData*)
 
 // @f4 0x141bdb120
 namespace ns_NiTriBasedGeomData_ctor_ushort {
-struct Object;
+struct NiTriBasedGeomData;
 
-struct Object
+struct NiTriBasedGeomData
 {
 	void** pVtable;
 	char pad08[0x68];
-	unsigned short u70;
+	unsigned short m_usTriangles;
 };
 
 extern void* NiTriBasedGeomData_vftable[];
-void NiGeometryData_ctor_ushort(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned short, unsigned int);
+void NiGeometryData_ctor_ushort(NiTriBasedGeomData*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned short, unsigned int);
 
-Object* NiTriBasedGeomData_ctor_ushort(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, unsigned short auiArg6, unsigned int auiArg7, unsigned short auiArg8)
+NiTriBasedGeomData* NiTriBasedGeomData_ctor_ushort(NiTriBasedGeomData* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, unsigned short auiArg6, unsigned int auiArg7, unsigned short auiArg8)
 {
 	NiGeometryData_ctor_ushort(apThis, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5, (unsigned short)((unsigned short)auiArg6), (unsigned int)auiArg7);
 	apThis->pVtable = NiTriBasedGeomData_vftable;
-	apThis->u70 = (unsigned short)((unsigned short)auiArg8);
+	apThis->m_usTriangles = (unsigned short)((unsigned short)auiArg8);
 	return apThis;
 }
 }   // namespace ns_NiTriBasedGeomData_ctor_ushort
 
 // @f4 0x141bdb180
 namespace ns_NiTriBasedGeomData_ctor {
-struct Object
+struct NiTriBasedGeomData
 {
 	void** pVtable;
 	char pad08[0x68];
-	unsigned short u70;
+	unsigned short m_usTriangles;
 };
 extern void* NiTriBasedGeomData_vftable[];
-void NiGeometryData_ctor(Object* apThis);
+void NiGeometryData_ctor(NiTriBasedGeomData* apThis);
 
-Object* NiTriBasedGeomData_ctor(Object* apThis)
+NiTriBasedGeomData* NiTriBasedGeomData_ctor(NiTriBasedGeomData* apThis)
 {
 	NiGeometryData_ctor(apThis);
 	apThis->pVtable = NiTriBasedGeomData_vftable;
-	apThis->u70 = 0;
+	apThis->m_usTriangles = 0;
 	return apThis;
 }
 }   // namespace ns_NiTriBasedGeomData_ctor

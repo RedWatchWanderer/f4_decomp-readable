@@ -14,7 +14,7 @@
 // @f4 0x141be2b10
 namespace ns_NiBoxBV_BoxSphereTestIntersect {
 // A box with a center, three unit axes and the half extent along each axis.
-struct OrientedBox {
+struct NiBox {
     Vector3 center;   // 00
     Vector3 axes[3];  // 0C
     float extents[3]; // 30
@@ -22,7 +22,7 @@ struct OrientedBox {
 
 struct BoxShape {
     void* unk00;      // 00
-    OrientedBox box;  // 08
+    NiBox box;  // 08
 };
 
 struct Sphere {
@@ -45,9 +45,9 @@ struct Segment {
 extern Vector3 NiPoint3_ZERO;
 
 // Squared distance from a point to a box; also returns the closest point's box coordinates.
-float NiSqrDistance_Compute_NiPoint3_NiBox(const Vector3* point, const OrientedBox* box, float* boxU, float* boxV, float* boxW);
+float NiSqrDistance_Compute_NiPoint3_NiBox(const Vector3* point, const NiBox* box, float* boxU, float* boxV, float* boxW);
 // Squared distance from a segment to a box; also returns the segment parameter and the box coordinates.
-float NiSqrDistance_Compute_NiSegment_NiBox(const Segment* segment, const OrientedBox* box, float* segmentT, float* boxU, float* boxV,
+float NiSqrDistance_Compute_NiSegment_NiBox(const Segment* segment, const NiBox* box, float* segmentT, float* boxU, float* boxV,
                     float* boxW);
 
 // Tests a sphere against a box: true when the sphere's center lies inside the box, or when the sphere, moved by
@@ -62,7 +62,7 @@ bool NiBoxBV_BoxSphereTestIntersect(float fraction, BoxShape* boxShape, const Ve
     float dy = centerY - boxShape->box.center.y;
     float dz = centerZ - boxShape->box.center.z;
     // Inside when the offset from the box center projects within the half extent on every axis.
-    const OrientedBox* box = &boxShape->box;
+    const NiBox* box = &boxShape->box;
     if (fabsf(dx * box->axes[0].x + dy * box->axes[0].y + dz * box->axes[0].z) <= box->extents[0] &&
         fabsf(dx * box->axes[1].x + dy * box->axes[1].y + dz * box->axes[1].z) <= box->extents[1] &&
         fabsf(dx * box->axes[2].x + dy * box->axes[2].y + dz * box->axes[2].z) <= box->extents[2]) {
@@ -4315,13 +4315,13 @@ struct NiPoint3 {
 };
 extern const NiPoint3 NiPoint3_ZERO;
 extern float NiPoint3_Unitize(NiPoint3 *);
-struct OrientedBox {
+struct NiBoxBV {
   void *dispatch;
   NiPoint3 center, axis[3];
   NiPoint3 NiBoxBV_GetNormal(int xSide, int ySide, int zSide,
                          const NiPoint3 &direction) const;
 };
-NiPoint3 OrientedBox::NiBoxBV_GetNormal(int xSide, int ySide, int zSide,
+NiPoint3 NiBoxBV::NiBoxBV_GetNormal(int xSide, int ySide, int zSide,
                                     const NiPoint3 &direction) const {
   NiPoint3 result(NiPoint3_ZERO);
   unsigned count = 0;

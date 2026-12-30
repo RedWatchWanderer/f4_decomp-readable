@@ -256,9 +256,9 @@ namespace ns_BGSProcedureHeadtrackExecState_LoadGame {
 extern "C" void AITimeStamp_LoadGame(void*);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
-struct Src_fa90 { char pad[0xc]; uint8_t val; };
+struct BGSProcedureHeadtrackExecState { char pad[0xc]; uint8_t val; };
 
-void BGSProcedureHeadtrackExecState_LoadGame(Src_fa90* src, void* arr)
+void BGSProcedureHeadtrackExecState_LoadGame(BGSProcedureHeadtrackExecState* src, void* arr)
 {
     AITimeStamp_LoadGame((char*)src + 8);
     BGSLoadGameBuffer_LoadDataEndian(arr, (char*)src + 0xc, 1, 1);
@@ -660,11 +660,11 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 namespace ns_BGSProcedureBase_GetParam_BGSPackageDataBool_bool {
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void*, uint32_t, void*);
 
-struct Inner_100d0 { char pad[0x10]; void* f10; };
-struct Holder_100d0 { Inner_100d0* p; };
+struct BGSProcessParams { char pad[0x10]; void* f10; };
+struct BGSProcessContext { BGSProcessParams* p; };
 struct Flags_100d0 { uint8_t b0 : 1; uint8_t b1 : 1; uint8_t rest : 6; };
 
-bool BGSProcedureBase_GetParam_BGSPackageDataBool_bool(void* self, Holder_100d0* arContext, uint32_t count, bool def)
+bool BGSProcedureBase_GetParam_BGSPackageDataBool_bool(void* self, BGSProcessContext* arContext, uint32_t count, bool def)
 {
     void* p10 = arContext->p->f10;
     void* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)self + 8, count, p10);
@@ -678,7 +678,7 @@ bool BGSProcedureBase_GetParam_BGSPackageDataBool_bool(void* self, Holder_100d0*
 namespace ns_BGSProcedureBase_GetParam_BGSPackageDataFloat_float {
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void*, int, void*);
 
-struct LocalA { char pad[8]; char field8; };
+struct BGSProcedureBase { char pad[8]; char field8; };
 struct LocalB { char pad[0x10]; void* field10; };
 struct LocalC { char pad[0x10]; float field10; };
 
@@ -687,7 +687,7 @@ inline void* getField10(LocalB* b)
     return b->field10;
 }
 
-float BGSProcedureBase_GetParam_BGSPackageDataFloat_float(LocalA* self, LocalB** arContext, int auiParamIndex, float f4)
+float BGSProcedureBase_GetParam_BGSPackageDataFloat_float(BGSProcedureBase* self, LocalB** arContext, int auiParamIndex, float f4)
 {
     void* p = BGSProcedureBase_ParameterArray_GetParam_2(&self->field8, auiParamIndex, getField10(*arContext));
     return p ? ((LocalC*)p)->field10 : f4;
@@ -919,9 +919,9 @@ extern const BGSProcedureParamInfo kProcedureHeadtrackParamTypes[];
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -947,7 +947,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -1024,11 +1024,11 @@ namespace ns_BGSProcedureBase_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase *array);
 
-struct ProcedureArrayStorage {
+struct ParameterArray {
   BSTArrayHeapAllocator allocator;
   BSTArrayBase elements;
 
-  ProcedureArrayStorage() {
+  ParameterArray() {
     BSTArrayHeapAllocator_ctor(&allocator);
     BSTArrayBase_ctor(&elements);
   }
@@ -1044,7 +1044,7 @@ class BGSProcedureBase {
 public:
   BGSProcedureBase();
   virtual ~BGSProcedureBase();
-  ProcedureArrayStorage storage;
+  ParameterArray storage;
   bool enabled;
   ProcedureRuntimeState runtime;
 };
@@ -1062,9 +1062,9 @@ namespace ns_BGSProcedureHeadtrack_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1090,7 +1090,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -1140,24 +1140,24 @@ CopyState* CopyStateAndRetain(CopyState* destination, const CopyState* source)
 namespace ns_EquippedWeapon_ctor_BGSProcedureHeadtrack {
 extern "C" void BGSObjectInstance_ctor(void*);
 
-struct LocalS {
+struct EquippedWeapon {
     char pad0[0x10];
-    void* f10;
-    int f18;
+    void* pEquipSlot;
+    int EquipIndex;
     char pad1c[4];
-    void* f20;
+    void* spData;
 };
 
-LocalS* EquippedWeapon_ctor_BGSProcedureHeadtrack(LocalS* self, LocalS* src)
+EquippedWeapon* EquippedWeapon_ctor_BGSProcedureHeadtrack(EquippedWeapon* self, EquippedWeapon* src)
 {
     BGSObjectInstance_ctor(self);
-    self->f10 = src->f10;
-    self->f18 = src->f18;
-    self->f20 = src->f20;
-    void* p = src->f20;
+    self->pEquipSlot = src->pEquipSlot;
+    self->EquipIndex = src->EquipIndex;
+    self->spData = src->spData;
+    void* p = src->spData;
     if (p)
         _InterlockedIncrement((long*)((char*)p + 8));
-    self->f20 = p;
+    self->spData = p;
     return self;
 }
 }   // namespace ns_EquippedWeapon_ctor_BGSProcedureHeadtrack
@@ -1167,9 +1167,9 @@ namespace ns_BGSProcedureBase_ParameterArray_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
 extern "C" void BSTArrayBase_ctor(void*);
 
-struct LocalS { char pad[0x10]; char field10; char pad2[7]; char field18; };
+struct ParameterArray { char pad[0x10]; char field10; char pad2[7]; char field18; };
 
-LocalS* BGSProcedureBase_ParameterArray_ctor(LocalS* self)
+ParameterArray* BGSProcedureBase_ParameterArray_ctor(ParameterArray* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->field10);
@@ -1383,7 +1383,7 @@ struct RefCountVtableA {
     void (*release)(void* object);
 };
 
-struct RefCountedA {
+struct EquippedItemData {
     RefCountVtableA* vtable;
     volatile long refCount;
 };
@@ -1392,34 +1392,34 @@ struct RefCountVtableB {
     void (*release)(void* object, int mode);
 };
 
-struct RefCountedB {
+struct TBO_InstanceData {
     RefCountVtableB* vtable;
     volatile long refCount;
 };
 
 // The owning object keeps two independently reference counted members.
-class Owner {
+class EquippedItem {
 public:
-    void* field0;
-    RefCountedB* field8;
-    void* field10;
+    void* Item_pObject;
+    TBO_InstanceData* Item_spInstanceData;
+    void* pEquipSlot;
     void* field18;
-    RefCountedA* field20;
+    EquippedItemData* spData;
 
     void EquippedItem_dtor();
 };
 
 extern "C" long _InterlockedDecrement(volatile long* value);
 
-void Owner::EquippedItem_dtor() {
-    RefCountedA* first = field20;
+void EquippedItem::EquippedItem_dtor() {
+    EquippedItemData* first = spData;
     if (first) {
         long remaining = _InterlockedDecrement(&first->refCount);
         if (!remaining)
             first->vtable->release(first);
     }
 
-    RefCountedB* second = field8;
+    TBO_InstanceData* second = Item_spInstanceData;
     if (second) {
         long remaining = _InterlockedDecrement(&second->refCount);
         if (!remaining)
@@ -1430,11 +1430,11 @@ void Owner::EquippedItem_dtor() {
 
 // @f4 0x140010e20
 namespace ns_BGSProcedureBase_ParameterArray_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct ParameterArray : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(ParameterArray* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void BGSProcedureBase_ParameterArray_dtor(Arr* self)
+void BGSProcedureBase_ParameterArray_dtor(ParameterArray* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -1990,42 +1990,42 @@ namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_Add {
 
 
 
-struct Item {
-    void* p0;
-    void* p1;
-    uint64_t f10;
-    uint32_t f18;
+struct EquippedItem {
+    void* Item_pObject;
+    void* Item_spInstanceData;
+    uint64_t pEquipSlot;
+    uint32_t EquipIndex;
     uint32_t pad;
-    void* p20;
+    void* spData;
 };
 
 struct Outer {
     void* f0;
-    Item* data;
+    EquippedItem* data;
     uint32_t capacity;
     uint32_t pad14;
     BSTArrayBase base;
 };
 
-void BGSObjectInstance_ctor(Item*, Item*) throw();
+void BGSObjectInstance_ctor(EquippedItem*, EquippedItem*) throw();
 
-uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Outer* self, Item* src)
+uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Outer* self, EquippedItem* src)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)self);
     uint32_t idx = self->base.AddUninitialized(functor, self->capacity, 0x28);
     functor.IAllocatorFunctor::IAllocatorFunctor();
     if (idx != 0xffffffff) {
-        Item* dst = self->data + idx;
+        EquippedItem* dst = self->data + idx;
         if (dst) {
             BGSObjectInstance_ctor(dst, src);
-            dst->f10 = src->f10;
-            dst->f18 = src->f18;
-            void* p = src->p20;
-            dst->p20 = p;
-            p = src->p20;
+            dst->pEquipSlot = src->pEquipSlot;
+            dst->EquipIndex = src->EquipIndex;
+            void* p = src->spData;
+            dst->spData = p;
+            p = src->spData;
             if (p)
                 _InterlockedIncrement((long*)((char*)p + 8));
-            dst->p20 = p;
+            dst->spData = p;
         }
     }
     return idx;
@@ -2037,42 +2037,42 @@ namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add {
 
 
 
-struct Item {
-    void* p0;
-    void* p1;
-    uint64_t f10;
-    uint32_t f18;
+struct EquippedWeapon {
+    void* Item_pObject;
+    void* Item_spInstanceData;
+    uint64_t pEquipSlot;
+    uint32_t EquipIndex;
     uint32_t pad;
-    void* p20;
+    void* spData;
 };
 
 struct Outer {
     void* f0;
-    Item* data;
+    EquippedWeapon* data;
     uint32_t capacity;
     uint32_t pad14;
     BSTArrayBase base;
 };
 
-void BGSObjectInstance_ctor(Item*, Item*) throw();
+void BGSObjectInstance_ctor(EquippedWeapon*, EquippedWeapon*) throw();
 
-uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Outer* self, Item* src)
+uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Outer* self, EquippedWeapon* src)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)self);
     uint32_t idx = self->base.AddUninitialized(functor, self->capacity, 0x28);
     functor.IAllocatorFunctor::IAllocatorFunctor();
     if (idx != 0xffffffff) {
-        Item* dst = self->data + idx;
+        EquippedWeapon* dst = self->data + idx;
         if (dst) {
             BGSObjectInstance_ctor(dst, src);
-            dst->f10 = src->f10;
-            dst->f18 = src->f18;
-            void* p = src->p20;
-            dst->p20 = p;
-            p = src->p20;
+            dst->pEquipSlot = src->pEquipSlot;
+            dst->EquipIndex = src->EquipIndex;
+            void* p = src->spData;
+            dst->spData = p;
+            p = src->spData;
             if (p)
                 _InterlockedIncrement((long*)((char*)p + 8));
-            dst->p20 = p;
+            dst->spData = p;
         }
     }
     return idx;
@@ -2294,18 +2294,18 @@ struct HeapArrayStorage
 void BSTArrayHeapAllocator_ctor(HeapArrayStorage* storage) throw();
 void BSTArrayBase_ctor(uint32_t* count) throw();
 
-struct ConditionArray
+struct ParameterArray
 {
-    HeapArrayStorage storage;
-    uint32_t count;
+    HeapArrayStorage ParametersA;
+    uint32_t ParametersA_iSize;
     uint32_t flags;
-    bool active;
+    bool bPointerMode;
 
-    __forceinline ConditionArray() throw()
+    __forceinline ParameterArray() throw()
     {
-        BSTArrayHeapAllocator_ctor(&storage);
-        BSTArrayBase_ctor(&count);
-        active = false;
+        BSTArrayHeapAllocator_ctor(&ParametersA);
+        BSTArrayBase_ctor(&ParametersA_iSize);
+        bPointerMode = false;
     }
 };
 
@@ -2316,7 +2316,7 @@ extern ProcedureVTable BGSProcedureHeadtrack_vftable;
 struct BGSProcedureBase
 {
     ProcedureVTable* vtable;
-    ConditionArray conditions;
+    ParameterArray conditions;
 
     __forceinline BGSProcedureBase() throw() : vtable(&BGSProcedureBase_vftable) {}
 };
@@ -2591,17 +2591,17 @@ bool BGSProcedureBase_GetContinueWhenDone()
 // @f4 0x140011b60
 namespace ns_Actor_GetCurrentAIProcess {
 // Object with a pointer member at offset 0x300.
-struct Owner {
+struct Actor {
     uint8_t unk000[0x300];
-    void* unk300;
+    void* pCurrentProcess;
 
     void* Actor_GetCurrentAIProcess();
 };
 
 // Returns the pointer stored at offset 0x300.
-void* Owner::Actor_GetCurrentAIProcess()
+void* Actor::Actor_GetCurrentAIProcess()
 {
-    return unk300;
+    return pCurrentProcess;
 }
 }   // namespace ns_Actor_GetCurrentAIProcess
 
@@ -2731,18 +2731,18 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
 
 // @f4 0x140011c50
 namespace ns_BGSProcedureBase_GetFlagOverrides {
-struct UnkObject {
+struct BGSProcedureBase {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Parameters_ParametersA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    void* unk30;
+    void* pFlagOverrides;
 };
 
-void* BGSProcedureBase_GetFlagOverrides(UnkObject* self) {
-    return self->unk30;
+void* BGSProcedureBase_GetFlagOverrides(BGSProcedureBase* self) {
+    return self->pFlagOverrides;
 }
 }   // namespace ns_BGSProcedureBase_GetFlagOverrides
 
@@ -2866,15 +2866,15 @@ bool BGSProcedureBase_GetSandbox()
 
 // @f4 0x140011d30
 namespace ns_BGSProcedureBase_GetSuccessCompletesPackage {
-struct BGSProcedureBase_GetSuccessCompletesPackage_Object {
+struct BGSProcedureBase {
     uint8_t base[0x28];
-    uint32_t flags;
+    uint32_t uiFlags;
 };
 
 // Returns the lowest flag bit of the object.
-uint32_t BGSProcedureBase_GetSuccessCompletesPackage(BGSProcedureBase_GetSuccessCompletesPackage_Object* object)
+uint32_t BGSProcedureBase_GetSuccessCompletesPackage(BGSProcedureBase* object)
 {
-    return object->flags & 1;
+    return object->uiFlags & 1;
 }
 }   // namespace ns_BGSProcedureBase_GetSuccessCompletesPackage
 
@@ -3196,13 +3196,13 @@ unsigned int BGSPackageDataBool_QData(const Flags* apThis)
 
 // @f4 0x140012010
 namespace ns_BGSProcessContext_QExecState {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+struct BGSProcessContext {
+    uint64_t rParams;
+    void* rExecState;
 };
 
-void* BGSProcessContext_QExecState(UnkObject* self) {
-    return self->unk08;
+void* BGSProcessContext_QExecState(BGSProcessContext* self) {
+    return self->rExecState;
 }
 }   // namespace ns_BGSProcessContext_QExecState
 

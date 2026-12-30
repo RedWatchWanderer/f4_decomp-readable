@@ -67,53 +67,53 @@ bool CombatDefs_lambda_4b841932_operator_call(void* context, Entry** item)
 
 // @f4 0x1408aaa50
 namespace ns_CombatRange_SaveGame {
-struct ByteBuffer {
+struct BGSSaveGameBuffer {
     void* vtable;
-    char* data;
-    uint32_t size;
-    uint32_t position;
+    char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-struct FloatPair {
-    float x;
-    float y;
+struct CombatRange {
+    float fMinRange;
+    float fMaxRange;
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer* buffer, uint32_t newSize);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
 
-void CombatRange_SaveGame(FloatPair* pair, ByteBuffer* buffer)
+void CombatRange_SaveGame(CombatRange* pair, BGSSaveGameBuffer* buffer)
 {
-    uint32_t newPosition = buffer->position + 4;
-    float x = pair->x;
-    if (newPosition > buffer->size)
+    uint32_t newPosition = buffer->iBufferPosition + 4;
+    float x = pair->fMinRange;
+    if (newPosition > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    *reinterpret_cast<float*>(buffer->data + buffer->position) = x;
-    buffer->position = newPosition;
+    *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = x;
+    buffer->iBufferPosition = newPosition;
 
     newPosition += 4;
-    float y = pair->y;
-    if (newPosition > buffer->size)
+    float y = pair->fMaxRange;
+    if (newPosition > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    *reinterpret_cast<float*>(buffer->data + buffer->position) = y;
-    buffer->position = newPosition;
+    *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = y;
+    buffer->iBufferPosition = newPosition;
 }
 }   // namespace ns_CombatRange_SaveGame
 
 // @f4 0x1408aaae0
 namespace ns_CombatRange_LoadGame {
 // src: reasoned name. Two 32-bit values written out together.
-struct TwoWords {
-    uint32_t first;   // 00
-    uint32_t second;  // 04
+struct CombatRange {
+    uint32_t fMinRange;   // 00
+    uint32_t fMaxRange;  // 04
 };
 
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t count);  // writes the data
 
 // src: reasoned name (one instance of a save template). Writes both 4-byte values to the stream.
-void CombatRange_LoadGame(TwoWords* values, void* stream)
+void CombatRange_LoadGame(CombatRange* values, void* stream)
 {
-    BGSLoadGameBuffer_LoadDataEndian(stream, &values->first, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &values->second, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &values->fMinRange, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &values->fMaxRange, 4, 4);
 }
 }   // namespace ns_CombatRange_LoadGame
 
@@ -281,23 +281,23 @@ uint32_t CombatFlagsT_int_QFlags(const FieldHolder_u32_0* holder)
 namespace ns_CombatFlagsT_char_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
-struct Buffer {
+struct BGSSaveGameBuffer {
     uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t unk14;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void CombatFlagsT_char_SaveGame(uint8_t* value, Buffer* self)
+extern "C" void CombatFlagsT_char_SaveGame(uint8_t* value, BGSSaveGameBuffer* self)
 {
-    uint32_t index = self->unk14;
+    uint32_t index = self->iBufferPosition;
     uint8_t byte = *value;
     ++index;
-    if (index > self->capacity) {
+    if (index > self->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(self, index);
     }
-    self->data[self->unk14] = byte;
-    self->unk14 = index;
+    self->Buffer[self->iBufferPosition] = byte;
+    self->iBufferPosition = index;
 }
 }   // namespace ns_CombatFlagsT_char_SaveGame
 
@@ -305,24 +305,24 @@ extern "C" void CombatFlagsT_char_SaveGame(uint8_t* value, Buffer* self)
 namespace ns_CombatFlagsT_short_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 
-struct Buffer {
+struct BGSSaveGameBuffer {
     uint64_t unk00;
-    uint8_t* data;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void CombatFlagsT_short_SaveGame(uint16_t* value, Buffer* self)
+extern "C" void CombatFlagsT_short_SaveGame(uint16_t* value, BGSSaveGameBuffer* self)
 {
-    uint32_t newSize = self->unk14 + 2;
+    uint32_t newSize = self->iBufferPosition + 2;
     uint16_t v = *value;
-    if (newSize > self->unk10) {
+    if (newSize > self->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(self, newSize);
     }
-    uint32_t pos = self->unk14;
-    uint8_t* data = self->data;
+    uint32_t pos = self->iBufferPosition;
+    uint8_t* data = self->Buffer;
     *reinterpret_cast<uint16_t*>(data + pos) = v;
-    self->unk14 = newSize;
+    self->iBufferPosition = newSize;
 }
 }   // namespace ns_CombatFlagsT_short_SaveGame
 
@@ -330,24 +330,24 @@ extern "C" void CombatFlagsT_short_SaveGame(uint16_t* value, Buffer* self)
 namespace ns_CombatFlagsT_int_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
 
-struct Buffer {
+struct BGSSaveGameBuffer {
     uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void CombatFlagsT_int_SaveGame(uint32_t* value, Buffer* buffer)
+extern "C" void CombatFlagsT_int_SaveGame(uint32_t* value, BGSSaveGameBuffer* buffer)
 {
-    uint32_t newSize = buffer->size + 4;
+    uint32_t newSize = buffer->iBufferPosition + 4;
     uint32_t val = *value;
-    if (newSize > buffer->capacity) {
+    if (newSize > buffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
     }
-    uint32_t size = buffer->size;
-    uint8_t* data = buffer->data;
+    uint32_t size = buffer->iBufferPosition;
+    uint8_t* data = buffer->Buffer;
     *reinterpret_cast<uint32_t*>(data + size) = val;
-    buffer->size = newSize;
+    buffer->iBufferPosition = newSize;
 }
 }   // namespace ns_CombatFlagsT_int_SaveGame
 

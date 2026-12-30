@@ -94,20 +94,20 @@ extern "C" uint8_t BSTScatterTableKernel_deadbeef_hkbCharacter[];
 extern "C" uint32_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
-struct Cls {
+struct BGSFootIkRaycastInterfaceDB {
     void* vtable;
     uint8_t unk08[0x14];
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    void* unk28;
+    uint32_t CharacterCastM_uiSize;
+    uint32_t CharacterCastM_uiFree;
+    uint32_t CharacterCastM_uiLastFree;
+    void* CharacterCastM_pTerminator;
     uint8_t unk30[8];
-    void* unk38;
+    void* CharacterCastM_pTable;
     uint8_t unk40[0x10];
     uint8_t unk50[0x10];
 };
 
-extern "C" Cls* BGSFootIkRaycastInterfaceDB_ctor(Cls* self)
+extern "C" BGSFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB_ctor(BGSFootIkRaycastInterfaceDB* self)
 {
     self->vtable = BSIFootIkRaycastInterfaceDB_vftable;
     void* p = &self->unk08;
@@ -127,18 +127,18 @@ extern "C" Cls* BGSFootIkRaycastInterfaceDB_ctor(Cls* self)
         }
         ebx += ebx;
     } while (ebx < 0x32);
-    self->unk1c = ebx;
-    self->unk20 = ebx;
-    self->unk28 = BSTScatterTableKernel_deadbeef_hkbCharacter;
-    self->unk24 = ebx;
+    self->CharacterCastM_uiSize = ebx;
+    self->CharacterCastM_uiFree = ebx;
+    self->CharacterCastM_pTerminator = BSTScatterTableKernel_deadbeef_hkbCharacter;
+    self->CharacterCastM_uiLastFree = ebx;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     uint64_t size = static_cast<uint64_t>(ebx) * 3 * 8;
     void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    self->unk38 = mem;
+    self->CharacterCastM_pTable = mem;
     if (mem != nullptr) {
-        uint32_t count = self->unk1c;
+        uint32_t count = self->CharacterCastM_uiSize;
         if (count != 0) {
             uint8_t* q = reinterpret_cast<uint8_t*>(mem) + 0x10;
             do {
@@ -208,7 +208,7 @@ struct Provider
 
 };
 
-struct Request
+struct TESObjectREFR
 {
     Provider& GetProvider() throw()
     {
@@ -221,10 +221,10 @@ struct TargetList;
 struct VisitContext
 {
     TargetList* targets;
-    Request* request;
+    TESObjectREFR* request;
 };
 
-struct TargetOwner
+struct BGSFootIkRaycastInterfaceDB
 {
     TargetList* Targets() throw()
     {
@@ -232,14 +232,14 @@ struct TargetOwner
         return reinterpret_cast<TargetList*>(reinterpret_cast<char*>(this) + targetsOffset);
     }
 
-    void BGSFootIkRaycastInterfaceDB_RegisterFootIKData(Request* request);
+    void BGSFootIkRaycastInterfaceDB_RegisterFootIKData(TESObjectREFR* request);
 };
 
 extern RecursiveLock CachedCharacterMapLockS;
 void BSSpinLock_Lock(RecursiveLock* lock, uint32_t spinCount) throw();
 void BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(RefCounted* object, VisitContext* const& context) throw();
 
-void TargetOwner::BGSFootIkRaycastInterfaceDB_RegisterFootIKData(Request* request)
+void BGSFootIkRaycastInterfaceDB::BGSFootIkRaycastInterfaceDB_RegisterFootIKData(TESObjectREFR* request)
 {
     BSSpinLock_Lock(&CachedCharacterMapLockS, 0);
     Provider& provider = request->GetProvider();
@@ -337,18 +337,18 @@ extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraph
 extern "C" uint32_t CachedCharacterMapLockS;
 extern "C" volatile long CachedCharacterMapLockS_uiLockCount;
 
-struct Cls {
+struct BGSFootIkRaycastInterfaceDB {
     uint8_t unk00[0x10];
     uint8_t unk10[0x30];
     uint8_t unk40[0x08];
 };
 
-struct VtblHolder {
+struct TESObjectREFR {
     uint8_t unk00[0x48];
     void* vtbl;
 };
 
-extern "C" void BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar(Cls* self, VtblHolder* holder)
+extern "C" void BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar(BGSFootIkRaycastInterfaceDB* self, TESObjectREFR* holder)
 {
     BSSpinLock_Lock(&CachedCharacterMapLockS, 0);
 
@@ -399,19 +399,19 @@ struct Entry
     uint8_t pad20[8];
 };
 
-struct Owner
+struct BGSFootIkRaycastInterfaceDB
 {
     uint8_t pad00[0x40];
-    Entry* data;  // 0x40
-    uint32_t pad48;
+    Entry* CachedRaycastA_pBuffer;  // 0x40
+    uint32_t CachedRaycastA_iAllocSize;
     uint32_t pad4c;
-    uint32_t size;          // 0x50
+    uint32_t CachedRaycastA_iSize;          // 0x50
 
-    Entry* begin() { return size == 0 ? 0 : data; }
-    Entry* end() { return size == 0 ? 0 : data + size; }
+    Entry* begin() { return CachedRaycastA_iSize == 0 ? 0 : CachedRaycastA_pBuffer; }
+    Entry* end() { return CachedRaycastA_iSize == 0 ? 0 : CachedRaycastA_pBuffer + CachedRaycastA_iSize; }
 };
 
-void BGSFootIkRaycastInterfaceDB_ResetFootIKCastResults(Owner* self)
+void BGSFootIkRaycastInterfaceDB_ResetFootIKCastResults(BGSFootIkRaycastInterfaceDB* self)
 {
     Entry* it = self->begin();
     Entry* last = self->end();
@@ -1022,26 +1022,26 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGrap
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor
+struct BSAnimationGraphManager
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
+    void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
+    uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor(Owner_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor(BSAnimationGraphManager* owner, void** visitor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_ExtractFootIKGraphVarFunctor guard(&owner->lock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
+    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
+        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -1085,26 +1085,26 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphV
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor
+struct BSAnimationGraphManager
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
+    void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
+    uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor(Owner_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor(BSAnimationGraphManager* owner, void** visitor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_QueryFootIKGraphVarFunctor guard(&owner->lock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
+    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
+        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -1148,26 +1148,26 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDat
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor
+struct BSAnimationGraphManager
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
+    void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
+    uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(Owner_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(BSAnimationGraphManager* owner, void** visitor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor guard(&owner->lock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
+    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
+        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -1211,26 +1211,26 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKData
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor
+struct BSAnimationGraphManager
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
+    void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
+    uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor(Owner_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor(BSAnimationGraphManager* owner, void** visitor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_ReleaseFootIKDataFunctor guard(&owner->lock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
+    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
+        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -1695,14 +1695,14 @@ void BSTScatterTableBase_dtor_hkbCharacter(ScatterTable* table)
 
 // @f4 0x140809810
 namespace ns_BGSFootIkRaycastInterfaceDB_dtor {
-struct Object;
+struct BGSFootIkRaycastInterfaceDB;
 
 struct Member18_Object
 {
 	char data[0x28];
 };
 
-struct Object
+struct BGSFootIkRaycastInterfaceDB
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -1715,7 +1715,7 @@ extern void* BSIFootIkRaycastInterfaceDB_vftable[];
 void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor(void*);
 void BSTScatterTableBase_dtor_hkbCharacter(void*);
 
-void BGSFootIkRaycastInterfaceDB_dtor(Object* apThis)
+void BGSFootIkRaycastInterfaceDB_dtor(BGSFootIkRaycastInterfaceDB* apThis)
 {
 	BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor(&apThis->k40);
 	BSTScatterTableBase_dtor_hkbCharacter(&apThis->k18);
@@ -2988,9 +2988,9 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_hkbCharacter(OwnedObject* object
 
 // @f4 0x14080a060
 namespace ns_BGSFootIkRaycastInterfaceDB_scalar_deleting_dtor {
-struct Object;
+struct BGSFootIkRaycastInterfaceDB;
 
-struct Object
+struct BGSFootIkRaycastInterfaceDB
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -3008,7 +3008,7 @@ void* BSTScatterTableBase_dtor_hkbCharacter(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSFootIkRaycastInterfaceDB_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSFootIkRaycastInterfaceDB_scalar_deleting_dtor(BGSFootIkRaycastInterfaceDB* apArg1, int apArg2)
 {
     BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor(&apArg1->m40, apArg2);
     BSTScatterTableBase_dtor_hkbCharacter(&apArg1->m18);
@@ -3493,12 +3493,12 @@ void BSTSingletonSDMBase_KillSDM_BGSFootIkRaycastInterfaceDB()
 namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbCharacter {
 class hkbCharacter;
 
-struct CharacterMapKernel
+struct hkbCharacter
 {
     static void BSTScatterTableKernel_NoOpFunctor_hkbCharacter(const hkbCharacter* const& __formal, const void* __formal2);
 };
 
-void CharacterMapKernel::BSTScatterTableKernel_NoOpFunctor_hkbCharacter(const hkbCharacter* const&, const void*)
+void hkbCharacter::BSTScatterTableKernel_NoOpFunctor_hkbCharacter(const hkbCharacter* const&, const void*)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbCharacter
@@ -3515,18 +3515,18 @@ void* BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_QBuffer()
 
 // @f4 0x14080a720
 namespace ns_BShkbAnimationGraph_QFootIKEnabled {
-struct Object;
+struct BShkbAnimationGraph;
 
-struct Object
+struct BShkbAnimationGraph
 {
     uint8_t pad0[0x3c9];
-    unsigned char m3c9; // +0x3c9
+    unsigned char bFootIKEnabled; // +0x3c9
 };
 
 
-int BShkbAnimationGraph_QFootIKEnabled(Object* apArg1)
+int BShkbAnimationGraph_QFootIKEnabled(BShkbAnimationGraph* apArg1)
 {
-    return apArg1->m3c9;
+    return apArg1->bFootIKEnabled;
 }
 }   // namespace ns_BShkbAnimationGraph_QFootIKEnabled
 
@@ -3543,15 +3543,15 @@ bool TESRace_QFootIKUseWorldRaycasts(UnkObject* obj)
 
 // @f4 0x14080a740
 namespace ns_CachedRaycastData_QFree {
-struct Obj
+struct CachedRaycastData
 {
     char pad[29];
-    unsigned char f;
+    unsigned char bFree;
 };
 
-unsigned char CachedRaycastData_QFree(Obj* p)
+unsigned char CachedRaycastData_QFree(CachedRaycastData* p)
 {
-    return p->f;
+    return p->bFree;
 }
 }   // namespace ns_CachedRaycastData_QFree
 
@@ -4139,7 +4139,7 @@ public:
 };
 
 // src: PC_PDB_2019 (hknpCollisionResult::BodyInfo)
-struct hknpCollisionResultBodyInfo
+struct BodyInfo
 {
     hknpBodyId m_bodyId;
     char m_pad[0x14];
@@ -4149,8 +4149,8 @@ struct hknpCollisionResultBodyInfo
 struct hknpCollisionResult
 {
     char m_pad[0x28];
-    hknpCollisionResultBodyInfo m_queryBodyInfo;    // 0x28
-    hknpCollisionResultBodyInfo m_hitBodyInfo;      // 0x40
+    BodyInfo m_queryBodyInfo;    // 0x28
+    BodyInfo m_hitBodyInfo;      // 0x40
 };
 
 // src: PC_PDB_2019 (hknpClosestHitCollector, reduced)

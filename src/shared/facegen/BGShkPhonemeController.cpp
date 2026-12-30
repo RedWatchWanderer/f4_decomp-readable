@@ -71,10 +71,10 @@ bool BGShkPhonemeController_lambda_4b841932_operator_call(void* unused, Record**
 namespace ns_BGShkPhonemeController_Init {
 // The phoneme source data passed in by the caller.  src: layout derived from the
 // field offsets used by this function.
-struct PhonemeSetupData {
-    void*    field_0;   // 0x00
-    void*    field_8;   // 0x08
-    uint32_t field_10;  // 0x10
+struct ConstructionInfo {
+    void*    rName;   // 0x00
+    void*    pRoot;   // 0x08
+    uint32_t uiSource;  // 0x10
     uint32_t field_14;  // 0x14
     uint32_t field_18;  // 0x18
     uint32_t field_1C;  // 0x1C
@@ -109,10 +109,10 @@ struct BGShkPhonemeController {
 
 extern "C" uint16_t BSFaceGenUtils_GetFaceGenMorphFromText(void* arg);
 
-bool BGShkPhonemeController_Init(BGShkPhonemeController* pThis, PhonemeSetupData* pData)
+bool BGShkPhonemeController_Init(BGShkPhonemeController* pThis, ConstructionInfo* pData)
 {
-    pThis->uiSource = pData->field_10;
-    pThis->vtable->slot3(pThis, (char*)pData + 0x54, pData->field_8);
+    pThis->uiSource = pData->uiSource;
+    pThis->vtable->slot3(pThis, (char*)pData + 0x54, pData->pRoot);
     if (pData->field_34) {
         pThis->nTarget = BSFaceGenUtils_GetFaceGenMorphFromText(&pData->field_34);
         return true;
@@ -516,33 +516,33 @@ Entry* Entry::BSTScatterTableEntry_ctor_BShkNonTransformController(void* value, 
 
 // @f4 0x140667000
 namespace ns_BGShkPhonemeController_ctor {
-struct Object;
+struct BGShkPhonemeController;
 
-struct Member18_Object
+struct BSFixedString
 {
 	char data[0xa];
 };
 
-struct Object
+struct BGShkPhonemeController
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int uiSource;
 	char pad0c[0x4];
-	unsigned __int64 u10;
-	Member18_Object k18;
-	unsigned short u22;
+	unsigned __int64 spTarget;
+	BSFixedString TargetName;
+	unsigned short iTargetState;
 };
 
 extern void* BGShkPhonemeController_vftable[];
 void BSFixedString_ctor(void*);
 
-Object* BGShkPhonemeController_ctor(Object* apThis)
+BGShkPhonemeController* BGShkPhonemeController_ctor(BGShkPhonemeController* apThis)
 {
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->uiSource = 0;
+	apThis->spTarget = 0;
 	apThis->pVtable = BGShkPhonemeController_vftable;
-	BSFixedString_ctor(&apThis->k18);
-	apThis->u22 = 6;
+	BSFixedString_ctor(&apThis->TargetName);
+	apThis->iTargetState = 6;
 	return apThis;
 }
 }   // namespace ns_BGShkPhonemeController_ctor
@@ -823,19 +823,19 @@ extern "C" void BSFixedString_dtor(void* string);
 extern "C" char BShkNonTransformController_vftable[];  // ??_7BShkNonTransformController@@6B@
 
 // One reference-counted object held by the controller.  src: reasoned name
-class RefCounted {
+class NiRefObject {
 public:
     virtual void Slot0();
     virtual void Release();  // vtable slot 1
 
-    long m_count;  // +0x08
+    long m_uiRefCount;  // +0x08
 };
 
 // The controller: a reference-counted object and an interned name.  src: RTTI
 struct BGShkPhonemeController {
     void** m_vtable;    // +0x00
     uint8_t m_pad08[8];
-    RefCounted* m_ref;  // +0x10
+    NiRefObject* m_ref;  // +0x10
     void* m_name;       // +0x18
 };
 
@@ -846,8 +846,8 @@ void* DestroyPhonemeController(BGShkPhonemeController* self, unsigned int flags)
     BSFixedString_dtor(&self->m_name);
     self->m_vtable = reinterpret_cast<void**>(BShkNonTransformController_vftable);
 
-    RefCounted* ref = self->m_ref;
-    if (ref != NULL && _InterlockedDecrement(&ref->m_count) == 0)
+    NiRefObject* ref = self->m_ref;
+    if (ref != NULL && _InterlockedDecrement(&ref->m_uiRefCount) == 0)
         ref->Release();
 
     if (flags & 1) {
@@ -873,18 +873,18 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct BShkFloatController
 {
 	void** pVtable;
 	char pad08[0x8];
-	NiRefObject* p10;
+	NiRefObject* spTarget;
 };
 extern void* BShkNonTransformController_vftable[];
 
-Object* BShkFloatController_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BShkFloatController* BShkFloatController_scalar_deleting_dtor(BShkFloatController* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = BShkNonTransformController_vftable;
-	if (NiRefObject* p10 = apThis->p10)
+	if (NiRefObject* p10 = apThis->spTarget)
 	{
 		if (_InterlockedDecrement(&p10->m_uiRefCount) == 0)
 			p10->DeleteThis();
@@ -912,18 +912,18 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct BShkNonTransformController
 {
 	void** pVtable;
 	char pad08[0x8];
-	NiRefObject* p10;
+	NiRefObject* spTarget;
 };
 extern void* BShkNonTransformController_vftable[];
 
-Object* BShkNonTransformController_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BShkNonTransformController* BShkNonTransformController_scalar_deleting_dtor(BShkNonTransformController* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = BShkNonTransformController_vftable;
-	if (NiRefObject* p10 = apThis->p10)
+	if (NiRefObject* p10 = apThis->spTarget)
 	{
 		if (_InterlockedDecrement(&p10->m_uiRefCount) == 0)
 			p10->DeleteThis();
@@ -1046,23 +1046,23 @@ void TESObjectREFR::BSTScatterTableKernel_DestructEntry_BShkNonTransformControll
 
 // @f4 0x140667710
 namespace ns_BShkNonTransformController_FindTarget_ConstructionInfo {
-struct Arg1;
-class Object;
+struct ConstructionInfo;
+class BShkNonTransformController;
 
 struct Member54_Arg1
 {
 	char data[0x8];
 };
 
-struct Arg1
+struct ConstructionInfo
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pRoot;
 	char pad10[0x44];
 	Member54_Arg1 k54;
 };
 
-class Object
+class BShkNonTransformController
 {
 
 public:
@@ -1072,9 +1072,9 @@ public:
 	virtual void V3(void*, unsigned __int64);
 };
 
-void BShkNonTransformController_FindTarget(Object* apThis, Arg1* apArg1)
+void BShkNonTransformController_FindTarget(BShkNonTransformController* apThis, ConstructionInfo* apArg1)
 {
-	apThis->V3(&apArg1->k54, apArg1->u8);
+	apThis->V3(&apArg1->k54, apArg1->pRoot);
 }
 }   // namespace ns_BShkNonTransformController_FindTarget_ConstructionInfo
 

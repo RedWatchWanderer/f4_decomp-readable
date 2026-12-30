@@ -92,7 +92,7 @@ void InitDebris()
 
 // @f4 0x14025f660
 namespace ns_NVFlex_LoadDebris {
-struct MatrixRow {
+struct NiPoint4 {
   float x, y, z, w;
   void Set(float a, float b, float c, float d) {
     x = a;
@@ -100,13 +100,13 @@ struct MatrixRow {
     z = c;
     w = d;
   }
-  MatrixRow &operator=(const MatrixRow &other) {
+  NiPoint4 &operator=(const NiPoint4 &other) {
     Set(other.x, other.y, other.z, other.w);
     return *this;
   }
 };
 struct NiMatrix3 {
-  MatrixRow rows[3];
+  NiPoint4 rows[3];
 };
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 class NiAVObject {

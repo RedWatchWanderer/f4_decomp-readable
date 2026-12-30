@@ -157,35 +157,35 @@ extern "C" void TESPatrolPackageData_LoadGame(void* self, void* arg)
 // @f4 0x140723ac0
 namespace ns_PatrolRefData_ctor_PackageDataPatrol {
 // src: reasoned name
-struct Member {
+struct PackageEventAction {
     char unknown000[1];
 };
 
 // A count, then a member at +0x8.  src: reasoned name
-struct Holder {
-    uint32_t count;
+struct PatrolRefData {
+    uint32_t fTimeAtRef;
     char unknown004[0x4];
-    Member member;
+    PackageEventAction OnPatrol;
 
-    Holder* PatrolRefData_ctor_PackageDataPatrol();
+    PatrolRefData* PatrolRefData_ctor_PackageDataPatrol();
 };
 
-void PackageEventAction_ctor(Member* member);
+void PackageEventAction_ctor(PackageEventAction* member);
 
 // Starts the count at 0 and constructs the member.
-Holder* Holder::PatrolRefData_ctor_PackageDataPatrol()
+PatrolRefData* PatrolRefData::PatrolRefData_ctor_PackageDataPatrol()
 {
-    count = 0;
-    PackageEventAction_ctor(&member);
+    fTimeAtRef = 0;
+    PackageEventAction_ctor(&OnPatrol);
     return this;
 }
 }   // namespace ns_PatrolRefData_ctor_PackageDataPatrol
 
 // @f4 0x140723af0
 namespace ns_PatrolRefData_dtor {
-struct Object;
+struct PatrolRefData;
 
-struct Object
+struct PatrolRefData
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -193,7 +193,7 @@ struct Object
 
 void PackageEventAction_dtor(void*);
 
-void PatrolRefData_dtor(Object* apArg1)
+void PatrolRefData_dtor(PatrolRefData* apArg1)
 {
     PackageEventAction_dtor(&apArg1->m8);
 }
@@ -223,9 +223,9 @@ Pair* PatrolRefData_ctor_REF_PATROL_DATA(Pair* self, const uint32_t* source) thr
 // @f4 0x140723b30
 namespace ns_PatrolRefData_Copy {
 struct Arg1;
-struct Object;
+struct PatrolRefData;
 
-struct Member8_Arg1
+struct PackageEventAction
 {
 	char data[0x8];
 };
@@ -234,50 +234,50 @@ struct Arg1
 {
 	unsigned int u0;
 	char pad04[0x4];
-	Member8_Arg1 k8;
+	PackageEventAction k8;
 };
 
-struct Object
+struct PatrolRefData
 {
-	unsigned int u0;
+	unsigned int fTimeAtRef;
 	char pad04[0x4];
 	Member8_Object k8;
 };
 
 void PackageEventAction_Copy(void*, void*);
 
-void PatrolRefData_Copy(Object* apThis, Arg1* apArg1)
+void PatrolRefData_Copy(PatrolRefData* apThis, Arg1* apArg1)
 {
-	apThis->u0 = apArg1->u0;
+	apThis->fTimeAtRef = apArg1->u0;
 	PackageEventAction_Copy(&apThis->k8, &apArg1->k8);
 }
 }   // namespace ns_PatrolRefData_Copy
 
 // @f4 0x140723ba0
 namespace ns_PatrolRefData_InitItem {
-struct Object;
+struct PatrolRefData;
 
-struct Object
+struct PatrolRefData
 {
 	char pad00[0x8];
 	Member8_Object k8;
-	unsigned int u10;
+	unsigned int OnPatrol_eType;
 };
 
 void PackageEventAction_InitItem(void*);
 
-void PatrolRefData_InitItem(Object* apThis)
+void PatrolRefData_InitItem(PatrolRefData* apThis)
 {
-	apThis->u10 = 3;
+	apThis->OnPatrol_eType = 3;
 	PackageEventAction_InitItem(&apThis->k8);
 }
 }   // namespace ns_PatrolRefData_InitItem
 
 // @f4 0x140723bc0
 namespace ns_PatrolRefData_GetOnPatrolTopicInfo {
-struct Object;
+struct PatrolRefData;
 
-struct Object
+struct PatrolRefData
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -285,7 +285,7 @@ struct Object
 
 void PackageEventAction_GetTopicInfo(void*);
 
-void PatrolRefData_GetOnPatrolTopicInfo(Object* apArg1)
+void PatrolRefData_GetOnPatrolTopicInfo(PatrolRefData* apArg1)
 {
     PackageEventAction_GetTopicInfo(&apArg1->m8);
 }

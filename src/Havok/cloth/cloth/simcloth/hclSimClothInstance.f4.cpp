@@ -413,19 +413,19 @@ extern char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class BlockAllocator {
+class hkMemoryAllocator {
 public:
-    virtual ~BlockAllocator();
+    virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int size);
     virtual void BlockFree(void* p, int size);
 };
 
 struct ThreadMemory {
     uint8_t unk00[0x58];
-    BlockAllocator* allocator;  // +0x58
+    hkMemoryAllocator* allocator;  // +0x58
 };
 
-void hkMemoryRouter_easyFree(BlockAllocator* allocator, void* p);
+void hkMemoryRouter_easyFree(hkMemoryAllocator* allocator, void* p);
 
 template <class T>
 struct HkArray {

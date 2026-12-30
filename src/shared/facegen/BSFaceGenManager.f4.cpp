@@ -1512,13 +1512,13 @@ struct Inner {
     }
 };
 
-struct RefObj {
+struct TESObjectREFR {
     uint8_t pad00[0x20];
     Inner inner;
 };
 
 struct SmartPtr {
-    RefObj* ptr;
+    TESObjectREFR* ptr;
 
     SmartPtr() : ptr(nullptr) {}
     ~SmartPtr()
@@ -1530,48 +1530,48 @@ struct SmartPtr {
     }
 };
 
-struct SubObj {
+struct TESRace {
     uint8_t pad0[0x1a0];
-    uint32_t flags;
+    uint32_t Data_iFlags;
 
-    bool GetFlag1() const { return ((flags >> 1) & 1) != 0; }
+    bool GetFlag1() const { return ((Data_iFlags >> 1) & 1) != 0; }
 };
 
-struct Obj60 {
+struct TESNPC {
     uint8_t pad0[0x1b8];
-    SubObj* sub;
+    TESRace* sub;
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* a, SmartPtr* b);
-void CreateHeadHelper(Obj60* a, void* b, void* c, uint8_t d, uint8_t e, void* f);
+void CreateHeadHelper(TESNPC* a, void* b, void* c, uint8_t d, uint8_t e, void* f);
 
-struct Target {
+struct BSFaceGenPendingHeadData {
     uint8_t pad0[0x60];
-    Obj60* unk60;
+    TESNPC* pNPC;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint8_t unk80;
-    uint8_t unk81;
-    uint8_t unk82;
-    uint8_t unk83;
+    uint64_t hFaceGenGeom;
+    uint64_t spFaceNode;
+    uint8_t bChargen;
+    uint8_t bPrepareForShaders;
+    uint8_t bCreated;
+    uint8_t bCustomizationPending;
 
     bool BSFaceGenPendingHeadData_UpdateLoadState();
 };
 
-bool Target::BSFaceGenPendingHeadData_UpdateLoadState()
+bool BSFaceGenPendingHeadData::BSFaceGenPendingHeadData_UpdateLoadState()
 {
-    if (unk82 == 0)
+    if (bCreated == 0)
     {
-        if (unk60->sub->GetFlag1())
+        if (pNPC->sub->GetFlag1())
         {
             SmartPtr out;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&unk68, &out);
-            CreateHeadHelper(unk60, &unk78, &unk70, unk80, unk81, this);
+            CreateHeadHelper(pNPC, &spFaceNode, &hFaceGenGeom, bChargen, bPrepareForShaders, this);
         }
-        unk82 = 1;
+        bCreated = 1;
     }
-    return unk83 == 0;
+    return bCustomizationPending == 0;
 }
 }   // namespace ns_BSFaceGenPendingHeadData_UpdateLoadState
 

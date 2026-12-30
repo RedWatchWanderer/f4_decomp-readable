@@ -124,10 +124,10 @@ void hkcdPlanarGeometryBooleanUtil_finalizeInPlaceMerge(int64_t bState)
 
 // @f4 0x141feb810
 namespace ns_hkcdBspBooleanImpl_finalizeInPlaceMerge {
-struct Object;
+struct hkcdBspBooleanImpl;
 struct Object2;
 
-struct Object
+struct hkcdBspBooleanImpl
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -166,7 +166,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkcdBspBooleanImpl_finalizeInPlaceMerge(Object* apArg1, void* apArg2, unsigned char apArg3)
+void hkcdBspBooleanImpl_finalizeInPlaceMerge(hkcdBspBooleanImpl* apArg1, void* apArg2, unsigned char apArg3)
 {
     void* value5 = apArg1->m20->m20;
     if (apArg3 != 0)

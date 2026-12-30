@@ -34,9 +34,9 @@
 
 // @f4 0x141ce5bd0
 namespace ns_BSTextureArray_Texture_dtor {
-struct Object;
+struct Texture;
 
-struct Object
+struct Texture
 {
 	void** pVtable;
 	char pad08[0x40];
@@ -50,9 +50,9 @@ extern char BSGraphics_gRenderer[];
 extern void* BSTextureArray_Texture_vftable[];
 void BSGraphics_Renderer_DecRef_StructuredBuffer(void*, unsigned __int64);
 void MemoryManager_UpdateInitState(void*, void*);
-void NiTexture_dtor(Object*);
+void NiTexture_dtor(Texture*);
 
-void BSTextureArray_Texture_dtor(Object* apThis)
+void BSTextureArray_Texture_dtor(Texture* apThis)
 {
 	unsigned __int64 u502 = apThis->u50;
 	apThis->pVtable = BSTextureArray_Texture_vftable;
@@ -80,7 +80,7 @@ namespace ns_BSTextureArray_Texture_PreRender {
 extern "C" void BSGraphics_Renderer_WriteToStructuredBuffer(void* self, void* rdx, void* r8, uint32_t r9d, uint32_t stackArg);
 extern "C" void* BSGraphics_gRenderer;
 
-struct BSTextureArray_Texture_PreRender_Struct {
+struct Texture {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -95,7 +95,7 @@ struct BSTextureArray_Texture_PreRender_Struct {
     uint8_t unk58;
 };
 
-extern "C" void BSTextureArray_Texture_PreRender(BSTextureArray_Texture_PreRender_Struct* self)
+extern "C" void BSTextureArray_Texture_PreRender(Texture* self)
 {
     if (self->unk58 != 0) {
         void* r8 = self->unk48;
@@ -197,11 +197,11 @@ struct HostVTable {
     uint32_t (*load)(void* self, const ParsedPath* path, void* arg);
 };
 
-struct Host {
+struct Texture {
     HostVTable* vtable;
 };
 
-uint32_t BSTextureArray_Texture_AddDataFromTexture_BSGraphics(Host* self, const char* name, void* arg)
+uint32_t BSTextureArray_Texture_AddDataFromTexture_BSGraphics(Texture* self, const char* name, void* arg)
 {
     BuiltPath path;
     ParsedPath parsed;
@@ -243,7 +243,7 @@ struct PathBuffer_141ce5e10
 void BSTextureDB_NameContext_ctor(PathBuffer_141ce5e10* self, const char* name);
 void BSTextureDB_NameContext_dtor(PathBuffer_141ce5e10* self);
 
-class Loader_141ce5e10
+class Texture
 {
 public:
     virtual void v0();
@@ -295,7 +295,7 @@ public:
     int BSTextureArray_Texture_GetVirtualTextureIndex(const char* name);
 };
 
-int Loader_141ce5e10::BSTextureArray_Texture_GetVirtualTextureIndex(const char* name)
+int Texture::BSTextureArray_Texture_GetVirtualTextureIndex(const char* name)
 {
     int empty = !name || !name[0];
     const char* s = str_nonname;
@@ -310,10 +310,10 @@ int Loader_141ce5e10::BSTextureArray_Texture_GetVirtualTextureIndex(const char* 
 
 // @f4 0x141ce5ea0
 namespace ns_BSTextureArray_Texture_ctor {
-struct Object;
-struct Object2;
+struct Texture;
+struct Info;
 
-struct Object
+struct Texture
 {
     void* m0;
     uint8_t pad8[0x8];
@@ -331,7 +331,7 @@ struct Object
     unsigned char m58;
 };
 
-struct Object2
+struct Info
 {
     int m0;
     int m4;
@@ -355,7 +355,7 @@ void NiObject_ctor(void*);
 void NiTexture_AddTextureToList(void*);
 void* BSGraphics_Renderer_CreateStructuredBuffer(void*, int, int, int, unsigned char, void*, unsigned char, unsigned char);
 
-Object* BSTextureArray_Texture_ctor(Object* apArg1, Object2* apArg2)
+Texture* BSTextureArray_Texture_ctor(Texture* apArg1, Info* apArg2)
 {
     unsigned char tmp[272];
     __int64 tmp2;
@@ -482,7 +482,7 @@ namespace ns_BSTextureArray_StaticTexture_PollLoadSlices {
 // Four counters of one block take part in this test: the whole at +0x50, one count that stands on its
 // own at +0x54, and the two counts at +0x58 and +0x5C, which are stored next to each other and read
 // together as the run they form.
-struct Parts
+struct StaticTexture
 {
     uint8_t head[0x50];
     uint32_t whole;    // +0x50
@@ -497,7 +497,7 @@ struct Parts
 // stored beside each other, against the whole. The comparison is made on the summed parts, so the
 // answer says nothing about how much is missing when it is no. Nothing is written and nothing is
 // called; the yes or no is the only result.
-bool BSTextureArray_StaticTexture_PollLoadSlices(const Parts* parts)
+bool BSTextureArray_StaticTexture_PollLoadSlices(const StaticTexture* parts)
 {
     const uint32_t* pair = &parts->first;
 
@@ -553,7 +553,7 @@ void StaticTexture::WaitLoadSlices() const
 
 // @f4 0x141ce68c0
 namespace ns_BSTextureArray_StaticTextureIndexed_ctor {
-struct Object;
+struct StaticTextureIndexed;
 
 struct Member60_Object
 {
@@ -565,7 +565,7 @@ struct Member70_Object
 	char data[0x8];
 };
 
-struct Object
+struct StaticTextureIndexed
 {
 	void** pVtable;
 	char pad08[0x58];
@@ -579,7 +579,7 @@ void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
 void BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetSize(void*, unsigned int);
 
-Object* BSTextureArray_StaticTextureIndexed_ctor(Object* apThis, unsigned int auiArg1)
+StaticTextureIndexed* BSTextureArray_StaticTextureIndexed_ctor(StaticTextureIndexed* apThis, unsigned int auiArg1)
 {
 	BSTextureArray_StaticTexture_ctor();
 	apThis->pVtable = BSTextureArray_StaticTextureIndexed_vftable;
@@ -595,7 +595,7 @@ namespace ns_BSTextureArray_StaticTextureIndexed_dtor {
 class PtrArr : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-struct StaticTexture {
+struct StaticTextureIndexed {
     void* vtable;
     uint8_t pad8[0x58];
     PtrArr ContainedIDs;
@@ -605,7 +605,7 @@ extern unsigned char BSTextureArray_StaticTextureIndexed_vftable[];
 extern unsigned char BSTextureArray_StaticTexture_vftable[];
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
-void NiTexture_dtor(StaticTexture*);
+void NiTexture_dtor(StaticTextureIndexed*);
 
 static inline void ClearContainedIDs(PtrArr* a)
 {
@@ -616,7 +616,7 @@ static inline void ClearContainedIDs(PtrArr* a)
     }
 }
 
-void BSTextureArray_StaticTextureIndexed_dtor(StaticTexture* self)
+void BSTextureArray_StaticTextureIndexed_dtor(StaticTextureIndexed* self)
 {
     self->vtable = BSTextureArray_StaticTextureIndexed_vftable;
     ClearContainedIDs(&self->ContainedIDs);
@@ -1347,10 +1347,10 @@ unsigned int MasterTexture::AddDataFromTexture(const BSResource::ID& arID, const
 // @f4 0x141ce7480
 namespace ns_BSTextureArray_MasterTexture_AddDataFromTexture_lambda_8b65be40 {
 // Pooled cache slot; free slots form a circular list.
-struct CacheSlot
+struct PhysicalEntry
 {
-	CacheSlot* prev;	// 00
-	CacheSlot* next;	// 08
+	PhysicalEntry* prev;	// 00
+	PhysicalEntry* next;	// 08
 	int refCount;			// 10
 	unsigned int bucket;	// 14
 	int pending;			// 18
@@ -1369,25 +1369,25 @@ struct CacheBucket
 {
 	void* unk00;
 	void* unk08;
-	CacheSlot* slot;	// 10
+	PhysicalEntry* slot;	// 10
 	void* unk18;
 };
 
-struct SlotCache;
+struct MasterTexture;
 
 // Request handed in by the caller: two values passed on, plus the cache that owns the slot.
 struct SlotRequest
 {
 	void* first;
 	void* second;
-	SlotCache* cache;
+	MasterTexture* cache;
 };
 
 struct SlotRegistry;
 extern SlotRegistry BSGraphics_gRenderer;
 void BSGraphics_Renderer_AddTextureToArray(SlotRegistry* registry, void* first, void* second, unsigned int slotIndex);
 
-struct SlotCache
+struct MasterTexture
 {
 	uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
 	uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
@@ -1396,8 +1396,8 @@ struct SlotCache
 	uint64_t unk100, unk108, unk110, unk118, unk120;
 	CacheBucket* buckets;		// 128
 	uint64_t unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168;
-	CacheSlot* slots;			// 170
-	CacheSlot* freeSlots;		// 178
+	PhysicalEntry* slots;			// 170
+	PhysicalEntry* freeSlots;		// 178
 	uint64_t unk180, unk188, unk190;
 	uint32_t unk198;
 	int usedSlots;				// 19c
@@ -1408,14 +1408,14 @@ struct SlotCache
 
 // Returns the slot index for key: an existing slot gains a reference, otherwise
 // a free slot is taken and registered. Returns -1 when no slot is free.
-int SlotCache::BSTextureArray_MasterTexture_AddDataFromTexture_lambda_8b65be40(const void* key, SlotRequest* request)
+int MasterTexture::BSTextureArray_MasterTexture_AddDataFromTexture_lambda_8b65be40(const void* key, SlotRequest* request)
 {
 	unsigned int bucket = BSTextureArray_MasterTexture_GetVirtualIndex(key, 0);
-	CacheSlot* slot = buckets[bucket].slot;
+	PhysicalEntry* slot = buckets[bucket].slot;
 	if (!slot) {
 		slot = freeSlots;
 		if (slot) {
-			CacheSlot* next = slot->next;
+			PhysicalEntry* next = slot->next;
 			if (next == slot) {
 				freeSlots = 0;
 			} else {
@@ -1456,13 +1456,13 @@ struct TextureEntry {
     char pad2[4];
 };
 
-struct TextureOwner {
+struct MasterTexture {
     char pad[0x128];
     TextureEntry* entries;
 };
 
 struct TextureSortLambda {
-    TextureOwner* owner;
+    MasterTexture* owner;
 };
 
 inline void SwapItems(unsigned int& a, unsigned int& b)
@@ -1975,7 +1975,7 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureArray;
 
-struct MasterTextureLayout
+struct MasterTexture
 {
     struct CursorPage
     {
@@ -2036,7 +2036,7 @@ struct WriteGuard
 };
 
 // src: PC_PDB_2019 0x141ce8640
-extern "C" void BSTextureArray_MasterTexture_dtor(MasterTextureLayout* self)
+extern "C" void BSTextureArray_MasterTexture_dtor(MasterTexture* self)
 {
     self->vtable = BSTextureArray_MasterTexture_vftable;
 
@@ -2065,7 +2065,7 @@ extern "C" void BSTextureArray_MasterTexture_dtor(MasterTextureLayout* self)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, physical, false);
     }
 
-    MasterTextureLayout::ArrayStorage* available = &self->virtualAvailable;
+    MasterTexture::ArrayStorage* available = &self->virtualAvailable;
     if (available->allocator.data != nullptr)
     {
         BSTArrayHeapAllocator_Deallocate(&available->allocator);
@@ -2074,7 +2074,7 @@ extern "C" void BSTextureArray_MasterTexture_dtor(MasterTextureLayout* self)
     BSTArrayBase_dtor(&available->base);
     BSTArrayHeapAllocator_dtor(&available->allocator);
 
-    MasterTextureLayout::ArrayStorage* prioritized = &self->virtualPriorized;
+    MasterTexture::ArrayStorage* prioritized = &self->virtualPriorized;
     if (prioritized->allocator.data != nullptr)
     {
         BSTArrayHeapAllocator_Deallocate(&prioritized->allocator);
@@ -2083,7 +2083,7 @@ extern "C" void BSTextureArray_MasterTexture_dtor(MasterTextureLayout* self)
     BSTArrayBase_dtor(&prioritized->base);
     BSTArrayHeapAllocator_dtor(&prioritized->allocator);
 
-    MasterTextureLayout::ArrayStorage* mapped = &self->virtualToPhysical;
+    MasterTexture::ArrayStorage* mapped = &self->virtualToPhysical;
     if (mapped->allocator.data != nullptr)
     {
         BSTArrayHeapAllocator_Deallocate(&mapped->allocator);
@@ -2315,7 +2315,7 @@ void* BSTextureArray_Texture_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_BSTextureArray_MasterTexture_AddDataFromTexture_BSGraphics {
 struct TextureDevice;
 struct TextureSource;
-struct MasterTexture;
+struct Texture;
 struct TextureArray;
 
 struct TextureLock
@@ -2327,11 +2327,11 @@ struct TextureLock
 struct TextureCopyContext
 {
     TextureSource* source;
-    MasterTexture* destination;
+    Texture* destination;
     TextureArray* array;
 };
 
-struct MasterTexture
+struct Texture
 {
     uint8_t& Format()
     {
@@ -2342,8 +2342,8 @@ struct MasterTexture
 extern TextureDevice BSGraphics_gRenderer;
 void BSReadWriteLock_LockForWrite(TextureLock* lock);
 void BSReadWriteLock_UnlockWrite(TextureLock* lock);
-MasterTexture* BSGraphics_Renderer_CreateTextureArrayEmpty_Texture(TextureDevice* device, TextureSource* source, uint32_t layers);
-bool BSGraphics_Renderer_CanTextureDegrade(TextureDevice* device, MasterTexture* texture);
+Texture* BSGraphics_Renderer_CreateTextureArrayEmpty_Texture(TextureDevice* device, TextureSource* source, uint32_t layers);
+bool BSGraphics_Renderer_CanTextureDegrade(TextureDevice* device, Texture* texture);
 int32_t BSTextureArray_MasterTexture_AddDataFromTexture_lambda_8b65be40(TextureArray* array, const void* key, const TextureCopyContext& copy);
 
 struct TextureArrayTail
@@ -2380,7 +2380,7 @@ struct TextureArray
     void* rendererData;
     void* sourceData;
     void* streamingData;
-    MasterTexture* master;
+    Texture* master;
     uint8_t masterFormat;
 
     TextureArrayTail& ArrayState()
@@ -2395,7 +2395,7 @@ int32_t TextureArray::BSTextureArray_MasterTexture_AddDataFromTexture_BSGraphics
 {
     TextureLockGuard guard;
     guard.Enter(&ArrayState().lock);
-    MasterTexture* texture = master;
+    Texture* texture = master;
     if (!texture)
     {
         texture = BSGraphics_Renderer_CreateTextureArrayEmpty_Texture(&BSGraphics_gRenderer, source, ArrayState().layerCount);
@@ -3085,7 +3085,7 @@ void BSBTreeFile_BPTree_CursorBalancedInsert_MasterTexture(uint64_t object, uint
 
 // @f4 0x141cea1b0
 namespace ns_BSBTreeFile_BPTree_CursorGetAt_MasterTextureDB {
-struct Element
+struct Entry
 {
     uint32_t a;             // 0x00
     uint32_t b;             // 0x04
@@ -3096,17 +3096,17 @@ struct Element
 
 struct Page
 {
-    Element items[85];    // 0x000 (24 bytes each)
+    Entry items[85];    // 0x000 (24 bytes each)
     char pad7f8[4];
     uint32_t countAndFlags;         // 0x7fc
 
     uint32_t Count() const { return countAndFlags & 0x7fffffff; }
-    bool GetAt(uint32_t index, Element* out) const
+    bool GetAt(uint32_t index, Entry* out) const
     {
         bool result = index < Count();
         if (result)
         {
-            const Element& src = items[index];
+            const Entry& src = items[index];
             out->a = src.a;
             out->b = src.b;
             out->c = src.c;
@@ -3135,11 +3135,11 @@ struct LocalCursor
     char pad00[0x1c];
     uint32_t depth;                 // 0x1c
 
-    bool BSBTreeFile_BPTree_CursorGetAt_MasterTextureDB(Stack* stack, Element* out);
+    bool BSBTreeFile_BPTree_CursorGetAt_MasterTextureDB(Stack* stack, Entry* out);
 };
 
 // BSBTreeFile::BPTree<...MasterTextureDB...,7>::CursorGetAt (PC_PDB_2019 0x141cea1b0): this = tree, stack = Cursor
-bool LocalCursor::BSBTreeFile_BPTree_CursorGetAt_MasterTextureDB(Stack* stack, Element* out)
+bool LocalCursor::BSBTreeFile_BPTree_CursorGetAt_MasterTextureDB(Stack* stack, Entry* out)
 {
     uint32_t level = depth;
     if (stack->depth != level)
@@ -3155,8 +3155,8 @@ bool LocalCursor::BSBTreeFile_BPTree_CursorGetAt_MasterTextureDB(Stack* stack, E
 
 // @f4 0x141cea220
 namespace ns_BSBTreeFile_BPTree_CursorGetAt_MasterTexture {
-struct EntryKey {
-    __forceinline EntryKey& operator=(const EntryKey& other) {
+struct ID {
+    __forceinline ID& operator=(const ID& other) {
         type = other.type;
         uint64_t id = other.Id();
         low = static_cast<uint32_t>(id);
@@ -3173,13 +3173,13 @@ struct EntryKey {
     uint32_t type;
 };
 
-struct TreeEntry {
-    EntryKey key;
+struct IDToVirtualEntry {
+    ID key;
     uint32_t value;
 };
 
 struct TreeNode {
-    TreeEntry entries[0x7f];
+    IDToVirtualEntry entries[0x7f];
     uint8_t unk7f0[0xc];
     uint32_t count;
 };
@@ -3196,14 +3196,14 @@ struct TreeCursor {
 };
 
 struct EntryTree {
-    bool BSBTreeFile_BPTree_CursorGetAt_MasterTexture(TreeCursor* cursor, TreeEntry* out);
+    bool BSBTreeFile_BPTree_CursorGetAt_MasterTexture(TreeCursor* cursor, IDToVirtualEntry* out);
 
     uint8_t unk00[0x1c];
     uint32_t height;
 };
 
 // Copies the entry under the cursor when the cursor is at a valid leaf position.
-bool EntryTree::BSBTreeFile_BPTree_CursorGetAt_MasterTexture(TreeCursor* cursor, TreeEntry* out) {
+bool EntryTree::BSBTreeFile_BPTree_CursorGetAt_MasterTexture(TreeCursor* cursor, IDToVirtualEntry* out) {
     uint32_t levels = height;
     if (cursor->depth == levels) {
         uint32_t level = levels - 1;
@@ -5370,33 +5370,33 @@ struct Slot {
     uint32_t f1c;
 };
 
-struct Node {
-    Node* next;
-    Node* prev;
+struct PhysicalEntry {
+    PhysicalEntry* next;
+    PhysicalEntry* prev;
     uint32_t unk10;
     uint32_t idx;
     uint64_t unk18;
 };
 
-struct Self {
+struct MasterTexture {
     uint8_t unk0[0x38];
     void* f38;
     uint8_t unk40[0x128 - 0x40];
     Slot* slots;
     uint8_t unk130[0x170 - 0x130];
-    Node* base;
-    Node* head;
+    PhysicalEntry* base;
+    PhysicalEntry* head;
     uint8_t unk180[0x19c - 0x180];
     int32_t count;
 };
 
 void BSGraphics_Renderer_RemoveTextureArraySlice(void* g, void* f38, uint16_t idx);
 
-void BSTextureArray_MasterTexture_DeallocateEntry(Self* self, Node* node) {
+void BSTextureArray_MasterTexture_DeallocateEntry(MasterTexture* self, PhysicalEntry* node) {
     Slot* s = &self->slots[node->idx];
     s->f10 = 0;
     s->f18 = 0x7FFFFFFF;
-    Node* head = self->head;
+    PhysicalEntry* head = self->head;
     if (head) {
         node->prev = head;
         node->next = self->head->next;
@@ -5516,14 +5516,14 @@ namespace ns_BSTextureArray_MasterTexture_GetPhysicalIndexes {
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
-struct Lock {
+struct BSReadWriteLock {
     uint8_t unk00[8];
 };
 
 // Scoped lock: acquires on construction, releases on destruction when held.
 struct LockGuard {
-    Lock* lock;
-    explicit LockGuard(Lock* l) : lock(l) { BSReadWriteLock_LockForRead(lock); }
+    BSReadWriteLock* lock;
+    explicit LockGuard(BSReadWriteLock* l) : lock(l) { BSReadWriteLock_LockForRead(lock); }
     ~LockGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
@@ -5543,7 +5543,7 @@ struct MasterTexture {
     uint8_t unk130[0x170 - 0x130];
     Physical* physicalBase;
     uint8_t unk178[0x190 - 0x178];
-    Lock lock;
+    BSReadWriteLock lock;
 
     void BSTextureArray_MasterTexture_GetPhysicalIndexes(uint32_t* out, uint32_t stride, const uint32_t* handles, uint32_t count);
 };
@@ -6691,7 +6691,7 @@ void BSTSingletonSDMBase_KillSDM_BSTextureArray()
 
 // @f4 0x141cecfd0
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_2048_MoveLeft {
-struct SlotInfo {
+struct ID {
     uint32_t a;
     uint32_t b;
     uint32_t c;
@@ -6700,7 +6700,7 @@ struct SlotInfo {
 struct SlotTable {
     void BSBTreeFile_PageBasics_BSResource_ID_2048_MoveLeft(uint32_t to, uint32_t from, uint32_t count);
 
-    SlotInfo infos[100];
+    ID infos[100];
     uint64_t unk4b0;
     uint64_t values[100];
 };
@@ -6773,7 +6773,7 @@ void BSBTreeFilePageBasicsID2048::InteriorNode::MoveRight(InteriorNode* apNode, 
 
 // @f4 0x141ced210
 namespace ns_BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveRight {
-struct SettingEntry
+struct Info
 {
     const char* key;
     void* value;
@@ -6781,7 +6781,7 @@ struct SettingEntry
 
 struct SettingTable
 {
-    SettingEntry settings[84];
+    Info settings[84];
     uint32_t count;
     uint32_t capacity;
     uint64_t metadata[84];
@@ -6796,7 +6796,7 @@ void SettingTable::BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveRight(uin
     {
         if (entryCount)
         {
-            const uint32_t settingBytes = entryCount * sizeof(SettingEntry);
+            const uint32_t settingBytes = entryCount * sizeof(Info);
             const uint32_t metadataBytes = entryCount * sizeof(uint64_t);
             memmove_s(&settings[destinationIndex], settingBytes, &settings[sourceIndex], settingBytes);
             memmove_s(&metadata[destinationIndex], metadataBytes, &metadata[sourceIndex], metadataBytes);
@@ -7145,7 +7145,7 @@ void PageBasics<BSResource::ID, 2048>::MoveToNode(InteriorNode* __restrict apDes
 
 // @f4 0x141ced3e0
 namespace ns_BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode {
-struct WideSlot {
+struct Info {
     uint64_t first;
     uint64_t second;
 };
@@ -7153,7 +7153,7 @@ struct WideSlot {
 struct SlotTable {
     void BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(uint32_t index, const SlotTable* source, uint32_t sourceIndex, uint32_t count);
 
-    WideSlot wide[84];
+    Info wide[84];
     uint64_t unk540;
     uint64_t narrow[84];
 };
@@ -7161,7 +7161,7 @@ struct SlotTable {
 // Copies count entries of both arrays from source.
 void SlotTable::BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(uint32_t index, const SlotTable* source, uint32_t sourceIndex, uint32_t count) {
     if (count) {
-        uint32_t wideBytes = count * sizeof(WideSlot);
+        uint32_t wideBytes = count * sizeof(Info);
         uint32_t narrowBytes = count * sizeof(uint64_t);
         memcpy_s(wide + index, wideBytes, source->wide + sourceIndex, wideBytes);
         memcpy_s(narrow + index, narrowBytes, source->narrow + sourceIndex, narrowBytes);
@@ -7206,7 +7206,7 @@ namespace ns_BSBTreeFile_BPTree_NewRoot_MasterTextureDB {
 struct Object;
 struct Local20;
 struct Local8;
-struct Arg1;
+struct Info;
 struct Type4_8;
 
 struct Object
@@ -7227,7 +7227,7 @@ struct Local8
 	unsigned __int64 u0;
 };
 
-struct Arg1
+struct Info
 {
 	unsigned int u0;
 	unsigned int u4;
@@ -7251,7 +7251,7 @@ struct Type4_8
 unsigned char BSBTreeFile_MemoryPager_AllocatePage(unsigned __int64, void*, void*);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 
-void BSBTreeFile_BPTree_NewRoot_MasterTextureDB(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+void BSBTreeFile_BPTree_NewRoot_MasterTextureDB(Object* apThis, Info* apArg1, unsigned __int64 auiArg2)
 {
 	Local8 kLocal8;
 	Local20 kLocal20;
@@ -7285,7 +7285,7 @@ namespace ns_BSBTreeFile_BPTree_NewRoot_MasterTexture {
 struct Object;
 struct Local20;
 struct Local8;
-struct Arg1;
+struct ID;
 struct Type4_8;
 
 struct Object
@@ -7306,7 +7306,7 @@ struct Local8
 	unsigned __int64 u0;
 };
 
-struct Arg1
+struct ID
 {
 	unsigned int u0;
 	unsigned int u4;
@@ -7328,7 +7328,7 @@ struct Type4_8
 unsigned char BSBTreeFile_MemoryPager_AllocatePage(unsigned __int64, void*, void*);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 
-void BSBTreeFile_BPTree_NewRoot_MasterTexture(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+void BSBTreeFile_BPTree_NewRoot_MasterTexture(Object* apThis, ID* apArg1, unsigned __int64 auiArg2)
 {
 	Local8 kLocal8;
 	Local20 kLocal20;
@@ -7920,14 +7920,14 @@ void MasterTexture::RemoveDataFromTexture(unsigned int auiIndex) throw() {
 // @f4 0x141cedfe0
 namespace ns_BSBTreeFile_PGFSEDL_Search_MasterTextureDB {
 // A 128-bit key stored as four 32-bit words, compared as two 64-bit halves.
-struct Key
+struct Info
 {
     uint32_t data[4];
 
     uint64_t High() const { return ((uint64_t)data[1] << 32) | data[0]; }
     uint64_t Low() const { return ((uint64_t)data[3] << 32) | data[2]; }
 
-    bool operator>(const Key& other) const
+    bool operator>(const Info& other) const
     {
         if (High() < other.High())
             return false;
@@ -7935,12 +7935,12 @@ struct Key
             return true;
         return Low() > other.Low();
     }
-    bool operator==(const Key& other) const { return High() == other.High() && Low() == other.Low(); }
+    bool operator==(const Info& other) const { return High() == other.High() && Low() == other.Low(); }
 };
 
 struct Entry
 {
-    Key key;                       // 0x00
+    Info key;                       // 0x00
     void* value;                             // 0x10
 };
 
@@ -7952,11 +7952,11 @@ struct SortedMap
     uint32_t count : 31;                     // 0x7fc
     uint32_t flag : 1;
 
-    bool BSBTreeFile_PGFSEDL_Search_MasterTextureDB(const Key& key, uint32_t* index);
+    bool BSBTreeFile_PGFSEDL_Search_MasterTextureDB(const Info& key, uint32_t* index);
 };
 
 // Binary search: stores the lower-bound index and returns whether the key is present.
-bool SortedMap::BSBTreeFile_PGFSEDL_Search_MasterTextureDB(const Key& key, uint32_t* index)
+bool SortedMap::BSBTreeFile_PGFSEDL_Search_MasterTextureDB(const Info& key, uint32_t* index)
 {
     uint32_t size = count;
     uint32_t low = 0;
@@ -8635,14 +8635,14 @@ struct Cls {
     uint32_t unk7fc;
 };
 
-struct Elem {
+struct IDToVirtualEntry {
     uint32_t a;
     uint32_t b;
     uint32_t c;
     uint32_t d;
 };
 
-extern "C" bool BSBTreeFile_PGFSEDL_TryInsertAt_BSTextureArray(Cls* self, const Elem* src, uint32_t index)
+extern "C" bool BSBTreeFile_PGFSEDL_TryInsertAt_BSTextureArray(Cls* self, const IDToVirtualEntry* src, uint32_t index)
 {
     uint32_t ebx = self->unk7fc;
     ebx &= 0x7FFFFFFFU;
@@ -8654,7 +8654,7 @@ extern "C" bool BSBTreeFile_PGFSEDL_TryInsertAt_BSTextureArray(Cls* self, const 
             uint8_t* base = reinterpret_cast<uint8_t*>(self) + r8;
             imp_memmove_s(base + 0x10, edx, base, edx);
         }
-        Elem* dst = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(self) + (static_cast<uint64_t>(index) << 4));
+        IDToVirtualEntry* dst = reinterpret_cast<IDToVirtualEntry*>(reinterpret_cast<uint8_t*>(self) + (static_cast<uint64_t>(index) << 4));
         if (dst != nullptr) {
             dst->a = src->a;
             dst->b = src->b;
@@ -9022,25 +9022,25 @@ bool PageBasics<BSTextureArray::Info, 2048>::TryInsertAt(InteriorNode* apNode, c
 
 // @f4 0x141cee920
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_2048_TryOverflowLeft {
-struct ArchiveKey12 {
+struct ID {
   unsigned file;
   unsigned extension;
   unsigned directory;
-  ArchiveKey12(const ArchiveKey12 &k)
+  ID(const ID &k)
       : file(k.file), extension(k.extension), directory(k.directory) {}
-  void copyFrom(const ArchiveKey12 &source) {
+  void copyFrom(const ID &source) {
     memcpy_s(this, sizeof(*this), &source, sizeof(source));
   }
 };
 
 struct ArchiveIndexPage100 {
-  ArchiveKey12 keys[100];
+  ID keys[100];
   ArchiveIndexPage100 *children[101];
   unsigned char reserved[36];
   unsigned count;
-  void construct(unsigned index, const ArchiveKey12 &key,
+  void construct(unsigned index, const ID &key,
                  ArchiveIndexPage100 *child) {
-    new (keys + index) ArchiveKey12(key);
+    new (keys + index) ID(key);
     children[index + 1] = child;
   }
 };
@@ -9053,7 +9053,7 @@ extern void BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(TreePage *, uns
 
 // Redistribute a full right page across its left sibling and the parent
 // separator.
-bool BSBTreeFile_PageBasics_BSResource_ID_2048_TryOverflowLeft(TreePage *left, TreePage *right, const ArchiveKey12 &key,
+bool BSBTreeFile_PageBasics_BSResource_ID_2048_TryOverflowLeft(TreePage *left, TreePage *right, const ID &key,
                    TreePage *child, unsigned index, TreePage *parent,
                    unsigned parentChild) {
   const unsigned leftCount = left->count;
@@ -9062,7 +9062,7 @@ bool BSBTreeFile_PageBasics_BSResource_ID_2048_TryOverflowLeft(TreePage *left, T
     unsigned retained = (100 + leftCount) / 2;
     unsigned moved = 100 - retained;
     unsigned pivot = moved - 1;
-    ArchiveKey12 &separator = (parent->keys + parentChild)[-1];
+    ID &separator = (parent->keys + parentChild)[-1];
     left->keys[leftCount].copyFrom(separator);
     left->children[leftCount + 1] = right->children[0];
     if (pivot < index) {
@@ -9075,7 +9075,7 @@ bool BSBTreeFile_PageBasics_BSResource_ID_2048_TryOverflowLeft(TreePage *left, T
       right->count = retained + 1;
       left->count = leftCount + moved;
     } else if (pivot == index) {
-      new ((parent->keys + parentChild) - 1) ArchiveKey12(key);
+      new ((parent->keys + parentChild) - 1) ID(key);
       right->children[0] = child;
       BSBTreeFile_PageBasics_BSResource_ID_2048_MoveToNode(left, leftCount + 1, right, 0, pivot);
       BSBTreeFile_PageBasics_BSResource_ID_2048_MoveLeft(right, 0, pivot, 100 - pivot);
@@ -9100,18 +9100,18 @@ bool BSBTreeFile_PageBasics_BSResource_ID_2048_TryOverflowLeft(TreePage *left, T
 
 // @f4 0x141ceec00
 namespace ns_BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowLeft {
-struct ArchiveKey16 {
-  unsigned file;
-  unsigned extension;
-  unsigned directory;
-  unsigned entry;
-  void copyFrom(const ArchiveKey16 &source) {
+struct Info {
+  unsigned uiWidth;
+  unsigned uiHeight;
+  unsigned uiFormat;
+  unsigned uiUserKey;
+  void copyFrom(const Info &source) {
     memcpy_s(this, sizeof(*this), &source, sizeof(source));
   }
 };
 
 struct ArchiveIndexPage84 {
-  ArchiveKey16 keys[84];
+  Info keys[84];
   ArchiveIndexPage84 *children[85];
   unsigned char reserved[20];
   unsigned count;
@@ -9125,7 +9125,7 @@ extern void BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(TreePage 
 
 // Redistribute a full right page across its left sibling and the parent
 // separator.
-bool BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowLeft(TreePage *left, TreePage *right, const ArchiveKey16 &key,
+bool BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowLeft(TreePage *left, TreePage *right, const Info &key,
                    TreePage *child, unsigned index, TreePage *parent,
                    unsigned parentChild) {
   const unsigned leftCount = left->count;
@@ -9134,7 +9134,7 @@ bool BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowLeft(TreePage *l
     unsigned retained = (84 + leftCount) / 2;
     unsigned moved = 84 - retained;
     unsigned pivot = moved - 1;
-    ArchiveKey16 &separator = (parent->keys + parentChild)[-1];
+    Info &separator = (parent->keys + parentChild)[-1];
     left->keys[leftCount].copyFrom(separator);
     left->children[leftCount + 1] = right->children[0];
     if (pivot < index) {
@@ -9142,13 +9142,13 @@ bool BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowLeft(TreePage *l
       separator.copyFrom(right->keys[pivot]);
       right->children[0] = right->children[pivot + 1];
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(right, 0, moved, (index - moved));
-      new (right->keys + (index - moved)) ArchiveKey16(key);
+      new (right->keys + (index - moved)) Info(key);
       right->children[(index - moved) + 1] = child;
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(right, (index - moved) + 1, index, 84 - index);
       right->count = retained + 1;
       left->count = leftCount + moved;
     } else if (pivot == index) {
-      new (&separator) ArchiveKey16(key);
+      new (&separator) Info(key);
       right->children[0] = child;
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(left, leftCount + 1, right, 0, pivot);
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(right, 0, pivot, 84 - pivot);
@@ -9160,7 +9160,7 @@ bool BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowLeft(TreePage *l
       unsigned position = leftCount + 1;
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(left, position, right, 0, index);
       position += index;
-      new (left->keys + position) ArchiveKey16(key);
+      new (left->keys + position) Info(key);
       left->children[position + 1] = child;
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(left, position + 1, right, index, pivot - index);
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(right, 0, moved, retained);
@@ -9274,20 +9274,20 @@ bool PageBasics<BSResource::ID, 2048>::TryOverflowRight(InteriorNode* __restrict
 
 // @f4 0x141cef130
 namespace ns_BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowRight {
-struct TreeKey {
+struct Info {
   unsigned file;
   unsigned extension;
   unsigned directory;
   unsigned entry;
-  TreeKey(const TreeKey &key)
+  Info(const Info &key)
       : file(key.file), extension(key.extension), directory(key.directory), entry(key.entry) {}
-  void copyFrom(const TreeKey &source) {
+  void copyFrom(const Info &source) {
     memcpy_s(this, sizeof(*this), &source, sizeof(source));
   }
 };
 
 struct ArchiveTreePage {
-  TreeKey keys[84];
+  Info keys[84];
   ArchiveTreePage *children[85];
   unsigned char reserved[20];
   unsigned count;
@@ -9301,7 +9301,7 @@ extern void BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveRight(TreePage *
 extern void BSBTreeFile_PageBasics_BSTextureArray_Info_2048_ShiftRight(TreePage *, unsigned first, unsigned last);
 
 
-bool BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowRight(TreePage * __restrict right, TreePage *page, const TreeKey &key,
+bool BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowRight(TreePage * __restrict right, TreePage *page, const Info &key,
                    TreePage *child, unsigned index, TreePage *parent,
                    unsigned parentChild) {
   const unsigned capacity = 84;
@@ -9319,10 +9319,10 @@ bool BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowRight(TreePage *
       right->children[0] = page->children[retained];
       (parent->keys + parentChild)->copyFrom(page->keys[middle]);
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_ShiftRight(page, index, middle);
-      new (page->keys + index) TreeKey(key);
+      new (page->keys + index) Info(key);
       page->children[index + 1] = child;
     } else if (retained == index) {
-      new (parent->keys + parentChild) TreeKey(key);
+      new (parent->keys + parentChild) Info(key);
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(right, 0, page, retained, transfer - 1);
       right->children[0] = child;
     } else {
@@ -9330,7 +9330,7 @@ bool BSBTreeFile_PageBasics_BSTextureArray_Info_2048_TryOverflowRight(TreePage *
       (parent->keys + parentChild)->copyFrom(page->keys[retained]);
       right->children[0] = page->children[retained + 1];
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(right, 0, page, retained + 1, slot);
-      new (right->keys + slot) TreeKey(key);
+      new (right->keys + slot) Info(key);
       right->children[slot + 1] = child;
       BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveToNode(right, slot + 1, page, index, capacity - index);
     }

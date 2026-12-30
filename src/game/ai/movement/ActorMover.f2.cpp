@@ -130,35 +130,35 @@ struct ScaledRadiusSource {
     float baseRadius;
 };
 
-struct RadiusOwnerObject;
+struct Actor;
 
 struct RadiusOwnerObjectVtbl {
     void* earlierSlots[0x91];
-    ScaledRadiusSource* (*GetRadiusSource)(RadiusOwnerObject* object);
+    ScaledRadiusSource* (*GetRadiusSource)(Actor* object);
 };
 
-struct RadiusOwnerObject {
+struct Actor {
     RadiusOwnerObjectVtbl* vtbl;
 };
 
-struct RadiusQuery {
+struct ActorMover {
     void* vtbl;
-    RadiusOwnerObject* owner;
+    Actor* pActor;
 };
 
 extern const float real_00800000;
 extern const float DEG_TO_RAD_ActorMover;
 extern const float fDefaultAngleTolerance_uValue_str;
 
-void ActorMover_SetLookAtTarget_NiPoint3_2(RadiusQuery* query, void* target, float radius, float radiusCopy, float minValue, float maxValue);
+void ActorMover_SetLookAtTarget_NiPoint3_2(ActorMover* query, void* target, float radius, float radiusCopy, float minValue, float maxValue);
 
 // Replaces the default radius with the owner's scaled one, then runs the query
 // src: reasoned name
-void ActorMover_SetLookAtTarget_NiPoint3(RadiusQuery* query, void* target, float radius, float minValue, float maxValue)
+void ActorMover_SetLookAtTarget_NiPoint3(ActorMover* query, void* target, float radius, float minValue, float maxValue)
 {
     if (radius == real_00800000) {
-        if (query->owner->vtbl->GetRadiusSource(query->owner)) {
-            radius = DEG_TO_RAD_ActorMover * query->owner->vtbl->GetRadiusSource(query->owner)->baseRadius;
+        if (query->pActor->vtbl->GetRadiusSource(query->pActor)) {
+            radius = DEG_TO_RAD_ActorMover * query->pActor->vtbl->GetRadiusSource(query->pActor)->baseRadius;
         } else {
             radius = fDefaultAngleTolerance_uValue_str;
         }

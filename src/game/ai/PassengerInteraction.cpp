@@ -178,11 +178,11 @@ struct BSAutoWriteLock
 
 extern BSSpinLock ExtraInteraction_Lock;
 
-struct Table
+struct ExtraDataList
 {
     char pad00[8];
     char entries[0x18];                 // 0x08
-    BSReadWriteLock lock;     // 0x20
+    BSReadWriteLock ExtraRWLock;     // 0x20
 };
 
 struct Found
@@ -199,20 +199,20 @@ struct Visitor
 Found* BaseExtraList_GetExtraData(void* entries, uint8_t kind) throw();
 void BSTArray_ForEach_lambda_dbc67aaa(void* data, Visitor* visitor) throw();
 
-struct Owner
+struct TESObjectREFR
 {
     char pad00[0x100];
-    Table* table;             // 0x100
+    ExtraDataList* spExtraList;             // 0x100
 
     bool PassengerInteraction_ActorsGettingOnOrOff();
 };
 
-bool Owner::PassengerInteraction_ActorsGettingOnOrOff()
+bool TESObjectREFR::PassengerInteraction_ActorsGettingOnOrOff()
 {
-    Table* t = table;
+    ExtraDataList* t = spExtraList;
     Found* found;
     {
-        BSAutoWriteLock guard(&t->lock);
+        BSAutoWriteLock guard(&t->ExtraRWLock);
         found = BaseExtraList_GetExtraData(t->entries, 0xa9);
     }
     bool result = false;
@@ -288,10 +288,10 @@ struct ObjectData
     void* owner;
     ExtraDataList extras;
 };
-struct Reference
+struct TESObjectREFR
 {
     uint8_t referenceState[0x100];
-    ObjectData* data;
+    ObjectData* spExtraList;
 };
 void BSReadWriteLock_LockForRead(Lock* lock);
 void BSReadWriteLock_UnlockRead(Lock* lock);
@@ -312,9 +312,9 @@ struct ReadScope
     }
 };
 
-ExtraData* PassengerInteraction_GetInteractionExtra(Reference* reference)
+ExtraData* PassengerInteraction_GetInteractionExtra(TESObjectREFR* reference)
 {
-    ObjectData* data = reference->data;
+    ObjectData* data = reference->spExtraList;
     ReadScope scope;
     scope.Enter(&data->extras.lock);
     ExtraData* record = BaseExtraList_GetExtraData(&data->extras, 0xa9);
@@ -435,7 +435,7 @@ uint64_t PassengerInteraction_DetermineSeatKeyword(uint64_t arRider, uint64_t ar
 namespace ns_PassengerInteraction_SeatIsAvailable {
 extern char BSConnectPoint_Parents_TagS;
 
-class Provider {
+class TESObjectREFR {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -599,10 +599,10 @@ struct UseArgs {
 
 void* NiObjectNET_GetExtraData(void* object, const char* name);
 void BSTArray_ForEach_lambda_6e953b57(void* self, LookupArgs* args);
-void* PassengerInteraction_GetFirstUnoccupiedSeatKeyword(Provider* provider);
-void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(Provider* provider, UseArgs* args);
+void* PassengerInteraction_GetFirstUnoccupiedSeatKeyword(TESObjectREFR* provider);
+void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(TESObjectREFR* provider, UseArgs* args);
 
-bool PassengerInteraction_SeatIsAvailable(void* owner, Provider* provider, void* value)
+bool PassengerInteraction_SeatIsAvailable(void* owner, TESObjectREFR* provider, void* value)
 {
     bool succeeded = false;
     if (!value) {
@@ -958,11 +958,11 @@ bool PassengerInteraction_CanBeginInteractionImpl(MountInteraction* interaction,
 namespace ns_PassengerInteraction_EndInteractionFinalizeImpl {
 extern "C" void PassengerInteraction_EndMountState(void* self);
 
-struct Cls {
+struct PassengerInteraction {
     void** vtbl;
 };
 
-extern "C" void PassengerInteraction_EndInteractionFinalizeImpl(Cls* self)
+extern "C" void PassengerInteraction_EndInteractionFinalizeImpl(PassengerInteraction* self)
 {
     PassengerInteraction_EndMountState(self);
     void** vtbl = self->vtbl;
@@ -985,10 +985,10 @@ struct PackedReference
     }
 };
 
-struct SceneObject
+struct Actor
 {
     void* vtable;
-    void* owner;
+    void* SourceFiles;
     void* baseObject;
     void* state;
     PackedReference reference;
@@ -996,7 +996,7 @@ struct SceneObject
 
 struct ScenePointer
 {
-    SceneObject* object;
+    Actor* object;
 
     ScenePointer() : object(0) {}
     bool IsPresent() const { return object ? true : false; }
@@ -1008,34 +1008,34 @@ struct ScenePointer
     }
 };
 
-struct Request;
+struct PassengerInteraction;
 struct RequestPointer
 {
-    Request* request;
-    explicit RequestPointer(Request* value);
+    PassengerInteraction* request;
+    explicit RequestPointer(PassengerInteraction* value);
     void Release(unsigned flags);
 };
 
-struct Request
+struct PassengerInteraction
 {
     virtual void Destroy(unsigned flags);
-    long references;
+    long uiRefCount;
     uint32_t state;
     void* subject;
 
     unsigned PassengerInteraction_SyncImpl();
 };
 
-RequestPointer::RequestPointer(Request* value) : request(value)
+RequestPointer::RequestPointer(PassengerInteraction* value) : request(value)
 {
     if (request)
-        _InterlockedIncrement(&request->references);
+        _InterlockedIncrement(&request->uiRefCount);
 }
 
 void RequestPointer::Release(unsigned flags)
 {
-    Request* value = request;
-    if (value && _InterlockedDecrement(&value->references) == 0)
+    PassengerInteraction* value = request;
+    if (value && _InterlockedDecrement(&value->uiRefCount) == 0)
         value->Destroy(flags);
 }
 
@@ -1043,12 +1043,12 @@ struct RequestQueue;
 extern RequestQueue* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void** subject, ScenePointer* output);
-bool RefrInteraction_GetTargetAsActor(Request* request, ScenePointer* output);
-bool RefrInteraction_GetTargetHas3D(Request* request);
+bool RefrInteraction_GetTargetAsActor(PassengerInteraction* request, ScenePointer* output);
+bool RefrInteraction_GetTargetHas3D(PassengerInteraction* request);
 void ProcessLists_AddToSyncQueue(RequestQueue* queue, RequestPointer* request);
-unsigned PassengerInteraction_SyncWithMount(Request* request, const ScenePointer* subject, const ScenePointer* target);
+unsigned PassengerInteraction_SyncWithMount(PassengerInteraction* request, const ScenePointer* subject, const ScenePointer* target);
 
-unsigned Request::PassengerInteraction_SyncImpl()
+unsigned PassengerInteraction::PassengerInteraction_SyncImpl()
 {
     unsigned result = 2;
     ScenePointer subjectReference;
@@ -1082,13 +1082,13 @@ namespace ns_PassengerInteraction_DesyncImpl {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* self, void** out);
 extern "C" void TESObjectREFRSync_Remove(void* self);
 
-struct Cls {
+struct PassengerInteraction {
     uint8_t unk00[0x10];
     uint8_t unk10[8];
-    uint8_t unk18;
+    uint8_t bSynced;
 };
 
-extern "C" bool PassengerInteraction_DesyncImpl(Cls* self, void** arg, uint8_t flag)
+extern "C" bool PassengerInteraction_DesyncImpl(PassengerInteraction* self, void** arg, uint8_t flag)
 {
     void* result = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(self->unk10, &result);
@@ -1096,7 +1096,7 @@ extern "C" bool PassengerInteraction_DesyncImpl(Cls* self, void** arg, uint8_t f
     if (ptr != nullptr) {
         TESObjectREFRSync_Remove(ptr);
         if (flag != 0) {
-            self->unk18 = 0;
+            self->bSynced = 0;
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
@@ -1113,16 +1113,16 @@ extern "C" bool PassengerInteraction_DesyncImpl(Cls* self, void** arg, uint8_t f
 
 // @f4 0x1409c6010
 namespace ns_PassengerInteraction_AssignInteractionImpl {
-struct Object;
+struct PassengerInteraction;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct PassengerInteraction
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int hActor; // +0x10
     unsigned char m14; // +0x14
 };
 
@@ -1169,7 +1169,7 @@ void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitiv
 void* ExtraDataList_AddInteraction(void*, void*);
 void* ExtraDataList_RemoveInteractionByRider(void*, void*);
 
-void PassengerInteraction_AssignInteractionImpl(Object* apArg1, Object2* apArg2)
+void PassengerInteraction_AssignInteractionImpl(PassengerInteraction* apArg1, Object2* apArg2)
 {
     Object3* tmp;
     int tmp2;
@@ -1187,7 +1187,7 @@ void PassengerInteraction_AssignInteractionImpl(Object* apArg1, Object2* apArg2)
         }
         else
         {
-            tmp2 = apArg1->m10;
+            tmp2 = apArg1->hActor;
             void* value4 = tmp;
             ExtraDataList_RemoveInteractionByRider(tmp->m100, &tmp2);
             value7 = (Object4*)value4;
@@ -1535,13 +1535,13 @@ namespace ns_PassengerInteraction_lambda_e3bec4de_operator_call {
 // src: reasoned from PC_PDB_2019 0x1409c69c0
 // PassengerInteraction lambda operator()
 
-struct LocalTESForm
+struct TESForm
 {
     char pad00[0x1A];
-    unsigned char formType;
+    unsigned char cFormType;
 };
 
-extern "C" LocalTESForm* TESForm_GetFormByEditorID_BSFixedString(const void* editorID);
+extern "C" TESForm* TESForm_GetFormByEditorID_BSFixedString(const void* editorID);
 
 struct NamedObject
 {
@@ -1559,30 +1559,30 @@ struct SmartPtr
 
 struct Finder
 {
-    LocalTESForm** form;
+    TESForm** form;
 };
 
 extern "C" void PassengerInteraction_ForEachPassengerInteraction_lambda_e11a9f20(void* list, Finder* finder);
 
 struct Lambda
 {
-    LocalTESForm** form;
+    TESForm** form;
     void* list;
 
     unsigned int PassengerInteraction_lambda_e3bec4de_operator_call(const SmartPtr& arspParent) const;
 };
 
-static inline LocalTESForm* CastKeyword(LocalTESForm* form)
+static inline TESForm* CastKeyword(TESForm* form)
 {
     if (!form)
         return 0;
-    return form->formType == 4 ? form : 0;
+    return form->cFormType == 4 ? form : 0;
 }
 
 unsigned int Lambda::PassengerInteraction_lambda_e3bec4de_operator_call(const SmartPtr& arspParent) const
 {
     unsigned int result = 1;
-    LocalTESForm* found = 0;
+    TESForm* found = 0;
     if (arspParent)
         found = TESForm_GetFormByEditorID_BSFixedString(&arspParent->editorID);
     *form = CastKeyword(found);
@@ -1604,18 +1604,18 @@ namespace ns_PassengerInteraction_lambda_6e953b57_operator_call {
 // src: reasoned from PC_PDB_2019 0x1409c6ab0
 // PassengerInteraction lambda operator()
 
-struct LocalTESForm
+struct TESForm
 {
     char pad00[0x1A];
-    unsigned char formType;
+    unsigned char cFormType;
 };
 
-extern "C" LocalTESForm* TESForm_GetFormByEditorID_BSFixedString(const void* editorID);
+extern "C" TESForm* TESForm_GetFormByEditorID_BSFixedString(const void* editorID);
 
 struct KeywordForm
 {
     virtual ~KeywordForm();
-    virtual bool HasKeyword(const LocalTESForm* keyword, const void* instanceData) const;
+    virtual bool HasKeyword(const TESForm* keyword, const void* instanceData) const;
 };
 
 struct Owner
@@ -1640,7 +1640,7 @@ struct SmartPtr
 struct Lambda
 {
     Owner* owner;
-    LocalTESForm** form;
+    TESForm** form;
 
     unsigned int PassengerInteraction_lambda_6e953b57_operator_call(const SmartPtr& arspParent) const;
 };
@@ -1648,8 +1648,8 @@ struct Lambda
 unsigned int Lambda::PassengerInteraction_lambda_6e953b57_operator_call(const SmartPtr& arspParent) const
 {
     unsigned int result = 1;
-    LocalTESForm* found = TESForm_GetFormByEditorID_BSFixedString(&arspParent->editorID);
-    if (found && found->formType == 4 && owner->keywords.HasKeyword(found, 0))
+    TESForm* found = TESForm_GetFormByEditorID_BSFixedString(&arspParent->editorID);
+    if (found && found->cFormType == 4 && owner->keywords.HasKeyword(found, 0))
     {
         *form = found;
         result = 0;
@@ -2110,7 +2110,7 @@ public:
 extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 
 // src: reasoned name. The object whose part at +0x18 is worked on under the lock.
-struct LockedPartOwner {
+struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
 };
@@ -2119,7 +2119,7 @@ void BSTArray_ForEach_lambda_6b1d99af(void* part, void* argument) throw();  // t
 
 // src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_6b1d99af(LockedPartOwner* owner, void* argument)
+void ExtraInteraction_ForEach_lambda_6b1d99af(ExtraInteraction* owner, void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
     BSTArray_ForEach_lambda_6b1d99af(owner->part, argument);
@@ -2472,7 +2472,7 @@ public:
 extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 
 // src: reasoned name. The object whose part at +0x18 is worked on under the lock.
-struct LockedPartOwner {
+struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
 };
@@ -2481,7 +2481,7 @@ void BSTArray_ForEach_lambda_dbc67aaa(void* part, void* argument) throw();  // t
 
 // src: reasoned name (one instance of a template). Runs 0x1409c72a0 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_dbc67aaa(LockedPartOwner* owner, void* argument)
+void ExtraInteraction_ForEach_lambda_dbc67aaa(ExtraInteraction* owner, void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
     BSTArray_ForEach_lambda_dbc67aaa(owner->part, argument);
@@ -2647,7 +2647,7 @@ public:
 extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 
 // src: reasoned name. The object whose part at +0x18 is worked on under the lock.
-struct LockedPartOwner {
+struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
 };
@@ -2656,7 +2656,7 @@ void BSTArray_ForEach_lambda_e152ac11(void* part, void* argument) throw();  // t
 
 // src: reasoned name (one instance of a template). Runs 0x1409c73e0 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_e152ac11(LockedPartOwner* owner, void* argument)
+void ExtraInteraction_ForEach_lambda_e152ac11(ExtraInteraction* owner, void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
     BSTArray_ForEach_lambda_e152ac11(owner->part, argument);
@@ -2707,7 +2707,7 @@ struct ExtraArrayRecord
     ExtraEntryArray entries;
 };
 
-struct Reference
+struct TESObjectREFR
 {
     ExtraData* GetExtraData()
     {
@@ -2768,7 +2768,7 @@ ExtraArrayRecord* BaseExtraList_GetExtraData(ExtraDataList* records, uint8_t typ
 void BSSpinLock_Lock(SpinLock* lock, uint32_t delay);
 void BSTArray_ForEach_lambda_e152ac11(ExtraEntryArray* entries, const ExtraArrayVisitor& visitor);
 
-void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(Reference* reference, VisitContext* context)
+void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(TESObjectREFR* reference, VisitContext* context)
 {
     ExtraData* extra = reference->GetExtraData();
     ReadAccess access;

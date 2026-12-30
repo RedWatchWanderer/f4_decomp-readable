@@ -66,17 +66,17 @@ struct NavmeshTriangle {
     char pad06[18];
 };
 
-struct BSFastNavmesh {
+struct BSNavmesh {
     char pad00[0x10];
-    NiPoint3* pVertices;
+    NiPoint3* Vertices_pBuffer;
     char pad18[0x10];
-    NavmeshTriangle* pTriangles;
+    NavmeshTriangle* Triangles_pBuffer;
     char pad30[8];
-    uint32_t uiTriangleCount;
+    uint32_t Triangles_iSize;
 };
 
 struct BSFastNavmeshTriLocation {
-    BSFastNavmesh* pNavmesh;
+    BSNavmesh* pNavmesh;
     uint16_t usTriangle;
     char pad0a[6];
     NiPoint3 Location;
@@ -84,7 +84,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSFastNavmeshEdgeHandle {
-    BSFastNavmesh* pNavmesh;
+    BSNavmesh* pNavmesh;
     uint16_t usTriangle;
 };
 
@@ -143,11 +143,11 @@ private:
         if (rBadNodes.size > 0 && static_cast<BSFastNavmeshEdgeHandle*>(rBadNodes.data)[0].pNavmesh) {
             const BSFastNavmeshEdgeHandle& bad = static_cast<BSFastNavmeshEdgeHandle*>(rBadNodes.data)[0];
             uint16_t tri = bad.usTriangle;
-            BSFastNavmesh* mesh = bad.pNavmesh;
+            BSNavmesh* mesh = bad.pNavmesh;
             bStartNearBadNode = StartTriLocation.usTriangle == tri;
-            if (tri < mesh->uiTriangleCount && !bStartNearBadNode) {
-                const NavmeshTriangle& t = mesh->pTriangles[tri];
-                const NiPoint3* verts = mesh->pVertices;
+            if (tri < mesh->Triangles_iSize && !bStartNearBadNode) {
+                const NavmeshTriangle& t = mesh->Triangles_pBuffer[tri];
+                const NiPoint3* verts = mesh->Vertices_pBuffer;
                 NiPoint3 center = verts[t.vertices[0]];
                 center += verts[t.vertices[1]];
                 center += verts[t.vertices[2]];

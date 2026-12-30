@@ -80,9 +80,9 @@ void* getVtablehkpStiffSpringConstraintData()
 
 // @f4 0x141de34c0
 namespace ns_hkpStiffSpringConstraintData_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkpStiffSpringConstraintData;
 
-struct Object
+struct hkpStiffSpringConstraintData
 {
     void* m0; // +0x0
 };
@@ -90,7 +90,7 @@ struct Object
 extern unsigned char hkpStiffSpringConstraintData_vftable[];
 void hkpConstraintData_ctor(void*);
 
-void* hkpStiffSpringConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkpStiffSpringConstraintData_ctor_hkFinishLoadedObjectFlag(hkpStiffSpringConstraintData* apArg1)
 {
     hkpConstraintData_ctor(apArg1);
     apArg1->m0 = hkpStiffSpringConstraintData_vftable;

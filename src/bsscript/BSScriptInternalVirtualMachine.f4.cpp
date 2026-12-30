@@ -559,19 +559,19 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Sub {
+struct LinkerProcessor {
     virtual void vf0();
     virtual void vf8();
     virtual void vf10(void* arg);
 };
 
-struct Obj {
+struct VirtualMachine {
     uint8_t unk00[0xc0];
     BSSpinLock lock;
-    Sub sub_c8;
+    LinkerProcessor sub_c8;
 };
 
-void BSScript_Internal_VirtualMachine_SetLoader(Obj* self, void* arg) {
+void BSScript_Internal_VirtualMachine_SetLoader(VirtualMachine* self, void* arg) {
     LockGuard guard(&self->lock);
     self->sub_c8.vf10(arg);
 }
@@ -2312,9 +2312,9 @@ public:
 };
 
 // Name is a guess: collects every script that has to reload with the given set.
-struct ReloadListBuildFunctor
+struct BuildReloadListFunctor
 {
-    ReloadListBuildFunctor(const BSScript::Internal::VirtualMachine& arVM,
+    BuildReloadListFunctor(const BSScript::Internal::VirtualMachine& arVM,
         const BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy>& arScriptSet,
         BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& arScriptList)
         : pVM(&arVM), rScriptSet(arScriptSet), rScriptList(arScriptList)
@@ -2329,8 +2329,8 @@ struct ReloadListBuildFunctor
     BSTHashMap<BSFixedString, void*, BSTDefaultScatterTable> kTypeMap;   // name is a guess
 };
 
-void BSScript_Internal_BuildReloadListFunctor_BuildChildReferenceMap(ReloadListBuildFunctor* apFunctor);
-void BSScript_Internal_BuildReloadListFunctor_ProcessType(ReloadListBuildFunctor* apFunctor, const BSFixedString* apScript);
+void BSScript_Internal_BuildReloadListFunctor_BuildChildReferenceMap(BuildReloadListFunctor* apFunctor);
+void BSScript_Internal_BuildReloadListFunctor_ProcessType(BuildReloadListFunctor* apFunctor, const BSFixedString* apScript);
 
 namespace BSScript
 {
@@ -2393,7 +2393,7 @@ void BSScript::Internal::VirtualMachine::CalculateFullReloadList(
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(18), false, 0, 0);
     BSAutoLock<BSSpinLock> kLock(kTypeInfoLock);
-    ReloadListBuildFunctor kbuildFunctor(*this, akScriptSet, arkScriptList);
+    BuildReloadListFunctor kbuildFunctor(*this, akScriptSet, arkScriptList);
     BSScript_Internal_BuildReloadListFunctor_BuildChildReferenceMap(&kbuildFunctor);
     typedef BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> ScriptSet;
     ScriptSet::Iterator it(akScriptSet.kTable);
@@ -5258,7 +5258,7 @@ struct UnkSet
 
 void BSTScatterTableBase_ConditionalRemoveImpl_RemoveAllEventRelaysFunctor(UnkSet* set, const UnkKey& key);
 
-struct UnkManager
+struct VirtualMachine
 {
     void BSScript_Internal_VirtualMachine_RemoveAllEventRelays(UnkEntry* entry);
 
@@ -5269,7 +5269,7 @@ struct UnkManager
 };
 
 // Adds the entry to the set under the lock.
-void UnkManager::BSScript_Internal_VirtualMachine_RemoveAllEventRelays(UnkEntry* entry)
+void VirtualMachine::BSScript_Internal_VirtualMachine_RemoveAllEventRelays(UnkEntry* entry)
 {
     AllocatorContext context(0x12);
     BSAutoLock guard(lock);
@@ -9105,8 +9105,8 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 
 struct Created_BSScript_Internal_CodeTasklet_ctor {virtual void Destroy(unsigned);long count;char rest[0x44];Created_BSScript_Internal_CodeTasklet_ctor(void*,void*,void*);static void* operator new(size_t size){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(size,0,false);}};
-struct Owner_BSScript_Internal_VirtualMachine_CreateEmptyTasklet {char first[0x68];void* context;bool BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void*,Created_BSScript_Internal_CodeTasklet_ctor**);};
-bool Owner_BSScript_Internal_VirtualMachine_CreateEmptyTasklet::BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void* arg,Created_BSScript_Internal_CodeTasklet_ctor** output){Context scope(0x13);Created_BSScript_Internal_CodeTasklet_ctor* result=new Created_BSScript_Internal_CodeTasklet_ctor(arg,reinterpret_cast<char*>(this)-0x18,context);Created_BSScript_Internal_CodeTasklet_ctor* old=*output;if(result!=old){if(result)_InterlockedIncrement(&result->count);*output=result;if(old && !_InterlockedDecrement(&old->count))old->Destroy(1);}return true;}
+struct VirtualMachine {char first[0x68];void* context;bool BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void*,Created_BSScript_Internal_CodeTasklet_ctor**);};
+bool VirtualMachine::BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void* arg,Created_BSScript_Internal_CodeTasklet_ctor** output){Context scope(0x13);Created_BSScript_Internal_CodeTasklet_ctor* result=new Created_BSScript_Internal_CodeTasklet_ctor(arg,reinterpret_cast<char*>(this)-0x18,context);Created_BSScript_Internal_CodeTasklet_ctor* old=*output;if(result!=old){if(result)_InterlockedIncrement(&result->count);*output=result;if(old && !_InterlockedDecrement(&old->count))old->Destroy(1);}return true;}
 }   // namespace ns_BSScript_Internal_VirtualMachine_CreateEmptyTasklet
 
 // @f4 0x14273d730
@@ -15290,15 +15290,15 @@ struct ArrayMap {
     return false;
   }
 };
-struct VM;
+struct VirtualMachine;
 struct SaveInterface {
   void *methods;
 };
 struct VMMethods {
   void *operations[61];
-  void (*postError)(VM *, const BSScript::ICachedErrorMessage &, unsigned);
+  void (*postError)(VirtualMachine *, const BSScript::ICachedErrorMessage &, unsigned);
 };
-struct VM {
+struct VirtualMachine {
   VMMethods *methods;
   char bases[16];
   SaveInterface saver;
@@ -15311,7 +15311,7 @@ struct VM {
                        2);
   }
 };
-bool BSScript_Array_LoadArray(ArrayData *, unsigned, IStore *, SaveInterface *, VM *,
+bool BSScript_Array_LoadArray(ArrayData *, unsigned, IStore *, SaveInterface *, VirtualMachine *,
                    bool *);
 void BSsprintf_char_uint64(char *, size_t, const char *, ...);
 extern __declspec(thread) unsigned etMemContextS;
@@ -15323,7 +15323,7 @@ struct MemoryContext {
   void restore() { etMemContextS = previous; }
 };
 // Reads the saved array handles and loads each array, reporting arrays that are missing or fail to load.
-bool BSScript_Internal_VirtualMachine_LoadArrays(VM *vm, IStore *store, unsigned count, bool *arraysValid) {
+bool BSScript_Internal_VirtualMachine_LoadArrays(VirtualMachine *vm, IStore *store, unsigned count, bool *arraysValid) {
   MemoryContext context(20);
   bool success = true;
   ArrayHandle handle = 0;
@@ -20778,7 +20778,7 @@ typedef BSTScatterTableTraits<LocalKey*, LocalValue*, BSTScatterTableDefaultKVSt
                               BSTScatterTableHeapAllocator<ChildEntry>, 8> ChildTraits;
 typedef BSTScatterTableBase<ChildTraits> ChildTable;
 
-struct Owner
+struct VirtualMachine
 {
     unsigned char cData00[0xc0];
     BSSpinLock kLock;
@@ -20797,7 +20797,7 @@ struct lambda
 
 struct BuildReloadListFunctor
 {
-    Owner* pOwner;
+    VirtualMachine* pOwner;
     unsigned char cData08[0x30];
     ChildMap* pChildMapStorage;
 
@@ -20807,7 +20807,7 @@ struct BuildReloadListFunctor
 // src: PC_PDB_2019 0x142762ab0
 void BuildReloadListFunctor::BSScript_Internal_BuildReloadListFunctor_BuildChildReferenceMap()
 {
-    Owner* pObject = pOwner;
+    VirtualMachine* pObject = pOwner;
     lambda kFunctor = { reinterpret_cast<ChildMap*>(&pChildMapStorage) };
     BSAutoLock<BSSpinLock> kLocker(pObject->kLock);
     ChildTable::iterator it = pObject->kTable.begin();

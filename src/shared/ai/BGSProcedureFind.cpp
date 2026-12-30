@@ -167,10 +167,10 @@ struct Settings
     uint32_t count;
 };
 
-struct Source
+struct BGSProcessParams
 {
     char pad00[0x30];
-    uint8_t blocked;
+    uint8_t bPackageDone;
 };
 
 struct Result
@@ -181,10 +181,10 @@ struct Result
     uint8_t found;
 };
 
-struct Context
+struct BGSProcessContext
 {
-    Source* source;
-    Result* result;
+    BGSProcessParams* rParams;
+    Result* rExecState;
 };
 
 extern Settings* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -201,25 +201,25 @@ public:
     virtual void Validate();
     virtual void ValidateExecState();
     virtual void CreateExecState();
-    virtual void InitExecState(Context* ctx);
-    virtual void InitActorLocation(Context* ctx);
+    virtual void InitExecState(BGSProcessContext* ctx);
+    virtual void InitActorLocation(BGSProcessContext* ctx);
     virtual void InitActorAnimPose();
-    virtual void Process(Context* ctx);
+    virtual void Process(BGSProcessContext* ctx);
 };
 
 // src: RTTI (class name)
 class BGSProcedureFind : public BGSProcedureBase
 {
 public:
-    virtual void InitActorLocation(Context* ctx);
+    virtual void InitActorLocation(BGSProcessContext* ctx);
 };
 
-void BGSProcedureFind::InitActorLocation(Context* ctx)
+void BGSProcedureFind::InitActorLocation(BGSProcessContext* ctx)
 {
-    Result* result = ctx->result;
+    Result* result = ctx->rExecState;
     bool empty = result->target == 0;
     InitExecState(ctx);
-    if (empty && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->count > 0 && !ctx->source->blocked)
+    if (empty && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->count > 0 && !ctx->rParams->bPackageDone)
     {
         result->found = 1;
         Process(ctx);
@@ -229,21 +229,21 @@ void BGSProcedureFind::InitActorLocation(Context* ctx)
 
 // @f4 0x1406d1c10
 namespace ns_BGSProcedureFind_InitActorAnimPose {
-struct Cls {
+struct BGSProcedureFind {
     void* vtable;
 };
 
-extern "C" void BGSProcedureFind_InitActorAnimPose(Cls* self, void* arg)
+extern "C" void BGSProcedureFind_InitActorAnimPose(BGSProcedureFind* self, void* arg)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
     void* rsi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arg) + 8);
-    void (*fn48)(Cls*, void*) = reinterpret_cast<void (*)(Cls*, void*)>(vtbl[9]);
+    void (*fn48)(BGSProcedureFind*, void*) = reinterpret_cast<void (*)(BGSProcedureFind*, void*)>(vtbl[9]);
     fn48(self, arg);
     void** argVtbl = *reinterpret_cast<void***>(arg);
     if (*(reinterpret_cast<uint8_t*>(argVtbl) + 0x30) == 0) {
         *(reinterpret_cast<uint8_t*>(rsi) + 0x14) = 1;
         void** vtbl2 = *reinterpret_cast<void***>(self);
-        void (*fn60)(Cls*, void*) = reinterpret_cast<void (*)(Cls*, void*)>(vtbl2[12]);
+        void (*fn60)(BGSProcedureFind*, void*) = reinterpret_cast<void (*)(BGSProcedureFind*, void*)>(vtbl2[12]);
         fn60(self, arg);
     }
 }
@@ -1234,22 +1234,22 @@ void Collection::BGSInventoryList_ForEach_ValidateAndAddToObjectListFunctor(void
 namespace ns_TESContainer_ForEachContainerObject_lambda_c4051fff {
 class TESBoundObject;
 
-struct Element {
-    uint32_t value;
-    TESBoundObject* pointer;
+struct ContainerObject {
+    uint32_t i_count;
+    TESBoundObject* pObj;
 };
 
-struct LimitHolder {
+struct Stack {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t limit;
+    uint64_t spNextStack;
+    uint64_t spExtra;
+    uint32_t uiCount;
 };
 
-struct Context {
-    TESBoundObject* current;
-    LimitHolder* holder;
+struct BGSInventoryItem {
+    TESBoundObject* pObject;
+    Stack* spStackData;
 };
 
 class ValidateAndAddToObjectListFunctor {
@@ -1263,14 +1263,14 @@ public:
     uint8_t flag;
 };
 
-struct Array {
+struct TESContainer {
     void* unk00;
-    Element** items;
-    uint32_t count;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Wrapper {
-    Context* context;
+    BGSInventoryItem* context;
     ValidateAndAddToObjectListFunctor* state;
 };
 
@@ -1279,22 +1279,22 @@ bool HasIndexedStackActivity(const void* apContext, unsigned int auiFlags);
 struct Visitor {
     Wrapper* captures;
 
-    uint32_t operator()(Element* element) const
+    uint32_t operator()(ContainerObject* element) const
     {
         uint32_t result = 1;
         if (element != 0) {
-            Context* ctx = captures->context;
-            TESBoundObject* pointer = element->pointer;
-            uint32_t value = element->value;
-            ctx->current = pointer;
-            LimitHolder* holder = ctx->holder;
+            BGSInventoryItem* ctx = captures->context;
+            TESBoundObject* pointer = element->pObj;
+            uint32_t value = element->i_count;
+            ctx->pObject = pointer;
+            Stack* holder = ctx->spStackData;
             if (holder != 0) {
                 uint32_t limited = value < 1u ? 1u : value;
-                holder->limit = limited;
+                holder->uiCount = limited;
             }
-            Context* ctx2 = captures->context;
+            BGSInventoryItem* ctx2 = captures->context;
             ValidateAndAddToObjectListFunctor* state = captures->state;
-            TESBoundObject* current = ctx2->current;
+            TESBoundObject* current = ctx2->pObject;
             bool check = HasIndexedStackActivity(ctx2, 0);
             if (!state->ValidateAndAddToObjectList(current, check) || state->flag == 0)
                 result = 1;
@@ -1306,15 +1306,15 @@ struct Visitor {
 };
 
 // src: PC_PDB_2019 0x1406d33f0
-uint32_t TESContainer_ForEachContainerObject_lambda_c4051fff(Array* array, Wrapper* wrapper)
+uint32_t TESContainer_ForEachContainerObject_lambda_c4051fff(TESContainer* array, Wrapper* wrapper)
 {
     Visitor visitor = { wrapper };
     uint32_t result = 1;
     uint32_t i = 0;
-    for (; i < array->count; ++i) {
-        result = visitor(array->items[i]);
+    for (; i < array->uiNumContainerObjects; ++i) {
+        result = visitor(array->pContainerObjectsA[i]);
         if (result != 1u)
-            i = array->count;
+            i = array->uiNumContainerObjects;
     }
     return result;
 }
@@ -1420,11 +1420,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1433,7 +1433,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1463,9 +1463,9 @@ namespace ns_BGSProcedureFind_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1491,7 +1491,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -1880,7 +1880,7 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureFindParamTypes_QTypeS()
 
 // @f4 0x1406d3be0
 namespace ns_BGSProcessContext_SetContinueProcessing {
-struct Node
+struct BGSProcessParams
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -1930,17 +1930,17 @@ struct Node
     unsigned char unk2d;
     unsigned char unk2e;
     unsigned char unk2f;
-    unsigned char unk30;
-    unsigned char unk31;
-    unsigned char value;
+    unsigned char bPackageDone;
+    unsigned char bEvaluateConditions;
+    unsigned char bContinueProcessing;
 };
-struct Record
+struct BGSProcessContext
 {
-    Node* target;
+    BGSProcessParams* rParams;
 };
-void BGSProcessContext_SetContinueProcessing(Record* record, unsigned char value)
+void BGSProcessContext_SetContinueProcessing(BGSProcessContext* record, unsigned char value)
 {
-    record->target->value = value;
+    record->rParams->bContinueProcessing = value;
 }
 }   // namespace ns_BGSProcessContext_SetContinueProcessing
 

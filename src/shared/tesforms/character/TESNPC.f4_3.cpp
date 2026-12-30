@@ -102,12 +102,12 @@ struct RemoveItemData {
 };
 
 
-struct ObjectInstance {
-    void* object;
-    TBO_InstanceData* instanceData;
+struct BGSObjectInstance {
+    void* pObject;
+    TBO_InstanceData* spInstanceData;
 
-    ~ObjectInstance() {
-        TBO_InstanceData* p = instanceData;
+    ~BGSObjectInstance() {
+        TBO_InstanceData* p = spInstanceData;
         if (p && p->DecRef() == 0) {
             delete p;
         }
@@ -305,7 +305,7 @@ public:
     bool ProcessGreet(Actor* speaker, int a, int b, TESObjectREFR* c, void* d, bool e, bool f, bool g, bool h);
 };
 
-struct IdList {
+struct PackageSchedule {
     void* data;
     uint32_t size;
 };
@@ -314,8 +314,8 @@ struct TESPackage {
     uint8_t pad00[0x24];
     uint8_t type;
     uint8_t pad25[0x50 - 0x25];
-    IdList idles;
-    IdList* GetIdles() { return &idles; }
+    PackageSchedule idles;
+    PackageSchedule* GetIdles() { return &idles; }
 };
 
 struct UILayout {
@@ -364,8 +364,8 @@ void* Actor_GetCurrentPackage(Actor* actor);
 bool Actor_GetShouldAttackActor(Actor* a, Actor* b, char c);
 bool AIProcess_EnterCombat(void* process, Actor* a, Actor* b, int c);
 bool TESPackage_IsInterruptPackage(void* p);
-void BGSObjectInstance_ctor_TESForm(ObjectInstance* inst, TESBoundObject* object, void* data);
-void Actor_PickpocketAlarm(Actor* a, Actor* b, ObjectInstance* inst, int32_t count);
+void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* inst, TESBoundObject* object, void* data);
+void Actor_PickpocketAlarm(Actor* a, Actor* b, BGSObjectInstance* inst, int32_t count);
 void AIProcess_AddToProcedureIndexRunning(void* process, Actor* actor, int kind);
 bool Actor_GetGhost(Actor* actor);
 bool Actor_GetAllowPickpocket(Actor* actor);
@@ -519,7 +519,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
             RemoveItemData data(apObjecttoGet, aicount, 1, activator);
             data.PushZero();
             target->RemoveItem(data);
-            ObjectInstance objInstance;
+            BGSObjectInstance objInstance;
             BGSObjectInstance_ctor_TESForm(&objInstance, apObjecttoGet, 0);
             Actor_PickpocketAlarm(activator, target, &objInstance, aicount);
         } else if (base && At<uint8_t>(base, 0x24) == 2) {

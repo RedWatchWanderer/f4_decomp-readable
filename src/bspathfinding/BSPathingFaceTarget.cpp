@@ -119,7 +119,7 @@ bool Object::BSPathingFaceTarget_HasFaceTarget() const
 }
 
 // @f4 0x1425346d0
-struct Source {
+struct IMovementState {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -162,7 +162,7 @@ struct OpaqueData {
 
 void BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A(void* result, void* out1, void* out2, void* out3, void* out4, void* tag, bool valid);
 
-void BSPathingFaceTarget_ComputeTargetAngle_IMovementState(void* result, Source* source, void* tag)
+void BSPathingFaceTarget_ComputeTargetAngle_IMovementState(void* result, IMovementState* source, void* tag)
 {
     FloatData first;
     OpaqueData second;

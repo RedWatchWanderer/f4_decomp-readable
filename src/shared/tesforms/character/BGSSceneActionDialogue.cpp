@@ -217,38 +217,38 @@ namespace ns_BGSSceneActionDialogue_InitItem {
 
 
 // A topic as this code reads it: its type at +0x1A and its quest at +0x40.
-struct A8740Topic {
+struct TESTopic {
     char unk00[0x1A];        // 00
-    uint8_t formType;        // 1A
+    uint8_t cFormType;        // 1A
     char unk1B[0x25];        // 1B
-    void* quest;             // 40
+    void* pOwnerQuest;             // 40
 };
 
 // The quest the action belongs to: its owner at +0xA8.
-struct A8740Quest {
+struct BGSScene {
     char unk00[0xA8];        // 00
-    void* owner;             // A8
+    void* pParentQuest;             // A8
 };
 
 // A dialogue scene action as this fixup reads it: form ids until they are resolved.
-struct A8740Action {
+struct BGSSceneActionDialogue {
     char unk00[0x20];             // 00
-    A8740Topic* topic;            // 20
+    TESTopic* pTopic;            // 20
     char unk28[0x28];             // 28
-    BGSKeyword* keyword2;         // 50
-    BGSKeyword* keyword1;         // 58
-    BGSSoundOutput* sound;        // 60
+    BGSKeyword* pAnimFaceArchType;         // 50
+    BGSKeyword* pSubtypeKeyword;         // 58
+    BGSSoundOutput* pOutputModel;        // 60
 };
 
-void BGSSceneAction_InitItem(A8740Action* action, A8740Quest* quest);   // the base action's fixup
-void* TESForm_GetFile(A8740Quest* form, int32_t unk);            // the form's id map
+void BGSSceneAction_InitItem(BGSSceneActionDialogue* action, BGSScene* quest);   // the base action's fixup
+void* TESForm_GetFile(BGSScene* form, int32_t unk);            // the form's id map
 void TESForm_AddCompileIndex(uint32_t* formID, void* map);               // remaps a form id
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                       // looks a form up
-void TESTopic_SetSceneforTopic(A8740Topic* topic, A8740Quest* quest);      // attaches the topic to the quest
+void TESTopic_SetSceneforTopic(TESTopic* topic, BGSScene* quest);      // attaches the topic to the quest
 
 // Resolves a stored form id to a form of the wanted kind (NULL for none or another kind).
 template <class T>
-__forceinline T* A8740Resolve(A8740Quest* quest, uint32_t& formID)
+__forceinline T* A8740Resolve(BGSScene* quest, uint32_t& formID)
 {
     TESForm_AddCompileIndex(&formID, TESForm_GetFile(quest, -1));
     return dynamic_cast<T*>(TESForm_GetFormByNumericID(formID));
@@ -256,39 +256,39 @@ __forceinline T* A8740Resolve(A8740Quest* quest, uint32_t& formID)
 
 // src: reasoned name (a dialogue scene action's fixup after loading; the real name is not known yet).
 // Resolves the topic (type 0x4E, attached to the quest), the sound output and the two keywords from their ids.
-void BGSSceneActionDialogue_InitItem(A8740Action* action, A8740Quest* quest)
+void BGSSceneActionDialogue_InitItem(BGSSceneActionDialogue* action, BGSScene* quest)
 {
     BGSSceneAction_InitItem(action, quest);
-    uint32_t topicID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(action->topic));
+    uint32_t topicID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(action->pTopic));
     TESForm_AddCompileIndex(&topicID, TESForm_GetFile(quest, -1));
     if (topicID) {
-        A8740Topic* topic = reinterpret_cast<A8740Topic*>(TESForm_GetFormByNumericID(topicID));
-        if (topic && topic->formType == 0x4E) {
-            action->topic = topic;
-            topic->quest = quest->owner;
-            TESTopic_SetSceneforTopic(action->topic, quest);
+        TESTopic* topic = reinterpret_cast<TESTopic*>(TESForm_GetFormByNumericID(topicID));
+        if (topic && topic->cFormType == 0x4E) {
+            action->pTopic = topic;
+            topic->pOwnerQuest = quest->pParentQuest;
+            TESTopic_SetSceneforTopic(action->pTopic, quest);
         } else {
-            action->topic = NULL;
+            action->pTopic = NULL;
         }
     }
-    BGSSoundOutput* sound = action->sound;
+    BGSSoundOutput* sound = action->pOutputModel;
     uint32_t formID;
     if (sound) {
         formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sound));
         if (formID && quest) {
             sound = A8740Resolve<BGSSoundOutput>(quest, formID);
         }
-        action->sound = sound;
+        action->pOutputModel = sound;
     }
-    formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(action->keyword1));
+    formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(action->pSubtypeKeyword));
     if (formID && quest) {
-        action->keyword1 = A8740Resolve<BGSKeyword>(quest, formID);
+        action->pSubtypeKeyword = A8740Resolve<BGSKeyword>(quest, formID);
     }
-    formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(action->keyword2));
+    formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(action->pAnimFaceArchType));
     if (formID && quest) {
-        action->keyword2 = A8740Resolve<BGSKeyword>(quest, formID);
+        action->pAnimFaceArchType = A8740Resolve<BGSKeyword>(quest, formID);
     }
-    action->sound = sound;
+    action->pOutputModel = sound;
 }
 }   // namespace ns_BGSSceneActionDialogue_InitItem
 
@@ -483,7 +483,7 @@ struct BGSSceneActionDialogue_OnDelete_Array
 };
 
 // Reasoned: frees the array at 0x30 and empties it.
-struct BGSSceneActionDialogue_OnDelete_Object
+struct BGSSceneActionDialogue
 {
     void BGSSceneActionDialogue_OnDelete();
 
@@ -491,7 +491,7 @@ struct BGSSceneActionDialogue_OnDelete_Object
     BGSSceneActionDialogue_OnDelete_Array array; // 0x30
 };
 
-void BGSSceneActionDialogue_OnDelete_Object::BGSSceneActionDialogue_OnDelete()
+void BGSSceneActionDialogue::BGSSceneActionDialogue_OnDelete()
 {
     array.Free();
 }
@@ -592,7 +592,7 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-class LocalBGSSceneActionDialogue : public BGSSceneAction
+class BGSSceneActionDialogue : public BGSSceneAction
 {
 public:
     char pad8[0x40];
@@ -604,7 +604,7 @@ public:
 };
 
 // Saves the loop timer and input layer, then the base action state.
-void LocalBGSSceneActionDialogue::BGSSceneActionDialogue_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+void BGSSceneActionDialogue::BGSSceneActionDialogue_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     apSaveGameBuffer->Put(fCurrentLoopTimer, sizeof(float));
     uint32_t uilayerID;
@@ -724,7 +724,7 @@ int BGSSceneActionDialogue_lambda_48cb9cd1_operator_call(void* self, Closable21e
 // @f4 0x14059a5b0
 namespace ns_BGSSceneActionDialogue_lambda_48cb9cd1_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -735,7 +735,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSSceneActionDialogue_lambda_48cb9cd1_helper_func_cdecl(Closable221* self)
+int BGSSceneActionDialogue_lambda_48cb9cd1_helper_func_cdecl(BGSBaseAlias* self)
 {
     if (self != NULL) {
         self->close();
@@ -1365,7 +1365,7 @@ void BSTScatterTableKernel_NoOpFunctor_BGSSceneActionDialogue()
 // @f4 0x14059b190
 namespace ns_BGSSceneActionDialogue_QCameraSpeakerTarget {
 // Reasoned: true while bit 21 of the flags at 0x10 is clear.
-struct BGSSceneActionDialogue_QCameraSpeakerTarget_Object
+struct BGSSceneActionDialogue
 {
     bool BGSSceneActionDialogue_QCameraSpeakerTarget() const;
     bool IsFlag21() const { return (bool)flag21; }
@@ -1376,7 +1376,7 @@ struct BGSSceneActionDialogue_QCameraSpeakerTarget_Object
     uint32_t unkHigh : 10;
 };
 
-bool BGSSceneActionDialogue_QCameraSpeakerTarget_Object::BGSSceneActionDialogue_QCameraSpeakerTarget() const
+bool BGSSceneActionDialogue::BGSSceneActionDialogue_QCameraSpeakerTarget() const
 {
     return IsFlag21() ? false : true;
 }
@@ -1384,22 +1384,22 @@ bool BGSSceneActionDialogue_QCameraSpeakerTarget_Object::BGSSceneActionDialogue_
 
 // @f4 0x14059b1a0
 namespace ns_BGSSceneActionDialogue_QDialogueAnimFaceArchType {
-struct UnkObject {
+struct BGSSceneActionDialogue {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pTopic;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t iHeadTrackTargetA_pBuffer;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    void* unk50;
+    void* pAnimFaceArchType;
 };
 
-void* BGSSceneActionDialogue_QDialogueAnimFaceArchType(UnkObject* self) {
-    return self->unk50;
+void* BGSSceneActionDialogue_QDialogueAnimFaceArchType(BGSSceneActionDialogue* self) {
+    return self->pAnimFaceArchType;
 }
 }   // namespace ns_BGSSceneActionDialogue_QDialogueAnimFaceArchType
 
@@ -1418,45 +1418,45 @@ unsigned char BGSSceneActionDialogue_QFaceTargetComplete(const Record_14059b1b0*
 
 // @f4 0x14059b1c0
 namespace ns_BGSSceneActionDialogue_QHeadtrackPlayer {
-struct Record_14059b1c0
+struct BGSSceneActionDialogue
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned int iFlags;
 };
-unsigned char BGSSceneActionDialogue_QHeadtrackPlayer(const Record_14059b1c0* record)
+unsigned char BGSSceneActionDialogue_QHeadtrackPlayer(const BGSSceneActionDialogue* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 17);
+    unsigned char bits = static_cast<unsigned char>(record->iFlags >> 17);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSSceneActionDialogue_QHeadtrackPlayer
 
 // @f4 0x14059b1d0
 namespace ns_BGSSceneActionDialogue_QKeepHeadtrackTarget {
-struct Record_14059b1d0
+struct BGSSceneActionDialogue
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned int iFlags;
 };
-unsigned char BGSSceneActionDialogue_QKeepHeadtrackTarget(const Record_14059b1d0* record)
+unsigned char BGSSceneActionDialogue_QKeepHeadtrackTarget(const BGSSceneActionDialogue* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 12);
+    unsigned char bits = static_cast<unsigned char>(record->iFlags >> 12);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSSceneActionDialogue_QKeepHeadtrackTarget
 
 // @f4 0x14059b1e0
 namespace ns_BGSSceneActionDialogue_QLockPlayerControls {
-struct Record_14059b1e0
+struct BGSSceneActionDialogue
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned int iFlags;
 };
-unsigned char BGSSceneActionDialogue_QLockPlayerControls(const Record_14059b1e0* record)
+unsigned char BGSSceneActionDialogue_QLockPlayerControls(const BGSSceneActionDialogue* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 20);
+    unsigned char bits = static_cast<unsigned char>(record->iFlags >> 20);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSSceneActionDialogue_QLockPlayerControls
@@ -1483,80 +1483,80 @@ float BGSSceneActionDialogue_QMaxLoopTime(LevelHolder* object)
 namespace ns_BGSSceneActionDialogue_QMinLoopTime {
 // The object whose value this accessor exposes; only the fields before the
 // returned one are named here.
-struct UnkLevelHolder_14059b200
+struct BGSSceneActionDialogue
 {
     void* vtable;      // 00
     uint64_t unk08;    // 08
     uint64_t unk10;    // 10
     uint64_t unk18;    // 18
-    uint64_t unk20;    // 20
-    uint32_t unk28;    // 28
-    float unk2C;       // 2C
+    uint64_t pTopic;    // 20
+    uint32_t fMaxLoopTime;    // 28
+    float fMinLoopTime;       // 2C
 };
 
-float BGSSceneActionDialogue_QMinLoopTime(UnkLevelHolder_14059b200* self)
+float BGSSceneActionDialogue_QMinLoopTime(BGSSceneActionDialogue* self)
 {
-    return self->unk2C;
+    return self->fMinLoopTime;
 }
 }   // namespace ns_BGSSceneActionDialogue_QMinLoopTime
 
 // @f4 0x14059b210
 namespace ns_BGSSceneActionDialogue_QSoundOutputModel {
-struct UnkObject {
+struct BGSSceneActionDialogue {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pTopic;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t iHeadTrackTargetA_pBuffer;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    void* unk60;
+    uint64_t pAnimFaceArchType;
+    uint64_t pSubtypeKeyword;
+    void* pOutputModel;
 };
 
-void* BGSSceneActionDialogue_QSoundOutputModel(UnkObject* self) {
-    return self->unk60;
+void* BGSSceneActionDialogue_QSoundOutputModel(BGSSceneActionDialogue* self) {
+    return self->pOutputModel;
 }
 }   // namespace ns_BGSSceneActionDialogue_QSoundOutputModel
 
 // @f4 0x14059b220
 namespace ns_BGSSceneActionDialogue_QStartedTalking {
-struct Record_14059b220
+struct BGSSceneActionDialogue
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned int iFlags;
 };
-unsigned char BGSSceneActionDialogue_QStartedTalking(const Record_14059b220* record)
+unsigned char BGSSceneActionDialogue_QStartedTalking(const BGSSceneActionDialogue* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 14);
+    unsigned char bits = static_cast<unsigned char>(record->iFlags >> 14);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_BGSSceneActionDialogue_QStartedTalking
 
 // @f4 0x14059b230
 namespace ns_BGSSceneActionDialogue_QSubtypeKeyword {
-struct UnkObject {
+struct BGSSceneActionDialogue {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pTopic;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t iHeadTrackTargetA_pBuffer;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
+    uint64_t pAnimFaceArchType;
+    void* pSubtypeKeyword;
 };
 
-void* BGSSceneActionDialogue_QSubtypeKeyword(UnkObject* self) {
-    return self->unk58;
+void* BGSSceneActionDialogue_QSubtypeKeyword(BGSSceneActionDialogue* self) {
+    return self->pSubtypeKeyword;
 }
 }   // namespace ns_BGSSceneActionDialogue_QSubtypeKeyword
 

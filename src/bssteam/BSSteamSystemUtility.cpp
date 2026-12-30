@@ -224,15 +224,15 @@ namespace ns_BSSteamSystemUtility_DoInitialize {
 extern "C" __declspec(dllimport) bool SteamAPI_Init();
 
 // src: reasoned layout: the Steam wrapper keeps the SteamAPI_Init result at +0x128
-struct SteamWrapperView {
+struct BSSteamSystemUtility {
     char unk000[0x128];
-    bool initialized;  // 128
+    bool bSteamInitialized;  // 128
 };
 
 // src: Steamworks import (SteamAPI_Init); stores whether Steam started. Name unknown.
-void BSSteamSystemUtility_DoInitialize(SteamWrapperView* wrapper)
+void BSSteamSystemUtility_DoInitialize(BSSteamSystemUtility* wrapper)
 {
-    wrapper->initialized = SteamAPI_Init();
+    wrapper->bSteamInitialized = SteamAPI_Init();
 }
 }   // namespace ns_BSSteamSystemUtility_DoInitialize
 
@@ -248,15 +248,15 @@ namespace ns_BSSteamSystemUtility_DoUpdate {
 extern "C" __declspec(dllimport) void SteamAPI_RunCallbacks();
 
 // src: reasoned layout: the Steam wrapper keeps the SteamAPI_Init result at +0x128
-struct SteamWrapperView {
+struct BSSteamSystemUtility {
     char unk000[0x128];
-    bool initialized;  // 128
+    bool bSteamInitialized;  // 128
 };
 
 // src: Steamworks import (SteamAPI_RunCallbacks); pumps Steam callbacks once Steam started. Name unknown.
-void BSSteamSystemUtility_DoUpdate(SteamWrapperView* wrapper)
+void BSSteamSystemUtility_DoUpdate(BSSteamSystemUtility* wrapper)
 {
-    if (wrapper->initialized) {
+    if (wrapper->bSteamInitialized) {
         SteamAPI_RunCallbacks();
     }
 }

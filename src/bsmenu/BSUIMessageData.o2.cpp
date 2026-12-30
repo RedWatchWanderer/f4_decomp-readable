@@ -49,32 +49,32 @@ void* UIMessageDataFactory_CreateT_BSUIScaleformData(Object2* apArg1)
 
 // @f4 0x1420500c0
 namespace ns_BSUIScaleformData_ctor {
-struct Object;
+struct BSUIScaleformData;
 
-struct Object
+struct BSUIScaleformData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* pScaleformEvent; // +0x18
 };
 
 extern unsigned char BSUIScaleformData_vftable[];
 void UIMessage_ctor(void*);
 
-void* BSUIScaleformData_ctor(Object* apArg1)
+void* BSUIScaleformData_ctor(BSUIScaleformData* apArg1)
 {
     UIMessage_ctor(apArg1);
     apArg1->m0 = BSUIScaleformData_vftable;
-    apArg1->m18 = 0;
+    apArg1->pScaleformEvent = 0;
     return apArg1;
 }
 }   // namespace ns_BSUIScaleformData_ctor
 
 // @f4 0x142050170
 namespace ns_BSUIScaleformData_scalar_deleting_dtor {
-struct Object;
+struct BSUIScaleformData;
 
-struct Object
+struct BSUIScaleformData
 {
     void* m0; // +0x0
 };
@@ -84,9 +84,9 @@ extern unsigned char IUIMessageData_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void UIMessage_dtor(Object*, int);
+void UIMessage_dtor(BSUIScaleformData*, int);
 
-void* BSUIScaleformData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSUIScaleformData_scalar_deleting_dtor(BSUIScaleformData* apArg1, int apArg2)
 {
     apArg1->m0 = IUIMessageData_vftable;
     UIMessage_dtor(apArg1, apArg2);

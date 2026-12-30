@@ -85,9 +85,9 @@ public:
     char unk38[0x50 - 0x38];
 };
 
-struct Member
+struct hkbGeneratorPartitionInfo
 {
-    Member() { hkbGeneratorPartitionInfo_ctor(); }
+    hkbGeneratorPartitionInfo() { hkbGeneratorPartitionInfo_ctor(); }
     void hkbGeneratorPartitionInfo_ctor() throw();
 
     char unk00[0x28];
@@ -101,7 +101,7 @@ public:
     hkbGenerator(int nodeType) : hkbNode(nodeType), m_syncInfo(0) { flags |= 1; }
     virtual ~hkbGenerator();
 
-    Member unk50;          // 50
+    hkbGeneratorPartitionInfo unk50;          // 50
     hkbGeneratorSyncInfo* m_syncInfo;                    // 78
 };
 
@@ -271,17 +271,17 @@ void BGSGamebryoSequenceGenerator::generate(const hkbContext &context, const hkb
 // @f4 0x14171dc80
 namespace ns_BGSGamebryoSequenceGenerator_activate {
 // src: reasoned layout: a counter at +0xb0 and a flag at +0xb4
-struct State {
+struct BGSGamebryoSequenceGenerator {
     char unk000[0xb0];
-    unsigned int count;  // b0
-    bool dirty;          // b4
+    unsigned int m_fTime;  // b0
+    bool m_bDelayedActivate;          // b4
 };
 
 // src: reasoned; clears the counter and marks the state dirty. Name unknown.
-void BGSGamebryoSequenceGenerator_activate(State* state)
+void BGSGamebryoSequenceGenerator_activate(BGSGamebryoSequenceGenerator* state)
 {
-    state->count = 0;
-    state->dirty = true;
+    state->m_fTime = 0;
+    state->m_bDelayedActivate = true;
 }
 }   // namespace ns_BGSGamebryoSequenceGenerator_activate
 
@@ -289,7 +289,7 @@ void BGSGamebryoSequenceGenerator_activate(State* state)
 namespace ns_BGSGamebryoSequenceGenerator_deactivate {
 
 
-struct SequenceEntry
+struct BGSGamebryoSequenceTrigger
 {
 	uint64_t                     unk00;     // 00
 	uint64_t                     unk08;     // 08
@@ -312,15 +312,15 @@ struct GeneratorObserver
 
 extern GeneratorObserver* IGamebryoSequenceGeneratorHolderSingleton_pInstance;
 
-class SequenceGenerator
+class BGSGamebryoSequenceGenerator
 {
 public:
 	void BGSGamebryoSequenceGenerator_deactivate();
 
 	uint8_t        unk00[0xA0];
-	SequenceEntry* entries;           // A0
-	int32_t        size;              // A8
-	int32_t        capacityAndFlags;  // AC
+	BGSGamebryoSequenceTrigger* m_events_m_data;           // A0
+	int32_t        m_events_m_size;              // A8
+	int32_t        m_events_m_capacityAndFlags;  // AC
 	struct State
 	{
 		void Reset()
@@ -335,14 +335,14 @@ public:
 	State          state;             // B0
 };
 
-void SequenceGenerator::BGSGamebryoSequenceGenerator_deactivate()
+void BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator_deactivate()
 {
 	state.Reset();
-	SequenceEntry* data = entries;
-	int count = size;
+	BGSGamebryoSequenceTrigger* data = m_events_m_data;
+	int count = m_events_m_size;
 	for (int i = count - 1; i >= 0; --i)
-		data[i].~SequenceEntry();
-	size = 0;
+		data[i].~BGSGamebryoSequenceTrigger();
+	m_events_m_size = 0;
 	if (IGamebryoSequenceGeneratorHolderSingleton_pInstance)
 		IGamebryoSequenceGeneratorHolderSingleton_pInstance->OnReset(this);
 }

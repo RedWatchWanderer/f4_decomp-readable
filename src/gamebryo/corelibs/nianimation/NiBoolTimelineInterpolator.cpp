@@ -123,22 +123,22 @@ NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_ctor_NiBoolData(NiBoolTim
 
 // @f4 0x141c34a20
 namespace ns_NiBoolTimelineInterpolator_ctor_bool {
-struct Object
+struct NiBoolTimelineInterpolator
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned int u30;
-	unsigned char u34;
+	unsigned int m_uiPreviousIdx;
+	unsigned char m_bPreviousValue;
 };
 extern void* NiBoolTimelineInterpolator_vftable[];
-void NiBoolInterpolator_ctor_bool(Object* apThis);
+void NiBoolInterpolator_ctor_bool(NiBoolTimelineInterpolator* apThis);
 
-Object* NiBoolTimelineInterpolator_ctor_bool(Object* apThis)
+NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_ctor_bool(NiBoolTimelineInterpolator* apThis)
 {
 	NiBoolInterpolator_ctor_bool(apThis);
 	apThis->pVtable = NiBoolTimelineInterpolator_vftable;
-	apThis->u30 = 0;
-	apThis->u34 = 0;
+	apThis->m_uiPreviousIdx = 0;
+	apThis->m_bPreviousValue = 0;
 	return apThis;
 }
 }   // namespace ns_NiBoolTimelineInterpolator_ctor_bool

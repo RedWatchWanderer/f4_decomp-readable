@@ -48,14 +48,14 @@ bool BGSAttackDataForm_lambda_4b841932_operator_call(void* context, ManagedObjec
 
 // @f4 0x1401380f0
 namespace ns_BGSAttackDataForm_ctor {
-struct Object
+struct BGSAttackDataForm
 {
 	void** pVtable;
 	volatile unsigned __int64 u8;
 };
 extern void* BGSAttackDataForm_vftable[];
 
-Object* BGSAttackDataForm_ctor(Object* apThis)
+BGSAttackDataForm* BGSAttackDataForm_ctor(BGSAttackDataForm* apThis)
 {
 	apThis->pVtable = BGSAttackDataForm_vftable;
 	apThis->u8 = 0;
@@ -72,18 +72,18 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct BGSAttackDataForm
 {
 	void** pVtable;
-	NiRefObject* p8;
+	NiRefObject* spAttackDataMap;
 };
 extern void* BGSAttackDataForm_vftable[];
 extern void* BaseFormComponent_vftable[];
 
-void BGSAttackDataForm_dtor(Object* apThis)
+void BGSAttackDataForm_dtor(BGSAttackDataForm* apThis)
 {
 	apThis->pVtable = BGSAttackDataForm_vftable;
-	if (NiRefObject* p8 = apThis->p8)
+	if (NiRefObject* p8 = apThis->spAttackDataMap)
 	{
 		if (_InterlockedDecrement(&p8->m_uiRefCount) == 0)
 			p8->DeleteThis();
@@ -184,46 +184,46 @@ extern "C" void BGSAttackDataForm_Load(void* self, void* a, void* b)
 // @f4 0x140138380
 namespace ns_BGSAttackDataForm_AllocateData {
 // A reference-counted object whose second virtual slot releases it.  src: reasoned name
-struct RefCounted {
+struct BGSAttackDataMap {
     virtual void slot0();
     virtual void Release();   // +0x08
-    int32_t refCount;         // +0x08
+    int32_t m_uiRefCount;         // +0x08
 };
 
 // The owner holding one reference-counted slot.  src: reasoned name
-struct Owner {
+struct BGSAttackDataForm {
     char pad00[8];
-    RefCounted* object;       // +0x08
+    BGSAttackDataMap* spAttackDataMap;       // +0x08
 };
 
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 
 extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* state);
-extern "C" RefCounted* BGSAttackDataMap_ctor(void* memory);
+extern "C" BGSAttackDataMap* BGSAttackDataMap_ctor(void* memory);
 
 // Creates the owner's object once and stores it with an added reference.
 // src: reasoned name
-void BGSAttackDataForm_AllocateData(Owner* self)
+void BGSAttackDataForm_AllocateData(BGSAttackDataForm* self)
 {
-    if (self->object != NULL)
+    if (self->spAttackDataMap != NULL)
         return;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    RefCounted* object = (RefCounted*)((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(0x48, 0, false);
+    BGSAttackDataMap* object = (BGSAttackDataMap*)((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(0x48, 0, false);
     if (object != NULL)
         object = BGSAttackDataMap_ctor(object);
 
-    RefCounted* previous = self->object;
+    BGSAttackDataMap* previous = self->spAttackDataMap;
     if (previous != object) {
         if (object != NULL)
-            _InterlockedIncrement((long*)&object->refCount);
+            _InterlockedIncrement((long*)&object->m_uiRefCount);
 
-        self->object = object;
+        self->spAttackDataMap = object;
 
-        if (previous != NULL && _InterlockedDecrement((long*)&previous->refCount) == 0)
+        if (previous != NULL && _InterlockedDecrement((long*)&previous->m_uiRefCount) == 0)
             previous->Release();
     }
 }
@@ -232,28 +232,28 @@ void BGSAttackDataForm_AllocateData(Owner* self)
 // @f4 0x140138410
 namespace ns_BGSAttackDataForm_SetAttackDataMap {
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct BGSAttackDataMap {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long refCount;
 };
 
 // An object holding a counted pointer at +0x8.  src: reasoned name
-struct Holder {
+struct BGSAttackDataForm {
     char unknown000[0x8];
-    RefObject* object;
+    BGSAttackDataMap* spAttackDataMap;
 
-    void BGSAttackDataForm_SetAttackDataMap(RefObject* other);
+    void BGSAttackDataForm_SetAttackDataMap(BGSAttackDataMap* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BGSAttackDataForm_SetAttackDataMap(RefObject* other)
+void BGSAttackDataForm::BGSAttackDataForm_SetAttackDataMap(BGSAttackDataMap* other)
 {
-    RefObject* old = object;
+    BGSAttackDataMap* old = spAttackDataMap;
     if (old != other) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        spAttackDataMap = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -443,8 +443,8 @@ inline MemoryManager* GetMemoryManager()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObject {
-    virtual ~RefObject();
+struct BGSAttackDataMap {
+    virtual ~BGSAttackDataMap();
     virtual void DeleteThis();
 
     volatile long refCount;
@@ -461,12 +461,12 @@ class BGSAttackDataForm : public BaseFormComponent {
 public:
     virtual ~BGSAttackDataForm() throw()
     {
-        RefObject* map = attackDataMap;
+        BGSAttackDataMap* map = attackDataMap;
         if (map && _InterlockedDecrement(&map->refCount) == 0)
             map->DeleteThis();
     }
 
-    RefObject* attackDataMap;
+    BGSAttackDataMap* attackDataMap;
 };
 
 // Deleting destructor: drops the attack data map and frees the component when asked to.

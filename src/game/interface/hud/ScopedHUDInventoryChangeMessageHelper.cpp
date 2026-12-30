@@ -85,24 +85,24 @@ void HUDInventoryChangeMessageEvent_HandlePlayerItemAdded(void* self, void* arEx
 
 // @f4 0x140ae11f0
 namespace ns_HUDInventoryChangeMessageEvent_ctor_TESBoundObject {
-struct Object;
+struct HUDInventoryChangeMessageEvent;
 
-struct Object
+struct HUDInventoryChangeMessageEvent
 {
-	unsigned __int64 u0;
+	unsigned __int64 pBoundObject;
 	Member8_Object k8;
-	unsigned int u10;
-	unsigned int u14;
+	unsigned int Count;
+	unsigned int eChangeType;
 };
 
 void BSFixedStringCS_ctor_char(void*, unsigned __int64);
 
-Object* HUDInventoryChangeMessageEvent_ctor_TESBoundObject(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3, unsigned int auiArg4)
+HUDInventoryChangeMessageEvent* HUDInventoryChangeMessageEvent_ctor_TESBoundObject(HUDInventoryChangeMessageEvent* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3, unsigned int auiArg4)
 {
-	apThis->u0 = auiArg1;
+	apThis->pBoundObject = auiArg1;
 	BSFixedStringCS_ctor_char(&apThis->k8, auiArg2);
-	apThis->u10 = (unsigned int)auiArg3;
-	apThis->u14 = (unsigned int)auiArg4;
+	apThis->Count = (unsigned int)auiArg3;
+	apThis->eChangeType = (unsigned int)auiArg4;
 	return apThis;
 }
 }   // namespace ns_HUDInventoryChangeMessageEvent_ctor_TESBoundObject
@@ -210,10 +210,10 @@ struct Array
     }
 };
 
-struct Scope
+struct ScopedHUDInventoryChangeMessageHelper
 {
-    void* boundObject;
-    Array array;
+    void* pBoundObject;
+    Array RemoveItemDataA;
 };
 
 struct Notifier
@@ -243,11 +243,11 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate(Array* array);
 void BSTArrayBase_dtor(Base* base);
 
 // src: PC_PDB_2019 0x140ae1280
-void ScopedHUDInventoryChangeMessageHelper_dtor(Scope* self)
+void ScopedHUDInventoryChangeMessageHelper_dtor(ScopedHUDInventoryChangeMessageHelper* self)
 {
-    Event* it = self->array.begin();
-    Event* last = self->array.end();
-    Array* array = &self->array;
+    Event* it = self->RemoveItemDataA.begin();
+    Event* last = self->RemoveItemDataA.end();
+    Array* array = &self->RemoveItemDataA;
 
     for (; it != last; ++it)
     {

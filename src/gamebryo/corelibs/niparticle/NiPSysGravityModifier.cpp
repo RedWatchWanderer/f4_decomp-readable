@@ -36,7 +36,7 @@ namespace ns_NiPSysGravityModifier_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct Point3_NiPSysGravityModifier_CreateClone
+struct NiPoint3
 {
 	float x;
 	float y;
@@ -50,7 +50,7 @@ struct NiPSysGravityModifier
 {
 	void* vtbl;
 	char pad08[0x30];
-	Point3_NiPSysGravityModifier_CreateClone gravityAxis;  // +0x38
+	NiPoint3 gravityAxis;  // +0x38
 	float decay;                       // +0x44
 	float strength;                    // +0x48
 	uint32_t forceType;                // +0x4C
@@ -100,10 +100,10 @@ NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloni
 
 // @f4 0x141c5efb0
 namespace ns_NiPSysGravityModifier_CopyMembers {
-struct Object;
+struct NiPSysGravityModifier;
 struct Arg1;
 
-struct Object
+struct NiPSysGravityModifier
 {
 	char pad00[0x38];
 	unsigned int u38;
@@ -114,7 +114,7 @@ struct Object
 	unsigned int u4c;
 	unsigned int u50;
 	unsigned int u54;
-	unsigned char u58;
+	unsigned char m_bWorldAligned;
 };
 
 struct Arg1
@@ -133,7 +133,7 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysGravityModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiPSysGravityModifier_CopyMembers(NiPSysGravityModifier* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
 	apArg1->u38 = apThis->u38;
@@ -144,7 +144,7 @@ void NiPSysGravityModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u4c = apThis->u4c;
 	apArg1->u50 = apThis->u50;
 	apArg1->u54 = apThis->u54;
-	unsigned char u582 = apThis->u58;
+	unsigned char u582 = apThis->m_bWorldAligned;
 	apArg1->u58 = (unsigned char)u582;
 }
 }   // namespace ns_NiPSysGravityModifier_CopyMembers
@@ -363,12 +363,12 @@ void NiPSysGravityModifier_SaveBinary(int64_t self,int64_t *kStream)
 // @f4 0x141c5f3e0
 namespace ns_NiPSysGravityModifier_ctor_char {
 struct SceneObject;
-struct Point3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 
-    Point3(const Point3& point) : x(point.x), y(point.y), z(point.z) {}
+    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
 };
 enum GravityForceType {
     PlanarForce,
@@ -383,7 +383,7 @@ class NiPSysGravityModifier {
 public:
     virtual ~NiPSysGravityModifier();
 
-    NiPSysGravityModifier(SceneObject* object, const Point3& axis, float decay,
+    NiPSysGravityModifier(SceneObject* object, const NiPoint3& axis, float decay,
                           float strength, GravityForceType force, float turbulence, float scale)
         : gravityObject(object), gravityAxis(axis), decay(decay), strength(strength),
           force(force), turbulence(turbulence), scale(scale), worldAligned(false)
@@ -391,7 +391,7 @@ public:
     }
 
     NiPSysGravityModifier* NiPSysGravityModifier_ctor_char(const char* name, SceneObject* object,
-                                       const Point3& axis, float decay, float strength,
+                                       const NiPoint3& axis, float decay, float strength,
                                        GravityForceType force, float turbulence, float scale);
 
 private:
@@ -401,7 +401,7 @@ private:
     bool active;
     void* modifierState;
     SceneObject* gravityObject;
-    Point3 gravityAxis;
+    NiPoint3 gravityAxis;
     float decay;
     float strength;
     GravityForceType force;
@@ -411,7 +411,7 @@ private:
 };
 
 NiPSysGravityModifier* NiPSysGravityModifier::NiPSysGravityModifier_ctor_char(
-    const char* name, SceneObject* object, const Point3& axis, float decay,
+    const char* name, SceneObject* object, const NiPoint3& axis, float decay,
     float strength, GravityForceType force, float turbulence, float scale)
 {
     FixedString modifierName;
@@ -562,7 +562,7 @@ void CreateNS_NiPSysGravityModifier_Create(void)
 
 // @f4 0x141c60360
 namespace ns_NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -571,12 +571,12 @@ struct Stream
 	virtual void F4();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType(Stream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType(NiBinaryStream* apThis, void* apValue)
 {
-	apThis->iPos += apThis->Read(apValue, 4);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType
 
@@ -620,15 +620,15 @@ void NiStreamLoadEnum_NiPSysGravityModifier_ForceType(char* apThis, void* apValu
 
 // @f4 0x141c603d0
 namespace ns_NiStreamSaveEnum_NiPSysGravityModifier_ForceType {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiPSysGravityModifier_ForceType(Object* object, void* context)
+void NiStreamSaveEnum_NiPSysGravityModifier_ForceType(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -693,19 +693,19 @@ void NiExp(void)
 
 // @f4 0x141c604a0
 namespace ns_NiParticleInfo_QLastUpdate {
-struct C {
+struct NiParticleInfo {
     long long unk00;
     long long unk08;
     unsigned char pad10;
     unsigned char pad11;
     unsigned char pad12;
     unsigned char pad13;
-    float unk14;
+    float m_fLastUpdate;
 };
 
-float NiParticleInfo_QLastUpdate(C* self)
+float NiParticleInfo_QLastUpdate(NiParticleInfo* self)
 {
-    return self->unk14;
+    return self->m_fLastUpdate;
 }
 }   // namespace ns_NiParticleInfo_QLastUpdate
 

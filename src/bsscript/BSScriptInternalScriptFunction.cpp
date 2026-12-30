@@ -78,7 +78,7 @@ Record_BSScript_Internal_ScriptFunction_CreationParameters_ctor::Record_BSScript
 
 // @f4 0x1427ac9f0
 namespace ns_BSScript_Internal_ScriptFunction_dtor {
-struct Object;
+struct ScriptFunction;
 
 class BSFixedString
 {
@@ -88,17 +88,17 @@ public:
 	void* data;
 };
 
-struct Member30_Object
+struct VDescTable
 {
 	char data[0x18];
 };
 
-struct Member48_Object
+struct PackedInstructionStream
 {
 	char data[0x18];
 };
 
-struct Object
+struct ScriptFunction
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -106,8 +106,8 @@ struct Object
 	BSFixedString k18;
 	BSFixedString k20;
 	char pad28[0x8];
-	Member30_Object k30;
-	Member48_Object k48;
+	VDescTable k30;
+	PackedInstructionStream k48;
 	BSFixedString k60;
 	BSFixedString k68;
 	char pad70[0x8];
@@ -122,7 +122,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_ByteCode_PackedInstructionStream_dtor(void*);
 void BSScript_Internal_VDescTable_dtor(void*);
 
-void BSScript_Internal_ScriptFunction_dtor(Object* apThis)
+void BSScript_Internal_ScriptFunction_dtor(ScriptFunction* apThis)
 {
 	unsigned __int64 u782 = apThis->u78;
 	apThis->pVtable = BSScript_Internal_ScriptFunction_vftable;
@@ -144,42 +144,42 @@ void BSScript_Internal_ScriptFunction_dtor(Object* apThis)
 
 // @f4 0x1427acaa0
 namespace ns_BSScript_Internal_ScriptFunction_GetName {
-struct UnkObject {
+struct ScriptFunction {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* BSScript_Internal_ScriptFunction_GetName(UnkObject* self) {
+void* BSScript_Internal_ScriptFunction_GetName(ScriptFunction* self) {
     return &self->unk10;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetName
 
 // @f4 0x1427acab0
 namespace ns_BSScript_Internal_ScriptFunction_GetObjectTypeName {
-struct UnkObject {
+struct ScriptFunction {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint8_t unk18;
 };
 
-void* BSScript_Internal_ScriptFunction_GetObjectTypeName(UnkObject* self) {
+void* BSScript_Internal_ScriptFunction_GetObjectTypeName(ScriptFunction* self) {
     return &self->unk18;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetObjectTypeName
 
 // @f4 0x1427acac0
 namespace ns_BSScript_Internal_ScriptFunction_GetStateName {
-struct UnkObject {
+struct ScriptFunction {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t sName;
+    uint64_t sObjName;
     uint8_t unk20;
 };
 
-void* BSScript_Internal_ScriptFunction_GetStateName(UnkObject* self) {
+void* BSScript_Internal_ScriptFunction_GetStateName(ScriptFunction* self) {
     return &self->unk20;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetStateName
@@ -187,23 +187,23 @@ void* BSScript_Internal_ScriptFunction_GetStateName(UnkObject* self) {
 // @f4 0x1427acad0
 namespace ns_BSScript_Internal_ScriptFunction_GetReturnType {
 // An eight-byte value returned through memory.
-struct Value
+struct TypeInfo
 {
-    Value(const Value& other) : value(other.value) {}
+    TypeInfo(const TypeInfo& other) : value(other.value) {}
 
     uint64_t value;
 };
 
-struct Object
+struct ScriptFunction
 {
-    Value BSScript_Internal_ScriptFunction_GetReturnType() const;
+    TypeInfo BSScript_Internal_ScriptFunction_GetReturnType() const;
 
     uint8_t unk00[0x28];
-    Value value; // 0x28
+    TypeInfo value; // 0x28
 };
 
 // Returns a copy of the value.
-Value Object::BSScript_Internal_ScriptFunction_GetReturnType() const
+TypeInfo ScriptFunction::BSScript_Internal_ScriptFunction_GetReturnType() const
 {
     return value;
 }
@@ -211,7 +211,7 @@ Value Object::BSScript_Internal_ScriptFunction_GetReturnType() const
 
 // @f4 0x1427acaf0
 namespace ns_BSScript_Internal_ScriptFunction_GetParamCount {
-struct C {
+struct ScriptFunction {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -222,7 +222,7 @@ struct C {
     unsigned short unk38;
 };
 
-unsigned short BSScript_Internal_ScriptFunction_GetParamCount(C* self)
+unsigned short BSScript_Internal_ScriptFunction_GetParamCount(ScriptFunction* self)
 {
     return self->unk38;
 }
@@ -230,9 +230,9 @@ unsigned short BSScript_Internal_ScriptFunction_GetParamCount(C* self)
 
 // @f4 0x1427acb00
 namespace ns_BSScript_Internal_ScriptFunction_GetParam {
-struct Object;
+struct ScriptFunction;
 
-struct Object
+struct ScriptFunction
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -240,7 +240,7 @@ struct Object
 
 void BSScript_Internal_VDescTable_GetParam(void*);
 
-void BSScript_Internal_ScriptFunction_GetParam(Object* apArg1)
+void BSScript_Internal_ScriptFunction_GetParam(ScriptFunction* apArg1)
 {
     BSScript_Internal_VDescTable_GetParam(&apArg1->m30);
 }
@@ -248,7 +248,7 @@ void BSScript_Internal_ScriptFunction_GetParam(Object* apArg1)
 
 // @f4 0x1427acb10
 namespace ns_BSScript_Internal_ScriptFunction_GetStackFrameSize {
-class Object {
+class ScriptFunction {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -262,7 +262,7 @@ public:
 };
 
 // Slot 5 plus the span last - first.
-int32_t BSScript_Internal_ScriptFunction_GetStackFrameSize(Object* object)
+int32_t BSScript_Internal_ScriptFunction_GetStackFrameSize(ScriptFunction* object)
 {
     int32_t span = object->last - object->first;
     return object->Base() + span;
@@ -286,14 +286,14 @@ bool GetIsNative(const ScriptFunction*)
 
 // @f4 0x1427acb50
 namespace ns_BSScript_Internal_ScriptFunction_GetIsStatic {
-struct UnkObject {
+struct ScriptFunction {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
@@ -302,14 +302,14 @@ struct UnkObject {
     uint8_t unk5A;
 };
 
-unsigned int BSScript_Internal_ScriptFunction_GetIsStatic(UnkObject* self) {
+unsigned int BSScript_Internal_ScriptFunction_GetIsStatic(ScriptFunction* self) {
     return self->unk5A;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetIsStatic
 
 // @f4 0x1427acb60
 namespace ns_BSScript_Internal_ScriptFunction_GetIsEmpty {
-struct Object
+struct ScriptFunction
 {
     bool BSScript_Internal_ScriptFunction_GetIsEmpty() const;
 
@@ -318,7 +318,7 @@ struct Object
 };
 
 // Compares the field with zero.
-bool Object::BSScript_Internal_ScriptFunction_GetIsEmpty() const
+bool ScriptFunction::BSScript_Internal_ScriptFunction_GetIsEmpty() const
 {
     return value == 0;
 }
@@ -347,7 +347,7 @@ unsigned short BSScript_Internal_ScriptFunction_GetFunctionType(C* self)
 
 // @f4 0x1427acb80
 namespace ns_BSScript_Internal_ScriptFunction_GetUserFlags {
-struct UnkObject {
+struct ScriptFunction {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -359,30 +359,30 @@ struct UnkObject {
     int unk40;
 };
 
-int BSScript_Internal_ScriptFunction_GetUserFlags(UnkObject* self) {
+int BSScript_Internal_ScriptFunction_GetUserFlags(ScriptFunction* self) {
     return self->unk40;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetUserFlags
 
 // @f4 0x1427acb90
 namespace ns_BSScript_Internal_ScriptFunction_GetDocString {
-struct UnkObject {
+struct ScriptFunction {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t kInstructions_pkInstructions;
     uint64_t unk58;
     uint8_t unk60;
 };
 
-void* BSScript_Internal_ScriptFunction_GetDocString(UnkObject* self) {
+void* BSScript_Internal_ScriptFunction_GetDocString(ScriptFunction* self) {
     return &self->unk60;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_GetDocString
@@ -502,18 +502,18 @@ void ScriptFunction::InsertLocals(StackFrame& arFrame) const
 
 // @f4 0x1427accb0
 namespace ns_BSScript_Internal_ScriptFunction_Call {
-struct Object
+struct Stack
 {
     uint8_t unknown000[0x58];
-    uint32_t count;
+    uint32_t uiFrames;
 };
 
-extern "C" bool BSScript_Internal_VirtualMachine_StartScriptExecution(void* context, Object* inner);
+extern "C" bool BSScript_Internal_VirtualMachine_StartScriptExecution(void* context, Stack* inner);
 
-int BSScript_Internal_ScriptFunction_Call(void* object, Object* const& source, void* data, void* context, bool flag)
+int BSScript_Internal_ScriptFunction_Call(void* object, Stack* const& source, void* data, void* context, bool flag)
 {
-    Object* inner = source;
-    if (inner != nullptr && inner->count > 0)
+    Stack* inner = source;
+    if (inner != nullptr && inner->uiFrames > 0)
     {
         if (flag)
             return 1;
@@ -526,7 +526,7 @@ int BSScript_Internal_ScriptFunction_Call(void* object, Object* const& source, v
 // @f4 0x1427acd00
 namespace ns_BSScript_Internal_ScriptFunction_GetSourceFilename {
 // Stand-in for the object whose member at +0x68 is handed out by address.
-struct OwnerAt68 {
+struct ScriptFunction {
     void* unk00;    // +0x00
     void* unk08;    // +0x08
     void* unk10;    // +0x10
@@ -543,7 +543,7 @@ struct OwnerAt68 {
     uint8_t mem68;  // +0x68
 };
 
-void* BSScript_Internal_ScriptFunction_GetSourceFilename(OwnerAt68* self)
+void* BSScript_Internal_ScriptFunction_GetSourceFilename(ScriptFunction* self)
 {
     return &self->mem68;
 }

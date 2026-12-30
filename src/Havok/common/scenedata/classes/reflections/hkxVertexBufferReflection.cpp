@@ -57,26 +57,26 @@ void* getVtablehkxVertexBuffer(void* apArg1, void* apArg2, void* apArg3, void* a
 
 // @f4 0x141a979d0
 namespace ns_hkxVertexBuffer_VertexData_dtor {
-struct Object;
+struct VertexData;
 struct Object2;
 
-struct Object
+struct VertexData
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
-    void* m20; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
-    void* m30; // +0x30
-    int m38; // +0x38
-    int m3c; // +0x3c
-    void* m40; // +0x40
-    int m48; // +0x48
-    int m4c; // +0x4c
+    void* m_vectorData_m_data; // +0x0
+    int m_vectorData_m_size; // +0x8
+    int m_vectorData_m_capacityAndFlags; // +0xc
+    void* m_floatData_m_data; // +0x10
+    int m_floatData_m_size; // +0x18
+    int m_floatData_m_capacityAndFlags; // +0x1c
+    void* m_uint32Data_m_data; // +0x20
+    int m_uint32Data_m_size; // +0x28
+    int m_uint32Data_m_capacityAndFlags; // +0x2c
+    void* m_uint16Data_m_data; // +0x30
+    int m_uint16Data_m_size; // +0x38
+    int m_uint16Data_m_capacityAndFlags; // +0x3c
+    void* m_uint8Data_m_data; // +0x40
+    int m_uint8Data_m_size; // +0x48
+    int m_uint8Data_m_capacityAndFlags; // +0x4c
 };
 
 struct Object2
@@ -90,48 +90,48 @@ struct Object2
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void hkxVertexBuffer_VertexData_dtor(Object* apArg1)
+void hkxVertexBuffer_VertexData_dtor(VertexData* apArg1)
 {
-    int value = apArg1->m4c;
-    apArg1->m48 = 0;
+    int value = apArg1->m_uint8Data_m_capacityAndFlags;
+    apArg1->m_uint8Data_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m40, value & 0x3fffffff);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_uint8Data_m_data, value & 0x3fffffff);
     }
-    apArg1->m40 = 0;
-    apArg1->m4c = 0x80000000;
-    int value2 = (&apArg1->m3c)[0];
-    apArg1->m38 = 0;
+    apArg1->m_uint8Data_m_data = 0;
+    apArg1->m_uint8Data_m_capacityAndFlags = 0x80000000;
+    int value2 = (&apArg1->m_uint16Data_m_capacityAndFlags)[0];
+    apArg1->m_uint16Data_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m30, (value2 & 0x3fffffff) + (value2 & 0x3fffffff));
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_uint16Data_m_data, (value2 & 0x3fffffff) + (value2 & 0x3fffffff));
     }
-    apArg1->m30 = 0;
-    (&apArg1->m3c)[0] = 0x80000000;
-    int value3 = apArg1->m2c;
-    apArg1->m28 = 0;
+    apArg1->m_uint16Data_m_data = 0;
+    (&apArg1->m_uint16Data_m_capacityAndFlags)[0] = 0x80000000;
+    int value3 = apArg1->m_uint32Data_m_capacityAndFlags;
+    apArg1->m_uint32Data_m_size = 0;
     if (value3 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m20, (value3 & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_uint32Data_m_data, (value3 & 0x3fffffff) * 4);
     }
-    apArg1->m20 = 0;
-    apArg1->m2c = 0x80000000;
-    int value4 = (&apArg1->m1c)[0];
-    apArg1->m18 = 0;
+    apArg1->m_uint32Data_m_data = 0;
+    apArg1->m_uint32Data_m_capacityAndFlags = 0x80000000;
+    int value4 = (&apArg1->m_floatData_m_capacityAndFlags)[0];
+    apArg1->m_floatData_m_size = 0;
     if (value4 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m10, (value4 & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_floatData_m_data, (value4 & 0x3fffffff) * 4);
     }
-    apArg1->m10 = 0;
-    (&apArg1->m1c)[0] = 0x80000000;
-    int value5 = apArg1->mc;
-    apArg1->m8 = 0;
+    apArg1->m_floatData_m_data = 0;
+    (&apArg1->m_floatData_m_capacityAndFlags)[0] = 0x80000000;
+    int value5 = apArg1->m_vectorData_m_capacityAndFlags;
+    apArg1->m_vectorData_m_size = 0;
     if (value5 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m0, (value5 & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_vectorData_m_data, (value5 & 0x3fffffff) * 4);
     }
-    apArg1->mc = 0x80000000;
-    (&apArg1->m0)[0] = 0;
+    apArg1->m_vectorData_m_capacityAndFlags = 0x80000000;
+    (&apArg1->m_vectorData_m_data)[0] = 0;
 }
 }   // namespace ns_hkxVertexBuffer_VertexData_dtor
 

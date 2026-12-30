@@ -18,64 +18,64 @@
 
 // @f4 0x141978040
 namespace ns_hkgpIndexedMesh_ctor {
-struct Object;
+struct hkgpIndexedMesh;
 
-struct Object
+struct hkgpIndexedMesh
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
+    void* m_vertices_m_allocator; // +0x10
+    void* m_vertices_m_used; // +0x18
+    int m_vertices_m_numUsed; // +0x20
     uint8_t pad24[0x4];
-    void* m28; // +0x28
-    void* m30; // +0x30
-    int m38; // +0x38
+    void* m_triangles_m_allocator; // +0x28
+    void* m_triangles_m_used; // +0x30
+    int m_triangles_m_numUsed; // +0x38
     uint8_t pad3c[0x4];
-    void* m40; // +0x40
-    int m48; // +0x48
-    unsigned int m4c; // +0x4c
-    void* m50; // +0x50
-    int m58; // +0x58
-    unsigned int m5c; // +0x5c
-    int m60; // +0x60
+    void* m_vMap_m_map_m_elem; // +0x40
+    int m_vMap_m_map_m_numElems; // +0x48
+    unsigned int m_vMap_m_map_m_hashMod; // +0x4c
+    void* m_eMap_m_buckets_m_data; // +0x50
+    int m_eMap_m_buckets_m_size; // +0x58
+    unsigned int m_eMap_m_buckets_m_capacityAndFlags; // +0x5c
+    int m_eMap_m_numItems; // +0x60
     uint8_t pad64[0x4];
-    void* m68; // +0x68
-    int m70; // +0x70
-    unsigned int m74; // +0x74
+    void* m_invalidTriangles_m_data; // +0x68
+    int m_invalidTriangles_m_size; // +0x70
+    unsigned int m_invalidTriangles_m_capacityAndFlags; // +0x74
     uint8_t pad78[0x8];
-    void* m80; // +0x80
-    int m88; // +0x88
-    unsigned int m8c; // +0x8c
+    void* m_sets_m_data; // +0x80
+    int m_sets_m_size; // +0x88
+    unsigned int m_sets_m_capacityAndFlags; // +0x8c
 };
 
 extern unsigned char hkgpIndexedMesh_vftable[];
 void hkgpIndexedMesh_reset(void*);
 
-void* hkgpIndexedMesh_ctor(Object* apArg1)
+void* hkgpIndexedMesh_ctor(hkgpIndexedMesh* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
-    apArg1->m30 = 0;
-    apArg1->m38 = 0;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_vertices_m_allocator = 0;
+    apArg1->m_vertices_m_used = 0;
+    apArg1->m_vertices_m_numUsed = 0;
+    apArg1->m_triangles_m_allocator = 0;
+    apArg1->m_triangles_m_used = 0;
+    apArg1->m_triangles_m_numUsed = 0;
     (&apArg1->m0)[0] = hkgpIndexedMesh_vftable;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    (&apArg1->m4c)[0] = 0xffffffff;
-    apArg1->m50 = 0;
-    apArg1->m58 = 0;
-    (&apArg1->m5c)[0] = 0x80000000;
-    apArg1->m60 = 0;
-    apArg1->m68 = 0;
-    apArg1->m70 = 0;
-    (&apArg1->m74)[0] = 0x80000000;
-    apArg1->m80 = 0;
-    apArg1->m88 = 0;
-    apArg1->m8c = 0x80000000;
+    apArg1->m_vMap_m_map_m_elem = 0;
+    apArg1->m_vMap_m_map_m_numElems = 0;
+    (&apArg1->m_vMap_m_map_m_hashMod)[0] = 0xffffffff;
+    apArg1->m_eMap_m_buckets_m_data = 0;
+    apArg1->m_eMap_m_buckets_m_size = 0;
+    (&apArg1->m_eMap_m_buckets_m_capacityAndFlags)[0] = 0x80000000;
+    apArg1->m_eMap_m_numItems = 0;
+    apArg1->m_invalidTriangles_m_data = 0;
+    apArg1->m_invalidTriangles_m_size = 0;
+    (&apArg1->m_invalidTriangles_m_capacityAndFlags)[0] = 0x80000000;
+    apArg1->m_sets_m_data = 0;
+    apArg1->m_sets_m_size = 0;
+    apArg1->m_sets_m_capacityAndFlags = 0x80000000;
     hkgpIndexedMesh_reset(apArg1);
     return apArg1;
 }
@@ -134,20 +134,20 @@ void hkgpIndexedMesh::reset() {
 
 // @f4 0x1419783a0
 namespace ns_hkgpIndexedMesh_appendFromMesh {
-struct Inner
+struct Vertex
 {
     uint64_t unk00;
     uint64_t unk08;
     void* pointer;
 };
 
-struct Node
+struct Triangle
 {
-    Node* __restrict next;
+    Triangle* __restrict next;
     uint64_t unk08;
-    Inner* first;
-    Inner* second;
-    Inner* third;
+    Vertex* first;
+    Vertex* second;
+    Vertex* third;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
@@ -164,22 +164,22 @@ struct Info
     void* third;
 };
 
-struct Source
+struct hkgpIndexedMesh
 {
     uint64_t unk00;
     int64_t unk08;
     uint32_t unk10;
-    uint64_t unk20;
+    uint64_t m_vertices_m_used;
     uint64_t unk18;
-    uint64_t unk28;
-    Node* head;
+    uint64_t m_triangles_m_allocator;
+    Triangle* m_triangles_m_used;
 };
 
 extern void hkgpIndexedMesh_appendTriangle_int(void* owner, Info* info, void* arg3, uint64_t arg4, uint32_t arg5) throw();
-void hkgpIndexedMesh_appendFromMesh(void* __restrict owner, Source* __restrict source)
+void hkgpIndexedMesh_appendFromMesh(void* __restrict owner, hkgpIndexedMesh* __restrict source)
 {
     uint8_t marker;
-    Node* __restrict node = (&source->head)[0];
+    Triangle* __restrict node = (&source->m_triangles_m_used)[0];
     void* active;
     active = node ? &marker : 0;
     while (active)
@@ -210,18 +210,18 @@ struct Triangle {
     int material;
 };
 
-struct Geometry {
+struct hkGeometry {
     char unk00[0x20];
-    Triangle* m_triangles;  // 20 (an hkArray)
-    int m_trianglesSize;              // 28
+    Triangle* m_triangles_m_data;  // 20 (an hkArray)
+    int m_triangles_m_size;              // 28
 };
 
 // src: PC_PDB_2019 0x141978440 (hkgpIndexedMesh::appendFromGeometry)
 // Appends every triangle of the geometry.
-void hkgpIndexedMesh_appendFromGeometry(void* mesh, const Geometry* geometry)
+void hkgpIndexedMesh_appendFromGeometry(void* mesh, const hkGeometry* geometry)
 {
-    for (int i = 0; i < geometry->m_trianglesSize; ++i) {
-        hkgpIndexedMesh_appendTriangle_hkGeometry(mesh, &geometry->m_triangles[i], i);
+    for (int i = 0; i < geometry->m_triangles_m_size; ++i) {
+        hkgpIndexedMesh_appendTriangle_hkGeometry(mesh, &geometry->m_triangles_m_data[i], i);
     }
 }
 }   // namespace ns_hkgpIndexedMesh_appendFromGeometry
@@ -942,28 +942,28 @@ namespace ns_hkgpIndexedMesh_getReachableRing {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-struct hkgpIdxTriangle
+struct Triangle
 {
     char m_pad[0x28];
     unsigned __int64 m_links[3];   // 0x28
     inline unsigned __int64 link(int i) const { return m_links[i]; }
 };
-struct hkgpIdxEdge
+struct Edge
 {
-    inline hkgpIdxEdge() {}
-    inline hkgpIdxEdge(hkgpIdxTriangle* t, unsigned i) : m_triangle(t), m_index(i) {}
-    inline hkgpIdxEdge(unsigned __int64 uid) { m_index = (unsigned)(uid & 3); uid = hkClearBits(uid, 3); m_triangle = *(hkgpIdxTriangle**)&uid; }
+    inline Edge() {}
+    inline Edge(Triangle* t, unsigned i) : m_triangle(t), m_index(i) {}
+    inline Edge(unsigned __int64 uid) { m_index = (unsigned)(uid & 3); uid = hkClearBits(uid, 3); m_triangle = *(Triangle**)&uid; }
     static inline unsigned ip1mod3(unsigned i) { return ((0x09 >> (i << 1)) & 3); }
     static inline unsigned ip2mod3(unsigned i) { return ((0x12 >> (i << 1)) & 3); }
     inline unsigned __int64 uid() const { return (*(const unsigned __int64*)&m_triangle) + (unsigned __int64)m_index; }
-    inline hkgpIdxEdge next() const { return hkgpIdxEdge(m_triangle, ip1mod3(m_index)); }
-    inline hkgpIdxEdge prev() const { return hkgpIdxEdge(m_triangle, ip2mod3(m_index)); }
-    inline hkgpIdxEdge link() const { return hkgpIdxEdge(m_triangle->link(m_index)); }
-    inline hkgpIdxEdge turnCcw() const { return link().next(); }
-    inline hkgpIdxEdge turnCw() const { return prev().link(); }
-    inline bool operator==(const hkgpIdxEdge& e) const { return uid() == e.uid(); }
-    inline bool operator!=(const hkgpIdxEdge& e) const { return uid() != e.uid(); }
-    hkgpIdxTriangle* m_triangle;   // 0x0
+    inline Edge next() const { return Edge(m_triangle, ip1mod3(m_index)); }
+    inline Edge prev() const { return Edge(m_triangle, ip2mod3(m_index)); }
+    inline Edge link() const { return Edge(m_triangle->link(m_index)); }
+    inline Edge turnCcw() const { return link().next(); }
+    inline Edge turnCw() const { return prev().link(); }
+    inline bool operator==(const Edge& e) const { return uid() == e.uid(); }
+    inline bool operator!=(const Edge& e) const { return uid() != e.uid(); }
+    Triangle* m_triangle;   // 0x0
     unsigned m_index;              // 0x8
 };
 
@@ -971,13 +971,13 @@ struct hkgpIdxEdge
 struct hkgpIndexedMesh
 {
     char m_layout[0x90];
-    int getReachableRing(hkgpIdxEdge edge, hkArray<hkgpIdxTriangle*, hkContainerHeapAllocator>& ring) const;
+    int getReachableRing(Edge edge, hkArray<Triangle*, hkContainerHeapAllocator>& ring) const;
 };
 
-int hkgpIndexedMesh::getReachableRing(hkgpIdxEdge edge, hkArray<hkgpIdxTriangle*, hkContainerHeapAllocator>& ring) const
+int hkgpIndexedMesh::getReachableRing(Edge edge, hkArray<Triangle*, hkContainerHeapAllocator>& ring) const
 {
     int n = 0;
-    const hkgpIdxEdge start(edge.m_triangle, edge.m_index); hkgpIdxEdge e; e = start;
+    const Edge start(edge.m_triangle, edge.m_index); Edge e; e = start;
     do
     {
         ++n;
@@ -1510,11 +1510,11 @@ extern "C" void hkAlgorithm_quickSortRecursive_hkgpIndexedMesh(void** arr, int f
 struct Triangle;
 
 // src: PC_PDB_2019 0x14197aec0
-struct SortLess {
+struct SortByAscendingReferences {
     unsigned char m_state;
 };
 
-void hkAlgorithm_quickSort_hkgpIndexedMesh(Triangle** pArr, int iSize, SortLess cmpLess) {
+void hkAlgorithm_quickSort_hkgpIndexedMesh(Triangle** pArr, int iSize, SortByAscendingReferences cmpLess) {
     if (iSize > 1) {
         hkAlgorithm_quickSortRecursive_hkgpIndexedMesh((void**)pArr, 0, iSize - 1, cmpLess.m_state);
     }
@@ -2188,7 +2188,7 @@ namespace ns_hkArrayBase_hkgpIndexedMeshDefinitions_Triangle_clearAndDeallocate 
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -2197,7 +2197,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkgpIndexedMeshDefinitions_Triangle_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkgpIndexedMeshDefinitions_Triangle_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -2547,7 +2547,7 @@ template void hkArrayBase<hkgpIndexedMeshDefinitions::Vertex*>::_pushBack(hkMemo
 namespace ns_hkArrayBase_hkgpIndexedMeshDefinitions_Edge_pushBack {
 struct LocalPtrArray;
 
-struct TwoQwordEntry
+struct Edge
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -2555,18 +2555,18 @@ struct TwoQwordEntry
 
 struct TwoQwordEntryArray
 {
-    TwoQwordEntry* data;
+    Edge* data;
     int32_t size;
     uint32_t capacityBits;
 };
 void hkArrayUtil_reserveMore(void*,LocalPtrArray*,uint32_t);
 
-void hkArrayBase_hkgpIndexedMeshDefinitions_Edge_pushBack(TwoQwordEntryArray* array, void* lock, const TwoQwordEntry* entry)
+void hkArrayBase_hkgpIndexedMeshDefinitions_Edge_pushBack(TwoQwordEntryArray* array, void* lock, const Edge* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (LocalPtrArray*)array, 0x10);
 
-    TwoQwordEntry* slot = array->data + array->size;
+    Edge* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 
@@ -3241,17 +3241,17 @@ struct PtrArray {
     uint32_t capacity;
 };
 
-struct PtrArrayHolder {
-    PtrArray* array;
+struct RingCollector {
+    PtrArray* m_ring;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, PtrArray* array, uint32_t itemSize);
 
-void hkgpIndexedMeshInternals_RingCollector_appendTriangle(PtrArrayHolder* holder, void* value)
+void hkgpIndexedMeshInternals_RingCollector_appendTriangle(RingCollector* holder, void* value)
 {
-    PtrArray* array = holder->array;
+    PtrArray* array = holder->m_ring;
 
     if (array->size == (array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
@@ -3480,16 +3480,16 @@ template class hkArray<hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>;
 namespace ns_hkArray_hkgpIndexedMesh_SetInfos_hkContainerHeapAllocator_expandOne {
 struct PtrArray;
 
-struct Object
+struct SetInfos
 {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
+    void* m_links_m_data;
+    uint32_t m_links_m_size;
+    uint32_t m_links_m_capacityAndFlags;
 };
 
 struct EntryArray
 {
-    Object* data;
+    SetInfos* data;
     int32_t size;
     uint32_t flags;
 };
@@ -3497,17 +3497,17 @@ struct EntryArray
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,PtrArray*,uint32_t);
 
-Object* hkArray_hkgpIndexedMesh_SetInfos_hkContainerHeapAllocator_expandOne(EntryArray* array)
+SetInfos* hkArray_hkgpIndexedMesh_SetInfos_hkContainerHeapAllocator_expandOne(EntryArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PtrArray*)array, 0x10);
 
-    Object* entry = array->data + array->size;
+    SetInfos* entry = array->data + array->size;
     if (entry != 0)
     {
-        entry->unk0c = 0x80000000;
-        entry->unk00 = 0;
-        entry->unk08 = 0;
+        entry->m_links_m_capacityAndFlags = 0x80000000;
+        entry->m_links_m_data = 0;
+        entry->m_links_m_size = 0;
     }
 
     return array->data + array->size++;
@@ -4086,7 +4086,7 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 
 // @f4 0x14197cf10
 namespace ns_hkArray_pushBack_hkgpIndexedMeshDefinitions_Edge {
-struct Entry
+struct Edge
 {
     uint64_t unknown000;
     uint64_t unknown008;
@@ -4094,7 +4094,7 @@ struct Entry
 
 struct Array
 {
-    Entry* entries;
+    Edge* entries;
     int32_t count;
     int32_t capacityAndFlags;
 };
@@ -4103,11 +4103,11 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_reserveMore(unsigned char* allocator, Array* array, int entrySize);
 
-void hkArray_pushBack_hkgpIndexedMeshDefinitions_Edge(Array* array, const Entry* source)
+void hkArray_pushBack_hkgpIndexedMeshDefinitions_Edge(Array* array, const Edge* source)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Entry));
-    Entry* entry = array->entries + array->count;
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Edge));
+    Edge* entry = array->entries + array->count;
     if (entry != nullptr)
     {
         entry->unknown000 = source->unknown000;

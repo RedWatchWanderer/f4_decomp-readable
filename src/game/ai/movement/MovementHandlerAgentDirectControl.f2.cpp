@@ -16,28 +16,28 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-struct Vec3
+struct NiPoint3
 {
     float x, y, z;
 };
 
 extern const float real_3c23d70a;
 
-class Object
+class MovementHandlerAgentDirectControl
 {
 public:
-    void MovementHandlerAgentDirectControl_RampToRotationSpeed(const Vec3* value, float amount);
-    void MovementHandlerAgentDirectControl_SetRotationSpeed(const Vec3* value) throw();
+    void MovementHandlerAgentDirectControl_RampToRotationSpeed(const NiPoint3* value, float amount);
+    void MovementHandlerAgentDirectControl_SetRotationSpeed(const NiPoint3* value) throw();
 
     char pad00[0x44];
-    float amount;               // 0x44
+    float State_fMovementRotationSpeedMultTimeLeft;               // 0x44
     char pad48[0x50 - 0x48];
     BSReadWriteLock lock;       // 0x50
     char pad58[0x68 - 0x58];
-    Vec3 stored;      // 0x68
+    NiPoint3 stored;      // 0x68
 };
 
-void Object::MovementHandlerAgentDirectControl_RampToRotationSpeed(const Vec3* value, float newAmount)
+void MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_RampToRotationSpeed(const NiPoint3* value, float newAmount)
 {
     BSAutoWriteLock guard(&lock);
     if (newAmount < real_3c23d70a)
@@ -49,6 +49,6 @@ void Object::MovementHandlerAgentDirectControl_RampToRotationSpeed(const Vec3* v
         stored.x = value->x;
         stored.y = value->y;
         stored.z = value->z;
-        amount = newAmount;
+        State_fMovementRotationSpeedMultTimeLeft = newAmount;
     }
 }

@@ -165,9 +165,9 @@ inline SingletonStandIn::SingletonStandIn(FOCollisionListener* self) {
 
 // @f4 0x140630c30
 namespace ns_FOCollisionListener_dtor {
-struct Object;
+struct FOCollisionListener;
 
-struct Object
+struct FOCollisionListener
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -179,7 +179,7 @@ extern void* FOCollisionListener_vftable[];
 unsigned __int64 FOCollisionListener_ClearDamageImpacts();
 unsigned __int64 BSTArray_dtor_FOCollisionListener(void*);
 
-void FOCollisionListener_dtor(Object* apThis)
+void FOCollisionListener_dtor(FOCollisionListener* apThis)
 {
 	apThis->pVtable = FOCollisionListener_vftable;
 	unsigned __int64 clearDamageImpacts = FOCollisionListener_ClearDamageImpacts();
@@ -440,7 +440,7 @@ struct ImpactArray : BSTArrayHeapAllocator, BSTArrayBase
 
 typedef ImpactArray<ObjectDamageImpactData> DamageImpactArray;
 
-class LocalFOCollisionListener
+class FOCollisionListener
 {
 public:
     void* m_vtable;                            // +0x00
@@ -450,7 +450,7 @@ public:
     void FOCollisionListener_ClearDamageImpacts();
 };
 
-void LocalFOCollisionListener::FOCollisionListener_ClearDamageImpacts()
+void FOCollisionListener::FOCollisionListener_ClearDamageImpacts()
 {
     ObjectDamageImpactData* items = (ObjectDamageImpactData*)DamageImpactA.data;
     if (items) {
@@ -979,9 +979,9 @@ RefCell42a* NiPointer_bhkNPCollisionObject_operator_assign_FOCollisionListener(R
 
 // @f4 0x140631b20
 namespace ns_FOCollisionListener_scalar_deleting_dtor {
-struct Object;
+struct FOCollisionListener;
 
-struct Object
+struct FOCollisionListener
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -992,12 +992,12 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char FOCollisionListener_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_FOCollisionListener;
-void* FOCollisionListener_ClearDamageImpacts(Object*, int);
+void* FOCollisionListener_ClearDamageImpacts(FOCollisionListener*, int);
 void* BSTArray_dtor_FOCollisionListener(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* FOCollisionListener_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* FOCollisionListener_scalar_deleting_dtor(FOCollisionListener* apArg1, int apArg2)
 {
     apArg1->m0 = FOCollisionListener_vftable;
     FOCollisionListener_ClearDamageImpacts(apArg1, apArg2);
@@ -1017,11 +1017,11 @@ void* FOCollisionListener_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x140631ba0
 namespace ns_FOCollisionListener_ObjectDamageImpactData_scalar_deleting_dtor {
-struct ReferencedObject
+struct bhkNPCollisionObject
 {
-    virtual ~ReferencedObject();
+    virtual ~bhkNPCollisionObject();
     virtual void DeleteThis();
-    long references;
+    long m_uiRefCount;
 };
 
 struct MemoryManager;
@@ -1031,23 +1031,23 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* address, bool aligned);
 void ActorCause_DecRefCount(void* data);
 
-struct ResourceHolder
+struct ObjectDamageImpactData
 {
-    ReferencedObject* object;
+    bhkNPCollisionObject* spBody;
     uint64_t state;
-    void* data;
+    void* spCause;
 
-    ResourceHolder* FOCollisionListener_ObjectDamageImpactData_scalar_deleting_dtor(uint32_t deletionFlags);
+    ObjectDamageImpactData* FOCollisionListener_ObjectDamageImpactData_scalar_deleting_dtor(uint32_t deletionFlags);
 };
 
-ResourceHolder* ResourceHolder::FOCollisionListener_ObjectDamageImpactData_scalar_deleting_dtor(uint32_t deletionFlags)
+ObjectDamageImpactData* ObjectDamageImpactData::FOCollisionListener_ObjectDamageImpactData_scalar_deleting_dtor(uint32_t deletionFlags)
 {
-    if (data)
+    if (spCause)
     {
-        ActorCause_DecRefCount(data);
+        ActorCause_DecRefCount(spCause);
     }
-    ReferencedObject* previous = object;
-    if (previous && _InterlockedDecrement(&previous->references) == 0)
+    bhkNPCollisionObject* previous = spBody;
+    if (previous && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
     {
         previous->DeleteThis();
     }

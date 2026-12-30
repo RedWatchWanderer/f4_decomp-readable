@@ -137,10 +137,10 @@ struct BSFixedString
     void* data;
 };
 
-class LocalFlashLocationText : public HUDComponentBase
+class FlashLocationText : public HUDComponentBase
 {
 public:
-    LocalFlashLocationText* FlashLocationText_ctor(const void* arFlashObject, const char* apMemberName);
+    FlashLocationText* FlashLocationText_ctor(const void* arFlashObject, const char* apMemberName);
 
     ManualCountdownTimer LocationTextDisplayTimer;
     BSFixedString MostRecentLocationText;
@@ -148,14 +148,14 @@ public:
 
 extern const HUDModeInitParams* nsHUDModes_QLocationTextModesA();
 extern void BSGFxObject_SetMemberString(void* object, const char* member, const char* value);
-extern bool BSGFxDisplayObject_SetText(LocalFlashLocationText* self, const char* text);
+extern bool BSGFxDisplayObject_SetText(FlashLocationText* self, const char* text);
 extern void* FlashLocationText_vftable_BSGFxDisplayObject[];
 extern void* FlashLocationText_vftable_BSTEventSink[];
 extern const char str_empty_11[];
 extern const char str_autoSize[];
 extern const char str_left[];
 
-LocalFlashLocationText* LocalFlashLocationText::FlashLocationText_ctor(const void* arFlashObject, const char* apMemberName)
+FlashLocationText* FlashLocationText::FlashLocationText_ctor(const void* arFlashObject, const char* apMemberName)
 {
     HUDComponentBase_ctor(arFlashObject, apMemberName, nsHUDModes_QLocationTextModesA());
     vtable = FlashLocationText_vftable_BSGFxDisplayObject;
@@ -509,31 +509,31 @@ uint64_t FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor(uint64
 // @f4 0x140b35970
 namespace ns_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_OnDirectionalHitIndicatorActive {
 struct Localm1e8;
-struct Object;
+struct SingleDirectionalHitIndicator;
 
 struct Localm1e8
 {
 	char pad00[0x1d0];
 };
 
-struct Memberb0_Object
+struct BSGFxDisplayObject
 {
 	char data[0x8];
 };
 
-struct Object
+struct SingleDirectionalHitIndicator
 {
 	char pad00[0xb0];
-	Memberb0_Object kb0;
+	BSGFxDisplayObject Arc_mc;
 };
 
-void BSGFxDisplayObjectScopedUpdate_ctor(void*, Object*);
+void BSGFxDisplayObjectScopedUpdate_ctor(void*, SingleDirectionalHitIndicator*);
 void BSGFxDisplayObjectScopedUpdate_SetVisible(void*, unsigned char);
 void BSGFxDisplayObjectScopedUpdate_SetRotation(void*, float);
 void BSGFxDisplayObject_GotoAndPlayI(void*, unsigned int);
 void BSGFxDisplayObjectScopedUpdate_dtor(void*);
 
-void FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_OnDirectionalHitIndicatorActive(Object* apThis, float afArg1, unsigned char auiArg2)
+void FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_OnDirectionalHitIndicatorActive(SingleDirectionalHitIndicator* apThis, float afArg1, unsigned char auiArg2)
 {
 	Localm1e8 kLocalm1e8;
 	BSGFxDisplayObjectScopedUpdate_ctor(&kLocalm1e8, apThis);
@@ -541,7 +541,7 @@ void FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_OnDirectionalHi
 	BSGFxDisplayObjectScopedUpdate_SetRotation(&kLocalm1e8, afArg1);
 	if ((unsigned char)((unsigned char)auiArg2))
 	{
-	BSGFxDisplayObject_GotoAndPlayI(&apThis->kb0, 0);
+	BSGFxDisplayObject_GotoAndPlayI(&apThis->Arc_mc, 0);
 	}
 	BSGFxDisplayObjectScopedUpdate_dtor(&kLocalm1e8);
 }
@@ -1106,17 +1106,17 @@ struct Inner {
     void BSTArray_dtor_FlashDirectionalHitIndicators();
 };
 
-struct Object {
+struct FlashDirectionalHitIndicators {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t pObjectInterface;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t mValue;  // 18
+    uint64_t DataAux;  // 20
+    uint64_t pFunctionsA_pBuffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pParentDisplayObject;  // 40
+    uint64_t InitialState;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
@@ -1125,14 +1125,14 @@ struct Object {
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t ShaderFXObjectsA_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t FadeOutTimer_StartTime;  // B0
+    uint64_t FadeOutTimer_EndTime;  // B8
     uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
+    uint64_t ValidHUDModes_ValidHUDModesA_pBuffer;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
     uint64_t unkE0;  // E0
@@ -1144,7 +1144,7 @@ struct Object {
     void FlashDirectionalHitIndicators_dtor();
 };
 
-void Object::FlashDirectionalHitIndicators_dtor()
+void FlashDirectionalHitIndicators::FlashDirectionalHitIndicators_dtor()
 {
     part.BSTArray_dtor_FlashDirectionalHitIndicators();
     HUDComponentBase_dtor();
@@ -1161,17 +1161,17 @@ struct Inner {
     void BSTArray_dtor_FlashExplosiveIndicators();
 };
 
-struct Object {
+struct FlashExplosiveIndicators {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t pObjectInterface;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t mValue;  // 18
+    uint64_t DataAux;  // 20
+    uint64_t pFunctionsA_pBuffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pParentDisplayObject;  // 40
+    uint64_t InitialState;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
@@ -1180,14 +1180,14 @@ struct Object {
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t ShaderFXObjectsA_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t FadeOutTimer_StartTime;  // B0
+    uint64_t FadeOutTimer_EndTime;  // B8
     uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
+    uint64_t ValidHUDModes_ValidHUDModesA_pBuffer;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
     uint64_t unkE0;  // E0
@@ -1199,7 +1199,7 @@ struct Object {
     void FlashExplosiveIndicators_dtor();
 };
 
-void Object::FlashExplosiveIndicators_dtor()
+void FlashExplosiveIndicators::FlashExplosiveIndicators_dtor()
 {
     part.BSTArray_dtor_FlashExplosiveIndicators();
     HUDComponentBase_dtor();
@@ -1277,23 +1277,23 @@ FlashVaultBoyCondition::~FlashVaultBoyCondition()
 namespace ns_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_dtor {
 // FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_dtor: runs BSGFxDisplayObject_dtor on its part at +0xB0, then BSGFxShaderFXTarget_dtor on itself.
 // src: reasoned (name unknown)
-struct Inner {
+struct BSGFxDisplayObject {
     uint64_t unk00;  // 00
 
     void BSGFxDisplayObject_dtor();
 };
 
-struct Object {
+struct SingleDirectionalHitIndicator {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t pObjectInterface;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t mValue;  // 18
+    uint64_t DataAux;  // 20
+    uint64_t pFunctionsA_pBuffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pParentDisplayObject;  // 40
+    uint64_t InitialState;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
@@ -1302,17 +1302,17 @@ struct Object {
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t ShaderFXObjectsA_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    Inner part;  // B0
+    BSGFxDisplayObject part;  // B0
 
     void BSGFxShaderFXTarget_dtor();
     void FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_dtor();
 };
 
-void Object::FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_dtor()
+void SingleDirectionalHitIndicator::FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_dtor()
 {
     part.BSGFxDisplayObject_dtor();
     BSGFxShaderFXTarget_dtor();
@@ -1513,17 +1513,17 @@ struct Memberf8
 	char data[0x8];
 };
 
-struct Object
+struct FlashDirectionalHitIndicators
 {
 	char pad00[0xf8];
-	Memberf8 kf8;
+	Memberf8 DirectionalHitIndicatorsA;
 };
 void BSTArray_dtor_FlashDirectionalHitIndicators(void* apThis);
-void HUDComponentBase_dtor(Object* apThis);
+void HUDComponentBase_dtor(FlashDirectionalHitIndicators* apThis);
 
-Object* FlashDirectionalHitIndicators_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+FlashDirectionalHitIndicators* FlashDirectionalHitIndicators_scalar_deleting_dtor(FlashDirectionalHitIndicators* apThis, unsigned int auiFlags)
 {
-	BSTArray_dtor_FlashDirectionalHitIndicators(&apThis->kf8);
+	BSTArray_dtor_FlashDirectionalHitIndicators(&apThis->DirectionalHitIndicatorsA);
 	HUDComponentBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -1546,17 +1546,17 @@ struct Memberf8
 	char data[0x8];
 };
 
-struct Object
+struct FlashExplosiveIndicators
 {
 	char pad00[0xf8];
-	Memberf8 kf8;
+	Memberf8 ExplosiveIndicatorsA;
 };
 void BSTArray_dtor_FlashExplosiveIndicators(void* apThis);
-void HUDComponentBase_dtor(Object* apThis);
+void HUDComponentBase_dtor(FlashExplosiveIndicators* apThis);
 
-Object* FlashExplosiveIndicators_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+FlashExplosiveIndicators* FlashExplosiveIndicators_scalar_deleting_dtor(FlashExplosiveIndicators* apThis, unsigned int auiFlags)
 {
-	BSTArray_dtor_FlashExplosiveIndicators(&apThis->kf8);
+	BSTArray_dtor_FlashExplosiveIndicators(&apThis->ExplosiveIndicatorsA);
 	HUDComponentBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -1691,22 +1691,22 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Memberb0
+struct BSGFxDisplayObject
 {
 	char data[0x8];
 };
 
-struct Object
+struct SingleDirectionalHitIndicator
 {
 	char pad00[0xb0];
-	Memberb0 kb0;
+	BSGFxDisplayObject Arc_mc;
 };
 void BSGFxDisplayObject_dtor(void* apThis);
-void BSGFxShaderFXTarget_dtor(Object* apThis);
+void BSGFxShaderFXTarget_dtor(SingleDirectionalHitIndicator* apThis);
 
-Object* FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+SingleDirectionalHitIndicator* FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_scalar_deleting_dtor(SingleDirectionalHitIndicator* apThis, unsigned int auiFlags)
 {
-	BSGFxDisplayObject_dtor(&apThis->kb0);
+	BSGFxDisplayObject_dtor(&apThis->Arc_mc);
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{

@@ -33,9 +33,9 @@ void Scaleform_System_Destroy()
 
 // @f4 0x142040960
 namespace ns_Scaleform_System_Init_MemoryHeap {
-struct Object;
+struct SysAllocBase;
 
-struct Object
+struct SysAllocBase
 {
     virtual void vf0();
     virtual void vf1(void*);
@@ -44,7 +44,7 @@ struct Object
 extern void* System_pSysAlloc;
 void Scaleform_Timer_initializeTimerSystem(void*, void*);
 
-void Scaleform_System_Init_MemoryHeap(void* apArg1, Object* apArg2)
+void Scaleform_System_Init_MemoryHeap(void* apArg1, SysAllocBase* apArg2)
 {
     if (System_pSysAlloc == 0)
     {

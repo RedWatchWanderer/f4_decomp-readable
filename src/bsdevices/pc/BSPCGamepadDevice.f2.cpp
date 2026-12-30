@@ -14,10 +14,10 @@ struct __declspec(align(8)) GamepadState {
 };
 
 
-struct GamepadHandler {
+struct BSPCGamepadDeviceHandler {
     struct Methods {
         void *deviceMethods[14];
-        void (*disconnect)(GamepadHandler *);
+        void (*disconnect)(BSPCGamepadDeviceHandler *);
     } *methods;
 };
 struct BSPCGamepadDevice {
@@ -27,7 +27,7 @@ struct BSPCGamepadDevice {
     ThumbstickDirectionHandler LTDirectionHandler, RTDirectionHandler;
     int iForceGamepadID;
     bool bConnected, bListeningForInput;
-    GamepadHandler *handler;
+    BSPCGamepadDeviceHandler *handler;
     GamepadState PrevState, CurrState;
 };
 

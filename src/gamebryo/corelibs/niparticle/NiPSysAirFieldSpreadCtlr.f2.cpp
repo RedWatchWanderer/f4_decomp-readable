@@ -13,16 +13,16 @@ struct FloatTarget
     float value;
 };
 
-struct Controller
+struct NiPSysAirFieldSpreadCtlr
 {
     char pad00[0x58];
-    FloatTarget* target;
+    FloatTarget* m_pkModifier;
 };
 
 // src: PC_PDB_2019 0x141c69e00
-void NiPSysAirFieldSpreadCtlr_SetTargetFloatValue(Controller* self, float fValue)
+void NiPSysAirFieldSpreadCtlr_SetTargetFloatValue(NiPSysAirFieldSpreadCtlr* self, float fValue)
 {
-    self->target->value = (fValue < 0.0f) ? 0.0f : ((fValue > real_3f800000) ? real_3f800000 : fValue);
+    self->m_pkModifier->value = (fValue < 0.0f) ? 0.0f : ((fValue > real_3f800000) ? real_3f800000 : fValue);
 }
 
 // @f4 0x142af2ec0

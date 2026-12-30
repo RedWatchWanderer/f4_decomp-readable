@@ -205,7 +205,7 @@ bool TESAIForm_GetEnergy(void* actorData);
 float BGSPropertySheet_GetPropertyValue(void* values, ActorValueInfo* actorValue);
 
 // The ActorValueOwner interface of TESActorBase (0x38 bytes into the object).
-struct LocalActorValueOwner {
+struct TESActorBase {
     void* vftable;          // 00
     char pad08[0x68];
     char baseValues[0x10];  // 70
@@ -216,7 +216,7 @@ struct LocalActorValueOwner {
 };
 
 // src: RTTI - TESActorBase, virtual function slot 1 (ActorValueOwner): the base value of an actor value.
-float LocalActorValueOwner::TESActorBase_GetActorValue(ActorValueInfo* actorValue)
+float TESActorBase::TESActorBase_GetActorValue(ActorValueInfo* actorValue)
 {
     if (actorValue == BSTSingletonImplicit_ActorValue_QInstance()->value10)
     {
@@ -571,12 +571,12 @@ bool TESActorBase::ShouldRunInitDefaultWorn(TESObjectREFR* apRef) {
 
 // @f4 0x1405a2950
 namespace ns_TESActorBase_AddChange {
-struct Object;
+struct TESActorBase;
 
-struct Object
+struct TESActorBase
 {
     uint8_t pad0[0x14];
-    int m14; // +0x14
+    int iFormID; // +0x14
     uint8_t pad18[0x50];
     unsigned char m68; // +0x68
 };
@@ -585,12 +585,12 @@ extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void* pSaveLoadGame;
 unsigned char TESDataHandler_IsFormIDCreated(void*, int);
 void TESActorBaseData_AddChangeFlags(void*, int);
-bool TESForm_AddChange(Object*, int);
-unsigned char BGSSaveLoadGame_ShouldAddChanges(void*, Object*, int);
+bool TESForm_AddChange(TESActorBase*, int);
+unsigned char BGSSaveLoadGame_ShouldAddChanges(void*, TESActorBase*, int);
 
-bool TESActorBase_AddChange(Object* apArg1, int apArg2)
+bool TESActorBase_AddChange(TESActorBase* apArg1, int apArg2)
 {
-    if ((TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apArg1->m14)) != 0)
+    if ((TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apArg1->iFormID)) != 0)
     {
         if ((BGSSaveLoadGame_ShouldAddChanges(pSaveLoadGame, apArg1, 0)) != 0)
         {
@@ -612,14 +612,14 @@ extern "C" bool BGSSaveLoadGame_ShouldRemoveChanges(void* self, void* obj);
 extern "C" void TESActorBaseData_RemoveChangeFlags(void* self, uint32_t flags);
 extern "C" void TESForm_RemoveChange(void* self, uint32_t flags);
 
-struct Cls {
+struct TESActorBase {
     uint8_t unk00[0x14];
-    uint32_t id;
+    uint32_t iFormID;
 };
 
-extern "C" void TESActorBase_RemoveChange(Cls* self, uint32_t flags)
+extern "C" void TESActorBase_RemoveChange(TESActorBase* self, uint32_t flags)
 {
-    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, self->id)) {
+    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, self->iFormID)) {
         if (BGSSaveLoadGame_ShouldRemoveChanges(pSaveLoadGame, self)) {
             TESActorBaseData_RemoveChangeFlags(reinterpret_cast<uint8_t*>(self) + 0x68, flags);
             return;

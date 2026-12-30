@@ -3,21 +3,21 @@
 #include <stdint.h>
 
 // @f4 0x140558150
-struct Object
+struct ScriptVariable
 {
 	unsigned __int64 u0;
-	unsigned char u8;
+	unsigned char data_bIsInteger;
 	char pad09[0x7];
-	unsigned __int64 u10;
+	unsigned __int64 cName_pString;
 	unsigned int u18;
 };
 
 
-Object* ScriptVariable_ctor_TESScriptVariable(Object* apThis)
+ScriptVariable* ScriptVariable_ctor_TESScriptVariable(ScriptVariable* apThis)
 {
 	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->data_bIsInteger = 0;
+	apThis->cName_pString = 0;
 	apThis->u18 = 0;
 	return apThis;
 }

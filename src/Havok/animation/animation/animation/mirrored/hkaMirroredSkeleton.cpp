@@ -250,19 +250,19 @@ void hkaMirroredSkeleton_setBoneInvariant(hkaMirroredSkeleton* self, int bone, c
 
 // @f4 0x141987620
 namespace ns_hkaMirroredSkeleton_setPartitionPairMap {
-struct Holder
+struct hkaMirroredSkeleton
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    void* target;
+    uint64_t m_bonePairMap;
+    void* m_partitionPairMap;
 };
 
 void hkString_memCpy(void* target, int index, int count);
 
-void hkaMirroredSkeleton_setPartitionPairMap(Holder* holder, int index, int count)
+void hkaMirroredSkeleton_setPartitionPairMap(hkaMirroredSkeleton* holder, int index, int count)
 {
-    return hkString_memCpy(holder->target, index, count + count);
+    return hkString_memCpy(holder->m_partitionPairMap, index, count + count);
 }
 }   // namespace ns_hkaMirroredSkeleton_setPartitionPairMap
 
@@ -282,18 +282,18 @@ void hkaMirroredSkeleton_setBonePair(int64_t self,short bi,short bj)
 
 // @f4 0x141987690
 namespace ns_hkaMirroredSkeleton_setBonePairMap {
-struct Holder
+struct hkaMirroredSkeleton
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* ptr;
+    void* m_bonePairMap;
 };
 
 void hkString_memCpy(void* ptr, int index, int count);
 
-void hkaMirroredSkeleton_setBonePairMap(Holder* holder, int index, int count)
+void hkaMirroredSkeleton_setBonePairMap(hkaMirroredSkeleton* holder, int index, int count)
 {
-    hkString_memCpy(holder->ptr, index, count + count);
+    hkString_memCpy(holder->m_bonePairMap, index, count + count);
 }
 }   // namespace ns_hkaMirroredSkeleton_setBonePairMap
 
@@ -319,9 +319,9 @@ void hkaMirroredSkeleton_setAnnotationPair(int64_t self,int64_t ai,int64_t aj)
 
 // @f4 0x141987730
 namespace ns_hkaMirroredSkeleton_setAnnotationNamePair {
-struct Object;
+struct hkaMirroredSkeleton;
 
-struct Object
+struct hkaMirroredSkeleton
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
@@ -329,7 +329,7 @@ struct Object
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, void*, void*);
 
-void hkaMirroredSkeleton_setAnnotationNamePair(Object* apArg1, void* apArg2, void* apArg3)
+void hkaMirroredSkeleton_setAnnotationNamePair(hkaMirroredSkeleton* apArg1, void* apArg2, void* apArg3)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&apArg1->m40, apArg2, apArg3);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&apArg1->m40, apArg3, apArg2);

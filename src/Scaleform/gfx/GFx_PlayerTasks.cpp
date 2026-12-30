@@ -58,23 +58,23 @@ Scaleform_GFx_LoadBinaryTask_ctor::Scaleform_GFx_LoadBinaryTask_ctor(void* pls, 
 
 // @f4 0x1422721e0
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_ctor {
-struct Object;
+struct LoadQueueEntryMT;
 
-struct Object
+struct LoadQueueEntryMT
 {
     void* m0; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
     void* m18; // +0x18
-    void* m20; // +0x20
+    void* pQueueEntry; // +0x20
 };
 
 extern unsigned char Scaleform_GFx_LoadQueueEntryMT_vftable[];
 
-Object* Scaleform_GFx_LoadQueueEntryMT_ctor(Object* apArg1, void* apArg2, void* apArg3)
+LoadQueueEntryMT* Scaleform_GFx_LoadQueueEntryMT_ctor(LoadQueueEntryMT* apArg1, void* apArg2, void* apArg3)
 {
     apArg1->m18 = apArg3;
-    apArg1->m20 = apArg2;
+    apArg1->pQueueEntry = apArg2;
     apArg1->m0 = Scaleform_GFx_LoadQueueEntryMT_vftable;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
@@ -107,7 +107,7 @@ namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadBinary_dtor {
 
 void Scaleform_RefCountImpl_Release(void* object);
 
-struct SecondaryObject
+struct LoadQueueEntry
 {
     virtual void* unknown000(uint32_t flags);
 };
@@ -116,7 +116,7 @@ struct LoadQueueEntryMT_LoadBinary
 {
     void* unknown000;
     uint8_t unknown008[0x18];
-    SecondaryObject* unknown020;
+    LoadQueueEntry* unknown020;
     void* pTask;
     void* pLoadStates;
 };
@@ -137,7 +137,7 @@ void Scaleform_GFx_LoadQueueEntryMT_LoadBinary_dtor(LoadQueueEntryMT_LoadBinary*
     {
         Scaleform_RefCountImpl_Release(task);
     }
-    SecondaryObject* secondary = object->unknown020;
+    LoadQueueEntry* secondary = object->unknown020;
     object->unknown000 = Scaleform_GFx_LoadQueueEntryMT_vftable;
     if (secondary != NULL)
     {
@@ -152,16 +152,16 @@ namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadVars_dtor {
 
 void Scaleform_RefCountImpl_Release(void* object);
 
-struct SecondaryObject
+struct LoadQueueEntry
 {
     virtual void* unknown000(uint32_t flags);
 };
 
-struct LoadQueueEntryMT_LoadBinary
+struct LoadQueueEntryMT_LoadVars
 {
     void* unknown000;
     uint8_t unknown008[0x18];
-    SecondaryObject* unknown020;
+    LoadQueueEntry* pQueueEntry;
     void* pTask;
     void* pLoadStates;
 };
@@ -169,7 +169,7 @@ struct LoadQueueEntryMT_LoadBinary
 extern unsigned char Scaleform_GFx_LoadQueueEntryMT_LoadVars_vftable[];
 extern unsigned char Scaleform_GFx_LoadQueueEntryMT_vftable[];
 
-void Scaleform_GFx_LoadQueueEntryMT_LoadVars_dtor(LoadQueueEntryMT_LoadBinary* object)
+void Scaleform_GFx_LoadQueueEntryMT_LoadVars_dtor(LoadQueueEntryMT_LoadVars* object)
 {
     object->unknown000 = Scaleform_GFx_LoadQueueEntryMT_LoadVars_vftable;
     void* loadStates = object->pLoadStates;
@@ -182,7 +182,7 @@ void Scaleform_GFx_LoadQueueEntryMT_LoadVars_dtor(LoadQueueEntryMT_LoadBinary* o
     {
         Scaleform_RefCountImpl_Release(task);
     }
-    SecondaryObject* secondary = object->unknown020;
+    LoadQueueEntry* secondary = object->pQueueEntry;
     object->unknown000 = Scaleform_GFx_LoadQueueEntryMT_vftable;
     if (secondary != NULL)
     {
@@ -457,18 +457,18 @@ void* Scaleform_GFx_LoadBinaryTask_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142272b20
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct LoadQueueEntryMT;
+struct LoadQueueEntry;
 struct Object3;
 
-struct Object
+struct LoadQueueEntryMT
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    Object2* m20; // +0x20
+    LoadQueueEntry* pQueueEntry; // +0x20
 };
 
-struct Object2
+struct LoadQueueEntry
 {
     virtual void vf0(int);
 };
@@ -493,12 +493,12 @@ struct Object3
 extern Object3* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_LoadQueueEntryMT_vftable[];
 
-void* Scaleform_GFx_LoadQueueEntryMT_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_GFx_LoadQueueEntryMT_scalar_deleting_dtor(LoadQueueEntryMT* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_LoadQueueEntryMT_vftable;
-    if (apArg1->m20 != 0)
+    if (apArg1->pQueueEntry != 0)
     {
-        apArg1->m20->vf0(1);
+        apArg1->pQueueEntry->vf0(1);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -517,33 +517,33 @@ extern MemoryManager* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImpl_Release(void* object);
 
-struct RefCounted
+struct LoadQueueEntry
 {
     virtual void unk00(int flags) = 0;
 };
 
-struct Object
+struct LoadQueueEntryMT_LoadBinary
 {
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    RefCounted* unk20;
-    void* unk28;
-    void* unk30;
+    uint64_t pNext;
+    uint64_t pPrev;
+    uint64_t pMovieImpl;
+    LoadQueueEntry* pQueueEntry;
+    void* pTask;
+    void* pLoadStates;
 };
 
-Object* Scaleform_GFx_LoadQueueEntryMT_LoadBinary_scalar_deleting_dtor(Object* self, int flags)
+LoadQueueEntryMT_LoadBinary* Scaleform_GFx_LoadQueueEntryMT_LoadBinary_scalar_deleting_dtor(LoadQueueEntryMT_LoadBinary* self, int flags)
 {
     self->vtable = &Scaleform_GFx_LoadQueueEntryMT_LoadBinary_vftable;
 
-    if (self->unk30 != 0)
-        Scaleform_RefCountImpl_Release(self->unk30);
+    if (self->pLoadStates != 0)
+        Scaleform_RefCountImpl_Release(self->pLoadStates);
 
-    if (self->unk28 != 0)
-        Scaleform_RefCountImpl_Release(self->unk28);
+    if (self->pTask != 0)
+        Scaleform_RefCountImpl_Release(self->pTask);
 
-    RefCounted* ref = self->unk20;
+    LoadQueueEntry* ref = self->pQueueEntry;
     self->vtable = &Scaleform_GFx_LoadQueueEntryMT_vftable;
 
     if (ref != 0)
@@ -553,7 +553,7 @@ Object* Scaleform_GFx_LoadQueueEntryMT_LoadBinary_scalar_deleting_dtor(Object* s
     {
         void* manager = Scaleform_Memory_pGlobalHeap;
         void** vtbl = *static_cast<void***>(manager);
-        reinterpret_cast<void (*)(void*, Object*)>(vtbl[12])(manager, self);
+        reinterpret_cast<void (*)(void*, LoadQueueEntryMT_LoadBinary*)>(vtbl[12])(manager, self);
     }
 
     return self;
@@ -569,33 +569,33 @@ extern MemoryManager* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImpl_Release(void* object);
 
-struct RefCounted
+struct LoadQueueEntry
 {
     virtual void Release(int flags) = 0;
 };
 
-struct Object
+struct LoadQueueEntryMT_LoadVars
 {
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    RefCounted* unk20;
-    void* unk28;
-    void* unk30;
+    uint64_t pNext;
+    uint64_t pPrev;
+    uint64_t pMovieImpl;
+    LoadQueueEntry* pQueueEntry;
+    void* pTask;
+    void* pLoadStates;
 };
 
-Object* Scaleform_GFx_LoadQueueEntryMT_LoadVars_scalar_deleting_dtor(Object* self, int flags)
+LoadQueueEntryMT_LoadVars* Scaleform_GFx_LoadQueueEntryMT_LoadVars_scalar_deleting_dtor(LoadQueueEntryMT_LoadVars* self, int flags)
 {
     self->vtable = &Scaleform_GFx_LoadQueueEntryMT_LoadVars_vftable;
 
-    if (self->unk30 != 0)
-        Scaleform_RefCountImpl_Release(self->unk30);
+    if (self->pLoadStates != 0)
+        Scaleform_RefCountImpl_Release(self->pLoadStates);
 
-    if (self->unk28 != 0)
-        Scaleform_RefCountImpl_Release(self->unk28);
+    if (self->pTask != 0)
+        Scaleform_RefCountImpl_Release(self->pTask);
 
-    RefCounted* ref = self->unk20;
+    LoadQueueEntry* ref = self->pQueueEntry;
     self->vtable = &Scaleform_GFx_LoadQueueEntryMT_vftable;
 
     if (ref != 0)
@@ -605,7 +605,7 @@ Object* Scaleform_GFx_LoadQueueEntryMT_LoadVars_scalar_deleting_dtor(Object* sel
     {
         void* manager = Scaleform_Memory_pGlobalHeap;
         void** vtbl = *static_cast<void***>(manager);
-        reinterpret_cast<void (*)(void*, Object*)>(vtbl[12])(manager, self);
+        reinterpret_cast<void (*)(void*, LoadQueueEntryMT_LoadVars*)>(vtbl[12])(manager, self);
     }
 
     return self;
@@ -684,26 +684,26 @@ void* Scaleform_GFx_MoviePreloadTask_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x142272cf0
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_Cancel {
-struct Object;
-struct Object2;
+struct LoadQueueEntryMT;
+struct LoadQueueEntry;
 
-struct Object
+struct LoadQueueEntryMT
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    LoadQueueEntry* m20; // +0x20
 };
 
-struct Object2
+struct LoadQueueEntry
 {
     uint8_t pad0[0x25];
-    unsigned char m25; // +0x25
+    unsigned char Canceled; // +0x25
 };
 
 
-void* Scaleform_GFx_LoadQueueEntryMT_Cancel(Object* apArg1)
+void* Scaleform_GFx_LoadQueueEntryMT_Cancel(LoadQueueEntryMT* apArg1)
 {
     void* value = apArg1->m20;
-    apArg1->m20->m25 = 1;
+    apArg1->m20->Canceled = 1;
     return value;
 }
 }   // namespace ns_Scaleform_GFx_LoadQueueEntryMT_Cancel

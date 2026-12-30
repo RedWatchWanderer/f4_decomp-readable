@@ -33,38 +33,38 @@ class NiStream;
 void NiBlendInterpolator_LoadBinary(BlendPoint3InterpolatorView* interpolator, NiStream& stream);  // NiBlendInterpolator::LoadBinary
 
 // src: modding community (NiColorA with its inline equality)
-struct BlendColorValue {
+struct NiColorA {
     float r;
     float g;
     float b;
     float a;
 
-    bool operator==(const BlendColorValue& other) const
+    bool operator==(const NiColorA& other) const
     {
         return r == other.r && g == other.g && b == other.b && a == other.a;
     }
 };
 
-extern BlendColorValue NiInterpolator_INVALID_COLORA;  // NiColorA INVALID_COLORA (modding-community name)
+extern NiColorA NiInterpolator_INVALID_COLORA;  // NiColorA INVALID_COLORA (modding-community name)
 
 // src: RTTI (.?AVNiBlendColorInterpolator@@); fields from this function, names from the modding community (Gamebryo)
-struct BlendColorInterpolatorView {
+struct NiBlendColorInterpolator {
     uint8_t unk00[0x48];
-    BlendColorValue colorValue;  // 48
-    bool validValue;             // 58
+    NiColorA m_kColorValue;  // 48
+    bool m_bValidValue;             // 58
 };
 
-void NiColorA_LoadBinary(BlendColorValue* color, NiStream& stream);  // NiColorA::LoadBinary
+void NiColorA_LoadBinary(NiColorA* color, NiStream& stream);  // NiColorA::LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by NiBlendColorInterpolator) and RTTI. Loads the
 // base part (through the NiBlendInterpolator declaration this unit already has) and the stored color, which counts as
 // valid unless it is the invalid color.
-void LoadBinary(BlendColorInterpolatorView* interpolator, NiStream& stream)
+void LoadBinary(NiBlendColorInterpolator* interpolator, NiStream& stream)
 {
     NiBlendInterpolator_LoadBinary(reinterpret_cast<BlendPoint3InterpolatorView*>(interpolator), stream);
-    NiColorA_LoadBinary(&interpolator->colorValue, stream);
-    if (!(interpolator->colorValue == NiInterpolator_INVALID_COLORA)) {
-        interpolator->validValue = true;
+    NiColorA_LoadBinary(&interpolator->m_kColorValue, stream);
+    if (!(interpolator->m_kColorValue == NiInterpolator_INVALID_COLORA)) {
+        interpolator->m_bValidValue = true;
     }
 }
 }   // namespace ns_NiBlendColorInterpolator_LoadBinary

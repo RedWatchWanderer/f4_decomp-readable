@@ -1,10 +1,10 @@
 #include "f4_common.h"
 #include <new>
 
-class BSFixedString_ctor_2_
+class BSFixedString
 {
 public:
-    BSFixedString_ctor_2_(const BSFixedString_ctor_2_& other) throw();
+    BSFixedString(const BSFixedString& other) throw();
     const char* pData;
 };
 
@@ -38,11 +38,11 @@ public:
 
 struct ScatterEntry
 {
-    BSFixedString_ctor_2_ key;    // 0x00
+    BSFixedString key;    // 0x00
     BSScript::Variable value;           // 0x08
     ScatterEntry* pNext;      // 0x18
 
-    ScatterEntry(const BSFixedString_ctor_2_& k, const BSScript::Variable& v, ScatterEntry* next) throw()
+    ScatterEntry(const BSFixedString& k, const BSScript::Variable& v, ScatterEntry* next) throw()
         : key(k)
     {
         value.Assign(v);
@@ -50,7 +50,7 @@ struct ScatterEntry
     }
 };
 
-void BSTScatterTableKernel_ConstructEntry_Variable(ScatterEntry* entry, ScatterEntry* next, const BSFixedString_ctor_2_& key, const BSScript::Variable& value)
+void BSTScatterTableKernel_ConstructEntry_Variable(ScatterEntry* entry, ScatterEntry* next, const BSFixedString& key, const BSScript::Variable& value)
 {
     new (entry) ScatterEntry(key, value, next);
 }

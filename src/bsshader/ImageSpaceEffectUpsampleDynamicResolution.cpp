@@ -10,22 +10,22 @@
 
 // @f4 0x1428d8da0
 namespace ns_ImageSpaceEffectUpsampleDynamicResolution_ctor {
-struct Object
+struct ImageSpaceEffectUpsampleDynamicResolution
 {
 	void** pVtable;
-	unsigned char u8;
+	unsigned char bIsActive;
 	char pad09[0x9f];
-	unsigned char ua8;
+	unsigned char bUseDynamicResolution;
 };
 extern void* ImageSpaceEffectUpsampleDynamicResolution_vftable[];
-void ImageSpaceEffect_ctor(Object* apThis);
+void ImageSpaceEffect_ctor(ImageSpaceEffectUpsampleDynamicResolution* apThis);
 
-Object* ImageSpaceEffectUpsampleDynamicResolution_ctor(Object* apThis)
+ImageSpaceEffectUpsampleDynamicResolution* ImageSpaceEffectUpsampleDynamicResolution_ctor(ImageSpaceEffectUpsampleDynamicResolution* apThis)
 {
 	ImageSpaceEffect_ctor(apThis);
 	apThis->pVtable = ImageSpaceEffectUpsampleDynamicResolution_vftable;
-	apThis->ua8 = 0;
-	apThis->u8 = 1;
+	apThis->bUseDynamicResolution = 0;
+	apThis->bIsActive = 1;
 	return apThis;
 }
 }   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_ctor

@@ -118,7 +118,7 @@ int BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call(void* self, Closable
 // @f4 0x1412e1d90
 namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -129,7 +129,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl(Closable221* self)
+int BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl(BGSBaseAlias* self)
 {
     if (self != NULL) {
         self->close();
@@ -1165,15 +1165,15 @@ struct HashEntry {
     HashEntry* next;
 };
 
-struct TableOwner {
+struct HandlePolicy {
     uint8_t pad00[0x70];
     BSSpinLock lock;
     uint8_t pad78[0x0C];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
+    uint32_t ChangedFormIDs_uiSize;
+    uint32_t ChangedFormIDs_uiFree;
+    uint32_t ChangedFormIDs_uiLastFree;
     uint8_t pad90[0x10];
-    HashEntry* entries;
+    HashEntry* ChangedFormIDs_pTable;
 
     void GameScript_HandlePolicy_DropSaveLoadRemapData();
 };
@@ -1196,13 +1196,13 @@ struct SpinLockGuard {
     }
 };
 
-void TableOwner::GameScript_HandlePolicy_DropSaveLoadRemapData()
+void HandlePolicy::GameScript_HandlePolicy_DropSaveLoadRemapData()
 {
     MemoryContextScope context(0x12);
     SpinLockGuard guard(&lock);
-    HashEntry* entry = entries;
+    HashEntry* entry = ChangedFormIDs_pTable;
     if (entry) {
-        for (uint32_t left = capacity; left; ) {
+        for (uint32_t left = ChangedFormIDs_uiSize; left; ) {
             --left;
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton(entry, &entry->value);
@@ -1211,10 +1211,10 @@ void TableOwner::GameScript_HandlePolicy_DropSaveLoadRemapData()
             ++entry;
         }
     } else {
-        capacity = 0;
+        ChangedFormIDs_uiSize = 0;
     }
-    freeCount = capacity;
-    freeOffset = capacity;
+    ChangedFormIDs_uiFree = ChangedFormIDs_uiSize;
+    ChangedFormIDs_uiLastFree = ChangedFormIDs_uiSize;
 }
 }   // namespace ns_GameScript_HandlePolicy_DropSaveLoadRemapData
 
@@ -1322,12 +1322,12 @@ bool GameScript_BaseHandleReaderWriter_WriteHandle(RecordHandler* handler, Recor
 
 // @f4 0x1412e4600
 namespace ns_GameScript_BaseHandleReaderWriter_ReadHandle {
-struct Cls {
+struct BaseHandleReaderWriter {
     void* vtable;
     void* unk08;
 };
 
-extern "C" bool GameScript_BaseHandleReaderWriter_ReadHandle(Cls* self, void* aStorage, void** out)
+extern "C" bool GameScript_BaseHandleReaderWriter_ReadHandle(BaseHandleReaderWriter* self, void* aStorage, void** out)
 {
     void* rcx = self->unk08;
     void** vtbl = *reinterpret_cast<void***>(rcx);
@@ -1604,13 +1604,13 @@ bool GameScript::DataFileHandleReaderWriter::ReadFormID(BSStorage* arkStorage, u
 
 // @f4 0x1412e4950
 namespace ns_GameScript_SaveFileHandleReaderWriter_ctor {
-struct Obj {
+struct SaveFileHandleReaderWriter {
     void* m_vt;
-    void* m_arg;
+    void* TheHandlePolicy;
 };
 
 extern "C" char GameScript_SaveFileHandleReaderWriter_vftable;
-Obj* GameScript_SaveFileHandleReaderWriter_ctor(Obj* self, void* v) { self->m_arg = v; self->m_vt = &GameScript_SaveFileHandleReaderWriter_vftable; return self; }
+SaveFileHandleReaderWriter* GameScript_SaveFileHandleReaderWriter_ctor(SaveFileHandleReaderWriter* self, void* v) { self->TheHandlePolicy = v; self->m_vt = &GameScript_SaveFileHandleReaderWriter_vftable; return self; }
 }   // namespace ns_GameScript_SaveFileHandleReaderWriter_ctor
 
 // @f4 0x1412e4970
@@ -2518,7 +2518,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -2529,7 +2529,7 @@ struct Collection {
 void BSTArray_ForEach_FindBaseObjVisitor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_FindBaseObjVisitor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_GameScript_FindBaseObjVisitor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_GameScript_FindBaseObjVisitor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_FindBaseObjVisitor(items, argument);
@@ -2655,7 +2655,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -2666,7 +2666,7 @@ struct Collection {
 void BSTArray_ForEach_FindRefrObjVisitor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_FindRefrObjVisitor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_GameScript_FindRefrObjVisitor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_GameScript_FindRefrObjVisitor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_FindRefrObjVisitor(items, argument);
@@ -2827,7 +2827,7 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject<lambda_
 
 // @f4 0x1412e5f60
 namespace ns_TESContainer_ForEachContainerObject_lambda_3c69f32d {
-struct Limits {
+struct Stack {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -2835,63 +2835,63 @@ struct Limits {
     uint32_t minimum;
 };
 
-struct Sink {
-    void* value;
-    Limits* limits;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Status {
-    uint64_t unk00;
-    int32_t state;
+struct FindRefrObjVisitor {
+    uint64_t pFoundRef;
+    int32_t eResult;
 };
 
-struct Item {
-    uint32_t count;
-    void* payload;
+struct ContainerObject {
+    uint32_t i_count;
+    void* pObj;
 };
 
 struct Context {
-    Sink* sink;
-    Status* status;
+    BGSInventoryItem* sink;
+    FindRefrObjVisitor* status;
 };
 
-struct ItemList {
+struct TESContainer {
     uint64_t unk00;
-    Item** items;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 
     int TESContainer_ForEachContainerObject_lambda_3c69f32d(Context* ctx);
 };
 
-void BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(Sink* sink, Status* status);
+void BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(BGSInventoryItem* sink, FindRefrObjVisitor* status);
 
-static int ApplyItem(Context* ctx, Item* item)
+static int ApplyItem(Context* ctx, ContainerObject* item)
 {
     int result = 1;
     if (item) {
-        Sink* sink = ctx->sink;
-        void* payload = item->payload;
-        uint32_t count = item->count;
-        sink->value = payload;
-        if (sink->limits) {
+        BGSInventoryItem* sink = ctx->sink;
+        void* payload = item->pObj;
+        uint32_t count = item->i_count;
+        sink->pObject = payload;
+        if (sink->spStackData) {
             if (count < 1)
                 count = 1;
-            sink->limits->minimum = count;
+            sink->spStackData->minimum = count;
         }
-        Status* status = ctx->status;
+        FindRefrObjVisitor* status = ctx->status;
         BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(ctx->sink, status);
-        result = status->state;
+        result = status->eResult;
     }
     return result;
 }
 
-int ItemList::TESContainer_ForEachContainerObject_lambda_3c69f32d(Context* ctx)
+int TESContainer::TESContainer_ForEachContainerObject_lambda_3c69f32d(Context* ctx)
 {
     int result = 1;
-    for (uint32_t i = 0; i < size; ++i) {
-        result = ApplyItem(ctx, items[i]);
+    for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
+        result = ApplyItem(ctx, pContainerObjectsA[i]);
         if (result != 1)
-            i = size;
+            i = uiNumContainerObjects;
     }
     return result;
 }
@@ -3032,17 +3032,17 @@ bool ResolveHandle(unsigned int const* aHandle, SmartPtr& aOut);
 class RefCounted { public: void** m_vtable; volatile long m_refCount; };
 class TESObjectREFR_impl { public: char m_pad[0x20]; RefCounted m_refCounted; };
 
-class BGSInventoryItemStack {
+class Stack {
 public:
     char m_pad0[0x10];
-    BGSInventoryItemStack* m_next;
-    ExtraDataList* m_extra;
+    Stack* spNextStack;
+    ExtraDataList* spExtra;
 };
 class TESBoundObject;
 class BGSInventoryItem {
 public:
     TESBoundObject* pObject;
-    BGSInventoryItemStack* spStackData;
+    Stack* spStackData;
 };
 
 class FindRefrObjVisitor {
@@ -3055,13 +3055,13 @@ public:
 // src: PC_PDB_2019 0x1412e6080
 BSContainer::ForEachResult BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(BGSInventoryItem const* this_, FindRefrObjVisitor& arFunctor)
 {
-    BGSInventoryItemStack* stack = this_->spStackData;
+    Stack* stack = this_->spStackData;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     int zero = 0;
 
     while (stack)
     {
-        ExtraDataList* extra = stack->m_extra;
+        ExtraDataList* extra = stack->spExtra;
         unsigned short id = (unsigned short)zero;
         unsigned int unique = (unsigned int)zero;
         extra->GetUniqueID(id, unique);
@@ -3083,7 +3083,7 @@ BSContainer::ForEachResult BGSInventoryItem_ForEachExtraList_GameScript_FindRefr
             }
         }
         result = (BSContainer::ForEachResult)arFunctor.m_count;
-        stack = stack->m_next;
+        stack = stack->spNextStack;
         if (result == BSContainer::kContinue)
             continue;
         break;
@@ -4187,14 +4187,14 @@ void* GameScript_SaveFileHandleReaderWriter_scalar_deleting_dtor(void* apArg1, i
 // @f4 0x1412e7540
 namespace ns_BSTArray_Add_BSInputEnableLayer {
 // An object with an intrusive reference count at +4.
-struct CountedObject {
-    uint32_t m_unk00;
+struct BSInputEnableLayer {
+    uint32_t uiLayerID;
     volatile long m_refCount;
 };
 
 // A smart pointer to such an object: copying it takes a reference.
 struct CountedPointer {
-    CountedObject* m_object;
+    BSInputEnableLayer* m_object;
 
     CountedPointer(const CountedPointer& a_rhs) :
         m_object(a_rhs.m_object)
@@ -4562,26 +4562,26 @@ void BSTScatterTableKernel_NoOpFunctor_uint64_bool()
 
 // @f4 0x1412e7d40
 namespace ns_GameScript_FindActiveEffectFunctor_QEffect {
-struct UnkObject {
+struct FindActiveEffectFunctor {
     uint64_t unk00;
-    void* unk08;
+    void* spEffect;
 };
 
-void* GameScript_FindActiveEffectFunctor_QEffect(UnkObject* self) {
-    return self->unk08;
+void* GameScript_FindActiveEffectFunctor_QEffect(FindActiveEffectFunctor* self) {
+    return self->spEffect;
 }
 }   // namespace ns_GameScript_FindActiveEffectFunctor_QEffect
 
 // @f4 0x1412e7d50
 namespace ns_GameScript_FindUniqueIDVisitor_QFoundID {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint16_t unk0C;
+struct FindUniqueIDVisitor {
+    uint64_t pRefr;
+    uint32_t eResult;
+    uint16_t usUniqueID;
 };
 
-unsigned int GameScript_FindUniqueIDVisitor_QFoundID(UnkObject* self) {
-    return self->unk0C;
+unsigned int GameScript_FindUniqueIDVisitor_QFoundID(FindUniqueIDVisitor* self) {
+    return self->usUniqueID;
 }
 }   // namespace ns_GameScript_FindUniqueIDVisitor_QFoundID
 
@@ -4655,18 +4655,18 @@ unsigned int BSTScatterTableBase_QSizeImpl_uint64_bool(const Record* record)
 
 // @f4 0x1412e7de0
 namespace ns_GameScript_AddUniqueIDVisitor_QSuccess {
-struct UnkObject {
+struct AddUniqueIDVisitor {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint16_t unk24;
-    uint8_t unk26;
+    uint64_t pRefr;
+    uint32_t uiNewBaseID;
+    uint16_t usNewUniqueID;
+    uint8_t bSuccess;
 };
 
-unsigned int GameScript_AddUniqueIDVisitor_QSuccess(UnkObject* self) {
-    return self->unk26;
+unsigned int GameScript_AddUniqueIDVisitor_QSuccess(AddUniqueIDVisitor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_GameScript_AddUniqueIDVisitor_QSuccess
 

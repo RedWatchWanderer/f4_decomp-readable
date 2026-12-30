@@ -36,15 +36,15 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 MovementPlannerManager* BSTSingletonImplicit_QInstance_IMovementPlannerAgent();
 
-struct ArbitrationState
+struct StateData
 {
-    uint32_t count;
-    bool enabled;
+    uint32_t fTimeSinceLastUnblockedTranslation;
+    bool bArbitrateResults;
 
     void Init()
     {
-        count = 0;
-        enabled = true;
+        fTimeSinceLastUnblockedTranslation = 0;
+        bArbitrateResults = true;
     }
 };
 
@@ -70,7 +70,7 @@ public:
     uint32_t uiRefCount;
     IMovementState* pMovementState;
     const void* const* arbitrationVtable;
-    ArbitrationState state;
+    StateData state;
     uint32_t MyID;
     PlannerArray planners;
     void* spTranslationArbitrationScheme_pPtr;
@@ -120,11 +120,11 @@ struct ArbitrationScheme {
 
 typedef void (__fastcall *SchemeDtr)(ArbitrationScheme*, int);
 
-struct RegisterInterface {
+struct IMovementControllerRegisterInterface {
     const void* const* vftable;
 };
 
-typedef void (__fastcall *UnregisterInterfaceFn)(RegisterInterface*, const unsigned char*);
+typedef void (__fastcall *UnregisterInterfaceFn)(IMovementControllerRegisterInterface*, const unsigned char*);
 
 struct AgentsArray {
     BSTArrayHeapAllocator allocator;
@@ -144,7 +144,7 @@ struct MovementPlannerArbiter {
     ArbitrationScheme* spTranslation;
     ArbitrationScheme* spAngle;
     ArbitrationScheme* spParameters;
-    RegisterInterface* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
     void* pDataTracker;
 };
 
@@ -154,7 +154,7 @@ void MovementPlannerArbiter_dtor(MovementPlannerArbiter* self)
     self->vftableArbiter = MovementPlannerArbiter_vftable_MovementArbiter;
     self->vftableSetArbitration = MovementPlannerArbiter_vftable_IMovementPlannerSetArbitration;
 
-    RegisterInterface* registerInterface = self->pRegisterInterface;
+    IMovementControllerRegisterInterface* registerInterface = self->pRegisterInterface;
     if (registerInterface != nullptr)
     {
         UnregisterInterfaceFn unregister =
@@ -267,7 +267,7 @@ struct RefObject
     long refCount;
 };
 
-struct Interface
+struct IMovementState
 {
     virtual void unk00();
     virtual uint32_t unk08();
@@ -282,13 +282,13 @@ struct Embedded
     uint64_t field08;
 };
 
-struct Context
+struct MovementPlannerArbiter
 {
     void* unk00;
     void* field08;
-    Interface* iface;
+    IMovementState* pMovementState;
     Embedded embedded;
-    uint32_t result;
+    uint32_t MyID;
 };
 
 struct Globals
@@ -314,9 +314,9 @@ static inline void releaseRef(RefObject* ref)
         ref->unk00(1);
 }
 
-void MovementPlannerArbiter_Activate(Context* context)
+void MovementPlannerArbiter_Activate(MovementPlannerArbiter* context)
 {
-    context->result = context->iface->unk08();
+    context->MyID = context->pMovementState->unk08();
 
     RefObject* ref1;
     retain(&ref1, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field00);
@@ -337,12 +337,12 @@ void MovementPlannerArbiter_Activate(Context* context)
 
 // @f4 0x14253b340
 namespace ns_MovementPlannerArbiter_Init {
-struct Obj {
+struct MovementPlannerArbiter {
     char m_pad_0x0[0x20];
-    int m_value;
+    int State_fTimeSinceLastUnblockedTranslation;
 };
 
-void MovementPlannerArbiter_Init(Obj* self) { self->m_value = 0; }
+void MovementPlannerArbiter_Init(MovementPlannerArbiter* self) { self->State_fTimeSinceLastUnblockedTranslation = 0; }
 }   // namespace ns_MovementPlannerArbiter_Init
 
 // @f4 0x14253b350
@@ -351,17 +351,17 @@ class MovementPlannerArbiter;
 
 extern const void* IMovementPlannerSetArbitration_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Find(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementPlannerArbiter's vtable); the function's name is not known. Keeps the registry it is given at +0x60 and
 // asks it (its second virtual function) for the interface IMovementPlannerSetArbitration_TypeString, stored at +0x18.
-void MovementPlannerArbiter_RegisterWithController(MovementPlannerArbiter* object, Registry* registry)
+void MovementPlannerArbiter_RegisterWithController(MovementPlannerArbiter* object, IMovementControllerRegisterInterface* registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<Registry**>(bytes + 0x60) = registry;
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x60) = registry;
     registry->Find(&IMovementPlannerSetArbitration_TypeString, bytes + 0x18);
 }
 }   // namespace ns_MovementPlannerArbiter_RegisterWithController
@@ -408,7 +408,7 @@ void MovementPlannerArbiter_UpdateSmallDelta_MovementUpdateDataSmallDelta(Moveme
 
 // @f4 0x14253b3e0
 namespace ns_MovementPlannerArbiter_UpdateLargeDelta {
-struct Input
+struct MovementUpdateDataLargeDelta
 {
     char pad00[8];
     char data[1];               // 0x08
@@ -447,13 +447,13 @@ public:
     virtual void Activate();
     virtual void Init();
     virtual void UpdateSmallDelta();
-    virtual void MovementPlannerArbiter_UpdateLargeDelta(Input* input);     // slot 9
+    virtual void MovementPlannerArbiter_UpdateLargeDelta(MovementUpdateDataLargeDelta* input);     // slot 9
 
     char pad08[0x30 - 0x08];
     PlannerArray planners;    // 0x30
 };
 
-void MovementPlannerArbiter::MovementPlannerArbiter_UpdateLargeDelta(Input* input)
+void MovementPlannerArbiter::MovementPlannerArbiter_UpdateLargeDelta(MovementUpdateDataLargeDelta* input)
 {
     if (!planners.empty())
     {
@@ -555,17 +555,17 @@ struct Holder {
     virtual void* GetKey(void* id);
 };
 
-struct Obj {
+struct MovementPlannerArbiter {
     virtual void V0();
     virtual void* GetId();
     uint8_t unk08[0x28];
-    void** data;
-    uint32_t capacity;
+    void** pAgentsA_pBuffer;
+    uint32_t pAgentsA_iAllocSize;
     uint32_t unk3C;
     BSTArrayBase base;
 };
 
-bool MovementPlannerArbiter_RemoveAgent(Obj* obj, Holder** h) {
+bool MovementPlannerArbiter_RemoveAgent(MovementPlannerArbiter* obj, Holder** h) {
     bool ok = false;
     Holder* p = *h;
     if (p) {
@@ -575,7 +575,7 @@ bool MovementPlannerArbiter_RemoveAgent(Obj* obj, Holder** h) {
             uint32_t size = obj->base.size;
             int32_t idx = -1;
             for (uint32_t i = 0; i < size && idx == -1; ++i) {
-                if (obj->data[i] == key) {
+                if (obj->pAgentsA_pBuffer[i] == key) {
                     idx = (int32_t)i;
                 }
             }
@@ -583,7 +583,7 @@ bool MovementPlannerArbiter_RemoveAgent(Obj* obj, Holder** h) {
             if (size - (uint32_t)idx - 1 < moveCount) {
                 moveCount = size - (uint32_t)idx - 1;
             }
-            obj->base.MoveItems(obj->data, (uint32_t)idx, size - moveCount, moveCount, sizeof(void*));
+            obj->base.MoveItems(obj->pAgentsA_pBuffer, (uint32_t)idx, size - moveCount, moveCount, sizeof(void*));
             obj->base.size--;
         }
     }
@@ -593,14 +593,14 @@ bool MovementPlannerArbiter_RemoveAgent(Obj* obj, Holder** h) {
 
 // @f4 0x14253b5e0
 namespace ns_MovementPlannerArbiter_RemoveAllAgents {
-struct Obj {
+struct MovementPlannerArbiter {
     char m_pad_0x0[0x30];
-    void* m_guard;
+    void* pAgentsA_pBuffer;
     char m_pad_0x38[0x8];
-    int m_value;
+    int pAgentsA_iSize;
 };
 
-void MovementPlannerArbiter_RemoveAllAgents(Obj* self) { if (self->m_guard) self->m_value = 0; }
+void MovementPlannerArbiter_RemoveAllAgents(MovementPlannerArbiter* self) { if (self->pAgentsA_pBuffer) self->pAgentsA_iSize = 0; }
 }   // namespace ns_MovementPlannerArbiter_RemoveAllAgents
 
 // @f4 0x14253b600
@@ -749,7 +749,7 @@ float MovementPlannerArbiter_GetTimeSinceLastUnblockedTranslation(void* self, vo
 namespace ns_MovementPlannerArbiter_SaveGame {
 class MovementPlannerArbiter;
 
-struct Stream {
+struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void WriteFloat(float value);
     virtual void Unused2();
@@ -765,7 +765,7 @@ struct Stream {
 
 // src: RTTI (slot 13 of MovementPlannerArbiter's vtable); the function's name is not known. Writes the flag at +0x24
 // and the float at +0x20 to the stream.
-void MovementPlannerArbiter_SaveGame(MovementPlannerArbiter* object, Stream* stream)
+void MovementPlannerArbiter_SaveGame(MovementPlannerArbiter* object, BSPathingStreamWrite* stream)
 {
     const char* bytes = reinterpret_cast<const char*>(object);
     stream->WriteFlag(*reinterpret_cast<const bool*>(bytes + 0x24));
@@ -879,43 +879,43 @@ struct Slot
     char pad04[0xc];
 };
 
-struct Node
+struct MovementPlannerAgentReturnDataSmallDelta
 {
-    Node* MovementPlannerAgentReturnDataSmallDelta_ctor(void* first, void* second);
+    MovementPlannerAgentReturnDataSmallDelta* MovementPlannerAgentReturnDataSmallDelta_ctor(void* first, void* second);
 
-    uint32_t flags;             // 0x00
+    uint32_t Translation_fWeight;             // 0x00
     char pad04[0xc];
     NiPoint3 position;          // 0x10
     char pad1c[4];
     Slot slots[2];    // 0x20
-    uint32_t count;             // 0x40
+    uint32_t spParameters_fWeight;             // 0x40
     char pad44[4];
-    void* list;                 // 0x48
-    void* first;                // 0x50
-    void* second;               // 0x58
+    void* spParameters_Value;                 // 0x48
+    void* rMovingSphereObstacles;                // 0x50
+    void* rPolygonObstacles;               // 0x58
     void* unk60;                // 0x60
     void* unk68;                // 0x68
     uint16_t unk70;             // 0x70
-    uint8_t unk72;              // 0x72
+    uint8_t bValidActionData;              // 0x72
 };
 
 // Resets the node: default position, zeroed counts and pointers, then stores the two given pointers.
-Node* Node::MovementPlannerAgentReturnDataSmallDelta_ctor(void* firstValue, void* secondValue)
+MovementPlannerAgentReturnDataSmallDelta* MovementPlannerAgentReturnDataSmallDelta::MovementPlannerAgentReturnDataSmallDelta_ctor(void* firstValue, void* secondValue)
 {
-    flags = 0;
+    Translation_fWeight = 0;
     position.x = NiPoint3_ZERO;
     position.y = NiPoint3_ZERO_y;
     position.z = NiPoint3_ZERO_z;
-    list = 0;
+    spParameters_Value = 0;
     for (int i = 0; i < 2; i++)
         slots[i].count = 0;
-    count = 0;
+    spParameters_fWeight = 0;
     unk60 = 0;
     unk68 = 0;
     unk70 = 0;
-    unk72 = 0;
-    first = firstValue;
-    second = secondValue;
+    bValidActionData = 0;
+    rMovingSphereObstacles = firstValue;
+    rPolygonObstacles = secondValue;
     return this;
 }
 }   // namespace ns_MovementPlannerAgentReturnDataSmallDelta_ctor
@@ -2401,19 +2401,19 @@ MovementPlannerAgent* MovementPlannerAgent_ScalarDeletingDestructor(MovementPlan
 
 // @f4 0x14253e550
 namespace ns_MovementPlannerAgentReturnDataSmallDelta_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct MovementPlannerAgentReturnDataSmallDelta;
+struct IMovementParameters;
 
-struct Object
+struct MovementPlannerAgentReturnDataSmallDelta
 {
     uint8_t pad0[0x48];
-    Object2* m48; // +0x48
+    IMovementParameters* spParameters_Value; // +0x48
 };
 
-struct Object2
+struct IMovementParameters
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -2422,12 +2422,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* MovementPlannerAgentReturnDataSmallDelta_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* MovementPlannerAgentReturnDataSmallDelta_scalar_deleting_dtor(MovementPlannerAgentReturnDataSmallDelta* apArg1, int apArg2)
 {
-    if (apArg1->m48 != 0)
+    if (apArg1->spParameters_Value != 0)
     {
-        Object2* value = apArg1->m48;
-        if (_InterlockedDecrement((long*)&apArg1->m48->m8) == 0)
+        IMovementParameters* value = apArg1->spParameters_Value;
+        if (_InterlockedDecrement((long*)&apArg1->spParameters_Value->uiRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -2803,23 +2803,23 @@ void BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_DestructItems()
 
 // @f4 0x14253e9d0
 namespace ns_BSTArray_DestructItems_MovementPlannerAgentReturnDataSmallDelta {
-class BSIntrusiveRefCountedMovementData {
+class IMovementParameters {
 public:
-    virtual ~BSIntrusiveRefCountedMovementData();
-    long refCount;
+    virtual ~IMovementParameters();
+    long uiRefCount;
 };
 
 class __declspec(align(16)) MovementPlannerAgentReturnDataSmallDelta {
 public:
     ~MovementPlannerAgentReturnDataSmallDelta()
     {
-        BSIntrusiveRefCountedMovementData* object = movementData;
-        if (object && _InterlockedDecrement(&object->refCount) == 0)
+        IMovementParameters* object = movementData;
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
             delete object;
     }
 
     unsigned char beforeMovementData[0x48];
-    BSIntrusiveRefCountedMovementData* movementData;
+    IMovementParameters* movementData;
     unsigned char afterMovementData[0x30];
 };
 
@@ -3003,7 +3003,7 @@ bool VisitReturnData_GetFirst_NiPoint3(Object* object, Values* output)
 
 // @f4 0x14253eb90
 namespace ns_VisitReturnData_GetNext_BSTSmartPointer {
-struct RefObj
+struct IMovementParameters
 {
 	void** vtable;
 	volatile long ref;
@@ -3011,11 +3011,11 @@ struct RefObj
 
 struct SmartPtr
 {
-	RefObj* ptr;
+	IMovementParameters* ptr;
 	SmartPtr& operator=(const SmartPtr& other)
 	{
-		RefObj* next = other.ptr;
-		RefObj* old = ptr;
+		IMovementParameters* next = other.ptr;
+		IMovementParameters* old = ptr;
 		if (next != old)
 		{
 			if (next)
@@ -3026,7 +3026,7 @@ struct SmartPtr
 				if (!_InterlockedDecrement(&old->ref))
 				{
 					void** vt = old->vtable;
-					typedef void (Fn)(RefObj*, unsigned int);
+					typedef void (Fn)(IMovementParameters*, unsigned int);
 					((Fn*)vt[0])(old, 1);
 				}
 			}

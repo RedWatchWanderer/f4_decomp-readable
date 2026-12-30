@@ -289,19 +289,19 @@ void bhkCharacterPointCollector_addHit(void* apArg1, void* apArg2)
 namespace ns_bhkCharacterPointCollector_reset {
 extern "C" __m128 g_vectorfConstants_34_m128_f32_0;
 
-struct Cls {
+struct bhkCharacterPointCollector {
     uint8_t unk00[0x10];
     __m128 field_10;
     uint8_t unk20[8];
-    uint32_t field_28;
+    uint32_t m_hits_m_size;
 };
 
-extern "C" void bhkCharacterPointCollector_reset(Cls* self)
+extern "C" void bhkCharacterPointCollector_reset(bhkCharacterPointCollector* self)
 {
     __m128 v = g_vectorfConstants_34_m128_f32_0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     self->field_10 = v;
-    self->field_28 = 0;
+    self->m_hits_m_size = 0;
 }
 }   // namespace ns_bhkCharacterPointCollector_reset
 
@@ -315,9 +315,9 @@ struct Member {
 };
 
 // An object with a member at +0x408.  src: reasoned name
-struct Owner {
+struct bhkCharacterPointCollector {
     char unknown000[0x408];
-    Member member;
+    Member CollisionA;
 
     void bhkCharacterPointCollector_GatherCollisionObjects(Arg* arg);
 };
@@ -325,22 +325,22 @@ struct Owner {
 void BSTArray_ForEach_lambda_3bb9f513(Member* member, Arg** arg);
 
 // Hands the member a copy of the argument by address.
-void Owner::bhkCharacterPointCollector_GatherCollisionObjects(Arg* arg)
+void bhkCharacterPointCollector::bhkCharacterPointCollector_GatherCollisionObjects(Arg* arg)
 {
     Arg* copy = arg;
-    BSTArray_ForEach_lambda_3bb9f513(&member, &copy);
+    BSTArray_ForEach_lambda_3bb9f513(&CollisionA, &copy);
 }
 }   // namespace ns_bhkCharacterPointCollector_GatherCollisionObjects
 
 // @f4 0x141e1bb10
 namespace ns_bhkCharacterPointCollector_ClearCollisionData {
-struct Object;
+struct bhkCharacterPointCollector;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct bhkCharacterPointCollector
 {
     uint8_t pad0[0x408];
     unsigned char m408; // +0x408
@@ -374,7 +374,7 @@ struct Object5
 
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(Object2*);
 
-void bhkCharacterPointCollector_ClearCollisionData(Object* apArg1)
+void bhkCharacterPointCollector_ClearCollisionData(bhkCharacterPointCollector* apArg1)
 {
     Object2* sub = (Object2*)&apArg1->m408;
     Object4* value8 = (Object4*)sub->m0;
@@ -978,14 +978,14 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct CollisionData
 {
 	char pad00[0x70];
 	NiRefObject* p70;
 };
 
 
-Object* bhkCharacterPointCollector_CollisionData_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+CollisionData* bhkCharacterPointCollector_CollisionData_scalar_deleting_dtor(CollisionData* apThis, unsigned int auiFlags)
 {
 	if (NiRefObject* p70 = apThis->p70)
 	{
@@ -1343,69 +1343,69 @@ void CollisionArray::RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
 
 // @f4 0x141e1cbc0
 namespace ns_hkArrayBase_hknpCollisionResult_expandOne {
-struct Sub
+struct BodyInfo
 {
-    uint32_t unk00;
-    uint16_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint64_t unk10;
+    uint32_t m_bodyId;
+    uint16_t m_shapeMaterialId;
+    uint32_t m_shapeKey;
+    uint32_t m_shapeCollisionFilterInfo;
+    uint64_t m_shapeUserData;
 };
 
-struct Entry
+struct hknpCollisionResult
 {
     __m128 unk00;
     __m128 unk10;
-    uint32_t unk20;
-    Sub unk28;
-    Sub unk40;
+    uint32_t m_fraction;
+    BodyInfo m_queryBodyInfo;
+    BodyInfo m_hitBodyInfo;
     uint64_t unk58;
 };
 
 struct EntryArray
 {
-    Entry* data;
+    hknpCollisionResult* data;
     int32_t size;
     uint32_t flags;
 };
 
 extern "C" void hkArrayUtil_reserveMore(void* lock, EntryArray* array, uint32_t count);
 
-static inline void InitSubHead(Sub* sub)
+static inline void InitSubHead(BodyInfo* sub)
 {
-    sub->unk00 = 0x7fffffff;
-    sub->unk08 = 0xffffffffu;
+    sub->m_bodyId = 0x7fffffff;
+    sub->m_shapeKey = 0xffffffffu;
 }
 
-static inline void InitSubTail(Sub* sub)
+static inline void InitSubTail(BodyInfo* sub)
 {
-    sub->unk04 = 0xffff;
-    sub->unk0c = 0;
-    sub->unk10 = 0;
+    sub->m_shapeMaterialId = 0xffff;
+    sub->m_shapeCollisionFilterInfo = 0;
+    sub->m_shapeUserData = 0;
 }
 
-Entry* hkArrayBase_hknpCollisionResult_expandOne(EntryArray* array, void* lock)
+hknpCollisionResult* hkArrayBase_hknpCollisionResult_expandOne(EntryArray* array, void* lock)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0x60);
 
-    Entry* entry = array->data + array->size;
+    hknpCollisionResult* entry = array->data + array->size;
     if (entry != 0)
     {
         uint64_t zero = 0;
-        entry->unk20 = 0x7f7fffee;
+        entry->m_fraction = 0x7f7fffee;
         entry->unk58 = zero;
         uint16_t ones = 0xffff;
         entry->unk00 = _mm_setzero_ps();
         entry->unk10 = _mm_setzero_ps();
-        InitSubHead(&entry->unk28);
-        entry->unk28.unk04 = ones;
-        entry->unk28.unk0c = 0;
-        entry->unk28.unk10 = zero;
-        InitSubHead(&entry->unk40);
-        entry->unk40.unk04 = ones;
-        entry->unk40.unk0c = 0;
-        entry->unk40.unk10 = zero;
+        InitSubHead(&entry->m_queryBodyInfo);
+        entry->m_queryBodyInfo.m_shapeMaterialId = ones;
+        entry->m_queryBodyInfo.m_shapeCollisionFilterInfo = 0;
+        entry->m_queryBodyInfo.m_shapeUserData = zero;
+        InitSubHead(&entry->m_hitBodyInfo);
+        entry->m_hitBodyInfo.m_shapeMaterialId = ones;
+        entry->m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
+        entry->m_hitBodyInfo.m_shapeUserData = zero;
     }
 
     return array->data + array->size++;

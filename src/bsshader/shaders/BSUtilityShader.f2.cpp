@@ -922,23 +922,23 @@ struct NiAlphaProperty {
   unsigned short flags;
   unsigned char threshold;
 };
-struct NiSourceTexture {
+struct NiTexture {
   char state[0x38];
-  void *rendererTexture;
+  void *pRendererTexture;
 };
 struct BSLightingShaderMaterialBase {
   char state[12];
   float offset[2][2], scale[2][2];
   char surface[0x1c];
-  NiSourceTexture *texture;
+  NiTexture *texture;
   char textures[0x20];
   int addressMode;
 };
-struct BSEffectData {
+struct BSEffectShaderData {
   char state[0x20];
-  NiSourceTexture *dissolveTexture;
+  NiTexture *spBlockOutTexture;
   char params[0x54];
-  unsigned char threshold;
+  unsigned char ucAlphaTestRef;
 };
 struct BSLightingShaderProperty {
   char object[0x18];
@@ -946,7 +946,7 @@ struct BSLightingShaderProperty {
   char property[0x10];
   unsigned __int64 flags;
   char state[0x18];
-  BSEffectData *effect;
+  BSEffectShaderData *effect;
   BSLightingShaderMaterialBase *material;
 };
 struct BSGeometry {
@@ -1100,12 +1100,12 @@ void *BSUtilityShader::CreateCommandBuffer(BSRenderPass *apCurrentPass) {
         material->scale[uv][0] != real_3f800000 || material->scale[uv][1] != real_3f800000)
       return 0;
     if (id & 0x2040080) {
-      BSGraphics_Renderer_BuildTextureCommandBuffer(BSGraphics_gRenderer, 0, material->texture ? &material->texture->rendererTexture : 0,
+      BSGraphics_Renderer_BuildTextureCommandBuffer(BSGraphics_gRenderer, 0, material->texture ? &material->texture->pRendererTexture : 0,
                     material->addressMode, 3, texbuf);
       ++textureCount;
     }
   }
-  BSEffectData *effect = property->effect;
+  BSEffectShaderData *effect = property->effect;
   if (!(id & 4)) {
     const __m128 *world = reinterpret_cast<const __m128 *>(&geometry->world);
     __m128 t = world[3];
@@ -1132,7 +1132,7 @@ void *BSUtilityShader::CreateCommandBuffer(BSRenderPass *apCurrentPass) {
     _mm_store_ps(dest + 8, out[2]);
   }
   if (!(id & 0x1c000)) {
-    if ((id & (1u << 20)) && effect && effect->dissolveTexture)
+    if ((id & (1u << 20)) && effect && effect->spBlockOutTexture)
       return 0;
     if ((id & (1u << 17)) || (id & (1u << 19)) || ((id & (1u << 24)) && BSShaderManager_usRenderMode - 33 <= 2))
       return 0;
@@ -1185,7 +1185,7 @@ void *BSUtilityShader::CreateCommandBuffer(BSRenderPass *apCurrentPass) {
     if (end > pixelCount)
       pixelCount = end;
     if (effect)
-      *dest = effect->threshold * real_3b808081;
+      *dest = effect->ucAlphaTestRef * real_3b808081;
     else if (alpha->flags & 1)
       *dest = 254.0f / 255;
     else {

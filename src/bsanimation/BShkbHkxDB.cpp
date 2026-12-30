@@ -201,9 +201,9 @@ ProjectDBData* hkxDBData::QProjectData()
 
 // @f4 0x1414a5d70
 namespace ns_BShkbHkxDB_hkxDBData_Load_hkStreamReader {
-struct Object;
+struct hkxDBData;
 
-struct Object
+struct hkxDBData
 {
     virtual void vf0();
     virtual void vf1();
@@ -221,7 +221,7 @@ struct Object
 };
 
 
-void BShkbHkxDB_hkxDBData_Load(Object* apArg1)
+void BShkbHkxDB_hkxDBData_Load(hkxDBData* apArg1)
 {
     apArg1->m28 = apArg1->vf10();
 }
@@ -630,16 +630,16 @@ inline void IncrementRef(volatile long* word)
 }
 
 // The object being resolved.  src: reasoned name
-struct Resolver
+struct ProjectDBData
 {
     uint8_t m_auGap00[8];
     void* m_pField08;       // 0x08
     uint8_t m_auGap10[0x120];
-    RefTarget* m_pField130; // 0x130
+    RefTarget* SyncAnimEvents_pTable; // 0x130
 };
 
 // src: reasoned name — resolves and references the target of the resolver.
-bool BShkbHkxDB_ProjectDBData_LoadImpl(Resolver* self)
+bool BShkbHkxDB_ProjectDBData_LoadImpl(ProjectDBData* self)
 {
     bool ok = BShkbHkxDB_hkxDBData_LoadImpl(self);
     if (ok)
@@ -652,13 +652,13 @@ bool BShkbHkxDB_ProjectDBData_LoadImpl(Resolver* self)
         else
             target = NULL;
 
-        self->m_pField130 = target;
+        self->SyncAnimEvents_pTable = target;
         if (target)
         {
             if (target->m_uRefWord.m_uFlags != 0)
                 IncrementRef(&target->m_uRefWord.m_iWord);
 
-            self->m_pField130->m_uState28 = 2;
+            self->SyncAnimEvents_pTable->m_uState28 = 2;
             return true;
         }
     }
@@ -668,21 +668,21 @@ bool BShkbHkxDB_ProjectDBData_LoadImpl(Resolver* self)
 
 // @f4 0x1414a69b0
 namespace ns_BShkbHkxDB_NameContext_ctor {
-struct Object;
+struct NameContext;
 
-struct Object
+struct NameContext
 {
 	char pad00[0x108];
-	unsigned __int64 u108;
+	unsigned __int64 pName;
 };
 
 extern unsigned __int64 sHkxDBNameContextPrefixS_uValue_str;
-unsigned __int64 BSResource_PrepareName(Object*, unsigned int, unsigned __int64, unsigned __int64);
+unsigned __int64 BSResource_PrepareName(NameContext*, unsigned int, unsigned __int64, unsigned __int64);
 
-Object* BShkbHkxDB_NameContext_ctor(Object* apThis, unsigned __int64 auiArg1)
+NameContext* BShkbHkxDB_NameContext_ctor(NameContext* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 prepareName = BSResource_PrepareName(apThis, 0x104, auiArg1, sHkxDBNameContextPrefixS_uValue_str);
-	apThis->u108 = prepareName;
+	apThis->pName = prepareName;
 	return apThis;
 }
 }   // namespace ns_BShkbHkxDB_NameContext_ctor
@@ -1048,7 +1048,7 @@ enum IO_TASK_PRIORITY {
 
 struct QueuedFile;
 
-struct BShkbHkxDB_QueuedHandles {
+struct QueuedHandles {
     const void* const* vtable;
     uint8_t unk08[0x58];
     const void* const* postFlushNotifyVtable;
@@ -1067,12 +1067,12 @@ extern const void* const BSQueuedResourceCollection_vftable_BShkbHkxDB_IEntryDB[
 extern const void* const BShkbHkxDB_QueuedHandles_vftable_QueuedFile[];
 extern const void* const BShkbHkxDB_QueuedHandles_vftable_BSResource[];
 
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BShkbHkxDB_QueuedHandles* collection, IO_TASK_PRIORITY priority, QueuedFile* parent, bool arg3);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(QueuedHandles* collection, IO_TASK_PRIORITY priority, QueuedFile* parent, bool arg3);
 
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: PC_PDB_2019 0x1414a6f20
-BShkbHkxDB_QueuedHandles* BShkbHkxDB_QueuedHandles_QueuedHandles(BShkbHkxDB_QueuedHandles* handles, IO_TASK_PRIORITY aePriority, QueuedFile* apParent)
+QueuedHandles* BShkbHkxDB_QueuedHandles_QueuedHandles(QueuedHandles* handles, IO_TASK_PRIORITY aePriority, QueuedFile* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, false);
     handles->vtable = BSQueuedResourceCollection_vftable_BShkbHkxDB_QueuedFile;
@@ -1426,19 +1426,19 @@ void BShkbHkxDB::QueuedHandles::GenerateKey() {
 
 // @f4 0x1414a7b80
 namespace ns_BShkbHkxDB_QueuedHandles_SetCallback {
-struct Object;
+struct QueuedHandles;
 
-struct Object
+struct QueuedHandles
 {
 	char pad00[0xd0];
-	unsigned __int64 ud0;
-	unsigned __int64 ud8;
+	unsigned __int64 pArg;
+	unsigned __int64 pCallback;
 };
 
-void BShkbHkxDB_QueuedHandles_SetCallback(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void BShkbHkxDB_QueuedHandles_SetCallback(QueuedHandles* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	apThis->ud0 = auiArg1;
-	apThis->ud8 = auiArg2;
+	apThis->pArg = auiArg1;
+	apThis->pCallback = auiArg2;
 }
 }   // namespace ns_BShkbHkxDB_QueuedHandles_SetCallback
 
@@ -1456,35 +1456,35 @@ struct Callable
     virtual void unknown000();
 };
 
-struct Owner
+struct QueuedHandles
 {
     uint8_t unknown000[0xd0];
-    Callable* target;
+    Callable* pArg;
     void (*callback)(Callable*);
 };
 
-void BShkbHkxDB_QueuedHandles_DoOnCollectionFinished(Owner* owner)
+void BShkbHkxDB_QueuedHandles_DoOnCollectionFinished(QueuedHandles* owner)
 {
     void (*callback)(Callable*) = owner->callback;
     if (callback != NULL)
-        callback(owner->target);
+        callback(owner->pArg);
 }
 }   // namespace ns_BShkbHkxDB_QueuedHandles_DoOnCollectionFinished
 
 // @f4 0x1414a7bd0
 namespace ns_BShkbHkxDB_QueuedHandles_TryCompleteTask {
-struct Object {
+struct QueuedHandles {
     uint8_t unk00[0x78];
-    uint32_t flag;
+    uint32_t uiBusyCount;
 };
 
-void BSQueuedResourceCollection_ProcessBusyHandles_lambda_3c21e231(Object* self, void* arg);
+void BSQueuedResourceCollection_ProcessBusyHandles_lambda_3c21e231(QueuedHandles* self, void* arg);
 
-bool BShkbHkxDB_QueuedHandles_TryCompleteTask(Object* self)
+bool BShkbHkxDB_QueuedHandles_TryCompleteTask(QueuedHandles* self)
 {
     void* local;
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_3c21e231(self, &local);
-    self->flag = 0;
+    self->uiBusyCount = 0;
     return true;
 }
 }   // namespace ns_BShkbHkxDB_QueuedHandles_TryCompleteTask
@@ -2537,8 +2537,8 @@ namespace ns_AutoRegisterFactory_ctor_hkxDBData {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_hkxDBData[];
 
-struct Key {
-    const void* data;
+struct BSFixedString {
+    const void* pData;
 };
 
 struct FactoryManager {
@@ -2548,17 +2548,17 @@ struct FactoryManager {
 // The factory manager singleton.
 FactoryManager* BSTSingletonImplicit_QInstance_BSAnimationDBData();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(void* factories, const Key& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(void* factories, const BSFixedString& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
 struct LocalAutoRegisterFactory {
     const void* const* vftable;
 
-    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_hkxDBData(const Key& key);
+    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_hkxDBData(const BSFixedString& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_hkxDBData(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_hkxDBData(const BSFixedString& key)
 {
     vftable = AutoRegisterFactory_vftable_hkxDBData;
     void* self = this;
@@ -3103,20 +3103,20 @@ void* BSResource_Streamer_ctor_BSAnimationDBData(Object* apArg1)
 namespace ns_BShkbHkxDB_DBTraits_ArgsType_ctor {
 // Reference-counted pointer member: its assignment operator keeps the count in
 // the header ahead of the pointee.
-struct RefPtr {
-    void* pointee;
+struct BSFixedString {
+    void* pData;
 };
 
 // Assigns the reference-counted pointer member at offset 8 from another object.
-void BSFixedString_ctor_2(RefPtr* self, const RefPtr* rhs);
+void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* rhs);
 
-struct RefCountedHolder {
+struct ArgsType {
     int64_t unk00;
-    RefPtr unk08;
+    BSFixedString unk08;
 };
 
 // Copy assignment: copies the first member and assigns the counted pointer.
-RefCountedHolder* BShkbHkxDB_DBTraits_ArgsType_ctor(RefCountedHolder* self, const RefCountedHolder* rhs)
+ArgsType* BShkbHkxDB_DBTraits_ArgsType_ctor(ArgsType* self, const ArgsType* rhs)
 {
     self->unk00 = rhs->unk00;
     BSFixedString_ctor_2(&self->unk08, &rhs->unk08);

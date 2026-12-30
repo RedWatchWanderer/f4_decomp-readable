@@ -11,9 +11,9 @@
 
 // @f4 0x141e14190
 namespace ns_hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpStaticCompoundShape;
 
-struct Object
+struct hknpStaticCompoundShape
 {
     void* m0; // +0x0
 };
@@ -21,7 +21,7 @@ struct Object
 extern unsigned char hknpStaticCompoundShape_vftable[];
 void hknpCompoundShape_ctor(void*);
 
-void* hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(hknpStaticCompoundShape* apArg1)
 {
     hknpCompoundShape_ctor(apArg1);
     apArg1->m0 = hknpStaticCompoundShape_vftable;
@@ -31,13 +31,13 @@ void* hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 
 // @f4 0x141e141c0
 namespace ns_hknpStaticCompoundShape_dtor {
-struct Object;
+struct hknpStaticCompoundShape;
 
-struct Object
+struct hknpStaticCompoundShape
 {
     void* m0; // +0x0
     uint8_t pad8[0xb8];
-    void* mc0; // +0xc0
+    void* m_boundingVolumeData; // +0xc0
 };
 
 extern unsigned char hknpStaticCompoundShape_vftable[];
@@ -62,13 +62,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpStaticCompoundShape_dtor(Object* apArg1)
+void hknpStaticCompoundShape_dtor(hknpStaticCompoundShape* apArg1)
 {
     apArg1->m0 = hknpStaticCompoundShape_vftable;
-    if (apArg1->mc0 != 0)
+    if (apArg1->m_boundingVolumeData != 0)
     {
-        HkRemoveReference(apArg1->mc0);
-        apArg1->mc0 = 0;
+        HkRemoveReference(apArg1->m_boundingVolumeData);
+        apArg1->m_boundingVolumeData = 0;
     }
     hknpCompoundShape_dtor(apArg1);
 }

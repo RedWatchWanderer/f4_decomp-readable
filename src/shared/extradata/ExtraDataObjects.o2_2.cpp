@@ -808,7 +808,7 @@ namespace ns_ExtraAnimGraphPreload_ConstructAnimationGraph {
 struct ExtraAnimGraphPreload;
 struct Object2;
 struct Object3;
-struct Object4;
+struct BShkbAnimationGraph;
 struct Object5;
 struct Object6;
 
@@ -820,7 +820,7 @@ struct ExtraAnimGraphPreload
 
 struct Object2
 {
-    Object4* m0; // +0x0
+    BShkbAnimationGraph* m0; // +0x0
 };
 
 struct Object3
@@ -829,10 +829,10 @@ struct Object3
     int m8; // +0x8
 };
 
-struct Object4
+struct BShkbAnimationGraph
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 struct Object5
@@ -884,19 +884,19 @@ unsigned char ExtraAnimGraphPreload_ConstructAnimationGraph(ExtraAnimGraphPreloa
         if ((void*)value8 != (void*)aspAnimGraph->m0)
         {
             void* __restrict value10 = value4;
-            Object4* value11 = aspAnimGraph->m0;
+            BShkbAnimationGraph* value11 = aspAnimGraph->m0;
             if (value8 != 0)
             {
                 void* value9 = aspAnimGraph->m0;
                 _InterlockedIncrement((long*)&value8->m8);
                 value10 = tmp;
-                value11 = (Object4*)value9;
+                value11 = (BShkbAnimationGraph*)value9;
             }
             void* value14 = value10;
-            aspAnimGraph->m0 = (Object4*)value8;
+            aspAnimGraph->m0 = (BShkbAnimationGraph*)value8;
             if (value11)
             {
-                long result6 = _InterlockedExchangeAdd((long*)&value11->m8, -1);
+                long result6 = _InterlockedExchangeAdd((long*)&value11->uiRefCount, -1);
                 if ((result6 - 1) == 0)
                 {
                     value11->vf0(1);
@@ -937,27 +937,27 @@ public:
     virtual bool Get(Ref** out);
 };
 
-struct Target
+struct ExtraAnimGraphPreload
 {
     char pad00[0x18];
     Source source;    // 0x18
     char pad20[0x30 - 0x18 - sizeof(void*)];
-    char* dest;                 // 0x30
+    char* SubGraphHandleA_pBuffer;                 // 0x30
     char pad38[0x164 - 0x38];
-    bool enabled;               // 0x164
+    bool bTaskCompleted;               // 0x164
 };
 
 void AnimationSystemUtils_ReleaseSubGraph(Ref** ref, void* dest) throw();
 
-void ExtraAnimGraphPreload_ReleaseInitialSubgraphs(Target* self)
+void ExtraAnimGraphPreload_ReleaseInitialSubgraphs(ExtraAnimGraphPreload* self)
 {
-    if (self->enabled)
+    if (self->bTaskCompleted)
     {
         Ref* ref = 0;
         if (self->source.Get(&ref))
         {
-            AnimationSystemUtils_ReleaseSubGraph(&ref, self->dest);
-            AnimationSystemUtils_ReleaseSubGraph(&ref, self->dest + 0x40);
+            AnimationSystemUtils_ReleaseSubGraph(&ref, self->SubGraphHandleA_pBuffer);
+            AnimationSystemUtils_ReleaseSubGraph(&ref, self->SubGraphHandleA_pBuffer + 0x40);
         }
         Ref* r = ref;
         if (r && _InterlockedDecrement(&r->refCount) == 0)
@@ -1068,24 +1068,24 @@ void ExtraEssentialProtected_LoadGame(char* self, void* arg)
 namespace ns_ExtraInvestedGold_SaveGame {
 void BGSSaveGameBuffer_ExpandBuffer(void*, uint32_t);
 
-struct S {
+struct BGSSaveFormBuffer {
     char pad[8];
-    char* data;
-    uint32_t cap;
-    uint32_t pos;
+    char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-void ExtraInvestedGold_SaveGame(uint32_t* src, S* arr)
+void ExtraInvestedGold_SaveGame(uint32_t* src, BGSSaveFormBuffer* arr)
 {
-    uint32_t pos = arr->pos;
+    uint32_t pos = arr->iBufferPosition;
     uint32_t v = src[6];
     uint32_t n = pos + 4;
-    if (n > arr->cap)
+    if (n > arr->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(arr, n);
-    uint32_t p = arr->pos;
-    char* data = arr->data;
+    uint32_t p = arr->iBufferPosition;
+    char* data = arr->Buffer;
     *(uint32_t*)(p + data) = v;
-    arr->pos = n;
+    arr->iBufferPosition = n;
 }
 }   // namespace ns_ExtraInvestedGold_SaveGame
 
@@ -1163,7 +1163,7 @@ int ExtraDataObjects_lambda_62d0652d_operator_call(void* self, Closable21e* targ
 // @f4 0x1400c94f0
 namespace ns_ExtraDataObjects_lambda_62d0652d_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1174,7 +1174,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int ExtraDataObjects_lambda_62d0652d_helper_func_cdecl(Closable221* self)
+int ExtraDataObjects_lambda_62d0652d_helper_func_cdecl(BGSBaseAlias* self)
 {
     if (self != NULL) {
         self->close();
@@ -4061,14 +4061,14 @@ uint32_t FindArrayElementIndex(const BSTArrayHeapAllocator* allocator, const voi
 
 // @f4 0x1400cdd30
 namespace ns_Find_ExtraGuardedRefData_GuardInfo_ArrayEqualFunctor {
-struct E3 { uint32_t a; char p[4]; void* b; uint8_t c; char q[7]; };
-uint32_t Find_ExtraGuardedRefData_GuardInfo_ArrayEqualFunctor(char* self, E3* value, uint32_t start)
+struct GuardInfo { uint32_t a; char p[4]; void* b; uint8_t c; char q[7]; };
+uint32_t Find_ExtraGuardedRefData_GuardInfo_ArrayEqualFunctor(char* self, GuardInfo* value, uint32_t start)
 {
     uint32_t size = *(uint32_t*)(self + 0x10);
     uint32_t idx = 0xffffffff;
     for (uint32_t i = start; i < size; ++i) {
         if (idx != 0xffffffff) break;
-        E3* e = &((E3*)(*(void**)self))[i];
+        GuardInfo* e = &((GuardInfo*)(*(void**)self))[i];
         if (e->a == value->a && e->b == value->b && e->c == value->c) idx = i;
     }
     return idx;
@@ -4077,14 +4077,14 @@ uint32_t Find_ExtraGuardedRefData_GuardInfo_ArrayEqualFunctor(char* self, E3* va
 
 // @f4 0x1400cdd90
 namespace ns_Find_ExtraGuardedRefData_GuardInfo_BSTArray {
-struct E3 { uint32_t a; char p[4]; void* b; uint8_t c; char q[7]; };
-uint32_t Find_ExtraGuardedRefData_GuardInfo_BSTArray(char* self, E3* value)
+struct GuardInfo { uint32_t a; char p[4]; void* b; uint8_t c; char q[7]; };
+uint32_t Find_ExtraGuardedRefData_GuardInfo_BSTArray(char* self, GuardInfo* value)
 {
     uint32_t size = *(uint32_t*)(self + 0x10);
     uint32_t idx = 0xffffffff;
     for (uint32_t i = 0; i < size; ++i) {
         if (idx != 0xffffffff) break;
-        E3* e = &((E3*)(*(void**)self))[i];
+        GuardInfo* e = &((GuardInfo*)(*(void**)self))[i];
         if (e->a == value->a && e->b == value->b && e->c == value->c) idx = i;
     }
     return idx;
@@ -4777,19 +4777,19 @@ enum VisitResult
     ContinueVisit = 1
 };
 
-class RecordVisitor
+class IAliasFunctor
 {
 public:
-    virtual ~RecordVisitor();
+    virtual ~IAliasFunctor();
     virtual VisitResult Visit(Record* record);
 };
 
-struct RecordVisitContext
+struct AliasInstanceDataTranslator
 {
-    RecordVisitor* visitor;
+    IAliasFunctor* rkFunctor;
 };
 
-VisitResult BSTArray_ForEach_BGSRefAliasInstanceData(const RecordArray* records, const RecordVisitContext& context)
+VisitResult BSTArray_ForEach_BGSRefAliasInstanceData(const RecordArray* records, const AliasInstanceDataTranslator& context)
 {
     const RecordEntry* entry = records->Begin();
     const RecordEntry* end = records->End();
@@ -4801,7 +4801,7 @@ VisitResult BSTArray_ForEach_BGSRefAliasInstanceData(const RecordArray* records,
         {
             if (entry->record)
             {
-                VisitResult callbackResult = context.visitor->Visit(entry->record);
+                VisitResult callbackResult = context.rkFunctor->Visit(entry->record);
                 result = callbackResult;
                 if (callbackResult != ContinueVisit)
                     return callbackResult;
@@ -4925,14 +4925,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int ExtraDataObjects_lambda_41d616da_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_41d616da(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_41d616da(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && ExtraDataObjects_lambda_41d616da_operator_call(context, item) == 0) {
@@ -5712,14 +5712,14 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 
-struct Source
+struct BGSLoadGameBuffer
 {
 	bool BGSLoadGameBuffer_LoadFormID(uint32_t* a_formID);
 
 	uint64_t unk00;  // 00
 };
 
-bool BGSLoadGameBuffer_LoadFormID_BGSProjectile(Source* a_source, BGSProjectile** a_projectile)
+bool BGSLoadGameBuffer_LoadFormID_BGSProjectile(BGSLoadGameBuffer* a_source, BGSProjectile** a_projectile)
 {
 	uint32_t formID = 0;
 	bool ok = a_source->BGSLoadGameBuffer_LoadFormID(&formID);
@@ -6243,12 +6243,12 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
 
 // @f4 0x1400cff80
 namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiColorA {
-struct ByteWriter
+struct BGSSaveGameBuffer
 {
     char pad00[8];
-    uint8_t* data;              // 0x08
-    uint32_t capacity;          // 0x10
-    uint32_t size;              // 0x14
+    uint8_t* Buffer;              // 0x08
+    uint32_t iBufferSize;          // 0x10
+    uint32_t iBufferPosition;              // 0x14
 };
 
 struct Quad
@@ -6256,62 +6256,62 @@ struct Quad
     uint32_t a, b, c, d;
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(ByteWriter* writer, uint32_t newCapacity);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* writer, uint32_t newCapacity);
 
-void BGSSaveGameBuffer_SaveSimpleData_NiColorA(ByteWriter* writer, const Quad* value)
+void BGSSaveGameBuffer_SaveSimpleData_NiColorA(BGSSaveGameBuffer* writer, const Quad* value)
 {
-    uint32_t newSize = writer->size + 16;
-    if (newSize > writer->capacity)
+    uint32_t newSize = writer->iBufferPosition + 16;
+    if (newSize > writer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    Quad* dst = (Quad*)(writer->data + writer->size);
+    Quad* dst = (Quad*)(writer->Buffer + writer->iBufferPosition);
     *dst = *value;
-    writer->size = newSize;
+    writer->iBufferPosition = newSize;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiColorA
 
 // @f4 0x1400cffe0
 namespace ns_BGSSaveGameBuffer_SaveSimpleData_int64 {
-struct WriteBuffer
+struct BGSSaveGameBuffer
 {
 	void* unk00;
-	uint8_t* data;
-	uint32_t capacity;
-	uint32_t position;
+	uint8_t* Buffer;
+	uint32_t iBufferSize;
+	uint32_t iBufferPosition;
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(WriteBuffer* buffer, uint32_t requiredSize);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredSize);
 
 // Appends an 8-byte value, growing the buffer first when it would not fit.
-void BGSSaveGameBuffer_SaveSimpleData_int64(WriteBuffer* buffer, uint64_t value)
+void BGSSaveGameBuffer_SaveSimpleData_int64(BGSSaveGameBuffer* buffer, uint64_t value)
 {
-	uint32_t end = buffer->position + sizeof(uint64_t);
-	if (end > buffer->capacity)
+	uint32_t end = buffer->iBufferPosition + sizeof(uint64_t);
+	if (end > buffer->iBufferSize)
 		BGSSaveGameBuffer_ExpandBuffer(buffer, end);
-	*reinterpret_cast<uint64_t*>(buffer->data + buffer->position) = value;
-	buffer->position = end;
+	*reinterpret_cast<uint64_t*>(buffer->Buffer + buffer->iBufferPosition) = value;
+	buffer->iBufferPosition = end;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_int64
 
 // @f4 0x1400d0030
 namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_int64 {
-struct WriteBuffer
+struct BGSSaveGameBuffer
 {
 	void* unk00;
-	uint8_t* data;
-	uint32_t capacity;
-	uint32_t position;
+	uint8_t* Buffer;
+	uint32_t iBufferSize;
+	uint32_t iBufferPosition;
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(WriteBuffer* buffer, uint32_t requiredSize);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredSize);
 
 // Appends an 8-byte value, growing the buffer first when it would not fit.
-void BGSSaveGameBuffer_SaveSimpleData_unsigned_int64(WriteBuffer* buffer, uint64_t value)
+void BGSSaveGameBuffer_SaveSimpleData_unsigned_int64(BGSSaveGameBuffer* buffer, uint64_t value)
 {
-	uint32_t end = buffer->position + sizeof(uint64_t);
-	if (end > buffer->capacity)
+	uint32_t end = buffer->iBufferPosition + sizeof(uint64_t);
+	if (end > buffer->iBufferSize)
 		BGSSaveGameBuffer_ExpandBuffer(buffer, end);
-	*reinterpret_cast<uint64_t*>(buffer->data + buffer->position) = value;
-	buffer->position = end;
+	*reinterpret_cast<uint64_t*>(buffer->Buffer + buffer->iBufferPosition) = value;
+	buffer->iBufferPosition = end;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_unsigned_int64
 
@@ -6392,18 +6392,18 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_ExtraDataObjects(
 
 // @f4 0x1400d01f0
 namespace ns_BSTScatterTableKernel_SetAt_ExtraDataObjects_2 {
-struct FixedStr;
-extern "C" void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
+struct BSFixedString;
+extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
-struct FixedStr {
+struct BSFixedString {
     void* pData;
-    __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_2(this, &o); }
+    __forceinline BSFixedString(const BSFixedString& o) { BSFixedString_ctor_2(this, &o); }
 };
 
-struct RefObj {
+struct SoundData {
     volatile long refCount;
     uint32_t unk04;
-    uint64_t member08;
+    uint64_t NodeName;
 };
 
 extern "C" {
@@ -6414,18 +6414,18 @@ void BSFixedString_dtor(uint64_t* m);
 }
 
 struct SmartPtr {
-    RefObj* ptr;
+    SoundData* ptr;
 
     __forceinline SmartPtr& operator=(const SmartPtr& other) {
-        RefObj* old = ptr;
-        RefObj* p = other.ptr;
+        SoundData* old = ptr;
+        SoundData* p = other.ptr;
         if (p != old) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
             }
             ptr = p;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
-                BSFixedString_dtor(&old->member08);
+                BSFixedString_dtor(&old->NodeName);
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
@@ -6441,14 +6441,14 @@ struct SmartPtr {
 };
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_ExtraAnimSounds(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_ExtraAnimSounds(ScatterEntry* dst, ScatterEntry* next, const BSFixedString* key, const SmartPtr* value);
 
 struct ScatterEntry {
-    FixedStr key;
+    BSFixedString key;
     SmartPtr value;
     ScatterEntry* next;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const SmartPtr& newValue)
+    __forceinline ScatterEntry(ScatterEntry* nextEntry, const BSFixedString& newKey, const SmartPtr& newValue)
         : key(newKey), value(newValue), next(nextEntry) {}
 };
 
@@ -6462,11 +6462,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const SmartPtr* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value);
 };
 
 // src: PC_PDB_2019 0x1400d01f0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const SmartPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
@@ -6641,7 +6641,7 @@ int SortedInsert_BGSRefAliasInstanceData(SortedArray24* array, const SortEntry24
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_d2bf2f59 {
 struct Node;
 
-class Object {
+class NiAVObject {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -6700,12 +6700,12 @@ public:
 
 struct Node {
     uint8_t field00[0x128];
-    Object** children;
+    NiAVObject** children;
     uint16_t capacity;
     uint16_t count;
 };
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_d2bf2f59(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_d2bf2f59(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -6716,7 +6716,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_d2bf2f59(Object* object, void* vi
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_d2bf2f59(child, visitor);
             }
         }
@@ -7086,7 +7086,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_eee3c07a(Node* node, Context* c
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_fc3a8d3d {
 struct CollisionObject;
 struct CollisionVisitor;
-struct SceneObject;
+struct NiAVObject;
 struct SceneNode;
 
 struct CollisionVisitContext
@@ -7098,9 +7098,9 @@ struct CollisionVisitContext
 
 struct SceneChild
 {
-    SceneObject* object;
+    NiAVObject* object;
 
-    SceneObject* Get() const { return object; }
+    NiAVObject* Get() const { return object; }
 };
 
 struct CollisionDispatch
@@ -7117,10 +7117,10 @@ struct CollisionObject
 struct SceneDispatch
 {
     void (*objectCallbacks[4])();
-    SceneNode* (*AsNode)(SceneObject*);
+    SceneNode* (*AsNode)(NiAVObject*);
 };
 
-struct SceneObject
+struct NiAVObject
 {
     const SceneDispatch* dispatch;
 
@@ -7156,7 +7156,7 @@ inline void CollisionVisitContext::Visit(CollisionObject* collision) const
     ExtraObjectBreakable_BreakOffBody(visitor, collision);
 }
 
-VisitResult BSVisit_TraverseScenegraphNPCollision_lambda_fc3a8d3d(SceneObject* object, const CollisionVisitContext& context)
+VisitResult BSVisit_TraverseScenegraphNPCollision_lambda_fc3a8d3d(NiAVObject* object, const CollisionVisitContext& context)
 {
     VisitResult result = ContinueVisit;
     if (object)
@@ -8375,43 +8375,43 @@ public:
 extern const NiPoint3 NiPoint3_ZERO;  // origin point (0, 0, 0)
 
 // Five points followed by a distance that starts out as the largest float.
-struct PointSetWithDistance
+struct BSPathingSpline
 {
     NiPoint3 points[5];
-    float distance;
+    float fOneOverDeltaSqrXYLength;
 };
 
 // Constructor: resets every point to the origin and the distance to FLT_MAX.
-PointSetWithDistance* BSPathingSpline_ctor(PointSetWithDistance* self)
+BSPathingSpline* BSPathingSpline_ctor(BSPathingSpline* self)
 {
     for (int i = 0; i < 5; ++i)
         self->points[i] = NiPoint3_ZERO;
-    self->distance = 3.402823466e+38F;
+    self->fOneOverDeltaSqrXYLength = 3.402823466e+38F;
     return self;
 }
 }   // namespace ns_BSPathingSpline_ctor
 
 // @f4 0x1400d24b0
 namespace ns_BSPathingSplineKey_ctor {
-struct Arg1;
-struct Object;
+struct NiPoint3;
+struct BSPathingSplineKey;
 struct Arg2;
 
-struct Arg1
+struct NiPoint3
 {
 	unsigned int u0;
 	unsigned int u4;
 	unsigned int u8;
 };
 
-struct Object
+struct BSPathingSplineKey
 {
 	unsigned int u0;
 	unsigned int u4;
 	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
+	unsigned int Tangent_x;
+	unsigned int Tangent_y;
+	unsigned int Tangent_z;
 };
 
 struct Arg2
@@ -8421,14 +8421,14 @@ struct Arg2
 	unsigned int u8;
 };
 
-Object* BSPathingSplineKey_ctor(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+BSPathingSplineKey* BSPathingSplineKey_ctor(BSPathingSplineKey* apThis, NiPoint3* apArg1, Arg2* apArg2)
 {
 	apThis->u0 = apArg1->u0;
 	apThis->u4 = apArg1->u4;
 	apThis->u8 = apArg1->u8;
-	apThis->uc = apArg2->u0;
-	apThis->u10 = apArg2->u4;
-	apThis->u14 = apArg2->u8;
+	apThis->Tangent_x = apArg2->u0;
+	apThis->Tangent_y = apArg2->u4;
+	apThis->Tangent_z = apArg2->u8;
 	return apThis;
 }
 }   // namespace ns_BSPathingSplineKey_ctor
@@ -8518,9 +8518,9 @@ BSTArrayHeapAllocator* InitializeAllocatorFromString(BSTArrayHeapAllocator* allo
 namespace ns_ExtraAnimSounds_SoundData_ctor_ExtraDataObjects {
 void BSFixedString_ctor(void*);
 
-struct S { uint32_t f0; char pad[4]; char arr[8]; uint32_t f10; };
+struct SoundData { uint32_t f0; char pad[4]; char arr[8]; uint32_t f10; };
 
-void* ExtraAnimSounds_SoundData_ctor(S* self)
+void* ExtraAnimSounds_SoundData_ctor(SoundData* self)
 {
     self->f0 = 0;
     BSFixedString_ctor((char*)self + 8);
@@ -9770,11 +9770,11 @@ void hkArray_hknpBodyId_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 
 // @f4 0x1400d39c0
 namespace ns_BSSpline_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct BSSpline : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(BSSpline* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void BSSpline_dtor(Arr* self)
+void BSSpline_dtor(BSSpline* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -9812,9 +9812,9 @@ namespace ns_DismemberedLimb_dtor {
 extern void BSFixedString_dtor(void*);
 extern void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_dtor(void*);
 
-struct S { char pad[0x18]; char field; };
+struct DismemberedLimb { char pad[0x18]; char field; };
 
-void DismemberedLimb_dtor(S* self)
+void DismemberedLimb_dtor(DismemberedLimb* self)
 {
     BSFixedString_dtor((char*)self + 0x18);
     BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_dtor(self);
@@ -9884,7 +9884,7 @@ struct BSExtraData
     }
 };
 
-struct Extra : BSExtraData
+struct ExtraCellGrassData : BSExtraData
 {
     Array<void*> items;
     SmartPtr<RefCounted> task;
@@ -9892,7 +9892,7 @@ struct Extra : BSExtraData
     void ExtraCellGrassData_dtor();
 };
 
-void Extra::ExtraCellGrassData_dtor()
+void ExtraCellGrassData::ExtraCellGrassData_dtor()
 {
     task.~SmartPtr<RefCounted>();
     items.~Array<void*>();
@@ -9931,14 +9931,14 @@ struct ExtraFriendHits_dtor_Array {
 };
 
 // An extra data entry holding a BSTArray.
-class ExtraFriendHits_dtor_ExtraData : public BSExtraData {
+class ExtraFriendHits : public BSExtraData {
 public:
-    ExtraFriendHits_dtor_Array array;
+    ExtraFriendHits_dtor_Array Hits;
 };
 
-void ExtraFriendHits_dtor(ExtraFriendHits_dtor_ExtraData* data)
+void ExtraFriendHits_dtor(ExtraFriendHits* data)
 {
-    data->array.~ExtraFriendHits_dtor_Array();
+    data->Hits.~ExtraFriendHits_dtor_Array();
     data->BSExtraData::~BSExtraData();
 }
 }   // namespace ns_ExtraFriendHits_dtor
@@ -9972,13 +9972,13 @@ void ExtraGroupConstraint_dtor(char* self)
 
 // @f4 0x1400d3c90
 namespace ns_ExtraInputEnableLayer_dtor {
-struct Object;
+struct ExtraInputEnableLayer;
 
-struct Object
+struct ExtraInputEnableLayer
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned __int64 u18;
+	unsigned __int64 pLayer;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -9987,9 +9987,9 @@ extern void* BSExtraData_vftable[];
 unsigned int BSInputEnableLayer_DecRef(unsigned __int64);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void ExtraInputEnableLayer_dtor(Object* apThis)
+void ExtraInputEnableLayer_dtor(ExtraInputEnableLayer* apThis)
 {
-	unsigned __int64 u182 = apThis->u18;
+	unsigned __int64 u182 = apThis->pLayer;
 	if (u182)
 	{
 	unsigned int decRef = BSInputEnableLayer_DecRef(u182);
@@ -10065,14 +10065,14 @@ struct ExtraLocationRefType_dtor_Array {
 };
 
 // An extra data entry holding a BSTArray.
-class ExtraLocationRefType_dtor_ExtraData : public BSExtraData {
+class ExtraLocationRefType : public BSExtraData {
 public:
-    ExtraLocationRefType_dtor_Array array;
+    ExtraLocationRefType_dtor_Array LocRefTypeA;
 };
 
-void ExtraLocationRefType_dtor(ExtraLocationRefType_dtor_ExtraData* data)
+void ExtraLocationRefType_dtor(ExtraLocationRefType* data)
 {
-    data->array.~ExtraLocationRefType_dtor_Array();
+    data->LocRefTypeA.~ExtraLocationRefType_dtor_Array();
     data->BSExtraData::~BSExtraData();
 }
 }   // namespace ns_ExtraLocationRefType_dtor
@@ -10140,14 +10140,14 @@ struct ExtraPromotedRef_dtor_Array {
 };
 
 // An extra data entry holding a BSTArray.
-class ExtraPromotedRef_dtor_ExtraData : public BSExtraData {
+class ExtraPromotedRef : public BSExtraData {
 public:
-    ExtraPromotedRef_dtor_Array array;
+    ExtraPromotedRef_dtor_Array PromotedRefOwners;
 };
 
-void ExtraPromotedRef_dtor(ExtraPromotedRef_dtor_ExtraData* data)
+void ExtraPromotedRef_dtor(ExtraPromotedRef* data)
 {
-    data->array.~ExtraPromotedRef_dtor_Array();
+    data->PromotedRefOwners.~ExtraPromotedRef_dtor_Array();
     data->BSExtraData::~BSExtraData();
 }
 }   // namespace ns_ExtraPromotedRef_dtor
@@ -10242,14 +10242,14 @@ struct ExtraUsedMarkers_dtor_Array {
 };
 
 // An extra data entry holding a BSTArray.
-class ExtraUsedMarkers_dtor_ExtraData : public BSExtraData {
+class ExtraUsedMarkers : public BSExtraData {
 public:
-    ExtraUsedMarkers_dtor_Array array;
+    ExtraUsedMarkers_dtor_Array UsedMarkerArray;
 };
 
-void ExtraUsedMarkers_dtor(ExtraUsedMarkers_dtor_ExtraData* data)
+void ExtraUsedMarkers_dtor(ExtraUsedMarkers* data)
 {
-    data->array.~ExtraUsedMarkers_dtor_Array();
+    data->UsedMarkerArray.~ExtraUsedMarkers_dtor_Array();
     data->BSExtraData::~BSExtraData();
 }
 }   // namespace ns_ExtraUsedMarkers_dtor
@@ -10272,7 +10272,7 @@ public:
 };
 
 // Two reference-counted pointers; REFR_LIGHT_dtor releases them last to first.
-struct PointerSetd40d0
+struct REFR_LIGHT
 {
 	NiPointer<NiRefObject> m_first;  // 00
 	NiPointer<NiRefObject> m_second;  // 08
@@ -10280,7 +10280,7 @@ struct PointerSetd40d0
 	void REFR_LIGHT_dtor();
 };
 
-void PointerSetd40d0::REFR_LIGHT_dtor()
+void REFR_LIGHT::REFR_LIGHT_dtor()
 {
 	m_second.Release();
 	m_first.Release();
@@ -11039,15 +11039,15 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
-class PooledObject
+class BSMagicShaderParticles
 {
 public:
-    virtual PooledObject* BSMagicShaderParticles_scalar_deleting_dtor(unsigned int a_flags);
+    virtual BSMagicShaderParticles* BSMagicShaderParticles_scalar_deleting_dtor(unsigned int a_flags);
 
     void BSMagicShaderParticles_dtor();
 };
 
-PooledObject* PooledObject::BSMagicShaderParticles_scalar_deleting_dtor(unsigned int a_flags)
+BSMagicShaderParticles* BSMagicShaderParticles::BSMagicShaderParticles_scalar_deleting_dtor(unsigned int a_flags)
 {
     BSMagicShaderParticles_dtor();
     if (a_flags & 1) {
@@ -11062,25 +11062,25 @@ PooledObject* PooledObject::BSMagicShaderParticles_scalar_deleting_dtor(unsigned
 
 // @f4 0x1400d57f0
 namespace ns_DismemberedLimb_scalar_deleting_dtor {
-struct Object
+struct DismemberedLimb
 {
-    void* vtable;
+    void* ObjectArray_pBuffer;
     uint8_t unk08[0x10];
-    void* member;
+    void* DismemberRoot;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BSFixedString_dtor(void** member);
-void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_dtor(Object* object);
+void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_dtor(DismemberedLimb* object);
 void MemoryManager_UpdateInitState(void*,int*);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // Scalar deleting destructor: tears the object down and frees it when bit 0 of the flags is set.
-Object* DismemberedLimb_scalar_deleting_dtor(Object* object, unsigned int deleteFlags)
+DismemberedLimb* DismemberedLimb_scalar_deleting_dtor(DismemberedLimb* object, unsigned int deleteFlags)
 {
-    BSFixedString_dtor(&object->member);
+    BSFixedString_dtor(&object->DismemberRoot);
     BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_dtor(object);
     if (deleteFlags & 1)
     {
@@ -11183,9 +11183,9 @@ BSExtraData* ExtraActivateLoopSound_scalar_deleting_dtor(BSExtraData* object, un
 
 // @f4 0x1400d5950
 namespace ns_ExtraActivateRef_scalar_deleting_dtor {
-struct Object;
+struct ExtraActivateRef;
 
-struct Object
+struct ExtraActivateRef
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -11201,7 +11201,7 @@ void* FreeActivateList(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* ExtraActivateRef_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ExtraActivateRef_scalar_deleting_dtor(ExtraActivateRef* apArg1, int apArg2)
 {
     apArg1->m0 = ExtraActivateRef_vftable;
     FreeActivateList(&apArg1->m20, apArg2);
@@ -11221,9 +11221,9 @@ void* ExtraActivateRef_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x1400d59e0
 namespace ns_ExtraActivateRefChildren_scalar_deleting_dtor {
-struct Object;
+struct ExtraActivateRefChildren;
 
-struct Object
+struct ExtraActivateRefChildren
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -11239,7 +11239,7 @@ void* FreeActivateList(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* ExtraActivateRefChildren_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ExtraActivateRefChildren_scalar_deleting_dtor(ExtraActivateRefChildren* apArg1, int apArg2)
 {
     apArg1->m0 = ExtraActivateRefChildren_vftable;
     FreeActivateList(&apArg1->m18, apArg2);
@@ -11522,7 +11522,7 @@ extern "C" void BSTArrayBase_dtor(void* pArray);
 extern "C" void BSTArrayHeapAllocator_dtor(void* pArray);
 
 // A reference-counted object with its count at +0x30.  src: reasoned name
-struct GrassRef
+struct AddCellGrassTask
 {
     virtual void DeleteThis(uint32_t uiFlags);
     uint8_t m_auGap08[0x28];
@@ -11537,13 +11537,13 @@ struct ExtraCellGrassData
     BSTArrayHeapAllocator m_allocator;   // +0x18
     uint32_t              m_uiSize;      // +0x28
     uint32_t              m_uiPad2c;
-    GrassRef*             m_pGrass;      // +0x30
+    AddCellGrassTask*             m_pGrass;      // +0x30
 };
 
 // src: reasoned name — destroys the grass data and frees it when requested.
 void* ExtraCellGrassData_scalar_deleting_dtor(ExtraCellGrassData* self, unsigned int flags)
 {
-    GrassRef* pGrass = self->m_pGrass;
+    AddCellGrassTask* pGrass = self->m_pGrass;
     if (pGrass != NULL)
     {
         long count = _InterlockedDecrement(&pGrass->m_iRefCount);
@@ -12021,15 +12021,15 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-struct ArrayOwner {
+struct ExtraFriendHits {
     void* vtable;
-    void* field_08;
+    void* pNext;
     void* field_10;
     BSTArrayHeapAllocator array;
     BSTArrayBase arrayBase;
 };
 
-void* ExtraFriendHits_scalar_deleting_dtor(ArrayOwner* extra, uint32_t flags)
+void* ExtraFriendHits_scalar_deleting_dtor(ExtraFriendHits* extra, uint32_t flags)
 {
     if (extra->array.data) {
         extra->array.Deallocate();
@@ -12051,21 +12051,21 @@ void* ExtraFriendHits_scalar_deleting_dtor(ArrayOwner* extra, uint32_t flags)
 
 // @f4 0x1400d6430
 namespace ns_ExtraFurnitureEntryData_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct ExtraFurnitureEntryData;
+struct QueuedHandles;
 
-struct Object
+struct ExtraFurnitureEntryData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    Object2* m18; // +0x18
+    QueuedHandles* spFurnitureTextData; // +0x18
 };
 
-struct Object2
+struct QueuedHandles
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 
@@ -12075,12 +12075,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* ExtraFurnitureEntryData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ExtraFurnitureEntryData_scalar_deleting_dtor(ExtraFurnitureEntryData* apArg1, int apArg2)
 {
-    if (apArg1->m18 != 0)
+    if (apArg1->spFurnitureTextData != 0)
     {
-        Object2* value = apArg1->m18;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m30) == 0)
+        QueuedHandles* value = apArg1->spFurnitureTextData;
+        if (_InterlockedDecrement((long*)&apArg1->spFurnitureTextData->iRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -12130,9 +12130,9 @@ BSExtraData* ExtraGhost_scalar_deleting_dtor(BSExtraData* object, unsigned int f
 
 // @f4 0x1400d6500
 namespace ns_ExtraGroupConstraint_scalar_deleting_dtor {
-struct Object;
+struct ExtraGroupConstraint;
 
-struct Object
+struct ExtraGroupConstraint
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -12148,7 +12148,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-void* ExtraGroupConstraint_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ExtraGroupConstraint_scalar_deleting_dtor(ExtraGroupConstraint* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->m28);
     BSFixedString_dtor(&apArg1->m20);
@@ -12269,20 +12269,20 @@ void* ExtraInputEnableLayer::ExtraInputEnableLayer_scalar_deleting_dtor(unsigned
 
 // @f4 0x1400d66c0
 namespace ns_ExtraInstanceData_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct ExtraInstanceData;
+struct TBO_InstanceData;
 
-struct Object
+struct ExtraInstanceData
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    Object2* m20; // +0x20
+    TBO_InstanceData* spData; // +0x20
 };
 
-struct Object2
+struct TBO_InstanceData
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -12292,12 +12292,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* ExtraInstanceData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ExtraInstanceData_scalar_deleting_dtor(ExtraInstanceData* apArg1, int apArg2)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->spData != 0)
     {
-        Object2* value = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->m8) == 0)
+        TBO_InstanceData* value = apArg1->spData;
+        if (_InterlockedDecrement((long*)&apArg1->spData->uiRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -12326,18 +12326,18 @@ struct Member18
 	char data[0x8];
 };
 
-struct Object
+struct ExtraInteraction
 {
 	void** pVtable;
 	char pad08[0x10];
-	Member18 k18;
+	Member18 InteractionsA;
 };
 void BSTArray_dtor_RefrInteraction(void* apThis);
 extern void* BSExtraData_vftable[];
 
-Object* ExtraInteraction_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+ExtraInteraction* ExtraInteraction_scalar_deleting_dtor(ExtraInteraction* apThis, unsigned int auiFlags)
 {
-	BSTArray_dtor_RefrInteraction(&apThis->k18);
+	BSTArray_dtor_RefrInteraction(&apThis->InteractionsA);
 	apThis->pVtable = BSExtraData_vftable;
 	if (auiFlags & 1)
 	{
@@ -12381,9 +12381,9 @@ BSExtraData* ExtraItemDropper_scalar_deleting_dtor(BSExtraData* object, unsigned
 
 // @f4 0x1400d6800
 namespace ns_ExtraLastFinishedSequence_scalar_deleting_dtor {
-struct Object;
+struct ExtraLastFinishedSequence;
 
-struct Object
+struct ExtraLastFinishedSequence
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -12398,7 +12398,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 
-void* ExtraLastFinishedSequence_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ExtraLastFinishedSequence_scalar_deleting_dtor(ExtraLastFinishedSequence* apArg1, int apArg2)
 {
     apArg1->m0 = ExtraLastFinishedSequence_vftable;
     BSFixedString_dtor(&apArg1->m18, apArg2);
@@ -12509,30 +12509,30 @@ BSExtraData* ExtraLeveledItemBase_scalar_deleting_dtor(BSExtraData* object, unsi
 
 // @f4 0x1400d6960
 namespace ns_ExtraLight_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct ExtraLight;
+struct BSLight;
+struct NiLight;
 
-struct Object
+struct ExtraLight
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    Object3* m18; // +0x18
-    Object2* m20; // +0x20
+    NiLight* LightData_spLight; // +0x18
+    BSLight* LightData_spBSLight; // +0x20
 };
 
-struct Object2
+struct BSLight
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiLight
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -12543,22 +12543,22 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* ExtraLight_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ExtraLight_scalar_deleting_dtor(ExtraLight* apArg1, int apArg2)
 {
     apArg1->m0 = ExtraLight_vftable;
-    if (apArg1->m20 != 0)
+    if (apArg1->LightData_spBSLight != 0)
     {
-        Object2* value = apArg1->m20;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m20->m8);
+        BSLight* value = apArg1->LightData_spBSLight;
+        long count0 = _InterlockedDecrement((long*)&apArg1->LightData_spBSLight->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1(apArg2);
         }
     }
-    if (apArg1->m18 != 0)
+    if (apArg1->LightData_spLight != 0)
     {
-        Object3* value3 = apArg1->m18;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m8) == 0)
+        NiLight* value3 = apArg1->LightData_spLight;
+        if (_InterlockedDecrement((long*)&apArg1->LightData_spLight->m_uiRefCount) == 0)
         {
             value3->vf1();
         }
@@ -12639,15 +12639,15 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-struct ArrayOwner {
+struct ExtraLocationRefType {
     void* vtable;
-    void* field_08;
+    void* pNext;
     void* field_10;
     BSTArrayHeapAllocator array;
     BSTArrayBase arrayBase;
 };
 
-void* ExtraLocationRefType_scalar_deleting_dtor(ArrayOwner* extra, uint32_t flags)
+void* ExtraLocationRefType_scalar_deleting_dtor(ExtraLocationRefType* extra, uint32_t flags)
 {
     if (extra->array.data) {
         extra->array.Deallocate();
@@ -12834,19 +12834,19 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct ExtraMultiBound
 {
 	void** pVtable;
 	char pad08[0x10];
-	NiRefObject* p18;
+	NiRefObject* spBound;
 };
 extern void* ExtraMultiBound_vftable[];
 extern void* BSExtraData_vftable[];
 
-Object* ExtraMultiBound_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+ExtraMultiBound* ExtraMultiBound_scalar_deleting_dtor(ExtraMultiBound* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = ExtraMultiBound_vftable;
-	if (NiRefObject* p18 = apThis->p18)
+	if (NiRefObject* p18 = apThis->spBound)
 	{
 		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
 			p18->DeleteThis();
@@ -12864,13 +12864,13 @@ Object* ExtraMultiBound_scalar_deleting_dtor(Object* apThis, unsigned int auiFla
 
 // @f4 0x1400d6e20
 namespace ns_ExtraMultiBoundData_scalar_deleting_dtor {
-struct Object;
+struct ExtraMultiBoundData;
 
-struct Object
+struct ExtraMultiBoundData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* pBound; // +0x18
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -12880,9 +12880,9 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-Object* ExtraMultiBoundData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+ExtraMultiBoundData* ExtraMultiBoundData_scalar_deleting_dtor(ExtraMultiBoundData* apArg1, int apArg2)
 {
-    void* value = apArg1->m18;
+    void* value = apArg1->pBound;
     apArg1->m0 = ExtraMultiBoundData_vftable;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -12945,17 +12945,17 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct ExtraOcclusionShape
 {
 	void** pVtable;
 	char pad08[0x10];
-	NiRefObject* p18;
+	NiRefObject* spShape;
 };
 extern void* BSExtraData_vftable[];
 
-Object* ExtraOcclusionShape_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+ExtraOcclusionShape* ExtraOcclusionShape_scalar_deleting_dtor(ExtraOcclusionShape* apThis, unsigned int auiFlags)
 {
-	if (NiRefObject* p18 = apThis->p18)
+	if (NiRefObject* p18 = apThis->spShape)
 	{
 		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
 			p18->DeleteThis();
@@ -13128,17 +13128,17 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct ExtraPortal
 {
 	void** pVtable;
 	char pad08[0x10];
-	NiRefObject* p18;
+	NiRefObject* spPortal;
 };
 extern void* BSExtraData_vftable[];
 
-Object* ExtraPortal_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+ExtraPortal* ExtraPortal_scalar_deleting_dtor(ExtraPortal* apThis, unsigned int auiFlags)
 {
-	if (NiRefObject* p18 = apThis->p18)
+	if (NiRefObject* p18 = apThis->spPortal)
 	{
 		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
 			p18->DeleteThis();
@@ -13225,18 +13225,18 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Stand-in for ExtraPromotedRef: BSExtraData, then a BSTArray of promoting references.
-struct LocalExtraPromotedRef {
+struct ExtraPromotedRef {
     const void* const* vftable;       // 00
-    void* next;                       // 08
+    void* pNext;                       // 08
     char pad10[8];
     BSTArrayHeapAllocator allocator;  // 18
     BSTArrayBase base;                // 28
 
-    LocalExtraPromotedRef* ExtraPromotedRef_scalar_deleting_dtor(uint32_t flags);
+    ExtraPromotedRef* ExtraPromotedRef_scalar_deleting_dtor(uint32_t flags);
 };
 
 // src: RTTI - ExtraPromotedRef, virtual function slot 0: scalar deleting destructor.
-LocalExtraPromotedRef* LocalExtraPromotedRef::ExtraPromotedRef_scalar_deleting_dtor(uint32_t flags)
+ExtraPromotedRef* ExtraPromotedRef::ExtraPromotedRef_scalar_deleting_dtor(uint32_t flags)
 {
     if (allocator.data != NULL)
     {
@@ -13441,15 +13441,15 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-struct ArrayOwner {
+struct ExtraReservedMarkers {
     void* vtable;
-    void* field_08;
+    void* pNext;
     void* field_10;
     BSTArrayHeapAllocator array;
     BSTArrayBase arrayBase;
 };
 
-void* ExtraReservedMarkers_scalar_deleting_dtor(ArrayOwner* extra, uint32_t flags)
+void* ExtraReservedMarkers_scalar_deleting_dtor(ExtraReservedMarkers* extra, uint32_t flags)
 {
     if (extra->array.data) {
         extra->array.Deallocate();
@@ -13482,19 +13482,19 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct ExtraRoom
 {
 	void** pVtable;
 	char pad08[0x10];
-	NiRefObject* p18;
+	NiRefObject* spRoom;
 };
 extern void* ExtraRoom_vftable[];
 extern void* BSExtraData_vftable[];
 
-Object* ExtraRoom_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+ExtraRoom* ExtraRoom_scalar_deleting_dtor(ExtraRoom* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = ExtraRoom_vftable;
-	if (NiRefObject* p18 = apThis->p18)
+	if (NiRefObject* p18 = apThis->spRoom)
 	{
 		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
 			p18->DeleteThis();
@@ -13952,19 +13952,19 @@ struct Arr {
     uint32_t size;
 };
 
-struct S : BSExtraData {
+struct ExtraUsedMarkers : BSExtraData {
     char pad[0x10];
-    Arr arr;
+    Arr UsedMarkerArray;
 };
 
-void* ExtraUsedMarkers_scalar_deleting_dtor(S* self, uint32_t flags)
+void* ExtraUsedMarkers_scalar_deleting_dtor(ExtraUsedMarkers* self, uint32_t flags)
 {
-    if (self->arr.data) {
-        BSTArrayHeapAllocator_Deallocate(&self->arr);
-        self->arr.size = 0;
+    if (self->UsedMarkerArray.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->UsedMarkerArray);
+        self->UsedMarkerArray.size = 0;
     }
-    BSTArrayBase_dtor(&self->arr.size);
-    BSTArrayHeapAllocator_dtor(&self->arr);
+    BSTArrayBase_dtor(&self->UsedMarkerArray.size);
+    BSTArrayHeapAllocator_dtor(&self->UsedMarkerArray);
     self->BSExtraData::BSExtraData();
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -14219,11 +14219,11 @@ uint32_t BSTTupleBGSKeywordBoolArray::Add(const BSTTupleBGSKeywordBool& item)
 
 // @f4 0x1400d7fe0
 namespace ns_BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Add {
-struct Entry {
-    uint64_t a;
-    uint64_t b;
-    uint64_t c;
-    uint64_t d;
+struct ActiveFX {
+    uint64_t pBreakableParticles;
+    uint64_t pMaterialType;
+    uint64_t ullExpireTime;
+    uint64_t ullStopTime;
     uint64_t e;
 };
 
@@ -14241,16 +14241,16 @@ public:
     uint32_t capacity;
     uint8_t padc[0x4];
     uint32_t size;
-    uint32_t BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Add(const Entry* src);
+    uint32_t BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Add(const ActiveFX* src);
 };
 
-uint32_t EntryArray::BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Add(const Entry* src)
+uint32_t EntryArray::BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Add(const ActiveFX* src)
 {
     Functor functor;
     ((void**)&functor)[0] = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.alloc = this;
     uint32_t index = BSTArrayBase_AddUninitialized((uint8_t*)this + 0x10, &functor, capacity, 0x28);
-    Entry* dest = (Entry*)((uint8_t*)data + (uint64_t)index * 0x28);
+    ActiveFX* dest = (ActiveFX*)((uint8_t*)data + (uint64_t)index * 0x28);
     if (dest) {
         *dest = *src;
     }
@@ -14263,8 +14263,8 @@ namespace ns_BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<BSTTuple<uint,uint>,BSTArrayHeapAllocator>::Add(BSTTuple<uint,uint>&) (0x1403890f0); the declarations below are named after that copy's types.
 
 // BSTTuple<uint,uint>
-struct BSTTupleUintUint {
-    BSTTupleUintUint(const BSTTupleUintUint& other)
+struct Element {
+    Element(const Element& other)
     {
         value0 = other.value0;
         value1 = other.value1;
@@ -14276,17 +14276,17 @@ struct BSTTupleUintUint {
 
 // BSTArray<BSTTuple<uint,uint>, BSTArrayHeapAllocator>
 struct BSTTupleUintUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Add(const BSTTupleUintUint& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Add(const Element& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleUintUintArray::BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Add(const BSTTupleUintUint& item)
+uint32_t BSTTupleUintUintArray::BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAllocator_Add(const Element& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintUint));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Element));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleUintUint*>(data)[index]) BSTTupleUintUint(item);
+        new (&static_cast<Element*>(data)[index]) Element(item);
     }
     return index;
 }
@@ -14295,9 +14295,9 @@ uint32_t BSTTupleUintUintArray::BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAll
 // @f4 0x1400d80d0
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
-struct PairEntry
+struct FACTION_RANK
 {
-    void* first;
+    void* pFaction;
     void* second;
 };
 
@@ -14307,12 +14307,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add(PairEntryArray* array, const PairEntry& value)
+uint32_t BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add(PairEntryArray* array, const FACTION_RANK& value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
     if (index != uint32_t(-1))
-        ::new (static_cast<PairEntry*>(array->data) + index) PairEntry(value);
+        ::new (static_cast<FACTION_RANK*>(array->data) + index) FACTION_RANK(value);
     return index;
 }
 }   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add

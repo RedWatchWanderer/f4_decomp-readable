@@ -9,39 +9,39 @@
 
 // @f4 0x141f62a40
 namespace ns_BSComputeAddBoneAnimModifier_ctor {
-struct Object;
+struct BSComputeAddBoneAnimModifier;
 
-struct Object
+struct BSComputeAddBoneAnimModifier
 {
     void* __restrict m0;
     char pad8[40];
-    __int64 m30;
+    __int64 m_userData;
     int8_t pad38[0x18];
-    unsigned char m50;
+    unsigned char m_enable;
     bool pad51[0x7u];
-    int16_t m58;
+    int16_t m_boneIndex;
     uint8_t pad5a[0x6];
     __m128 m60;
     __m128 m70;
     __m128 m80;
-    void* m90;
+    void* m_pSkeletonMemory;
 };
 
 extern __m128 xmm_000000003f8000003f8000003f800000;
 extern __m128 xmm_3f800000000000000000000000000000;
 extern unsigned char BSComputeAddBoneAnimModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int) throw();
-void* BSComputeAddBoneAnimModifier_ctor(Object* __restrict apArg1)
+void* BSComputeAddBoneAnimModifier_ctor(BSComputeAddBoneAnimModifier* __restrict apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x68);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     (&apArg1->m0)[0] = BSComputeAddBoneAnimModifier_vftable;
-    apArg1->m58 = 0xffffu;
+    apArg1->m_boneIndex = 0xffffu;
     (&apArg1->m60)[0] = _mm_setzero_ps();
     (&apArg1->m70)[0] = xmm_3f800000000000000000000000000000;
     (&apArg1->m80)[0] = xmm_000000003f8000003f8000003f800000;
-    apArg1->m30 |= 1;
-    apArg1->m90 = 0;
+    apArg1->m_userData |= 1;
+    apArg1->m_pSkeletonMemory = 0;
     return apArg1;
 }
 }   // namespace ns_BSComputeAddBoneAnimModifier_ctor
@@ -52,45 +52,45 @@ namespace ns_BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag {
 extern const void* const BSComputeAddBoneAnimModifier_vftable;
 
 // hkbModifier as far as this constructor touches it: vtable, the node flags at 0x30 and the node type byte at 0x43.
-struct HavokModifierBase
+struct hkbNode
 {
 	const void* const* m_vtable;  // 00
 	uint64_t m_unk08;             // 08
-	uint64_t m_unk10;             // 10
-	uint64_t m_unk18;             // 18
-	uint32_t m_unk20;             // 20
-	uint32_t m_unk24;             // 24
+	uint64_t m_variableBindingSet;             // 10
+	uint64_t m_cachedBindables_m_data;             // 18
+	uint32_t m_cachedBindables_m_size;             // 20
+	uint32_t m_cachedBindables_m_capacityAndFlags;             // 24
 	uint64_t m_unk28;             // 28
-	uint64_t m_flags;             // 30
-	uint64_t m_unk38;             // 38
+	uint64_t m_userData;             // 30
+	uint64_t m_name;             // 38
 	uint8_t m_unk40;              // 40
 	uint8_t m_unk41;              // 41
-	uint8_t m_unk42;              // 42
+	uint8_t m_cloneState;              // 42
 	uint8_t m_type;               // 43
 };
 
 // hkFinishLoadingFlag: Havok's finish-loading constructor tag (m_finishing is non-zero when an object loaded in place
 // is being finished).
-struct HavokFinishLoadingFlag
+struct hkFinishLoadedObjectFlag
 {
 	int m_finishing;  // 00
 };
 
 // The base constructor taking the finish-loading flag.
-void hkbNode_ctor_hkFinishLoadedObjectFlag(HavokModifierBase* a_modifier, HavokFinishLoadingFlag a_flag);
+void hkbNode_ctor_hkFinishLoadedObjectFlag(hkbNode* a_modifier, hkFinishLoadedObjectFlag a_flag);
 
 // BSComputeAddBoneAnimModifier: the modifier with nothing of its own touched here.
-struct ComputeAddBoneAnimModifier : HavokModifierBase
+struct BSComputeAddBoneAnimModifier : hkbNode
 {
-	ComputeAddBoneAnimModifier* BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag a_flag);
+	BSComputeAddBoneAnimModifier* BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag);
 };
 
 // The finish-loading constructor: builds the base, sets this class's flag bits, installs this class's vtable and, when
 // finishing, writes the node type.
-ComputeAddBoneAnimModifier* ComputeAddBoneAnimModifier::BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag a_flag)
+BSComputeAddBoneAnimModifier* BSComputeAddBoneAnimModifier::BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag)
 {
 	hkbNode_ctor_hkFinishLoadedObjectFlag(this, a_flag);
-	m_flags |= 1;
+	m_userData |= 1;
 	m_vtable = &BSComputeAddBoneAnimModifier_vftable;
 	if (a_flag.m_finishing)
 		m_type = 0x68;

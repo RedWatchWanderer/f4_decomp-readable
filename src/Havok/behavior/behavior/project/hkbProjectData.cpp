@@ -37,16 +37,16 @@ void hkbProjectData::setStringData(hkbProjectStringData* stringData)
 
 // @f4 0x1418e27f0
 namespace ns_hkbProjectData_ctor {
-struct Object;
+struct hkbProjectData;
 
-struct Object
+struct hkbProjectData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbProjectData_vftable[];
 
-Object* hkbProjectData_ctor(Object* apArg1)
+hkbProjectData* hkbProjectData_ctor(hkbProjectData* apArg1)
 {
     apArg1->m0 = hkbProjectData_vftable;
     return apArg1;
@@ -127,13 +127,13 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x1418e2890
 namespace ns_hkbProjectData_dtor {
-struct Object;
+struct hkbProjectData;
 
-struct Object
+struct hkbProjectData
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* m_stringData; // +0x20
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -157,13 +157,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbProjectData_dtor(Object* apArg1)
+void* hkbProjectData_dtor(hkbProjectData* apArg1)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->m_stringData != 0)
     {
-        HkRemoveReference(apArg1->m20);
+        HkRemoveReference(apArg1->m_stringData);
     }
-    apArg1->m20 = 0;
+    apArg1->m_stringData = 0;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

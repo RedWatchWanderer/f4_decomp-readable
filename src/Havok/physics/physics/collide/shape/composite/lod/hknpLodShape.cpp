@@ -100,15 +100,15 @@ hknpLodShape::hknpLodShape(hkFinishLoadedObjectFlag flag)
 
 // @f4 0x141f92b50
 namespace ns_hknpLodShape_dtor {
-struct Object;
+struct hknpLodShape;
 
-struct Object
+struct hknpLodShape
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
     unsigned char m30; // +0x30
     uint8_t pad31[0x2f];
-    int m60; // +0x60
+    int m_numLevelsOfDetail; // +0x60
     uint8_t pad64[0x44];
     unsigned char ma8; // +0xa8
 };
@@ -118,9 +118,9 @@ void hknpSparseCompactMap_unsigned_short_dtor(void*);
 void hkReferencedObject_removeReferences(void*, int, int);
 void hknpShape_dtor(void*);
 
-void hknpLodShape_dtor(Object* apArg1)
+void hknpLodShape_dtor(hknpLodShape* apArg1)
 {
-    int value = apArg1->m60;
+    int value = apArg1->m_numLevelsOfDetail;
     apArg1->m0 = hknpLodShape_vftable;
     hkReferencedObject_removeReferences(&apArg1->ma8, value, 8);
     hknpSparseCompactMap_unsigned_short_dtor(&apArg1->m30);
@@ -137,9 +137,9 @@ int hknpLodShape::calcSize() const { return 14; }
 
 // @f4 0x141f92bb0
 namespace ns_hknpLodShape_calcAabb {
-struct Object;
+struct hknpLodShape;
 
-struct Object
+struct hknpLodShape
 {
     uint8_t pad0[0x120];
     unsigned char m120; // +0x120
@@ -147,7 +147,7 @@ struct Object
 
 void hkAabbUtil_calcAabb_hkTransformf(void*, void*);
 
-void hknpLodShape_calcAabb(Object* apArg1, void* apArg2)
+void hknpLodShape_calcAabb(hknpLodShape* apArg1, void* apArg2)
 {
     hkAabbUtil_calcAabb_hkTransformf(apArg2, &apArg1->m120);
 }

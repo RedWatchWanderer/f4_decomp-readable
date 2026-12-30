@@ -17,8 +17,8 @@ namespace ns_BSStateMachineCallbackSingleton_ctor {
 extern void* IStateMachineCallbackSingleton_vftable[]; // ??_7IStateMachineCallbackSingleton@@6B@
 extern void* BSStateMachineCallbackSingleton_vftable[]; // ??_7BSStateMachineCallbackSingleton@@6B@
 
-struct Callback;
-extern Callback* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton; // the singleton
+struct BSStateMachineCallbackSingleton;
+extern BSStateMachineCallbackSingleton* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton; // the singleton
 
 // The interface part (vtable).
 struct Interface
@@ -33,16 +33,16 @@ struct SingletonBase
 };
 
 // src: RTTI (BSStateMachineCallbackSingleton : IStateMachineCallbackSingleton, BSTSingletonExplicit)
-struct Callback : Interface, SingletonBase
+struct BSStateMachineCallbackSingleton : Interface, SingletonBase
 {
-    Callback* BSStateMachineCallbackSingleton_ctor(); // constructor
+    BSStateMachineCallbackSingleton* BSStateMachineCallbackSingleton_ctor(); // constructor
 };
 
-Callback* Callback::BSStateMachineCallbackSingleton_ctor()
+BSStateMachineCallbackSingleton* BSStateMachineCallbackSingleton::BSStateMachineCallbackSingleton_ctor()
 {
     vtable = IStateMachineCallbackSingleton_vftable;
     SingletonBase* base = this;
-    BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton = static_cast<Callback*>(base);
+    BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton = static_cast<BSStateMachineCallbackSingleton*>(base);
     vtable = BSStateMachineCallbackSingleton_vftable;
     return this;
 }
@@ -50,9 +50,9 @@ Callback* Callback::BSStateMachineCallbackSingleton_ctor()
 
 // @f4 0x1417103d0
 namespace ns_BSStateMachineCallbackSingleton_dtor {
-struct Object;
+struct BSStateMachineCallbackSingleton;
 
-struct Object
+struct BSStateMachineCallbackSingleton
 {
 	void** pVtable;
 };
@@ -60,7 +60,7 @@ struct Object
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton;
 extern void* IStateMachineCallbackSingleton_vftable[];
 
-void BSStateMachineCallbackSingleton_dtor(Object* apThis)
+void BSStateMachineCallbackSingleton_dtor(BSStateMachineCallbackSingleton* apThis)
 {
 	BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton = 0;
 	apThis->pVtable = IStateMachineCallbackSingleton_vftable;
@@ -91,13 +91,13 @@ namespace ns_BSStateMachineCallbackSingleton_OnActivateImpl {
 void* BShkbAnimationGraphHelpers_GetGraphFromContext(void* object);
 void BShkbAnimationGraph_PushSpeedContour(void* destination, void* source, void* object);
 
-struct FlagsHolder
+struct hkbStateMachine
 {
     uint8_t unknown000[0x30];
     uint8_t unknown030;
 };
 
-void BSStateMachineCallbackSingleton_OnActivateImpl(void* destination, void* source, FlagsHolder* object)
+void BSStateMachineCallbackSingleton_OnActivateImpl(void* destination, void* source, hkbStateMachine* object)
 {
     if ((object->unknown030 & 4) > 0)
     {
@@ -114,25 +114,25 @@ struct StateMachine;
 struct StateHandler;
 
 // State-machine event; the flags byte sits at 0x30.
-struct StateEvent
+struct hkbStateMachine
 {
     uint8_t headerData[0x30];
     uint8_t flags;  // 0x30
 };
 
 // Singleton forwarding state-machine callbacks.
-struct StateMachineCallback
+struct BSStateMachineCallbackSingleton
 {
     void* vtable;
 
-    void BSStateMachineCallbackSingleton_OnDeactivateImpl(StateMachine* machine, StateEvent* event);
+    void BSStateMachineCallbackSingleton_OnDeactivateImpl(StateMachine* machine, hkbStateMachine* event);
 };
 
 StateHandler* BShkbAnimationGraphHelpers_GetGraphFromContext(StateMachine* machine);
-void BShkbAnimationGraph_PopSpeedContour(StateHandler* handler, StateMachine* machine, StateEvent* event);
+void BShkbAnimationGraph_PopSpeedContour(StateHandler* handler, StateMachine* machine, hkbStateMachine* event);
 
 // Forwards events flagged with bit 2 to the machine's handler, if it has one.
-void StateMachineCallback::BSStateMachineCallbackSingleton_OnDeactivateImpl(StateMachine* machine, StateEvent* event)
+void BSStateMachineCallbackSingleton::BSStateMachineCallbackSingleton_OnDeactivateImpl(StateMachine* machine, hkbStateMachine* event)
 {
     if ((event->flags & 4) > 0)
     {
@@ -207,9 +207,9 @@ bool BSStateMachineCallbackSingleton_lambda_13ef19dc_helper_func_cdecl(ManagedOb
 
 // @f4 0x1417106e0
 namespace ns_BSStateMachineCallbackSingleton_scalar_deleting_dtor {
-struct Object;
+struct BSStateMachineCallbackSingleton;
 
-struct Object
+struct BSStateMachineCallbackSingleton
 {
     void* m0; // +0x0
 };
@@ -221,7 +221,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton;
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BSStateMachineCallbackSingleton_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* BSStateMachineCallbackSingleton_scalar_deleting_dtor(BSStateMachineCallbackSingleton* apArg1, unsigned char apArg2)
 {
     BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton = 0;
     apArg1->m0 = IStateMachineCallbackSingleton_vftable;

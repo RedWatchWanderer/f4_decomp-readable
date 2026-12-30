@@ -61,9 +61,9 @@ hkTypeManager::Type* hkTypeManager::Type::findTerminal()  // src: PC_PDB_2019 0x
 
 // @f4 0x141935b60
 namespace ns_hkTypeManager_Type_getTupleSize {
-struct Object;
+struct Type;
 
-struct Object
+struct Type
 {
     int m0; // +0x0
     uint8_t pad4[0xc];
@@ -71,7 +71,7 @@ struct Object
 };
 
 
-int hkTypeManager_Type_getTupleSize(Object* apArg1)
+int hkTypeManager_Type_getTupleSize(Type* apArg1)
 {
     if (apArg1->m0 == 9)
     {
@@ -83,9 +83,9 @@ int hkTypeManager_Type_getTupleSize(Object* apArg1)
 
 // @f4 0x141935b80
 namespace ns_hkTypeManager_Type_getTypeName {
-struct Object;
+struct Type;
 
-struct Object
+struct Type
 {
     int m0; // +0x0
     uint8_t pad4[0xc];
@@ -93,7 +93,7 @@ struct Object
 };
 
 
-void* hkTypeManager_Type_getTypeName(Object* apArg1)
+void* hkTypeManager_Type_getTypeName(Type* apArg1)
 {
     if (apArg1->m0 == 6)
     {
@@ -158,22 +158,22 @@ extern char str_empty_21[];
 extern char str_empty_44[];
 extern char str_empty_45[];
 
-struct TypeNode {
-    int32_t type;
+struct Type {
+    int32_t m_subType;
     uint32_t unk04;
-    TypeNode* next;
+    Type* m_parent;
     uint32_t value;
 };
 
-const char* hkTypeManager_Type_getTypeName(TypeNode* node);
+const char* hkTypeManager_Type_getTypeName(Type* node);
 
-void hkTypeManager_Type_asText_2(TypeNode* node, StringBuilder* builder)
+void hkTypeManager_Type_asText_2(Type* node, StringBuilder* builder)
 {
     if (!node)
         return;
 
     do {
-        switch (node->type) {
+        switch (node->m_subType) {
         case 0:
             hkOstream_operator_shl_char_2(builder, str_empty_6);
             break;
@@ -212,7 +212,7 @@ void hkTypeManager_Type_asText_2(TypeNode* node, StringBuilder* builder)
             hkOstream_operator_shl_char_2(hkOstream_operator_shl_int(hkOstream_operator_shl_char_2(builder, str_empty_44), node->value), str_empty_45);
             break;
         }
-        node = node->next;
+        node = node->m_parent;
     } while (node);
 }
 }   // namespace ns_hkTypeManager_Type_asText_2
@@ -247,14 +247,14 @@ void hkTypeManager_Type_getTypePath(ListNode* node, PtrArray* array)
 
 // @f4 0x141935ed0
 namespace ns_hkTypeManager_Type_calcHash_2 {
-struct ChainNode {
+struct Type {
     uint32_t unk00;
     uint32_t unk04;
-    ChainNode* next;
+    Type* next;
     uint32_t unk10;
 };
 
-uint32_t hkTypeManager_Type_calcHash_2(ChainNode* node)
+uint32_t hkTypeManager_Type_calcHash_2(Type* node)
 {
     uint32_t hash = 0;
     do
@@ -927,9 +927,9 @@ void hkTypeManager::removeClass( Type* clsType )
 
 // @f4 0x1419365d0
 namespace ns_hkTypeManager_getClass {
-struct Object;
+struct hkTypeManager;
 
-struct Object
+struct hkTypeManager
 {
     uint8_t pad0[0x68];
     unsigned char m68; // +0x68
@@ -937,7 +937,7 @@ struct Object
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
-void hkTypeManager_getClass(Object* apArg1, void* apArg2)
+void hkTypeManager_getClass(hkTypeManager* apArg1, void* apArg2)
 {
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m68, apArg2, 0);
 }
@@ -948,15 +948,15 @@ namespace ns_hkTypeManager_garbageCollect {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 
-struct hkFreeListBlock
+struct Element
 {
-    hkFreeListBlock* m_next;
+    Element* m_next;
 };
 
 class hkFreeList
 {
 public:
-    hkFreeListBlock* m_freeBlocks;
+    Element* m_freeBlocks;
     uint8_t pad08[0x60];
     uint64_t m_numObjects;
 };
@@ -980,7 +980,7 @@ public:
 
 struct hkGarbageArray
 {
-    hkFreeListBlock** m_data;
+    Element** m_data;
     int m_size;
     int m_capacityAndFlags;
 };
@@ -1001,7 +1001,7 @@ void hkTypeManager::garbageCollect()
     {
         do
         {
-            hkFreeListBlock* block = array.m_data[index];
+            Element* block = array.m_data[index];
             ++index;
             ++list->m_numObjects;
             block->m_next = list->m_freeBlocks;
@@ -1221,10 +1221,10 @@ hkTypeManager::Type *hkTypeManager::parseTypeExpression(const char *typeExpressi
 namespace ns_hkTypeManager_appendTypeExpression {
 struct LocalNode;
 
-struct Node
+struct Type
 {
     int32_t type;
-    Node* next;
+    Type* next;
 };
 
 struct Builder;
@@ -1244,10 +1244,10 @@ extern const char str_empty_45;
 
 Builder* hkOstream_operator_shl_char_2(Builder* builder, const char* text);
 Builder* hkOstream_operator_shl_int(Builder* builder, uint32_t value);
-const char* hkTypeManager_Type_getTypeName(Node* node);
+const char* hkTypeManager_Type_getTypeName(Type* node);
 int hkTypeManager_Type_getTupleSize(LocalNode*);
 
-void hkTypeManager_appendTypeExpression(Node* node, Builder* builder)
+void hkTypeManager_appendTypeExpression(Type* node, Builder* builder)
 {
     if (!node)
         return;
@@ -1459,7 +1459,7 @@ int hkTypeManager_getTerminalLegacyType(Type* type, const char** classNameOut)
 
 // @f4 0x141937230
 namespace ns_hkTypeManager_getLegacyType {
-struct Node
+struct Type
 {
     uint32_t kind;
     uint32_t unk04;
@@ -1468,9 +1468,9 @@ struct Node
 };
 
 int hkTypeManager_getTerminalLegacyType(void* node, void** out);
-int hkTypeManager_Type_getTupleSize(Node* node);
+int hkTypeManager_Type_getTupleSize(Type* node);
 
-int hkTypeManager_getLegacyType(Node* node, void** out, uint32_t* outKind)
+int hkTypeManager_getLegacyType(Type* node, void** out, uint32_t* outKind)
 {
     *out = 0;
     *outKind = 0;
@@ -1479,7 +1479,7 @@ int hkTypeManager_getLegacyType(Node* node, void** out, uint32_t* outKind)
     {
     case 9:
     {
-        Node* child = (Node*)node->child;
+        Type* child = (Type*)node->child;
         if (child->kind == 3)
         {
             uint32_t mask = node->subKind - 4;
@@ -1506,9 +1506,9 @@ int hkTypeManager_getLegacyType(Node* node, void** out, uint32_t* outKind)
 
 // @f4 0x141937430
 namespace ns_hkTypeManager_dtor {
-struct Object;
+struct hkTypeManager;
 
-struct Object
+struct hkTypeManager
 {
     void* m0; // +0x0
     uint8_t pad8[0x60];
@@ -1526,7 +1526,7 @@ void hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_clear(void*)
 void hkFreeList_freeAllMemory(void*);
 void hkMultiMap_dtor_hkMultiMapOperations(void*);
 
-void* hkTypeManager_dtor(Object* apArg1)
+void* hkTypeManager_dtor(hkTypeManager* apArg1)
 {
     apArg1->m0 = hkTypeManager_vftable;
     hkFreeList_freeAllMemory(&apArg1->m90);
@@ -1547,17 +1547,17 @@ struct Key
     uint64_t unk10;
 };
 
-struct Container
+struct hkTypeManager
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_homogenousClass;
     void* items[1];
 };
 
 void* hkTypeManager_addType(void* self, Key* key);
 
-void* hkTypeManager_addBuiltIn(Container* self, int index)
+void* hkTypeManager_addBuiltIn(hkTypeManager* self, int index)
 {
     Key key;
     key.index = index;
@@ -1776,7 +1776,7 @@ namespace ns_hkArrayBase_hkTypeManager_Type_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1785,7 +1785,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkTypeManager_Type_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkTypeManager_Type_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

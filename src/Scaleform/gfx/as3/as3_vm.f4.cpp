@@ -208,7 +208,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -218,37 +218,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct ApplicationDomain {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    ApplicationDomain* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_fl_system(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_fl_system(ApplicationDomain* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, ApplicationDomain** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_fl_system(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_fl_system(ApplicationDomain* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        ApplicationDomain* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -277,7 +277,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -287,37 +287,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct Array {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    Array* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Array(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Array(Array* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Array** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_Array(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Array(Array* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        Array* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -346,7 +346,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -356,37 +356,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct Boolean {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    Boolean* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Boolean(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Boolean(Boolean* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Boolean** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_Boolean(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Boolean(Boolean* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        Boolean* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -415,7 +415,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -425,37 +425,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct ClassClass {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    ClassClass* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_ClassClass(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_ClassClass(ClassClass* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, ClassClass** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_ClassClass(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_ClassClass(ClassClass* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        ClassClass* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -484,7 +484,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -494,37 +494,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct Function {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    Function* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Function(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Function(Function* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Function** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_Function(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Function(Function* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        Function* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -553,7 +553,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -563,37 +563,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct Namespace {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    Namespace* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Namespace(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Namespace(Namespace* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Namespace** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_Namespace(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Namespace(Namespace* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        Namespace* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -622,7 +622,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -632,37 +632,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct Object {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    Object* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Object(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Object(Object* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Object** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_Object(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Object(Object* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        Object* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -691,7 +691,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -701,37 +701,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct QName {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    QName* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_QName(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_QName(QName* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, QName** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_QName(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_QName(QName* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        QName* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -760,7 +760,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -770,37 +770,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct String {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    String* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_String(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_String(String* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, String** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_String(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_String(String* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        String* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -829,7 +829,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -839,37 +839,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct Vector {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    Vector* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector(Vector* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Vector** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector(Vector* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        Vector* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -898,7 +898,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -908,37 +908,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct Vector_double {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    Vector_double* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_double(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_double(Vector_double* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Vector_double** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_double(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_double(Vector_double* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        Vector_double* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -967,7 +967,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -977,37 +977,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct Vector_int {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    Vector_int* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_int(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_int(Vector_int* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Vector_int** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_int(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_Vector_int(Vector_int* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        Vector_int* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -1036,7 +1036,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -1046,37 +1046,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct XML {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    XML* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_XML(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_XML(XML* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, XML** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_XML(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_XML(XML* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        XML* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -1105,7 +1105,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -1115,37 +1115,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct XMLList {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    XMLList* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_XMLList(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_XMLList(XMLList* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, XMLList** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_XMLList(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_XMLList(XMLList* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        XMLList* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -1174,7 +1174,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -1184,37 +1184,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct int_ {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    int_* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_int(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_int(int_* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, int_** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_int(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_int(int_* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        int_* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -1243,7 +1243,7 @@ struct CountedRef {
     }
 };
 
-struct Source {
+struct Traits {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -1253,37 +1253,37 @@ struct Source {
     void* field_0c8;
 };
 
-struct Subject {
+struct uint {
     uint8_t pad_000[0xc8];
-    Source* source;
+    Traits* source;
 };
 
-struct Table {
+struct VMAppDomain {
     uint8_t pad_000[0x30];
     uint8_t entries;
 };
 
 struct Handle {
-    Subject* subject;
+    uint* subject;
 };
 
-struct Owner {
+struct VM {
     uint8_t pad_000[0x198];
-    Table* table;
-    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_uint(Subject* subject);
+    VMAppDomain* table;
+    Handle Scaleform_GFx_AS3_VM_PrepareClassTraits_uint(uint* subject);
 };
 
-void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, Subject** subjectRef);
+void Scaleform_GFx_AS3_MultinameHash_Add(void* entries, void* key, void* value, uint** subjectRef);
 
-Handle Owner::Scaleform_GFx_AS3_VM_PrepareClassTraits_uint(Subject* subject)
+Handle VM::Scaleform_GFx_AS3_VM_PrepareClassTraits_uint(uint* subject)
 {
-    Table* tableRef = table;
-    Source* source = subject->source;
+    VMAppDomain* tableRef = table;
+    Traits* source = subject->source;
     void* value = source->field_0c8;
     {
         CountedRef ref;
         void* key = source->Lookup(&ref);
-        Subject* subjectRef = subject;
+        uint* subjectRef = subject;
         Scaleform_GFx_AS3_MultinameHash_Add(&tableRef->entries, key, value, &subjectRef);
     }
     Handle handle;
@@ -1490,11 +1490,11 @@ namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_AS3_AS3_All_2 {
 // Open-addressing hash set with cached hashes (Scaleform GFx HashSetBase layout). Each 64-byte entry holds the
 // chain link, the cached hash and a 48-byte value: an integer key, a reference-counted string node and a script value.
 
-struct StringNode
+struct ASStringNode
 {
     const char* data;   // 00
     void* manager;      // 08
-    StringNode* next;   // 10
+    ASStringNode* next;   // 10
     uint32_t refCount;  // 18
     uint32_t size;      // 1C
 
@@ -1502,30 +1502,30 @@ struct StringNode
     void Release();
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(StringNode* node);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 
-inline void StringNode::Release()
+inline void ASStringNode::Release()
 {
     if (--refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(this);
 }
 
-struct ScriptValue
+struct Value
 {
     uint32_t flags;     // 00
     uint32_t unk04;     // 04
     void* bonus;        // 08
-    void* value;        // 10
+    void* value_VNumber;        // 10
     void* extra;        // 18
 
-    void Scaleform_GFx_AS3_Value_Assign_AS3_All(const ScriptValue& other);
+    void Scaleform_GFx_AS3_Value_Assign_AS3_All(const Value& other);
 };
 
 struct HashValuePair
 {
     int32_t key;        // 00
-    StringNode* name;   // 08
-    ScriptValue value;  // 10
+    ASStringNode* name;   // 08
+    Value value;  // 10
 
     HashValuePair(const HashValuePair& other) { Scaleform_HashNode_ctor_GFx_AS3_Object_AS3_All(other); }
     void Scaleform_HashNode_ctor_GFx_AS3_Object_AS3_All(const HashValuePair& other);
@@ -1533,7 +1533,7 @@ struct HashValuePair
     HashValuePair& operator=(const HashValuePair& other)
     {
         key = other.key;
-        StringNode* newName = other.name;
+        ASStringNode* newName = other.name;
         newName->AddRef();
         name->Release();
         name = newName;
@@ -1625,7 +1625,7 @@ void HashSet::Scaleform_HashSetBase_add_HashNode_GFx_AS3_AS3_All(void* heapAddr,
 
 // @f4 0x142055ee0
 namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_ASString_AS3_All_2 {
-struct RefCountedObject
+struct ASStringNode
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1637,9 +1637,9 @@ struct RefCountedObject
     void Release();
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(RefCountedObject* object);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 
-inline void RefCountedObject::Release()
+inline void ASStringNode::Release()
 {
     if (--refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(this);
@@ -1656,7 +1656,7 @@ struct NodeData
 
 struct NodeValue
 {
-    RefCountedObject* object;
+    ASStringNode* object;
     NodeData data;
 
     NodeValue(const NodeValue& other) { Scaleform_HashNode_ctor_GFx_ASString_AS3_AS3_All(other); }
@@ -1664,7 +1664,7 @@ struct NodeValue
 
     NodeValue& operator=(const NodeValue& other)
     {
-        RefCountedObject* newObject = other.object;
+        ASStringNode* newObject = other.object;
         newObject->AddRef();
         object->Release();
         object = newObject;
@@ -1777,7 +1777,7 @@ struct ASString {
     }
 };
 
-struct LocalValue {
+struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
@@ -1785,11 +1785,11 @@ struct LocalValue {
     void* p2;
 };
 
-extern void Scaleform_GFx_AS3_Value_Assign_AS3_All(LocalValue* dst, const LocalValue& src);
+extern void Scaleform_GFx_AS3_Value_Assign_AS3_All(Value* dst, const Value& src);
 
 struct NodeRef {
     const ASString* pFirst;
-    const LocalValue* pSecond;
+    const Value* pSecond;
 };
 
 struct HashNode;
@@ -1798,7 +1798,7 @@ extern void Scaleform_HashNode_ctor_GFx_ASString_AS3_AS3_All(HashNode* dst, cons
 
 struct HashNode {
     ASString First;
-    LocalValue Second;
+    Value Second;
 
     __forceinline HashNode(const NodeRef& r) {
         Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_NodeRef(this, r);

@@ -1096,17 +1096,17 @@ uint32_t BSCRC32_CRC_SubgraphHandle_BSIntToType(Key** key, int flags, Context* c
 
 // @f4 0x141711bc0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SubgraphHandle {
-struct RefObj {
-    virtual ~RefObj();
+struct BSSubBehaviorGraphSingletonData {
+    virtual ~BSSubBehaviorGraphSingletonData();
     uint8_t unk08[0x28];
     volatile long refCount;
 };
 
 struct NiPtr {
-    RefObj* ptr;
+    BSSubBehaviorGraphSingletonData* ptr;
 
     __forceinline ~NiPtr() {
-        RefObj* p = ptr;
+        BSSubBehaviorGraphSingletonData* p = ptr;
         if (p) {
             long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
             if (c == 0) {
@@ -1225,17 +1225,17 @@ extern "C" uint32_t Find_hkStringPtr(Cls* self, uint64_t* key, uint32_t start)
 
 // @f4 0x141711df0
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_a86ae8b2 {
-struct Target
+struct BSSubBehaviorGraphSingletonData
 {
     char pad[0x158];
-    void* field158;         // 0x158
+    void* spSubBehaviorHandles;         // 0x158
     char pad160[0x1a4 - 0x160];
-    uint8_t dirty;          // 0x1a4
+    uint8_t bFoundSubgraphFilenames;          // 0x1a4
 };
 
 struct Visitor
 {
-    Target* target;
+    BSSubBehaviorGraphSingletonData* target;
 };
 
 struct Name
@@ -1264,9 +1264,9 @@ int NameArray::BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_a86ae
     Name* last = end();
     for (; it != last; ++it)
     {
-        if (visitor->target->field158)
-            BShkbHkxDB_QueuedHandles_AddhkxRequestExtensionFixed(visitor->target->field158, BSFixedString_QString(it));
-        visitor->target->dirty = 1;
+        if (visitor->target->spSubBehaviorHandles)
+            BShkbHkxDB_QueuedHandles_AddhkxRequestExtensionFixed(visitor->target->spSubBehaviorHandles, BSFixedString_QString(it));
+        visitor->target->bFoundSubgraphFilenames = 1;
     }
     return 1;
 }
@@ -1472,7 +1472,7 @@ struct BSFixedString
 };
 
 // A string handle whose low bit is a flag.
-struct TaggedString
+struct hkStringPtr
 {
     uintptr_t raw;
 
@@ -1481,11 +1481,11 @@ struct TaggedString
 
 struct NameArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    bool IsInArray_BSFixedString_BSTArrayHeapAllocator_hkStringPtr(const TaggedString& name);
+    bool IsInArray_BSFixedString_BSTArrayHeapAllocator_hkStringPtr(const hkStringPtr& name);
 };
 
 // Returns whether any name in the array equals the given string.
-bool NameArray::IsInArray_BSFixedString_BSTArrayHeapAllocator_hkStringPtr(const TaggedString& name)
+bool NameArray::IsInArray_BSFixedString_BSTArrayHeapAllocator_hkStringPtr(const hkStringPtr& name)
 {
     uint32_t count = size;
     int index = -1;
@@ -1712,18 +1712,18 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_696994dc(SlotTable* tab
 
 // @f4 0x141712540
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton {
-struct NiObj {
-    virtual ~NiObj();
+struct BSSubBehaviorGraphSingletonData {
+    virtual ~BSSubBehaviorGraphSingletonData();
     uint64_t unk08[5];
     volatile long refCount;
 };
 
 struct NiPtr {
-    NiObj* ptr;
+    BSSubBehaviorGraphSingletonData* ptr;
 
     __forceinline NiPtr& operator=(const NiPtr& other) {
-        NiObj* old = ptr;
-        NiObj* p = other.ptr;
+        BSSubBehaviorGraphSingletonData* old = ptr;
+        BSSubBehaviorGraphSingletonData* p = other.ptr;
         if (old != p) {
             if (p) { _InterlockedIncrement(&p->refCount); }
             ptr = p;
@@ -1735,7 +1735,7 @@ struct NiPtr {
     }
 
     NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        NiObj* p = other.ptr;
+        BSSubBehaviorGraphSingletonData* p = other.ptr;
         if (p) { _InterlockedIncrement(&p->refCount); }
         ptr = p;
     }
@@ -1908,7 +1908,7 @@ union HandleState
     } fields;
 };
 
-struct HandleObject
+struct hkbAnimationBindingWithTriggers
 {
     void* dispatch;
     HandleState state;
@@ -1930,12 +1930,12 @@ struct HandleObject
 
 struct HandleRef
 {
-    HandleObject* object;
+    hkbAnimationBindingWithTriggers* object;
 
     void CopyFrom(const HandleRef& source)
     {
         object = source.object;
-        HandleObject* target = source.object;
+        hkbAnimationBindingWithTriggers* target = source.object;
         if (target)
             target->AddHandleReference();
     }
@@ -1976,26 +1976,26 @@ union RefCountWord {
 };
 
 // Shared object with a 16-bit reference count at +8.
-struct SharedEntry {
+struct hkbAnimationBindingWithTriggers {
     void* unk00;       // 0x00
-    long refWord;      // 0x08
+    long m_memSizeAndRefCount;      // 0x08
 
-    uint16_t GetFlags() const { return reinterpret_cast<const uint16_t*>(&refWord)[1]; }
+    uint16_t GetFlags() const { return reinterpret_cast<const uint16_t*>(&m_memSizeAndRefCount)[1]; }
     void IncRef()
     {
         long oldValue, newValue;
         do {
-            oldValue = refWord;
+            oldValue = m_memSizeAndRefCount;
             RefCountWord word;
             word.raw = oldValue;
             word.bits.count = word.bits.count + 1;
             newValue = word.raw;
-        } while (_InterlockedCompareExchange(&refWord, newValue, oldValue) != oldValue);
+        } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
     }
 };
 
 struct SharedHandle {
-    SharedEntry* entry;
+    hkbAnimationBindingWithTriggers* entry;
 };
 
 struct NamedEntry {
@@ -2214,35 +2214,35 @@ namespace ns_BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_ctor {
 extern "C" void IOTask_ctor(void* self, int a, uint8_t b);
 extern "C" void* BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_vftable;
 
-struct Ref {
+struct BSSubBehaviorGraphSingletonData {
     uint8_t unk00[0x30];
     volatile long refCount;
 };
 
-struct Cls {
+struct BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask {
     void* vtable;
     uint8_t unk08[0x38];
-    Ref* ptr40;
+    BSSubBehaviorGraphSingletonData* spDataToDelete;
 };
 
-extern "C" Cls* BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_ctor(Cls* self, Ref** src)
+extern "C" BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask* BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_ctor(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask* self, BSSubBehaviorGraphSingletonData** src)
 {
     IOTask_ctor(self, 2, 1);
     self->vtable = &BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_vftable;
-    Ref* p = *src;
-    self->ptr40 = p;
+    BSSubBehaviorGraphSingletonData* p = *src;
+    self->spDataToDelete = p;
     p = *src;
     if (p != nullptr) {
         _InterlockedIncrement(&p->refCount);
     }
-    self->ptr40 = p;
+    self->spDataToDelete = p;
     return self;
 }
 }   // namespace ns_BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_ctor
 
 // @f4 0x141713420
 namespace ns_QueuedSubBehaviorHandles_ctor {
-struct Object
+struct QueuedSubBehaviorHandles
 {
 	void** pVtable;
 	char pad08[0x58];
@@ -2253,10 +2253,10 @@ struct Object
 	volatile unsigned __int64 ue0;
 };
 extern void* QueuedSubBehaviorHandles_vftable_QueuedFile[];
-void BShkbHkxDB_QueuedHandles_ctor(Object* apThis);
+void BShkbHkxDB_QueuedHandles_ctor(QueuedSubBehaviorHandles* apThis);
 extern void* QueuedSubBehaviorHandles_vftable_BSResource[];
 
-Object* QueuedSubBehaviorHandles_ctor(Object* apThis)
+QueuedSubBehaviorHandles* QueuedSubBehaviorHandles_ctor(QueuedSubBehaviorHandles* apThis)
 {
 	BShkbHkxDB_QueuedHandles_ctor(apThis);
 	apThis->pVtable = QueuedSubBehaviorHandles_vftable_QueuedFile;
@@ -2385,21 +2385,21 @@ void DestroyPagedQueue(PagedQueue* q) {
 // @f4 0x141713670
 namespace ns_BSTScatterTableBase_dtor_SubgraphHandle {
 
-struct RefObject
+struct BSSubBehaviorGraphSingletonData
 {
     virtual void unk00(int flags) = 0;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    long refCount;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
+    long iRefCount;
 };
 
 struct MapEntry
 {
     uint64_t unk00;
-    RefObject* value;
+    BSSubBehaviorGraphSingletonData* value;
     MapEntry* next;
 };
 
@@ -2418,7 +2418,7 @@ struct HashMap
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSTScatterTableKernel_NoOpFunctor_SubgraphHandle(MapEntry* entry, RefObject** value);
+void BSTScatterTableKernel_NoOpFunctor_SubgraphHandle(MapEntry* entry, BSSubBehaviorGraphSingletonData** value);
 void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
@@ -2432,10 +2432,10 @@ void BSTScatterTableBase_dtor_SubgraphHandle(HashMap* map)
                 --remaining;
                 if (entry->next != 0) {
                     BSTScatterTableKernel_NoOpFunctor_SubgraphHandle(entry, &entry->value);
-                    RefObject* value = entry->value;
+                    BSSubBehaviorGraphSingletonData* value = entry->value;
                     entry->next = 0;
                     if (value != 0) {
-                        long count0 = _InterlockedDecrement(&value->refCount);
+                        long count0 = _InterlockedDecrement(&value->iRefCount);
                         if (count0 == 0)
                             value->unk00(1);
                     }
@@ -2464,14 +2464,14 @@ namespace ns_BSTScatterTableEntry_dtor_hkbAnimationBindingWithTriggers {
 // BSTScatterTableEntry_dtor_hkbAnimationBindingWithTriggers: clears a cached pointer, drops one reference from the attached object's 16-bit
 // reference count (deleting it when the count reaches zero) and releases the name string.
 
-struct Ref16Object
+struct hkbAnimationBindingWithTriggers
 {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
     virtual void DeleteThis();
 
-    long refWord;
+    long m_memSizeAndRefCount;
 };
 
 struct NameRefHolder
@@ -2479,7 +2479,7 @@ struct NameRefHolder
     void BSTScatterTableEntry_dtor_hkbAnimationBindingWithTriggers();
 
     void* name;
-    Ref16Object* object;
+    hkbAnimationBindingWithTriggers* object;
     void* cached;
 };
 
@@ -2488,14 +2488,14 @@ void BSFixedString_dtor(NameRefHolder* a_holder);
 void NameRefHolder::BSTScatterTableEntry_dtor_hkbAnimationBindingWithTriggers()
 {
     cached = 0;
-    Ref16Object* obj = object;
-    if (obj && reinterpret_cast<unsigned short*>(&obj->refWord)[1] != 0) {
+    hkbAnimationBindingWithTriggers* obj = object;
+    if (obj && reinterpret_cast<unsigned short*>(&obj->m_memSizeAndRefCount)[1] != 0) {
         long oldValue;
         long newValue;
         do {
-            oldValue = obj->refWord;
+            oldValue = obj->m_memSizeAndRefCount;
             newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
-        } while (_InterlockedCompareExchange(&obj->refWord, newValue, oldValue) != oldValue);
+        } while (_InterlockedCompareExchange(&obj->m_memSizeAndRefCount, newValue, oldValue) != oldValue);
         if (static_cast<unsigned short>(newValue) == 0) {
             obj->DeleteThis();
         }
@@ -2693,7 +2693,7 @@ namespace ns_BSSubBehaviorGraphSingletonData_dtor {
 struct BSSubBehaviorGraphSingletonData;
 struct Object2;
 struct Object3;
-struct Object4;
+struct QueuedSubBehaviorHandles;
 
 struct BSSubBehaviorGraphSingletonData
 {
@@ -2701,7 +2701,7 @@ struct BSSubBehaviorGraphSingletonData
     uint8_t pad8[0x38];
     unsigned char m40; // +0x40
     uint8_t pad41[0x117];
-    Object4* spSubBehaviorHandles_m_pObject; // +0x158
+    QueuedSubBehaviorHandles* spSubBehaviorHandles_m_pObject; // +0x158
     unsigned char m160; // +0x160
     uint8_t pad161[0x17];
     unsigned char m178; // +0x178
@@ -2723,11 +2723,11 @@ struct Object3
     int m10; // +0x10
 };
 
-struct Object4
+struct QueuedSubBehaviorHandles
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 
@@ -2795,8 +2795,8 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
     BSTArrayHeapAllocator_dtor(sub2);
     if (apThis->spSubBehaviorHandles_m_pObject != 0)
     {
-        Object4* value24 = apThis->spSubBehaviorHandles_m_pObject;
-        long count0 = _InterlockedDecrement((long*)&apThis->spSubBehaviorHandles_m_pObject->m30);
+        QueuedSubBehaviorHandles* value24 = apThis->spSubBehaviorHandles_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apThis->spSubBehaviorHandles_m_pObject->iRefCount);
         if (count0 == 0)
         {
             value24->vf0(1);
@@ -2809,21 +2809,21 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
 
 // @f4 0x141713c60
 namespace ns_BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor {
-struct Object;
-struct Object2;
+struct BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask;
+struct BSSubBehaviorGraphSingletonData;
 
-struct Object
+struct BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
-    Object2* m40; // +0x40
+    BSSubBehaviorGraphSingletonData* spDataToDelete; // +0x40
 };
 
-struct Object2
+struct BSSubBehaviorGraphSingletonData
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 
@@ -2831,14 +2831,14 @@ extern unsigned char BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_vft
 void* AddSubBehaviorGraphSingletonDataToQueue(void*);
 void IOTask_dtor(void*);
 
-void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor(Object* apArg1)
+void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor(BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask* apArg1)
 {
     apArg1->m0 = BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_vftable;
-    void* value2 = apArg1->m40;
-    if (apArg1->m40 != 0)
+    void* value2 = apArg1->spDataToDelete;
+    if (apArg1->spDataToDelete != 0)
     {
-        void* value = apArg1->m40;
-        _InterlockedIncrement((long*)&apArg1->m40->m30);
+        void* value = apArg1->spDataToDelete;
+        _InterlockedIncrement((long*)&apArg1->spDataToDelete->iRefCount);
         value2 = value;
     }
     {
@@ -2846,20 +2846,20 @@ void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor(Object* apArg1
         tmp = value2;
         AddSubBehaviorGraphSingletonDataToQueue(&tmp);
     }
-    if (apArg1->m40 != 0)
+    if (apArg1->spDataToDelete != 0)
     {
-        Object2* value4 = apArg1->m40;
-        apArg1->m40 = 0;
-        long count0 = _InterlockedDecrement((long*)&value4->m30);
+        BSSubBehaviorGraphSingletonData* value4 = apArg1->spDataToDelete;
+        apArg1->spDataToDelete = 0;
+        long count0 = _InterlockedDecrement((long*)&value4->iRefCount);
         if (count0 == 0)
         {
             value4->vf0(1);
         }
     }
-    if (apArg1->m40 != 0)
+    if (apArg1->spDataToDelete != 0)
     {
-        Object2* value6 = apArg1->m40;
-        if (_InterlockedDecrement((long*)&apArg1->m40->m30) == 0)
+        BSSubBehaviorGraphSingletonData* value6 = apArg1->spDataToDelete;
+        if (_InterlockedDecrement((long*)&apArg1->spDataToDelete->iRefCount) == 0)
         {
             value6->vf0(1);
         }
@@ -2871,26 +2871,26 @@ void BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor(Object* apArg1
 // @f4 0x141713cf0
 namespace ns_QueuedSubBehaviorHandles_dtor {
 // A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
+struct BSSubBehaviorGraphSingletonData {
+    virtual ~BSSubBehaviorGraphSingletonData();
     char unknown008[0x28];
     volatile long refCount;
 };
 
 // An object holding a counted pointer at +0xe0.  src: reasoned name
-struct Holder {
+struct QueuedSubBehaviorHandles {
     char unknown000[0xe0];
-    RefObject* object;
+    BSSubBehaviorGraphSingletonData* spBSSubBehaviorGraphSingletonData;
 
     void QueuedSubBehaviorHandles_dtor();
 };
 
-void BShkbHkxDB_QueuedHandles_dtor(Holder* holder);
+void BShkbHkxDB_QueuedHandles_dtor(QueuedSubBehaviorHandles* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::QueuedSubBehaviorHandles_dtor()
+void QueuedSubBehaviorHandles::QueuedSubBehaviorHandles_dtor()
 {
-    if (RefObject* held = object) {
+    if (BSSubBehaviorGraphSingletonData* held = spBSSubBehaviorGraphSingletonData) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -3202,20 +3202,20 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
 // @f4 0x141714bb0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SubgraphHandle {
 struct Object;
-struct Object2;
+struct BSSubBehaviorGraphSingletonData;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    BSSubBehaviorGraphSingletonData* m8; // +0x8
     void* m10; // +0x10
 };
 
-struct Object2
+struct BSSubBehaviorGraphSingletonData
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 
@@ -3229,8 +3229,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SubgraphHandle(Object* apArg1, i
     apArg1->m10 = 0;
     if (apArg1->m8 != 0)
     {
-        Object2* value = apArg1->m8;
-        if (_InterlockedDecrement((long*)&apArg1->m8->m30) == 0)
+        BSSubBehaviorGraphSingletonData* value = apArg1->m8;
+        if (_InterlockedDecrement((long*)&apArg1->m8->iRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -3256,7 +3256,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 
-struct ReferencedResource
+struct hkbAnimationBindingWithTriggers
 {
     virtual void Destroy();
     virtual void* GetClass() const;
@@ -3299,7 +3299,7 @@ void BSFixedString_dtor(ResourceOwner* owner);
 struct ResourceOwner
 {
     const void* dispatch;
-    ReferencedResource* resource;
+    hkbAnimationBindingWithTriggers* resource;
     void* data;
 
     ResourceOwner* BSTScatterTableEntry_scalar_deleting_dtor_hkbAnimationBindingWithTriggers(uint32_t deletionFlags);
@@ -3307,7 +3307,7 @@ struct ResourceOwner
 
 ResourceOwner* ResourceOwner::BSTScatterTableEntry_scalar_deleting_dtor_hkbAnimationBindingWithTriggers(uint32_t deletionFlags)
 {
-    ReferencedResource* previous = resource;
+    hkbAnimationBindingWithTriggers* previous = resource;
     data = 0;
     if (previous && previous->state.counts.allocationSize)
         previous->Release();
@@ -3375,37 +3375,37 @@ void* NiPointer_BSSubBehaviorGraphSingletonData_scalar_deleting_dtor(void** self
 
 // @f4 0x141714da0
 namespace ns_BSSubBehaviorGraphSingleton_scalar_deleting_dtor {
-struct Object;
+struct BSSubBehaviorGraphSingleton;
 
-struct Object
+struct BSSubBehaviorGraphSingleton
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0x27];
-    void* m38; // +0x38
+    void* SubBehaviorIDSetA_pBuffer; // +0x38
     uint8_t pad40[0x8];
-    int m48; // +0x48
+    int SubBehaviorIDSetA_iSize; // +0x48
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
 void* BSTScatterTableBase_dtor_SubgraphHandle(void*);
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, BSSubBehaviorGraphSingleton*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-Object* BSSubBehaviorGraphSingleton_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BSSubBehaviorGraphSingleton* BSSubBehaviorGraphSingleton_scalar_deleting_dtor(BSSubBehaviorGraphSingleton* apArg1, int apArg2)
 {
-    if (apArg1->m38 != 0)
+    if (apArg1->SubBehaviorIDSetA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m38, apArg2);
-        apArg1->m48 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->SubBehaviorIDSetA_pBuffer, apArg2);
+        apArg1->SubBehaviorIDSetA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m48);
-    BSTArrayHeapAllocator_dtor(&apArg1->m38);
+    BSTArrayBase_dtor(&apArg1->SubBehaviorIDSetA_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->SubBehaviorIDSetA_pBuffer);
     BSTScatterTableBase_dtor_SubgraphHandle(&apArg1->m10);
     BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton = 0;
     if ((apArg2 & 1) != 0)
@@ -3475,18 +3475,18 @@ void* ScalarDeletingDestructor(BSSubBehaviorGraphSingletonDataAddToDeferredDelet
 // @f4 0x141714f00
 namespace ns_QueuedSubBehaviorHandles_scalar_deleting_dtor {
 // The refcounted member object with a virtual destructor.
-struct Member
+struct BSSubBehaviorGraphSingletonData
 {
-    virtual ~Member();
+    virtual ~BSSubBehaviorGraphSingletonData();
     unsigned char pad08[0x28];
     volatile long refCount;   // 0x30
 };
 
 // The owning object.
-struct Self
+struct QueuedSubBehaviorHandles
 {
     unsigned char pad[0xe0];
-    Member* member;           // 0xe0
+    BSSubBehaviorGraphSingletonData* spBSSubBehaviorGraphSingletonData;           // 0xe0
 };
 
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -3495,9 +3495,9 @@ extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* s
 extern "C" void BShkbHkxDB_QueuedHandles_dtor(void* self);
 
 // Destroys the object and, when deleting is set, frees its storage.
-extern "C" void* QueuedSubBehaviorHandles_scalar_deleting_dtor(Self* self, uint32_t deleting)
+extern "C" void* QueuedSubBehaviorHandles_scalar_deleting_dtor(QueuedSubBehaviorHandles* self, uint32_t deleting)
 {
-    Member* member = self->member;
+    BSSubBehaviorGraphSingletonData* member = self->spBSSubBehaviorGraphSingletonData;
     if (member != 0)
     {
         if (_InterlockedDecrement(&member->refCount) == 0)
@@ -3775,18 +3775,18 @@ extern void* pIOManager_2;
 
 void IOManager_CancelTask(void* manager, void* item, void* extra);
 
-struct Object {
+struct BSSubBehaviorGraphSingletonData {
     char unk000[0x158];
-    void* item;      // 158
+    void* spSubBehaviorHandles;      // 158
     char unk160[0x43];
-    bool disabled;   // 1a3
+    bool bFinishedLoading;   // 1a3
 };
 
 // src: reasoned; IOManager_CancelTask on the global manager with the +0x158 item unless disabled. Name unknown.
-void BSSubBehaviorGraphSingletonData_Cancel(const Object* object)
+void BSSubBehaviorGraphSingletonData_Cancel(const BSSubBehaviorGraphSingletonData* object)
 {
-    if (!object->disabled) {
-        IOManager_CancelTask(pIOManager_2, object->item, 0);
+    if (!object->bFinishedLoading) {
+        IOManager_CancelTask(pIOManager_2, object->spSubBehaviorHandles, 0);
     }
 }
 }   // namespace ns_BSSubBehaviorGraphSingletonData_Cancel
@@ -4197,12 +4197,12 @@ namespace ns_QueuedSubBehaviorHandles_DoOnCanceled {
 // DoOnCanceled: QueuedSubBehaviorHandles, virtual function slot 13: drops the held behaviour
 // graph reference.
 
-struct BehaviorGraphRef
+struct BSSubBehaviorGraphSingletonData
 {
     virtual void DeleteThis(unsigned int a_flags);
 
     unsigned char pad08[0x28];
-    long refCount;
+    long iRefCount;
 };
 
 struct QueuedSubBehaviorHandles
@@ -4210,15 +4210,15 @@ struct QueuedSubBehaviorHandles
     void DoOnCanceled();
 
     unsigned char pad00[0xe0];
-    BehaviorGraphRef* graph;
+    BSSubBehaviorGraphSingletonData* graph;
 };
 
 void QueuedSubBehaviorHandles::DoOnCanceled()
 {
-    BehaviorGraphRef* held = graph;
+    BSSubBehaviorGraphSingletonData* held = graph;
     if (held) {
         graph = 0;
-        if (_InterlockedDecrement(&held->refCount) == 0) {
+        if (_InterlockedDecrement(&held->iRefCount) == 0) {
             held->DeleteThis(1);
         }
     }
@@ -4876,15 +4876,15 @@ struct AutoLock {
 };
 
 // A reference-counted object.  src: reasoned name
-struct Counted {
+struct BSSubBehaviorGraphSingletonData {
     char unknown000[0x30];
     volatile long refCount;
 };
 
 // A counted pointer.  src: reasoned name
 struct CountedPtr {
-    Counted* object;
-    static Counted* Acquire(Counted* o)
+    BSSubBehaviorGraphSingletonData* object;
+    static BSSubBehaviorGraphSingletonData* Acquire(BSSubBehaviorGraphSingletonData* o)
     {
         if (o)
             _InterlockedIncrement(&o->refCount);

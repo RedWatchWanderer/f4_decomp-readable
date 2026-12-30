@@ -54,10 +54,10 @@ namespace ns_BGSAssociationType_dtor {
 extern void* BGSAssociationType_vftable[]; // ??_7BGSAssociationType@@6B@
 
 // src: Bethesda's BSFixedString
-struct LocalBSFixedString
+struct BSFixedStringCS
 {
     void BSFixedStringCS_dtor(); // destructor
-    void* data;
+    void* pData;
 };
 
 // src: RTTI
@@ -70,7 +70,7 @@ public:
 
     void**                  vtable;   // 0x00
     uint8_t                 unk08[0x18];
-    LocalBSFixedString names[4]; // 0x20: parent/child titles, male and female
+    BSFixedStringCS names[4]; // 0x20: parent/child titles, male and female
 };
 
 // Destructor.
@@ -78,7 +78,7 @@ void BGSAssociationType::BGSAssociationType_dtor()
 {
     vtable = BGSAssociationType_vftable;
     TESForm_ClearData();
-    LocalBSFixedString* name = names + 4;
+    BSFixedStringCS* name = names + 4;
     for (int32_t i = 3; i >= 0; --i)
         (--name)->BSFixedStringCS_dtor();
     TESForm_dtor();
@@ -568,32 +568,32 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern char BGSAssociationType_vftable[];
 
-struct SubObj
+struct BSFixedStringCS
 {
-    uint64_t unk00;
+    uint64_t pData;
 };
 
-struct AssocObj
+struct BGSAssociationType
 {
     void* vftable;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    SubObj subs[4];
+    BSFixedStringCS subs[4];
 };
 
-void TESForm_ClearData(AssocObj* object);
-void BSFixedStringCS_dtor(SubObj* sub);
-void TESForm_dtor(AssocObj* object);
+void TESForm_ClearData(BGSAssociationType* object);
+void BSFixedStringCS_dtor(BSFixedStringCS* sub);
+void TESForm_dtor(BGSAssociationType* object);
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
-AssocObj* BGSAssociationType_scalar_deleting_dtor(AssocObj* object, int flags)
+BGSAssociationType* BGSAssociationType_scalar_deleting_dtor(BGSAssociationType* object, int flags)
 {
     object->vftable = BGSAssociationType_vftable;
     TESForm_ClearData(object);
 
-    SubObj* current = &object->subs[4];
+    BSFixedStringCS* current = &object->subs[4];
     int count = 3;
     do {
         --current;

@@ -141,18 +141,18 @@ void BSLookAtCapturePoseModifier_handleEvent(BSLookAtCapturePoseModifier* object
 
 // @f4 0x141f6c940
 namespace ns_BSLookAtCapturePoseModifier_ctor_2 {
-struct Object;
+struct BSLookAtCapturePoseModifier;
 struct Arg1;
 
-struct Object
+struct BSLookAtCapturePoseModifier
 {
 	void** pVtable;
 	char pad08[0x48];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
-	unsigned int u58;
-	unsigned char u5c;
-	unsigned char u5d;
+	unsigned int m_capturePoseEventId;
+	unsigned char m_capturePoseOnActivate;
+	unsigned char m_capturePose;
 };
 
 struct Arg1
@@ -169,15 +169,15 @@ extern void* hkbModifier_vftable[];
 extern void* BSLookAtCapturePoseModifier_vftable[];
 void hkbNode_ctor();
 
-Object* BSLookAtCapturePoseModifier_ctor(Object* apThis, Arg1* apArg1)
+BSLookAtCapturePoseModifier* BSLookAtCapturePoseModifier_ctor(BSLookAtCapturePoseModifier* apThis, Arg1* apArg1)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->u50 = (unsigned char)apArg1->u50;
+	apThis->m_enable = (unsigned char)apArg1->u50;
 	apThis->pVtable = BSLookAtCapturePoseModifier_vftable;
-	apThis->u58 = apArg1->u58;
-	apThis->u5c = (unsigned char)apArg1->u5c;
-	apThis->u5d = (unsigned char)apArg1->u5d;
+	apThis->m_capturePoseEventId = apArg1->u58;
+	apThis->m_capturePoseOnActivate = (unsigned char)apArg1->u5c;
+	apThis->m_capturePose = (unsigned char)apArg1->u5d;
 	return apThis;
 }
 }   // namespace ns_BSLookAtCapturePoseModifier_ctor_2

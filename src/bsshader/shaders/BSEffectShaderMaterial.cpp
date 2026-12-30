@@ -113,22 +113,22 @@ extern "C" BSEffectShaderMaterial* BSEffectShaderMaterial_ctor(BSEffectShaderMat
 
 // @f4 0x142884770
 namespace ns_BSEffectShaderMaterial_dtor {
-struct Object;
-struct Object2;
+struct BSEffectShaderMaterial;
+struct NiTexture;
 struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
 
-struct Object
+struct BSEffectShaderMaterial
 {
     void* m0; // +0x0
     uint8_t pad8[0x50];
-    Object2* m58; // +0x58
-    Object3* m60; // +0x60
-    Object4* m68; // +0x68
-    Object6* m70; // +0x70
-    Object5* m78; // +0x78
+    NiTexture* spBaseTexture; // +0x58
+    Object3* spGrayscaleTexture; // +0x60
+    Object4* spEnvMap; // +0x68
+    Object6* spEnvMapMask; // +0x70
+    Object5* spNormalMap; // +0x78
     uint8_t pad80[0x8];
     unsigned char m88; // +0x88
     uint8_t pad89[0x7];
@@ -141,11 +141,11 @@ struct Object
     unsigned char ma8; // +0xa8
 };
 
-struct Object2
+struct NiTexture
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
@@ -181,41 +181,41 @@ extern unsigned char BSEffectShaderMaterial_vftable[];
 void* BSFixedString_dtor(void*);
 void BSShaderMaterial_dtor(void*);
 
-void BSEffectShaderMaterial_dtor(Object* apArg1)
+void BSEffectShaderMaterial_dtor(BSEffectShaderMaterial* apArg1)
 {
     apArg1->m0 = BSEffectShaderMaterial_vftable;
-    if (apArg1->m58 != 0)
+    if (apArg1->spBaseTexture != 0)
     {
-        Object2* value = apArg1->m58;
-        apArg1->m58 = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        NiTexture* value = apArg1->spBaseTexture;
+        apArg1->spBaseTexture = 0;
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apArg1->m60 != 0)
+    if (apArg1->spGrayscaleTexture != 0)
     {
-        Object3* value3 = apArg1->m60;
-        apArg1->m60 = 0;
+        Object3* value3 = apArg1->spGrayscaleTexture;
+        apArg1->spGrayscaleTexture = 0;
         if (_InterlockedDecrement((long*)&value3->m8) == 0)
         {
             value3->vf1();
         }
     }
-    if (apArg1->m68 != 0)
+    if (apArg1->spEnvMap != 0)
     {
-        Object4* value5 = apArg1->m68;
-        apArg1->m68 = 0;
+        Object4* value5 = apArg1->spEnvMap;
+        apArg1->spEnvMap = 0;
         if (_InterlockedDecrement((long*)&value5->m8) == 0)
         {
             value5->vf1();
         }
     }
-    if (apArg1->m78 != 0)
+    if (apArg1->spNormalMap != 0)
     {
-        Object5* value7 = apArg1->m78;
-        apArg1->m78 = 0;
+        Object5* value7 = apArg1->spNormalMap;
+        apArg1->spNormalMap = 0;
         if (_InterlockedDecrement((long*)&value7->m8) == 0)
         {
             value7->vf1();
@@ -226,42 +226,42 @@ void BSEffectShaderMaterial_dtor(Object* apArg1)
     BSFixedString_dtor(&apArg1->m98);
     BSFixedString_dtor(&apArg1->m90);
     BSFixedString_dtor(&apArg1->m88);
-    if (apArg1->m78 != 0)
+    if (apArg1->spNormalMap != 0)
     {
-        Object5* value14 = apArg1->m78;
-        if (_InterlockedDecrement((long*)&apArg1->m78->m8) == 0)
+        Object5* value14 = apArg1->spNormalMap;
+        if (_InterlockedDecrement((long*)&apArg1->spNormalMap->m8) == 0)
         {
             value14->vf1();
         }
     }
-    if (apArg1->m70 != 0)
+    if (apArg1->spEnvMapMask != 0)
     {
-        Object6* value16 = apArg1->m70;
-        if (_InterlockedDecrement((long*)&apArg1->m70->m8) == 0)
+        Object6* value16 = apArg1->spEnvMapMask;
+        if (_InterlockedDecrement((long*)&apArg1->spEnvMapMask->m8) == 0)
         {
             value16->vf1();
         }
     }
-    if (apArg1->m68 != 0)
+    if (apArg1->spEnvMap != 0)
     {
-        Object4* value18 = apArg1->m68;
-        if (_InterlockedDecrement((long*)&apArg1->m68->m8) == 0)
+        Object4* value18 = apArg1->spEnvMap;
+        if (_InterlockedDecrement((long*)&apArg1->spEnvMap->m8) == 0)
         {
             value18->vf1();
         }
     }
-    if (apArg1->m60 != 0)
+    if (apArg1->spGrayscaleTexture != 0)
     {
-        Object3* value20 = apArg1->m60;
-        if (_InterlockedDecrement((long*)&apArg1->m60->m8) == 0)
+        Object3* value20 = apArg1->spGrayscaleTexture;
+        if (_InterlockedDecrement((long*)&apArg1->spGrayscaleTexture->m8) == 0)
         {
             value20->vf1();
         }
     }
-    if (apArg1->m58 != 0)
+    if (apArg1->spBaseTexture != 0)
     {
-        Object2* value22 = apArg1->m58;
-        if (_InterlockedDecrement((long*)&apArg1->m58->m8) == 0)
+        NiTexture* value22 = apArg1->spBaseTexture;
+        if (_InterlockedDecrement((long*)&apArg1->spBaseTexture->m_uiRefCount) == 0)
         {
             value22->vf1();
         }
@@ -428,22 +428,22 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
 
 // @f4 0x142884b10
 namespace ns_BSEffectShaderMaterial_ComputeCRC32 {
-struct Object;
+struct BSEffectShaderMaterial;
 
-struct Object
+struct BSEffectShaderMaterial
 {
     uint8_t pad0[0x38];
-    float m38;
-    float m3c;
-    float m40;
-    float m44;
-    float m48;
-    float m4c;
-    float m50;
-    float m54;
+    float kFalloffData_r;
+    float kFalloffData_g;
+    float kFalloffData_b;
+    float kFalloffData_a;
+    float kBaseColor_r;
+    float kBaseColor_g;
+    float kBaseColor_b;
+    float kBaseColor_a;
     uint8_t pad58[0x28];
-    float m80;
-    float m84;
+    float fSoftFalloffDepth;
+    float fBaseColorScale;
     unsigned char m88;
     uint8_t pad89[0x7];
     unsigned char m90;
@@ -454,10 +454,10 @@ struct Object
     uint8_t pada1[0x7];
     unsigned char ma8;
     uint8_t pada9[0x7];
-    float mb0;
-    unsigned char mb4;
-    unsigned char mb5;
-    unsigned char mb6;
+    float fEnvmapScale;
+    unsigned char ucTextureClampMode;
+    unsigned char ucLightingInfluence;
+    unsigned char ucEnvmapMinLOD;
 };
 
 struct StackObj20
@@ -484,7 +484,7 @@ void BSCRC32_GenerateCRC(void*, void*, int, int);
 const char* BSFixedString_QString(void*);
 uint32_t BSShaderMaterial_ComputeCRC32(void*);
 
-uint32_t BSEffectShaderMaterial_ComputeCRC32(Object* apArg1, uint32_t apArg2, bool apArg3)
+uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uint32_t apArg2, bool apArg3)
 {
     uint32_t crc;
     StackObj20 data;
@@ -499,32 +499,32 @@ uint32_t BSEffectShaderMaterial_ComputeCRC32(Object* apArg1, uint32_t apArg2, bo
     BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, 2, crc);
     text = BSFixedString_QString(&apArg1->ma0);
     BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, 2, crc);
-    uint8_t b4 = apArg1->mb4;
-    float f3c = apArg1->m3c;
-    data.m0 = apArg1->m38;
-    float f40 = apArg1->m40;
+    uint8_t b4 = apArg1->ucTextureClampMode;
+    float f3c = apArg1->kFalloffData_g;
+    data.m0 = apArg1->kFalloffData_r;
+    float f40 = apArg1->kFalloffData_b;
     data.m4 = f3c;
     data.m2c = b4;
-    uint8_t b5 = apArg1->mb5;
-    float f44 = apArg1->m44;
+    uint8_t b5 = apArg1->ucLightingInfluence;
+    float f44 = apArg1->kFalloffData_a;
     data.m8 = f40;
-    float f80 = apArg1->m80;
+    float f80 = apArg1->fSoftFalloffDepth;
     data.m2d = b5;
-    uint8_t b6 = apArg1->mb6;
+    uint8_t b6 = apArg1->ucEnvmapMinLOD;
     data.m10 = f80;
-    float f48 = apArg1->m48;
+    float f48 = apArg1->kBaseColor_r;
     data.mc = f44;
     data.m2f = 0;
     data.m2e = b6;
-    float f4c = apArg1->m4c;
+    float f4c = apArg1->kBaseColor_g;
     data.m14 = f48;
-    float f50 = apArg1->m50;
+    float f50 = apArg1->kBaseColor_b;
     data.m18 = f4c;
-    float f54 = apArg1->m54;
+    float f54 = apArg1->kBaseColor_a;
     data.m1c = f50;
-    float f84 = apArg1->m84;
+    float f84 = apArg1->fBaseColorScale;
     data.m20 = f54;
-    float fb0 = apArg1->mb0;
+    float fb0 = apArg1->fEnvmapScale;
     data.m24 = f84;
     data.m28 = fb0;
     uint32_t result;
@@ -555,18 +555,18 @@ unsigned int BSEffectShaderMaterial_GetType(const BSEffectShaderMaterial*)
 namespace ns_BSEffectShaderMaterial_CreateDefault {
 extern void* BSEffectShaderMaterial_pEffectDefault;
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
-struct Description {
+struct BSShaderMaterial {
     char data[0xb8];
 };
-void BSEffectShaderMaterial_ctor(Description* description);
-void BSEffectShaderMaterial_dtor(Description* description);
-void* BSMaterialManager_RegisterMaterial(void* factory, Description* description, void* a, void* b);
+void BSEffectShaderMaterial_ctor(BSShaderMaterial* description);
+void BSEffectShaderMaterial_dtor(BSShaderMaterial* description);
+void* BSMaterialManager_RegisterMaterial(void* factory, BSShaderMaterial* description, void* a, void* b);
 
 // Creates the object at 0x146732ca0 once, from a description built by BSEffectShaderMaterial_ctor.
 void BSEffectShaderMaterial_CreateDefault()
 {
     if (!BSEffectShaderMaterial_pEffectDefault) {
-        Description description;
+        BSShaderMaterial description;
         BSEffectShaderMaterial_ctor(&description);
         BSEffectShaderMaterial_pEffectDefault = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, &description, 0, 0);
         BSEffectShaderMaterial_dtor(&description);

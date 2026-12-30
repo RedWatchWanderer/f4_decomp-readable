@@ -23,7 +23,7 @@ namespace ns_BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils {
 struct Node_141cf9ad0;
 struct Leaf_141cf9ad0;
 
-class Object_141cf9ad0 {
+class NiAVObject {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -43,12 +43,12 @@ struct Leaf_141cf9ad0 {
 
 struct Node_141cf9ad0 {
     uint8_t field00[0x128];
-    Object_141cf9ad0** children;
+    NiAVObject** children;
     uint16_t capacity;
     uint16_t count;
 };
 
-int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(Object_141cf9ad0* object, void** visitor)
+int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(NiAVObject* object, void** visitor)
 {
     int result = 0;
     if (object) {
@@ -61,7 +61,7 @@ int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(Object_141cf9ad0* object, 
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object_141cf9ad0* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(child, visitor);
             }
         }

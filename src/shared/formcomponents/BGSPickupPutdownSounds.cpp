@@ -38,20 +38,20 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 
 // @f4 0x140146e30
 namespace ns_BGSPickupPutdownSounds_InitializeDataComponent {
-struct Object
+struct BGSPickupPutdownSounds
 {
     void BGSPickupPutdownSounds_InitializeDataComponent();
 
     uint8_t unk00[0x8];
-    void* first; // 0x08
-    void* second; // 0x10
+    void* pPickupSound; // 0x08
+    void* pPutdownSound; // 0x10
 };
 
 // Clears both pointers.
-void Object::BGSPickupPutdownSounds_InitializeDataComponent()
+void BGSPickupPutdownSounds::BGSPickupPutdownSounds_InitializeDataComponent()
 {
-    first = NULL;
-    second = NULL;
+    pPickupSound = NULL;
+    pPutdownSound = NULL;
 }
 }   // namespace ns_BGSPickupPutdownSounds_InitializeDataComponent
 
@@ -134,12 +134,12 @@ extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 extern "C" void* BGSPickupPutdownSounds_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 
-struct Cls {
+struct TESForm {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
 };
 
-extern "C" void* BGSPickupPutdownSounds_GetPickupSound(Cls* self, uint8_t flag)
+extern "C" void* BGSPickupPutdownSounds_GetPickupSound(TESForm* self, uint8_t flag)
 {
     void* rbx = nullptr;
     int flags = 0;
@@ -153,7 +153,7 @@ extern "C" void* BGSPickupPutdownSounds_GetPickupSound(Cls* self, uint8_t flag)
     if (flag == 0 || self == nullptr) {
         return rbx;
     }
-    uint8_t t = self->unk1a;
+    uint8_t t = self->cFormType;
     switch (t) {
     case 0x1d:
         return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()) + 0x538);
@@ -171,13 +171,13 @@ extern "C" void* BGSPickupPutdownSounds_GetPickupSound(Cls* self, uint8_t flag)
 
 // @f4 0x140147050
 namespace ns_BGSPickupPutdownSounds_GetPutdownSound {
-struct Object
+struct TESForm
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
-    uint16_t unk18;
-    uint8_t  formType;
+    uint16_t sInGameFormFlags;
+    uint8_t  cFormType;
 };
 
 struct Object2
@@ -371,7 +371,7 @@ extern uint8_t TESForm_RTTI_Type_Descriptor;
 
 GameSettings* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
-void* BGSPickupPutdownSounds_GetPutdownSound(Object* form, uint8_t useFallback)
+void* BGSPickupPutdownSounds_GetPutdownSound(TESForm* form, uint8_t useFallback)
 {
     void* result = 0;
     Object2* sounds = (Object2*)__RTDynamicCast(
@@ -387,7 +387,7 @@ void* BGSPickupPutdownSounds_GetPutdownSound(Object* form, uint8_t useFallback)
         return result;
 
     GameSettings* settings;
-    switch (form->formType)
+    switch (form->cFormType)
     {
     case 0x1d:
         settings = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();

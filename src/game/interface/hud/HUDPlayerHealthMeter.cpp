@@ -89,7 +89,7 @@ struct AllocFunctor
 };
 
 // BSGFxShaderFXTarget  // src: PDB 1.10.155
-struct ShaderTarget
+struct BSGFxShaderFXTarget
 {
     void* vftable;   // +0
     GFxValue object; // +8
@@ -115,7 +115,7 @@ struct HUDPlayerHealthMeter
     char pad2[0x328 - 0x0a8];
     int eHUDMeterType;             // +0x328
     char pad3[0x408 - 0x32c];
-    ShaderTarget radsBar;          // +0x408
+    BSGFxShaderFXTarget radsBar;          // +0x408
     char showingWideSubtitle[0x18];  // +0x4b8
     char radsPercentOfLethal[0x18];  // +0x4d0
 
@@ -154,7 +154,7 @@ HUDPlayerHealthMeter::HUDPlayerHealthMeter(const GFxValue* arFlashObject, const 
     displayVftable = HUDPlayerHealthMeter_vftable_BSGFxDisplayObject;
     sinkVftable = HUDPlayerHealthMeter_vftable_BSTEventSink;
 
-    ShaderTarget* radsTarget = &radsBar;
+    BSGFxShaderFXTarget* radsTarget = &radsBar;
     ScratchValue scratch;
     GFxValue* radsMember = BSGFxObject_GetMember(&flashObject, &scratch.value, str_RadsBar_mc);
     BSGFxShaderFXTarget_ctor_Scaleform_Value(radsTarget, radsMember);
@@ -174,8 +174,8 @@ HUDPlayerHealthMeter::HUDPlayerHealthMeter(const GFxValue* arFlashObject, const 
     scratch.functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     scratch.functor.owner = array;
     uint32_t index = BSTArrayBase_AddUninitialized(&array->base, &scratch.functor, allocSize, 8u);
-    ShaderTarget** buffer = (ShaderTarget**)array->allocator.data;
-    ShaderTarget** slot = &buffer[index];
+    BSGFxShaderFXTarget** buffer = (BSGFxShaderFXTarget**)array->allocator.data;
+    BSGFxShaderFXTarget** slot = &buffer[index];
     HUDPlayerHealthMeter* result = this;
     if (slot != nullptr)
         *slot = radsTarget;
@@ -392,33 +392,33 @@ namespace ns_HUDPlayerHealthMeter_CanBeVisible {
 // src: public symbol name, PC_PDB_2019 0x140a81980
 // HUDPlayerHealthMeter::CanBeVisible; the base visibility test is HUDComponentBase::Impl_IsVisible.
 
-class LocalHUDPlayerHealthMeter
+class HUDPlayerHealthMeter
 {
 public:
     bool HUDPlayerHealthMeter_CanBeVisible();
 
     char base[0x4c0];
     bool showingWideSubtitles;
-    bool hasRads;
+    bool ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue;
     char pad[2];
     BSSpinLock dataLock;
 };
 
-bool HUDComponentBase_CanBeVisible(LocalHUDPlayerHealthMeter* self);
+bool HUDComponentBase_CanBeVisible(HUDPlayerHealthMeter* self);
 
 // Reads the subtitle state under the data lock; expanded in place in the caller.
-static inline bool IsHiddenByWideSubtitles(LocalHUDPlayerHealthMeter* self)
+static inline bool IsHiddenByWideSubtitles(HUDPlayerHealthMeter* self)
 {
     BSAutoLock<BSSpinLock> locker(self->dataLock);
     bool hidden = false;
-    if (self->hasRads)
+    if (self->ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue)
     {
         hidden = self->showingWideSubtitles == true;
     }
     return hidden;
 }
 
-bool LocalHUDPlayerHealthMeter::HUDPlayerHealthMeter_CanBeVisible()
+bool HUDPlayerHealthMeter::HUDPlayerHealthMeter_CanBeVisible()
 {
     return HUDComponentBase_CanBeVisible(this) && !IsHiddenByWideSubtitles(this);
 }
@@ -1281,10 +1281,10 @@ namespace ns_HUDPlayerHealthMeter_dtor {
 // addr: 0x140a82a40
 // src: PC_PDB_2019 0x140a82a40
 
-struct LocalHUDPlayerHealthMeter;
+struct HUDPlayerHealthMeter;
 
 extern "C" {
-    void HUDMeterBase_dtor(LocalHUDPlayerHealthMeter* thisPtr);
+    void HUDMeterBase_dtor(HUDPlayerHealthMeter* thisPtr);
     void BSTEventSource_ShowingWideSubtitleEvent_UnregisterSink(void* apSource, void* apSink);
     void BSTEventSource_CurrentRadsPercentOfLethal_UnregisterSink(void* apSource, void* apSink);
     void BSGFxShaderFXTarget_dtor(void* thisPtr);
@@ -1313,13 +1313,13 @@ struct BSTValueEventSink_CurrentRadsPercentOfLethal { // src: PC_PDB_2019 0x140a
     unsigned __int64 dataLock;
 };
 
-struct LocalHUDPlayerHealthMeter { // src: PC_PDB_2019 0x140a82a40
+struct HUDPlayerHealthMeter { // src: PC_PDB_2019 0x140a82a40
     unsigned char meterBase[0x330];
     BSGFxShaderFXTarget Bar_mc;
-    const char* unk3E0;
-    const char* unk3E8;
-    const char* unk3F0;
-    unsigned __int64 unk3F8;
+    const char* BarFlashStartSound;
+    const char* BarFlashedBrightSound;
+    const char* BarFlashedDarkSound;
+    unsigned __int64 pActorValue;
     unsigned __int64 unk400;
     BSGFxShaderFXTarget RadsBar_mc;
     BSTValueEventSink_ShowingWideSubtitleEvent ShowingWideSubtitle;
@@ -1327,7 +1327,7 @@ struct LocalHUDPlayerHealthMeter { // src: PC_PDB_2019 0x140a82a40
 };
 
 // src: RTTI HUDPlayerHealthMeter::~HUDPlayerHealthMeter
-void HUDPlayerHealthMeter_dtor(LocalHUDPlayerHealthMeter* thisPtr)
+void HUDPlayerHealthMeter_dtor(HUDPlayerHealthMeter* thisPtr)
 {
     BSTValueEventSink_CurrentRadsPercentOfLethal* radsSink = &thisPtr->RadsPercentOfLethal;
     radsSink->__vftable = (void*)BSTValueEventSink_CurrentRadsPercentOfLethal_vftable;
@@ -1348,9 +1348,9 @@ void HUDPlayerHealthMeter_dtor(LocalHUDPlayerHealthMeter* thisPtr)
     }
     subtitleSink->__vftable = (void*)BSTEventSink_ShowingWideSubtitleEvent_vftable;
     BSGFxShaderFXTarget_dtor(&thisPtr->RadsBar_mc);
-    BSFixedString_dtor(&thisPtr->unk3F0);
-    BSFixedString_dtor(&thisPtr->unk3E8);
-    BSFixedString_dtor(&thisPtr->unk3E0);
+    BSFixedString_dtor(&thisPtr->BarFlashedDarkSound);
+    BSFixedString_dtor(&thisPtr->BarFlashedBrightSound);
+    BSFixedString_dtor(&thisPtr->BarFlashStartSound);
     BSGFxShaderFXTarget_dtor(&thisPtr->Bar_mc);
     HUDMeterBase_dtor(thisPtr);
 }

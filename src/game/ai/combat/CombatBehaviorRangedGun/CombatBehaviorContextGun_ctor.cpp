@@ -127,7 +127,7 @@ public:
 };
 
 // src: PC_PDB_2019 TESObjectWEAP::Data  (shared/tesforms/objects/tesobjectweap.h)
-class WeaponData
+class Data
 {
 public:
     uint64_t unk000[34];                    // +0x000
@@ -139,7 +139,7 @@ class TESObjectWEAP : public TESForm
 {
 public:
     uint64_t unk020[47];                    // +0x020
-    WeaponData Data;                        // +0x198
+    Data Data;                        // +0x198
 };
 
 // The weapon data an object instance carries: it overrides the form's field by field.

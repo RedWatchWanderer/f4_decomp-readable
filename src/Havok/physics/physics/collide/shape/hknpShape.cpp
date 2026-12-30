@@ -645,16 +645,16 @@ void hknpShape::checkConsistency() const
 
 // @f4 0x1414d96c0
 namespace ns_hknpShapeMassProperties_ctor {
-struct Object;
+struct hknpShapeMassProperties;
 
-struct Object
+struct hknpShapeMassProperties
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpShapeMassProperties_vftable[];
 
-Object* hknpShapeMassProperties_ctor(Object* apArg1)
+hknpShapeMassProperties* hknpShapeMassProperties_ctor(hknpShapeMassProperties* apArg1)
 {
     apArg1->m0 = hknpShapeMassProperties_vftable;
     return apArg1;
@@ -742,15 +742,15 @@ struct hkLifoAllocator {
     }
 };
 
-struct Element {
+struct SdfContactPoint {
     char bytes[0x40];
 };
 
 // src: PC_PDB_2019 0x1414d9720 (hkDeallocateStack<hknpShape::SdfContactPoint>)
 // Frees a stack (LIFO) allocation of n elements: pops it when it is the top block, otherwise the slow path.
-void hkDeallocateStack_hknpShape_SdfContactPoint(Element* ptr, int n)
+void hkDeallocateStack_hknpShape_SdfContactPoint(SdfContactPoint* ptr, int n)
 {
-    int numBytes = (n * (int)sizeof(Element) + 127) & ~127;
+    int numBytes = (n * (int)sizeof(SdfContactPoint) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hknpShape_SdfContactPoint
@@ -758,14 +758,14 @@ void hkDeallocateStack_hknpShape_SdfContactPoint(Element* ptr, int n)
 // @f4 0x1414d97c0
 namespace ns_hknpShapeKeyIterator_256_ctor {
 struct Object;
-struct Object2;
+struct GetShapeKeysConfig;
 struct Object3;
 struct Object4;
-struct Object5;
+struct hknpShape;
 
 struct Object
 {
-    Object5* m0; // +0x0
+    hknpShape* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x17];
     unsigned char m20; // +0x20
@@ -774,7 +774,7 @@ struct Object
     int m424; // +0x424
 };
 
-struct Object2
+struct GetShapeKeysConfig
 {
     void* m0; // +0x0
     void* m8; // +0x8
@@ -793,7 +793,7 @@ struct Object4
     int m0; // +0x0
 };
 
-struct Object5
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -819,9 +819,9 @@ struct Object5
 };
 
 
-Object* hknpShapeKeyIterator_256_ctor(Object* apArg1, void* apArg2, Object2* apArg3)
+Object* hknpShapeKeyIterator_256_ctor(Object* apArg1, void* apArg2, GetShapeKeysConfig* apArg3)
 {
-    apArg1->m0 = (Object5*)apArg2;
+    apArg1->m0 = (hknpShape*)apArg2;
     Object3* sub;
     sub = (Object3*)&apArg1->m8;
     sub->m0 = apArg3->m0;

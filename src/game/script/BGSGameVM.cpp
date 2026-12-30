@@ -122,7 +122,7 @@ int BGSGameVM_lambda_f2f156f7_operator_call(void* self, Closable21e* target)
 // @f4 0x141370d30
 namespace ns_BGSGameVM_lambda_f2f156f7_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -133,7 +133,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSGameVM_lambda_f2f156f7_helper_func_cdecl(Closable221* self)
+int BGSGameVM_lambda_f2f156f7_helper_func_cdecl(BGSBaseAlias* self)
 {
     if (self != NULL) {
         self->close();
@@ -161,7 +161,7 @@ struct Runtime {
     }
 };
 struct OwnedComponent { void* methods; };
-struct GameRuntime {
+struct GameVM {
     void* methods;
     void* callback;
     void* stats;
@@ -202,7 +202,7 @@ struct GameRuntime {
     OwnedComponent& Pending() { return Field<OwnedComponent>(0x8760); }
 };
 extern __declspec(thread) int etMemContextS;
-extern GameRuntime* BSTSingletonSDMBase_pinstanceS_GameVM;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern void* GameVM_vftable_IClientVM[];
 extern void* GameVM_vftable_StatsEvent[];
 extern void* GameVM_vftable_IStackCallbackSaveInterface[];
@@ -269,7 +269,7 @@ static inline void DestroyService(Service*& service) {
         service=0;
     }
 }
-void GameVM_dtor(GameRuntime* vm) {
+void GameVM_dtor(GameVM* vm) {
     vm->methods=GameVM_vftable_IClientVM;
     vm->callback=GameVM_vftable_IStackCallbackSaveInterface;
     vm->stats=GameVM_vftable_StatsEvent;
@@ -468,17 +468,17 @@ private:
     BSSpinLock* lock;
 };
 
-struct Object
+struct GameVM
 {
     uint8_t unknown000[0x5f8];
     BSSpinLock lock;
-    bool unknown600;
+    bool bFrozen;
 };
 
-bool GameVM_IsVMFrozen(Object* object)
+bool GameVM_IsVMFrozen(GameVM* object)
 {
     AutoLock guard(object->lock);
-    return object->unknown600;
+    return object->bFrozen;
 }
 }   // namespace ns_GameVM_IsVMFrozen
 
@@ -513,9 +513,9 @@ void GameVM_LoadStackCallback(void* apArg1, void* apArg2, void* apArg3, void* ap
 
 // @f4 0x141371fb0
 namespace ns_GameVM_FinalizeScriptLoad {
-struct Object;
+struct GameVM;
 
-struct Object
+struct GameVM
 {
     uint8_t pad0[0x288];
     unsigned char m288; // +0x288
@@ -523,7 +523,7 @@ struct Object
 
 void GameScript_ObjectBindPolicy_ResolveScriptProperties(void*);
 
-void GameVM_FinalizeScriptLoad(Object* apArg1)
+void GameVM_FinalizeScriptLoad(GameVM* apArg1)
 {
     GameScript_ObjectBindPolicy_ResolveScriptProperties(&apArg1->m288);
 }
@@ -543,11 +543,11 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct GameVM {
     uint8_t unk00[0x604];
     BSSpinLock lock;
     uint8_t unk60c[8];
-    int32_t val614;
+    int32_t uiCurrentGameTime;
 };
 
 extern "C" {
@@ -555,10 +555,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 float Calendar_GetDaysPassedExact(void* p);
 }
 
-void GameVM_UpdateGameTime(Obj* self) {
+void GameVM_UpdateGameTime(GameVM* self) {
     LockGuard guard(&self->lock);
     float f = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar) * 1000.0f;
-    self->val614 = static_cast<int32_t>(static_cast<int64_t>(f));
+    self->uiCurrentGameTime = static_cast<int32_t>(static_cast<int64_t>(f));
 }
 }   // namespace ns_GameVM_UpdateGameTime
 
@@ -566,11 +566,11 @@ void GameVM_UpdateGameTime(Obj* self) {
 namespace ns_GameVM_UpdateTasklets {
 extern float fVMExtraTaskletBudgetMS_uValue_str;
 struct Fader { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void Start(float); };
-struct Menu {
+struct GameVM {
     char pad[0xb0]; Fader* fader;
     void GameVM_UpdateTasklets(float duration);
 };
-void Menu::GameVM_UpdateTasklets(float duration) {
+void GameVM::GameVM_UpdateTasklets(float duration) {
     if (fader) fader->Start(duration > 0.0f ? duration : fVMExtraTaskletBudgetMS_uValue_str);
 }
 }   // namespace ns_GameVM_UpdateTasklets
@@ -593,14 +593,14 @@ struct SpinGuard {
     }
 };
 
-struct Obj {
+struct GameVM {
     char pad0[0x5F8];
     BSSpinLock lockB;
-    uint8_t flagB;
+    uint8_t bFrozen;
     char pad1[0x8720 - 0x601];
     BSSpinLock lockA;
-    void* p0;
-    void* p1;
+    void* pRenderSafeQueueToReadFrom;
+    void* pRenderSafeQueueToWriteTo;
 };
 
 static inline void Swap(void*& x, void*& y)
@@ -610,22 +610,22 @@ static inline void Swap(void*& x, void*& y)
     y = t;
 }
 
-void GameVM_DispatchRenderSafeCalls(Obj* self, float f)
+void GameVM_DispatchRenderSafeCalls(GameVM* self, float f)
 {
     BSSpinLock* a = &self->lockA;
     {
         SpinGuard g(a);
-        Swap(self->p1, self->p0);
+        Swap(self->pRenderSafeQueueToWriteTo, self->pRenderSafeQueueToReadFrom);
     }
     uint8_t flag;
     {
         SpinGuard g(&self->lockB);
-        flag = self->flagB;
+        flag = self->bFrozen;
     }
     if (!flag) {
         if (!(f > 0.0f))
             f = real_3d4ccccd * fVMUpdateBudgetMS_uValue_str;
-        GameVM_DispatchFunctors(self, &self->p0, &self->p1, a, f);
+        GameVM_DispatchFunctors(self, &self->pRenderSafeQueueToReadFrom, &self->pRenderSafeQueueToWriteTo, a, f);
     }
 }
 }   // namespace ns_GameVM_DispatchRenderSafeCalls
@@ -648,14 +648,14 @@ struct SpinGuard {
     }
 };
 
-struct Obj {
+struct GameVM {
     char pad0[0x5F8];
     BSSpinLock lockB;
-    uint8_t flagB;
+    uint8_t bFrozen;
     char pad1[0x8738 - 0x601];
     BSSpinLock lockA;
-    void* p0;
-    void* p1;
+    void* pPostRenderQueueToReadFrom;
+    void* pPostRenderQueueToWriteTo;
 };
 
 static inline void Swap(void*& x, void*& y)
@@ -665,22 +665,22 @@ static inline void Swap(void*& x, void*& y)
     y = t;
 }
 
-void GameVM_DispatchPostRenderCalls(Obj* self, float f)
+void GameVM_DispatchPostRenderCalls(GameVM* self, float f)
 {
     BSSpinLock* a = &self->lockA;
     {
         SpinGuard g(a);
-        Swap(self->p1, self->p0);
+        Swap(self->pPostRenderQueueToWriteTo, self->pPostRenderQueueToReadFrom);
     }
     uint8_t flag;
     {
         SpinGuard g(&self->lockB);
-        flag = self->flagB;
+        flag = self->bFrozen;
     }
     if (!flag) {
         if (!(f > 0.0f))
             f = real_3d4ccccd * fVMUpdateBudgetMS_uValue_str;
-        GameVM_DispatchFunctors(self, &self->p0, &self->p1, a, f);
+        GameVM_DispatchFunctors(self, &self->pPostRenderQueueToReadFrom, &self->pPostRenderQueueToWriteTo, a, f);
     }
 }
 }   // namespace ns_GameVM_DispatchPostRenderCalls
@@ -843,12 +843,12 @@ struct Guard {
     }
 };
 
-struct Owner {
+struct GameVM {
     uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028;
     uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058;
-    uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088;
-    uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8;
-    uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8;
+    uint64_t pSinksA_pBuffer; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088;
+    uint64_t pPendingUnregistersA_pBuffer; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8;
+    uint64_t pDebugInterface; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8;
     uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118;
     uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148;
     uint64_t unk150; uint64_t unk158; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178;
@@ -857,33 +857,33 @@ struct Owner {
     uint64_t unk1E0; uint64_t unk1E8; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t unk208;
     uint64_t unk210; uint64_t unk218; uint64_t unk220; uint64_t unk228; uint64_t unk230; uint64_t unk238;
     uint64_t unk240; uint64_t unk248; uint64_t unk250; uint64_t unk258; uint64_t unk260; uint64_t unk268;
-    uint64_t unk270; uint64_t unk278; uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298;
-    uint64_t unk2A0; uint64_t unk2A8; uint64_t unk2B0; uint64_t unk2B8; uint64_t unk2C0; uint64_t unk2C8;
-    uint64_t unk2D0; uint64_t unk2D8; uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8;
-    uint64_t unk300; uint64_t unk308; uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328;
+    uint64_t kHandlePolicy_ChangedFormIDs_pTerminator; uint64_t unk278; uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298;
+    uint64_t kObjectBindPolicy_kAttachedScriptsLock; uint64_t unk2A8; uint64_t unk2B0; uint64_t unk2B8; uint64_t unk2C0; uint64_t unk2C8;
+    uint64_t kObjectBindPolicy_kAttachedScripts_pTable; uint64_t unk2D8; uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8;
+    uint64_t kObjectBindPolicy_kQueuedObjects_pTerminator; uint64_t unk308; uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328;
     uint64_t unk330; uint64_t unk338; uint64_t unk340; uint64_t unk348; uint64_t unk350; uint64_t unk358;
-    uint64_t unk360; uint64_t unk368; uint64_t unk370; uint64_t unk378; uint64_t unk380; uint64_t unk388;
-    uint64_t unk390; uint64_t unk398; uint64_t unk3A0; uint64_t unk3A8; uint64_t unk3B0; uint64_t unk3B8;
+    uint64_t pScriptStore; uint64_t unk368; uint64_t unk370; uint64_t unk378; uint64_t unk380; uint64_t unk388;
+    uint64_t kFragmentSystem_kQuestFragments_pTable; uint64_t unk398; uint64_t unk3A0; uint64_t unk3A8; uint64_t unk3B0; uint64_t unk3B8;
     uint64_t unk3C0; uint64_t unk3C8; uint64_t unk3D0; uint64_t unk3D8; uint64_t unk3E0; uint64_t unk3E8;
-    uint64_t unk3F0; uint64_t unk3F8; uint64_t unk400; uint64_t unk408; uint64_t unk410; uint64_t unk418;
+    uint64_t kFragmentSystem_kSceneFragments_pTerminator; uint64_t unk3F8; uint64_t unk400; uint64_t unk408; uint64_t unk410; uint64_t unk418;
     uint64_t unk420; uint64_t unk428; uint64_t unk430; uint64_t unk438; uint64_t unk440; uint64_t unk448;
     uint64_t unk450; uint64_t unk458; uint64_t unk460; uint64_t unk468; uint64_t unk470; uint64_t unk478;
     uint64_t unk480; uint64_t unk488; uint64_t unk490; uint64_t unk498; uint64_t unk4A0; uint64_t unk4A8;
-    uint64_t unk4B0; uint64_t unk4B8; uint64_t unk4C0; uint64_t unk4C8; uint64_t unk4D0; uint64_t unk4D8;
-    uint64_t unk4E0; uint64_t unk4E8; uint64_t unk4F0; uint64_t unk4F8; uint64_t unk500; uint64_t unk508;
+    uint64_t kFragmentSystem_kTerminalFragmentSpinLock; uint64_t unk4B8; uint64_t unk4C0; uint64_t unk4C8; uint64_t unk4D0; uint64_t unk4D8;
+    uint64_t kFragmentSystem_kBoundScripts_pTable; uint64_t unk4E8; uint64_t unk4F0; uint64_t unk4F8; uint64_t unk500; uint64_t unk508;
     uint64_t unk510; uint64_t unk518; uint64_t unk520; uint64_t unk528; uint64_t unk530; uint64_t unk538;
     uint64_t unk540; uint64_t unk548; uint64_t unk550; uint64_t unk558; uint64_t unk560; uint64_t unk568;
     uint64_t unk570; uint64_t unk578; uint64_t unk580; uint64_t unk588; uint64_t unk590; uint64_t unk598;
     uint64_t unk5A0; uint64_t unk5A8; uint64_t unk5B0; uint64_t unk5B8; uint64_t unk5C0; uint64_t unk5C8;
-    uint64_t unk5D0; uint64_t unk5D8; uint64_t unk5E0; uint64_t unk5E8; uint64_t unk5F0;
+    uint64_t kProfiler_ktimer_uiFirstTime; uint64_t unk5D8; uint64_t unk5E0; uint64_t unk5E8; uint64_t unk5F0;
     BSSpinLock lock;
-    bool flag;
+    bool bFrozen;
 };
 
-void GameVM_Freeze(Owner* self, bool value)
+void GameVM_Freeze(GameVM* self, bool value)
 {
     Guard g(&self->lock);
-    self->flag = value;
+    self->bFrozen = value;
 }
 }   // namespace ns_GameVM_Freeze
 
@@ -1032,23 +1032,23 @@ private:
     BSSpinLock* lock;
 };
 
-struct Object
+struct GameVM
 {
     uint8_t unknown000[0x5f8];
     BSSpinLock lock;
-    bool unknown600;
+    bool bFrozen;
 };
 
-bool GameVM_IsFrozen(Object* object)
+bool GameVM_IsFrozen(GameVM* object)
 {
     AutoLock guard(object->lock);
-    return object->unknown600;
+    return object->bFrozen;
 }
 }   // namespace ns_GameVM_IsFrozen
 
 // @f4 0x1413734e0
 namespace ns_GameVM_IsCompletelyFrozen {
-struct Object
+struct IVirtualMachine
 {
     virtual bool unk00();
     virtual bool unk08();
@@ -1059,25 +1059,25 @@ struct Object
     virtual bool unk30();
 };
 
-struct Holder
+struct GameVM
 {
     uint8_t unk000[0xb0];
-    Object* object;
+    IVirtualMachine* pImpl;
     uint8_t unk0b8[0x5f8 - 0xb8];
     BSSpinLock lock;
-    uint8_t unk600;
+    uint8_t bFrozen;
 };
 
-bool GameVM_IsCompletelyFrozen(Holder* holder)
+bool GameVM_IsCompletelyFrozen(GameVM* holder)
 {
     BSSpinLock* lock = &holder->lock;
     bool result = false;
 
     lock->Lock(0);
 
-    if (holder->unk600 != 0)
+    if (holder->bFrozen != 0)
     {
-        result = holder->object->unk30();
+        result = holder->pImpl->unk30();
     }
 
     if (lock != 0)
@@ -1116,16 +1116,16 @@ struct LockGuard
     }
 };
 
-struct S_Arg
+struct StatsEvent
 {
-    unsigned int m_o0;
-    unsigned int m_o4;
+    unsigned int uiRunningStacksCount;
+    unsigned int uiSuspendedStacksCount;
 };
 
-int GameVM_ProcessEvent_BSScript(void* a_this, const S_Arg* a_arg)
+int GameVM_ProcessEvent_BSScript(void* a_this, const StatsEvent* a_arg)
 {
-    bool b1 = a_arg->m_o4 > 100;
-    bool b2 = a_arg->m_o0 > 200;
+    bool b1 = a_arg->uiSuspendedStacksCount > 100;
+    bool b2 = a_arg->uiRunningStacksCount > 200;
     LockGuard guard(reinterpret_cast<BSSpinLock*>(reinterpret_cast<char*>(a_this) + 0x8778));
     unsigned int* flags = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(a_this) + 0x8790);
     if (b1)
@@ -1152,15 +1152,15 @@ struct MenuCursor {
     void GameScript_Profiler_VMPaused(bool show);
 };
 
-struct MenuEvent {
-    uint32_t type;
-    bool handled;
+struct PositionPlayerEvent {
+    uint32_t eType;
+    bool bNoLoadScreen;
 };
 
 struct MenuRoot;
 void GameVM_ForceFullUpdate(MenuRoot* root, float delay);
 
-struct MenuEventSink {
+struct GameVM {
     __forceinline MenuCursor* GetCursor() {
         return reinterpret_cast<MenuCursor*>(reinterpret_cast<uint8_t*>(this) + 0x4d0);
     }
@@ -1168,19 +1168,19 @@ struct MenuEventSink {
         return reinterpret_cast<MenuRoot*>(reinterpret_cast<uint8_t*>(this) - 0x20);
     }
 
-    uint32_t GameVM_ProcessEvent_PositionPlayerEvent(MenuEvent* event);
+    uint32_t GameVM_ProcessEvent_PositionPlayerEvent(PositionPlayerEvent* event);
 };
 
 // Shows or hides the cursor for open/close events.
-uint32_t MenuEventSink::GameVM_ProcessEvent_PositionPlayerEvent(MenuEvent* event) {
-    if (event->type == 0) {
+uint32_t GameVM::GameVM_ProcessEvent_PositionPlayerEvent(PositionPlayerEvent* event) {
+    if (event->eType == 0) {
         if (bVMEnableProfiling_uValue_str) {
             MenuCursor* cursor = GetCursor();
             if (cursor) {
                 cursor->GameScript_Profiler_VMPaused(true);
             }
         }
-    } else if (event->type == 4) {
+    } else if (event->eType == 4) {
         if (bVMEnableProfiling_uValue_str) {
             MenuCursor* cursor = GetCursor();
             if (cursor) {
@@ -1188,7 +1188,7 @@ uint32_t MenuEventSink::GameVM_ProcessEvent_PositionPlayerEvent(MenuEvent* event
             }
         }
         GameScript_TeleportEventHandler_PlayerTeleported(BSTSingletonSDMBase_pinstanceS_TeleportEventHandler);
-        if (!event->handled) {
+        if (!event->bNoLoadScreen) {
             GameVM_ForceFullUpdate(GetRoot(), fVMPostLoadUpdateTimeMS_uValue_str);
         }
     }
@@ -1416,33 +1416,33 @@ void GameVM_ForceReleaseObject(char* self, char* aObject)
 
 // @f4 0x1413739c0
 namespace ns_GameVM_StartSaveLoad {
-struct Member288
+struct ObjectBindPolicy
 {
 	char data[0x391];
 };
 
-struct Object
+struct GameVM
 {
 	char pad00[0x288];
-	Member288 k288;
-	unsigned char u619;
+	ObjectBindPolicy kObjectBindPolicy;
+	unsigned char bSaveLoad;
 };
-void GameVM_FreezeAndWait(Object* apThis);
+void GameVM_FreezeAndWait(GameVM* apThis);
 void GameScript_ObjectBindPolicy_StartSaveLoad(void* apThis);
-void GameVM_UnregisterForAllGameEvents(Object* apThis);
+void GameVM_UnregisterForAllGameEvents(GameVM* apThis);
 
-void GameVM_StartSaveLoad(Object* apThis)
+void GameVM_StartSaveLoad(GameVM* apThis)
 {
 	GameVM_FreezeAndWait(apThis);
-	GameScript_ObjectBindPolicy_StartSaveLoad(&apThis->k288);
-	apThis->u619 = 1;
+	GameScript_ObjectBindPolicy_StartSaveLoad(&apThis->kObjectBindPolicy);
+	apThis->bSaveLoad = 1;
 	GameVM_UnregisterForAllGameEvents(apThis);
 }
 }   // namespace ns_GameVM_StartSaveLoad
 
 // @f4 0x141373a00
 namespace ns_GameVM_EndSaveLoad {
-struct SubObject
+struct IVMSaveLoadInterface
 {
     virtual void unk00();
     virtual void unk08();
@@ -1453,42 +1453,42 @@ struct SubObject
     virtual void unk30();
 };
 
-struct BigObject
+struct GameVM
 {
     uint8_t unk000[0xb8];
-    SubObject* unkB8;
+    IVMSaveLoadInterface* pSaveLoadInterface;
     uint8_t unkC0[0x120];
     uint8_t unk1e0[0xa8];
     uint8_t unk288[0x370];
     BSSpinLock lock;
-    uint8_t unk600;
+    uint8_t bFrozen;
     uint8_t unk601[0x18];
-    uint8_t unk619;
+    uint8_t bSaveLoad;
 };
 
-void GameVM_RegisterForAllGameEvents(BigObject* object);
+void GameVM_RegisterForAllGameEvents(GameVM* object);
 void GameScript_HandlePolicy_DropSaveLoadRemapData(void* sub);
 void GameScript_ObjectBindPolicy_EndSaveLoad(void* sub);
 void GameScript_HandlePolicy_UpdatePersistence(void* sub);
 
-void GameVM_EndSaveLoad(BigObject* object)
+void GameVM_EndSaveLoad(GameVM* object)
 {
-    SubObject* sub = object->unkB8;
+    IVMSaveLoadInterface* sub = object->pSaveLoadInterface;
     if (sub) {
         sub->unk30();
-        sub = object->unkB8;
+        sub = object->pSaveLoadInterface;
         sub->unk28();
     }
 
     GameVM_RegisterForAllGameEvents(object);
-    object->unk619 = 0;
+    object->bSaveLoad = 0;
     GameScript_HandlePolicy_DropSaveLoadRemapData(&object->unk1e0);
     GameScript_ObjectBindPolicy_EndSaveLoad(&object->unk288);
     GameScript_HandlePolicy_UpdatePersistence(&object->unk1e0);
 
     BSSpinLock* lock = &object->lock;
     lock->Lock(0);
-    object->unk600 = 0;
+    object->bFrozen = 0;
     if (lock)
         lock->Unlock();
 }
@@ -1538,7 +1538,7 @@ struct BSFixedString {
 
 // The handler stored on the owner; the dispatch is its fourth virtual.
 // src: reasoned name
-struct Handler {
+struct IVMDebugInterface {
     virtual void Unused00();
     virtual void Unused01();
     virtual void Unused02();
@@ -1546,9 +1546,9 @@ struct Handler {
 };
 
 // The owner of the handler.  src: reasoned name
-struct Owner {
+struct GameVM {
     char pad00[0xC0];
-    Handler* handler;  // +0xC0
+    IVMDebugInterface* pDebugInterface;  // +0xC0
 };
 
 // Registers the static's destructor.  src: atexit
@@ -1565,7 +1565,7 @@ extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 // Fills the caller's name from the static "." and forwards the request to the
 // owner's handler.  src: reasoned name
-void GameVM_GetStackFrame(Owner* self, int first, int second, BSFixedString* name)
+void GameVM_GetStackFrame(GameVM* self, int first, int second, BSFixedString* name)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -1576,7 +1576,7 @@ void GameVM_GetStackFrame(Owner* self, int first, int second, BSFixedString* nam
 
     *name = *reinterpret_cast<BSFixedString*>(&BSFixedString_QEmptyString_empty);
 
-    Handler* handler = self->handler;
+    IVMDebugInterface* handler = self->pDebugInterface;
     if (handler != NULL)
         handler->Dispatch(first, second, 0, name);
 }
@@ -1624,7 +1624,7 @@ extern void BSScript_ICachedErrorMessage_dtor(void* message);
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_vftable[];
 
-struct TickObject
+struct IVirtualMachine
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -1633,7 +1633,7 @@ struct TickObject
     virtual void unk20(float dt) = 0;
 };
 
-struct DumpObject
+struct IVMDebugInterface
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -1642,7 +1642,7 @@ struct DumpObject
     virtual void unk20(const char* name, uint64_t arg) = 0;
 };
 
-struct StateObject
+struct HandlePolicy
 {
     virtual void unk00() {}
     virtual void unk08() {}
@@ -1661,13 +1661,13 @@ struct ErrorLogger
 struct GameVM
 {
     uint8_t unk00[0xb0];
-    TickObject* tickObject;
+    IVirtualMachine* tickObject;
     uint8_t unkB8[8];
-    DumpObject* dumpObject;
+    IVMDebugInterface* dumpObject;
     uint8_t unkC8[0x68];
     ErrorLogger logger;
     uint8_t unk140[0xa0];
-    StateObject stateObject;
+    HandlePolicy stateObject;
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
@@ -1847,14 +1847,14 @@ struct ModeScope {
     int saved;
 };
 
-struct Worker {
+struct GameVM {
     void GameVM_ReloadAllFoundScripts() throw();
 };
 
-void GameVM_ReloadScripts(Worker* worker, Request* request, void* a, void* b, void* c) throw();
+void GameVM_ReloadScripts(GameVM* worker, Request* request, void* a, void* b, void* c) throw();
 
 // Fills a request from the shared source, with the thread's mode set to 0x12 meanwhile, and runs it when it asks for anything.
-void Worker::GameVM_ReloadAllFoundScripts() throw()
+void GameVM::GameVM_ReloadAllFoundScripts() throw()
 {
     ModeScope scope(0x12);
     Request request;
@@ -1879,15 +1879,15 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct GameVM {
     uint8_t unk00[0x604];
     BSSpinLock lock;
-    uint32_t val60c;
+    uint32_t uiCurrentTime;
 };
 
-uint32_t GameVM_GetCurrentVMTime(Obj* self) {
+uint32_t GameVM_GetCurrentVMTime(GameVM* self) {
     LockGuard guard(&self->lock);
-    return self->val60c;
+    return self->uiCurrentTime;
 }
 }   // namespace ns_GameVM_GetCurrentVMTime
 
@@ -1905,24 +1905,24 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct GameVM {
     uint8_t unk00[0x604];
     BSSpinLock lock;
-    uint32_t unk60c;
-    uint32_t val610;
+    uint32_t uiCurrentTime;
+    uint32_t uiCurrentMenuModeTime;
 };
 
-uint32_t GameVM_GetCurrentVMMenuModeTime(Obj* self) {
+uint32_t GameVM_GetCurrentVMMenuModeTime(GameVM* self) {
     LockGuard guard(&self->lock);
-    return self->val610;
+    return self->uiCurrentMenuModeTime;
 }
 }   // namespace ns_GameVM_GetCurrentVMMenuModeTime
 
 // @f4 0x141374f40
 namespace ns_GameVM_GetCurrentVMGameTime {
-struct SpinLock
+struct BSSpinLock
 {
-    uint32_t owner;
+    uint32_t OwningThread;
     volatile long count;
 
     void Unlock()
@@ -1931,7 +1931,7 @@ struct SpinLock
         const long remaining = previous - 1;
         if (remaining == 0)
         {
-            owner = 0;
+            OwningThread = 0;
             _mm_mfence();
             _InterlockedCompareExchange(&count, 0, previous);
         }
@@ -1942,13 +1942,13 @@ struct SpinLock
     }
 };
 
-void BSSpinLock_Lock(SpinLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
 struct LockScope
 {
-    SpinLock* lock;
+    BSSpinLock* lock;
 
-    void Enter(SpinLock* acquired)
+    void Enter(BSSpinLock* acquired)
     {
         lock = acquired;
         BSSpinLock_Lock(lock, 0);
@@ -1961,20 +1961,20 @@ struct LockScope
     }
 };
 
-struct ScriptState
+struct GameVM
 {
     uint8_t stateHeader[0x604];
-    SpinLock stateLock;
-    uint32_t pendingCount;
-    uint32_t completedCount;
-    uint32_t state;
+    BSSpinLock kVMTimeLock;
+    uint32_t uiCurrentTime;
+    uint32_t uiCurrentMenuModeTime;
+    uint32_t uiCurrentGameTime;
 };
 
-uint32_t GameVM_GetCurrentVMGameTime(ScriptState* script)
+uint32_t GameVM_GetCurrentVMGameTime(GameVM* script)
 {
     LockScope scope;
-    scope.Enter(&script->stateLock);
-    const uint32_t state = script->state;
+    scope.Enter(&script->kVMTimeLock);
+    const uint32_t state = script->uiCurrentGameTime;
     scope.Leave();
     return state;
 }
@@ -1982,23 +1982,23 @@ uint32_t GameVM_GetCurrentVMGameTime(ScriptState* script)
 
 // @f4 0x141374fb0
 namespace ns_GameVM_SendEventToObjectAndRelated {
-struct Object;
+struct GameVM;
 struct Arg5;
-class Type2_0;
-class Type3_b0;
+class IStackCallbackFunctor;
+class IVirtualMachine;
 
-struct Object
+struct GameVM
 {
 	char pad00[0xb0];
-	Type3_b0* pb0;
+	IVirtualMachine* pImpl;
 };
 
 struct Arg5
 {
-	Type2_0* p0;
+	IStackCallbackFunctor* p0;
 };
 
-class Type2_0
+class IStackCallbackFunctor
 {
 
 public:
@@ -2009,7 +2009,7 @@ public:
 	virtual unsigned __int64 V4();
 };
 
-class Type3_b0
+class IVirtualMachine
 {
 
 public:
@@ -2059,18 +2059,18 @@ public:
 	virtual void V43(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, Arg5*);
 };
 
-unsigned __int64 GameVM_SendEventToRelated(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, Arg5*);
+unsigned __int64 GameVM_SendEventToRelated(GameVM*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, Arg5*);
 
-unsigned __int64 GameVM_SendEventToObjectAndRelated(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, Arg5* apArg5)
+unsigned __int64 GameVM_SendEventToObjectAndRelated(GameVM* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, Arg5* apArg5)
 {
-	Type2_0* v0 = apArg5->p0;
+	IStackCallbackFunctor* v0 = apArg5->p0;
 	if (v0)
 	{
 	v0->V3();
 	}
-	apThis->pb0->V43(auiArg1, auiArg2, auiArg3, auiArg4, apArg5);
+	apThis->pImpl->V43(auiArg1, auiArg2, auiArg3, auiArg4, apArg5);
 	unsigned __int64 sendEventToRelated = GameVM_SendEventToRelated(apThis, auiArg1, auiArg2, auiArg3, auiArg4, apArg5);
-	Type2_0* v1 = apArg5->p0;
+	IStackCallbackFunctor* v1 = apArg5->p0;
 	unsigned __int64 v2;
 	v2 = sendEventToRelated;
 	if (v1)
@@ -3636,7 +3636,7 @@ public:
 };
 
 // Menu listening to several event sources (sinks at 0x18, 0x28, 0x40 and 0x48).
-class ListeningMenu : public MenuBase, public SinkA, public SinkB, public SinkC, public SinkD
+class GameVM : public MenuBase, public SinkA, public SinkB, public SinkC, public SinkD
 {
 };
 
@@ -3664,7 +3664,7 @@ void TESObjectREFR_Events_RegisterForUniqueIDChange(SinkD* sink);
 void BSInputEnableManager_RegisterForLayerDestroyed(void* source, SinkA* sink);
 
 // Calls the eight data sources, then registers the menu's event sinks.
-void GameVM_RegisterForAllGameEvents(ListeningMenu* menu)
+void GameVM_RegisterForAllGameEvents(GameVM* menu)
 {
     GameScript_BasicEventHandler_RegisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_BasicEventHandler);
     GameScript_CombatEventHandler_RegisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_CombatEventHandler);
@@ -3690,7 +3690,7 @@ struct Part48;
 struct Part18;
 
 // The object being torn down; its parts sit at fixed offsets.
-struct Object {
+struct GameVM {
     uint8_t unk00[0x18];
     uint8_t part18[0x10];       // 0x18
     uint8_t part28[0x18];       // 0x28
@@ -3721,7 +3721,7 @@ void TESObjectREFR_Events_UnregisterForResolveNPCTemplatesEvent(void* part);
 void TESObjectREFR_Events_UnregisterForUniqueIDChange(void* part);
 void BSInputEnableManager_UnregisterForLayerDestroyed(void* registry, void* part);
 
-void GameVM_UnregisterForAllGameEvents(Object* object)
+void GameVM_UnregisterForAllGameEvents(GameVM* object)
 {
     GameScript_BasicEventHandler_UnregisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_BasicEventHandler);
     GameScript_CombatEventHandler_UnregisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_CombatEventHandler);
@@ -3975,27 +3975,27 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj_1376ab0 {
+struct GameVM {
     uint8_t unk00[0x8720];
     BSSpinLock lock1;
-    void* a1;
-    void* a2;
+    void* pRenderSafeQueueToReadFrom;
+    void* pRenderSafeQueueToWriteTo;
     BSSpinLock lock2;
-    void* b1;
-    void* b2;
+    void* pPostRenderQueueToReadFrom;
+    void* pPostRenderQueueToWriteTo;
 };
 
-extern "C" uint8_t __fastcall GameVM_SaveDelayFunctorQueue(Obj_1376ab0* self, void* arg2, void* p);
+extern "C" uint8_t __fastcall GameVM_SaveDelayFunctorQueue(GameVM* self, void* arg2, void* p);
 
-uint8_t __fastcall LocalTarget(Obj_1376ab0* self, void* arg2) {
+uint8_t __fastcall LocalTarget(GameVM* self, void* arg2) {
     bool ok1;
     {
         LockGuard guard1(&self->lock1);
-        ok1 = GameVM_SaveDelayFunctorQueue(self, arg2, self->a1) && GameVM_SaveDelayFunctorQueue(self, arg2, self->a2);
+        ok1 = GameVM_SaveDelayFunctorQueue(self, arg2, self->pRenderSafeQueueToReadFrom) && GameVM_SaveDelayFunctorQueue(self, arg2, self->pRenderSafeQueueToWriteTo);
     }
     {
         LockGuard guard2(&self->lock2);
-        return ok1 && GameVM_SaveDelayFunctorQueue(self, arg2, self->b1) && GameVM_SaveDelayFunctorQueue(self, arg2, self->b2);
+        return ok1 && GameVM_SaveDelayFunctorQueue(self, arg2, self->pPostRenderQueueToReadFrom) && GameVM_SaveDelayFunctorQueue(self, arg2, self->pPostRenderQueueToWriteTo);
     }
 }
 }   // namespace ns_GameVM_SaveDelayedFunctors
@@ -4042,7 +4042,7 @@ bool GameVM::LoadDelayedFunctors(const BSStorage& aStorage, unsigned short aLoad
 
 // @f4 0x1413775f0
 namespace ns_GameVM_HandleChanged {
-struct Handler {
+struct HandlePolicy {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -4052,7 +4052,7 @@ struct Handler {
     virtual uint64_t GetCurrent();      // slot 6 (0x30)
 };
 
-struct Listener {
+struct IVirtualMachine {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -4088,11 +4088,11 @@ struct Listener {
     virtual void Changed(uint64_t first, uint64_t second);  // slot 0x20 (0x100)
 };
 
-struct Controller {
+struct GameVM {
     uint8_t unk000[0xb0];
-    Listener* listener;       // 0xB0
+    IVirtualMachine* pImpl;       // 0xB0
     uint8_t unkB8[0x128];
-    Handler handler;          // 0x1E0
+    HandlePolicy kHandlePolicy;          // 0x1E0
     uint8_t unk1E8[0x308];
     uint8_t tracker[0x10];              // 0x4F0
 };
@@ -4106,14 +4106,14 @@ void GameScript_CombatEventHandler_HandleChanged(void* target, uint64_t first, u
 void GameScript_DistanceEventHandler_HandleChanged(void* target, uint64_t first, uint64_t second);
 void GameScript_LOSEventHandler_HandleChanged(void* target, uint64_t first, uint64_t second);
 
-void GameVM_HandleChanged(Controller* controller, uint64_t first, uint64_t second)
+void GameVM_HandleChanged(GameVM* controller, uint64_t first, uint64_t second)
 {
-    if (first == controller->handler.GetCurrent())
+    if (first == controller->kHandlePolicy.GetCurrent())
         return;
-    if (second == controller->handler.GetCurrent())
+    if (second == controller->kHandlePolicy.GetCurrent())
         return;
     GameScript_Profiler_HandleObjectMove(controller->tracker, first, second);
-    controller->listener->Changed(first, second);
+    controller->pImpl->Changed(first, second);
     GameScript_CombatEventHandler_HandleChanged(BSTSingletonSDMBase_pinstanceS_CombatEventHandler, first, second);
     GameScript_DistanceEventHandler_HandleChanged(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, first, second);
     GameScript_LOSEventHandler_HandleChanged(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, first, second);
@@ -4132,9 +4132,9 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" const float real_447a0000;
 
 // The object holding the converted time.  src: reasoned name
-struct Self {
+struct GameVM {
     uint8_t m_pad000[0x614];
-    int32_t m_iField614;   // +0x614
+    int32_t uiCurrentGameTime;   // +0x614
 };
 
 // Stores the current game time in milliseconds.  src: reasoned name
@@ -4143,9 +4143,9 @@ struct Self {
 // `cvttss2si rax, xmm0` and then stores the low dword.  Keeping the
 // multiplication inside the assignment lets cl fold the constant into the
 // `mulss xmm0, [real_447a0000]` memory operand.
-void GameVM_UpdateGameTimeImpl(Self* self)
+void GameVM_UpdateGameTimeImpl(GameVM* self)
 {
-    self->m_iField614 =
+    self->uiCurrentGameTime =
         (int32_t)(int64_t)(Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar) * real_447a0000);
 }
 }   // namespace ns_GameVM_UpdateGameTimeImpl
@@ -4442,35 +4442,35 @@ bool BaseCallbackAdapter::Save(BSStorage& storage) const
 
 // @f4 0x1413781c0
 namespace ns_BaseCallbackAdapter_IncrementWaiting {
-struct SpinLock
+struct BSSpinLock
 {
-    long ownerThread;
-    long depth;
+    long OwningThread;
+    long uiLockCount;
 
     void Release()
     {
-        const long previous = depth;
+        const long previous = uiLockCount;
         const long remaining = previous - 1;
         if (remaining == 0)
         {
-            ownerThread = remaining;
+            OwningThread = remaining;
             _mm_mfence();
-            _InterlockedCompareExchange(&depth, remaining, previous);
+            _InterlockedCompareExchange(&uiLockCount, remaining, previous);
         }
         else
         {
-            _InterlockedDecrement(&depth);
+            _InterlockedDecrement(&uiLockCount);
         }
     }
 };
 
-void BSSpinLock_Lock(SpinLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
 struct ScopedLock
 {
-    SpinLock* lock;
+    BSSpinLock* lock;
 
-    void Acquire(SpinLock* target)
+    void Acquire(BSSpinLock* target)
     {
         lock = target;
         BSSpinLock_Lock(lock, 0);
@@ -4483,17 +4483,17 @@ struct ScopedLock
     }
 };
 
-struct SynchronizedCounter
+struct BaseCallbackAdapter
 {
     void* dispatch;
     void* context;
-    SpinLock lock;
+    BSSpinLock lock;
     uint32_t count;
 
     void BaseCallbackAdapter_IncrementWaiting();
 };
 
-void SynchronizedCounter::BaseCallbackAdapter_IncrementWaiting()
+void BaseCallbackAdapter::BaseCallbackAdapter_IncrementWaiting()
 {
     ScopedLock guard;
     guard.Acquire(&lock);
@@ -4576,32 +4576,32 @@ void PendingResultCounter::ReleasePendingResult()
 // @f4 0x1413782d0
 namespace ns_EventCallbackAdapter_SaveImpl {
 // The part of the target's vtable this function uses.  src: reasoned name
-struct QueryTarget;
+struct IEventCallback;
 
 struct QueryTargetVtable
 {
     void* m_pUnused[0x10 / 8];
-    bool (*m_pQuery)(QueryTarget* aSelf);
+    bool (*m_pQuery)(IEventCallback* aSelf);
 };
 
 // The object whose virtual function answers the query.  src: reasoned name
-struct QueryTarget
+struct IEventCallback
 {
     QueryTargetVtable* m_pVtable;  // +0x00
 };
 
 // The holder of the target.  src: reasoned name
-struct QueryHolder
+struct EventCallbackAdapter
 {
     char pad0[0x30];
-    QueryTarget* m_pTarget;  // +0x30
+    IEventCallback* m_pTarget;  // +0x30
 };
 
 // Asks the held target, or answers false when there is none.
 // src: reasoned name
-bool EventCallbackAdapter_SaveImpl(QueryHolder* self)
+bool EventCallbackAdapter_SaveImpl(EventCallbackAdapter* self)
 {
-    QueryTarget* target = self->m_pTarget;
+    IEventCallback* target = self->m_pTarget;
     if (target != NULL)
         return (target->m_pVtable)->m_pQuery(target);
     return false;
@@ -4610,38 +4610,38 @@ bool EventCallbackAdapter_SaveImpl(QueryHolder* self)
 
 // @f4 0x1413782f0
 namespace ns_EventCallbackAdapter_LoadImpl {
-struct Obj {
+struct EventCallbackAdapter {
     char m_pad_0[0x30];
     char m_arr[1];
 };
 
 extern "C" void REFREventCallbacks_IEventCallback_LoadAndCreate(unsigned __int64, void*);
-void EventCallbackAdapter_LoadImpl(Obj* self, unsigned __int64 a) { REFREventCallbacks_IEventCallback_LoadAndCreate(a, self->m_arr); }
+void EventCallbackAdapter_LoadImpl(EventCallbackAdapter* self, unsigned __int64 a) { REFREventCallbacks_IEventCallback_LoadAndCreate(a, self->m_arr); }
 }   // namespace ns_EventCallbackAdapter_LoadImpl
 
 // @f4 0x141378310
 namespace ns_EventCallbackAdapter_CallImpl {
 // EventCallbackAdapter_CallImpl: calls virtual function 1 of the object held at +0x30.
 // src: reasoned (name unknown)
-class Inner {
+class IEventCallback {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
 };
 
-struct Object {
+struct EventCallbackAdapter {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    Inner* inner;  // 30
+    IEventCallback* inner;  // 30
 
     void EventCallbackAdapter_CallImpl();
 };
 
-void Object::EventCallbackAdapter_CallImpl()
+void EventCallbackAdapter::EventCallbackAdapter_CallImpl()
 {
     inner->Unk01();
 }
@@ -4650,15 +4650,15 @@ void Object::EventCallbackAdapter_CallImpl()
 // @f4 0x141378330
 namespace ns_LatentCallback_SaveImpl {
 // Write buffer of a save stream: capacity, start of the data, write cursor.
-struct SaveBuffer {
+struct StreamBuffer {
     size_t capacity;
     char* start;
     char* cursor;
 };
 
-class SaveStorage {
+class BSStorage {
 public:
-    virtual ~SaveStorage();
+    virtual ~BSStorage();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -4670,9 +4670,9 @@ public:
     // Writes one value, through the buffer when buffering is on.
     template <class T>
     int WriteValue(T value) {
-        if (buffered && buffer) {
+        if (UseStreamBuffer && buffer) {
             if (BSStorage_PrepareStreamBuffer(sizeof(T)) != 0) return 1;
-            SaveBuffer* target = buffer;
+            StreamBuffer* target = buffer;
             *reinterpret_cast<T*>(target->cursor) = value;
             target->cursor += sizeof(T);
             return 0;
@@ -4681,15 +4681,15 @@ public:
     }
 
     uint64_t unk08;
-    SaveBuffer* buffer;
-    bool buffered;
+    StreamBuffer* buffer;
+    bool UseStreamBuffer;
 };
 
 class LatentCallback {
 public:
     virtual ~LatentCallback();
 
-    bool SaveImpl(SaveStorage& storage);
+    bool SaveImpl(BSStorage& storage);
 
     uint8_t unk08[0x30];
     uint32_t unk38;
@@ -4697,7 +4697,7 @@ public:
 };
 
 // Saves the callback's id and its flag.
-bool LatentCallback::SaveImpl(SaveStorage& storage) {
+bool LatentCallback::SaveImpl(BSStorage& storage) {
     if (storage.WriteValue(unk38) != 0 || storage.WriteValue(unk3C != 0) != 0) return false;
     return true;
 }
@@ -4707,7 +4707,7 @@ bool LatentCallback::SaveImpl(SaveStorage& storage) {
 namespace ns_LatentCallback_LoadImpl {
 struct Tag {};
 
-struct RefObject
+struct IVirtualMachine
 {
     virtual void Release(uint32_t flags) = 0;
     long refCount;
@@ -4737,10 +4737,10 @@ struct Global
     void* unk98;
     void* unkA0;
     void* unkA8;
-    RefObject* replacement;
+    IVirtualMachine* replacement;
 };
 
-struct Object
+struct LatentCallback
 {
     void* unk00;
     void* unk08;
@@ -4748,12 +4748,12 @@ struct Object
     void* unk18;
     void* unk20;
     void* unk28;
-    RefObject* ref;
+    IVirtualMachine* ref;
     uint32_t value;
     uint8_t flag;
 };
 
-struct Accessor
+struct BSStorage
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -4764,11 +4764,11 @@ struct Accessor
 
 extern Global* BSTSingletonSDMBase_pinstanceS_GameVM;
 
-bool LatentCallback_LoadImpl(Object* object, Accessor* accessor, Tag)
+bool LatentCallback_LoadImpl(LatentCallback* object, BSStorage* accessor, Tag)
 {
     Global* global = BSTSingletonSDMBase_pinstanceS_GameVM;
-    RefObject* previous = object->ref;
-    RefObject* incoming = global->replacement;
+    IVirtualMachine* previous = object->ref;
+    IVirtualMachine* incoming = global->replacement;
 
     if (incoming != previous)
     {
@@ -5830,26 +5830,26 @@ bool BGSGameVM_lambda_e81fdcc5_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x141379530
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM {
-struct Shared
+struct ObjectTypeInfo
 {
     virtual void* destroy(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
     uint8_t field_10;
 };
 
-struct Node
+struct Object
 {
     void* field_00;
-    Shared* shared;
+    ObjectTypeInfo* pType;
 };
 
 struct Wrapper
 {
-    Node* node;
+    Object* node;
 };
 
-struct Allocator
+struct IObjectHandlePolicy
 {
     virtual void slot_00();
     virtual bool slot_08(uint32_t value, void* item);
@@ -5864,7 +5864,7 @@ struct Allocator
 struct Registry;
 extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner, void* item);
 
-struct Query
+struct IVirtualMachine
 {
     virtual void slot_00();
     virtual void slot_08();
@@ -5923,13 +5923,13 @@ struct Query
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM(Wrapper* wrapper, void* owner, Allocator* allocator, Query* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
 {
-    Shared* shared = 0;
+    ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->shared) {
-        shared = wrapper->node->shared;
-        _InterlockedIncrement(&shared->refCount);
+    if (wrapper->node->pType) {
+        shared = wrapper->node->pType;
+        _InterlockedIncrement(&shared->uiRefCount);
     }
     if (query->slot_60(&shared->field_10, &value)) {
         void* item = allocator->slot_38(0x40, owner);
@@ -5938,7 +5938,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM(Wrapper* wrapper, voi
         }
     }
     if (shared) {
-        if (_InterlockedDecrement(&shared->refCount) == 0) {
+        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
             shared->destroy(1);
         }
     }
@@ -6328,7 +6328,7 @@ struct Sub {
     virtual Sub* Add(uint32_t id, void* item);
 };
 
-struct Mgr {
+struct IVirtualMachine {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
@@ -6351,11 +6351,11 @@ struct Item {
     uint16_t count;
 };
 
-struct Ctx {
-    void* p00;
-    void* p08;
-    Mgr* mgr;
-    void* p18;
+struct EffectEventRelayFunctor {
+    void* sEventName;
+    void* ArgsGenerator;
+    IVirtualMachine* rVM;
+    void* EventFilter;
     char p20[8];
 };
 
@@ -6368,16 +6368,16 @@ struct List {
     Item** end() { return size == 0 ? 0 : data + size; }
 };
 
-int BSTArray_ForEach_EffectEventRelayFunctor(List* list, Ctx* ctx)
+int BSTArray_ForEach_EffectEventRelayFunctor(List* list, EffectEventRelayFunctor* ctx)
 {
     Item** it = list->begin();
     Item** last = list->end();
     for (; it != last; ++it) {
         Item* item = *it;
         if (item && item->count) {
-            Sub* s = ctx->mgr->GetSub();
+            Sub* s = ctx->rVM->GetSub();
             Sub* r = s->Add(0xa3, *it);
-            ctx->mgr->Apply(r, ctx, ctx->p08, ctx->p18, ctx->p20);
+            ctx->rVM->Apply(r, ctx, ctx->ArgsGenerator, ctx->EventFilter, ctx->p20);
         }
     }
     return 1;
@@ -6414,10 +6414,10 @@ struct Node
     Node* next;       // 0x08
 };
 
-struct Query
+struct SaveDelayedFunctorsFunctor
 {
-    bool ok;                    // 0x00
-    void* arg;                  // 0x08
+    bool bSuccess;                    // 0x00
+    void* rkStorage;                  // 0x08
 };
 
 bool GameScript_DelayFunctor_Save(void* data, void* arg) throw();
@@ -6429,10 +6429,10 @@ struct Registry
     char pad0c[0x0c];
     Node* head;       // 0x18
 
-    void BSTCommonLLMessageQueue_ForEach_BSTSmartPointer(Query* q);
+    void BSTCommonLLMessageQueue_ForEach_BSTSmartPointer(SaveDelayedFunctorsFunctor* q);
 };
 
-void Registry::BSTCommonLLMessageQueue_ForEach_BSTSmartPointer(Query* q)
+void Registry::BSTCommonLLMessageQueue_ForEach_BSTSmartPointer(SaveDelayedFunctorsFunctor* q)
 {
     bool acquired;
     do {
@@ -6441,8 +6441,8 @@ void Registry::BSTCommonLLMessageQueue_ForEach_BSTSmartPointer(Query* q)
     _mm_mfence();
     for (Node* node = head; node; node = node->next)
     {
-        q->ok = q->ok && GameScript_DelayFunctor_Save(node->data, q->arg);
-        if (!q->ok)
+        q->bSuccess = q->bSuccess && GameScript_DelayFunctor_Save(node->data, q->rkStorage);
+        if (!q->bSuccess)
             break;
     }
     _mm_mfence();
@@ -6460,7 +6460,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -6474,7 +6474,7 @@ struct Source {
 void BSTArray_ForEach_EffectEventRelayFunctor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_EffectEventRelayFunctor(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_EffectEventRelayFunctor(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -6486,39 +6486,39 @@ void MagicTarget_ForEachActiveEffect_EffectEventRelayFunctor(Source* source, Arg
 
 // @f4 0x14137a050
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a {
-struct GridEntry
+struct TESObjectCELL
 {
     void* vtable_00;
-    void* field_08;
+    void* SourceFiles;
     void* field_10;
     void* field_18;
     void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
+    void* strFullName;
+    void* GrassCreateLock;
+    void* GrassTaskLock;
     unsigned int field_40;
-    unsigned char kind_44;
+    unsigned char cCellState;
 };
 
-struct Grid
+struct GridCellArray
 {
     void* field_00;
     void* field_08;
-    unsigned int size_10;
+    unsigned int iDimension;
 };
 
-GridEntry** GridCellArray_Get(Grid* grid, unsigned int x, unsigned int y);
-int TESObjectCELL_ForEachReference_lambda_d9281a0a(GridEntry* entry, void* target);
+TESObjectCELL** GridCellArray_Get(GridCellArray* grid, unsigned int x, unsigned int y);
+int TESObjectCELL_ForEachReference_lambda_d9281a0a(TESObjectCELL* entry, void* target);
 
-int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(Grid* grid, void** target, GridEntry* only)
+int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(GridCellArray* grid, void** target, TESObjectCELL* only)
 {
     int ok = 1;
-    for (unsigned int x = 0; x < grid->size_10 && ok == 1; ++x)
+    for (unsigned int x = 0; x < grid->iDimension && ok == 1; ++x)
     {
-        for (unsigned int y = 0; y < grid->size_10 && ok == 1; ++y)
+        for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
         {
-            GridEntry* entry = *GridCellArray_Get(grid, x, y);
-            if (entry && entry->kind_44 == 8)
+            TESObjectCELL* entry = *GridCellArray_Get(grid, x, y);
+            if (entry && entry->cCellState == 8)
             {
                 if (only)
                 {
@@ -6607,23 +6607,23 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-struct LocalTES {
+struct TES {
     char pad[0x18];
-    void* pGridCells;
+    void* pGridCellA;
 };
 
 extern "C" void* tes_2;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(void* apGrid, ForEachReferenceFunc& arFunc);
-extern "C" TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);
+extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_d9281a0a(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_d9281a0a(LocalTES* self, ForEachReferenceFunc& arFunc) {
+int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_d9281a0a(TES* self, ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_d9281a0a(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(self->pGridCells, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(self->pGridCellA, arFunc);
         if (iResult == 1) {
             TESObjectCELL* pSky = TES_GetSkyCell(self);
             if (pSky && pSky->cCellState == 8)
@@ -7170,8 +7170,8 @@ void BSTScatterTableBase_KillTable_QuestStageFragments(void* object, void* table
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
-struct SharedBlock {
-    long refCount;
+struct QuestFragments {
+    long uiRefCount;
     long field_04;
     void* field_08;
     char payload;
@@ -7179,11 +7179,11 @@ struct SharedBlock {
 
 struct Entry {
     void* field_00;
-    SharedBlock* shared;
+    QuestFragments* shared;
     void* active;
 };
 
-typedef void (*EntryCallback)(Entry* entry, SharedBlock** shared);
+typedef void (*EntryCallback)(Entry* entry, QuestFragments** shared);
 
 struct EntryTable {
     uint32_t field_00;
@@ -7211,10 +7211,10 @@ void BSTScatterTableBase_KillTable_QuestFragments(EntryTable* table, EntryCallba
                 --remaining;
                 if (entry->active) {
                     callback(entry, &entry->shared);
-                    SharedBlock* shared = entry->shared;
+                    QuestFragments* shared = entry->shared;
                     entry->active = 0;
                     if (shared) {
-                        if (_InterlockedDecrement(&shared->refCount) == 0) {
+                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
                             BSTScatterTableBase_KillTable_QuestStageFragments(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
                             HeapFree(shared);
                         }
@@ -8293,7 +8293,7 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* self);
 extern "C" uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
-struct Cls {
+struct ErrorLogger {
     uint8_t unk00[0x10];
 };
 
@@ -8303,7 +8303,7 @@ struct Msg {
     uint8_t unk10[0x10];
 };
 
-extern "C" void BSScript_ErrorLogger_PostError_char(Cls* self, void** src, uint32_t flags)
+extern "C" void BSScript_ErrorLogger_PostError_char(ErrorLogger* self, void** src, uint32_t flags)
 {
     void* rbx = *src;
     Msg msg;
@@ -9143,14 +9143,14 @@ extern const unsigned char BaseCallbackAdapter_vftable[];
 extern const unsigned char EventCallbackAdapter_vftable[];
 
 // Intrusively reference-counted callback held by the adapter.  src: PDB 1.10.155
-struct EventCallback {
+struct IEventCallback {
     const void* vftable;
     volatile long refCount;
 };
 
 // Smart pointer that keeps the callback alive.  src: PDB 1.10.155
 struct CallbackSmartPointer {
-    EventCallback* ptr;
+    IEventCallback* ptr;
 };
 
 // Base of the callback adapters: a ref count, a spin lock, and the return value.  src: PDB 1.10.155
@@ -9299,7 +9299,7 @@ void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString& other);
 
 extern const void* EventRelayFunctor_vftable[];
 
-struct RefCountedTarget
+struct IStackCallbackFunctor
 {
     const void* const* vtable;
     long refCount;
@@ -9307,7 +9307,7 @@ struct RefCountedTarget
 
 struct TargetPointer
 {
-    RefCountedTarget* object;
+    IStackCallbackFunctor* object;
 };
 
 // Alias functor that relays a named event; holds the event name, four context values and a
@@ -9559,21 +9559,21 @@ DispatchObject* BSScript_IStackCallbackSaveInterface_ctor(DispatchObject* self)
 
 // @f4 0x14137da50
 namespace ns_BSScript_IStore_ctor {
-struct Object
+struct IStore
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int uiRefCount;
 	char pad0c[0x4];
-	unsigned __int64 u10;
-	unsigned char u18;
+	unsigned __int64 upStreamBuffer;
+	unsigned char UseStreamBuffer;
 };
 extern void* BSScript_IStore_vftable[];
 
-Object* BSScript_IStore_ctor(Object* apThis)
+IStore* BSScript_IStore_ctor(IStore* apThis)
 {
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->uiRefCount = 0;
+	apThis->upStreamBuffer = 0;
+	apThis->UseStreamBuffer = 0;
 	apThis->pVtable = BSScript_IStore_vftable;
 	return apThis;
 }
@@ -9610,11 +9610,11 @@ extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_BGSGameVM(TargetStruct* se
 
 // @f4 0x14137daa0
 namespace ns_LatentCallback_ctor_BSTSmartPointer_BSScript {
-struct Object;
+struct LatentCallback;
 struct Object2;
-struct Object3;
+struct IVirtualMachine;
 
-struct Object
+struct LatentCallback
 {
     void* volatile m0; // +0x0
     volatile uint32_t m8; // +0x8
@@ -9637,10 +9637,10 @@ struct Object
 
 struct Object2
 {
-    Object3* __restrict m0; // +0x0
+    IVirtualMachine* __restrict m0; // +0x0
 };
 
-struct Object3
+struct IVirtualMachine
 {
     uint8_t pad0[0x8];
     uint32_t m8; // +0x8
@@ -9649,7 +9649,7 @@ struct Object3
 extern unsigned char BaseCallbackAdapter_vftable[];
 extern unsigned char LatentCallback_vftable[];
 
-Object* LatentCallback_ctor(Object* apArg1, Object2* apArg2, uint32_t apArg3)
+LatentCallback* LatentCallback_ctor(LatentCallback* apArg1, Object2* apArg2, uint32_t apArg3)
 {
     apArg1->m8 = 0;
     apArg1->m0 = BaseCallbackAdapter_vftable;
@@ -9855,20 +9855,20 @@ public:
 
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
-struct TypeInfo {
+struct SCRIPT_LOCAL {
     union {
         uint64_t raw;
-        uint32_t type;
+        uint32_t uiID;
     };
 
-    TypeInfo() {
+    SCRIPT_LOCAL() {
         raw = 0;
-        type = 0;
+        uiID = 0;
     }
 };
 
 struct ScriptVariable {
-    TypeInfo varType;
+    SCRIPT_LOCAL varType;
     uint64_t value;
 
     ScriptVariable() : varType(), value(0) {}
@@ -10705,18 +10705,18 @@ void BSTScatterTableBase_dtor_uint64_uint(Collection* object)
 // @f4 0x14137ebd0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -10730,18 +10730,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_dtor()
 // @f4 0x14137ebf0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -10755,18 +10755,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_dtor()
 // @f4 0x14137ec10
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -10780,18 +10780,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_dtor()
 // @f4 0x14137ec30
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -10805,18 +10805,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_dtor()
 // @f4 0x14137ec50
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -10830,18 +10830,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_dtor()
 // @f4 0x14137ec70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -10855,18 +10855,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_dtor()
 // @f4 0x14137ec90
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -10880,18 +10880,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_dtor()
 // @f4 0x14137ecb0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -10905,18 +10905,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_dtor()
 // @f4 0x14137ecd0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -10953,24 +10953,24 @@ void std_unique_ptr_dtor_ReadableStringTable(void* apArg1)
 namespace ns_BaseCallbackAdapter_dtor {
 // BaseCallbackAdapter_dtor: runs BSScript_Variable_Cleanup on its part at +0x20, then BSScript_IStackCallbackFunctor_dtor on itself.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
+struct Variable {
+    uint64_t VarType;  // 00
 
     void BSScript_Variable_Cleanup();
 };
 
-struct Object {
+struct BaseCallbackAdapter {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t DataLock;  // 10
     uint64_t unk18;  // 18
-    Inner part;  // 20
+    Variable part;  // 20
 
     void BSScript_IStackCallbackFunctor_dtor();
     void BaseCallbackAdapter_dtor();
 };
 
-void Object::BaseCallbackAdapter_dtor()
+void BaseCallbackAdapter::BaseCallbackAdapter_dtor()
 {
     part.BSScript_Variable_Cleanup();
     BSScript_IStackCallbackFunctor_dtor();
@@ -10987,21 +10987,21 @@ extern "C" uint8_t BSScript_ILoader_vftable[];
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" int MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct CompiledScriptLoader {
     void* vtable;
     uint8_t unk08[8];
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    void* pScriptStore;
+    void* StringTable_spScrapPages;
+    void* StringTable_spEntries;
 };
 
-extern "C" void BSScript_CompiledScriptLoader_dtor(Cls* self)
+extern "C" void BSScript_CompiledScriptLoader_dtor(CompiledScriptLoader* self)
 {
-    void* p20 = self->unk20;
+    void* p20 = self->StringTable_spEntries;
     if (p20 != nullptr) {
-        std_default_delete_operator_call_BSScrapArray(&self->unk20, p20);
+        std_default_delete_operator_call_BSScrapArray(&self->StringTable_spEntries, p20);
     }
-    void* p18 = self->unk18;
+    void* p18 = self->StringTable_spScrapPages;
     if (p18 != nullptr) {
         BSTObjectArena_dtor_ReadableStringTable(p18);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -11009,7 +11009,7 @@ extern "C" void BSScript_CompiledScriptLoader_dtor(Cls* self)
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p18, false);
     }
-    void* p10 = self->unk10;
+    void* p10 = self->pScriptStore;
     if (p10 != nullptr) {
         RefCounted* rc = static_cast<RefCounted*>(p10);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
@@ -11024,19 +11024,19 @@ extern "C" void BSScript_CompiledScriptLoader_dtor(Cls* self)
 // @f4 0x14137ee70
 namespace ns_EffectEventRelayFunctor_dtor {
 // An object holding a counted pointer at +0x20.  src: reasoned name
-struct Holder {
+struct EffectEventRelayFunctor {
     char unknown000[0x20];
-    RefObject* object;
+    RefObject* pCallback;
 
     void EffectEventRelayFunctor_dtor();
 };
 
-void BSFixedString_dtor(Holder* holder);
+void BSFixedString_dtor(EffectEventRelayFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::EffectEventRelayFunctor_dtor()
+void EffectEventRelayFunctor::EffectEventRelayFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pCallback) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -11070,12 +11070,12 @@ namespace ns_EventRelayFunctor_dtor {
 // Destructor body of a TESObjectREFRDef alias functor: releases the counted reference at +0x30, releases the string
 // at +0x08, then the base TESObjectREFRDef::IAliasFunctor destructor resets the vtable.  src: RTTI (base vtable)
 
-class RefCounted
+class IStackCallbackFunctor
 {
 public:
 	virtual void DeleteThis(uint32_t a_flags);
 
-	long refCount;  // 08
+	long uiRefCount;  // 08
 };
 
 struct BSFixedString
@@ -11094,23 +11094,23 @@ namespace TESObjectREFRDef
 	};
 }
 
-class AliasFunctor : public TESObjectREFRDef::IAliasFunctor
+class EventRelayFunctor : public TESObjectREFRDef::IAliasFunctor
 {
 public:
 	void EventRelayFunctor_dtor();
 
 	BSFixedString name;   // 08
-	uint64_t unk10;       // 10
-	uint64_t unk18;       // 18
-	uint64_t unk20;       // 20
-	uint64_t unk28;       // 28
-	RefCounted* object;   // 30
+	uint64_t ArgsGenerator;       // 10
+	uint64_t pSender;       // 18
+	uint64_t rVM;       // 20
+	uint64_t EventFilter;       // 28
+	IStackCallbackFunctor* pCallback;   // 30
 };
 
-void AliasFunctor::EventRelayFunctor_dtor()
+void EventRelayFunctor::EventRelayFunctor_dtor()
 {
-	RefCounted* held = object;
-	if (held && _InterlockedDecrement(&held->refCount) == 0)
+	IStackCallbackFunctor* held = pCallback;
+	if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
 		held->DeleteThis(1);
 	name.BSFixedString_dtor();
 	this->TESObjectREFRDef::IAliasFunctor::~IAliasFunctor();
@@ -11164,7 +11164,7 @@ struct Member80
 	char data[0x8];
 };
 
-struct Object
+struct HandlePolicy
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -11178,7 +11178,7 @@ void BSTScatterTableBase_dtor_uint64_bool(void* apThis);
 void BSTScatterTableBase_dtor_uint64_uint(void* apThis);
 extern void* BSScript_IObjectHandlePolicy_vftable[];
 
-void GameScript_HandlePolicy_dtor(Object* apThis)
+void GameScript_HandlePolicy_dtor(HandlePolicy* apThis)
 {
 	apThis->pVtable = GameScript_HandlePolicy_vftable;
 	BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(&apThis->k80);
@@ -11305,18 +11305,18 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* unk00;
-    void* unk08;
+struct ReadableStringTable {
+    void* spScrapPages;
+    void* spEntries;
 };
 
-extern "C" void BSScript_Internal_ReadableStringTable_dtor(Cls* self)
+extern "C" void BSScript_Internal_ReadableStringTable_dtor(ReadableStringTable* self)
 {
-    void* rdx = self->unk08;
+    void* rdx = self->spEntries;
     if (rdx != nullptr) {
-        std_default_delete_operator_call_BSScrapArray(&self->unk08, rdx);
+        std_default_delete_operator_call_BSScrapArray(&self->spEntries, rdx);
     }
-    void* rbx = self->unk00;
+    void* rbx = self->spScrapPages;
     if (rbx != nullptr) {
         BSTObjectArena_dtor_ReadableStringTable(rbx);
         if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -12688,7 +12688,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct ObjectState
+struct BSFixedString
 {
     void BSFixedString_dtor();
 };
@@ -12697,7 +12697,7 @@ struct ObjectWithState
 {
     void* dispatchTable;
     void* owner;
-    ObjectState state;
+    BSFixedString state;
 
     void BSScript_ICachedErrorMessage_dtor();
 };
@@ -13037,22 +13037,22 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member20
+struct Variable
 {
 	char data[0x8];
 };
 
-struct Object
+struct BaseCallbackAdapter
 {
 	char pad00[0x20];
-	Member20 k20;
+	Variable ValueToReturn;
 };
 void BSScript_Variable_Cleanup(void* apThis);
-void BSScript_IStackCallbackFunctor_dtor(Object* apThis);
+void BSScript_IStackCallbackFunctor_dtor(BaseCallbackAdapter* apThis);
 
-Object* BaseCallbackAdapter_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BaseCallbackAdapter* BaseCallbackAdapter_scalar_deleting_dtor(BaseCallbackAdapter* apThis, unsigned int auiFlags)
 {
-	BSScript_Variable_Cleanup(&apThis->k20);
+	BSScript_Variable_Cleanup(&apThis->ValueToReturn);
 	BSScript_IStackCallbackFunctor_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -13066,21 +13066,21 @@ Object* BaseCallbackAdapter_scalar_deleting_dtor(Object* apThis, unsigned int au
 
 // @f4 0x1413806f0
 namespace ns_EventCallbackAdapter_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct EventCallbackAdapter;
+struct IEventCallback;
 
-struct Object
+struct EventCallbackAdapter
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
     uint8_t pad21[0xf];
-    Object2* m30; // +0x30
+    IEventCallback* spCallback; // +0x30
 };
 
-struct Object2
+struct IEventCallback
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -13091,12 +13091,12 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSScript_Variable_Cleanup(void*);
 void* BSScript_IStackCallbackFunctor_dtor(void*);
 
-void* EventCallbackAdapter_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* EventCallbackAdapter_scalar_deleting_dtor(EventCallbackAdapter* apArg1, int apArg2)
 {
-    if (apArg1->m30 != 0)
+    if (apArg1->spCallback != 0)
     {
-        Object2* value = apArg1->m30;
-        if (_InterlockedDecrement((long*)&apArg1->m30->m8) == 0)
+        IEventCallback* value = apArg1->spCallback;
+        if (_InterlockedDecrement((long*)&apArg1->spCallback->uiRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -13117,21 +13117,21 @@ void* EventCallbackAdapter_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141380770
 namespace ns_EventRelayFunctor_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct EventRelayFunctor;
+struct IStackCallbackFunctor;
 
-struct Object
+struct EventRelayFunctor
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x27];
-    Object2* m30; // +0x30
+    IStackCallbackFunctor* pCallback; // +0x30
 };
 
-struct Object2
+struct IStackCallbackFunctor
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -13142,12 +13142,12 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-void* EventRelayFunctor_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* EventRelayFunctor_scalar_deleting_dtor(EventRelayFunctor* apArg1, int apArg2)
 {
-    if (apArg1->m30 != 0)
+    if (apArg1->pCallback != 0)
     {
-        Object2* value = apArg1->m30;
-        if (_InterlockedDecrement((long*)&apArg1->m30->m8) == 0)
+        IStackCallbackFunctor* value = apArg1->pCallback;
+        if (_InterlockedDecrement((long*)&apArg1->pCallback->uiRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -13240,7 +13240,7 @@ struct Member80
 	char data[0x8];
 };
 
-struct Object
+struct HandlePolicy
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -13254,7 +13254,7 @@ void BSTScatterTableBase_dtor_uint64_bool(void* apThis);
 void BSTScatterTableBase_dtor_uint64_uint(void* apThis);
 extern void* BSScript_IObjectHandlePolicy_vftable[];
 
-Object* GameScript_HandlePolicy_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+HandlePolicy* GameScript_HandlePolicy_scalar_deleting_dtor(HandlePolicy* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = GameScript_HandlePolicy_vftable;
 	BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(&apThis->k80);
@@ -13446,21 +13446,21 @@ void* BSScript_IStackCallbackSaveInterface_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x141380ba0
 namespace ns_LatentCallback_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct LatentCallback;
+struct IVirtualMachine;
 
-struct Object
+struct LatentCallback
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
     uint8_t pad21[0xf];
-    Object2* m30; // +0x30
+    IVirtualMachine* spVM; // +0x30
 };
 
-struct Object2
+struct IVirtualMachine
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -13471,12 +13471,12 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSScript_Variable_Cleanup(void*);
 void* BSScript_IStackCallbackFunctor_dtor(void*);
 
-void* LatentCallback_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* LatentCallback_scalar_deleting_dtor(LatentCallback* apArg1, int apArg2)
 {
-    if (apArg1->m30 != 0)
+    if (apArg1->spVM != 0)
     {
-        Object2* value = apArg1->m30;
-        if (_InterlockedDecrement((long*)&apArg1->m30->m8) == 0)
+        IVirtualMachine* value = apArg1->spVM;
+        if (_InterlockedDecrement((long*)&apArg1->spVM->uiRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -13552,7 +13552,7 @@ struct Member18
 	char data[0x8];
 };
 
-struct Object
+struct ScriptFoundCallback
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -13562,7 +13562,7 @@ extern void* ScriptFoundCallback_vftable[];
 void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void* apThis);
 extern void* BSResource_ArchiveFoundStreamCB_vftable[];
 
-Object* ScriptFoundCallback_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+ScriptFoundCallback* ScriptFoundCallback_scalar_deleting_dtor(ScriptFoundCallback* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = ScriptFoundCallback_vftable;
 	BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(&apThis->k18);
@@ -13792,7 +13792,7 @@ struct BSAutoLock
 };
 
 // Stand-in for the anonymous-namespace BaseCallbackAdapter (src: RTTI).
-class LocalBaseCallbackAdapter
+class BaseCallbackAdapter
 {
 public:
     void BaseCallbackAdapter_CallQueued();
@@ -13800,14 +13800,14 @@ public:
     void* vtable;           // 0x00
     char pad08[0x10 - 0x8];
     BSSpinLock lock;        // 0x10
-    uint32_t count;         // 0x18
+    uint32_t WaitingCalls;         // 0x18
 };
 
 // Virtual slot 1: increments the count under the lock.
-void LocalBaseCallbackAdapter::BaseCallbackAdapter_CallQueued()
+void BaseCallbackAdapter::BaseCallbackAdapter_CallQueued()
 {
     BSAutoLock guard(&lock);
-    ++count;
+    ++WaitingCalls;
 }
 }   // namespace ns_BaseCallbackAdapter_CallQueued
 
@@ -14663,29 +14663,29 @@ int LatentCallback_GetCallbackType()
 
 // @f4 0x141381c80
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_GetCurrentMemorySize {
-struct UnknownRecord
+struct SimpleAllocMemoryPagePolicy
 {
     int unk00;
     int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
+    int uiMinPageSizeC;
+    int uiMaxPageSizeC;
+    int uiMaxAllocatedMemoryC;
+    int MaxStackDepthC;
     int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
+    int kDataLock_OwningThread;
+    int kDataLock_uiLockCount;
+    int uiCurrentMemorySize;
 };
-int BSScript_SimpleAllocMemoryPagePolicy_GetCurrentMemorySize(const UnknownRecord* record)
+int BSScript_SimpleAllocMemoryPagePolicy_GetCurrentMemorySize(const SimpleAllocMemoryPagePolicy* record)
 {
-    return record->unk24;
+    return record->uiCurrentMemorySize;
 }
 }   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_GetCurrentMemorySize
 
 // @f4 0x141381c90
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_GetErrorMsg {
-struct Object2 {
-    const char* data;
+struct BSFixedString {
+    const char* pData;
 };
 
 struct WordHolder {
@@ -14699,7 +14699,7 @@ struct Source {
 struct Object {
     uint64_t unk00;
     Source* source;
-    Object2 name;
+    BSFixedString name;
 };
 
 struct FormatState {
@@ -14709,7 +14709,7 @@ struct FormatState {
 };
 
 extern "C" int BSFixedString_QEmptyString_local_static_guard;
-extern "C" Object2 BSFixedString_QEmptyString_empty;
+extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" const char str_empty;
 extern "C" const char str_GameVM_save_file_version_number_is_too_n;
 extern "C" char atexit_BSFixedString_QEmptyString_empty;
@@ -14718,7 +14718,7 @@ void BSFixedString_ctor_char(void* obj, const char* text);
 void BSFixedString_operator_shl(void* obj, const char* text);
 void atexit_atonexit(void* target);
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatState* state, const char* format, int arg1, int arg2);
-int BSFixedString_operator_assign(void* target, Object2* name);
+int BSFixedString_operator_assign(void* target, BSFixedString* name);
 
 int BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_GetErrorMsg(Object* object, void* target)
 {
@@ -14728,7 +14728,7 @@ int BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_GetErrorMsg(Object*
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
-    if (object->name.data == BSFixedString_QEmptyString_empty.data) {
+    if (object->name.pData == BSFixedString_QEmptyString_empty.pData) {
         FormatState state;
         state.formatted = 0;
         state.unk404 = 0;
@@ -14851,9 +14851,9 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_GetErrorMsg(Messa
 
 // @f4 0x141381f70
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_GetErrorMsg {
-struct FixedString
+struct BSFixedString
 {
-    const void* entry;
+    const void* pData;
 };
 
 struct ErrorSource;
@@ -14861,21 +14861,21 @@ struct CachedErrorMessage
 {
     const void* dispatch;
     ErrorSource* source;
-    FixedString message;
+    BSFixedString message;
 
-    void BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_GetErrorMsg(FixedString& output);
+    void BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_GetErrorMsg(BSFixedString& output);
 };
 
-extern FixedString BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*cleanup)());
-void BSFixedString_ctor_char(FixedString* string, const char* text);
-void BSFixedString_operator_assign(FixedString* string, const FixedString* source);
-void BGSGameVM_lambda_70e12aa8_operator_call(ErrorSource* source, FixedString* message);
+void BSFixedString_ctor_char(BSFixedString* string, const char* text);
+void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* source);
+void BGSGameVM_lambda_70e12aa8_operator_call(ErrorSource* source, BSFixedString* message);
 
-inline const FixedString& EmptyString()
+inline const BSFixedString& EmptyString()
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -14886,9 +14886,9 @@ inline const FixedString& EmptyString()
     return BSFixedString_QEmptyString_empty;
 }
 
-void CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_GetErrorMsg(FixedString& output)
+void CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_GetErrorMsg(BSFixedString& output)
 {
-    if (message.entry == EmptyString().entry)
+    if (message.pData == EmptyString().pData)
         BGSGameVM_lambda_70e12aa8_operator_call(source, &message);
     BSFixedString_operator_assign(&output, &message);
 }
@@ -15054,19 +15054,19 @@ BSFixedStringBSScript_ErrorLoggerEntry* BSFixedStringBSScript_ErrorLoggerEntryKe
 
 // @f4 0x141382250
 namespace ns_GameScript_HandlePolicy_GetPersistCount {
-struct SpinLock
+struct BSSpinLock
 {
-    uint32_t owner;
+    uint32_t OwningThread;
     volatile long depth;
 };
 
-void BSSpinLock_Lock(SpinLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
 struct SpinLockScope
 {
-    SpinLock* lock;
+    BSSpinLock* lock;
 
-    void Enter(SpinLock* acquiredLock)
+    void Enter(BSSpinLock* acquiredLock)
     {
         lock = acquiredLock;
         BSSpinLock_Lock(lock, 0);
@@ -15080,7 +15080,7 @@ struct SpinLockScope
             const long remaining = depth - 1;
             if (remaining == 0)
             {
-                lock->owner = 0;
+                lock->OwningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange(&lock->depth, remaining, depth);
             }
@@ -15092,21 +15092,21 @@ struct SpinLockScope
     }
 };
 
-struct LockedTable
+struct HandlePolicy
 {
     void* vtable;
-    SpinLock lock;
+    BSSpinLock kPersistLock;
     void* allocator;
     uint32_t growth;
-    uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t kPersistRefCount_uiSize;
+    uint32_t kPersistRefCount_uiFree;
 };
 
-uint32_t GameScript_HandlePolicy_GetPersistCount(LockedTable* table)
+uint32_t GameScript_HandlePolicy_GetPersistCount(HandlePolicy* table)
 {
     SpinLockScope scope;
-    scope.Enter(&table->lock);
-    const uint32_t used = table->capacity - table->freeCount;
+    scope.Enter(&table->kPersistLock);
+    const uint32_t used = table->kPersistRefCount_uiSize - table->kPersistRefCount_uiFree;
     scope.Leave();
     return used;
 }
@@ -15116,21 +15116,21 @@ uint32_t GameScript_HandlePolicy_GetPersistCount(LockedTable* table)
 namespace ns_EventCallbackAdapter_HasCallback {
 // EventCallbackAdapter_HasCallback: whether the pointer at +0x30 is set.
 // src: reasoned (name unknown)
-struct Object {
+struct EventCallbackAdapter {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t DataLock;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    void*    value;  // 30
+    uint64_t ValueToReturn_VarType;  // 20
+    uint64_t ValueToReturn_uiValue;  // 28
+    void*    spCallback;  // 30
 
     bool EventCallbackAdapter_HasCallback();
 };
 
-bool Object::EventCallbackAdapter_HasCallback()
+bool EventCallbackAdapter::EventCallbackAdapter_HasCallback()
 {
-    return value != 0;
+    return spCallback != 0;
 }
 }   // namespace ns_EventCallbackAdapter_HasCallback
 
@@ -15182,19 +15182,19 @@ unsigned int BSTScatterTableKernel_HashToIndex_ErrorLogger(unsigned int* ring, u
 
 // @f4 0x141382320
 namespace ns_BSScript_SimpleAllocMemoryPagePolicy_IgnoreUpperMemoryLimit {
-struct UnknownRecord
+struct SimpleAllocMemoryPagePolicy
 {
     int unk00;
     int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    unsigned char unk18;
+    int uiMinPageSizeC;
+    int uiMaxPageSizeC;
+    int uiMaxAllocatedMemoryC;
+    int MaxStackDepthC;
+    unsigned char bIgnoreMemoryLimit;
 };
-void BSScript_SimpleAllocMemoryPagePolicy_IgnoreUpperMemoryLimit(UnknownRecord* record, unsigned char value)
+void BSScript_SimpleAllocMemoryPagePolicy_IgnoreUpperMemoryLimit(SimpleAllocMemoryPagePolicy* record, unsigned char value)
 {
-    record->unk18 = value;
+    record->bIgnoreMemoryLimit = value;
 }
 }   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_IgnoreUpperMemoryLimit
 

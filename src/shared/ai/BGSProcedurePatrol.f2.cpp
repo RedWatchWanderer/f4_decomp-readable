@@ -264,14 +264,14 @@ protected:
   friend class BGSProcedurePatrol;
   float GetPatrolPointRadius() const throw();
 };
-struct BGSProcessContextData {
-  Actor *pActor;
+struct BGSProcessParams {
+  Actor *rProcessingActor;
   char packageData[0x10];
-  void *packageContext;
+  void *rActorPackage;
 };
 class BGSProcessContext {
 public:
-  BGSProcessContextData *pData;
+  BGSProcessParams *pData;
   BGSProcedurePatrolExecState *pExecState;
   void SetNodeFailed() throw();
 };
@@ -298,8 +298,8 @@ void BGSProcedurePatrol::StartTravelToRef(BGSProcessContext &arContext,
   bool wasPathThrough = state.bPathThroughReference;
   state.bPathThroughReference = false;
   if (state.pIdleMarkerState) {
-    CleanupContext cleanUpContext = {arContext.pData->pActor,
-                                     arContext.pData->packageContext};
+    CleanupContext cleanUpContext = {arContext.pData->rProcessingActor,
+                                     arContext.pData->rActorPackage};
     state.pIdleMarkerState->CleanUp(cleanUpContext);
     IProcedureTreeExecState *old = state.pIdleMarkerState;
     if (old) {
@@ -310,7 +310,7 @@ void BGSProcedurePatrol::StartTravelToRef(BGSProcessContext &arContext,
     }
     state.pIdleMarkerState = 0;
   }
-  Actor &actor = *arContext.pData->pActor;
+  Actor &actor = *arContext.pData->rProcessingActor;
   if (BGSProcedureBase_MountOrDismountHorse(arContext, abRideHorse))
     return;
   if (actor.movement.IsFlying() && !actor.movement.IsCruising())
@@ -634,12 +634,12 @@ public:
   char childProcedures[0x48 - 0x18];
   BSTSmartPointer<PathingRequest> spPathRequest;
 };
-struct BGSProcessContextData {
-  Actor *pActor;
+struct BGSProcessParams {
+  Actor *rProcessingActor;
 };
 class BGSProcessContext {
 public:
-  BGSProcessContextData *pData;
+  BGSProcessParams *pData;
   BGSProcedurePatrolExecState *pExecState;
   void SetNodeFailed() throw();
 };
@@ -671,7 +671,7 @@ extern const float BSPathingRequest_fDefaultActorRadiusC;
 // src: PC_PDB_2019 0x1406ef2c0
 void BGSProcedurePatrol::StartTravelToRefLow(BGSProcessContext &arContext,
                                              bool abRideHorse) const throw() {
-  Actor *actor = arContext.pData->pActor;
+  Actor *actor = arContext.pData->rProcessingActor;
   BGSProcedurePatrolExecState *state = arContext.pExecState;
   AIProcess *process = actor->pCurrentProcess;
   if (!process)
@@ -854,12 +854,12 @@ protected:
   friend class BGSProcedurePatrol;
   float GetPatrolPointRadius() const throw();
 };
-struct BGSProcessContextData {
-  Actor *pActor;
+struct BGSProcessParams {
+  Actor *rProcessingActor;
 };
 class BGSProcessContext {
 public:
-  BGSProcessContextData *pData;
+  BGSProcessParams *pData;
   BGSProcedurePatrolExecState *pExecState;
   void SetNodeFailed() throw();
   void AtReference() {
@@ -935,7 +935,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(BGSProcessContext &arContext,
                                                 bool abRideHorse,
                                                 float afTimeRemaining) const
     throw() {
-  Actor *actor = arContext.pData->pActor;
+  Actor *actor = arContext.pData->rProcessingActor;
   BGSProcedurePatrolExecState *state = arContext.pExecState;
   AIProcess *process = actor->pCurrentProcess;
   if (!process)
@@ -1257,7 +1257,7 @@ struct HandleRefObject
     volatile long count;              // 0x08
 };
 
-class BaseObject
+class TESBoundObject
 {
 public:
     virtual void Slot0();
@@ -1292,7 +1292,7 @@ public:
     virtual void s29();
     virtual bool Check();
     char pad08[0x1a - 8];
-    uint8_t type;                     // 0x1a
+    uint8_t cFormType;                     // 0x1a
 };
 
 struct TESObjectREFR
@@ -1300,7 +1300,7 @@ struct TESObjectREFR
     char pad00[0x20];
     HandleRefObject handleRefObject;   // 0x20
     char pad30[0xe0 - 0x30];
-    BaseObject* baseObject;            // 0xe0
+    TESBoundObject* baseObject;            // 0xe0
 };
 
 struct SmartPtr
@@ -1313,27 +1313,27 @@ const uint32_t* PatrolActorPackageData_GetCurrentReference(void* patrolData, uin
 
 extern const float BSPathingRequest_fDefaultActorRadiusC;
 
-struct ExecState
+struct BGSProcedurePatrolExecState
 {
     char pad00[8];
-    float radius;                     // 0x08
+    float fStandardPatrolPointRadius;                     // 0x08
     char pad0c[4];
-    void* patrolData;                 // 0x10
+    void* pPatrolData;                 // 0x10
 };
 
-float BGSProcedurePatrolExecState_GetPatrolPointRadius(ExecState* execState)
+float BGSProcedurePatrolExecState_GetPatrolPointRadius(BGSProcedurePatrolExecState* execState)
 {
-    float result = execState->radius;
+    float result = execState->fStandardPatrolPointRadius;
     uint32_t handle;
     SmartPtr sp;
-    const uint32_t* resolved = PatrolActorPackageData_GetCurrentReference(execState->patrolData, &handle);
+    const uint32_t* resolved = PatrolActorPackageData_GetCurrentReference(execState->pPatrolData, &handle);
     sp.ptr = 0;
     ResolveHandle(resolved, sp);
     TESObjectREFR* refr = sp.ptr;
     if (refr)
     {
-        BaseObject* base = refr->baseObject;
-        if (base->type == 0x31)
+        TESBoundObject* base = refr->baseObject;
+        if (base->cFormType == 0x31)
             result = BSPathingRequest_fDefaultActorRadiusC;
         else if (result == 0.0f || base->Check())
         {

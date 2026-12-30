@@ -224,7 +224,7 @@ struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,u
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
-struct Object{void* field00;void* field08;void* field10;void* field18;ArrayStorage first;ArrayStorage second;void hclConstraintSet_dtor();void hclStretchLinkConstraintSetMx_dtor();};void Object::hclStretchLinkConstraintSetMx_dtor(){second.release(16);first.release(192);hclConstraintSet_dtor();}
+struct hclStretchLinkConstraintSetMx{void* field00;void* field08;void* field10;void* field18;ArrayStorage first;ArrayStorage second;void hclConstraintSet_dtor();void hclStretchLinkConstraintSetMx_dtor();};void hclStretchLinkConstraintSetMx::hclStretchLinkConstraintSetMx_dtor(){second.release(16);first.release(192);hclConstraintSet_dtor();}
 }   // namespace ns_hclStretchLinkConstraintSetMx_dtor
 
 // @f4 0x141e03590
@@ -357,7 +357,7 @@ public:
 };
 
 // A 192-byte array element.
-struct Element192
+struct Batch
 {
     uint64_t data[24];
 };
@@ -371,7 +371,7 @@ struct Element192Array
         DONT_DEALLOCATE_FLAG = 0x80000000
     };
 
-    Element192* m_data;
+    Batch* m_data;
     int m_size;              // 0x08
     int m_capacityAndFlags;  // 0x0c
 
@@ -387,7 +387,7 @@ void Element192Array::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_B
     hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
     m_size = 0;
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(Element192));
+        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(Batch));
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
@@ -407,13 +407,13 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct LocalItem {
+struct Single {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    LocalItem* data;  // 00
+    Single* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
@@ -426,7 +426,7 @@ void HavokArray::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Single)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);

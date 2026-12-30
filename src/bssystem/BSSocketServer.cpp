@@ -119,18 +119,18 @@ namespace ns_BSSocketServer_Create {
 extern "C" __declspec(dllimport) uint64_t __stdcall socket(int af, int type, int protocol);
 
 // Reasoned: creates the IPv6 TCP socket (0x10).
-struct BSSocketServer_Create_Connection
+struct BSSocketServer
 {
     void BSSocketServer_Create();
 
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t sock; // 0x10
+    uint64_t Socket;
+    uint64_t ServerSocket; // 0x10
 };
 
-void BSSocketServer_Create_Connection::BSSocketServer_Create()
+void BSSocketServer::BSSocketServer_Create()
 {
-    sock = socket(23, 1, 6);
+    ServerSocket = socket(23, 1, 6);
 }
 }   // namespace ns_BSSocketServer_Create
 
@@ -156,19 +156,19 @@ extern "C" __declspec(dllimport) void __stdcall FreeAddrInfoW(addrinfoW* info);
 extern "C" __declspec(dllimport) int __stdcall bind(uintptr_t socket, const sockaddr* name, int nameLength);
 
 // A listening connection.
-struct Listener {
+struct BSSocketServer {
     enum { Passive = 1, FamilyInet6 = 23, SocketStream = 1, ProtocolTcp = 6 };
 
     void BSSocketServer_Bind(int port);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Socket;
     uintptr_t socket;
 };
 
 // Binds the socket to a port on every local address: looks up the passive TCP address for the port over IPv6
 // and binds to the first answer.
-void Listener::BSSocketServer_Bind(int port)
+void BSSocketServer::BSSocketServer_Bind(int port)
 {
     addrinfoW hints;
     memset(&hints, 0, sizeof(hints));
@@ -192,7 +192,7 @@ namespace ns_BSSocketServer_Accept {
 extern "C" __declspec(dllimport) uint64_t __stdcall accept(uint64_t s, void* addr, int* addrlen);
 
 // Reasoned: accepts a connection on the listening socket (0x10) into 0x08.
-struct BSSocketServer_Accept_Server
+struct BSSocketServer
 {
     void BSSocketServer_Accept();
 
@@ -201,7 +201,7 @@ struct BSSocketServer_Accept_Server
     uint64_t listen; // 0x10
 };
 
-void BSSocketServer_Accept_Server::BSSocketServer_Accept()
+void BSSocketServer::BSSocketServer_Accept()
 {
     client = accept(listen, NULL, NULL);
 }

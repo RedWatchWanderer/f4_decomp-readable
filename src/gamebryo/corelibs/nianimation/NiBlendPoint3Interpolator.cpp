@@ -5,16 +5,16 @@
 
 // @f4 0x141c32400
 namespace ns_NiBlendPoint3Interpolator_CopyMembers {
-struct Object;
+struct NiBlendPoint3Interpolator;
 struct Arg1;
 
-struct Object
+struct NiBlendPoint3Interpolator
 {
 	char pad00[0x48];
 	unsigned int u48;
 	unsigned int u4c;
 	unsigned int u50;
-	unsigned char u54;
+	unsigned char m_bValidValue;
 };
 
 struct Arg1
@@ -28,13 +28,13 @@ struct Arg1
 
 void NiBlendInterpolator_CopyMembers();
 
-void NiBlendPoint3Interpolator_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiBlendPoint3Interpolator_CopyMembers(NiBlendPoint3Interpolator* apThis, Arg1* apArg1)
 {
 	NiBlendInterpolator_CopyMembers();
 	apArg1->u48 = apThis->u48;
 	apArg1->u4c = apThis->u4c;
 	apArg1->u50 = apThis->u50;
-	unsigned char u542 = apThis->u54;
+	unsigned char u542 = apThis->m_bValidValue;
 	apArg1->u54 = (unsigned char)u542;
 }
 }   // namespace ns_NiBlendPoint3Interpolator_CopyMembers
@@ -117,32 +117,32 @@ class NiObjectNET;
 struct NiPoint3;
 
 // src: RTTI (.?AVNiBlendPoint3Interpolator@@, a NiBlendInterpolator); fields from this function, names from the modding community (Gamebryo)
-struct NiBlendPoint3InterpolatorUpdateView {
+struct NiBlendPoint3Interpolator {
     void* vtable;
     void* unk08;
-    float lastTime;          // 10
+    float m_fLastTime;          // 10
     uint16_t unk14;
     uint16_t unk16;
     uint16_t unk18;
-    uint8_t interpCount;     // 1A
+    uint8_t m_ucInterpCount;     // 1A
 };
 
-bool NiBlendPoint3Interpolator_StoreSingleValue(NiBlendPoint3InterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiPoint3& value);  // StoreSingleValue
-void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendPoint3InterpolatorUpdateView* interpolator);                                                  // NiBlendInterpolator::ComputeNormalizedWeights
-bool NiBlendPoint3Interpolator_BlendValues(NiBlendPoint3InterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiPoint3& value);  // BlendValues
+bool NiBlendPoint3Interpolator_StoreSingleValue(NiBlendPoint3Interpolator* interpolator, float time, NiObjectNET* target, NiPoint3& value);  // StoreSingleValue
+void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendPoint3Interpolator* interpolator);                                                  // NiBlendInterpolator::ComputeNormalizedWeights
+bool NiBlendPoint3Interpolator_BlendValues(NiBlendPoint3Interpolator* interpolator, float time, NiObjectNET* target, NiPoint3& value);  // BlendValues
 
 // src: modding community (NiInterpolator::Update, slot 42, overridden by NiBlendPoint3Interpolator) and RTTI. One interpolator
 // stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendPoint3InterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiPoint3& value)
+bool Update(NiBlendPoint3Interpolator* interpolator, float time, NiObjectNET* target, NiPoint3& value)
 {
     bool result = false;
-    if (interpolator->interpCount == 1) {
+    if (interpolator->m_ucInterpCount == 1) {
         result = NiBlendPoint3Interpolator_StoreSingleValue(interpolator, time, target, value);
-    } else if (interpolator->interpCount > 0) {
+    } else if (interpolator->m_ucInterpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
         result = NiBlendPoint3Interpolator_BlendValues(interpolator, time, target, value);
     }
-    interpolator->lastTime = time;
+    interpolator->m_fLastTime = time;
     return result;
 }
 }   // namespace ns_NiBlendPoint3Interpolator_Update_NiPoint3
@@ -200,7 +200,7 @@ NiBlendPoint3Interpolator::NiBlendPoint3Interpolator()
 namespace ns_NiBlendPoint3Interpolator_InterpolatorIsCorrectType {
 // NiBlendPoint3Interpolator_InterpolatorIsCorrectType: calls virtual function 49 of the given object (this object is not used).
 // src: reasoned (name unknown)
-class Inner {
+class NiInterpolator {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -254,13 +254,13 @@ public:
     virtual void Unk31();  // 188
 };
 
-struct Object {
+struct NiBlendPoint3Interpolator {
     uint64_t unk00;  // 00
 
-    void NiBlendPoint3Interpolator_InterpolatorIsCorrectType(Inner* a_object);
+    void NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void Object::NiBlendPoint3Interpolator_InterpolatorIsCorrectType(Inner* a_object)
+void NiBlendPoint3Interpolator::NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiInterpolator* a_object)
 {
     a_object->Unk31();
 }

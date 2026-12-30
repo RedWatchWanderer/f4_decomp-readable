@@ -189,29 +189,29 @@ void BGSAnimationSubGraphDataSingleton::RemoveSubGraphData(unsigned int aRaceFor
 namespace ns_BGSAnimationSubGraphDataSingleton_InitializeSubGraphData {
 void RaceSubGraphData_InitializeData(void* item);
 
-struct BlockContainer
+struct BGSAnimationSubGraphDataSingleton
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t RaceToSubGraphDataIndexMap_pTerminator;
     uint64_t unk28;
-    uint64_t unk30;
-    uint8_t* blocks;
-    uint32_t blockCount;
+    uint64_t RaceToSubGraphDataIndexMap_pTable;
+    uint8_t* RaceSubGraphDataA_pBuffer;
+    uint32_t RaceSubGraphDataA_iAllocSize;
     uint32_t unk44;
-    uint32_t count;
+    uint32_t RaceSubGraphDataA_iSize;
 };
 
-void BGSAnimationSubGraphDataSingleton_InitializeSubGraphData(BlockContainer* container)
+void BGSAnimationSubGraphDataSingleton_InitializeSubGraphData(BGSAnimationSubGraphDataSingleton* container)
 {
     uint8_t* end = 0;
     uint8_t* begin = end;
-    if (container->count != 0)
+    if (container->RaceSubGraphDataA_iSize != 0)
     {
-        begin = container->blocks;
-        end = begin + ((uint64_t)container->count << 9);
+        begin = container->RaceSubGraphDataA_pBuffer;
+        end = begin + ((uint64_t)container->RaceSubGraphDataA_iSize << 9);
     }
     for (uint8_t* block = begin; block != end; block += 0x200)
         RaceSubGraphData_InitializeData(block);
@@ -224,27 +224,27 @@ namespace ns_BGSAnimationSubGraphDataSingleton_HasSubgraphData_IKeywordFormBase 
 // src: public symbol PC_PDB_2019 0x1400308d0
 // BGSAnimationSubGraphDataSingleton::HasSubgraphData(auiRaceFormID, areRole, arRefr, arTargetA, abFirst)
 
-class LocalBSReadWriteLock;
+class BSReadWriteLock;
 class LocalRaceSubGraphData;
 
 template <class T>
 class BSScrapArray;
 
 // BSReadWriteLock::LockForRead, UnlockRead, BSCRC32::GenerateCRC, RaceSubGraphData::HasSubGraphData
-extern void BSReadWriteLock_LockForRead(LocalBSReadWriteLock* self) throw();
-extern void BSReadWriteLock_UnlockRead(LocalBSReadWriteLock* self) throw();
+extern void BSReadWriteLock_LockForRead(BSReadWriteLock* self) throw();
+extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* self) throw();
 extern void BSCRC32_GenerateCRC_2(uint32_t& result, uint32_t value, uint32_t seed) throw();
 extern bool RaceSubGraphData_HasSubGraphData(const LocalRaceSubGraphData* self, const uint32_t& areRole,
     const IKeywordFormBase& arRefr,
     const BSScrapArray<const IKeywordFormBase*>& arTargetA, bool abFirst) throw();
 
-class LocalBSReadWriteLock {
+class BSReadWriteLock {
 public:
     void LockForRead() { BSReadWriteLock_LockForRead(this); }
     void UnlockRead() { BSReadWriteLock_UnlockRead(this); }
 
-    uint32_t m_writerThreadId;
-    uint32_t m_lock;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
 class LocalRaceSubGraphData {
@@ -317,12 +317,12 @@ struct LocalBSTArray {
 
 class BSAutoReadLock {
 public:
-    BSAutoReadLock(LocalBSReadWriteLock* l) : lock(l) { lock->LockForRead(); }
+    BSAutoReadLock(BSReadWriteLock* l) : lock(l) { lock->LockForRead(); }
     ~BSAutoReadLock() { if (lock) lock->UnlockRead(); }
-    LocalBSReadWriteLock* lock;
+    BSReadWriteLock* lock;
 };
 
-class LocalBGSAnimationSubGraphDataSingleton {
+class BGSAnimationSubGraphDataSingleton {
 public:
     bool BGSAnimationSubGraphDataSingleton_HasSubgraphData_IKeywordFormBase(uint32_t auiRaceFormID, const uint32_t& areRole, const IKeywordFormBase& arRefr,
         const BSScrapArray<const IKeywordFormBase*>& arTargetA, bool abFirst);
@@ -331,10 +331,10 @@ private:
     void* m_vtbl;
     BSTHashMap RaceToSubGraphDataIndexMap;
     LocalBSTArray<LocalRaceSubGraphData> RaceSubGraphDataA;
-    LocalBSReadWriteLock DataLock;
+    BSReadWriteLock DataLock;
 };
 
-bool LocalBGSAnimationSubGraphDataSingleton::BGSAnimationSubGraphDataSingleton_HasSubgraphData_IKeywordFormBase(uint32_t auiRaceFormID, const uint32_t& areRole,
+bool BGSAnimationSubGraphDataSingleton::BGSAnimationSubGraphDataSingleton_HasSubgraphData_IKeywordFormBase(uint32_t auiRaceFormID, const uint32_t& areRole,
     const IKeywordFormBase& arRefr,
     const BSScrapArray<const IKeywordFormBase*>& arTargetA, bool abFirst)
 {
@@ -356,30 +356,30 @@ struct Registration;
 struct LookupContext;
 struct ReferenceQueue;
 
-struct SharedReference
+struct BSFixedString
 {
     Registration* registration;
 };
 
-struct ReadLock
+struct BSReadWriteLock
 {
-    uint32_t writerThread;
-    uint32_t state;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
-struct RegistrationTable
+struct BGSAnimationSubGraphDataSingleton
 {
     uint64_t reserved00;
     uint64_t reserved08;
     uint64_t reserved10;
     uint64_t reserved18;
-    uint64_t reserved20;
+    uint64_t RaceToSubGraphDataIndexMap_pTerminator;
     uint64_t reserved28;
-    uint64_t reserved30;
-    uint64_t reserved38;
+    uint64_t RaceToSubGraphDataIndexMap_pTable;
+    uint64_t RaceSubGraphDataA_pBuffer;
     uint64_t reserved40;
     uint64_t reserved48;
-    ReadLock lock;
+    BSReadWriteLock DataLock;
 };
 
 struct ReferenceList
@@ -391,7 +391,7 @@ struct ReferenceList
     uint32_t reserved14;
 };
 
-struct RegistrationEntry
+struct SubGraphData
 {
     uint64_t reserved00;
     uint64_t reserved08;
@@ -402,20 +402,20 @@ struct RegistrationEntry
     uint64_t reserved30;
     ReferenceList references;
     uint64_t reserved50;
-    SharedReference value;
+    BSFixedString value;
 };
 
-void BSReadWriteLock_LockForRead(ReadLock* lock);
-void BSReadWriteLock_UnlockRead(ReadLock* lock);
-RegistrationEntry* BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(RegistrationTable* table, uint32_t id, const LookupContext* context);
-SharedReference& BSFixedString_operator_assign(SharedReference* destination, const SharedReference& source);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
+SubGraphData* BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(BGSAnimationSubGraphDataSingleton* table, uint32_t id, const LookupContext* context);
+BSFixedString& BSFixedString_operator_assign(BSFixedString* destination, const BSFixedString& source);
 void BSTArray_AppendTo_BSFixedString_8_32(const ReferenceList* references, ReferenceQueue* output);
 
 struct ReadGuard
 {
-    ReadLock* lock;
+    BSReadWriteLock* lock;
 
-    void Enter(ReadLock& readLock)
+    void Enter(BSReadWriteLock& readLock)
     {
         lock = &readLock;
         BSReadWriteLock_LockForRead(lock);
@@ -430,13 +430,13 @@ struct ReadGuard
     }
 };
 
-bool BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData(RegistrationTable* table, uint32_t id, const LookupContext* context,
-                  SharedReference* output, ReferenceQueue* references)
+bool BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData(BGSAnimationSubGraphDataSingleton* table, uint32_t id, const LookupContext* context,
+                  BSFixedString* output, ReferenceQueue* references)
 {
     bool found = false;
     ReadGuard guard;
-    guard.Enter(table->lock);
-    RegistrationEntry* entry = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(table, id, context);
+    guard.Enter(table->DataLock);
+    SubGraphData* entry = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(table, id, context);
     if (entry)
     {
         found = true;
@@ -452,8 +452,8 @@ bool BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData(RegistrationTable* t
 namespace ns_BGSAnimationSubGraphDataSingleton_RemoveRaceSubGraphDataUse {
 extern void RaceSubGraphData_RemoveDataForRace(void*, uint32_t);
 extern void RaceSubGraphData_DecrementUseCount(void*);
-struct S { char pad[0x38]; char* arr; char pad2[8]; uint32_t count; };
-void BGSAnimationSubGraphDataSingleton_RemoveRaceSubGraphDataUse(S* self, uint32_t idx, uint32_t arg)
+struct BGSAnimationSubGraphDataSingleton { char pad[0x38]; char* arr; char pad2[8]; uint32_t count; };
+void BGSAnimationSubGraphDataSingleton_RemoveRaceSubGraphDataUse(BGSAnimationSubGraphDataSingleton* self, uint32_t idx, uint32_t arg)
 {
     char* base = (char*)self;
     if (idx >= *(uint32_t*)(base + 0x48)) return;
@@ -466,7 +466,7 @@ void BGSAnimationSubGraphDataSingleton_RemoveRaceSubGraphDataUse(S* self, uint32
 
 // @f4 0x140031240
 namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper {
-struct Object;
+struct BGSAnimationSubGraphDataSingleton;
 struct Blob1;
 
 void BSCRC32_GenerateCRC_2(unsigned int*, unsigned int, unsigned int);
@@ -531,13 +531,13 @@ inline bool Get(HashTable0& aTable, const unsigned int& arKey, unsigned int& arV
 }
 
 #pragma pack(push, 1)
-struct Object
+struct BGSAnimationSubGraphDataSingleton
 {
 	char pad00[0x8];
-	HashTable0 k8;
-	unsigned __int64 u38;
+	HashTable0 RaceToSubGraphDataIndexMap;
+	unsigned __int64 RaceSubGraphDataA_pBuffer;
 	char pad40[0x8];
-	unsigned int u48;
+	unsigned int RaceSubGraphDataA_iSize;
 };
 #pragma pack(pop)
 
@@ -545,7 +545,7 @@ struct Object
 // Preserve the pointer in RAX across the lookup while keeping the manifest symbol.
 struct SubGraphData;
 typedef const SubGraphData* LookupResult;
-LookupResult BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(Object*, unsigned int, unsigned __int64)
+LookupResult BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(BGSAnimationSubGraphDataSingleton*, unsigned int, unsigned __int64)
     __asm__("?BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper@ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper@@YAIPEAUObject@1@I_K@Z");
 LookupResult RaceSubGraphData_RetrieveDataFromIdentifier(Blob1*, unsigned __int64)
     __asm__("?RaceSubGraphData_RetrieveDataFromIdentifier@ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper@@YAIPEAUBlob1@1@_K@Z");
@@ -554,15 +554,15 @@ typedef unsigned int LookupResult;
 LookupResult RaceSubGraphData_RetrieveDataFromIdentifier(Blob1*, unsigned __int64);
 #endif
 
-LookupResult BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+LookupResult BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(BGSAnimationSubGraphDataSingleton* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
 	unsigned int hv0;
-	bool r0 = Get(apThis->k8, (unsigned int)auiArg1, hv0);
+	bool r0 = Get(apThis->RaceToSubGraphDataIndexMap, (unsigned int)auiArg1, hv0);
 	if (r0)
 	{
-	if (hv0 < apThis->u48)
+	if (hv0 < apThis->RaceSubGraphDataA_iSize)
 	{
-	return RaceSubGraphData_RetrieveDataFromIdentifier((Blob1*)(apThis->u38 + ((unsigned __int64)(hv0) << 9)), auiArg2);
+	return RaceSubGraphData_RetrieveDataFromIdentifier((Blob1*)(apThis->RaceSubGraphDataA_pBuffer + ((unsigned __int64)(hv0) << 9)), auiArg2);
 	}
 	}
 	return 0;
@@ -588,7 +588,7 @@ struct SmallArrayHeader {
 
 // One subgraph record: an identifier, three inline small arrays, a role, a graph
 // name and the ordering fields.  src: reasoned
-struct SubGraphRecord {
+struct SubGraphData {
     uint64_t identifier;
     SmallArrayHeader actorKeywords;
     SmallArrayHeader targetKeywords;
@@ -602,7 +602,7 @@ struct SubGraphRecord {
 };
 
 // Builds an empty subgraph record.
-SubGraphRecord* SubGraphData_ctor_BGSAnimationSubGraphDataSingleton(SubGraphRecord* record)
+SubGraphData* SubGraphData_ctor_BGSAnimationSubGraphDataSingleton(SubGraphData* record)
 {
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(&record->identifier);
 
@@ -655,31 +655,31 @@ struct SubObjB {  // src: reasoned
     }
 };
 
-struct SubObjC {  // src: reasoned
+struct BSFixedString {  // src: reasoned
     uint64_t unk00;
 
-    SubObjC& operator=(const SubObjC& rhs) {
+    BSFixedString& operator=(const BSFixedString& rhs) {
         BSFixedString_ctor_2(this, &rhs);
         return *this;
     }
 };
 
-struct CopyTarget {  // src: reasoned
+struct SubGraphData {  // src: reasoned
     uint64_t unk00;
     SubObjA sub08;
     SubObjA sub20;
     SubObjB sub38;
     uint32_t unk50;
-    SubObjC sub58;
+    BSFixedString sub58;
     uint32_t unk60;
     uint32_t unk64;
     uint16_t unk68;
     uint8_t unk6a;
 
-    CopyTarget& SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(const CopyTarget& rhs);  // src: reasoned
+    SubGraphData& SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(const SubGraphData& rhs);  // src: reasoned
 };
 
-CopyTarget& CopyTarget::SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(const CopyTarget& rhs) {
+SubGraphData& SubGraphData::SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(const SubGraphData& rhs) {
     unk00 = rhs.unk00;
     sub08 = rhs.sub08;
     sub20 = rhs.sub20;
@@ -1046,7 +1046,7 @@ struct SubArrayPair {
 };
 
 // src: reasoned
-struct TargetSlotEntry {
+struct SubGraphDataArray {
     SubArrayPair primary;
     SubArrayPair secondary;
 
@@ -1083,24 +1083,24 @@ struct SmallUint32Array {
 };
 
 // src: reasoned
-class TargetContainer {
+class RaceSubGraphData {
 public:
-    TargetSlotEntry slots[10];
+    SubGraphDataArray slots[10];
     SmallUint32Array ids;
-    bool initialized;
+    bool ucUseCount;
 
     // src: reasoned
-    TargetContainer* RaceSubGraphData_ctor(uint32_t initialId);
+    RaceSubGraphData* RaceSubGraphData_ctor(uint32_t initialId);
 };
 
 // src: reasoned
-TargetContainer* TargetContainer::RaceSubGraphData_ctor(uint32_t initialId) {
-    TargetSlotEntry* slot = slots;
+RaceSubGraphData* RaceSubGraphData::RaceSubGraphData_ctor(uint32_t initialId) {
+    SubGraphDataArray* slot = slots;
     for (int32_t remaining = 9; remaining >= 0; --remaining, ++slot) {
         slot->Init();
     }
     ids.Init();
-    initialized = false;
+    ucUseCount = false;
     ids.PushBack(initialId);
     return this;
 }
@@ -3278,9 +3278,9 @@ S* BSTSmallArray_BGSKeyword_1_ctor_BGSAnimationSubGraphDataSingleton_2(S* self)
 namespace ns_SubGraphDataArray_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
 extern "C" void BSTArrayBase_ctor(void*);
-struct S { char b10[0x10]; char f10; char b11[7]; char f18; char b19[0xf]; char f28; };
+struct SubGraphDataArray { char b10[0x10]; char f10; char b11[7]; char f18; char b19[0xf]; char f28; };
 
-S* SubGraphDataArray_ctor(S* self)
+SubGraphDataArray* SubGraphDataArray_ctor(SubGraphDataArray* self)
 {
     char* sub = (char*)self + 0x10;
     BSTArrayHeapAllocator_ctor(sub - 0x10);
@@ -4567,7 +4567,7 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSAnimatio
 
 // @f4 0x1400360f0
 namespace ns_RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton {
-struct Entry {
+struct RaceSubGraphData {
     uint8_t unk00;
     uint8_t unk01;
     uint8_t unk02;
@@ -4584,16 +4584,16 @@ struct Entry {
     uint8_t unk0d;
 };
 
-Entry* RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton(Entry* base, uint32_t index, uint8_t flag)
+RaceSubGraphData* RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton(RaceSubGraphData* base, uint32_t index, uint8_t flag)
 {
     uint32_t combined = (index << 1) | flag;
-    return (Entry*)((uint8_t*)base + ((uint64_t)combined * 48));
+    return (RaceSubGraphData*)((uint8_t*)base + ((uint64_t)combined * 48));
 }
 }   // namespace ns_RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x140036110
 namespace ns_RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton_2 {
-struct Entry {
+struct RaceSubGraphData {
     uint8_t unk00;
     uint8_t unk01;
     uint8_t unk02;
@@ -4610,10 +4610,10 @@ struct Entry {
     uint8_t unk0d;
 };
 
-Entry* RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton_2(Entry* base, uint32_t index, uint8_t flag)
+RaceSubGraphData* RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton_2(RaceSubGraphData* base, uint32_t index, uint8_t flag)
 {
     uint32_t combined = (index << 1) | flag;
-    return (Entry*)((uint8_t*)base + ((uint64_t)combined * 48));
+    return (RaceSubGraphData*)((uint8_t*)base + ((uint64_t)combined * 48));
 }
 }   // namespace ns_RaceSubGraphData_GetSubGraphDataArray_BGSAnimationSubGraphDataSingleton_2
 
@@ -4746,16 +4746,16 @@ uint32_t BSTArray_BSFixedString_BSScrapArrayAllocator_QAllocSize(WordAt10* self)
 
 // @f4 0x140036310
 namespace ns_BSScrapArrayAllocator_QBuffer {
-struct Object
+struct BSScrapArrayAllocator
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pBuffer; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
-uint64_t BSScrapArrayAllocator_QBuffer(const Object* object)
+uint64_t BSScrapArrayAllocator_QBuffer(const BSScrapArrayAllocator* object)
 {
-    return object->value;
+    return object->pBuffer;
 }
 }   // namespace ns_BSScrapArrayAllocator_QBuffer
 

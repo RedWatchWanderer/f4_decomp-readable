@@ -165,11 +165,11 @@ public:
     void BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_dtor() throw();
 };
 
-class Heap
+class QueuedChildren
 {
 public:
     char pad[8];
-    Inner inner;    // 0x08
+    Inner pChildrenA;    // 0x08
 
     static void operator delete(void* memory)
     {
@@ -192,15 +192,15 @@ public:
     virtual ~QueuedFile();
 
     Counted* counted;   // 0x48
-    Heap* heap;         // 0x50
+    QueuedChildren* heap;         // 0x50
 };
 
 QueuedFile::~QueuedFile()
 {
-    Heap* h = heap;
+    QueuedChildren* h = heap;
     if (h)
     {
-        h->inner.BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_dtor();
+        h->pChildrenA.BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_dtor();
         delete h;
     }
     Counted* c = counted;

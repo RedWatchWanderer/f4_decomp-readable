@@ -1400,12 +1400,12 @@ struct Database { void Push(Entry* entry) { uint32_t s = writeBucket + 31U; Buck
 extern Database* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry*);
 extern void BSResource_EntryQueue_Push_BSAnimationDBData(Queue*,Entry*);
-struct RefObject { virtual ~RefObject(); volatile long references; };
+struct BSAnimationGraphManager { virtual ~BSAnimationGraphManager(); volatile long references; };
 struct SmartPtr {
     SmartPtr() : pointer(0) {}
-    RefObject* pointer;
-    void Assign(RefObject* next) {
-        RefObject* old = pointer;
+    BSAnimationGraphManager* pointer;
+    void Assign(BSAnimationGraphManager* next) {
+        BSAnimationGraphManager* old = pointer;
         if (next != old) {
             if (next) _InterlockedIncrement(&next->references);
             pointer = next;
@@ -1877,40 +1877,40 @@ extern __declspec(thread) uint32_t etMemContextS;
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 void AnimationFileManagerSingleton_lambda_577a9ac9_operator_call(void* target, uint64_t* entry);
 
-struct Owner {
+struct BSAnimationGraphManager {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spBoundChannelA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t spBumpedChannelA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
     uint32_t capacityAndFlags;
     uint32_t unk44;
     union {
-        uint64_t* heapEntries;
+        uint64_t* spGraphA_ExtendedBuffer_Core_Buffer;
         uint64_t localEntries[1];
     };
-    uint32_t entryCount;
+    uint32_t spGraphA_iSize;
     uint32_t unk54;
-    uint64_t unk58;
+    uint64_t spSubManagersA_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t EventQueueA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t VariableCache_VariableCacheA_pBuffer;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t VariableCache_VariableQuickLookupA_pBuffer;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t VariableCache_rLock;
+    uint64_t VariableCache_spGraphToCacheFor;
     BSSpinLock lock;
-    uint64_t unkD0;
-    uint32_t currentIndex;
+    uint64_t slDependentManagerLock;
+    uint32_t uiActiveGraph;
 };
 
 struct ContextScope {
@@ -1938,13 +1938,13 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_lambda_577a9ac9(Owner* self, void* target)
+void BSAnimationGraphManager_VisitActiveGraph_lambda_577a9ac9(BSAnimationGraphManager* self, void* target)
 {
     ContextScope context(0x73);
     Locker locker(&self->lock);
-    uint32_t index = self->currentIndex;
-    if (index < self->entryCount) {
-        uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->heapEntries;
+    uint32_t index = self->uiActiveGraph;
+    if (index < self->spGraphA_iSize) {
+        uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->spGraphA_ExtendedBuffer_Core_Buffer;
         AnimationFileManagerSingleton_lambda_577a9ac9_operator_call(target, &entries[index]);
     }
 }

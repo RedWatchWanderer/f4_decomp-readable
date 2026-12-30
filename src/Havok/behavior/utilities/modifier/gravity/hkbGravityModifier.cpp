@@ -16,9 +16,9 @@
 
 // @f4 0x141f50b40
 namespace ns_hkbGravityModifier_ctor {
-struct Object;
+struct hkbGravityModifier;
 
-struct Object
+struct hkbGravityModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
@@ -36,7 +36,7 @@ extern __m128 g_vectorfConstants_2_m128_f32_0;
 extern unsigned char hkbGravityModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbGravityModifier_ctor(Object* apArg1)
+void* hkbGravityModifier_ctor(hkbGravityModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x67);
     apArg1->m50 = 1;
@@ -76,13 +76,13 @@ void hkbGravityModifier_activate(hkbGravityModifier* object, const hkbContext& c
 
 // @f4 0x141f50bc0
 namespace ns_hkbGravityModifier_update {
-struct Object
+struct hkbGravityModifier
 {
     uint8_t unk00[0x90];
     float value;
 };
 
-void hkbGravityModifier_update(Object* object, float unused, float delta)
+void hkbGravityModifier_update(hkbGravityModifier* object, float unused, float delta)
 {
     object->value += delta;
 }

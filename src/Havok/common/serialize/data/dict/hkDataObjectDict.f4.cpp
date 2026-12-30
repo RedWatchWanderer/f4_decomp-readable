@@ -2282,7 +2282,7 @@ public:
 };
 
 // src: Reasoned layout from class lookup and allocation.
-struct ClassTracker
+struct ObjectTracker
 {
     hkUlong m_worldId;
     hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_classes;
@@ -2311,7 +2311,7 @@ class hkDataWorldDict : public hkDataWorld
 {
 public:
     hkTypeManager* m_typeManager;
-    ClassTracker* m_tracker;
+    ObjectTracker* m_tracker;
     hkMemoryAllocator* m_allocator;
 
     hkDataClassImpl* findClass(const char* name) const { return m_tracker->findClass(name); }

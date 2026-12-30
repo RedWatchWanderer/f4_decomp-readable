@@ -135,36 +135,36 @@ void BSFixedString_operator_assign_2(BSFixedString* destination, const BSFixedSt
 
 extern const NiPoint3 NiColor_WHITE;
 
-class Resettable {
+class TESModel {
 public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Reset();
 };
 
-struct SoundState {
+struct BGSMaterialType {
     uint8_t unk00[0x20];
-    Resettable output;
+    TESModel BreakableFXModel;
     uint8_t unk28[0x28];
-    void* handle;
-    void* source;
-    BSFixedString name;
-    uint32_t flags;
+    void* pParentType;
+    void* pHavokImpactDataSet;
+    BSFixedString MaterialName;
+    uint32_t uiMaterialID;
     NiPoint3 position;
-    float volume;
-    uint32_t state;
+    float fBuoyancy;
+    uint32_t uiFlags;
 };
 
 // Clears the state back to its defaults and resets the output.
-void BGSMaterialType_InitializeData(SoundState* state) {
-    BSFixedString_operator_assign_2(&state->name, BSFixedString(0));
-    state->handle = 0;
-    state->flags = 0;
-    state->state = 0;
+void BGSMaterialType_InitializeData(BGSMaterialType* state) {
+    BSFixedString_operator_assign_2(&state->MaterialName, BSFixedString(0));
+    state->pParentType = 0;
+    state->uiMaterialID = 0;
+    state->uiFlags = 0;
     state->position = NiColor_WHITE;
-    state->source = 0;
-    state->volume = 1.0f;
-    state->output.Reset();
+    state->pHavokImpactDataSet = 0;
+    state->fBuoyancy = 1.0f;
+    state->BreakableFXModel.Reset();
 }
 }   // namespace ns_BGSMaterialType_InitializeData
 

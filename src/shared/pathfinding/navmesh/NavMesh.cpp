@@ -105,14 +105,14 @@ extern "C" void NavMesh_dtor(NavMesh* self)
 
 // @f4 0x14073dab0
 namespace ns_NavMesh_GetParentCell {
-struct Object;
+struct NavMesh;
 
 struct Member208_Object
 {
 	char data[0x8];
 };
 
-struct Object
+struct NavMesh
 {
 	char pad00[0x208];
 	Member208_Object k208;
@@ -121,7 +121,7 @@ struct Object
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
 void Pathing_GetCell(unsigned __int64, void*);
 
-void NavMesh_GetParentCell(Object* apThis)
+void NavMesh_GetParentCell(NavMesh* apThis)
 {
 	Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, &apThis->k208);
 }
@@ -129,14 +129,14 @@ void NavMesh_GetParentCell(Object* apThis)
 
 // @f4 0x14073dad0
 namespace ns_NavMesh_GetSaveParentCell {
-struct Object;
+struct NavMesh;
 
 struct Member1e8_Object
 {
 	char data[0x8];
 };
 
-struct Object
+struct NavMesh
 {
 	char pad00[0x1e8];
 	Member1e8_Object k1e8;
@@ -145,7 +145,7 @@ struct Object
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
 void Pathing_GetCell(unsigned __int64, void*);
 
-void NavMesh_GetSaveParentCell(Object* apThis)
+void NavMesh_GetSaveParentCell(NavMesh* apThis)
 {
 	Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, &apThis->k1e8);
 }
@@ -271,14 +271,14 @@ extern "C" void* TES_GetNavMeshInfoMap(void* self);
 extern "C" void NavMeshInfoMap_DeleteNavMeshInfo(void* self, uint32_t id);
 extern "C" void* tes_2;
 
-struct Cls {
+struct NavMesh {
     uint8_t unk00[0x28];
     void* vtable28;
     uint8_t unk30[0x1e0];
     void* ptr210;
 };
 
-extern "C" void NavMesh_ClearNavMesh(Cls* self)
+extern "C" void NavMesh_ClearNavMesh(NavMesh* self)
 {
     BSNavmesh_DoClearNavMesh(&self->unk00[0x28]);
     if (self->ptr210 != nullptr) {
@@ -303,13 +303,13 @@ namespace ns_NavMesh_DeleteDoorPortalFromTriangle_ushort {
 extern "C" int BSNavmesh_GetDoorPortalArrayIndex(void* self, uint16_t key);
 extern "C" void NavMesh_DeleteDoorPortalFromArray(void* self, int index);
 
-struct Cls {
+struct NavMesh {
     uint8_t unk00[0x28];
     uint8_t unk28[0x28];
     void* unk50;
 };
 
-extern "C" void NavMesh_DeleteDoorPortalFromTriangle_ushort(Cls* self, uint16_t key)
+extern "C" void NavMesh_DeleteDoorPortalFromTriangle_ushort(NavMesh* self, uint16_t key)
 {
     int idx = BSNavmesh_GetDoorPortalArrayIndex(&self->unk28, key);
     while (idx != -1) {
@@ -324,12 +324,12 @@ extern "C" void NavMesh_DeleteDoorPortalFromTriangle_ushort(Cls* self, uint16_t 
 
 // @f4 0x14073e3e0
 namespace ns_NavMesh_SetNavMeshInfo {
-struct Obj {
+struct NavMesh {
     char m_pad_0x0[0x210];
     void* m_value;
 };
 
-void NavMesh_SetNavMeshInfo(Obj* self, void* v) { self->m_value = v; }
+void NavMesh_SetNavMeshInfo(NavMesh* self, void* v) { self->m_value = v; }
 }   // namespace ns_NavMesh_SetNavMeshInfo
 
 // @f4 0x14073e8d0
@@ -887,34 +887,34 @@ void NavMesh::FixPortalsFromNavMeshDeletion(NavMeshInfo* apNavmeshInfo)
 
 // @f4 0x14073f3a0
 namespace ns_NavMesh_SetParentCell {
-struct Object;
+struct NavMesh;
 
 struct Member208_Object
 {
 	char data[0x8];
 };
 
-struct Object
+struct NavMesh
 {
 	char pad00[0x208];
-	Member208_Object k208;
+	Member208_Object spParentCell;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
 void Pathing_GetPathingCell_TESObjectCELL(unsigned __int64, unsigned __int64, void*);
 
-void NavMesh_SetParentCell(Object* apThis, unsigned __int64 auiArg1)
+void NavMesh_SetParentCell(NavMesh* apThis, unsigned __int64 auiArg1)
 {
-	Pathing_GetPathingCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_Pathing, auiArg1, &apThis->k208);
+	Pathing_GetPathingCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_Pathing, auiArg1, &apThis->spParentCell);
 }
 }   // namespace ns_NavMesh_SetParentCell
 
 // @f4 0x14073f3c0
 namespace ns_NavMesh_GetMatchingEdge {
-struct Handle
+struct BSNavmesh
 {
     virtual void Release(int flags) {}
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefObject
@@ -928,26 +928,26 @@ struct RefObject
     long refCount;
 };
 
-struct SourceObject
+struct NavMesh
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    Handle handle;
+    BSNavmesh handle;
 };
 
-bool BSNavmesh_GetMatchingEdge_BSTSmartPointer(Handle* source, void* arg2, void* arg3, Handle** out, void* arg5, void* arg6);
+bool BSNavmesh_GetMatchingEdge_BSTSmartPointer(BSNavmesh* source, void* arg2, void* arg3, BSNavmesh** out, void* arg5, void* arg6);
 
-static inline RefObject* objectFromHandle(Handle* handle)
+static inline RefObject* objectFromHandle(BSNavmesh* handle)
 {
     return reinterpret_cast<RefObject*>(reinterpret_cast<char*>(handle) - 0x28);
 }
 
-bool NavMesh_GetMatchingEdge(SourceObject* source, void* ausTriangleIndex, void* aiEdgeIndex, RefObject** dest, void* arOtherTriangleIndex, void* arOtherEdgeIndex)
+bool NavMesh_GetMatchingEdge(NavMesh* source, void* ausTriangleIndex, void* aiEdgeIndex, RefObject** dest, void* arOtherTriangleIndex, void* arOtherEdgeIndex)
 {
-    Handle* handle = 0;
+    BSNavmesh* handle = 0;
     bool found = BSNavmesh_GetMatchingEdge_BSTSmartPointer(&source->handle, ausTriangleIndex, aiEdgeIndex, &handle, arOtherTriangleIndex, arOtherEdgeIndex);
 
     RefObject* newObject = 0;
@@ -966,8 +966,8 @@ bool NavMesh_GetMatchingEdge(SourceObject* source, void* ausTriangleIndex, void*
             oldObject->Release(1);
     }
 
-    Handle* released = handle;
-    if (released && _InterlockedDecrement(&released->refCount) == 0)
+    BSNavmesh* released = handle;
+    if (released && _InterlockedDecrement(&released->uiRefCount) == 0)
         released->Release(1);
 
     return found;
@@ -1491,7 +1491,7 @@ void NavMesh::MakeCopyForObstacle(BSTSmartPointer<NavMesh, BSTSmartPointerIntrus
 namespace ns_NavMesh_Transform {
 struct Item;
 
-struct Object {
+struct NavMesh {
     char unknown000[0x28];
     Part second;
     char unknown029[0xf];
@@ -1504,7 +1504,7 @@ void BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_ForEach_Transformer(Part* pa
 void BSNavmesh_CreateGrid(Part* part);
 
 // Adds the item, then updates.
-void Object::NavMesh_Transform(Item* item)
+void NavMesh::NavMesh_Transform(Item* item)
 {
     { Item* added = item; BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_ForEach_Transformer(&first, &added); } BSNavmesh_CreateGrid(&second);
 }
@@ -1561,16 +1561,16 @@ struct CellStore {
   Cell *Pathing_GetCell(CellHandle *);
 };
 extern CellStore *BSTSingletonSDMBase_pinstanceS_Pathing;
-struct CellTask : CellReference {
+struct NavMesh : CellReference {
   char taskData[0x208 - sizeof(CellReference)];
-  CellHandle cell;
-  Cell *getCell() { return BSTSingletonSDMBase_pinstanceS_Pathing->Pathing_GetCell(&cell); }
+  CellHandle spParentCell;
+  Cell *getCell() { return BSTSingletonSDMBase_pinstanceS_Pathing->Pathing_GetCell(&spParentCell); }
   WorldSpace *getWorld() {
     Cell *current = getCell();
     return current->flags & 1 ? 0 : current->world;
   }
 };
-bool NavMesh_CheckNavMeshAgainstNeighbors(CellTask *task) {
+bool NavMesh_CheckNavMeshAgainstNeighbors(NavMesh *task) {
   if (!task->getCell() || (task->getCell()->flags & 1))
     return true;
   {
@@ -1695,7 +1695,7 @@ struct E1DC0Pending {
 };
 
 // The owner of the lists.
-class E1DC0Owner {
+class NavMesh {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1742,17 +1742,17 @@ public:
 
     char unk08[0x20];          // 08
     char part[0x28];           // 28
-    E1DC0Entry* entries;       // 50
+    E1DC0Entry* Triangles_pBuffer;       // 50
     char unk58[0x08];          // 58
-    uint32_t entryCount;       // 60
+    uint32_t Triangles_iSize;       // 60
     char unk64[0x4C];          // 64
-    E1DC0Pending pending;      // B0
+    E1DC0Pending CoverArray;      // B0
     char unkC8[0x0C];          // C8
-    uint32_t slotCount;        // D4
-    uint32_t unkD8;            // D8
-    uint32_t unkDC;            // DC
+    uint32_t CoverMap_uiSize;        // D4
+    uint32_t CoverMap_uiFree;            // D8
+    uint32_t CoverMap_uiLastFree;            // DC
     char unkE0[0x10];          // E0
-    E1DC0Slot* slots;          // F0
+    E1DC0Slot* CoverMap_pTable;          // F0
 };
 
 extern uint32_t NAVMESH_COVER_HAS_COVER_MASK;  // the flag bits to clear
@@ -1760,27 +1760,27 @@ extern uint32_t NAVMESH_COVER_HAS_COVER_MASK;  // the flag bits to clear
 // src: reasoned name (clears flags and pending work; the real name is not known yet).
 // Clears the flag bits from every entry; when work is pending, frees it, empties the slots and resets the part.
 // Refreshes the owner when anything changed or was pending.
-void NavMesh_ClearCoverData(E1DC0Owner* owner)
+void NavMesh_ClearCoverData(NavMesh* owner)
 {
     bool changed = false;
     uint16_t i = 0;
-    if (i < owner->entryCount) {
+    if (i < owner->Triangles_iSize) {
         const uint32_t mask = NAVMESH_COVER_HAS_COVER_MASK;
         do {
-            E1DC0Entry* entry = &owner->entries[i];
+            E1DC0Entry* entry = &owner->Triangles_pBuffer[i];
             const uint32_t flags = entry->flags;
             if ((mask & flags) > 0) {
                 changed = true;
                 entry->flags = ~mask & flags;
             }
             ++i;
-        } while (i < owner->entryCount);
+        } while (i < owner->Triangles_iSize);
     }
-    if (owner->pending.size) {
-        owner->pending.Clear();
-        E1DC0Slot* slot = owner->slots;
+    if (owner->CoverArray.size) {
+        owner->CoverArray.Clear();
+        E1DC0Slot* slot = owner->CoverMap_pTable;
         if (slot) {
-            uint32_t remaining = owner->slotCount;
+            uint32_t remaining = owner->CoverMap_uiSize;
             while (remaining) {
                 --remaining;
                 if (slot->held) {
@@ -1790,10 +1790,10 @@ void NavMesh_ClearCoverData(E1DC0Owner* owner)
                 ++slot;
             }
         } else {
-            owner->slotCount = 0;
+            owner->CoverMap_uiSize = 0;
         }
-        owner->unkD8 = owner->slotCount;
-        owner->unkDC = owner->slotCount;
+        owner->CoverMap_uiFree = owner->CoverMap_uiSize;
+        owner->CoverMap_uiLastFree = owner->CoverMap_uiSize;
         BSNavmesh_DeleteOrphanVertices(owner->part);
     } else if (!changed) {
         return;
@@ -2563,10 +2563,10 @@ void BSTSetBase_CopyTo_uint(Holder* holder, Holder* other)
 
 // @f4 0x140742f60
 namespace ns_BSTArray_CopyTo_BSNavmeshClosedDoorInfo {
-class NavmeshDoorRef
+class BSPathingDoor
 {
 public:
-    virtual ~NavmeshDoorRef();
+    virtual ~BSPathingDoor();
 
     uint32_t uiRefCount;
 };
@@ -2575,8 +2575,8 @@ struct NavmeshDoorRefPtr
 {
     NavmeshDoorRefPtr& operator=(const NavmeshDoorRefPtr& arOther)
     {
-        NavmeshDoorRef* pNew = arOther.pObject;
-        NavmeshDoorRef* pOld = pObject;
+        BSPathingDoor* pNew = arOther.pObject;
+        BSPathingDoor* pOld = pObject;
         if (pNew != pOld)
         {
             if (pNew)
@@ -2588,7 +2588,7 @@ struct NavmeshDoorRefPtr
         return *this;
     }
 
-    NavmeshDoorRef* pObject;
+    BSPathingDoor* pObject;
 };
 
 struct BSNavmeshClosedDoorInfo
@@ -2661,9 +2661,9 @@ bool BSTArray<BSNavmeshClosedDoorInfo, BSTArrayHeapAllocator>::CopyTo<BSNavmeshC
 
 // @f4 0x140743100
 namespace ns_BSTArray_CopyTo_BSNavmeshEdgeExtraInfo {
-struct BSNavmeshEdgePortal
+struct BSNavmeshTriangleEdgePortal
 {
-    BSNavmeshEdgePortal& operator=(const BSNavmeshEdgePortal& arOther)
+    BSNavmeshTriangleEdgePortal& operator=(const BSNavmeshTriangleEdgePortal& arOther)
     {
         uiOtherMeshID = arOther.uiOtherMeshID;
         usTriangle = arOther.usTriangle;
@@ -2679,7 +2679,7 @@ struct BSNavmeshEdgePortal
 struct BSNavmeshEdgeExtraInfo
 {
     uint32_t eType;
-    BSNavmeshEdgePortal kPortal;
+    BSNavmeshTriangleEdgePortal kPortal;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -2811,10 +2811,10 @@ bool BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator>::CopyTo<BSNavmeshTriangl
 
 // @f4 0x140743400
 namespace ns_BSTArray_CopyTo_BSNavmeshTriangleDoorPortal {
-class NavmeshPortalDoorRef
+class BSPathingDoor
 {
 public:
-    virtual ~NavmeshPortalDoorRef();
+    virtual ~BSPathingDoor();
 
     uint32_t uiRefCount;
 };
@@ -2823,8 +2823,8 @@ struct NavmeshPortalDoorRefPtr
 {
     NavmeshPortalDoorRefPtr& operator=(const NavmeshPortalDoorRefPtr& arOther)
     {
-        NavmeshPortalDoorRef* pNew = arOther.pObject;
-        NavmeshPortalDoorRef* pOld = pObject;
+        BSPathingDoor* pNew = arOther.pObject;
+        BSPathingDoor* pOld = pObject;
         if (pNew != pOld)
         {
             if (pNew)
@@ -2836,7 +2836,7 @@ struct NavmeshPortalDoorRefPtr
         return *this;
     }
 
-    NavmeshPortalDoorRef* pObject;
+    BSPathingDoor* pObject;
 };
 
 struct BSNavmeshTriangleDoorPortal
@@ -4140,18 +4140,18 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint1
 
 // @f4 0x140744980
 namespace ns_BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_NoOpPreviousValueFunctor {
-struct NiObj {
-    virtual ~NiObj();
+struct BSNavmeshObstacleData {
+    virtual ~BSNavmeshObstacleData();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct NiPtr {
-    NiObj* ptr;
+    BSNavmeshObstacleData* ptr;
 
     __forceinline NiPtr& operator=(const NiPtr& other) {
-        NiObj* old = ptr;
-        NiObj* p = other.ptr;
+        BSNavmeshObstacleData* old = ptr;
+        BSNavmeshObstacleData* p = other.ptr;
         if (old != p) {
             if (p) { _InterlockedIncrement(&p->refCount); }
             ptr = p;
@@ -4163,7 +4163,7 @@ struct NiPtr {
     }
 
     NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        NiObj* p = other.ptr;
+        BSNavmeshObstacleData* p = other.ptr;
         if (p) { _InterlockedIncrement(&p->refCount); }
         ptr = p;
     }
@@ -4772,10 +4772,10 @@ int BSTSetBase_SetForEachConstShimFunctor_operator_call_uint(Outer* object, void
 
 // @f4 0x140745cb0
 namespace ns_Transformer_operator_call {
-struct Vec3 {
+struct NiPoint3 {
     float x, y, z;
-    Vec3() {}
-    Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+    NiPoint3() {}
+    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
 struct Scaled {
@@ -4784,18 +4784,18 @@ struct Scaled {
     float scale;
 };
 
-void NiMatrix3_TransformVertices(Scaled* obj, float* body, int flag, Vec3* scaled, Vec3* original);
+void NiMatrix3_TransformVertices(Scaled* obj, float* body, int flag, NiPoint3* scaled, NiPoint3* original);
 
 struct Ref {
     Scaled* object;
 
-    int Transformer_operator_call(Vec3* v);
+    int Transformer_operator_call(NiPoint3* v);
 };
 
-int Ref::Transformer_operator_call(Vec3* v)
+int Ref::Transformer_operator_call(NiPoint3* v)
 {
     Scaled* obj = object;
-    Vec3 scaled(*v);
+    NiPoint3 scaled(*v);
     float scale = obj->scale;
     scaled.x *= scale;
     scaled.y *= scale;
@@ -5035,9 +5035,9 @@ uint32_t UInt16Array::BSTArray_unsigned_short_BSTArrayHeapAllocator_Add(const ui
 // @f4 0x1407460b0
 namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Add {
 struct Object;
-struct Arg1;
+struct BSNavmeshClosedDoorInfo;
 struct Elem2_0;
-struct Type3_0;
+struct BSPathingDoor;
 
 struct Object
 {
@@ -5045,26 +5045,26 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct BSNavmeshClosedDoorInfo
 {
-	Type3_0* p0;
+	BSPathingDoor* p0;
 	unsigned short u8;
 };
 
 struct Elem2_0
 {
-	Type3_0* p0;
+	BSPathingDoor* p0;
 	unsigned short u8;
 	char pad0a[0x6];
 };
 
-struct Type3_0
+struct BSPathingDoor
 {
 	char pad00[0x8];
 	volatile long u8;
 };
 
-unsigned int BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Add(Object* apThis, BSNavmeshClosedDoorInfo* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -5076,7 +5076,7 @@ unsigned int BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Add(Object* 
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	Type3_0* v3 = apArg1->p0;
+	BSPathingDoor* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u8);
@@ -5152,7 +5152,7 @@ uint32_t BSNavmeshTriangleArray::Add(const BSNavmeshTriangle& item)
 // @f4 0x140746240
 namespace ns_BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_Add {
 // BSNavmeshTriangleDoorPortal's door smart pointer target.  // src: PDB 1.10.155
-struct DoorPortalTarget
+struct BSPathingDoor
 {
     char pad[8];
     volatile long refCount; // +0x08 BSIntrusiveRefCounted
@@ -5161,7 +5161,7 @@ struct DoorPortalTarget
 // BSNavmeshTriangleDoorPortal  // src: PDB 1.10.155
 struct BSNavmeshTriangleDoorPortal
 {
-    DoorPortalTarget* spDoor;      // +0x00 NiPointer<...>::pPtr
+    BSPathingDoor* spDoor;      // +0x00 NiPointer<...>::pPtr
     uint16_t iOwningTriangleIndex; // +0x08
 };
 
@@ -5283,25 +5283,25 @@ uint32_t BSNavmeshWaypointArray::Add(const BSNavmeshWaypoint& item)
 // @f4 0x1407463d0
 namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add {
 // BSNavmesh::DisabledLink
-struct BSNavmesh_DisabledLink {
+struct DisabledLink {
     uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
+    uint32_t EdgeIndex;
+    uint32_t AdjEdgeIndex;
 };
 
 // BSTArray<BSNavmesh::DisabledLink, BSTArrayHeapAllocator>
 struct BSNavmesh_DisabledLinkArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSNavmesh_DisabledLink& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const DisabledLink& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSNavmesh_DisabledLinkArray::Add(const BSNavmesh_DisabledLink& item)
+uint32_t BSNavmesh_DisabledLinkArray::Add(const DisabledLink& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSNavmesh_DisabledLink));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(DisabledLink));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSNavmesh_DisabledLink*>(data)[index]) BSNavmesh_DisabledLink(item);
+        new (&static_cast<DisabledLink*>(data)[index]) DisabledLink(item);
     }
     return index;
 }
@@ -6207,29 +6207,29 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_ushort_BSTScatterTableHeapA
 
 // @f4 0x140746fe0
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleData {
-struct RefCounted
+struct BSNavmeshObstacleData
 {
     uint8_t unknown000[8];
-    long unknown008;
+    long m_uiRefCount;
 };
 
 struct Target
 {
     uint16_t unknown000;
     uint8_t unknown002[6];
-    RefCounted* unknown008;
+    BSNavmeshObstacleData* unknown008;
     void* unknown010;
 };
 
-void BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleData(Target* object, void* owner, const uint16_t* value, RefCounted* const* shared)
+void BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleData(Target* object, void* owner, const uint16_t* value, BSNavmeshObstacleData* const* shared)
 {
     if (object != nullptr)
     {
         object->unknown000 = *value;
         object->unknown008 = *shared;
-        RefCounted* current = *shared;
+        BSNavmeshObstacleData* current = *shared;
         if (current != nullptr)
-            _InterlockedIncrement(&current->unknown008);
+            _InterlockedIncrement(&current->m_uiRefCount);
         object->unknown008 = current;
         object->unknown010 = owner;
     }
@@ -6468,9 +6468,9 @@ void* ConcreteFormFactory_NavMesh_76_GetFormName(UnkObject* self) {
 
 // @f4 0x1407474b0
 namespace ns_NavMeshInfo_GetNavMesh {
-struct Cls {
+struct NavMeshInfo {
     uint8_t unk00[0x40];
-    void* ptr40;
+    void* pNavMesh;
 };
 
 struct Ref {
@@ -6479,9 +6479,9 @@ struct Ref {
     volatile long refCount;
 };
 
-extern "C" bool NavMeshInfo_GetNavMesh(Cls* self, void** slot)
+extern "C" bool NavMeshInfo_GetNavMesh(NavMeshInfo* self, void** slot)
 {
-    void* raw = self->ptr40;
+    void* raw = self->pNavMesh;
     void* obj;
     if (raw != nullptr) {
         obj = static_cast<uint8_t*>(raw) - 0x28;
@@ -6502,7 +6502,7 @@ extern "C" bool NavMeshInfo_GetNavMesh(Cls* self, void** slot)
             }
         }
     }
-    return self->ptr40 != nullptr;
+    return self->pNavMesh != nullptr;
 }
 }   // namespace ns_NavMeshInfo_GetNavMesh
 
@@ -6727,20 +6727,20 @@ uint32_t BSNavmeshInfo_QAdjacentMesh(IndexedTable* table, uint16_t index)
 
 // @f4 0x1407479a0
 namespace ns_BSNavmeshInfo_QAdjacentMeshCount {
-struct Object;
+struct BSNavmeshInfo;
 
-struct Object
+struct BSNavmeshInfo
 {
 	char pad00[0x30];
 	unsigned short u30;
 	char pad32[0x8];
-	unsigned short u3a;
+	unsigned short usAdjacentMeshCount;
 };
 
-unsigned int BSNavmeshInfo_QAdjacentMeshCount(Object* apThis)
+unsigned int BSNavmeshInfo_QAdjacentMeshCount(BSNavmeshInfo* apThis)
 {
 
-	return apThis->u3a + apThis->u30;
+	return apThis->usAdjacentMeshCount + apThis->u30;
 }
 }   // namespace ns_BSNavmeshInfo_QAdjacentMeshCount
 
@@ -6873,19 +6873,19 @@ int32_t BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_QAllocSize(UnkHolder* 
 
 // @f4 0x140747a50
 namespace ns_BSNavmeshInfo_QConnectedDoorCount {
-struct UnkObject {
+struct BSNavmeshInfo {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pConnectedDoorsA;
+    uint64_t pAdjacentMeshesA;
+    uint64_t AdjacentDynamicMeshesA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    uint16_t unk38;
+    uint16_t usConnectedDoorCount;
 };
 
-unsigned int BSNavmeshInfo_QConnectedDoorCount(UnkObject* self) {
-    return self->unk38;
+unsigned int BSNavmeshInfo_QConnectedDoorCount(BSNavmeshInfo* self) {
+    return self->usConnectedDoorCount;
 }
 }   // namespace ns_BSNavmeshInfo_QConnectedDoorCount
 
@@ -6893,23 +6893,23 @@ unsigned int BSNavmeshInfo_QConnectedDoorCount(UnkObject* self) {
 namespace ns_NavMeshInfo_QHasMesh {
 // NavMeshInfo_QHasMesh: whether the pointer at +0x40 is set.
 // src: reasoned (name unknown)
-struct Object {
+struct NavMeshInfo {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t pConnectedDoorsA;  // 10
+    uint64_t pAdjacentMeshesA;  // 18
+    uint64_t AdjacentDynamicMeshesA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
-    void*    value;  // 40
+    void*    pNavMesh;  // 40
 
     bool NavMeshInfo_QHasMesh();
 };
 
-bool Object::NavMeshInfo_QHasMesh()
+bool NavMeshInfo::NavMeshInfo_QHasMesh()
 {
-    return value != 0;
+    return pNavMesh != 0;
 }
 }   // namespace ns_NavMeshInfo_QHasMesh
 

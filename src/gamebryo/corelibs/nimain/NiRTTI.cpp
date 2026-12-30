@@ -7,15 +7,15 @@
 
 // @f4 0x141ba6400
 // Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
+struct NiRTTI {
+    void* m_pcName;
+    void* m_pkBaseRTTI;
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* NiRTTI_ctor(PairB220* self, void* first, void* second)
+NiRTTI* NiRTTI_ctor(NiRTTI* self, void* first, void* second)
 {
-    self->first = first;
-    self->second = second;
+    self->m_pcName = first;
+    self->m_pkBaseRTTI = second;
     return self;
 }

@@ -1040,11 +1040,11 @@ __forceinline hkMemoryAllocator* GetHeapAllocator() {
     return reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
-struct Element;
-void hkStringPtr_dtor(Element* element);
+struct Partition;
+void hkStringPtr_dtor(Partition* element);
 
-struct Element {
-    __forceinline ~Element() {
+struct Partition {
+    __forceinline ~Partition() {
         hkStringPtr_dtor(this);
     }
 
@@ -1054,20 +1054,20 @@ struct Element {
 struct ElementArray {
     void hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_dtor();
 
-    Element* data;
+    Partition* data;
     int32_t size;
     int32_t capacityAndFlags;
 };
 
 // Destroys every element and frees the storage.
 void ElementArray::hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_dtor() {
-    Element* items = data;
+    Partition* items = data;
     for (int32_t i = size - 1; i >= 0; --i) {
-        items[i].~Element();
+        items[i].~Partition();
     }
     size = 0;
     if (capacityAndFlags >= 0) {
-        GetHeapAllocator()->bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(Element)));
+        GetHeapAllocator()->bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(Partition)));
     }
     data = 0;
     capacityAndFlags = 0x80000000;
@@ -1593,29 +1593,29 @@ extern "C" void ScrapHeap_Deallocate(void* self, void* ptr);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* ptr;
-    uint8_t flag8;
+struct BShkbAutoScrapTracks {
+    void* pScrapTracks;
+    uint8_t bBorrowedMemory;
 };
 
-extern "C" void BShkbAutoScrapTracks_dtor(Cls* self)
+extern "C" void BShkbAutoScrapTracks_dtor(BShkbAutoScrapTracks* self)
 {
-    if (self->flag8 == 0) {
+    if (self->bBorrowedMemory == 0) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* mgr = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-        ScrapHeap_Deallocate(mgr, self->ptr);
-        self->ptr = nullptr;
+        ScrapHeap_Deallocate(mgr, self->pScrapTracks);
+        self->pScrapTracks = nullptr;
         return;
     }
-    self->ptr = nullptr;
+    self->pScrapTracks = nullptr;
 }
 }   // namespace ns_BShkbAutoScrapTracks_dtor
 
 // @f4 0x141638450
 namespace ns_BShkbUtils_DataToSave_dtor {
-struct Object;
+struct DataToSave;
 
 struct Member40_Object
 {
@@ -1702,26 +1702,26 @@ struct Member440_Object
 	char data[0x8];
 };
 
-struct Object
+struct DataToSave
 {
 	char pad00[0x40];
-	Member40_Object k40;
-	Member80_Object k80;
-	Memberc0_Object kc0;
-	Member100_Object k100;
-	Member140_Object k140;
-	Member180_Object k180;
-	Member1c0_Object k1c0;
-	Member200_Object k200;
-	Member240_Object k240;
-	Member280_Object k280;
-	Member2c0_Object k2c0;
-	Member300_Object k300;
-	Member340_Object k340;
-	Member380_Object k380;
-	Member3c0_Object k3c0;
-	Member400_Object k400;
-	Member440_Object k440;
+	Member40_Object ClipData;
+	Member80_Object GamebryoSequenceData;
+	Memberc0_Object EventDrivenModifierData;
+	Member100_Object ActiveTransitionDataA;
+	Member140_Object IntervalTransitionDataA;
+	Member180_Object TimerModifierData;
+	Member1c0_Object LimbIKModifierData;
+	Member200_Object LookAtModifierData;
+	Member240_Object PassByTargetTriggerModifierData;
+	Member280_Object TweenerModifierData;
+	Member2c0_Object SyncClipGeneratorData;
+	Member300_Object PoseMatchGeneratorData;
+	Member340_Object DirectAtModifierData;
+	Member380_Object LayerGeneratorData;
+	Member3c0_Object LayerData;
+	Member400_Object LimbCycleModifierData;
+	Member440_Object ManualSelectorGeneratorData;
 };
 
 void BSTObjectArena_dtor_SavedManualSelectorGeneratorData(void*);
@@ -1738,27 +1738,27 @@ void BSTObjectArena_dtor_BSFixedString_float(void*);
 void BSTObjectArena_dtor_SavedIntervalTransitionInfo(void*);
 void BSTObjectArena_dtor_SavedActiveTransitionInfo(void*);
 void BSTObjectArena_dtor_ClipGeneratorSaveData(void*);
-void BSTObjectArena_dtor_SavedStateMachineData(Object*);
+void BSTObjectArena_dtor_SavedStateMachineData(DataToSave*);
 
-void BShkbUtils_DataToSave_dtor(Object* apThis)
+void BShkbUtils_DataToSave_dtor(DataToSave* apThis)
 {
-	BSTObjectArena_dtor_SavedManualSelectorGeneratorData(&apThis->k440);
-	BSTObjectArena_dtor_short(&apThis->k400);
-	BSTObjectArena_dtor_SavedLayerData(&apThis->k3c0);
-	BSTObjectArena_dtor_SavedLayerGeneratorData(&apThis->k380);
-	BSTObjectArena_dtor_SavedDirectAtModifierData(&apThis->k340);
-	BSTObjectArena_dtor_SavedPoseMatchingGenData(&apThis->k300);
-	BSTObjectArena_dtor_SavedSyncClipGenData(&apThis->k2c0);
-	BSTObjectArena_dtor_SavedTweenerModifierData(&apThis->k280);
-	BSTObjectArena_dtor_BSFixedString_bool(&apThis->k240);
-	BSTObjectArena_dtor_SavedLookAtModifierData(&apThis->k200);
-	BSTObjectArena_dtor_BSFixedString_float(&apThis->k1c0);
-	BSTObjectArena_dtor_BSFixedString_float(&apThis->k180);
-	BSTObjectArena_dtor_SavedIntervalTransitionInfo(&apThis->k140);
-	BSTObjectArena_dtor_SavedActiveTransitionInfo(&apThis->k100);
-	BSTObjectArena_dtor_BSFixedString_bool(&apThis->kc0);
-	BSTObjectArena_dtor_BSFixedString_float(&apThis->k80);
-	BSTObjectArena_dtor_ClipGeneratorSaveData(&apThis->k40);
+	BSTObjectArena_dtor_SavedManualSelectorGeneratorData(&apThis->ManualSelectorGeneratorData);
+	BSTObjectArena_dtor_short(&apThis->LimbCycleModifierData);
+	BSTObjectArena_dtor_SavedLayerData(&apThis->LayerData);
+	BSTObjectArena_dtor_SavedLayerGeneratorData(&apThis->LayerGeneratorData);
+	BSTObjectArena_dtor_SavedDirectAtModifierData(&apThis->DirectAtModifierData);
+	BSTObjectArena_dtor_SavedPoseMatchingGenData(&apThis->PoseMatchGeneratorData);
+	BSTObjectArena_dtor_SavedSyncClipGenData(&apThis->SyncClipGeneratorData);
+	BSTObjectArena_dtor_SavedTweenerModifierData(&apThis->TweenerModifierData);
+	BSTObjectArena_dtor_BSFixedString_bool(&apThis->PassByTargetTriggerModifierData);
+	BSTObjectArena_dtor_SavedLookAtModifierData(&apThis->LookAtModifierData);
+	BSTObjectArena_dtor_BSFixedString_float(&apThis->LimbIKModifierData);
+	BSTObjectArena_dtor_BSFixedString_float(&apThis->TimerModifierData);
+	BSTObjectArena_dtor_SavedIntervalTransitionInfo(&apThis->IntervalTransitionDataA);
+	BSTObjectArena_dtor_SavedActiveTransitionInfo(&apThis->ActiveTransitionDataA);
+	BSTObjectArena_dtor_BSFixedString_bool(&apThis->EventDrivenModifierData);
+	BSTObjectArena_dtor_BSFixedString_float(&apThis->GamebryoSequenceData);
+	BSTObjectArena_dtor_ClipGeneratorSaveData(&apThis->ClipData);
 	BSTObjectArena_dtor_SavedStateMachineData(apThis);
 }
 }   // namespace ns_BShkbUtils_DataToSave_dtor
@@ -1876,28 +1876,28 @@ class Allocator;
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
 // An object whose buffer of values starts after three words.
-struct ValueBufferOwner {
+struct OutputSetup {
     void* unk00;
     void* unk08;
     void* unk10;
-    void* data;
-    uint32_t unk20;
-    int32_t count;
+    void* m_enabledTracks_m_storage_m_words_m_data;
+    uint32_t m_enabledTracks_m_storage_m_words_m_size;
+    int32_t m_enabledTracks_m_storage_m_words_m_capacityAndFlags;
 };
 
 // Frees the buffer's block and marks the buffer empty.
-void hkbGeneratorOutput_OutputSetup_dtor(ValueBufferOwner* buffer)
+void hkbGeneratorOutput_OutputSetup_dtor(OutputSetup* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk20 = 0;
+    int32_t count = buffer->m_enabledTracks_m_storage_m_words_m_capacityAndFlags;
+    buffer->m_enabledTracks_m_storage_m_words_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->Deallocate(buffer->m_enabledTracks_m_storage_m_words_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_enabledTracks_m_storage_m_words_m_data = 0;
+    buffer->m_enabledTracks_m_storage_m_words_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkbGeneratorOutput_OutputSetup_dtor
 
@@ -1905,8 +1905,8 @@ void hkbGeneratorOutput_OutputSetup_dtor(ValueBufferOwner* buffer)
 namespace ns_BShkbUtils_SavedActiveTransitionInfo_dtor {
 void BSFixedString_dtor(void* object);
 
-struct Object {
-    void* unk00;       // 00
+struct SavedActiveTransitionInfo {
+    void* StateMachineTransitionHeldIdentifier;       // 00
     char a[0x10];      // 08
     char b[0x10];      // 18
     char c[8];         // 28
@@ -1914,7 +1914,7 @@ struct Object {
 };
 
 // src: reasoned; BSFixedString_dtor on the members at +0x30, +0x28, +0x18 and +8 (a destructor-like teardown). Name unknown.
-void BShkbUtils_SavedActiveTransitionInfo_dtor(Object* object)
+void BShkbUtils_SavedActiveTransitionInfo_dtor(SavedActiveTransitionInfo* object)
 {
     BSFixedString_dtor(object->d);
     BSFixedString_dtor(object->c);
@@ -1925,16 +1925,16 @@ void BShkbUtils_SavedActiveTransitionInfo_dtor(Object* object)
 
 // @f4 0x1416387b0
 namespace ns_BShkbUtils_SavedIntervalTransitionInfo_dtor {
-struct Object {
+struct SavedIntervalTransitionInfo {
     uint8_t pad0[0x8];
     uintptr_t vtable;
 };
 
-void BSFixedString_dtor(Object* obj);
+void BSFixedString_dtor(SavedIntervalTransitionInfo* obj);
 
-void BShkbUtils_SavedIntervalTransitionInfo_dtor(Object* obj)
+void BShkbUtils_SavedIntervalTransitionInfo_dtor(SavedIntervalTransitionInfo* obj)
 {
-    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
+    BSFixedString_dtor(reinterpret_cast<SavedIntervalTransitionInfo*>(reinterpret_cast<uintptr_t>(obj) + 8));
     BSFixedString_dtor(obj);
 }
 }   // namespace ns_BShkbUtils_SavedIntervalTransitionInfo_dtor
@@ -1960,7 +1960,7 @@ struct ScrapArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 // Pair of scrap arrays after a 16-byte header.
-struct ScrapArrayPair
+struct SavedLookAtModifierData
 {
     uint8_t header[0x10];
     ScrapArray first;   // 0x10
@@ -1970,7 +1970,7 @@ struct ScrapArrayPair
 };
 
 // Destructor: destroys both arrays, last member first.
-void ScrapArrayPair::BShkbUtils_SavedLookAtModifierData_dtor()
+void SavedLookAtModifierData::BShkbUtils_SavedLookAtModifierData_dtor()
 {
     second.~ScrapArray();
     first.~ScrapArray();
@@ -2098,27 +2098,27 @@ struct Router
 };
 
 // src: PDB 1.10.155 hkQueue<hkbEvent>
-struct hkEvent
+struct hkbEvent
 {
     unsigned char m_storage[24];
 };
 
-struct LocalHkbEventQueue
+struct hkbEventQueue
 {
-    hkEvent* m_data;
-    int m_capacity;
-    int m_head;
-    int m_tail;
-    int m_elementsInUse;
+    hkbEvent* m_queue_m_data;
+    int m_queue_m_capacity;
+    int m_queue_m_head;
+    int m_queue_m_tail;
+    int m_queue_m_elementsInUse;
 };
 
 // hkbEventQueue::~hkbEventQueue  // src: PDB 1.10.155
-void hkbEventQueue_dtor(LocalHkbEventQueue* queue)
+void hkbEventQueue_dtor(hkbEventQueue* queue)
 {
-    int capacity = queue->m_capacity;
+    int capacity = queue->m_queue_m_capacity;
     if (capacity != 0)
     {
-        hkEvent* data = queue->m_data;
+        hkbEvent* data = queue->m_queue_m_data;
         Router* router = (Router*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         router->m_allocators[11]->blockFree(data, (unsigned int)(24 * capacity));
     }
@@ -2138,16 +2138,16 @@ struct ThreadContext {
 
 void hkMemoryRouter_easyFree(void* allocator, void* memory);
 
-struct Buffer {
-    void* memory;  // 00
-    bool owned;    // 08
+struct hkbGeneratorOutput {
+    void* m_tracks;  // 00
+    bool m_deleteTracks;    // 08
 };
 
 // src: Windows import (TlsGetValue); returns an owned buffer to this thread allocator (hkMemoryRouter_easyFree). Name unknown.
-void hkbGeneratorOutput_dtor(const Buffer* buffer)
+void hkbGeneratorOutput_dtor(const hkbGeneratorOutput* buffer)
 {
-    if (buffer->owned) {
-        void* memory = buffer->memory;
+    if (buffer->m_deleteTracks) {
+        void* memory = buffer->m_tracks;
         ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         hkMemoryRouter_easyFree(context->allocator, memory);
     }
@@ -2177,10 +2177,10 @@ public:
     virtual void Free(void* block, uint32_t size);
 };
 
-struct Array {
-    void** data;
-    uint32_t size;
-    uint32_t capacity;
+struct hkbSymbolLinker {
+    void** m_idToNameMap_m_data;
+    uint32_t m_idToNameMap_m_size;
+    uint32_t m_idToNameMap_m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
@@ -2188,22 +2188,22 @@ extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void* p);
 void hkStringPtr_dtor(void** p);
 
-void hkbSymbolLinker_dtor(Array* array)
+void hkbSymbolLinker_dtor(hkbSymbolLinker* array)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(reinterpret_cast<uint8_t*>(array) + 0x10);
 
-    void** items = array->data;
-    for (int index = (int)array->size - 1; index >= 0; --index)
+    void** items = array->m_idToNameMap_m_data;
+    for (int index = (int)array->m_idToNameMap_m_size - 1; index >= 0; --index)
         hkStringPtr_dtor(&items[index]);
 
-    uint32_t capacity = array->capacity;
-    array->size = 0;
+    uint32_t capacity = array->m_idToNameMap_m_capacityAndFlags;
+    array->m_idToNameMap_m_size = 0;
     if ((int)capacity >= 0) {
         Allocator* allocator = reinterpret_cast<Allocator*>(hkContainerHeapAllocator_s_alloc);
-        allocator->Free(array->data, (capacity & 0x3fffffff) * 8);
+        allocator->Free(array->m_idToNameMap_m_data, (capacity & 0x3fffffff) * 8);
     }
-    array->data = 0;
-    array->capacity = 0x80000000;
+    array->m_idToNameMap_m_data = 0;
+    array->m_idToNameMap_m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkbSymbolLinker_dtor
 
@@ -5401,19 +5401,19 @@ void* GraphPhysicsStepListener_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14163b9c0
 namespace ns_hkaSkeleton_LocalFrameOnBone_scalar_deleting_dtor {
-struct Res {
+struct hkLocalFrame {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void Destroy();
     union { volatile long refs; struct { unsigned short count; unsigned short flags; } parts; };
 };
 struct Heap { virtual void v0(); virtual void v1(); virtual void Free(void*, unsigned __int64); };
 struct TlsBlock { char pad[0x58]; Heap* heap; };
 extern DWORD hkMemoryRouter_s_memoryRouter;
-struct Holder {
-    Res* res; void* other;
-    Holder* hkaSkeleton_LocalFrameOnBone_scalar_deleting_dtor(unsigned int flags);
+struct LocalFrameOnBone {
+    hkLocalFrame* m_localFrame; void* other;
+    LocalFrameOnBone* hkaSkeleton_LocalFrameOnBone_scalar_deleting_dtor(unsigned int flags);
 };
-Holder* Holder::hkaSkeleton_LocalFrameOnBone_scalar_deleting_dtor(unsigned int flags) {
-    Res* r = res;
+LocalFrameOnBone* LocalFrameOnBone::hkaSkeleton_LocalFrameOnBone_scalar_deleting_dtor(unsigned int flags) {
+    hkLocalFrame* r = m_localFrame;
     if (r && r->parts.flags != 0) {
         long old, nv;
         do {
@@ -5422,7 +5422,7 @@ Holder* Holder::hkaSkeleton_LocalFrameOnBone_scalar_deleting_dtor(unsigned int f
         } while (_InterlockedCompareExchange(&r->refs, nv, old) != old);
         if ((unsigned short)nv == 0) r->Destroy();
     }
-    res = 0;
+    m_localFrame = 0;
     if (flags & 1) {
         ((TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->Free(this, 0x10);
     }
@@ -5476,9 +5476,9 @@ void* BShkbAnimationGraph_PushedSpeedContourInfo_scalar_deleting_dtor(void* apAr
 
 // @f4 0x14163bb00
 namespace ns_BShkbUtils_SavedActiveTransitionInfo_scalar_deleting_dtor {
-struct Object;
+struct SavedActiveTransitionInfo;
 
-struct Object
+struct SavedActiveTransitionInfo
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -5496,7 +5496,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-void* BShkbUtils_SavedActiveTransitionInfo_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BShkbUtils_SavedActiveTransitionInfo_scalar_deleting_dtor(SavedActiveTransitionInfo* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->m30);
     BSFixedString_dtor(&apArg1->m28);
@@ -5809,19 +5809,19 @@ struct TlsBlock
     void* unk58;
 };
 
-struct Object
+struct hkbGeneratorOutput
 {
-    void* unk00;
-    uint8_t unk08;
+    void* m_tracks;
+    uint8_t m_deleteTracks;
 };
 
 void hkMemoryRouter_easyFree(void* context, void* value);
 
-Object* hkbGeneratorOutput_scalar_deleting_dtor(Object* object, int flags)
+hkbGeneratorOutput* hkbGeneratorOutput_scalar_deleting_dtor(hkbGeneratorOutput* object, int flags)
 {
-    if (object->unk08)
+    if (object->m_deleteTracks)
     {
-        void* value = object->unk00;
+        void* value = object->m_tracks;
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryRouter_easyFree(tls->unk58, value);
     }
@@ -5830,7 +5830,7 @@ Object* hkbGeneratorOutput_scalar_deleting_dtor(Object* object, int flags)
     {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void** vtable = *(void***)tls->unk58;
-        ((void (*)(void*, Object*, int))vtable[2])(tls->unk58, object, 0x10);
+        ((void (*)(void*, hkbGeneratorOutput*, int))vtable[2])(tls->unk58, object, 0x10);
     }
 
     return object;
@@ -5839,11 +5839,11 @@ Object* hkbGeneratorOutput_scalar_deleting_dtor(Object* object, int flags)
 
 // @f4 0x14163bf90
 namespace ns_hkbStringEventPayload_scalar_deleting_dtor {
-struct Object;
+struct hkbStringEventPayload;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkbStringEventPayload
 {
     void* m0; // +0x0
     uint8_t pad8[0x2];
@@ -5870,7 +5870,7 @@ extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*, int);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkbStringEventPayload_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* hkbStringEventPayload_scalar_deleting_dtor(hkbStringEventPayload* apArg1, int apArg2)
 {
     hkStringPtr_dtor(&apArg1->m10, apArg2);
     apArg1->m0 = hkBaseObject_vftable;
@@ -5991,32 +5991,32 @@ struct Functor {
     ~Functor() { vftable = &BSTArrayBase_IAllocatorFunctor_vftable; }
 };
 
-struct Elem {
-    uint64_t m_o0;
-    uint32_t m_o8;
-    uint8_t m_oc;
+struct SavedLayerData {
+    uint64_t LayersGeneratorName;
+    uint32_t OnFraction;
+    uint8_t FadingState;
 };
 
 struct Obj {
     uint64_t m_o0;
-    Elem* m_o8;
+    SavedLayerData* m_o8;
     uint32_t m_o10;
 
-    uint32_t BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_Add(const Elem* src);
+    uint32_t BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_Add(const SavedLayerData* src);
 };
 
-uint32_t Obj::BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_Add(const Elem* src) {
+uint32_t Obj::BSTArray_BShkbUtils_SavedLayerData_BSScrapArrayAllocator_Add(const SavedLayerData* src) {
     uint32_t idx;
     {
         Functor f(this);
         idx = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(this) + 0x18, &f, m_o10, 0x10);
     }
     if (idx != 0xFFFFFFFF) {
-        Elem* dst = reinterpret_cast<Elem*>(reinterpret_cast<char*>(m_o8) + (static_cast<uint64_t>(idx) << 4));
+        SavedLayerData* dst = reinterpret_cast<SavedLayerData*>(reinterpret_cast<char*>(m_o8) + (static_cast<uint64_t>(idx) << 4));
         if (dst) {
             BSFixedString_ctor_2(dst, src);
-            dst->m_o8 = src->m_o8;
-            dst->m_oc = src->m_oc;
+            dst->OnFraction = src->OnFraction;
+            dst->FadingState = src->FadingState;
         }
     }
     return idx;
@@ -6196,7 +6196,7 @@ extern "C" uint32_t BSTObjectArena_Add_BSTTuple_BSFixedString(Cls* self, void* s
 // @f4 0x14163c690
 namespace ns_BSTArray_BShkbAnimationGraph_DeferredMove_BSTArrayHeapAllocator_AddN {
 // A 3x4 transform stored as three aligned rows.
-struct __declspec(align(16)) Transform {
+struct __declspec(align(16)) DeferredMove {
     __m128 rows[3];
 };
 
@@ -6211,20 +6211,20 @@ bool BSTArrayBase_SetAllocSize(uint32_t* count, TransformAllocator* allocator, u
                    uint32_t elementSize);
 
 // Appends copies of the transform, returning the index of the first one, or -1 when growing fails.
-uint32_t BSTArray_BShkbAnimationGraph_DeferredMove_BSTArrayHeapAllocator_AddN(TransformArray* array, const Transform* source, uint32_t copies)
+uint32_t BSTArray_BShkbAnimationGraph_DeferredMove_BSTArrayHeapAllocator_AddN(TransformArray* array, const DeferredMove* source, uint32_t copies)
 {
     uint32_t firstIndex = array->count;
     TransformAllocator allocator(array);
-    if (!BSTArrayBase_SetAllocSize(&array->count, &allocator, array->capacity, firstIndex + copies, sizeof(Transform)))
+    if (!BSTArrayBase_SetAllocSize(&array->count, &allocator, array->capacity, firstIndex + copies, sizeof(DeferredMove)))
         return static_cast<uint32_t>(-1);
 
-    Transform* destination = static_cast<Transform*>(array->data) + array->count;
+    DeferredMove* destination = static_cast<DeferredMove*>(array->data) + array->count;
     if (copies)
     {
         size_t remaining = copies;
         do
         {
-            new (destination) Transform(*source);
+            new (destination) DeferredMove(*source);
             ++destination;
             --remaining;
         } while (remaining);
@@ -6425,12 +6425,12 @@ struct AnimationGraph
     CharacterState* character;
 };
 
-struct Transform
+struct hkQsTransformf
 {
     uint8_t unk00[0x30];
 };
 
-void BShkbAnimationGraph_MoveCharacter(AnimationGraph* graph, const Transform& transform);
+void BShkbAnimationGraph_MoveCharacter(AnimationGraph* graph, const hkQsTransformf& transform);
 
 struct ProfileEntry
 {
@@ -6465,31 +6465,31 @@ static inline void ReleaseGraph(AnimationGraph* graph)
         graph->Release(1);
 }
 
-struct AnimationState
+struct GraphPhysicsStepListener
 {
     uint8_t unk00[0x10];
-    uint32_t activeCount;
+    uint32_t uiCurrIndex;
     AnimationGraph* activeGraphs[1];
     uint8_t unk20[0xe8];
     BSTArrayHeapAllocator pendingGraphs;
-    uint32_t pendingCount;
+    uint32_t GraphOverflowA_iSize;
     uint8_t unk11c[0xc];
-    Transform* transforms;
+    hkQsTransformf* DeferredMovesA_pBuffer;
     uint8_t unk130[8];
-    uint32_t transformCount;
+    uint32_t DeferredMovesA_iSize;
 };
 
-void GraphPhysicsStepListener_AfterWholePhysicsUpdate_FinishImpl(AnimationState* state)
+void GraphPhysicsStepListener_AfterWholePhysicsUpdate_FinishImpl(GraphPhysicsStepListener* state)
 {
     ThreadLog* log = static_cast<ThreadLog*>(imp_TlsGetValue(hkMonitorStream_m_instance));
     PushProfileEntry(log, &str_TtGraphPhysicsStepListener_AfterWholePhy_2);
 
-    uint32_t pendingCount = state->pendingCount;
+    uint32_t pendingCount = state->GraphOverflowA_iSize;
 
-    for (uint32_t index = 0; index < state->activeCount; ++index)
+    for (uint32_t index = 0; index < state->uiCurrIndex; ++index)
     {
         AnimationGraph* graph = state->activeGraphs[index];
-        BShkbAnimationGraph_MoveCharacter(graph, state->transforms[index]);
+        BShkbAnimationGraph_MoveCharacter(graph, state->DeferredMovesA_pBuffer[index]);
         graph->character->animated = 0;
         AnimationGraph* stored = state->activeGraphs[index];
         if (stored != 0)
@@ -6502,16 +6502,16 @@ void GraphPhysicsStepListener_AfterWholePhysicsUpdate_FinishImpl(AnimationState*
     for (uint32_t index = 0; index < pendingCount; ++index)
     {
         AnimationGraph* graph = static_cast<AnimationGraph**>(state->pendingGraphs.data)[index];
-        BShkbAnimationGraph_MoveCharacter(graph, state->transforms[state->activeCount + index]);
+        BShkbAnimationGraph_MoveCharacter(graph, state->DeferredMovesA_pBuffer[state->uiCurrIndex + index]);
         graph->character->animated = 0;
     }
 
-    (&state->activeCount)[0] = 0;
+    (&state->uiCurrIndex)[0] = 0;
 
     if (state->pendingGraphs.data != 0)
     {
         AnimationGraph** slots = static_cast<AnimationGraph**>(state->pendingGraphs.data);
-        uint32_t count = state->pendingCount;
+        uint32_t count = state->GraphOverflowA_iSize;
         if (count != 0)
         {
             for (size_t remaining = count; remaining != 0; --remaining)
@@ -6523,11 +6523,11 @@ void GraphPhysicsStepListener_AfterWholePhysicsUpdate_FinishImpl(AnimationState*
             }
         }
         state->pendingGraphs.Deallocate();
-        state->pendingCount = 0;
+        state->GraphOverflowA_iSize = 0;
     }
 
-    if (state->transforms != 0)
-        state->transformCount = 0;
+    if (state->DeferredMovesA_pBuffer != 0)
+        state->DeferredMovesA_iSize = 0;
 
     PushProfileEntry(log, &str_Et);
 }
@@ -12347,19 +12347,19 @@ void Unknown::BSTEventSource_BSTransformDeltaEvent_Notify(const UnknownEvent* ev
 
 // @f4 0x1416432a0
 namespace ns_BShkbAnimationGraph_PushedSpeedContourInfo_QIsValid {
-struct Object;
+struct PushedSpeedContourInfo;
 
-struct Object
+struct PushedSpeedContourInfo
 {
-	unsigned __int64 u0;
+	unsigned __int64 Identifier;
 	Member8_Object k8;
 };
 
 unsigned int BSFixedString_QLength(void*);
 
-unsigned char BShkbAnimationGraph_PushedSpeedContourInfo_QIsValid(Object* apThis)
+unsigned char BShkbAnimationGraph_PushedSpeedContourInfo_QIsValid(PushedSpeedContourInfo* apThis)
 {
-	if (apThis->u0)
+	if (apThis->Identifier)
 	{
 	unsigned int r0 = BSFixedString_QLength(&apThis->k8);
 	unsigned __int64 v0 = r0;

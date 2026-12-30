@@ -1200,7 +1200,7 @@ struct Target
 	void TESQuest_GetAlias_uint(int32_t a_index);
 };
 
-class Source
+class BGSRefAlias
 {
 public:
 	virtual void Unk00();
@@ -1212,16 +1212,16 @@ public:
 	void BGSRefAlias_GetLinkedAlias();
 
 	uint8_t  unk08[0x18];
-	uint16_t kind;   // 20
+	uint16_t eFillType;   // 20
 	uint8_t  unk22[0xE];
 	int32_t  index;  // 30
 };
 
-void Source::BGSRefAlias_GetLinkedAlias()
+void BGSRefAlias::BGSRefAlias_GetLinkedAlias()
 {
 	Target* target = GetTarget();
 	if (target) {
-		target->TESQuest_GetAlias_uint(kind == 5 ? index : -1);
+		target->TESQuest_GetAlias_uint(eFillType == 5 ? index : -1);
 	}
 }
 }   // namespace ns_BGSRefAlias_GetLinkedAlias
@@ -6581,16 +6581,16 @@ namespace ns_BGSRefAlias_QCreateInFlag {
 // addr: 0x140585640
 // src: reasoned name
 
-struct Node {
+struct BGSRefAlias {
     char pad[0x20];
-    uint16_t field20;
+    uint16_t eFillType;
     char pad2[0xe];
     int32_t field30;
 };
 
-bool BGSRefAlias_QCreateInFlag(Node* node)
+bool BGSRefAlias_QCreateInFlag(BGSRefAlias* node)
 {
-    if (node->field20 != 4) return false;
+    if (node->eFillType != 4) return false;
     switch (node->field30) { case -1: return false; default: break; }
     if (node->field30 >= 0) return false;
     std::atomic_signal_fence(std::memory_order_seq_cst);
@@ -6600,31 +6600,31 @@ bool BGSRefAlias_QCreateInFlag(Node* node)
 
 // @f4 0x140585660
 namespace ns_BGSRefAlias_QCreateObject {
-struct Obj {
+struct BGSRefAlias {
     char m_pad_0x0[0x20];
-    unsigned short m_type;
+    unsigned short eFillType;
     char m_pad_0x22[0x6];
-    void* m_value;
+    void* FillData_iData1;
 };
 
-void* BGSRefAlias_QCreateObject(Obj* self) { return self->m_type == 4 ? self->m_value : 0; }
+void* BGSRefAlias_QCreateObject(BGSRefAlias* self) { return self->eFillType == 4 ? self->FillData_iData1 : 0; }
 }   // namespace ns_BGSRefAlias_QCreateObject
 
 // @f4 0x140585670
 namespace ns_BGSRefAlias_QCreatedFillData {
-struct Node
+struct BGSRefAlias
 {
     char pad00[0x20];
-    uint16_t type;          // 0x20
+    uint16_t eFillType;          // 0x20
     char pad22[6];
     char payload[8];        // 0x28
 
     void* BGSRefAlias_QCreatedFillData();
 };
 
-void* Node::BGSRefAlias_QCreatedFillData()
+void* BGSRefAlias::BGSRefAlias_QCreatedFillData()
 {
-    if (type == 4)
+    if (eFillType == 4)
         return payload;
     return 0;
 }
@@ -6684,14 +6684,14 @@ int32_t BGSRefAlias_QForcedFromEvent_Value::BGSRefAlias_QForcedFromEvent() const
 
 // @f4 0x1405856c0
 namespace ns_BGSRefAlias_QForcedRefType {
-struct Obj {
+struct BGSRefAlias {
     char m_pad_0x0[0x20];
-    unsigned short m_type;
+    unsigned short eFillType;
     char m_pad_0x22[0xe];
-    void* m_value;
+    void* FillData_iData2;
 };
 
-void* BGSRefAlias_QForcedRefType(Obj* self) { return self->m_type == 2 ? self->m_value : 0; }
+void* BGSRefAlias_QForcedRefType(BGSRefAlias* self) { return self->eFillType == 2 ? self->FillData_iData2 : 0; }
 }   // namespace ns_BGSRefAlias_QForcedRefType
 
 // @f4 0x1405856d0
@@ -6994,14 +6994,14 @@ const BSFixedString& BGSRefAlias_QType(const BGSRefAlias*)
 
 // @f4 0x140585940
 namespace ns_BGSRefAlias_QUniqueActor {
-struct Obj {
+struct BGSRefAlias {
     char m_pad_0x0[0x20];
-    unsigned short m_type;
+    unsigned short eFillType;
     char m_pad_0x22[0x6];
-    void* m_value;
+    void* FillData_iData1;
 };
 
-void* BGSRefAlias_QUniqueActor(Obj* self) { return self->m_type == 6 ? self->m_value : 0; }
+void* BGSRefAlias_QUniqueActor(BGSRefAlias* self) { return self->eFillType == 6 ? self->FillData_iData1 : 0; }
 }   // namespace ns_BGSRefAlias_QUniqueActor
 
 // @f4 0x140585950
@@ -7026,7 +7026,7 @@ uint16_t* GetOffset28IfWordAt20Equals6(uint16_t* fields) {
 
 // @f4 0x140585970
 namespace ns_BGSBaseAlias_QUsesNames {
-struct Object
+struct BGSBaseAlias
 {
     uint32_t BGSBaseAlias_QUsesNames() const;
 
@@ -7036,7 +7036,7 @@ struct Object
 };
 
 // Returns flag bit 14.
-uint32_t Object::BGSBaseAlias_QUsesNames() const
+uint32_t BGSBaseAlias::BGSBaseAlias_QUsesNames() const
 {
     return flag;
 }

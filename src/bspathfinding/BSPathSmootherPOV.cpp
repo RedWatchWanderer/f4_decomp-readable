@@ -36,72 +36,72 @@
 
 // @f4 0x1424cc740
 namespace ns_BSPathSmootherPOVSearch_ctor {
-struct Object;
+struct BSPathSmootherPOVSearch;
 
-struct Object
+struct BSPathSmootherPOVSearch
 {
     void* m0; // +0x0
     uint8_t pad8[0x1a8];
-    void* m1b0; // +0x1b0
-    void* m1b8; // +0x1b8
-    unsigned short m1c0; // +0x1c0
+    void* rRequest; // +0x1b0
+    void* StartTriLocation_pNavMesh; // +0x1b8
+    unsigned short StartTriLocation_usTriangle; // +0x1c0
     uint8_t pad1c2[0x6];
-    float m1c8; // +0x1c8
-    float m1cc; // +0x1cc
-    float m1d0; // +0x1d0
+    float StartTriLocation_Location_x; // +0x1c8
+    float StartTriLocation_Location_y; // +0x1cc
+    float StartTriLocation_Location_z; // +0x1d0
     uint8_t pad1d4[0x4];
-    void* m1d8; // +0x1d8
-    unsigned short m1e0; // +0x1e0
+    void* GoalTriLocation_pNavMesh; // +0x1d8
+    unsigned short GoalTriLocation_usTriangle; // +0x1e0
     uint8_t pad1e2[0x6];
-    float m1e8; // +0x1e8
-    float m1ec; // +0x1ec
-    float m1f0; // +0x1f0
+    float GoalTriLocation_Location_x; // +0x1e8
+    float GoalTriLocation_Location_y; // +0x1ec
+    float GoalTriLocation_Location_z; // +0x1f0
     uint8_t pad1f4[0x4];
-    void* m1f8; // +0x1f8
-    void* m200; // +0x200
-    void* m208; // +0x208
-    void* m210; // +0x210
-    void* m218; // +0x218
-    void* m220; // +0x220
-    void* m228; // +0x228
-    void* m230; // +0x230
-    int m238; // +0x238
+    void* rPreferredRayCast; // +0x1f8
+    void* rRayValidator; // +0x200
+    void* rNodeGenerator; // +0x208
+    void* rTriangles; // +0x210
+    void* rEdges; // +0x218
+    void* rBadNodes; // +0x220
+    void* LeftPOVs_pScrapHeap; // +0x228
+    void* LeftPOVs_pBuffer; // +0x230
+    int LeftPOVs_uiAllocSize; // +0x238
     uint8_t pad23c[0x4];
     unsigned char m240; // +0x240
     uint8_t pad241[0x7];
-    void* m248; // +0x248
-    void* m250; // +0x250
-    int m258; // +0x258
+    void* RightPOVs_pScrapHeap; // +0x248
+    void* RightPOVs_pBuffer; // +0x250
+    int RightPOVs_uiAllocSize; // +0x258
     uint8_t pad25c[0x4];
     unsigned char m260; // +0x260
     uint8_t pad261[0x7];
-    void* m268; // +0x268
-    void* m270; // +0x270
-    int m278; // +0x278
+    void* AvoidNodePOVs_pScrapHeap; // +0x268
+    void* AvoidNodePOVs_pBuffer; // +0x270
+    int AvoidNodePOVs_uiAllocSize; // +0x278
     uint8_t pad27c[0x4];
     unsigned char m280; // +0x280
     uint8_t pad281[0x7];
-    void* m288; // +0x288
-    void* m290; // +0x290
-    int m298; // +0x298
+    void* StartEdgeHelperPOVs_pScrapHeap; // +0x288
+    void* StartEdgeHelperPOVs_pBuffer; // +0x290
+    int StartEdgeHelperPOVs_uiAllocSize; // +0x298
     uint8_t pad29c[0x4];
     unsigned char m2a0; // +0x2a0
     uint8_t pad2a1[0x7];
-    void* m2a8; // +0x2a8
-    void* m2b0; // +0x2b0
-    int m2b8; // +0x2b8
+    void* GoalEdgeHelperPOVs_pScrapHeap; // +0x2a8
+    void* GoalEdgeHelperPOVs_pBuffer; // +0x2b0
+    int GoalEdgeHelperPOVs_uiAllocSize; // +0x2b8
     uint8_t pad2bc[0x4];
     unsigned char m2c0; // +0x2c0
     uint8_t pad2c1[0x7];
-    void* m2c8; // +0x2c8
-    void* m2d0; // +0x2d0
-    int m2d8; // +0x2d8
+    void* AvoidNodeHelpers_pScrapHeap; // +0x2c8
+    void* AvoidNodeHelpers_pBuffer; // +0x2d0
+    int AvoidNodeHelpers_uiAllocSize; // +0x2d8
     uint8_t pad2dc[0x4];
     unsigned char m2e0; // +0x2e0
     uint8_t pad2e1[0x7];
-    void* m2e8; // +0x2e8
-    void* m2f0; // +0x2f0
-    void* m2f8; // +0x2f8
+    void* pStartPov; // +0x2e8
+    void* pGoalPov; // +0x2f0
+    void* pTracker; // +0x2f8
 };
 
 extern float NiPoint3_ZERO;
@@ -111,54 +111,54 @@ extern unsigned char BSPathSmootherPOVSearch_vftable[];
 void BSTArrayBase_ctor(void*);
 void AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_ctor(void*, void*, void*, void*);
 
-void* BSPathSmootherPOVSearch_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7, void* apArg8)
+void* BSPathSmootherPOVSearch_ctor(BSPathSmootherPOVSearch* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7, void* apArg8)
 {
     AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_ctor(apArg1, apArg2, apArg3, apArg4);
-    apArg1->m1b0 = apArg2;
+    apArg1->rRequest = apArg2;
     apArg1->m0 = BSPathSmootherPOVSearch_vftable;
-    apArg1->m1b8 = 0;
-    apArg1->m1c0 = 0xffff;
-    apArg1->m1c8 = NiPoint3_ZERO;
-    apArg1->m1cc = NiPoint3_ZERO_y;
-    (&apArg1->m1d0)[0] = NiPoint3_ZERO_z;
-    apArg1->m1e0 = 0xffff;
-    apArg1->m1d8 = 0;
-    apArg1->m1e8 = NiPoint3_ZERO;
-    apArg1->m1ec = NiPoint3_ZERO_y;
-    (&apArg1->m1f0)[0] = NiPoint3_ZERO_z;
-    apArg1->m1f8 = apArg6;
-    apArg1->m210 = apArg4;
-    apArg1->m200 = apArg7;
-    apArg1->m220 = apArg3;
-    apArg1->m208 = apArg8;
-    (&apArg1->m218)[0] = apArg5;
-    apArg1->m228 = 0;
-    apArg1->m230 = 0;
-    apArg1->m238 = 0;
+    apArg1->StartTriLocation_pNavMesh = 0;
+    apArg1->StartTriLocation_usTriangle = 0xffff;
+    apArg1->StartTriLocation_Location_x = NiPoint3_ZERO;
+    apArg1->StartTriLocation_Location_y = NiPoint3_ZERO_y;
+    (&apArg1->StartTriLocation_Location_z)[0] = NiPoint3_ZERO_z;
+    apArg1->GoalTriLocation_usTriangle = 0xffff;
+    apArg1->GoalTriLocation_pNavMesh = 0;
+    apArg1->GoalTriLocation_Location_x = NiPoint3_ZERO;
+    apArg1->GoalTriLocation_Location_y = NiPoint3_ZERO_y;
+    (&apArg1->GoalTriLocation_Location_z)[0] = NiPoint3_ZERO_z;
+    apArg1->rPreferredRayCast = apArg6;
+    apArg1->rTriangles = apArg4;
+    apArg1->rRayValidator = apArg7;
+    apArg1->rBadNodes = apArg3;
+    apArg1->rNodeGenerator = apArg8;
+    (&apArg1->rEdges)[0] = apArg5;
+    apArg1->LeftPOVs_pScrapHeap = 0;
+    apArg1->LeftPOVs_pBuffer = 0;
+    apArg1->LeftPOVs_uiAllocSize = 0;
     BSTArrayBase_ctor(&apArg1->m240);
-    apArg1->m248 = 0;
-    apArg1->m250 = 0;
-    apArg1->m258 = 0;
+    apArg1->RightPOVs_pScrapHeap = 0;
+    apArg1->RightPOVs_pBuffer = 0;
+    apArg1->RightPOVs_uiAllocSize = 0;
     BSTArrayBase_ctor(&apArg1->m260);
-    apArg1->m268 = 0;
-    apArg1->m270 = 0;
-    apArg1->m278 = 0;
+    apArg1->AvoidNodePOVs_pScrapHeap = 0;
+    apArg1->AvoidNodePOVs_pBuffer = 0;
+    apArg1->AvoidNodePOVs_uiAllocSize = 0;
     BSTArrayBase_ctor(&apArg1->m280);
-    apArg1->m288 = 0;
-    apArg1->m290 = 0;
-    apArg1->m298 = 0;
+    apArg1->StartEdgeHelperPOVs_pScrapHeap = 0;
+    apArg1->StartEdgeHelperPOVs_pBuffer = 0;
+    apArg1->StartEdgeHelperPOVs_uiAllocSize = 0;
     BSTArrayBase_ctor(&apArg1->m2a0);
-    apArg1->m2a8 = 0;
-    apArg1->m2b0 = 0;
-    apArg1->m2b8 = 0;
+    apArg1->GoalEdgeHelperPOVs_pScrapHeap = 0;
+    apArg1->GoalEdgeHelperPOVs_pBuffer = 0;
+    apArg1->GoalEdgeHelperPOVs_uiAllocSize = 0;
     BSTArrayBase_ctor(&apArg1->m2c0);
-    apArg1->m2c8 = 0;
-    apArg1->m2d0 = 0;
-    apArg1->m2d8 = 0;
+    apArg1->AvoidNodeHelpers_pScrapHeap = 0;
+    apArg1->AvoidNodeHelpers_pBuffer = 0;
+    apArg1->AvoidNodeHelpers_uiAllocSize = 0;
     BSTArrayBase_ctor(&apArg1->m2e0);
-    apArg1->m2e8 = 0;
-    apArg1->m2f0 = 0;
-    apArg1->m2f8 = 0;
+    apArg1->pStartPov = 0;
+    apArg1->pGoalPov = 0;
+    apArg1->pTracker = 0;
     return apArg1;
 }
 }   // namespace ns_BSPathSmootherPOVSearch_ctor
@@ -342,9 +342,9 @@ void BSPathSmootherPOVSearch_ClearPOVList(int64_t self)
 // @f4 0x1424cd0e0
 namespace ns_BSPathSmootherPOVSearch_AddStartPOV {
 struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct BSPathSmootherPOVSearch;
+struct BSPathSmootherPOV;
+struct IPathSmootherTracker;
 
 struct Object
 {
@@ -359,28 +359,28 @@ struct Object
     void* m38; // +0x38
 };
 
-struct Object2
+struct BSPathSmootherPOVSearch
 {
     uint8_t pad0[0x1c8];
-    int m1c8; // +0x1c8
-    int m1cc; // +0x1cc
-    int m1d0; // +0x1d0
+    int StartTriLocation_Location_x; // +0x1c8
+    int StartTriLocation_Location_y; // +0x1cc
+    int StartTriLocation_Location_z; // +0x1d0
     uint8_t pad1d4[0x114];
-    Object3* m2e8; // +0x2e8
+    BSPathSmootherPOV* pStartPov; // +0x2e8
     uint8_t pad2f0[0x8];
-    Object4* m2f8; // +0x2f8
+    IPathSmootherTracker* pTracker; // +0x2f8
 };
 
-struct Object3
+struct BSPathSmootherPOV
 {
     uint8_t pad0[0x4];
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
+    int SphereData_Center_x; // +0x4
+    int SphereData_Center_y; // +0x8
+    int SphereData_Center_z; // +0xc
+    int SphereData_fRadius; // +0x10
 };
 
-struct Object4
+struct IPathSmootherTracker
 {
     virtual void vf0();
     virtual void* vf1(void*);
@@ -395,7 +395,7 @@ void* MemoryManager_GetThreadScrapHeap(void*);
 void* MemoryManager_UpdateInitState(void*, void*);
 Object* ScrapHeap_Allocate(void*, int, int);
 
-void BSPathSmootherPOVSearch_AddStartPOV(Object2* apArg1)
+void BSPathSmootherPOVSearch_AddStartPOV(BSPathSmootherPOVSearch* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -419,16 +419,16 @@ void BSPathSmootherPOVSearch_AddStartPOV(Object2* apArg1)
     {
         value4 = 0;
     }
-    apArg1->m2e8 = (Object3*)value4;
+    apArg1->pStartPov = (BSPathSmootherPOV*)value4;
     value4->m0 = 2;
-    Object3* value5 = apArg1->m2e8;
-    apArg1->m2e8->m4 = apArg1->m1c8;
-    value5->m8 = apArg1->m1cc;
-    value5->mc = apArg1->m1d0;
-    apArg1->m2e8->m10 = 0;
-    if (apArg1->m2f8 != 0)
+    BSPathSmootherPOV* value5 = apArg1->pStartPov;
+    apArg1->pStartPov->SphereData_Center_x = apArg1->StartTriLocation_Location_x;
+    value5->SphereData_Center_y = apArg1->StartTriLocation_Location_y;
+    value5->SphereData_Center_z = apArg1->StartTriLocation_Location_z;
+    apArg1->pStartPov->SphereData_fRadius = 0;
+    if (apArg1->pTracker != 0)
     {
-        apArg1->m2f8->vf1(&apArg1->m2e8->m4); return;
+        apArg1->pTracker->vf1(&apArg1->pStartPov->SphereData_Center_x); return;
     }
 }
 }   // namespace ns_BSPathSmootherPOVSearch_AddStartPOV
@@ -484,7 +484,7 @@ struct BSPathSmootherPOV
 	BSPathSmootherPOV* pParent;         // 38
 };
 
-class BSPathSmootherPOVSearchListener
+class IPathSmootherTracker
 {
 public:
 	virtual void Unk00();
@@ -500,7 +500,7 @@ public:
 	NiPoint3 GoalPosition;                        // 1E8
 	uint8_t unk1F4[0xFC];
 	BSPathSmootherPOV* pGoalPOV;                  // 2F0
-	BSPathSmootherPOVSearchListener* pListener;   // 2F8
+	IPathSmootherTracker* pListener;   // 2F8
 };
 
 // src: PC_PDB_2019 0x1424ce500
@@ -1425,28 +1425,28 @@ struct PathPosition {
     PathPosition(const PathPosition &src) : x(src.x), y(src.y), z(src.z) {}
 };
 
-struct PathEndpoint {
+struct BSFastNavmeshEdgeLocation {
     TriangleReference triangle;
-    PathPosition point;
+    PathPosition Location;
 };
 
-struct PathSegment {
-    PathPosition position;
-    unsigned index;
-    PathEndpoint start;
-    PathEndpoint end;
+struct BSPathSmootherPOVLink {
+    PathPosition ExitAngle;
+    unsigned EntryAngle_fSin;
+    BSFastNavmeshEdgeLocation ExitLocation;
+    BSFastNavmeshEdgeLocation EntryLocation;
 };
 
 struct PathSegmentStorage {
     ScrapHeap *heap;
-    PathSegment *entries;
+    BSPathSmootherPOVLink *entries;
 };
 
 void BSTArray_ConstructItems_BSPathSmootherPOVLink(PathSegmentStorage *storage, unsigned int start, unsigned int count,
-                   const PathSegment &segment) {
-    PathSegment *dest = storage->entries + start;
+                   const BSPathSmootherPOVLink &segment) {
+    BSPathSmootherPOVLink *dest = storage->entries + start;
     for (unsigned int i = 0; i < count; ++i, ++dest)
-        new (dest) PathSegment(segment);
+        new (dest) BSPathSmootherPOVLink(segment);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathSmootherPOVLink
 
@@ -1530,35 +1530,35 @@ int Find_BSNavmesh_BSScrapArrayAllocator_BSNavmesh(PointerArray* array, LookupKe
 
 // @f4 0x1424d2410
 namespace ns_Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor_BSScrapArrayAllocator {
-struct Entry
+struct BSFastNavmeshEdgeHandle
 {
-    uint64_t unk00;
-    uint16_t unk08;
+    uint64_t pNavMesh;
+    uint16_t usTriangle;
     uint16_t unk0a;
     uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t iEdgeIndex;
     uint32_t unk14;
 };
 
 struct EntryArray
 {
     uint64_t unk00;
-    Entry* items;
+    BSFastNavmeshEdgeHandle* items;
     uint32_t unk10;
     uint32_t unk14;
     uint32_t size;
 };
 
-uint32_t Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor_BSScrapArrayAllocator(EntryArray* array, const Entry* key, uint32_t start)
+uint32_t Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor_BSScrapArrayAllocator(EntryArray* array, const BSFastNavmeshEdgeHandle* key, uint32_t start)
 {
     uint32_t found = 0xFFFFFFFF;
     uint32_t index = start;
     while (index < array->size && found == 0xFFFFFFFF)
     {
-        const Entry* item = &array->items[index];
-        if (item->unk00 == key->unk00 &&
-            item->unk08 == key->unk08 &&
-            item->unk10 == key->unk10)
+        const BSFastNavmeshEdgeHandle* item = &array->items[index];
+        if (item->pNavMesh == key->pNavMesh &&
+            item->usTriangle == key->usTriangle &&
+            item->iEdgeIndex == key->iEdgeIndex)
         {
             found = index;
         }
@@ -1711,15 +1711,15 @@ enum CREATE_ASTARNODE_RESULT {
     CREATE_ASTARNODE_RESULT_OLD_BETTER = 2
 };
 
-struct Ndv {
-    void* ptr;
-    unsigned int value;
+struct BSPathSmootherPOVNode {
+    void* rPOV;
+    unsigned int eDir;
 };
 
 struct Node {
     float fCost;
     float fHeuristic;
-    Ndv nodeData;
+    BSPathSmootherPOVNode nodeData;
     char pad[0x60];
     unsigned __int64 iKey;
     Node* pParent;
@@ -1729,7 +1729,7 @@ struct Node {
 
 struct Helper {
     void* arena;
-    Ndv* rNodeData;
+    BSPathSmootherPOVNode* rNodeData;
 };
 
 struct Search {
@@ -1766,15 +1766,15 @@ CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_B
         goto done;
     }
 
-    Ndv const* pData = arHelper.rNodeData;
+    BSPathSmootherPOVNode const* pData = arHelper.rNodeData;
     Node* zeroNode = 0;
     Node* node = BSTObjectArena_Reserve_BSPathSmootherPOVNode(arHelper.arena);
     if (node) {
         node->fCost = 0.0f;
         node->fHeuristic = 0.0f;
-        node->nodeData.ptr = pData->ptr;
-        unsigned int* pValue = &node->nodeData.value;
-        *pValue = pData->value;
+        node->nodeData.rPOV = pData->rPOV;
+        unsigned int* pValue = &node->nodeData.eDir;
+        *pValue = pData->eDir;
         node->iKey = 0;
         node->pParent = 0;
         node->ppPrev = 0;
@@ -4914,11 +4914,11 @@ void* BSTBTreePolicy_Node_QLeftEntryNode_uint64(void* object, unsigned int index
 
 // @f4 0x1424d5ad0
 namespace ns_BSPathSmootherPOV_QLeftVert {
-struct Obj {
-    int m_value;
+struct BSPathSmootherPOV {
+    int eType;
 };
 
-bool BSPathSmootherPOV_QLeftVert(Obj* self) { return self->m_value == 0; }
+bool BSPathSmootherPOV_QLeftVert(BSPathSmootherPOV* self) { return self->eType == 0; }
 }   // namespace ns_BSPathSmootherPOV_QLeftVert
 
 // @f4 0x1424d5ae0

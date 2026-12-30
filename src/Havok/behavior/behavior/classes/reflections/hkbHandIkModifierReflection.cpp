@@ -94,9 +94,9 @@ void* getVtablehkbHandIkModifier()
 
 // @f4 0x141de46d0
 namespace ns_hkbHandIkModifier_Hand_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct Hand;
 
-struct Object
+struct Hand
 {
     uint8_t pad0[0x58];
     unsigned char m58; // +0x58
@@ -104,7 +104,7 @@ struct Object
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkbHandIkModifier_Hand_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkbHandIkModifier_Hand_ctor_hkFinishLoadedObjectFlag(Hand* apArg1)
 {
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m58);
     return apArg1;
@@ -134,7 +134,7 @@ namespace ns_hkbHandIkModifier_Hand_scalar_deleting_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 void hkStringPtr_dtor(void* arg);
 
-struct TaskData
+struct Hand
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -147,7 +147,7 @@ struct TaskData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    void* threadState;
+    void* m_localFrameName;
 };
 
 struct Dispatcher
@@ -173,9 +173,9 @@ struct ThreadContext
     Dispatcher* dispatcher;
 };
 
-TaskData* hkbHandIkModifier_Hand_scalar_deleting_dtor(TaskData* task, uint32_t flags)
+Hand* hkbHandIkModifier_Hand_scalar_deleting_dtor(Hand* task, uint32_t flags)
 {
-    hkStringPtr_dtor(&task->threadState);
+    hkStringPtr_dtor(&task->m_localFrameName);
 
     if ((flags & 1) != 0 && task != 0)
     {

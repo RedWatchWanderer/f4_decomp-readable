@@ -122,7 +122,7 @@ struct CellObject
     uint32_t flags;
 };
 
-struct CellGrid
+struct BGSTerrainNode
 {
     CellObject* BGSTerrainNode_GetNodeForPoint(const NiPoint3& point, uint32_t mode);
 };
@@ -133,23 +133,23 @@ struct CellObjectArray : BSTArrayHeapAllocator, BSTArrayBase
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);
 
-struct CellTracker
+struct BGSTerrainManager
 {
     uint64_t unk00;
-    uint64_t unk08;
-    CellGrid* grid;
+    uint64_t pWorld;
+    BGSTerrainNode* grid;
     uint32_t unk18;
     uint32_t mode;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t CullData_FrustNearLeft;
+    uint64_t CullData_FrustFarLeft;
+    uint64_t CullData_FrustNearRight;
+    uint64_t CullData_FrustFarRight;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t UpdateNodes_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
@@ -159,7 +159,7 @@ struct CellTracker
     void BGSTerrainManager_SetNeedsImmediateUpdate(const int32_t& cellX, const int32_t& cellY);
 };
 
-void CellTracker::BGSTerrainManager_SetNeedsImmediateUpdate(const int32_t& cellX, const int32_t& cellY)
+void BGSTerrainManager::BGSTerrainManager_SetNeedsImmediateUpdate(const int32_t& cellX, const int32_t& cellY)
 {
     float half = real_3f000000 * CELL_WIDTH_FLOAT;
     NiPoint3 point;
@@ -202,15 +202,15 @@ SearchNode* BGSTerrainNode_GetChunkForPoint(SearchNode* node, void* context, boo
 void* BGSTerrainChunk_GetTexture(SearchNode* node, bool alternate);
 
 // Owner object whose primary node lives at offset 0x10.
-struct SearchOwner {
+struct BGSTerrainManager {
     void* unk00;
-    void* unk08;
-    SearchNode* primaryNode;
+    void* pWorld;
+    SearchNode* pRootNode;
 };
 
 // Resolves the owner's primary node through the lookup helper and reads its payload.
-void* BGSTerrainManager_GetDiffuseTextureForPoint(SearchOwner* owner, void* context) {
-    SearchNode* node = owner->primaryNode;
+void* BGSTerrainManager_GetDiffuseTextureForPoint(BGSTerrainManager* owner, void* context) {
+    SearchNode* node = owner->pRootNode;
     if (node) {
         SearchNode* found = BGSTerrainNode_GetChunkForPoint(node, context, false);
         if (found) {
@@ -223,20 +223,20 @@ void* BGSTerrainManager_GetDiffuseTextureForPoint(SearchOwner* owner, void* cont
 
 // @f4 0x1407c2180
 namespace ns_BGSTerrainManager_GetNormalTextureForPoint {
-struct Object;
+struct BGSTerrainManager;
 
-struct Object
+struct BGSTerrainManager
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pRootNode;
 };
 
 unsigned __int64 BGSTerrainNode_GetChunkForPoint(unsigned __int64, unsigned __int64, unsigned int);
 unsigned int BGSTerrainChunk_GetTexture(unsigned __int64, unsigned int);
 
-unsigned int BGSTerrainManager_GetNormalTextureForPoint(Object* apThis, unsigned __int64 auiArg1)
+unsigned int BGSTerrainManager_GetNormalTextureForPoint(BGSTerrainManager* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 u102 = apThis->pRootNode;
 	if (u102)
 	{
 	unsigned __int64 chunkForPoint = BGSTerrainNode_GetChunkForPoint(u102, auiArg1, 0);
@@ -255,15 +255,15 @@ unsigned int BGSTerrainManager_GetNormalTextureForPoint(Object* apThis, unsigned
 namespace ns_BGSTerrainManager_GetChunkForPoint {
 extern void* BGSTerrainNode_GetChunkForPoint(void* object);
 
-struct Object
+struct BGSTerrainManager
 {
     uint8_t unknown000[0x10];
-    void* unknown010;
+    void* pRootNode;
 };
 
-void* BGSTerrainManager_GetChunkForPoint(Object* object)
+void* BGSTerrainManager_GetChunkForPoint(BGSTerrainManager* object)
 {
-    void* field = object->unknown010;
+    void* field = object->pRootNode;
     if (field)
         return BGSTerrainNode_GetChunkForPoint(field);
     return nullptr;
@@ -272,13 +272,13 @@ void* BGSTerrainManager_GetChunkForPoint(Object* object)
 
 // @f4 0x1407c21e0
 namespace ns_BGSTerrainManager_GetNodeForPoint {
-struct Object;
+struct BGSTerrainManager;
 struct Arg2;
 
-struct Object
+struct BGSTerrainManager
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pRootNode;
 };
 
 struct Arg2
@@ -288,9 +288,9 @@ struct Arg2
 
 unsigned int BGSTerrainNode_GetNodeForPoint(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned int BGSTerrainManager_GetNodeForPoint(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
+unsigned int BGSTerrainManager_GetNodeForPoint(BGSTerrainManager* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
 {
-	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 u102 = apThis->pRootNode;
 	if (u102)
 	{
 	return BGSTerrainNode_GetNodeForPoint(u102, auiArg1, apArg2->u0);
@@ -304,15 +304,15 @@ unsigned int BGSTerrainManager_GetNodeForPoint(Object* apThis, unsigned __int64 
 namespace ns_BGSTerrainManager_GetTreeBlockForPoint {
 extern void* BGSTerrainNode_GetTreeBlockForPoint(void* object);
 
-struct Object
+struct BGSTerrainManager
 {
     uint8_t unknown000[0x10];
-    void* unknown010;
+    void* pRootNode;
 };
 
-void* BGSTerrainManager_GetTreeBlockForPoint(Object* object)
+void* BGSTerrainManager_GetTreeBlockForPoint(BGSTerrainManager* object)
 {
-    void* field = object->unknown010;
+    void* field = object->pRootNode;
     if (field)
         return BGSTerrainNode_GetTreeBlockForPoint(field);
     return nullptr;
@@ -321,29 +321,29 @@ void* BGSTerrainManager_GetTreeBlockForPoint(Object* object)
 
 // @f4 0x1407c2220
 namespace ns_BGSTerrainManager_UpdateTreeLOD_TESObjectREFR {
-struct Arg1;
+struct TESObjectREFR;
 
-struct Arg1
+struct TESObjectREFR
 {
 	char pad00[0xb8];
-	unsigned __int64 ub8;
+	unsigned __int64 pParentCell;
 };
 
 void BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(unsigned __int64, unsigned __int64);
 
-void BGSTerrainManager_UpdateTreeLOD_TESObjectREFR(unsigned __int64 auiArg0, Arg1* apArg1)
+void BGSTerrainManager_UpdateTreeLOD_TESObjectREFR(unsigned __int64 auiArg0, TESObjectREFR* apArg1)
 {
-	BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(auiArg0, apArg1->ub8);
+	BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(auiArg0, apArg1->pParentCell);
 }
 }   // namespace ns_BGSTerrainManager_UpdateTreeLOD_TESObjectREFR
 
 // @f4 0x1407c2240
 namespace ns_BGSTerrainManager_UpdateTreeLOD_TESObjectCELL {
-struct Object {
+struct BGSTerrainManager {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* pRootNode;
     uint8_t unk18[0x14];
-    uint32_t unk2c;
+    uint32_t iTreeLevel;
 };
 
 struct Object2 {
@@ -369,7 +369,7 @@ void* BGSTerrainNode_GetNodeForPoint(void* manager, Object2* point, uint32_t fla
 void TESObjectCELL_GetDataXandY(void* source, Local* local, uint32_t* b);
 void BGSTerrainManager_SetNeedsImmediateUpdate(void* obj, Local* local, uint32_t* b);
 
-void BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(Object* obj, void* source)
+void BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(BGSTerrainManager* obj, void* source)
 {
     if (!source)
         return;
@@ -381,7 +381,7 @@ void BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(Object* obj, void* source)
 
     TESObjectCELL_GetWorldXandY(source, &x, &y);
 
-    void* manager = obj->unk10;
+    void* manager = obj->pRootNode;
 
     x += HALF_CELL_WIDTH_FLOAT;
     y += HALF_CELL_WIDTH_FLOAT;
@@ -393,7 +393,7 @@ void BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(Object* obj, void* source)
     if (!manager)
         return;
 
-    Result* result = (Result*)BGSTerrainNode_GetNodeForPoint(manager, &local.point, obj->unk2c);
+    Result* result = (Result*)BGSTerrainNode_GetNodeForPoint(manager, &local.point, obj->iTreeLevel);
     if (!result)
         return;
 
@@ -406,52 +406,52 @@ void BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(Object* obj, void* source)
 
 // @f4 0x1407c2310
 namespace ns_BGSTerrainManager_UpdateMultiBoundVisibility {
-struct Object;
+struct BGSTerrainManager;
 struct Localm1a8;
-struct Arg1;
+struct NiCamera;
 
-struct Object
+struct BGSTerrainManager
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pRootNode;
 };
 
 struct Localm1a8
 {
 	char pad00[0x18];
-	Arg1* p18;
+	NiCamera* p18;
 	char pad20[0x180];
 };
 
-struct Member160_Arg1
+struct NiFrustum
 {
 	char data[0x8];
 };
 
-struct Arg1
+struct NiCamera
 {
 	char pad00[0x160];
-	Member160_Arg1 k160;
+	NiFrustum m_kViewFrustum;
 };
 
 unsigned char BSPreCulledObjects_QEnabled();
 void BSCullingProcess_ctor(void*, unsigned int);
 void NiCullingProcess_SetFrustum(void*, void*);
-void BGSTerrainChunk_UpdateMultiBoundVisibility(Arg1*, void*);
-void BGSDistantObjectBlock_UpdateMultiBoundVisibility(Arg1*, void*);
+void BGSTerrainChunk_UpdateMultiBoundVisibility(NiCamera*, void*);
+void BGSDistantObjectBlock_UpdateMultiBoundVisibility(NiCamera*, void*);
 void BSCullingProcess_dtor(void*);
 
-void BGSTerrainManager_UpdateMultiBoundVisibility(Object* apThis, Arg1* apArg1)
+void BGSTerrainManager_UpdateMultiBoundVisibility(BGSTerrainManager* apThis, NiCamera* apArg1)
 {
 	Localm1a8 kLocalm1a8;
 	unsigned char enabled = BSPreCulledObjects_QEnabled();
 	if (!(unsigned char)enabled)
 	{
-	if (apThis->u10)
+	if (apThis->pRootNode)
 	{
 	BSCullingProcess_ctor(&kLocalm1a8, 0);
 	kLocalm1a8.p18 = apArg1;
-	NiCullingProcess_SetFrustum(&kLocalm1a8, &apArg1->k160);
+	NiCullingProcess_SetFrustum(&kLocalm1a8, &apArg1->m_kViewFrustum);
 	BGSTerrainChunk_UpdateMultiBoundVisibility(apArg1, &kLocalm1a8);
 	BGSDistantObjectBlock_UpdateMultiBoundVisibility(apArg1, &kLocalm1a8);
 	BSCullingProcess_dtor(&kLocalm1a8);
@@ -692,23 +692,23 @@ void BGSTerrainManager_SetMapMode(uint64_t self, uint64_t abValue)
 
 // @f4 0x1407c29b0
 namespace ns_BGSTerrainManager_LoadMap {
-struct Object;
+struct BGSTerrainManager;
 
-struct Object
+struct BGSTerrainManager
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pRootNode;
 };
 
 void BGSTerrainNode_RefreshSettings();
 unsigned __int64 BGSTerrainChunk_AllocateStaticData();
 void BGSTerrainNode_LoadMapData(unsigned __int64);
 
-void BGSTerrainManager_LoadMap(Object* apThis)
+void BGSTerrainManager_LoadMap(BGSTerrainManager* apThis)
 {
 	BGSTerrainNode_RefreshSettings();
 	unsigned __int64 allocateStaticData = BGSTerrainChunk_AllocateStaticData();
-	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 u102 = apThis->pRootNode;
 	if (u102)
 	{
 	unsigned __int64 v1 = allocateStaticData;
@@ -721,17 +721,17 @@ void BGSTerrainManager_LoadMap(Object* apThis)
 // @f4 0x1407c29f0
 namespace ns_BGSTerrainManager_FinishAllLoads {
 // The manager objects reset here.  src: reasoned name
-struct Manager {
+struct IEntryDB {
     virtual void s0();
     virtual void s1();
     virtual void Reset();   // +0x10
 };
 
-extern "C" Manager* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
-extern "C" Manager* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
-extern "C" Manager* BSTSingletonSDMBase_pinstanceS_BGSBttDB;
+extern "C" IEntryDB* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
+extern "C" IEntryDB* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
+extern "C" IEntryDB* BSTSingletonSDMBase_pinstanceS_BGSBttDB;
 
-extern "C" void BSResource_IEntryDB_FlushLoads(Manager* manager, int32_t value, int32_t count);
+extern "C" void BSResource_IEntryDB_FlushLoads(IEntryDB* manager, int32_t value, int32_t count);
 
 // Resets three managers and then flushes each one.  src: reasoned name
 void BGSTerrainManager_FinishAllLoads(void)
@@ -831,27 +831,27 @@ struct CameraSettings {
 };
 extern float DEG_TO_RAD_BGSTerrainManager;
 extern CameraSettings* Main_spWorldRoot;
-struct Point {
+struct NiPoint2 {
     float x, y;
-    explicit Point(const Vector3& v) : x(v.x), y(v.y) {}
-    Point(float xValue, float yValue) : x(xValue), y(yValue) {}
-    Point& operator+=(const Point& other) {
+    explicit NiPoint2(const Vector3& v) : x(v.x), y(v.y) {}
+    NiPoint2(float xValue, float yValue) : x(xValue), y(yValue) {}
+    NiPoint2& operator+=(const NiPoint2& other) {
         x += other.x;
         y += other.y;
         return *this;
     }
-    Point& operator*=(float factor) {
+    NiPoint2& operator*=(float factor) {
         x *= factor;
         y *= factor;
         return *this;
     }
-    Point operator+(const Point& right) const {
-        Point result = *this;
+    NiPoint2 operator+(const NiPoint2& right) const {
+        NiPoint2 result = *this;
         result += right;
         return result;
     }
-    Point operator*(float factor) const {
-        Point result = *this;
+    NiPoint2 operator*(float factor) const {
+        NiPoint2 result = *this;
         result *= factor;
         return result;
     }
@@ -869,12 +869,12 @@ struct NiCamera {
     char projection[0xc0];
     float nearDistance, farDistance;
 };
-struct FrustumFootprint {
+struct BGSTerrainManager {
     char bounds[0x40];
-    Point nearRight, farLeft, nearLeft, farRight;
+    NiPoint2 nearRight, farLeft, nearLeft, farRight;
     void BGSTerrainManager_RecomputeQuickCullData(const NiCamera* camera);
 };
-void FrustumFootprint::BGSTerrainManager_RecomputeQuickCullData(const NiCamera* camera) {
+void BGSTerrainManager::BGSTerrainManager_RecomputeQuickCullData(const NiCamera* camera) {
     float nearPlane = camera->nearDistance;
     float farPlane = camera->farDistance;
     float slope = tanf(Main_spWorldRoot->fieldOfView * DEG_TO_RAD_BGSTerrainManager * 0.5f);
@@ -882,11 +882,11 @@ void FrustumFootprint::BGSTerrainManager_RecomputeQuickCullData(const NiCamera* 
     const Vector3 worldDirection = camera->forward.xyz();
     float nearWidth = slope * nearPlane;
     float farWidth = slope * farPlane;
-    Point position(worldPosition);
-    Point right(camera->right.x, camera->right.y);
-    Point forward(worldDirection);
-    Point nearCenter = position + forward * nearPlane;
-    Point farCenter = position + forward * farPlane;
+    NiPoint2 position(worldPosition);
+    NiPoint2 right(camera->right.x, camera->right.y);
+    NiPoint2 forward(worldDirection);
+    NiPoint2 nearCenter = position + forward * nearPlane;
+    NiPoint2 farCenter = position + forward * farPlane;
     nearRight = nearCenter + right * nearWidth;
     nearLeft = nearCenter + right * -nearWidth;
     farRight = farCenter + right * farWidth;
@@ -920,30 +920,30 @@ uint32_t BGSTerrainManager_SetCullState(uint64_t self, uint64_t arCullState)
 
 // @f4 0x1407c2d80
 namespace ns_BGSTerrainManager_RestoreCullState {
-struct Object;
+struct BGSTerrainManager;
 
 #pragma pack(push, 1)
-struct Object
+struct BGSTerrainManager
 {
 	char pad00[0x30];
 	unsigned int u30;
-	unsigned char u34;
+	unsigned char SavedCullState_bCullInstanced;
 	unsigned int u35;
-	unsigned char u39;
-	unsigned char u3a;
+	unsigned char ActiveCullState_bCullInstanced;
+	unsigned char bCullActive;
 };
 #pragma pack(pop)
 
 unsigned __int64 BGSTerrainManager_SetupActiveCullState();
 
-void BGSTerrainManager_RestoreCullState(Object* apThis)
+void BGSTerrainManager_RestoreCullState(BGSTerrainManager* apThis)
 {
 	apThis->u35 = apThis->u30;
-	apThis->u39 = (unsigned char)apThis->u34;
-	unsigned char u342 = apThis->u34;
+	apThis->ActiveCullState_bCullInstanced = (unsigned char)apThis->SavedCullState_bCullInstanced;
+	unsigned char u342 = apThis->SavedCullState_bCullInstanced;
 	unsigned __int64 setupActiveCullState = BGSTerrainManager_SetupActiveCullState();
 	unsigned __int64 v1 = setupActiveCullState;
-	apThis->u3a = 0;
+	apThis->bCullActive = 0;
 }
 }   // namespace ns_BGSTerrainManager_RestoreCullState
 
@@ -996,17 +996,17 @@ void* BlockAllocatorState::AllocateFixedBlock()
 
 // @f4 0x1407c2de0
 namespace ns_BGSTerrainManager_QNodeIsFromBuffer {
-struct Object
+struct BGSTerrainManager
 {
     uint8_t unknown000[0xb8];
-    uint64_t lower;
+    uint64_t pChildNodeBufferStart;
     uint8_t unknown0c0[0x8];
-    uint64_t upper;
+    uint64_t pChildNodeBufferEnd;
 };
 
-bool BGSTerrainManager_QNodeIsFromBuffer(const Object* object, uint64_t value)
+bool BGSTerrainManager_QNodeIsFromBuffer(const BGSTerrainManager* object, uint64_t value)
 {
-    if (value >= object->lower && value < object->upper)
+    if (value >= object->pChildNodeBufferStart && value < object->pChildNodeBufferEnd)
         return true;
     return false;
 }
@@ -1251,21 +1251,21 @@ extern "C" void* MemoryManager_Allocate(void*, uint64_t, uint32_t, bool);
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* MemoryManager_Instance_cbuffer;
 
-struct Terrain {
+struct BGSTerrainManager {
     uint8_t pad[0x20];
-    uint32_t capacity;   // +0x20
-    uint32_t size;       // +0x24
+    uint32_t iMinLevel;   // +0x20
+    uint32_t iRootLevel;       // +0x24
     uint8_t pad2[0x8c];
-    uint32_t countB4;    // +0xb4
-    uint8_t* buffer;     // +0xb8
-    uint8_t* fieldC0;    // +0xc0
-    uint8_t* fieldC8;    // +0xc8
+    uint32_t uiTotalChildNodes;    // +0xb4
+    uint8_t* pChildNodeBufferStart;     // +0xb8
+    uint8_t* pChildNodeBufferCurr;    // +0xc0
+    uint8_t* pChildNodeBufferEnd;    // +0xc8
 };
 
-uint8_t* BGSTerrainManager_InitChildNodeBuffer(Terrain* self)
+uint8_t* BGSTerrainManager_InitChildNodeBuffer(BGSTerrainManager* self)
 {
-    uint32_t size = self->size;
-    uint32_t cap = self->capacity;
+    uint32_t size = self->iRootLevel;
+    uint32_t cap = self->iMinLevel;
     uint32_t d = 4;
     uint32_t n = d - 3;
     if (size > cap) {
@@ -1275,13 +1275,13 @@ uint8_t* BGSTerrainManager_InitChildNodeBuffer(Terrain* self)
             d <<= 2;
         } while (size > cap);
     }
-    self->countB4 = n;
+    self->uiTotalChildNodes = n;
     uint32_t bytes = n * 5 * 16;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     uint8_t* p = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
-    self->buffer = p;
-    self->fieldC0 = p + 0x50;
-    self->fieldC8 = p + bytes;
+    self->pChildNodeBufferStart = p;
+    self->pChildNodeBufferCurr = p + 0x50;
+    self->pChildNodeBufferEnd = p + bytes;
     return p;
 }
 }   // namespace ns_BGSTerrainManager_InitChildNodeBuffer
@@ -1336,13 +1336,13 @@ void PoolOwner::FreeEntries()
 
 // @f4 0x1407c3a80
 namespace ns_BGSTerrainManager_SetupActiveCullState {
-struct Settings {
+struct BGSTerrainManager {
     uint8_t unk00[0x35];
-    uint8_t flag35;
-    uint8_t flag36;
-    uint8_t unk37;
-    uint8_t flag38;
-    uint8_t flag39;
+    uint8_t ActiveCullState_bCullRoot;
+    uint8_t ActiveCullState_bCullLand;
+    uint8_t ActiveCullState_bCullTrees;
+    uint8_t ActiveCullState_bCullObjects;
+    uint8_t ActiveCullState_bCullInstanced;
 };
 
 struct Dispatcher {
@@ -1406,12 +1406,12 @@ extern Dispatcher* BGSTerrainManager_spLODObjectRoot;
 
 State* BSDistantObjectInstanceRenderer_QInstance();
 
-void BGSTerrainManager_SetupActiveCullState(Settings* settings)
+void BGSTerrainManager_SetupActiveCullState(BGSTerrainManager* settings)
 {
-    BGSTerrainManager_spLODRoot->unk168(settings->flag35);
-    BGSTerrainManager_spLODLandRoot->unk168(settings->flag35 || settings->flag36);
-    BGSTerrainManager_spLODObjectRoot->unk168(settings->flag35 || settings->flag38);
-    bool flag = settings->flag39 == 0;
+    BGSTerrainManager_spLODRoot->unk168(settings->ActiveCullState_bCullRoot);
+    BGSTerrainManager_spLODLandRoot->unk168(settings->ActiveCullState_bCullRoot || settings->ActiveCullState_bCullLand);
+    BGSTerrainManager_spLODObjectRoot->unk168(settings->ActiveCullState_bCullRoot || settings->ActiveCullState_bCullObjects);
+    bool flag = settings->ActiveCullState_bCullInstanced == 0;
     BSDistantObjectInstanceRenderer_QInstance()->flag70 = flag;
 }
 }   // namespace ns_BGSTerrainManager_SetupActiveCullState
@@ -1537,12 +1537,12 @@ struct Owner {
 extern Owner* tes_2;
 
 // Something that asks for the point; nothing of it is used.
-struct PointUser {
+struct BGSTerrainManager {
     NiPoint3 BGSTerrainManager_GetActiveOffset() const;
 };
 
 // The point from the owner's source when there is a holder, else the fallback point turned around.
-NiPoint3 PointUser::BGSTerrainManager_GetActiveOffset() const
+NiPoint3 BGSTerrainManager::BGSTerrainManager_GetActiveOffset() const
 {
     Owner* owner = tes_2;
     if (owner->holder) {
@@ -2046,9 +2046,9 @@ Obj* BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_ctor_BGSTerrainManager(Obj* s
 namespace ns_BGSTerrainUpdateManager_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+struct BGSTerrainUpdateManager { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BGSTerrainUpdateManager_ctor(Obj* self)
+BGSTerrainUpdateManager* BGSTerrainUpdateManager_ctor(BGSTerrainUpdateManager* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
@@ -2108,11 +2108,11 @@ void BGSTerrainNodePtrArray::BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_dtor(
 
 // @f4 0x1407c4660
 namespace ns_BGSTerrainUpdateManager_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct BGSTerrainUpdateManager : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(BGSTerrainUpdateManager* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void BGSTerrainUpdateManager_dtor(Arr* self)
+void BGSTerrainUpdateManager_dtor(BGSTerrainUpdateManager* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -2155,20 +2155,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct BGSTerrainUpdateManager {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t PendingUpdates_iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* BGSTerrainUpdateManager_scalar_deleting_dtor(ArrayObject* object, uint32_t flags)
+void* BGSTerrainUpdateManager_scalar_deleting_dtor(BGSTerrainUpdateManager* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->PendingUpdates_iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->PendingUpdates_iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)

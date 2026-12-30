@@ -70,7 +70,7 @@ public:
   virtual void v00();
   virtual float GetActorValue(ActorValueInfo &arInfo);
 };
-struct LoadedRefData {
+struct LOADED_REF_DATA {
   char pad[0x20];
   unsigned char flags;
   bool QActive() const { return flags & 1; }
@@ -223,7 +223,7 @@ public:
   char pad60[0x58];
   TESObjectCELL *pParentCell;
   char padC0[0x30];
-  LoadedRefData *pLoadedData;
+  LOADED_REF_DATA *pLoadedData;
   char padF8[8];
   ExtraDataList *extraList;
   bool IsSpline() const;
@@ -422,14 +422,14 @@ __forceinline void NotifyPowerLinks(const Workshop::ContextData &arContext, TESO
     ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(apRefr->extraList, powerLinks, apKeyword);
   }
 }
-struct AabbStorage {
+struct hkAabb {
   __declspec(align(16)) float bounds[8];
 };
 struct AabbVisitor {
-  AabbStorage &aabb;
+  hkAabb &aabb;
 };
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40(NiAVObject *apObject, AabbVisitor &arVisit);
-extern void hknpWorld_activateBodiesInAabb_hkAabb(hknpBSWorld *self, AabbStorage const &aabb);
+extern void hknpWorld_activateBodiesInAabb_hkAabb(hknpBSWorld *self, hkAabb const &aabb);
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 extern void hknpBSWorld_markForWrite(const hknpBSWorld *);
 extern void hknpBSWorld_unmarkForWrite(const hknpBSWorld *);
@@ -526,7 +526,7 @@ void Workshop::FinishDestroyItem(const ContextData &arContext, RefrPointer &arsp
       if (pbhkWorld && pbhkWorld->pWorld) {
         hknpBSWorld *pWorld = pbhkWorld->pWorld;
         WorldLock lock(pWorld);
-        AabbStorage refrAabb;
+        hkAabb refrAabb;
         AabbVisitor visit = {refrAabb};
         BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40(arspRefr->Get3D(), visit);
         hknpWorld_activateBodiesInAabb_hkAabb(pWorld, refrAabb);

@@ -8,10 +8,10 @@
 
 // @f4 0x141bd7ea0
 namespace ns_NiVectorExtraData_CopyMembers {
-struct Object;
+struct NiVectorExtraData;
 struct Arg1;
 
-struct Object
+struct NiVectorExtraData
 {
 	char pad00[0x18];
 	unsigned int u18;
@@ -31,7 +31,7 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void NiVectorExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiVectorExtraData_CopyMembers(NiVectorExtraData* apThis, Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
 	apArg1->u18 = apThis->u18;
@@ -45,7 +45,7 @@ void NiVectorExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x141bd7ee0
 namespace ns_NiVectorExtraData_LoadBinary {
 // The binary input of a stream.
-struct StreamInput
+struct NiBinaryStream
 {
     virtual void unk00();
     virtual void unk01();
@@ -54,7 +54,7 @@ struct StreamInput
     virtual void unk04();
     virtual uint64_t Read(void* buffer, uint32_t size); // slot 5
 
-    uint64_t position; // 0x08
+    uint64_t m_uiAbsoluteCurrentPos; // 0x08
 };
 
 // src: RTTI
@@ -64,15 +64,15 @@ public:
     // Reads raw bytes and advances the position.
     void ReadBytes(void* buffer, uint32_t size)
     {
-        StreamInput* in = input;
-        in->position += in->Read(buffer, size);
+        NiBinaryStream* in = input;
+        in->m_uiAbsoluteCurrentPos += in->Read(buffer, size);
     }
 
     uint8_t                unk000[0x398];
-    StreamInput* input; // 0x398
+    NiBinaryStream* input; // 0x398
 };
 
-struct Object
+struct NiVectorExtraData
 {
     void NiVectorExtraData_LoadBinary(NiStream* stream);
 
@@ -83,10 +83,10 @@ struct Object
     uint32_t unk24; // 0x24
 };
 
-void NiExtraData_LoadBinary(Object* object, NiStream* stream); // base class load
+void NiExtraData_LoadBinary(NiVectorExtraData* object, NiStream* stream); // base class load
 
 // Loads the base, then four 32-bit values.
-void Object::NiVectorExtraData_LoadBinary(NiStream* stream)
+void NiVectorExtraData::NiVectorExtraData_LoadBinary(NiStream* stream)
 {
     NiExtraData_LoadBinary(this, stream);
     stream->ReadBytes(&unk18, 4);
@@ -204,10 +204,10 @@ extern "C" NiVectorExtraData* NiVectorExtraData_ctor_float(NiVectorExtraData* se
 
 // @f4 0x141bd81a0
 namespace ns_NiVectorExtraData_ctor_NiPoint3 {
-struct Object;
+struct NiVectorExtraData;
 struct Arg1;
 
-struct Object
+struct NiVectorExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -227,7 +227,7 @@ struct Arg1
 extern void* NiVectorExtraData_vftable[];
 void NiExtraData_ctor();
 
-Object* NiVectorExtraData_ctor_NiPoint3(Object* apThis, Arg1* apArg1)
+NiVectorExtraData* NiVectorExtraData_ctor_NiPoint3(NiVectorExtraData* apThis, Arg1* apArg1)
 {
 	NiExtraData_ctor();
 	apThis->pVtable = NiVectorExtraData_vftable;
@@ -244,7 +244,7 @@ Object* NiVectorExtraData_ctor_NiPoint3(Object* apThis, Arg1* apArg1)
 
 // @f4 0x141bd8240
 namespace ns_NiVectorExtraData_ctor {
-struct Object
+struct NiVectorExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -252,9 +252,9 @@ struct Object
 	unsigned __int64 u20;
 };
 extern void* NiVectorExtraData_vftable[];
-void NiExtraData_ctor(Object* apThis);
+void NiExtraData_ctor(NiVectorExtraData* apThis);
 
-Object* NiVectorExtraData_ctor(Object* apThis)
+NiVectorExtraData* NiVectorExtraData_ctor(NiVectorExtraData* apThis)
 {
 	NiExtraData_ctor(apThis);
 	apThis->pVtable = NiVectorExtraData_vftable;

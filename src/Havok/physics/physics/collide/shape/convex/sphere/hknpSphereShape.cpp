@@ -149,23 +149,23 @@ float hknpSphereShape_calcMinAngleBetweenFaces()
 
 // @f4 0x1415783b0
 namespace ns_hknpSphereShape_buildMassProperties {
-struct Object {
+struct hknpSphereShape {
     uint8_t unk00[0x14];
-    float unk14;
+    float m_convexRadius;
     uint8_t unk18[0x18];
-    uint16_t unk30;
-    uint16_t unk32;
+    uint16_t m_vertices_m_size;
+    uint16_t m_vertices_m_offset;
 };
 
 void hknpShapeUtil_buildSphereMassProperties(void* output, void* arg, void* end, float value, void* extra);
-void hknpShape_buildMassProperties(Object* self, void* arg, void* extra);
+void hknpShape_buildMassProperties(hknpSphereShape* self, void* arg, void* extra);
 
-void hknpSphereShape_buildMassProperties(Object* self, void* arg, void* extra)
+void hknpSphereShape_buildMassProperties(hknpSphereShape* self, void* arg, void* extra)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x30;
     uint16_t offset = *reinterpret_cast<uint16_t*>(base + 2);
     int result;
-    hknpShapeUtil_buildSphereMassProperties(&result, arg, base + offset, self->unk14, extra);
+    hknpShapeUtil_buildSphereMassProperties(&result, arg, base + offset, self->m_convexRadius, extra);
     if (result == 1)
         hknpShape_buildMassProperties(self, arg, extra);
 }

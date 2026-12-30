@@ -3160,9 +3160,9 @@ struct DestData {
     DestData(const DestData* s) : a(s->a), b(s->b), c(s->c), d(s->d), e(s->e) {}
 };
 
-struct IdPair {
-    uint32_t first;
-    uint32_t second;
+struct AITimer {
+    uint32_t fStartTime;
+    uint32_t fTargetTime;
 };
 
 class SubList_BSTArray_ctor_BSTTuple_CombatPathUtilities {
@@ -3176,7 +3176,7 @@ public:
     CombatPathDestinationRef(const CombatPathDestinationRef* src) : DestData(src), value(src->value), ids(src->ids) {}
     virtual ~CombatPathDestinationRef();
     uint32_t value;    // +0x28
-    IdPair ids;        // +0x2c
+    AITimer ids;        // +0x2c
     uint32_t unk34;
 };
 
@@ -3468,26 +3468,26 @@ void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bo
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);                      // src: symbol map (MemoryManager::Deallocate)
 
 // Reference-counted object (count at 0x08), released through its first virtual function.
-class Shared {
+class CombatPathingRequest {
 public:
     virtual void Unk00(uint32_t flags);     // called with 1 when the last reference goes
 
     // Drops one reference; the last one releases the object.
     void DecRef()
     {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&unk08)) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0)
             Unk00(1);
     }
 
-    uint32_t unk08;                 // 0x08  reference count
+    uint32_t uiRefCount;                 // 0x08  reference count
 };
 
 // Owning reference to a Shared.
 struct SharedRef {
-    SharedRef(Shared* target) : object(target)
+    SharedRef(CombatPathingRequest* target) : object(target)
     {
         if (object)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->unk08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
     }
     ~SharedRef()
     {
@@ -3495,7 +3495,7 @@ struct SharedRef {
             object->DecRef();
     }
 
-    Shared* object;
+    CombatPathingRequest* object;
 };
 
 // The 0xB0-byte request object, reference counted at 0x00.
@@ -3529,7 +3529,7 @@ struct RequestRef {
 
 // The object whose first field the request is made for.
 struct Source {
-    Shared* target;       // 0x00
+    CombatPathingRequest* target;       // 0x00
 };
 
 struct Queue;
@@ -4227,23 +4227,23 @@ struct SharedPointer {
     }
 };
 
-struct CountedBase {
+struct BSPathingRequest {
     virtual void* DeleteThis(uint32_t flags);
     virtual int GetType();
-    int field_08;
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&field_08)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             DeleteThis(1);
         }
     }
 };
 
 struct CountedPointer {
-    CountedBase* object;
+    BSPathingRequest* object;
     CountedPointer(const CountedPointer& other) {
         object = other.object;
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->field_08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     ~CountedPointer() {
@@ -4314,23 +4314,23 @@ struct SharedPointer {
     }
 };
 
-struct CountedBase {
+struct BSPathingRequest {
     virtual void* DeleteThis(uint32_t flags);
     virtual int GetType();
-    int field_08;
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&field_08)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             DeleteThis(1);
         }
     }
 };
 
 struct CountedPointer {
-    CountedBase* object;
+    BSPathingRequest* object;
     CountedPointer(const CountedPointer& other) {
         object = other.object;
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->field_08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     ~CountedPointer() {
@@ -4463,43 +4463,43 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Allocated{static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}};
 struct Inner_PathingRequestFlyLand_ctor:Allocated{char fields[0x180];Inner_PathingRequestFlyLand_ctor();};
-struct Outer_CombatPathingRequestAdapter_ctor:Allocated{virtual void Destroy(unsigned);long count;char fields[0x164];Outer_CombatPathingRequestAdapter_ctor(Inner_PathingRequestFlyLand_ctor*);};
-struct Owner{Outer_CombatPathingRequestAdapter_ctor* value;Outer_CombatPathingRequestAdapter_ctor* CombatPathRequestAdapter_PathingRequestFlyLand_CreateRequest();};
-Outer_CombatPathingRequestAdapter_ctor* Owner::CombatPathRequestAdapter_PathingRequestFlyLand_CreateRequest(){Outer_CombatPathingRequestAdapter_ctor* created=new Outer_CombatPathingRequestAdapter_ctor(new Inner_PathingRequestFlyLand_ctor);Outer_CombatPathingRequestAdapter_ctor* old=value;if(created!=old){if(created)_InterlockedIncrement(&created->count);value=created;if(old&&!_InterlockedDecrement(&old->count))old->Destroy(1);}return value;}
+struct CombatPathingRequestAdapter:Allocated{virtual void Destroy(unsigned);long count;char fields[0x164];CombatPathingRequestAdapter(Inner_PathingRequestFlyLand_ctor*);};
+struct Owner{CombatPathingRequestAdapter* value;CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFlyLand_CreateRequest();};
+CombatPathingRequestAdapter* Owner::CombatPathRequestAdapter_PathingRequestFlyLand_CreateRequest(){CombatPathingRequestAdapter* created=new CombatPathingRequestAdapter(new Inner_PathingRequestFlyLand_ctor);CombatPathingRequestAdapter* old=value;if(created!=old){if(created)_InterlockedIncrement(&created->count);value=created;if(old&&!_InterlockedDecrement(&old->count))old->Destroy(1);}return value;}
 }   // namespace ns_CombatPathRequestAdapter_PathingRequestFlyLand_CreateRequest
 
 // @f4 0x14122c7e0
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFollow {
 
-struct RefCounted;
+struct CombatPathingRequest;
 
 struct RefCountedVtable
 {
-    void* (*destroy)(RefCounted* object, uint32_t flags);
+    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
 };
 
-struct RefCounted
+struct CombatPathingRequest
 {
     const RefCountedVtable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
 };
 
 struct RefPtr
 {
-    RefCounted* object;
+    CombatPathingRequest* object;
 
     RefPtr() : object(0) {}
     RefPtr(const RefPtr& other) : object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     RefPtr& operator=(const RefPtr& other)
     {
         RefPtr copy(other);
-        RefCounted* previous = object;
+        CombatPathingRequest* previous = object;
         if (previous != copy.object) {
             object = copy.object;
             copy.object = previous;
@@ -4508,9 +4508,9 @@ struct RefPtr
     }
     ~RefPtr() { Release(object); }
 
-    static void Release(RefCounted* target)
+    static void Release(CombatPathingRequest* target)
     {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->refCount)) == 0) {
+        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
             target->vtable->destroy(target, 1);
         }
     }
@@ -4554,35 +4554,35 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFollow(RefPtr* destinatio
 // @f4 0x14122c880
 namespace ns_CombatPathRequest_CombatPathingRequestStandard_LoadGame {
 
-struct RefCounted;
+struct CombatPathingRequest;
 
 struct RefCountedVtable
 {
-    void* (*destroy)(RefCounted* object, uint32_t flags);
+    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
 };
 
-struct RefCounted
+struct CombatPathingRequest
 {
     const RefCountedVtable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
 };
 
 struct RefPtr
 {
-    RefCounted* object;
+    CombatPathingRequest* object;
 
     RefPtr() : object(0) {}
     RefPtr(const RefPtr& other) : object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     RefPtr& operator=(const RefPtr& other)
     {
         RefPtr copy(other);
-        RefCounted* previous = object;
+        CombatPathingRequest* previous = object;
         if (previous != copy.object) {
             object = copy.object;
             copy.object = previous;
@@ -4591,9 +4591,9 @@ struct RefPtr
     }
     ~RefPtr() { Release(object); }
 
-    static void Release(RefCounted* target)
+    static void Release(CombatPathingRequest* target)
     {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->refCount)) == 0) {
+        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
             target->vtable->destroy(target, 1);
         }
     }
@@ -4658,13 +4658,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -4673,7 +4673,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -4765,13 +4765,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -4780,7 +4780,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -4871,13 +4871,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -4886,7 +4886,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -4978,13 +4978,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -4993,7 +4993,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -5084,13 +5084,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -5099,7 +5099,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -5191,13 +5191,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -5206,7 +5206,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -5297,13 +5297,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -5312,7 +5312,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -5404,13 +5404,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -5419,7 +5419,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -5510,13 +5510,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -5525,7 +5525,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -5617,13 +5617,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -5632,7 +5632,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -5723,13 +5723,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -5738,7 +5738,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -5830,13 +5830,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -5845,7 +5845,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -5936,13 +5936,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -5951,7 +5951,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -6043,13 +6043,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -6058,7 +6058,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -6149,13 +6149,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -6164,7 +6164,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -6256,13 +6256,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -6271,7 +6271,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -6362,13 +6362,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -6377,7 +6377,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -6469,13 +6469,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -6484,7 +6484,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -6575,13 +6575,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -6590,7 +6590,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -6682,13 +6682,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -6697,7 +6697,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -6788,13 +6788,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -6803,7 +6803,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -6895,13 +6895,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -6910,7 +6910,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -7001,13 +7001,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -7016,7 +7016,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -7108,13 +7108,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -7123,7 +7123,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -7214,13 +7214,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -7229,7 +7229,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -7321,13 +7321,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -7336,7 +7336,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -7427,13 +7427,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -7442,7 +7442,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -7534,13 +7534,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -7549,7 +7549,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -7640,13 +7640,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -7655,7 +7655,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -7747,13 +7747,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -7762,7 +7762,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -7853,13 +7853,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -7868,7 +7868,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -7959,13 +7959,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -7974,7 +7974,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -8066,13 +8066,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -8081,7 +8081,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -8172,13 +8172,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -8187,7 +8187,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -8279,13 +8279,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -8294,7 +8294,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -8385,13 +8385,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -8400,7 +8400,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -8492,13 +8492,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -8507,7 +8507,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -8598,13 +8598,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -8613,7 +8613,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }
@@ -8705,13 +8705,13 @@ static inline void* GetMemMgr()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct RefObj {
+struct CombatPathingRequest {
     virtual void Destroy(uint32_t flags) = 0;
     volatile long refCount;
 };
 
 struct SmartPtr1 {
-    RefObj* ptr;
+    CombatPathingRequest* ptr;
 
     SmartPtr1(const SmartPtr1& other) : ptr(other.ptr) {
         if (ptr) {
@@ -8720,7 +8720,7 @@ struct SmartPtr1 {
     }
 
     ~SmartPtr1() {
-        RefObj* p = ptr;
+        CombatPathingRequest* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->Destroy(1);
         }

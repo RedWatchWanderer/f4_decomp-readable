@@ -47,14 +47,14 @@
 
 // @f4 0x14248c370
 namespace ns_BSScrapNavmeshInfoPath_ctor {
-struct Object;
+struct BSScrapNavmeshInfoPath;
 struct Object2;
 
-struct Object
+struct BSScrapNavmeshInfoPath
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
+    void* Infos_pScrapHeap; // +0x0
+    void* Infos_pBuffer; // +0x8
+    int Infos_uiAllocSize; // +0x10
     uint8_t pad14[0x4];
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
@@ -80,19 +80,19 @@ extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_ctor(void*);
 void BSTArrayBase_SetAllocSize(void*, void*, int, int, int);
 
-void* BSScrapNavmeshInfoPath_ctor(Object* apArg1)
+void* BSScrapNavmeshInfoPath_ctor(BSScrapNavmeshInfoPath* apArg1)
 {
     StackObj30 tmp;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->Infos_pScrapHeap = 0;
+    apArg1->Infos_pBuffer = 0;
+    apArg1->Infos_uiAllocSize = 0;
     BSTArrayBase_ctor(&apArg1->m18);
     Object2* sub = (Object2*)&apArg1->m20;
     sub->m0 = 0;
     sub->m8 = 0;
     sub->m10 = 0;
     BSTArrayBase_ctor(&sub->m18);
-    int value2 = apArg1->m10;
+    int value2 = apArg1->Infos_uiAllocSize;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     BSTArrayBase_SetAllocSize(&apArg1->m18, &tmp, value2, 0 + 0x20, 8);
@@ -158,7 +158,7 @@ FindTriangleForLocationWaterFilter::FindTriangleForLocationWaterFilter(float hei
 
 // @f4 0x14248c7a0
 namespace ns_BSPathing_ctor {
-struct Object;
+struct BSPathing;
 struct Object2;
 struct Object3;
 struct Array;
@@ -171,7 +171,7 @@ Object3* BSReadWriteLock_ctor(void*) throw();
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 
-struct Object
+struct BSPathing
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -181,8 +181,8 @@ struct Object
     unsigned char m28; // +0x28
     uint8_t pad29[0x7];
     unsigned char m30; // +0x30
-    __forceinline Object(const Object& rhs_) : m0(rhs_.m0), m8(rhs_.m8), m18(rhs_.m18), m28(rhs_.m28), m30(rhs_.m30) { memcpy(pad9, rhs_.pad9, sizeof(pad9)); memcpy(pad19, rhs_.pad19, sizeof(pad19)); memcpy(pad29, rhs_.pad29, sizeof(pad29)); }
-    Object() {}
+    __forceinline BSPathing(const BSPathing& rhs_) : m0(rhs_.m0), m8(rhs_.m8), m18(rhs_.m18), m28(rhs_.m28), m30(rhs_.m30) { memcpy(pad9, rhs_.pad9, sizeof(pad9)); memcpy(pad19, rhs_.pad19, sizeof(pad19)); memcpy(pad29, rhs_.pad29, sizeof(pad29)); }
+    BSPathing() {}
 };
 
 struct Object2
@@ -215,7 +215,7 @@ struct Lock
     Lock() { *BSReadWriteLock_ctor(this); }
 };
 
-Object* BSPathing_ctor(Object* apArg1)
+BSPathing* BSPathing_ctor(BSPathing* apArg1)
 {
     unsigned char* hoist0 = &apArg1->m8;
     if (&apArg1->m8 != 0)
@@ -242,9 +242,9 @@ Object* BSPathing_ctor(Object* apArg1)
 
 // @f4 0x14248c830
 namespace ns_BSPathing_dtor {
-struct Object;
+struct BSPathing;
 
-struct Object
+struct BSPathing
 {
 	void** pVtable;
 	void** pVtable8;
@@ -257,7 +257,7 @@ extern void* BSPathing_vftable[];
 extern void* FindTriangleForLocationFilter_vftable[];
 void BSTArray_dtor_BSTSmartPointer_BSNavmesh(void*);
 
-void BSPathing_dtor(Object* apThis)
+void BSPathing_dtor(BSPathing* apThis)
 {
 	apThis->pVtable = BSPathing_vftable;
 	BSTArray_dtor_BSTSmartPointer_BSNavmesh(&apThis->k18);
@@ -372,13 +372,13 @@ void BSPathing_FindClosestEdges_BSTSmartPointer_BSNavmesh(void* unused, void* a,
 namespace ns_BSPathing_FindClosestEdges_BSTObjectArena {
 void FindClosestEdgesInternal_BSTObjectArena(void* a, bool b, uint32_t c, void* d, float e, void* f);
 
-struct Object
+struct BSPathing
 {
     void BSPathing_FindClosestEdges_BSTObjectArena(void* a, bool b, uint32_t c, void* d, float e, void* f);
 };
 
 // Forwards everything but the object.
-void Object::BSPathing_FindClosestEdges_BSTObjectArena(void* a, bool b, uint32_t c, void* d, float e, void* f)
+void BSPathing::BSPathing_FindClosestEdges_BSTObjectArena(void* a, bool b, uint32_t c, void* d, float e, void* f)
 {
     FindClosestEdgesInternal_BSTObjectArena(a, b, c, d, e, f);
 }
@@ -573,9 +573,9 @@ bool BSPathing::GetNavmeshNormalForLocation(BSPathingLocation& aLocation, NiPoin
 
 // @f4 0x14248f400
 namespace ns_BSPathing_DoAABBsOverlap {
-struct Vec3 { float x, y, z; };
+struct NiPoint3 { float x, y, z; };
 
-uint8_t BSPathing_DoAABBsOverlap(void* unused, const Vec3* a, const Vec3* b, const Vec3* c, const Vec3* d)
+uint8_t BSPathing_DoAABBsOverlap(void* unused, const NiPoint3* a, const NiPoint3* b, const NiPoint3* c, const NiPoint3* d)
 {
     if (!(b->x > c->x)) return false;
     if (a->x >= d->x) return false;
@@ -589,17 +589,17 @@ uint8_t BSPathing_DoAABBsOverlap(void* unused, const Vec3* a, const Vec3* b, con
 // @f4 0x14248f900
 namespace ns_BSPathing_CheckArc_BSTSmartPointer {
 struct Object;
-struct Object2;
+struct BSNavmesh;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    BSNavmesh* m0; // +0x0
 };
 
-struct Object2
+struct BSNavmesh
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -607,17 +607,17 @@ unsigned char BSPathing_CheckArc_BSPathfind(void*, void*, void*, void*, void*, v
 
 int BSPathing_CheckArc_BSTSmartPointer(void* apArg1, Object* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7, void* apArg8, void* apArg9)
 {
-    Object2* value2 = apArg2->m0;
+    BSNavmesh* value2 = apArg2->m0;
     if (apArg2->m0 != 0)
     {
         void* value = apArg2->m0;
-        _InterlockedIncrement((long*)&apArg2->m0->m8);
-        value2 = (Object2*)value;
+        _InterlockedIncrement((long*)&apArg2->m0->uiRefCount);
+        value2 = (BSNavmesh*)value;
     }
     unsigned char result = BSPathing_CheckArc_BSPathfind(apArg1, value2, apArg3, apArg4, apArg5, apArg6, apArg7, apArg8, apArg9);
     if (value2 != 0)
     {
-        if (_InterlockedDecrement((long*)&value2->m8) == 0)
+        if (_InterlockedDecrement((long*)&value2->uiRefCount) == 0)
         {
             value2->vf0(1);
         }
@@ -628,13 +628,13 @@ int BSPathing_CheckArc_BSTSmartPointer(void* apArg1, Object* apArg2, void* apArg
 
 // @f4 0x142491100
 namespace ns_BSPathing_CheckSphere {
-struct Object;
+struct BSPathingLocation;
 
-struct Object
+struct BSPathingLocation
 {
-    float m0; // +0x0
-    float m4; // +0x4
-    float m8; // +0x8
+    float Location_x; // +0x0
+    float Location_y; // +0x4
+    float Location_z; // +0x8
 };
 
 struct StackObj30
@@ -651,14 +651,14 @@ extern unsigned char CheckSphereVisitor_vftable[];
 void ForEachEdgeWithinRadius_BSPathingLocation(void (*)(), float, float, void*, void*);
 void GatherOpenEdges_BSNavmesh();
 
-int BSPathing_CheckSphere(void* apThis, Object* arLocation, float afRadius, void* aucActorTraversalFlags)
+int BSPathing_CheckSphere(void* apThis, BSPathingLocation* arLocation, float afRadius, void* aucActorTraversalFlags)
 {
     StackObj30 tmp;
-    float value = arLocation->m0;
-    float value2 = arLocation->m4;
+    float value = arLocation->Location_x;
+    float value2 = arLocation->Location_y;
     tmp.m0 = CheckSphereVisitor_vftable;
     tmp.m8 = value;
-    float value3 = arLocation->m8;
+    float value3 = arLocation->Location_z;
     tmp.mc = value2;
     tmp.m18 = 1;
     tmp.m10 = value3;
@@ -824,9 +824,9 @@ bool BSPathing_PiecewiseSmoothPath(
 
 // @f4 0x1424941b0
 namespace ns_BSPathing_TryLockExpiredNavMeshesForWrite {
-struct Object;
+struct BSPathing;
 
-struct Object
+struct BSPathing
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -834,7 +834,7 @@ struct Object
 
 unsigned char BSReadWriteLock_TryLockForWrite(void*);
 
-void BSPathing_TryLockExpiredNavMeshesForWrite(Object* apArg1)
+void BSPathing_TryLockExpiredNavMeshesForWrite(BSPathing* apArg1)
 {
     BSReadWriteLock_TryLockForWrite(&apArg1->m30);
 }
@@ -842,9 +842,9 @@ void BSPathing_TryLockExpiredNavMeshesForWrite(Object* apArg1)
 
 // @f4 0x1424941c0
 namespace ns_BSPathing_UnlockExpiredNavMeshesForWrite {
-struct Object;
+struct BSPathing;
 
-struct Object
+struct BSPathing
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -852,7 +852,7 @@ struct Object
 
 void BSReadWriteLock_UnlockWrite(void*);
 
-void BSPathing_UnlockExpiredNavMeshesForWrite(Object* apArg1)
+void BSPathing_UnlockExpiredNavMeshesForWrite(BSPathing* apArg1)
 {
     BSReadWriteLock_UnlockWrite(&apArg1->m30);
 }
@@ -860,9 +860,9 @@ void BSPathing_UnlockExpiredNavMeshesForWrite(Object* apArg1)
 
 // @f4 0x1424941d0
 namespace ns_BSPathing_LockExpiredNavMeshesForRead {
-struct Object;
+struct BSPathing;
 
-struct Object
+struct BSPathing
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -870,7 +870,7 @@ struct Object
 
 void BSReadWriteLock_LockForRead(void*);
 
-void BSPathing_LockExpiredNavMeshesForRead(Object* apArg1)
+void BSPathing_LockExpiredNavMeshesForRead(BSPathing* apArg1)
 {
     BSReadWriteLock_LockForRead(&apArg1->m30);
 }
@@ -878,17 +878,17 @@ void BSPathing_LockExpiredNavMeshesForRead(Object* apArg1)
 
 // @f4 0x1424941e0
 namespace ns_BSPathing_UnlockExpiredNavMeshesForRead {
-struct Object;
+struct BSPathing;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct BSPathing
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* ExpiredNavmeshArray_pBuffer; // +0x18
     uint8_t pad20[0x8];
-    int m28; // +0x28
+    int ExpiredNavmeshArray_iSize; // +0x28
     uint8_t pad2c[0x4];
     unsigned char m30; // +0x30
 };
@@ -916,21 +916,21 @@ void BSReadWriteLock_UnlockRead(void*);
 void BSReadWriteLock_UnlockWrite(void*);
 void BSTArrayHeapAllocator_Deallocate(Object2*);
 
-void BSPathing_UnlockExpiredNavMeshesForRead(Object* apArg1)
+void BSPathing_UnlockExpiredNavMeshesForRead(BSPathing* apArg1)
 {
     BSReadWriteLock_UnlockRead(&apArg1->m30);
     Object3* value10 = (Object3*)apArg1;
-    if (apArg1->m28 != 0 && BSReadWriteLock_TryLockForWrite(&apArg1->m30) != 0)
+    if (apArg1->ExpiredNavmeshArray_iSize != 0 && BSReadWriteLock_TryLockForWrite(&apArg1->m30) != 0)
     {
-        Object3* value8 = (Object3*)apArg1->m18;
-        Object2* value9 = (Object2*)&apArg1->m18;
-        if (apArg1->m18 != 0)
+        Object3* value8 = (Object3*)apArg1->ExpiredNavmeshArray_pBuffer;
+        Object2* value9 = (Object2*)&apArg1->ExpiredNavmeshArray_pBuffer;
+        if (apArg1->ExpiredNavmeshArray_pBuffer != 0)
         {
-            Object2* sub = (Object2*)&apArg1->m18;
-            Object3* value7 = (Object3*)apArg1->m18;
+            Object2* sub = (Object2*)&apArg1->ExpiredNavmeshArray_pBuffer;
+            Object3* value7 = (Object3*)apArg1->ExpiredNavmeshArray_pBuffer;
             if (sub->m10 != 0)
             {
-                void* value2 = apArg1->m18;
+                void* value2 = apArg1->ExpiredNavmeshArray_pBuffer;
                 int value3 = sub->m10;
                 Object3* cur = (Object3*)value2;
                 unsigned __int64 cur2 = (unsigned int)value3;
@@ -1458,7 +1458,7 @@ unsigned int BSTArray_Add_BSPathfind(RefArray* array, RefCounted* item)
 
 // @f4 0x142495810
 namespace ns_BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh {
-struct LocalNiPoint3
+struct NiPoint3
 {
     float x, y, z;
 };
@@ -1490,7 +1490,7 @@ public:
     BSTArrayBase base;               // 0x18
 };
 
-uint32_t BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh(ScrapArray* array, void* owner, uint16_t kind, int flags, LocalNiPoint3 pos)
+uint32_t BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh(ScrapArray* array, void* owner, uint16_t kind, int flags, NiPoint3 pos)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
@@ -1581,26 +1581,26 @@ template uint32_t BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::Ad
 
 // @f4 0x142495970
 namespace ns_BSPathingSolution_AddPathingNodes_BSScrapArrayAllocator {
-struct Object;
+struct BSPathingSolution;
 
 struct Member90_Object
 {
 	char data[0x10];
 };
 
-struct Object
+struct BSPathingSolution
 {
 	char pad00[0x90];
-	Member90_Object k90;
-	unsigned int ua0;
+	Member90_Object CurrentPathingNodes;
+	unsigned int CurrentPathingNodes_iSize;
 };
 
 void BSTArray_AppendTo_BSPathingNode(unsigned __int64, void*);
 
-unsigned int BSPathingSolution_AddPathingNodes_BSScrapArrayAllocator(Object* apThis, unsigned __int64 auiArg1)
+unsigned int BSPathingSolution_AddPathingNodes_BSScrapArrayAllocator(BSPathingSolution* apThis, unsigned __int64 auiArg1)
 {
-	BSTArray_AppendTo_BSPathingNode(auiArg1, &apThis->k90);
-	return apThis->ua0 - 1;
+	BSTArray_AppendTo_BSPathingNode(auiArg1, &apThis->CurrentPathingNodes);
+	return apThis->CurrentPathingNodes_iSize - 1;
 }
 }   // namespace ns_BSPathingSolution_AddPathingNodes_BSScrapArrayAllocator
 
@@ -3408,10 +3408,10 @@ Vector2* Vector2::AngleSinCos_ctor(float angle)
 
 // @f4 0x1424993d0
 namespace ns_PathSmootherRayCastBuildNodesForLargeZDelta_ctor {
-struct Object;
-struct Object2;
+struct PathSmootherRayCastBuildNodesForLargeZDelta;
+struct BSPathSmootherRayCastParams;
 
-struct Object
+struct PathSmootherRayCastBuildNodesForLargeZDelta
 {
     void* m0; // +0x0
     uint8_t pad8[0x1];
@@ -3422,19 +3422,19 @@ struct Object
     void* m60; // +0x60
 };
 
-struct Object2
+struct BSPathSmootherRayCastParams
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char ucTraversalFlags; // +0x10
 };
 
 extern unsigned char PathSmootherRayCastBuildNodesForLargeZDelta_vftable[];
 void PathSmootherAddNodeForLargeZDeltaFunctor_ctor(void*, void*, void*, void*, void*, float, float, unsigned char);
 
-Object* PathSmootherRayCastBuildNodesForLargeZDelta_ctor(Object* apArg1, Object2* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7, float apArg8, float apArg9, unsigned char apArg10)
+PathSmootherRayCastBuildNodesForLargeZDelta* PathSmootherRayCastBuildNodesForLargeZDelta_ctor(PathSmootherRayCastBuildNodesForLargeZDelta* apArg1, BSPathSmootherRayCastParams* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7, float apArg8, float apArg9, unsigned char apArg10)
 {
     apArg1->m0 = PathSmootherRayCastBuildNodesForLargeZDelta_vftable;
-    apArg1->m9 = apArg2->m10;
+    apArg1->m9 = apArg2->ucTraversalFlags;
     PathSmootherAddNodeForLargeZDeltaFunctor_ctor(&apArg1->m10, apArg4, apArg5, apArg6, apArg7, apArg8, apArg9, apArg10);
     apArg1->m60 = apArg3;
     return apArg1;
@@ -3443,22 +3443,22 @@ Object* PathSmootherRayCastBuildNodesForLargeZDelta_ctor(Object* apArg1, Object2
 
 // @f4 0x142499470
 namespace ns_SortIntersectingEdgesFunctor_ctor {
-struct Object;
+struct SortIntersectingEdgesFunctor;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct SortIntersectingEdgesFunctor
 {
     void* m0;
     unsigned char m8;
     uint8_t pad9[0x1f];
-    Object4* m28;
-    void* m30;
-    float m38;
-    float m3c;
-    float m40;
-    Object* SortIntersectingEdgesFunctor_ctor(void* apArg2, float apArg3, float apArg4, float apArg5, Object3* apArg6);
+    Object4* rOutEdges;
+    void* rCenter;
+    float fRadiusSqr;
+    float fHeightBelow;
+    float fHeightAbove;
+    SortIntersectingEdgesFunctor* SortIntersectingEdgesFunctor_ctor(void* apArg2, float apArg3, float apArg4, float apArg5, Object3* apArg6);
 };
 
 struct Object2
@@ -3498,7 +3498,7 @@ void BSTArrayBase_ctor(void*);
 void BSTArrayBase_InitialReserve(void*, void*, int, int);
 void BSTArrayBase_SetAllocSize(void*, void*, int, int, int);
 
-Object* Object::SortIntersectingEdgesFunctor_ctor(void* apArg2, float apArg3, float apArg4, float apArg5, Object3* apArg6)
+SortIntersectingEdgesFunctor* SortIntersectingEdgesFunctor::SortIntersectingEdgesFunctor_ctor(void* apArg2, float apArg3, float apArg4, float apArg5, Object3* apArg6)
 {
     StackObj30 tmp;
     void* allocatorVtable;
@@ -3514,16 +3514,16 @@ Object* Object::SortIntersectingEdgesFunctor_ctor(void* apArg2, float apArg3, fl
     tmp.m0 = allocatorVtable;
     tmp.m8 = sub;
     BSTArrayBase_InitialReserve((uint8_t*)sub + 0x18, &tmp, 0xa, 4);
-    this->m38 = apArg3 * apArg3;
-    this->m3c = apArg4;
-    this->m40 = apArg5;
-    this->m28 = (Object4*)apArg6;
-    this->m30 = apArg2;
+    this->fRadiusSqr = apArg3 * apArg3;
+    this->fHeightBelow = apArg4;
+    this->fHeightAbove = apArg5;
+    this->rOutEdges = (Object4*)apArg6;
+    this->rCenter = apArg2;
     if (0 != apArg6->m8)
     {
         apArg6->m18 = 0;
     }
-    Object4* edges = this->m28;
+    Object4* edges = this->rOutEdges;
     unsigned int hoist0 = edges->m18;
     unsigned int hoist1 = edges->m10;
     if ((hoist0 + 0xa) > hoist1)
@@ -3544,37 +3544,37 @@ extern "C" void* BSTArrayBase_ctor(void* array);
 
 // Stand-in for the owning object, laid out from the fields this routine touches.
 // src: reasoned name from the field layout (two array headers at +0x68 and +0x88)
-class Owner {
+class TrianglePathSegment {
 public:
     uint64_t unk00, unk08, unk10, unk18;
-    uint64_t field20;
+    uint64_t StartLocAndAction_spAction;
     uint64_t unk28, unk30, unk38, unk40;
     uint64_t field48, field50, field58;
-    uint32_t field60;
+    uint32_t Nodes_uiAllocSize;
     uint32_t unk64;
-    uint32_t array68;
+    uint32_t Nodes_iSize;
     uint32_t unk6c;
     uint64_t field70, field78;
-    uint32_t field80;
+    uint32_t Links_uiAllocSize;
     uint32_t unk84;
-    uint32_t array88;
+    uint32_t Links_iSize;
     uint32_t unk8c;
 
-    Owner* TrianglePathSegment_ctor();
+    TrianglePathSegment* TrianglePathSegment_ctor();
 };
 
-Owner* Owner::TrianglePathSegment_ctor()
+TrianglePathSegment* TrianglePathSegment::TrianglePathSegment_ctor()
 {
-    field20 = 0;
+    StartLocAndAction_spAction = 0;
     field48 = 0;
     field50 = 0;
     field58 = 0;
-    field60 = 0;
-    BSTArrayBase_ctor(&array68);
+    Nodes_uiAllocSize = 0;
+    BSTArrayBase_ctor(&Nodes_iSize);
     field70 = 0;
     field78 = 0;
-    field80 = 0;
-    BSTArrayBase_ctor(&array88);
+    Links_uiAllocSize = 0;
+    BSTArrayBase_ctor(&Links_iSize);
     return this;
 }
 }   // namespace ns_TrianglePathSegment_ctor
@@ -3960,23 +3960,23 @@ void BSTArray_TrianglePathSegment_BSScrapArrayAllocator_dtor(Owner* owner)
 
 // @f4 0x1424999d0
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct PathSmootherAddNodeForLargeZDeltaFunctor {
+    void* Intersections_pScrapHeap;
+    void* Intersections_pBuffer;
+    uint32_t Intersections_uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void PathSmootherAddNodeForLargeZDeltaFunctor_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(PathSmootherAddNodeForLargeZDeltaFunctor* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::PathSmootherAddNodeForLargeZDeltaFunctor_dtor()
+void PathSmootherAddNodeForLargeZDeltaFunctor::PathSmootherAddNodeForLargeZDeltaFunctor_dtor()
 {
-    if (data) {
+    if (Intersections_pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -4037,9 +4037,9 @@ namespace ns_TrianglePathSegment_dtor {
 void BSScrapArrayAllocator_Deallocate(void*);
 void BSTArrayBase_dtor(void*);
 
-struct RefObject {
+struct MovementMessage {
     void** vtbl;
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct Arr {
@@ -4049,22 +4049,22 @@ struct Arr {
     uint32_t size;
 };
 
-struct Target {
+struct TrianglePathSegment {
     uint8_t pad0[0x20];
-    RefObject* ref20;
+    MovementMessage* StartLocAndAction_spAction;
     uint8_t pad28[0x20];
-    RefObject* ref48;
-    Arr arrA;
-    Arr arrB;
+    MovementMessage* EndLocAndAction_spAction;
+    Arr Nodes;
+    Arr Links;
 };
 
-static inline void Release(RefObject* obj)
+static inline void Release(MovementMessage* obj)
 {
     if (obj)
     {
         if (_InterlockedDecrement((long*)((uint8_t*)obj + 8)) == 0)
         {
-            ((void(*)(RefObject*, int))obj->vtbl[0])(obj, 1);
+            ((void(*)(MovementMessage*, int))obj->vtbl[0])(obj, 1);
         }
     }
 }
@@ -4079,45 +4079,45 @@ static inline void ClearArr(Arr* a)
     BSTArrayBase_dtor(&a->size);
 }
 
-void TrianglePathSegment_dtor(Target* t)
+void TrianglePathSegment_dtor(TrianglePathSegment* t)
 {
-    ClearArr(&t->arrB);
-    ClearArr(&t->arrA);
-    Release(t->ref48);
-    Release(t->ref20);
+    ClearArr(&t->Links);
+    ClearArr(&t->Nodes);
+    Release(t->EndLocAndAction_spAction);
+    Release(t->StartLocAndAction_spAction);
 }
 }   // namespace ns_TrianglePathSegment_dtor
 
 // @f4 0x142499b30
 namespace ns_TrianglePathSplitData_dtor {
 // Reference-counted object released here.  src: reasoned name
-struct RefObject;
+struct MovementMessage;
 
 struct RefVtbl {
-    void (*release)(RefObject* self, int mode);    // +0
+    void (*release)(MovementMessage* self, int mode);    // +0
 };
 
-struct RefObject {
+struct MovementMessage {
     RefVtbl* vtable;            // +0
     volatile long refCount;     // +8
 };
 
 // Owner of the two references.  src: reasoned name
-struct RefOwner {
+struct TrianglePathSplitData {
     char pad000[0x20];
-    RefObject* second;          // +0x20
+    MovementMessage* Start_spAction;          // +0x20
     char pad028[0x20];
-    RefObject* first;           // +0x48
+    MovementMessage* End_spAction;           // +0x48
 };
 
 // Releases both references held by the object.  src: reasoned name
-void TrianglePathSplitData_dtor(RefOwner* self)
+void TrianglePathSplitData_dtor(TrianglePathSplitData* self)
 {
-    RefObject* first = self->first;
+    MovementMessage* first = self->End_spAction;
     if (first && _InterlockedDecrement(&first->refCount) == 0)
         first->vtable->release(first, 1);
 
-    RefObject* second = self->second;
+    MovementMessage* second = self->Start_spAction;
     if (second && _InterlockedDecrement(&second->refCount) == 0)
         second->vtable->release(second, 1);
 }
@@ -4489,9 +4489,9 @@ EventSink* EventSink::BSTAlignedScrapArrayAllocator_AllocatorFunctor_scalar_dele
 
 // @f4 0x14249a540
 namespace ns_BSPathing_scalar_deleting_dtor {
-struct Object;
+struct BSPathing;
 
-struct Object
+struct BSPathing
 {
     void* m0; // +0x0
     void* m8; // +0x8
@@ -4508,7 +4508,7 @@ void* BSTArray_dtor_BSTSmartPointer_BSNavmesh(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BSPathing_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSPathing_scalar_deleting_dtor(BSPathing* apArg1, int apArg2)
 {
     apArg1->m0 = BSPathing_vftable;
     BSTArray_dtor_BSTSmartPointer_BSNavmesh(&apArg1->m18, apArg2);
@@ -5215,10 +5215,10 @@ struct Triple {
     uint8_t* c;
 };
 
-struct Obj {
+struct PathSmootherRayCastBuildNodesForLargeZDelta {
     uint8_t unk00[0x08];
-    uint8_t b08;
-    uint8_t b09;
+    uint8_t FindMatchingEdgeFunctor;
+    uint8_t EdgeFunctor;
     uint8_t unk0A[0x06];
     uint8_t b10;
     uint8_t unk11[0x4F];
@@ -5229,16 +5229,16 @@ extern bool BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(Pair2* p, uint8_t
 extern void PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents(uint8_t* b10);
 
 // src: reasoned from disassembly
-bool PathSmootherRayCastBuildNodesForLargeZDelta_CheckSegmentAgainstNavMesh(Obj* obj, void* arStartLocation, void* arEndLocation, void* arReturnLocation, uint32_t* arfRetCost) {
+bool PathSmootherRayCastBuildNodesForLargeZDelta_CheckSegmentAgainstNavMesh(PathSmootherRayCastBuildNodesForLargeZDelta* obj, void* arStartLocation, void* arEndLocation, void* arReturnLocation, uint32_t* arfRetCost) {
     *arfRetCost = 0;
     Pair2 p;
     p.a = arStartLocation;
     p.b = arEndLocation;
     Triple t;
-    t.a = &obj->b09;
+    t.a = &obj->EdgeFunctor;
     t.b = &obj->b10;
     t.c = &obj->b60;
-    bool ok = BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(&p, &obj->b08, &t);
+    bool ok = BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(&p, &obj->FindMatchingEdgeFunctor, &t);
     if (ok) {
         PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents(&obj->b10);
     }

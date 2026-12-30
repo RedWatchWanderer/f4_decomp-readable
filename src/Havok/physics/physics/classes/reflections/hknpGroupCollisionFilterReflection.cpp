@@ -104,16 +104,16 @@ Object* hknpGroupCollisionFilterBase_ctor_hkFinishLoadedObjectFlag(Object* apArg
 
 // @f4 0x141e06380
 namespace ns_hknpGroupCollisionFilter_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpGroupCollisionFilter;
 
-struct Object
+struct hknpGroupCollisionFilter
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpGroupCollisionFilter_vftable[];
 
-Object* hknpGroupCollisionFilter_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hknpGroupCollisionFilter* hknpGroupCollisionFilter_ctor_hkFinishLoadedObjectFlag(hknpGroupCollisionFilter* apArg1)
 {
     apArg1->m0 = hknpGroupCollisionFilter_vftable;
     return apArg1;

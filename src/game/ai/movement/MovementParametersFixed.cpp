@@ -107,7 +107,7 @@ IMovementParameters::~IMovementParameters()
 
 // @f4 0x1409c3cc0
 namespace ns_MovementParametersFixed_ctor_BSPointerHandle {
-struct Position
+struct NiPoint3
 {
     float x;
     float y;
@@ -130,7 +130,7 @@ struct MovementParameters
 
 struct MovementParametersFixed : MovementParameters
 {
-    Position destination;
+    NiPoint3 destination;
     MovementLimits limits;
     uint32_t movementFlags;
 };
@@ -139,7 +139,7 @@ extern const void* const MovementParametersFixed_vftable[];
 
 MovementParametersFixed* MovementParametersFixed_ctor_BSPointerHandle(MovementParametersFixed* parameters,
                                       const uint32_t& flags, float speed, float acceleration,
-                                      float turnSpeed, const Position& destination, float tolerance)
+                                      float turnSpeed, const NiPoint3& destination, float tolerance)
 {
     parameters->references = 0;
     parameters->vtable = MovementParametersFixed_vftable;
@@ -187,23 +187,23 @@ struct FormRef {
 };
 
 // The holder: the lookup key and the parameter handed to the measurement.
-struct Holder {
+struct MovementParametersFixed {
     char pad1c[0x1c];
-    float parameter;  // +0x1c
+    float fMaxSpeed;  // +0x1c
     char pad20[0x2c - 0x20];
-    uint32_t key;     // +0x2c
+    uint32_t hActor;     // +0x2c
 };
 
 // Measures the found form and drops the temporary reference.
-float MovementParametersFixed_GetMaxSpeed(Holder* self)
+float MovementParametersFixed_GetMaxSpeed(MovementParametersFixed* self)
 {
     FormRef* resolved = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&self->key, (void**)&resolved);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&self->hActor, (void**)&resolved);
 
     FormRef* form = resolved;
 
     if (form != 0) {
-        float value = IMovementState_NormalizeSpeed(&form->target, self->parameter);
+        float value = IMovementState_NormalizeSpeed(&form->target, self->fMaxSpeed);
         form->header.Release();
         return value;
     }
@@ -246,19 +246,19 @@ extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPoin
 extern "C" float IMovementState_NormalizeAngleAcceleration(void* self, float a);
 extern "C" float real_3f800000;
 
-struct Cls {
+struct MovementParametersFixed {
     uint8_t unk00[0x28];
-    float unk28;
+    float fAngleAcceleration;
     uint8_t unk2c[0x4];
 };
 
-extern "C" float MovementParametersFixed_GetAngleAcceleration(Cls* self)
+extern "C" float MovementParametersFixed_GetAngleAcceleration(MovementParametersFixed* self)
 {
     void* result = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&self->unk2c, &result);
     void* ptr = result;
     if (ptr != nullptr) {
-        float r = IMovementState_NormalizeAngleAcceleration(reinterpret_cast<uint8_t*>(ptr) + 0x128, self->unk28);
+        float r = IMovementState_NormalizeAngleAcceleration(reinterpret_cast<uint8_t*>(ptr) + 0x128, self->fAngleAcceleration);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
@@ -300,14 +300,14 @@ struct MovementParametersFixed {
 };
 
 // The stream the parameters are written to.  src: reasoned name
-class MovementWriter {
+class BSPathingStreamWrite {
 public:
     virtual void Unused();
     virtual void Write(float value);
 };
 
 // Writes the movement parameters in their on-disk order.  src: reasoned name
-void MovementParametersFixed_Write(MovementParametersFixed* self, MovementWriter* writer)
+void MovementParametersFixed_Write(MovementParametersFixed* self, BSPathingStreamWrite* writer)
 {
     writer->Write(self->fMaxSpeed);
     writer->Write(self->fAcceleration);

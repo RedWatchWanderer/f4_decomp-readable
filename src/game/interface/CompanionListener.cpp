@@ -953,9 +953,9 @@ uint32_t BSTArray_AddUninitialized_CompanionMenuEnabled(PointerArray* array)
 
 // @f4 0x140a00c10
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent {
-struct SpinLock
+struct BSSpinLock
 {
-    uint32_t owner;
+    uint32_t OwningThread;
     volatile long depth;
 
     void Release()
@@ -964,7 +964,7 @@ struct SpinLock
         const long remaining = previousDepth - 1;
         if (remaining == 0)
         {
-            owner = remaining;
+            OwningThread = remaining;
             _mm_mfence();
             _InterlockedCompareExchange(&depth, remaining, previousDepth);
         }
@@ -975,13 +975,13 @@ struct SpinLock
     }
 };
 
-void BSSpinLock_Lock(SpinLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
 struct LockScope
 {
-    SpinLock* lock;
+    BSSpinLock* lock;
 
-    void Enter(SpinLock* target)
+    void Enter(BSSpinLock* target)
     {
         lock = target;
         BSSpinLock_Lock(lock, 0);
@@ -1038,7 +1038,7 @@ struct StatePublisher
     void* dispatch;
     uint8_t state;
     bool hasState;
-    SpinLock lock;
+    BSSpinLock lock;
 
     void BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent();
 };
@@ -1358,35 +1358,35 @@ void BSTArray_RemoveFast_BSTEventSink_CompanionMenuEnabled(void* storage, uint32
 
 // @f4 0x140a01280
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent {
-struct SpinLock
+struct BSSpinLock
 {
-    long ownerThread;
-    long lockCount;
+    long OwningThread;
+    long uiLockCount;
 
     void Unlock()
     {
-        const long count = lockCount;
+        const long count = uiLockCount;
         const long remaining = count - 1;
         if (remaining == 0)
         {
-            ownerThread = 0;
+            OwningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange(&lockCount, 0, count);
+            _InterlockedCompareExchange(&uiLockCount, 0, count);
         }
         else
         {
-            _InterlockedDecrement(&lockCount);
+            _InterlockedDecrement(&uiLockCount);
         }
     }
 };
 
-void BSSpinLock_Lock(SpinLock* lock, uint32_t spins);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 
 struct LockScope
 {
-    SpinLock* lock;
+    BSSpinLock* lock;
 
-    void Enter(SpinLock* target)
+    void Enter(BSSpinLock* target)
     {
         lock = target;
         BSSpinLock_Lock(lock, 0);
@@ -1404,7 +1404,7 @@ struct CachedByte
     const void* dispatch;
     uint8_t value;
     bool initialized;
-    SpinLock lock;
+    BSSpinLock lock;
 
     bool BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent(const uint8_t& incoming);
 };

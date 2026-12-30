@@ -62,26 +62,26 @@ bool BGSStandardSoundDef_lambda_4b841932_operator_call(void* unused, Record** re
 
 // @f4 0x1404c1ac0
 namespace ns_BGSStandardSoundDef_dtor {
-struct Object;
+struct BGSStandardSoundDef;
 
-struct Object
+struct BGSStandardSoundDef
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* FileA_pBuffer; // +0x18
     uint8_t pad20[0x8];
-    int m28; // +0x28
+    int FileA_iSize; // +0x28
     uint8_t pad2c[0x4];
     void* m30; // +0x30
     uint8_t pad38[0x8];
-    void* m40; // +0x40
+    void* pConditions; // +0x40
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSISoundDescriptor_BSIPlaybackCharacteristics_vftable[];
 extern unsigned char BGSStandardSoundDef_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void BGSSoundDescriptor_dtor(Object*);
+void BGSSoundDescriptor_dtor(BGSStandardSoundDef*);
 void* TESCondition_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -89,9 +89,9 @@ void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-void BGSStandardSoundDef_dtor(Object* apArg1)
+void BGSStandardSoundDef_dtor(BGSStandardSoundDef* apArg1)
 {
-    void* value = apArg1->m40;
+    void* value = apArg1->pConditions;
     apArg1->m0 = BGSStandardSoundDef_vftable;
     if (0 != value)
     {
@@ -102,15 +102,15 @@ void BGSStandardSoundDef_dtor(Object* apArg1)
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
     }
-    apArg1->m40 = 0;
+    apArg1->pConditions = 0;
     apArg1->m30 = BSISoundDescriptor_BSIPlaybackCharacteristics_vftable;
-    if ((&apArg1->m18)[0])
+    if ((&apArg1->FileA_pBuffer)[0])
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m18);
-        apArg1->m28 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->FileA_pBuffer);
+        apArg1->FileA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m28);
-    BSTArrayHeapAllocator_dtor(&apArg1->m18);
+    BSTArrayBase_dtor(&apArg1->FileA_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->FileA_pBuffer);
     BGSSoundDescriptor_dtor(apArg1);
 }
 }   // namespace ns_BGSStandardSoundDef_dtor
@@ -162,66 +162,66 @@ int BGSStandardSoundDef_GetTypeS()
 
 // @f4 0x1404c1f40
 namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyShift {
-struct UnkObject {
+struct SoundPlaybackCharacteristics {
     uint64_t unk00;
-    uint8_t unk08;
+    uint8_t Data_cFrequencyShift;
 };
 
-unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyShift(UnkObject* self) {
-    return self->unk08;
+unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyShift(SoundPlaybackCharacteristics* self) {
+    return self->Data_cFrequencyShift;
 }
 }   // namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyShift
 
 // @f4 0x1404c1f50
 namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyVariance {
-struct UnkObject {
+struct SoundPlaybackCharacteristics {
     uint64_t unk00;
-    uint8_t unk08;
-    uint8_t unk09;
+    uint8_t Data_cFrequencyShift;
+    uint8_t Data_cFrequencyVariance;
 };
 
-unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyVariance(UnkObject* self) {
-    return self->unk09;
+unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyVariance(SoundPlaybackCharacteristics* self) {
+    return self->Data_cFrequencyVariance;
 }
 }   // namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetFrequencyVariance
 
 // @f4 0x1404c1f60
 namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetPriority {
-struct UnkObject {
+struct SoundPlaybackCharacteristics {
     uint64_t unk00;
     uint16_t unk08;
-    uint8_t unk0A;
+    uint8_t Data_ucPriority;
 };
 
-unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetPriority(UnkObject* self) {
-    return self->unk0A;
+unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetPriority(SoundPlaybackCharacteristics* self) {
+    return self->Data_ucPriority;
 }
 }   // namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetPriority
 
 // @f4 0x1404c1f70
 namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuationVariancedB {
-struct UnkObject {
+struct SoundPlaybackCharacteristics {
     uint64_t unk00;
     uint16_t unk08;
-    uint8_t unk0A;
-    uint8_t unk0B;
+    uint8_t Data_ucPriority;
+    uint8_t Data_ucdBStaticAttenuationVariance;
 };
 
-unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuationVariancedB(UnkObject* self) {
-    return self->unk0B;
+unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuationVariancedB(SoundPlaybackCharacteristics* self) {
+    return self->Data_ucdBStaticAttenuationVariance;
 }
 }   // namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuationVariancedB
 
 // @f4 0x1404c1f80
 namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuation {
-struct UnkObject {
+struct SoundPlaybackCharacteristics {
     uint64_t unk00;
     uint32_t unk08;
-    uint16_t unk0C;
+    uint16_t Data_usmBStaticAttenuation;
 };
 
-unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuation(UnkObject* self) {
-    return self->unk0C;
+unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuation(SoundPlaybackCharacteristics* self) {
+    return self->Data_usmBStaticAttenuation;
 }
 }   // namespace ns_BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuation
 
@@ -229,33 +229,33 @@ unsigned int BGSStandardSoundDef_SoundPlaybackCharacteristics_GetStaticAttenuati
 namespace ns_BGSStandardSoundDef_DoGetMaxAudibleDistance {
 extern float real_7f7fffff;
 
-struct VirtualObject
+struct DynamicAttenuationCharacteristics
 {
     virtual void unknown000();
     virtual float unknown008();
 };
 
-struct Inner
+struct BGSSoundOutput
 {
     uint8_t unknown000[0x28];
-    VirtualObject* unknown028;
+    DynamicAttenuationCharacteristics* pAttenuation;
     uint8_t unknown030[0x10];
     uint8_t unknown040;
 };
 
-struct Outer
+struct BGSStandardSoundDef
 {
     uint8_t unknown000[0x48];
-    Inner* unknown048;
+    BGSSoundOutput* pOutputModel;
 };
 
-float BGSStandardSoundDef_DoGetMaxAudibleDistance(Outer* outer)
+float BGSStandardSoundDef_DoGetMaxAudibleDistance(BGSStandardSoundDef* outer)
 {
-    Inner* inner = outer->unknown048;
+    BGSSoundOutput* inner = outer->pOutputModel;
     float result = real_7f7fffff;
     if (inner != NULL && (inner->unknown040 & 1) != 0)
     {
-        VirtualObject* object = inner->unknown028;
+        DynamicAttenuationCharacteristics* object = inner->pAttenuation;
         if (object != NULL)
             result = object->unknown008();
     }
@@ -265,22 +265,22 @@ float BGSStandardSoundDef_DoGetMaxAudibleDistance(Outer* outer)
 
 // @f4 0x1404c1fc0
 namespace ns_BGSStandardSoundDef_DoGetIsLoop {
-struct ObjectState {
+struct BGSStandardSoundDef {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pCategory;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t FileA_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint32_t flags;
+    uint64_t pConditions;
+    uint64_t pOutputModel;
+    uint32_t uiFlags;
 };
 
-bool BGSStandardSoundDef_DoGetIsLoop(const ObjectState* state) {
-    return (state->flags & 0x3800) != 0;
+bool BGSStandardSoundDef_DoGetIsLoop(const BGSStandardSoundDef* state) {
+    return (state->uiFlags & 0x3800) != 0;
 }
 }   // namespace ns_BGSStandardSoundDef_DoGetIsLoop
 
@@ -310,7 +310,7 @@ struct SoundSub {
     virtual bool v7();
 };
 
-struct SoundRef {
+struct BGSSoundOutput {
     char pad[0x20];
     SoundSub sub;
 };
@@ -327,7 +327,7 @@ public:
     virtual bool DoAudibilityTest();
     char pad[0x40 - 8];
     TESCondition* ref40;
-    SoundRef* ref48;
+    BGSSoundOutput* ref48;
 };
 
 bool BGSStandardSoundDef::DoAudibilityTest()
@@ -910,23 +910,23 @@ void BSISoundOutputModel_GetAudibility(__int64 self)
 
 // @f4 0x1404c2c30
 namespace ns_BGSSoundOutput_GetMaxAudibleDistance {
-struct Child
+struct DynamicAttenuationCharacteristics
 {
     virtual void unknown000();
     virtual float unknown008();
 };
 
-struct Holder
+struct BGSSoundOutput
 {
     uint8_t unknown000[0x28];
-    Child* unknown028;
+    DynamicAttenuationCharacteristics* pAttenuation;
 };
 
 extern float real_7f7fffff;
 
-float BGSSoundOutput_GetMaxAudibleDistance(Holder* object)
+float BGSSoundOutput_GetMaxAudibleDistance(BGSSoundOutput* object)
 {
-    Child* child = object->unknown028;
+    DynamicAttenuationCharacteristics* child = object->pAttenuation;
     if (child != 0)
         return child->unknown008();
     return real_7f7fffff;
@@ -935,128 +935,128 @@ float BGSSoundOutput_GetMaxAudibleDistance(Holder* object)
 
 // @f4 0x1404c2c50
 namespace ns_BGSStandardSoundDef_IsLoop {
-struct ObjectState {
+struct BGSStandardSoundDef {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pCategory;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t FileA_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint32_t flags;
+    uint64_t pConditions;
+    uint64_t pOutputModel;
+    uint32_t uiFlags;
 };
 
-bool BGSStandardSoundDef_IsLoop(const ObjectState* state) {
-    return (state->flags & 0x3800) != 0;
+bool BGSStandardSoundDef_IsLoop(const BGSStandardSoundDef* state) {
+    return (state->uiFlags & 0x3800) != 0;
 }
 }   // namespace ns_BGSStandardSoundDef_IsLoop
 
 // @f4 0x1404c2c60
 namespace ns_BGSStandardSoundDef_QBigRumbleSend {
-struct Object {
+struct BGSStandardSoundDef {
     uint8_t pad0[0x50];
-    uint32_t field;
+    uint32_t uiFlags;
 };
 
-uint32_t BGSStandardSoundDef_QBigRumbleSend(Object* obj)
+uint32_t BGSStandardSoundDef_QBigRumbleSend(BGSStandardSoundDef* obj)
 {
-    uint8_t high = (uint8_t)(obj->field >> 28);
+    uint8_t high = (uint8_t)(obj->uiFlags >> 28);
     return high & 0xf;
 }
 }   // namespace ns_BGSStandardSoundDef_QBigRumbleSend
 
 // @f4 0x1404c2c70
 namespace ns_BGSSoundDescriptor_QCategory {
-struct UnkObject {
+struct BGSSoundDescriptor {
     uint64_t unk00;
-    void* unk08;
+    void* pCategory;
 };
 
-void* BGSSoundDescriptor_QCategory(UnkObject* self) {
-    return self->unk08;
+void* BGSSoundDescriptor_QCategory(BGSSoundDescriptor* self) {
+    return self->pCategory;
 }
 }   // namespace ns_BGSSoundDescriptor_QCategory
 
 // @f4 0x1404c2c80
 namespace ns_BGSStandardSoundDef_QFlags {
-struct Object
+struct BGSStandardSoundDef
 {
     uint8_t unk00[0x50];
-    uint32_t value; // 0x50
+    uint32_t uiFlags; // 0x50
 };
 
 // Returns the 32-bit field at offset 0x50.
-uint32_t BGSStandardSoundDef_QFlags(const Object* object)
+uint32_t BGSStandardSoundDef_QFlags(const BGSStandardSoundDef* object)
 {
-    return object->value;
+    return object->uiFlags;
 }
 }   // namespace ns_BGSStandardSoundDef_QFlags
 
 // @f4 0x1404c2c90
 namespace ns_BGSStandardSoundDef_QOutputModel {
-struct UnkObject {
+struct BGSStandardSoundDef {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pCategory;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t FileA_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
+    uint64_t pConditions;
+    void* pOutputModel;
 };
 
-void* BGSStandardSoundDef_QOutputModel(UnkObject* self) {
-    return self->unk48;
+void* BGSStandardSoundDef_QOutputModel(BGSStandardSoundDef* self) {
+    return self->pOutputModel;
 }
 }   // namespace ns_BGSStandardSoundDef_QOutputModel
 
 // @f4 0x1404c2ca0
 namespace ns_BGSStandardSoundDef_QSidechainSend {
-struct UnkObject {
+struct BGSStandardSoundDef {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pCategory;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t FileA_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t pConditions;
+    uint64_t pOutputModel;
     uint16_t unk50;
     uint8_t unk52;
 };
 
-unsigned int BGSStandardSoundDef_QSidechainSend(UnkObject* self) {
+unsigned int BGSStandardSoundDef_QSidechainSend(BGSStandardSoundDef* self) {
     return self->unk52;
 }
 }   // namespace ns_BGSStandardSoundDef_QSidechainSend
 
 // @f4 0x1404c2cb0
 namespace ns_BGSStandardSoundDef_QSmallRumbleSend {
-struct Record
+struct BGSStandardSoundDef
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 pCategory;
     unsigned __int64 unk10;
-    unsigned __int64 unk18;
+    unsigned __int64 FileA_pBuffer;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
     unsigned __int64 unk30;
     unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
+    unsigned __int64 pConditions;
+    unsigned __int64 pOutputModel;
     unsigned short unk50;
     unsigned char unk52;
     unsigned char flags;
 };
 
-unsigned int BGSStandardSoundDef_QSmallRumbleSend(const Record* record)
+unsigned int BGSStandardSoundDef_QSmallRumbleSend(const BGSStandardSoundDef* record)
 {
     return record->flags & 0x0fu;
 }

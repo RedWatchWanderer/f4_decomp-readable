@@ -64,17 +64,17 @@ struct HeapArray {
     uint32_t capacity;      // 0x0c
 };
 
-struct Operator {
+struct hclObjectSpaceMeshMeshDeformPOperator {
     const void* vtable;     // 0x00
     uint8_t unk08[0xa0];
-    HeapArray second;   // 0xa8
-    HeapArray first;    // 0xb8
+    HeapArray m_localPs;   // 0xa8
+    HeapArray m_localUnpackedPs;    // 0xb8
 };
 
 extern const char hclObjectSpaceMeshMeshDeformPOperator_vftable;
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
-void hclObjectSpaceMeshMeshDeformOperator_dtor(Operator* self);
+void hclObjectSpaceMeshMeshDeformOperator_dtor(hclObjectSpaceMeshMeshDeformPOperator* self);
 
 static inline MemoryAllocator* Allocator()
 {
@@ -91,11 +91,11 @@ static inline void Release(HeapArray* array, uint32_t stride)
     array->capacity = 0x80000000;
 }
 
-void hclObjectSpaceMeshMeshDeformPOperator_dtor(Operator* self)
+void hclObjectSpaceMeshMeshDeformPOperator_dtor(hclObjectSpaceMeshMeshDeformPOperator* self)
 {
     self->vtable = &hclObjectSpaceMeshMeshDeformPOperator_vftable;
-    Release(&self->first, 256);
-    Release(&self->second, 128);
+    Release(&self->m_localUnpackedPs, 256);
+    Release(&self->m_localPs, 128);
     hclObjectSpaceMeshMeshDeformOperator_dtor(self);
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPOperator_dtor

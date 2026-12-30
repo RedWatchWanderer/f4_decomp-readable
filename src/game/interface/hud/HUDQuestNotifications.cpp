@@ -76,14 +76,14 @@ void BSTArray_dtor_BSGFxFunctionBase(void* nested);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* item, void* owner, void* extra);
 void HUDComponentBase_dtor(void* object);
 
-struct Block
+struct BSGFxObject
 {
-    void* item;
-    uint32_t flags;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    void* unk10;
-    uint64_t unk18;
-    void* nested;
+    void* mValue;
+    uint64_t DataAux;
+    void* pFunctionsA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
 };
@@ -105,50 +105,50 @@ struct ShowExpSink
     uint64_t unk10;
 };
 
-struct ObjectiveHUD
+struct HUDObjectiveUpdates
 {
     void* unk00;
     uint8_t unk08[0x48];
     void* colorSinkVptr;
     uint8_t unk58[0xa0];
-    Block blockF8;
-    Block block130;
-    Block block168;
+    BSGFxObject ObjectiveDataV;
+    BSGFxObject ShownObjectivesV;
+    BSGFxObject ObjectiveItemPoolV;
     uint8_t unk1a0[0x18];
     uint8_t unk1b8[0x18];
-    DisplaySink displaySink;
+    DisplaySink CurrentObjective;
     uint8_t unk1f0[0x10];
-    ShowExpSink expSink;
+    ShowExpSink ShowingExperience;
     uint8_t unk218[8];
 };
 
-static inline void ResetBlock(Block* block)
+static inline void ResetBlock(BSGFxObject* block)
 {
-    BSTArray_dtor_BSGFxFunctionBase(&block->nested);
-    uint32_t flags = block->flags;
+    BSTArray_dtor_BSGFxFunctionBase(&block->pFunctionsA_pBuffer);
+    uint32_t flags = block->Type;
     if ((uint8_t)(flags >> 6) & 1)
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(block->item, block, block->unk10);
-        block->item = 0;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(block->pObjectInterface, block, block->mValue);
+        block->pObjectInterface = 0;
     }
-    block->flags = 0;
+    block->Type = 0;
 }
 
-void HUDObjectiveUpdates_dtor(ObjectiveHUD* hud)
+void HUDObjectiveUpdates_dtor(HUDObjectiveUpdates* hud)
 {
     hud->unk00 = &HUDObjectiveUpdates_vftable_BSGFxDisplayObject;
     hud->colorSinkVptr = &HUDObjectiveUpdates_vftable_BSTEventSink;
     BSTArray_dtor_BSGFxShaderFXTarget_64(&hud->unk218);
 
-    hud->expSink.vptr = &BSTValueEventSink_ShowingExperienceEvent_vftable;
+    hud->ShowingExperience.vptr = &BSTValueEventSink_ShowingExperienceEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent)
-        BSTEventSource_ShowingExperienceEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent + 0x10, &hud->expSink);
+        BSTEventSource_ShowingExperienceEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent + 0x10, &hud->ShowingExperience);
 
-    if (hud->expSink.registered)
-        hud->expSink.registered = 0;
+    if (hud->ShowingExperience.registered)
+        hud->ShowingExperience.registered = 0;
 
-    hud->expSink.vptr = &BSTEventSink_ShowingExperienceEvent_vftable;
-    DisplaySink* display = &hud->displaySink;
+    hud->ShowingExperience.vptr = &BSTEventSink_ShowingExperienceEvent_vftable;
+    DisplaySink* display = &hud->CurrentObjective;
     display->vptr = &BSTValueEventSink_HUDObjectiveDisplayEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDObjectiveDisplayEvent)
         BSTEventSource_HUDObjectiveDisplayEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_HUDObjectiveDisplayEvent + 0x10, display);
@@ -163,9 +163,9 @@ void HUDObjectiveUpdates_dtor(ObjectiveHUD* hud)
     BSTValueEventSource_ObjectivesInWayOfXP_dtor(&hud->unk1b8);
     BSTValueEventSource_CanDisplayNextHUDObjective_dtor(&hud->unk1a0);
 
-    ResetBlock(&hud->block168);
-    ResetBlock(&hud->block130);
-    ResetBlock(&hud->blockF8);
+    ResetBlock(&hud->ObjectiveItemPoolV);
+    ResetBlock(&hud->ShownObjectivesV);
+    ResetBlock(&hud->ObjectiveDataV);
 
     return HUDComponentBase_dtor(hud);
 }

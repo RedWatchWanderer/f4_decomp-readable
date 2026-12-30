@@ -199,7 +199,7 @@ extern "C" void BSPlayerDistanceCheckController_SetCheckDistance(TargetStruct* s
 
 // @f4 0x140e914f0
 namespace ns_BSPlayerDistanceCheckController_GetCallback {
-struct UnkObject {
+struct BSPlayerDistanceCheckController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -207,21 +207,21 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext;
+    uint64_t fCheckDistance;
     uint64_t unk50;
-    void* unk58;
+    void* pfnCallback;
 };
 
-void* BSPlayerDistanceCheckController_GetCallback(UnkObject* self) {
-    return self->unk58;
+void* BSPlayerDistanceCheckController_GetCallback(BSPlayerDistanceCheckController* self) {
+    return self->pfnCallback;
 }
 }   // namespace ns_BSPlayerDistanceCheckController_GetCallback
 
 // @f4 0x140e91500
 namespace ns_BSPlayerDistanceCheckController_SetCallback {
-struct UnkObject {
+struct BSPlayerDistanceCheckController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -229,15 +229,15 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext;
+    uint64_t fCheckDistance;
     uint64_t unk50;
-    void* unk58;
+    void* pfnCallback;
 };
 
-void BSPlayerDistanceCheckController_SetCallback(UnkObject* self, void* value) {
-    self->unk58 = value;
+void BSPlayerDistanceCheckController_SetCallback(BSPlayerDistanceCheckController* self, void* value) {
+    self->pfnCallback = value;
 }
 }   // namespace ns_BSPlayerDistanceCheckController_SetCallback
 
@@ -245,17 +245,17 @@ void BSPlayerDistanceCheckController_SetCallback(UnkObject* self, void* value) {
 namespace ns_BSPlayerDistanceCheckController_TargetIsRequiredType {
 struct Node;
 
-struct Child
+struct NiObjectNET
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual Node* unknown010();
 };
 
-struct Object
+struct BSPlayerDistanceCheckController
 {
     uint8_t unknown000[0x38];
-    Child* unknown038;
+    NiObjectNET* m_pkTarget;
 };
 
 struct Node
@@ -266,9 +266,9 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool BSPlayerDistanceCheckController_TargetIsRequiredType(Object* object)
+bool BSPlayerDistanceCheckController_TargetIsRequiredType(BSPlayerDistanceCheckController* object)
 {
-    Child* child = object->unknown038;
+    NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
     Node* node = child->unknown010();
@@ -425,20 +425,20 @@ const NiRTTI* BSPlayerDistanceCheckController::GetRTTI() const
 namespace ns_NiTimeController_SetMandatoryUpdate {
 // NiTimeController_SetMandatoryUpdate: sets or clears flag 0x100 of the 16-bit flags at +0x10.
 // src: reasoned (name unknown)
-struct Object {
+struct NiTimeController {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint16_t flags;  // 10
+    uint16_t m_uFlags;  // 10
 
     void NiTimeController_SetMandatoryUpdate(bool a_set);
 };
 
-void Object::NiTimeController_SetMandatoryUpdate(bool a_set)
+void NiTimeController::NiTimeController_SetMandatoryUpdate(bool a_set)
 {
     if (a_set) {
-        flags |= 0x100;
+        m_uFlags |= 0x100;
     } else {
-        flags &= ~0x100;
+        m_uFlags &= ~0x100;
     }
 }
 }   // namespace ns_NiTimeController_SetMandatoryUpdate

@@ -270,11 +270,11 @@ extern const float real_ff7fffff;
 extern const char str_empty[];
 extern void AITimeStamp_LoadGame(AITimeStamp*, BGSLoadGameBuffer*);
 extern void AITimer_LoadGame(AITimer*, BGSLoadGameBuffer*);
-class BSMusicType { public: virtual ~BSMusicType(); };
-class BGSMusicType : public TESForm, public BSMusicType {};
+class BSIMusicType { public: virtual ~BSIMusicType(); };
+class BGSMusicType : public TESForm, public BSIMusicType {};
 struct BSMusicEvent {
-  BSMusicType *type; unsigned event; const char *name;
-  BSMusicEvent(BSMusicType *music, unsigned kind, const char *label) : type(music), event(kind), name(label) {}
+  BSIMusicType *type; unsigned event; const char *name;
+  BSMusicEvent(BSIMusicType *music, unsigned kind, const char *label) : type(music), event(kind), name(label) {}
 };
 
 class CombatManager : public BSTSingletonSDM<CombatManager, BSTSingletonSDMOpStaticBuffer> {
@@ -334,7 +334,7 @@ void CombatManager::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
   AITimer_LoadGame(&CombatMusicUpdateTimer, apLoadGameBuffer);
   if (fCombatMusicStartedTimeStamp.fTimeStamp != real_ff7fffff) {
     BGSMusicType *music = BGSAudio_QBattleMusic();
-    BSMusicType *type = music;
+    BSIMusicType *type = music;
     BSMusicEvent_ProcessEvent(BSMusicEvent(type, 0, str_empty));
   }
 }

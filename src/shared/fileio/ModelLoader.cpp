@@ -113,9 +113,9 @@ bool ModelLoader_lambda_4b841932_operator_call(void* context, ManagedObject* con
 
 // @f4 0x1400e0e10
 namespace ns_QueuedModel_PostProcess {
-struct Object;
+struct QueuedModel;
 
-struct Object
+struct QueuedModel
 {
     virtual void vf0();
     virtual void vf1();
@@ -144,7 +144,7 @@ struct Object
 };
 
 
-void QueuedModel_PostProcess(Object* apArg1)
+void QueuedModel_PostProcess(QueuedModel* apArg1)
 {
     apArg1->vf23();
 }
@@ -220,9 +220,9 @@ uint64_t QueuedModel_RequestBaseModel(uint64_t self)
 
 // @f4 0x1400e0f30
 namespace ns_QueuedModel_DoRequestHandles {
-struct Object;
+struct QueuedModel;
 
-struct Object
+struct QueuedModel
 {
     virtual void vf0();
     virtual void vf1();
@@ -250,7 +250,7 @@ struct Object
 };
 
 
-void QueuedModel_DoRequestHandles(Object* apArg1)
+void QueuedModel_DoRequestHandles(QueuedModel* apArg1)
 {
     apArg1->vf22();
 }
@@ -258,10 +258,10 @@ void QueuedModel_DoRequestHandles(Object* apArg1)
 
 // @f4 0x1400e0f40
 namespace ns_QueuedReference_ctor {
-struct Object;
+struct QueuedReference;
 struct Object2;
 
-struct Object
+struct QueuedReference
 {
     void* m0; // +0x0
     uint8_t pad8[0x58u];
@@ -273,11 +273,11 @@ struct Object
     void* m2f8; // +0x2f8
     int32_t m300; // +0x300
     uint8_t pad304[0x4];
-    int m308; // +0x308
+    int hRef; // +0x308
     uint8_t pad30c[0x4];
-    void* m310; // +0x310
-    void* m318; // +0x318
-    int m320; // +0x320
+    void* spCloned3D; // +0x310
+    void* spAttachDistant3DTask; // +0x318
+    int WaitCount; // +0x320
     unsigned short m324; // +0x324
 };
 
@@ -289,7 +289,7 @@ struct Object2
 extern unsigned char QueuedReference_vftable_QueuedFile[];
 extern uint8_t QueuedReference_vftable_BSResource[];
 void QueuedModel_ctor(void*, uint32_t) throw();
-void* QueuedReference_ctor(Object* apArg1, Object2* apArg2, int32_t apArg3)
+void* QueuedReference_ctor(QueuedReference* apArg1, Object2* apArg2, int32_t apArg3)
 {
     QueuedModel_ctor(apArg1, apArg3);
     apArg1->m0 = QueuedReference_vftable_QueuedFile;
@@ -298,10 +298,10 @@ void* QueuedReference_ctor(Object* apArg1, Object2* apArg2, int32_t apArg3)
     apArg1->m1e8 = 0;
     (&apArg1->m2f8)[0] = 0;
     (&apArg1->m300)[0] = 0;
-    apArg1->m308 = (&apArg2->m0)[0];
-    apArg1->m310 = 0;
-    apArg1->m318 = 0;
-    (&apArg1->m320)[0] = 0x1;
+    apArg1->hRef = (&apArg2->m0)[0];
+    apArg1->spCloned3D = 0;
+    apArg1->spAttachDistant3DTask = 0;
+    (&apArg1->WaitCount)[0] = 0x1;
     (&apArg1->m324)[0] = 0;
     return apArg1;
 }
@@ -627,9 +627,9 @@ void QueuedReference::UseDistant3D()
 
 // @f4 0x1400e14e0
 namespace ns_QueuedReference_Process {
-struct Object;
+struct QueuedReference;
 
-struct Object
+struct QueuedReference
 {
     virtual void vf0();
     virtual void vf1();
@@ -662,7 +662,7 @@ struct Object
 };
 
 
-void QueuedReference_Process(Object* apArg1)
+void QueuedReference_Process(QueuedReference* apArg1)
 {
     apArg1->vf27();
 }
@@ -679,8 +679,8 @@ void QueuedReference_FinishAttach()
 // @f4 0x1400e1f90
 namespace ns_QueuedReference_DoOnCanceled {
 struct QueuedReference;
-struct Object2;
-struct Object3;
+struct AttachDistant3DTask;
+struct NiAVObject;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -691,21 +691,21 @@ struct QueuedReference
     uint8_t pad0[0x308];
     int hRef_iBits;
     uint8_t pad30c[0x4];
-    Object3* spCloned3D_m_pObject;
-    Object2* spAttachDistant3DTask_m_pObject;
+    NiAVObject* spCloned3D_m_pObject;
+    AttachDistant3DTask* spAttachDistant3DTask_m_pObject;
 };
 
-struct Object2
+struct AttachDistant3DTask
 {
     uint8_t pad0[0x34];
-    int m34;
+    int eState;
 };
 
-struct Object3
+struct NiAVObject
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object4
@@ -885,7 +885,7 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
     int tmp3;
     if (apThis->spAttachDistant3DTask_m_pObject != 0)
     {
-        apThis->spAttachDistant3DTask_m_pObject->m34 = 6;
+        apThis->spAttachDistant3DTask_m_pObject->eState = 6;
     }
     tmp2 = apThis->hRef_iBits;
     tmp = 0;
@@ -901,9 +901,9 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
             Object4* value8 = (Object4*)value4;
             if (apThis->spCloned3D_m_pObject != 0)
             {
-                Object3* value6 = apThis->spCloned3D_m_pObject;
+                NiAVObject* value6 = apThis->spCloned3D_m_pObject;
                 apThis->spCloned3D_m_pObject = 0;
-                if (_InterlockedDecrement((long*)&value6->m8) == 0)
+                if (_InterlockedDecrement((long*)&value6->m_uiRefCount) == 0)
                 {
                     value6->vf1();
                 }
@@ -1221,25 +1221,25 @@ bool HasNonemptyStringWhenEnabled(const void* object)
 
 // @f4 0x1400e3270
 namespace ns_QueuedAnimationObject_ctor {
-struct Object;
+struct QueuedAnimationObject;
 
-struct Object
+struct QueuedAnimationObject
 {
 	void** pVtable;
 	char pad08[0x58];
 	void** pVtable60;
 	char pad68[0x70];
-	unsigned __int64 ud8;
+	unsigned __int64 pModel;
 };
 
 extern void* QueuedAnimationObject_vftable_QueuedFile[];
 extern void* QueuedAnimationObject_vftable_BSResource[];
-void QueuedModel_ctor(Object*, unsigned int);
+void QueuedModel_ctor(QueuedAnimationObject*, unsigned int);
 
-Object* QueuedAnimationObject_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+QueuedAnimationObject* QueuedAnimationObject_ctor(QueuedAnimationObject* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
 	QueuedModel_ctor(apThis, (unsigned int)auiArg2);
-	apThis->ud8 = auiArg1;
+	apThis->pModel = auiArg1;
 	apThis->pVtable = QueuedAnimationObject_vftable_QueuedFile;
 	apThis->pVtable60 = QueuedAnimationObject_vftable_BSResource;
 	return apThis;
@@ -1248,7 +1248,7 @@ Object* QueuedAnimationObject_ctor(Object* apThis, unsigned __int64 auiArg1, uns
 
 // @f4 0x1400e32c0
 namespace ns_QueuedAnimationObject_GetDescription {
-class QueuedAnimationResource {
+class TESModel {
 public:
     virtual void UnusedSlot0();
     virtual void UnusedSlot1();
@@ -1262,7 +1262,7 @@ public:
 
 struct QueuedAnimationObject {
     char reserved[0xD8];
-    QueuedAnimationResource* resource;
+    TESModel* resource;
 };
 
 extern const char str_Queued_animation_object_s[];
@@ -1285,7 +1285,7 @@ struct Query
     void* handler;
 };
 
-struct Source
+struct TESModel
 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -1305,22 +1305,22 @@ struct Params
     uint8_t f5 : 1;
 };
 
-struct Queued
+struct QueuedAnimationObject
 {
     char pad[0xc0];
-    uint32_t count;
+    uint32_t HandlesA_iSize;
     char padc4[0xc];
-    uint32_t last;
+    uint32_t uiBaseModelIndex;
     char padd4[4];
-    Source* source;
+    TESModel* source;
 
     void QueuedAnimationObject_QueueModels();
 };
 
-void TESModel_QueueChildData(Source* source, Queued* self, uint32_t tls);
-void TESModelDB_TESQueuedHandles_AddRequest(Queued* self, Source* source, Params* params);
+void TESModel_QueueChildData(TESModel* source, QueuedAnimationObject* self, uint32_t tls);
+void TESModelDB_TESQueuedHandles_AddRequest(QueuedAnimationObject* self, TESModel* source, Params* params);
 
-void Queued::QueuedAnimationObject_QueueModels()
+void QueuedAnimationObject::QueuedAnimationObject_QueueModels()
 {
     TESModel_QueueChildData(source, this, ModelLoader_uiTextureLoadLevel);
     Params params;
@@ -1334,10 +1334,10 @@ void Queued::QueuedAnimationObject_QueueModels()
     Query* query = source->GetQuery();
     if (query && query->handler)
         params.f5 = 0;
-    uint32_t saved = count;
+    uint32_t saved = HandlesA_iSize;
     TESModelDB_TESQueuedHandles_AddRequest(this, source, &params);
-    if (saved < count)
-        last = saved;
+    if (saved < HandlesA_iSize)
+        uiBaseModelIndex = saved;
 }
 }   // namespace ns_QueuedAnimationObject_QueueModels
 
@@ -1458,17 +1458,17 @@ BackgroundProcessThread::~BackgroundProcessThread()
 
 // @f4 0x1400e3710
 namespace ns_BackgroundProcessThread_Pause {
-struct Widget
+struct BackgroundProcessThread
 {
     void* unk00;
-    void* unk08;
+    void* CriticalSection_CriticalSection_DebugInfo;
     void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    int unk40;
+    void* CriticalSection_CriticalSection_OwningThread;
+    void* CriticalSection_CriticalSection_LockSemaphore;
+    void* CriticalSection_CriticalSection_SpinCount;
+    void* m_ThreadHandle;
+    void* m_ParentHandle;
+    int m_ThreadID;
 };
 
 extern int (*imp_GetCurrentThreadId)();
@@ -1476,9 +1476,9 @@ extern void (*imp_WaitForSingleObjectEx)(void* target, int index, int value);
 
 void BSTaskThread_SignalTask(void* self);
 
-void BackgroundProcessThread_Pause(Widget* self)
+void BackgroundProcessThread_Pause(BackgroundProcessThread* self)
 {
-    int saved = self->unk40;
+    int saved = self->m_ThreadID;
     if (saved != imp_GetCurrentThreadId())
     {
         BSTaskThread_SignalTask(self);
@@ -1511,21 +1511,21 @@ void SignalEventFromOtherThread(void* object)
 namespace ns_BackgroundProcessThread_AddTask {
 // BackgroundProcessThread_AddTask: runs IOManager_ProcessQueue_Push on its part at +0x100, then BSTaskThread_SignalTask on itself.
 // src: reasoned (name unknown)
-struct Inner {
+struct ProcessQueue {
     uint64_t unk00;  // 00
 
     void IOManager_ProcessQueue_Push();
 };
 
-struct Object {
+struct BackgroundProcessThread {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t CriticalSection_CriticalSection_DebugInfo;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t CriticalSection_CriticalSection_OwningThread;  // 18
+    uint64_t CriticalSection_CriticalSection_LockSemaphore;  // 20
+    uint64_t CriticalSection_CriticalSection_SpinCount;  // 28
+    uint64_t m_ThreadHandle;  // 30
+    uint64_t m_ParentHandle;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
@@ -1534,8 +1534,8 @@ struct Object {
     uint64_t unk68;  // 68
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
+    uint64_t PauseResumeRequest;  // 80
+    uint64_t TaskEvent;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
@@ -1550,13 +1550,13 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    Inner part;  // 100
+    ProcessQueue part;  // 100
 
     void BSTaskThread_SignalTask();
     void BackgroundProcessThread_AddTask();
 };
 
-void Object::BackgroundProcessThread_AddTask()
+void BackgroundProcessThread::BackgroundProcessThread_AddTask()
 {
     part.IOManager_ProcessQueue_Push();
     BSTaskThread_SignalTask();
@@ -1617,56 +1617,56 @@ void ModelLoader_dtor(uint8_t *self)
 // @f4 0x1400e3ab0
 namespace ns_ModelLoader_BoundObjectInfo_ctor {
 // The object reached through the extra field.
-struct Sub
+struct TESBoundObject
 {
     unsigned char pad10[0x10];
-    uint32_t flags;           // 0x10
+    uint32_t iFormFlags;           // 0x10
     unsigned char pad14[6];
-    uint8_t type;             // 0x1a
+    uint8_t cFormType;             // 0x1a
 };
 
 // The second input.
-struct B
+struct TESObjectREFR
 {
     unsigned char padE0[0xe0];
-    Sub* extra;               // 0xe0
+    TESBoundObject* data_pObjectReference;               // 0xe0
 };
 
 // The first input.
 struct A;
 
 // The result.
-struct Result
+struct BoundObjectInfo
 {
-    void* field0;             // 0x00
-    int32_t field8;           // 0x08
+    void* pTESModel;             // 0x00
+    int32_t eLODFadeMult;           // 0x08
 };
 
-static __forceinline bool TestFlag(Sub* sub)
+static __forceinline bool TestFlag(TESBoundObject* sub)
 {
-    uint8_t bit = (uint8_t)(sub->flags >> 6);
+    uint8_t bit = (uint8_t)(sub->iFormFlags >> 6);
     return (bit & 1) != 0;
 }
 
-extern "C" void* GetModelForBoundObject(A* a, B* b, uint8_t c);
-extern "C" bool TESObjectREFR_GetVisibleDistant(B* b);
-extern "C" bool TESObjectREFR_IsMarker(B* b);
+extern "C" void* GetModelForBoundObject(A* a, TESObjectREFR* b, uint8_t c);
+extern "C" bool TESObjectREFR_GetVisibleDistant(TESObjectREFR* b);
+extern "C" bool TESObjectREFR_IsMarker(TESObjectREFR* b);
 extern "C" int32_t TES_GetLODMult(A* a);
 
 // Classifies the inputs and stores the result.
-extern "C" Result* ModelLoader_BoundObjectInfo_ctor(Result* out, A* a, B* b, uint8_t c)
+extern "C" BoundObjectInfo* ModelLoader_BoundObjectInfo_ctor(BoundObjectInfo* out, A* a, TESObjectREFR* b, uint8_t c)
 {
-    out->field0 = GetModelForBoundObject(a, b, c);
+    out->pTESModel = GetModelForBoundObject(a, b, c);
 
     if (b != 0 &&
         (TESObjectREFR_GetVisibleDistant(b) || TESObjectREFR_IsMarker(b) ||
-         (b->extra != 0 && b->extra->type == 0x1b && TestFlag(b->extra))))
+         (b->data_pObjectReference != 0 && b->data_pObjectReference->cFormType == 0x1b && TestFlag(b->data_pObjectReference))))
     {
-        out->field8 = 6;
+        out->eLODFadeMult = 6;
     }
     else
     {
-        out->field8 = TES_GetLODMult(a);
+        out->eLODFadeMult = TES_GetLODMult(a);
     }
 
     return out;
@@ -1753,7 +1753,7 @@ struct ReferenceMap
     void ForEach(PriorityUpdater& arFunctor) { BSTScatterTableBase_ForEachImpl_QueuedReference(&m_table, &arFunctor); }
 };
 
-class LocalModelLoader
+class ModelLoader
 {
 public:
     char pad000[8];
@@ -1764,7 +1764,7 @@ public:
     void ModelLoader_UpdateQueuedReferencePriorities(TESObjectCELL* apCriticalCell);
 };
 
-void LocalModelLoader::ModelLoader_UpdateQueuedReferencePriorities(TESObjectCELL* apCriticalCell)
+void ModelLoader::ModelLoader_UpdateQueuedReferencePriorities(TESObjectCELL* apCriticalCell)
 {
     BSAutoReadLock locker(LockReferences);
     PriorityUpdater updater(apCriticalCell);
@@ -1886,19 +1886,19 @@ void ModelLoader_DisplayBackgroundLoadDebugText()
 // @f4 0x1400e4b60
 namespace ns_ModelLoader_DisplayDebugLoadingText {
 // Spin lock: owning thread id, then the recursion count.
-struct SpinLock
+struct BSReadWriteLock
 {
     void BSReadWriteLock_LockForRead();  // lock
     void BSReadWriteLock_UnlockRead();  // unlock
 
-    uint32_t      owningThread;  // 00
+    uint32_t      uiWriterThread;  // 00
     volatile long lockCount;     // 04
 };
 
 // Holds a SpinLock for the lifetime of the scope.
 struct SpinLockGuard
 {
-    explicit SpinLockGuard(SpinLock* held) : lock(held) { lock->BSReadWriteLock_LockForRead(); }
+    explicit SpinLockGuard(BSReadWriteLock* held) : lock(held) { lock->BSReadWriteLock_LockForRead(); }
     ~SpinLockGuard()
     {
         if (lock) {
@@ -1906,7 +1906,7 @@ struct SpinLockGuard
         }
     }
 
-    SpinLock* lock;
+    BSReadWriteLock* lock;
 };
 
 // Task counters read for the loading progress line.
@@ -1927,17 +1927,17 @@ struct MainWindow
     void* handle;  // 30
 };
 
-struct ReferenceLoader
+struct ModelLoader
 {
     void ModelLoader_DisplayDebugLoadingText();
 
     uint8_t       unk00[0x14];
-    uint32_t      unk14;    // 14: references queued
-    uint32_t      unk18;    // 18: references finished
+    uint32_t      QueuedReferences_uiSize;    // 14: references queued
+    uint32_t      QueuedReferences_uiFree;    // 18: references finished
     uint8_t       unk1c[0x4c];
-    SpinLock      lock;     // 68
+    BSReadWriteLock      LockReferences;     // 68
     uint8_t       unk70[0x1290];
-    TaskCounters* unk1300;  // 1300: background processing counters
+    TaskCounters* pBackgroundProcessThread;  // 1300: background processing counters
 };
 
 extern bool            BSGraphics_gRenderer_Data_bAppFullScreen;  // set while the progress title must be left alone
@@ -1951,7 +1951,7 @@ int BSsprintf_char_uint64(char* buffer, size_t bufferSize, const char* format, .
 
 // Shows how much loading work is outstanding in the main window's title, and restores the normal
 // title once everything is done.
-void ReferenceLoader::ModelLoader_DisplayDebugLoadingText()
+void ModelLoader::ModelLoader_DisplayDebugLoadingText()
 {
     if (BSGraphics_gRenderer_Data_bAppFullScreen) {
         return;
@@ -1959,11 +1959,11 @@ void ReferenceLoader::ModelLoader_DisplayDebugLoadingText()
 
     uint32_t references;
     {
-        SpinLockGuard guard(&lock);
-        references = unk14 - unk18;
+        SpinLockGuard guard(&LockReferences);
+        references = QueuedReferences_uiSize - QueuedReferences_uiFree;
     }
 
-    TaskCounters* counters = unk1300;
+    TaskCounters* counters = pBackgroundProcessThread;
     uint32_t background = counters->unk1388 + counters->unk135c;
     uint32_t tasks = pIOManager_2->unk1430;
     uint32_t postProcessing = pIOManager_2->unk135c;
@@ -1989,66 +1989,66 @@ extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
 
 // The per-thread save worker.  src: reasoned name
-struct SaveWorker {
+struct BackgroundProcessThread {
     char pad00[0x40];
-    uint32_t threadId;         // +0x40
+    uint32_t m_ThreadID;         // +0x40
     char pad44[0x90 - 0x44];
-    uint8_t active;            // +0x90
+    uint8_t bExit;            // +0x90
     char pad91[0x1380 - 0x91];
-    void* wakeEvent;           // +0x1380
+    void* PauseEvent;           // +0x1380
 };
 
 // The engine-wide save state.  src: reasoned name
-struct SaveState {
+struct IOManager {
     char pad00[0x13e8];
-    uint64_t field13e8;        // +0x13e8
-    uint64_t field13f0;        // +0x13f0
-    uint64_t field13f8;        // +0x13f8
-    uint64_t field1400;        // +0x1400
-    uint64_t field1408;        // +0x1408
-    uint64_t field1410;        // +0x1410
-    uint64_t field1418;        // +0x1418
+    uint64_t pGetExternalCountCallback;        // +0x13e8
+    uint64_t pUpdateQueueCallback;        // +0x13f0
+    uint64_t pUpdateSecondaryQueueCallback;        // +0x13f8
+    uint64_t pLoadQueuedPriorityCallback;        // +0x1400
+    uint64_t pLoadQueuedPriorityStartedCallback;        // +0x1408
+    uint64_t pPauseCallback;        // +0x1410
+    uint64_t pResumeCallback;        // +0x1418
 };
 
 // The save context that owns the worker.  src: reasoned name
-struct SaveContext {
+struct ModelLoader {
     char pad00[0x1300];
-    SaveWorker* worker;        // +0x1300
+    BackgroundProcessThread* pBackgroundProcessThread;        // +0x1300
 };
 
 // src: reasoned name
-extern "C" SaveState* pIOManager_2;
+extern "C" IOManager* pIOManager_2;
 extern "C" uint32_t uiLoaderShutdown;
 
-extern "C" void ModelLoader_CancelAllFiles(SaveContext* self);
-extern "C" void BSThread_Close(SaveWorker* worker);
-extern "C" void BSTaskThread_SignalTask(SaveWorker* worker);
-extern "C" void IOManager_UnregisterAllResourceDB(SaveState* state);
+extern "C" void ModelLoader_CancelAllFiles(ModelLoader* self);
+extern "C" void BSThread_Close(BackgroundProcessThread* worker);
+extern "C" void BSTaskThread_SignalTask(BackgroundProcessThread* worker);
+extern "C" void IOManager_UnregisterAllResourceDB(IOManager* state);
 
 // Wakes the save worker and clears the pending save state.
-void ModelLoader_Shutdown(SaveContext* self)
+void ModelLoader_Shutdown(ModelLoader* self)
 {
     ModelLoader_CancelAllFiles(self);
 
-    self->worker->active = 1;
-    SaveWorker* worker = self->worker;
-    uint32_t threadId = worker->threadId;
+    self->pBackgroundProcessThread->bExit = 1;
+    BackgroundProcessThread* worker = self->pBackgroundProcessThread;
+    uint32_t threadId = worker->m_ThreadID;
     if (threadId != GetCurrentThreadId()) {
         BSTaskThread_SignalTask(worker);
-        SetEvent(worker->wakeEvent);
+        SetEvent(worker->PauseEvent);
     }
 
-    BSThread_Close(self->worker);
+    BSThread_Close(self->pBackgroundProcessThread);
 
     if (pIOManager_2 != NULL) {
         IOManager_UnregisterAllResourceDB(pIOManager_2);
-        pIOManager_2->field13f0 = 0;
-        pIOManager_2->field13f8 = 0;
-        pIOManager_2->field1400 = 0;
-        pIOManager_2->field1408 = 0;
-        pIOManager_2->field13e8 = 0;
-        pIOManager_2->field1410 = 0;
-        pIOManager_2->field1418 = 0;
+        pIOManager_2->pUpdateQueueCallback = 0;
+        pIOManager_2->pUpdateSecondaryQueueCallback = 0;
+        pIOManager_2->pLoadQueuedPriorityCallback = 0;
+        pIOManager_2->pLoadQueuedPriorityStartedCallback = 0;
+        pIOManager_2->pGetExternalCountCallback = 0;
+        pIOManager_2->pPauseCallback = 0;
+        pIOManager_2->pResumeCallback = 0;
     }
 
     uiLoaderShutdown = 1;
@@ -2174,25 +2174,25 @@ struct ReadLockScope
     }
 };
 
-struct SlotTable
+struct ModelLoader
 {
     void* vtable;
     void* slots;
     uint32_t capacity;
-    uint32_t slotCount;
-    uint32_t freeCount;
-    uint32_t firstFree;
+    uint32_t QueuedReferences_uiSize;
+    uint32_t QueuedReferences_uiFree;
+    uint32_t QueuedReferences_uiLastFree;
     unsigned char tableState[0x48];
     ReadWriteLock lock;
 
     uint32_t ModelLoader_GetQueuedReferenceCount();
 };
 
-uint32_t SlotTable::ModelLoader_GetQueuedReferenceCount()
+uint32_t ModelLoader::ModelLoader_GetQueuedReferenceCount()
 {
     ReadLockScope scope;
     scope.Enter(&lock);
-    uint32_t usedCount = slotCount - freeCount;
+    uint32_t usedCount = QueuedReferences_uiSize - QueuedReferences_uiFree;
     scope.Leave();
     return usedCount;
 }
@@ -2221,21 +2221,21 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-struct Owner
+struct ModelLoader
 {
     char pad00[0x44];
-    int32_t total;                      // 0x44
-    int32_t used;                       // 0x48
+    int32_t DelayedQueue_uiSize;                      // 0x44
+    int32_t DelayedQueue_uiFree;                       // 0x48
     char pad4c[0x68 - 0x4c];
-    BSReadWriteLock lock;     // 0x68
+    BSReadWriteLock LockReferences;     // 0x68
 
     int ModelLoader_GetDelayedQueuedReferenceCount();
 };
 
-int Owner::ModelLoader_GetDelayedQueuedReferenceCount()
+int ModelLoader::ModelLoader_GetDelayedQueuedReferenceCount()
 {
-    BSAutoWriteLock guard(&lock);
-    return total - used;
+    BSAutoWriteLock guard(&LockReferences);
+    return DelayedQueue_uiSize - DelayedQueue_uiFree;
 }
 }   // namespace ns_ModelLoader_GetDelayedQueuedReferenceCount
 
@@ -2381,20 +2381,20 @@ extern "C" TypeDescriptor BSLeafAnimNode_ms_RTTI;
 struct Manager;
 extern "C" Manager* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 
-struct Subject {
+struct NiAVObject {
     virtual uint32_t unused0();
     virtual uint32_t unused1();
     virtual const TypeDescriptor* GetType() const;
 };
 
-extern "C" void BSTreeManager_AddSkinnedTree(Manager* mgr, Subject* subject);
-extern "C" void BSTreeManager_AddTree(Manager* mgr, Subject* subject);
+extern "C" void BSTreeManager_AddSkinnedTree(Manager* mgr, NiAVObject* subject);
+extern "C" void BSTreeManager_AddTree(Manager* mgr, NiAVObject* subject);
 
-struct Dispatcher {
-    void QueuedTree_AddTreeToManager(Subject* subject);
+struct QueuedTree {
+    void QueuedTree_AddTreeToManager(NiAVObject* subject);
 };
 
-void Dispatcher::QueuedTree_AddTreeToManager(Subject* subject)
+void QueuedTree::QueuedTree_AddTreeToManager(NiAVObject* subject)
 {
     if (!subject)
         return;
@@ -3008,15 +3008,15 @@ QueuedPlayer* QueuedPlayer_ctor(QueuedPlayer* self, int arg)
 namespace ns_QueuedPlayer_QueueModels {
 struct ModelRequest;
 struct ModelPointer;
-struct ResourceScope
+struct ScopedInventoryChangeMessageContext
 {
-    bool permitLoading;
-    bool permitMutation;
+    bool SuppressMessages;
+    bool SuppressAudio;
 };
 
 struct StringEntry;
 
-struct ModelLoadOptions
+struct ArgsType
 {
     uint64_t mode;
     uint8_t loadGeometry : 1;
@@ -3026,7 +3026,7 @@ struct ModelLoadOptions
     uint8_t loadAnimation : 1;
     uint8_t loadCollision : 1;
 
-    ModelLoadOptions()
+    ArgsType()
         : mode(3), loadGeometry(1), shareGeometry(0), loadTextures(1),
           loadMaterials(1), loadAnimation(1), loadCollision(1)
     {}
@@ -3056,15 +3056,15 @@ extern __declspec(thread) int32_t etMemContextS;
 extern ModelRequest* pPlayer_2;
 extern uint32_t hPlayer_2;
 
-void PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(ResourceScope* scope, bool permitLoading, bool permitMutation);
-void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(ResourceScope* scope);
+void PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(ScopedInventoryChangeMessageContext* scope, bool permitLoading, bool permitMutation);
+void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(ScopedInventoryChangeMessageContext* scope);
 void QueuedCharacter_QueueModels(ModelLoader* loader);
 void BSFixedString_ctor(FixedString* name);
 void BSFixedString_dtor(FixedString* name);
 const char* BSFixedString_QString(const FixedString* name);
 bool PlayerCharacter_Get1stPersonSkeletonModelName(ModelRequest* request, FixedString* path);
 uint32_t BSModelDB_Request(const char* path, ModelPointer* model,
-                      const ModelLoadOptions* options, uint32_t priority);
+                      const ArgsType* options, uint32_t priority);
 
 struct AllocationContextScope
 {
@@ -3088,7 +3088,7 @@ void ModelLoader::QueuedPlayer_QueueModels()
     AllocationContextScope allocation;
     allocation.Enter(AllocationContext());
 
-    ResourceScope resources;
+    ScopedInventoryChangeMessageContext resources;
     PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(&resources, true, false);
     QueuedCharacter_QueueModels(this);
 
@@ -3098,7 +3098,7 @@ void ModelLoader::QueuedPlayer_QueueModels()
         BSFixedString_ctor(&path);
         if (PlayerCharacter_Get1stPersonSkeletonModelName(pPlayer_2, &path))
         {
-            ModelLoadOptions options;
+            ArgsType options;
             BSModelDB_Request(BSFixedString_QString(&path), &Model(), &options, 1);
         }
         BSFixedString_dtor(&path);
@@ -3116,13 +3116,13 @@ extern "C" __declspec(thread) unsigned int etMemContextS;
 
 extern "C" void QueuedCharacter_BackgroundClone(void* self);
 
-struct Self
+struct QueuedPlayer
 {
     char pad000[0x40];
     unsigned int m_u40;
 };
 
-void QueuedPlayer_BackgroundClone(Self* self)
+void QueuedPlayer_BackgroundClone(QueuedPlayer* self)
 {
     unsigned int old = etMemContextS;
     etMemContextS = self->m_u40;
@@ -3179,7 +3179,7 @@ struct BSReadWriteLock {
     void UnlockRead();    // 0x141b10bf0
 };
 
-struct ModelLoaderStats {
+struct BackgroundProcessThread {
     char pad0[0x135c];
     volatile uint32_t countA;
     char pad1[0x28];
@@ -3193,7 +3193,7 @@ struct ModelLoader {
     char pad1[0x1c];
     BSReadWriteLock lock;
     char pad2[0x1297];
-    ModelLoaderStats* stats;
+    BackgroundProcessThread* stats;
 };
 
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
@@ -3213,7 +3213,7 @@ inline unsigned int CountLoaded()
 
 inline unsigned int CountStats()
 {
-    ModelLoaderStats* s = BSTSingletonSDMBase_pinstanceS_ModelLoader->stats;
+    BackgroundProcessThread* s = BSTSingletonSDMBase_pinstanceS_ModelLoader->stats;
     return s->countB + s->countA;
 }
 
@@ -3775,17 +3775,17 @@ int BSCRC32_CRC_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSIntT
 
 // @f4 0x1400e7200
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader {
-struct RefObj {
-    virtual ~RefObj();
+struct QueuedReference {
+    virtual ~QueuedReference();
     uint8_t unk08[0x28];
     volatile long refCount;
 };
 
 struct NiPtr {
-    RefObj* ptr;
+    QueuedReference* ptr;
 
     __forceinline ~NiPtr() {
-        RefObj* p = ptr;
+        QueuedReference* p = ptr;
         if (p) {
             long c = _InterlockedDecrement(&p->refCount);
             if (c == 0) {
@@ -3795,8 +3795,8 @@ struct NiPtr {
     }
 
     __forceinline NiPtr& operator=(const NiPtr& o) {
-        RefObj* old = ptr;
-        RefObj* np = o.ptr;
+        QueuedReference* old = ptr;
+        QueuedReference* np = o.ptr;
         if (old != np) {
             if (np) {
                 _InterlockedIncrement(&np->refCount);
@@ -3873,17 +3873,17 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
 
 // @f4 0x1400e7360
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader_2 {
-struct RefObj {
-    virtual ~RefObj();
+struct QueuedReference {
+    virtual ~QueuedReference();
     uint8_t unk08[0x28];
     volatile long refCount;
 };
 
 struct NiPtr {
-    RefObj* ptr;
+    QueuedReference* ptr;
 
     __forceinline ~NiPtr() {
-        RefObj* p = ptr;
+        QueuedReference* p = ptr;
         if (p) {
             long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
             if (c == 0) {
@@ -3950,12 +3950,12 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
 // @f4 0x1400e75e0
 namespace ns_BSTScatterTableKernel_GetAt_ModelLoader {
 // Reference-counted object whose release goes through the vtable's first slot.
-struct RefObject
+struct QueuedReference
 {
     virtual void Delete(uint32_t flags);
 
     uint8_t reserved08[0x28];   // 0x08 - 0x2F
-    long refCount;              // +0x30
+    long iRefCount;              // +0x30
 };
 
 // One entry of the chained bucket array: key, referenced object, chain link.
@@ -3963,7 +3963,7 @@ struct HashEntry
 {
     uint32_t key;               // +0x00
     uint32_t reserved04;        // +0x04
-    RefObject* value;           // +0x08
+    QueuedReference* value;           // +0x08
     HashEntry* next;            // +0x10
 };
 
@@ -3977,7 +3977,7 @@ struct HashTable
     HashEntry* lastEntry;       // +0x10
 };
 
-bool BSTScatterTableKernel_GetAt_ModelLoader(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, RefObject** out)
+bool BSTScatterTableKernel_GetAt_ModelLoader(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, QueuedReference** out)
 {
     HashEntry* found = 0;
     if (entries)
@@ -4005,14 +4005,14 @@ bool BSTScatterTableKernel_GetAt_ModelLoader(HashTable* table, HashEntry* entrie
     bool result = found != 0;
     if (result)
     {
-        RefObject* value = found->value;
-        RefObject* old = *out;
+        QueuedReference* value = found->value;
+        QueuedReference* old = *out;
         if (old != value)
         {
             if (value)
-                _InterlockedIncrement(&value->refCount);
+                _InterlockedIncrement(&value->iRefCount);
             *out = value;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+            if (old && _InterlockedDecrement(&old->iRefCount) == 0)
                 old->Delete(1);
         }
     }
@@ -4152,17 +4152,17 @@ extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
 
-class Shared_BSTScatterTableBase_KillTable_QueuedReference
+class QueuedReference
 {
 public:
 	virtual void Destroy(uint32_t flags);
 	uint8_t unk08[0x28];
-	long refCount;
+	long iRefCount;
 };
 
 struct Slot_BSTScatterTableBase_KillTable_QueuedReference {
 	uint32_t key;
-	Shared_BSTScatterTableBase_KillTable_QueuedReference* value;
+	QueuedReference* value;
 	void* next;
 };
 
@@ -4170,7 +4170,7 @@ struct Key_BSTScatterTableBase_KillTable_QueuedReference {
 	uint32_t key;
 };
 
-typedef void (*Visit_BSTScatterTableBase_KillTable_QueuedReference)(Key_BSTScatterTableBase_KillTable_QueuedReference* key, Shared_BSTScatterTableBase_KillTable_QueuedReference** value);
+typedef void (*Visit_BSTScatterTableBase_KillTable_QueuedReference)(Key_BSTScatterTableBase_KillTable_QueuedReference* key, QueuedReference** value);
 
 struct Table_BSTScatterTableBase_KillTable_QueuedReference {
 	uint32_t unk00;
@@ -4196,9 +4196,9 @@ void Table_BSTScatterTableBase_KillTable_QueuedReference::BSTScatterTableBase_Ki
 					key.key = slot->key;
 					visit(&key, &slot->value);
 					slot->next = 0;
-					Shared_BSTScatterTableBase_KillTable_QueuedReference* value = slot->value;
+					QueuedReference* value = slot->value;
 					if (value) {
-						if (_InterlockedDecrement(&value->refCount) == 0)
+						if (_InterlockedDecrement(&value->iRefCount) == 0)
 							value->Destroy(1);
 					}
 				}
@@ -5402,18 +5402,18 @@ void RotateTreeRight(uint64_t** root, uint64_t* node)
 
 // @f4 0x1400e8d80
 namespace ns_BSTScatterTableKernel_SetAt_ModelLoader {
-struct QueuedRefObj {
-    virtual ~QueuedRefObj();
+struct QueuedReference {
+    virtual ~QueuedReference();
     uint8_t unk08[0x28];
     volatile long refCount;
 };
 
 struct NiPtr {
-    QueuedRefObj* ptr;
+    QueuedReference* ptr;
 
     __forceinline NiPtr& operator=(const NiPtr& other) {
-        QueuedRefObj* old = ptr;
-        QueuedRefObj* p = other.ptr;
+        QueuedReference* old = ptr;
+        QueuedReference* p = other.ptr;
         if (old != p) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
@@ -5427,7 +5427,7 @@ struct NiPtr {
     }
 
     NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        QueuedRefObj* p = other.ptr;
+        QueuedReference* p = other.ptr;
         if (p) {
             _InterlockedIncrement(&p->refCount);
         }
@@ -6554,7 +6554,7 @@ WindowsEvent::WindowsEvent(bool manualReset, bool initialState, const char* name
 
 // @f4 0x1400e9b10
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB_ModelLoader {
-struct Member10
+struct BSFixedString
 {
 	char data[0x8];
 };
@@ -6564,7 +6564,7 @@ struct Object
 	unsigned __int64 u0;
 	unsigned char u8;
 	char pad09[0x7];
-	Member10 k10;
+	BSFixedString k10;
 };
 void BSFixedString_ctor(void* apThis);
 
@@ -6625,26 +6625,26 @@ Self* BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_ModelLoader(Self* self)
 
 // @f4 0x1400e9d50
 namespace ns_BSTextureDB_QueuedHandlesWithCallback_ctor {
-struct Object
+struct QueuedHandlesWithCallback
 {
 	void** pVtable;
 	char pad08[0x58];
 	void** pVtable60;
 	char pad68[0x68];
-	unsigned __int64 ud0;
-	unsigned __int64 ud8;
+	unsigned __int64 pArg;
+	unsigned __int64 pCallback;
 };
 extern void* BSTextureDB_QueuedHandlesWithCallback_vftable_QueuedFile[];
-void BSTextureDB_QueuedHandles_ctor(Object* apThis);
+void BSTextureDB_QueuedHandles_ctor(QueuedHandlesWithCallback* apThis);
 extern void* BSTextureDB_QueuedHandlesWithCallback_vftable_BSResource[];
 
-Object* BSTextureDB_QueuedHandlesWithCallback_ctor(Object* apThis)
+QueuedHandlesWithCallback* BSTextureDB_QueuedHandlesWithCallback_ctor(QueuedHandlesWithCallback* apThis)
 {
 	BSTextureDB_QueuedHandles_ctor(apThis);
 	apThis->pVtable = BSTextureDB_QueuedHandlesWithCallback_vftable_QueuedFile;
 	apThis->pVtable60 = BSTextureDB_QueuedHandlesWithCallback_vftable_BSResource;
-	apThis->ud0 = 0;
-	apThis->ud8 = 0;
+	apThis->pArg = 0;
+	apThis->pCallback = 0;
 	return apThis;
 }
 }   // namespace ns_BSTextureDB_QueuedHandlesWithCallback_ctor
@@ -6808,25 +6808,25 @@ extern "C" void* BSAutoQueuedResourceCollection_vftable_BSTextureDB;
 
 namespace BSTextureDB { struct QueuedHandlesWithCallback; }
 
-struct Res {
-    virtual ~Res() {}
+struct QueuedHandlesWithCallback {
+    virtual ~QueuedHandlesWithCallback() {}
     int unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C;
     volatile long refCount;
 };
 
 struct Owner {
     void* vptr;
-    Res* res;
+    QueuedHandlesWithCallback* res;
 };
 
-extern "C" void QueuedFile_QueueMe(Res*);
+extern "C" void QueuedFile_QueueMe(QueuedHandlesWithCallback*);
 
 // src: RTTI — vftable of BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandlesWithCallback>
 void BSAutoQueuedResourceCollection_dtor_BSTextureDB(Owner* self)
 {
     self->vptr = &BSAutoQueuedResourceCollection_vftable_BSTextureDB;
 
-    Res* r = self->res;
+    QueuedHandlesWithCallback* r = self->res;
     if (r)
         QueuedFile_QueueMe(r);
 
@@ -6841,23 +6841,23 @@ void BSAutoQueuedResourceCollection_dtor_BSTextureDB(Owner* self)
 
 // @f4 0x1400ea410
 namespace ns_BSTScatterTableBase_dtor_QueuedReference {
-struct RefObject
+struct QueuedReference
 {
     virtual void unk00(int flags) = 0;
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    long refCount;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
+    long iRefCount;
 };
 
 struct MapEntry
 {
     uint32_t key;
     uint32_t unk04;
-    RefObject* value;
+    QueuedReference* value;
     uint64_t unk10;
 };
 
@@ -6876,7 +6876,7 @@ struct HashMap
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSTScatterTableKernel_NoOpFunctor_QueuedReference(uint32_t* key, RefObject** value);
+void BSTScatterTableKernel_NoOpFunctor_QueuedReference(uint32_t* key, QueuedReference** value);
 void MemoryManager_UpdateInitState(void* global, int* flag);
 void MemoryManager_Deallocate(void* global, void* block, bool mode);
 
@@ -6891,9 +6891,9 @@ void BSTScatterTableBase_dtor_QueuedReference(HashMap* map)
                 if (entry->unk10 != 0) {
                     uint32_t key = entry->key;
                     BSTScatterTableKernel_NoOpFunctor_QueuedReference(&key, &entry->value);
-                    RefObject* value = entry->value;
+                    QueuedReference* value = entry->value;
                     entry->unk10 = 0;
-                    if (value != 0 && _InterlockedDecrement(&value->refCount) == 0)
+                    if (value != 0 && _InterlockedDecrement(&value->iRefCount) == 0)
                         value->unk00(1);
                 }
                 ++entry;
@@ -6974,7 +6974,7 @@ void ReleaseReference(long** reference)
 namespace ns_BSResource_Entry_dtor_BGSCombinedCellGeometryDB {
 // BSResource_Entry_dtor_BGSCombinedCellGeometryDB: runs BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor on its part at +0x20, then BSResource_EntryBase_dtor on itself.
 // src: reasoned (name unknown)
-struct Inner {
+struct StorageType {
     uint64_t unk00;  // 00
 
     void BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor();
@@ -6985,7 +6985,7 @@ struct Object {
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    Inner part;  // 20
+    StorageType part;  // 20
 
     void BSResource_EntryBase_dtor();
     void BSResource_Entry_dtor_BGSCombinedCellGeometryDB();
@@ -7380,25 +7380,25 @@ void BSResource_EntryDBTraits_CArgs_dtor_BSFaceGenDB(Object* object)
 // @f4 0x1400eab20
 namespace ns_CancelRefData_dtor {
 struct CancelRefData;
-struct Object2;
-struct Object3;
+struct QueuedReference;
+struct TESObjectREFR;
 struct Object4;
 
 struct CancelRefData
 {
     uint8_t pad0[0x8];
-    Object3* m8; // +0x8
-    Object2* m10; // +0x10
+    TESObjectREFR* m8; // +0x8
+    QueuedReference* m10; // +0x10
 };
 
-struct Object2
+struct QueuedReference
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
-struct Object3
+struct TESObjectREFR
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -7415,8 +7415,8 @@ void CancelRefData_dtor(CancelRefData* apThis)
 {
     if (apThis->m10 != 0)
     {
-        Object2* value = apThis->m10;
-        long count0 = _InterlockedDecrement((long*)&apThis->m10->m30);
+        QueuedReference* value = apThis->m10;
+        long count0 = _InterlockedDecrement((long*)&apThis->m10->iRefCount);
         if (count0 == 0)
         {
             value->vf0(-1 + 2);
@@ -7453,7 +7453,7 @@ void QueuedActor_dtor(void* self) { QueuedReference_dtor(self); }
 
 // @f4 0x1400eac30
 namespace ns_QueuedAnimationObject_dtor {
-struct Object
+struct QueuedAnimationObject
 {
 	void** pVtable;
 	char pad08[0x58];
@@ -7461,9 +7461,9 @@ struct Object
 };
 extern void* TESModelDB_TESQueuedHandles_vftable_QueuedFile[];
 extern void* TESModelDB_TESQueuedHandles_vftable_BSResource[];
-void BSModelDB_QueuedHandles_dtor(Object* apThis);
+void BSModelDB_QueuedHandles_dtor(QueuedAnimationObject* apThis);
 
-void QueuedAnimationObject_dtor(Object* apThis)
+void QueuedAnimationObject_dtor(QueuedAnimationObject* apThis)
 {
 	apThis->pVtable = TESModelDB_TESQueuedHandles_vftable_QueuedFile;
 	apThis->pVtable60 = TESModelDB_TESQueuedHandles_vftable_BSResource;
@@ -7600,20 +7600,20 @@ struct Ref
 };
 
 // The owner.  src: reasoned name
-struct Self
+struct QueuedReferenceAnimationTask
 {
     char pad000[0x318];
-    char* m_p318;  // 0x318
+    char* spRefrAnimToLoad;  // 0x318
 };
 
 // Releases the owner's reference.  src: reasoned name
-extern "C" void IAnimationGraphManagerLoadingTask_dtor(Self* self);
+extern "C" void IAnimationGraphManagerLoadingTask_dtor(QueuedReferenceAnimationTask* self);
 
 // Drops the sub-object's reference and destroys the owner.
 // src: reasoned name
-void AnimationSystemUtils_QueuedReferenceAnimationTask_dtor(Self* self)
+void AnimationSystemUtils_QueuedReferenceAnimationTask_dtor(QueuedReferenceAnimationTask* self)
 {
-    char* base = self->m_p318;
+    char* base = self->spRefrAnimToLoad;
     if (base != NULL)
     {
         Ref* ref = (Ref*)(base + 0x20);
@@ -8538,16 +8538,16 @@ Scaleform::Event g_dummyEvents[2];
 
 // @f4 0x1400ebd90
 namespace ns_Scaleform_Mutex_default_ctor_closure {
-struct MutexStorage
+struct Mutex
 {
     void* volatile fields[5];
 };
 
-MutexStorage* Scaleform_Mutex_ctor(MutexStorage* self, bool a, bool b);
+Mutex* Scaleform_Mutex_ctor(Mutex* self, bool a, bool b);
 
-void Scaleform_Mutex_default_ctor_closure(MutexStorage* self)
+void Scaleform_Mutex_default_ctor_closure(Mutex* self)
 {
-    MutexStorage local = *Scaleform_Mutex_ctor(self, true, false);
+    Mutex local = *Scaleform_Mutex_ctor(self, true, false);
 }
 }   // namespace ns_Scaleform_Mutex_default_ctor_closure
 
@@ -8834,20 +8834,20 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
 // @f4 0x1400ec160
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_QueuedReference {
 struct Object;
-struct Object2;
+struct QueuedReference;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    QueuedReference* m8; // +0x8
     void* m10; // +0x10
 };
 
-struct Object2
+struct QueuedReference
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 
@@ -8861,8 +8861,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_QueuedReference(Object* apArg1, 
     apArg1->m10 = 0;
     if (apArg1->m8 != 0)
     {
-        Object2* value = apArg1->m8;
-        if (_InterlockedDecrement((long*)&apArg1->m8->m30) == 0)
+        QueuedReference* value = apArg1->m8;
+        if (_InterlockedDecrement((long*)&apArg1->m8->iRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -8906,7 +8906,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member20
+struct StorageType
 {
 	char data[0x8];
 };
@@ -8914,7 +8914,7 @@ struct Member20
 struct Object
 {
 	char pad00[0x20];
-	Member20 k20;
+	StorageType k20;
 };
 void BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor(void* apThis);
 void BSResource_EntryBase_dtor(Object* apThis);
@@ -8936,17 +8936,17 @@ Object* BSResource_Entry_scalar_deleting_dtor_ModelDB(Object* apThis, unsigned i
 // @f4 0x1400ec2b0
 namespace ns_BSResource_Entry_scalar_deleting_dtor_CoordData {
 struct Object;
-struct Object2;
+struct CoordData;
 
 struct Object
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    CoordData* m20; // +0x20
 };
 
-struct Object2
+struct CoordData
 {
-    int m0; // +0x0
+    int uiRefCount; // +0x0
 };
 
 
@@ -8963,7 +8963,7 @@ Object* BSResource_Entry_scalar_deleting_dtor_CoordData(Object* apArg1, int apAr
     if (apArg1->m20 != 0)
     {
         void* value = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->m0) == 0)
+        if (_InterlockedDecrement((long*)&apArg1->m20->uiRefCount) == 0)
         {
             BSFaceGenDB_FG_CoordData_dtor(value, apArg2);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -8990,17 +8990,17 @@ Object* BSResource_Entry_scalar_deleting_dtor_CoordData(Object* apArg1, int apAr
 // @f4 0x1400ec360
 namespace ns_BSResource_Entry_scalar_deleting_dtor_TRI {
 struct Object;
-struct Object2;
+struct TriData;
 
 struct Object
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    TriData* m20; // +0x20
 };
 
-struct Object2
+struct TriData
 {
-    int m0; // +0x0
+    int uiRefCount; // +0x0
 };
 
 
@@ -9017,7 +9017,7 @@ Object* BSResource_Entry_scalar_deleting_dtor_TRI(Object* apArg1, int apArg2)
     if (apArg1->m20 != 0)
     {
         void* value = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->m0) == 0)
+        if (_InterlockedDecrement((long*)&apArg1->m20->uiRefCount) == 0)
         {
             BSFaceGenDB_TRI_TriData_dtor(value, apArg2);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -9049,10 +9049,10 @@ extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 
-class RefCounted
+class NiNode
 {
 public:
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     virtual void Unused();
     virtual void DeleteThis();
 };
@@ -9063,17 +9063,17 @@ struct OwnerObject
     void* unk08;
     void* unk10;
     void* unk18;
-    RefCounted* held;
+    NiNode* held;
 };
 
 void BSResource_EntryBase_dtor(OwnerObject* object);
 
 OwnerObject* BSResource_Entry_scalar_deleting_dtor_NiNode(OwnerObject* object, unsigned int flags)
 {
-    RefCounted* held = object->held;
+    NiNode* held = object->held;
     if (held)
     {
-        if (_InterlockedDecrement((long*)&held->refCount) == 0)
+        if (_InterlockedDecrement((long*)&held->m_uiRefCount) == 0)
             held->DeleteThis();
     }
     BSResource_EntryBase_dtor(object);
@@ -9302,26 +9302,26 @@ CachedErrorMessage* CachedErrorMessage::BSResource_EntryDBTraits_CArgs_scalar_de
 
 // @f4 0x1400ec6f0
 namespace ns_CancelRefData_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct CancelRefData;
+struct QueuedReference;
+struct TESObjectREFR;
 struct Object4;
 
-struct Object
+struct CancelRefData
 {
     uint8_t pad0[0x8];
-    Object3* m8; // +0x8
-    Object2* m10; // +0x10
+    TESObjectREFR* m8; // +0x8
+    QueuedReference* spTask; // +0x10
 };
 
-struct Object2
+struct QueuedReference
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
-struct Object3
+struct TESObjectREFR
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -9340,12 +9340,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* CancelRefData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* CancelRefData_scalar_deleting_dtor(CancelRefData* apArg1, int apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->spTask != 0)
     {
-        Object2* value = apArg1->m10;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m10->m30);
+        QueuedReference* value = apArg1->spTask;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spTask->iRefCount);
         if (count0 == 0)
         {
             value->vf0(-1 + 2);
@@ -9513,20 +9513,20 @@ TESModelDB_TESQueuedHandles* TESModelDB_TESQueuedHandles_ScalarDeletingDestructo
 
 // @f4 0x1400ec970
 namespace ns_QueuedCharacter_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct QueuedCharacter;
+struct QueuedHead;
 
-struct Object
+struct QueuedCharacter
 {
     uint8_t pad0[0x328];
-    Object2* m328; // +0x328
+    QueuedHead* spQueuedHead; // +0x328
 };
 
-struct Object2
+struct QueuedHead
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 
@@ -9536,12 +9536,12 @@ void* QueuedReference_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* QueuedCharacter_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* QueuedCharacter_scalar_deleting_dtor(QueuedCharacter* apArg1, int apArg2)
 {
-    if (apArg1->m328 != 0)
+    if (apArg1->spQueuedHead != 0)
     {
-        Object2* value = apArg1->m328;
-        if (_InterlockedDecrement((long*)&apArg1->m328->m30) == 0)
+        QueuedHead* value = apArg1->spQueuedHead;
+        if (_InterlockedDecrement((long*)&apArg1->spQueuedHead->iRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -9720,9 +9720,9 @@ void* QueuedTree::QueuedTree_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x1400ecc40
 namespace ns_Scaleform_SysAlloc_scalar_deleting_dtor {
-struct Object;
+struct SysAlloc;
 
-struct Object
+struct SysAlloc
 {
     void* m0; // +0x0
 };
@@ -9733,7 +9733,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* Scaleform_SysAlloc_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_SysAlloc_scalar_deleting_dtor(SysAlloc* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
     if ((apArg2 & 1) != 0)
@@ -9750,9 +9750,9 @@ void* Scaleform_SysAlloc_scalar_deleting_dtor(Object* apArg1, unsigned char apAr
 
 // @f4 0x1400ecc90
 namespace ns_Scaleform_SysAllocBase_scalar_deleting_dtor {
-struct Object;
+struct SysAllocBase;
 
-struct Object
+struct SysAllocBase
 {
     void* m0; // +0x0
 };
@@ -9763,7 +9763,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* Scaleform_SysAllocBase_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_SysAllocBase_scalar_deleting_dtor(SysAllocBase* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
     if ((apArg2 & 1) != 0)
@@ -9780,9 +9780,9 @@ void* Scaleform_SysAllocBase_scalar_deleting_dtor(Object* apArg1, unsigned char 
 
 // @f4 0x1400ecce0
 namespace ns_Scaleform_SysAllocMalloc_scalar_deleting_dtor {
-struct Object;
+struct SysAllocMalloc;
 
-struct Object
+struct SysAllocMalloc
 {
     void* m0; // +0x0
 };
@@ -9793,7 +9793,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* Scaleform_SysAllocMalloc_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_SysAllocMalloc_scalar_deleting_dtor(SysAllocMalloc* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
     if ((apArg2 & 1) != 0)
@@ -9950,28 +9950,28 @@ Entry* Streamer::BSResource_Streamer_AcquireEntry_NiPointer(Request* apReq, CArg
 
 // @f4 0x1400ed020
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Add {
-struct RefCounted {
+struct TESObjectREFR {
     uint8_t unk00[0x28];
     long refCount28;
 };
 
-struct RefCounted2 {
+struct QueuedReference {
     uint8_t unk00[0x30];
     long refCount30;
 };
 
-struct Source {
+struct CancelRefData {
     uint32_t value;
     uint32_t pad04;
-    RefCounted* first;
-    RefCounted2* second;
+    TESObjectREFR* first;
+    QueuedReference* second;
 };
 
 struct Dest {
     uint32_t value;
     uint32_t pad04;
-    RefCounted* first;
-    RefCounted2* second;
+    TESObjectREFR* first;
+    QueuedReference* second;
 };
 
 struct Container {
@@ -9981,18 +9981,18 @@ struct Container {
 
 Dest* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Reserve(Container* container);
 
-uint32_t BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Add(Container* container, Source* source)
+uint32_t BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Add(Container* container, CancelRefData* source)
 {
     Dest* dest = BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Reserve(container);
     if (dest) {
         dest->value = source->value;
         dest->first = source->first;
-        RefCounted* first = source->first;
+        TESObjectREFR* first = source->first;
         if (first)
             _InterlockedIncrement(&first->refCount28);
         dest->first = first;
         dest->second = source->second;
-        RefCounted2* second = source->second;
+        QueuedReference* second = source->second;
         if (second)
             _InterlockedIncrement(&second->refCount30);
         dest->second = second;
@@ -10284,16 +10284,16 @@ void BSTLocklessQueue::PtrMultiProdCons<TexRequest, 2048, 0>::Add(TexRequest* ap
 
 // @f4 0x1400ed300
 namespace ns_ModelLoader_AddBackgroundProcessTask {
-struct Object;
-struct Object2;
+struct ModelLoader;
+struct BackgroundProcessThread;
 
-struct Object
+struct ModelLoader
 {
     uint8_t pad0[0x1300];
-    Object2* m1300; // +0x1300
+    BackgroundProcessThread* pBackgroundProcessThread; // +0x1300
 };
 
-struct Object2
+struct BackgroundProcessThread
 {
     uint8_t pad0[0x100];
     unsigned char m100; // +0x100
@@ -10302,10 +10302,10 @@ struct Object2
 void BSTaskThread_SignalTask(void*);
 void IOManager_ProcessQueue_Push(void*);
 
-void ModelLoader_AddBackgroundProcessTask(Object* apArg1)
+void ModelLoader_AddBackgroundProcessTask(ModelLoader* apArg1)
 {
-    void* value = apArg1->m1300;
-    IOManager_ProcessQueue_Push(&apArg1->m1300->m100);
+    void* value = apArg1->pBackgroundProcessThread;
+    IOManager_ProcessQueue_Push(&apArg1->pBackgroundProcessThread->m100);
     BSTaskThread_SignalTask(value);
 }
 }   // namespace ns_ModelLoader_AddBackgroundProcessTask
@@ -10967,7 +10967,7 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
-struct EntryData
+struct StorageType
 {
     unsigned char pad00[0x8];
 };
@@ -10975,10 +10975,10 @@ struct EntryData
 struct PooledEntry
 {
     unsigned char pad00[0x20];
-    EntryData data;
+    StorageType data;
 };
 
-void BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor(EntryData* a_data);
+void BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor(StorageType* a_data);
 void BSResource_EntryBase_dtor(PooledEntry* a_entry);
 
 struct PooledEntryDeleter
@@ -11587,18 +11587,18 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::
 
 // @f4 0x1400eeaa0
 namespace ns_TESObjectWEAP_Get1stPersonModel {
-struct Obj {
+struct TESObjectWEAP {
     char m_pad_0x0[0x2d0];
-    void* m_value;
+    void* p1stPersonModel;
 };
 
-void* TESObjectWEAP_Get1stPersonModel(Obj* self) { return self->m_value; }
+void* TESObjectWEAP_Get1stPersonModel(TESObjectWEAP* self) { return self->p1stPersonModel; }
 }   // namespace ns_TESObjectWEAP_Get1stPersonModel
 
 // @f4 0x1400eeab0
 namespace ns_BSFaceGenNiNode_GetAnimationData {
-struct Obj { char m_pad[1]; };
-Obj* BSFaceGenNiNode_GetAnimationData(Obj* self) { return (Obj*)(self + 0x170); }
+struct BSFaceGenNiNode { char m_pad[1]; };
+BSFaceGenNiNode* BSFaceGenNiNode_GetAnimationData(BSFaceGenNiNode* self) { return (BSFaceGenNiNode*)(self + 0x170); }
 }   // namespace ns_BSFaceGenNiNode_GetAnimationData
 
 // @f4 0x1400eeac0
@@ -11786,28 +11786,28 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEnt
 namespace ns_TESRace_GetTESModel_ModelLoader {
 struct TextStorage;
 
-struct TextHandle
+struct BSFixedString
 {
-    TextStorage* storage;
+    TextStorage* pData;
 };
 
-struct TextEntry
+struct TESRace
 {
     uint64_t entryKey;
-    TextHandle text;
+    BSFixedString SourceFiles;
     uint64_t metadata10;
     uint64_t metadata18;
     uint64_t metadata20;
-    uint64_t metadata28;
+    uint64_t strFullName;
 };
 
-uint32_t BSFixedString_QLength(const TextHandle* text);
+uint32_t BSFixedString_QLength(const BSFixedString* text);
 
-TextEntry* TESRace_GetTESModel_ModelLoader(TextEntry* entries, int32_t index, bool alternate)
+TESRace* TESRace_GetTESModel_ModelLoader(TESRace* entries, int32_t index, bool alternate)
 {
     const ptrdiff_t entryIndex = index;
-    TextEntry* entry = entries + (alternate ? entryIndex + 6 : entryIndex + 4);
-    return !BSFixedString_QLength(&entry->text) ? entries + 4 : entry;
+    TESRace* entry = entries + (alternate ? entryIndex + 6 : entryIndex + 4);
+    return !BSFixedString_QLength(&entry->SourceFiles) ? entries + 4 : entry;
 }
 }   // namespace ns_TESRace_GetTESModel_ModelLoader
 
@@ -15690,25 +15690,25 @@ uint8_t* Pool::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve()
 
 // @f4 0x1400f3080
 namespace ns_BSPrecisionTimer_Reset {
-struct Object;
+struct BSPrecisionTimer;
 
-struct Object
+struct BSPrecisionTimer
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 iStartTime;
+	unsigned __int64 iTargetTime;
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-void BSPrecisionTimer_Reset(Object* apThis, float afArg1)
+void BSPrecisionTimer_Reset(BSPrecisionTimer* apThis, float afArg1)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
 	unsigned __int64 v0 = timer;
-	apThis->u0 = v0;
+	apThis->iStartTime = v0;
 	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afArg1);
 	float v2 = BSPrecisionTimer_fFrequencyMS * afArg1;
-	apThis->u8 = v1;
+	apThis->iTargetTime = v1;
 }
 }   // namespace ns_BSPrecisionTimer_Reset
 

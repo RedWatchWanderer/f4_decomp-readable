@@ -948,7 +948,7 @@ struct Cmp4d
     }
 };
 
-struct Vec4d
+struct hkVector4d
 {
     __declspec(align(32)) Quad4d m_quad;
 
@@ -959,14 +959,14 @@ struct Vec4d
         return _mm_shuffle_pd(xyz, xyz, 0);
     }
 
-    __forceinline void setHorizontalMax3(const Vec4d& v)
+    __forceinline void setHorizontalMax3(const hkVector4d& v)
     {
         __m128d a = v.horizontalMax3();
         m_quad.xy = a;
         m_quad.zw = a;
     }
 
-    __forceinline Cmp4d greaterEqual(const Vec4d& a) const
+    __forceinline Cmp4d greaterEqual(const hkVector4d& a) const
     {
         Cmp4d comp;
         comp.m_mask.xy = _mm_cmpge_pd(m_quad.xy, a.m_quad.xy);
@@ -978,9 +978,9 @@ struct Vec4d
 };
 
 // src: PC_PDB_2019 0x141aaf730
-int Vec4d::getIndexOfMaxComponent3() const
+int hkVector4d::getIndexOfMaxComponent3() const
 {
-    Vec4d ma;
+    hkVector4d ma;
     ma.setHorizontalMax3(*this);
     Cmp4d isMax = greaterEqual(ma);
     Cmp4d xyzMask;

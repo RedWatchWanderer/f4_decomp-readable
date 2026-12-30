@@ -1847,9 +1847,9 @@ struct AllocationContextScope
 };
 
 // Tuning values attached to an entry; the defaults are used when no template is available.
-struct EntrySettings
+struct RangedData
 {
-    EntrySettings()
+    RangedData()
         : unk00(0), unk08(0.0f), unk0c(0.5f), unk10(1.0f), unk14(0.33f), unk18(0.0f), unk1c(0.0f), unk20(0.25f),
           unk24(0.0f), unk28(0), enabled(true)
     {
@@ -1868,7 +1868,7 @@ struct EntrySettings
     bool enabled;
 };
 
-struct Entry
+struct InstanceData
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1889,7 +1889,7 @@ struct Entry
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    EntrySettings* settings;
+    RangedData* settings;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
@@ -1897,7 +1897,7 @@ struct Entry
     float unkC0;
 };
 
-struct EntryLoader
+struct TESObjectWEAP
 {
     uint64_t unk000;
     uint64_t unk008;
@@ -1969,15 +1969,15 @@ struct EntryLoader
     uint64_t unk218;
     uint64_t unk220;
     uint64_t unk228;
-    EntrySettings* defaultSettings;
+    RangedData* defaultSettings;
 
-    bool WeaponUtils_GetAnimationTimes(Entry* entry, float* first, float* second, float* third, float* fourth);
-    bool WeaponUtils_FillInstanceAnimationTimes(Entry* entry);
+    bool WeaponUtils_GetAnimationTimes(InstanceData* entry, float* first, float* second, float* third, float* fourth);
+    bool WeaponUtils_FillInstanceAnimationTimes(InstanceData* entry);
 };
 
 // Reads the entry, makes sure it has settings (copied from the loader's defaults when present) and applies the
 // positive values that were read.
-bool EntryLoader::WeaponUtils_FillInstanceAnimationTimes(Entry* entry)
+bool TESObjectWEAP::WeaponUtils_FillInstanceAnimationTimes(InstanceData* entry)
 {
     AllocationContextScope scope;
     scope.Enter(0x73);
@@ -1990,8 +1990,8 @@ bool EntryLoader::WeaponUtils_FillInstanceAnimationTimes(Entry* entry)
 
     if (!entry->settings)
     {
-        entry->settings = defaultSettings ? new (Allocate(sizeof(EntrySettings))) EntrySettings(*defaultSettings)
-                                          : new (Allocate(sizeof(EntrySettings))) EntrySettings();
+        entry->settings = defaultSettings ? new (Allocate(sizeof(RangedData))) RangedData(*defaultSettings)
+                                          : new (Allocate(sizeof(RangedData))) RangedData();
     }
 
     if (first > 0.0f)

@@ -111,13 +111,13 @@ bool CollisionNode::NiOBBLeaf_TestCollision(CollisionNode* other, unsigned char*
 // @f4 0x141c05ca0
 namespace ns_NiOBBLeaf_FindCollisions {
 struct Transform;
-struct Body {
+struct NiAVObject {
     void* field00;
     void* field08;
-    void* field10;
-    void* field18;
-    void* field20;
-    void* field28;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* field30;
     void* field38;
     void* field40;
@@ -168,15 +168,15 @@ struct Node {
     virtual void slot0();
     virtual bool isLeaf();
     virtual void slot2();
-    virtual int NiOBBLeaf_FindCollisions(Node* other,void* a1,void* a2,Body* bodyA,Body* bodyB,int a5,int depth,int stampA,int stampB,void* a9);
-    int NiOBBLeaf_FaceFaceCollision(Node*,void*,void*,Body*,Body*,void*);
-    int NiOBBNode_BoxBoxCollision(Node*,void*,void*,Body*,Body*,void*);
+    virtual int NiOBBLeaf_FindCollisions(Node* other,void* a1,void* a2,NiAVObject* bodyA,NiAVObject* bodyB,int a5,int depth,int stampA,int stampB,void* a9);
+    int NiOBBLeaf_FaceFaceCollision(Node*,void*,void*,NiAVObject*,NiAVObject*,void*);
+    int NiOBBNode_BoxBoxCollision(Node*,void*,void*,NiAVObject*,NiAVObject*,void*);
     Bounds bounds;
     Node* childA;
     Node* childB;
     int stamp;
 };
-int Node::NiOBBLeaf_FindCollisions(Node* other,void* pTestNode,void* pkRoot0,Body* bodyA,Body* bodyB,int pkObj1,int depth,int stampA,int stampB,void* uiChangeStamp1)
+int Node::NiOBBLeaf_FindCollisions(Node* other,void* pTestNode,void* pkRoot0,NiAVObject* bodyA,NiAVObject* bodyB,int pkObj1,int depth,int stampA,int stampB,void* uiChangeStamp1)
 {
     if(stampA!=stamp) {bounds.NiOBBox_Transform(*reinterpret_cast<Transform*>(&bodyA->unused));stamp=stampA;}
     if(stampB!=other->stamp) {other->bounds.NiOBBox_Transform(*reinterpret_cast<Transform*>(&bodyB->unused));other->stamp=stampB;}

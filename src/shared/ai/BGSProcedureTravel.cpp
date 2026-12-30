@@ -287,7 +287,7 @@ namespace ns_BGSProcedureTravel_InitExecState {
 extern "C" void* BGSProcedureBase_AllocateLocation(void* a, void* b, void* c, void* d);
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* a, uint32_t b, void* c);
 
-struct Cls {
+struct BGSProcedureTravel {
     uint8_t unk00[8];
 };
 
@@ -304,7 +304,7 @@ struct Inner {
     uint8_t unk08;
 };
 
-extern "C" void BGSProcedureTravel_InitExecState(Cls* self, void* arg)
+extern "C" void BGSProcedureTravel_InitExecState(BGSProcedureTravel* self, void* arg)
 {
     Sub* rbx = *reinterpret_cast<Sub**>(reinterpret_cast<uint8_t*>(arg) + 8);
     void* rcx = rbx->unk08;
@@ -464,11 +464,11 @@ struct Actor
 
 struct Target { int pad; };
 
-struct Entity
+struct BGSProcessParams
 {
-    Target* target;       // 0x00
+    Target* rProcessingActor;       // 0x00
     uint8_t pad08[8];
-    void* key;                      // 0x10
+    void* PackageData;                      // 0x10
 };
 
 struct Holder
@@ -483,10 +483,10 @@ struct PackageData
     uint16_t flags;                 // 0x08
     bool IsFlagged() const { return (flags >> 1) & 1; }
 };
-struct Context
+struct BGSProcessContext
 {
-    Entity* entity;       // 0x00
-    Holder* holder;       // 0x08
+    BGSProcessParams* rParams;       // 0x00
+    Holder* rExecState;       // 0x08
 };
 
 void* PackageDataArray_GetAt(void* array, uint32_t index, void* key);
@@ -499,9 +499,9 @@ public:
     virtual void v0(); virtual void Copy(); virtual void Compare(); virtual void Save();
     virtual void Load(); virtual void InitItem(); virtual void Validate(); virtual void ValidateExecState();
     virtual void CreateExecState();
-    virtual void InitExecState(Context* context);
+    virtual void InitExecState(BGSProcessContext* context);
     virtual void InitActorLocation();
-    virtual void InitActorAnimPose(Context* context);
+    virtual void InitActorAnimPose(BGSProcessContext* context);
 
     uint8_t array[0x20];            // 0x08
 };
@@ -513,14 +513,14 @@ inline bool HasFlag(void* array, void* key)
         return data->IsFlagged();
     return false;
 }
-void BGSProcedureTravel::InitActorAnimPose(Context* context)
+void BGSProcedureTravel::InitActorAnimPose(BGSProcessContext* context)
 {
-    Actor* actor = context->holder->actor;
+    Actor* actor = context->rExecState->actor;
     if (!actor || !actor->InitLoadGame())
         InitExecState(context);
-    if (HasFlag(array, context->entity->key))
+    if (HasFlag(array, context->rParams->PackageData))
     {
-        Target* target = context->entity->target;
+        Target* target = context->rParams->rProcessingActor;
         if (Actor_CanUseMount(target))
             Actor_FindHorsetoRideOnLoad(target);
     }
@@ -638,7 +638,7 @@ void RegisterProcedureTravelFactory() // src: RTTI
 
 // @f4 0x140702640
 namespace ns_BGSProcedureTravelExecState_ctor {
-struct Object
+struct BGSProcedureTravelExecState
 {
 	void** pVtable;
 	volatile unsigned __int64 u8;
@@ -649,7 +649,7 @@ struct Object
 };
 extern void* BGSProcedureTravelExecState_vftable[];
 
-Object* BGSProcedureTravelExecState_ctor(Object* apThis)
+BGSProcedureTravelExecState* BGSProcedureTravelExecState_ctor(BGSProcedureTravelExecState* apThis)
 {
 	apThis->pVtable = BGSProcedureTravelExecState_vftable;
 	apThis->u8 = 0;
@@ -694,7 +694,7 @@ extern "C" void BGSProcedureTravelExecState_dtor(BGSProcedureTravelExecState* se
 // @f4 0x1407026c0
 namespace ns_BGSProcedureTravelExecState_RecycleChildren {
 // Object held at this+8; its vtable slot 23 yields the pending travel handle.
-class TravelPendingState {
+class IAIWorldLocation {
 public:
     virtual void* virt00();
     virtual void* virt01();
@@ -727,7 +727,7 @@ class TravelHandleOwner {
 public:
     virtual void virt00();
     virtual void virt01();
-    virtual void ReleasePending(TravelPendingState* pending);
+    virtual void ReleasePending(IAIWorldLocation* pending);
 };
 
 extern "C" {
@@ -738,7 +738,7 @@ TravelHandleOwner* BSTFactoryManager_GetFactory_IAIWorldLocation(void* context, 
 class BGSProcedureTravelExecState {
 public:
     void* unk00;
-    TravelPendingState* pending;
+    IAIWorldLocation* pending;
     char unk10[0x19];
     bool released;
 
@@ -748,7 +748,7 @@ public:
 // BGSProcedureTravelExecState, virtual function slot 2.  src: reasoned name
 void BGSProcedureTravelExecState::ResetTravel()
 {
-    TravelPendingState* pending = this->pending;
+    IAIWorldLocation* pending = this->pending;
     if (pending) {
         void* handle = pending->TakePendingHandle();
         void* context = BSTSingletonImplicit_QInstance_IAIWorldLocation();
@@ -1362,7 +1362,7 @@ class TESObjectREFR;
 class AIProcess;
 
 // The distance measure the visitor captures: slot 4 gives an actor's distance.
-class ProcessLevelDistance {
+class IAIWorldLocation {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1372,23 +1372,23 @@ public:
 };
 
 // What the visitor captures (the distance measure at +0x08).
-struct ProcessLevelCapture {
+struct BGSProcedureTravelExecState {
     void* unk00;                        // 00
-    ProcessLevelDistance* distance;     // 08
+    IAIWorldLocation* pDestination;     // 08
 };
 
 // The process's current package data, as read here.
-struct ProcessLevelPackage {
+struct ActorPackage {
     char unk00[0x24];   // 00
-    uint32_t flags;     // 24
+    uint32_t iModifiedPackageFlag;     // 24
     char unk28[0x03];   // 28
-    uint8_t level;      // 2B
+    uint8_t ucPreferredSpeed;      // 2B
 };
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;  // the player's reference
 extern float fCommandRunDistance_uValue_str;           // the fixed update distance setting value
 
-ProcessLevelPackage* AIProcess_GetActorPackageThatIsRunning(AIProcess* process);   // the process's current package data
+ActorPackage* AIProcess_GetActorPackageThatIsRunning(AIProcess* process);   // the process's current package data
 uint32_t AIProcess_QCommandType(AIProcess* process);               // whether the process uses the fixed distance
 uint16_t ActorState_GetMoveModeForMaxSpeed(void* actorData, uint8_t level);   // the level for a package-set value
 // The process level for a distance against the near/far limits.
@@ -1397,32 +1397,32 @@ uint32_t AIProcess_CalculateMoveMode(AIProcess* process, Actor* actor, float dis
 void AIProcess_SetActorsAnimation(AIProcess* process, Actor* actor, uint32_t level, bool unk);   // sets the process level
 
 // Whether the package sets the level itself (bit 13 of its flags).
-inline bool ProcessLevelFromPackage(const ProcessLevelPackage* package)
+inline bool ProcessLevelFromPackage(const ActorPackage* package)
 {
-    return (package->flags >> 13) & 1;
+    return (package->iModifiedPackageFlag >> 13) & 1;
 }
 
 // src: reasoned name (a capturing visitor over actors; the real name is not known yet).
 // Updates an actor's process level (the player excepted): from its distance against the fixed limit when the process
 // uses it, from the package when the package sets it, or from its distance against the given radius (and four times
 // that) otherwise.
-void BGSProcedureTravelExecState_UpdateActorSpeed(ProcessLevelCapture* capture, Actor*** item, float radius)
+void BGSProcedureTravelExecState_UpdateActorSpeed(BGSProcedureTravelExecState* capture, Actor*** item, float radius)
 {
     Actor* actor = **item;
     if (reinterpret_cast<TESObjectREFR*>(actor) == TESObjectREFR_pPlayerRefr) {
         return;
     }
     AIProcess* process = *reinterpret_cast<AIProcess**>(reinterpret_cast<char*>(actor) + 0x300);
-    ProcessLevelPackage* package = AIProcess_GetActorPackageThatIsRunning(process);
+    ActorPackage* package = AIProcess_GetActorPackageThatIsRunning(process);
     uint32_t level;
     if (AIProcess_QCommandType(process)) {
-        const float distance = capture->distance->GetDistance(actor);
+        const float distance = capture->pDestination->GetDistance(actor);
         const float limit = fCommandRunDistance_uValue_str * fCommandRunDistance_uValue_str;
         level = AIProcess_CalculateMoveMode(process, actor, distance, limit, limit, false, false);
     } else if (package && ProcessLevelFromPackage(package)) {
-        level = ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<char*>(actor) + 0x128, package->level);
+        level = ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<char*>(actor) + 0x128, package->ucPreferredSpeed);
     } else {
-        const float distance = capture->distance->GetDistance(actor);
+        const float distance = capture->pDestination->GetDistance(actor);
         const float nearLimit = radius * radius;
         level = AIProcess_CalculateMoveMode(process, actor, distance, nearLimit, nearLimit * 4.0f, false, true);
     }
@@ -1433,7 +1433,7 @@ void BGSProcedureTravelExecState_UpdateActorSpeed(ProcessLevelCapture* capture, 
 // @f4 0x140704890
 namespace ns_BGSProcedureTravelExecState_GetUseSoftRadius {
 // What a context may be bound to; its fifteenth virtual function says whether it is ready.
-class BoundObject {
+class IAIWorldLocation {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -1452,20 +1452,20 @@ public:
     virtual bool IsReady();
 };
 
-struct Context {
+struct BGSProcedureTravelExecState {
     uint64_t unk00;
-    BoundObject* object;
-    uint64_t unk10;
-    uint64_t unk18;
+    IAIWorldLocation* pDestination;
+    uint64_t pPackLocData;
+    uint64_t spRequest;
     uint32_t unk20;
-    bool forced;
-    bool disabled;
+    bool bForceSoftRadius;
+    bool bForceHardRadius;
 };
 
 // Whether the context can be used: never when disabled; otherwise when forced, unbound, or bound to a ready object.
-bool BGSProcedureTravelExecState_GetUseSoftRadius(Context* context)
+bool BGSProcedureTravelExecState_GetUseSoftRadius(BGSProcedureTravelExecState* context)
 {
-    return context->disabled ? false : (context->forced || !context->object || context->object->IsReady());
+    return context->bForceHardRadius ? false : (context->bForceSoftRadius || !context->pDestination || context->pDestination->IsReady());
 }
 }   // namespace ns_BGSProcedureTravelExecState_GetUseSoftRadius
 
@@ -1811,7 +1811,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_ab7e3d17(PointerL
 
 // @f4 0x140704f40
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_6de19dfe_lambda_650ba21a {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -1819,27 +1819,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_6de19dfe_lambda_650ba21a(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_6de19dfe_lambda_650ba21a(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_6de19dfe_lambda_650ba21a(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -1848,7 +1848,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_6de19dfe_lambda_650ba21a(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_6de19dfe_lambda_650ba21a
 
@@ -2044,11 +2044,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -2057,7 +2057,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2087,9 +2087,9 @@ namespace ns_BGSProcedureTravel_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -2115,7 +2115,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -2308,20 +2308,20 @@ void* BGSProcedureTravel::BGSProcedureTravel_scalar_deleting_dtor(unsigned int f
 
 // @f4 0x1407054b0
 namespace ns_BGSProcedureTravelExecState_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct BGSProcedureTravelExecState;
+struct PathingRequest;
 
-struct Object
+struct BGSProcedureTravelExecState
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    Object2* m18; // +0x18
+    PathingRequest* spRequest; // +0x18
 };
 
-struct Object2
+struct PathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -2329,18 +2329,18 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IProcedureTreeExecState_vftable[];
 extern unsigned char BGSProcedureTravelExecState_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* BGSProcedureTravelExecState_RecycleChildren(Object*, int);
+void* BGSProcedureTravelExecState_RecycleChildren(BGSProcedureTravelExecState*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSProcedureTravelExecState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSProcedureTravelExecState_scalar_deleting_dtor(BGSProcedureTravelExecState* apArg1, int apArg2)
 {
     apArg1->m0 = BGSProcedureTravelExecState_vftable;
     BGSProcedureTravelExecState_RecycleChildren(apArg1, apArg2);
-    if (apArg1->m18 != 0)
+    if (apArg1->spRequest != 0)
     {
-        Object2* value2 = apArg1->m18;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m8) == 0)
+        PathingRequest* value2 = apArg1->spRequest;
+        if (_InterlockedDecrement((long*)&apArg1->spRequest->uiRefCount) == 0)
         {
             value2->vf0(1);
         }
@@ -2539,12 +2539,12 @@ void BGSVisitProceduresInitActorLocation_SetRandomizeLocationAtPerimeter(UnkObje
 
 // @f4 0x1407056f0
 namespace ns_PathingRequestFly_SetUseHeightOffset {
-struct Obj {
+struct PathingRequestFly {
     char m_pad[0x15c];
-    unsigned char m_value;
+    unsigned char bUseHeightOffset;
 };
 
-void PathingRequestFly_SetUseHeightOffset(Obj* self, unsigned char v) { self->m_value = v; }
+void PathingRequestFly_SetUseHeightOffset(PathingRequestFly* self, unsigned char v) { self->bUseHeightOffset = v; }
 }   // namespace ns_PathingRequestFly_SetUseHeightOffset
 
 // @f4 0x142a5fe50

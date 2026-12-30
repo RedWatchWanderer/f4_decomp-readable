@@ -160,16 +160,16 @@ struct SitExecState {
     bool bSleep;
 };
 
-struct PackageContext {
+struct BGSProcessParams {
     Actor *pActor;
     TESPackage *pPackage;
     char packageData[36];
-    bool bActive;
+    bool bLoadIntoFurniture;
 };
 
 class BGSProcessContext {
 public:
-    PackageContext *pPackageContext;
+    BGSProcessParams *pPackageContext;
     SitExecState *pExecState;
     void SetNodeFailed();
 };
@@ -194,7 +194,7 @@ public:
 // src: PC_PDB_2019 0x1406fedf0
 void BGSProcedureSit::InitActorAnimPose(BGSProcessContext &arContext) const {
     SitExecState *pExecState = arContext.pExecState;
-    if (!arContext.pPackageContext->bActive)
+    if (!arContext.pPackageContext->bLoadIntoFurniture)
         return;
     if (!pExecState->pTarget)
         InitExecState(arContext);

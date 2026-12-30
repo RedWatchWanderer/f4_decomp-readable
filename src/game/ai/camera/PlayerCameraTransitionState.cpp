@@ -162,21 +162,21 @@ extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct Cls {
+struct PlayerCameraTransitionState {
     uint8_t unk00[0x18];
-    void* unk18;
+    void* rCamera;
 };
 
-extern "C" void PlayerCameraTransitionState_GetTranslation(Cls* self, Vec3* out)
+extern "C" void PlayerCameraTransitionState_GetTranslation(PlayerCameraTransitionState* self, NiPoint3* out)
 {
     void* result = nullptr;
-    bool ok = TESCamera_GetCameraRoot(self->unk18, &result);
+    bool ok = TESCamera_GetCameraRoot(self->rCamera, &result);
     void* rc = result;
     if (ok) {
         out->x = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa0);

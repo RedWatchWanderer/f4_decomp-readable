@@ -205,25 +205,25 @@ bool BSTerrainEffect::SetupTerrainEffect(char const* apEffectName, RefrHandle ah
 
 // @f4 0x14073b3f0
 namespace ns_BSTerrainEffect_Update {
-struct Object;
+struct BSTerrainEffect;
 struct Result0;
 struct Type2_50;
 struct Localm38;
-class Type4_88;
+class NiNode;
 
 struct Member70_Object
 {
 	char data[0x18];
 };
 
-struct Object
+struct BSTerrainEffect
 {
 	char pad00[0x20];
-	float f20;
-	unsigned char u24;
+	float fAge;
+	unsigned char bInitialized;
 	char pad25[0x4b];
-	Member70_Object k70;
-	Type4_88* p88;
+	Member70_Object DynamicAdjustmentsA;
+	NiNode* spModel;
 };
 
 struct Result0
@@ -246,7 +246,7 @@ struct Localm38
 	unsigned int u18;
 };
 
-class Type4_88
+class NiNode
 {
 
 public:
@@ -294,14 +294,14 @@ public:
 };
 
 extern float fCellAppTime;
-Result0* NiControllerManager_GetNiControllerManager(Type4_88*);
-void BSTerrainEffect_SampleAdjustments(Object*, void*);
-void BSTerrainEffect_ApplyAdjustments(Object*);
+Result0* NiControllerManager_GetNiControllerManager(NiNode*);
+void BSTerrainEffect_SampleAdjustments(BSTerrainEffect*, void*);
+void BSTerrainEffect_ApplyAdjustments(BSTerrainEffect*);
 
-unsigned int BSTerrainEffect_Update(Object* apThis, float afArg1)
+unsigned int BSTerrainEffect_Update(BSTerrainEffect* apThis, float afArg1)
 {
 	Localm38 kLocalm38;
-	Type4_88* p882 = apThis->p88;
+	NiNode* p882 = apThis->spModel;
 	if (p882)
 	{
 	Result0* niControllerManager = NiControllerManager_GetNiControllerManager(p882);
@@ -310,21 +310,21 @@ unsigned int BSTerrainEffect_Update(Object* apThis, float afArg1)
 	Type2_50* p502 = niControllerManager->p50;
 	if (niControllerManager->p50->u0)
 	{
-	Type4_88* p883 = apThis->p88;
-	float f202 = afArg1 + apThis->f20;
+	NiNode* p883 = apThis->spModel;
+	float f202 = afArg1 + apThis->fAge;
 	kLocalm38.u10 = 1;
 	kLocalm38.u8 = 0;
 	kLocalm38.u18 = 0;
-	apThis->f20 = f202;
+	apThis->fAge = f202;
 	float v4 = fCellAppTime;
 	kLocalm38.f0 = v4;
 	p883->V40(&kLocalm38);
-	BSTerrainEffect_SampleAdjustments(apThis, &apThis->k70);
+	BSTerrainEffect_SampleAdjustments(apThis, &apThis->DynamicAdjustmentsA);
 	BSTerrainEffect_ApplyAdjustments(apThis);
 	}
 	}
 	}
-	return apThis->u24;
+	return apThis->bInitialized;
 }
 }   // namespace ns_BSTerrainEffect_Update
 
@@ -363,10 +363,10 @@ public:
     __m128 row[3];
 };
 
-class TerrainTransform {
+class NiNode {
 public:
     char pad00[0x70];
-    NiMatrix3 rotate;
+    NiMatrix3 m_kWorld;
     NiPoint3 translate;
     char padAC[4];
 };
@@ -382,7 +382,7 @@ public:
     class BoneAdjustment {
     public:
         char pad00[0x30];
-        TerrainTransform* object;
+        NiNode* object;
         float relativeHeight;
         char pad3C[4];
 
@@ -395,22 +395,22 @@ private:
     void SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA);
 
     char pad00[0x88];
-    TerrainTransform* view;
+    NiNode* view;
 };
 
 extern const __m128 DirectX_g_XMIdentityR3;
 extern void* tes_2;
 void BSTerrainEffect::SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA)
 {
-    TerrainTransform* view = this->view;
+    NiNode* view = this->view;
     if (!view) {
         return;
     }
     BoneAdjustment* end = 0;
     BoneAdjustment* adjustment = 0;
-    __m128 row0 = _mm_load_ps((const float*)&view->rotate.row[0]);
-    __m128 row1 = _mm_load_ps((const float*)&view->rotate.row[1]);
-    __m128 row2 = _mm_load_ps((const float*)&view->rotate.row[2]);
+    __m128 row0 = _mm_load_ps((const float*)&view->m_kWorld.row[0]);
+    __m128 row1 = _mm_load_ps((const float*)&view->m_kWorld.row[1]);
+    __m128 row2 = _mm_load_ps((const float*)&view->m_kWorld.row[2]);
     __m128 row3 = DirectX_g_XMIdentityR3;
     float viewHeight = view->translate.z;
     NiMatrix3 rotation;
@@ -507,7 +507,7 @@ struct PlacementArray
     Placement* end() { return size == 0 ? 0 : data + size; }
 };
 
-struct Owner
+struct BSTerrainEffect
 {
     char pad00[0x58];
     PlacementArray first;     // 0x58
@@ -523,7 +523,7 @@ static inline void Apply(Placement* p)
     p->node->rotate = p->rotate;
 }
 
-void Owner::BSTerrainEffect_ApplyAdjustments()
+void BSTerrainEffect::BSTerrainEffect_ApplyAdjustments()
 {
     for (Placement* it = first.begin(), *last = first.end(); it != last; ++it)
         Apply(it);
@@ -1031,12 +1031,12 @@ struct AllocatorFunctor {
     ~AllocatorFunctor() { vtable = &BSTArrayBase_IAllocatorFunctor_vftable; }
 };
 
-struct FunctorCapture {
-    TargetArray* array;
+struct EffectBoneFunctor {
+    TargetArray* rTerrainAdjustmentsA;
 };
 
 struct FunctorClosure {
-    FunctorCapture* capture;
+    EffectBoneFunctor* capture;
 };
 
 struct SourceArray {
@@ -1051,7 +1051,7 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90(const
     const NiAVObject* const* end = self->size == 0 ? nullptr : self->data + self->size;
     for (; cur != end; ++cur) {
         const NiAVObject* obj = *cur;
-        TargetArray* target = functor->capture->array;
+        TargetArray* target = functor->capture->rTerrainAdjustmentsA;
         uint32_t idx = BSTArrayBase_AddUninitialized(&target->size, &AllocatorFunctor(target), target->capacity, 0x40);
         if (idx != (uint32_t)-1) {
             char* elem = target->data + ((size_t)idx << 6);
@@ -1114,7 +1114,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1129,7 +1129,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -1138,7 +1138,7 @@ struct Node {
 int EffectBoneFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -1149,7 +1149,7 @@ int BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor(Object* object, void*
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_EffectBoneFunctor(child, visitor);
             }
         }
@@ -1164,7 +1164,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1179,7 +1179,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -1188,7 +1188,7 @@ struct Node {
 int InstallPhysHandlerFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -1199,7 +1199,7 @@ int BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(Object* objec
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(child, visitor);
             }
         }
@@ -1309,14 +1309,14 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct PhysicsWorldHandler
 {
 	void** pVtable;
 	NiRefObject* p8;
 };
 extern void* BSPSysHavokUpdateModifier_ICollisionObjectHandler_vftable[];
 
-void PhysicsWorldHandler_dtor(Object* apThis)
+void PhysicsWorldHandler_dtor(PhysicsWorldHandler* apThis)
 {
 	if (NiRefObject* p8 = apThis->p8)
 	{
@@ -1435,10 +1435,10 @@ void* AllocateDefaultAlignedBytes(uint64_t auiBytes);
 
 
 
-class NiFixedString
+class BSFixedString
 {
 public:
-    bool operator==(const NiFixedString& rhs) const
+    bool operator==(const BSFixedString& rhs) const
     {
         return m_kHandle == rhs.m_kHandle;
     }
@@ -1482,7 +1482,7 @@ public:
 class NiPSysModifier : public NiObject
 {
 public:
-    NiFixedString m_kName;
+    BSFixedString m_kName;
 };
 
 class BSPSysHavokUpdateModifier : public NiPSysModifier
@@ -1513,7 +1513,7 @@ struct NiAVObjectBlock
 class NiParticleSystem : public NiObject
 {
 public:
-    NiPSysModifier* GetModifierByName(const NiFixedString& akName) const
+    NiPSysModifier* GetModifierByName(const BSFixedString& akName) const
     {
         NiTListItem<NiPSysModifier*>* pos = m_kModifierList.GetHeadPos();
         while (pos)
@@ -1568,7 +1568,7 @@ namespace BSVisit
     };
 }
 
-extern NiFixedString BSPSysHavokUpdateModifier_HavokUpdateModTagS;
+extern BSFixedString BSPSysHavokUpdateModifier_HavokUpdateModTagS;
 extern const NiRTTI NiMeshParticleSystem_ms_RTTI;
 extern const NiRTTI BSPSysHavokUpdateModifier_ms_RTTI;
 extern const void* PhysicsWorldHandler_vftable;
@@ -1714,16 +1714,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct PhysicsWorldHandler
 {
 	void** pVtable;
-	NiRefObject* p8;
+	NiRefObject* spWorld;
 };
 extern void* BSPSysHavokUpdateModifier_ICollisionObjectHandler_vftable[];
 
-Object* PhysicsWorldHandler_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+PhysicsWorldHandler* PhysicsWorldHandler_scalar_deleting_dtor(PhysicsWorldHandler* apThis, unsigned int auiFlags)
 {
-	if (NiRefObject* p8 = apThis->p8)
+	if (NiRefObject* p8 = apThis->spWorld)
 	{
 		if (_InterlockedDecrement(&p8->m_uiRefCount) == 0)
 			p8->DeleteThis();

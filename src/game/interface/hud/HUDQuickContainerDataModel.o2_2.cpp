@@ -320,15 +320,15 @@ struct Heap {
 };
 
 // src: reasoned name
-struct Event {
+struct MenuModeChangeEvent {
     char unknown000[8];
-    bool handled;
+    bool bEnteringMenuMode;
 };
 
 // src: reasoned name
-struct Request {
-    bool first;
-    bool second;
+struct QuickContainerStateRequiresUpdate {
+    bool OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
 };
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate;
@@ -336,13 +336,13 @@ extern Heap* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStat
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateRequiresUpdate[];
 
 Manager* BSTGlobalEvent_EventSource_QuickContainerStateRequiresUpdate_ctor(char* storage, Part* pool);
-void BSTEventSource_QuickContainerStateRequiresUpdate_Notify(Part* part, Request* request);
+void BSTEventSource_QuickContainerStateRequiresUpdate_Notify(Part* part, QuickContainerStateRequiresUpdate* request);
 
 // On an unhandled event, sends a request to the manager (created on first use); always continues.
-int HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent(Source* source, Event* event)
+int HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent(Source* source, MenuModeChangeEvent* event)
 {
-    if (!event->handled) {
-        Request request = { true, true };
+    if (!event->bEnteringMenuMode) {
+        QuickContainerStateRequiresUpdate request = { true, true };
         Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate;
         if (!manager) {
             manager = BSTGlobalEvent_EventSource_QuickContainerStateRequiresUpdate_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateRequiresUpdate, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->pool);

@@ -142,9 +142,9 @@ struct hclTransformSetUsage
 };
 
 
-struct BoneEntry
+struct TriangleBonePair
 {
-    uint16_t unknown000;
+    uint16_t m_boneOffset;
     uint8_t unknown002[0x2];
 };
 
@@ -152,7 +152,7 @@ struct hclSimpleMeshBoneDeformOperator
 {
     uint8_t unknown000[0x24];
     uint32_t m_outputTransformSetIdx;
-    BoneEntry* entries;
+    TriangleBonePair* entries;
     int32_t count;
 };
 
@@ -161,7 +161,7 @@ void hclSimpleMeshBoneDeformOperator_getTransformSetUsage(const hclSimpleMeshBon
     int64_t count = object->count;
     for (int64_t index = 0; index < count; ++index)
     {
-        tracker.flagTransformWritten(object->m_outputTransformSetIdx, object->entries[index].unknown000 >> 6, (hclTransformSetUsage::Component)0);
+        tracker.flagTransformWritten(object->m_outputTransformSetIdx, object->entries[index].m_boneOffset >> 6, (hclTransformSetUsage::Component)0);
     }
 }
 }   // namespace ns_hclSimpleMeshBoneDeformOperator_getTransformSetUsage

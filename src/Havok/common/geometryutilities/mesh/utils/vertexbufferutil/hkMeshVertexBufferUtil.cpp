@@ -1062,14 +1062,14 @@ struct FormatDesc {
     uint8_t count;
 };
 
-struct DestDesc {
+struct Buffer {
     void* data;
     uint32_t size;
 };
 
 void hkMeshVertexBufferUtil_stridedCopy(void* src, uint32_t srcSize, void* dst, uint32_t dstSize, uint32_t elemSize, uint32_t count);
 
-void hkMeshVertexBufferUtil_copy(FormatDesc* src, DestDesc* dst, uint32_t count)
+void hkMeshVertexBufferUtil_copy(FormatDesc* src, Buffer* dst, uint32_t count)
 {
     uint32_t elemSize;
     if (src->format == 8) {
@@ -1809,7 +1809,7 @@ yes:
 
 // @f4 0x142003290
 namespace ns_hkMeshVertexBufferUtil_bufferHasWeights {
-struct Object {
+struct hkMeshVertexBuffer {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1826,7 +1826,7 @@ struct State {
 void hkVertexFormat_ctor_hkMeshVertexBuffer(State* state);
 int hkVertexFormat_findElementIndex(State* state, int index, int unused);
 
-bool hkMeshVertexBufferUtil_bufferHasWeights(Object* object)
+bool hkMeshVertexBufferUtil_bufferHasWeights(hkMeshVertexBuffer* object)
 {
     State state;
     hkVertexFormat_ctor_hkMeshVertexBuffer(&state);
@@ -2305,7 +2305,7 @@ void hkMeshVertexBufferUtil_convertArgb32ToToFloat32(const Buffer& src, const Bu
 // @f4 0x142003920
 namespace ns_hkMeshVertexBufferUtil_convertUint8DwordToFloat32 {
 // src: PDB 1.10.155
-struct hkVertexFormatElement
+struct Element
 {
     uint8_t m_dataType;
     uint8_t m_numValues;
@@ -2313,22 +2313,22 @@ struct hkVertexFormatElement
 };
 
 // src: PDB 1.10.155
-struct hkLockedVertexBuffer
+struct Buffer
 {
     void* m_start;
     int m_stride;
-    hkVertexFormatElement m_element;
+    Element m_element_m_flags;
 };
 
 // src: PC_PDB_2019 0x142003920
-void hkMeshVertexBufferUtil_convertUint8DwordToFloat32(const hkLockedVertexBuffer* srcBuffer,
-                                                       const hkLockedVertexBuffer* dstBuffer,
+void hkMeshVertexBufferUtil_convertUint8DwordToFloat32(const Buffer* srcBuffer,
+                                                       const Buffer* dstBuffer,
                                                        unsigned int numVertices)
 {
-    const unsigned char numValues = srcBuffer->m_element.m_numValues;
-    if (numValues == dstBuffer->m_element.m_numValues
-        && srcBuffer->m_element.m_dataType == 7
-        && dstBuffer->m_element.m_dataType == 10)
+    const unsigned char numValues = srcBuffer->m_element_m_flags.m_numValues;
+    if (numValues == dstBuffer->m_element_m_flags.m_numValues
+        && srcBuffer->m_element_m_flags.m_dataType == 7
+        && dstBuffer->m_element_m_flags.m_dataType == 10)
     {
         float* dst = (float*)dstBuffer->m_start;
         const uint8_t* src = (const uint8_t*)srcBuffer->m_start;
@@ -2825,7 +2825,7 @@ void hkMeshVertexBufferUtil_convertFloat32ToUint8(const hkMeshVertexBuffer::Lock
 
 // @f4 0x142004090
 namespace ns_hkMeshVertexBufferUtil_convertInt16ToUint8 {
-struct hkVertexFormatElement
+struct Element
 {
     uint8_t m_dataType;
     uint8_t m_numValues;
@@ -2833,26 +2833,26 @@ struct hkVertexFormatElement
     uint8_t m_subUsage;
 };
 
-struct hkMeshVertexBufferUtilBuffer
+struct Buffer
 {
     void* m_start;
     int32_t m_stride;
-    hkVertexFormatElement m_element;
+    Element m_element_m_flags;
 };
 
 // src: PC_PDB_2019 0x142004090
-void hkMeshVertexBufferUtil_convertInt16ToUint8(const hkMeshVertexBufferUtilBuffer& srcBuffer, const hkMeshVertexBufferUtilBuffer& dstBuffer, int numVertices)
+void hkMeshVertexBufferUtil_convertInt16ToUint8(const Buffer& srcBuffer, const Buffer& dstBuffer, int numVertices)
 {
     const int srcStride = srcBuffer.m_stride;
     const int dstStride = dstBuffer.m_stride;
     const char* src = static_cast<const char*>(srcBuffer.m_start);
     char* dst = static_cast<char*>(dstBuffer.m_start);
 
-    if (srcBuffer.m_element.m_numValues != dstBuffer.m_element.m_numValues)
+    if (srcBuffer.m_element_m_flags.m_numValues != dstBuffer.m_element_m_flags.m_numValues)
     {
         return;
     }
-    const int numValues = srcBuffer.m_element.m_numValues;
+    const int numValues = srcBuffer.m_element_m_flags.m_numValues;
 
     for (int i = 0; i < numVertices; i++)
     {
@@ -3124,13 +3124,13 @@ void hkMeshVertexBufferUtil_convertFloat32ToArgb32(const hkMeshVertexBuffer::Loc
 
 // @f4 0x142004580
 namespace ns_hkMeshVertexBufferUtil_interpolateCopy {
-struct VertexElement
+struct Element
 {
     unsigned char m_type;
     unsigned char m_numValues;
 };
 
-struct hkVector4
+struct hkSimdFloat32
 {
     __m128 m_quad;
 };
@@ -3140,8 +3140,8 @@ extern const __m128 g_vectorfConstants_18_m128_f32_0;    // g_vectorConstants[HK
 void hkString_memCpy(void* dst, const void* src, int numBytes);
 
 // src: PC_PDB_2019 0x142004580
-void hkMeshVertexBufferUtil_interpolateCopy(const VertexElement* element, const char* a, const char* b,
-                                            const hkVector4& interp, char* dst)
+void hkMeshVertexBufferUtil_interpolateCopy(const Element* element, const char* a, const char* b,
+                                            const hkSimdFloat32& interp, char* dst)
 {
     int elementSize;
     if (element->m_type == 8)
@@ -3163,7 +3163,7 @@ void hkMeshVertexBufferUtil_interpolateCopy(const VertexElement* element, const 
 
 // @f4 0x142004610
 namespace ns_hkMeshVertexBufferUtil_interpolate {
-struct VertexElement
+struct Element
 {
     uint8_t m_dataType;
     uint8_t m_numValues;
@@ -3179,10 +3179,10 @@ enum
 extern const __m128 xmm_4b0000004b0000004b0000004b000000;
 
 // hkMeshVertexBufferUtil_interpolateCopy (the map binds it with the 1.10.155 struct hkVector4 parameter)
-void hkMeshVertexBufferUtil_interpolateCopy_2(const VertexElement* element, const char* aIn, const char* bIn, const hkVector4& interp, char* dstIn);
+void hkMeshVertexBufferUtil_interpolateCopy_2(const Element* element, const char* aIn, const char* bIn, const hkVector4& interp, char* dstIn);
 
 // src: PC_PDB_2019 0x142004610
-void hkMeshVertexBufferUtil_interpolate(const VertexElement* element, const char* aIn, const char* bIn,
+void hkMeshVertexBufferUtil_interpolate(const Element* element, const char* aIn, const char* bIn,
                                         const hkVector4& interp, char* dstIn)
 {
     const int numValues = element->m_numValues;

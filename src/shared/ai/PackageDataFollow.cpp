@@ -10,7 +10,7 @@
 
 // @f4 0x140723500
 namespace ns_TESFollowPackageData_ctor_PackageDataFollow {
-struct Object
+struct TESFollowPackageData
 {
 	void** pVtable;
 	unsigned __int64 u8;
@@ -18,7 +18,7 @@ struct Object
 };
 extern void* TESFollowPackageData_vftable[];
 
-Object* TESFollowPackageData_ctor_PackageDataFollow(Object* apThis)
+TESFollowPackageData* TESFollowPackageData_ctor_PackageDataFollow(TESFollowPackageData* apThis)
 {
 	apThis->pVtable = TESFollowPackageData_vftable;
 	apThis->u8 = 0;
@@ -216,23 +216,23 @@ struct LoadedData;
 LoadedData* PackageLocation_ctor(void* memory);
 void PackageLocation_LoadGame(LoadedData* data, SaveStream* stream);
 
-struct DataOwner {
+struct TESFollowPackageData {
     void TESFollowPackageData_LoadGame(SaveStream* stream);
 
     uint64_t unk00;
-    LoadedData* data;
-    uint32_t value;
+    LoadedData* pStartLocation;
+    uint32_t fTriggerRadius;
 };
 
 // Loads the value and, when present, the attached data.
-void DataOwner::TESFollowPackageData_LoadGame(SaveStream* stream) {
-    BGSLoadGameBuffer_LoadDataEndian(stream, &value, 4, 4);
+void TESFollowPackageData::TESFollowPackageData_LoadGame(SaveStream* stream) {
+    BGSLoadGameBuffer_LoadDataEndian(stream, &fTriggerRadius, 4, 4);
     bool present = false;
     BGSLoadGameBuffer_LoadDataEndian(stream, &present, 1, 1);
     if (present) {
         void* memory = GetMemoryManager()->Allocate(0x20, 0, false);
         LoadedData* loaded = memory ? PackageLocation_ctor(memory) : 0;
-        data = loaded;
+        pStartLocation = loaded;
         PackageLocation_LoadGame(loaded, stream);
     }
 }
@@ -240,16 +240,16 @@ void DataOwner::TESFollowPackageData_LoadGame(SaveStream* stream) {
 
 // @f4 0x140723840
 namespace ns_TESFollowPackageData_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct TESFollowPackageData;
+struct PackageLocation;
 
-struct Object
+struct TESFollowPackageData
 {
     void* m0; // +0x0
-    Object2* m8; // +0x8
+    PackageLocation* pStartLocation; // +0x8
 };
 
-struct Object2
+struct PackageLocation
 {
     virtual void* vf0(int);
 };
@@ -261,12 +261,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* TESFollowPackageData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* TESFollowPackageData_scalar_deleting_dtor(TESFollowPackageData* apArg1, int apArg2)
 {
     apArg1->m0 = TESFollowPackageData_vftable;
-    if (apArg1->m8 != 0)
+    if (apArg1->pStartLocation != 0)
     {
-        apArg1->m8->vf0(1);
+        apArg1->pStartLocation->vf0(1);
     }
     apArg1->m0 = TESPackageData_vftable;
     if ((apArg2 & 1) != 0)

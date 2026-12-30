@@ -32,35 +32,35 @@ struct FixedNodeName
     const char* text;
 };
 
-struct SceneNode;
-typedef SceneNode* (*FindNodeByName)(SceneNode*, const FixedNodeName*);
+struct NiAVObject;
+typedef NiAVObject* (*FindNodeByName)(NiAVObject*, const FixedNodeName*);
 
-struct SceneNode
+struct NiAVObject
 {
     const char* dispatch;
 
-    SceneNode* Find(const FixedNodeName* name)
+    NiAVObject* Find(const FixedNodeName* name)
     {
         return (*reinterpret_cast<const FindNodeByName*>(dispatch + 0x170))(this, name);
     }
 };
 
-struct ProjectileNodeSet
+struct KeywordFunctionParameters
 {
-    void* dispatch;
-    FixedNodeName* nodeNames;
-    uint32_t nameCapacity;
+    void* KeywordElementsA_pScrapHeap;
+    FixedNodeName* KeywordElementsA_pBuffer;
+    uint32_t KeywordElementsA_uiAllocSize;
     uint32_t nameStorage;
-    uint32_t nameCount;
+    uint32_t KeywordElementsA_iSize;
     uint32_t nodeFlags;
-    void* nodeOwner;
-    SceneNode* root;
+    void* rKeyword;
+    NiAVObject* p3D;
 };
 
 struct NodeVisitor
 {
-    ProjectileNodeSet* owner;
-    SceneNode** target;
+    KeywordFunctionParameters* owner;
+    NiAVObject** target;
 };
 
 extern uint32_t S2_BGSKeywordFunc;
@@ -71,9 +71,9 @@ void BSFixedString_ctor_char(FixedNodeName* name, const char* text);
 void atexit_BGSKeywordFunc_RemapNode_sDefaultRemapSource();
 void atexit_BGSKeywordFunc_RemapNode_sDefaultRemapTarget();
 int atexit_atonexit(void (*cleanup)());
-void BSVisit_TraverseScenegraphAVObjectsPostOrder_lambda_dc1c99ae(SceneNode* root, NodeVisitor* visitor);
+void BSVisit_TraverseScenegraphAVObjectsPostOrder_lambda_dc1c99ae(NiAVObject* root, NodeVisitor* visitor);
 
-void BGSKeywordFunc_RemapNode(ProjectileNodeSet* nodes)
+void BGSKeywordFunc_RemapNode(KeywordFunctionParameters* nodes)
 {
     const FixedNodeName* name = &sDefaultRemapSource;
     if (!(S2_BGSKeywordFunc & 1))
@@ -89,15 +89,15 @@ void BGSKeywordFunc_RemapNode(ProjectileNodeSet* nodes)
         atexit_atonexit(atexit_BGSKeywordFunc_RemapNode_sDefaultRemapTarget);
     }
 
-    if (nodes->root)
+    if (nodes->p3D)
     {
-        if (nodes->nameCount > 1)
-            name = &nodes->nodeNames[1];
-        SceneNode* target = nodes->root->Find(name);
+        if (nodes->KeywordElementsA_iSize > 1)
+            name = &nodes->KeywordElementsA_pBuffer[1];
+        NiAVObject* target = nodes->p3D->Find(name);
         if (target)
         {
             NodeVisitor visitor = { nodes, &target };
-            BSVisit_TraverseScenegraphAVObjectsPostOrder_lambda_dc1c99ae(nodes->root, &visitor);
+            BSVisit_TraverseScenegraphAVObjectsPostOrder_lambda_dc1c99ae(nodes->p3D, &visitor);
         }
     }
 }
@@ -962,30 +962,30 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BGSKeywordFunc(uint64_t a, const v
 
 // @f4 0x1401b2030
 namespace ns_BSConnectPoint_ChildOrigin_ctor {
-struct Object;
+struct ChildOrigin;
 
-struct Object
+struct ChildOrigin
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned char u18;
+	unsigned char WeakOrigin;
 	char pad19[0x7];
-	unsigned __int64 u20;
-	unsigned int u28;
+	unsigned __int64 pOrigin;
+	unsigned int uiID;
 	unsigned short u2c;
 };
 
 extern char BSConnectPoint_ChildOrigin_TagS[];
 extern void* BSConnectPoint_ChildOrigin_vftable[];
-void NiExtraData_ctor_BSFixedString(Object*, void*);
+void NiExtraData_ctor_BSFixedString(ChildOrigin*, void*);
 
-Object* BSConnectPoint_ChildOrigin_ctor(Object* apThis)
+ChildOrigin* BSConnectPoint_ChildOrigin_ctor(ChildOrigin* apThis)
 {
 	NiExtraData_ctor_BSFixedString(apThis, BSConnectPoint_ChildOrigin_TagS);
-	apThis->u18 = 1;
+	apThis->WeakOrigin = 1;
 	apThis->pVtable = BSConnectPoint_ChildOrigin_vftable;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
+	apThis->pOrigin = 0;
+	apThis->uiID = 0;
 	apThis->u2c = 0;
 	return apThis;
 }
@@ -1008,39 +1008,39 @@ public:
     uint32_t   capacity;  // 0x10
 };
 
-struct Object
+struct KeywordFunctionParameters
 {
-    Object* BGSKeywordFunc_KeywordFunctionParameters_ctor(void* second, void* first);
+    KeywordFunctionParameters* BGSKeywordFunc_KeywordFunctionParameters_ctor(void* second, void* first);
 
     BSScrapArrayAllocator allocator; // 0x00
     BSTArrayBase          base;      // 0x18
-    void*                 first;     // 0x20
-    void*                 second;    // 0x28
+    void*                 rKeyword;     // 0x20
+    void*                 p3D;    // 0x28
 };
 
 // Constructor: an empty scrap array and the two values.
-Object* Object::BGSKeywordFunc_KeywordFunctionParameters_ctor(void* second, void* first)
+KeywordFunctionParameters* KeywordFunctionParameters::BGSKeywordFunc_KeywordFunctionParameters_ctor(void* second, void* first)
 {
     allocator.BSScrapArrayAllocator::BSScrapArrayAllocator();
     BSTArrayBase_ctor(&base);
-    this->first = first;
-    this->second = second;
+    this->rKeyword = first;
+    this->p3D = second;
     return this;
 }
 }   // namespace ns_BGSKeywordFunc_KeywordFunctionParameters_ctor
 
 // @f4 0x1401b2100
 namespace ns_BSTScatterTableBase_dtor_BGSKeywordFunc {
-struct InternedName
+struct BSFixedString
 {
-    const void* entry;
+    const void* pData;
 };
 
 struct TableEntryValue;
 
 struct TableEntry
 {
-    InternedName name;
+    BSFixedString name;
     TableEntryValue* value;
     void* attachment;
 };
@@ -1060,7 +1060,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSTScatterTableKernel_NoOpFunctor_BGSKeywordFunc(TableEntry* entry, TableEntryValue** value);
-void BSFixedString_dtor(InternedName* name);
+void BSFixedString_dtor(BSFixedString* name);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
@@ -1200,26 +1200,26 @@ void BGSKeywordFunc_KeywordFunctionParameters_dtor(void* self)
 // @f4 0x1401b2330
 namespace ns_BSConnectPoint_Parent_dtor {
 // Reference slot released by the shared ref-counted release routine.
-struct RefSlot
+struct BSFixedString
 {
-    void* pointer;   // +0x00
+    void* pData;   // +0x00
 };
 
 // Object holding two released slots at +0x08 and +0x10.
-struct RefSlotHolder
+struct Parent
 {
     void*   unk00;    // +0x00
-    RefSlot first;    // +0x08
-    RefSlot second;   // +0x10
+    BSFixedString ParentName;    // +0x08
+    BSFixedString Name;   // +0x10
 };
 
-void BSFixedString_dtor(RefSlot* slot);
+void BSFixedString_dtor(BSFixedString* slot);
 
 // Releases both held references, the second one in tail position.
-void BSConnectPoint_Parent_dtor(RefSlotHolder* self)
+void BSConnectPoint_Parent_dtor(Parent* self)
 {
-    BSFixedString_dtor(&self->second);
-    return BSFixedString_dtor(&self->first);
+    BSFixedString_dtor(&self->Name);
+    return BSFixedString_dtor(&self->ParentName);
 }
 }   // namespace ns_BSConnectPoint_Parent_dtor
 
@@ -1570,16 +1570,16 @@ void* BSTScatterTableEntry_QKey_BGSKeywordFunc(void* self) { return self; }
 
 // @f4 0x1401b2890
 namespace ns_BSConnectPoint_Parent_QPos {
-struct UnkObject {
+struct Parent {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ParentName;
+    uint64_t Name;
     uint64_t unk18;
     uint64_t unk20;
     uint8_t unk28;
 };
 
-void* BSConnectPoint_Parent_QPos(UnkObject* self) {
+void* BSConnectPoint_Parent_QPos(Parent* self) {
     return &self->unk28;
 }
 }   // namespace ns_BSConnectPoint_Parent_QPos
@@ -1700,21 +1700,21 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct Parent {
     volatile long refCount;
     uint8_t unk04[0x4];
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ParentName;
+    uint64_t Name;
 };
 
-extern "C" void BSTSmartPointerIntrusiveRefCount_BSConnectPoint_Parent_Release(Cls* self)
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSConnectPoint_Parent_Release(Parent* self)
 {
     if (self == nullptr) {
         return;
     }
     if (_InterlockedDecrement(&self->refCount) == 0) {
-        BSFixedString_dtor(&self->unk10);
-        BSFixedString_dtor(&self->unk08);
+        BSFixedString_dtor(&self->Name);
+        BSFixedString_dtor(&self->ParentName);
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }

@@ -1638,7 +1638,7 @@ struct PayloadLink {
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
-struct PayloadResolver {
+struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool vm01(int id, void* payload);   // +0x08
     virtual void vm02();
@@ -1651,7 +1651,7 @@ struct PayloadResolver {
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
 // slot 53 returns the service the dispatch is forwarded to.
-struct PayloadSource {
+struct IVirtualMachine {
     virtual void vm00();
     virtual void vm01();
     virtual void vm02();
@@ -1712,8 +1712,8 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_BGSBaseAlias(PayloadLink** self, void* key, PayloadResolver* resolver,
-                   PayloadSource* source)
+void BSScript_Internal_BindCObject_BGSBaseAlias(PayloadLink** self, void* key, IObjectHandlePolicy* resolver,
+                   IVirtualMachine* source)
 {
     int id = 0;
     Payload* held = 0;
@@ -1756,17 +1756,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1805,17 +1805,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1839,12 +1839,12 @@ extern char BSScript_NativeFunction0_TESQuest_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
 
-struct TypeCode {
+struct TypeInfo {
     struct Fields {
         uint32_t type;
         uint32_t field_04;
     };
-    TypeCode() { raw = 0; }
+    TypeInfo() { raw = 0; }
     union {
         uint64_t raw;
         Fields fields;
@@ -1863,7 +1863,7 @@ struct ScopedTag {
 struct Function {
     void* vtable;
     char field_08[0x20];
-    TypeCode returnType;
+    TypeInfo returnType;
     char field_30[0x20];
     void* callback;
 };
@@ -1873,7 +1873,7 @@ Function* BSScript_NativeFunction0_TESQuest_bool_ctor(Function* object, void* fi
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_TESQuest_bool_vftable;
-    TypeCode code;
+    TypeInfo code;
     code.fields.type = 5;
     ScopedTag scope(5);
     object->returnType = code;
@@ -1887,7 +1887,7 @@ extern char BSScript_NativeFunction1_TESQuest_void_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
+union TypeInfo {
     uint64_t raw;
 
     struct {
@@ -1895,24 +1895,24 @@ union TypeDesc {
         uint32_t reserved;
     } value;
 
-    explicit TypeDesc(uint32_t code) {
+    explicit TypeInfo(uint32_t code) {
         raw = 0;
         value.type = code;
     }
 
-    ~TypeDesc() { raw = 0; }
-    TypeDesc& operator=(const TypeDesc& other) { raw = other.raw; return *this; }
+    ~TypeInfo() { raw = 0; }
+    TypeInfo& operator=(const TypeInfo& other) { raw = other.raw; return *this; }
 };
 
 struct SlotOwner {
     uint64_t field_00;
-    TypeDesc type;
+    TypeInfo type;
 };
 
 struct ScopeObject {
     void* vtable;
     uint8_t field_08[0x20];
-    TypeDesc field_28;
+    TypeInfo field_28;
     SlotOwner* field_30;
     uint8_t field_38[0x18];
     void* field_50;
@@ -1936,9 +1936,9 @@ ScopeObject* BSScript_NativeFunction1_TESQuest_void_bool_ctor(ScopeObject* objec
     object->vtable = &BSScript_NativeFunction1_TESQuest_void_bool_vftable;
     object->field_50 = extra;
     AllocationTagScope scope(0x12);
-    object->field_28 = TypeDesc(0);
+    object->field_28 = TypeInfo(0);
     SlotOwner* owner = object->field_30;
-    owner->type = TypeDesc(5);
+    owner->type = TypeInfo(5);
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction1_TESQuest_void_bool_ctor
@@ -1964,17 +1964,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1987,7 +1987,7 @@ NativeFunction* BSScript_NativeFunction1_TESQuest_bool_int_ctor(NativeFunction* 
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(5);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(3);
 	}
 	return apThis;
@@ -2015,17 +2015,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -2038,7 +2038,7 @@ NativeFunction* BSScript_NativeFunction1_TESQuest_bool_unsigned_int_ctor(NativeF
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(5);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(3);
 	}
 	return apThis;
@@ -2057,7 +2057,7 @@ struct NativeQuestFunction;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeQuestFunction* function, const char* name,
                     const char* scriptClass, bool isStatic, uint32_t parameterCount);
 
-struct ScriptType
+struct TypeInfo
 {
     enum Kind { kNone = 0, kInteger = 3, kBoolean = 5 };
 
@@ -2073,13 +2073,13 @@ struct ScriptType
         Primitive primitive;
     };
 
-    ScriptType& operator=(const ScriptType& other)
+    TypeInfo& operator=(const TypeInfo& other)
     {
         encoding = other.encoding;
         return *this;
     }
 
-    explicit ScriptType(Kind kind) : encoding(0)
+    explicit TypeInfo(Kind kind) : encoding(0)
     {
         primitive.kind = kind;
     }
@@ -2088,7 +2088,7 @@ struct ScriptType
 struct ScriptParameter
 {
     const char* name;
-    ScriptType type;
+    TypeInfo type;
 };
 
 struct AllocationContextScope
@@ -2114,7 +2114,7 @@ struct NativeQuestFunction
     const char* name;
     const char* scriptClass;
     const char* stateName;
-    ScriptType returnType;
+    TypeInfo returnType;
     ScriptParameter* parameters;
     uint32_t parameterCount;
     uint32_t parameterCapacity;
@@ -2135,9 +2135,9 @@ NativeQuestFunction* NativeQuestFunction::BSScript_NativeFunction2_TESQuest_void
 
     AllocationContextScope scope;
     scope.Enter(0x12);
-    returnType = ScriptType(ScriptType::kNone);
-    parameters[0].type = ScriptType(ScriptType::kInteger);
-    parameters[1].type = ScriptType(ScriptType::kBoolean);
+    returnType = TypeInfo(TypeInfo::kNone);
+    parameters[0].type = TypeInfo(TypeInfo::kInteger);
+    parameters[1].type = TypeInfo(TypeInfo::kBoolean);
     scope.Leave();
     return this;
 }
@@ -2164,17 +2164,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -2187,7 +2187,7 @@ NativeFunction* BSScript_NativeFunction3_TESQuest_void_unsigned_int_bool_bool_ct
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(3);
 		kArray[1].kType = TypeInfo(5);
 		kArray[2].kType = TypeInfo(5);

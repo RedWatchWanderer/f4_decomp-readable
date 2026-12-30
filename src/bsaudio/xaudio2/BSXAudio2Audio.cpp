@@ -44,7 +44,7 @@ const void* BGSProcedureRangeExecState::BSXAudio2Audio_GetSystemName() const
 
 // @f4 0x141af1280
 namespace ns_BSXAudio2Audio_ctor {
-struct Object
+struct BSXAudio2Audio
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -53,9 +53,9 @@ struct Object
 	unsigned int u28;
 };
 extern void* BSXAudio2Audio_vftable[];
-void BSAudio_ctor(Object* apThis);
+void BSAudio_ctor(BSXAudio2Audio* apThis);
 
-Object* BSXAudio2Audio_ctor(Object* apThis)
+BSXAudio2Audio* BSXAudio2Audio_ctor(BSXAudio2Audio* apThis)
 {
 	BSAudio_ctor(apThis);
 	apThis->pVtable = BSXAudio2Audio_vftable;
@@ -165,13 +165,13 @@ extern Manager* spProtectedGraph; // alternate manager
 
 void BSXAudio2Graph_GetCompatableSourceVoice(Manager* manager, void* a, void* b, void* c, bool d, bool e);
 
-struct Object
+struct BSXAudio2Audio
 {
     void BSXAudio2Audio_GetCompatableSourceVoice(void* a, void* b, void* c, bool d, bool e, bool useAlternate);
 };
 
 // Forwards to the alternate manager when asked and present, otherwise to the default one.
-void Object::BSXAudio2Audio_GetCompatableSourceVoice(void* a, void* b, void* c, bool d, bool e, bool useAlternate)
+void BSXAudio2Audio::BSXAudio2Audio_GetCompatableSourceVoice(void* a, void* b, void* c, bool d, bool e, bool useAlternate)
 {
     Manager** manager = useAlternate && spProtectedGraph ? &spProtectedGraph : &spMainGraph;
     BSXAudio2Graph_GetCompatableSourceVoice(*manager, a, b, c, d, e);
@@ -308,12 +308,12 @@ struct SoundName {
 };
 
 // Stand-in for BSXAudio2Audio.
-struct Audio {
+struct BSXAudio2Audio {
     SoundName BSXAudio2Audio_GetReceiver(uint32_t id);
 };
 
 // src: RTTI - BSXAudio2Audio, virtual function slot 11: the name of sound `id` (empty when unknown).
-SoundName Audio::BSXAudio2Audio_GetReceiver(uint32_t id)
+SoundName BSXAudio2Audio::BSXAudio2Audio_GetReceiver(uint32_t id)
 {
     SpinLockGuard guard(&MonitorLock);
     if (id < ActiveMonitorsA.size && ActiveMonitorsA.Items()[id].data != NULL && ActiveMonitorsA.Items()[id].sound != NULL)
@@ -339,13 +339,13 @@ extern Audio* spMainGraph;
 extern "C" __declspec(dllimport) long __stdcall X3DAudioInitialize(unsigned int speakerChannelMask, float speedOfSound, unsigned char* instance);
 
 // src: reasoned layout: the X3DAudio instance handle at +0x18
-struct Listener {
+struct BSXAudio2Audio {
     char unk00[0x18];
     unsigned char handle[20];  // 18
 };
 
 // src: XAudio2 import (X3DAudioInitialize); initializes the 3D audio handle for the global channel mask. Name unknown.
-long BSXAudio2Audio_SetSpeedOfSound(Listener* listener, float speedOfSound)
+long BSXAudio2Audio_SetSpeedOfSound(BSXAudio2Audio* listener, float speedOfSound)
 {
     return X3DAudioInitialize(spMainGraph->channelMask, speedOfSound, listener->handle);
 }
@@ -1714,20 +1714,20 @@ BSXAudio2Audio* __fastcall BSXAudio2Audio_scalar_deleting_dtor(BSXAudio2Audio* t
 
 // @f4 0x141af2d80
 namespace ns_BSXAudio2Graph_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct BSXAudio2Graph;
+struct IXAudio2MasteringVoice;
+struct IXAudio2;
 
-struct Object
+struct BSXAudio2Graph
 {
     void* m0; // +0x0
-    Object3* m8; // +0x8
-    Object2* m10; // +0x10
+    IXAudio2* m8; // +0x8
+    IXAudio2MasteringVoice* m10; // +0x10
     uint8_t pad18[0x118];
     unsigned char m130; // +0x130
 };
 
-struct Object2
+struct IXAudio2MasteringVoice
 {
     virtual void vf0();
     virtual void vf1();
@@ -1750,7 +1750,7 @@ struct Object2
     virtual void* vf18(int);
 };
 
-struct Object3
+struct IXAudio2
 {
     virtual void vf0();
     virtual void vf1();
@@ -1768,7 +1768,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BSXAudio2Graph_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSXAudio2Graph_scalar_deleting_dtor(BSXAudio2Graph* apArg1, int apArg2)
 {
     apArg1->m0 = BSXAudio2Graph_vftable;
     if (apArg1->m10 != 0)
@@ -1837,7 +1837,7 @@ long CXAPOBase_AddRef(Counted* object)
 namespace ns_BSXAudio2Graph_ApplyReverbType {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64(void);
 
-struct Provider {
+struct BSIReverbType {
     virtual int Get00();
     virtual int Get08();
     virtual float Get10();
@@ -1851,65 +1851,65 @@ struct Provider {
     virtual float Get50();
 };
 
-struct Channel {
+struct ReverbSendData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint32_t unk30;
-    float level;
-    int32_t valueA;
-    int32_t valueB;
-    uint32_t zero;
-    float valueC;
-    float valueD;
-    int32_t valueE;
-    float valueF;
-    int32_t valueG;
-    float valueH;
-    float valueJ;
-    float valueI;
-    float valueK;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint32_t CurrentParams_HFReference;
+    float TargetParams_WetDryMix;
+    int32_t TargetParams_Room;
+    int32_t TargetParams_RoomHF;
+    uint32_t TargetParams_RoomRolloffFactor;
+    float TargetParams_DecayTime;
+    float TargetParams_DecayHFRatio;
+    int32_t TargetParams_Reflections;
+    float TargetParams_ReflectionsDelay;
+    int32_t TargetParams_Reverb;
+    float TargetParams_ReverbDelay;
+    float TargetParams_Diffusion;
+    float TargetParams_Density;
+    float TargetParams_HFReference;
+    uint64_t pEffectAPO;
+    uint64_t pReverbVoice;
     uint64_t startTick;
     uint64_t endTick;
 };
 
-struct ChannelSet {
+struct BSXAudio2Graph {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    Channel channels[2];
+    ReverbSendData channels[2];
 
-    void BSXAudio2Graph_ApplyReverbType(uint8_t index, Provider* source, uint64_t duration);
+    void BSXAudio2Graph_ApplyReverbType(uint8_t index, BSIReverbType* source, uint64_t duration);
 };
 
-void ChannelSet::BSXAudio2Graph_ApplyReverbType(uint8_t index, Provider* source, uint64_t duration)
+void BSXAudio2Graph::BSXAudio2Graph_ApplyReverbType(uint8_t index, BSIReverbType* source, uint64_t duration)
 {
     if (!source)
         return;
     if (index >= 2)
         return;
-    Channel* c = &channels[index];
+    ReverbSendData* c = &channels[index];
     uint64_t now = GetTickCount64();
-    c->level = 100.0f;
+    c->TargetParams_WetDryMix = 100.0f;
     c->startTick = now;
-    c->zero = 0;
+    c->TargetParams_RoomRolloffFactor = 0;
     c->endTick = now + duration;
-    c->valueA = source->Get00();
-    c->valueB = source->Get08();
-    c->valueC = source->Get10();
-    c->valueD = source->Get18();
-    c->valueE = source->Get20();
-    c->valueF = source->Get28();
-    c->valueG = source->Get30();
-    c->valueH = source->Get38();
-    c->valueI = source->Get48();
-    c->valueJ = source->Get40();
-    c->valueK = source->Get50();
+    c->TargetParams_Room = source->Get00();
+    c->TargetParams_RoomHF = source->Get08();
+    c->TargetParams_DecayTime = source->Get10();
+    c->TargetParams_DecayHFRatio = source->Get18();
+    c->TargetParams_Reflections = source->Get20();
+    c->TargetParams_ReflectionsDelay = source->Get28();
+    c->TargetParams_Reverb = source->Get30();
+    c->TargetParams_ReverbDelay = source->Get38();
+    c->TargetParams_Density = source->Get48();
+    c->TargetParams_Diffusion = source->Get40();
+    c->TargetParams_HFReference = source->Get50();
 }
 }   // namespace ns_BSXAudio2Graph_ApplyReverbType
 
@@ -2162,7 +2162,7 @@ struct DeviceInfo
     DeviceData data;
 };
 
-struct DeviceList
+struct IXAudio2
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -2171,13 +2171,13 @@ struct DeviceList
     virtual void unk20(uint32_t index, DeviceInfo* info) = 0;
 };
 
-struct Context
+struct BSXAudio2Graph
 {
     void* unk00;
-    DeviceList* devices;
+    IXAudio2* devices;
 };
 
-void BSXAudio2Graph_GetDeviceInfo(Context* context, void* output)
+void BSXAudio2Graph_GetDeviceInfo(BSXAudio2Graph* context, void* output)
 {
     BSStringT_char_1_DynamicMemoryManagementPol_Set(output, str_empty, 0);
 
@@ -2588,36 +2588,36 @@ void BSXAudio2Graph::PatchVoiceToReverbIndex(IXAudio2SourceVoice *apVoice, unsig
 
 // @f4 0x141af41f0
 namespace ns_BSXAudio2Graph_QChannelMask {
-struct Obj {
+struct BSXAudio2Graph {
     char m_pad[0x128];
-    int m_value;
+    int uiMasterChannelMask;
 };
 
-int BSXAudio2Graph_QChannelMask(Obj* self) { return self->m_value; }
+int BSXAudio2Graph_QChannelMask(BSXAudio2Graph* self) { return self->uiMasterChannelMask; }
 }   // namespace ns_BSXAudio2Graph_QChannelMask
 
 // @f4 0x141af4200
 namespace ns_BSAudioMonitor_Request_QID {
-struct UnkObject {
-    uint32_t unk00;
-    uint16_t unk04;
+struct Request {
+    uint32_t fSendLevel;
+    uint16_t usMonitorID;
 };
 
-unsigned int BSAudioMonitor_Request_QID(UnkObject* self) {
-    return self->unk04;
+unsigned int BSAudioMonitor_Request_QID(Request* self) {
+    return self->usMonitorID;
 }
 }   // namespace ns_BSAudioMonitor_Request_QID
 
 // @f4 0x141af4210
 namespace ns_BSXAudio2Graph_QMasteringVoice {
-struct UnkObject {
+struct BSXAudio2Graph {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t pXAudio2;
+    void* pMasteringVoice;
 };
 
-void* BSXAudio2Graph_QMasteringVoice(UnkObject* self) {
-    return self->unk10;
+void* BSXAudio2Graph_QMasteringVoice(BSXAudio2Graph* self) {
+    return self->pMasteringVoice;
 }
 }   // namespace ns_BSXAudio2Graph_QMasteringVoice
 
@@ -2677,12 +2677,12 @@ int BSAudio_QOutputChannels(const UnknownRecord* record)
 
 // @f4 0x141af4290
 namespace ns_BSXAudio2Graph_QOutputChannels {
-struct Obj {
+struct BSXAudio2Graph {
     char m_pad[0x12c];
-    int m_value;
+    int uiOutputChannels;
 };
 
-int BSXAudio2Graph_QOutputChannels(Obj* self) { return self->m_value; }
+int BSXAudio2Graph_QOutputChannels(BSXAudio2Graph* self) { return self->uiOutputChannels; }
 }   // namespace ns_BSXAudio2Graph_QOutputChannels
 
 // @f4 0x141af42a0
@@ -2705,12 +2705,12 @@ void* GetTypedTableEntry_141af42b0(void* base, uint8_t type)
 
 // @f4 0x141af42d0
 namespace ns_BSAudioMonitor_Request_QSendLevel {
-struct UnkObject {
-    float unk00;
+struct Request {
+    float fSendLevel;
 };
 
-float BSAudioMonitor_Request_QSendLevel(UnkObject* self) {
-    return self->unk00;
+float BSAudioMonitor_Request_QSendLevel(Request* self) {
+    return self->fSendLevel;
 }
 }   // namespace ns_BSAudioMonitor_Request_QSendLevel
 
@@ -2738,13 +2738,13 @@ int QXAudio2InitFlags()
 
 // @f4 0x141af4310
 namespace ns_BSXAudio2Graph_QXAudio2Instance {
-struct UnkObject {
+struct BSXAudio2Graph {
     uint64_t unk00;
-    void* unk08;
+    void* pXAudio2;
 };
 
-void* BSXAudio2Graph_QXAudio2Instance(UnkObject* self) {
-    return self->unk08;
+void* BSXAudio2Graph_QXAudio2Instance(BSXAudio2Graph* self) {
+    return self->pXAudio2;
 }
 }   // namespace ns_BSXAudio2Graph_QXAudio2Instance
 
@@ -3026,11 +3026,11 @@ bool BSTScatterTableBase_SetAtImpl_BSAudio(Container* self, void** key, void* ex
 
 // @f4 0x141af4ad0
 namespace ns_BSXAudio2Graph_SetReverbSendOnVoice {
-struct EffectRecord_141af4ad0
+struct BSXAudio2Graph
 {
     void* object;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pXAudio2;
+    uint64_t pMasteringVoice;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -3055,7 +3055,7 @@ struct Object_141af4ad0
     float w;
 };
 
-struct Receiver_141af4ad0
+struct IXAudio2SourceVoice
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -3076,7 +3076,7 @@ struct Receiver_141af4ad0
     virtual void unk80(void* object, uint32_t type, uint32_t count, const Object_141af4ad0& value, uint32_t flags) = 0;
 };
 
-void BSXAudio2Graph_SetReverbSendOnVoice(EffectRecord_141af4ad0* table, Receiver_141af4ad0* receiver,
+void BSXAudio2Graph_SetReverbSendOnVoice(BSXAudio2Graph* table, IXAudio2SourceVoice* receiver,
                    uint32_t type, float value, uint8_t index)
 {
     uint8_t slot = index >= 2 ? 0 : index;

@@ -34,9 +34,9 @@ private:
 
 
 // BSSpinLock constructed out of line (BSReadWriteLock_ctor).
-struct BSSpinLock_BSReadWriteLock_ctor : BSSpinLock
+struct BSReadWriteLock : BSSpinLock
 {
-    BSSpinLock_BSReadWriteLock_ctor() throw();
+    BSReadWriteLock() throw();
 };
 
 class BSPathingRequest;
@@ -53,7 +53,7 @@ public:
     virtual void SetFollowing();
 
 private:
-    BSSpinLock_BSReadWriteLock_ctor lock;
+    BSReadWriteLock lock;
     uint32_t eState;
     BSPathingRequest* spRequest_pPtr;
     BSPathingSolution* spPath_pPtr;
@@ -71,12 +71,12 @@ MovementAgentPathFollowerVirtual::MovementAgentPathFollowerVirtual() throw()
 
 // @f4 0x142542720
 namespace ns_MovementAgentPathFollowerVirtual_dtor {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct MovementAgentPathFollowerVirtual;
+struct IMovementControllerRegisterInterface;
+struct BSPathingSolution;
+struct BSPathingRequest;
 
-struct Object
+struct MovementAgentPathFollowerVirtual
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -85,12 +85,12 @@ struct Object
     void* m28; // +0x28
     void* m30; // +0x30
     uint8_t pad38[0x10];
-    Object4* m48; // +0x48
-    Object3* m50; // +0x50
-    Object2* m58; // +0x58
+    BSPathingRequest* spRequest; // +0x48
+    BSPathingSolution* spPath; // +0x50
+    IMovementControllerRegisterInterface* pRegisterInterface; // +0x58
 };
 
-struct Object2
+struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -99,15 +99,15 @@ struct Object2
     virtual void* vf4(void*);
 };
 
-struct Object3
+struct BSPathingSolution
 {
-    int m0; // +0x0
+    int uiRefCount; // +0x0
 };
 
-struct Object4
+struct BSPathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -129,24 +129,24 @@ void* IMovementInterface_dtor(void*);
 void* IPipelineStageInterface_dtor(void*);
 void* IMovementQueryPathFollowing_dtor(void*);
 
-void MovementAgentPathFollowerVirtual_dtor(Object* apArg1)
+void MovementAgentPathFollowerVirtual_dtor(MovementAgentPathFollowerVirtual* apArg1)
 {
     apArg1->m0 = MovementAgentPathFollowerVirtual_vftable_MovementAgent;
     apArg1->m18 = MovementAgentPathFollowerVirtual_vftable_IMovementPlannerAgent;
     apArg1->m20 = MovementAgentPathFollowerVirtual_vftable_IMovementPathManagerAgent;
     apArg1->m28 = MovementAgentPathFollowerVirtual_vftable_IMovementQueryPathFollowing;
     apArg1->m30 = MovementAgentPathFollowerVirtual_vftable_IMovementSetPathFollowing;
-    if (apArg1->m58 != 0)
+    if (apArg1->pRegisterInterface != 0)
     {
-        apArg1->m58->vf4(IMovementQueryPathFollowing_TypeString);
-        apArg1->m58->vf4(IMovementSetPathFollowing_TypeString);
-        apArg1->m58 = 0;
+        apArg1->pRegisterInterface->vf4(IMovementQueryPathFollowing_TypeString);
+        apArg1->pRegisterInterface->vf4(IMovementSetPathFollowing_TypeString);
+        apArg1->pRegisterInterface = 0;
     }
-    void* value7 = apArg1->m50;
-    if (apArg1->m50 != 0)
+    void* value7 = apArg1->spPath;
+    if (apArg1->spPath != 0)
     {
-        void* value3 = apArg1->m50;
-        if (_InterlockedDecrement((long*)&apArg1->m50->m0) == 0)
+        void* value3 = apArg1->spPath;
+        if (_InterlockedDecrement((long*)&apArg1->spPath->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(value3);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -157,10 +157,10 @@ void MovementAgentPathFollowerVirtual_dtor(Object* apArg1)
         }
         value7 = value3;
     }
-    if (apArg1->m48 != 0)
+    if (apArg1->spRequest != 0)
     {
-        Object4* value8 = apArg1->m48;
-        if (_InterlockedDecrement((long*)&apArg1->m48->m8) == 0)
+        BSPathingRequest* value8 = apArg1->spRequest;
+        if (_InterlockedDecrement((long*)&apArg1->spRequest->uiRefCount) == 0)
         {
             value8->vf0(1);
         }
@@ -219,19 +219,19 @@ class MovementAgentPathFollowerVirtual;
 extern const void* IMovementQueryPathFollowing_TypeString;  // an interface id
 extern const void* IMovementSetPathFollowing_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Find(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Keeps the
 // registry at +0x58 and asks it for its two interfaces, stored at +0x28 and +0x30.
-void MovementAgentPathFollowerVirtual_RegisterWithController(MovementAgentPathFollowerVirtual* object, Registry* registry)
+void MovementAgentPathFollowerVirtual_RegisterWithController(MovementAgentPathFollowerVirtual* object, IMovementControllerRegisterInterface* registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<Registry**>(bytes + 0x58) = registry;
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x58) = registry;
     registry->Find(&IMovementQueryPathFollowing_TypeString, bytes + 0x28);
-    (*reinterpret_cast<Registry**>(bytes + 0x58))->Find(&IMovementSetPathFollowing_TypeString, bytes + 0x30);
+    (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x58))->Find(&IMovementSetPathFollowing_TypeString, bytes + 0x30);
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_RegisterWithController
 
@@ -558,7 +558,7 @@ struct ScopedLock
     void* held;
 };
 
-struct Owner
+struct MovementAgentPathFollowerVirtual
 {
     char pad00[0x18];
     void* lock;
@@ -566,7 +566,7 @@ struct Owner
     uint32_t unk24;
 };
 
-void MovementAgentPathFollowerVirtual_PathManagerUpdate(Owner* self, uint32_t* result, uint32_t* out)
+void MovementAgentPathFollowerVirtual_PathManagerUpdate(MovementAgentPathFollowerVirtual* self, uint32_t* result, uint32_t* out)
 {
     ScopedLock guard(&self->lock);
 
@@ -898,7 +898,7 @@ struct HandleOut
 	void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(const SharedHandle* a_source) throw();  // assign
 };
 
-class LockedHandleOwner
+class MovementAgentPathFollowerVirtual
 {
 public:
 	bool MovementAgentPathFollowerVirtual_GetCurrentPath(HandleOut& a_out);
@@ -909,7 +909,7 @@ public:
 	SharedHandle    handle;  // 28
 };
 
-bool LockedHandleOwner::MovementAgentPathFollowerVirtual_GetCurrentPath(HandleOut& a_out)
+bool MovementAgentPathFollowerVirtual::MovementAgentPathFollowerVirtual_GetCurrentPath(HandleOut& a_out)
 {
 	BSAutoReadLock guard(&lock);
 	a_out.BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&handle);
@@ -939,7 +939,7 @@ bool MovementAgentPathFollowerVirtual_GetDistanceToCurrentGoal(const MovementAge
 namespace ns_MovementAgentPathFollowerVirtual_SaveGame {
 class MovementAgentPathFollowerVirtual;
 
-struct Stream {
+struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -958,7 +958,7 @@ struct Stream {
 
 // src: RTTI (slot 11 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Writes the 32-bit
 // value at +0x40 and the members at +0x48 and +0x50 to the stream.
-void MovementAgentPathFollowerVirtual_SaveGame(MovementAgentPathFollowerVirtual* object, Stream* stream)
+void MovementAgentPathFollowerVirtual_SaveGame(MovementAgentPathFollowerVirtual* object, BSPathingStreamWrite* stream)
 {
     char* bytes = reinterpret_cast<char*>(object);
     stream->WriteUInt32(*reinterpret_cast<uint32_t*>(bytes + 0x40));

@@ -61,9 +61,9 @@ struct ContextSave
     uint32_t old;
 };
 
-struct ScrapBuffer
+struct AutoScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
 class BSFixedString
@@ -73,16 +73,16 @@ public:
     void* data;
 };
 
-struct LocalString
+struct BGSLocalizedString
 {
-    void* data;
+    void* StringData;
 };
 
-struct TopicResponse
+struct TESResponse
 {
-    uint64_t unk00;
-    TopicResponse* next;         // +0x08
-    uint16_t unk10;              // +0x10
+    uint64_t ResponseText;
+    TESResponse* pNext;         // +0x08
+    uint16_t Data_uiPercent;              // +0x10
 };
 
 struct InfoData
@@ -98,14 +98,14 @@ struct IndexPair
     uint16_t second;
 };
 
-class TopicInfo;
+class TESTopicInfo;
 struct TextTable;
 
 struct VoiceTable;
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_TESTopicInfo_BGSLocalizedString_NoOpPreviousValueFunctor(TextTable* table, void* entries, uint32_t hash, TopicInfo* const* key, const LocalString* value, uint32_t* slot);
+bool BSTScatterTableKernel_SetAt_TESTopicInfo_BGSLocalizedString_NoOpPreviousValueFunctor(TextTable* table, void* entries, uint32_t hash, TESTopicInfo* const* key, const BGSLocalizedString* value, uint32_t* slot);
 void BSTScatterTableBase_Rehash_TESTopicInfo_BGSLocalizedString(TextTable* table);
-bool BSTScatterTableKernel_SetAt_TESTopicInfo_BSFixedString_NoOpPreviousValueFunctor(VoiceTable* table, void* entries, uint32_t hash, TopicInfo* const* key, const BSFixedString* value, uint32_t* slot);
+bool BSTScatterTableKernel_SetAt_TESTopicInfo_BSFixedString_NoOpPreviousValueFunctor(VoiceTable* table, void* entries, uint32_t hash, TESTopicInfo* const* key, const BSFixedString* value, uint32_t* slot);
 void BSTScatterTableBase_Rehash_TESTopicInfo_BSFixedString(VoiceTable* table);
 
 static inline uint32_t HashPointer(void* key)
@@ -120,7 +120,7 @@ struct TextTable
     uint8_t pad00[0x20];
     void* entries;               // +0x20
 
-    void Insert(TopicInfo* key, const LocalString& value, uint32_t& slot)
+    void Insert(TESTopicInfo* key, const BGSLocalizedString& value, uint32_t& slot)
     {
         uint32_t hash = HashPointer(key);
         while (!BSTScatterTableKernel_SetAt_TESTopicInfo_BGSLocalizedString_NoOpPreviousValueFunctor(this, entries, hash, &key, &value, &slot))
@@ -133,7 +133,7 @@ struct VoiceTable
     uint8_t pad00[0x20];
     void* entries;               // +0x20
 
-    void Insert(TopicInfo* key, const BSFixedString& value, uint32_t& slot)
+    void Insert(TESTopicInfo* key, const BSFixedString& value, uint32_t& slot)
     {
         uint32_t hash = HashPointer(key);
         while (!BSTScatterTableKernel_SetAt_TESTopicInfo_BSFixedString_NoOpPreviousValueFunctor(this, entries, hash, &key, &value, &slot))
@@ -166,21 +166,21 @@ public:
     uint64_t unk18;
 };
 
-class TopicInfo : public TESForm
+class TESTopicInfo : public TESForm
 {
 public:
     bool TESTopicInfo_Load(TESFile* file);
 
-    uint64_t unk20;
-    uint64_t unk28;              // +0x28
-    uint64_t unk30;              // +0x30
+    uint64_t pParentTopic;
+    uint64_t pResetGlobal;              // +0x28
+    uint64_t pDataInfo;              // +0x30
     uint8_t  conditions[8];      // +0x38
-    uint16_t unk40;
-    uint8_t  favorLevel;         // +0x42
-    uint8_t  unk43;
-    uint16_t infoFlags;          // +0x44
-    uint16_t resetHours;         // +0x46
-    TopicResponse* responses;    // +0x48
+    uint16_t iInfoIndex;
+    uint8_t  ucSubtitlePriority;         // +0x42
+    uint8_t  bSaidOnce;
+    uint16_t m_Data_usFlags;          // +0x44
+    uint16_t m_Data_usTimeUntilReset;         // +0x46
+    TESResponse* m_ListResponses;    // +0x48
 };
 
 extern void* TESTopic_pLastTopic;
@@ -189,41 +189,41 @@ extern VoiceTable AllOverrideFilenameMap_at_8;
 extern const uint16_t TESQuestStage_usInvalidStageIndexC;
 
 uint8_t TESFile_GetTESForm(TESFile* file);
-void    TESForm_LoadForm(TopicInfo* form, TESFile* file);
+void    TESForm_LoadForm(TESTopicInfo* form, TESFile* file);
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
 bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
-void    TESForm_LoadVMData(TopicInfo* form, TESFile* file);
-void    TESForm_LoadSoundTagComponent(TopicInfo* form, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
-void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+void    TESForm_LoadVMData(TESTopicInfo* form, TESFile* file);
+void    TESForm_LoadSoundTagComponent(TESTopicInfo* form, TESFile* file);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
-void    TESTopicInfo_SetForcedAlias(TopicInfo* info, uint32_t value);
+void    TESTopicInfo_SetForcedAlias(TESTopicInfo* info, uint32_t value);
 void    TESCondition_Load(void* conditions, TESFile* file);
-void    TESResponse_LoadResponseText(TopicResponse* response, TESFile* file);
-void    TESTopicInfo_SetChallengeLevel(TopicInfo* info, uint32_t value);
-void    TESResponse_SetStopOnSceneEnd(TopicResponse* response, bool value);
-void    TESTopicInfo_SetGreetDistance(TopicInfo* info, uint32_t value);
-void    TESTopicInfo_SetScene(TopicInfo* info, uint32_t value);
-void    TESResponse_SetCameraPath(TopicResponse* response, uint32_t value);
-void    TESTopicInfo_SetSpeaker(TopicInfo* info, uint32_t value);
-void    TESTopicInfo_SetParentInfoGroup(TopicInfo* info, uint32_t value);
-void    TESResponse_SetSpeakerIdle(TopicResponse* response, uint32_t value);
-void    TESResponse_SetListenerIdle(TopicResponse* response, uint32_t value);
-void    BGSLocalizedString_ctor(LocalString* text);
-void    BGSLocalizedString_LoadChunk(LocalString* text, TESFile* file);
-void    BSFixedStringCS_dtor(LocalString* text);
-void    TESTopicInfo_SetSoundOutputModel(TopicInfo* info, uint32_t value);
+void    TESResponse_LoadResponseText(TESResponse* response, TESFile* file);
+void    TESTopicInfo_SetChallengeLevel(TESTopicInfo* info, uint32_t value);
+void    TESResponse_SetStopOnSceneEnd(TESResponse* response, bool value);
+void    TESTopicInfo_SetGreetDistance(TESTopicInfo* info, uint32_t value);
+void    TESTopicInfo_SetScene(TESTopicInfo* info, uint32_t value);
+void    TESResponse_SetCameraPath(TESResponse* response, uint32_t value);
+void    TESTopicInfo_SetSpeaker(TESTopicInfo* info, uint32_t value);
+void    TESTopicInfo_SetParentInfoGroup(TESTopicInfo* info, uint32_t value);
+void    TESResponse_SetSpeakerIdle(TESResponse* response, uint32_t value);
+void    TESResponse_SetListenerIdle(TESResponse* response, uint32_t value);
+void    BGSLocalizedString_ctor(BGSLocalizedString* text);
+void    BGSLocalizedString_LoadChunk(BGSLocalizedString* text, TESFile* file);
+void    BSFixedStringCS_dtor(BGSLocalizedString* text);
+void    TESTopicInfo_SetSoundOutputModel(TESTopicInfo* info, uint32_t value);
 void    BSFixedString_ctor(BSFixedString* text);
 void    TESFile_GetChunkString(TESFile* file, BSFixedString* text);
 int32_t BSFixedString_QLength(BSFixedString* text);
-void    TESTopicInfo_SetQuestStages(TopicInfo* info, uint16_t first, uint16_t second);
-void    TESTopicInfo_SetScenePhaseIndex(TopicInfo* info, uint32_t value);
-TopicResponse* TESResponse_ctor(void* memory);
-void    TESResponse_Load(TopicResponse* response, TESFile* file);
-void    TESTopic_InsertInfo(void* manager, TopicInfo* info, uint32_t index);
+void    TESTopicInfo_SetQuestStages(TESTopicInfo* info, uint16_t first, uint16_t second);
+void    TESTopicInfo_SetScenePhaseIndex(TESTopicInfo* info, uint32_t value);
+TESResponse* TESResponse_ctor(void* memory);
+void    TESResponse_Load(TESResponse* response, TESFile* file);
+void    TESTopic_InsertInfo(void* manager, TESTopicInfo* info, uint32_t index);
 
-bool TopicInfo::TESTopicInfo_Load(TESFile* file)
+bool TESTopicInfo::TESTopicInfo_Load(TESFile* file)
 {
     if (TESFile_GetTESForm(file) != 0x4f)
         return false;
@@ -231,7 +231,7 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
         return false;
     uint32_t previous = 0xFFFFFFFF;
     uint32_t quest = 0;
-    TopicResponse* current = 0;
+    TESResponse* current = 0;
     TESForm_LoadForm(this, file);
     int32_t chunk = TESFile_GetTESChunk(file);
     while (chunk) {
@@ -255,17 +255,17 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
             {
                 InfoData data;
                 if (TESFile_GetChunkData_uint(file, &data, 8)) {
-                    infoFlags = data.flags;
-                    resetHours = (uint16_t)(uint32_t)(data.resetHours * 65535.0f);
+                    m_Data_usFlags = data.flags;
+                    m_Data_usTimeUntilReset = (uint16_t)(uint32_t)(data.resetHours * 65535.0f);
                 }
             }
             break;
         case 0x44494445:
             {
                 ContextSave context(0x62);
-                ScrapBuffer buffer;
+                AutoScrapBuffer buffer;
                 MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-                char* text = buffer.data;
+                char* text = buffer.pPtr;
                 TESFile_GetChunkData_uint(file, text, file->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -336,13 +336,13 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
                 TESForm::AddCompileIndex(previous, file);
             break;
         case 0x4d414e45:
-            TESFile_GetChunkData_uint(file, &infoFlags, 4);
+            TESFile_GetChunkData_uint(file, &m_Data_usFlags, 4);
             break;
         case 0x4d414e44:
             {
                 value = 0;
                 TESFile_GetChunkData_uint(file, &value, 4);
-                unk30 = value;
+                pDataInfo = value;
             }
             break;
         case 0x4d414e47:
@@ -370,12 +370,12 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
             if (current) {
                 shortValue = 0;
                 TESFile_GetChunkData_uint(file, &shortValue, 2);
-                current->unk10 = shortValue;
+                current->Data_uiPercent = shortValue;
             }
             break;
         case 0x4d414e52:
             {
-                LocalString text;
+                BGSLocalizedString text;
                 BGSLocalizedString_ctor(&text);
                 BGSLocalizedString_LoadChunk(&text, file);
                 AllPromptMap_at_8.Insert(this, text, value);
@@ -393,7 +393,7 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
             {
                 value = 0;
                 TESFile_GetChunkData_uint(file, &value, 4);
-                favorLevel = (uint8_t)value;
+                ucSubtitlePriority = (uint8_t)value;
             }
             break;
         case 0x4e525450:
@@ -413,7 +413,7 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
             {
                 value = 0;
                 if (TESFile_GetChunkData_uint(file, &value, 4))
-                    unk28 = value;
+                    pResetGlobal = value;
             }
             break;
         case 0x50435453:
@@ -445,13 +445,13 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
                 else
                     current = 0;
                 TESResponse_Load(current, file);
-                if (!responses) {
-                    responses = current;
+                if (!m_ListResponses) {
+                    m_ListResponses = current;
                 } else {
-                    TopicResponse* last = responses;
-                    while (last->next)
-                        last = last->next;
-                    last->next = current;
+                    TESResponse* last = m_ListResponses;
+                    while (last->pNext)
+                        last = last->pNext;
+                    last->pNext = current;
                 }
                 context.Restore();
             }
@@ -461,14 +461,14 @@ bool TopicInfo::TESTopicInfo_Load(TESFile* file)
             break;
         chunk = TESFile_GetTESChunk(file);
     }
-    infoFlags &= 0xBFFF;
+    m_Data_usFlags &= 0xBFFF;
     uint32_t flags = formFlags;
-    if ((bool)((flags >> 6) & 1) && !(bool)((infoFlags >> 8) & 1) && unk28 == 0 && resetHours == 0)
-        infoFlags |= 0x100;
+    if ((bool)((flags >> 6) & 1) && !(bool)((m_Data_usFlags >> 8) & 1) && pResetGlobal == 0 && m_Data_usTimeUntilReset == 0)
+        m_Data_usFlags |= 0x100;
     if (!(bool)((flags >> 5) & 1))
         TESTopic_InsertInfo(TESTopic_pLastTopic, this, previous);
-    if (!(bool)((formFlags >> 6) & 1) && (infoFlags & 0x200))
-        favorLevel = 3;
+    if (!(bool)((formFlags >> 6) & 1) && (m_Data_usFlags & 0x200))
+        ucSubtitlePriority = 3;
     return true;
 }
 }   // namespace ns_TESTopicInfo_Load

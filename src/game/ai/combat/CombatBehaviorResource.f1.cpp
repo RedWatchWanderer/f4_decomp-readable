@@ -13,31 +13,31 @@ extern "C" void MemoryManager_Deallocate(uint8_t* tracking, void* handle, int fl
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
-struct TrackedHandle {
+struct CombatBehaviorResource {
     virtual void destroy();
     virtual void release();
     volatile long refCount;
 };
 
-struct Owner {
-    TrackedHandle* resource;
+struct CombatBehaviorAcquireResource {
+    CombatBehaviorResource* spResource;
     uint64_t reserved;
-    void* handle;
+    void* pChildThread;
 };
 
-void CombatBehaviorAcquireResource_dtor(Owner* self)
+void CombatBehaviorAcquireResource_dtor(CombatBehaviorAcquireResource* self)
 {
     char dummy[8];
     char* pd = dummy;
     (void)pd;
-    void* handle = self->handle;
+    void* handle = self->pChildThread;
     if (handle) {
         CombatBehaviorThread_dtor(handle);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, handle, 0);
     }
-    TrackedHandle* resource = self->resource;
+    CombatBehaviorResource* resource = self->spResource;
     if (resource) {
         if (_InterlockedDecrement(&resource->refCount) == 0)
             resource->release();

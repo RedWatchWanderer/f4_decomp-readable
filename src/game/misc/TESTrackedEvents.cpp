@@ -3721,10 +3721,10 @@ public:
 
 
 // Event sent when an actor consumes an item.  src: reasoned name
-struct ItemConsumedEvent
+struct Event
 {
-    ConsumableItemForm* item;
-    Actor* actor;
+    ConsumableItemForm* pItem;
+    Actor* pEquipper;
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
@@ -3738,16 +3738,16 @@ extern BSFixedString TESTrackedEvents_strRadAwayTaken;
 extern BSFixedString TESTrackedEvents_strChemsTaken;
 
 // Counts consumed items in the player's statistics.  src: reasoned name
-class ItemConsumedStatSink
+class ActorItemEquippedToMiscStatHandler
 {
 public:
-    int ActorItemEquippedToMiscStatHandler_ProcessEvent(const ItemConsumedEvent& event, void* source);
+    int ActorItemEquippedToMiscStatHandler_ProcessEvent(const Event& event, void* source);
 };
 
-int ItemConsumedStatSink::ActorItemEquippedToMiscStatHandler_ProcessEvent(const ItemConsumedEvent& event, void* source)
+int ActorItemEquippedToMiscStatHandler::ActorItemEquippedToMiscStatHandler_ProcessEvent(const Event& event, void* source)
 {
-    ConsumableItemForm* item = event.item;
-    if (item && event.actor && event.actor == TESObjectREFR_pPlayerRefr) {
+    ConsumableItemForm* item = event.pItem;
+    if (item && event.pEquipper && event.pEquipper == TESObjectREFR_pPlayerRefr) {
         if (item->formType == 0x30) {
             TESForm* firstKeyword = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().objects[392];
             if (item->HasKeyword(firstKeyword, 0)) {
@@ -3921,22 +3921,22 @@ struct IKeywordFormBase  // src: PDB 1.10.155
 };
 
 // The book shown to the player; its keyword interface lives at 0x148.
-struct BookObject  // src: PDB 1.10.155
+struct TESObjectBOOK  // src: PDB 1.10.155
 {
     char reserved[0x148];
     IKeywordFormBase keywordFormBase;
 };
 
 // BooksRead event: the book the player read.
-struct BooksReadEvent  // src: PDB 1.10.155
+struct Event  // src: PDB 1.10.155
 {
-    BookObject* pBook;
+    TESObjectBOOK* pBook;
 };
 
 // src: PDB 1.10.155  `anonymous namespace'::BookReadToMiscStatHandler::ProcessEvent
-__int64 BookReadToMiscStatHandler_ProcessEvent(void* self, const BooksReadEvent* arEvt, void* source)
+__int64 BookReadToMiscStatHandler_ProcessEvent(void* self, const Event* arEvt, void* source)
 {
-    BookObject* book = arEvt->pBook;
+    TESObjectBOOK* book = arEvt->pBook;
     if (book != nullptr)
     {
         const void* keyword = (const void*)FeaturedItem_DO_pForm;
@@ -4012,19 +4012,19 @@ struct MiscStat;
 extern MiscStat TESTrackedEvents_strWeaponsDisarmed;
 void MiscStatManager_Increment(MiscStat* stat, bool increment);
 
-struct DisarmedEvent {
-    Actor* actor;
+struct Event {
+    Actor* pAttacker;
 };
 
 // Counts "disarmed" misc stat events for the player.  src: RTTI
 class DisarmedToMiscStatHandler {
 public:
-    uint32_t ProcessEvent(const DisarmedEvent* event);
+    uint32_t ProcessEvent(const Event* event);
 };
 
 // Bumps the misc stat when the player was the one disarmed; always continues.
-uint32_t DisarmedToMiscStatHandler::ProcessEvent(const DisarmedEvent* event) {
-    if (event->actor && event->actor == TESObjectREFR_pPlayerRefr) {
+uint32_t DisarmedToMiscStatHandler::ProcessEvent(const Event* event) {
+    if (event->pAttacker && event->pAttacker == TESObjectREFR_pPlayerRefr) {
         MiscStatManager_Increment(&TESTrackedEvents_strWeaponsDisarmed, true);
     }
     return 0;
@@ -4099,20 +4099,20 @@ extern MiscStat TESTrackedEvents_strHoursWaiting;
 
 void MiscStatManager_Increment(MiscStat* stat, bool increment);
 
-struct HoursPassedEvent
+struct Event
 {
-    bool sleeping;
+    bool bSleeping;
 };
 
 // Adds the passed hours to the sleeping or waiting statistic.
-struct HoursPassedHandler
+struct HoursPassedToMiscStatHandler
 {
-    int HoursPassedToMiscStatHandler_ProcessEvent(const HoursPassedEvent* event, void* source);
+    int HoursPassedToMiscStatHandler_ProcessEvent(const Event* event, void* source);
 };
 
-int HoursPassedHandler::HoursPassedToMiscStatHandler_ProcessEvent(const HoursPassedEvent* event, void* source)
+int HoursPassedToMiscStatHandler::HoursPassedToMiscStatHandler_ProcessEvent(const Event* event, void* source)
 {
-    if (event->sleeping)
+    if (event->bSleeping)
         MiscStatManager_Increment(&TESTrackedEvents_strHoursSlept, true);
     else
         MiscStatManager_Increment(&TESTrackedEvents_strHoursWaiting, true);
@@ -4157,11 +4157,11 @@ struct CombatSingleton {
     void* combatTarget;
 };
 
-struct DamageEvent {
-    uint32_t targetID;
-    uint32_t source;
-    int32_t before;
-    int32_t after;
+struct CountChangedEvent {
+    uint32_t uiInventoryOwnerID;
+    uint32_t uiItemID;
+    int32_t iNewCount;
+    int32_t iOldCount;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
@@ -4174,12 +4174,12 @@ void InventoryToMiscStatHandler_UpdateMaxGold(DamageSink* sink);
 void MiscStatManager_ModVal(void* counter, int32_t amount, bool notify);
 
 // Handles damage the player took from the current combat target: notifies and records the amount lost.
-uint32_t InventoryToMiscStatHandler_ProcessEvent(DamageSink* sink, const DamageEvent* event) {
-    void* source = BGSInventoryInterface_GetObjectA(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &event->source);
-    if (event->targetID == pPlayer_2->formID && source && source == BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->combatTarget) {
+uint32_t InventoryToMiscStatHandler_ProcessEvent(DamageSink* sink, const CountChangedEvent* event) {
+    void* source = BGSInventoryInterface_GetObjectA(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &event->uiItemID);
+    if (event->uiInventoryOwnerID == pPlayer_2->formID && source && source == BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->combatTarget) {
         InventoryToMiscStatHandler_UpdateMaxGold(sink);
-        if (event->before > event->after) {
-            MiscStatManager_ModVal(TESTrackedEvents_strCapsFound, event->before - event->after, true);
+        if (event->iNewCount > event->iOldCount) {
+            MiscStatManager_ModVal(TESTrackedEvents_strCapsFound, event->iNewCount - event->iOldCount, true);
         }
     }
     return 0;
@@ -4236,14 +4236,14 @@ struct BGSKeywordForm
 
 // ItemCrafted event data.
 // src: PDB 1.10.155
-struct ItemCraftedEvent
+struct Event
 {
     TESFurniture* pWorkbench;
     BGSConstructibleObject* pRecipe;
 };
 
 // src: PDB 1.10.155  `anonymous namespace'::ItemCraftedToMiscStatHandler::ProcessEvent
-__int64 ItemCraftedToMiscStatHandler_ProcessEvent(void* self, const ItemCraftedEvent* arEvt, void* source)
+__int64 ItemCraftedToMiscStatHandler_ProcessEvent(void* self, const Event* arEvt, void* source)
 {
     TESFurniture* pWorkbench = arEvt->pWorkbench;
     if (pWorkbench != nullptr)
@@ -4378,19 +4378,19 @@ struct Manager
 
 extern Manager TESTrackedEvents_strItemsStolen;
 
-struct IdEvent
+struct Event
 {
-	uint32_t id;  // 00
+	uint32_t uiNumStolen;  // 00
 };
 
-struct EventSink
+struct ItemsStolenToMiscStatHandler
 {
-	uint32_t ItemsStolenToMiscStatHandler_ProcessEvent(const IdEvent& a_event, void* a_source);
+	uint32_t ItemsStolenToMiscStatHandler_ProcessEvent(const Event& a_event, void* a_source);
 };
 
-uint32_t EventSink::ItemsStolenToMiscStatHandler_ProcessEvent(const IdEvent& a_event, void* a_source)
+uint32_t ItemsStolenToMiscStatHandler::ItemsStolenToMiscStatHandler_ProcessEvent(const Event& a_event, void* a_source)
 {
-	TESTrackedEvents_strItemsStolen.MiscStatManager_ModVal(a_event.id, true);
+	TESTrackedEvents_strItemsStolen.MiscStatManager_ModVal(a_event.uiNumStolen, true);
 	return 0;
 }
 }   // namespace ns_ItemsStolenToMiscStatHandler_ProcessEvent
@@ -4428,7 +4428,7 @@ int LevelIncreaseToMiscStatHandler_ProcessEvent()
 namespace ns_LocationDiscoveryMiscStatHandler_ProcessEvent {
 struct Object;
 struct Object2;
-struct Object3;
+struct Event;
 struct Object4;
 struct Object5;
 
@@ -4446,10 +4446,10 @@ struct Object2
     void* mc8; // +0xc8
 };
 
-struct Object3
+struct Event
 {
     uint8_t pad0[0x14];
-    unsigned char m14; // +0x14
+    unsigned char Discovered; // +0x14
 };
 
 struct Object4
@@ -4472,7 +4472,7 @@ extern void* WorldSpaceDLC03_DO_pForm;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 void* MiscStatManager_Increment(void*, unsigned char);
 
-int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Object3* apArg2)
+int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* apArg2)
 {
     Object* tmp;
     tmp = 0;
@@ -4492,7 +4492,7 @@ int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Object3* apArg2)
         value3 = value2->mc8;
     }
     Object4* value8 = (Object4*)tmp;
-    if (apArg2->m14 != 0)
+    if (apArg2->Discovered != 0)
     {
         void* value6 = tmp;
         if (value3 != 0 && value3 == WorldSpaceDLC03_DO_pForm)
@@ -4556,9 +4556,9 @@ EventResult MysteriousStrangerToMiscStatHandler_ProcessEvent(MysteriousStrangerT
 // @f4 0x140d69190
 namespace ns_ObjectiveStateToMiscStatHandler_ProcessEvent {
 // The subject the objective refers to.  src: reasoned name
-struct QuestSubject {
+struct BGSQuestObjective {
     char pad00[0x08];
-    void* form;     // +0x08
+    void* pOwnerQuest;     // +0x08
     char pad10[0x10];
     uint8_t flags;  // +0x20
 };
@@ -4570,26 +4570,26 @@ struct SubjectForm {
 };
 
 // One objective state change.  src: reasoned name
-struct ObjectiveEvent {
-    uint32_t state;     // +0x00
-    uint32_t newState;  // +0x04
-    QuestSubject* who;  // +0x08
+struct Event {
+    uint32_t ePrevState;     // +0x00
+    uint32_t eNewState;  // +0x04
+    BGSQuestObjective* pObj;  // +0x08
 };
 
 extern "C" char TESTrackedEvents_strMiscObjectivesCompleted[];
 void MiscStatManager_Increment(void* name, bool flag);
 
 // Reports an objective state change as a miscellaneous statistic event.  src: reasoned name
-int ObjectiveStateToMiscStatHandler_ProcessEvent(void* self, ObjectiveEvent* ev)
+int ObjectiveStateToMiscStatHandler_ProcessEvent(void* self, Event* ev)
 {
-    QuestSubject* who = ev->who;
+    BGSQuestObjective* who = ev->pObj;
     if ((who->flags & 2) > 0)
         return 0;
-    if (ev->state == ev->newState)
+    if (ev->ePrevState == ev->eNewState)
         return 0;
-    if (ev->newState != 3)
+    if (ev->eNewState != 3)
         return 0;
-    if (((SubjectForm*)who->form)->type != 6)
+    if (((SubjectForm*)who->pOwnerQuest)->type != 6)
         return 0;
 
     MiscStatManager_Increment(TESTrackedEvents_strMiscObjectivesCompleted, true);
@@ -4624,20 +4624,20 @@ private:
 
 // src: RTTI (QuestStatusToMiscStatHandler)
 
-struct QuestRecord {
+struct TESQuest {
     char pad[0xf7];
-    uint8_t status;
+    uint8_t data_ucQuestType;
 };
 
-struct HandlerArg {
-    uint32_t flags;
+struct Event {
+    uint32_t eStatus;
     char pad04[4];
-    QuestRecord* record;
+    TESQuest* pQuest;
 };
 
 class QuestStatusToMiscStatHandler {
 public:
-    int ProcessEvent(HandlerArg* arg);
+    int ProcessEvent(Event* arg);
 };
 
 extern "C" {
@@ -4656,12 +4656,12 @@ extern BSFixedString TESTrackedEvents_strRRQuestsCompleted;
 extern BSFixedString TESTrackedEvents_strDLC01QuestsCompleted;
 }
 
-int QuestStatusToMiscStatHandler::ProcessEvent(HandlerArg* arg)
+int QuestStatusToMiscStatHandler::ProcessEvent(Event* arg)
 {
     BSFixedString name;
     BSFixedString_ctor(&name);
 
-    switch (arg->record->status) {
+    switch (arg->pQuest->data_ucQuestType) {
     case 2:
         BSFixedString_operator_assign(&name, TESTrackedEvents_strBoSQuestsCompleted);
         break;
@@ -4685,7 +4685,7 @@ int QuestStatusToMiscStatHandler::ProcessEvent(HandlerArg* arg)
         break;
     }
 
-    if (arg->record->status != 6 && arg->flags == 0) {
+    if (arg->pQuest->data_ucQuestType != 6 && arg->eStatus == 0) {
         if (BSFixedString_QLength(&name))
             MiscStatManager_Increment(&name, true);
         MiscStatManager_Increment(&TESTrackedEvents_strQuestsCompleted, true);

@@ -53,16 +53,16 @@ void* getVtablehkxSparselyAnimatedInt()
 
 // @f4 0x141ab8830
 namespace ns_hkxSparselyAnimatedInt_ctor {
-struct Object;
+struct hkxSparselyAnimatedInt;
 
-struct Object
+struct hkxSparselyAnimatedInt
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkxSparselyAnimatedInt_vftable[];
 
-Object* hkxSparselyAnimatedInt_ctor(Object* apArg1)
+hkxSparselyAnimatedInt* hkxSparselyAnimatedInt_ctor(hkxSparselyAnimatedInt* apArg1)
 {
     apArg1->m0 = hkxSparselyAnimatedInt_vftable;
     return apArg1;

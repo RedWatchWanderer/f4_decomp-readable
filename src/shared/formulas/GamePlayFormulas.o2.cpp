@@ -117,14 +117,14 @@ struct ActorValueCatalog
     ActorValue* entries[72];
 };
 
-struct ValueOwner;
+struct ActorValueOwner;
 struct ValueOwnerDispatch
 {
-    void (*destroy)(ValueOwner*);
-    float (*readValue)(ValueOwner*, const ActorValue*);
+    void (*destroy)(ActorValueOwner*);
+    float (*readValue)(ActorValueOwner*, const ActorValue*);
 };
 
-struct ValueOwner
+struct ActorValueOwner
 {
     const ValueOwnerDispatch* dispatch;
 };
@@ -134,7 +134,7 @@ extern float fMoveWeightMin_uValue_str;
 extern float fMoveEncumEffect_uValue_str;
 ActorValueCatalog* BSTSingletonImplicit_ActorValue_QInstance();
 
-float GamePlayFormulas_GetMovementSpeedBase(ValueOwner* owner, float baseAmount, float rating)
+float GamePlayFormulas_GetMovementSpeedBase(ActorValueOwner* owner, float baseAmount, float rating)
 {
     const float maximum = fMoveWeightMax_uValue_str;
     const float clampedRating = rating > maximum ? maximum : rating;
@@ -462,16 +462,16 @@ extern float fActorSwimBreathTime_uValue_str;
 
 void BGSEntryPoint_HandleEntryPoint(void* unused, void* object, float* outValue);
 
-struct FormWithType {
+struct TESObjectREFR {
     uint8_t unk00[0x1a];
-    uint8_t typeCode;
+    uint8_t cFormType;
 };
 
-float GamePlayFormulas_SwimBreathTime(FormWithType* form)
+float GamePlayFormulas_SwimBreathTime(TESObjectREFR* form)
 {
     float value;
-    FormWithType* target = 0;
-    if (form->typeCode == 0x41)
+    TESObjectREFR* target = 0;
+    if (form->cFormType == 0x41)
         target = form;
     value = fActorSwimBreathTime_uValue_str;
 

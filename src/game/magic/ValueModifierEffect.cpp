@@ -164,9 +164,9 @@ void AbsorbEffect::ValueModifierEffect_ClearTargetImpl()
 
 // @f4 0x140c8aa70
 namespace ns_ValueModifierEffect_CheckTarget {
-struct Holder
+struct CheckTargetArgs
 {
-    void* unknown000;
+    void* pTarget;
 };
 
 struct Target
@@ -368,9 +368,9 @@ struct Target
 
 extern void* MagicTarget_GetTargetAsActor(void* pointer);
 
-bool ValueModifierEffect_CheckTarget(Holder* holder)
+bool ValueModifierEffect_CheckTarget(CheckTargetArgs* holder)
 {
-    void* pointer = holder->unknown000;
+    void* pointer = holder->pTarget;
     if (pointer != 0)
     {
         Target* target = (Target*)MagicTarget_GetTargetAsActor(pointer);
@@ -525,30 +525,30 @@ bool ValueModifierEffect_IsCausingRadDamage(ValueModifierEffect* self)
 
 // @f4 0x140c8ab70
 namespace ns_ValueModifierEffect_OnAdd {
-struct Object;
+struct ValueModifierEffect;
 
-struct Object
+struct ValueModifierEffect
 {
 	char pad00[0x80];
-	float f80;
+	float fMagnitude;
 	char pad84[0x14];
-	unsigned __int64 u98;
+	unsigned __int64 pWhichActorValue;
 };
 
 unsigned __int64 ActiveEffect_QEffectSetting();
 unsigned char EffectSetting_ShouldNegateMagnitude(unsigned __int64, unsigned __int64);
-float ActiveEffect_GetMagnitude(Object*);
-void ActiveEffect_OnAdd(Object*, unsigned __int64);
+float ActiveEffect_GetMagnitude(ValueModifierEffect*);
+void ActiveEffect_OnAdd(ValueModifierEffect*, unsigned __int64);
 
-void ValueModifierEffect_OnAdd(Object* apThis, unsigned __int64 auiArg1)
+void ValueModifierEffect_OnAdd(ValueModifierEffect* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 u982 = apThis->u98;
+	unsigned __int64 u982 = apThis->pWhichActorValue;
 	unsigned __int64 effectSetting = ActiveEffect_QEffectSetting();
 	unsigned char shouldNegateMagnitude = EffectSetting_ShouldNegateMagnitude(effectSetting, u982);
 	if ((unsigned char)shouldNegateMagnitude)
 	{
 	float magnitude = ActiveEffect_GetMagnitude(apThis);
-	apThis->f80 = -magnitude;
+	apThis->fMagnitude = -magnitude;
 	}
 	ActiveEffect_OnAdd(apThis, auiArg1);
 }
@@ -556,24 +556,24 @@ void ValueModifierEffect_OnAdd(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x140c8abe0
 namespace ns_ValueModifierEffect_IsZeroDurationException {
-struct Target;
+struct MagicItem;
 
 // src: reasoned (vtable slots 103 and 105 of the target)
 struct TargetVtbl {
     void* slots0[103];                         // src: reasoned
-    int (*GetSlot103)(const Target*);  // src: reasoned
+    int (*GetSlot103)(const MagicItem*);  // src: reasoned
     void* slot104;                             // src: reasoned
-    int (*GetSlot105)(const Target*);  // src: reasoned
+    int (*GetSlot105)(const MagicItem*);  // src: reasoned
 };
 
-struct Target {
+struct MagicItem {
     TargetVtbl* vtbl;  // src: reasoned
 };
 
 // src: PC_PDB_2019 0x140c8abe0 (ValueModifierEffect, fields read only)
-struct Effect {
+struct ValueModifierEffect {
     uint8_t pad00[0x48];        // src: reasoned
-    Target* pTarget;  // src: reasoned
+    MagicItem* pTarget;  // src: reasoned
     uint8_t pad50[0x34];        // src: reasoned
     uint32_t uiFlags;           // src: reasoned
     bool GetFlag8() const { return (uiFlags >> 8) & 1; }  // src: reasoned
@@ -581,7 +581,7 @@ struct Effect {
 };
 
 // src: PC_PDB_2019 0x140c8abe0 (ValueModifierEffect::IsZeroDurationException)
-bool Effect::ValueModifierEffect_IsZeroDurationException() const {
+bool ValueModifierEffect::ValueModifierEffect_IsZeroDurationException() const {
     bool result = false;
     if (GetFlag8()) {
         result = true;
@@ -620,7 +620,7 @@ uint32_t MagicTarget_GetTargetAsActor(ValueModifierEffect_GetTarget_Object* obje
 #endif
 
 // Reasoned: MagicTarget_GetTargetAsActor of the object at 0x58, or 0.
-struct ValueModifierEffect_GetTarget_Owner
+struct ValueModifierEffect
 {
 #ifdef __clang__
     void* ValueModifierEffect_GetTarget() const
@@ -630,16 +630,16 @@ struct ValueModifierEffect_GetTarget_Owner
 #endif
 
     uint8_t               unk00[0x58];
-    ValueModifierEffect_GetTarget_Object* object; // 0x58
+    ValueModifierEffect_GetTarget_Object* pTarget; // 0x58
 };
 
 #ifdef __clang__
-void* ValueModifierEffect_GetTarget_Owner::ValueModifierEffect_GetTarget() const
+void* ValueModifierEffect::ValueModifierEffect_GetTarget() const
 #else
-uint32_t ValueModifierEffect_GetTarget_Owner::ValueModifierEffect_GetTarget() const
+uint32_t ValueModifierEffect::ValueModifierEffect_GetTarget() const
 #endif
 {
-    return object ? MagicTarget_GetTargetAsActor(object) : 0;
+    return pTarget ? MagicTarget_GetTargetAsActor(pTarget) : 0;
 }
 }   // namespace ns_ValueModifierEffect_GetTarget
 
@@ -813,17 +813,17 @@ namespace ns_ValueModifierEffect_ModifyOnUpdate {
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" float ActiveEffect_GetMagnitude(void* self);
 
-struct Cls {
+struct ValueModifierEffect {
     void* vtable;
     uint8_t unk08[0x50];
-    void* unk58;
+    void* pTarget;
 };
 
-extern "C" void ValueModifierEffect_ModifyOnUpdate(Cls* self, float scale)
+extern "C" void ValueModifierEffect_ModifyOnUpdate(ValueModifierEffect* self, float scale)
 {
     void* rsi;
-    if (self->unk58 != nullptr) {
-        rsi = MagicTarget_GetTargetAsActor(self->unk58);
+    if (self->pTarget != nullptr) {
+        rsi = MagicTarget_GetTargetAsActor(self->pTarget);
     } else {
         rsi = nullptr;
     }

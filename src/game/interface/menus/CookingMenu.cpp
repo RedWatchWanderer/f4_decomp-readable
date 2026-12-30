@@ -180,13 +180,13 @@ struct CraftingEntry {
     void* item;
 };
 
-struct CraftingSelection {
+struct Stack {
     char base[0x18];
-    void* context;
-    unsigned int status;
+    void* spExtra;
+    unsigned int uiCount;
 };
 
-class CookingMenuView {
+class CookingMenu {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -216,29 +216,29 @@ public:
     virtual CraftingEntry* CurrentEntry();
 
     char viewData[0x450];
-    void* inventory;
+    void* spExtraDataList;
     char reserved[0xe8];
-    void* selectedItem;
-    CraftingSelection* selection;
+    void* ModdedInventoryItem_pObject;
+    Stack* ModdedInventoryItem_spStackData;
     char extra[0x2d1];
-    bool showSelectedItem;
+    bool bSelectedValidRecipe;
 };
 
 extern void BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(void**, void* inventory);
 
-void CookingMenu_CreateModdedInventoryItem(CookingMenuView* menu)
+void CookingMenu_CreateModdedInventoryItem(CookingMenu* menu)
 {
     CraftingEntry* entry = 0;
-    if (menu->showSelectedItem)
+    if (menu->bSelectedValidRecipe)
         entry = menu->CurrentEntry();
     void* item = entry ? entry->item : 0;
-    void* inventory = menu->inventory;
-    menu->selectedItem = item;
-    CraftingSelection* selection = menu->selection;
+    void* inventory = menu->spExtraDataList;
+    menu->ModdedInventoryItem_pObject = item;
+    Stack* selection = menu->ModdedInventoryItem_spStackData;
     if (selection)
-        selection->status = 1;
-    if (menu->selection)
-        BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(&menu->selection->context, inventory);
+        selection->uiCount = 1;
+    if (menu->ModdedInventoryItem_spStackData)
+        BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(&menu->ModdedInventoryItem_spStackData->spExtra, inventory);
 }
 }   // namespace ns_CookingMenu_CreateModdedInventoryItem
 
@@ -269,17 +269,17 @@ void CookingMenu_GetMenuName(Arg* arg)
 // @f4 0x140b11290
 namespace ns_CookingMenu_RevertToInventoryItem {
 // src: reasoned layout from this function: the menu's recipe list (a counter at +0x20, a selection at +0x18)
-struct CookingRecipeList {
+struct Stack {
     uint8_t unk00[0x18];
     uint8_t selection[8];  // 18
-    uint32_t count;        // 20
+    uint32_t uiCount;        // 20
 };
 
 void BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(void* selection, void* entry);  // selects the entry
 void Inventory3DManager_UnloadInventoryItem(void* list);                    // clears the menu's item list
 
 // src: RTTI (.?AVCookingMenu@@, a GameMenuBase); fields from this function, slot 46 used here
-class CookingMenuView {
+class CookingMenu {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -331,29 +331,29 @@ public:
 
     uint8_t unk008[0x110 - 0x8];
     uint8_t itemList[0x348];       // 110
-    void* unk458;                  // 458
+    void* spExtraDataList;                  // 458
     uint8_t unk460[0x548 - 0x460];
-    void* unk548;                  // 548
-    CookingRecipeList* recipes;    // 550
+    void* ModdedInventoryItem_pObject;                  // 548
+    Stack* ModdedInventoryItem_spStackData;    // 550
     uint8_t unk558[0x829 - 0x558];
-    bool unk829;                   // 829
+    bool bSelectedValidRecipe;                   // 829
 };
 
-void ExamineMenu_UpdateRequiredPartsList(CookingMenuView* menu);  // rebuilds the menu's display
+void ExamineMenu_UpdateRequiredPartsList(CookingMenu* menu);  // rebuilds the menu's display
 
 // src: RTTI (slot 43 of CookingMenu's vtable); the function's name is not known. Resets the menu's selection state,
 // re-selects the remembered entry, clears and rebuilds the lists, then runs slot 46.
-void CookingMenu_RevertToInventoryItem(CookingMenuView* menu)
+void CookingMenu_RevertToInventoryItem(CookingMenu* menu)
 {
-    void* entry = menu->unk458;
-    menu->unk548 = 0;
-    if (menu->recipes) {
-        menu->recipes->count = 0;
+    void* entry = menu->spExtraDataList;
+    menu->ModdedInventoryItem_pObject = 0;
+    if (menu->ModdedInventoryItem_spStackData) {
+        menu->ModdedInventoryItem_spStackData->uiCount = 0;
     }
-    if (menu->recipes) {
-        BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(menu->recipes->selection, entry);
+    if (menu->ModdedInventoryItem_spStackData) {
+        BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(menu->ModdedInventoryItem_spStackData->selection, entry);
     }
-    menu->unk829 = false;
+    menu->bSelectedValidRecipe = false;
     Inventory3DManager_UnloadInventoryItem(menu->itemList);
     ExamineMenu_UpdateRequiredPartsList(menu);
     menu->Slot46(0);
@@ -1647,14 +1647,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int CookingMenu_lambda_2dae0f16_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_2dae0f16(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_2dae0f16(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && CookingMenu_lambda_2dae0f16_operator_call(context, item) == 0) {
@@ -1698,14 +1698,14 @@ struct KeywordEntry {
 struct KeywordArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
 // The object the enumeration feeds.  src: reasoned name
-struct CookingTarget {
+struct CookingMenu {
     char reserved[0x440];
-    KeywordArray keywordArray;
+    KeywordArray SlotObjects;
 };
 
 // The enumeration callback and its captured target.  src: PC_PDB_2019 0x140b13720
 struct lambda_c5bc5cb9f6b409596c335538c40e21a3 {
-    CookingTarget** target;
+    CookingMenu** target;
 };
 
 // src: PC_PDB_2019 0x140b13720
@@ -1714,7 +1714,7 @@ void BGSTypedKeywordValueArray9::ForEachKeyword(const lambda_c5bc5cb9f6b409596c3
     for (uint32_t i = 0; i < self->uiSize; ++i) {
         BGSKeyword* keyword = BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(9), self->pArray[i]);
 
-        KeywordArray* array = &(*aFunc.target)->keywordArray;
+        KeywordArray* array = &(*aFunc.target)->SlotObjects;
         void* baseVtable = BSTArrayBase_IAllocatorFunctor_vftable;
         uint32_t count = array->size;
         uint32_t found = static_cast<uint32_t>(-1);
@@ -1864,7 +1864,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1879,7 +1879,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -1888,7 +1888,7 @@ struct Node {
 int CookingMenu_lambda_d922b752_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_d922b752(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_d922b752(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -1899,7 +1899,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_d922b752(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_d922b752(child, visitor);
             }
         }
@@ -2352,12 +2352,12 @@ struct Base {
     virtual void a5();
     virtual void target();
 };
-struct Obj {
+struct ExamineMenu {
     char m_pad_0[0x100];
     Base m_base;
 };
 
-void ExamineMenu_HandleEvent(Obj* self) { self->m_base.target(); }
+void ExamineMenu_HandleEvent(ExamineMenu* self) { self->m_base.target(); }
 }   // namespace ns_ExamineMenu_HandleEvent_MouseMoveEvent
 
 // @f4 0x140b144d0
@@ -2371,12 +2371,12 @@ struct Base {
     virtual void a5();
     virtual void target();
 };
-struct Obj {
+struct WorkbenchMenuBase {
     char m_pad_0[0x100];
     Base m_base;
 };
 
-void WorkbenchMenuBase_HandleEvent_MouseMoveEvent(Obj* self) { self->m_base.target(); }
+void WorkbenchMenuBase_HandleEvent_MouseMoveEvent(WorkbenchMenuBase* self) { self->m_base.target(); }
 }   // namespace ns_WorkbenchMenuBase_HandleEvent_MouseMoveEvent
 
 // @f4 0x140b144e0
@@ -2546,12 +2546,12 @@ bool ExamineMenu_QIgnoreRank(const CookingMenu*)
 
 // @f4 0x140b14830
 namespace ns_WorkbenchMenuBase_QWorkbenchRef {
-struct Obj {
+struct WorkbenchMenuBase {
     char m_pad_0x0[0x2f8];
-    void* m_value;
+    void* spWorkbenchRef;
 };
 
-void* WorkbenchMenuBase_QWorkbenchRef(Obj* self) { return self->m_value; }
+void* WorkbenchMenuBase_QWorkbenchRef(WorkbenchMenuBase* self) { return self->spWorkbenchRef; }
 }   // namespace ns_WorkbenchMenuBase_QWorkbenchRef
 
 // @f4 0x140b14840

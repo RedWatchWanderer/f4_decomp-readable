@@ -84,7 +84,7 @@ struct hknpSolverStepInfo;
 struct hknpSolverStep;
 struct hknpIdxRange;
 class hknpSimulationThreadContext;
-class hknpContactSolver : public hkReferencedObject {
+class hknpConstraintSolver : public hkReferencedObject {
 public:
   virtual hknpCsJacRange *allocateTemps(hknpCsJacRange *, hknpCsUint8Writer **);
   virtual const hknpCsJacRange *
@@ -105,7 +105,7 @@ public:
 };
 struct hknpModifierManager {
   char m_modifiers[1384];
-  hknpContactSolver *m_constraintSolvers[8];
+  hknpConstraintSolver *m_constraintSolvers[8];
 };
 class hknpSimulationThreadContext {
 public:
@@ -281,7 +281,7 @@ void hknpConvexCompositeCollisionDetector::reuseConvexWithComposite(
       cache->m_angularTim = remaining;
       cdBodyB->m_shapeKey = dst->m_shapeKey;
       cdBodyB->m_material = &tl.m_materials[dst->m_shapeBmaterialId];
-      hknpContactSolver *solver = tl.m_modifierManager->m_constraintSolvers[0];
+      hknpConstraintSolver *solver = tl.m_modifierManager->m_constraintSolvers[0];
       solver->initInjector(jacInjector, cdBodyA.m_motion, cdBodyA.m_body,
                            cdBodyB->m_motion, cdBodyB->m_body);
       hknpStreamContactSolver_reuseJacobian(&tl, *sharedData.m_solverInfo, block + offset, dst, cdBodyA,
@@ -865,7 +865,7 @@ struct hknpShapeCollector
 };
 
 #pragma pack(push, 1)
-struct hkcdGskCache
+struct Cache
 {
     union
     {
@@ -908,18 +908,18 @@ struct hknpCollisionCache
     hkUint16 m_qualityFlagsOrTriggerFlags;
 };
 
-struct hknpPackedUnitVector8
+struct hkPackedUnitVector8
 {
     hkUint32 m_packed;
 };
 
 struct hknpGskCollisionCache : hknpCollisionCache
 {
-    hkcdGskCache m_gskCache;
+    Cache m_gskCache;
     hkUint8 m_propertyKeysUsed;
     hknpMaterialId m_shapeBmaterialId;
     hkUint32 m_propertyOffsets;
-    hknpPackedUnitVector8 m_separatingNormal;
+    hkPackedUnitVector8 m_separatingNormal;
 
     // src: PC_PDB_2019 0x141787060
     __forceinline void setQuality(const hknpSolverInfo& solverInfo,

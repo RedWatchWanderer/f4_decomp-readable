@@ -84,9 +84,9 @@ void cleanupLoadedObjecthknpBodyCinfo(Object* apArg1)
 
 // @f4 0x141a6a640
 namespace ns_hknpBodyCinfo_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpBodyCinfo;
 
-struct Object
+struct hknpBodyCinfo
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -94,7 +94,7 @@ struct Object
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hknpBodyCinfo_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hknpBodyCinfo_ctor_hkFinishLoadedObjectFlag(hknpBodyCinfo* apArg1)
 {
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m20);
     return apArg1;

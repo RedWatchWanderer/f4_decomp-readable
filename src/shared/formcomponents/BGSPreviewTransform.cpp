@@ -82,22 +82,22 @@ void BGSPreviewTransform_InitComponent(uint64_t self, uint64_t apForm)
 
 // @f4 0x140054ae0
 namespace ns_BGSPreviewTransform_CopyComponent_TESForm {
-struct FormComponent {
+struct BaseFormComponent {
     virtual void Initialize();
     virtual uint32_t GetComponentType() const;
 };
 
-struct PreviewTransform : FormComponent {
-    void* transform;
-    void BGSPreviewTransform_CopyComponent_TESForm(const FormComponent* source);
+struct BGSPreviewTransform : BaseFormComponent {
+    void* pTransform;
+    void BGSPreviewTransform_CopyComponent_TESForm(const BaseFormComponent* source);
 };
 
-void PreviewTransform::BGSPreviewTransform_CopyComponent_TESForm(const FormComponent* source)
+void BGSPreviewTransform::BGSPreviewTransform_CopyComponent_TESForm(const BaseFormComponent* source)
 {
     if (source) {
         const uint32_t sourceType = source->GetComponentType();
         if (sourceType == GetComponentType())
-            transform = static_cast<const PreviewTransform*>(source)->transform;
+            pTransform = static_cast<const BGSPreviewTransform*>(source)->pTransform;
     }
 }
 }   // namespace ns_BGSPreviewTransform_CopyComponent_TESForm
@@ -107,9 +107,9 @@ namespace ns_BGSPreviewTransform_GetPreviewTransform {
 extern "C" extern void* DefaultPreviewTransform_pForm;
 
 struct VT { char pad[0x228]; void* (*fn)(void* self); };
-struct Obj { VT* vt; };
+struct TESForm { VT* vt; };
 
-void* BGSPreviewTransform_GetPreviewTransform(Obj* self)
+void* BGSPreviewTransform_GetPreviewTransform(TESForm* self)
 {
     if (self) {
         void* r = self->vt->fn(self);
@@ -131,7 +131,7 @@ struct EventSource;
 
 typedef EventSource* (*GetEventSource)(void* owner);
 
-struct EventOwner
+struct TESForm
 {
     const GetEventSource* vtable;
 };
@@ -146,7 +146,7 @@ extern Listener* DefaultPreviewTransform_pForm;
 
 void BGSTransform_ApplyTo3D(Listener* listener, Event* event);
 
-void BGSPreviewTransform_ApplyPreviewTransform(EventOwner* owner, Event* event)
+void BGSPreviewTransform_ApplyPreviewTransform(TESForm* owner, Event* event)
 {
     if (owner && event)
     {
@@ -263,16 +263,16 @@ unsigned int BGSPreviewTransform_GetFormComponentType(const BGSPreviewTransform*
 
 // @f4 0x140054d20
 namespace ns_BGSPreviewTransform_QTransform {
-struct Object
+struct BGSPreviewTransform
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pTransform; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
-uint64_t BGSPreviewTransform_QTransform(const Object* object)
+uint64_t BGSPreviewTransform_QTransform(const BGSPreviewTransform* object)
 {
-    return object->value;
+    return object->pTransform;
 }
 }   // namespace ns_BGSPreviewTransform_QTransform
 

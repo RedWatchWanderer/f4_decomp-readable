@@ -236,11 +236,11 @@ public:
 };
 
 // A square grid of lists.
-class Grid
+class BSNavmeshGrid
 {
 public:
     void BSNavmeshGrid_Clear();                               // releases the cells
-    void BSNavmeshGrid_CopyTo(Grid* target) const;
+    void BSNavmeshGrid_CopyTo(BSNavmeshGrid* target) const;
 
     struct Settings
     {
@@ -254,7 +254,7 @@ public:
 };
 
 // Copies this grid, settings and every cell list, into target.
-void Grid::BSNavmeshGrid_CopyTo(Grid* target) const
+void BSNavmeshGrid::BSNavmeshGrid_CopyTo(BSNavmeshGrid* target) const
 {
     target->BSNavmeshGrid_Clear();
     target->settings = settings;

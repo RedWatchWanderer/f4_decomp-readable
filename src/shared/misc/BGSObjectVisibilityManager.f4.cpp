@@ -5,30 +5,30 @@
 
 // @f4 0x1401b9bc0
 namespace ns_BSTScatterTableKernel_SetAt_BGSObjectVisibilityManager_ObjectVisibilityData_NoOpPreviousValueFunctor {
-struct Val24 {
+struct ObjectVisibilityData {
     uint32_t v0, v1, v2, v3, v4, v5;
-    __forceinline Val24(const Val24& o)
+    __forceinline ObjectVisibilityData(const ObjectVisibilityData& o)
         : v0(o.v0), v1(o.v1), v2(o.v2), v3(o.v3), v4(o.v4), v5(o.v5) {}
 };
 
 struct Pair {
     uint32_t first;
-    Val24 second;
-    __forceinline Pair(uint32_t k, const Val24& v) : first(k), second(v) {}
+    ObjectVisibilityData second;
+    __forceinline Pair(uint32_t k, const ObjectVisibilityData& v) : first(k), second(v) {}
 };
 
 struct ScatterEntry {
     Pair value;
     uint32_t pad1c;
     ScatterEntry* next;
-    __forceinline ScatterEntry(uint32_t k, const Val24& v, ScatterEntry* n)
+    __forceinline ScatterEntry(uint32_t k, const ObjectVisibilityData& v, ScatterEntry* n)
         : value(k, v), next(n) {}
 };
 
 extern "C" {
     ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSObjectVisibilityManager(void* table, ScatterEntry* entries);
     void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-    void BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(ScatterEntry* dst, ScatterEntry* next, const uint32_t* key, const Val24* val);
+    void BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(ScatterEntry* dst, ScatterEntry* next, const uint32_t* key, const ObjectVisibilityData* val);
 }
 
 struct ScatterTable {
@@ -40,10 +40,10 @@ struct ScatterTable {
 
     // Inserts or updates a uint32-keyed 24-byte value entry in the scatter table.
     // src: PC_PDB_2019 0x1401b9bc0
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t& key, const Val24& val, void* functor);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t& key, const ObjectVisibilityData& val, void* functor);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t& key, const Val24& val, void* functor) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t& key, const ObjectVisibilityData& val, void* functor) {
     (void)functor;
     bool inserted = false;
     if (entries) {

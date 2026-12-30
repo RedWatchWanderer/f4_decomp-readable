@@ -2249,15 +2249,15 @@ extern BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>* BSTSingletonSDM
 extern BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent> BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent;
 extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
-struct LocalEvent
+struct ExperienceMeterDisplayEvent
 {
-	uint32_t a;
+	uint32_t OptionalValue_AlignedBuffer__Val;
 	uint32_t b;
 	uint32_t c;
-	bool d;
+	bool OptionalValue_hasValue;
 };
 
-void BSTEventSource_ExperienceMeterDisplayEvent_Notify(void* sinks, LocalEvent* ev);
+void BSTEventSource_ExperienceMeterDisplayEvent_Notify(void* sinks, ExperienceMeterDisplayEvent* ev);
 
 struct Meter
 {
@@ -2286,15 +2286,15 @@ void Meter::BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent()
 {
 	BSAutoLock guard(&lock);
 	if (active) {
-		LocalEvent ev;
-		ev.a = a;
+		ExperienceMeterDisplayEvent ev;
+		ev.OptionalValue_AlignedBuffer__Val = a;
 		ev.b = b;
 		ev.c = c;
-		ev.d = true;
+		ev.OptionalValue_hasValue = true;
 		BSTEventSource_ExperienceMeterDisplayEvent_Notify(GetSource()->sinks, &ev);
 	} else {
-		LocalEvent ev;
-		ev.d = false;
+		ExperienceMeterDisplayEvent ev;
+		ev.OptionalValue_hasValue = false;
 		BSTEventSource_ExperienceMeterDisplayEvent_Notify(GetSource()->sinks, &ev);
 	}
 }

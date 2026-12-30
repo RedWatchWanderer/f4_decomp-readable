@@ -137,21 +137,21 @@ struct ShapeBase : Resource {
 };
 
 // A shape character with a cached mesh provider.
-struct LocalShape : ShapeBase {
-    void* pMesh;
-    ~LocalShape()
+struct SwfShapeCharacterDef : ShapeBase {
+    void* pShape;
+    ~SwfShapeCharacterDef()
     {
-        if (pMesh)
-            Scaleform_RefCountImpl_Release(pMesh);
+        if (pShape)
+            Scaleform_RefCountImpl_Release(pShape);
     }
 
     void* Scaleform_GFx_SwfShapeCharacterDef_scalar_deleting_dtor(unsigned int auiFlags);
 };
 
 // Destroys the shape character and frees it when asked.
-void* LocalShape::Scaleform_GFx_SwfShapeCharacterDef_scalar_deleting_dtor(unsigned int auiFlags)
+void* SwfShapeCharacterDef::Scaleform_GFx_SwfShapeCharacterDef_scalar_deleting_dtor(unsigned int auiFlags)
 {
-    this->~LocalShape();
+    this->~SwfShapeCharacterDef();
     if (auiFlags & 1)
         Scaleform_Memory_pGlobalHeap->Free(this);
     return this;

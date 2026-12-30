@@ -9,10 +9,10 @@ struct ArrayPart
     BSTArrayBase base;
 };
 
-struct LocalArray
+struct SyncedSeekInfo
 {
-    uint32_t unk00;
-    ArrayPart part;
+    uint32_t uiRefCount;
+    ArrayPart WaitingSoundsA;
 };
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -20,10 +20,10 @@ void* BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
                    uint32_t capacity, uint32_t elementSize);
 
-LocalArray* SyncedSeekInfo_ctor(LocalArray* object, uint32_t capacity)
+SyncedSeekInfo* SyncedSeekInfo_ctor(SyncedSeekInfo* object, uint32_t capacity)
 {
-    object->unk00 = 0;
-    ArrayPart* part = &object->part;
+    object->uiRefCount = 0;
+    ArrayPart* part = &object->WaitingSoundsA;
     BSTArrayHeapAllocator_ctor(&part->storage);
     BSTArrayBase_ctor(&part->base);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(&part->storage);

@@ -461,28 +461,28 @@ namespace hkbInternal {
 struct lua_State;
 }
 
-struct Vec4 {
+struct hkVector4f {
     __m128 m_quad;
-    Vec4& operator=(const Vec4& other)
+    hkVector4f& operator=(const hkVector4f& other)
     {
         m_quad = other.m_quad;
         return *this;
     }
 };
 
-struct Quat {
-    Vec4 m_vec;
-    Quat& operator=(const Quat& other)
+struct hkQuaternionf {
+    hkVector4f m_vec;
+    hkQuaternionf& operator=(const hkQuaternionf& other)
     {
         m_vec = other.m_vec;
         return *this;
     }
 };
 
-struct Transform {
-    Vec4 m_translation;
-    Quat m_rotation;
-    Vec4 m_scale;
+struct hkQsTransformf {
+    hkVector4f m_translation;
+    hkQuaternionf m_rotation;
+    hkVector4f m_scale;
 };
 
 struct hkbDockingDriver;
@@ -501,16 +501,16 @@ struct __declspec(align(16)) hkbCharacter {
 struct hkbDockingTarget : hkReferencedObject {
 };
 
-struct hkBoolValue {
+struct hkBool {
     char m_bool;
 };
 
 struct hkbLineDockingTarget : hkbDockingTarget {
-    hkBoolValue m_active;
-    hkBoolValue m_constrainRotation;
+    hkBool m_active;
+    hkBool m_constrainRotation;
     float m_lineParam;
-    Transform m_endPointA;
-    Transform m_endPointB;
+    hkQsTransformf m_endPointA;
+    hkQsTransformf m_endPointB;
 
     hkbLineDockingTarget();
 };
@@ -522,8 +522,8 @@ struct hkbDockingDriver {
 
 extern const char str_Cannot_set_the_docking_target_of_a_chara[];
 
-extern Vec4* hkbLuaBase_hkVector4_check(hkbInternal::lua_State* L, int index);
-extern Quat* hkbLuaBase_hkQuaternion_check(hkbInternal::lua_State* L, int index);
+extern hkVector4f* hkbLuaBase_hkVector4_check(hkbInternal::lua_State* L, int index);
+extern hkQuaternionf* hkbLuaBase_hkQuaternion_check(hkbInternal::lua_State* L, int index);
 extern int hkbInternal_lua_gettop(hkbInternal::lua_State* L);
 extern const void* hkbLuaBase_getOptions(hkbInternal::lua_State* L);
 extern const void* hkbLuaBase_accessContext(hkbInternal::lua_State* L, const void* options);
@@ -532,8 +532,8 @@ extern int hkbLuaBase_hklua_error(hkbInternal::lua_State* L, bool condition, con
 
 int hkbLuaBase_hklua_hkbAssignLineDockingTarget(hkbInternal::lua_State* L)
 {
-    Vec4* pointA = hkbLuaBase_hkVector4_check(L, 1);
-    Vec4* pointB = hkbLuaBase_hkVector4_check(L, 2);
+    hkVector4f* pointA = hkbLuaBase_hkVector4_check(L, 1);
+    hkVector4f* pointB = hkbLuaBase_hkVector4_check(L, 2);
 
     hkbLineDockingTarget* target = new hkbLineDockingTarget;
     target->m_endPointA.m_translation = *pointA;
@@ -542,7 +542,7 @@ int hkbLuaBase_hklua_hkbAssignLineDockingTarget(hkbInternal::lua_State* L)
 
     if (hkbInternal_lua_gettop(L) == 3)
     {
-        Quat* rotation = hkbLuaBase_hkQuaternion_check(L, 3);
+        hkQuaternionf* rotation = hkbLuaBase_hkQuaternion_check(L, 3);
         target->m_endPointA.m_rotation = *rotation;
         target->m_endPointB.m_rotation = *rotation;
         target->m_constrainRotation.m_bool = 1;

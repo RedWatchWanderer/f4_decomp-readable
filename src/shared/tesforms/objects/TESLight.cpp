@@ -99,9 +99,9 @@ extern void* TESObjectLIGH_vftable_BaseFormComponent[];
 extern void* TESObjectLIGH_vftable_IKeywordFormBase[];
 extern void* BGSOpenCloseForm_vftable[];
 extern void* BaseFormComponent_vftable[];
-struct Object{Base p0;Model p68;Texture pa8;Message pb8;Weight pd0;Value pe0;Destructible pf0;Equip p100;Property p110;OpenClose p120;Keyword p128;unsigned long long unk148;unsigned long long unk150;unsigned long long unk158;unsigned long long unk160;unsigned long long unk168;unsigned long long unk170;unsigned long long unk178;unsigned long long unk180;unsigned long long unk188;Texture gobo;void TESObjectLIGH_dtor();};
+struct TESObjectLIGH{Base p0;Model p68;Texture pa8;Message pb8;Weight pd0;Value pe0;Destructible pf0;Equip p100;Property p110;OpenClose p120;Keyword p128;unsigned long long unk148;unsigned long long unk150;unsigned long long unk158;unsigned long long unk160;unsigned long long unk168;unsigned long long unk170;unsigned long long unk178;unsigned long long unk180;unsigned long long unk188;Texture gobo;void TESObjectLIGH_dtor();};
 // src: PC_PDB_2019 0x14031fca0
-void Object::TESObjectLIGH_dtor(){
+void TESObjectLIGH::TESObjectLIGH_dtor(){
 p0.vtable=TESObjectLIGH_vftable_TESBoundAnimObject;
 p68.vtable=TESObjectLIGH_vftable_BGSModelMaterialSwap;
 pa8.vtable=TESObjectLIGH_vftable_TESIcon;
@@ -118,82 +118,82 @@ p128.vtable=TESObjectLIGH_vftable_BaseFormComponent;
 
 // @f4 0x14031fe20
 namespace ns_TESObjectLIGH_InitializeData {
-struct Object
+struct TESObjectLIGH
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pSwapForm;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t TextureName;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
+    uint64_t Icon_TextureName;
     uint64_t unkd0;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
     uint64_t unkf0;
-    uint64_t unkf8;
+    uint64_t pData;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t pEquipSlot;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pProperties;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t pKeywordsA;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    uint32_t unk158;
-    float unk15c;
-    float unk160;
+    uint32_t data_fFallOffExponent;
+    float data_fFOV;
+    float data_fNearDistance;
     uint64_t unk168;
-    uint32_t unk170;
-    float unk174;
-    float unk178;
-    float unk17c;
-    float unk180;
-    uint64_t unk188;
+    uint32_t data_fAttenConstant;
+    float data_fAttenScalar;
+    float data_fAttenExponent;
+    float data_GodrayNearClipDistance;
+    float fFade;
+    uint64_t pSound;
     uint64_t unk190;
-    uint64_t unk198;
+    uint64_t kGoboTexture_TextureName;
     uint64_t unk1a0;
     uint64_t unk1a8;
-    uint64_t unk1b0;
-    uint64_t unk1b8;
+    uint64_t pLensFlare;
+    uint64_t pGodRays;
 };
 
-void TESObjectLIGH_InitializeData(Object* object)
+void TESObjectLIGH_InitializeData(TESObjectLIGH* object)
 {
-    object->unk188 = 0;
+    object->pSound = 0;
     memset(&object->unk148, 0, 0x38);
-    object->unk160 = 0.001f;
-    object->unk180 = 1.0f;
-    object->unk15c = 90.0f;
-    object->unk170 = 0;
-    object->unk174 = 1.0f;
-    object->unk178 = 2.0f;
-    object->unk17c = 10.0f;
-    object->unk1b0 = 0;
-    object->unk1b8 = 0;
+    object->data_fNearDistance = 0.001f;
+    object->fFade = 1.0f;
+    object->data_fFOV = 90.0f;
+    object->data_fAttenConstant = 0;
+    object->data_fAttenScalar = 1.0f;
+    object->data_fAttenExponent = 2.0f;
+    object->data_GodrayNearClipDistance = 10.0f;
+    object->pLensFlare = 0;
+    object->pGodRays = 0;
 }
 }   // namespace ns_TESObjectLIGH_InitializeData
 
@@ -267,7 +267,7 @@ void TESObjectLIGH::InitItemImpl()
 // @f4 0x140320970
 namespace ns_TESObjectLIGH_SwitchLight {
 
-struct Object
+struct TESObjectREFR
 {
     virtual void unk00();
     virtual void unk08();
@@ -412,7 +412,7 @@ struct Object
     virtual void* unk460();
 
     uint8_t unk08Data[0xd8];
-    Form* form;
+    Form* data_pObjectReference;
 };
 
 extern "C" void* TaskQueueInterface_pInstance;
@@ -421,9 +421,9 @@ bool BGSOpenCloseForm_SetOpenState(void* object, bool flag, int zero);
 bool TESObjectREFR_HasLight(void* object);
 void TaskQueueInterface_QueueAddOrRemoveLight(void* manager, void* object, bool mode, int zero);
 
-void TESObjectLIGH_SwitchLight(Object* object, bool flag)
+void TESObjectLIGH_SwitchLight(TESObjectREFR* object, bool flag)
 {
-    if (object->form->formType != 0x22)
+    if (object->data_pObjectReference->formType != 0x22)
         return;
 
     if (BGSOpenCloseForm_SetOpenState(object, flag, 0))
@@ -460,7 +460,7 @@ namespace ns_TESObjectLIGH_HandleCloseStart {
 extern "C" void TESObjectREFR_AddLight(void* object);
 
 // src: reasoned name
-struct Object
+struct TESObjectREFR
 {
     void** m_pVtable;  // 0x00
 };
@@ -469,7 +469,7 @@ struct Object
 typedef void* (*VFunc)(void* self);
 
 // src: reasoned name
-void TESObjectLIGH_HandleCloseStart(void* self, Object* object)
+void TESObjectLIGH_HandleCloseStart(void* self, TESObjectREFR* object)
 {
     if (!object)
         return;
@@ -483,9 +483,9 @@ void TESObjectLIGH_HandleCloseStart(void* self, Object* object)
 namespace ns_TESObjectLIGH_GetLightAttachNode {
 struct SceneNode;
 
-struct SceneOwner
+struct NiAVObject
 {
-    virtual ~SceneOwner();
+    virtual ~NiAVObject();
     virtual void Update();
     virtual void Attach();
     virtual void Detach();
@@ -498,15 +498,15 @@ struct FindNode
 {
     SceneNode*& found;
     const FixedString& name;
-    SceneOwner*& owner;
+    NiAVObject*& owner;
 };
 
 extern FixedString FixedStrings_strAttachLightOverride;
 extern FixedString FixedStrings_strAttachLight;
 
-void BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(SceneOwner* owner, const FindNode& visitor);
+void BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(NiAVObject* owner, const FindNode& visitor);
 
-inline SceneNode* FindNamedNode(SceneOwner* owner, const FixedString& name)
+inline SceneNode* FindNamedNode(NiAVObject* owner, const FixedString& name)
 {
     SceneNode* found = 0;
     FindNode visitor = { found, name, owner };
@@ -514,7 +514,7 @@ inline SceneNode* FindNamedNode(SceneOwner* owner, const FixedString& name)
     return found;
 }
 
-SceneNode* SceneOwner::TESObjectLIGH_GetLightAttachNode()
+SceneNode* NiAVObject::TESObjectLIGH_GetLightAttachNode()
 {
     SceneNode* found = FindNamedNode(this, FixedStrings_strAttachLightOverride);
     if (!found)
@@ -646,14 +646,14 @@ bool CombatController::TESObjectLIGH_Activate(Actor* actor, Target* target, Cont
 
 // @f4 0x140321d50
 namespace ns_TESObjectLIGH_SaveGame {
-struct Object;
+struct TESObjectLIGH;
 
 struct Membere0_Object
 {
 	char data[0x8];
 };
 
-struct Object
+struct TESObjectLIGH
 {
 	char pad00[0xe0];
 	Membere0_Object ke0;
@@ -662,7 +662,7 @@ struct Object
 void TESForm_SaveGame();
 void TESValueForm_SaveGame(void*, unsigned __int64);
 
-void TESObjectLIGH_SaveGame(Object* apThis, unsigned __int64 auiArg1)
+void TESObjectLIGH_SaveGame(TESObjectLIGH* apThis, unsigned __int64 auiArg1)
 {
 	TESForm_SaveGame();
 	TESValueForm_SaveGame(&apThis->ke0, auiArg1);
@@ -671,14 +671,14 @@ void TESObjectLIGH_SaveGame(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x140321d90
 namespace ns_TESObjectLIGH_LoadGame {
-struct Object;
+struct TESObjectLIGH;
 
 struct Membere0_Object
 {
 	char data[0x8];
 };
 
-struct Object
+struct TESObjectLIGH
 {
 	char pad00[0xe0];
 	Membere0_Object ke0;
@@ -687,7 +687,7 @@ struct Object
 void TESForm_LoadGame();
 void TESValueForm_LoadGame(void*, unsigned __int64);
 
-void TESObjectLIGH_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void TESObjectLIGH_LoadGame(TESObjectLIGH* apThis, unsigned __int64 auiArg1)
 {
 	TESForm_LoadGame();
 	TESValueForm_LoadGame(&apThis->ke0, auiArg1);
@@ -1034,7 +1034,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_fb7ea562(PointerL
 
 // @f4 0x1403229c0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -1042,27 +1042,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -1071,7 +1071,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_e4f676e7_lambda_63e47329
 
@@ -1522,80 +1522,80 @@ const char* TESObjectLIGHFactory::ConcreteFormFactory_TESObjectLIGH_34_GetFormNa
 
 // @f4 0x140323200
 namespace ns_TESObjectLIGH_GetHemiShadow {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x154];
-    unsigned m_value;
+    unsigned data_flags;
 };
 
-unsigned TESObjectLIGH_GetHemiShadow(Obj* self) { return (self->m_value >> 11) & 1; }
+unsigned TESObjectLIGH_GetHemiShadow(TESObjectLIGH* self) { return (self->data_flags >> 11) & 1; }
 }   // namespace ns_TESObjectLIGH_GetHemiShadow
 
 // @f4 0x140323210
 namespace ns_TESObjectLIGH_GetIgnoreRim {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x154];
-    unsigned m_value;
+    unsigned data_flags;
 };
 
-unsigned TESObjectLIGH_GetIgnoreRim(Obj* self) { return (self->m_value >> 19) & 1; }
+unsigned TESObjectLIGH_GetIgnoreRim(TESObjectLIGH* self) { return (self->data_flags >> 19) & 1; }
 }   // namespace ns_TESObjectLIGH_GetIgnoreRim
 
 // @f4 0x140323220
 namespace ns_TESObjectLIGH_GetIgnoreRoughness {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x154];
-    unsigned m_value;
+    unsigned data_flags;
 };
 
-unsigned TESObjectLIGH_GetIgnoreRoughness(Obj* self) { return (self->m_value >> 18) & 1; }
+unsigned TESObjectLIGH_GetIgnoreRoughness(TESObjectLIGH* self) { return (self->data_flags >> 18) & 1; }
 }   // namespace ns_TESObjectLIGH_GetIgnoreRoughness
 
 // @f4 0x140323230
 namespace ns_TESObjectLIGH_GetLensFlare {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x1b0];
-    void* m_value;
+    void* pLensFlare;
 };
 
-void* TESObjectLIGH_GetLensFlare(Obj* self) { return self->m_value; }
+void* TESObjectLIGH_GetLensFlare(TESObjectLIGH* self) { return self->pLensFlare; }
 }   // namespace ns_TESObjectLIGH_GetLensFlare
 
 // @f4 0x140323240
 namespace ns_TESObjectLIGH_GetNearDistance {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x160];
-    float m_value;
+    float data_fNearDistance;
 };
 
-float TESObjectLIGH_GetNearDistance(Obj* self) { return self->m_value; }
+float TESObjectLIGH_GetNearDistance(TESObjectLIGH* self) { return self->data_fNearDistance; }
 }   // namespace ns_TESObjectLIGH_GetNearDistance
 
 // @f4 0x140323250
 namespace ns_TESObjectREFR_GetNoLandLighting {
-struct Record
+struct TESObjectREFR
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned __int64 SourceFiles;
+    unsigned int iFormFlags;
 };
-unsigned char TESObjectREFR_GetNoLandLighting(const Record* record)
+unsigned char TESObjectREFR_GetNoLandLighting(const TESObjectREFR* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 17);
+    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 17);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESObjectREFR_GetNoLandLighting
 
 // @f4 0x140323260
 namespace ns_TESObjectREFR_GetNoWaterLighting {
-struct Record
+struct TESObjectREFR
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned __int64 SourceFiles;
+    unsigned int iFormFlags;
 };
-unsigned char TESObjectREFR_GetNoWaterLighting(const Record* record)
+unsigned char TESObjectREFR_GetNoWaterLighting(const TESObjectREFR* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 8);
+    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 8);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESObjectREFR_GetNoWaterLighting
@@ -1634,79 +1634,79 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectLIGH_34_6_3_GetObjectT
 
 // @f4 0x1403232a0
 namespace ns_TESObjectLIGH_GetOmniShadow {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x154];
-    unsigned m_value;
+    unsigned data_flags;
 };
 
-unsigned TESObjectLIGH_GetOmniShadow(Obj* self) { return (self->m_value >> 12) & 1; }
+unsigned TESObjectLIGH_GetOmniShadow(TESObjectLIGH* self) { return (self->data_flags >> 12) & 1; }
 }   // namespace ns_TESObjectLIGH_GetOmniShadow
 
 // @f4 0x1403232b0
 namespace ns_TESObjectLIGH_GetPortalStrict {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x154];
-    unsigned m_value;
+    unsigned data_flags;
 };
 
-unsigned TESObjectLIGH_GetPortalStrict(Obj* self) { return (self->m_value >> 13) & 1; }
+unsigned TESObjectLIGH_GetPortalStrict(TESObjectLIGH* self) { return (self->data_flags >> 13) & 1; }
 }   // namespace ns_TESObjectLIGH_GetPortalStrict
 
 // @f4 0x1403232c0
 namespace ns_TESObjectLIGH_GetPulse {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x154];
-    unsigned m_value;
+    unsigned data_flags;
 };
 
-unsigned TESObjectLIGH_GetPulse(Obj* self) { return (self->m_value >> 7) & 1; }
+unsigned TESObjectLIGH_GetPulse(TESObjectLIGH* self) { return (self->data_flags >> 7) & 1; }
 }   // namespace ns_TESObjectLIGH_GetPulse
 
 // @f4 0x1403232d0
 namespace ns_TESObjectLIGH_GetPulseSlow {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x154];
-    unsigned m_value;
+    unsigned data_flags;
 };
 
-unsigned TESObjectLIGH_GetPulseSlow(Obj* self) { return (self->m_value >> 8) & 1; }
+unsigned TESObjectLIGH_GetPulseSlow(TESObjectLIGH* self) { return (self->data_flags >> 8) & 1; }
 }   // namespace ns_TESObjectLIGH_GetPulseSlow
 
 // @f4 0x1403232e0
 namespace ns_TESObjectLIGH_GetSpecular {
-struct Object;
+struct TESObjectLIGH;
 
-struct Object
+struct TESObjectLIGH
 {
 	char pad00[0x154];
-	unsigned int u154;
+	unsigned int data_flags;
 };
 
-unsigned int TESObjectLIGH_GetSpecular(Object* apThis)
+unsigned int TESObjectLIGH_GetSpecular(TESObjectLIGH* apThis)
 {
 
-	return ~(apThis->u154 >> 0xf) & 1;
+	return ~(apThis->data_flags >> 0xf) & 1;
 }
 }   // namespace ns_TESObjectLIGH_GetSpecular
 
 // @f4 0x1403232f0
 namespace ns_TESObjectLIGH_GetSpotNonShadow {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x154];
-    unsigned m_value;
+    unsigned data_flags;
 };
 
-unsigned TESObjectLIGH_GetSpotNonShadow(Obj* self) { return (self->m_value >> 14) & 1; }
+unsigned TESObjectLIGH_GetSpotNonShadow(TESObjectLIGH* self) { return (self->data_flags >> 14) & 1; }
 }   // namespace ns_TESObjectLIGH_GetSpotNonShadow
 
 // @f4 0x140323300
 namespace ns_TESObjectLIGH_GetSpotShadow {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x154];
-    unsigned m_value;
+    unsigned data_flags;
 };
 
-unsigned TESObjectLIGH_GetSpotShadow(Obj* self) { return (self->m_value >> 10) & 1; }
+unsigned TESObjectLIGH_GetSpotShadow(TESObjectLIGH* self) { return (self->data_flags >> 10) & 1; }
 }   // namespace ns_TESObjectLIGH_GetSpotShadow
 
 // @f4 0x140323310
@@ -1756,22 +1756,22 @@ void* FixedStrings_QAttachLightOverride()
 
 // @f4 0x140323390
 namespace ns_TESObjectLIGH_QGodRayNearClipDistance {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x17c];
-    float m_value;
+    float data_GodrayNearClipDistance;
 };
 
-float TESObjectLIGH_QGodRayNearClipDistance(Obj* self) { return self->m_value; }
+float TESObjectLIGH_QGodRayNearClipDistance(TESObjectLIGH* self) { return self->data_GodrayNearClipDistance; }
 }   // namespace ns_TESObjectLIGH_QGodRayNearClipDistance
 
 // @f4 0x1403233a0
 namespace ns_TESObjectLIGH_QGodRays {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x1b8];
-    void* m_value;
+    void* pGodRays;
 };
 
-void* TESObjectLIGH_QGodRays(Obj* self) { return self->m_value; }
+void* TESObjectLIGH_QGodRays(TESObjectLIGH* self) { return self->pGodRays; }
 }   // namespace ns_TESObjectLIGH_QGodRays
 
 // @f4 0x1403233b0
@@ -1803,13 +1803,13 @@ void* FixedStrings_QTorchFire()
 
 // @f4 0x1403233d0
 namespace ns_NiLight_SetAmbientColor {
-struct Object {
+struct NiLight {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -1836,16 +1836,16 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject;  // 100
+    uint64_t m_uFlags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     Point3 point;  // 120
 
     void NiLight_SetAmbientColor(const Point3& a_point);
 };
 
-void Object::NiLight_SetAmbientColor(const Point3& a_point)
+void NiLight::NiLight_SetAmbientColor(const Point3& a_point)
 {
     point = a_point;
 }
@@ -1853,9 +1853,9 @@ void Object::NiLight_SetAmbientColor(const Point3& a_point)
 
 // @f4 0x1403233f0
 namespace ns_NiPointLight_SetAnimOffsets {
-struct Object;
+struct NiPointLight;
 
-struct Object
+struct NiPointLight
 {
 	char pad00[0x17c];
 	float f17c;
@@ -1863,7 +1863,7 @@ struct Object
 	float f184;
 };
 
-void NiPointLight_SetAnimOffsets(Object* apThis, float afArg1, float afArg2, float afArg3)
+void NiPointLight_SetAnimOffsets(NiPointLight* apThis, float afArg1, float afArg2, float afArg3)
 {
 	apThis->f17c = afArg1;
 	apThis->f180 = afArg2;
@@ -1873,29 +1873,29 @@ void NiPointLight_SetAnimOffsets(Object* apThis, float afArg1, float afArg2, flo
 
 // @f4 0x140323410
 namespace ns_NiPointLight_SetConstantAttenuation {
-struct Object
+struct NiPointLight
 {
     char pad00[0x170];
-    float value;                // 0x170
+    float m_fAtten0;                // 0x170
 
     void NiPointLight_SetConstantAttenuation(float v);
 };
 
-void Object::NiPointLight_SetConstantAttenuation(float v)
+void NiPointLight::NiPointLight_SetConstantAttenuation(float v)
 {
-    value = v;
+    m_fAtten0 = v;
 }
 }   // namespace ns_NiPointLight_SetConstantAttenuation
 
 // @f4 0x140323420
 namespace ns_NiLight_SetDiffuseColor {
-struct Object {
+struct NiLight {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -1922,18 +1922,18 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject;  // 100
+    uint64_t m_uFlags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
-    uint32_t unk128;  // 128
+    uint32_t m_kAmb_b;  // 128
     Point3 point;  // 12C
 
     void NiLight_SetDiffuseColor(const Point3& a_point);
 };
 
-void Object::NiLight_SetDiffuseColor(const Point3& a_point)
+void NiLight::NiLight_SetDiffuseColor(const Point3& a_point)
 {
     point = a_point;
 }
@@ -1943,13 +1943,13 @@ void Object::NiLight_SetDiffuseColor(const Point3& a_point)
 namespace ns_NiLight_SetDimmer {
 // NiLight_SetDimmer: sets the float at +0x144.
 // src: reasoned (name unknown)
-struct Object {
+struct NiLight {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -1976,23 +1976,23 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject;  // 100
+    uint64_t m_uFlags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
-    uint32_t unk140;  // 140
-    float    value;  // 144
+    uint32_t m_kSpec_b;  // 140
+    float    m_fDimmer;  // 144
 
     void NiLight_SetDimmer(float a_value);
 };
 
-void Object::NiLight_SetDimmer(float a_value)
+void NiLight::NiLight_SetDimmer(float a_value)
 {
-    value = a_value;
+    m_fDimmer = a_value;
 }
 }   // namespace ns_NiLight_SetDimmer
 
@@ -2000,61 +2000,61 @@ void Object::NiLight_SetDimmer(float a_value)
 namespace ns_TESObjectLIGH_SetDynamic {
 // TESObjectLIGH_SetDynamic: sets or clears flag 0x1 of the flags at +0x154.
 // src: reasoned (name unknown)
-struct Object {
+struct TESObjectLIGH {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t ObjectTemplate_ItemA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t PreviewTransform_pTransform;  // 58
+    uint64_t SoundTagComponent;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
+    uint64_t cModel;  // 70
+    uint64_t pTexturesA;  // 78
+    uint64_t pMaterialsA;  // 80
+    uint64_t pAddonsA;  // 88
     uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t pSwapForm;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t TextureName;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
+    uint64_t Icon_TextureName;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
     uint64_t unkE0;  // E0
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
+    uint64_t pData;  // F8
     uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t pEquipSlot;  // 108
     uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t pProperties;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
+    uint64_t pKeywordsA;  // 138
     uint64_t unk140;  // 140
     uint64_t unk148;  // 148
-    uint32_t unk150;  // 150
-    uint32_t flags;  // 154
+    uint32_t data_color;  // 150
+    uint32_t data_flags;  // 154
 
     void TESObjectLIGH_SetDynamic(bool a_set);
 };
 
-void Object::TESObjectLIGH_SetDynamic(bool a_set)
+void TESObjectLIGH::TESObjectLIGH_SetDynamic(bool a_set)
 {
     if (a_set) {
-        flags |= 0x1;
+        data_flags |= 0x1;
     } else {
-        flags &= ~0x1u;
+        data_flags &= ~0x1u;
     }
 }
 }   // namespace ns_TESObjectLIGH_SetDynamic
@@ -2081,13 +2081,13 @@ void FlagHolder::NiTexture_SetFlag(uint32_t mask, bool set)
 namespace ns_NiPointLight_SetLinearAttenuation {
 // NiPointLight_SetLinearAttenuation: sets the float at +0x174.
 // src: reasoned (name unknown)
-struct Object {
+struct NiPointLight {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -2114,9 +2114,9 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject;  // 100
+    uint64_t m_uFlags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
@@ -2126,39 +2126,39 @@ struct Object {
     uint64_t unk148;  // 148
     uint64_t unk150;  // 150
     uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
+    uint64_t m_pvRendererData;  // 160
     uint64_t unk168;  // 168
-    uint32_t unk170;  // 170
-    float    value;  // 174
+    uint32_t m_fAtten0;  // 170
+    float    m_fAtten1;  // 174
 
     void NiPointLight_SetLinearAttenuation(float a_value);
 };
 
-void Object::NiPointLight_SetLinearAttenuation(float a_value)
+void NiPointLight::NiPointLight_SetLinearAttenuation(float a_value)
 {
-    value = a_value;
+    m_fAtten1 = a_value;
 }
 }   // namespace ns_NiPointLight_SetLinearAttenuation
 
 // @f4 0x140323490
 namespace ns_TESObjectLIGH_SetSound {
-struct Obj {
+struct TESObjectLIGH {
     char m_pad_0x0[0x188];
-    void* m_value;
+    void* pSound;
 };
 
-void TESObjectLIGH_SetSound(Obj* self, void* v) { self->m_value = v; }
+void TESObjectLIGH_SetSound(TESObjectLIGH* self, void* v) { self->pSound = v; }
 }   // namespace ns_TESObjectLIGH_SetSound
 
 // @f4 0x1403234a0
 namespace ns_NiLight_SetSpecularColor {
-struct Object {
+struct NiLight {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -2185,9 +2185,9 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject;  // 100
+    uint64_t m_uFlags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
@@ -2197,7 +2197,7 @@ struct Object {
     void NiLight_SetSpecularColor(const Point3& a_point);
 };
 
-void Object::NiLight_SetSpecularColor(const Point3& a_point)
+void NiLight::NiLight_SetSpecularColor(const Point3& a_point)
 {
     point = a_point;
 }

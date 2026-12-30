@@ -184,7 +184,7 @@ struct Inner
     uint32_t value; // 0x5C
 };
 
-struct Object
+struct NiPSysEmitterInitialRadiusCtlr
 {
     void NiPSysEmitterInitialRadiusCtlr_GetTargetFloatValue(uint32_t* value) const;
 
@@ -193,7 +193,7 @@ struct Object
 };
 
 // Copies the inner object's value out.
-void Object::NiPSysEmitterInitialRadiusCtlr_GetTargetFloatValue(uint32_t* value) const
+void NiPSysEmitterInitialRadiusCtlr::NiPSysEmitterInitialRadiusCtlr_GetTargetFloatValue(uint32_t* value) const
 {
     *value = inner->value;
 }
@@ -219,7 +219,7 @@ struct Inner {
     float    value;  // 5C
 };
 
-struct Object {
+struct NiPSysEmitterInitialRadiusCtlr {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -227,16 +227,16 @@ struct Object {
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
+    uint64_t m_pkTarget;  // 38
+    uint64_t m_spNext;  // 40
+    uint64_t m_spInterpolator;  // 48
+    uint64_t m_kModifierName;  // 50
     Inner* inner;  // 58
 
     void NiPSysEmitterInitialRadiusCtlr_SetTargetFloatValue(float a_value);
 };
 
-void Object::NiPSysEmitterInitialRadiusCtlr_SetTargetFloatValue(float a_value)
+void NiPSysEmitterInitialRadiusCtlr::NiPSysEmitterInitialRadiusCtlr_SetTargetFloatValue(float a_value)
 {
     inner->value = a_value;
 }

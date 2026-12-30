@@ -15,26 +15,26 @@
 
 // @f4 0x141aeeaf0
 namespace ns_BSGameSound_OpenResult {
-struct Object
+struct BSGameSound
 {
     uint8_t unknown000[0x98];
-    uint32_t flags;
+    uint32_t uiStateFlags;
 };
 
-bool BSGameSound_OpenResult(Object* object, bool enable)
+bool BSGameSound_OpenResult(BSGameSound* object, bool enable)
 {
-    uint32_t flags = object->flags;
+    uint32_t flags = object->uiStateFlags;
     if (enable)
         flags |= 8;
     else
         flags &= 0xfffffff7;
     flags &= 0xfffffffe;
     flags |= 4;
-    object->flags = flags;
+    object->uiStateFlags = flags;
     if (!enable)
     {
         flags |= 0x400;
-        object->flags = flags;
+        object->uiStateFlags = flags;
     }
     return enable;
 }
@@ -194,22 +194,22 @@ struct Resolver;
 Resolver *BSAudioManager_QInstance();
 bool BSAudioManager_GetOPMFrequencyOverride(Resolver *r, unsigned __int64 key, float *value);
 
-struct Holder {
+struct BSGameSound {
   char pad00[0x70];
-  Actor *actor;
-  unsigned __int64 key;
+  Actor *pCategory;
+  unsigned __int64 pOutputModel;
   char pad80[0x98 - 0x80];
-  unsigned flags;
+  unsigned uiStateFlags;
   char padA0[0xb0 - 0x9c];
-  float cached;
+  float fCurrentFreqModifier;
 
-  bool HasFlag() const { return (flags >> 8) & 1; }
+  bool HasFlag() const { return (uiStateFlags >> 8) & 1; }
 
   float BSGameSound_UpdateFrequencyModifier();
 };
 
-float Holder::BSGameSound_UpdateFrequencyModifier() {
-  Actor *a = actor;
+float BSGameSound::BSGameSound_UpdateFrequencyModifier() {
+  Actor *a = pCategory;
   float minimum = real_3dcccccd;
   bool locked = false;
   if (a) {
@@ -218,8 +218,8 @@ float Holder::BSGameSound_UpdateFrequencyModifier() {
   }
   float value = real_3f800000;
   if (HasFlag() && locked)
-    return cached;
-  unsigned __int64 k = key;
+    return fCurrentFreqModifier;
+  unsigned __int64 k = pOutputModel;
   float result;
   if (!BSAudioManager_GetOPMFrequencyOverride(BSAudioManager_QInstance(), k, &value) && a)
     result = a->GetDefault();
@@ -227,7 +227,7 @@ float Holder::BSGameSound_UpdateFrequencyModifier() {
     result = value;
   if (!(result >= minimum))
     result = minimum;
-  cached = result;
+  fCurrentFreqModifier = result;
   return result;
 }
 }   // namespace ns_BSGameSound_UpdateFrequencyModifier
@@ -274,44 +274,44 @@ void BSGameSound_OutputModelChangedImpl(BSGameSound*)
 
 // @f4 0x141aef0a0
 namespace ns_BSGameSound_ctor {
-struct Object;
-struct Object2;
+struct BSGameSound;
+struct ID;
 
-struct Object
+struct BSGameSound
 {
     void* m0; // +0x0
     int m8; // +0x8
     char padc[0x1c];
     bool m28; // +0x28
     bool pad29[0x7];
-    float m30; // +0x30
-    float m34; // +0x34
-    float m38; // +0x38
+    float vBeamEnd_x; // +0x30
+    float vBeamEnd_y; // +0x34
+    float vBeamEnd_z; // +0x38
     uint8_t pad3c[0xc];
-    uint32_t m48; // +0x48
-    uint32_t m4c; // +0x4c
-    int32_t m50; // +0x50
+    uint32_t File_uiFile; // +0x48
+    uint32_t File_uiExt; // +0x4c
+    int32_t File_uiDir; // +0x50
     uint8_t pad54[0x4];
     void* __restrict m58; // +0x58
-    void* m60; // +0x60
+    void* QueuedMessages_pTail; // +0x60
     void* __restrict m68; // +0x68
-    void* m70; // +0x70
-    void* m78; // +0x78
+    void* pCategory; // +0x70
+    void* pOutputModel; // +0x78
     void* __restrict m80; // +0x80
     void* __restrict m88; // +0x88
     void* m90; // +0x90
     __int64 m98; // +0x98
-    int ma0; // +0xa0
-    int32_t ma4; // +0xa4
-    uint32_t ma8; // +0xa8
-    uint32_t mac; // +0xac
+    int uiAlternateID; // +0xa0
+    int32_t fCurrentVolume; // +0xa4
+    uint32_t fDistanceToListener; // +0xa8
+    uint32_t fInitialFrequencyMult; // +0xac
     __int64 mb0; // +0xb0
     uint32_t mb8; // +0xb8
     uint32_t mbc; // +0xbc
-    uint8_t mc0; // +0xc0
+    uint8_t ucReverbIndex; // +0xc0
 };
 
-struct Object2
+struct ID
 {
     int32_t m0; // +0x0
     uint32_t m4; // +0x4
@@ -323,32 +323,32 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern uint32_t BSGameSound_vftable[];
 void BSTArrayBase_ctor(void*, void*) throw();
-void* BSGameSound_ctor(Object* apArg1, Object2* apArg2)
+void* BSGameSound_ctor(BSGameSound* apArg1, ID* apArg2)
 {
     apArg1->m0 = BSGameSound_vftable;
     (&apArg1->m8)[0] = 0x80000000;
     BSTArrayBase_ctor(&apArg1->m28, apArg2);
-    apArg1->m30 = NiPoint3_ZERO;
-    (&apArg1->m34)[0] = NiPoint3_ZERO_y;
-    (&apArg1->m38)[0] = NiPoint3_ZERO_z;
-    (&apArg1->m48)[0] = (&apArg2->m0)[0];
-    (&apArg1->m4c)[0] = (&apArg2->m4)[0];
-    (&apArg1->m50)[0] = (&apArg2->m8)[0];
+    apArg1->vBeamEnd_x = NiPoint3_ZERO;
+    (&apArg1->vBeamEnd_y)[0] = NiPoint3_ZERO_y;
+    (&apArg1->vBeamEnd_z)[0] = NiPoint3_ZERO_z;
+    (&apArg1->File_uiFile)[0] = (&apArg2->m0)[0];
+    (&apArg1->File_uiExt)[0] = (&apArg2->m4)[0];
+    (&apArg1->File_uiDir)[0] = (&apArg2->m8)[0];
     (&apArg1->m58)[0] = 0;
-    (&apArg1->m60)[0] = 0;
+    (&apArg1->QueuedMessages_pTail)[0] = 0;
     apArg1->m68 = 0;
-    (&apArg1->m70)[0] = 0;
-    apArg1->m78 = 0;
+    (&apArg1->pCategory)[0] = 0;
+    apArg1->pOutputModel = 0;
     (&apArg1->m80)[0] = 0;
     (&apArg1->m88)[0] = 0;
     (&apArg1->m90)[0] = 0;
-    (&apArg1->ma0)[0] = 0;
+    (&apArg1->uiAlternateID)[0] = 0;
     (&apArg1->mb8)[0] = 0;
-    (&apArg1->mc0)[0] = 0;
+    (&apArg1->ucReverbIndex)[0] = 0;
     (&apArg1->m98)[0] = 8u;
-    (&apArg1->ma4)[0] = 0x3f800000;
-    (&apArg1->ma8)[0] = 0x7f7fffff;
-    (&apArg1->mac)[0] = 0x3f800000;
+    (&apArg1->fCurrentVolume)[0] = 0x3f800000;
+    (&apArg1->fDistanceToListener)[0] = 0x7f7fffff;
+    (&apArg1->fInitialFrequencyMult)[0] = 0x3f800000;
     (&apArg1->mb0)[0] = 0x3f800000;
     (&apArg1->mbc)[0] = 0x64800064u;
     return apArg1;
@@ -436,10 +436,10 @@ public:
 };
 
 // SoundMessageList: its destructor clears the list
-class LocalSoundMessageList
+class SoundMessageList
 {
 public:
-    ~LocalSoundMessageList() throw() { SoundMessageList_dtor(); }
+    ~SoundMessageList() throw() { SoundMessageList_dtor(); }
 
     void SoundMessageList_dtor() throw();
 
@@ -454,7 +454,7 @@ public:
 
     LocalBSTSmallArray<void*> unk08;               // 08
     uint8_t unk30[0x28];                               // 30
-    LocalSoundMessageList unk58;                   // 58
+    SoundMessageList unk58;                   // 58
     SmartPointer<RefCounted> unk68;  // 68
 };
 
@@ -573,7 +573,7 @@ bool BSGameSound_Is2DRadiusSound(StateOwner* owner)
 namespace ns_BSGameSound_Copy {
 struct SoundDescriptor;
 
-struct PlaybackRange
+struct ID
 {
     uint32_t start;
     uint32_t end;
@@ -594,7 +594,7 @@ struct BSGameSound
 {
     void* dispatch;
     uint8_t descriptorState[0x40];
-    PlaybackRange playbackRange;
+    ID playbackRange;
     uint32_t playbackRate;
     uint8_t bufferState[0x1c];
     uint64_t position;
@@ -654,9 +654,9 @@ void BSGameSound::Copy(BSGameSound& source)
 
 // @f4 0x141aef440
 namespace ns_BSGameSound_Play {
-struct Object;
+struct BSGameSound;
 
-struct Object
+struct BSGameSound
 {
     virtual void vf0();
     virtual void vf1();
@@ -680,7 +680,7 @@ struct Object
 };
 
 
-void BSGameSound_Play(Object* apArg1)
+void BSGameSound_Play(BSGameSound* apArg1)
 {
     apArg1->vf18();
 }
@@ -808,7 +808,7 @@ void BSGameSound_UnPause(uint64_t self, uint64_t abFromCategory)
 
 // @f4 0x141aef4f0
 namespace ns_BSGameSound_Stop {
-class Sound {
+class BSGameSound {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -832,22 +832,22 @@ public:
     virtual void Slot19();
     virtual void Slot20();
     char unk08[0x90];
-    unsigned int flags;  // 98
+    unsigned int uiStateFlags;  // 98
 };
 
 // src: reasoned; clears flag 0x2000 and calls vtable slot 20. Name unknown.
-void BSGameSound_Stop(Sound* sound)
+void BSGameSound_Stop(BSGameSound* sound)
 {
-    sound->flags &= ~0x2000u;
+    sound->uiStateFlags &= ~0x2000u;
     sound->Slot20();
 }
 }   // namespace ns_BSGameSound_Stop
 
 // @f4 0x141aef510
 namespace ns_BSGameSound_StartSyncedPlayback {
-struct Object;
+struct BSGameSound;
 
-struct Object
+struct BSGameSound
 {
     virtual void vf0();
     virtual void vf1();
@@ -874,7 +874,7 @@ struct Object
 };
 
 
-void BSGameSound_StartSyncedPlayback(Object* apArg1)
+void BSGameSound_StartSyncedPlayback(BSGameSound* apArg1)
 {
     apArg1->vf21();
 }
@@ -882,9 +882,9 @@ void BSGameSound_StartSyncedPlayback(Object* apArg1)
 
 // @f4 0x141aef520
 namespace ns_BSGameSound_StopSyncedPlayback {
-struct Object;
+struct BSGameSound;
 
-struct Object
+struct BSGameSound
 {
     virtual void vf0();
     virtual void vf1();
@@ -912,7 +912,7 @@ struct Object
 };
 
 
-void BSGameSound_StopSyncedPlayback(Object* apArg1)
+void BSGameSound_StopSyncedPlayback(BSGameSound* apArg1)
 {
     apArg1->vf22();
 }
@@ -928,7 +928,7 @@ struct ValueSource
     virtual float unk08();
 };
 
-struct Controller
+struct BSISoundOutputModel
 {
     virtual void unk00();
     virtual bool unk08();
@@ -942,7 +942,7 @@ struct Controller
     virtual ValueSource* unk48();
 };
 
-struct State
+struct BSGameSound
 {
     virtual void unk00();
     virtual void unk08();
@@ -967,45 +967,45 @@ struct State
     virtual void unka0(bool flag);
 
     uint8_t unk08Bytes[0x70];
-    Controller* controller;
+    BSISoundOutputModel* pOutputModel;
     uint8_t unk80Bytes[0x14];
-    uint32_t flagsA;
-    uint32_t flagsB;
+    uint32_t uiSoundTypeFlags;
+    uint32_t uiStateFlags;
     uint8_t unk9cBytes[0xc];
-    float limit;
+    float fDistanceToListener;
 };
 
-bool BSGameSound_Update(State* state)
+bool BSGameSound_Update(BSGameSound* state)
 {
-    if ((uint8_t)(state->flagsB >> 15) & 1)
+    if ((uint8_t)(state->uiStateFlags >> 15) & 1)
     {
         state->unk70();
-        state->flagsB &= 0xffff7fff;
+        state->uiStateFlags &= 0xffff7fff;
     }
 
     float value = real_7f7fffff;
-    if (state->controller && state->controller->unk20())
-        value = state->controller->unk48()->unk08();
+    if (state->pOutputModel && state->pOutputModel->unk20())
+        value = state->pOutputModel->unk48()->unk08();
 
-    bool alt = (state->flagsA & 1) != 0;
-    if (state->controller)
-        alt = state->controller->unk20() && state->controller->unk08();
+    bool alt = (state->uiSoundTypeFlags & 1) != 0;
+    if (state->pOutputModel)
+        alt = state->pOutputModel->unk20() && state->pOutputModel->unk08();
     if (alt)
         goto altBlock;
 
-    alt = ((uint8_t)(state->flagsA >> 2) & 1) != 0;
-    if (state->controller)
-        alt = state->controller->unk20() && state->controller->unk10();
+    alt = ((uint8_t)(state->uiSoundTypeFlags >> 2) & 1) != 0;
+    if (state->pOutputModel)
+        alt = state->pOutputModel->unk20() && state->pOutputModel->unk10();
     if (alt)
         goto altBlock;
 
 normalBlock:
     {
-        if (((uint8_t)(state->flagsB >> 13) & 1) &&
-            !((uint8_t)(state->flagsB >> 9) & 1) &&
-            value > state->limit)
+        if (((uint8_t)(state->uiStateFlags >> 13) & 1) &&
+            !((uint8_t)(state->uiStateFlags >> 9) & 1) &&
+            value > state->fDistanceToListener)
         {
-            state->flagsB &= ~(1u << 13);
+            state->uiStateFlags &= ~(1u << 13);
             state->unk90();
         }
         return true;
@@ -1013,21 +1013,21 @@ normalBlock:
 
 altBlock:
     {
-        uint32_t flagsA = state->flagsA;
+        uint32_t flagsA = state->uiSoundTypeFlags;
         if ((uint8_t)(flagsA >> 4) & 1)
             goto normalBlock;
-        uint32_t flagsB = state->flagsB;
+        uint32_t flagsB = state->uiStateFlags;
         if (!((uint8_t)(flagsB >> 7) & 1))
             goto normalBlock;
         if (!((flagsA & (1u << 11)) || (flagsA & (1u << 13)) || (flagsA & (1u << 12))))
             goto normalBlock;
         if ((uint8_t)(flagsA >> 12) & 1)
             goto normalBlock;
-        if (value >= state->limit)
+        if (value >= state->fDistanceToListener)
             goto normalBlock;
-        state->flagsB = flagsB & ~(1u << 13);
+        state->uiStateFlags = flagsB & ~(1u << 13);
         state->unka0(true);
-        state->flagsB |= (1u << 13);
+        state->uiStateFlags |= (1u << 13);
         return true;
     }
 }
@@ -1036,13 +1036,13 @@ altBlock:
 // @f4 0x141aef6f0
 namespace ns_BSGameSound_SetEmitterPosition {
 // src: reasoned; three floats copied as one value
-struct Point {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-class Sound {
+class BSGameSound {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -1073,22 +1073,22 @@ public:
     virtual void Slot26();
     virtual void Slot27();
     char unk08[0x34];
-    Point position;  // 3c
+    NiPoint3 BackupPosition;  // 3c
 };
 
 // src: reasoned; stores the position and calls vtable slot 27 to apply it. Name unknown.
-void BSGameSound_SetEmitterPosition(Sound* sound, const Point* position)
+void BSGameSound_SetEmitterPosition(BSGameSound* sound, const NiPoint3* position)
 {
-    sound->position = *position;
+    sound->BackupPosition = *position;
     sound->Slot27();
 }
 }   // namespace ns_BSGameSound_SetEmitterPosition
 
 // @f4 0x141aef720
 namespace ns_BSGameSound_GetEmitterPosition {
-struct Object;
+struct BSGameSound;
 
-struct Object
+struct BSGameSound
 {
     virtual void vf0();
     virtual void vf1();
@@ -1122,7 +1122,7 @@ struct Object
 };
 
 
-void BSGameSound_GetEmitterPosition(Object* apArg1)
+void BSGameSound_GetEmitterPosition(BSGameSound* apArg1)
 {
     apArg1->vf28();
 }
@@ -1136,7 +1136,7 @@ struct Result
     virtual float unknown008();
 };
 
-struct Handler
+struct BSISoundOutputModel
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1150,18 +1150,18 @@ struct Handler
     virtual Result* unknown048();
 };
 
-struct Object
+struct BSGameSound
 {
     uint8_t unknown000[0x78];
-    Handler* unknown078;
+    BSISoundOutputModel* pOutputModel;
 };
 
 extern float real_7f7fffff;
 
-float BSGameSound_GetMaxDistance(Object* object)
+float BSGameSound_GetMaxDistance(BSGameSound* object)
 {
-    if (object->unknown078 != NULL && object->unknown078->unknown020())
-        return object->unknown078->unknown048()->unknown008();
+    if (object->pOutputModel != NULL && object->pOutputModel->unknown020())
+        return object->pOutputModel->unknown048()->unknown008();
     return real_7f7fffff;
 }
 }   // namespace ns_BSGameSound_GetMaxDistance
@@ -1748,12 +1748,12 @@ void BSISoundOutputModel_GetUsesHRTF(__int64 self)
 
 // @f4 0x141aefd40
 namespace ns_BSGameSound_IsEnvelopeLoopFast {
-struct Obj {
+struct BSGameSound {
     char m_pad_0x0[0x94];
-    unsigned m_value;
+    unsigned uiSoundTypeFlags;
 };
 
-unsigned BSGameSound_IsEnvelopeLoopFast(Obj* self) { return (self->m_value >> 12) & 1; }
+unsigned BSGameSound_IsEnvelopeLoopFast(BSGameSound* self) { return (self->uiSoundTypeFlags >> 12) & 1; }
 }   // namespace ns_BSGameSound_IsEnvelopeLoopFast
 
 // @f4 0x141aefd50
@@ -1805,19 +1805,19 @@ void* BSGameSound_QBackupPosition(UnkObject* self) {
 
 // @f4 0x141aefda0
 namespace ns_BSGameSound_QFreqDirty {
-struct Obj {
+struct BSGameSound {
     char m_pad_0x0[0x98];
-    unsigned m_value;
+    unsigned uiStateFlags;
 };
 
-unsigned BSGameSound_QFreqDirty(Obj* self) { return (self->m_value >> 15) & 1; }
+unsigned BSGameSound_QFreqDirty(BSGameSound* self) { return (self->uiStateFlags >> 15) & 1; }
 }   // namespace ns_BSGameSound_QFreqDirty
 
 // @f4 0x141aefdb0
 namespace ns_BSGameSound_RecalcAttenuationCurve {
-struct Object;
+struct BSGameSound;
 
-struct Object
+struct BSGameSound
 {
     virtual void vf0();
     virtual void vf1();
@@ -1847,7 +1847,7 @@ struct Object
 };
 
 
-void BSGameSound_RecalcAttenuationCurve(Object* apArg1)
+void BSGameSound_RecalcAttenuationCurve(BSGameSound* apArg1)
 {
     apArg1->vf24();
 }
@@ -1855,16 +1855,16 @@ void BSGameSound_RecalcAttenuationCurve(Object* apArg1)
 
 // @f4 0x141aefdc0
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release {
-struct RefCounted
+struct BSAudioDataSrcBase
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release(RefCounted* apObject)
+void BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release(BSAudioDataSrcBase* apObject)
 {
-	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release

@@ -491,11 +491,11 @@ inline RendererShadowState& GetShadowState() {
     return BSGraphics_pDefaultContext->kShadowState;
 }
 
-struct GraphicsState {
+struct State {
     void BSGraphics_State_SetCameraViewPort(const NiRectFloat& arPort, float afNearDepth, float afFarDepth);
 };
 
-void GraphicsState::BSGraphics_State_SetCameraViewPort(
+void State::BSGraphics_State_SetCameraViewPort(
     const NiRectFloat& arPort,
     float afNearDepth,
     float afFarDepth) {

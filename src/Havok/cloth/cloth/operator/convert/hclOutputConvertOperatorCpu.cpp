@@ -31,25 +31,25 @@ uint64_t hclOutputConvertOperator_ctor(uint8_t* self)
 
 // @f4 0x141ec0fe0
 namespace ns_hclOutputConvertOperator_dtor {
-struct Member10
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct hclOutputConvertOperator
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
+	hkStringPtr m_name;
 };
 extern void* hclOperator_vftable[];
 void hkStringPtr_dtor(void* apThis);
 extern void* hkBaseObject_vftable[];
 
-void hclOutputConvertOperator_dtor(Object* apThis)
+void hclOutputConvertOperator_dtor(hclOutputConvertOperator* apThis)
 {
 	apThis->pVtable = hclOperator_vftable;
-	hkStringPtr_dtor(&apThis->k10);
+	hkStringPtr_dtor(&apThis->m_name);
 	apThis->pVtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hclOutputConvertOperator_dtor

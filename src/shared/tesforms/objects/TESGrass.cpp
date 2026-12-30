@@ -18,45 +18,45 @@ extern void TESModel_ctor(void* model);
 extern void* TESGrass_vftable_TESBoundObject[];
 extern void* TESGrass_vftable_TESModel[];
 
-struct LocalTESGrass
+struct TESGrass
 {
     void* vtableTESBoundObject;         // 00
     uint8_t unk08[0x1a - 0x08];         // 08
-    uint8_t formType;                   // 1a
+    uint8_t cFormType;                   // 1a
     uint8_t unk1b[0x68 - 0x1b];         // 1b
     void* vtableTESModel;               // 68
     uint8_t unk70[0x98 - 0x70];         // 70
-    uint8_t density;                    // 98
-    uint8_t minSlopeDegrees;            // 99
-    uint8_t maxSlopeDegrees;            // 9a
+    uint8_t Data_cDensity;                    // 98
+    uint8_t Data_cMinSlopeDegrees;            // 99
+    uint8_t Data_cMaxSlopeDegrees;            // 9a
     uint8_t pad9b;                      // 9b
-    uint16_t distanceFromWaterLevel;    // 9c
+    uint16_t Data_sDistanceFromWaterLevel;    // 9c
     uint16_t pad9e;                     // 9e
-    uint32_t underwater;                // a0
-    float positionRange;                // a4
-    float heightRange;                  // a8
-    float colorRange;                   // ac
-    float wavePeriod;                   // b0
-    uint8_t flags;                      // b4
+    uint32_t Data_eUnderwater;                // a0
+    float Data_fPositionRange;                // a4
+    float Data_fHeightRange;                  // a8
+    float Data_fColorRange;                   // ac
+    float Data_fWavePeriod;                   // b0
+    uint8_t Data_cFlags;                      // b4
 };
 
-LocalTESGrass* TESGrass_ctor(LocalTESGrass* self)
+TESGrass* TESGrass_ctor(TESGrass* self)
 {
     TESBoundObject_ctor(self);
     TESModel_ctor(&self->vtableTESModel);
     self->vtableTESBoundObject = TESGrass_vftable_TESBoundObject;
     self->vtableTESModel = TESGrass_vftable_TESModel;
-    self->formType = 0x27;
-    self->density = 30;
-    self->minSlopeDegrees = 0;
-    self->maxSlopeDegrees = 90;
-    self->distanceFromWaterLevel = 0;
-    self->underwater = 0;
-    self->positionRange = 32.0f;
-    self->heightRange = 0.2f;
-    self->colorRange = 0.5f;
-    self->wavePeriod = 10.0f;
-    self->flags = 0;
+    self->cFormType = 0x27;
+    self->Data_cDensity = 30;
+    self->Data_cMinSlopeDegrees = 0;
+    self->Data_cMaxSlopeDegrees = 90;
+    self->Data_sDistanceFromWaterLevel = 0;
+    self->Data_eUnderwater = 0;
+    self->Data_fPositionRange = 32.0f;
+    self->Data_fHeightRange = 0.2f;
+    self->Data_fColorRange = 0.5f;
+    self->Data_fWavePeriod = 10.0f;
+    self->Data_cFlags = 0;
     return self;
 }
 }   // namespace ns_TESGrass_ctor
@@ -529,7 +529,7 @@ public:
     uint8_t pad08[0x30 - 0x08];
 };
 
-struct GrassData
+struct GRASS_DATA
 {
     uint64_t m_values[4];
 };
@@ -539,7 +539,7 @@ class TESGrass : public TESBoundObject, public TESModel
 public:
     bool Load(TESFile* file);
 
-    GrassData m_data;   // 98
+    GRASS_DATA m_data;   // 98
 };
 
 // src: RTTI (TESGrass vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -829,12 +829,12 @@ TESGrass* ConcreteFormFactory<TESGrass, static_cast<ENUM_FORM_ID>(39)>::DoCreate
 
 // @f4 0x14031afd0
 namespace ns_TESGrass_GetColorRange {
-struct Obj {
+struct TESGrass {
     char m_pad_0x0[0xac];
-    float m_value;
+    float Data_fColorRange;
 };
 
-float TESGrass_GetColorRange(Obj* self) { return self->m_value; }
+float TESGrass_GetColorRange(TESGrass* self) { return self->Data_fColorRange; }
 }   // namespace ns_TESGrass_GetColorRange
 
 // @f4 0x14031afe0
@@ -890,12 +890,12 @@ void* ConcreteFormFactory_TESGrass_39_GetFormName(UnkObject* self) {
 
 // @f4 0x14031b030
 namespace ns_TESGrass_GetHeightRange {
-struct Obj {
+struct TESGrass {
     char m_pad_0x0[0xa8];
-    float m_value;
+    float Data_fHeightRange;
 };
 
-float TESGrass_GetHeightRange(Obj* self) { return self->m_value; }
+float TESGrass_GetHeightRange(TESGrass* self) { return self->Data_fHeightRange; }
 }   // namespace ns_TESGrass_GetHeightRange
 
 // @f4 0x14031b040
@@ -1028,12 +1028,12 @@ OBJECT_TYPE GetTESGrassFactoryObjectType(const IFormFactory*)
 
 // @f4 0x14031b0d0
 namespace ns_TESGrass_GetPositionRange {
-struct Obj {
+struct TESGrass {
     char m_pad_0x0[0xa4];
-    float m_value;
+    float Data_fPositionRange;
 };
 
-float TESGrass_GetPositionRange(Obj* self) { return self->m_value; }
+float TESGrass_GetPositionRange(TESGrass* self) { return self->Data_fPositionRange; }
 }   // namespace ns_TESGrass_GetPositionRange
 
 // @f4 0x14031b0e0
@@ -1097,12 +1097,12 @@ bool Object::TESGrass_GetVertexLighting() const
 
 // @f4 0x14031b110
 namespace ns_TESGrass_GetWavePeriod {
-struct Obj {
+struct TESGrass {
     char m_pad_0x0[0xb0];
-    float m_value;
+    float Data_fWavePeriod;
 };
 
-float TESGrass_GetWavePeriod(Obj* self) { return self->m_value; }
+float TESGrass_GetWavePeriod(TESGrass* self) { return self->Data_fWavePeriod; }
 }   // namespace ns_TESGrass_GetWavePeriod
 
 // @f4 0x14031b120
@@ -1123,12 +1123,12 @@ void SetByteBitAtB4Mask4(uint8_t* fields, bool enabled) {
 
 // @f4 0x14031b150
 namespace ns_TESGrass_SetUnderwaterState {
-struct Obj {
+struct TESGrass {
     char m_pad[0xa0];
-    int m_value;
+    int Data_eUnderwater;
 };
 
-void TESGrass_SetUnderwaterState(Obj* self, int v) { self->m_value = v; }
+void TESGrass_SetUnderwaterState(TESGrass* self, int v) { self->Data_eUnderwater = v; }
 }   // namespace ns_TESGrass_SetUnderwaterState
 
 // @f4 0x14031b160

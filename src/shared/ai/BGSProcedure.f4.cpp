@@ -26,12 +26,12 @@ struct UnkArray_1406c1780
     BSTArrayBase base;
 };
 
-struct UnkList_1406c1780
+struct ParameterArray
 {
-    UnkList_1406c1780() { unk18 = false; }
+    ParameterArray() { bPointerMode = false; }
 
-    UnkArray_1406c1780 unk00;
-    bool unk18;
+    UnkArray_1406c1780 ParametersA;
+    bool bPointerMode;
 };
 
 class BGSProcedureBase
@@ -48,7 +48,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList_1406c1780 unk08;
+    ParameterArray unk08;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

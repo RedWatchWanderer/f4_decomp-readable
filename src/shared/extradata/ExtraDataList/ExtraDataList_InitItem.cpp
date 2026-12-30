@@ -299,7 +299,7 @@ public:
     BSExtraData** ppTail;
     unsigned char* pFlags;
 };
-class ListLock
+class BSReadWriteLock
 {
 public:
     void BSReadWriteLock_LockForWrite();   // BSReadWriteLock::LockForWrite
@@ -310,10 +310,10 @@ public:
 class WriteLocker
 {
 public:
-    explicit WriteLocker(ListLock& lock) : m_lock(&lock) { m_lock->BSReadWriteLock_LockForWrite(); }
+    explicit WriteLocker(BSReadWriteLock& lock) : m_lock(&lock) { m_lock->BSReadWriteLock_LockForWrite(); }
     ~WriteLocker() { if (m_lock) m_lock->BSReadWriteLock_UnlockWrite(); }
 private:
-    ListLock* m_lock;
+    BSReadWriteLock* m_lock;
 };
 // Tags the allocations of one scope with a memory context.
 class MemoryContextScope
@@ -345,7 +345,7 @@ public:
 
     unsigned uiRefCount;
     BaseExtraList ExtraData;
-    ListLock ExtraRWLock;
+    BSReadWriteLock ExtraRWLock;
 };
 
 inline unsigned GetID(const void* form) { return static_cast<unsigned>(reinterpret_cast<uintptr_t>(form)); }

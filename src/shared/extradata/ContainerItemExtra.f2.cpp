@@ -21,9 +21,9 @@ bool ContainerItemExtra_Compare(SEA90* x, SEA90* y)
 // @f4 0x14007eaf0
 namespace ns_ContainerItemExtra_IsDefault {
 extern "C" float real_3f800000;
-struct SEAF0 { void* p; char pad[8]; float f; };
+struct ContainerItemExtra { void* p; char pad[8]; float f; };
 
-bool ContainerItemExtra_IsDefault(SEAF0* s)
+bool ContainerItemExtra_IsDefault(ContainerItemExtra* s)
 {
     return s->p == 0 && s->f == real_3f800000;
 }
@@ -31,18 +31,18 @@ bool ContainerItemExtra_IsDefault(SEAF0* s)
 
 // @f4 0x14007eb10
 namespace ns_ContainerItemExtra_IsEmpty {
-struct Entry {
-    void* owner;
+struct ContainerItemExtra {
+    void* pOwnerForm;
     uint8_t unk08[8];
-    float value;
+    float fHealthMult;
 };
 
 extern const float real_3f800000;
 
 // True when the entry has no owner and its value equals the default.
-bool ContainerItemExtra_IsEmpty(const Entry* entry)
+bool ContainerItemExtra_IsEmpty(const ContainerItemExtra* entry)
 {
-    return !entry->owner && entry->value == real_3f800000;
+    return !entry->pOwnerForm && entry->fHealthMult == real_3f800000;
 }
 }   // namespace ns_ContainerItemExtra_IsEmpty
 

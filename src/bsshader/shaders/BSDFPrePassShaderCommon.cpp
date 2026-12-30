@@ -10,10 +10,10 @@
 namespace ns_BSDFPrePassShaderMacros_Get {
 // One preprocessor define handed to the shader compiler: a name and its value, the list ending with an
 // all-null entry.
-struct ShaderDefine
+struct ShaderMacro
 {
-    const char* name;        // 0x00
-    const char* definition;  // 0x08
+    const char* Name;        // 0x00
+    const char* Definition;  // 0x08
 };
 
 extern char buffer_BSDFPrePassShaderCommon[20];         // text of the batch instance limit
@@ -24,193 +24,193 @@ extern bool BSShaderManager_St_bDeferredRGBEmit;             // emissive output 
 int snprintf_s_20(char* buffer, size_t bufferSize, const char* format, ...);
 
 // Fills the define list for a lighting shader technique from its flag bits and returns the list.
-ShaderDefine* BSDFPrePassShaderMacros_Get(uint32_t technique, ShaderDefine* defines)
+ShaderMacro* BSDFPrePassShaderMacros_Get(uint32_t technique, ShaderMacro* defines)
 {
     uint32_t count = 0;
 
     if (technique & 0x1)
     {
         count = 1;
-        defines[0].name = "VC";
-        defines[0].definition = "";
+        defines[0].Name = "VC";
+        defines[0].Definition = "";
     }
     if (technique & 0x2)
     {
-        defines[count].name = "TEXTURE";
-        defines[count].definition = "";
+        defines[count].Name = "TEXTURE";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x4)
     {
-        defines[count].name = "SKINNED";
-        defines[count].definition = "";
+        defines[count].Name = "SKINNED";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x8)
     {
-        defines[count].name = "NORMALS";
-        defines[count].definition = "";
+        defines[count].Name = "NORMALS";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x10)
     {
-        defines[count].name = "BINORMAL_TANGENT";
-        defines[count].definition = "";
+        defines[count].Name = "BINORMAL_TANGENT";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x20)
     {
-        defines[count].name = "LANDSCAPE";
-        defines[count].definition = "";
+        defines[count].Name = "LANDSCAPE";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x40)
     {
-        defines[count].name = "EYE";
-        defines[count].definition = "";
+        defines[count].Name = "EYE";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x80)
     {
-        defines[count].name = "GRASS";
-        defines[count].definition = "";
+        defines[count].Name = "GRASS";
+        defines[count].Definition = "";
         ++count;
-        defines[count].name = "MAX_ACTOR_VEGETATION_COLLISION";
-        defines[count].definition = "4";
+        defines[count].Name = "MAX_ACTOR_VEGETATION_COLLISION";
+        defines[count].Definition = "4";
         ++count;
     }
     if (technique & 0x100)
     {
-        defines[count].name = "ALPHA_TEST";
-        defines[count].definition = "";
+        defines[count].Name = "ALPHA_TEST";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x200)
     {
-        defines[count].name = "LOD_LANDSCAPE";
-        defines[count].definition = "";
+        defines[count].Name = "LOD_LANDSCAPE";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x400)
     {
         if (technique & 0x800000)
         {
-            defines[count].definition = "";
-            defines[count].name = "SPLINE";
+            defines[count].Definition = "";
+            defines[count].Name = "SPLINE";
             ++count;
         }
         else
         {
-            defines[count].definition = "";
-            defines[count].name = "TREE_ANIM";
+            defines[count].Definition = "";
+            defines[count].Name = "TREE_ANIM";
             ++count;
         }
     }
     if (technique & 0x1000)
     {
-        defines[count].name = "CHARACTER_LIGHT_MASK";
-        defines[count].definition = "";
+        defines[count].Name = "CHARACTER_LIGHT_MASK";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x2000)
     {
-        defines[count].name = "MODELSPACENORMALS";
-        defines[count].definition = "";
+        defines[count].Name = "MODELSPACENORMALS";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x4000)
     {
-        defines[count].name = "GLOWMAP";
-        defines[count].definition = "";
+        defines[count].Name = "GLOWMAP";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x8000)
     {
-        defines[count].name = "BLEND";
-        defines[count].definition = "";
+        defines[count].Name = "BLEND";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x800)
     {
         if (technique & 0x10000)
         {
-            defines[count].definition = "";
-            defines[count].name = "SKEW_SPECULAR_ALPHA";
+            defines[count].Definition = "";
+            defines[count].Name = "SKEW_SPECULAR_ALPHA";
             ++count;
         }
         else
         {
-            defines[count].definition = "";
-            defines[count].name = "LOD_OBJECT_INSTANCED";
+            defines[count].Definition = "";
+            defines[count].Name = "LOD_OBJECT_INSTANCED";
             ++count;
         }
     }
     if ((technique & 0x10000) && !(technique & 0x800))
     {
-        defines[count].name = "MENU_SCREEN";
-        defines[count].definition = "";
+        defines[count].Name = "MENU_SCREEN";
+        defines[count].Definition = "";
         ++count;
     }
     if ((technique & 0x800000) && !(technique & 0x400))
     {
-        defines[count].name = "PIPBOY_SCREEN";
-        defines[count].definition = "";
+        defines[count].Name = "PIPBOY_SCREEN";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x40000)
     {
-        defines[count].name = "SKIN_TINT";
-        defines[count].definition = "";
+        defines[count].Name = "SKIN_TINT";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x80000)
     {
-        defines[count].name = "TESSELLATE_DISP_HEIGHT";
-        defines[count].definition = "";
+        defines[count].Name = "TESSELLATE_DISP_HEIGHT";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x100000)
     {
-        defines[count].name = "TESSELLATE_DISP_NORMALS";
-        defines[count].definition = "";
+        defines[count].Name = "TESSELLATE_DISP_NORMALS";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x200000)
     {
-        defines[count].name = "DISMEMBERMENT";
-        defines[count].definition = "";
+        defines[count].Name = "DISMEMBERMENT";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x400000)
     {
-        defines[count].name = "DISMEMBERMENT_MEATCUFF";
-        defines[count].definition = "";
+        defines[count].Name = "DISMEMBERMENT_MEATCUFF";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x1000000)
     {
-        defines[count].name = "ADDITIONAL_ALPHA_MASK";
-        defines[count].definition = "";
+        defines[count].Name = "ADDITIONAL_ALPHA_MASK";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x2000000)
     {
-        defines[count].name = "LAND_LOD_BLEND";
-        defines[count].definition = "";
+        defines[count].Name = "LAND_LOD_BLEND";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x8000000)
     {
         if (technique & 0x10000000)
         {
-            defines[count].name = "MERGE_INSTANCED";
-            defines[count].definition = "";
+            defines[count].Name = "MERGE_INSTANCED";
+            defines[count].Definition = "";
             ++count;
         }
         else
         {
-            defines[count].name = "INSTANCED";
-            defines[count].definition = "";
+            defines[count].Name = "INSTANCED";
+            defines[count].Definition = "";
             ++count;
             if (!(S4_BSDFPrePassShaderCommon & 1))
             {
@@ -218,58 +218,58 @@ ShaderDefine* BSDFPrePassShaderMacros_Get(uint32_t technique, ShaderDefine* defi
                 snprintf_s_20(buffer_BSDFPrePassShaderCommon, sizeof(buffer_BSDFPrePassShaderCommon), "%u", 455);
                 maxInstances_BSDFPrePassShaderCommon = buffer_BSDFPrePassShaderCommon;
             }
-            defines[count].definition = maxInstances_BSDFPrePassShaderCommon;
-            defines[count].name = "WIN32_MAX_BATCH_INSTANCES";
+            defines[count].Definition = maxInstances_BSDFPrePassShaderCommon;
+            defines[count].Name = "WIN32_MAX_BATCH_INSTANCES";
             ++count;
         }
     }
     else if (technique & 0x10000000)
     {
-        defines[count].definition = "";
-        defines[count].name = "COMBINED";
+        defines[count].Definition = "";
+        defines[count].Name = "COMBINED";
         ++count;
     }
     if (technique & 0x4000000)
     {
-        defines[count].name = "GRADIENT_REMAP";
-        defines[count].definition = "";
+        defines[count].Name = "GRADIENT_REMAP";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x20000000)
     {
-        defines[count].name = "CLIP_VOLUME";
-        defines[count].definition = "";
+        defines[count].Name = "CLIP_VOLUME";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x40000000)
     {
-        defines[count].name = "BONE_TINTING";
-        defines[count].definition = "";
+        defines[count].Name = "BONE_TINTING";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x80000000)
     {
-        defines[count].name = "FACE";
-        defines[count].definition = "";
+        defines[count].Name = "FACE";
+        defines[count].Definition = "";
         ++count;
     }
     if (technique & 0x20000)
     {
-        defines[count].name = "HAIR";
-        defines[count].definition = "";
+        defines[count].Name = "HAIR";
+        defines[count].Definition = "";
         ++count;
     }
     if (BSShaderManager_St_bDeferredRGBEmit)
     {
-        defines[count].name = "RGBEMIT";
-        defines[count].definition = "";
+        defines[count].Name = "RGBEMIT";
+        defines[count].Definition = "";
         ++count;
     }
-    defines[count].name = "MOTION_VECTORS";
-    defines[count].definition = "";
+    defines[count].Name = "MOTION_VECTORS";
+    defines[count].Definition = "";
     const uint32_t end = count + 1;
-    defines[end].name = NULL;
-    defines[end].definition = NULL;
+    defines[end].Name = NULL;
+    defines[end].Definition = NULL;
     return defines;
 }
 }   // namespace ns_BSDFPrePassShaderMacros_Get

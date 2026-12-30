@@ -220,15 +220,15 @@ uint8_t QuickContainerStateData_operator_eq(int64_t argument1,int64_t argument2)
 // @f4 0x140a8fcb0
 namespace ns_QuickContainerStateData_IsStealingMode {
 // src: reasoned name. An object with a 32-bit kind at +0xac.
-struct KindAtac {
+struct QuickContainerStateData {
     char unk00[0xac];
-    uint32_t kind;  // ac
+    uint32_t eMode;  // ac
 };
 
 // src: reasoned name (one instance of a test template). Whether the kind is 6 or 7.
-bool QuickContainerStateData_IsStealingMode(const KindAtac* object)
+bool QuickContainerStateData_IsStealingMode(const QuickContainerStateData* object)
 {
-    return object->kind - 6 <= 1;
+    return object->eMode - 6 <= 1;
 }
 }   // namespace ns_QuickContainerStateData_IsStealingMode
 
@@ -236,9 +236,9 @@ bool QuickContainerStateData_IsStealingMode(const KindAtac* object)
 namespace ns_QuickContainerStateData_CanNavigateList {
 // QuickContainerStateData_CanNavigateList: whether the 32-bit value at +0x80 is not zero.
 // src: reasoned (name unknown)
-struct Object {
+struct QuickContainerStateData {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t ItemDataA_ExtendedBuffer_Core_Buffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -253,29 +253,29 @@ struct Object {
     uint64_t unk68;  // 68
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
-    uint32_t value;  // 80
+    uint32_t ItemDataA_iSize;  // 80
 
     bool QuickContainerStateData_CanNavigateList();
 };
 
-bool Object::QuickContainerStateData_CanNavigateList()
+bool QuickContainerStateData::QuickContainerStateData_CanNavigateList()
 {
-    return value != 0;
+    return ItemDataA_iSize != 0;
 }
 }   // namespace ns_QuickContainerStateData_CanNavigateList
 
 // @f4 0x140a8fcf0
 namespace ns_QuickContainerStateData_IsBasicContainer {
 // src: reasoned name. The fields this function touches.
-struct Record {
+struct QuickContainerStateData {
     char unk0[0xac];
-    uint32_t kind;  // ac
+    uint32_t eMode;  // ac
 };
 
 // src: reasoned name. Whether the kind is 6 or 0.
-bool QuickContainerStateData_IsBasicContainer(const Record* record)
+bool QuickContainerStateData_IsBasicContainer(const QuickContainerStateData* record)
 {
-    uint32_t kind = record->kind;
+    uint32_t kind = record->eMode;
     if (kind == 6 || kind == 0) {
         return true;
     }
@@ -286,15 +286,15 @@ bool QuickContainerStateData_IsBasicContainer(const Record* record)
 // @f4 0x140a8fd10
 namespace ns_QuickContainerStateData_ShouldHideItemList {
 // src: reasoned name. An object with a 32-bit kind at +0xac.
-struct KindAtac {
+struct QuickContainerStateData {
     char unk00[0xac];
-    uint32_t kind;  // ac
+    uint32_t eMode;  // ac
 };
 
 // src: reasoned name (one instance of a test template). Whether the kind is 4 or 5.
-bool QuickContainerStateData_ShouldHideItemList(const KindAtac* object)
+bool QuickContainerStateData_ShouldHideItemList(const QuickContainerStateData* object)
 {
-    return object->kind - 4 <= 1;
+    return object->eMode - 4 <= 1;
 }
 }   // namespace ns_QuickContainerStateData_ShouldHideItemList
 
@@ -658,14 +658,14 @@ struct ShortSmallArray {
 
 bool BSTArray_CopyTo_ushort_8(const ShortSmallArray* apSrc, ShortSmallArray& arDst) throw();
 
-struct InventoryHandle {
+struct Handle {
 	uint64_t id;
 };
-void InventoryInterface_Handle_ctor_BGSInventoryInterface(InventoryHandle* apThis, const InventoryHandle* apOther) throw();
+void InventoryInterface_Handle_ctor_BGSInventoryInterface(Handle* apThis, const Handle* apOther) throw();
 
 class InventoryUserUIInterfaceEntry {
 public:
-	InventoryHandle handle;
+	Handle handle;
 	ShortSmallArray stackA;
 	InventoryUserUIInterfaceEntry(const InventoryUserUIInterfaceEntry& rhs) throw() {
 		InventoryInterface_Handle_ctor_BGSInventoryInterface(&handle, &rhs.handle);
@@ -779,25 +779,25 @@ void HUDQuickContainerDataModel::PopulateItemList(BSTSmallArray<InventoryItemDis
 // @f4 0x140a92300
 namespace ns_HUDQuickContainerDataModel_AddTempDroppedItems {
 // src: reasoned name. An object with a list at +0x100.
-struct ListOwner100 {
+struct TESObjectREFR {
     char unk000[0x100];
-    void* list;  // 100
+    void* spExtraList;  // 100
 };
 
 // src: reasoned name. What the walk is given: the owner and where to record a find.
 struct OwnerFindContext {
-    ListOwner100* owner;  // 00
+    TESObjectREFR* owner;  // 00
     bool* found;          // 08
 };
 
 void ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(void* list, OwnerFindContext* context);  // the walk
 
 // src: reasoned name (the first parameter is unused). Whether the walk over the owner's list finds a match.
-bool HUDQuickContainerDataModel_AddTempDroppedItems(void* unused, ListOwner100* owner)
+bool HUDQuickContainerDataModel_AddTempDroppedItems(void* unused, TESObjectREFR* owner)
 {
     bool found = false;
     OwnerFindContext context = {owner, &found};
-    ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(owner->list, &context);
+    ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(owner->spExtraList, &context);
     return found;
 }
 }   // namespace ns_HUDQuickContainerDataModel_AddTempDroppedItems
@@ -1190,18 +1190,18 @@ public:
 };
 
 // src: reasoned name. An object with a flag at +0x118 guarded by the lock at +0x11c.
-struct LockedFlagF118L11c {
+struct HUDQuickContainerDataModel {
     char unk00[0x118];
-    bool flag;            // 118
+    bool RolloverSuppressed_OptionalValue_AlignedBuffer;            // 118
     char pad[0x3];
     BSSpinLock lock;      // 11c
 };
 
 // src: reasoned name (one instance of a template). Reads the flag under the lock.
-bool HUDQuickContainerDataModel_GetRolloverSuppressed(LockedFlagF118L11c* object)
+bool HUDQuickContainerDataModel_GetRolloverSuppressed(HUDQuickContainerDataModel* object)
 {
     BSAutoSpinLock locker(&object->lock);
-    return object->flag;
+    return object->RolloverSuppressed_OptionalValue_AlignedBuffer;
 }
 }   // namespace ns_HUDQuickContainerDataModel_GetRolloverSuppressed
 
@@ -1209,23 +1209,23 @@ bool HUDQuickContainerDataModel_GetRolloverSuppressed(LockedFlagF118L11c* object
 namespace ns_HUDQuickContainerDataModel_GetPipboyActive {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
 
-struct LockedHolder {
+struct HUDQuickContainerDataModel {
     uint8_t unk000[0x1a0];
-    uint8_t state1a0;
-    uint8_t flag1a1;
+    uint8_t IsPipboyActive_EventDataStruct_OptionalValue_AlignedBuffer;
+    uint8_t IsPipboyActive_EventDataStruct_OptionalValue_hasValue;
     uint8_t unk1a2[0x1a4 - 0x1a2];
     BSSpinLock lock;
 };
 
-bool HUDQuickContainerDataModel_GetPipboyActive(LockedHolder* holder)
+bool HUDQuickContainerDataModel_GetPipboyActive(HUDQuickContainerDataModel* holder)
 {
     BSSpinLock* lock = &holder->lock;
     BSSpinLock_Lock(lock, 0);
 
     bool result = false;
-    if (holder->flag1a1 != 0)
+    if (holder->IsPipboyActive_EventDataStruct_OptionalValue_hasValue != 0)
     {
-        result = (holder->state1a0 == 1);
+        result = (holder->IsPipboyActive_EventDataStruct_OptionalValue_AlignedBuffer == 1);
     }
 
     if (lock != 0)
@@ -1510,10 +1510,10 @@ public:
 };
 
 
-struct Info
+struct TESBoundObject
 {
     char pad[0x1a];
-    uint8_t kind;               // 0x1a
+    uint8_t cFormType;               // 0x1a
 };
 
 struct Reference
@@ -1521,11 +1521,11 @@ struct Reference
     char pad00[0x20];
     RefBase ref;      // 0x20
     char pad30[0xe0 - 0x30];
-    Info* info;       // 0xe0
+    TESBoundObject* info;       // 0xe0
 };
 
 struct BSPointerHandle;
-struct Part
+struct TESObjectREFR
 {
     BSPointerHandle TESObjectREFR_GetHandle();
 };
@@ -1542,9 +1542,9 @@ struct Cache
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const BSPointerHandle* handle, Reference** reference);
-Part* Workshop_GetWorkshop(Reference* reference);
-bool TESObjectREFR_IsActivationBlocked(Part* part);
-bool TESFurniture_IsWorkbench(Info* info, void* arg);
+TESObjectREFR* Workshop_GetWorkshop(Reference* reference);
+bool TESObjectREFR_IsActivationBlocked(TESObjectREFR* part);
+bool TESFurniture_IsWorkbench(TESBoundObject* info, void* arg);
 
 // src: PC_PDB_2019 0x140a93760 (HUDQuickContainerDataModel.cpp lambda operator())
 struct Getter
@@ -1566,9 +1566,9 @@ BSPointerHandle Getter::HUDQuickContainerDataModel_lambda_4b60d288_operator_call
     Reference* spcontainer = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&result, &spcontainer);
     Reference* ref = spcontainer;
-    if (ref->info->kind == 0x2a)
+    if (ref->info->cFormType == 0x2a)
     {
-        Part* part = Workshop_GetWorkshop(ref);
+        TESObjectREFR* part = Workshop_GetWorkshop(ref);
         if (part && !TESObjectREFR_IsActivationBlocked(part) && ref->info && TESFurniture_IsWorkbench(ref->info, 0))
         {
             result = part->TESObjectREFR_GetHandle();
@@ -6214,7 +6214,7 @@ struct LockedContainer;
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6e1e0665(LockedContainer* container, LockedVisitor& visitor) throw();
 
 // src: reasoned name. An owner keeping a container at +0x58 behind a reader/writer lock at +0x78.
-struct LockedContainerOwner {
+struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
@@ -6222,7 +6222,7 @@ struct LockedContainerOwner {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_6e1e0665(LockedContainerOwner* owner, LockedVisitor& visitor)
+void BGSInventoryList_ForEach_lambda_6e1e0665(BGSInventoryList* owner, LockedVisitor& visitor)
 {
     BSAutoReadLock locker(&owner->lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6e1e0665(reinterpret_cast<LockedContainer*>(owner->container), visitor);
@@ -6348,7 +6348,7 @@ struct LockedContainer;
 void BSTArray_ForEach_HealthiestBatteryCollector(LockedContainer* container, LockedVisitor& visitor) throw();
 
 // src: reasoned name. An owner keeping a container at +0x58 behind a reader/writer lock at +0x78.
-struct LockedContainerOwner {
+struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
@@ -6356,7 +6356,7 @@ struct LockedContainerOwner {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_HealthiestBatteryCollector(LockedContainerOwner* owner, LockedVisitor& visitor)
+void BGSInventoryList_ForEach_HealthiestBatteryCollector(BGSInventoryList* owner, LockedVisitor& visitor)
 {
     BSAutoReadLock locker(&owner->lock);
     BSTArray_ForEach_HealthiestBatteryCollector(reinterpret_cast<LockedContainer*>(owner->container), visitor);
@@ -6365,57 +6365,57 @@ void BGSInventoryList_ForEach_HealthiestBatteryCollector(LockedContainerOwner* o
 
 // @f4 0x140a98320
 namespace ns_TESContainer_ForEachContainerObject_lambda_8fb24c64 {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
     uint32_t limit;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t HUDQuickContainerDataModel_lambda_6e1e0665_operator_call(void* owner, Target* target);
+uint32_t HUDQuickContainerDataModel_lambda_6e1e0665_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->limit = count < 1 ? 1 : count;
         result = HUDQuickContainerDataModel_lambda_6e1e0665_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_8fb24c64(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_8fb24c64(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -6752,7 +6752,7 @@ void InventoryUserUIInterface::ForEachEntry(Unknown_Lambda& arForEachFunc)
 
 // @f4 0x140a98690
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_b0f377e1 {
-struct InventoryInterfaceHandle
+struct Handle
 {
     uint64_t value;
 };
@@ -6762,11 +6762,11 @@ struct BGSInventoryInterface;
 
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
-const BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(BGSInventoryInterface* interface, const InventoryInterfaceHandle& handle);
+const BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(BGSInventoryInterface* interface, const Handle& handle);
 
 struct lambda_9e6bff8b1a74fabc665ec2088b6c2eac
 {
-    const InventoryInterfaceHandle* handle;
+    const Handle* handle;
     uint32_t* itemStackID;
     uint32_t* ourStackID;
     const void* functor;
@@ -6776,7 +6776,7 @@ void BGSInventoryItem_ForEachStack_lambda_49a499ea(const BGSInventoryItem* item,
 
 struct InventoryUserUIInterfaceEntry
 {
-    InventoryInterfaceHandle hInvHandle;
+    Handle hInvHandle;
     uint8_t usStackIndexA[24];
 
 };
@@ -6799,7 +6799,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_b0f377e1(const Inven
 
 // @f4 0x140a98700
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_c4ac2de4 {
-struct InventoryInterfaceHandle
+struct Handle
 {
     uint64_t value;
 };
@@ -6809,11 +6809,11 @@ struct BGSInventoryInterface;
 
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
-const BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(BGSInventoryInterface* interface, const InventoryInterfaceHandle& handle);
+const BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(BGSInventoryInterface* interface, const Handle& handle);
 
 struct lambda_9e6bff8b1a74fabc665ec2088b6c2eac
 {
-    const InventoryInterfaceHandle* handle;
+    const Handle* handle;
     uint32_t* itemStackID;
     uint32_t* ourStackID;
     const void* functor;
@@ -6823,7 +6823,7 @@ void BGSInventoryItem_ForEachStack_lambda_9e6bff8b(const BGSInventoryItem* item,
 
 struct InventoryUserUIInterfaceEntry
 {
-    InventoryInterfaceHandle hInvHandle;
+    Handle hInvHandle;
     uint8_t usStackIndexA[24];
 
     void ForEachEntryStack(const void* arFunctor) const;
@@ -6868,7 +6868,7 @@ struct SmallArrayUInt16 {
 	uint32_t size;
 };
 
-struct Entry {
+struct InventoryUserUIInterfaceEntry {
 	char pad00[8];
 	SmallArrayUInt16 usStackIndexA;
 };
@@ -6882,19 +6882,19 @@ struct ItemFunctor {
 
 // captures of the barter menu stack lambda, all by reference
 struct Lambda {
-	const Entry& entry;
+	const InventoryUserUIInterfaceEntry& entry;
 	uint32_t& uiourStackID;
 	uint32_t& uiitemStackID;
 	const ItemFunctor& functor;
 };
 
-struct LocalBGSInventoryItem {
+struct BGSInventoryItem {
 	void* pObject;
 	Stack* spStackData;
 };
 
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
-ForEachResult BGSInventoryItem_ForEachStack_lambda_49a499ea(const LocalBGSInventoryItem* apItem, const Lambda& arFunctor)
+ForEachResult BGSInventoryItem_ForEachStack_lambda_49a499ea(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
 	ForEachResult result = kContinue;
 	Stack* s = apItem->spStackData;
@@ -6939,7 +6939,7 @@ struct SmallArrayUInt16 {
 	uint32_t size;
 };
 
-struct Entry {
+struct InventoryUserUIInterfaceEntry {
 	char pad00[8];
 	SmallArrayUInt16 usStackIndexA;
 };
@@ -6953,19 +6953,19 @@ struct ItemFunctor {
 
 // captures of the barter menu stack lambda, all by reference
 struct Lambda {
-	const Entry& entry;
+	const InventoryUserUIInterfaceEntry& entry;
 	uint32_t& uiourStackID;
 	uint32_t& uiitemStackID;
 	const ItemFunctor& functor;
 };
 
-struct LocalBGSInventoryItem {
+struct BGSInventoryItem {
 	void* pObject;
 	Stack* spStackData;
 };
 
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
-ForEachResult BGSInventoryItem_ForEachStack_lambda_9e6bff8b(const LocalBGSInventoryItem* apItem, const Lambda& arFunctor)
+ForEachResult BGSInventoryItem_ForEachStack_lambda_9e6bff8b(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
 	ForEachResult result = kContinue;
 	Stack* s = apItem->spStackData;
@@ -8208,24 +8208,24 @@ int32_t SortedInsert_InventoryUserUIUtils(SortedArray* entries, const ArrayEntry
 
 // @f4 0x140a99ee0
 namespace ns_InventoryUserUIInterface_UpdateInventory_Full_lambda_c8b619b8 {
-struct Object;
+struct InventoryUserUIInterface;
 
-struct Object
+struct InventoryUserUIInterface
 {
 	char pad00[0x78];
-	unsigned char u78;
+	unsigned char bEntriesInvalid;
 };
 
 unsigned __int64 InventoryUserUIInterface_ClearEntries();
-unsigned __int64 InventoryUserUIInterface_AddEntries_lambda_c8b619b8(Object*, unsigned __int64, unsigned __int64);
+unsigned __int64 InventoryUserUIInterface_AddEntries_lambda_c8b619b8(InventoryUserUIInterface*, unsigned __int64, unsigned __int64);
 
-void InventoryUserUIInterface_UpdateInventory_Full_lambda_c8b619b8(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void InventoryUserUIInterface_UpdateInventory_Full_lambda_c8b619b8(InventoryUserUIInterface* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	unsigned __int64 clearEntries = InventoryUserUIInterface_ClearEntries();
 	unsigned __int64 v0 = clearEntries;
 	unsigned __int64 c8b619b = InventoryUserUIInterface_AddEntries_lambda_c8b619b8(apThis, auiArg1, auiArg2);
 	unsigned __int64 v1 = c8b619b;
-	apThis->u78 = 0;
+	apThis->bEntriesInvalid = 0;
 }
 }   // namespace ns_InventoryUserUIInterface_UpdateInventory_Full_lambda_c8b619b8
 
@@ -9595,14 +9595,14 @@ extern "C" void InventoryInterface_Handle_ctor_BGSInventoryInterface(void* self)
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSTArray_CopyTo_ushort_8(void* a, void* b);
 
-struct Cls {
+struct InventoryUserUIInterfaceEntry {
     uint8_t unk00[8];
     uint32_t size;
     uint32_t pad0c;
     uint8_t unk10[8];
 };
 
-extern "C" Cls* InventoryUserUIInterfaceEntry_ctor_HUDQuickContainerDataModel(Cls* self, void* other)
+extern "C" InventoryUserUIInterfaceEntry* InventoryUserUIInterfaceEntry_ctor_HUDQuickContainerDataModel(InventoryUserUIInterfaceEntry* self, void* other)
 {
     InventoryInterface_Handle_ctor_BGSInventoryInterface(self);
     self->size = 0x80000000U;
@@ -9641,18 +9641,18 @@ extern "C" Cls* InventoryUserUIInterfaceEntry_ctor_BSPointerHandle(Cls* self, ui
 // @f4 0x140a9c190
 namespace ns_InventoryUserUIUtils_ItemSorter_ctor {
 // src: reasoned name. The fields this function touches.
-struct Record {
+struct ItemSorter {
     char unk0[0x98];
-    bool flag;  // 98
+    bool SortByCategory;  // 98
 };
 
-void InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInterface(Record* record);  // sets up the base part
+void InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInterface(ItemSorter* record);  // sets up the base part
 
 // src: reasoned name. Sets up the base part, stores the flag and returns the record (a constructor, written out).
-Record* InventoryUserUIUtils_ItemSorter_ctor(Record* record, bool flag)
+ItemSorter* InventoryUserUIUtils_ItemSorter_ctor(ItemSorter* record, bool flag)
 {
     InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInterface(record);
-    record->flag = flag;
+    record->SortByCategory = flag;
     return record;
 }
 }   // namespace ns_InventoryUserUIUtils_ItemSorter_ctor
@@ -9660,19 +9660,19 @@ Record* InventoryUserUIUtils_ItemSorter_ctor(Record* record, bool flag)
 // @f4 0x140a9c1c0
 namespace ns_QuickContainerStateEvent_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0xb8.
-struct OptionalInPlaceFb8 {
+struct QuickContainerStateEvent {
     char value[0xb8];  // 00
-    bool present;       // b8
+    bool OptionalValue_hasValue;       // b8
 };
 
-void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(QuickContainerStateEvent* optional);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceFb8* QuickContainerStateEvent_ctor(OptionalInPlaceFb8* optional)
+QuickContainerStateEvent* QuickContainerStateEvent_ctor(QuickContainerStateEvent* optional)
 {
-    optional->present = false;
+    optional->OptionalValue_hasValue = false;
     QuickContainerStateData_ctor(optional);
-    optional->present = true;
+    optional->OptionalValue_hasValue = true;
     return optional;
 }
 }   // namespace ns_QuickContainerStateEvent_ctor
@@ -11369,22 +11369,22 @@ void BSTGlobalEvent_EventSource_QuickContainerStateRequiresUpdate_dtor(Registere
 
 // @f4 0x140a9d9d0
 namespace ns_BSTGlobalEvent_EventSource_RolloverSuppressedEvent_dtor {
-struct EventSource
+struct BSSpinLock
 {
-    uint32_t lockOwner;
-    uint32_t lockDepth;
+    uint32_t OwningThread;
+    uint32_t uiLockCount;
 };
 
 struct KillEventSource
 {
     const void* sinkVtable;
     void* globalEventSource;
-    EventSource source;
+    BSSpinLock source;
 };
 
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 extern KillEventSource* BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent;
-void BSTEventSource_RolloverSuppressedEvent_dtor(EventSource* source);
+void BSTEventSource_RolloverSuppressedEvent_dtor(BSSpinLock* source);
 
 void BSTGlobalEvent_EventSource_RolloverSuppressedEvent_dtor(KillEventSource* eventSource)
 {
@@ -11402,32 +11402,32 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-class RefObj
+class IMultiActivateUser
 {
 public:
-    virtual ~RefObj();
+    virtual ~IMultiActivateUser();
     volatile long refCount;   // 0x08
 };
 
-struct Holder
+struct ButtonInfo
 {
-    void* buffer;            // 0
+    void* TextStr_pString;            // 0
     uint64_t pad8;
-    RefObj* ref;   // 0x10
+    IMultiActivateUser* spCallbackObj;   // 0x10
     void MultiActivateManager_ButtonInfo_dtor();
 };
 
-void Holder::MultiActivateManager_ButtonInfo_dtor()
+void ButtonInfo::MultiActivateManager_ButtonInfo_dtor()
 {
-    RefObj* r = ref;
+    IMultiActivateUser* r = spCallbackObj;
     if (r && _InterlockedDecrement(&r->refCount) == 0)
         delete r;
-    void* mem = buffer;
+    void* mem = TextStr_pString;
     if (mem) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, mem, false);
-        buffer = 0;
+        TextStr_pString = 0;
     }
 }
 }   // namespace ns_MultiActivateManager_ButtonInfo_dtor
@@ -11485,28 +11485,28 @@ struct SmallArray {
 };
 
 // src: reasoned name
-struct Object {
+struct InventoryUserUIInterfaceEntry {
     void** vtable;
-    SmallArray array;
+    SmallArray usStackIndexA;
 };
 
-void InventoryInterface_Handle_dtor(Object* object);
+void InventoryInterface_Handle_dtor(InventoryUserUIInterfaceEntry* object);
 
 // Frees the array, then runs the base teardown.
-void InventoryUserUIInterfaceEntry_dtor(Object* object)
+void InventoryUserUIInterfaceEntry_dtor(InventoryUserUIInterfaceEntry* object)
 {
-    object->array.Destroy();
+    object->usStackIndexA.Destroy();
     InventoryInterface_Handle_dtor(object);
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_dtor
 
 // @f4 0x140a9db60
 namespace ns_InventoryUserUIUtils_ItemChangeComparator_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct ItemChangeComparator : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(ItemChangeComparator* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void InventoryUserUIUtils_ItemChangeComparator_dtor(Arr* self)
+void InventoryUserUIUtils_ItemChangeComparator_dtor(ItemChangeComparator* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -11519,11 +11519,11 @@ void InventoryUserUIUtils_ItemChangeComparator_dtor(Arr* self)
 
 // @f4 0x140a9dba0
 namespace ns_InventoryUserUIUtils_ItemSorter_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct ItemSorter : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(ItemSorter* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void InventoryUserUIUtils_ItemSorter_dtor(Arr* self)
+void InventoryUserUIUtils_ItemSorter_dtor(ItemSorter* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -11537,13 +11537,13 @@ void InventoryUserUIUtils_ItemSorter_dtor(Arr* self)
 // @f4 0x140a9dbe0
 namespace ns_QuickContainerStateEvent_dtor {
 // src: reasoned name. An optional holding a value whose base part (0x90 bytes) is followed by three strings.
-struct OptionalStringRecord {
+struct QuickContainerStateEvent {
     char base[0x90];   // 00  destroyed by 0x140a8c770
     void* string90;    // 90
     void* string98;    // 98
     void* stringA0;    // A0
     char unkA8[0x10];  // A8
-    bool present;      // B8
+    bool OptionalValue_hasValue;      // B8
 };
 
 void BSFixedStringCS_dtor(void* string);  // BSFixedString's destructor
@@ -11552,14 +11552,14 @@ void BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(void*
 
 // src: reasoned name (one instance of an optional's reset, written out as a free function). When it holds a value,
 // destroys the three strings (last first) and the base part, then marks it empty.
-void QuickContainerStateEvent_dtor(OptionalStringRecord* optional)
+void QuickContainerStateEvent_dtor(QuickContainerStateEvent* optional)
 {
-    if (optional->present) {
+    if (optional->OptionalValue_hasValue) {
         BSFixedStringCS_dtor(&optional->stringA0);
         BSFixedString_dtor(&optional->string98);
         BSFixedStringCS_dtor(&optional->string90);
         BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(optional);
-        optional->present = false;
+        optional->OptionalValue_hasValue = false;
     }
 }
 }   // namespace ns_QuickContainerStateEvent_dtor

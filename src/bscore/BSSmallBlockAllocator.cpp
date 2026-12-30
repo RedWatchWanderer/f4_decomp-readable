@@ -31,17 +31,17 @@ Owner* BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(Member* me
 
 // @f4 0x141b1b920
 namespace ns_BSSmallBlockAllocatorUtil_Pool_ctor {
-struct TargetStruct
+struct Pool
 {
-    uint64_t unk00;
+    uint64_t pPageList;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
 };
 
-extern "C" TargetStruct* BSSmallBlockAllocatorUtil_Pool_ctor(TargetStruct* self)
+extern "C" Pool* BSSmallBlockAllocatorUtil_Pool_ctor(Pool* self)
 {
-    self->unk00 = 0;
+    self->pPageList = 0;
     self->unk08 = 0;
     self->unk10 = 0;
     self->unk18 = 0;
@@ -104,17 +104,17 @@ void BSSmallBlockAllocatorUtil_Pool_RemovePage(ListHead* list, ListNode* node)
 
 // @f4 0x141b1b9b0
 namespace ns_BSSmallBlockAllocatorUtil_Pool_AddPageExternal {
-struct Page {
-    Page* next;       // 0x00
-    Page* prev;       // 0x08
-    void* freeList;             // 0x10
+struct BlockPage {
+    BlockPage* pLeft;       // 0x00
+    BlockPage* pRight;       // 0x08
+    void* pBlocks;             // 0x10
     uint16_t count;             // 0x18
     uint16_t total;             // 0x1a
 };
 
 struct Pool {
-    Page* head;       // 0x00
-    Page* tail;       // 0x08
+    BlockPage* head;       // 0x00
+    BlockPage* tail;       // 0x08
     uint32_t freeCount;         // 0x10
     uint32_t usedCount;         // 0x14
     uint32_t totalBytes;        // 0x18
@@ -122,10 +122,10 @@ struct Pool {
 };
 
 // BSSmallBlockAllocatorUtil_Pool_AddPageExternal
-void BSSmallBlockAllocatorUtil_Pool_AddPageExternal(Pool* pool, Page* page)
+void BSSmallBlockAllocatorUtil_Pool_AddPageExternal(Pool* pool, BlockPage* page)
 {
-    page->next = 0;
-    page->prev = 0;
+    page->pLeft = 0;
+    page->pRight = 0;
     uint32_t size = pool->elementSize;
     uint32_t remaining = 0x1fe0;
     char* element = (char*)page - 0x1fe0;
@@ -140,18 +140,18 @@ void BSSmallBlockAllocatorUtil_Pool_AddPageExternal(Pool* pool, Page* page)
     }
     page->count = count;
     page->total = count;
-    page->freeList = last;
+    page->pBlocks = last;
     pool->freeCount += count;
     pool->usedCount += page->count - count;
     pool->totalBytes += 0x2000;
     if (pool->head) {
-        page->prev = pool->head;
-        page->next = pool->head->next;
-        pool->head->next->prev = page;
-        pool->head->next = page;
+        page->pRight = pool->head;
+        page->pLeft = pool->head->pLeft;
+        pool->head->pLeft->pRight = page;
+        pool->head->pLeft = page;
     } else {
-        page->prev = page;
-        page->next = page;
+        page->pRight = page;
+        page->pLeft = page;
     }
     pool->head = page;
     if (!pool->tail)
@@ -162,31 +162,31 @@ void BSSmallBlockAllocatorUtil_Pool_AddPageExternal(Pool* pool, Page* page)
 // @f4 0x141b1bb40
 namespace ns_BSSmallBlockAllocatorUtil_Pool_AllocateFromPage {
 // Fixed-size item block: a free list of items and its link in the owner's block ring.
-struct PoolBlock {
-    PoolBlock* prev;
-    PoolBlock* next;
+struct BlockPage {
+    BlockPage* pRight;
+    BlockPage* pLeft;
     void** freeList;
     uint16_t capacity;
     uint16_t freeCount;
 };
 
 // Ring of item blocks with running item and byte totals.
-struct PoolBlockList {
-    PoolBlock* head;
-    PoolBlock* cursor;
+struct Pool {
+    BlockPage* head;
+    BlockPage* cursor;
     int32_t freeItems;
     int32_t usedItems;
     int32_t size;
 
-    void Remove(PoolBlock* block) {
-        PoolBlock* next = block->next;
+    void Remove(BlockPage* block) {
+        BlockPage* next = block->pLeft;
         if (next == block) {
             head = 0;
         } else {
             if (block == head)
                 head = next;
-            next->prev = block->prev;
-            block->prev->next = next;
+            next->pRight = block->pRight;
+            block->pRight->pLeft = next;
         }
         if (block == cursor)
             cursor = 0;
@@ -194,31 +194,31 @@ struct PoolBlockList {
         freeItems -= free;
         usedItems -= block->capacity - free;
         size -= 0x2000;
-        block->next = 0;
-        block->prev = 0;
+        block->pLeft = 0;
+        block->pRight = 0;
     }
 
-    void Add(PoolBlock* block) {
+    void Add(BlockPage* block) {
         uint32_t free = block->freeCount;
         freeItems += free;
         usedItems += block->capacity - free;
         size += 0x2000;
         if (head) {
-            block->next = head;
-            block->prev = head->prev;
-            head->prev->next = block;
-            head->prev = block;
+            block->pLeft = head;
+            block->pRight = head->pRight;
+            head->pRight->pLeft = block;
+            head->pRight = block;
         } else {
-            block->next = block;
-            block->prev = block;
+            block->pLeft = block;
+            block->pRight = block;
             head = block;
         }
     }
 
-    void* BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(PoolBlock* block);
+    void* BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(BlockPage* block);
 };
 
-void* PoolBlockList::BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(PoolBlock* block) {
+void* Pool::BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(BlockPage* block) {
     void** item = block->freeList;
     block->freeList = static_cast<void**>(*item);
     --block->freeCount;
@@ -236,25 +236,25 @@ void* PoolBlockList::BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(PoolBlock* 
 
 // @f4 0x141b1bc20
 namespace ns_BSSmallBlockAllocatorUtil_Pool_DeallocateToPage {
-struct PoolBlock {
-    PoolBlock* next;      // 0x00
-    PoolBlock* prev;      // 0x08
+struct BlockPage {
+    BlockPage* next;      // 0x00
+    BlockPage* prev;      // 0x08
     void* freeList;                 // 0x10
     uint16_t capacity;              // 0x18
     uint16_t freeCount;             // 0x1a
 };
 
 struct Pool {
-    PoolBlock* head;      // 0x00
-    PoolBlock* tail;      // 0x08
+    BlockPage* head;      // 0x00
+    BlockPage* tail;      // 0x08
     int32_t freeTotal;              // 0x10
     int32_t usedTotal;              // 0x14
     int32_t bytes;                  // 0x18
 
-    bool BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(PoolBlock* block, void** item);
+    bool BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(BlockPage* block, void** item);
 };
 
-bool Pool::BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(PoolBlock* block, void** item)
+bool Pool::BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(BlockPage* block, void** item)
 {
     *item = block->freeList;
     ++block->freeCount;
@@ -265,8 +265,8 @@ bool Pool::BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(PoolBlock* block, voi
     if (block->freeCount != 1 || block == head)
         result = block->freeCount == block->capacity;
     else {
-    PoolBlock* prev = block->prev;
-    PoolBlock* null = 0;
+    BlockPage* prev = block->prev;
+    BlockPage* null = 0;
     if (prev == block) {
         head = null;
     } else {
@@ -304,10 +304,10 @@ bool Pool::BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(PoolBlock* block, voi
 
 // @f4 0x141b1bd00
 namespace ns_BSSmallBlockAllocatorUtil_Pool_AddPage {
-struct Chunk
+struct BlockPage
 {
-    Chunk* next;
-    Chunk* prev;
+    BlockPage* next;
+    BlockPage* prev;
     void* block;
     uint16_t count;
     uint16_t used;
@@ -317,15 +317,15 @@ struct Chunk
 
 struct Pool
 {
-    Chunk* tail;
-    Chunk* head;
+    BlockPage* tail;
+    BlockPage* head;
     uint32_t count;
     uint32_t freeCount;
     uint32_t totalSize;
     uint32_t blockSize;
 };
 
-void BSSmallBlockAllocatorUtil_Pool_AddPage(Pool* pool, Chunk* chunk, uint8_t* memory)
+void BSSmallBlockAllocatorUtil_Pool_AddPage(Pool* pool, BlockPage* chunk, uint8_t* memory)
 {
     uint32_t blockSize = pool->blockSize;
     void* previous = 0;
@@ -447,14 +447,14 @@ namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_BaseAllocate {
 void* BSSmallBlockAllocator_AllocateFromPool(void* owner, void* part, bool flag);
 
 // src: reasoned layout: a part at +8 and its owner at +0x28
-struct Object {
+struct UserPoolBase {
     void* unk00;     // 00
     char part[0x20]; // 08
     void* owner;     // 28
 };
 
 // src: reasoned; BSSmallBlockAllocator_AllocateFromPool on the owner with the +8 part and true. Name unknown.
-void* BSSmallBlockAllocatorUtil_UserPoolBase_BaseAllocate(Object* object)
+void* BSSmallBlockAllocatorUtil_UserPoolBase_BaseAllocate(UserPoolBase* object)
 {
     return BSSmallBlockAllocator_AllocateFromPool(object->owner, object->part, true);
 }
@@ -465,13 +465,13 @@ namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate {
 void* BSSmallBlockAllocator_DeallocateToUserPool(void* owner, void* object, void* value);
 
 // src: reasoned layout: the owner at +0x28
-struct Object {
+struct UserPoolBase {
     char unk00[0x28];
     void* owner;     // 28
 };
 
 // src: reasoned; BSSmallBlockAllocator_DeallocateToUserPool on the owner with this object and the value. Name unknown.
-void* BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate(Object* object, void* value)
+void* BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate(UserPoolBase* object, void* value)
 {
     return BSSmallBlockAllocator_DeallocateToUserPool(object->owner, object, value);
 }
@@ -654,17 +654,17 @@ int BSSmallBlockAllocator_QTotalPools()
 
 // @f4 0x141b1c380
 namespace ns_BSSmallBlockAllocator_QBlockInStore {
-struct TargetStruct
+struct BSSmallBlockAllocator
 {
     uint8_t unk00[0x1238];
-    uint64_t min;
+    uint64_t pAllocBase;
     uint8_t unk1230[8];
-    uint64_t max;
+    uint64_t pBlockPageCommit;
 };
 
-extern "C" bool BSSmallBlockAllocator_QBlockInStore(TargetStruct* self, uint64_t value)
+extern "C" bool BSSmallBlockAllocator_QBlockInStore(BSSmallBlockAllocator* self, uint64_t value)
 {
-    if (value >= self->min && value < self->max)
+    if (value >= self->pAllocBase && value < self->pBlockPageCommit)
     {
         return true;
     }
@@ -838,17 +838,17 @@ void BSSmallBlockAllocator::DeallocateAlignImpl(void*& arpFreeBlock) throw()
 
 // @f4 0x141b1c570
 namespace ns_BSSmallBlockAllocator_ContainsBlockImpl {
-struct TargetStruct
+struct BSSmallBlockAllocator
 {
     uint8_t unk00[0x1238];
-    uint64_t min;
+    uint64_t pAllocBase;
     uint8_t unk1230[8];
-    uint64_t max;
+    uint64_t pBlockPageCommit;
 };
 
-extern "C" bool BSSmallBlockAllocator_ContainsBlockImpl(TargetStruct* self, uint64_t value)
+extern "C" bool BSSmallBlockAllocator_ContainsBlockImpl(BSSmallBlockAllocator* self, uint64_t value)
 {
-    if (value >= self->min && value < self->max)
+    if (value >= self->pAllocBase && value < self->pBlockPageCommit)
     {
         return true;
     }
@@ -1086,19 +1086,19 @@ void BSSmallBlockAllocator::DeallocateToUserPool(BSSmallBlockAllocatorUtil::User
 namespace ns_BSSmallBlockAllocator_Pool_ctor {
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* section);
 
-struct Object {
-    void* a;            // 00
-    void* b;            // 08
+struct Pool {
+    void* pPageList;            // 00
+    void* pCurrAlloc;            // 08
     void* c;            // 10
     void* d;            // 18
     char section[0x28]; // 20
 };
 
 // src: Windows import (InitializeCriticalSection); clears the four pointers and creates the lock; returns the object. Name unknown.
-Object* BSSmallBlockAllocator_Pool_ctor(Object* object)
+Pool* BSSmallBlockAllocator_Pool_ctor(Pool* object)
 {
-    object->a = 0;
-    object->b = 0;
+    object->pPageList = 0;
+    object->pCurrAlloc = 0;
     object->c = 0;
     object->d = 0;
     InitializeCriticalSection(object->section);
@@ -1179,104 +1179,104 @@ void ChunkHeap::BSSmallBlockAllocator_PopUnusedBlockPages()
 namespace ns_BSSmallBlockAllocator_AllocBlockPage {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void*, unsigned __int64, unsigned long, unsigned long);
 
-struct PoolEntry {
+struct BlockPage {
     char reserved[8];
-    PoolEntry* next;
+    BlockPage* pRight;
     char state[14];
     unsigned short signature;
 };
-struct PoolPage {
+struct MegaBlockPage {
     char blocks[255][8192];
-    PoolEntry entries[255];
-    PoolPage* prev;
-    PoolPage* next;
-    PoolEntry* recycled;
-    unsigned short remaining;
-    unsigned short used;
-    unsigned char flags;
+    BlockPage entries[255];
+    MegaBlockPage* pLeft;
+    MegaBlockPage* pRight;
+    BlockPage* pFreeBlockPages;
+    unsigned short FreeBlockPages;
+    unsigned short NextBlockPageAlloc;
+    unsigned char bDecommitted;
 };
-struct PagePool {
+struct BSSmallBlockAllocator {
     char data[0x1230];
-    unsigned int capacity;
-    char* base;
-    void* reserved;
-    PoolPage* end;
-    PoolPage* head;
-    PoolPage* current;
-    unsigned int available;
+    unsigned int AddressSpaceSize;
+    char* pAllocBase;
+    void* pBlockPageCommitMin;
+    MegaBlockPage* pBlockPageCommit;
+    MegaBlockPage* pMegaBlockPageList;
+    MegaBlockPage* pMegaBlockCurrAlloc;
+    unsigned int TotalFreeBlockPages;
 };
 
-PoolEntry* BSSmallBlockAllocator_AllocBlockPage(PagePool* pool, void** block, bool grow) {
-    PoolEntry* entry = 0;
-    PoolPage* page = 0;
-    if (pool->available) {
-        page = pool->current;
+BlockPage* BSSmallBlockAllocator_AllocBlockPage(BSSmallBlockAllocator* pool, void** block, bool grow) {
+    BlockPage* entry = 0;
+    MegaBlockPage* page = 0;
+    if (pool->TotalFreeBlockPages) {
+        page = pool->pMegaBlockCurrAlloc;
         if (!page) {
-            PoolPage* first = pool->head;
+            MegaBlockPage* first = pool->pMegaBlockPageList;
             page = first;
-            for (PoolPage* p = first->next; p != first && p->remaining; p = p->next) {
-                if (p->remaining < page->remaining || (p->remaining == page->remaining && p < page))
+            for (MegaBlockPage* p = first->pRight; p != first && p->FreeBlockPages; p = p->pRight) {
+                if (p->FreeBlockPages < page->FreeBlockPages || (p->FreeBlockPages == page->FreeBlockPages && p < page))
                     page = p;
             }
         }
     } else if (grow) {
-        PoolPage* end = pool->end + 1;
-        if (reinterpret_cast<char*>(end) <= pool->base + pool->capacity &&
-            VirtualAlloc(pool->end, sizeof(PoolPage), 0x1000, 4)) {
-            page = pool->end;
-            pool->end = end;
-            if (pool->head) {
-                page->next = pool->head;
-                page->prev = pool->head->prev;
-                pool->head->prev->next = page;
-                pool->head->prev = page;
+        MegaBlockPage* end = pool->pBlockPageCommit + 1;
+        if (reinterpret_cast<char*>(end) <= pool->pAllocBase + pool->AddressSpaceSize &&
+            VirtualAlloc(pool->pBlockPageCommit, sizeof(MegaBlockPage), 0x1000, 4)) {
+            page = pool->pBlockPageCommit;
+            pool->pBlockPageCommit = end;
+            if (pool->pMegaBlockPageList) {
+                page->pRight = pool->pMegaBlockPageList;
+                page->pLeft = pool->pMegaBlockPageList->pLeft;
+                pool->pMegaBlockPageList->pLeft->pRight = page;
+                pool->pMegaBlockPageList->pLeft = page;
             } else {
-                page->prev = page;
-                page->next = page;
+                page->pLeft = page;
+                page->pRight = page;
             }
-            pool->head = page;
-            page->recycled = 0;
-            page->remaining = 255;
-            page->used = 0;
-            page->flags = 0;
-            pool->available += 255;
+            pool->pMegaBlockPageList = page;
+            page->pFreeBlockPages = 0;
+            page->FreeBlockPages = 255;
+            page->NextBlockPageAlloc = 0;
+            page->bDecommitted = 0;
+            pool->TotalFreeBlockPages += 255;
         }
     }
     if (page) {
-        entry = page->recycled;
+        entry = page->pFreeBlockPages;
         if (entry) {
-            page->recycled = entry->next;
+            page->pFreeBlockPages = entry->pRight;
             *block = page->blocks[entry - page->entries];
         } else {
-            entry = &page->entries[page->used];
-            *block = page->blocks[page->used];
-            ++page->used;
+            entry = &page->entries[page->NextBlockPageAlloc];
+            *block = page->blocks[page->NextBlockPageAlloc];
+            ++page->NextBlockPageAlloc;
             entry->signature = 0xfeed;
         }
-        if (--page->remaining) {
-            pool->current = page;
-        } else if (pool->head) {
-            PoolPage* next = page->next;
+        if (--page->FreeBlockPages) {
+            pool->pMegaBlockCurrAlloc = page;
+        } else if (pool->pMegaBlockPageList) {
+            MegaBlockPage* next = page->pRight;
             if (next == page) {
-                pool->current = 0;
+                pool->pMegaBlockCurrAlloc = 0;
             } else {
-                if (page == pool->current)
-                    pool->current = 0;
-                if (page == pool->head)
-                    pool->head = next;
-                next->prev = page->prev;
-                page->prev->next = next;
-                page->next = pool->head;
-                page->prev = pool->head->prev;
-                pool->head->prev->next = page;
-                pool->head->prev = page;
+                if (page == pool->pMegaBlockCurrAlloc)
+                    pool->pMegaBlockCurrAlloc = 0;
+                if (page == pool->pMegaBlockPageList)
+                    pool->pMegaBlockPageList = next;
+                next->pLeft = page->pLeft;
+                page->pLeft->pRight = next;
+                page->pRight = pool->pMegaBlockPageList;
+                page->pLeft = pool->pMegaBlockPageList->pLeft;
+                pool->pMegaBlockPageList->pLeft->pRight = page;
+                pool->pMegaBlockPageList->pLeft = page;
             }
         } else {
-            page->next = page;
-            page->prev = page;
-            pool->head = page;
+            page->pRight = page;
+            page->pLeft = page;
+            pool->pMegaBlockPageList = page;
         }
-        --pool->available;
+        --pool->TotalFreeBlockPages;
     }
     return entry;
 }
@@ -1343,19 +1343,19 @@ uint64_t BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64
 
 // @f4 0x141b1ce00
 namespace ns_BSSmallBlockAllocator_FreeBlockPage {
-struct Object;
+struct BSSmallBlockAllocator;
 
-struct Object
+struct BSSmallBlockAllocator
 {
 	char pad00[0x1238];
-	unsigned __int64 u1238;
+	unsigned __int64 pAllocBase;
 };
 
-void BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(Object*, unsigned __int64, unsigned __int64, unsigned int);
+void BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(BSSmallBlockAllocator*, unsigned __int64, unsigned __int64, unsigned int);
 
-void BSSmallBlockAllocator_FreeBlockPage(Object* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
+void BSSmallBlockAllocator_FreeBlockPage(BSSmallBlockAllocator* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
 {
-	BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(apThis, auiArg1, ((auiArg1 - apThis->u1238) & 0xffffffffffe00000) + apThis->u1238, (unsigned char)auiArg2);
+	BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(apThis, auiArg1, ((auiArg1 - apThis->pAllocBase) & 0xffffffffffe00000) + apThis->pAllocBase, (unsigned char)auiArg2);
 }
 }   // namespace ns_BSSmallBlockAllocator_FreeBlockPage
 
@@ -1375,9 +1375,9 @@ void BSSmallBlockAllocator_lambda_52ba5854_operator_call(uint8_t* self, uint8_t*
 
 // @f4 0x141b1ce70
 namespace ns_BSSmallBlockAllocator_Pool_dtor {
-struct Object;
+struct Pool;
 
-struct Object
+struct Pool
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -1385,7 +1385,7 @@ struct Object
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 
-void BSSmallBlockAllocator_Pool_dtor(Object* apArg1)
+void BSSmallBlockAllocator_Pool_dtor(Pool* apArg1)
 {
     DeleteCriticalSection(&apArg1->m20);
 }

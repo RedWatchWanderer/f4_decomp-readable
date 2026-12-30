@@ -543,24 +543,24 @@ void hkQTransformf_set(hkQTransformf* self, const hkTransformf* otherTransform)
 
 // @f4 0x1414db580
 namespace ns_hkTransformf_set {
-struct Vec4 {
+struct hkVector4f {
     float x;
     float y;
     float z;
     float w;
 };
 
-struct Object {
+struct hkTransformf {
     uint8_t unk00[0x30];
-    Vec4 unk30;
+    hkVector4f m_translation;
 };
 
-void hkRotationf_set(Object* self);
+void hkRotationf_set(hkTransformf* self);
 
-void hkTransformf_set(Object* self, void* unused, const Vec4* value)
+void hkTransformf_set(hkTransformf* self, void* unused, const hkVector4f* value)
 {
     hkRotationf_set(self);
     __m128 v = *(__m128*)value;
-    *(__m128*)&self->unk30 = v;
+    *(__m128*)&self->m_translation = v;
 }
 }   // namespace ns_hkTransformf_set

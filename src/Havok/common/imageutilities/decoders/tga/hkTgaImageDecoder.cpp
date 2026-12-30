@@ -120,26 +120,26 @@ public:
 
 extern Object hkContainerHeapAllocator_s_alloc;
 
-struct RecordBuffer {
-    uint32_t field00;
-    uint32_t unk04;
-    void* data;
-    uint32_t field10;
-    int32_t count;
+struct Descriptor {
+    uint32_t m_imageWidth;
+    uint32_t m_imageHeight;
+    void* m_channelInfos_m_data;
+    uint32_t m_channelInfos_m_size;
+    int32_t m_channelInfos_m_capacityAndFlags;
 };
 
-void hkImage_Descriptor_dtor(RecordBuffer* buffer)
+void hkImage_Descriptor_dtor(Descriptor* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field10 = 0;
+    int32_t count = buffer->m_channelInfos_m_capacityAndFlags;
+    buffer->m_channelInfos_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 12;
         Object* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_channelInfos_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_channelInfos_m_data = 0;
+    buffer->m_channelInfos_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkImage_Descriptor_dtor
 
@@ -240,14 +240,14 @@ namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne {
 // addr: 0x1414b88f0
 // src: reasoned
 
-struct Elem12
+struct ChannelInfo
 {
     float v[3];
 };
 
 struct Array
 {
-    Elem12* m_data;
+    ChannelInfo* m_data;
     int m_size;
     int m_capacityAndFlags;
 };
@@ -256,10 +256,10 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(uint8_t& alloc, void* array, int sizeElem);
 
-Elem12* hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne(Array* array)
+ChannelInfo* hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne(Array* array)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Elem12));
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(ChannelInfo));
     return &array->m_data[array->m_size++];
 }
 }   // namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne

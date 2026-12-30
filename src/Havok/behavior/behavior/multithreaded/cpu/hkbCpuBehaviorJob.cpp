@@ -22,7 +22,7 @@ struct TlsSlot {
     uint8_t* limit;
 };
 
-struct Job {
+struct JobQueueEntry {
     uint8_t unk00[0x10];
     void* unk10;
     void* unk18;
@@ -33,7 +33,7 @@ struct Job {
     uint8_t unk52;
 };
 
-extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* self, Job* job)
+extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* self, JobQueueEntry* job)
 {
     uint8_t* rbx = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(job) + 0x10);
 
@@ -132,27 +132,27 @@ inline void WriteTimer(const char* name) {
     }
 }
 
-struct CharacterWorld {
+struct hkbCharacter {
     uint8_t header[0xa0];
-    void* simulation;
+    void* m_world;
 };
 
-struct CharacterJob {
+struct JobQueueEntry {
     uint8_t header[0x20];
-    CharacterWorld* world;
+    hkbCharacter* world;
     void* character;
     float timestep;
 };
 
 struct CharacterJobQueue;
 
-void hkbWorld_updateCharacter(float timestep, void* character, CharacterWorld* world, void* simulation);
-int hkJobQueue_finishJobAndGetNextJob(CharacterJobQueue* queue, const CharacterJob& job, CharacterJob& nextJob, int flags);
+void hkbWorld_updateCharacter(float timestep, void* character, hkbCharacter* world, void* simulation);
+int hkJobQueue_finishJobAndGetNextJob(CharacterJobQueue* queue, const JobQueueEntry& job, JobQueueEntry& nextJob, int flags);
 
 // Runs one character update job, then fetches the next job.
-int hkbCpuBehaviorJob_processUpdateCharacterJob(CharacterJobQueue* queue, CharacterJob& job) {
+int hkbCpuBehaviorJob_processUpdateCharacterJob(CharacterJobQueue* queue, JobQueueEntry& job) {
     BeginTimerList("LtprocessUpdateCharacterJob", "StupdateCharacter");
-    hkbWorld_updateCharacter(job.timestep, job.character, job.world, job.world->simulation);
+    hkbWorld_updateCharacter(job.timestep, job.character, job.world, job.world->m_world);
     WriteTimer("StfinishJobAndGetNextJob");
     int result = hkJobQueue_finishJobAndGetNextJob(queue, job, job, 0);
     WriteTimer("lt");
@@ -524,74 +524,74 @@ void Array::hkArrayBase_hkbGenerateNodesJob_pushBack(Allocator& allocator, const
 namespace ns_addAttributesToJob {
 // Shared state hanging off the source object at 0xc8; its count sits at 0x18 and the
 // pointer kept beside it at 0x10.
-struct BGSSharedData {
+struct hkbBehaviorGraphData {
     uint64_t unk00;
     uint64_t unk08;
-    void* payload10;
-    int32_t count18;
+    void* m_attributeDefaults_m_data;
+    int32_t m_attributeDefaults_m_size;
 };
 
 // The source object: a shared-data pointer at 0xc8.
-struct BGSSourceObject {
+struct hkbBehaviorGraph {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    BGSSharedData* sharedC8;
+    uint64_t m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator;
+    hkbBehaviorGraphData* m_data;
 };
 
 // The target object: a pending pointer at 0x60 and a pending count at 0x76.
-struct BGSTargetObject {
+struct hkbGenerateNodesJob {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_behaviorGenerateData;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    void* pending60;
+    uint64_t m_characterInfo;
+    uint64_t m_nodeSetups;
+    uint64_t m_tracksTemplate;
+    uint64_t m_variableAndAttributeSetups;
+    uint64_t m_intermediateOutputTracksBufferCpu;
+    uint64_t m_intermediateOutputSizesSpu;
+    uint64_t m_intermediateOutputTracksBufferOffsetCpu;
+    uint64_t m_childrenIndices;
+    void* m_attributes;
     uint64_t unk68;
     uint32_t unk70;
-    uint16_t unk74;
-    uint16_t pending76;
+    uint16_t m_numVariableAndAttributeSetups;
+    uint16_t m_numAttributes;
 };
 
-int hkbBehaviorGraph_getNumAttributes(BGSSourceObject* source);
+int hkbBehaviorGraph_getNumAttributes(hkbBehaviorGraph* source);
 
 // Takes the count the source object reports and, while the target holds no pending
 // pointer yet, records the count and the pointer stored beside it.
-void addAttributesToJob(BGSTargetObject* target, BGSSourceObject* source)
+void addAttributesToJob(hkbGenerateNodesJob* target, hkbBehaviorGraph* source)
 {
     int32_t count = hkbBehaviorGraph_getNumAttributes(source);
-    if (count != 0 && target->pending60 == 0) {
-        target->pending76 = static_cast<uint16_t>(count);
-        target->pending60 = source->sharedC8->payload10;
+    if (count != 0 && target->m_attributes == 0) {
+        target->m_numAttributes = static_cast<uint16_t>(count);
+        target->m_attributes = source->m_data->m_attributeDefaults_m_data;
     }
 }
 }   // namespace ns_addAttributesToJob

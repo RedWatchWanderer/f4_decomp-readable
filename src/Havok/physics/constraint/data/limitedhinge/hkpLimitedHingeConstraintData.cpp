@@ -76,7 +76,7 @@ namespace ns_hkpLimitedHingeConstraintData_setInBodySpace {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-struct HingeTransform
+struct hkTransformf
 {
 	hkVector4f m_col0;
 	hkVector4f m_col1;
@@ -84,17 +84,17 @@ struct HingeTransform
 	hkVector4f m_translation;
 };
 
-struct HingeTransformsAtom
+struct Atoms
 {
 	unsigned short m_type; // hkpConstraintAtom::m_type // src: PDB 1.10.155
-	HingeTransform m_transformA;
-	HingeTransform m_transformB;
+	hkTransformf m_transformA;
+	hkTransformf m_transformB;
 };
 
 struct hkpLimitedHingeConstraintData
 {
 	char m_base[0x20]; // hkpConstraintData base subobject // src: PDB 1.10.155
-	HingeTransformsAtom m_atoms;
+	Atoms m_atoms;
 
 	void setInBodySpace(const hkVector4f& pivotA, const hkVector4f& pivotB,
 		const hkVector4f& axisA, const hkVector4f& axisB,
@@ -105,8 +105,8 @@ void hkpLimitedHingeConstraintData::setInBodySpace(const hkVector4f& pivotA, con
 	const hkVector4f& axisA, const hkVector4f& axisB,
 	const hkVector4f& axisAPerp, const hkVector4f& axisBPerp)
 {
-	HingeTransform& transformB = m_atoms.m_transformB;
-	HingeTransform& transformA = m_atoms.m_transformA;
+	hkTransformf& transformB = m_atoms.m_transformB;
+	hkTransformf& transformA = m_atoms.m_transformA;
 
 	const __m128 col0 = axisA.m_quad;
 	transformA.m_col0.m_quad = col0;
@@ -191,12 +191,12 @@ void hkpLimitedHingeConstraintData::setInWorldSpace(const hkTransformf& bodyATra
 
 // @f4 0x14192aca0
 namespace ns_hkpLimitedHingeConstraintData_setMotor {
-struct Object;
+struct hkpLimitedHingeConstraintData;
 
-struct Object
+struct hkpLimitedHingeConstraintData
 {
     uint8_t pad0[0xd0];
-    void* md0; // +0xd0
+    void* m_atoms_m_angMotor_m_motor; // +0xd0
 };
 
 static inline void HkAddReference(void* p)
@@ -233,17 +233,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpLimitedHingeConstraintData_setMotor(Object* apArg1, void* apArg2)
+void hkpLimitedHingeConstraintData_setMotor(hkpLimitedHingeConstraintData* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->md0 != 0)
+    if (apArg1->m_atoms_m_angMotor_m_motor != 0)
     {
-        HkRemoveReference(apArg1->md0);
+        HkRemoveReference(apArg1->m_atoms_m_angMotor_m_motor);
     }
-    apArg1->md0 = apArg2;
+    apArg1->m_atoms_m_angMotor_m_motor = apArg2;
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_setMotor
 
@@ -263,12 +263,12 @@ void hkpLimitedHingeConstraintData_setMotorEnabled(int64_t self,uint64_t *runtim
 
 // @f4 0x14192ad70
 namespace ns_hkpLimitedHingeConstraintData_getType {
-struct Obj
+struct hkpLimitedHingeConstraintData
 {
     int hkpLimitedHingeConstraintData_getType();
 };
 
-int Obj::hkpLimitedHingeConstraintData_getType()
+int hkpLimitedHingeConstraintData::hkpLimitedHingeConstraintData_getType()
 {
     return 2;
 }
@@ -427,9 +427,9 @@ hkBool hkpLimitedHingeConstraintData::isValid() const
 
 // @f4 0x14192ae20
 namespace ns_hkpLimitedHingeConstraintData_getConstraintInfo {
-struct Object;
+struct hkpLimitedHingeConstraintData;
 
-struct Object
+struct hkpLimitedHingeConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -437,7 +437,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpLimitedHingeConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpLimitedHingeConstraintData_getConstraintInfo(hkpLimitedHingeConstraintData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x108, apArg2);
 }
@@ -460,18 +460,18 @@ void hkpLimitedHingeConstraintData_setBreachImpulse(hkpLimitedHingeConstraintDat
 
 // @f4 0x14192ae50
 namespace ns_hkpLimitedHingeConstraintData_getBreachImpulse {
-struct Object;
+struct hkpLimitedHingeConstraintData;
 
-struct Object
+struct hkpLimitedHingeConstraintData
 {
     uint8_t pad0[0x120];
-    float m120; // +0x120
+    float m_atoms_m_ballSocket_m_breachImpulse; // +0x120
 };
 
 
-float hkpLimitedHingeConstraintData_getBreachImpulse(Object* apArg1)
+float hkpLimitedHingeConstraintData_getBreachImpulse(hkpLimitedHingeConstraintData* apArg1)
 {
-    return apArg1->m120;
+    return apArg1->m_atoms_m_ballSocket_m_breachImpulse;
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_getBreachImpulse
 
@@ -493,15 +493,15 @@ void hkpLimitedHingeConstraintData_setBodyToNotify(hkpLimitedHingeConstraintData
 
 // @f4 0x14192ae80
 namespace ns_hkpLimitedHingeConstraintData_getNotifiedBodyIndex {
-struct Object
+struct hkpLimitedHingeConstraintData
 {
     uint8_t unk00[0x11b];
-    uint8_t flags;
+    uint8_t m_atoms_m_ballSocket_m_bodiesToNotify;
 };
 
-uint32_t hkpLimitedHingeConstraintData_getNotifiedBodyIndex(Object* object)
+uint32_t hkpLimitedHingeConstraintData_getNotifiedBodyIndex(hkpLimitedHingeConstraintData* object)
 {
-    return object->flags >> 1;
+    return object->m_atoms_m_ballSocket_m_bodiesToNotify >> 1;
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_getNotifiedBodyIndex
 
@@ -611,19 +611,19 @@ hkResult hkpLimitedHingeConstraintData::setInertiaStabilizationFactor(float iner
 
 // @f4 0x14192af30
 namespace ns_hkpLimitedHingeConstraintData_getRuntimeInfo {
-struct Object;
+struct RuntimeInfo;
 
-struct Object
+struct RuntimeInfo
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int m_sizeOfExternalRuntime; // +0x0
+    int m_numSolverResults; // +0x4
 };
 
 
-void hkpLimitedHingeConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
+void hkpLimitedHingeConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
-    apArg3->m4 = 0xa;
-    apArg3->m0 = 0x60;
+    apArg3->m_numSolverResults = 0xa;
+    apArg3->m_sizeOfExternalRuntime = 0x60;
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_getRuntimeInfo
 
@@ -836,22 +836,22 @@ hkUFloat8::hkUFloat8(float f)
 namespace ns_hkpBallSocketConstraintAtom_ctor {
 extern float real_3f800000;
 
-struct Object {
+struct hkpBallSocketConstraintAtom {
     uint32_t flags;
-    uint8_t unk04;
-    uint8_t initialized;
+    uint8_t m_velocityStabilizationFactor;
+    uint8_t m_enableLinearImpulseLimit;
     uint16_t unk06;
     uint64_t limit;
 };
 
 void hkUFloat8_operator_assign_float(void* context, float* value);
 
-Object* hkpBallSocketConstraintAtom_ctor(Object* config)
+hkpBallSocketConstraintAtom* hkpBallSocketConstraintAtom_ctor(hkpBallSocketConstraintAtom* config)
 {
     float initial = real_3f800000;
     config->flags = 0x10005;
     hkUFloat8_operator_assign_float((uint8_t*)config + 4, &initial);
-    config->initialized = 0;
+    config->m_enableLinearImpulseLimit = 0;
     config->limit = 0x7f7fffee;
     return config;
 }

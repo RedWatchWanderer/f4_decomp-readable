@@ -1801,9 +1801,9 @@ struct BehaviorFrames {
     };
 };
 
-struct BehaviorCursor {
-    BehaviorFrames* frames;
-    unsigned index;
+struct ObjectPtr {
+    BehaviorFrames* pThread;
+    unsigned uiStackIndex;
     unsigned depth;
 };
 
@@ -1812,8 +1812,8 @@ public:
     CombatBehaviorStack stack;
     unsigned char executionState[0x110];
     unsigned currentOffset;
-    BehaviorCursor current;
-    BehaviorCursor GetCurrent() const { return current; }
+    ObjectPtr current;
+    ObjectPtr GetCurrent() const { return current; }
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -1848,10 +1848,10 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunBurstFire>::Exit(CombatBe
     CombatBehaviorGunBurstFire* behavior = reinterpret_cast<CombatBehaviorGunBurstFire*>(
         apThread->stack.pBuffer + apThread->currentOffset);
     if (behavior->burstTime > real_ff7fffff) {
-        BehaviorCursor current = CombatBehaviorController_pCurrentThread->GetCurrent();
-        BehaviorFrames* frames = current.frames;
+        ObjectPtr current = CombatBehaviorController_pCurrentThread->GetCurrent();
+        BehaviorFrames* frames = current.pThread;
         BehaviorFrame* entries = (frames->capacity & 0x80000000u) ? frames->local : frames->heap;
-        CombatBehaviorContextGun_StopFiring(reinterpret_cast<CombatBehaviorGunFire*>(frames->stack.pBuffer + entries[current.index].stackOffset));
+        CombatBehaviorContextGun_StopFiring(reinterpret_cast<CombatBehaviorGunFire*>(frames->stack.pBuffer + entries[current.uiStackIndex].stackOffset));
     }
     apThread->stack.uiSize -= sizeof(CombatBehaviorGunBurstFire);
 }

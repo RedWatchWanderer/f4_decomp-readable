@@ -9,9 +9,9 @@
 
 // @f4 0x142899dc0
 namespace ns_ImageSpaceEffectRadialBlur_ctor {
-struct Object;
+struct ImageSpaceEffectRadialBlur;
 
-struct Object
+struct ImageSpaceEffectRadialBlur
 {
 	void** pVtable;
 	char pad08[0x38];
@@ -22,7 +22,7 @@ extern void* ImageSpaceEffectRadialBlur_vftable[];
 void ImageSpaceEffect_ctor();
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(void*, unsigned int);
 
-Object* ImageSpaceEffectRadialBlur_ctor(Object* apThis)
+ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur_ctor(ImageSpaceEffectRadialBlur* apThis)
 {
 	ImageSpaceEffect_ctor();
 	apThis->pVtable = ImageSpaceEffectRadialBlur_vftable;

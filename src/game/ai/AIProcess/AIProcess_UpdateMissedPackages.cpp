@@ -261,17 +261,17 @@ public:
     virtual TESObjectCELL* GetCell() const;
     virtual TESWorldSpace* GetWorldSpace() const;
 };
-class PackageDataCollection { public: TESPackageData* pData; };
+class BGSPackageDataList { public: TESPackageData* pData; };
 class ActorPackageData
 {
 public:
     virtual ~ActorPackageData();
-    PackageDataCollection data;
+    BGSPackageDataList data;
 };
 struct AIWorldLocationContext
 {
     Actor* pActor;
-    PackageDataCollection* pData;
+    BGSPackageDataList* pData;
     TESQuest* pQuest;
 };
 class IPackageDataAIWorldLocationHandle

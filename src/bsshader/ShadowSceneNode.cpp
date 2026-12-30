@@ -59,30 +59,30 @@
 
 // @f4 0x14280f220
 namespace ns_ShadowSceneNode_PreOnVisible {
-struct Arg1;
-struct Object;
+struct BSCullingProcess;
+struct ShadowSceneNode;
 
-struct Arg1
+struct BSCullingProcess
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
+	unsigned __int64 m_pkCamera;
 };
 
-struct Object
+struct ShadowSceneNode
 {
 	char pad00[0x224];
-	unsigned char u224;
+	unsigned char cSceneGraphIndex;
 };
 
 extern unsigned char BSShaderManager_St_cSceneGraph;
 extern unsigned __int64 BSShaderManager_spCamera;
-void BSCullingProcess_ClearSharedMap(Arg1*);
+void BSCullingProcess_ClearSharedMap(BSCullingProcess*);
 
-void ShadowSceneNode_PreOnVisible(Object* apThis, Arg1* apArg1)
+void ShadowSceneNode_PreOnVisible(ShadowSceneNode* apThis, BSCullingProcess* apArg1)
 {
 	BSCullingProcess_ClearSharedMap(apArg1);
-	unsigned char u2242 = apThis->u224;
-	unsigned __int64 u182 = apArg1->u18;
+	unsigned char u2242 = apThis->cSceneGraphIndex;
+	unsigned __int64 u182 = apArg1->m_pkCamera;
 	BSShaderManager_St_cSceneGraph = (unsigned char)u2242;
 	BSShaderManager_spCamera = u182;
 }
@@ -320,28 +320,28 @@ void ShadowSceneNode::AddDecal(BSDeferredDecal::BSDFDecal* item)
 namespace ns_ShadowSceneNode_RemoveDecal {
 extern void (*imp_Sleep)(unsigned long);
 
-struct Decal
+struct BSDFDecal
 {
     void* unk00;
 };
 
-struct SpinLock
+struct BSNonReentrantSpinLock
 {
-    uint32_t owningThread;
+    uint32_t uiLock;
 };
 
 struct DecalArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
-struct SceneNode
+struct ShadowSceneNode
 {
     uint8_t unk00[0x1d8];
-    DecalArray decals;
-    SpinLock decalListLock;
+    DecalArray DecalList;
+    BSNonReentrantSpinLock DecalListLock;
 };
 
 void BSTArray_Remove_BSDeferredDecal(BSTArrayHeapAllocator* array, uint32_t index, uint32_t count);
 
-static inline uint32_t Find(const DecalArray* decals, Decal* decal)
+static inline uint32_t Find(const DecalArray* decals, BSDFDecal* decal)
 {
     uint32_t found = UINT32_MAX;
     const uint32_t count = decals->size;
@@ -349,18 +349,18 @@ static inline uint32_t Find(const DecalArray* decals, Decal* decal)
     {
         if (found != UINT32_MAX)
             break;
-        if (((Decal**)decals->data)[index] == decal)
+        if (((BSDFDecal**)decals->data)[index] == decal)
             found = index;
     }
     return found;
 }
 
 // src: PC_PDB_2019 0x14280fb60
-void ShadowSceneNode_RemoveDecal(SceneNode* node, Decal* decal)
+void ShadowSceneNode_RemoveDecal(ShadowSceneNode* node, BSDFDecal* decal)
 {
-    SpinLock* lock = &node->decalListLock;
+    BSNonReentrantSpinLock* lock = &node->DecalListLock;
     uint32_t spinCount = 0;
-    while (_InterlockedCompareExchange((long*)&lock->owningThread, 1, 0) != 0)
+    while (_InterlockedCompareExchange((long*)&lock->uiLock, 1, 0) != 0)
     {
         if (spinCount < 10000)
         {
@@ -374,15 +374,15 @@ void ShadowSceneNode_RemoveDecal(SceneNode* node, Decal* decal)
     }
     _mm_mfence();
 
-    DecalArray* array = &node->decals;
+    DecalArray* array = &node->DecalList;
     uint32_t found = Find(array, decal);
-    if (found < node->decals.size)
+    if (found < node->DecalList.size)
         BSTArray_Remove_BSDeferredDecal(array, found, 1);
 
     if (lock != 0)
     {
         _mm_mfence();
-        _InterlockedExchange((long*)&lock->owningThread, 0);
+        _InterlockedExchange((long*)&lock->uiLock, 0);
     }
 }
 }   // namespace ns_ShadowSceneNode_RemoveDecal
@@ -515,23 +515,23 @@ struct ItemArray
     Item** end() { return size == 0 ? 0 : data + size; }
 };
 
-struct Owner
+struct ShadowSceneNode
 {
     char pad00[0x158];
-    ItemArray a;      // 0x158
-    ItemArray b;      // 0x170
-    ItemArray c;      // 0x188
+    ItemArray lLightList;      // 0x158
+    ItemArray lShadowLightList;      // 0x170
+    ItemArray lAmbientLightList;      // 0x188
     char pad1a0[0x318 - 0x1a0];
-    uint8_t enabled;            // 0x318
+    uint8_t bAllowLightRemoveQueues;            // 0x318
 
     void ShadowSceneNode_RemoveLight_NiLight(void* key);
 };
 
-void ShadowSceneNode_RemoveLight_NiPointer(Owner* self, Item** it, void* key);
+void ShadowSceneNode_RemoveLight_NiPointer(ShadowSceneNode* self, Item** it, void* key);
 
 struct Remove
 {
-    Owner* self;
+    ShadowSceneNode* self;
     void* key;
 
     int operator()(Item** it)
@@ -559,13 +559,13 @@ inline int ForEach(ItemArray& arr, F& visitor)
     return result;
 }
 
-void Owner::ShadowSceneNode_RemoveLight_NiLight(void* key)
+void ShadowSceneNode::ShadowSceneNode_RemoveLight_NiLight(void* key)
 {
-    if (!key || !enabled)
+    if (!key || !bAllowLightRemoveQueues)
         return;
     Remove visitor = { this, key };
-    if (ForEach(a, visitor) == 1 && ForEach(b, visitor) == 1)
-        ForEach(c, visitor);
+    if (ForEach(lLightList, visitor) == 1 && ForEach(lShadowLightList, visitor) == 1)
+        ForEach(lAmbientLightList, visitor);
 }
 }   // namespace ns_ShadowSceneNode_RemoveLight_NiLight
 
@@ -828,19 +828,19 @@ void ShadowSceneNode::RemoveQueuedLight(const NiPointer<BSLight>& apSSLight)
 
 // @f4 0x142810180
 namespace ns_ShadowSceneNode_RemoveLightsFromObject {
-struct Object_142810180 {
+struct BSFadeNode {
     char pad00[8];
-    uint32_t count;      // 08
+    uint32_t m_uiRefCount;      // 08
     char pad0c[0x134];
     char list[8];        // 140
 };
 uint32_t BSShaderPropertyLightData_GetNumberofLights(void* list);
-void BSShaderPropertyLightData_RemoveFromLights(void* list, Object_142810180* object);
+void BSShaderPropertyLightData_RemoveFromLights(void* list, BSFadeNode* object);
 
 // True when the object's count exceeds the list's (BSShaderPropertyLightData_GetNumberofLights); then updates the list (BSShaderPropertyLightData_RemoveFromLights).
-bool ShadowSceneNode_RemoveLightsFromObject(void* self, Object_142810180* object)
+bool ShadowSceneNode_RemoveLightsFromObject(void* self, BSFadeNode* object)
 {
-    uint32_t count = object->count;
+    uint32_t count = object->m_uiRefCount;
     bool more = true;
     if (count <= BSShaderPropertyLightData_GetNumberofLights(object->list)) {
         more = false;
@@ -1234,57 +1234,57 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
 // @f4 0x142810ce0
 namespace ns_ShadowSceneNode_UpdateQueuedDynamicLight {
 // Three single-precision components.  src: reasoned name
-struct Float3 {
-    Float3() {}
-    Float3(float a, float b, float c) : x(a), y(b), z(c) {}
-    Float3(const Float3& other) : x(other.x), y(other.y), z(other.z) {}
+struct NiPoint3A {
+    NiPoint3A() {}
+    NiPoint3A(float a, float b, float c) : x(a), y(b), z(c) {}
+    NiPoint3A(const NiPoint3A& other) : x(other.x), y(other.y), z(other.z) {}
 
     float x, y, z;
 };
 
 // The effect settings source.  src: reasoned name
-struct EffectSettings {
+struct NiLight {
     char pad00[0xa0];
-    Float3 lightDirection;   // +0xa0
+    NiPoint3A lightDirection;   // +0xa0
     char padac[0x108 - 0xac];
     uint8_t shadowFlag;      // +0x108
 };
 
 // The effect instance updated from the settings.  src: reasoned name
-struct EffectInstance {
+struct BSLight {
     char pad00[0x18];
-    uint32_t type;           // +0x18
+    uint32_t usFrustumCull;           // +0x18
     char pad1c[0x90 - 0x1c];
-    Float3 lightDirection;   // +0x90
+    NiPoint3A lightDirection;   // +0x90
     char pad9c[0xb8 - 0x9c];
-    EffectSettings* settings;  // +0xb8
+    NiLight* spLight;  // +0xb8
     char padc0[0x170 - 0xc0];
-    uint8_t enabled;         // +0x170
-    uint8_t pad171;
-    uint8_t castShadow;      // +0x172
+    uint8_t bPointLight;         // +0x170
+    uint8_t bAmbientLight;
+    uint8_t bDynamicLight;      // +0x172
 };
 
-extern "C" void BSLight_RemoveAllObjects(EffectInstance* self);
-extern "C" void ShadowSceneNode_UpdateQueuedLight(void* owner, EffectInstance* self);
+extern "C" void BSLight_RemoveAllObjects(BSLight* self);
+extern "C" void ShadowSceneNode_UpdateQueuedLight(void* owner, BSLight* self);
 
 // Refreshes the effect's lighting from its settings.  src: reasoned name
-void ShadowSceneNode_UpdateQueuedDynamicLight(void* owner, EffectInstance* self)
+void ShadowSceneNode_UpdateQueuedDynamicLight(void* owner, BSLight* self)
 {
-    if (!self->enabled)
+    if (!self->bPointLight)
         return;
-    if (!self->castShadow)
+    if (!self->bDynamicLight)
         return;
 
-    EffectSettings* settings = self->settings;
+    NiLight* settings = self->spLight;
     if ((settings->shadowFlag & 1) != 0) {
         BSLight_RemoveAllObjects(self);
         return;
     }
 
-    if (self->type == 0xff)
+    if (self->usFrustumCull == 0xff)
         return;
 
-    self->lightDirection = Float3(settings->lightDirection);
+    self->lightDirection = NiPoint3A(settings->lightDirection);
     ShadowSceneNode_UpdateQueuedLight(owner, self);
 }
 }   // namespace ns_ShadowSceneNode_UpdateQueuedDynamicLight
@@ -1568,36 +1568,36 @@ BSLight* ShadowSceneNode::GetLight(NiLight* apLight)
 namespace ns_ShadowSceneNode_GetQueuedLight {
 class NiLight;  // src: RTTI
 
-struct SceneLight  // src: reasoned name for the light record stored in the scene array
+struct BSLight  // src: reasoned name for the light record stored in the scene array
 {
     std::aligned_storage<0xB8, 8>::type precedingFields;
-    NiLight* light;
+    NiLight* spLight;
 };
 
-struct SceneLights  // src: reasoned name for the owner of the light array
+struct ShadowSceneNode  // src: reasoned name for the owner of the light array
 {
     std::aligned_storage<0x1A0, 8>::type precedingFields;
     BSTArrayHeapAllocator allocator;
     BSTArrayBase lights;
 
-    SceneLight* ShadowSceneNode_GetQueuedLight(const NiLight* light) const;
+    BSLight* ShadowSceneNode_GetQueuedLight(const NiLight* light) const;
 };
 
 // src: reasoned as a lookup by the underlying light pointer
-SceneLight* SceneLights::ShadowSceneNode_GetQueuedLight(const NiLight* light) const
+BSLight* ShadowSceneNode::ShadowSceneNode_GetQueuedLight(const NiLight* light) const
 {
-    SceneLight** end = nullptr;
-    SceneLight** current = nullptr;
+    BSLight** end = nullptr;
+    BSLight** current = nullptr;
     if (lights.size != 0) {
-        current = static_cast<SceneLight**>(allocator.data);
+        current = static_cast<BSLight**>(allocator.data);
     }
     if (lights.size != 0) {
-        end = static_cast<SceneLight**>(allocator.data) + lights.size;
+        end = static_cast<BSLight**>(allocator.data) + lights.size;
     }
 
     while (current != end) {
-        SceneLight* entry = *current;
-        if (entry && entry->light == light) {
+        BSLight* entry = *current;
+        if (entry && entry->spLight == light) {
             return entry;
         }
         ++current;
@@ -1611,13 +1611,13 @@ SceneLight* SceneLights::ShadowSceneNode_GetQueuedLight(const NiLight* light) co
 namespace ns_ShadowSceneNode_GetLight_uint {
 // ShadowSceneNode_GetLight_uint: returns entry a_index of the pointer array whose data is at +0x158.
 // src: reasoned (name unknown)
-struct Object {
+struct ShadowSceneNode {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -1644,25 +1644,25 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject;  // 100
+    uint64_t m_uFlags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
+    uint64_t m_kChildren_m_pBase;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
     uint64_t unk140;  // 140
     uint64_t unk148;  // 148
     uint64_t unk150;  // 150
-    void**   data;  // 158
+    void**   lLightList_pBuffer;  // 158
 
     void* ShadowSceneNode_GetLight_uint(uint32_t a_index);
 };
 
-void* Object::ShadowSceneNode_GetLight_uint(uint32_t a_index)
+void* ShadowSceneNode::ShadowSceneNode_GetLight_uint(uint32_t a_index)
 {
-    return data[a_index];
+    return lLightList_pBuffer[a_index];
 }
 }   // namespace ns_ShadowSceneNode_GetLight_uint
 
@@ -1670,13 +1670,13 @@ void* Object::ShadowSceneNode_GetLight_uint(uint32_t a_index)
 namespace ns_ShadowSceneNode_GetShadowLight {
 // ShadowSceneNode_GetShadowLight: returns entry a_index of the pointer array whose data is at +0x170.
 // src: reasoned (name unknown)
-struct Object {
+struct ShadowSceneNode {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -1703,28 +1703,28 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject;  // 100
+    uint64_t m_uFlags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
+    uint64_t m_kChildren_m_pBase;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
     uint64_t unk140;  // 140
     uint64_t unk148;  // 148
     uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
+    uint64_t lLightList_pBuffer;  // 158
     uint64_t unk160;  // 160
     uint64_t unk168;  // 168
-    void**   data;  // 170
+    void**   lShadowLightList_pBuffer;  // 170
 
     void* ShadowSceneNode_GetShadowLight(uint32_t a_index);
 };
 
-void* Object::ShadowSceneNode_GetShadowLight(uint32_t a_index)
+void* ShadowSceneNode::ShadowSceneNode_GetShadowLight(uint32_t a_index)
 {
-    return data[a_index];
+    return lShadowLightList_pBuffer[a_index];
 }
 }   // namespace ns_ShadowSceneNode_GetShadowLight
 
@@ -1732,13 +1732,13 @@ void* Object::ShadowSceneNode_GetShadowLight(uint32_t a_index)
 namespace ns_ShadowSceneNode_GetAmbientLight {
 // ShadowSceneNode_GetAmbientLight: returns entry a_index of the pointer array whose data is at +0x188.
 // src: reasoned (name unknown)
-struct Object {
+struct ShadowSceneNode {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -1765,31 +1765,31 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject;  // 100
+    uint64_t m_uFlags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
+    uint64_t m_kChildren_m_pBase;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
     uint64_t unk140;  // 140
     uint64_t unk148;  // 148
     uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
+    uint64_t lLightList_pBuffer;  // 158
     uint64_t unk160;  // 160
     uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
+    uint64_t lShadowLightList_pBuffer;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    void**   data;  // 188
+    void**   lAmbientLightList_pBuffer;  // 188
 
     void* ShadowSceneNode_GetAmbientLight(uint32_t a_index);
 };
 
-void* Object::ShadowSceneNode_GetAmbientLight(uint32_t a_index)
+void* ShadowSceneNode::ShadowSceneNode_GetAmbientLight(uint32_t a_index)
 {
-    return data[a_index];
+    return lAmbientLightList_pBuffer[a_index];
 }
 }   // namespace ns_ShadowSceneNode_GetAmbientLight
 
@@ -1845,24 +1845,24 @@ uint16_t ShadowSceneNode_GetActiveLightCount(ShadowSceneNode* self)
 
 // @f4 0x142811c60
 namespace ns_ShadowSceneNode_SetShadowAccumFlag {
-struct Item {
+struct BSShadowLight {
     char pad00[0x1b0];
-    uint32_t slot;  // 1B0
+    uint32_t uiMaskIndex;  // 1B0
 };
-struct Object {
+struct ShadowSceneNode {
     char pad00[0x240];
-    Item** items;  // 240
+    BSShadowLight** lShadowLightAccum_pBuffer;  // 240
 };
 
 // Sets count slots from first to the item, marking the items they held (other than it) unassigned (0xff).
-void ShadowSceneNode_SetShadowAccumFlag(Object* object, Item* item, uint32_t first, uint32_t count)
+void ShadowSceneNode_SetShadowAccumFlag(ShadowSceneNode* object, BSShadowLight* item, uint32_t first, uint32_t count)
 {
     for (uint32_t i = first; i < first + count; ++i) {
-        Item* old = object->items[i];
+        BSShadowLight* old = object->lShadowLightAccum_pBuffer[i];
         if (old && old != item) {
-            old->slot = 0xFF;
+            old->uiMaskIndex = 0xFF;
         }
-        object->items[i] = item;
+        object->lShadowLightAccum_pBuffer[i] = item;
     }
 }
 }   // namespace ns_ShadowSceneNode_SetShadowAccumFlag
@@ -1871,13 +1871,13 @@ void ShadowSceneNode_SetShadowAccumFlag(Object* object, Item* item, uint32_t fir
 namespace ns_ShadowSceneNode_GetShadowLightForAccumIndex {
 // ShadowSceneNode_GetShadowLightForAccumIndex: returns entry a_index of the pointer array whose data is at +0x240.
 // src: reasoned (name unknown)
-struct Object {
+struct ShadowSceneNode {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -1904,54 +1904,54 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject;  // 100
+    uint64_t m_uFlags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
+    uint64_t m_kChildren_m_pBase;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
     uint64_t unk140;  // 140
     uint64_t unk148;  // 148
     uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
+    uint64_t lLightList_pBuffer;  // 158
     uint64_t unk160;  // 160
     uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
+    uint64_t lShadowLightList_pBuffer;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t lAmbientLightList_pBuffer;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t lLightQueueAdd_pBuffer;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
+    uint64_t lLightQueueRemove_pBuffer;  // 1B8
     uint64_t unk1C0;  // 1C0
     uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
+    uint64_t SSNLightQueueCrit;  // 1D0
+    uint64_t DecalList_pBuffer;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
     uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
+    uint64_t pSunLight;  // 1F8
+    uint64_t pCloudSunLight;  // 200
+    uint64_t pSunShadowLight;  // 208
+    uint64_t pLocalSunLight;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
     uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    void**   data;  // 240
+    uint64_t spFog;  // 230
+    uint64_t pBSPortalGraph;  // 238
+    void**   lShadowLightAccum_pBuffer;  // 240
 
     void* ShadowSceneNode_GetShadowLightForAccumIndex(uint32_t a_index);
 };
 
-void* Object::ShadowSceneNode_GetShadowLightForAccumIndex(uint32_t a_index)
+void* ShadowSceneNode::ShadowSceneNode_GetShadowLightForAccumIndex(uint32_t a_index)
 {
-    return data[a_index];
+    return lShadowLightAccum_pBuffer[a_index];
 }
 }   // namespace ns_ShadowSceneNode_GetShadowLightForAccumIndex
 
@@ -2211,23 +2211,23 @@ BSCompoundFrustum* ShadowSceneNode::BuildSharedCompoundFrustum(BSCullingProcess*
 // @f4 0x142812a10
 namespace ns_ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode {
 extern float BSShaderManager_St_fTimerValues_4;
-struct Inner {
+struct BSMultiBound {
     char pad00[0x18];
-    void* value;  // 18
+    void* spShape;  // 18
 };
-struct Object {
+struct BSMultiBoundNode {
     char pad00[0x140];
-    Inner* inner;  // 140
+    BSMultiBound* spMultiBound;  // 140
     char pad148[4];
-    float scale;             // 14C
+    float fLastAccumTime;             // 14C
 };
 void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(void* context, void* value);
 
 // Runs ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape on the inner object's value and resets the scale from the global at 0x146721ba8.
-void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(void* context, Object* object)
+void ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode(void* context, BSMultiBoundNode* object)
 {
-    ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(context, object->inner->value);
-    object->scale = BSShaderManager_St_fTimerValues_4;
+    ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(context, object->spMultiBound->spShape);
+    object->fLastAccumTime = BSShaderManager_St_fTimerValues_4;
 }
 }   // namespace ns_ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode
 
@@ -2809,14 +2809,14 @@ struct RenderMatrix {
     _mm_store_ps(&rows[3].x, _mm_load_ps(&xmm_3f800000000000000000000000000000.x));
   }
 };
-struct RenderTransform {
+struct NiCamera {
   char sceneState[0x70];
   Vector4 basis[3];
   Vector4 translation;
 };
-struct RenderView {
+struct BSCullingProcess {
   char viewState[0x18];
-  RenderTransform *transform;
+  NiCamera *transform;
 };
 struct RenderItem;
 struct RenderItems;
@@ -2844,15 +2844,15 @@ inline ItemIterator::ItemIterator(const RenderItems &a, unsigned index) {
   else
     slot = a.data() + index;
 }
-struct RenderPass {
+struct ShadowSceneNode {
   char passState[0x158];
-  RenderItems items;
+  RenderItems lLightList;
   char passFlags[0x224 - 0x158 - sizeof(RenderItems)];
-  bool disabled;
+  bool cSceneGraphIndex;
 };
 struct RenderContext {
-  RenderPass *pass;
-  RenderView **view;
+  ShadowSceneNode *pass;
+  BSCullingProcess **view;
   unsigned *result;
   bool *enabled;
   unsigned *processed;
@@ -2866,7 +2866,7 @@ extern bool bComputeShaderDeferredTiledLighting_uValue_str;
 
 extern void DrawWorld_SetDoTiledLighting(bool);
 
-unsigned ShadowSceneNode_UpdateLightList(RenderPass *pass, RenderItems &items, RenderView *view) {
+unsigned ShadowSceneNode_UpdateLightList(ShadowSceneNode *pass, RenderItems &items, BSCullingProcess *view) {
   unsigned result = 0;
   bool enabled;
   Vector4 translation;
@@ -2879,7 +2879,7 @@ unsigned ShadowSceneNode_UpdateLightList(RenderPass *pass, RenderItems &items, R
                     Axis3(source[2].x, source[2].y, source[2].z));
   }
   unsigned threshold = iTiledLightingMinLights_uValue_str;
-  bool primary = &items == &pass->items && !pass->disabled;
+  bool primary = &items == &pass->lLightList && !pass->cSceneGraphIndex;
   enabled = bComputeShaderDeferredTiledLighting_uValue_str && items.count.size >= threshold && primary;
   unsigned processed = 0, minimum = 625;
   RenderContext context = {pass,       &view,    &result,      &enabled,
@@ -3202,19 +3202,19 @@ uint32_t CountedPointerArray::BSTArray_Add_BSDeferredDecal(CountedObject* a_obje
 
 // @f4 0x1428142d0
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add_BSLight {
-struct RefCounted {
+struct BSLight {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(BSLight* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
-    RefCounted* object;
+    BSLight* object;
 };
 
 struct RefArray {
@@ -3223,7 +3223,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add_BSLight(RefArray* array, RefCounted* item)
+unsigned int BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add_BSLight(RefArray* array, BSLight* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -3236,19 +3236,19 @@ unsigned int BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add_BSLight(RefArr
 
 // @f4 0x142814340
 namespace ns_BSTArray_Add_BSPortalSharedNode {
-struct RefCounted {
+struct BSPortalSharedNode {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(BSPortalSharedNode* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
-    RefCounted* object;
+    BSPortalSharedNode* object;
 };
 
 struct RefArray {
@@ -3257,7 +3257,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_BSPortalSharedNode(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_BSPortalSharedNode(RefArray* array, BSPortalSharedNode* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -3578,36 +3578,36 @@ struct BSLight;
 // One step of the fade list: the light to process, followed by the engine's
 // bookkeeping dword pair. Entries are walked in 16-byte steps and the walk
 // stops at the first entry whose light is null.
-struct FadeEntry
+struct LightListEntry
 {
-    BSLight* light;
+    BSLight* pLight;
     uint64_t unk08;
 };
 
 // The fading owner. flags at 0x108, spin lock at 0x140.
-struct FadeOwner
+struct BSFadeNode
 {
     uint8_t pad000[0x108];
-    uint64_t flags;
+    uint64_t m_uFlags;
     uint8_t pad110[0x30];
     BSSpinLock lock;
 };
 
 void BSShaderPropertyLightData_FenceAllLights(BSSpinLock* lock);
-void BSShaderPropertyLightData_RemoveFencedLights(BSSpinLock* lock, FadeOwner* owner);
+void BSShaderPropertyLightData_RemoveFencedLights(BSSpinLock* lock, BSFadeNode* owner);
 bool BSDynamicObjectQueryManager_QEnabled();
 bool BSDynamicObjectQueryManager_QActive();
-void BSDynamicObjectQueryManager_AddFadeNodeToLight(BSLight* light, FadeOwner* owner);
-void BSDynamicObjectQueryManager_RemoveFencedLights(FadeOwner* owner);
+void BSDynamicObjectQueryManager_AddFadeNodeToLight(BSLight* light, BSFadeNode* owner);
+void BSDynamicObjectQueryManager_RemoveFencedLights(BSFadeNode* owner);
 // BSLight_AddFadeNodeLocked = BSLight::AddFadeNodeLocked
-void BSLight_AddFadeNodeLocked(BSLight* light, FadeOwner* owner);
+void BSLight_AddFadeNodeLocked(BSLight* light, BSFadeNode* owner);
 
-bool ShadowSceneNode_UpdateQueuedObjectLightingListT_1(FadeOwner* self, FadeEntry* entries)
+bool ShadowSceneNode_UpdateQueuedObjectLightingListT_1(BSFadeNode* self, LightListEntry* entries)
 {
     BSShaderPropertyLightData_FenceAllLights(&self->lock);
 
-    FadeEntry* entry = entries;
-    BSLight* light = entry->light;
+    LightListEntry* entry = entries;
+    BSLight* light = entry->pLight;
     while (light)
     {
         if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
@@ -3616,7 +3616,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingListT_1(FadeOwner* self, FadeEntr
             BSLight_AddFadeNodeLocked(light, self);
 
         ++entry;
-        light = entry->light;
+        light = entry->pLight;
     }
 
     if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
@@ -3624,7 +3624,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingListT_1(FadeOwner* self, FadeEntr
     else
         BSShaderPropertyLightData_RemoveFencedLights(&self->lock, self);
 
-    self->flags |= 0x40000000;
+    self->m_uFlags |= 0x40000000;
     return true;
 }
 }   // namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingListT_1
@@ -3636,36 +3636,36 @@ struct BSLight;
 // One step of the fade list: the light to process, followed by the engine's
 // bookkeeping dword pair. Entries are walked in 16-byte steps and the walk
 // stops at the first entry whose light is null.
-struct FadeEntry
+struct LightListEntry
 {
-    BSLight* light;
+    BSLight* pLight;
     uint64_t unk08;
 };
 
 // The fading owner. flags at 0x108, spin lock at 0x140.
-struct FadeOwner
+struct BSFadeNode
 {
     uint8_t pad000[0x108];
-    uint64_t flags;
+    uint64_t m_uFlags;
     uint8_t pad110[0x30];
     BSSpinLock lock;
 };
 
 void BSShaderPropertyLightData_FenceAllLights(BSSpinLock* lock);
-void BSShaderPropertyLightData_RemoveFencedLights(BSSpinLock* lock, FadeOwner* owner);
+void BSShaderPropertyLightData_RemoveFencedLights(BSSpinLock* lock, BSFadeNode* owner);
 bool BSDynamicObjectQueryManager_QEnabled();
 bool BSDynamicObjectQueryManager_QActive();
-void BSDynamicObjectQueryManager_AddFadeNodeToLight(BSLight* light, FadeOwner* owner);
-void BSDynamicObjectQueryManager_RemoveFencedLights(FadeOwner* owner);
+void BSDynamicObjectQueryManager_AddFadeNodeToLight(BSLight* light, BSFadeNode* owner);
+void BSDynamicObjectQueryManager_RemoveFencedLights(BSFadeNode* owner);
 // BSLight_AddFadeNode = BSLight::AddFadeNodeLocked
-void BSLight_AddFadeNode(BSLight* light, FadeOwner* owner);
+void BSLight_AddFadeNode(BSLight* light, BSFadeNode* owner);
 
-bool ShadowSceneNode_UpdateQueuedObjectLightingListT_0(FadeOwner* self, FadeEntry* entries)
+bool ShadowSceneNode_UpdateQueuedObjectLightingListT_0(BSFadeNode* self, LightListEntry* entries)
 {
     BSShaderPropertyLightData_FenceAllLights(&self->lock);
 
-    FadeEntry* entry = entries;
-    BSLight* light = entry->light;
+    LightListEntry* entry = entries;
+    BSLight* light = entry->pLight;
     while (light)
     {
         if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
@@ -3674,7 +3674,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingListT_0(FadeOwner* self, FadeEntr
             BSLight_AddFadeNode(light, self);
 
         ++entry;
-        light = entry->light;
+        light = entry->pLight;
     }
 
     if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
@@ -3682,7 +3682,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingListT_0(FadeOwner* self, FadeEntr
     else
         BSShaderPropertyLightData_RemoveFencedLights(&self->lock, self);
 
-    self->flags |= 0x40000000;
+    self->m_uFlags |= 0x40000000;
     return true;
 }
 
@@ -4772,14 +4772,14 @@ const NiRTTI* ShadowSceneNode::GetRTTI() const
 
 // @f4 0x142817810
 namespace ns_NiDirectionalLight_GetWorldDirection {
-struct Obj { char m_pad[1]; };
-Obj* NiDirectionalLight_GetWorldDirection(Obj* self) { return (Obj*)((char*)self + 0x170); }
+struct NiDirectionalLight { char m_pad[1]; };
+NiDirectionalLight* NiDirectionalLight_GetWorldDirection(NiDirectionalLight* self) { return (NiDirectionalLight*)((char*)self + 0x170); }
 }   // namespace ns_NiDirectionalLight_GetWorldDirection
 
 // @f4 0x142817820
 namespace ns_NiPointLight_GetWorldLocation {
-struct Obj { char m_pad[1]; };
-Obj* NiPointLight_GetWorldLocation(Obj* self) { return (Obj*)((char*)self + 0xa0); }
+struct NiPointLight { char m_pad[1]; };
+NiPointLight* NiPointLight_GetWorldLocation(NiPointLight* self) { return (NiPointLight*)((char*)self + 0xa0); }
 }   // namespace ns_NiPointLight_GetWorldLocation
 
 // @f4 0x142817830
@@ -4804,13 +4804,13 @@ void Array::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_InitialReserve(uint
 
 // @f4 0x142817880
 namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode {
-class Object {
+class NiCullingProcess {
 public:
     virtual void* Get();  // slot 0
 };
 
 // True when slot 0 returns the given pointer.
-bool NiCullingProcess_IsExactKindOf_ShadowSceneNode(Object* object, void* expected)
+bool NiCullingProcess_IsExactKindOf_ShadowSceneNode(NiCullingProcess* object, void* expected)
 {
     return object->Get() == expected;
 }
@@ -4818,13 +4818,13 @@ bool NiCullingProcess_IsExactKindOf_ShadowSceneNode(Object* object, void* expect
 
 // @f4 0x1428178a0
 namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode_2 {
-class Object {
+class NiCullingProcess {
 public:
     virtual void* Get();  // slot 0
 };
 
 // True when the other object exists and slot 0 returns this one.
-bool NiCullingProcess_IsExactKindOf_ShadowSceneNode_2(void* self, Object* other)
+bool NiCullingProcess_IsExactKindOf_ShadowSceneNode_2(void* self, NiCullingProcess* other)
 {
     if (!other) {
         return false;

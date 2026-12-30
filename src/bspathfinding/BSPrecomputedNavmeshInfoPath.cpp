@@ -70,11 +70,11 @@ struct Member20
     void BSTScatterTableBase_dtor_BSNavmeshInfo_uint();
 };
 
-struct Manager;
-extern Manager* BSTSingletonExplicit_pInstanceS_BSPrecomputedNavmeshInfoPathMap;
+struct BSPrecomputedNavmeshInfoPathMap;
+extern BSPrecomputedNavmeshInfoPathMap* BSTSingletonExplicit_pInstanceS_BSPrecomputedNavmeshInfoPathMap;
 
 // Singleton teardown: clears its contents, destroys the members in reverse order, then drops the instance pointer.
-struct Manager
+struct BSPrecomputedNavmeshInfoPathMap
 {
     ItemArray items;
     uint64_t unk18;
@@ -84,7 +84,7 @@ struct Manager
     void BSPrecomputedNavmeshInfoPathMap_dtor();
 };
 
-void Manager::BSPrecomputedNavmeshInfoPathMap_dtor()
+void BSPrecomputedNavmeshInfoPathMap::BSPrecomputedNavmeshInfoPathMap_dtor()
 {
     BSPrecomputedNavmeshInfoPathMap_ClearPrecomputedPaths();
     unk20.BSTScatterTableBase_dtor_BSNavmeshInfo_uint();
@@ -311,7 +311,7 @@ struct ReferenceCollectionStorage
     unsigned __int64 metadata;
 };
 
-struct ReferenceCollectionWriter
+struct BSPathingStreamWrite
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -320,12 +320,12 @@ struct ReferenceCollectionWriter
     virtual void WriteCount(unsigned int count);
 };
 
-extern void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(ReferenceCollectionWriter* writer, void* entry);
-extern void BSPathingStream_Trait_Write_BSTHashMap_BSNavmeshInfo(ReferenceCollectionWriter* writer, unsigned __int64* metadata);
+extern void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(BSPathingStreamWrite* writer, void* entry);
+extern void BSPathingStream_Trait_Write_BSTHashMap_BSNavmeshInfo(BSPathingStreamWrite* writer, unsigned __int64* metadata);
 
 // src: reasoned name; serializes the collection count, reference entries and metadata.
 void SerializeReferenceCollection(ReferenceCollectionStorage* collection,
-                                  ReferenceCollectionWriter* writer)
+                                  BSPathingStreamWrite* writer)
 {
     unsigned int count = collection->base.size;
     writer->WriteCount(count);
@@ -959,7 +959,7 @@ namespace ns_BSPathingStreamRead_Read_BSNavmeshInfo {
 // BSPathingStreamRead_Read_BSNavmeshInfo: ask the target for a count through its fifth virtual slot, set the
 // list up for that many entries, then hand every entry to BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read.
 
-struct VirtualTarget {
+struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -975,7 +975,7 @@ struct ElementList {
 extern void BSTArray_SetSize_BSNavmeshInfo(void* list, uint32_t count);
 extern void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Read(void* target, void* item);
 
-bool BSPathingStreamRead_Read_BSNavmeshInfo(VirtualTarget* target, ElementList* list) {
+bool BSPathingStreamRead_Read_BSNavmeshInfo(BSPathingStreamRead* target, ElementList* list) {
     uint32_t count;
     target->GetCount(&count);
     BSTArray_SetSize_BSNavmeshInfo(list, count);
@@ -1087,7 +1087,7 @@ void BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_uint_BSTScatterTableKernel(Scat
 
 // @f4 0x142516b30
 namespace ns_BSPathingStreamWrite_Write_BSNavmeshInfo {
-struct Object
+struct BSPathingStreamWrite
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -1103,9 +1103,9 @@ struct ItemList
     uint32_t count;
 };
 
-void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(Object* object, void* entry);
+void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(BSPathingStreamWrite* object, void* entry);
 
-bool BSPathingStreamWrite_Write_BSNavmeshInfo(Object* object, ItemList* list)
+bool BSPathingStreamWrite_Write_BSNavmeshInfo(BSPathingStreamWrite* object, ItemList* list)
 {
     uint32_t count = list->count;
     object->unknown020(count);
@@ -1117,7 +1117,7 @@ bool BSPathingStreamWrite_Write_BSNavmeshInfo(Object* object, ItemList* list)
 
 // @f4 0x142516b90
 namespace ns_BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator {
-struct Cls {
+struct BSPathingStreamWrite {
     void** vtable;
 };
 
@@ -1126,11 +1126,11 @@ struct Cls_arg {
     uint32_t count;
 };
 
-extern "C" bool BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(Cls* self, Cls_arg* arg)
+extern "C" bool BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(BSPathingStreamWrite* self, Cls_arg* arg)
 {
     uint32_t count = arg->count;
     void** vtbl = self->vtable;
-    reinterpret_cast<void(*)(Cls*, uint32_t)>(vtbl[4])(self, count);
+    reinterpret_cast<void(*)(BSPathingStreamWrite*, uint32_t)>(vtbl[4])(self, count);
     if (count != 0) {
         uint64_t offset = 0;
         uint64_t rsi = count;
@@ -1142,7 +1142,7 @@ extern "C" bool BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAl
                 value = *reinterpret_cast<uint32_t*>(item);
             }
             void** selfVtbl = self->vtable;
-            reinterpret_cast<void(*)(Cls*, uint32_t)>(selfVtbl[11])(self, value);
+            reinterpret_cast<void(*)(BSPathingStreamWrite*, uint32_t)>(selfVtbl[11])(self, value);
             offset += 8;
             --rsi;
         } while (rsi != 0);
@@ -2325,7 +2325,7 @@ struct Item
     uint32_t id;
 };
 
-class Target
+class BSPathingStreamWrite
 {
 public:
     virtual void v0();
@@ -2342,9 +2342,9 @@ public:
     virtual void Add(uint32_t id);
 };
 
-void BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(Target* self, void* source) throw();
+void BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator(BSPathingStreamWrite* self, void* source) throw();
 
-bool BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(Target* self, void** source)
+bool BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(BSPathingStreamWrite* self, void** source)
 {
     void* src = *source;
     bool result = src != 0;
@@ -2377,7 +2377,7 @@ bool BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BS
 
 // @f4 0x142518350
 namespace ns_BSPathingStream_Trait_Write_BSTArray_BSNavmeshInfo {
-struct Object
+struct BSPathingStreamWrite
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
@@ -2393,9 +2393,9 @@ struct ItemList
     uint32_t count;
 };
 
-void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(Object* object, void* entry);
+void BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath(BSPathingStreamWrite* object, void* entry);
 
-bool BSPathingStream_Trait_Write_BSTArray_BSNavmeshInfo(Object* object, ItemList* list)
+bool BSPathingStream_Trait_Write_BSTArray_BSNavmeshInfo(BSPathingStreamWrite* object, ItemList* list)
 {
     uint32_t count = list->count;
     object->unknown020(count);
@@ -2417,7 +2417,7 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase {
     IdentifiedItem* operator[](uint32_t index) const { return static_cast<IdentifiedItem**>(data)[index]; }
 };
 
-class Writer {
+class BSPathingStreamWrite {
 public:
     virtual void Unknown00();
     virtual void Unknown01();
@@ -2436,7 +2436,7 @@ public:
 };
 
 // Writes the array: its count, then the id of every item (0 for a missing one). Always returns true.
-bool Writer::BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath_2(const ItemArray& items)
+bool BSPathingStreamWrite::BSPathingStream_Trait_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Write_BSPrecomputedNavmeshInfoPath_2(const ItemArray& items)
 {
     uint32_t count = items.size;
     WriteCount(count);

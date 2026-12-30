@@ -122,12 +122,12 @@ public:
     uint8_t enable;                 // 0x50
 };
 
-class Member_hkStringPtr_ctor_2
+class hkStringPtr
 {
 public:
-    Member_hkStringPtr_ctor_2(const Member_hkStringPtr_ctor_2& other);
+    hkStringPtr(const hkStringPtr& other);
 
-    void* data;
+    void* m_stringAndFlag;
 };
 
 class BSAlignBoneModifier : public hkbModifier
@@ -139,7 +139,7 @@ public:
     uint8_t m_context_m_storage;                    // 0x58
     uint16_t m_boneIndex;                   // 0x5a
     char pad5c[4];
-    Member_hkStringPtr_ctor_2 member;    // 0x60
+    hkStringPtr member;    // 0x60
     uint8_t m_rotation_m_bool;
     uint8_t m_translation_m_bool;
     uint8_t m_mirrored_m_bool;

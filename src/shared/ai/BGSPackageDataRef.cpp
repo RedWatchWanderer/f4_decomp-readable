@@ -213,19 +213,19 @@ const IAIWorldLocation* BGSPackageDataRef::AllocateLocation(AIWorldLocationConte
 
 // @f4 0x1406b1380
 namespace ns_BGSPackageDataRef_GetRefOrContainer {
-struct Object;
+struct BGSPackageDataRef;
 
-struct Object
+struct BGSPackageDataRef
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
+	unsigned __int64 Pointer;
 };
 
 void PackageTarget_GetRef(unsigned __int64);
 
-unsigned __int64 BGSPackageDataRef_GetRefOrContainer(Object* apThis, unsigned __int64 auiArg1)
+unsigned __int64 BGSPackageDataRef_GetRefOrContainer(BGSPackageDataRef* apThis, unsigned __int64 auiArg1)
 {
-	PackageTarget_GetRef(apThis->u18);
+	PackageTarget_GetRef(apThis->Pointer);
 	return auiArg1;
 }
 }   // namespace ns_BGSPackageDataRef_GetRefOrContainer
@@ -268,13 +268,13 @@ struct HandleRefCount {
     }
 };
 
-struct Reference {
+struct TESObjectREFR {
     uint64_t formState[4];
     HandleRefCount handleRefCount;
 };
 
 struct ReferencePointer {
-    Reference* object;
+    TESObjectREFR* object;
 
     void Release()
     {
@@ -286,20 +286,20 @@ struct ReferencePointer {
 struct Alias;
 struct AliasContext;
 
-struct AliasCondition {
+struct BGSPackageDataRef {
     void* conditionType;
     void* conditionData;
-    void* next;
-    Alias* alias;
+    void* NameAndFlags;
+    Alias* Pointer;
 };
 
 const Handle* PackageTarget_GetRef(const Alias*, Handle*, const AliasContext*);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const Handle*, ReferencePointer*);
 
-bool BGSPackageDataRef_IsValidTarget(const AliasCondition* condition, const AliasContext* context, const Reference* expected)
+bool BGSPackageDataRef_IsValidTarget(const BGSPackageDataRef* condition, const AliasContext* context, const TESObjectREFR* expected)
 {
     Handle handleStorage;
-    const Handle* handle = PackageTarget_GetRef(condition->alias, &handleStorage, context);
+    const Handle* handle = PackageTarget_GetRef(condition->Pointer, &handleStorage, context);
     ReferencePointer resolved = {0};
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &resolved);
     ReferencePointer reference = resolved;
@@ -508,18 +508,18 @@ struct Part;
 void PackageTarget_GetDescription(Part* part);
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct BGSPackageDataRef {
     char unknown000[0x10];
-    Part* part;
+    Part* NameAndFlags;
 
     void BGSPackageDataRef_GetDescription();
 };
 
 // Hands the part on when there is one.
-void Owner::BGSPackageDataRef_GetDescription()
+void BGSPackageDataRef::BGSPackageDataRef_GetDescription()
 {
-    if (part)
-        PackageTarget_GetDescription(part);
+    if (NameAndFlags)
+        PackageTarget_GetDescription(NameAndFlags);
 }
 }   // namespace ns_BGSPackageDataRef_GetDescription
 
@@ -533,7 +533,7 @@ struct Inner {
     void PackageTarget_SaveGame();
 };
 
-struct Object {
+struct BGSPackageDataRef {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     Inner* inner;  // 10
@@ -541,7 +541,7 @@ struct Object {
     void BGSPackageDataRef_SaveGame();
 };
 
-void Object::BGSPackageDataRef_SaveGame()
+void BGSPackageDataRef::BGSPackageDataRef_SaveGame()
 {
     inner->PackageTarget_SaveGame();
 }
@@ -557,7 +557,7 @@ struct Inner {
     void PackageTarget_LoadGame();
 };
 
-struct Object {
+struct BGSPackageDataRef {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     Inner* inner;  // 10
@@ -565,7 +565,7 @@ struct Object {
     void BGSPackageDataRef_LoadGame();
 };
 
-void Object::BGSPackageDataRef_LoadGame()
+void BGSPackageDataRef::BGSPackageDataRef_LoadGame()
 {
     inner->PackageTarget_LoadGame();
 }
@@ -581,7 +581,7 @@ struct Inner {
     void PackageTarget_LoadGame();
 };
 
-struct Object {
+struct BGSPackageDataRef {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     Inner* inner;  // 10
@@ -589,7 +589,7 @@ struct Object {
     void BGSPackageDataRef_InitLoadGame();
 };
 
-void Object::BGSPackageDataRef_InitLoadGame()
+void BGSPackageDataRef::BGSPackageDataRef_InitLoadGame()
 {
     inner->PackageTarget_LoadGame();
 }
@@ -599,61 +599,61 @@ void Object::BGSPackageDataRef_InitLoadGame()
 namespace ns_BGSPackageDataRef_InternalLoad {
 struct SaveRecord;
 
-struct LegacyPackedValue
+struct PACK_TARG_FILE_ALT
 {
     uint32_t kind;
-    uint32_t value;
-    uint32_t auxiliary;
+    uint32_t iFormID;
+    uint32_t iValue;
 };
 
-struct PackedValue
+struct PACK_TARG_FILE
 {
     uint32_t kind;
-    uint32_t value;
-    uint32_t auxiliary;
-    uint32_t additionalData;
+    uint32_t iFormID;
+    uint32_t iValue;
+    uint32_t fPadding;
 };
 
-struct DecodedValue
+struct PackageTarget
 {
     uint64_t kind;
-    uint64_t value;
+    uint64_t pObject;
     uint64_t auxiliary;
 };
 
-struct ValueReader
+struct BGSPackageDataRef
 {
     void* dispatch;
     SaveRecord* record;
-    void* context;
-    DecodedValue* value;
+    void* NameAndFlags;
+    PackageTarget* Pointer;
 };
 
 uint32_t TESFile_GetTESChunk(SaveRecord* record);
 void TESFile_NextChunk(SaveRecord* record);
 bool TESFile_GetChunkData_uint(SaveRecord* record, void* data, uint32_t size);
-DecodedValue* PackageTarget_ctor_PACK_TARG_FILE_ALT(DecodedValue* value, const LegacyPackedValue* packed);
-DecodedValue* PackageTarget_ctor_PACK_TARG_FILE(DecodedValue* value, const PackedValue* packed);
-void PackageTarget_dtor(DecodedValue* value);
+PackageTarget* PackageTarget_ctor_PACK_TARG_FILE_ALT(PackageTarget* value, const PACK_TARG_FILE_ALT* packed);
+PackageTarget* PackageTarget_ctor_PACK_TARG_FILE(PackageTarget* value, const PACK_TARG_FILE* packed);
+void PackageTarget_dtor(PackageTarget* value);
 
-void BGSPackageDataRef_InternalLoad(ValueReader* reader, SaveRecord* record)
+void BGSPackageDataRef_InternalLoad(BGSPackageDataRef* reader, SaveRecord* record)
 {
-    DecodedValue temporary;
+    PackageTarget temporary;
 
     const uint32_t tag = TESFile_GetTESChunk(record);
     if (tag == 'ADTP')
     {
-        LegacyPackedValue packed = {};
+        PACK_TARG_FILE_ALT packed = {};
         TESFile_GetChunkData_uint(record, &packed, sizeof(packed));
         TESFile_NextChunk(record);
-        *reader->value = *PackageTarget_ctor_PACK_TARG_FILE_ALT(&temporary, &packed);
+        *reader->Pointer = *PackageTarget_ctor_PACK_TARG_FILE_ALT(&temporary, &packed);
     }
     else if (tag == 'TDTP')
     {
-        PackedValue packed = {};
+        PACK_TARG_FILE packed = {};
         TESFile_GetChunkData_uint(record, &packed, sizeof(packed));
         TESFile_NextChunk(record);
-        *reader->value = *PackageTarget_ctor_PACK_TARG_FILE(&temporary, &packed);
+        *reader->Pointer = *PackageTarget_ctor_PACK_TARG_FILE(&temporary, &packed);
     }
     else
     {
@@ -862,16 +862,16 @@ const void** AutoRegisterFactory_BGSPackageDataRef(const void** creator, const B
 
 // @f4 0x1406b1da0
 namespace ns_BGSPackageDataRef_ctor {
-struct Object
+struct BGSPackageDataRef
 {
 	void** pVtable;
 	void** pVtable8;
 };
 extern void* BGSPackageDataRef_vftable_IAIWorldLocationHandle[];
-void BGSPackageDataPointerTemplate_ctor_IAITarget(Object* apThis);
+void BGSPackageDataPointerTemplate_ctor_IAITarget(BGSPackageDataRef* apThis);
 extern void* BGSPackageDataRef_vftable_IPackageData[];
 
-Object* BGSPackageDataRef_ctor(Object* apThis)
+BGSPackageDataRef* BGSPackageDataRef_ctor(BGSPackageDataRef* apThis)
 {
 	BGSPackageDataPointerTemplate_ctor_IAITarget(apThis);
 	apThis->pVtable = BGSPackageDataRef_vftable_IAIWorldLocationHandle;

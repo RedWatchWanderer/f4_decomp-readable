@@ -274,10 +274,10 @@ enum TES_RETURN_CODE {
 };
 
 
-struct TESFileHeader {
-    float version;
-    uint32_t formCount;
-    uint32_t nextObjectID;
+struct FILE_HEADER {
+    float fVersion;
+    uint32_t iFormCount;
+    uint32_t iNextFormID;
 };
 
 class TESBitArrayFile;
@@ -320,7 +320,7 @@ public:
     BSSimpleList<FORM_GROUP*> m_grouplist;
     bool bHasGroups;
     uint64_t m_FileInfo[4];
-    TESFileHeader fileHeaderInfo;
+    FILE_HEADER fileHeaderInfo;
     uint32_t m_Flags;
     BSSimpleList<char*> listMasters;
     BSSimpleList<uint64_t*> listMastersData;

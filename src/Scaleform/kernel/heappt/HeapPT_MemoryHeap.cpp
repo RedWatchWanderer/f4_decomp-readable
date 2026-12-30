@@ -7,7 +7,7 @@
 
 // @f4 0x142120000
 namespace ns_Scaleform_MemoryHeapPT_ctor {
-struct Object
+struct MemoryHeapPT
 {
 	void** pVtable;
 	char pad08[0xc0];
@@ -15,9 +15,9 @@ struct Object
 	unsigned __int64 ud0;
 };
 extern void* Scaleform_MemoryHeapPT_vftable[];
-void Scaleform_MemoryHeap_ctor(Object* apThis);
+void Scaleform_MemoryHeap_ctor(MemoryHeapPT* apThis);
 
-Object* Scaleform_MemoryHeapPT_ctor(Object* apThis)
+MemoryHeapPT* Scaleform_MemoryHeapPT_ctor(MemoryHeapPT* apThis)
 {
 	Scaleform_MemoryHeap_ctor(apThis);
 	apThis->pVtable = Scaleform_MemoryHeapPT_vftable;
@@ -158,20 +158,20 @@ void Scaleform_MemoryHeapPT_ArenaIsEmpty()
 
 // @f4 0x142120420
 namespace ns_Scaleform_HeapPT_AllocBitSet2_CheckIntegrity {
-struct Object;
+struct AllocBitSet2;
 
-struct Object
+struct AllocBitSet2
 {
-	unsigned __int64 u0;
+	unsigned __int64 MinAlignShift;
 	char pad08[0x8];
 	Member10_Object k10;
 };
 
 void Scaleform_HeapPT_FreeBin_CheckIntegrity(void*, unsigned __int64);
 
-void Scaleform_HeapPT_AllocBitSet2_CheckIntegrity(Object* apThis)
+void Scaleform_HeapPT_AllocBitSet2_CheckIntegrity(AllocBitSet2* apThis)
 {
-	Scaleform_HeapPT_FreeBin_CheckIntegrity(&apThis->k10, apThis->u0);
+	Scaleform_HeapPT_FreeBin_CheckIntegrity(&apThis->k10, apThis->MinAlignShift);
 }
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_CheckIntegrity
 
@@ -180,26 +180,26 @@ namespace ns_Scaleform_HeapPT_AllocEngine_CheckIntegrity {
 struct Item;
 
 // src: reasoned name
-struct Member {
+struct FreeBin {
     char unknown000[1];
 };
 
 // An object with a member at +0x38 and an item pointer at +0x28.  src: reasoned name
-struct Owner {
+struct AllocEngine {
     char unknown000[0x28];
-    Item* item;
+    Item* Allocator_MinAlignShift;
     char unknown030[0x8];
-    Member member;
+    FreeBin Allocator_Bin;
 
     void Scaleform_HeapPT_AllocEngine_CheckIntegrity();
 };
 
-void Scaleform_HeapPT_FreeBin_CheckIntegrity(Member* member, Item* item);
+void Scaleform_HeapPT_FreeBin_CheckIntegrity(FreeBin* member, Item* item);
 
 // Hands the item to the member.
-void Owner::Scaleform_HeapPT_AllocEngine_CheckIntegrity()
+void AllocEngine::Scaleform_HeapPT_AllocEngine_CheckIntegrity()
 {
-    Scaleform_HeapPT_FreeBin_CheckIntegrity(&member, item);
+    Scaleform_HeapPT_FreeBin_CheckIntegrity(&Allocator_Bin, Allocator_MinAlignShift);
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_CheckIntegrity
 
@@ -238,30 +238,30 @@ void Scaleform_MemoryHeapPT_CreateArena()
 
 // @f4 0x142120560
 namespace ns_Scaleform_MemoryHeap_CreateRootHeapPT_HeapDesc {
-struct GlobalManager
+struct HeapRoot
 {
     uint8_t unk00[0x888];
     CRITICAL_SECTION criticalSection;
 };
 
-struct Data
+struct HeapDesc
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t MinAlign;
+    uint64_t Granularity;
+    uint64_t Reserve;
+    uint64_t Threshold;
+    uint64_t Limit;
+    uint64_t HeapId;
+    uint64_t Arena;
 };
 
-extern GlobalManager* Scaleform_HeapPT_GlobalRoot;
+extern HeapRoot* Scaleform_HeapPT_GlobalRoot;
 extern void* Scaleform_Memory_pGlobalHeap;
 
-void* Scaleform_HeapPT_HeapRoot_CreateHeap(GlobalManager* manager, const char* name, int mode, Data* data);
+void* Scaleform_HeapPT_HeapRoot_CreateHeap(HeapRoot* manager, const char* name, int mode, HeapDesc* data);
 
-void* Scaleform_MemoryHeap_CreateRootHeapPT(const Data* source)
+void* Scaleform_MemoryHeap_CreateRootHeapPT(const HeapDesc* source)
 {
     if (Scaleform_HeapPT_GlobalRoot != 0)
     {
@@ -272,8 +272,8 @@ void* Scaleform_MemoryHeap_CreateRootHeapPT(const Data* source)
             LeaveCriticalSection(criticalSection);
             return 0;
         }
-        Data data = *source;
-        data.unk30 = 1;
+        HeapDesc data = *source;
+        data.HeapId = 1;
         Scaleform_Memory_pGlobalHeap = Scaleform_HeapPT_HeapRoot_CreateHeap(Scaleform_HeapPT_GlobalRoot, "Global", 0, &data);
         LeaveCriticalSection(criticalSection);
         return Scaleform_Memory_pGlobalHeap;
@@ -430,7 +430,7 @@ void Scaleform_MemoryHeapPT_GetRootStats(void*, Arg1* apArg1)
 
 // @f4 0x142120a00
 namespace ns_Scaleform_MemoryHeapPT_GetTotalFootprint {
-class ListNode;
+class MemoryHeap;
 
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection* section);
@@ -438,14 +438,14 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSec
 
 // The link part of a list node.
 struct ListLink {
-    __forceinline ListNode* End() throw();
+    __forceinline MemoryHeap* End() throw();
 
     uint64_t unk00;
-    ListNode* next;
+    MemoryHeap* next;
 };
 
 // A list node; the 22nd virtual function reports how large it is.
-class ListNode : public ListLink {
+class MemoryHeap : public ListLink {
 public:
     virtual void Slot00() throw();
     virtual void Slot01() throw();
@@ -479,11 +479,11 @@ struct LockGuard {
     CriticalSection* section;
 };
 
-__forceinline ListNode* ListLink::End() throw() { return static_cast<ListNode*>(this); }
+__forceinline MemoryHeap* ListLink::End() throw() { return static_cast<MemoryHeap*>(this); }
 
 size_t Scaleform_HeapPT_AllocEngine_GetFootprint(void* source) throw();
 
-struct Registry {
+struct MemoryHeapPT {
     size_t Scaleform_MemoryHeapPT_GetTotalFootprint() throw();
 
     uint64_t unk00;
@@ -511,14 +511,14 @@ struct Registry {
 };
 
 // Adds up the size of the source and of every node in the list while holding the lock.
-size_t Registry::Scaleform_MemoryHeapPT_GetTotalFootprint() throw()
+size_t MemoryHeapPT::Scaleform_MemoryHeapPT_GetTotalFootprint() throw()
 {
     LockGuard guard(&lock);
     size_t total = 0;
     if (!(flags & 0x1000)) {
         total = Scaleform_HeapPT_AllocEngine_GetFootprint(source);
     }
-    for (ListNode* node = list.next; node != list.End(); node = node->next) {
+    for (MemoryHeap* node = list.next; node != list.End(); node = node->next) {
         total += node->GetSize();
     }
     return total;
@@ -630,19 +630,19 @@ struct ScopedCS
 struct Target;
 void Scaleform_HeapPT_AllocEngine_VisitMem(Target* target, void* a, uint32_t b) throw();
 
-struct Owner
+struct MemoryHeapPT
 {
     char pad00[0x98];
     char lock[0x30];                // 0x98: CRITICAL_SECTION
-    Target* target;       // 0xc8
+    Target* pEngine;       // 0xc8
 
     void Scaleform_MemoryHeapPT_VisitMem(void* a, uint32_t b);
 };
 
-void Owner::Scaleform_MemoryHeapPT_VisitMem(void* a, uint32_t b)
+void MemoryHeapPT::Scaleform_MemoryHeapPT_VisitMem(void* a, uint32_t b)
 {
     ScopedCS guard(lock);
-    Scaleform_HeapPT_AllocEngine_VisitMem(target, a, b);
+    Scaleform_HeapPT_AllocEngine_VisitMem(pEngine, a, b);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_VisitMem
 
@@ -696,42 +696,42 @@ namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3 {
 struct Allocator;
 void* Scaleform_HeapPT_AllocEngine_Alloc(Allocator* a_allocator, size_t a_size, size_t a_alignment);
 
-struct AllocatorOwner
+struct MemoryHeapPT
 {
 	void* Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3(size_t a_size, size_t a_alignment);
 
 	void* unk000;  // 00
-	void* unk008;  // 08
-	void* unk010;  // 10
-	void* unk018;  // 18
+	void* pPrev;  // 08
+	void* pNext;  // 10
+	void* SelfSize;  // 18
 	void* unk020;  // 20
-	void* unk028;  // 28
-	void* unk030;  // 30
+	void* OwnerThreadId;  // 28
+	void* pAutoRelease;  // 30
 	void* unk038;  // 38
-	void* unk040;  // 40
-	void* unk048;  // 48
-	void* unk050;  // 50
-	void* unk058;  // 58
-	void* unk060;  // 60
-	void* unk068;  // 68
-	void* unk070;  // 70
-	void* unk078;  // 78
-	void* unk080;  // 80
-	void* unk088;  // 88
-	void* unk090;  // 90
-	void* unk098;  // 98
+	void* Info_Desc_MinAlign;  // 40
+	void* Info_Desc_Granularity;  // 48
+	void* Info_Desc_Reserve;  // 50
+	void* Info_Desc_Threshold;  // 58
+	void* Info_Desc_Limit;  // 60
+	void* Info_Desc_HeapId;  // 68
+	void* Info_Desc_Arena;  // 70
+	void* Info_pParent;  // 78
+	void* Info_pName;  // 80
+	void* ChildHeaps_Root_pPrev;  // 88
+	void* ChildHeaps_Root_pNext;  // 90
+	void* HeapLock_cs_DebugInfo;  // 98
 	void* unk0A0;  // A0
-	void* unk0A8;  // A8
-	void* unk0B0;  // B0
-	void* unk0B8;  // B8
+	void* HeapLock_cs_OwningThread;  // A8
+	void* HeapLock_cs_LockSemaphore;  // B0
+	void* HeapLock_cs_SpinCount;  // B8
 	void* unk0C0;  // C0
-	Allocator* m_allocator;  // C8
+	Allocator* pEngine;  // C8
 };
 
 // Allocates through the allocator held at +0xC8 (size and alignment passed on).
-void* AllocatorOwner::Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3(size_t a_size, size_t a_alignment)
+void* MemoryHeapPT::Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3(size_t a_size, size_t a_alignment)
 {
-	return Scaleform_HeapPT_AllocEngine_Alloc(m_allocator, a_size, a_alignment);
+	return Scaleform_HeapPT_AllocEngine_Alloc(pEngine, a_size, a_alignment);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3
 
@@ -739,44 +739,44 @@ void* AllocatorOwner::Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_3(size_t
 namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4 {
 // Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4: passes the call on to the object held at +0xC8.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
+struct AllocEngine {
+    uint64_t pHeap;  // 00
 
     void Scaleform_HeapPT_AllocEngine_Alloc_2();
 };
 
-struct Object {
+struct MemoryHeapPT {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t pPrev;  // 08
+    uint64_t pNext;  // 10
+    uint64_t SelfSize;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t OwnerThreadId;  // 28
+    uint64_t pAutoRelease;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t Info_Desc_MinAlign;  // 40
+    uint64_t Info_Desc_Granularity;  // 48
+    uint64_t Info_Desc_Reserve;  // 50
+    uint64_t Info_Desc_Threshold;  // 58
+    uint64_t Info_Desc_Limit;  // 60
+    uint64_t Info_Desc_HeapId;  // 68
+    uint64_t Info_Desc_Arena;  // 70
+    uint64_t Info_pParent;  // 78
+    uint64_t Info_pName;  // 80
+    uint64_t ChildHeaps_Root_pPrev;  // 88
+    uint64_t ChildHeaps_Root_pNext;  // 90
+    uint64_t HeapLock_cs_DebugInfo;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t HeapLock_cs_OwningThread;  // A8
+    uint64_t HeapLock_cs_LockSemaphore;  // B0
+    uint64_t HeapLock_cs_SpinCount;  // B8
     uint64_t unkC0;  // C0
-    Inner* inner;  // C8
+    AllocEngine* inner;  // C8
 
     void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4();
 };
 
-void Object::Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4()
+void MemoryHeapPT::Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4()
 {
     inner->Scaleform_HeapPT_AllocEngine_Alloc_2();
 }
@@ -787,16 +787,16 @@ namespace ns_Scaleform_MemoryHeapPT_destroyItself {
 extern "C" void* Scaleform_HeapPT_GlobalRoot;
 extern "C" void Scaleform_HeapPT_HeapRoot_DestroyHeap(void* a, void* b);
 
-struct Cls {
+struct MemoryHeapPT {
     uint8_t unk00[0x88];
-    uint64_t unk88;
-    uint64_t unk90;
+    uint64_t ChildHeaps_Root_pPrev;
+    uint64_t ChildHeaps_Root_pNext;
 };
 
-extern "C" void Scaleform_MemoryHeapPT_destroyItself(Cls* self)
+extern "C" void Scaleform_MemoryHeapPT_destroyItself(MemoryHeapPT* self)
 {
-    void* rcx = reinterpret_cast<void*>(self->unk90);
-    uint64_t* rdi = &self->unk88;
+    void* rcx = reinterpret_cast<void*>(self->ChildHeaps_Root_pNext);
+    uint64_t* rdi = &self->ChildHeaps_Root_pPrev;
     for (;;) {
         uint64_t* rax;
         if (rdi != nullptr) {

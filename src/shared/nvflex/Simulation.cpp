@@ -161,14 +161,14 @@ FlexSimulation::~FlexSimulation() {
 namespace ns_NVFlex_Simulation_beginAddDebris {
 // NVFlex_Simulation_beginAddDebris: passes the call on to the object held at +0x370.
 // src: reasoned (name unknown)
-struct Inner {
+struct DebrisRenderer {
     uint64_t unk00;  // 00
 
     void NVFlex_DebrisRenderer_BeginUpdateDebris();
 };
 
-struct Object {
-    uint64_t unk00;  // 00
+struct Simulation {
+    uint64_t solver;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
@@ -278,12 +278,12 @@ struct Object {
     uint64_t unk358;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
-    Inner* inner;  // 370
+    DebrisRenderer* inner;  // 370
 
     void NVFlex_Simulation_beginAddDebris();
 };
 
-void Object::NVFlex_Simulation_beginAddDebris()
+void Simulation::NVFlex_Simulation_beginAddDebris()
 {
     inner->NVFlex_DebrisRenderer_BeginUpdateDebris();
 }
@@ -293,13 +293,13 @@ void Object::NVFlex_Simulation_beginAddDebris()
 namespace ns_NVFlex_Simulation_endAddDebris {
 // NVFlex_Simulation_endAddDebris: passes the call on to the object held at +0x370.
 // src: reasoned (name unknown)
-struct Inner {
+struct DebrisRenderer {
     uint64_t unk00;  // 00
 
     void NVFlex_DebrisRenderer_EndUpdateDebris();
 };
 
-struct Object {
+struct Simulation {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -343,15 +343,15 @@ struct Object {
     uint64_t unk140;  // 140
     uint64_t unk148;  // 148
     uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
+    uint64_t predictBoundsCallback_mFunction;  // 158
+    uint64_t predictBoundsCallback_mSolverData;  // 160
+    uint64_t predictBoundsCallback_mUserData;  // 168
     uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
+    uint64_t predictBoundsCallback_mHostAnswer;  // 178
+    uint64_t predictBoundsCallback_mDeviceAnswer;  // 180
     uint64_t unk188;  // 188
     uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
+    uint64_t newParticles_pBuffer;  // 198
     uint64_t unk1A0;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
@@ -366,22 +366,22 @@ struct Object {
     uint64_t unk1F8;  // 1F8
     uint64_t unk200;  // 200
     uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
+    uint64_t rigidCoefficients_pBuffer;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t rigidLocalPositions_pBuffer;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
+    uint64_t rigidDebrisIds_pBuffer;  // 240
     uint64_t unk248;  // 248
     uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
+    uint64_t rigidRotations_pBuffer;  // 258
     uint64_t unk260;  // 260
     uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
+    uint64_t rigidTranslations_pBuffer;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t rigidRotationsPrev_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
     uint64_t unk2A0;  // 2A0
@@ -410,12 +410,12 @@ struct Object {
     uint64_t unk358;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
-    Inner* inner;  // 370
+    DebrisRenderer* inner;  // 370
 
     void NVFlex_Simulation_endAddDebris();
 };
 
-void Object::NVFlex_Simulation_endAddDebris()
+void Simulation::NVFlex_Simulation_endAddDebris()
 {
     inner->NVFlex_DebrisRenderer_EndUpdateDebris();
 }
@@ -425,7 +425,7 @@ void Object::NVFlex_Simulation_endAddDebris()
 namespace ns_NVFlex_Simulation_computeBounds_hkAabb {
 extern float fBS2HkScaleSC_Simulation;
 
-struct Object2 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -443,24 +443,24 @@ __declspec(align(16)) struct Point4Pair {
     Point4 second;
 };
 
-struct Object {
+struct Simulation {
     uint8_t unk00[0x738];
-    Object2* unk738;
-    Object2* unk740;
+    NiPoint3* unk738;
+    NiPoint3* unk740;
 };
 
-void NVFlex_Simulation_computeBounds(Object* object, Point4Pair* result)
+void NVFlex_Simulation_computeBounds(Simulation* object, Point4Pair* result)
 {
     float scale = fBS2HkScaleSC_Simulation;
 
-    Object2* first = object->unk738;
+    NiPoint3* first = object->unk738;
     Point4Pair computed;
     computed.first.x = scale * first->x;
     computed.first.y = scale * first->y;
     computed.first.z = scale * first->z;
     computed.first.w = 0.0f;
 
-    Object2* second = object->unk740;
+    NiPoint3* second = object->unk740;
     computed.second.x = scale * second->x;
     computed.second.y = scale * second->y;
     computed.second.z = scale * second->z;
@@ -2785,7 +2785,7 @@ void SampleBuffer::FlexExtSmoothTimeStepper_Push(float value)
 
 // @f4 0x140270410
 namespace ns_CFilter_QNoCollision {
-struct Object
+struct CFilter
 {
     uint32_t CFilter_QNoCollision() const;
 
@@ -2794,7 +2794,7 @@ struct Object
 };
 
 // Returns flag bit 14.
-uint32_t Object::CFilter_QNoCollision() const
+uint32_t CFilter::CFilter_QNoCollision() const
 {
     return flag;
 }
@@ -2854,7 +2854,7 @@ namespace ns_NiPointer_NVFlex_DebrisRenderer_Release {
 // NiPointer_NVFlex_DebrisRenderer_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class DebrisRenderer {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -2865,10 +2865,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NVFlex_DebrisRenderer_Release(Inner* a_object);
+    void NiPointer_NVFlex_DebrisRenderer_Release(DebrisRenderer* a_object);
 };
 
-void Object::NiPointer_NVFlex_DebrisRenderer_Release(Inner* a_object)
+void Object::NiPointer_NVFlex_DebrisRenderer_Release(DebrisRenderer* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();

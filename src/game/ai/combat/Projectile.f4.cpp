@@ -2482,9 +2482,9 @@ struct ProjectileMethods {
   unsigned (*GetCollisionGroup)(Projectile *);
   hknpShape *(*GetCollisionShape)(Projectile *);
 };
-struct Projectile3DState {
+struct LOADED_REF_DATA {
   char data[0x20];
-  unsigned short flags;
+  unsigned short iFlags;
 };
 class Projectile {
 public:
@@ -2495,13 +2495,13 @@ public:
   NiPoint3 location;
   BGSProjectile *objectReference;
   void *extraData;
-  Projectile3DState *loadedData;
+  LOADED_REF_DATA *loadedData;
   char runtimeState[0x170 - 0xf8];
   bhkNPCollisionObject *spCollisionObject;
   bool PhysicsInitialized() const {
     if (!loadedData)
       return false;
-    return (loadedData->flags & 1) != 0;
+    return (loadedData->iFlags & 1) != 0;
   }
   void InitHavok();
 };
@@ -2568,7 +2568,7 @@ void Projectile::InitHavok() {
   }
   Projectile_SetPosition(this, location);
   if (loadedData)
-    loadedData->flags |= 1;
+    loadedData->iFlags |= 1;
 }
 }   // namespace ns_Projectile_InitHavok
 
@@ -6641,17 +6641,17 @@ struct SurfaceMaterial {
   bool useRaycast;
   char response[63];
 };
-struct MaterialLibrary {
+struct hknpMaterialLibrary {
   char settings[40];
   SurfaceMaterial *materials;
 };
 class hknpBSWorld : public hkReferencedObject {
 public:
   char simulation[0x5b8];
-  MaterialLibrary *materials;
+  hknpMaterialLibrary *materials;
   char managers[0xc0];
   hknpThreadSafetyCheck check;
-  MaterialLibrary *GetMaterialLibrary() {
+  hknpMaterialLibrary *GetMaterialLibrary() {
     struct Scope {
       hknpThreadSafetyCheck &check;
       Scope(hknpThreadSafetyCheck &c) : check(c) { check.acquireReadAccess(); }
@@ -9946,7 +9946,7 @@ template void BSTArray<ProjectilePtr, BSTArrayHeapAllocator>::ConditionalRemove<
 
 // @f4 0x140fdb900
 namespace ns_BSTArray_ConstructItems_WobbleControl {
-struct __declspec(align(16)) NiRow {
+struct __declspec(align(16)) NiPoint4 {
     float x, y, z, w;
     void Set(float newX, float newY, float newZ, float newW) {
         x = newX;
@@ -9956,10 +9956,10 @@ struct __declspec(align(16)) NiRow {
     }
 };
 struct NiMatrix3 {
-    NiRow row[3];
+    NiPoint4 row[3];
     NiMatrix3& operator=(const NiMatrix3& other) {
         for (int i = 0; i < 3; ++i) {
-            const NiRow& source = other.row[i];
+            const NiPoint4& source = other.row[i];
             row[i].Set(source.x, source.y, source.z, source.w);
         }
         return *this;

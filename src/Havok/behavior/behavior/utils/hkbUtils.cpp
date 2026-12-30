@@ -557,18 +557,18 @@ struct hkMemoryRouter {
     hkLifoAllocator m_stack;
 };
 
-struct Elem { uint64_t d[3]; };
+struct hkbEvent { uint64_t d[3]; };
 
-Elem* hkAllocateStack_hkbEvent(int numElems) {
+hkbEvent* hkAllocateStack_hkbEvent(int numElems) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((numElems * (int)sizeof(hkbEvent)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
-        return (Elem*)cur;
+        return (hkbEvent*)cur;
     }
-    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (hkbEvent*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hkbEvent
 
@@ -645,17 +645,17 @@ struct MemoryRouter
     LifoAllocator stack;
 };
 
-struct Element24
+struct hkbEvent
 {
     void* unk00;
-    void* unk08;
-    void* unk10;
+    void* m_payload;
+    void* m_sender;
 };
 
 // Buffer of 24-byte elements taken from the thread's stack allocator.
 struct LocalBuffer
 {
-    Element24* data;
+    hkbEvent* data;
     int size;
 
     LocalBuffer* hkLocalBuffer_hkbEvent_ctor(int count);
@@ -664,7 +664,7 @@ struct LocalBuffer
 LocalBuffer* LocalBuffer::hkLocalBuffer_hkbEvent_ctor(int count)
 {
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data = static_cast<Element24*>(router->stack.BlockAlloc(count * static_cast<int>(sizeof(Element24))));
+    data = static_cast<hkbEvent*>(router->stack.BlockAlloc(count * static_cast<int>(sizeof(hkbEvent))));
     size = count;
     return this;
 }
@@ -905,15 +905,15 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 
 // @f4 0x141883e90
 namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_pushBack {
-struct Entry
+struct NodeBehaviorPair
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
+    uint64_t m_nodeTemplate;
+    uint64_t m_behavior;
 };
 
 struct Array
 {
-    Entry* entries;
+    NodeBehaviorPair* entries;
     int32_t count;
     int32_t capacityAndFlags;
 };
@@ -922,15 +922,15 @@ extern unsigned char hkContainerTempAllocator_s_alloc[];
 
 void hkArrayUtil_reserveMore(unsigned char* allocator, Array* array, int entrySize);
 
-void hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_pushBack(Array* array, const Entry* source)
+void hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_pushBack(Array* array, const NodeBehaviorPair* source)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerTempAllocator_s_alloc, array, sizeof(Entry));
-    Entry* entry = array->entries + array->count;
+        hkArrayUtil_reserveMore(hkContainerTempAllocator_s_alloc, array, sizeof(NodeBehaviorPair));
+    NodeBehaviorPair* entry = array->entries + array->count;
     if (entry != nullptr)
     {
-        entry->unknown000 = source->unknown000;
-        entry->unknown008 = source->unknown008;
+        entry->m_nodeTemplate = source->m_nodeTemplate;
+        entry->m_behavior = source->m_behavior;
     }
     array->count++;
 }

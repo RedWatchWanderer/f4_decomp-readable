@@ -83,17 +83,17 @@ struct NiPoint3 {
     float z;
 };
 
-class PositionedObject {
+class NiInterpolator {
 public:
-    PositionedObject* NiPoint3Interpolator_ctor_NiPoint3(NiPoint3 position);
+    NiInterpolator* NiPoint3Interpolator_ctor_NiPoint3(NiPoint3 position);
 };
 
-__forceinline PositionedObject* NewPositionedObject(const NiPoint3& position) {
+__forceinline NiInterpolator* NewPositionedObject(const NiPoint3& position) {
     void* memory = GetMemoryManager()->Allocate(0x38, 0, false);
-    return memory ? static_cast<PositionedObject*>(memory)->NiPoint3Interpolator_ctor_NiPoint3(position) : 0;
+    return memory ? static_cast<NiInterpolator*>(memory)->NiPoint3Interpolator_ctor_NiPoint3(position) : 0;
 }
 
-class Source {
+class NiPoint3InterpController {
 public:
     virtual void v00();
     virtual void v01();
@@ -161,11 +161,11 @@ public:
     virtual void v3f();
     virtual NiPoint3 GetPosition() const;
 
-    PositionedObject* NiPoint3InterpController_CreatePoseInterpolator() const;
+    NiInterpolator* NiPoint3InterpController_CreatePoseInterpolator() const;
 };
 
 // Creates an object at this source's position.
-PositionedObject* Source::NiPoint3InterpController_CreatePoseInterpolator() const {
+NiInterpolator* NiPoint3InterpController::NiPoint3InterpController_CreatePoseInterpolator() const {
     NiPoint3 position = GetPosition();
     return NewPositionedObject(position);
 }
@@ -348,7 +348,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
-struct Controller
+struct NiBlendInterpolator
 {
     static void* operator new(size_t size)
     {
@@ -359,11 +359,11 @@ struct Controller
     char data[0x58];
 };
 
-Controller* NiBlendPoint3Interpolator_ctor(void* memory, uint8_t flag, float value, uint8_t other);
+NiBlendInterpolator* NiBlendPoint3Interpolator_ctor(void* memory, uint8_t flag, float value, uint8_t other);
 
-Controller* NiPoint3InterpController_CreateBlendInterpolator(void* self, void* unused, uint8_t flag, void* unused2, float value, uint8_t other)
+NiBlendInterpolator* NiPoint3InterpController_CreateBlendInterpolator(void* self, void* unused, uint8_t flag, void* unused2, float value, uint8_t other)
 {
-    void* memory = new Controller;
+    void* memory = new NiBlendInterpolator;
     if (memory)
         return NiBlendPoint3Interpolator_ctor(memory, flag, value, other);
     return 0;

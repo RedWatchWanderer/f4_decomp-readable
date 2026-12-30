@@ -120,9 +120,9 @@ void MemoryManager_UpdateInitState(void*,int*);
 void MemoryManager_Deallocate(void*,void*,bool);
 void BSPathingSolution_dtor(void* request);
 
-struct Ref {
+struct BSPathingRequest {
     virtual void unk00(uint32_t flags);
-    uint32_t unk08;
+    uint32_t uiRefCount;
 };
 
 struct Req {
@@ -132,49 +132,49 @@ struct Req {
 struct Res {
     uint32_t unk00;
     uint32_t unk04;
-    Ref* unk08;
+    BSPathingRequest* unk08;
     Req* request;
 };
 
-struct Own {
-    void* unk00;
-    Ref* shared;
-    uint8_t active;
+struct BGSDeferredPathHelper {
+    void* spMessageQueue;
+    BSPathingRequest* spRequest;
+    uint8_t bWaitingForPathResult;
 };
 
 void BSActorPathingMessage_ctor_BSPathManager(Res* result);
 bool BSActorPathingMessageQueue_TryPop(void* source, Res* result);
-void Actor_SetPathfindingRequestAndPath(void* target, Ref** slot, Req** request, bool flag);
+void Actor_SetPathfindingRequestAndPath(void* target, BSPathingRequest** slot, Req** request, bool flag);
 
-static inline void ReleaseRef(Ref* ref)
+static inline void ReleaseRef(BSPathingRequest* ref)
 {
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(&ref->unk08)) == 0)
+    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(&ref->uiRefCount)) == 0)
         ref->unk00(1);
 }
 
-bool BGSDeferredPathHelper_CheckAndSetDeferredPath(Own* owner, void* target)
+bool BGSDeferredPathHelper_CheckAndSetDeferredPath(BGSDeferredPathHelper* owner, void* target)
 {
     bool changed = false;
 
-    if (owner->active)
+    if (owner->bWaitingForPathResult)
     {
         Res res;
         BSActorPathingMessage_ctor_BSPathManager(&res);
 
-        if (BSActorPathingMessageQueue_TryPop(owner->unk00, &res))
+        if (BSActorPathingMessageQueue_TryPop(owner->spMessageQueue, &res))
         {
-            if (res.unk00 == 0 && res.unk08 == owner->shared)
+            if (res.unk00 == 0 && res.unk08 == owner->spRequest)
             {
-                Actor_SetPathfindingRequestAndPath(target, &owner->shared, &res.request, true);
+                Actor_SetPathfindingRequestAndPath(target, &owner->spRequest, &res.request, true);
 
-                Ref* old = owner->shared;
+                BSPathingRequest* old = owner->spRequest;
                 if (old != nullptr)
                 {
-                    owner->shared = nullptr;
-                    if (_InterlockedDecrement(reinterpret_cast<long*>(&old->unk08)) == 0)
+                    owner->spRequest = nullptr;
+                    if (_InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount)) == 0)
                         old->unk00(1);
                 }
-                owner->active = 0;
+                owner->bWaitingForPathResult = 0;
                 changed = true;
             }
         }
@@ -206,17 +206,17 @@ void MemoryManager_UpdateInitState(void*,int*);
 void MemoryManager_Deallocate(void*,void*,bool);
 void BSPathingSolution_dtor(void* request);
 
-class Shared {
+class BSPathingRequest {
 public:
     virtual void Unk00(uint32_t flags);
 
     void DecRef()
     {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&unk08)) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0)
             Unk00(1);
     }
 
-    uint32_t unk08;
+    uint32_t uiRefCount;
 };
 
 struct Request {
@@ -226,38 +226,38 @@ struct Request {
 struct Result {
     uint32_t unk00;
     uint32_t unk04;
-    Shared* unk08;
+    BSPathingRequest* unk08;
     Request* unk10;
 };
 
-struct Holder {
-    void* unk00;
-    Shared* shared;
-    uint8_t active;
+struct BGSDeferredPathHelper {
+    void* spMessageQueue;
+    BSPathingRequest* spRequest;
+    uint8_t bWaitingForPathResult;
 };
 void BSActorPathingMessage_ctor_BSPathManager(Res*);
 bool BSActorPathingMessageQueue_TryPop(void*,Res*);
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* argument, Request** request);
 
-bool BGSDeferredPathHelper_CheckAndReturnDeferredPath(Holder* holder, void* argument)
+bool BGSDeferredPathHelper_CheckAndReturnDeferredPath(BGSDeferredPathHelper* holder, void* argument)
 {
-    bool changed = holder->active == 0;
-    if (holder->active)
+    bool changed = holder->bWaitingForPathResult == 0;
+    if (holder->bWaitingForPathResult)
     {
         Result result;
         BSActorPathingMessage_ctor_BSPathManager((Res*)&result);
-        if (BSActorPathingMessageQueue_TryPop(holder->unk00, (Res*)&result) && result.unk00 == 0 && result.unk08 == holder->shared)
+        if (BSActorPathingMessageQueue_TryPop(holder->spMessageQueue, (Res*)&result) && result.unk00 == 0 && result.unk08 == holder->spRequest)
         {
             BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(argument, &result.unk10);
 
-            Shared* shared = holder->shared;
+            BSPathingRequest* shared = holder->spRequest;
             if (shared)
             {
-                holder->shared = 0;
-                if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->unk08)) == 0)
+                holder->spRequest = 0;
+                if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->uiRefCount)) == 0)
                     shared->Unk00(1);
             }
-            holder->active = 0;
+            holder->bWaitingForPathResult = 0;
             changed = true;
         }
 
@@ -273,10 +273,10 @@ bool BGSDeferredPathHelper_CheckAndReturnDeferredPath(Holder* holder, void* argu
             }
         }
 
-        Shared* shared = result.unk08;
+        BSPathingRequest* shared = result.unk08;
         if (shared)
         {
-            if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->unk08)) == 0)
+            if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->uiRefCount)) == 0)
                 shared->Unk00(1);
         }
     }
@@ -826,32 +826,32 @@ namespace ns_BSActorPathingMessageQueue_ctor {
 // addr: 0x14000d3a0
 // src: reasoned name
 
-union LocalU
+union BSSpinLock
 {
     struct { volatile int32_t c; volatile int32_t d; } pair;
     volatile uint64_t q;
 };
 
-struct LocalS
+struct BSActorPathingMessageQueue
 {
     volatile int32_t a;                // +0x00
     char pad0[4];
     int32_t b;                 // +0x08
     char pad1[0x1c];
     char sub[8];               // +0x28
-    LocalU u;              // +0x30
+    BSSpinLock MessagesALock;              // +0x30
 };
 
 extern "C" void BSTArrayBase_ctor(void*);
 
-LocalS* BSActorPathingMessageQueue_ctor(LocalS* self)
+BSActorPathingMessageQueue* BSActorPathingMessageQueue_ctor(BSActorPathingMessageQueue* self)
 {
     self->a = 0;
     self->b = 0x80000000;
     BSTArrayBase_ctor(&self->sub);
-    self->u.pair.c = 0;
-    self->u.pair.d = 0;
-    self->u.q;
+    self->MessagesALock.pair.c = 0;
+    self->MessagesALock.pair.d = 0;
+    self->MessagesALock.q;
     return self;
 }
 }   // namespace ns_BSActorPathingMessageQueue_ctor
@@ -1040,7 +1040,7 @@ void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
 extern char MemoryManager_Instance_cbuffer[];
 extern BSSpinLock MemoryManager_Instance_uiinitFence;
 
-struct CountedAtZero {
+struct BSPathingSolution {
     volatile long refCount;
 };
 
@@ -1048,20 +1048,20 @@ struct CountedVtable {
     void (*destructor)(void* object, int mode);
 };
 
-struct CountedAtEight {
+struct BSPathingRequest {
     CountedVtable* vtable;
     volatile long refCount;
 };
 
-struct Holder {
+struct BSActorPathingMessage {
     void* field0;
-    CountedAtEight* object;
-    CountedAtZero* counted;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spSolution;
 };
 
-void BSActorPathingMessage_dtor(Holder* holder)
+void BSActorPathingMessage_dtor(BSActorPathingMessage* holder)
 {
-    CountedAtZero* counted = holder->counted;
+    BSPathingSolution* counted = holder->spSolution;
     if (counted && !_InterlockedDecrement(&counted->refCount)) {
         BSPathingSolution_dtor(counted);
         if (MemoryManager_Instance_uiinitFence.owningThread != 2)
@@ -1069,7 +1069,7 @@ void BSActorPathingMessage_dtor(Holder* holder)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, counted, false);
     }
 
-    CountedAtEight* object = holder->object;
+    BSPathingRequest* object = holder->spRequest;
     if (object && !_InterlockedDecrement(&object->refCount))
         object->vtable->destructor(object, 1);
 }
@@ -2533,9 +2533,9 @@ void Streamer::BSResource_Streamer_ScheduleRequest_NiNode(StreamRequest* apReq)
 
 // @f4 0x14000f140
 namespace ns_BSPathingStart_SetLocation {
-struct S140 { uint8_t pad[0x2b]; uint8_t flag; };
+struct BSPathingStart { uint8_t pad[0x2b]; uint8_t flag; };
 void BSPathingLocation_operator_assign(void*);
-void BSPathingStart_SetLocation(S140* self)
+void BSPathingStart_SetLocation(BSPathingStart* self)
 {
     uint8_t saved = self->flag;
     BSPathingLocation_operator_assign(self);

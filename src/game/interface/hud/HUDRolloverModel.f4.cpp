@@ -597,21 +597,21 @@ struct ContextScope {
 };
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSFixedString_ctor(BSFixedString* text);
-struct Info {
-    BSFixedString name;
-    BSFixedString action;
-    BSFixedString extra;
-    bool f0;
-    bool f1;
-    bool f2;
-    bool f3;
-    bool f4;
-    uint32_t kind;
-    Info() { BSFixedString_ctor(&name); BSFixedString_ctor(&action); BSFixedString_ctor(&extra); }
+struct ShowRolloverParameters {
+    BSFixedString RolloverNoun;
+    BSFixedString ActivateButtonText;
+    BSFixedString ActivateButtonTextSecondary;
+    bool ActivateButtonEnabled;
+    bool SecondaryButtonEnabled;
+    bool Holotape;
+    bool Legendary;
+    bool TaggedForSearch;
+    uint32_t InputContextOverride;
+    ShowRolloverParameters() { BSFixedString_ctor(&RolloverNoun); BSFixedString_ctor(&ActivateButtonText); BSFixedString_ctor(&ActivateButtonTextSecondary); }
 };
 void BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent(void* changed);
 void BSTValueEventSource_HUDRolloverStateEvent_ClearValueIfHasValue(void* changed);
-bool BSTOptional_ShowRolloverParameters_SetValueIfDifferent(void* shown, Info* info);
+bool BSTOptional_ShowRolloverParameters_SetValueIfDifferent(void* shown, ShowRolloverParameters* info);
 
 // The rollover state the HUD shows; its sinks are told when it changes.
 struct RolloverStateSource {
@@ -619,7 +619,7 @@ struct RolloverStateSource {
     uint8_t state[0x30];
     BSSpinLock lock;
 
-    void SetValue(Info& info) {
+    void SetValue(ShowRolloverParameters& info) {
         BSAutoLock<BSSpinLock> guard(lock);
         if (BSTOptional_ShowRolloverParameters_SetValueIfDifferent(state, &info)) BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent(this);
     }
@@ -678,7 +678,7 @@ bool FavoritesManager_DoesItemProvideComponentForFavoritedItem(void* manager, vo
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 void ControlMap_PopInputContext(void* controls, uint32_t context);
 void ControlMap_PushInputContext(void* controls, uint32_t context);
-bool BSTOptional_ShowRolloverParameters_SetValueIfDifferent(void* shown, Info* info);
+bool BSTOptional_ShowRolloverParameters_SetValueIfDifferent(void* shown, ShowRolloverParameters* info);
 void BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent(void* changed);
 void BSTValueEventSource_HUDRolloverIsCrime_SetValueIfDifferent(void* slot, bool* value);
 bool BSTValueEventSource_PlayerActivatePickRefEvent_SetValueIfDifferent(void* slot, Handle* value);
@@ -855,16 +855,16 @@ void HUDRolloverModel::DoUpdateActivatePrompt() {
     typedef In1<uint32_t, HUDRolloverModel_lambda_d183f9fc_operator_call > OwnContext;
     Lazy<uint32_t, OwnContext> q107((OwnContext(owner)));
     if (q90.Get()) {
-        Info info;
-        info.name = BSTCachedCalculation_lambda_c1fd63a3_operator_call(&q94)->c_str();
-        info.action = BSTCachedCalculation_lambda_de86d76b_operator_call(&q95)->c_str();
-        info.extra = BSTCachedCalculation_lambda_ec15795b_operator_call(&q96)->c_str();
-        info.f0 = q81.Get();
-        info.f1 = x1.fn();
-        info.f2 = x2.fn();
-        info.f3 = x3.fn();
-        info.f4 = QTagged(BSTCachedCalculation_lambda_074410dc_operator_call(&q20)->p, q103);
-        info.kind = q106.Get();
+        ShowRolloverParameters info;
+        info.RolloverNoun = BSTCachedCalculation_lambda_c1fd63a3_operator_call(&q94)->c_str();
+        info.ActivateButtonText = BSTCachedCalculation_lambda_de86d76b_operator_call(&q95)->c_str();
+        info.ActivateButtonTextSecondary = BSTCachedCalculation_lambda_ec15795b_operator_call(&q96)->c_str();
+        info.ActivateButtonEnabled = q81.Get();
+        info.SecondaryButtonEnabled = x1.fn();
+        info.Holotape = x2.fn();
+        info.Legendary = x3.fn();
+        info.TaggedForSearch = QTagged(BSTCachedCalculation_lambda_074410dc_operator_call(&q20)->p, q103);
+        info.InputContextOverride = q106.Get();
         typedef In2<bool, HUDRolloverModel_lambda_bb72c6e1_operator_call > Test5;
         Direct<bool, Test5> x5((Test5(&q107, &q106)));
         bool swap = x5.fn();
@@ -3186,21 +3186,21 @@ struct Unknown_Event {
 };
 
 // The source data the event is built from.
-struct Unknown_Data {
-    uint64_t unk00;
+struct ShowRolloverParameters {
+    uint64_t RolloverNoun;
 };
 
-void ShowRolloverParameters_ctor_HUDRollover(Unknown_Event* event, const Unknown_Data* data);
+void ShowRolloverParameters_ctor_HUDRollover(Unknown_Event* event, const ShowRolloverParameters* data);
 
 // An event that may be empty.
-struct Unknown_Optional {
-    Unknown_Optional() : engaged(false) {}
-    explicit Unknown_Optional(const Unknown_Data& data) : engaged(false)
+struct HUDRolloverStateEvent {
+    HUDRolloverStateEvent() : engaged(false) {}
+    explicit HUDRolloverStateEvent(const ShowRolloverParameters& data) : engaged(false)
     {
         ShowRolloverParameters_ctor_HUDRollover(reinterpret_cast<Unknown_Event*>(&storage), &data);
         engaged = true;
     }
-    ~Unknown_Optional()
+    ~HUDRolloverStateEvent()
     {
         if (engaged) {
             reinterpret_cast<Unknown_Event*>(&storage)->~Unknown_Event();
@@ -3235,7 +3235,7 @@ extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDRolloverStat
 extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 Unknown_Holder* BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ctor(void* buffer, void* manager);
-void BSTEventSource_HUDRolloverStateEvent_Notify(Unknown_Source* source, Unknown_Optional* event);
+void BSTEventSource_HUDRolloverStateEvent_Notify(Unknown_Source* source, HUDRolloverStateEvent* event);
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
 inline Unknown_Holder* BSTValueEventSource_HUDRolloverStateEvent_BroadcastEventHolder()
@@ -3273,7 +3273,7 @@ public:
     void BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent();
 
     void* unk00;
-    Unknown_Data unk08;
+    ShowRolloverParameters unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -3289,10 +3289,10 @@ void Unknown::BSTValueEventSource_HUDRolloverStateEvent_BroadcastEvent()
 {
     Unknown_Locker locker(&unk38);
     if (unk30) {
-        Unknown_Optional event(unk08);
+        HUDRolloverStateEvent event(unk08);
         BSTEventSource_HUDRolloverStateEvent_Notify(&BSTValueEventSource_HUDRolloverStateEvent_BroadcastEventHolder()->source, &event);
     } else {
-        Unknown_Optional event;
+        HUDRolloverStateEvent event;
         BSTEventSource_HUDRolloverStateEvent_Notify(&BSTValueEventSource_HUDRolloverStateEvent_BroadcastEventHolder()->source, &event);
     }
 }

@@ -16,12 +16,12 @@ inline SpellMemory& spellMemory() {
         MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer;
 }
-struct SpellListData {
+struct SpellData {
     SpellItem** spells;
     TESLevSpell** leveled;
     TESShout** shouts;
     unsigned count, leveledCount, shoutCount;
-    SpellListData() : spells(0), leveled(0), shouts(0), count(0), leveledCount(0), shoutCount(0) {}
+    SpellData() : spells(0), leveled(0), shouts(0), count(0), leveledCount(0), shoutCount(0) {}
     static void* operator new(size_t size) {
         return spellMemory().MemoryManager_Allocate(size, 0, false);
     }
@@ -33,7 +33,7 @@ inline void* operator new[](size_t size, SpellAllocation) {
 
 class TESSpellList : public BaseFormComponent {
 public:
-    SpellListData* data;
+    SpellData* data;
     void CopyComponent(BaseFormComponent* source);
 };
 extern void TESSpellList_FreeSpellList(TESSpellList*);
@@ -49,7 +49,7 @@ void TESSpellList::CopyComponent(BaseFormComponent* source) {
     if (from) {
         if (from->data) {
             if (!data)
-                data = new SpellListData();
+                data = new SpellData();
             if (from->data->count != data->count) {
                 operator_delete_array(data->spells);
                 data->spells = 0;

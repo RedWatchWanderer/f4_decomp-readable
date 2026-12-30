@@ -563,7 +563,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class hknpWorld: the modifier holder and the thread safety check at their offsets, queryAabb)
-struct hknpWorldFilterHolder
+struct hknpModifierManager
 {
     uint8_t unknown000[0x5e8];
     const void* m_collisionFilter;  // 5e8
@@ -574,7 +574,7 @@ public:
     void queryAabb(const hknpAabbQuery& query, hknpCollisionQueryCollector* collector) const;
 
     uint8_t unknown000[0x150];
-    hknpWorldFilterHolder* m_filterHolder;  // 150
+    hknpModifierManager* m_filterHolder;  // 150
     uint8_t unknown158[0x538];
     hknpThreadSafetyCheck m_threadSafetyCheck;  // 690
 
@@ -1057,7 +1057,7 @@ struct SimpleArray {
     uint32_t m_pad14;
 };
 
-class ProjectileManager {
+class Manager {
 public:
     ProjHandlePtr FindMatching(const ProjectileLaunchData& data, const Projectile::FindMatchingProjectileFunctor& functor);
 
@@ -1068,7 +1068,7 @@ public:
     BSSpinLock m_lock;
 };
 
-ProjHandlePtr ProjectileManager::FindMatching(const ProjectileLaunchData& data, const Projectile::FindMatchingProjectileFunctor& functor) {
+ProjHandlePtr Manager::FindMatching(const ProjectileLaunchData& data, const Projectile::FindMatchingProjectileFunctor& functor) {
     BSAutoLock<BSSpinLock> guard(m_lock);
     ProjHandlePtr result;
     uint32_t idx = m_arr08.FindMatch(data, functor);

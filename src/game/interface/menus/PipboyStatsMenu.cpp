@@ -85,21 +85,21 @@ PipboyStatsMenu* ConstructPipboyStatsMenu(PipboyStatsMenu* menu)
 namespace ns_PipboyStatsMenu_UpdateData {
 struct FixedString { const char* text; };
 struct MovieInterface;
-struct MovieValue;
-void Scaleform_GFx_Value_ObjectInterface_SetMember(MovieInterface*, void*, const char*, const MovieValue*, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieInterface*, MovieValue*, void*);
-struct MovieValue {
+struct Value;
+void Scaleform_GFx_Value_ObjectInterface_SetMember(MovieInterface*, void*, const char*, const Value*, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieInterface*, Value*, void*);
+struct Value {
     MovieInterface* objectInterface;
     enum Type { UInt = 4, Number = 5, Display = 10, Mask = 0x8f } type;
     union { uint32_t integer; double floating; void* object; } data;
-    void* movieState;
-    explicit MovieValue(uint32_t value) : objectInterface(0), type(UInt) { data.integer = value; }
-    explicit MovieValue(float value) : objectInterface(0), type(Number) { data.floating = value; }
+    void* DataAux;
+    explicit Value(uint32_t value) : objectInterface(0), type(UInt) { data.integer = value; }
+    explicit Value(float value) : objectInterface(0), type(Number) { data.floating = value; }
     void Release() {
         if ((static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0)
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
     }
-    void Set(const char* name, MovieValue& value) {
+    void Set(const char* name, Value& value) {
         Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, name, &value, (type & Mask) == Display);
     }
 };
@@ -161,55 +161,55 @@ extern FixedString PipboyStatsData_LLegConditionKeySC;
 extern FixedString PipboyStatsData_RLegConditionKeySC;
 extern FixedString PipboyStatsData_HeadFlagKeySC;
 extern FixedString PipboyStatsData_BodyFlagKeySC;
-struct StatsMenu {
+struct PipboyStatsMenu {
     void* methods;
-    MovieValue* display;
-    void Set(const char* name, MovieValue& value) {
+    Value* display;
+    void Set(const char* name, Value& value) {
         display->Set(name, value);
         value.Release();
     }
 };
-void PipboyStatsMenu_UpdateActiveEffects(StatsMenu*);
-void PipboyStatsMenu_UpdateData(StatsMenu* menu) {
+void PipboyStatsMenu_UpdateActiveEffects(PipboyStatsMenu*);
+void PipboyStatsMenu_UpdateData(PipboyStatsMenu* menu) {
     PipObject* stats = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->stats;
     {
-        MovieValue value(stats->Get(PipboyStatsData_StimpakCountKeySC)->data.integer);
+        Value value(stats->Get(PipboyStatsData_StimpakCountKeySC)->data.integer);
         menu->Set("StimpakCount", value);
     }
     {
-        MovieValue value(stats->Get(PipboyStatsData_RadawayCountKeySC)->data.integer);
+        Value value(stats->Get(PipboyStatsData_RadawayCountKeySC)->data.integer);
         menu->Set("RadawayCount", value);
     }
     {
-        MovieValue value(stats->Get(PipboyStatsData_HeadConditionKeySC)->data.floating);
+        Value value(stats->Get(PipboyStatsData_HeadConditionKeySC)->data.floating);
         menu->Set("HeadCondition", value);
     }
     {
-        MovieValue value(stats->Get(PipboyStatsData_TorsoConditionKeySC)->data.floating);
+        Value value(stats->Get(PipboyStatsData_TorsoConditionKeySC)->data.floating);
         menu->Set("TorsoCondition", value);
     }
     {
-        MovieValue value(stats->Get(PipboyStatsData_LArmConditionKeySC)->data.floating);
+        Value value(stats->Get(PipboyStatsData_LArmConditionKeySC)->data.floating);
         menu->Set("LArmCondition", value);
     }
     {
-        MovieValue value(stats->Get(PipboyStatsData_RArmConditionKeySC)->data.floating);
+        Value value(stats->Get(PipboyStatsData_RArmConditionKeySC)->data.floating);
         menu->Set("RArmCondition", value);
     }
     {
-        MovieValue value(stats->Get(PipboyStatsData_LLegConditionKeySC)->data.floating);
+        Value value(stats->Get(PipboyStatsData_LLegConditionKeySC)->data.floating);
         menu->Set("LLegCondition", value);
     }
     {
-        MovieValue value(stats->Get(PipboyStatsData_RLegConditionKeySC)->data.floating);
+        Value value(stats->Get(PipboyStatsData_RLegConditionKeySC)->data.floating);
         menu->Set("RLegCondition", value);
     }
     {
-        MovieValue value(stats->Get(PipboyStatsData_HeadFlagKeySC)->data.integer);
+        Value value(stats->Get(PipboyStatsData_HeadFlagKeySC)->data.integer);
         menu->Set("HeadFlags", value);
     }
     {
-        MovieValue value(stats->Get(PipboyStatsData_BodyFlagKeySC)->data.integer);
+        Value value(stats->Get(PipboyStatsData_BodyFlagKeySC)->data.integer);
         menu->Set("BodyFlags", value);
     }
     PipboyStatsMenu_UpdateActiveEffects(menu);
@@ -298,7 +298,7 @@ struct PipObject {
 struct PipCollection { void* methods; uint64_t id, owner; PipObject** objects; };
 struct PipDataManager { unsigned char otherGroups[0x170]; PipCollection* activeEffects; };
 extern PipDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-struct StatsMenu { void* methods; MovieValue* display; };
+struct PipboyStatsMenu { void* methods; MovieValue* display; };
 struct BSString {
     char* text;
     uint16_t length, capacity;
@@ -339,7 +339,7 @@ struct AllocationContext {
     void Enter(int32_t context) { previous = etMemContextS; etMemContextS = context; }
     void Leave() { etMemContextS = previous; }
 };
-void PipboyStatsMenu_UpdateActiveEffects(StatsMenu* menu) {
+void PipboyStatsMenu_UpdateActiveEffects(PipboyStatsMenu* menu) {
     AllocationContext allocation;
     allocation.Enter(0x44);
     MovieValue active;
@@ -555,17 +555,17 @@ struct BSAudioManager {
 BSAudioManager* BSAudioManager_QInstance();
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
-struct SoundEmitter {
+struct PipboyStatsMenu {
     void* unk00;
-    void* unk08;
-    void* unk10;
+    void* rDataObj;
+    void* rMenuObj;
     BSSoundHandle sound;
 
     void PipboyStatsMenu_PlayPerkSound(uint32_t formID);
 };
 
 // Replaces the emitter's sound with the sound descriptor form of the given ID and starts it.
-void SoundEmitter::PipboyStatsMenu_PlayPerkSound(uint32_t formID)
+void PipboyStatsMenu::PipboyStatsMenu_PlayPerkSound(uint32_t formID)
 {
     BGSSoundDescriptor* descriptor = 0;
     TESForm* form = TESForm_GetFormByNumericID(formID);
@@ -582,9 +582,9 @@ void SoundEmitter::PipboyStatsMenu_PlayPerkSound(uint32_t formID)
 
 // @f4 0x140b9fa80
 namespace ns_PipboyStatsMenu_StopPerkSound {
-struct Object;
+struct PipboyStatsMenu;
 
-struct Object
+struct PipboyStatsMenu
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -592,7 +592,7 @@ struct Object
 
 void BSSoundHandle_Stop(void*);
 
-void PipboyStatsMenu_StopPerkSound(Object* apArg1)
+void PipboyStatsMenu_StopPerkSound(PipboyStatsMenu* apArg1)
 {
     BSSoundHandle_Stop(&apArg1->m18);
 }

@@ -297,21 +297,21 @@ void* ScalarDeletingDestructor(DisarmEffect* object, unsigned int flags)
 
 // @f4 0x140c5afb0
 namespace ns_DisarmEffect_CheckTarget {
-struct Object;
+struct CheckTargetArgs;
 
-struct Object
+struct CheckTargetArgs
 {
-	unsigned __int64 u0;
+	unsigned __int64 pTarget;
 };
 
 unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 unsigned char Actor_CanBeDisarmed(unsigned __int64);
 unsigned short Actor_GetLevel(unsigned __int64);
-unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, Object*);
+unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, CheckTargetArgs*);
 
-unsigned char DisarmEffect_CheckTarget(Object* apThis)
+unsigned char DisarmEffect_CheckTarget(CheckTargetArgs* apThis)
 {
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->pTarget;
 	if (v0)
 	{
 	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
@@ -429,15 +429,15 @@ void DisarmEffect::Start()
 
 // @f4 0x140c5b120
 namespace ns_DisarmEffect_Update {
-struct Object;
+struct DisarmEffect;
 struct Object2;
 
-struct Object
+struct DisarmEffect
 {
     uint8_t pad0[0x38];
-    uint32_t m38;
+    uint32_t hCaster;
     uint8_t pad3c[0x1c];
-    void* m58;
+    void* pTarget;
 };
 
 struct Object2
@@ -452,9 +452,9 @@ Object2* MagicTarget_GetTargetAsActor(void*);
 void TaskQueueInterface_QueueActorDisarm(void*, void*, void*) throw();
 void* Actor_GetActorHandle(Object2*, void*);
 
-void DisarmEffect_Update(Object* apArg1, float apArg2)
+void DisarmEffect_Update(DisarmEffect* apArg1, float apArg2)
 {
-    auto t1 = apArg1->m58;
+    auto t1 = apArg1->pTarget;
     Object2* target = MagicTarget_GetTargetAsActor(t1);
     uint32_t local;
     if (target)
@@ -464,7 +464,7 @@ void DisarmEffect_Update(Object* apArg1, float apArg2)
         if (((uint8_t)(flags >> 9) & 1) != 0)
         {
             uint64_t actorHandle;
-            local = apArg1->m38;
+            local = apArg1->hCaster;
             void* taskQueue = TaskQueueInterface_pInstance;
             void* handle;
             handle = Actor_GetActorHandle(target, &actorHandle);

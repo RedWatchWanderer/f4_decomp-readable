@@ -41,9 +41,9 @@ public:
     char unk38[0x50 - 0x38];
 };
 
-struct Member
+struct hkbGeneratorPartitionInfo
 {
-    Member() { hkbGeneratorPartitionInfo_ctor(); }
+    hkbGeneratorPartitionInfo() { hkbGeneratorPartitionInfo_ctor(); }
     void hkbGeneratorPartitionInfo_ctor() throw();
 
     char unk00[0x28];
@@ -57,7 +57,7 @@ public:
     hkbGenerator(int nodeType) : hkbNode(nodeType), m_syncInfo(0) { flags |= 1; }
     virtual ~hkbGenerator();
 
-    Member unk50;          // 50
+    hkbGeneratorPartitionInfo unk50;          // 50
     hkbGeneratorSyncInfo* m_syncInfo;                    // 78
 };
 
@@ -79,55 +79,55 @@ BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator() : hkbGenerator(0x16
 
 // @f4 0x1418a4810
 namespace ns_BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag {
-struct FinishLoadedObjectFlag
+struct hkFinishLoadedObjectFlag
 {
-    int32_t finishing;
+    int32_t m_finishing;
 };
 
 struct VariableBindingSet;
 struct GeneratorPartitionInfo;
-struct BehaviorGraphSwapGenerator;
+struct BSBehaviorGraphSwapGenerator;
 
 extern const void* const hkbGenerator_vftable[];
 extern const void* const BSBehaviorGraphSwapGenerator_vftable[];
 
-void hkbNode_ctor_hkFinishLoadedObjectFlag(BehaviorGraphSwapGenerator* node, FinishLoadedObjectFlag flag);
+void hkbNode_ctor_hkFinishLoadedObjectFlag(BSBehaviorGraphSwapGenerator* node, hkFinishLoadedObjectFlag flag);
 void hkbGeneratorPartitionInfo_ctor(GeneratorPartitionInfo* partitions);
 
-struct BehaviorGraphSwapGenerator
+struct BSBehaviorGraphSwapGenerator
 {
     const void* const* dispatch;
-    uint32_t referenceState;
-    VariableBindingSet* variableBindings;
-    void** cachedBindables;
-    uint32_t cachedBindableCount;
-    uint32_t cachedBindableCapacity;
-    bool bindablesCached;
-    uint64_t userData;
-    const char* name;
-    uint16_t nodeId;
-    uint8_t cloneState;
-    uint8_t nodeType;
+    uint32_t m_memSizeAndRefCount;
+    VariableBindingSet* m_variableBindingSet;
+    void** m_cachedBindables_m_data;
+    uint32_t m_cachedBindables_m_size;
+    uint32_t m_cachedBindables_m_capacityAndFlags;
+    bool m_areBindablesCached;
+    uint64_t m_userData;
+    const char* m_name;
+    uint16_t m_id;
+    uint8_t m_cloneState;
+    uint8_t m_type;
 
     GeneratorPartitionInfo& PartitionInfo()
     {
         return *reinterpret_cast<GeneratorPartitionInfo*>(reinterpret_cast<char*>(this) + 0x50);
     }
 
-    BehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(FinishLoadedObjectFlag flag);
+    BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag);
 };
 
-BehaviorGraphSwapGenerator* BehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(FinishLoadedObjectFlag flag)
+BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag);
     dispatch = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&PartitionInfo());
-    userData |= 1;
+    m_userData |= 1;
 
     dispatch = BSBehaviorGraphSwapGenerator_vftable;
-    if (flag.finishing)
+    if (flag.m_finishing)
     {
-        nodeType = 0x16;
+        m_type = 0x16;
     }
     return this;
 }
@@ -394,53 +394,53 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-struct SubObj {
+struct hkbGeneratorSyncInfo {
     uint64_t unk00[15];
     void* unk78;
     uint64_t unk80;
-    uint32_t unk88;
+    uint32_t m_playbackSpeed;
     uint16_t unk8c;
-    uint8_t flag8e;
+    uint8_t m_isMirrored;
 };
 
-struct ArgVtbl {
+struct hkbCharacter {
     void* fn[16];
-    void* fn80;
+    void* m_behaviorGraph;
 };
 
-struct Arg2 {
-    ArgVtbl* vtbl;
-    void* cached;
+struct hkbContext {
+    hkbCharacter* m_character;
+    void* m_rootBehavior;
 };
 
-struct Host {
+struct BSBehaviorGraphSwapGenerator {
     uint64_t unk00[15];
-    SubObj* obj78;
+    hkbGeneratorSyncInfo* m_syncInfo;
     uint64_t unk80[2];
-    void* unk90;
+    void* m_pDefaultGenerator;
 };
 
-extern "C" SubObj* hkbBehaviorGraph_getNodeClone(void* a, void* b);
-extern "C" SubObj* hkbGeneratorSyncInfo_ctor(void* mem);
-extern "C" void hkString_memCpy(SubObj* dst, void* src, uint32_t sz);
-extern "C" void hkbGenerator_updateSync(Host* self);
+extern "C" hkbGeneratorSyncInfo* hkbBehaviorGraph_getNodeClone(void* a, void* b);
+extern "C" hkbGeneratorSyncInfo* hkbGeneratorSyncInfo_ctor(void* mem);
+extern "C" void hkString_memCpy(hkbGeneratorSyncInfo* dst, void* src, uint32_t sz);
+extern "C" void hkbGenerator_updateSync(BSBehaviorGraphSwapGenerator* self);
 
-void BSBehaviorGraphSwapGenerator_updateSync(Host* self, Arg2* arContext) {
-    void* p90 = self->unk90;
+void BSBehaviorGraphSwapGenerator_updateSync(BSBehaviorGraphSwapGenerator* self, hkbContext* arContext) {
+    void* p90 = self->m_pDefaultGenerator;
     if (p90) {
-        void* key = arContext->cached;
+        void* key = arContext->m_rootBehavior;
         if (!key) {
-            key = arContext->vtbl->fn80;
+            key = arContext->m_character->m_behaviorGraph;
         }
         void* src = hkbBehaviorGraph_getNodeClone(key, p90)->unk78;
-        if (!self->obj78) {
+        if (!self->m_syncInfo) {
             hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mem = r->m_heap->blockAlloc(0xa8);
-            self->obj78 = mem ? hkbGeneratorSyncInfo_ctor(mem) : 0;
+            self->m_syncInfo = mem ? hkbGeneratorSyncInfo_ctor(mem) : 0;
         }
-        SubObj* dst = self->obj78;
+        hkbGeneratorSyncInfo* dst = self->m_syncInfo;
         hkString_memCpy(dst, src, 0xa8);
-        dst->flag8e = 0;
+        dst->m_isMirrored = 0;
     } else {
         hkbGenerator_updateSync(self);
     }
@@ -450,52 +450,52 @@ void BSBehaviorGraphSwapGenerator_updateSync(Host* self, Arg2* arContext) {
 // @f4 0x1418a4bf0
 namespace ns_BSBehaviorGraphSwapGenerator_ctor_2 {
 struct VariableBindingSet;
-struct GeneratorPartitionInfo { uint8_t state[0x28]; };
+struct hkbGeneratorPartitionInfo { uint8_t state[0x28]; };
 struct BehaviorGraph;
-struct BehaviorGraphSwapGenerator;
+struct BSBehaviorGraphSwapGenerator;
 
 extern const void* const hkbGenerator_vftable[];
 extern const void* const BSBehaviorGraphSwapGenerator_vftable[];
 
-void hkbNode_ctor(BehaviorGraphSwapGenerator* node, const BehaviorGraphSwapGenerator& source);
-void hkbGeneratorPartitionInfo_ctor(GeneratorPartitionInfo* partitions);
+void hkbNode_ctor(BSBehaviorGraphSwapGenerator* node, const BSBehaviorGraphSwapGenerator& source);
+void hkbGeneratorPartitionInfo_ctor(hkbGeneratorPartitionInfo* partitions);
 
-struct BehaviorGraphSwapGenerator
+struct BSBehaviorGraphSwapGenerator
 {
     const void* const* dispatch;
-    uint32_t referenceState;
-    VariableBindingSet* variableBindings;
-    void** cachedBindables;
-    uint32_t cachedBindableCount;
-    uint32_t cachedBindableCapacity;
-    bool bindablesCached;
-    uint64_t userData;
-    const char* name;
-    uint16_t nodeId;
-    uint8_t cloneState;
-    uint8_t nodeType;
+    uint32_t m_memSizeAndRefCount;
+    VariableBindingSet* m_variableBindingSet;
+    void** m_cachedBindables_m_data;
+    uint32_t m_cachedBindables_m_size;
+    uint32_t m_cachedBindables_m_capacityAndFlags;
+    bool m_areBindablesCached;
+    uint64_t m_userData;
+    const char* m_name;
+    uint16_t m_id;
+    uint8_t m_cloneState;
+    uint8_t m_type;
 
-    void* generatorSync;
-    GeneratorPartitionInfo partitions;
-    BehaviorGraph* activeGraph;
+    void* m_nodeInfo;
+    hkbGeneratorPartitionInfo m_partitionInfo;
+    BehaviorGraph* m_syncInfo;
     void* graphBinding;
     void* graphMetadata;
-    BehaviorGraph* replacementGraph;
+    BehaviorGraph* m_pDefaultGenerator;
 
-    BehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator_ctor(const BehaviorGraphSwapGenerator& source);
+    BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator_ctor(const BSBehaviorGraphSwapGenerator& source);
 };
 
-BehaviorGraphSwapGenerator* BehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator_ctor(const BehaviorGraphSwapGenerator& source)
+BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator_ctor(const BSBehaviorGraphSwapGenerator& source)
 {
     hkbNode_ctor(this, source);
     dispatch = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor(&partitions);
+    hkbGeneratorPartitionInfo_ctor(&m_partitionInfo);
 
     dispatch = BSBehaviorGraphSwapGenerator_vftable;
-    activeGraph = 0;
-    BehaviorGraph* replacement = source.replacementGraph;
-    userData |= 1;
-    replacementGraph = replacement;
+    m_syncInfo = 0;
+    BehaviorGraph* replacement = source.m_pDefaultGenerator;
+    m_userData |= 1;
+    m_pDefaultGenerator = replacement;
     return this;
 }
 }   // namespace ns_BSBehaviorGraphSwapGenerator_ctor_2

@@ -79,13 +79,13 @@ struct FormOperations
     void (*ResolveMissingEnchantment)(TESForm* form);
 };
 struct PluginFile;
-struct EnchantmentSlot
+struct TESEnchantableForm
 {
     void* vtable;
     union
     {
         uintptr_t serializedFormId;
-        EnchantmentItem* enchantment;
+        EnchantmentItem* pFormEnchanting;
     };
 };
 
@@ -94,7 +94,7 @@ void TESForm_AddCompileIndex(uint32_t* formId, PluginFile* file);
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 bool EnchantmentItem_IsValidEnchantForObject(EnchantmentItem* enchantment, TESForm* form);
 
-void TESEnchantableForm_InitComponent(EnchantmentSlot* slot, TESForm* form)
+void TESEnchantableForm_InitComponent(TESEnchantableForm* slot, TESForm* form)
 {
     if (slot->serializedFormId)
     {
@@ -104,14 +104,14 @@ void TESEnchantableForm_InitComponent(EnchantmentSlot* slot, TESForm* form)
             PluginFile* file = TESForm_GetFile(form, -1);
             TESForm_AddCompileIndex(&formId, file);
         }
-        slot->enchantment = dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(formId));
-        if (!slot->enchantment && form)
+        slot->pFormEnchanting = dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(formId));
+        if (!slot->pFormEnchanting && form)
         {
             const FormOperations* operations = *reinterpret_cast<const FormOperations* const*>(form);
             operations->ResolveMissingEnchantment(form);
         }
-        if (slot->enchantment && form && !EnchantmentItem_IsValidEnchantForObject(slot->enchantment, form))
-            slot->enchantment = 0;
+        if (slot->pFormEnchanting && form && !EnchantmentItem_IsValidEnchantForObject(slot->pFormEnchanting, form))
+            slot->pFormEnchanting = 0;
     }
 }
 }   // namespace ns_TESEnchantableForm_InitComponent
@@ -346,66 +346,66 @@ uint32_t TESEnchantableForm::TESEnchantableForm_GetCastingType() const
 
 // @f4 0x140150910
 namespace ns_TESEnchantableForm_QBaseCharge {
-struct UnkObject {
+struct TESEnchantableForm {
     uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-    uint16_t unk12;
+    uint64_t pFormEnchanting;
+    uint16_t eCastingType;
+    uint16_t iAmountofEnchantment;
 };
 
-unsigned int TESEnchantableForm_QBaseCharge(UnkObject* self) {
-    return self->unk12;
+unsigned int TESEnchantableForm_QBaseCharge(TESEnchantableForm* self) {
+    return self->iAmountofEnchantment;
 }
 }   // namespace ns_TESEnchantableForm_QBaseCharge
 
 // @f4 0x140150920
 namespace ns_TESEnchantableForm_QBaseEnchanting {
-struct UnkObject {
+struct TESEnchantableForm {
     uint64_t unk00;
-    void* unk08;
+    void* pFormEnchanting;
 };
 
-void* TESEnchantableForm_QBaseEnchanting(UnkObject* self) {
-    return self->unk08;
+void* TESEnchantableForm_QBaseEnchanting(TESEnchantableForm* self) {
+    return self->pFormEnchanting;
 }
 }   // namespace ns_TESEnchantableForm_QBaseEnchanting
 
 // @f4 0x140150930
 namespace ns_TESEnchantableForm_SetBaseCharge {
-struct UnkObject {
+struct TESEnchantableForm {
     uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-    uint16_t unk12;
+    uint64_t pFormEnchanting;
+    uint16_t eCastingType;
+    uint16_t iAmountofEnchantment;
 };
 
-void TESEnchantableForm_SetBaseCharge(UnkObject* self, uint16_t value) {
-    self->unk12 = value;
+void TESEnchantableForm_SetBaseCharge(TESEnchantableForm* self, uint16_t value) {
+    self->iAmountofEnchantment = value;
 }
 }   // namespace ns_TESEnchantableForm_SetBaseCharge
 
 // @f4 0x140150940
 namespace ns_TESEnchantableForm_SetBaseEnchanting {
-struct UnkObject {
+struct TESEnchantableForm {
     uint64_t unk00;
-    void* unk08;
+    void* pFormEnchanting;
 };
 
-void TESEnchantableForm_SetBaseEnchanting(UnkObject* self, void* value) {
-    self->unk08 = value;
+void TESEnchantableForm_SetBaseEnchanting(TESEnchantableForm* self, void* value) {
+    self->pFormEnchanting = value;
 }
 }   // namespace ns_TESEnchantableForm_SetBaseEnchanting
 
 // @f4 0x140150950
 namespace ns_TESEnchantableForm_SetCastingType {
-struct UnkObject {
+struct TESEnchantableForm {
     uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
+    uint64_t pFormEnchanting;
+    uint16_t eCastingType;
 };
 
-void TESEnchantableForm_SetCastingType(UnkObject* self, uint16_t value) {
-    self->unk10 = value;
+void TESEnchantableForm_SetCastingType(TESEnchantableForm* self, uint16_t value) {
+    self->eCastingType = value;
 }
 }   // namespace ns_TESEnchantableForm_SetCastingType
 

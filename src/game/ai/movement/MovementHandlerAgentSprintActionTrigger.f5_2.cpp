@@ -142,9 +142,9 @@ struct MovementMaxSpeeds {
     float fSpeeds[7][4];
 };
 
-class IMovementControllerAgent {
+class IMovementState {
 public:
-    virtual ~IMovementControllerAgent();
+    virtual ~IMovementState();
     virtual void V01(); virtual void V02();
     virtual void GetPosition(NiPoint3A& arPosition) const;                 // 0x18
     virtual void GetAngle(NiPoint3A& arAngle) const;                        // 0x20
@@ -231,7 +231,7 @@ class MovementAgent {
 public:
     virtual ~MovementAgent();
     uint64_t unk08;
-    IMovementControllerAgent* pMovementController;     // 0x10
+    IMovementState* pMovementController;     // 0x10
 };
 
 class IMovementHandlerAgent {

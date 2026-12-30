@@ -12,7 +12,7 @@ struct RefBase {
     virtual void Release();
 };
 
-struct VGS {
+struct VectorGlyphShape {
     uint8_t unk00[0x10];
     RefBase refBase;
     __forceinline void AddRef() { refBase.AddRef(); }
@@ -20,9 +20,9 @@ struct VGS {
 };
 
 struct Ptr {
-    VGS* pObject;
+    VectorGlyphShape* pObject;
     __forceinline Ptr() {}
-    __forceinline Ptr(VGS* p) {
+    __forceinline Ptr(VectorGlyphShape* p) {
         if (p) { p->AddRef(); }
         pObject = p;
     }
@@ -39,7 +39,7 @@ struct Ptr {
         pObject = o.pObject;
         return *this;
     }
-    __forceinline Ptr& operator=(VGS* p) {
+    __forceinline Ptr& operator=(VectorGlyphShape* p) {
         if (p) { p->AddRef(); }
         if (pObject) { pObject->Release(); }
         pObject = p;
@@ -69,13 +69,13 @@ struct HashSetBase {
     __forceinline Entry& E(uintptr_t index) {
         return *(((Entry*)(pTable + 1)) + index);
     }
-    void add(void* pmemAddr, VGS* const& key, uintptr_t hashValue);
+    void add(void* pmemAddr, VectorGlyphShape* const& key, uintptr_t hashValue);
 };
 
 extern void Scaleform_HashSetBase_setRawCapacity_VectorGlyphShape(HashSetBase* self, void* pmemAddr, uintptr_t newSize);
 
 // src: PC_PDB_2019 0x142430f20
-void HashSetBase::add(void* pmemAddr, VGS* const& key, uintptr_t hashValue) {
+void HashSetBase::add(void* pmemAddr, VectorGlyphShape* const& key, uintptr_t hashValue) {
     if (pTable == 0) {
         Scaleform_HashSetBase_setRawCapacity_VectorGlyphShape(this, pmemAddr, 8);
     } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
@@ -126,7 +126,7 @@ struct RefBase {
     virtual void Release();
 };
 
-struct VGS {
+struct VectorGlyphShape {
     uint8_t unk00[0x10];
     RefBase refBase;
     __forceinline void AddRef() { refBase.AddRef(); }
@@ -134,9 +134,9 @@ struct VGS {
 };
 
 struct Ptr {
-    VGS* pObject;
+    VectorGlyphShape* pObject;
     __forceinline Ptr() {}
-    __forceinline Ptr(VGS* p) {
+    __forceinline Ptr(VectorGlyphShape* p) {
         if (p) { p->AddRef(); }
         pObject = p;
     }
@@ -153,7 +153,7 @@ struct Ptr {
         pObject = o.pObject;
         return *this;
     }
-    __forceinline Ptr& operator=(VGS* p) {
+    __forceinline Ptr& operator=(VectorGlyphShape* p) {
         if (p) { p->AddRef(); }
         if (pObject) { pObject->Release(); }
         pObject = p;

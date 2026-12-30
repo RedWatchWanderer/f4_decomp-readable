@@ -52,17 +52,17 @@ bool CustomPackage_lambda_4b841932_operator_call(void* context, ManagedObject* c
 namespace ns_CustomActorPackageData_ctor {
 extern void* CustomActorPackageData_vftable[]; // ??_7CustomActorPackageData@@6B@
 
-struct CustomActorPackageData_Data
+struct BGSPackageDataList
 {
     void BGSPackageDataList_ctor();                                         // constructor
-    void BGSPackageDataList_Copy(const CustomActorPackageData_Data* other); // copies
+    void BGSPackageDataList_Copy(const BGSPackageDataList* other); // copies
     uint8_t data[0x18];
 };
 
 struct CustomActorPackageData_Source
 {
     uint64_t                    unk00;
-    CustomActorPackageData_Data data; // 0x08
+    BGSPackageDataList data; // 0x08
 };
 
 struct CustomActorPackageData_Package;
@@ -76,7 +76,7 @@ public:
     CustomActorPackageData* CustomActorPackageData_ctor(CustomActorPackageData_Package* package);
 
     void**                      vtable; // 0x00
-    CustomActorPackageData_Data data;   // 0x08
+    BGSPackageDataList data;   // 0x08
     IProcedureTreeExecState*                       pProcedureExecState;  // 0x20
 };
 
@@ -98,43 +98,43 @@ CustomActorPackageData* CustomActorPackageData::CustomActorPackageData_ctor(Cust
 
 // @f4 0x140f51f50
 namespace ns_CustomActorPackageData_dtor {
-struct Member8
+struct BGSPackageDataList
 {
 	char data[0x8];
 };
 
-struct Object
+struct CustomActorPackageData
 {
 	void** pVtable;
-	Member8 k8;
+	BGSPackageDataList PackageData;
 };
 extern void* CustomActorPackageData_vftable[];
-void CustomActorPackageData_ClearProcedureExecState(Object* apThis);
+void CustomActorPackageData_ClearProcedureExecState(CustomActorPackageData* apThis);
 void BGSPackageDataList_dtor(void* apThis);
-void ActorPackageData_dtor(Object* apThis);
+void ActorPackageData_dtor(CustomActorPackageData* apThis);
 
-void CustomActorPackageData_dtor(Object* apThis)
+void CustomActorPackageData_dtor(CustomActorPackageData* apThis)
 {
 	apThis->pVtable = CustomActorPackageData_vftable;
 	CustomActorPackageData_ClearProcedureExecState(apThis);
-	BGSPackageDataList_dtor(&apThis->k8);
+	BGSPackageDataList_dtor(&apThis->PackageData);
 	ActorPackageData_dtor(apThis);
 }
 }   // namespace ns_CustomActorPackageData_dtor
 
 // @f4 0x140f51f90
 namespace ns_CustomActorPackageData_SaveGame {
-struct Buffer;
+struct BGSSaveFormBuffer;
 struct PackageData;
 struct ProcState;
 
-struct Buffer
+struct BGSSaveFormBuffer
 {
     virtual void s0();
     virtual void* s1();
-    char* m8;
-    unsigned int m10;
-    unsigned int m14;
+    char* Buffer;
+    unsigned int iBufferSize;
+    unsigned int iBufferPosition;
 };
 
 struct PackageData
@@ -171,22 +171,22 @@ void BGSSaveGameBuffer_SaveString(void*, const char*, unsigned int);
 void BGSSaveGameBuffer_ExpandBuffer(void*, unsigned int);
 void* BSFixedString_QString(void*);
 
-void CustomActorPackageData_SaveGame(char* thisPtr, Buffer* buffer)
+void CustomActorPackageData_SaveGame(char* thisPtr, BGSSaveFormBuffer* buffer)
 {
     void* form = buffer->s1();
     PackageData* pkg = (PackageData*)TESPackage_GetCustomPackageData(form);
     unsigned int uiversion = pkg->m38;
     VersionSink sink;
     sink.value = uiversion;
-    unsigned int size = buffer->m14 + 4;
-    if (size > buffer->m10)
+    unsigned int size = buffer->iBufferPosition + 4;
+    if (size > buffer->iBufferSize)
     {
         BGSSaveGameBuffer_ExpandBuffer(buffer, size);
     }
-    unsigned int offset = buffer->m14;
-    char* data = buffer->m8;
+    unsigned int offset = buffer->iBufferPosition;
+    char* data = buffer->Buffer;
     *(unsigned int*)(data + offset) = uiversion;
-    buffer->m14 = size;
+    buffer->iBufferPosition = size;
     if (TESForm_IsCreated(form))
     {
         BGSPackageDataList_SaveGameAllData(thisPtr + 8, buffer);
@@ -275,10 +275,10 @@ public:
     IProcedureTreeExecState* execState;  // 0x20
 };
 
-struct InitLoadGameData
+struct ActorPackageLoadFormBuffer
 {
-    TESForm* form;        // 0x00
-    TESPackage* package;  // 0x08
+    TESForm* pBuffer;        // 0x00
+    TESPackage* pPackage;  // 0x08
 };
 
 extern const char str_Resetting_out_of_date_exec_state_data_fr[];
@@ -290,9 +290,9 @@ typedef void (*SetFormFn)(void* object, TESForm* form);
 typedef bool (*AcceptStateFn)(void* object, IProcedureTreeExecState* state);
 typedef const char* (*GetFormNameFn)(void* object);
 
-void CustomActorPackageData_InitLoadGame(CustomActorPackageData* self, InitLoadGameData* data)
+void CustomActorPackageData_InitLoadGame(CustomActorPackageData* self, ActorPackageLoadFormBuffer* data)
 {
-    TESPackage* package = data->package;
+    TESPackage* package = data->pPackage;
     TESCustomPackageData* custom = package ? package->GetCustomPackageData() : 0;
 
     if (package->type == 0x30)
@@ -304,7 +304,7 @@ void CustomActorPackageData_InitLoadGame(CustomActorPackageData* self, InitLoadG
 
     if (self->execState)
     {
-        ((SetFormFn)self->execState->vtable->fn[8])(self->execState, data->form);
+        ((SetFormFn)self->execState->vtable->fn[8])(self->execState, data->pBuffer);
 
         if (!package->IsCreated() && custom && LinkedNode_GetFinalValue(custom))
         {
@@ -341,38 +341,38 @@ void CustomActorPackageData_ResetPackData(uint64_t self, uint64_t apPack)
 
 // @f4 0x140f52360
 namespace ns_CustomActorPackageData_GetProcedureExecState {
-struct UnkObject {
+struct CustomActorPackageData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t PackageData_pDataA;
+    uint64_t PackageData_pUIDsA;
     uint64_t unk18;
-    void* unk20;
+    void* pProcedureExecState;
 };
 
-void* CustomActorPackageData_GetProcedureExecState(UnkObject* self) {
-    return self->unk20;
+void* CustomActorPackageData_GetProcedureExecState(CustomActorPackageData* self) {
+    return self->pProcedureExecState;
 }
 }   // namespace ns_CustomActorPackageData_GetProcedureExecState
 
 // @f4 0x140f52370
 namespace ns_CustomActorPackageData_SetProcedureExecState {
-struct UnkObject {
+struct CustomActorPackageData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t PackageData_pDataA;
+    uint64_t PackageData_pUIDsA;
     uint64_t unk18;
-    void* unk20;
+    void* pProcedureExecState;
 };
 
-void CustomActorPackageData_SetProcedureExecState(UnkObject* self, void* value) {
-    self->unk20 = value;
+void CustomActorPackageData_SetProcedureExecState(CustomActorPackageData* self, void* value) {
+    self->pProcedureExecState = value;
 }
 }   // namespace ns_CustomActorPackageData_SetProcedureExecState
 
 // @f4 0x140f52380
 namespace ns_CustomActorPackageData_ClearProcedureExecState {
 // src: reasoned layout from this function: the package data's object (slot 5 gives its type key)
-class CustomPackageObject {
+class IProcedureTreeExecState {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void* v05();
@@ -382,7 +382,7 @@ public:
 class CustomPackageHandler {
 public:
     virtual void v00(); virtual void v01();
-    virtual void v02(CustomPackageObject* object);
+    virtual void v02(IProcedureTreeExecState* object);
 };
 
 class CustomPackageRegistry;
@@ -390,16 +390,16 @@ CustomPackageRegistry* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 CustomPackageHandler* BSTFactoryManager_GetFactory_IProcedureTreeExecState(CustomPackageRegistry* registry, void* key);  // finds the handler for a key
 
 // src: RTTI (.?AVCustomActorPackageData@@); fields from this function
-struct CustomActorPackageDataView {
+struct CustomActorPackageData {
     uint8_t unk00[0x20];
-    CustomPackageObject* object;   // 20
+    IProcedureTreeExecState* pProcedureExecState;   // 20
 };
 
 // src: RTTI (slot 4 of CustomActorPackageData's vtable); the function's name is not known. Hands the object at
 // +0x20 to the registry's handler for its type (slot 5 key), then clears the pointer.
-void CustomActorPackageData_ClearProcedureExecState(CustomActorPackageDataView* data)
+void CustomActorPackageData_ClearProcedureExecState(CustomActorPackageData* data)
 {
-    CustomPackageObject* object = data->object;
+    IProcedureTreeExecState* object = data->pProcedureExecState;
     if (object) {
         void* key = object->v05();
         CustomPackageHandler* handler = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), key);
@@ -407,7 +407,7 @@ void CustomActorPackageData_ClearProcedureExecState(CustomActorPackageDataView* 
             handler->v02(object);
         }
     }
-    data->object = 0;
+    data->pProcedureExecState = 0;
 }
 }   // namespace ns_CustomActorPackageData_ClearProcedureExecState
 
@@ -591,26 +591,26 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member8
+struct BGSPackageDataList
 {
 	char data[0x8];
 };
 
-struct Object
+struct CustomActorPackageData
 {
 	void** pVtable;
-	Member8 k8;
+	BGSPackageDataList PackageData;
 };
 extern void* CustomActorPackageData_vftable[];
-void CustomActorPackageData_ClearProcedureExecState(Object* apThis);
+void CustomActorPackageData_ClearProcedureExecState(CustomActorPackageData* apThis);
 void BGSPackageDataList_dtor(void* apThis);
-void ActorPackageData_dtor(Object* apThis);
+void ActorPackageData_dtor(CustomActorPackageData* apThis);
 
-Object* CustomActorPackageData_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+CustomActorPackageData* CustomActorPackageData_scalar_deleting_dtor(CustomActorPackageData* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = CustomActorPackageData_vftable;
 	CustomActorPackageData_ClearProcedureExecState(apThis);
-	BGSPackageDataList_dtor(&apThis->k8);
+	BGSPackageDataList_dtor(&apThis->PackageData);
 	ActorPackageData_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -634,19 +634,19 @@ unsigned int CustomActorPackageData_GetPackageType(const CustomActorPackageData*
 
 // @f4 0x140f52810
 namespace ns_TESCustomPackageData_QVersion {
-struct UnkObject {
+struct TESCustomPackageData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Data_pDataA;
+    uint64_t Data_pUIDsA;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
+    uint64_t pProcedureTree;
+    uint64_t spNameMap;
+    uint64_t pTemplateParent;
+    uint16_t iVersion;
 };
 
-unsigned int TESCustomPackageData_QVersion(UnkObject* self) {
-    return self->unk38;
+unsigned int TESCustomPackageData_QVersion(TESCustomPackageData* self) {
+    return self->iVersion;
 }
 }   // namespace ns_TESCustomPackageData_QVersion
 

@@ -102,7 +102,7 @@ struct PathingCell {
 };
 
 // Stand-in for the visitor passed in: only the two virtual slots this function calls, in order.
-struct CellVisitor {
+struct BSPathingStreamWrite {
     virtual void VirtualSlot0();
     virtual void VirtualSlot1();
     virtual void VirtualSlot2();
@@ -117,7 +117,7 @@ struct CellVisitor {
     virtual void VirtualSlot11(int value);
 };
 
-void PathingCell_Write(PathingCell* cell, CellVisitor* visitor) {
+void PathingCell_Write(PathingCell* cell, BSPathingStreamWrite* visitor) {
     visitor->VirtualSlot11(cell->Info_WorldSpaceID);
     if (cell->Info_WorldSpaceID != 0) {
         return visitor->VirtualSlot5(cell->Info_CellID);
@@ -133,7 +133,7 @@ class PathingCellManager;
 
 // A pathing stream as read here: slot 5 reads a form id, slot 11 a form id with a "none" flag, slot 12 a raw id,
 // slot 17 gives the stream's type id.
-class PathingCellStream {
+class BSPathingStreamRead {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -156,10 +156,10 @@ public:
 };
 
 // The ids a pathing cell is keyed by.
-struct PathingCellIDs {
+struct PathingCell {
     char unk00[0x10];      // 00
-    uint32_t worldID;      // 10
-    uint32_t cellID;       // 14
+    uint32_t Info_WorldSpaceID;      // 10
+    uint32_t Info_iCellKey;       // 14
 };
 
 extern uint32_t PathingStreamMasterFileRead_GetClassType_icrc;                  // the "PathingStreamMasterFileRead" type id, made on first use
@@ -180,28 +180,28 @@ inline uint32_t PathingMasterFileReadType()
 // src: RTTI .?AVPathingCell@@, virtual function slot 3; the real name is not known yet.
 // Loads the cell's ids: an exterior cell (no worldspace) reads a raw cell id, an interior one a form id; when the
 // stream is not a master-file stream, an id the cell manager does not know is cleared.
-void PathingCell_Read(PathingCellIDs* ids, PathingCellStream* stream)
+void PathingCell_Read(PathingCell* ids, BSPathingStreamRead* stream)
 {
     bool none = false;
     uint32_t worldID;
     stream->ReadFormIDOrNone(&worldID, &none);
-    ids->worldID = worldID;
+    ids->Info_WorldSpaceID = worldID;
     uint32_t cellID;
     if (!worldID && !none) {
         stream->ReadRawID(&cellID);
         const uint32_t masterType = PathingMasterFileReadType();
         if (stream->GetTypeID() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, cellID)) {
-            ids->cellID = 0;
+            ids->Info_iCellKey = 0;
             return;
         }
-        ids->cellID = cellID;
+        ids->Info_iCellKey = cellID;
         return;
     }
     stream->ReadFormID(&cellID);
-    ids->cellID = cellID;
+    ids->Info_iCellKey = cellID;
     const uint32_t masterType = PathingMasterFileReadType();
     if (stream->GetTypeID() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, worldID)) {
-        ids->worldID = 0;
+        ids->Info_WorldSpaceID = 0;
     }
 }
 }   // namespace ns_PathingCell_Read
@@ -235,19 +235,19 @@ namespace ns_PathingCell_GetParentSpace {
 extern "C" void* Pathing_GetFormByNumericID(void* self, uint32_t id);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Pathing;
 
-struct PathingCell_GetParentSpace_Struct {
+struct PathingCell {
     uint64_t unk00;
-    uint32_t unk08;
+    uint32_t uiRefCount;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t Info_WorldSpaceID;
+    uint32_t Info_iCellKey;
 };
 
-extern "C" void* PathingCell_GetParentSpace(PathingCell_GetParentSpace_Struct* self)
+extern "C" void* PathingCell_GetParentSpace(PathingCell* self)
 {
-    uint32_t id = self->unk10;
+    uint32_t id = self->Info_WorldSpaceID;
     if (id == 0) {
-        id = self->unk14;
+        id = self->Info_iCellKey;
     }
     void* result = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, id);
     if (result != nullptr) {
@@ -284,19 +284,19 @@ namespace ns_PathingCell_GetInteriorCell {
 extern "C" void* Pathing_GetFormByNumericID(void* self, uint32_t id);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Pathing;
 
-struct PathingCell_GetInteriorCell_Struct {
+struct PathingCell {
     uint64_t unk00;
-    uint32_t unk08;
+    uint32_t uiRefCount;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t Info_WorldSpaceID;
+    uint32_t Info_iCellKey;
 };
 
-extern "C" void* PathingCell_GetInteriorCell(PathingCell_GetInteriorCell_Struct* self)
+extern "C" void* PathingCell_GetInteriorCell(PathingCell* self)
 {
     void* result = nullptr;
-    if (self->unk10 == 0) {
-        void* obj = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, self->unk14);
+    if (self->Info_WorldSpaceID == 0) {
+        void* obj = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, self->Info_iCellKey);
         if (obj != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x1A) == 0x3F) {
             result = obj;
         }
@@ -313,26 +313,26 @@ extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
 Form* Pathing_GetFormByNumericID(void* manager, uint32_t id);
 void*           TESWorldSpace_GetCellFromKey(Form* form, uint32_t index);
 
-struct Object
+struct PathingCell
 {
     void* PathingCell_GetExteriorCell() const;
 
     uint8_t  unk00[0x10];
-    uint32_t formID; // 0x10
-    uint32_t index;  // 0x14
+    uint32_t Info_WorldSpaceID; // 0x10
+    uint32_t Info_iCellKey;  // 0x14
 };
 
-void* Object::PathingCell_GetExteriorCell() const
+void* PathingCell::PathingCell_GetExteriorCell() const
 {
-    if (formID)
+    if (Info_WorldSpaceID)
     {
-        Form* form = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, formID);
+        Form* form = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, Info_WorldSpaceID);
         if (form)
         {
             Form* typed = form->formType == 0x4a ? form : NULL;
             if (typed)
             {
-                return TESWorldSpace_GetCellFromKey(typed, index);
+                return TESWorldSpace_GetCellFromKey(typed, Info_iCellKey);
             }
         }
     }
@@ -459,18 +459,18 @@ void PathingCell_GetBhkWorld(void)
 // @f4 0x140776710
 namespace ns_PathingCell_QValid {
 // src: reasoned name
-struct Object {
+struct PathingCell {
     char unknown000[0x10];
-    uint32_t first;
-    uint32_t second;
+    uint32_t Info_WorldSpaceID;
+    uint32_t Info_iCellKey;
 
     bool PathingCell_QValid() const;
 };
 
 // True when either count is non-zero.
-bool Object::PathingCell_QValid() const
+bool PathingCell::PathingCell_QValid() const
 {
-    return first != 0 || second != 0;
+    return Info_WorldSpaceID != 0 || Info_iCellKey != 0;
 }
 }   // namespace ns_PathingCell_QValid
 

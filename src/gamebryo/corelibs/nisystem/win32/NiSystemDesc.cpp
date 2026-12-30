@@ -74,20 +74,20 @@ struct SystemInfo {
     char rest[0xc];
 };
 
-struct Platform {
-    unsigned int processors;  // 00
-    float frequency;          // 04
+struct NiSystemDesc {
+    unsigned int m_uiNumLogicalProcessors;  // 00
+    float m_fPCCyclesPerSecond;          // 04
 };
 
 // src: Windows import (GetSystemInfo, QueryPerformanceFrequency); records the processor count and timer frequency. Name unknown.
-Platform* NiSystemDesc_ctor(Platform* platform)
+NiSystemDesc* NiSystemDesc_ctor(NiSystemDesc* platform)
 {
     SystemInfo info;
     GetSystemInfo(&info);
-    platform->processors = info.processors;
+    platform->m_uiNumLogicalProcessors = info.processors;
     long long frequency;
     QueryPerformanceFrequency(&frequency);
-    platform->frequency = (float)frequency;
+    platform->m_fPCCyclesPerSecond = (float)frequency;
     return platform;
 }
 }   // namespace ns_NiSystemDesc_ctor

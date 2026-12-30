@@ -9,16 +9,16 @@
 
 // @f4 0x141f34790
 namespace ns_hkcdShape_ctor {
-struct Object;
+struct hkcdShape;
 
-struct Object
+struct hkcdShape
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkcdShape_vftable[];
 
-Object* hkcdShape_ctor(Object* apArg1)
+hkcdShape* hkcdShape_ctor(hkcdShape* apArg1)
 {
     apArg1->m0 = hkcdShape_vftable;
     return apArg1;
@@ -66,16 +66,16 @@ void* Obj::hkEnum_hkcdShapeType_ShapeTypeEnum_unsigned_char_ctor()
 
 // @f4 0x141f347d0
 namespace ns_hkcdShape_dtor {
-struct Object;
+struct hkcdShape;
 
-struct Object
+struct hkcdShape
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkcdShape_dtor(Object* apArg1)
+void* hkcdShape_dtor(hkcdShape* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

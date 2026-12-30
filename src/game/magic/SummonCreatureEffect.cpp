@@ -588,7 +588,7 @@ void SummonCreatureEffect::Update(float) {
 // @f4 0x140c86750
 namespace ns_SummonCreatureEffect_FinishLoadGame {
 struct SummonCreatureEffect;
-struct Object2;
+struct SummonPlacementEffect;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -603,12 +603,12 @@ struct SummonCreatureEffect
     uint8_t pad60[0x50];
     int hSummonedCreature_iBits; // +0xb0
     uint8_t padb4[0x4];
-    Object2* spSummonVisual_m_pObject; // +0xb8
+    SummonPlacementEffect* spSummonVisual_m_pObject; // +0xb8
     uint8_t padc0[0x2];
     unsigned char bSummonVisualPlaced; // +0xc2
 };
 
-struct Object2
+struct SummonPlacementEffect
 {
     virtual void vf0();
     virtual void vf1();
@@ -859,16 +859,16 @@ int SummonCreatureEffect_lambda_be62b537_operator_call(Target** slot)
 
 // @f4 0x140c868f0
 namespace ns_SummonPlacementEffect_ctor_NiPoint3 {
-struct PlacementController;
+struct ActiveEffectReferenceEffectController;
 struct WorldReference;
 
 struct ControllerDispatch
 {
     void* inheritedMethods[12];
-    WorldReference* (*getReference)(PlacementController*);
+    WorldReference* (*getReference)(ActiveEffectReferenceEffectController*);
 };
 
-struct PlacementController
+struct ActiveEffectReferenceEffectController
 {
     const ControllerDispatch* dispatch;
 };
@@ -877,7 +877,7 @@ struct ReferenceEffect
 {
     const void* dispatch;
     uint8_t effectState[0x28];
-    PlacementController* controller;
+    ActiveEffectReferenceEffectController* controller;
     uint32_t handle;
     uint32_t allocationId;
     uint16_t flags;
@@ -890,14 +890,14 @@ struct AnimationGraphHolder
     void* graphState;
 };
 
-ReferenceEffect* ReferenceEffect_ctor_ReferenceEffectController(ReferenceEffect* effect, PlacementController* controller);
+ReferenceEffect* ReferenceEffect_ctor_ReferenceEffectController(ReferenceEffect* effect, ActiveEffectReferenceEffectController* controller);
 AnimationGraphHolder* SimpleAnimationGraphManagerHolder_ctor(AnimationGraphHolder* holder);
 
 extern const char SummonPlacementEffect_vftable_ReferenceEffect;
 extern const char SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder;
 extern const char SummonPlacementEffect_vftable_BSTEventSink;
 
-struct PlacementPoint
+struct NiPoint3
 {
     float x;
     float y;
@@ -912,13 +912,13 @@ struct SummonPlacementEffect
     AnimationGraphHolder animation;
     const void* listenerDispatch;
     WorldReference* reference;
-    PlacementPoint position;
+    NiPoint3 position;
     NiAVObject* preview;
     void* placementNode;
     BGSArtObjectCloneTask* pendingRequest;
     bool isPlaced;
 
-    __forceinline SummonPlacementEffect(const PlacementPoint& point, PlacementController* controller)
+    __forceinline SummonPlacementEffect(const NiPoint3& point, ActiveEffectReferenceEffectController* controller)
     {
         ReferenceEffect_ctor_ReferenceEffectController(&effect, controller);
         SimpleAnimationGraphManagerHolder_ctor(&animation);
@@ -935,11 +935,11 @@ struct SummonPlacementEffect
         reference = controller->dispatch->getReference(controller);
     }
 
-    SummonPlacementEffect* SummonPlacementEffect_ctor_NiPoint3(const PlacementPoint& point, PlacementController* controller);
+    SummonPlacementEffect* SummonPlacementEffect_ctor_NiPoint3(const NiPoint3& point, ActiveEffectReferenceEffectController* controller);
 };
 
-SummonPlacementEffect* SummonPlacementEffect::SummonPlacementEffect_ctor_NiPoint3(const PlacementPoint& point,
-                                                          PlacementController* controller)
+SummonPlacementEffect* SummonPlacementEffect::SummonPlacementEffect_ctor_NiPoint3(const NiPoint3& point,
+                                                          ActiveEffectReferenceEffectController* controller)
 {
     this->SummonPlacementEffect::SummonPlacementEffect(point, controller);
     return this;
@@ -950,8 +950,8 @@ SummonPlacementEffect* SummonPlacementEffect::SummonPlacementEffect_ctor_NiPoint
 namespace ns_SummonPlacementEffect_dtor {
 struct SummonPlacementEffect;
 struct Object2;
-struct Object3;
-struct Object4;
+struct NiAVObject;
+struct BGSArtObjectCloneTask;
 
 struct SummonPlacementEffect
 {
@@ -961,9 +961,9 @@ struct SummonPlacementEffect
     uint8_t pad49[0x17];
     void* m60; // +0x60
     uint8_t pad68[0x18];
-    Object3* spArtObject3D_m_pObject; // +0x80
+    NiAVObject* spArtObject3D_m_pObject; // +0x80
     uint8_t pad88[0x8];
-    Object4* spCloneTask_m_pObject; // +0x90
+    BGSArtObjectCloneTask* spCloneTask_m_pObject; // +0x90
 };
 
 struct Object2
@@ -973,20 +973,20 @@ struct Object2
     void* m18; // +0x18
 };
 
-struct Object3
+struct NiAVObject
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x1c];
-    void* m28; // +0x28
+    void* m_pkParent; // +0x28
 };
 
-struct Object4
+struct BGSArtObjectCloneTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 
@@ -1011,15 +1011,15 @@ void SummonPlacementEffect_dtor(SummonPlacementEffect* apThis)
     IAnimationGraphManagerHolder_ClearAnimationGraphManager(sub);
     if (apThis->spArtObject3D_m_pObject != 0)
     {
-        if (apThis->spArtObject3D_m_pObject->m28 != 0)
+        if (apThis->spArtObject3D_m_pObject->m_pkParent != 0)
         {
             TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, apThis->spArtObject3D_m_pObject);
         }
         if (apThis->spArtObject3D_m_pObject != 0)
         {
-            Object3* value4 = apThis->spArtObject3D_m_pObject;
+            NiAVObject* value4 = apThis->spArtObject3D_m_pObject;
             apThis->spArtObject3D_m_pObject = 0;
-            long count0 = _InterlockedDecrement((long*)&value4->m8);
+            long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
             if (count0 == 0)
             {
                 value4->vf1();
@@ -1032,25 +1032,25 @@ void SummonPlacementEffect_dtor(SummonPlacementEffect* apThis)
     }
     if (apThis->spCloneTask_m_pObject != 0)
     {
-        Object4* value7 = apThis->spCloneTask_m_pObject;
+        BGSArtObjectCloneTask* value7 = apThis->spCloneTask_m_pObject;
         apThis->spCloneTask_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value7->m30) == 0)
+        if (_InterlockedDecrement((long*)&value7->iRefCount) == 0)
         {
             value7->vf0(1);
         }
     }
     if (apThis->spCloneTask_m_pObject != 0)
     {
-        Object4* value9 = apThis->spCloneTask_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spCloneTask_m_pObject->m30) == 0)
+        BGSArtObjectCloneTask* value9 = apThis->spCloneTask_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spCloneTask_m_pObject->iRefCount) == 0)
         {
             value9->vf0(1);
         }
     }
     if (apThis->spArtObject3D_m_pObject != 0)
     {
-        Object3* value11 = apThis->spArtObject3D_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spArtObject3D_m_pObject->m8) == 0)
+        NiAVObject* value11 = apThis->spArtObject3D_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spArtObject3D_m_pObject->m_uiRefCount) == 0)
         {
             value11->vf1();
         }
@@ -1144,28 +1144,28 @@ struct BSAnimationUpdateData {
     bool bFlag5;
 };
 
-struct LocalSummonPlacementEffect {
+struct SummonPlacementEffect {
     void* vtbl;
     char pad08[8];
     float fLifetime;
     char pad14[0xc];
     float fAge;
     char pad24[0xc];
-    void* pTargetCell;
+    void* pController;
     uint32_t hTarget;
     char pad3c[0xc];
     char animHolder[0x18];
 };
 
 // SummonPlacementEffect::CheckArtReady
-bool SummonPlacementEffect_CheckArtReady(LocalSummonPlacementEffect* self) throw();
+bool SummonPlacementEffect_CheckArtReady(SummonPlacementEffect* self) throw();
 // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, LocalTESObjectREFR*& out) throw();
 // IAnimationGraphManagerHolder::UpdateAnimationGraphManager
 bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(void* holder, const BSAnimationUpdateData& arUpdateData) throw();
 
 // SummonPlacementEffect::Update
-bool SummonPlacementEffect_Update(LocalSummonPlacementEffect* self, float afTimeDelta) {
+bool SummonPlacementEffect_Update(SummonPlacementEffect* self, float afTimeDelta) {
     bool result = true;
     if (SummonPlacementEffect_CheckArtReady(self)) {
         self->fAge += afTimeDelta;
@@ -1184,7 +1184,7 @@ bool SummonPlacementEffect_Update(LocalSummonPlacementEffect* self, float afTime
         updateData.bFlag4 = true;
         updateData.bFlag5 = true;
         IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(self->animHolder, updateData);
-        if (!self->pTargetCell || !(self->fLifetime + 2.0f >= self->fAge)) {
+        if (!self->pController || !(self->fLifetime + 2.0f >= self->fAge)) {
             result = false;
         }
         if (sptarget) {
@@ -1492,7 +1492,7 @@ public:
     TESModel model;
 };
 
-class TargetRef {
+class ReferenceEffectController {
 public:
     virtual void v0() throw() {}
     virtual void v1() throw() {}
@@ -1596,7 +1596,7 @@ class ReferenceEffect {
 public:
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw();
     uint8_t pad08[0x28];
-    TargetRef* target;
+    ReferenceEffectController* target;
     uint8_t pad38[0x10];
 };
 
@@ -1648,7 +1648,7 @@ void SummonPlacementEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) throw(
 namespace ns_SummonPlacementEffect_FinishLoadGame {
 struct SummonPlacementEffect;
 struct Object2;
-struct Object3;
+struct NiAVObject;
 
 class BGSArtObjectCloneTask;
 struct SummonPlacementEffect
@@ -1660,7 +1660,7 @@ struct SummonPlacementEffect
     int FixedLocation_y;
     int FixedLocation_z;
     uint8_t pad7c[0x4];
-    Object3* spArtObject3D_m_pObject;
+    NiAVObject* spArtObject3D_m_pObject;
     unsigned char m88;
     uint8_t pad89[0x7];
     BGSArtObjectCloneTask* spCloneTask_m_pObject;
@@ -1671,12 +1671,12 @@ struct Object2
     void* m0;
 };
 
-struct Object3
+struct NiAVObject
 {
     uint8_t pad0[0x60];
-    int m60;
-    int m64;
-    int m68;
+    int m_kLocal_m_Translate_x;
+    int m_kLocal_m_Translate_y;
+    int m_kLocal_m_Translate_z;
 };
 
 struct StackObj20
@@ -1726,12 +1726,12 @@ void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* a
         loadStream.m8 = &lfb;
         if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager((uint8_t*)apThis + 0x48, &loadStream))
         {
-            Object3* artObject3D = apThis->spArtObject3D_m_pObject;
+            NiAVObject* artObject3D = apThis->spArtObject3D_m_pObject;
             if (artObject3D != 0)
             {
-                artObject3D->m60 = apThis->FixedLocation_x;
-                artObject3D->m64 = apThis->FixedLocation_y;
-                artObject3D->m68 = apThis->FixedLocation_z;
+                artObject3D->m_kLocal_m_Translate_x = apThis->FixedLocation_x;
+                artObject3D->m_kLocal_m_Translate_y = apThis->FixedLocation_y;
+                artObject3D->m_kLocal_m_Translate_z = apThis->FixedLocation_z;
                 void* controllerManager = NiControllerManager_GetNiControllerManager(apThis->spArtObject3D_m_pObject);
                 if (controllerManager != 0)
                 {
@@ -2408,13 +2408,13 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-class RefObject
+class SummonPlacementEffect
 {
 public:
-    virtual ~RefObject();
+    virtual ~SummonPlacementEffect();
     virtual void DeleteThis();
 
-    uint32_t refCount;      // 0x08
+    uint32_t m_uiRefCount;      // 0x08
 };
 
 class Handle
@@ -2422,12 +2422,12 @@ class Handle
 public:
     ~Handle() throw()
     {
-        RefObject* p = object;
-        if (p && _InterlockedDecrement((long*)&p->refCount) == 0)
+        SummonPlacementEffect* p = object;
+        if (p && _InterlockedDecrement((long*)&p->m_uiRefCount) == 0)
             p->DeleteThis();
     }
 
-    RefObject* object;
+    SummonPlacementEffect* object;
 };
 
 class Base_ActiveEffect_dtor
@@ -2590,18 +2590,18 @@ unsigned int SummonPlacementEffect_GetType(const SummonPlacementEffect*)
 
 // @f4 0x140c87d20
 namespace ns_SummonPlacementEffect_QAnimationComplete {
-struct Object
+struct SummonPlacementEffect
 {
     uint8_t SummonPlacementEffect_QAnimationComplete() const;
 
     uint8_t unk00[0x98];
-    uint8_t value; // 0x98
+    uint8_t bAnimationComplete; // 0x98
 };
 
 // Returns the field at 0x98.
-uint8_t Object::SummonPlacementEffect_QAnimationComplete() const
+uint8_t SummonPlacementEffect::SummonPlacementEffect_QAnimationComplete() const
 {
-    return value;
+    return bAnimationComplete;
 }
 }   // namespace ns_SummonPlacementEffect_QAnimationComplete
 
@@ -2618,14 +2618,14 @@ void* ActiveEffect_QHitEffectController(UnkObject* self) {
 
 // @f4 0x140c87d40
 namespace ns_SummonPlacementEffect_QObject {
-struct Object {
+struct SummonPlacementEffect {
     uint8_t pad0[0x80];
-    void* field;
+    void* spArtObject3D;
 };
 
-void* SummonPlacementEffect_QObject(Object* obj)
+void* SummonPlacementEffect_QObject(SummonPlacementEffect* obj)
 {
-    return obj->field;
+    return obj->spArtObject3D;
 }
 }   // namespace ns_SummonPlacementEffect_QObject
 
@@ -2639,22 +2639,22 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct SummonCreatureEffect {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t HitEffectController_pEffect;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t PersistentSound;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spSourceNode;  // 40
+    uint64_t pSpell;  // 48
+    uint64_t pEffect;  // 50
+    uint64_t pTarget;  // 58
+    uint64_t pSource;  // 60
+    uint64_t pHitEffects;  // 68
+    uint64_t pDisplacementSpell;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
@@ -2662,14 +2662,14 @@ struct Object {
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint32_t handle;  // B0
+    uint32_t hSummonedCreature;  // B0
 
     Handle SummonCreatureEffect_QSummonedCreature();
 };
 
-Handle Object::SummonCreatureEffect_QSummonedCreature()
+Handle SummonCreatureEffect::SummonCreatureEffect_QSummonedCreature()
 {
-    return Handle(handle);
+    return Handle(hSummonedCreature);
 }
 }   // namespace ns_SummonCreatureEffect_QSummonedCreature
 
@@ -2678,7 +2678,7 @@ namespace ns_NiPointer_SummonPlacementEffect_Release {
 // NiPointer_SummonPlacementEffect_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class SummonPlacementEffect {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -2689,10 +2689,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_SummonPlacementEffect_Release(Inner* a_object);
+    void NiPointer_SummonPlacementEffect_Release(SummonPlacementEffect* a_object);
 };
 
-void Object::NiPointer_SummonPlacementEffect_Release(Inner* a_object)
+void Object::NiPointer_SummonPlacementEffect_Release(SummonPlacementEffect* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();

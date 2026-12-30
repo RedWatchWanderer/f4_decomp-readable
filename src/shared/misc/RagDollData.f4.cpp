@@ -94,9 +94,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -125,14 +125,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_InitRagdollFunctor_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_InitRagdollFunctor_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor
@@ -149,9 +149,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -180,14 +180,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = AnimationSystemUtils_SyncFromTargetFunctor_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = AnimationSystemUtils_SyncFromTargetFunctor_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor

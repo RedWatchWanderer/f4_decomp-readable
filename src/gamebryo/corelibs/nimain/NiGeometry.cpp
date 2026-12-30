@@ -162,20 +162,20 @@ void NiGeometry_LoadBinary(uint8_t* self, uint8_t* kStream)
 
 // @f4 0x141bc6b80
 namespace ns_NiGeometry_LinkObject {
-struct Object;
+struct NiGeometry;
 struct Object2;
-struct Object3;
-struct Object4;
+struct NiGeometryData;
+struct NiSkinInstance;
 struct Object5;
 struct Object6;
 
-struct Object
+struct NiGeometry
 {
     Object6* m0; // +0x0
     uint8_t pad8[0x120];
     Object5* m128; // +0x128
-    Object3* m130; // +0x130
-    Object4* m138; // +0x138
+    NiGeometryData* m_spModelData; // +0x130
+    NiSkinInstance* m_spSkinInstance; // +0x138
 };
 
 struct Object2
@@ -184,18 +184,18 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct NiGeometryData
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object4
+struct NiSkinInstance
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object5
@@ -215,23 +215,23 @@ struct Object6
 void* NiAVObject_LinkObject(void*, void*);
 Object2* NiStream_GetObjectFromLinkID(void*);
 
-void NiGeometry_LinkObject(Object* apArg1, void* apArg2)
+void NiGeometry_LinkObject(NiGeometry* apArg1, void* apArg2)
 {
     NiAVObject_LinkObject(apArg1, apArg2);
     Object2* result2 = NiStream_GetObjectFromLinkID(apArg2);
-    if ((void*)apArg1->m130 != (void*)result2)
+    if ((void*)apArg1->m_spModelData != (void*)result2)
     {
-        Object3* value4 = apArg1->m130;
+        NiGeometryData* value4 = apArg1->m_spModelData;
         if (result2 != 0)
         {
-            void* value3 = apArg1->m130;
+            void* value3 = apArg1->m_spModelData;
             _InterlockedIncrement((long*)&result2->m8);
-            value4 = (Object3*)value3;
+            value4 = (NiGeometryData*)value3;
         }
-        apArg1->m130 = (Object3*)result2;
+        apArg1->m_spModelData = (NiGeometryData*)result2;
         if (value4 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value4->m8);
+            long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
             if (count0 == 0)
             {
                 value4->vf1();
@@ -239,19 +239,19 @@ void NiGeometry_LinkObject(Object* apArg1, void* apArg2)
         }
     }
     Object2* result4 = NiStream_GetObjectFromLinkID(apArg2);
-    if ((void*)apArg1->m138 != (void*)result4)
+    if ((void*)apArg1->m_spSkinInstance != (void*)result4)
     {
-        Object4* value8 = apArg1->m138;
+        NiSkinInstance* value8 = apArg1->m_spSkinInstance;
         if (result4 != 0)
         {
-            void* value7 = apArg1->m138;
+            void* value7 = apArg1->m_spSkinInstance;
             _InterlockedIncrement((long*)&result4->m8);
-            value8 = (Object4*)value7;
+            value8 = (NiSkinInstance*)value7;
         }
-        apArg1->m138 = (Object4*)result4;
+        apArg1->m_spSkinInstance = (NiSkinInstance*)result4;
         if (value8 != 0)
         {
-            if (_InterlockedDecrement((long*)&value8->m8) == 0)
+            if (_InterlockedDecrement((long*)&value8->m_uiRefCount) == 0)
             {
                 value8->vf1();
             }
@@ -393,7 +393,7 @@ bool NiGeometry::NiGeometry_RegisterStreamables(NiStream& stream)
 
 // @f4 0x141bc6d10
 namespace ns_NiGeometry_SaveBinary {
-struct BinaryOutput {
+struct NiBinaryStream {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -401,10 +401,10 @@ struct BinaryOutput {
     virtual void Slot4();
     virtual void Slot5();
     virtual size_t DoWrite(const void* data, size_t size) = 0;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     void Write(const void* data, size_t size) {
-        position += DoWrite(data, size);
+        m_uiAbsoluteCurrentPos += DoWrite(data, size);
     }
 };
 
@@ -425,7 +425,7 @@ public:
     virtual void SaveLinkID(const NiObject* pkObject);   // slot 11
 
     uint8_t unknown08[0x3a0 - 8];
-    BinaryOutput* output;
+    NiBinaryStream* output;
 };
 
 class NiAVObject {
@@ -617,10 +617,10 @@ struct RefCounted_141bc6e80 {
     volatile long refCount;
 };
 
-struct Cls_141bc6e80 {
+struct NiGeometry {
     uint8_t unk00[0x130];
-    void* unk130;
-    void* unk138;
+    void* m_spModelData;
+    void* m_spSkinInstance;
 };
 
 static inline void DecRef_141bc6e80(void* ptr)
@@ -635,16 +635,16 @@ static inline void DecRef_141bc6e80(void* ptr)
     }
 }
 
-extern "C" void NiGeometry_dtor(Cls_141bc6e80* self)
+extern "C" void NiGeometry_dtor(NiGeometry* self)
 {
     *reinterpret_cast<void**>(self) = &NiGeometry_vftable;
-    void** slot = &self->unk130;
+    void** slot = &self->m_spModelData;
     void* p = *slot;
     if (p != nullptr) {
         *slot = nullptr;
         DecRef_141bc6e80(p);
     }
-    DecRef_141bc6e80(self->unk138);
+    DecRef_141bc6e80(self->m_spSkinInstance);
     DecRef_141bc6e80(*slot);
     int i = 1;
     do {
@@ -754,14 +754,14 @@ unsigned char NiGeometry_UpdateRigidDownwardPass(NiGeometry* geometry, NiStream*
 
 // @f4 0x141bc6ff0
 namespace ns_NiGeometry_UpdatePropertyControllers {
-struct Object;
+struct NiGeometry;
 class Type1_128;
 class Type2_120;
 
-struct Object
+struct NiGeometry
 {
 	char pad00[0x108];
-	unsigned __int64 u108;
+	unsigned __int64 m_uFlags;
 	char pad110[0x10];
 	Type2_120* p120;
 	Type1_128* p128;
@@ -867,9 +867,9 @@ public:
 	unsigned __int64 u18;
 };
 
-void NiGeometry_UpdatePropertyControllers(Object* apThis, unsigned __int64 auiArg1)
+void NiGeometry_UpdatePropertyControllers(NiGeometry* apThis, unsigned __int64 auiArg1)
 {
-	if (((unsigned char)(apThis->u108 >> 0x2e) & 1))
+	if (((unsigned char)(apThis->m_uFlags >> 0x2e) & 1))
 	{
 	Type1_128* p1282 = apThis->p128;
 	if (p1282)
@@ -913,9 +913,9 @@ struct GeometryUpdateData {
 };
 
 // src: reasoned. The object at +0x100 that is told about the new data; vtable slot 41 takes an update record.
-class GeometryDataListener {
+class NiCollisionObject {
 public:
-    virtual ~GeometryDataListener();
+    virtual ~NiCollisionObject();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -970,13 +970,13 @@ public:
 
 // src: RTTI (.?AVNiGeometry@@) seen through the members this function sets; a separate stand-in name because another
 // function of this file declares NiGeometry for its comparison.
-struct NiGeometryModelView {
+struct NiGeometry {
     void* unk000;
     void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -1003,34 +1003,34 @@ struct NiGeometryModelView {
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    GeometryDataListener* listener;  // 100
-    void* unk108;
-    void* unk110;
+    NiCollisionObject* m_spCollisionObject;  // 100
+    void* m_uFlags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
     void* unk128;
-    NiGeometryData* modelData;       // 130
+    NiGeometryData* m_spModelData;       // 130
 };
 
 // src: modding community (NiGeometry::SetModelData, slot 60) and RTTI. Takes the new model data: refreshes the
 // listener first, then holds a reference on the data and drops the old one.
-void SetModelData(NiGeometryModelView* geometry, NiGeometryData* data)
+void SetModelData(NiGeometry* geometry, NiGeometryData* data)
 {
     if (!data) {
         return;
     }
-    if (geometry->listener) {
+    if (geometry->m_spCollisionObject) {
         GeometryUpdateData update;
         update.time = 0.0f;
         update.culler = 0;
         update.flags = 0;
         update.unk18 = 0;
-        geometry->listener->Update(update);
+        geometry->m_spCollisionObject->Update(update);
     }
-    NiGeometryData* old = geometry->modelData;
+    NiGeometryData* old = geometry->m_spModelData;
     if (old != data) {
         _InterlockedIncrement(&data->refCount);
-        geometry->modelData = data;
+        geometry->m_spModelData = data;
         if (old && _InterlockedDecrement(&old->refCount) == 0) {
             old->DeleteThis();
         }
@@ -1178,7 +1178,7 @@ void NiGeometry::ApplyTransform(const NiMatrix3& rotation, const NiPoint3& trans
 
 // @f4 0x141bc77f0
 namespace ns_NiGeometry_CalculateNormals {
-struct Base {
+struct NiGeometryData {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -1225,12 +1225,12 @@ struct Base {
     virtual void a43();
     virtual void target();
 };
-struct Obj {
+struct NiGeometry {
     char m_pad[0x130];
-    Base* m_obj;
+    NiGeometryData* m_spModelData;
 };
 
-void NiGeometry_CalculateNormals(Obj* self) { self->m_obj->target(); }
+void NiGeometry_CalculateNormals(NiGeometry* self) { self->m_spModelData->target(); }
 }   // namespace ns_NiGeometry_CalculateNormals
 
 // @f4 0x141bc7810
@@ -1286,26 +1286,26 @@ public:
     virtual bool unknown168();
 };
 
-struct Entry : EntryBase
+struct NiTimeController : EntryBase
 {
     uint8_t unknown008[0x38];
-    Entry* next;
+    NiTimeController* m_spNext;
 };
 
-struct Object
+struct NiGeometry
 {
     uint8_t unknown000[0x18];
-    Entry* entry;
+    NiTimeController* m_spControllers;
     uint8_t unknown020[0x110];
-    void* target;
+    void* m_spModelData;
 };
 
 void NiGeometryData_SetConsistency(void* target, int value);
 
-void NiGeometry_CalculateConsistency(Object* object)
+void NiGeometry_CalculateConsistency(NiGeometry* object)
 {
     int value = 0x4000;
-    Entry* current = object->entry;
+    NiTimeController* current = object->m_spControllers;
     while (current)
     {
         if (current->unknown168())
@@ -1313,9 +1313,9 @@ void NiGeometry_CalculateConsistency(Object* object)
             value = 0;
             break;
         }
-        current = current->next;
+        current = current->m_spNext;
     }
-    NiGeometryData_SetConsistency(object->target, value);
+    NiGeometryData_SetConsistency(object->m_spModelData, value);
 }
 }   // namespace ns_NiGeometry_CalculateConsistency
 
@@ -1478,26 +1478,26 @@ struct GeometryProperty {
     void* reference;
 };
 
-struct Geometry {
+struct NiGeometry {
     char base[0x108];
-    uint64_t flags;
+    uint64_t m_uFlags;
     char reserved[0x10];
     GeometryProperty* primaryProperty;
     GeometryProperty* secondaryProperty;
 };
 
 struct BinaryStream;
-extern void NiObjectNET_PostLinkObject(Geometry*, BinaryStream*);
+extern void NiObjectNET_PostLinkObject(NiGeometry*, BinaryStream*);
 
-void NiGeometry_PostLinkObject(Geometry* geometry, BinaryStream* stream)
+void NiGeometry_PostLinkObject(NiGeometry* geometry, BinaryStream* stream)
 {
     NiObjectNET_PostLinkObject(geometry, stream);
 
     const uint64_t propertyFlag = UINT64_C(1) << 46;
     if (geometry->secondaryProperty && geometry->secondaryProperty->reference)
-        geometry->flags |= propertyFlag;
+        geometry->m_uFlags |= propertyFlag;
     if (geometry->primaryProperty && geometry->primaryProperty->reference)
-        geometry->flags |= propertyFlag;
+        geometry->m_uFlags |= propertyFlag;
 }
 }   // namespace ns_NiGeometry_PostLinkObject
 
@@ -1731,15 +1731,15 @@ void BSTScatterTableBase_KillTable_NiGeometry(uint8_t* self, void (*fn)(void*, v
 
 // @f4 0x141bc8a60
 namespace ns_BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor {
-struct Value {
-    uint32_t first;
-    uint32_t second;
-    uint32_t third;
+struct VertexDist {
+    uint32_t iVertexDest;
+    uint32_t iVertexDest2;
+    uint32_t fDistance;
 };
 
 struct Entry {
     uint32_t key;
-    Value value;
+    VertexDist value;
     Entry* next;
 };
 
@@ -1754,7 +1754,7 @@ struct Table {
 Entry* BSTScatterTableKernel_GetNewEntry_NiGeometry(Table* table, Entry* entries);
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, int flags);
 
-inline void Fill(Entry* entry, Entry* next, const uint32_t* key, const Value* value)
+inline void Fill(Entry* entry, Entry* next, const uint32_t* key, const VertexDist* value)
 {
     entry->key = *key;
     entry->value = *value;
@@ -1774,7 +1774,7 @@ inline Entry* Find(Table* table, Entry* start, const uint32_t* key)
 }
 
 // Inserts or updates an entry in a chained scatter table.
-bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(Table* table, Entry* entries, uint32_t hash, const uint32_t* key, const Value* value)
+bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(Table* table, Entry* entries, uint32_t hash, const uint32_t* key, const VertexDist* value)
 {
     bool inserted = false;
     if (entries) {
@@ -2088,7 +2088,7 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_NiGeometry(Entry* entries, uint
 
 // @f4 0x141bc9400
 namespace ns_BSTScatterTableBase_GetAtImpl_NiGeometry {
-struct Value
+struct VertexDist
 {
     uint32_t a, b, c;
 };
@@ -2096,7 +2096,7 @@ struct Value
 struct Entry
 {
     uint32_t key;               // 0x00
-    Value value;      // 0x04
+    VertexDist value;      // 0x04
     Entry* next;      // 0x10
 };
 
@@ -2134,7 +2134,7 @@ static inline Entry* Find(Table* table, Entry* entries, uint32_t hash, const uin
     return result;
 }
 
-bool BSTScatterTableBase_GetAtImpl_NiGeometry(Table* table, const uint32_t* key, Value* out)
+bool BSTScatterTableBase_GetAtImpl_NiGeometry(Table* table, const uint32_t* key, VertexDist* out)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *key, 0);
@@ -2207,27 +2207,27 @@ uintptr_t NiGeometry_GetSkinInstance(const void* record)
 
 // @f4 0x141bc9580
 namespace ns_NiGeometry_GetVertexCount {
-struct Inner {
+struct NiGeometryData {
     char unk00[0x10];
-    unsigned short value;  // 10
+    unsigned short m_usVertices;  // 10
 };
 
-struct Object {
+struct NiGeometry {
     char unk000[0x130];
-    Inner* inner;  // 130
+    NiGeometryData* m_spModelData;  // 130
 };
 
 // src: reasoned; the inner 16-bit value. Name unknown.
-unsigned short NiGeometry_GetVertexCount(const Object* object)
+unsigned short NiGeometry_GetVertexCount(const NiGeometry* object)
 {
-    return object->inner->value;
+    return object->m_spModelData->m_usVertices;
 }
 }   // namespace ns_NiGeometry_GetVertexCount
 
 // @f4 0x141bc9590
 namespace ns_NiGeometry_GetVertices {
 
-struct Inner {
+struct NiGeometryData {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -2237,13 +2237,13 @@ struct Inner {
     Part part;  // 30
 };
 
-struct Object {
+struct NiGeometry {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -2270,18 +2270,18 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject;  // 100
+    uint64_t m_uFlags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
-    Inner* inner;  // 130
+    NiGeometryData* inner;  // 130
 
     Part* NiGeometry_GetVertices();
 };
 
-Part* Object::NiGeometry_GetVertices()
+Part* NiGeometry::NiGeometry_GetVertices()
 {
     return &inner->part;
 }
@@ -2289,7 +2289,7 @@ Part* Object::NiGeometry_GetVertices()
 
 // @f4 0x141bc95a0
 namespace ns_NiGeometryData_GetVertices {
-struct UnkObject {
+struct NiGeometryData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -2299,7 +2299,7 @@ struct UnkObject {
     uint8_t unk30;
 };
 
-void* NiGeometryData_GetVertices(UnkObject* self) {
+void* NiGeometryData_GetVertices(NiGeometryData* self) {
     return &self->unk30;
 }
 }   // namespace ns_NiGeometryData_GetVertices
@@ -2399,12 +2399,12 @@ void* BSTScatterTableEntry_QKey_NiGeometry(void* value)
 
 // @f4 0x141bc9660
 namespace ns_NiGeometry_QNiShadeProperty {
-struct Obj {
+struct NiGeometry {
     char m_pad_0x0[0x128];
     void* m_value;
 };
 
-void* NiGeometry_QNiShadeProperty(Obj* self) { return self->m_value; }
+void* NiGeometry_QNiShadeProperty(NiGeometry* self) { return self->m_value; }
 }   // namespace ns_NiGeometry_QNiShadeProperty
 
 // @f4 0x141bc9670

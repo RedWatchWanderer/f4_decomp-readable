@@ -698,16 +698,16 @@ void BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_dtor(RegisteredObje
 // @f4 0x140ba2400
 namespace ns_nsPlayBinkMenu_InitDataMessage_dtor {
 
-struct MessageHolder {
+struct InitDataMessage {
     IUIMessageData header;
     unsigned char payload[0x8];
 };
 
 void BSFixedString_dtor(void* p);
-void* UIMessage_dtor(MessageHolder* p);
+void* UIMessage_dtor(InitDataMessage* p);
 
 // Installs the message-data interface on a holder whose payload has just been constructed.
-void* nsPlayBinkMenu_InitDataMessage_dtor(MessageHolder* self)
+void* nsPlayBinkMenu_InitDataMessage_dtor(InitDataMessage* self)
 {
     __assume(self != 0);
     BSFixedString_dtor(&self->payload);

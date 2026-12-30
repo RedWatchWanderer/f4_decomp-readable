@@ -84,16 +84,16 @@ void* Obj::hkArrayBase_hknpVehicleInstance_WheelInfo_ctor()
 
 // @f4 0x141e09920
 namespace ns_hknpAction_ctor {
-struct Object;
+struct hknpAction;
 
-struct Object
+struct hknpAction
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpAction_vftable[];
 
-Object* hknpAction_ctor(Object* apArg1)
+hknpAction* hknpAction_ctor(hknpAction* apArg1)
 {
     apArg1->m0 = hknpAction_vftable;
     return apArg1;
@@ -102,16 +102,16 @@ Object* hknpAction_ctor(Object* apArg1)
 
 // @f4 0x141e09930
 namespace ns_hknpUnaryAction_ctor {
-struct Object;
+struct hknpUnaryAction;
 
-struct Object
+struct hknpUnaryAction
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpUnaryAction_vftable[];
 
-Object* hknpUnaryAction_ctor(Object* apArg1)
+hknpUnaryAction* hknpUnaryAction_ctor(hknpUnaryAction* apArg1)
 {
     apArg1->m0 = hknpUnaryAction_vftable;
     return apArg1;
@@ -120,20 +120,20 @@ Object* hknpUnaryAction_ctor(Object* apArg1)
 
 // @f4 0x141e09940
 namespace ns_hknpVehicleInstance_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpVehicleInstance;
 
-struct Object
+struct hknpVehicleInstance
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* m_world; // +0x20
 };
 
 extern unsigned char hknpVehicleInstance_vftable[];
 
-Object* hknpVehicleInstance_ctor(Object* apArg1)
+hknpVehicleInstance* hknpVehicleInstance_ctor(hknpVehicleInstance* apArg1)
 {
-    apArg1->m20 = 0;
+    apArg1->m_world = 0;
     apArg1->m0 = hknpVehicleInstance_vftable;
     return apArg1;
 }

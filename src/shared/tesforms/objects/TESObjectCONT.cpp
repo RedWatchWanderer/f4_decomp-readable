@@ -256,21 +256,21 @@ struct ContextSave
     uint32_t old;
 };
 
-struct ScrapBuffer
+struct AutoScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
-struct ContainerObjectData
+struct CONTAINER_OBJECT_FILE
 {
     uint64_t value;
 };
 
-struct ContainerItemEntry
+struct ContainerObject
 {
     uint64_t unk00;
-    uint64_t unk08;
-    void*    extraData;          // +0x10
+    uint64_t pObj;
+    void*    pItemExtra;          // +0x10
 };
 
 class ContFormPart
@@ -301,11 +301,11 @@ public:
     uint64_t unk08[15];
 };
 
-class ContFullName
+class TESFullName
 {
 public:
     virtual void Unk00();
-    uint64_t name;
+    uint64_t strFullName;
 };
 
 class ContModel
@@ -319,7 +319,7 @@ public:
     uint64_t unk40[2];
 };
 
-class ContDestructible
+class BGSDestructibleObjectForm
 {
 public:
     virtual void Unk00();
@@ -335,15 +335,15 @@ public:
     uint64_t pickupSound;        // +0x28
 };
 
-class ContPropertySheet
+class BGSPropertySheet
 {
 public:
     virtual void Unk00();
     uint64_t unk08[2];
 };
 
-class TESObjectCONT : public ContFormPart, public ContFullName, public ContModel, public ContDestructible,
-                     public ContKeywords, public ContPropertySheet
+class TESObjectCONT : public ContFormPart, public TESFullName, public ContModel, public BGSDestructibleObjectForm,
+                     public ContKeywords, public BGSPropertySheet
 {
 public:
     bool Load(TESFile* file);
@@ -362,20 +362,20 @@ uint8_t TESFile_GetTESForm(TESFile* file);
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
 bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
-void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
-void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
-void    BGSDestructibleObjectForm_LoadChunk(ContDestructible* destructible, TESFile* file);
-void    TESFullName_LoadFullNameChunk(ContFullName* fullName, TESFile* file);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
+void    BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm* destructible, TESFile* file);
+void    TESFullName_LoadFullNameChunk(TESFullName* fullName, TESFile* file);
 void    TESModel_LoadModelChunk(ContModel* model, TESFile* file);
-void    BGSPropertySheet_Load(ContPropertySheet* sheet, TESFile* file);
+void    BGSPropertySheet_Load(BGSPropertySheet* sheet, TESFile* file);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    TESFile_GetChunkFormID_BGSListForm(TESFile* file, uint64_t* field);
 void    TESContainer_AllocateNewContainerArray(void* items, uint32_t count);
-ContainerItemEntry* TESContainer_AddObject_CONTAINER_OBJECT_FILE(void* items, ContainerObjectData* entry);
+ContainerObject* TESContainer_AddObject_CONTAINER_OBJECT_FILE(void* items, CONTAINER_OBJECT_FILE* entry);
 void*   ContainerItemExtra_ctor(void* mem);
 void    ContainerItemExtra_Load(void* extra, TESFile* file);
 void*   AllocateDefaultAlignedBytes(uint64_t size);
-extern ContainerItemEntry* plastloaded_TESObjectCONT;
+extern ContainerObject* plastloaded_TESObjectCONT;
 
 bool TESObjectCONT::Load(TESFile* file)
 {
@@ -389,7 +389,7 @@ bool TESObjectCONT::Load(TESFile* file)
         case 'CMAD':
         case 'DTSD':
         case 'TSED':
-            BGSDestructibleObjectForm_LoadChunk(static_cast<ContDestructible*>(this), file);
+            BGSDestructibleObjectForm_LoadChunk(static_cast<BGSDestructibleObjectForm*>(this), file);
             break;
         case 'CDOM':
             {
@@ -426,7 +426,7 @@ bool TESObjectCONT::Load(TESFile* file)
                     break;
                 case 'OTNC':
                     {
-                        ContainerObjectData entry = ContainerObjectData();
+                        CONTAINER_OBJECT_FILE entry = CONTAINER_OBJECT_FILE();
                         TESFile_GetChunkData_uint(file, &entry, 8);
                         plastloaded_TESObjectCONT = TESContainer_AddObject_CONTAINER_OBJECT_FILE(TESForm_GetFormComponent_2('TNCC'), &entry);
                     }
@@ -435,7 +435,7 @@ bool TESObjectCONT::Load(TESFile* file)
                     if (plastloaded_TESObjectCONT) {
                         void* mem = AllocateDefaultAlignedBytes(0x18);
                         void* extra = mem ? ContainerItemExtra_ctor(mem) : 0;
-                        plastloaded_TESObjectCONT->extraData = extra;
+                        plastloaded_TESObjectCONT->pItemExtra = extra;
                         ContainerItemExtra_Load(extra, file);
                         plastloaded_TESObjectCONT = 0;
                     }
@@ -447,9 +447,9 @@ bool TESObjectCONT::Load(TESFile* file)
         case 'DIDE':
             {
                 ContextSave context(0x62);
-                ScrapBuffer buffer;
+                AutoScrapBuffer buffer;
                 MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-                char* text = buffer.data;
+                char* text = buffer.pPtr;
                 TESFile_GetChunkData_uint(file, text, file->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -469,7 +469,7 @@ bool TESObjectCONT::Load(TESFile* file)
             }
             break;
         case 'LLUF':
-            TESFullName_LoadFullNameChunk(static_cast<ContFullName*>(this), file);
+            TESFullName_LoadFullNameChunk(static_cast<TESFullName*>(this), file);
             break;
         case 'MANO':
             TESFile_GetChunkFormID_BGSListForm(file, &pContainsOnlyList);
@@ -523,7 +523,7 @@ bool TESObjectCONT::Load(TESFile* file)
             }
             break;
         case 'SPRP':
-            BGSPropertySheet_Load(static_cast<ContPropertySheet*>(this), file);
+            BGSPropertySheet_Load(static_cast<BGSPropertySheet*>(this), file);
             break;
         case 'ZISK':
             BGSKeywordForm_Load(file);
@@ -699,14 +699,14 @@ public:
   char record[20];
   unsigned formID;
 };
-class Key : public TESForm {
+class TESKey : public TESForm {
 public:
   char properties[88];
   BGSLocalizedString fullName;
 };
 struct REFR_LOCK {
   unsigned char cBaseLevel;
-  Key *pKey;
+  TESKey *pKey;
   unsigned char cFlags;
   bool IsLocked() const { return (cFlags & 1) != 0; }
 };
@@ -1504,12 +1504,12 @@ unsigned int ContainerFormFactory::ConcreteObjectFormFactory_TESObjectCONT_31_3_
 
 // @f4 0x14033abf0
 namespace ns_TESObjectCONT_GetOpenSound {
-struct Obj {
+struct TESObjectCONT {
     char m_pad_0x0[0x150];
-    void* m_value;
+    void* pOpenSound;
 };
 
-void* TESObjectCONT_GetOpenSound(Obj* self) { return self->m_value; }
+void* TESObjectCONT_GetOpenSound(TESObjectCONT* self) { return self->pOpenSound; }
 }   // namespace ns_TESObjectCONT_GetOpenSound
 
 // @f4 0x14033ac00
@@ -1529,12 +1529,12 @@ uint32_t TESObjectCONT_QShowOwner_Object::TESObjectCONT_QShowOwner() const
 
 // @f4 0x14033ac10
 namespace ns_TESObjectCONT_SetCloseSound {
-struct Obj {
+struct TESObjectCONT {
     char m_pad_0x0[0x158];
-    void* m_value;
+    void* pCloseSound;
 };
 
-void TESObjectCONT_SetCloseSound(Obj* self, void* v) { self->m_value = v; }
+void TESObjectCONT_SetCloseSound(TESObjectCONT* self, void* v) { self->pCloseSound = v; }
 }   // namespace ns_TESObjectCONT_SetCloseSound
 
 // @f4 0x14033ac20
@@ -1556,12 +1556,12 @@ void BGSTalkingActivator::TESObjectCONT_SetOpenSound(BGSVoiceType* voiceType)
 
 // @f4 0x14033ac30
 namespace ns_TESObjectCONT_SetTakeAllSound {
-struct Obj {
+struct TESObjectCONT {
     char m_pad_0x0[0x160];
-    void* m_value;
+    void* pTakeAllSound;
 };
 
-void TESObjectCONT_SetTakeAllSound(Obj* self, void* v) { self->m_value = v; }
+void TESObjectCONT_SetTakeAllSound(TESObjectCONT* self, void* v) { self->pTakeAllSound = v; }
 }   // namespace ns_TESObjectCONT_SetTakeAllSound
 
 // @f4 0x1429c5a30

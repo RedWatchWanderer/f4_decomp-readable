@@ -83,7 +83,7 @@ struct hknpMotionPropertiesLibrary {
     const void* m_motionProperties;
 };
 
-struct hknpModifierFilter {
+struct hknpConstraintSolver {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -96,7 +96,7 @@ struct hknpModifierFilter {
 
 struct hknpModifierManager {
     char m_pad[0x568];
-    hknpModifierFilter* m_filter;
+    hknpConstraintSolver* m_filter;
 };
 
 struct hknpReadScope {

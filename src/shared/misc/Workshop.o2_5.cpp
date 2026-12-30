@@ -443,7 +443,7 @@ public:
     uint32_t bits;
 };
 
-class LocalTESObjectREFR;
+class TESObjectREFR;
 
 template <class T, class U>
 class LocalBSPointerHandle {
@@ -454,7 +454,7 @@ public:
     uint32_t salt;
 };
 
-typedef LocalBSPointerHandle<LocalTESObjectREFR, LocalBSUntypedPointerHandle<21, 5> > LocalReferenceHandle;
+typedef LocalBSPointerHandle<TESObjectREFR, LocalBSUntypedPointerHandle<21, 5> > LocalReferenceHandle;
 
 template <class T, class U>
 class LocalBSTArray {
@@ -465,7 +465,7 @@ public:
 template <class T, class U>
 unsigned int AddUnique(LocalBSTArray<T, U>& aArray, const T& aValue);
 
-class LocalTESObjectREFR {
+class TESObjectREFR {
 public:
     virtual void vf0() = 0;
     virtual void vf1() = 0;
@@ -496,11 +496,11 @@ extern int Workshop_RecalculateResourcesA_iSize;
 extern float Workshop_RecalculateResourcesTimer;
 
 // src: PC_PDB_2019 0x140210480
-extern "C" int Workshop_lambda_9dd53f43_operator_call(LocalTESObjectREFR** aRef, LocalPowerGrid* aGrid);
+extern "C" int Workshop_lambda_9dd53f43_operator_call(TESObjectREFR** aRef, LocalPowerGrid* aGrid);
 
 namespace TerminalUtils {
 // src: PC_PDB_2019 0x140204610
-void EstablishTerminalLinks(LocalTESObjectREFR& aRef);
+void EstablishTerminalLinks(TESObjectREFR& aRef);
 }
 
 namespace Workshop {
@@ -512,12 +512,12 @@ public:
 };
 
 // src: public symbol, PC_PDB_2019 0x1401f44d0
-void Workshop_HandleReferenceEvent(LocalTESObjectREFR& arWorkshop, LocalTESObjectREFR& arReference, bool aDeactivated);
+void Workshop_HandleReferenceEvent(TESObjectREFR& arWorkshop, TESObjectREFR& arReference, bool aDeactivated);
 
 }
 
 // src: public symbol, PC_PDB_2019 0x1401f44d0
-void Workshop::Workshop_HandleReferenceEvent(LocalTESObjectREFR& arWorkshop, LocalTESObjectREFR& arReference, bool aDeactivated)
+void Workshop::Workshop_HandleReferenceEvent(TESObjectREFR& arWorkshop, TESObjectREFR& arReference, bool aDeactivated)
 {
     LocalExtraDataList* extras = arWorkshop.spExtraList;
     LocalReadGuard guard = { &extras->lock };
@@ -527,7 +527,7 @@ void Workshop::Workshop_HandleReferenceEvent(LocalTESObjectREFR& arWorkshop, Loc
         guard.pLock->UnlockRead();
 
     if (extra && !((static_cast<unsigned char>(pSaveLoadGame->flags >> 1)) & 1)) {
-        LocalTESObjectREFR* ref = &arReference;
+        TESObjectREFR* ref = &arReference;
         LocalGridIter it = extra->begin();
         LocalGridIter end = extra->end();
         for (; it != end; ++it) {
@@ -728,24 +728,24 @@ namespace ns_Workshop_HasRecipe {
 extern "C" void* TESObjectREFR_GetOriginalObjectReference(void* self);
 
 // The resolved object's flag byte.  src: reasoned name
-struct Resolved {
+struct TESBoundObject {
     uint8_t m_pad00[0x18];
     uint8_t m_ucFlags18;   // +0x18
 };
 
 // The owner object.  src: reasoned name
-struct Owner {
+struct TESObjectREFR {
     uint8_t m_pad00[0x1a];
-    uint8_t m_ucKind1a;   // +0x1a
+    uint8_t cFormType;   // +0x1a
     uint8_t m_pad1b[0xc5];
-    Resolved* m_pFieldE0;   // +0xe0
+    TESBoundObject* data_pObjectReference;   // +0xe0
 };
 
 // Returns the low flag bit of the resolved object.  src: reasoned name
-uint8_t Workshop_HasRecipe(Owner* self)
+uint8_t Workshop_HasRecipe(TESObjectREFR* self)
 {
-    Owner* pKind = (self->m_ucKind1a == 0x41) ? self : 0;
-    Resolved* pResolved = pKind ? (Resolved*)TESObjectREFR_GetOriginalObjectReference(self) : self->m_pFieldE0;
+    TESObjectREFR* pKind = (self->cFormType == 0x41) ? self : 0;
+    TESBoundObject* pResolved = pKind ? (TESBoundObject*)TESObjectREFR_GetOriginalObjectReference(self) : self->data_pObjectReference;
 
     bool bInverse = !(bool)(pResolved->m_ucFlags18 & 1);
     return (uint8_t)!bInverse;
@@ -799,24 +799,24 @@ namespace Workshop {
 // @f4 0x1401f49d0
 namespace ns_Workshop_WorkshopCanSelectRef {
 // Base form fields used here.
-struct BaseForm
+struct TESBoundObject
 {
     void* vtable;
-    void* sourceFiles;
-    uint32_t formFlags;
+    void* SourceFiles;
+    uint32_t iFormFlags;
     uint32_t formID;
 };
 
-struct ObjectReference
+struct TESObjectREFR
 {
     void* vtable;
-    void* sourceFiles;
-    uint32_t formFlags;
+    void* SourceFiles;
+    uint32_t iFormFlags;
     uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     uint8_t reserved1b[0xc5];
-    BaseForm* baseForm;
+    TESBoundObject* data_pObjectReference;
 };
 
 // One slot of the form-ID set; an unused slot has no next pointer.
@@ -830,21 +830,21 @@ extern uint32_t Workshop_ScrappableItemsMap_uiSize;     // capacity of the exclu
 extern FormIDEntry* Workshop_ScrappableItemsMap_pTerminator; // end-of-chain sentinel of the set
 extern FormIDEntry* Workshop_ScrappableItemsMap_pTable; // slots of the set
 
-BaseForm* TESObjectREFR_GetOriginalObjectReference(ObjectReference* reference);
+TESBoundObject* TESObjectREFR_GetOriginalObjectReference(TESObjectREFR* reference);
 void BSCRC32_GenerateCRC_2(uint32_t* checksum, uint32_t key, uint32_t seed);
 
 // Returns false when the reference's base form is in the excluded form-ID set.
-bool Workshop_WorkshopCanSelectRef(ObjectReference* reference)
+bool Workshop_WorkshopCanSelectRef(TESObjectREFR* reference)
 {
-    ObjectReference* actor = reference->formType == 0x41 ? reference : 0;
-    BaseForm* base;
+    TESObjectREFR* actor = reference->cFormType == 0x41 ? reference : 0;
+    TESBoundObject* base;
     if (actor)
     {
         base = TESObjectREFR_GetOriginalObjectReference(reference);
     }
     else
     {
-        base = reference->baseForm;
+        base = reference->data_pObjectReference;
     }
     uint32_t formID = base->formID;
     uint32_t hash;
@@ -1198,30 +1198,30 @@ bool Workshop_CanSelectPlacementRef()
 // @f4 0x1401fa080
 namespace ns_hknpClosestPointFuncs_compoundVsShape_Workshop {
 // stand-in: hkVector4 (Havok SIMD vector)
-struct hkVector4 {
-    hkVector4() {}
-    hkVector4(const hkVector4& v) { m_quad = v.m_quad; }
-    void operator=(const hkVector4& v) { m_quad = v.m_quad; }
+struct hkVector4f {
+    hkVector4f() {}
+    hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
+    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
     __m128 m_quad;
 };
 
 // stand-in: hkTransform (rotation columns, then the translation)
-struct hkTransform {
+struct hkTransformf {
     // sets this to the transform from the query space into the instance space (not bound yet)
-    void hkTransformf_setMul(const hkTransform& a, const hkTransform& b);
+    void hkTransformf_setMul(const hkTransformf& a, const hkTransformf& b);
 
-    hkVector4 m_col[4];
+    hkVector4f m_col[4];
 };
 
 // aTc = aTb * bTc
-inline void SetMul(hkTransform& out, const hkTransform& aTb, const hkTransform& bTc)
+inline void SetMul(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const __m128 c0 = aTb.m_col[0].m_quad;
     const __m128 c1 = aTb.m_col[1].m_quad;
     const __m128 c2 = aTb.m_col[2].m_quad;
     for (int i = 3; i >= 0; i--) {
-        const hkVector4& b = bTc.m_col[i];
+        const hkVector4f& b = bTc.m_col[i];
         const __m128 b0 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(0, 0, 0, 0));
         const __m128 b1 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(1, 1, 1, 1));
         const __m128 b2 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(2, 2, 2, 2));
@@ -1230,8 +1230,8 @@ inline void SetMul(hkTransform& out, const hkTransform& aTb, const hkTransform& 
     out.m_col[3].m_quad = _mm_add_ps(out.m_col[3].m_quad, aTb.m_col[3].m_quad);
 }
 
-extern const hkVector4 g_vectorfConstants_3_m128_f32_0;   // (1, 1, 1, 1)
-extern const hkVector4 g_vectorfConstants_35_m128_f32_0;   // the scale tolerance
+extern const hkVector4f g_vectorfConstants_3_m128_f32_0;   // (1, 1, 1, 1)
+extern const hkVector4f g_vectorfConstants_35_m128_f32_0;   // the scale tolerance
 extern const uint32_t hknpShapeKeyPath_usedBitsMaskTable[];  // key masks by the number of bits used
 
 // stand-in: hknpShape
@@ -1244,8 +1244,8 @@ struct hknpShape {
 
 // stand-in: hknpShapeInstance (0x80 bytes)
 struct hknpShapeInstance {
-    hkTransform m_transform;            // 00 (w of the first column holds flags)
-    hkVector4 m_scale;                  // 40
+    hkTransformf m_transform;            // 00 (w of the first column holds flags)
+    hkVector4f m_scale;                  // 40
     const hknpShape* m_shape;           // 50
     uint16_t m_shapeTag;                // 58
     uint8_t pad5a[0x60 - 0x5a];
@@ -1314,13 +1314,13 @@ struct hknpShapeQueryInfo {
     hkPadSpu<const hknpShape*> m_rootShape;       // 08
     hkPadSpu<const hknpShape*> m_parentShape;     // 10
     hknpShapeKeyPath m_shapeKeyPath;    // 18
-    hkPadSpu<const hkTransform*> m_shapeToWorld;  // 20
+    hkPadSpu<const hkTransformf*> m_shapeToWorld;  // 20
     hkPadSpu<const void*> m_shapeAabb;            // 28
     hkPadSpu<float> m_shapeConvexRadius;          // 30
     hkPadSpu<int> m_shapeIsScaled;                // 34
     hkPadSpu<int> m_shapeHasFlippedFaces;         // 38
-    hkVector4 m_shapeScale;             // 40
-    hkVector4 m_shapeScaleOffset;       // 50
+    hkVector4f m_shapeScale;             // 40
+    hkVector4f m_shapeScaleOffset;       // 50
 };
 
 
@@ -1350,7 +1350,7 @@ struct hknpCollisionQueryContext;
 struct hknpCollisionQueryDispatcher {
     // runs the query against a shape (not bound yet)
     void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget,
+        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget,
         bool swapped, void* collector);
 };
 
@@ -1361,17 +1361,17 @@ struct hknpCollisionQueryContext {
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
 void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget, bool swapped,
+    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
     void* collector)
 {
     const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
     for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
         const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
 
-        hkTransform queryToInstance;
+        hkTransformf queryToInstance;
         queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
 
-        hkTransform instanceToWorld;
+        hkTransformf instanceToWorld;
         SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
 
         const hknpShape* childShape = instance.m_shape;
@@ -1927,10 +1927,10 @@ extern "C" void* Workshop_BuildableItemsMap_pTable;
 extern "C" uint32_t Workshop_BuildableItemsMap_uiSize;
 extern "C" void* Workshop_BuildableItemsMap_pTerminator;
 
-struct FileData
+struct TESBoundObject
 {
     uint8_t unk00[0x14];
-    uint32_t index;
+    uint32_t iFormID;
 };
 
 struct TableEntry
@@ -1940,32 +1940,32 @@ struct TableEntry
     TableEntry* next;
 };
 
-struct Entity
+struct TESObjectREFR
 {
     void** vtable;
     uint8_t unk08[0x12];
-    uint8_t tag;
+    uint8_t cFormType;
     uint8_t unk1b[0xc5];
-    FileData* unkE0;
+    TESBoundObject* data_pObjectReference;
 };
 
-FileData* TESObjectREFR_GetOriginalObjectReference(Entity* object);
+TESBoundObject* TESObjectREFR_GetOriginalObjectReference(TESObjectREFR* object);
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t index, int zero);
-bool Workshop_ItemHasScrapComponents(Entity* object);
-bool TESContainer_ContainerCanHoldForm(FileData* data);
-void Workshop_AddMovingStackedItem(Entity* object, void* arg, float value);
+bool Workshop_ItemHasScrapComponents(TESObjectREFR* object);
+bool TESContainer_ContainerCanHoldForm(TESBoundObject* data);
+void Workshop_AddMovingStackedItem(TESObjectREFR* object, void* arg, float value);
 
-void Workshop_PrepareToMoveStackedItem(Entity* object, void* arg, float value)
+void Workshop_PrepareToMoveStackedItem(TESObjectREFR* object, void* arg, float value)
 {
     Workshop_StackLocationsValid = 1;
 
-    Entity* found = object->tag == 0x41 ? object : 0;
-    FileData* data;
+    TESObjectREFR* found = object->cFormType == 0x41 ? object : 0;
+    TESBoundObject* data;
     if (found != 0)
         data = TESObjectREFR_GetOriginalObjectReference(object);
     else
-        data = object->unkE0;
-    uint32_t index = data->index;
+        data = object->data_pObjectReference;
+    uint32_t index = data->iFormID;
 
     uint32_t local;
     BSCRC32_GenerateCRC_2(&local, index, 0);
@@ -1991,11 +1991,11 @@ void Workshop_PrepareToMoveStackedItem(Entity* object, void* arg, float value)
     if (Workshop_ItemHasScrapComponents(object))
         goto foundPath;
 
-    bool isNull = ((void* (*)(Entity*))object->vtable[0x5a8 / 8])(object) == 0;
-    if (TESContainer_ContainerCanHoldForm(object->unkE0) && isNull)
+    bool isNull = ((void* (*)(TESObjectREFR*))object->vtable[0x5a8 / 8])(object) == 0;
+    if (TESContainer_ContainerCanHoldForm(object->data_pObjectReference) && isNull)
         goto foundPath;
 
-    ((void (*)(Entity*))object->vtable[0x580 / 8])(object);
+    ((void (*)(TESObjectREFR*))object->vtable[0x580 / 8])(object);
     return;
 
 foundPath:
@@ -2180,11 +2180,11 @@ extern "C" void* TESObjectREFR_GetHandle(void* self, void* out);
 extern "C" void AddUnique_BSPointerHandle_TESObjectREFR(void* a, void* b);
 extern "C" char Workshop_MovingStackedWiresA;
 
-struct Cls {
+struct TESObjectREFR {
     void* vtable;
 };
 
-extern "C" uint32_t Workshop_lambda_1f28c847_helper_func_cdecl(Cls* self)
+extern "C" uint32_t Workshop_lambda_1f28c847_helper_func_cdecl(TESObjectREFR* self)
 {
     void* local;
     void* result = TESObjectREFR_GetHandle(self, &local);
@@ -2200,30 +2200,30 @@ extern "C" uint32_t Workshop_lambda_1f28c847_helper_func_cdecl(Cls* self)
 // @f4 0x14020fb20
 namespace ns_Workshop_CheckStackItem {
 
-struct Object
+struct TESObjectREFR
 {
     char pad00[0x20];
     RefBase ref;      // 0x20 (embedded, own vptr)
     char pad30[0xe0 - 0x30];
-    void* component;            // 0xe0
+    void* data_pObjectReference;            // 0xe0
 };
 
 struct Handle;
 struct Manager;
 
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Handle* handle, Object** out);
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Handle* handle, TESObjectREFR** out);
 bool TESContainer_ContainerCanHoldForm(void* component);
-bool Workshop_ItemCanBeMoved(Object* object);
+bool Workshop_ItemCanBeMoved(TESObjectREFR* object);
 bool HasSnapPoints(Manager* self);
 bool TESObjectREFR_IsSpline(Manager* self);
-void TESObjectREFR_SetLinkedRef(Manager* self, Object* object, void* data);
+void TESObjectREFR_SetLinkedRef(Manager* self, TESObjectREFR* object, void* data);
 
 extern void* WorkshopStackedItemParentObject_pForm;
 
-static inline void* QueryTarget(Object* object)
+static inline void* QueryTarget(TESObjectREFR* object)
 {
     // virtual slot 0x5a8 / 8 on the object's primary vtable
-    return (*(void* (***)(Object*))object)[0x5a8 / 8](object);
+    return (*(void* (***)(TESObjectREFR*))object)[0x5a8 / 8](object);
 }
 
 struct Manager
@@ -2233,13 +2233,13 @@ struct Manager
 
 void Manager::Workshop_CheckStackItem(Handle* handle, bool force)
 {
-    Object* found = 0;
+    TESObjectREFR* found = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, &found);
-    Object* object = found;
+    TESObjectREFR* object = found;
     if (object)
     {
         bool noTarget = QueryTarget(object) == 0;
-        if ((!TESContainer_ContainerCanHoldForm(object->component) || !noTarget) && Workshop_ItemCanBeMoved(object)
+        if ((!TESContainer_ContainerCanHoldForm(object->data_pObjectReference) || !noTarget) && Workshop_ItemCanBeMoved(object)
             && (force || !HasSnapPoints(this)) && !TESObjectREFR_IsSpline(this) && WorkshopStackedItemParentObject_pForm)
         {
             TESObjectREFR_SetLinkedRef(this, object, WorkshopStackedItemParentObject_pForm);
@@ -2321,30 +2321,30 @@ bool Workshop_lambda_251a9a04_operator_call(LambdaClosure* self, TESFormLike* aF
 // @f4 0x140212270
 namespace ns_Workshop_lambda_cc0c30fc_operator_call {
 // src: reasoned (a form: flag bit 5 at 0x10 marks it deleted)
-struct Form
+struct BGSKeyword
 {
-    bool IsDeleted() const { return (flags >> 5) & 1; }
+    bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
 
     uint8_t  unk00[0x10];
-    uint32_t flags; // 0x10
+    uint32_t iFormFlags; // 0x10
 };
 
 // src: reasoned (the player data: the current form at 0xC10)
 struct Player
 {
     uint8_t         unk000[0xC10];
-    Form* current; // 0xC10
+    BGSKeyword* current; // 0xC10
 };
 
 Player* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-bool              Workshop_WorkshopCanShowRecipe(void* reference, Form* form);
+bool              Workshop_WorkshopCanShowRecipe(void* reference, BGSKeyword* form);
 
 // src: reasoned (the search: the form looked for, and where to record a hit)
 struct Search
 {
     int32_t Workshop_lambda_cc0c30fc_operator_call(void* reference);
 
-    Form** form;  // 0x00
+    BGSKeyword** form;  // 0x00
     bool*            found; // 0x08
 };
 
@@ -2366,13 +2366,13 @@ namespace ns_Workshop_GetWorkshopContainer {
 class BGSKeyword;
 class TESObjectREFR;
 
-struct BaseForm {
+struct TESBoundObject {
     void* vtable;
-    void* field08;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFlags;
-    uint8_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 class RefCountedPart {
@@ -2415,7 +2415,7 @@ public:
     void* fieldc8;
     void* fieldd0;
     void* fieldd8;
-    BaseForm* baseForm;
+    TESBoundObject* baseForm;
 };
 
 struct SmartPtr {
@@ -2429,7 +2429,7 @@ const uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* ref, uint32_t* handle);
 // Workshop_GetWorkshopContainer: points out at the reference's linked reference, or at its own handle for one form type.
 void Workshop_GetWorkshopContainer(TESObjectREFR* self, SmartPtr& out)
 {
-    if (self->baseForm->formType == 0x1f) {
+    if (self->baseForm->cFormType == 0x1f) {
         uint32_t handle;
         const uint32_t* h = TESObjectREFR_GetHandle(self, &handle);
         ResolveHandle(h, out);
@@ -2507,10 +2507,10 @@ public:
 // src: PC_PDB_2019 (class layouts)
 
 
-struct BGSConstructibleObjectData
+struct ConstructibleObjectData
 {
     unsigned short usNumConstructed;
-    unsigned short usWorkshopPriority;
+    unsigned short WorkshopPriority;
 };
 
 class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds, public TESDescription
@@ -2520,7 +2520,7 @@ public:
     TESConditionItem* Conditions;                                      // +0x58
     TESForm* pCreatedItem;                                 // +0x60
     BGSKeyword* pBenchKeyword;                             // +0x68
-    BGSConstructibleObjectData Data;                       // +0x70
+    ConstructibleObjectData Data;                       // +0x70
     BGSTypedKeywordValueArray<9> FilterKeywordA;           // +0x78
 };
 
@@ -2929,10 +2929,10 @@ struct KeywordHolder
     virtual bool HasKeyword(Form* keyword, unsigned int data);
 };
 
-struct Reference
+struct TESObjectREFR
 {
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -2943,18 +2943,18 @@ struct Reference
     void* unk48;
     KeywordHolder keywords;
     void* unk58;
-    void* unk60;
-    void* unk68;
+    void* mLock;
+    void* pSinksA_pBuffer;
     void* unk70;
     void* unk78;
-    void* unk80;
+    void* pPendingRegistersA_pBuffer;
     void* unk88;
     void* unk90;
-    void* unk98;
+    void* pPendingUnregistersA_pBuffer;
     void* unkA0;
     void* unkA8;
     void* unkB0;
-    void* unkB8;
+    void* pParentCell;
     void* unkC0;
     void* unkC8;
     __m128 position;
@@ -2962,7 +2962,7 @@ struct Reference
 
 extern Form* Workshop_WorkshopKeyword_pForm;
 
-bool Workshop_IsReferenceWithinBuildableArea(Reference* reference, void* filter);
+bool Workshop_IsReferenceWithinBuildableArea(TESObjectREFR* reference, void* filter);
 
 // The state a search for the closest matching reference keeps between calls.
 struct ClosestReferenceSearch
@@ -2970,13 +2970,13 @@ struct ClosestReferenceSearch
     const Point3* origin;
     float* closestDistanceSquared;
     void* filter;
-    Reference** closest;
+    TESObjectREFR** closest;
 
-    int Workshop_lambda_3f2169cc_operator_call(Reference* reference);
+    int Workshop_lambda_3f2169cc_operator_call(TESObjectREFR* reference);
 };
 
 // Keeps the reference if it carries the keyword, is closer than the closest so far and passes the filter.
-int ClosestReferenceSearch::Workshop_lambda_3f2169cc_operator_call(Reference* reference)
+int ClosestReferenceSearch::Workshop_lambda_3f2169cc_operator_call(TESObjectREFR* reference)
 {
     Form* keyword = Workshop_WorkshopKeyword_pForm;
     if (keyword && reference->keywords.HasKeyword(keyword, 0))

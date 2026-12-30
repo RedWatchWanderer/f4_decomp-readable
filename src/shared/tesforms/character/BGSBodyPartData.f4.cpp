@@ -15,21 +15,21 @@ extern char BGSBodyPartData_vftable_TESModel[];
 extern char BGSBodyPartData_vftable_BGSPreloadable[];
 extern char BaseFormComponent_vftable[];
 
-class StringHolder
+class BSFixedString
 {
 public:
     void* pData;
-    ~StringHolder() { BSFixedString_dtor(this); }
+    ~BSFixedString() { BSFixedString_dtor(this); }
 };
 
 class HitReactionData
 {
 public:
-    StringHolder s0;
-    StringHolder s1;
-    StringHolder s2;
-    StringHolder s3;
-    StringHolder s4;
+    BSFixedString s0;
+    BSFixedString s1;
+    BSFixedString s2;
+    BSFixedString s3;
+    BSFixedString s4;
 };
 
 class __declspec(novtable) FormStub

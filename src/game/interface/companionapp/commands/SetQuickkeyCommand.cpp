@@ -184,17 +184,17 @@ extern Config* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern Lookup* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 
-struct Command
+struct SetQuickkeyCommand
 {
     char pad00[8];
-    uint32_t id;                        // 0x08
+    uint32_t uiId;                        // 0x08
     char pad0c[0x28 - 0x0c];
     char subject[4];                    // 0x28
-    uint32_t type;                      // 0x2c
+    uint32_t uiInventoryVersion;                      // 0x2c
     char pad30[8];
-    uint32_t* thresholds;               // 0x38
+    uint32_t* StackIds_pBuffer;               // 0x38
     char pad40[8];
-    uint32_t thresholdCount;            // 0x48
+    uint32_t StackIds_iSize;            // 0x48
 };
 
 uint32_t PipboyInventoryData_QInventoryVersion(void* table) throw();
@@ -203,17 +203,17 @@ void* BGSInventoryInterface_RequestInventoryItem(Lookup* lookup, void* subject) 
 uint32_t BGSInventoryItem_GetStackCount(void* item) throw();
 void* PipboyCommandResult_ctor(void* memory, uint32_t id, bool ok, uint32_t extra) throw();
 
-void* SetQuickkeyCommand_DoValidate(Command* self)
+void* SetQuickkeyCommand_DoValidate(SetQuickkeyCommand* self)
 {
-    bool ok = self->type == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager->key);
+    bool ok = self->uiInventoryVersion == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager->key);
     if (ok)
     {
         if (BGSInventoryInterface_IsValidHandle(self->subject))
         {
             void* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, self->subject);
-            for (uint32_t i = 0; i < self->thresholdCount && ok; ++i)
+            for (uint32_t i = 0; i < self->StackIds_iSize && ok; ++i)
             {
-                uint32_t* thresholds = self->thresholds;
+                uint32_t* thresholds = self->StackIds_pBuffer;
                 ok = BGSInventoryItem_GetStackCount(item) > thresholds[i];
             }
         }
@@ -226,23 +226,23 @@ void* SetQuickkeyCommand_DoValidate(Command* self)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
     if (memory)
-        return PipboyCommandResult_ctor(memory, self->id, ok, 0);
+        return PipboyCommandResult_ctor(memory, self->uiId, ok, 0);
     return memory;
 }
 }   // namespace ns_SetQuickkeyCommand_DoValidate
 
 // @f4 0x1409fa810
 namespace ns_SetQuickkeyCommand_DoExecute {
-struct Object;
+struct SetQuickkeyCommand;
 
-struct Object
+struct SetQuickkeyCommand
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int uiId; // +0x8
     uint8_t padc[0x1c];
     unsigned char m28; // +0x28
     uint8_t pad29[0x7];
-    int m30; // +0x30
+    int iQuickkeySlot; // +0x30
     uint8_t pad34[0x4];
     unsigned char m38; // +0x38
 };
@@ -257,12 +257,12 @@ void* FavoritesManager_SetQuickkeyItem_BSTArray(void*, void*, void*, int);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* SetQuickkeyCommand_DoExecute(Object* apArg1)
+void* SetQuickkeyCommand_DoExecute(SetQuickkeyCommand* apArg1)
 {
     {
         __int64 tmp;
         InventoryInterface_Handle_ctor_uint(&tmp, &apArg1->m28);
-        FavoritesManager_SetQuickkeyItem_BSTArray(BSTSingletonSDMBase_pinstanceS_FavoritesManager, &tmp, &apArg1->m38, apArg1->m30);
+        FavoritesManager_SetQuickkeyItem_BSTArray(BSTSingletonSDMBase_pinstanceS_FavoritesManager, &tmp, &apArg1->m38, apArg1->iQuickkeySlot);
         InventoryInterface_Handle_dtor(&tmp);
     }
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -272,7 +272,7 @@ void* SetQuickkeyCommand_DoExecute(Object* apArg1)
     void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
     if (result5 != 0)
     {
-        return PipboyCommandResult_ctor(result5, apArg1->m8, 1, 0);
+        return PipboyCommandResult_ctor(result5, apArg1->uiId, 1, 0);
     }
     return result5;
 }
@@ -423,7 +423,7 @@ struct PlainArray
     }
 };
 
-struct PipboyArrayCommand : PipboyCommand
+struct SetQuickkeyCommand : PipboyCommand
 {
     PlainArray items;
 
@@ -431,7 +431,7 @@ struct PipboyArrayCommand : PipboyCommand
 };
 
 // Destructor body: frees the array storage, then runs the PipboyCommand destructor.
-void PipboyArrayCommand::SetQuickkeyCommand_dtor()
+void SetQuickkeyCommand::SetQuickkeyCommand_dtor()
 {
     items.Destroy();
     PipboyCommand_dtor();
@@ -440,34 +440,34 @@ void PipboyArrayCommand::SetQuickkeyCommand_dtor()
 
 // @f4 0x1409fab40
 namespace ns_SetQuickkeyCommand_scalar_deleting_dtor {
-struct Object;
+struct SetQuickkeyCommand;
 
-struct Object
+struct SetQuickkeyCommand
 {
     uint8_t pad0[0x38];
-    void* m38; // +0x38
+    void* StackIds_pBuffer; // +0x38
     uint8_t pad40[0x8];
-    int m48; // +0x48
+    int StackIds_iSize; // +0x48
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* PipboyCommand_dtor(Object*);
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* PipboyCommand_dtor(SetQuickkeyCommand*);
+void* MemoryManager_Deallocate(void*, SetQuickkeyCommand*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-Object* SetQuickkeyCommand_scalar_deleting_dtor(Object* apArg1, int apArg2)
+SetQuickkeyCommand* SetQuickkeyCommand_scalar_deleting_dtor(SetQuickkeyCommand* apArg1, int apArg2)
 {
-    if (apArg1->m38 != 0)
+    if (apArg1->StackIds_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m38, apArg2);
-        apArg1->m48 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->StackIds_pBuffer, apArg2);
+        apArg1->StackIds_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m48);
-    BSTArrayHeapAllocator_dtor(&apArg1->m38);
+    BSTArrayBase_dtor(&apArg1->StackIds_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->StackIds_pBuffer);
     PipboyCommand_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

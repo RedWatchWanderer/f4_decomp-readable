@@ -64,9 +64,9 @@ struct NiExtraData {
 struct BSBound : NiExtraData {
   NiPoint3 center, extents;
 };
-struct ShortPoint {
+struct NiNPShortPoint3 {
   short x, y, z;
-  bool operator==(const ShortPoint &p) const {
+  bool operator==(const NiNPShortPoint3 &p) const {
     return x == p.x && y == p.y && z == p.z;
   }
   void set(const NiPoint3 &p) {
@@ -77,14 +77,14 @@ struct ShortPoint {
 };
 struct TESBoundObject {
   char formState[0x20];
-  ShortPoint low, high;
+  NiNPShortPoint3 low, high;
 };
 extern BSFixedString BSBound_TagS;
 extern NiRTTI BSBound_ms_RTTI;
 extern NiPoint3 NiPoint3_ZERO;
 extern NiMatrix3 NiMatrix3_IDENTITY;
 extern unsigned NiNPShortPoint3_GetZERO_local_static_guard;
-extern ShortPoint NiNPShortPoint3_GetZERO_ZERO;
+extern NiNPShortPoint3 NiNPShortPoint3_GetZERO_ZERO;
 extern NiExtraData *NiObjectNET_GetExtraData(NiAVObject *, const BSFixedString &);
 extern bool TESBoundObject_CalcBoundingBox(TESBoundObject *, NiAVObject *, NiPoint3 &,
                           NiPoint3 &, const NiPoint3 &, const NiMatrix3 &,
@@ -392,24 +392,24 @@ void TESBoundObject::CalcBoundingBoxRecursive(NiAVObject *apObject, NiPoint3 *ap
 
 // @f4 0x140325170
 namespace ns_TESBoundObject_GetBoundSize {
-struct Object
+struct TESBoundObject
 {
     uint8_t unknown000[0x20];
-    uint16_t unknown020;
-    uint16_t unknown022;
-    uint16_t unknown024;
-    uint16_t unknown026;
-    uint16_t unknown028;
-    uint16_t unknown02a;
+    uint16_t BoundData_BoundMin_x;
+    uint16_t BoundData_BoundMin_y;
+    uint16_t BoundData_BoundMin_z;
+    uint16_t BoundData_BoundMax_x;
+    uint16_t BoundData_BoundMax_y;
+    uint16_t BoundData_BoundMax_z;
 };
 
 extern float real_3f000000;
 
-float TESBoundObject_GetBoundSize(const Object* object)
+float TESBoundObject_GetBoundSize(const TESBoundObject* object)
 {
-    int16_t deltaX = object->unknown020 - object->unknown026;
-    int16_t deltaY = object->unknown022 - object->unknown028;
-    int16_t deltaZ = object->unknown024 - object->unknown02a;
+    int16_t deltaX = object->BoundData_BoundMin_x - object->BoundData_BoundMax_x;
+    int16_t deltaY = object->BoundData_BoundMin_y - object->BoundData_BoundMax_y;
+    int16_t deltaZ = object->BoundData_BoundMin_z - object->BoundData_BoundMax_z;
     int squaredDistance = deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ;
     return sqrtf((float)squaredDistance) * real_3f000000;
 }
@@ -420,21 +420,21 @@ namespace ns_TESBoundObject_GetBoundXYSize {
 extern "C" float real_3f000000;
 
 // src: reasoned name
-struct Self
+struct TESBoundObject
 {
     uint8_t  m_auGap00[0x20];
-    uint16_t m_uField20;  // 0x20
-    uint16_t m_uField22;  // 0x22
-    uint16_t m_uField24;  // 0x24
-    uint16_t m_uField26;  // 0x26
-    uint16_t m_uField28;  // 0x28
+    uint16_t BoundData_BoundMin_x;  // 0x20
+    uint16_t BoundData_BoundMin_y;  // 0x22
+    uint16_t BoundData_BoundMin_z;  // 0x24
+    uint16_t BoundData_BoundMax_x;  // 0x26
+    uint16_t BoundData_BoundMax_y;  // 0x28
 };
 
 // src: reasoned name — the length of the 2-D difference, scaled.
-float TESBoundObject_GetBoundXYSize(Self* self)
+float TESBoundObject_GetBoundXYSize(TESBoundObject* self)
 {
-    int16_t dx = (int16_t)(self->m_uField20 - self->m_uField26);
-    int16_t dy = (int16_t)(self->m_uField22 - self->m_uField28);
+    int16_t dx = (int16_t)(self->BoundData_BoundMin_x - self->BoundData_BoundMax_x);
+    int16_t dy = (int16_t)(self->BoundData_BoundMin_y - self->BoundData_BoundMax_y);
     int d2 = dx * dx + dy * dy;
     return sqrtf((float)d2) * real_3f000000;
 }

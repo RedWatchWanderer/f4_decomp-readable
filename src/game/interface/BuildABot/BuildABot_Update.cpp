@@ -144,11 +144,11 @@ struct ChangeRegistrationForTransformDelta {
 struct VisithkbGraphFunctor {
   BuildABot::ChangeRegistrationForTransformDelta *pFunctor;
 };
-struct ForwardableRequest {
+struct NiUpdateData {
   float fTime;
   long long iPad08;
   long long iCount;
-  unsigned int uiPad18;
+  unsigned int FadeNodeDepth;
 };
 struct SelectedMod {
   char pad00[0x20];
@@ -174,7 +174,7 @@ extern void BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(BSAnimationG
 extern bool IAnimationGraphManagerHolder_LoadAnimationGraphManager(IAnimationGraphManagerHolder *self, AnimationStreamLoadGame &arReadFrom);
 extern bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData(IAnimationGraphManagerHolder *self, const BSAnimationUpdateData &arUpdateData);
 extern bool BuildABot_InitializeToIdleAnimation(Actor &arActor, bool abInstant);
-extern void NiAVObject_Update(NiAVObject *apObject, ForwardableRequest *apRequest);
+extern void NiAVObject_Update(NiAVObject *apObject, NiUpdateData *apRequest);
 extern unsigned short AIProcess_GetAll3DUpdateFlags(const AIProcess *self);
 extern void ImageSpaceEffectVatsTarget_SetOverrideColor(float aRed, float aGreen, float aBlue);
 extern bool BuildABot_VATSHighlightUtils_UpdateGeometry(void *apSelectedMod, unsigned char ucModIndex);
@@ -267,11 +267,11 @@ void Update() {
         }
       }
       if (Get3D(sprobot.m_pObject)) {
-        ForwardableRequest request;
+        NiUpdateData request;
         request.fTime = (float)appTimer_uiLastTime * 0.001f;
         request.iPad08 = 0;
         request.iCount = 1;
-        request.uiPad18 = 0;
+        request.FadeNodeDepth = 0;
         NiAVObject_Update(Get3D(sprobot.m_pObject), &request);
       }
       BSAnimationUpdateData upd(appTimer_fDelta);

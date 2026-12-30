@@ -20395,16 +20395,16 @@ void IDDQueueCollection::RegisterQueue(IGCQueue* arQueueToAdd)
 namespace ns_IDDQueueCollection_UnregisterQueue {
 struct Table {};
 
-struct Owner {
+struct IDDQueueCollection {
     char prefix[8];
-    Table table;
+    Table QueuesToPumpA;
 };
 
 void* RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(Table* table, void* const* key);
 
-void* IDDQueueCollection_UnregisterQueue(Owner* owner, void* key)
+void* IDDQueueCollection_UnregisterQueue(IDDQueueCollection* owner, void* key)
 {
-    return RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(&owner->table, &key);
+    return RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(&owner->QueuesToPumpA, &key);
 }
 }   // namespace ns_IDDQueueCollection_UnregisterQueue
 

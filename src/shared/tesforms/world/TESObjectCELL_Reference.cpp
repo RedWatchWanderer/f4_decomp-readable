@@ -103,16 +103,16 @@ bool TESObjectCELL_Reference_lambda_4b841932_operator_call(void* unused, Record*
 
 // @f4 0x1403df540
 namespace ns_TESObjectCELL_HasUndeletedReferences {
-struct Cls {
+struct TESObjectCELL {
     uint8_t unk00[0x70];
-    void** items;
+    void** ReferencesA_pBuffer;
     uint8_t unk78[0x8];
-    uint32_t count;
+    uint32_t ReferencesA_iSize;
 };
 
-extern "C" uint8_t TESObjectCELL_HasUndeletedReferences(Cls* self)
+extern "C" uint8_t TESObjectCELL_HasUndeletedReferences(TESObjectCELL* self)
 {
-    uint32_t n = self->count;
+    uint32_t n = self->ReferencesA_iSize;
     uint8_t result = 0;
     uint32_t i = 0;
     uint32_t one = 1;
@@ -120,7 +120,7 @@ extern "C" uint8_t TESObjectCELL_HasUndeletedReferences(Cls* self)
         if (i >= n) {
             break;
         }
-        void* item = self->items[i];
+        void* item = self->ReferencesA_pBuffer[i];
         if (item != nullptr) {
             uint32_t flags = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(item) + 0x10);
             uint8_t bit = static_cast<uint8_t>(flags >> 5);
@@ -233,14 +233,14 @@ struct Reference
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, Reference** reference); // looks a handle up
 
 // src: reasoned
-struct Owner
+struct TESObjectCELL
 {
     void TESObjectCELL_AddReference_BSPointerHandle(const uint32_t* handle, bool flag);
     void TESObjectCELL_AddReference_TESObjectCELL_Reference(Reference* reference, bool flag);
 };
 
 // Processes the handle's reference when it is in a cell.
-void Owner::TESObjectCELL_AddReference_BSPointerHandle(const uint32_t* handle, bool flag)
+void TESObjectCELL::TESObjectCELL_AddReference_BSPointerHandle(const uint32_t* handle, bool flag)
 {
     Reference* found = NULL;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, &found);
@@ -812,7 +812,7 @@ struct ContextSlot {
     void Restore() { etMemContextS = old; }
 };
 
-struct Ref {
+struct TESObjectREFR {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -964,9 +964,9 @@ struct Inner {
     virtual void* v4();
 };
 
-struct Target {
+struct TESObjectCELL {
     uint64_t pad[0x1a];
-    uint8_t* data;
+    uint8_t* pLoadedData;
 };
 
 struct Key {
@@ -974,13 +974,13 @@ struct Key {
     uint32_t extra;
 };
 
-Key* TESObjectREFR_GetHandle(Ref* obj, void* out);
+Key* TESObjectREFR_GetHandle(TESObjectREFR* obj, void* out);
 void AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator(void* table, const Key* key);
 
-void TESObjectCELL_AddAnimatedRef(Target* self, Ref* apRef)
+void TESObjectCELL_AddAnimatedRef(TESObjectCELL* self, TESObjectREFR* apRef)
 {
     ContextSlot context(0x67);
-    if (self->data && apRef) {
+    if (self->pLoadedData && apRef) {
         Inner* first = (Inner*)apRef->v140();
         if (first) {
             Key key;
@@ -990,7 +990,7 @@ void TESObjectCELL_AddAnimatedRef(Target* self, Ref* apRef)
             Inner* other = (Inner*)apRef->v140();
             void* obj = other->v4();
             if (obj) {
-                AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator(self->data + 0xf0, &key);
+                AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator(self->pLoadedData + 0xf0, &key);
             }
         }
     }
@@ -1000,10 +1000,10 @@ void TESObjectCELL_AddAnimatedRef(Target* self, Ref* apRef)
 
 // @f4 0x1403e18e0
 namespace ns_TESObjectCELL_KillRefVelocities {
-struct Object;
+struct TESObjectREFR;
 struct Object2;
 
-struct Object
+struct TESObjectREFR
 {
     virtual void vf0();
     virtual void vf1();
@@ -1147,7 +1147,7 @@ struct Object
     virtual void vf139();
     virtual void* vf140();
     uint8_t pad8[0xe8];
-    void* mf0; // +0xf0
+    void* pLoadedData; // +0xf0
 };
 
 struct Object2
@@ -1175,7 +1175,7 @@ void* hknpBSWorld_markForWrite(void*);
 void* hknpBSWorld_unmarkForWrite(void*);
 void* hknpBSWorld_unmarkForRead(void*);
 
-void TESObjectCELL_KillRefVelocities(void* apThis, Object* arRef)
+void TESObjectCELL_KillRefVelocities(void* apThis, TESObjectREFR* arRef)
 {
     StackObj20 tmp;
     StackObj30 tmp2;
@@ -1188,7 +1188,7 @@ void TESObjectCELL_KillRefVelocities(void* apThis, Object* arRef)
     void* result6;
     void* result7;
     value10 = apThis;
-    if (arRef->mf0 != 0)
+    if (arRef->pLoadedData != 0)
     {
         result = TESObjectCELL_GetbhkWorld(apThis);
         void* value4;
@@ -1252,89 +1252,89 @@ struct HandleArray
     uint32_t count;
 };
 
-struct ReferenceSet
+struct LOADED_CELL_DATA
 {
     uint64_t reserved00;
     uint64_t reserved08;
     uint64_t reserved10;
-    uint64_t reserved18;
+    uint64_t EmittanceSourceRefMap_pTerminator;
     uint64_t reserved20;
-    uint64_t reserved28;
+    uint64_t EmittanceSourceRefMap_pTable;
     uint64_t reserved30;
     uint64_t reserved38;
     uint64_t reserved40;
-    uint64_t reserved48;
+    uint64_t EmittanceLightRefMap_pTerminator;
     uint64_t reserved50;
-    uint64_t reserved58;
+    uint64_t EmittanceLightRefMap_pTable;
     uint64_t reserved60;
     uint64_t reserved68;
     uint64_t reserved70;
-    uint64_t reserved78;
+    uint64_t MultiboundRefMap_pTerminator;
     uint64_t reserved80;
-    uint64_t reserved88;
+    uint64_t MultiboundRefMap_pTable;
     uint64_t reserved90;
     uint64_t reserved98;
     uint64_t reserveda0;
-    uint64_t reserveda8;
+    uint64_t RefMultiboundMap_pTerminator;
     uint64_t reservedb0;
-    uint64_t reservedb8;
-    uint64_t reservedc0;
+    uint64_t RefMultiboundMap_pTable;
+    uint64_t PreCombinedA_pBuffer;
     uint64_t reservedc8;
     uint64_t reservedd0;
-    uint64_t reservedd8;
+    uint64_t AttachedTransitionCellA_pBuffer;
     uint64_t reservede0;
     uint64_t reservede8;
-    uint64_t reservedf0;
+    uint64_t AnimatedRefA_pBuffer;
     uint64_t reservedf8;
     uint64_t reserved100;
-    uint64_t reserved108;
+    uint64_t FlickeringLightA_pBuffer;
     uint64_t reserved110;
     uint64_t reserved118;
-    uint64_t reserved120;
+    uint64_t MovingRefs_pBuffer;
     uint64_t reserved128;
     uint64_t reserved130;
-    uint64_t reserved138;
+    uint64_t DecalRefsA_pBuffer;
     uint64_t reserved140;
     uint64_t reserved148;
-    HandleArray handles;
+    HandleArray SkyActorsA;
 };
 
-struct ReferenceTracker
+struct TESObjectCELL
 {
     uint64_t reserved00;
-    uint64_t reserved08;
+    uint64_t SourceFiles;
     uint64_t reserved10;
     uint64_t reserved18;
     uint64_t reserved20;
-    uint64_t reserved28;
-    uint64_t reserved30;
-    uint64_t reserved38;
+    uint64_t strFullName;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
     uint64_t reserved40;
-    uint64_t reserved48;
-    uint64_t reserved50;
-    uint64_t reserved58;
+    uint64_t spExtraList;
+    uint64_t pCellData;
+    uint64_t pCellLand;
     uint64_t reserved60;
-    uint64_t reserved68;
-    uint64_t reserved70;
+    uint64_t pNavMeshes;
+    uint64_t ReferencesA_pBuffer;
     uint64_t reserved78;
     uint64_t reserved80;
-    uint64_t reserved88;
+    uint64_t spAutoWater;
     uint64_t reserved90;
     uint64_t reserved98;
     uint64_t reserveda0;
-    uint64_t reserveda8;
+    uint64_t WaterSet_pTerminator;
     uint64_t reservedb0;
-    uint64_t reservedb8;
-    uint32_t lockOwner;
-    uint32_t lockDepth;
-    uint64_t reservedc8;
-    ReferenceSet* set;
+    uint64_t WaterSet_pTable;
+    uint32_t kSpinLock_OwningThread;
+    uint32_t kSpinLock_uiLockCount;
+    uint64_t pWorldSpace;
+    LOADED_CELL_DATA* pLoadedData;
 };
 
 extern __declspec(thread) int32_t etMemContextS;
 
-void TESObjectCELL_CellRefLockEnter(ReferenceTracker* tracker);
-void TESObjectCELL_CellRefLockLeave(ReferenceTracker* tracker);
+void TESObjectCELL_CellRefLockEnter(TESObjectCELL* tracker);
+void TESObjectCELL_CellRefLockLeave(TESObjectCELL* tracker);
 ObjectHandle* TESObjectREFR_GetHandle(ObjectReference* reference, ObjectHandle* handle);
 
 uint32_t AddUnique_BSPointerHandle_TESObjectREFR(HandleArray* handles, const ObjectHandle* handle);
@@ -1352,16 +1352,16 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-void TESObjectCELL_AddSkyActorRef(ReferenceTracker* tracker, ObjectReference* reference)
+void TESObjectCELL_AddSkyActorRef(TESObjectCELL* tracker, ObjectReference* reference)
 {
     AllocationContext scope;
     scope.Enter(0x67);
-    if (tracker->set && reference)
+    if (tracker->pLoadedData && reference)
     {
         TESObjectCELL_CellRefLockEnter(tracker);
         ObjectHandle handle;
         ObjectHandle* newHandle = TESObjectREFR_GetHandle(reference, &handle);
-        AddUnique_BSPointerHandle_TESObjectREFR(&tracker->set->handles, newHandle);
+        AddUnique_BSPointerHandle_TESObjectREFR(&tracker->pLoadedData->SkyActorsA, newHandle);
         TESObjectCELL_CellRefLockLeave(tracker);
     }
     scope.Leave();
@@ -1388,7 +1388,7 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-struct ProcessData
+struct LOADED_CELL_DATA
 {
     uint8_t reserved000[0x150];
     ReferenceSet* trackedReferences;
@@ -1397,10 +1397,10 @@ struct ProcessData
 const uint32_t* TESObjectREFR_GetHandle(ObjectReference* reference, uint32_t* handle);
 void RemoveFirstEqual_TESObjectCELL_Reference(ReferenceSet** set, const uint32_t* handle);
 
-struct ReferenceOwner
+struct TESObjectCELL
 {
     uint8_t reserved000[0xd0];
-    ProcessData* process;
+    LOADED_CELL_DATA* pLoadedData;
 
     void TESObjectCELL_CellRefLockEnter();
     void TESObjectCELL_CellRefLockLeave();
@@ -1408,15 +1408,15 @@ struct ReferenceOwner
 };
 
 // Adds the reference's handle to the tracked set of the process data, under the owner's lock.
-void ReferenceOwner::TESObjectCELL_RemoveSkyActorRef(ObjectReference* reference)
+void TESObjectCELL::TESObjectCELL_RemoveSkyActorRef(ObjectReference* reference)
 {
     AllocationContextScope scope;
     scope.Enter(0x67);
-    if (process && reference)
+    if (pLoadedData && reference)
     {
         TESObjectCELL_CellRefLockEnter();
         uint32_t handle;
-        RemoveFirstEqual_TESObjectCELL_Reference(&process->trackedReferences, TESObjectREFR_GetHandle(reference, &handle));
+        RemoveFirstEqual_TESObjectCELL_Reference(&pLoadedData->trackedReferences, TESObjectREFR_GetHandle(reference, &handle));
         TESObjectCELL_CellRefLockLeave();
     }
     scope.Leave();
@@ -1500,12 +1500,12 @@ public:
 class TESObjectCELL {
 public:
     char pad0[0xd0];
-    struct LoadedCellData* m_pLoadedData;
+    struct LOADED_CELL_DATA* m_pLoadedData;
     bool AddDecalRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) throw();
 };
 
 
-struct LoadedCellData {
+struct LOADED_CELL_DATA {
     char pad0[0x138];
     BSTArray<uint32_t, BSTArrayHeapAllocator> ReferencesA;
 };
@@ -1705,21 +1705,21 @@ struct Member {
 };
 
 // The part's member at +0x1a8.  src: reasoned name
-struct Part {
+struct LOADED_CELL_DATA {
     char unknown000[0x1a8];
     Member member;
 };
 
 // An object with an optional part at +0xd0.  src: reasoned name
-struct Owner {
+struct TESObjectCELL {
     char unknown000[0xd0];
-    Part* part;
+    LOADED_CELL_DATA* part;
 
     Member* TESObjectCELL_GetWaterRefList() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::TESObjectCELL_GetWaterRefList() const
+Member* TESObjectCELL::TESObjectCELL_GetWaterRefList() const
 {
     return part ? &part->member : 0;
 }
@@ -1735,7 +1735,7 @@ class TESObjectREFR;
 class ExtraDataList;
 class BSMultiBoundNode;
 
-struct __declspec(align(16)) MatrixRow {
+struct __declspec(align(16)) NiPoint4 {
   float x, y, z, w;
   __forceinline void Set(float a, float b, float c, float d) {
     x = a;
@@ -1743,14 +1743,14 @@ struct __declspec(align(16)) MatrixRow {
     z = c;
     w = d;
   }
-  __forceinline MatrixRow &operator=(const MatrixRow &v) {
+  __forceinline NiPoint4 &operator=(const NiPoint4 &v) {
     Set(v.x, v.y, v.z, v.w);
     return *this;
   }
 };
 class __declspec(align(16)) NiMatrix3 {
 public:
-  MatrixRow entry[3];
+  NiPoint4 entry[3];
   __forceinline NiMatrix3 &operator=(const NiMatrix3 &m) {
     for (int i = 0; i < 3; i++)
       entry[i] = m.entry[i];
@@ -2208,14 +2208,14 @@ void* TESObjectCELL_GetFirstRefr_char(void* self, const char* id, bool skipDelet
 
 // @f4 0x1403e3400
 namespace ns_TESObjectCELL_GetFirstRefrType {
-struct Form
+struct TESBoundObject
 {
     const void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t inGameFlags;
-    uint8_t type;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 struct ReferenceHandle
@@ -2238,9 +2238,9 @@ struct ReferenceHandle
     }
 };
 
-struct ObjectReference
+struct TESObjectREFR
 {
-    Form form;
+    TESBoundObject form;
     ReferenceHandle handle;
     uint64_t referenceStorage30;
     uint64_t referenceStorage38;
@@ -2248,35 +2248,35 @@ struct ObjectReference
     uint64_t referenceStorage48;
     uint64_t referenceStorage50;
     uint64_t referenceStorage58;
-    uint64_t referenceStorage60;
-    uint64_t referenceStorage68;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t referenceStorage70;
     uint64_t referenceStorage78;
-    uint64_t referenceStorage80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t referenceStorage88;
     uint64_t referenceStorage90;
-    uint64_t referenceStorage98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t referenceStorageA0;
     uint64_t referenceStorageA8;
     uint64_t referenceStorageB0;
-    uint64_t referenceStorageB8;
+    uint64_t pParentCell;
     uint64_t referenceStorageC0;
     uint64_t referenceStorageC8;
     uint64_t referenceStorageD0;
     uint64_t referenceStorageD8;
-    Form* baseForm;
+    TESBoundObject* data_pObjectReference;
 
     bool IsDeleted() const
     {
-        return (static_cast<uint8_t>(form.flags >> 5) & uint8_t(1)) != 0;
+        return (static_cast<uint8_t>(form.iFormFlags >> 5) & uint8_t(1)) != 0;
     }
 };
 
 struct ObjectReferencePtr
 {
-    ObjectReference* reference;
+    TESObjectREFR* reference;
 
-    void Retain(ObjectReference* object)
+    void Retain(TESObjectREFR* object)
     {
         if (object)
             object->handle.Retain();
@@ -2290,50 +2290,50 @@ struct ObjectReferencePtr
     }
 };
 
-struct ReferenceCollection
+struct TESObjectCELL
 {
     uint64_t collectionStorage00;
-    uint64_t collectionStorage08;
+    uint64_t SourceFiles;
     uint64_t collectionStorage10;
     uint64_t collectionStorage18;
     uint64_t collectionStorage20;
-    uint64_t collectionStorage28;
-    uint64_t collectionStorage30;
-    uint64_t collectionStorage38;
+    uint64_t strFullName;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
     uint64_t collectionStorage40;
-    uint64_t collectionStorage48;
-    uint64_t collectionStorage50;
-    uint64_t collectionStorage58;
+    uint64_t spExtraList;
+    uint64_t pCellData;
+    uint64_t pCellLand;
     uint64_t collectionStorage60;
-    uint64_t collectionStorage68;
-    ObjectReferencePtr* references;
-    uint32_t capacity;
+    uint64_t pNavMeshes;
+    ObjectReferencePtr* ReferencesA_pBuffer;
+    uint32_t ReferencesA_iAllocSize;
     uint32_t allocationState;
-    int32_t count;
+    int32_t ReferencesA_iSize;
 };
 
-void TESObjectCELL_CellRefLockEnter(ReferenceCollection* collection);
-void TESObjectCELL_CellRefLockLeave(ReferenceCollection* collection);
+void TESObjectCELL_CellRefLockEnter(TESObjectCELL* collection);
+void TESObjectCELL_CellRefLockLeave(TESObjectCELL* collection);
 
-ObjectReference* TESObjectCELL_GetFirstRefrType(ReferenceCollection* collection, uint8_t type, bool skipDeleted)
+TESObjectREFR* TESObjectCELL_GetFirstRefrType(TESObjectCELL* collection, uint8_t type, bool skipDeleted)
 {
     TESObjectCELL_CellRefLockEnter(collection);
     ObjectReferencePtr result = {nullptr};
-    for (ptrdiff_t index = collection->count - 1; index >= 0 && !result.reference; --index)
+    for (ptrdiff_t index = collection->ReferencesA_iSize - 1; index >= 0 && !result.reference; --index)
     {
-        ObjectReferencePtr entry = collection->references[index];
-        ObjectReference* reference = entry.reference;
+        ObjectReferencePtr entry = collection->ReferencesA_pBuffer[index];
+        TESObjectREFR* reference = entry.reference;
         if (reference)
         {
             reference->handle.Retain();
-            const Form* baseForm = reference->baseForm;
-            if (baseForm && (!skipDeleted || !reference->IsDeleted()) && baseForm->type == type)
+            const TESBoundObject* baseForm = reference->data_pObjectReference;
+            if (baseForm && (!skipDeleted || !reference->IsDeleted()) && baseForm->cFormType == type)
                 result.Retain(reference);
             entry.Release();
         }
     }
     TESObjectCELL_CellRefLockLeave(collection);
-    ObjectReference* reference = result.reference;
+    TESObjectREFR* reference = result.reference;
     result.Release();
     return reference;
 }
@@ -2435,29 +2435,29 @@ int TESObjectCELL_RemoveDuplicateReferences(Object* obj)
 namespace ns_TESObjectCELL_PerformCellNodeAttachHelper {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
-struct Object;
+struct TESObjectREFR;
 
-struct Object
+struct TESObjectREFR
 {
     uint8_t pad0[0xb8];
-    void* mb8; // +0xb8
+    void* pParentCell; // +0xb8
 };
 
-void* TESObjectCELL_PerformCellNodeAttach(void*, Object*, void*, int);
+void* TESObjectCELL_PerformCellNodeAttach(void*, TESObjectREFR*, void*, int);
 
-void* TESObjectCELL_PerformCellNodeAttachHelper(Object* apArg1, void* apArg2, unsigned char apArg3)
+void* TESObjectCELL_PerformCellNodeAttachHelper(TESObjectREFR* apArg1, void* apArg2, unsigned char apArg3)
 {
-    if (apArg1->mb8 != 0)
+    if (apArg1->pParentCell != 0)
     {
-        return TESObjectCELL_PerformCellNodeAttach(apArg1->mb8, apArg1, apArg2, apArg3);
+        return TESObjectCELL_PerformCellNodeAttach(apArg1->pParentCell, apArg1, apArg2, apArg3);
     }
-    return apArg1->mb8;
+    return apArg1->pParentCell;
 }
 }   // namespace ns_TESObjectCELL_PerformCellNodeAttachHelper
 
 // @f4 0x1403e3ad0
 namespace ns_TESObjectCELL_RemoveMovingRef {
-struct ReferenceSet
+struct LOADED_CELL_DATA
 {
     uint8_t unk00[0x120];
     BSTArrayHeapAllocator pendingHeap;   // +0x120
@@ -2486,10 +2486,10 @@ struct ReferenceSet
     }
 };
 
-struct ReferenceTracker
+struct TESObjectCELL
 {
     uint8_t unk00[0xd0];
-    ReferenceSet* set;
+    LOADED_CELL_DATA* pLoadedData;
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -2508,13 +2508,13 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-void TESObjectCELL_RemoveMovingRef(ReferenceTracker* tracker, const ReferenceHandle& handle)
+void TESObjectCELL_RemoveMovingRef(TESObjectCELL* tracker, const ReferenceHandle& handle)
 {
     AllocationContext scope;
     scope.Enter(0x67);
-    uint32_t index = tracker->set->FindPending(handle);
+    uint32_t index = tracker->pLoadedData->FindPending(handle);
     if (index != UINT32_MAX)
-        tracker->set->RemovePendingAt(index);
+        tracker->pLoadedData->RemovePendingAt(index);
     scope.Leave();
 }
 }   // namespace ns_TESObjectCELL_RemoveMovingRef
@@ -2605,9 +2605,9 @@ struct RefHandle
 class Actor;
 
 // One tracked actor: its handle and a flag.
-struct TrackedActor
+struct QueuedAttachData
 {
-    TrackedActor(Actor* actor, bool flag);
+    QueuedAttachData(Actor* actor, bool flag);
 
     RefHandle handle;  // 0x00
     bool flag;         // 0x04
@@ -2769,7 +2769,7 @@ public:
     RefHandle TESObjectREFR_GetHandle();
 };
 
-inline TrackedActor::TrackedActor(Actor* actor, bool flag) : handle(actor->TESObjectREFR_GetHandle()), flag(flag)
+inline QueuedAttachData::QueuedAttachData(Actor* actor, bool flag) : handle(actor->TESObjectREFR_GetHandle()), flag(flag)
 {
 }
 
@@ -2781,13 +2781,13 @@ struct TrackedActorArray
     uint32_t size;
 };
 
-int Find_QueuedAttachData(TrackedActorArray* array, const RefHandle& handle, bool (*matches)(const TrackedActor&, const RefHandle&));
-TrackedActor* BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_Reserve(TrackedActorArray* array);
+int Find_QueuedAttachData(TrackedActorArray* array, const RefHandle& handle, bool (*matches)(const QueuedAttachData&, const RefHandle&));
+QueuedAttachData* BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_Reserve(TrackedActorArray* array);
 void LockChildAccess(void* middleHigh);
-bool QueuedNodeAttaches_FindAttachData_address(const TrackedActor& entry, const RefHandle& handle);
+bool QueuedNodeAttaches_FindAttachData_address(const QueuedAttachData& entry, const RefHandle& handle);
 
 // Keeps a list of tracked actors at 0x10.
-struct ActorTracker
+struct QueuedNodeAttaches
 {
     uint8_t pad00[0x10];
     TrackedActorArray actors;  // 0x10
@@ -2796,17 +2796,17 @@ struct ActorTracker
 };
 
 // Starts tracking an actor unless it is already in the list.
-void ActorTracker::QueuedNodeAttaches_QueueAttach(Actor* actor, bool flag)
+void QueuedNodeAttaches::QueuedNodeAttaches_QueueAttach(Actor* actor, bool flag)
 {
     if (Find_QueuedAttachData(&actors, actor->TESObjectREFR_GetHandle(), QueuedNodeAttaches_FindAttachData_address) == -1)
     {
-        TrackedActor entry(actor, flag);
+        QueuedAttachData entry(actor, flag);
         ActorProcess* process = actor->GetProcess();
         if (process->middleHigh)
         {
             LockChildAccess(process->middleHigh);
         }
-        TrackedActor* slot = BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_Reserve(&actors);
+        QueuedAttachData* slot = BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_Reserve(&actors);
         if (slot)
         {
             slot->handle = entry.handle;
@@ -3010,7 +3010,7 @@ Singleton::Singleton() throw() : Registrar(this)
 namespace ns_QueuedCellAttachManager_Clear {
 struct ClearableTable;
 
-struct Object {
+struct QueuedCellAttachManager {
     void* unk00;
     void* unk08;
     void* unk10;
@@ -3025,7 +3025,7 @@ struct Object {
 };
 void QueuedCellAttachManager_ClearImpl(ClearableTable*);
 
-void QueuedCellAttachManager_Clear(Object* object)
+void QueuedCellAttachManager_Clear(QueuedCellAttachManager* object)
 {
     uint32_t* spinLock = &object->lock;
     uint32_t spinCount = 0;
@@ -3098,7 +3098,7 @@ struct ClearEntry {
     void* value;
 };
 
-struct ClearableTable {
+struct QueuedCellAttachManager {
     uint8_t unk00[0x08];
     uint8_t unk08[0x24];
     uint32_t count;
@@ -3111,7 +3111,7 @@ struct ClearableTable {
 void BSTArray_Clear_QueuedNodeAttaches(void* obj, bool flag);
 void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(uint32_t* key, uint32_t* value);
 
-void QueuedCellAttachManager_ClearImpl(ClearableTable* table)
+void QueuedCellAttachManager_ClearImpl(QueuedCellAttachManager* table)
 {
     BSTArray_Clear_QueuedNodeAttaches(&table->unk08, true);
 
@@ -3520,9 +3520,9 @@ struct RefCounted {
     long refCount;
 };
 
-struct Target {
+struct TESObjectREFR {
     void** vtable;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     RefCounted ref;
@@ -3541,15 +3541,15 @@ struct Block {
     uint32_t value;
     uint32_t code;
 };
-struct RefrRef { Target* p0; };
+struct RefrRef { TESObjectREFR* p0; };
 
 extern "C" void* tes_2;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Block* block, RefrRef* result);
 extern "C" Secondary* TESForm_GetFormByNumericID(uint32_t code);
 extern "C" bool TES_IsCellLoaded(void* global, Secondary* cell, int zero);
-extern "C" void TESObjectCELL_AddAnimatedRef(Secondary* cell, Target* refr);
-extern "C" void TESObjectCELL_RemoveAnimatedRef(Secondary* cell, uint32_t* value, Target* refr, int zero);
+extern "C" void TESObjectCELL_AddAnimatedRef(Secondary* cell, TESObjectREFR* refr);
+extern "C" void TESObjectCELL_RemoveAnimatedRef(Secondary* cell, uint32_t* value, TESObjectREFR* refr, int zero);
 extern "C" void TESObjectCELL_AddMovingRef(Secondary* cell, uint32_t* value);
 extern "C" void TESObjectCELL_RemoveMovingRef(Secondary* cell, uint32_t* value);
 
@@ -3568,7 +3568,7 @@ int TESObjectCELL_Reference_lambda_929c5b2e_operator_call(void* unused, Block* b
     {
         if (TES_IsCellLoaded(tes_2, valid, 0))
         {
-            if (((void* (*)(Target*))target.p0->vtable[140])(target.p0) != 0)
+            if (((void* (*)(TESObjectREFR*))target.p0->vtable[140])(target.p0) != 0)
             {
                 if (flags & 1)
                     TESObjectCELL_AddAnimatedRef(valid, target.p0);
@@ -3957,20 +3957,20 @@ bool TESObjectCELL_Reference_lambda_ba57f66f_helper_func_cdecl(ManagedObject* co
 // @f4 0x1403e5360
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR {
 // A reference-counted object the array keeps pointers to.
-struct ReferencedObject {
+struct TESObjectREFR {
     void* dispatch;
     uint64_t unk08[4];
-    long referenceCount;
+    long m_uiRefCount;
 };
 
 // The array's element: keeps its object alive for as long as it is stored.
 struct LocalObjectPointer {
-    ReferencedObject* object;
+    TESObjectREFR* object;
 
-    explicit LocalObjectPointer(ReferencedObject* value) : object(value)
+    explicit LocalObjectPointer(TESObjectREFR* value) : object(value)
     {
         if (value)
-            _InterlockedIncrement(&value->referenceCount);
+            _InterlockedIncrement(&value->m_uiRefCount);
     }
 };
 
@@ -3980,7 +3980,7 @@ struct ObjectPointerArray : BSTArrayHeapAllocator {
 };
 
 // Appends an object pointer, growing the block when needed; returns its index, or -1.
-uint32_t BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR(ObjectPointerArray* array, ReferencedObject* object)
+uint32_t BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR(ObjectPointerArray* array, TESObjectREFR* object)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     uint32_t index = array->base.AddUninitialized(allocator, array->capacity, sizeof(LocalObjectPointer));
@@ -3993,10 +3993,10 @@ uint32_t BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREF
 // @f4 0x1403e53d0
 namespace ns_AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator {
 // One entry: a key and its value.
-struct KeyedEntry
+struct AnimatedRefObject
 {
-    uint32_t key;
-    uint32_t value;
+    uint32_t rHandle;
+    uint32_t NumSkipFrames;
 };
 
 // BSTArray<KeyedEntry> laid out as allocator then count.
@@ -4006,40 +4006,40 @@ struct KeyedEntryArray
     BSTArrayBase base;                // 0x10
 
     // Index of the entry with the same key, or -1.
-    uint32_t Find(const KeyedEntry& entry) const
+    uint32_t Find(const AnimatedRefObject& entry) const
     {
         uint32_t index = (uint32_t)-1;
         uint32_t size = base.size;
         for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i)
         {
-            if (static_cast<KeyedEntry*>(allocator.data)[i].key == entry.key)
+            if (static_cast<AnimatedRefObject*>(allocator.data)[i].rHandle == entry.rHandle)
                 index = i;
         }
         return index;
     }
 
     // Appends a copy of the entry; returns its index, or -1 when the array cannot grow.
-    uint32_t Append(const KeyedEntry& entry)
+    uint32_t Append(const AnimatedRefObject& entry)
     {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-        uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(KeyedEntry));
+        uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(AnimatedRefObject));
         if (index != (uint32_t)-1)
         {
-            KeyedEntry* slot = static_cast<KeyedEntry*>(allocator.data) + index;
+            AnimatedRefObject* slot = static_cast<AnimatedRefObject*>(allocator.data) + index;
             if (slot)
             {
-                slot->key = entry.key;
-                slot->value = entry.value;
+                slot->rHandle = entry.rHandle;
+                slot->NumSkipFrames = entry.NumSkipFrames;
             }
         }
         return index;
     }
 
-    uint32_t AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator(const KeyedEntry& entry);
+    uint32_t AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator(const AnimatedRefObject& entry);
 };
 
 // Returns the index of the entry with the same key, appending a copy when there is none (-1 on failure).
-uint32_t KeyedEntryArray::AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator(const KeyedEntry& entry)
+uint32_t KeyedEntryArray::AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator(const AnimatedRefObject& entry)
 {
     uint32_t index = Find(entry);
     if (index == (uint32_t)-1)
@@ -4368,15 +4368,15 @@ int32_t Find_QueuedAttachData(const PagedQueue* queue, void* context, QueuePredi
 // @f4 0x1403e5920
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_FindUserControlledClipGenerator {
 // src: reasoned partial layouts for the graph state accessed by the visitor
-struct AnimationGraphRuntimeState {
+struct ProjectDBData {
     std::aligned_storage<0x190, 8>::type graphData;
-    bool hasUserControlledClip;
+    bool bHasUserControlledClipGenerators;
 };
 
 class BShkbAnimationGraph {
 public:
     std::aligned_storage<0x370, 8>::type graphData;
-    AnimationGraphRuntimeState* runtimeState;
+    ProjectDBData* runtimeState;
 };
 
 extern const char* const* BShkbAnimationGraph_GetGraphTypeImpl(BShkbAnimationGraph* graph) throw(); // Q14: The graph getter performs no throwing work.
@@ -4431,8 +4431,8 @@ namespace {
         BSContainer::ForEachResult operator()(BShkbAnimationGraph& graph)
         {
             BSContainer::ForEachResult result = BSContainer::kContinue;
-            AnimationGraphRuntimeState* state = graph.runtimeState;
-            const bool hasUserControlledClip = state && state->hasUserControlledClip;
+            ProjectDBData* state = graph.runtimeState;
+            const bool hasUserControlledClip = state && state->bHasUserControlledClipGenerators;
             if (hasUserControlledClip) {
                 found = hasUserControlledClip;
                 result = BSContainer::kStop;
@@ -5644,17 +5644,17 @@ extern "C" void* NiObjectNET_GetExtraData(void* a2, void* p);
 extern "C" void BSSpinLock_Lock(void* p, uint32_t v);
 
 // The owner.  src: reasoned name
-struct Obj {
+struct NiNode {
     uint8_t m_pad000[0x108];
-    uint64_t m_uField108;   // +0x108
+    uint64_t m_uFlags;   // +0x108
 };
 
 // Looks the object up when the high flag is set.  src: reasoned name
-void** BSChildLockExtra_AutoLock_ctor(void** out, Obj* arNode)
+void** BSChildLockExtra_AutoLock_ctor(void** out, NiNode* arNode)
 {
     *out = 0;
 
-    uint8_t bit = (uint8_t)(arNode->m_uField108 >> 47) & 1;
+    uint8_t bit = (uint8_t)(arNode->m_uFlags >> 47) & 1;
     if (bit)
     {
         void* r = NiObjectNET_GetExtraData(arNode, NodeChildLockTag);
@@ -5675,13 +5675,13 @@ extern uint8_t NodeChildLockTag[];
 extern void NiExtraData_ctor(void* self);
 extern void NiExtraData_SetName(void* self, void* name);
 
-struct ChildLockExtra {
+struct BSChildLockExtra {
     void* vtbl;
     uint64_t pad[2];
     BSSpinLock lock;
 };
 
-ChildLockExtra* BSChildLockExtra_ctor(ChildLockExtra* p)
+BSChildLockExtra* BSChildLockExtra_ctor(BSChildLockExtra* p)
 {
     NiExtraData_ctor(p);
     p->vtbl = BSChildLockExtra_vftable;
@@ -5698,15 +5698,15 @@ namespace ns_QueuedAttachData_ctor {
 extern "C" void TESObjectREFR_GetHandle(void* self, void* other);
 extern "C" void LockChildAccess(void* self);
 
-struct Cls {
-    uint32_t unk00;
-    uint8_t b04;
+struct QueuedAttachData {
+    uint32_t hChildRef;
+    uint8_t RunMultiboundTest;
 };
 
-extern "C" Cls* QueuedAttachData_ctor(Cls* self, void* obj, uint8_t flag)
+extern "C" QueuedAttachData* QueuedAttachData_ctor(QueuedAttachData* self, void* obj, uint8_t flag)
 {
     TESObjectREFR_GetHandle(obj, self);
-    self->b04 = flag;
+    self->RunMultiboundTest = flag;
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void* (*Fn)(void*);
     void* result = reinterpret_cast<Fn>(vtable[0x8C])(obj);
@@ -6145,26 +6145,26 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple_BSPointerHandle(OwnedOb
 // @f4 0x1403e7ba0
 namespace ns_std_unique_ptr_scalar_deleting_dtor_QueuedNodeAttaches {
 struct Object;
-struct Object2;
-struct Object3;
+struct QueuedNodeAttaches;
+struct NiNode;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    QueuedNodeAttaches* m0; // +0x0
 };
 
-struct Object2
+struct QueuedNodeAttaches
 {
-    Object3* m0; // +0x0
+    NiNode* m0; // +0x0
     uint8_t pad8[0x8];
     unsigned char m10; // +0x10
 };
 
-struct Object3
+struct NiNode
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -6179,12 +6179,12 @@ Object* std_unique_ptr_scalar_deleting_dtor_QueuedNodeAttaches(Object* apArg1, i
     void* value7 = apArg1->m0;
     if (apArg1->m0 != 0)
     {
-        Object2* value = apArg1->m0;
+        QueuedNodeAttaches* value = apArg1->m0;
         BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(&apArg1->m0->m10, apArg2);
         if (value->m0 != 0)
         {
-            Object3* value3 = value->m0;
-            long count0 = _InterlockedDecrement((long*)&value->m0->m8);
+            NiNode* value3 = value->m0;
+            long count0 = _InterlockedDecrement((long*)&value->m0->m_uiRefCount);
             if (count0 == 0)
             {
                 value3->vf1();
@@ -6268,9 +6268,9 @@ BSChildLockExtra* BSChildLockExtra_scalar_deleting_dtor(BSChildLockExtra* extra,
 
 // @f4 0x1403e7d10
 namespace ns_QueuedCellAttachManager_scalar_deleting_dtor {
-struct Object;
+struct QueuedCellAttachManager;
 
-struct Object
+struct QueuedCellAttachManager
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -6290,7 +6290,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-void* QueuedCellAttachManager_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* QueuedCellAttachManager_scalar_deleting_dtor(QueuedCellAttachManager* apArg1, int apArg2)
 {
     BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(&apArg1->m28, apArg2);
     BSTArray_Clear_QueuedNodeAttaches(&apArg1->m8, 1);
@@ -6317,17 +6317,17 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct SharedObject;
+struct NiNode;
 struct SharedObjectMethods
 {
-    void (*Destroy)(SharedObject*);
-    void (*DeleteThis)(SharedObject*);
+    void (*Destroy)(NiNode*);
+    void (*DeleteThis)(NiNode*);
 };
 
-struct SharedObject
+struct NiNode
 {
     SharedObjectMethods* methods;
-    long references;
+    long m_uiRefCount;
 };
 
 struct EntryList
@@ -6337,19 +6337,19 @@ struct EntryList
 
 void BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(EntryList* list);
 
-struct EntryOwner
+struct QueuedNodeAttaches
 {
-    SharedObject* shared;
+    NiNode* shared;
     void* owner;
     EntryList list;
-    EntryOwner* QueuedNodeAttaches_scalar_deleting_dtor(uint32_t flags);
+    QueuedNodeAttaches* QueuedNodeAttaches_scalar_deleting_dtor(uint32_t flags);
 };
 
-EntryOwner* EntryOwner::QueuedNodeAttaches_scalar_deleting_dtor(uint32_t flags)
+QueuedNodeAttaches* QueuedNodeAttaches::QueuedNodeAttaches_scalar_deleting_dtor(uint32_t flags)
 {
     BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(&list);
-    SharedObject* object = shared;
-    if (object && !_InterlockedDecrement(&object->references))
+    NiNode* object = shared;
+    if (object && !_InterlockedDecrement(&object->m_uiRefCount))
         object->methods->DeleteThis(object);
 
     if (flags & 1)
@@ -6390,8 +6390,8 @@ void* UpdateAllDecalsRefFunctor_scalar_deleting_dtor(void* object, uint32_t flag
 // @f4 0x1403e7e70
 namespace ns_BSTArray_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator_Add {
 // LOADED_CELL_DATA::AnimatedRefObject
-struct LOADED_CELL_DATA_AnimatedRefObject {
-    LOADED_CELL_DATA_AnimatedRefObject(const LOADED_CELL_DATA_AnimatedRefObject& other)
+struct AnimatedRefObject {
+    AnimatedRefObject(const AnimatedRefObject& other)
     {
         value0 = other.value0;
         value1 = other.value1;
@@ -6403,17 +6403,17 @@ struct LOADED_CELL_DATA_AnimatedRefObject {
 
 // BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>
 struct LOADED_CELL_DATA_AnimatedRefObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const LOADED_CELL_DATA_AnimatedRefObject& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const AnimatedRefObject& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t LOADED_CELL_DATA_AnimatedRefObjectArray::Add(const LOADED_CELL_DATA_AnimatedRefObject& item)
+uint32_t LOADED_CELL_DATA_AnimatedRefObjectArray::Add(const AnimatedRefObject& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(LOADED_CELL_DATA_AnimatedRefObject));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(AnimatedRefObject));
     if (index != (uint32_t)-1) {
-        new (&static_cast<LOADED_CELL_DATA_AnimatedRefObject*>(data)[index]) LOADED_CELL_DATA_AnimatedRefObject(item);
+        new (&static_cast<AnimatedRefObject*>(data)[index]) AnimatedRefObject(item);
     }
     return index;
 }
@@ -6461,9 +6461,9 @@ unsigned int BSTArray_Add_QueuedNodeAttaches(Object* apThis, Arg1* apArg1)
 namespace ns_BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_Add {
 extern "C" void* BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_Reserve(void* self);
 
-struct Data {
-    uint32_t value;
-    uint8_t flag;
+struct QueuedAttachData {
+    uint32_t hChildRef;
+    uint8_t RunMultiboundTest;
 };
 
 struct Obj {
@@ -6471,12 +6471,12 @@ struct Obj {
     uint32_t count;
 };
 
-extern "C" uint32_t BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_Add(Obj* self, Data* src)
+extern "C" uint32_t BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_Add(Obj* self, QueuedAttachData* src)
 {
     void* result = BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_Reserve(self);
     if (result != nullptr) {
-        *reinterpret_cast<uint32_t*>(result) = src->value;
-        *(reinterpret_cast<uint8_t*>(result) + 4) = src->flag;
+        *reinterpret_cast<uint32_t*>(result) = src->hChildRef;
+        *(reinterpret_cast<uint8_t*>(result) + 4) = src->RunMultiboundTest;
     }
     return self->count - 1;
 }
@@ -6487,9 +6487,9 @@ namespace ns_BSMultiBoundRoom_AddJoinedMultiBound {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 // Reference-counted object: refcount at +0x8, virtual slot 1 deletes it.
-struct RefObject
+struct BSMultiBound
 {
-    virtual ~RefObject();
+    virtual ~BSMultiBound();
     virtual void DeleteThis();
 
     volatile long refCount;
@@ -6498,7 +6498,7 @@ struct RefObject
 // Smart pointer that holds a reference to its object.
 struct Pointer
 {
-    Pointer(RefObject* p) throw() : object(p) { if (object) _InterlockedIncrement(&object->refCount); }
+    Pointer(BSMultiBound* p) throw() : object(p) { if (object) _InterlockedIncrement(&object->refCount); }
     ~Pointer() throw()
     {
         if (object && AtomicDecrement(&object->refCount) == 0)
@@ -6506,7 +6506,7 @@ struct Pointer
     }
     Pointer& operator=(const Pointer& other) throw()
     {
-        RefObject* old = object;
+        BSMultiBound* old = object;
         if (old != other.object)
         {
             if (other.object)
@@ -6518,7 +6518,7 @@ struct Pointer
         return *this;
     }
 
-    RefObject* object;
+    BSMultiBound* object;
 };
 
 struct ListItem
@@ -6557,16 +6557,16 @@ struct PointerList
     Allocator allocator;  // 0x190
 };
 
-struct Owner
+struct BSMultiBoundRoom
 {
-    void BSMultiBoundRoom_AddJoinedMultiBound(RefObject* object);
+    void BSMultiBoundRoom_AddJoinedMultiBound(BSMultiBound* object);
 
     char pad00[0x180];
     PointerList list;     // 0x180
 };
 
 // Appends the object to the list, holding a reference to it.
-void Owner::BSMultiBoundRoom_AddJoinedMultiBound(RefObject* object)
+void BSMultiBoundRoom::BSMultiBoundRoom_AddJoinedMultiBound(BSMultiBound* object)
 {
     Pointer pointer(object);
     list.AddTail(pointer);
@@ -6684,16 +6684,16 @@ void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_AddTail(Valu
 
 // @f4 0x1403e81f0
 namespace ns_NiTPointerListBase_AddTail_BSMultiBound {
-struct RefObject {
+struct BSMultiBound {
     virtual void slot0();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct ListNode {
     ListNode* next;
     ListNode* previous;
-    RefObject* item;
+    BSMultiBound* item;
 };
 
 struct List {
@@ -6705,18 +6705,18 @@ struct List {
 extern ListNode* BSPointerAllocator_Allocate(unsigned int* pool);
 
 // Appends a node holding a counted reference to the list.
-void NiTPointerListBase_AddTail_BSMultiBound(List* list, RefObject** value)
+void NiTPointerListBase_AddTail_BSMultiBound(List* list, BSMultiBound** value)
 {
     ListNode* node = BSPointerAllocator_Allocate(&list->count);
-    RefObject* old = node->item;
-    RefObject* item = *value;
+    BSMultiBound* old = node->item;
+    BSMultiBound* item = *value;
     if (old != item) {
         if (item) {
-            _InterlockedIncrement(&item->refCount);
+            _InterlockedIncrement(&item->m_uiRefCount);
         }
         node->item = item;
         if (old) {
-            unsigned int newRefCount = _InterlockedDecrement(&old->refCount);
+            unsigned int newRefCount = _InterlockedDecrement(&old->m_uiRefCount);
             if (newRefCount == 0) {
                 old->DeleteThis();
             }
@@ -7648,17 +7648,17 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerBSMultiBoundNodeEn
 
 // @f4 0x1403e8e70
 namespace ns_TESObjectLIGH_GetNoFlicker {
-struct Object;
+struct TESObjectLIGH;
 
-struct Object
+struct TESObjectLIGH
 {
 	char pad00[0x154];
-	unsigned int u154;
+	unsigned int data_flags;
 };
 
-unsigned char TESObjectLIGH_GetNoFlicker(Object* apThis)
+unsigned char TESObjectLIGH_GetNoFlicker(TESObjectLIGH* apThis)
 {
-	unsigned int u1542 = apThis->u154;
+	unsigned int u1542 = apThis->data_flags;
 	if (!((unsigned char)(u1542 >> 3) & 1))
 	{
 	if (!((unsigned char)(u1542 >> 6) & 1))
@@ -7678,23 +7678,23 @@ unsigned char TESObjectLIGH_GetNoFlicker(Object* apThis)
 
 // @f4 0x1403e8ea0
 namespace ns_TESForm_GetReflectedByAutoWater {
-struct Record
+struct TESForm
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned __int64 SourceFiles;
+    unsigned int iFormFlags;
 };
-unsigned char TESForm_GetReflectedByAutoWater(const Record* record)
+unsigned char TESForm_GetReflectedByAutoWater(const TESForm* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 28);
+    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 28);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESForm_GetReflectedByAutoWater
 
 // @f4 0x1403e8eb0
 namespace ns_Sky_GetSkyStaticColor {
-struct Obj { char m_pad[1]; };
-Obj* Sky_GetSkyStaticColor(Obj* self) { return (Obj*)(self + 0x144); }
+struct Sky { char m_pad[1]; };
+Sky* Sky_GetSkyStaticColor(Sky* self) { return (Sky*)(self + 0x144); }
 }   // namespace ns_Sky_GetSkyStaticColor
 
 // @f4 0x1403e8ec0
@@ -9040,11 +9040,11 @@ void BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference_8(HashMap* map, const
 
 // @f4 0x1403eabe0
 namespace ns_BSOcclusionShape_SetRotation {
-struct Row
+struct NiPoint4
 {
     float v[4];
 
-    Row& operator=(const Row& o) throw()
+    NiPoint4& operator=(const NiPoint4& o) throw()
     {
         Set(o.v[0], o.v[1], o.v[2], o.v[3]);
         return *this;
@@ -9059,54 +9059,54 @@ struct Row
     }
 };
 
-struct Transform34
+struct NiMatrix3
 {
-    Row rows[3];
+    NiPoint4 rows[3];
 };
 
-struct Holder
+struct BSOcclusionShape
 {
     char pad00[0x20];
-    Transform34 transform;    // 0x20
+    NiMatrix3 transform;    // 0x20
     char pad50[4];
-    bool dirty;                         // 0x54
+    bool bDirtyVertices;                         // 0x54
 
-    void BSOcclusionShape_SetRotation(const Transform34& value);
+    void BSOcclusionShape_SetRotation(const NiMatrix3& value);
 };
 
-void Holder::BSOcclusionShape_SetRotation(const Transform34& value)
+void BSOcclusionShape::BSOcclusionShape_SetRotation(const NiMatrix3& value)
 {
     for (int i = 0; i < 3; ++i)
         transform.rows[i] = value.rows[i];
-    dirty = true;
+    bDirtyVertices = true;
 }
 }   // namespace ns_BSOcclusionShape_SetRotation
 
 // @f4 0x1403eac50
 namespace ns_BSPortal_SetSharedGeometryNode {
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct BSPortalSharedNode {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long refCount;
 };
 
 // An object holding a counted pointer at +0x140.  src: reasoned name
-struct Holder {
+struct BSPortal {
     char unknown000[0x140];
-    RefObject* object;
+    BSPortalSharedNode* spSharedGeometry;
 
-    void BSPortal_SetSharedGeometryNode(RefObject* other);
+    void BSPortal_SetSharedGeometryNode(BSPortalSharedNode* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BSPortal_SetSharedGeometryNode(RefObject* other)
+void BSPortal::BSPortal_SetSharedGeometryNode(BSPortalSharedNode* other)
 {
-    RefObject* old = object;
+    BSPortalSharedNode* old = spSharedGeometry;
     if (old != other) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        spSharedGeometry = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis();
     }
@@ -9243,7 +9243,7 @@ void HandleDetail_AsKeyStorage_SetValue_TESForm(Object* obj, void** ptr)
 
 // @f4 0x1403ead10
 namespace ns_HandleDetail_AsKeyStorage_SetValue_NiPointer {
-class RefObject
+class BSMultiBoundNode
 {
 public:
     virtual void v0();
@@ -9254,13 +9254,13 @@ public:
 struct RefHolder
 {
     void* unk00;
-    RefObject* ptr;   // 0x08
+    BSMultiBoundNode* ptr;   // 0x08
 };
 
-void HandleDetail_AsKeyStorage_SetValue_NiPointer(RefHolder* self, RefObject** other)
+void HandleDetail_AsKeyStorage_SetValue_NiPointer(RefHolder* self, BSMultiBoundNode** other)
 {
-    RefObject* newObj = *other;
-    RefObject* oldObj = self->ptr;
+    BSMultiBoundNode* newObj = *other;
+    BSMultiBoundNode* oldObj = self->ptr;
     if (oldObj != newObj)
     {
         if (newObj)

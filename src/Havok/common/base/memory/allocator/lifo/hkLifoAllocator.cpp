@@ -11,21 +11,21 @@
 
 // @f4 0x141506b70
 namespace ns_hkLifoAllocator_ctor {
-struct Object;
+struct hkLifoAllocator;
 
-struct Object
+struct hkLifoAllocator
 {
     void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
+    void* m_impl; // +0x8
+    int m_slabSize; // +0x10
 };
 
 extern unsigned char hkLifoAllocator_vftable[];
 
-Object* hkLifoAllocator_ctor(Object* apArg1, int apArg2)
+hkLifoAllocator* hkLifoAllocator_ctor(hkLifoAllocator* apArg1, int apArg2)
 {
-    apArg1->m8 = 0;
-    apArg1->m10 = apArg2;
+    apArg1->m_impl = 0;
+    apArg1->m_slabSize = apArg2;
     apArg1->m0 = hkLifoAllocator_vftable;
     return apArg1;
 }
@@ -33,7 +33,7 @@ Object* hkLifoAllocator_ctor(Object* apArg1, int apArg2)
 
 // @f4 0x141506b90
 namespace ns_hkLifoAllocator_init {
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void* unk00();
     virtual void* unk08(uint32_t size);
@@ -47,58 +47,58 @@ struct Range
     uint32_t unk0c;
 };
 
-struct Object
+struct Implementation
 {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
+    uint64_t m_nonLifoFrees_m_data;
+    uint32_t m_nonLifoFrees_m_size;
+    uint32_t m_nonLifoFrees_m_capacityAndFlags;
+    uint64_t m_slabPtrs_m_data;
+    uint32_t m_slabPtrs_m_size;
+    uint32_t m_slabPtrs_m_capacityAndFlags;
+    uint32_t m_numExternalAllocations;
 };
 
-struct Result
+struct hkLifoAllocator
 {
     uint64_t unk00;
-    Object* buffer;
+    Implementation* m_impl;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    Allocator* allocator;
+    uint64_t m_cur;
+    uint64_t m_end;
+    uint64_t m_firstNonLifoEnd;
+    uint64_t m_cachedEmptySlab;
+    uint64_t m_slabAllocator;
+    uint64_t m_largeAllocator;
+    hkMemoryAllocator* m_internalAllocator;
 };
 
-void hkLifoAllocator_init(Result* result, uint64_t a, uint64_t b, Allocator* allocator)
+void hkLifoAllocator_init(hkLifoAllocator* result, uint64_t a, uint64_t b, hkMemoryAllocator* allocator)
 {
-    Object* buffer = (Object*)allocator->unk08(0x28);
+    Implementation* buffer = (Implementation*)allocator->unk08(0x28);
 
     if (buffer != 0)
     {
-        buffer->unk00 = 0;
-        buffer->unk08 = 0;
-        buffer->unk0c = 0x80000000;
-        buffer->unk10 = 0;
-        buffer->unk18 = 0;
-        buffer->unk1c = 0x80000000;
-        buffer->unk20 = 0;
+        buffer->m_nonLifoFrees_m_data = 0;
+        buffer->m_nonLifoFrees_m_size = 0;
+        buffer->m_nonLifoFrees_m_capacityAndFlags = 0x80000000;
+        buffer->m_slabPtrs_m_data = 0;
+        buffer->m_slabPtrs_m_size = 0;
+        buffer->m_slabPtrs_m_capacityAndFlags = 0x80000000;
+        buffer->m_numExternalAllocations = 0;
     }
     else
     {
         buffer = 0;
     }
 
-    result->unk38 = a;
-    result->unk40 = b;
-    result->buffer = buffer;
-    result->unk18 = 0;
-    result->unk20 = 0;
-    result->unk28 = 0;
-    result->unk30 = 0;
-    result->allocator = allocator;
+    result->m_slabAllocator = a;
+    result->m_largeAllocator = b;
+    result->m_impl = buffer;
+    result->m_cur = 0;
+    result->m_end = 0;
+    result->m_firstNonLifoEnd = 0;
+    result->m_cachedEmptySlab = 0;
+    result->m_internalAllocator = allocator;
 }
 }   // namespace ns_hkLifoAllocator_init
 
@@ -206,27 +206,27 @@ void* hkLifoAllocator::blockAlloc(int numBytesIn)
 
 // @f4 0x141506d80
 namespace ns_hkLifoAllocator_blockFree {
-struct Object
+struct hkLifoAllocator
 {
     uint8_t unk00[0x10];
-    int32_t size;
+    int32_t m_slabSize;
     uint8_t unk14[0x18 - 0x14];
-    void* end;
+    void* m_cur;
     uint8_t unk20[0x28 - 0x20];
-    void* unk28;
+    void* m_firstNonLifoEnd;
 };
 
-void hkLifoAllocator_slowBlockFree(Object* allocator, void* ptr, uint32_t size);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, void* ptr, uint32_t size);
 
-void hkLifoAllocator_blockFree(Object* allocator, void* ptr, uint32_t size)
+void hkLifoAllocator_blockFree(hkLifoAllocator* allocator, void* ptr, uint32_t size)
 {
     int32_t alignedSize = (int32_t)((size + 0xF) & 0xFFFFFFF0);
 
-    if ((int32_t)size <= allocator->size)
+    if ((int32_t)size <= allocator->m_slabSize)
     {
-        if ((char*)ptr + alignedSize == (char*)allocator->end && allocator->unk28 != ptr)
+        if ((char*)ptr + alignedSize == (char*)allocator->m_cur && allocator->m_firstNonLifoEnd != ptr)
         {
-            allocator->end = ptr;
+            allocator->m_cur = ptr;
             return;
         }
     }
@@ -315,21 +315,21 @@ void hkLifoAllocator::bufFree(void* p, int numBytes) {
 
 // @f4 0x141506e40
 namespace ns_hkLifoAllocator_bufRealloc {
-class Allocator {
+class hkLifoAllocator {
 public:
     virtual void unk00();
     virtual void* unk08(uint32_t size);
     virtual void unk10(void* base, uint32_t size);
 
-    uint64_t field08;
+    uint64_t m_impl;
     uint64_t field10;
-    uint64_t committed;
-    uint64_t capacity;
+    uint64_t m_cur;
+    uint64_t m_end;
 };
 
 void hkMemUtil_memCpy(void* destination, const void* source, uint32_t size);
 
-void* hkLifoAllocator_bufRealloc(Allocator* allocator, void* base, uint32_t offset, uint32_t* used)
+void* hkLifoAllocator_bufRealloc(hkLifoAllocator* allocator, void* base, uint32_t offset, uint32_t* used)
 {
     uint32_t alignedOffset = (offset + 0xf) & 0xfffffff0;
     uint32_t alignedUsed = (*used + 0xf) & 0xfffffff0;
@@ -337,10 +337,10 @@ void* hkLifoAllocator_bufRealloc(Allocator* allocator, void* base, uint32_t offs
     *used = alignedUsed;
 
     int64_t offsetEnd = (int64_t)(int)alignedOffset + (int64_t)base;
-    if ((uint64_t)offsetEnd == allocator->committed &&
-        (uint64_t)((int64_t)(int)alignedUsed + (int64_t)base) <= allocator->capacity)
+    if ((uint64_t)offsetEnd == allocator->m_cur &&
+        (uint64_t)((int64_t)(int)alignedUsed + (int64_t)base) <= allocator->m_end)
     {
-        allocator->committed = (uint64_t)((int64_t)(int)alignedUsed + (int64_t)base);
+        allocator->m_cur = (uint64_t)((int64_t)(int)alignedUsed + (int64_t)base);
         return base;
     }
 
@@ -419,11 +419,11 @@ namespace ns_hkLifoAllocator_slowBlockFree {
 // src: PC_PDB_2019 0x141507190
 
 
-struct LifoImplementation
+struct Implementation
 {
-    uint64_t reserved0;
+    uint64_t m_nonLifoFrees_m_data;
     uint64_t reserved1;
-    uint64_t reserved2;
+    uint64_t m_slabPtrs_m_data;
     uint64_t reserved3;
     uint32_t m_numExternalAllocations; // 0x20
 };
@@ -431,7 +431,7 @@ struct LifoImplementation
 class hkLifoAllocator : public hkMemoryAllocator
 {
 public:
-    LifoImplementation* m_impl;            // 0x08
+    Implementation* m_impl;            // 0x08
     const int m_slabSize;                  // 0x10
     void* m_cur;                           // 0x18
     void* m_end;                           // 0x20

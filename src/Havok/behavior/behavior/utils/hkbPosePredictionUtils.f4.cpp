@@ -56,7 +56,7 @@ public:
 };
 
 struct hkaSkeletonX { char pad[0x18]; const short *m_parentIndices; };
-struct hkbCharacterSetupX { char pad[0x20]; hkaSkeletonX *m_skeleton; };
+struct hkbCharacterSetup { char pad[0x20]; hkaSkeletonX *m_skeleton; };
 
 extern void hkbBehaviorGraph_generate_bool(hkbBehaviorGraph *self, class hkbContext const &context, class hkbGeneratorOutput &output, bool setCharacterPose, float timeOffset, bool doUpdateActiveNodesFirst) throw();
 extern void hkaSkeletonUtils_transformLocalBoneToModelBone(int boneIndex, short const *parentIndices, class hkQsTransformf const *poseLocal, class hkQsTransformf &boneModelOut) throw();
@@ -73,7 +73,7 @@ public:
   char pad0[0x30];
   hkbGeneratorOutput *m_generatorOutput;
   char pad1[0x40];
-  hkbCharacterSetupX *m_setup;
+  hkbCharacterSetup *m_setup;
   hkbBehaviorGraph *m_behaviorGraph;
 };
 

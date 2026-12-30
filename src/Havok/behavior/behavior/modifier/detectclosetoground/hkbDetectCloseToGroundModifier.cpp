@@ -89,19 +89,19 @@ hkbDetectCloseToGroundModifier::hkbDetectCloseToGroundModifier()
 
 // @f4 0x141ecf220
 namespace ns_hkbDetectCloseToGroundModifier_ctor_2 {
-struct Object;
+struct hkbDetectCloseToGroundModifier;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkbDetectCloseToGroundModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
     unsigned char m58; // +0x58
     uint8_t pad59[0x1f];
-    unsigned char m78; // +0x78
+    unsigned char m_isCloseToGround; // +0x78
 };
 
 struct Object2
@@ -124,16 +124,16 @@ extern unsigned char hkbDetectCloseToGroundModifier_vftable[];
 void hkString_memCpy(Object3*, void*, int);
 void hkbNode_ctor(void*, void*);
 
-void* hkbDetectCloseToGroundModifier_ctor(Object* apArg1, Object2* apArg2)
+void* hkbDetectCloseToGroundModifier_ctor(hkbDetectCloseToGroundModifier* apArg1, Object2* apArg2)
 {
     hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = apArg2->m50;
+    apArg1->m_enable = apArg2->m50;
     apArg1->m0 = hkbDetectCloseToGroundModifier_vftable;
     Object3* sub = (Object3*)&apArg1->m58;
     sub->m0 = 0xffffffff;
     sub->m8 = 0;
-    apArg1->m78 = 0;
+    apArg1->m_isCloseToGround = 0;
     hkString_memCpy(sub, &apArg2->m58, 0x20);
     return apArg1;
 }
@@ -520,12 +520,12 @@ hkbDetectCloseToGroundModifier::hkbDetectCloseToGroundModifier(hkFinishLoadedObj
 
 // @f4 0x141ecf690
 namespace ns_hkbDetectCloseToGroundModifier_dtor {
-struct Object;
+struct hkbDetectCloseToGroundModifier;
 
-struct Object
+struct hkbDetectCloseToGroundModifier
 {
     uint8_t pad0[0x60];
-    void* m60; // +0x60
+    void* m_closeToGroundEvent_m_payload; // +0x60
 };
 
 void hkbNode_dtor(void*);
@@ -549,13 +549,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbDetectCloseToGroundModifier_dtor(Object* apArg1)
+void hkbDetectCloseToGroundModifier_dtor(hkbDetectCloseToGroundModifier* apArg1)
 {
-    if (apArg1->m60 != 0)
+    if (apArg1->m_closeToGroundEvent_m_payload != 0)
     {
-        HkRemoveReference(apArg1->m60);
+        HkRemoveReference(apArg1->m_closeToGroundEvent_m_payload);
     }
-    apArg1->m60 = 0;
+    apArg1->m_closeToGroundEvent_m_payload = 0;
     hkbNode_dtor(apArg1);
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_dtor

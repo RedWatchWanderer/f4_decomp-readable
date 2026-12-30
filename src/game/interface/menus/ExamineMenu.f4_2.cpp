@@ -630,18 +630,18 @@ struct InventoryEntries {
     BSTArrayHeapAllocator_dtor(&storage);
   }
 };
-struct ChangeEvents {
+struct BSSpinLock {
   char state[0x60];
-  ~ChangeEvents() { BSTEventSource_InvInterfaceStateChangeEvent_dtor(this); }
+  ~BSSpinLock() { BSTEventSource_InvInterfaceStateChangeEvent_dtor(this); }
 };
 class InventoryUserUIInterface {
-  ChangeEvents events;
+  BSSpinLock events;
   InventoryEntries entries;
   unsigned char state[8];
 };
-struct ModItemHandle {
-  unsigned id;
-  ~ModItemHandle() { InventoryInterface_Handle_dtor(this); }
+struct Handle {
+  unsigned uiID;
+  ~Handle() { InventoryInterface_Handle_dtor(this); }
 };
 struct ScrapMap {
   char policy[8], table[40];
@@ -717,7 +717,7 @@ public:
   MenuArray<void *> componentItems;
   char componentState[0x370 - 0x358];
   InventoryUserUIInterface InvInterface;
-  ModItemHandle hModItem;
+  Handle hModItem;
   unsigned ModStack;
   ScrapMap ScrappableItemsMap;
   MenuArray<void *> ScrappingArrayA, SlotObjects;
@@ -750,7 +750,7 @@ ExamineMenu::~ExamineMenu() {
   MenuCursor_SetCursorConstraints(BSTSingletonSDMBase_pinstanceS_MenuCursor, MenuCursorLeftPct, MenuCursorRightPct,
                 MenuCursorTopPct, MenuCursorBottomPct);
   if (InspectingFeaturedItem)
-    BGSInventoryInterface_SetPlayerHasTakenStack(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hModItem.id, ModStack);
+    BGSInventoryInterface_SetPlayerHasTakenStack(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hModItem.uiID, ModStack);
   BSTSingletonSDMBase_pinstanceS_PlayerControls->active = false;
   BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Unk08(true);
   spInputLayer.clear();

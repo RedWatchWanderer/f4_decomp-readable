@@ -10,17 +10,17 @@
 
 // @f4 0x1428a24b0
 namespace ns_BSCombinedNode_ctor {
-struct Object;
+struct BSCombinedNode;
 
-struct Object
+struct BSCombinedNode
 {
 	void** pVtable;
 };
 
 extern void* BSCombinedNode_vftable[];
-void NiNode_ctor(Object*, unsigned int);
+void NiNode_ctor(BSCombinedNode*, unsigned int);
 
-Object* BSCombinedNode_ctor(Object* apThis)
+BSCombinedNode* BSCombinedNode_ctor(BSCombinedNode* apThis)
 {
 	NiNode_ctor(apThis, 0);
 	apThis->pVtable = BSCombinedNode_vftable;
@@ -126,7 +126,7 @@ uint32_t BSCombinedNode_lambda_92e46936_operator_call(void* context, Object* obj
 
 // @f4 0x1428a2580
 namespace ns_BSCombinedNode_lambda_92e46936_helper_func_cdecl {
-class Object {
+class BSGeometry {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -183,7 +183,7 @@ public:
 };
 
 // Calls slot 51 and returns 0.
-uint32_t BSCombinedNode_lambda_92e46936_helper_func_cdecl(Object* object)
+uint32_t BSCombinedNode_lambda_92e46936_helper_func_cdecl(BSGeometry* object)
 {
     object->Run();
     return 0;
@@ -334,7 +334,7 @@ uint32_t BSCombinedNode_lambda_aa06b2d0_operator_call(void* context, Object* obj
 
 // @f4 0x1428a2620
 namespace ns_BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl {
-class Object {
+class BSGeometry {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -391,7 +391,7 @@ public:
 };
 
 // Calls slot 51 and returns 0.
-uint32_t BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl(Object* object)
+uint32_t BSCombinedNode_lambda_aa06b2d0_helper_func_cdecl(BSGeometry* object)
 {
     object->Run();
     return 0;

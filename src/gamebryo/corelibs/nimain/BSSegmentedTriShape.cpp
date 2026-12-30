@@ -36,12 +36,12 @@ struct VTable {
     void* slot_d8;
 };
 
-struct Object {
+struct BSSegmentedTriShape {
     uint64_t unk_field_2[42];
     VTable* vtable;
 };
 
-extern "C" void BSSegmentedTriShape_LoadBinary(Object* self, void* arg)
+extern "C" void BSSegmentedTriShape_LoadBinary(BSSegmentedTriShape* self, void* arg)
 {
     NiTriShape_LoadBinary(self);
     VTable* vt = self->vtable;
@@ -133,9 +133,9 @@ public:
 };
 
 // segment data member: ctor at 0x141b9c4b0
-struct Segments_BSGeometrySegmentData_ctor
+struct BSGeometrySegmentData
 {
-    Segments_BSGeometrySegmentData_ctor() throw();
+    BSGeometrySegmentData() throw();
 
     char data[0x40];
 };
@@ -146,7 +146,7 @@ class BSSegmentedTriShape : public BSTriShape_NiTriShape_ctor
 public:
     virtual ~BSSegmentedTriShape() throw();
 
-    Segments_BSGeometrySegmentData_ctor segments;    // 0x150
+    BSGeometrySegmentData segments;    // 0x150
 };
 
 BSSegmentedTriShape* BSSegmentedTriShape_CreateObject()
@@ -158,60 +158,60 @@ BSSegmentedTriShape* BSSegmentedTriShape_CreateObject()
 
 // @f4 0x141bc52e0
 namespace ns_BSSegmentedTriShape_dtor {
-struct Member150
+struct BSGeometrySegmentData
 {
 	char data[0x8];
 };
 
-struct Object
+struct BSSegmentedTriShape
 {
 	void** pVtable;
 	char pad08[0x148];
-	Member150 k150;
+	BSGeometrySegmentData SegmentData;
 };
 extern void* BSSegmentedTriShape_vftable[];
 void BSGeometrySegmentData_dtor(void* apThis);
-void NiTriShape_dtor(Object* apThis);
+void NiTriShape_dtor(BSSegmentedTriShape* apThis);
 
-void BSSegmentedTriShape_dtor(Object* apThis)
+void BSSegmentedTriShape_dtor(BSSegmentedTriShape* apThis)
 {
 	apThis->pVtable = BSSegmentedTriShape_vftable;
-	BSGeometrySegmentData_dtor(&apThis->k150);
+	BSGeometrySegmentData_dtor(&apThis->SegmentData);
 	NiTriShape_dtor(apThis);
 }
 }   // namespace ns_BSSegmentedTriShape_dtor
 
 // @f4 0x141bc5390
 namespace ns_BSSegmentedTriShape_ctor {
-struct Member150
+struct BSGeometrySegmentData
 {
 	char data[0x8];
 };
 
-struct Object
+struct BSSegmentedTriShape
 {
 	void** pVtable;
 	char pad08[0x148];
-	Member150 k150;
+	BSGeometrySegmentData SegmentData;
 };
-void NiTriShape_ctor(Object* apThis);
+void NiTriShape_ctor(BSSegmentedTriShape* apThis);
 extern void* BSSegmentedTriShape_vftable[];
 void BSGeometrySegmentData_ctor(void* apThis);
 
-Object* BSSegmentedTriShape_ctor(Object* apThis)
+BSSegmentedTriShape* BSSegmentedTriShape_ctor(BSSegmentedTriShape* apThis)
 {
 	NiTriShape_ctor(apThis);
 	apThis->pVtable = BSSegmentedTriShape_vftable;
-	BSGeometrySegmentData_ctor(&apThis->k150);
+	BSGeometrySegmentData_ctor(&apThis->SegmentData);
 	return apThis;
 }
 }   // namespace ns_BSSegmentedTriShape_ctor
 
 // @f4 0x141bc5400
 namespace ns_BSSegmentedTriShape_scalar_deleting_dtor {
-struct Object;
+struct BSSegmentedTriShape;
 
-struct Object
+struct BSSegmentedTriShape
 {
     void* m0; // +0x0
     uint8_t pad8[0x148];
@@ -226,7 +226,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSGeometrySegmentData_dtor(void*, int);
 void* NiTriShape_dtor(void*);
 
-void* BSSegmentedTriShape_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSSegmentedTriShape_scalar_deleting_dtor(BSSegmentedTriShape* apArg1, int apArg2)
 {
     apArg1->m0 = BSSegmentedTriShape_vftable;
     BSGeometrySegmentData_dtor(&apArg1->m150, apArg2);

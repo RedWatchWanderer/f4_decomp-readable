@@ -1271,7 +1271,7 @@ union Slot
     uint32_t low;
 };
 
-struct Comparable
+struct IFunction
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -1287,7 +1287,7 @@ struct Comparable
 
 extern "C" void BSFixedString_ctor(String*);
 
-bool BSScript_LinkerProcessor_FunctionSignaturesMatch(void* unused, Comparable* first, Comparable* second)
+bool BSScript_LinkerProcessor_FunctionSignaturesMatch(void* unused, IFunction* first, IFunction* second)
 {
     Slot slotFirst;
     Slot slotSecond;
@@ -1936,7 +1936,7 @@ struct LinkerProcessor
 };
 
 // Q5: private stand-in; src: reasoned
-struct UnlinkedObject
+struct Object
 {
     char pad0[0xc0];
     BSFixedString sName;          // +0xc0
@@ -2034,7 +2034,7 @@ struct VarFunctor
 struct lambda_686b088df364aa8385e73fa855effd8f
 {
     int operator()(BSFixedString* asName, ObjStruct* apStruct);
-    UnlinkedObject* pObject;      // +0
+    Object* pObject;      // +0
     LinkerProcessor* pLinker;     // +8
 };
 
@@ -2071,7 +2071,7 @@ void* BSTObjectArenaScrapAlloc_Allocate(void* pAllocator, unsigned int uiSize);
 void BSTBTreePolicy_dtor_BSFixedString_BSTScrapSet(void* pPolicy);
 BSFixedString BSScript_MakeFullyQualifiedStructName(const char* pName1, const char* pName2);
 void BSScript_StructTypeInfo_ReserveVarSize(StructTypeInfo* pTypeInfo, unsigned int uiSize);
-const StructOrderInfo* BSScript_GetStructOrderInfo(const UnlinkedObject* pObject, const BSFixedString* pName);
+const StructOrderInfo* BSScript_GetStructOrderInfo(const Object* pObject, const BSFixedString* pName);
 int BSScriptLinkerProcessor_lambda_1ce07dc8_operator_call(VarFunctor* pFunctor, const ObjVariable* pVariable);
 void BSTScatterTableBase_ForEachImpl_lambda_0683644a(void* pTable, ForEachFunctor* pFunctor);
 

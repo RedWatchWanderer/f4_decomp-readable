@@ -34,12 +34,12 @@ struct MemCtxScope { int32_t saved; MemCtxScope(int32_t v) { saved = etMemContex
 static inline void MemFree(void* p) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false); }
 inline void GROUP_REACTION::operator delete(void* p) { MemFree(p); }
 inline void ReactionList::operator delete(void* p) { MemFree(p); }
-class LocalTESReactionForm {
+class TESReactionForm {
 public:
   void* vt0; ReactionList m_reactionList; uint8_t m_cGroupFormType;
   void TESReactionForm_FreeReactionList();
 };
-void LocalTESReactionForm::TESReactionForm_FreeReactionList()
+void TESReactionForm::TESReactionForm_FreeReactionList()
 {
   MemCtxScope scope(0x62);
   while (m_reactionList.m_item) {

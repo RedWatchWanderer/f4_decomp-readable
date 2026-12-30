@@ -10,17 +10,17 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // src: reasoned name, a binary input stream with a running byte position
-class BinaryInputStream
+class NiBinaryStream
 {
 public:
-    virtual ~BinaryInputStream();
+    virtual ~NiBinaryStream();
     virtual void Seek(int offset);
     virtual void GetPosition();
     virtual void SetPosition();
     virtual void SetEndianSwap();
     virtual size_t Read(void* buffer, unsigned int size);
 
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream;
@@ -31,35 +31,35 @@ class NiStream
 public:
     void Read(void* buffer, unsigned int size)
     {
-        BinaryInputStream* input = binaryInput;
-        input->position += input->Read(buffer, size);
+        NiBinaryStream* input = binaryInput;
+        input->m_uiAbsoluteCurrentPos += input->Read(buffer, size);
     }
 
 private:
     // src: reasoned names for the stream state preceding its binary input
     void* vtable;
     void* streamState[114];
-    BinaryInputStream* binaryInput;
+    NiBinaryStream* binaryInput;
 };
 
 // src: reasoned name, a member initialized separately within each morph target
-class MorphTargetName;
-void BSFixedString_ctor(MorphTargetName* name) throw();
+class BSFixedString;
+void BSFixedString_ctor(BSFixedString* name) throw();
 
-class MorphTargetName
+class BSFixedString
 {
 public:
-    MorphTargetName() throw() { BSFixedString_ctor(this); }
+    BSFixedString() throw() { BSFixedString_ctor(this); }
 
 private:
-    const char* string;
+    const char* pData;
 };
 
 // src: reasoned name, one set of vertex data and animation keys for a morph
 struct MorphTarget
 {
     void* vertices;
-    MorphTargetName name;
+    BSFixedString name;
     unsigned int keyCount;
     void* keys;
 

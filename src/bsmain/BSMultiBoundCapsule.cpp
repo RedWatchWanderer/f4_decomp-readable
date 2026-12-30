@@ -33,10 +33,10 @@ public:
 
 void BSMultiBoundShape_CopyMembers(void* source, void* clone, void* arg) throw();   // copies the base part
 
-struct LocalNiPoint3
+struct NiPoint3
 {
     float x, y, z;
-    LocalNiPoint3& operator=(const LocalNiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 
 // src: RTTI (class name)
@@ -59,8 +59,8 @@ public:
         return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
     }
 
-    LocalNiPoint3 pointA;   // 0x18
-    LocalNiPoint3 pointB;   // 0x24
+    NiPoint3 pointA;   // 0x18
+    NiPoint3 pointB;   // 0x24
     float radius;                // 0x30
 };
 
@@ -172,9 +172,9 @@ uint64_t BSMultiBoundCapsule_SaveBinary(uint64_t self, uint64_t arStream)
 
 // @f4 0x141cfd2f0
 namespace ns_BSMultiBoundCapsule_CreateObject {
-struct Result1;
+struct NiObject;
 
-struct Result1
+struct NiObject
 {
 	void** pVtable;
 };
@@ -183,15 +183,15 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSMultiBoundCapsule_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void BSMultiBoundShape_ctor(Result1*);
+void BSMultiBoundShape_ctor(NiObject*);
 
-Result1* BSMultiBoundCapsule_CreateObject()
+NiObject* BSMultiBoundCapsule_CreateObject()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
 	if (r1)
 	{
 	BSMultiBoundShape_ctor(r1);
@@ -321,9 +321,9 @@ void BSMultiBoundCapsule_GetNiBound(BSMultiBoundCapsule*)
 
 // @f4 0x141cfd400
 namespace ns_CreateNS_BSMultiBoundCapsule_Create {
-struct Result1;
+struct NiObject;
 
-struct Result1
+struct NiObject
 {
 	void** pVtable;
 };
@@ -332,15 +332,15 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSMultiBoundCapsule_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void BSMultiBoundShape_ctor(Result1*);
+void BSMultiBoundShape_ctor(NiObject*);
 
-Result1* CreateNS_BSMultiBoundCapsule_Create()
+NiObject* CreateNS_BSMultiBoundCapsule_Create()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
 	if (r1)
 	{
 	BSMultiBoundShape_ctor(r1);

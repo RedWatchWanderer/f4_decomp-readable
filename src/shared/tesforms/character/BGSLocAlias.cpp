@@ -77,16 +77,16 @@ struct AliasData;
 AliasData* TESCondition_ctor(void* memory);
 
 // The pooled string holding the alias name.
-struct AliasName {
-    const char* data;
+struct BSFixedString {
+    const char* pData;
 };
 
-AliasName* BSFixedString_ctor_char(AliasName* name, const char* text);
+BSFixedString* BSFixedString_ctor_char(BSFixedString* name, const char* text);
 
 // A location alias being constructed: the base alias fields followed by the location ones.
-struct LocationAlias {
+struct BGSLocAlias {
     const void* dispatch;           // 0x00
-    AliasName name;       // 0x08
+    BSFixedString name;       // 0x08
     uint64_t unk10;                 // 0x10
     int32_t unk18;                  // 0x18
     uint32_t unk1c;                 // 0x1c
@@ -100,7 +100,7 @@ struct LocationAlias {
     int32_t unk58;                  // 0x58
 };
 
-LocationAlias* BGSLocAlias_ctor(LocationAlias* alias)
+BGSLocAlias* BGSLocAlias_ctor(BGSLocAlias* alias)
 {
     alias->dispatch = BGSBaseAlias_vftable;
     BSFixedString_ctor_char(&alias->name, 0);
@@ -306,12 +306,12 @@ struct BSTScatterTable
 
 typedef BSTScatterTable<uint64_t, uint64_t, WorldCellSecondaryMapTag> AliasRefTable;
 
-struct AliasConditions
+struct TESCondition
 {
-    void* head;
+    void* pHead;
 };
 
-class QuestAlias
+class BGSLocAlias
 {
 public:
     bool BGSLocAlias_Load(TESFile* file);
@@ -327,7 +327,7 @@ public:
     uint64_t         locationID;     // +0x28
     uint64_t         keywordID;      // +0x30
     uint64_t         equipID;        // +0x38
-    AliasConditions* conditions;     // +0x40
+    TESCondition* conditions;     // +0x40
     uint32_t         forcedRef;      // +0x48
     uint32_t         aliasRef;       // +0x4c
     uint32_t         aliasLink;      // +0x50
@@ -338,7 +338,7 @@ public:
 int32_t  TESFile_GetTESChunk(TESFile* file);
 bool     TESFile_NextChunk(TESFile* file);
 bool     TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
-void     TESCondition_Load(AliasConditions* conditions, TESFile* file);
+void     TESCondition_Load(TESCondition* conditions, TESFile* file);
 void*    BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 uint32_t BGSStoryEventManager_GetEventIndex(void* quests, uint32_t id);
 uint32_t BGSStoryEventManager_GetEventMemberIndex(void* quests, uint32_t id, uint32_t link);
@@ -354,7 +354,7 @@ inline uint32_t AliasHash(void* key)
     return hash;
 }
 
-bool QuestAlias::BGSLocAlias_Load(TESFile* file)
+bool BGSLocAlias::BGSLocAlias_Load(TESFile* file)
 {
     if (!file || TESFile_GetTESChunk(file) != 0x534c4c41)
         return false;
@@ -455,7 +455,7 @@ bool QuestAlias::BGSLocAlias_Load(TESFile* file)
             return false;
         chunk = TESFile_GetTESChunk(file);
     }
-    if (fillType == 0 && !conditions->head)
+    if (fillType == 0 && !conditions->pHead)
         fillType = 1;
     return true;
 }
@@ -529,13 +529,13 @@ extern "C" void* TESQuest_GetAliasedLoc(void* self, uint32_t a);
 extern "C" void TESQuest_ForceLocIntoAlias(void* self, uint32_t a, void* b);
 extern "C" void TESQuest_ClearLocAlias(void* self, void* b);
 
-struct Cls {
+struct BGSLocAlias {
     void** vtbl;
     uint8_t unk08[8];
-    void* unk10;
-    uint32_t unk18;
+    void* pOwningQuest;
+    uint32_t uiAliasID;
     uint8_t unk1c[0x38];
-    uint32_t unk54;
+    uint32_t uiExternalAlias;
 };
 
 struct Sub {
@@ -543,9 +543,9 @@ struct Sub {
     uint8_t unk_f4;
 };
 
-extern "C" void BGSLocAlias_UpdateFromExternalAlias(Cls* self)
+extern "C" void BGSLocAlias_UpdateFromExternalAlias(BGSLocAlias* self)
 {
-    void* p = self->unk10;
+    void* p = self->pOwningQuest;
     if (p == nullptr) {
         return;
     }
@@ -558,18 +558,18 @@ extern "C" void BGSLocAlias_UpdateFromExternalAlias(Cls* self)
     }
     void* rdi = nullptr;
     if ((static_cast<Sub*>(r)->unk_f4 & 1) != 0) {
-        rdi = TESQuest_GetAliasedLoc(r, self->unk54);
+        rdi = TESQuest_GetAliasedLoc(r, self->uiExternalAlias);
     }
-    void* rax = TESQuest_GetAliasedLoc(self->unk10, self->unk18);
+    void* rax = TESQuest_GetAliasedLoc(self->pOwningQuest, self->uiAliasID);
     if (rax == rdi) {
         return;
     }
     if (rdi != nullptr) {
-        TESQuest_ForceLocIntoAlias(self->unk10, self->unk18, rdi);
+        TESQuest_ForceLocIntoAlias(self->pOwningQuest, self->uiAliasID, rdi);
         return;
     }
     if (rax != nullptr) {
-        TESQuest_ClearLocAlias(self->unk10, self);
+        TESQuest_ClearLocAlias(self->pOwningQuest, self);
     }
 }
 }   // namespace ns_BGSLocAlias_UpdateFromExternalAlias
@@ -1536,19 +1536,19 @@ void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, 
 
 // @f4 0x14056c060
 namespace ns_BGSLocAlias_QExternalQuest {
-struct UnkObject {
+struct BGSLocAlias {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t AliasName;
+    uint64_t pOwningQuest;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
+    uint64_t pForcedLoc;
+    uint64_t pForcedFromAliasFilter;
+    void* pExternalQuest;
 };
 
-void* BGSLocAlias_QExternalQuest(UnkObject* self) {
-    return self->unk38;
+void* BGSLocAlias_QExternalQuest(BGSLocAlias* self) {
+    return self->pExternalQuest;
 }
 }   // namespace ns_BGSLocAlias_QExternalQuest
 

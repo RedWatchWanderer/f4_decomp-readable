@@ -149,42 +149,42 @@ struct ViewOwner {
     int Mode() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x1238); }
 };
 
-struct ZoomHandler {
+struct VATSMenu {
     void VATSMenu_HandleEvent_ButtonEvent(InputEvent* event);
 
     void* unk00;
     void* unk08;
     void* unk10;
     void* unk18;
-    void* unk20;
+    void* MenuObj_pObjectInterface;
     void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
+    void* MenuObj_mValue;
+    void* MenuObj_DataAux;
+    void* pUIMovie;
     uint32_t flags;
     uint32_t unk4c;
-    void* unk50;
+    void* MenuName;
     void* unk58;
     void* unk60;
     void* unk68;
-    void* unk70;
+    void* ShaderFXObjectsA_pBuffer;
     void* unk78;
     void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
+    void* pFilterHolder;
+    void* pButtonHintBar_mc;
+    void* CachedColorFXInfosA_pBuffer;
     void* unka0;
     void* unka8;
-    void* unkb0;
+    void* CachedBackgroundFXInfosA_pBuffer;
     void* unkb8;
     void* unkc0;
-    void* unkc8;
-    void* unkd0;
+    void* CachedQuadsLock;
+    void* MenuHUDMode_AlignedBuffer;
     ViewOwner* owner;
 };
 
 // Handles the "ZoomIn" control: clears or sets the zoom flags from the event values.
-void ZoomHandler::VATSMenu_HandleEvent_ButtonEvent(InputEvent* event)
+void VATSMenu::VATSMenu_HandleEvent_ButtonEvent(InputEvent* event)
 {
     owner->Notifier()->Unk08();
     if (event->deviceType == 2)
@@ -485,20 +485,20 @@ void VatsMenuObj::HandleEvent(const ButtonEvent *apEvent) throw() {
 
 // @f4 0x140bd9f90
 namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent {
-struct Object;
+struct ThumbstickEvent;
 struct Object2;
-struct Object3;
+struct VatsMenuObj;
 
-struct Object
+struct ThumbstickEvent
 {
     virtual void vf0();
     virtual void vf1();
     virtual Object2* vf2();
     uint8_t pad8[0x1c];
-    int m24; // +0x24
+    int eHandled; // +0x24
     uint8_t pad28[0x10];
-    float m38; // +0x38
-    float m3c; // +0x3c
+    float fXValue; // +0x38
+    float fYValue; // +0x3c
 };
 
 struct Object2
@@ -506,7 +506,7 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct Object3
+struct VatsMenuObj
 {
     uint8_t pad0[0x1470];
     unsigned char m1470; // +0x1470
@@ -529,7 +529,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QLook_LookStr();
 void atexit_UserEvents_QChangePart_ChangePartStr();
 
-void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(Object3* apArg1, Object* apArg2)
+void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1, ThumbstickEvent* apArg2)
 {
     if ((UserEvents_QChangePart_local_static_guard & 1) == 0)
     {
@@ -540,8 +540,8 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(Object3* apArg1, Ob
     Object2* result3 = apArg2->vf2();
     if (result3->m0 == UserEvents_QChangePart_ChangePartStr)
     {
-        VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1470, apArg2->m38, apArg2->m3c);
-        apArg2->m24 = 2;
+        VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1470, apArg2->fXValue, apArg2->fYValue);
+        apArg2->eHandled = 2;
         return;
     }
     if ((UserEvents_QLook_local_static_guard & 1) == 0)
@@ -553,9 +553,9 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(Object3* apArg1, Ob
     Object2* result7 = apArg2->vf2();
     if (result7->m0 == UserEvents_QLook_LookStr)
     {
-        VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1480, apArg2->m38, apArg2->m3c);
+        VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1480, apArg2->fXValue, apArg2->fYValue);
         apArg1->m151c = (fVATSInputFreeLookDelay_uValue_str <= apArg1->m1488);
-        apArg2->m24 = 1;
+        apArg2->eHandled = 1;
     }
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent

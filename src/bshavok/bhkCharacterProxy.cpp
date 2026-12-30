@@ -15,21 +15,21 @@
 
 // @f4 0x141e1cda0
 namespace ns_hknpBSCharacterProxy_dtor {
-struct Object;
+struct hknpBSCharacterProxy;
 
-struct Object
+struct hknpBSCharacterProxy
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int m_bodyId; // +0x30
     uint8_t pad34[0x4];
-    void* m38; // +0x38
+    void* m_world; // +0x38
     uint8_t pad40[0xf8];
-    unsigned char m138; // +0x138
+    unsigned char m_subscribedToWorld; // +0x138
 };
 
 extern unsigned char hknpBSCharacterProxy_vftable[];
-void hknpCharacterProxy_dtor(Object*);
+void hknpCharacterProxy_dtor(hknpBSCharacterProxy*);
 
 static inline void HkRemoveReference(void* p)
 {
@@ -50,20 +50,20 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpBSCharacterProxy_dtor(Object* apArg1)
+void hknpBSCharacterProxy_dtor(hknpBSCharacterProxy* apArg1)
 {
-    void* value = apArg1->m38;
+    void* value = apArg1->m_world;
     apArg1->m0 = hknpBSCharacterProxy_vftable;
     if (value != 0)
     {
-        if (apArg1->m138 != 0)
+        if (apArg1->m_subscribedToWorld != 0)
         {
-            apArg1->m138 = 0;
+            apArg1->m_subscribedToWorld = 0;
         }
         HkRemoveReference(value);
-        apArg1->m38 = 0;
+        apArg1->m_world = 0;
     }
-    apArg1->m30 = 0x7fffffff;
+    apArg1->m_bodyId = 0x7fffffff;
     hknpCharacterProxy_dtor(apArg1);
 }
 }   // namespace ns_hknpBSCharacterProxy_dtor
@@ -268,9 +268,9 @@ void bhkCharacterProxy::SyncCharCollectorBodyId()
 
 // @f4 0x141e1d100
 namespace ns_bhkCharacterProxy_GatherCollectorCollisionObjects {
-struct Object;
+struct bhkCharacterProxy;
 
-struct Object
+struct bhkCharacterProxy
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -278,7 +278,7 @@ struct Object
 
 void bhkCharacterPointCollector_GatherCollisionObjects(void*);
 
-void bhkCharacterProxy_GatherCollectorCollisionObjects(Object* apArg1)
+void bhkCharacterProxy_GatherCollectorCollisionObjects(bhkCharacterProxy* apArg1)
 {
     bhkCharacterPointCollector_GatherCollisionObjects(&apArg1->m20);
 }
@@ -286,9 +286,9 @@ void bhkCharacterProxy_GatherCollectorCollisionObjects(Object* apArg1)
 
 // @f4 0x141e1d110
 namespace ns_bhkCharacterProxy_ClearCollectorCollisionData {
-struct Object;
+struct bhkCharacterProxy;
 
-struct Object
+struct bhkCharacterProxy
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -296,7 +296,7 @@ struct Object
 
 void bhkCharacterPointCollector_ClearCollisionData(void*);
 
-void bhkCharacterProxy_ClearCollectorCollisionData(Object* apArg1)
+void bhkCharacterProxy_ClearCollectorCollisionData(bhkCharacterProxy* apArg1)
 {
     bhkCharacterPointCollector_ClearCollisionData(&apArg1->m20);
 }

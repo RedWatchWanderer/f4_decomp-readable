@@ -742,10 +742,10 @@ void* Scaleform_HashNode_scalar_deleting_dtor_Movie(Object* apArg1, int apArg2)
 
 // @f4 0x1422e2c70
 namespace ns_Scaleform_GFx_ASIMEManager_IMEFuncHandler_scalar_deleting_dtor {
-struct Object;
+struct IMEFuncHandler;
 struct Object2;
 
-struct Object
+struct IMEFuncHandler
 {
     void* m0; // +0x0
 };
@@ -769,9 +769,9 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_FunctionHandler_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
+void Scaleform_RefCountImplCore_dtor(IMEFuncHandler*, int);
 
-void* Scaleform_GFx_ASIMEManager_IMEFuncHandler_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_GFx_ASIMEManager_IMEFuncHandler_scalar_deleting_dtor(IMEFuncHandler* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_FunctionHandler_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
@@ -1151,16 +1151,16 @@ void Scaleform_GFx_IMEManagerBase_BroadcastSwitchLanguage(Scaleform::GFx::IMEMan
 
 // @f4 0x1422e2e70
 namespace ns_Scaleform_GFx_ASIMEManager_IMEFuncHandler_Call {
-struct Object;
-struct Object2;
+struct IMEFuncHandler;
+struct IMEManagerBase;
 
-struct Object
+struct IMEFuncHandler
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    IMEManagerBase* m10; // +0x10
 };
 
-struct Object2
+struct IMEManagerBase
 {
     virtual void vf0();
     virtual void vf1();
@@ -1169,7 +1169,7 @@ struct Object2
 };
 
 
-void Scaleform_GFx_ASIMEManager_IMEFuncHandler_Call(Object* apArg1)
+void Scaleform_GFx_ASIMEManager_IMEFuncHandler_Call(IMEFuncHandler* apArg1)
 {
     apArg1->m10->vf3();
 }
@@ -1288,7 +1288,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_Movie(Object* apArg1)
 
 // @f4 0x1422e2f90
 namespace ns_Scaleform_GFx_IMEManagerBase_ClearActiveMovie {
-struct ResourceHolder
+struct IMEManagerBase
 {
     void** vtable;
     uint64_t unk08;
@@ -1302,7 +1302,7 @@ struct ResourceHolder
 void Scaleform_HashSetBase_RemoveAlt_Movie(void* owner, void* list);
 void Scaleform_RefCountNTSImpl_Release(void* object);
 
-void Scaleform_GFx_IMEManagerBase_ClearActiveMovie(ResourceHolder* holder)
+void Scaleform_GFx_IMEManagerBase_ClearActiveMovie(IMEManagerBase* holder)
 {
     if (holder->pendingList != 0)
     {
@@ -1322,7 +1322,7 @@ void Scaleform_GFx_IMEManagerBase_ClearActiveMovie(ResourceHolder* holder)
         holder->allocatedObject = 0;
         holder->pendingList = 0;
         void** vtable = holder->vtable;
-        ((void (*)(ResourceHolder*))vtable[0x17])(holder);
+        ((void (*)(IMEManagerBase*))vtable[0x17])(holder);
     }
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_ClearActiveMovie
@@ -1334,14 +1334,14 @@ void Scaleform_GFx_IMEManagerBase_ClearCandidateListPath() {
 
 // @f4 0x1422e3000
 namespace ns_Scaleform_GFx_IMEManagerBase_ClearComposition {
-struct Object {
+struct IMEManagerBase {
     char pad00[0x30];
     void* pTarget;
 };
 
 void Scaleform_GFx_TextField_ClearCompositionString(void* target);
 
-void Scaleform_GFx_IMEManagerBase_ClearComposition(Object* object)
+void Scaleform_GFx_IMEManagerBase_ClearComposition(IMEManagerBase* object)
 {
     void* target = object->pTarget;
     if (target != 0)
@@ -1351,9 +1351,9 @@ void Scaleform_GFx_IMEManagerBase_ClearComposition(Object* object)
 
 // @f4 0x1422e3010
 namespace ns_Scaleform_GFx_IMEManagerBase_DoFinalize {
-struct Object;
+struct IMEManagerBase;
 
-struct Object
+struct IMEManagerBase
 {
     virtual void vf0();
     virtual void vf1();
@@ -1386,7 +1386,7 @@ struct Object
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 
-void Scaleform_GFx_IMEManagerBase_DoFinalize(Object* apArg1)
+void Scaleform_GFx_IMEManagerBase_DoFinalize(IMEManagerBase* apArg1)
 {
     apArg1->vf24();
     if (apArg1->m30 != 0)
@@ -1781,7 +1781,7 @@ bool Scaleform_GFx_IMEManagerBase_GetCandidateListErrorMsg(int64_t self,int64_t 
 
 // @f4 0x1422e3280
 namespace ns_Scaleform_GFx_IMEManagerBase_GetCandidateListStyle {
-struct Holder
+struct IMEManagerBase
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1792,7 +1792,7 @@ struct Holder
 
 void Scaleform_GFx_MovieImpl_GetIMECandidateListStyle(void* object);
 
-bool Scaleform_GFx_IMEManagerBase_GetCandidateListStyle(Holder* holder)
+bool Scaleform_GFx_IMEManagerBase_GetCandidateListStyle(IMEManagerBase* holder)
 {
     void* object = holder->unk20;
     if (object != 0)
@@ -1806,14 +1806,14 @@ bool Scaleform_GFx_IMEManagerBase_GetCandidateListStyle(Holder* holder)
 
 // @f4 0x1422e32a0
 namespace ns_Scaleform_GFx_IMEManagerBase_GetCompositionString {
-struct Object;
+struct IMEManagerBase;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
 
-struct Object
+struct IMEManagerBase
 {
     uint8_t pad0[0x20];
     Object2* m20; // +0x20
@@ -1946,7 +1946,7 @@ extern Object6* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_RefCountNTSImpl_Release(void*);
 void* Scaleform_GFx_TextField_GetCompositionString(void*);
 
-void* Scaleform_GFx_IMEManagerBase_GetCompositionString(Object* apArg1)
+void* Scaleform_GFx_IMEManagerBase_GetCompositionString(IMEManagerBase* apArg1)
 {
     if (apArg1->m20 != 0)
     {
@@ -2357,18 +2357,18 @@ bool Scaleform::GFx::TextField::IsIMEEnabled() const {
 
 // @f4 0x1422e3730
 namespace ns_Scaleform_GFx_IMEManagerBase_IsMovieActive {
-struct Object;
+struct IMEManagerBase;
 
-struct Object
+struct IMEManagerBase
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* pMovie; // +0x20
 };
 
 
-bool Scaleform_GFx_IMEManagerBase_IsMovieActive(Object* apArg1, void* apArg2)
+bool Scaleform_GFx_IMEManagerBase_IsMovieActive(IMEManagerBase* apArg1, void* apArg2)
 {
-    return (apArg1->m20 == apArg2);
+    return (apArg1->pMovie == apArg2);
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_IsMovieActive
 
@@ -2384,14 +2384,14 @@ void Scaleform_GFx_IMEManagerBase_OnCandidateListStyleChanged() {
 
 // @f4 0x1422e3760
 namespace ns_Scaleform_GFx_IMEManagerBase_OnCandidateListStyleRequest {
-struct Object {
+struct IMEManagerBase {
     char pad00[0x20];
     void* pTarget;
 };
 
 void Scaleform_GFx_MovieImpl_GetIMECandidateListStyle(void* target);
 
-void Scaleform_GFx_IMEManagerBase_OnCandidateListStyleRequest(Object* object)
+void Scaleform_GFx_IMEManagerBase_OnCandidateListStyleRequest(IMEManagerBase* object)
 {
     void* target = object->pTarget;
     if (target != 0)
@@ -2411,9 +2411,9 @@ void Scaleform_GFx_IMEManagerBase_OnFinalize() {
 
 // @f4 0x1422e3790
 namespace ns_Scaleform_GFx_IMEManagerBase_OnMouseDown {
-struct Object;
+struct IMEManagerBase;
 
-struct Object
+struct IMEManagerBase
 {
     virtual void vf0();
     virtual void vf1();
@@ -2452,7 +2452,7 @@ struct Object
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 
-void Scaleform_GFx_IMEManagerBase_OnMouseDown(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void Scaleform_GFx_IMEManagerBase_OnMouseDown(IMEManagerBase* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     if ((apArg1->vf30(apArg2, apArg3, apArg4)) != 0)
     {
@@ -2489,14 +2489,14 @@ void Scaleform_GFx_IMEManagerBase_ProcessIMEMessage() {
 
 // @f4 0x1422e3820
 namespace ns_Scaleform_GFx_IMEManagerBase_ReleaseComposition {
-struct Object {
+struct IMEManagerBase {
     char pad00[0x30];
     void* pTarget;
 };
 
 void Scaleform_GFx_TextField_ReleaseCompositionString(void* target);
 
-void Scaleform_GFx_IMEManagerBase_ReleaseComposition(Object* object)
+void Scaleform_GFx_IMEManagerBase_ReleaseComposition(IMEManagerBase* object)
 {
     void* target = object->pTarget;
     if (target != 0)
@@ -2515,9 +2515,9 @@ void Scaleform_Hash_Remove_GFx(void)
 
 // @f4 0x1422e3840
 namespace ns_Scaleform_GFx_IMEManagerBase_Reset {
-struct Object;
+struct IMEManagerBase;
 
-struct Object
+struct IMEManagerBase
 {
     uint8_t pad0[0x20];
     void* m20; // +0x20
@@ -2527,7 +2527,7 @@ struct Object
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 
-int Scaleform_GFx_IMEManagerBase_Reset(Object* apArg1)
+int Scaleform_GFx_IMEManagerBase_Reset(IMEManagerBase* apArg1)
 {
     if (apArg1->m30 != 0)
     {
@@ -3127,16 +3127,16 @@ bool Scaleform_GFx_IMEManagerBase_SetConversionMode()
 
 // @f4 0x1422e3c20
 namespace ns_Scaleform_GFx_IMEManagerBase_SetCursorInComposition {
-struct Object {
+struct IMEManagerBase {
     char pad00[0x30];
-    void* pTarget;
+    void* pTextField;
 };
 
 void Scaleform_GFx_TextField_SetCursorInCompositionString(void* target);
 
-void Scaleform_GFx_IMEManagerBase_SetCursorInComposition(Object* object)
+void Scaleform_GFx_IMEManagerBase_SetCursorInComposition(IMEManagerBase* object)
 {
-    void* target = object->pTarget;
+    void* target = object->pTextField;
     if (target != 0)
         Scaleform_GFx_TextField_SetCursorInCompositionString(target);
 }
@@ -3151,33 +3151,33 @@ bool Scaleform_GFx_IMEManagerBase_SetEnabled()
 
 // @f4 0x1422e3c40
 namespace ns_Scaleform_GFx_ASIMEManager_SetTextFieldPtr {
-struct Object;
+struct ASIMEManager;
 
-struct Object
+struct ASIMEManager
 {
     uint8_t pad0[0x80];
-    void* m80; // +0x80
+    void* pTextField; // +0x80
 };
 
 
-void Scaleform_GFx_ASIMEManager_SetTextFieldPtr(Object* apArg1, void* apArg2)
+void Scaleform_GFx_ASIMEManager_SetTextFieldPtr(ASIMEManager* apArg1, void* apArg2)
 {
-    apArg1->m80 = apArg2;
+    apArg1->pTextField = apArg2;
 }
 }   // namespace ns_Scaleform_GFx_ASIMEManager_SetTextFieldPtr
 
 // @f4 0x1422e3c50
 namespace ns_Scaleform_GFx_IMEManagerBase_SetWideCursor {
-struct Object {
+struct IMEManagerBase {
     char pad00[0x30];
-    void* pTarget;
+    void* pTextField;
 };
 
 void Scaleform_GFx_TextField_SetWideCursor(void* target);
 
-void Scaleform_GFx_IMEManagerBase_SetWideCursor(Object* object)
+void Scaleform_GFx_IMEManagerBase_SetWideCursor(IMEManagerBase* object)
 {
-    void* target = object->pTarget;
+    void* target = object->pTextField;
     if (target != 0)
         Scaleform_GFx_TextField_SetWideCursor(target);
 }

@@ -84,16 +84,16 @@ void* Obj::hkArrayBase_hkbLayerGenerator_LayerInternalState_ctor()
 
 // @f4 0x141de4e80
 namespace ns_hkbLayerGeneratorInternalState_ctor {
-struct Object;
+struct hkbLayerGeneratorInternalState;
 
-struct Object
+struct hkbLayerGeneratorInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbLayerGeneratorInternalState_vftable[];
 
-Object* hkbLayerGeneratorInternalState_ctor(Object* apArg1)
+hkbLayerGeneratorInternalState* hkbLayerGeneratorInternalState_ctor(hkbLayerGeneratorInternalState* apArg1)
 {
     apArg1->m0 = hkbLayerGeneratorInternalState_vftable;
     return apArg1;

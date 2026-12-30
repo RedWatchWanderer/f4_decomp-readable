@@ -86,14 +86,14 @@ struct PatrolData {
     WaypointMap map;
 };
 
-struct PatrolHolder {
+struct BGSDistantTreeBlock {
     void BGSBttDB_DBTraits_Destroy();
 
     PatrolData* data;
 };
 
 // Destroys the patrol data and clears the pointer.
-void PatrolHolder::BGSBttDB_DBTraits_Destroy() {
+void BGSDistantTreeBlock::BGSBttDB_DBTraits_Destroy() {
     PatrolData* current = data;
     if (current) {
         delete current;
@@ -457,8 +457,8 @@ void BGSDistantTreeBlock::AddType(const TreeType& type)
 namespace ns_BGSDistantTreeBlock_OnLoadFinished {
 struct Local10;
 struct Local8;
-struct Object;
-struct Type3_78;
+struct BGSDistantTreeBlock;
+struct BGSTerrainNode;
 
 struct Local10
 {
@@ -472,35 +472,35 @@ struct Local8
 	char pad04[0x4];
 };
 
-struct Object
+struct BGSDistantTreeBlock
 {
 	char pad00[0x78];
-	Type3_78* p78;
-	unsigned char u80;
+	BGSTerrainNode* pNode;
+	unsigned char bDoneLoading;
 };
 
-struct Type3_78
+struct BGSTerrainNode
 {
-	unsigned __int64 u0;
+	unsigned __int64 pManager;
 	char pad08[0x40];
-	short u48;
-	short u4a;
+	short sBaseCellX;
+	short sBaseCellY;
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
 void BGSTerrainManager_SetNeedsImmediateUpdate(unsigned __int64, void*, void*);
 
-void BGSDistantTreeBlock_OnLoadFinished(Object* apThis)
+void BGSDistantTreeBlock_OnLoadFinished(BGSDistantTreeBlock* apThis)
 {
 	Local8 kLocal8;
 	Local10 kLocal10;
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x53;
-	apThis->u80 = 1;
-	Type3_78* p782 = apThis->p78;
-	kLocal8.u0 = apThis->p78->u4a;
-	kLocal10.u0 = p782->u48;
-	BGSTerrainManager_SetNeedsImmediateUpdate(p782->u0, &kLocal10, &kLocal8);
+	apThis->bDoneLoading = 1;
+	BGSTerrainNode* p782 = apThis->pNode;
+	kLocal8.u0 = apThis->pNode->sBaseCellY;
+	kLocal10.u0 = p782->sBaseCellX;
+	BGSTerrainManager_SetNeedsImmediateUpdate(p782->pManager, &kLocal10, &kLocal8);
 	etMemContextS = v0;
 }
 }   // namespace ns_BGSDistantTreeBlock_OnLoadFinished
@@ -518,54 +518,54 @@ void BGSDistantTreeBlock_Detach(void)
 
 // @f4 0x1407b03b0
 namespace ns_BGSDistantTreeBlock_CompressInstance {
-struct Object;
-struct Arg1;
+struct StoredInstanceData;
+struct InstanceData;
 
-struct Object
+struct StoredInstanceData
 {
-	float f0;
-	float f4;
-	float f8;
-	float fc;
-	float f10;
-	unsigned int u14;
+	float Pos_x;
+	float Pos_y;
+	float Pos_z;
+	float fRotZ;
+	float fScale;
+	unsigned int id;
 	char pad18[0x4];
-	unsigned char u1c;
+	unsigned char bHidden;
 };
 
-struct Arg1
+struct InstanceData
 {
-	unsigned int u0;
-	unsigned short u4;
-	unsigned short u6;
-	unsigned short u8;
-	unsigned short ua;
-	unsigned short uc;
-	unsigned char ue;
+	unsigned int id;
+	unsigned short x;
+	unsigned short y;
+	unsigned short z;
+	unsigned short fRotZ;
+	unsigned short fScale;
+	unsigned char bHidden;
 };
 
 unsigned short BSUtilities_ConvertFloatToHalf(float);
 
-void BGSDistantTreeBlock_CompressInstance(Object* apThis, Arg1* apArg1)
+void BGSDistantTreeBlock_CompressInstance(StoredInstanceData* apThis, InstanceData* apArg1)
 {
-	unsigned short r0 = BSUtilities_ConvertFloatToHalf(apThis->f0);
-	apArg1->u4 = (unsigned short)r0;
+	unsigned short r0 = BSUtilities_ConvertFloatToHalf(apThis->Pos_x);
+	apArg1->x = (unsigned short)r0;
 	unsigned __int64 v0 = r0;
-	unsigned short r1 = BSUtilities_ConvertFloatToHalf(apThis->f4);
-	apArg1->u6 = (unsigned short)r1;
+	unsigned short r1 = BSUtilities_ConvertFloatToHalf(apThis->Pos_y);
+	apArg1->y = (unsigned short)r1;
 	unsigned __int64 v1 = r1;
-	unsigned short r2 = BSUtilities_ConvertFloatToHalf(apThis->f8);
-	apArg1->u8 = (unsigned short)r2;
+	unsigned short r2 = BSUtilities_ConvertFloatToHalf(apThis->Pos_z);
+	apArg1->z = (unsigned short)r2;
 	unsigned __int64 v2 = r2;
-	unsigned short f102 = BSUtilities_ConvertFloatToHalf(apThis->f10);
-	apArg1->uc = (unsigned short)f102;
+	unsigned short f102 = BSUtilities_ConvertFloatToHalf(apThis->fScale);
+	apArg1->fScale = (unsigned short)f102;
 	unsigned __int64 v3 = f102;
-	float v4 = apThis->fc;
+	float v4 = apThis->fRotZ;
 	unsigned short convertFloatToHalf = BSUtilities_ConvertFloatToHalf(v4);
-	apArg1->ua = (unsigned short)convertFloatToHalf;
-	apArg1->u0 = apThis->u14;
-	unsigned char u1c2 = apThis->u1c;
-	apArg1->ue = (unsigned char)u1c2;
+	apArg1->fRotZ = (unsigned short)convertFloatToHalf;
+	apArg1->id = apThis->id;
+	unsigned char u1c2 = apThis->bHidden;
+	apArg1->bHidden = (unsigned char)u1c2;
 }
 }   // namespace ns_BGSDistantTreeBlock_CompressInstance
 
@@ -602,10 +602,10 @@ uint32_t BGSDistantTreeBlock_ExpandInstance(uint64_t aSourceInstance, uint64_t a
 namespace ns_BGSDistantTreeBlock_UpdateShaderProperties {
 extern "C" void BGSDistantTreeBlock_SetupInstanceVB(void* self, void* item);
 
-struct Cls {
-    void** data;
+struct BGSDistantTreeBlock {
+    void** TreeGroups_pBuffer;
     uint8_t unk08[8];
-    uint32_t count;
+    uint32_t TreeGroups_iSize;
 };
 
 struct Cls_item {
@@ -619,14 +619,14 @@ struct Cls_sub {
     uint32_t unk180;
 };
 
-extern "C" void BGSDistantTreeBlock_UpdateShaderProperties(Cls* self)
+extern "C" void BGSDistantTreeBlock_UpdateShaderProperties(BGSDistantTreeBlock* self)
 {
     uint32_t i = 0;
-    if (self->count <= i) {
+    if (self->TreeGroups_iSize <= i) {
         return;
     }
     do {
-        Cls_item* item = static_cast<Cls_item*>(self->data[i]);
+        Cls_item* item = static_cast<Cls_item*>(self->TreeGroups_pBuffer[i]);
         if (item->unk24 == 0) {
             Cls_sub* sub = static_cast<Cls_sub*>(item->unk00);
             if (sub != nullptr && sub->unk180 > 0) {
@@ -636,7 +636,7 @@ extern "C" void BGSDistantTreeBlock_UpdateShaderProperties(Cls* self)
             }
         }
         ++i;
-    } while (i < self->count);
+    } while (i < self->TreeGroups_iSize);
 }
 }   // namespace ns_BGSDistantTreeBlock_UpdateShaderProperties
 
@@ -807,7 +807,7 @@ public:
 };
 
 // A form as looked up: slot 51 (vtable offset 0x198) gives its base object.
-class B09C0Form {
+class TESForm {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -882,12 +882,12 @@ struct B09C0Group {
 };
 
 // The owner of the groups: the groups, their count and a clean flag at +0x82.
-struct B09C0Owner {
-    B09C0Group** groups;  // 00
+struct BGSDistantTreeBlock {
+    B09C0Group** TreeGroups_pBuffer;  // 00
     char unk08[0x08];     // 08
-    uint32_t count;       // 10
+    uint32_t TreeGroups_iSize;       // 10
     char unk14[0x6E];     // 14
-    uint8_t clean;        // 82
+    uint8_t bAllVisible;        // 82
 };
 
 // The data handler: the number of loaded files at +0xFD0.
@@ -898,7 +898,7 @@ struct B09C0DataHandler {
 
 extern B09C0DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;  // the data handler
 
-B09C0Form* TESForm_GetFormByNumericID(uint32_t formID);  // looks a form up
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);  // looks a form up
 
 // Whether a bit is set.
 inline bool B09C0Bit(uint32_t value, int bit)
@@ -910,15 +910,15 @@ inline bool B09C0Bit(uint32_t value, int bit)
 // For every slot of every group: finds the slot's base object (trying the form id under each loaded file index), then
 // sets the slot's flag when the base is of kind 8 without its part's bit 0, or has form flag 11 or 5. A changed flag
 // marks the group dirty; any set flag marks the owner dirty.
-void BGSDistantTreeBlock_UpdateTreeVisibility(B09C0Owner* owner)
+void BGSDistantTreeBlock_UpdateTreeVisibility(BGSDistantTreeBlock* owner)
 {
-    for (uint32_t i = 0; i < owner->count; ++i) {
-        B09C0Group* group = owner->groups[i];
+    for (uint32_t i = 0; i < owner->TreeGroups_iSize; ++i) {
+        B09C0Group* group = owner->TreeGroups_pBuffer[i];
         for (uint32_t j = 0; j < group->count; ++j) {
             B09C0Slot* slot = &group->slots[j];
             B09C0Base* base = NULL;
             for (uint32_t file = 0; file < BSTSingletonSDMBase_pinstanceS_TESDataHandler->fileCount && !base; ++file) {
-                B09C0Form* form = TESForm_GetFormByNumericID((slot->formID & 0xFFFFFF) | (file << 24));
+                TESForm* form = TESForm_GetFormByNumericID((slot->formID & 0xFFFFFF) | (file << 24));
                 base = form ? form->GetBase() : NULL;
             }
             const uint8_t old = slot->flag;
@@ -938,7 +938,7 @@ void BGSDistantTreeBlock_UpdateTreeVisibility(B09C0Owner* owner)
                 group->clean = 0;
             }
             if (flag) {
-                owner->clean = 0;
+                owner->bAllVisible = 0;
             }
         }
     }
@@ -947,18 +947,18 @@ void BGSDistantTreeBlock_UpdateTreeVisibility(B09C0Owner* owner)
 
 // @f4 0x1407b0b50
 namespace ns_BGSDistantTreeBlock_CullTrees {
-struct Cls {
-    void** data;
+struct BGSDistantTreeBlock {
+    void** TreeGroups_pBuffer;
     uint8_t unk08[8];
-    uint32_t count;
+    uint32_t TreeGroups_iSize;
 };
 
-extern "C" void BGSDistantTreeBlock_CullTrees(Cls* self, uint8_t flag)
+extern "C" void BGSDistantTreeBlock_CullTrees(BGSDistantTreeBlock* self, uint8_t flag)
 {
     uint32_t i = 0;
-    if (self->count > 0) {
+    if (self->TreeGroups_iSize > 0) {
         do {
-            void* item = self->data[i];
+            void* item = self->TreeGroups_pBuffer[i];
             void* obj = *reinterpret_cast<void**>(item);
             if (obj != nullptr) {
                 void** vtbl = *reinterpret_cast<void***>(obj);
@@ -967,7 +967,7 @@ extern "C" void BGSDistantTreeBlock_CullTrees(Cls* self, uint8_t flag)
                 fn(obj, flag);
             }
             ++i;
-        } while (i < self->count);
+        } while (i < self->TreeGroups_iSize);
     }
 }
 }   // namespace ns_BGSDistantTreeBlock_CullTrees
@@ -1005,42 +1005,42 @@ struct TexCoord {
     v = b;
   }
 };
-struct Geometry {
-  virtual ~Geometry();
+struct BSTriShape {
+  virtual ~BSTriShape();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
   unsigned release() {
-    unsigned remaining = _InterlockedDecrement(&references);
+    unsigned remaining = _InterlockedDecrement(&m_uiRefCount);
     if (!remaining)
       DeleteThis();
     return remaining;
   }
 };
-extern Geometry *BSGraphics_Utility_CreateTriShape(unsigned triangles, unsigned short *indices,
+extern BSTriShape *BSGraphics_Utility_CreateTriShape(unsigned triangles, unsigned short *indices,
                                unsigned vertices, Point *positions,
                                TexCoord *uv, void *, void *, void *, void *,
                                void *, void *, void *, void *, void *, void *,
                                bool);
 struct GeometryRef {
-  Geometry *ptr;
-  void operator=(Geometry *mesh) {
-    Geometry *old = ptr;
+  BSTriShape *ptr;
+  void operator=(BSTriShape *mesh) {
+    BSTriShape *old = ptr;
     if (old != mesh) {
       if (mesh)
-        _InterlockedIncrement(&mesh->references);
+        _InterlockedIncrement(&mesh->m_uiRefCount);
       ptr = mesh;
       if (old)
         old->release();
     }
   }
 };
-struct CrossedQuads {
+struct TreeType {
   unsigned flags;
   float width, height, left, top, right, bottom;
   GeometryRef geometry;
 };
 
-void BGSDistantTreeBlock_AllocateStaticDataForTreeType(CrossedQuads *quads) {
+void BGSDistantTreeBlock_AllocateStaticDataForTreeType(TreeType *quads) {
   Point *positions;
   TexCoord *uv;
   unsigned short *indices;
@@ -1081,7 +1081,7 @@ void BGSDistantTreeBlock_AllocateStaticDataForTreeType(CrossedQuads *quads) {
     indices[i * 6 + 5] = base + 2;
     base += 4;
   }
-  Geometry *mesh = BSGraphics_Utility_CreateTriShape(4, indices, 8, positions, uv, 0, 0, 0, 0, 0, 0,
+  BSTriShape *mesh = BSGraphics_Utility_CreateTriShape(4, indices, 8, positions, uv, 0, 0, 0, 0, 0, 0,
                                  0, 0, 0, 0, false);
   quads->geometry = mesh;
   heap->Deallocate(indices);
@@ -1193,7 +1193,7 @@ namespace ns_BSResource_REntryCache_Acquire_BGSDistantTreeBlock_BGSBttDB {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-struct ResourceID {
+struct ID {
     uint32_t uiFile;
     uint32_t uiExt;
     uint32_t uiDir;
@@ -1210,20 +1210,20 @@ void MemoryManager_UpdateInitState(void* manager, uint32_t* initFence);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 void* BSResource_DAP_Allocate(uint32_t size);
 void BSResource_DAP_Deallocate(void* memory);
-void BSResource_EntryBase_ctor_BSResourceEntryDB(DistantTreeEntry* entry, const ResourceID& id);
-DistantTreeEntry** BSResource_REntryCache_Search_BGSDistantTreeBlock(const DistantTreeEntryCache* cache, const ResourceID& id, const DistantTreeEntry* tombstone);
-DistantTreeEntry* BSResource_REntryCache_Create_BGSDistantTreeBlock(DistantTreeEntryCache* cache, const ResourceID& id);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(DistantTreeEntry* entry, const ID& id);
+DistantTreeEntry** BSResource_REntryCache_Search_BGSDistantTreeBlock(const DistantTreeEntryCache* cache, const ID& id, const DistantTreeEntry* tombstone);
+DistantTreeEntry* BSResource_REntryCache_Create_BGSDistantTreeBlock(DistantTreeEntryCache* cache, const ID& id);
 void BSResource_REntryCache_RemoveTombstones_BGSDistantTreeBlock(DistantTreeEntryCache* cache);
 
 struct DistantTreeEntry {
-    ResourceID id;
+    ID id;
     volatile long refCount;
     uint64_t cacheLink;
     uint64_t treeBlock;
     uint64_t loadState;
     uint32_t flags;
 
-    DistantTreeEntry* Construct(const ResourceID& arID)
+    DistantTreeEntry* Construct(const ID& arID)
     {
         BSResource_EntryBase_ctor_BSResourceEntryDB(this, arID);
         treeBlock = 0;
@@ -1329,10 +1329,10 @@ struct DistantTreeEntryCache {
     }
     void UnlockWrite() { Ctrl.Exchange(0); }
 
-    DistantTreeEntry* BSResource_REntryCache_Acquire_BGSDistantTreeBlock_BGSBttDB(const ResourceID& arID, void (&arFunctor)(const DistantTreeEntry&));
+    DistantTreeEntry* BSResource_REntryCache_Acquire_BGSDistantTreeBlock_BGSBttDB(const ID& arID, void (&arFunctor)(const DistantTreeEntry&));
 };
 
-DistantTreeEntry* DistantTreeEntryCache::BSResource_REntryCache_Acquire_BGSDistantTreeBlock_BGSBttDB(const ResourceID& arID, void (&arFunctor)(const DistantTreeEntry&))
+DistantTreeEntry* DistantTreeEntryCache::BSResource_REntryCache_Acquire_BGSDistantTreeBlock_BGSBttDB(const ID& arID, void (&arFunctor)(const DistantTreeEntry&))
 {
     DistantTreeEntry* pEntry = 0;
     SpinWait kWait = { 0 };
@@ -1861,7 +1861,7 @@ void BSTScatterTableBase_KillTable_TreeGroup(PoolOwner* owner, void (*release)(P
 
 // @f4 0x1407b2250
 namespace ns_NiBinaryStreamLoad_unsigned_int {
-struct Object
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1869,12 +1869,12 @@ struct Object
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t unknown028(uint64_t value, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_unsigned_int(Object* object, uint64_t value, uint32_t count)
+void NiBinaryStreamLoad_unsigned_int(NiBinaryStream* object, uint64_t value, uint32_t count)
 {
-    object->total += object->unknown028(value, (uint64_t)count << 2);
+    object->m_uiAbsoluteCurrentPos += object->unknown028(value, (uint64_t)count << 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_unsigned_int
 
@@ -1952,7 +1952,7 @@ void NiBinaryStreamLoad_NiPointer_BSTriShape(NiBinaryStream& stream, uint64_t* v
 
 // @f4 0x1407b22b0
 namespace ns_NiStreamLoadBinary_unsigned_int_NiBinaryStream {
-struct Object
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1960,19 +1960,19 @@ struct Object
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t unknown028(uint64_t value, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-void NiStreamLoadBinary_unsigned_int_NiBinaryStream(Object* object, uint64_t value)
+void NiStreamLoadBinary_unsigned_int_NiBinaryStream(NiBinaryStream* object, uint64_t value)
 {
     uint64_t result = object->unknown028(value, 4);
-    object->total += result;
+    object->m_uiAbsoluteCurrentPos += result;
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_int_NiBinaryStream
 
 // @f4 0x1407b22d0
 namespace ns_NiStreamLoadBinary_float_NiBinaryStream {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -1981,12 +1981,12 @@ struct Stream
 	virtual void F4();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiStreamLoadBinary_float_NiBinaryStream(Stream* apThis, void* apValue)
+void NiStreamLoadBinary_float_NiBinaryStream(NiBinaryStream* apThis, void* apValue)
 {
-	apThis->iPos += apThis->Read(apValue, 4);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_float_NiBinaryStream
 
@@ -3597,7 +3597,7 @@ struct BSTArrayBase_dtor_ : public BSTArrayBase
     ~BSTArrayBase_dtor_() throw();
 };
 
-class RefCounted
+class BSMultiStreamInstanceTriShape
 {
 public:
     virtual void Slot0();
@@ -3618,19 +3618,19 @@ public:
     }
 };
 
-class Holder
+class TreeGroup
 {
 public:
     void BGSDistantTreeBlock_TreeGroup_dtor() throw();
 
-    RefCounted* object;
-    Array array;
+    BSMultiStreamInstanceTriShape* spGeometry;
+    Array Instances;
 };
 
-void Holder::BGSDistantTreeBlock_TreeGroup_dtor() throw()
+void TreeGroup::BGSDistantTreeBlock_TreeGroup_dtor() throw()
 {
-    array.~Array();
-    RefCounted* p = object;
+    Instances.~Array();
+    BSMultiStreamInstanceTriShape* p = spGeometry;
     if (p && AtomicDecrement(&p->count) == 0)
         p->DeleteThis();
 }
@@ -3894,13 +3894,13 @@ void* BSResource_EntryDB_BGSBttDB_DBTraits_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x1407b43a0
 namespace ns_BGSDistantTreeBlock_scalar_deleting_dtor {
-struct Object;
+struct BGSDistantTreeBlock;
 
-struct Object
+struct BGSDistantTreeBlock
 {
-    void* m0; // +0x0
+    void* TreeGroups_pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int TreeGroups_iSize; // +0x10
     uint8_t pad14[0xc];
     unsigned char m20; // +0x20
     uint8_t pad21[0x2f];
@@ -3917,16 +3917,16 @@ void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-void* BGSDistantTreeBlock_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSDistantTreeBlock_scalar_deleting_dtor(BGSDistantTreeBlock* apArg1, int apArg2)
 {
     BSTScatterTableBase_dtor_TreeGroup(&apArg1->m50, apArg2);
     BSTScatterTableBase_dtor_InstanceData(&apArg1->m20);
-    if (apArg1->m0 != 0)
+    if (apArg1->TreeGroups_pBuffer != 0)
     {
         BSTArrayHeapAllocator_Deallocate(apArg1);
-        apArg1->m10 = 0;
+        apArg1->TreeGroups_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m10);
+    BSTArrayBase_dtor(&apArg1->TreeGroups_iSize);
     BSTArrayHeapAllocator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -3965,46 +3965,46 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSBttDB(void* apArg1,
 
 // @f4 0x1407b4490
 namespace ns_BGSDistantTreeBlock_TreeGroup_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct TreeGroup;
+struct BSMultiStreamInstanceTriShape;
 
-struct Object
+struct TreeGroup
 {
-    Object2* m0; // +0x0
-    void* m8; // +0x8
+    BSMultiStreamInstanceTriShape* spGeometry; // +0x0
+    void* Instances_pBuffer; // +0x8
     uint8_t pad10[0x8];
-    int m18; // +0x18
+    int Instances_iSize; // +0x18
 };
 
-struct Object2
+struct BSMultiStreamInstanceTriShape
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, TreeGroup*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-Object* BGSDistantTreeBlock_TreeGroup_scalar_deleting_dtor(Object* apArg1, int apArg2)
+TreeGroup* BGSDistantTreeBlock_TreeGroup_scalar_deleting_dtor(TreeGroup* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->Instances_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m8, apArg2);
-        apArg1->m18 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->Instances_pBuffer, apArg2);
+        apArg1->Instances_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m18);
-    BSTArrayHeapAllocator_dtor(&apArg1->m8);
-    if (apArg1->m0 != 0)
+    BSTArrayBase_dtor(&apArg1->Instances_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->Instances_pBuffer);
+    if (apArg1->spGeometry != 0)
     {
-        Object2* value4 = apArg1->m0;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m0->m8);
+        BSMultiStreamInstanceTriShape* value4 = apArg1->spGeometry;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spGeometry->m_uiRefCount);
         if (count0 == 0)
         {
             value4->vf1();
@@ -4031,22 +4031,22 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
-struct RefCounted {
+struct BSTriShape {
     void** vtable;
     volatile long refCount;
 };
 
-struct Object {
+struct TreeType {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    RefCounted* ptr20;
+    BSTriShape* ptr20;
 };
 
-extern "C" Object* BGSDistantTreeBlock_TreeType_scalar_deleting_dtor(Object* self, uint32_t flags)
+extern "C" TreeType* BGSDistantTreeBlock_TreeType_scalar_deleting_dtor(TreeType* self, uint32_t flags)
 {
-    RefCounted* obj = self->ptr20;
+    BSTriShape* obj = self->ptr20;
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             FUN_VTABLE_DTOR dtor =
@@ -4156,27 +4156,27 @@ void Lock::WithReadLock(void* arg) {
 
 // @f4 0x1407b46f0
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BGSDistantTreeBlock {
-struct Key
+struct ID
 {
-    uint32_t lo;    // 00
-    uint32_t hi;    // 04
-    uint32_t extra; // 08
+    uint32_t uiFile;    // 00
+    uint32_t uiExt;    // 04
+    uint32_t uiDir; // 08
 
-    uint64_t Wide() const { return ((uint64_t)hi << 32) | lo; }
-    bool operator==(const Key& a_rhs) const { return (Wide() == a_rhs.Wide()) & (extra == a_rhs.extra); }
+    uint64_t Wide() const { return ((uint64_t)uiExt << 32) | uiFile; }
+    bool operator==(const ID& a_rhs) const { return (Wide() == a_rhs.Wide()) & (uiDir == a_rhs.uiDir); }
 };
 
 struct Entry
 {
-    Key key;                // 00
+    ID key;                // 00
     volatile long refCount; // 0C
 };
 
 extern Entry BSResource_REntryCache_deadbeef_BGSDistantTreeBlock;
 
-Entry** BSResource_REntryCache_Search_BGSDistantTreeBlock(void* a_map, const Key* a_key, Entry* a_sentinel);
+Entry** BSResource_REntryCache_Search_BGSDistantTreeBlock(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSDistantTreeBlock(void* a_map, const Key* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSDistantTreeBlock(void* a_map, const ID* a_key)
 {
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_BGSDistantTreeBlock(a_map, a_key, &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock);
@@ -4285,8 +4285,8 @@ uint32_t BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add(Pointe
 // @f4 0x1407b48e0
 namespace ns_BSTArray_BGSDistantTreeBlock_InstanceData_BSTArrayHeapAllocator_Add {
 // BGSDistantTreeBlock::InstanceData
-struct BGSDistantTreeBlock_InstanceData {
-    uint32_t value0;
+struct InstanceData {
+    uint32_t id;
     uint32_t value1;
     uint32_t value2;
     uint32_t value3;
@@ -4294,17 +4294,17 @@ struct BGSDistantTreeBlock_InstanceData {
 
 // BSTArray<BGSDistantTreeBlock::InstanceData, BSTArrayHeapAllocator>
 struct BGSDistantTreeBlock_InstanceDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BGSDistantTreeBlock_InstanceData& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const InstanceData& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BGSDistantTreeBlock_InstanceDataArray::Add(const BGSDistantTreeBlock_InstanceData& item)
+uint32_t BGSDistantTreeBlock_InstanceDataArray::Add(const InstanceData& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSDistantTreeBlock_InstanceData));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(InstanceData));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BGSDistantTreeBlock_InstanceData*>(data)[index]) BGSDistantTreeBlock_InstanceData(item);
+        new (&static_cast<InstanceData*>(data)[index]) InstanceData(item);
     }
     return index;
 }
@@ -4313,9 +4313,9 @@ uint32_t BGSDistantTreeBlock_InstanceDataArray::Add(const BGSDistantTreeBlock_In
 // @f4 0x1407b4960
 namespace ns_BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add {
 struct Object;
-struct Arg1;
+struct TreeType;
 struct Elem2_0;
-struct Type3_20;
+struct BSTriShape;
 
 struct Object
 {
@@ -4323,7 +4323,7 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct TreeType
 {
 	unsigned int u0;
 	unsigned int u4;
@@ -4333,7 +4333,7 @@ struct Arg1
 	unsigned int u14;
 	unsigned int u18;
 	char pad1c[0x4];
-	Type3_20* p20;
+	BSTriShape* p20;
 };
 
 struct Elem2_0
@@ -4346,16 +4346,16 @@ struct Elem2_0
 	unsigned int u14;
 	unsigned int u18;
 	char pad1c[0x4];
-	Type3_20* p20;
+	BSTriShape* p20;
 };
 
-struct Type3_20
+struct BSTriShape
 {
 	char pad00[0x8];
 	volatile long u8;
 };
 
-unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Object* apThis, TreeType* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -4374,7 +4374,7 @@ unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Obj
 	v2->u14 = apArg1->u14;
 	v2->u18 = apArg1->u18;
 	v2->p20 = apArg1->p20;
-	Type3_20* p202 = apArg1->p20;
+	BSTriShape* p202 = apArg1->p20;
 	if (p202)
 	{
 	_InterlockedIncrement(&p202->u8);

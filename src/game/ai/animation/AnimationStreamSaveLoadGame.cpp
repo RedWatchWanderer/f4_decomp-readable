@@ -35,20 +35,20 @@ void IAnimationStreamRead::AnimationStreamLoadGame_dtor()
 namespace ns_AnimationStreamLoadGame_DoGetVersion {
 // AnimationStreamLoadGame_DoGetVersion: calls virtual function 1 of the object held at +0x08.
 // src: reasoned (name unknown)
-class Inner {
+class BGSLoadGameBuffer {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
 };
 
-struct Object {
+struct AnimationStreamLoadGame {
     uint64_t unk00;  // 00
-    Inner* inner;  // 08
+    BGSLoadGameBuffer* inner;  // 08
 
     void AnimationStreamLoadGame_DoGetVersion();
 };
 
-void Object::AnimationStreamLoadGame_DoGetVersion()
+void AnimationStreamLoadGame::AnimationStreamLoadGame_DoGetVersion()
 {
     inner->Unk01();
 }
@@ -56,17 +56,17 @@ void Object::AnimationStreamLoadGame_DoGetVersion()
 
 // @f4 0x140f8f950
 namespace ns_AnimationStreamLoadGame_ReadImpl_BSFixedString {
-struct Object
+struct AnimationStreamLoadGame
 {
     uint8_t unknown000[0x8];
-    void* unknown008;
+    void* apLoadGameBuffer;
 };
 
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(void* target);
 
-bool AnimationStreamLoadGame_ReadImpl_BSFixedString(Object* object)
+bool AnimationStreamLoadGame_ReadImpl_BSFixedString(AnimationStreamLoadGame* object)
 {
-    BGSLoadGameBuffer_LoadStringA_BSFixedString(object->unknown008);
+    BGSLoadGameBuffer_LoadStringA_BSFixedString(object->apLoadGameBuffer);
     return true;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_BSFixedString
@@ -132,17 +132,17 @@ namespace ns_AnimationStreamLoadGame_ReadImpl_uchar {
 void BGSLoadGameBuffer_LoadDataEndian(void* loadGame, void* buffer, uint32_t size, uint32_t count);
 
 // Stand-in for PathingStreamLoadGame.
-struct LocalPathingStreamLoadGame {
+struct AnimationStreamLoadGame {
     void* vftable;   // 00
-    void* loadGame;  // 08
+    void* apLoadGameBuffer;  // 08
 
     bool AnimationStreamLoadGame_ReadImpl_uchar(void* buffer);
 };
 
 // src: RTTI - PathingStreamLoadGame, virtual function slot 10: read one byte from the save.
-bool LocalPathingStreamLoadGame::AnimationStreamLoadGame_ReadImpl_uchar(void* buffer)
+bool AnimationStreamLoadGame::AnimationStreamLoadGame_ReadImpl_uchar(void* buffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(loadGame, buffer, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, buffer, 1, 1);
     return true;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_uchar
@@ -153,17 +153,17 @@ namespace ns_AnimationStreamLoadGame_ReadImpl_bool {
 void BGSLoadGameBuffer_LoadDataEndian(void* loadGame, void* buffer, uint32_t size, uint32_t count);
 
 // Stand-in for PathingStreamLoadGame.
-struct LocalPathingStreamLoadGame {
+struct AnimationStreamLoadGame {
     void* vftable;   // 00
-    void* loadGame;  // 08
+    void* apLoadGameBuffer;  // 08
 
     bool AnimationStreamLoadGame_ReadImpl_bool(void* buffer);
 };
 
 // src: RTTI - PathingStreamLoadGame, virtual function slot 10: read one byte from the save.
-bool LocalPathingStreamLoadGame::AnimationStreamLoadGame_ReadImpl_bool(void* buffer)
+bool AnimationStreamLoadGame::AnimationStreamLoadGame_ReadImpl_bool(void* buffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(loadGame, buffer, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, buffer, 1, 1);
     return true;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_bool
@@ -204,18 +204,18 @@ namespace BSResource {
     };
 }
 
-struct Loader {
+struct AnimationStreamLoadGame {
     uint64_t pad00;
-    BGSLoadGameBuffer* buf;
+    BGSLoadGameBuffer* apLoadGameBuffer;
 };
 
-bool AnimationStreamLoadGame_ReadImpl_BSResource(Loader* self, BSResource::ID* out) {
+bool AnimationStreamLoadGame_ReadImpl_BSResource(AnimationStreamLoadGame* self, BSResource::ID* out) {
     uint32_t dir;
     uint32_t file;
     uint32_t ext;
-    self->buf->LoadDataEndian(&dir, 4, 4);
-    self->buf->LoadDataEndian(&file, 4, 4);
-    self->buf->LoadDataEndian(&ext, 4, 4);
+    self->apLoadGameBuffer->LoadDataEndian(&dir, 4, 4);
+    self->apLoadGameBuffer->LoadDataEndian(&file, 4, 4);
+    self->apLoadGameBuffer->LoadDataEndian(&ext, 4, 4);
     BSResource::ID id(file, ext, dir);
     uint64_t packed = (static_cast<uint64_t>(id.ext) << 32) | id.file;
     out->dir = id.dir;
@@ -287,11 +287,11 @@ bool AnimationStreamLoadGame::LoadGame(void* data)
 
 // @f4 0x140f8fc50
 namespace ns_AnimationStreamLoadGame_ReadImpl_SubgraphIdentifier {
-struct AnimationHandle {
-    void* value;
+struct SubgraphIdentifier {
+    void* ulIdentifier;
 };
 
-class AnimationLoadStream {
+class AnimationStreamLoadGame {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -310,14 +310,14 @@ public:
     virtual void ReadHandle(void** value);
 };
 
-extern AnimationHandle* SubgraphIdentifier_ctor_uint64(AnimationHandle* handle, void* value);
+extern SubgraphIdentifier* SubgraphIdentifier_ctor_uint64(SubgraphIdentifier* handle, void* value);
 
-bool AnimationStreamLoadGame_ReadImpl_SubgraphIdentifier(AnimationLoadStream* stream, AnimationHandle* result)
+bool AnimationStreamLoadGame_ReadImpl_SubgraphIdentifier(AnimationStreamLoadGame* stream, SubgraphIdentifier* result)
 {
     void* value;
     stream->ReadHandle(&value);
 
-    AnimationHandle handle;
+    SubgraphIdentifier handle;
     *result = *SubgraphIdentifier_ctor_uint64(&handle, value);
     return true;
 }
@@ -359,32 +359,32 @@ uint8_t AnimationStreamSaveGame_WriteImpl_char(void* self, void* apString)
 
 // @f4 0x140f8fcd0
 namespace ns_AnimationStreamSaveGame_WriteImpl_uint64 {
-struct AnimationSaveBuffer {
+struct BGSSaveGameBuffer {
     char unknown[8];
-    unsigned char* data;
-    uint32_t capacity;
-    uint32_t size;
+    unsigned char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(AnimationSaveBuffer* buffer, uint32_t newCapacity);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newCapacity);
 
 struct AnimationStreamSaveGame {
     char unknown[8];
-    AnimationSaveBuffer* buffer;
+    BGSSaveGameBuffer* buffer;
 
     bool WriteImpl(const uint64_t& value);
 };
 
 bool AnimationStreamSaveGame::WriteImpl(const uint64_t& value)
 {
-    AnimationSaveBuffer* writer = buffer;
+    BGSSaveGameBuffer* writer = buffer;
     const uint64_t savedValue = value;
-    const uint32_t newSize = writer->size + sizeof(savedValue);
-    if (newSize > writer->capacity) {
+    const uint32_t newSize = writer->iBufferPosition + sizeof(savedValue);
+    if (newSize > writer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
     }
-    memcpy(writer->data + writer->size, &savedValue, sizeof(savedValue));
-    writer->size = newSize;
+    memcpy(writer->Buffer + writer->iBufferPosition, &savedValue, sizeof(savedValue));
+    writer->iBufferPosition = newSize;
     return true;
 }
 }   // namespace ns_AnimationStreamSaveGame_WriteImpl_uint64
@@ -393,31 +393,31 @@ bool AnimationStreamSaveGame::WriteImpl(const uint64_t& value)
 namespace ns_AnimationStreamSaveGame_WriteImpl_uint {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 
-struct Container {
+struct BGSSaveGameBuffer {
     uint32_t unk00;
     uint32_t unk04;
-    void* data;
-    uint32_t capacity;
-    uint32_t size;
+    void* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-struct Owner {
+struct AnimationStreamSaveGame {
     uint64_t unk00;
-    Container* container;
+    BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
-extern "C" bool AnimationStreamSaveGame_WriteImpl_uint(Owner* self, uint32_t* value)
+extern "C" bool AnimationStreamSaveGame_WriteImpl_uint(AnimationStreamSaveGame* self, uint32_t* value)
 {
-    Container* c = self->container;
+    BGSSaveGameBuffer* c = self->apSaveGameBuffer;
     uint32_t v = *value;
-    uint32_t newSize = c->size + 4;
-    if (newSize > c->capacity) {
+    uint32_t newSize = c->iBufferPosition + 4;
+    if (newSize > c->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(c, newSize);
     }
-    uint32_t offset = c->size;
-    uint8_t* data = static_cast<uint8_t*>(c->data);
+    uint32_t offset = c->iBufferPosition;
+    uint8_t* data = static_cast<uint8_t*>(c->Buffer);
     *reinterpret_cast<uint32_t*>(data + offset) = v;
-    c->size = newSize;
+    c->iBufferPosition = newSize;
     return true;
 }
 }   // namespace ns_AnimationStreamSaveGame_WriteImpl_uint
@@ -426,31 +426,31 @@ extern "C" bool AnimationStreamSaveGame_WriteImpl_uint(Owner* self, uint32_t* va
 namespace ns_AnimationStreamSaveGame_WriteImpl_int {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 
-struct Container {
+struct BGSSaveGameBuffer {
     uint32_t unk00;
     uint32_t unk04;
-    void* data;
-    uint32_t capacity;
-    uint32_t size;
+    void* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-struct Owner {
+struct AnimationStreamSaveGame {
     uint64_t unk00;
-    Container* container;
+    BGSSaveGameBuffer* container;
 };
 
-extern "C" bool AnimationStreamSaveGame_WriteImpl_int(Owner* self, uint32_t* value)
+extern "C" bool AnimationStreamSaveGame_WriteImpl_int(AnimationStreamSaveGame* self, uint32_t* value)
 {
-    Container* c = self->container;
+    BGSSaveGameBuffer* c = self->container;
     uint32_t v = *value;
-    uint32_t newSize = c->size + 4;
-    if (newSize > c->capacity) {
+    uint32_t newSize = c->iBufferPosition + 4;
+    if (newSize > c->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(c, newSize);
     }
-    uint32_t offset = c->size;
-    uint8_t* data = static_cast<uint8_t*>(c->data);
+    uint32_t offset = c->iBufferPosition;
+    uint8_t* data = static_cast<uint8_t*>(c->Buffer);
     *reinterpret_cast<uint32_t*>(data + offset) = v;
-    c->size = newSize;
+    c->iBufferPosition = newSize;
     return true;
 }
 }   // namespace ns_AnimationStreamSaveGame_WriteImpl_int
@@ -516,33 +516,33 @@ bool AnimationStreamSaveGame::WriteImpl(const uint16_t& value)
 // @f4 0x140f8fe90
 namespace ns_AnimationStreamSaveGame_WriteImpl_uchar {
 // The growing byte buffer.  src: reasoned name
-struct ByteBuffer {
+struct BGSSaveGameBuffer {
     char pad00[0x08];
-    uint8_t* data;       // +0x08
-    uint32_t capacity;   // +0x10
-    uint32_t count;      // +0x14
+    uint8_t* Buffer;       // +0x08
+    uint32_t iBufferSize;   // +0x10
+    uint32_t iBufferPosition;      // +0x14
 };
 
 // The owner of the buffer.  src: reasoned name
-struct BufferOwner {
+struct AnimationStreamSaveGame {
     char pad00[0x08];
-    ByteBuffer* buffer;  // +0x08
+    BGSSaveGameBuffer* buffer;  // +0x08
 };
 
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer* buffer, uint32_t needed);
+extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t needed);
 
 // Appends the byte to the owner's buffer.
-bool AnimationStreamSaveGame_WriteImpl_uchar(BufferOwner* self, const uint8_t* value)
+bool AnimationStreamSaveGame_WriteImpl_uchar(AnimationStreamSaveGame* self, const uint8_t* value)
 {
-    ByteBuffer* buffer = self->buffer;
+    BGSSaveGameBuffer* buffer = self->buffer;
     uint8_t byte = *value;
 
-    uint32_t needed = buffer->count + 1;
-    if (needed > buffer->capacity)
+    uint32_t needed = buffer->iBufferPosition + 1;
+    if (needed > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, needed);
 
-    buffer->data[buffer->count] = byte;
-    buffer->count = needed;
+    buffer->Buffer[buffer->iBufferPosition] = byte;
+    buffer->iBufferPosition = needed;
 
     return true;
 }
@@ -579,30 +579,30 @@ bool AnimationStreamSaveGame::WriteImpl(const bool* arbBool)
 
 // @f4 0x140f8ff30
 namespace ns_AnimationStreamSaveGame_WriteImpl_float {
-struct AnimationSaveBuffer {
+struct BGSSaveGameBuffer {
     char base[8];
-    char* data;
-    uint32_t capacity;
-    uint32_t used;
+    char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-struct AnimationSaveStream {
+struct AnimationStreamSaveGame {
     char base[8];
-    AnimationSaveBuffer* buffer;
+    BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
-extern void BGSSaveGameBuffer_ExpandBuffer(AnimationSaveBuffer*, uint32_t);
+extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, uint32_t);
 
-bool AnimationStreamSaveGame_WriteImpl_float(AnimationSaveStream* stream, const float* sample)
+bool AnimationStreamSaveGame_WriteImpl_float(AnimationStreamSaveGame* stream, const float* sample)
 {
-    AnimationSaveBuffer* buffer = stream->buffer;
+    BGSSaveGameBuffer* buffer = stream->apSaveGameBuffer;
     const float value = *sample;
-    const uint32_t next = buffer->used + sizeof(value);
-    if (next > buffer->capacity)
+    const uint32_t next = buffer->iBufferPosition + sizeof(value);
+    if (next > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, next);
 
-    *reinterpret_cast<float*>(buffer->data + buffer->used) = value;
-    buffer->used = next;
+    *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = next;
     return true;
 }
 }   // namespace ns_AnimationStreamSaveGame_WriteImpl_float
@@ -714,7 +714,7 @@ bool AnimationStreamSaveGame_WriteImpl_hkQuaternionf(AnimationStreamSaveGame* se
 namespace ns_AnimationStreamSaveGame_WriteImpl_hkQsTransformf {
 struct AnimationSaveBuffer;
 
-struct AnimationTransform {
+struct hkQsTransformf {
     float translation[4];
     float rotation[4];
     float scale[4];
@@ -727,13 +727,13 @@ class AnimationStreamSaveGame {
 public:
     virtual void Destroy();
     virtual void WriteValue();
-    virtual bool WriteImpl(const AnimationTransform& transform);
+    virtual bool WriteImpl(const hkQsTransformf& transform);
     virtual bool WriteRotation(const float* rotation);
 
     AnimationSaveBuffer* buffer;
 };
 
-bool AnimationStreamSaveGame::WriteImpl(const AnimationTransform& transform)
+bool AnimationStreamSaveGame::WriteImpl(const hkQsTransformf& transform)
 {
     BGSSaveGameBuffer_SaveDataEndian(buffer, transform.translation, sizeof(transform.translation), sizeof(float), 0);
     BGSSaveGameBuffer_SaveDataEndian(buffer, transform.scale, sizeof(transform.scale), sizeof(float), 0);

@@ -506,9 +506,9 @@ namespace Scaleform
 
 // @f4 0x142366480
 namespace ns_Scaleform_Render_Color_SetHSI {
-struct ColorByte { uint8_t b, g, r; };
+struct Color { uint8_t b, g, r; };
 void Scaleform_Render_Color_ConvertHSIToRGB(double a, double b, double c, double* o1, double* o2, double* o3);
-void Scaleform_Render_Color_SetHSI(ColorByte* self, float h, float s, float v)
+void Scaleform_Render_Color_SetHSI(Color* self, float h, float s, float v)
 {
     double r, g, b;
     Scaleform_Render_Color_ConvertHSIToRGB(h, s, v, &r, &g, &b);

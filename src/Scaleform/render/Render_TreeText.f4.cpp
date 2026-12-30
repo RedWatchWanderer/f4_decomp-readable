@@ -1023,33 +1023,33 @@ struct LogProvider
 
 extern LogProvider* Scaleform_Memory_pGlobalHeap;
 
-class TraceText;
-void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(TraceText* text, LogTarget* log);
-void Scaleform_Render_Text_TextFormat_dtor(TraceText* text);
+class TextFormat;
+void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(TextFormat* text, LogTarget* log);
+void Scaleform_Render_Text_TextFormat_dtor(TextFormat* text);
 
-class TraceText
+class TextFormat
 {
 public:
-    TraceText(LogTarget* log) { Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(this, log); }
-    ~TraceText() { Scaleform_Render_Text_TextFormat_dtor(this); }
+    TextFormat(LogTarget* log) { Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(this, log); }
+    ~TextFormat() { Scaleform_Render_Text_TextFormat_dtor(this); }
 
     void Scaleform_Render_Text_TextFormat_SetUnderline(bool enabled);
 
-    uint64_t unk00;
+    uint64_t pAllocator;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t FontList_pData;
+    uint64_t FontList_pHeap;
+    uint64_t Url_pData;
+    uint64_t Url_pHeap;
+    uint64_t pImageDesc;
+    uint64_t pFontHandle;
     uint64_t unk40;
     uint64_t unk48;
 };
 
 struct TraceFormatter
 {
-    TraceText Scaleform_Render_Text_TextFormat_Merge(const TraceText& text);
+    TextFormat Scaleform_Render_Text_TextFormat_Merge(const TextFormat& text);
 };
 
 struct LogOwner
@@ -1074,7 +1074,7 @@ struct MovieState
     uint64_t unk30;
     TraceFormatter* formatter;
 
-    void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(const TraceText& text);
+    void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(const TextFormat& text);
 
     TraceFormatter* GetFormatter() const { return formatter; }
     LogTarget* GetLogTarget() const { return !owner ? Scaleform_Memory_pGlobalHeap->GetLog(this) : owner->log; }
@@ -1086,7 +1086,7 @@ struct ScriptVM
     uint64_t unk08;
     MovieState* state;
 
-    void Scaleform_Render_Text_DocView_SetTextFormat(TraceText& text, void* source, void* target);
+    void Scaleform_Render_Text_DocView_SetTextFormat(TextFormat& text, void* source, void* target);
 
 };
 
@@ -1148,7 +1148,7 @@ struct DisplayFlags
     uint8_t flags;
 };
 
-struct DisplayEntry
+struct TreeText
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1172,12 +1172,12 @@ struct DisplayPage
     RootTable* table;
     uint64_t unk28;
     uint64_t unk30;
-    DisplayEntry entries[1];
+    TreeText entries[1];
 };
 
 // Builds a trace text for the entry's movie and hands it to the script VM, then sets bit 0 in the entry's
 // kind 0x400 block and calls Scaleform_Render_ContextImpl_Entry_addToPropagateImpl when unk28 is empty.
-void DisplayEntry::Scaleform_Render_TreeText_SetUnderline(bool enabled, void* source, void* target)
+void TreeText::Scaleform_Render_TreeText_SetUnderline(bool enabled, void* source, void* target)
 {
     DisplayPage* page = reinterpret_cast<DisplayPage*>(reinterpret_cast<uintptr_t>(this) & ~static_cast<uintptr_t>(0xFFF));
     uint32_t index = static_cast<uint32_t>(this - page->entries);
@@ -1185,7 +1185,7 @@ void DisplayEntry::Scaleform_Render_TreeText_SetUnderline(bool enabled, void* so
     if (root->vm)
     {
         LogTarget* log = root->vm->state->GetLogTarget();
-        TraceText text(log);
+        TextFormat text(log);
         text.Scaleform_Render_Text_TextFormat_SetUnderline(enabled);
         root->vm->Scaleform_Render_Text_DocView_SetTextFormat(text, source, target);
         ScriptVM* vm = root->vm;

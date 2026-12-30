@@ -71,18 +71,18 @@ BSPathingLOSMap::BSPathingLOSMap(NiPoint3 aCenter, float afRadius)
 
 // @f4 0x14251f7e0
 namespace ns_BSPathingLOSMap_dtor {
-struct Object;
+struct BSPathingLOSMap;
 
 struct Member8_Object
 {
 	char data[0x28];
 };
 
-struct Object
+struct BSPathingLOSMap
 {
 	char pad00[0x8];
 	Member8_Object k8;
-	unsigned __int64 u30;
+	unsigned __int64 pTriangleScores;
 	Member38_Object k38;
 };
 
@@ -92,9 +92,9 @@ void MemoryManager_UpdateInitState(void*, void*);
 void BSTArray_dtor_BSTSmartPointer_BSNavmesh(void*);
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void*);
 
-void BSPathingLOSMap_dtor(Object* apThis)
+void BSPathingLOSMap_dtor(BSPathingLOSMap* apThis)
 {
-	unsigned __int64 u302 = apThis->u30;
+	unsigned __int64 u302 = apThis->pTriangleScores;
 	if (u302)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -510,27 +510,27 @@ struct HashEntry
     HashEntry* next;        // 0x08: null when the slot is empty
 };
 
-struct Table
+struct BSPathingLOSMap
 {
     char pad00[0xc];
-    uint32_t capacity;                // 0x0c: power of two
+    uint32_t NavMeshToOffsetMap_uiSize;                // 0x0c: power of two
     char pad10[8];
-    HashEntry* sentinel;    // 0x18
+    HashEntry* NavMeshToOffsetMap_pTerminator;    // 0x18
     char pad20[8];
-    HashEntry* entries;     // 0x28
-    char* base;                       // 0x30
+    HashEntry* NavMeshToOffsetMap_pTable;     // 0x28
+    char* pTriangleScores;                       // 0x30
 
     char* BSPathingLOSMap_GetArrayForNavMesh(uint32_t key);
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-inline HashEntry* Find(Table* table, HashEntry* entries, uint32_t hash, const uint32_t* key)
+inline HashEntry* Find(BSPathingLOSMap* table, HashEntry* entries, uint32_t hash, const uint32_t* key)
 {
     HashEntry* result = 0;
     if (entries)
     {
-        HashEntry* entry = &entries[hash & (table->capacity - 1)];
+        HashEntry* entry = &entries[hash & (table->NavMeshToOffsetMap_uiSize - 1)];
         if (entry && entry->next)
         {
             do
@@ -541,23 +541,23 @@ inline HashEntry* Find(Table* table, HashEntry* entries, uint32_t hash, const ui
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != table->sentinel);
+            } while (entry && entry != table->NavMeshToOffsetMap_pTerminator);
         }
     }
     return result;
 }
 
 
-char* Table::BSPathingLOSMap_GetArrayForNavMesh(uint32_t key)
+char* BSPathingLOSMap::BSPathingLOSMap_GetArrayForNavMesh(uint32_t key)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
-    HashEntry* found = Find(this, entries, hash, &key);
+    HashEntry* found = Find(this, NavMeshToOffsetMap_pTable, hash, &key);
     uint32_t offset = 0;
     bool ok = found != 0;
     if (ok)
         offset = found->offset;
-    return ok ? base + offset : 0;
+    return ok ? pTriangleScores + offset : 0;
 }
 }   // namespace ns_BSPathingLOSMap_GetArrayForNavMesh
 

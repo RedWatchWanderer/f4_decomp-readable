@@ -175,13 +175,13 @@ void hkbJigglerModifier::activate(const hkbContext& context)
 
 // @f4 0x141ee6160
 namespace ns_hkbJigglerModifier_update {
-struct Object
+struct hkbJigglerModifier
 {
     uint8_t unk00[0x90];
     float value;
 };
 
-void hkbJigglerModifier_update(Object* object, float unused, float delta)
+void hkbJigglerModifier_update(hkbJigglerModifier* object, float unused, float delta)
 {
     object->value += delta;
 }
@@ -946,7 +946,7 @@ namespace ns_hkArrayBase_hkbJigglerGroup_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -955,7 +955,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbJigglerGroup_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbJigglerGroup_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

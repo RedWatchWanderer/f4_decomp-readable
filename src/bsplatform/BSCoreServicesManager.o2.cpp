@@ -38,7 +38,7 @@ struct TriggerEnterEventSink;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct ManagedBlock
+struct BSCoreServicesManager
 {
     uint64_t unk00;
     uint32_t count;
@@ -49,7 +49,7 @@ struct ManagedBlock
 void MemoryManager_UpdateInitState(uint64_t*, int*);
 void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 
-void BSPlatform_BSCoreServicesManager_dtor(ManagedBlock* object)
+void BSPlatform_BSCoreServicesManager_dtor(BSCoreServicesManager* object)
 {
     uint32_t* countSlot = &object->count;
     *countSlot = 0;

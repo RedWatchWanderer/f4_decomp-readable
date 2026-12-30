@@ -61,7 +61,7 @@ bool HUDFloatingQuestMarkers_lambda_4b841932_operator_call(void* context, Entry*
 
 // @f4 0x140a36cc0
 namespace ns_HUDFloatingQuestMarkers_ctor {
-struct Object;
+struct HUDFloatingQuestMarkers;
 
 struct Memberf8_Object
 {
@@ -73,36 +73,36 @@ struct Member108_Object
 	char data[0x8];
 };
 
-struct Object
+struct HUDFloatingQuestMarkers
 {
 	void** pVtable;
 	char pad08[0x48];
 	void** pVtable50;
 	char pad58[0xa0];
-	Memberf8_Object kf8;
+	Memberf8_Object FloatingQuestMarkersA;
 	Member108_Object k108;
-	unsigned char u110;
+	unsigned char ShowFQMSettingEnabled;
 };
 
 extern unsigned char bShowFloatingQuestMarkers_uValue_str;
 extern void* HUDFloatingQuestMarkers_vftable_BSGFxDisplayObject[];
 extern void* HUDFloatingQuestMarkers_vftable_BSTEventSink[];
 unsigned __int64 nsHUDModes_QFQMModesA();
-void HUDComponentBase_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64);
+void HUDComponentBase_ctor(HUDFloatingQuestMarkers*, unsigned __int64, unsigned __int64, unsigned __int64);
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
-void HUDComponentBase_SetWidgetDisplayEnabled(Object*, unsigned int);
+void HUDComponentBase_SetWidgetDisplayEnabled(HUDFloatingQuestMarkers*, unsigned int);
 
-Object* HUDFloatingQuestMarkers_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+HUDFloatingQuestMarkers* HUDFloatingQuestMarkers_ctor(HUDFloatingQuestMarkers* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	unsigned __int64 fQMModesA = nsHUDModes_QFQMModesA();
 	unsigned __int64 v0 = fQMModesA;
 	HUDComponentBase_ctor(apThis, auiArg1, auiArg2, v0);
 	apThis->pVtable = HUDFloatingQuestMarkers_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDFloatingQuestMarkers_vftable_BSTEventSink;
-	BSTArrayHeapAllocator_ctor(&apThis->kf8);
+	BSTArrayHeapAllocator_ctor(&apThis->FloatingQuestMarkersA);
 	BSTArrayBase_ctor(&apThis->k108);
-	apThis->u110 = (unsigned char)bShowFloatingQuestMarkers_uValue_str;
+	apThis->ShowFQMSettingEnabled = (unsigned char)bShowFloatingQuestMarkers_uValue_str;
 	HUDComponentBase_SetWidgetDisplayEnabled(apThis, bShowFloatingQuestMarkers_uValue_str);
 	return apThis;
 }
@@ -115,17 +115,17 @@ extern "C" void HUDComponentBase_SetWidgetDisplayEnabled(void* self, uint8_t val
 extern "C" void HUDFloatingQuestMarkers_UpdateFloatingQuestMarkers(void* self);
 extern "C" void HUDComponentBase_UpdateDisplayObject(void* self);
 
-struct Cls {
+struct HUDFloatingQuestMarkers {
     void** vtable;
     uint8_t unk08[0x108];
-    uint8_t f110;
+    uint8_t ShowFQMSettingEnabled;
 };
 
-extern "C" void HUDFloatingQuestMarkers_UpdateDisplayObject(Cls* self)
+extern "C" void HUDFloatingQuestMarkers_UpdateDisplayObject(HUDFloatingQuestMarkers* self)
 {
     uint8_t value = bShowFloatingQuestMarkers_uValue_str;
-    if (self->f110 != value) {
-        self->f110 = value;
+    if (self->ShowFQMSettingEnabled != value) {
+        self->ShowFQMSettingEnabled = value;
         HUDComponentBase_SetWidgetDisplayEnabled(self, bShowFloatingQuestMarkers_uValue_str);
     }
     void** vt = self->vtable;
@@ -329,27 +329,27 @@ void HUDFloatingQuestMarkers::SetColor()
 
 // @f4 0x140a37360
 namespace ns_HUDFloatingQuestMarkers_QuestMarker_ctor {
-struct Object;
+struct QuestMarker;
 
-struct Memberb0_Object
+struct HUDMarkerData
 {
 	char data[0x38];
 };
 
-struct Membere8_Object
+struct BSFixedStringCS
 {
 	char data[0x8];
 };
 
-struct Object
+struct QuestMarker
 {
 	void** pVtable;
 	char pad08[0x48];
 	void** pVtable50;
 	char pad58[0x58];
-	Memberb0_Object kb0;
-	Membere8_Object ke8;
-	unsigned char uf0;
+	HUDMarkerData CompassMarkerData;
+	BSFixedStringCS MajorFrameLabel;
+	unsigned char bShowHUDWarningColor;
 };
 
 extern void* HUDFloatingQuestMarkers_QuestMarker_vftable_BSGFxDisplayObject[];
@@ -357,16 +357,16 @@ extern void* HUDFloatingQuestMarkers_QuestMarker_vftable_BSTEventSink[];
 void BSGFxShaderFXTarget_ctor_BSGFxDisplayObject();
 void HUDMarkerData_ctor(void*);
 void BSFixedStringCS_ctor(void*);
-void BSGFxShaderFXTarget_SetToHUDColor(Object*, unsigned int);
+void BSGFxShaderFXTarget_SetToHUDColor(QuestMarker*, unsigned int);
 
-Object* HUDFloatingQuestMarkers_QuestMarker_ctor(Object* apThis)
+QuestMarker* HUDFloatingQuestMarkers_QuestMarker_ctor(QuestMarker* apThis)
 {
 	BSGFxShaderFXTarget_ctor_BSGFxDisplayObject();
 	apThis->pVtable = HUDFloatingQuestMarkers_QuestMarker_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDFloatingQuestMarkers_QuestMarker_vftable_BSTEventSink;
-	HUDMarkerData_ctor(&apThis->kb0);
-	BSFixedStringCS_ctor(&apThis->ke8);
-	apThis->uf0 = 0;
+	HUDMarkerData_ctor(&apThis->CompassMarkerData);
+	BSFixedStringCS_ctor(&apThis->MajorFrameLabel);
+	apThis->bShowHUDWarningColor = 0;
 	BSGFxShaderFXTarget_SetToHUDColor(apThis, 0);
 	return apThis;
 }
@@ -918,23 +918,23 @@ void PartOwnerF8::HUDFloatingQuestMarkers_dtor()
 namespace ns_HUDFloatingQuestMarkers_QuestMarker_dtor {
 // HUDFloatingQuestMarkers_QuestMarker_dtor: runs BSFixedStringCS_dtor on its part at +0xE8, then BSGFxShaderFXTarget_dtor on itself.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
+struct BSFixedStringCS {
+    uint64_t pData;  // 00
 
     void BSFixedStringCS_dtor();
 };
 
-struct Object {
+struct QuestMarker {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t pObjectInterface;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t mValue;  // 18
+    uint64_t DataAux;  // 20
+    uint64_t pFunctionsA_pBuffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pParentDisplayObject;  // 40
+    uint64_t InitialState;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
@@ -943,24 +943,24 @@ struct Object {
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t ShaderFXObjectsA_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t CompassMarkerData_MovieCoords;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
     uint64_t unkE0;  // E0
-    Inner part;  // E8
+    BSFixedStringCS part;  // E8
 
     void BSGFxShaderFXTarget_dtor();
     void HUDFloatingQuestMarkers_QuestMarker_dtor();
 };
 
-void Object::HUDFloatingQuestMarkers_QuestMarker_dtor()
+void QuestMarker::HUDFloatingQuestMarkers_QuestMarker_dtor()
 {
     part.BSFixedStringCS_dtor();
     BSGFxShaderFXTarget_dtor();
@@ -970,14 +970,14 @@ void Object::HUDFloatingQuestMarkers_QuestMarker_dtor()
 // @f4 0x140a37f70
 namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDFloatingQuestMarkers {
 // src: reasoned name. An object owned outright and deleted through its virtual destructor.
-class OwnedPolymorphicObject {
+class QuestMarker {
 public:
-    virtual ~OwnedPolymorphicObject();
+    virtual ~QuestMarker();
 };
 
 // src: reasoned name (a unique-pointer holder: one owned object).
 struct OwnedObjectHolder {
-    OwnedPolymorphicObject* object;
+    QuestMarker* object;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -1010,7 +1010,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: RTTI (HUDFloatingQuestMarkers), seen only as the member destroyed at +0xf8.
-struct HUDFloatingQuestMarkersView {
+struct HUDFloatingQuestMarkers {
     char unk000[0xf8];
     char member[8];  // f8
 };
@@ -1020,7 +1020,7 @@ void HUDComponentBase_dtor(void* object);  // the base part (destructor of the b
 
 // src: RTTI (slot 0 of HUDFloatingQuestMarkers's vtable: its scalar deleting destructor, written out). Destroys the member at
 // +0xf8 and the base part (destructor of the base class), then returns the memory to the engine heap when bit 0 of flags is set.
-void* HUDFloatingQuestMarkers_scalar_deleting_dtor(HUDFloatingQuestMarkersView* object, unsigned int flags)
+void* HUDFloatingQuestMarkers_scalar_deleting_dtor(HUDFloatingQuestMarkers* object, unsigned int flags)
 {
     BSTArray_dtor_HUDFloatingQuestMarkers(object->member);
     HUDComponentBase_dtor(object);
@@ -1042,7 +1042,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: RTTI (HUDFloatingQuestMarkers::QuestMarker), seen only as the member destroyed at +0xe8.
-struct HUDFloatingQuestMarkers_QuestMarkerView {
+struct QuestMarker {
     char unk000[0xe8];
     char member[8];  // e8
 };
@@ -1052,7 +1052,7 @@ void BSGFxShaderFXTarget_dtor(void* object);  // the base part (destructor of th
 
 // src: RTTI (slot 0 of HUDFloatingQuestMarkers::QuestMarker's vtable: its scalar deleting destructor, written out). Destroys the member at
 // +0xe8 and the base part (destructor of the base class), then returns the memory to the engine heap when bit 0 of flags is set.
-void* HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor(HUDFloatingQuestMarkers_QuestMarkerView* object, unsigned int flags)
+void* HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor(QuestMarker* object, unsigned int flags)
 {
     BSFixedStringCS_dtor(object->member);
     BSGFxShaderFXTarget_dtor(object);

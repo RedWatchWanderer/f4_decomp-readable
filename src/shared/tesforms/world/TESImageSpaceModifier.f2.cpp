@@ -14,31 +14,31 @@ void ImageSpaceBaseData_ctor(ImageParameters*);
 struct ImageLayer : ImageParameters {
     ImageLayer() { ImageSpaceBaseData_ctor(this); }
 };
-struct Track;
+struct NiFloatInterpolator;
 struct TrackMethods {
     void* base[41];
-    bool (*ColorAt)(Track*, float, void*, Color*);
+    bool (*ColorAt)(NiFloatInterpolator*, float, void*, Color*);
     void* other[2];
-    bool (*FloatAt)(Track*, float, void*, float*);
+    bool (*FloatAt)(NiFloatInterpolator*, float, void*, float*);
 };
-struct Track {
+struct NiFloatInterpolator {
     TrackMethods* methods;
-    static void Sample(Track* track, float time, float& value) {
+    static void Sample(NiFloatInterpolator* track, float time, float& value) {
         if (track) track->methods->FloatAt(track, time, 0, &value);
         else value = 0.0f;
     }
 };
 struct Projection { float position[3], scale; };
-struct Camera;
-struct CameraMethods { void* base[51]; void (*Update)(Camera*); };
-struct Camera { CameraMethods* methods; char state[0x98]; Projection view, projection; };
-struct Modifier {
+struct NiAVObject;
+struct CameraMethods { void* base[51]; void (*Update)(NiAVObject*); };
+struct NiAVObject { CameraMethods* methods; char state[0x98]; Projection view, projection; };
+struct TESImageSpaceModifier {
     char form[0x20]; bool animated; float duration;
     char trackInfo[0xc0]; bool useTarget; Point center; char settings[0xc]; bool useFocusTarget; unsigned char flags;
     char data[0x1e];
-    Track* hdr[9][2]; Track* unusedHdr[16]; Track* cinema[3][2]; Track* unusedCinema[2];
-    Track *blur, *doubleVision, *tint, *fade, *radialStrength, *rampUp, *startRadius, *rampDown, *downStart;
-    Track *focusStrength, *focusX, *focusY, *focusDistance, *focusRange, *focusRadius;
+    NiFloatInterpolator* hdr[9][2]; NiFloatInterpolator* unusedHdr[16]; NiFloatInterpolator* cinema[3][2]; NiFloatInterpolator* unusedCinema[2];
+    NiFloatInterpolator *blur, *doubleVision, *tint, *fade, *radialStrength, *rampUp, *startRadius, *rampDown, *downStart;
+    NiFloatInterpolator *focusStrength, *focusX, *focusY, *focusDistance, *focusRange, *focusRadius;
 };
 struct Effects {
     Tint fade; float blur, doubleVision, radialStrength, rampUp, startRadius, rampDown, downStart;
@@ -54,7 +54,7 @@ void ImageSpaceManager_GetDepthOfFieldParamsFromPoint(Projection*, Point*);
 void ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(Projection*, Point*);
 void ImageSpaceManager_ApplyModifier(void*, ImageParameters*, ImageParameters*, Effects*, float);
 
-inline void SampleTint(Track* track, float time, float weight, Color& color, Tint& tint) {
+inline void SampleTint(NiFloatInterpolator* track, float time, float weight, Color& color, Tint& tint) {
     if (track) track->methods->ColorAt(track, time, 0, &color);
     else {
         color.r = 1.0f;
@@ -73,7 +73,7 @@ inline void SampleTint(Track* track, float time, float weight, Color& color, Tin
 
 // Samples the two image-space modifier layers and applies their weighted camera effects.
 // src: reasoned from the HDR, tint, radial blur and focus tracks
-void TESImageSpaceModifier_Apply(Modifier* modifier, float elapsed, float weight, Camera* camera) {
+void TESImageSpaceModifier_Apply(TESImageSpaceModifier* modifier, float elapsed, float weight, NiAVObject* camera) {
     if (modifier->animated) {
         elapsed /= modifier->duration;
         if (elapsed > 1.0f) elapsed = 1.0f;
@@ -82,14 +82,14 @@ void TESImageSpaceModifier_Apply(Modifier* modifier, float elapsed, float weight
     ImageLayer layers[2];
     for (int i = 0; i < 9; ++i) {
         for (int layer = 0; layer < 2; ++layer) {
-            Track* track = modifier->hdr[i][layer];
+            NiFloatInterpolator* track = modifier->hdr[i][layer];
             if (track) track->methods->FloatAt(track, elapsed, 0, &layers[layer].hdr[i]);
             else layers[layer].hdr[i] = TESImageSpaceModifier_fOpDefault[layer];
         }
     }
     for (int i = 0; i < 3; ++i) {
         for (int layer = 0; layer < 2; ++layer) {
-            Track* track = modifier->cinema[i][layer];
+            NiFloatInterpolator* track = modifier->cinema[i][layer];
             if (track) track->methods->FloatAt(track, elapsed, 0, &layers[layer].cinema[i]);
             else layers[layer].cinema[i] = TESImageSpaceModifier_fOpDefault[layer];
         }
@@ -100,19 +100,19 @@ void TESImageSpaceModifier_Apply(Modifier* modifier, float elapsed, float weight
     SampleTint(modifier->fade, elapsed, weight, color, effects.fade);
     float blur, doubleVision, radialStrength, rampUp, startRadius, rampDown, downStart;
     float focusStrength, focusX, focusY, focusDistance, focusRange, focusRadius;
-    Track::Sample(modifier->blur, elapsed, blur);
-    Track::Sample(modifier->doubleVision, elapsed, doubleVision);
-    Track::Sample(modifier->radialStrength, elapsed, radialStrength);
-    Track::Sample(modifier->rampUp, elapsed, rampUp);
-    Track::Sample(modifier->startRadius, elapsed, startRadius);
-    Track::Sample(modifier->rampDown, elapsed, rampDown);
-    Track::Sample(modifier->downStart, elapsed, downStart);
-    Track::Sample(modifier->focusStrength, elapsed, focusStrength);
-    Track::Sample(modifier->focusX, elapsed, focusX);
-    Track::Sample(modifier->focusY, elapsed, focusY);
-    Track::Sample(modifier->focusDistance, elapsed, focusDistance);
-    Track::Sample(modifier->focusRange, elapsed, focusRange);
-    Track::Sample(modifier->focusRadius, elapsed, focusRadius);
+    NiFloatInterpolator::Sample(modifier->blur, elapsed, blur);
+    NiFloatInterpolator::Sample(modifier->doubleVision, elapsed, doubleVision);
+    NiFloatInterpolator::Sample(modifier->radialStrength, elapsed, radialStrength);
+    NiFloatInterpolator::Sample(modifier->rampUp, elapsed, rampUp);
+    NiFloatInterpolator::Sample(modifier->startRadius, elapsed, startRadius);
+    NiFloatInterpolator::Sample(modifier->rampDown, elapsed, rampDown);
+    NiFloatInterpolator::Sample(modifier->downStart, elapsed, downStart);
+    NiFloatInterpolator::Sample(modifier->focusStrength, elapsed, focusStrength);
+    NiFloatInterpolator::Sample(modifier->focusX, elapsed, focusX);
+    NiFloatInterpolator::Sample(modifier->focusY, elapsed, focusY);
+    NiFloatInterpolator::Sample(modifier->focusDistance, elapsed, focusDistance);
+    NiFloatInterpolator::Sample(modifier->focusRange, elapsed, focusRange);
+    NiFloatInterpolator::Sample(modifier->focusRadius, elapsed, focusRadius);
     blur *= weight;
     if (blur > 7.0f) blur = 7.0f;
     else if (blur < 0.0f) blur = 0.0f;

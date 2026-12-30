@@ -38,13 +38,13 @@ Value* NiParticleInfo_ctor(Value* result)
 // @f4 0x141c7fcb0
 extern "C" void NiPoint3_LoadBinary(void* self, void* arg);
 
-struct Cls {
+struct NiParticleInfo {
     uint8_t unk00[0xc];
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint16_t unk18;
-    uint16_t unk1a;
+    uint32_t m_fAge;
+    uint32_t m_fLifeSpan;
+    uint32_t m_fLastUpdate;
+    uint16_t m_usGeneration;
+    uint16_t m_usCode;
 };
 
 struct Writer {
@@ -52,50 +52,50 @@ struct Writer {
     uint64_t unk08;
 };
 
-struct Ctx {
+struct NiStream {
     uint8_t unk00[0x200];
-    uint32_t unk200;
+    uint32_t m_uiNifFileVersion;
     uint8_t unk204[0x194];
-    Writer* unk398;
+    Writer* m_pkIstr;
 };
 
-extern "C" void NiParticleInfo_LoadBinary(Cls* self, Ctx* ctx)
+extern "C" void NiParticleInfo_LoadBinary(NiParticleInfo* self, NiStream* ctx)
 {
     NiPoint3_LoadBinary(self, ctx);
-    if (ctx->unk200 < 0xa030005U) {
+    if (ctx->m_uiNifFileVersion < 0xa030005U) {
         uint8_t tmp[0x10];
         NiPoint3_LoadBinary(tmp, ctx);
     }
 
-    Writer* w = ctx->unk398;
+    Writer* w = ctx->m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(w);
-    uint64_t r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->unk0c, 4);
+    uint64_t r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->m_fAge, 4);
     w->unk08 += r;
 
-    w = ctx->unk398;
+    w = ctx->m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
-    r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->unk10, 4);
+    r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->m_fLifeSpan, 4);
     w->unk08 += r;
 
-    w = ctx->unk398;
+    w = ctx->m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
-    r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->unk14, 4);
+    r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->m_fLastUpdate, 4);
     w->unk08 += r;
 
-    w = ctx->unk398;
+    w = ctx->m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
-    r = reinterpret_cast<uint64_t(*)(Writer*, uint16_t*, uint32_t)>(vtbl[5])(w, &self->unk18, 2);
+    r = reinterpret_cast<uint64_t(*)(Writer*, uint16_t*, uint32_t)>(vtbl[5])(w, &self->m_usGeneration, 2);
     w->unk08 += r;
 
-    w = ctx->unk398;
+    w = ctx->m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
-    r = reinterpret_cast<uint64_t(*)(Writer*, uint16_t*, uint32_t)>(vtbl[5])(w, &self->unk1a, 2);
+    r = reinterpret_cast<uint64_t(*)(Writer*, uint16_t*, uint32_t)>(vtbl[5])(w, &self->m_usCode, 2);
     w->unk08 += r;
 }
 
 // @f4 0x141c7fd90
 // Byte sink the stream writes to: slot 6 writes a block, position at 0x08.
-class StreamWriter {
+class NiBinaryStream {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -105,7 +105,7 @@ public:
     virtual void Unk_05();
     virtual uint64_t Write(const void* buffer, uint32_t size);
 
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 class Stream {
@@ -139,13 +139,13 @@ public:
     uint64_t unk340, unk348, unk350, unk358;
     uint64_t unk360, unk368, unk370, unk378;
     uint64_t unk380, unk388, unk390, unk398;
-    StreamWriter* writer;
+    NiBinaryStream* writer;
 };
 
 static inline void WriteBytes(Stream* stream, const void* buffer, uint32_t size)
 {
-    StreamWriter* writer = stream->writer;
-    writer->unk08 += writer->Write(buffer, size);
+    NiBinaryStream* writer = stream->writer;
+    writer->m_uiAbsoluteCurrentPos += writer->Write(buffer, size);
 }
 
 struct Record {

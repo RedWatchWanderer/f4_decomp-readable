@@ -508,7 +508,7 @@ namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallo
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -517,7 +517,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -539,7 +539,7 @@ namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack {
 
 struct hkArrayUtilBase {};
 
-struct Entry
+struct IntersectionPoint
 {
     __m128 unk00;
     __m128 unk10;
@@ -547,17 +547,17 @@ struct Entry
 
 struct EntryArray
 {
-    Entry* data;
+    IntersectionPoint* data;
     int32_t size;
     uint32_t sizeAndFlags;
 };
 
-void hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const Entry* entry)
+void hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const IntersectionPoint* entry)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(allocator, array, 0x20);
 
-    Entry* slot = array->data + array->size;
+    IntersectionPoint* slot = array->data + array->size;
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;
@@ -576,7 +576,7 @@ namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack {
 
 struct hkArrayUtilBase {};
 
-struct Entry
+struct VisitedEdge
 {
     __m128 unk00;
     __m128 unk10;
@@ -584,17 +584,17 @@ struct Entry
 
 struct EntryArray
 {
-    Entry* data;
+    VisitedEdge* data;
     int32_t size;
     uint32_t sizeAndFlags;
 };
 
-void hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const Entry* entry)
+void hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const VisitedEdge* entry)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(allocator, array, 0x20);
 
-    Entry* slot = array->data + array->size;
+    VisitedEdge* slot = array->data + array->size;
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;
@@ -750,7 +750,7 @@ namespace ns_hkArray_pushBack_IntersectionPoint {
 // addr: 0x1418a60a0
 // src: reasoned from Havok hkArray pushBack of a 32-byte element
 
-struct Entry
+struct IntersectionPoint
 {
     __m128 unk00;
     __m128 unk10;
@@ -758,7 +758,7 @@ struct Entry
 
 struct EntryArray
 {
-    Entry* data;
+    IntersectionPoint* data;
     int32_t size;
     uint32_t capacity;
 };
@@ -766,12 +766,12 @@ struct EntryArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_IntersectionPoint(EntryArray* array, const Entry* entry)
+void hkArray_pushBack_IntersectionPoint(EntryArray* array, const IntersectionPoint* entry)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
 
-    Entry* slot = array->data + array->size;
+    IntersectionPoint* slot = array->data + array->size;
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;
@@ -787,7 +787,7 @@ namespace ns_hkArray_pushBack_VisitedEdge {
 // addr: 0x1418a60a0
 // src: reasoned from Havok hkArray pushBack of a 32-byte element
 
-struct Entry
+struct VisitedEdge
 {
     __m128 unk00;
     __m128 unk10;
@@ -795,7 +795,7 @@ struct Entry
 
 struct EntryArray
 {
-    Entry* data;
+    VisitedEdge* data;
     int32_t size;
     uint32_t capacity;
 };
@@ -803,12 +803,12 @@ struct EntryArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_pushBack_VisitedEdge(EntryArray* array, const Entry* entry)
+void hkArray_pushBack_VisitedEdge(EntryArray* array, const VisitedEdge* entry)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
 
-    Entry* slot = array->data + array->size;
+    VisitedEdge* slot = array->data + array->size;
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;

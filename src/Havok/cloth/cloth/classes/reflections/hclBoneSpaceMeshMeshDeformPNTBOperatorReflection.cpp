@@ -218,7 +218,7 @@ void hkArrayBase<hclBoneSpaceDeformer::LocalBlockPNTB>::_clearAndDeallocate(hkMe
 
 // @f4 0x141df6de0
 namespace ns_hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB {
-class MemoryAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
@@ -228,7 +228,7 @@ public:
     virtual void unknown020(void* buffer, int32_t numBytes);
 };
 
-struct Element
+struct LocalBlockUnpackedPNTB
 {
     unsigned char unknown000[0x400];
 };
@@ -242,19 +242,19 @@ public:
         kDontDeallocate = (int32_t)0x80000000
     };
 
-    void hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(MemoryAllocator& allocator);
+    void hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(hkMemoryAllocator& allocator);
 
-    Element* _data;
+    LocalBlockUnpackedPNTB* _data;
     int32_t _size;
     int32_t _capacityAndFlags;
 };
 
-void hkArray::hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(MemoryAllocator& allocator)
+void hkArray::hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(hkMemoryAllocator& allocator)
 {
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
     {
-        allocator.unknown020(_data, (_capacityAndFlags & kCapacityMask) * sizeof(Element));
+        allocator.unknown020(_data, (_capacityAndFlags & kCapacityMask) * sizeof(LocalBlockUnpackedPNTB));
         _data = 0;
         _capacityAndFlags = kDontDeallocate;
     }

@@ -29,17 +29,17 @@ void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPol
 namespace ns_Scaleform_Alg_LowerBoundSliced_Array_TextKeyMap_KeyMapEntry_uint {
 // src: PC_PDB_2019 0x1422f7190
 
-struct KME
+struct KeyMapEntry
 {
     unsigned char pad[16];
 };
 
 struct ArgArray
 {
-    KME* data;
+    KeyMapEntry* data;
 };
 
-typedef int (__cdecl *LessFn)(KME const&, unsigned int);
+typedef int (__cdecl *LessFn)(KeyMapEntry const&, unsigned int);
 
 unsigned __int64 Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint(
     ArgArray const& arr,
@@ -195,16 +195,16 @@ Scaleform::GFx::TextKeyMap::KeyMapEntry::KeyMapEntry(Scaleform::GFx::TextKeyMap:
 
 // @f4 0x1422f73d0
 namespace ns_Scaleform_GFx_TextKeyMap_KeyMapEntry_ctor_GFx_TextFieldDef {
-struct Object;
+struct KeyMapEntry;
 
-struct Object
+struct KeyMapEntry
 {
     uint8_t pad0[0x4];
     unsigned int m4; // +0x4
 };
 
 
-Object* Scaleform_GFx_TextKeyMap_KeyMapEntry_ctor(Object* apArg1)
+KeyMapEntry* Scaleform_GFx_TextKeyMap_KeyMapEntry_ctor(KeyMapEntry* apArg1)
 {
     apArg1->m4 = 0xffffffff;
     return apArg1;
@@ -613,7 +613,7 @@ void Scaleform_RefCountNTSImpl_Release(void* ptr);
 void Scaleform_WStringBuffer_dtor(Object*);
 void Scaleform_RefCountImplCore_dtor(void* ptr);
 
-struct UnkObject {
+struct Clipboard {
     void* vftable;
     uint64_t unk08;
     uint64_t unk10;
@@ -624,7 +624,7 @@ struct UnkObject {
     void* unk38;
 };
 
-void Scaleform_GFx_Clipboard_dtor(UnkObject* object)
+void Scaleform_GFx_Clipboard_dtor(Clipboard* object)
 {
     object->vftable = &Scaleform_GFx_Clipboard_vftable;
 
@@ -877,10 +877,10 @@ TextFieldDef::~TextFieldDef()
 
 // @f4 0x1422f7670
 namespace ns_Scaleform_GFx_TextKeyMap_dtor {
-struct Object;
+struct TextKeyMap;
 struct Object2;
 
-struct Object
+struct TextKeyMap
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -906,9 +906,9 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(TextKeyMap*);
 
-void Scaleform_GFx_TextKeyMap_dtor(Object* apArg1)
+void Scaleform_GFx_TextKeyMap_dtor(TextKeyMap* apArg1)
 {
     if (apArg1->m18 != 0)
     {
@@ -921,16 +921,16 @@ void Scaleform_GFx_TextKeyMap_dtor(Object* apArg1)
 
 // @f4 0x1422f76c0
 namespace ns_Scaleform_GFx_Clipboard_scalar_deleting_dtor {
-struct Object;
+struct Clipboard;
 struct Object2;
 
-struct Object
+struct Clipboard
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     unsigned char m18; // +0x18
     uint8_t pad19[0x1f];
-    void* m38; // +0x38
+    void* pStyledText; // +0x38
 };
 
 struct Object2
@@ -957,13 +957,13 @@ void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountNTSImpl_Release(void*, int);
 void Scaleform_WStringBuffer_dtor(void*);
 
-void* Scaleform_GFx_Clipboard_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_GFx_Clipboard_scalar_deleting_dtor(Clipboard* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_Clipboard_vftable;
-    if (apArg1->m38 != 0)
+    if (apArg1->pStyledText != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(apArg1->m38, apArg2);
-        apArg1->m38 = 0;
+        Scaleform_RefCountNTSImpl_Release(apArg1->pStyledText, apArg2);
+        apArg1->pStyledText = 0;
     }
     Scaleform_WStringBuffer_dtor(&apArg1->m18);
     apArg1->m0 = Scaleform_GFx_State_vftable;
@@ -1013,10 +1013,10 @@ void* Scaleform_GFx_TextFieldDef_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1422f7770
 namespace ns_Scaleform_GFx_TextKeyMap_scalar_deleting_dtor {
-struct Object;
+struct TextKeyMap;
 struct Object2;
 
-struct Object
+struct TextKeyMap
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -1042,9 +1042,9 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(TextKeyMap*);
 
-Object* Scaleform_GFx_TextKeyMap_scalar_deleting_dtor(Object* apArg1, int apArg2)
+TextKeyMap* Scaleform_GFx_TextKeyMap_scalar_deleting_dtor(TextKeyMap* apArg1, int apArg2)
 {
     if (apArg1->m18 != 0)
     {
@@ -1265,16 +1265,16 @@ void Scaleform_ConstructorMov_ConstructArray_TextKeyMap(int64_t p,int64_t count)
 
 // @f4 0x1422f78e0
 namespace ns_Scaleform_GFx_Clipboard_ContainsRichText {
-struct Object;
+struct Clipboard;
 
-struct Object
+struct Clipboard
 {
     uint8_t pad0[0x38];
     void* m38; // +0x38
 };
 
 
-bool Scaleform_GFx_Clipboard_ContainsRichText(Object* apArg1)
+bool Scaleform_GFx_Clipboard_ContainsRichText(Clipboard* apArg1)
 {
     return (apArg1->m38 != 0);
 }
@@ -1457,15 +1457,15 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_Text
 
 // @f4 0x1422f7e20
 namespace ns_Scaleform_GFx_Clipboard_GetStyledText {
-struct Obj
+struct Clipboard
 {
     char pad[56];
-    __int64 f;
+    __int64 PlainText_pText;
 };
 
-__int64 Scaleform_GFx_Clipboard_GetStyledText(Obj* p)
+__int64 Scaleform_GFx_Clipboard_GetStyledText(Clipboard* p)
 {
-    return p->f;
+    return p->PlainText_pText;
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_GetStyledText
 
@@ -1484,14 +1484,14 @@ int BGSActionData::Scaleform_GFx_Clipboard_GetSupportedFormats() {
 
 // @f4 0x1422f7e40
 namespace ns_Scaleform_GFx_Clipboard_GetText {
-struct Obj
+struct Clipboard
 {
     char pad[24];
     char f;
     void* Scaleform_GFx_Clipboard_GetText();
 };
 
-void* Obj::Scaleform_GFx_Clipboard_GetText()
+void* Clipboard::Scaleform_GFx_Clipboard_GetText()
 {
     return &f;
 }
@@ -1521,27 +1521,27 @@ struct Color
     uint8_t unk03;
 };
 
-struct Target
+struct TextFieldDef
 {
     uint8_t unk00[0x50];
-    float unk50;
-    Color color;
+    float TextHeight;
+    Color ColorV;
     uint8_t unk58[0x28];
-    uint16_t flags;
+    uint16_t Flags;
 };
 
-void Scaleform_GFx_TextFieldDef_InitEmptyTextDef(Target* target)
+void Scaleform_GFx_TextFieldDef_InitEmptyTextDef(TextFieldDef* target)
 {
     uint16_t flag = 0x800;
     Color value;
     value.unk01 = 0;
     value.unk02 = 0;
     value.unk00 = 0;
-    target->flags |= flag;
+    target->Flags |= flag;
     value.unk03 = 0xff;
-    (&target->color)[0] = value;
-    target->unk50 = 240.0f;
-    target->flags |= 0x528;
+    (&target->ColorV)[0] = value;
+    target->TextHeight = 240.0f;
+    target->Flags |= 0x528;
 }
 }   // namespace ns_Scaleform_GFx_TextFieldDef_InitEmptyTextDef
 
@@ -1642,9 +1642,9 @@ short Scaleform::GFx::Stream::ReadS16() {
 
 // @f4 0x1422f9690
 namespace ns_Scaleform_GFx_Clipboard_ReleaseStyledText {
-struct Object;
+struct Clipboard;
 
-struct Object
+struct Clipboard
 {
     uint8_t pad0[0x38];
     void* m38; // +0x38
@@ -1652,7 +1652,7 @@ struct Object
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 
-void Scaleform_GFx_Clipboard_ReleaseStyledText(Object* apArg1)
+void Scaleform_GFx_Clipboard_ReleaseStyledText(Clipboard* apArg1)
 {
     if (apArg1->m38 != 0)
     {
@@ -1951,7 +1951,7 @@ void Scaleform_GFx_Clipboard_SetPlainText(int64_t *self)
 
 // @f4 0x1422f9b30
 namespace ns_Scaleform_GFx_Clipboard_SetText_String {
-struct Object;
+struct Clipboard;
 struct Arg;
 
 extern const char str_empty_69[];
@@ -1961,7 +1961,7 @@ uint64_t Scaleform_String_GetLength(Arg* arg);
 bool Scaleform_WStringBuffer_Resize(void*,uint64_t);
 void Scaleform_UTF8Util_DecodeString(void* dest, void* src, uint64_t count);
 
-struct Object {
+struct Clipboard {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -1979,7 +1979,7 @@ struct Object {
     void* ptr38;
 };
 
-void Scaleform_GFx_Clipboard_SetText_String(Object* object, Arg* arg)
+void Scaleform_GFx_Clipboard_SetText_String(Clipboard* object, Arg* arg)
 {
     if (object->ptr38)
     {

@@ -3,17 +3,17 @@
 
 // @f4 0x14108e0e0
 struct Cell;
-struct WorldPoint
+struct BGSWorldLocation
 {
-    float x;
-    float y;
-    float z;
-    Cell* cell;
+    float Point_x;
+    float Point_y;
+    float Point_z;
+    Cell* pSpace;
 };
 
 struct TimedPoint
 {
-    WorldPoint position;
+    BGSWorldLocation position;
     float time;
 };
 
@@ -27,7 +27,7 @@ struct PointHistory
     void RemoveUnordered(uint32_t index);
 };
 
-struct PositionTracker
+struct CombatState
 {
     PointHistory& History()
     {
@@ -37,7 +37,7 @@ struct PositionTracker
 };
 
 extern float AITimer_fTimer;
-float BGSWorldLocation_GetDistanceSquared(const WorldPoint* left, const WorldPoint* right);
+float BGSWorldLocation_GetDistanceSquared(const BGSWorldLocation* left, const BGSWorldLocation* right);
 void BSTArrayBase_MoveItems(uint32_t* count, TimedPoint* points, uint32_t destination,
                    uint32_t source, uint32_t moveCount, uint32_t elementSize);
 
@@ -49,7 +49,7 @@ inline void PointHistory::RemoveUnordered(uint32_t index)
     --count;
 }
 
-bool CombatState_IsLocationUnreachable(PositionTracker* tracker, const WorldPoint* position, float radius)
+bool CombatState_IsLocationUnreachable(CombatState* tracker, const BGSWorldLocation* position, float radius)
 {
     if (radius == -1.0f)
         radius = 16384.0f;

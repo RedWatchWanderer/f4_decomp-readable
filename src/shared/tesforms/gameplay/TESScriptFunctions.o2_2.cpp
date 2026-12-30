@@ -37,10 +37,10 @@ namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call {
 class TESBoundObject;
 
 // One stack of an inventory item.  src: modding community (BGSInventoryItem::Stack layout)
-struct InventoryStack {
+struct Stack {
     uint64_t unk00;
     uint64_t unk08;
-    InventoryStack* nextStack;
+    Stack* nextStack;
     uint64_t unk18;
     uint32_t count;
     uint32_t flags;
@@ -52,7 +52,7 @@ struct BGSInventoryItem {
     uint16_t SumStackCounts() const;
 
     TESBoundObject* object;
-    InventoryStack* stackData;
+    Stack* stackData;
 };
 
 // An object and how many of it there are.
@@ -420,7 +420,7 @@ public:
 
 // src: reasoned name. An object that keeps an entry array behind a reader/writer lock; its callers reach it
 // through a pointer at +0xf8 of their owner.
-class LockedEntryList {
+class BGSInventoryList {
 public:
     void BGSInventoryList_ForEach_DisplayInventoryFunctor(EntryVisitor& visitor);
     void BGSInventoryList_ForEach_GatherDataFunctor(EntryKeyVisitor& visitor);
@@ -432,7 +432,7 @@ public:
 };
 
 // Visits every entry while holding the read lock.
-void LockedEntryList::BGSInventoryList_ForEach_DisplayInventoryFunctor(EntryVisitor& visitor)
+void BGSInventoryList::BGSInventoryList_ForEach_DisplayInventoryFunctor(EntryVisitor& visitor)
 {
     BSAutoReadLock locker(&lock);
     entries.BSTArray_ForEach_DisplayInventoryFunctor(visitor);
@@ -560,7 +560,7 @@ public:
 
 // src: reasoned name. An object that keeps an entry array behind a reader/writer lock; its callers reach it
 // through a pointer at +0xf8 of their owner.
-class LockedEntryList {
+class BGSInventoryList {
 public:
     void BGSInventoryList_ForEach_DisplayInventoryFunctor(EntryVisitor& visitor);
     void BGSInventoryList_ForEach_GatherDataFunctor(EntryKeyVisitor& visitor);
@@ -572,7 +572,7 @@ public:
 };
 
 // Visits the entries with a key-matching visitor while holding the read lock.
-void LockedEntryList::BGSInventoryList_ForEach_GatherDataFunctor(EntryKeyVisitor& visitor)
+void BGSInventoryList::BGSInventoryList_ForEach_GatherDataFunctor(EntryKeyVisitor& visitor)
 {
     BSAutoReadLock locker(&lock);
     entries.BSTArray_ForEach_GatherDataFunctor(visitor);
@@ -612,26 +612,26 @@ struct LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraph
     BSSpinLock* lock;
 };
 
-struct Owner_BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor
+struct BSAnimationGraphManager
 {
     char pad00[0x40];
     uint32_t arrayFlags;   // 40: high bit set = elements stored inline
-    void* arrayData;       // 48: inline storage or heap pointer
-    uint32_t arraySize;    // 50
+    void* spGraphA_ExtendedBuffer_Core_Buffer;       // 48: inline storage or heap pointer
+    uint32_t spGraphA_iSize;    // 50
     char pad54[0xc8 - 0x54];
     BSSpinLock lock;       // c8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor(Owner_BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor* owner, void** visitor)
+void BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor(BSAnimationGraphManager* owner, void** visitor)
 {
     ContextSave_BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor save(0x73);
     LockGuard_BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor guard(&owner->lock);
     int result = 1;
-    for (uint32_t i = 0; i < owner->arraySize; ++i)
+    for (uint32_t i = 0; i < owner->spGraphA_iSize; ++i)
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->arrayData : (void**)owner->arrayData;
+        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -644,7 +644,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor(O
 
 // @f4 0x140514440
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -652,27 +652,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -681,7 +681,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ba42bccc_lambda_1f787f86
 
@@ -690,19 +690,19 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_79ff84d7 {
 struct BoundObject;
 struct ExtraDataList;
 
-struct InventoryStack
+struct Stack
 {
     const void* methods;
-    uint32_t referenceCount;
-    InventoryStack* next;
-    ExtraDataList* extra;
+    uint32_t uiRefCount;
+    Stack* spNextStack;
+    ExtraDataList* spExtra;
     uint32_t count;
 };
 
-struct InventoryItem
+struct BGSInventoryItem
 {
     BoundObject* object;
-    InventoryStack* stack;
+    Stack* stack;
 
     void Set(BoundObject* baseObject, uint32_t count)
     {
@@ -712,29 +712,29 @@ struct InventoryItem
     }
 };
 
-struct SavedInventoryEntry
+struct ContainerObject
 {
     uint32_t count;
     BoundObject* object;
 };
 
-struct InventoryArray
+struct TESContainer
 {
     void* allocator;
-    SavedInventoryEntry** entries;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
-struct MatchingItem
+struct GatherDataFunctor
 {
     BoundObject* object;
-    bool found;
-    bool equipped;
+    bool bHasObject;
+    bool bObjectIsEquipped;
     uint16_t count;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const InventoryItem* item, uint32_t stackIndex);
-uint32_t BGSInventoryItem_SumStackCounts(const InventoryItem* item);
+bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* item, uint32_t stackIndex);
+uint32_t BGSInventoryItem_SumStackCounts(const BGSInventoryItem* item);
 
 enum VisitResult
 {
@@ -744,26 +744,26 @@ enum VisitResult
 
 struct InventoryVisitor
 {
-    InventoryItem* item;
-    MatchingItem* match;
+    BGSInventoryItem* item;
+    GatherDataFunctor* match;
 
     VisitResult VisitEntry(BoundObject* object, uint32_t count)
     {
         item->Set(object, count);
-        MatchingItem* result = match;
-        InventoryItem* current = item;
+        GatherDataFunctor* result = match;
+        BGSInventoryItem* current = item;
         VisitResult status = Continue;
         if (current->object == result->object)
         {
-            result->found = true;
-            result->equipped = BGSInventoryItem_IsEquipped_uint(current, 0);
+            result->bHasObject = true;
+            result->bObjectIsEquipped = BGSInventoryItem_IsEquipped_uint(current, 0);
             result->count = static_cast<uint16_t>(BGSInventoryItem_SumStackCounts(current));
             status = Stop;
         }
         return status;
     }
 
-    VisitResult Visit(const SavedInventoryEntry* entry)
+    VisitResult Visit(const ContainerObject* entry)
     {
         VisitResult status = Continue;
         if (entry)
@@ -772,15 +772,15 @@ struct InventoryVisitor
     }
 };
 
-VisitResult TESContainer_ForEachContainerObject_lambda_79ff84d7(const InventoryArray* inventory, InventoryVisitor* visitor)
+VisitResult TESContainer_ForEachContainerObject_lambda_79ff84d7(const TESContainer* inventory, InventoryVisitor* visitor)
 {
     VisitResult result = Continue;
-    for (uint32_t index = 0; index < inventory->size; ++index)
+    for (uint32_t index = 0; index < inventory->uiNumContainerObjects; ++index)
     {
-        SavedInventoryEntry* entry = inventory->entries[index];
+        ContainerObject* entry = inventory->pContainerObjectsA[index];
         result = visitor->Visit(entry);
         if (result != Continue)
-            index = inventory->size;
+            index = inventory->uiNumContainerObjects;
     }
     return result;
 }
@@ -798,16 +798,16 @@ struct Target {
     Inner* inner;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
@@ -818,13 +818,13 @@ struct Holder {
 uint32_t TESObjectREFR_FindLeveledItemObjectFunctor_operator_call(void* owner, Target* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
         Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
+        uint32_t count = record->i_count;
+        target->field_00 = record->pObj;
         if (target->inner)
             target->inner->limit = count < 1 ? 1 : count;
         result = TESObjectREFR_FindLeveledItemObjectFunctor_operator_call(holder->owner, holder->target);
@@ -832,13 +832,13 @@ inline uint32_t ApplyRecord(Record* record, Holder* holder)
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_d01d8ca1(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_d01d8ca1(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -846,57 +846,57 @@ uint32_t TESContainer_ForEachContainerObject_lambda_d01d8ca1(RecordList* list, H
 
 // @f4 0x140514670
 namespace ns_TESContainer_ForEachContainerObject_lambda_f9c45120 {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
-    uint32_t limit;
+    uint32_t uiCount;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t DisplayInventoryFunctor_operator_call(void* owner, Target* target);
+uint32_t DisplayInventoryFunctor_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->uiCount = count < 1 ? 1 : count;
         result = DisplayInventoryFunctor_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_f9c45120(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_f9c45120(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -907,7 +907,7 @@ namespace ns_TESDataHandler_ForEachFormOfType_ModifyMapMarkerFunctor {
 class SlotItem;
 
 // src: reasoned name. A visitor whose walk stops when it returns 0.
-class SlotItemVisitor {
+class ModifyMapMarkerFunctor {
 public:
     uint32_t ModifyMapMarkerFunctor_operator_call(SlotItem* item);  // visits one item
 };
@@ -919,16 +919,16 @@ public:
 };
 
 // src: reasoned name. An object with a table of item arrays starting at +0x68, one 0x18-byte array per slot.
-class SlotTable {
+class TESDataHandler {
 public:
-    void TESDataHandler_ForEachFormOfType_ModifyMapMarkerFunctor(int32_t slot, SlotItemVisitor& visitor);
+    void TESDataHandler_ForEachFormOfType_ModifyMapMarkerFunctor(int32_t slot, ModifyMapMarkerFunctor& visitor);
 
     char unk00[0x68];
     SlotItemArray slots[1];  // 68
 };
 
 // Visits the non-null items of one slot until the visitor returns 0.
-void SlotTable::TESDataHandler_ForEachFormOfType_ModifyMapMarkerFunctor(int32_t slot, SlotItemVisitor& visitor)
+void TESDataHandler::TESDataHandler_ForEachFormOfType_ModifyMapMarkerFunctor(int32_t slot, ModifyMapMarkerFunctor& visitor)
 {
     SlotItemArray& items = slots[slot];
     SlotItem** it = items.size == 0 ? 0 : items.Items();
@@ -1001,9 +1001,9 @@ class FormReceiver;
 void TESLeveledList_AddCalcedObject(FormReceiver* receiver, TESForm* form, uint32_t count, bool flag, void* extra, void* owner);
 
 // src: reasoned name. Where the accepted forms go, and how many of each.
-struct AddFormsRequest {
-    FormReceiver* receiver;  // 00
-    uint32_t count;          // 08
+struct AddToContainerFunctor {
+    FormReceiver* rTempCont;  // 00
+    uint32_t iCount;          // 08
 };
 
 // A BSTArray of form pointers.
@@ -1013,23 +1013,23 @@ public:
 };
 
 // src: reasoned name. An object with a form list at +0x20.
-class FormListOwner {
+class BGSListForm {
 public:
-    void BGSListForm_ForEachInList_AddToContainerFunctor(AddFormsRequest& request);
+    void BGSListForm_ForEachInList_AddToContainerFunctor(AddToContainerFunctor& request);
 
     char unk00[0x20];
     FormList forms;  // 20
 };
 
 // Hands every form of the list that passes the slot 0x2e test to the receiver.
-void FormListOwner::BGSListForm_ForEachInList_AddToContainerFunctor(AddFormsRequest& request)
+void BGSListForm::BGSListForm_ForEachInList_AddToContainerFunctor(AddToContainerFunctor& request)
 {
     TESForm** it = forms.size == 0 ? 0 : forms.Items();
     TESForm** end = forms.size == 0 ? 0 : forms.Items() + forms.size;
     for (; it != end; ++it) {
         TESForm* form = *it;
         if (form->PassesCollectTest()) {
-            TESLeveledList_AddCalcedObject(request.receiver, form, request.count, false, 0, 0);
+            TESLeveledList_AddCalcedObject(request.rTempCont, form, request.iCount, false, 0, 0);
         }
     }
 }
@@ -1072,15 +1072,15 @@ struct FormArray
     }
 };
 
-struct FormList
+struct BGSListForm
 {
     Form form;
-    FormArray forms;
+    FormArray ArrayOfForms;
 };
 
-struct FormCollector
+struct AddToRemoveAFunctor
 {
-    FormArray* accepted;
+    FormArray* rRemoveA;
 };
 
 struct ArrayAllocatorFunctor
@@ -1107,16 +1107,16 @@ inline void AppendForm(FormArray* array, Form* form)
     }
 }
 
-void BGSListForm_ForEachInList_AddToRemoveAFunctor(const FormList* list, FormCollector* collector)
+void BGSListForm_ForEachInList_AddToRemoveAFunctor(const BGSListForm* list, AddToRemoveAFunctor* collector)
 {
-    const uint32_t count = list->forms.count;
-    Form** iterator = list->forms.GetIterator(0, count);
-    Form** end = list->forms.GetIterator(count, count);
+    const uint32_t count = list->ArrayOfForms.count;
+    Form** iterator = list->ArrayOfForms.GetIterator(0, count);
+    Form** end = list->ArrayOfForms.GetIterator(count, count);
     for (; iterator != end; ++iterator)
     {
         Form* form = *iterator;
         if (form->IsAccepted())
-            AppendForm(collector->accepted, form);
+            AppendForm(collector->rRemoveA, form);
     }
 }
 }   // namespace ns_BGSListForm_ForEachInList_AddToRemoveAFunctor
@@ -1371,7 +1371,7 @@ struct SelectionArray
     }
 };
 
-struct ObjectSelection
+struct BSAnimationGraphManager
 {
     static const size_t objectsOffset = 0x40;
     static const size_t lockOffset = 0xc8;
@@ -1395,7 +1395,7 @@ struct ObjectSelection
     void BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(ObjectHandle* output);
 };
 
-void ObjectSelection::BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(ObjectHandle* output)
+void BSAnimationGraphManager::BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(ObjectHandle* output)
 {
     AllocationContextScope allocation;
     allocation.Enter(0x73);
@@ -1571,29 +1571,29 @@ void* BSTSmallArray_TESFaction_128_ctor_TESScriptFunctions(void* apArg1)
 
 // @f4 0x140515580
 namespace ns_ModifyMapMarkerFunctor_ctor {
-struct Object;
+struct ModifyMapMarkerFunctor;
 
-struct Object
+struct ModifyMapMarkerFunctor
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 MarkersA_pScrapHeap;
+	unsigned __int64 MarkersA_pBuffer;
+	unsigned int MarkersA_uiAllocSize;
 	char pad14[0x4];
 	Member18_Object k18;
 	unsigned __int64 u20;
-	unsigned int u28;
+	unsigned int iEnableTravel;
 };
 
 void BSTArrayBase_ctor(void*);
 
-Object* ModifyMapMarkerFunctor_ctor(Object* apThis)
+ModifyMapMarkerFunctor* ModifyMapMarkerFunctor_ctor(ModifyMapMarkerFunctor* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->MarkersA_pScrapHeap = 0;
+	apThis->MarkersA_pBuffer = 0;
+	apThis->MarkersA_uiAllocSize = 0;
 	BSTArrayBase_ctor(&apThis->k18);
 	apThis->u20 = 0;
-	apThis->u28 = 0;
+	apThis->iEnableTravel = 0;
 	return apThis;
 }
 }   // namespace ns_ModifyMapMarkerFunctor_ctor
@@ -1602,21 +1602,21 @@ Object* ModifyMapMarkerFunctor_ctor(Object* apThis)
 namespace ns_SetAnimationGraphVarFunctor_ctor {
 // src: PC_PDB_2019 0x1405155c0
 extern "C" void BSFixedString_ctor_char(void* self, const char* str);
-struct Functor {
+struct SetAnimationGraphVarFunctor {
     uint8_t name[8];   // +0
-    void* val;         // +8
-    void* v1;          // +0x10
-    void* v2;          // +0x18
-    uint8_t flag;      // +0x20
+    void* pVarVal;         // +8
+    void* pVarValOpt1;          // +0x10
+    void* pVarValOpt2;          // +0x18
+    uint8_t bSuccessful;      // +0x20
 };
 
-void* SetAnimationGraphVarFunctor_ctor(Functor* self, const char* name, const char* val, const char* apVarValOpt1, const char* apVarValOpt2)
+void* SetAnimationGraphVarFunctor_ctor(SetAnimationGraphVarFunctor* self, const char* name, const char* val, const char* apVarValOpt1, const char* apVarValOpt2)
 {
     BSFixedString_ctor_char(&self->name, name);
-    self->val = (void*)val;
-    self->v1 = (void*)apVarValOpt1;
-    self->v2 = (void*)apVarValOpt2;
-    self->flag = 0;
+    self->pVarVal = (void*)val;
+    self->pVarValOpt1 = (void*)apVarValOpt1;
+    self->pVarValOpt2 = (void*)apVarValOpt2;
+    self->bSuccessful = 0;
     return self;
 }
 }   // namespace ns_SetAnimationGraphVarFunctor_ctor
@@ -1968,24 +1968,24 @@ extern "C" void BSTArray_dtor_BSTSmartPointer_BSPathingDoor(void* self);
 extern "C" void BSScrapArrayAllocator_Deallocate(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 
-struct BSNavmeshInfoPathBase_BSScrapArrayAllocator_dtor_Struct
+struct BSScrapNavmeshInfoPath
 {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t Infos_pScrapHeap;
+    void* Infos_pBuffer;
     uint64_t unk10;
-    uint32_t unk18;
+    uint32_t Infos_iSize;
     uint32_t unk1c;
-    uint64_t unk20;
+    uint64_t Doors_pScrapHeap;
 };
 
-extern "C" void BSScrapNavmeshInfoPath_dtor(BSNavmeshInfoPathBase_BSScrapArrayAllocator_dtor_Struct* self)
+extern "C" void BSScrapNavmeshInfoPath_dtor(BSScrapNavmeshInfoPath* self)
 {
     BSTArray_dtor_BSTSmartPointer_BSPathingDoor(reinterpret_cast<uint8_t*>(self) + 0x20);
-    if (self->unk08 != nullptr) {
+    if (self->Infos_pBuffer != nullptr) {
         BSScrapArrayAllocator_Deallocate(self);
-        self->unk18 = 0;
+        self->Infos_iSize = 0;
     }
-    BSTArrayBase_dtor(&self->unk18);
+    BSTArrayBase_dtor(&self->Infos_iSize);
 }
 }   // namespace ns_BSScrapNavmeshInfoPath_dtor
 
@@ -1999,46 +1999,46 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: reasoned name. Owns one block from the engine heap.
-class HeapBlockHolder {
+class DisplayInventoryFunctor {
 public:
     void DisplayInventoryFunctor_dtor();
 
-    void* block;  // 00
+    void* OutfitString_pString;  // 00
 };
 
 // Returns the block to the heap and forgets it.
-void HeapBlockHolder::DisplayInventoryFunctor_dtor()
+void DisplayInventoryFunctor::DisplayInventoryFunctor_dtor()
 {
-    void* toFree = block;
+    void* toFree = OutfitString_pString;
     if (toFree) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(toFree, false);
-        block = 0;
+        OutfitString_pString = 0;
     }
 }
 }   // namespace ns_DisplayInventoryFunctor_dtor
 
 // @f4 0x140515ac0
 namespace ns_ModifyMapMarkerFunctor_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct ModifyMapMarkerFunctor {
+    void* MarkersA_pScrapHeap;
+    void* MarkersA_pBuffer;
+    uint32_t MarkersA_uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void ModifyMapMarkerFunctor_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(ModifyMapMarkerFunctor* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::ModifyMapMarkerFunctor_dtor()
+void ModifyMapMarkerFunctor::ModifyMapMarkerFunctor_dtor()
 {
-    if (data) {
+    if (MarkersA_pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -2050,26 +2050,26 @@ void AllocatorArray::ModifyMapMarkerFunctor_dtor()
 namespace ns_RequestIdleFunctor_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 
-struct RefCounted {
+struct BSAnimationGraphManager {
     virtual void Release(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
-struct Obj {
-    uint64_t unk00;
-    void* str08;
-    RefCounted* ref10;
+struct RequestIdleFunctor {
+    uint64_t EventName;
+    void* AnimFilePath;
+    BSAnimationGraphManager* spManager;
 };
 
-extern "C" void RequestIdleFunctor_dtor(Obj* self)
+extern "C" void RequestIdleFunctor_dtor(RequestIdleFunctor* self)
 {
-    RefCounted* ref = self->ref10;
+    BSAnimationGraphManager* ref = self->spManager;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&ref->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&ref->uiRefCount)) == 0) {
             ref->Release(1);
         }
     }
-    BSFixedString_dtor(&self->str08);
+    BSFixedString_dtor(&self->AnimFilePath);
     BSFixedString_dtor(self);
 }
 }   // namespace ns_RequestIdleFunctor_dtor

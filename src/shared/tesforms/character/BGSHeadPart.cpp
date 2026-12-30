@@ -407,7 +407,7 @@ void BGSHeadPart::InitItemImpl()
 
 // @f4 0x140566bc0
 namespace ns_BGSHeadPart_IsPlayable {
-struct Record
+struct BGSHeadPart
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -435,7 +435,7 @@ struct Record
     unsigned char unk17;
     unsigned char unk18;
     unsigned char unk19;
-    unsigned char unk1a;
+    unsigned char cFormType;
     unsigned char unk1b;
     unsigned char unk1c;
     unsigned char unk1d;
@@ -497,11 +497,11 @@ struct Record
     unsigned char unk55;
     unsigned char unk56;
     unsigned char unk57;
-    unsigned char unk58;
-    unsigned char unk59;
-    unsigned char unk5a;
-    unsigned char unk5b;
-    unsigned char unk5c;
+    unsigned char uiNumTextures;
+    unsigned char uiNumTexturesSRGB;
+    unsigned char uiNumAddons;
+    unsigned char NumMaterials;
+    unsigned char cFlags;
     unsigned char unk5d;
     unsigned char unk5e;
     unsigned char unk5f;
@@ -523,7 +523,7 @@ struct Record
     unsigned char unk6f;
     bool flag : 1;
 };
-bool BGSHeadPart_IsPlayable(const Record* record)
+bool BGSHeadPart_IsPlayable(const BGSHeadPart* record)
 {
     return record->flag;
 }
@@ -617,9 +617,9 @@ void* BGSHeadPart_QHeadPartTypeName(int32_t index)
 
 // @f4 0x140566cc0
 namespace ns_BGSHeadPart_CopyExtraPartsTo {
-struct Object;
+struct BGSHeadPart;
 
-struct Object
+struct BGSHeadPart
 {
     uint8_t pad0[0x78];
     unsigned char m78; // +0x78
@@ -627,7 +627,7 @@ struct Object
 
 void BSTArray_CopyTo_BGSHeadPart(void*);
 
-void BGSHeadPart_CopyExtraPartsTo(Object* apArg1)
+void BGSHeadPart_CopyExtraPartsTo(BGSHeadPart* apArg1)
 {
     BSTArray_CopyTo_BGSHeadPart(&apArg1->m78);
 }
@@ -1208,9 +1208,9 @@ const char *GetHeadPartName(const void *part) {
 
 // @f4 0x140567600
 namespace ns_BGSHeadPart_GetFormEditorIDLength {
-struct Object;
+struct BGSHeadPart;
 
-struct Object
+struct BGSHeadPart
 {
     uint8_t pad0[0x170];
     unsigned char m8; // +0x8
@@ -1218,7 +1218,7 @@ struct Object
 
 void BSFixedString_QLength(void*);
 
-void BGSHeadPart_GetFormEditorIDLength(Object* apArg1)
+void BGSHeadPart_GetFormEditorIDLength(BGSHeadPart* apArg1)
 {
     BSFixedString_QLength(&apArg1->m8);
 }

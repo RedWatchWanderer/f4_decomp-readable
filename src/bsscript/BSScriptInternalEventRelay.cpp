@@ -111,22 +111,22 @@ struct Table {
     }
 };
 
-struct SaveLoadInterface;
+struct IVMSaveLoadInterface;
 
 struct SaveLoadInterfaceVtbl {
     uint64_t pad[0xa0 / 8];
-    void* (*getScriptObject)(SaveLoadInterface* self);
+    void* (*getScriptObject)(IVMSaveLoadInterface* self);
 };
 
-struct SaveLoadInterface {
+struct IVMSaveLoadInterface {
     SaveLoadInterfaceVtbl* vtbl;
 };
 
-struct Relay {
+struct EventRelay {
     Table events;
 };
 
-void BSScript_Internal_EventRelay_PreSave(const Relay* relay, SaveLoadInterface* arSaveLoadInterface)
+void BSScript_Internal_EventRelay_PreSave(const EventRelay* relay, IVMSaveLoadInterface* arSaveLoadInterface)
 {
     TableIterator it = relay->events.begin();
     TableIterator last = relay->events.end();
@@ -329,7 +329,7 @@ struct TableIterator {
     }
 };
 
-struct Table {
+struct EventRelay {
     uint32_t pad0[5];
     uint32_t capacity;
     uint32_t pad18[6];
@@ -356,7 +356,7 @@ struct Table {
     }
 };
 
-int BSScript_Internal_EventRelay_DumpEventsSentToObj(Table* table, uint64_t a, uint64_t b, uint64_t c, uint64_t d, uint64_t e)
+int BSScript_Internal_EventRelay_DumpEventsSentToObj(EventRelay* table, uint64_t a, uint64_t b, uint64_t c, uint64_t d, uint64_t e)
 {
     Params p;
     p.a = a;
@@ -1924,19 +1924,19 @@ void BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptIntern
 extern "C" void BSTScatterTableKernel_ConstructEntry_EventRelay(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
 
 
-struct FixedStrWrap {
+struct BSFixedString {
     void* pData;
-    __forceinline FixedStrWrap(const FixedStrWrap& o) {
+    __forceinline BSFixedString(const BSFixedString& o) {
         BSFixedString_ctor_2((FixedStr*)this, (const FixedStr*)&o);
     }
 };
 
 struct ScatterEntryB {
-    FixedStrWrap key;
+    BSFixedString key;
     SmartPtr value;
     ScatterEntryB* next;
 
-    __forceinline ScatterEntryB(ScatterEntryB* nextEntry, const FixedStrWrap& newKey, const SmartPtr& newValue)
+    __forceinline ScatterEntryB(ScatterEntryB* nextEntry, const BSFixedString& newKey, const SmartPtr& newValue)
         : key(newKey), value(newValue), next(nextEntry) {}
 };
 
@@ -1950,11 +1950,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntryB* sentinel;
-    bool BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(ScatterEntryB* entries, uint32_t hash, const FixedStrWrap* key, const SmartPtr* value);
+    bool BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(ScatterEntryB* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value);
 };
 
 // src: PC_PDB_2019 0x14133c5b0
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(ScatterEntryB* entries, uint32_t hash, const FixedStrWrap* key, const SmartPtr* value) {
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(ScatterEntryB* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value) {
     bool result = false;
     if (entries) {
         ScatterEntryB* entry = &entries[hash & (capacity - 1)];
@@ -2204,18 +2204,18 @@ RefPtr* BSScript_Internal_EventRelay_RemoveObjectFunctor_ctor(RefPtr* self, cons
 // @f4 0x142797ff0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.

@@ -120,10 +120,10 @@ void NiPSysGrowFadeModifier_RegisterStreamables(void)
 
 // @f4 0x141c73b00
 namespace ns_NiPSysGrowFadeModifier_SaveBinary {
-class BinaryStream
+class NiBinaryStream
 {
 public:
-    virtual ~BinaryStream();
+    virtual ~NiBinaryStream();
     virtual bool IsOpen() const;
     virtual void Seek(int64_t offset);
     virtual uint64_t Tell() const;
@@ -131,12 +131,12 @@ public:
     virtual uint64_t Read(void* data, uint32_t size);
     virtual uint64_t Write(const void* data, uint32_t size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct StreamHeader
+struct BSStreamHeader
 {
-    uint32_t version;
+    uint32_t uiVersion;
     char author[64];
     char processingScript[64];
     char exportScript[64];
@@ -172,7 +172,7 @@ struct SearchPath;
 struct NiStream
 {
     void* dispatch;
-    StreamHeader header;
+    BSStreamHeader header;
     StreamGroups groups;
     uint32_t fileVersion;
     uint32_t userVersion;
@@ -184,46 +184,46 @@ struct NiStream
     StreamArray<uint32_t> objectSizes;
     StreamArray<StreamObject*> topLevelObjects;
     StreamArray<const char*> fixedStrings;
-    BinaryStream* inputStream;
-    BinaryStream* outputStream;
+    NiBinaryStream* inputStream;
+    NiBinaryStream* outputStream;
 
     template<class Field>
     void Write(const Field& field)
     {
-        BinaryStream* output = outputStream;
-        output->position += output->Write(&field, sizeof(Field));
+        NiBinaryStream* output = outputStream;
+        output->m_uiAbsoluteCurrentPos += output->Write(&field, sizeof(Field));
     }
 };
 
-struct ParticleModifier
+struct NiPSysModifier
 {
     void* dispatch;
-    uint32_t references;
-    const char* name;
-    uint32_t order;
-    void* target;
-    bool active;
+    uint32_t m_uiRefCount;
+    const char* m_kName;
+    uint32_t m_uiOrder;
+    void* m_pkTarget;
+    bool m_bActive;
 };
 
-struct GrowFadeModifier : ParticleModifier
+struct NiPSysGrowFadeModifier : NiPSysModifier
 {
-    float growTime;
-    uint16_t growGeneration;
-    float fadeTime;
-    uint16_t fadeGeneration;
-    float baseScale;
+    float m_fGrowTime;
+    uint16_t m_usGrowGeneration;
+    float m_fFadeTime;
+    uint16_t m_usFadeGeneration;
+    float m_fBaseScale;
 };
 
-void NiPSysModifier_SaveBinary(const ParticleModifier* modifier, NiStream* stream);
+void NiPSysModifier_SaveBinary(const NiPSysModifier* modifier, NiStream* stream);
 
-void NiPSysGrowFadeModifier_SaveBinary(const GrowFadeModifier* modifier, NiStream* stream)
+void NiPSysGrowFadeModifier_SaveBinary(const NiPSysGrowFadeModifier* modifier, NiStream* stream)
 {
     NiPSysModifier_SaveBinary(modifier, stream);
-    stream->Write(modifier->growTime);
-    stream->Write(modifier->growGeneration);
-    stream->Write(modifier->fadeTime);
-    stream->Write(modifier->fadeGeneration);
-    stream->Write(modifier->baseScale);
+    stream->Write(modifier->m_fGrowTime);
+    stream->Write(modifier->m_usGrowGeneration);
+    stream->Write(modifier->m_fFadeTime);
+    stream->Write(modifier->m_usFadeGeneration);
+    stream->Write(modifier->m_fBaseScale);
 }
 }   // namespace ns_NiPSysGrowFadeModifier_SaveBinary
 

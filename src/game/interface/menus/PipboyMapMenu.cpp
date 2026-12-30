@@ -95,15 +95,15 @@ void LocalMapCameraUpdate_UnregisterSink(Object* object)
 // @f4 0x140b85a90
 namespace ns_LocalMapCameraUpdate_Notify {
 // An empty tag object.
-struct Tag {
+struct Event {
 };
 // Get the target.
 void* LocalMapCameraUpdate_QEventSource();
-void BSTEventSource_LocalMapCameraUpdate_Event_Notify(void* target, const Tag& tag);
+void BSTEventSource_LocalMapCameraUpdate_Event_Notify(void* target, const Event& tag);
 
 void LocalMapCameraUpdate_Notify()
 {
-    BSTEventSource_LocalMapCameraUpdate_Event_Notify(LocalMapCameraUpdate_QEventSource(), Tag());
+    BSTEventSource_LocalMapCameraUpdate_Event_Notify(LocalMapCameraUpdate_QEventSource(), Event());
 }
 }   // namespace ns_LocalMapCameraUpdate_Notify
 
@@ -138,15 +138,15 @@ void LocalMapRendered_UnregisterSink(Object* object)
 // @f4 0x140b85b20
 namespace ns_LocalMapRendered_Notify {
 // An empty tag object.
-struct Tag {
+struct Event {
 };
 // Get the target.
 void* LocalMapRendered_QEventSource();
-void BSTEventSource_LocalMapRendered_Event_Notify(void* target, const Tag& tag);
+void BSTEventSource_LocalMapRendered_Event_Notify(void* target, const Event& tag);
 
 void LocalMapRendered_Notify()
 {
-    BSTEventSource_LocalMapRendered_Event_Notify(LocalMapRendered_QEventSource(), Tag());
+    BSTEventSource_LocalMapRendered_Event_Notify(LocalMapRendered_QEventSource(), Event());
 }
 }   // namespace ns_LocalMapRendered_Notify
 
@@ -180,33 +180,33 @@ void LocalMapPostRendered_UnregisterSink(Object* object)
 
 // @f4 0x140b85bb0
 namespace ns_LocalMapPostRendered_Notify {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct EventData {
-    Vec3 a;
-    Vec3 b;
-    Vec3 c;
+struct Event {
+    NiPoint3 TopLeft;
+    NiPoint3 TopRight;
+    NiPoint3 BottomLeft;
 };
 
 void* LocalMapPostRendered_QEventSource();
-void BSTEventSource_LocalMapPostRendered_Event_Notify(void* source, EventData* data);
+void BSTEventSource_LocalMapPostRendered_Event_Notify(void* source, Event* data);
 
-void LocalMapPostRendered_Notify(const Vec3* a, const Vec3* b, const Vec3* c)
+void LocalMapPostRendered_Notify(const NiPoint3* a, const NiPoint3* b, const NiPoint3* c)
 {
-    EventData data;
-    data.a.x = a->x;
-    data.a.y = a->y;
-    data.a.z = a->z;
-    data.b.x = b->x;
-    data.b.y = b->y;
-    data.b.z = b->z;
-    data.c.x = c->x;
-    data.c.y = c->y;
-    data.c.z = c->z;
+    Event data;
+    data.TopLeft.x = a->x;
+    data.TopLeft.y = a->y;
+    data.TopLeft.z = a->z;
+    data.TopRight.x = b->x;
+    data.TopRight.y = b->y;
+    data.TopRight.z = b->z;
+    data.BottomLeft.x = c->x;
+    data.BottomLeft.y = c->y;
+    data.BottomLeft.z = c->z;
     BSTEventSource_LocalMapPostRendered_Event_Notify(LocalMapPostRendered_QEventSource(), &data);
 }
 }   // namespace ns_LocalMapPostRendered_Notify
@@ -237,9 +237,9 @@ uint64_t * PipboyMapMenu_ctor(uint64_t *self)
 // @f4 0x140b85c80
 namespace ns_PipboyMapMenu_dtor {
 // The event-sink handle embedded in the menu.  src: reasoned name
-struct EventSinkHandle
+struct BSScaleformExternalTexture
 {
-    void* m_pObject;        // +0x00
+    void* spGamebryoTexture;        // +0x00
     uint8_t m_auGap08[0x10];
 };
 
@@ -248,7 +248,7 @@ struct PipboyMapMenu
 {
     void* m_pVtable;              // +0x00
     uint8_t m_auGap08[0x10];
-    EventSinkHandle m_sink;       // +0x18
+    BSScaleformExternalTexture m_sink;       // +0x18
     void* m_pOverflowList;        // +0x30
     uint32_t m_uiFlags;           // +0x38
     uint8_t m_auGap3c[0x04];
@@ -389,7 +389,7 @@ union SubFlags
 };
 
 // The sub-record.  src: reasoned name
-struct Sub
+struct Value
 {
     void* m_p0;           // 0x00
     SubFlags m_flags;     // 0x08
@@ -398,17 +398,17 @@ struct Sub
 };
 
 // The object being reset.  src: reasoned name
-struct Self
+struct PipboyMapMenu
 {
     char pad000[0x30];
-    Sub m_sub;            // 0x30
+    Value MapPageObj;            // 0x30
 };
 
 // Releases the sub-record's object and marks the sub-record ready.
 // src: reasoned name
-void PipboyMapMenu_ClearMapPageObj(Self* self)
+void PipboyMapMenu_ClearMapPageObj(PipboyMapMenu* self)
 {
-    Sub* sub = &self->m_sub;
+    Value* sub = &self->MapPageObj;
     bool release = sub->m_flags.b6;
     if (release)
     {
@@ -639,25 +639,25 @@ struct ContextSave {
     uint32_t old;
 };
 
-struct Source {
+struct Value {
     void* data;
     void* unk08;
     void* range;
 };
 
-struct Builder {
-    void PipboyMapMenu_UpdateMarkers(Source* source, int32_t mode);
+struct PipboyMapMenu {
+    void PipboyMapMenu_UpdateMarkers(Value* source, int32_t mode);
 };
 
 void Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* data, void* range, uint32_t a, int32_t b);
-void PipboyMapMenu_UpdateDoorMarkers(Builder* self, Source* source, void* inner);
-void PipboyMapMenu_UpdateTravelLocationMarkers(Builder* self, Source* source, void* inner);
-void PipboyMapMenu_UpdateQuestMarkers(Builder* self, Source* source, void* inner, int32_t mode);
-void PipboyMapMenu_UpdatePlayerMarker(Builder* self, Source* source, void* inner, int32_t mode);
-void PipboyMapMenu_UpdateCustomMarker(Builder* self, Source* source, void* inner, int32_t mode);
-void PipboyMapMenu_UpdatePowerArmorMarker(Builder* self, Source* source, void* inner, int32_t mode);
+void PipboyMapMenu_UpdateDoorMarkers(PipboyMapMenu* self, Value* source, void* inner);
+void PipboyMapMenu_UpdateTravelLocationMarkers(PipboyMapMenu* self, Value* source, void* inner);
+void PipboyMapMenu_UpdateQuestMarkers(PipboyMapMenu* self, Value* source, void* inner, int32_t mode);
+void PipboyMapMenu_UpdatePlayerMarker(PipboyMapMenu* self, Value* source, void* inner, int32_t mode);
+void PipboyMapMenu_UpdateCustomMarker(PipboyMapMenu* self, Value* source, void* inner, int32_t mode);
+void PipboyMapMenu_UpdatePowerArmorMarker(PipboyMapMenu* self, Value* source, void* inner, int32_t mode);
 
-void Builder::PipboyMapMenu_UpdateMarkers(Source* source, int32_t mode)
+void PipboyMapMenu::PipboyMapMenu_UpdateMarkers(Value* source, int32_t mode)
 {
     ContextSave context(0x44);
     Scaleform_GFx_Value_ObjectInterface_RemoveElements(source->data, source->range, 0, -1);
@@ -1173,12 +1173,12 @@ void nsPipboy_LocalMap_GetLoadedAreaExtents_PipboyMapMenu(void* apArg1, void* ap
 
 // @f4 0x140b88c00
 namespace ns_nsPipboy_LocalMap_InitRenderer {
-struct Object;
+struct LocalMapRenderer;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct LocalMapRenderer
 {
     uint8_t pad0[0x1a0];
     unsigned char m1a0;
@@ -1231,9 +1231,9 @@ extern "C" void LocalMapCamera_SetExtents(void*, Object2*, Object2*);
 extern "C" float TESObjectCELL_GetNorthRotation(void*);
 extern "C" void LocalMapCamera_SetZRotation(void*, float);
 
-Object* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
+LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
 {
-    Object* renderer;
+    LocalMapRenderer* renderer;
     Object2 playerLoc;
     Object2 minExtent;
     Object2 maxExtent;
@@ -1246,7 +1246,7 @@ Object* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x2b0, 0, 0);
     if (mem != 0)
     {
-        renderer = (Object*)LocalMapRenderer_ctor(mem, abIsCompanion);
+        renderer = (LocalMapRenderer*)LocalMapRenderer_ctor(mem, abIsCompanion);
     }
     else
     {
@@ -1376,13 +1376,13 @@ void nsPipboy_LocalMap_DestroyRenderer()
 // @f4 0x140b88f50
 namespace ns_nsPipboy_LocalMap_RenderLocalMap {
 
-struct Object
+struct NiTexture
 {
     uint8_t unk00[0x10];
     FixedString name;
 };
 
-struct Manager
+struct BSScaleformExternalTexture
 {
     uint8_t unk00;
 };
@@ -1399,18 +1399,18 @@ extern "C" uint32_t S23_PipboyMapMenu;
 extern "C" FixedString localMapTextureID;
 extern "C" const char str_LocalMap[];
 extern "C" CallbackTarget atexit_nsPipboy_LocalMap_RenderLocalMap_localMapTextureID;
-extern "C" Manager* nsPipboy_LocalMap_LocalMapTexture;
+extern "C" BSScaleformExternalTexture* nsPipboy_LocalMap_LocalMapTexture;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 
 extern "C" void BSSpinLock_Lock(void* lock, uint32_t mode);
-extern "C" Object* LocalMapRenderer_Render(void* source, bool flag);
+extern "C" NiTexture* LocalMapRenderer_Render(void* source, bool flag);
 extern "C" void BSFixedString_ctor_char(FixedString* self, const char* text);
 extern "C" void atexit_atonexit(CallbackTarget* target);
 extern "C" void BSFixedString_operator_assign(FixedString* dest, FixedString* src);
 extern "C" void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-extern "C" Manager* BSScaleformExternalTexture_ctor(void* storage);
-extern "C" void BSScaleformExternalTexture_SetTexture(Manager* manager, Object* object);
+extern "C" BSScaleformExternalTexture* BSScaleformExternalTexture_ctor(void* storage);
+extern "C" void BSScaleformExternalTexture_SetTexture(BSScaleformExternalTexture* manager, NiTexture* object);
 
 void nsPipboy_LocalMap_RenderLocalMap()
 {
@@ -1418,7 +1418,7 @@ void nsPipboy_LocalMap_RenderLocalMap()
 
     void* source = nsPipboy_LocalMap_pMapRenderer;
     if (source != 0) {
-        Object* object = LocalMapRenderer_Render(source, true);
+        NiTexture* object = LocalMapRenderer_Render(source, true);
         if (object != 0) {
             if ((S23_PipboyMapMenu & 1) == 0) {
                 S23_PipboyMapMenu |= 1;
@@ -1427,7 +1427,7 @@ void nsPipboy_LocalMap_RenderLocalMap()
             }
             BSFixedString_operator_assign(&object->name, &localMapTextureID);
 
-            Manager* manager = nsPipboy_LocalMap_LocalMapTexture;
+            BSScaleformExternalTexture* manager = nsPipboy_LocalMap_LocalMapTexture;
             if (manager == 0) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4149,12 +4149,12 @@ extern "C" void* BSTScatterTableBase_EndImpl_TESObjectREFR_PipboyObject(TargetOb
 
 // @f4 0x140b8bdc0
 namespace ns_PipboyMapData_GetLocalMapExtents {
-struct Obj {
+struct PipboyMapData {
     char m_pad_0x0[0x230];
-    void* m_value;
+    void* pLocalMapExtents;
 };
 
-void* PipboyMapData_GetLocalMapExtents(Obj* self) { return self->m_value; }
+void* PipboyMapData_GetLocalMapExtents(PipboyMapData* self) { return self->pLocalMapExtents; }
 }   // namespace ns_PipboyMapData_GetLocalMapExtents
 
 // @f4 0x140b8bdd0
@@ -4201,12 +4201,12 @@ Node* BSTScatterTableKernel_GetOccupied_BSPointerHandle_PipboyObject(Node* cur, 
 
 // @f4 0x140b8be10
 namespace ns_PipboyMapData_GetWorldMapExtents {
-struct Obj {
+struct PipboyMapData {
     char m_pad_0x0[0x228];
-    void* m_value;
+    void* pWorldMapExtents;
 };
 
-void* PipboyMapData_GetWorldMapExtents(Obj* self) { return self->m_value; }
+void* PipboyMapData_GetWorldMapExtents(PipboyMapData* self) { return self->pWorldMapExtents; }
 }   // namespace ns_PipboyMapData_GetWorldMapExtents
 
 // @f4 0x140b8be20

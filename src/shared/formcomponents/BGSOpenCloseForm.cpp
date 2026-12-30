@@ -87,7 +87,7 @@ namespace ns_BGSOpenCloseForm_GetAsOpenCloseForm {
 // Stand-ins for the owning class and for the block it hands out. Only the
 // offsets the code reaches are known, so the members are placed by padding.
 
-struct VariantBlock
+struct BGSOpenCloseForm
 {
     unsigned char storage[0x28];
 };
@@ -97,17 +97,17 @@ struct VariantOwner
     unsigned char pad00[0x1a];
     unsigned char kind;           // 0x1a: selects which block applies
     unsigned char pad1b[0xc8 - 0x1b];
-    VariantBlock first;           // 0xc8
-    VariantBlock second;          // 0xf0
+    BGSOpenCloseForm first;           // 0xc8
+    BGSOpenCloseForm second;          // 0xf0
     unsigned char pad118[0x120 - 0x118];
-    VariantBlock third;           // 0x120
+    BGSOpenCloseForm third;           // 0x120
 };
 
 bool BGSOpenCloseForm_IsOpenCloseForm(VariantOwner* owner);
 
-VariantBlock* BGSOpenCloseForm_GetAsOpenCloseForm(VariantOwner* owner)
+BGSOpenCloseForm* BGSOpenCloseForm_GetAsOpenCloseForm(VariantOwner* owner)
 {
-    VariantBlock* result = 0;
+    BGSOpenCloseForm* result = 0;
 
     if (owner != 0 && BGSOpenCloseForm_IsOpenCloseForm(owner)) {
         switch (owner->kind) {
@@ -137,18 +137,18 @@ namespace ns_BGSOpenCloseForm_IsOpenCloseForm {
 // addr: 0x140142ba0
 // src: FUN
 
-struct Object_140142ba0
+struct TESForm
 {
     char pad00[0x1a];
-    uint8_t type; // 0x1a
+    uint8_t cFormType; // 0x1a
 };
 
-bool BGSOpenCloseForm_IsOpenCloseForm(Object_140142ba0* obj)
+bool BGSOpenCloseForm_IsOpenCloseForm(TESForm* obj)
 {
     bool result = false;
     if (obj)
     {
-        switch (obj->type)
+        switch (obj->cFormType)
         {
         case 0x1b:
         case 0x1f:
@@ -191,14 +191,14 @@ struct ActorBase
     uint8_t  flags;              // +0x130
 };
 
-struct ActorRace
+struct TESObjectCELL
 {
     uint64_t unk00[8];
     uint32_t unk40;
     uint8_t  type;               // +0x44
 };
 
-struct ActorProcess
+struct LOADED_REF_DATA
 {
     uint64_t unk00[4];
     uint8_t  flags;              // +0x20
@@ -206,10 +206,10 @@ struct ActorProcess
     bool IsFlagged() const { return (flags & 1) != 0; }
 };
 
-struct NamedNode
+struct NiControllerSequence
 {
     uint64_t unk00[13];
-    int32_t  state;              // +0x68
+    int32_t  m_eState;              // +0x68
 };
 
 struct HandleRef
@@ -231,7 +231,7 @@ struct RefObject
     HandleRef handleRef;         // +0x20
 };
 
-class DrawHandler
+class BGSOpenCloseForm
 {
 public:
     virtual void Unk00();
@@ -241,7 +241,7 @@ public:
     virtual void OnSheatheDone(void* actor, ItemForm* item);             // +0x20
 };
 
-class DrawActor
+class TESObjectREFR
 {
 public:
     virtual void V000(); virtual void V001(); virtual void V002(); virtual void V003(); virtual void V004();
@@ -284,30 +284,30 @@ public:
 
     uint64_t      unk08[8];
     uint8_t       graph[0x70];   // +0x48
-    ActorRace*    race;          // +0xb8
+    TESObjectCELL*    race;          // +0xb8
     uint64_t      unkc0[4];
     ActorBase*    base;          // +0xe0
     uint64_t      unke8;
-    ActorProcess* process;       // +0xf0
-    uint64_t      unkf8;
-    void*         handles;       // +0x100
+    LOADED_REF_DATA* process;       // +0xf0
+    uint64_t      pInventoryList;
+    void*         spExtraList;       // +0x100
 };
 
-uint32_t     BGSOpenCloseForm_GetOpenState(DrawActor* actor);
-DrawHandler* BGSOpenCloseForm_GetAsOpenCloseForm(ActorBase* base);
+uint32_t     BGSOpenCloseForm_GetOpenState(TESObjectREFR* actor);
+BGSOpenCloseForm* BGSOpenCloseForm_GetAsOpenCloseForm(ActorBase* base);
 void*        NiControllerManager_GetNiControllerManager(void* root);
-NamedNode*   NiControllerManager_GetSequenceByName(void* root, void* name);
-void         TESObjectREFR_SetAction(DrawActor* actor, uint32_t mode);
-void         TESObjectREFR_ClearAction(DrawActor* actor, uint32_t mode);
-void*        TESObjectREFR_GetTeleport(DrawActor* actor);
+NiControllerSequence*   NiControllerManager_GetSequenceByName(void* root, void* name);
+void         TESObjectREFR_SetAction(TESObjectREFR* actor, uint32_t mode);
+void         TESObjectREFR_ClearAction(TESObjectREFR* actor, uint32_t mode);
+void*        TESObjectREFR_GetTeleport(TESObjectREFR* actor);
 void         TaskQueueInterface_QueueHavokRemove(void* manager, void* root);
-void         PlayOpenCloseAnimHelper(DrawActor* actor, void* root, NamedNode* first, NamedNode* second, bool instant);
+void         PlayOpenCloseAnimHelper(TESObjectREFR* actor, void* root, NiControllerSequence* first, NiControllerSequence* second, bool instant);
 uint32_t*    TESObjectREFR_GetHandle(void* form, uint32_t* handle) throw();
 void         ExtraDataList_SetOpenCloseActivateRef(void* handles, uint32_t* handle);
 void         ExtraDataList_GetOpenCloseActivateRef(void* handles, uint32_t* handle);
 bool         IAnimationGraphManagerHolder_HasAnimationGraphManager(void* graph);
-bool         AttemptOpenCloseAnimation(DrawActor* actor, bool draw);
-bool         Workshop_IsWorkshopItem(DrawActor* actor);
+bool         AttemptOpenCloseAnimation(TESObjectREFR* actor, bool draw);
+bool         Workshop_IsWorkshopItem(TESObjectREFR* actor);
 void         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t* handle, RefObject** out) throw();
 void         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(uint32_t* handle, RefObject** out) throw();
 void         TESObjectREFR_Events_SendOpenCloseEvent(RefObject** target, RefObject** source, bool draw) throw();
@@ -330,7 +330,7 @@ struct RefPtr
     }
 };
 
-void DrawActor::BGSOpenCloseForm_HandleActivate(ItemForm* item)
+void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* item)
 {
     if (!this)
         return;
@@ -338,17 +338,17 @@ void DrawActor::BGSOpenCloseForm_HandleActivate(ItemForm* item)
     uint32_t state = BGSOpenCloseForm_GetOpenState(this);
     if (state == 3 || state == 4)
         draw = true;
-    DrawHandler* handler = BGSOpenCloseForm_GetAsOpenCloseForm(base);
+    BGSOpenCloseForm* handler = BGSOpenCloseForm_GetAsOpenCloseForm(base);
     void* root = NiControllerManager_GetNiControllerManager(Get3D());
     if (root) {
-        NamedNode* nodeA = NiControllerManager_GetSequenceByName(root, &FixedStrings_strOpenString);
-        NamedNode* nodeB = NiControllerManager_GetSequenceByName(root, &FixedStrings_strCloseString);
+        NiControllerSequence* nodeA = NiControllerManager_GetSequenceByName(root, &FixedStrings_strOpenString);
+        NiControllerSequence* nodeB = NiControllerManager_GetSequenceByName(root, &FixedStrings_strCloseString);
         if (nodeA && nodeB) {
-            if (nodeA->state == 1 || nodeB->state == 1)
+            if (nodeA->m_eState == 1 || nodeB->m_eState == 1)
                 return;
             bool instant = !(race && race->type == 8);
-            NamedNode* first;
-            NamedNode* second;
+            NiControllerSequence* first;
+            NiControllerSequence* second;
             if (draw) {
                 first = nodeA;
                 second = nodeB;
@@ -371,7 +371,7 @@ void DrawActor::BGSOpenCloseForm_HandleActivate(ItemForm* item)
             }
             PlayOpenCloseAnimHelper(this, root, first, second, instant);
             if (item && !instant) {
-                void* list = handles;
+                void* list = spExtraList;
                 uint32_t handle;
                 ExtraDataList_SetOpenCloseActivateRef(list, TESObjectREFR_GetHandle(item, &handle));
             }
@@ -389,7 +389,7 @@ void DrawActor::BGSOpenCloseForm_HandleActivate(ItemForm* item)
     }
     if (IAnimationGraphManagerHolder_HasAnimationGraphManager(graph)) {
         if (item) {
-            void* list = handles;
+            void* list = spExtraList;
             uint32_t handle;
             ExtraDataList_SetOpenCloseActivateRef(list, TESObjectREFR_GetHandle(item, &handle));
         }
@@ -406,7 +406,7 @@ void DrawActor::BGSOpenCloseForm_HandleActivate(ItemForm* item)
             return;
         }
         uint32_t none = BSUntypedPointerHandle_21_5_hNull;
-        ExtraDataList_SetOpenCloseActivateRef(handles, &none);
+        ExtraDataList_SetOpenCloseActivateRef(spExtraList, &none);
     }
     if (draw)
         TESObjectREFR_SetAction(this, 4);
@@ -414,7 +414,7 @@ void DrawActor::BGSOpenCloseForm_HandleActivate(ItemForm* item)
         TESObjectREFR_ClearAction(this, 4);
     if (Workshop_IsWorkshopItem(this)) {
         uint32_t targetHandle;
-        ExtraDataList_GetOpenCloseActivateRef(handles, &targetHandle);
+        ExtraDataList_GetOpenCloseActivateRef(spExtraList, &targetHandle);
         RefPtr target;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&targetHandle, &target.ptr);
         uint32_t selfHandle;
@@ -911,9 +911,9 @@ extern "C" void* NiControllerManager_GetSequenceByName(void* owner, const uint64
 extern "C" uint64_t FixedStrings_strOpenString;
 extern "C" uint64_t FixedStrings_strCloseString;
 
-struct Cls {
+struct TESObjectREFR {
     uint8_t unk00[0xe0];
-    void* unk_e0;
+    void* data_pObjectReference;
 };
 
 struct Cls_vtbl {
@@ -926,11 +926,11 @@ struct Result {
     uint32_t unk68;
 };
 
-extern "C" uint32_t BGSOpenCloseForm_GetOpenState(Cls* self)
+extern "C" uint32_t BGSOpenCloseForm_GetOpenState(TESObjectREFR* self)
 {
     uint32_t local = 0;
     if (self != nullptr) {
-        if (BGSOpenCloseForm_IsOpenCloseForm(self->unk_e0)) {
+        if (BGSOpenCloseForm_IsOpenCloseForm(self->data_pObjectReference)) {
             if (!GetQueuedState(self, &local)) {
                 uint32_t ebp = 4;
                 bool b = TESObjectREFR_GetAction(self, ebp);
@@ -977,7 +977,7 @@ struct Request
     uint32_t flags;
 };
 
-class Owner
+class TESObjectREFR
 {
 public:
     virtual void v000();
@@ -1126,7 +1126,7 @@ public:
 
 void ProcessForwardableRequest(void*, void*);
 
-void Owner::BGSOpenCloseForm_SnapHavokTo3D()
+void TESObjectREFR::BGSOpenCloseForm_SnapHavokTo3D()
 {
     Target* t = GetTarget();
     if (t)
@@ -1360,10 +1360,10 @@ extern char pSJobList[];
 #define TaskQueueInterface_pInstance (*(void**)(pSJobList + 0x10))
 
 struct FlagHolder;
-struct Controller;
+struct NiControllerSequence;
 
 void ExtraDataList_SetRagDollData(void* list, void* reference);
-bool NiControllerSequence_Activate(Controller* seq, char a, bool b, float c, float d, Controller* e, bool f);
+bool NiControllerSequence_Activate(NiControllerSequence* seq, char a, bool b, float c, float d, NiControllerSequence* e, bool f);
 void NiAVObject_Update(void* first, void* second);
 const char* BSFixedString_QString(const void* str);
 void TESObjectREFR_SetLastFinishedSequence(void* reference, const char* name);
@@ -1406,13 +1406,13 @@ struct ControllerVtable {
     virtual void unk140(float a, bool b);
 };
 
-struct Controller : ControllerVtable {
+struct NiControllerSequence : ControllerVtable {
     uint64_t unk08;
-    uint64_t name;
+    uint64_t m_kName;
     uint8_t unk18[0x30];
-    float unk48;
+    float m_fBeginKeyTime;
     uint8_t unk4c[0x20];
-    float unk6c;
+    float m_fOffset;
 };
 
 struct ReferenceVtable {
@@ -1470,7 +1470,7 @@ struct Request {
 };
 
 void PlayOpenCloseAnimHelper(Reference* reference, Flags* flags,
-                   Controller* first, Controller* second,
+                   NiControllerSequence* first, NiControllerSequence* second,
                    bool activateFirst)
 {
     AllocationContextScope scope;
@@ -1482,10 +1482,10 @@ void PlayOpenCloseAnimHelper(Reference* reference, Flags* flags,
         ExtraDataList_SetRagDollData(reference->extraData, 0);
         first->unk140(0.0f, false);
         NiControllerSequence_Activate(second, 0, false, real_3f800000, 0.0f, 0, false);
-        second->unk6c = -3.4028234663852886e+38f;
+        second->m_fOffset = -3.4028234663852886e+38f;
 
         Request request;
-        request.time = second->unk48;
+        request.time = second->m_fBeginKeyTime;
         request.unk08 = 0;
         request.unk10 = 1;
         request.unk18 = 0;
@@ -1494,7 +1494,7 @@ void PlayOpenCloseAnimHelper(Reference* reference, Flags* flags,
         NiAVObject_Update(node, &request);
 
         second->unk140(0.0f, false);
-        TESObjectREFR_SetLastFinishedSequence(reference, BSFixedString_QString(&first->name));
+        TESObjectREFR_SetLastFinishedSequence(reference, BSFixedString_QString(&first->m_kName));
 
         node = reference->unk460();
         if (bAnimateDoorPhysics_uValue_str == 0 && reference->HasFlag0())
@@ -1506,7 +1506,7 @@ void PlayOpenCloseAnimHelper(Reference* reference, Flags* flags,
     {
         second->unk140(0.0f, false);
         NiControllerSequence_Activate(first, 0, false, real_3f800000, 0.0f, 0, false);
-        first->unk6c = -3.4028234663852886e+38f;
+        first->m_fOffset = -3.4028234663852886e+38f;
     }
 
     TESObjectCELL_QueueAnimatedRefOperation(reference, true);
@@ -2494,7 +2494,7 @@ extern "C" const NiRTTI* BSAutoCloseController_GetRTTI(const NiObject*)
 namespace ns_NiControllerManager_GetSequenceAt {
 // NiControllerManager_GetSequenceAt: returns entry a_index of the pointer array whose data is at +0x50.
 // src: reasoned (name unknown)
-struct Object {
+struct NiControllerManager {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -2502,17 +2502,17 @@ struct Object {
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
+    uint64_t m_pkTarget;  // 38
+    uint64_t m_spNext;  // 40
     uint64_t unk48;  // 48
-    void**   data;  // 50
+    void**   m_kSequenceArray_m_pBase;  // 50
 
     void* NiControllerManager_GetSequenceAt(uint32_t a_index);
 };
 
-void* Object::NiControllerManager_GetSequenceAt(uint32_t a_index)
+void* NiControllerManager::NiControllerManager_GetSequenceAt(uint32_t a_index)
 {
-    return data[a_index];
+    return m_kSequenceArray_m_pBase[a_index];
 }
 }   // namespace ns_NiControllerManager_GetSequenceAt
 
@@ -2556,13 +2556,13 @@ unsigned int NiTArray_GetSize_NiControllerSequence(UnkObject* self) {
 // @f4 0x1401451d0
 namespace ns_NiControllerSequence_GetState {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct NiControllerSequence {
     uint8_t unknown0[104];
-    int value;
+    int m_eState;
 };
 
 // Reads the value through argument 1.
-int NiControllerSequence_GetState(Owner* p) { return p->value; }
+int NiControllerSequence_GetState(NiControllerSequence* p) { return p->m_eState; }
 }   // namespace ns_NiControllerSequence_GetState
 
 // @f4 0x1401451e0
@@ -2660,17 +2660,17 @@ void* FixedStrings_QOpenString()
 // @f4 0x140145300
 namespace ns_TESObjectDOOR_QSlidingDoor {
 // An object with packed flags at +0x130.  src: reasoned name
-struct Flags {
+struct TESObjectDOOR {
     char unknown000[0x130];
-    uint8_t bits;
+    uint8_t cFlags;
 
     uint32_t TESObjectDOOR_QSlidingDoor() const;
 };
 
 // The 1-bit field at bit 4.
-uint32_t Flags::TESObjectDOOR_QSlidingDoor() const
+uint32_t TESObjectDOOR::TESObjectDOOR_QSlidingDoor() const
 {
-    return (bits >> 4) & 1;
+    return (cFlags >> 4) & 1;
 }
 }   // namespace ns_TESObjectDOOR_QSlidingDoor
 
@@ -3169,17 +3169,17 @@ done:
 namespace ns_BSAutoCloseController_TargetIsRequiredType {
 struct Node;
 
-struct Child
+struct NiObjectNET
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual Node* unknown010();
 };
 
-struct Object
+struct BSAutoCloseController
 {
     uint8_t unknown000[0x38];
-    Child* unknown038;
+    NiObjectNET* m_pkTarget;
 };
 
 struct Node
@@ -3190,9 +3190,9 @@ struct Node
 
 extern Node NiNode_ms_RTTI;
 
-bool BSAutoCloseController_TargetIsRequiredType(Object* object)
+bool BSAutoCloseController_TargetIsRequiredType(BSAutoCloseController* object)
 {
-    Child* child = object->unknown038;
+    NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
     Node* node = child->unknown010();

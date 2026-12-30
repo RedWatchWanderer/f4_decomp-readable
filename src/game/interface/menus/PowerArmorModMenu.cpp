@@ -108,22 +108,22 @@ char* PowerArmorModMenu_ctor(char* self)
 
 // @f4 0x140ba2e70
 namespace ns_PowerArmorModMenu_dtor {
-struct Object;
+struct PowerArmorModMenu;
 
-struct Member810_Object
+struct ModChoiceData
 {
 	char data[0x8];
 };
 
-struct Object
+struct PowerArmorModMenu
 {
 	void** pVtable;
 	char pad08[0x8];
 	void** pVtable10;
 	char pad18[0x2e0];
-	unsigned __int64 u2f8;
+	unsigned __int64 spWorkbenchRef;
 	char pad300[0x510];
-	Member810_Object k810;
+	ModChoiceData RepairData;
 };
 
 extern unsigned __int64 TaskQueueInterface_pInstance;
@@ -133,17 +133,17 @@ extern void* PowerArmorModMenu_vftable_BSInputEventUser[];
 void TESObjectREFR_RemoveTemporaryInventoryItems(unsigned __int64);
 void TaskQueueInterface_QueueSyncPowerArmorFurnitureVisuals(unsigned __int64, unsigned __int64, unsigned int, unsigned int, unsigned char, unsigned char);
 void WorkbenchMenuBase_ModChoiceData_dtor(void*);
-void ExamineMenu_dtor(Object*);
+void ExamineMenu_dtor(PowerArmorModMenu*);
 
-void PowerArmorModMenu_dtor(Object* apThis)
+void PowerArmorModMenu_dtor(PowerArmorModMenu* apThis)
 {
 	apThis->pVtable = PowerArmorModMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = PowerArmorModMenu_vftable_BSInputEventUser;
-	TESObjectREFR_RemoveTemporaryInventoryItems(apThis->u2f8);
-	unsigned __int64 u2f82 = apThis->u2f8;
+	TESObjectREFR_RemoveTemporaryInventoryItems(apThis->spWorkbenchRef);
+	unsigned __int64 u2f82 = apThis->spWorkbenchRef;
 	TaskQueueInterface_QueueSyncPowerArmorFurnitureVisuals(TaskQueueInterface_pInstance, u2f82, 0, 0, 0, 0);
 	TESObjectREFR_RemoveTemporaryInventoryItems(pPlayer_2);
-	WorkbenchMenuBase_ModChoiceData_dtor(&apThis->k810);
+	WorkbenchMenuBase_ModChoiceData_dtor(&apThis->RepairData);
 	ExamineMenu_dtor(apThis);
 }
 }   // namespace ns_PowerArmorModMenu_dtor
@@ -371,7 +371,7 @@ struct InventoryUserUIInterfaceEntry {
 extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
 extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *, void *, void *, const char *, void *, size_t,
                           bool);
-struct MenuValue {
+struct Value {
   void *objectInterface;
   unsigned type;
   void *data;
@@ -403,7 +403,7 @@ protected:
 public:
   virtual void BuildConfirmed(bool);
   char menuState[0x20 - 8];
-  MenuValue root;
+  Value root;
   char craftingState[0x2f0 - 0x38];
   bool bRepairing;
   TESObjectREFR *spWorkbenchRef;
@@ -412,7 +412,7 @@ public:
   } items;
   bool invalid;
   char selectionState[0x488 - 0x3e9];
-  MenuValue ItemList;
+  Value ItemList;
 };
 class PowerArmorModMenu : public ExamineMenu {
   char previewState[0x810 - sizeof(ExamineMenu)];
@@ -503,20 +503,20 @@ void PowerArmorModMenu::BuildConfirmed(bool) {
 
 // @f4 0x140ba3300
 namespace ns_PowerArmorModMenu_CreateModdedInventoryItem {
-struct Object
+struct PowerArmorModMenu
 {
     void PowerArmorModMenu_CreateModdedInventoryItem();
     void ExamineMenu_CreateModdedInventoryItem(); // the base class step
 
     uint8_t unk000[0x848];
-    bool    done; // 0x848
+    bool    bQueuedPreviewedPieceAttach; // 0x848
 };
 
 // Runs the base step and marks the object done.
-void Object::PowerArmorModMenu_CreateModdedInventoryItem()
+void PowerArmorModMenu::PowerArmorModMenu_CreateModdedInventoryItem()
 {
     ExamineMenu_CreateModdedInventoryItem();
-    done = true;
+    bQueuedPreviewedPieceAttach = true;
 }
 }   // namespace ns_PowerArmorModMenu_CreateModdedInventoryItem
 
@@ -696,7 +696,7 @@ bool PowerArmorModMenu::GetCanRepairSelectedItem()
 namespace ns_PowerArmorModMenu_GetCurrent3D {
 // PowerArmorModMenu_GetCurrent3D: calls virtual function 140 of the object held at +0x2F8.
 // src: reasoned (name unknown)
-class Inner {
+class TESObjectREFR {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -841,38 +841,38 @@ public:
     virtual void Unk8C();  // 460
 };
 
-struct Object {
+struct PowerArmorModMenu {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t MenuObj_pObjectInterface;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
+    uint64_t MenuObj_mValue;  // 30
+    uint64_t MenuObj_DataAux;  // 38
+    uint64_t pUIMovie;  // 40
+    uint64_t CustomRendererName;  // 48
+    uint64_t MenuName;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t ShaderFXObjectsA_pBuffer;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t pFilterHolder;  // 88
+    uint64_t pButtonHintBar_mc;  // 90
+    uint64_t CachedColorFXInfosA_pBuffer;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t CachedBackgroundFXInfosA_pBuffer;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
+    uint64_t CachedQuadsLock;  // C8
+    uint64_t MenuHUDMode_AlignedBuffer;  // D0
     uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
+    uint64_t spSharedContainerRef;  // E0
+    uint64_t spWorkbenchContainerRef;  // E8
+    uint64_t SharedContainersA_pBuffer;  // F0
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
@@ -882,7 +882,7 @@ struct Object {
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
+    uint64_t _3DModelManager_LoadedModelsA_pBuffer;  // 140
     uint64_t unk148;  // 148
     uint64_t unk150;  // 150
     uint64_t unk158;  // 158
@@ -896,53 +896,53 @@ struct Object {
     uint64_t unk198;  // 198
     uint64_t unk1A0;  // 1A0
     uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
+    uint64_t _3DModelManager_PreviousInput;  // 1B0
+    uint64_t _3DModelManager_spLoadTask;  // 1B8
+    uint64_t _3DModelManager_pTempRef;  // 1C0
+    uint64_t _3DModelManager_spOriginalExtra;  // 1C8
+    uint64_t _3DModelManager_str3DRendererName;  // 1D0
+    uint64_t _3DModelManager_QueuedDisplayItem_pObject;  // 1D8
+    uint64_t _3DModelManager_QueuedDisplayItem_spStackData;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
+    uint64_t _3DModelManager_pItemBase;  // 1F0
     uint64_t unk1F8;  // 1F8
     uint64_t unk200;  // 200
     uint64_t unk208;  // 208
     uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
+    uint64_t _3DModelManager_DisableRendererUsers_pTerminator;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t _3DModelManager_DisableRendererUsers_pTable;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
     uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
+    uint64_t OptimizedAutoBuildInv_mLock;  // 250
+    uint64_t OptimizedAutoBuildInv_pSinksA_pBuffer;  // 258
     uint64_t unk260;  // 260
     uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
+    uint64_t OptimizedAutoBuildInv_pPendingRegistersA_pBuffer;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t OptimizedAutoBuildInv_pPendingUnregistersA_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
+    uint64_t OptimizedAutoBuildInv_DataA_pBuffer;  // 2A8
     uint64_t unk2B0;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t OptimizedAutoBuildInv_RWLock;  // 2C8
+    uint64_t ModChoiceArray_pBuffer;  // 2D0
     uint64_t unk2D8;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
     uint64_t unk2F0;  // 2F0
-    Inner* inner;  // 2F8
+    TESObjectREFR* inner;  // 2F8
 
     void PowerArmorModMenu_GetCurrent3D();
 };
 
-void Object::PowerArmorModMenu_GetCurrent3D()
+void PowerArmorModMenu::PowerArmorModMenu_GetCurrent3D()
 {
     inner->Unk8C();
 }
@@ -1029,9 +1029,9 @@ bool PowerArmorModMenu_GetWorkbenchHasInventory(const PowerArmorModMenu*)
 
 // @f4 0x140ba36c0
 namespace ns_PowerArmorModMenu_ResetHighlight {
-struct Object;
+struct PowerArmorModMenu;
 
-struct Object
+struct PowerArmorModMenu
 {
     virtual void vf0();
     virtual void vf1();
@@ -1077,7 +1077,7 @@ struct Object
 };
 
 
-void PowerArmorModMenu_ResetHighlight(Object* apArg1)
+void PowerArmorModMenu_ResetHighlight(PowerArmorModMenu* apArg1)
 {
     apArg1->vf40();
 }
@@ -1396,7 +1396,7 @@ namespace ns_PowerArmorModMenu_PreDisplay {
 class ProcessLists;
 
 // src: RTTI (.?AVPowerArmorModMenu@@, a workbench menu); fields from this function; slot 40 is called with +0x548 set
-class PowerArmorModMenuUpdateView {
+class PowerArmorModMenu {
 public:
     virtual void v00();
     virtual void v01();
@@ -1441,11 +1441,11 @@ public:
     virtual void v40();
 
     uint8_t unk008[0x2f0];
-    void* furniture;       // 2F8 (the power armor reference)
+    void* spWorkbenchRef;       // 2F8 (the power armor reference)
     uint8_t unk300[0x248];
-    void* pending;         // 548 (the pending change)
+    void* ModdedInventoryItem_pObject;         // 548 (the pending change)
     uint8_t unk550[0x2f8];
-    bool dirty;            // 848
+    bool bQueuedPreviewedPieceAttach;            // 848
 };
 
 extern ProcessLists* TaskQueueInterface_pInstance;   // the process lists (modding-community name)
@@ -1457,17 +1457,17 @@ void TaskQueueInterface_QueueSyncPowerArmorFurnitureVisuals(ProcessLists* lists,
 // src: RTTI (slot 5 of PowerArmorModMenu's vtable); the function's name is not known. When the menu is dirty,
 // refreshes the inventory and the power armor's 3D, applies a pending change through slot 40, queues the update
 // and clears the flag.
-void PowerArmorModMenu_PreDisplay(PowerArmorModMenuUpdateView* menu)
+void PowerArmorModMenu_PreDisplay(PowerArmorModMenu* menu)
 {
-    if (menu->dirty) {
+    if (menu->bQueuedPreviewedPieceAttach) {
         VatsEffectControl_ClearTargets();
         VatsEffectControl_Disable(true);
-        TESObjectREFR_RemoveTemporaryInventoryItems(menu->furniture);
-        if (menu->pending) {
+        TESObjectREFR_RemoveTemporaryInventoryItems(menu->spWorkbenchRef);
+        if (menu->ModdedInventoryItem_pObject) {
             menu->v40();
         }
-        TaskQueueInterface_QueueSyncPowerArmorFurnitureVisuals(TaskQueueInterface_pInstance, menu->furniture, true, &menu->pending, false, false);
-        menu->dirty = false;
+        TaskQueueInterface_QueueSyncPowerArmorFurnitureVisuals(TaskQueueInterface_pInstance, menu->spWorkbenchRef, true, &menu->ModdedInventoryItem_pObject, false, false);
+        menu->bQueuedPreviewedPieceAttach = false;
     }
 }
 }   // namespace ns_PowerArmorModMenu_PreDisplay
@@ -1950,7 +1950,7 @@ void PowerArmorModMenu::ToggleItemEquipped()
 
 // @f4 0x140ba3fe0
 namespace ns_PowerArmorModMenu_UpdateModChoiceList {
-class Menu
+class PowerArmorModMenu
 {
 public:
     virtual void v0();
@@ -1990,17 +1990,17 @@ public:
     void ExamineMenu_UpdateModChoiceList();
 
     char pad08[0x440 - 0x8];
-    void* field440;         // 0x440
+    void* SlotObjects_pBuffer;         // 0x440
     char pad448[0x450 - 0x448];
-    uint32_t field450;      // 0x450
+    uint32_t SlotObjects_iSize;      // 0x450
     char pad454[0x508 - 0x454];
     char sub508[8];         // 0x508
 };
 
-void Menu::PowerArmorModMenu_UpdateModChoiceList()
+void PowerArmorModMenu::PowerArmorModMenu_UpdateModChoiceList()
 {
-    if (field440)
-        field450 = 0;
+    if (SlotObjects_pBuffer)
+        SlotObjects_iSize = 0;
     Apply(Get(), sub508);
     ExamineMenu_UpdateModChoiceList();
 }
@@ -2178,16 +2178,16 @@ int Object::PowerArmorModMenu_lambda_765d97b0_operator_call(Form** form)
 // @f4 0x140ba5120
 namespace ns_PowerArmorModMenu_lambda_765d97b0_helper_func_cdecl {
 // The object being inspected.
-struct Object
+struct TESBoundObject
 {
     unsigned char pad1a[0x1a];
-    uint8_t type;             // 0x1a
+    uint8_t cFormType;             // 0x1a
 };
 
 // The owner.
-struct Self
+struct BGSInventoryItem
 {
-    Object* field0;           // 0x00
+    TESBoundObject* pObject;           // 0x00
 };
 
 // The temporary reference pair.
@@ -2198,15 +2198,15 @@ struct Temp
 };
 
 extern "C" void* pPlayer_2;
-extern "C" void BGSInventoryItem_ctor(Temp* temp, Self* self);
+extern "C" void BGSInventoryItem_ctor(Temp* temp, BGSInventoryItem* self);
 extern "C" void BGSInventoryItem_dtor(Temp* temp);
 extern "C" void TESObjectREFR_AddTemporaryInventoryItem(void* owner, Temp* temp);
 
 // Reports the object when it is the expected type.
-extern "C" int32_t PowerArmorModMenu_lambda_765d97b0_helper_func_cdecl(Self* self)
+extern "C" int32_t PowerArmorModMenu_lambda_765d97b0_helper_func_cdecl(BGSInventoryItem* self)
 {
-    Object* object = self->field0;
-    if (object->type == 0x1d)
+    TESBoundObject* object = self->pObject;
+    if (object->cFormType == 0x1d)
     {
         Temp temp;
         BGSInventoryItem_ctor(&temp, self);
@@ -3185,7 +3185,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3196,7 +3196,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_765d97b0(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_765d97b0 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_765d97b0(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_765d97b0(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_765d97b0(items, argument);
@@ -3205,17 +3205,17 @@ void Collection::BGSInventoryList_ForEach_lambda_765d97b0(void* argument)
 
 // @f4 0x140ba62c0
 namespace ns_BGSInventoryList_ForEach_lambda_d5ab705b {
-struct SearchEntry {
-    uint64_t key;
-    uint64_t value;
+struct BGSInventoryItem {
+    uint64_t pObject;
+    uint64_t spStackData;
 };
 
-struct SearchOwner {
+struct BGSInventoryList {
     char reserved[0x58];
-    void* entries;
-    uint32_t capacity;
+    void* DataA_pBuffer;
+    uint32_t DataA_iAllocSize;
     uint32_t reserved2;
-    uint32_t count;
+    uint32_t DataA_iSize;
     uint32_t reserved3;
     uint64_t reserved4;
     BSSpinLock lock;
@@ -3223,7 +3223,7 @@ struct SearchOwner {
 
 struct SearchQuery {
     void** source;
-    SearchEntry** result;
+    BGSInventoryItem** result;
 };
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -3241,24 +3241,24 @@ struct ScopedLock {
     }
 };
 
-void BGSInventoryList_ForEach_lambda_d5ab705b(SearchOwner* owner, SearchQuery* query)
+void BGSInventoryList_ForEach_lambda_d5ab705b(BGSInventoryList* owner, SearchQuery* query)
 {
     ScopedLock guard(&owner->lock);
 
-    uint32_t count = owner->count;
-    SearchEntry* bounds[2];
+    uint32_t count = owner->DataA_iSize;
+    BGSInventoryItem* bounds[2];
     bounds[1] = nullptr;
     bounds[0] = nullptr;
     if (count != 0) {
-        bounds[0] = static_cast<SearchEntry*>(owner->entries);
+        bounds[0] = static_cast<BGSInventoryItem*>(owner->DataA_pBuffer);
         bounds[1] = bounds[0] + count;
     }
-    SearchEntry* first = bounds[0];
-    SearchEntry* last = bounds[1];
+    BGSInventoryItem* first = bounds[0];
+    BGSInventoryItem* last = bounds[1];
 
     while (first != last) {
         uint64_t wanted = *static_cast<uint64_t*>(*query->source);
-        if (first->key == wanted) {
+        if (first->pObject == wanted) {
             *query->result = first;
         }
         if (*query->result != nullptr) {
@@ -3313,7 +3313,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3324,7 +3324,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e5813745(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e5813745 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_e5813745(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_e5813745(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e5813745(items, argument);
@@ -3369,7 +3369,7 @@ enum ForEachResult {
 };
 
 // src: PDB 1.10.155
-struct __declspec(align(8)) BGSModContainer {
+struct __declspec(align(8)) Container {
     char* pBuffer;        // +0
     unsigned int uiSize;  // +8
 };
@@ -3384,7 +3384,7 @@ struct __declspec(align(8)) AttachmentInstance {
 extern "C" ForEachResult PowerArmorModMenu_lambda_9189089c_operator_call(const void* apFunctor, const AttachmentInstance* apInstance);
 
 // src: PC_PDB_2019 0x140ba6480
-ForEachResult BGSMod_Container_ForEachAttachment_lambda_9189089c(const BGSModContainer* thisPtr, const void* arFunctor)
+ForEachResult BGSMod_Container_ForEachAttachment_lambda_9189089c(const Container* thisPtr, const void* arFunctor)
 {
     char* pBuffer = thisPtr->pBuffer;
     unsigned int index = 0;
@@ -3461,7 +3461,7 @@ struct __declspec(align(8)) TESContainer : BaseFormComponent
     unsigned int uiNumContainerObjects;   // offset 16
 };
 
-struct BGSInventoryItem_Stack // src: reasoned
+struct Stack // src: reasoned
 {
     char pad0[0x20];
     int uiCount; // offset 0x20
@@ -3469,7 +3469,7 @@ struct BGSInventoryItem_Stack // src: reasoned
 
 struct BGSInventoryItem_spStackData // src: reasoned
 {
-    BGSInventoryItem_Stack* pPtr; // offset 0
+    Stack* pPtr; // offset 0
 };
 
 struct BGSInventoryItem // src: reasoned
@@ -3498,7 +3498,7 @@ struct lambda_6651f1b074625757a25a06ba8226ff6c
             unsigned int i_count = (unsigned int)apContObj->i_count;
             BGSInventoryItem* ritem = this->ritem;
             ritem->pObject = apContObj->pObj;
-            BGSInventoryItem_Stack* pPtr = ritem->spStackData.pPtr;
+            Stack* pPtr = ritem->spStackData.pPtr;
             if (pPtr != nullptr)
             {
                 if (i_count < 1)
@@ -3530,57 +3530,57 @@ ForEachResult TESContainer_ForEachContainerObject_lambda_6651f1b0(TESContainer* 
 
 // @f4 0x140ba6740
 namespace ns_TESContainer_ForEachContainerObject_lambda_73d632c2 {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
     uint32_t limit;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t PowerArmorModMenu_lambda_e5813745_operator_call(void* owner, Target* target);
+uint32_t PowerArmorModMenu_lambda_e5813745_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->limit = count < 1 ? 1 : count;
         result = PowerArmorModMenu_lambda_e5813745_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_73d632c2(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_73d632c2(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -3609,7 +3609,7 @@ struct __declspec(align(8)) TESContainer : BaseFormComponent
     unsigned int uiNumContainerObjects;   // offset 16
 };
 
-struct BGSInventoryItem_Stack // src: reasoned
+struct Stack // src: reasoned
 {
     char pad0[0x20];
     int uiCount; // offset 0x20
@@ -3617,7 +3617,7 @@ struct BGSInventoryItem_Stack // src: reasoned
 
 struct BGSInventoryItem_spStackData // src: reasoned
 {
-    BGSInventoryItem_Stack* pPtr; // offset 0
+    Stack* pPtr; // offset 0
 };
 
 struct BGSInventoryItem // src: reasoned
@@ -3646,7 +3646,7 @@ struct lambda_6651f1b074625757a25a06ba8226ff6c
             unsigned int i_count = (unsigned int)apContObj->i_count;
             BGSInventoryItem* ritem = this->ritem;
             ritem->pObject = apContObj->pObj;
-            BGSInventoryItem_Stack* pPtr = ritem->spStackData.pPtr;
+            Stack* pPtr = ritem->spStackData.pPtr;
             if (pPtr != nullptr)
             {
                 if (i_count < 1)
@@ -3686,29 +3686,29 @@ struct Target {
     uint32_t val;
 };
 
-struct PtrObj {
+struct TESBoundObject {
     uint64_t pad0;
-    uint64_t pad8;
+    uint64_t SourceFiles;
     uint64_t pad10;
-    uint16_t pad18;
-    uint8_t type;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 struct Context {
-    PtrObj* ptr;
+    TESBoundObject* ptr;
     Target* target;
 };
 
-struct Item {
+struct ContainerObject {
     uint32_t val;
     uint8_t pad4[0x4];
-    PtrObj* ptr;
+    TESBoundObject* ptr;
 };
 
-struct Container {
+struct TESContainer {
     uint64_t pad0;
-    Item** items;
-    uint32_t count;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Local {
@@ -3722,11 +3722,11 @@ void BGSInventoryItem_ctor(Local* local, Context* ctx);
 void TESObjectREFR_AddTemporaryInventoryItem(void* global, Local* local);
 void BGSInventoryItem_dtor(Local* local);
 
-uint32_t TESContainer_ForEachContainerObject_lambda_ba7a0f48(Container* self, Context** pctx)
+uint32_t TESContainer_ForEachContainerObject_lambda_ba7a0f48(TESContainer* self, Context** pctx)
 {
-    for (uint32_t i = 0; i < self->count; i++)
+    for (uint32_t i = 0; i < self->uiNumContainerObjects; i++)
     {
-        Item* item = self->items[i];
+        ContainerObject* item = self->pContainerObjectsA[i];
         if (item)
         {
             uint32_t val = item->val;
@@ -3737,7 +3737,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_ba7a0f48(Container* self, Co
             {
                 target->val = val < 1 ? 1 : val;
             }
-            if ((*pctx)->ptr->type == 0x1d)
+            if ((*pctx)->ptr->cFormType == 0x1d)
             {
                 Local local;
                 BGSInventoryItem_ctor(&local, *pctx);
@@ -3756,27 +3756,27 @@ struct Entry32 {
     uint8_t data[0x20];
 };
 
-struct Container {
+struct InventoryUserUIInterface {
     uint8_t field_0[0x60];
-    Entry32* entries;
+    Entry32* StackedEntriesA_pBuffer;
     uint8_t field_68[0x8];
-    uint32_t count;
+    uint32_t StackedEntriesA_iSize;
     uint8_t pad_74[0x4];
-    bool flag;
+    bool bEntriesInvalid;
 };
 
 int PowerArmorModMenu_lambda_018e1382_operator_call(void* context, Entry32* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_018e1382(Container* container, void* context)
+void InventoryUserUIInterface_ForEachEntry_lambda_018e1382(InventoryUserUIInterface* container, void* context)
 {
     Entry32* end = 0;
     Entry32* begin = 0;
-    if (container->count != 0) {
-        begin = container->entries;
-        end = begin + container->count;
+    if (container->StackedEntriesA_iSize != 0) {
+        begin = container->StackedEntriesA_pBuffer;
+        end = begin + container->StackedEntriesA_iSize;
     }
     for (Entry32* it = begin; it != end; ++it) {
-        if (container->flag)
+        if (container->bEntriesInvalid)
             break;
         if (PowerArmorModMenu_lambda_018e1382_operator_call(context, it) == 0)
             break;
@@ -3963,15 +3963,15 @@ extern "C" void* TESObjectREFR_HasContainer(void* self);
 extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_6651f1b0(void* self, void* param);
 
-struct TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct
+struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* unkf8;
+    void* pInventoryList;
 };
 
-extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_6fac978e(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
+extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_6fac978e(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {
-    void* p = self->unkf8;
+    void* p = self->pInventoryList;
     if (p != nullptr) {
         BGSInventoryList_ForEach_lambda_6fac978e(p, arFunctor);
         return;
@@ -3997,15 +3997,15 @@ extern "C" void* TESObjectREFR_HasContainer(void* self);
 extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_b549ae02(void* self, void* param);
 
-struct TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct
+struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* unkf8;
+    void* pInventoryList;
 };
 
-extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_d5ab705b(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
+extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_d5ab705b(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {
-    void* p = self->unkf8;
+    void* p = self->pInventoryList;
     if (p != nullptr) {
         BGSInventoryList_ForEach_lambda_d5ab705b(p, arFunctor);
         return;
@@ -4031,21 +4031,21 @@ class Value;
 
 extern "C" void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(Element* element, Value*& value);
 
-class ElementArray
+class Items
 {
 public:
     void BGSMod_Template_Items_ForEachItem_lambda_f659dd12(Value* const& source);
 
     uint8_t unknown000[0x8];
-    Element** data;
+    Element** ItemA_pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t count;
+    uint32_t ItemA_iSize;
 };
 
-void ElementArray::BGSMod_Template_Items_ForEachItem_lambda_f659dd12(Value* const& source)
+void Items::BGSMod_Template_Items_ForEachItem_lambda_f659dd12(Value* const& source)
 {
-    Element** current = count == 0 ? 0 : data;
-    Element** end = count == 0 ? 0 : data + count;
+    Element** current = ItemA_iSize == 0 ? 0 : ItemA_pBuffer;
+    Element** end = ItemA_iSize == 0 ? 0 : ItemA_pBuffer + ItemA_iSize;
     for (; current != end; ++current)
     {
         Value* value = source;
@@ -4086,45 +4086,45 @@ void BGSTypedFormValuePair_ForEachPair_lambda_d42321dd(void* self, Arr* arr) {
 namespace ns_BGSInventoryItem_ForEachStack_lambda_02fae3ed {
 bool ExtraDataList_IsBroken(void* item);
 
-struct ScanText
+struct InventoryUserUIInterfaceEntry
 {
     void* unknown00;
     uint32_t flags;
     uint32_t unknown0C;
     union
     {
-        wchar_t* data;
+        wchar_t* usStackIndexA_ExtendedBuffer_Core_Buffer;
         wchar_t inlineData[1];
     };
-    uint32_t length;
+    uint32_t usStackIndexA_iSize;
     uint32_t unknown1C;
 };
 
 struct ScanState
 {
-    ScanText* text;
+    InventoryUserUIInterfaceEntry* text;
     uint32_t* index;
     int* value;
     int** result;
 };
 
-struct ScanNode
+struct Stack
 {
     void* unknown00;
     void* unknown08;
-    ScanNode* next;
+    Stack* next;
     void* item;
 };
 
-struct Scan
+struct BGSInventoryItem
 {
-    void* unknown00;
-    ScanNode* first;
+    void* pObject;
+    Stack* spStackData;
 };
 
-int BGSInventoryItem_ForEachStack_lambda_02fae3ed(Scan* scan, ScanState* state)
+int BGSInventoryItem_ForEachStack_lambda_02fae3ed(BGSInventoryItem* scan, ScanState* state)
 {
-    ScanNode* node = scan->first;
+    Stack* node = scan->spStackData;
     int keepGoing = 1;
 
     do
@@ -4132,9 +4132,9 @@ int BGSInventoryItem_ForEachStack_lambda_02fae3ed(Scan* scan, ScanState* state)
         if (!node)
             break;
 
-        ScanText* text = state->text;
+        InventoryUserUIInterfaceEntry* text = state->text;
         keepGoing = 1;
-        const wchar_t* characters = (text->flags & 0x80000000) ? text->inlineData : text->data;
+        const wchar_t* characters = (text->flags & 0x80000000) ? text->inlineData : text->usStackIndexA_ExtendedBuffer_Core_Buffer;
         int value = *state->value;
         uint32_t index = *state->index;
 
@@ -4148,7 +4148,7 @@ int BGSInventoryItem_ForEachStack_lambda_02fae3ed(Scan* scan, ScanState* state)
             keepGoing = (**result == -1);
             ++*state->index;
 
-            if (keepGoing == 1 && *state->index == state->text->length)
+            if (keepGoing == 1 && *state->index == state->text->usStackIndexA_iSize)
                 keepGoing = 0;
         }
 
@@ -5099,13 +5099,13 @@ extern "C" void PowerArmorModMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct PowerArmorModMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *PowerArmorModMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::PowerArmorModMenu_scalar_deleting_dtor(unsigned int flag)
+void *PowerArmorModMenu::PowerArmorModMenu_scalar_deleting_dtor(unsigned int flag)
 {
     PowerArmorModMenu_dtor(this);
 

@@ -60,7 +60,7 @@ namespace ns_BSAlignBoneModifierInterface_ctor {
 // The limb IK modifier utility's virtual table.
 extern const void* const BSAlignBoneModifierInterface_vftable[];
 
-struct UtilityBase
+struct BSIAlignBoneModifierSingleton
 {
     const void* const* vtable; // 0x00
 };
@@ -73,14 +73,14 @@ struct UtilityPart
 // A limb IK modifier utility: the part singled out by the shared instance pointer follows the base.
 struct LimbIKUtility
 {
-    UtilityBase base;          // 0x00
+    BSIAlignBoneModifierSingleton base;          // 0x00
     UtilityPart part;          // 0x08
     uint64_t unk10;
 };
 
 extern LimbIKUtility* BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface;
 
-void BSIAlignBoneModifierSingleton_ctor(UtilityBase* base);
+void BSIAlignBoneModifierSingleton_ctor(BSIAlignBoneModifierSingleton* base);
 
 LimbIKUtility* BSAlignBoneModifierInterface_ctor(LimbIKUtility* object)
 {

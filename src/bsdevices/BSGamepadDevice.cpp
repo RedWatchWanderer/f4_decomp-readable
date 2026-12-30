@@ -27,29 +27,29 @@ void ResetRecordValues(Record* record)
 
 // @f4 0x141b2e330
 namespace ns_BSGamepadDevice_SetDirectionRepeatRates {
-struct RangeSettings
+struct BSGamepadDevice
 {
     unsigned char prefix[0x74];
-    float primaryUpper;
-    float primaryLower;
+    float LTDirectionHandler_fLongRepeatRate;
+    float LTDirectionHandler_fShortRepeatRate;
     unsigned char secondaryState[0x14];
-    float secondaryUpper;
-    float secondaryLower;
+    float RTDirectionHandler_fLongRepeatRate;
+    float RTDirectionHandler_fShortRepeatRate;
 
     void BSGamepadDevice_SetDirectionRepeatRates(float lower, float upper, bool primary);
 };
 
-void RangeSettings::BSGamepadDevice_SetDirectionRepeatRates(float lower, float upper, bool primary)
+void BSGamepadDevice::BSGamepadDevice_SetDirectionRepeatRates(float lower, float upper, bool primary)
 {
     if (primary)
     {
-        primaryLower = lower;
-        primaryUpper = upper;
+        LTDirectionHandler_fShortRepeatRate = lower;
+        LTDirectionHandler_fLongRepeatRate = upper;
     }
     else
     {
-        secondaryLower = lower;
-        secondaryUpper = upper;
+        RTDirectionHandler_fShortRepeatRate = lower;
+        RTDirectionHandler_fLongRepeatRate = upper;
     }
 }
 }   // namespace ns_BSGamepadDevice_SetDirectionRepeatRates
@@ -494,14 +494,14 @@ extern "C" {
     void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
-struct Obj {
+struct BSInputDevice {
     const void** vptr;
     uint64_t unk08[2];
     uint64_t m18[6];
     uint64_t m48;
 };
 
-Obj* BSInputDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
+BSInputDevice* BSInputDevice_scalar_deleting_dtor(BSInputDevice* self, uint32_t flags) {
     self->vptr = BSInputDevice_vftable;
     BSInputDevice_ClearButtonMap(self);
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
@@ -564,17 +564,17 @@ void BSGamepadDevice_DoEnableListeningMode(BSGamepadDevice*)
 // @f4 0x141b2eed0
 namespace ns_BSGamepadDevice_IsConnected {
 // src: reasoned layout from this function
-struct Object {
+struct BSGamepadDevice {
     char unk00[0xc];
-    int id;            // 0c
+    int _DeviceID;            // 0c
     char unk10[0x9c];
-    bool enabled;      // ac
+    bool bConnected;      // ac
 };
 
 // src: reasoned; true when enabled with a valid id. Name unknown.
-bool BSGamepadDevice_IsConnected(const Object* object)
+bool BSGamepadDevice_IsConnected(const BSGamepadDevice* object)
 {
-    return object->enabled && object->id != -1;
+    return object->bConnected && object->_DeviceID != -1;
 }
 }   // namespace ns_BSGamepadDevice_IsConnected
 
@@ -744,16 +744,16 @@ void BSGamepadDevice_SetDeviceLight(BSGamepadDevice*)
 // @f4 0x141b2eff0
 namespace ns_ThumbstickDirectionHandler_SetRepeatRates {
 // src: reasoned layout: two floats at +4 and +8
-struct Object {
-    unsigned int unk00;  // 00
-    float second;        // 04
-    float first;         // 08
+struct ThumbstickDirectionHandler {
+    unsigned int fRepeatTimer;  // 00
+    float fLongRepeatRate;        // 04
+    float fShortRepeatRate;         // 08
 };
 
 // src: reasoned; stores the two values (the first at +8, the second at +4). Name unknown.
-void ThumbstickDirectionHandler_SetRepeatRates(Object* object, float first, float second)
+void ThumbstickDirectionHandler_SetRepeatRates(ThumbstickDirectionHandler* object, float first, float second)
 {
-    object->first = first;
-    object->second = second;
+    object->fShortRepeatRate = first;
+    object->fLongRepeatRate = second;
 }
 }   // namespace ns_ThumbstickDirectionHandler_SetRepeatRates

@@ -75,11 +75,11 @@ bool ReferenceEffect_lambda_4b841932_operator_call(const void*, Asset* const& en
 
 // @f4 0x140c7ba00
 namespace ns_ReferenceEffect_ctor {
-struct Object
+struct ReferenceEffect
 {
     void* m0;
     uint8_t pad8[0x8];
-    uint32_t m10;
+    uint32_t fLifetime;
     uint8_t pad14[0x1c];
     void* pController;
     uint32_t hTarget;
@@ -91,7 +91,7 @@ struct Object
 extern unsigned char ReferenceEffect_vftable[];
 void BSTempEffect_ctor_TESObjectCELL(void*, void*, float);
 
-void* ReferenceEffect_ctor(Object* apArg1)
+void* ReferenceEffect_ctor(ReferenceEffect* apArg1)
 {
     BSTempEffect_ctor_TESObjectCELL(apArg1, 0, 0.0f);
     apArg1->m0 = ReferenceEffect_vftable;
@@ -100,7 +100,7 @@ void* ReferenceEffect_ctor(Object* apArg1)
     apArg1->hAimAtTarget = 0;
     apArg1->bFinished = false;
     apArg1->bOwnController = false;
-    apArg1->m10 = 0x7f7fffff;
+    apArg1->fLifetime = 0x7f7fffff;
     return apArg1;
 }
 }   // namespace ns_ReferenceEffect_ctor
@@ -165,27 +165,27 @@ namespace ns_ReferenceEffect_InitializeTransientHitEffect {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern "C" void ProcessLists_AddTempEffect(void* a, void* b);
 
-struct Cls {
+struct ReferenceEffect {
     void** vtable;
     uint8_t unk08[8];
-    float f10;
+    float fLifetime;
     uint8_t unk14[0x2d];
-    uint8_t b41;
+    uint8_t bOwnController;
 };
 
-extern "C" void ReferenceEffect_InitializeTransientHitEffect(Cls* self, float value, uint8_t flag)
+extern "C" void ReferenceEffect_InitializeTransientHitEffect(ReferenceEffect* self, float value, uint8_t flag)
 {
     void** vtbl = self->vtable;
-    self->f10 = value;
-    self->b41 = 1;
-    reinterpret_cast<void(__fastcall*)(Cls*, uint8_t)>(vtbl[0x34])(self, flag);
+    self->fLifetime = value;
+    self->bOwnController = 1;
+    reinterpret_cast<void(__fastcall*)(ReferenceEffect*, uint8_t)>(vtbl[0x34])(self, flag);
     vtbl = self->vtable;
-    if (reinterpret_cast<bool(__fastcall*)(Cls*)>(vtbl[0x3a])(self)) {
+    if (reinterpret_cast<bool(__fastcall*)(ReferenceEffect*)>(vtbl[0x3a])(self)) {
         ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, self);
         return;
     }
     vtbl = self->vtable;
-    reinterpret_cast<void(__fastcall*)(Cls*, int)>(vtbl[0])(self, 1);
+    reinterpret_cast<void(__fastcall*)(ReferenceEffect*, int)>(vtbl[0])(self, 1);
 }
 }   // namespace ns_ReferenceEffect_InitializeTransientHitEffect
 

@@ -822,15 +822,15 @@ struct FaceGenManager
 extern "C" FaceGenManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern "C" PlayerCharacter* pPlayer_2;
 
-struct FaceExtraEntry
+struct Palette
 {
     virtual void firstVirtual() {}
     virtual float release() {}
     char pad0[0x18 - 0x08];
-    uint32_t type;            // 0x18
-    uint16_t tintIndex;       // 0x1c
+    uint32_t eSlot;            // 0x18
+    uint16_t usUniqueID;       // 0x1c
     char pad1[0x30 - 0x1e];
-    void* paletteColors;      // 0x30
+    void* ColorValuesA_pBuffer;      // 0x30
 };
 
 struct ColorRecord
@@ -877,7 +877,7 @@ struct BGSChargenUtils
     char pad0[0x60];
     TESNPC* pTargetNPC;                                     // 0x60
     char pad1[0x370 - 0x68];
-    BSTArray<BSTArray<FaceExtraEntry*>*> FaceExtraEntriesA;  // 0x370
+    BSTArray<BSTArray<Palette*>*> FaceExtraEntriesA;  // 0x370
     uint32_t uiTempFaceExtra;                               // 0x388
     char pad2[0x514 - 0x38c];
     bool bNeedsCustomizationUpdate;                         // 0x514
@@ -889,7 +889,7 @@ void TESNPC_SetTintingData(TESNPC* npc, uint16_t index, float intensity, uint32_
 TESNPC* Actor_GetNPC(PlayerCharacter* player);
 void PlayerCharacter_SetTintingData(PlayerCharacter* player, uint16_t index, float intensity, uint32_t color);
 int BGSCharacterTint_GetEntryType(uint32_t type);
-uint32_t BGSCharacterTint_Template_Palette_GetDefaultColor(FaceExtraEntry* entry);
+uint32_t BGSCharacterTint_Template_Palette_GetDefaultColor(Palette* entry);
 uint32_t BGSChargenUtils_GetFaceExtraColorIndex(BGSChargenUtils* self, uint32_t groupIndex, uint32_t entryIndex);
 }
 
@@ -901,10 +901,10 @@ void BGSChargenUtils_SetFaceExtraIntensity(BGSChargenUtils* self, uint32_t group
 
     BSSpinLock_Lock(&BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->pendingTextureUpdateLock, nullptr);
 
-    BSTArray<FaceExtraEntry*>* entries = self->FaceExtraEntriesA[groupIndex];
+    BSTArray<Palette*>* entries = self->FaceExtraEntriesA[groupIndex];
     if (entries != nullptr && entryIndex < entries->size)
     {
-        FaceExtraEntry* entry = (*entries)[entryIndex];
+        Palette* entry = (*entries)[entryIndex];
         if (entry != nullptr)
         {
             float zero = 0.0f;
@@ -920,10 +920,10 @@ void BGSChargenUtils_SetFaceExtraIntensity(BGSChargenUtils* self, uint32_t group
                     uint32_t tempIndex = self->uiTempFaceExtra;
                     if (tempIndex < 0xFFFFFFFFu && entryIndex != tempIndex)
                     {
-                        FaceExtraEntry* tempEntry = (*entries)[tempIndex];
-                        TESNPC_SetTintingData(self->pTargetNPC, tempEntry->tintIndex, zero, defaultColor);
+                        Palette* tempEntry = (*entries)[tempIndex];
+                        TESNPC_SetTintingData(self->pTargetNPC, tempEntry->usUniqueID, zero, defaultColor);
                         if (Actor_GetNPC(pPlayer_2) == self->pTargetNPC)
-                            PlayerCharacter_SetTintingData(pPlayer_2, tempEntry->tintIndex, zero, defaultColor);
+                            PlayerCharacter_SetTintingData(pPlayer_2, tempEntry->usUniqueID, zero, defaultColor);
                         self->uiTempFaceExtra = defaultColor;
                     }
                 }
@@ -932,7 +932,7 @@ void BGSChargenUtils_SetFaceExtraIntensity(BGSChargenUtils* self, uint32_t group
             if (intensity <= zero)
                 goto applyTint;
 
-            if (BGSCharacterTint_GetEntryType(entry->type) == 1)
+            if (BGSCharacterTint_GetEntryType(entry->eSlot) == 1)
             {
                 uint32_t colorIndex = BGSChargenUtils_GetFaceExtraColorIndex(self, groupIndex, entryIndex);
                 float paletteIntensity;
@@ -943,7 +943,7 @@ void BGSChargenUtils_SetFaceExtraIntensity(BGSChargenUtils* self, uint32_t group
                 }
                 else
                 {
-                    PaletteColor* colors = (PaletteColor*)entry->paletteColors;
+                    PaletteColor* colors = (PaletteColor*)entry->ColorValuesA_pBuffer;
                     defaultColor = 0;
                     PaletteColor& palette = colors[colorIndex];
                     if ((palette.record->flags & 2) == 0)
@@ -955,9 +955,9 @@ void BGSChargenUtils_SetFaceExtraIntensity(BGSChargenUtils* self, uint32_t group
             }
 
         applyTint:
-            TESNPC_SetTintingData(self->pTargetNPC, entry->tintIndex, intensity, defaultColor);
+            TESNPC_SetTintingData(self->pTargetNPC, entry->usUniqueID, intensity, defaultColor);
             if (Actor_GetNPC(pPlayer_2) == self->pTargetNPC)
-                PlayerCharacter_SetTintingData(pPlayer_2, entry->tintIndex, intensity, defaultColor);
+                PlayerCharacter_SetTintingData(pPlayer_2, entry->usUniqueID, intensity, defaultColor);
 
             if (temporary)
                 self->uiTempFaceExtra = entryIndex;

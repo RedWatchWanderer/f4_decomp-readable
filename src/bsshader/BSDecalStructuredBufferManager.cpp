@@ -70,15 +70,15 @@ void BSDecalStructuredBufferManager::AcquireBuffers(const DecalBuffersDesc& arDe
 
 // @f4 0x1428dd880
 namespace ns_BSDecalStructuredBufferManager_ReleaseBuffers {
-struct Object {
+struct BSDecalStructuredBufferManager {
     char pad00[0x24];
-    uint32_t parity;  // 24
+    uint32_t BufferIndex;  // 24
 };
 
 // Flips the low bit of the counter at +0x24.
-void BSDecalStructuredBufferManager_ReleaseBuffers(Object* object)
+void BSDecalStructuredBufferManager_ReleaseBuffers(BSDecalStructuredBufferManager* object)
 {
-    object->parity = (object->parity - 1) & 1;
+    object->BufferIndex = (object->BufferIndex - 1) & 1;
 }
 }   // namespace ns_BSDecalStructuredBufferManager_ReleaseBuffers
 
@@ -88,12 +88,12 @@ extern int BSGraphics_gRenderer;
 
 void BSGraphics_Renderer_DecRef_StructuredBuffer(void* manager, void* handle);
 
-struct HandleOwner {
+struct BSDecalStructuredBufferManager {
     void* handles[2];
-    void* extra;
+    void* pOutputBuffer;
 };
 
-void BSDecalStructuredBufferManager_InvalidateBuffers(HandleOwner* owner)
+void BSDecalStructuredBufferManager_InvalidateBuffers(BSDecalStructuredBufferManager* owner)
 {
     void** slot = owner->handles;
     uint64_t remaining = 2;
@@ -109,11 +109,11 @@ void BSDecalStructuredBufferManager_InvalidateBuffers(HandleOwner* owner)
         --remaining;
     }
 
-    void* extra = owner->extra;
+    void* extra = owner->pOutputBuffer;
     if (extra != 0)
     {
         BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, extra);
-        owner->extra = 0;
+        owner->pOutputBuffer = 0;
     }
 }
 }   // namespace ns_BSDecalStructuredBufferManager_InvalidateBuffers
@@ -151,17 +151,17 @@ void BSDecalStructuredBufferManager_dtor(void)
 // @f4 0x1428dd960
 namespace ns_BSDecalStructuredBufferManager_UpdateInputBuffer {
 extern char BSGraphics_gRenderer[];
-struct Object {
+struct BSDecalStructuredBufferManager {
     void* targets[4];  // 00
     char pad20[4];
-    uint32_t index;    // 24
+    uint32_t BufferIndex;    // 24
 };
 void BSGraphics_Renderer_UpdateStructuredBuffer(void* renderer, void* target, void* data, uint32_t a, uint32_t b);
 
 // Hands the data to the renderer at 0x1461e0900 for the current target, when both exist.
-void BSDecalStructuredBufferManager_UpdateInputBuffer(Object* object, uint32_t a, uint32_t b, void* data)
+void BSDecalStructuredBufferManager_UpdateInputBuffer(BSDecalStructuredBufferManager* object, uint32_t a, uint32_t b, void* data)
 {
-    void* target = object->targets[object->index];
+    void* target = object->targets[object->BufferIndex];
     if (target && data) {
         BSGraphics_Renderer_UpdateStructuredBuffer(BSGraphics_gRenderer, target, data, a, b);
     }
@@ -170,38 +170,38 @@ void BSDecalStructuredBufferManager_UpdateInputBuffer(Object* object, uint32_t a
 
 // @f4 0x1428dd9a0
 namespace ns_BSDecalStructuredBufferManager_CheckBuffers {
-struct HandleOwner
+struct BSDecalStructuredBufferManager
 {
     uint8_t unk00[0x18];
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
+    uint32_t BufferSize;
+    uint32_t AverageSize;
+    uint32_t RemainingFrameCount;
 };
 
-void BSDecalStructuredBufferManager_InvalidateBuffers(HandleOwner* buffer);
+void BSDecalStructuredBufferManager_InvalidateBuffers(BSDecalStructuredBufferManager* buffer);
 
-void BSDecalStructuredBufferManager_CheckBuffers(HandleOwner* buffer, uint32_t amount)
+void BSDecalStructuredBufferManager_CheckBuffers(BSDecalStructuredBufferManager* buffer, uint32_t amount)
 {
-    uint32_t pos = buffer->unk18;
+    uint32_t pos = buffer->BufferSize;
     if (amount > pos)
     {
         BSDecalStructuredBufferManager_InvalidateBuffers(buffer);
-        uint32_t block = buffer->unk1c;
+        uint32_t block = buffer->AverageSize;
         uint32_t remainder = amount % block;
-        buffer->unk20 = 0x78;
-        buffer->unk18 = amount + (block - remainder);
+        buffer->RemainingFrameCount = 0x78;
+        buffer->BufferSize = amount + (block - remainder);
         return;
     }
 
-    uint32_t block = buffer->unk1c;
+    uint32_t block = buffer->AverageSize;
     if (pos > block && amount < pos - block)
     {
-        if (--buffer->unk20 != 0)
+        if (--buffer->RemainingFrameCount != 0)
             return;
         BSDecalStructuredBufferManager_InvalidateBuffers(buffer);
-        buffer->unk18 -= buffer->unk1c;
+        buffer->BufferSize -= buffer->AverageSize;
     }
-    buffer->unk20 = 0x78;
+    buffer->RemainingFrameCount = 0x78;
 }
 }   // namespace ns_BSDecalStructuredBufferManager_CheckBuffers
 

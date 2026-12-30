@@ -12,14 +12,14 @@
 
 // @f4 0x141c38640
 namespace ns_NiBSplineFloatInterpolator_CopyMembers {
-struct Object;
+struct NiBSplineFloatInterpolator;
 struct Arg1;
 
-struct Object
+struct NiBSplineFloatInterpolator
 {
 	char pad00[0x30];
 	unsigned int u30;
-	unsigned int u34;
+	unsigned int m_kFloatCPHandle;
 };
 
 struct Arg1
@@ -31,11 +31,11 @@ struct Arg1
 
 void NiBSplineInterpolator_CopyMembers();
 
-void NiBSplineFloatInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiBSplineFloatInterpolator_CopyMembers(NiBSplineFloatInterpolator* apThis, Arg1* apArg1)
 {
 	NiBSplineInterpolator_CopyMembers();
 	apArg1->u30 = apThis->u30;
-	unsigned int u342 = apThis->u34;
+	unsigned int u342 = apThis->m_kFloatCPHandle;
 	apArg1->u34 = u342;
 }
 }   // namespace ns_NiBSplineFloatInterpolator_CopyMembers
@@ -43,7 +43,7 @@ void NiBSplineFloatInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x141c38680
 namespace ns_NiBSplineFloatInterpolator_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -53,52 +53,52 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiBSplineFloatInterpolator@@); the two fields this function streams
-struct NiBSplineFloatInterpolatorView {
+struct NiBSplineFloatInterpolator {
     void* vtable;
     void* unk08;
     void* unk10;
     void* unk18;
-    void* unk20;
-    void* unk28;
-    uint32_t value30;  // 30
-    uint32_t value34;  // 34
+    void* m_spData;
+    void* m_spBasisData;
+    uint32_t m_fFloatValue;  // 30
+    uint32_t m_kFloatCPHandle;  // 34
 };
 
-void NiBSplineInterpolator_LoadBinary(NiBSplineFloatInterpolatorView* object, PairStream& stream);  // the base class's LoadBinary
+void NiBSplineInterpolator_LoadBinary(NiBSplineFloatInterpolator* object, NiStream& stream);  // the base class's LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by NiBSplineFloatInterpolator) and RTTI. Streams the base part, then
 // the fields at +0x30 and +0x34.
-void LoadBinary(NiBSplineFloatInterpolatorView* object, PairStream& stream)
+void LoadBinary(NiBSplineFloatInterpolator* object, NiStream& stream)
 {
     NiBSplineInterpolator_LoadBinary(object, stream);
-    PairLoadBinary(stream, object->value30);
-    PairLoadBinary(stream, object->value34);
+    PairLoadBinary(stream, object->m_fFloatValue);
+    PairLoadBinary(stream, object->m_kFloatCPHandle);
 }
 }   // namespace ns_NiBSplineFloatInterpolator_LoadBinary
 
@@ -123,7 +123,7 @@ bool NiBSplineFloatInterpolator_RegisterStreamables()
 // @f4 0x141c38720
 namespace ns_NiBSplineFloatInterpolator_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -133,52 +133,52 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiBSplineFloatInterpolator@@); the two fields this function streams
-struct NiBSplineFloatInterpolatorView {
+struct NiBSplineFloatInterpolator {
     void* vtable;
     void* unk08;
     void* unk10;
     void* unk18;
-    void* unk20;
-    void* unk28;
-    uint32_t value30;  // 30
-    uint32_t value34;  // 34
+    void* m_spData;
+    void* m_spBasisData;
+    uint32_t m_fFloatValue;  // 30
+    uint32_t m_kFloatCPHandle;  // 34
 };
 
-void NiBSplineInterpolator_SaveBinary(NiBSplineFloatInterpolatorView* object, PairStream& stream);  // the base class's SaveBinary
+void NiBSplineInterpolator_SaveBinary(NiBSplineFloatInterpolator* object, NiStream& stream);  // the base class's SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiBSplineFloatInterpolator) and RTTI. Streams the base part, then
 // the fields at +0x30 and +0x34.
-void SaveBinary(NiBSplineFloatInterpolatorView* object, PairStream& stream)
+void SaveBinary(NiBSplineFloatInterpolator* object, NiStream& stream)
 {
     NiBSplineInterpolator_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->value30);
-    PairSaveBinary(stream, object->value34);
+    PairSaveBinary(stream, object->m_fFloatValue);
+    PairSaveBinary(stream, object->m_kFloatCPHandle);
 }
 }   // namespace ns_NiBSplineFloatInterpolator_SaveBinary
 
@@ -278,49 +278,49 @@ NiObject* NiBSplineFloatInterpolator::CreateObject()
 
 // @f4 0x141c388a0
 namespace ns_NiBSplineFloatInterpolator_ctor_NiBSplineData {
-struct Object;
+struct NiBSplineFloatInterpolator;
 
-struct Object
+struct NiBSplineFloatInterpolator
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned int u30;
-	unsigned int u34;
+	unsigned int m_fFloatValue;
+	unsigned int m_kFloatCPHandle;
 };
 
 extern void* NiBSplineFloatInterpolator_vftable[];
-void NiBSplineInterpolator_ctor(Object*, unsigned __int64, unsigned __int64);
+void NiBSplineInterpolator_ctor(NiBSplineFloatInterpolator*, unsigned __int64, unsigned __int64);
 
-Object* NiBSplineFloatInterpolator_ctor_NiBSplineData(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3)
+NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_NiBSplineData(NiBSplineFloatInterpolator* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3)
 {
 	NiBSplineInterpolator_ctor(apThis, auiArg1, auiArg3);
-	apThis->u30 = 0;
+	apThis->m_fFloatValue = 0;
 	apThis->pVtable = NiBSplineFloatInterpolator_vftable;
-	apThis->u34 = (unsigned int)auiArg2;
+	apThis->m_kFloatCPHandle = (unsigned int)auiArg2;
 	return apThis;
 }
 }   // namespace ns_NiBSplineFloatInterpolator_ctor_NiBSplineData
 
 // @f4 0x141c388e0
 namespace ns_NiBSplineFloatInterpolator_ctor_float {
-struct Object;
+struct NiBSplineFloatInterpolator;
 
-struct Object
+struct NiBSplineFloatInterpolator
 {
 	void** pVtable;
 	char pad08[0x28];
-	float f30;
-	unsigned int u34;
+	float m_fFloatValue;
+	unsigned int m_kFloatCPHandle;
 };
 
 extern void* NiBSplineFloatInterpolator_vftable[];
-void NiBSplineInterpolator_ctor(Object*, unsigned int, unsigned int);
+void NiBSplineInterpolator_ctor(NiBSplineFloatInterpolator*, unsigned int, unsigned int);
 
-Object* NiBSplineFloatInterpolator_ctor_float(Object* apThis, float afArg1)
+NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_float(NiBSplineFloatInterpolator* apThis, float afArg1)
 {
 	NiBSplineInterpolator_ctor(apThis, 0, 0);
-	apThis->u34 = 0xffff;
-	apThis->f30 = afArg1;
+	apThis->m_kFloatCPHandle = 0xffff;
+	apThis->m_fFloatValue = afArg1;
 	apThis->pVtable = NiBSplineFloatInterpolator_vftable;
 	return apThis;
 }
@@ -403,7 +403,7 @@ uint32_t NiBSplineFloatInterpolator_GetDegree(void* self, uint16_t channel)
 
 // @f4 0x141c38a70
 namespace ns_NiBSplineFloatInterpolator_GetChannelPosed {
-struct Object
+struct NiBSplineFloatInterpolator
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -469,7 +469,7 @@ struct Object
     virtual int unknown1e8(uint32_t value);
 };
 
-bool NiBSplineFloatInterpolator_GetChannelPosed(Object* object, uint16_t index)
+bool NiBSplineFloatInterpolator_GetChannelPosed(NiBSplineFloatInterpolator* object, uint16_t index)
 {
     uint16_t expectedIndex = 0;
     if (expectedIndex == index)

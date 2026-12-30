@@ -707,10 +707,10 @@ void TESQuest::CalcKeepInstance()
 
 // @f4 0x1405d6dc0
 namespace ns_TESQuest_GetStageIndexForStageItem {
-struct ItemForm
+struct TESQuestStageItem
 {
     uint8_t unk00[0x15];
-    uint8_t kind;  // 15
+    uint8_t ucIndex;  // 15
 };
 
 struct ItemEntry
@@ -718,7 +718,7 @@ struct ItemEntry
     uint8_t unk00[0x18];
     uint16_t id;  // 18
 
-    ItemForm* TESQuestStage_GetStageItem(uint8_t kind);
+    TESQuestStageItem* TESQuestStage_GetStageItem(uint8_t kind);
 };
 
 struct ItemEntryArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -742,22 +742,22 @@ struct ItemEntryArray : BSTArrayHeapAllocator, BSTArrayBase
     iterator end() { return iterator(size == 0 ? 0 : static_cast<ItemEntry**>(data) + size); }
 };
 
-struct ItemOwner
+struct TESQuest
 {
     uint8_t unk00[0x100];
     ItemEntryArray entries;  // 100
 
-    uint16_t TESQuest_GetStageIndexForStageItem(ItemForm* form);
+    uint16_t TESQuest_GetStageIndexForStageItem(TESQuestStageItem* form);
 };
 
 // Returns the id of the first entry that resolves to the form, or 0.
-uint16_t ItemOwner::TESQuest_GetStageIndexForStageItem(ItemForm* form)
+uint16_t TESQuest::TESQuest_GetStageIndexForStageItem(TESQuestStageItem* form)
 {
     bool found = false;
     uint16_t result = 0;
     for (ItemEntryArray::iterator it = entries.begin(); it != entries.end() && !found; ++it)
     {
-        if (*it && form == (*it)->TESQuestStage_GetStageItem(form->kind))
+        if (*it && form == (*it)->TESQuestStage_GetStageItem(form->ucIndex))
         {
             found = true;
             result = (*it)->id;
@@ -2387,7 +2387,7 @@ public:
 
 void BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(GlobalLock* lock);
 
-class RegisteredObject {
+class BGSRefAlias {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -2397,9 +2397,9 @@ public:
 
 extern void* BGSRefAlias_CollType;
 
-struct ObjectRegistry {
-    void TESQuest_ClearRefAlias(RegisteredObject* object);
-    uint32_t TESQuest_GetAliasIndex_BGSBaseAlias(RegisteredObject* object);
+struct TESQuest {
+    void TESQuest_ClearRefAlias(BGSRefAlias* object);
+    uint32_t TESQuest_GetAliasIndex_BGSBaseAlias(BGSRefAlias* object);
     void TESQuest_ClearAliasAtIndex(uint32_t index);
 
     uint8_t unk000[0xd0];
@@ -2407,7 +2407,7 @@ struct ObjectRegistry {
 };
 
 // Unregisters the object unless it belongs to the global owner.
-void ObjectRegistry::TESQuest_ClearRefAlias(RegisteredObject* object) {
+void TESQuest::TESQuest_ClearRefAlias(BGSRefAlias* object) {
     if (!object) {
         return;
     }
@@ -2661,7 +2661,7 @@ struct Package;
 void TESObjectREFR_GetHandle(Package* package, uint32_t* id);
 void BGSBaseAlias_UpdateLinkedAliases(Actor* actor);
 
-struct PackageRegistry {
+struct TESQuest {
     void TESQuest_AddRefToCollectionAlias(Actor* actor, Package* package);
     int32_t TESQuest_GetAliasIndex_BGSBaseAlias(Actor* actor);
     bool TESQuest_AddUniqueAliasedRefAt(int32_t index, const uint32_t* id);
@@ -2672,7 +2672,7 @@ struct PackageRegistry {
 };
 
 // Re-registers the actor's package when its slot accepts the package ID.
-void PackageRegistry::TESQuest_AddRefToCollectionAlias(Actor* actor, Package* package) {
+void TESQuest::TESQuest_AddRefToCollectionAlias(Actor* actor, Package* package) {
     GlobalLock global;
     {
         BSAutoWriteLock locker(&lock);
@@ -7775,9 +7775,9 @@ struct ItemArray {
     BSTArrayBase base;
 };
 
-struct LockedContainer {
+struct TESObjectCELL {
     char field_00[0x70];
-    ItemArray items;
+    ItemArray ReferencesA;
     char field_88[0x38];
     BSSpinLock lock;
 };
@@ -7798,12 +7798,12 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(LockedContainer* container, void* context)
+int TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(TESObjectCELL* container, void* context)
 {
     SpinLockGuard guard(&container->lock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->items.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->items.allocator.data)[index];
+    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
         result = CheckRefAgainstConditionsFunc_operator_call_TESQuest(context, item);
     }
     return result;

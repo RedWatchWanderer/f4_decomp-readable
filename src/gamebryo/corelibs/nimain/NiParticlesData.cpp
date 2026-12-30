@@ -365,46 +365,46 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-struct Cls {
+struct NiParticlesData {
     void* vtable;
     uint8_t unk08[0x28];
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
+    void* m_pkRotations;
+    void* pPositions;
+    void* pColors;
+    void* m_pfRadii;
+    void* m_pfSizes;
+    void* m_pfRotationAngles;
+    void* m_pkRotationAxes;
+    void* m_pkSubTextureOffsets;
+    void* m_pucTextureIndices;
 };
 
-extern "C" void NiParticlesData_dtor(Cls* self)
+extern "C" void NiParticlesData_dtor(NiParticlesData* self)
 {
     self->vtable = &NiParticlesData_vftable;
-    NiFree_NiMemoryDefines(self->unk38);
-    NiFree_NiMemoryDefines(self->unk40);
-    NiFree_NiMemoryDefines(self->unk48);
-    NiFree_NiMemoryDefines(self->unk50);
-    NiFree_NiMemoryDefines(self->unk58);
+    NiFree_NiMemoryDefines(self->pPositions);
+    NiFree_NiMemoryDefines(self->pColors);
+    NiFree_NiMemoryDefines(self->m_pfRadii);
+    NiFree_NiMemoryDefines(self->m_pfSizes);
+    NiFree_NiMemoryDefines(self->m_pfRotationAngles);
 
-    void* p30 = self->unk30;
+    void* p30 = self->m_pkRotations;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p30, false);
 
-    void* p60 = self->unk60;
+    void* p60 = self->m_pkRotationAxes;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p60, false);
 
-    if (self->unk70 != nullptr) {
-        NiFree_NiMemoryDefines(self->unk70);
+    if (self->m_pucTextureIndices != nullptr) {
+        NiFree_NiMemoryDefines(self->m_pucTextureIndices);
     }
-    if (self->unk68 != nullptr) {
-        NiFree_NiMemoryDefines(self->unk68);
+    if (self->m_pkSubTextureOffsets != nullptr) {
+        NiFree_NiMemoryDefines(self->m_pkSubTextureOffsets);
     }
 
     self->vtable = &NiRefObject_vftable;
@@ -418,7 +418,7 @@ extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
 extern "C" uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-struct Cls {
+struct SortData {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
@@ -432,7 +432,7 @@ struct FunctorHolder {
     void* allocator;
 };
 
-extern "C" Cls* NiParticlesData_SortData_ctor(Cls* self, uint32_t count, const uint32_t* src)
+extern "C" SortData* NiParticlesData_SortData_ctor(SortData* self, uint32_t count, const uint32_t* src)
 {
     self->unk00 = src[0];
     self->unk04 = src[1];
@@ -523,16 +523,16 @@ void NiParticlesData::SortData::Sort(unsigned int auiActive, const NiPoint3* apV
 namespace ns_NiParticlesData_ReplaceRadii {
 void NiFree_NiMemoryDefines(void* memory);  // NiFree
 
-struct Object {
+struct NiParticlesData {
     char unk00[0x48];
-    void* buffer;  // 48
+    void* m_pfRadii;  // 48
 };
 
 // src: reasoned; frees the old +0x48 buffer (NiFree) and takes the new one. Name unknown.
-void NiParticlesData_ReplaceRadii(Object* object, void* buffer)
+void NiParticlesData_ReplaceRadii(NiParticlesData* object, void* buffer)
 {
-    NiFree_NiMemoryDefines(object->buffer);
-    object->buffer = buffer;
+    NiFree_NiMemoryDefines(object->m_pfRadii);
+    object->m_pfRadii = buffer;
 }
 }   // namespace ns_NiParticlesData_ReplaceRadii
 
@@ -540,16 +540,16 @@ void NiParticlesData_ReplaceRadii(Object* object, void* buffer)
 namespace ns_NiParticlesData_ReplaceSizes {
 void NiFree_NiMemoryDefines(void* memory);  // NiFree
 
-struct Object {
+struct NiParticlesData {
     char unk00[0x50];
-    void* buffer;  // 50
+    void* m_pfSizes;  // 50
 };
 
 // src: reasoned; frees the old +0x50 buffer (NiFree) and takes the new one. Name unknown.
-void NiParticlesData_ReplaceSizes(Object* object, void* buffer)
+void NiParticlesData_ReplaceSizes(NiParticlesData* object, void* buffer)
 {
-    NiFree_NiMemoryDefines(object->buffer);
-    object->buffer = buffer;
+    NiFree_NiMemoryDefines(object->m_pfSizes);
+    object->m_pfSizes = buffer;
 }
 }   // namespace ns_NiParticlesData_ReplaceSizes
 
@@ -560,19 +560,19 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct NiParticlesData {
     uint8_t unk00[0x30];
-    void* ptr30;
+    void* m_pkRotations;
 };
 
-extern "C" void NiParticlesData_ReplaceRotations(Cls* self, void* value)
+extern "C" void NiParticlesData_ReplaceRotations(NiParticlesData* self, void* value)
 {
-    void* old = self->ptr30;
+    void* old = self->m_pkRotations;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
-    self->ptr30 = value;
+    self->m_pkRotations = value;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotations
 
@@ -580,42 +580,42 @@ extern "C" void NiParticlesData_ReplaceRotations(Cls* self, void* value)
 namespace ns_NiParticlesData_ReplaceRotationAngles {
 void NiFree_NiMemoryDefines(void* memory);  // NiFree
 
-struct Object {
+struct NiParticlesData {
     char unk00[0x58];
-    void* buffer;  // 58
+    void* m_pfRotationAngles;  // 58
 };
 
 // src: reasoned; frees the old +0x58 buffer (NiFree) and takes the new one. Name unknown.
-void NiParticlesData_ReplaceRotationAngles(Object* object, void* buffer)
+void NiParticlesData_ReplaceRotationAngles(NiParticlesData* object, void* buffer)
 {
-    NiFree_NiMemoryDefines(object->buffer);
-    object->buffer = buffer;
+    NiFree_NiMemoryDefines(object->m_pfRotationAngles);
+    object->m_pfRotationAngles = buffer;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotationAngles
 
 // @f4 0x141bd3680
 namespace ns_NiParticlesData_ReplaceRotationAxes {
-struct Object;
+struct NiParticlesData;
 
-struct Object
+struct NiParticlesData
 {
 	char pad00[0x60];
-	unsigned __int64 u60;
+	unsigned __int64 m_pkRotationAxes;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiParticlesData_ReplaceRotationAxes(Object* apThis, unsigned __int64 auiArg1)
+void NiParticlesData_ReplaceRotationAxes(NiParticlesData* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 u602 = apThis->u60;
+	unsigned __int64 u602 = apThis->m_pkRotationAxes;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u602, false);
-	apThis->u60 = auiArg1;
+	apThis->m_pkRotationAxes = auiArg1;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotationAxes
 
@@ -623,16 +623,16 @@ void NiParticlesData_ReplaceRotationAxes(Object* apThis, unsigned __int64 auiArg
 namespace ns_NiParticlesData_ReplaceTextureIndices {
 void NiFree_NiMemoryDefines(void* memory);  // NiFree
 
-struct Object {
+struct NiParticlesData {
     char unk00[0x70];
-    void* buffer;  // 70
+    void* m_pucTextureIndices;  // 70
 };
 
 // src: reasoned; frees the old +0x70 buffer (NiFree) and takes the new one. Name unknown.
-void NiParticlesData_ReplaceTextureIndices(Object* object, void* buffer)
+void NiParticlesData_ReplaceTextureIndices(NiParticlesData* object, void* buffer)
 {
-    NiFree_NiMemoryDefines(object->buffer);
-    object->buffer = buffer;
+    NiFree_NiMemoryDefines(object->m_pucTextureIndices);
+    object->m_pucTextureIndices = buffer;
 }
 }   // namespace ns_NiParticlesData_ReplaceTextureIndices
 
@@ -640,19 +640,19 @@ void NiParticlesData_ReplaceTextureIndices(Object* object, void* buffer)
 namespace ns_NiParticlesData_ReplaceSubTextureOffsets {
 void NiFree(void* pointer);
 
-struct Object
+struct NiParticlesData
 {
     uint8_t unknown000[0x68];
-    void* unknown068;
+    void* m_pkSubTextureOffsets;
     uint8_t unknown070[0x8];
-    uint32_t unknown078;
+    uint32_t m_uiSubTextureOffsetCount;
 };
 
-void NiParticlesData_ReplaceSubTextureOffsets(Object* object, void* replacement, uint32_t count)
+void NiParticlesData_ReplaceSubTextureOffsets(NiParticlesData* object, void* replacement, uint32_t count)
 {
-    NiFree(object->unknown068);
-    object->unknown068 = replacement;
-    object->unknown078 = count < 0x100 ? count : 0x100;
+    NiFree(object->m_pkSubTextureOffsets);
+    object->m_pkSubTextureOffsets = replacement;
+    object->m_uiSubTextureOffsetCount = count < 0x100 ? count : 0x100;
 }
 }   // namespace ns_NiParticlesData_ReplaceSubTextureOffsets
 
@@ -838,16 +838,16 @@ const NiRTTI* NiParticlesData::GetRTTI() const
 
 // @f4 0x141bd3a20
 namespace ns_NiParticlesData_SetActiveVertexCount {
-struct Object {
+struct NiParticlesData {
     char unk00[0x12];
-    unsigned short limit;    // 12
-    unsigned short current;  // 14
+    unsigned short m_usVertices;    // 12
+    unsigned short m_usActive;  // 14
 };
 
 // src: reasoned; sets the current value, capped at the limit. Name unknown.
-void NiParticlesData_SetActiveVertexCount(Object* object, unsigned short value)
+void NiParticlesData_SetActiveVertexCount(NiParticlesData* object, unsigned short value)
 {
-    object->current = value <= object->limit ? value : object->limit;
+    object->m_usActive = value <= object->m_usVertices ? value : object->m_usVertices;
 }
 }   // namespace ns_NiParticlesData_SetActiveVertexCount
 

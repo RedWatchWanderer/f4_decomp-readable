@@ -26,7 +26,7 @@ public:
     const char* data;
 };
 
-struct StringPair
+struct FileInfo
 {
     BSFixedString first;
     BSFixedString second;
@@ -34,16 +34,16 @@ struct StringPair
 
 struct StringPairArray
 {
-    void BSTArray_ConstructItems_DynamicIdleDataSingletonHelper(uint32_t start, uint32_t count, const StringPair& value);
+    void BSTArray_ConstructItems_DynamicIdleDataSingletonHelper(uint32_t start, uint32_t count, const FileInfo& value);
 
-    StringPair* entries;
+    FileInfo* entries;
 };
 
-void StringPairArray::BSTArray_ConstructItems_DynamicIdleDataSingletonHelper(uint32_t start, uint32_t count, const StringPair& value)
+void StringPairArray::BSTArray_ConstructItems_DynamicIdleDataSingletonHelper(uint32_t start, uint32_t count, const FileInfo& value)
 {
-    StringPair* slot = entries + start;
+    FileInfo* slot = entries + start;
     for (uint32_t i = 0; i < count; ++i)
-        new (&slot[i]) StringPair(value);
+        new (&slot[i]) FileInfo(value);
 }
 }   // namespace ns_BSTArray_ConstructItems_DynamicIdleDataSingletonHelper
 

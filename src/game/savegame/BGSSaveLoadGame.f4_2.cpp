@@ -279,11 +279,11 @@ public:
 };
 
 #pragma pack(push, 1)
-class BGSSaveFormHeader {
+class BGSSaveLoadFormHeader {
 public:
     uint8_t cRefID[3];
     BGSChangeFlags ChangeFlags;
-    uint8_t cFormIDType;
+    uint8_t FormInfo;
     uint8_t cVersion;
 };
 #pragma pack(pop)
@@ -295,7 +295,7 @@ public:
     void Save(BGSSaveLoadFile* apFile, bool abCompress);
     void SetHeader(uint32_t auiFormID, BGSChangeFlags aFlags, ENUM_FORM_ID aeFormType, uint8_t acVersion);
 
-    BGSSaveFormHeader Header;
+    BGSSaveLoadFormHeader Header;
     char pad023[5];
     TESForm* pForm;
     char pad030[8];

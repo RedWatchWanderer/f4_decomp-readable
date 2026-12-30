@@ -9,7 +9,7 @@
 
 // @f4 0x141c1d250
 namespace ns_NiFloatData_LoadBinary {
-class StreamReader_141c1d250 {
+class NiBinaryStream {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -18,16 +18,16 @@ public:
     virtual void Unk_04();
     virtual uint64_t Read(void* buffer, uint32_t size);
 
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-class Stream_141c1d250 {
+class NiStream {
 public:
     uint64_t unk000[115];
-    StreamReader_141c1d250* reader;
+    NiBinaryStream* m_pkIstr;
 };
 
-typedef void* (*MakeFunc_141c1d250)(Stream_141c1d250*, uint32_t);
+typedef void* (*MakeFunc_141c1d250)(NiStream*, uint32_t);
 typedef void (*FillFunc_141c1d250)(void*, uint32_t, uint8_t);
 
 // Per value type: element size, construct and fill functions.
@@ -35,24 +35,24 @@ extern uint8_t NiAnimationKey_ms_keysizes[];
 extern MakeFunc_141c1d250 NiAnimationKey_ms_loaders[];
 extern FillFunc_141c1d250 NiAnimationKey_ms_fillderived[];
 
-void NiObject_LoadBinary(void* self, Stream_141c1d250* stream);
+void NiObject_LoadBinary(void* self, NiStream* stream);
 
-struct Value_141c1d250 {
+struct NiFloatData {
     uint64_t unk00, unk08, unk10, unk18;
     uint32_t unk20;
     uint8_t unk24;
 };
 
 // Takes over the data block.
-void NiFloatData_ReplaceAnim(Value_141c1d250* value, void* data, int count, int type);
+void NiFloatData_ReplaceAnim(NiFloatData* value, void* data, int count, int type);
 
-static inline void ReadBytes_141c1d250(Stream_141c1d250* stream, void* buffer, uint32_t size)
+static inline void ReadBytes_141c1d250(NiStream* stream, void* buffer, uint32_t size)
 {
-    StreamReader_141c1d250* r = stream->reader;
-    r->unk08 += r->Read(buffer, size);
+    NiBinaryStream* r = stream->m_pkIstr;
+    r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
 }
 
-void NiFloatData_LoadBinary(Value_141c1d250* self, Stream_141c1d250* stream)
+void NiFloatData_LoadBinary(NiFloatData* self, NiStream* stream)
 {
     int type;
     uint32_t count;
@@ -248,30 +248,30 @@ namespace ns_NiFloatData_SetAnim {
 // field24 is looked up from a byte table at NiAnimationKey_ms_keysizes using r9d as index.
 // src: reasoned from the conditional field stores (test/je pattern) and the table lookup.
 
-struct LumRecord {
+struct NiFloatData {
     uint8_t pad[0x10];
-    uint32_t field10;
+    uint32_t m_uiNumKeys;
     uint8_t pad2[4];
-    uint64_t field18;
-    uint32_t field20;
-    uint8_t field24;
+    uint64_t m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 extern uint8_t NiAnimationKey_ms_keysizes[];
 
-void NiFloatData_SetAnim(LumRecord* record, uint64_t value, uint32_t index, uint32_t count)
+void NiFloatData_SetAnim(NiFloatData* record, uint64_t value, uint32_t index, uint32_t count)
 {
     if (value != 0 && index != 0 && count != 0) {
         uint8_t lookup = NiAnimationKey_ms_keysizes[(int32_t)count];
-        record->field24 = lookup;
-        record->field10 = index;
-        record->field18 = value;
-        record->field20 = count;
+        record->m_ucKeySize = lookup;
+        record->m_uiNumKeys = index;
+        record->m_pkKeys = value;
+        record->m_eType = count;
     } else {
-        record->field10 = 0;
-        record->field18 = 0;
-        record->field20 = 0;
-        record->field24 = 0;
+        record->m_uiNumKeys = 0;
+        record->m_pkKeys = 0;
+        record->m_eType = 0;
+        record->m_ucKeySize = 0;
     }
 }
 }   // namespace ns_NiFloatData_SetAnim
@@ -307,7 +307,7 @@ void NiFloatData_GuaranteeKeysAtStartAndEnd(ReleaseQueue* queue, float first, fl
 // @f4 0x141c1d6e0
 namespace ns_NiFloatData_GetSequenceData {
 struct Object;
-struct Object2;
+struct NiFloatData;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -319,13 +319,13 @@ struct Object
     int m8;
 };
 
-struct Object2
+struct NiFloatData
 {
     uint8_t pad0[0x10];
-    int m10;
+    int m_uiNumKeys;
     uint8_t pad14[0x4];
-    void* m18;
-    int m20;
+    void* m_pkKeys;
+    int m_eType;
 };
 
 struct Object3
@@ -351,7 +351,7 @@ void* NiObject_CreateDeepCopy(void*, void*, float, void*);
 void* NiFloatData_ReplaceAnim(void*, void*, int, int);
 void* NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 
-void NiFloatData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Object3* apArg4)
+void NiFloatData_GetSequenceData(NiFloatData* apArg1, float apArg2, float apArg3, Object3* apArg4)
 {
     Object* tmp;
     int tmp2;
@@ -363,15 +363,15 @@ void NiFloatData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Ob
     {
         _InterlockedIncrement((long*)&tmp->m8);
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->m_uiNumKeys != 0)
     {
-        int value2 = apArg1->m10;
-        void* value3 = apArg1->m18;
-        int value4 = apArg1->m20;
+        int value2 = apArg1->m_uiNumKeys;
+        void* value3 = apArg1->m_pkKeys;
+        int value4 = apArg1->m_eType;
         tmp3 = 0;
         tmp2 = 0;
         NiAnimationKey_CopySequence(0, value4, value3, value2, apArg2, apArg3, &tmp3, &tmp2);
-        NiFloatData_ReplaceAnim(value8, tmp3, tmp2, apArg1->m20);
+        NiFloatData_ReplaceAnim(value8, tmp3, tmp2, apArg1->m_eType);
     }
     if ((void*)apArg4->m0 != (void*)value8)
     {
@@ -422,7 +422,7 @@ void CreateNS_NiFloatData_Create(void)
 
 // @f4 0x141c1d820
 namespace ns_NiBinaryStreamLoadEnum_NiAnimationKey_KeyType {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -431,12 +431,12 @@ struct Stream
 	virtual void F4();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiAnimationKey_KeyType(Stream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiAnimationKey_KeyType(NiBinaryStream* apThis, void* apValue)
 {
-	apThis->iPos += apThis->Read(apValue, 4);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiAnimationKey_KeyType
 
@@ -478,15 +478,15 @@ void NiStreamLoadEnum_NiAnimationKey_KeyType(char* apThis, void* apValue)
 
 // @f4 0x141c1d890
 namespace ns_NiStreamSaveEnum_NiAnimationKey_KeyType {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiAnimationKey_KeyType(Object* object, void* context)
+void NiStreamSaveEnum_NiAnimationKey_KeyType(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }

@@ -2527,10 +2527,10 @@ struct BSFixedStringCS {
   const char *QString() const;
   ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
 };
-struct BSFixedStringKey {
-  const char *data;
+struct BSFixedString {
+  const char *pData;
 };
-extern BSFixedStringKey PipboyInventoryData_FavoriteKeySC, PipboyInventoryData_TextKeySC, PipboyInventoryData_CountKeySC,
+extern BSFixedString PipboyInventoryData_FavoriteKeySC, PipboyInventoryData_TextKeySC, PipboyInventoryData_CountKeySC,
     PipboyInventoryData_FavoriteIconTypeKeySC, PipboyInventoryData_ValueTypeKeySC, PipboyInventoryData_ValueKeySC, PipboyInventoryData_DamageTypeKeySC, PipboyInventoryData_FilterFlagKeySC,
     PipboyInventoryData_ItemCardInfoKeySC;
 extern BSFixedStringCS PipboyInventoryMenu_ScaleformTextKeySC, PipboyInventoryMenu_ScaleformCountKeySC, PipboyInventoryMenu_ScaleformFavIconTypeKeySC,
@@ -2615,7 +2615,7 @@ struct PipboyString : PipboyValue {
 };
 struct MemberMapStorage {
   struct Entry {
-    BSFixedStringKey key;
+    BSFixedString key;
     PipboyValue *value;
     Entry *next;
   };
@@ -2624,16 +2624,16 @@ struct MemberMapStorage {
   Entry *sentinel;
   void *allocator;
   Entry *entries;
-  Entry *Find(const BSFixedStringKey &key) const {
+  Entry *Find(const BSFixedString &key) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_uint64(hash, (unsigned __int64)key.data, 0);
+    BSCRC32_GenerateCRC_uint64(hash, (unsigned __int64)key.pData, 0);
     Entry *match = 0;
     Entry *e = 0;
     if (entries) {
       e = entries + ((capacity - 1) & hash);
       if (e && e->next) {
         do {
-          if (e->key.data == key.data) {
+          if (e->key.pData == key.pData) {
             match = e;
             break;
           }
@@ -2643,7 +2643,7 @@ struct MemberMapStorage {
     }
     return match;
   }
-  bool GetAt(const BSFixedStringKey &key, PipboyValue *&output) const {
+  bool GetAt(const BSFixedString &key, PipboyValue *&output) const {
     Entry *e = Find(key);
     bool hit = e != 0;
     if (hit)
@@ -2653,7 +2653,7 @@ struct MemberMapStorage {
 };
 struct PipboyObject : PipboyValue {
   MemberMapStorage MemberMap;
-  template <class T> T *Get(const BSFixedStringKey &key) const {
+  template <class T> T *Get(const BSFixedString &key) const {
     PipboyValue *value = 0;
     MemberMap.GetAt(key, value);
     return static_cast<T *>(value);
@@ -2670,10 +2670,10 @@ void *LocalScatterTableFindValue(LocalOwner *owner,
 void *ScatterTableFindValue(Owner *owner,
                                       const unsigned __int64 &key);
 unsigned ReadValue28(const ObjectWithValue28 *object);
-void PipboySubMenu_UpdateCSStringDataEntry(const PipboyObject *source, const BSFixedStringKey &key,
+void PipboySubMenu_UpdateCSStringDataEntry(const PipboyObject *source, const BSFixedString &key,
                    const BSFixedStringCS &scaleformKey, Value &target);
-void PipboyInventoryMenu_UpdateConditionalDataEntry(const PipboyObject *source, const BSFixedStringKey &typeKey,
-                   const BSFixedStringKey &key,
+void PipboyInventoryMenu_UpdateConditionalDataEntry(const PipboyObject *source, const BSFixedString &typeKey,
+                   const BSFixedString &key,
                    const BSFixedStringCS &scaleformKey, Value &target);
 
 struct FavoritesMenu {
@@ -2737,29 +2737,29 @@ int lambda_eaef85d283fa556c9c45e047921135dd::operator()(
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_91747953 {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_91747953(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -2767,8 +2767,8 @@ void TESContainer_ForEachContainerObject_lambda_11cf885d(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -2778,11 +2778,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_91747953(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_91747953(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_91747953(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_91747953(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {

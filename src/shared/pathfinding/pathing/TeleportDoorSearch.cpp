@@ -25,51 +25,51 @@
 
 // @f4 0x14077c8a0
 namespace ns_TeleportDoorSearch_ctor {
-struct Member170
+struct BSPathingLocation
 {
 	char data[0x8];
 };
 
-struct Object
+struct TeleportDoorSearch
 {
 	void** pVtable;
 	char pad08[0x168];
-	Member170 k170;
+	BSPathingLocation StartLocation;
 };
-void AStarSearch_ParentSpaceNode_TeleportLink_1_ctor(Object* apThis);
+void AStarSearch_ParentSpaceNode_TeleportLink_1_ctor(TeleportDoorSearch* apThis);
 extern void* TeleportDoorSearch_vftable[];
 void BSPathingLocation_ctor(void* apThis);
 
-Object* TeleportDoorSearch_ctor(Object* apThis)
+TeleportDoorSearch* TeleportDoorSearch_ctor(TeleportDoorSearch* apThis)
 {
 	AStarSearch_ParentSpaceNode_TeleportLink_1_ctor(apThis);
 	apThis->pVtable = TeleportDoorSearch_vftable;
-	BSPathingLocation_ctor(&apThis->k170);
+	BSPathingLocation_ctor(&apThis->StartLocation);
 	return apThis;
 }
 }   // namespace ns_TeleportDoorSearch_ctor
 
 // @f4 0x14077c8e0
 namespace ns_TeleportDoorSearch_dtor {
-struct Member170
+struct BSPathingLocation
 {
 	char data[0x8];
 };
 
-struct Object
+struct TeleportDoorSearch
 {
 	void** pVtable;
 	char pad08[0x168];
-	Member170 k170;
+	BSPathingLocation StartLocation;
 };
 extern void* TeleportDoorSearch_vftable[];
 void BSPathingLocation_dtor(void* apThis);
-void AStarSearch_ParentSpaceNode_TeleportLink_1_dtor(Object* apThis);
+void AStarSearch_ParentSpaceNode_TeleportLink_1_dtor(TeleportDoorSearch* apThis);
 
-void TeleportDoorSearch_dtor(Object* apThis)
+void TeleportDoorSearch_dtor(TeleportDoorSearch* apThis)
 {
 	apThis->pVtable = TeleportDoorSearch_vftable;
-	BSPathingLocation_dtor(&apThis->k170);
+	BSPathingLocation_dtor(&apThis->StartLocation);
 	AStarSearch_ParentSpaceNode_TeleportLink_1_dtor(apThis);
 }
 }   // namespace ns_TeleportDoorSearch_dtor
@@ -353,28 +353,28 @@ namespace ns_BSTObjectArena_Allocate_AStarNode_ParentSpaceNode_TeleportLink_Tele
 struct NodeBlockPool;
 void* BSTObjectArena_Reserve_ParentSpaceNode(NodeBlockPool* pool);
 
-struct NodeKey
+struct ParentSpaceNode
 {
     void* first;
-    void* second;
-    void* third;
+    void* pWorldSpace;
+    void* pInteriorCell;
 };
 
-struct NodeLinks
+struct TeleportLink
 {
-    NodeLinks() {}
-    void* parent;
+    TeleportLink() {}
+    void* pDoor;
     void* sibling;
     void* child;
 };
 
 struct PooledListNode
 {
-    PooledListNode(const NodeKey& k) : next(0), key(k), cost(0), estimate(0), owner(0), data(0) {}
+    PooledListNode(const ParentSpaceNode& k) : next(0), key(k), cost(0), estimate(0), owner(0), data(0) {}
 
     PooledListNode* next;   // 00
-    NodeKey key;            // 08
-    NodeLinks links;        // 20
+    ParentSpaceNode key;            // 08
+    TeleportLink links;        // 20
     void* cost;             // 38
     void* estimate;         // 40
     void* owner;            // 48
@@ -383,7 +383,7 @@ struct PooledListNode
 
 
 // src: reasoned name; takes a node from the block pool and constructs it in place around the key.
-PooledListNode* AllocatePooledListNode(NodeBlockPool* pool, const NodeKey& key)
+PooledListNode* AllocatePooledListNode(NodeBlockPool* pool, const ParentSpaceNode& key)
 {
     return new (BSTObjectArena_Reserve_ParentSpaceNode(pool)) PooledListNode(key);
 }

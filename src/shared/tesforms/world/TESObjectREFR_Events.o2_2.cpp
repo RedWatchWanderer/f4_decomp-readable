@@ -847,7 +847,7 @@ struct GuardedArrayStorage
     }
 };
 
-union ArrayLock
+union BSSpinLock
 {
     struct
     {
@@ -858,7 +858,7 @@ union ArrayLock
 
     uint64_t Read() const volatile { return combined; }
 
-    ArrayLock()
+    BSSpinLock()
     {
         parts.owner = 0;
         parts.depth = 0;
@@ -868,7 +868,7 @@ union ArrayLock
 
 struct GuardedArrays
 {
-    ArrayLock lock;
+    BSSpinLock lock;
     GuardedArrayStorage pending;
     GuardedArrayStorage active;
     GuardedArrayStorage completed;
@@ -1076,7 +1076,7 @@ LockedLists::LockedLists() : flag(false)
 
 // @f4 0x1404479d0
 namespace ns_BSTEventSource_TESSceneEvent_ctor {
-struct DispatchLock
+struct BSSpinLock
 {
     union
     {
@@ -1110,7 +1110,7 @@ struct ListenerArray
 
 struct EventSource
 {
-    DispatchLock lock;
+    BSSpinLock lock;
     ListenerArray listeners;
     ListenerArray pendingAdds;
     ListenerArray pendingRemoves;
@@ -2029,27 +2029,27 @@ public:
     volatile long ref;
 };
 
-struct Target {
+struct TESObjectREFR {
     char pad[0x20];
     Sub sub;
 };
 
-struct Holder {
-    float x;
-    float y;
-    Target* p;
+struct TESSleepStartEvent {
+    float fStartTime;
+    float fDesiredEndTime;
+    TESObjectREFR* hBed;
 };
 
-Holder* TESSleepStartEvent_ctor(Holder* self, float x, float y, Target** src)
+TESSleepStartEvent* TESSleepStartEvent_ctor(TESSleepStartEvent* self, float x, float y, TESObjectREFR** src)
 {
-    Target* first = *src;
-    self->x = x;
-    self->y = y;
-    self->p = first;
-    Target* q = *src;
+    TESObjectREFR* first = *src;
+    self->fStartTime = x;
+    self->fDesiredEndTime = y;
+    self->hBed = first;
+    TESObjectREFR* q = *src;
     if (q) _InterlockedIncrement(&q->sub.ref);
-    self->p = q;
-    Target* r = *src;
+    self->hBed = q;
+    TESObjectREFR* r = *src;
     if (r) {
         Sub* s = &r->sub;
         if (((_InterlockedExchangeAdd(&s->ref, -1) - 1) & 0x3ff) == 0) s->FUN_Destroy();
@@ -2069,7 +2069,7 @@ public:
     long refCount;
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint8_t unknown000[0x20];
     RefCounted refCounted;
@@ -2077,24 +2077,24 @@ struct Object
 
 struct Source
 {
-    Object* object;
+    TESObjectREFR* object;
 };
 
-struct Result
+struct TESSleepStopEvent
 {
-    bool flag;
+    bool bInterrupted;
     uint8_t unknown001[0x7];
-    Object* object;
+    TESObjectREFR* hBed;
 };
 
-Result& TESSleepStopEvent_ctor(Result* result, bool flag, Source* source)
+TESSleepStopEvent& TESSleepStopEvent_ctor(TESSleepStopEvent* result, bool flag, Source* source)
 {
-    result->flag = flag;
-    result->object = source->object;
-    Object* object = source->object;
+    result->bInterrupted = flag;
+    result->hBed = source->object;
+    TESObjectREFR* object = source->object;
     if (object != NULL)
         _InterlockedIncrement(&object->refCounted.refCount);
-    result->object = object;
+    result->hBed = object;
     if (source->object != NULL)
     {
         RefCounted* counted = &source->object->refCounted;
@@ -8864,14 +8864,14 @@ public:
 };
 
 // Script object; its reference count part is at 0x20.
-struct ScriptObject
+struct TESObjectREFR
 {
     uint8_t pad00[0x20];
     ScriptRefCount refCount;  // 0x20
 };
 
 // Drops one reference; destroys the object when no references remain.
-inline void ReleaseObject(ScriptObject* object)
+inline void ReleaseObject(TESObjectREFR* object)
 {
     if (object)
     {
@@ -8882,22 +8882,22 @@ inline void ReleaseObject(ScriptObject* object)
 }
 
 // A script binding: object, name and a second object.
-struct ScriptBinding
+struct HolotapeChatterEvent
 {
-    ScriptObject* object;       // 0x00
+    TESObjectREFR* spRef;       // 0x00
     FixedString name;           // 0x08
     uint64_t unk10;
-    ScriptObject* boundObject;  // 0x18
+    TESObjectREFR* spTapeRef;  // 0x18
 
     void HolotapeChatterEvent_dtor();
 };
 
 // Destructor body: releases the bound object, the name and the object.
-void ScriptBinding::HolotapeChatterEvent_dtor()
+void HolotapeChatterEvent::HolotapeChatterEvent_dtor()
 {
-    ReleaseObject(boundObject);
+    ReleaseObject(spTapeRef);
     BSFixedString_dtor(&name);
-    ReleaseObject(object);
+    ReleaseObject(spRef);
 }
 }   // namespace ns_HolotapeChatterEvent_dtor
 
@@ -8908,18 +8908,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct HolotapePlayEvent {
+    TESObjectREFR* spHolotapeOriginalRef;
+    TESObjectREFR* spTerminal;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -8927,9 +8927,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void HolotapePlayEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void HolotapePlayEvent_dtor(HolotapePlayEvent* p) {
+    DecRef(p->spTerminal);
+    DecRef(p->spHolotapeOriginalRef);
 }
 }   // namespace ns_HolotapePlayEvent_dtor
 
@@ -8940,18 +8940,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct TESActivateEvent {
+    TESObjectREFR* hObjectActivated;
+    TESObjectREFR* hActionRef;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -8959,9 +8959,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void TESActivateEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void TESActivateEvent_dtor(TESActivateEvent* p) {
+    DecRef(p->hActionRef);
+    DecRef(p->hObjectActivated);
 }
 }   // namespace ns_TESActivateEvent_dtor
 
@@ -8975,30 +8975,30 @@ public:
     volatile long refCount;     // 0x08
 };
 
-struct Target
+struct TESObjectREFR
 {
     char pad00[0x20];
     Counted counted;  // 0x20
 };
 
-struct Pair
+struct TESActiveEffectApplyRemoveEvent
 {
-    Target* first;    // 0x00
-    Target* second;   // 0x08
+    TESObjectREFR* hCaster;    // 0x00
+    TESObjectREFR* hTarget;   // 0x08
 
     void TESActiveEffectApplyRemoveEvent_dtor();
 };
 
-void Pair::TESActiveEffectApplyRemoveEvent_dtor()
+void TESActiveEffectApplyRemoveEvent::TESActiveEffectApplyRemoveEvent_dtor()
 {
-    Target* s = second;
+    TESObjectREFR* s = hTarget;
     if (s)
     {
         Counted* c = &s->counted;
         if (((_InterlockedExchangeAdd(&c->refCount, -1) - 1) & 0x3ff) == 0)
             c->Destroy();
     }
-    Target* f = first;
+    TESObjectREFR* f = hCaster;
     if (f)
     {
         Counted* c = &f->counted;
@@ -9015,18 +9015,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct TESCombatEvent {
+    TESObjectREFR* hActor;
+    TESObjectREFR* hTargetActor;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -9034,9 +9034,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void TESCombatEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void TESCombatEvent_dtor(TESCombatEvent* p) {
+    DecRef(p->hTargetActor);
+    DecRef(p->hActor);
 }
 }   // namespace ns_TESCombatEvent_dtor
 
@@ -9047,18 +9047,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct TESCommandModeCompleteCommandEvent {
+    TESObjectREFR* hSubject;
+    TESObjectREFR* hTarget;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -9066,9 +9066,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void TESCommandModeCompleteCommandEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void TESCommandModeCompleteCommandEvent_dtor(TESCommandModeCompleteCommandEvent* p) {
+    DecRef(p->hTarget);
+    DecRef(p->hSubject);
 }
 }   // namespace ns_TESCommandModeCompleteCommandEvent_dtor
 
@@ -9079,18 +9079,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct TESCommandModeGiveCommandEvent {
+    TESObjectREFR* hSubject;
+    TESObjectREFR* hTarget;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -9098,37 +9098,37 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void TESCommandModeGiveCommandEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void TESCommandModeGiveCommandEvent_dtor(TESCommandModeGiveCommandEvent* p) {
+    DecRef(p->hTarget);
+    DecRef(p->hSubject);
 }
 }   // namespace ns_TESCommandModeGiveCommandEvent_dtor
 
 // @f4 0x14044e9d0
 namespace ns_TESDeathEvent_dtor {
 
-struct Reference
+struct TESObjectREFR
 {
     char pad000[0x20];
     HandleRefObject handleRef;   // 0x20
 };
 
-struct Holder
+struct TESDeathEvent
 {
-    Reference* first;    // 0x00
-    Reference* second;   // 0x08
+    TESObjectREFR* hActorDying;    // 0x00
+    TESObjectREFR* hActorKiller;   // 0x08
 };
 
-void TESDeathEvent_dtor(Holder* self)
+void TESDeathEvent_dtor(TESDeathEvent* self)
 {
-    Reference* b = self->second;
+    TESObjectREFR* b = self->hActorKiller;
     if (b)
     {
         HandleRefObject* ref = &b->handleRef;
         if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
-    Reference* a = self->first;
+    TESObjectREFR* a = self->hActorDying;
     if (a)
     {
         HandleRefObject* ref = &a->handleRef;
@@ -9157,7 +9157,7 @@ struct ReferenceCountedHandle
     }
 };
 
-struct ObjectReference
+struct TESObjectREFR
 {
     std::aligned_storage<0x20, 8>::type objectState;
     ReferenceCountedHandle handle;
@@ -9165,7 +9165,7 @@ struct ObjectReference
 
 struct ReferencePointer
 {
-    ObjectReference* object;
+    TESObjectREFR* object;
 
     void Release()
     {
@@ -9176,16 +9176,16 @@ struct ReferencePointer
     }
 };
 
-struct ReferencePair
+struct TESDeferredKillEvent
 {
-    ReferencePointer first;
-    ReferencePointer second;
+    ReferencePointer hActorDying;
+    ReferencePointer hActorKiller;
 };
 
-void TESDeferredKillEvent_dtor(ReferencePair* references)
+void TESDeferredKillEvent_dtor(TESDeferredKillEvent* references)
 {
-    references->second.Release();
-    references->first.Release();
+    references->hActorKiller.Release();
+    references->hActorDying.Release();
 }
 }   // namespace ns_TESDeferredKillEvent_dtor
 
@@ -9196,18 +9196,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct TESExitFurnitureEvent {
+    TESObjectREFR* spFurnitureExited;
+    TESObjectREFR* spActionRef;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -9215,9 +9215,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void TESExitFurnitureEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void TESExitFurnitureEvent_dtor(TESExitFurnitureEvent* p) {
+    DecRef(p->spActionRef);
+    DecRef(p->spFurnitureExited);
 }
 }   // namespace ns_TESExitFurnitureEvent_dtor
 
@@ -9228,18 +9228,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct TESFurnitureEvent {
+    TESObjectREFR* hActor;
+    TESObjectREFR* hTargetFurniture;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -9247,21 +9247,21 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void TESFurnitureEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void TESFurnitureEvent_dtor(TESFurnitureEvent* p) {
+    DecRef(p->hTargetFurniture);
+    DecRef(p->hActor);
 }
 }   // namespace ns_TESFurnitureEvent_dtor
 
 // @f4 0x14044eca0
 namespace ns_TESHitEvent_dtor {
-struct Object2
+struct BSFixedString
 {
-    void* data;
+    void* pData;
 };
 
 void HitData_dtor(void* self);
-void BSFixedString_dtor(Object2* name);
+void BSFixedString_dtor(BSFixedString* name);
 
 struct Block
 {
@@ -9270,21 +9270,21 @@ struct Block
     uint32_t refCount;
 };
 
-struct Holder
+struct TESObjectREFR
 {
     uint8_t unk00[0x20];
     Block block;
 };
 
-struct Object
+struct TESHitEvent
 {
     uint8_t unk00[0xe0];
-    Holder* holderE0;
-    Holder* holderE8;
-    Object2 nameF0;
+    TESObjectREFR* spTarget;
+    TESObjectREFR* spCause;
+    BSFixedString Material;
 };
 
-static inline void ReleaseHolder(Holder* holder)
+static inline void ReleaseHolder(TESObjectREFR* holder)
 {
     if (!holder)
         return;
@@ -9294,11 +9294,11 @@ static inline void ReleaseHolder(Holder* holder)
         block->unk08();
 }
 
-void TESHitEvent_dtor(Object* self)
+void TESHitEvent_dtor(TESHitEvent* self)
 {
-    BSFixedString_dtor(&self->nameF0);
-    ReleaseHolder(self->holderE8);
-    ReleaseHolder(self->holderE0);
+    BSFixedString_dtor(&self->Material);
+    ReleaseHolder(self->spCause);
+    ReleaseHolder(self->spTarget);
     HitData_dtor(self);
 }
 }   // namespace ns_TESHitEvent_dtor
@@ -9310,18 +9310,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct TESMagicEffectApplyEvent {
+    TESObjectREFR* hTarget;
+    TESObjectREFR* hCaster;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -9329,9 +9329,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void TESMagicEffectApplyEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void TESMagicEffectApplyEvent_dtor(TESMagicEffectApplyEvent* p) {
+    DecRef(p->hCaster);
+    DecRef(p->hTarget);
 }
 }   // namespace ns_TESMagicEffectApplyEvent_dtor
 
@@ -9342,18 +9342,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct TESMagicWardHitEvent {
+    TESObjectREFR* spTarget;
+    TESObjectREFR* spCaster;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -9361,9 +9361,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void TESMagicWardHitEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void TESMagicWardHitEvent_dtor(TESMagicWardHitEvent* p) {
+    DecRef(p->spCaster);
+    DecRef(p->spTarget);
 }
 }   // namespace ns_TESMagicWardHitEvent_dtor
 
@@ -9374,18 +9374,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct TESOpenCloseEvent {
+    TESObjectREFR* pRef;
+    TESObjectREFR* pActiveRef;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -9393,9 +9393,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void TESOpenCloseEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void TESOpenCloseEvent_dtor(TESOpenCloseEvent* p) {
+    DecRef(p->pActiveRef);
+    DecRef(p->pRef);
 }
 }   // namespace ns_TESOpenCloseEvent_dtor
 
@@ -9406,18 +9406,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct TESPerkEntryRunEvent {
+    TESObjectREFR* pTargetRef;
+    TESObjectREFR* pPerkOwner;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -9425,15 +9425,15 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void TESPerkEntryRunEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void TESPerkEntryRunEvent_dtor(TESPerkEntryRunEvent* p) {
+    DecRef(p->pPerkOwner);
+    DecRef(p->pTargetRef);
 }
 }   // namespace ns_TESPerkEntryRunEvent_dtor
 
 // @f4 0x14044f1c0
 namespace ns_TESTopicInfoEvent_dtor {
-struct CountedObject
+struct IEventCallback
 {
     virtual void unknown000(int flag);
     long refCount;
@@ -9446,27 +9446,27 @@ struct HandleRefObject
     long refCount;
 };
 
-struct HandleOwner
+struct TESObjectREFR
 {
     uint8_t unknown000[0x20];
     HandleRefObject unknown020;
 };
 
-struct FunctionObject
+struct TESTopicInfoEvent
 {
-    HandleOwner* unknown000;
-    CountedObject* unknown008;
+    TESObjectREFR* unknown000;
+    IEventCallback* unknown008;
 };
 
-void TESTopicInfoEvent_dtor(FunctionObject* object)
+void TESTopicInfoEvent_dtor(TESTopicInfoEvent* object)
 {
-    CountedObject* counted = object->unknown008;
+    IEventCallback* counted = object->unknown008;
     if (counted)
     {
         if (_InterlockedDecrement(&counted->refCount) == 0)
             counted->unknown000(1);
     }
-    HandleOwner* handleOwner = object->unknown000;
+    TESObjectREFR* handleOwner = object->unknown000;
     if (handleOwner)
     {
         HandleRefObject* handle = &handleOwner->unknown020;
@@ -9483,18 +9483,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct TESTrapHitEvent {
+    TESObjectREFR* hTrigger;
+    TESObjectREFR* hActionRef;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -9502,9 +9502,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void TESTrapHitEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void TESTrapHitEvent_dtor(TESTrapHitEvent* p) {
+    DecRef(p->hActionRef);
+    DecRef(p->hTrigger);
 }
 }   // namespace ns_TESTrapHitEvent_dtor
 
@@ -9519,19 +9519,19 @@ public:
     volatile long packedCount;
 };
 
-struct ObjectReference
+struct TESObjectREFR
 {
     void* formVtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint64_t formState;
     ReferenceCount handle;
 };
 
 struct ReferencePtr
 {
-    ObjectReference* object;
+    TESObjectREFR* object;
 
     void Release()
     {
@@ -9545,16 +9545,16 @@ struct ReferencePtr
     }
 };
 
-struct ReferencePair
+struct TESTriggerEnterEvent
 {
-    ReferencePtr first;
-    ReferencePtr second;
+    ReferencePtr hTrigger;
+    ReferencePtr hActionRef;
 };
 
-void TESTriggerEnterEvent_dtor(ReferencePair* pair)
+void TESTriggerEnterEvent_dtor(TESTriggerEnterEvent* pair)
 {
-    pair->second.Release();
-    pair->first.Release();
+    pair->hActionRef.Release();
+    pair->hTrigger.Release();
 }
 }   // namespace ns_TESTriggerEnterEvent_dtor
 
@@ -9569,20 +9569,20 @@ public:
     long referenceState;
 };
 
-struct ReferenceForm
+struct TESObjectREFR
 {
     const void* formVtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t loadOrder;
-    uint8_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     HandleRefObject handle;
 };
 
 struct ReferencePointer
 {
-    ReferenceForm* form;
+    TESObjectREFR* form;
 
     void Release() const
     {
@@ -9595,16 +9595,16 @@ struct ReferencePointer
     }
 };
 
-struct ReferencePair
+struct TESTriggerEvent
 {
-    ReferencePointer first;
-    ReferencePointer second;
+    ReferencePointer hTrigger;
+    ReferencePointer hActionRef;
 };
 
-void TESTriggerEvent_dtor(ReferencePair* pair)
+void TESTriggerEvent_dtor(TESTriggerEvent* pair)
 {
-    pair->second.Release();
-    pair->first.Release();
+    pair->hActionRef.Release();
+    pair->hTrigger.Release();
 }
 }   // namespace ns_TESTriggerEvent_dtor
 
@@ -9615,18 +9615,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct TESTriggerLeaveEvent {
+    TESObjectREFR* hTrigger;
+    TESObjectREFR* hActionRef;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(TESObjectREFR* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -9634,9 +9634,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void TESTriggerLeaveEvent_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void TESTriggerLeaveEvent_dtor(TESTriggerLeaveEvent* p) {
+    DecRef(p->hActionRef);
+    DecRef(p->hTrigger);
 }
 }   // namespace ns_TESTriggerLeaveEvent_dtor
 

@@ -58,30 +58,30 @@ extern "C" char BSSpeedSamplerModifier_vftable[];
 extern "C" void hkbNode_ctor_hkFinishLoadedObjectFlag(void* aSelf, int a2);
 
 // The mode passed by value.  src: reasoned name
-struct IntRef
+struct hkFinishLoadedObjectFlag
 {
-    int m_value;  // 0x00
+    int m_finishing;  // 0x00
 };
 
 // The modifier object.  src: reasoned name
-struct Self
+struct BSSpeedSamplerModifier
 {
     void* m_pVtbl;           // 0x00
     char pad008[0x28];
     unsigned long long m_u30; // 0x30
     char pad038[0x0b];
-    unsigned char m_b43;      // 0x43
+    unsigned char m_type;      // 0x43
 };
 
 // Initialises the modifier.
 // src: reasoned name
-Self* BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(Self* self, IntRef flag)
+BSSpeedSamplerModifier* BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(BSSpeedSamplerModifier* self, hkFinishLoadedObjectFlag flag)
 {
-    hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_value);
+    hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_finishing);
     self->m_u30 |= 2;
     self->m_pVtbl = BSSpeedSamplerModifier_vftable;
-    if (flag.m_value != 0)
-        self->m_b43 = 0x7a;
+    if (flag.m_finishing != 0)
+        self->m_type = 0x7a;
     return self;
 }
 }   // namespace ns_BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag
@@ -200,21 +200,21 @@ void BSSpeedSamplerModifier::update(const hkbContext& arContext, float afTimeste
 
 // @f4 0x141f75ce0
 namespace ns_BSSpeedSamplerModifier_ctor_2 {
-struct Object;
+struct BSSpeedSamplerModifier;
 struct Arg1;
 
-struct Object
+struct BSSpeedSamplerModifier
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned __int64 u30;
+	unsigned __int64 m_userData;
 	char pad38[0x18];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned int u60;
-	unsigned int u64;
+	unsigned int m_state;
+	unsigned int m_direction;
+	unsigned int m_goalSpeed;
+	unsigned int m_speedOut;
 };
 
 struct Arg1
@@ -232,18 +232,18 @@ extern void* hkbModifier_vftable[];
 extern void* BSSpeedSamplerModifier_vftable[];
 void hkbNode_ctor();
 
-Object* BSSpeedSamplerModifier_ctor(Object* apThis, Arg1* apArg1)
+BSSpeedSamplerModifier* BSSpeedSamplerModifier_ctor(BSSpeedSamplerModifier* apThis, Arg1* apArg1)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->u50 = (unsigned char)apArg1->u50;
+	apThis->m_enable = (unsigned char)apArg1->u50;
 	apThis->pVtable = BSSpeedSamplerModifier_vftable;
-	apThis->u58 = apArg1->u58;
-	apThis->u5c = apArg1->u5c;
-	apThis->u60 = apArg1->u60;
+	apThis->m_state = apArg1->u58;
+	apThis->m_direction = apArg1->u5c;
+	apThis->m_goalSpeed = apArg1->u60;
 	unsigned int u642 = apArg1->u64;
-	apThis->u30 = apThis->u30 | 2;
-	apThis->u64 = u642;
+	apThis->m_userData = apThis->m_userData | 2;
+	apThis->m_speedOut = u642;
 	return apThis;
 }
 }   // namespace ns_BSSpeedSamplerModifier_ctor_2

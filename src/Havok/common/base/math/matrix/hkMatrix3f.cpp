@@ -10,11 +10,11 @@
 
 // @f4 0x14169c440
 namespace ns_hkMatrix3f_isApproximatelyEqual {
-struct Matrix3
+struct hkMatrix3f
 {
     __m128 columns[3];
 
-    bool hkMatrix3f_isApproximatelyEqual(const Matrix3& other, float tolerance) const;
+    bool hkMatrix3f_isApproximatelyEqual(const hkMatrix3f& other, float tolerance) const;
 };
 
 static inline bool ColumnMatches(__m128 left, __m128 right, __m128 tolerance)
@@ -25,7 +25,7 @@ static inline bool ColumnMatches(__m128 left, __m128 right, __m128 tolerance)
     return (_mm_movemask_ps(_mm_cmple_ps(magnitude, tolerance)) & 7) == 7;
 }
 
-bool Matrix3::hkMatrix3f_isApproximatelyEqual(const Matrix3& other, float tolerance) const
+bool hkMatrix3f::hkMatrix3f_isApproximatelyEqual(const hkMatrix3f& other, float tolerance) const
 {
     const __m128 scalar = _mm_load_ss(&tolerance);
     const __m128 threshold = _mm_shuffle_ps(scalar, scalar, _MM_SHUFFLE(0, 0, 0, 0));
@@ -96,8 +96,8 @@ bool hkMatrix3f::isSymmetric(float epsilon) const
 
 // @f4 0x14169c9f0
 namespace ns_hkMatrix3f_transpose {
-struct Matrix { __m128 a,b,c; void hkMatrix3f_transpose(); };
-void Matrix::hkMatrix3f_transpose() { __m128 tmp=_mm_unpacklo_ps(a,b); __m128 last=_mm_shuffle_ps(_mm_unpackhi_ps(a,b),c,0xe4); a=_mm_movelh_ps(tmp,c); tmp=_mm_movehl_ps(a,tmp); b=_mm_shuffle_ps(tmp,c,0xd4); c=last; }
+struct hkMatrix3f { __m128 a,b,c; void hkMatrix3f_transpose(); };
+void hkMatrix3f::hkMatrix3f_transpose() { __m128 tmp=_mm_unpacklo_ps(a,b); __m128 last=_mm_shuffle_ps(_mm_unpackhi_ps(a,b),c,0xe4); a=_mm_movelh_ps(tmp,c); tmp=_mm_movehl_ps(a,tmp); b=_mm_shuffle_ps(tmp,c,0xd4); c=last; }
 }   // namespace ns_hkMatrix3f_transpose
 
 // @f4 0x14169ca30
@@ -157,25 +157,25 @@ void hkMatrix3f::setTranspose(const hkMatrix3f& s)
 
 // @f4 0x14169ca70
 namespace ns_hkMatrix3f_setMul {
-struct Vector {
+struct hkVector4f {
  __m128 packed;
- Vector() {}
- Vector(const Vector& other):packed(other.packed) {}
- template<int lane> void splat(const Vector& v) { packed=_mm_shuffle_ps(v.packed,v.packed,lane); }
- void multiply(const Vector& a,const Vector& b) { packed=_mm_mul_ps(a.packed,b.packed); }
- void addProduct(const Vector& a,const Vector& b) { packed=_mm_add_ps(packed,_mm_mul_ps(a.packed,b.packed)); }
- void operator=(const Vector& other) { packed=other.packed; }
+ hkVector4f() {}
+ hkVector4f(const hkVector4f& other):packed(other.packed) {}
+ template<int lane> void splat(const hkVector4f& v) { packed=_mm_shuffle_ps(v.packed,v.packed,lane); }
+ void multiply(const hkVector4f& a,const hkVector4f& b) { packed=_mm_mul_ps(a.packed,b.packed); }
+ void addProduct(const hkVector4f& a,const hkVector4f& b) { packed=_mm_add_ps(packed,_mm_mul_ps(a.packed,b.packed)); }
+ void operator=(const hkVector4f& other) { packed=other.packed; }
 };
-struct Matrix {
- Vector columns[3];
- void hkMatrix3f_setMul(const Matrix& left, const Matrix& right);
+struct hkMatrix3f {
+ hkVector4f columns[3];
+ void hkMatrix3f_setMul(const hkMatrix3f& left, const hkMatrix3f& right);
 };
 // Computes three column combinations, preserving the left input for aliasing.
-void Matrix::hkMatrix3f_setMul(const Matrix& left, const Matrix& right) {
- Matrix saved=left;
+void hkMatrix3f::hkMatrix3f_setMul(const hkMatrix3f& left, const hkMatrix3f& right) {
+ hkMatrix3f saved=left;
  for(int i=2;i>=0;--i) {
-  const Vector& v=right.columns[i];
-  Vector x,y,z,result;
+  const hkVector4f& v=right.columns[i];
+  hkVector4f x,y,z,result;
   x.splat<0>(v); y.splat<85>(v); z.splat<170>(v);
   result.multiply(x,saved.columns[0]);
   result.addProduct(y,saved.columns[1]);
@@ -215,14 +215,14 @@ void SimdMatrix3::hkMatrix3f_setMulInverseMul(const SimdMatrix3& left, const Sim
 // @f4 0x14169cbf0
 namespace ns_hkMatrix3f_setMul_hkSimdFloat32 {
 // src: reasoned; three SSE columns
-struct Matrix {
+struct hkMatrix3f {
     __m128 c0;  // 00
     __m128 c1;  // 10
     __m128 c2;  // 20
 };
 
 // src: reasoned; scales each column of the matrix by the vector into the result. Name unknown.
-void hkMatrix3f_setMul_hkSimdFloat32(Matrix* result, const __m128* scale, const Matrix* m)
+void hkMatrix3f_setMul_hkSimdFloat32(hkMatrix3f* result, const __m128* scale, const hkMatrix3f* m)
 {
     result->c0 = _mm_mul_ps(*scale, m->c0);
     result->c1 = _mm_mul_ps(m->c1, *scale);
@@ -260,8 +260,8 @@ extern "C" void hkMatrix3f_changeBasis(void* self, void* a)
 
 // @f4 0x14169cdf0
 namespace ns_hkMatrix3f_add {
-struct Matrix { __m128 a,b,c; void hkMatrix3f_add(const Matrix& other); };
-void Matrix::hkMatrix3f_add(const Matrix& other) { a=_mm_add_ps(a,other.a);b=_mm_add_ps(b,other.b);c=_mm_add_ps(c,other.c); }
+struct hkMatrix3f { __m128 a,b,c; void hkMatrix3f_add(const hkMatrix3f& other); };
+void hkMatrix3f::hkMatrix3f_add(const hkMatrix3f& other) { a=_mm_add_ps(a,other.a);b=_mm_add_ps(b,other.b);c=_mm_add_ps(c,other.c); }
 }   // namespace ns_hkMatrix3f_add
 
 // @f4 0x14169ce20
@@ -271,14 +271,14 @@ struct Vector
     __m128 value;
     void subtract(const Vector& other) { value = _mm_sub_ps(value, other.value); }
 };
-struct Matrix
+struct hkMatrix3f
 {
     Vector a,b,c;
     Vector& column(int i) { return (&a)[i]; }
     const Vector& column(int i) const { return (&a)[i]; }
-    void hkMatrix3f_sub(const Matrix& other);
+    void hkMatrix3f_sub(const hkMatrix3f& other);
 };
-void Matrix::hkMatrix3f_sub(const Matrix& other)
+void hkMatrix3f::hkMatrix3f_sub(const hkMatrix3f& other)
 {
     column(0).subtract(other.column(0));
     column(1).subtract(other.column(1));
@@ -290,15 +290,15 @@ void Matrix::hkMatrix3f_sub(const Matrix& other)
 namespace ns_hkMatrix3f_mul {
 extern "C" void hkMatrix3f_setMul(void* out, void* a, void* b);
 
-struct Result {
+struct hkMatrix3f {
     __m128 unk00;
     __m128 unk10;
     __m128 unk20;
 };
 
-extern "C" void hkMatrix3f_mul(Result* self, void* a, void* b)
+extern "C" void hkMatrix3f_mul(hkMatrix3f* self, void* a, void* b)
 {
-    Result tmp;
+    hkMatrix3f tmp;
     hkMatrix3f_setMul(&tmp, self, a);
     self->unk00 = tmp.unk00;
     self->unk10 = tmp.unk10;
@@ -308,7 +308,7 @@ extern "C" void hkMatrix3f_mul(Result* self, void* a, void* b)
 
 // @f4 0x14169ce90
 namespace ns_hkMatrix3f_mul_hkSimdFloat32 {
-struct Basis
+struct hkMatrix3f
 {
     __m128 col[3];
 
@@ -320,7 +320,7 @@ static void ScaleColumn(__m128& column, const __m128& scale)
     column = _mm_mul_ps(column, scale);
 }
 
-void Basis::hkMatrix3f_mul_hkSimdFloat32(const __m128& scale)
+void hkMatrix3f::hkMatrix3f_mul_hkSimdFloat32(const __m128& scale)
 {
     col[0] = _mm_mul_ps(scale, col[0]);
     ScaleColumn(col[1], scale);
@@ -331,7 +331,7 @@ void Basis::hkMatrix3f_mul_hkSimdFloat32(const __m128& scale)
 // @f4 0x14169cec0
 namespace ns_hkMatrix3f_isOk {
 // Three rows of a 3x4 matrix.
-struct Matrix
+struct hkMatrix3f
 {
     __m128 rows[3];
 };
@@ -342,7 +342,7 @@ inline bool IsValid3(__m128 v)
     return (_mm_movemask_ps(_mm_cmpord_ps(v, v)) & 7) == 7;
 }
 
-bool hkMatrix3f_isOk(const Matrix* m)
+bool hkMatrix3f_isOk(const hkMatrix3f* m)
 {
     return IsValid3(m->rows[0]) && IsValid3(m->rows[1]) && IsValid3(m->rows[2]);
 }
@@ -384,25 +384,25 @@ __m128* hkMatrix3f_getDeterminant(const __m128* input, __m128* output)
 
 // @f4 0x14169dc40
 namespace ns_hkMatrix3f_setMulMat3Mat3 {
-struct Vector {
+struct hkVector4f {
  __m128 packed;
- Vector() {}
- Vector(const Vector& other):packed(other.packed) {}
- template<int lane> void splat(const Vector& v) { packed=_mm_shuffle_ps(v.packed,v.packed,lane); }
- void multiply(const Vector& a,const Vector& b) { packed=_mm_mul_ps(a.packed,b.packed); }
- void addProduct(const Vector& a,const Vector& b) { packed=_mm_add_ps(packed,_mm_mul_ps(a.packed,b.packed)); }
- void operator=(const Vector& other) { packed=other.packed; }
+ hkVector4f() {}
+ hkVector4f(const hkVector4f& other):packed(other.packed) {}
+ template<int lane> void splat(const hkVector4f& v) { packed=_mm_shuffle_ps(v.packed,v.packed,lane); }
+ void multiply(const hkVector4f& a,const hkVector4f& b) { packed=_mm_mul_ps(a.packed,b.packed); }
+ void addProduct(const hkVector4f& a,const hkVector4f& b) { packed=_mm_add_ps(packed,_mm_mul_ps(a.packed,b.packed)); }
+ void operator=(const hkVector4f& other) { packed=other.packed; }
 };
-struct Matrix {
- Vector columns[3];
- void hkMatrix3f_setMulMat3Mat3_2(const Matrix& left, const Matrix& right);
+struct hkMatrix3f {
+ hkVector4f columns[3];
+ void hkMatrix3f_setMulMat3Mat3_2(const hkMatrix3f& left, const hkMatrix3f& right);
 };
 // Computes three column combinations, preserving the left input for aliasing.
-void Matrix::hkMatrix3f_setMulMat3Mat3_2(const Matrix& left, const Matrix& right) {
- Matrix saved=left;
+void hkMatrix3f::hkMatrix3f_setMulMat3Mat3_2(const hkMatrix3f& left, const hkMatrix3f& right) {
+ hkMatrix3f saved=left;
  for(int i=2;i>=0;--i) {
-  const Vector& v=right.columns[i];
-  Vector x,y,z,result;
+  const hkVector4f& v=right.columns[i];
+  hkVector4f x,y,z,result;
   x.splat<0>(v); y.splat<85>(v); z.splat<170>(v);
   result.multiply(x,saved.columns[0]);
   result.addProduct(y,saved.columns[1]);
@@ -616,7 +616,7 @@ struct Vector {
 };
 
 // src: reasoned layout: three SSE rows
-class Matrix {
+class hkMatrix3f {
 public:
     __m128 row0;  // 00
     __m128 row1;  // 10
@@ -625,7 +625,7 @@ public:
 };
 
 // src: reasoned; broadcasts lane 1 of row 1. Name unknown.
-Vector Matrix::hkMatrix3f_getElement_1_1() const
+Vector hkMatrix3f::hkMatrix3f_getElement_1_1() const
 {
     Vector r;
     r.v = _mm_shuffle_ps(row1, row1, 0x55);
@@ -641,7 +641,7 @@ struct Vector {
 };
 
 // src: reasoned layout: three SSE rows
-class Matrix {
+class hkMatrix3f {
 public:
     __m128 row0;  // 00
     __m128 row1;  // 10
@@ -650,7 +650,7 @@ public:
 };
 
 // src: reasoned; broadcasts lane 1 of row 2. Name unknown.
-Vector Matrix::hkMatrix3f_getElement_1_2() const
+Vector hkMatrix3f::hkMatrix3f_getElement_1_2() const
 {
     Vector r;
     r.v = _mm_shuffle_ps(row2, row2, 0x55);
@@ -666,7 +666,7 @@ struct Vector {
 };
 
 // src: reasoned layout: three SSE rows
-class Matrix {
+class hkMatrix3f {
 public:
     __m128 row0;  // 00
     __m128 row1;  // 10
@@ -675,7 +675,7 @@ public:
 };
 
 // src: reasoned; broadcasts lane 2 of row 2. Name unknown.
-Vector Matrix::hkMatrix3f_getElement_2_2() const
+Vector hkMatrix3f::hkMatrix3f_getElement_2_2() const
 {
     Vector r;
     r.v = _mm_shuffle_ps(row2, row2, 0xaa);
@@ -691,7 +691,7 @@ struct Vector {
 };
 
 // src: reasoned layout: three SSE rows
-class Matrix {
+class hkMatrix3f {
 public:
     __m128 row0;  // 00
     __m128 row1;  // 10
@@ -700,7 +700,7 @@ public:
 };
 
 // src: reasoned; broadcasts lane 0 of row 1. Name unknown.
-Vector Matrix::hkMatrix3f_getElement_0_1() const
+Vector hkMatrix3f::hkMatrix3f_getElement_0_1() const
 {
     Vector r;
     r.v = _mm_shuffle_ps(row1, row1, 0);
@@ -716,7 +716,7 @@ struct Vector {
 };
 
 // src: reasoned layout: three SSE rows
-class Matrix {
+class hkMatrix3f {
 public:
     __m128 row0;  // 00
     __m128 row1;  // 10
@@ -725,7 +725,7 @@ public:
 };
 
 // src: reasoned; broadcasts lane 0 of row 2. Name unknown.
-Vector Matrix::hkMatrix3f_getElement_0_2() const
+Vector hkMatrix3f::hkMatrix3f_getElement_0_2() const
 {
     Vector r;
     r.v = _mm_shuffle_ps(row2, row2, 0);
@@ -741,7 +741,7 @@ struct Vector {
 };
 
 // src: reasoned layout: three SSE rows
-class Matrix {
+class hkMatrix3f {
 public:
     __m128 row0;  // 00
     __m128 row1;  // 10
@@ -750,7 +750,7 @@ public:
 };
 
 // src: reasoned; broadcasts lane 0 of row 0. Name unknown.
-Vector Matrix::hkMatrix3f_getElement_0_0() const
+Vector hkMatrix3f::hkMatrix3f_getElement_0_0() const
 {
     Vector r;
     r.v = _mm_shuffle_ps(row0, row0, 0);

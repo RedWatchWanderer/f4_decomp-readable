@@ -98,11 +98,11 @@ struct SmallBlockUserPoolBase
 };
 
 // BSNonReentrantSpinLock: one 32-bit lock word.
-struct NonReentrantSpinLockWord
+struct BSNonReentrantSpinLock
 {
 	uint32_t m_lock;              // 00
 
-	NonReentrantSpinLockWord& operator=(uint32_t a_value) { m_lock = a_value; return *this; }
+	BSNonReentrantSpinLock& operator=(uint32_t a_value) { m_lock = a_value; return *this; }
 };
 
 void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(SmallBlockUserPoolBase* a_pool, void* a_owner, uint32_t a_elementSize, uint32_t a_flags);
@@ -110,7 +110,7 @@ void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(SmallBlockUserPoolBase* a_pool,
 // TLockingUserPool<0x18, BSPointerAllocatorPageAllocator (anonymous namespace), BSNonReentrantSpinLock>: the pool with its lock.
 struct LockingUserPool_141bb7540 : SmallBlockUserPoolBase
 {
-	NonReentrantSpinLockWord m_lock;  // 38
+	BSNonReentrantSpinLock m_lock;  // 38
 
 	LockingUserPool_141bb7540* BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_BSPointerAllocatorPageAllocator(void* a_owner, uint32_t a_flags);
 };

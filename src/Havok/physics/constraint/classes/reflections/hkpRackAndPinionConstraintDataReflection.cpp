@@ -82,9 +82,9 @@ const void* getVtablehkpRackAndPinionConstraintData()
 
 // @f4 0x141df2e60
 namespace ns_hkpRackAndPinionConstraintData_ctor {
-struct Object;
+struct hkpRackAndPinionConstraintData;
 
-struct Object
+struct hkpRackAndPinionConstraintData
 {
     void* m0; // +0x0
 };
@@ -92,7 +92,7 @@ struct Object
 extern unsigned char hkpRackAndPinionConstraintData_vftable[];
 void hkpConstraintData_ctor(void*);
 
-void* hkpRackAndPinionConstraintData_ctor(Object* apArg1)
+void* hkpRackAndPinionConstraintData_ctor(hkpRackAndPinionConstraintData* apArg1)
 {
     hkpConstraintData_ctor(apArg1);
     apArg1->m0 = hkpRackAndPinionConstraintData_vftable;

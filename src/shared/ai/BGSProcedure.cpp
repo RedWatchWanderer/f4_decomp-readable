@@ -121,12 +121,12 @@ namespace ns_BGSPackageFlagOverrides_Load {
 extern "C" void TESFile_GetChunkData_uint(void* self, void* out, uint32_t size);
 extern "C" void TESFile_NextChunk(void* self);
 
-struct Cls {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint16_t unk08;
-    uint16_t unk0a;
-    uint8_t unk0c;
+struct BGSPackageFlagOverrides {
+    uint32_t iPackageFlagsOverrideToTrue;
+    uint32_t iPackageFlagsOverrideToFalse;
+    uint16_t iInterruptFlagsOverrideToTrue;
+    uint16_t iInterruptFlagsOverrideToFalse;
+    uint8_t ucPreferredSpeed;
 };
 
 struct Local {
@@ -139,7 +139,7 @@ struct Local {
     uint16_t unk0e;
 };
 
-extern "C" void BGSPackageFlagOverrides_Load(Cls* self, void* src)
+extern "C" void BGSPackageFlagOverrides_Load(BGSPackageFlagOverrides* self, void* src)
 {
     Local local;
     local.unk00 = 0;
@@ -151,11 +151,11 @@ extern "C" void BGSPackageFlagOverrides_Load(Cls* self, void* src)
     local.unk0e = 0;
     TESFile_GetChunkData_uint(src, &local, 0x10);
     TESFile_NextChunk(src);
-    self->unk00 = local.unk00;
-    self->unk04 = local.unk04;
-    self->unk08 = local.unk08;
-    self->unk0a = local.unk0a;
-    self->unk0c = local.unk0c;
+    self->iPackageFlagsOverrideToTrue = local.unk00;
+    self->iPackageFlagsOverrideToFalse = local.unk04;
+    self->iInterruptFlagsOverrideToTrue = local.unk08;
+    self->iInterruptFlagsOverrideToFalse = local.unk0a;
+    self->ucPreferredSpeed = local.unk0c;
 }
 }   // namespace ns_BGSPackageFlagOverrides_Load
 
@@ -164,12 +164,12 @@ namespace ns_BGSPackageFlagOverrides_Load_DEPRECATED {
 extern "C" void TESFile_GetChunkData_uint(void* self, void* out, uint32_t size);
 extern "C" void TESFile_NextChunk(void* self);
 
-struct Cls {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint16_t unk08;
-    uint16_t unk0a;
-    uint8_t unk0c;
+struct BGSPackageFlagOverrides {
+    uint32_t iPackageFlagsOverrideToTrue;
+    uint32_t iPackageFlagsOverrideToFalse;
+    uint16_t iInterruptFlagsOverrideToTrue;
+    uint16_t iInterruptFlagsOverrideToFalse;
+    uint8_t ucPreferredSpeed;
 };
 
 struct Src {
@@ -179,7 +179,7 @@ struct Src {
     uint16_t unk0a;
 };
 
-extern "C" void BGSPackageFlagOverrides_Load_DEPRECATED(Cls* self, void* src)
+extern "C" void BGSPackageFlagOverrides_Load_DEPRECATED(BGSPackageFlagOverrides* self, void* src)
 {
     Src tmp;
     tmp.unk00 = 0;
@@ -188,11 +188,11 @@ extern "C" void BGSPackageFlagOverrides_Load_DEPRECATED(Cls* self, void* src)
     tmp.unk0a = 0;
     TESFile_GetChunkData_uint(src, &tmp, 0xc);
     TESFile_NextChunk(src);
-    self->unk00 = tmp.unk00;
-    self->unk0c = 2;
-    self->unk04 = tmp.unk04;
-    self->unk08 = tmp.unk08;
-    self->unk0a = tmp.unk0a;
+    self->iPackageFlagsOverrideToTrue = tmp.unk00;
+    self->ucPreferredSpeed = 2;
+    self->iPackageFlagsOverrideToFalse = tmp.unk04;
+    self->iInterruptFlagsOverrideToTrue = tmp.unk08;
+    self->iInterruptFlagsOverrideToFalse = tmp.unk0a;
 }
 }   // namespace ns_BGSPackageFlagOverrides_Load_DEPRECATED
 
@@ -363,9 +363,9 @@ struct ProcedureContext {
     void* field10;
 };
 
-struct ProcedureParam {
-    void* data;
-    void* context;
+struct BGSPackageDataValidationContext {
+    void* rUser;
+    void* pQuest;
 };
 
 struct ProcedureEntry {
@@ -373,7 +373,7 @@ struct ProcedureEntry {
     unsigned char pad[7];
 };
 
-void BGSPackageDataValidationContext_ctor(ProcedureParam* out, void* a, void* b);
+void BGSPackageDataValidationContext_ctor(BGSPackageDataValidationContext* out, void* a, void* b);
 void* BGSPackageDataList_GetByUID(void* manager, unsigned char id);
 
 struct BGSProcedureVTable {
@@ -392,7 +392,7 @@ struct BGSProcedureBase {
 
 struct ProcedureVTable {
     void* slots[5];
-    bool (*accept)(void* self, ProcedureParam* param);
+    bool (*accept)(void* self, BGSPackageDataValidationContext* param);
 };
 
 struct ResolvedProcedure {
@@ -408,7 +408,7 @@ bool BGSProcedureBase_Validate(BGSProcedureBase* self, ProcedureContext** ctx)
     void* first = context->field0;
 
     bool ok = true;
-    ProcedureParam param;
+    BGSPackageDataValidationContext param;
     BGSPackageDataValidationContext_ctor(&param, first, second);
 
     uint32_t i = 0;
@@ -587,22 +587,22 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct BGSProcedureBase_SetFlagOverrides_Struct
+struct BGSProcedureBase
 {
     uint64_t unk00[6];
-    void* unk30;
+    void* pFlagOverrides;
 };
 
-extern "C" void BGSProcedureBase_SetFlagOverrides(BGSProcedureBase_SetFlagOverrides_Struct* self, void* newPtr)
+extern "C" void BGSProcedureBase_SetFlagOverrides(BGSProcedureBase* self, void* newPtr)
 {
-    void* oldPtr = self->unk30;
+    void* oldPtr = self->pFlagOverrides;
     if (oldPtr != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldPtr, false);
     }
-    self->unk30 = newPtr;
+    self->pFlagOverrides = newPtr;
 }
 }   // namespace ns_BGSProcedureBase_SetFlagOverrides
 
@@ -622,15 +622,15 @@ struct SlotState
     }
 };
 
-struct SlotStateArray : BSTArrayHeapAllocator, BSTArrayBase
+struct ParameterArray : BSTArrayHeapAllocator, BSTArrayBase
 {
     SlotState& operator[](uint32_t i) { return static_cast<SlotState*>(data)[i]; }
     const SlotState& operator[](uint32_t i) const { return static_cast<const SlotState*>(data)[i]; }
     void BSTArray_SetSize_BGSProcedureBase(uint32_t count);
-    void BGSProcedureBase_ParameterArray_Copy(const SlotStateArray& other);
+    void BGSProcedureBase_ParameterArray_Copy(const ParameterArray& other);
 };
 
-void SlotStateArray::BGSProcedureBase_ParameterArray_Copy(const SlotStateArray& other)
+void ParameterArray::BGSProcedureBase_ParameterArray_Copy(const ParameterArray& other)
 {
     BSTArray_SetSize_BGSProcedureBase(other.size);
     uint32_t count = other.size;
@@ -763,7 +763,7 @@ union Entry
 
 Target* BGSPackageDataList_GetByUID(Resolver* resolver, uint8_t index);
 
-struct List
+struct ParameterArray
 {
     void BGSProcedureBase_ParameterArray_SetPointerMode(Resolver* resolver);
 
@@ -774,15 +774,15 @@ struct List
     uint64_t         unk08;
     uint32_t         size;     // 0x10
     uint32_t         unk14;
-    bool             resolved; // 0x18
+    bool             bPointerMode; // 0x18
 };
 
 // Resolves every entry's index into its target, once.
-void List::BGSProcedureBase_ParameterArray_SetPointerMode(Resolver* resolver)
+void ParameterArray::BGSProcedureBase_ParameterArray_SetPointerMode(Resolver* resolver)
 {
-    if (!resolved)
+    if (!bPointerMode)
     {
-        resolved = true;
+        bPointerMode = true;
         for (Entry& entry : *this)
         {
             entry.target = BGSPackageDataList_GetByUID(resolver, entry.index);
@@ -817,22 +817,22 @@ struct CachedKeyArray
     }
 };
 
-struct CachedKeys
+struct ParameterArray
 {
-    CachedKeyArray keys;
-    bool needsRefresh;
+    CachedKeyArray ParametersA;
+    bool bPointerMode;
 };
 
 uint8_t BGSPackageDataList_GetUIDForData(KeyLookup* lookup, uint64_t key);
 
-void BGSProcedureBase_ParameterArray_SetIndexMode(CachedKeys* cache, KeyLookup* lookup)
+void BGSProcedureBase_ParameterArray_SetIndexMode(ParameterArray* cache, KeyLookup* lookup)
 {
-    if (cache->needsRefresh)
+    if (cache->bPointerMode)
     {
-        cache->needsRefresh = false;
-        const uint32_t count = cache->keys.count;
-        CachedKey* current = cache->keys.Iterator(0, count);
-        CachedKey* end = cache->keys.Iterator(count, count);
+        cache->bPointerMode = false;
+        const uint32_t count = cache->ParametersA.count;
+        CachedKey* current = cache->ParametersA.Iterator(0, count);
+        CachedKey* end = cache->ParametersA.Iterator(count, count);
         if (current != end)
         {
             do
@@ -882,19 +882,19 @@ void ResetEntries(ResettableEntryBuffer* buffer, uint32_t count)
 namespace ns_BGSProcedureBase_ParameterArray_SetParam {
 extern "C" void BSTArray_SetSize_BGSProcedureBase(void* self, uint32_t count);
 
-struct Array {
-    void** data;
-    uint32_t unk08;
+struct ParameterArray {
+    void** ParametersA_pBuffer;
+    uint32_t ParametersA_iAllocSize;
     uint32_t unk0c;
-    uint32_t capacity;
+    uint32_t ParametersA_iSize;
 };
 
-extern "C" void BGSProcedureBase_ParameterArray_SetParam(Array* self, uint32_t index, void* value)
+extern "C" void BGSProcedureBase_ParameterArray_SetParam(ParameterArray* self, uint32_t index, void* value)
 {
-    if (self->capacity <= index) {
+    if (self->ParametersA_iSize <= index) {
         BSTArray_SetSize_BGSProcedureBase(self, index + 1);
     }
-    self->data[index] = value;
+    self->ParametersA_pBuffer[index] = value;
 }
 }   // namespace ns_BGSProcedureBase_ParameterArray_SetParam
 
@@ -905,21 +905,21 @@ struct BitArrayEntry {
     uint8_t pad[7];
 };
 
-struct BitArrayStorage {
-    BitArrayEntry* data;
-    uint32_t unk08;
+struct ParameterArray {
+    BitArrayEntry* ParametersA_pBuffer;
+    uint32_t ParametersA_iAllocSize;
     uint32_t unk0c;
-    uint32_t capacity;
+    uint32_t ParametersA_iSize;
 };
 
-void BSTArray_SetSize_BGSProcedureBase(BitArrayStorage* storage, uint32_t newCount);
+void BSTArray_SetSize_BGSProcedureBase(ParameterArray* storage, uint32_t newCount);
 
-void BGSProcedureBase_ParameterArray_SetParamByUID(BitArrayStorage* storage, uint32_t index, uint8_t value)
+void BGSProcedureBase_ParameterArray_SetParamByUID(ParameterArray* storage, uint32_t index, uint8_t value)
 {
-    if (storage->capacity <= index)
+    if (storage->ParametersA_iSize <= index)
         BSTArray_SetSize_BGSProcedureBase(storage, index + 1);
 
-    storage->data[index].value = value;
+    storage->ParametersA_pBuffer[index].value = value;
 }
 }   // namespace ns_BGSProcedureBase_ParameterArray_SetParamByUID
 
@@ -1430,11 +1430,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1443,7 +1443,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1473,9 +1473,9 @@ namespace ns_BGSProcedureDone_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1501,7 +1501,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -1814,7 +1814,7 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureDoneParamTypes_QTypeS()
 
 // @f4 0x1406c18e0
 namespace ns_BGSProcessContext_SetPackageDone {
-struct Node
+struct BGSProcessParams
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -1864,35 +1864,35 @@ struct Node
     unsigned char unk2d;
     unsigned char unk2e;
     unsigned char unk2f;
-    unsigned char value;
+    unsigned char bPackageDone;
 };
-struct Record
+struct BGSProcessContext
 {
-    Node* target;
+    BGSProcessParams* rParams;
 };
-void BGSProcessContext_SetPackageDone(Record* record, unsigned char value)
+void BGSProcessContext_SetPackageDone(BGSProcessContext* record, unsigned char value)
 {
-    record->target->value = value;
+    record->rParams->bPackageDone = value;
 }
 }   // namespace ns_BGSProcessContext_SetPackageDone
 
 // @f4 0x1406c18f0
 namespace ns_BGSProcessParams_SetPackageDone {
 // An object with a byte flag at 0x30.  src: reasoned from the field write
-struct Target
+struct BGSProcessParams
 {
-    uint64_t unk00;   // 00
-    uint64_t unk08;   // 08
-    uint64_t unk10;   // 10
-    uint64_t unk18;   // 18
-    uint64_t unk20;   // 20
+    uint64_t rProcessingActor;   // 00
+    uint64_t pQuest;   // 08
+    uint64_t PackageData;   // 10
+    uint64_t rActorPackage;   // 18
+    uint64_t rVisitor;   // 20
     uint64_t unk28;   // 28
-    uint8_t flag30;   // 30
+    uint8_t bPackageDone;   // 30
 };
 
-void BGSProcessParams_SetPackageDone(Target* target, uint8_t value)
+void BGSProcessParams_SetPackageDone(BGSProcessParams* target, uint8_t value)
 {
-    target->flag30 = value;
+    target->bPackageDone = value;
 }
 }   // namespace ns_BGSProcessParams_SetPackageDone
 

@@ -408,15 +408,15 @@ namespace ns_BSCompanionConnection_End {
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long count, long* previous);
 
 // src: reasoned layout: a semaphore handle at +0x38
-struct Object {
+struct BSCompanionConnection {
     char unk00[0x38];
-    void* semaphore;  // 38
+    void* SendSemaphore;  // 38
 };
 
 // src: Windows import (ReleaseSemaphore); releases the semaphore once. Name unknown.
-int BSCompanionConnection_End(const Object* object)
+int BSCompanionConnection_End(const BSCompanionConnection* object)
 {
-    return ReleaseSemaphore(object->semaphore, 1, 0);
+    return ReleaseSemaphore(object->SendSemaphore, 1, 0);
 }
 }   // namespace ns_BSCompanionConnection_End
 
@@ -597,19 +597,19 @@ namespace ns_BSCompanionConnection_QueueMessageNoCopy {
 extern "C" __declspec(dllimport) int ReleaseSemaphore(void* semaphore, long releaseCount,
                                                      long* previousCount);
 
-struct QueueLock
+struct BSSpinLock
 {
-    long owner;
-    long count;
+    long OwningThread;
+    long uiLockCount;
 };
 
-void BSSpinLock_Lock(QueueLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
 struct QueueGuard
 {
-    QueueLock* lock;
+    BSSpinLock* lock;
 
-    void Enter(QueueLock* queueLock)
+    void Enter(BSSpinLock* queueLock)
     {
         lock = queueLock;
         BSSpinLock_Lock(lock, 0);
@@ -619,17 +619,17 @@ struct QueueGuard
     {
         if (lock)
         {
-            long current = lock->count;
+            long current = lock->uiLockCount;
             long remaining = current - 1;
             if (!remaining)
             {
-                lock->owner = remaining;
+                lock->OwningThread = remaining;
                 _mm_mfence();
-                _InterlockedCompareExchange(&lock->count, remaining, current);
+                _InterlockedCompareExchange(&lock->uiLockCount, remaining, current);
             }
             else
             {
-                _InterlockedDecrement(&lock->count);
+                _InterlockedDecrement(&lock->uiLockCount);
             }
         }
     }
@@ -639,39 +639,39 @@ struct Request;
 struct RequestContext;
 struct RequestNode;
 
-struct WorkRequest
+struct BSCompanionMessage
 {
-    Request* request;
-    RequestContext* context;
-    bool highPriority;
-    bool canceled;
+    Request* pData;
+    RequestContext* Length;
+    bool Type;
+    bool DeleteOnConsume;
 };
 
-struct RequestQueue
+struct BSCompanionConnection
 {
     void* vtable;
-    void* workerThread;
-    void* shutdownEvent;
-    QueueLock lock;
-    RequestNode* pending;
-    RequestNode* completed;
-    void* completionEvent;
-    void* pendingSemaphore;
+    void* KeepAliveReceiveTimer_iStartTime;
+    void* KeepAliveReceiveTimer_iTargetTime;
+    BSSpinLock SendQueueLock;
+    RequestNode* SendQueue;
+    RequestNode* ReceptionQueueLock;
+    void* ReceptionQueue;
+    void* SendSemaphore;
 };
 
-bool BSTList_AddBack_BSCompanionConnection(RequestNode** pending, const WorkRequest* request);
+bool BSTList_AddBack_BSCompanionConnection(RequestNode** pending, const BSCompanionMessage* request);
 
-int BSCompanionConnection_QueueMessageNoCopy(RequestQueue* queue, Request* request, RequestContext* context,
+int BSCompanionConnection_QueueMessageNoCopy(BSCompanionConnection* queue, Request* request, RequestContext* context,
                   bool highPriority)
 {
     QueueGuard guard;
-    guard.Enter(&queue->lock);
+    guard.Enter(&queue->SendQueueLock);
     {
-        WorkRequest entry = {request, context, highPriority, false};
-        BSTList_AddBack_BSCompanionConnection(&queue->pending, &entry);
+        BSCompanionMessage entry = {request, context, highPriority, false};
+        BSTList_AddBack_BSCompanionConnection(&queue->SendQueue, &entry);
     }
     guard.Leave();
-    return ReleaseSemaphore(queue->pendingSemaphore, 1, 0);
+    return ReleaseSemaphore(queue->SendSemaphore, 1, 0);
 }
 }   // namespace ns_BSCompanionConnection_QueueMessageNoCopy
 
@@ -683,12 +683,12 @@ struct ItemBuffer
     uint8_t unk04;
 };
 
-struct BufferHolder
+struct AutoScrapBuffer
 {
-    ItemBuffer* unk00;
+    ItemBuffer* pPtr;
 };
 
-struct Object
+struct BSCompanionConnection
 {
     virtual void unk00();
     virtual void unk08();
@@ -698,14 +698,14 @@ struct Object
     virtual void unk28(void* data, uint64_t size);
 };
 
-void MemoryManager_AutoScrapBuffer_ctor_uint64(BufferHolder* holder, uint32_t count, uint32_t itemSize);
-void MemoryManager_AutoScrapBuffer_dtor(BufferHolder* holder);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* holder, uint32_t count, uint32_t itemSize);
+void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* holder);
 
-void BSCompanionConnection_SyncSendMessage(Object* object, void* data, uint64_t size, uint8_t flag)
+void BSCompanionConnection_SyncSendMessage(BSCompanionConnection* object, void* data, uint64_t size, uint8_t flag)
 {
-    BufferHolder holder;
+    AutoScrapBuffer holder;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&holder, 5, 8);
-    ItemBuffer* __restrict buffer = holder.unk00;
+    ItemBuffer* __restrict buffer = holder.pPtr;
     uint32_t packed;
     buffer->unk04 = flag;
     packed = (uint32_t)size;
@@ -751,13 +751,13 @@ struct ListNodeb0b380
 };
 
 // An object with a spin lock at +0x28 and a circular list at +0x30.
-struct LockedListb0b380
+struct BSCompanionConnection
 {
 	void*            unk00;   // 00
-	void*            unk08;   // 08
-	void*            unk10;   // 10
-	void*            unk18;   // 18
-	void*            unk20;   // 20
+	void*            KeepAliveReceiveTimer_iStartTime;   // 08
+	void*            KeepAliveReceiveTimer_iTargetTime;   // 10
+	void*            SendQueueLock;   // 18
+	void*            SendQueue;   // 20
 	BSSpinLock       m_lock;  // 28
 	ListNodeb0b380*  m_head;  // 30
 
@@ -765,7 +765,7 @@ struct LockedListb0b380
 };
 
 // Under the lock: true when the list has no node or only the head that points back at itself.
-bool LockedListb0b380::BSCompanionConnection_IsReceptionQueueEmpty()
+bool BSCompanionConnection::BSCompanionConnection_IsReceptionQueueEmpty()
 {
 	SpinLockGuardb0b380 guard(&m_lock);
 	return !m_head || m_head->m_next == m_head;
@@ -808,20 +808,20 @@ struct Holder
     char* data;
 };
 
-struct Owner
+struct BSCompanionConnection
 {
     void* BSCompanionConnection_UnqueueReceivedMessage(void* out);
 
     char pad[0x28];
     BSSpinLock lock;            // 0x28
-    Holder* holder;   // 0x30
+    Holder* ReceptionQueue;   // 0x30
 };
 
-void* Owner::BSCompanionConnection_UnqueueReceivedMessage(void* out)
+void* BSCompanionConnection::BSCompanionConnection_UnqueueReceivedMessage(void* out)
 {
     BSAutoLock guard(&lock);
-    Json_Value_ctor_jsoncpp(out, *(char**)holder + 0x10);
-    BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst(&holder);
+    Json_Value_ctor_jsoncpp(out, *(char**)ReceptionQueue + 0x10);
+    BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst(&ReceptionQueue);
     return out;
 }
 }   // namespace ns_BSCompanionConnection_UnqueueReceivedMessage
@@ -857,7 +857,7 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Locked
+struct BSCompanionConnection
 {
     char pad00[0x28];
     BSSpinLock lock;        // 0x28
@@ -866,7 +866,7 @@ struct Locked
     void BSCompanionConnection_ClearReceptionQueue();
 };
 
-void Locked::BSCompanionConnection_ClearReceptionQueue()
+void BSCompanionConnection::BSCompanionConnection_ClearReceptionQueue()
 {
     BSAutoLock guard(&lock);
     BSTList_Json_Value_BSTListHeapAllocator_Clear(member);
@@ -907,38 +907,38 @@ extern "C" void BSCompanionConnection_ParseHeader(void* unused, uint8_t* src, ui
 
 // @f4 0x141b0b550
 namespace ns_BSCompanionConnection_QueueReceivedMessage {
-struct JsonValue
+struct Value
 {
-    uint64_t payload;
+    uint64_t value_;
     uint32_t typeAndFlags;
-    void* comments;
-    int64_t startOffset;
-    int64_t endOffset;
+    void* comments_;
+    int64_t start_;
+    int64_t limit_;
 };
 
-struct JsonReader
+struct Reader
 {
     std::aligned_storage<0xc0, 8>::type parserState;
 };
 
-struct RecursiveSpinLock
+struct BSSpinLock
 {
-    uint32_t owner;
-    long depth;
+    uint32_t OwningThread;
+    long uiLockCount;
 
     void Release()
     {
-        const long previous = depth;
+        const long previous = uiLockCount;
         const long remaining = previous - 1;
         if (!remaining)
         {
-            owner = remaining;
+            OwningThread = remaining;
             _mm_mfence();
-            _InterlockedCompareExchange(&depth, remaining, previous);
+            _InterlockedCompareExchange(&uiLockCount, remaining, previous);
         }
         else
         {
-            _InterlockedDecrement(&depth);
+            _InterlockedDecrement(&uiLockCount);
         }
     }
 };
@@ -948,28 +948,28 @@ struct SettingsTree
     void* root;
 };
 
-struct JsonSettings
+struct BSCompanionConnection
 {
     std::aligned_storage<0x28, 8>::type settingsState;
-    RecursiveSpinLock lock;
-    SettingsTree tree;
+    BSSpinLock ReceptionQueueLock;
+    SettingsTree ReceptionQueue;
 };
 
-void Json_Value_ctor_ValueType(JsonValue* value, uint32_t type);
-JsonReader* Json_Reader_ctor(JsonReader* reader);
-bool Json_Reader_parse_jsoncpp(JsonReader* reader, const char* begin, const char* end,
-                   JsonValue* root, bool collectComments);
-void Json_Reader_dtor(JsonReader* reader);
-void BSSpinLock_Lock(RecursiveSpinLock* lock, uint32_t spinCount);
-void BSTList_Json_Value_BSTListHeapAllocator_AddBack(SettingsTree* tree, const JsonValue* root);
-void Json_Value_dtor(JsonValue* value);
+void Json_Value_ctor_ValueType(Value* value, uint32_t type);
+Reader* Json_Reader_ctor(Reader* reader);
+bool Json_Reader_parse_jsoncpp(Reader* reader, const char* begin, const char* end,
+                   Value* root, bool collectComments);
+void Json_Reader_dtor(Reader* reader);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
+void BSTList_Json_Value_BSTListHeapAllocator_AddBack(SettingsTree* tree, const Value* root);
+void Json_Value_dtor(Value* value);
 
-void BSCompanionConnection_QueueReceivedMessage(JsonSettings* settings, const char* begin, const char* end)
+void BSCompanionConnection_QueueReceivedMessage(BSCompanionConnection* settings, const char* begin, const char* end)
 {
     struct ParseState
     {
-        JsonValue root;
-        JsonReader reader;
+        Value root;
+        Reader reader;
     };
     ParseState parse;
     Json_Value_ctor_ValueType(&parse.root, 0);
@@ -977,9 +977,9 @@ void BSCompanionConnection_QueueReceivedMessage(JsonSettings* settings, const ch
     Json_Reader_dtor(&parse.reader);
     if (parsed)
     {
-        RecursiveSpinLock* lock = &settings->lock;
+        BSSpinLock* lock = &settings->ReceptionQueueLock;
         BSSpinLock_Lock(lock, 0);
-        BSTList_Json_Value_BSTListHeapAllocator_AddBack(&settings->tree, &parse.root);
+        BSTList_Json_Value_BSTListHeapAllocator_AddBack(&settings->ReceptionQueue, &parse.root);
         if (lock)
         {
             lock->Release();
@@ -1128,11 +1128,11 @@ struct ListNodeb0b870
 };
 
 // An object with a spin lock at +0x18 and a circular list at +0x20.
-struct LockedListb0b870
+struct BSCompanionConnection
 {
 	void*            unk00;   // 00
-	void*            unk08;   // 08
-	void*            unk10;   // 10
+	void*            KeepAliveReceiveTimer_iStartTime;   // 08
+	void*            KeepAliveReceiveTimer_iTargetTime;   // 10
 	BSSpinLock       m_lock;  // 18
 	ListNodeb0b870*  m_head;  // 20
 
@@ -1140,7 +1140,7 @@ struct LockedListb0b870
 };
 
 // Under the lock: true when the list has no node or only the head that points back at itself.
-bool LockedListb0b870::BSCompanionConnection_IsSendQueueEmpty()
+bool BSCompanionConnection::BSCompanionConnection_IsSendQueueEmpty()
 {
 	SpinLockGuardb0b870 guard(&m_lock);
 	return !m_head || m_head->m_next == m_head;
@@ -1697,7 +1697,7 @@ Node* List::BuyNode(const Value& value)
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_CreateNode {
 struct Result1;
 
-struct Member10_Result1
+struct Value
 {
 	char data[0x8];
 };
@@ -1705,7 +1705,7 @@ struct Member10_Result1
 struct Result1
 {
 	char pad00[0x10];
-	Member10_Result1 k10;
+	Value k10;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1956,7 +1956,7 @@ void Lambda6bb2d850FuncImpl::_Delete_this(bool deallocate)
 
 // @f4 0x141b0c8e0
 namespace ns_std_Func_impl_Do_call_uchar {
-class Target {
+class BSCompanionConnection {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -1969,7 +1969,7 @@ public:
 
 struct Holder {
     void* unk00;               // 00
-    Target* target;  // 08
+    BSCompanionConnection* target;  // 08
 };
 
 // src: reasoned; slot 6 of the held target with the two values the arguments point to. Name unknown.

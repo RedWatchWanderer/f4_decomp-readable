@@ -50,7 +50,7 @@ void CombatController_AddAimController(OwnerStub* self, CombatAimController* ite
 // @f4 0x1408a5b50
 namespace ns_CombatEventSource_NotifyInternal_CombatActorHitEvent {
 struct Callback;
-struct CallbackTable;
+struct CombatEventSource;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -58,7 +58,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
-bool CombatEventSource_IsRegistered_CombatActorHitEvent(CallbackTable* table, Callback* callback);
+bool CombatEventSource_IsRegistered_CombatActorHitEvent(CombatEventSource* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatActorHitEvent_uiEventID;
 
@@ -133,22 +133,22 @@ struct TableLookup {
     bool found;
 };
 
-struct CallbackTable {
+struct CombatEventSource {
     uint8_t field_00[0xc];
-    uint32_t capacity;
+    uint32_t Map_uiSize;
     uint8_t field_10[0x8];
-    TableEntry* sentinel;
+    TableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
-    TableEntry* entries;
+    TableEntry* Map_pTable;
     BSSpinLock lock;
-    uint32_t enabledMask;
-    uint32_t stamp;
+    uint32_t uiRegisteredEvents;
+    uint32_t uiModifiedCount;
 
     TableEntry* entryFor(uint32_t key, uint32_t hash)
     {
         TableEntry* result = NULL;
-        if (entries) {
-            TableEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -156,7 +156,7 @@ struct CallbackTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         return result;
@@ -172,14 +172,14 @@ struct CallbackTable {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatActorHitEvent(CallbackTable* table, void* argument)
+bool CombatEventSource_NotifyInternal_CombatActorHitEvent(CombatEventSource* table, void* argument)
 {
     bool called = false;
-    if ((table->enabledMask & (1 << CombatEventT_CombatActorHitEvent_uiEventID)) > 0) {
+    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatActorHitEvent_uiEventID)) > 0) {
         ScopedLock guard(&table->lock);
 
         uint32_t key = CombatEventT_CombatActorHitEvent_uiEventID;
-        uint32_t stamp = table->stamp;
+        uint32_t stamp = table->uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
@@ -191,7 +191,7 @@ bool CombatEventSource_NotifyInternal_CombatActorHitEvent(CallbackTable* table, 
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->stamp == stamp || CombatEventSource_IsRegistered_CombatActorHitEvent(table, callback)) {
+                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatActorHitEvent(table, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -205,7 +205,7 @@ bool CombatEventSource_NotifyInternal_CombatActorHitEvent(CallbackTable* table, 
 // @f4 0x1408a5d40
 namespace ns_CombatEventSource_NotifyInternal_CombatAreaChangedEvent {
 struct Callback;
-struct CallbackTable;
+struct CombatEventSource;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -213,7 +213,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
-bool CombatEventSource_IsRegistered_CombatAreaChangedEvent(CallbackTable* table, Callback* callback);
+bool CombatEventSource_IsRegistered_CombatAreaChangedEvent(CombatEventSource* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatAreaChangedEvent_uiEventID;
 
@@ -288,22 +288,22 @@ struct TableLookup {
     bool found;
 };
 
-struct CallbackTable {
+struct CombatEventSource {
     uint8_t field_00[0xc];
-    uint32_t capacity;
+    uint32_t Map_uiSize;
     uint8_t field_10[0x8];
-    TableEntry* sentinel;
+    TableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
-    TableEntry* entries;
+    TableEntry* Map_pTable;
     BSSpinLock lock;
-    uint32_t enabledMask;
-    uint32_t stamp;
+    uint32_t uiRegisteredEvents;
+    uint32_t uiModifiedCount;
 
     TableEntry* entryFor(uint32_t key, uint32_t hash)
     {
         TableEntry* result = NULL;
-        if (entries) {
-            TableEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -311,7 +311,7 @@ struct CallbackTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         return result;
@@ -327,14 +327,14 @@ struct CallbackTable {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatAreaChangedEvent(CallbackTable* table, void* argument)
+bool CombatEventSource_NotifyInternal_CombatAreaChangedEvent(CombatEventSource* table, void* argument)
 {
     bool called = false;
-    if ((table->enabledMask & (1 << CombatEventT_CombatAreaChangedEvent_uiEventID)) > 0) {
+    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatAreaChangedEvent_uiEventID)) > 0) {
         ScopedLock guard(&table->lock);
 
         uint32_t key = CombatEventT_CombatAreaChangedEvent_uiEventID;
-        uint32_t stamp = table->stamp;
+        uint32_t stamp = table->uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
@@ -346,7 +346,7 @@ bool CombatEventSource_NotifyInternal_CombatAreaChangedEvent(CallbackTable* tabl
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->stamp == stamp || CombatEventSource_IsRegistered_CombatAreaChangedEvent(table, callback)) {
+                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatAreaChangedEvent(table, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -360,7 +360,7 @@ bool CombatEventSource_NotifyInternal_CombatAreaChangedEvent(CallbackTable* tabl
 // @f4 0x1408a5f30
 namespace ns_CombatEventSource_NotifyInternal_CombatMeleeAttackEvent {
 struct Callback;
-struct CallbackTable;
+struct CombatEventSource;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -368,7 +368,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
-bool CombatEventSource_IsRegistered_CombatMeleeAttackEvent(CallbackTable* table, Callback* callback);
+bool CombatEventSource_IsRegistered_CombatMeleeAttackEvent(CombatEventSource* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatMeleeAttackEvent_uiEventID;
 
@@ -443,22 +443,22 @@ struct TableLookup {
     bool found;
 };
 
-struct CallbackTable {
+struct CombatEventSource {
     uint8_t field_00[0xc];
-    uint32_t capacity;
+    uint32_t Map_uiSize;
     uint8_t field_10[0x8];
-    TableEntry* sentinel;
+    TableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
-    TableEntry* entries;
+    TableEntry* Map_pTable;
     BSSpinLock lock;
-    uint32_t enabledMask;
-    uint32_t stamp;
+    uint32_t uiRegisteredEvents;
+    uint32_t uiModifiedCount;
 
     TableEntry* entryFor(uint32_t key, uint32_t hash)
     {
         TableEntry* result = NULL;
-        if (entries) {
-            TableEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -466,7 +466,7 @@ struct CallbackTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         return result;
@@ -482,14 +482,14 @@ struct CallbackTable {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatMeleeAttackEvent(CallbackTable* table, void* argument)
+bool CombatEventSource_NotifyInternal_CombatMeleeAttackEvent(CombatEventSource* table, void* argument)
 {
     bool called = false;
-    if ((table->enabledMask & (1 << CombatEventT_CombatMeleeAttackEvent_uiEventID)) > 0) {
+    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatMeleeAttackEvent_uiEventID)) > 0) {
         ScopedLock guard(&table->lock);
 
         uint32_t key = CombatEventT_CombatMeleeAttackEvent_uiEventID;
-        uint32_t stamp = table->stamp;
+        uint32_t stamp = table->uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
@@ -501,7 +501,7 @@ bool CombatEventSource_NotifyInternal_CombatMeleeAttackEvent(CallbackTable* tabl
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->stamp == stamp || CombatEventSource_IsRegistered_CombatMeleeAttackEvent(table, callback)) {
+                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatMeleeAttackEvent(table, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -515,7 +515,7 @@ bool CombatEventSource_NotifyInternal_CombatMeleeAttackEvent(CallbackTable* tabl
 // @f4 0x1408a6120
 namespace ns_CombatEventSource_NotifyInternal_CombatProjectileFiredEvent {
 struct Callback;
-struct CallbackTable;
+struct CombatEventSource;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -523,7 +523,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
-bool CombatEventSource_IsRegistered_CombatProjectileFiredEvent(CallbackTable* table, Callback* callback);
+bool CombatEventSource_IsRegistered_CombatProjectileFiredEvent(CombatEventSource* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatProjectileFiredEvent_uiEventID;
 
@@ -598,22 +598,22 @@ struct TableLookup {
     bool found;
 };
 
-struct CallbackTable {
+struct CombatEventSource {
     uint8_t field_00[0xc];
-    uint32_t capacity;
+    uint32_t Map_uiSize;
     uint8_t field_10[0x8];
-    TableEntry* sentinel;
+    TableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
-    TableEntry* entries;
+    TableEntry* Map_pTable;
     BSSpinLock lock;
-    uint32_t enabledMask;
-    uint32_t stamp;
+    uint32_t uiRegisteredEvents;
+    uint32_t uiModifiedCount;
 
     TableEntry* entryFor(uint32_t key, uint32_t hash)
     {
         TableEntry* result = NULL;
-        if (entries) {
-            TableEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -621,7 +621,7 @@ struct CallbackTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         return result;
@@ -637,14 +637,14 @@ struct CallbackTable {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatProjectileFiredEvent(CallbackTable* table, void* argument)
+bool CombatEventSource_NotifyInternal_CombatProjectileFiredEvent(CombatEventSource* table, void* argument)
 {
     bool called = false;
-    if ((table->enabledMask & (1 << CombatEventT_CombatProjectileFiredEvent_uiEventID)) > 0) {
+    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatProjectileFiredEvent_uiEventID)) > 0) {
         ScopedLock guard(&table->lock);
 
         uint32_t key = CombatEventT_CombatProjectileFiredEvent_uiEventID;
-        uint32_t stamp = table->stamp;
+        uint32_t stamp = table->uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
@@ -656,7 +656,7 @@ bool CombatEventSource_NotifyInternal_CombatProjectileFiredEvent(CallbackTable* 
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->stamp == stamp || CombatEventSource_IsRegistered_CombatProjectileFiredEvent(table, callback)) {
+                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatProjectileFiredEvent(table, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }

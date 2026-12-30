@@ -125,18 +125,18 @@ void HUDActorValueMeterBase_BeginFlashingMeterBar(int64_t *self)
 
 // @f4 0x140a0dd90
 namespace ns_HUDActorValueMeterBase_OnBeginFlashingMeter {
-struct Object
+struct HUDActorValueMeterBase
 {
     void HUDActorValueMeterBase_OnBeginFlashingMeter();
 
     uint8_t unk00[0x400];
-    uint8_t value; // 0x400
+    uint8_t MeterBarFlashing; // 0x400
 };
 
 // Sets the field at 0x400 to 1.
-void Object::HUDActorValueMeterBase_OnBeginFlashingMeter()
+void HUDActorValueMeterBase::HUDActorValueMeterBase_OnBeginFlashingMeter()
 {
-    value = 1;
+    MeterBarFlashing = 1;
 }
 }   // namespace ns_HUDActorValueMeterBase_OnBeginFlashingMeter
 
@@ -192,7 +192,7 @@ int BSFixedString_QLength(void* name);
 const char* BSFixedString_QString(void* name);
 void UIUtils_PlayMenuSound_char(const char* name);
 
-class Object
+class HUDActorValueMeterBase
 {
 public:
     virtual void v0();
@@ -218,7 +218,7 @@ public:
     char name[8];               // 0x3E8
 };
 
-void Object::HUDActorValueMeterBase_onBarFlashedBright()
+void HUDActorValueMeterBase::HUDActorValueMeterBase_onBarFlashedBright()
 {
     if (IsEnabled() && BSFixedString_QLength(name))
         UIUtils_PlayMenuSound_char(BSFixedString_QString(name));
@@ -553,7 +553,7 @@ inline MeterFunction* ConstructMeterFunction(void* memory, HUDActorValueMeterBas
 }
 
 // Array of the meter's bound callbacks.
-struct MeterFunctionArray : BSTArrayHeapAllocator, BSTArrayBase {
+struct UsesBSGFXFunctionHandler : BSTArrayHeapAllocator, BSTArrayBase {
     // Appends one callback pointer.
     void PushBack(MeterFunction* function)
     {
@@ -567,7 +567,7 @@ struct MeterFunctionArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Binds a method of the meter into a new callback and appends it to the array (a null entry when allocation fails).
-void MeterFunctionArray::UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase(HUDActorValueMeterBase* meter, MeterFunction::Method method, void* pMemberFunc, void* arFuncName)
+void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase(HUDActorValueMeterBase* meter, MeterFunction::Method method, void* pMemberFunc, void* arFuncName)
 {
     void* memory = MemoryManager_Allocate(GetMemoryManager(), sizeof(MeterFunction), 0, false);
     MeterFunction* function = memory ? ConstructMeterFunction(memory, meter, method, pMemberFunc, arFuncName) : 0;
@@ -629,7 +629,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: RTTI (HUDActorValueMeterBase), seen only as the parts its destructor destroys.
-struct HUDActorValueMeterBaseView {
+struct HUDActorValueMeterBase {
     char unk000[0x330];
     char part330[8];  // 330
     char unk338[0xa8];
@@ -644,7 +644,7 @@ void HUDMeterBase_dtor(void* object);  // a base part's destructor
 
 // src: RTTI (slot 0 of HUDActorValueMeterBase's vtable: its scalar deleting destructor, written out). Destroys the member at +0x3f0, the member at +0x3e8, the member at +0x3e0, the member at +0x330, the base part,
 // then returns the memory to the engine heap when bit 0 of flags is set.
-void* HUDActorValueMeterBase_scalar_deleting_dtor(HUDActorValueMeterBaseView* object, unsigned int flags)
+void* HUDActorValueMeterBase_scalar_deleting_dtor(HUDActorValueMeterBase* object, unsigned int flags)
 {
     BSFixedString_dtor(object->part3F0);
     BSFixedString_dtor(object->part3E8);

@@ -90,11 +90,11 @@ struct CombatPosition {
     fRadius = arOther.fRadius;
   }
 };
-struct PositionKey {
+struct Key {
   ActorHandle hActor;
   unsigned int ePosition;
-  PositionKey() : hActor(BSUntypedPointerHandle_21_5_hNull), ePosition(0) {}
-  PositionKey &operator=(const PositionKey &other) {
+  Key() : hActor(BSUntypedPointerHandle_21_5_hNull), ePosition(0) {}
+  Key &operator=(const Key &other) {
     if (&other != this)
       hActor = other.hActor;
     ePosition = other.ePosition;
@@ -102,7 +102,7 @@ struct PositionKey {
   }
 };
 struct PositionEntry {
-  PositionKey key;
+  Key key;
   CombatPosition value;
   PositionEntry *pNext;
 };
@@ -115,7 +115,7 @@ struct PositionIterator {
     while (IsEmpty())
       ++pCurrent;
   }
-  void Get(PositionKey &arKey, CombatPosition &arValue) const {
+  void Get(Key &arKey, CombatPosition &arValue) const {
     if (pCurrent) {
       arKey = pCurrent->key;
       arValue.Copy(pCurrent->value);
@@ -240,7 +240,7 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
   PositionIterator it = Map.begin();
   Actor *pActor = apActor;
   while (it != Map.end()) {
-    PositionKey positionKey;
+    Key positionKey;
     CombatPosition reservedPosition;
     it.Get(positionKey, reservedPosition);
     it.Advance();

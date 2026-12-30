@@ -54,38 +54,38 @@ NiInitOptions::NiInitOptions()
 // @f4 0x141b3f930
 namespace ns_NiInitOptions_ctor_NiAllocator {
 // src: reasoned; a pointer with an ownership flag
-struct Owner {
-    void* object;  // 00
-    bool owns;     // 08
+struct NiInitOptions {
+    void* m_pkAllocator;  // 00
+    bool m_bAllocatedInternally;     // 08
 };
 
 // src: reasoned; holds the object without owning it and returns the holder. Name unknown.
-Owner* NiInitOptions_ctor(Owner* holder, void* object)
+NiInitOptions* NiInitOptions_ctor(NiInitOptions* holder, void* object)
 {
-    holder->object = object;
-    holder->owns = false;
+    holder->m_pkAllocator = object;
+    holder->m_bAllocatedInternally = false;
     return holder;
 }
 }   // namespace ns_NiInitOptions_ctor_NiAllocator
 
 // @f4 0x141b3f950
 namespace ns_NiInitOptions_dtor {
-class Object {
+class NiAllocator {
 public:
     virtual void DeletingDestructor(unsigned int flags);
 };
 
 // src: reasoned; a pointer with an ownership flag
-struct Owner {
-    Object* object;  // 00
-    bool owns;                 // 08
+struct NiInitOptions {
+    NiAllocator* m_pkAllocator;  // 00
+    bool m_bAllocatedInternally;                 // 08
 };
 
 // src: reasoned; deletes the held object when the holder owns it. Name unknown.
-void NiInitOptions_dtor(const Owner* holder)
+void NiInitOptions_dtor(const NiInitOptions* holder)
 {
-    if (holder->owns) {
-        Object* object = holder->object;
+    if (holder->m_bAllocatedInternally) {
+        NiAllocator* object = holder->m_pkAllocator;
         if (object) {
             object->DeletingDestructor(1);
         }

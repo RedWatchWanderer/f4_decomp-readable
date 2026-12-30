@@ -40,7 +40,7 @@ public:
 };
 
 // Whose entry does the asking.
-class Owner
+class TESObjectREFR
 {
 public:
     char unknown00[0x48];
@@ -49,25 +49,25 @@ public:
 
 // What the caller is working through: the owner to ask, and the thing to ask it about, held
 // inline from +0x28.
-class Request
+class BGSActionData
 {
 public:
     char unknown00[0x8];
-    Owner* owner;
+    TESObjectREFR* spRef;
     char unknown10[0x18];
-    uint64_t subject;
+    uint64_t AnimEvent;
 };
 
 // AnimationGraph_ProcessEvent  // src: unknown
 //
 // A request that names no owner has no answer to give. The caller's own identity, which arrives
 // ahead of the request, does not enter into the answer.
-bool AnimationGraph_ProcessEvent(void* context, Request* request)
+bool AnimationGraph_ProcessEvent(void* context, BGSActionData* request)
 {
-    Owner* owner = request->owner;
+    TESObjectREFR* owner = request->spRef;
 
     if (owner != 0) {
-        return owner->entry.matches(&request->subject);
+        return owner->entry.matches(&request->AnimEvent);
     }
 
     return false;

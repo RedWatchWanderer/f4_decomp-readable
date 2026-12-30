@@ -17,11 +17,11 @@
 namespace ns_BSNiTriShapeConstructor_ctor {
 
 
-struct Container {
-    RefCounted *owner;
-    void *unk08;
-    void *unk10;
-    void *unk18;
+struct BSNiTriShapeConstructor {
+    RefCounted *spParentNode;
+    void *pVertexArray;
+    void *pColorArray;
+    void *pIndicesArray;
     void *unk20;
 };
 
@@ -30,20 +30,20 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void *lock, void *state);
 
-Container *BSNiTriShapeConstructor_ctor(Container *self, RefCounted *owner)
+BSNiTriShapeConstructor *BSNiTriShapeConstructor_ctor(BSNiTriShapeConstructor *self, RefCounted *owner)
 {
-    self->owner = owner;
+    self->spParentNode = owner;
     if (owner != 0)
         _InterlockedIncrement(&owner->refCount);
 
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->pVertexArray = 0;
+    self->pColorArray = 0;
+    self->pIndicesArray = 0;
     self->unk20 = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    self->unk08 = MemoryManager_Instance_cbuffer.Allocate(0xbfff4, 0, false);
+    self->pVertexArray = MemoryManager_Instance_cbuffer.Allocate(0xbfff4, 0, false);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -64,11 +64,11 @@ Container *BSNiTriShapeConstructor_ctor(Container *self, RefCounted *owner)
     {
         block = 0;
     }
-    self->unk10 = block;
+    self->pColorArray = block;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    self->unk18 = MemoryManager_Instance_cbuffer.Allocate(0x5fffa, 0, false);
+    self->pIndicesArray = MemoryManager_Instance_cbuffer.Allocate(0x5fffa, 0, false);
 
     return self;
 }
@@ -76,11 +76,11 @@ Container *BSNiTriShapeConstructor_ctor(Container *self, RefCounted *owner)
 
 // @f4 0x141d03010
 namespace ns_BSNiTriShapeConstructor_AddTriangles_uint {
-struct Entry
+struct NiPoint3
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t x;
+    uint32_t y;
+    uint32_t z;
 };
 
 struct Source
@@ -92,32 +92,32 @@ struct Source
     uint32_t unk20;
 };
 
-struct Vertex
+struct NiColorA
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t r;
+    uint32_t g;
+    uint32_t b;
+    uint32_t a;
 };
 
-struct Builder
+struct BSNiTriShapeConstructor
 {
-    uint64_t unk00;
-    Entry* entries;
-    Vertex* vertices;
-    uint16_t* indices;
-    uint32_t vertexCount;
-    uint32_t indexCount;
+    uint64_t spParentNode;
+    NiPoint3* pVertexArray;
+    NiColorA* pColorArray;
+    uint16_t* pIndicesArray;
+    uint32_t uiVertexCount;
+    uint32_t uiIndicesCount;
 };
 
-void BSNiTriShapeConstructor_Flush(Builder* builder);
+void BSNiTriShapeConstructor_Flush(BSNiTriShapeConstructor* builder);
 
-void BSNiTriShapeConstructor_AddTriangles(Builder* builder, uint32_t count, const Source* source, const Vertex* vertex)
+void BSNiTriShapeConstructor_AddTriangles(BSNiTriShapeConstructor* builder, uint32_t count, const Source* source, const NiColorA* vertex)
 {
-    if (builder->vertexCount + count > 0xffff || builder->indexCount + count > 0x2fffd)
+    if (builder->uiVertexCount + count > 0xffff || builder->uiIndicesCount + count > 0x2fffd)
         BSNiTriShapeConstructor_Flush(builder);
 
-    Source* destination = (Source*)&builder->entries[builder->vertexCount];
+    Source* destination = (Source*)&builder->pVertexArray[builder->uiVertexCount];
     destination->unk00 = source->unk00;
     destination->unk08 = source->unk08;
     destination->unk10 = source->unk10;
@@ -126,43 +126,43 @@ void BSNiTriShapeConstructor_AddTriangles(Builder* builder, uint32_t count, cons
 
     for (uint32_t i = 0; i < count; ++i)
     {
-        builder->vertices[builder->vertexCount + i] = *vertex;
-        builder->indices[builder->indexCount + i] = (uint16_t)i + (uint16_t)builder->vertexCount;
+        builder->pColorArray[builder->uiVertexCount + i] = *vertex;
+        builder->pIndicesArray[builder->uiIndicesCount + i] = (uint16_t)i + (uint16_t)builder->uiVertexCount;
     }
 
-    builder->vertexCount += count;
-    builder->indexCount += count;
+    builder->uiVertexCount += count;
+    builder->uiIndicesCount += count;
 }
 }   // namespace ns_BSNiTriShapeConstructor_AddTriangles_uint
 
 // @f4 0x141d03100
 namespace ns_BSNiTriShapeConstructor_AddTriangles_uint_ushort {
-struct MeshData {
-    uint64_t unk00;
-    void* vertices;
-    void* unk10;
-    uint16_t* indices;
-    uint32_t vertexCount;
-    uint32_t indexCount;
+struct BSNiTriShapeConstructor {
+    uint64_t spParentNode;
+    void* pVertexArray;
+    void* pColorArray;
+    uint16_t* pIndicesArray;
+    uint32_t uiVertexCount;
+    uint32_t uiIndicesCount;
 };
 
-void BSNiTriShapeConstructor_Flush(MeshData* self);
+void BSNiTriShapeConstructor_Flush(BSNiTriShapeConstructor* self);
 
-void BSNiTriShapeConstructor_AddTriangles_ushort(MeshData* self, uint32_t vertexCount, uint32_t indexCount,
+void BSNiTriShapeConstructor_AddTriangles_ushort(BSNiTriShapeConstructor* self, uint32_t vertexCount, uint32_t indexCount,
                    const void* vertexData, const void* unkData, const uint16_t* indexData)
 {
-    if (self->vertexCount + vertexCount > 0xffff || self->indexCount + indexCount > 0x2fffd)
+    if (self->uiVertexCount + vertexCount > 0xffff || self->uiIndicesCount + indexCount > 0x2fffd)
         BSNiTriShapeConstructor_Flush(self);
 
-    memcpy((uint8_t*)self->vertices + (uint64_t)self->vertexCount * 12, vertexData, (uint64_t)vertexCount * 12);
-    memcpy((uint8_t*)self->unk10 + (uint64_t)self->vertexCount * 16, unkData, (uint64_t)vertexCount * 16);
-    memcpy(self->indices + self->indexCount, indexData, (uint64_t)indexCount * 2);
+    memcpy((uint8_t*)self->pVertexArray + (uint64_t)self->uiVertexCount * 12, vertexData, (uint64_t)vertexCount * 12);
+    memcpy((uint8_t*)self->pColorArray + (uint64_t)self->uiVertexCount * 16, unkData, (uint64_t)vertexCount * 16);
+    memcpy(self->pIndicesArray + self->uiIndicesCount, indexData, (uint64_t)indexCount * 2);
 
     for (uint32_t i = 0; i < indexCount; i++)
-        self->indices[self->indexCount + i] += (uint16_t)self->vertexCount;
+        self->pIndicesArray[self->uiIndicesCount + i] += (uint16_t)self->uiVertexCount;
 
-    self->vertexCount += vertexCount;
-    self->indexCount += indexCount;
+    self->uiVertexCount += vertexCount;
+    self->uiIndicesCount += indexCount;
 }
 }   // namespace ns_BSNiTriShapeConstructor_AddTriangles_uint_ushort
 
@@ -231,7 +231,7 @@ struct Obj1;
 struct Obj2;
 struct Obj3;
 
-struct Ctor
+struct BSNiTriShapeConstructor
 {
     void* spParentNode;
     void* pVertexArray;
@@ -367,7 +367,7 @@ void* ScrapHeap_Allocate(void*, unsigned __int64, unsigned __int64);
 void* memcpy_2(void*, const void*, unsigned __int64);
 void BSGeometry_AttachProperty_NiShadeProperty(void*, void*);
 
-void BSNiTriShapeConstructor_Flush(Ctor* self)
+void BSNiTriShapeConstructor_Flush(BSNiTriShapeConstructor* self)
 {
     if (self->uiVertexCount > 0 && self->uiIndicesCount > 0)
     {

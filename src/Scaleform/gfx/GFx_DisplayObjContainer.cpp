@@ -78,19 +78,19 @@ Object::Object(void* a, void* b, void* c, const Handle& handle)
 
 // @f4 0x1422087f0
 namespace ns_Scaleform_GFx_DisplayList_dtor {
-struct Object;
-struct Object2;
+struct DisplayList;
+struct DepthToIndexContainer;
 struct Object3;
 
-struct Object
+struct DisplayList
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    DepthToIndexContainer* m18; // +0x18
 };
 
-struct Object2
+struct DepthToIndexContainer
 {
-    void* m0; // +0x0
+    void* Array_Data_Data; // +0x0
 };
 
 struct Object3
@@ -111,15 +111,15 @@ struct Object3
 };
 
 extern Object3* Scaleform_Memory_pGlobalHeap;
-void Scaleform_ArrayDataBase_dtor_DisplayEntry(Object*);
+void Scaleform_ArrayDataBase_dtor_DisplayEntry(DisplayList*);
 
-void Scaleform_GFx_DisplayList_dtor(Object* apArg1)
+void Scaleform_GFx_DisplayList_dtor(DisplayList* apArg1)
 {
     void* value2 = apArg1->m18;
     if (apArg1->m18 != 0)
     {
         void* value = apArg1->m18;
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1->m18->m0);
+        Scaleform_Memory_pGlobalHeap->vf12(apArg1->m18->Array_Data_Data);
         Scaleform_Memory_pGlobalHeap->vf12(value);
         value2 = value;
     }
@@ -199,7 +199,7 @@ template const Ptr<GFx::FontManager>& Ptr<GFx::FontManager>::operator=(GFx::Font
 // @f4 0x1422089d0
 namespace ns_Scaleform_GFx_DisplayList_DepthToIndexContainer_scalar_deleting_dtor {
 struct Object;
-struct Object2;
+struct DepthToIndexContainer;
 
 struct Object
 {
@@ -218,16 +218,16 @@ struct Object
     virtual void vf12(void*);
 };
 
-struct Object2
+struct DepthToIndexContainer
 {
-    void* m0; // +0x0
+    void* Array_Data_Data; // +0x0
 };
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-void* Scaleform_GFx_DisplayList_DepthToIndexContainer_scalar_deleting_dtor(Object2* apArg1, int apArg2)
+void* Scaleform_GFx_DisplayList_DepthToIndexContainer_scalar_deleting_dtor(DepthToIndexContainer* apArg1, int apArg2)
 {
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m0);
+    Scaleform_Memory_pGlobalHeap->vf12(apArg1->Array_Data_Data);
     if ((apArg2 & 1) != 0)
     {
         Scaleform_Memory_pGlobalHeap->vf12(apArg1);
@@ -1031,9 +1031,9 @@ MovieDefRootNode* DisplayObjContainer::FindRootNode() const
 
 // @f4 0x142209080
 namespace ns_Scaleform_GFx_DisplayObjContainer_ForceShutdown {
-struct Object;
+struct DisplayObjContainer;
 
-struct Object
+struct DisplayObjContainer
 {
     uint8_t pad0[0xd8];
     unsigned char md8; // +0xd8
@@ -1041,7 +1041,7 @@ struct Object
 
 void Scaleform_GFx_DisplayList_Clear(void*, void*);
 
-void Scaleform_GFx_DisplayObjContainer_ForceShutdown(Object* apArg1)
+void Scaleform_GFx_DisplayObjContainer_ForceShutdown(DisplayObjContainer* apArg1)
 {
     Scaleform_GFx_DisplayList_Clear(&apArg1->md8, apArg1);
 }
@@ -1943,9 +1943,9 @@ bool DisplayObjContainer::Has3D()
 
 // @f4 0x142209dc0
 namespace ns_Scaleform_GFx_DisplayObjContainer_MoveDisplayObject {
-struct Object;
+struct DisplayObjContainer;
 
-struct Object
+struct DisplayObjContainer
 {
     uint8_t pad0[0xd8];
     unsigned char md8; // +0xd8
@@ -1954,7 +1954,7 @@ struct Object
 void Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(void*);
 void Scaleform_GFx_DisplayList_MoveDisplayObject(void*, void*, void*);
 
-void Scaleform_GFx_DisplayObjContainer_MoveDisplayObject(Object* apArg1, void* apArg2)
+void Scaleform_GFx_DisplayObjContainer_MoveDisplayObject(DisplayObjContainer* apArg1, void* apArg2)
 {
     Scaleform_GFx_DisplayList_MoveDisplayObject(&apArg1->md8, apArg1, apArg2);
     Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(apArg1);
@@ -2909,12 +2909,12 @@ void DisplayObjContainer::PropagateFocusGroupMask(unsigned mask)
 namespace ns_Scaleform_GFx_DisplayObjContainer_PropagateKeyEvent {
 struct CountedPtr;
 
-struct Object;
+struct DisplayObjContainer;
 
 void Scaleform_GFx_DisplayList_PropagateKeyEvent(void* self, void* arg1, void* arg2);
 void Scaleform_RefCountNTSImpl_Release(CountedPtr*);
 
-struct Object {
+struct DisplayObjContainer {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -3018,7 +3018,7 @@ struct Object {
     char subD8[0x228];
 };
 
-void Scaleform_GFx_DisplayObjContainer_PropagateKeyEvent(Object* self, void* id, void* pkeyMask)
+void Scaleform_GFx_DisplayObjContainer_PropagateKeyEvent(DisplayObjContainer* self, void* id, void* pkeyMask)
 {
     if (self)
         ++self->refCount;
@@ -3035,23 +3035,23 @@ void Scaleform_GFx_DisplayObjContainer_PropagateKeyEvent(Object* self, void* id,
 
 // @f4 0x14220a440
 namespace ns_Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent {
-struct EventData
+struct EventId
 {
-    int32_t type;
+    int32_t Id;
     uint8_t unk04[0x0d];
-    int8_t value;
+    int8_t ControllerIndex;
 };
 
-struct SubStruct
+struct MovieImpl
 {
     uint8_t unk00[0x2220];
-    uint32_t count;
+    uint32_t MouseCursorCount;
 };
 
-struct SubHolder
+struct ASMovieRootBase
 {
     uint8_t unk00[0x10];
-    SubStruct* sub;
+    MovieImpl* sub;
 };
 
 struct Result
@@ -3064,7 +3064,7 @@ struct Result
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
-    virtual void process(EventData* data);
+    virtual void process(EventId* data);
 };
 
 struct Handler
@@ -3077,7 +3077,7 @@ struct Handler
     virtual Result* getResult();
 };
 
-struct Object
+struct DisplayObjContainer
 {
     virtual void unk00();
     virtual void unk08();
@@ -3142,27 +3142,27 @@ struct Object
 
     int32_t counter;
     uint8_t unk0c[0x14];
-    SubHolder* subHolder;
+    ASMovieRootBase* subHolder;
     uint8_t fill28[0x45];
     uint8_t stateIndex;
     uint8_t unk6e[0x6a];
     uint8_t contextD8[1];
 };
 
-void Scaleform_GFx_InteractiveObject_DoMouseDrag(Object* object, int value, SubStruct* sub);
-void Scaleform_GFx_DisplayList_PropagateMouseEvent(uint8_t* context, EventData* data);
-void* Scaleform_RefCountNTSImpl_Release(Object* object);
+void Scaleform_GFx_InteractiveObject_DoMouseDrag(DisplayObjContainer* object, int value, MovieImpl* sub);
+void Scaleform_GFx_DisplayList_PropagateMouseEvent(uint8_t* context, EventId* data);
+void* Scaleform_RefCountNTSImpl_Release(DisplayObjContainer* object);
 
-void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(Object* object, EventData* data)
+void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer* object, EventId* data)
 {
     if (object)
         ++object->counter;
 
-    if (data->type == 8)
+    if (data->Id == 8)
     {
-        SubStruct* sub = object->subHolder->sub;
-        if (sub->count > 0u)
-            Scaleform_GFx_InteractiveObject_DoMouseDrag(object, static_cast<int>(data->value), sub);
+        MovieImpl* sub = object->subHolder->sub;
+        if (sub->MouseCursorCount > 0u)
+            Scaleform_GFx_InteractiveObject_DoMouseDrag(object, static_cast<int>(data->ControllerIndex), sub);
     }
 
     if (object->shouldProcess())
@@ -3267,9 +3267,9 @@ void DisplayObjContainer::RemoveDisplayObject(int depth, Object* id)
 
 // @f4 0x14220a6e0
 namespace ns_Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_DisplayObjectBase {
-struct Object;
+struct DisplayObjContainer;
 
-struct Object
+struct DisplayObjContainer
 {
     uint8_t pad0[0xd8];
     unsigned char md8; // +0xd8
@@ -3278,7 +3278,7 @@ struct Object
 void* Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(void*);
 void Scaleform_GFx_DisplayList_RemoveEntryAtIndex(void*, void*, void*);
 
-void Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_DisplayObjectBase(Object* apArg1)
+void Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_DisplayObjectBase(DisplayObjContainer* apArg1)
 {
     void* result = Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(&apArg1->md8);
     if ((__int64)result >= 0)

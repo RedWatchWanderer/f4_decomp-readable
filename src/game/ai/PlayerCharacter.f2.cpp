@@ -69,7 +69,7 @@ int BSsprintf_char_uint64(char* aBuffer, unsigned __int64 aBufferSize, const cha
 TESImageSpaceModifier* TESForm_GetFormByEditorID_char(char* aEditorID);
 
 // PlayerCharacter
-struct LocalPlayerCharacter
+struct PlayerCharacter
 {
     char pad00[0x780];
     BSTArrayHeapAllocator modifierStorage;
@@ -79,7 +79,7 @@ struct LocalPlayerCharacter
 };
 
 // PlayerCharacter::UpdateISM
-void PlayerCharacter_UpdateISM(LocalPlayerCharacter* pThis, unsigned short aIndex, float afValue)
+void PlayerCharacter_UpdateISM(PlayerCharacter* pThis, unsigned short aIndex, float afValue)
 {
     if (aIndex >= pThis->modifierCount.size)
         return;
@@ -404,15 +404,15 @@ extern "C" float Actor_GetHeading(void* self);
 extern "C" float fmodf_2(float x, float y);
 extern "C" float DEG_360_PlayerCharacter;
 
-struct Obj {
+struct PlayerCharacter {
     uint8_t unk00[0xBC0];
-    float unkBC0;
+    float fSitHeadingDelta;
 };
 
-extern "C" float PlayerCharacter_GetHeading(Obj* self)
+extern "C" float PlayerCharacter_GetHeading(PlayerCharacter* self)
 {
     float v = Actor_GetHeading(self);
-    v += self->unkBC0;
+    v += self->fSitHeadingDelta;
     float r = fmodf_2(v, DEG_360_PlayerCharacter);
     if (r < 0.0f) {
         r += DEG_360_PlayerCharacter;
@@ -426,12 +426,12 @@ namespace ns_PlayerCharacter_ModGrabUserRotation {
 extern "C" float fmodf_2(float x, float y);
 extern "C" float DEG_360_PlayerCharacter;
 
-struct Cls_140eb0260 {
+struct PlayerCharacter {
     uint8_t unk00[0xb50];
     float f0b50[1];
 };
 
-extern "C" void PlayerCharacter_ModGrabUserRotation(Cls_140eb0260* self, uint8_t index, float delta)
+extern "C" void PlayerCharacter_ModGrabUserRotation(PlayerCharacter* self, uint8_t index, float delta)
 {
     float period = DEG_360_PlayerCharacter;
     float v = delta + self->f0b50[index];
@@ -719,24 +719,24 @@ void PlayerCharacter::ShowStealthMeter(float afDelta) {
 namespace ns_PlayerCharacter_GetTimerforAction {
 extern float real_bf800000;
 
-struct PlayerCharacter_GetTimerforAction_Entry
+struct PlayerActionObject
 {
-    float value;
+    float fTimer;
     float unk04[2];
 };
 
 // Reasoned: the indexed value (12-byte entries at 0xa64), or the default when negative.
-struct PlayerCharacter_GetTimerforAction_Object
+struct PlayerCharacter
 {
     float PlayerCharacter_GetTimerforAction(int32_t index) const;
 
     uint8_t             unk00[0xa64];
-    PlayerCharacter_GetTimerforAction_Entry entries[1]; // 0xa64
+    PlayerActionObject entries[1]; // 0xa64
 };
 
-float PlayerCharacter_GetTimerforAction_Object::PlayerCharacter_GetTimerforAction(int32_t index) const
+float PlayerCharacter::PlayerCharacter_GetTimerforAction(int32_t index) const
 {
-    float v = entries[index].value;
+    float v = entries[index].fTimer;
     if (v < 0.0f)
         return real_bf800000;
     return v;
@@ -2532,7 +2532,7 @@ int lambda_815156861e4a7d0cbf51d9cce21b3f54::operator()(
 
 // @f4 0x140ec7590
 namespace ns_PerkUtilities_CheckComponentRadarDistance {
-struct Object
+struct TESObjectREFR
 {
     void** vtable;
 };
@@ -2547,7 +2547,7 @@ unsigned char BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget(__int64, __i
 float CombatUtilities_CalculateDistanceSquared_NiPoint3(__int64, __int64);
 float CombatUtilities_CalculateBoundDistanceSquared(__int64, __int64);
 
-bool PerkUtilities_CheckComponentRadarDistance(Object* arRef, float afRadarDistance)
+bool PerkUtilities_CheckComponentRadarDistance(TESObjectREFR* arRef, float afRadarDistance)
 {
     uint64_t handle;
     bool result = false;

@@ -183,15 +183,15 @@ void* Create_BSPSysStripUpdateModifier()
 // @f4 0x141cfd8b0
 namespace ns_BSPSysStripUpdateModifier_Update {
 // src: reasoned layout. The strip particle data the modifier updates (its active particle count at +0x14).
-struct StripParticleData {
+struct NiPSysData {
     void* unk00;
     void* unk08;
     uint32_t unk10;
-    uint16_t activeCount;  // 14
+    uint16_t m_usActive;  // 14
 };
 
-float BSStripPSysData_GetPointLastUpdateTime(StripParticleData* data, uint16_t index);  // the time of the particle's last strip point
-void BSStripPSysData_UpdatePoints(StripParticleData* data, uint16_t index, float time, void* system, void* transform);  // adds a strip point
+float BSStripPSysData_GetPointLastUpdateTime(NiPSysData* data, uint16_t index);  // the time of the particle's last strip point
+void BSStripPSysData_UpdatePoints(NiPSysData* data, uint16_t index, float time, void* system, void* transform);  // adds a strip point
 
 // src: RTTI (.?AVBSPSysStripUpdateModifier@@); fields from this function
 class BSPSysStripUpdateModifier {
@@ -208,10 +208,10 @@ public:
 
 // src: RTTI (slot 40 of BSPSysStripUpdateModifier's vtable) and a reasoned name. Adds a new strip point to every
 // active particle whose last point is older than the update interval.
-bool Update(BSPSysStripUpdateModifier* modifier, float time, StripParticleData* data, void* system, void* unused,
+bool Update(BSPSysStripUpdateModifier* modifier, float time, NiPSysData* data, void* system, void* unused,
             void* transform)
 {
-    int count = data->activeCount;
+    int count = data->m_usActive;
     for (uint16_t i = 0; i < count; ++i) {
         if (time - BSStripPSysData_GetPointLastUpdateTime(data, i) > modifier->updateDelta) {
             BSStripPSysData_UpdatePoints(data, i, time, system, transform);

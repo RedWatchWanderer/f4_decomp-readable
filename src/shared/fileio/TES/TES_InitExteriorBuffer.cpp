@@ -21,16 +21,16 @@ inline void* operator new[](size_t size) {
 extern int32_t uGridsToLoad_uValue_str;
 extern int32_t iExteriorBufferSize_uValue_str;
 
-struct SlotCache {
+struct TES {
     void TES_InitExteriorBuffer();
 
     uint8_t unk00[0x68];
-    void** slots;
+    void** pExteriorBuffer;
 };
 
 // Reallocates the slot table for the current grid size.
-void SlotCache::TES_InitExteriorBuffer() {
-    void** old = slots;
+void TES::TES_InitExteriorBuffer() {
+    void** old = pExteriorBuffer;
     if (old) {
         GetMemoryManager().Deallocate(old, false);
     }
@@ -39,7 +39,7 @@ void SlotCache::TES_InitExteriorBuffer() {
         iExteriorBufferSize_uValue_str = needed;
     }
     if (iExteriorBufferSize_uValue_str) {
-        slots = new void*[iExteriorBufferSize_uValue_str];
-        memset(slots, 0, iExteriorBufferSize_uValue_str * sizeof(void*));
+        pExteriorBuffer = new void*[iExteriorBufferSize_uValue_str];
+        memset(pExteriorBuffer, 0, iExteriorBufferSize_uValue_str * sizeof(void*));
     }
 }

@@ -8,10 +8,10 @@
 
 // @f4 0x142567810
 namespace ns_IPathFollowerState_ctor {
-struct DispatchObject142567810 { const void* dispatch; };
+struct IPathFollowerState { const void* dispatch; };
 extern const char IPathFollowerState_vftable[];
 
-DispatchObject142567810* IPathFollowerState_ctor(DispatchObject142567810* self)
+IPathFollowerState* IPathFollowerState_ctor(IPathFollowerState* self)
 {
     self->dispatch = IPathFollowerState_vftable;
     return self;
@@ -116,10 +116,10 @@ Object* PathFollowerStateUpdateData_ctor(Object* apThis, Arg1* apArg1, Arg2* apA
 
 // @f4 0x1425678e0
 namespace ns_ICheckEndReachedFunctor_ctor {
-struct DispatchObject1425678e0 { const void* dispatch; };
+struct ICheckEndReachedFunctor { const void* dispatch; };
 extern const char ICheckEndReachedFunctor_vftable[];
 
-DispatchObject1425678e0* ICheckEndReachedFunctor_ctor(DispatchObject1425678e0* self)
+ICheckEndReachedFunctor* ICheckEndReachedFunctor_ctor(ICheckEndReachedFunctor* self)
 {
     self->dispatch = ICheckEndReachedFunctor_vftable;
     return self;

@@ -300,32 +300,32 @@ void hknpCompositeCompositeCollisionCache::init()
 
 // @f4 0x1418eb0e0
 namespace ns_hknpCompositeCompositeCollisionCache_resetCollisionCacheImpl {
-struct Object;
+struct hknpCompositeCompositeCollisionCache;
 
-struct Object
+struct hknpCompositeCompositeCollisionCache
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
-    unsigned char m14; // +0x14
+    int m_numHits; // +0x10
+    unsigned char m_nmpTimeToLive; // +0x14
     uint8_t pad15[0x3];
-    unsigned char m18; // +0x18
+    unsigned char m_levelOfDetail; // +0x18
     uint8_t pad19[0x7];
-    void* m20; // +0x20
+    void* m_childCacheRange_m_startBlock; // +0x20
     uint8_t pad28[0x4];
-    int m2c; // +0x2c
+    int m_childCacheRange_m_numElements; // +0x2c
     unsigned char m30; // +0x30
 };
 
 void hknpQueryAabbNmpUtil_clearNmp(void*);
 
-int hknpCompositeCompositeCollisionCache_resetCollisionCacheImpl(Object* apArg1)
+int hknpCompositeCompositeCollisionCache_resetCollisionCacheImpl(hknpCompositeCompositeCollisionCache* apArg1)
 {
     hknpQueryAabbNmpUtil_clearNmp(&apArg1->m30);
-    apArg1->m14 = 0;
-    apArg1->m10 = 0;
-    apArg1->m20 = 0;
-    apArg1->m2c = 0;
-    apArg1->m18 = 0;
+    apArg1->m_nmpTimeToLive = 0;
+    apArg1->m_numHits = 0;
+    apArg1->m_childCacheRange_m_startBlock = 0;
+    apArg1->m_childCacheRange_m_numElements = 0;
+    apArg1->m_levelOfDetail = 0;
     return 0;
 }
 }   // namespace ns_hknpCompositeCompositeCollisionCache_resetCollisionCacheImpl

@@ -53,16 +53,16 @@ void* getVtablehkbBlendingTransitionEffectInternalState()
 
 // @f4 0x141de0610
 namespace ns_hkbBlendingTransitionEffectInternalState_ctor {
-struct Object;
+struct hkbBlendingTransitionEffectInternalState;
 
-struct Object
+struct hkbBlendingTransitionEffectInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbBlendingTransitionEffectInternalState_vftable[];
 
-Object* hkbBlendingTransitionEffectInternalState_ctor(Object* apArg1)
+hkbBlendingTransitionEffectInternalState* hkbBlendingTransitionEffectInternalState_ctor(hkbBlendingTransitionEffectInternalState* apArg1)
 {
     apArg1->m0 = hkbBlendingTransitionEffectInternalState_vftable;
     return apArg1;
@@ -85,26 +85,26 @@ public:
 extern LocalObject hkContainerHeapAllocator_s_alloc;
 extern char hkBaseObject_vftable;
 
-struct Object {
+struct hkbBlendingTransitionEffectInternalState {
     const void* const* vtable;
     uint8_t unk08[0x68];
-    void* data;
-    uint32_t unk78;
-    int32_t count;
+    void* m_characterPoseAtBeginningOfTransition_m_data;
+    uint32_t m_characterPoseAtBeginningOfTransition_m_size;
+    int32_t m_characterPoseAtBeginningOfTransition_m_capacityAndFlags;
 };
 
-void hkbBlendingTransitionEffectInternalState_dtor(Object* object)
+void hkbBlendingTransitionEffectInternalState_dtor(hkbBlendingTransitionEffectInternalState* object)
 {
-    object->unk78 = 0;
-    if (object->count >= 0)
+    object->m_characterPoseAtBeginningOfTransition_m_size = 0;
+    if (object->m_characterPoseAtBeginningOfTransition_m_capacityAndFlags >= 0)
     {
-        uint32_t entryCount = static_cast<uint32_t>(object->count) & 0x3fffffffu;
+        uint32_t entryCount = static_cast<uint32_t>(object->m_characterPoseAtBeginningOfTransition_m_capacityAndFlags) & 0x3fffffffu;
         uint32_t bytes = entryCount * 48;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(object->data, bytes);
+        allocator->unk20(object->m_characterPoseAtBeginningOfTransition_m_data, bytes);
     }
-    object->data = 0;
-    object->count = static_cast<int32_t>(0x80000000u);
+    object->m_characterPoseAtBeginningOfTransition_m_data = 0;
+    object->m_characterPoseAtBeginningOfTransition_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     object->vtable = reinterpret_cast<const void* const*>(&hkBaseObject_vftable);
 }
 }   // namespace ns_hkbBlendingTransitionEffectInternalState_dtor

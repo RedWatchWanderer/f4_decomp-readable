@@ -85,12 +85,12 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
 
 // @f4 0x140d0d470
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching {
-struct ResID {
+struct ID {
     uint32_t file;
     uint32_t ext;
     uint32_t dir;
 
-    bool operator==(const ResID& o) const {
+    bool operator==(const ID& o) const {
         uint64_t a = (static_cast<uint64_t>(ext) << 32) | file;
         uint64_t b = (static_cast<uint64_t>(o.ext) << 32) | o.file;
         return (a == b) & (dir == o.dir);
@@ -98,11 +98,11 @@ struct ResID {
 };
 
 struct ScatterEntry {
-    ResID key;
+    ID key;
     uint32_t value;
     ScatterEntry* next;
 
-    ScatterEntry(const ResID& newKey, const uint32_t& newVal, ScatterEntry* nextEntry)
+    ScatterEntry(const ID& newKey, const uint32_t& newVal, ScatterEntry* nextEntry)
         : key(newKey), value(newVal), next(nextEntry) {}
 };
 
@@ -116,11 +116,11 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const ResID* key, const uint32_t* val);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const ID* key, const uint32_t* val);
 };
 
 // src: PC_PDB_2019 0x140d0d470
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ResID* key, const uint32_t* val) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ID* key, const uint32_t* val) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];

@@ -312,9 +312,9 @@ void hkDefaultMemoryTracker_setAssertRemoveAlloc(int64_t self,uint64_t alloc)
 
 // @f4 0x141ac3a10
 namespace ns_hkDefaultMemoryTracker_clearTrackingHistory {
-struct Object;
+struct hkDefaultMemoryTracker;
 
-struct Object
+struct hkDefaultMemoryTracker
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -324,7 +324,7 @@ struct Object
 
 void hkMapBase_clear_uint64(void*);
 
-void hkDefaultMemoryTracker_clearTrackingHistory(Object* apArg1)
+void hkDefaultMemoryTracker_clearTrackingHistory(hkDefaultMemoryTracker* apArg1)
 {
     hkMapBase_clear_uint64(&apArg1->m10);
     hkMapBase_clear_uint64(&apArg1->m20);
@@ -340,11 +340,11 @@ extern hkMemoryAllocator* hkDefaultMemoryTrackerAllocator_s_allocator;
 
 typedef hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> > hkPointerMapBase;
 
-struct FreeLink { FreeLink* next; };
+struct Element { Element* next; };
 
 class hkFreeList {
 public:
-    FreeLink* m_free;
+    Element* m_free;
     unsigned __int64 m_elementSize;
     char pad10[0x30];
     char* m_top;
@@ -356,7 +356,7 @@ protected:
 public:
     void* allocate()
     {
-        FreeLink* p = m_free;
+        Element* p = m_free;
         if (p)
         {
             --m_numFreeElements;

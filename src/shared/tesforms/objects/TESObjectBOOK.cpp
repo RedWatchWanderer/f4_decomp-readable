@@ -114,76 +114,76 @@ void BooksRead_UnregisterSink(Object* object)
 
 // @f4 0x140335d80
 namespace ns_OBJ_BOOK_LoadFrom {
-struct Cls {
-    uint8_t unk00;
+struct OBJ_BOOK {
+    uint8_t cFlags;
     uint8_t unk01[7];
-    uint64_t unk08;
+    uint64_t uTeaches;
     uint8_t unk10[8];
 };
 
-struct Reader {
+struct ScrapStreamer {
     uint8_t unk00[0x10];
-    uint8_t* pos;
-    uint16_t unk18;
+    uint8_t* pLoc;
+    uint16_t usVersion;
 };
 
-extern "C" void OBJ_BOOK_LoadFrom(Cls* self, Reader* reader)
+extern "C" void OBJ_BOOK_LoadFrom(OBJ_BOOK* self, ScrapStreamer* reader)
 {
     uint32_t local = 0;
-    uint8_t* p = reader->pos;
+    uint8_t* p = reader->pLoc;
     uint8_t b0 = *p;
-    self->unk00 = b0;
-    ++reader->pos;
+    self->cFlags = b0;
+    ++reader->pLoc;
 
-    uint8_t* q = reader->pos;
+    uint8_t* q = reader->pLoc;
     uint8_t b1 = *q;
     ++q;
-    reader->pos = q;
+    reader->pLoc = q;
     ++q;
     *reinterpret_cast<uint8_t*>(&local) = b1;
     uint8_t b2 = *(q - 1);
-    reader->pos = q;
+    reader->pLoc = q;
     ++q;
     *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(&local) + 1) = b2;
     uint8_t b3 = *(q - 1);
-    reader->pos = q;
+    reader->pLoc = q;
     *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(&local) + 2) = b3;
     uint8_t b4 = *q;
     ++q;
     *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(&local) + 3) = b4;
-    reader->pos = q;
+    reader->pLoc = q;
 
-    if (reader->unk18 >= 0x81) {
-        uint8_t* r = reader->pos;
+    if (reader->usVersion >= 0x81) {
+        uint8_t* r = reader->pLoc;
         self->unk10[0] = *r;
-        ++reader->pos;
-        uint8_t* pos2 = reader->pos;
+        ++reader->pLoc;
+        uint8_t* pos2 = reader->pLoc;
         self->unk10[1] = *pos2;
-        ++reader->pos;
-        uint8_t* pos3 = reader->pos;
+        ++reader->pLoc;
+        uint8_t* pos3 = reader->pLoc;
         self->unk10[2] = *pos3;
-        ++reader->pos;
-        uint8_t* pos4 = reader->pos;
+        ++reader->pLoc;
+        uint8_t* pos4 = reader->pLoc;
         self->unk10[3] = *pos4;
-        ++reader->pos;
-        uint8_t* pos5 = reader->pos;
+        ++reader->pLoc;
+        uint8_t* pos5 = reader->pLoc;
         std::atomic_signal_fence(std::memory_order_seq_cst);
         self->unk10[4] = *pos5;
-        ++reader->pos;
-        uint8_t* pos6 = reader->pos;
+        ++reader->pLoc;
+        uint8_t* pos6 = reader->pLoc;
         self->unk10[5] = *pos6;
-        ++reader->pos;
-        uint8_t* pos7 = reader->pos;
+        ++reader->pLoc;
+        uint8_t* pos7 = reader->pLoc;
         self->unk10[6] = *pos7;
-        ++reader->pos;
-        uint8_t* pos8 = reader->pos;
+        ++reader->pLoc;
+        uint8_t* pos8 = reader->pLoc;
         self->unk10[7] = *pos8;
-        ++reader->pos;
+        ++reader->pLoc;
     }
 
-    uint8_t flags = self->unk00;
+    uint8_t flags = self->cFlags;
     if ((flags & 4) != 0 || (flags & 1) != 0 || (flags & 0x10) != 0) {
-        self->unk08 = local;
+        self->uTeaches = local;
     }
 }
 }   // namespace ns_OBJ_BOOK_LoadFrom
@@ -206,7 +206,7 @@ extern void* TESObjectBOOK_vftable_IKeywordFormBase[];
 extern void* TESObjectBOOK_vftable_BGSFeaturedItemMessage[];
 
 // Embedded components; each is set up by its own out-of-line routine.
-struct Part1401b2cf0 { void* field00; void BGSLocalizedString_ctor(); };
+struct BGSLocalizedString { void* field00; void BGSLocalizedString_ctor(); };
 struct LocalPart {
     void* field00; void* field08; void* field10; void* field18;
     void* field20; void* field28; void* field30; void* field38;
@@ -215,7 +215,7 @@ struct LocalPart {
 struct Part14015aed0 { void* field00; void* field08; void TESIcon_ctor(); };
 struct Part140169a30 { void* field00; void* field08; void TESValueForm_ctor(); };
 struct Part14016a1e0 { void* field00; void* field08; void TESWeightForm_ctor(); };
-struct Part14014fa00 { void* field00; void* field08; void* field10; void TESDescription_ctor(); };
+struct TESDescription { void* field00; void* field08; void* field10; void TESDescription_ctor(); };
 struct PartCopy { void* field00; void* field08; void BGSDestructibleObjectForm_ctor(); };
 struct Part140142540 { void* field00; void* field08; void* field10; void BGSMessageIcon_ctor(); };
 struct Part140146df0 { void* field00; void* field08; void* field10; void BGSPickupPutdownSounds_ctor(); };
@@ -223,19 +223,19 @@ struct PartType { void* field00; void* field08; void* field10; void* field18; vo
 struct Part { void* field00; void* field08; void BGSFeaturedItemMessage_ctor(); };
 
 // Three pointers at 0x170 that start out empty.
-struct Values170 {
+struct OBJ_BOOK {
     void* value00;
-    void* value08;
+    void* uTeaches;
     void* value10;
-    void Clear() { value00 = 0; value08 = 0; value10 = 0; }
+    void Clear() { value00 = 0; uTeaches = 0; value10 = 0; }
 };
 
-struct Form {
+struct TESObjectBOOK {
     void* vtable;                 // 0x00
     unsigned long long unk08;
     unsigned long long unk10;
-    unsigned short unk18;
-    unsigned char type;           // 0x1a
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;           // 0x1a
     unsigned char unk1b;
     unsigned unk1c;
     unsigned long long unk020;
@@ -248,28 +248,28 @@ struct Form {
     unsigned long long unk058;
     unsigned long long unk060;
     void* vt068;                  // 0x68
-    Part1401b2cf0 part70;
+    BGSLocalizedString part70;
     LocalPart part78;
     Part14015aed0 partb8;
     Part140169a30 partc8;
     Part14016a1e0 partd8;
-    Part14014fa00 parte8;
+    TESDescription parte8;
     PartCopy part100;
     Part140142540 part110;
     Part140146df0 part128;
     PartType part140;
     Part part160;
-    Values170 values170;          // 0x170
-    void* value188;               // 0x188
-    Part14014fa00 part190;        // 0x190
+    OBJ_BOOK values170;          // 0x170
+    void* pInventoryModel;               // 0x188
+    TESDescription part190;        // 0x190
 
     void TESBoundObject_ctor();
     void TESForm_InitializeData();
-    Form* TESObjectBOOK_ctor();
+    TESObjectBOOK* TESObjectBOOK_ctor();
 };
 
 // Builds a form of type 0x1e: base setup, the embedded components, then the final vtables.
-Form* Form::TESObjectBOOK_ctor()
+TESObjectBOOK* TESObjectBOOK::TESObjectBOOK_ctor()
 {
     TESBoundObject_ctor();
     vt068 = TESFullName_vftable;
@@ -300,9 +300,9 @@ Form* Form::TESObjectBOOK_ctor()
     part160.field00 = TESObjectBOOK_vftable_BGSFeaturedItemMessage;
 
     part190.TESDescription_ctor();
-    type = 0x1e;
+    cFormType = 0x1e;
     values170.Clear();
-    value188 = 0;
+    pInventoryModel = 0;
     TESForm_InitializeData();
     return this;
 }
@@ -312,15 +312,15 @@ Form* Form::TESObjectBOOK_ctor()
 namespace ns_TESObjectBOOK_dtor {
 struct ActorValueInfo;
 struct BGSLocalizedString;
-struct BGSMod__Template__Items;
+struct Items;
 struct BSResource__ID;
 struct BSStringPool__Entry;
 struct BSTArray_BGSMod__Template__Item___BSTArrayHeapAllocator_;
 struct OBJ_BOOK;
-union OBJ_BOOK__Teaches;
+union Teaches;
 struct SpellItem;
 struct TESBoundObject;
-struct TESBoundObject__BOUND_DATA;
+struct BOUND_DATA;
 struct TESFileArray;
 struct TESObjectBOOK;
 struct TESObjectSTAT;
@@ -354,12 +354,12 @@ struct BSTArray_BGSMod__Template__Item___BSTArrayHeapAllocator_ {
 static_assert(sizeof(BSTArray_BGSMod__Template__Item___BSTArrayHeapAllocator_) == 24, "size of BSTArray_BGSMod__Template__Item___BSTArrayHeapAllocator_");
 static_assert(offsetof(BSTArray_BGSMod__Template__Item___BSTArrayHeapAllocator_, base_BSTArrayHeapAllocator) == 0, "base_BSTArrayHeapAllocator offset");
 static_assert(offsetof(BSTArray_BGSMod__Template__Item___BSTArrayHeapAllocator_, base_BSTArrayBase) == 16, "base_BSTArrayBase offset");
-struct BGSMod__Template__Items {
+struct Items {
     uint8_t pad_0[8];
     BSTArray_BGSMod__Template__Item___BSTArrayHeapAllocator_ ItemA;
 };
-static_assert(sizeof(BGSMod__Template__Items) == 32, "size of BGSMod__Template__Items");
-static_assert(offsetof(BGSMod__Template__Items, ItemA) == 8, "ItemA offset");
+static_assert(sizeof(Items) == 32, "size of BGSMod__Template__Items");
+static_assert(offsetof(Items, ItemA) == 8, "ItemA offset");
 static_assert(sizeof(BGSModelMaterialSwap) == 64, "size of BGSModelMaterialSwap");
 static_assert(offsetof(BGSModelMaterialSwap, cModel) == 8, "cModel offset");
 static_assert(offsetof(BGSModelMaterialSwap, pTexturesA) == 16, "pTexturesA offset");
@@ -382,19 +382,19 @@ static_assert(sizeof(NiNPShortPoint3) == 6, "size of NiNPShortPoint3");
 static_assert(offsetof(NiNPShortPoint3, x) == 0, "x offset");
 static_assert(offsetof(NiNPShortPoint3, y) == 2, "y offset");
 static_assert(offsetof(NiNPShortPoint3, z) == 4, "z offset");
-union OBJ_BOOK__Teaches {
+union Teaches {
     ActorValueInfo *pActorValueToAdvance;
     SpellItem *pSpell;
     BGSPerk *pPerk;
 };
-static_assert(sizeof(OBJ_BOOK__Teaches) == 8, "size of OBJ_BOOK__Teaches");
-static_assert(offsetof(OBJ_BOOK__Teaches, pActorValueToAdvance) == 0, "pActorValueToAdvance offset");
-static_assert(offsetof(OBJ_BOOK__Teaches, pSpell) == 0, "pSpell offset");
-static_assert(offsetof(OBJ_BOOK__Teaches, pPerk) == 0, "pPerk offset");
+static_assert(sizeof(Teaches) == 8, "size of OBJ_BOOK__Teaches");
+static_assert(offsetof(Teaches, pActorValueToAdvance) == 0, "pActorValueToAdvance offset");
+static_assert(offsetof(Teaches, pSpell) == 0, "pSpell offset");
+static_assert(offsetof(Teaches, pPerk) == 0, "pPerk offset");
 struct OBJ_BOOK {
     uint8_t cFlags;
     uint8_t pad_1[7];
-    OBJ_BOOK__Teaches uTeaches;
+    Teaches uTeaches;
     uint32_t uiTextOffsetX;
     uint32_t uiTextOffsetY;
 };
@@ -405,13 +405,13 @@ static_assert(offsetof(OBJ_BOOK, uiTextOffsetX) == 16, "uiTextOffsetX offset");
 static_assert(offsetof(OBJ_BOOK, uiTextOffsetY) == 20, "uiTextOffsetY offset");
 static_assert(sizeof(TESFileContainer) == 8, "size of TESFileContainer");
 static_assert(offsetof(TESFileContainer, pArray) == 0, "pArray offset");
-struct TESBoundObject__BOUND_DATA {
+struct BOUND_DATA {
     NiNPShortPoint3 BoundMin;
     NiNPShortPoint3 BoundMax;
 };
-static_assert(sizeof(TESBoundObject__BOUND_DATA) == 12, "size of TESBoundObject__BOUND_DATA");
-static_assert(offsetof(TESBoundObject__BOUND_DATA, BoundMin) == 0, "BoundMin offset");
-static_assert(offsetof(TESBoundObject__BOUND_DATA, BoundMax) == 6, "BoundMax offset");
+static_assert(sizeof(BOUND_DATA) == 12, "size of TESBoundObject__BOUND_DATA");
+static_assert(offsetof(BOUND_DATA, BoundMin) == 0, "BoundMin offset");
+static_assert(offsetof(BOUND_DATA, BoundMax) == 6, "BoundMax offset");
 struct TESBoundObject {
     uint8_t pad_0[8];
     TESFileContainer SourceFiles;
@@ -420,9 +420,9 @@ struct TESBoundObject {
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
     uint8_t pad_1b[5];
-    TESBoundObject__BOUND_DATA BoundData;
+    BOUND_DATA BoundData;
     uint8_t pad_2c[4];
-    BGSMod__Template__Items ObjectTemplate;
+    Items ObjectTemplate;
     BGSPreviewTransform PreviewTransform;
     BGSSoundTagComponent SoundTagComponent;
 };
@@ -448,9 +448,9 @@ struct TESObjectBOOK {
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
     uint8_t pad_1b[5];
-    TESBoundObject__BOUND_DATA BoundData;
+    BOUND_DATA BoundData;
     uint8_t pad_2c[4];
-    BGSMod__Template__Items ObjectTemplate;
+    Items ObjectTemplate;
     BGSPreviewTransform PreviewTransform;
     BGSSoundTagComponent SoundTagComponent;
     uint8_t pad_68[8];
@@ -712,14 +712,14 @@ public:
     uint32_t unk3c;
 };
 
-class BookIcon
+class TESTexture
 {
 public:
     virtual void Unk00();
     uint64_t unk08[5];
 };
 
-class BookDescription
+class TESDescription
 {
 public:
     virtual void Unk00();
@@ -733,7 +733,7 @@ public:
     uint64_t unk08;
 };
 
-class BookMessageIcon
+class BGSMessageIcon
 {
 public:
     virtual void Unk00();
@@ -747,14 +747,14 @@ struct TESForm
     uint32_t formID;             // +0x14
 };
 
-struct BookTeaches
+struct OBJ_BOOK
 {
-    uint8_t  flags;
-    uint64_t value;
+    uint8_t  cFlags;
+    uint64_t uTeaches;
 };
 
-class TESObjectBOOK : public BookFormPart, public BookFullName, public BookModel, public BookIcon,
-                      public BookDescription, public BookDestructible, public BookMessageIcon
+class TESObjectBOOK : public BookFormPart, public BookFullName, public BookModel, public TESTexture,
+                      public TESDescription, public BookDestructible, public BGSMessageIcon
 {
 public:
     bool Load(TESFile* file);
@@ -764,10 +764,10 @@ public:
     uint64_t        keywords[4]; // +0x140
     uint64_t        unk160;
     uint64_t        pFeaturedItemMessage;      // +0x168
-    BookTeaches     teaches;     // +0x170
+    OBJ_BOOK     teaches;     // +0x170
     uint64_t        unk180;
     uint64_t        pInventoryModel;      // +0x188
-    BookDescription inventoryText; // +0x190
+    TESDescription inventoryText; // +0x190
 };
 
 uint8_t TESFile_GetTESForm(TESFile* file);
@@ -778,16 +778,16 @@ bool    TESFile_NextChunk(TESFile* file);
 bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void    BGSDestructibleObjectForm_LoadChunk(BookDestructible* part, TESFile* file);
 void    TESForm_LoadData(TESObjectBOOK* form, TESFile* file, void* buffer, uint32_t size);
-void    TESDescription_LoadDescriptionData(BookDescription* description, TESFile* file);
+void    TESDescription_LoadDescriptionData(TESDescription* description, TESFile* file);
 void    TESForm_LoadVMData(TESObjectBOOK* form, TESFile* file);
 void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
 void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void    TESFullName_LoadFullNameChunk(BookFullName* fullName, TESFile* file);
-void    TESFile_GetChunkDataStructStream_OLD_DATA(TESFile* file, BookTeaches* teaches);
-void    TESFile_GetChunkDataStructStream_OBJ_BOOK(TESFile* file, BookTeaches* teaches);
+void    TESFile_GetChunkDataStructStream_OLD_DATA(TESFile* file, OBJ_BOOK* teaches);
+void    TESFile_GetChunkDataStructStream_OBJ_BOOK(TESFile* file, OBJ_BOOK* teaches);
 TESForm* ActorValue_RemapActorValueIndex(uint32_t formID);
-void    TESTexture_LoadTextureChunk(BookIcon* icon, TESFile* file);
-void    BGSMessageIcon_LoadMessageIcon(BookMessageIcon* icon, TESFile* file);
+void    TESTexture_LoadTextureChunk(TESTexture* icon, TESFile* file);
+void    BGSMessageIcon_LoadMessageIcon(BGSMessageIcon* icon, TESFile* file);
 void    TESModel_LoadModelChunk(BookModel* model, TESFile* file);
 void    TESForm_LoadSoundTagComponent(TESObjectBOOK* form, TESFile* file);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
@@ -821,7 +821,7 @@ bool TESObjectBOOK::Load(TESFile* file)
                 TESForm_LoadData(this, file, 0, 0);
             break;
         case 'CSED':
-            TESDescription_LoadDescriptionData(static_cast<BookDescription*>(this), file);
+            TESDescription_LoadDescriptionData(static_cast<TESDescription*>(this), file);
             break;
         case 'DIDE':
             {
@@ -860,15 +860,15 @@ bool TESObjectBOOK::Load(TESFile* file)
             break;
         case 'MAND':
             if (file->version < 0x4e) {
-                BookTeaches old;
+                OBJ_BOOK old;
                 TESFile_GetChunkDataStructStream_OLD_DATA(file, &old);
-                uint8_t flags = old.flags;
-                teaches.flags = flags;
+                uint8_t flags = old.cFlags;
+                teaches.cFlags = flags;
                 if (flags & 1) {
-                    TESForm* form = ActorValue_RemapActorValueIndex((uint32_t)old.value);
-                    teaches.value = form ? form->formID : 0;
+                    TESForm* form = ActorValue_RemapActorValueIndex((uint32_t)old.uTeaches);
+                    teaches.uTeaches = form ? form->formID : 0;
                 } else if (flags & 4) {
-                    teaches.value = old.value;
+                    teaches.uTeaches = old.uTeaches;
                 }
             } else {
                 TESFile_GetChunkDataStructStream_OBJ_BOOK(file, &teaches);
@@ -888,7 +888,7 @@ bool TESObjectBOOK::Load(TESFile* file)
             LoadPattern(file);
             break;
         case 'NOCI':
-            TESTexture_LoadTextureChunk(static_cast<BookIcon*>(this), file);
+            TESTexture_LoadTextureChunk(static_cast<TESTexture*>(this), file);
             break;
         case 'MANZ':
             {
@@ -898,7 +898,7 @@ bool TESObjectBOOK::Load(TESFile* file)
             }
             break;
         case 'OCIM':
-            BGSMessageIcon_LoadMessageIcon(static_cast<BookMessageIcon*>(this), file);
+            BGSMessageIcon_LoadMessageIcon(static_cast<BGSMessageIcon*>(this), file);
             break;
         case 'LDOM':
         case 'DDOM':
@@ -950,8 +950,8 @@ class ActorValueInfo:public TESForm{};
 // src: RTTI
 class BGSPerk:public TESForm{};
 void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);
-class Object_TESObjectBOOK_InitItemImpl:public TESForm { public: char unknown18[0x158]; unsigned char kind; char unknown171[7]; TESForm* effect; void* p180; TESObjectSTAT* object; void TESObjectBOOK_InitItemImpl(); };
-void Object_TESObjectBOOK_InitItemImpl::TESObjectBOOK_InitItemImpl() {
+class TESObjectBOOK:public TESForm { public: char unknown18[0x158]; unsigned char kind; char unknown171[7]; TESForm* effect; void* p180; TESObjectSTAT* object; void TESObjectBOOK_InitItemImpl(); };
+void TESObjectBOOK::TESObjectBOOK_InitItemImpl() {
  if(IsDeleted()) return;
  unsigned id=(unsigned)(size_t)object;
  if(id){TESForm_AddCompileIndex(id,GetFile(-1));object=dynamic_cast<TESObjectSTAT*>(TESForm_GetFormByNumericID(id));}
@@ -1218,29 +1218,29 @@ void* TESObjectBOOK_GetDefaultKeyword()
 namespace ns_TESObjectBOOK_SetActorValueToAdvance {
 void OBJ_BOOK_SetFlag(void* self, int index, void* arg);
 
-struct Holder
+struct TESObjectBOOK
 {
     char pad[0x170];
-    uint8_t flags;
+    uint8_t Data_cFlags;
     char pad2[7];
-    void* target;
+    void* Data_uTeaches;
 
     void TESObjectBOOK_SetActorValueToAdvance(void* p);
 };
 
-void Holder::TESObjectBOOK_SetActorValueToAdvance(void* p)
+void TESObjectBOOK::TESObjectBOOK_SetActorValueToAdvance(void* p)
 {
     if (p) {
-        uint8_t* f = &flags;
-        target = p;
+        uint8_t* f = &Data_cFlags;
+        Data_uTeaches = p;
         *f |= 1;
         for (int i = 0; i < 5; ++i) {
             if (((i - 2) & ~2) == 0)
                 OBJ_BOOK_SetFlag(f, i, 0);
         }
-    } else if (flags & 1) {
-        target = 0;
-        flags &= 0xfe;
+    } else if (Data_cFlags & 1) {
+        Data_uTeaches = 0;
+        Data_cFlags &= 0xfe;
     }
 }
 }   // namespace ns_TESObjectBOOK_SetActorValueToAdvance
@@ -1254,23 +1254,23 @@ class SpellItem;
 
 enum BookFlag { BOOKFLAG_0 = 0, BOOKFLAG_1, BOOKFLAG_2, BOOKFLAG_3, BOOKFLAG_4, BOOKFLAG_COUNT };
 
-struct LocalOBJ_BOOK {
+struct OBJ_BOOK {
     uint8_t cFlags;
     uint8_t pad[7];
-    SpellItem* pTeaches;
+    SpellItem* uTeaches;
 };
 
 // OBJ_BOOK::SetFlag
-extern "C" void OBJ_BOOK_SetFlag(LocalOBJ_BOOK* data, BookFlag eFlag, bool bSet);
+extern "C" void OBJ_BOOK_SetFlag(OBJ_BOOK* data, BookFlag eFlag, bool bSet);
 
-struct LocalTESObjectBOOK {
+struct TESObjectBOOK {
     uint8_t pad[0x170];
-    LocalOBJ_BOOK Data;
+    OBJ_BOOK Data;
 };
 
-void TESObjectBOOK_SetTeaches(LocalTESObjectBOOK* self, SpellItem* apSpell) {
+void TESObjectBOOK_SetTeaches(TESObjectBOOK* self, SpellItem* apSpell) {
     if (apSpell) {
-        self->Data.pTeaches = apSpell;
+        self->Data.uTeaches = apSpell;
         self->Data.cFlags |= 4;
         for (int i = 0; i < BOOKFLAG_COUNT; ++i) {
             if (i == BOOKFLAG_0 || i == BOOKFLAG_4) {
@@ -1278,7 +1278,7 @@ void TESObjectBOOK_SetTeaches(LocalTESObjectBOOK* self, SpellItem* apSpell) {
             }
         }
     } else if (self->Data.cFlags & 4) {
-        self->Data.pTeaches = 0;
+        self->Data.uTeaches = 0;
         self->Data.cFlags &= ~4;
     }
 }
@@ -1288,35 +1288,35 @@ void TESObjectBOOK_SetTeaches(LocalTESObjectBOOK* self, SpellItem* apSpell) {
 namespace ns_TESObjectBOOK_SetPerkToAdd {
 void OBJ_BOOK_SetFlag(void*,unsigned int,unsigned int);
 
-struct StateController {
+struct TESObjectBOOK {
     uint8_t unk000[0x170];
-    uint8_t stateFlags;
+    uint8_t Data_cFlags;
     uint8_t unk171[0x7];
-    void* pendingTarget;
+    void* Data_uTeaches;
 };
 
-void TESObjectBOOK_SetPerkToAdd(StateController* controller, void* target)
+void TESObjectBOOK_SetPerkToAdd(TESObjectBOOK* controller, void* target)
 {
     if (target != 0)
     {
-        controller->pendingTarget = target;
-        controller->stateFlags |= 0x10;
+        controller->Data_uTeaches = target;
+        controller->Data_cFlags |= 0x10;
         for (int index = 0; index < 5; ++index)
         {
             if ((index & ~2) == 0)
             {
-                OBJ_BOOK_SetFlag(&controller->stateFlags, index, 0);
+                OBJ_BOOK_SetFlag(&controller->Data_cFlags, index, 0);
             }
         }
     }
     else
     {
-        uint8_t flags = controller->stateFlags;
+        uint8_t flags = controller->Data_cFlags;
         if (flags & 0x10)
         {
-            controller->pendingTarget = 0;
+            controller->Data_uTeaches = 0;
             flags &= 0xEF;
-            controller->stateFlags = flags;
+            controller->Data_cFlags = flags;
         }
     }
 }
@@ -1377,14 +1377,14 @@ public:
   ExtraDataList *extraList;
   NiAVObject *Get3D() { return Dispatch()->Get3D(this); }
 };
-struct BookData { unsigned char flags; };
+struct OBJ_BOOK { unsigned char flags; };
 struct TESDescription { void *methods; };
 class TESObjectBOOK : public TESForm {
 public:
   char objectAndModel[0xc8];
   TESDescription description;
   char components[0x80];
-  BookData Data;
+  OBJ_BOOK Data;
   virtual bool Activate(TESObjectREFR *, TESObjectREFR *, TESBoundObject *, int);
 };
 struct BookText { char *data; unsigned short length, capacity; BookText():data(0),length(0),capacity(0) {} };
@@ -1438,16 +1438,16 @@ bool TESObjectBOOK::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAc
 // @f4 0x140336e00
 namespace ns_TESObjectBOOK_GetActivateText {
 // The object whose flags choose the log label.  src: reasoned name
-struct Object
+struct TESObjectBOOK
 {
     uint8_t pad000[0x170];
-    uint8_t field170;   // +0x170
+    uint8_t Data_cFlags;   // +0x170
     uint8_t pad171[7];
-    void*   field178;   // +0x178
+    void*   Data_uTeaches;   // +0x178
 };
 
 // The item being described.  src: reasoned name
-struct Item
+struct TESObjectREFR
 {
     uint8_t pad000[8];
 };
@@ -1466,15 +1466,15 @@ extern "C" char* sRead_uValue_str;   // "Read"
 // The line format.  src: string in the executable
 extern "C" char str_s_s_2[];  // "%s\n%s"
 
-extern "C" bool TESObjectREFR_IsCrimeToActivate(Item* item);
-extern "C" char* TESObjectREFR_GetDisplayFullName(Item* item);
+extern "C" bool TESObjectREFR_IsCrimeToActivate(TESObjectREFR* item);
+extern "C" char* TESObjectREFR_GetDisplayFullName(TESObjectREFR* item);
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(Log* log, const char* format, const char* name,
                               const char* action);
 
 // Logs the action that applies to the item.  src: reasoned name
-bool TESObjectBOOK_GetActivateText(Object* self, Item* item, Log* log)
+bool TESObjectBOOK_GetActivateText(TESObjectBOOK* self, TESObjectREFR* item, Log* log)
 {
-    if ((self->field170 & 4) != 0 && self->field178 != NULL)
+    if ((self->Data_cFlags & 4) != 0 && self->Data_uTeaches != NULL)
     {
         const char* action = TESObjectREFR_IsCrimeToActivate(item) ? sSteal_uValue_str : sTake_uValue_str;
         const char* name = TESObjectREFR_GetDisplayFullName(item);
@@ -1679,17 +1679,17 @@ EventSourceState* BooksRead_QEventSource()
 
 // @f4 0x1403372d0
 namespace ns_BooksRead_NotifyOfBookRead {
-struct ObjectFlagRequest {
-  void *object;
-  bool first;
-  bool second;
+struct Event {
+  void *pBook;
+  bool bAdvancedActorValue;
+  bool bAddedPerk;
 };
 extern void *BooksRead_QEventSource();
-extern void BSTEventSource_BooksRead_Event_Notify(void *manager, const ObjectFlagRequest *request);
+extern void BSTEventSource_BooksRead_Event_Notify(void *manager, const Event *request);
 // src: reasoned — dispatches an object and its two state flags through the
 // shared manager.
 void DispatchObjectFlagRequest(void *object, bool first, bool second) {
-  ObjectFlagRequest request = {object, first, second};
+  Event request = {object, first, second};
   void *manager = BooksRead_QEventSource();
   BSTEventSource_BooksRead_Event_Notify(manager, &request);
 }
@@ -1918,38 +1918,38 @@ struct RecordBuffer
 void BSStreamer_ScrapAllocator_Allocate(RecordBuffer* buffer);
 void BSStreamer_ScrapAllocator_Free(RecordBuffer* buffer);
 
-struct SavedValue
+struct OLD_DATA
 {
-    uint8_t flags;  // 00
+    uint8_t cFlags;  // 00
     uint8_t pad01;
     uint16_t pad02;
     uint32_t pad04;
     union
     {
-        uint32_t value32;
-        uint64_t value64;
+        uint32_t uTeaches_eActorValueToAdvance;
+        uint64_t uTeaches;
     };  // 08
 };
 
-struct DataSource
+struct TESFile
 {
     uint8_t unk000;
     uint8_t unk001;
     uint16_t unk002;
     uint32_t unk004;
-    uint64_t unk008;
+    uint64_t pThreadSafeParent;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t ThreadSafeFileMap_pTerminator;
     uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t ThreadSafeFileMap_pTable;
+    uint64_t spPageCache;
+    uint64_t m_pLockedFile;
+    uint64_t m_pFile;
+    uint64_t pFormUserDataBitArray;
+    uint64_t pFormVersionBitArray;
+    uint64_t pFormIDBitArray;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
@@ -2015,38 +2015,38 @@ struct DataSource
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
+    uint64_t m_pBuffer;
     uint64_t unk280;
     uint64_t unk288;
-    uint64_t unk290;
+    uint64_t m_pCurrCell;
     uint64_t unk298;
     uint64_t unk2A0;
     uint64_t unk2A8;
-    uint16_t dataSize;    // 2B0
-    uint16_t pad2B2;
-    uint32_t pad2B4;
-    uint32_t bufferSize;  // 2B8
+    uint16_t m_currentform_sFormVersion;    // 2B0
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
+    uint32_t m_actualChunkSize;  // 2B8
 };
 
-bool TESFile_GetChunkData_uint(DataSource* source, uint8_t* buffer, uint32_t size);
+bool TESFile_GetChunkData_uint(TESFile* source, uint8_t* buffer, uint32_t size);
 
-bool TESFile_GetChunkDataStructStream_OLD_DATA(DataSource* source, SavedValue* result)
+bool TESFile_GetChunkDataStructStream_OLD_DATA(TESFile* source, OLD_DATA* result)
 {
     RecordBuffer buffer;
-    buffer.size = source->bufferSize;
+    buffer.size = source->m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer);
     buffer.cursor = buffer.data;
-    buffer.chunkSize = source->dataSize;
+    buffer.chunkSize = source->m_currentform_sFormVersion;
 
     bool loaded = TESFile_GetChunkData_uint(source, buffer.data, buffer.size);
     if (loaded) {
         uint32_t value = 0;
-        buffer.Read(&result->flags, 1);
+        buffer.Read(&result->cFlags, 1);
         buffer.Read(&value, 4);
-        if (result->flags & 4) {
-            result->value64 = value;
-        } else if (result->flags & 1) {
-            result->value32 = value;
+        if (result->cFlags & 4) {
+            result->uTeaches = value;
+        } else if (result->cFlags & 1) {
+            result->uTeaches_eActorValueToAdvance = value;
         }
     }
 
@@ -2604,17 +2604,17 @@ void BSTArray_DestructItems_BooksRead()
 // @f4 0x1403380b0
 namespace ns_TESObjectBOOK_GetAddsPerk {
 // An object with packed flags at +0x170.  src: reasoned name
-struct Flags {
+struct TESObjectBOOK {
     char unknown000[0x170];
-    uint8_t bits;
+    uint8_t Data_cFlags;
 
     uint32_t TESObjectBOOK_GetAddsPerk() const;
 };
 
 // The 1-bit field at bit 4.
-uint32_t Flags::TESObjectBOOK_GetAddsPerk() const
+uint32_t TESObjectBOOK::TESObjectBOOK_GetAddsPerk() const
 {
-    return (bits >> 4) & 1;
+    return (Data_cFlags >> 4) & 1;
 }
 }   // namespace ns_TESObjectBOOK_GetAddsPerk
 
@@ -2629,17 +2629,17 @@ uint32_t MaskByteAt170By1(const uint8_t* fields) {
 // @f4 0x1403380d0
 namespace ns_TESObjectBOOK_GetCantTake {
 // An object with packed flags at +0x170.  src: reasoned name
-struct Flags {
+struct TESObjectBOOK {
     char unknown000[0x170];
-    uint8_t bits;
+    uint8_t Data_cFlags;
 
     uint32_t TESObjectBOOK_GetCantTake() const;
 };
 
 // The 1-bit field at bit 1.
-uint32_t Flags::TESObjectBOOK_GetCantTake() const
+uint32_t TESObjectBOOK::TESObjectBOOK_GetCantTake() const
 {
-    return (bits >> 1) & 1;
+    return (Data_cFlags >> 1) & 1;
 }
 }   // namespace ns_TESObjectBOOK_GetCantTake
 
@@ -2670,17 +2670,17 @@ void* ConcreteFormFactory_TESObjectBOOK_30_GetFormName(UnkObject* self) {
 // @f4 0x140338100
 namespace ns_TESObjectBOOK_GetHasBeenRead {
 // An object with packed flags at +0x170.  src: reasoned name
-struct Flags {
+struct TESObjectBOOK {
     char unknown000[0x170];
-    uint8_t bits;
+    uint8_t Data_cFlags;
 
     uint32_t TESObjectBOOK_GetHasBeenRead() const;
 };
 
 // The 1-bit field at bit 3.
-uint32_t Flags::TESObjectBOOK_GetHasBeenRead() const
+uint32_t TESObjectBOOK::TESObjectBOOK_GetHasBeenRead() const
 {
-    return (bits >> 3) & 1;
+    return (Data_cFlags >> 3) & 1;
 }
 }   // namespace ns_TESObjectBOOK_GetHasBeenRead
 
@@ -2723,17 +2723,17 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectT
 // @f4 0x140338140
 namespace ns_TESObjectBOOK_GetTeachesSpell {
 // An object with packed flags at +0x170.  src: reasoned name
-struct Flags {
+struct TESObjectBOOK {
     char unknown000[0x170];
-    uint8_t bits;
+    uint8_t Data_cFlags;
 
     uint32_t TESObjectBOOK_GetTeachesSpell() const;
 };
 
 // The 1-bit field at bit 2.
-uint32_t Flags::TESObjectBOOK_GetTeachesSpell() const
+uint32_t TESObjectBOOK::TESObjectBOOK_GetTeachesSpell() const
 {
-    return (bits >> 2) & 1;
+    return (Data_cFlags >> 2) & 1;
 }
 }   // namespace ns_TESObjectBOOK_GetTeachesSpell
 
@@ -2780,27 +2780,27 @@ bool IsInitialEvenOperation(uint32_t operation) {
 // @f4 0x1403381c0
 namespace ns_OLD_DATA_LoadFrom {
 // A buffer being read byte by byte.
-struct ReadBuffer {
+struct ScrapStreamer {
     // Copies the next bytes of the buffer into the value.
     template <class Type>
     void Read(Type& value)
     {
         uint8_t* bytes = reinterpret_cast<uint8_t*>(&value);
         for (uint32_t i = 0; i < sizeof(Type); ++i) {
-            bytes[i] = *cursor++;
+            bytes[i] = *pLoc++;
         }
     }
 
-    uint64_t unk00;
+    uint64_t BufferA;
     uint64_t unk08;
-    const uint8_t* cursor;
+    const uint8_t* pLoc;
 };
 
 // A flagged id: flag 4 keeps it as a 64-bit value, flag 1 as a 32-bit one.
-struct FlaggedId {
-    void OLD_DATA_LoadFrom(ReadBuffer& buffer);
+struct OLD_DATA {
+    void OLD_DATA_LoadFrom(ScrapStreamer& buffer);
 
-    uint8_t flags;
+    uint8_t cFlags;
     union {
         uint64_t wide;
         uint32_t narrow;
@@ -2808,14 +2808,14 @@ struct FlaggedId {
 };
 
 // Reads the flags byte and a 32-bit id from the buffer and stores the id in the form the flags ask for.
-void FlaggedId::OLD_DATA_LoadFrom(ReadBuffer& buffer)
+void OLD_DATA::OLD_DATA_LoadFrom(ScrapStreamer& buffer)
 {
-    buffer.Read(flags);
+    buffer.Read(cFlags);
     uint32_t value = 0;
     buffer.Read(value);
-    if (flags & 4) {
+    if (cFlags & 4) {
         id.wide = value;
-    } else if (flags & 1) {
+    } else if (cFlags & 1) {
         id.narrow = value;
     }
 }
@@ -3071,29 +3071,29 @@ void BSTEventSinkBooksRead_EventPtrArray::BSTArray_BSTEventSink_BooksRead_Event_
 // @f4 0x140338780
 namespace ns_TESObjectBOOK_SetAddsPerk {
 // Per-object channel state; the flags byte comes first.
-struct ChannelBlock
+struct OBJ_BOOK
 {
-    uint8_t flags;
+    uint8_t cFlags;
 };
 
-void OBJ_BOOK_SetFlag(ChannelBlock* block, int channel, uint64_t value);
+void OBJ_BOOK_SetFlag(OBJ_BOOK* block, int channel, uint64_t value);
 
 // Object owning the channel state at 0x170.
-struct ChannelOwner
+struct TESObjectBOOK
 {
     uint8_t pad000[0x170];
-    ChannelBlock channels;  // 0x170
+    OBJ_BOOK Data;  // 0x170
 
     void TESObjectBOOK_SetAddsPerk(bool enable);
 };
 
 // Sets or clears flag 0x10; when setting it, resets channels 0 and 2.
-void ChannelOwner::TESObjectBOOK_SetAddsPerk(bool enable)
+void TESObjectBOOK::TESObjectBOOK_SetAddsPerk(bool enable)
 {
-    ChannelBlock* block = &channels;
+    OBJ_BOOK* block = &Data;
     if (enable)
     {
-        block->flags |= 0x10;
+        block->cFlags |= 0x10;
         for (int channel = 0; channel < 5; ++channel)
         {
             if (channel == 0 || channel == 2)
@@ -3102,7 +3102,7 @@ void ChannelOwner::TESObjectBOOK_SetAddsPerk(bool enable)
     }
     else
     {
-        block->flags &= ~0x10;
+        block->cFlags &= ~0x10;
     }
 }
 }   // namespace ns_TESObjectBOOK_SetAddsPerk
@@ -3131,14 +3131,14 @@ extern "C" void TESObjectBOOK_SetAdvancesActorValue(void* self, uint8_t flag)
 namespace ns_TESObjectBOOK_SetDoesNotTeach {
 void OBJ_BOOK_SetFlag(void* group, unsigned int slot, unsigned int value);
 
-struct SlotOwner {
+struct TESObjectBOOK {
     char unk00[0x170];
     char groups[0x08];
 
     void TESObjectBOOK_SetDoesNotTeach();
 };
 
-void SlotOwner::TESObjectBOOK_SetDoesNotTeach()
+void TESObjectBOOK::TESObjectBOOK_SetDoesNotTeach()
 {
     for (int slot = 0; slot < 5; ++slot) {
         switch (slot) {
@@ -3197,14 +3197,14 @@ extern "C" void TESObjectBOOK_SetTeachesSpell(void* self, uint8_t flag)
 
 // @f4 0x140338960
 namespace ns_OBJ_BOOK_TurnOffTeachingFlagsExcept {
-struct ModeFlags
+struct OBJ_BOOK
 {
-    uint8_t enabled;
+    uint8_t cFlags;
 };
 
-void OBJ_BOOK_SetFlag(ModeFlags* flags, int32_t mode, bool enable);
+void OBJ_BOOK_SetFlag(OBJ_BOOK* flags, int32_t mode, bool enable);
 
-void OBJ_BOOK_TurnOffTeachingFlagsExcept(ModeFlags* flags, int32_t keepMode)
+void OBJ_BOOK_TurnOffTeachingFlagsExcept(OBJ_BOOK* flags, int32_t keepMode)
 {
     for (int32_t mode = 0; mode < 5; ++mode)
     {

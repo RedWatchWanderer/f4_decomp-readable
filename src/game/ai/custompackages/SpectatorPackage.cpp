@@ -115,26 +115,26 @@ bool SpectatorPackage_lambda_4b841932_operator_call(void* context, ManagedObject
 
 // @f4 0x140f589f0
 namespace ns_SpectatorThreatInfo_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct SpectatorThreatInfo;
+struct NiAVObject;
+struct NiNode;
 
-struct Object
+struct SpectatorThreatInfo
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    NiAVObject* spDebugGeometry; // +0x38
 };
 
-struct Object2
+struct NiAVObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x1c];
-    Object3* m28; // +0x28
+    NiNode* m_pkParent; // +0x28
 };
 
-struct Object3
+struct NiNode
 {
     virtual void vf0();
     virtual void vf1();
@@ -200,29 +200,29 @@ struct Object3
     virtual void vf61(void*);
 };
 
-void SpectatorThreatInfo_dtor(Object* apArg1)
+void SpectatorThreatInfo_dtor(SpectatorThreatInfo* apArg1)
 {
-    if (apArg1->m38 != 0)
+    if (apArg1->spDebugGeometry != 0)
     {
-        if (apArg1->m38->m28 != 0)
+        if (apArg1->spDebugGeometry->m_pkParent != 0)
         {
-            apArg1->m38->m28->vf61(apArg1->m38);
+            apArg1->spDebugGeometry->m_pkParent->vf61(apArg1->spDebugGeometry);
         }
-        if (apArg1->m38 != 0)
+        if (apArg1->spDebugGeometry != 0)
         {
-            Object2* value = apArg1->m38;
-            apArg1->m38 = 0;
-            long count0 = _InterlockedDecrement((long*)&value->m8);
+            NiAVObject* value = apArg1->spDebugGeometry;
+            apArg1->spDebugGeometry = 0;
+            long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
             if (count0 == 0)
             {
                 value->vf1();
             }
         }
     }
-    if (apArg1->m38 != 0)
+    if (apArg1->spDebugGeometry != 0)
     {
-        Object2* value2 = apArg1->m38;
-        if (_InterlockedDecrement((long*)&apArg1->m38->m8) == 0)
+        NiAVObject* value2 = apArg1->spDebugGeometry;
+        if (_InterlockedDecrement((long*)&apArg1->spDebugGeometry->m_uiRefCount) == 0)
         {
             value2->vf1();
         }
@@ -232,19 +232,19 @@ void SpectatorThreatInfo_dtor(Object* apArg1)
 
 // @f4 0x140f58a60
 namespace ns_SpectatorThreatInfo_SetupThreatFromActorToCombatTarget {
-struct Object;
+struct Actor;
 struct SpectatorThreatInfo;
 struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
 
-struct Object
+struct Actor
 {
     uint8_t pad0[0x28];
-    int m28;
+    int m_uiRefCount;
     uint8_t pad2c[0x354];
-    int m380;
+    int hCurrentCombatTarget;
 };
 
 struct SpectatorThreatInfo
@@ -283,18 +283,18 @@ struct Object6
 };
 
 extern int BSUntypedPointerHandle_21_5_hNull;
-void* BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void*, Object*);
+void* BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void*, Actor*);
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
 void* TESObjectREFR_SetTargeted(void*, unsigned char);
 void* SpectatorThreatInfo_Update(void*);
 
-void SpectatorThreatInfo_SetupThreatFromActorToCombatTarget(SpectatorThreatInfo* apThis, Object* aSource)
+void SpectatorThreatInfo_SetupThreatFromActorToCombatTarget(SpectatorThreatInfo* apThis, Actor* aSource)
 {
     int tmp;
     void* tmp2;
     void* tmp3;
     int value2;
-    if (aSource != 0 && (aSource->m28 & 0x3ff) == 0)
+    if (aSource != 0 && (aSource->m_uiRefCount & 0x3ff) == 0)
     {
         tmp = BSUntypedPointerHandle_21_5_hNull;
         value2 = BSUntypedPointerHandle_21_5_hNull;
@@ -305,7 +305,7 @@ void SpectatorThreatInfo_SetupThreatFromActorToCombatTarget(SpectatorThreatInfo*
         value2 = tmp;
     }
     apThis->hSource_iBits = value2;
-    apThis->hTarget_iBits = aSource->m380;
+    apThis->hTarget_iBits = aSource->hCurrentCombatTarget;
     tmp2 = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(apThis, &tmp2);
     tmp3 = 0;
@@ -613,7 +613,7 @@ void SpectatorThreatInfo::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 
 // @f4 0x140f58ff0
 namespace ns_SpectatorThreatInfo_LoadGame {
-struct Object;
+struct SpectatorThreatInfo;
 struct Local8;
 
 struct Member4_Object
@@ -626,7 +626,7 @@ struct Member18_Object
 	char data[0x4];
 };
 
-struct Member1c_Object
+struct NiPoint3
 {
 	char data[0xc];
 };
@@ -646,15 +646,15 @@ struct Member35_Object
 	char data[0x8];
 };
 
-struct Object
+struct SpectatorThreatInfo
 {
 	char pad00[0x4];
-	Member4_Object k4;
+	Member4_Object hTarget;
 	Member8_Object k8;
-	unsigned __int64 u10;
+	unsigned __int64 iLastPerceivedTime;
 	Member18_Object k18;
-	Member1c_Object k1c;
-	Member28_Object k28;
+	NiPoint3 LastKnownPosSource;
+	Member28_Object LastKnownPosTarget;
 	Member34_Object k34;
 	Member35_Object k35;
 };
@@ -668,21 +668,21 @@ void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, uns
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(unsigned __int64, void*);
 
-void SpectatorThreatInfo_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void SpectatorThreatInfo_LoadGame(SpectatorThreatInfo* apThis, unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 4, 4);
 	kLocal8.u0 = 0;
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &kLocal8, 8, 8);
 	unsigned __int64 r2 = GetTickCount64();
-	apThis->u10 = r2 - kLocal8.u0;
+	apThis->iLastPerceivedTime = r2 - kLocal8.u0;
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k18, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k1c, 0xc, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k28, 0xc, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->LastKnownPosSource, 0xc, 4);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->LastKnownPosTarget, 0xc, 4);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k34, 1, 1);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k35, 1, 1);
 	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, apThis);
-	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &apThis->k4);
+	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &apThis->hTarget);
 }
 }   // namespace ns_SpectatorThreatInfo_LoadGame
 
@@ -861,11 +861,11 @@ SpectatorPackage::SpectatorPackage() throw() :
 
 // @f4 0x140f592b0
 namespace ns_SpectatorPackage_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct SpectatorPackage;
+struct NiAVObject;
+struct NiNode;
 
-struct Object
+struct SpectatorPackage
 {
     void* m0;
     uint8_t pad8[0xe8];
@@ -873,19 +873,19 @@ struct Object
     uint8_t padf1[0xf];
     unsigned char m100;
     uint8_t pad101[0x7];
-    Object2* m108;
+    NiAVObject* spDebugGeometry;
 };
 
-struct Object2
+struct NiAVObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8;
+    int m_uiRefCount;
     uint8_t padc[0x1c];
-    Object3* m28;
+    NiNode* m_pkParent;
 };
 
-struct Object3
+struct NiNode
 {
     virtual void vf0();
     virtual void vf1();
@@ -948,40 +948,40 @@ struct Object3
     virtual void vf58();
     virtual void vf59();
     virtual void vf60();
-    virtual void vf61(Object2*);
+    virtual void vf61(NiAVObject*);
 };
 
 extern unsigned char SpectatorPackage_vftable[];
-void TESPackage_dtor(Object*);
+void TESPackage_dtor(SpectatorPackage*);
 void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_Clear(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 
-void SpectatorPackage_dtor(Object* apArg1)
+void SpectatorPackage_dtor(SpectatorPackage* apArg1)
 {
-    Object2* spDebugGeometry = apArg1->m108;
+    NiAVObject* spDebugGeometry = apArg1->spDebugGeometry;
     apArg1->m0 = SpectatorPackage_vftable;
     if (spDebugGeometry != 0)
     {
-        if (spDebugGeometry->m28 != 0)
+        if (spDebugGeometry->m_pkParent != 0)
         {
-            spDebugGeometry->m28->vf61(spDebugGeometry);
+            spDebugGeometry->m_pkParent->vf61(spDebugGeometry);
         }
-        if (apArg1->m108 != 0)
+        if (apArg1->spDebugGeometry != 0)
         {
-            Object2* value = apArg1->m108;
-            apArg1->m108 = 0;
-            long count0 = _InterlockedDecrement((long*)&value->m8);
+            NiAVObject* value = apArg1->spDebugGeometry;
+            apArg1->spDebugGeometry = 0;
+            long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
             if (count0 == 0)
             {
                 value->vf1();
             }
         }
     }
-    if (apArg1->m108 != 0)
+    if (apArg1->spDebugGeometry != 0)
     {
-        Object2* value = apArg1->m108;
-        if (_InterlockedDecrement((long*)&value->m8) == 0)
+        NiAVObject* value = apArg1->spDebugGeometry;
+        if (_InterlockedDecrement((long*)&value->m_uiRefCount) == 0)
         {
             value->vf1();
         }
@@ -1111,16 +1111,16 @@ bool SpectatorPackage_IsActorWithinThreatArea(PositionedObject* object, TESObjec
 
 // @f4 0x140f59fe0
 namespace ns_SpectatorPackage_AddThreatFromObject {
-struct Object;
+struct SpectatorPackage;
 struct Object2;
-struct Object3;
+struct TESObjectREFR;
 
-struct Object
+struct SpectatorPackage
 {
     uint8_t pad0[0xf0];
-    void* mf0; // +0xf0
+    void* ThreatInfoList_pBuffer; // +0xf0
     uint8_t padf8[0x8];
-    int m100; // +0x100
+    int ThreatInfoList_iSize; // +0x100
 };
 
 struct Object2
@@ -1141,35 +1141,35 @@ struct Object2
     uint8_t m34_hi; // +0x34
 };
 
-struct Object3
+struct TESObjectREFR
 {
     uint8_t pad0[0xd0];
-    int md0; // +0xd0
-    int md4; // +0xd4
-    int md8; // +0xd8
+    int data_Location_x; // +0xd0
+    int data_Location_y; // +0xd4
+    int data_Location_z; // +0xd8
 };
 
 extern float fAISpectatorThreatDistExplosion_uValue_str;
 extern int BSUntypedPointerHandle_21_5_hNull;
-void SpectatorPackage_ComputeCenterPoint(Object*);
+void SpectatorPackage_ComputeCenterPoint(SpectatorPackage*);
 void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(void*, int);
 extern "C" __declspec(dllimport) void* __stdcall GetTickCount64();
 
-void SpectatorPackage_AddThreatFromObject(Object* apArg1, Object3* apArg2)
+void SpectatorPackage_AddThreatFromObject(SpectatorPackage* apArg1, TESObjectREFR* apArg2)
 {
-    int value = apArg1->m100;
-    BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(&apArg1->mf0, apArg1->m100 + 1);
-    Object2* sub = (Object2*)((uint8_t*)apArg1->mf0 + (((unsigned __int64)(unsigned int)value) << 6));
+    int value = apArg1->ThreatInfoList_iSize;
+    BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(&apArg1->ThreatInfoList_pBuffer, apArg1->ThreatInfoList_iSize + 1);
+    Object2* sub = (Object2*)((uint8_t*)apArg1->ThreatInfoList_pBuffer + (((unsigned __int64)(unsigned int)value) << 6));
     sub->m0 = BSUntypedPointerHandle_21_5_hNull;
     (&sub->m4)[0] = BSUntypedPointerHandle_21_5_hNull;
     sub->m34 = 0x0; sub->m34_hi = 0x1;
     (&sub->m10)[0] = GetTickCount64();
-    sub->m28 = apArg2->md0;
-    sub->m2c = apArg2->md4;
-    sub->m30 = apArg2->md8;
-    sub->m1c = apArg2->md0;
-    sub->m20 = apArg2->md4;
-    sub->m24 = apArg2->md8;
+    sub->m28 = apArg2->data_Location_x;
+    sub->m2c = apArg2->data_Location_y;
+    sub->m30 = apArg2->data_Location_z;
+    sub->m1c = apArg2->data_Location_x;
+    sub->m20 = apArg2->data_Location_y;
+    sub->m24 = apArg2->data_Location_z;
     (&sub->m8)[0] = 3;
     sub->m18 = fAISpectatorThreatDistExplosion_uValue_str;
     SpectatorPackage_ComputeCenterPoint(apArg1);
@@ -2004,34 +2004,34 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void*) throw();
 typedef void (*VFn1)(void*, void*) throw();
 typedef void (*VFn0)(void*) throw();
 
-struct NestedObj { void** vft; };
+struct NiNode { void** vft; };
 
-struct CountedObj
+struct NiAVObject
 {
     void** vft;              // +0x00
     volatile long ref;       // +0x08
     char pad0[0x1c];         // +0x0c .. +0x27
-    NestedObj* nested;       // +0x28
+    NiNode* m_pkParent;       // +0x28
 };
 
 class SpectatorThreatInfo
 {
 public:
     char pad[0x38];          // +0x00 .. +0x37
-    CountedObj* ptr;         // +0x38
+    NiAVObject* ptr;         // +0x38
 
     void release()
     {
-        CountedObj* p1 = ptr;
+        NiAVObject* p1 = ptr;
         if (p1)
         {
-            NestedObj* n = p1->nested;
+            NiNode* n = p1->m_pkParent;
             if (n)
             {
                 void** vft = n->vft;
                 ((VFn1)vft[0x1e8 / 8])(n, p1);
             }
-            CountedObj* p2 = ptr;
+            NiAVObject* p2 = ptr;
             if (p2)
             {
                 ptr = 0;
@@ -2042,7 +2042,7 @@ public:
                 }
             }
         }
-        CountedObj* p3 = ptr;
+        NiAVObject* p3 = ptr;
         if (p3)
         {
             long r = _InterlockedDecrement(&p3->ref);

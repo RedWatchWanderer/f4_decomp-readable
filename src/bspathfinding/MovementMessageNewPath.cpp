@@ -68,7 +68,7 @@ void MovementMessagePathEvent_dtor(char* self)
 namespace ns_MovementMessagePathEvent_Write {
 class MovementMessagePathEvent;
 
-struct Receiver {
+struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -86,7 +86,7 @@ struct Receiver {
 
 // src: RTTI (slot 3 of MovementMessagePathEvent's vtable, shared by its path-complete, failed and cleared messages); the
 // function's name is not known. Hands the message's data (at +0x10) to the receiver's thirteenth virtual function.
-void MovementMessagePathEvent_Write(MovementMessagePathEvent* object, Receiver* receiver)
+void MovementMessagePathEvent_Write(MovementMessagePathEvent* object, BSPathingStreamWrite* receiver)
 {
     receiver->Receive(reinterpret_cast<char*>(object) + 0x10);
 }
@@ -96,7 +96,7 @@ void MovementMessagePathEvent_Write(MovementMessagePathEvent* object, Receiver* 
 namespace ns_MovementMessagePathEvent_Read {
 class MovementMessagePathEvent;
 
-struct Receiver {
+struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -115,7 +115,7 @@ struct Receiver {
 
 // src: RTTI (slot 4 of MovementMessagePathEvent's vtable, shared by its path-complete, failed and cleared messages); the
 // function's name is not known. Hands the message's data (at +0x10) to the receiver's fourteenth virtual function.
-void MovementMessagePathEvent_Read(MovementMessagePathEvent* object, Receiver* receiver)
+void MovementMessagePathEvent_Read(MovementMessagePathEvent* object, BSPathingStreamRead* receiver)
 {
     receiver->Receive(reinterpret_cast<char*>(object) + 0x10);
 }
@@ -154,7 +154,7 @@ MovementMessagePathEvent::MovementMessagePathEvent(const PathEventPtr& d) : door
 namespace ns_MovementMessageNewPath_Write {
 class MovementMessageNewPath;
 
-struct Receiver {
+struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -173,7 +173,7 @@ struct Receiver {
 
 // src: RTTI (slot 3 of the vtables of MovementMessageNewPath and MovementMessageUpdateRequestImmediate); the
 // function's name is not known. Hands the message's path (+0x10) and data (+0x18) to the receiver.
-void MovementMessageNewPath_Write(MovementMessageNewPath* object, Receiver* receiver)
+void MovementMessageNewPath_Write(MovementMessageNewPath* object, BSPathingStreamWrite* receiver)
 {
     char* bytes = reinterpret_cast<char*>(object);
     receiver->ReceivePath(bytes + 0x10);
@@ -183,7 +183,7 @@ void MovementMessageNewPath_Write(MovementMessageNewPath* object, Receiver* rece
 
 // @f4 0x142554230
 namespace ns_MovementMessageNewPath_Read {
-struct Stream
+struct BSPathingStreamRead
 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -196,14 +196,14 @@ struct Stream
 class MovementMessageNewPath
 {
 public:
-    void Read(Stream* stream);
+    void Read(BSPathingStreamRead* stream);
 
     char pad[0x10];
     uint64_t first;     // 0x10
     uint64_t second;    // 0x18
 };
 
-void MovementMessageNewPath::Read(Stream* stream)
+void MovementMessageNewPath::Read(BSPathingStreamRead* stream)
 {
     stream->Serialize1(&first);
     stream->Serialize2(&second);
@@ -282,9 +282,9 @@ MovementMessagePathComplete* MovementMessagePathComplete::MovementMessagePathCom
 namespace ns_MovementMessagePathComplete_dtor {
 struct MessageOperations;
 
-struct NavmeshBounds
+struct BSPathingSolution
 {
-    long referenceCount;
+    long uiRefCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -295,7 +295,7 @@ extern const MessageOperations MovementMessage_vftable;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSPathingSolution_dtor(NavmeshBounds* bounds);
+void BSPathingSolution_dtor(BSPathingSolution* bounds);
 
 inline void FreeMessageData(void* memory)
 {
@@ -304,21 +304,21 @@ inline void FreeMessageData(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-inline void ReleaseBounds(NavmeshBounds* bounds)
+inline void ReleaseBounds(BSPathingSolution* bounds)
 {
-    if (bounds && _InterlockedDecrement(&bounds->referenceCount) == 0)
+    if (bounds && _InterlockedDecrement(&bounds->uiRefCount) == 0)
     {
         BSPathingSolution_dtor(bounds);
         FreeMessageData(bounds);
     }
 }
 
-class PathRequest
+class BSPathingRequest
 {
 public:
-    virtual ~PathRequest();
+    virtual ~BSPathingRequest();
 
-    long referenceCount;
+    long uiRefCount;
 };
 
 struct MovementMessage
@@ -330,13 +330,13 @@ struct MovementMessage
 
 struct MovementMessagePathEvent : MovementMessage
 {
-    PathRequest* pathRequest;
+    BSPathingRequest* pathRequest;
 
     void Destroy()
     {
-        PathRequest* request = pathRequest;
+        BSPathingRequest* request = pathRequest;
         operations = &MovementMessagePathEvent_vftable;
-        if (request && _InterlockedDecrement(&request->referenceCount) == 0)
+        if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
             delete request;
         operations = &MovementMessage_vftable;
     }
@@ -344,14 +344,14 @@ struct MovementMessagePathEvent : MovementMessage
 
 struct MovementMessagePathComplete : MovementMessagePathEvent
 {
-    NavmeshBounds* bounds;
+    BSPathingSolution* bounds;
 
     void MovementMessagePathComplete_dtor();
 };
 
 void MovementMessagePathComplete::MovementMessagePathComplete_dtor()
 {
-    NavmeshBounds* previousBounds = bounds;
+    BSPathingSolution* previousBounds = bounds;
     operations = &MovementMessagePathComplete_vftable;
     ReleaseBounds(previousBounds);
     Destroy();
@@ -396,7 +396,7 @@ void MemoryManager_UpdateInitState(void* pool, unsigned int* initFlag) throw();
 void MemoryManager_Deallocate(void* pool, void* block, unsigned int flags) throw();
 
 
-class PathEventPayload
+class BSPathingRequest
 {
 public:
     virtual void DeleteThis(unsigned int flags) throw() = 0;
@@ -427,12 +427,12 @@ class PathEventPayloadPtr
 public:
     ~PathEventPayloadPtr() throw()
     {
-        PathEventPayload* object = ptr;
+        BSPathingRequest* object = ptr;
         if (object && _InterlockedDecrement(&object->refCount) == 0)
             object->DeleteThis(1);
     }
 
-    PathEventPayload* ptr;
+    BSPathingRequest* ptr;
 };
 
 class MovementMessage
@@ -503,7 +503,7 @@ void MemoryManager_UpdateInitState(void* pool, unsigned int* initFlag) throw();
 void MemoryManager_Deallocate(void* pool, void* block, unsigned int flags) throw();
 
 
-class PathEventPayload
+class BSPathingRequest
 {
 public: // members
     virtual void DeleteThis(unsigned int flags) throw() = 0;
@@ -534,12 +534,12 @@ class PathEventPayloadPtr
 public: // members
     ~PathEventPayloadPtr() throw()
     {
-        PathEventPayload* object = ptr;
+        BSPathingRequest* object = ptr;
         if (object && _InterlockedDecrement(&object->refCount) == 0)
             object->DeleteThis(1);
     }
 
-    PathEventPayload* ptr;
+    BSPathingRequest* ptr;
 };
 
 class MovementMessage
@@ -1438,20 +1438,20 @@ void* MovementMessagePathComplete_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142554fa0
 namespace ns_MovementMessagePathEvent_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct MovementMessagePathEvent;
+struct BSPathingRequest;
 
-struct Object
+struct MovementMessagePathEvent
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    BSPathingRequest* spRequest; // +0x10
 };
 
-struct Object2
+struct BSPathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -1462,13 +1462,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* MovementMessagePathEvent_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* MovementMessagePathEvent_scalar_deleting_dtor(MovementMessagePathEvent* apArg1, int apArg2)
 {
     apArg1->m0 = MovementMessagePathEvent_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->spRequest != 0)
     {
-        Object2* value = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
+        BSPathingRequest* value = apArg1->spRequest;
+        if (_InterlockedDecrement((long*)&apArg1->spRequest->uiRefCount) == 0)
         {
             value->vf0(1);
         }

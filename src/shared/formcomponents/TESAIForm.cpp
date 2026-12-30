@@ -113,9 +113,9 @@ TESAIForm::TESAIForm()
 
 // @f4 0x14014c920
 namespace ns_TESAIForm_dtor {
-struct Object;
+struct TESAIForm;
 
-struct Object
+struct TESAIForm
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -127,7 +127,7 @@ extern void* BaseFormComponent_vftable[];
 void PackageList_FreePackageList(void*);
 void PackageList_dtor(void*);
 
-void TESAIForm_dtor(Object* apThis)
+void TESAIForm_dtor(TESAIForm* apThis)
 {
 	apThis->pVtable = TESAIForm_vftable;
 	PackageList_FreePackageList(&apThis->k18);
@@ -183,9 +183,9 @@ void TESAIForm::InitializeDataComponent()
 
 // @f4 0x14014c990
 namespace ns_TESAIForm_ClearDataComponent {
-struct Object;
+struct TESAIForm;
 
-struct Object
+struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -193,7 +193,7 @@ struct Object
 
 void PackageList_FreePackageList(void*);
 
-void TESAIForm_ClearDataComponent(Object* apArg1)
+void TESAIForm_ClearDataComponent(TESAIForm* apArg1)
 {
     PackageList_FreePackageList(&apArg1->m18);
 }
@@ -355,7 +355,7 @@ void TESAIForm_SetAggression(uint64_t self, uint64_t acAggression, uint64_t abAd
 // @f4 0x14014cab0
 namespace ns_TESAIForm_GetAssistance {
 // An object with packed flags at +0x8.  src: reasoned name
-struct Flags {
+struct TESAIForm {
     char unknown000[0x8];
     uint32_t bits;
 
@@ -363,7 +363,7 @@ struct Flags {
 };
 
 // The 2-bit field at bit 18.
-uint32_t Flags::TESAIForm_GetAssistance() const
+uint32_t TESAIForm::TESAIForm_GetAssistance() const
 {
     return (bits >> 18) & 3;
 }
@@ -505,7 +505,7 @@ float TESAIForm_GetConfidenceLevel_float(float a_time)
 // @f4 0x14014cbf0
 namespace ns_TESAIForm_GetConfidence {
 // An object with packed flags at +0x8.  src: reasoned name
-struct Flags {
+struct TESAIForm {
     char unknown000[0x8];
     uint32_t bits;
 
@@ -513,7 +513,7 @@ struct Flags {
 };
 
 // The 3-bit field at bit 2.
-uint32_t Flags::TESAIForm_GetConfidence() const
+uint32_t TESAIForm::TESAIForm_GetConfidence() const
 {
     return (bits >> 2) & 7;
 }
@@ -679,17 +679,17 @@ struct TESForm {
     virtual void SetChanged(uint32_t flags);
 };
 
-struct AIData {
-    uint8_t aggro;
-    uint8_t confidence;
-    uint8_t energy;
-    uint8_t responsibility;
-    uint8_t unk04;
-    uint8_t mood;
-    uint8_t aggroRadiusBehavior;
+struct AIDATA {
+    uint8_t cAggression;
+    uint8_t cConfidence;
+    uint8_t cEnergy;
+    uint8_t cMorality;
+    uint8_t cUnused;
+    uint8_t cAssistance;
+    uint8_t bAggroRadius;
     uint8_t unk07;
     uint32_t radii[3];
-    uint8_t noSlowApproach;
+    uint8_t bNoSlowApproach;
 };
 
 struct TESAIForm {
@@ -706,41 +706,41 @@ struct TESAIForm {
     uint8_t unk12[2];
     uint32_t noSlowApproach : 1;
 
-    void SetAIData(const AIData* data);
+    void SetAIData(const AIDATA* data);
 };
 
-void TESAIForm::SetAIData(const AIData* data) {
+void TESAIForm::SetAIData(const AIDATA* data) {
     if (!data) {
         return;
     }
     TESForm* form = (TESForm*)((uintptr_t)this - 0xF8);
-    aggro = data->aggro;
+    aggro = data->cAggression;
     if (form) {
         form->SetChanged(8);
     }
-    mood = data->mood;
+    mood = data->cAssistance;
     if (form) {
         form->SetChanged(8);
     }
-    confidence = data->confidence;
+    confidence = data->cConfidence;
     if (form) {
         form->SetChanged(8);
     }
-    energy = data->energy;
+    energy = data->cEnergy;
     if (form) {
         form->SetChanged(8);
     }
-    if (data->responsibility < 4) {
-        responsibility = data->responsibility;
+    if (data->cMorality < 4) {
+        responsibility = data->cMorality;
         if (form) {
             form->SetChanged(8);
         }
     }
-    aggroRadiusBehavior = data->aggroRadiusBehavior;
+    aggroRadiusBehavior = data->bAggroRadius;
     if (form) {
         form->SetChanged(8);
     }
-    noSlowApproach = data->noSlowApproach;
+    noSlowApproach = data->bNoSlowApproach;
     for (int i = 0; i < 3; ++i) {
         uint32_t r = data->radii[i];
         radii[i] = (uint16_t)(r < 0xFFFF ? r : 0xFFFF);
@@ -756,7 +756,7 @@ void TESAIForm::SetAIData(const AIData* data) {
 
 // @f4 0x14014ce70
 namespace ns_TESAIForm_HasAnAggroRadius {
-struct Object
+struct TESAIForm
 {
     uint32_t TESAIForm_HasAnAggroRadius() const;
 
@@ -766,7 +766,7 @@ struct Object
 };
 
 // Returns flag bit 20.
-uint32_t Object::TESAIForm_HasAnAggroRadius() const
+uint32_t TESAIForm::TESAIForm_HasAnAggroRadius() const
 {
     return flag;
 }
@@ -810,15 +810,15 @@ unsigned TESAIForm_GetNoSlowApproachAggroRadius(unsigned* values) {
 
 // @f4 0x14014cec0
 namespace ns_TESAIForm_SetNoSlowApproachAggroRadius {
-struct Object;
+struct TESAIForm;
 
-struct Object
+struct TESAIForm
 {
 	char pad00[0x14];
 	unsigned int u14;
 };
 
-void TESAIForm_SetNoSlowApproachAggroRadius(Object* apThis, unsigned char auiArg1)
+void TESAIForm_SetNoSlowApproachAggroRadius(TESAIForm* apThis, unsigned char auiArg1)
 {
 	apThis->u14 = apThis->u14 & 0xfffffffe;
 	apThis->u14 = apThis->u14 | ((unsigned char)auiArg1 & 1);
@@ -854,9 +854,9 @@ extern "C" void TESAIForm_SetAggroRadius(void* self, uint32_t index, uint32_t va
 
 // @f4 0x14014cf30
 namespace ns_TESAIForm_HasPackage {
-struct Object;
+struct TESAIForm;
 
-struct Object
+struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -864,7 +864,7 @@ struct Object
 
 void PackageList_HasPackage(void*);
 
-void TESAIForm_HasPackage(Object* apArg1)
+void TESAIForm_HasPackage(TESAIForm* apArg1)
 {
     PackageList_HasPackage(&apArg1->m18);
 }
@@ -884,9 +884,9 @@ void TESAIForm_AddPackage(void* record, void* item)
 
 // @f4 0x14014cf50
 namespace ns_TESAIForm_MovePackage {
-struct Object;
+struct TESAIForm;
 
-struct Object
+struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -894,7 +894,7 @@ struct Object
 
 void PackageList_MovePackage(void*);
 
-void TESAIForm_MovePackage(Object* apArg1)
+void TESAIForm_MovePackage(TESAIForm* apArg1)
 {
     PackageList_MovePackage(&apArg1->m18);
 }
@@ -902,9 +902,9 @@ void TESAIForm_MovePackage(Object* apArg1)
 
 // @f4 0x14014cf60
 namespace ns_TESAIForm_InsertPackageAt {
-struct Object;
+struct TESAIForm;
 
-struct Object
+struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -912,7 +912,7 @@ struct Object
 
 void PackageList_InsertPackageAt(void*);
 
-void TESAIForm_InsertPackageAt(Object* apArg1)
+void TESAIForm_InsertPackageAt(TESAIForm* apArg1)
 {
     PackageList_InsertPackageAt(&apArg1->m18);
 }
@@ -920,9 +920,9 @@ void TESAIForm_InsertPackageAt(Object* apArg1)
 
 // @f4 0x14014cf70
 namespace ns_TESAIForm_DeletePackage {
-struct Object;
+struct TESAIForm;
 
-struct Object
+struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -930,7 +930,7 @@ struct Object
 
 void PackageList_RemovePackage(void*);
 
-void TESAIForm_DeletePackage(Object* apArg1)
+void TESAIForm_DeletePackage(TESAIForm* apArg1)
 {
     PackageList_RemovePackage(&apArg1->m18);
 }

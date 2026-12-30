@@ -220,10 +220,10 @@ public:
     hkBaseObject() {}
 };
 struct hkArrayRaw { void* data; int size; int capAndFlags; };
-struct hkbBlenderGeneratorInternalState_x {
+struct hkbBlenderGeneratorInternalState {
     void* vt; int ref; int pad;
-    hkArrayRaw children;
-    hkArrayRaw weights;
+    hkArrayRaw m_childrenInternalStates;
+    hkArrayRaw m_sortedChildren;
 };
 static void hkArrayClear(hkArrayRaw& a, int elemSize)
 {
@@ -233,10 +233,10 @@ static void hkArrayClear(hkArrayRaw& a, int elemSize)
     a.data = 0;
     a.capAndFlags = 0x80000000;
 }
-void hkbBlenderGeneratorInternalState_dtor(hkbBlenderGeneratorInternalState_x* self)
+void hkbBlenderGeneratorInternalState_dtor(hkbBlenderGeneratorInternalState* self)
 {
-    hkArrayClear(self->weights, 2);
-    hkArrayClear(self->children, 2);
+    hkArrayClear(self->m_sortedChildren, 2);
+    hkArrayClear(self->m_childrenInternalStates, 2);
     new (self) hkBaseObject();
 }
 }   // namespace ns_hkbBlenderGeneratorInternalState_dtor

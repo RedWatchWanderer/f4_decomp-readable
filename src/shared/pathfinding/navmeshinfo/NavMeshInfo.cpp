@@ -356,14 +356,14 @@ public:
 };
 
 // An object with an intrusive reference count at +8.
-struct RefCountedEntry8 {
+struct BSPathingDoor {
     void* m_unk00;
     volatile long m_refCount;
 };
 
 // A smart pointer to such an object: copying it takes a reference.
 struct EntryPointer8 {
-    RefCountedEntry8* m_object;
+    BSPathingDoor* m_object;
 
     EntryPointer8(const EntryPointer8& a_rhs) :
         m_object(a_rhs.m_object)

@@ -123,7 +123,7 @@ struct IKeywordFormBase
 };
 
 // src: PDB 1.10.155
-struct ObjectReferenceData
+struct TESBoundObject
 {
     unsigned char pad0[0x1a];
     unsigned char cFormType;
@@ -135,7 +135,7 @@ struct TESObjectREFR
     unsigned char pad0[0x50];
     IKeywordFormBase keywordFormBase;
     unsigned char pad1[0x88];
-    ObjectReferenceData* data;
+    TESBoundObject* data;
 };
 
 extern "C"
@@ -189,22 +189,22 @@ extern void* KeywordNoPackageLockUnlockDO_SC_pForm;
 
 struct A2 { void** vtbl; };
 
-struct SubE0 { char pad[0x1a]; uint8_t flags; };
+struct TESBoundObject { char pad[0x1a]; uint8_t flags; };
 
 struct Sub50 { void** vtbl; };
 
-struct A1 {
+struct TESObjectREFR {
     char pad0[0x50];
     Sub50 sub50;
     char pad1[0xe0 - 0x50 - sizeof(Sub50)];
-    SubE0* subE0;
+    TESBoundObject* data_pObjectReference;
 };
 
 typedef bool (*VFn0)(A2*, int);
 typedef bool (*VFn1)(Sub50*, void*, int);
 
 // Validates the object's current state before registering a deferred callback.  src: reasoned name
-bool AIProcessUtils_LockDoorsatLocation(A1* apRef, A2* aiFilterData)
+bool AIProcessUtils_LockDoorsatLocation(TESObjectREFR* apRef, A2* aiFilterData)
 {
     if (!aiFilterData)
         return false;
@@ -212,7 +212,7 @@ bool AIProcessUtils_LockDoorsatLocation(A1* apRef, A2* aiFilterData)
         return false;
     if (!apRef)
         return false;
-    if (apRef->subE0->flags != 0x20)
+    if (apRef->data_pObjectReference->flags != 0x20)
         return false;
 
     bool flag = false;
@@ -325,22 +325,22 @@ extern "C" void AIProcess_UpdateMissedPackages(void* self, void* arg, bool flag)
 extern "C" void Actor_Process(void* self, float xmm1);
 extern "C" int iSecondsToSleepPerUpdate_uValue_str;
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[8];
-    void* field08;
-    void* field10;
+    void* pMiddleHigh;
+    void* pHigh;
 };
 
-extern "C" void AIProcess_Update_float(Cls* self, void* arg, float xmm2)
+extern "C" void AIProcess_Update_float(AIProcess* self, void* arg, float xmm2)
 {
     if (arg == nullptr) {
         return;
     }
-    if (self->field10 != nullptr) {
+    if (self->pHigh != nullptr) {
         AIProcess_UpdateHigh_float(self, arg);
         return;
     }
-    if (self->field08 != nullptr) {
+    if (self->pMiddleHigh != nullptr) {
         AIProcess_UpdateMiddleHigh_float(self, arg);
         return;
     }
@@ -358,22 +358,22 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-struct Owner
+struct AIProcess
 {
     uint8_t unk00[0x20];
-    void* target;
+    void* CurrentPackage_pPackage;
 };
 
 Vector3* TESPackage_GetLocationCoord(void* target, Vector3* out);
 
-Vector3* AIProcess_GetCurrentPackageLocation(Owner* owner, Vector3* out)
+Vector3* AIProcess_GetCurrentPackageLocation(AIProcess* owner, Vector3* out)
 {
     Vector3* source;
     Vector3 fallback;
 
-    if (owner->target != 0)
+    if (owner->CurrentPackage_pPackage != 0)
     {
-        source = TESPackage_GetLocationCoord(owner->target, &fallback);
+        source = TESPackage_GetLocationCoord(owner->CurrentPackage_pPackage, &fallback);
     }
     else
     {
@@ -483,14 +483,14 @@ bool AIProcess::CheckforNewPackage(Actor* actor, bool force)
 
 // @f4 0x140e29120
 namespace ns_AIProcess_ComputeLastTimeProcessed {
-struct Object;
+struct AIProcess;
 
-struct Object
+struct AIProcess
 {
 	char pad00[0x48];
-	float f48;
-	unsigned int u4c;
-	unsigned int u50;
+	float fHourLastProcessed;
+	unsigned int fTimeAdjustmentsMade;
+	unsigned int iDateLastProcessed;
 };
 
 extern float AIProcess_fCurrentGameHour;
@@ -498,35 +498,35 @@ extern unsigned int AIProcess_iCurrentGameYear;
 extern signed char AIProcess_cCurrentGameDay;
 extern unsigned int AIProcess_eCurrentGameMonth;
 
-void AIProcess_ComputeLastTimeProcessed(Object* apThis)
+void AIProcess_ComputeLastTimeProcessed(AIProcess* apThis)
 {
 	float v0 = AIProcess_fCurrentGameHour;
-	apThis->u4c = 0;
-	apThis->f48 = v0;
+	apThis->fTimeAdjustmentsMade = 0;
+	apThis->fHourLastProcessed = v0;
 	unsigned int v1 = AIProcess_cCurrentGameDay;
-	apThis->u50 = (((AIProcess_iCurrentGameYear << 4) | AIProcess_eCurrentGameMonth) << 9) | v1;
+	apThis->iDateLastProcessed = (((AIProcess_iCurrentGameYear << 4) | AIProcess_eCurrentGameMonth) << 9) | v1;
 }
 }   // namespace ns_AIProcess_ComputeLastTimeProcessed
 
 // @f4 0x140e29160
 namespace ns_AIProcess_IsWandering {
-struct Object;
-struct Type1_20;
+struct AIProcess;
+struct TESPackage;
 struct Glob;
 struct Elem3_0;
 
-struct Object
+struct AIProcess
 {
 	char pad00[0x20];
-	Type1_20* p20;
+	TESPackage* CurrentPackage_pPackage;
 	char pad28[0xc];
-	unsigned int u34;
+	unsigned int CurrentPackage_iCurrentProcedureIndex;
 };
 
-struct Type1_20
+struct TESPackage
 {
 	char pad00[0xc0];
-	int uc0;
+	int ePROCEDURE_TYPE;
 };
 
 struct Glob
@@ -541,16 +541,16 @@ struct Elem3_0
 
 extern Glob Procedure_Action;
 unsigned __int64 AIProcess_GetRunOncePackage_AIProcess_MiddleHigh();
-unsigned int AIProcess_GetRunOnceProcedureIndex(Object*);
+unsigned int AIProcess_GetRunOnceProcedureIndex(AIProcess*);
 
-unsigned char AIProcess_IsWandering(Object* apThis)
+unsigned char AIProcess_IsWandering(AIProcess* apThis)
 {
-	Type1_20* p202 = apThis->p20;
+	TESPackage* p202 = apThis->CurrentPackage_pPackage;
 	Elem3_0* v4;
 	v4 = (Elem3_0*)p202;
 	if (p202)
 	{
-	int uc02 = p202->uc0;
+	int uc02 = p202->ePROCEDURE_TYPE;
 	unsigned __int64 middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh();
 	unsigned int v2;
 	if (middleHigh)
@@ -560,7 +560,7 @@ unsigned char AIProcess_IsWandering(Object* apThis)
 	}
 	else
 	{
-	v2 = apThis->u34;
+	v2 = apThis->CurrentPackage_iCurrentProcedureIndex;
 	}
 	Elem3_0* v3 = (Elem3_0*)Procedure_Action.a0[uc02];
 	if (v3->a0[(int)v2] == 1)
@@ -598,50 +598,50 @@ void AIProcess_SetLastTimeProcessed(FloatState* object, float value, uint8_t fla
 
 // @f4 0x140e29200
 namespace ns_AIProcess_GetProcessedDay {
-struct Self {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    void* f28; void* f30; void* f38; void* f40; void* f48;
-    unsigned int value;
+struct AIProcess {
+    void* pMiddleLow; void* f08; void* f10; void* f18; void* f20;
+    void* CurrentPackage_pData; void* f30; void* f38; void* f40; void* f48;
+    unsigned int iDateLastProcessed;
 };
 
 // src: reasoned — 9-bit field read at offset 0x50
-unsigned int AIProcess_GetProcessedDay(Self* self)
+unsigned int AIProcess_GetProcessedDay(AIProcess* self)
 {
-    return self->value & 0x1ff;
+    return self->iDateLastProcessed & 0x1ff;
 }
 }   // namespace ns_AIProcess_GetProcessedDay
 
 // @f4 0x140e29210
 namespace ns_AIProcess_GetProcessedMonth {
 // An object with packed flags at +0x50.  src: reasoned name
-struct Flags {
+struct AIProcess {
     char unknown000[0x50];
-    uint32_t bits;
+    uint32_t iDateLastProcessed;
 
     uint32_t AIProcess_GetProcessedMonth() const;
 };
 
 // The 4-bit field at bit 9.
-uint32_t Flags::AIProcess_GetProcessedMonth() const
+uint32_t AIProcess::AIProcess_GetProcessedMonth() const
 {
-    return (bits >> 9) & 15;
+    return (iDateLastProcessed >> 9) & 15;
 }
 }   // namespace ns_AIProcess_GetProcessedMonth
 
 // @f4 0x140e29220
 namespace ns_AIProcess_GetProcessedYear {
 // An object with packed flags at +0x50.  src: reasoned name
-struct Flags {
+struct AIProcess {
     char unknown000[0x50];
-    uint32_t bits;
+    uint32_t iDateLastProcessed;
 
     uint32_t AIProcess_GetProcessedYear() const;
 };
 
 // The 14-bit field at bit 13.
-uint32_t Flags::AIProcess_GetProcessedYear() const
+uint32_t AIProcess::AIProcess_GetProcessedYear() const
 {
-    return (bits >> 13) & 16383;
+    return (iDateLastProcessed >> 13) & 16383;
 }
 }   // namespace ns_AIProcess_GetProcessedYear
 
@@ -674,36 +674,36 @@ uint32_t AIProcess_GetPackageEvaluateHour_Slot::AIProcess_GetPackageEvaluateHour
 
 // @f4 0x140e29280
 namespace ns_AIProcess_SetLocationForPackage {
-struct Reference
+struct TESObjectREFR
 {
     uint8_t unk00[0x28];
-    uint32_t handleBits;
+    uint32_t m_uiRefCount;
 };
 
-struct Object
+struct AIProcess
 {
     uint8_t unk00[0x20];
-    void* unk20;
+    void* CurrentPackage_pPackage;
     uint8_t unk28[0x98];
-    uint32_t firstHandle;
-    uint32_t secondHandle;
+    uint32_t hGenericLocation;
+    uint32_t hGenericSecondLocation;
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, Reference* reference);
-Reference* AIProcess_GetLocationForPackage(Object* object, void* arg, void* ptr, uint8_t flag);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, TESObjectREFR* reference);
+TESObjectREFR* AIProcess_GetLocationForPackage(AIProcess* object, void* arg, void* ptr, uint8_t flag);
 
-Reference* AIProcess_SetLocationForPackage(Object* object, void* arg, uint8_t flag)
+TESObjectREFR* AIProcess_SetLocationForPackage(AIProcess* object, void* arg, uint8_t flag)
 {
-    void* ptr = object->unk20;
+    void* ptr = object->CurrentPackage_pPackage;
     if (ptr)
     {
-        Reference* reference = AIProcess_GetLocationForPackage(object, arg, ptr, flag);
+        TESObjectREFR* reference = AIProcess_GetLocationForPackage(object, arg, ptr, flag);
         if (!flag)
         {
             uint32_t handle;
-            if (reference && (reference->handleBits & 0x3ff) == 0)
+            if (reference && (reference->m_uiRefCount & 0x3ff) == 0)
                 handle = BSUntypedPointerHandle_21_5_hNull;
             else
             {
@@ -711,13 +711,13 @@ Reference* AIProcess_SetLocationForPackage(Object* object, void* arg, uint8_t fl
                 BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, reference);
                 handle = resolved;
             }
-            object->firstHandle = handle;
+            object->hGenericLocation = handle;
             return reference;
         }
         else
         {
             uint32_t handle;
-            if (reference && (reference->handleBits & 0x3ff) == 0)
+            if (reference && (reference->m_uiRefCount & 0x3ff) == 0)
                 handle = BSUntypedPointerHandle_21_5_hNull;
             else
             {
@@ -725,7 +725,7 @@ Reference* AIProcess_SetLocationForPackage(Object* object, void* arg, uint8_t fl
                 BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, reference);
                 handle = resolved;
             }
-            object->secondHandle = handle;
+            object->hGenericSecondLocation = handle;
             return reference;
         }
     }
@@ -1018,7 +1018,7 @@ public:
 
 extern const float real_43000000;
 
-class LocalAIProcess
+class AIProcess
 {
 public:
     float AIProcess_GetCurrentDestinationRadius(Actor* apActor);
@@ -1028,12 +1028,12 @@ public:
     char pad00[0x20];
     TESPackage* pCurrentPackage;
     char pad28[0xc];
-    int iProcedureIndex;
+    int CurrentPackage_iCurrentProcedureIndex;
 };
 
 extern int* Procedure_Action[];
 
-float LocalAIProcess::AIProcess_GetCurrentDestinationRadius(Actor* apActor)
+float AIProcess::AIProcess_GetCurrentDestinationRadius(Actor* apActor)
 {
     float fRadius = real_43000000;
     TESPackage* pPackage = pCurrentPackage;
@@ -1044,7 +1044,7 @@ float LocalAIProcess::AIProcess_GetCurrentDestinationRadius(Actor* apActor)
         if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh())
             iIndex = AIProcess_GetRunOnceProcedureIndex();
         else
-            iIndex = iProcedureIndex;
+            iIndex = CurrentPackage_iCurrentProcedureIndex;
         switch (Procedure_Action[iType][iIndex])
         {
         case 0:
@@ -1075,29 +1075,29 @@ float LocalAIProcess::AIProcess_GetCurrentDestinationRadius(Actor* apActor)
 
 // @f4 0x140e29f70
 namespace ns_AIProcess_GetIgnoringCombat {
-struct Object
+struct AIProcess
 {
     uint8_t AIProcess_GetIgnoringCombat() const;
 
     uint8_t unk00[0xE1];
-    uint8_t value; // 0xE1
+    uint8_t bIgnoringCombat; // 0xE1
 };
 
 // Returns the field at 0xE1.
-uint8_t Object::AIProcess_GetIgnoringCombat() const
+uint8_t AIProcess::AIProcess_GetIgnoringCombat() const
 {
-    return value;
+    return bIgnoringCombat;
 }
 }   // namespace ns_AIProcess_GetIgnoringCombat
 
 // @f4 0x140e29f80
 namespace ns_AIProcess_SetIgnoringCombat {
-struct Obj {
+struct AIProcess {
     char m_pad[0xe1];
-    unsigned char m_value;
+    unsigned char bIgnoringCombat;
 };
 
-void AIProcess_SetIgnoringCombat(Obj* self, unsigned char v) { self->m_value = v; }
+void AIProcess_SetIgnoringCombat(AIProcess* self, unsigned char v) { self->bIgnoringCombat = v; }
 }   // namespace ns_AIProcess_SetIgnoringCombat
 
 // @f4 0x140e2a1b0
@@ -1116,49 +1116,49 @@ void AIProcess_ModEssentialDownTimer(TimedState* timer)
 
 // @f4 0x140e2a1d0
 namespace ns_AIProcess_GetEssentialDownTimer {
-struct Self {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090;
-    float value;
+struct AIProcess {
+    void* pMiddleLow; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090;
+    float fEssentialDownTimer;
 };
 
 // src: reasoned - field accessor at offset 0x98
-float AIProcess_GetEssentialDownTimer(Self* self)
+float AIProcess_GetEssentialDownTimer(AIProcess* self)
 {
-    return self->value;
+    return self->fEssentialDownTimer;
 }
 }   // namespace ns_AIProcess_GetEssentialDownTimer
 
 // @f4 0x140e2a1e0
 namespace ns_AIProcess_SetEssentialDownTimer {
-struct Self {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090;
-    float value;
+struct AIProcess {
+    void* pMiddleLow; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090;
+    float fEssentialDownTimer;
 };
 
 // src: reasoned - field accessor at offset 0x98
-void AIProcess_SetEssentialDownTimer(Self* self, float value)
+void AIProcess_SetEssentialDownTimer(AIProcess* self, float value)
 {
-    self->value = value;
+    self->fEssentialDownTimer = value;
 }
 }   // namespace ns_AIProcess_SetEssentialDownTimer
 
 // @f4 0x140e2a1f0
 namespace ns_AIProcess_SetCurrentActionComplete {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class AIProcess {
 public:
     char pad1[0xDE];        // Q4 debt (0x00-0xdd)
-    uint8_t fde;            // +0xde flag byte
+    uint8_t ucLowProcessFlags;            // +0xde flag byte
 
     void AIProcess_SetCurrentActionComplete(bool set);
 };
 
-void Cls::AIProcess_SetCurrentActionComplete(bool set)
+void AIProcess::AIProcess_SetCurrentActionComplete(bool set)
 {
     if (set) {
-        fde |= 2;
+        ucLowProcessFlags |= 2;
     } else {
-        fde &= ~2;
+        ucLowProcessFlags &= ~2;
     }
 }
 }   // namespace ns_AIProcess_SetCurrentActionComplete
@@ -1166,17 +1166,17 @@ void Cls::AIProcess_SetCurrentActionComplete(bool set)
 // @f4 0x140e2a210
 namespace ns_AIProcess_GetCurrentActionComplete {
 // An object with packed flags at +0xde.  src: reasoned name
-struct Flags {
+struct AIProcess {
     char unknown000[0xde];
-    uint8_t bits;
+    uint8_t ucLowProcessFlags;
 
     uint32_t AIProcess_GetCurrentActionComplete() const;
 };
 
 // The 1-bit field at bit 1.
-uint32_t Flags::AIProcess_GetCurrentActionComplete() const
+uint32_t AIProcess::AIProcess_GetCurrentActionComplete() const
 {
-    return (bits >> 1) & 1;
+    return (ucLowProcessFlags >> 1) & 1;
 }
 }   // namespace ns_AIProcess_GetCurrentActionComplete
 
@@ -1190,39 +1190,39 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    uint64_t pHigh;  // 10
+    uint64_t CurrentPackage_PackageLock;  // 18
+    uint64_t CurrentPackage_pPackage;  // 20
+    uint64_t CurrentPackage_pData;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
+    uint64_t pCachedValues;  // 58
     uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t ObjectList_m_item;  // 68
+    uint64_t ObjectList_m_pkNext;  // 70
+    uint64_t GenericLocationsList_m_item;  // 78
+    uint64_t GenericLocationsList_m_pkNext;  // 80
+    uint64_t pAcquireObject;  // 88
+    uint64_t pSavedAcquireObject;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint32_t unkB8;  // B8
-    uint32_t handle;  // BC
+    uint64_t pItemBeingUsed;  // A8
+    uint64_t fCombatDelayTimer;  // B0
+    uint32_t hFollowTarget;  // B8
+    uint32_t hTarget;  // BC
 
     Handle AIProcess_GetTarget();
 };
 
-Handle Object::AIProcess_GetTarget()
+Handle AIProcess::AIProcess_GetTarget()
 {
-    return Handle(handle);
+    return Handle(hTarget);
 }
 }   // namespace ns_AIProcess_GetTarget
 
@@ -1243,38 +1243,38 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    uint64_t pHigh;  // 10
+    uint64_t CurrentPackage_PackageLock;  // 18
+    uint64_t CurrentPackage_pPackage;  // 20
+    uint64_t CurrentPackage_pData;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
+    uint64_t pCachedValues;  // 58
     uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t ObjectList_m_item;  // 68
+    uint64_t ObjectList_m_pkNext;  // 70
+    uint64_t GenericLocationsList_m_item;  // 78
+    uint64_t GenericLocationsList_m_pkNext;  // 80
+    uint64_t pAcquireObject;  // 88
+    uint64_t pSavedAcquireObject;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint32_t handle;  // B8
+    uint64_t pItemBeingUsed;  // A8
+    uint64_t fCombatDelayTimer;  // B0
+    uint32_t hFollowTarget;  // B8
 
     Handle AIProcess_GetFollowTarget();
 };
 
-Handle Object::AIProcess_GetFollowTarget()
+Handle AIProcess::AIProcess_GetFollowTarget()
 {
-    return Handle(handle);
+    return Handle(hFollowTarget);
 }
 }   // namespace ns_AIProcess_GetFollowTarget
 
@@ -1328,20 +1328,20 @@ void AIProcess_SetTarget(AIProcess* self, void* apActor, unsigned int* ahRef)
 
 // @f4 0x140e2a2e0
 namespace ns_AIProcess_SetIdleTarget {
-struct Self {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    void* f28; void* f30; void* f38; void* f40; void* f48;
+struct AIProcess {
+    void* pMiddleLow; void* f08; void* f10; void* f18; void* f20;
+    void* CurrentPackage_pData; void* f30; void* f38; void* f40; void* f48;
     void* f50; void* f58; void* f60; void* f68; void* f70;
-    void* f78; void* f80; void* f88; void* f90; void* f98;
+    void* GenericLocationsList_m_item; void* f80; void* f88; void* f90; void* f98;
     void* fa0; void* fa8; void* fb0; void* fb8; void* fc0;
-    void* fc8; void* fd0;
-    int value;
+    void* pTargetFormList; void* fd0;
+    int hIdleTarget;
 };
 
 // src: reasoned — copies a 32-bit value into the field at 0xd8
-void AIProcess_SetIdleTarget(Self* self, const int* src)
+void AIProcess_SetIdleTarget(AIProcess* self, const int* src)
 {
-    self->value = *src;
+    self->hIdleTarget = *src;
 }
 }   // namespace ns_AIProcess_SetIdleTarget
 
@@ -1354,12 +1354,12 @@ void AIProcess_SetFollowTarget(void* self, void* other)
 
 // @f4 0x140e2a300
 namespace ns_AIProcess_SetEscortingPlayer {
-struct Obj {
+struct AIProcess {
     char m_pad[0xe3];
-    unsigned char m_value;
+    unsigned char bEscortingPlayer;
 };
 
-void AIProcess_SetEscortingPlayer(Obj* self, unsigned char v) { self->m_value = v; }
+void AIProcess_SetEscortingPlayer(AIProcess* self, unsigned char v) { self->bEscortingPlayer = v; }
 }   // namespace ns_AIProcess_SetEscortingPlayer
 
 // @f4 0x140e2a310
@@ -1387,12 +1387,12 @@ void AIProcess_ClearTarget(TargetState* state) {
 
 // @f4 0x140e2a330
 namespace ns_AIProcess_SetUpdateEditorDeadActorModel {
-struct Obj {
+struct AIProcess {
     char m_pad[0xe4];
-    unsigned char m_value;
+    unsigned char bUpdateEditorDeadModel;
 };
 
-void AIProcess_SetUpdateEditorDeadActorModel(Obj* self, unsigned char v) { self->m_value = v; }
+void AIProcess_SetUpdateEditorDeadActorModel(AIProcess* self, unsigned char v) { self->bUpdateEditorDeadModel = v; }
 }   // namespace ns_AIProcess_SetUpdateEditorDeadActorModel
 
 // @f4 0x140e2a340
@@ -1405,12 +1405,12 @@ unsigned char AIProcess_QUpdateEditorDeadActorModel(void* self, void* a2)
 
 // @f4 0x140e2a350
 namespace ns_AIProcess_SetEditorDeadActorActive {
-struct Obj {
+struct AIProcess {
     char m_pad[0xe5];
-    unsigned char m_value;
+    unsigned char bEditorDeadActive;
 };
 
-void AIProcess_SetEditorDeadActorActive(Obj* self, unsigned char v) { self->m_value = v; }
+void AIProcess_SetEditorDeadActorActive(AIProcess* self, unsigned char v) { self->bEditorDeadActive = v; }
 }   // namespace ns_AIProcess_SetEditorDeadActorActive
 
 // @f4 0x140e2a360
@@ -1423,27 +1423,27 @@ unsigned char AIProcess_QEditorDeadActorActive(void* self, void* a2)
 
 // @f4 0x140e2a370
 namespace ns_AIProcess_GetNumberOfItemsActivated {
-struct Holder
+struct AIProcess
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pMiddleLow;
+    uint64_t pMiddleHigh;
+    uint64_t pHigh;
+    uint64_t CurrentPackage_PackageLock;
+    uint64_t CurrentPackage_pPackage;
+    uint64_t CurrentPackage_pData;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    int32_t value60;
+    uint64_t pCachedValues;
+    int32_t iNumberItemsActivate;
 };
 
 // Reads the value kept at 0x60.
-int32_t AIProcess_GetNumberOfItemsActivated(const Holder* holder)
+int32_t AIProcess_GetNumberOfItemsActivated(const AIProcess* holder)
 {
-    return holder->value60;
+    return holder->iNumberItemsActivate;
 }
 }   // namespace ns_AIProcess_GetNumberOfItemsActivated
 
@@ -1563,17 +1563,17 @@ BoneScaleMap* AIProcess::GetBoneScaleMap(Actor& arActor, bool abRecreate, NiAVOb
 // @f4 0x140e2a4d0
 namespace ns_AIProcess_GetIsAggressor {
 // An object with packed flags at +0xde.  src: reasoned name
-struct Flags {
+struct AIProcess {
     char unknown000[0xde];
-    uint8_t bits;
+    uint8_t ucLowProcessFlags;
 
     uint32_t AIProcess_GetIsAggressor() const;
 };
 
 // The 1-bit field at bit 2.
-uint32_t Flags::AIProcess_GetIsAggressor() const
+uint32_t AIProcess::AIProcess_GetIsAggressor() const
 {
-    return (bits >> 2) & 1;
+    return (ucLowProcessFlags >> 2) & 1;
 }
 }   // namespace ns_AIProcess_GetIsAggressor
 
@@ -1589,32 +1589,32 @@ void SetByteBitAtDEMask4(uint8_t* fields, bool enabled) {
 
 // @f4 0x140e2a510
 namespace ns_AIProcess_SetItemBeingUsed {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0xa8];
-    void* m_value;
+    void* pItemBeingUsed;
 };
 
-void AIProcess_SetItemBeingUsed(Obj* self, void* v) { self->m_value = v; }
+void AIProcess_SetItemBeingUsed(AIProcess* self, void* v) { self->pItemBeingUsed = v; }
 }   // namespace ns_AIProcess_SetItemBeingUsed
 
 // @f4 0x140e2a520
 namespace ns_AIProcess_SetCombatDelayTimer {
-struct Object;
+struct AIProcess;
 
-struct Object
+struct AIProcess
 {
 	char pad00[0xb0];
-	float fb0;
-	float fb4;
+	float fCombatDelayTimer_fStartTime;
+	float fCombatDelayTimer_fTargetTime;
 };
 
 extern float AITimer_fTimer;
 
-void AIProcess_SetCombatDelayTimer(Object* apThis, float afArg1)
+void AIProcess_SetCombatDelayTimer(AIProcess* apThis, float afArg1)
 {
 	float v0 = AITimer_fTimer;
-	apThis->fb4 = afArg1;
-	apThis->fb0 = v0;
+	apThis->fCombatDelayTimer_fTargetTime = afArg1;
+	apThis->fCombatDelayTimer_fStartTime = v0;
 }
 }   // namespace ns_AIProcess_SetCombatDelayTimer
 
@@ -1624,54 +1624,54 @@ extern "C" {
     extern float AITimer_fTimer;
 }
 
-struct Target {
+struct AIProcess {
     uint8_t unk00[0xb0];
-    float value;
-    float threshold;
+    float fCombatDelayTimer_fStartTime;
+    float fCombatDelayTimer_fTargetTime;
 };
 
-extern "C" bool AIProcess_CheckCombatDelayTimer(Target* self)
+extern "C" bool AIProcess_CheckCombatDelayTimer(AIProcess* self)
 {
     float base = AITimer_fTimer;
-    float diff = base - self->value;
-    return diff >= self->threshold;
+    float diff = base - self->fCombatDelayTimer_fStartTime;
+    return diff >= self->fCombatDelayTimer_fTargetTime;
 }
 }   // namespace ns_AIProcess_CheckCombatDelayTimer
 
 // @f4 0x140e2a570
 namespace ns_AIProcess_IsPackageDone {
-struct Info {
+struct TESPackage {
     char pad00[0xc0];
-    int row;                    // 0xc0
+    int ePROCEDURE_TYPE;                    // 0xc0
 };
 
 extern int* Procedure_Action[];
 
-struct Owner {
+struct AIProcess {
     char pad00[0x20];
-    Info* info;       // 0x20
+    TESPackage* CurrentPackage_pPackage;       // 0x20
     char pad28[0xc];
-    int column;                 // 0x34
+    int CurrentPackage_iCurrentProcedureIndex;                 // 0x34
 
     bool AIProcess_IsPackageDone();
 };
 
-Info* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(Owner* self) throw();
-int AIProcess_GetRunOnceProcedureIndex(Owner* self) throw();
+TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(AIProcess* self) throw();
+int AIProcess_GetRunOnceProcedureIndex(AIProcess* self) throw();
 
-bool Owner::AIProcess_IsPackageDone()
+bool AIProcess::AIProcess_IsPackageDone()
 {
-    Info* current = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(this);
+    TESPackage* current = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(this);
     if (!current)
-        current = info;
+        current = CurrentPackage_pPackage;
     bool result = false;
     if (current) {
-        int row = current->row;
+        int row = current->ePROCEDURE_TYPE;
         int col;
         if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(this))
             col = AIProcess_GetRunOnceProcedureIndex(this);
         else
-            col = column;
+            col = CurrentPackage_iCurrentProcedureIndex;
         if (Procedure_Action[row][col] == 0x37)
             result = true;
     }
@@ -1708,9 +1708,9 @@ void AIProcess_SetCurrentPackage(int64_t self,int64_t apNewPackage,int64_t apMob
 
 // @f4 0x140e2a670
 namespace ns_AIProcess_ClearCurrentPackage {
-struct Object;
+struct AIProcess;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -1718,7 +1718,7 @@ struct Object
 
 void ActorPackage_Clear(void*);
 
-void AIProcess_ClearCurrentPackage(Object* apArg1)
+void AIProcess_ClearCurrentPackage(AIProcess* apArg1)
 {
     ActorPackage_Clear(&apArg1->m18);
 }
@@ -1746,7 +1746,7 @@ void AIProcess_SetCurrentProcedureIndex(HolderFields34* holder, uint32_t value)
 
 // @f4 0x140e2a690
 namespace ns_AIProcess_GetCurrentProcedureIndex {
-struct UnknownRecord
+struct AIProcess
 {
     int unk00;
     int unk04;
@@ -1754,24 +1754,24 @@ struct UnknownRecord
     int unk0c;
     int unk10;
     int unk14;
-    int unk18;
-    int unk1c;
+    int CurrentPackage_PackageLock_OwningThread;
+    int CurrentPackage_PackageLock_uiLockCount;
     int unk20;
     int unk24;
     int unk28;
     int unk2c;
-    int unk30;
-    int unk34;
+    int CurrentPackage_hTarget;
+    int CurrentPackage_iCurrentProcedureIndex;
 };
-int AIProcess_GetCurrentProcedureIndex(const UnknownRecord* record)
+int AIProcess_GetCurrentProcedureIndex(const AIProcess* record)
 {
-    return record->unk34;
+    return record->CurrentPackage_iCurrentProcedureIndex;
 }
 }   // namespace ns_AIProcess_GetCurrentProcedureIndex
 
 // @f4 0x140e2a6a0
 namespace ns_AIProcess_AddToCurrentProcedureIndex {
-struct UnknownRecord
+struct AIProcess
 {
     int unk00;
     int unk04;
@@ -1779,35 +1779,35 @@ struct UnknownRecord
     int unk0c;
     int unk10;
     int unk14;
-    int unk18;
-    int unk1c;
+    int CurrentPackage_PackageLock_OwningThread;
+    int CurrentPackage_PackageLock_uiLockCount;
     int unk20;
     int unk24;
     int unk28;
     int unk2c;
-    int unk30;
-    int unk34;
+    int CurrentPackage_hTarget;
+    int CurrentPackage_iCurrentProcedureIndex;
 };
-void AIProcess_AddToCurrentProcedureIndex(UnknownRecord* record, int value)
+void AIProcess_AddToCurrentProcedureIndex(AIProcess* record, int value)
 {
-    record->unk34 += value;
+    record->CurrentPackage_iCurrentProcedureIndex += value;
 }
 }   // namespace ns_AIProcess_AddToCurrentProcedureIndex
 
 // @f4 0x140e2a6b0
 namespace ns_AIProcess_GetInstanceDataThatIsRunning {
-struct Object;
+struct AIProcess;
 
-struct Object
+struct AIProcess
 {
 	char pad00[0x28];
-	unsigned __int64 u28;
+	unsigned __int64 CurrentPackage_pData;
 };
 
 unsigned __int64 AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2();
-unsigned __int64 AIProcess_GetRunOncePackageInstanceData(Object*);
+unsigned __int64 AIProcess_GetRunOncePackageInstanceData(AIProcess*);
 
-unsigned __int64 AIProcess_GetInstanceDataThatIsRunning(Object* apThis)
+unsigned __int64 AIProcess_GetInstanceDataThatIsRunning(AIProcess* apThis)
 {
 	unsigned __int64 middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2();
 	if (middleHigh)
@@ -1815,7 +1815,7 @@ unsigned __int64 AIProcess_GetInstanceDataThatIsRunning(Object* apThis)
 	return AIProcess_GetRunOncePackageInstanceData(apThis);
 
 	}
-	return apThis->u28;
+	return apThis->CurrentPackage_pData;
 }
 }   // namespace ns_AIProcess_GetInstanceDataThatIsRunning
 
@@ -1825,13 +1825,13 @@ extern "C" {
     void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(void* param);
 }
 
-struct TargetObject {
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    void* unk_field_3;
+struct AIProcess {
+    uint64_t pMiddleLow;
+    uint64_t pMiddleHigh;
+    void* pHigh;
 };
 
-void* AIProcess_GetPackageThatIsRunning(TargetObject* self) {
+void* AIProcess_GetPackageThatIsRunning(AIProcess* self) {
     void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
     if (result == nullptr) {
         result = *(void* *)&((fields::AIProcess *)self)->CurrentPackage_pPackage;
@@ -1846,13 +1846,13 @@ extern "C" {
     void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(void* param);
 }
 
-struct TargetObject {
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    void* unk_field_3;
+struct AIProcess {
+    uint64_t pMiddleLow;
+    uint64_t pMiddleHigh;
+    void* pHigh;
 };
 
-void* AIProcess_GetPackageThatIsRunning_2(TargetObject* self) {
+void* AIProcess_GetPackageThatIsRunning_2(AIProcess* self) {
     void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
     if (result == nullptr) {
         result = *(void* *)&((fields::AIProcess *)self)->CurrentPackage_pPackage;
@@ -1863,18 +1863,18 @@ void* AIProcess_GetPackageThatIsRunning_2(TargetObject* self) {
 
 // @f4 0x140e2a740
 namespace ns_AIProcess_GetProcedureIndexRunning {
-struct Object;
+struct AIProcess;
 
-struct Object
+struct AIProcess
 {
 	char pad00[0x34];
-	unsigned int u34;
+	unsigned int CurrentPackage_iCurrentProcedureIndex;
 };
 
 unsigned __int64 AIProcess_GetRunOncePackage_AIProcess_MiddleHigh();
-unsigned int AIProcess_GetRunOnceProcedureIndex(Object*);
+unsigned int AIProcess_GetRunOnceProcedureIndex(AIProcess*);
 
-unsigned int AIProcess_GetProcedureIndexRunning(Object* apThis)
+unsigned int AIProcess_GetProcedureIndexRunning(AIProcess* apThis)
 {
 	unsigned __int64 middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh();
 	if (middleHigh)
@@ -1882,7 +1882,7 @@ unsigned int AIProcess_GetProcedureIndexRunning(Object* apThis)
 	return AIProcess_GetRunOnceProcedureIndex(apThis);
 
 	}
-	return apThis->u34;
+	return apThis->CurrentPackage_iCurrentProcedureIndex;
 }
 }   // namespace ns_AIProcess_GetProcedureIndexRunning
 
@@ -2008,31 +2008,31 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
 
 // @f4 0x140e2a970
 namespace ns_AIProcess_GetProcedureThatIsRunning {
-struct Info {
+struct TESPackage {
     char pad[0xc0];
-    int row;
+    int ePROCEDURE_TYPE;
 };
 
-struct Obj {
+struct AIProcess {
     char pad0[0x20];
-    Info* info;
+    TESPackage* CurrentPackage_pPackage;
     char pad1[0x34 - 0x28];
-    int col;
+    int CurrentPackage_iCurrentProcedureIndex;
 };
 
 extern int* Procedure_Action[];
 
-Info* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(Obj* self);
-int AIProcess_GetRunOnceProcedureIndex(Obj* self);
+TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(AIProcess* self);
+int AIProcess_GetRunOnceProcedureIndex(AIProcess* self);
 
-int AIProcess_GetProcedureThatIsRunning(Obj* self)
+int AIProcess_GetProcedureThatIsRunning(AIProcess* self)
 {
-    Info* info = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
-    if (!info) info = self->info;
+    TESPackage* info = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
+    if (!info) info = self->CurrentPackage_pPackage;
     int result = -1;
     if (info) {
-        int row = info->row;
-        int col = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self) ? AIProcess_GetRunOnceProcedureIndex(self) : self->col;
+        int row = info->ePROCEDURE_TYPE;
+        int col = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self) ? AIProcess_GetRunOnceProcedureIndex(self) : self->CurrentPackage_iCurrentProcedureIndex;
         result = Procedure_Action[row][col];
     }
     return result;
@@ -2086,19 +2086,19 @@ void AIProcess_ProcessPursue_Owner::AIProcess_ProcessPursue()
 
 // @f4 0x140e2aa30
 namespace ns_AIProcess_ProcessFlee {
-struct Object;
-class Type1_20;
+struct AIProcess;
+class TESPackage;
 
-struct Object
+struct AIProcess
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 pMiddleHigh;
+	unsigned __int64 pHigh;
 	char pad18[0x8];
-	Type1_20* p20;
+	TESPackage* CurrentPackage_pPackage;
 };
 
-class Type1_20
+class TESPackage
 {
 
 public:
@@ -2183,19 +2183,19 @@ void AIProcess_ProcessFlee_High();
 void AIProcess_ProcessFlee_MiddleHigh();
 void Actor_EndInterruptPackage(unsigned __int64, unsigned int);
 
-void AIProcess_ProcessFlee(Object* apThis, unsigned __int64 auiArg1)
+void AIProcess_ProcessFlee(AIProcess* apThis, unsigned __int64 auiArg1)
 {
-	if (apThis->u10)
+	if (apThis->pHigh)
 	{
 	AIProcess_ProcessFlee_High();
 	return;
 	}
-	if (apThis->u8)
+	if (apThis->pMiddleHigh)
 	{
 	AIProcess_ProcessFlee_MiddleHigh();
 	return;
 	}
-	unsigned char r2 = apThis->p20->V74(auiArg1, 0, -1.0f, 0);
+	unsigned char r2 = apThis->CurrentPackage_pPackage->V74(auiArg1, 0, -1.0f, 0);
 	if ((unsigned char)r2)
 	{
 	Actor_EndInterruptPackage(auiArg1, 0);
@@ -2436,17 +2436,17 @@ void AIProcess_ProcessTravel_Object::AIProcess_ProcessTravel(void* a, void* b, v
 // @f4 0x140e2adb0
 namespace ns_AIProcess_GetAlert {
 // An object with packed flags at +0xde.  src: reasoned name
-struct Flags {
+struct AIProcess {
     char unknown000[0xde];
-    uint8_t bits;
+    uint8_t ucLowProcessFlags;
 
     uint32_t AIProcess_GetAlert() const;
 };
 
 // The 1-bit field at bit 3.
-uint32_t Flags::AIProcess_GetAlert() const
+uint32_t AIProcess::AIProcess_GetAlert() const
 {
-    return (bits >> 3) & 1;
+    return (ucLowProcessFlags >> 3) & 1;
 }
 }   // namespace ns_AIProcess_GetAlert
 
@@ -2463,17 +2463,17 @@ void SetByteBitAtDEMask8(uint8_t* fields, bool enabled) {
 // @f4 0x140e2adf0
 namespace ns_AIProcess_GetPackageIdleDone {
 // An object with packed flags at +0xde.  src: reasoned name
-struct Flags {
+struct AIProcess {
     char unknown000[0xde];
-    uint8_t bits;
+    uint8_t ucLowProcessFlags;
 
     uint32_t AIProcess_GetPackageIdleDone() const;
 };
 
 // The 1-bit field at bit 6.
-uint32_t Flags::AIProcess_GetPackageIdleDone() const
+uint32_t AIProcess::AIProcess_GetPackageIdleDone() const
 {
-    return (bits >> 6) & 1;
+    return (ucLowProcessFlags >> 6) & 1;
 }
 }   // namespace ns_AIProcess_GetPackageIdleDone
 
@@ -2490,17 +2490,17 @@ inline void FreeStorage(void *object) {
     MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
   MemoryManager_Instance_cbuffer.Deallocate(object, false);
 }
-struct Record {
-  long refs;
+struct ExtraDataList {
+  long uiRefCount;
 };
-void ClearEmbeddedList(Record *);
+void ClearEmbeddedList(ExtraDataList *);
 struct ObjectstoAcquire {
   unsigned handle;
   char state[20];
-  Record *records;
+  ExtraDataList *records;
   ~ObjectstoAcquire() {
-    Record *old = records;
-    if (old && !_InterlockedDecrement(&old->refs)) {
+    ExtraDataList *old = records;
+    if (old && !_InterlockedDecrement(&old->uiRefCount)) {
       ClearEmbeddedList(old);
       FreeStorage(old);
     }
@@ -2565,17 +2565,17 @@ void AIProcess::ClearAcquireList() {
 // @f4 0x140e2afd0
 namespace ns_AIProcess_IsAFollower {
 // An object with packed flags at +0xde.  src: reasoned name
-struct Flags {
+struct AIProcess {
     char unknown000[0xde];
-    uint8_t bits;
+    uint8_t ucLowProcessFlags;
 
     uint32_t AIProcess_IsAFollower() const;
 };
 
 // The 1-bit field at bit 4.
-uint32_t Flags::AIProcess_IsAFollower() const
+uint32_t AIProcess::AIProcess_IsAFollower() const
 {
-    return (bits >> 4) & 1;
+    return (ucLowProcessFlags >> 4) & 1;
 }
 }   // namespace ns_AIProcess_IsAFollower
 
@@ -2603,17 +2603,17 @@ inline void FreeStorage(void *object) {
     MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
   MemoryManager_Instance_cbuffer.Deallocate(object, false);
 }
-struct Record {
-  long refs;
+struct ExtraDataList {
+  long uiRefCount;
 };
-void ClearEmbeddedList(Record *);
+void ClearEmbeddedList(ExtraDataList *);
 struct ObjectstoAcquire {
   unsigned handle;
   char state[20];
-  Record *records;
+  ExtraDataList *records;
   ~ObjectstoAcquire() {
-    Record *old = records;
-    if (old && !_InterlockedDecrement(&old->refs)) {
+    ExtraDataList *old = records;
+    if (old && !_InterlockedDecrement(&old->uiRefCount)) {
       ClearEmbeddedList(old);
       FreeStorage(old);
     }
@@ -2777,10 +2777,10 @@ namespace ns_AIProcess_MoveRider {
 extern "C" void TESObjectREFR_ForEachInteraction_lambda_643ddb6f(void* aObject, void** aSlot);
 
 // The owner.  src: reasoned name
-struct Self
+struct AIProcess
 {
-    void* m_p0;  // 0x00
-    void* m_p8;  // 0x08
+    void* pMiddleLow;  // 0x00
+    void* pMiddleHigh;  // 0x08
 };
 
 // The target's flags.  src: reasoned name
@@ -2821,7 +2821,7 @@ struct TargetFlags
 };
 
 // The target object.  src: reasoned name
-struct Target
+struct Actor
 {
     char pad000[0x43c];
     TargetFlags m_flags;  // 0x43c
@@ -2829,9 +2829,9 @@ struct Target
 
 // Applies the update when the owner is free and the target is eligible.
 // src: reasoned name
-void AIProcess_MoveRider(Self* self, Target* apActor)
+void AIProcess_MoveRider(AIProcess* self, Actor* apActor)
 {
-    if (self->m_p8 != NULL)
+    if (self->pMiddleHigh != NULL)
         return;
 
     if (apActor == NULL)
@@ -2871,39 +2871,39 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    uint64_t pHigh;  // 10
+    uint64_t CurrentPackage_PackageLock;  // 18
+    uint64_t CurrentPackage_pPackage;  // 20
+    uint64_t CurrentPackage_pData;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
+    uint64_t pCachedValues;  // 58
     uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t ObjectList_m_item;  // 68
+    uint64_t ObjectList_m_pkNext;  // 70
+    uint64_t GenericLocationsList_m_item;  // 78
+    uint64_t GenericLocationsList_m_pkNext;  // 80
+    uint64_t pAcquireObject;  // 88
+    uint64_t pSavedAcquireObject;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t pItemBeingUsed;  // A8
+    uint64_t fCombatDelayTimer;  // B0
     uint64_t unkB8;  // B8
-    uint32_t handle;  // C0
+    uint32_t hGenericLocation;  // C0
 
     Handle AIProcess_GetGenericLocation();
 };
 
-Handle Object::AIProcess_GetGenericLocation()
+Handle AIProcess::AIProcess_GetGenericLocation()
 {
-    return Handle(handle);
+    return Handle(hGenericLocation);
 }
 }   // namespace ns_AIProcess_GetGenericLocation
 
@@ -2915,32 +2915,32 @@ struct Handle {
 };
 
 // An object with flag bits at +0x28.  src: reasoned name
-struct Target {
+struct TESObjectREFR {
     char unknown000[0x28];
-    uint32_t flags;
+    uint32_t m_uiRefCount;
 };
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, Target* target);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
 // An object holding a handle at +0xc0.  src: reasoned name
-struct HandleHolder {
+struct AIProcess {
     char unknown000[0xc0];
-    Handle handle;
+    Handle hGenericLocation;
 
-    void AIProcess_SetGenericLocation(Target* target);
+    void AIProcess_SetGenericLocation(TESObjectREFR* target);
 };
 
 // Stores the target's handle, or the null handle for a target with none of flag bits 0x3ff.
-void HandleHolder::AIProcess_SetGenericLocation(Target* target)
+void AIProcess::AIProcess_SetGenericLocation(TESObjectREFR* target)
 {
-    HandleHolder* self = this;
-    if (target && !(target->flags & 0x3ff)) {
-        self->handle = BSUntypedPointerHandle_21_5_hNull;
+    AIProcess* self = this;
+    if (target && !(target->m_uiRefCount & 0x3ff)) {
+        self->hGenericLocation = BSUntypedPointerHandle_21_5_hNull;
     } else {
         Handle made;
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&made, target);
-        self->handle = made;
+        self->hGenericLocation = made;
     }
 }
 }   // namespace ns_AIProcess_SetGenericLocation
@@ -2955,40 +2955,40 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    uint64_t pHigh;  // 10
+    uint64_t CurrentPackage_PackageLock;  // 18
+    uint64_t CurrentPackage_pPackage;  // 20
+    uint64_t CurrentPackage_pData;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
+    uint64_t pCachedValues;  // 58
     uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t ObjectList_m_item;  // 68
+    uint64_t ObjectList_m_pkNext;  // 70
+    uint64_t GenericLocationsList_m_item;  // 78
+    uint64_t GenericLocationsList_m_pkNext;  // 80
+    uint64_t pAcquireObject;  // 88
+    uint64_t pSavedAcquireObject;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t pItemBeingUsed;  // A8
+    uint64_t fCombatDelayTimer;  // B0
     uint64_t unkB8;  // B8
-    uint32_t unkC0;  // C0
-    uint32_t handle;  // C4
+    uint32_t hGenericLocation;  // C0
+    uint32_t hGenericSecondLocation;  // C4
 
     Handle AIProcess_GetSecondGenericLocation();
 };
 
-Handle Object::AIProcess_GetSecondGenericLocation()
+Handle AIProcess::AIProcess_GetSecondGenericLocation()
 {
-    return Handle(handle);
+    return Handle(hGenericSecondLocation);
 }
 }   // namespace ns_AIProcess_GetSecondGenericLocation
 
@@ -3000,32 +3000,32 @@ struct Handle {
 };
 
 // An object with flag bits at +0x28.  src: reasoned name
-struct Target {
+struct TESObjectREFR {
     char unknown000[0x28];
-    uint32_t flags;
+    uint32_t m_uiRefCount;
 };
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, Target* target);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
 // An object holding a handle at +0xc4.  src: reasoned name
-struct HandleHolder {
+struct AIProcess {
     char unknown000[0xc4];
-    Handle handle;
+    Handle hGenericSecondLocation;
 
-    void AIProcess_SetSecondGenericLocation(Target* target);
+    void AIProcess_SetSecondGenericLocation(TESObjectREFR* target);
 };
 
 // Stores the target's handle, or the null handle for a target with none of flag bits 0x3ff.
-void HandleHolder::AIProcess_SetSecondGenericLocation(Target* target)
+void AIProcess::AIProcess_SetSecondGenericLocation(TESObjectREFR* target)
 {
-    HandleHolder* self = this;
-    if (target && !(target->flags & 0x3ff)) {
-        self->handle = BSUntypedPointerHandle_21_5_hNull;
+    AIProcess* self = this;
+    if (target && !(target->m_uiRefCount & 0x3ff)) {
+        self->hGenericSecondLocation = BSUntypedPointerHandle_21_5_hNull;
     } else {
         Handle made;
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&made, target);
-        self->handle = made;
+        self->hGenericSecondLocation = made;
     }
 }
 }   // namespace ns_AIProcess_SetSecondGenericLocation
@@ -3185,17 +3185,17 @@ void AIProcess::CalculateIgnoreCombatState(Actor* apActor, TESPackage* apPack)
 // @f4 0x140e2ba80
 namespace ns_AIProcess_IsPackageDoneOnce {
 // An object with packed flags at +0xde.  src: reasoned name
-struct Flags {
+struct AIProcess {
     char unknown000[0xde];
-    uint8_t bits;
+    uint8_t ucLowProcessFlags;
 
     uint32_t AIProcess_IsPackageDoneOnce() const;
 };
 
 // The 1-bit field at bit 5.
-uint32_t Flags::AIProcess_IsPackageDoneOnce() const
+uint32_t AIProcess::AIProcess_IsPackageDoneOnce() const
 {
-    return (bits >> 5) & 1;
+    return (ucLowProcessFlags >> 5) & 1;
 }
 }   // namespace ns_AIProcess_IsPackageDoneOnce
 
@@ -3218,15 +3218,15 @@ float AIProcess_GetDeathTime(const void* record)
 
 // @f4 0x140e2bad0
 namespace ns_AIProcess_SetDeathTime {
-struct Self {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; int f098;
-    float value;
+struct AIProcess {
+    void* pMiddleLow; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; int f098;
+    float fDeathTime;
 };
 
 // src: reasoned - field accessor at offset 0x9c
-void AIProcess_SetDeathTime(Self* self, float value)
+void AIProcess_SetDeathTime(AIProcess* self, float value)
 {
-    self->value = value;
+    self->fDeathTime = value;
 }
 }   // namespace ns_AIProcess_SetDeathTime
 
@@ -3294,18 +3294,18 @@ struct Part;
 void CachedValues_ClearCachedActorValues(Part* part);
 
 // An object with an optional part at +0x58.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x58];
-    Part* part;
+    Part* pCachedValues;
 
     void AIProcess_ClearCachedActorValues();
 };
 
 // Hands the part on when there is one.
-void Owner::AIProcess_ClearCachedActorValues()
+void AIProcess::AIProcess_ClearCachedActorValues()
 {
-    if (part)
-        CachedValues_ClearCachedActorValues(part);
+    if (pCachedValues)
+        CachedValues_ClearCachedActorValues(pCachedValues);
 }
 }   // namespace ns_AIProcess_ClearCachedActorValues
 
@@ -3672,24 +3672,24 @@ namespace ns_AIProcess_NotifyItemUnequipped {
 extern "C" void EquippedWeaponData_ReleaseSounds(void* self, int value);
 extern "C" void AIProcess_NotifyInventoryEvent(void* self, void* data);
 
-struct Cls {
+struct EquippedItem {
     uint8_t unk00[0x18];
-    uint32_t f18;
+    uint32_t EquipIndex;
     uint8_t unk1c[0x04];
-    void* f20;
+    void* spData;
 };
 
-extern "C" void AIProcess_NotifyItemUnequipped(void* self, void* unused, Cls* obj)
+extern "C" void AIProcess_NotifyItemUnequipped(void* self, void* unused, EquippedItem* obj)
 {
     uint8_t* p = *reinterpret_cast<uint8_t**>(obj);
     if (p[0x1a] == 0x2b) {
-        EquippedWeaponData_ReleaseSounds(obj->f20, 0);
+        EquippedWeaponData_ReleaseSounds(obj->spData, 0);
         struct {
             uint32_t a;
             uint32_t b;
         } local;
         local.a = 0;
-        local.b = obj->f18;
+        local.b = obj->EquipIndex;
         AIProcess_NotifyInventoryEvent(self, &local);
     }
 }
@@ -3705,12 +3705,12 @@ unsigned char AIProcess_GetEndAlarm(void* self, void* a2)
 
 // @f4 0x140e2cc70
 namespace ns_AIProcess_SetEndAlarm {
-struct Obj {
+struct AIProcess {
     char m_pad[0xe2];
-    unsigned char m_value;
+    unsigned char bEndAlarmOnActor;
 };
 
-void AIProcess_SetEndAlarm(Obj* self, unsigned char v) { self->m_value = v; }
+void AIProcess_SetEndAlarm(AIProcess* self, unsigned char v) { self->bEndAlarmOnActor = v; }
 }   // namespace ns_AIProcess_SetEndAlarm
 
 // @f4 0x140e2cc80
@@ -3794,21 +3794,21 @@ uint32_t AIProcess_GetPackedDate()
 
 // @f4 0x140e2cd70
 namespace ns_AIProcess_ResetTarget {
-struct Object;
+struct AIProcess;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x8];
-    void* m8;
+    void* pMiddleHigh;
     uint8_t pad10[0x10];
-    void* m20;
+    void* CurrentPackage_pPackage;
     uint8_t pad28[0x94];
-    int mbc;
+    int hTarget;
 };
 
 struct Object2
@@ -3846,7 +3846,7 @@ Object3* PackageTarget_GetTargReference(void*, void*);
 int AIProcess_SetTarget_MiddleHigh(void*, void*, void*);
 void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(void*);
 
-void AIProcess_ResetTarget(Object* apArg1, void* apArg2)
+void AIProcess_ResetTarget(AIProcess* apArg1, void* apArg2)
 {
     unsigned char tmp[4];
     int tmp2;
@@ -3860,7 +3860,7 @@ void AIProcess_ResetTarget(Object* apArg1, void* apArg2)
     }
     else
     {
-        value2 = (Object2*)apArg1->m20;
+        value2 = (Object2*)apArg1->CurrentPackage_pPackage;
     }
     void* value16 = value2;
     if (value2 != 0 && value2->m40 != 0)
@@ -3876,10 +3876,10 @@ void AIProcess_ResetTarget(Object* apArg1, void* apArg2)
             if (tmp3 != 0)
             {
                 Object5* value10 = (Object5*)tmp3;
-                if ((((uint8_t)(tmp3->m10 >> 5) & 1)) == 0 && tmp2 != apArg1->mbc)
+                if ((((uint8_t)(tmp3->m10 >> 5) & 1)) == 0 && tmp2 != apArg1->hTarget)
                 {
                     void* value9;
-                    if (apArg1->m8 != 0)
+                    if (apArg1->pMiddleHigh != 0)
                     {
                         tmp4 = tmp2;
                         void* value6 = tmp3;
@@ -3888,7 +3888,7 @@ void AIProcess_ResetTarget(Object* apArg1, void* apArg2)
                     }
                     else
                     {
-                        apArg1->mbc = tmp2;
+                        apArg1->hTarget = tmp2;
                         value9 = tmp3;
                     }
                     value10 = (Object5*)value9;
@@ -4251,27 +4251,27 @@ bool AIProcess::SetupPathFinding(Actor* apActor, const NiPoint3& aDestPoint, TES
 
 // @f4 0x140e2d220
 namespace ns_AIProcess_SortObjectListByType {
-struct SortItem
+struct ObjectstoAcquire
 {
     uint8_t unknown000[0x20];
-    int32_t key;
+    int32_t eType;
 };
 
 struct ListNode
 {
-    SortItem* value;
+    ObjectstoAcquire* value;
     ListNode* next;
 };
 
-struct SortOwner
+struct AIProcess
 {
     uint8_t unknown000[0x68];
-    ListNode head;
+    ListNode ObjectList;
 };
 
-void AIProcess_SortObjectListByType(SortOwner* owner)
+void AIProcess_SortObjectListByType(AIProcess* owner)
 {
-    ListNode* list = &owner->head;
+    ListNode* list = &owner->ObjectList;
     if (list == NULL)
         return;
 
@@ -4297,9 +4297,9 @@ void AIProcess_SortObjectListByType(SortOwner* owner)
         {
             do
             {
-                SortItem* currentItem = current->value;
-                SortItem* scanItem = scan->value;
-                if (currentItem->key > scanItem->key)
+                ObjectstoAcquire* currentItem = current->value;
+                ObjectstoAcquire* scanItem = scan->value;
+                if (currentItem->eType > scanItem->eType)
                 {
                     current->value = scanItem;
                     swapped = true;
@@ -4317,26 +4317,26 @@ void AIProcess_SortObjectListByType(SortOwner* owner)
 // @f4 0x140e2d2a0
 namespace ns_AIProcess_SortObjectListByDistance {
 // src: PC_PDB_2019 0x140e2d2a0 (ObjectstoAcquire, field read only)
-struct Acquire {
+struct ObjectstoAcquire {
     uint8_t pad[0x14];  // src: reasoned
-    int32_t iDistance;  // src: reasoned
+    int32_t iWantValue;  // src: reasoned
 };
 
 // src: PC_PDB_2019 0x140e2d2a0 (BSSimpleList<ObjectstoAcquire*>)
 struct List {
-    Acquire* item;
+    ObjectstoAcquire* item;
     List* next;
 };
 
 // src: PC_PDB_2019 0x140e2d2a0 (AIProcess, ObjectList only)
-struct LocalAIProcess {
+struct AIProcess {
     uint8_t pad[0x68];        // src: reasoned
     List ObjectList;  // src: PC_PDB_2019 0x140e2d2a0
     void AIProcess_SortObjectListByDistance();
 };
 
 // src: PC_PDB_2019 0x140e2d2a0 (AIProcess::SortObjectListByDistance)
-void LocalAIProcess::AIProcess_SortObjectListByDistance() {
+void AIProcess::AIProcess_SortObjectListByDistance() {
     List* outer = &ObjectList;
     if (outer) {
         bool swapped = true;
@@ -4344,9 +4344,9 @@ void LocalAIProcess::AIProcess_SortObjectListByDistance() {
             swapped = false;
             List* inner = outer;
             while (inner) {
-                Acquire* b = outer->item;
-                Acquire* a = inner->item;
-                if (b->iDistance > a->iDistance) {
+                ObjectstoAcquire* b = outer->item;
+                ObjectstoAcquire* a = inner->item;
+                if (b->iWantValue > a->iWantValue) {
                     outer->item = a;
                     swapped = true;
                     inner->item = b;
@@ -4466,18 +4466,18 @@ applyPackage:
 
 // @f4 0x140e2f020
 namespace ns_AIProcess_ProcessPursue_Low {
-struct Object;
+struct AIProcess;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* pMiddleHigh; // +0x8
+    void* pHigh; // +0x10
     uint8_t pad18[0xa4];
     unsigned char mbc; // +0xbc
 };
@@ -4526,7 +4526,7 @@ void* AIProcess_ProcessFollow_High(void*, void*, int, int, unsigned char);
 void* AIProcess_SetTargetForPackage(void*, void*);
 void* AIProcess_ProcessFollow_MiddleHigh(void*, void*, int, int);
 
-void AIProcess_ProcessPursue_Low(Object* apArg1, void* apArg2, int apArg3)
+void AIProcess_ProcessPursue_Low(AIProcess* apArg1, void* apArg2, int apArg3)
 {
     Object2* tmp;
     Object5* value22;
@@ -4592,13 +4592,13 @@ void AIProcess_ProcessPursue_Low(Object* apArg1, void* apArg2, int apArg3)
             void* value19;
             if (result10 > 4e+04f)
             {
-                if (apArg1->m10 != 0)
+                if (apArg1->pHigh != 0)
                 {
                     result11 = AIProcess_ProcessFollow_High(apArg1, apArg2, 0, apArg3, 1);
                     value22 = (Object5*)value9;
                     goto L_140;
                 }
-                if (apArg1->m8 != 0)
+                if (apArg1->pMiddleHigh != 0)
                 {
                     result12 = AIProcess_ProcessFollow_MiddleHigh(apArg1, apArg2, 0, apArg3);
                     value22 = (Object5*)value9;
@@ -4650,7 +4650,7 @@ extern float real_bf800000;
 
 void AIProcess_AddToProcedureIndexRunning(void* self, void* arg, int mode);
 
-struct Sub
+struct TESPackage
 {
     virtual void unk00();
     virtual void unk08();
@@ -4735,15 +4735,15 @@ struct Inner
     uint32_t flags;
 };
 
-struct Owner
+struct AIProcess
 {
     char pad00[0x20];
-    Sub* sub;
+    TESPackage* CurrentPackage_pPackage;
 };
 
-bool AIProcess_ProcessUseItem_Low_Generic(Owner* self, void* arg)
+bool AIProcess_ProcessUseItem_Low_Generic(AIProcess* self, void* arg)
 {
-    Sub* sub = self->sub;
+    TESPackage* sub = self->CurrentPackage_pPackage;
     if (sub != 0)
     {
         if (!sub->unk250(arg, 0, real_bf800000, 0))
@@ -4753,7 +4753,7 @@ bool AIProcess_ProcessUseItem_Low_Generic(Owner* self, void* arg)
         }
     }
 
-    if ((uint8_t)(((Inner*)self->sub)->flags >> 2) & 1)
+    if ((uint8_t)(((Inner*)self->CurrentPackage_pPackage)->flags >> 2) & 1)
         AIProcess_AddToProcedureIndexRunning(self, arg, 1);
 
     return false;
@@ -6341,7 +6341,7 @@ public:
 extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 
 // src: reasoned name. The object whose part at +0x18 is worked on under the lock.
-struct LockedPartOwner {
+struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
 };
@@ -6350,7 +6350,7 @@ void BSTArray_ForEach_lambda_643ddb6f(void* part, void* argument) throw();  // t
 
 // src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_643ddb6f(LockedPartOwner* owner, void* argument)
+void ExtraInteraction_ForEach_lambda_643ddb6f(ExtraInteraction* owner, void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
     BSTArray_ForEach_lambda_643ddb6f(owner->part, argument);
@@ -6401,7 +6401,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -6412,7 +6412,7 @@ struct Collection {
 void BSTArray_ForEach_AIProcessPriv(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_AIProcessPriv on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_AIProcessPriv_AddIfHelper(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_AIProcessPriv_AddIfHelper(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_AIProcessPriv(items, argument);
@@ -6463,7 +6463,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -6474,7 +6474,7 @@ struct Collection {
 void BSTArray_ForEach_BuildMultiTargetObjectListFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_BuildMultiTargetObjectListFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_BuildMultiTargetObjectListFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_BuildMultiTargetObjectListFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_BuildMultiTargetObjectListFunctor(items, argument);
@@ -6495,34 +6495,34 @@ struct StackArray : BSTArrayHeapAllocator, BSTArrayBase
 {
     ItemStack* begin() { if (size == 0) return 0; return static_cast<ItemStack*>(data); }
     ItemStack* end() { if (size == 0) return 0; return static_cast<ItemStack*>(data) + size; }
-    int BSTArray_ForEach_EvaluateInventoryFunctor(struct VisitState* visitor);
+    int BSTArray_ForEach_EvaluateInventoryFunctor(struct EvaluateInventoryFunctor* visitor);
 };
 
-struct ItemRequirements
+struct EvaluateGenericLocation_Results
 {
     char pad00[8];
-    uint32_t expected;                // 0x08
+    uint32_t ePackageObjectType;                // 0x08
 };
 
-struct VisitState
+struct EvaluateInventoryFunctor
 {
-    ItemRequirements* required;
-    bool found;                     // 0x08
+    EvaluateGenericLocation_Results* rResults;
+    bool bShouldAdd;                     // 0x08
 };
 
 bool BGSInventoryItem_IsEquipped_uint(const ItemStack* stack, unsigned index);
 bool TESPackage_FormMatchesPackageObjectType(Form* a, uint32_t b);
 
-int StackArray::BSTArray_ForEach_EvaluateInventoryFunctor(VisitState* visitor)
+int StackArray::BSTArray_ForEach_EvaluateInventoryFunctor(EvaluateInventoryFunctor* visitor)
 {
     ItemStack* it = begin();
     ItemStack* last = end();
     int result = 1;
     for (; it != last; ++it)
     {
-        if (!BGSInventoryItem_IsEquipped_uint(it, 0) && visitor->required->expected)
-            TESPackage_FormMatchesPackageObjectType(it->form, visitor->required->expected);
-        result = visitor->found == 0;
+        if (!BGSInventoryItem_IsEquipped_uint(it, 0) && visitor->rResults->ePackageObjectType)
+            TESPackage_FormMatchesPackageObjectType(it->form, visitor->rResults->ePackageObjectType);
+        result = visitor->bShouldAdd == 0;
         if (result != 1)
             break;
     }
@@ -6542,7 +6542,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -6553,7 +6553,7 @@ struct Collection {
 void BSTArray_ForEach_EvaluateInventoryFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_EvaluateInventoryFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_EvaluateInventoryFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_EvaluateInventoryFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_EvaluateInventoryFunctor(items, argument);
@@ -6562,7 +6562,7 @@ void Collection::BGSInventoryList_ForEach_EvaluateInventoryFunctor(void* argumen
 
 // @f4 0x140e32e10
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_53d7a0a1_lambda_0abed277 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -6570,27 +6570,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_53d7a0a1_lambda_0abed277(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_53d7a0a1_lambda_0abed277(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_53d7a0a1_lambda_0abed277(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -6599,7 +6599,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_53d7a0a1_lambda_0abed277(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_53d7a0a1_lambda_0abed277
 
@@ -6609,19 +6609,19 @@ extern bool BGSInventoryItem_IsEquipped_uint(const void* item, uint32_t stackInd
 extern bool TESPackage_FormMatchesPackageObjectType(void* form, uint32_t packageObjectType);
 
 
-struct InventoryStack
+struct Stack
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t spNextStack;
+    uint64_t spExtra;
     uint32_t uiCount;
 };
 
-struct InventoryItem
+struct BGSInventoryItem
 {
     void* pObject;
-    InventoryStack* pStack;
+    Stack* spStackData;
 };
 
 struct PackageTarget
@@ -6630,26 +6630,26 @@ struct PackageTarget
     uint32_t uiObjectType;
 };
 
-struct VisitorState
+struct EvaluateInventoryFunctor
 {
-    PackageTarget* pTarget;
-    bool bFound;
+    PackageTarget* rResults;
+    bool bShouldAdd;
 };
 
 struct ContainerVisitor
 {
-    InventoryItem* pItem;
-    VisitorState* pState;
+    BGSInventoryItem* pItem;
+    EvaluateInventoryFunctor* pState;
 
     uint32_t operator()(ContainerObject* pObject) const
     {
         uint32_t result = 1;
         if (pObject)
         {
-            InventoryItem* item = pItem;
+            BGSInventoryItem* item = pItem;
             uint32_t count = pObject->uiCount;
             item->pObject = pObject->pObject;
-            InventoryStack* stack = item->pStack;
+            Stack* stack = item->spStackData;
             if (stack)
             {
                 if (count < 1)
@@ -6657,17 +6657,17 @@ struct ContainerVisitor
                 stack->uiCount = count;
             }
 
-            InventoryItem* checkItem = pItem;
-            VisitorState* state = pState;
+            BGSInventoryItem* checkItem = pItem;
+            EvaluateInventoryFunctor* state = pState;
             if (!BGSInventoryItem_IsEquipped_uint(checkItem, 0))
             {
-                uint32_t objectType = state->pTarget->uiObjectType;
+                uint32_t objectType = state->rResults->uiObjectType;
                 if (objectType != 0)
                 {
                     TESPackage_FormMatchesPackageObjectType(checkItem->pObject, objectType);
                 }
             }
-            result = state->bFound == false ? 1 : 0;
+            result = state->bShouldAdd == false ? 1 : 0;
         }
         return result;
     }
@@ -6698,57 +6698,57 @@ uint32_t TESContainer::ForEachContainerObject(const ContainerVisitor& arFunc)
 
 // @f4 0x140e32fb0
 namespace ns_TESContainer_ForEachContainerObject_lambda_d139ecb7 {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
-    uint32_t limit;
+    uint32_t uiCount;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t BuildMultiTargetObjectListFunctor_operator_call(void* owner, Target* target);
+uint32_t BuildMultiTargetObjectListFunctor_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->uiCount = count < 1 ? 1 : count;
         result = BuildMultiTargetObjectListFunctor_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_d139ecb7(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_d139ecb7(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -6756,57 +6756,57 @@ uint32_t TESContainer_ForEachContainerObject_lambda_d139ecb7(RecordList* list, H
 
 // @f4 0x140e33040
 namespace ns_TESContainer_ForEachContainerObject_lambda_f9601594 {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
-    uint32_t limit;
+    uint32_t uiCount;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t AIProcessPriv_AddIfHelper_operator_call(void* owner, Target* target);
+uint32_t AIProcessPriv_AddIfHelper_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->uiCount = count < 1 ? 1 : count;
         result = AIProcessPriv_AddIfHelper_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_f9601594(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_f9601594(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -6954,28 +6954,28 @@ namespace ns_EquippedItem_ctor_BGSObjectInstance {
 extern "C" void BGSObjectInstance_ctor(void* self, const void* src);
 
 // The reference-counted object.  src: reasoned name
-struct RefCounted {
+struct EquippedItemData {
     void* m_pVTable;          // +0x00
     volatile long m_lCount;   // +0x08
 };
 
 // The holder.  src: reasoned name
-struct Holder {
-    void* m_pField0;         // +0x00
-    void* m_pField8;         // +0x08
-    void* m_pField10;        // +0x10
-    uint32_t m_uField18;     // +0x18
+struct EquippedItem {
+    void* Item_pObject;         // +0x00
+    void* Item_spInstanceData;         // +0x08
+    void* pEquipSlot;        // +0x10
+    uint32_t EquipIndex;     // +0x18
     uint8_t m_pad1c[4];
-    RefCounted* m_pField20;  // +0x20
+    EquippedItemData* spData;  // +0x20
 };
 
 // Copies the base and stores the arguments.  src: reasoned name
-Holder* EquippedItem_ctor_BGSObjectInstance(Holder* self, const void* src, void* apEquipSlot, volatile uint32_t aEquipIndex, RefCounted* apData)
+EquippedItem* EquippedItem_ctor_BGSObjectInstance(EquippedItem* self, const void* src, void* apEquipSlot, volatile uint32_t aEquipIndex, EquippedItemData* apData)
 {
     BGSObjectInstance_ctor(self, src);
-    self->m_pField10 = apEquipSlot;
-    self->m_uField18 = aEquipIndex;
-    self->m_pField20 = apData;
+    self->pEquipSlot = apEquipSlot;
+    self->EquipIndex = aEquipIndex;
+    self->spData = apData;
 
     if (apData)
         _InterlockedIncrement(&apData->m_lCount);
@@ -6986,35 +6986,35 @@ Holder* EquippedItem_ctor_BGSObjectInstance(Holder* self, const void* src, void*
 
 // @f4 0x140e335f0
 namespace ns_EvaluateForAcquire_Results_ctor {
-struct Object;
+struct EvaluateForAcquire_Results;
 
-struct Object
+struct EvaluateForAcquire_Results
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 pActor;
+	unsigned __int64 pProcess;
+	unsigned int eFormType;
 	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned int u38;
+	unsigned __int64 pObjecttoAcquire;
+	unsigned __int64 pFactionToAcquire;
+	unsigned __int64 resultsA_pScrapHeap;
+	unsigned __int64 resultsA_pBuffer;
+	unsigned int resultsA_uiAllocSize;
 	char pad3c[0x4];
 	Member40_Object k40;
 };
 
 void BSTArrayBase_ctor(void*);
 
-Object* EvaluateForAcquire_Results_ctor(Object* apThis)
+EvaluateForAcquire_Results* EvaluateForAcquire_Results_ctor(EvaluateForAcquire_Results* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
+	apThis->pActor = 0;
+	apThis->pProcess = 0;
+	apThis->eFormType = 0;
+	apThis->pObjecttoAcquire = 0;
+	apThis->pFactionToAcquire = 0;
+	apThis->resultsA_pScrapHeap = 0;
+	apThis->resultsA_pBuffer = 0;
+	apThis->resultsA_uiAllocSize = 0;
 	BSTArrayBase_ctor(&apThis->k40);
 	return apThis;
 }
@@ -7022,34 +7022,34 @@ Object* EvaluateForAcquire_Results_ctor(Object* apThis)
 
 // @f4 0x140e33630
 namespace ns_EvaluateGenericLocation_Results_ctor {
-struct Object;
+struct EvaluateGenericLocation_Results;
 
-struct Object
+struct EvaluateGenericLocation_Results
 {
-	unsigned __int64 u0;
-	unsigned int u8;
+	unsigned __int64 pActor;
+	unsigned int ePackageObjectType;
 	char pad0c[0x4];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned int u20;
+	unsigned __int64 resultsA_pScrapHeap;
+	unsigned __int64 resultsA_pBuffer;
+	unsigned int resultsA_uiAllocSize;
 	char pad24[0x4];
 	Member28_Object k28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
+	unsigned __int64 pObjectForLocation;
+	unsigned __int64 pObjecttoAcquire;
 };
 
 void BSTArrayBase_ctor(void*);
 
-Object* EvaluateGenericLocation_Results_ctor(Object* apThis)
+EvaluateGenericLocation_Results* EvaluateGenericLocation_Results_ctor(EvaluateGenericLocation_Results* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->pActor = 0;
+	apThis->ePackageObjectType = 0;
+	apThis->resultsA_pScrapHeap = 0;
+	apThis->resultsA_pBuffer = 0;
+	apThis->resultsA_uiAllocSize = 0;
 	BSTArrayBase_ctor(&apThis->k28);
-	apThis->u30 = 0;
-	apThis->u38 = 0;
+	apThis->pObjectForLocation = 0;
+	apThis->pObjecttoAcquire = 0;
 	return apThis;
 }
 }   // namespace ns_EvaluateGenericLocation_Results_ctor
@@ -7135,9 +7135,9 @@ struct ScrapArrayParts {
 };
 
 // src: reasoned name. An object with a scrap-heap array at +0x10.
-struct ScrapArrayOwner10 {
+struct EvaluateGenericLocation_Results {
     char unk00[0x10];
-    ScrapArrayParts array;  // 10
+    ScrapArrayParts resultsA;  // 10
 };
 
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);  // frees the scrap block
@@ -7145,9 +7145,9 @@ void BSTArrayBase_dtor(BSTArrayBase* base);                // BSTArrayBase's des
 
 // src: reasoned name (the array member's destructor, written out). Frees the block, empties the array and destroys
 // the base part.
-void EvaluateGenericLocation_Results_dtor(ScrapArrayOwner10* owner)
+void EvaluateGenericLocation_Results_dtor(EvaluateGenericLocation_Results* owner)
 {
-    ScrapArrayParts* array = &owner->array;
+    ScrapArrayParts* array = &owner->resultsA;
     if (array->allocator.data) {
         BSScrapArrayAllocator_Deallocate(&array->allocator);
         array->base.size = 0;
@@ -7225,7 +7225,7 @@ namespace ns_AIProcessPriv_AddIfHelper_operator_call {
 // addr: 0x140e33960
 // src: AIProcessPriv_AddIfHelper_operator_call PC_PDB_2019 0x140e33960, add matching inventory item to acquire results
 
-struct Rec
+struct ExtraDataList
 {
     volatile long refCount;
 };
@@ -7233,26 +7233,26 @@ struct Rec
 struct Stack
 {
     char pad[0x18];
-    Rec* pRecord;
+    ExtraDataList* pRecord;
 };
 
-struct Item
+struct BGSInventoryItem
 {
     void* pObject;
-    Stack* spStack;
+    Stack* spStackData;
 };
 
-struct Entry
+struct ObjectstoAcquire
 {
-    uint32_t handle;       // +0x00
+    uint32_t hRef;       // +0x00
     char pad0[4];
     void* pObject;         // +0x08
-    uint32_t count;        // +0x10
-    uint32_t maxCount;     // +0x14
-    Rec* pRecord;// +0x18
-    uint32_t field20;      // +0x20
-    uint8_t fa;
-    uint8_t fb;
+    uint32_t iamount;        // +0x10
+    uint32_t iWantValue;     // +0x14
+    ExtraDataList* spExtra;// +0x18
+    uint32_t eType;      // +0x20
+    uint8_t bSteal;
+    uint8_t bKill;
 };
 
 struct Results
@@ -7274,7 +7274,7 @@ struct Helper
 #define LocalMemoryManager MemoryManager
 class LocalMemoryManager
 {
-    friend uint32_t AIProcessPriv_AddIfHelper_operator_call(Helper*, Item*);
+    friend uint32_t AIProcessPriv_AddIfHelper_operator_call(Helper*, BGSInventoryItem*);
 public:
     void Deallocate(void* p, bool b);
 protected:
@@ -7285,11 +7285,11 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 extern "C" bool TESPackage_FormMatchesPackageObjectType(void* pForm, uint32_t type);
-extern "C" uint32_t BGSInventoryItem_SumStackCounts(Item* item);
-extern "C" uint32_t BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Add(void* arr, Entry* e);
-extern "C" void ExtraDataList_dtor(Rec* r);
+extern "C" uint32_t BGSInventoryItem_SumStackCounts(BGSInventoryItem* item);
+extern "C" uint32_t BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Add(void* arr, ObjectstoAcquire* e);
+extern "C" void ExtraDataList_dtor(ExtraDataList* r);
 
-uint32_t AIProcessPriv_AddIfHelper_operator_call(Helper* self, Item* item)
+uint32_t AIProcessPriv_AddIfHelper_operator_call(Helper* self, BGSInventoryItem* item)
 {
     Results* r = self->pResults;
     if (!(r->objectType && TESPackage_FormMatchesPackageObjectType(item->pObject, r->objectType)) &&
@@ -7297,26 +7297,26 @@ uint32_t AIProcessPriv_AddIfHelper_operator_call(Helper* self, Item* item)
         (self->pResults->objectType || self->pResults->pForm))
         return 1;
 
-    Entry e;
-    e.pRecord = 0;
+    ObjectstoAcquire e;
+    e.spExtra = 0;
     e.pObject = item->pObject;
-    e.fa = 0;
-    e.fb = 0;
-    e.maxCount = 0x7fffffff;
-    e.field20 = 2;
-    e.handle = self->hRef;
-    e.count = BGSInventoryItem_SumStackCounts(item);
-    if (Rec* p = item->spStack->pRecord)
+    e.bSteal = 0;
+    e.bKill = 0;
+    e.iWantValue = 0x7fffffff;
+    e.eType = 2;
+    e.hRef = self->hRef;
+    e.iamount = BGSInventoryItem_SumStackCounts(item);
+    if (ExtraDataList* p = item->spStackData->pRecord)
     {
         _InterlockedIncrement(&p->refCount);
-        e.pRecord = p;
+        e.spExtra = p;
     }
     BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Add(self->pResults->objectsToAcquire, &e);
-    if (Rec* q = e.pRecord)
+    if (ExtraDataList* q = e.spExtra)
     {
         if (_InterlockedDecrement(&q->refCount) == 0)
         {
-            Rec* q2 = e.pRecord;
+            ExtraDataList* q2 = e.spExtra;
             ExtraDataList_dtor(q2);
             if (MemoryManager_Instance_uiinitFence != 2)
                 LocalMemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7532,28 +7532,28 @@ LocalOwner* ReleaseOwner(LocalOwner* self, uint32_t flags)
 
 // @f4 0x140e33f10
 namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Add {
-struct RefCountedData {
-    long refCount;
+struct ExtraDataList {
+    long uiRefCount;
 };
 
 struct SharedPointer {
     SharedPointer(const SharedPointer& other) : object(other.object) {
         if (other.object)
-            _InterlockedIncrement(&other.object->refCount);
+            _InterlockedIncrement(&other.object->uiRefCount);
     }
 
-    RefCountedData* object;
+    ExtraDataList* object;
 };
 
-struct ScrapEntry {
-    uint32_t id;
-    void* ptr;
-    uint32_t valueA;
-    uint32_t valueB;
-    SharedPointer shared;
-    uint32_t valueC;
-    uint8_t flagA;
-    uint8_t flagB;
+struct ObjectstoAcquire {
+    uint32_t hRef;
+    void* pObject;
+    uint32_t iamount;
+    uint32_t iWantValue;
+    SharedPointer spExtra;
+    uint32_t eType;
+    uint8_t bSteal;
+    uint8_t bKill;
 };
 
 struct ScrapEntryArray : BSScrapArrayAllocator {
@@ -7561,12 +7561,12 @@ struct ScrapEntryArray : BSScrapArrayAllocator {
 };
 
 // Appends a copy of the entry and returns its index, or -1 when the array cannot grow.
-uint32_t BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Add(ScrapEntryArray* self, const ScrapEntry* entry) {
+uint32_t BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Add(ScrapEntryArray* self, const ObjectstoAcquire* entry) {
     uint32_t currentCapacity = self->capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(self);
-    uint32_t index = self->base.AddUninitialized(functor, currentCapacity, sizeof(ScrapEntry));
+    uint32_t index = self->base.AddUninitialized(functor, currentCapacity, sizeof(ObjectstoAcquire));
     if (index != 0xFFFFFFFF)
-        new (&static_cast<ScrapEntry*>(self->data)[index]) ScrapEntry(*entry);
+        new (&static_cast<ObjectstoAcquire*>(self->data)[index]) ObjectstoAcquire(*entry);
     return index;
 }
 }   // namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Add
@@ -7632,7 +7632,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apFence) throw();
 
-struct Record
+struct ExtraDataList
 {
     volatile long refCount;
 
@@ -7643,12 +7643,12 @@ struct Record
         MemoryManager_Instance_cbuffer.Deallocate(p, false);
     }
 };
-void ClearEmbeddedList(Record* p) throw();
+void ClearEmbeddedList(ExtraDataList* p) throw();
 
 struct ObjectstoAcquire
 {
     char pad00[0x18];
-    Record* pList;
+    ExtraDataList* pList;
     char pad20[8];
 };
 
@@ -7674,7 +7674,7 @@ void BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::Clear(bool abFreeMemory)
             ObjectstoAcquire* it = items;
             do
             {
-                Record* p = it->pList;
+                ExtraDataList* p = it->pList;
                 if (p && _InterlockedDecrement(&p->refCount) == 0)
                 {
                     ClearEmbeddedList(p);
@@ -7787,20 +7787,20 @@ extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
 extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 
-struct Record {
-    long refs;
+struct ExtraDataList {
+    long uiRefCount;
 };
-extern void ExtraDataList_dtor(Record*);
+extern void ExtraDataList_dtor(ExtraDataList*);
 
 struct ObjectstoAcquire {
     unsigned handle;
     unsigned char state[20];
-    Record* records;
+    ExtraDataList* records;
     unsigned char acquisitionState[8];
 
     ~ObjectstoAcquire() {
-        Record* old = records;
-        if (old && !_InterlockedDecrement(&old->refs)) {
+        ExtraDataList* old = records;
+        if (old && !_InterlockedDecrement(&old->uiRefCount)) {
             ExtraDataList_dtor(old);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7894,18 +7894,18 @@ void BSTArray<EquippedItem, BSTArrayHeapAllocator>::DestructItems(
 
 // @f4 0x140e34400
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert {
-struct RefTarget {
+struct EquippedItemData {
     void* unk00;
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Element {
-    void* unk00;
-    void* unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+struct EquippedItem {
+    void* Item_pObject;
+    void* Item_spInstanceData;
+    uint64_t pEquipSlot;
+    uint32_t EquipIndex;
     uint32_t unk1c;
-    RefTarget* ref;
+    EquippedItemData* spData;
 };
 
 struct Object {
@@ -7916,24 +7916,24 @@ struct Object {
 extern "C" bool BSTArrayBase_InsertUninitialized(BSTArrayBase* arrayBase, BSTArrayBase::IAllocatorFunctor& functor,
                               void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
-extern "C" void BGSObjectInstance_ctor(Element* destination, Element* source);
+extern "C" void BGSObjectInstance_ctor(EquippedItem* destination, EquippedItem* source);
 
-bool BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(Object* array, uint32_t index, Element* source)
+bool BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(Object* array, uint32_t index, EquippedItem* source)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     bool result = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data,
-                                array->allocator.capacity, index, sizeof(Element));
+                                array->allocator.capacity, index, sizeof(EquippedItem));
     if (result) {
-        Element* element = (Element*)array->allocator.data + index;
+        EquippedItem* element = (EquippedItem*)array->allocator.data + index;
         if (element != 0) {
             BGSObjectInstance_ctor(element, source);
-            element->unk10 = source->unk10;
-            element->unk18 = source->unk18;
-            element->ref = source->ref;
-            RefTarget* retained = source->ref;
+            element->pEquipSlot = source->pEquipSlot;
+            element->EquipIndex = source->EquipIndex;
+            element->spData = source->spData;
+            EquippedItemData* retained = source->spData;
             if (retained)
-                _InterlockedIncrement(&retained->refCount);
-            element->ref = retained;
+                _InterlockedIncrement(&retained->m_uiRefCount);
+            element->spData = retained;
         }
     }
     return result;

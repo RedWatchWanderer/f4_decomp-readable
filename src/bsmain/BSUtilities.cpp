@@ -374,12 +374,12 @@ const char* BSFixedString_QString(void* name);
 
 BSFixedString_dtor_* BSFixedString_ctor_char(BSFixedString_dtor_* self, const char* string) throw();
 
-class StoredName_BSFixedString_operator_assign
+class BSFixedString
 {
 public:
-    StoredName_BSFixedString_operator_assign& operator=(const BSFixedString_dtor_& other) throw();
+    BSFixedString& operator=(const BSFixedString_dtor_& other) throw();
 
-    const char* data;
+    const char* pData;
 };
 
 struct Block_NiFilename_ctor
@@ -391,18 +391,18 @@ struct Block_NiFilename_ctor
     char pad303[0x410 - 0x303];
 };
 
-class Object
+class NiControllerSequence
 {
 public:
     void BSUtilities_SetSequenceFileName(const char* name);
 
     char pad08[0x10];
-    StoredName_BSFixedString_operator_assign field;     // 0x10
+    BSFixedString m_kName;     // 0x10
 };
 
-void Object::BSUtilities_SetSequenceFileName(const char* name)
+void NiControllerSequence::BSUtilities_SetSequenceFileName(const char* name)
 {
-    const char* prefix = BSFixedString_QString(&field);
+    const char* prefix = BSFixedString_QString(&m_kName);
     Block_NiFilename_ctor block(name);
     char buffer[0x100];
     if (prefix)
@@ -412,7 +412,7 @@ void Object::BSUtilities_SetSequenceFileName(const char* name)
     strcat_s(buffer, sizeof(buffer), "_:");
     strcat_s(buffer, sizeof(buffer), block.text);
     BSFixedString_dtor_ temporary;
-    field = *BSFixedString_ctor_char(&temporary, buffer);
+    m_kName = *BSFixedString_ctor_char(&temporary, buffer);
 }
 }   // namespace ns_BSUtilities_SetSequenceFileName
 
@@ -504,7 +504,7 @@ namespace ns_BSUtilities_RotateVector_2 {
 extern "C" float sinf(float value);
 extern "C" float cosf(float value);
 
-struct Vector {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -512,7 +512,7 @@ struct Vector {
 
 extern int32_t uiaxisTable[][2];
 
-void BSUtilities_RotateVector_2(const Vector* src, float angle, Vector* dst, unsigned int axis)
+void BSUtilities_RotateVector_2(const NiPoint3* src, float angle, NiPoint3* dst, unsigned int axis)
 {
     dst->x = src->x;
     dst->y = src->y;
@@ -850,7 +850,7 @@ bool StoreQueryResult(FlagHolder* self, QuerySource* source)
 
 // @f4 0x141c95860
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2 {
-struct Object {
+struct NiAVObject {
     virtual void* v0();
     virtual void* v1();
     virtual void* v2();
@@ -872,9 +872,9 @@ struct Object {
     virtual void* v18();
 };
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(Object* self, uint8_t** arg);
+int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* self, uint8_t** arg);
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(Object* self, uint8_t** arg)
+int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* self, uint8_t** arg)
 {
     uint32_t i = 0;
     int result = 0;
@@ -892,7 +892,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(Object* self, uint8_t** 
                         if (result == 1) {
                             break;
                         }
-                        Object* child = *(Object**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
+                        NiAVObject* child = *(NiAVObject**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
                         result = BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(child, arg);
                         ++i;
                     } while (i < count);

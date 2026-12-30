@@ -47,40 +47,40 @@ struct Monitor
     }
 };
 
-struct BlockStream
+struct Stream
 {
-    void *allocator;
+    void *m_allocator;
     int count;
 };
 struct StreamWriter
 {
-    BlockStream *stream;
+    Stream *stream;
     char *block;
     int offset, count;
 };
 extern void *hkBlockStreamBase_Writer_allocateAndAccessNewBlock(StreamWriter *);
-struct __declspec(align(16)) Range
+struct __declspec(align(16)) LinkedRange
 {
-    char *block;
+    char *m_startBlock;
     unsigned short offset, index;
     int count;
-    Range *next;
+    LinkedRange *m_next;
     void begin(const StreamWriter &w)
     {
         unsigned short byteOffset = static_cast<unsigned short>(w.offset);
         unsigned short elementIndex = static_cast<unsigned short>(w.count);
         int total = -(w.stream->count + w.count);
-        block = w.block;
+        m_startBlock = w.block;
         offset = byteOffset;
         index = elementIndex;
         count = total;
     }
 };
-extern void hkBlockStreamBase_Range_setEndPoint(Range *, const StreamWriter *);
-struct CommandWriter
+extern void hkBlockStreamBase_Range_setEndPoint(LinkedRange *, const StreamWriter *);
+struct hkBlockStreamCommandWriter
 {
     char state[16];
-    StreamWriter writer;
+    StreamWriter m_writer;
 };
 class hknpSolverVelocity
 {
@@ -128,28 +128,28 @@ class hknpSolverStepInfo
     hknpDeactivationState *deactivation;
     hknpMotionProperties *properties;
 };
-struct World
+struct hknpWorld
 {
     char config[0x498];
-    bool deactivationEnabled;
+    bool m_deactivationEnabled;
 };
-struct BitField
+struct hknpDeactivationThreadData
 {
-    unsigned *bits;
+    unsigned *m_solverVelOkToDeactivate_m_storage_m_words_m_data;
     int capacity, flags, bitCount;
 };
 class hknpSimulationThreadContext
 {
   public:
-    World *world;
+    hknpWorld *world;
     char state[0x238];
-    BitField *deactivation;
+    hknpDeactivationThreadData *deactivation;
     char solverState[0x18];
     hknpSpaceSplitterData *splitter;
     char threadState[0x138];
-    CommandWriter *commands;
-    Range **ranges;
-    mutable Range range;
+    hkBlockStreamCommandWriter *commands;
+    LinkedRange **ranges;
+    mutable LinkedRange range;
 };
 extern void hknpSolverStep_init(hknpSolverStep *, const hknpSolverInfo &, int, int);
 extern void hknpSolverIntegrator_subIntegrate(const hknpSimulationThreadContext &, const hknpSolverStep &, hknpSolverVelocity *__restrict,
@@ -176,7 +176,7 @@ void hknpSubIntegrateProcess(const hknpSimulationThreadContext &tl, int iStep, i
     Monitor *monitorStream = static_cast<Monitor *>(TlsGetValue(hkMonitorStream_m_instance));
     monitorStream->timer("TtSubIntegrate");
     int linkIndex = hknpSpaceSplitter::getLinkIdxUnchecked(cellIdx, cellIdx);
-    tl.range.begin(tl.commands->writer);
+    tl.range.begin(tl.commands->m_writer);
     hknpSolverStep solverStep;
     hknpSolverStep_init(&solverStep, *solverStepInfo->info, iStep, iMicroStep);
     const hknpIdxRange &motionEntry = solverStepInfo->cells[cellIdx];
@@ -191,42 +191,42 @@ void hknpSubIntegrateProcess(const hknpSimulationThreadContext &tl, int iStep, i
     else
     {
         monitorStream->timer("TtSubIntegrateLast");
-        if (tl.world->deactivationEnabled)
+        if (tl.world->m_deactivationEnabled)
             hknpSolverIntegrator_subIntegrateLastStep(solverStep, solverStepInfo->velocities + motionEntry.start,
                           solverStepInfo->sums + motionEntry.start, numSolverVel, solverStepInfo->motions,
                           solverStepInfo->deactivation, solverStepInfo->properties, solverStepInfo, tl, tl.splitter,
-                          tl.deactivation->bits, motionEntry.start, tl.deactivation->bitCount);
+                          tl.deactivation->m_solverVelOkToDeactivate_m_storage_m_words_m_data, motionEntry.start, tl.deactivation->bitCount);
         else
             hknpSolverIntegrator_subIntegrateLastStep(solverStep, solverStepInfo->velocities + motionEntry.start,
                           solverStepInfo->sums + motionEntry.start, numSolverVel, solverStepInfo->motions,
                           solverStepInfo->deactivation, solverStepInfo->properties, solverStepInfo, tl, tl.splitter, 0,
                           0, 0);
     }
-    Range &range = tl.range;
-    hkBlockStreamBase_Range_setEndPoint(&range, &tl.commands->writer);
-    StreamWriter &writer = tl.commands->writer;
+    LinkedRange &range = tl.range;
+    hkBlockStreamBase_Range_setEndPoint(&range, &tl.commands->m_writer);
+    StreamWriter &writer = tl.commands->m_writer;
     if (range.count)
     {
-        Range *head = *tl.ranges + linkIndex;
+        LinkedRange *head = *tl.ranges + linkIndex;
         if (!head->count)
             *head = range;
         else
         {
-            Range *entry = static_cast<Range *>(writer.offset + 32 <= 4064 ? writer.block + 32 + writer.offset
+            LinkedRange *entry = static_cast<LinkedRange *>(writer.offset + 32 <= 4064 ? writer.block + 32 + writer.offset
                                                                            : hkBlockStreamBase_Writer_allocateAndAccessNewBlock(&writer));
             *entry = range;
             if (!head->count)
                 *head = *entry;
             else
             {
-                entry->next = head->next;
-                head->next = entry;
+                entry->m_next = head->m_next;
+                head->m_next = entry;
             }
             writer.offset += 32;
             ++writer.count;
         }
     }
-    tl.range.begin(tl.commands->writer);
+    tl.range.begin(tl.commands->m_writer);
     char *cursor = monitorStream->end;
     char *cap = monitorStream->limit;
     monitorStream->timerAt(str_Et, cursor, cap);

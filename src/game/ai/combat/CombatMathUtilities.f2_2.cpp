@@ -3969,7 +3969,7 @@ float CalculateDistanceDispatcher2<Sphere, SweptShape<Sphere> >::CalculateDistan
 
 // @f4 0x14098d180
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_AABB {
-struct SphereBound {
+struct Sphere {
     uint32_t type;
     float center[3];
     float radius;
@@ -3977,7 +3977,7 @@ struct SphereBound {
 
 extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_AABB(const SphereBound* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_AABB(const Sphere* sphere, const void* bound)
 {
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(bound, sphere->center);
     float radius = sphere->radius;
@@ -3990,18 +3990,18 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_
 
 // @f4 0x14098d1c0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Box {
-struct SphereBound {
+struct Sphere {
     uint32_t type;
     float center[3];
-    float radius;
+    float fRadius;
 };
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Box(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Box(const SphereBound* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Box(const Sphere* sphere, const void* bound)
 {
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(bound, sphere->center);
-    float radius = sphere->radius;
+    float radius = sphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -4025,18 +4025,18 @@ float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_
 
 // @f4 0x14098d260
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Cone {
-struct SphereBound {
+struct Sphere {
     uint32_t type;
     float center[3];
-    float radius;
+    float fRadius;
 };
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Cone(const SphereBound* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_Sphere_Cone(const Sphere* sphere, const void* bound)
 {
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(bound, sphere->center);
-    float radius = sphere->radius;
+    float radius = sphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -4149,7 +4149,7 @@ struct CapsuleQuery {
     float endZ;
 };
 
-struct TargetShape {
+struct Capsule {
     float header;
     float values[7];
     float radius;
@@ -4167,7 +4167,7 @@ struct QueryData {
 
 // Swept capsule against a shape: returns the penetration depth past the
 // combined radii, or zero when the shapes do not reach each other.
-float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3(const CapsuleQuery* capsule, const TargetShape* target)
+float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_SweptShape_Sphere_Capsule_3(const CapsuleQuery* capsule, const Capsule* target)
 {
     QueryData query;
     query.flags = 0;
@@ -4421,7 +4421,7 @@ struct CapsuleInput
 };
 
 // A sphere: centre at +4, radius at +0x20.
-struct SphereShape
+struct Capsule
 {
 	int m_unk00;
 	NiPoint3 m_centre;
@@ -4435,7 +4435,7 @@ struct SphereShape
 };
 
 // The distance between the surfaces of this sphere and a capsule; 0 when they touch or overlap.
-float SphereShape::CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_SweptShape(const CapsuleInput* a_capsule)
+float Capsule::CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Capsule_SweptShape(const CapsuleInput* a_capsule)
 {
 	float capsuleRadius = a_capsule->m_radius;
 	NiPoint3 start = a_capsule->m_start;
@@ -4630,18 +4630,18 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Point_C
 
 // @f4 0x140990a50
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_AABB {
-struct SphereBound {
+struct Sphere {
     uint32_t type;
     float center[3];
-    float radius;
+    float fRadius;
 };
 
 extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_AABB(const SphereBound* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_AABB(const Sphere* sphere, const void* bound)
 {
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(bound, sphere->center);
-    float radius = sphere->radius;
+    float radius = sphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -4651,18 +4651,18 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_
 
 // @f4 0x140990a90
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Box {
-struct SphereBound {
+struct Sphere {
     uint32_t type;
     float center[3];
-    float radius;
+    float fRadius;
 };
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Box(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Box(const SphereBound* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Box(const Sphere* sphere, const void* bound)
 {
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(bound, sphere->center);
-    float radius = sphere->radius;
+    float radius = sphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -4686,18 +4686,18 @@ float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_
 
 // @f4 0x140990b30
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Cone {
-struct SphereBound {
+struct Sphere {
     uint32_t type;
     float center[3];
-    float radius;
+    float fRadius;
 };
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Cone(const SphereBound* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistanceDispatcher3_CalculateDistance_Sphere_Cone(const Sphere* sphere, const void* bound)
 {
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(bound, sphere->center);
-    float radius = sphere->radius;
+    float radius = sphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -5262,18 +5262,18 @@ float CombatMathUtilities_CalculateDistance_Point_Cone(PointShape* other, const 
 
 // @f4 0x14099de50
 namespace ns_CombatMathUtilities_CalculateDistance_Sphere_AABB {
-struct SphereBound {
+struct Sphere {
     uint32_t type;
     float center[3];
-    float radius;
+    float fRadius;
 };
 
 extern float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistance_Sphere_AABB(const SphereBound* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistance_Sphere_AABB(const Sphere* sphere, const void* bound)
 {
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(bound, sphere->center);
-    float radius = sphere->radius;
+    float radius = sphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -5283,18 +5283,18 @@ float CombatMathUtilities_CalculateDistance_Sphere_AABB(const SphereBound* spher
 
 // @f4 0x14099de90
 namespace ns_CombatMathUtilities_CalculateDistance_Sphere_Box {
-struct SphereBound {
+struct Sphere {
     uint32_t type;
     float center[3];
-    float radius;
+    float fRadius;
 };
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Box(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistance_Sphere_Box(const SphereBound* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistance_Sphere_Box(const Sphere* sphere, const void* bound)
 {
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Box(bound, sphere->center);
-    float radius = sphere->radius;
+    float radius = sphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }
@@ -5318,18 +5318,18 @@ float CombatMathUtilities_CalculateDistance_Sphere_Capsule(SphereShape* sphere, 
 
 // @f4 0x14099df30
 namespace ns_CombatMathUtilities_CalculateDistance_Sphere_Cone {
-struct SphereBound {
+struct Sphere {
     uint32_t type;
     float center[3];
-    float radius;
+    float fRadius;
 };
 
 extern float CombatMathUtilities_CalculateDistanceSquared_Cone(const void* bound, const float* point);
 
-float CombatMathUtilities_CalculateDistance_Sphere_Cone(const SphereBound* sphere, const void* bound)
+float CombatMathUtilities_CalculateDistance_Sphere_Cone(const Sphere* sphere, const void* bound)
 {
     float distanceSquared = CombatMathUtilities_CalculateDistanceSquared_Cone(bound, sphere->center);
-    float radius = sphere->radius;
+    float radius = sphere->fRadius;
     if (!(distanceSquared > radius * radius)) {
         return 0.0f;
     }

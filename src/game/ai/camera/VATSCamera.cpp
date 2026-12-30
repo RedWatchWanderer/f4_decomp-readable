@@ -371,22 +371,22 @@ void* VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(const FieldHolder_
 // @f4 0x14083e150
 namespace ns_VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState {
 
-struct Inner {
+struct CameraData {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t LookAtState_Mods_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t LookAtState_spLookAtTarget;  // 20
+    uint64_t LookAtState_spLookAtPart;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t LookAtState_LookAtRefrData_spTarget;  // 60
+    uint64_t LookAtState_LookAtRefrData_rPositionSpring;  // 68
+    uint64_t LookAtState_LookAtRefrData_rMaxExtentSpring;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
@@ -402,20 +402,20 @@ struct Inner {
     uint64_t unkD8;  // D8
     uint64_t unkE0;  // E0
     uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
+    uint64_t LookAtState_CopyStateMod_rData;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
+    uint64_t LookAtState_LookAtRefrMod_rData;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t LookAtState_LookAtObjMod_rData;  // 110
     uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
+    uint64_t LookAtState_RotationSpringMod_rData;  // 120
     uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
+    uint64_t LookAtState_FOVSpringMod_rData;  // 130
     uint64_t unk138;  // 138
     Part part;  // 140
 };
 
-struct Object {
+struct Camera {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -432,18 +432,18 @@ struct Object {
     uint64_t unk68;  // 68
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t pCurrentState;  // 80
+    uint64_t pStateTransitionCallback;  // 88
+    uint64_t spRoot;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    Inner* inner;  // B0
+    CameraData* inner;  // B0
 
     Part* VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState();
 };
 
-Part* Object::VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState()
+Part* Camera::VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState()
 {
     return &inner->part;
 }
@@ -452,22 +452,22 @@ Part* Object::VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState()
 // @f4 0x14083e170
 namespace ns_VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState {
 
-struct Inner {
+struct CameraData {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t LookAtState_Mods_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t LookAtState_spLookAtTarget;  // 20
+    uint64_t LookAtState_spLookAtPart;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t LookAtState_LookAtRefrData_spTarget;  // 60
+    uint64_t LookAtState_LookAtRefrData_rPositionSpring;  // 68
+    uint64_t LookAtState_LookAtRefrData_rMaxExtentSpring;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
@@ -483,18 +483,18 @@ struct Inner {
     uint64_t unkD8;  // D8
     uint64_t unkE0;  // E0
     uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
+    uint64_t LookAtState_CopyStateMod_rData;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
+    uint64_t LookAtState_LookAtRefrMod_rData;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t LookAtState_LookAtObjMod_rData;  // 110
     uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
+    uint64_t LookAtState_RotationSpringMod_rData;  // 120
     uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
+    uint64_t LookAtState_FOVSpringMod_rData;  // 130
     uint64_t unk138;  // 138
     uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
+    uint64_t StayAtState_Mods_pBuffer;  // 148
     uint64_t unk150;  // 150
     uint64_t unk158;  // 158
     uint64_t unk160;  // 160
@@ -506,11 +506,11 @@ struct Inner {
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
     uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
+    uint64_t StayAtState_CopyStateMod_rData;  // 1A8
     Part part;  // 1B0
 };
 
-struct Object {
+struct Camera {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -527,18 +527,18 @@ struct Object {
     uint64_t unk68;  // 68
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t pCurrentState;  // 80
+    uint64_t pStateTransitionCallback;  // 88
+    uint64_t spRoot;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    Inner* inner;  // B0
+    CameraData* inner;  // B0
 
     Part* VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState();
 };
 
-Part* Object::VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState()
+Part* Camera::VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState()
 {
     return &inner->part;
 }
@@ -547,7 +547,7 @@ Part* Object::VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState()
 // @f4 0x14083e180
 namespace ns_VATSCamera_CameraData_ctor {
 // src: reasoned name. A record of three parts.
-struct ThreePartRecord_0_140_1b0 {
+struct CameraData {
     void* part0;  // 0
     char unk8[0x138];
     void* part140;  // 140
@@ -560,7 +560,7 @@ void VATSCamera_LookAtCameraState_ctor(void* part);  // constructs one part
 void VATSCamera_ActorLookCameraState_ctor(void* part);  // constructs one part
 
 // src: reasoned name (one instance of a constructor, written out as a free function). Constructs the three parts and returns the record.
-ThreePartRecord_0_140_1b0* VATSCamera_CameraData_ctor(ThreePartRecord_0_140_1b0* record)
+CameraData* VATSCamera_CameraData_ctor(CameraData* record)
 {
     VATSCamera_LookAtCameraState_ctor(&record->part0);
     VATSCamera_StationaryCameraState_ctor(&record->part140);
@@ -572,7 +572,7 @@ ThreePartRecord_0_140_1b0* VATSCamera_CameraData_ctor(ThreePartRecord_0_140_1b0*
 // @f4 0x14083e250
 namespace ns_VATSCamera_CameraData_dtor {
 // src: reasoned name. A record of three parts.
-struct ThreePartRecord_0_140_1b0 {
+struct CameraData {
     void* part0;  // 0
     char unk8[0x138];
     void* part140;  // 140
@@ -585,7 +585,7 @@ void VATSCamera_LookAtCameraState_dtor(void* part);  // destroys one part
 void VATSCamera_ActorLookCameraState_dtor(void* part);  // destroys one part
 
 // src: reasoned name (one instance of a destructor, written out as a free function). Destroys the three parts, last first.
-void VATSCamera_CameraData_dtor(ThreePartRecord_0_140_1b0* record)
+void VATSCamera_CameraData_dtor(CameraData* record)
 {
     VATSCamera_ActorLookCameraState_dtor(&record->part1b0);
     VATSCamera_BaseState_dtor(&record->part140);
@@ -674,19 +674,19 @@ void VATSCamera_ActorLookCameraState_dtor(void* member) throw(); // destroys the
 void VATSCamera_BaseState_dtor(void* member) throw(); // destroys the member at 0x140
 
 // src: reasoned
-struct Object
+struct CameraData
 {
-    Object* VATSCamera_CameraData_scalar_deleting_dtor(uint32_t flags);
+    CameraData* VATSCamera_CameraData_scalar_deleting_dtor(uint32_t flags);
 
     uint8_t base[0x140];      // 0x000, the base class part
     uint8_t member140[0x70];  // 0x140
     uint8_t member1B0[0x10];  // 0x1B0
 };
 
-void VATSCamera_LookAtCameraState_dtor(Object* object) throw(); // base class destructor
+void VATSCamera_LookAtCameraState_dtor(CameraData* object) throw(); // base class destructor
 
 // Scalar deleting destructor: destroys the members and the base part, then frees the block when asked.
-Object* Object::VATSCamera_CameraData_scalar_deleting_dtor(uint32_t flags)
+CameraData* CameraData::VATSCamera_CameraData_scalar_deleting_dtor(uint32_t flags)
 {
     VATSCamera_ActorLookCameraState_dtor(member1B0);
     VATSCamera_BaseState_dtor(member140);

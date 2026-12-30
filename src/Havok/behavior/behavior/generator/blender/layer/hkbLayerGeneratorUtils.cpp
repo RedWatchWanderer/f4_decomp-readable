@@ -224,21 +224,21 @@ void addInPartitions(const hkQsTransformf *partitionPose, short numBones,
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x141fd19c0
-struct Object;
+struct Partition;
 
-struct Object
+struct Partition
 {
     uint8_t pad0[0x8];
-    unsigned short m8; // +0x8
-    unsigned short ma; // +0xa
+    unsigned short m_startBoneIndex; // +0x8
+    unsigned short m_numBones; // +0xa
 };
 
 void hkStringPtr_ctor_char(void*, int, unsigned short);
 
-void* hkaSkeleton_Partition_ctor_short(Object* apArg1, unsigned short apArg2, unsigned short apArg3)
+void* hkaSkeleton_Partition_ctor_short(Partition* apArg1, unsigned short apArg2, unsigned short apArg3)
 {
     hkStringPtr_ctor_char(apArg1, 0, apArg3);
-    apArg1->m8 = apArg2;
-    apArg1->ma = apArg3;
+    apArg1->m_startBoneIndex = apArg2;
+    apArg1->m_numBones = apArg3;
     return apArg1;
 }

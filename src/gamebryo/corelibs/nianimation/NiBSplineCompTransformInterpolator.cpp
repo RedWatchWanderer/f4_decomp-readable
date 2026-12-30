@@ -95,20 +95,20 @@ namespace ns_NiBSplineCompTransformInterpolator_SaveBinary {
 // base interpolator, then writes the 0x18 bytes of compression data at +0x60 to the stream's file
 // and advances the file position.
 
-class NiBinaryFile
+class NiBinaryStream
 {
 public:
     virtual void Unk_00(); virtual void Unk_01(); virtual void Unk_02(); virtual void Unk_03();
     virtual void Unk_04(); virtual void Unk_05();
     virtual uint64_t Write(const void* a_data, uint32_t a_size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
     unsigned char pad000[0x3a0];
-    NiBinaryFile* file;
+    NiBinaryStream* file;
 };
 
 class NiBSplineTransformInterpolator
@@ -131,8 +131,8 @@ public:
 void NiBSplineCompTransformInterpolator::SaveBinary(NiStream* a_stream)
 {
     NiBSplineTransformInterpolator::SaveBinary(a_stream);
-    NiBinaryFile* file = a_stream->file;
-    file->position += file->Write(compressionData, sizeof(compressionData));
+    NiBinaryStream* file = a_stream->file;
+    file->m_uiAbsoluteCurrentPos += file->Write(compressionData, sizeof(compressionData));
 }
 }   // namespace ns_NiBSplineCompTransformInterpolator_SaveBinary
 

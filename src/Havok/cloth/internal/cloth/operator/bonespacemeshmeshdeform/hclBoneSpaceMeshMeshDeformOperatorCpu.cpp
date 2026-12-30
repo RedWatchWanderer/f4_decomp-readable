@@ -118,20 +118,20 @@ struct HavokAllocator
 
 extern HavokAllocator hkContainerHeapAllocator_s_alloc;
 
-struct OperatorName
+struct hkStringPtr
 {
-    const char* text;
+    const char* m_stringAndFlag;
 };
 
-struct DeformMapping
+struct hclBoneSpaceDeformer
 {
-    void* entries;
-    int32_t count;
-    int32_t capacityAndFlags;
+    void* m_fourBlendEntries_m_data;
+    int32_t m_fourBlendEntries_m_size;
+    int32_t m_fourBlendEntries_m_capacityAndFlags;
 };
 
-void hkStringPtr_dtor(OperatorName* name);
-void hclBoneSpaceDeformer_dtor(DeformMapping* mapping);
+void hkStringPtr_dtor(hkStringPtr* name);
+void hclBoneSpaceDeformer_dtor(hclBoneSpaceDeformer* mapping);
 
 struct VertexIndexArray
 {
@@ -153,29 +153,29 @@ struct VertexIndexArray
     }
 };
 
-struct BoneSpaceMeshDeformOperator
+struct hclBoneSpaceMeshMeshDeformOperator
 {
     const void** dispatch;
-    uint32_t referenceState;
+    uint32_t m_memSizeAndRefCount;
     uint32_t operatorFlags;
-    OperatorName name;
+    hkStringPtr m_name;
     void* inputs;
     void* outputs;
-    uint32_t meshIndex;
+    uint32_t m_scaleNormalBehaviour;
     uint32_t bufferIndex;
     VertexIndexArray vertices;
-    DeformMapping mapping;
+    hclBoneSpaceDeformer m_boneSpaceDeformer;
 
     void hclBoneSpaceMeshMeshDeformOperator_dtor();
 };
 
-void BoneSpaceMeshDeformOperator::hclBoneSpaceMeshMeshDeformOperator_dtor()
+void hclBoneSpaceMeshMeshDeformOperator::hclBoneSpaceMeshMeshDeformOperator_dtor()
 {
     dispatch = hclBoneSpaceMeshMeshDeformOperator_vftable;
-    hclBoneSpaceDeformer_dtor(&mapping);
+    hclBoneSpaceDeformer_dtor(&m_boneSpaceDeformer);
     vertices.ClearAndFree();
     dispatch = hclOperator_vftable;
-    hkStringPtr_dtor(&name);
+    hkStringPtr_dtor(&m_name);
     dispatch = hkBaseObject_vftable;
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformOperator_dtor

@@ -219,16 +219,16 @@ int64_t hkbCharacterSetup_getRetargetingSkeletonMapper(int64_t self,uint64_t sou
 
 // @f4 0x1418795d0
 namespace ns_hkbCharacterSetup_getCharacterPropertyIdMap {
-struct Obj
+struct hkbCharacterSetup
 {
     char pad[88];
-    void* f;
+    void* m_characterPropertyIdMap;
     void* hkbCharacterSetup_getCharacterPropertyIdMap();
 };
 
-void* Obj::hkbCharacterSetup_getCharacterPropertyIdMap()
+void* hkbCharacterSetup::hkbCharacterSetup_getCharacterPropertyIdMap()
 {
-    return f;
+    return m_characterPropertyIdMap;
 }
 }   // namespace ns_hkbCharacterSetup_getCharacterPropertyIdMap
 

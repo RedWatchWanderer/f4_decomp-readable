@@ -246,38 +246,38 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* self, void* src, uint32_t a, uint32_t b, uint32_t c);
 extern "C" void CombatFlagsT_int_SaveGame(void* self, void* writer);
 
-struct Cls {
+struct CombatViewController {
     uint8_t unk00[0x10];
-    float unk10;
-    float unk14;
-    float unk18;
+    float ViewLocation_x;
+    float ViewLocation_y;
+    float ViewLocation_z;
     uint8_t unk1c[0xc];
     uint8_t unk28[4];
     uint8_t unk2c[4];
 };
 
-struct Writer {
+struct BGSSaveGameBuffer {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void CombatViewController_SaveGame(Cls* self, Writer* writer)
+extern "C" void CombatViewController_SaveGame(CombatViewController* self, BGSSaveGameBuffer* writer)
 {
     CombatObjectT_SaveGame_CombatObject();
-    uint32_t newSize = writer->size + 0xc;
-    float f0 = self->unk10;
-    float f1 = self->unk14;
-    float f2 = self->unk18;
-    if (newSize > writer->capacity) {
+    uint32_t newSize = writer->iBufferPosition + 0xc;
+    float f0 = self->ViewLocation_x;
+    float f1 = self->ViewLocation_y;
+    float f2 = self->ViewLocation_z;
+    if (newSize > writer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
     }
-    uint8_t* dst = writer->data + writer->size;
+    uint8_t* dst = writer->Buffer + writer->iBufferPosition;
     *reinterpret_cast<float*>(dst) = f0;
     *reinterpret_cast<float*>(dst + 4) = f1;
     *reinterpret_cast<float*>(dst + 8) = f2;
-    writer->size = newSize;
+    writer->iBufferPosition = newSize;
     BGSSaveGameBuffer_SaveDataEndian(writer, self->unk28, 4, 4, 0);
     CombatFlagsT_int_SaveGame(self->unk2c, writer);
 }
@@ -289,18 +289,18 @@ extern "C" void CombatObjectT_LoadGame_CombatObject(void* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* dest, uint32_t count, uint32_t itemSize);
 extern "C" void CombatFlagsT_int_LoadGame(void* self, void* src);
 
-struct Cls {
+struct CombatViewController {
     uint8_t unk00[0x10];
     uint8_t unk10[0x10];
-    void* ptr20;
+    void* pCombatController;
     uint8_t unk28[4];
     uint8_t unk2c[4];
 };
 
-extern "C" void CombatViewController_LoadGame(Cls* self, void* src)
+extern "C" void CombatViewController_LoadGame(CombatViewController* self, void* src)
 {
     CombatObjectT_LoadGame_CombatObject(self);
-    self->ptr20 = nullptr;
+    self->pCombatController = nullptr;
     BGSLoadGameBuffer_LoadDataEndian(src, self->unk10, 12, 4);
     BGSLoadGameBuffer_LoadDataEndian(src, self->unk28, 4, 4);
     CombatFlagsT_int_LoadGame(self->unk2c, src);
@@ -332,16 +332,16 @@ uint32_t CombatViewController_GetObjectType()
 
 // @f4 0x1409bc040
 namespace ns_CombatViewControllerStandard_ctor {
-struct Object;
+struct CombatViewControllerStandard;
 
-struct Object
+struct CombatViewControllerStandard
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x14];
-    void* m20; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
+    void* pCombatController; // +0x20
+    int ePriority; // +0x28
+    int Flags; // +0x2c
 };
 
 
@@ -351,16 +351,16 @@ extern unsigned char CombatViewController_vftable[];
 extern unsigned char CombatViewControllerStandard_vftable[];
 void CombatController_AddViewController(void*, void*, int);
 
-void* CombatViewControllerStandard_ctor(Object* apArg1, void* apArg2, int apArg3)
+void* CombatViewControllerStandard_ctor(CombatViewControllerStandard* apArg1, void* apArg2, int apArg3)
 {
     apArg1->m0 = NiRefObject_vftable;
-    apArg1->m8 = 0;
+    apArg1->m_uiRefCount = 0;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
-    apArg1->m20 = apArg2;
-    apArg1->m28 = apArg3;
+    apArg1->pCombatController = apArg2;
+    apArg1->ePriority = apArg3;
     (&apArg1->m0)[0] = CombatViewController_vftable;
-    apArg1->m2c = 0;
-    CombatController_AddViewController(apArg1->m20, apArg1, apArg3);
+    apArg1->Flags = 0;
+    CombatController_AddViewController(apArg1->pCombatController, apArg1, apArg3);
     apArg1->m0 = CombatViewControllerStandard_vftable;
     return apArg1;
 }
@@ -393,7 +393,7 @@ extern float fCombatViewGlanceTimeMin_uValue_str;
 extern float fCombatViewGlanceTimeMax_uValue_str;
 extern float AITimer_fTimer;
 
-struct CombatVector {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -430,7 +430,7 @@ public:
 
     virtual void DeleteThis();
 
-    CombatVector position;
+    NiPoint3 position;
     char unknown1C[4];
     void* target;
     int mode;
@@ -452,7 +452,7 @@ struct CombatGlanceState {
 
 class CombatViewControllerGlance : public CombatViewController {
 public:
-    CombatViewControllerGlance(void* target, int mode, const CombatVector* start, float offset, float length);
+    CombatViewControllerGlance(void* target, int mode, const NiPoint3* start, float offset, float length);
 
     virtual void GetObjectType();
 
@@ -460,7 +460,7 @@ public:
 };
 
 // src: RTTI
-CombatViewControllerGlance::CombatViewControllerGlance(void* target, int mode, const CombatVector* start, float offset, float length)
+CombatViewControllerGlance::CombatViewControllerGlance(void* target, int mode, const NiPoint3* start, float offset, float length)
     : CombatViewController(target, mode)
 {
     position = *start;
@@ -531,25 +531,25 @@ void CombatFlagsT_int_LoadGame(void* dest, void* arg);
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* arg, void* dest);
 void AITimer_LoadGame(void* dest, void* arg);
 
-struct GlanceViewState {
+struct CombatViewControllerGlance {
     char before[0x10];
     char array10[0x10];
-    void* pointer20;
-    uint32_t field28;
-    uint32_t field2c;
-    uint32_t field30;
-    uint32_t field34;
+    void* pCombatController;
+    uint32_t ePriority;
+    uint32_t Flags;
+    uint32_t hRef;
+    uint32_t Timer_fStartTime;
 };
 
-void CombatViewControllerGlance_LoadGame(GlanceViewState* self, void* arg) {
+void CombatViewControllerGlance_LoadGame(CombatViewControllerGlance* self, void* arg) {
     const uint32_t count = 4;
     CombatObjectT_LoadGame_CombatObject(self, arg);
-    self->pointer20 = 0;
+    self->pCombatController = 0;
     BGSLoadGameBuffer_LoadDataEndian(arg, &self->array10, count + 8, count);
-    BGSLoadGameBuffer_LoadDataEndian(arg, &self->field28, count, count);
-    CombatFlagsT_int_LoadGame(&self->field2c, arg);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(arg, &self->field30);
-    AITimer_LoadGame(&self->field34, arg);
+    BGSLoadGameBuffer_LoadDataEndian(arg, &self->ePriority, count, count);
+    CombatFlagsT_int_LoadGame(&self->Flags, arg);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(arg, &self->hRef);
+    AITimer_LoadGame(&self->Timer_fStartTime, arg);
 }
 }   // namespace ns_CombatViewControllerGlance_LoadGame
 
@@ -694,19 +694,19 @@ extern "C" void CombatPtr_ctor(void* out, void* self);
 extern "C" void CombatEventSource_Unregister(void* a, uint32_t b, void* c);
 extern "C" uint32_t CombatEventT_CombatPathStateChangeEvent_uiEventID;
 
-struct Cls {
+struct CombatViewControllerPath {
     uint8_t unk00[0x20];
-    void* ptr20;
+    void* pCombatController;
 };
 
-extern "C" void CombatViewControllerPath_ClearCombatController(Cls* self)
+extern "C" void CombatViewControllerPath_ClearCombatController(CombatViewControllerPath* self)
 {
-    if (self->ptr20 != nullptr) {
+    if (self->pCombatController != nullptr) {
         uint8_t local[0x10];
         CombatPtr_ctor(local, self);
-        CombatEventSource_Unregister(self->ptr20, CombatEventT_CombatPathStateChangeEvent_uiEventID, local);
+        CombatEventSource_Unregister(self->pCombatController, CombatEventT_CombatPathStateChangeEvent_uiEventID, local);
     }
-    self->ptr20 = nullptr;
+    self->pCombatController = nullptr;
 }
 }   // namespace ns_CombatViewControllerPath_ClearCombatController
 
@@ -715,26 +715,26 @@ namespace ns_CombatViewControllerPath_SaveGame {
 struct Arg;
 
 // src: reasoned name
-struct Member {
+struct AITimer {
     char unknown000[1];
 };
 
 // An object with a member at +0x30.  src: reasoned name
-struct Owner {
+struct CombatViewControllerPath {
     char unknown000[0x30];
-    Member member;
+    AITimer Timer;
 
     void CombatViewControllerPath_SaveGame(Arg* arg);
 };
 
-void CombatViewController_SaveGame(Owner* owner, Arg* arg);
-void AITimer_SaveGame(Member* member, Arg* arg);
+void CombatViewController_SaveGame(CombatViewControllerPath* owner, Arg* arg);
+void AITimer_SaveGame(AITimer* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::CombatViewControllerPath_SaveGame(Arg* arg)
+void CombatViewControllerPath::CombatViewControllerPath_SaveGame(Arg* arg)
 {
     CombatViewController_SaveGame(this, arg);
-    AITimer_SaveGame(&member, arg);
+    AITimer_SaveGame(&Timer, arg);
 }
 }   // namespace ns_CombatViewControllerPath_SaveGame
 
@@ -747,7 +747,7 @@ struct SavedHandle
     uint32_t value;
 };
 
-struct SavedPath
+struct AITimer
 {
     uint64_t data;
 };
@@ -762,7 +762,7 @@ struct CombatViewControllerPath
     CombatController* cachedPath;    // 0x20
     float progress;      // 0x28
     SavedHandle target;  // 0x2c
-    SavedPath path;      // 0x30
+    AITimer path;      // 0x30
 
     void LoadGame(LoadBuffer* buffer);
 };
@@ -770,7 +770,7 @@ struct CombatViewControllerPath
 void CombatObjectT_LoadGame_CombatObject(CombatViewControllerPath* controller, LoadBuffer* buffer);
 void BGSLoadGameBuffer_LoadDataEndian(LoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);
 void CombatFlagsT_int_LoadGame(SavedHandle* handle, LoadBuffer* buffer);
-void AITimer_LoadGame(SavedPath* path, LoadBuffer* buffer);
+void AITimer_LoadGame(AITimer* path, LoadBuffer* buffer);
 
 // Loads the controller from a save: base data, position, progress, target and path.
 void CombatViewControllerPath::LoadGame(LoadBuffer* buffer)
@@ -791,21 +791,21 @@ extern "C" void CombatEventSource_Register(void* self, uint32_t id, void* out);
 extern "C" void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath();
 extern "C" uint32_t CombatEventT_CombatPathStateChangeEvent_uiEventID;
 
-struct CombatViewControllerPath_FinishLoadGame_Struct {
+struct CombatViewControllerPath {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pCombatController;
 };
 
-extern "C" void CombatViewControllerPath_FinishLoadGame(CombatViewControllerPath_FinishLoadGame_Struct* self)
+extern "C" void CombatViewControllerPath_FinishLoadGame(CombatViewControllerPath* self)
 {
-    if (self->unk20 != nullptr) {
+    if (self->pCombatController != nullptr) {
         uint8_t buffer[0x20];
         CombatPtr_ctor(buffer, self);
         uint32_t id = CombatEventT_CombatPathStateChangeEvent_uiEventID;
-        void* target = self->unk20;
+        void* target = self->pCombatController;
         *reinterpret_cast<void**>(buffer + 0x10) = reinterpret_cast<void*>(&CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath);
         CombatEventSource_Register(target, id, buffer);
     }
@@ -960,25 +960,25 @@ struct TransitionState
     float upperLimit;
 };
 
-struct StateChange
+struct CombatPathStateChangeEvent
 {
     uintptr_t eventState[2];
-    uint32_t kind;
-    uint32_t phase;
+    uint32_t uiOldState;
+    uint32_t uiNewState;
 };
 
 TransitionState* CombatPtr_GetObjectA(const StateHandle* handle);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath(const StateHandle* handle, const StateChange& change)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath(const StateHandle* handle, const CombatPathStateChangeEvent& change)
 {
     TransitionState* state = CombatPtr_GetObjectA(handle);
-    const uint32_t phase = change.phase;
+    const uint32_t phase = change.uiNewState;
     const uint32_t kHasLimits = 2;
     if (phase == 2)
     {
         state->flags &= ~kHasLimits;
     }
-    else if (change.kind - 1 <= 3 && phase >= 5)
+    else if (change.uiOldState - 1 <= 3 && phase >= 5)
     {
         float& lowerLimit = state->lowerLimit;
         float& upperLimit = state->upperLimit;
@@ -2232,12 +2232,12 @@ private:
     uint32_t pathFlags;
 };
 
-struct PathBounds
+struct AITimer
 {
     float minimumDistance;
     float maximumDistance;
 
-    PathBounds() throw() : minimumDistance(-FLT_MAX), maximumDistance(-FLT_MAX) {}
+    AITimer() throw() : minimumDistance(-FLT_MAX), maximumDistance(-FLT_MAX) {}
 };
 
 class CombatViewControllerPath : public CombatViewController
@@ -2246,7 +2246,7 @@ public:
     CombatViewControllerPath() throw() {}
 
 private:
-    PathBounds bounds;
+    AITimer bounds;
 };
 
 CombatViewControllerPath* BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_Create()

@@ -62,15 +62,15 @@ namespace ns_hknpManifoldStatusEvent_getStatusAsString {
 extern void* text_hknpCollideEvents[];
 
 // src: reasoned layout: a type byte at +0x18
-struct Typed {
+struct hknpManifoldStatusEvent {
     char unk00[0x18];
-    unsigned char type;  // 18
+    unsigned char m_status;  // 18
 };
 
 // src: reasoned; the global table entry for the object's type byte. Name unknown.
-void* hknpManifoldStatusEvent_getStatusAsString(const Typed* object)
+void* hknpManifoldStatusEvent_getStatusAsString(const hknpManifoldStatusEvent* object)
 {
-    return text_hknpCollideEvents[object->type];
+    return text_hknpCollideEvents[object->m_status];
 }
 }   // namespace ns_hknpManifoldStatusEvent_getStatusAsString
 
@@ -81,13 +81,13 @@ extern "C" void* hkOstream_operator_shl_char_2(void* self, const char* str);
 extern "C" void* hkOstream_operator_shl_uint(void* self, uint32_t value);
 extern "C" const char str_empty_14[];
 
-struct Cls {
+struct hknpManifoldStatusEvent {
     uint8_t unk00[8];
     uint32_t unk08;
     uint32_t unk0c;
 };
 
-extern "C" void* hknpManifoldStatusEvent_printCommand(Cls* self, void* world, void* out)
+extern "C" void* hknpManifoldStatusEvent_printCommand(hknpManifoldStatusEvent* self, void* world, void* out)
 {
     uint32_t v0c = self->unk0c;
     uint32_t v08 = self->unk08;
@@ -980,19 +980,19 @@ extern char str_TriggerEvent_bodyIds[];
 extern char str_Status_Entered[];
 extern char str_Status_Exited[];
 
-struct TriggerEvent
+struct hknpTriggerEvent
 {
     uint8_t unk00[8];
     uint32_t enterId;
     uint32_t exitId;
-    uint8_t unk10;
-    uint8_t entered;
+    uint8_t m_source;
+    uint8_t m_status;
 };
 
 extern "C" void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 extern "C" void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 
-void hknpTriggerEvent_printCommand(TriggerEvent* event, void* unused, void* stream)
+void hknpTriggerEvent_printCommand(hknpTriggerEvent* event, void* unused, void* stream)
 {
     uint32_t exitId = event->exitId;
     uint32_t enterId = event->enterId;
@@ -1000,7 +1000,7 @@ void hknpTriggerEvent_printCommand(TriggerEvent* event, void* unused, void* stre
     result = hkOstream_operator_shl_uint(result, enterId);
     result = hkOstream_operator_shl_char_2(result, str_empty_14);
     result = hkOstream_operator_shl_uint(result, exitId);
-    if (event->entered == 0)
+    if (event->m_status == 0)
         hkOstream_operator_shl_char_2(stream, str_Status_Entered);
     else
         hkOstream_operator_shl_char_2(stream, str_Status_Exited);

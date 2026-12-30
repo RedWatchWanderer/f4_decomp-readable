@@ -468,7 +468,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hkn
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -477,7 +477,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -496,7 +496,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hkn
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -505,7 +505,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -608,7 +608,7 @@ namespace ns_hkArrayBase_hkRadixSort_SortData32_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -617,7 +617,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkRadixSort_SortData32_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkRadixSort_SortData32_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -777,7 +777,7 @@ template void hkArrayBase<hknpHybridAabbTreeNode*>::_pushBack(hkMemoryAllocator&
 namespace ns_hkArrayBase_OptimizeStruct_pushBack {
 struct RecordArray;
 
-struct Object
+struct OptimizeStruct
 {
     __m128 unk00;
     __m128 unk10;
@@ -785,19 +785,19 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    OptimizeStruct* data;
     int32_t size;
     uint32_t capacity;
 };
 
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-void hkArrayBase_OptimizeStruct_pushBack(EntryArray* array, void* allocator, const Object* entry)
+void hkArrayBase_OptimizeStruct_pushBack(EntryArray* array, void* allocator, const OptimizeStruct* entry)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(allocator, (RecordArray*)array, 0x20);
 
-    Object* slot = array->data + array->size;
+    OptimizeStruct* slot = array->data + array->size;
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;
@@ -812,36 +812,36 @@ void hkArrayBase_OptimizeStruct_pushBack(EntryArray* array, void* allocator, con
 namespace ns_hkArrayBase_UpdateWorkStruct_pushBack {
 struct RecordArray;
 
-struct Object {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+struct UpdateWorkStruct {
+    uint32_t m_nodeIdx;
+    uint32_t m_bufferStartIdx;
+    uint32_t m_numValidEntries;
+    uint32_t m_bufferSize;
+    uint32_t m_writeIdxBufferIdx;
+    uint32_t m_tHelperIdx;
 };
 
 struct EntryArray {
-    Object* items;
+    UpdateWorkStruct* items;
     int32_t size;
     uint32_t sizeAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-void hkArrayBase_UpdateWorkStruct_pushBack(EntryArray* array, void* lock, const Object* entry)
+void hkArrayBase_UpdateWorkStruct_pushBack(EntryArray* array, void* lock, const UpdateWorkStruct* entry)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (RecordArray*)array, 0x18);
 
-    Object* slot = &array->items[array->size];
+    UpdateWorkStruct* slot = &array->items[array->size];
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk04 = entry->unk04;
-        slot->unk08 = entry->unk08;
-        slot->unk0c = entry->unk0c;
-        slot->unk10 = entry->unk10;
-        slot->unk14 = entry->unk14;
+        slot->m_nodeIdx = entry->m_nodeIdx;
+        slot->m_bufferStartIdx = entry->m_bufferStartIdx;
+        slot->m_numValidEntries = entry->m_numValidEntries;
+        slot->m_bufferSize = entry->m_bufferSize;
+        slot->m_writeIdxBufferIdx = entry->m_writeIdxBufferIdx;
+        slot->m_tHelperIdx = entry->m_tHelperIdx;
     }
     ++array->size;
 }
@@ -2486,7 +2486,7 @@ namespace ns_hkArray_OptimizeStruct_hkContainerTempAllocator_pushBack {
 // addr: 0x1418a60a0
 // src: reasoned from Havok hkArray pushBack of a 32-byte element
 
-struct Entry
+struct OptimizeStruct
 {
     __m128 unk00;
     __m128 unk10;
@@ -2494,7 +2494,7 @@ struct Entry
 
 struct EntryArray
 {
-    Entry* data;
+    OptimizeStruct* data;
     int32_t size;
     uint32_t capacity;
 };
@@ -2502,12 +2502,12 @@ struct EntryArray
 extern uint8_t hkContainerTempAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_OptimizeStruct_hkContainerTempAllocator_pushBack(EntryArray* array, const Entry* entry)
+void hkArray_OptimizeStruct_hkContainerTempAllocator_pushBack(EntryArray* array, const OptimizeStruct* entry)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, array, 0x20);
 
-    Entry* slot = array->data + array->size;
+    OptimizeStruct* slot = array->data + array->size;
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;
@@ -2522,17 +2522,17 @@ void hkArray_OptimizeStruct_hkContainerTempAllocator_pushBack(EntryArray* array,
 namespace ns_hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack {
 struct RecordArray;
 
-struct Object {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+struct UpdateWorkStruct {
+    uint32_t m_nodeIdx;
+    uint32_t m_bufferStartIdx;
+    uint32_t m_numValidEntries;
+    uint32_t m_bufferSize;
+    uint32_t m_writeIdxBufferIdx;
+    uint32_t m_tHelperIdx;
 };
 
 struct EntryArray {
-    Object* items;
+    UpdateWorkStruct* items;
     int32_t size;
     uint32_t sizeAndFlags;
 };
@@ -2540,20 +2540,20 @@ struct EntryArray {
 extern uint32_t hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-void hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack(EntryArray* array, const Object* entry)
+void hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack(EntryArray* array, const UpdateWorkStruct* entry)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, (RecordArray*)array, 0x18);
 
-    Object* slot = &array->items[array->size];
+    UpdateWorkStruct* slot = &array->items[array->size];
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
-        slot->unk04 = entry->unk04;
-        slot->unk08 = entry->unk08;
-        slot->unk0c = entry->unk0c;
-        slot->unk10 = entry->unk10;
-        slot->unk14 = entry->unk14;
+        slot->m_nodeIdx = entry->m_nodeIdx;
+        slot->m_bufferStartIdx = entry->m_bufferStartIdx;
+        slot->m_numValidEntries = entry->m_numValidEntries;
+        slot->m_bufferSize = entry->m_bufferSize;
+        slot->m_writeIdxBufferIdx = entry->m_writeIdxBufferIdx;
+        slot->m_tHelperIdx = entry->m_tHelperIdx;
     }
     ++array->size;
 }

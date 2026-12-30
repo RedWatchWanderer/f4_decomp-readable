@@ -29,7 +29,7 @@ struct P9960Key {
 };
 
 // The object being reset: a part at +0x08 and the point table at +0x90.
-struct P9960Target {
+struct BSPathingSolution {
     char unk00[0x08];    // 00
     char part[0x88];     // 08
     char points[0x08];   // 90
@@ -46,17 +46,17 @@ extern float NiPoint3_ZERO_z;  // the default point's z
 
 void* BSPathingLocation_ctor_2(P9960Key* key, const void* name);                 // makes a key from a name
 void BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(void* part, void* key);                            // clears the part's entry for a key
-void BSPathingSolution_SetLoadedVirtualNodeIndices(P9960Target* target, uint32_t unk1, uint32_t unk2); // refreshes the target
+void BSPathingSolution_SetLoadedVirtualNodeIndices(BSPathingSolution* target, uint32_t unk1, uint32_t unk2); // refreshes the target
 void BSTArray_Add_BSPathingNode(void* points, void* key, P9960Point* point);       // sets the point for a key
 
 // src: reasoned name (a capturing visitor; the real name is not known yet).
 // Clears the target's entries for the source's name twice, refreshes the target, then sets the name's point to the
 // default point twice. Always continues.
-bool BuildZeroLengthPath(P9960Capture* capture, P9960Target** target)
+bool BuildZeroLengthPath(P9960Capture* capture, BSPathingSolution** target)
 {
     const void* name = capture->source + 0x10;
     P9960Key key;
-    P9960Target* object = *target;
+    BSPathingSolution* object = *target;
     BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(object->part, BSPathingLocation_ctor_2(&key, name));
     object = *target;
     BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(object->part, BSPathingLocation_ctor_2(&key, name));
@@ -527,18 +527,18 @@ bool PathBuilderPathingRequest_BuildPath(void* self, NavTarget** source, void* g
 // @f4 0x14079a250
 namespace ns_PathBuilderRotatePath_BuildPath {
 struct Object;
-struct Object2;
+struct PathingRequestRotate;
 struct Object3;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    PathingRequestRotate* m0; // +0x0
 };
 
-struct Object2
+struct PathingRequestRotate
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 struct Object3
@@ -553,16 +553,16 @@ int PathBuilderRotatePath_BuildPath(void* apArg1, Object* apArg2, void* apArg3)
 {
     Object3* tmp;
     tmp = (Object3*)apArg2->m0;
-    Object2* value2 = apArg2->m0;
+    PathingRequestRotate* value2 = apArg2->m0;
     if (apArg2->m0 != 0)
     {
-        _InterlockedIncrement((long*)&apArg2->m0->m8);
-        value2 = (Object2*)tmp;
+        _InterlockedIncrement((long*)&apArg2->m0->uiRefCount);
+        value2 = (PathingRequestRotate*)tmp;
     }
     unsigned char result = BuildZeroLengthPath(&tmp, apArg3, apArg3);
     if (value2 != 0)
     {
-        if (_InterlockedDecrement((long*)&value2->m8) == 0)
+        if (_InterlockedDecrement((long*)&value2->uiRefCount) == 0)
         {
             tmp->vf0(1);
         }
@@ -576,11 +576,11 @@ namespace ns_PathBuilderStopMovingPath_BuildPath {
 extern "C" bool BuildZeroLengthPath(void* self, void* arg);
 
 
-struct Cls {
+struct PathBuilderStopMovingPath {
     RefCounted* ptr;
 };
 
-extern "C" uint8_t PathBuilderStopMovingPath_BuildPath(Cls* self, void* arg, void* r8)
+extern "C" uint8_t PathBuilderStopMovingPath_BuildPath(PathBuilderStopMovingPath* self, void* arg, void* r8)
 {
     RefCounted* rbx = *static_cast<RefCounted**>(arg);
     RefCounted* local = rbx;

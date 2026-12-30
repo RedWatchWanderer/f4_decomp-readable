@@ -472,7 +472,7 @@ namespace ns_BSScript_TypeTraits_TESEffectShader_ExtractFromVariable {
 // Forward declarations from PDB 1.10.155
 struct TESEffectShader; // src: PDB 1.10.155
 
-struct BSScriptVariable // src: PDB 1.10.155
+struct Variable // src: PDB 1.10.155
 {
     unsigned __int64 typeInfo;
 };
@@ -492,7 +492,7 @@ extern unsigned __int64 BSScript_Object_pHandlePolicy;
 extern int BSScript_TypeInfo_GetRawType(const void* aTypeInfo);
 
 // BSScript::Variable::AsObjectReference  // src: PDB 1.10.155
-extern ObjectReference* BSScript_Variable_AsObjectReference(BSScriptVariable* aVar);
+extern ObjectReference* BSScript_Variable_AsObjectReference(Variable* aVar);
 
 // BSScript::Object::GetHandle  // src: PDB 1.10.155
 extern unsigned __int64 BSScript_Object_GetHandle(BSScriptObject* aObject);
@@ -516,7 +516,7 @@ struct IObjectHandlePolicyVtbl
 };
 
 // BSScript::TypeTraits<TESEffectShader * __ptr64>::ExtractFromVariable  // src: PDB 1.10.155
-TESEffectShader* BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(BSScriptVariable* akVar, void* arVM)
+TESEffectShader* BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(Variable* akVar, void* arVM)
 {
     TESEffectShader* result = nullptr;
     bool isObject = BSScript_TypeInfo_GetRawType(&akVar->typeInfo) == 1;

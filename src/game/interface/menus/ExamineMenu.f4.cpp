@@ -173,14 +173,14 @@ public:
 };
 
 // InventoryInterface::Handle (its constructor InventoryInterface_Handle_ctor_uint is not in the symbol map)
-class InventoryInterface_Handle_ctor_uint_
+class Handle
 {
 public:
-    InventoryInterface_Handle_ctor_uint_(const InventoryInterface_Handle_ctor_uint_& arHandle);
+    Handle(const Handle& arHandle);
     unsigned int uiID;
 };
 
-extern const InventoryInterface_Handle_ctor_uint_ InventoryInterface_Handle_INVALID_HANDLE;     // invalid inventory handle
+extern const Handle InventoryInterface_Handle_INVALID_HANDLE;     // invalid inventory handle
 extern char BSTScatterTableKernel_deadbeef[];                              // deadbeef sentinel
 
 class BGSInventoryItem
@@ -234,7 +234,7 @@ private:
     INSPECT_MODE_STATE eInspectModeState;                           // 0x368
     unsigned int InventorySource;                                   // 0x36c
     InventoryUserUIInterface InvInterface;                          // 0x370
-    InventoryInterface_Handle_ctor_uint_ hModItem;                                  // 0x3f0
+    Handle hModItem;                                  // 0x3f0
     unsigned int ModStack;                                          // 0x3f4
     BSTHashMap<unsigned int, unsigned int> ScrappableItemsMap;      // 0x3f8
     BSTArray<BSTTuple<TESBoundObject*, unsigned int> > ScrappingArrayA;   // 0x428
@@ -3165,7 +3165,7 @@ public:
 }
 }
 
-struct Menu {
+struct ExamineMenu {
     int32_t ExamineMenu_GetSelectedIndex();
 
     uint8_t unk000[0x488];
@@ -3173,7 +3173,7 @@ struct Menu {
 };
 
 // Returns the list's selectedIndex, or -1.
-int32_t Menu::ExamineMenu_GetSelectedIndex() {
+int32_t ExamineMenu::ExamineMenu_GetSelectedIndex() {
     Scaleform::GFx::Value value;
     list.GetMember("selectedIndex", &value);
     return value.IsInt() ? value.GetInt() : -1;
@@ -4040,19 +4040,19 @@ void ExamineMenu::CreatePropertyModList(BGSObjectInstanceExtra *pmodextra,
 
 // @f4 0x140b1c160
 namespace ns_ExamineMenu_NextItemPart {
-struct GFxValue;
+struct Value;
 
-struct GFxObjectInterface {
+struct ObjectInterface {
     void* unk00;
     void* movieRoot;
 };
 
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GFxObjectInterface* objectInterface, GFxValue* value, void* data);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(GFxObjectInterface* objectInterface, void* data, const char* name, const GFxValue* value, bool isDisplayObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface* objectInterface, Value* value, void* data);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface* objectInterface, void* data, const char* name, const Value* value, bool isDisplayObject);
 
-struct GFxValue {
-    GFxValue(int number) : objectInterface(0), type(3) { data.number = number; }
-    ~GFxValue()
+struct Value {
+    Value(int number) : objectInterface(0), type(3) { data.number = number; }
+    ~Value()
     {
         if (IsManagedValue()) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
@@ -4061,12 +4061,12 @@ struct GFxValue {
 
     bool IsManagedValue() const { return (type >> 6) & 1; }
     bool IsDisplayObject() const { return (type & 0x8f) == 0xa; }
-    bool SetMember(const char* name, const GFxValue& value)
+    bool SetMember(const char* name, const Value& value)
     {
         return Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, name, &value, IsDisplayObject());
     }
 
-    GFxObjectInterface* objectInterface;
+    ObjectInterface* objectInterface;
     uint32_t type;
     union {
         int number;
@@ -4079,7 +4079,7 @@ struct ListEntry {
     uint8_t type;
 };
 
-struct EntryArray {
+struct ComponentBuilderFunctor {
     ListEntry& operator[](uint32_t index) { return data[index]; }
 
     ListEntry* data;
@@ -4088,7 +4088,7 @@ struct EntryArray {
     uint32_t size;
 };
 
-class ListMenu {
+class ExamineMenu {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -4146,41 +4146,41 @@ public:
 
     uint8_t unk08[0x110 - 0x8];
     uint8_t sounds[0x340 - 0x110];
-    EntryArray entries;
+    ComponentBuilderFunctor ComponentFunctor;
     uint8_t unk358[8];
-    uint32_t entryIndex;
+    uint32_t ComponentFunctor_uiIndex;
     uint8_t unk364[4];
-    uint32_t locked;
+    uint32_t eInspectModeState;
     uint8_t unk36C[0x450 - 0x36c];
-    uint32_t itemCount;
+    uint32_t SlotObjects_iSize;
     uint8_t unk454[0xc];
-    uint32_t itemIndex;
+    uint32_t uiSlotObjectIndex;
     uint8_t unk464[0x508 - 0x464];
-    GFxValue list;
+    Value ModSlotList;
 };
 
 void Inventory3DManager_HighlightPart(void* sounds, uint32_t type);
 void UIUtils_PlayMenuSound_char(const char* sound);
 
-void ExamineMenu_NextItemPart(ListMenu* menu)
+void ExamineMenu_NextItemPart(ExamineMenu* menu)
 {
-    if (menu->locked == 0 && menu->CanNavigate()) {
-        if (menu->entries.size) {
-            if (--menu->entryIndex == 0) {
-                menu->entryIndex = menu->entries.size;
+    if (menu->eInspectModeState == 0 && menu->CanNavigate()) {
+        if (menu->ComponentFunctor.size) {
+            if (--menu->ComponentFunctor_uiIndex == 0) {
+                menu->ComponentFunctor_uiIndex = menu->ComponentFunctor.size;
             }
-            Inventory3DManager_HighlightPart(menu->sounds, menu->entries[menu->entryIndex - 1].type);
-            GFxValue index(menu->entryIndex - 1);
-            menu->list.SetMember("selectedIndex", index);
+            Inventory3DManager_HighlightPart(menu->sounds, menu->ComponentFunctor[menu->ComponentFunctor_uiIndex - 1].type);
+            Value index(menu->ComponentFunctor_uiIndex - 1);
+            menu->ModSlotList.SetMember("selectedIndex", index);
         } else {
-            if (!menu->itemCount) {
+            if (!menu->SlotObjects_iSize) {
                 return;
             }
-            uint32_t selected = menu->itemIndex ? menu->itemIndex - 1 : menu->itemCount - 1;
-            menu->itemIndex = selected;
+            uint32_t selected = menu->uiSlotObjectIndex ? menu->uiSlotObjectIndex - 1 : menu->SlotObjects_iSize - 1;
+            menu->uiSlotObjectIndex = selected;
             {
-                GFxValue index(selected);
-                menu->list.SetMember("selectedIndex", index);
+                Value index(selected);
+                menu->ModSlotList.SetMember("selectedIndex", index);
             }
             menu->UpdateSelection();
         }
@@ -4661,13 +4661,13 @@ struct ScopedReadLock {
     }
 };
 
-struct InnerB1c8c0 {
+struct ExtraDataList {
     uint8_t unk00[8];
     uint8_t sub8[0x18];
     BSReadWriteLock lock20;
 };
 
-extern InnerB1c8c0* BGSInventoryItem_GetExtraDataAt(void** pp, int idx);
+extern ExtraDataList* BGSInventoryItem_GetExtraDataAt(void** pp, int idx);
 extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 
 struct ObjB1c8c0 {
@@ -4706,7 +4706,7 @@ void* LocalFn(BaseB1c8c0* self) {
     }
     void** pp = self->ptr548 ? &self->ptr548 : 0;
     if (pp) {
-        InnerB1c8c0* inner = BGSInventoryItem_GetExtraDataAt(pp, 0);
+        ExtraDataList* inner = BGSInventoryItem_GetExtraDataAt(pp, 0);
         if (inner) {
             ScopedReadLock guard(&inner->lock20);
             return BaseExtraList_GetExtraData(inner->sub8, 0x35);
@@ -9250,23 +9250,23 @@ namespace ns_ExamineMenu_lambda_fe293f0f_operator_call {
 // src: reasoned name (member names such as nullMod, text, rank, description, hasRequired and perkData in the executable)
 
 struct MovieInterface;
-struct MovieValue;
-void Scaleform_GFx_Value_ObjectInterface_SetMember(MovieInterface*, void*, const char*, const MovieValue*, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieInterface*, MovieValue*, void*);
-void Scaleform_GFx_Value_ObjectInterface_PushBack(MovieInterface*, void*, const MovieValue*);
+struct Value;
+void Scaleform_GFx_Value_ObjectInterface_SetMember(MovieInterface*, void*, const char*, const Value*, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieInterface*, Value*, void*);
+void Scaleform_GFx_Value_ObjectInterface_PushBack(MovieInterface*, void*, const Value*);
 
-struct MovieValue
+struct Value
 {
     MovieInterface* objectInterface;
     enum Type { Undefined, Boolean = 2, UInt = 4, String = 6, Display = 10, Mask = 0x8f } type;
     union { uint32_t integer; void* object; bool boolean; const char* text; } data;
     void* movieState;
 
-    MovieValue() : objectInterface(0), type(Undefined) {}
-    explicit MovieValue(bool v) : objectInterface(0), type(Boolean) { data.boolean = v; }
-    explicit MovieValue(uint32_t v) : objectInterface(0), type(UInt) { data.integer = v; }
-    explicit MovieValue(const char* v) : objectInterface(0), type(String) { data.text = v; }
-    ~MovieValue() { Clear(); }
+    Value() : objectInterface(0), type(Undefined) {}
+    explicit Value(bool v) : objectInterface(0), type(Boolean) { data.boolean = v; }
+    explicit Value(uint32_t v) : objectInterface(0), type(UInt) { data.integer = v; }
+    explicit Value(const char* v) : objectInterface(0), type(String) { data.text = v; }
+    ~Value() { Clear(); }
     void Clear()
     {
         if ((static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0)
@@ -9283,17 +9283,17 @@ struct MovieValue
         data.boolean = v;
     }
     bool GetBool() const { return data.boolean; }
-    void Set(const char* name, const MovieValue& value)
+    void Set(const char* name, const Value& value)
     {
         Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, name, &value, (type & Mask) == Display);
     }
-    void PushBack(const MovieValue& value) { Scaleform_GFx_Value_ObjectInterface_PushBack(objectInterface, data.object, &value); }
+    void PushBack(const Value& value) { Scaleform_GFx_Value_ObjectInterface_PushBack(objectInterface, data.object, &value); }
 };
 
 struct MovieView;
-void Scaleform_GFx_Movie_CreateObject(MovieView* movie, MovieValue* out, const char* className, const MovieValue* args, uint32_t count);
-void Scaleform_GFx_Movie_CreateArray(MovieView* movie, MovieValue* out);
-void UIUtils_CreateManagedString(MovieView* movie, MovieValue* out, const char* text);
+void Scaleform_GFx_Movie_CreateObject(MovieView* movie, Value* out, const char* className, const Value* args, uint32_t count);
+void Scaleform_GFx_Movie_CreateArray(MovieView* movie, Value* out);
+void UIUtils_CreateManagedString(MovieView* movie, Value* out, const char* text);
 
 class TESForm;
 
@@ -9377,16 +9377,16 @@ struct ConditionList
     bool TESCondition_IsTrue_TESObjectREFR(void* subject, void* target);
 };
 
-struct PerkLink
+struct BGSConstructibleObject
 {
     uint8_t pad00[0x58];
-    void* conditions;
+    void* Conditions;
 };
 
-struct PerkEntry
+struct ModChoiceData
 {
     BGSPerk* perk;
-    PerkLink* link;
+    BGSConstructibleObject* link;
     void* owner;
     uint8_t pad18[0x30 - 0x18];
     uint8_t rank;
@@ -9416,7 +9416,7 @@ struct RankArray : BSTArrayHeapAllocator, BSTArrayBase
     RankIterator end() const { return RankIterator(size == 0 ? 0 : Data() + size); }
 };
 
-struct RankLock
+struct BSReadWriteLock
 {
     void BSReadWriteLock_LockForRead();
     void BSReadWriteLock_UnlockRead();
@@ -9425,51 +9425,51 @@ struct RankLock
 // Holds the read lock of the rank list; released by hand.
 struct RankLockGuard
 {
-    RankLockGuard(RankLock* l) : lock(l) { lock->BSReadWriteLock_LockForRead(); }
+    RankLockGuard(BSReadWriteLock* l) : lock(l) { lock->BSReadWriteLock_LockForRead(); }
     void Release()
     {
         if (lock)
             lock->BSReadWriteLock_UnlockRead();
     }
-    RankLock* lock;
+    BSReadWriteLock* lock;
 };
 
-struct RankList
+struct BGSInventoryList
 {
     uint8_t pad00[0x58];
-    RankArray ranks;
+    RankArray DataA;
     uint8_t pad70[0x78 - 0x70];
-    RankLock lock;
+    BSReadWriteLock RWLock;
 };
 
-struct MenuData
+struct TESObjectREFR
 {
     uint8_t pad00[0xF8];
-    RankList* rankList;
+    BGSInventoryList* rankList;
 };
 
-class PerkMenu
+class ExamineMenu
 {
 public:
     void* vtable;
     uint8_t pad08[0x40 - 0x08];
-    MovieView* movie;
+    MovieView* pUIMovie;
     uint8_t pad48[0xE0 - 0x48];
-    MenuData* data;
+    TESObjectREFR* spSharedContainerRef;
     uint8_t padE8[0x250 - 0xE8];
     uint8_t requirementList[8];
 
     // slot 64
-    const char* GetRankText(uint8_t rank) { return ((const char*(*)(PerkMenu*, uint8_t))((void**)vtable)[64])(this, rank); }
+    const char* GetRankText(uint8_t rank) { return ((const char*(*)(ExamineMenu*, uint8_t))((void**)vtable)[64])(this, rank); }
     // slot 67
-    void Refresh() { ((void(*)(PerkMenu*))((void**)vtable)[67])(this); }
+    void Refresh() { ((void(*)(ExamineMenu*))((void**)vtable)[67])(this); }
 };
 
-void ExamineMenu_FillPerkArrayForRecipe(PerkMenu* menu, PerkEntry* entry, MovieValue* out);
+void ExamineMenu_FillPerkArrayForRecipe(ExamineMenu* menu, ModChoiceData* entry, Value* out);
 
 struct PerkSearch
 {
-    bool FavoritesManager_IsModFavorite(PerkLink* link);
+    bool FavoritesManager_IsModFavorite(BGSConstructibleObject* link);
 };
 extern PerkSearch* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 extern void* nsUIUtils_pModdedObject;
@@ -9491,9 +9491,9 @@ struct PerkListBuilder;
 // Context for the rank visitor.
 struct RankVisitor
 {
-    PerkEntry* entry;
+    ModChoiceData* entry;
     PerkListBuilder* builder;
-    MovieValue* object;
+    Value* object;
     bool* found;
 };
 int ExamineMenu_lambda_9bab4bf8_operator_call(RankVisitor* visitor, RankElement* element);
@@ -9516,7 +9516,7 @@ struct LinkVisitor
 {
     BGSPerk** perk;
     uint8_t* rank;
-    PerkEntry* entry;
+    ModChoiceData* entry;
     int32_t* selectIndex;
     int32_t* count;
     void* extra;
@@ -9535,22 +9535,22 @@ struct LinkSource
 
 struct PerkListBuilder
 {
-    PerkMenu* menu;
-    MovieValue* list;
+    ExamineMenu* menu;
+    Value* list;
     LinkSource** source;
     int32_t* selectIndex;
     int32_t* count;
     void* extra;
 
-    int ExamineMenu_lambda_fe293f0f_operator_call(PerkEntry* entry);
+    int ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* entry);
 };
 
-int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(PerkEntry* entry)
+int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* entry)
 {
     BGSPerk* perk = entry->perk;
-    MovieValue object;
-    MovieValue nullModValue;
-    Scaleform_GFx_Movie_CreateObject(menu->movie, &object, 0, 0, 0);
+    Value object;
+    Value nullModValue;
+    Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &object, 0, 0, 0);
     nullModValue.SetBoolean(perk->keywords.BGSTypedKeywordValueArray_4_HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->nullModKeyword));
     object.Set(str_nullMod, nullModValue);
     uint8_t rank = entry->rank;
@@ -9564,11 +9564,11 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(PerkEntry* entry)
     }
     else
         strcpy_s(buffer, sizeof(buffer), perk->fullName.GetFullName());
-    MovieValue textValue;
-    UIUtils_CreateManagedString(menu->movie, &textValue, strlen(buffer) ? buffer : perk->GetEditorName());
+    Value textValue;
+    UIUtils_CreateManagedString(menu->pUIMovie, &textValue, strlen(buffer) ? buffer : perk->GetEditorName());
     object.Set(str_text, textValue);
     {
-        MovieValue noScroll(true);
+        Value noScroll(true);
         object.Set(str_noScroll, noScroll);
     }
     bool found = false;
@@ -9578,11 +9578,11 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(PerkEntry* entry)
     visitor.builder = this;
     visitor.object = &object;
     visitor.found = &found;
-    RankList* rankList = menu->data->rankList;
+    BGSInventoryList* rankList = menu->spSharedContainerRef->rankList;
     if (rankList)
     {
-        RankLockGuard guard(&rankList->lock);
-        for (RankIterator it = rankList->ranks.begin(), end = rankList->ranks.end(); it != end; ++it)
+        RankLockGuard guard(&rankList->RWLock);
+        for (RankIterator it = rankList->DataA.begin(), end = rankList->DataA.end(); it != end; ++it)
         {
             if (ExamineMenu_lambda_9bab4bf8_operator_call(&visitor, it.element) != 1)
                 break;
@@ -9602,32 +9602,32 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(PerkEntry* entry)
     }
     }
     {
-        MovieValue rankValue((uint32_t)rank);
+        Value rankValue((uint32_t)rank);
         object.Set(str_rank, rankValue);
     }
     BSString description;
     perk->description.Get(&description, 0);
     {
-        MovieValue descriptionValue(description.c_str());
+        Value descriptionValue(description.c_str());
         object.Set(str_description, descriptionValue);
     }
     menu->Refresh();
     bool hasRequired = (BGSConstructibleObject_ListHasRequiredItems(entry->owner, menu->requirementList, 0, 0)
-        && (!entry->link || !entry->link->conditions
-            || ((ConditionList*)&entry->link->conditions)->TESCondition_IsTrue_TESObjectREFR(pPlayer_2, pPlayer_2)))
+        && (!entry->link || !entry->link->Conditions
+            || ((ConditionList*)&entry->link->Conditions)->TESCondition_IsTrue_TESObjectREFR(pPlayer_2, pPlayer_2)))
         || found;
     {
-        MovieValue hasRequiredValue(hasRequired);
+        Value hasRequiredValue(hasRequired);
         object.Set(str_hasRequired, hasRequiredValue);
     }
     PerkSearch* search = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
     nsUIUtils_pModdedObject = 0;
     nsUIUtils_pModdedInstanceData = 0;
-    MovieValue taggedValue;
+    Value taggedValue;
     taggedValue.SetBoolean(search->FavoritesManager_IsModFavorite(entry->link));
     object.Set(str_modTaggedForSearch, taggedValue);
-    MovieValue perkData;
-    Scaleform_GFx_Movie_CreateArray(menu->movie, &perkData);
+    Value perkData;
+    Scaleform_GFx_Movie_CreateArray(menu->pUIMovie, &perkData);
     if (entry->link)
         ExamineMenu_FillPerkArrayForRecipe(menu, entry, &perkData);
     object.Set(str_perkData, perkData);
@@ -9771,7 +9771,7 @@ struct NamedPart
     uint64_t field18;
 };
 
-struct LooseMod
+struct Mod
 {
     uint8_t field00[0x20];
     NamedPart* NamePart() { return reinterpret_cast<NamedPart*>(reinterpret_cast<uint8_t*>(this) + 0x20); }
@@ -9780,12 +9780,12 @@ struct LooseMod
     uint16_t AttachPoint() const { return *reinterpret_cast<const uint16_t*>(reinterpret_cast<const uint8_t*>(this) + 0xc0); }
 };
 
-struct InventoryForm
+struct TESObjectMISC
 {
     uint8_t field00[0x10];
-    uint32_t flags;                  // 0x10
+    uint32_t iFormFlags;                  // 0x10
     uint8_t unk14[6];
-    uint8_t formType;                // 0x1a
+    uint8_t cFormType;                // 0x1a
 };
 
 struct ExtraNode
@@ -9797,7 +9797,7 @@ struct ExtraNode
 
 struct InventoryEntry
 {
-    InventoryForm* form;   // 0x00
+    TESObjectMISC* form;   // 0x00
     ExtraNode* extra;      // 0x08
 };
 
@@ -9877,7 +9877,7 @@ struct ModMenu
     virtual void unk208();
     virtual void unk210();
     virtual void unk218();
-    virtual bool unk220(LooseMod* mod, uint8_t rank);
+    virtual bool unk220(Mod* mod, uint8_t rank);
 
     uint8_t* Base() { return reinterpret_cast<uint8_t*>(this); }
     void* View() { return *reinterpret_cast<void**>(Base() + 0x40); }
@@ -9888,7 +9888,7 @@ struct ModMenu
 
 struct SelectContext
 {
-    LooseMod** mod;
+    Mod** mod;
     uint8_t* rank;
     uint32_t* index;
     void* field18;
@@ -9916,9 +9916,9 @@ struct AddLooseMod
     void* field28;
 };
 
-LooseMod* TESObjectMISC_GetDefaultMod(InventoryForm* form);
+Mod* TESObjectMISC_GetDefaultMod(TESObjectMISC* form);
 void* BGSKeyword_GetTypedKeywordByIndex(uint32_t kind, uint16_t attachPoint);
-bool BGSMod_Attachment_Mod_CanBeUsedOnForm(LooseMod* mod, void* instance, void* item);
+bool BGSMod_Attachment_Mod_CanBeUsedOnForm(Mod* mod, void* instance, void* item);
 int Find_lambda_18a51ba4(uint8_t* known, InventoryEntry* entry, uint32_t start, AddLooseMod** context);
 void Scaleform_GFx_Movie_CreateObject(void* view, ModValue* value, void* first, void* second, uint32_t count);
 uint8_t* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -9938,10 +9938,10 @@ static inline int FindKnownMod(AddLooseMod* context, InventoryEntry* entry)
 // Adds a loose weapon or armor mod from the inventory to the menu's list.
 int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, InventoryEntry* entry)
 {
-    InventoryForm* form = entry->form;
-    if (form && form->formType == 0x23 && (static_cast<uint8_t>(form->flags >> 7) & 1))
+    TESObjectMISC* form = entry->form;
+    if (form && form->cFormType == 0x23 && (static_cast<uint8_t>(form->iFormFlags >> 7) & 1))
     {
-        LooseMod* mod = TESObjectMISC_GetDefaultMod(form);
+        Mod* mod = TESObjectMISC_GetDefaultMod(form);
         void* slotPoint = context->menu->Slots()[context->menu->SlotIndex()].point;
         if (BGSKeyword_GetTypedKeywordByIndex(2, mod->AttachPoint()) == slotPoint)
         {
@@ -9970,7 +9970,7 @@ int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, InventoryEnt
                     memset(name, 0, sizeof(name));
                     if (rank > 1 && !nullMod.boolean)
                     {
-                        LooseMod* named = mod;
+                        Mod* named = mod;
                         const char* rankName = context->menu->unk200(rank);
                         BSsprintf_char_uint64(name, sizeof(name), "%s %s", named->NamePart()->unk40(), rankName);
                     }
@@ -12692,29 +12692,29 @@ template void BSTArray<ObjectCount, BSScrapArrayAllocator>::ConditionalRemove<la
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_0f881832 {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0f881832(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -12722,8 +12722,8 @@ void TESContainer_ForEachContainerObject_lambda_826a0cd1(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -12733,11 +12733,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_0f881832(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_0f881832(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0f881832(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0f881832(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -12754,29 +12754,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_0f881832(Holder* holder, void* va
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_5fbeff62 {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_5fbeff62(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -12784,8 +12784,8 @@ void TESContainer_ForEachContainerObject_lambda_fad52c7d(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -12795,11 +12795,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_5fbeff62(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_5fbeff62(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_5fbeff62(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_5fbeff62(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -12816,29 +12816,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_5fbeff62(Holder* holder, void* va
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_9bab4bf8 {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9bab4bf8(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -12846,8 +12846,8 @@ void TESContainer_ForEachContainerObject_lambda_17bbcc4d(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -12857,11 +12857,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_9bab4bf8(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_9bab4bf8(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9bab4bf8(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9bab4bf8(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -12878,29 +12878,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_9bab4bf8(Holder* holder, void* va
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_b7609155 {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7609155(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -12908,8 +12908,8 @@ void TESContainer_ForEachContainerObject_lambda_57f086bd(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -12919,11 +12919,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_b7609155(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_b7609155(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7609155(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7609155(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -12940,29 +12940,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_b7609155(Holder* holder, void* va
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_bbb8598a {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bbb8598a(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -12970,8 +12970,8 @@ void TESContainer_ForEachContainerObject_lambda_e5f0aa51(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -12981,11 +12981,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_bbb8598a(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_bbb8598a(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bbb8598a(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bbb8598a(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -13002,29 +13002,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_bbb8598a(Holder* holder, void* va
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_ddde4887 {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ddde4887(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -13032,8 +13032,8 @@ void TESContainer_ForEachContainerObject_lambda_673420cd(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -13043,11 +13043,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_ddde4887(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_ddde4887(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ddde4887(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ddde4887(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -13064,29 +13064,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_ddde4887(Holder* holder, void* va
 namespace ns_TESObjectREFR_ForEachInventoryItem_MiscItemFinder {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_MiscItemFinder(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -13094,8 +13094,8 @@ void TESContainer_ForEachContainerObject_lambda_56d307b5(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -13105,11 +13105,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_MiscItemFinder(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_MiscItemFinder(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_MiscItemFinder(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_MiscItemFinder(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -14583,20 +14583,20 @@ public:
 }  // namespace Scaleform
 
 // The menu-side state the entries are counted against.
-struct InventoryCountState
+struct RemoveUsedCountFunc
 {
     uint8_t pad00[8];
     Scaleform::GFx::Value Root;      // +0x08
     Scaleform::GFx::Value ItemList;  // +0x28
     uint8_t pad48[4];
-    uint32_t uReturnedCount;         // +0x4c
-    uint32_t uFilterFlags;           // +0x50
+    uint32_t uiCurrentlyProvided;         // +0x4c
+    uint32_t iFilter;           // +0x50
 };
 
-void RemoveUsedCountFunc_Visit(InventoryCountState* state, unsigned int index, Scaleform::GFx::Value* entry)
+void RemoveUsedCountFunc_Visit(RemoveUsedCountFunc* state, unsigned int index, Scaleform::GFx::Value* entry)
 {
     Scaleform::GFx::Value filterFlag;
-    if (entry->GetMember("filterFlag", &filterFlag) && (state->uFilterFlags & filterFlag.GetUInt()))
+    if (entry->GetMember("filterFlag", &filterFlag) && (state->iFilter & filterFlag.GetUInt()))
     {
         Scaleform::GFx::Value invCount;
         Scaleform::GFx::Value usedCount;
@@ -14608,7 +14608,7 @@ void RemoveUsedCountFunc_Visit(InventoryCountState* state, unsigned int index, S
         invCount.SetUInt(invCount.GetUInt() + usedCount.GetUInt());
         usedCount.SetUInt(0);
         state->Root.GetMember("accountedFor", &accountedFor);
-        accountedFor.SetUInt(accountedFor.GetUInt() - state->uReturnedCount);
+        accountedFor.SetUInt(accountedFor.GetUInt() - state->uiCurrentlyProvided);
         element.SetMember("usedCount", usedCount);
         element.SetMember("invCount", invCount);
         state->Root.SetMember("accountedFor", accountedFor);

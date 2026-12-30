@@ -96,12 +96,12 @@ namespace ns_BGSProcedureStayAway_Process {
 extern "C" int Actor_GetProcessLevel(void*);
 extern "C" void BGSProcedureStayAway_UpdateExecState(void*, void*);
 extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
-struct L0 { char pad[0x300]; void* p300; };
-struct L1 { L0* p0; };
-struct A2 { L1* p0; void* p8; };
-void BGSProcedureStayAway_Process(void* self, A2* arContext)
+struct Actor { char pad[0x300]; void* p300; };
+struct BGSProcessParams { Actor* p0; };
+struct BGSProcessContext { BGSProcessParams* p0; void* p8; };
+void BGSProcedureStayAway_Process(void* self, BGSProcessContext* arContext)
 {
-    L0* p = arContext->p0->p0;
+    Actor* p = arContext->p0->p0;
     if (!p->p300) return;
     if (Actor_GetProcessLevel(p)) return;
     if (!arContext->p0->p0->p300) return;
@@ -300,16 +300,16 @@ protected:
   friend class BGSProcedureStayAway;
 };
 
-struct PackageContext {
-  Actor *actor;
+struct BGSProcessParams {
+  Actor *rProcessingActor;
   TESPackage *package;
-  BGSPackageDataList *data;
+  BGSPackageDataList *PackageData;
 };
 class BGSProcessContext {
 public:
-  PackageContext *package;
+  BGSProcessParams *package;
   BGSProcedureStayAwayExecState *state;
-  BGSPackageDataList &Data() const { return *package->data; }
+  BGSPackageDataList &Data() const { return *package->PackageData; }
 };
 class BGSProcedureBase {
 public:
@@ -343,13 +343,13 @@ protected:
 // src: PC_PDB_2019 0x140027860
 void BGSProcedureStayAway::UpdateExecState(BGSProcessContext &arContext) const {
   BGSProcedureStayAwayExecState *pState = arContext.state;
-  Actor &actor = *arContext.package->actor;
-  BGSPackageDataList &data = *arContext.package->data;
+  Actor &rProcessingActor = *arContext.package->rProcessingActor;
+  BGSPackageDataList &data = *arContext.package->PackageData;
   if (pState->uiAvoidedCount == 0) {
     TargetData *pTarget =
         static_cast<TargetData *>(Parameters.GetParam(0, data));
     if (pTarget) {
-      TargetContext targContext(actor, arContext.package->package);
+      TargetContext targContext(rProcessingActor, arContext.package->package);
       ObjectListIterInterface *pList = pTarget->GetObjectList();
       if (pList) {
         BSTArrayIterator<ObjectListItem> iter = pList->Begin();
@@ -378,10 +378,10 @@ void BGSProcedureStayAway::UpdateExecState(BGSProcessContext &arContext) const {
 namespace ns_BGSProcedureStayAway_ProcessHigh {
 extern "C" void BGSProcedureStayAway_UpdateExecState(void*, void*);
 extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
-struct L0 { char pad[0x300]; void* p300; };
-struct L1 { L0* p0; };
-struct A2 { L1* p0; void* p8; };
-void BGSProcedureStayAway_ProcessHigh(void* self, A2* arContext)
+struct Actor { char pad[0x300]; void* p300; };
+struct BGSProcessParams { Actor* p0; };
+struct BGSProcessContext { BGSProcessParams* p0; void* p8; };
+void BGSProcedureStayAway_ProcessHigh(void* self, BGSProcessContext* arContext)
 {
     if (!arContext->p0->p0->p300) return;
     void* p8 = arContext->p8;
@@ -905,7 +905,7 @@ struct IDArray : BSTArrayHeapAllocator, BSTArrayBase
     }
 };
 
-struct IDList
+struct BGSProcedureStayAwayExecState
 {
     uint8_t pad00[0x20];
     IDArray ids;  // 0x20
@@ -914,7 +914,7 @@ struct IDList
 };
 
 // Removes the first occurrence of the ID, filling its slot from the end of the array.
-void IDList::BGSProcedureStayAwayExecState_RemoveAvoidedRef(const uint32_t& id)
+void BGSProcedureStayAwayExecState::BGSProcedureStayAwayExecState_RemoveAvoidedRef(const uint32_t& id)
 {
     uint32_t index = ids.Find(id);
     if (index < ids.size)
@@ -1351,11 +1351,11 @@ namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_cto
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
 
-struct ProcedureArrayStorage {
+struct ParameterArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase elements;
 
-    ProcedureArrayStorage() {
+    ParameterArray() {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&elements);
     }
@@ -1372,7 +1372,7 @@ public:
     BGSProcedureBase() : enabled(false) {}
     virtual ~BGSProcedureBase();
 
-    ProcedureArrayStorage storage;
+    ParameterArray storage;
     bool enabled;
     ProcedureRuntimeState runtime;
 };
@@ -1452,11 +1452,11 @@ namespace ns_BGSProcedureStayAway_ctor {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
 
-struct ProcedureArrayStorage {
+struct ParameterArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase elements;
 
-    ProcedureArrayStorage() {
+    ParameterArray() {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&elements);
     }
@@ -1473,7 +1473,7 @@ public:
     BGSProcedureBase() : enabled(false) {}
     virtual ~BGSProcedureBase();
 
-    ProcedureArrayStorage storage;
+    ParameterArray storage;
     bool enabled;
     ProcedureRuntimeState runtime;
 };
@@ -1500,8 +1500,8 @@ BGSProcedureStayAway::BGSProcedureStayAway() {}
 namespace ns_BSPathingAvoidNodeArray_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
 extern "C" void BSTArrayBase_ctor(void*);
-struct A { char pad[0x18]; uint32_t f18; };
-void* BSPathingAvoidNodeArray_ctor(A* self)
+struct BSPathingAvoidNodeArray { char pad[0x18]; uint32_t f18; };
+void* BSPathingAvoidNodeArray_ctor(BSPathingAvoidNodeArray* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor((char*)self + 0x10);

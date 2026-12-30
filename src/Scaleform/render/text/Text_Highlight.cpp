@@ -352,7 +352,7 @@ void Highlighter::Add(HighlightDesc& merge)
 
 // @f4 0x1423e7c50
 namespace ns_Scaleform_Render_Text_Highlighter_CreateHighlighter {
-struct Object {
+struct HighlightDesc {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -364,8 +364,8 @@ struct Object {
     uint64_t unk38;
 };
 
-struct Container {
-    Object* entries;
+struct Highlighter {
+    HighlightDesc* entries;
     int64_t count;
     uint64_t unk10;
     uint64_t unk18;
@@ -375,10 +375,10 @@ struct Container {
     uint8_t unk30_hi;
 };
 
-void* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(Container* container, uint32_t key);
-void Scaleform_ArrayBase_InsertAt_HighlightDesc(Container* container, int64_t index, Object* item);
+void* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(Highlighter* container, uint32_t key);
+void Scaleform_ArrayBase_InsertAt_HighlightDesc(Highlighter* container, int64_t index, HighlightDesc* item);
 
-Object* Scaleform_Render_Text_Highlighter_CreateHighlighter(Container* container, Object* item)
+HighlightDesc* Scaleform_Render_Text_Highlighter_CreateHighlighter(Highlighter* container, HighlightDesc* item)
 {
     container->unk30 = 0x0; container->unk30_hi = 0x0;
     uint32_t key = item->key;
@@ -933,7 +933,7 @@ HighlightDesc Highlighter::GetHighlighter(unsigned id) const
 namespace ns_Scaleform_Render_Text_Highlighter_GetHighlighterPtr {
 // One record of a sorted table: 64 bytes, ordered by the 32-bit key kept at +0x28. Nothing
 // else about the record is read here, so the bytes around the key are left as they are (Q5).
-struct KeyedRecord
+struct HighlightDesc
 {
     uint8_t opaque00[0x28]; // +0x00
     int32_t key;            // +0x28
@@ -941,10 +941,10 @@ struct KeyedRecord
 };
 
 // The table itself: a block of records and how many there are.
-struct KeyedRecordTable
+struct Highlighter
 {
-    KeyedRecord* records; // +0x00
-    size_t count;         // +0x08
+    HighlightDesc* records; // +0x00
+    size_t Highlighters_Data_Size;         // +0x08
 };
 
 // The record carrying `key`, or nothing when the table holds no such key. The records are
@@ -952,10 +952,10 @@ struct KeyedRecordTable
 // compares the record in the middle of what is left and keeps the half that can still hold
 // the key, and the first index whose key is not less than the one wanted is the only
 // candidate left.
-KeyedRecord* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(KeyedRecordTable* table, int32_t key)
+HighlightDesc* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(Highlighter* table, int32_t key)
 {
     size_t first = 0;
-    ptrdiff_t remaining = table->count;
+    ptrdiff_t remaining = table->Highlighters_Data_Size;
 
     while (remaining > 0) {
         ptrdiff_t half = remaining >> 1;
@@ -971,7 +971,7 @@ KeyedRecord* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(KeyedRecordTabl
     }
 
     // Only the record at that index can carry the key, and it does only if its key equals it.
-    if (first < table->count && table->records[first].key == key) {
+    if (first < table->Highlighters_Data_Size && table->records[first].key == key) {
         return &table->records[first];
     }
     return 0;
@@ -1583,7 +1583,7 @@ namespace ns_Scaleform_ArrayBase_InsertAt_HighlightDesc {
 extern "C" void Scaleform_ArrayData_Resize_HighlightDesc(void* self, uint64_t count);
 extern "C" void* memmove_2(void* dest, const void* src, uint64_t count);
 
-struct Elem {
+struct HighlightDesc {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1598,21 +1598,21 @@ struct Elem {
 };
 
 struct Cls {
-    Elem* data;
+    HighlightDesc* data;
     uint64_t size;
 };
 
-extern "C" void Scaleform_ArrayBase_InsertAt_HighlightDesc(Cls* self, uint64_t index, const Elem* item)
+extern "C" void Scaleform_ArrayBase_InsertAt_HighlightDesc(Cls* self, uint64_t index, const HighlightDesc* item)
 {
     Scaleform_ArrayData_Resize_HighlightDesc(self, self->size + 1);
     uint64_t count = self->size;
     if (index < count - 1) {
         uint64_t n = count - index - 1;
-        Elem* dest = reinterpret_cast<Elem*>(
+        HighlightDesc* dest = reinterpret_cast<HighlightDesc*>(
             reinterpret_cast<uint8_t*>(self->data) + (index << 6));
         memmove_2(dest + 1, dest, n << 6);
     }
-    Elem* slot = reinterpret_cast<Elem*>(
+    HighlightDesc* slot = reinterpret_cast<HighlightDesc*>(
         reinterpret_cast<uint8_t*>(self->data) + (index << 6));
     if (slot != nullptr) {
         slot->unk00 = item->unk00;
@@ -1631,26 +1631,26 @@ extern "C" void Scaleform_ArrayBase_InsertAt_HighlightDesc(Cls* self, uint64_t i
 
 // @f4 0x1423e85e0
 namespace ns_Scaleform_Render_Text_Highlighter_IsAnyCharSelected {
-struct Entry
+struct HighlightDesc
 {
     uint64_t start;
     uint64_t length;
     uint8_t unknown010[0x30];
 };
 
-struct Object
+struct Highlighter
 {
-    Entry* entries;
+    HighlightDesc* entries;
     uint64_t count;
 };
 
-bool Scaleform_Render_Text_Highlighter_IsAnyCharSelected(Object* object, uint64_t position, uint64_t size)
+bool Scaleform_Render_Text_Highlighter_IsAnyCharSelected(Highlighter* object, uint64_t position, uint64_t size)
 {
     uint64_t count = object->count;
     uint64_t index = 0;
     if (count != 0)
     {
-        Entry* entry = object->entries;
+        HighlightDesc* entry = object->entries;
         do
         {
             uint64_t start = entry->start;
@@ -3076,22 +3076,22 @@ void RecordList::Scaleform_Render_Text_Highlighter_SetSelectColor(const uint32_t
 
 // @f4 0x1423e8e60
 namespace ns_Scaleform_Render_Text_HighlightInfo_SetUnderlineColor {
-struct Object;
-struct Arg1;
+struct HighlightInfo;
+struct Color;
 
-struct Object
+struct HighlightInfo
 {
 	char pad00[0x8];
 	unsigned int u8;
 	unsigned char uc;
 };
 
-struct Arg1
+struct Color
 {
 	unsigned int u0;
 };
 
-void Scaleform_Render_Text_HighlightInfo_SetUnderlineColor(Object* apThis, Arg1* apArg1)
+void Scaleform_Render_Text_HighlightInfo_SetUnderlineColor(HighlightInfo* apThis, Color* apArg1)
 {
 	apThis->uc = apThis->uc | 0x20;
 	unsigned int v0 = apArg1->u0;

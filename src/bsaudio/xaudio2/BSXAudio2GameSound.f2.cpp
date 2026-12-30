@@ -32,7 +32,7 @@ namespace ns_BSXAudio2GameSound_UpdateEmitterPosition {
 // ---- X3DAudio / XAudio2 declarations (x3daudio1_7, xaudio2_7) ----
 
 #pragma pack(push, 1)
-struct X3DAUDIO_VECTOR
+struct _D3DVECTOR
 {
     float x;
     float y;
@@ -55,10 +55,10 @@ class X3DAUDIO_DISTANCE_CURVE;
 struct X3DAUDIO_EMITTER
 {
     X3DAUDIO_CONE* pCone;
-    X3DAUDIO_VECTOR OrientFront;
-    X3DAUDIO_VECTOR OrientTop;
-    X3DAUDIO_VECTOR Position;
-    X3DAUDIO_VECTOR Velocity;
+    _D3DVECTOR OrientFront;
+    _D3DVECTOR OrientTop;
+    _D3DVECTOR Position;
+    _D3DVECTOR Velocity;
     float InnerRadius;
     float InnerRadiusAngle;
     unsigned int ChannelCount;
@@ -75,10 +75,10 @@ struct X3DAUDIO_EMITTER
 struct X3DAUDIO_LISTENER
 {
     void* pCone;
-    X3DAUDIO_VECTOR OrientFront;
-    X3DAUDIO_VECTOR OrientTop;
-    X3DAUDIO_VECTOR Position;
-    X3DAUDIO_VECTOR Velocity;
+    _D3DVECTOR OrientFront;
+    _D3DVECTOR OrientTop;
+    _D3DVECTOR Position;
+    _D3DVECTOR Velocity;
 };
 
 struct X3DAUDIO_HANDLE
@@ -237,7 +237,7 @@ struct BSAudioDataSrc : BSAudioDataSrcBase
     void* pExtPayload;
 };
 
-struct RiffAudioFormat
+struct XAudio2CompatibleFormat
 {
     unsigned short wFormatTag;
     unsigned short nChannels;
@@ -245,7 +245,7 @@ struct RiffAudioFormat
 
 struct BSXAudio2DataSrc : BSAudioDataSrc
 {
-    RiffAudioFormat XA2Format;
+    XAudio2CompatibleFormat XA2Format;
 };
 
 // The sound objects are 4-byte aligned: their members leave no room for 8-byte padding.
@@ -355,7 +355,7 @@ void BSXAudio2GameSound::UpdateEmitterPosition()
                 usDistanceAttenuation = 0;
                 SetVolume(fCurrentVolume);
                 float dopplerFactor = (&DSPSettings.DopplerFactor)[0]; // Q14: subscript form preserves the original load order.
-                X3DAUDIO_VECTOR savedPosition = Emitter.Position;
+                _D3DVECTOR savedPosition = Emitter.Position;
                 Emitter.Position.x = effectivePos.x;
                 Emitter.Position.y = effectivePos.z;
                 Emitter.Position.z = effectivePos.y;
@@ -432,10 +432,10 @@ float BSGameSound_UpdateFrequencyModifier(void* sound);
 
 
 // Object at +0x78; slot 5 tells whether its doppler/pitch factor applies.
-class BSSoundPitchSource
+class BSISoundOutputModel
 {
 public:
-    virtual ~BSSoundPitchSource();
+    virtual ~BSISoundOutputModel();
     virtual void Unk_01();
     virtual void Unk_02();
     virtual void Unk_03();
@@ -450,7 +450,7 @@ public:
     virtual void UpdateFrequency();
 
     uint8_t unk008[0x78 - 0x08];
-    BSSoundPitchSource* pitchSource;  // 078
+    BSISoundOutputModel* pitchSource;  // 078
     uint8_t unk080[0xAC - 0x80];
     float frequencyModifier;          // 0AC
     uint8_t unk0B0[0x168 - 0xB0];

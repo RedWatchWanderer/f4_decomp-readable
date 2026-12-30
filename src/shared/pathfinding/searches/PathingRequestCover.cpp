@@ -317,20 +317,20 @@ uint64_t PathingCoverLocation_ctor_TESWorldSpace(uint64_t self, uint64_t aLocati
 
 // @f4 0x1407911b0
 namespace ns_PathingCoverLocation_ctor_BSNavmeshInfo {
-struct Member8
+struct NiPoint3
 {
 	char data[0x8];
 };
 
-struct Object
+struct PathingCoverLocation
 {
 	void** pVtable;
-	Member8 k8;
+	NiPoint3 k8;
 };
 void BSPathingLocation_ctor_ushort(void* apThis);
 extern void* PathingCoverLocation_vftable[];
 
-Object* PathingCoverLocation_ctor_BSNavmeshInfo(Object* apThis)
+PathingCoverLocation* PathingCoverLocation_ctor_BSNavmeshInfo(PathingCoverLocation* apThis)
 {
 	BSPathingLocation_ctor_ushort(&apThis->k8);
 	apThis->pVtable = PathingCoverLocation_vftable;
@@ -411,37 +411,37 @@ void PathingCoverLocation::Read(BSPathingStreamRead& aStream)
 
 // @f4 0x1407912f0
 namespace ns_PathingCoverLocation_Write {
-struct Object;
-class Arg1;
+struct PathingCoverLocation;
+class BSPathingStreamWrite;
 
-struct Member8_Object
+struct NiPoint3
 {
 	char data[0x30];
 };
 
-struct Object
+struct PathingCoverLocation
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	float f38;
-	float f3c;
-	float f40;
-	float f44;
-	float f48;
-	float f4c;
-	float f50;
-	float f54;
-	float f58;
-	unsigned char u5c;
-	unsigned char u5d;
-	unsigned char u5e;
-	unsigned char u5f;
-	unsigned char u60;
-	unsigned char u61;
-	unsigned char u62;
+	NiPoint3 Location;
+	float LeftVertex_x;
+	float LeftVertex_y;
+	float LeftVertex_z;
+	float RightVertex_x;
+	float RightVertex_y;
+	float RightVertex_z;
+	float EdgeDirection_x;
+	float EdgeDirection_y;
+	float EdgeDirection_z;
+	unsigned char cCoverHeight;
+	unsigned char bStandCover;
+	unsigned char bHigherThanCrouch;
+	unsigned char bLeftEdgeOpen;
+	unsigned char bRightEdgeOpen;
+	unsigned char cEdge;
+	unsigned char cState;
 };
 
-class Arg1
+class BSPathingStreamWrite
 {
 
 public:
@@ -460,25 +460,25 @@ public:
 
 void BSPathingLocation_Write(void*);
 
-void PathingCoverLocation_Write(Object* apThis, Arg1* apArg1)
+void PathingCoverLocation_Write(PathingCoverLocation* apThis, BSPathingStreamWrite* apArg1)
 {
-	BSPathingLocation_Write(&apThis->k8);
-	apArg1->V1(apThis->f38);
-	apArg1->V1(apThis->f3c);
-	apArg1->V1(apThis->f40);
-	apArg1->V1(apThis->f44);
-	apArg1->V1(apThis->f48);
-	apArg1->V1(apThis->f4c);
-	apArg1->V1(apThis->f50);
-	apArg1->V1(apThis->f54);
-	apArg1->V1(apThis->f58);
-	apArg1->V8(apThis->u5c);
-	apArg1->V10(apThis->u5d);
-	apArg1->V10(apThis->u5e);
-	apArg1->V10(apThis->u5f);
-	apArg1->V10(apThis->u60);
-	apArg1->V8(apThis->u61);
-	apArg1->V8(apThis->u62);
+	BSPathingLocation_Write(&apThis->Location);
+	apArg1->V1(apThis->LeftVertex_x);
+	apArg1->V1(apThis->LeftVertex_y);
+	apArg1->V1(apThis->LeftVertex_z);
+	apArg1->V1(apThis->RightVertex_x);
+	apArg1->V1(apThis->RightVertex_y);
+	apArg1->V1(apThis->RightVertex_z);
+	apArg1->V1(apThis->EdgeDirection_x);
+	apArg1->V1(apThis->EdgeDirection_y);
+	apArg1->V1(apThis->EdgeDirection_z);
+	apArg1->V8(apThis->cCoverHeight);
+	apArg1->V10(apThis->bStandCover);
+	apArg1->V10(apThis->bHigherThanCrouch);
+	apArg1->V10(apThis->bLeftEdgeOpen);
+	apArg1->V10(apThis->bRightEdgeOpen);
+	apArg1->V8(apThis->cEdge);
+	apArg1->V8(apThis->cState);
 }
 }   // namespace ns_PathingCoverLocation_Write
 
@@ -993,22 +993,22 @@ void BSPathingStream_Trait_unsigned_char_Read(__int64 arStream)
 
 // @f4 0x140791de0
 namespace ns_BSPathingActorAttributes_SetBipedShape {
-struct Object;
+struct BSPathingActorAttributes;
 
-struct Object
+struct BSPathingActorAttributes
 {
-	float f0;
-	float f4;
+	float fRadius;
+	float fHeight;
 	char pad08[0x10];
-	unsigned int u18;
+	unsigned int uiData;
 };
 
-void BSPathingActorAttributes_SetBipedShape(Object* apThis, float afArg1, float afArg2)
+void BSPathingActorAttributes_SetBipedShape(BSPathingActorAttributes* apThis, float afArg1, float afArg2)
 {
-	apThis->u18 = apThis->u18 & 0xfffffffd;
-	apThis->u18 = apThis->u18 | 1;
-	apThis->f0 = afArg1;
-	apThis->f4 = afArg2;
+	apThis->uiData = apThis->uiData & 0xfffffffd;
+	apThis->uiData = apThis->uiData | 1;
+	apThis->fRadius = afArg1;
+	apThis->fHeight = afArg2;
 }
 }   // namespace ns_BSPathingActorAttributes_SetBipedShape
 
@@ -1028,32 +1028,32 @@ void CopyDword0To164And4To168And8To16C(uint32_t* dest, const uint32_t* src) {
 
 // @f4 0x140791e30
 namespace ns_PathingRequestCover_SetFindBehindTarget {
-struct Obj {
+struct PathingRequestCover {
     char m_pad[0x15e];
-    unsigned char m_value;
+    unsigned char bFindBehindTarget;
 };
 
-void PathingRequestCover_SetFindBehindTarget(Obj* self, unsigned char v) { self->m_value = v; }
+void PathingRequestCover_SetFindBehindTarget(PathingRequestCover* self, unsigned char v) { self->bFindBehindTarget = v; }
 }   // namespace ns_PathingRequestCover_SetFindBehindTarget
 
 // @f4 0x140791e40
 namespace ns_PathingRequestCover_SetFindBothSides {
-struct Obj {
+struct PathingRequestCover {
     char m_pad[0x15d];
-    unsigned char m_value;
+    unsigned char bFindBothSides;
 };
 
-void PathingRequestCover_SetFindBothSides(Obj* self, unsigned char v) { self->m_value = v; }
+void PathingRequestCover_SetFindBothSides(PathingRequestCover* self, unsigned char v) { self->bFindBothSides = v; }
 }   // namespace ns_PathingRequestCover_SetFindBothSides
 
 // @f4 0x140791e50
 namespace ns_PathingRequestCover_SetHideCover {
-struct Obj {
+struct PathingRequestCover {
     char m_pad[0x161];
-    unsigned char m_value;
+    unsigned char bHideCover;
 };
 
-void PathingRequestCover_SetHideCover(Obj* self, unsigned char v) { self->m_value = v; }
+void PathingRequestCover_SetHideCover(PathingRequestCover* self, unsigned char v) { self->bHideCover = v; }
 }   // namespace ns_PathingRequestCover_SetHideCover
 
 // @f4 0x140791e60
@@ -1070,32 +1070,32 @@ void PathingRequestCover_SetMaxHeightChange(void* self, float value)
 
 // @f4 0x140791e80
 namespace ns_PathingRequestCover_SetMaxResults {
-struct Obj {
+struct PathingRequestCover {
     char m_pad[0x158];
-    int m_value;
+    int iMaxResults;
 };
 
-void PathingRequestCover_SetMaxResults(Obj* self, int v) { self->m_value = v; }
+void PathingRequestCover_SetMaxResults(PathingRequestCover* self, int v) { self->iMaxResults = v; }
 }   // namespace ns_PathingRequestCover_SetMaxResults
 
 // @f4 0x140791e90
 namespace ns_PathingRequestCover_SetSortDistanceFromTarget {
-struct Obj {
+struct PathingRequestCover {
     char m_pad[0x160];
-    unsigned char m_value;
+    unsigned char bSortDistanceFromTarget;
 };
 
-void PathingRequestCover_SetSortDistanceFromTarget(Obj* self, unsigned char v) { self->m_value = v; }
+void PathingRequestCover_SetSortDistanceFromTarget(PathingRequestCover* self, unsigned char v) { self->bSortDistanceFromTarget = v; }
 }   // namespace ns_PathingRequestCover_SetSortDistanceFromTarget
 
 // @f4 0x140791ea0
 namespace ns_PathingRequestCover_SetSortFarthestFirst {
-struct Obj {
+struct PathingRequestCover {
     char m_pad[0x15f];
-    unsigned char m_value;
+    unsigned char bSortFarthestFirst;
 };
 
-void PathingRequestCover_SetSortFarthestFirst(Obj* self, unsigned char v) { self->m_value = v; }
+void PathingRequestCover_SetSortFarthestFirst(PathingRequestCover* self, unsigned char v) { self->bSortFarthestFirst = v; }
 }   // namespace ns_PathingRequestCover_SetSortFarthestFirst
 
 // @f4 0x140791eb0

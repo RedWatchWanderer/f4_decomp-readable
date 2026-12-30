@@ -189,33 +189,33 @@ NiObject* NiBackToFrontAccumulator::CreateObject()
 
 // @f4 0x141bda940
 namespace ns_NiBackToFrontAccumulator_ctor {
-struct Object
+struct NiBackToFrontAccumulator
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned int u28;
+	unsigned __int64 m_kItems_m_pkHead;
+	unsigned __int64 m_kItems_m_pkTail;
+	unsigned int m_kItems_m_kAllocator;
 	char pad2c[0x4];
 	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned int u48;
+	unsigned __int64 m_ppkItems;
+	unsigned __int64 m_pfDepths;
+	unsigned int m_iCurrItem;
 };
 extern void* NiBackToFrontAccumulator_vftable[];
-void NiAccumulator_ctor(Object* apThis);
+void NiAccumulator_ctor(NiBackToFrontAccumulator* apThis);
 
-Object* NiBackToFrontAccumulator_ctor(Object* apThis)
+NiBackToFrontAccumulator* NiBackToFrontAccumulator_ctor(NiBackToFrontAccumulator* apThis)
 {
 	NiAccumulator_ctor(apThis);
 	apThis->pVtable = NiBackToFrontAccumulator_vftable;
-	apThis->u28 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->m_kItems_m_kAllocator = 0;
+	apThis->m_kItems_m_pkHead = 0;
+	apThis->m_kItems_m_pkTail = 0;
 	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
+	apThis->m_ppkItems = 0;
+	apThis->m_pfDepths = 0;
+	apThis->m_iCurrItem = 0;
 	return apThis;
 }
 }   // namespace ns_NiBackToFrontAccumulator_ctor

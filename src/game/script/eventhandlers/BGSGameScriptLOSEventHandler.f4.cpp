@@ -712,7 +712,7 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Handler
+struct LOSEventHandler
 {
     void* vtable;                   // 0x00
     char pad08[0x18 - 0x8];
@@ -721,9 +721,9 @@ struct Handler
     void GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(void* a, void* b, void* c, void* d, void* e);
 };
 
-void GameScript_LOSEventHandler_RegisterForDirectLOSEventsImpl(Handler* self, void* a, void* b, void* c, void* d, void* e, bool flag);
+void GameScript_LOSEventHandler_RegisterForDirectLOSEventsImpl(LOSEventHandler* self, void* a, void* b, void* c, void* d, void* e, bool flag);
 
-void Handler::GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(void* a, void* b, void* c, void* d, void* e)
+void LOSEventHandler::GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(void* a, void* b, void* c, void* d, void* e)
 {
     ScopedMemoryContext memoryContext(0x12);
     BSAutoLock guard(&lock);
@@ -1271,12 +1271,12 @@ struct ArrayHolder {
     BSTArrayBase base;
 };
 
-struct Container {
+struct LOSEventHandler {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    ArrayHolder holder;
+    uint64_t pVM;
+    uint64_t LOSLock;
+    ArrayHolder LOSEventA;
 };
 
 struct CallArgs {
@@ -1311,7 +1311,7 @@ struct LocalRef {
     }
 };
 
-void GameScript_LOSEventHandler_RegisterForDetectLOSEventsImpl(Container* container, FuncObject* func,
+void GameScript_LOSEventHandler_RegisterForDetectLOSEventsImpl(LOSEventHandler* container, FuncObject* func,
                    void* aViewer, void* aTarget, uint8_t aeType)
 {
     if (aeType >= 2)
@@ -1325,7 +1325,7 @@ void GameScript_LOSEventHandler_RegisterForDetectLOSEventsImpl(Container* contai
     args.arg5 = &aeType;
     args.handled = &handled;
 
-    ArrayHolder* holder = &container->holder;
+    ArrayHolder* holder = &container->LOSEventA;
     BSTArray_ConditionalRemove_lambda_c89ef14c(holder, &args, true);
     if (handled)
         return;
@@ -2174,25 +2174,25 @@ bool BGSGameScriptLOSEventHandler_lambda_5016f41b_operator_call(Functor* functor
 
 // @f4 0x141332d00
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptLOSEventHandler {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        ObjectTypeInfo* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
 };
 
-struct LocalVariable {
+struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct Policy {
@@ -2205,7 +2205,7 @@ struct LocalVM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -2230,8 +2230,8 @@ uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
 VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
-void BSScript_Variable_Cleanup(LocalVariable* v);
-void BSScript_Variable_FromObject_BSScriptVariable(LocalVariable* dst, void** objPtr);
+void BSScript_Variable_Cleanup(Variable* v);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
@@ -2262,20 +2262,20 @@ static inline void InitType(VarType* t) {
     t->raw = 0;
 }
 
-static inline void ResetVar(LocalVariable* v, const VarType& t) {
-    LocalVariable old;
+static inline void ResetVar(Variable* v, const VarType& t) {
+    Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
 // Binds a script object of VM type 0x40 and stores it in the output variable.
 // src: reasoned name
-LocalVariable* BindScriptObject(LocalVariable* out, void* obj, LocalVM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {

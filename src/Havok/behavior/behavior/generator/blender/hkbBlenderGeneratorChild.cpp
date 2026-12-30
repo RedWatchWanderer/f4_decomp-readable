@@ -8,13 +8,13 @@
 
 // @f4 0x1419b9c60
 namespace ns_hkbBlenderGeneratorChild_dtor {
-struct Object;
+struct hkbBlenderGeneratorChild;
 
-struct Object
+struct hkbBlenderGeneratorChild
 {
     void* m0; // +0x0
     uint8_t pad8[0x30];
-    void* m38; // +0x38
+    void* m_boneWeights; // +0x38
 };
 
 extern unsigned char hkbBlenderGeneratorChild_vftable[];
@@ -39,51 +39,51 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbBlenderGeneratorChild_dtor(Object* apArg1)
+void hkbBlenderGeneratorChild_dtor(hkbBlenderGeneratorChild* apArg1)
 {
     apArg1->m0 = hkbBlenderGeneratorChild_vftable;
-    if (apArg1->m38 != 0)
+    if (apArg1->m_boneWeights != 0)
     {
-        HkRemoveReference(apArg1->m38);
+        HkRemoveReference(apArg1->m_boneWeights);
     }
-    apArg1->m38 = 0;
+    apArg1->m_boneWeights = 0;
     hkbBindable_dtor(apArg1);
 }
 }   // namespace ns_hkbBlenderGeneratorChild_dtor
 
 // @f4 0x1419b9cd0
 namespace ns_hkbBlenderGeneratorChild_collectBindables {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbBindableCollector;
+struct hkbBlenderGeneratorChild;
+struct hkbBoneWeightArray;
 
-struct Object
+struct hkbBindableCollector
 {
     virtual void vf0(void*);
 };
 
-struct Object2
+struct hkbBlenderGeneratorChild
 {
     uint8_t pad0[0x38];
-    Object3* m38; // +0x38
+    hkbBoneWeightArray* m_boneWeights; // +0x38
 };
 
-struct Object3
+struct hkbBoneWeightArray
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(Object*);
+    virtual void vf4(hkbBindableCollector*);
 };
 
 
-void hkbBlenderGeneratorChild_collectBindables(Object2* apArg1, Object* apArg2)
+void hkbBlenderGeneratorChild_collectBindables(hkbBlenderGeneratorChild* apArg1, hkbBindableCollector* apArg2)
 {
     apArg2->vf0(apArg1);
-    if (apArg1->m38 != 0)
+    if (apArg1->m_boneWeights != 0)
     {
-        apArg1->m38->vf4(apArg2);
+        apArg1->m_boneWeights->vf4(apArg2);
     }
 }
 }   // namespace ns_hkbBlenderGeneratorChild_collectBindables

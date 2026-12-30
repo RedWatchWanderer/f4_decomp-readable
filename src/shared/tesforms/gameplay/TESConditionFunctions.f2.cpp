@@ -85,8 +85,8 @@ namespace ns_Script_GetWithinDistanceConditionFunction {
 struct Reference;
 struct ConsoleLog;
 
-struct ConditionSubject {
-    Reference* reference;
+struct ConditionCheckParams {
+    Reference* pActionRef;
 };
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -95,14 +95,14 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 float TESObjectREFR_GetDistanceSqFromReference(Reference*, Reference*, bool, bool, bool);
 void ConsoleLog_PrintLine(ConsoleLog*, const char*, ...);
 
-bool Script_GetWithinDistanceConditionFunction(const ConditionSubject& subject, Reference* target,
+bool Script_GetWithinDistanceConditionFunction(const ConditionCheckParams& subject, Reference* target,
                    uint64_t distanceLimit, float* result)
 {
     const float radius = static_cast<float>(distanceLimit);
     const float outside = 0.0f;
     memcpy(result, &outside, sizeof(outside));
 
-    Reference* reference = subject.reference;
+    Reference* reference = subject.pActionRef;
     if (reference && target &&
         TESObjectREFR_GetDistanceSqFromReference(reference, target, true, false, true) < radius * radius) {
         *result = 1.0f;
@@ -2083,9 +2083,9 @@ bool Cmd_IsSceneActionComplete_Eval(ConditionCheckParams& params, void* param1, 
 // @f4 0x1404d3fd0
 namespace ns_Script_GetIsFlyingConditionFunction {
 
-struct ConditionSubject
+struct ConditionCheckParams
 {
-    Form* form;
+    Form* pActionRef;
 };
 
 struct Actor : Form
@@ -2102,12 +2102,12 @@ extern ConditionLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 const char* TESObjectREFR_GetBaseFullName(Actor* actor);
 void ConsoleLog_PrintLine(ConditionLog* log, const char* format, ...);
 
-bool Script_GetIsFlyingConditionFunction(const ConditionSubject* subject, const void* argument,
+bool Script_GetIsFlyingConditionFunction(const ConditionCheckParams* subject, const void* argument,
                    const void* reserved, void* result)
 {
     const float grounded = 0.0f;
     memcpy(result, &grounded, sizeof(grounded));
-    Form* form = subject->form;
+    Form* form = subject->pActionRef;
     if (form)
     {
         Actor* actor = form->formType == 0x41 ? static_cast<Actor*>(form) : 0;
@@ -2742,15 +2742,15 @@ struct LocalReference
     LocalProcess* process;  // 0x300
 };
 
-struct Arguments
+struct ConditionCheckParams
 {
-    LocalReference* reference; // 0x00
+    LocalReference* pActionRef; // 0x00
 };
 
 // Console function GetPathingCurrentSpeed: the length of the actor's pathing velocity.
-bool Script_GetPathingCurrentSpeedConditionFunction(Arguments* arguments, void* unk2, void* unk3, float* result)
+bool Script_GetPathingCurrentSpeedConditionFunction(ConditionCheckParams* arguments, void* unk2, void* unk3, float* result)
 {
-    LocalReference* reference = arguments->reference;
+    LocalReference* reference = arguments->pActionRef;
     if (reference)
     {
         LocalReference* actor = reference->formType == 0x41 ? reference : NULL;
@@ -4256,7 +4256,7 @@ extern const float real_3f7fbe77;
 extern const float real_3a83126f;
 
 // Source of the two byte values checked below.
-struct RangeSource
+struct TESWeather
 {
     uint8_t unk000[0xa72];
     uint8_t nearValue;  // 0xa72
@@ -4265,23 +4265,23 @@ struct RangeSource
     uint8_t flags;      // 0xa77
 };
 
-struct RangeChecker
+struct Sky
 {
     uint8_t unk000[0x48];
-    RangeSource* nearSource;  // 0x48
-    RangeSource* farSource;   // 0x50
+    TESWeather* pCurrentWeather;  // 0x48
+    TESWeather* pLastWeather;   // 0x50
     uint8_t unk058[0x308];
-    float distance;           // 0x360
+    float fCurrentWeatherPct;           // 0x360
 };
 
 // Returns whether the distance is beyond the near source's scaled value or within the far source's.
-bool Sky_IsSnowing(RangeChecker* checker)
+bool Sky_IsSnowing(Sky* checker)
 {
-    RangeSource* nearSource = checker->nearSource;
+    TESWeather* nearSource = checker->pCurrentWeather;
     return (nearSource && (nearSource->flags & 8) &&
-            nearSource->nearValue * real_3b808081 * real_3f7fbe77 < checker->distance) ||
-           (checker->farSource && (checker->farSource->flags & 8) &&
-            checker->farSource->farValue * real_3b808081 * real_3f7fbe77 + real_3a83126f > checker->distance);
+            nearSource->nearValue * real_3b808081 * real_3f7fbe77 < checker->fCurrentWeatherPct) ||
+           (checker->pLastWeather && (checker->pLastWeather->flags & 8) &&
+            checker->pLastWeather->farValue * real_3b808081 * real_3f7fbe77 + real_3a83126f > checker->fCurrentWeatherPct);
 }
 }   // namespace ns_Sky_IsSnowing
 

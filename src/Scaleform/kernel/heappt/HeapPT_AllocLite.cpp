@@ -986,41 +986,41 @@ namespace ns_Scaleform_RadixTreeMulti_Insert_HeapPT {
 // src: reasoned name unknown; kept as the placeholder (Scaleform::RadixTreeMulti<HeapPT::DualTNode, ...>::Insert).
 // Inserts a free-block node into the radix tree keyed by block size; equal sizes share a ring list.
 
-struct LocalDualTNode
+struct DualTNode
 {
-    LocalDualTNode* pPrev;
-    LocalDualTNode* pNext;
-    LocalDualTNode* Parent;
-    LocalDualTNode* Child[2];
+    DualTNode* pPrev;
+    DualTNode* pNext;
+    DualTNode* Parent;
+    DualTNode* Child[2];
     uint8_t unk28[0x48 - 0x28];
     size_t Size;
 };
 
 struct RadixTree
 {
-    void Scaleform_RadixTreeMulti_Insert(LocalDualTNode* node);
+    void Scaleform_RadixTreeMulti_Insert(DualTNode* node);
 
-    LocalDualTNode* Root;
+    DualTNode* Root;
 };
 
-void RadixTree::Scaleform_RadixTreeMulti_Insert(LocalDualTNode* node)
+void RadixTree::Scaleform_RadixTreeMulti_Insert(DualTNode* node)
 {
     node->pNext = node->pPrev = node;
     node->Parent = node->Child[0] = node->Child[1] = 0;
-    LocalDualTNode* parent = Root;
+    DualTNode* parent = Root;
     if (parent == 0)
     {
         Root = node;
-        node->Parent = (LocalDualTNode*)&Root;
+        node->Parent = (DualTNode*)&Root;
         return;
     }
     size_t size = node->Size;
     size_t key = size;
     while (parent->Size != size)
     {
-        LocalDualTNode** link = &parent->Child[key >> 63];
+        DualTNode** link = &parent->Child[key >> 63];
         key <<= 1;
-        LocalDualTNode* child = *link;
+        DualTNode* child = *link;
         if (child == 0)
         {
             *link = node;
@@ -1855,7 +1855,7 @@ namespace ns_Scaleform_HeapPT_AllocLite_pullNode {
 void Scaleform_RadixTreeMulti_Remove_HeapPT(void* self);
 void Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor(void* self, void* arg);
 
-struct Source
+struct DualTNode
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1869,7 +1869,7 @@ struct Source
     uint64_t unk48;
 };
 
-struct Target
+struct AllocLite
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1879,7 +1879,7 @@ struct Target
     uint64_t unk28;
 };
 
-void Scaleform_HeapPT_AllocLite_pullNode(Target* self, Source* source)
+void Scaleform_HeapPT_AllocLite_pullNode(AllocLite* self, DualTNode* source)
 {
     uint64_t delta = source->unk48;
     self->unk28 -= delta;

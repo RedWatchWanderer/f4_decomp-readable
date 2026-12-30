@@ -5,7 +5,7 @@
 #include "havok_base.h"
 
 // @f4 0x141f90cc0
-struct Object
+struct hknpCircularSurfaceVelocity
 {
     uint8_t pad0[0x20];
     __m128 m20;
@@ -27,7 +27,7 @@ struct Object4
     __m128 m0;
 };
 
-void* hknpCircularSurfaceVelocity_calcSurfaceVelocity(Object* apArg1, Object2* __restrict apArg2, void* __restrict apArg3, void* apArg4, Object4* __restrict apArg5, Object3* __restrict apArg6)
+void* hknpCircularSurfaceVelocity_calcSurfaceVelocity(hknpCircularSurfaceVelocity* apArg1, Object2* __restrict apArg2, void* __restrict apArg3, void* apArg4, Object4* __restrict apArg5, Object3* __restrict apArg6)
 {
     __m128 xmm2;
     __m128 xmm1;

@@ -85,15 +85,15 @@ BSWaterShaderProperty* BSWaterShaderProperty::CreateClone(void* cloneContext)
 
 // @f4 0x142831770
 namespace ns_BSWaterShaderProperty_CopyMembers {
-struct Object {
+struct BSWaterShaderProperty {
     char pad00[0x70];
     uint32_t a;  // 70
     uint32_t b;  // 74
 };
-void BSShaderProperty_CopyMembers(Object* object, Object* other);
+void BSShaderProperty_CopyMembers(BSWaterShaderProperty* object, BSWaterShaderProperty* other);
 
 // Copies through BSShaderProperty_CopyMembers, then the two values at +0x70.
-void BSWaterShaderProperty_CopyMembers(Object* object, Object* other)
+void BSWaterShaderProperty_CopyMembers(BSWaterShaderProperty* object, BSWaterShaderProperty* other)
 {
     BSShaderProperty_CopyMembers(object, other);
     other->a = object->a;
@@ -112,19 +112,19 @@ extern "C" void BSShaderProperty_LoadBinary_BSShaderMaterial(void* self, void* a
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BSWaterShaderProperty {
     uint8_t unk00[0x58];
     void* unk58;
     uint8_t unk60[0x10];
     uint8_t unk70[0x10];
 };
 
-struct Src {
+struct NiStream {
     uint8_t unk00[0x398];
-    void* unk398;
+    void* m_pkIstr;
 };
 
-extern "C" void BSWaterShaderProperty_LoadBinary(Cls* self, Src* src)
+extern "C" void BSWaterShaderProperty_LoadBinary(BSWaterShaderProperty* self, NiStream* src)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -140,7 +140,7 @@ extern "C" void BSWaterShaderProperty_LoadBinary(Cls* self, Src* src)
     BSShaderProperty_SetMaterial(self, 0, 0);
     self->unk58 = obj;
     BSShaderProperty_LoadBinary_BSShaderMaterial(self, src, obj);
-    void* rbx = src->unk398;
+    void* rbx = src->m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(rbx);
     uint64_t r = reinterpret_cast<uint64_t(*)(void*, void*, uint32_t)>(vtbl[5])(rbx, &self->unk70, 4);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += r;
@@ -300,11 +300,11 @@ void BSWaterShaderProperty_PostLinkObject(void)
 
 // @f4 0x142831a80
 namespace ns_BSWaterShaderProperty_dtor {
-struct Handle {
+struct RenderPassArray {
     uint64_t unk00;
 };
 
-void BSShaderProperty_RenderPassArray_Clear(Handle* handle) throw();
+void BSShaderProperty_RenderPassArray_Clear(RenderPassArray* handle) throw();
 void BSTArrayBase_dtor(uint32_t* size) throw();
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
 
@@ -345,8 +345,8 @@ public:
 class BSWaterShaderProperty : public BSShaderProperty_dtor_ {
 public:
     virtual ~BSWaterShaderProperty() throw();
-    Handle first;
-    Handle second;
+    RenderPassArray first;
+    RenderPassArray second;
     uint64_t unk98;
     uint64_t unkA0;
     WaterArray array;
@@ -392,12 +392,12 @@ struct BSShaderPropertyLightData
     uint32_t frame;       // 08
 };
 
-struct ShaderLightOwner
+struct BSFadeNode
 {
     uint8_t pad000[0x140];
-    BSShaderPropertyLightData lightData;  // 140
+    BSShaderPropertyLightData kLightData;  // 140
 
-    BSShaderPropertyLightData* GetLightData() { return this ? &lightData : 0; }
+    BSShaderPropertyLightData* GetLightData() { return this ? &kLightData : 0; }
 };
 
 struct WaterParams
@@ -406,13 +406,13 @@ struct WaterParams
     uint8_t reflections;  // 162
 };
 
-struct BSShaderAccumulatorW
+struct BSShaderAccumulator
 {
     uint8_t pad000[0x558];
-    void* lightContext;  // 558
+    void* pActiveShadowSceneNode;  // 558
 };
 
-struct BSRenderPassList
+struct RenderPassArray
 {
     BSRenderPass* head;
 };
@@ -422,16 +422,16 @@ struct BSWaterShaderProperty
     uint8_t pad00[0x2c];
     uint32_t lastKey;            // 2c
     uint8_t pad30[0x08];
-    BSRenderPassList passes;     // 38
+    RenderPassArray passes;     // 38
     uint8_t pad40[0x08];
-    ShaderLightOwner* lightOwner;  // 48
+    BSFadeNode* lightOwner;  // 48
     uint8_t pad50[0x08];
     WaterParams* params;         // 58
     uint32_t lightFrame;         // 60
     uint8_t pad64[0x0c];
     uint32_t flags;              // 70
 
-    BSRenderPassList* GetRenderPasses(void* geometry, int renderMode, BSShaderAccumulatorW* accumulator);
+    RenderPassArray* GetRenderPasses(void* geometry, int renderMode, BSShaderAccumulator* accumulator);
 };
 
 extern uint8_t BSWaterShaderProperty_bEnabled;
@@ -442,16 +442,16 @@ extern uint8_t BSShaderManager_St_ScreenSpaceReflectionsEnabled;
 extern void* BSShaderManager_St_spClipVolumeGeom_m_pObject;
 extern void* BSWaterShader_pInstance;
 
-BSRenderPassList* BSWaterShaderProperty_GetSimpleRenderPassArray(BSWaterShaderProperty* self, void* geometry, int renderMode, BSShaderAccumulatorW* accumulator);
+RenderPassArray* BSWaterShaderProperty_GetSimpleRenderPassArray(BSWaterShaderProperty* self, void* geometry, int renderMode, BSShaderAccumulator* accumulator);
 uint64_t BSGeometry_GetVertexDesc(void* geometry);
 void BSShaderProperty_ClearRenderPasses(BSWaterShaderProperty* self);
-BSRenderPass* BSShaderProperty_RenderPassArray_Add(BSRenderPassList* list, void* shader, BSWaterShaderProperty* property, void* geometry,
+BSRenderPass* BSShaderProperty_RenderPassArray_Add(RenderPassArray* list, void* shader, BSWaterShaderProperty* property, void* geometry,
     uint32_t technique, uint8_t a5, void* a6, void* a7, void* a8, void* a9);
 uint32_t BSShaderPropertyLightData_GetNumberofShadowLights(BSShaderPropertyLightData* data, BSWaterShaderProperty* property);
 uint32_t BSShaderPropertyLightData_GetNumberofActiveLights(BSShaderPropertyLightData* data);
 uint32_t BSShaderPropertyLightData_CreateActiveLightList(BSShaderPropertyLightData* data, BSLight** lights, uint32_t maxLights, void* context, uint8_t a4);
 
-BSRenderPassList* BSWaterShaderProperty::GetRenderPasses(void* geometry, int renderMode, BSShaderAccumulatorW* accumulator)
+RenderPassArray* BSWaterShaderProperty::GetRenderPasses(void* geometry, int renderMode, BSShaderAccumulator* accumulator)
 {
     if (!BSWaterShaderProperty_bEnabled)
         return 0;
@@ -564,7 +564,7 @@ BSRenderPassList* BSWaterShaderProperty::GetRenderPasses(void* geometry, int ren
     if (BSShaderPropertyLightData_GetNumberofShadowLights(lightOwner->GetLightData(), this) + BSShaderPropertyLightData_GetNumberofActiveLights(lights) != 0 && !b20)
     {
         BSLight* lightList[7];
-        uint32_t count = BSShaderPropertyLightData_CreateActiveLightList(lightOwner->GetLightData(), lightList, 7, accumulator->lightContext, 0);
+        uint32_t count = BSShaderPropertyLightData_CreateActiveLightList(lightOwner->GetLightData(), lightList, 7, accumulator->pActiveShadowSceneNode, 0);
         uint32_t t = 0;
         if (either)
             t = 1;
@@ -658,40 +658,40 @@ namespace ns_BSWaterShaderProperty_GetRenderPasses_LocalMap {
 extern char BSWaterShaderProperty_bEnabled;
 extern void* BSWaterShader_pInstance;
 
-struct Material
+struct BSRenderPass
 {
     char pad00[0x48];
-    uint32_t key;               // 0x48
+    uint32_t uiPassEnum;               // 0x48
 };
 
-struct Geometry
+struct BSGeometry
 {
     char pad00[0x150];
-    uint64_t flags;             // 0x150
+    uint64_t uiVertexDesc;             // 0x150
 };
 
-struct Property
+struct BSWaterShaderProperty
 {
     char pad00[0x88];
-    Material* material;   // 0x88
+    BSRenderPass* kSimpleRenderPassArray;   // 0x88
 };
 
-void BSShaderProperty_RenderPassArray_Clear(Material** slot, Geometry* geometry);
-void BSShaderProperty_RenderPassArray_Add(Material** slot, void* a, void* owner, Geometry* geometry, uint32_t key, bool b, void* c, void* d, void* e, void* f);
+void BSShaderProperty_RenderPassArray_Clear(BSRenderPass** slot, BSGeometry* geometry);
+void BSShaderProperty_RenderPassArray_Add(BSRenderPass** slot, void* a, void* owner, BSGeometry* geometry, uint32_t key, bool b, void* c, void* d, void* e, void* f);
 
-Material** BSWaterShaderProperty_GetRenderPasses_LocalMap(Property* self, Geometry* geometry)
+BSRenderPass** BSWaterShaderProperty_GetRenderPasses_LocalMap(BSWaterShaderProperty* self, BSGeometry* geometry)
 {
     if (!BSWaterShaderProperty_bEnabled)
         return 0;
     uint32_t key = 0;
-    if ((uint8_t)(geometry->flags >> 22) & 0x3c)
+    if ((uint8_t)(geometry->uiVertexDesc >> 22) & 0x3c)
         key = 1;
     key |= 0x10002;
-    if (self->material && self->material->key != key)
-        BSShaderProperty_RenderPassArray_Clear(&self->material, geometry);
-    if (!self->material)
-        BSShaderProperty_RenderPassArray_Add(&self->material, BSWaterShader_pInstance, self, geometry, key, false, 0, 0, 0, 0);
-    return &self->material;
+    if (self->kSimpleRenderPassArray && self->kSimpleRenderPassArray->uiPassEnum != key)
+        BSShaderProperty_RenderPassArray_Clear(&self->kSimpleRenderPassArray, geometry);
+    if (!self->kSimpleRenderPassArray)
+        BSShaderProperty_RenderPassArray_Add(&self->kSimpleRenderPassArray, BSWaterShader_pInstance, self, geometry, key, false, 0, 0, 0, 0);
+    return &self->kSimpleRenderPassArray;
 }
 }   // namespace ns_BSWaterShaderProperty_GetRenderPasses_LocalMap
 
@@ -706,7 +706,7 @@ struct TextureHeader {
     unsigned int uiBits1;
 };
 
-struct BSGraphicsTexture {
+struct Texture {
     void* pSRView;
     void* pTexture2D;
     void* pUAView;
@@ -727,7 +727,7 @@ public:
     NiTexture* m_pkPrev;
     NiTexture* m_pkNext;
     void* spStream;
-    BSGraphicsTexture* pRendererTexture;
+    Texture* pRendererTexture;
 };
 
 
@@ -832,7 +832,7 @@ struct Ptr {
     T* get() const { return object; }
 };
 
-class TextureVisitor {
+class ForEachVisitor {
 public:
     virtual void UnusedSlot0();
     virtual int Visit(TextureResource* texture);
@@ -849,7 +849,7 @@ struct BSWaterShaderProperty {
     WaterTextureSet* textureSet;
     WaterTextureSet* GetTextureSet() const { return textureSet; }
 };
-int BSWaterShaderProperty_ForEachTexture(BSWaterShaderProperty* property, TextureVisitor* visitor)
+int BSWaterShaderProperty_ForEachTexture(BSWaterShaderProperty* property, ForEachVisitor* visitor)
 {
     int result = 1;
     if (property->textureSet)
@@ -877,47 +877,47 @@ struct BSRenderPass
     uint32_t technique;  // 48
 };
 
-struct BSRenderPassList
+struct RenderPassArray
 {
-    BSRenderPass* head;
+    BSRenderPass* pPassList;
 };
 
-struct WaterGeometry
+struct BSGeometry
 {
     uint8_t pad000[0x150];
-    uint64_t shaderFlags;  // 150
+    uint64_t uiVertexDesc;  // 150
 };
 
-struct BSWaterShaderPropertySimple
+struct BSWaterShaderProperty
 {
     uint8_t pad00[0x70];
-    uint32_t flags;               // 70
+    uint32_t uiWaterFlags;               // 70
     uint8_t pad74[0x14];
-    BSRenderPassList passes;      // 88
+    RenderPassArray kSimpleRenderPassArray;      // 88
 };
 
 extern void* BSWaterShader_pInstance;
 
-void BSShaderProperty_RenderPassArray_Clear(BSRenderPassList* list);
-BSRenderPass* BSShaderProperty_RenderPassArray_Add(BSRenderPassList* list, void* shader, BSWaterShaderPropertySimple* property, WaterGeometry* geometry,
+void BSShaderProperty_RenderPassArray_Clear(RenderPassArray* list);
+BSRenderPass* BSShaderProperty_RenderPassArray_Add(RenderPassArray* list, void* shader, BSWaterShaderProperty* property, BSGeometry* geometry,
     uint32_t technique, uint8_t a5, void* a6, void* a7, void* a8, void* a9);
 
-BSRenderPassList* BSWaterShaderProperty_GetSimpleRenderPassArray(BSWaterShaderPropertySimple* self, WaterGeometry* geometry, int renderMode, void* accumulator)
+RenderPassArray* BSWaterShaderProperty_GetSimpleRenderPassArray(BSWaterShaderProperty* self, BSGeometry* geometry, int renderMode, void* accumulator)
 {
     uint32_t technique = 0;
-    if ((uint8_t)(geometry->shaderFlags >> 22) & 0x3c)
+    if ((uint8_t)(geometry->uiVertexDesc >> 22) & 0x3c)
         technique = 1;
     technique |= 0x10002;
-    uint32_t f = self->flags;
+    uint32_t f = self->uiWaterFlags;
     if ((f & 0x40) > 0)
         technique |= 4;
     if ((f & 0x2000) > 0)
         technique |= 0x100;
-    BSRenderPassList* list = &self->passes;
-    BSRenderPass* head = list->head;
+    RenderPassArray* list = &self->kSimpleRenderPassArray;
+    BSRenderPass* head = list->pPassList;
     if (head && head->technique != technique)
         BSShaderProperty_RenderPassArray_Clear(list);
-    if (!list->head)
+    if (!list->pPassList)
         BSShaderProperty_RenderPassArray_Add(list, BSWaterShader_pInstance, self, geometry, technique, 0, 0, 0, 0, 0);
     return list;
 }
@@ -957,9 +957,9 @@ void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t self)
 
 // @f4 0x1428324c0
 namespace ns_BSWaterShaderProperty_DoClearRenderPasses {
-struct Object;
+struct BSWaterShaderProperty;
 
-struct Member88_Object
+struct RenderPassArray
 {
 	char data[0x8];
 };
@@ -969,19 +969,19 @@ struct Member90_Object
 	char data[0x8];
 };
 
-struct Object
+struct BSWaterShaderProperty
 {
 	char pad00[0x88];
-	Member88_Object k88;
-	Member90_Object k90;
+	RenderPassArray kSimpleRenderPassArray;
+	Member90_Object kRainOcclusionMapRenderPassList;
 };
 
 void BSShaderProperty_RenderPassArray_Clear(void*);
 
-void BSWaterShaderProperty_DoClearRenderPasses(Object* apThis)
+void BSWaterShaderProperty_DoClearRenderPasses(BSWaterShaderProperty* apThis)
 {
-	BSShaderProperty_RenderPassArray_Clear(&apThis->k88);
-	BSShaderProperty_RenderPassArray_Clear(&apThis->k90);
+	BSShaderProperty_RenderPassArray_Clear(&apThis->kSimpleRenderPassArray);
+	BSShaderProperty_RenderPassArray_Clear(&apThis->kRainOcclusionMapRenderPassList);
 }
 }   // namespace ns_BSWaterShaderProperty_DoClearRenderPasses
 
@@ -1063,7 +1063,7 @@ unsigned int BSWaterShaderUniqueFeatures_GetUniqueFeatureMask(unsigned int value
 
 // @f4 0x1428325a0
 namespace ns_BSWaterShaderMaterial_QNormalTexture01 {
-struct UnkObject {
+struct BSWaterShaderMaterial {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1071,12 +1071,12 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+    uint64_t spStaticReflectionMap;
+    void* spNormalMap01;
 };
 
-void* BSWaterShaderMaterial_QNormalTexture01(UnkObject* self) {
-    return self->unk40;
+void* BSWaterShaderMaterial_QNormalTexture01(BSWaterShaderMaterial* self) {
+    return self->spNormalMap01;
 }
 }   // namespace ns_BSWaterShaderMaterial_QNormalTexture01
 
@@ -1108,23 +1108,23 @@ bool Owner::BSWaterShaderProperty_QSSREnabled() const
 
 // @f4 0x1428325d0
 namespace ns_BSWaterShaderProperty_QWaterShaderMaterial {
-struct UnkObject {
+struct BSWaterShaderProperty {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList;
+    uint64_t kDebugRenderPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    void* pMaterial;
 };
 
-void* BSWaterShaderProperty_QWaterShaderMaterial(UnkObject* self) {
-    return self->unk58;
+void* BSWaterShaderProperty_QWaterShaderMaterial(BSWaterShaderProperty* self) {
+    return self->pMaterial;
 }
 }   // namespace ns_BSWaterShaderProperty_QWaterShaderMaterial
 

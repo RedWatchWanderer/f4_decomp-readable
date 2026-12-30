@@ -526,9 +526,9 @@ public:
 };
 
 // Script object: its type information at +8.
-struct ScriptObject {
+struct Object {
     void* unk00;
-    ObjectTypeInfo* type;  // +0x08
+    ObjectTypeInfo* pType;  // +0x08
 };
 
 // Cached error message posted to the virtual machine.
@@ -610,7 +610,7 @@ private:
 
 extern EventRegistrationLog* BSTSingletonSDMBase_pinstanceS_GameVM;
 
-void* BSScript_Object_GetHandle(ScriptObject* object);
+void* BSScript_Object_GetHandle(Object* object);
 void BSScript_ICachedErrorMessage_ctor(CachedStringMessage* message);
 void BSScript_ICachedErrorMessage_dtor(CachedStringMessage* message);
 void BSFixedString_ctor(void** text);
@@ -637,15 +637,15 @@ struct TypeInfoPtr {
 };
 
 namespace PapyrusDebug {
-void DumpEventRegistrations(VirtualMachine* vm, uint32_t stackID, StaticFunctionTag* base, ScriptObject* script);
+void DumpEventRegistrations(VirtualMachine* vm, uint32_t stackID, StaticFunctionTag* base, Object* script);
 }
 
 // Debug.DumpEventRegistrations: logs the event registrations of a script.
 void PapyrusDebug::DumpEventRegistrations(VirtualMachine* vm, uint32_t stackID, StaticFunctionTag* base,
-                                          ScriptObject* script)  // src: STRING "DumpEventRegistrations"
+                                          Object* script)  // src: STRING "DumpEventRegistrations"
 {
     if (script) {
-        TypeInfoPtr type(script->type);
+        TypeInfoPtr type(script->pType);
         EventRegistrationLog* log = BSTSingletonSDMBase_pinstanceS_GameVM;
         log->GameVM_DumpEventRegistrationsToLog(BSScript_Object_GetHandle(script), &type.object->name);
     } else {
@@ -1097,20 +1097,20 @@ public:
 	virtual void PostError(const BSScript::ICachedErrorMessage& a_message, uint32_t a_stackID, uint32_t a_severity);  // 1E0
 };
 
-struct GameObject
+struct Profiler
 {
 	void GameScript_Profiler_UnregisterScriptForProfile(void* a_argument);
 };
 
 struct ObjectManager;
 extern ObjectManager* BSTSingletonSDMBase_pinstanceS_GameVM;
-GameObject* GameVM_GetProfiler(ObjectManager* a_manager);
+Profiler* GameVM_GetProfiler(ObjectManager* a_manager);
 
 extern const char str_Script_profiling_is_disabled_profiling_r[];  // error text
 
 void GameScript_st_Debug_StopScriptProfiling(VirtualMachine* a_vm, uint32_t a_stackID, void* a_unused, void* a_argument)
 {
-	GameObject* object = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+	Profiler* object = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
 	if (object) {
 		object->GameScript_Profiler_UnregisterScriptForProfile(a_argument);
 	} else {
@@ -1593,7 +1593,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -1659,7 +1659,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_52(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_52(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -1700,7 +1700,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -1766,7 +1766,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_59_uint(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_59_uint(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -1807,7 +1807,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -1873,7 +1873,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_128(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_128(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -1914,7 +1914,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -1980,7 +1980,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_32cb6b89(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_32cb6b89(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);
@@ -2021,7 +2021,7 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2087,7 +2087,7 @@ public:
 };
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_68a6c319(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_68a6c319(IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->Report(&message, severity, flags);

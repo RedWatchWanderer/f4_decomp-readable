@@ -11,8 +11,8 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Array{char fields[0x12];unsigned short count;void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(unsigned short);};
-struct Object_NiSwitchNode_ctor{char fields[0x140];unsigned short flags;unsigned value;char rest[8];Array children;char tail[0xc];Object_NiSwitchNode_ctor();static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,16,true);}void NiNode_CopyMembers(Object_NiSwitchNode_ctor*,void*);Object_NiSwitchNode_ctor* NiSwitchNode_CreateClone(void*);};
-Object_NiSwitchNode_ctor* Object_NiSwitchNode_ctor::NiSwitchNode_CreateClone(void* clone){Context context(0x3b);Object_NiSwitchNode_ctor* result=new Object_NiSwitchNode_ctor;result->children.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(children.count);NiNode_CopyMembers(result,clone);result->flags=flags;result->value=value;return result;}
+struct NiSwitchNode{char fields[0x140];unsigned short flags;unsigned value;char rest[8];Array children;char tail[0xc];NiSwitchNode();static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,16,true);}void NiNode_CopyMembers(NiSwitchNode*,void*);NiSwitchNode* NiSwitchNode_CreateClone(void*);};
+NiSwitchNode* NiSwitchNode::NiSwitchNode_CreateClone(void* clone){Context context(0x3b);NiSwitchNode* result=new NiSwitchNode;result->children.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(children.count);NiNode_CopyMembers(result,clone);result->flags=flags;result->value=value;return result;}
 }   // namespace ns_NiSwitchNode_CreateClone
 
 // @f4 0x141ba74e0

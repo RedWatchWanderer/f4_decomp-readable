@@ -183,27 +183,27 @@ extern "C" bool SubGraphDataUtils_GetAllKeywordsMatch(void* self, void* key);
 extern "C" void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ForEach_lambda_ebd8bfbe(void* self, void* out);
 extern "C" void BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(void* self, void* a, void* b);
 
-struct Cls {
+struct CollectCalculationIdentifiers {
     uint8_t unk00[8];
     void* unk08;
     void* unk10;
 };
 
-struct Cls_arg {
+struct SubGraphData {
     uint8_t unk00[8];
     uint8_t unk08[0x48];
-    uint32_t unk50;
+    uint32_t eRole;
 };
 
-extern "C" uint32_t WeaponUtils_CollectCalculationIdentifiers_ForEachOperator(Cls* self, Cls_arg* arg)
+extern "C" uint32_t WeaponUtils_CollectCalculationIdentifiers_ForEachOperator(CollectCalculationIdentifiers* self, SubGraphData* arg)
 {
-    if (arg->unk50 <= 1) {
+    if (arg->eRole <= 1) {
         if (SubGraphDataUtils_GetAllKeywordsMatch(self->unk10, &arg->unk08)) {
             BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(self->unk08, arg, arg);
             return 1;
         }
     }
-    if (arg->unk50 == 1) {
+    if (arg->eRole == 1) {
         uint8_t flag = 0;
         void* ptr = &flag;
         BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ForEach_lambda_ebd8bfbe(&arg->unk08, &ptr);
@@ -252,8 +252,8 @@ bool BSTScatterTableBase_GetAtImpl_MELEE_ATTACK_SPEED(const void* table, const u
 
 // @f4 0x140359720
 namespace ns_TESObjectWEAP_GetBaseInstanceData {
-struct Obj { char m_pad[1]; };
-Obj* TESObjectWEAP_GetBaseInstanceData(Obj* self) { return (Obj*)(self + 0x198); }
+struct TESObjectWEAP { char m_pad[1]; };
+TESObjectWEAP* TESObjectWEAP_GetBaseInstanceData(TESObjectWEAP* self) { return (TESObjectWEAP*)(self + 0x198); }
 }   // namespace ns_TESObjectWEAP_GetBaseInstanceData
 
 // @f4 0x140359730
@@ -319,13 +319,13 @@ float Weapon::TESObjectWEAP_GetBoltChargeTime(const LocalInstanceData* apData) c
 
 // @f4 0x1403597b0
 namespace ns_BGSAimModel_GetData {
-struct Obj {
+struct BGSAimModel {
     char m_pad_0[0x20];
     char m_arr[1];
 };
 
 extern "C" void BGSAimModel_Data_operator_assign(unsigned __int64, void*);
-void BGSAimModel_GetData(Obj* self, unsigned __int64 a) { BGSAimModel_Data_operator_assign(a, self->m_arr); }
+void BGSAimModel_GetData(BGSAimModel* self, unsigned __int64 a) { BGSAimModel_Data_operator_assign(a, self->m_arr); }
 }   // namespace ns_BGSAimModel_GetData
 
 // @f4 0x1403597c0
@@ -401,21 +401,21 @@ struct Member {
 };
 
 // The part's value at +0x14.  src: reasoned name
-struct Part {
+struct RangedData {
     char unknown000[0x14];
     float value;
 };
 
 // An object with an optional part at +0x230.  src: reasoned name
-struct Owner {
+struct TESObjectWEAP {
     char unknown000[0x230];
-    Part* part;
+    RangedData* part;
 
     float TESObjectWEAP_GetFiringRumbleDuration() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::TESObjectWEAP_GetFiringRumbleDuration() const
+float TESObjectWEAP::TESObjectWEAP_GetFiringRumbleDuration() const
 {
     return part ? part->value : 0.33000001311302185f;
 }
@@ -429,21 +429,21 @@ struct Member {
 };
 
 // The part's value at +0xc.  src: reasoned name
-struct Part {
+struct RangedData {
     char unknown000[0xc];
     float value;
 };
 
 // An object with an optional part at +0x230.  src: reasoned name
-struct Owner {
+struct TESObjectWEAP {
     char unknown000[0x230];
-    Part* part;
+    RangedData* part;
 
     float TESObjectWEAP_GetFiringRumbleLeftMotorStrength() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::TESObjectWEAP_GetFiringRumbleLeftMotorStrength() const
+float TESObjectWEAP::TESObjectWEAP_GetFiringRumbleLeftMotorStrength() const
 {
     return part ? part->value : 0.5f;
 }
@@ -451,12 +451,12 @@ float Owner::TESObjectWEAP_GetFiringRumbleLeftMotorStrength() const
 
 // @f4 0x140359840
 namespace ns_TESObjectWEAP_GetFiringRumblePeriod {
-struct Obj {
+struct TESObjectWEAP {
     char m_pad_0x0[0x230];
-    char* m_value;
+    char* WeaponData_pRangedData;
 };
 
-int TESObjectWEAP_GetFiringRumblePeriod(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x24) : 0; }
+int TESObjectWEAP_GetFiringRumblePeriod(TESObjectWEAP* self) { return self->WeaponData_pRangedData ? *(int*)(self->WeaponData_pRangedData + 0x24) : 0; }
 }   // namespace ns_TESObjectWEAP_GetFiringRumblePeriod
 
 // @f4 0x140359860
@@ -467,21 +467,21 @@ struct Member {
 };
 
 // The part's value at +0x10.  src: reasoned name
-struct Part {
+struct RangedData {
     char unknown000[0x10];
     float value;
 };
 
 // An object with an optional part at +0x230.  src: reasoned name
-struct Owner {
+struct TESObjectWEAP {
     char unknown000[0x230];
-    Part* part;
+    RangedData* part;
 
     float TESObjectWEAP_GetFiringRumbleRightMotorStrength() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::TESObjectWEAP_GetFiringRumbleRightMotorStrength() const
+float TESObjectWEAP::TESObjectWEAP_GetFiringRumbleRightMotorStrength() const
 {
     return part ? part->value : 1.0f;
 }
@@ -699,7 +699,7 @@ void *GetNestedInstanceOrBasePointer(const void *owner, const void *instance) {
 // @f4 0x1403599b0
 namespace ns_TESObjectWEAP_GetPlayable {
 struct Object;
-struct Object2;
+struct TESObjectWEAP;
 
 struct Object
 {
@@ -707,13 +707,13 @@ struct Object
     uint32_t m110;
 };
 
-struct Object2
+struct TESObjectWEAP
 {
     uint8_t pad0[0x2a8];
-    uint32_t m2a8;
+    uint32_t WeaponData_uiFlags;
 };
 
-bool TESObjectWEAP_GetPlayable(Object2* apArg1, Object* apArg2)
+bool TESObjectWEAP_GetPlayable(TESObjectWEAP* apArg1, Object* apArg2)
 {
     uint8_t playable;
     if (apArg2 != 0)
@@ -722,7 +722,7 @@ bool TESObjectWEAP_GetPlayable(Object2* apArg1, Object* apArg2)
     }
     else
     {
-        playable = (uint8_t)((apArg1->m2a8 >> 0x14) & 1);
+        playable = (uint8_t)((apArg1->WeaponData_uiFlags >> 0x14) & 1);
     }
     return playable == 0;
 }
@@ -988,27 +988,27 @@ bool Bridge<TESObjectARMO::InstanceData>::GetPropertyValue(
 
 // @f4 0x140359b80
 namespace ns_TESObjectWEAP_GetReloadSeconds {
-struct Arg1;
-struct Type1_98;
-struct Object;
+struct InstanceData;
+struct RangedData;
+struct TESObjectWEAP;
 struct Type3_230;
 
-struct Arg1
+struct InstanceData
 {
 	char pad00[0x98];
-	Type1_98* p98;
+	RangedData* pRangedData;
 };
 
-struct Type1_98
+struct RangedData
 {
 	char pad00[0x18];
-	float f18;
+	float fReloadSeconds;
 };
 
-struct Object
+struct TESObjectWEAP
 {
 	char pad00[0x230];
-	Type3_230* p230;
+	Type3_230* WeaponData_pRangedData;
 };
 
 struct Type3_230
@@ -1017,17 +1017,17 @@ struct Type3_230
 	float f18;
 };
 
-float TESObjectWEAP_GetReloadSeconds(Object* apThis, Arg1* apArg1)
+float TESObjectWEAP_GetReloadSeconds(TESObjectWEAP* apThis, InstanceData* apArg1)
 {
 	if (apArg1)
 	{
-	Type1_98* p982 = apArg1->p98;
+	RangedData* p982 = apArg1->pRangedData;
 	if (p982)
 	{
-	return p982->f18;
+	return p982->fReloadSeconds;
 	}
 	}
-	Type3_230* p2302 = apThis->p230;
+	Type3_230* p2302 = apThis->WeaponData_pRangedData;
 	if (p2302)
 	{
 	return p2302->f18;
@@ -1038,22 +1038,22 @@ float TESObjectWEAP_GetReloadSeconds(Object* apThis, Arg1* apArg1)
 
 // @f4 0x140359bb0
 namespace ns_TESObjectWEAP_GetReloadSpeed {
-struct Obj {
+struct TESObjectWEAP {
     uint8_t unk00[0x25c];
-    float value25c;
+    float WeaponData_fReloadSpeed;
 };
 
-struct Sub {
+struct InstanceData {
     uint8_t unk00[0xc4];
-    float valuec4;
+    float fReloadSpeed;
 };
 
-extern "C" float TESObjectWEAP_GetReloadSpeed(Obj* self, Sub* sub)
+extern "C" float TESObjectWEAP_GetReloadSpeed(TESObjectWEAP* self, InstanceData* sub)
 {
     if (sub != nullptr) {
-        return sub->valuec4;
+        return sub->fReloadSpeed;
     }
-    return self->value25c;
+    return self->WeaponData_fReloadSpeed;
 }
 }   // namespace ns_TESObjectWEAP_GetReloadSpeed
 

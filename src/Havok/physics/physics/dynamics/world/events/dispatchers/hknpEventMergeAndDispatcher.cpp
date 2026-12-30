@@ -155,11 +155,11 @@ struct hknpEvent {
 
 struct hkCommand : public hknpEvent {};
 
-struct hknpPendingEvent : public hkCommand {
-    unsigned char m_reserved10;
-    unsigned char m_state;
+struct TriggerEventWithCount : public hkCommand {
+    unsigned char m_event_m_source;
+    unsigned char m_event_m_status;
     unsigned char m_reserved12[10];
-    int m_counter;
+    int m_count;
 };
 
 class hknpWorld;
@@ -203,16 +203,16 @@ struct hknpEventMergeAndDispatcher {
     unsigned int m_entriesCap;
     unsigned short* m_bodyHeads;
     unsigned int m_bodyHeadsSize;
-    hknpPendingEvent* m_pendingEventsData;
+    TriggerEventWithCount* m_pendingEventsData;
     int m_pendingEventsSize;
     int m_pendingEventsCap;
 };
 
 void hknpEventMergeAndDispatcher::flushRemainingEvents() {
     for (int i = 0; i < m_pendingEventsSize; ++i) {
-        hknpPendingEvent& cmd = m_pendingEventsData[i];
-        int c = cmd.m_counter;
-        cmd.m_state = (c < 0) ? 1 : ((c == 0) ? 2 : 0);
+        TriggerEventWithCount& cmd = m_pendingEventsData[i];
+        int c = cmd.m_count;
+        cmd.m_event_m_status = (c < 0) ? 1 : ((c == 0) ? 2 : 0);
 
         hknpEventHandlerInput input;
         input.m_world = m_world;
@@ -317,37 +317,37 @@ public:
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-struct ValueBufferOwner {
+struct hknpEventMergeAndDispatcher {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_world;
+    uint64_t m_solverData;
+    uint64_t m_commandWriter;
+    uint64_t m_simulationThreadContext;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_entryPool_m_data;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_bodyToEntryMap_m_data;
     uint64_t unk50;
-    void* data;
-    uint32_t unk60;
-    int32_t count;
+    void* m_triggerEvents_m_data;
+    uint32_t m_triggerEvents_m_size;
+    int32_t m_triggerEvents_m_capacityAndFlags;
 };
 
-void hknpEventDispatcher_dtor(ValueBufferOwner* buffer);
+void hknpEventDispatcher_dtor(hknpEventMergeAndDispatcher* buffer);
 
-void hknpEventMergeAndDispatcher_dtor(ValueBufferOwner* buffer)
+void hknpEventMergeAndDispatcher_dtor(hknpEventMergeAndDispatcher* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk60 = 0;
+    int32_t count = buffer->m_triggerEvents_m_capacityAndFlags;
+    buffer->m_triggerEvents_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 32;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->Deallocate(buffer->m_triggerEvents_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_triggerEvents_m_data = 0;
+    buffer->m_triggerEvents_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     hknpEventDispatcher_dtor(buffer);
 }
 }   // namespace ns_hknpEventMergeAndDispatcher_dtor
@@ -406,7 +406,7 @@ template struct hkArrayBase<Elem>;
 namespace ns_hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack {
 struct IntArray;
 
-struct Object
+struct TriggerEventWithCount
 {
     uint32_t unk00;
     uint32_t unk04;
@@ -415,23 +415,23 @@ struct Object
     uint32_t unk10;
     uint32_t unk14;
     uint32_t unk18;
-    uint32_t unk1c;
+    uint32_t m_count;
 };
 
 struct EntryArray
 {
-    Object* data;
+    TriggerEventWithCount* data;
     int32_t size;
     uint32_t capacityBits;
 };
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-void hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack(EntryArray* array, void* lock, const Object* entry)
+void hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack(EntryArray* array, void* lock, const TriggerEventWithCount* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (IntArray*)array, 0x20);
 
-    Object* slot = array->data + array->size;
+    TriggerEventWithCount* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 
@@ -481,7 +481,7 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_pushBack_hknpEventMergeAndDispatcher {
 struct IntArray;
 
-struct Object
+struct TriggerEventWithCount
 {
     uint32_t unk00;
     uint32_t unk04;
@@ -490,12 +490,12 @@ struct Object
     uint32_t unk10;
     uint32_t unk14;
     uint32_t unk18;
-    uint32_t unk1c;
+    uint32_t m_count;
 };
 
 struct EntryArray
 {
-    Object* data;
+    TriggerEventWithCount* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -503,12 +503,12 @@ struct EntryArray
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-void hkArray_pushBack_hknpEventMergeAndDispatcher(EntryArray* array, const Object* entry)
+void hkArray_pushBack_hknpEventMergeAndDispatcher(EntryArray* array, const TriggerEventWithCount* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 0x20);
 
-    Object* slot = array->data + array->size;
+    TriggerEventWithCount* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 

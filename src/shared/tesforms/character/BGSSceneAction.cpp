@@ -290,7 +290,7 @@ void BGSSceneAction::ClearData() {
 // @f4 0x140597760
 namespace ns_BGSSceneAction_Copy {
 struct Arg1;
-struct Object;
+struct BGSSceneAction;
 
 struct Arg1
 {
@@ -301,22 +301,22 @@ struct Arg1
 	unsigned int u10;
 };
 
-struct Object
+struct BGSSceneAction
 {
 	char pad00[0x8];
-	unsigned int u8;
-	unsigned short uc;
-	unsigned short ue;
-	unsigned int u10;
+	unsigned int iActorID;
+	unsigned short iStartPhase;
+	unsigned short iEndPhase;
+	unsigned int iFlags;
 };
 
-void BGSSceneAction_Copy(Object* apThis, Arg1* apArg1)
+void BGSSceneAction_Copy(BGSSceneAction* apThis, Arg1* apArg1)
 {
-	apThis->u8 = apArg1->u8;
-	apThis->uc = (unsigned short)apArg1->uc;
-	apThis->ue = (unsigned short)apArg1->ue;
+	apThis->iActorID = apArg1->u8;
+	apThis->iStartPhase = (unsigned short)apArg1->uc;
+	apThis->iEndPhase = (unsigned short)apArg1->ue;
 	unsigned int u102 = apArg1->u10;
-	apThis->u10 = u102;
+	apThis->iFlags = u102;
 }
 }   // namespace ns_BGSSceneAction_Copy
 
@@ -485,9 +485,9 @@ void BGSSceneAction::InitLoadGame()
 
 // @f4 0x1405978f0
 namespace ns_BGSSceneAction_ResetActionData {
-class Object;
+class BGSSceneAction;
 
-class Object
+class BGSSceneAction
 {
 
 public:
@@ -516,7 +516,7 @@ public:
 	unsigned char u14;
 };
 
-void BGSSceneAction_ResetActionData(Object* apThis)
+void BGSSceneAction_ResetActionData(BGSSceneAction* apThis)
 {
 	apThis->u14 = apThis->u14 & 0xfc;
 	apThis->V20();
@@ -1191,35 +1191,35 @@ void* BGSSceneActionNPCResponseDialogue_scalar_deleting_dtor(BGSSceneActionNPCRe
 
 // @f4 0x1405981c0
 namespace ns_BGSSceneActionPackage_scalar_deleting_dtor {
-struct Object;
+struct BGSSceneActionPackage;
 
-struct Object
+struct BGSSceneActionPackage
 {
     void* m0; // +0x0
     uint8_t pad8[0x20];
-    void* m28; // +0x28
+    void* PackagesA_pBuffer; // +0x28
     uint8_t pad30[0x8];
-    int m38; // +0x38
+    int PackagesA_iSize; // +0x38
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSSceneAction_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, BGSSceneActionPackage*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-Object* BGSSceneActionPackage_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BGSSceneActionPackage* BGSSceneActionPackage_scalar_deleting_dtor(BGSSceneActionPackage* apArg1, int apArg2)
 {
-    if (apArg1->m28 != 0)
+    if (apArg1->PackagesA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m28, apArg2);
-        apArg1->m38 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->PackagesA_pBuffer, apArg2);
+        apArg1->PackagesA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m38);
-    BSTArrayHeapAllocator_dtor(&apArg1->m28);
+    BSTArrayBase_dtor(&apArg1->PackagesA_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->PackagesA_pBuffer);
     apArg1->m0 = BGSSceneAction_vftable;
     if ((apArg2 & 1) != 0)
     {

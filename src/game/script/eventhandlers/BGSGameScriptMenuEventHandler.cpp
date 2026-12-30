@@ -153,7 +153,7 @@ struct GameScript_MenuEventHandler_RegisterForAllGameEvents_Base {
     char unknown0[8];
 };
 
-struct GameScript_MenuEventHandler_RegisterForAllGameEvents_Object {
+struct MenuEventHandler {
     char unknown0[8];
     GameScript_MenuEventHandler_RegisterForAllGameEvents_Base sinkA;
     GameScript_MenuEventHandler_RegisterForAllGameEvents_Base sinkB;
@@ -172,7 +172,7 @@ struct GameScript_MenuEventHandler_RegisterForAllGameEvents_Other {
     char listeners[8];
 };
 
-void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* registry, GameScript_MenuEventHandler_RegisterForAllGameEvents_Object* object);
+void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* registry, MenuEventHandler* object);
 void BSTEventSource_TutorialEvent_RegisterSink(void* listeners, GameScript_MenuEventHandler_RegisterForAllGameEvents_Base* sink);
 void BSTEventSource_LooksMenuEvent_RegisterSink(void* listeners, GameScript_MenuEventHandler_RegisterForAllGameEvents_Base* sink);
 
@@ -180,7 +180,7 @@ extern GameScript_MenuEventHandler_RegisterForAllGameEvents_Manager* BSTSingleto
 extern GameScript_MenuEventHandler_RegisterForAllGameEvents_Other* BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper;
 
 // Removes the object from the manager's registry and from both listener lists.
-void GameScript_MenuEventHandler_RegisterForAllGameEvents_Object::GameScript_MenuEventHandler_RegisterForAllGameEvents()
+void MenuEventHandler::GameScript_MenuEventHandler_RegisterForAllGameEvents()
 {
     GameScript_MenuEventHandler_RegisterForAllGameEvents_Base* sink = 0;
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer) {
@@ -251,7 +251,7 @@ struct Table
     void GameScript_AddToMapAndCall_lambda_e1d84dfa(void* arg, Context* context) throw();
 };
 
-struct Dispatcher
+struct MenuEventHandler
 {
     char pad00[0x28];
     BSSpinLock lock;                  // 0x28
@@ -260,7 +260,7 @@ struct Dispatcher
     void GameScript_MenuEventHandler_RegisterForMenuOpenCloseEvent(void** source, void* arg);
 };
 
-void Dispatcher::GameScript_MenuEventHandler_RegisterForMenuOpenCloseEvent(void** source, void* arg)
+void MenuEventHandler::GameScript_MenuEventHandler_RegisterForMenuOpenCloseEvent(void** source, void* arg)
 {
     if (*source)
     {
@@ -445,7 +445,7 @@ struct AutoLock {
     }
 };
 
-struct A {
+struct MenuEventHandler {
     uint8_t pad0[0x80];
     BSSpinLock lock;
 };
@@ -454,7 +454,7 @@ struct B {
     void* ptr;
 };
 
-void GameScript_MenuEventHandler_RegisterForTutorialEvent(A* a, B* b, void* c)
+void GameScript_MenuEventHandler_RegisterForTutorialEvent(MenuEventHandler* a, B* b, void* c)
 {
     if (b->ptr != 0)
     {
@@ -674,7 +674,7 @@ struct Table
 };
 
 // Owns the table at 0x10.
-struct TableOwner
+struct EventRegistrationObjectList
 {
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
@@ -688,7 +688,7 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(Table
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool GameScript_Internal_EventRegistrationObjectList_RemoveRegistration(TableOwner* owner, const uint64_t* key)
+bool GameScript_Internal_EventRegistrationObjectList_RemoveRegistration(EventRegistrationObjectList* owner, const uint64_t* key)
 {
     Table* table = &owner->table;
     uint8_t removed;
@@ -905,7 +905,7 @@ struct ScriptEventEntryList
 void BSTScatterTableBase_ForEachImpl_lambda_641fe83a(ScriptEventEntryList* list, ScriptEventSaveContext** context);
 
 // src: reasoned (GameScript event list owner that serializes its entry count and items)
-struct ScriptEventListOwner
+struct EventRegistrationObjectList
 {
     bool SaveEventList(void* owner, void*, BSStorageStream* stream); // src: reasoned
 
@@ -915,7 +915,7 @@ struct ScriptEventListOwner
 };
 
 // src: reasoned (writes the entry count to the stream and serializes each entry on success)
-bool ScriptEventListOwner::SaveEventList(void* owner, void*, BSStorageStream* stream)
+bool EventRegistrationObjectList::SaveEventList(void* owner, void*, BSStorageStream* stream)
 {
     ScriptEventSaveContext context;
     context.stream = stream;
@@ -951,7 +951,7 @@ struct Args
     void* first;
 };
 
-struct Owner
+struct EventRegistrationObjectList
 {
     uint8_t pad00[8];
     uint8_t sub[1];             // 0x08
@@ -961,7 +961,7 @@ struct Owner
 
 void GameScript_LoadSet_lambda_fe3797e5(void* sub, Args* args, void* b, void* c) throw();
 
-void Owner::GameScript_Internal_EventRegistrationObjectList_Load(void* a, void* unused, void* b, void* c)
+void EventRegistrationObjectList::GameScript_Internal_EventRegistrationObjectList_Load(void* a, void* unused, void* b, void* c)
 {
     ScopedMemoryContext context(0x12);
     Args args;
@@ -3795,7 +3795,7 @@ namespace BSStorageDefs {
 enum ErrorCode { Success, InsufficientSpace };
 }
 
-struct WriteBuffer {
+struct StreamBuffer {
     size_t capacity;
     unsigned char* start;
     unsigned char* cursor;
@@ -3813,7 +3813,7 @@ public:
     virtual void Read();
     virtual BSStorageDefs::ErrorCode Write(size_t size, const unsigned char* data);
     uintptr_t unknown08;
-    WriteBuffer* buffer;
+    StreamBuffer* buffer;
     bool buffered;
 
     BSStorageDefs::ErrorCode Flush() {
@@ -3842,7 +3842,7 @@ public:
         if (buffered && buffer) {
             error = Reserve(sizeof(id));
             if (error == BSStorageDefs::Success) {
-                WriteBuffer& destination = *buffer;
+                StreamBuffer& destination = *buffer;
                 memcpy(destination.cursor, &id, sizeof(id));
                 destination.cursor += sizeof(id);
             }
@@ -4070,7 +4070,7 @@ struct BSFixedString {
     ~BSFixedString();
 };
 
-struct RefTarget {
+struct EventRegistrationObjectList {
     uint32_t refCount;
     uint32_t field_04;
     uint64_t field_08;
@@ -4079,7 +4079,7 @@ struct RefTarget {
 
 struct TableEntry {
     BSFixedString name;
-    RefTarget* value;
+    EventRegistrationObjectList* value;
     uint64_t flag;
 };
 
@@ -4093,7 +4093,7 @@ struct EntryTable {
     TableEntry* entries;
 };
 
-typedef void (*EntryCallback)(TableEntry* entry, RefTarget** value);
+typedef void (*EntryCallback)(TableEntry* entry, EventRegistrationObjectList** value);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4118,7 +4118,7 @@ void BSTScatterTableBase_KillTable_EventRegistrationObjectList(EntryTable* table
                 --remaining;
                 if (entries->flag != 0) {
                     callback(entries, &entries->value);
-                    RefTarget* value = entries->value;
+                    EventRegistrationObjectList* value = entries->value;
                     entries->flag = 0;
                     if (value) {
                         if (_InterlockedDecrement(reinterpret_cast<long*>(&value->refCount)) == 0) {
@@ -4435,7 +4435,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -4508,7 +4508,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4cddb4c3(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4cddb4c3(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -4714,15 +4714,15 @@ bool GameScript_SaveMap_EventRegistrationObjectList(const RegistrationMap& aMapT
 // @f4 0x14133c510
 namespace ns_GameScript_SaveSet_lambda_641fe83a {
 // The buffer a save stream writes into directly; its cursor is at +0x10.
-struct SaveBuffer
+struct StreamBuffer
 {
-	void* unk00;
-	void* unk08;
-	char* cursor;
+	void* Capacity;
+	void* Buffer;
+	char* pHead;
 };
 
 // A save stream: writes go straight into the buffer when it is open, through virtual slot 5 otherwise.
-struct SaveStream
+struct BSStorage
 {
 	virtual void Unk00();
 	virtual void Unk01();
@@ -4732,27 +4732,27 @@ struct SaveStream
 	virtual int WriteRaw(uint32_t a_size, const void* a_data);
 
 	void* unk08;
-	SaveBuffer* buffer;
-	bool direct;
+	StreamBuffer* upStreamBuffer;
+	bool UseStreamBuffer;
 
 	template <class T>
 	int Write(const T& a_value);
 };
 
-int BSStorage_PrepareStreamBuffer(SaveStream* a_stream, uint32_t a_size);
+int BSStorage_PrepareStreamBuffer(BSStorage* a_stream, uint32_t a_size);
 
 template <class T>
-int SaveStream::Write(const T& a_value)
+int BSStorage::Write(const T& a_value)
 {
 	int result;
-	if (direct && buffer)
+	if (UseStreamBuffer && upStreamBuffer)
 	{
 		result = BSStorage_PrepareStreamBuffer(this, sizeof(T));
 		if (result == 0)
 		{
-			SaveBuffer* out = buffer;
-			*reinterpret_cast<T*>(out->cursor) = a_value;
-			out->cursor += sizeof(T);
+			StreamBuffer* out = upStreamBuffer;
+			*reinterpret_cast<T*>(out->pHead) = a_value;
+			out->pHead += sizeof(T);
 		}
 	}
 	else
@@ -4780,7 +4780,7 @@ struct PoolOwner
 	void* unk00;
 	EntryPool pool;
 
-	bool GameScript_SaveSet_lambda_641fe83a(void* a_unused, void* a_entry, SaveStream* a_stream);
+	bool GameScript_SaveSet_lambda_641fe83a(void* a_unused, void* a_entry, BSStorage* a_stream);
 };
 
 struct Entry;
@@ -4788,7 +4788,7 @@ struct Entry;
 void BSTScatterTableBase_ForEachImpl_lambda_641fe83a(EntryPool* a_pool, Entry* const& a_entry);
 
 // Saves the number of free entries of the pool and, when that went through, hands the entry on to BSTScatterTableBase_ForEachImpl_lambda_641fe83a.
-bool PoolOwner::GameScript_SaveSet_lambda_641fe83a(void* a_unused, void* a_entry, SaveStream* a_stream)
+bool PoolOwner::GameScript_SaveSet_lambda_641fe83a(void* a_unused, void* a_entry, BSStorage* a_stream)
 {
 	bool ok = a_stream->Write(pool.FreeCount()) == 0;
 	if (ok)
@@ -4816,19 +4816,19 @@ void BSTSmartPointer_operator_assign_GameScript_Internal_EventRegistrationObject
 extern "C" void BSTScatterTableKernel_ConstructEntry_EventRegistrationObjectList(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
 
 
-struct FixedStrWrap {
+struct BSFixedString {
     void* pData;
-    __forceinline FixedStrWrap(const FixedStrWrap& o) {
+    __forceinline BSFixedString(const BSFixedString& o) {
         BSFixedString_ctor_2((FixedStr*)this, (const FixedStr*)&o);
     }
 };
 
 struct ScatterEntryB {
-    FixedStrWrap key;
+    BSFixedString key;
     SmartPtr value;
     ScatterEntryB* next;
 
-    __forceinline ScatterEntryB(ScatterEntryB* nextEntry, const FixedStrWrap& newKey, const SmartPtr& newValue)
+    __forceinline ScatterEntryB(ScatterEntryB* nextEntry, const BSFixedString& newKey, const SmartPtr& newValue)
         : key(newKey), value(newValue), next(nextEntry) {}
 };
 
@@ -4842,11 +4842,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntryB* sentinel;
-    bool SetAt(ScatterEntryB* entries, uint32_t hash, const FixedStrWrap* key, const SmartPtr* value);
+    bool SetAt(ScatterEntryB* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value);
 };
 
 // src: PC_PDB_2019 0x14133c5b0
-bool ScatterTable::SetAt(ScatterEntryB* entries, uint32_t hash, const FixedStrWrap* key, const SmartPtr* value) {
+bool ScatterTable::SetAt(ScatterEntryB* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value) {
     bool result = false;
     if (entries) {
         ScatterEntryB* entry = &entries[hash & (capacity - 1)];
@@ -5143,13 +5143,13 @@ namespace ns_BSTScatterTableEntry_ctor_EventRegistrationObjectList {
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* source);
 
 // An object whose reference count is its first field.
-struct RefCounted {
+struct EventRegistrationObjectList {
     volatile long refCount;
 };
 
 // A counted reference to such an object.
 struct RefCountedPointer {
-    RefCounted* object;
+    EventRegistrationObjectList* object;
 };
 
 struct NamedReference {
@@ -5269,7 +5269,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_cf9010ab_ctor(CachedErrorM
 // @f4 0x14133d3b0
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_EventRegistrationObjectList {
 // Detached reference-counted payload released by its owning handle.
-struct RefPayload
+struct EventRegistrationObjectList
 {
     volatile long refCount; // +0x00
     int unk04;
@@ -5281,7 +5281,7 @@ struct RefPayload
 struct OwnerHandle
 {
     void* unk00;
-    RefPayload* payload; // +0x08
+    EventRegistrationObjectList* payload; // +0x08
 };
 
 extern "C"
@@ -5298,7 +5298,7 @@ extern "C"
 // BSTScatterTableDefaultKVStorage_dtor_EventRegistrationObjectList: 110 bytes.
 void BSTScatterTableDefaultKVStorage_dtor_EventRegistrationObjectList(OwnerHandle* owner)
 {
-    RefPayload* payload = owner->payload;
+    EventRegistrationObjectList* payload = owner->payload;
     if (payload)
     {
         if (_InterlockedDecrement(&payload->refCount) == 0)
@@ -5318,16 +5318,16 @@ void BSTScatterTableDefaultKVStorage_dtor_EventRegistrationObjectList(OwnerHandl
 // @f4 0x14133d480
 namespace ns_BSTSmartPointer_dtor_EventRegistrationObjectList {
 
-struct RefCounted
+struct EventRegistrationObjectList
 {
-    long refCount;
+    long uiRefCount;
     uint8_t unknown004[0xC];
     uint8_t unknown010;
 };
 
 struct Reference
 {
-    RefCounted* object;
+    EventRegistrationObjectList* object;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -5342,10 +5342,10 @@ void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
 void BSTSmartPointer_dtor_EventRegistrationObjectList(Reference* reference)
 {
-    RefCounted* object = reference->object;
+    EventRegistrationObjectList* object = reference->object;
     if (object == NULL)
         return;
-    if (_InterlockedDecrement(&object->refCount) != 0)
+    if (_InterlockedDecrement(&object->uiRefCount) != 0)
         return;
     BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy_address, true);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -5856,7 +5856,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_756bd238(uint32_
 
 // @f4 0x14133dc20
 namespace ns_GameScript_Internal_EventRegistrationObjectList_scalar_deleting_dtor {
-struct ManagedObject {
+struct EventRegistrationObjectList {
     uint8_t header[0x10];
     uint8_t members[0x10];
 };
@@ -5869,7 +5869,7 @@ void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* members, vo
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
-void* GameScript_Internal_EventRegistrationObjectList_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
+void* GameScript_Internal_EventRegistrationObjectList_scalar_deleting_dtor(EventRegistrationObjectList* object, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(object->members, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
     if (flags & 1) {
@@ -6410,16 +6410,16 @@ void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* contents, v
 void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(void* item);
 
 // A BSIntrusiveRefCounted container.
-struct Shared {
-    long refCount;      // 00
+struct EventRegistrationObjectList {
+    long uiRefCount;      // 00
     char pad04[0xc];
     char contents[8];   // 10
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_Release_EventRegistrationObjectList(Shared* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_EventRegistrationObjectList(EventRegistrationObjectList* shared)
 {
-    if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
+    if (shared != NULL && _InterlockedDecrement(&shared->uiRefCount) == 0)
     {
         BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(shared->contents, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -6578,7 +6578,7 @@ struct LocalTable
 };
 
 // Owns the table at 0x10.
-struct TableOwner
+struct EventRegistrationObjectList
 {
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
@@ -6591,7 +6591,7 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(Table*,TableEntry*,uint32_t,const uint64_t*,uint8_t*);
 
 // Removes key from the owner's table.
-bool GameScript_Internal_EventRegistrationObjectList_RemoveAllRegistrations(TableOwner* owner, const uint64_t* key)
+bool GameScript_Internal_EventRegistrationObjectList_RemoveAllRegistrations(EventRegistrationObjectList* owner, const uint64_t* key)
 {
     LocalTable* table = &owner->table;
     uint8_t removed;

@@ -190,31 +190,31 @@ public:
 extern Object hkContainerHeapAllocator_s_alloc;
 extern char hkBaseObject_vftable;
 
-struct EntryBuffer {
+struct hkQsTransformf {
     uint8_t unk00[48];
 };
 
-struct BufferEntry {
+struct StoredPose {
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    EntryBuffer* entries;
+    uint64_t m_node;
+    hkQsTransformf* entries;
     uint32_t unk20;
-    int32_t count;
+    int32_t m_pose_m_capacityAndFlags;
 };
 
-void hkbPoseStoringGeneratorOutputListener_StoredPose_dtor(BufferEntry* object)
+void hkbPoseStoringGeneratorOutputListener_StoredPose_dtor(StoredPose* object)
 {
     object->unk20 = 0;
-    if (object->count >= 0)
+    if (object->m_pose_m_capacityAndFlags >= 0)
     {
-        uint32_t entryCount = static_cast<uint32_t>(object->count) & 0x3fffffffu;
+        uint32_t entryCount = static_cast<uint32_t>(object->m_pose_m_capacityAndFlags) & 0x3fffffffu;
         uint32_t bytes = entryCount * 48;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
         allocator->unk20(object->entries, bytes);
     }
     object->entries = 0;
-    object->count = static_cast<int32_t>(0x80000000u);
+    object->m_pose_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     object->vtable = reinterpret_cast<const void* const*>(&hkBaseObject_vftable);
 }
 }   // namespace ns_hkbPoseStoringGeneratorOutputListener_StoredPose_dtor
@@ -380,7 +380,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListene
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -389,7 +389,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

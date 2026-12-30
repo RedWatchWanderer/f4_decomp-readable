@@ -40,9 +40,9 @@ struct AllocationContextScope
     ~AllocationContextScope() { etMemContextS = previous; }
 };
 
-struct BooleanExpression
+struct BSCompoundFrustum
 {
-    void* vtable;
+    void* kPlanes_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
     ExpressionTokenArray tokens;
@@ -59,21 +59,21 @@ struct BooleanExpression
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t kViewFrustum_m_Pad;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint32_t unkC0;
+    uint64_t pCamera;
+    uint64_t pCPUFeatures;
+    uint32_t iFreePlane;
     int32_t tokenCount;
     int32_t entryIndex;
-    uint8_t unkCC;
+    uint8_t bSkipViewFrustum;
     bool compiled;
 
     void BSCompoundFrustum_PrethreadOpList();
 };
 
-void BooleanExpression::BSCompoundFrustum_PrethreadOpList()
+void BSCompoundFrustum::BSCompoundFrustum_PrethreadOpList()
 {
     AllocationContextScope context(0x18);
 

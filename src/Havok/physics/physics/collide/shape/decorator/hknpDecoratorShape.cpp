@@ -18,44 +18,44 @@
 
 // @f4 0x1418976d0
 namespace ns_hknpDecoratorShape_ctor_hknpShape {
-struct Object;
-struct Object2;
+struct hknpShape;
+struct hknpDecoratorShape;
 
-struct Object
+struct hknpShape
 {
     uint8_t pad0[0x13];
-    unsigned char m13; // +0x13
+    unsigned char m_dispatchType; // +0x13
 };
 
-struct Object2
+struct hknpDecoratorShape
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned short m10; // +0x10
-    unsigned char m12; // +0x12
-    unsigned char m13; // +0x13
-    int m14; // +0x14
-    void* m18; // +0x18
-    void* m20; // +0x20
+    unsigned short m_flags; // +0x10
+    unsigned char m_numShapeKeyBits; // +0x12
+    unsigned char m_dispatchType; // +0x13
+    int m_convexRadius; // +0x14
+    void* m_userData; // +0x18
+    void* m_properties; // +0x20
     uint8_t pad28[0x8];
-    void* m30; // +0x30
+    void* m_coreShape; // +0x30
 };
 
 extern unsigned char hknpDecoratorShape_vftable[];
 
-Object2* hknpDecoratorShape_ctor_hknpShape(Object2* apArg1, Object* apArg2)
+hknpDecoratorShape* hknpDecoratorShape_ctor_hknpShape(hknpDecoratorShape* apArg1, hknpShape* apArg2)
 {
-    int value = apArg2->m13;
-    apArg1->m8 = 0xffff0001;
-    apArg1->m13 = value;
-    apArg1->m20 = 0;
+    int value = apArg2->m_dispatchType;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_dispatchType = value;
+    apArg1->m_properties = 0;
     apArg1->m0 = hknpDecoratorShape_vftable;
-    apArg1->m12 = 0;
-    apArg1->m18 = 0;
-    apArg1->m14 = 0;
-    apArg1->m10 = 0;
-    apArg1->m30 = apArg2;
+    apArg1->m_numShapeKeyBits = 0;
+    apArg1->m_userData = 0;
+    apArg1->m_convexRadius = 0;
+    apArg1->m_flags = 0;
+    apArg1->m_coreShape = apArg2;
     return apArg1;
 }
 }   // namespace ns_hknpDecoratorShape_ctor_hknpShape
@@ -76,16 +76,16 @@ ConstructedObject* hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag(ConstructedO
 
 // @f4 0x141897740
 namespace ns_hknpDecoratorShape_calcAabb {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -97,24 +97,24 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_calcAabb(Object* apArg1)
+void hknpDecoratorShape_calcAabb(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf6();
+    apArg1->m_coreShape->vf6();
 }
 }   // namespace ns_hknpDecoratorShape_calcAabb
 
 // @f4 0x141897760
 namespace ns_hknpDecoratorShape_getMutationSignals {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -127,24 +127,24 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_getMutationSignals(Object* apArg1)
+void hknpDecoratorShape_getMutationSignals(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf7();
+    apArg1->m_coreShape->vf7();
 }
 }   // namespace ns_hknpDecoratorShape_getMutationSignals
 
 // @f4 0x141897780
 namespace ns_hknpDecoratorShape_getNumberOfSupportVertices {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -158,24 +158,24 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_getNumberOfSupportVertices(Object* apArg1)
+void hknpDecoratorShape_getNumberOfSupportVertices(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf8();
+    apArg1->m_coreShape->vf8();
 }
 }   // namespace ns_hknpDecoratorShape_getNumberOfSupportVertices
 
 // @f4 0x1418977a0
 namespace ns_hknpDecoratorShape_getSupportVertices {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -190,24 +190,24 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_getSupportVertices(Object* apArg1)
+void hknpDecoratorShape_getSupportVertices(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf9();
+    apArg1->m_coreShape->vf9();
 }
 }   // namespace ns_hknpDecoratorShape_getSupportVertices
 
 // @f4 0x1418977c0
 namespace ns_hknpDecoratorShape_getSupportingVertex {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -223,24 +223,24 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_getSupportingVertex(Object* apArg1)
+void hknpDecoratorShape_getSupportingVertex(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf10();
+    apArg1->m_coreShape->vf10();
 }
 }   // namespace ns_hknpDecoratorShape_getSupportingVertex
 
 // @f4 0x1418977e0
 namespace ns_hknpDecoratorShape_convertVertexIdsToVertices {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -257,24 +257,24 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_convertVertexIdsToVertices(Object* apArg1)
+void hknpDecoratorShape_convertVertexIdsToVertices(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf11();
+    apArg1->m_coreShape->vf11();
 }
 }   // namespace ns_hknpDecoratorShape_convertVertexIdsToVertices
 
 // @f4 0x141897800
 namespace ns_hknpDecoratorShape_getNumberOfFaces {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -292,24 +292,24 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_getNumberOfFaces(Object* apArg1)
+void hknpDecoratorShape_getNumberOfFaces(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf12();
+    apArg1->m_coreShape->vf12();
 }
 }   // namespace ns_hknpDecoratorShape_getNumberOfFaces
 
 // @f4 0x141897820
 namespace ns_hknpDecoratorShape_getFaceInfo {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -328,24 +328,24 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_getFaceInfo(Object* apArg1)
+void hknpDecoratorShape_getFaceInfo(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf13();
+    apArg1->m_coreShape->vf13();
 }
 }   // namespace ns_hknpDecoratorShape_getFaceInfo
 
 // @f4 0x141897840
 namespace ns_hknpDecoratorShape_getFaceVertices {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -365,9 +365,9 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_getFaceVertices(Object* apArg1)
+void hknpDecoratorShape_getFaceVertices(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf14();
+    apArg1->m_coreShape->vf14();
 }
 }   // namespace ns_hknpDecoratorShape_getFaceVertices
 
@@ -382,7 +382,7 @@ namespace hkcdGsk
     struct Cache;
 }
 
-class DecoratedShape
+class hknpShape
 {
 public:
     virtual void unknown000();
@@ -407,28 +407,28 @@ class hknpDecoratorShape
 {
 public:
     uint8_t unknown000[0x30];
-    DecoratedShape* decorated;
+    hknpShape* decorated;
 };
 
 int hknpDecoratorShape_getSupportingFace(const hknpDecoratorShape* object, const hkVector4f& direction, const hkVector4f& direction2, const hkcdGsk::Cache* cache, bool enabled, unsigned int count, hkVector4f& result, int& index)
 {
-    DecoratedShape* shape = object->decorated;
+    hknpShape* shape = object->decorated;
     return shape->unknown078(direction, direction2, cache, enabled, count, result, index);
 }
 }   // namespace ns_hknpDecoratorShape_getSupportingFace
 
 // @f4 0x141897880
 namespace ns_hknpDecoratorShape_calcMinAngleBetweenFaces {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -450,24 +450,24 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_calcMinAngleBetweenFaces(Object* apArg1)
+void hknpDecoratorShape_calcMinAngleBetweenFaces(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf16();
+    apArg1->m_coreShape->vf16();
 }
 }   // namespace ns_hknpDecoratorShape_calcMinAngleBetweenFaces
 
 // @f4 0x1418978a0
 namespace ns_hknpDecoratorShape_getSignedDistances {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -490,9 +490,9 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_getSignedDistances(Object* apArg1)
+void hknpDecoratorShape_getSignedDistances(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf17();
+    apArg1->m_coreShape->vf17();
 }
 }   // namespace ns_hknpDecoratorShape_getSignedDistances
 
@@ -644,16 +644,16 @@ extern "C" int hknpDecoratorShape_getShapeKeys(const hknpDecoratorShape* self, u
 
 // @f4 0x141897920
 namespace ns_hknpDecoratorShape_getLeafShapes {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -680,24 +680,24 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_getLeafShapes(Object* apArg1)
+void hknpDecoratorShape_getLeafShapes(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf21();
+    apArg1->m_coreShape->vf21();
 }
 }   // namespace ns_hknpDecoratorShape_getLeafShapes
 
 // @f4 0x141897940
 namespace ns_hknpDecoratorShape_selectLevelOfDetail {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -729,9 +729,9 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_selectLevelOfDetail(Object* apArg1)
+void hknpDecoratorShape_selectLevelOfDetail(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf26();
+    apArg1->m_coreShape->vf26();
 }
 }   // namespace ns_hknpDecoratorShape_selectLevelOfDetail
 
@@ -995,16 +995,16 @@ void hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector(DecoratorShape
 
 // @f4 0x1418979e0
 namespace ns_hknpDecoratorShape_buildMassProperties {
-struct Object;
-struct Object2;
+struct hknpDecoratorShape;
+struct hknpShape;
 
-struct Object
+struct hknpDecoratorShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -1037,9 +1037,9 @@ struct Object2
 };
 
 
-void hknpDecoratorShape_buildMassProperties(Object* apArg1)
+void hknpDecoratorShape_buildMassProperties(hknpDecoratorShape* apArg1)
 {
-    apArg1->m30->vf27();
+    apArg1->m_coreShape->vf27();
 }
 }   // namespace ns_hknpDecoratorShape_buildMassProperties
 

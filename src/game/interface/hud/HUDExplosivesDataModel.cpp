@@ -122,13 +122,13 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOp
 extern "C" void* BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent;
 extern "C" void* HUDExplosivesDataModel_vftable;
 
-struct Cls {
+struct HUDExplosivesDataModel {
     void* vftable;
     uint8_t unk08[0x30];
     uint8_t unk38[0x8];
 };
 
-extern "C" void* HUDExplosivesDataModel_ctor(Cls* self)
+extern "C" void* HUDExplosivesDataModel_ctor(HUDExplosivesDataModel* self)
 {
     self->vftable = &HUDExplosivesDataModel_vftable;
     BSTValueEventSource_ExplosiveIndicatorResultEvent_ctor(&self->unk08);
@@ -692,7 +692,7 @@ struct ItemList
     void BSTScatterTableBase_ForEachImpl_lambda_261214bc(void** a_item) throw();
 };
 
-struct LockedItemList
+struct LoadedReferenceMap
 {
     void LoadedReferenceMap_ForEachRef_lambda_28899d4a(void* a_item);
 
@@ -701,7 +701,7 @@ struct LockedItemList
     ItemList items;
 };
 
-void LockedItemList::LoadedReferenceMap_ForEachRef_lambda_28899d4a(void* a_item)
+void LoadedReferenceMap::LoadedReferenceMap_ForEachRef_lambda_28899d4a(void* a_item)
 {
     ScopedLock locker(&lock);
     void* item = a_item;
@@ -1242,19 +1242,19 @@ EventSource::EventSource()
 // @f4 0x140a32ae0
 namespace ns_ExplosiveIndicatorResultEvent_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x18.
-struct OptionalInPlaceF18 {
+struct ExplosiveIndicatorResultEvent {
     char value[0x18];  // 00
-    bool present;       // 18
+    bool OptionalValue_hasValue;       // 18
 };
 
-void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(OptionalInPlaceF18* optional);  // constructs the value in place
+void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(ExplosiveIndicatorResultEvent* optional);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceF18* ExplosiveIndicatorResultEvent_ctor(OptionalInPlaceF18* optional)
+ExplosiveIndicatorResultEvent* ExplosiveIndicatorResultEvent_ctor(ExplosiveIndicatorResultEvent* optional)
 {
-    optional->present = false;
+    optional->OptionalValue_hasValue = false;
     BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(optional);
-    optional->present = true;
+    optional->OptionalValue_hasValue = true;
     return optional;
 }
 }   // namespace ns_ExplosiveIndicatorResultEvent_ctor
@@ -1274,9 +1274,9 @@ void* HUDExplosiveIndicatorDataArray_ctor_HUDExplosivesDataModel(void* apThis)
 namespace ns_HUDExplosiveIndicatorDataArray_ctor_HUDExplosivesDataModel_2 {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+struct HUDExplosiveIndicatorDataArray { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* HUDExplosiveIndicatorDataArray_ctor_HUDExplosivesDataModel_2(Obj* self)
+HUDExplosiveIndicatorDataArray* HUDExplosiveIndicatorDataArray_ctor_HUDExplosivesDataModel_2(HUDExplosiveIndicatorDataArray* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
@@ -1545,34 +1545,34 @@ struct PlainHeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name. An optional BSTArray: the array and whether there is one.
-struct OptionalHeapArray {
-    PlainHeapArray array;  // 00
-    bool present;          // 18
+struct ExplosiveIndicatorResultEvent {
+    PlainHeapArray OptionalValue;  // 00
+    bool OptionalValue_hasValue;          // 18
 };
 
 // src: reasoned name (one instance of an optional reset template). Destroys the held array (freeing its block)
 // and clears the flag.
-void ExplosiveIndicatorResultEvent_dtor(OptionalHeapArray* optional)
+void ExplosiveIndicatorResultEvent_dtor(ExplosiveIndicatorResultEvent* optional)
 {
-    if (optional->present) {
-        if (optional->array.data) {
-            optional->array.Deallocate();
-            optional->array.size = 0;
+    if (optional->OptionalValue_hasValue) {
+        if (optional->OptionalValue.data) {
+            optional->OptionalValue.Deallocate();
+            optional->OptionalValue.size = 0;
         }
-        BSTArrayBase_dtor(&optional->array);
-        BSTArrayHeapAllocator_dtor(&optional->array);
-        optional->present = false;
+        BSTArrayBase_dtor(&optional->OptionalValue);
+        BSTArrayHeapAllocator_dtor(&optional->OptionalValue);
+        optional->OptionalValue_hasValue = false;
     }
 }
 }   // namespace ns_ExplosiveIndicatorResultEvent_dtor
 
 // @f4 0x140a32fd0
 namespace ns_HUDExplosiveIndicatorDataArray_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct HUDExplosiveIndicatorDataArray : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(HUDExplosiveIndicatorDataArray* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void HUDExplosiveIndicatorDataArray_dtor(Arr* self)
+void HUDExplosiveIndicatorDataArray_dtor(HUDExplosiveIndicatorDataArray* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -1662,12 +1662,12 @@ public:
 };
 
 // The event source's sink and request bookkeeping (0x10 onwards).
-struct EventSourceData
+struct BSSpinLock
 {
     uint8_t data[0x60];
 };
 
-void BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_dtor(EventSourceData* data);
+void BSTEventSource_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_dtor(BSSpinLock* data);
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>: a global singleton that is
 // torn down when the singleton manager is killed.
@@ -1677,7 +1677,7 @@ public:
     ExplosiveIndicatorEventSource* BSTGlobalEvent_EventSource_scalar_deleting_dtor_ExplosiveIndicatorResultEvent(uint32_t flags);
 
     uint64_t unk08;
-    EventSourceData source;  // 0x10
+    BSSpinLock source;  // 0x10
 };
 
 extern ExplosiveIndicatorEventSource* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent;
@@ -1730,20 +1730,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct HUDExplosiveIndicatorDataArray {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t ActiveExplosivesA_iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* HUDExplosiveIndicatorDataArray_scalar_deleting_dtor(ArrayObject* object, uint32_t flags)
+void* HUDExplosiveIndicatorDataArray_scalar_deleting_dtor(HUDExplosiveIndicatorDataArray* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->ActiveExplosivesA_iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->ActiveExplosivesA_iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)

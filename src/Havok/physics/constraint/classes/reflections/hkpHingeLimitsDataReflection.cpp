@@ -65,9 +65,9 @@ const void* getVtablehkpHingeLimitsData()
 
 // @f4 0x141df2250
 namespace ns_hkpHingeLimitsData_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkpHingeLimitsData;
 
-struct Object
+struct hkpHingeLimitsData
 {
     void* m0; // +0x0
 };
@@ -75,7 +75,7 @@ struct Object
 extern unsigned char hkpHingeLimitsData_vftable[];
 void hkpConstraintData_ctor(void*);
 
-void* hkpHingeLimitsData_ctor(Object* apArg1)
+void* hkpHingeLimitsData_ctor(hkpHingeLimitsData* apArg1)
 {
     hkpConstraintData_ctor(apArg1);
     apArg1->m0 = hkpHingeLimitsData_vftable;

@@ -69,7 +69,7 @@ uint32_t Callback::MenuGamesettings_lambda_8070c6ed_operator_call(void* a_key, I
 namespace ns_MenuGameSettings_IsStimpak {
 extern "C" void* StimpakObject_pForm;
 
-struct TargetStruct
+struct TESForm
 {
     uint8_t unk00[0x14];
     uint32_t unk14;
@@ -81,7 +81,7 @@ struct CompareStruct
     uint32_t unk14;
 };
 
-extern "C" bool MenuGameSettings_IsStimpak(TargetStruct* self, void* unused)
+extern "C" bool MenuGameSettings_IsStimpak(TESForm* self, void* unused)
 {
     CompareStruct* comp = (CompareStruct*)StimpakObject_pForm;
     if (comp != nullptr)
@@ -99,7 +99,7 @@ extern "C" bool MenuGameSettings_IsStimpak(TargetStruct* self, void* unused)
 namespace ns_MenuGameSettings_IsRepairKit {
 extern "C" void* RepairKitObject_pForm;
 
-struct TargetStruct
+struct TESForm
 {
     uint8_t unk00[0x14];
     uint32_t unk14;
@@ -111,7 +111,7 @@ struct CompareStruct
     uint32_t unk14;
 };
 
-extern "C" bool MenuGameSettings_IsRepairKit(TargetStruct* self, void* unused)
+extern "C" bool MenuGameSettings_IsRepairKit(TESForm* self, void* unused)
 {
     CompareStruct* comp = (CompareStruct*)RepairKitObject_pForm;
     if (comp != nullptr)

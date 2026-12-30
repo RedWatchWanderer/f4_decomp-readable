@@ -18,15 +18,15 @@
 
 // @f4 0x141c6ca80
 namespace ns_NiPSysBoxEmitter_CopyMembers {
-struct Object;
+struct NiPSysBoxEmitter;
 struct Arg1;
 
-struct Object
+struct NiPSysBoxEmitter
 {
 	char pad00[0x78];
 	unsigned int u78;
 	unsigned int u7c;
-	unsigned int u80;
+	unsigned int m_fEmitterDepth;
 };
 
 struct Arg1
@@ -39,12 +39,12 @@ struct Arg1
 
 void NiPSysVolumeEmitter_CopyMembers();
 
-void NiPSysBoxEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiPSysBoxEmitter_CopyMembers(NiPSysBoxEmitter* apThis, Arg1* apArg1)
 {
 	NiPSysVolumeEmitter_CopyMembers();
 	apArg1->u78 = apThis->u78;
 	apArg1->u7c = apThis->u7c;
-	unsigned int u802 = apThis->u80;
+	unsigned int u802 = apThis->m_fEmitterDepth;
 	apArg1->u80 = u802;
 }
 }   // namespace ns_NiPSysBoxEmitter_CopyMembers
@@ -258,22 +258,22 @@ void NiPSysBoxEmitter_ProcessClone(void)
 
 // @f4 0x141c6ce30
 namespace ns_NiPSysBoxEmitter_ctor {
-struct Object
+struct NiPSysBoxEmitter
 {
 	void** pVtable;
 	char pad08[0x70];
 	unsigned __int64 u78;
-	unsigned int u80;
+	unsigned int m_fEmitterDepth;
 };
 extern void* NiPSysBoxEmitter_vftable[];
-void NiPSysVolumeEmitter_ctor(Object* apThis);
+void NiPSysVolumeEmitter_ctor(NiPSysBoxEmitter* apThis);
 
-Object* NiPSysBoxEmitter_ctor(Object* apThis)
+NiPSysBoxEmitter* NiPSysBoxEmitter_ctor(NiPSysBoxEmitter* apThis)
 {
 	NiPSysVolumeEmitter_ctor(apThis);
 	apThis->pVtable = NiPSysBoxEmitter_vftable;
 	apThis->u78 = 0;
-	apThis->u80 = 0;
+	apThis->m_fEmitterDepth = 0;
 	return apThis;
 }
 }   // namespace ns_NiPSysBoxEmitter_ctor

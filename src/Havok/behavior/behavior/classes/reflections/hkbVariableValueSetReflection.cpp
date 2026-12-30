@@ -68,16 +68,16 @@ hkArrayBase_hkbVariableValue_ctor::hkArrayBase_hkbVariableValue_ctor()
 
 // @f4 0x1419b4460
 namespace ns_hkbVariableValueSet_ctor {
-struct Object;
+struct hkbVariableValueSet;
 
-struct Object
+struct hkbVariableValueSet
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbVariableValueSet_vftable[];
 
-Object* hkbVariableValueSet_ctor(Object* apArg1)
+hkbVariableValueSet* hkbVariableValueSet_ctor(hkbVariableValueSet* apArg1)
 {
     apArg1->m0 = hkbVariableValueSet_vftable;
     return apArg1;

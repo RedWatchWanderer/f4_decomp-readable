@@ -56,32 +56,32 @@ QueueNode* SoundMessageList_RemoveHead(NodeQueue* queue)
 
 // @f4 0x141aee5c0
 namespace ns_SoundMessageList_AddHead {
-struct Node
+struct BSSoundMessage
 {
     uint8_t unknown000[0x28];
-    Node* previous;
-    Node* next;
+    BSSoundMessage* pNext;
+    BSSoundMessage* pPrev;
 };
 
-struct List
+struct SoundMessageList
 {
-    Node* last;
-    Node* first;
+    BSSoundMessage* pHead;
+    BSSoundMessage* pTail;
 };
 
-void SoundMessageList_AddHead(List* list, Node* node)
+void SoundMessageList_AddHead(SoundMessageList* list, BSSoundMessage* node)
 {
-    Node* tail = list->last;
-    if (tail == 0 && list->first == tail)
+    BSSoundMessage* tail = list->pHead;
+    if (tail == 0 && list->pTail == tail)
     {
-        list->first = node;
-        list->last = node;
+        list->pTail = node;
+        list->pHead = node;
         return;
     }
-    node->previous = tail;
-    node->next = 0;
-    list->last->next = node;
-    list->last = node;
+    node->pNext = tail;
+    node->pPrev = 0;
+    list->pHead->pPrev = node;
+    list->pHead = node;
 }
 }   // namespace ns_SoundMessageList_AddHead
 
@@ -206,29 +206,29 @@ void BSSoundMessage_dtor(void* object);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 void MemoryManager_Deallocate(void* heap, void* object, uint32_t flags);
 
-struct DeferredNode {
-    DeferredNode* unk00;
-    DeferredNode* unk08;
-    DeferredNode* unk10;
-    DeferredNode* unk18;
-    DeferredNode* unk20;
-    DeferredNode* next;
+struct BSSoundMessage {
+    BSSoundMessage* unk00;
+    BSSoundMessage* unk08;
+    BSSoundMessage* iData;
+    BSSoundMessage* pData;
+    BSSoundMessage* spData;
+    BSSoundMessage* pNext;
 };
 
-struct DeferredQueue {
-    DeferredNode* head;
-    unsigned __int64 lastFlushTime;
-    uint32_t pendingCount;
-    bool enabled;
+struct SoundMessageStack {
+    BSSoundMessage* pTop;
+    unsigned __int64 uiTimeLastAllocated;
+    uint32_t uiCount;
+    bool bBottomless;
 };
 
-void SoundMessageStack_Push(DeferredQueue* queue, DeferredNode** slot)
+void SoundMessageStack_Push(SoundMessageStack* queue, BSSoundMessage** slot)
 {
     if (!*slot)
         return;
-    if (queue->enabled && queue->pendingCount > 0x200 &&
-        GetTickCount64() - queue->lastFlushTime > 1000) {
-        DeferredNode* node = *slot;
+    if (queue->bBottomless && queue->uiCount > 0x200 &&
+        GetTickCount64() - queue->uiTimeLastAllocated > 1000) {
+        BSSoundMessage* node = *slot;
         if (node) {
             BSSoundMessage_dtor(node);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -238,9 +238,9 @@ void SoundMessageStack_Push(DeferredQueue* queue, DeferredNode** slot)
         *slot = 0;
         return;
     }
-    (*slot)->next = queue->head;
-    queue->head = *slot;
-    ++queue->pendingCount;
+    (*slot)->pNext = queue->pTop;
+    queue->pTop = *slot;
+    ++queue->uiCount;
     *slot = 0;
 }
 }   // namespace ns_SoundMessageStack_Push
@@ -389,19 +389,19 @@ struct Node
     }
 };
 
-struct Owner
+struct SoundMessageStack
 {
     char pad00[0x14];
-    uint8_t flag;   // 0x14
+    uint8_t bBottomless;   // 0x14
 
     Node* SoundMessageStack_Pop() throw();
     void SoundMessageStack_Clear() throw();
 };
 
-void SoundMessageStack_Clear(Owner* self)
+void SoundMessageStack_Clear(SoundMessageStack* self)
 {
-    uint8_t saved = self->flag;
-    self->flag = 0;
+    uint8_t saved = self->bBottomless;
+    self->bBottomless = 0;
     Node* node = self->SoundMessageStack_Pop();
     while (node)
     {
@@ -419,7 +419,7 @@ void SoundMessageStack_Clear(Owner* self)
         }
         node = self->SoundMessageStack_Pop();
     }
-    self->flag = saved;
+    self->bBottomless = saved;
 }
 }   // namespace ns_SoundMessageStack_Clear
 

@@ -91,7 +91,7 @@ const char* BSFixedString_QString(NameString* name);
 
 class NiNode;
 
-class NameVisitor {
+class NiDefaultAVObjectPalette {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -166,7 +166,7 @@ public:
 };
 
 // Visits the names of the object and its whole subtree.
-void RecurseAndRemoveObjectsFromPalette(NiAVObject* object, NameVisitor* visitor) {
+void RecurseAndRemoveObjectsFromPalette(NiAVObject* object, NiDefaultAVObjectPalette* visitor) {
     if (object && visitor) {
         if (BSFixedString_QString(reinterpret_cast<NameString*>(&object->name))) {
             visitor->VisitName(reinterpret_cast<NameString*>(&object->name), 0);
@@ -353,33 +353,33 @@ struct Entry
 };
 
 struct EntryPool;
-struct EntryTable
+struct NiDefaultAVObjectPalette
 {
     void* owner;
     void* allocator;
     Entry* chainEnd;
     uint32_t allocationPolicy;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeHint;
-    void* keyPolicy;
+    uint32_t m_kHash_uiSize;
+    uint32_t m_kHash_uiFree;
+    uint32_t m_kHash_uiLastFree;
+    void* m_kHash_pTerminator;
     void* valuePolicy;
-    Entry* entries;
-    EntryPool* pool;
+    Entry* m_kHash_pTable;
+    EntryPool* m_pkScene;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiAVObject(Entry* entry, void** value);
 void BSFixedString_dtor(Entry* entry);
-void RecurseAndAddObjectsToPalette_NiAVObject_NiDefaultAVObjectPalette(EntryPool* pool, EntryTable* table);
+void RecurseAndAddObjectsToPalette_NiAVObject_NiDefaultAVObjectPalette(EntryPool* pool, NiDefaultAVObjectPalette* table);
 
-void NiDefaultAVObjectPalette_ResetAndFillFromScenegraph(EntryTable* table)
+void NiDefaultAVObjectPalette_ResetAndFillFromScenegraph(NiDefaultAVObjectPalette* table)
 {
-    if (table->pool)
+    if (table->m_pkScene)
     {
-        Entry* entry = table->entries;
+        Entry* entry = table->m_kHash_pTable;
         if (entry)
         {
-            uint32_t remaining = table->capacity;
+            uint32_t remaining = table->m_kHash_uiSize;
             while (remaining)
             {
                 --remaining;
@@ -394,26 +394,26 @@ void NiDefaultAVObjectPalette_ResetAndFillFromScenegraph(EntryTable* table)
         }
         else
         {
-            table->capacity = 0;
+            table->m_kHash_uiSize = 0;
         }
-        const uint32_t capacity = table->capacity;
-        uint32_t& freeCount = table->freeCount;
-        uint32_t& freeHint = table->freeHint;
+        const uint32_t capacity = table->m_kHash_uiSize;
+        uint32_t& freeCount = table->m_kHash_uiFree;
+        uint32_t& freeHint = table->m_kHash_uiLastFree;
         freeCount = capacity;
         freeHint = capacity;
-        RecurseAndAddObjectsToPalette_NiAVObject_NiDefaultAVObjectPalette(table->pool, table);
+        RecurseAndAddObjectsToPalette_NiAVObject_NiDefaultAVObjectPalette(table->m_pkScene, table);
     }
 }
 }   // namespace ns_NiDefaultAVObjectPalette_ResetAndFillFromScenegraph
 
 // @f4 0x141bc0930
 namespace ns_NiDefaultAVObjectPalette_GetObjectCount {
-struct Obj {
+struct NiDefaultAVObjectPalette {
     char m_pad_0x0[0x1c];
-    int m_a;
-    int m_b;
+    int m_kHash_uiSize;
+    int m_kHash_uiFree;
 };
-int NiDefaultAVObjectPalette_GetObjectCount(Obj* self) { return self->m_a - self->m_b; }
+int NiDefaultAVObjectPalette_GetObjectCount(NiDefaultAVObjectPalette* self) { return self->m_kHash_uiSize - self->m_kHash_uiFree; }
 }   // namespace ns_NiDefaultAVObjectPalette_GetObjectCount
 
 // @f4 0x141bc0940
@@ -1059,32 +1059,32 @@ CombatInventoryItem* CombatInventoryItem::NiAVObjectPalette_ctor()
 
 // @f4 0x141bc1410
 namespace ns_NiDefaultAVObjectPalette_ctor {
-struct Object;
+struct NiDefaultAVObjectPalette;
 
 struct Member18_Object
 {
 	char data[0x28];
 };
 
-struct Object
+struct NiDefaultAVObjectPalette
 {
 	void** pVtable;
 	char pad08[0x10];
 	Member18_Object k18;
-	unsigned __int64 u40;
+	unsigned __int64 m_pkScene;
 };
 
 extern void* NiDefaultAVObjectPalette_vftable[];
 void NiObject_ctor();
 void BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(void*, unsigned int);
-void NiDefaultAVObjectPalette_ResetAndFillFromScenegraph(Object*);
+void NiDefaultAVObjectPalette_ResetAndFillFromScenegraph(NiDefaultAVObjectPalette*);
 
-Object* NiDefaultAVObjectPalette_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+NiDefaultAVObjectPalette* NiDefaultAVObjectPalette_ctor(NiDefaultAVObjectPalette* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
 	NiObject_ctor();
 	apThis->pVtable = NiDefaultAVObjectPalette_vftable;
 	BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(&apThis->k18, (unsigned int)auiArg2);
-	apThis->u40 = auiArg1;
+	apThis->m_pkScene = auiArg1;
 	NiDefaultAVObjectPalette_ResetAndFillFromScenegraph(apThis);
 	return apThis;
 }
@@ -1277,9 +1277,9 @@ void* DeleteNiAVObjectPalette(void* object, uint32_t flags) {
 
 // @f4 0x141bc18e0
 namespace ns_NiDefaultAVObjectPalette_scalar_deleting_dtor {
-struct Object;
+struct NiDefaultAVObjectPalette;
 
-struct Object
+struct NiDefaultAVObjectPalette
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -1296,7 +1296,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTScatterTableBase_dtor_BSFixedString_NiAVObject(void*, int);
 
-void* NiDefaultAVObjectPalette_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiDefaultAVObjectPalette_scalar_deleting_dtor(NiDefaultAVObjectPalette* apArg1, int apArg2)
 {
     apArg1->m0 = NiDefaultAVObjectPalette_vftable;
     BSTScatterTableBase_dtor_BSFixedString_NiAVObject(&apArg1->m18, apArg2);
@@ -1779,20 +1779,20 @@ const NiRTTI* NiDefaultAVObjectPalette::GetRTTI() const
 
 // @f4 0x141bc2100
 namespace ns_NiDefaultAVObjectPalette_GetScene {
-struct UnkObject {
+struct NiDefaultAVObjectPalette {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kHash_pTerminator;
     uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+    uint64_t m_kHash_pTable;
+    void* m_pkScene;
 };
 
-void* NiDefaultAVObjectPalette_GetScene(UnkObject* self) {
-    return self->unk40;
+void* NiDefaultAVObjectPalette_GetScene(NiDefaultAVObjectPalette* self) {
+    return self->m_pkScene;
 }
 }   // namespace ns_NiDefaultAVObjectPalette_GetScene
 
@@ -2531,20 +2531,20 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_char_BSTScatterTableHeapAllocat
 
 // @f4 0x141bc2a90
 namespace ns_NiDefaultAVObjectPalette_SetScene {
-struct UnkObject {
+struct NiDefaultAVObjectPalette {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kHash_pTerminator;
     uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+    uint64_t m_kHash_pTable;
+    void* m_pkScene;
 };
 
-void NiDefaultAVObjectPalette_SetScene(UnkObject* self, void* value) {
-    self->unk40 = value;
+void NiDefaultAVObjectPalette_SetScene(NiDefaultAVObjectPalette* self, void* value) {
+    self->m_pkScene = value;
 }
 }   // namespace ns_NiDefaultAVObjectPalette_SetScene
 

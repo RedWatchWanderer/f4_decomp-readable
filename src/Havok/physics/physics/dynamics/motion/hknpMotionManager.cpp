@@ -64,17 +64,17 @@
 namespace ns_hknpMotionManager_MotionIterator_ctor {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct MotionEntry
+struct hknpMotion
 {
     uint8_t unknown000[0x3f];
-    uint8_t active;
+    uint8_t m_spaceSplitterWeight;
     uint8_t unknown040[0x40];
 };
 
 struct hknpMotionManager
 {
     uint8_t unknown000[8];
-    MotionEntry* motions;
+    hknpMotion* motions;
     uint8_t unknown010[0x1c];
     uint32_t count;
 };
@@ -95,7 +95,7 @@ MotionIterator* hknpMotionManager_MotionIterator_ctor(MotionIterator* object, co
         while (object->index <= manager.count)
         {
             int64_t slot = static_cast<int32_t>(object->index);
-            if (manager.motions[slot].active != 0)
+            if (manager.motions[slot].m_spaceSplitterWeight != 0)
                 return object;
             uint32_t next = static_cast<uint32_t>(slot + 1);
             object->index = next;
@@ -738,7 +738,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 
 
-struct hkIntArray {
+struct CellData {
     uint32_t* m_data;
     int m_size;
     uint32_t m_capacityAndFlags;
@@ -751,14 +751,14 @@ public:
     void addActiveMotion(hknpMotion& motion, hknpMotionId motionId);
 
     uint8_t pad00[0x30];
-    hkIntArray* m_activeMotionGrid;
+    CellData* m_activeMotionGrid;
     uint8_t pad38[0x28];
 };
 
 // src: PC_PDB_2019 0x14175fd10
 void hknpMotionManager::addActiveMotion(hknpMotion& motion, hknpMotionId motionId)
 {
-    hkIntArray* cell = &m_activeMotionGrid[motion.m_cellIndex];
+    CellData* cell = &m_activeMotionGrid[motion.m_cellIndex];
     motion.m_solverId.m_value = cell->m_size;
 
     if (cell->m_size == (int)(cell->m_capacityAndFlags & 0x3fffffff))
@@ -1316,12 +1316,12 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
 
-struct Element {
+struct hknpMotionId {
     char bytes[0x4];
 };
 
 struct Buffer {
-    Element* m_p;  // 00
+    hknpMotionId* m_p;  // 00
     int m_size;       // 08
 };
 
@@ -1330,7 +1330,7 @@ struct Buffer {
 void hkLocalBuffer_hknpMotionId_dtor(Buffer* buffer)
 {
     void* p = buffer->m_p;
-    int numBytes = (buffer->m_size * (int)sizeof(Element) + 127) & ~127;
+    int numBytes = (buffer->m_size * (int)sizeof(hknpMotionId) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(p, numBytes);
 }
 }   // namespace ns_hkLocalBuffer_hknpMotionId_dtor

@@ -129,20 +129,20 @@ extern char MemoryManager_Instance_cbuffer;
 
 extern "C" long _InterlockedDecrement(volatile long* value);
 
-struct RefCounted {
-    long refCount;
+struct PathingTaskData {
+    long uiRefCount;
 };
 
 struct ManagedPointer {
-    RefCounted* object;
+    PathingTaskData* object;
 
     ManagedPointer* BSTSmartPointer_scalar_deleting_dtor_PathingTaskData(unsigned int flags);
 };
 
 ManagedPointer* ManagedPointer::BSTSmartPointer_scalar_deleting_dtor_PathingTaskData(unsigned int flags) {
-    RefCounted* object = this->object;
+    PathingTaskData* object = this->object;
     if (object) {
-        if (_InterlockedDecrement(&object->refCount) == 0) {
+        if (_InterlockedDecrement(&object->uiRefCount) == 0) {
             PathingTaskData_dtor(object);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -246,15 +246,15 @@ inline MemoryManager* GetMemoryManager()
 struct RefCounted;
 
 // The owning object.  src: reasoned name
-struct Owner
+struct PathManagerMessage
 {
-    RefCounted* m_pRef;  // 0x00
+    RefCounted* spTaskData;  // 0x00
 };
 
 // Releases the member and optionally frees the object.  src: reasoned name
-void* PathManagerMessage_scalar_deleting_dtor(Owner* pOwner, uint32_t uiFlags)
+void* PathManagerMessage_scalar_deleting_dtor(PathManagerMessage* pOwner, uint32_t uiFlags)
 {
-    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(pOwner->m_pRef);
+    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(pOwner->spTaskData);
     if ((uiFlags & 1) != 0)
         GetMemoryManager()->Deallocate(pOwner, false);
     return pOwner;
@@ -263,14 +263,14 @@ void* PathManagerMessage_scalar_deleting_dtor(Owner* pOwner, uint32_t uiFlags)
 
 // @f4 0x1424aa570
 namespace ns_PathManagerServer_scalar_deleting_dtor {
-struct Object;
+struct PathManagerServer;
 
-struct Object
+struct PathManagerServer
 {
     void* m0; // +0x0
     uint8_t pad8[0x58];
-    void* m60; // +0x60
-    void* m68; // +0x68
+    void* HaveWork; // +0x60
+    void* WorkComplete; // +0x68
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -281,11 +281,11 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSThread_dtor(void*);
 
-void* PathManagerServer_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* PathManagerServer_scalar_deleting_dtor(PathManagerServer* apArg1, int apArg2)
 {
     apArg1->m0 = PathManagerServer_vftable;
-    CloseHandle(apArg1->m68);
-    CloseHandle(apArg1->m60);
+    CloseHandle(apArg1->WorkComplete);
+    CloseHandle(apArg1->HaveWork);
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -374,14 +374,14 @@ struct Functor {
     void* alloc;
 };
 
-struct Elem {
-    uint32_t m_o00;
+struct BSActorPathingMessage {
+    uint32_t msgType;
     uint32_t m_o04;
-    void* m_o08;
-    void* m_o10;
+    void* spRequest;
+    void* spSolution;
 };
 
-uint32_t BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* rcx, Elem* rdx) {
+uint32_t BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* rcx, BSActorPathingMessage* rdx) {
     uint32_t cap = *(uint32_t*)rcx & 0x7FFFFFFFu;
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
@@ -389,16 +389,16 @@ uint32_t BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* 
     uint32_t idx = BSTArrayBase_AddUninitialized((char*)rcx + 0x20, &functor, cap, 0x18);
     if (idx != 0xFFFFFFFFu) {
         void* buf = (*(uint32_t*)rcx & 0x80000000u) ? (void*)((char*)rcx + 8) : *(void**)((char*)rcx + 8);
-        Elem* dst = (Elem*)((char*)buf + (uint64_t)idx * 0x18);
+        BSActorPathingMessage* dst = (BSActorPathingMessage*)((char*)buf + (uint64_t)idx * 0x18);
         if (dst) {
-            dst->m_o00 = rdx->m_o00;
-            dst->m_o08 = rdx->m_o08;
-            if (rdx->m_o08) {
-                _InterlockedIncrement((long*)((char*)rdx->m_o08 + 8));
+            dst->msgType = rdx->msgType;
+            dst->spRequest = rdx->spRequest;
+            if (rdx->spRequest) {
+                _InterlockedIncrement((long*)((char*)rdx->spRequest + 8));
             }
-            dst->m_o10 = rdx->m_o10;
-            if (rdx->m_o10) {
-                _InterlockedIncrement((long*)rdx->m_o10);
+            dst->spSolution = rdx->spSolution;
+            if (rdx->spSolution) {
+                _InterlockedIncrement((long*)rdx->spSolution);
             }
         }
     }
@@ -450,9 +450,9 @@ uint32_t BSTArray_BSPathingNode_BSScrapArrayAllocator_Add(Array* self, const voi
 // @f4 0x1424aa840
 namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add {
 struct Object;
-struct Arg1;
+struct PathManagerMessage;
 struct Elem2_0;
-struct Type3_0;
+struct PathingTaskData;
 
 struct Object
 {
@@ -460,25 +460,25 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct PathManagerMessage
 {
-	Type3_0* p0;
+	PathingTaskData* p0;
 	unsigned int u8;
 };
 
 struct Elem2_0
 {
-	Type3_0* p0;
+	PathingTaskData* p0;
 	unsigned int u8;
 	char pad0c[0x4];
 };
 
-struct Type3_0
+struct PathingTaskData
 {
 	volatile long u0;
 };
 
-unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThis, PathManagerMessage* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -490,7 +490,7 @@ unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThi
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	Type3_0* v3 = apArg1->p0;
+	PathingTaskData* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u0);
@@ -504,14 +504,14 @@ unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThi
 
 // @f4 0x1424aa8c0
 namespace ns_BSTObjectArena_Add_PathingTaskData {
-struct RefCountedValue
+struct PathingTaskData
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefHolder
 {
-    RefCountedValue* value;
+    PathingTaskData* value;
 };
 
 struct Owner
@@ -520,16 +520,16 @@ struct Owner
     uint32_t count;
 };
 
-RefCountedValue** BSTObjectArena_Reserve_PathingTaskData(void* context);
+PathingTaskData** BSTObjectArena_Reserve_PathingTaskData(void* context);
 
 uint32_t BSTObjectArena_Add_PathingTaskData(Owner* owner, RefHolder* source)
 {
-    RefCountedValue** slot = BSTObjectArena_Reserve_PathingTaskData(owner);
+    PathingTaskData** slot = BSTObjectArena_Reserve_PathingTaskData(owner);
     if (slot)
     {
         *slot = source->value;
         if (source->value)
-            _InterlockedIncrement(&source->value->refCount);
+            _InterlockedIncrement(&source->value->uiRefCount);
     }
     return owner->count - 1;
 }
@@ -821,24 +821,24 @@ Cursor* BSTObjectArena_Begin_PathingTaskData(Container* container, Cursor* resul
 
 // @f4 0x1424aacb0
 namespace ns_BSPathManager_CheckUpdateTime {
-struct Object;
+struct BSPathManager;
 
-struct Object
+struct BSPathManager
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 UpdateTimer_iStartTime;
+	unsigned __int64 UpdateTimer_iTargetTime;
 };
 
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-unsigned char BSPathManager_CheckUpdateTime(Object* apThis)
+unsigned char BSPathManager_CheckUpdateTime(BSPathManager* apThis)
 {
-	if (apThis->u10)
+	if (apThis->UpdateTimer_iTargetTime)
 	{
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = timer - apThis->u8;
-	if ((__int64)(v0) > (__int64)apThis->u10)
+	unsigned __int64 v0 = timer - apThis->UpdateTimer_iStartTime;
+	if ((__int64)(v0) > (__int64)apThis->UpdateTimer_iTargetTime)
 	{
 	return 1;
 	}

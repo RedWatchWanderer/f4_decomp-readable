@@ -65,8 +65,8 @@ extern "C" char BSRagdollContactListenerModifier_vftable[];
 extern "C" void hkbNode_ctor_hkFinishLoadedObjectFlag(void* self, int nArg);
 
 // The constructor argument record.  src: reasoned name
-struct ModifierInit {
-    int m_nValue;   // +0x00
+struct hkFinishLoadedObjectFlag {
+    int m_finishing;   // +0x00
 };
 
 // The ragdoll contact listener modifier.  src: RTTI (BSRagdollContactListenerModifier)
@@ -82,15 +82,15 @@ struct BSRagdollContactListenerModifier {
 
 // Initialises the modifier.  src: RTTI (BSRagdollContactListenerModifier)
 BSRagdollContactListenerModifier* BSRagdollContactListenerModifier_ctor_hkFinishLoadedObjectFlag(
-    BSRagdollContactListenerModifier* self, ModifierInit arg)
+    BSRagdollContactListenerModifier* self, hkFinishLoadedObjectFlag arg)
 {
-    hkbNode_ctor_hkFinishLoadedObjectFlag(self, arg.m_nValue);
+    hkbNode_ctor_hkFinishLoadedObjectFlag(self, arg.m_finishing);
 
     self->m_pVTable = BSRagdollContactListenerModifier_vftable;
     self->m_ucField70 = 0;
     self->m_uFlags30 |= 2;
 
-    if (arg.m_nValue)
+    if (arg.m_finishing)
         self->m_ucField43 = 0x77;
 
     return self;

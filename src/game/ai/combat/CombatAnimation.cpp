@@ -73,9 +73,9 @@ bool CombatAnimation_lambda_4b841932_operator_call(void* context, Entry** item)
 
 // @f4 0x140ff98b0
 namespace ns_CombatAnimation_Check {
-class Object;
+class CombatAnimation;
 
-class Object
+class CombatAnimation
 {
 
 public:
@@ -86,12 +86,12 @@ public:
 	virtual void V4();
 	virtual void V5();
 	char pad08[0x50];
-	unsigned int u58;
+	unsigned int ActionData_uiFlags;
 };
 
-void CombatAnimation_Check(Object* apThis)
+void CombatAnimation_Check(CombatAnimation* apThis)
 {
-	apThis->u58 = 1;
+	apThis->ActionData_uiFlags = 1;
 	apThis->V5();
 }
 }   // namespace ns_CombatAnimation_Check
@@ -116,11 +116,11 @@ void CombatAnimation_Execute(__int64 self)
 
 // @f4 0x140ff98e0
 namespace ns_CombatAnimation_ExecuteTween_NiPoint3 {
-class Object;
-class Type1_8;
+class CombatAnimation;
+class TESObjectREFR;
 struct Localm18;
 
-class Object
+class CombatAnimation
 {
 
 public:
@@ -130,12 +130,12 @@ public:
 	virtual void V3();
 	virtual void V4();
 	virtual unsigned char V5();
-	Type1_8* p8;
+	TESObjectREFR* ActionData_spRef;
 	char pad10[0x38];
-	unsigned __int64 u48;
+	unsigned __int64 ActionData_pAnimObjIdle;
 };
 
-class Type1_8
+class TESObjectREFR
 {
 
 public:
@@ -348,15 +348,15 @@ struct Localm18
 	char pad0c[0x4];
 };
 
-unsigned char Actor_SetupTweenerForNextIdleTargetLocAndOrient(Type1_8*, unsigned __int64, unsigned __int64, void*);
-void Actor_ClearTweenerData(Type1_8*);
+unsigned char Actor_SetupTweenerForNextIdleTargetLocAndOrient(TESObjectREFR*, unsigned __int64, unsigned __int64, void*);
+void Actor_ClearTweenerData(TESObjectREFR*);
 
-unsigned char CombatAnimation_ExecuteTween_NiPoint3(Object* apThis, unsigned __int64 auiArg1)
+unsigned char CombatAnimation_ExecuteTween_NiPoint3(CombatAnimation* apThis, unsigned __int64 auiArg1)
 {
 	Localm18 kLocalm18;
-	float r0 = apThis->p8->V199();
-	unsigned __int64 u482 = apThis->u48;
-	Type1_8* v1 = apThis->p8;
+	float r0 = apThis->ActionData_spRef->V199();
+	unsigned __int64 u482 = apThis->ActionData_pAnimObjIdle;
+	TESObjectREFR* v1 = apThis->ActionData_spRef;
 	kLocalm18.f8 = r0;
 	kLocalm18.u0 = 0;
 	unsigned char setupTweenerForNextIdleTargetLocAndOrient = Actor_SetupTweenerForNextIdleTargetLocAndOrient(v1, u482, auiArg1, &kLocalm18);
@@ -366,7 +366,7 @@ unsigned char CombatAnimation_ExecuteTween_NiPoint3(Object* apThis, unsigned __i
 	unsigned int v2 = (unsigned char)r2;
 	if (!(unsigned char)r2)
 	{
-	Actor_ClearTweenerData(apThis->p8);
+	Actor_ClearTweenerData(apThis->ActionData_spRef);
 	}
 	return (unsigned char)(unsigned char)v2;
 	}
@@ -376,28 +376,28 @@ unsigned char CombatAnimation_ExecuteTween_NiPoint3(Object* apThis, unsigned __i
 
 // @f4 0x140ff9b20
 namespace ns_CombatAnimation_CanExecute {
-struct Object;
+struct CombatAnimation;
 
-struct Object
+struct CombatAnimation
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 ActionData_spRef;
 	char pad10[0x8];
-	unsigned __int64 u18;
+	unsigned __int64 ActionData_pAction;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 void TESIdleManager_HasAction(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void CombatAnimation_CanExecute(Object* apThis)
+void CombatAnimation_CanExecute(CombatAnimation* apThis)
 {
-	TESIdleManager_HasAction(BSTSingletonSDMBase_pinstanceS_TESIdleManager, apThis->u8, apThis->u18);
+	TESIdleManager_HasAction(BSTSingletonSDMBase_pinstanceS_TESIdleManager, apThis->ActionData_spRef, apThis->ActionData_pAction);
 }
 }   // namespace ns_CombatAnimation_CanExecute
 
 // @f4 0x140ff9b40
 namespace ns_CombatAnimation_GetEventData {
-struct EventSource
+struct CombatAnimation
 {
     uint8_t header[0x60];
     uint8_t table[0x8];  // 0x60
@@ -409,7 +409,7 @@ struct EventSource
 bool AnimationSystemUtils_GetEventTimeFromClipData(void* table, void* key, void* value, int flags);
 
 // Adds the entry to the table at 0x60 when the source is ready for it.
-bool EventSource::CombatAnimation_GetEventData(void* key, void* value)
+bool CombatAnimation::CombatAnimation_GetEventData(void* key, void* value)
 {
     if (CombatAnimation_LoadClipData())
         return AnimationSystemUtils_GetEventTimeFromClipData(table, key, value, 0);
@@ -507,23 +507,23 @@ struct Sub
     char pad[0x20];
 };
 
-struct Object
+struct CombatAnimation
 {
     char pad000[8];
-    Owner* owner;     // 0x08
+    Owner* ActionData_spRef;     // 0x08
     char pad010[0x60 - 0x10];
-    Sub sub;          // 0x60
+    Sub ClipData;          // 0x60
 };
 
-bool CombatAnimation_LoadClipData(Object* self);
+bool CombatAnimation_LoadClipData(CombatAnimation* self);
 bool AnimationSystemUtils_GetAnimationTranslation(Sub* sub, Vector3* v);
 float TESObjectREFR_GetScale(Owner* owner);
 
-bool CombatAnimation_GetTranslation(Object* self, Vector3* v)
+bool CombatAnimation_GetTranslation(CombatAnimation* self, Vector3* v)
 {
-    if (CombatAnimation_LoadClipData(self) && AnimationSystemUtils_GetAnimationTranslation(&self->sub, v))
+    if (CombatAnimation_LoadClipData(self) && AnimationSystemUtils_GetAnimationTranslation(&self->ClipData, v))
     {
-        float scale = TESObjectREFR_GetScale(self->owner);
+        float scale = TESObjectREFR_GetScale(self->ActionData_spRef);
         v->x *= scale;
         v->y *= scale;
         v->z *= scale;
@@ -769,7 +769,7 @@ float CombatAnimation::GetEventTime(const BSFixedString& arEvent)
 // @f4 0x140ff9f20
 namespace ns_CombatAnimation_GetLength {
 // The object that owns the queried sub-object.
-struct Self
+struct CombatAnimation
 {
     unsigned char pad60[0x60];
     float field60;            // 0x60
@@ -779,7 +779,7 @@ extern "C" bool CombatAnimation_LoadClipData(void* self);
 extern "C" float AnimationSystemUtils_GetAnimationEndTime(float* value);
 
 // Returns the sub-object's value when the owner is ready, otherwise zero.
-extern "C" float CombatAnimation_GetLength(Self* self)
+extern "C" float CombatAnimation_GetLength(CombatAnimation* self)
 {
     if (CombatAnimation_LoadClipData(self))
         return AnimationSystemUtils_GetAnimationEndTime(&self->field60);
@@ -824,8 +824,8 @@ bool CombatAnimation_FindAnimation_float(SearchState* search, float centerX, flo
 
 // @f4 0x140ffa0d0
 namespace ns_CombatAnimation_Execute_Actor_ANIM {
-struct String {
-    void* data;
+struct BSFixedString {
+    void* pData;
 };
 
 struct ClipData {
@@ -835,11 +835,11 @@ struct ClipData {
     uint64_t unk18;
 };
 
-struct ScrapAllocator {
+struct BSScrapArrayAllocator {
     uint32_t capacity;
     uint32_t unk04;
-    ClipData* data;
-    uint32_t unk10;
+    ClipData* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unk14;
 };
 
@@ -849,8 +849,8 @@ struct Anim {
     uint64_t unk10;
     void* reference;
     uint64_t unk20;
-    String name1;
-    String name2;
+    BSFixedString name1;
+    BSFixedString name2;
     uint32_t flags;
     uint32_t unk3c;
     uint64_t unk40;
@@ -859,7 +859,7 @@ struct Anim {
     uint32_t unk54;
     uint32_t unk58;
     uint32_t unk5c;
-    ScrapAllocator allocator;
+    BSScrapArrayAllocator allocator;
     BSTArrayBase arrayBase;
     uint32_t unk7c;
     uint32_t unk80;
@@ -875,11 +875,11 @@ extern void* TESActionData_vftable[];
 extern int32_t pCombatAnimationActionArray[];
 
 void ActionInput_ctor(Anim* self, uint32_t priority, void* actor, void* action, void* target, uint32_t data);
-void BSFixedString_ctor(String* self);
-void BSFixedString_dtor(String* self);
+void BSFixedString_ctor(BSFixedString* self);
+void BSFixedString_dtor(BSFixedString* self);
 void* BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_dtor(BSTArrayBase* self);
-void BSScrapArrayAllocator_Deallocate(ScrapAllocator* self);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 void AnimationSystemUtils_UtilsClipData_dtor(ClipData* self);
 Object2* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 void ActionInput_dtor(Anim* self);
@@ -900,7 +900,7 @@ bool CombatAnimation_Execute_Actor(void* apActor, int aeAnim, uint32_t aActionDa
     _mm_store_si128((__m128i*)&anim.allocator, _mm_castps_si128(zeroVector));
     anim.unk50 = 0;
     anim.unk58 = 0;
-    anim.allocator.unk10 = 0;
+    anim.allocator.uiAllocSize = 0;
     anim.vtable = TESActionData_vftable;
     BSTArrayBase_ctor(&anim.arrayBase);
 
@@ -911,7 +911,7 @@ bool CombatAnimation_Execute_Actor(void* apActor, int aeAnim, uint32_t aActionDa
 
     bool executed = ((ExecuteFn)anim.vtable[5])(&anim);
 
-    ClipData* clip = anim.allocator.data;
+    ClipData* clip = anim.allocator.pBuffer;
     if (clip != 0) {
         uint32_t count = anim.arrayBase.size;
         if (count != 0) {
@@ -1221,19 +1221,19 @@ bool CombatMovementAnimation::FindAnimation(float minDistance, float maxDistance
 
 // @f4 0x140ffaa50
 namespace ns_CombatMovementAnimation_Execute {
-struct Object;
+struct CombatMovementAnimation;
 
-struct Object
+struct CombatMovementAnimation
 {
 	char pad00[0xa0];
-	float fa0;
+	float fMovementDirection;
 };
 
-void CombatAnimation_ExecuteTween_float(Object*, float);
+void CombatAnimation_ExecuteTween_float(CombatMovementAnimation*, float);
 
-void CombatMovementAnimation_Execute(Object* apThis)
+void CombatMovementAnimation_Execute(CombatMovementAnimation* apThis)
 {
-	CombatAnimation_ExecuteTween_float(apThis, apThis->fa0);
+	CombatAnimation_ExecuteTween_float(apThis, apThis->fMovementDirection);
 }
 }   // namespace ns_CombatMovementAnimation_Execute
 
@@ -1709,34 +1709,34 @@ namespace ns_CombatAnimation_SetEvent {
 void BSFixedString_operator_assign(BSSpinLock* lock);
 void AnimationSystemUtils_UtilsClipData_dtor(void* element);
 
-struct CombatAnimation_SetEvent_Object {
+struct CombatAnimation {
 	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
+	uint64_t ActionData_spRef;
+	uint64_t ActionData_spTargetRef;
+	uint64_t ActionData_pAction;
 	uint64_t unk20;
 	BSSpinLock lock;	// 0x28
-	uint64_t unk30;
+	uint64_t ActionData_TargetAnimEvent;
 	uint64_t unk38;
-	uint64_t unk40;
-	uint64_t unk48;
+	uint64_t ActionData_pSequence;
+	uint64_t ActionData_pAnimObjIdle;
 	uint64_t unk50;
 	uint64_t unk58;
-	uint64_t unk60;
-	uint8_t* data;		// 0x68
+	uint64_t ClipData_pScrapHeap;
+	uint8_t* ClipData_pBuffer;		// 0x68
 	uint64_t unk70;
-	uint32_t count;		// 0x78
+	uint32_t ClipData_iSize;		// 0x78
 	uint32_t unk7C;
-	uint32_t capacity;	// 0x80
+	uint32_t eState;	// 0x80
 };
 
-void CombatAnimation_SetEvent(CombatAnimation_SetEvent_Object* self)
+void CombatAnimation_SetEvent(CombatAnimation* self)
 {
 	BSFixedString_operator_assign(&self->lock);
 
-	uint8_t* element = self->data;
+	uint8_t* element = self->ClipData_pBuffer;
 	if (element != NULL) {
-		uint32_t count = self->count;
+		uint32_t count = self->ClipData_iSize;
 		if (count != 0) {
 			uintptr_t remaining = count;
 			do {
@@ -1745,10 +1745,10 @@ void CombatAnimation_SetEvent(CombatAnimation_SetEvent_Object* self)
 				--remaining;
 			} while (remaining != 0);
 		}
-		self->count = 0;
-		self->capacity = 0;
+		self->ClipData_iSize = 0;
+		self->eState = 0;
 	} else {
-		self->capacity = 0;
+		self->eState = 0;
 	}
 }
 }   // namespace ns_CombatAnimation_SetEvent

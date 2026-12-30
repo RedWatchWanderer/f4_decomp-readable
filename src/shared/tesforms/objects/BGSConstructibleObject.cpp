@@ -390,7 +390,7 @@ struct RegistryEntry {
     RegistryEntry* next;
 };
 
-struct RegisteredObject {
+struct BGSConstructibleObject {
     uint8_t unk00[0x50];
     uint8_t member50[8];
     uint8_t member58[0x20];
@@ -410,7 +410,7 @@ void TESCondition_ClearAllConditionItems(void* member);
 void BGSTypedFormValuePair_Clear(void* member);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, int seed);
 
-void BGSConstructibleObject_ClearData(RegisteredObject* object)
+void BGSConstructibleObject_ClearData(BGSConstructibleObject* object)
 {
     TESCondition_ClearAllConditionItems(object->member58);
     BGSTypedFormValuePair_Clear(object->member50);
@@ -1160,49 +1160,49 @@ struct Source_BGSConstructibleObject_CanBeCreatedOnWorkbench {
     virtual bool Query(void* key, void* extra);
 };
 
-struct Target_BGSConstructibleObject_CanBeCreatedOnWorkbench {
+struct BGSConstructibleObject {
         void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
-    void* unk28;
-    void* unk30;
+    void* pPickupSound;
+    void* pPutdownSound;
     void* unk38;
     void* unk40;
     void* unk48;
-    void* unk50;
-    void* slot58;
-        void* unk60;
-    void* key68;
+    void* pRequiredItemA;
+    void* Conditions;
+        void* pCreatedItem;
+    void* pBenchKeyword;
 };
 
-struct Holder_BGSConstructibleObject_CanBeCreatedOnWorkbench {
+struct TESFurniture {
         void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
+    void* ObjectTemplate_ItemA_pBuffer;
     void* unk40;
     void* unk48;
     void* unk50;
-    void* unk58;
-    void* unk60;
+    void* PreviewTransform_pTransform;
+    void* SoundTagComponent;
     void* unk68;
-    void* unk70;
+    void* strFullName;
     void* unk78;
-    void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
+    void* cModel;
+    void* pTexturesA;
+    void* pMaterialsA;
+    void* pAddonsA;
     void* unka0;
-    void* unka8;
+    void* pSwapForm;
     void* unkb0;
     void* unkb8;
-    void* unkc0;
+    void* pData;
     void* unkc8;
     void* unkd0;
     Source_BGSConstructibleObject_CanBeCreatedOnWorkbench source;
@@ -1212,12 +1212,12 @@ extern void* pPlayer_2;
 
 bool TESCondition_IsTrue_TESObjectREFR(void** slot, void* a, void* b);
 
-bool BGSConstructibleObject_CanBeCreatedOnWorkbench(Target_BGSConstructibleObject_CanBeCreatedOnWorkbench* self, Holder_BGSConstructibleObject_CanBeCreatedOnWorkbench* holder, bool enable) {
+bool BGSConstructibleObject_CanBeCreatedOnWorkbench(BGSConstructibleObject* self, TESFurniture* holder, bool enable) {
     bool found;
     if (holder) {
-        found = holder->source.Query(self->key68, 0);
-        if (found && self->slot58 && enable) {
-            return TESCondition_IsTrue_TESObjectREFR(&self->slot58, pPlayer_2, pPlayer_2);
+        found = holder->source.Query(self->pBenchKeyword, 0);
+        if (found && self->Conditions && enable) {
+            return TESCondition_IsTrue_TESObjectREFR(&self->Conditions, pPlayer_2, pPlayer_2);
         }
     } else {
         found = false;
@@ -1232,19 +1232,19 @@ extern "C" void* pPlayer_2;
 extern "C" bool  TESCondition_IsTrue_TESObjectREFR(void* field, void* a, void* b);
 
 // src: reasoned name
-struct Self
+struct BGSConstructibleObject
 {
     uint8_t m_auGap00[0x58];
-    void*   m_pField58;  // 0x58
+    void*   Conditions;  // 0x58
 };
 
 // src: reasoned name
-bool BGSConstructibleObject_PlayerPassesConditions(Self* self)
+bool BGSConstructibleObject_PlayerPassesConditions(BGSConstructibleObject* self)
 {
-    if (self->m_pField58)
+    if (self->Conditions)
     {
         void* global = pPlayer_2;
-        if (!TESCondition_IsTrue_TESObjectREFR(&self->m_pField58, global, global))
+        if (!TESCondition_IsTrue_TESObjectREFR(&self->Conditions, global, global))
             return false;
     }
 
@@ -1284,10 +1284,10 @@ struct CollectionContext
     uint32_t request;
 };
 
-struct FormCollection
+struct BGSConstructibleObject
 {
     uint8_t formState[0x50];
-    LeveledEntries* leveledEntries;
+    LeveledEntries* pRequiredItemA;
 
     void BGSConstructibleObject_CalcRequiredItemListForTier(CollectedForms* result, uint32_t request);
 };
@@ -1295,10 +1295,10 @@ struct FormCollection
 void BGSTypedFormValuePair_Clear(CollectedForms* result);
 uint32_t BGSConstructibleObject_lambda_8bb27b98_operator_call(CollectionContext* context, Form* form, uint32_t entryInfo);
 
-void FormCollection::BGSConstructibleObject_CalcRequiredItemListForTier(CollectedForms* result, uint32_t request)
+void BGSConstructibleObject::BGSConstructibleObject_CalcRequiredItemListForTier(CollectedForms* result, uint32_t request)
 {
     BGSTypedFormValuePair_Clear(result);
-    LeveledEntries* list = leveledEntries;
+    LeveledEntries* list = pRequiredItemA;
     CollectionContext context = { result, request };
     if (list)
     {
@@ -1318,15 +1318,15 @@ namespace ns_BGSConstructibleObject_RefHasRequiredItems_BSTArray {
 extern "C" bool TESObjectREFR_MakeInventoryChanges(void* self);
 extern "C" bool BGSConstructibleObject_ListHasRequiredItems(void* self, void* a, void* b, uint8_t c);
 
-struct Cls {
+struct TESObjectREFR {
     uint8_t unk00[0xf8];
-    void* unk_f8;
+    void* pInventoryList;
 };
 
-extern "C" bool BGSConstructibleObject_RefHasRequiredItems_BSTArray(void* self, Cls* obj, void* a, uint8_t b)
+extern "C" bool BGSConstructibleObject_RefHasRequiredItems_BSTArray(void* self, TESObjectREFR* obj, void* a, uint8_t b)
 {
     if (TESObjectREFR_MakeInventoryChanges(obj)) {
-        if (BGSConstructibleObject_ListHasRequiredItems(self, obj->unk_f8, a, b)) {
+        if (BGSConstructibleObject_ListHasRequiredItems(self, obj->pInventoryList, a, b)) {
             return true;
         }
     }
@@ -1468,21 +1468,21 @@ namespace ns_BGSConstructibleObject_RefHasRequiredItems {
 extern "C" bool TESObjectREFR_MakeInventoryChanges(void* self);
 extern "C" bool BGSConstructibleObject_ListHasRequiredItems(void* self, void* a, void* b, uint8_t c);
 
-struct Cls {
+struct BGSConstructibleObject {
     uint8_t unk00[0x50];
-    void* unk50;
+    void* pRequiredItemA;
 };
 
-struct Cls_arg {
+struct TESObjectREFR {
     uint8_t unk00[0xf8];
-    void* unk_f8;
+    void* pInventoryList;
 };
 
-extern "C" bool BGSConstructibleObject_RefHasRequiredItems(Cls* self, Cls_arg* arg, void* r8, uint8_t r9)
+extern "C" bool BGSConstructibleObject_RefHasRequiredItems(BGSConstructibleObject* self, TESObjectREFR* arg, void* r8, uint8_t r9)
 {
-    void* rbp = self->unk50;
+    void* rbp = self->pRequiredItemA;
     if (TESObjectREFR_MakeInventoryChanges(arg)) {
-        if (BGSConstructibleObject_ListHasRequiredItems(rbp, arg->unk_f8, r8, r9)) {
+        if (BGSConstructibleObject_ListHasRequiredItems(rbp, arg->pInventoryList, r8, r9)) {
             return true;
         }
     }
@@ -2151,7 +2151,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -2162,7 +2162,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_ComponentFinder(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_ComponentFinder on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_ComponentFinder(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_ComponentFinder(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_ComponentFinder(items, argument);
@@ -3347,13 +3347,13 @@ void BSTScatterTableKernel_NoOpFunctor_BGSArtObject()
 
 // @f4 0x1402ea6a0
 namespace ns_RecipeFinder_QFound {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+struct RecipeFinder {
+    uint64_t pSearch;
+    void* pFound;
 };
 
-void* RecipeFinder_QFound(UnkObject* self) {
-    return self->unk08;
+void* RecipeFinder_QFound(RecipeFinder* self) {
+    return self->pFound;
 }
 }   // namespace ns_RecipeFinder_QFound
 

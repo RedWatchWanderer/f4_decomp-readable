@@ -1086,19 +1086,19 @@ extern void IPathBuilderTracker_Error(IPathBuilderTracker *self, const char *apF
 extern void IPathBuilderTracker_Warning(IPathBuilderTracker *self, const char *apFormatString, ...);
 
 class NullPathBuilderTracker : public IPathBuilderTracker {};
-struct PathFilter {
-  virtual ~PathFilter();
+struct BSPathingLockData {
+  virtual ~BSPathingLockData();
   volatile long refCount;
 };
 
 struct BSPathSmootherRayCastParams {
   float fCost;
-  PathFilter *pFilter;
+  BSPathingLockData *pFilter;
   bool bCheckHeight;
   bool bUseCost;
   BSPathSmootherRayCastParams() : pFilter(0) {}
   ~BSPathSmootherRayCastParams() {
-    PathFilter *p = pFilter;
+    BSPathingLockData *p = pFilter;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
       delete p;
   }

@@ -1600,10 +1600,10 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_58 {
 struct ItemForm;
 struct ItemInstanceData;
 
-struct ObjectInstance
+struct BGSObjectInstance
 {
-    ItemForm* form;
-    ItemInstanceData* data;
+    ItemForm* pObject;
+    ItemInstanceData* spInstanceData;
 };
 
 struct CastTiming
@@ -1628,7 +1628,7 @@ struct OffensiveStaffItem
 {
     const void* dispatch;
     uint32_t references;
-    ObjectInstance instance;
+    BGSObjectInstance instance;
     InventorySelection selection;
 
     CastTiming& GetCastTiming()
@@ -1644,7 +1644,7 @@ extern const void* NiRefObject_vftable[];
 extern const void* CombatInventoryItem_vftable[];
 extern const void* CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive[];
 extern long NiRefObject_ms_uiObjects;
-ObjectInstance* BGSObjectInstance_ctor_TESForm(ObjectInstance* instance, ItemForm* form, ItemInstanceData* data);
+BGSObjectInstance* BGSObjectInstance_ctor_TESForm(BGSObjectInstance* instance, ItemForm* form, ItemInstanceData* data);
 
 OffensiveStaffItem* OffensiveStaffItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive()
 {
@@ -1843,10 +1843,10 @@ CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatI
 // @f4 0x141068d60
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster {
 struct MagicEffect;
-struct ChargeRange
+struct CombatRange
 {
-    float minimum;
-    float maximum;
+    float fMinRange;
+    float fMaxRange;
 };
 
 struct MagicInventoryItem
@@ -1857,7 +1857,7 @@ struct MagicInventoryItem
     uint32_t castingFlags;
     float castingCost;
     float charge;
-    ChargeRange chargeRange;
+    CombatRange chargeRange;
 };
 
 extern const void* const CombatInventoryItemMagic_vftable[];
@@ -2402,19 +2402,19 @@ CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatI
 
 // @f4 0x1410693d0
 namespace ns_CombatInventoryItemMagic_ctor_CombatMagicCaster {
-struct Object;
+struct CombatInventoryItemMagic;
 struct Arg1;
 
 #pragma pack(push, 1)
-struct Object
+struct CombatInventoryItemMagic
 {
 	void** pVtable;
 	char pad08[0x30];
-	unsigned __int64 u38;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned __int64 u4c;
+	unsigned __int64 pEffect;
+	unsigned int fDuration;
+	unsigned int fMagnitude;
+	unsigned int fCost;
+	unsigned __int64 Range;
 };
 #pragma pack(pop)
 
@@ -2433,15 +2433,15 @@ struct Arg1
 extern void* CombatInventoryItemMagic_vftable[];
 void CombatInventoryItem_ctor();
 
-Object* CombatInventoryItemMagic_ctor_CombatMagicCaster(Object* apThis, Arg1* apArg1)
+CombatInventoryItemMagic* CombatInventoryItemMagic_ctor_CombatMagicCaster(CombatInventoryItemMagic* apThis, Arg1* apArg1)
 {
 	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemMagic_vftable;
-	apThis->u38 = apArg1->u38;
-	apThis->u40 = apArg1->u40;
-	apThis->u44 = apArg1->u44;
-	apThis->u48 = apArg1->u48;
-	apThis->u4c = apArg1->u4c;
+	apThis->pEffect = apArg1->u38;
+	apThis->fDuration = apArg1->u40;
+	apThis->fMagnitude = apArg1->u44;
+	apThis->fCost = apArg1->u48;
+	apThis->Range = apArg1->u4c;
 	return apThis;
 }
 }   // namespace ns_CombatInventoryItemMagic_ctor_CombatMagicCaster
@@ -2530,10 +2530,10 @@ namespace ns_CombatInventoryItemPotion_ctor_CombatMagicCaster_2 {
 struct ItemForm;
 struct ItemInstanceData;
 
-struct ObjectInstance
+struct BGSObjectInstance
 {
-    ItemForm* form;
-    ItemInstanceData* data;
+    ItemForm* pObject;
+    ItemInstanceData* spInstanceData;
 };
 
 struct PotionTiming
@@ -2558,7 +2558,7 @@ struct CombatInventoryItemPotion
 {
     const void* dispatch;
     uint32_t references;
-    ObjectInstance instance;
+    BGSObjectInstance instance;
     InventorySelection selection;
 
     PotionTiming& GetPotionTiming()
@@ -2574,7 +2574,7 @@ extern const void* NiRefObject_vftable[];
 extern const void* CombatInventoryItem_vftable[];
 extern const void* CombatInventoryItemPotion_vftable[];
 extern long NiRefObject_ms_uiObjects;
-ObjectInstance* BGSObjectInstance_ctor_TESForm(ObjectInstance* instance, ItemForm* form, ItemInstanceData* data);
+BGSObjectInstance* BGSObjectInstance_ctor_TESForm(BGSObjectInstance* instance, ItemForm* form, ItemInstanceData* data);
 
 CombatInventoryItemPotion* CombatInventoryItemPotion::CombatInventoryItemPotion_ctor_CombatMagicCaster()
 {
@@ -2681,10 +2681,10 @@ public:
     char pad08[0x38 - 0x8];
 };
 
-struct CombatMagicPair
+struct CombatRange
 {
-    uint32_t first;
-    uint32_t second;
+    uint32_t fMinRange;
+    uint32_t fMaxRange;
 };
 
 // src: RTTI (vtable ??_7CombatInventoryItemMagic@@6B@)
@@ -2698,7 +2698,7 @@ public:
     uint32_t value40;               // 0x40
     uint32_t value44;               // 0x44
     uint32_t value48;               // 0x48
-    CombatMagicPair pair; // 0x4C
+    CombatRange pair; // 0x4C
 };
 
 // src: RTTI (vtable ??_7CombatInventoryItemStaff@@6B@)
@@ -2792,14 +2792,14 @@ CombatMagicCasterDisarm* CombatMagicCasterDisarm_ctor(CombatMagicCasterDisarm* c
 
 // @f4 0x141069bb0
 namespace ns_CombatMagicCasterOffensive_ctor {
-struct CombatItem;
+struct CombatInventoryItemMagic;
 struct MagicEffect;
-typedef MagicEffect* (*GetEffectMethod)(CombatItem* item);
+typedef MagicEffect* (*GetEffectMethod)(CombatInventoryItemMagic* item);
 
-struct CombatItem
+struct CombatInventoryItemMagic
 {
     const GetEffectMethod* dispatch;
-    long references;
+    long m_uiRefCount;
 
     MagicEffect* GetEffect() { return dispatch[22](this); }
 };
@@ -2810,14 +2810,14 @@ struct CombatMagicCasterOffensive
     long references;
 
     struct CasterInput {
-        CombatItem* item;
+        CombatInventoryItemMagic* item;
         MagicEffect* effect;
 
-        void Initialize(CombatItem* source)
+        void Initialize(CombatInventoryItemMagic* source)
         {
             item = source;
             if (source) {
-                _InterlockedIncrement(&source->references);
+                _InterlockedIncrement(&source->m_uiRefCount);
             }
             effect = item->GetEffect();
         }
@@ -2844,7 +2844,7 @@ extern const void* CombatMagicCaster_vftable[];
 extern const void* CombatMagicCasterOffensive_vftable[];
 extern long NiRefObject_ms_uiObjects;
 
-CombatMagicCasterOffensive* CombatMagicCasterOffensive_ctor(CombatMagicCasterOffensive* caster, CombatItem* item)
+CombatMagicCasterOffensive* CombatMagicCasterOffensive_ctor(CombatMagicCasterOffensive* caster, CombatInventoryItemMagic* item)
 {
     caster->references = 0;
     caster->dispatch = NiRefObject_vftable;
@@ -2859,25 +2859,25 @@ CombatMagicCasterOffensive* CombatMagicCasterOffensive_ctor(CombatMagicCasterOff
 
 // @f4 0x141069f80
 namespace ns_CombatMagicCasterWard_ctor {
-struct Object;
-struct Object2;
+struct CombatMagicCasterWard;
+struct CombatInventoryItemMagic;
 struct Object3;
 
-struct Object
+struct CombatMagicCasterWard
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
-    Object3* m10; // +0x10
-    void* m18; // +0x18
-    unsigned int m20; // +0x20
-    unsigned int m24; // +0x24
+    Object3* spMagicItem; // +0x10
+    void* pMagic; // +0x18
+    unsigned int CooldownTimer_fStartTime; // +0x20
+    unsigned int CooldownTimer_fTargetTime; // +0x24
 };
 
-struct Object2
+struct CombatInventoryItemMagic
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
@@ -2904,7 +2904,7 @@ struct Object3
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
-    virtual void* vf22(Object2*);
+    virtual void* vf22(CombatInventoryItemMagic*);
 };
 
 
@@ -2913,21 +2913,21 @@ extern unsigned char NiRefObject_vftable[];
 extern unsigned char CombatMagicCaster_vftable[];
 extern unsigned char CombatMagicCasterWard_vftable[];
 
-void* CombatMagicCasterWard_ctor(Object* apArg1, Object2* apArg2)
+void* CombatMagicCasterWard_ctor(CombatMagicCasterWard* apArg1, CombatInventoryItemMagic* apArg2)
 {
-    apArg1->m8 = 0;
+    apArg1->m_uiRefCount = 0;
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = CombatMagicCaster_vftable;
-    (&apArg1->m10)[0] = (Object3*)apArg2;
+    (&apArg1->spMagicItem)[0] = (Object3*)apArg2;
     if (apArg2 != 0)
     {
-        _InterlockedIncrement((long*)&apArg2->m8);
+        _InterlockedIncrement((long*)&apArg2->m_uiRefCount);
     }
-    apArg1->m18 = apArg1->m10->vf22(apArg2);
+    apArg1->pMagic = apArg1->spMagicItem->vf22(apArg2);
     apArg1->m0 = CombatMagicCasterWard_vftable;
-    (&apArg1->m20)[0] = 0xff7fffff;
-    apArg1->m24 = 0xff7fffff;
+    (&apArg1->CooldownTimer_fStartTime)[0] = 0xff7fffff;
+    apArg1->CooldownTimer_fTargetTime = 0xff7fffff;
     return apArg1;
 }
 }   // namespace ns_CombatMagicCasterWard_ctor
@@ -4105,7 +4105,7 @@ void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagi
 
 // @f4 0x14106bfb0
 namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterScript {
-class RefObject
+class TBO_InstanceData
 {
 public:
     virtual void Destroy(uint32_t flags);
@@ -4115,14 +4115,14 @@ public:
 struct Object
 {
     char pad00[0x18];
-    RefObject* held;      // 0x18
+    TBO_InstanceData* held;      // 0x18
 };
 
 void CombatObjectBase_dtor(Object* object) throw();
 
 void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterScript(Object* object)
 {
-    RefObject* held = object->held;
+    TBO_InstanceData* held = object->held;
     if (held && _InterlockedDecrement(&held->refCount) == 0)
         held->Destroy(1);
     CombatObjectBase_dtor(object);
@@ -4471,7 +4471,7 @@ void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagic
 namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 // A reference-counted object: its first virtual method disposes of it and its
 // thread-safe count lives just after the vtable pointer.
-struct RefCountedObject {
+struct TBO_InstanceData {
     virtual void Release(int freeMemory) = 0;
     volatile long refCount;
 };
@@ -4479,14 +4479,14 @@ struct RefCountedObject {
 // Its owner keeps a pointer to that object at offset 0x18.
 struct RefCountOwner {
     unsigned char reserved[0x18];
-    RefCountedObject* object;
+    TBO_InstanceData* object;
 };
 
 void CombatObjectBase_dtor(RefCountOwner* owner);
 
 void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate(RefCountOwner* owner)
 {
-    RefCountedObject* object = owner->object;
+    TBO_InstanceData* object = owner->object;
     if (object != nullptr) {
         if (_InterlockedDecrement(&object->refCount) == 0)
             object->Release(1);
@@ -4664,19 +4664,19 @@ namespace ns_CombatInventoryItemPotion_dtor {
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemPotion {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemPotion_dtor();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemPotion_dtor()
+void CombatInventoryItemPotion::CombatInventoryItemPotion_dtor()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4688,18 +4688,18 @@ void Object::CombatInventoryItemPotion_dtor()
 namespace ns_CombatInventoryItemScroll_dtor {
 
 // Owner of a counted reference at 0x18.
-struct ReferenceHolder
+struct CombatInventoryItemScroll
 {
     uint8_t headerData[0x18];
-    RefObject* reference;  // 0x18
+    RefObject* Item_spInstanceData;  // 0x18
 };
 
-void CombatObjectBase_dtor(ReferenceHolder* holder);
+void CombatObjectBase_dtor(CombatInventoryItemScroll* holder);
 
 // Drops the held reference, deleting the object on the last release, then finishes tearing the holder down.
-void CombatInventoryItemScroll_dtor(ReferenceHolder* holder)
+void CombatInventoryItemScroll_dtor(CombatInventoryItemScroll* holder)
 {
-    RefObject* reference = holder->reference;
+    RefObject* reference = holder->Item_spInstanceData;
     if (reference && _InterlockedDecrement(&reference->refCount) == 0)
         delete reference;
     CombatObjectBase_dtor(holder);
@@ -4712,19 +4712,19 @@ namespace ns_CombatInventoryItemStaff_dtor {
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
-struct Object {
+struct CombatInventoryItemStaff {
     void CombatObjectBase_dtor();  // the base destructor
     void CombatInventoryItemStaff_dtor();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
-    uint64_t          unk10;   // 10
-    Shared* shared;  // 18
+    uint64_t          Item_pObject;   // 10
+    Shared* Item_spInstanceData;  // 18
 };
 
-void Object::CombatInventoryItemStaff_dtor()
+void CombatInventoryItemStaff::CombatInventoryItemStaff_dtor()
 {
-    Shared* object = shared;
+    Shared* object = Item_spInstanceData;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         delete object;
     }
@@ -4735,7 +4735,7 @@ void Object::CombatInventoryItemStaff_dtor()
 // @f4 0x14106c450
 namespace ns_CombatMagicCasterArmor_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -4746,7 +4746,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4758,7 +4758,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -4769,7 +4769,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 // @f4 0x14106c490
 namespace ns_CombatMagicCasterBoundItem_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -4780,7 +4780,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4792,7 +4792,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -4803,7 +4803,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 // @f4 0x14106c4d0
 namespace ns_CombatMagicCasterChameleon_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -4814,7 +4814,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4826,7 +4826,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -4837,7 +4837,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 // @f4 0x14106c510
 namespace ns_CombatMagicCasterCloak_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -4848,7 +4848,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4860,7 +4860,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -4871,7 +4871,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 // @f4 0x14106c550
 namespace ns_CombatMagicCasterDisarm_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -4882,7 +4882,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4894,7 +4894,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -4905,7 +4905,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 // @f4 0x14106c590
 namespace ns_CombatMagicCasterInvisibility_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -4916,7 +4916,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4928,7 +4928,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -4939,7 +4939,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 // @f4 0x14106c5d0
 namespace ns_CombatMagicCasterLight_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -4950,7 +4950,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4962,7 +4962,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -4973,7 +4973,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 // @f4 0x14106c610
 namespace ns_CombatMagicCasterOffensive_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -4984,7 +4984,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -4996,7 +4996,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -5007,7 +5007,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 // @f4 0x14106c650
 namespace ns_CombatMagicCasterParalyze_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -5018,7 +5018,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -5030,7 +5030,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -5041,7 +5041,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 // @f4 0x14106c690
 namespace ns_CombatMagicCasterRestore_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -5052,7 +5052,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -5064,7 +5064,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -5112,7 +5112,7 @@ void CombatMagicCaster::CombatMagicCasterScript_dtor()
 // @f4 0x14106c710
 namespace ns_CombatMagicCasterStagger_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -5123,7 +5123,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -5135,7 +5135,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -5146,7 +5146,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 // @f4 0x14106c750
 namespace ns_CombatMagicCasterSummon_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -5157,7 +5157,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -5169,7 +5169,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -5180,7 +5180,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 // @f4 0x14106c790
 namespace ns_CombatMagicCasterTargetEffect_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -5191,7 +5191,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -5203,7 +5203,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -5214,7 +5214,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 // @f4 0x14106c7d0
 namespace ns_CombatMagicCasterWard_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -5225,7 +5225,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -5237,7 +5237,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }

@@ -2091,12 +2091,12 @@ struct Locker {
     Locker(CRITICAL_SECTION* c) throw() : cs(c) { EnterCriticalSection(cs); }
     ~Locker() throw() { LeaveCriticalSection(cs); }
 };
-struct Manager {
+struct MemoryHeapPT {
     char pad[0x88]; ListNode root; CRITICAL_SECTION cs; void* pad3; Timer* timer;
     void Scaleform_MemoryHeapPT_checkIntegrity();
 };
 void Scaleform_HeapPT_FreeBin_CheckIntegrity(void*, void*);
-void Manager::Scaleform_MemoryHeapPT_checkIntegrity() {
+void MemoryHeapPT::Scaleform_MemoryHeapPT_checkIntegrity() {
     Locker lock(&cs);
     Scaleform_HeapPT_FreeBin_CheckIntegrity(timer->clock, timer->arg);
     for (Item* p = (Item*)root.next; p != ToItem(&root); p = (Item*)((ItemBase*)p)->node.next) p->Update();

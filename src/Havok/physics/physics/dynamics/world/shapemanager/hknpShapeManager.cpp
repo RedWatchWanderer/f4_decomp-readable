@@ -1476,18 +1476,18 @@ public:
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-struct ValueBufferOwner {
-    void* unk00;
-    void* unk08;
+struct MutableShapeInfo {
+    void* m_shapeManager;
+    void* m_shape;
     void* data;
     uint32_t unk18;
     int32_t count;
 };
 void hknpShapeManager_MutableShapeInfo_deinit(Owner*);
 
-void hknpShapeManager_MutableShapeInfo_dtor(ValueBufferOwner* buffer)
+void hknpShapeManager_MutableShapeInfo_dtor(MutableShapeInfo* buffer)
 {
-    if (buffer->unk08 != 0)
+    if (buffer->m_shape != 0)
         hknpShapeManager_MutableShapeInfo_deinit(reinterpret_cast<Owner*>(buffer));
 
     int32_t count = buffer->count;
@@ -1505,11 +1505,11 @@ void hknpShapeManager_MutableShapeInfo_dtor(ValueBufferOwner* buffer)
 
 // @f4 0x141750220
 namespace ns_hknpShapeManager_MutableShapeInfo_init {
-struct Object;
-struct Object2;
+struct MutableShapeInfo;
+struct hknpShape;
 struct Object3;
 
-struct Object
+struct MutableShapeInfo
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -1517,7 +1517,7 @@ struct Object
     unsigned char m20; // +0x20
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -1526,7 +1526,7 @@ struct Object2
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual Object3* vf7(Object2*);
+    virtual Object3* vf7(hknpShape*);
 };
 
 struct Object3
@@ -1537,10 +1537,10 @@ struct Object3
 
 void hknpShapeManager_MutableShapeInfo_onShapeMutated();
 void hknpShapeManager_MutableShapeInfo_onShapeDestroyed();
-void hkSignal1_subscribe_uchar(Object3*, Object*, void (*)(), const char*);
-void hkSignal0_subscribe(void*, Object*, void (*)(), const char*);
+void hkSignal1_subscribe_uchar(Object3*, MutableShapeInfo*, void (*)(), const char*);
+void hkSignal0_subscribe(void*, MutableShapeInfo*, void (*)(), const char*);
 
-void hknpShapeManager_MutableShapeInfo_init(Object* apArg1, Object2* apArg2)
+void hknpShapeManager_MutableShapeInfo_init(MutableShapeInfo* apArg1, hknpShape* apArg2)
 {
     apArg1->m8 = apArg2;
     apArg1->m20 = 0;
@@ -1552,7 +1552,7 @@ void hknpShapeManager_MutableShapeInfo_init(Object* apArg1, Object2* apArg2)
 
 // @f4 0x141750290
 namespace ns_hknpShapeManager_MutableShapeInfo_deinit {
-struct Owner
+struct MutableShapeInfo
 {
     uint64_t unk00;
     void* unk08;
@@ -1576,7 +1576,7 @@ extern uint8_t hknpShapeManager_MutableShapeInfo_onShapeDestroyed;
 void hkSignal1_unsubscribe_uchar(void* target, void* out, void* owner, void* callback);
 void hkSignal0_unsubscribe(void* target, void* out, void* owner, void* callback);
 
-void hknpShapeManager_MutableShapeInfo_deinit(Owner* owner)
+void hknpShapeManager_MutableShapeInfo_deinit(MutableShapeInfo* owner)
 {
     Target* target = (Target*)owner->unk08;
     void* result = target->unk38();
@@ -1616,27 +1616,27 @@ void hknpShapeManager::MutableShapeInfo::hknpShapeManager_MutableShapeInfo_onSha
 
 // @f4 0x141750320
 namespace ns_hknpShapeManager_MutableShapeInfo_onShapeDestroyed {
-struct Object;
-struct Object2;
+struct MutableShapeInfo;
+struct hknpShapeManager;
 
-struct Object
+struct MutableShapeInfo
 {
-    Object2* m0; // +0x0
+    hknpShapeManager* m0; // +0x0
 };
 
-struct Object2
+struct hknpShapeManager
 {
     uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+    unsigned char m_isAnyShapeMutated; // +0x20
 };
 
 void hknpShapeManager_MutableShapeInfo_deinit(void*);
 
-void* hknpShapeManager_MutableShapeInfo_onShapeDestroyed(Object* apArg1)
+void* hknpShapeManager_MutableShapeInfo_onShapeDestroyed(MutableShapeInfo* apArg1)
 {
     hknpShapeManager_MutableShapeInfo_deinit(apArg1);
     void* value = apArg1->m0;
-    apArg1->m0->m20 = 1;
+    apArg1->m0->m_isAnyShapeMutated = 1;
     return value;
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_onShapeDestroyed
@@ -2062,7 +2062,7 @@ namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -2071,7 +2071,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hknpShapeManager_MutableShapeInfo_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hknpShapeManager_MutableShapeInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

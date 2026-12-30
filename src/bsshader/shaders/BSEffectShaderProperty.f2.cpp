@@ -11,7 +11,7 @@ struct BSEffectShaderProperty_SetMaterialAlpha_Data
 };
 
 // Reasoned: sets the data's value (at 0x58 -> 0x54), never below 0.
-struct BSEffectShaderProperty_SetMaterialAlpha_Owner
+struct BSEffectShaderProperty
 {
     void BSEffectShaderProperty_SetMaterialAlpha(float value);
 
@@ -19,7 +19,7 @@ struct BSEffectShaderProperty_SetMaterialAlpha_Owner
     BSEffectShaderProperty_SetMaterialAlpha_Data* data; // 0x58
 };
 
-void BSEffectShaderProperty_SetMaterialAlpha_Owner::BSEffectShaderProperty_SetMaterialAlpha(float value)
+void BSEffectShaderProperty::BSEffectShaderProperty_SetMaterialAlpha(float value)
 {
     data->value = value < 0.0f ? 0.0f : value;
 }

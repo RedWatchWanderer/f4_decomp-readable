@@ -91,7 +91,7 @@ struct DeformationBuffer
 struct PositionNormalBlock { float values[96]; };
 struct PositionNormalTangentBlock { float values[192]; };
 
-struct MeshDeformPNTOperator : DeformOperator
+struct hclObjectSpaceMeshMeshDeformPNTOperator : DeformOperator
 {
     DeformationBuffer<PositionNormalBlock> positionNormalBlocks;
     DeformationBuffer<PositionNormalTangentBlock> positionNormalTangentBlocks;
@@ -99,7 +99,7 @@ struct MeshDeformPNTOperator : DeformOperator
     void hclObjectSpaceMeshMeshDeformPNTOperator_dtor();
 };
 
-void MeshDeformPNTOperator::hclObjectSpaceMeshMeshDeformPNTOperator_dtor()
+void hclObjectSpaceMeshMeshDeformPNTOperator::hclObjectSpaceMeshMeshDeformPNTOperator_dtor()
 {
     dispatch = hclObjectSpaceMeshMeshDeformPNTOperator_vftable;
     positionNormalTangentBlocks.ClearAndDeallocate();

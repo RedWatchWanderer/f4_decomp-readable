@@ -56,12 +56,12 @@ void* Obj::hkArrayBase_hkcdStaticPvs_BlockHeader_ctor()
 
 // @f4 0x141def0f0
 namespace ns_hkcdStaticPvs_ctor {
-struct Obj
+struct hkcdStaticPvs
 {
     void* hkcdStaticPvs_ctor();
 };
 
-void* Obj::hkcdStaticPvs_ctor()
+void* hkcdStaticPvs::hkcdStaticPvs_ctor()
 {
     return this;
 }
@@ -159,7 +159,7 @@ namespace ns_hkArrayBase_hkcdStaticPvs_BlockHeader_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -168,7 +168,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkcdStaticPvs_BlockHeader_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkcdStaticPvs_BlockHeader_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

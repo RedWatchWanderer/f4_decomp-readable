@@ -1737,23 +1737,23 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct BSPathingDoor {
     void** vtable;
     volatile long refCount;
 };
 
 struct Cls {
     uint8_t unk00[0x10];
-    RefCounted* ref;
+    BSPathingDoor* ref;
 };
 
 extern "C" Cls* AStarNode_scalar_deleting_dtor_BSNavmeshInfo(Cls* self, uint32_t flags)
 {
-    RefCounted* ref = self->ref;
+    BSPathingDoor* ref = self->ref;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             ref->vtable[0];
-            reinterpret_cast<void(*)(RefCounted*, int)>(ref->vtable[0])(ref, 1);
+            reinterpret_cast<void(*)(BSPathingDoor*, int)>(ref->vtable[0])(ref, 1);
         }
     }
     if (flags & 1) {
@@ -2609,7 +2609,7 @@ int MovementPathManagerArbiter::TrackAgent(void* path, float radius, void* agent
 // @f4 0x1424fe760
 namespace ns_BSNavmeshInfo_IsAttached {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct BSPathingCell {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -2623,15 +2623,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x50.  src: reasoned name
-struct Owner {
+struct BSNavmeshInfo {
     char unknown000[0x50];
-    Part* part;
+    BSPathingCell* part;
 
     bool BSNavmeshInfo_IsAttached() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::BSNavmeshInfo_IsAttached() const
+bool BSNavmeshInfo::BSNavmeshInfo_IsAttached() const
 {
     return part && part->Check();
 }
@@ -2640,7 +2640,7 @@ bool Owner::BSNavmeshInfo_IsAttached() const
 // @f4 0x1424fe790
 namespace ns_BSPathingLocation_IsAttached {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct BSPathingCell {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -2654,15 +2654,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x20.  src: reasoned name
-struct Owner {
+struct BSPathingLocation {
     char unknown000[0x20];
-    Part* part;
+    BSPathingCell* part;
 
     bool BSPathingLocation_IsAttached() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::BSPathingLocation_IsAttached() const
+bool BSPathingLocation::BSPathingLocation_IsAttached() const
 {
     return part && part->Check();
 }

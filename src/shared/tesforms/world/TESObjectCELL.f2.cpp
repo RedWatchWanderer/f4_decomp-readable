@@ -57,15 +57,15 @@ struct CellGameSettings
     bool    keepFlag40;          // +0x100a
 };
 
-struct ExteriorData
+struct EXTERIOR_DATA
 {
-    int32_t  cellX;              // +0x00
-    int32_t  cellY;              // +0x04
-    uint8_t* heights;            // +0x08
-    void*    navData;            // +0x10
-    float    maxHeight;          // +0x18
-    float    worldX;             // +0x1c
-    float    worldY;             // +0x20
+    int32_t  iCellX;              // +0x00
+    int32_t  iCellY;              // +0x04
+    uint8_t* pMaxHeightData;            // +0x08
+    void*    pLODVisData;            // +0x10
+    float    MaxHeight;          // +0x18
+    float    fWorldX;             // +0x1c
+    float    fWorldY;             // +0x20
     uint8_t  flags;              // +0x24
 };
 
@@ -76,22 +76,22 @@ struct CellGrid
     uint8_t flags;
 };
 
-struct CellLighting
+struct INTERIOR_DATA
 {
     uint32_t unk00[2];
-    uint32_t ambient;            // +0x08
+    uint32_t iFogColorNear;            // +0x08
     uint32_t unk0c[15];
-    uint32_t directional;        // +0x48
+    uint32_t iFogColorFar;        // +0x48
     uint32_t unk4c[3];
-    uint32_t imageSpace;         // +0x58
-    float    fogNear;            // +0x5c
-    float    fogFar;             // +0x60
-    uint32_t fogColorFar;        // +0x64
-    uint32_t fogColorHigh;       // +0x68
+    uint32_t uiLightingTemplateInheritanceFlags;         // +0x58
+    float    fFogHeightMid;            // +0x5c
+    float    fFogHeightRange;             // +0x60
+    uint32_t iFogColorHighNear;        // +0x64
+    uint32_t iFogColorHighFar;       // +0x68
     uint32_t unk6c[5];
-    float    fogHighNear;        // +0x80
-    float    fogHighFar;         // +0x84
-    uint32_t unk88;
+    float    fFogFarHeightMid;        // +0x80
+    float    fFogFarHeightRange;         // +0x84
+    uint32_t iInteriorOffset;
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -103,9 +103,9 @@ struct ContextSave
     uint32_t old;
 };
 
-struct ScrapBuffer
+struct AutoScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
 
@@ -163,13 +163,13 @@ void    TESForm_LoadVMData(TESObjectCELL* form, TESFile* file);
 void    TESForm_LoadSoundTagComponent(TESObjectCELL* form, TESFile* file);
 void    TESObjectCELL_CreateCellData(TESObjectCELL* cell);
 void    TESObjectCELL_SetInteriorOffset(TESObjectCELL* cell, TESFile* file, uint32_t index);
-ExteriorData* TESObjectCELL_GetExteriorData(TESObjectCELL* cell);
-CellLighting* TESObjectCELL_GetInteriorData(TESObjectCELL* cell);
+EXTERIOR_DATA* TESObjectCELL_GetExteriorData(TESObjectCELL* cell);
+INTERIOR_DATA* TESObjectCELL_GetInteriorData(TESObjectCELL* cell);
 void    TESFullName_LoadFullNameChunk(TESFullName* fullName, TESFile* file);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    ExtraDataList_Load(ExtraDataList* list, TESFile* file, TESObjectCELL* owner);
-void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
-void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 uint8_t* operator_new_array(uint32_t size);
 void*   AllocateDefaultAlignedBytes(size_t size);
 void*   BGSTerrainVisibilityData_ctor_BSBitField(void* data, uint32_t value);
@@ -223,17 +223,17 @@ bool TESObjectCELL::Load(TESFile* file)
             break;
         case 'CLCX':
             {
-                ExteriorData* data = TESObjectCELL_GetExteriorData(this);
+                EXTERIOR_DATA* data = TESObjectCELL_GetExteriorData(this);
                 if (data) {
                     CellGrid grid;
-                    grid.x = data->cellX;
-                    grid.y = data->cellY;
+                    grid.x = data->iCellX;
+                    grid.y = data->iCellY;
                     grid.flags = data->flags;
                     TESFile_GetChunkData_uint(file, &grid, 12);
-                    data->cellX = grid.x;
-                    data->cellY = grid.y;
-                    data->worldX = (float)(grid.x << 12);
-                    data->worldY = (float)(grid.y << 12);
+                    data->iCellX = grid.x;
+                    data->iCellY = grid.y;
+                    data->fWorldX = (float)(grid.x << 12);
+                    data->fWorldY = (float)(grid.y << 12);
                     data->flags = grid.flags;
                 }
             }
@@ -244,9 +244,9 @@ bool TESObjectCELL::Load(TESFile* file)
         case 'DIDE':
             {
                 ContextSave inner(0x62);
-                ScrapBuffer buffer;
+                AutoScrapBuffer buffer;
                 MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-                char* text = buffer.data;
+                char* text = buffer.pPtr;
                 TESFile_GetChunkData_uint(file, text, file->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -264,27 +264,27 @@ bool TESObjectCELL::Load(TESFile* file)
             break;
         case 'LLCX':
             {
-                CellLighting* light = TESObjectCELL_GetInteriorData(this);
+                INTERIOR_DATA* light = TESObjectCELL_GetInteriorData(this);
                 if (light) {
                     uint32_t size = file->chunkSize;
                     size = size < 0x8c ? size : 0x8c;
                     TESFile_GetChunkData_uint(file, light, size);
-                    if (!light->directional)
-                        light->directional = light->ambient;
-                    if (!light->fogColorFar)
-                        light->fogColorFar = light->ambient;
-                    if (!light->fogColorHigh)
-                        light->fogColorHigh = light->directional;
-                    if (light->fogHighNear == 0.0f && light->fogHighFar == 0.0f) {
-                        light->fogHighNear = light->fogNear;
-                        light->fogHighFar = light->fogFar;
+                    if (!light->iFogColorFar)
+                        light->iFogColorFar = light->iFogColorNear;
+                    if (!light->iFogColorHighNear)
+                        light->iFogColorHighNear = light->iFogColorNear;
+                    if (!light->iFogColorHighFar)
+                        light->iFogColorHighFar = light->iFogColorFar;
+                    if (light->fFogFarHeightMid == 0.0f && light->fFogFarHeightRange == 0.0f) {
+                        light->fFogFarHeightMid = light->fFogHeightMid;
+                        light->fFogFarHeightRange = light->fFogHeightRange;
                     }
                 }
             }
             break;
         case 'MANL':
             if (TESObjectCELL_GetInteriorData(this))
-                TESFile_GetChunkData_uint(file, &TESObjectCELL_GetInteriorData(this)->imageSpace, 4);
+                TESFile_GetChunkData_uint(file, &TESObjectCELL_GetInteriorData(this)->uiLightingTemplateInheritanceFlags, 4);
             break;
         case 'PCTS':
             TESForm_LoadSoundTagComponent(this, file);
@@ -302,8 +302,8 @@ bool TESObjectCELL::Load(TESFile* file)
         case 'TDHM':
             {
                 uint32_t size = file->chunkSize;
-                TESObjectCELL_GetExteriorData(this)->heights = operator_new_array(size);
-                uint8_t* heights = TESObjectCELL_GetExteriorData(this)->heights;
+                TESObjectCELL_GetExteriorData(this)->pMaxHeightData = operator_new_array(size);
+                uint8_t* heights = TESObjectCELL_GetExteriorData(this)->pMaxHeightData;
                 TESFile_GetChunkData_uint(file, heights, size);
                 if (heights) {
                     uint32_t highest = 0;
@@ -313,22 +313,22 @@ bool TESObjectCELL::Load(TESFile* file)
                             highest = h;
                     }
                     float height = (float)highest + *(float*)heights;
-                    TESObjectCELL_GetExteriorData(this)->maxHeight = height;
+                    TESObjectCELL_GetExteriorData(this)->MaxHeight = height;
                 }
             }
             break;
         case 'TDVT':
             if (!(cellFlags & 1)) {
-                if (!TESObjectCELL_GetExteriorData(this)->navData) {
+                if (!TESObjectCELL_GetExteriorData(this)->pLODVisData) {
                     void* mem = AllocateDefaultAlignedBytes(8);
                     void* nav;
                     if (mem)
                         nav = BGSTerrainVisibilityData_ctor_BSBitField(mem, 0);
                     else
                         nav = 0;
-                    TESObjectCELL_GetExteriorData(this)->navData = nav;
+                    TESObjectCELL_GetExteriorData(this)->pLODVisData = nav;
                 }
-                BGSTerrainVisibilityData_Load(TESObjectCELL_GetExteriorData(this)->navData, file);
+                BGSTerrainVisibilityData_Load(TESObjectCELL_GetExteriorData(this)->pLODVisData, file);
             }
             break;
         case 'ETBO':
@@ -676,7 +676,7 @@ bool TESObjectCELL_EnumReferencesCloseToPoint(TESObjectCELL *cell, const NiPoint
 // @f4 0x1403bc730
 namespace ns_TESObjectCELL_LineSegmentIntersectsCell {
 // Integer bounds of a cell in world units.
-struct CellRect {
+struct tagRECT {
     int left;
     int top;
     int right;
@@ -684,12 +684,12 @@ struct CellRect {
 };
 
 // The grid position of an exterior cell.
-struct ExteriorData {
+struct EXTERIOR_DATA {
     int cellX;
     int cellY;
 };
 
-bool TES_LineVsRect(const CellRect& rect, const NiPoint3& start, const NiPoint3& end, NiPoint3& hit);
+bool TES_LineVsRect(const tagRECT& rect, const NiPoint3& start, const NiPoint3& end, NiPoint3& hit);
 
 extern const float real_3f800000;
 
@@ -709,22 +709,22 @@ inline bool IsBetween(float value, float to, float from)
     return value <= from && value >= to;
 }
 
-struct Cell {
+struct TESObjectCELL {
     uint8_t unk00[0x40];
-    uint16_t cellFlags;
+    uint16_t sCellFlags;
     uint8_t unk42[0x0e];
-    ExteriorData* exterior;
+    EXTERIOR_DATA* pCellData;
 
     bool TESObjectCELL_LineSegmentIntersectsCell(const NiPoint3& start, const NiPoint3& end);
 };
 
-bool Cell::TESObjectCELL_LineSegmentIntersectsCell(const NiPoint3& start, const NiPoint3& end)
+bool TESObjectCELL::TESObjectCELL_LineSegmentIntersectsCell(const NiPoint3& start, const NiPoint3& end)
 {
     int cellX;
     int cellY;
-    if (!(cellFlags & 1) && exterior) {
-        cellX = exterior->cellX;
-        cellY = exterior->cellY;
+    if (!(sCellFlags & 1) && pCellData) {
+        cellX = pCellData->cellX;
+        cellY = pCellData->cellY;
     } else {
         cellX = 0;
         cellY = 0;
@@ -736,7 +736,7 @@ bool Cell::TESObjectCELL_LineSegmentIntersectsCell(const NiPoint3& start, const 
         return true;
     }
     NiPoint3 hit;
-    CellRect rect;
+    tagRECT rect;
     rect.left = cellX << 12;
     rect.bottom = cellY << 12;
     rect.right = rect.left + 0x1000;

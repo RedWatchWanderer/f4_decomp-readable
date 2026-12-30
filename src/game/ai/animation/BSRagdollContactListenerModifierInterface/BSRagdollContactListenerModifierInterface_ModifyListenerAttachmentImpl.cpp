@@ -15,40 +15,40 @@ static inline hkbRagdollInterface *GetRagdollInterface(const hkbContext &context
 }
 class hknpBSWorld;
 class BShkbAnimationGraph;
-struct BoneList {
+struct hkbBoneIndexArray {
     char state[0x30];
     hkArray<short> m_boneIndices;
 };
 class BSRagdollContactListenerModifier : public hkReferencedObject {
   public:
     char modifierState[0x68 - sizeof(hkReferencedObject)];
-    BoneList *bones;
+    hkbBoneIndexArray *bones;
 };
 struct hknpBodyId {
     unsigned value;
     explicit hknpBodyId(unsigned id = 0x7fffffff) : value(id) {}
 };
-struct Skeleton {
+struct hkaSkeleton {
     char state[0x30];
-    int numBones;
+    int m_bones_m_size;
 };
-class RagdollInstance : public hkReferencedObject {
+class hknpRagdoll : public hkReferencedObject {
   public:
     char ragdollState[0x18 - sizeof(hkReferencedObject)];
-    hknpBSWorld *world;
+    hknpBSWorld *m_world;
     hkArray<hknpBodyId> bodies;
     char skeletonData[0x10];
-    Skeleton *skeleton;
-    int *boneToBody;
+    hkaSkeleton *m_skeleton;
+    int *m_boneToBodyMap_m_data;
     hknpBodyId GetBody(short bone) const {
-        int index = boneToBody[bone];
+        int index = m_boneToBodyMap_m_data[bone];
         return index != -1 ? bodies[index] : hknpBodyId();
     }
 };
 class hkbnpRagdollInterface {
   public:
     char interfaceState[0x18];
-    RagdollInstance *ragdoll;
+    hknpRagdoll *ragdoll;
 };
 class hknpRagdollData {
   public:
@@ -64,7 +64,7 @@ struct BitField {
 };
 struct ContactListenerData {
     char listenerState[0x30];
-    hkRefPtr<RagdollInstance> ragdoll;
+    hkRefPtr<hknpRagdoll> ragdoll;
     hkRefPtr<BSRagdollContactListenerModifier> modifier;
     BitField contactBones;
 };
@@ -160,10 +160,10 @@ void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl(
             ContactListenerDataA_2[index].ragdoll = interface->ragdoll;
             ContactListenerDataA_2[index].modifier = &arListener;
             const hkArray<short> &bones = arListener.bones->m_boneIndices;
-            int numBones = interface->ragdoll->skeleton->numBones;
+            int numBones = interface->ragdoll->m_skeleton->m_bones_m_size;
             BitField *contacts = &ContactListenerDataA_2[index].contactBones;
             contacts->hkBitFieldBase_trySetSize(0, numBones, 0);
-            hknpBSWorld *world = interface->ragdoll->world;
+            hknpBSWorld *world = interface->ragdoll->m_world;
             BoneMap *map = 0;
             const hkArray<hkReferencedObject *> &properties = hkbnpRagdollInterface_getRagdollData(interface)->properties;
             for (int n = 0; n < properties.getSize() && !map; ++n) {

@@ -17,26 +17,26 @@
 
 // @f4 0x1425509b0
 namespace ns_MovementHandlerAgentStorePlannerOutput_ctor {
-struct Object;
+struct MovementHandlerAgentStorePlannerOutput;
 
-struct Object
+struct MovementHandlerAgentStorePlannerOutput
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
     void* m20; // +0x20
     uint8_t pad28[0x8];
-    float m30; // +0x30
-    float m34; // +0x34
-    float m38; // +0x38
+    float State_Translation_EulerAngles_x; // +0x30
+    float State_Translation_EulerAngles_y; // +0x34
+    float State_Translation_EulerAngles_z; // +0x38
     uint8_t pad3c[0x4];
-    int m40; // +0x40
+    int State_Translation_fSpeed; // +0x40
     uint8_t pad44[0xc];
-    float m50; // +0x50
-    float m54; // +0x54
-    float m58; // +0x58
+    float State_Angle_x; // +0x50
+    float State_Angle_y; // +0x54
+    float State_Angle_z; // +0x58
     uint8_t pad5c[0x4];
-    void* m60; // +0x60
+    void* pRegisterInterface; // +0x60
 };
 
 extern float NiPoint3_ZERO;
@@ -47,20 +47,20 @@ extern unsigned char MovementHandlerAgentStorePlannerOutput_vftable_IMovementHan
 extern unsigned char MovementHandlerAgentStorePlannerOutput_vftable[];
 void MovementHandlerAgent_ctor(void*);
 
-void* MovementHandlerAgentStorePlannerOutput_ctor(Object* apArg1)
+void* MovementHandlerAgentStorePlannerOutput_ctor(MovementHandlerAgentStorePlannerOutput* apArg1)
 {
     MovementHandlerAgent_ctor(apArg1);
     apArg1->m0 = MovementHandlerAgentStorePlannerOutput_vftable_MovementAgent;
     apArg1->m18 = MovementHandlerAgentStorePlannerOutput_vftable_IMovementHandlerAgent;
     apArg1->m20 = MovementHandlerAgentStorePlannerOutput_vftable;
-    apArg1->m30 = NiPoint3_ZERO;
-    apArg1->m34 = NiPoint3_ZERO_y;
-    apArg1->m38 = NiPoint3_ZERO_z;
-    (&apArg1->m40)[0] = 0;
-    apArg1->m50 = NiPoint3_ZERO;
-    apArg1->m54 = NiPoint3_ZERO_y;
-    (&apArg1->m58)[0] = NiPoint3_ZERO_z;
-    apArg1->m60 = 0;
+    apArg1->State_Translation_EulerAngles_x = NiPoint3_ZERO;
+    apArg1->State_Translation_EulerAngles_y = NiPoint3_ZERO_y;
+    apArg1->State_Translation_EulerAngles_z = NiPoint3_ZERO_z;
+    (&apArg1->State_Translation_fSpeed)[0] = 0;
+    apArg1->State_Angle_x = NiPoint3_ZERO;
+    apArg1->State_Angle_y = NiPoint3_ZERO_y;
+    (&apArg1->State_Angle_z)[0] = NiPoint3_ZERO_z;
+    apArg1->pRegisterInterface = 0;
     return apArg1;
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_ctor
@@ -119,17 +119,17 @@ class MovementHandlerAgentStorePlannerOutput;
 
 extern const void* IMovementQueryDesiredDeltas_TypeString;  // an interface id
 
-struct Registry {
+struct IMovementControllerRegisterInterface {
     virtual void Unused0();
     virtual void Find(const void* const* id, void* result);
 };
 
 // src: RTTI (slot 4 of MovementHandlerAgentStorePlannerOutput's vtable); the function's name is not known. Keeps the registry it is given at +0x60 and
 // asks it (its second virtual function) for the interface IMovementQueryDesiredDeltas_TypeString, stored at +0x20.
-void MovementHandlerAgentStorePlannerOutput_RegisterWithController(MovementHandlerAgentStorePlannerOutput* object, Registry* registry)
+void MovementHandlerAgentStorePlannerOutput_RegisterWithController(MovementHandlerAgentStorePlannerOutput* object, IMovementControllerRegisterInterface* registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<Registry**>(bytes + 0x60) = registry;
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x60) = registry;
     registry->Find(&IMovementQueryDesiredDeltas_TypeString, bytes + 0x20);
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_RegisterWithController
@@ -347,13 +347,13 @@ struct MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle_Sub {
     void* vtable;
 };
 
-struct MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle_Out {
-    uint32_t unk00;
-    uint32_t unk04;
-    float unk08;
+struct NiPoint3 {
+    uint32_t x;
+    uint32_t y;
+    float z;
 };
 
-extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle(void* self, MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle_Out* out)
+extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle(void* self, NiPoint3* out)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
     MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle_Sub* sub = *reinterpret_cast<MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle_Sub**>(base - 0x10);
@@ -363,9 +363,9 @@ extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle(v
     // Slot 4 writes all three angles, including the heading at +8.
     __declspec(align(16)) float local[3];
     func(sub, local);
-    out->unk00 = *reinterpret_cast<uint32_t*>(base + 0x10);
-    out->unk04 = *reinterpret_cast<uint32_t*>(base + 0x14);
-    out->unk08 = *reinterpret_cast<float*>(base + 0x18) - local[2];
+    out->x = *reinterpret_cast<uint32_t*>(base + 0x10);
+    out->y = *reinterpret_cast<uint32_t*>(base + 0x14);
+    out->z = *reinterpret_cast<float*>(base + 0x18) - local[2];
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle
 
@@ -399,34 +399,34 @@ extern "C" void MovementHandlerAgentStorePlannerOutput_GetDesiredAngle(Cls* self
 
 // @f4 0x142550d40
 namespace ns_MovementHandlerAgentStorePlannerOutput_SaveGame {
-class Writer {
+class BSPathingStreamWrite {
 public:
     virtual void Entry00();
     virtual void WriteFloat(float value);
 };
 
-struct Settings {
+struct MovementHandlerAgentStorePlannerOutput {
     uint8_t unk00[0x30];
-    float value30;
-    float value34;
-    float value38;
+    float State_Translation_EulerAngles_x;
+    float State_Translation_EulerAngles_y;
+    float State_Translation_EulerAngles_z;
     uint32_t unk3c;
-    float value40;
+    float State_Translation_fSpeed;
     uint8_t unk44[0xc];
-    float value50;
-    float value54;
-    float value58;
+    float State_Angle_x;
+    float State_Angle_y;
+    float State_Angle_z;
 };
 
-void MovementHandlerAgentStorePlannerOutput_SaveGame(Settings* self, Writer* writer)
+void MovementHandlerAgentStorePlannerOutput_SaveGame(MovementHandlerAgentStorePlannerOutput* self, BSPathingStreamWrite* writer)
 {
-    writer->WriteFloat(self->value30);
-    writer->WriteFloat(self->value34);
-    writer->WriteFloat(self->value38);
-    writer->WriteFloat(self->value40);
-    writer->WriteFloat(self->value50);
-    writer->WriteFloat(self->value54);
-    writer->WriteFloat(self->value58);
+    writer->WriteFloat(self->State_Translation_EulerAngles_x);
+    writer->WriteFloat(self->State_Translation_EulerAngles_y);
+    writer->WriteFloat(self->State_Translation_EulerAngles_z);
+    writer->WriteFloat(self->State_Translation_fSpeed);
+    writer->WriteFloat(self->State_Angle_x);
+    writer->WriteFloat(self->State_Angle_y);
+    writer->WriteFloat(self->State_Angle_z);
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_SaveGame
 
@@ -634,10 +634,10 @@ struct Inner {
     void IMovementQueryDesiredDeltas_dtor();
 };
 
-struct Object {
+struct MovementHandlerAgentStorePlannerOutput {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t pMovementState;  // 10
     uint64_t unk18;  // 18
     Inner part;  // 20
 
@@ -645,7 +645,7 @@ struct Object {
     void MovementHandlerAgentStorePlannerOutput_dtor();
 };
 
-void Object::MovementHandlerAgentStorePlannerOutput_dtor()
+void MovementHandlerAgentStorePlannerOutput::MovementHandlerAgentStorePlannerOutput_dtor()
 {
     part.IMovementQueryDesiredDeltas_dtor();
     MovementHandlerAgent_dtor();

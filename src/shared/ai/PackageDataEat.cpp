@@ -31,26 +31,26 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // A heap-allocated record with a virtual destructor.
-class EatRecord
+class PackageLocation
 {
 public:
-    virtual ~EatRecord();
+    virtual ~PackageLocation();
 };
 
-EatRecord* PackageLocation_ctor(void* memory);
-void PackageLocation_Copy(EatRecord* record, EatRecord* source, int32_t flags);
+PackageLocation* PackageLocation_ctor(void* memory);
+void PackageLocation_Copy(PackageLocation* record, PackageLocation* source, int32_t flags);
 
 class TESEatPackageData : public TESPackageData
 {
 public:
-    EatRecord* record;
+    PackageLocation* record;
 };
 
 class PackageHolder
 {
 public:
     void* unk00;
-    EatRecord* record;
+    PackageLocation* record;
 
     void TESEatPackageData_Copy(TESPackageData* source);
 };
@@ -195,7 +195,7 @@ void TESEatPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 // @f4 0x140723020
 namespace ns_TESEatPackageData_LoadGame {
 struct Local18;
-struct Object;
+struct TESEatPackageData;
 
 struct Local18
 {
@@ -203,10 +203,10 @@ struct Local18
 	char pad01[0x7];
 };
 
-struct Object
+struct TESEatPackageData
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pSearchLocation;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -216,7 +216,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 PackageLocation_ctor(unsigned __int64);
 unsigned __int64 PackageLocation_LoadGame(unsigned __int64, unsigned __int64);
 
-void TESEatPackageData_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void TESEatPackageData_LoadGame(TESEatPackageData* apThis, unsigned __int64 auiArg1)
 {
 	Local18 kLocal18;
 	kLocal18.u0 = 0;
@@ -237,7 +237,7 @@ void TESEatPackageData_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 	unsigned __int64 r3 = PackageLocation_ctor(r2);
 	v0 = r3;
 	}
-	apThis->u8 = v0;
+	apThis->pSearchLocation = v0;
 	unsigned __int64 loadGame = PackageLocation_LoadGame(v0, auiArg1);
 	v1 = loadGame;
 	}

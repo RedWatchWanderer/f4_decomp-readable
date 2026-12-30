@@ -19,8 +19,8 @@ inline void HeapFree(void* memory)
 void* operator_new_array(size_t size);
 inline void* operator new[](size_t size) { return operator_new_array(size); }
 
-struct CriticalSectionData { void* debugInfo; long lockCount; long recursionCount; void* owningThread; void* lockSemaphore; uint64_t spinCount; };
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CriticalSectionData* section);
+struct BSCriticalSection { void* debugInfo; long lockCount; long recursionCount; void* owningThread; void* lockSemaphore; uint64_t spinCount; };
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(BSCriticalSection* section);
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
 extern long NiRefObject_ms_uiObjects;
@@ -118,7 +118,7 @@ public:
     int64_t namesOffset;
     int64_t cacheIndex;
     int64_t cacheOffset;
-    CriticalSectionData lock;
+    BSCriticalSection lock;
     uint8_t status;
     char* folderNames;
     uint64_t* folderNameOffsets;

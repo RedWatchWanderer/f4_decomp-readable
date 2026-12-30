@@ -17,17 +17,17 @@
 namespace ns_BGSSaveGameBuffer_ctor {
 extern const void* const BGSSaveGameBuffer_vftable[];
 
-struct SaveGameBuffer
+struct BGSSaveGameBuffer
 {
     const void* const* dispatch;
-    unsigned char* data;
+    unsigned char* Buffer;
     size_t size;
 };
 
-SaveGameBuffer* BGSSaveGameBuffer_ctor(SaveGameBuffer* buffer)
+BGSSaveGameBuffer* BGSSaveGameBuffer_ctor(BGSSaveGameBuffer* buffer)
 {
     buffer->dispatch = BGSSaveGameBuffer_vftable;
-    buffer->data = 0;
+    buffer->Buffer = 0;
     buffer->size = 0;
     return buffer;
 }
@@ -481,29 +481,29 @@ struct StreamSettings {
 
 extern StreamSettings* pSaveLoadManager;
 
-struct ByteBuffer {
+struct BGSSaveGameBuffer {
     void BGSSaveGameBuffer_SaveDataEndian(const void* source, uint32_t count);
 
     uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer* buffer, uint32_t capacity);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t capacity);
 
 // Appends count bytes, growing as needed.
-void ByteBuffer::BGSSaveGameBuffer_SaveDataEndian(const void* source, uint32_t count) {
-    uint32_t offset = size;
+void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveDataEndian(const void* source, uint32_t count) {
+    uint32_t offset = iBufferPosition;
     uint32_t end = offset + count;
-    if (end > capacity) {
+    if (end > iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(this, end);
     }
     if (!pSaveLoadManager->readOnly) {
-        memcpy(data + offset, source, count);
+        memcpy(Buffer + offset, source, count);
     }
-    if (end > size) {
-        size = end;
+    if (end > iBufferPosition) {
+        iBufferPosition = end;
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveDataEndian
@@ -558,19 +558,19 @@ struct NiPoint4
     float w;
 };
 
-struct GrowableBuffer
+struct BGSSaveGameBuffer
 {
     void* unk00;        // 00
-    uint8_t* data;      // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
+    uint8_t* Buffer;      // 08
+    uint32_t iBufferSize;  // 10
+    uint32_t iBufferPosition;      // 14
 
     void BGSSaveGameBuffer_ExpandBuffer(uint32_t required);
     void BGSSaveGameBuffer_SaveData_NiPoint3A(const NiPoint4* points, uint32_t byteCount);
 };
 
 // Appends the xyz part of each 16-byte point as a packed 12-byte point.
-void GrowableBuffer::BGSSaveGameBuffer_SaveData_NiPoint3A(const NiPoint4* points, uint32_t byteCount)
+void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveData_NiPoint3A(const NiPoint4* points, uint32_t byteCount)
 {
     uint32_t count = byteCount >> 4;
     for (uint32_t i = 0; i < count; ++i)
@@ -578,14 +578,14 @@ void GrowableBuffer::BGSSaveGameBuffer_SaveData_NiPoint3A(const NiPoint4* points
         float x = points[i].x;
         float y = points[i].y;
         float z = points[i].z;
-        uint32_t newSize = size + 12;
-        if (newSize > capacity)
+        uint32_t newSize = iBufferPosition + 12;
+        if (newSize > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(newSize);
-        float* out = reinterpret_cast<float*>(data + size);
+        float* out = reinterpret_cast<float*>(Buffer + iBufferPosition);
         out[0] = x;
         out[1] = y;
         out[2] = z;
-        size = newSize;
+        iBufferPosition = newSize;
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_NiPoint3A
@@ -596,24 +596,24 @@ extern "C" void* memcpy_2(void* dst, const void* src, size_t size);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" uint8_t* pSaveLoadManager;
 
-struct Cls {
+struct BGSSaveGameBuffer {
     uint8_t unk00[8];
-    void* data;
-    uint32_t unk10;
-    uint32_t unk14;
+    void* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void BGSSaveGameBuffer_SaveDataToBuffer(Cls* self, const void* src, uint32_t offset, uint32_t count)
+extern "C" void BGSSaveGameBuffer_SaveDataToBuffer(BGSSaveGameBuffer* self, const void* src, uint32_t offset, uint32_t count)
 {
     uint32_t total = offset + count;
-    if (total > self->unk10) {
+    if (total > self->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(self, total);
     }
     if (pSaveLoadManager[0x3c] == 0) {
-        memcpy_2(static_cast<uint8_t*>(self->data) + count, src, offset);
+        memcpy_2(static_cast<uint8_t*>(self->Buffer) + count, src, offset);
     }
-    if (total > self->unk14) {
-        self->unk14 = total;
+    if (total > self->iBufferPosition) {
+        self->iBufferPosition = total;
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveDataToBuffer

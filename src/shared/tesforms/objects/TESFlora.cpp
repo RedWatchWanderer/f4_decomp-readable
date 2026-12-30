@@ -343,9 +343,9 @@ void InitializeFloraOnce(void *flora) {
 
 // @f4 0x1403138e0
 namespace ns_TESFlora_Activate {
-struct Object;
+struct TESFlora;
 
-struct Object
+struct TESFlora
 {
     uint8_t pad0[0x148];
     unsigned char m8; // +0x8
@@ -353,7 +353,7 @@ struct Object
 
 void TESProduceForm_HandleActivate(void*);
 
-void TESFlora_Activate(Object* apArg1)
+void TESFlora_Activate(TESFlora* apArg1)
 {
     TESProduceForm_HandleActivate(&apArg1->m8);
 }
@@ -375,12 +375,12 @@ struct Ingredient;
 int FormatBSString(BSString* text, const char* format, ...);
 
 // Reference to a placed object; only the form flags are read here.
-struct ObjectReference
+struct TESObjectREFR
 {
     uint8_t headerData[0x10];
-    uint32_t formFlags;  // 0x10
+    uint32_t iFormFlags;  // 0x10
 
-    bool IsHarvested() const { return (formFlags >> 13) & 1; }
+    bool IsHarvested() const { return (iFormFlags >> 13) & 1; }
 };
 
 // Harvestable flora.  src: RTTI (owner class TESFlora)
@@ -389,19 +389,19 @@ struct TESFlora
     uint8_t headerData[0x158];
     Ingredient* produce;  // 0x158
 
-    bool GetActivateText(ObjectReference* reference, BSString& text);
+    bool GetActivateText(TESObjectREFR* reference, BSString& text);
 };
 
 extern const char* sHarvest_uValue_str;
 extern const char* sSteal_uValue_str;
 extern const char str_s_s_2[];
 
-bool TESObjectREFR_IsCrimeToActivate(ObjectReference* reference);
-const char* TESObjectREFR_GetDisplayFullName(ObjectReference* reference);
-bool TESObjectACTI_GetActivateText(TESFlora* flora, ObjectReference* reference, BSString& text);
+bool TESObjectREFR_IsCrimeToActivate(TESObjectREFR* reference);
+const char* TESObjectREFR_GetDisplayFullName(TESObjectREFR* reference);
+bool TESObjectACTI_GetActivateText(TESFlora* flora, TESObjectREFR* reference, BSString& text);
 
 // Builds the activation prompt for flora that still has something to harvest.
-bool TESFlora::GetActivateText(ObjectReference* reference, BSString& text)
+bool TESFlora::GetActivateText(TESObjectREFR* reference, BSString& text)
 {
     if (produce && !reference->IsHarvested())
     {
@@ -893,13 +893,13 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESFlora_41_21_3_GetObjectType(
 
 // @f4 0x140314130
 namespace ns_TESProduceForm_SetHarvestSound {
-struct UnkObject {
+struct TESProduceForm {
     uint64_t unk00;
-    void* unk08;
+    void* pHarvestSound;
 };
 
-void TESProduceForm_SetHarvestSound(UnkObject* self, void* value) {
-    self->unk08 = value;
+void TESProduceForm_SetHarvestSound(TESProduceForm* self, void* value) {
+    self->pHarvestSound = value;
 }
 }   // namespace ns_TESProduceForm_SetHarvestSound
 

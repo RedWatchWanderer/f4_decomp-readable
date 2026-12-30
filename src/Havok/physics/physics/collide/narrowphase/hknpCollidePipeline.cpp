@@ -54,22 +54,22 @@ void hknpCvxCvxCdDetector_buildJacobians(int64_t tl,int64_t sharedData,uint64_t 
 
 // @f4 0x1418f3480
 namespace ns_hkBlockStreamBase_RandomAccessConsumer_dtor {
-struct PointerHolder {
-    uint64_t unk00;
+struct RandomAccessConsumer {
+    uint64_t m_blockStream;
     uint64_t unk08;
-    uint64_t unk10;
-    void* pointer;
+    uint64_t m_allocator;
+    void* m_currentBlock;
 };
 
-void hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock(PointerHolder* holder);
+void hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock(RandomAccessConsumer* holder);
 
-void hkBlockStreamBase_RandomAccessConsumer_dtor(PointerHolder* holder)
+void hkBlockStreamBase_RandomAccessConsumer_dtor(RandomAccessConsumer* holder)
 {
-    if (holder->pointer != 0) {
+    if (holder->m_currentBlock != 0) {
         hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock(holder);
-        holder->pointer = 0;
+        holder->m_currentBlock = 0;
     } else {
-        holder->pointer = 0;
+        holder->m_currentBlock = 0;
     }
 }
 }   // namespace ns_hkBlockStreamBase_RandomAccessConsumer_dtor
@@ -78,21 +78,21 @@ void hkBlockStreamBase_RandomAccessConsumer_dtor(PointerHolder* holder)
 namespace ns_hknpJacobianConsumer_dtor {
 struct PointerHolder;
 
-struct LocalPointerHolder {
-    uint64_t unk00;
+struct hknpJacobianConsumer {
+    uint64_t m_blockStream;
     uint64_t unk08;
-    uint64_t unk10;
-    void* pointer;
+    uint64_t m_allocator;
+    void* m_currentBlock;
 };
 void hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock(PointerHolder*);
 
-void hknpJacobianConsumer_dtor(LocalPointerHolder* holder)
+void hknpJacobianConsumer_dtor(hknpJacobianConsumer* holder)
 {
-    if (holder->pointer != 0) {
+    if (holder->m_currentBlock != 0) {
         hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock((PointerHolder*)holder);
-        holder->pointer = 0;
+        holder->m_currentBlock = 0;
     } else {
-        holder->pointer = 0;
+        holder->m_currentBlock = 0;
     }
 }
 }   // namespace ns_hknpJacobianConsumer_dtor

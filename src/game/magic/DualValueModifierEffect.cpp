@@ -105,7 +105,7 @@ DualValueModifierEffect* DualValueModifierEffect_ctor(DualValueModifierEffect* s
 
 // @f4 0x140c5cac0
 namespace ns_DualValueModifierEffect_AdjustForPerks {
-struct Object;
+struct DualValueModifierEffect;
 struct Localm18;
 struct Localm28;
 class Type3_8;
@@ -116,7 +116,7 @@ struct Memberb0_Object
 	char data[0x8];
 };
 
-struct Object
+struct DualValueModifierEffect
 {
 	char pad00[0x48];
 	unsigned __int64 u48;
@@ -153,11 +153,11 @@ public:
 };
 
 unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
-void ActiveEffect_AdjustForPerks(Object*, unsigned __int64, unsigned __int64);
+void ActiveEffect_AdjustForPerks(DualValueModifierEffect*, unsigned __int64, unsigned __int64);
 void BGSObjectInstance_ctor_TESForm(void*, unsigned __int64, unsigned int);
 void BGSEntryPoint_HandleEntryPoint(unsigned int, unsigned __int64, void*, void*, void*);
 
-void DualValueModifierEffect_AdjustForPerks(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void DualValueModifierEffect_AdjustForPerks(DualValueModifierEffect* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	Localm28 kLocalm28;
 	Localm18 kLocalm18;
@@ -255,24 +255,24 @@ void DualValueModifierEffect::SaveGame(BGSSaveFormBuffer* buffer) const
 
 // @f4 0x140c5cc00
 namespace ns_DualValueModifierEffect_LoadGame {
-struct Object;
+struct DualValueModifierEffect;
 
 struct Memberb0_Object
 {
 	char data[0x8];
 };
 
-struct Object
+struct DualValueModifierEffect
 {
 	char pad00[0xb0];
 	Memberb0_Object kb0;
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
-void ActiveEffect_LoadGame(Object*);
+void ActiveEffect_LoadGame(DualValueModifierEffect*);
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void DualValueModifierEffect_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void DualValueModifierEffect_LoadGame(DualValueModifierEffect* apThis, unsigned __int64 auiArg1)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x5c;
@@ -367,7 +367,7 @@ float DualValueModifierEffect::GetSecondaryMagnitude() const
 namespace ns_DualValueModifierEffect_GetSecondaryAVWeight {
 // DualValueModifierEffect_GetSecondaryAVWeight: returns the float at +0xB0.
 // src: reasoned (name unknown)
-struct Object {
+struct DualValueModifierEffect {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -395,7 +395,7 @@ struct Object {
     float DualValueModifierEffect_GetSecondaryAVWeight();
 };
 
-float Object::DualValueModifierEffect_GetSecondaryAVWeight()
+float DualValueModifierEffect::DualValueModifierEffect_GetSecondaryAVWeight()
 {
     return value;
 }

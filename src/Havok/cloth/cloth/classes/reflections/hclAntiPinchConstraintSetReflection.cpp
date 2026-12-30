@@ -95,26 +95,26 @@ hclAntiPinchConstraintSet::hclAntiPinchConstraintSet()
 
 // @f4 0x141df4000
 namespace ns_hclConstraintSet_ctor_hkFinishLoadedObjectFlag {
-struct Member10
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct hclConstraintSet
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
-	unsigned int u18;
+	hkStringPtr m_name;
+	unsigned int m_type;
 };
 extern void* hclConstraintSet_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-Object* hclConstraintSet_ctor_hkFinishLoadedObjectFlag(Object* apThis)
+hclConstraintSet* hclConstraintSet_ctor_hkFinishLoadedObjectFlag(hclConstraintSet* apThis)
 {
 	apThis->pVtable = hclConstraintSet_vftable;
-	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->k10);
-	apThis->u18 = 0;
+	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->m_name);
+	apThis->m_type = 0;
 	return apThis;
 }
 }   // namespace ns_hclConstraintSet_ctor_hkFinishLoadedObjectFlag

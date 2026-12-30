@@ -4,18 +4,18 @@
 #include <intrin.h>
 
 // @f4 0x1429376b0
-struct RUNTIME_FUNCTION_1429376b0
+struct _IMAGE_RUNTIME_FUNCTION_ENTRY
 {
     uint32_t BeginAddress;
     uint32_t EndAddress;
     uint32_t UnwindData;
 };
 
-struct DISPATCHER_CONTEXT_1429376b0
+struct _DISPATCHER_CONTEXT
 {
     uint64_t ControlPc;
     uint64_t ImageBase;
-    RUNTIME_FUNCTION_1429376b0* FunctionEntry;
+    _IMAGE_RUNTIME_FUNCTION_ENTRY* FunctionEntry;
 };
 
 struct UNWIND_INFO_1429376b0
@@ -28,7 +28,7 @@ struct UNWIND_INFO_1429376b0
     uint8_t FrameOffset : 4;
 };
 
-struct GS_HANDLER_DATA_1429376b0
+struct _GS_HANDLER_DATA
 {
     union
     {
@@ -47,7 +47,7 @@ struct GS_HANDLER_DATA_1429376b0
 extern "C" void __security_check_cookie(uintptr_t cookie);
 
 // src: PC_PDB_2019 0x1429376b0 (the CRT's GS cookie check for exception and unwind handlers)
-extern "C" void __GSHandlerCheckCommon(void* EstablisherFrame, DISPATCHER_CONTEXT_1429376b0* DispatcherContext, GS_HANDLER_DATA_1429376b0* GSHandlerData)
+extern "C" void __GSHandlerCheckCommon(void* EstablisherFrame, _DISPATCHER_CONTEXT* DispatcherContext, _GS_HANDLER_DATA* GSHandlerData)
 {
     char* CookieFrameBase;
     uintptr_t Cookie;

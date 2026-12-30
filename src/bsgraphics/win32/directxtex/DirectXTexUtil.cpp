@@ -298,17 +298,17 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct AlignedBuffer
+struct Blob
 {
-    void* data;
-    size_t size;
+    void* _buffer;
+    size_t _size;
 
     int32_t DirectX_Blob_Initialize(size_t bytes);
 };
 
-void DirectX_Blob_Release(AlignedBuffer* buffer);
+void DirectX_Blob_Release(Blob* buffer);
 
-int32_t AlignedBuffer::DirectX_Blob_Initialize(size_t bytes)
+int32_t Blob::DirectX_Blob_Initialize(size_t bytes)
 {
     const int32_t invalidArgument = static_cast<int32_t>(0x80070057u);
     const int32_t outOfMemory = static_cast<int32_t>(0x8007000eu);
@@ -319,14 +319,14 @@ int32_t AlignedBuffer::DirectX_Blob_Initialize(size_t bytes)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
-    if (!data)
+    _buffer = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
+    if (!_buffer)
     {
         DirectX_Blob_Release(this);
         return outOfMemory;
     }
 
-    size = bytes;
+    _size = bytes;
     return 0;
 }
 }   // namespace ns_DirectX_Blob_Initialize
@@ -371,7 +371,7 @@ namespace ns_DirectX_GetWICCodec {
 // src: DirectXTex (MIT License, Microsoft Corporation), _GetWICCodec in
 // DirectXTexWIC.cpp: the WIC container GUID for a codec number.
 
-struct GUID
+struct _GUID
 {
     uint32_t Data1;
     uint16_t Data2;
@@ -379,14 +379,14 @@ struct GUID
     uint8_t  Data4[8];
 };
 
-extern "C" const GUID GUID_ContainerFormatBmp_2; // GUID_ContainerFormatBmp
-extern "C" const GUID GUID_ContainerFormatJpeg_2; // GUID_ContainerFormatJpeg
-extern "C" const GUID GUID_ContainerFormatPng_2; // GUID_ContainerFormatPng
-extern "C" const GUID GUID_ContainerFormatTiff_2; // GUID_ContainerFormatTiff
-extern "C" const GUID GUID_ContainerFormatGif_2; // GUID_ContainerFormatGif
-extern "C" const GUID GUID_ContainerFormatWmp_2; // GUID_ContainerFormatWmp
-extern "C" const GUID GUID_ContainerFormatIco_2; // GUID_ContainerFormatIco
-extern "C" const GUID GUID_NULL_2; // GUID_NULL
+extern "C" const _GUID GUID_ContainerFormatBmp_2; // GUID_ContainerFormatBmp
+extern "C" const _GUID GUID_ContainerFormatJpeg_2; // GUID_ContainerFormatJpeg
+extern "C" const _GUID GUID_ContainerFormatPng_2; // GUID_ContainerFormatPng
+extern "C" const _GUID GUID_ContainerFormatTiff_2; // GUID_ContainerFormatTiff
+extern "C" const _GUID GUID_ContainerFormatGif_2; // GUID_ContainerFormatGif
+extern "C" const _GUID GUID_ContainerFormatWmp_2; // GUID_ContainerFormatWmp
+extern "C" const _GUID GUID_ContainerFormatIco_2; // GUID_ContainerFormatIco
+extern "C" const _GUID GUID_NULL_2; // GUID_NULL
 
 enum WICCodecs
 {
@@ -399,7 +399,7 @@ enum WICCodecs
     WIC_CODEC_ICO
 };
 
-const GUID& DirectX_GetWICCodec(WICCodecs codec)
+const _GUID& DirectX_GetWICCodec(WICCodecs codec)
 {
     switch (codec)
     {
@@ -420,7 +420,7 @@ namespace ns_DirectX_WICToDXGI {
 // src: DirectXTex (MIT License, Microsoft Corporation), _WICToDXGI in
 // DirectXTexUtil.cpp: the DXGI format for a WIC pixel format GUID.
 
-struct GUID
+struct _GUID
 {
     uint32_t Data1;
     uint16_t Data2;
@@ -435,17 +435,17 @@ enum DXGI_FORMAT
 
 struct WICTranslate
 {
-    GUID        wic;
+    _GUID        wic;
     DXGI_FORMAT format;
 };
 
 extern WICTranslate g_WICFormats[17]; // g_WICFormats
 
-DXGI_FORMAT DirectX_WICToDXGI(const GUID& guid)
+DXGI_FORMAT DirectX_WICToDXGI(const _GUID& guid)
 {
     for (size_t i = 0; i < 17; ++i)
     {
-        if (memcmp(&g_WICFormats[i].wic, &guid, sizeof(GUID)) == 0)
+        if (memcmp(&g_WICFormats[i].wic, &guid, sizeof(_GUID)) == 0)
             return g_WICFormats[i].format;
     }
 

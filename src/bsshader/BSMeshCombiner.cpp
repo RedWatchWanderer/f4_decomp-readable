@@ -29,14 +29,14 @@
 
 // @f4 0x14283b5a0
 namespace ns_BSMeshCombiner_AddLODTriShape {
-struct Context {
+struct BSMeshLODTriShape {
     uint8_t unk00[0x170];
     uint32_t counts[3];
 };
 
-void BSMeshCombiner_AddTriShape(void* a, Context* ctx, uint8_t flag, uint16_t index, int slot, uint32_t count, void* arg, int* out);
+void BSMeshCombiner_AddTriShape(void* a, BSMeshLODTriShape* ctx, uint8_t flag, uint16_t index, int slot, uint32_t count, void* arg, int* out);
 
-void BSMeshCombiner_AddLODTriShape(void* a, Context* ctx, uint8_t flag, void* arg)
+void BSMeshCombiner_AddLODTriShape(void* a, BSMeshLODTriShape* ctx, uint8_t flag, void* arg)
 {
     int out = -1;
     uint16_t total = 0;
@@ -91,12 +91,12 @@ namespace ns_BSMeshCombiner_CanCombine {
 extern "C" uint64_t BSGeometry_GetVertexDesc(void* self);
 extern "C" bool BSMeshCombiner_MaterialsCompatible(void* self, void* other);
 
-struct Cls {
+struct BSTriShape {
     uint8_t unk00[0x138];
     uint8_t* unk138;
 };
 
-extern "C" bool BSMeshCombiner_CanCombine(Cls* self, Cls* other)
+extern "C" bool BSMeshCombiner_CanCombine(BSTriShape* self, BSTriShape* other)
 {
     uint64_t a = BSGeometry_GetVertexDesc(self);
     uint64_t b = BSGeometry_GetVertexDesc(other);
@@ -302,11 +302,11 @@ BSVisit::BSVisitControl lambda_54fc6ccbc9d5f7f52cf768c3a8d4082c::operator()(NiAV
 // @f4 0x14283e890
 namespace ns_BSMeshCombiner_lambda_3b1d1956_operator_call {
 struct Handler;
-struct Target {
+struct BSMeshLODTriShape {
     char pad[0x158];
-    uint8_t kind;
+    uint8_t ucType;
     char pad2[7];
-    uint32_t amount;
+    uint32_t TriangleCount;
 };
 
 struct Source {
@@ -320,11 +320,11 @@ struct Source {
     virtual void Vfunc7();
     virtual void Vfunc8();
     virtual void Vfunc9();
-    virtual Target* GetTarget();
+    virtual BSMeshLODTriShape* GetTarget();
 };
 
-void BSMeshCombiner_AddLODTriShape(Handler* handler, Target* target, uint8_t mode, void* arg);
-void BSMeshCombiner_AddTriShape(Handler* handler, Target* target, uint8_t mode, void* arg, uint32_t amount, uint32_t zero, void* extra, void* none);
+void BSMeshCombiner_AddLODTriShape(Handler* handler, BSMeshLODTriShape* target, uint8_t mode, void* arg);
+void BSMeshCombiner_AddTriShape(Handler* handler, BSMeshLODTriShape* target, uint8_t mode, void* arg, uint32_t amount, uint32_t zero, void* extra, void* none);
 
 struct Captures {
     uint8_t* mode;
@@ -334,12 +334,12 @@ struct Captures {
 };
 
 int BSMeshCombiner_lambda_3b1d1956_operator_call(Captures* c, Source* source) {
-    Target* target = source->GetTarget();
+    BSMeshLODTriShape* target = source->GetTarget();
     if (target) {
-        if (target->kind == 5)
+        if (target->ucType == 5)
             BSMeshCombiner_AddLODTriShape(*c->handler, target, *c->mode, *c->arg);
         else
-            BSMeshCombiner_AddTriShape(*c->handler, target, *c->mode, 0, target->amount, 0, *c->arg, 0);
+            BSMeshCombiner_AddTriShape(*c->handler, target, *c->mode, 0, target->TriangleCount, 0, *c->arg, 0);
         ++*c->counter;
     }
     return 0;
@@ -641,20 +641,20 @@ bool MeshOffsetsTree::InsertEntry(Node *&arpNode, const void *const &arKey, cons
 namespace ns_BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDetect {
 typedef unsigned __int64 Key;
 typedef unsigned short Value;
-struct TreeEntry {
+struct MeshOffsetsEntry {
   Key key;
   Value value;
-  TreeEntry() : key(0), value(0) {}
-  TreeEntry(const TreeEntry &rhs) : key(rhs.key), value(rhs.value) {}
+  MeshOffsetsEntry() : key(0), value(0) {}
+  MeshOffsetsEntry(const MeshOffsetsEntry &rhs) : key(rhs.key), value(rhs.value) {}
 };
 struct TreePage {
-  TreeEntry records[4];
+  MeshOffsetsEntry records[4];
   TreePage *children[5];
   unsigned count;
 };
 struct Tree;
 struct Promotion {
-  TreeEntry entry;
+  MeshOffsetsEntry entry;
   TreePage *right;
   Promotion() : right(0) {}
 };
@@ -666,7 +666,7 @@ extern void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry(Promotion 
 extern void BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(TreePage *, unsigned, TreePage *, unsigned, unsigned);
 extern TreePage *BSTBTreePolicy_NewNode_MeshOffsetsEntry(Tree *);
 inline void putEntry(TreePage *page, unsigned index, const Promotion &p) {
-  new (page->records + index) TreeEntry(p.entry);
+  new (page->records + index) MeshOffsetsEntry(p.entry);
   page->children[index + 1] = p.right;
 }
 extern void BSTBTreePolicy_ShiftRight_MeshOffsetsEntry(TreePage *, unsigned, unsigned);
@@ -717,15 +717,15 @@ bool BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_PreviousValueInvokedDete
       BSTBTreePolicy_EntryAccum_AdoptNodeEntry_MeshOffsetsEntry(&promoted, page, 1);
       unsigned move = 1 - last;
       if (move) {
-        size_t bytes = move * sizeof(TreeEntry);
+        size_t bytes = move * sizeof(MeshOffsetsEntry);
         memmove_s(page->records + last + 1, bytes, page->records + last, bytes);
         bytes = move * sizeof(TreePage *);
         memmove_s(page->children + 2 + last, bytes, page->children + 1 + last,
                   bytes);
       }
       putEntry(page, last, next);
-      memcpy_s(right->records, 2 * sizeof(TreeEntry), page->records + 2,
-               2 * sizeof(TreeEntry));
+      memcpy_s(right->records, 2 * sizeof(MeshOffsetsEntry), page->records + 2,
+               2 * sizeof(MeshOffsetsEntry));
       memcpy_s(right->children + 1, 2 * sizeof(TreePage *), page->children + 3,
                2 * sizeof(TreePage *));
     } else {
@@ -1161,7 +1161,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1176,7 +1176,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -1185,7 +1185,7 @@ struct Node {
 int BSMeshCombiner_lambda_3b1d1956_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -1196,7 +1196,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(child, visitor);
             }
         }
@@ -2003,9 +2003,9 @@ unsigned int BSTArray_BSMeshCombiner_DescEntry_BSTArrayHeapAllocator_Add(DescEnt
 // @f4 0x142840a00
 namespace ns_BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add {
 struct Object;
-struct Arg1;
+struct ShapeEntry;
 struct Elem2_0;
-struct Type3_0;
+struct BSTriShape;
 
 struct Object
 {
@@ -2013,9 +2013,9 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct ShapeEntry
 {
-	Type3_0* p0;
+	BSTriShape* p0;
 	unsigned short u8;
 	char pad0a[0x2];
 	unsigned int uc;
@@ -2023,19 +2023,19 @@ struct Arg1
 
 struct Elem2_0
 {
-	Type3_0* p0;
+	BSTriShape* p0;
 	unsigned short u8;
 	char pad0a[0x2];
 	unsigned int uc;
 };
 
-struct Type3_0
+struct BSTriShape
 {
 	char pad00[0x8];
 	volatile long u8;
 };
 
-unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object* apThis, ShapeEntry* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -2047,7 +2047,7 @@ unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	Type3_0* v3 = apArg1->p0;
+	BSTriShape* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u8);
@@ -2377,7 +2377,7 @@ namespace ns_BSTBTreePolicy_MoveToNode_MeshOffsetsEntry {
 // parts (from +0x48) of the given count, starting at the given positions on each side. The set and its parts are
 // private stand-ins in own words (four entries per part array, as the offsets give).
 
-struct WidePart
+struct MeshOffsetsEntry
 {
     uint8_t unknown000[0x10];
 };
@@ -2391,7 +2391,7 @@ struct EntrySet
 {
     void BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(uint32_t index, const EntrySet& source, uint32_t sourceIndex, uint32_t count);
 
-    WidePart wide[4];
+    MeshOffsetsEntry wide[4];
     uint8_t unknown040[0x8];
     NarrowPart narrow[4];
 };
@@ -2400,7 +2400,7 @@ void EntrySet::BSTBTreePolicy_MoveToNode_MeshOffsetsEntry(uint32_t index, const 
 {
     if (count)
     {
-        memcpy_s(&wide[index], count * sizeof(WidePart), &source.wide[sourceIndex], count * sizeof(WidePart));
+        memcpy_s(&wide[index], count * sizeof(MeshOffsetsEntry), &source.wide[sourceIndex], count * sizeof(MeshOffsetsEntry));
         memcpy_s(&narrow[index], count * sizeof(NarrowPart), &source.narrow[sourceIndex], count * sizeof(NarrowPart));
     }
 }
@@ -2505,12 +2505,12 @@ void* BSTScrapSet_Entry_QKey_BSTriShape(void* self) {
 
 // @f4 0x142841180
 namespace ns_MeshOffsetsEntry_QKey {
-struct UnkObject {
-    void* unk00;
+struct MeshOffsetsEntry {
+    void* pKey;
 };
 
-void* MeshOffsetsEntry_QKey(UnkObject* self) {
-    return self->unk00;
+void* MeshOffsetsEntry_QKey(MeshOffsetsEntry* self) {
+    return self->pKey;
 }
 }   // namespace ns_MeshOffsetsEntry_QKey
 
@@ -2550,13 +2550,13 @@ void* Object::BSTBTreePolicy_Node_QLeftEntryNode_ushort(uint32_t index) const
 
 // @f4 0x1428411b0
 namespace ns_BSMeshLODTriShape_QNumPrimitivesAtLevel {
-struct Object {
+struct BSMeshLODTriShape {
     char pad00[0x170];
     uint32_t values[1];  // 170
 };
 
 // Returns entry index of the array at +0x170.
-uint32_t BSMeshLODTriShape_QNumPrimitivesAtLevel(Object* object, uint32_t index)
+uint32_t BSMeshLODTriShape_QNumPrimitivesAtLevel(BSMeshLODTriShape* object, uint32_t index)
 {
     return object->values[index];
 }
@@ -2564,12 +2564,12 @@ uint32_t BSMeshLODTriShape_QNumPrimitivesAtLevel(Object* object, uint32_t index)
 
 // @f4 0x1428411c0
 namespace ns_BSMeshCombinerUtility_AutoBuffer_QPtr {
-struct UnkObject {
-    void* unk00;
+struct AutoBuffer {
+    void* pBuffer;
 };
 
-void* BSMeshCombinerUtility_AutoBuffer_QPtr(UnkObject* self) {
-    return self->unk00;
+void* BSMeshCombinerUtility_AutoBuffer_QPtr(AutoBuffer* self) {
+    return self->pBuffer;
 }
 }   // namespace ns_BSMeshCombinerUtility_AutoBuffer_QPtr
 
@@ -2705,15 +2705,15 @@ void* BSTScrapSet_Entry_QValue_BSTriShape(void* self) {
 // @f4 0x142841270
 namespace ns_MeshOffsetsEntry_QValue {
 // Stand-in for the object whose 16-bit field at +0x08 is read.
-struct WordTarget08 {
+struct MeshOffsetsEntry {
     uint32_t unk00;  // +0x00
     uint32_t unk04;  // +0x04
-    uint16_t word08; // +0x08
+    uint16_t usValue; // +0x08
 };
 
-uint16_t MeshOffsetsEntry_QValue(WordTarget08* self)
+uint16_t MeshOffsetsEntry_QValue(MeshOffsetsEntry* self)
 {
-    return self->word08;
+    return self->usValue;
 }
 }   // namespace ns_MeshOffsetsEntry_QValue
 
@@ -2728,19 +2728,19 @@ void BSTScrapSet_Entry_Set_BSTriShape(unsigned __int64* destination, const unsig
 // @f4 0x142841290
 namespace ns_MeshOffsetsEntry_Set {
 // A pointer at +0x0 and a 16-bit value at +0x8.
-struct PointerAndShort
+struct MeshOffsetsEntry
 {
-	void* m_pointer;        // 00
-	unsigned short m_value;  // 08
+	void* pKey;        // 00
+	unsigned short usValue;  // 08
 
 	void MeshOffsetsEntry_Set(void* a_pointer, unsigned short a_value);
 };
 
 // Sets both.
-void PointerAndShort::MeshOffsetsEntry_Set(void* a_pointer, unsigned short a_value)
+void MeshOffsetsEntry::MeshOffsetsEntry_Set(void* a_pointer, unsigned short a_value)
 {
-	m_pointer = a_pointer;
-	m_value = a_value;
+	pKey = a_pointer;
+	usValue = a_value;
 }
 }   // namespace ns_MeshOffsetsEntry_Set
 
@@ -2853,9 +2853,9 @@ void BSTBTreePolicy_ShiftRight_BSTriShape(uint64_t* items, uint32_t index, uint3
 // @f4 0x142841540
 namespace ns_BSTBTreePolicy_ShiftRight_MeshOffsetsEntry {
 // One stored entry of the node: a 64-bit key and a small payload.  src: reasoned name
-struct NodeEntry
+struct MeshOffsetsEntry
 {
-    uint64_t m_uKey;    // 0x00
+    uint64_t pKey;    // 0x00
     uint32_t m_uValue;  // 0x08
     uint32_t m_uPad;    // 0x0C
 };
@@ -2864,7 +2864,7 @@ struct NodeEntry
 // entry count.  src: reasoned name
 struct TreeNode
 {
-    NodeEntry m_kEntries[4];  // 0x00
+    MeshOffsetsEntry m_kEntries[4];  // 0x00
     void* m_apChildren[5];    // 0x40
     uint32_t m_uCount;        // 0x68
 };
@@ -2877,8 +2877,8 @@ void BSTBTreePolicy_ShiftRight_MeshOffsetsEntry(TreeNode* self, uint32_t pos, ui
     if (n == 0)
         return;
 
-    memmove_s(&self->m_kEntries[pos] + 1, n * sizeof(NodeEntry),
-              &self->m_kEntries[pos], n * sizeof(NodeEntry));
+    memmove_s(&self->m_kEntries[pos] + 1, n * sizeof(MeshOffsetsEntry),
+              &self->m_kEntries[pos], n * sizeof(MeshOffsetsEntry));
 
     void** child = self->m_apChildren + pos + 1;
     void** dest = self->m_apChildren + pos + 2;

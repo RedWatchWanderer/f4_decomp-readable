@@ -195,13 +195,13 @@ hkpPrismaticConstraintData::hkpPrismaticConstraintData()
 
 // @f4 0x14192f170
 namespace ns_hkpPrismaticConstraintData_dtor {
-struct Object;
+struct hkpPrismaticConstraintData;
 
-struct Object
+struct hkpPrismaticConstraintData
 {
     void* m0;
     uint8_t pad8[0xb8];
-    void* mc0;
+    void* m_atoms_m_motor_m_motor;
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -227,12 +227,12 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpPrismaticConstraintData_dtor(Object* apArg1)
+void hkpPrismaticConstraintData_dtor(hkpPrismaticConstraintData* apArg1)
 {
     apArg1->m0 = hkpPrismaticConstraintData_vftable;
-    if (apArg1->mc0 != 0)
+    if (apArg1->m_atoms_m_motor_m_motor != 0)
     {
-        HkRemoveReference(apArg1->mc0);
+        HkRemoveReference(apArg1->m_atoms_m_motor_m_motor);
     }
     apArg1->m0 = hkBaseObject_vftable;
 }
@@ -341,12 +341,12 @@ void hkpPrismaticConstraintData_setInBodySpace(Prismatic* self, const __m128* pi
 
 // @f4 0x14192f670
 namespace ns_hkpPrismaticConstraintData_setMotor {
-struct Object;
+struct hkpPrismaticConstraintData;
 
-struct Object
+struct hkpPrismaticConstraintData
 {
     uint8_t pad0[0xc0];
-    void* mc0; // +0xc0
+    void* m_atoms_m_motor_m_motor; // +0xc0
 };
 
 static inline void HkAddReference(void* p)
@@ -383,17 +383,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpPrismaticConstraintData_setMotor(Object* apArg1, void* apArg2)
+void hkpPrismaticConstraintData_setMotor(hkpPrismaticConstraintData* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->mc0 != 0)
+    if (apArg1->m_atoms_m_motor_m_motor != 0)
     {
-        HkRemoveReference(apArg1->mc0);
+        HkRemoveReference(apArg1->m_atoms_m_motor_m_motor);
     }
-    apArg1->mc0 = apArg2;
+    apArg1->m_atoms_m_motor_m_motor = apArg2;
 }
 }   // namespace ns_hkpPrismaticConstraintData_setMotor
 
@@ -448,9 +448,9 @@ hkBool hkpPrismaticConstraintData::isValid() const
 
 // @f4 0x14192f7d0
 namespace ns_hkpPrismaticConstraintData_getConstraintInfo {
-struct Object;
+struct hkpPrismaticConstraintData;
 
-struct Object
+struct hkpPrismaticConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -458,7 +458,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpPrismaticConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpPrismaticConstraintData_getConstraintInfo(hkpPrismaticConstraintData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xf8, apArg2);
 }
@@ -466,19 +466,19 @@ void hkpPrismaticConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
 
 // @f4 0x14192f7f0
 namespace ns_hkpPrismaticConstraintData_getRuntimeInfo {
-struct Object;
+struct RuntimeInfo;
 
-struct Object
+struct RuntimeInfo
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int m_sizeOfExternalRuntime; // +0x0
+    int m_numSolverResults; // +0x4
 };
 
 
-void hkpPrismaticConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
+void hkpPrismaticConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
-    apArg3->m4 = 0xa;
-    apArg3->m0 = 0x58;
+    apArg3->m_numSolverResults = 0xa;
+    apArg3->m_sizeOfExternalRuntime = 0x58;
 }
 }   // namespace ns_hkpPrismaticConstraintData_getRuntimeInfo
 
@@ -537,17 +537,17 @@ hkpAngConstraintAtom_ctor_hkFinishLoadedObjectFlag::hkpAngConstraintAtom_ctor_hk
 
 // @f4 0x14192f880
 namespace ns_hkpAngConstraintAtom_ctor_hkpPrismaticConstraintData {
-struct Object;
+struct hkpAngConstraintAtom;
 
-struct Object
+struct hkpAngConstraintAtom
 {
-    unsigned short m0; // +0x0
+    unsigned short m_type; // +0x0
 };
 
 
-Object* hkpAngConstraintAtom_ctor_hkpPrismaticConstraintData(Object* apArg1)
+hkpAngConstraintAtom* hkpAngConstraintAtom_ctor_hkpPrismaticConstraintData(hkpAngConstraintAtom* apArg1)
 {
-    apArg1->m0 = 0xd;
+    apArg1->m_type = 0xd;
     return apArg1;
 }
 }   // namespace ns_hkpAngConstraintAtom_ctor_hkpPrismaticConstraintData

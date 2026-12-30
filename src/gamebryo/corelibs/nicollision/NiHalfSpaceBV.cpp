@@ -12,9 +12,9 @@
 
 // @f4 0x141bee4c0
 namespace ns_NiHalfSpaceBV_CreateFromStream {
-class Result2;
+class NiBoundingVolume;
 
-class Result2
+class NiBoundingVolume
 {
 
 public:
@@ -26,19 +26,19 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char NiPoint3_ZERO[];
 extern char NiPoint3_UNIT_Y[];
 void MemoryManager_UpdateInitState(void*, void*);
-Result2* NiHalfSpaceBV_ctor_NiPoint3(unsigned __int64, void*, void*);
+NiBoundingVolume* NiHalfSpaceBV_ctor_NiPoint3(unsigned __int64, void*, void*);
 
-Result2* NiHalfSpaceBV_CreateFromStream(unsigned __int64 auiArg0)
+NiBoundingVolume* NiHalfSpaceBV_CreateFromStream(unsigned __int64 auiArg0)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
-	Result2* v0;
+	NiBoundingVolume* v0;
 	if (r1)
 	{
-	Result2* niPoint = NiHalfSpaceBV_ctor_NiPoint3(r1, NiPoint3_ZERO, NiPoint3_UNIT_Y);
+	NiBoundingVolume* niPoint = NiHalfSpaceBV_ctor_NiPoint3(r1, NiPoint3_ZERO, NiPoint3_UNIT_Y);
 	v0 = niPoint;
 	}
 	else
@@ -53,29 +53,29 @@ Result2* NiHalfSpaceBV_CreateFromStream(unsigned __int64 auiArg0)
 // @f4 0x141bee540
 namespace ns_NiHalfSpaceBV_LoadBinary {
 struct Stream;
-struct Plane {
+struct NiPlane {
     Point3 normal;
-    float constant;
+    float m_fConstant;
 };
 struct BoundingVolume {
     const void* methods;
 };
-struct HalfSpaceVolume {
+struct NiHalfSpaceBV {
     BoundingVolume base;
-    Plane plane;
+    NiPlane m_kPlane;
     Point3 center;
 
     void NiHalfSpaceBV_LoadBinary(Stream& stream);
 };
 
 void NiBoundingVolume_LoadBinary(BoundingVolume*, Stream&);
-void NiPlane_LoadBinary(Plane*, Stream&);
+void NiPlane_LoadBinary(NiPlane*, Stream&);
 void NiPoint3_LoadBinary(Point3*, Stream&);
 
-void HalfSpaceVolume::NiHalfSpaceBV_LoadBinary(Stream& stream)
+void NiHalfSpaceBV::NiHalfSpaceBV_LoadBinary(Stream& stream)
 {
     NiBoundingVolume_LoadBinary(&base, stream);
-    NiPlane_LoadBinary(&plane, stream);
+    NiPlane_LoadBinary(&m_kPlane, stream);
     return NiPoint3_LoadBinary(&center, stream);
 }
 }   // namespace ns_NiHalfSpaceBV_LoadBinary
@@ -84,17 +84,17 @@ void HalfSpaceVolume::NiHalfSpaceBV_LoadBinary(Stream& stream)
 namespace ns_NiHalfSpaceBV_SaveBinary {
 // Reference: saved FNV NiHalfSpaceBV stream method; target base and two member bindings independently verified. Reference name is not assumed as target identity.
 struct Stream;struct Member16 {float x,y,z,w;void NiPlane_SaveBinary(Stream&);};struct Member12 {float x,y,z;void NiPoint3_SaveBinary(Stream&);};
-struct Object {void* field0;Member16 first;Member12 second;void NiBoundingVolume_SaveBinary(Stream&);void NiHalfSpaceBV_SaveBinary(Stream&);};
-void Object::NiHalfSpaceBV_SaveBinary(Stream& stream){NiBoundingVolume_SaveBinary(stream);first.NiPlane_SaveBinary(stream);second.NiPoint3_SaveBinary(stream);}
+struct NiHalfSpaceBV {void* field0;Member16 first;Member12 second;void NiBoundingVolume_SaveBinary(Stream&);void NiHalfSpaceBV_SaveBinary(Stream&);};
+void NiHalfSpaceBV::NiHalfSpaceBV_SaveBinary(Stream& stream){NiBoundingVolume_SaveBinary(stream);first.NiPlane_SaveBinary(stream);second.NiPoint3_SaveBinary(stream);}
 }   // namespace ns_NiHalfSpaceBV_SaveBinary
 
 // @f4 0x141bee660
 namespace ns_NiHalfSpaceBV_UpdateWorldData {
 struct Point{float x,y,z;Point(){}Point(float a,float b,float c):x(a),y(b),z(c){}Point& operator=(const Point& p){x=p.x;y=p.y;z=p.z;return *this;} float Dot(const Point& p)const{return x*p.x+y*p.y+z*p.z;}};
-struct Matrix{float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23;Point operator*(const Point& p)const{return Point(p.x*m00+p.y*m10+p.z*m20,p.x*m01+p.y*m11+p.z*m21,p.x*m02+p.y*m12+p.z*m22);}};
-struct Transform{Matrix rotation;Point translation;float scale;};
-struct Plane{void* vtable;Point normal;float constant;void NiHalfSpaceBV_UpdateWorldData(const Plane&,const Transform&);};
-void Plane::NiHalfSpaceBV_UpdateWorldData(const Plane& model,const Transform& world){Point n=world.rotation*model.normal;float c=world.translation.Dot(n)+world.scale*model.constant;normal=n;constant=c;}
+struct NiMatrix3{float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23;Point operator*(const Point& p)const{return Point(p.x*m00+p.y*m10+p.z*m20,p.x*m01+p.y*m11+p.z*m21,p.x*m02+p.y*m12+p.z*m22);}};
+struct NiTransform{NiMatrix3 rotation;Point translation;float scale;};
+struct Plane{void* vtable;Point normal;float constant;void NiHalfSpaceBV_UpdateWorldData(const Plane&,const NiTransform&);};
+void Plane::NiHalfSpaceBV_UpdateWorldData(const Plane& model,const NiTransform& world){Point n=world.rotation*model.normal;float c=world.translation.Dot(n)+world.scale*model.constant;normal=n;constant=c;}
 }   // namespace ns_NiHalfSpaceBV_UpdateWorldData
 
 // @f4 0x141bee730
@@ -364,7 +364,7 @@ bool FindHalfSpaceSphereContact(float duration, const CollisionHalfSpace& halfSp
 
 // @f4 0x141bf0500
 namespace ns_NiHalfSpaceBV_ctor {
-struct Object;
+struct NiHalfSpaceBV;
 struct Arg1;
 
 struct Member8_Object
@@ -372,16 +372,16 @@ struct Member8_Object
 	char data[0x10];
 };
 
-struct Object
+struct NiHalfSpaceBV
 {
 	void** pVtable;
-	Member8_Object k8;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
+	Member8_Object m_kPlane;
+	unsigned int m_kCenter_x;
+	unsigned int m_kCenter_y;
+	unsigned int m_kCenter_z;
 };
 
-struct Member8_Arg1
+struct NiPlane
 {
 	char data[0x10];
 };
@@ -389,7 +389,7 @@ struct Member8_Arg1
 struct Arg1
 {
 	char pad00[0x8];
-	Member8_Arg1 k8;
+	NiPlane k8;
 	unsigned int u18;
 	unsigned int u1c;
 	unsigned int u20;
@@ -397,16 +397,16 @@ struct Arg1
 
 extern void* NiHalfSpaceBV_vftable[];
 void NiPlane_ctor(void*);
-void NiHalfSpaceBV_SetPlane(Object*, void*);
+void NiHalfSpaceBV_SetPlane(NiHalfSpaceBV*, void*);
 
-Object* NiHalfSpaceBV_ctor(Object* apThis, Arg1* apArg1)
+NiHalfSpaceBV* NiHalfSpaceBV_ctor(NiHalfSpaceBV* apThis, Arg1* apArg1)
 {
 	apThis->pVtable = NiHalfSpaceBV_vftable;
-	NiPlane_ctor(&apThis->k8);
+	NiPlane_ctor(&apThis->m_kPlane);
 	NiHalfSpaceBV_SetPlane(apThis, &apArg1->k8);
-	apThis->u18 = apArg1->u18;
-	apThis->u1c = apArg1->u1c;
-	apThis->u20 = apArg1->u20;
+	apThis->m_kCenter_x = apArg1->u18;
+	apThis->m_kCenter_y = apArg1->u1c;
+	apThis->m_kCenter_z = apArg1->u20;
 	return apThis;
 }
 }   // namespace ns_NiHalfSpaceBV_ctor

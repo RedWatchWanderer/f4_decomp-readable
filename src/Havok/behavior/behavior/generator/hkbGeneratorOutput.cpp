@@ -11,7 +11,7 @@
 namespace ns_hkbGeneratorOutput_ctor {
 struct AllocHeader;
 
-struct Handle
+struct hkbGeneratorOutput
 {
     void* ptr;
     uint8_t flag;
@@ -23,7 +23,7 @@ uint32_t hkbGeneratorOutputUtils_computeTrackBufferSizeBytes(int count, const ui
 AllocHeader* hkMemoryRouter_easyAlloc(void*,uint32_t);
 void hkbGeneratorOutputUtils_initTracks(uint32_t handle, int count, const uint32_t* desc, void* ptr);
 
-Handle* hkbGeneratorOutput_ctor(Handle* handle)
+hkbGeneratorOutput* hkbGeneratorOutput_ctor(hkbGeneratorOutput* handle)
 {
     handle->ptr = 0;
     handle->flag = 1;
@@ -95,24 +95,24 @@ hkbGeneratorOutput::hkbGeneratorOutput(const OutputSetup& setup) : m_deleteTrack
 namespace ns_hkbGeneratorOutput_ctor_int {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct AllocHeader {
-    uint32_t size;
+struct Tracks {
+    uint32_t m_masterHeader_m_numBytes;
 };
 
-struct Handle {
-    AllocHeader* allocation;
-    uint8_t initialized;
+struct hkbGeneratorOutput {
+    Tracks* m_tracks;
+    uint8_t m_deleteTracks;
 };
 
-AllocHeader* hkMemoryRouter_easyAlloc(void* allocator, uint32_t size);
+Tracks* hkMemoryRouter_easyAlloc(void* allocator, uint32_t size);
 
-Handle* hkbGeneratorOutput_ctor_int(Handle* handle, uint32_t size)
+hkbGeneratorOutput* hkbGeneratorOutput_ctor_int(hkbGeneratorOutput* handle, uint32_t size)
 {
-    handle->initialized = 1;
+    handle->m_deleteTracks = 1;
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    AllocHeader* allocation = hkMemoryRouter_easyAlloc(*(void**)((uint8_t*)tls + 0x58), size & 0xfffffff0);
-    handle->allocation = allocation;
-    allocation->size = size;
+    Tracks* allocation = hkMemoryRouter_easyAlloc(*(void**)((uint8_t*)tls + 0x58), size & 0xfffffff0);
+    handle->m_tracks = allocation;
+    allocation->m_masterHeader_m_numBytes = size;
     return handle;
 }
 }   // namespace ns_hkbGeneratorOutput_ctor_int

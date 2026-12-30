@@ -47,19 +47,19 @@ void IPathSmootherRayCast_dtor(void* self)
 
 // @f4 0x14252a100
 namespace ns_PathSmootherRayCastUsePreferredTris_ctor {
-struct RefCounted
+struct BSPathingLockData
 {
     uint8_t unknown000[8];
     long unknown008;
 };
 
-struct Source
+struct BSPathSmootherRayCastParams
 {
-    uint32_t unknown000;
+    uint32_t fPreferredCostMultiplier;
     uint8_t unknown004[4];
-    RefCounted* unknown008;
-    uint8_t unknown010;
-    uint8_t unknown011;
+    BSPathingLockData* unknown008;
+    uint8_t ucTraversalFlags;
+    uint8_t IgnoreLocks;
 };
 
 struct PathSmootherRayCastUsePreferredTris
@@ -67,22 +67,22 @@ struct PathSmootherRayCastUsePreferredTris
     virtual void unknown000();
     uint32_t Params_fPreferredCostMultiplier;
     uint8_t unknown00c[4];
-    RefCounted* Params_spActorLockData_pPtr;
+    BSPathingLockData* Params_spActorLockData_pPtr;
     uint8_t Params_ucTraversalFlags;
     uint8_t Params_IgnoreLocks;
 
-    PathSmootherRayCastUsePreferredTris(const Source* source)
+    PathSmootherRayCastUsePreferredTris(const BSPathSmootherRayCastParams* source)
     {
-        Params_fPreferredCostMultiplier = source->unknown000;
+        Params_fPreferredCostMultiplier = source->fPreferredCostMultiplier;
         Params_spActorLockData_pPtr = source->unknown008;
         if (source->unknown008 != nullptr)
             _InterlockedIncrement(&source->unknown008->unknown008);
-        Params_ucTraversalFlags = source->unknown010;
-        Params_IgnoreLocks = source->unknown011;
+        Params_ucTraversalFlags = source->ucTraversalFlags;
+        Params_IgnoreLocks = source->IgnoreLocks;
     }
 };
 
-PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredTris_ctor(PathSmootherRayCastUsePreferredTris* object, const Source* source)
+PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredTris_ctor(PathSmootherRayCastUsePreferredTris* object, const BSPathSmootherRayCastParams* source)
 {
     __assume(object != nullptr);
     return new (object) PathSmootherRayCastUsePreferredTris(source);
@@ -94,7 +94,7 @@ namespace ns_PathSmootherRayCastUsePreferredTris_dtor {
 extern "C" void* PathSmootherRayCastUsePreferredTris_vftable;
 extern "C" void* IPathSmootherRayCast_vftable;
 
-struct RefCounted {
+struct BSPathingLockData {
     virtual void Release(uint32_t flags);
     volatile long refCount;
 };
@@ -102,13 +102,13 @@ struct RefCounted {
 struct PathSmootherRayCastUsePreferredTris {
     void* vtable;
     uint64_t unk08;
-    RefCounted* ref;
+    BSPathingLockData* ref;
 };
 
 extern "C" void PathSmootherRayCastUsePreferredTris_dtor(PathSmootherRayCastUsePreferredTris* self)
 {
     self->vtable = &PathSmootherRayCastUsePreferredTris_vftable;
-    RefCounted* ref = self->ref;
+    BSPathingLockData* ref = self->ref;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             ref->Release(1);
@@ -200,15 +200,15 @@ struct TrianglePath {
   PathStep *steps;
   unsigned capacity, allocation, count;
 };
-struct PathFilter {
-  virtual ~PathFilter();
+struct BSPathingLockData {
+  virtual ~BSPathingLockData();
   volatile long references;
 };
-struct RayOptions {
+struct BSPathSmootherRayCastParams {
   float weight;
-  PathFilter *filter;
+  BSPathingLockData *filter;
   unsigned char mode, policy;
-  RayOptions(const RayOptions &other)
+  BSPathSmootherRayCastParams(const BSPathSmootherRayCastParams &other)
       : weight(other.weight), filter(other.filter) {
     if (other.filter)
       _InterlockedIncrement(&other.filter->references);
@@ -226,14 +226,14 @@ class PathSmootherRayCastUseTrianglePath {
   TrianglePath *path;
   void *indexOwner;
   TriangleMap<unsigned> table;
-  RayOptions options;
+  BSPathSmootherRayCastParams options;
 
 public:
-  PathSmootherRayCastUseTrianglePath(TrianglePath *, const RayOptions &);
+  PathSmootherRayCastUseTrianglePath(TrianglePath *, const BSPathSmootherRayCastParams &);
 };
 // src: RTTI PathSmootherRayCastUseTrianglePath and its triangle index.
 PathSmootherRayCastUseTrianglePath::PathSmootherRayCastUseTrianglePath(
-    TrianglePath *source, const RayOptions &settings)
+    TrianglePath *source, const BSPathSmootherRayCastParams &settings)
     : path(source), table(source->count * 2), options(settings) {
   for (unsigned value = 0; value < path->count; ++value) {
     NavTriangle *key =
@@ -329,7 +329,7 @@ struct ElementRecord {
 };
 
 // The owner of the element and the shared array.  src: reasoned name
-struct ElementOwner {
+struct PathSmootherRayCastUseTrianglePath {
     char pad00[8];
     void* second;   // +0x08
     void* first;    // +0x10
@@ -342,7 +342,7 @@ extern "C" void CheckSegmentAgainstNavMesh_PathTriangleArePreferredFunctor(void*
                               ElementRecord* record, void* last);
 
 // Adds an element built from the owner's two values.  src: reasoned name
-void PathSmootherRayCastUseTrianglePath_CheckSegmentAgainstNavMesh(ElementOwner* self, void* first, void* second, void* third,
+void PathSmootherRayCastUseTrianglePath_CheckSegmentAgainstNavMesh(PathSmootherRayCastUseTrianglePath* self, void* first, void* second, void* third,
                    void* last)
 {
     ElementRecord record;
@@ -409,7 +409,7 @@ struct SearchRange {
     void* second;
 };
 
-class SharedObjectQuery
+class PathSmootherActorWidthCast
 {
 public:
     bool PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* first, void* second);
@@ -421,7 +421,7 @@ public:
 bool BSNavmeshRaycast_Cast_EdgeFilterFunctor(SearchRange* range, void* result, SharedObjectFlags* shared) throw();
 
 // src: reasoned name
-bool SharedObjectQuery::PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* first, void* second)
+bool PathSmootherActorWidthCast::PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(void* first, void* second)
 {
     SearchRange range = {first, second};
     SharedObjectFlags copy(shared.object, shared.flagA, shared.flagB);
@@ -1366,20 +1366,20 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshTriangle(void** self, u
 
 // @f4 0x14252d820
 namespace ns_PathSmootherRayCastUsePreferredTris_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct PathSmootherRayCastUsePreferredTris;
+struct BSPathingLockData;
 
-struct Object
+struct PathSmootherRayCastUsePreferredTris
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    BSPathingLockData* Params_spActorLockData; // +0x10
 };
 
-struct Object2
+struct BSPathingLockData
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -1390,13 +1390,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* PathSmootherRayCastUsePreferredTris_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* PathSmootherRayCastUsePreferredTris_scalar_deleting_dtor(PathSmootherRayCastUsePreferredTris* apArg1, int apArg2)
 {
     apArg1->m0 = PathSmootherRayCastUsePreferredTris_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->Params_spActorLockData != 0)
     {
-        Object2* value = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
+        BSPathingLockData* value = apArg1->Params_spActorLockData;
+        if (_InterlockedDecrement((long*)&apArg1->Params_spActorLockData->uiRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -1416,22 +1416,22 @@ void* PathSmootherRayCastUsePreferredTris_scalar_deleting_dtor(Object* apArg1, i
 
 // @f4 0x14252d8a0
 namespace ns_PathSmootherRayCastUseTrianglePath_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct PathSmootherRayCastUseTrianglePath;
+struct BSPathingLockData;
 
-struct Object
+struct PathSmootherRayCastUseTrianglePath
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     unsigned char m18; // +0x18
     uint8_t pad19[0x2f];
-    Object2* m48; // +0x48
+    BSPathingLockData* Params_spActorLockData; // +0x48
 };
 
-struct Object2
+struct BSPathingLockData
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -1443,13 +1443,13 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTScatterTableBase_dtor_BSNavmeshTriangle(void*);
 
-void* PathSmootherRayCastUseTrianglePath_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* PathSmootherRayCastUseTrianglePath_scalar_deleting_dtor(PathSmootherRayCastUseTrianglePath* apArg1, int apArg2)
 {
     apArg1->m0 = PathSmootherRayCastUseTrianglePath_vftable;
-    if (apArg1->m48 != 0)
+    if (apArg1->Params_spActorLockData != 0)
     {
-        Object2* value = apArg1->m48;
-        if (_InterlockedDecrement((long*)&apArg1->m48->m8) == 0)
+        BSPathingLockData* value = apArg1->Params_spActorLockData;
+        if (_InterlockedDecrement((long*)&apArg1->Params_spActorLockData->uiRefCount) == 0)
         {
             value->vf0(1);
         }

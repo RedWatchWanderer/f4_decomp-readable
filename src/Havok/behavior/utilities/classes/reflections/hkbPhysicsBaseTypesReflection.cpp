@@ -213,16 +213,16 @@ void hkbShapeSetup_operator_delete(void* p)
 
 // @f4 0x1419b56d0
 namespace ns_hkbCharacterControllerSetup_scalar_deleting_dtor {
-struct Object;
+struct hkbCharacterControllerSetup;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkbCharacterControllerSetup
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
-    void* m20; // +0x20
+    void* m_controllerCinfo; // +0x20
 };
 
 struct Object2
@@ -235,7 +235,7 @@ struct Object3
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void vf2(hkbCharacterControllerSetup*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -261,13 +261,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkbCharacterControllerSetup_scalar_deleting_dtor(Object* apArg1, int apArg2)
+hkbCharacterControllerSetup* hkbCharacterControllerSetup_scalar_deleting_dtor(hkbCharacterControllerSetup* apArg1, int apArg2)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->m_controllerCinfo != 0)
     {
-        HkRemoveReference(apArg1->m20);
+        HkRemoveReference(apArg1->m_controllerCinfo);
     }
-    apArg1->m20 = 0;
+    apArg1->m_controllerCinfo = 0;
     hkStringPtr_dtor(&apArg1->m10);
     if ((apArg2 & 1) != 0)
     {
@@ -284,18 +284,18 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkStringPtr_dtor(void* context);
 
-struct ArgContext
+struct hkbRigidBodySetup
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_shapeSetup_m_fileName;
 };
 
 struct TaskObject
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10(ArgContext* arg, uint32_t size);
+    virtual void unk10(hkbRigidBodySetup* arg, uint32_t size);
 };
 
 struct ThreadContext
@@ -314,9 +314,9 @@ struct ThreadContext
     TaskObject* task;
 };
 
-ArgContext* hkbRigidBodySetup_scalar_deleting_dtor(ArgContext* arg, uint32_t flags)
+hkbRigidBodySetup* hkbRigidBodySetup_scalar_deleting_dtor(hkbRigidBodySetup* arg, uint32_t flags)
 {
-    hkStringPtr_dtor(&arg->unk10);
+    hkStringPtr_dtor(&arg->m_shapeSetup_m_fileName);
     if ((flags & 1) != 0 && arg != 0)
     {
         ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

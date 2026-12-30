@@ -2979,12 +2979,12 @@ struct UnboxArgV5 : UnboxArgV4 {
 };
 
 
-struct ThunkFunc5 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x14220c6a0
-void ThunkFunc5::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
     DefArgs defs(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false, 0, false);
@@ -6115,12 +6115,12 @@ struct UnboxArgV3 : UnboxArgV2 {
 };
 
 
-struct ThunkFunc3 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x14220d8f0
-void ThunkFunc3::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     StringMgrHolder& sm = *vm.strHolder;
     DefArgs defs(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false);
@@ -7193,7 +7193,7 @@ void ThunkFunc0<Instances::fl_events::Event, 8, bool>::Func(const ThunkInfo& ti,
 // @f4 0x14220e260
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_TimerEvent_MakeClassTraits {
 // Memory heap: allocation is the eleventh virtual function.
-struct Heap
+struct MemoryHeap
 {
     virtual void unk00();
     virtual void unk08();
@@ -7208,7 +7208,7 @@ struct Heap
     virtual void* unk50(size_t size, const void* info);
 };
 
-struct Machine
+struct VM
 {
     void* vtable;
     uint64_t unk08;
@@ -7216,10 +7216,10 @@ struct Machine
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Heap* heap;
+    MemoryHeap* heap;
 };
 
-struct ClassTraits;
+struct Traits;
 struct InstanceTraits;
 struct LocalClass;
 
@@ -7228,13 +7228,13 @@ extern const char Scaleform_GFx_AS3_ClassTraits_fl_events_TimerEvent_vftable;
 extern const char Scaleform_GFx_AS3_InstanceTraits_fl_events_TimerEvent_vftable;
 extern const char Scaleform_GFx_AS3_Classes_fl_events_TimerEvent_vftable;
 
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ClassTraits* self, Machine* machine, const void* classInfo);
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(InstanceTraits* self, Machine* machine, const void* classInfo);
-void Scaleform_GFx_AS3_Class_ctor(LocalClass* self, ClassTraits* classTraits);
-void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(ClassTraits* self, InstanceTraits* instanceTraits);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(Traits* self, VM* machine, const void* classInfo);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(InstanceTraits* self, VM* machine, const void* classInfo);
+void Scaleform_GFx_AS3_Class_ctor(LocalClass* self, Traits* classTraits);
+void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(Traits* self, InstanceTraits* instanceTraits);
 
 // Class traits of this class: the base traits with its own vtable.
-struct ClassTraits
+struct Traits
 {
     const void* vtable;
     uint64_t unk08;
@@ -7263,14 +7263,14 @@ struct ClassTraits
     uint64_t unkC0;
     uint64_t unkC8;
 
-    ClassTraits(Machine* machine)
+    Traits(VM* machine)
     {
         Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this, machine, &Scaleform_GFx_AS3_fl_events_TimerEventCI);
         vtable = &Scaleform_GFx_AS3_ClassTraits_fl_events_TimerEvent_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Instance traits of this class.
@@ -7307,14 +7307,14 @@ struct InstanceTraits
     uint64_t unkE0;
     uint64_t unkE8;
 
-    InstanceTraits(Machine* machine)
+    InstanceTraits(VM* machine)
     {
         Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this, machine, &Scaleform_GFx_AS3_fl_events_TimerEventCI);
         vtable = &Scaleform_GFx_AS3_InstanceTraits_fl_events_TimerEvent_vftable;
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // The class object: the base class plus the names of its two event types.
@@ -7333,7 +7333,7 @@ struct LocalClass
     const char* timerName;
     const char* timerCompleteName;
 
-    LocalClass(ClassTraits* classTraits)
+    LocalClass(Traits* classTraits)
     {
         Scaleform_GFx_AS3_Class_ctor(this, classTraits);
         vtable = &Scaleform_GFx_AS3_Classes_fl_events_TimerEvent_vftable;
@@ -7341,24 +7341,24 @@ struct LocalClass
         timerCompleteName = "timerComplete";
     }
 
-    static void* operator new(size_t size, Heap* heap) { return heap->unk50(size, 0); }
-    static void operator delete(void*, Heap*) {}
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->unk50(size, 0); }
+    static void operator delete(void*, MemoryHeap*) {}
 };
 
 // Owning pointer handed back to the caller.
 struct TraitsPointer
 {
-    ClassTraits* pointer;
+    Traits* pointer;
 
-    explicit TraitsPointer(ClassTraits* object) : pointer(object) {}
+    explicit TraitsPointer(Traits* object) : pointer(object) {}
 };
 
 // Builds the class traits, attaches its instance traits and creates the class object.
-TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_events_TimerEvent_MakeClassTraits(Machine* machine)
+TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_events_TimerEvent_MakeClassTraits(VM* machine)
 {
-    Heap* heap = machine->heap;
+    MemoryHeap* heap = machine->heap;
 
-    TraitsPointer classTraits(new (heap) ClassTraits(machine));
+    TraitsPointer classTraits(new (heap) Traits(machine));
 
     InstanceTraits* instanceTraits = new (heap) InstanceTraits(machine);
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(classTraits.pointer, instanceTraits);
@@ -26819,25 +26819,25 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_clone_SPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *object) throw();
 void Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(void *sptr, void *object) throw();
 
-struct EventStub {
+struct Event {
 	char pad[0x20];
-	unsigned int refCount;
+	unsigned int RefCount;
 
 	void Release()
 	{
-		if (refCount & 0x3fffff) {
-			refCount--;
+		if (RefCount & 0x3fffff) {
+			RefCount--;
 			Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(this);
 		}
 	}
 };
 
 struct SPtrStub {
-	EventStub *pObject;
+	Event *pObject;
 };
 
 struct TempSPtr {
-	EventStub *pObject;
+	Event *pObject;
 
 	TempSPtr() {}
 	~TempSPtr()
@@ -26848,7 +26848,7 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class ErrorEvent {
 public:
 	virtual void Slot0();
 	virtual void Slot1();
@@ -26875,7 +26875,7 @@ public:
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_clone(EventOwner *self, SPtrStub *result)
+void Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_clone(ErrorEvent *self, SPtrStub *result)
 {
 	TempSPtr temp;
 	SPtrStub *made = self->MakeEvent(&temp);
@@ -27055,25 +27055,25 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_clone_SPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *object) throw();
 void Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(void *sptr, void *object) throw();
 
-struct EventStub {
+struct Event {
 	char pad[0x20];
-	unsigned int refCount;
+	unsigned int RefCount;
 
 	void Release()
 	{
-		if (refCount & 0x3fffff) {
-			refCount--;
+		if (RefCount & 0x3fffff) {
+			RefCount--;
 			Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(this);
 		}
 	}
 };
 
 struct SPtrStub {
-	EventStub *pObject;
+	Event *pObject;
 };
 
 struct TempSPtr {
-	EventStub *pObject;
+	Event *pObject;
 
 	TempSPtr() {}
 	~TempSPtr()
@@ -27084,7 +27084,7 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class FocusEvent {
 public:
 	virtual void Slot0();
 	virtual void Slot1();
@@ -27111,7 +27111,7 @@ public:
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_clone_SPtr(EventOwner *self, SPtrStub *result)
+void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_clone_SPtr(FocusEvent *self, SPtrStub *result)
 {
 	TempSPtr temp;
 	SPtrStub *made = self->MakeEvent(&temp);
@@ -27203,7 +27203,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_clone_SPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *object) throw();
 void Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(void *sptr, void *object) throw();
 
-struct EventStub {
+struct Event {
 	char pad[0x20];
 	unsigned int refCount;
 
@@ -27217,11 +27217,11 @@ struct EventStub {
 };
 
 struct SPtrStub {
-	EventStub *pObject;
+	Event *pObject;
 };
 
 struct TempSPtr {
-	EventStub *pObject;
+	Event *pObject;
 
 	TempSPtr() {}
 	~TempSPtr()
@@ -27232,7 +27232,7 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class GestureEvent {
 public:
 	virtual void Slot0();
 	virtual void Slot1();
@@ -27259,7 +27259,7 @@ public:
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_clone_SPtr(EventOwner *self, SPtrStub *result)
+void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_clone_SPtr(GestureEvent *self, SPtrStub *result)
 {
 	TempSPtr temp;
 	SPtrStub *made = self->MakeEvent(&temp);
@@ -27351,25 +27351,25 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_clone_SPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *object) throw();
 void Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(void *sptr, void *object) throw();
 
-struct EventStub {
+struct Event {
 	char pad[0x20];
-	unsigned int refCount;
+	unsigned int RefCount;
 
 	void Release()
 	{
-		if (refCount & 0x3fffff) {
-			refCount--;
+		if (RefCount & 0x3fffff) {
+			RefCount--;
 			Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(this);
 		}
 	}
 };
 
 struct SPtrStub {
-	EventStub *pObject;
+	Event *pObject;
 };
 
 struct TempSPtr {
-	EventStub *pObject;
+	Event *pObject;
 
 	TempSPtr() {}
 	~TempSPtr()
@@ -27380,7 +27380,7 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class IOErrorEvent {
 public:
 	virtual void Slot0();
 	virtual void Slot1();
@@ -27407,7 +27407,7 @@ public:
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_clone_SPtr(EventOwner *self, SPtrStub *result)
+void Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_clone_SPtr(IOErrorEvent *self, SPtrStub *result)
 {
 	TempSPtr temp;
 	SPtrStub *made = self->MakeEvent(&temp);
@@ -27499,25 +27499,25 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_clone_SPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *object) throw();
 void Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(void *sptr, void *object) throw();
 
-struct EventStub {
+struct Event {
 	char pad[0x20];
-	unsigned int refCount;
+	unsigned int RefCount;
 
 	void Release()
 	{
-		if (refCount & 0x3fffff) {
-			refCount--;
+		if (RefCount & 0x3fffff) {
+			RefCount--;
 			Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(this);
 		}
 	}
 };
 
 struct SPtrStub {
-	EventStub *pObject;
+	Event *pObject;
 };
 
 struct TempSPtr {
-	EventStub *pObject;
+	Event *pObject;
 
 	TempSPtr() {}
 	~TempSPtr()
@@ -27528,7 +27528,7 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class KeyboardEvent {
 public:
 	virtual void Slot0();
 	virtual void Slot1();
@@ -27555,7 +27555,7 @@ public:
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_clone_SPtr(EventOwner *self, SPtrStub *result)
+void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_clone_SPtr(KeyboardEvent *self, SPtrStub *result)
 {
 	TempSPtr temp;
 	SPtrStub *made = self->MakeEvent(&temp);
@@ -27806,7 +27806,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_clone_SPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *object) throw();
 void Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(void *sptr, void *object) throw();
 
-struct EventStub {
+struct Event {
 	char pad[0x20];
 	unsigned int refCount;
 
@@ -27820,11 +27820,11 @@ struct EventStub {
 };
 
 struct SPtrStub {
-	EventStub *pObject;
+	Event *pObject;
 };
 
 struct TempSPtr {
-	EventStub *pObject;
+	Event *pObject;
 
 	TempSPtr() {}
 	~TempSPtr()
@@ -27835,7 +27835,7 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class NetStatusEvent {
 public:
 	virtual void Slot0();
 	virtual void Slot1();
@@ -27862,7 +27862,7 @@ public:
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_clone_SPtr(EventOwner *self, SPtrStub *result)
+void Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_clone_SPtr(NetStatusEvent *self, SPtrStub *result)
 {
 	TempSPtr temp;
 	SPtrStub *made = self->MakeEvent(&temp);
@@ -27954,25 +27954,25 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_clone
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *object) throw();
 void Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(void *sptr, void *object) throw();
 
-struct EventStub {
+struct Event {
 	char pad[0x20];
-	unsigned int refCount;
+	unsigned int RefCount;
 
 	void Release()
 	{
-		if (refCount & 0x3fffff) {
-			refCount--;
+		if (RefCount & 0x3fffff) {
+			RefCount--;
 			Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(this);
 		}
 	}
 };
 
 struct SPtrStub {
-	EventStub *pObject;
+	Event *pObject;
 };
 
 struct TempSPtr {
-	EventStub *pObject;
+	Event *pObject;
 
 	TempSPtr() {}
 	~TempSPtr()
@@ -27983,7 +27983,7 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class PressAndTapGestureEvent {
 public:
 	virtual void Slot0();
 	virtual void Slot1();
@@ -28010,7 +28010,7 @@ public:
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_clone_SPtr(EventOwner *self, SPtrStub *result)
+void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_clone_SPtr(PressAndTapGestureEvent *self, SPtrStub *result)
 {
 	TempSPtr temp;
 	SPtrStub *made = self->MakeEvent(&temp);
@@ -28113,25 +28113,25 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_clone_SPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *object) throw();
 void Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(void *sptr, void *object) throw();
 
-struct EventStub {
+struct Event {
 	char pad[0x20];
-	unsigned int refCount;
+	unsigned int RefCount;
 
 	void Release()
 	{
-		if (refCount & 0x3fffff) {
-			refCount--;
+		if (RefCount & 0x3fffff) {
+			RefCount--;
 			Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(this);
 		}
 	}
 };
 
 struct SPtrStub {
-	EventStub *pObject;
+	Event *pObject;
 };
 
 struct TempSPtr {
-	EventStub *pObject;
+	Event *pObject;
 
 	TempSPtr() {}
 	~TempSPtr()
@@ -28142,7 +28142,7 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class ProgressEvent {
 public:
 	virtual void Slot0();
 	virtual void Slot1();
@@ -28169,7 +28169,7 @@ public:
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_clone(EventOwner *self, SPtrStub *result)
+void Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_clone(ProgressEvent *self, SPtrStub *result)
 {
 	TempSPtr temp;
 	SPtrStub *made = self->MakeEvent(&temp);
@@ -28261,25 +28261,25 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_clone_S
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *object) throw();
 void Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(void *sptr, void *object) throw();
 
-struct EventStub {
+struct Event {
 	char pad[0x20];
-	unsigned int refCount;
+	unsigned int RefCount;
 
 	void Release()
 	{
-		if (refCount & 0x3fffff) {
-			refCount--;
+		if (RefCount & 0x3fffff) {
+			RefCount--;
 			Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(this);
 		}
 	}
 };
 
 struct SPtrStub {
-	EventStub *pObject;
+	Event *pObject;
 };
 
 struct TempSPtr {
-	EventStub *pObject;
+	Event *pObject;
 
 	TempSPtr() {}
 	~TempSPtr()
@@ -28290,7 +28290,7 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class StageOrientationEvent {
 public:
 	virtual void Slot0();
 	virtual void Slot1();
@@ -28317,7 +28317,7 @@ public:
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_clone_SPtr(EventOwner *self, SPtrStub *result)
+void Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_clone_SPtr(StageOrientationEvent *self, SPtrStub *result)
 {
 	TempSPtr temp;
 	SPtrStub *made = self->MakeEvent(&temp);
@@ -28484,7 +28484,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TextEvent_clone_SPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *object) throw();
 void Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(void *sptr, void *object) throw();
 
-struct EventStub {
+struct Event {
 	char pad[0x20];
 	unsigned int refCount;
 
@@ -28498,11 +28498,11 @@ struct EventStub {
 };
 
 struct SPtrStub {
-	EventStub *pObject;
+	Event *pObject;
 };
 
 struct TempSPtr {
-	EventStub *pObject;
+	Event *pObject;
 
 	TempSPtr() {}
 	~TempSPtr()
@@ -28513,7 +28513,7 @@ struct TempSPtr {
 	}
 };
 
-class EventOwner {
+class TextEvent {
 public:
 	virtual void Slot0();
 	virtual void Slot1();
@@ -28540,7 +28540,7 @@ public:
 	virtual SPtrStub *MakeEvent(TempSPtr *out) throw();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_clone_SPtr(EventOwner *self, SPtrStub *result)
+void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_clone_SPtr(TextEvent *self, SPtrStub *result)
 {
 	TempSPtr temp;
 	SPtrStub *made = self->MakeEvent(&temp);

@@ -261,7 +261,7 @@ struct VTable {
     bool (*func98)(void*);
 };
 
-struct Obj {
+struct BGSProcedureActivate {
     VTable* vtable;
 };
 
@@ -277,14 +277,14 @@ struct Inner {
     void* unk40;
 };
 
-struct Arg {
-    uint64_t unk00;
-    Inner* inner;
+struct BGSProcessContext {
+    uint64_t rParams;
+    Inner* rExecState;
 };
 
-extern "C" void BGSProcedureActivate_InitActorLocation(Obj* self, Arg* arg, void* arVisitor)
+extern "C" void BGSProcedureActivate_InitActorLocation(BGSProcedureActivate* self, BGSProcessContext* arg, void* arVisitor)
 {
-    Inner* inner = arg->inner;
+    Inner* inner = arg->rExecState;
     void* obj40 = inner->unk40;
     bool flag = false;
     if (obj40 != nullptr) {
@@ -293,7 +293,7 @@ extern "C" void BGSProcedureActivate_InitActorLocation(Obj* self, Arg* arg, void
     }
     if (!flag) {
         VTable* vt = self->vtable;
-        reinterpret_cast<void (*)(Obj*, Arg*)>(vt->func48)(self, arg);
+        reinterpret_cast<void (*)(BGSProcedureActivate*, BGSProcessContext*)>(vt->func48)(self, arg);
     }
     void* obj40b = inner->unk40;
     if (obj40b != nullptr) {
@@ -309,7 +309,7 @@ extern "C" void BGSProcedureActivate_InitActorLocation(Obj* self, Arg* arg, void
 namespace ns_BGSProcedureActivate_Process {
 extern "C" void BGSProcedureActivateExecState_Process(void* self, void* arg);
 
-struct Cls {
+struct BGSProcedureActivate {
     void* vtable;
 };
 
@@ -320,14 +320,14 @@ struct Inner {
     void* unk40;
 };
 
-struct Arg {
+struct BGSProcessContext {
     uint8_t unk00[8];
-    Inner* unk08;
+    Inner* rExecState;
 };
 
-extern "C" void BGSProcedureActivate_Process(Cls* self, Arg* arg)
+extern "C" void BGSProcedureActivate_Process(BGSProcedureActivate* self, BGSProcessContext* arg)
 {
-    Inner* inner = arg->unk08;
+    Inner* inner = arg->rExecState;
     if (inner->unk30 != nullptr && inner->unk38 != nullptr && inner->unk40 != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(inner->unk40);
         if (reinterpret_cast<bool(*)(void*)>(vtbl[0x13])(inner->unk40)) {
@@ -442,7 +442,7 @@ void RegisterProcedureActivateFactory() // src: RTTI
 
 // @f4 0x1406c3cc0
 namespace ns_BGSProcedureActivateExecState_ctor {
-struct Object
+struct BGSProcedureActivateExecState
 {
 	void** pVtable;
 	void** pVtable8;
@@ -465,7 +465,7 @@ extern void* BGSProcedureActivateExecState_vftable_BGSTypedItem[];
 extern void* BGSProcedureActivateExecState_vftable_AttachReference[];
 extern void* BGSProcedureActivateExecState_vftable_TESFurnitureEvent[];
 
-Object* BGSProcedureActivateExecState_ctor(Object* apThis)
+BGSProcedureActivateExecState* BGSProcedureActivateExecState_ctor(BGSProcedureActivateExecState* apThis)
 {
 	apThis->pVtable = BGSProcedureActivateExecState_vftable_BGSTypedItem;
 	apThis->pVtable8 = BGSProcedureActivateExecState_vftable_AttachReference;
@@ -488,30 +488,30 @@ Object* BGSProcedureActivateExecState_ctor(Object* apThis)
 
 // @f4 0x1406c3d20
 namespace ns_BGSProcedureActivateExecState_Init_IAIWorldLocation {
-struct Object;
+struct BGSProcedureActivateExecState;
 
-struct Object
+struct BGSProcedureActivateExecState
 {
 	char pad00[0x30];
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
+	unsigned __int64 pActivateItem;
+	unsigned __int64 pActivateObject;
+	unsigned __int64 pLocation;
 	char pad48[0x10];
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned char u60;
-	unsigned char u61;
+	unsigned int iNumToActivate;
+	unsigned int fActivateAnimTimer;
+	unsigned char bActivateAnim;
+	unsigned char bLocationIsExactForFurniture;
 };
 
-void BGSProcedureActivateExecState_Init_IAIWorldLocation(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5)
+void BGSProcedureActivateExecState_Init_IAIWorldLocation(BGSProcedureActivateExecState* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5)
 {
-	apThis->u30 = auiArg1;
-	apThis->u38 = auiArg3;
-	apThis->u40 = auiArg4;
-	apThis->u58 = (unsigned int)auiArg2;
-	apThis->u5c = 0;
-	apThis->u60 = 0;
-	apThis->u61 = (unsigned char)((unsigned char)auiArg5);
+	apThis->pActivateItem = auiArg1;
+	apThis->pActivateObject = auiArg3;
+	apThis->pLocation = auiArg4;
+	apThis->iNumToActivate = (unsigned int)auiArg2;
+	apThis->fActivateAnimTimer = 0;
+	apThis->bActivateAnim = 0;
+	apThis->bLocationIsExactForFurniture = (unsigned char)((unsigned char)auiArg5);
 }
 }   // namespace ns_BGSProcedureActivateExecState_Init_IAIWorldLocation
 
@@ -545,23 +545,23 @@ void BGSProcedureActivateExecState_Init_BGSProcessContext(Object* apThis, void*,
 
 // @f4 0x1406c3d80
 namespace ns_BGSProcedureActivateExecState_dtor {
-struct Object;
-class Type1_48;
+struct BGSProcedureActivateExecState;
+class BSPathingRequest;
 class Type2_20;
-struct Type3_18;
+struct BSActorPathingMessageQueue;
 
-struct Object
+struct BGSProcedureActivateExecState
 {
 	void** pVtable;
 	void** pVtable8;
 	void** pVtable10;
-	Type3_18* p18;
-	Type2_20* p20;
+	BSActorPathingMessageQueue* DeferredPathHelper_spMessageQueue;
+	Type2_20* DeferredPathHelper_spRequest;
 	char pad28[0x20];
-	Type1_48* p48;
+	BSPathingRequest* spRequest;
 };
 
-class Type1_48
+class BSPathingRequest
 {
 
 public:
@@ -577,7 +577,7 @@ public:
 	volatile long u8;
 };
 
-struct Type3_18
+struct BSActorPathingMessageQueue
 {
 	volatile long u0;
 };
@@ -589,15 +589,15 @@ extern void* BSTEventSink_TESFurnitureEvent_vftable[];
 extern void* BSTEventSink_AttachReference_Event_vftable[];
 extern void* IProcedureTreeExecState_vftable[];
 void BGSProcedureActivateExecState_RecycleChildren();
-void BSActorPathingMessageQueue_scalar_deleting_dtor(Type3_18*, unsigned int);
+void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue*, unsigned int);
 
-void BGSProcedureActivateExecState_dtor(Object* apThis)
+void BGSProcedureActivateExecState_dtor(BGSProcedureActivateExecState* apThis)
 {
 	apThis->pVtable = BGSProcedureActivateExecState_vftable_BGSTypedItem;
 	apThis->pVtable8 = BGSProcedureActivateExecState_vftable_AttachReference;
 	apThis->pVtable10 = BGSProcedureActivateExecState_vftable_TESFurnitureEvent;
 	BGSProcedureActivateExecState_RecycleChildren();
-	Type1_48* p482 = apThis->p48;
+	BSPathingRequest* p482 = apThis->spRequest;
 	if (p482)
 	{
 	if (!_InterlockedDecrement(&p482->u8))
@@ -605,7 +605,7 @@ void BGSProcedureActivateExecState_dtor(Object* apThis)
 	p482->V0(1);
 	}
 	}
-	Type2_20* p202 = apThis->p20;
+	Type2_20* p202 = apThis->DeferredPathHelper_spRequest;
 	if (p202)
 	{
 	if (!_InterlockedDecrement(&p202->u8))
@@ -613,7 +613,7 @@ void BGSProcedureActivateExecState_dtor(Object* apThis)
 	p202->V0(1);
 	}
 	}
-	Type3_18* p182 = apThis->p18;
+	BSActorPathingMessageQueue* p182 = apThis->DeferredPathHelper_spMessageQueue;
 	if (p182)
 	{
 	if (!_InterlockedDecrement(&p182->u0))
@@ -717,18 +717,18 @@ void BGSProcedureActivateExecState::Process(BGSProcessContext& arContext)
 
 // @f4 0x1406c3fd0
 namespace ns_BGSProcedureActivateExecState_SetExternalTarget {
-struct UnkObject {
+struct BGSProcedureActivateExecState {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t DeferredPathHelper_spMessageQueue;
+    uint64_t DeferredPathHelper_spRequest;
     uint64_t unk28;
-    void* unk30;
+    void* pActivateItem;
 };
 
-void BGSProcedureActivateExecState_SetExternalTarget(UnkObject* self, void* value) {
-    self->unk30 = value;
+void BGSProcedureActivateExecState_SetExternalTarget(BGSProcedureActivateExecState* self, void* value) {
+    self->pActivateItem = value;
 }
 }   // namespace ns_BGSProcedureActivateExecState_SetExternalTarget
 
@@ -1380,7 +1380,7 @@ void BGSProcedureActivateExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 namespace ns_BGSProcedureActivateExecState_InitLoadGame {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct Part {
+struct IAIWorldLocation {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1411,15 +1411,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x40.  src: reasoned name
-struct Owner {
+struct BGSProcedureActivateExecState {
     char unknown000[0x40];
-    Part* part;
+    IAIWorldLocation* part;
 
     void BGSProcedureActivateExecState_InitLoadGame(Arg* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BGSProcedureActivateExecState_InitLoadGame(Arg* arg)
+void BGSProcedureActivateExecState::BGSProcedureActivateExecState_InitLoadGame(Arg* arg)
 {
     if (part)
         part->Handle(arg);
@@ -1881,7 +1881,7 @@ extern "C" long _InterlockedExchangeAdd(volatile long* Addend, long Value);
 struct LocalActor;
 struct RefInterface;
 
-struct Keyword {
+struct BGSKeyword {
     unsigned char unk00;
 };
 
@@ -1931,21 +1931,21 @@ struct LocalActor {
 };
 
 
-struct ScrapAllocator {
-    void* unk00;
-    void* data;
-    unsigned int capacity;
+struct BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    unsigned int uiAllocSize;
 };
 
 
 struct Array {
-    ScrapAllocator allocator;
+    BSScrapArrayAllocator allocator;
     BSTArrayBase base;
 };
 
 struct AllocatorFunctor {
     void* vtable;
-    ScrapAllocator* allocator;
+    BSScrapArrayAllocator* allocator;
 };
 
 struct BSFixedString {
@@ -1956,7 +1956,7 @@ struct BSFixedString {
 };
 
 struct Interaction {
-    ScrapAllocator allocator;
+    BSScrapArrayAllocator allocator;
     BSTArrayBase base;
     unsigned char unk1c[0xc];
     BSFixedString text;
@@ -1966,26 +1966,26 @@ struct SubInteraction {
     unsigned char unk00[0x20];
 };
 
-struct EventFilter {
-    unsigned int unk00;
-    unsigned char unk04;
+struct EVENT_COLLECT_FILTER {
+    unsigned int AnimationFilter;
+    unsigned char bDefaultCheckConditions;
     unsigned char unk05[3];
 };
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
 bool PowerArmor_QActorInPowerArmor(LocalActor& actor);
-Keyword* PowerArmor_GetPreventCoreStealingKeyword();
-bool TESObjectREFR_WornHasKeyword(LocalActor* actor, Keyword* keyword);
+BGSKeyword* PowerArmor_GetPreventCoreStealingKeyword();
+bool TESObjectREFR_WornHasKeyword(LocalActor* actor, BGSKeyword* keyword);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Handle& handle, ActorRef& pointer);
 TESRace* PowerArmor_GetPowerArmorRace();
 void BSTArrayBase_ctor(BSTArrayBase* base);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, AllocatorFunctor& functor, unsigned int itemSize, unsigned int count);
-void EVENT_COLLECT_FILTER_ctor_TESIdleManager(EventFilter* filter);
+void EVENT_COLLECT_FILTER_ctor_TESIdleManager(EVENT_COLLECT_FILTER* filter);
 unsigned int Actor_GetAnimationSex(LocalActor* actor);
-void InteractionUtils_CollectInteractionData(TESRace* race, unsigned int sex, bool useAlt, unsigned int role, unsigned int id, LocalActor* actor, const NiPointerHolder& target, const EventFilter* filter, Array* array);
+void InteractionUtils_CollectInteractionData(TESRace* race, unsigned int sex, bool useAlt, unsigned int role, unsigned int id, LocalActor* actor, const NiPointerHolder& target, const EVENT_COLLECT_FILTER* filter, Array* array);
 void AnimationSystemUtils_UtilsClipData_dtor(SubInteraction* item);
-void BSScrapArrayAllocator_Deallocate(ScrapAllocator* allocator);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // `anonymous namespace'::NeedToExitPowerArmorToUseTarget(Actor& arActor,
@@ -1997,12 +1997,12 @@ bool NeedToExitPowerArmorToUseTarget(LocalActor* actor, Handle* handle)
 
     if (PowerArmor_QActorInPowerArmor(*actor))
     {
-        Keyword* keyword = PowerArmor_GetPreventCoreStealingKeyword();
+        BGSKeyword* keyword = PowerArmor_GetPreventCoreStealingKeyword();
         if (!TESObjectREFR_WornHasKeyword(actor, keyword))
         {
             unsigned long long zero = 0;
 
-            EventFilter filter;
+            EVENT_COLLECT_FILTER filter;
             ActorRef smart;
             smart.object = (NiPointerHolder*)zero;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(*handle, smart);
@@ -2016,9 +2016,9 @@ bool NeedToExitPowerArmorToUseTarget(LocalActor* actor, Handle* handle)
                 race = PowerArmor_GetPowerArmorRace();
 
             Array array;
-            array.allocator.unk00 = (void*)zero;
-            array.allocator.data = (void*)zero;
-            array.allocator.capacity = (unsigned int)zero;
+            array.allocator.pScrapHeap = (void*)zero;
+            array.allocator.pBuffer = (void*)zero;
+            array.allocator.uiAllocSize = (unsigned int)zero;
             BSTArrayBase_ctor(&array.base);
 
             AllocatorFunctor functor;
@@ -2039,15 +2039,15 @@ bool NeedToExitPowerArmorToUseTarget(LocalActor* actor, Handle* handle)
             if (count != 0)
                 result = true;
 
-            if (array.allocator.data)
+            if (array.allocator.pBuffer)
             {
                 if (count != 0)
                 {
-                    Interaction* item = (Interaction*)array.allocator.data;
+                    Interaction* item = (Interaction*)array.allocator.pBuffer;
                     for (unsigned int i = 0; i != count; ++i)
                     {
                         item->text.~BSFixedString();
-                        SubInteraction* sub = (SubInteraction*)item->allocator.data;
+                        SubInteraction* sub = (SubInteraction*)item->allocator.pBuffer;
                         if (sub)
                         {
                             unsigned int subCount = item->base.size;
@@ -2420,11 +2420,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -2433,7 +2433,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2463,9 +2463,9 @@ namespace ns_BGSProcedureActivate_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -2491,7 +2491,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -2510,39 +2510,39 @@ BGSProcedureActivate::BGSProcedureActivate()
 
 // @f4 0x1406c7940
 namespace ns_BGSDeferredPathHelper_dtor {
-struct SharedCounted
+struct BSActorPathingMessageQueue
 {
-    long refCount;
+    long uiRefCount;
 };
 
-struct Inner
+struct BSPathingRequest
 {
     virtual void unk00(int flags) = 0;
 
-    long refCount;
+    long uiRefCount;
 };
 
-struct Holder
+struct BGSDeferredPathHelper
 {
-    SharedCounted* shared;
-    Inner* inner;
+    BSActorPathingMessageQueue* spMessageQueue;
+    BSPathingRequest* spRequest;
 };
 
-void BSActorPathingMessageQueue_scalar_deleting_dtor(SharedCounted* shared, int destroy);
+void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue* shared, int destroy);
 
-void BGSDeferredPathHelper_dtor(Holder* holder)
+void BGSDeferredPathHelper_dtor(BGSDeferredPathHelper* holder)
 {
-    Inner* inner = holder->inner;
+    BSPathingRequest* inner = holder->spRequest;
     if (inner != 0)
     {
-        if (_InterlockedDecrement(&inner->refCount) == 0)
+        if (_InterlockedDecrement(&inner->uiRefCount) == 0)
             inner->unk00(1);
     }
 
-    SharedCounted* shared = holder->shared;
+    BSActorPathingMessageQueue* shared = holder->spMessageQueue;
     if (shared != 0)
     {
-        if (_InterlockedDecrement(&shared->refCount) == 0)
+        if (_InterlockedDecrement(&shared->uiRefCount) == 0)
             BSActorPathingMessageQueue_scalar_deleting_dtor(shared, 1);
     }
 }
@@ -2847,17 +2847,17 @@ extern "C" uint64_t BSPathingSolution_GetLastNode_BGSProcedureActivate(BSPathing
 
 // @f4 0x1406c7e30
 namespace ns_TESPackage_GetMustComplete {
-struct Record
+struct TESPackage
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
-    unsigned int flags;
+    unsigned int PackData_iPackFlags;
 };
-unsigned char TESPackage_GetMustComplete(const Record* record)
+unsigned char TESPackage_GetMustComplete(const TESPackage* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 2);
+    unsigned char bits = static_cast<unsigned char>(record->PackData_iPackFlags >> 2);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESPackage_GetMustComplete
@@ -2874,18 +2874,18 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureActivateParamTypes(const vo
 
 // @f4 0x1406c7e60
 namespace ns_ActorPackage_GetUsePrefSpeed {
-struct Record
+struct ActorPackage
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
+    unsigned __int64 PackageLock;
+    unsigned __int64 pPackage;
+    unsigned __int64 pData;
     unsigned __int64 unk18;
-    unsigned int unk20;
-    unsigned int flags;
+    unsigned int fPackageStartTime;
+    unsigned int iModifiedPackageFlag;
 };
-unsigned char ActorPackage_GetUsePrefSpeed(const Record* record)
+unsigned char ActorPackage_GetUsePrefSpeed(const ActorPackage* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 13);
+    unsigned char bits = static_cast<unsigned char>(record->iModifiedPackageFlag >> 13);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_ActorPackage_GetUsePrefSpeed
@@ -2919,18 +2919,18 @@ struct Entry
 
 void BSPathingSpline_SetKeys_NiPoint3(void* target, Entry* entry, void* sub, Entry* next, void* nextSub, bool flag);
 
-struct Object
+struct BSPathingSolution
 {
     void BSPathingSolution_MakeSplineForNodes(uint32_t index, void* target);
 
     uint8_t          unk00[0x90];
-    Entry* entries; // 0x90
+    Entry* CurrentPathingNodes_pBuffer; // 0x90
 };
 
-void Object::BSPathingSolution_MakeSplineForNodes(uint32_t index, void* target)
+void BSPathingSolution::BSPathingSolution_MakeSplineForNodes(uint32_t index, void* target)
 {
-    Entry* a = &entries[index];
-    Entry* b = &entries[index + 1];
+    Entry* a = &CurrentPathingNodes_pBuffer[index];
+    Entry* b = &CurrentPathingNodes_pBuffer[index + 1];
     BSPathingSpline_SetKeys_NiPoint3(target, a, a->sub, b, b->sub, false);
 }
 }   // namespace ns_BSPathingSolution_MakeSplineForNodes
@@ -2987,31 +2987,31 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureActivateParamTyp
 
 // @f4 0x1406c8010
 namespace ns_CustomActorPackageData_QPackageData {
-struct UnkObject {
+struct CustomActorPackageData {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* CustomActorPackageData_QPackageData(UnkObject* self) {
+void* CustomActorPackageData_QPackageData(CustomActorPackageData* self) {
     return &self->unk08;
 }
 }   // namespace ns_CustomActorPackageData_QPackageData
 
 // @f4 0x1406c8020
 namespace ns_ActorPackage_QPreferredSpeed {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+struct ActorPackage {
+    uint64_t PackageLock;
+    uint64_t pPackage;
+    uint64_t pData;
     uint64_t unk18;
     uint64_t unk20;
-    uint16_t unk28;
-    uint8_t unk2A;
-    uint8_t unk2B;
+    uint16_t iModifiedInterruptFlag;
+    uint8_t ucActorPackageFlags;
+    uint8_t ucPreferredSpeed;
 };
 
-unsigned int ActorPackage_QPreferredSpeed(UnkObject* self) {
-    return self->unk2B;
+unsigned int ActorPackage_QPreferredSpeed(ActorPackage* self) {
+    return self->ucPreferredSpeed;
 }
 }   // namespace ns_ActorPackage_QPreferredSpeed
 
@@ -3114,9 +3114,9 @@ void BSPathingRequest_SetGoalHeightFixed_Object::BSPathingRequest_SetGoalHeightF
 
 // @f4 0x1406c8170
 namespace ns_BSPathingRequest_SetGoalPointToFace {
-struct Object;
+struct BSPathingRequest;
 
-struct Object
+struct BSPathingRequest
 {
     uint8_t pad0[0x48];
     unsigned char m48; // +0x48
@@ -3124,7 +3124,7 @@ struct Object
 
 void BSPathingGoal_SetPointToFace(void*);
 
-void BSPathingRequest_SetGoalPointToFace(Object* apArg1)
+void BSPathingRequest_SetGoalPointToFace(BSPathingRequest* apArg1)
 {
     BSPathingGoal_SetPointToFace(&apArg1->m48);
 }
@@ -3132,23 +3132,23 @@ void BSPathingRequest_SetGoalPointToFace(Object* apArg1)
 
 // @f4 0x1406c8180
 namespace ns_BSPathingGoal_SetHeightType {
-struct Record
+struct BSPathingGoal
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned short unk38;
-    unsigned char unk3a;
-    unsigned char flags;
+    unsigned __int64 Location_pNavMesh;
+    unsigned __int64 Location_pNavMeshes;
+    unsigned __int64 Location_spCell;
+    unsigned short Location_usTriangle;
+    unsigned char Location_uiFlags;
+    unsigned char Location_uiClientData;
 };
-void BSPathingGoal_SetHeightType(Record* record, unsigned char value)
+void BSPathingGoal_SetHeightType(BSPathingGoal* record, unsigned char value)
 {
-    record->flags &= 0xefu;
-    record->flags |= value;
+    record->Location_uiClientData &= 0xefu;
+    record->Location_uiClientData |= value;
 }
 }   // namespace ns_BSPathingGoal_SetHeightType
 
@@ -3163,23 +3163,23 @@ void ActorState_SetMoveMode(void)
 
 // @f4 0x1406c81a0
 namespace ns_BSPathingGoal_SetTargetType {
-struct Record
+struct BSPathingGoal
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned short unk38;
-    unsigned char unk3a;
-    unsigned char flags;
+    unsigned __int64 Location_pNavMesh;
+    unsigned __int64 Location_pNavMeshes;
+    unsigned __int64 Location_spCell;
+    unsigned short Location_usTriangle;
+    unsigned char Location_uiFlags;
+    unsigned char Location_uiClientData;
 };
-void BSPathingGoal_SetTargetType(Record* record, unsigned char value)
+void BSPathingGoal_SetTargetType(BSPathingGoal* record, unsigned char value)
 {
-    record->flags &= 0xf3u;
-    record->flags |= value;
+    record->Location_uiClientData &= 0xf3u;
+    record->Location_uiClientData |= value;
 }
 }   // namespace ns_BSPathingGoal_SetTargetType
 

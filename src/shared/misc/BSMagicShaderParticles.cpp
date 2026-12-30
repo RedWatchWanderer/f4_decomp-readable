@@ -110,18 +110,18 @@ struct Flagged
     unsigned int flags;
 };
 
-struct Owner
+struct BSMagicShaderParticles
 {
-    Flagged* flagged;
+    Flagged* spProtoSystem;
     char     unused[0x08];       // nothing between the two used here is modelled
-    bool     gate;
+    bool     bHasData;
 };
 
-bool BSMagicShaderParticles_QReady(Owner* owner)
+bool BSMagicShaderParticles_QReady(BSMagicShaderParticles* owner)
 {
-    if (owner->gate)
+    if (owner->bHasData)
     {
-        Flagged* flagged = owner->flagged;
+        Flagged* flagged = owner->spProtoSystem;
         if (flagged != 0)
         {
             switch (flagged->flags & 0x70000000)
@@ -157,7 +157,7 @@ struct Object {
     uint64_t flags;
 };
 
-struct Provider {
+struct TESObjectREFR {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -303,7 +303,7 @@ struct Provider {
 
 void BSMagicShaderParticles_Apply_NiNode(void* self, void* value, uint32_t arg3);
 
-void BSMagicShaderParticles_Apply_TESObjectREFR(void* self, Provider* provider, uint32_t auiBoneDepth)
+void BSMagicShaderParticles_Apply_TESObjectREFR(void* self, TESObjectREFR* provider, uint32_t auiBoneDepth)
 {
     Object* object = provider->unk460();
     if (object != 0) {
@@ -327,15 +327,15 @@ namespace ns_BSMagicShaderParticles_Update3D {
 class BSTPointerArray2 : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-struct Owner {
-    void* first;
-    void* second;
+struct BSMagicShaderParticles {
+    void* spProtoSystem;
+    void* spParticlesRoot;
     void* third;
-    void* fourth;
+    void* pFilter;
 };
 
 struct Context {
-    Owner* owner;
+    BSMagicShaderParticles* owner;
     BSTPointerArray2* arr;
     void* target;
 };
@@ -347,7 +347,7 @@ void SetupMSTarget_NiAVObject_BSTArray(void*, BSTPointerArray2*, void*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
-void BSMagicShaderParticles_Update3D(Owner* self, void* target)
+void BSMagicShaderParticles_Update3D(BSMagicShaderParticles* self, void* target)
 {
     BSTPointerArray2 arr;
     BSTArrayHeapAllocator_ctor(&arr);
@@ -356,8 +356,8 @@ void BSMagicShaderParticles_Update3D(Owner* self, void* target)
     ctx.owner = self;
     ctx.arr = &arr;
     ctx.target = target;
-    BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(self->second, &ctx);
-    SetupMSTarget_NiAVObject_BSTArray(target, &arr, self->fourth);
+    BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(self->spParticlesRoot, &ctx);
+    SetupMSTarget_NiAVObject_BSTArray(target, &arr, self->pFilter);
     if (arr.data != 0)
     {
         arr.Deallocate();
@@ -382,7 +382,7 @@ struct BSMagicShaderParticles
     unsigned char bStopped;
 };
 
-struct FadeNode;
+struct NiNode;
 
 struct NodeBase
 {
@@ -390,7 +390,7 @@ struct NodeBase
     virtual void* vf1();
     int m8;
     uint8_t padc[0x1c];
-    FadeNode* m28;
+    NiNode* m28;
 };
 
 struct FlagsObj
@@ -408,7 +408,7 @@ struct RefObj
     __int64 m108;
 };
 
-struct FadeNode
+struct NiNode
 {
     virtual void vf0();
     virtual void vf1();
@@ -494,7 +494,7 @@ void BSMagicShaderParticles_Remove(BSMagicShaderParticles* apThis)
         NodeBase* value9 = (NodeBase *)(apThis->spParticlesRoot_m_pObject->m28);
         if (apThis->spParticlesRoot_m_pObject->m28 != 0)
         {
-            FadeNode* value3 = apThis->spParticlesRoot_m_pObject->m28;
+            NiNode* value3 = apThis->spParticlesRoot_m_pObject->m28;
             FlagsObj* result2 = BSXFlags_Find(apThis->spParticlesRoot_m_pObject->m28);
             result2->m18 &= -0x401;
             RefObj* result3 = BSFadeNode_FindParentFadeNode(apThis->spParticlesRoot_m_pObject);
@@ -537,21 +537,21 @@ struct Owner;
 struct Tag {}; void BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(Owner* owner, const Tag* tag);
 
 // src: reasoned name
-struct Object {
-    void* unknown000;
-    Owner* owner;
+struct BSMagicShaderParticles {
+    void* spProtoSystem;
+    Owner* spParticlesRoot;
     char unknown010[2];
-    bool started;
+    bool bStopped;
 
     void BSMagicShaderParticles_Stop();
 };
 
 // Starts once.
-void Object::BSMagicShaderParticles_Stop()
+void BSMagicShaderParticles::BSMagicShaderParticles_Stop()
 {
-    if (!started) {
-        started = true;
-        BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(owner, &Tag());
+    if (!bStopped) {
+        bStopped = true;
+        BSVisit_TraverseScenegraphAVObjects_lambda_6d1d8229(spParticlesRoot, &Tag());
     }
 }
 }   // namespace ns_BSMagicShaderParticles_Stop
@@ -585,31 +585,31 @@ struct BuiltGeometry;
 struct LockRegistry;
 
 // Vertex size and byte offsets of the vertex attributes, unpacked from the packed vertex description.
-struct VertexOffsets
+struct VertexDescInfo
 {
-    uint32_t vertexSize;
-    uint32_t position;
-    uint32_t normal;
-    uint32_t skinning;
+    uint32_t VertexSize;
+    uint32_t PositionOffset;
+    uint32_t NormalOffset;
+    uint32_t SkinDataOffset;
 };
 
 // Mapped view of the geometry's buffers.
-struct GeometryLock
+struct TriShapeDataAccess
 {
-    void* mapping;
-    uint64_t reserved08;
-    uint64_t reserved10;
-    uint64_t reserved18;
-    uint32_t indexOffset;
-    char* vertices;
-    char* indices;
+    void* pQuery;
+    uint64_t pBuffer;
+    uint64_t pVB;
+    uint64_t pIB;
+    uint32_t uiVBSize;
+    char* pData;
+    char* pIndices;
 };
 
 extern LockRegistry BSGraphics_gRenderer;
 
 BuiltGeometry* BSPositionData_CreateFromVertexIndexData(char* vertices, char* indices, uint32_t vertexCount, uint32_t indexCount,
-                             VertexOffsets* offsets, bool skinned);
-void BSGraphics_Renderer_ReleaseTriShapeDataAccess(LockRegistry* registry, GeometryLock* lock);
+                             VertexDescInfo* offsets, bool skinned);
+void BSGraphics_Renderer_ReleaseTriShapeDataAccess(LockRegistry* registry, TriShapeDataAccess* lock);
 
 struct TriShape
 {
@@ -622,7 +622,7 @@ struct TriShape
     uint32_t triangleCount;
     uint16_t vertexCount;
 
-    GeometryLock* BSGraphics_Utility_GetTriShapeDataAccess(bool forRead);
+    TriShapeDataAccess* BSGraphics_Utility_GetTriShapeDataAccess(bool forRead);
     BuiltGeometry* CreatePositionData();
 };
 
@@ -633,17 +633,17 @@ BuiltGeometry* TriShape::CreatePositionData()
     uint32_t indexCount = triangleCount * 3;
     if (rendererData)
     {
-        GeometryLock* lock = BSGraphics_Utility_GetTriShapeDataAccess(true);
-        char* vertexData = lock->vertices;
-        char* indexData = lock->mapping ? vertexData + lock->indexOffset : lock->indices;
-        VertexOffsets offsets;
-        offsets.vertexSize = (uint32_t)((vertexDesc << 2) & 0x3C);
-        offsets.position = (uint32_t)((vertexDesc >> 2) & 0x3C);
-        offsets.normal = (uint32_t)((vertexDesc >> 14) & 0x3C);
+        TriShapeDataAccess* lock = BSGraphics_Utility_GetTriShapeDataAccess(true);
+        char* vertexData = lock->pData;
+        char* indexData = lock->pQuery ? vertexData + lock->uiVBSize : lock->pIndices;
+        VertexDescInfo offsets;
+        offsets.VertexSize = (uint32_t)((vertexDesc << 2) & 0x3C);
+        offsets.PositionOffset = (uint32_t)((vertexDesc >> 2) & 0x3C);
+        offsets.NormalOffset = (uint32_t)((vertexDesc >> 14) & 0x3C);
         bool skinned = skinInstance != 0;
         if (skinned)
         {
-            offsets.skinning = (uint32_t)((vertexDesc >> 26) & 0x3C);
+            offsets.SkinDataOffset = (uint32_t)((vertexDesc >> 26) & 0x3C);
         }
         BuiltGeometry* geometry = BSPositionData_CreateFromVertexIndexData(vertexData, indexData, vertices, indexCount, &offsets, skinned);
         BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, lock);
@@ -1327,11 +1327,11 @@ struct Vtbl {
     void* (__fastcall* fn90)(void* self);
 };
 
-struct Obj {
+struct NiAVObject {
     Vtbl* vtable;
 };
 
-extern "C" void* BSMagicShaderParticles_lambda_6d1d8229_helper_func_cdecl(Obj* self)
+extern "C" void* BSMagicShaderParticles_lambda_6d1d8229_helper_func_cdecl(NiAVObject* self)
 {
     void* p = self->vtable->fn90(self);
     if (p != nullptr) {
@@ -1496,19 +1496,19 @@ BSXFlags* BSMagicShaderParticles_lambda_13df97d2_helper_func_cdecl()
 
 // @f4 0x1401cd450
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData {
-struct RefCounted {
+struct NiExtraData {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(NiExtraData* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
-    RefCounted* object;
+    NiExtraData* object;
 };
 
 struct RefArray {
@@ -1517,7 +1517,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(RefArray* array, RefCounted* item)
+unsigned int BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(RefArray* array, NiExtraData* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -1790,10 +1790,10 @@ struct BSSpinLock_BSReadWriteLock_ctor : BSSpinLock
 };
 
 
-class ArrayOwner
+class NiExtraDataContainer
 {
 public:
-    ArrayOwner* NiExtraDataContainer_ctor(uint32_t count);
+    NiExtraDataContainer* NiExtraDataContainer_ctor(uint32_t count);
 
     BSTArrayHeapAllocator allocator;      // 0x00
     BSTArrayBase base;                    // 0x10
@@ -1801,7 +1801,7 @@ public:
     BSSpinLock_BSReadWriteLock_ctor lock;        // 0x18
 };
 
-ArrayOwner* ArrayOwner::NiExtraDataContainer_ctor(uint32_t count)
+NiExtraDataContainer* NiExtraDataContainer::NiExtraDataContainer_ctor(uint32_t count)
 {
     BSTArrayHeapAllocator_ctor(&allocator);
     BSTArrayBase_ctor(&base);
@@ -1881,12 +1881,12 @@ extern "C" void BSReadWriteLock_LockForWrite(void* self);
 extern "C" void BSReadWriteLock_UnlockWrite(void* self);
 extern "C" void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(void* self);
 
-struct Cls {
+struct NiExtraDataContainer {
     uint8_t unk00[0x18];
     uint8_t lock[0x10];
 };
 
-extern "C" void NiExtraDataContainer_dtor(Cls* self)
+extern "C" void NiExtraDataContainer_dtor(NiExtraDataContainer* self)
 {
     uint8_t* lock = self->unk00 + 0x18;
     BSReadWriteLock_LockForWrite(lock);

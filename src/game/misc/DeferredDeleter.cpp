@@ -986,7 +986,7 @@ public:
     virtual bool unknown008();
 };
 
-class Container
+class DDQueueCollection
 {
 public:
     bool DDQueueCollection_PumpAllQueues();
@@ -998,7 +998,7 @@ public:
     uint8_t unknown024[0x4];
 };
 
-bool Container::DDQueueCollection_PumpAllQueues()
+bool DDQueueCollection::DDQueueCollection_PumpAllQueues()
 {
     bool result = false;
     Element** begin = count == 0 ? 0 : items;
@@ -1158,7 +1158,7 @@ public:
     virtual void unknown030();
 };
 
-class Object
+class DDQueueCollection
 {
 public:
     uint8_t unknown000[0x10];
@@ -1167,7 +1167,7 @@ public:
     uint32_t count;
 };
 
-void DDQueueCollection_PostCleanupAllQueues(Object* object)
+void DDQueueCollection_PostCleanupAllQueues(DDQueueCollection* object)
 {
     Element** current = object->count == 0 ? 0 : object->elements;
     Element** end = object->count == 0 ? 0 : object->elements + object->count;
@@ -8979,14 +8979,14 @@ struct DshRing;
 
 void* RingQueuePop(DshRing* ring);
 
-struct RefObj {
+struct BSAnimationGraphManager {
     virtual void unk00(int flags) = 0;
 
-    long refCount;
+    long uiRefCount;
 };
 
 struct Slot {
-    RefObj* obj;
+    BSAnimationGraphManager* obj;
 };
 
 struct Container {
@@ -8997,19 +8997,19 @@ struct Container {
 
 void BSTLocklessQueue_PtrMultiProdCons_Add_BSAnimationGraphManager(void* queue, Slot* slot);
 
-bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSAnimationGraphManager(Container* self, RefObj** source)
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSAnimationGraphManager(Container* self, BSAnimationGraphManager** source)
 {
     Slot* slot = (Slot*)RingQueuePop((DshRing*)self->ring);
     if (slot == 0)
         return false;
 
-    RefObj* incoming = *source;
-    RefObj* previous = slot->obj;
+    BSAnimationGraphManager* incoming = *source;
+    BSAnimationGraphManager* previous = slot->obj;
     if (incoming != previous) {
         if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         slot->obj = incoming;
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
             previous->unk00(1);
     }
 
@@ -9259,7 +9259,7 @@ namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct QueuedFile;
 struct Object5;
 
 struct Object
@@ -9277,13 +9277,13 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    QueuedFile* m0; // +0x0
 };
 
-struct Object4
+struct QueuedFile
 {
     uint8_t pad0[0x30];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 struct Object5
@@ -9312,7 +9312,7 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(Object* apArg1, Ob
         {
             void* value2 = apArg2->m0;
             void* value3 = result->m0;
-            _InterlockedIncrement((long*)&apArg2->m0->m30);
+            _InterlockedIncrement((long*)&apArg2->m0->iRefCount);
             value4 = value2;
             value5 = (Object5*)value3;
         }
@@ -9563,16 +9563,16 @@ extern "C" unsigned int Main_iFrameCounter;
 extern "C" void Movie_HandleDelete(void* object);
 
 // What the check looks at: the object to update and the tick it was last touched.
-struct TimedUpdate {
-    void* object;
-    unsigned int lastTick;
+struct MovieResource {
+    void* pTextureSet;
+    unsigned int uiQueueFrame;
 };
 
 // Runs the update when at least two ticks have passed since the object was last touched.
-bool MovieResourceCleanupPolicy_MovieResourceQueuePolicy_CleanupItem(void* self, TimedUpdate* update)
+bool MovieResourceCleanupPolicy_MovieResourceQueuePolicy_CleanupItem(void* self, MovieResource* update)
 {
-    if (Main_iFrameCounter - update->lastTick >= 2) {
-        Movie_HandleDelete(update->object);
+    if (Main_iFrameCounter - update->uiQueueFrame >= 2) {
+        Movie_HandleDelete(update->pTextureSet);
         return true;
     }
     return false;
@@ -9613,10 +9613,10 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
-class Shared_BipedAnim_dtor
+class BipedAnim
 {
 public:
-	~Shared_BipedAnim_dtor() throw();
+	~BipedAnim() throw();
 
 	static void operator delete(void* memory)
 	{
@@ -9644,17 +9644,17 @@ struct Handle
 	}
 	~Handle() throw()
 	{
-		Shared_BipedAnim_dtor* s = p;
+		BipedAnim* s = p;
 		if (s && _InterlockedDecrement(&s->refCount) == 0)
 			delete s;
 	}
-	Shared_BipedAnim_dtor* p;
+	BipedAnim* p;
 };
 
 void CleanupQueue_CleanupNow_BipedAnimQueuePolicy(void* unused, Handle* src)
 {
 	Scope scope;
-	Shared_BipedAnim_dtor* p = src->p;
+	BipedAnim* p = src->p;
 	if (p)
 	{
 		_InterlockedIncrement(&p->refCount);
@@ -12913,13 +12913,13 @@ void BSTSingletonSDMBase_InitSDM_DDQueueCollection()
 
 // @f4 0x140d2fda0
 namespace ns_DDQueueCollection_IsDeletingDefferred {
-struct Object;
+struct DDQueueCollection;
 struct Type;
 
-struct Object
+struct DDQueueCollection
 {
 	char pad00[0x80];
-	unsigned char u80;
+	unsigned char cNotifying;
 };
 
 struct Type
@@ -12930,9 +12930,9 @@ struct Type
 
 extern Type* pSaveLoadGame;
 
-unsigned char DDQueueCollection_IsDeletingDefferred(Object* apThis)
+unsigned char DDQueueCollection_IsDeletingDefferred(DDQueueCollection* apThis)
 {
-	if (apThis->u80)
+	if (apThis->cNotifying)
 	{
 	Type* v0 = pSaveLoadGame;
 	unsigned int v1 = v0->u360 >> 1;

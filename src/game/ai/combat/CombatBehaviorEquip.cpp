@@ -276,11 +276,11 @@ public:
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
     CombatInventory* inventory;         // 0x50
 };
-struct CombatBehaviorOwner
+struct CombatBehaviorController
 {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
-    CombatController* controller;       // 0x68
+    uint64_t pDefaultThread;
+    CombatController* pCombatController;       // 0x68
 };
 class CombatBehaviorThread
 {
@@ -289,7 +289,7 @@ public:
     uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
     uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8, unk100, unk108, unk110, unk118;
     uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150;
-    CombatBehaviorOwner* behavior;      // 0x158
+    CombatBehaviorController* behavior;      // 0x158
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;      // the combat behavior thread that runs now
 
@@ -305,7 +305,7 @@ public:
 // Condition of the "Check Equip" node: the item can still be equipped in the slot.
 bool CombatBehaviorEquipContext::CanEquipItem() const
 {
-    CombatInventory* inventory = CombatBehaviorController_pCurrentThread->behavior->controller->inventory;
+    CombatInventory* inventory = CombatBehaviorController_pCurrentThread->behavior->pCombatController->inventory;
     return inventory->CanEquip(slot, item);
 }
 }   // namespace ns_CombatBehaviorEquipContext_CanEquipItem
@@ -404,25 +404,25 @@ static void Append(OutputStream* stream, uint8_t value) throw()
     stream->position = end;
 }
 
-struct Record {
+struct CombatBehaviorEquipContext {
     void CombatBehaviorEquipContext_SaveGame(OutputStream* stream) throw();
 
-    uint32_t id;
+    uint32_t uiSlot;
     uint32_t unk04;
-    void* target;
-    uint8_t flag;
+    void* spItem;
+    uint8_t bEquipped;
 };
 
-void CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext(Record* record) throw();
+void CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext(CombatBehaviorEquipContext* record) throw();
 void CombatObjectT_Save_CombatFormObject(OutputStream* stream, void* target) throw();
 
 // Writes the record: its target, then its id and its flag.
-void Record::CombatBehaviorEquipContext_SaveGame(OutputStream* stream) throw()
+void CombatBehaviorEquipContext::CombatBehaviorEquipContext_SaveGame(OutputStream* stream) throw()
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext(this);
-    CombatObjectT_Save_CombatFormObject(stream, target);
-    Append(stream, id);
-    Append(stream, flag);
+    CombatObjectT_Save_CombatFormObject(stream, spItem);
+    Append(stream, uiSlot);
+    Append(stream, bEquipped);
 }
 }   // namespace ns_CombatBehaviorEquipContext_SaveGame
 
@@ -432,28 +432,28 @@ namespace ns_CombatBehaviorEquipContext_LoadGame {
 
 struct LoadSource;
 
-struct ValueRecord;
+struct CombatBehaviorEquipContext;
 
-void CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(ValueRecord* a_record, LoadSource* a_source);
+void CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(CombatBehaviorEquipContext* a_record, LoadSource* a_source);
 NiRefObject* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(LoadSource* a_source);
 void BGSLoadGameBuffer_LoadDataEndian(LoadSource* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
 
 // A value, a reference-counted object and a flag, loaded in that order after the record's first part.
-struct ValueRecord
+struct CombatBehaviorEquipContext
 {
-	unsigned int           m_value;   // 00
+	unsigned int           uiSlot;   // 00
 	NiPointer<NiRefObject> m_object;  // 08
-	bool                   m_flag;    // 10
+	bool                   bEquipped;    // 10
 
 	void CombatBehaviorEquipContext_LoadGame(LoadSource* a_source);
 };
 
-void ValueRecord::CombatBehaviorEquipContext_LoadGame(LoadSource* a_source)
+void CombatBehaviorEquipContext::CombatBehaviorEquipContext_LoadGame(LoadSource* a_source)
 {
 	CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(this, a_source);
 	m_object = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(a_source);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &m_value, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &m_flag, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(a_source, &uiSlot, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(a_source, &bEquipped, 1, 1);
 }
 }   // namespace ns_CombatBehaviorEquipContext_LoadGame
 
@@ -840,7 +840,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_abac9ed5(PointerL
 
 // @f4 0x141107090
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -848,27 +848,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -877,7 +877,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_6e943b1b_lambda_0f0c0ac1
 
@@ -983,16 +983,16 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(void* s
 
 // @f4 0x1411073f0
 namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext {
-struct Stream {
+struct BGSSaveGameBuffer {
     uint8_t field_00[0x14];
-    uint32_t position;
+    uint32_t iBufferPosition;
 };
 
 struct Entry;
 
 struct EntryVtable {
     void* slots_00[6];
-    void (*write)(Entry* entry, Stream* stream, uintptr_t base);
+    void (*write)(Entry* entry, BGSSaveGameBuffer* stream, uintptr_t base);
 };
 
 struct Entry {
@@ -1012,13 +1012,13 @@ struct Owner;
 
 EntryList* BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(Owner* owner);
 void* BSFixedString_QString(void* object);
-void BGSSaveGameBuffer_SaveString(Stream* stream, void* value, int flag);
-uint32_t BGSSaveGameBuffer_StartVariableSizedValue(Stream* stream);
-void BGSSaveGameBuffer_SaveVariableSizedValue(Stream* stream, uint32_t count);
-void BGSSaveGameBuffer_SaveVariableSizedValue_2(Stream* stream, uint32_t size, uint32_t mark);
+void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* stream, void* value, int flag);
+uint32_t BGSSaveGameBuffer_StartVariableSizedValue(BGSSaveGameBuffer* stream);
+void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* stream, uint32_t count);
+void BGSSaveGameBuffer_SaveVariableSizedValue_2(BGSSaveGameBuffer* stream, uint32_t size, uint32_t mark);
 
 // Writes every entry of the owner's list to a stream, bracketed by its element count.
-void CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext(Owner* owner, Stream* stream)
+void CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext(Owner* owner, BGSSaveGameBuffer* stream)
 {
     EntryList* list = BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(owner);
     BGSSaveGameBuffer_SaveVariableSizedValue(stream, list->base.size);
@@ -1026,9 +1026,9 @@ void CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext(Owner* owner, St
         Entry* entry = list->begin()[index];
         BGSSaveGameBuffer_SaveString(stream, BSFixedString_QString(&entry->field_08), 0);
         uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(stream);
-        uint32_t start = stream->position;
+        uint32_t start = stream->iBufferPosition;
         entry->vtable->write(entry, stream, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(stream, stream->position - start, mark);
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(stream, stream->iBufferPosition - start, mark);
     }
 }
 }   // namespace ns_CombatStaticBlackboard_SaveGame_CombatBehaviorEquipContext

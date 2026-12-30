@@ -257,10 +257,10 @@ struct hkbBlenderGeneratorUtils
     static float getGeneratorWeight(const hkbBlenderGenerator& generator, int index);
 };
 
-struct hkbChildActiveState
+struct ChildInternalState
 {
-    unsigned char active;        // +0
-    unsigned char newlyActive;   // +1
+    unsigned char m_isActive;        // +0
+    unsigned char m_syncNextFrame;   // +1
 };
 
 class hkbBlenderGenerator
@@ -277,7 +277,7 @@ private:
     unsigned char unk_9b[0x0d];             // +0x9b
     int m_numChildren;                      // +0xa8
     unsigned char unk_ac[0x04];             // +0xac
-    hkbChildActiveState* m_childStates;     // +0xb0
+    ChildInternalState* m_childStates;     // +0xb0
     unsigned char unk_b8[0x1c];             // +0xb8
     int m_numActiveChildren;                // +0xd4
 };
@@ -296,30 +296,30 @@ bool hkbBlenderGenerator::updateChildrenActiveFlags()
 
     for (int i = 0; i < numChildren; ++i)
     {
-        hkbChildActiveState* child = &m_childStates[i];
+        ChildInternalState* child = &m_childStates[i];
 
         if (m_flags & 0x08)
         {
-            child->active = 1;
+            child->m_isActive = 1;
         }
         else if (i == m_syncChildIndex)
         {
-            child->active = 1;
-            child->newlyActive = 0;
+            child->m_isActive = 1;
+            child->m_syncNextFrame = 0;
         }
         else
         {
             float weight = hkbBlenderGeneratorUtils::getGeneratorWeight(*this, i);
-            bool wasActive = child->active != 0;
+            bool wasActive = child->m_isActive != 0;
             bool active = weight != 0.0f;
 
-            child->active = active;
+            child->m_isActive = active;
             bool newlyActive = !wasActive && active;
-            child->newlyActive = newlyActive;
+            child->m_syncNextFrame = newlyActive;
             changed = changed || (wasActive != active);
         }
 
-        m_numActiveChildren += child->active != 0 ? 1 : 0;
+        m_numActiveChildren += child->m_isActive != 0 ? 1 : 0;
     }
 
     return changed;

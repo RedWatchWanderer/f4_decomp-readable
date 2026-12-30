@@ -20,16 +20,16 @@
 
 // @f4 0x1414ab050
 namespace ns_LoadedBehavior_scalar_deleting_dtor {
-struct Object;
+struct LoadedBehavior;
 
-struct Object
+struct LoadedBehavior
 {
-    void* m0; // +0x0
+    void* spLoadedBehavior; // +0x0
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, Object*, int);
+void MemoryManager_Deallocate(void*, LoadedBehavior*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
 static inline void HkRemoveReference(void* p)
@@ -51,11 +51,11 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* LoadedBehavior_scalar_deleting_dtor(Object* apArg1, int apArg2)
+LoadedBehavior* LoadedBehavior_scalar_deleting_dtor(LoadedBehavior* apArg1, int apArg2)
 {
-    if (apArg1->m0 != 0)
+    if (apArg1->spLoadedBehavior != 0)
     {
-        HkRemoveReference(apArg1->m0);
+        HkRemoveReference(apArg1->spLoadedBehavior);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -297,7 +297,7 @@ struct TlsBlock {
     Deleter* deleter;
 };
 
-struct Object {
+struct hkxDBData {
     void* vtable;
     uint8_t unk08[2];
     uint16_t size;
@@ -305,9 +305,9 @@ struct Object {
     void* vtable20;
 };
 
-void hkLoader_dtor(Object* object);
+void hkLoader_dtor(hkxDBData* object);
 
-Object* BShkbHkxDB_hkxDBData_scalar_deleting_dtor(Object* object, uint32_t flags)
+hkxDBData* BShkbHkxDB_hkxDBData_scalar_deleting_dtor(hkxDBData* object, uint32_t flags)
 {
     object->vtable = &BShkbHkxDB_hkxDBData_vftable;
     object->vtable20 = &BSAnimationDBData_vftable;
@@ -453,27 +453,27 @@ AnimationCacheTraits::TEntry* REntryCache<AnimationCacheTraits>::AcquireIfExist(
 
 // @f4 0x1414ab3f0
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSAnimationDBData {
-struct Key
+struct ID
 {
     uint32_t lo;    // 00
     uint32_t hi;    // 04
     uint32_t extra; // 08
 
     uint64_t Wide() const { return ((uint64_t)hi << 32) | lo; }
-    bool operator==(const Key& a_rhs) const { return (Wide() == a_rhs.Wide()) & (extra == a_rhs.extra); }
+    bool operator==(const ID& a_rhs) const { return (Wide() == a_rhs.Wide()) & (extra == a_rhs.extra); }
 };
 
 struct Entry
 {
-    Key key;                // 00
+    ID key;                // 00
     volatile long refCount; // 0C
 };
 
 extern Entry BSResource_REntryCache_deadbeef_BSAnimationDBData;
 
-Entry** BSResource_REntryCache_Search_BSAnimationDBData(void* a_map, const Key* a_key, Entry* a_sentinel);
+Entry** BSResource_REntryCache_Search_BSAnimationDBData(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_BSAnimationDBData(void* a_map, const Key* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_BSAnimationDBData(void* a_map, const ID* a_key)
 {
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_BSAnimationDBData(a_map, a_key, &BSResource_REntryCache_deadbeef_BSAnimationDBData);
@@ -555,11 +555,11 @@ struct Unknown_Functor {
     Unknown_Allocator* allocator;
 };
 
-struct Unknown_Field {
-    void* unk00;
+struct BSFixedString {
+    void* pData;
 };
 
-void BSFixedString_ctor_3(Unknown_Field* field, Unknown_Field* other) throw();
+void BSFixedString_ctor_3(BSFixedString* field, BSFixedString* other) throw();
 
 // An item of the array; moving it leaves the source empty.
 struct Unknown_Item {
@@ -573,7 +573,7 @@ struct Unknown_Item {
     }
 
     void* unk00;
-    Unknown_Field unk08;
+    BSFixedString unk08;
     uint32_t unk10;
 };
 

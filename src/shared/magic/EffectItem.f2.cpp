@@ -35,7 +35,7 @@ struct EffectSettingFlags
 };
 
 // A condition list is a single pointer to its first condition item. // src: PDB 1.10.155
-struct TESConditionList
+struct TESCondition
 {
 	void* pHead;
 };
@@ -46,10 +46,10 @@ struct EffectItemFields
 	EffectItemDataFields data;
 	EffectSettingFlags* pEffectSetting;
 	float fRawCost;
-	TESConditionList Conditions;
+	TESCondition Conditions;
 };
 
-extern bool TESCondition_Compare(TESConditionList* aCondition, const TESConditionList* aOther);
+extern bool TESCondition_Compare(TESCondition* aCondition, const TESCondition* aOther);
 
 // EffectItem::Compare // src: PDB 1.10.155
 bool EffectItem_Compare(EffectItemFields* thisItem, const EffectItemFields* other)

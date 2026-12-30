@@ -221,20 +221,20 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS(void* self, Path
 
 // @f4 0x1407a5a70
 namespace ns_BSPathingSolution_GetVirtualNode {
-struct Cls {
+struct BSPathingSolution {
     uint8_t unk00[8];
     uint32_t flags;
     uint32_t unk0c;
-    void* data;
+    void* VirtualPathingNodes_ExtendedBuffer_Core_Buffer;
 };
 
-extern "C" void* BSPathingSolution_GetVirtualNode(Cls* self, uint32_t index)
+extern "C" void* BSPathingSolution_GetVirtualNode(BSPathingSolution* self, uint32_t index)
 {
     void* base;
     if (self->flags & 0x80000000U) {
-        base = &self->data;
+        base = &self->VirtualPathingNodes_ExtendedBuffer_Core_Buffer;
     } else {
-        base = self->data;
+        base = self->VirtualPathingNodes_ExtendedBuffer_Core_Buffer;
     }
     return reinterpret_cast<uint8_t*>(base) + static_cast<uint64_t>(index) * 0x38;
 }

@@ -154,25 +154,25 @@ struct Global
 extern Global* tes_2;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
-struct Table
+struct MessageMenuManager
 {
     bool MessageMenuManager_CanShowMessage(int index);
 
     char pad00[4];
-    BSReadWriteLock lock;   // 0x04
+    BSReadWriteLock MessageRWLock;   // 0x04
     char pad0c[0x20 - 0xc];
-    uint32_t count;                   // 0x20
+    uint32_t MessagesA_iSize;                   // 0x20
     char pad24[0x2c - 0x24];
     uint8_t flags[1];                 // 0x2c
 };
 
-bool Table::MessageMenuManager_CanShowMessage(int index)
+bool MessageMenuManager::MessageMenuManager_CanShowMessage(int index)
 {
-    BSAutoWriteLock guard(&lock);
+    BSAutoWriteLock guard(&MessageRWLock);
     Global* g = tes_2;
     if (g && !g->flagA && !g->flagB)
         return true;
-    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue && (count < 0x14 || index == 0x1a) && index != 0x22 && !flags[index])
+    if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue && (MessagesA_iSize < 0x14 || index == 0x1a) && index != 0x22 && !flags[index])
         return true;
     return false;
 }
@@ -187,14 +187,14 @@ struct SelectionState {
 
 extern SelectionState* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 
-struct SelectionFlags {
+struct MessageMenuManager {
     uint8_t selectionContext[0x2c];
     bool marked[34];
 
     void MessageMenuManager_DisableCurrentWarningContext();
 };
 
-void SelectionFlags::MessageMenuManager_DisableCurrentWarningContext() {
+void MessageMenuManager::MessageMenuManager_DisableCurrentWarningContext() {
     const int32_t index = BSTSingletonSDMBase_pinstanceS_MessageMenuManager->activeIndex;
     if (index != 34) {
         marked[index] = true;
@@ -232,29 +232,29 @@ namespace ns_MessageMenuManager_GetNextMessage {
 void BSReadWriteLock_LockForWrite(BSSpinLock* lock);
 void BSReadWriteLock_UnlockWrite(BSSpinLock* lock);
 
-class QueuedEvent
+class MessageBoxData
 {
 public:
-    virtual ~QueuedEvent();
+    virtual ~MessageBoxData();
 
-    void* unk08;
+    void* Menu;
     void* unk10;
-    void* unk18;
+    void* strHeaderText_pString;
     void* unk20;
-    void* unk28;
+    void* strBodyText_pString;
     void* unk30;
-    void* unk38;
+    void* kButtonText_pBuffer;
     void* unk40;
     void* unk48;
-    int32_t type;
+    int32_t _WarningContext;
 };
 
 struct EventArray : BSTArrayHeapAllocator, BSTArrayBase
 {
-    QueuedEvent* PopBack()
+    MessageBoxData* PopBack()
     {
         uint32_t last = size - 1;
-        QueuedEvent* item = static_cast<QueuedEvent**>(data)[last];
+        MessageBoxData* item = static_cast<MessageBoxData**>(data)[last];
         size = last;
         return item;
     }
@@ -265,27 +265,27 @@ struct SpinLockScope
     BSSpinLock* lock;
 };
 
-struct EventQueue
+struct MessageMenuManager
 {
-    QueuedEvent* MessageMenuManager_GetNextMessage();
+    MessageBoxData* MessageMenuManager_GetNextMessage();
 
     uint32_t unk00;
     BSSpinLock lock;
     EventArray events;
-    uint32_t unk28;
+    uint32_t CurrentWarningContext;
     bool discarded[0x22];
 };
 
 // Pops queued events until one whose type is not discarded; discarded ones are deleted.
-QueuedEvent* EventQueue::MessageMenuManager_GetNextMessage()
+MessageBoxData* MessageMenuManager::MessageMenuManager_GetNextMessage()
 {
     SpinLockScope scope = { &lock };
     BSReadWriteLock_LockForWrite(scope.lock);
-    QueuedEvent* item = 0;
+    MessageBoxData* item = 0;
     while (!item && events.size != 0) {
         item = events.PopBack();
         if (item) {
-            int32_t kind = item->type;
+            int32_t kind = item->_WarningContext;
             if (kind != 0x22 && discarded[kind]) {
                 delete item;
                 item = 0;
@@ -501,17 +501,17 @@ struct MessageBoxMenuBase
     uint8_t menuState[0xa8];
 };
 
-struct MenuInvalidationEvent
+struct MenuModeChangeEvent
 {
-    uint64_t eventId;
-    bool refresh;
+    uint64_t MenuName;
+    bool bEnteringMenuMode;
 };
 
 struct MenuInvalidationSink
 {
     const void* dispatch;
 
-    uint32_t MessageBoxMenu_ProcessEvent(const MenuInvalidationEvent& event, MovieEventSource* source);
+    uint32_t MessageBoxMenu_ProcessEvent(const MenuModeChangeEvent& event, MovieEventSource* source);
 };
 
 struct MessageBoxMenu
@@ -524,9 +524,9 @@ bool Scaleform_GFx_Value_ObjectInterface_Invoke(MovieInterface* movie, void* obj
                    const char* method, const MovieValue* arguments, size_t count,
                    bool displayObject);
 
-uint32_t MenuInvalidationSink::MessageBoxMenu_ProcessEvent(const MenuInvalidationEvent& event, MovieEventSource* source)
+uint32_t MenuInvalidationSink::MessageBoxMenu_ProcessEvent(const MenuModeChangeEvent& event, MovieEventSource* source)
 {
-    if (event.refresh)
+    if (event.bEnteringMenuMode)
     {
         const char* menuAddress = reinterpret_cast<const char*>(this) - offsetof(MessageBoxMenu, sink);
         const MenuObject& root = reinterpret_cast<const MessageBoxMenu*>(menuAddress)->menu.root;
@@ -999,7 +999,7 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // A reference-counted object.  src: reasoned name
-struct RefObject
+struct BSGFxShaderFXTarget
 {
     void (**m_pVtable)(void* self, int flags);  // 0x00
 };
@@ -1007,15 +1007,15 @@ struct RefObject
 // A pointer that owns a reference.  src: reasoned name
 struct RefPtr
 {
-    RefObject* m_pObject;
+    BSGFxShaderFXTarget* m_pObject;
 
-    RefPtr(RefObject* p = NULL) : m_pObject(p) {}
+    RefPtr(BSGFxShaderFXTarget* p = NULL) : m_pObject(p) {}
 
     RefPtr& operator=(const RefPtr& rhs)
     {
         if (this != &rhs)
         {
-            RefObject* p = rhs.m_pObject;
+            BSGFxShaderFXTarget* p = rhs.m_pObject;
             if (p != m_pObject)
             {
                 if (m_pObject)
@@ -1038,9 +1038,9 @@ void BSGFxObject_make_unique_ptr_MessageBoxMenu(RefPtr* self, void* arParam1)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    RefObject* object = (RefObject*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x210, 0, false);
+    BSGFxShaderFXTarget* object = (BSGFxShaderFXTarget*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x210, 0, false);
     if (object)
-        object = (RefObject*)MessageBoxMenu_FXMessageBoxMenu_ctor(object, arParam1);
+        object = (BSGFxShaderFXTarget*)MessageBoxMenu_FXMessageBoxMenu_ctor(object, arParam1);
     else
         object = NULL;
 
@@ -1181,20 +1181,20 @@ struct Memberb0
 	char data[0xb0];
 };
 
-struct Member160
+struct BSGFxShaderFXTarget
 {
 	char data[0x8];
 };
 
-struct Object
+struct FXMessageBoxMenu
 {
 	char pad00[0xb0];
 	Memberb0 kb0;
-	Member160 k160;
+	BSGFxShaderFXTarget k160;
 };
 void BSGFxShaderFXTarget_dtor(void* apThis);
 
-void MessageBoxMenu_FXMessageBoxMenu_dtor(Object* apThis)
+void MessageBoxMenu_FXMessageBoxMenu_dtor(FXMessageBoxMenu* apThis)
 {
 	BSGFxShaderFXTarget_dtor(&apThis->k160);
 	BSGFxShaderFXTarget_dtor(&apThis->kb0);
@@ -1384,23 +1384,23 @@ struct Memberb0
 	char data[0xb0];
 };
 
-struct Member160
+struct BSGFxShaderFXTarget
 {
 	char data[0x8];
 };
 
-struct Object
+struct FXMessageBoxMenu
 {
 	char pad00[0xb0];
-	Memberb0 kb0;
-	Member160 k160;
+	Memberb0 BGRect_mc;
+	BSGFxShaderFXTarget BGRectBlack_mc;
 };
 void BSGFxShaderFXTarget_dtor(void* apThis);
 
-Object* MessageBoxMenu_FXMessageBoxMenu_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+FXMessageBoxMenu* MessageBoxMenu_FXMessageBoxMenu_scalar_deleting_dtor(FXMessageBoxMenu* apThis, unsigned int auiFlags)
 {
-	BSGFxShaderFXTarget_dtor(&apThis->k160);
-	BSGFxShaderFXTarget_dtor(&apThis->kb0);
+	BSGFxShaderFXTarget_dtor(&apThis->BGRectBlack_mc);
+	BSGFxShaderFXTarget_dtor(&apThis->BGRect_mc);
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -1441,13 +1441,13 @@ extern "C" void MessageBoxMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct MessageBoxMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *MessageBoxMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::MessageBoxMenu_scalar_deleting_dtor(unsigned int flag)
+void *MessageBoxMenu::MessageBoxMenu_scalar_deleting_dtor(unsigned int flag)
 {
     MessageBoxMenu_dtor(this);
 

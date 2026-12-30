@@ -486,7 +486,7 @@ void TaskQueueInterface::QueueCellTransformChildTask(NiNode* apNode)
 namespace ns_TaskQueueInterface_QueueActorKnockParalyze {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct Ref1 {
+struct Actor {
     uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
@@ -494,7 +494,7 @@ struct Ref1 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    Ref1* object;   // +0x08
+    Actor* object;   // +0x08
     bool flag;            // +0x10
     uint8_t rest[0x6f];
 };
@@ -508,7 +508,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueActorKnockParalyze(Ref1* a_object, bool a_flag);
+    void QueueActorKnockParalyze(Actor* a_object, bool a_flag);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -521,7 +521,7 @@ extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0xb with its arguments (new references held for the pointers); queues it unless on the owning thread,
 // else runs it now.
-void TaskQueueInterface::QueueActorKnockParalyze(Ref1* a_object, bool a_flag)
+void TaskQueueInterface::QueueActorKnockParalyze(Actor* a_object, bool a_flag)
 {
     if (!a_object) {
         return;
@@ -709,7 +709,7 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
 };
 
-struct Form {
+struct TESTopicInfo {
     uint8_t pQueue[0x14];
     uint32_t formID;   // +0x14
 };
@@ -732,7 +732,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueActorGreetPlayer(TESObjectREFR* a_ref, Form* a_form);
+    void QueueActorGreetPlayer(TESObjectREFR* a_ref, TESTopicInfo* a_form);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -744,7 +744,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x60 with the form's id (0 without one) and the reference's handle; queues it unless on the owning thread, else runs it now.
-void TaskQueueInterface::QueueActorGreetPlayer(TESObjectREFR* a_ref, Form* a_form)
+void TaskQueueInterface::QueueActorGreetPlayer(TESObjectREFR* a_ref, TESTopicInfo* a_form)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -954,7 +954,7 @@ struct GameEvent {
     uint8_t unk24[0x5c];
 };
 
-class EventSink {
+class BSPackedTaskQueue {
 public:
     virtual void Unk00();
     virtual bool Handle(GameEvent* event);
@@ -965,15 +965,15 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 void TaskQueueInterface_TaskUnpackFunc(GameEvent* event);
 
-struct EventDispatcher {
+struct TaskQueueInterface {
     void TaskQueueInterface_QueueHavokAdd(RefCounted* source, RefCounted* target, uint32_t value, uint32_t extra);
 
     uint8_t unk00[0x10];
-    EventSink* sink;
+    BSPackedTaskQueue* sink;
 };
 
 // Sends event 0x10 for source and target, queueing it unless the sink handles it immediately.
-void EventDispatcher::TaskQueueInterface_QueueHavokAdd(RefCounted* source, RefCounted* target, uint32_t value, uint32_t extra) {
+void TaskQueueInterface::TaskQueueInterface_QueueHavokAdd(RefCounted* source, RefCounted* target, uint32_t value, uint32_t extra) {
     if (!source) {
         return;
     }
@@ -1009,7 +1009,7 @@ void EventDispatcher::TaskQueueInterface_QueueHavokAdd(RefCounted* source, RefCo
 namespace ns_TaskQueueInterface_QueueHavokMotionChange {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct Ref1 {
+struct NiAVObject {
     uint8_t pQueue[0x8];
     volatile long refCount;   // +0x8
 };
@@ -1017,7 +1017,7 @@ struct Ref1 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    Ref1* object;   // +0x08
+    NiAVObject* object;   // +0x08
     uint32_t value;       // +0x10
     uint32_t pad14;
     bool flag;            // +0x18
@@ -1033,7 +1033,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueHavokMotionChange(Ref1* a_object, uint32_t a_value, bool a_flag);
+    void QueueHavokMotionChange(NiAVObject* a_object, uint32_t a_value, bool a_flag);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -1046,7 +1046,7 @@ extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x1f with its arguments (new references held for the pointers); queues it unless on the owning thread,
 // else runs it now.
-void TaskQueueInterface::QueueHavokMotionChange(Ref1* a_object, uint32_t a_value, bool a_flag)
+void TaskQueueInterface::QueueHavokMotionChange(NiAVObject* a_object, uint32_t a_value, bool a_flag)
 {
     if (!a_object) {
         return;
@@ -1079,7 +1079,7 @@ void TaskQueueInterface::QueueHavokMotionChange(Ref1* a_object, uint32_t a_value
 namespace ns_TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct Ref1 {
+struct Actor {
     uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
@@ -1087,7 +1087,7 @@ struct Ref1 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    Ref1* object;   // +0x08
+    Actor* object;   // +0x08
     bool flag;            // +0x10
     uint8_t rest[0x6f];
 };
@@ -1101,7 +1101,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueHavokCollisionGroupChangeForFlyActionRequest(Ref1* a_object, bool a_flag);
+    void QueueHavokCollisionGroupChangeForFlyActionRequest(Actor* a_object, bool a_flag);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -1114,7 +1114,7 @@ extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x46 with its arguments (new references held for the pointers); queues it unless on the owning thread,
 // else runs it now.
-void TaskQueueInterface::QueueHavokCollisionGroupChangeForFlyActionRequest(Ref1* a_object, bool a_flag)
+void TaskQueueInterface::QueueHavokCollisionGroupChangeForFlyActionRequest(Actor* a_object, bool a_flag)
 {
     if (!a_object) {
         return;
@@ -1146,7 +1146,7 @@ void TaskQueueInterface::QueueHavokCollisionGroupChangeForFlyActionRequest(Ref1*
 namespace ns_TaskQueueInterface_QueueCharConBumperState {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct RefObject_1 {
+struct Actor {
     uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
@@ -1154,7 +1154,7 @@ struct RefObject_1 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    RefObject_1* arg1;   // +0x08
+    Actor* arg1;   // +0x08
     bool arg2;   // +0x10
     uint8_t rest[0x6f];
 };
@@ -1168,7 +1168,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueCharConBumperState(RefObject_1* a_arg1, bool a_arg2);
+    void QueueCharConBumperState(Actor* a_arg1, bool a_arg2);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -1180,7 +1180,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x44 with its arguments; queues it when queuing is on and this is not the owning thread, else runs it now.
-void TaskQueueInterface::QueueCharConBumperState(RefObject_1* a_arg1, bool a_arg2)
+void TaskQueueInterface::QueueCharConBumperState(Actor* a_arg1, bool a_arg2)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -1282,7 +1282,7 @@ void TaskQueueInterface::QueueClothScaleSkinBones(RefObject* a_object, TESObject
 namespace ns_TaskQueueInterface_QueueAttachAnimationObject {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct RefObject_1 {
+struct QueuedAnimationObject {
     uint8_t pQueue[0x30];
     volatile long refCount;   // +0x30
 };
@@ -1290,7 +1290,7 @@ struct RefObject_1 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    RefObject_1* arg1;   // +0x08
+    QueuedAnimationObject* arg1;   // +0x08
     uint8_t rest[0x70];
 };
 
@@ -1303,7 +1303,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueAttachAnimationObject(RefObject_1* a_arg1);
+    void QueueAttachAnimationObject(QueuedAnimationObject* a_arg1);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -1315,7 +1315,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x72 with its arguments; queues it when queuing is on and this is not the owning thread, else runs it now.
-void TaskQueueInterface::QueueAttachAnimationObject(RefObject_1* a_arg1)
+void TaskQueueInterface::QueueAttachAnimationObject(QueuedAnimationObject* a_arg1)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -1374,21 +1374,21 @@ struct BSAutoLock {
 };
 
 
-struct EventTarget {
+struct TESObjectREFR {
     uint8_t unk000[0x28];
     volatile long refCount;
     uint8_t unk02c[0xde];
-    uint8_t state;
+    uint8_t eModelState;
 };
 
 struct TargetEvent {
     uint32_t type;
     uint32_t unk04;
-    EventTarget* target;
+    TESObjectREFR* target;
     uint8_t unk10[0x70];
 };
 
-class EventHandler {
+class BSPackedTaskQueue {
 public:
     virtual void Unk00();
     virtual bool Handle(TargetEvent* event);
@@ -1399,15 +1399,15 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 void TaskQueueInterface_TaskUnpackFunc(TargetEvent* event);
 
-struct EventDispatcher {
-    void TaskQueueInterface_QueueSet3DNull(EventTarget* target);
+struct TaskQueueInterface {
+    void TaskQueueInterface_QueueSet3DNull(TESObjectREFR* target);
 
     uint8_t unk00[0x10];
-    EventHandler* handler;
+    BSPackedTaskQueue* handler;
 };
 
 // Sends a type-0x15 event for the target (handled directly when another thread owns the queue).
-void EventDispatcher::TaskQueueInterface_QueueSet3DNull(EventTarget* target) {
+void TaskQueueInterface::TaskQueueInterface_QueueSet3DNull(TESObjectREFR* target) {
     if (!target) {
         return;
     }
@@ -1416,8 +1416,8 @@ void EventDispatcher::TaskQueueInterface_QueueSet3DNull(EventTarget* target) {
     event.type = 0x15;
     event.target = target;
     _InterlockedIncrement(&target->refCount);
-    if (target->state == 2) {
-        target->state = 4;
+    if (target->eModelState == 2) {
+        target->eModelState = 4;
     }
     uint32_t ownerThread;
     if (TaskQueueInterface_bActive && (ownerThread = TaskQueueInterface_ThreadID, ownerThread != GetCurrentThreadId())) {
@@ -1438,7 +1438,7 @@ void EventDispatcher::TaskQueueInterface_QueueSet3DNull(EventTarget* target) {
 namespace ns_TaskQueueInterface_QueueSetSwitchnodeIndex {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-class Ref {
+class TESObjectREFR {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -1589,7 +1589,7 @@ public:
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    Ref* object;   // +0x08
+    TESObjectREFR* object;   // +0x08
     uint32_t value;      // +0x10
     uint8_t rest[0x6c];
 };
@@ -1603,7 +1603,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueSetSwitchnodeIndex(Ref* a_object, uint32_t a_value);
+    void QueueSetSwitchnodeIndex(TESObjectREFR* a_object, uint32_t a_value);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -1615,7 +1615,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x86 for an actor reference; queues it unless on the owning thread, else runs it now.
-void TaskQueueInterface::QueueSetSwitchnodeIndex(Ref* a_object, uint32_t a_value)
+void TaskQueueInterface::QueueSetSwitchnodeIndex(TESObjectREFR* a_object, uint32_t a_value)
 {
     if (!a_object || !a_object->GetActor()) {
         return;
@@ -1647,7 +1647,7 @@ void TaskQueueInterface::QueueSetSwitchnodeIndex(Ref* a_object, uint32_t a_value
 namespace ns_TaskQueueInterface_QueueObstacleDoorOpenClose {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct Ref {
+struct TESObjectREFR {
     uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
@@ -1655,7 +1655,7 @@ struct Ref {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    Ref* object;   // +0x08
+    TESObjectREFR* object;   // +0x08
     uint8_t rest[0x70];
 };
 
@@ -1668,7 +1668,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueObstacleDoorOpenClose(Ref* a_object, bool a_first);
+    void QueueObstacleDoorOpenClose(TESObjectREFR* a_object, bool a_first);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -1680,7 +1680,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x17 (or 0x18) with the object; queues it unless on the owning thread, else runs it now.
-void TaskQueueInterface::QueueObstacleDoorOpenClose(Ref* a_object, bool a_first)
+void TaskQueueInterface::QueueObstacleDoorOpenClose(TESObjectREFR* a_object, bool a_first)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -1710,7 +1710,7 @@ void TaskQueueInterface::QueueObstacleDoorOpenClose(Ref* a_object, bool a_first)
 namespace ns_TaskQueueInterface_QueueSetOpenState {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct RefObject_1 {
+struct TESObjectREFR {
     uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
@@ -1718,7 +1718,7 @@ struct RefObject_1 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    RefObject_1* arg1;   // +0x08
+    TESObjectREFR* arg1;   // +0x08
     bool arg2;   // +0x10
     uint8_t pad11[0x7];
     bool arg3;   // +0x18
@@ -1734,7 +1734,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueSetOpenState(RefObject_1* a_arg1, bool a_arg2, bool a_arg3);
+    void QueueSetOpenState(TESObjectREFR* a_arg1, bool a_arg2, bool a_arg3);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -1746,7 +1746,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x1a with its arguments; queues it when queuing is on and this is not the owning thread, else runs it now.
-void TaskQueueInterface::QueueSetOpenState(RefObject_1* a_arg1, bool a_arg2, bool a_arg3)
+void TaskQueueInterface::QueueSetOpenState(TESObjectREFR* a_arg1, bool a_arg2, bool a_arg3)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -1908,7 +1908,7 @@ void TaskQueueInterface::QueueAddRipple(float a_value, const NiPoint3& a_point)
 namespace ns_TaskQueueInterface_QueueActorMoveCharController {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct Ref1 {
+struct Actor {
     uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
@@ -1916,7 +1916,7 @@ struct Ref1 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    Ref1* object;   // +0x08
+    Actor* object;   // +0x08
     bool flag;            // +0x10
     uint8_t rest[0x6f];
 };
@@ -1930,7 +1930,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueActorMoveCharController(Ref1* a_object, bool a_flag);
+    void QueueActorMoveCharController(Actor* a_object, bool a_flag);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -1943,7 +1943,7 @@ extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x2a with its arguments (new references held for the pointers); queues it unless on the owning thread,
 // else runs it now.
-void TaskQueueInterface::QueueActorMoveCharController(Ref1* a_object, bool a_flag)
+void TaskQueueInterface::QueueActorMoveCharController(Actor* a_object, bool a_flag)
 {
     if (!a_object) {
         return;
@@ -1975,12 +1975,12 @@ void TaskQueueInterface::QueueActorMoveCharController(Ref1* a_object, bool a_fla
 namespace ns_TaskQueueInterface_QueueActorSetWorldCharController {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct Ref1 {
+struct Actor {
     uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
-struct Ref2 {
+struct bhkWorld {
     uint8_t pQueue[0x8];
     volatile long refCount;   // +0x8
 };
@@ -1988,8 +1988,8 @@ struct Ref2 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    Ref1* object;   // +0x08
-    Ref2* other;    // +0x10
+    Actor* object;   // +0x08
+    bhkWorld* other;    // +0x10
     uint8_t rest[0x68];
 };
 
@@ -2002,7 +2002,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueActorSetWorldCharController(Ref1* a_object, Ref2* a_other);
+    void QueueActorSetWorldCharController(Actor* a_object, bhkWorld* a_other);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -2015,7 +2015,7 @@ extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x2b with its arguments (new references held for the pointers); queues it unless on the owning thread,
 // else runs it now.
-void TaskQueueInterface::QueueActorSetWorldCharController(Ref1* a_object, Ref2* a_other)
+void TaskQueueInterface::QueueActorSetWorldCharController(Actor* a_object, bhkWorld* a_other)
 {
     if (!a_object) {
         return;
@@ -2177,9 +2177,9 @@ void TaskQueueInterface::QueueRemoveSpell(const uint32_t& a_arg1, uint64_t a_arg
 namespace ns_TaskQueueInterface_QueueSetDisplacementSpell {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct Target {
+struct AlchemyItem {
     uint8_t unk000[0x1b0];
-    void* loaded;   // +0x1b0
+    void* data_pAddictionItem;   // +0x1b0
 };
 
 struct BSPackedTask {
@@ -2187,7 +2187,7 @@ struct BSPackedTask {
     uint32_t pad04;
     uint32_t id;           // +0x08
     uint32_t pad0c;
-    Target* target;  // +0x10
+    AlchemyItem* target;  // +0x10
     uint8_t rest[0x68];
 };
 
@@ -2200,7 +2200,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueSetDisplacementSpell(const uint32_t& a_id, Target* a_target);
+    void QueueSetDisplacementSpell(const uint32_t& a_id, AlchemyItem* a_target);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -2212,11 +2212,11 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x71 for a loaded target; queues it unless on the owning thread, else runs it now.
-void TaskQueueInterface::QueueSetDisplacementSpell(const uint32_t& a_id, Target* a_target)
+void TaskQueueInterface::QueueSetDisplacementSpell(const uint32_t& a_id, AlchemyItem* a_target)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
-    if (!a_target || !a_target->loaded) {
+    if (!a_target || !a_target->data_pAddictionItem) {
         return;
     }
     task.type = 0x71;
@@ -2260,9 +2260,9 @@ struct ReadLockGuard {
     ~ReadLockGuard() { if (target) target->UnlockRead(); }
 };
 
-struct ExtraDataHolder {
+struct ExtraDataList {
     unsigned char unk0[8];
-    BaseExtraList extraList;
+    BaseExtraList ExtraData;
     unsigned char unk10[0x17];
     BSReadWriteLock lock;
 };
@@ -2277,7 +2277,7 @@ public:
 class TESObjectREFR {
 public:
     unsigned char unk0[0x100];
-    ExtraDataHolder* extra;
+    ExtraDataList* extra;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
 };
 
@@ -2292,14 +2292,14 @@ struct BSPackedTask {
     unsigned char unk14[0x6C];
 };
 
-struct TaskQueue {
+struct BSPackedTaskQueue {
     virtual void vf0();
     virtual bool Enqueue(const BSPackedTask& task);
 };
 
 struct TaskQueueInterface {
     unsigned char unk0[0x10];
-    TaskQueue* queue;
+    BSPackedTaskQueue* queue;
 
     void QueueNonActorMagicCasterUpdate(TESObjectREFR* refr, float f);
     static void TaskUnpackFunc(const BSPackedTask& task);
@@ -2309,9 +2309,9 @@ struct TaskQueueInterface {
 void TaskQueueInterface::QueueNonActorMagicCasterUpdate(TESObjectREFR* refr, float f) {
     BSExtraData* ed;
     {
-        ExtraDataHolder* eh = refr->extra;
+        ExtraDataList* eh = refr->extra;
         ReadLockGuard guard(&eh->lock);
-        ed = eh->extraList.GetExtraData(0x31);
+        ed = eh->ExtraData.GetExtraData(0x31);
     }
     if (!ed || !TESObjectREFR_IsCellAttached(refr)) {
         return;
@@ -2340,7 +2340,7 @@ void TaskQueueInterface::QueueNonActorMagicCasterUpdate(TESObjectREFR* refr, flo
 namespace ns_TaskQueueInterface_QueueAttachDetachCastingAudioVisuals {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct Ref {
+struct Actor {
     uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
@@ -2348,7 +2348,7 @@ struct Ref {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    Ref* object;   // +0x08
+    Actor* object;   // +0x08
     uint32_t value;      // +0x10
     uint32_t pad14;
     bool first;          // +0x18
@@ -2366,7 +2366,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueAttachDetachCastingAudioVisuals(Ref* a_object, uint32_t a_value, bool a_first, bool a_second);
+    void QueueAttachDetachCastingAudioVisuals(Actor* a_object, uint32_t a_value, bool a_first, bool a_second);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -2378,7 +2378,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x32 with its arguments (a new reference to the object); queues it unless on the owning thread, else runs it now.
-void TaskQueueInterface::QueueAttachDetachCastingAudioVisuals(Ref* a_object, uint32_t a_value, bool a_first, bool a_second)
+void TaskQueueInterface::QueueAttachDetachCastingAudioVisuals(Actor* a_object, uint32_t a_value, bool a_first, bool a_second)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -2416,7 +2416,7 @@ struct Counted {
     volatile long refCount;   // +0x08
 };
 
-class Source {
+class ShaderReferenceEffect {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -2512,7 +2512,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueClearShaderReferenceEffect(Source* a_source);
+    void QueueClearShaderReferenceEffect(ShaderReferenceEffect* a_source);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -2524,7 +2524,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x34 from the source (with a new reference to its counted object); queues it unless on the owning thread, else runs it now.
-void TaskQueueInterface::QueueClearShaderReferenceEffect(Source* a_source)
+void TaskQueueInterface::QueueClearShaderReferenceEffect(ShaderReferenceEffect* a_source)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -2958,7 +2958,7 @@ void TaskQueueInterface::QueueDetachHazardLight(Hazard* a_hazard)
 namespace ns_TaskQueueInterface_QueueActorSetFlyState {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct RefObject_1 {
+struct Actor {
     uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
@@ -2966,7 +2966,7 @@ struct RefObject_1 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    RefObject_1* arg1;   // +0x08
+    Actor* arg1;   // +0x08
     uint32_t arg2;   // +0x10
     uint8_t rest[0x6c];
 };
@@ -2980,7 +2980,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueActorSetFlyState(RefObject_1* a_arg1, uint32_t a_arg2);
+    void QueueActorSetFlyState(Actor* a_arg1, uint32_t a_arg2);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -2992,7 +2992,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x3c with its arguments; queues it when queuing is on and this is not the owning thread, else runs it now.
-void TaskQueueInterface::QueueActorSetFlyState(RefObject_1* a_arg1, uint32_t a_arg2)
+void TaskQueueInterface::QueueActorSetFlyState(Actor* a_arg1, uint32_t a_arg2)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -3140,12 +3140,12 @@ void TaskQueueInterface::QueueTask(bool a_arg)
 namespace ns_TaskQueueInterface_QueueSetRagdollPhysicsWorld {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct RefObject_1 {
+struct Actor {
     uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
 
-struct RefObject_2 {
+struct bhkWorld {
     uint8_t pQueue[0x8];
     volatile long refCount;   // +0x08
 };
@@ -3153,8 +3153,8 @@ struct RefObject_2 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    RefObject_1* arg1;   // +0x08
-    RefObject_2* arg2;   // +0x10
+    Actor* arg1;   // +0x08
+    bhkWorld* arg2;   // +0x10
     uint8_t rest[0x68];
 };
 
@@ -3167,7 +3167,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueSetRagdollPhysicsWorld(RefObject_1* a_arg1, RefObject_2* a_arg2);
+    void QueueSetRagdollPhysicsWorld(Actor* a_arg1, bhkWorld* a_arg2);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -3179,7 +3179,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x42 with its arguments; queues it when queuing is on and this is not the owning thread, else runs it now.
-void TaskQueueInterface::QueueSetRagdollPhysicsWorld(RefObject_1* a_arg1, RefObject_2* a_arg2)
+void TaskQueueInterface::QueueSetRagdollPhysicsWorld(Actor* a_arg1, bhkWorld* a_arg2)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -3213,7 +3213,7 @@ void TaskQueueInterface::QueueSetRagdollPhysicsWorld(RefObject_1* a_arg1, RefObj
 namespace ns_TaskQueueInterface_QueueAddRagdollToWorld {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct RefObject_1 {
+struct Actor {
     uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
@@ -3221,7 +3221,7 @@ struct RefObject_1 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    RefObject_1* arg1;   // +0x08
+    Actor* arg1;   // +0x08
     uint8_t rest[0x70];
 };
 
@@ -3234,7 +3234,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueAddRagdollToWorld(RefObject_1* a_arg1);
+    void QueueAddRagdollToWorld(Actor* a_arg1);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -3246,7 +3246,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x43 with its arguments; queues it when queuing is on and this is not the owning thread, else runs it now.
-void TaskQueueInterface::QueueAddRagdollToWorld(RefObject_1* a_arg1)
+void TaskQueueInterface::QueueAddRagdollToWorld(Actor* a_arg1)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -3331,7 +3331,7 @@ void TaskQueueInterface::QueueShow1stPerson(bool a_arg1)
 namespace ns_TaskQueueInterface_QueueRemoveTempEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct RefObject_1 {
+struct BSTempEffect {
     uint8_t pQueue[0x8];
     volatile long refCount;   // +0x08
 };
@@ -3339,7 +3339,7 @@ struct RefObject_1 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    RefObject_1* arg1;   // +0x08
+    BSTempEffect* arg1;   // +0x08
     uint8_t rest[0x70];
 };
 
@@ -3352,7 +3352,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueRemoveTempEffect(RefObject_1* a_arg1);
+    void QueueRemoveTempEffect(BSTempEffect* a_arg1);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -3364,7 +3364,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x49 with its arguments; queues it when queuing is on and this is not the owning thread, else runs it now.
-void TaskQueueInterface::QueueRemoveTempEffect(RefObject_1* a_arg1)
+void TaskQueueInterface::QueueRemoveTempEffect(BSTempEffect* a_arg1)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -3392,7 +3392,7 @@ void TaskQueueInterface::QueueRemoveTempEffect(RefObject_1* a_arg1)
 namespace ns_TaskQueueInterface_QueueDetachTempEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct RefObject_1 {
+struct BSTempEffect {
     uint8_t pQueue[0x8];
     volatile long refCount;   // +0x08
 };
@@ -3400,7 +3400,7 @@ struct RefObject_1 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    RefObject_1* arg1;   // +0x08
+    BSTempEffect* arg1;   // +0x08
     uint8_t rest[0x70];
 };
 
@@ -3413,7 +3413,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueDetachTempEffect(RefObject_1* a_arg1);
+    void QueueDetachTempEffect(BSTempEffect* a_arg1);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -3425,7 +3425,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x4e with its arguments; queues it when queuing is on and this is not the owning thread, else runs it now.
-void TaskQueueInterface::QueueDetachTempEffect(RefObject_1* a_arg1)
+void TaskQueueInterface::QueueDetachTempEffect(BSTempEffect* a_arg1)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -3910,7 +3910,7 @@ void TaskQueueInterface::QueueWeaponKillForce(const HitData& arHitData)
 namespace ns_TaskQueueInterface_QueueSwapTextures {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct RefObject_1 {
+struct BSGeometry {
     uint8_t pQueue[0x8];
     volatile long refCount;   // +0x08
 };
@@ -3918,7 +3918,7 @@ struct RefObject_1 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    RefObject_1* arg1;   // +0x08
+    BSGeometry* arg1;   // +0x08
     uint64_t arg2;   // +0x10
     uint8_t rest[0x68];
 };
@@ -3932,7 +3932,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueSwapTextures(RefObject_1* a_arg1, uint64_t a_arg2);
+    void QueueSwapTextures(BSGeometry* a_arg1, uint64_t a_arg2);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -3944,7 +3944,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x5a with its arguments; queues it when queuing is on and this is not the owning thread, else runs it now.
-void TaskQueueInterface::QueueSwapTextures(RefObject_1* a_arg1, uint64_t a_arg2)
+void TaskQueueInterface::QueueSwapTextures(BSGeometry* a_arg1, uint64_t a_arg2)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -4014,7 +4014,7 @@ extern bool TaskQueueInterface_bActive;
 extern DWORD TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
-class MessageQueue {
+class BSPackedTaskQueue {
 public:
     virtual void Unk00();
     virtual bool Post(UIMessage* message);
@@ -4022,15 +4022,15 @@ public:
 
 void TaskQueueInterface_TaskUnpackFunc(UIMessage* message);
 
-struct UIBridge {
+struct TaskQueueInterface {
     void TaskQueueInterface_QueueCullPlayerGeometry(bool first, bool second);
 
     uint8_t unk00[0x10];
-    MessageQueue* queue;
+    BSPackedTaskQueue* queue;
 };
 
 // Sends message 0x5b, queued from other threads.
-void UIBridge::TaskQueueInterface_QueueCullPlayerGeometry(bool first, bool second) {
+void TaskQueueInterface::TaskQueueInterface_QueueCullPlayerGeometry(bool first, bool second) {
     UIMessage message;
     memset(&message, 0, sizeof(message));
     message.type = 0x5b;
@@ -4317,7 +4317,7 @@ template <class T> class BSUntypedPointerHandle_ {};
 template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
 
 
-struct Ref {
+struct TESObjectREFR {
     uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
@@ -4325,7 +4325,7 @@ struct Ref {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    Ref* object;   // +0x08
+    TESObjectREFR* object;   // +0x08
     bool first;          // +0x10
     uint8_t pad11[7];
     void* other;         // +0x18
@@ -4344,7 +4344,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueSyncPowerArmorFurnitureVisuals(Ref* a_object, bool a_first, void* a_other, bool a_second, bool a_third);
+    void QueueSyncPowerArmorFurnitureVisuals(TESObjectREFR* a_object, bool a_first, void* a_other, bool a_second, bool a_third);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -4356,7 +4356,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x6a with its arguments (a new reference to the object); queues it unless on the owning thread, else runs it now.
-void TaskQueueInterface::QueueSyncPowerArmorFurnitureVisuals(Ref* a_object, bool a_first, void* a_other, bool a_second, bool a_third)
+void TaskQueueInterface::QueueSyncPowerArmorFurnitureVisuals(TESObjectREFR* a_object, bool a_first, void* a_other, bool a_second, bool a_third)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -4523,7 +4523,7 @@ void TaskQueueInterface::QueueCallForHelp(TESObjectREFR* a_ref, void* a_arg)
 namespace ns_TaskQueueInterface_QueueAddActiveEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct Ref2 {
+struct ActiveEffect {
     uint8_t pQueue[0x8];
     volatile long refCount;   // +0x8
 };
@@ -4533,7 +4533,7 @@ struct BSPackedTask {
     uint32_t pad04;
     uint32_t id;          // +0x08
     uint32_t pad0c;
-    Ref2* other;    // +0x10
+    ActiveEffect* other;    // +0x10
     uint8_t rest[0x68];
 };
 
@@ -4546,7 +4546,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueAddActiveEffect(const uint32_t& a_id, Ref2* a_other);
+    void QueueAddActiveEffect(const uint32_t& a_id, ActiveEffect* a_other);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -4559,7 +4559,7 @@ extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x6e with its arguments (new references held for the pointers); queues it unless on the owning thread,
 // else runs it now.
-void TaskQueueInterface::QueueAddActiveEffect(const uint32_t& a_id, Ref2* a_other)
+void TaskQueueInterface::QueueAddActiveEffect(const uint32_t& a_id, ActiveEffect* a_other)
 {
     _InterlockedIncrement(&a_other->refCount);
     BSPackedTask task;
@@ -4588,13 +4588,13 @@ void TaskQueueInterface::QueueAddActiveEffect(const uint32_t& a_id, Ref2* a_othe
 namespace ns_TaskQueueInterface_QueueRemoveActiveEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct Ref {
-    bool TestFlag(uint32_t a_bit) const { return ((flags >> a_bit) & 1) != 0; }
+struct ActiveEffect {
+    bool TestFlag(uint32_t a_bit) const { return ((uiFlags >> a_bit) & 1) != 0; }
 
     uint64_t unk00;
     volatile long refCount;   // +0x08
     uint8_t unk0c[0x84 - 0x0c];
-    uint32_t flags;           // +0x84
+    uint32_t uiFlags;           // +0x84
 };
 
 struct BSPackedTask {
@@ -4602,7 +4602,7 @@ struct BSPackedTask {
     uint32_t pad04;
     uint32_t id;         // +0x08
     uint32_t pad0c;
-    Ref* object;   // +0x10
+    ActiveEffect* object;   // +0x10
     uint8_t rest[0x68];
 };
 
@@ -4615,7 +4615,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueRemoveActiveEffect(const uint32_t& a_id, Ref* a_object);
+    void QueueRemoveActiveEffect(const uint32_t& a_id, ActiveEffect* a_object);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -4627,12 +4627,12 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Marks the object queued (flag bit 30) and packs task 0x6f once; queues it unless on the owning thread, else runs it.
-void TaskQueueInterface::QueueRemoveActiveEffect(const uint32_t& a_id, Ref* a_object)
+void TaskQueueInterface::QueueRemoveActiveEffect(const uint32_t& a_id, ActiveEffect* a_object)
 {
     if (a_object->TestFlag(30)) {
         return;
     }
-    a_object->flags |= 0x40000000;
+    a_object->uiFlags |= 0x40000000;
     _InterlockedIncrement(&a_object->refCount);
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -4720,7 +4720,7 @@ void TaskQueueInterface::QueueReplaceHeadPart(const uint32_t& a_id, void* a_firs
 namespace ns_TaskQueueInterface_QueueSetLightState {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct RefObject_1 {
+struct TESObjectREFR {
     uint8_t pQueue[0x28];
     volatile long refCount;   // +0x28
 };
@@ -4728,7 +4728,7 @@ struct RefObject_1 {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    RefObject_1* arg1;   // +0x08
+    TESObjectREFR* arg1;   // +0x08
     bool arg2;   // +0x10
     uint8_t rest[0x6f];
 };
@@ -4742,7 +4742,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueSetLightState(RefObject_1* a_arg1, bool a_arg2);
+    void QueueSetLightState(TESObjectREFR* a_arg1, bool a_arg2);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -4754,7 +4754,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x79 with its arguments; queues it when queuing is on and this is not the owning thread, else runs it now.
-void TaskQueueInterface::QueueSetLightState(RefObject_1* a_arg1, bool a_arg2)
+void TaskQueueInterface::QueueSetLightState(TESObjectREFR* a_arg1, bool a_arg2)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -4883,7 +4883,7 @@ struct GameEvent {
     uint8_t unk18[0x68];
 };
 
-class EventSink {
+class BSPackedTaskQueue {
 public:
     virtual void Unk00();
     virtual bool Handle(GameEvent* event);
@@ -4894,15 +4894,15 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 void TaskQueueInterface_TaskUnpackFunc(GameEvent* event);
 
-struct EventDispatcher {
+struct TaskQueueInterface {
     void TaskQueueInterface_QueueProjectileCombatHit(HandleObject* source, HandleObject* target);
 
     uint8_t unk00[0x10];
-    EventSink* sink;
+    BSPackedTaskQueue* sink;
 };
 
 // Sends event 0x7b for source and target, queueing it unless the sink handles it immediately.
-void EventDispatcher::TaskQueueInterface_QueueProjectileCombatHit(HandleObject* source, HandleObject* target) {
+void TaskQueueInterface::TaskQueueInterface_QueueProjectileCombatHit(HandleObject* source, HandleObject* target) {
     GameEvent event;
     memset(&event, 0, sizeof(event));
     event.type = 0x7b;
@@ -4933,7 +4933,7 @@ void EventDispatcher::TaskQueueInterface_QueueProjectileCombatHit(HandleObject* 
 namespace ns_TaskQueueInterface_QueueApplyMaterialSwap {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct Ref {
+struct NiAVObject {
     uint64_t unk00;
     volatile long refCount;   // +0x08
 };
@@ -4941,7 +4941,7 @@ struct Ref {
 struct BSPackedTask {
     uint32_t type;
     uint32_t pad04;
-    Ref* object;   // +0x08
+    NiAVObject* object;   // +0x08
     void* other;         // +0x10
     float value;         // +0x18
     uint32_t pad1c;
@@ -4960,7 +4960,7 @@ public:
 class TaskQueueInterface {
 public:
     static void TaskUnpackFunc(const BSPackedTask& a_task);
-    void QueueApplyMaterialSwap(Ref* a_object, void* a_other, float a_value, bool a_first, bool a_second);
+    void QueueApplyMaterialSwap(NiAVObject* a_object, void* a_other, float a_value, bool a_first, bool a_second);
 
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
@@ -4972,7 +4972,7 @@ extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
 // Packs task 0x7c with its arguments (a new reference to the object); queues it unless on the owning thread, else runs it now.
-void TaskQueueInterface::QueueApplyMaterialSwap(Ref* a_object, void* a_other, float a_value, bool a_first, bool a_second)
+void TaskQueueInterface::QueueApplyMaterialSwap(NiAVObject* a_object, void* a_other, float a_value, bool a_first, bool a_second)
 {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -5200,9 +5200,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -5231,14 +5231,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_AddRagdollToWorldFunctor_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_AddRagdollToWorldFunctor_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor

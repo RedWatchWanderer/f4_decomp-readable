@@ -46,25 +46,25 @@ bool FileFinder_PlatformFindSingleFile(const char* fileName)
 
 // @f4 0x141b67ee0
 namespace ns_FileFinder_PlatformGetFileTime {
-struct FileTime
+struct _FILETIME
 {
-    uint32_t low;
-    uint32_t high;
+    uint32_t dwLowDateTime;
+    uint32_t dwHighDateTime;
 };
 
 struct FindData
 {
     uint32_t attributes;            // 0x00
-    FileTime creation;    // 0x04
-    FileTime access;      // 0x0C
-    FileTime write;       // 0x14
+    _FILETIME creation;    // 0x04
+    _FILETIME access;      // 0x0C
+    _FILETIME write;       // 0x14
     char rest[0x140 - 0x1C];
 };
 
 extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* fileName, FindData* findData);
 extern "C" __declspec(dllimport) int __stdcall FindClose(void* find);
 
-bool FileFinder_PlatformGetFileTime(const char* path, FileTime* lastWriteTime)
+bool FileFinder_PlatformGetFileTime(const char* path, _FILETIME* lastWriteTime)
 {
     FindData data;
     void* find = FindFirstFileA(path, &data);

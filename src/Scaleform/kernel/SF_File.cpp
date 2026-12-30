@@ -235,16 +235,16 @@ int32_t Scaleform_BufferedFile_BytesAvailable(void *object) {
 
 // @f4 0x14239dac0
 namespace ns_Scaleform_BufferedFile_ChangeSize {
-struct Object;
-class Type1_10;
+struct BufferedFile;
+class File;
 
-struct Object
+struct BufferedFile
 {
 	char pad00[0x10];
-	Type1_10* p10;
+	File* p10;
 };
 
-class Type1_10
+class File
 {
 
 public:
@@ -270,7 +270,7 @@ public:
 
 void Scaleform_BufferedFile_FlushBuffer();
 
-void Scaleform_BufferedFile_ChangeSize(Object* apThis, unsigned int auiArg1)
+void Scaleform_BufferedFile_ChangeSize(BufferedFile* apThis, unsigned int auiArg1)
 {
 	Scaleform_BufferedFile_FlushBuffer();
 	apThis->p10->V17((unsigned int)auiArg1);
@@ -281,7 +281,7 @@ void Scaleform_BufferedFile_ChangeSize(Object* apThis, unsigned int auiArg1)
 namespace ns_Scaleform_BufferedFile_Close {
 extern "C" void Scaleform_BufferedFile_FlushBuffer(void* object);
 
-struct VirtualObject
+struct File
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -305,15 +305,15 @@ struct VirtualObject
     virtual void unknown098();
 };
 
-struct Object
+struct BufferedFile
 {
     uint8_t unknown000[0x10];
-    VirtualObject* unknown010;
+    File* pFile;
     uint8_t unknown018[0x8];
     uint32_t state;
 };
 
-void Scaleform_BufferedFile_Close(Object* object)
+void Scaleform_BufferedFile_Close(BufferedFile* object)
 {
     switch (object->state)
     {
@@ -322,25 +322,25 @@ void Scaleform_BufferedFile_Close(Object* object)
         break;
     case 2:
         Scaleform_BufferedFile_FlushBuffer(object);
-        object->unknown010->unknown098();
+        object->pFile->unknown098();
         return;
     }
-    object->unknown010->unknown098();
+    object->pFile->unknown098();
 }
 }   // namespace ns_Scaleform_BufferedFile_Close
 
 // @f4 0x14239dc10
 namespace ns_Scaleform_BufferedFile_Flush {
-struct Object;
-class Type1_10;
+struct BufferedFile;
+class File;
 
-struct Object
+struct BufferedFile
 {
 	char pad00[0x10];
-	Type1_10* p10;
+	File* p10;
 };
 
-class Type1_10
+class File
 {
 
 public:
@@ -362,7 +362,7 @@ public:
 
 void Scaleform_BufferedFile_FlushBuffer();
 
-void Scaleform_BufferedFile_Flush(Object* apThis)
+void Scaleform_BufferedFile_Flush(BufferedFile* apThis)
 {
 	Scaleform_BufferedFile_FlushBuffer();
 	apThis->p10->V13();
@@ -371,7 +371,7 @@ void Scaleform_BufferedFile_Flush(Object* apThis)
 
 // @f4 0x14239dc30
 namespace ns_Scaleform_BufferedFile_FlushBuffer {
-struct Stream
+struct File
 {
     virtual void Slot00();
     virtual void Slot08();
@@ -391,21 +391,21 @@ struct Stream
     virtual int64_t Seek(int64_t offset, uint32_t origin);
 };
 
-struct BufferedStream
+struct BufferedFile
 {
     const void* vtable;
     uint32_t referenceCount;
-    Stream* stream;
+    File* stream;
     void* buffer;
-    uint32_t mode;
+    uint32_t BufferMode;
     int32_t cursor;
     int32_t readLimit;
     int64_t streamPosition;
 };
 
-void Scaleform_BufferedFile_FlushBuffer(BufferedStream* buffered)
+void Scaleform_BufferedFile_FlushBuffer(BufferedFile* buffered)
 {
-    switch (buffered->mode)
+    switch (buffered->BufferMode)
     {
     case 2:
         buffered->streamPosition += buffered->stream->Write(buffered->buffer, buffered->cursor);
@@ -423,7 +423,7 @@ void Scaleform_BufferedFile_FlushBuffer(BufferedStream* buffered)
 
 // @f4 0x14239dca0
 namespace ns_Scaleform_BufferedFile_GetLength {
-struct VirtualObject
+struct File
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -434,16 +434,16 @@ struct VirtualObject
     virtual int unknown030();
 };
 
-struct Object
+struct BufferedFile
 {
     uint8_t unknown000[0x10];
-    VirtualObject* unknown010;
+    File* unknown010;
     uint8_t unknown018[0x8];
     uint32_t unknown020;
     uint32_t unknown024;
 };
 
-int Scaleform_BufferedFile_GetLength(Object* object)
+int Scaleform_BufferedFile_GetLength(BufferedFile* object)
 {
     int result = object->unknown010->unknown030();
     if (result != -1 && object->unknown020 == 2)
@@ -472,7 +472,7 @@ const char* Scaleform_GetShortFilename(const char* path)
 
 // @f4 0x14239dd30
 namespace ns_Scaleform_BufferedFile_LGetLength {
-struct VirtualObject
+struct File
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -484,16 +484,16 @@ struct VirtualObject
     virtual int64_t unknown038();
 };
 
-struct Object
+struct BufferedFile
 {
     uint8_t unknown000[0x10];
-    VirtualObject* virtualObject;
+    File* virtualObject;
     uint8_t unknown018[0x8];
     uint32_t unknown020;
     uint32_t unknown024;
 };
 
-int64_t Scaleform_BufferedFile_LGetLength(Object* object)
+int64_t Scaleform_BufferedFile_LGetLength(BufferedFile* object)
 {
     int64_t result = object->virtualObject->unknown038();
     if (result != -1)
@@ -511,7 +511,7 @@ int64_t Scaleform_BufferedFile_LGetLength(Object* object)
 
 // @f4 0x14239dd80
 namespace ns_Scaleform_BufferedFile_LSeek {
-struct TimeSource {
+struct File {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -530,10 +530,10 @@ struct TimeSource {
     virtual uint64_t unk78(uint64_t value, uint32_t direction) = 0;
 };
 
-struct Timer {
+struct BufferedFile {
     uint64_t unk00;
     uint64_t unk08;
-    TimeSource* source;
+    File* source;
     uint64_t unk18;
     uint32_t mode;
     uint32_t current;
@@ -541,9 +541,9 @@ struct Timer {
     uint64_t base;
 };
 
-void Scaleform_BufferedFile_FlushBuffer(Timer* timer, uint64_t delta, uint32_t direction);
+void Scaleform_BufferedFile_FlushBuffer(BufferedFile* timer, uint64_t delta, uint32_t direction);
 
-uint64_t Scaleform_BufferedFile_LSeek(Timer* timer, uint64_t delta, uint32_t direction)
+uint64_t Scaleform_BufferedFile_LSeek(BufferedFile* timer, uint64_t delta, uint32_t direction)
 {
     uint64_t value = delta;
     if (timer->mode == 1) {
@@ -997,7 +997,7 @@ int BufferedFile::SkipBytes(int numBytes) {
 
 // @f4 0x14239e1d0
 namespace ns_Scaleform_BufferedFile_Tell {
-class Stream
+class File
 {
 public:
     virtual void v0();
@@ -1007,27 +1007,27 @@ public:
     virtual int GetSize();
 };
 
-struct Reader
+struct BufferedFile
 {
     char pad0[0x10];
-    Stream* stream;   // 0x10
+    File* stream;   // 0x10
     char pad1[8];
-    int mode;                   // 0x20
-    uint32_t pos;               // 0x24
-    uint32_t start;             // 0x28
+    int BufferMode;                   // 0x20
+    uint32_t Pos;               // 0x24
+    uint32_t DataSize;             // 0x28
     char pad2[4];
-    uint64_t extra;             // 0x30
+    uint64_t FilePos;             // 0x30
 
     int Scaleform_BufferedFile_Tell();
 };
 
-int Reader::Scaleform_BufferedFile_Tell()
+int BufferedFile::Scaleform_BufferedFile_Tell()
 {
-    if (mode == 1)
-        return (int)(extra + pos - start);
+    if (BufferMode == 1)
+        return (int)(FilePos + Pos - DataSize);
     int size = stream->GetSize();
-    if (size != -1 && mode == 2)
-        size += pos;
+    if (size != -1 && BufferMode == 2)
+        size += Pos;
     return size;
 }
 }   // namespace ns_Scaleform_BufferedFile_Tell
@@ -1035,7 +1035,7 @@ int Reader::Scaleform_BufferedFile_Tell()
 // @f4 0x14239e210
 namespace ns_Scaleform_BufferedFile_Write {
 // The stream a buffered writer sits on (only the slots used here).
-class RawStream
+class File
 {
 public:
 	virtual void v00();
@@ -1049,7 +1049,7 @@ public:
 };
 
 // A stream with an 0x1ff8-byte buffer that is shared between reading and writing.
-class BufferedStream
+class BufferedFile
 {
 public:
 	enum Mode
@@ -1059,7 +1059,7 @@ public:
 	};
 
 	char pad00[0x10];
-	RawStream* stream;     // 0x10
+	File* stream;     // 0x10
 	char* buffer;          // 0x18
 	int mode;              // 0x20
 	int bufferUsed;        // 0x24
@@ -1073,7 +1073,7 @@ public:
 // Writes size bytes: small writes are gathered in the buffer, large ones go straight to the stream.
 // Returns the number of bytes written.
 // src: reasoned name (buffered stream write path)
-int BufferedStream::BufferedWrite(const void* data, int size)
+int BufferedFile::BufferedWrite(const void* data, int size)
 {
 	if (mode != kModeWrite)
 	{

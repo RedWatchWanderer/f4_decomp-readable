@@ -95,19 +95,19 @@ hkDebugDisplay::hkDebugDisplay() throw()
 
 // @f4 0x1418e7410
 namespace ns_hkDebugDisplay_dtor {
-struct Object;
+struct hkDebugDisplay;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct hkDebugDisplay
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
-    void* m20; // +0x20
+    void* m_debugDisplayHandlers_m_data; // +0x10
+    int m_debugDisplayHandlers_m_size; // +0x18
+    int m_debugDisplayHandlers_m_capacityAndFlags; // +0x1c
+    void* m_arrayLock; // +0x20
 };
 
 struct Object2
@@ -139,9 +139,9 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkDebugDisplay_dtor(Object* apArg1)
+void* hkDebugDisplay_dtor(hkDebugDisplay* apArg1)
 {
-    void* value = apArg1->m20;
+    void* value = apArg1->m_arrayLock;
     apArg1->m0 = hkDebugDisplay_vftable;
     if (value != 0)
     {
@@ -149,14 +149,14 @@ void* hkDebugDisplay_dtor(Object* apArg1)
         Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m58->vf2(value, 0x28);
     }
-    int value5 = apArg1->m1c;
-    apArg1->m18 = 0;
+    int value5 = apArg1->m_debugDisplayHandlers_m_capacityAndFlags;
+    apArg1->m_debugDisplayHandlers_m_size = 0;
     if (value5 >= 0)
     {
-        ((Object4*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m10, (value5 & 0x3fffffff) * 8);
+        ((Object4*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_debugDisplayHandlers_m_data, (value5 & 0x3fffffff) * 8);
     }
-    apArg1->m10 = 0;
-    (&apArg1->m1c)[0] = 0x80000000;
+    apArg1->m_debugDisplayHandlers_m_data = 0;
+    (&apArg1->m_debugDisplayHandlers_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -366,16 +366,16 @@ void hkDebugDisplay::addGeometry(hkDisplayGeometry* geometry, unsigned __int64 i
 
 // @f4 0x1418e7750
 namespace ns_hkDebugDisplay_addGeometryInstance {
-struct Object;
+struct hkDebugDisplay;
 struct Object2;
 
-struct Object
+struct hkDebugDisplay
 {
     uint8_t pad0[0x10];
-    void* m10;
-    int m18;
+    void* m_debugDisplayHandlers_m_data;
+    int m_debugDisplayHandlers_m_size;
     uint8_t pad1c[0x4];
-    void* m20;
+    void* m_arrayLock;
 };
 
 struct Object2
@@ -393,23 +393,23 @@ struct StackObj70
 extern "C" void* imp_LeaveCriticalSection;
 extern "C" void* imp_EnterCriticalSection;
 
-void hkDebugDisplay_addGeometryInstance(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5, void* apArg6)
+void hkDebugDisplay_addGeometryInstance(hkDebugDisplay* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5, void* apArg6)
 {
-    ((void (__stdcall *)(void*))imp_EnterCriticalSection)(apArg1->m20);
+    ((void (__stdcall *)(void*))imp_EnterCriticalSection)(apArg1->m_arrayLock);
     int i = 0;
-    if (apArg1->m18 > i)
+    if (apArg1->m_debugDisplayHandlers_m_size > i)
     {
         StackObj70 tmp;
         intptr_t offset = 0;
         do
         {
-            Object2* sub = (Object2*)(*(void**)((uint8_t*)apArg1->m10 + offset));
+            Object2* sub = (Object2*)(*(void**)((uint8_t*)apArg1->m_debugDisplayHandlers_m_data + offset));
             sub->vf3(&tmp, apArg2, apArg3, apArg4, apArg5, apArg6);
             ++i;
             offset += 8;
-        } while (i < apArg1->m18);
+        } while (i < apArg1->m_debugDisplayHandlers_m_size);
     }
-    ((void (__stdcall *)(void*))imp_LeaveCriticalSection)(apArg1->m20);
+    ((void (__stdcall *)(void*))imp_LeaveCriticalSection)(apArg1->m_arrayLock);
 }
 }   // namespace ns_hkDebugDisplay_addGeometryInstance
 
@@ -1210,9 +1210,9 @@ void hkDebugDisplay::displayRay(const hkVector4f& start, const hkVector4f& direc
 
 // @f4 0x1418e8250
 namespace ns_hkDebugDisplay_displayRayModelSpace_hkQsTransformf {
-struct Object;
+struct hkQsTransformf;
 
-struct Object
+struct hkQsTransformf
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -1222,7 +1222,7 @@ void hkVector4f_setRotatedDir_hkQuaternionf(void*, void*, void*);
 void hkVector4f_setTransformedPos_hkQsTransformf(void*, void*, void*, void*);
 void hkDebugDisplay_displayRay(void*, void*, void*, int, int, int);
 
-void hkDebugDisplay_displayRayModelSpace(void* apArg1, Object* apArg2, void* apArg3, void* apArg4, int apArg5, int apArg6, int apArg7)
+void hkDebugDisplay_displayRayModelSpace(void* apArg1, hkQsTransformf* apArg2, void* apArg3, void* apArg4, int apArg5, int apArg6, int apArg7)
 {
     unsigned char tmp[16];
     unsigned char tmp2[16];
@@ -2482,7 +2482,7 @@ namespace ns_hkArrayBase_hkDebugDisplayHandler_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -2491,7 +2491,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkDebugDisplayHandler_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkDebugDisplayHandler_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

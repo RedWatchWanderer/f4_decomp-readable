@@ -167,33 +167,33 @@ bool CombatTacticalUtilities::IsSuppressing(Actor* actor) {
 
 // @f4 0x1409b5b90
 namespace ns_CombatTacticalUtilities_CanRequestSuppressiveFire {
-struct Inner
+struct CombatGroup
 {
     uint8_t unknown000[0x30];
-    uint32_t unknown030;
+    uint32_t MemberArray_iSize;
 };
 
-struct Middle
+struct CombatController
 {
     uint8_t unknown000[0x38];
-    uint32_t unknown038;
-    Inner* unknown040;
+    uint32_t uiRegisteredEvents;
+    CombatGroup* pCombatGroup;
 };
 
-struct Object
+struct Actor
 {
     uint8_t unknown000[0x328];
-    Middle* unknown328;
+    CombatController* pCombatController;
 };
 
 extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;
 
-bool CombatTacticalUtilities_CanRequestSuppressiveFire(Object* object)
+bool CombatTacticalUtilities_CanRequestSuppressiveFire(Actor* object)
 {
-    Middle* middle = object->unknown328;
+    CombatController* middle = object->pCombatController;
     return middle != nullptr &&
-           (middle->unknown040->unknown030 > 1 ||
-            (middle->unknown038 & (1 << CombatEventT_CombatSuppressiveFireRequest_uiEventID)) > 0);
+           (middle->pCombatGroup->MemberArray_iSize > 1 ||
+            (middle->uiRegisteredEvents & (1 << CombatEventT_CombatSuppressiveFireRequest_uiEventID)) > 0);
 }
 }   // namespace ns_CombatTacticalUtilities_CanRequestSuppressiveFire
 
@@ -202,24 +202,24 @@ namespace ns_CombatTacticalUtilities_CheckSuppressiveFireAvailable {
 extern "C" void CombatController_NotifyGroupMembers_CombatSuppressiveFireRequest(void* a, void* b, uint32_t c);
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 
-struct Cls {
+struct CombatSuppressiveFireRequest {
     uint8_t unk00[0x18];
-    void* ptr18;
+    void* pActor;
     uint8_t unk20[0x2c];
-    uint32_t flags4c;
+    uint32_t Flags;
 };
 
-extern "C" bool CombatTacticalUtilities_CheckSuppressiveFireAvailable(Cls* self)
+extern "C" bool CombatTacticalUtilities_CheckSuppressiveFireAvailable(CombatSuppressiveFireRequest* self)
 {
-    self->flags4c |= 0x80000000U;
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->ptr18) + 0x328);
+    self->Flags |= 0x80000000U;
+    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pActor) + 0x328);
     CombatController_NotifyGroupMembers_CombatSuppressiveFireRequest(p, self, 0);
     bool result = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10) > 0;
     if (*reinterpret_cast<void**>(self) != nullptr) {
         BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(self));
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10) = 0;
     }
-    self->flags4c &= 0x7FFFFFFFU;
+    self->Flags &= 0x7FFFFFFFU;
     return result;
 }
 }   // namespace ns_CombatTacticalUtilities_CheckSuppressiveFireAvailable
@@ -439,22 +439,22 @@ extern "C" bool CombatTacticalUtilities_CheckAlternateTarget()
 
 // @f4 0x1409b6460
 namespace ns_CombatTacticalUtilities_CheckPartner {
-struct Info
+struct CombatState
 {
     char pad00[0x27];
-    uint8_t blocked;                // 0x27
+    uint8_t bTarget360LOS;                // 0x27
 };
 
-struct Holder
+struct CombatController
 {
     char pad00[0x48];
-    Info* info;           // 0x48
+    CombatState* pCombatState;           // 0x48
 };
 
-struct Object
+struct Actor
 {
     char pad00[0x328];
-    Holder* holder;       // 0x328
+    CombatController* pCombatController;       // 0x328
 };
 
 struct Checker;
@@ -468,22 +468,22 @@ struct Options
     bool Has3() const { return (bits >> 3) & 1; }
 };
 
-bool CombatController_IsFleeing(Holder* holder);
-bool CombatTacticalUtilities_CheckPartnerMovement(Checker* self, Object* object);
-bool CombatUtilities_IsActorUsingMelee(Object* object);
-bool CombatUtilities_IsActorUsingRanged(Object* object);
+bool CombatController_IsFleeing(CombatController* holder);
+bool CombatTacticalUtilities_CheckPartnerMovement(Checker* self, Actor* object);
+bool CombatUtilities_IsActorUsingMelee(Actor* object);
+bool CombatUtilities_IsActorUsingRanged(Actor* object);
 
-bool CombatTacticalUtilities_CheckPartner(Checker* self, Object* object, Options flags)
+bool CombatTacticalUtilities_CheckPartner(Checker* self, Actor* object, Options flags)
 {
     bool result = true;
     if (result && flags.Has1())
     {
-        if (object->holder->info->blocked != 0)
+        if (object->pCombatController->pCombatState->bTarget360LOS != 0)
             result = false;
     }
     if ((!flags.Has2() || CombatUtilities_IsActorUsingRanged(object)) && (!flags.Has3() || CombatUtilities_IsActorUsingMelee(object)) && (!flags.Test() || CombatTacticalUtilities_CheckPartnerMovement(self, object)))
     {
-        if (CombatController_IsFleeing(object->holder))
+        if (CombatController_IsFleeing(object->pCombatController))
             result = false;
         return result;
     }
@@ -2073,13 +2073,13 @@ struct HandlerEntry {
     HandlerEntry* next;
 };
 
-struct HandlerTable {
+struct CombatEventSource {
     char pad00[0xc];
-    uint32_t capacity;
+    uint32_t Map_uiSize;
     char pad10[8];
-    HandlerEntry* sentinel;
+    HandlerEntry* Map_pTerminator;
     char pad20[8];
-    HandlerEntry* entries;
+    HandlerEntry* Map_pTable;
     BSSpinLock lock;
 
     bool Get(const uint32_t& key, void*& handler)
@@ -2087,8 +2087,8 @@ struct HandlerTable {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
         HandlerEntry* result = 0;
-        if (entries) {
-            HandlerEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            HandlerEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -2096,7 +2096,7 @@ struct HandlerTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         bool found = result != 0;
@@ -2110,7 +2110,7 @@ struct HandlerTable {
 bool IsInArray_CombatDelegateBase(void* handler, void* arg) throw();
 
 // Looks up the handler registered for the current key under the table's lock and passes it the argument.
-bool CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalUtilities(HandlerTable* table, void* arg)
+bool CombatEventSource_IsRegistered_CombatSuppressiveFireRequest_CombatTacticalUtilities(CombatEventSource* table, void* arg)
 {
     BSAutoLock guard(&table->lock);
     bool handled = false;
@@ -2170,18 +2170,18 @@ struct UnlockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct CombatController {
     uint8_t unk00[0x30];
     BSSpinLock lock;
     uint8_t unk38[8];
-    void* ptr40;
+    void* pCombatGroup;
 };
 
 extern "C" void CombatGroup_NotifyMembers_CombatSuppressiveFireRequest(void* p, void* a, void* b);
 
-void CombatController_NotifyGroupMembers_CombatSuppressiveFireRequest(Obj* self, void* a, void* b) {
+void CombatController_NotifyGroupMembers_CombatSuppressiveFireRequest(CombatController* self, void* a, void* b) {
     UnlockGuard guard(&self->lock);
-    CombatGroup_NotifyMembers_CombatSuppressiveFireRequest(self->ptr40, a, b);
+    CombatGroup_NotifyMembers_CombatSuppressiveFireRequest(self->pCombatGroup, a, b);
 }
 }   // namespace ns_CombatController_NotifyGroupMembers_CombatSuppressiveFireRequest
 
@@ -3142,16 +3142,16 @@ VtableObject* CombatBlackboardMember_ctor_CombatSuppressiveFireBehavior(VtableOb
 namespace ns_CombatAutoUnlockSpinlock_ctor {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
-struct OwnedUnlock
+struct CombatAutoUnlockSpinlock
 {
-    BSSpinLock* lock;
-    OwnedUnlock* CombatAutoUnlockSpinlock_ctor(BSSpinLock* l);
+    BSSpinLock* pSpinLock;
+    CombatAutoUnlockSpinlock* CombatAutoUnlockSpinlock_ctor(BSSpinLock* l);
 };
 
-OwnedUnlock* OwnedUnlock::CombatAutoUnlockSpinlock_ctor(BSSpinLock* l)
+CombatAutoUnlockSpinlock* CombatAutoUnlockSpinlock::CombatAutoUnlockSpinlock_ctor(BSSpinLock* l)
 {
     BSSpinLock* p = (l->owningThread == GetCurrentThreadId()) ? l : 0;
-    lock = p;
+    pSpinLock = p;
     if (p)
     {
         uint32_t expected = p->lockCount;
@@ -3600,8 +3600,8 @@ struct Timestamp {
 };
 
 // A pair of floats that start at the lowest float.  src: reasoned
-struct FloatRange {
-    FloatRange() : low(-3.402823466e+38f), high(-3.402823466e+38f) {}
+struct AITimer {
+    AITimer() : low(-3.402823466e+38f), high(-3.402823466e+38f) {}
 
     float low;
     float high;
@@ -3625,7 +3625,7 @@ public:
     uint8_t unknown10[0xc];
     Counter shots;
     Counter hits;
-    FloatRange time;
+    AITimer time;
     uint32_t eType;
     Counter state;
     uint32_t unknown34;
@@ -3716,12 +3716,12 @@ int CombatBlackboardMember_GetObjectSize_CombatSuppressiveFireBehavior()
 
 // @f4 0x1409b90c0
 namespace ns_Actor_GetSearchingInCombat {
-struct Obj {
+struct Actor {
     char m_pad_0x0[0x2d0];
-    unsigned m_value;
+    unsigned m_uFlags;
 };
 
-unsigned Actor_GetSearchingInCombat(Obj* self) { return (self->m_value >> 14) & 1; }
+unsigned Actor_GetSearchingInCombat(Actor* self) { return (self->m_uFlags >> 14) & 1; }
 }   // namespace ns_Actor_GetSearchingInCombat
 
 // @f4 0x1409b90d0
@@ -3872,19 +3872,19 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct CombatSuppressiveFireBehavior {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint32_t handle;  // 20
+    uint32_t hRequester;  // 20
 
     Handle CombatSuppressiveFireBehavior_QRequester();
 };
 
-Handle Object::CombatSuppressiveFireBehavior_QRequester()
+Handle CombatSuppressiveFireBehavior::CombatSuppressiveFireBehavior_QRequester()
 {
-    return Handle(handle);
+    return Handle(hRequester);
 }
 }   // namespace ns_CombatSuppressiveFireBehavior_QRequester
 
@@ -3911,19 +3911,19 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct CombatSuppressiveFireBehavior {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint32_t unk18;  // 18
-    uint32_t handle;  // 1C
+    uint32_t ThreatLocation_z;  // 18
+    uint32_t hSuppressor;  // 1C
 
     Handle CombatSuppressiveFireBehavior_QSuppressor();
 };
 
-Handle Object::CombatSuppressiveFireBehavior_QSuppressor()
+Handle CombatSuppressiveFireBehavior::CombatSuppressiveFireBehavior_QSuppressor()
 {
-    return Handle(handle);
+    return Handle(hSuppressor);
 }
 }   // namespace ns_CombatSuppressiveFireBehavior_QSuppressor
 

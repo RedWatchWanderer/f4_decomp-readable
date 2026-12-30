@@ -256,7 +256,7 @@ void NiPSysEmitterCtlrData_GuaranteeKeysAtStartAndEnd(Owner* obj, float f1, floa
 
 // @f4 0x141c70050
 namespace ns_NiPSysEmitterCtlrData_ctor {
-struct Object
+struct NiPSysEmitterCtlrData
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -273,9 +273,9 @@ struct Object
 	unsigned char u3c;
 };
 extern void* NiPSysEmitterCtlrData_vftable[];
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(NiPSysEmitterCtlrData* apThis);
 
-Object* NiPSysEmitterCtlrData_ctor(Object* apThis)
+NiPSysEmitterCtlrData* NiPSysEmitterCtlrData_ctor(NiPSysEmitterCtlrData* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiPSysEmitterCtlrData_vftable;
@@ -303,7 +303,7 @@ void CreateNS_NiPSysEmitterCtlrData_Create(void)
 
 // @f4 0x141c700b0
 namespace ns_NiPSysEmitterCtlrData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* NiPSysEmitterCtlrData_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes[];struct Object{void* vtable;void* field08;void* field10;void* first;int firstType;unsigned field24;void* field28;void* second;int secondType;unsigned field3c;Object* NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned);};Object* Object::NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned flags){vtable=NiPSysEmitterCtlrData_vftable;if(first)NiAnimationKey_ms_deletes[firstType](first);if(second)(NiAnimationKey_ms_deletes+30)[secondType](second);vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* NiPSysEmitterCtlrData_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes[];struct NiPSysEmitterCtlrData{void* vtable;void* field08;void* field10;void* first;int firstType;unsigned field24;void* field28;void* second;int secondType;unsigned field3c;NiPSysEmitterCtlrData* NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned);};NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned flags){vtable=NiPSysEmitterCtlrData_vftable;if(first)NiAnimationKey_ms_deletes[firstType](first);if(second)(NiAnimationKey_ms_deletes+30)[secondType](second);vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_NiPSysEmitterCtlrData_scalar_deleting_dtor
 
 // @f4 0x141c70160

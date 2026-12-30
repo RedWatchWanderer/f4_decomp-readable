@@ -9,7 +9,7 @@
 // @f4 0x141a9c9e0
 namespace ns_hkResource_getContents_hkReferencedObject {
 struct Object;
-struct Object2;
+struct hkResource;
 struct Object3;
 
 struct Object
@@ -21,7 +21,7 @@ struct Object
     virtual void* vf4();
 };
 
-struct Object2
+struct hkResource
 {
     Object3* m0; // +0x0
 };
@@ -36,7 +36,7 @@ extern Object* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 void* hkClass_getName(void*);
 void* hkReferencedObject_staticClass();
 
-void hkResource_getContents_hkReferencedObject(Object2* apArg1)
+void hkResource_getContents_hkReferencedObject(hkResource* apArg1)
 {
     void* result = hkSingleton_hkBuiltinTypeRegistry_s_instance->vf4();
     Object3* value2 = apArg1->m0;
@@ -149,7 +149,7 @@ namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -158,7 +158,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkObjectSerialize_LocalFixup_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkObjectSerialize_LocalFixup_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

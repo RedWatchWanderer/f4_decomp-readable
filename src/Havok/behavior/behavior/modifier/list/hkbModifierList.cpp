@@ -201,29 +201,29 @@ void hkbModifierList_cloneNode(uint64_t self)
 
 // @f4 0x141ef0750
 namespace ns_hkbModifierList_modify {
-struct Item {
+struct hkbModifierList {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
-    void** items;
-    int itemCount;
+    void** m_modifiers_m_data;
+    int m_modifiers_m_size;
 };
 
 void hkbModifierUtils_modify(void* target, void* item, void* arg, float zero);
 
-void hkbModifierList_modify(Item* container, void* target, void* arg)
+void hkbModifierList_modify(hkbModifierList* container, void* target, void* arg)
 {
-    int count = container->itemCount;
+    int count = container->m_modifiers_m_size;
     for (int i = 0; i < count; ++i) {
-        void* item = container->items[i];
+        void* item = container->m_modifiers_m_data[i];
         hkbModifierUtils_modify(target, item, arg, 0.0f);
     }
 }
@@ -231,32 +231,32 @@ void hkbModifierList_modify(Item* container, void* target, void* arg)
 
 // @f4 0x141ef07c0
 namespace ns_hkbModifierList_predictiveModify {
-struct Object {
+struct hkbModifier {
     uint64_t unk00;
 };
 
-struct Container {
+struct hkbModifierList {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
-    Object** entries;
-    int32_t count;
+    hkbModifier** m_modifiers_m_data;
+    int32_t m_modifiers_m_size;
 };
 void hkbModifierUtils_modify(void*,void*,void*,float);
 
-void hkbModifierList_predictiveModify(Container* container, void* target, void* arg, float value)
+void hkbModifierList_predictiveModify(hkbModifierList* container, void* target, void* arg, float value)
 {
-    int64_t count = container->count;
+    int64_t count = container->m_modifiers_m_size;
     for (int64_t i = 0; i < count; ++i) {
-        hkbModifierUtils_modify(target, (void*)(container->entries[i]), arg, value);
+        hkbModifierUtils_modify(target, (void*)(container->m_modifiers_m_data[i]), arg, value);
     }
 }
 }   // namespace ns_hkbModifierList_predictiveModify
@@ -268,110 +268,110 @@ struct Local
     uint64_t unk00;
 };
 
-struct Context
+struct hkbBehaviorGraph
 {
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t m_nodeInfo;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t unk078;
+    uint64_t m_syncInfo;
     uint64_t unk080;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk098;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
-    uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator;
+    uint64_t m_data;
+    uint64_t m_template;
+    uint64_t m_rootGeneratorClone;
+    uint64_t m_activeNodes;
+    uint64_t m_globalTransitionData;
+    uint64_t m_eventIdMap;
+    uint64_t m_attributeIdMap;
+    uint64_t m_variableIdMap;
+    uint64_t m_characterPropertyIdMap;
+    uint64_t m_variableValueSet;
+    uint64_t m_nodeTemplateToCloneMap;
+    uint64_t m_stateListenerTemplateToCloneMap;
+    uint64_t m_recentlyCreatedClones_m_data;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t m_nodePartitionInfo;
     uint64_t unk140;
-    uint64_t unk148;
+    uint64_t m_intermediateOutputSizes_m_data;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t m_jobs_m_data;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t m_allPartitionMemory_m_data;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t m_internalToRootVariableIdMap_m_data;
     uint64_t unk180;
-    uint64_t unk188;
+    uint64_t m_internalToCharacterCharacterPropertyIdMap_m_data;
     uint64_t unk190;
-    uint64_t unk198;
+    uint64_t m_internalToRootAttributeIdMap_m_data;
     uint64_t unk1a0;
-    uint16_t unk1a8;
-    uint8_t unk1aa;
-    uint8_t unk1ab;
+    uint16_t m_nextUniqueId;
+    uint8_t m_isActive;
+    uint8_t m_isLinked;
     uint16_t unk1ac;
     uint8_t flag1ae;
 };
 
-struct Arg2Inner
+struct hkbCharacter
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t m_generatorOutput;
+    uint64_t m_name;
+    uint64_t m_ragdollDriver;
+    uint64_t m_ragdollInterface;
+    uint64_t m_characterControllerDriver;
+    uint64_t m_footIkDriver;
+    uint64_t m_handIkDriver;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    Context* context;
+    uint64_t m_aiControlDriver;
+    uint64_t m_setup;
+    hkbBehaviorGraph* m_behaviorGraph;
 };
 
-struct Arg2
+struct hkbContext
 {
-    Arg2Inner* inner;
-    Context* directContext;
+    hkbCharacter* inner;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
-struct Arg1
+struct hkbModifierList
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
-    void** entries;
-    int count;
+    void** m_modifiers_m_data;
+    int m_modifiers_m_size;
 };
 
 struct Object
@@ -389,7 +389,7 @@ struct Object
     virtual void unk50() = 0;
     virtual void unk58() = 0;
     virtual void unk60() = 0;
-    virtual bool unk68(Arg2Inner* inner, Local* local) = 0;
+    virtual bool unk68(hkbCharacter* inner, Local* local) = 0;
     virtual void unk70() = 0;
     virtual void unk78() = 0;
     virtual void unk80() = 0;
@@ -401,7 +401,7 @@ struct Object
     virtual void unkb0() = 0;
     virtual void unkb8() = 0;
     virtual void unkc0() = 0;
-    virtual void unkc8(Arg2* arg2, void* third) = 0;
+    virtual void unkc8(hkbContext* arg2, void* third) = 0;
 
     uint64_t field08;
     uint64_t field10;
@@ -415,20 +415,20 @@ struct Object
     uint8_t flag50;
 };
 
-Object* hkbBehaviorGraph_getNodeClone(Context* context, void* element);
+Object* hkbBehaviorGraph_getNodeClone(hkbBehaviorGraph* context, void* element);
 void hkStringPtr_ctor(void*);
 void hkStringPtr_dtor(void*);
 
-void hkbModifierList_modifySyncInfo(Arg1* self, Arg2* arg2, void* third)
+void hkbModifierList_modifySyncInfo(hkbModifierList* self, hkbContext* arg2, void* third)
 {
-    int count = self->count;
+    int count = self->m_modifiers_m_size;
     for (int index = 0; index < count; ++index)
     {
-        void** slot = &self->entries[index];
+        void** slot = &self->m_modifiers_m_data[index];
 
-        Context* context = arg2->directContext;
+        hkbBehaviorGraph* context = arg2->m_rootBehavior;
         if (!context)
-            context = arg2->inner->context;
+            context = arg2->inner->m_behaviorGraph;
         Object* object = hkbBehaviorGraph_getNodeClone(context, *slot);
 
         if (object->flag50 == 0)
@@ -437,7 +437,7 @@ void hkbModifierList_modifySyncInfo(Arg1* self, Arg2* arg2, void* third)
         Local local;
         hkStringPtr_ctor((void*)&local);
 
-        Context* checkContext = arg2->directContext ? arg2->directContext : arg2->inner->context;
+        hkbBehaviorGraph* checkContext = arg2->m_rootBehavior ? arg2->m_rootBehavior : arg2->inner->m_behaviorGraph;
         if (checkContext->flag1ae == 0 || object->unk68(arg2->inner, &local))
             object->unkc8(arg2, third);
 
@@ -540,14 +540,14 @@ hkbModifierList::hkbModifierList(hkFinishLoadedObjectFlag flag)
 
 // @f4 0x141ef09e0
 namespace ns_hkMemoryAllocator_bufAlloc_hkbModifier {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkbModifier(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkbModifier(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);
@@ -687,7 +687,7 @@ namespace ns_hkArrayBase_hkbModifier_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -696,7 +696,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbModifier_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbModifier_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

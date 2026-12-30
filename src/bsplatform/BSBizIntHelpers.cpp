@@ -412,7 +412,7 @@ struct AccountIdString
     uint8_t unk0a[6];
 };
 
-struct EventManager
+struct BSBizIntEventManager
 {
     StaticString session;
     StaticString persistent;
@@ -422,13 +422,13 @@ struct EventManager
     uint8_t unk85[3];
 };
 
-extern "C" void GenerateUuid(EventManager* manager, uint32_t mode);
+extern "C" void GenerateUuid(BSBizIntEventManager* manager, uint32_t mode);
 extern "C" void GetPersistentUuid(StaticString* str);
 extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_Set(AccountIdString* str, const char* value, uint64_t count);
-extern "C" void LogClientEventToBNet_InternalEventType_BSPlatform(uint32_t eventType, EventManager* manager, const char* label);
+extern "C" void LogClientEventToBNet_InternalEventType_BSPlatform(uint32_t eventType, BSBizIntEventManager* manager, const char* label);
 
 // src: PC_PDB_2019 0x1425b0fa0
-void BSPlatform_BSBizIntEventManager_HandleBNetLogin(EventManager* manager, const char* accountId)
+void BSPlatform_BSBizIntEventManager_HandleBNetLogin(BSBizIntEventManager* manager, const char* accountId)
 {
     if (manager->session.length == 0)
         GenerateUuid(manager, 0);
@@ -474,7 +474,7 @@ void BSPlatform_BSBizIntEventManager_HandleBNetLogout()
 // @f4 0x1425b1070
 namespace ns_BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent {
 // src: reasoned name
-struct Object {
+struct BSBizIntEventManager {
     char unknown000[0x80];
     uint32_t mode;
 
@@ -482,7 +482,7 @@ struct Object {
 };
 
 // Sets the mode from a three-entry table.
-void Object::BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(uint32_t index)
+void BSBizIntEventManager::BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(uint32_t index)
 {
     uint32_t modes[3] = { 1, 2, 3 };
     mode = modes[index];
@@ -522,14 +522,14 @@ extern "C" void BSStringT_char_40_FixedLengthMemoryManagementPol_Set(void* self,
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, void* str, uint32_t flags);
 extern "C" char str_empty;
 
-struct Cls {
+struct BSBizIntEventManager {
     uint8_t unk00[0x38];
     uint8_t unk38[0x38];
     uint8_t unk70[0x14];
     uint8_t unk84;
 };
 
-extern "C" void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut(Cls* self)
+extern "C" void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut(BSBizIntEventManager* self)
 {
     self->unk84 = 0;
     BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, &str_empty, 0);
@@ -545,7 +545,7 @@ extern "C" void GetPersistentUuid(void* self);
 extern "C" void LogClientEventToBNet_InternalEventType_BSPlatform(uint32_t a, void* b, const char* c);
 extern "C" const char str_BI_Event_DAU_Resume[];
 
-struct Cls {
+struct BSBizIntEventManager {
     uint8_t unk00[0x30];
     uint16_t f30;
     uint8_t unk32[0x36];
@@ -554,7 +554,7 @@ struct Cls {
     uint8_t f84;
 };
 
-extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(Cls* self, uint8_t flag)
+extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(BSBizIntEventManager* self, uint8_t flag)
 {
     if (self->f84 == 0 || flag != 0) {
         return;
@@ -894,9 +894,9 @@ int BSPlatform_QBizIntPlatformId(void* self) { return 10; }
 
 // @f4 0x1425b1880
 namespace ns_BSPlatform_BSEventLogInfo_ctor {
-struct Object;
+struct BSEventLogInfo;
 
-struct Object
+struct BSEventLogInfo
 {
 	unsigned int u0;
 	char pad04[0x4];
@@ -911,7 +911,7 @@ struct Object
 	unsigned int u38;
 };
 
-Object* BSPlatform_BSEventLogInfo_ctor(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+BSEventLogInfo* BSPlatform_BSEventLogInfo_ctor(BSEventLogInfo* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
 	apThis->u0 = (unsigned int)auiArg1;
 	apThis->u8 = auiArg2;

@@ -435,9 +435,9 @@ void* PathingRequestFlyTakeOff_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140796540
 namespace ns_BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Create {
-struct Result1;
+struct BSPathingRequest;
 
-struct Result1
+struct BSPathingRequest
 {
 	void** pVtable;
 };
@@ -446,15 +446,15 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PathingRequestFlyTakeOff_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void PathingRequestFly_ctor(Result1*);
+void PathingRequestFly_ctor(BSPathingRequest*);
 
-Result1* BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Create()
+BSPathingRequest* BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Create()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x160, 0, false));
+	BSPathingRequest* r1 = static_cast<BSPathingRequest*>(MemoryManager_Instance_cbuffer.Allocate(0x160, 0, false));
 	if (r1)
 	{
 	PathingRequestFly_ctor(r1);

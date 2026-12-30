@@ -48,16 +48,16 @@ void* getVtablehkbComputeRotationToTargetModifierInternalState()
 
 // @f4 0x141de15c0
 namespace ns_hkbComputeRotationToTargetModifierInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbComputeRotationToTargetModifierInternalState;
 
-struct Object
+struct hkbComputeRotationToTargetModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbComputeRotationToTargetModifierInternalState_vftable[];
 
-Object* hkbComputeRotationToTargetModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbComputeRotationToTargetModifierInternalState* hkbComputeRotationToTargetModifierInternalState_ctor_hkFinishLoadedObjectFlag(hkbComputeRotationToTargetModifierInternalState* apArg1)
 {
     apArg1->m0 = hkbComputeRotationToTargetModifierInternalState_vftable;
     return apArg1;
@@ -66,16 +66,16 @@ Object* hkbComputeRotationToTargetModifierInternalState_ctor_hkFinishLoadedObjec
 
 // @f4 0x141de15d0
 namespace ns_hkbComputeRotationToTargetModifierInternalState_dtor {
-struct Object;
+struct hkbComputeRotationToTargetModifierInternalState;
 
-struct Object
+struct hkbComputeRotationToTargetModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbComputeRotationToTargetModifierInternalState_dtor(Object* apArg1)
+void* hkbComputeRotationToTargetModifierInternalState_dtor(hkbComputeRotationToTargetModifierInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

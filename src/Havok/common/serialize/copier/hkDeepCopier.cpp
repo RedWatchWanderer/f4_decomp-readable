@@ -122,7 +122,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 // @f4 0x1418e19f0
 namespace ns_hkArrayBase_Copy_pushBack {
 struct Object;
-struct Object2;
+struct Copy;
 struct Object3;
 
 struct Object
@@ -132,7 +132,7 @@ struct Object
     int mc; // +0xc
 };
 
-struct Object2
+struct Copy
 {
     void* m0; // +0x0
     void* m8; // +0x8
@@ -148,7 +148,7 @@ struct Object3
 
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_Copy_pushBack(Object* apArg1, void* apArg2, Object2* apArg3)
+void hkArrayBase_Copy_pushBack(Object* apArg1, void* apArg2, Copy* apArg3)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -199,7 +199,7 @@ template struct hkArray<Elem>;
 // @f4 0x1418e1b30
 namespace ns_hkArray_Copy_hkContainerHeapAllocator_pushBack {
 struct Object;
-struct Object2;
+struct Copy;
 struct Object3;
 
 struct Object
@@ -209,7 +209,7 @@ struct Object
     int mc; // +0xc
 };
 
-struct Object2
+struct Copy
 {
     void* m0; // +0x0
     void* m8; // +0x8
@@ -226,7 +226,7 @@ struct Object3
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArray_Copy_hkContainerHeapAllocator_pushBack(Object* apArg1, Object2* apArg2)
+void hkArray_Copy_hkContainerHeapAllocator_pushBack(Object* apArg1, Copy* apArg2)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {

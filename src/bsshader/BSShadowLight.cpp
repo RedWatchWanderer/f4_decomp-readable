@@ -487,12 +487,12 @@ void BSShadowLight::RenderShadowMap(ShadowMapData &aData) {
 
 // @f4 0x1428c9a90
 namespace ns_BSShadowLight_SetGodrayEmitter {
-struct Obj {
+struct BSShadowLight {
     char m_pad_0x0[0x1dc];
-    unsigned char m_value;
+    unsigned char bIsGodrayEmitter;
 };
 
-void BSShadowLight_SetGodrayEmitter(Obj* self, unsigned char v) { self->m_value = v; }
+void BSShadowLight_SetGodrayEmitter(BSShadowLight* self, unsigned char v) { self->bIsGodrayEmitter = v; }
 }   // namespace ns_BSShadowLight_SetGodrayEmitter
 
 // @f4 0x1428c9aa0
@@ -527,22 +527,22 @@ float BSShadowLight_QGodrayNearClipDistance(const void* self)
 
 // @f4 0x1428c9af0
 namespace ns_BSShadowLight_SetGodrayGridResolution {
-struct Obj {
+struct BSShadowLight {
     char m_pad_0x0[0x1e8];
-    int m_value;
+    int uiGodrayGridResolution;
 };
 
-void BSShadowLight_SetGodrayGridResolution(Obj* self, int v) { self->m_value = v; }
+void BSShadowLight_SetGodrayGridResolution(BSShadowLight* self, int v) { self->uiGodrayGridResolution = v; }
 }   // namespace ns_BSShadowLight_SetGodrayGridResolution
 
 // @f4 0x1428c9b00
 namespace ns_BSShadowLight_QGodrayGridResolution {
-struct Obj {
+struct BSShadowLight {
     char m_pad_0x0[0x1e8];
-    int m_value;
+    int uiGodrayGridResolution;
 };
 
-int BSShadowLight_QGodrayGridResolution(Obj* self) { return self->m_value; }
+int BSShadowLight_QGodrayGridResolution(BSShadowLight* self) { return self->uiGodrayGridResolution; }
 }   // namespace ns_BSShadowLight_QGodrayGridResolution
 
 // @f4 0x1428c9b10
@@ -718,7 +718,7 @@ public:
 };
 
 // Owner of two reference-counted pointers at +0x40 and +0x48; what lies before them is not read here.
-struct PairReleaseOwner
+struct ShadowMapData
 {
 	void* m_unk00;  // 00
 	void* m_unk08;  // 08
@@ -735,7 +735,7 @@ struct PairReleaseOwner
 };
 
 // Releases the pointers at +0x48 and +0x40, last to first: a teardown of the two members.
-void PairReleaseOwner::BSShadowLight_ShadowMapData_dtor()
+void ShadowMapData::BSShadowLight_ShadowMapData_dtor()
 {
 	m_object48.Release();
 	m_object40.Release();
@@ -765,29 +765,29 @@ void* BSShadowLight_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1428c9d60
 namespace ns_BSShadowLight_ShadowMapData_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct ShadowMapData;
+struct BSShaderAccumulator;
+struct NiCamera;
 
-struct Object
+struct ShadowMapData
 {
     uint8_t pad0[0x40];
-    Object3* m40; // +0x40
-    Object2* m48; // +0x48
+    NiCamera* m40; // +0x40
+    BSShaderAccumulator* m48; // +0x48
 };
 
-struct Object2
+struct BSShaderAccumulator
 {
     virtual void vf0();
     virtual void vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiCamera
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -796,12 +796,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(ShadowMapData* apArg1, int apArg2)
 {
     if (apArg1->m48 != 0)
     {
-        Object2* value = apArg1->m48;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m48->m8);
+        BSShaderAccumulator* value = apArg1->m48;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m48->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1(apArg2);
@@ -809,8 +809,8 @@ void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(Object* apArg1, int apArg
     }
     if (apArg1->m40 != 0)
     {
-        Object3* value2 = apArg1->m40;
-        if (_InterlockedDecrement((long*)&apArg1->m40->m8) == 0)
+        NiCamera* value2 = apArg1->m40;
+        if (_InterlockedDecrement((long*)&apArg1->m40->m_uiRefCount) == 0)
         {
             value2->vf1();
         }

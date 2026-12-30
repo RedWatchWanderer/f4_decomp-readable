@@ -74,11 +74,11 @@ struct RenderMaterialPtr
     RenderMaterialPtr() throw() : material(0) {}
 };
 
-struct RenderNode : RenderNodeState
+struct NodeData : RenderNodeState
 {
     void* geometry;
     RenderMaterialPtr material;
-    RenderNode() throw();
+    NodeData() throw();
 };
 
 extern const void* Scaleform_Render_TreeContainer_NodeData_vftable[];
@@ -90,14 +90,14 @@ inline RenderNodeState::RenderNodeState() throw()
     dispatch = Scaleform_Render_TreeContainer_NodeData_vftable;
 }
 
-inline RenderNode::RenderNode() throw()
+inline NodeData::NodeData() throw()
 {
     geometry = 0;
 }
 
-RenderNode* Scaleform_Construct_Scaleform_Render_TreeContainer_NodeData(RenderNode* storage)
+NodeData* Scaleform_Construct_Scaleform_Render_TreeContainer_NodeData(NodeData* storage)
 {
-    return new (storage) RenderNode();
+    return new (storage) NodeData();
 }
 }   // namespace ns_Scaleform_Construct_Scaleform_Render_TreeContainer_NodeData
 
@@ -107,13 +107,13 @@ extern "C" void Scaleform_Render_TreeNode_NodeData_ctor_AS3_All(void* self);
 extern "C" void Scaleform_Render_TreeNodeArray_ctor(void* dst, void* src);
 extern "C" void* Scaleform_Render_TreeContainer_NodeData_vftable;
 
-struct Cls {
+struct NodeData {
     void* vtable;
     uint8_t unk08[0x88];
     uint8_t unk90[0x10];
 };
 
-extern "C" Cls* Scaleform_ConstructAlt_TreeContainer(Cls* self, Cls* other)
+extern "C" NodeData* Scaleform_ConstructAlt_TreeContainer(NodeData* self, NodeData* other)
 {
     if (self != nullptr) {
         Scaleform_Render_TreeNode_NodeData_ctor_AS3_All(self);
@@ -127,16 +127,16 @@ extern "C" Cls* Scaleform_ConstructAlt_TreeContainer(Cls* self, Cls* other)
 
 // @f4 0x1420f4980
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer {
-struct Object;
-class Type1_0;
+struct Context;
+class MemoryHeap;
 struct Result0;
 
-struct Object
+struct Context
 {
-	Type1_0* p0;
+	MemoryHeap* p0;
 };
 
-class Type1_0
+class MemoryHeap
 {
 
 public:
@@ -163,9 +163,9 @@ struct Result0
 
 extern char Scaleform_Render_TreeContainer_NodeData_vftable[];
 void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(Result0*, unsigned int);
-void Scaleform_Render_ContextImpl_Context_createEntryHelper(Object*, Result0*);
+void Scaleform_Render_ContextImpl_Context_createEntryHelper(Context*, Result0*);
 
-void Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer(Object* apThis)
+void Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer(Context* apThis)
 {
 	Result0* r0 = apThis->p0->V10(0xa0, 0);
 	if (r0)
@@ -182,29 +182,29 @@ void Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer(Object* apTh
 // @f4 0x1420f49f0
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeRoot {
 struct MovieInstance;
-struct MovieHeap;
-struct MovieContext;
+struct MemoryHeap;
+struct Context;
 struct AllocationInfo;
 
 struct MovieHeapDispatch {
     void (*heapMethods[10])();
-    void* (*Allocate)(MovieHeap* heap, size_t size, const AllocationInfo* info);
+    void* (*Allocate)(MemoryHeap* heap, size_t size, const AllocationInfo* info);
 };
 
-struct MovieHeap {
+struct MemoryHeap {
     const MovieHeapDispatch* dispatch;
 };
 
 extern void Scaleform_Render_TreeRoot_NodeData_ctor_GFx_PlayerImpl_2(MovieInstance* instance);
-extern void Scaleform_Render_ContextImpl_Context_createEntryHelper(MovieContext* context, MovieInstance* instance);
+extern void Scaleform_Render_ContextImpl_Context_createEntryHelper(Context* context, MovieInstance* instance);
 
-struct MovieContext {
-    MovieHeap* heap;
+struct Context {
+    MemoryHeap* heap;
 
     void Scaleform_Render_ContextImpl_Context_CreateEntry_TreeRoot();
 };
 
-void MovieContext::Scaleform_Render_ContextImpl_Context_CreateEntry_TreeRoot() {
+void Context::Scaleform_Render_ContextImpl_Context_CreateEntry_TreeRoot() {
     const size_t instanceSize = 0xd0;
     MovieInstance* instance = static_cast<MovieInstance*>(
         heap->dispatch->Allocate(heap, instanceSize, 0));
@@ -505,7 +505,7 @@ extern "C" void Scaleform_Alg_Swap_Scaleform_Ptr_Scaleform_GFx_InteractiveObject
 
 // @f4 0x1420f6210
 namespace ns_Scaleform_HashSetBase_findIndexCore_StateBagImpl {
-struct Value
+struct State
 {
     uint8_t unknown000[0x10];
     uint32_t identifier;
@@ -515,7 +515,7 @@ struct Node
 {
     uint64_t next;
     uint64_t key;
-    Value* value;
+    State* value;
 };
 
 struct NodeArray
@@ -529,12 +529,12 @@ struct Container
     NodeArray* entries;
 };
 
-struct Item
+struct StatePtr
 {
-    Value* object;
+    State* pState;
 };
 
-uint64_t Scaleform_HashSetBase_findIndexCore_StateBagImpl(Container* container, Item* item, uint64_t index)
+uint64_t Scaleform_HashSetBase_findIndexCore_StateBagImpl(Container* container, StatePtr* item, uint64_t index)
 {
     NodeArray* entries = container->entries;
     uint64_t current = index;
@@ -547,8 +547,8 @@ uint64_t Scaleform_HashSetBase_findIndexCore_StateBagImpl(Container* container, 
     {
         if (node->key == index)
         {
-            Value* target = item->object;
-            Value* value = node->value;
+            State* target = item->pState;
+            State* value = node->value;
             if (value->identifier == target->identifier)
                 return current;
         }
@@ -604,7 +604,7 @@ namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeRoot_Tr
 struct Arg1;
 struct Object;
 
-struct Member90_Arg1
+struct TreeNodeArray
 {
 	char data[0x8];
 };
@@ -612,7 +612,7 @@ struct Member90_Arg1
 struct Arg1
 {
 	char pad00[0x90];
-	Member90_Arg1 k90;
+	TreeNodeArray k90;
 };
 
 struct Member90_Object
@@ -1029,12 +1029,12 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_State_ctor_GFx_PlayerImpl_2(Ob
 namespace ns_Scaleform_GFx_MovieImpl_FontDesc_ctor {
 extern "C" void Scaleform_GFx_Resource_AddRef(void* ptr);
 
-struct Pair {
+struct FontDesc {
     void* first;
     void* second;
 };
 
-extern "C" Pair* Scaleform_GFx_MovieImpl_FontDesc_ctor(Pair* self, Pair* src)
+extern "C" FontDesc* Scaleform_GFx_MovieImpl_FontDesc_ctor(FontDesc* self, FontDesc* src)
 {
     void* p = src->first;
     if (p != nullptr) {
@@ -1054,14 +1054,14 @@ extern "C" Pair* Scaleform_GFx_MovieImpl_FontDesc_ctor(Pair* self, Pair* src)
 namespace ns_Scaleform_GFx_MovieImpl_MDKillListEntry_ctor {
 extern "C" void Scaleform_GFx_Resource_AddRef(void* self);
 
-struct Src {
-    uint64_t unk00;
+struct MDKillListEntry {
+    uint64_t KillFrameId;
     void* unk08;
 };
 
-extern "C" Src* Scaleform_GFx_MovieImpl_MDKillListEntry_ctor(Src* self, Src* src)
+extern "C" MDKillListEntry* Scaleform_GFx_MovieImpl_MDKillListEntry_ctor(MDKillListEntry* self, MDKillListEntry* src)
 {
-    self->unk00 = src->unk00;
+    self->KillFrameId = src->KillFrameId;
     void* p = src->unk08;
     if (p != nullptr) {
         Scaleform_GFx_Resource_AddRef(p);
@@ -1073,7 +1073,7 @@ extern "C" Src* Scaleform_GFx_MovieImpl_MDKillListEntry_ctor(Src* self, Src* src
 
 // @f4 0x1420f7c90
 namespace ns_Scaleform_Render_TreeContainer_NodeData_ctor_EntryData {
-struct Object
+struct NodeData
 {
 	void** pVtable;
 	char pad08[0x88];
@@ -1081,9 +1081,9 @@ struct Object
 	unsigned __int64 u98;
 };
 extern void* Scaleform_Render_TreeContainer_NodeData_vftable[];
-void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(Object* apThis);
+void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(NodeData* apThis);
 
-Object* Scaleform_Render_TreeContainer_NodeData_ctor_EntryData(Object* apThis)
+NodeData* Scaleform_Render_TreeContainer_NodeData_ctor_EntryData(NodeData* apThis)
 {
 	Scaleform_Render_TreeNode_NodeData_ctor_EntryData(apThis);
 	apThis->pVtable = Scaleform_Render_TreeContainer_NodeData_vftable;
@@ -1096,9 +1096,9 @@ Object* Scaleform_Render_TreeContainer_NodeData_ctor_EntryData(Object* apThis)
 // @f4 0x1420f7cd0
 namespace ns_Scaleform_Render_TreeContainer_NodeData_ctor_GFx_PlayerImpl {
 struct Arg1;
-struct Object;
+struct NodeData;
 
-struct Member90_Arg1
+struct TreeNodeArray
 {
 	char data[0x8];
 };
@@ -1106,7 +1106,7 @@ struct Member90_Arg1
 struct Arg1
 {
 	char pad00[0x90];
-	Member90_Arg1 k90;
+	TreeNodeArray k90;
 };
 
 struct Member90_Object
@@ -1114,31 +1114,31 @@ struct Member90_Object
 	char data[0x8];
 };
 
-struct Object
+struct NodeData
 {
 	char* p0;
 	char pad08[0x88];
-	Member90_Object k90;
+	Member90_Object Children;
 };
 
 extern char Scaleform_Render_TreeContainer_NodeData_vftable[];
 void Scaleform_Render_TreeNode_NodeData_ctor_AS3_All();
 void Scaleform_Render_TreeNodeArray_ctor(void*, void*);
 
-Object* Scaleform_Render_TreeContainer_NodeData_ctor_GFx_PlayerImpl(Object* apThis, Arg1* apArg1)
+NodeData* Scaleform_Render_TreeContainer_NodeData_ctor_GFx_PlayerImpl(NodeData* apThis, Arg1* apArg1)
 {
 	Scaleform_Render_TreeNode_NodeData_ctor_AS3_All();
 	apThis->p0 = Scaleform_Render_TreeContainer_NodeData_vftable;
-	Scaleform_Render_TreeNodeArray_ctor(&apThis->k90, &apArg1->k90);
+	Scaleform_Render_TreeNodeArray_ctor(&apThis->Children, &apArg1->k90);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_TreeContainer_NodeData_ctor_GFx_PlayerImpl
 
 // @f4 0x1420f7d10
 namespace ns_Scaleform_Render_TreeContainer_NodeData_ctor_GFx_PlayerImpl_2 {
-struct Object;
+struct NodeData;
 
-struct Object
+struct NodeData
 {
 	char* p0;
 	char pad08[0x88];
@@ -1147,9 +1147,9 @@ struct Object
 };
 
 extern char Scaleform_Render_TreeContainer_NodeData_vftable[];
-void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(Object*, unsigned int);
+void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(NodeData*, unsigned int);
 
-Object* Scaleform_Render_TreeContainer_NodeData_ctor_GFx_PlayerImpl_2(Object* apThis)
+NodeData* Scaleform_Render_TreeContainer_NodeData_ctor_GFx_PlayerImpl_2(NodeData* apThis)
 {
 	Scaleform_Render_TreeNode_NodeData_ctor_EntryData(apThis, 2);
 	apThis->p0 = Scaleform_Render_TreeContainer_NodeData_vftable;
@@ -1206,21 +1206,21 @@ namespace ns_Scaleform_Render_TreeRoot_NodeData_ctor_GFx_PlayerImpl_2 {
 extern "C" void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(void* self, int flag);
 extern "C" void* Scaleform_Render_TreeRoot_NodeData_vftable;
 
-struct Cls {
+struct NodeData {
     void* vtable;
     uint8_t unk08[0x88];
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unka0;
     uint64_t unka8;
-    uint32_t unkb0;
-    uint32_t unkb4;
+    uint32_t VP_Width;
+    uint32_t VP_Height;
     uint64_t unkb8;
     uint64_t unkc0;
     uint64_t unkc8;
 };
 
-extern "C" Cls* Scaleform_Render_TreeRoot_NodeData_ctor_GFx_PlayerImpl_2(Cls* self)
+extern "C" NodeData* Scaleform_Render_TreeRoot_NodeData_ctor_GFx_PlayerImpl_2(NodeData* self)
 {
     Scaleform_Render_TreeNode_NodeData_ctor_EntryData(self, 1);
     void* vt = &Scaleform_Render_TreeRoot_NodeData_vftable;
@@ -1230,8 +1230,8 @@ extern "C" Cls* Scaleform_Render_TreeRoot_NodeData_ctor_GFx_PlayerImpl_2(Cls* se
     std::atomic_signal_fence(std::memory_order_seq_cst);
     self->unka0 = 0;
     self->unka8 = 0;
-    self->unkb4 = 1;
-    self->unkb0 = 1;
+    self->VP_Height = 1;
+    self->VP_Width = 1;
     self->unkc0 = 0;
     self->unkb8 = 0;
     self->unkc8 = 0;
@@ -1245,15 +1245,15 @@ extern "C" void* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* self,
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void* self);
 extern "C" char str_empty;
 
-struct Cls {
-    void* unk00;
-    uint32_t unk08;
+struct ReturnValueHolder {
+    void* CharBuffer;
+    uint32_t CharBufferSize;
     uint32_t unk0c;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    uint32_t unk30;
+    void* StringArray_Data_Data;
+    void* StringArray_Data_Size;
+    void* StringArray_Data_Policy;
+    void* StringArray_Data_DefaultValue;
+    uint32_t StringArrayPos;
 };
 
 struct RefCounted {
@@ -1261,23 +1261,23 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" Cls* Scaleform_GFx_MovieImpl_ReturnValueHolder_ctor(Cls* self, void* arg)
+extern "C" ReturnValueHolder* Scaleform_GFx_MovieImpl_ReturnValueHolder_ctor(ReturnValueHolder* self, void* arg)
 {
-    self->unk00 = nullptr;
-    self->unk08 = 0;
+    self->CharBuffer = nullptr;
+    self->CharBufferSize = 0;
     void* rax = Scaleform_GFx_ASStringManager_CreateConstStringNode(arg, &str_empty, 0, 0);
     RefCounted* rc = static_cast<RefCounted*>(rax);
     ++rc->refCount;
-    self->unk10 = nullptr;
-    self->unk18 = nullptr;
-    self->unk20 = nullptr;
-    self->unk28 = rax;
+    self->StringArray_Data_Data = nullptr;
+    self->StringArray_Data_Size = nullptr;
+    self->StringArray_Data_Policy = nullptr;
+    self->StringArray_Data_DefaultValue = rax;
     long ecx = rc->refCount;
     rc->refCount = ecx;
     if (ecx == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(rax);
     }
-    self->unk30 = 0;
+    self->StringArrayPos = 0;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ReturnValueHolder_ctor
@@ -1320,18 +1320,18 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct StatePtr {
+    Object* pState;
 
-    ObjectPtr* Scaleform_GFx_StateBagImpl_StatePtr_ctor_GFx_PlayerImpl(const ObjectPtr& other);
+    StatePtr* Scaleform_GFx_StateBagImpl_StatePtr_ctor_GFx_PlayerImpl(const StatePtr& other);
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_GFx_StateBagImpl_StatePtr_ctor_GFx_PlayerImpl(const ObjectPtr& other)
+StatePtr* StatePtr::Scaleform_GFx_StateBagImpl_StatePtr_ctor_GFx_PlayerImpl(const StatePtr& other)
 {
-    if (other.object)
-        Scaleform_RefCountImpl_AddRef(other.object);
-    object = other.object;
+    if (other.pState)
+        Scaleform_RefCountImpl_AddRef(other.pState);
+    pState = other.pState;
     return this;
 }
 }   // namespace ns_Scaleform_GFx_StateBagImpl_StatePtr_ctor_GFx_PlayerImpl
@@ -1342,14 +1342,14 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
+struct StatePtr {
     Object* object;
 
-    ObjectPtr* Scaleform_GFx_StateBagImpl_StatePtr_ctor_State(Object* other);
+    StatePtr* Scaleform_GFx_StateBagImpl_StatePtr_ctor_State(Object* other);
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_GFx_StateBagImpl_StatePtr_ctor_State(Object* other)
+StatePtr* StatePtr::Scaleform_GFx_StateBagImpl_StatePtr_ctor_State(Object* other)
 {
     if (other)
         Scaleform_RefCountImpl_AddRef(other);
@@ -1746,7 +1746,7 @@ struct Allocator
 };
 
 // A 16-byte element: a tag and an optional referenced object.
-struct Element
+struct LevelInfo
 {
     uint64_t tag;
     RefObject* object;  // 0x08
@@ -1755,7 +1755,7 @@ struct Element
 // Heap array of elements with its count.
 struct ElementArray
 {
-    Element* data;
+    LevelInfo* data;
     uint64_t count;  // 0x08
 };
 
@@ -1767,7 +1767,7 @@ void Scaleform_RefCountNTSImpl_Release(RefObject* object);
 void Scaleform_ArrayDataBase_dtor_LevelInfo(ElementArray* array)
 {
     uint64_t count = array->count;
-    Element* element = &array->data[count - 1];
+    LevelInfo* element = &array->data[count - 1];
     while (count)
     {
         if (element->object)
@@ -2060,18 +2060,18 @@ void Scaleform_ArrayDataBase_dtor_ASString_323(ScrapListOwner* owner)
 
 // @f4 0x1420f8be0
 namespace ns_Scaleform_ArrayDataCC_dtor {
-struct Shared
+struct ASStringNode
 {
 	char pad00[0x18];
-	int refs;                   // 0x18
+	int RefCount;                   // 0x18
 	void Release();
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Shared* shared);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* shared);
 
-inline void Shared::Release()
+inline void ASStringNode::Release()
 {
-	if (--refs == 0)
+	if (--RefCount == 0)
 		Scaleform_GFx_ASStringNode_ReleaseNode(this);
 }
 
@@ -2094,10 +2094,10 @@ struct Heap
 
 struct ScrapItemManager
 {
-	Shared** items;   // 0x00
+	ASStringNode** items;   // 0x00
 	uint64_t count;             // 0x08
 	char pad10[8];
-	Shared* owner;    // 0x18
+	ASStringNode* owner;    // 0x18
 };
 
 extern Heap* Scaleform_Memory_pGlobalHeap;
@@ -2106,7 +2106,7 @@ void Scaleform_ArrayDataCC_dtor(ScrapItemManager* self)
 {
 	self->owner->Release();
 	uint64_t n = self->count;
-	Shared** p = self->items + (n - 1);
+	ASStringNode** p = self->items + (n - 1);
 	if (n)
 	{
 		do
@@ -2495,13 +2495,13 @@ struct Counted {
     int refCount;
 };
 
-struct LargeCounted {
-    uint64_t unk00;
-    uint64_t refCount;
+struct TreeShape {
+    uint64_t pPrev;
+    uint64_t pNext;
 };
 
-struct Owner {
-    LargeCounted* shared;
+struct FocusGroupDescr {
+    TreeShape* shared;
     void** items;
     uint64_t itemCount;
     uint64_t unk18;
@@ -2530,9 +2530,9 @@ public:
 extern ScrapItemManager* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_CharacterHandle_dtor(Counted* object);
 void Scaleform_RefCountNTSImpl_Release(void* item);
-void Scaleform_Render_ContextImpl_Entry_destroyHelper(LargeCounted* object);
+void Scaleform_Render_ContextImpl_Entry_destroyHelper(TreeShape* object);
 
-void Scaleform_GFx_FocusGroupDescr_dtor(Owner* owner)
+void Scaleform_GFx_FocusGroupDescr_dtor(FocusGroupDescr* owner)
 {
     Counted* root = owner->root;
     if (root != 0) {
@@ -2559,8 +2559,8 @@ void Scaleform_GFx_FocusGroupDescr_dtor(Owner* owner)
 
     (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk60(owner->items);
 
-    LargeCounted* shared = owner->shared;
-    if (shared != 0 && --shared->refCount == 0) {
+    TreeShape* shared = owner->shared;
+    if (shared != 0 && --shared->pNext == 0) {
         Scaleform_Render_ContextImpl_Entry_destroyHelper(shared);
     }
 }
@@ -2588,28 +2588,28 @@ extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
 extern "C" void Scaleform_RefCountNTSImplCore_dtor(void* self);
 extern "C" void* Scaleform_GFx_StateBag_vftable;
 
-struct Cls {
+struct FontManagerStates {
     uint8_t unk00[0x10];
     void* vtable10;
-    void* ptr18;
-    void* ptr20;
-    void* ptr28;
-    void* ptr30;
+    void* pFontLib;
+    void* pFontMap;
+    void* pFontProvider;
+    void* pTranslator;
 };
 
-extern "C" void Scaleform_GFx_FontManagerStates_dtor(Cls* self)
+extern "C" void Scaleform_GFx_FontManagerStates_dtor(FontManagerStates* self)
 {
-    if (self->ptr30 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->ptr30);
+    if (self->pTranslator != nullptr) {
+        Scaleform_RefCountImpl_Release(self->pTranslator);
     }
-    if (self->ptr28 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->ptr28);
+    if (self->pFontProvider != nullptr) {
+        Scaleform_RefCountImpl_Release(self->pFontProvider);
     }
-    if (self->ptr20 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->ptr20);
+    if (self->pFontMap != nullptr) {
+        Scaleform_RefCountImpl_Release(self->pFontMap);
     }
-    if (self->ptr18 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->ptr18);
+    if (self->pFontLib != nullptr) {
+        Scaleform_RefCountImpl_Release(self->pFontLib);
     }
     self->vtable10 = &Scaleform_GFx_StateBag_vftable;
     Scaleform_RefCountNTSImplCore_dtor(self);
@@ -2620,7 +2620,7 @@ extern "C" void Scaleform_GFx_FontManagerStates_dtor(Cls* self)
 namespace ns_Scaleform_GFx_MovieImpl_IndirectTransPair_dtor {
 void Scaleform_RefCountNTSImpl_Release(void* object) throw();
 
-struct Counted
+struct TreeNode
 {
     uint64_t pad;
     int64_t refCount;       // 0x08
@@ -2628,22 +2628,22 @@ struct Counted
 
 void Scaleform_Render_ContextImpl_Entry_destroyHelper(void* object) throw();
 
-struct Handle
+struct IndirectTransPair
 {
-    Counted* a;
+    TreeNode* a;
     void* b;
     void* c;
 
     void Scaleform_GFx_MovieImpl_IndirectTransPair_dtor();
 };
 
-void Handle::Scaleform_GFx_MovieImpl_IndirectTransPair_dtor()
+void IndirectTransPair::Scaleform_GFx_MovieImpl_IndirectTransPair_dtor()
 {
     if (c)
         Scaleform_RefCountNTSImpl_Release(c);
     if (b)
         Scaleform_RefCountNTSImpl_Release(b);
-    Counted* p = a;
+    TreeNode* p = a;
     if (p && --p->refCount == 0)
         Scaleform_Render_ContextImpl_Entry_destroyHelper(p);
 }
@@ -2716,15 +2716,15 @@ extern "C" void Scaleform_Render_StateData_destroyBag_NotEmpty(void* self);
 extern "C" void Scaleform_Render_ContextImpl_EntryData_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_TreeRoot_Struct
+struct NodeData
 {
     uint64_t unk00[8];
-    uint64_t unk40;
+    uint64_t States_pInterface;
     uint64_t unk48[9];
     uint64_t unk90;
 };
 
-extern "C" void Scaleform_Render_TreeContainer_NodeData_dtor(Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_TreeRoot_Struct* self)
+extern "C" void Scaleform_Render_TreeContainer_NodeData_dtor(NodeData* self)
 {
     if ((static_cast<uint8_t>(self->unk90) & 1) != 0) {
         long* refCount = reinterpret_cast<long*>(self->unk90 & 0xFFFFFFFFFFFFFFFEULL);
@@ -2735,8 +2735,8 @@ extern "C" void Scaleform_Render_TreeContainer_NodeData_dtor(Scaleform_Render_Co
             func(Scaleform_Memory_pGlobalHeap);
         }
     }
-    if (self->unk40 != 0) {
-        Scaleform_Render_StateData_destroyBag_NotEmpty(&self->unk40);
+    if (self->States_pInterface != 0) {
+        Scaleform_Render_StateData_destroyBag_NotEmpty(&self->States_pInterface);
     }
     Scaleform_Render_ContextImpl_EntryData_dtor(self);
 }
@@ -2748,15 +2748,15 @@ extern "C" void Scaleform_Render_StateData_destroyBag_NotEmpty(void* self);
 extern "C" void Scaleform_Render_ContextImpl_EntryData_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_TreeRoot_Struct
+struct NodeData
 {
     uint64_t unk00[8];
-    uint64_t unk40;
+    uint64_t States_pInterface;
     uint64_t unk48[9];
     uint64_t unk90;
 };
 
-extern "C" void Scaleform_Render_TreeRoot_NodeData_dtor(Scaleform_Render_ContextImpl_ContextData_ImplMixin_dtor_TreeRoot_Struct* self)
+extern "C" void Scaleform_Render_TreeRoot_NodeData_dtor(NodeData* self)
 {
     if ((static_cast<uint8_t>(self->unk90) & 1) != 0) {
         long* refCount = reinterpret_cast<long*>(self->unk90 & 0xFFFFFFFFFFFFFFFEULL);
@@ -2767,8 +2767,8 @@ extern "C" void Scaleform_Render_TreeRoot_NodeData_dtor(Scaleform_Render_Context
             func(Scaleform_Memory_pGlobalHeap);
         }
     }
-    if (self->unk40 != 0) {
-        Scaleform_Render_StateData_destroyBag_NotEmpty(&self->unk40);
+    if (self->States_pInterface != 0) {
+        Scaleform_Render_StateData_destroyBag_NotEmpty(&self->States_pInterface);
     }
     Scaleform_Render_ContextImpl_EntryData_dtor(self);
 }
@@ -2794,17 +2794,17 @@ extern "C" Manager* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_ArrayDataCC_dtor(void* pData);
 
 // The object holding the payload and the extra data.  src: reasoned name
-struct Self {
-    void* m_pField00;      // +0x00
+struct ReturnValueHolder {
+    void* CharBuffer;      // +0x00
     uint8_t m_pad08[0x08];
     uint8_t m_kField10[1]; // +0x10
 };
 
 // Detaches the payload from the manager and releases the extra data.
 // src: reasoned name
-void Scaleform_GFx_MovieImpl_ReturnValueHolder_dtor(Self* self)
+void Scaleform_GFx_MovieImpl_ReturnValueHolder_dtor(ReturnValueHolder* self)
 {
-    void* pObject = self->m_pField00;
+    void* pObject = self->CharBuffer;
     if (pObject != NULL)
     {
         Manager* pManager = Scaleform_Memory_pGlobalHeap;
@@ -2817,14 +2817,14 @@ void Scaleform_GFx_MovieImpl_ReturnValueHolder_dtor(Self* self)
 
 // @f4 0x1420f9d50
 namespace ns_Scaleform_GFx_StateBagImpl_dtor {
-struct Object;
+struct StateBagImpl;
 
-struct Member30_Object
+struct Lock
 {
 	char data[0x8];
 };
 
-struct Object
+struct StateBagImpl
 {
 	char* p0;
 	char pad08[0x8];
@@ -2832,7 +2832,7 @@ struct Object
 	char* p18;
 	unsigned __int64 u20;
 	Member28_Object k28;
-	Member30_Object k30;
+	Lock k30;
 };
 
 extern char Scaleform_GFx_StateBagImpl_vftable_RefCountBase[];
@@ -2843,9 +2843,9 @@ extern char Scaleform_GFx_StateBag_vftable[];
 void Scaleform_Lock_dtor(void*);
 void Scaleform_HashSetBase_dtor_StateBagImpl(void*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(StateBagImpl*);
 
-void Scaleform_GFx_StateBagImpl_dtor(Object* apThis)
+void Scaleform_GFx_StateBagImpl_dtor(StateBagImpl* apThis)
 {
 	apThis->p0 = Scaleform_GFx_StateBagImpl_vftable_RefCountBase;
 	apThis->p10 = Scaleform_GFx_StateBagImpl_vftable_StateBag;
@@ -3968,7 +3968,7 @@ extern "C" Cls* Scaleform_Render_ContextImpl_ContextData_ImplMixin_scalar_deleti
 // @f4 0x1420fb250
 namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_scalar_deleting_dtor_TreeRoot {
 // Tagged pointer: the low byte carries the tag, the full qword the pointer.
-struct TaggedRef { uint64_t value; };
+struct TreeNodeArray { uint64_t value; };
 
 // Object being torn down.  src: listing offsets.
 struct Target {
@@ -3976,7 +3976,7 @@ struct Target {
     void* arrayData;            // 0x040
     uint32_t arrayCapacity;     // 0x048
     uint8_t unknown4C[0x44];    // 0x04C
-    TaggedRef tagged;           // 0x090
+    TreeNodeArray tagged;           // 0x090
 };
 
 struct RefCountBlock {
@@ -4213,13 +4213,13 @@ extern "C" void Scaleform_GFx_CharacterHandle_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct CharacterHandle
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_GFx_CharacterHandle_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::Scaleform_GFx_CharacterHandle_scalar_deleting_dtor(unsigned int flag)
+void *CharacterHandle::Scaleform_GFx_CharacterHandle_scalar_deleting_dtor(unsigned int flag)
 {
     Scaleform_GFx_CharacterHandle_dtor(this);
 
@@ -4236,20 +4236,20 @@ struct Shape;
 void Scaleform_GFx_Resource_Release(Shape* shape);
 void operator_delete_BGSAIWorldLocation(void* memory);
 
-struct ShapePair
+struct FontDesc
 {
-    Shape* first;
-    Shape* second;
+    Shape* pMovieDef;
+    Shape* pFont;
 
-    ShapePair* Scaleform_GFx_MovieImpl_FontDesc_scalar_deleting_dtor(uint32_t flags);
+    FontDesc* Scaleform_GFx_MovieImpl_FontDesc_scalar_deleting_dtor(uint32_t flags);
 };
 
-ShapePair* ShapePair::Scaleform_GFx_MovieImpl_FontDesc_scalar_deleting_dtor(uint32_t flags)
+FontDesc* FontDesc::Scaleform_GFx_MovieImpl_FontDesc_scalar_deleting_dtor(uint32_t flags)
 {
-    if (second)
-        Scaleform_GFx_Resource_Release(second);
-    if (first)
-        Scaleform_GFx_Resource_Release(first);
+    if (pFont)
+        Scaleform_GFx_Resource_Release(pFont);
+    if (pMovieDef)
+        Scaleform_GFx_Resource_Release(pMovieDef);
     if (flags & 1)
         operator_delete_BGSAIWorldLocation(this);
     return this;
@@ -4273,7 +4273,7 @@ struct ResourceReference
     }
 };
 
-struct ResourceBundle
+struct FontManagerStates
 {
     void* dispatch;
     uintptr_t referenceState;
@@ -4294,9 +4294,9 @@ struct ScaleformHeap
 
 extern const void* Scaleform_GFx_StateBag_vftable[];
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountNTSImplCore_dtor(ResourceBundle* bundle);
+void Scaleform_RefCountNTSImplCore_dtor(FontManagerStates* bundle);
 
-ResourceBundle* Scaleform_GFx_FontManagerStates_scalar_deleting_dtor(ResourceBundle* bundle, uint32_t flags)
+FontManagerStates* Scaleform_GFx_FontManagerStates_scalar_deleting_dtor(FontManagerStates* bundle, uint32_t flags)
 {
     bundle->resources[3].Release();
     bundle->resources[2].Release();
@@ -4389,12 +4389,12 @@ namespace ns_Scaleform_GFx_MovieImpl_MDKillListEntry_scalar_deleting_dtor {
 extern "C" void Scaleform_GFx_Resource_Release(void* ptr);
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct Cls {
+struct MDKillListEntry {
     uint64_t unk00;
     void* unk08;
 };
 
-extern "C" Cls* Scaleform_GFx_MovieImpl_MDKillListEntry_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" MDKillListEntry* Scaleform_GFx_MovieImpl_MDKillListEntry_scalar_deleting_dtor(MDKillListEntry* self, uint32_t flags)
 {
     void* ptr = self->unk08;
     if (ptr != nullptr) {
@@ -4409,10 +4409,10 @@ extern "C" Cls* Scaleform_GFx_MovieImpl_MDKillListEntry_scalar_deleting_dtor(Cls
 
 // @f4 0x1420fb670
 namespace ns_Scaleform_GFx_Movie_scalar_deleting_dtor {
-struct Object;
+struct Movie;
 class Type;
 
-struct Object
+struct Movie
 {
 	char* p0;
 	char pad08[0x8];
@@ -4436,7 +4436,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(Object*);
+	virtual void V12(Movie*);
 };
 
 extern char Scaleform_GFx_Movie_vftable_RefCountBase[];
@@ -4444,9 +4444,9 @@ extern char Scaleform_GFx_Movie_vftable_StateBag[];
 extern char Scaleform_GFx_StateBag_vftable[];
 extern Type* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(Movie*);
 
-Object* Scaleform_GFx_Movie_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+Movie* Scaleform_GFx_Movie_scalar_deleting_dtor(Movie* apThis, unsigned int auiArg1)
 {
 	apThis->p0 = Scaleform_GFx_Movie_vftable_RefCountBase;
 	apThis->p10 = Scaleform_GFx_Movie_vftable_StateBag;
@@ -4471,13 +4471,13 @@ extern "C" void Scaleform_GFx_MovieImpl_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct MovieImpl
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_GFx_MovieImpl_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::Scaleform_GFx_MovieImpl_scalar_deleting_dtor(unsigned int flag)
+void *MovieImpl::Scaleform_GFx_MovieImpl_scalar_deleting_dtor(unsigned int flag)
 {
     Scaleform_GFx_MovieImpl_dtor(this);
 
@@ -4496,10 +4496,10 @@ extern "C" void operator_delete_BGSAIWorldLocation(void* self);
 extern void* Scaleform_Memory_pGlobalHeap;
 
 struct RefObj { volatile long count; };
-struct Node
+struct NodeData
 {
     char pad0[0x40];
-    void* bag;
+    void* States_pInterface;
     char pad48[0x48];
     union {
         uint64_t ref;
@@ -4507,7 +4507,7 @@ struct Node
     } rf;
 };
 
-void* Scaleform_Render_TreeContainer_NodeData_scalar_deleting_dtor(Node* self, uint32_t flags)
+void* Scaleform_Render_TreeContainer_NodeData_scalar_deleting_dtor(NodeData* self, uint32_t flags)
 {
     if (self->rf.b.flag & 1)
     {
@@ -4520,8 +4520,8 @@ void* Scaleform_Render_TreeContainer_NodeData_scalar_deleting_dtor(Node* self, u
             ((void(*)(void*, void*))vt[12])(heap, obj);
         }
     }
-    if (self->bag)
-        Scaleform_Render_StateData_destroyBag_NotEmpty(&self->bag);
+    if (self->States_pInterface)
+        Scaleform_Render_StateData_destroyBag_NotEmpty(&self->States_pInterface);
     Scaleform_Render_ContextImpl_EntryData_dtor(self);
     if (flags & 1)
         operator_delete_BGSAIWorldLocation(self);
@@ -4628,13 +4628,13 @@ extern "C" void Scaleform_GFx_StateBagImpl_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct StateBagImpl
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_GFx_StateBagImpl_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::Scaleform_GFx_StateBagImpl_scalar_deleting_dtor(unsigned int flag)
+void *StateBagImpl::Scaleform_GFx_StateBagImpl_scalar_deleting_dtor(unsigned int flag)
 {
     Scaleform_GFx_StateBagImpl_dtor(this);
 
@@ -4650,11 +4650,11 @@ namespace ns_Scaleform_GFx_StateBagImpl_StatePtr_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct Cls {
+struct StatePtr {
     void* unk00;
 };
 
-extern "C" Cls* Scaleform_GFx_StateBagImpl_StatePtr_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" StatePtr* Scaleform_GFx_StateBagImpl_StatePtr_scalar_deleting_dtor(StatePtr* self, uint32_t flags)
 {
     if (self->unk00 != nullptr) {
         Scaleform_RefCountImpl_Release(self->unk00);
@@ -4674,7 +4674,7 @@ uint32_t MaskDwordAt2F84By1(const uint32_t* fields) {
 
 // @f4 0x1420fb990
 namespace ns_Scaleform_GFx_InteractiveObject_ActsAsButton {
-struct Object
+struct InteractiveObject
 {
     uint32_t entries[0x1b];
     uint8_t unknown06c;
@@ -4704,7 +4704,7 @@ struct Result
     virtual bool unknown060();
 };
 
-bool Scaleform_GFx_InteractiveObject_ActsAsButton(Object* object)
+bool Scaleform_GFx_InteractiveObject_ActsAsButton(InteractiveObject* object)
 {
     uint8_t index = object->index;
     if (index != 0)
@@ -4856,42 +4856,42 @@ void Scaleform_GFx_InputEventsQueue_AddKeyUp(unsigned __int64 auiArg0, unsigned 
 
 // @f4 0x1420fbbd0
 namespace ns_Scaleform_GFx_MovieImpl_AddLoadQueueEntry {
-struct Node {
+struct LoadQueueEntry {
     char pad00[8];
-    Node* next;   // 0x08
+    LoadQueueEntry* pNext;   // 0x08
     char pad10[0x10];
-    uint32_t id;            // 0x20
+    uint32_t EntryTime;            // 0x20
 };
 
-struct List {
+struct MovieImpl {
     char pad00[0x20];
-    Node* head;   // 0x20
+    LoadQueueEntry* head;   // 0x20
     uint32_t counter;       // 0x28
-    void Scaleform_GFx_MovieImpl_AddLoadQueueEntry(Node* node);
+    void Scaleform_GFx_MovieImpl_AddLoadQueueEntry(LoadQueueEntry* node);
 };
 
-void List::Scaleform_GFx_MovieImpl_AddLoadQueueEntry(Node* node)
+void MovieImpl::Scaleform_GFx_MovieImpl_AddLoadQueueEntry(LoadQueueEntry* node)
 {
     ++counter;
-    node->id = counter;
-    Node* cur = head;
+    node->EntryTime = counter;
+    LoadQueueEntry* cur = head;
     if (!cur) {
         head = node;
         return;
     }
-    while (cur->next)
-        cur = cur->next;
-    cur->next = node;
+    while (cur->pNext)
+        cur = cur->pNext;
+    cur->pNext = node;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_AddLoadQueueEntry
 
 // @f4 0x1420fbc10
 namespace ns_Scaleform_GFx_MovieImpl_AddLoadQueueEntryMT {
 // List node: next@+8, prev@+0x10, payload ptr@+0x20.
-struct Node90 {
+struct LoadQueueEntryMT {
     uint64_t unk00;
-    void* f08;              // next
-    void* f10;              // prev
+    void* pNext;              // next
+    void* pPrev;              // prev
     char pad1[8];           // Q4 debt
     void* f20;              // payload
 };
@@ -4903,28 +4903,28 @@ struct Dst90 {
 };
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class MovieImpl {
 public:
     char pad1[0x28];        // Q4 debt
     volatile int f28;       // +0x28 counter (volatile: inc + separate reload)
 
-    void Scaleform_GFx_MovieImpl_AddLoadQueueEntryMT(Node90* p2);
+    void Scaleform_GFx_MovieImpl_AddLoadQueueEntryMT(LoadQueueEntryMT* p2);
 };
 
-void Cls::Scaleform_GFx_MovieImpl_AddLoadQueueEntryMT(Node90* self)
+void MovieImpl::Scaleform_GFx_MovieImpl_AddLoadQueueEntryMT(LoadQueueEntryMT* self)
 {
     f28++;
     ((Dst90*)self->f20)->f20 = f28;
-    Node90* cur = *(Node90**)((char*)this + 0x2f90);
+    LoadQueueEntryMT* cur = *(LoadQueueEntryMT**)((char*)this + 0x2f90);
     if (!cur) {
-        *(Node90**)((char*)this + 0x2f90) = self;
+        *(LoadQueueEntryMT**)((char*)this + 0x2f90) = self;
         return;
     }
-    while (cur->f08) {
-        cur = (Node90*)cur->f08;
+    while (cur->pNext) {
+        cur = (LoadQueueEntryMT*)cur->pNext;
     }
-    cur->f08 = self;
-    self->f10 = cur;
+    cur->pNext = self;
+    self->pPrev = cur;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_AddLoadQueueEntryMT
 
@@ -5574,7 +5574,7 @@ namespace ns_Scaleform_Ptr_Scaleform_GFx_CharacterHandle_Clear {
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // A shared block whose reference count is its first field.
-struct SharedBlock {
+struct CharacterHandle {
     void Scaleform_GFx_CharacterHandle_dtor();
 
     void Release()
@@ -5592,7 +5592,7 @@ struct SharedBlock {
 struct SharedBlockHolder {
     void Scaleform_Ptr_Scaleform_GFx_CharacterHandle_Clear();
 
-    SharedBlock* block;
+    CharacterHandle* block;
 };
 
 // Lets go of the block: the last reference destroys it and returns its memory to the global heap.
@@ -5758,7 +5758,7 @@ struct Object
 };
 
 // The owner of the array.
-struct Self
+struct MovieImpl
 {
     unsigned char pad2928[0x2928];
     Object** array;           // 0x2928
@@ -5766,7 +5766,7 @@ struct Self
 };
 
 // Finds the entry with the given id and activates it.
-extern "C" void Scaleform_GFx_MovieImpl_ClearIntervalTimer(Self* self, int32_t id)
+extern "C" void Scaleform_GFx_MovieImpl_ClearIntervalTimer(MovieImpl* self, int32_t id)
 {
     size_t count = self->count;
     for (size_t i = 0; i < count; ++i)
@@ -5785,9 +5785,9 @@ extern "C" void Scaleform_GFx_MovieImpl_ClearIntervalTimer(Self* self, int32_t i
 namespace ns_Scaleform_GFx_MovieImpl_ClearPlayList {
 // Node of the object's singly linked list. The first 0x90 bytes are unknown;
 // this function clears the next pointer and the three qwords after it.
-struct ListNode {
+struct InteractiveObject {
     uint8_t unk00[0x90];
-    ListNode* next;
+    InteractiveObject* next;
     void* unk98;
     void* unkA0;
     void* unkA8;
@@ -5795,16 +5795,16 @@ struct ListNode {
 
 // The object owning the list. The 0x2f68 bytes before the head pointer are
 // unknown and untouched by this function.
-struct ListNodeHolder {
+struct MovieImpl {
     uint8_t unk00[0x2f68];
-    ListNode* head;   // +0x2f68
-    ListNode* tail;   // +0x2f70
+    InteractiveObject* head;   // +0x2f68
+    InteractiveObject* tail;   // +0x2f70
 };
 
-void Scaleform_GFx_MovieImpl_ClearPlayList(ListNodeHolder* self) {
-    ListNode* node = self->head;
+void Scaleform_GFx_MovieImpl_ClearPlayList(MovieImpl* self) {
+    InteractiveObject* node = self->head;
     while (node) {
-        ListNode* next = node->next;
+        InteractiveObject* next = node->next;
         node->unkA8 = 0;
         node->unkA0 = 0;
         node->unk98 = 0;
@@ -5938,7 +5938,7 @@ inline MapIterator Map::Begin()
     return MapIterator(this, i);
 }
 
-struct Owner
+struct MovieImpl
 {
     uint64_t unk0000;
     uint64_t unk0008;
@@ -7254,7 +7254,7 @@ struct Owner
     Map map;
 };
 
-void Scaleform_GFx_MovieImpl_ClearStickyVariables(Owner* owner)
+void Scaleform_GFx_MovieImpl_ClearStickyVariables(MovieImpl* owner)
 {
     for (MapIterator it = owner->map.Begin(); it.Valid(); it.Next())
     {
@@ -7424,7 +7424,7 @@ void Scaleform_Render_ContextImpl_ContextData_ImplMixin_CopyTo_TreeRoot(void* ob
 namespace ns_Scaleform_GFx_MovieDataDef_Create {
 // src: reasoned name unknown; kept as the placeholder.
 
-struct Allocator
+struct MemoryHeap
 {
     virtual void v00();
     virtual void v01();
@@ -7439,14 +7439,14 @@ struct Allocator
     virtual void* Allocate(uint64_t size, uint32_t align);
 };
 
-extern Allocator* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void* Scaleform_GFx_MovieDataDef_ctor(void* mem, void* a, int32_t b, void* c, Allocator* alloc, uint8_t flag, void* d);
+void* Scaleform_GFx_MovieDataDef_ctor(void* mem, void* a, int32_t b, void* c, MemoryHeap* alloc, uint8_t flag, void* d);
 
 // Allocates a 0x48-byte object from the given allocator (or the default one) and constructs it.
-void* Scaleform_GFx_MovieDataDef_Create(void* a, int32_t b, void* c, Allocator* alloc, uint8_t flag, void* d)
+void* Scaleform_GFx_MovieDataDef_Create(void* a, int32_t b, void* c, MemoryHeap* alloc, uint8_t flag, void* d)
 {
-    Allocator* use = alloc ? alloc : Scaleform_Memory_pGlobalHeap;
+    MemoryHeap* use = alloc ? alloc : Scaleform_Memory_pGlobalHeap;
     void* mem = use->Allocate(0x48, 0);
     if (mem)
         return Scaleform_GFx_MovieDataDef_ctor(mem, a, b, c, alloc, flag, d);
@@ -7456,7 +7456,7 @@ void* Scaleform_GFx_MovieDataDef_Create(void* a, int32_t b, void* c, Allocator* 
 
 // @f4 0x1420ff050
 namespace ns_Scaleform_GFx_Movie_CreateArray {
-struct Base {
+struct ASMovieRootBase {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -7506,17 +7506,17 @@ struct Base {
     virtual void a46();
     virtual void target();
 };
-struct Obj {
+struct Movie {
     char m_pad[0x18];
-    Base* m_obj;
+    ASMovieRootBase* m_obj;
 };
 
-void Scaleform_GFx_Movie_CreateArray(Obj* self) { self->m_obj->target(); }
+void Scaleform_GFx_Movie_CreateArray(Movie* self) { self->m_obj->target(); }
 }   // namespace ns_Scaleform_GFx_Movie_CreateArray
 
 // @f4 0x1420ff120
 namespace ns_Scaleform_GFx_Movie_CreateFunction {
-class Target
+class ASMovieRootBase
 {
 public:
     virtual void Unk00();
@@ -7570,17 +7570,17 @@ public:
     virtual void Invoke();      // 0x180
 };
 
-class Forwarder
+class Movie
 {
 public:
     void Scaleform_GFx_Movie_CreateFunction();
 
     char pad00[0x18];
-    Target* target;   // 0x18
+    ASMovieRootBase* target;   // 0x18
 };
 
 // Forwards to the target's slot-48 function.
-void Forwarder::Scaleform_GFx_Movie_CreateFunction()
+void Movie::Scaleform_GFx_Movie_CreateFunction()
 {
     target->Invoke();
 }
@@ -7654,7 +7654,7 @@ void* Scaleform_GFx_Movie_CreateObject_Forwarder::Scaleform_GFx_Movie_CreateObje
 
 // @f4 0x1420ff490
 namespace ns_Scaleform_GFx_Movie_CreateString {
-struct Base {
+struct ASMovieRootBase {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -7701,12 +7701,12 @@ struct Base {
     virtual void a43();
     virtual void target();
 };
-struct Obj {
+struct Movie {
     char m_pad[0x18];
-    Base* m_obj;
+    ASMovieRootBase* m_obj;
 };
 
-void Scaleform_GFx_Movie_CreateString(Obj* self) { self->m_obj->target(); }
+void Scaleform_GFx_Movie_CreateString(Movie* self) { self->m_obj->target(); }
 }   // namespace ns_Scaleform_GFx_Movie_CreateString
 
 // @f4 0x1420ff4a0
@@ -7853,13 +7853,13 @@ namespace ns_Scaleform_ConstructorMov_Destruct_MovieImpl {
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* ptr);
 extern "C" void Scaleform_Render_ContextImpl_Entry_destroyHelper(void* ptr);
 
-struct Scaleform_ConstructorMov_Destruct_MovieImpl_Struct {
+struct IndirectTransPair {
     void* unk00;
     void* unk08;
     void* unk10;
 };
 
-extern "C" void Scaleform_ConstructorMov_Destruct_MovieImpl(Scaleform_ConstructorMov_Destruct_MovieImpl_Struct* self)
+extern "C" void Scaleform_ConstructorMov_Destruct_MovieImpl(IndirectTransPair* self)
 {
     if (self->unk10 != nullptr) {
         Scaleform_RefCountNTSImpl_Release(self->unk10);
@@ -8337,22 +8337,22 @@ struct Object;
 bool Scaleform_GFx_MovieDefImpl_GetExportedResource(Object* object, void* a, void* b, int flag) throw();
 bool Scaleform_GFx_MovieDefImpl_DoesDirectlyImport(Object* object, Object* other) throw();
 
-struct Link;
+struct MovieDefRootNode;
 
 struct LinkBase
 {
     void* unknown;                  // +0x00
-    Link* next;           // +0x08
+    MovieDefRootNode* next;           // +0x08
 };
 
-struct Link : LinkBase
+struct MovieDefRootNode : LinkBase
 {
     virtual void Slot0();
     void* pad18;
-    Object* object;       // 0x20
+    Object* pDefImpl;       // 0x20
 };
 
-class Owner
+class MovieImpl
 {
 public:
     bool Scaleform_GFx_MovieImpl_FindExportedResource(Object* start, void* a, void* b);
@@ -8362,23 +8362,23 @@ public:
 };
 
 
-static Link* SentinelOf(LinkBase* base) throw()
+static MovieDefRootNode* SentinelOf(LinkBase* base) throw()
 {
-    return static_cast<Link*>(base);
+    return static_cast<MovieDefRootNode*>(base);
 }
 
-bool Owner::Scaleform_GFx_MovieImpl_FindExportedResource(Object* start, void* a, void* b)
+bool MovieImpl::Scaleform_GFx_MovieImpl_FindExportedResource(Object* start, void* a, void* b)
 {
     if (Scaleform_GFx_MovieDefImpl_GetExportedResource(start, a, b, 0))
         return true;
     Object* best = start;
-    for (Link* link = list.next; link != SentinelOf(&list); link = link->next)
+    for (MovieDefRootNode* link = list.next; link != SentinelOf(&list); link = link->next)
     {
-        if (link->object != start && Scaleform_GFx_MovieDefImpl_DoesDirectlyImport(link->object, best))
+        if (link->pDefImpl != start && Scaleform_GFx_MovieDefImpl_DoesDirectlyImport(link->pDefImpl, best))
         {
-            if (Scaleform_GFx_MovieDefImpl_GetExportedResource(link->object, a, b, 0))
+            if (Scaleform_GFx_MovieDefImpl_GetExportedResource(link->pDefImpl, a, b, 0))
                 return true;
-            best = link->object;
+            best = link->pDefImpl;
         }
     }
     return false;
@@ -8434,34 +8434,34 @@ void* BindingOwner::Scaleform_GFx_MovieImpl_FindFontManager(const void* key)
 namespace ns_Scaleform_GFx_MovieImpl_FindRegisteredFont {
 // Definition record behind an entry. Its flags say what the entry may be used for,
 // and the second vtable slot returns the name the entry is looked up under.
-struct EntryDefinition
+struct Font
 {
     virtual void* slot0();
     virtual const char* getName();
     char pad_08[0x14];
-    uint32_t flags;
+    uint32_t Flags;
 };
 
 // Record an entry hands back to the caller; the definition it searches is behind +0x18.
-struct EntryRecord
+struct FontResource
 {
     char pad_00[0x18];
-    EntryDefinition* definition;
+    Font* pFont;
 };
 
 // One slot of the table's array: the value handed to the caller's out pointer, and
 // the record returned when the slot matches.
-struct Entry
+struct FontDesc
 {
     void* handle;
-    EntryRecord* record;
+    FontResource* record;
 };
 
 // Owner of the searched array.
-struct EntryTable
+struct MovieImpl
 {
     char pad_0000[0x2f98];
-    Entry* entries;
+    FontDesc* entries;
     uint64_t count;
 };
 
@@ -8471,14 +8471,14 @@ int Scaleform_String_CompareNoCase_SF_String(const char* left, const char* right
 // Walks the table's entries and returns the record of the first one whose definition
 // both passes the mode filter and answers to the given name. The handle of that entry
 // is written through out.
-EntryRecord* Scaleform_GFx_MovieImpl_FindRegisteredFont(EntryTable* table, const char* name, uint32_t mode, void** out)
+FontResource* Scaleform_GFx_MovieImpl_FindRegisteredFont(MovieImpl* table, const char* name, uint32_t mode, void** out)
 {
     uint64_t count = table->count;
 
     for (uint64_t i = 0; i < count; ++i)
     {
-        EntryDefinition* definition = table->entries[i].record->definition;
-        if ((definition->flags & (((mode & 0x300) ? 0x300 : 0) | (mode & 0x10) | 3)) == (mode & 0x313) &&
+        Font* definition = table->entries[i].record->pFont;
+        if ((definition->Flags & (((mode & 0x300) ? 0x300 : 0) | (mode & 0x10) | 3)) == (mode & 0x313) &&
             Scaleform_String_CompareNoCase_SF_String(definition->getName(), name) == 0)
         {
             *out = table->entries[i].handle;
@@ -8494,7 +8494,7 @@ EntryRecord* Scaleform_GFx_MovieImpl_FindRegisteredFont(EntryTable* table, const
 namespace ns_Scaleform_GFx_MovieImpl_ForceCollectGarbage {
 // Scaleform_GFx_MovieImpl_ForceCollectGarbage: calls virtual function 9 of the object held at +0x18.
 // src: reasoned (name unknown)
-class Inner {
+class ASMovieRootBase {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -8508,16 +8508,16 @@ public:
     virtual void Unk09();  // 48
 };
 
-struct Object {
+struct MovieImpl {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    Inner* inner;  // 18
+    ASMovieRootBase* inner;  // 18
 
     void Scaleform_GFx_MovieImpl_ForceCollectGarbage();
 };
 
-void Object::Scaleform_GFx_MovieImpl_ForceCollectGarbage()
+void MovieImpl::Scaleform_GFx_MovieImpl_ForceCollectGarbage()
 {
     inner->Unk09();
 }
@@ -8525,23 +8525,23 @@ void Object::Scaleform_GFx_MovieImpl_ForceCollectGarbage()
 
 // @f4 0x1421000f0
 namespace ns_Scaleform_GFx_MovieImpl_ForceUpdateImages {
-struct Object;
+struct MovieImpl;
 
-struct Member2fe0_Object
+struct Context
 {
 	char data[0x110];
 };
 
-struct Object
+struct MovieImpl
 {
 	char pad00[0x2fe0];
-	Member2fe0_Object k2fe0;
+	Context k2fe0;
 	unsigned char u30f0;
 };
 
 unsigned __int64 Scaleform_Render_ContextImpl_Context_ForceUpdateImages(void*);
 
-void Scaleform_GFx_MovieImpl_ForceUpdateImages(Object* apThis)
+void Scaleform_GFx_MovieImpl_ForceUpdateImages(MovieImpl* apThis)
 {
 	unsigned __int64 k2fe02 = Scaleform_Render_ContextImpl_Context_ForceUpdateImages(&apThis->k2fe0);
 	unsigned __int64 v0 = k2fe02;
@@ -8690,13 +8690,13 @@ void* Scaleform_ArrayDataBase_GetCapacity_InteractiveObject_327(void* self, void
 
 // @f4 0x142100460
 namespace ns_Scaleform_Render_ContextImpl_Entry_GetChange {
-struct Object
+struct Entry
 {
     uint64_t value; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
-uint64_t Scaleform_Render_ContextImpl_Entry_GetChange(const Object* object)
+uint64_t Scaleform_Render_ContextImpl_Entry_GetChange(const Entry* object)
 {
     return object->value;
 }
@@ -8704,12 +8704,12 @@ uint64_t Scaleform_Render_ContextImpl_Entry_GetChange(const Object* object)
 
 // @f4 0x142100470
 namespace ns_Scaleform_GFx_MovieImpl_GetControllerCount {
-struct Obj {
+struct MovieImpl {
     char m_pad[0x2224];
     int m_value;
 };
 
-int Scaleform_GFx_MovieImpl_GetControllerCount(Obj* self) { return self->m_value; }
+int Scaleform_GFx_MovieImpl_GetControllerCount(MovieImpl* self) { return self->m_value; }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetControllerCount
 
 // @f4 0x142100480
@@ -8762,7 +8762,7 @@ unsigned long MovieImpl::GetControllerMaskByFocusGroup(unsigned int focusGroupIn
 // @f4 0x142100500
 namespace ns_Scaleform_GFx_MovieImpl_GetCurrentFrame {
 // Hands out a value.  src: reasoned name
-struct Part {
+struct InteractiveObject {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -8874,15 +8874,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x50.  src: reasoned name
-struct Owner {
+struct MovieImpl {
     char unknown000[0x50];
-    Part* part;
+    InteractiveObject* part;
 
     void* Scaleform_GFx_MovieImpl_GetCurrentFrame();
 };
 
 // The part's value, or null when there is no part.
-void* Owner::Scaleform_GFx_MovieImpl_GetCurrentFrame()
+void* MovieImpl::Scaleform_GFx_MovieImpl_GetCurrentFrame()
 {
     return part ? part->Get() : 0;
 }
@@ -8890,14 +8890,14 @@ void* Owner::Scaleform_GFx_MovieImpl_GetCurrentFrame()
 
 // @f4 0x142100520
 namespace ns_Scaleform_GFx_MouseState_GetCursorType {
-struct Object
+struct MouseState
 {
     uint8_t unk00[0x44];
     uint32_t value; // 0x44
 };
 
 // Returns the 32-bit field at offset 0x44.
-uint32_t Scaleform_GFx_MouseState_GetCursorType(const Object* object)
+uint32_t Scaleform_GFx_MouseState_GetCursorType(const MouseState* object)
 {
     return object->value;
 }
@@ -8913,14 +8913,14 @@ void* Scaleform_GFx_StateBagImpl_GetDelegate(void* self, void* a2)
 
 // @f4 0x142100540
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetDepth {
-struct Object
+struct DisplayObjectBase
 {
     uint8_t unk00[0x2C];
     uint32_t value; // 0x2C
 };
 
 // Returns the 32-bit field at offset 0x2C.
-uint32_t Scaleform_GFx_DisplayObjectBase_GetDepth(const Object* object)
+uint32_t Scaleform_GFx_DisplayObjectBase_GetDepth(const DisplayObjectBase* object)
 {
     return object->value;
 }
@@ -8950,8 +8950,8 @@ bool Scaleform_GFx_MovieImpl_GetDirtyFlag(DirtyFlagImpl* self, bool doReset)
 
 // @f4 0x1421005a0
 namespace ns_Scaleform_GFx_MovieImpl_GetDisplayHandle {
-struct Obj { char m_pad[1]; };
-Obj* Scaleform_GFx_MovieImpl_GetDisplayHandle(Obj* self) { return (Obj*)((char*)self + 0x90); }
+struct MovieImpl { char m_pad[1]; };
+MovieImpl* Scaleform_GFx_MovieImpl_GetDisplayHandle(MovieImpl* self) { return (MovieImpl*)((char*)self + 0x90); }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetDisplayHandle
 
 // @f4 0x1421005b0
@@ -9024,13 +9024,13 @@ struct Entry {
     void* unk08[5];
 };
 
-struct Table {
+struct MovieImpl {
     char unk000[0x28c8];
     Entry entries[1];  // 28c8
 };
 
 // src: reasoned; the first pointer of 48-byte entry i. Name unknown.
-void* Scaleform_GFx_MovieImpl_GetDraggingCharacter(const Table* table, unsigned int i)
+void* Scaleform_GFx_MovieImpl_GetDraggingCharacter(const MovieImpl* table, unsigned int i)
 {
     return table->entries[i].value;
 }
@@ -9054,7 +9054,7 @@ struct Allocator {
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-struct Owner {
+struct MovieImpl {
     uint8_t unk00[0x2fe0];
     uint8_t unk2fe0[0x118];
     void* unk30f8;
@@ -9064,7 +9064,7 @@ struct Owner {
 void* Scaleform_Render_DrawableImageContext_ctor(void* block, void* source, void* arg, void* out);
 void Scaleform_RefCountImpl_Release(void* ptr);
 
-void* Scaleform_GFx_MovieImpl_GetDrawableImageContext(Owner* owner)
+void* Scaleform_GFx_MovieImpl_GetDrawableImageContext(MovieImpl* owner)
 {
     void* cached = owner->unk30f8;
     if (cached != 0)
@@ -9179,16 +9179,16 @@ void* Scaleform_GFx_FontResource_GetFont(void* self, void* a2)
 
 // @f4 0x1421007a0
 namespace ns_Scaleform_Render_Font_GetFontFlags {
-struct Object
+struct Font
 {
     uint8_t unk00[0x1C];
-    uint32_t value; // 0x1C
+    uint32_t Flags; // 0x1C
 };
 
 // Returns the 32-bit field at offset 0x1C.
-uint32_t Scaleform_Render_Font_GetFontFlags(const Object* object)
+uint32_t Scaleform_Render_Font_GetFontFlags(const Font* object)
 {
-    return object->value;
+    return object->Flags;
 }
 }   // namespace ns_Scaleform_Render_Font_GetFontFlags
 
@@ -9196,7 +9196,7 @@ uint32_t Scaleform_Render_Font_GetFontFlags(const Object* object)
 namespace ns_Scaleform_Render_ContextImpl_Context_GetFrameId {
 // Scaleform_Render_ContextImpl_Context_GetFrameId: returns the pointer held at offset 0xE8 of the object.
 
-struct Object
+struct Context
 {
     void* unk00; // 0x00
     void* unk08; // 0x08
@@ -9230,7 +9230,7 @@ struct Object
     void* fieldE8; // 0xE8
 };
 
-void* Scaleform_Render_ContextImpl_Context_GetFrameId(Object* object)
+void* Scaleform_Render_ContextImpl_Context_GetFrameId(Context* object)
 {
     return object->fieldE8;
 }
@@ -9239,37 +9239,37 @@ void* Scaleform_Render_ContextImpl_Context_GetFrameId(Object* object)
 // @f4 0x1421007c0
 namespace ns_Scaleform_GFx_MovieDataDef_GetFrameRectInTwips {
 
-struct Inner {
+struct LoadTaskData {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t TagMemAllocator_pCurrent;  // 10
+    uint64_t TagMemAllocator_BytesLeft;  // 18
+    uint64_t TagMemAllocator_pAllocations;  // 20
+    uint64_t TagMemAllocator_pHeap;  // 28
+    uint64_t pPathAllocator;  // 30
+    uint64_t pHeap;  // 38
+    uint64_t pImageHeap;  // 40
+    uint64_t FileURL;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     Part part;  // 60
 };
 
-struct Object {
+struct MovieDataDef {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t pLib;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t mResourceKey_pKeyInterface;  // 28
+    uint64_t mResourceKey_hKeyData;  // 30
     uint64_t unk38;  // 38
-    Inner* inner;  // 40
+    LoadTaskData* inner;  // 40
 
     Part* Scaleform_GFx_MovieDataDef_GetFrameRectInTwips();
 };
 
-Part* Object::Scaleform_GFx_MovieDataDef_GetFrameRectInTwips()
+Part* MovieDataDef::Scaleform_GFx_MovieDataDef_GetFrameRectInTwips()
 {
     return &inner->part;
 }
@@ -9618,31 +9618,31 @@ bool Submit(Submitter* self, void* argument)
 
 // @f4 0x1421012e0
 namespace ns_Scaleform_GFx_FocusGroupDescr_GetModalClip {
-struct Object;
-struct Entry;
+struct FocusGroupDescr;
+struct Sprite;
 
-struct Object
+struct FocusGroupDescr
 {
     uint8_t unknown000[0x30];
-    void* unknown030;
+    void* ModalClip;
 };
 
-struct Entry
+struct Sprite
 {
     uint8_t unknown000[0x8];
     int unknown008;
 };
 
-void Scaleform_RefCountNTSImpl_Release(Entry*);  // Scaleform::RefCountNTSImpl::Release (src: PDB 1.10.155)
-Entry* Scaleform_GFx_CharacterHandle_ResolveCharacter(void*, void*);  // Scaleform::GFx::CharacterHandle::ResolveCharacter (src: PDB 1.10.155)
+void Scaleform_RefCountNTSImpl_Release(Sprite*);  // Scaleform::RefCountNTSImpl::Release (src: PDB 1.10.155)
+Sprite* Scaleform_GFx_CharacterHandle_ResolveCharacter(void*, void*);  // Scaleform::GFx::CharacterHandle::ResolveCharacter (src: PDB 1.10.155)
 
-Entry* Scaleform_GFx_FocusGroupDescr_GetModalClip(Object* object, void* entry)
+Sprite* Scaleform_GFx_FocusGroupDescr_GetModalClip(FocusGroupDescr* object, void* entry)
 {
-    Entry* entry2;
+    Sprite* entry2;
 
-    if (object->unknown030 != NULL)
+    if (object->ModalClip != NULL)
     {
-        entry2 = Scaleform_GFx_CharacterHandle_ResolveCharacter(object->unknown030, entry);
+        entry2 = Scaleform_GFx_CharacterHandle_ResolveCharacter(object->ModalClip, entry);
         if (entry2 != NULL)
         {
             entry2->unknown008 = entry2->unknown008 + 1;
@@ -9681,12 +9681,12 @@ int64_t Scaleform_GFx_MovieImpl_GetModalClip(int64_t self,uint64_t controllerIdx
 
 // @f4 0x142101380
 namespace ns_Scaleform_GFx_MovieImpl_GetMouseCursorCount {
-struct Obj {
+struct MovieImpl {
     char m_pad[0x2220];
     int m_value;
 };
 
-int Scaleform_GFx_MovieImpl_GetMouseCursorCount(Obj* self) { return self->m_value; }
+int Scaleform_GFx_MovieImpl_GetMouseCursorCount(MovieImpl* self) { return self->m_value; }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetMouseCursorCount
 
 // @f4 0x142101390
@@ -9784,12 +9784,12 @@ void* Scaleform_GFx_MovieImpl_GetMovieDef(void* self, void* a2)
 
 // @f4 0x142101430
 namespace ns_Scaleform_GFx_MovieImpl_GetMultitouchInputMode {
-struct Obj {
+struct MovieImpl {
     char m_pad[0x3110];
     int m_value;
 };
 
-int Scaleform_GFx_MovieImpl_GetMultitouchInputMode(Obj* self) { return self->m_value; }
+int Scaleform_GFx_MovieImpl_GetMultitouchInputMode(MovieImpl* self) { return self->m_value; }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetMultitouchInputMode
 
 // @f4 0x142101440
@@ -9964,7 +9964,7 @@ struct ObjectVtbl {
 };
 
 // The object holding the vtable.  src: reasoned name
-struct Object {
+struct ASMovieRootBase {
     ObjectVtbl* m_pVTable;   // +0x00
 };
 
@@ -9980,15 +9980,15 @@ struct Result {
 };
 
 // The forwarding object.  src: reasoned name
-struct Self {
+struct MovieImpl {
     uint8_t m_pad00[0x18];
-    Object* m_pField18;   // +0x18
+    ASMovieRootBase* m_pField18;   // +0x18
 };
 
 // Forwards the result to the dispatch slot.  src: reasoned name
-void Scaleform_GFx_MovieImpl_GetProjectionMatrix3D(Self* self, void* pArg)
+void Scaleform_GFx_MovieImpl_GetProjectionMatrix3D(MovieImpl* self, void* pArg)
 {
-    Object* pObject = self->m_pField18;
+    ASMovieRootBase* pObject = self->m_pField18;
     Result* pResult = (Result*)pObject->m_pVTable->GetResult(pObject, 0);
 
     if (pResult)
@@ -9998,21 +9998,21 @@ void Scaleform_GFx_MovieImpl_GetProjectionMatrix3D(Self* self, void* pArg)
 
 // @f4 0x142101580
 namespace ns_Scaleform_GFx_MovieImpl_GetRetValHolder {
-struct Object;
-struct Object2;
-struct Object3;
+struct MovieImpl;
+struct MemoryHeap;
+struct ASMovieRootBase;
 
-struct Object
+struct MovieImpl
 {
     uint8_t pad0[0x18];
-    Object3* m18; // +0x18
+    ASMovieRootBase* m18; // +0x18
     uint8_t pad20[0x20]; // +0x20
-    Object2* m40; // +0x40
+    MemoryHeap* m40; // +0x40
     uint8_t pad48[0x2870]; // +0x48
     void* __restrict m28b8; // +0x28b8
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -10027,7 +10027,7 @@ struct Object2
     virtual void* vf10(uint32_t, int32_t);
 };
 
-struct Object3
+struct ASMovieRootBase
 {
     virtual void vf2();
     virtual void vf0();
@@ -10094,7 +10094,7 @@ struct Object3
 
 extern "C" void* Scaleform_GFx_MovieImpl_ReturnValueHolder_ctor(void*, void*);
 
-void* Scaleform_GFx_MovieImpl_GetRetValHolder(Object* __restrict apArg1)
+void* Scaleform_GFx_MovieImpl_GetRetValHolder(MovieImpl* __restrict apArg1)
 {
     if ((&apArg1->m28b8)[0] == 0)
     {
@@ -10303,50 +10303,50 @@ Resource* Manager::GetResource(int id) {
 // @f4 0x1421017a0
 namespace ns_Scaleform_GFx_FontManagerStates_GetStateBagImpl {
 // Stand-in for the class this getter belongs to; only the accessed field is known.
-class Unk {
+class FontManagerStates {
 public:
     void* unk00;
     void* unk08;
     void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* pFontLib;
+    void* pFontMap;
+    void* pFontProvider;
 
     void* Scaleform_GFx_FontManagerStates_GetStateBagImpl();
 };
 
-static_assert(offsetof(Unk, unk28) == 0x28, "field offset");
+static_assert(offsetof(FontManagerStates, pFontProvider) == 0x28, "field offset");
 
 // Returns the value stored at offset 0x28.
-void* Unk::Scaleform_GFx_FontManagerStates_GetStateBagImpl()
+void* FontManagerStates::Scaleform_GFx_FontManagerStates_GetStateBagImpl()
 {
-    return unk28;
+    return pFontProvider;
 }
 }   // namespace ns_Scaleform_GFx_FontManagerStates_GetStateBagImpl
 
 // @f4 0x1421017b0
 namespace ns_Scaleform_GFx_MovieImpl_GetStateBagImpl {
 // src: reasoned name
-struct Member {
+struct StateBag {
     char unknown000[1];
 };
 
 // The part's member at +0x10.  src: reasoned name
-struct Part {
+struct MovieDefRootNode {
     char unknown000[0x10];
-    Member member;
+    StateBag member;
 };
 
 // An object with an optional part at +0x70.  src: reasoned name
-struct Owner {
+struct MovieImpl {
     char unknown000[0x70];
-    Part* part;
+    MovieDefRootNode* part;
 
-    Member* Scaleform_GFx_MovieImpl_GetStateBagImpl() const;
+    StateBag* Scaleform_GFx_MovieImpl_GetStateBagImpl() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::Scaleform_GFx_MovieImpl_GetStateBagImpl() const
+StateBag* MovieImpl::Scaleform_GFx_MovieImpl_GetStateBagImpl() const
 {
     return part ? &part->member : 0;
 }
@@ -10354,14 +10354,14 @@ Member* Owner::Scaleform_GFx_MovieImpl_GetStateBagImpl() const
 
 // @f4 0x1421017c0
 namespace ns_Scaleform_GFx_State_GetStateType {
-struct Object
+struct State
 {
     uint8_t unk00[0x10];
     uint32_t value; // 0x10
 };
 
 // Returns the 32-bit field at offset 0x10.
-uint32_t Scaleform_GFx_State_GetStateType(const Object* object)
+uint32_t Scaleform_GFx_State_GetStateType(const State* object)
 {
     return object->value;
 }
@@ -10371,7 +10371,7 @@ uint32_t Scaleform_GFx_State_GetStateType(const Object* object)
 namespace ns_Scaleform_GFx_MovieImpl_GetStats {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct Part {
+struct AmpStats {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -10381,15 +10381,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x30.  src: reasoned name
-struct Owner {
+struct MovieImpl {
     char unknown000[0x30];
-    Part* part;
+    AmpStats* part;
 
     void Scaleform_GFx_MovieImpl_GetStats(Arg* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::Scaleform_GFx_MovieImpl_GetStats(Arg* arg)
+void MovieImpl::Scaleform_GFx_MovieImpl_GetStats(Arg* arg)
 {
     if (part)
         part->Handle(arg);
@@ -10425,7 +10425,7 @@ struct ResourceProvider {
     virtual QueryResource* Acquire(uint32_t kind);
 };
 
-struct ResourceOwner {
+struct MovieImpl {
     const void* dispatch;
     uintptr_t referenceState;
     ResourceProvider provider;
@@ -10444,7 +10444,7 @@ struct AcquiredResource {
     void Release() const { Scaleform_RefCountImpl_Release(object); }
 };
 
-uint32_t ResourceOwner::Scaleform_GFx_MovieImpl_GetSupportedGesturesMask()
+uint32_t MovieImpl::Scaleform_GFx_MovieImpl_GetSupportedGesturesMask()
 {
     AcquiredResource resource(provider.Acquire(7));
     if (resource.object)
@@ -10541,12 +10541,12 @@ struct Base {
     virtual void a60();
     virtual void target();
 };
-struct Obj {
+struct MovieImpl {
     char m_pad[0x18];
     Base* m_obj;
 };
 
-void Scaleform_GFx_MovieImpl_GetTextAllocator(Obj* self) { self->m_obj->target(); }
+void Scaleform_GFx_MovieImpl_GetTextAllocator(MovieImpl* self) { self->m_obj->target(); }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetTextAllocator
 
 // @f4 0x1421019d0
@@ -10558,17 +10558,17 @@ void* Scaleform_GFx_FocusGroupDescr_GetThis(void* object)
 
 // @f4 0x142101de0
 namespace ns_Scaleform_GFx_MovieImpl_GetUserData {
-struct Obj {
+struct MovieImpl {
     char m_pad_0x0[0x2228];
     void* m_value;
 };
 
-void* Scaleform_GFx_MovieImpl_GetUserData(Obj* self) { return self->m_value; }
+void* Scaleform_GFx_MovieImpl_GetUserData(MovieImpl* self) { return self->m_value; }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetUserData
 
 // @f4 0x142101df0
 namespace ns_Scaleform_GFx_Movie_GetVariable {
-struct Base {
+struct ASMovieRootBase {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -10621,17 +10621,17 @@ struct Base {
     virtual void a49();
     virtual void target();
 };
-struct Obj {
+struct Movie {
     char m_pad[0x18];
-    Base* m_obj;
+    ASMovieRootBase* m_obj;
 };
 
-void Scaleform_GFx_Movie_GetVariable(Obj* self) { self->m_obj->target(); }
+void Scaleform_GFx_Movie_GetVariable(Movie* self) { self->m_obj->target(); }
 }   // namespace ns_Scaleform_GFx_Movie_GetVariable
 
 // @f4 0x142101e00
 namespace ns_Scaleform_GFx_Movie_GetVariableArray {
-class Target
+class ASMovieRootBase
 {
 public:
     virtual void v0();
@@ -10690,14 +10690,14 @@ public:
     virtual void v53();
     virtual void Call(void* a, void* b, void* c, void* d);
 };
-class Holder
+class Movie
 {
 public:
     void Scaleform_GFx_Movie_GetVariableArray(void* a, void* b, void* c, void* d);
     char pad00[0x18];
-    Target* target;
+    ASMovieRootBase* target;
 };
-void Holder::Scaleform_GFx_Movie_GetVariableArray(void* a, void* b, void* c, void* d)
+void Movie::Scaleform_GFx_Movie_GetVariableArray(void* a, void* b, void* c, void* d)
 {
     target->Call(a, b, c, d);
 }
@@ -10771,17 +10771,17 @@ void Scaleform_GFx_Movie_GetVariableArraySize(Obj* self) { self->m_obj->target()
 
 // @f4 0x142101e20
 namespace ns_Scaleform_GFx_MovieImpl_GetViewAlignment {
-struct Obj {
+struct MovieImpl {
     char m_pad[0xec];
     int m_value;
 };
 
-int Scaleform_GFx_MovieImpl_GetViewAlignment(Obj* self) { return self->m_value; }
+int Scaleform_GFx_MovieImpl_GetViewAlignment(MovieImpl* self) { return self->m_value; }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetViewAlignment
 
 // @f4 0x142101e30
 namespace ns_Scaleform_GFx_MovieImpl_GetViewMatrix3D {
-struct Object
+struct MovieImpl
 {
     uint8_t unknown000[0x18];
     void* unknown018;
@@ -10800,7 +10800,7 @@ struct Vtable2
     void* unknown048;
 };
 
-void Scaleform_GFx_MovieImpl_GetViewMatrix3D(Object* object, void* value)
+void Scaleform_GFx_MovieImpl_GetViewMatrix3D(MovieImpl* object, void* value)
 {
     void* inner = object->unknown018;
     Vtable* vt = *(Vtable**)inner;
@@ -10815,7 +10815,7 @@ void Scaleform_GFx_MovieImpl_GetViewMatrix3D(Object* object, void* value)
 
 // @f4 0x142101e70
 namespace ns_Scaleform_GFx_MovieImpl_GetViewScaleMode {
-struct Object
+struct MovieImpl
 {
     uint32_t Scaleform_GFx_MovieImpl_GetViewScaleMode() const;
 
@@ -10824,7 +10824,7 @@ struct Object
 };
 
 // Returns the value at 0xE8.
-uint32_t Object::Scaleform_GFx_MovieImpl_GetViewScaleMode() const
+uint32_t MovieImpl::Scaleform_GFx_MovieImpl_GetViewScaleMode() const
 {
     return value;
 }
@@ -10832,20 +10832,20 @@ uint32_t Object::Scaleform_GFx_MovieImpl_GetViewScaleMode() const
 
 // @f4 0x142101e80
 namespace ns_Scaleform_GFx_MovieImpl_GetViewport {
-struct Transform
+struct Viewport
 {
     uint32_t rotation[9];
     uint32_t translation[3];
     uint32_t scale;
 };
 
-struct TransformState
+struct MovieImpl
 {
     uint64_t instanceState[20];
-    Transform transform;
+    Viewport transform;
 };
 
-void Scaleform_GFx_MovieImpl_GetViewport(const TransformState* source, Transform* output)
+void Scaleform_GFx_MovieImpl_GetViewport(const MovieImpl* source, Viewport* output)
 {
     for (size_t element = 0; element < 9; ++element)
         output->rotation[element] = source->transform.rotation[element];
@@ -11010,7 +11010,7 @@ extern "C" Cls* Scaleform_GFx_DisplayObjectBase_GetWorldMatrix3D_GFx_PlayerImpl(
 namespace ns_Scaleform_GFx_MovieImpl_GotoFrame {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
-struct Part {
+struct InteractiveObject {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -11125,15 +11125,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x50.  src: reasoned name
-struct Owner {
+struct MovieImpl {
     char unknown000[0x50];
-    Part* part;
+    InteractiveObject* part;
 
     void Scaleform_GFx_MovieImpl_GotoFrame(Arg* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::Scaleform_GFx_MovieImpl_GotoFrame(Arg* arg)
+void MovieImpl::Scaleform_GFx_MovieImpl_GotoFrame(Arg* arg)
 {
     if (part)
         part->Handle(arg);
@@ -11142,8 +11142,8 @@ void Owner::Scaleform_GFx_MovieImpl_GotoFrame(Arg* arg)
 
 // @f4 0x142102010
 namespace ns_Scaleform_GFx_MovieImpl_GotoLabeledFrame {
-struct Object2;
-struct ResolverObject;
+struct MovieImpl;
+struct MovieDataDef;
 struct ErrorContext;
 
 struct MovieVtable {
@@ -11151,7 +11151,7 @@ struct MovieVtable {
     void (*unk08)();
     void (*unk10)();
     void (*unk18)();
-    void (*unk20)(Object2* self, int frameNumber);
+    void (*unk20)(MovieImpl* self, int frameNumber);
 };
 
 struct ResolverVtable {
@@ -11168,21 +11168,21 @@ struct ResolverVtable {
     void (*unk50)();
     void (*unk58)();
     void (*unk60)();
-    bool (*unk68)(ResolverObject* self, const char* label, int* frameNumber, int flags);
+    bool (*unk68)(MovieDataDef* self, const char* label, int* frameNumber, int flags);
 };
 
-struct ResolverObject {
+struct MovieDataDef {
     ResolverVtable* unk00;
 };
 
-struct ResolverHolder {
+struct BindTaskData {
     uint8_t unk00[0x18];
-    ResolverObject* unk18;
+    MovieDataDef* pDataDef;
 };
 
-struct MovieData {
+struct MovieDefImpl {
     uint8_t unk00[0x38];
-    ResolverHolder* unk38;
+    BindTaskData* pBindData;
 };
 
 struct ErrorContext {
@@ -11190,11 +11190,11 @@ struct ErrorContext {
     void* unk18;
 };
 
-struct Object2 {
+struct MovieImpl {
     MovieVtable* unk00;
     uint8_t unk08[8];
     uint8_t unk10[0x38];
-    MovieData* unk48;
+    MovieDefImpl* unk48;
     void* unk50;
 };
 
@@ -11204,15 +11204,15 @@ extern "C" void Scaleform_GFx_StateBag_GetLogState(void* labelMap, ErrorContext*
 extern "C" void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptError(void* logger, const char* format, const char* label);
 extern "C" void Scaleform_RefCountImpl_Release(ErrorContext* context);
 
-bool Scaleform_GFx_MovieImpl_GotoLabeledFrame(Object2* movie, const char* label, int frameOffset)
+bool Scaleform_GFx_MovieImpl_GotoLabeledFrame(MovieImpl* movie, const char* label, int frameOffset)
 {
     if (!movie->unk50)
         return false;
 
-    MovieData* data = movie->unk48;
+    MovieDefImpl* data = movie->unk48;
     int frameNumber = -1;
-    ResolverHolder* holder = data->unk38;
-    ResolverObject* resolver = holder->unk18;
+    BindTaskData* holder = data->pBindData;
+    MovieDataDef* resolver = holder->pDataDef;
 
     if (resolver->unk00->unk68(resolver, label, &frameNumber, 0)) {
         movie->unk00->unk20(movie, frameNumber + frameOffset);
@@ -12268,7 +12268,7 @@ bool ShortValue::Scaleform_GFx_InputEventsQueueEntry_MouseEntry_IsButtonsStateCh
 
 // @f4 0x142103430
 namespace ns_Scaleform_KeyModifiers_IsCapsToggled {
-struct Object
+struct KeyModifiers
 {
     uint32_t Scaleform_KeyModifiers_IsCapsToggled() const;
 
@@ -12277,7 +12277,7 @@ struct Object
 };
 
 // Returns flag bit 3.
-uint32_t Object::Scaleform_KeyModifiers_IsCapsToggled() const
+uint32_t KeyModifiers::Scaleform_KeyModifiers_IsCapsToggled() const
 {
     return flag;
 }
@@ -12426,7 +12426,7 @@ bool Scaleform_HashsetCachedEntry_IsEndOfChain_GFx(const uint64_t* self)
 // @f4 0x142103530
 namespace ns_Scaleform_GFx_DisplayObject_IsExecutionAborted {
 // An object with packed flags at +0x88.  src: reasoned name
-struct Flags {
+struct DisplayObject {
     char unknown000[0x88];
     uint16_t bits;
 
@@ -12434,7 +12434,7 @@ struct Flags {
 };
 
 // The 1-bit field at bit 5.
-uint32_t Flags::Scaleform_GFx_DisplayObject_IsExecutionAborted() const
+uint32_t DisplayObject::Scaleform_GFx_DisplayObject_IsExecutionAborted() const
 {
     return (bits >> 5) & 1;
 }
@@ -12442,17 +12442,17 @@ uint32_t Flags::Scaleform_GFx_DisplayObject_IsExecutionAborted() const
 
 // @f4 0x142103540
 namespace ns_Scaleform_GFx_MovieImpl_IsExitRequested {
-struct Obj {
+struct MovieImpl {
     char m_pad_0x0[0x2f80];
     unsigned m_value;
 };
 
-unsigned Scaleform_GFx_MovieImpl_IsExitRequested(Obj* self) { return (self->m_value >> 21) & 1; }
+unsigned Scaleform_GFx_MovieImpl_IsExitRequested(MovieImpl* self) { return (self->m_value >> 21) & 1; }
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsExitRequested
 
 // @f4 0x142103550
 namespace ns_Scaleform_KeyModifiers_IsExtendedKey {
-struct Object
+struct KeyModifiers
 {
     uint32_t Scaleform_KeyModifiers_IsExtendedKey() const;
 
@@ -12461,7 +12461,7 @@ struct Object
 };
 
 // Returns flag bit 6.
-uint32_t Object::Scaleform_KeyModifiers_IsExtendedKey() const
+uint32_t KeyModifiers::Scaleform_KeyModifiers_IsExtendedKey() const
 {
     return flag;
 }
@@ -12775,12 +12775,12 @@ bool Scaleform::GFx::MovieImpl::IsGeolocationSupported() const
 
 // @f4 0x142103840
 namespace ns_Scaleform_GFx_MovieImpl_IsMovieFocused {
-struct Obj {
+struct MovieImpl {
     char m_pad_0x0[0x2f80];
     unsigned m_value;
 };
 
-unsigned Scaleform_GFx_MovieImpl_IsMovieFocused(Obj* self) { return (self->m_value >> 18) & 1; }
+unsigned Scaleform_GFx_MovieImpl_IsMovieFocused(MovieImpl* self) { return (self->m_value >> 18) & 1; }
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsMovieFocused
 
 // @f4 0x142103850
@@ -12815,12 +12815,12 @@ struct BaseA {
 struct BaseB {
     uint64_t value;
 };
-struct Derived : BaseA, BaseB {
+struct DrawingContext : BaseA, BaseB {
 };
 
-bool Scaleform_List_IsNull_DrawingContext(BaseB* base, Derived* object)
+bool Scaleform_List_IsNull_DrawingContext(BaseB* base, DrawingContext* object)
 {
-    return object == static_cast<Derived*>(base);
+    return object == static_cast<DrawingContext*>(base);
 }
 }   // namespace ns_Scaleform_List_IsNull_DrawingContext
 
@@ -12836,7 +12836,7 @@ extern "C" bool Scaleform_Render_Rect_float_IsNull(const float* self)
 
 // @f4 0x1421038b0
 namespace ns_Scaleform_KeyModifiers_IsNumToggled {
-struct Object
+struct KeyModifiers
 {
     uint32_t Scaleform_KeyModifiers_IsNumToggled() const;
 
@@ -12845,7 +12845,7 @@ struct Object
 };
 
 // Returns flag bit 4.
-uint32_t Object::Scaleform_KeyModifiers_IsNumToggled() const
+uint32_t KeyModifiers::Scaleform_KeyModifiers_IsNumToggled() const
 {
     return flag;
 }
@@ -12853,17 +12853,17 @@ uint32_t Object::Scaleform_KeyModifiers_IsNumToggled() const
 
 // @f4 0x1421038c0
 namespace ns_Scaleform_GFx_MovieImpl_IsPaused {
-struct Obj {
+struct MovieImpl {
     char m_pad_0x0[0x2f80];
     unsigned m_value;
 };
 
-unsigned Scaleform_GFx_MovieImpl_IsPaused(Obj* self) { return (self->m_value >> 20) & 1; }
+unsigned Scaleform_GFx_MovieImpl_IsPaused(MovieImpl* self) { return (self->m_value >> 20) & 1; }
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsPaused
 
 // @f4 0x1421038d0
 namespace ns_Scaleform_GFx_InputEventsQueue_IsQueueEmpty {
-struct TargetStruct
+struct InputEventsQueue
 {
     uint8_t unk00[0x1f48];
     uint64_t unk1f48;
@@ -12872,7 +12872,7 @@ struct TargetStruct
     uint32_t unk1f58;
 };
 
-extern "C" bool Scaleform_GFx_InputEventsQueue_IsQueueEmpty(TargetStruct* self)
+extern "C" bool Scaleform_GFx_InputEventsQueue_IsQueueEmpty(InputEventsQueue* self)
 {
     if (self->unk1f48 != 0 || self->unk1f58 != 0)
     {
@@ -12884,17 +12884,17 @@ extern "C" bool Scaleform_GFx_InputEventsQueue_IsQueueEmpty(TargetStruct* self)
 
 // @f4 0x1421038f0
 namespace ns_Scaleform_GFx_InteractiveObject_IsReqPartialAdvanceFlagSet {
-struct Obj {
+struct InteractiveObject {
     char m_pad_0x0[0xb8];
     unsigned m_value;
 };
 
-unsigned Scaleform_GFx_InteractiveObject_IsReqPartialAdvanceFlagSet(Obj* self) { return (self->m_value >> 20) & 1; }
+unsigned Scaleform_GFx_InteractiveObject_IsReqPartialAdvanceFlagSet(InteractiveObject* self) { return (self->m_value >> 20) & 1; }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_IsReqPartialAdvanceFlagSet
 
 // @f4 0x142103900
 namespace ns_Scaleform_KeyModifiers_IsScrollToggled {
-struct Object
+struct KeyModifiers
 {
     uint32_t Scaleform_KeyModifiers_IsScrollToggled() const;
 
@@ -12903,7 +12903,7 @@ struct Object
 };
 
 // Returns flag bit 5.
-uint32_t Object::Scaleform_KeyModifiers_IsScrollToggled() const
+uint32_t KeyModifiers::Scaleform_KeyModifiers_IsScrollToggled() const
 {
     return flag;
 }
@@ -12911,19 +12911,19 @@ uint32_t Object::Scaleform_KeyModifiers_IsScrollToggled() const
 
 // @f4 0x142103910
 namespace ns_Scaleform_Render_DrawableImageContext_IsShutdownComplete {
-struct Object;
+struct DrawableImageContext;
 
-struct Object
+struct DrawableImageContext
 {
 	char pad00[0x30];
-	unsigned __int64 u30;
+	unsigned __int64 RContext;
 };
 
 unsigned char Scaleform_Render_ContextImpl_Context_IsShutdownComplete(unsigned __int64);
 
-unsigned char Scaleform_Render_DrawableImageContext_IsShutdownComplete(Object* apThis)
+unsigned char Scaleform_Render_DrawableImageContext_IsShutdownComplete(DrawableImageContext* apThis)
 {
-	unsigned __int64 u302 = apThis->u30;
+	unsigned __int64 u302 = apThis->RContext;
 	if (u302)
 	{
 	unsigned char shutdownComplete = Scaleform_Render_ContextImpl_Context_IsShutdownComplete(u302);
@@ -12942,26 +12942,26 @@ namespace ns_Scaleform_GFx_MovieImpl_IsShutdownRenderingComplete {
 bool Scaleform_Render_ContextImpl_Context_IsShutdownComplete(void* object);
 
 // Stand-in for the sub-object reached through the owning object's 0x30f8 field.
-struct SubNode {
+struct DrawableImageContext {
     char unk00[0x30];
-    void* field_30;
+    void* RContext;
 };
 
 // Stand-in for the owning object.  src: offsets observed in the function
-struct OwnerObject {
+struct MovieImpl {
     char unk00[0x2fe0];
     char field_2fe0;
     char unk2fe1[0x117];
-    SubNode* field_30f8;
+    DrawableImageContext* field_30f8;
 
     bool Scaleform_GFx_MovieImpl_IsShutdownRenderingComplete();
 };
 
-bool OwnerObject::Scaleform_GFx_MovieImpl_IsShutdownRenderingComplete() {
+bool MovieImpl::Scaleform_GFx_MovieImpl_IsShutdownRenderingComplete() {
     return Scaleform_Render_ContextImpl_Context_IsShutdownComplete(&field_2fe0)
         && (field_30f8 == nullptr
-            || field_30f8->field_30 == nullptr
-            || Scaleform_Render_ContextImpl_Context_IsShutdownComplete(field_30f8->field_30));
+            || field_30f8->RContext == nullptr
+            || Scaleform_Render_ContextImpl_Context_IsShutdownComplete(field_30f8->RContext));
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsShutdownRenderingComplete
 
@@ -13624,28 +13624,28 @@ void MovieImpl::MakeViewAndPersp3D(Matrix3F *matView, Matrix4F *matPersp,
 namespace ns_Scaleform_Render_Font_MatchFont {
 int Scaleform_String_CompareNoCase_SF_String(void* object, void* context);
 
-struct Node;
+struct Font;
 
 struct NodeVTable
 {
     void* unk00;
-    void* (*unk08)(Node* self);
+    void* (*unk08)(Font* self);
 };
 
-struct Node
+struct Font
 {
     NodeVTable* vtable;
     uint8_t unk08[0x14];
-    uint32_t mask;
+    uint32_t Flags;
 };
 
-bool Scaleform_Render_Font_MatchFont(Node* node, void* context, uint32_t flags)
+bool Scaleform_Render_Font_MatchFont(Font* node, void* context, uint32_t flags)
 {
     uint32_t bits = flags;
     uint32_t high = (flags & 0x300) != 0 ? 0xFFFFFFFFu : 0u;
     uint32_t low = (flags & 0x10) | 3;
     uint32_t mask = (high & 0x300) | low;
-    mask &= node->mask;
+    mask &= node->Flags;
     uint32_t expected = bits & 0x313;
     if (mask == expected)
     {
@@ -13900,7 +13900,7 @@ void Matrix4x4<float>::PerspectiveOffCenterRH(float focalLength, float viewMinX,
 namespace ns_Scaleform_GFx_MovieImpl_PrintObjectsReport {
 void Scaleform_RefCountImpl_Release(void* p);
 
-class Backend
+class ASMovieRootBase
 {
 public:
     virtual void v0();
@@ -13941,15 +13941,15 @@ public:
     virtual void* Slot35(void* a);
 };
 
-struct Owner
+struct MovieImpl
 {
     char pad[0x18];
-    Backend* backend;   // 0x18
+    ASMovieRootBase* backend;   // 0x18
 
     void Scaleform_GFx_MovieImpl_PrintObjectsReport(void* a, void* b, void* c, void** out, void* arg);
 };
 
-void Owner::Scaleform_GFx_MovieImpl_PrintObjectsReport(void* a, void* b, void* c, void** out, void* arg)
+void MovieImpl::Scaleform_GFx_MovieImpl_PrintObjectsReport(void* a, void* b, void* c, void** out, void* arg)
 {
     backend->Slot33(a, b, c);
     if (out)
@@ -14148,11 +14148,11 @@ void MovieImpl::ProcessAccelerometer(const InputEventsQueueEntry* qe)
 
 // @f4 0x142105b50
 namespace ns_Scaleform_GFx_MovieImpl_ProcessGamePadAnalog {
-struct Object;
-struct Object2;
-struct Object3;
+struct InputEventsQueueEntry;
+struct MovieImpl;
+struct ASMovieRootBase;
 
-struct Object
+struct InputEventsQueueEntry
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
@@ -14161,13 +14161,13 @@ struct Object
     unsigned char m14; // +0x14
 };
 
-struct Object2
+struct MovieImpl
 {
     uint8_t pad0[0x18];
-    Object3* m18; // +0x18
+    ASMovieRootBase* m18; // +0x18
 };
 
-struct Object3
+struct ASMovieRootBase
 {
     virtual void vf0();
     virtual void vf1();
@@ -14210,12 +14210,12 @@ struct StackObj20
 };
 
 
-void Scaleform_GFx_MovieImpl_ProcessGamePadAnalog(Object2* apArg1, Object* apArg2)
+void Scaleform_GFx_MovieImpl_ProcessGamePadAnalog(MovieImpl* apArg1, InputEventsQueueEntry* apArg2)
 {
     StackObj20 tmp;
     float value = apArg2->mc;
     float value2 = apArg2->m10;
-    Object3* value3 = apArg1->m18;
+    ASMovieRootBase* value3 = apArg1->m18;
     tmp.m8 = apArg2->m8;
     int value4 = apArg2->m14;
     tmp.m14 = value;
@@ -15057,12 +15057,12 @@ void MovieImpl::ProcessMovieDefToKillList()
 
 // @f4 0x1421066a0
 namespace ns_Scaleform_GFx_MovieImpl_ProcessStatus {
-struct Cls {
+struct MovieImpl {
     uint8_t unk00[0x18];
     void* ptr18;
 };
 
-struct Param {
+struct InputEventsQueueEntry {
     uint8_t unk00[0x8];
     uint64_t f08;
     uint64_t f10;
@@ -15070,7 +15070,7 @@ struct Param {
     uint64_t f20;
 };
 
-extern "C" void Scaleform_GFx_MovieImpl_ProcessStatus(Cls* self, Param* param)
+extern "C" void Scaleform_GFx_MovieImpl_ProcessStatus(MovieImpl* self, InputEventsQueueEntry* param)
 {
     void* obj = self->ptr18;
     struct {
@@ -15177,15 +15177,15 @@ struct Cls {
     uint64_t size;
 };
 
-struct Elem {
+struct MDKillListEntry {
     uint64_t unk00;
     void* ptr08;
 };
 
-extern "C" void Scaleform_ArrayBase_PushBack_MDKillListEntry(Cls* self, Elem* item)
+extern "C" void Scaleform_ArrayBase_PushBack_MDKillListEntry(Cls* self, MDKillListEntry* item)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_MDKillListEntry(self, self, self->size + 1);
-    Elem* slot = reinterpret_cast<Elem*>(
+    MDKillListEntry* slot = reinterpret_cast<MDKillListEntry*>(
         reinterpret_cast<uint8_t*>(self->data) - 0x10 + (self->size << 4));
     if (slot != nullptr) {
         slot->unk00 = item->unk00;
@@ -15354,15 +15354,15 @@ struct Cls {
     uint64_t size;
 };
 
-struct Elem {
+struct MDKillListEntry {
     uint64_t unk00;
     void* ptr08;
 };
 
-extern "C" void Scaleform_ArrayData_PushBack_MDKillListEntry(Cls* self, Elem* item)
+extern "C" void Scaleform_ArrayData_PushBack_MDKillListEntry(Cls* self, MDKillListEntry* item)
 {
     Scaleform_ArrayDataBase_ResizeNoConstruct_MDKillListEntry(self, self, self->size + 1);
-    Elem* slot = reinterpret_cast<Elem*>(
+    MDKillListEntry* slot = reinterpret_cast<MDKillListEntry*>(
         reinterpret_cast<uint8_t*>(self->data) - 0x10 + (self->size << 4));
     if (slot != nullptr) {
         slot->unk00 = item->unk00;
@@ -15518,7 +15518,7 @@ template void ArrayDataDH<GFx::DisplayObject*, AllocatorDH<GFx::DisplayObject*, 
 
 // @f4 0x142106da0
 namespace ns_Scaleform_GFx_MovieImpl_ReadBinaryData {
-struct Source
+struct File
 {
     void** vtable;
 };
@@ -15530,9 +15530,9 @@ struct Target
 
 int Scaleform_ArrayData_Resize_AllocatorGH_POD(void* target, int64_t index);
 
-bool Scaleform_GFx_MovieImpl_ReadBinaryData(Target* target, Source* source, int* result)
+bool Scaleform_GFx_MovieImpl_ReadBinaryData(Target* target, File* source, int* result)
 {
-    int initial = reinterpret_cast<int (*)(Source*)>(source->vtable[6])(source);
+    int initial = reinterpret_cast<int (*)(File*)>(source->vtable[6])(source);
     *result = initial;
     if (initial == 0)
         return false;
@@ -15541,7 +15541,7 @@ bool Scaleform_GFx_MovieImpl_ReadBinaryData(Target* target, Source* source, int*
 
     int updated = *result;
     void* targetObject = target->unk00;
-    int checked = reinterpret_cast<int (*)(Source*, void*, int)>(source->vtable[10])(source, targetObject, updated);
+    int checked = reinterpret_cast<int (*)(File*, void*, int)>(source->vtable[10])(source, targetObject, updated);
     return checked == *result;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_ReadBinaryData
@@ -15551,13 +15551,13 @@ namespace ns_Scaleform_GFx_CharacterHandle_Release {
 extern "C" void Scaleform_GFx_CharacterHandle_dtor();
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct RefCounted {
-    int32_t refCount;
+struct CharacterHandle {
+    int32_t RefCount;
 };
 
-extern "C" void Scaleform_GFx_CharacterHandle_Release(RefCounted* self)
+extern "C" void Scaleform_GFx_CharacterHandle_Release(CharacterHandle* self)
 {
-    if (--self->refCount <= 0) {
+    if (--self->RefCount <= 0) {
         Scaleform_GFx_CharacterHandle_dtor();
         void** obj = reinterpret_cast<void**>(Scaleform_Memory_pGlobalHeap);
         void** vtable = reinterpret_cast<void**>(*obj);
@@ -15681,7 +15681,7 @@ struct Scaleform__GFx__Resource
 {
 };
 
-struct Scaleform__GFx__MovieImpl__FontDesc
+struct FontDesc
 {
     Scaleform__GFx__Resource* first;
     Scaleform__GFx__Resource* second;
@@ -15689,7 +15689,7 @@ struct Scaleform__GFx__MovieImpl__FontDesc
 
 struct Scaleform__ArrayDataBase_FontDesc
 {
-    Scaleform__GFx__MovieImpl__FontDesc* data;
+    FontDesc* data;
     size_t size;
 };
 
@@ -15713,7 +15713,7 @@ void Scaleform__ArrayBase_FontDesc::RemoveAt(size_t index)
         return;
     }
 
-    Scaleform__GFx__MovieImpl__FontDesc* elements = Data.data;
+    FontDesc* elements = Data.data;
     size_t byteIndex = index << 4;
     Scaleform__GFx__Resource* resource = *(Scaleform__GFx__Resource**)((uint8_t*)elements + byteIndex + 8);
     if (resource)
@@ -15722,10 +15722,10 @@ void Scaleform__ArrayBase_FontDesc::RemoveAt(size_t index)
     if (resource)
         Scaleform_GFx_Resource_Release(resource);
 
-    Scaleform__GFx__MovieImpl__FontDesc* destination = (Scaleform__GFx__MovieImpl__FontDesc*)((uint8_t*)Data.data + byteIndex);
-    Scaleform__GFx__MovieImpl__FontDesc* source = destination + 1;
+    FontDesc* destination = (FontDesc*)((uint8_t*)Data.data + byteIndex);
+    FontDesc* source = destination + 1;
     size_t count = Data.size - index - 1;
-    memmove_2(destination, source, count * sizeof(Scaleform__GFx__MovieImpl__FontDesc));
+    memmove_2(destination, source, count * sizeof(FontDesc));
     --Data.size;
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_FontDesc
@@ -16903,34 +16903,34 @@ struct MemoryManagerVtbl
     void (*unk60)(MemoryManager* self, void* block);
 };
 
-struct RefCountedBlock
+struct WeakPtrProxy
 {
-    int32_t refCount;
+    int32_t RefCount;
 };
 
-struct SharedHandle
+struct FocusGroupDescr
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    RefCountedBlock* block;
+    uint64_t FocusRectNode;
+    uint64_t TabableArray_Data_Data;
+    uint64_t TabableArray_Data_Size;
+    uint64_t TabableArray_Data_Policy;
+    uint64_t TabableArray_Data_pHeap;
+    WeakPtrProxy* LastFocused;
 };
 
 extern MemoryManager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_FocusGroupDescr_ResetFocus(SharedHandle* handle)
+void Scaleform_GFx_FocusGroupDescr_ResetFocus(FocusGroupDescr* handle)
 {
-    RefCountedBlock* block = handle->block;
-    if (block != 0 && --block->refCount == 0)
+    WeakPtrProxy* block = handle->LastFocused;
+    if (block != 0 && --block->RefCount == 0)
     {
         Scaleform_Memory_pGlobalHeap->vtbl->unk60(Scaleform_Memory_pGlobalHeap, block);
-        handle->block = 0;
+        handle->LastFocused = 0;
     }
     else
     {
-        handle->block = 0;
+        handle->LastFocused = 0;
     }
 }
 }   // namespace ns_Scaleform_GFx_FocusGroupDescr_ResetFocus
@@ -17278,7 +17278,7 @@ struct Slot
     uint8_t unk4a[0x16];
 };
 
-struct Owner
+struct MovieImpl
 {
     uint8_t unk00[0x2958];
     Slot slots[15];  // 2958
@@ -17305,7 +17305,7 @@ static inline void Release(Block** reference)
 }
 
 // Drops every slot's block and clears its state.
-void Scaleform_GFx_MovieImpl_ResetFocusStates(Owner* owner)
+void Scaleform_GFx_MovieImpl_ResetFocusStates(MovieImpl* owner)
 {
     for (uint32_t i = 0; i < owner->slotCount; ++i)
     {
@@ -17363,9 +17363,9 @@ namespace Scaleform
 
 // @f4 0x1421081b0
 namespace ns_Scaleform_GFx_MovieImpl_ResetMouseState {
-struct Object;
+struct MovieImpl;
 
-struct Object
+struct MovieImpl
 {
     uint8_t pad0[0x21d0];
     unsigned char m21d0; // +0x21d0
@@ -17373,7 +17373,7 @@ struct Object
 
 void Scaleform_GFx_MouseState_ResetState(void*);
 
-void Scaleform_GFx_MovieImpl_ResetMouseState(Object* apArg1)
+void Scaleform_GFx_MovieImpl_ResetMouseState(MovieImpl* apArg1)
 {
     Scaleform_GFx_MouseState_ResetState(&apArg1->m21d0);
 }
@@ -17381,7 +17381,7 @@ void Scaleform_GFx_MovieImpl_ResetMouseState(Object* apArg1)
 
 // @f4 0x1421081c0
 namespace ns_Scaleform_GFx_MouseState_ResetPrevButtonsState {
-struct Record
+struct MouseState
 {
     unsigned int unk00;
     unsigned int unk04;
@@ -17398,7 +17398,7 @@ struct Record
     unsigned int unk30;
     unsigned int unk34;
 };
-void Scaleform_GFx_MouseState_ResetPrevButtonsState(Record* record)
+void Scaleform_GFx_MouseState_ResetPrevButtonsState(MouseState* record)
 {
     record->unk34 = record->unk30;
 }
@@ -17419,29 +17419,29 @@ struct ArrayStub
     void* allocator;
 };
 
-struct Descr
+struct FocusGroupDescr
 {
-    void* unk00;
-    void* arrData;
-    void* arrSize;
-    void* arrCapacity;
-    void* arrAllocator;
-    void* unk28;
-    void* unk30;
+    void* FocusRectNode;
+    void* TabableArray_Data_Data;
+    void* TabableArray_Data_Size;
+    void* TabableArray_Data_Policy;
+    void* TabableArray_Data_pHeap;
+    void* LastFocused;
+    void* ModalClip;
     void* unk38;
     void* unk40;
     void* unk48;
-    unsigned char focusRectShown;
-    unsigned char status;
+    unsigned char FocusRectShown;
+    unsigned char TabableArrayStatus;
 };
 
-void Scaleform_GFx_FocusGroupDescr_ResetTabableArray(Descr* self)
+void Scaleform_GFx_FocusGroupDescr_ResetTabableArray(FocusGroupDescr* self)
 {
-    if (self->status & 1)
+    if (self->TabableArrayStatus & 1)
     {
-        ArrayStub* arr = (ArrayStub*)&self->arrData;
+        ArrayStub* arr = (ArrayStub*)&self->TabableArray_Data_Data;
         Scaleform_ArrayDataBase_ResizeNoConstruct_InteractiveObject_AllocatorDH_327(arr, arr->allocator, 0);
-        self->status = 0;
+        self->TabableArrayStatus = 0;
     }
 }
 }   // namespace ns_Scaleform_GFx_FocusGroupDescr_ResetTabableArray
@@ -18141,14 +18141,14 @@ extern "C" void Scaleform_ArrayData_Resize_FontDesc(Scaleform_ArrayData_Resize_F
 
 // @f4 0x142108440
 namespace ns_Scaleform_ArrayData_Resize_IndirectTransPair {
-struct Elem
+struct IndirectTransPair
 {
     void* a;
     void* b;
     void* c;
     uint32_t d;
     uint32_t pad;
-    Elem() throw() : a(0), b(0), c(0), d(0xffffffff) {}
+    IndirectTransPair() throw() : a(0), b(0), c(0), d(0xffffffff) {}
 };
 
 inline void* operator new(size_t, void* p) throw() { return p; }
@@ -18159,7 +18159,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_IndirectTransPair(Vec* self, Vec*
 
 struct Vec
 {
-    Elem* data;
+    IndirectTransPair* data;
     uint64_t size;
 
     void Scaleform_ArrayData_Resize_IndirectTransPair(uint64_t n) throw();
@@ -18170,9 +18170,9 @@ void Vec::Scaleform_ArrayData_Resize_IndirectTransPair(uint64_t n) throw()
     uint64_t oldSize = size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_IndirectTransPair(this, this, n);
     if (n > oldSize) {
-        Elem* p = data + oldSize;
+        IndirectTransPair* p = data + oldSize;
         for (uint64_t count = n - oldSize; count != 0; --count) {
-            new (p) Elem();
+            new (p) IndirectTransPair();
             ++p;
         }
     }
@@ -18181,7 +18181,7 @@ void Vec::Scaleform_ArrayData_Resize_IndirectTransPair(uint64_t n) throw()
 
 // @f4 0x1421084b0
 namespace ns_Scaleform_ArrayData_Resize_MDKillListEntry {
-struct Element
+struct MDKillListEntry
 {
     uint8_t unknown000[0x8];
     void* unknown008;
@@ -18189,7 +18189,7 @@ struct Element
 
 struct Object
 {
-    Element* elements;
+    MDKillListEntry* elements;
     uint64_t count;
 };
 
@@ -18201,7 +18201,7 @@ void Scaleform_ArrayData_Resize_MDKillListEntry(Object* object, uint64_t count)
     Scaleform_ArrayDataBase_ResizeNoConstruct_MDKillListEntry(object, object, count);
     if (count > oldCount)
     {
-        Element* element = object->elements + oldCount;
+        MDKillListEntry* element = object->elements + oldCount;
         uint64_t remaining = count - oldCount;
         for (; remaining != 0; --remaining)
         {

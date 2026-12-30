@@ -5287,7 +5287,7 @@ public:
     virtual Value* Get(uint32_t id);
 };
 
-struct Holder
+struct MovieImpl
 {
     char pad00[0x10];
     Source source;        // 0x10
@@ -5306,7 +5306,7 @@ struct Ref
     operator Value*() const { return ptr; }
 };
 
-bool Holder::Scaleform_GFx_MovieImpl_IsGeolocationMuted()
+bool MovieImpl::Scaleform_GFx_MovieImpl_IsGeolocationMuted()
 {
     Ref value(source.Get(0xb));
     if (value)

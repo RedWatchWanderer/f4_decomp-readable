@@ -83,13 +83,13 @@ extern unsigned int BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPer
 extern EnvmapSlot* BSDFCompositeShaderEnvmapAccumulator_sliceInfo;    // the envmap slots
 extern long* BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;          // one claim counter per slot
 
-class BSDFCompositeShaderEnvmapAccumulator
+class Texture
 {
 public:
     static unsigned int FindIndexForTexture(BSGraphics::Texture* apTexture);
 };
 
-unsigned int BSDFCompositeShaderEnvmapAccumulator::FindIndexForTexture(BSGraphics::Texture* apTexture)
+unsigned int Texture::FindIndexForTexture(BSGraphics::Texture* apTexture)
 {
     unsigned int uiCount = BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame_uValue_str;
     unsigned int uiOldestFrame = 0xffffffff;
@@ -172,14 +172,14 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;
 
 extern "C" unsigned int BSDFCompositeShaderEnvmapAccumulator_FindIndexForTexture(BSGraphics::Texture* apTexture);
 
-class BSDFCompositeShaderEnvmapAccumulator
+class Texture
 {
 public:
     static unsigned int AssignUsedTexture(BSGraphics::Texture* apTexture);
 };
 
 // src: PC_PDB_2019 0x14289c9f0
-unsigned int BSDFCompositeShaderEnvmapAccumulator::AssignUsedTexture(BSGraphics::Texture* apTexture)
+unsigned int Texture::AssignUsedTexture(BSGraphics::Texture* apTexture)
 {
     unsigned int result = 0xff;
     if (apTexture != 0)

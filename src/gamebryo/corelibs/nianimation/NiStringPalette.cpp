@@ -10,16 +10,16 @@
 // @f4 0x141c463f0
 namespace ns_NiStringPalette_LoadBinary {
 struct NiStream;
-struct Entry;
+struct NiBinaryStream;
 struct NiStringPalette;
 
 struct NiStream
 {
     uint8_t unknown000[0x398];
-    Entry* m_pkIstr;
+    NiBinaryStream* m_pkIstr;
 };
 
-struct Entry
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknownVirtual008();
@@ -28,7 +28,7 @@ struct Entry
     virtual void unknown020();
     virtual int64_t unknown028(void*, int);
 
-    int64_t unknown008;
+    int64_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStringPalette
@@ -47,25 +47,25 @@ void NiObject_LoadBinary(NiStringPalette*, NiStream*);  // NiObject::LoadBinary 
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
 void NiStringPalette::LoadBinary(NiStream* stream)
 {
-    Entry* entry;
+    NiBinaryStream* entry;
     int64_t value;
     void* object;
 
     NiObject_LoadBinary(this, stream);
     entry = stream->m_pkIstr;
     value = entry->unknown028(&this->m_uiAllocatedSize, 4);
-    entry->unknown008 = entry->unknown008 + value;
+    entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
     if (this->m_uiAllocatedSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiAllocatedSize);
         this->m_pcBuffer = object;
         entry = stream->m_pkIstr;
         value = entry->unknown028(object, this->m_uiAllocatedSize);
-        entry->unknown008 = entry->unknown008 + value;
+        entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
     }
     entry = stream->m_pkIstr;
     value = entry->unknown028(this->unknown01c, 4);
-    entry->unknown008 = entry->unknown008 + value;
+    entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
 }
 }   // namespace ns_NiStringPalette_LoadBinary
 
@@ -246,21 +246,21 @@ void CreateNS_NiStringPalette_Create(void)
 
 // @f4 0x141c466b0
 namespace ns_NiStringPalette_ctor {
-struct Object
+struct NiStringPalette
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned __int64 u10;
+	unsigned __int64 m_pcBuffer;
 	unsigned __int64 u18;
 };
 extern void* NiStringPalette_vftable[];
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(NiStringPalette* apThis);
 
-Object* NiStringPalette_ctor(Object* apThis)
+NiStringPalette* NiStringPalette_ctor(NiStringPalette* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiStringPalette_vftable;
-	apThis->u10 = 0;
+	apThis->m_pcBuffer = 0;
 	apThis->u18 = 0;
 	return apThis;
 }
@@ -285,13 +285,13 @@ uint64_t NiStringPalette_dtor(uint64_t self)
 
 // @f4 0x141c46720
 namespace ns_NiStringPalette_scalar_deleting_dtor {
-struct Object;
+struct NiStringPalette;
 
-struct Object
+struct NiStringPalette
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_pcBuffer; // +0x10
 };
 
 
@@ -304,10 +304,10 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 
-void* NiStringPalette_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiStringPalette_scalar_deleting_dtor(NiStringPalette* apArg1, int apArg2)
 {
     apArg1->m0 = NiStringPalette_vftable;
-    NiFree_NiMemoryDefines(apArg1->m10, apArg2);
+    NiFree_NiMemoryDefines(apArg1->m_pcBuffer, apArg2);
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)

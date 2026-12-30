@@ -129,17 +129,17 @@ ImageSpaceEffectHUDGlass* ImageSpaceEffectHUDGlass_ctor(ImageSpaceEffectHUDGlass
 
 // @f4 0x1428d6810
 namespace ns_ImageSpaceEffectHUDGlass_dtor {
-struct Object;
+struct ImageSpaceEffectHUDGlass;
 struct Object2;
 
-struct Object
+struct ImageSpaceEffectHUDGlass
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    void* m30; // +0x30
+    void* pEffectParamList_m_pBase; // +0x30
     uint8_t pad38[0x2];
-    unsigned short m3a; // +0x3a
-    unsigned short m3c; // +0x3c
+    unsigned short pEffectParamList_m_usSize; // +0x3a
+    unsigned short pEffectParamList_m_usESize; // +0x3c
 };
 
 struct Object2
@@ -150,28 +150,28 @@ struct Object2
 extern unsigned char ImageSpaceEffectHUDGlass_vftable[];
 void ImageSpaceEffect_dtor(void*);
 
-void ImageSpaceEffectHUDGlass_dtor(Object* apArg1)
+void ImageSpaceEffectHUDGlass_dtor(ImageSpaceEffectHUDGlass* apArg1)
 {
     apArg1->m0 = ImageSpaceEffectHUDGlass_vftable;
     int cur = 0;
     do
     {
-        if ((*(void**)((uint8_t*)apArg1->m30 + (((unsigned __int64)(unsigned int)cur) * 8))) != 0)
+        if ((*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)cur) * 8))) != 0)
         {
-            Object2* sub = (Object2*)(*(void**)((uint8_t*)apArg1->m30 + (((unsigned __int64)(unsigned int)cur) * 8)));
+            Object2* sub = (Object2*)(*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)cur) * 8)));
             sub->vf0(1);
-            if ((unsigned int)cur >= (unsigned int)apArg1->m3a)
+            if ((unsigned int)cur >= (unsigned int)apArg1->pEffectParamList_m_usSize)
             {
-                apArg1->m3a = cur + 1;
+                apArg1->pEffectParamList_m_usSize = cur + 1;
             }
             else
             {
-                if ((*(void**)((uint8_t*)apArg1->m30 + (((unsigned __int64)(unsigned int)cur) * 8))) != 0)
+                if ((*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)cur) * 8))) != 0)
                 {
-                    apArg1->m3c += 0xffff;
+                    apArg1->pEffectParamList_m_usESize += 0xffff;
                 }
             }
-            (*(void**)((uint8_t*)apArg1->m30 + (((unsigned __int64)(unsigned int)cur) * 8))) = 0;
+            (*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)cur) * 8))) = 0;
         }
         cur = cur + 1;
     } while ((cur) < 8);
@@ -319,9 +319,9 @@ ImageSpaceShaderParam* ImageSpaceEffectHUDGlass::SetupHelper(
 
 // @f4 0x1428d6a30
 namespace ns_ImageSpaceEffectHUDGlass_Setup {
-struct Object;
+struct ImageSpaceEffectHUDGlass;
 
-struct Object
+struct ImageSpaceEffectHUDGlass
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
@@ -333,7 +333,7 @@ void ImageSpaceShaderParam_SetPixelConstant_3(void*, int, void*, int);
 void* ImageSpaceEffect_SetEffectCount(void*, int);
 void* ImageSpaceEffectHUDGlass_SetupHelper(void*, void*, int, int, int, int, int);
 
-void ImageSpaceEffectHUDGlass_Setup(Object* apArg1, void* apArg2)
+void ImageSpaceEffectHUDGlass_Setup(ImageSpaceEffectHUDGlass* apArg1, void* apArg2)
 {
     ImageSpaceEffect_SetEffectCount(apArg1, 8);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&apArg1->m40, 4);
@@ -646,19 +646,19 @@ struct ScreenElements {
   unsigned size;
 };
 
-struct HUDGlassPass {
+struct ImageSpaceEffectHUDGlass {
   char passState[0xb0];
-  bool enlarged;
+  bool bClearMode;
   char renderState[0x57];
-  ScreenElements *elements;
-  bool active;
+  ScreenElements *pUIShaderFXInfoArray;
+  bool UsedQuads;
 };
 
-struct QuadBuffer {
+struct BSDynamicTriShape {
   char geometry[0x160];
-  unsigned triangleCount;
+  unsigned TriangleCount;
   char drawState[0x10];
-  unsigned firstTriangle;
+  unsigned uiFrameCount;
 };
 
 struct QuadVertex {
@@ -677,16 +677,16 @@ struct QuadVertex {
 extern bool bDoHUDQuads_uValue_str, b49909_warnOnce;
 extern float fHUDQuadsOffset_uValue_str, fSrcWidth, fSrcHeight;
 extern const __m128 anonymous_namespace_CreateQuadData_XMTwo, DirectX_g_XMNegativeOne, anonymous_namespace_CreateQuadData_g_XMNegateZW;
-extern QuadVertex *BSDynamicTriShape_LockDynamicData(QuadBuffer *);
-extern void BSDynamicTriShape_UnlockDynamicData(QuadBuffer *);
+extern QuadVertex *BSDynamicTriShape_LockDynamicData(BSDynamicTriShape *);
+extern void BSDynamicTriShape_UnlockDynamicData(BSDynamicTriShape *);
 extern unsigned short DirectX_PackedVector_XMConvertFloatToHalf(float);
 
-bool ImageSpaceEffectHUDGlass_UpdateGeometry(HUDGlassPass *pass, QuadBuffer *buffer) {
-  pass->active = false;
-  ScreenElements *elements = pass->elements;
+bool ImageSpaceEffectHUDGlass_UpdateGeometry(ImageSpaceEffectHUDGlass *pass, BSDynamicTriShape *buffer) {
+  pass->UsedQuads = false;
+  ScreenElements *elements = pass->pUIShaderFXInfoArray;
   if (elements && elements->size && bDoHUDQuads_uValue_str) {
-    pass->active = true;
-    float scale = pass->enlarged ? 2.0f : 1.0f;
+    pass->UsedQuads = true;
+    float scale = pass->bClearMode ? 2.0f : 1.0f;
     unsigned count = elements->size;
     scale *= fHUDQuadsOffset_uValue_str;
     __declspec(align(16)) float expansion[4] = {
@@ -701,7 +701,7 @@ bool ImageSpaceEffectHUDGlass_UpdateGeometry(HUDGlassPass *pass, QuadBuffer *buf
     for (unsigned i = 0; i < count; ++i)
       bounds[i] = _mm_add_ps(_mm_loadu_ps(elements->data[i].bounds), offset);
 
-    buffer->triangleCount = count * 2 < 2 ? 2 : count * 2;
+    buffer->TriangleCount = count * 2 < 2 ? 2 : count * 2;
     QuadVertex *vertices = BSDynamicTriShape_LockDynamicData(buffer);
     if (vertices) {
       unsigned one = DirectX_PackedVector_XMConvertFloatToHalf(1.0f);
@@ -713,7 +713,7 @@ bool ImageSpaceEffectHUDGlass_UpdateGeometry(HUDGlassPass *pass, QuadBuffer *buf
         unsigned short right = DirectX_PackedVector_XMConvertFloatToHalf(clip.m128_f32[1]);
         unsigned short top = DirectX_PackedVector_XMConvertFloatToHalf(clip.m128_f32[2]);
         unsigned short bottom = DirectX_PackedVector_XMConvertFloatToHalf(clip.m128_f32[3]);
-        const ScreenElement &element = pass->elements->data[i];
+        const ScreenElement &element = pass->pUIShaderFXInfoArray->data[i];
         unsigned color = element.packedColor();
         vertices->set(left, bottom, static_cast<unsigned short>(one), color);
         ++vertices;
@@ -725,10 +725,10 @@ bool ImageSpaceEffectHUDGlass_UpdateGeometry(HUDGlassPass *pass, QuadBuffer *buf
         ++vertices;
       }
       BSDynamicTriShape_UnlockDynamicData(buffer);
-      buffer->firstTriangle = 0;
+      buffer->uiFrameCount = 0;
     }
   }
-  return pass->active;
+  return pass->UsedQuads;
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_UpdateGeometry
 

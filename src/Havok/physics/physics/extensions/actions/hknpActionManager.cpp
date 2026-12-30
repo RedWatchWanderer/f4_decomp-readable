@@ -109,8 +109,8 @@ struct ActionArray {
 };
 
 // src: reasoned from the word array and bit count
-struct ActionBitField {
-    ActionBitField() : numBits(0) {}
+struct hkBitField {
+    hkBitField() : numBits(0) {}
 
     ActionArray<uint32_t> words;
     int numBits;
@@ -181,7 +181,7 @@ public:
 private:
     hknpWorld* world;
     ActionArray<hknpAction*> actions;
-    ActionBitField bodyFlags;
+    hkBitField bodyFlags;
     struct ExecutionState {
         ExecutionState() : actionState(0), stepState(0) {}
         void* actionState;
@@ -510,11 +510,11 @@ namespace ns_hknpActionManagerEx_unsubscribeFromWorld {
 
 
 
-struct hkSignal1 : hkSignal {};
+struct WorldDestroyedSignal : hkSignal {};
 struct hkSignal2 : hkSignal {};
 
 struct hknpWorldSignals {
-    hkSignal1 m_worldDestroyed;   // +0x00
+    WorldDestroyedSignal m_worldDestroyed;   // +0x00
     hkSignal2 m_worldShifted;     // +0x08
     char pad_010[0x38 - 0x10];
     hkSignal2 m_bodyDestroyed;    // +0x38
@@ -639,25 +639,25 @@ struct ChildVisitor {
     virtual void unk48(void* arg);
 };
 
-struct ChildNode {
+struct hknpActionManagerEx {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    ChildVisitor** children;
-    int childCount;
+    uint64_t m_world;
+    ChildVisitor** m_actions_m_data;
+    int m_actions_m_size;
 };
 
 struct ChildOwner {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    ChildNode* node;
+    hknpActionManagerEx* node;
 };
 
-void hknpActionManagerEx_onWorldShifted(ChildNode* node, uint64_t unused, void* arg)
+void hknpActionManagerEx_onWorldShifted(hknpActionManagerEx* node, uint64_t unused, void* arg)
 {
-    for (int i = 0; i < node->childCount; ++i) {
-        ChildVisitor* child = node->children[i];
+    for (int i = 0; i < node->m_actions_m_size; ++i) {
+        ChildVisitor* child = node->m_actions_m_data[i];
         child->unk48(arg);
     }
 }
@@ -1086,16 +1086,16 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 
 // @f4 0x1414d6320
 namespace ns_hknpActionManager_Signals_dtor {
-struct Object {
+struct Signals {
     uint8_t pad0[0x8];
     uintptr_t vtable;
 };
 
-void hkSignal_destroy(Object* obj);
+void hkSignal_destroy(Signals* obj);
 
-void hknpActionManager_Signals_dtor(Object* obj)
+void hknpActionManager_Signals_dtor(Signals* obj)
 {
-    hkSignal_destroy(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
+    hkSignal_destroy(reinterpret_cast<Signals*>(reinterpret_cast<uintptr_t>(obj) + 8));
     hkSignal_destroy(obj);
 }
 }   // namespace ns_hknpActionManager_Signals_dtor
@@ -1712,16 +1712,16 @@ struct TlsManager
     virtual void unk10(void* object, uint32_t value);
 };
 
-struct Object
+struct hknpActionManager
 {
     uint64_t unk00;
     uint16_t unk08;
     uint16_t unk0a;
 };
 
-void hknpActionManager_dtor(Object* object);
+void hknpActionManager_dtor(hknpActionManager* object);
 
-Object* hknpActionManager_scalar_deleting_dtor(Object* object, int flag)
+hknpActionManager* hknpActionManager_scalar_deleting_dtor(hknpActionManager* object, int flag)
 {
     hknpActionManager_dtor(object);
 
@@ -2036,7 +2036,7 @@ void hkArrayBase<hkRefPtr<hknpAction>>::clear()
 // @f4 0x1414d6c80
 namespace ns_hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_clearAndDeallocate {
 // Reference-counted object: 16-bit count next to a 16-bit size word (zero means not heap-counted).
-class CountedObject
+class hknpAction
 {
 public:
     virtual void Slot00();
@@ -2089,7 +2089,7 @@ inline MemoryAllocator& ContainerHeap()
 // Counted pointer; dropping it releases the object.
 struct CountedPointer
 {
-    CountedObject* object;
+    hknpAction* object;
 
     void Reset()
     {
@@ -2193,23 +2193,23 @@ extern "C" void hknpThreadSafetyCheck_acquireReadAccess(void* aSub);
 extern "C" void hknpThreadSafetyCheck_releaseReadAccess(void* aSub);
 
 // The owner.  src: reasoned name
-struct Self
+struct hknpWorld
 {
     char pad000[0x2c];
-    unsigned int m_u2c;   // 0x2c
+    unsigned int m_bodyManager_m_bodies_m_capacityAndFlags;   // 0x2c
     char pad030[0x660];
     char m_sub690[0x08];  // 0x690
 };
 
 // Rebuilds the sub-object and returns the masked flags.
 // src: reasoned name
-unsigned int hknpWorld_getBodyCapacity(Self* self)
+unsigned int hknpWorld_getBodyCapacity(hknpWorld* self)
 {
     struct SubHandle { void* m_pSub; };
     SubHandle handle;
     handle.m_pSub = (char*)self + 0x690;
     hknpThreadSafetyCheck_acquireReadAccess(handle.m_pSub);
-    unsigned int flags = self->m_u2c & 0x3fffffff;
+    unsigned int flags = self->m_bodyManager_m_bodies_m_capacityAndFlags & 0x3fffffff;
     hknpThreadSafetyCheck_releaseReadAccess(handle.m_pSub);
     return flags;
 }

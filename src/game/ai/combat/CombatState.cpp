@@ -287,22 +287,22 @@ void CombatState_dtor(int64_t *self)
 
 // @f4 0x14108c8f0
 namespace ns_CombatState_ChangeProcessLevel {
-struct CombatState_ChangeProcessLevel_Array {
-    void* data;
-    uint32_t capacity;
+struct CombatState {
+    void* UnreachableTargetArray_pBuffer;
+    uint32_t UnreachableTargetArray_iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t UnreachableTargetArray_iSize;
 };
 
-void BSTArrayHeapAllocator_Deallocate(CombatState_ChangeProcessLevel_Array* array);
+void BSTArrayHeapAllocator_Deallocate(CombatState* array);
 
 // Frees the array storage when requested and resets the element count.
-void CombatState_ChangeProcessLevel(CombatState_ChangeProcessLevel_Array* array, int unused, int release)
+void CombatState_ChangeProcessLevel(CombatState* array, int unused, int release)
 {
     if (release) {
-        if (array->data) {
+        if (array->UnreachableTargetArray_pBuffer) {
             BSTArrayHeapAllocator_Deallocate(array);
-            array->size = 0;
+            array->UnreachableTargetArray_iSize = 0;
         }
     }
 }
@@ -313,25 +313,25 @@ namespace ns_CombatState_UpdateLow {
 extern float AITimer_fTimer;
 extern float fCombatThreatRatioUpdateTime_uValue_str;
 
-struct Timer
+struct CombatState
 {
     void CombatState_UpdateLow();
     void CombatState_UpdateThreatRatio();
 
     char pad00[0xb0];
-    float time;         // 0xb0
-    float interval;     // 0xb4
+    float ThreatRatioUpdateTimer_fStartTime;         // 0xb0
+    float ThreatRatioUpdateTimer_fTargetTime;     // 0xb4
 };
 
-void Timer::CombatState_UpdateLow()
+void CombatState::CombatState_UpdateLow()
 {
-    if (AITimer_fTimer - time >= interval)
+    if (AITimer_fTimer - ThreatRatioUpdateTimer_fStartTime >= ThreatRatioUpdateTimer_fTargetTime)
     {
         CombatState_UpdateThreatRatio();
         float nextInterval = fCombatThreatRatioUpdateTime_uValue_str;
         float now = AITimer_fTimer;
-        time = now;
-        interval = nextInterval;
+        ThreatRatioUpdateTimer_fStartTime = now;
+        ThreatRatioUpdateTimer_fTargetTime = nextInterval;
     }
 }
 }   // namespace ns_CombatState_UpdateLow
@@ -348,32 +348,32 @@ struct CombatManager;
 extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
 void CombatDialogueManager_StartDialogue_CombatController(CombatManager* manager, CombatTarget* target, uint32_t type, uint32_t flags, bool force, float delay);
 
-struct CombatAlarm {
+struct CombatState {
     void CombatState_StartedRangedAttack();
 
     uint8_t unk00[0x18];
-    CombatTarget* target;
+    CombatTarget* pCombatController;
     uint8_t unk20[0x38];
-    uint32_t lastTime;
+    uint32_t fLastAttackTimeStamp;
 };
 
 // Records the time and raises the alarm for a valid target.
-void CombatAlarm::CombatState_StartedRangedAttack() {
+void CombatState::CombatState_StartedRangedAttack() {
     float now = AITimer_fTimer;
-    lastTime = *reinterpret_cast<uint32_t*>(&now);
-    if (CombatController_IsSearching(target)) {
-        CombatDialogueManager_StartDialogue_CombatController(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, target, 5, 0x40, false, fCombatDetectionDialogueLostAttackMinElapsedTime_uValue_str);
+    fLastAttackTimeStamp = *reinterpret_cast<uint32_t*>(&now);
+    if (CombatController_IsSearching(pCombatController)) {
+        CombatDialogueManager_StartDialogue_CombatController(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, pCombatController, 5, 0x40, false, fCombatDetectionDialogueLostAttackMinElapsedTime_uValue_str);
     }
 }
 }   // namespace ns_CombatState_StartedRangedAttack
 
 // @f4 0x14108cda0
 namespace ns_CombatState_FiredProjectile {
-struct FloatHolder {
-    uint64_t unk00;
+struct CombatState {
+    uint64_t UnreachableTargetArray_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pCombatController;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -381,15 +381,15 @@ struct FloatHolder {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    float value;
+    float fLastAttackTimeStamp;
 };
 
 extern float AITimer_fTimer;
 
-void CombatState_FiredProjectile(FloatHolder* holder)
+void CombatState_FiredProjectile(CombatState* holder)
 {
     float temp = AITimer_fTimer;
-    *(int*)&holder->value = (int)*(int*)&temp;
+    *(int*)&holder->fLastAttackTimeStamp = (int)*(int*)&temp;
 }
 }   // namespace ns_CombatState_FiredProjectile
 
@@ -401,11 +401,11 @@ void CombatState_ReloadingWeapon()
 
 // @f4 0x14108cdd0
 namespace ns_CombatState_PerformedMeleeAttack {
-struct FloatHolder {
-    uint64_t unk00;
+struct CombatState {
+    uint64_t UnreachableTargetArray_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pCombatController;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -413,15 +413,15 @@ struct FloatHolder {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    float value;
+    float fLastAttackTimeStamp;
 };
 
 extern float AITimer_fTimer;
 
-void CombatState_PerformedMeleeAttack(FloatHolder* holder)
+void CombatState_PerformedMeleeAttack(CombatState* holder)
 {
     float temp = AITimer_fTimer;
-    *(int*)&holder->value = (int)*(int*)&temp;
+    *(int*)&holder->fLastAttackTimeStamp = (int)*(int*)&temp;
 }
 }   // namespace ns_CombatState_PerformedMeleeAttack
 
@@ -430,24 +430,24 @@ namespace ns_CombatState_DamagedByAttacker {
 extern float AITimer_fTimer;
 extern const float fCombatContinousDamageTime_uValue_str;
 
-struct Obj {
+struct CombatState {
     char pad[0x5c];
-    float lastTime;
-    float other;
+    float fLastAttackedTimeStamp;
+    float fLastDamagedTimeStamp;
     char pad2[0x78 - 0x64];
-    float accum;
+    float fContinuousDamageTaken;
     void CombatState_DamagedByAttacker(float unused, float delta);
 };
 
 union Bits { float f; uint32_t u; };
-void Obj::CombatState_DamagedByAttacker(float unused, float delta) {
-    float t = AITimer_fTimer - lastTime;
-    float base = t >= fCombatContinousDamageTime_uValue_str ? 0.0f : accum;
-    accum = base + delta;
-    lastTime = AITimer_fTimer;
+void CombatState::CombatState_DamagedByAttacker(float unused, float delta) {
+    float t = AITimer_fTimer - fLastAttackedTimeStamp;
+    float base = t >= fCombatContinousDamageTime_uValue_str ? 0.0f : fContinuousDamageTaken;
+    fContinuousDamageTaken = base + delta;
+    fLastAttackedTimeStamp = AITimer_fTimer;
     Bits b;
-    b.f = delta > 0.0f ? AITimer_fTimer : other;
-    *(uint32_t*)&other = b.u;
+    b.f = delta > 0.0f ? AITimer_fTimer : fLastDamagedTimeStamp;
+    *(uint32_t*)&fLastDamagedTimeStamp = b.u;
 }
 }   // namespace ns_CombatState_DamagedByAttacker
 
@@ -1260,16 +1260,16 @@ namespace ns_CombatState_CheckTargetRecentlySeen {
 extern float AITimer_fTimer; // a running game time, in seconds
 
 // Reasoned name: true while fewer than 15 seconds have passed since the time stored at +0x48.
-struct CombatState_CheckTargetRecentlySeen_Owner
+struct CombatState
 {
     uint8_t unk00[0x48];
-    float   startTime; // 0x48
+    float   fTargetLastSeenTimeStamp; // 0x48
     bool    CombatState_CheckTargetRecentlySeen() const;
 };
 
-bool CombatState_CheckTargetRecentlySeen_Owner::CombatState_CheckTargetRecentlySeen() const
+bool CombatState::CombatState_CheckTargetRecentlySeen() const
 {
-    return AITimer_fTimer - startTime < 15.0f;
+    return AITimer_fTimer - fTargetLastSeenTimeStamp < 15.0f;
 }
 }   // namespace ns_CombatState_CheckTargetRecentlySeen
 
@@ -1295,7 +1295,7 @@ struct CalcBlock {
 };
 
 // The caller's input block, laid out identically to CalcBlock.
-struct InputBlock {
+struct BGSWorldLocation {
     float f0;
     float f4;
     float f8;
@@ -1303,20 +1303,20 @@ struct InputBlock {
 };
 
 // Stand-in for the owning object: the sub-object the callee updates is at +0x98.
-struct Owner {
+struct CombatState {
     char beforeSubObject[0x98];
-    CalcBlock subObject;
+    CalcBlock UnreachableLocations;
 };
 
 extern void BSTArray_Add_UnreachableLocation(void* subObject, CalcBlock* block, float factor);
 
-void CombatState_AddUnreachableLocation(Owner* self, const InputBlock* input) {
+void CombatState_AddUnreachableLocation(CombatState* self, const BGSWorldLocation* input) {
     CalcBlock block;
     block.f0 = input->f0;
     block.f4 = input->f4;
     block.f8 = input->f8;
     block.ptr = input->ptr;
-    BSTArray_Add_UnreachableLocation(&self->subObject, &block, AITimer_fTimer);
+    BSTArray_Add_UnreachableLocation(&self->UnreachableLocations, &block, AITimer_fTimer);
 }
 }   // namespace ns_CombatState_AddUnreachableLocation
 
@@ -1344,33 +1344,33 @@ uint8_t CombatState_BoostConfidence(uint64_t self)
 
 // @f4 0x14108e370
 namespace ns_CombatState_GetContinuousDamageTaken {
-struct Object;
+struct CombatState;
 
-struct Object
+struct CombatState
 {
 	char pad00[0x5c];
-	float f5c;
+	float fLastAttackedTimeStamp;
 	char pad60[0x18];
-	float f78;
+	float fContinuousDamageTaken;
 };
 
 extern float AITimer_fTimer;
 
-float CombatState_GetContinuousDamageTaken(Object* apThis)
+float CombatState_GetContinuousDamageTaken(CombatState* apThis)
 {
-	float f5c2 = AITimer_fTimer - apThis->f5c;
+	float f5c2 = AITimer_fTimer - apThis->fLastAttackedTimeStamp;
 	if ((f5c2) >= 1.0f)
 	{
 	return 0.0f;
 	}
-	return apThis->f78;
+	return apThis->fContinuousDamageTaken;
 }
 }   // namespace ns_CombatState_GetContinuousDamageTaken
 
 // @f4 0x14108e3a0
 namespace ns_CombatState_CheckShouldFlee {
 struct CombatState;
-struct Object2;
+struct CombatController;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -1379,22 +1379,22 @@ struct Object6;
 struct CombatState
 {
     uint8_t pad0[0x18];
-    Object2* pCombatController;
+    CombatController* pCombatController;
     uint8_t pad20[0x4f];
     unsigned char cCurrentConfidence;
     float fThreatRatio;
     float fConfidenceModifier;
 };
 
-struct Object2
+struct CombatController
 {
     uint8_t pad0[0x50];
-    void* m50;
+    void* pCombatInventory;
     uint8_t pad58[0x10];
-    int m68;
-    int m6c;
+    int hAttacker;
+    int hTarget;
     uint8_t pad70[0x108];
-    void* m178;
+    void* spCachedAttacker;
 };
 
 struct Object3
@@ -1584,10 +1584,10 @@ bool CombatState_CheckShouldFlee(CombatState* apThis)
     Object6* sub2;
     long result5;
     void* result6;
-    if (apThis->pCombatController->m6c != 0)
+    if (apThis->pCombatController->hTarget != 0)
     {
-        tmp = apThis->pCombatController->m68;
-        value = apThis->pCombatController->m178;
+        tmp = apThis->pCombatController->hAttacker;
+        value = apThis->pCombatController->spCachedAttacker;
         sub = (value != 0) ? (Object3*)&BSUntypedPointerHandle_21_5_hNull : (Object3*)&tmp;
         value3 = sub->m0;
         pair1.tmp2.m10 = value;
@@ -1608,7 +1608,7 @@ bool CombatState_CheckShouldFlee(CombatState* apThis)
             result2 = value6->vf126();
             if (result2 == 0)
             {
-                auto t1 = apThis->pCombatController->m50;
+                auto t1 = apThis->pCombatController->pCombatInventory;
                 result3 = CombatInventory_CalculateMaximumDPS(t1, 0);
                 if (result3 > 0.0f)
                 {
@@ -1920,19 +1920,19 @@ float CombatState_GetUnreachableTargetTime(void* unused1, void* unused2)
 
 // @f4 0x14108ec60
 namespace ns_CombatState_SaveGame {
-struct Point { float x, y, z; };
-struct Position { Point location; unsigned cellId; void* cell; };
+struct NiPoint3 { float x, y, z; };
+struct Position { NiPoint3 location; unsigned cellId; void* cell; };
 struct TimedPosition { Position position; float time; };
 struct Observation { void* target; Position position; float priority, time; };
 struct Array { BSTArrayHeapAllocator heap; BSTArrayBase base; };
-struct State {
-    Array observations;
-    void* owner;
+struct CombatState {
+    Array UnreachableTargetArray;
+    void* pCombatController;
     unsigned char flags[9];
-    unsigned mode;
-    Point origin, destination;
+    unsigned eTargetLOSLocation;
+    NiPoint3 origin, destination;
     float times[3];
-    float distance;
+    float fTargetVisibility;
     float timers[5];
     unsigned char enabled, priority, alert, status;
     float radius, duration, angle, confidence;
@@ -1940,37 +1940,37 @@ struct State {
     struct Interval { float start, finish; } intervals[2];
 };
 
-struct Writer;
-void BGSSaveGameBuffer_ExpandBuffer(Writer*, unsigned);
-void BGSSaveGameBuffer_SaveDataEndian(Writer*, const void*, unsigned, unsigned, unsigned);
-void BGSSaveGameBuffer_SaveFormID(Writer*, unsigned, bool);
-void BGSSaveGameBuffer_SaveVariableSizedValue(Writer*, unsigned);
-void BGSWorldLocation_SaveGame(Position*, Writer*);
-void AITimeStamp_SaveGame(float*, Writer*);
-void AITimer_SaveGame(State::Interval*, Writer*);
-void CombatUnreachableTarget_SaveGame(Observation*, Writer*);
+struct BGSSaveFormBuffer;
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer*, unsigned);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveFormBuffer*, const void*, unsigned, unsigned, unsigned);
+void BGSSaveGameBuffer_SaveFormID(BGSSaveFormBuffer*, unsigned, bool);
+void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveFormBuffer*, unsigned);
+void BGSWorldLocation_SaveGame(Position*, BGSSaveFormBuffer*);
+void AITimeStamp_SaveGame(float*, BGSSaveFormBuffer*);
+void AITimer_SaveGame(CombatState::Interval*, BGSSaveFormBuffer*);
+void CombatUnreachableTarget_SaveGame(Observation*, BGSSaveFormBuffer*);
 struct Target { void* vtable; long references; unsigned flags, id; };
-struct Writer {
+struct BGSSaveFormBuffer {
     void* vtable;
-    unsigned char* buffer;
+    unsigned char* Buffer;
     unsigned capacity, cursor;
     template<class T> void Write(T value) {
         unsigned end = cursor + sizeof(T);
         if (end > capacity) BGSSaveGameBuffer_ExpandBuffer(this, end);
-        *reinterpret_cast<T*>(buffer + cursor) = value;
+        *reinterpret_cast<T*>(Buffer + cursor) = value;
         cursor = end;
     }
-    void WritePoint(Point value) {
-        unsigned end = cursor + sizeof(Point);
+    void WritePoint(NiPoint3 value) {
+        unsigned end = cursor + sizeof(NiPoint3);
         if (end > capacity) BGSSaveGameBuffer_ExpandBuffer(this, end);
-        Point* out = reinterpret_cast<Point*>(buffer + cursor);
+        NiPoint3* out = reinterpret_cast<NiPoint3*>(Buffer + cursor);
         out->x = value.x;
         out->y = value.y;
         out->z = value.z;
         cursor = end;
     }
 };
-void CombatState_SaveGame(State* state, Writer* writer)
+void CombatState_SaveGame(CombatState* state, BGSSaveFormBuffer* writer)
 {
     writer->Write(state->flags[0]);
     writer->Write(state->flags[1]);
@@ -1981,10 +1981,10 @@ void CombatState_SaveGame(State* state, Writer* writer)
     writer->Write(state->flags[6]);
     writer->Write(state->flags[7]);
     writer->Write(state->flags[8]);
-    BGSSaveGameBuffer_SaveDataEndian(writer, &state->mode, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(writer, &state->eTargetLOSLocation, 4, 4, 0);
     writer->WritePoint(state->origin);
     writer->WritePoint(state->destination);
-    writer->Write(state->distance);
+    writer->Write(state->fTargetVisibility);
     writer->Write(state->confidence);
     writer->Write(state->alert);
     writer->Write(state->status);
@@ -2000,10 +2000,10 @@ void CombatState_SaveGame(State* state, Writer* writer)
     AITimeStamp_SaveGame(&state->timers[2], writer);
     AITimeStamp_SaveGame(&state->timers[3], writer);
     AITimeStamp_SaveGame(&state->timers[4], writer);
-    unsigned count = state->observations.base.size;
+    unsigned count = state->UnreachableTargetArray.base.size;
     BGSSaveGameBuffer_SaveVariableSizedValue(writer, count);
     for (unsigned i = 0; i < count; ++i)
-        CombatUnreachableTarget_SaveGame(static_cast<Observation*>(state->observations.heap.data) + i, writer);
+        CombatUnreachableTarget_SaveGame(static_cast<Observation*>(state->UnreachableTargetArray.heap.data) + i, writer);
     Array* positions = &state->positions;
     count = positions ? state->positions.base.size : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(writer, count);
@@ -2255,14 +2255,14 @@ bool CombatState_lambda_2306ea0c_operator_call(void* context, Interface* object,
 
 // @f4 0x14108f720
 namespace ns_CombatState_lambda_2306ea0c_helper_func_cdecl {
-struct Interface
+struct CombatThreat
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual uint32_t unknown010();
 };
 
-bool CombatState_lambda_2306ea0c_helper_func_cdecl(Interface* object, uint32_t value)
+bool CombatState_lambda_2306ea0c_helper_func_cdecl(CombatThreat* object, uint32_t value)
 {
     return object->unknown010() == value;
 }
@@ -3298,22 +3298,22 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct RefCounted {
+struct CombatThreat {
     virtual void Destroy();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct Holder {
-    RefCounted* object;
+    CombatThreat* object;
 };
 
 // Releases the held object, then frees the holder when the low flag bit is set.
 Holder* NiPointer_CombatThreat_scalar_deleting_dtor(Holder* holder, uint32_t flags)
 {
-    RefCounted* object = holder->object;
+    CombatThreat* object = holder->object;
     if (object) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
             object->DeleteThis();
     }
 
@@ -3580,17 +3580,17 @@ struct NiPoint3 {
 
 extern const NiPoint3 NiPoint3_ZERO;
 
-struct Location {
+struct BGSWorldLocation {
     NiPoint3 point;
     void* cell;
-    Location() : point(NiPoint3_ZERO), cell(0) {}
+    BGSWorldLocation() : point(NiPoint3_ZERO), cell(0) {}
 };
 
 class UnreachableLocation {
 public:
     UnreachableLocation() : location(), value(0) {}
 private:
-    Location location;
+    BGSWorldLocation location;
     unsigned value;
 };
 
@@ -3640,39 +3640,39 @@ void BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_DestructItems(RefCoun
 
 // @f4 0x141091680
 namespace ns_CombatGroup_GetMemberCombatStrength {
-struct Object;
+struct CombatGroup;
 
-struct Object
+struct CombatGroup
 {
 	char pad00[0x88];
-	float f88;
+	float fMemberCombatStrength;
 };
 
 void CombatGroup_UpdateCombatStrength();
 
-float CombatGroup_GetMemberCombatStrength(Object* apThis)
+float CombatGroup_GetMemberCombatStrength(CombatGroup* apThis)
 {
 	CombatGroup_UpdateCombatStrength();
-	return apThis->f88;
+	return apThis->fMemberCombatStrength;
 }
 }   // namespace ns_CombatGroup_GetMemberCombatStrength
 
 // @f4 0x1410916a0
 namespace ns_CombatGroup_GetTargetCombatStrength {
-struct Object;
+struct CombatGroup;
 
-struct Object
+struct CombatGroup
 {
 	char pad00[0x94];
-	float f94;
+	float fTargetCombatStrength;
 };
 
 void CombatGroup_UpdateCombatStrength();
 
-float CombatGroup_GetTargetCombatStrength(Object* apThis)
+float CombatGroup_GetTargetCombatStrength(CombatGroup* apThis)
 {
 	CombatGroup_UpdateCombatStrength();
-	return apThis->f94;
+	return apThis->fTargetCombatStrength;
 }
 }   // namespace ns_CombatGroup_GetTargetCombatStrength
 

@@ -42,13 +42,13 @@ struct QuestChildArray
     BSTArrayBase base;          // +0x10
 };
 
-struct LocalBGSStoryManagerQuestNode
+struct BGSStoryManagerQuestNode
 {
     uint8_t unk00[0x48];                  // +0x00
     QuestChildArray Children;   // +0x48
 };
 
-void BGSStoryManagerQuestNode_RemoveChild(LocalBGSStoryManagerQuestNode* self, LocalTESQuest* apChild)
+void BGSStoryManagerQuestNode_RemoveChild(BGSStoryManagerQuestNode* self, LocalTESQuest* apChild)
 {
     int32_t iIndex = -1;
     for (int32_t i = 0; (uint32_t)i < self->Children.base.size && iIndex == -1; ++i)
@@ -468,24 +468,24 @@ uint32_t BGSStoryManagerQuestNode::GetQuestFlags(TESQuest* quest) const
 namespace ns_BGSStoryManagerQuestNode_GetChild {
 // BGSStoryManagerQuestNode_GetChild: returns entry a_index of the pointer array whose data is at +0x48.
 // src: reasoned (name unknown)
-struct Object {
+struct BGSStoryManagerQuestNode {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t pParent;  // 28
+    uint64_t pPrevSibling;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    void**   data;  // 48
+    uint64_t Conditions;  // 40
+    void**   Children_pBuffer;  // 48
 
     void* BGSStoryManagerQuestNode_GetChild(uint32_t a_index);
 };
 
-void* Object::BGSStoryManagerQuestNode_GetChild(uint32_t a_index)
+void* BGSStoryManagerQuestNode::BGSStoryManagerQuestNode_GetChild(uint32_t a_index)
 {
-    return data[a_index];
+    return Children_pBuffer[a_index];
 }
 }   // namespace ns_BGSStoryManagerQuestNode_GetChild
 
@@ -2275,7 +2275,7 @@ ConcreteFormFactory<BGSStoryManagerQuestNode, 117>::~ConcreteFormFactory()
 
 // @f4 0x1407f7420
 namespace ns_BGSStoryManagerQuestNode_dtor {
-struct Object;
+struct BGSStoryManagerQuestNode;
 
 
 struct Member68_Object
@@ -2289,18 +2289,18 @@ struct Member98_Object
 };
 
 #pragma pack(push, 1)
-struct Object
+struct BGSStoryManagerQuestNode
 {
 	void** pVtable;
 	char pad08[0x38];
 	Member40_Object k40;
 	BSTArrayHeapAllocator k48;
-	unsigned int u58;
+	unsigned int Children_iSize;
 	char pad5c[0xc];
 	Member68_Object k68;
 	Member98_Object k98;
 	BSTArrayHeapAllocator kc8;
-	unsigned int ud8;
+	unsigned int ChildrenLastRunA_iSize;
 };
 #pragma pack(pop)
 
@@ -2309,27 +2309,27 @@ void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 void BSTScatterTableBase_dtor_TESQuest_float(void*);
 void BSTScatterTableBase_dtor_TESQuest_uint(void*);
-void BGSStoryManagerNodeBase_ClearData(Object*);
+void BGSStoryManagerNodeBase_ClearData(BGSStoryManagerQuestNode*);
 void TESCondition_dtor(void*);
-void TESForm_dtor(Object*);
+void TESForm_dtor(BGSStoryManagerQuestNode*);
 
-void BGSStoryManagerQuestNode_dtor(Object* apThis)
+void BGSStoryManagerQuestNode_dtor(BGSStoryManagerQuestNode* apThis)
 {
 	if (apThis->kc8.data)
 	{
 	apThis->kc8.Deallocate();
-	apThis->ud8 = 0;
+	apThis->ChildrenLastRunA_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->ud8);
+	BSTArrayBase_dtor(&apThis->ChildrenLastRunA_iSize);
 	BSTArrayHeapAllocator_dtor(&apThis->kc8);
 	BSTScatterTableBase_dtor_TESQuest_float(&apThis->k98);
 	BSTScatterTableBase_dtor_TESQuest_uint(&apThis->k68);
 	if (apThis->k48.data)
 	{
 	apThis->k48.Deallocate();
-	apThis->u58 = 0;
+	apThis->Children_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u58);
+	BSTArrayBase_dtor(&apThis->Children_iSize);
 	BSTArrayHeapAllocator_dtor(&apThis->k48);
 	apThis->pVtable = BGSStoryManagerNodeBase_vftable;
 	BGSStoryManagerNodeBase_ClearData(apThis);
@@ -2926,24 +2926,24 @@ void BSTScatterTableKernel_NoOpFunctor_TESQuest_float()
 // @f4 0x1407f7ef0
 namespace ns_BGSStoryManagerQuestNode_QChildCount {
 // Stand-in for the object whose int field at 0x58 is read.
-struct UnkObject {
+struct BGSStoryManagerQuestNode {
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
-    void* unk28;
-    void* unk30;
+    void* pParent;
+    void* pPrevSibling;
     void* unk38;
-    void* unk40;
-    void* unk48;
+    void* Conditions;
+    void* Children_pBuffer;
     void* unk50;
-    int unk58;
+    int Children_iSize;
 };
 
-int BGSStoryManagerQuestNode_QChildCount(UnkObject* self)
+int BGSStoryManagerQuestNode_QChildCount(BGSStoryManagerQuestNode* self)
 {
-    return self->unk58;
+    return self->Children_iSize;
 }
 }   // namespace ns_BGSStoryManagerQuestNode_QChildCount
 

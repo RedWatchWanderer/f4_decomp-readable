@@ -211,10 +211,10 @@ namespace
 
 // @f4 0x1417ed800
 namespace ns_Reader_pushBlock {
-struct Object;
+struct Reader;
 struct Object2;
 
-struct Object
+struct Reader
 {
     uint8_t pad0[0x100];
     unsigned char m100; // +0x100
@@ -232,7 +232,7 @@ void* hkArrayUtil_reserveMore(void*, Object2*, int);
 void* Reader_getString(void*, void*);
 void* hkXmlStreamParser_getBlockName(void*, void*);
 
-void* Reader_pushBlock(Object* apArg1)
+void* Reader_pushBlock(Reader* apArg1)
 {
     unsigned char tmp[16];
     void* result = hkXmlStreamParser_getBlockName(apArg1, tmp);
@@ -1352,15 +1352,15 @@ void* Reader_setReferencedObject(void* apArg1, Object2* apArg2, void* apArg3, Ob
 
 // @f4 0x1417ef420
 namespace ns_Reader_requireReferenceInfo {
-struct A0xfc38c227__ReferenceInfo
+struct ReferenceInfo
 {
-    uint64_t field00;
-    uint64_t field08;
-    uint32_t field10;
-    uint32_t field14;
-    uint64_t field18;
-    uint32_t field20;
-    uint32_t field24;
+    uint64_t m_object;
+    uint64_t m_arrayRefs_m_data;
+    uint32_t m_arrayRefs_m_size;
+    uint32_t m_arrayRefs_m_capacityAndFlags;
+    uint64_t m_objectRefs_m_data;
+    uint32_t m_objectRefs_m_size;
+    uint32_t m_objectRefs_m_capacityAndFlags;
 };
 
 struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator
@@ -1389,36 +1389,36 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern void* imp_TlsGetValue;
 
 extern "C" uint64_t hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(const hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator* map, uint64_t key, uint64_t defaultValue);
-extern "C" void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator* map, uint64_t key, A0xfc38c227__ReferenceInfo* value);
+extern "C" void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator* map, uint64_t key, ReferenceInfo* value);
 
 namespace
 {
 struct Reader
 {
-    A0xfc38c227__ReferenceInfo* _requireReferenceInfo(const char* key);
+    ReferenceInfo* _requireReferenceInfo(const char* key);
 };
 }
 
 // src: PC_PDB_2019 0x1417ef420
-A0xfc38c227__ReferenceInfo* Reader::_requireReferenceInfo(const char* key)
+ReferenceInfo* Reader::_requireReferenceInfo(const char* key)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator* map = (hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator*)(this + 0x110);
     uint64_t hashedKey = (uint64_t)key;
-    A0xfc38c227__ReferenceInfo* info = (A0xfc38c227__ReferenceInfo*)hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(map, hashedKey, 0);
+    ReferenceInfo* info = (ReferenceInfo*)hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(map, hashedKey, 0);
     if (info != 0)
         return info;
 
     ThreadHeap* heap = (ThreadHeap*)((void* (__stdcall*)(unsigned long))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
-    info = (A0xfc38c227__ReferenceInfo*)((void* (__stdcall*)(void*, size_t))heap->allocator->vtable->allocate)(heap->allocator, 0x28);
+    info = (ReferenceInfo*)((void* (__stdcall*)(void*, size_t))heap->allocator->vtable->allocate)(heap->allocator, 0x28);
     if (info != 0)
     {
-        info->field00 = 0;
-        (&info->field08)[0] = 0;
-        info->field10 = 0;
-        info->field14 = 0x80000000;
-        info->field18 = 0;
-        info->field20 = 0;
-        info->field24 = 0x80000000;
+        info->m_object = 0;
+        (&info->m_arrayRefs_m_data)[0] = 0;
+        info->m_arrayRefs_m_size = 0;
+        info->m_arrayRefs_m_capacityAndFlags = 0x80000000;
+        info->m_objectRefs_m_data = 0;
+        info->m_objectRefs_m_size = 0;
+        info->m_objectRefs_m_capacityAndFlags = 0x80000000;
     }
     else
     {
@@ -1775,18 +1775,18 @@ void* hkStringMap_ReferenceInfo_hkContainerHeapAllocator_ctor(void* pThis)
 
 // @f4 0x1417efc60
 namespace ns_hkSubString_ctor {
-struct Range {
-    const uint8_t* begin;
-    const uint8_t* end;
+struct hkSubString {
+    const uint8_t* m_start;
+    const uint8_t* m_end;
 };
 
 int hkString_strLen(const uint8_t* data);
 
-Range* hkSubString_ctor(Range* range, const uint8_t* data)
+hkSubString* hkSubString_ctor(hkSubString* range, const uint8_t* data)
 {
-    range->begin = data;
+    range->m_start = data;
     int length = hkString_strLen(data);
-    range->end = data + length;
+    range->m_end = data + length;
     return range;
 }
 }   // namespace ns_hkSubString_ctor
@@ -1983,18 +1983,18 @@ void hkStorageStringMap_int_hkContainerHeapAllocator_dtor(void* apArg1)
 
 // @f4 0x1417eff40
 namespace ns_ReferenceInfo_dtor {
-struct Object;
+struct ReferenceInfo;
 struct Object2;
 
-struct Object
+struct ReferenceInfo
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
+    void* m_arrayRefs_m_data; // +0x8
+    int m_arrayRefs_m_size; // +0x10
+    int m_arrayRefs_m_capacityAndFlags; // +0x14
+    void* m_objectRefs_m_data; // +0x18
+    int m_objectRefs_m_size; // +0x20
+    int m_objectRefs_m_capacityAndFlags; // +0x24
 };
 
 struct Object2
@@ -2008,32 +2008,32 @@ struct Object2
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void ReferenceInfo_dtor(Object* apArg1)
+void ReferenceInfo_dtor(ReferenceInfo* apArg1)
 {
-    int value = apArg1->m24;
-    apArg1->m20 = 0;
+    int value = apArg1->m_objectRefs_m_capacityAndFlags;
+    apArg1->m_objectRefs_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m18, (value & 0x3fffffff) * 0x10);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_objectRefs_m_data, (value & 0x3fffffff) * 0x10);
     }
-    apArg1->m18 = 0;
-    apArg1->m24 = 0x80000000;
-    int value2 = (&apArg1->m14)[0];
-    apArg1->m10 = 0;
+    apArg1->m_objectRefs_m_data = 0;
+    apArg1->m_objectRefs_m_capacityAndFlags = 0x80000000;
+    int value2 = (&apArg1->m_arrayRefs_m_capacityAndFlags)[0];
+    apArg1->m_arrayRefs_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m8, (value2 & 0x3fffffff) * 0x10);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_arrayRefs_m_data, (value2 & 0x3fffffff) * 0x10);
     }
-    (&apArg1->m14)[0] = 0x80000000;
-    apArg1->m8 = 0;
+    (&apArg1->m_arrayRefs_m_capacityAndFlags)[0] = 0x80000000;
+    apArg1->m_arrayRefs_m_data = 0;
 }
 }   // namespace ns_ReferenceInfo_dtor
 
 // @f4 0x1417effd0
 namespace ns_hkXmlLexAnalyzer_dtor {
-struct Object;
+struct hkXmlLexAnalyzer;
 
-struct Object
+struct hkXmlLexAnalyzer
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -2043,7 +2043,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkParserBuffer_dtor(void*);
 
-void* hkXmlLexAnalyzer_dtor(Object* apArg1)
+void* hkXmlLexAnalyzer_dtor(hkXmlLexAnalyzer* apArg1)
 {
     hkParserBuffer_dtor(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;
@@ -2332,7 +2332,7 @@ namespace ns_hkArrayBase_hkXmlStreamParser_SubString_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -2341,7 +2341,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkXmlStreamParser_SubString_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkXmlStreamParser_SubString_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -2571,16 +2571,16 @@ void hkArrayBase_hkDataObject_pushBack(PtrArray* array, void* lock, RefCounted**
 
 // @f4 0x1417f04a0
 namespace ns_ReferenceInfo_assign {
-struct RefCounted {
+struct hkDataObjectImpl {
     virtual void unk00(int flags) = 0;
     uint16_t refCount16;
     uint16_t unk0a;
-    long refCount;
+    long m_count;
 };
 
-struct Object {
-    void* obj;
-    uint32_t unk08;
+struct hkDataArray_Value {
+    void* m_impl;
+    uint32_t m_index;
     uint32_t unk0c;
 };
 
@@ -2589,40 +2589,40 @@ struct Entry2 {
     uint64_t unk08;
 };
 
-struct Owner {
-    RefCounted* shared;
-    Object* entries;
-    int32_t entryCount;
-    uint32_t unk14;
-    Entry2* entries2;
-    int32_t entry2Count;
+struct ReferenceInfo {
+    hkDataObjectImpl* m_object;
+    hkDataArray_Value* m_arrayRefs_m_data;
+    int32_t m_arrayRefs_m_size;
+    uint32_t m_arrayRefs_m_capacityAndFlags;
+    Entry2* m_objectRefs_m_data;
+    int32_t m_objectRefs_m_size;
 };
 
-void ReferenceInfo_assign(Owner* owner)
+void ReferenceInfo_assign(ReferenceInfo* owner)
 {
     int i = 0;
-    for (; i < owner->entryCount; i++) {
-        RefCounted* shared = owner->shared;
+    for (; i < owner->m_arrayRefs_m_size; i++) {
+        hkDataObjectImpl* shared = owner->m_object;
         if (shared) {
             ++shared->refCount16;
-            ++shared->refCount;
+            ++shared->m_count;
         }
-        Object* entry = &owner->entries[i];
-        void* obj = entry->obj;
-        void** vtable = *(void***)obj;
-        ((void(__fastcall*)(void*, uint32_t, RefCounted*))vtable[0xb0 / 8])(obj, entry->unk08, shared);
+        hkDataArray_Value* entry = &owner->m_arrayRefs_m_data[i];
+        void* m_impl = entry->m_impl;
+        void** vtable = *(void***)m_impl;
+        ((void(__fastcall*)(void*, uint32_t, hkDataObjectImpl*))vtable[0xb0 / 8])(m_impl, entry->m_index, shared);
         if (shared) {
             --shared->refCount16;
-            if (--shared->refCount == 0)
+            if (--shared->m_count == 0)
                 shared->unk00(1);
         }
     }
 
-    for (int j = 0; j < owner->entry2Count; j++) {
-        Entry2* entry = &owner->entries2[j];
+    for (int j = 0; j < owner->m_objectRefs_m_size; j++) {
+        Entry2* entry = &owner->m_objectRefs_m_data[j];
         void* obj = entry->obj;
         void** vtable = *(void***)obj;
-        ((void(__fastcall*)(void*, uint64_t, RefCounted*))vtable[0xb8 / 8])(obj, entry->unk08, owner->shared);
+        ((void(__fastcall*)(void*, uint64_t, hkDataObjectImpl*))vtable[0xb8 / 8])(obj, entry->unk08, owner->m_object);
     }
 }
 }   // namespace ns_ReferenceInfo_assign
@@ -2998,37 +2998,37 @@ void hkArray_hkDataObject_hkContainerHeapAllocator_pushBack(RefArray* array, Ref
 namespace ns_ReferenceInfo_remember_hkDataArray_Value {
 struct QwordArray;
 
-struct PairEntry
+struct hkDataArray_Value
 {
-    uint64_t unk00;
+    uint64_t m_impl;
     uint64_t unk08;
 };
 
 struct PairArray
 {
-    PairEntry* data;
+    hkDataArray_Value* data;
     int32_t size;
     uint32_t capacityBits;
 };
 
-struct PairArrayOwner
+struct ReferenceInfo
 {
     uint32_t unk00;
     uint32_t unk04;
-    PairArray array;
+    PairArray m_arrayRefs;
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void ReferenceInfo_remember_hkDataArray_Value(PairArrayOwner* owner, const PairEntry* entry)
+void ReferenceInfo_remember_hkDataArray_Value(ReferenceInfo* owner, const hkDataArray_Value* entry)
 {
-    PairArray* array = &owner->array;
+    PairArray* array = &owner->m_arrayRefs;
 
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x10);
 
-    PairEntry* slot = array->data + array->size;
+    hkDataArray_Value* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 
@@ -3040,38 +3040,38 @@ void ReferenceInfo_remember_hkDataArray_Value(PairArrayOwner* owner, const PairE
 namespace ns_ReferenceInfo_remember_hkDataObject_Value {
 struct QwordArray;
 
-struct PairEntry
+struct hkDataObject_Value
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_impl;
+    uint64_t m_handle;
 };
 
 struct PairArray
 {
-    PairEntry* data;
+    hkDataObject_Value* data;
     int32_t size;
     uint32_t capacityBits;
 };
 
-struct PairArrayOwner
+struct ReferenceInfo
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_object;
+    uint64_t m_arrayRefs_m_data;
     uint64_t unk10;
-    PairArray array;
+    PairArray m_objectRefs;
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void ReferenceInfo_remember_hkDataObject_Value(PairArrayOwner* owner, const PairEntry* entry)
+void ReferenceInfo_remember_hkDataObject_Value(ReferenceInfo* owner, const hkDataObject_Value* entry)
 {
-    PairArray* array = &owner->array;
+    PairArray* array = &owner->m_objectRefs;
 
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x10);
 
-    PairEntry* slot = array->data + array->size;
+    hkDataObject_Value* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 

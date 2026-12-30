@@ -43,22 +43,22 @@ void* hkbnpSerializedRagdollInterface_getClassType()
 
 // @f4 0x141734ad0
 namespace ns_hkbnpSerializedRagdollInterface_ctor {
-struct Object;
+struct hkbnpSerializedRagdollInterface;
 
-struct Object
+struct hkbnpSerializedRagdollInterface
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* pRagdollData; // +0x10
 };
 
 extern unsigned char hkbnpSerializedRagdollInterface_vftable[];
 
-Object* hkbnpSerializedRagdollInterface_ctor(Object* apArg1, void* apArg2)
+hkbnpSerializedRagdollInterface* hkbnpSerializedRagdollInterface_ctor(hkbnpSerializedRagdollInterface* apArg1, void* apArg2)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = apArg2;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->pRagdollData = apArg2;
     apArg1->m0 = hkbnpSerializedRagdollInterface_vftable;
     return apArg1;
 }
@@ -215,15 +215,15 @@ extern "C" bool hkbnpSerializedRagdollInterface_isRigidBodyDisabled()
 
 // @f4 0x141734ce0
 namespace ns_hkbnpSerializedRagdollInterface_addRagdollToWorld {
-struct Object;
+struct hkbPhysicsInterface;
 
-struct Object
+struct hkbPhysicsInterface
 {
     int m0; // +0x0
 };
 
 
-Object* hkbnpSerializedRagdollInterface_addRagdollToWorld(void* apArg1, Object* apArg2)
+hkbPhysicsInterface* hkbnpSerializedRagdollInterface_addRagdollToWorld(void* apArg1, hkbPhysicsInterface* apArg2)
 {
     apArg2->m0 = 1;
     return apArg2;
@@ -360,14 +360,14 @@ void* hkbnpRagdollScaledSkeleton_getClassType()
 namespace ns_BSRagdollUtils_GetNPRagdollInterface {
 extern uint8_t hkbnpSerializedRagdollInterfaceClass_sInstance;
 
-struct QueryObject
+struct hkbRagdollInterface
 {
     virtual void unk00();
     virtual void unk08();
     virtual void* unk10();
 };
 
-QueryObject* BSRagdollUtils_GetNPRagdollInterface(QueryObject* object)
+hkbRagdollInterface* BSRagdollUtils_GetNPRagdollInterface(hkbRagdollInterface* object)
 {
     if (object != 0)
     {
@@ -767,9 +767,9 @@ void BSTScatterTableBase_dtor_short_BSTScatterTableHeapAllocator(Object* apArg1)
 
 // @f4 0x141735740
 namespace ns_hkbnpRagdollSkeletonRemapData_dtor {
-struct Object;
+struct hkbnpRagdollSkeletonRemapData;
 
-struct Object
+struct hkbnpRagdollSkeletonRemapData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -779,7 +779,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void BSTScatterTableBase_dtor_short_BSTScatterTableHeapAllocator(void*);
 
-void* hkbnpRagdollSkeletonRemapData_dtor(Object* apArg1)
+void* hkbnpRagdollSkeletonRemapData_dtor(hkbnpRagdollSkeletonRemapData* apArg1)
 {
     BSTScatterTableBase_dtor_short_BSTScatterTableHeapAllocator(&apArg1->m18);
     apArg1->m0 = hkBaseObject_vftable;
@@ -876,11 +876,11 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1417358d0
 namespace ns_hkbnpRagdollSkeletonRemapData_scalar_deleting_dtor {
-struct Object;
+struct hkbnpRagdollSkeletonRemapData;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkbnpRagdollSkeletonRemapData
 {
     void* m0; // +0x0
     uint8_t pad8[0x2];
@@ -906,7 +906,7 @@ extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkBaseObject_vftable[];
 void* BSTScatterTableBase_dtor_short_BSTScatterTableHeapAllocator(void*, int);
 
-void* hkbnpRagdollSkeletonRemapData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* hkbnpRagdollSkeletonRemapData_scalar_deleting_dtor(hkbnpRagdollSkeletonRemapData* apArg1, int apArg2)
 {
     BSTScatterTableBase_dtor_short_BSTScatterTableHeapAllocator(&apArg1->m18, apArg2);
     apArg1->m0 = hkBaseObject_vftable;

@@ -17,13 +17,13 @@
 namespace ns_BTar_SourceFile_ctor_BSBTar {
 void BSFixedString_ctor_2(void* object, void* source);
 
-struct Pair {
+struct SourceFile {
     char first[8];   // 00
     char second[8];  // 08
 };
 
 // src: reasoned; copies the source into both halves (BSFixedString_ctor_2) and returns the pair. Name unknown.
-Pair* BTar_SourceFile_ctor_BSBTar(Pair* pair, void* source)
+SourceFile* BTar_SourceFile_ctor_BSBTar(SourceFile* pair, void* source)
 {
     BSFixedString_ctor_2(pair, source);
     BSFixedString_ctor_2(pair->second, source);
@@ -167,15 +167,15 @@ namespace ns_WriteFile {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
-struct LocalBSFixedString
+struct BSFixedString
 {
-    uint64_t data;
+    uint64_t pData;
 };
 
 struct BTar_SourceFile
 {
-    LocalBSFixedString FileOnDisk;
-    LocalBSFixedString TarName;
+    BSFixedString FileOnDisk;
+    BSFixedString TarName;
 };
 
 struct BSSystemFileStorage
@@ -183,10 +183,10 @@ struct BSSystemFileStorage
     uint64_t pad00[8];
 };
 
-struct BSStorageDefs_StreamBuffer
+struct StreamBuffer
 {
     uint64_t pad00[2];
-    uint64_t* writePos;
+    uint64_t* pHead;
 };
 
 typedef uint32_t (*BSStorageWriteFn)(void*, uint64_t, const void*);
@@ -195,12 +195,12 @@ struct BSStorage
 {
     BSStorageWriteFn* vtable;
     uint64_t pad08;
-    BSStorageDefs_StreamBuffer* upStreamBuffer;
+    StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
     uint8_t pad19[7];
 };
 
-const char* BSFixedString_QString(const LocalBSFixedString* str);
+const char* BSFixedString_QString(const BSFixedString* str);
 uint32_t BSStorage_WriteString(BSStorage* storage, const char* text, bool flush);
 uint32_t BSStorage_PrepareStreamBuffer(BSStorage* storage, uint64_t size);
 void BSSystemFileStorage_ctor(BSSystemFileStorage* file, const char* path, uint32_t flags, uint32_t mode);
@@ -236,9 +236,9 @@ uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
             status = BSStorage_PrepareStreamBuffer(&aBTarFile, 8);
             if (status == 0)
             {
-                BSStorageDefs_StreamBuffer* streamBuffer = aBTarFile.upStreamBuffer;
-                *streamBuffer->writePos = value;
-                streamBuffer->writePos += 1;
+                StreamBuffer* streamBuffer = aBTarFile.upStreamBuffer;
+                *streamBuffer->pHead = value;
+                streamBuffer->pHead += 1;
             }
         }
         else

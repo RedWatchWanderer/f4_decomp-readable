@@ -2551,8 +2551,8 @@ public:
     bool GetMenuOpen(const BSFixedString& name);
 };
 
-struct MenuModeMessage {
-    explicit MenuModeMessage(const BSFixedString& name) : menuName(name), entering(true) {}
+struct MenuModeCounterChangedEvent {
+    explicit MenuModeCounterChangedEvent(const BSFixedString& name) : menuName(name), entering(true) {}
 
     BSFixedString menuName;
     bool entering;
@@ -2563,7 +2563,7 @@ class MenuModeEventSource;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern MenuModeEventSource MenuModeHandler_MenuListener;
 
-void MenuModeHandler_MenuModeCounterListener_ProcessEvent(MenuModeEventSource* source, const MenuModeMessage& message, bool defer);
+void MenuModeHandler_MenuModeCounterListener_ProcessEvent(MenuModeEventSource* source, const MenuModeCounterChangedEvent& message, bool defer);
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2588,7 +2588,7 @@ public:
 struct NotifyOpenMenu {
     BSContainer::ForEachResult operator()(const BSFixedString& menu) const {
         if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->GetMenuOpen(menu)) {
-            MenuModeMessage message(menu);
+            MenuModeCounterChangedEvent message(menu);
             MenuModeHandler_MenuModeCounterListener_ProcessEvent(&MenuModeHandler_MenuListener, message, false);
         }
         return BSContainer::kContinue;

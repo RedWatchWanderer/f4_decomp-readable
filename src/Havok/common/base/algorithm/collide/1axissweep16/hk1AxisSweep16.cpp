@@ -12,14 +12,14 @@
 
 // @f4 0x1419e28e0
 namespace ns_hkMemoryAllocator_bufAlloc_hkRadixSort_SortData16 {
-struct Object {
+struct hkMemoryAllocator {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
     virtual void* unknown018(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkRadixSort_SortData16(Object* object, int& value)
+void* hkMemoryAllocator_bufAlloc_hkRadixSort_SortData16(hkMemoryAllocator* object, int& value)
 {
     int scaled = value * 4;
     void* result = object->unknown018(&scaled);
@@ -56,14 +56,14 @@ template hkAabb16* hkMemoryAllocator::_bufAlloc<hkAabb16>(int&);
 
 // @f4 0x1419e2960
 namespace ns_hkMemoryAllocator_bufAlloc_hkAabb24_16_24_WithKey {
-struct Object {
+struct hkMemoryAllocator {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
     virtual void* unknown018(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkAabb24_16_24_WithKey(Object* object, uint32_t& value)
+void* hkMemoryAllocator_bufAlloc_hkAabb24_16_24_WithKey(hkMemoryAllocator* object, uint32_t& value)
 {
     int scaled = value << 5;
     void* result = object->unknown018(&scaled);
@@ -185,17 +185,17 @@ hk1AxisSweepT_scanList<1, unsigned short, hkAabb16>(
 
 // @f4 0x1419e2ca0
 namespace ns_hk1AxisSweepT_scanList_1_unsigned_int_hkAabb16 {
-struct LocalHkAabb16 {
+struct hkAabb16 {
     uint16_t m_min[3];
     uint16_t m_key;
     uint16_t m_max[3];
     uint16_t m_keyHi;
 };
 
-static __forceinline uint32_t getKey(const LocalHkAabb16& a) {
+static __forceinline uint32_t getKey(const hkAabb16& a) {
     return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_keyHi) << 16);
 }
-static __forceinline uint64_t yzDisjoint(const LocalHkAabb16& a, const LocalHkAabb16& b) {
+static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
     uint32_t amin = *reinterpret_cast<const uint32_t*>(&a.m_min[1]);
     uint32_t amax = *reinterpret_cast<const uint32_t*>(&a.m_max[1]);
     uint32_t bmin = *reinterpret_cast<const uint32_t*>(&b.m_min[1]);
@@ -206,8 +206,8 @@ static __forceinline uint64_t yzDisjoint(const LocalHkAabb16& a, const LocalHkAa
 // 4-way unrolled 1-axis sweep scan against hkAabb16 list emitting swapped 32-bit key pairs.
 // src: PC_PDB_2019 0x1419e2ca0
 KeyPair* hk1AxisSweepT_scanList(
-    const LocalHkAabb16& pa,
-    const LocalHkAabb16* __restrict pb,
+    const hkAabb16& pa,
+    const hkAabb16* __restrict pb,
     KeyPair* __restrict pairsOut,
     const KeyPair* __restrict pairsEnd,
     int& numPairsSkipped)
@@ -493,17 +493,17 @@ hk1AxisSweepT_scanList<0, unsigned short, hkAabb16>(
 
 // @f4 0x1419e3160
 namespace ns_hk1AxisSweepT_scanList_0_unsigned_int_hkAabb16 {
-struct LocalHkAabb16 {
+struct hkAabb16 {
     uint16_t m_min[3];
     uint16_t m_key;
     uint16_t m_max[3];
-    uint16_t m_keyHi;
+    uint16_t m_key1;
 };
 
-static __forceinline uint32_t getKey(const LocalHkAabb16& a) {
-    return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_keyHi) << 16);
+static __forceinline uint32_t getKey(const hkAabb16& a) {
+    return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_key1) << 16);
 }
-static __forceinline uint64_t yzDisjoint(const LocalHkAabb16& a, const LocalHkAabb16& b) {
+static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
     uint32_t amin = *reinterpret_cast<const uint32_t*>(&a.m_min[1]);
     uint32_t amax = *reinterpret_cast<const uint32_t*>(&a.m_max[1]);
     uint32_t bmin = *reinterpret_cast<const uint32_t*>(&b.m_min[1]);
@@ -514,8 +514,8 @@ static __forceinline uint64_t yzDisjoint(const LocalHkAabb16& a, const LocalHkAa
 // 4-way unrolled 1-axis sweep scan against hkAabb16 list emitting 32-bit key pairs.
 // src: PC_PDB_2019 0x1419e3160
 KeyPair* hk1AxisSweepT_scanList(
-    const LocalHkAabb16& pa,
-    const LocalHkAabb16* __restrict pb,
+    const hkAabb16& pa,
+    const hkAabb16* __restrict pb,
     KeyPair* __restrict pairsOut,
     const KeyPair* __restrict pairsEnd,
     int& numPairsSkipped)
@@ -699,11 +699,11 @@ hk1AxisSweepT_scanList<0, unsigned int, hkAabb24_16_24_WithKey>(
 
 // @f4 0x1419e34a0
 namespace ns_hk1AxisSweepT_scanListPadding2_1_unsigned_short_hkAabb16 {
-struct LocalHkAabb16 {
+struct hkAabb16 {
     uint16_t m_min[3];
     uint16_t m_key;
     uint16_t m_max[3];
-    uint16_t m_keyHi;
+    uint16_t m_key1;
 };
 
 struct KeyPair {
@@ -711,7 +711,7 @@ struct KeyPair {
     uint16_t m_keyB;
 };
 
-static __forceinline uint64_t yzDisjoint(const LocalHkAabb16& a, const LocalHkAabb16& b) {
+static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
     uint32_t amin = *reinterpret_cast<const uint32_t*>(&a.m_min[1]);
     uint32_t amax = *reinterpret_cast<const uint32_t*>(&a.m_max[1]);
     uint32_t bmin = *reinterpret_cast<const uint32_t*>(&b.m_min[1]);
@@ -722,8 +722,8 @@ static __forceinline uint64_t yzDisjoint(const LocalHkAabb16& a, const LocalHkAa
 // 2-way unrolled 1-axis sweep scan against hkAabb16 list emitting swapped 16-bit key pairs.
 // src: PC_PDB_2019 0x1419e34a0
 KeyPair* hk1AxisSweepT_scanListPadding2(
-    const LocalHkAabb16& pa,
-    const LocalHkAabb16* __restrict pb,
+    const hkAabb16& pa,
+    const hkAabb16* __restrict pb,
     KeyPair* __restrict pairsOut,
     const KeyPair* __restrict pairsEnd,
     int& numPairsSkipped)
@@ -760,17 +760,17 @@ KeyPair* hk1AxisSweepT_scanListPadding2(
 
 // @f4 0x1419e3580
 namespace ns_hk1AxisSweepT_scanListPadding2_1_unsigned_int_hkAabb16 {
-struct LocalHkAabb16 {
+struct hkAabb16 {
     uint16_t m_min[3];
     uint16_t m_key;
     uint16_t m_max[3];
     uint16_t m_keyHi;
 };
 
-static __forceinline uint32_t getKey(const LocalHkAabb16& a) {
+static __forceinline uint32_t getKey(const hkAabb16& a) {
     return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_keyHi) << 16);
 }
-static __forceinline uint64_t yzDisjoint(const LocalHkAabb16& a, const LocalHkAabb16& b) {
+static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
     uint32_t amin = *reinterpret_cast<const uint32_t*>(&a.m_min[1]);
     uint32_t amax = *reinterpret_cast<const uint32_t*>(&a.m_max[1]);
     uint32_t bmin = *reinterpret_cast<const uint32_t*>(&b.m_min[1]);
@@ -781,8 +781,8 @@ static __forceinline uint64_t yzDisjoint(const LocalHkAabb16& a, const LocalHkAa
 // 2-way unrolled 1-axis sweep scan against hkAabb16 list emitting swapped 32-bit key pairs.
 // src: PC_PDB_2019 0x1419e3580
 KeyPair* hk1AxisSweepT_scanListPadding2(
-    const LocalHkAabb16& pa,
-    const LocalHkAabb16* __restrict pb,
+    const hkAabb16& pa,
+    const hkAabb16* __restrict pb,
     KeyPair* __restrict pairsOut,
     const KeyPair* __restrict pairsEnd,
     int& numPairsSkipped)
@@ -1003,17 +1003,17 @@ hk1AxisSweepT_scanListPadding2<0, unsigned short, hkAabb16>(
 
 // @f4 0x1419e3850
 namespace ns_hk1AxisSweepT_scanListPadding2_0_unsigned_int_hkAabb16 {
-struct LocalHkAabb16 {
+struct hkAabb16 {
     uint16_t m_min[3];
     uint16_t m_key;
     uint16_t m_max[3];
     uint16_t m_keyHi;
 };
 
-static __forceinline uint32_t getKey(const LocalHkAabb16& a) {
+static __forceinline uint32_t getKey(const hkAabb16& a) {
     return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_keyHi) << 16);
 }
-static __forceinline uint64_t yzDisjoint(const LocalHkAabb16& a, const LocalHkAabb16& b) {
+static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
     uint32_t amin = *reinterpret_cast<const uint32_t*>(&a.m_min[1]);
     uint32_t amax = *reinterpret_cast<const uint32_t*>(&a.m_max[1]);
     uint32_t bmin = *reinterpret_cast<const uint32_t*>(&b.m_min[1]);
@@ -1024,8 +1024,8 @@ static __forceinline uint64_t yzDisjoint(const LocalHkAabb16& a, const LocalHkAa
 // 2-way unrolled 1-axis sweep scan against hkAabb16 list emitting 32-bit key pairs.
 // src: PC_PDB_2019 0x1419e3850
 KeyPair* hk1AxisSweepT_scanListPadding2(
-    const LocalHkAabb16& pa,
-    const LocalHkAabb16* __restrict pb,
+    const hkAabb16& pa,
+    const hkAabb16* __restrict pb,
     KeyPair* __restrict pairsOut,
     const KeyPair* __restrict pairsEnd,
     int& numPairsSkipped)
@@ -1062,14 +1062,14 @@ KeyPair* hk1AxisSweepT_scanListPadding2(
 
 // @f4 0x1419e3960
 namespace ns_hk1AxisSweepT_scanListPadding2_0_unsigned_int_hkAabb24_16_24_WithKey {
-struct LocalHkAabb24_16_24_WithKey {
+struct hkAabb24_16_24_WithKey {
     uint32_t m_min[2];
     uint32_t m_max[2];
     uint32_t m_key;
     uint32_t m_pad[3];
 };
 
-static __forceinline uint64_t yzDisjoint(const LocalHkAabb24_16_24_WithKey& a, const LocalHkAabb24_16_24_WithKey& b) {
+static __forceinline uint64_t yzDisjoint(const hkAabb24_16_24_WithKey& a, const hkAabb24_16_24_WithKey& b) {
     uint64_t amin = *reinterpret_cast<const uint64_t*>(&a.m_min[0]);
     uint64_t amax = *reinterpret_cast<const uint64_t*>(&a.m_max[0]);
     uint64_t bmin = *reinterpret_cast<const uint64_t*>(&b.m_min[0]);
@@ -1080,8 +1080,8 @@ static __forceinline uint64_t yzDisjoint(const LocalHkAabb24_16_24_WithKey& a, c
 // 2-way unrolled 1-axis sweep scan against hkAabb24_16_24_WithKey list emitting 32-bit key pairs.
 // src: PC_PDB_2019 0x1419e3960
 KeyPair* hk1AxisSweepT_scanListPadding2(
-    const LocalHkAabb24_16_24_WithKey& pa,
-    const LocalHkAabb24_16_24_WithKey* __restrict pb,
+    const hkAabb24_16_24_WithKey& pa,
+    const hkAabb24_16_24_WithKey* __restrict pb,
     KeyPair* __restrict pairsOut,
     const KeyPair* __restrict pairsEnd,
     int& numPairsSkipped)
@@ -1710,12 +1710,12 @@ inline hkMemoryAllocator& getAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element {
+struct hkAabb16 {
     char bytes[0x10];
 };
 
 struct Array {
-    Element* m_data;   // 00
+    hkAabb16* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
 };
@@ -1728,11 +1728,11 @@ Array* hkArray_hkAabb16_hkContainerHeapAllocator_ctor(Array* array, int n)
     array->m_size = 0;
     array->m_capacityAndFlags = 0x80000000;
     int size = n;
-    Element* data = 0;
+    hkAabb16* data = 0;
     if (n) {
-        int numBytes = n * (int)sizeof(Element);
-        data = (Element*)getAllocator().bufAlloc(numBytes);
-        n = numBytes / (int)sizeof(Element);
+        int numBytes = n * (int)sizeof(hkAabb16);
+        data = (hkAabb16*)getAllocator().bufAlloc(numBytes);
+        n = numBytes / (int)sizeof(hkAabb16);
     }
     array->m_size = size;
     array->m_data = data;
@@ -1758,12 +1758,12 @@ inline hkMemoryAllocator& getAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element {
+struct hkAabb24_16_24_WithKey {
     char bytes[0x20];
 };
 
 struct Array {
-    Element* m_data;   // 00
+    hkAabb24_16_24_WithKey* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
 };
@@ -1776,11 +1776,11 @@ Array* hkArray_hkAabb24_16_24_WithKey_hkContainerHeapAllocator_ctor(Array* array
     array->m_size = 0;
     array->m_capacityAndFlags = 0x80000000;
     int size = n;
-    Element* data = 0;
+    hkAabb24_16_24_WithKey* data = 0;
     if (n) {
-        int numBytes = n * (int)sizeof(Element);
-        data = (Element*)getAllocator().bufAlloc(numBytes);
-        n = numBytes / (int)sizeof(Element);
+        int numBytes = n * (int)sizeof(hkAabb24_16_24_WithKey);
+        data = (hkAabb24_16_24_WithKey*)getAllocator().bufAlloc(numBytes);
+        n = numBytes / (int)sizeof(hkAabb24_16_24_WithKey);
     }
     array->m_size = size;
     array->m_data = data;
@@ -1975,7 +1975,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1419e4b40
 namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collide_hk1AxisSweep16_2 {
-struct LocalHkAabb16 {
+struct hkAabb16 {
     uint16_t m_min[3];
     uint16_t m_key;
     uint16_t m_max[3];
@@ -1987,7 +1987,7 @@ struct KeyPair {
     uint16_t m_keyB;
 };
 
-static __forceinline uint64_t yzDisjoint(const LocalHkAabb16& a, const LocalHkAabb16& b) {
+static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
     uint32_t amin = *reinterpret_cast<const uint32_t*>(&a.m_min[1]);
     uint32_t amax = *reinterpret_cast<const uint32_t*>(&a.m_max[1]);
     uint32_t bmin = *reinterpret_cast<const uint32_t*>(&b.m_min[1]);
@@ -1996,8 +1996,8 @@ static __forceinline uint64_t yzDisjoint(const LocalHkAabb16& a, const LocalHkAa
 }
 
 static __forceinline KeyPair* scanList(
-    const LocalHkAabb16& pa,
-    const LocalHkAabb16* __restrict pb,
+    const hkAabb16& pa,
+    const hkAabb16* __restrict pb,
     KeyPair* __restrict pairsOut,
     const KeyPair* __restrict pairsEnd,
     int& numPairsSkipped)
@@ -2054,7 +2054,7 @@ static __forceinline KeyPair* scanList(
 // Single-list 1-axis sweep-and-prune collision test over sorted hkAabb16 entries with 16-bit keys.
 // src: PC_PDB_2019 0x1419e4b40
 int collide(
-    const LocalHkAabb16* pa,
+    const hkAabb16* pa,
     int numA,
     KeyPair* __restrict pairsOut,
     int maxNumPairs,
@@ -2317,14 +2317,14 @@ int hk1AxisSweepT<unsigned int, hkAabb24_16_24_WithKey>::collide(const hkAabb24_
 
 // @f4 0x1419e5610
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collide_hk1AxisSweep16_2 {
-struct LocalHkAabb24_16_24_WithKey {
+struct hkAabb24_16_24_WithKey {
     uint32_t m_min[2];
     uint32_t m_max[2];
     uint32_t m_key;
     uint32_t m_pad[3];
 };
 
-static __forceinline uint64_t yzDisjoint(const LocalHkAabb24_16_24_WithKey& a, const LocalHkAabb24_16_24_WithKey& b) {
+static __forceinline uint64_t yzDisjoint(const hkAabb24_16_24_WithKey& a, const hkAabb24_16_24_WithKey& b) {
     uint64_t amin = *reinterpret_cast<const uint64_t*>(&a.m_min[0]);
     uint64_t amax = *reinterpret_cast<const uint64_t*>(&a.m_max[0]);
     uint64_t bmin = *reinterpret_cast<const uint64_t*>(&b.m_min[0]);
@@ -2333,8 +2333,8 @@ static __forceinline uint64_t yzDisjoint(const LocalHkAabb24_16_24_WithKey& a, c
 }
 
 static __forceinline KeyPair* scanList(
-    const LocalHkAabb24_16_24_WithKey& pa,
-    const LocalHkAabb24_16_24_WithKey* __restrict pb,
+    const hkAabb24_16_24_WithKey& pa,
+    const hkAabb24_16_24_WithKey* __restrict pb,
     KeyPair* __restrict pairsOut,
     const KeyPair* __restrict pairsEnd,
     int& numPairsSkipped)
@@ -2391,7 +2391,7 @@ static __forceinline KeyPair* scanList(
 // Single-list 1-axis sweep-and-prune collision test over sorted hkAabb24_16_24_WithKey entries with 32-bit keys.
 // src: PC_PDB_2019 0x1419e5610
 int collide(
-    const LocalHkAabb24_16_24_WithKey* pa,
+    const hkAabb24_16_24_WithKey* pa,
     int numA,
     KeyPair* __restrict pairsOut,
     int maxNumPairs,

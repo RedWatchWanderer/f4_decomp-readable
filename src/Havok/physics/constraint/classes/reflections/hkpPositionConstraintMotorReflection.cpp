@@ -71,16 +71,16 @@ hkEnum_hkpConstraintMotor_MotorType_signed_char_ctor::hkEnum_hkpConstraintMotor_
 
 // @f4 0x141ddf5e0
 namespace ns_hkpConstraintMotor_ctor {
-struct Object;
+struct hkpConstraintMotor;
 
-struct Object
+struct hkpConstraintMotor
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkpConstraintMotor_vftable[];
 
-Object* hkpConstraintMotor_ctor(Object* apArg1)
+hkpConstraintMotor* hkpConstraintMotor_ctor(hkpConstraintMotor* apArg1)
 {
     apArg1->m0 = hkpConstraintMotor_vftable;
     return apArg1;
@@ -89,16 +89,16 @@ Object* hkpConstraintMotor_ctor(Object* apArg1)
 
 // @f4 0x141ddf5f0
 namespace ns_hkpLimitedForceConstraintMotor_ctor {
-struct Object;
+struct hkpLimitedForceConstraintMotor;
 
-struct Object
+struct hkpLimitedForceConstraintMotor
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkpLimitedForceConstraintMotor_vftable[];
 
-Object* hkpLimitedForceConstraintMotor_ctor(Object* apArg1)
+hkpLimitedForceConstraintMotor* hkpLimitedForceConstraintMotor_ctor(hkpLimitedForceConstraintMotor* apArg1)
 {
     apArg1->m0 = hkpLimitedForceConstraintMotor_vftable;
     return apArg1;
@@ -107,16 +107,16 @@ Object* hkpLimitedForceConstraintMotor_ctor(Object* apArg1)
 
 // @f4 0x141ddf600
 namespace ns_hkpPositionConstraintMotor_ctor {
-struct Object;
+struct hkpPositionConstraintMotor;
 
-struct Object
+struct hkpPositionConstraintMotor
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkpPositionConstraintMotor_vftable[];
 
-Object* hkpPositionConstraintMotor_ctor(Object* apArg1)
+hkpPositionConstraintMotor* hkpPositionConstraintMotor_ctor(hkpPositionConstraintMotor* apArg1)
 {
     apArg1->m0 = hkpPositionConstraintMotor_vftable;
     return apArg1;
@@ -125,16 +125,16 @@ Object* hkpPositionConstraintMotor_ctor(Object* apArg1)
 
 // @f4 0x141ddf610
 namespace ns_hkpConstraintMotor_dtor {
-struct Object;
+struct hkpConstraintMotor;
 
-struct Object
+struct hkpConstraintMotor
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkpConstraintMotor_dtor(Object* apArg1)
+void* hkpConstraintMotor_dtor(hkpConstraintMotor* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -143,16 +143,16 @@ void* hkpConstraintMotor_dtor(Object* apArg1)
 
 // @f4 0x141ddf620
 namespace ns_hkpLimitedForceConstraintMotor_dtor {
-struct Object;
+struct hkpLimitedForceConstraintMotor;
 
-struct Object
+struct hkpLimitedForceConstraintMotor
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkpLimitedForceConstraintMotor_dtor(Object* apArg1)
+void* hkpLimitedForceConstraintMotor_dtor(hkpLimitedForceConstraintMotor* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -161,16 +161,16 @@ void* hkpLimitedForceConstraintMotor_dtor(Object* apArg1)
 
 // @f4 0x141ddf630
 namespace ns_hkpPositionConstraintMotor_dtor {
-struct Object;
+struct hkpPositionConstraintMotor;
 
-struct Object
+struct hkpPositionConstraintMotor
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkpPositionConstraintMotor_dtor(Object* apArg1)
+void* hkpPositionConstraintMotor_dtor(hkpPositionConstraintMotor* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

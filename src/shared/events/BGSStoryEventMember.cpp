@@ -48,17 +48,17 @@ CodedEntry* CodedEntry::BGSStoryEventMember_ctor(int32_t entryId, SourceBuffer* 
 extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x8, or "".
-struct BGSStoryEventMember_QName_Object
+struct BGSStoryEventMember
 {
     const char* BGSStoryEventMember_QName() const;
 
     uint8_t     unk00[0x8];
-    const char* name; // 0x8
+    const char* Name_pString; // 0x8
 };
 
-const char* BGSStoryEventMember_QName_Object::BGSStoryEventMember_QName() const
+const char* BGSStoryEventMember::BGSStoryEventMember_QName() const
 {
-    return name ? name : str_empty;
+    return Name_pString ? Name_pString : str_empty;
 }
 
 // @f4 0x1407ee310

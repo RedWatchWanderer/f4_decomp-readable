@@ -14,12 +14,12 @@ struct UI;
 struct MovieView;
 struct MovieObjectInterface;
 
-struct MovieValue
+struct Value
 {
-    MovieObjectInterface* objectInterface;
-    uint32_t type;
-    uint64_t payload;
-    void* managedValue;
+    MovieObjectInterface* pObjectInterface;
+    uint32_t Type;
+    uint64_t mValue;
+    void* DataAux;
 };
 
 struct TutorialMenu
@@ -28,7 +28,7 @@ struct TutorialMenu
     uint32_t referenceCount;
     const void* inputVtable;
     bool inputEnabled;
-    MovieValue menuObject;
+    Value menuObject;
     MovieView* movie;
     const char* customRendererName;
     void* shaderEffectTarget;
@@ -602,16 +602,16 @@ struct AllocContext
 	int32_t saved;
 };
 
-struct Object
+struct IMenu
 {
-	Object* TutorialMenu_ctor(void* a_source) throw();
+	IMenu* TutorialMenu_ctor(void* a_source) throw();
 };
 
-Object* TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu(void* a_source)
+IMenu* TMenuFactory_TutorialMenu_g_pTutorialMenuNameA_CreateMenu(void* a_source)
 {
 	AllocContext context(66);
 	void* mem = Scaleform_Memory_pGlobalHeap->Allocate(0xE0, 0);
-	Object* result = mem ? static_cast<Object*>(mem)->TutorialMenu_ctor(a_source) : 0;
+	IMenu* result = mem ? static_cast<IMenu*>(mem)->TutorialMenu_ctor(a_source) : 0;
 	context.Restore();
 	return result;
 }

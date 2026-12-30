@@ -111,14 +111,14 @@ AttractionObjectLOSManager::AttractionObjectLOSManager() : AttractionObjectLOSQu
 
 // @f4 0x140834f30
 namespace ns_AttractionObjectLOSManager_dtor {
-struct Object;
+struct AttractionObjectLOSManager;
 
 struct Member10_Object
 {
 	char data[0x28];
 };
 
-struct Object
+struct AttractionObjectLOSManager
 {
 	char pad00[0x10];
 	Member10_Object k10;
@@ -130,7 +130,7 @@ void AttractionObjectLOSManager_Clear();
 unsigned __int64 BSTArray_dtor_AttractionObjectLOSUtils(void*);
 unsigned __int64 BSTScatterTableBase_dtor_AttractionObjectLOSUtils(void*);
 
-void AttractionObjectLOSManager_dtor(Object* apThis)
+void AttractionObjectLOSManager_dtor(AttractionObjectLOSManager* apThis)
 {
 	AttractionObjectLOSManager_Clear();
 	unsigned __int64 k382 = BSTArray_dtor_AttractionObjectLOSUtils(&apThis->k38);
@@ -381,17 +381,17 @@ bool AttractionObjectLOS_lambda_21799a7c_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x140835d60
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils {
-struct RefObj {
-    virtual ~RefObj();
+struct CacheEntry {
+    virtual ~CacheEntry();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct NiPtr {
-    RefObj* ptr;
+    CacheEntry* ptr;
 
     __forceinline ~NiPtr() {
-        RefObj* p = ptr;
+        CacheEntry* p = ptr;
         if (p) {
             long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
             if (c == 0) {
@@ -542,10 +542,10 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // A reference-counted object (count at +8) that deletes itself through its second virtual.
-class RefObject
+class CacheEntry
 {
 public:
-	virtual ~RefObject();
+	virtual ~CacheEntry();
 	virtual void DeleteThis();
 
 	long DecRefCount()
@@ -562,7 +562,7 @@ public:
 // A counted pointer that releases its object when destroyed.
 struct RefPointer
 {
-	RefObject* m_object;
+	CacheEntry* m_object;
 
 	~RefPointer()
 	{
@@ -606,7 +606,7 @@ void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*a_vi
 			if (entry->m_next)
 			{
 				a_visit(entry, &entry->m_value);
-				RefObject* object = entry->m_value.m_object;
+				CacheEntry* object = entry->m_value.m_object;
 				entry->m_next = 0;
 				if (object)
 					object->DecRefCount();
@@ -1000,14 +1000,14 @@ extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
 extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class CacheEntry {
 public:
     void* vtbl;         // +0x00
 
-    Cls* AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor(int flags);
+    CacheEntry* AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor(int flags);
 };
 
-Cls* Cls::AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor(int flags)
+CacheEntry* CacheEntry::AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor(int flags)
 {
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

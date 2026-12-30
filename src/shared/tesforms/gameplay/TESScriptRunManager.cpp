@@ -597,21 +597,21 @@ void ScriptRunner_ScriptError(ScriptRunner* this_, Script* apScript, const char*
 
 // @f4 0x140557510
 namespace ns_ScriptRunManager_dtor {
-struct Object;
+struct ScriptRunManager;
 
-struct Object
+struct ScriptRunManager
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 m_pScriptRunner;
+	unsigned __int64 pCurrentRunner;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void ScriptRunManager_dtor(Object* apThis)
+void ScriptRunManager_dtor(ScriptRunManager* apThis)
 {
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->m_pScriptRunner;
 	if (v0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -619,11 +619,11 @@ void ScriptRunManager_dtor(Object* apThis)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
-	apThis->u0 = 0;
-	apThis->u8 = 0;
+	apThis->m_pScriptRunner = 0;
+	apThis->pCurrentRunner = 0;
 	return;
 	}
-	apThis->u8 = 0;
+	apThis->pCurrentRunner = 0;
 }
 }   // namespace ns_ScriptRunManager_dtor
 

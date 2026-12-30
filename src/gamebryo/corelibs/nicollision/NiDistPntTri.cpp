@@ -3,21 +3,21 @@
 #include <math.h>
 
 // @f4 0x141c02b40
-struct TriangleVector
+struct NiPoint3
 {
     float x, y, z;
     float squaredLength() const { return x * x + y * y + z * z; }
-    float dot(const TriangleVector& rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
+    float dot(const NiPoint3& rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
 };
 
-struct EdgeTriangle
+struct NiTrigon
 {
-    TriangleVector origin, edge0, edge1;
+    NiPoint3 origin, edge0, edge1;
 };
 
-float NiSqrDistance_Compute_NiPoint3_NiTrigon(const TriangleVector& point, const EdgeTriangle& tri, float& s, float& t)
+float NiSqrDistance_Compute_NiPoint3_NiTrigon(const NiPoint3& point, const NiTrigon& tri, float& s, float& t)
 {
-    TriangleVector offset(tri.origin);
+    NiPoint3 offset(tri.origin);
     offset.x -= point.x;
     offset.y -= point.y;
     offset.z -= point.z;

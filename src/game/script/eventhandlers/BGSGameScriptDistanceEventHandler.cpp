@@ -163,7 +163,7 @@ extern "C" void* GameScript_DistanceEventHandler_vftable;
 extern "C" void BSTArray_dtor_DistanceEventData(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 
-struct RefCounted {
+struct IVirtualMachine {
     void* vtable;
     volatile long refCount;
 };
@@ -171,7 +171,7 @@ struct RefCounted {
 struct DistanceEventHandler {
     void* vtable;
     uint64_t unk08;
-    RefCounted* ptr10;
+    IVirtualMachine* ptr10;
     uint8_t unk18[8];
 };
 
@@ -179,11 +179,11 @@ extern "C" void GameScript_DistanceEventHandler_dtor(DistanceEventHandler* self)
 {
     self->vtable = &GameScript_DistanceEventHandler_vftable;
     BSTArray_dtor_DistanceEventData(reinterpret_cast<uint8_t*>(self) + 0x20);
-    RefCounted* p = self->ptr10;
+    IVirtualMachine* p = self->ptr10;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
             void** vt = static_cast<void**>(p->vtable);
-            typedef void (*Fn)(RefCounted*, int);
+            typedef void (*Fn)(IVirtualMachine*, int);
             Fn fn = reinterpret_cast<Fn>(vt[0]);
             fn(p, 1);
         }
@@ -250,7 +250,7 @@ struct Table
     }
 };
 
-class Handler
+class DistanceEventHandler
 {
 public:
     void GameScript_DistanceEventHandler_DropAllRunningData();
@@ -261,7 +261,7 @@ public:
     Table table;          // 0x20
 };
 
-void Handler::GameScript_DistanceEventHandler_DropAllRunningData()
+void DistanceEventHandler::GameScript_DistanceEventHandler_DropAllRunningData()
 {
     ScopedMemoryContext memoryContext(0x12);
     BSAutoLock guard(&lock);
@@ -308,7 +308,7 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-class Object
+class DistanceEventHandler
 {
 public:
     void GameScript_DistanceEventHandler_RegisterForDistanceLessThanEvent(void* a, void* b, void* c, float d) throw();
@@ -318,7 +318,7 @@ public:
     BSSpinLock lock;                // 0x18
 };
 
-void Object::GameScript_DistanceEventHandler_RegisterForDistanceLessThanEvent(void* a, void* b, void* c, float d) throw()
+void DistanceEventHandler::GameScript_DistanceEventHandler_RegisterForDistanceLessThanEvent(void* a, void* b, void* c, float d) throw()
 {
     ScopedMemoryContext memoryContext(0x12);
     BSAutoLock guard(&lock);
@@ -365,7 +365,7 @@ struct Table
 };
 
 // neutral stand-in name (no RTTI name known)
-class Handler
+class DistanceEventHandler
 {
 public:
     void GameScript_DistanceEventHandler_UnregisterForDistanceEvents(void* event, void* arg1, void* arg2);
@@ -376,7 +376,7 @@ public:
     Table table;          // 0x20
 };
 
-void Handler::GameScript_DistanceEventHandler_UnregisterForDistanceEvents(void* event, void* apObject, void* ahObj1)
+void DistanceEventHandler::GameScript_DistanceEventHandler_UnregisterForDistanceEvents(void* event, void* apObject, void* ahObj1)
 {
     ScopedMemoryContext memoryContext(0x12);
     BSAutoLock guard(&lock);
@@ -437,7 +437,7 @@ struct Table
 };
 
 // neutral stand-in name (no RTTI name known)
-class Handler
+class DistanceEventHandler
 {
 public:
     void GameScript_DistanceEventHandler_UnregisterForAllDistanceEvents(void* event);
@@ -448,7 +448,7 @@ public:
     Table table;          // 0x20
 };
 
-void Handler::GameScript_DistanceEventHandler_UnregisterForAllDistanceEvents(void* event)
+void DistanceEventHandler::GameScript_DistanceEventHandler_UnregisterForAllDistanceEvents(void* event)
 {
     ScopedMemoryContext memoryContext(0x12);
     BSAutoLock guard(&lock);
@@ -470,7 +470,7 @@ struct Inner
     virtual void* GetTarget();                      // 0x30
 };
 
-struct Mid
+struct IVirtualMachine
 {
     virtual void m0();
     virtual void m1();
@@ -526,15 +526,15 @@ struct Mid
     virtual Inner* GetInner();            // 0x198
 };
 
-struct Holder
+struct DistanceEventHandler
 {
     char pad00[0x10];
-    Mid* mid;                             // 0x10
+    IVirtualMachine* mid;                             // 0x10
 
     bool GameScript_DistanceEventHandler_ValidDistanceObject(void* target);
 };
 
-bool Holder::GameScript_DistanceEventHandler_ValidDistanceObject(void* target)
+bool DistanceEventHandler::GameScript_DistanceEventHandler_ValidDistanceObject(void* target)
 {
     Inner* inner = mid->GetInner();
     bool different = target != inner->GetTarget();
@@ -1411,26 +1411,26 @@ bool BGSGameScriptDistanceEventHandler_lambda_8bdc900f_helper_func_cdecl(void* a
 
 // @f4 0x14147c8b0
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptDistanceEventHandler {
-struct Shared
+struct ObjectTypeInfo
 {
     virtual void* destroy(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
     uint8_t field_10;
 };
 
-struct Node
+struct Object
 {
     void* field_00;
-    Shared* shared;
+    ObjectTypeInfo* pType;
 };
 
 struct Wrapper
 {
-    Node* node;
+    Object* node;
 };
 
-struct Allocator
+struct IObjectHandlePolicy
 {
     virtual void slot_00();
     virtual bool slot_08(uint32_t value, void* item);
@@ -1445,7 +1445,7 @@ struct Allocator
 struct Registry;
 extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner, void* item);
 
-struct Query
+struct IVirtualMachine
 {
     virtual void slot_00();
     virtual void slot_08();
@@ -1504,13 +1504,13 @@ struct Query
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptDistanceEventHandler(Wrapper* wrapper, void* owner, Allocator* allocator, Query* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptDistanceEventHandler(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
 {
-    Shared* shared = 0;
+    ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->shared) {
-        shared = wrapper->node->shared;
-        _InterlockedIncrement(&shared->refCount);
+    if (wrapper->node->pType) {
+        shared = wrapper->node->pType;
+        _InterlockedIncrement(&shared->uiRefCount);
     }
     if (query->slot_60(&shared->field_10, &value)) {
         void* item = allocator->slot_38(0x40, owner);
@@ -1519,7 +1519,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptDistanceEventHandl
         }
     }
     if (shared) {
-        if (_InterlockedDecrement(&shared->refCount) == 0) {
+        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
             shared->destroy(1);
         }
     }
@@ -1962,7 +1962,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2035,7 +2035,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_24_BGSGameScriptDistanceEventHandler(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_24_BGSGameScriptDistanceEventHandler(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -2056,7 +2056,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2129,7 +2129,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_97_BGSGameScriptDistanceEventHandler(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_97_BGSGameScriptDistanceEventHandler(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -2150,7 +2150,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2223,7 +2223,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_403c2f17(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_403c2f17(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -2244,7 +2244,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2317,7 +2317,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7bc3597f(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7bc3597f(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -2552,18 +2552,18 @@ void ObjectStub::BSTThreadScrapFunction_dtor_DistanceEventData()
 // @f4 0x14147e210
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_403c2f17_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_403c2f17_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2577,18 +2577,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_403c2f17_dtor()
 // @f4 0x14147e230
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2602,18 +2602,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_dtor()
 // @f4 0x14147e250
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_6706071d_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_6706071d_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2627,18 +2627,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_6706071d_dtor()
 // @f4 0x14147e270
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7bc3597f_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_7bc3597f_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2728,7 +2728,7 @@ struct HeldObject;
 int32_t BSScript_Object_DecRef(HeldObject* object);
 void BSScript_Object_dtor(HeldObject* object);
 
-struct ObjectHolder {
+struct DistanceEventData {
     void GameScript_Internal_DistanceEventData_dtor();
 
     uint64_t unk00;
@@ -2736,7 +2736,7 @@ struct ObjectHolder {
 };
 
 // Destroys and frees the held object when it is no longer in use.
-void ObjectHolder::GameScript_Internal_DistanceEventData_dtor() {
+void DistanceEventData::GameScript_Internal_DistanceEventData_dtor() {
     HeldObject* held = object;
     if (held && BSScript_Object_DecRef(held) == 0) {
         BSScript_Object_dtor(held);
@@ -3110,24 +3110,24 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-struct Shared
+struct Object
 {
     int32_t BSScript_Object_DecRef(); // drops a reference; returns the count left
     void    BSScript_Object_dtor(); // destructor
 };
 
-struct Holder
+struct DistanceEventData
 {
     void* GameScript_Internal_DistanceEventData_scalar_deleting_dtor(uint32_t flags);
 
     uint64_t          unk00;
-    Shared* shared; // 0x08
+    Object* shared; // 0x08
 };
 
 // The deleting destructor, written out by hand: releases the shared object, then frees this one when asked to.
-void* Holder::GameScript_Internal_DistanceEventData_scalar_deleting_dtor(uint32_t flags)
+void* DistanceEventData::GameScript_Internal_DistanceEventData_scalar_deleting_dtor(uint32_t flags)
 {
-    Shared* object = shared;
+    Object* object = shared;
     if (object && object->BSScript_Object_DecRef() == 0)
     {
         object->BSScript_Object_dtor();

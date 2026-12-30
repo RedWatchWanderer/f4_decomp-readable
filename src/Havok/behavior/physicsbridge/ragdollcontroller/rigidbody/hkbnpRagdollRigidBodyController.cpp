@@ -70,17 +70,17 @@ uint64_t * hkbnpRagdollRigidBodyController_ctor(uint64_t *self,int64_t ragdollIn
 
 // @f4 0x1419c1340
 namespace ns_hkbnpRagdollRigidBodyController_dtor {
-struct Object;
-struct Object2;
+struct hkbnpRagdollRigidBodyController;
+struct hknpRagdollKeyFrameHierarchyController;
 
-struct Object
+struct hkbnpRagdollRigidBodyController
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    hknpRagdollKeyFrameHierarchyController* m_controller; // +0x10
 };
 
-struct Object2
+struct hknpRagdollKeyFrameHierarchyController
 {
     virtual void vf0(int);
 };
@@ -88,12 +88,12 @@ struct Object2
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkbnpRagdollRigidBodyController_vftable[];
 
-void* hkbnpRagdollRigidBodyController_dtor(Object* apArg1)
+void* hkbnpRagdollRigidBodyController_dtor(hkbnpRagdollRigidBodyController* apArg1)
 {
     apArg1->m0 = hkbnpRagdollRigidBodyController_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->m_controller != 0)
     {
-        apArg1->m10->vf0(1);
+        apArg1->m_controller->vf0(1);
     }
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -102,17 +102,17 @@ void* hkbnpRagdollRigidBodyController_dtor(Object* apArg1)
 
 // @f4 0x1419c17d0
 namespace ns_RagdollKeyFrameHierarchyController_ctor {
-struct Object;
+struct RagdollKeyFrameHierarchyController;
 
-struct Object
+struct RagdollKeyFrameHierarchyController
 {
 	void** pVtable;
 };
 
 extern void* RagdollKeyFrameHierarchyController_vftable[];
-void hknpRagdollKeyFrameHierarchyController_ctor_bool(Object*, unsigned __int64, unsigned __int64, unsigned int);
+void hknpRagdollKeyFrameHierarchyController_ctor_bool(RagdollKeyFrameHierarchyController*, unsigned __int64, unsigned __int64, unsigned int);
 
-Object* RagdollKeyFrameHierarchyController_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+RagdollKeyFrameHierarchyController* RagdollKeyFrameHierarchyController_ctor(RagdollKeyFrameHierarchyController* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	hknpRagdollKeyFrameHierarchyController_ctor_bool(apThis, auiArg1, auiArg2, 0);
 	apThis->pVtable = RagdollKeyFrameHierarchyController_vftable;
@@ -200,8 +200,8 @@ struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,u
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
-struct ArrayOwner{unsigned char base[0x40];ArrayStorage first;unsigned char middle[0x70];ArrayStorage second,third;void hknpRagdollController_dtor();void hknpRagdollKeyFrameHierarchyController_dtor();};
-void ArrayOwner::hknpRagdollKeyFrameHierarchyController_dtor(){third.release(4);second.release(64);first.release(48);hknpRagdollController_dtor();}
+struct hknpRagdollKeyFrameHierarchyController{unsigned char base[0x40];ArrayStorage first;unsigned char middle[0x70];ArrayStorage second,third;void hknpRagdollController_dtor();void hknpRagdollKeyFrameHierarchyController_dtor();};
+void hknpRagdollKeyFrameHierarchyController::hknpRagdollKeyFrameHierarchyController_dtor(){third.release(4);second.release(64);first.release(48);hknpRagdollController_dtor();}
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_dtor
 
 // @f4 0x1419c1a50
@@ -316,19 +316,19 @@ struct ThreadState
 };
 
 // keyframe hierarchy controller whose allocation size is recorded at 0x0a (0xffff means the default 0xe0 bytes).
-struct KeyFrameController
+struct RagdollKeyFrameHierarchyController
 {
     void* vtable;
     uint16_t unknown08;
     uint16_t allocSize;  // 0x0a
 
-    KeyFrameController* RagdollKeyFrameHierarchyController_scalar_deleting_dtor(uint32_t flags);
+    RagdollKeyFrameHierarchyController* RagdollKeyFrameHierarchyController_scalar_deleting_dtor(uint32_t flags);
 };
 
-void hknpRagdollKeyFrameHierarchyController_dtor(KeyFrameController* controller);
+void hknpRagdollKeyFrameHierarchyController_dtor(RagdollKeyFrameHierarchyController* controller);
 
 // Deleting destructor: destroys the controller and returns it to the thread's allocator.
-KeyFrameController* KeyFrameController::RagdollKeyFrameHierarchyController_scalar_deleting_dtor(uint32_t flags)
+RagdollKeyFrameHierarchyController* RagdollKeyFrameHierarchyController::RagdollKeyFrameHierarchyController_scalar_deleting_dtor(uint32_t flags)
 {
     hknpRagdollKeyFrameHierarchyController_dtor(this);
     if (flags & 1)

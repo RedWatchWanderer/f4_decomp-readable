@@ -135,24 +135,24 @@ namespace ns_CellLoaderTask_dtor {
 extern "C" void* CellLoaderTask_vftable;
 extern "C" void IOTask_dtor(void* self);
 
-struct RefCounted {
+struct QueuedFile {
     virtual void Release(uint32_t flags);
     uint64_t unk08[5];
-    uint32_t refCount;
+    uint32_t iRefCount;
 };
 
 struct CellLoaderTask {
     void* vtable;
     uint64_t unk08[12];
-    RefCounted* spAuxLoadTask_m_pObject;
+    QueuedFile* spAuxLoadTask_m_pObject;
 };
 
 extern "C" void CellLoaderTask_dtor(CellLoaderTask* self)
 {
     self->vtable = &CellLoaderTask_vftable;
-    RefCounted* ref = self->spAuxLoadTask_m_pObject;
+    QueuedFile* ref = self->spAuxLoadTask_m_pObject;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&ref->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&ref->iRefCount)) == 0) {
             ref->Release(1);
         }
     }
@@ -474,26 +474,26 @@ struct Progress {
 };
 
 // Transfer state machine.  src: reasoned name
-struct Transfer {
+struct CellLoaderTask {
     char pad000[8];
-    uint64_t packed08;      // +8
+    uint64_t iKey;      // +8
     char pad010[0x38];
-    void* object48;         // +0x48
+    void* CellData_pCell;         // +0x48
     uint16_t first50;       // +0x50
     char pad052[2];
     uint16_t second54;      // +0x54
     volatile long state58;  // +0x58
-    uint8_t pad05c;
-    uint8_t flag5d;         // +0x5d
-    uint8_t mode5e;         // +0x5e
+    uint8_t CellData_bFull3D;
+    uint8_t CellData_bInterior;         // +0x5d
+    uint8_t CellData_bPreload;         // +0x5e
     char pad05f;
-    void* context60;        // +0x60
+    void* pLoader;        // +0x60
 };
 
 // Advances or restarts the transfer.  src: reasoned name
-void CellLoaderTask_PostProcess(Transfer* self)
+void CellLoaderTask_PostProcess(CellLoaderTask* self)
 {
-    void* object = self->object48;
+    void* object = self->CellData_pCell;
     if (object) {
         uint32_t bits = *(uint32_t*)((char*)object + 0x10);
         bool flagged = ((bits >> 4) & 1) != 0;
@@ -502,8 +502,8 @@ void CellLoaderTask_PostProcess(Transfer* self)
                 uint8_t stage = *(uint8_t*)((char*)self + 0xf);
                 if (stage < 5) {
                     ++stage;
-                    self->packed08 = ((uint64_t)stage << 56) +
-                                     (self->packed08 & 0x00ffffffffffffffULL);
+                    self->iKey = ((uint64_t)stage << 56) +
+                                     (self->iKey & 0x00ffffffffffffffULL);
                 }
                 IOManager_AddPostProcessTask(pIOManager_2, self);
                 return;
@@ -514,14 +514,14 @@ void CellLoaderTask_PostProcess(Transfer* self)
     if (_InterlockedCompareExchange(&self->state58, 4, 3) != 3)
         return;
 
-    void* target = self->object48;
-    if (self->flag5d != 0)
-        ExteriorCellLoader_RemoveCell_uint(self->context60, *(uint32_t*)((char*)target + 0x14));
+    void* target = self->CellData_pCell;
+    if (self->CellData_bInterior != 0)
+        ExteriorCellLoader_RemoveCell_uint(self->pLoader, *(uint32_t*)((char*)target + 0x14));
     else
-        ExteriorCellLoader_RemoveCell_short(self->context60, self->first50, self->second54);
+        ExteriorCellLoader_RemoveCell_short(self->pLoader, self->first50, self->second54);
 
     if (target)
-        ExteriorCellLoader_AttachLoadedCell(self->context60, target, self->mode5e);
+        ExteriorCellLoader_AttachLoadedCell(self->pLoader, target, self->CellData_bPreload);
 
     self->state58 = 5;
 }
@@ -529,29 +529,29 @@ void CellLoaderTask_PostProcess(Transfer* self)
 
 // @f4 0x1403917a0
 namespace ns_CellLoaderTask_Cancel {
-struct Object;
-struct Type1_48;
+struct CellLoaderTask;
+struct TESObjectCELL;
 
-struct Object
+struct CellLoaderTask
 {
 	char pad00[0x48];
-	Type1_48* p48;
+	TESObjectCELL* CellData_pCell;
 	unsigned short u50;
 	char pad52[0x2];
 	unsigned short u54;
 	char pad56[0x7];
-	unsigned char u5d;
+	unsigned char CellData_bInterior;
 	char pad5e[0x2];
-	unsigned __int64 u60;
+	unsigned __int64 pLoader;
 };
 
-struct Type1_48
+struct TESObjectCELL
 {
 	char pad00[0x10];
-	unsigned int u10;
-	unsigned int u14;
+	unsigned int iFormFlags;
+	unsigned int iFormID;
 	char pad18[0x30];
-	unsigned __int64 u48;
+	unsigned __int64 spExtraList;
 };
 
 extern unsigned __int64 tes_2;
@@ -559,27 +559,27 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void ExteriorCellLoader_RemoveCell_uint(unsigned __int64, unsigned int);
 void ExtraDataList_RemoveExtra_uchar(unsigned __int64, unsigned char);
 void ExteriorCellLoader_RemoveCell_short(unsigned __int64, unsigned int, unsigned int);
-unsigned char TES_IsCellLoaded(unsigned __int64, Type1_48*, unsigned int);
-void TESDataHandler_UnloadCell_TESObjectCELL(unsigned __int64, Type1_48*);
+unsigned char TES_IsCellLoaded(unsigned __int64, TESObjectCELL*, unsigned int);
+void TESDataHandler_UnloadCell_TESObjectCELL(unsigned __int64, TESObjectCELL*);
 
-void CellLoaderTask_Cancel(Object* apThis)
+void CellLoaderTask_Cancel(CellLoaderTask* apThis)
 {
-	Type1_48* p482 = apThis->p48;
-	if (apThis->u5d)
+	TESObjectCELL* p482 = apThis->CellData_pCell;
+	if (apThis->CellData_bInterior)
 	{
 	if (!p482)
 	{
 	return;
 	}
-	ExteriorCellLoader_RemoveCell_uint(apThis->u60, p482->u14);
-	if (((unsigned char)(p482->u10 >> 4) & 1))
+	ExteriorCellLoader_RemoveCell_uint(apThis->pLoader, p482->iFormID);
+	if (((unsigned char)(p482->iFormFlags >> 4) & 1))
 	{
-	ExtraDataList_RemoveExtra_uchar(p482->u48, 0x7f);
+	ExtraDataList_RemoveExtra_uchar(p482->spExtraList, 0x7f);
 	}
 	}
 	else
 	{
-	ExteriorCellLoader_RemoveCell_short(apThis->u60, apThis->u50, apThis->u54);
+	ExteriorCellLoader_RemoveCell_short(apThis->pLoader, apThis->u50, apThis->u54);
 	}
 	if (p482)
 	{
@@ -600,13 +600,13 @@ extern "C" const char str_CellLoaderTask_for_interior_cell_s_08X[];
 extern "C" const char str_CellLoaderTask_for_interior_cell_NONE_ca[];
 extern "C" const char str_CellLoaderTask_for_cell_i_i[];
 
-struct Cls {
+struct CellLoaderTask {
     uint8_t unk00[0x48];
-    void* unk48;
-    int32_t unk50;
-    int32_t unk54;
+    void* CellData_pCell;
+    int32_t CellData_iX;
+    int32_t CellData_iY;
     uint8_t unk58[5];
-    uint8_t unk5d;
+    uint8_t CellData_bInterior;
 };
 
 struct Sub {
@@ -614,10 +614,10 @@ struct Sub {
     int32_t unk14;
 };
 
-extern "C" bool CellLoaderTask_GetDescription(Cls* self, char* buffer, uint32_t size)
+extern "C" bool CellLoaderTask_GetDescription(CellLoaderTask* self, char* buffer, uint32_t size)
 {
-    if (self->unk5d != 0) {
-        void* p = self->unk48;
+    if (self->CellData_bInterior != 0) {
+        void* p = self->CellData_pCell;
         if (p != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(p);
             int32_t ebx = reinterpret_cast<Sub*>(p)->unk14;
@@ -628,7 +628,7 @@ extern "C" bool CellLoaderTask_GetDescription(Cls* self, char* buffer, uint32_t 
         BSsprintf_char_uint64(buffer, size, str_CellLoaderTask_for_interior_cell_NONE_ca);
         return true;
     }
-    BSsprintf_char_uint64(buffer, size, str_CellLoaderTask_for_cell_i_i, self->unk50, self->unk54);
+    BSsprintf_char_uint64(buffer, size, str_CellLoaderTask_for_cell_i_i, self->CellData_iX, self->CellData_iY);
     return true;
 }
 }   // namespace ns_CellLoaderTask_GetDescription
@@ -775,18 +775,18 @@ struct Entry {
   Entry *next;
 };
 
-struct Table {
+struct ExteriorCellLoader {
   char lock[0x14];
-  uint32_t capacity;
-  uint32_t freeCount;
-  uint32_t mask;
-  void *sentinel;
+  uint32_t QueuedCellMap_uiSize;
+  uint32_t QueuedCellMap_uiFree;
+  uint32_t QueuedCellMap_uiLastFree;
+  void *QueuedCellMap_pTerminator;
   char pad[0x8];
-  Entry *entries;
-  Table *ExteriorCellLoader_ctor();
+  Entry *QueuedCellMap_pTable;
+  ExteriorCellLoader *ExteriorCellLoader_ctor();
 };
 
-Table *Table::ExteriorCellLoader_ctor() {
+ExteriorCellLoader *ExteriorCellLoader::ExteriorCellLoader_ctor() {
   LockWord *r = BSReadWriteLock_ctor(this);
   uint32_t n = 1;
   (void)r->word;
@@ -796,16 +796,16 @@ Table *Table::ExteriorCellLoader_ctor() {
       break;
     n += n;
   } while (n < 32);
-  capacity = n;
-  freeCount = n;
-  sentinel = &BSTScatterTableKernel_deadbeef_CellLoaderTask;
-  mask = n;
+  QueuedCellMap_uiSize = n;
+  QueuedCellMap_uiFree = n;
+  QueuedCellMap_pTerminator = &BSTScatterTableKernel_deadbeef_CellLoaderTask;
+  QueuedCellMap_uiLastFree = n;
   if (MemoryManager_Instance_uiinitFence != 2)
     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  entries = (Entry *)((MemoryManager *)&MemoryManager_Instance_cbuffer)->Allocate((size_t)n * 24, 0, false);
-  if (entries && capacity) {
-    Entry *e = entries;
-    uint32_t c = capacity;
+  QueuedCellMap_pTable = (Entry *)((MemoryManager *)&MemoryManager_Instance_cbuffer)->Allocate((size_t)n * 24, 0, false);
+  if (QueuedCellMap_pTable && QueuedCellMap_uiSize) {
+    Entry *e = QueuedCellMap_pTable;
+    uint32_t c = QueuedCellMap_uiSize;
     do {
       e->next = 0;
       ++e;
@@ -818,9 +818,9 @@ Table *Table::ExteriorCellLoader_ctor() {
 
 // @f4 0x140391a60
 namespace ns_ExteriorCellLoader_dtor {
-struct Object;
+struct ExteriorCellLoader;
 
-struct Object
+struct ExteriorCellLoader
 {
 	char pad00[0x10];
 	Member10_Object k10;
@@ -829,7 +829,7 @@ struct Object
 void ExteriorCellLoader_ClearData();
 void BSTScatterTableBase_dtor_CellLoaderTask(void*);
 
-void ExteriorCellLoader_dtor(Object* apThis)
+void ExteriorCellLoader_dtor(ExteriorCellLoader* apThis)
 {
 	ExteriorCellLoader_ClearData();
 	BSTScatterTableBase_dtor_CellLoaderTask(&apThis->k10);
@@ -1008,7 +1008,7 @@ struct Functor
 };
 
 struct Map { char pad[0x20]; void* table; };
-struct Loader
+struct ExteriorCellLoader
 {
     char lock[0x10];
     char map[0x20];
@@ -1020,7 +1020,7 @@ void BSReadWriteLock_UnlockWrite(void* lock);
 void BSCRC32_GenerateCRC_2(unsigned int& out, unsigned int key, unsigned int extra);
 void BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(void* map, void* table, unsigned int hash, const unsigned int& key, Functor& f);
 
-void ExteriorCellLoader_TryCancelInterior(Loader* self, unsigned int key)
+void ExteriorCellLoader_TryCancelInterior(ExteriorCellLoader* self, unsigned int key)
 {
     unsigned int k = key;
     Map* m = (Map*)self->map;
@@ -1055,17 +1055,17 @@ extern "C" void* pIOManager_2;
 extern "C" void  IOManager_LoadQueuedPriority(void* a, uint32_t b);
 
 // src: reasoned name
-struct Self
+struct ExteriorCellLoader
 {
     uint8_t  m_auGap00[0x14];
-    uint32_t m_uField14;  // 0x14
-    uint32_t m_uField18;  // 0x18
+    uint32_t QueuedCellMap_uiSize;  // 0x14
+    uint32_t QueuedCellMap_uiFree;  // 0x18
 };
 
 // src: reasoned name — drains the queue until the two indices meet.
-void ExteriorCellLoader_FinishLoadingAllQueuedCells(Self* self)
+void ExteriorCellLoader_FinishLoadingAllQueuedCells(ExteriorCellLoader* self)
 {
-    while ((self->m_uField14 - self->m_uField18) != 0)
+    while ((self->QueuedCellMap_uiSize - self->QueuedCellMap_uiFree) != 0)
         IOManager_LoadQueuedPriority(pIOManager_2, 0);
 }
 }   // namespace ns_ExteriorCellLoader_FinishLoadingAllQueuedCells
@@ -1527,21 +1527,21 @@ struct CellLoaderMap : CellLoaderHash, CellLoaderTable
 {
 };
 
-struct CellLoaderLock
+struct BSReadWriteLock
 {
-    uint32_t owner;
-    uint32_t depth;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
-extern "C" void BSReadWriteLock_LockForWrite(CellLoaderLock* lock);
-extern "C" void BSReadWriteLock_UnlockWrite(CellLoaderLock* lock);
+extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
+extern "C" void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
 struct CellLoaderVisitor {};
 extern "C" void BSTScatterTableBase_ConditionalRemoveImpl_CellLoaderTask(CellLoaderTable* table, CellLoaderVisitor* visitor);
 extern "C" void BSTScatterTableBase_dtor_CellLoaderTask(CellLoaderTable* table);
 
 struct ExteriorCellLoader
 {
-    CellLoaderLock MapLock;
+    BSReadWriteLock MapLock;
     CellLoaderMap QueuedCellMap;
 
     void ClearData();
@@ -1560,7 +1560,7 @@ inline CellLoaderTable* GetTable(CellLoaderMap* map)
 void ExteriorCellLoader::ClearData()
 {
     CellLoaderMap localmap;
-    CellLoaderLock* lock = &this->MapLock;
+    BSReadWriteLock* lock = &this->MapLock;
     BSReadWriteLock_LockForWrite(lock);
     CellLoaderTable* table = GetTable(&this->QueuedCellMap);
     localmap.TakeFrom(table, &BSTScatterTableKernel_deadbeef_CellLoaderTask);
@@ -1943,17 +1943,17 @@ uint32_t LinkedDoors::ExteriorCellLoader_lambda_67051cf4_operator_call(void*, BS
 
 // @f4 0x1403939f0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor {
-struct RefObj {
-    virtual ~RefObj();
+struct CellLoaderTask {
+    virtual ~CellLoaderTask();
     uint8_t unk08[0x28];
     volatile long refCount;
 };
 
 struct NiPtr {
-    RefObj* ptr;
+    CellLoaderTask* ptr;
 
     __forceinline ~NiPtr() {
-        RefObj* p = ptr;
+        CellLoaderTask* p = ptr;
         if (p) {
             long c = _InterlockedDecrement(&p->refCount);
             if (c == 0) {
@@ -1963,8 +1963,8 @@ struct NiPtr {
     }
 
     __forceinline NiPtr& operator=(const NiPtr& o) {
-        RefObj* old = ptr;
-        RefObj* np = o.ptr;
+        CellLoaderTask* old = ptr;
+        CellLoaderTask* np = o.ptr;
         if (old != np) {
             if (np) {
                 _InterlockedIncrement(&np->refCount);
@@ -2041,17 +2041,17 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
 
 // @f4 0x140393b50
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchFunctor {
-struct RefObj {
-    virtual ~RefObj();
+struct CellLoaderTask {
+    virtual ~CellLoaderTask();
     uint8_t unk08[0x28];
     volatile long refCount;
 };
 
 struct NiPtr {
-    RefObj* ptr;
+    CellLoaderTask* ptr;
 
     __forceinline ~NiPtr() {
-        RefObj* p = ptr;
+        CellLoaderTask* p = ptr;
         if (p) {
             long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
             if (c == 0) {
@@ -2117,25 +2117,25 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
 
 // @f4 0x140393c70
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_CellLoaderTask {
-struct LoadTask {
-  virtual ~LoadTask();
+struct CellLoaderTask {
+  virtual ~CellLoaderTask();
   char state[0x28];
-  long references;
-  unsigned status;
+  long iRefCount;
+  unsigned eState;
   char taskData[0x30];
-  LoadTask *related;
-  void retain() { _InterlockedIncrement(&references); }
+  CellLoaderTask *spAuxLoadTask;
+  void retain() { _InterlockedIncrement(&iRefCount); }
   void release() {
-    unsigned int uRefs = _InterlockedDecrement(&references);
+    unsigned int uRefs = _InterlockedDecrement(&iRefCount);
     if (!uRefs)
       delete this;
   }
 };
 struct StoredObject {
-  LoadTask *ptr;
+  CellLoaderTask *ptr;
   void assign(const StoredObject &other) {
-    LoadTask *old = ptr;
-    LoadTask *value = other.ptr;
+    CellLoaderTask *old = ptr;
+    CellLoaderTask *value = other.ptr;
     if (old != value) {
       if (value)
         value->retain();
@@ -2187,12 +2187,12 @@ struct ObjectTable {
 struct ResourceManager;
 struct TaskContext;
 extern ResourceManager *pIOManager_2;
-extern bool IOManager_TryCancelTask(ResourceManager *, LoadTask *, TaskContext *);
+extern bool IOManager_TryCancelTask(ResourceManager *, CellLoaderTask *, TaskContext *);
 struct LoadTaskVisitor {
   bool operator()(ObjectEntry &entry) const {
     StoredObject &object = entry.object;
-    if (object.ptr->related)
-      IOManager_TryCancelTask(pIOManager_2, object.ptr->related, 0);
+    if (object.ptr->spAuxLoadTask)
+      IOManager_TryCancelTask(pIOManager_2, object.ptr->spAuxLoadTask, 0);
     return IOManager_TryCancelTask(pIOManager_2, object.ptr, 0);
   }
 };
@@ -2226,7 +2226,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_CellLoaderTask(ObjectTable *table
               ++cursor;
           }
           removed->next = 0;
-          LoadTask *value = removed->object.ptr;
+          CellLoaderTask *value = removed->object.ptr;
           if (value)
             value->release();
           ++table->freeCount;
@@ -2247,7 +2247,7 @@ void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_67051cf4(void* entry, void** value);
 
-struct LockRef {
+struct BSReadWriteLock {
     void* owner;
 };
 
@@ -2255,15 +2255,15 @@ struct EntrySlot {
     char unk00[0x08];
 };
 
-struct Registration {
-    LockRef lock;              // 0x00
+struct LoadedReferenceMap {
+    BSReadWriteLock Lock;              // 0x00
     char unk08[0x08];
     EntrySlot entry;           // 0x10
 
     void LoadedReferenceMap_ForEachRef_lambda_eac3d95a(void* value);
 };
 
-void Registration::LoadedReferenceMap_ForEachRef_lambda_eac3d95a(void* value)
+void LoadedReferenceMap::LoadedReferenceMap_ForEachRef_lambda_eac3d95a(void* value)
 {
     BSReadWriteLock_LockForRead(this);
     void* copy = value;
@@ -2316,12 +2316,12 @@ bool BSTScatterTableKernel_GetAt_CellLoaderTask_NoOpPreviousValueFunctor(HashTab
 // @f4 0x140394040
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader {
 // Reference-counted object whose release goes through the vtable's first slot.
-struct RefObject
+struct CellLoaderTask
 {
     virtual void Delete(uint32_t flags);
 
     uint8_t reserved08[0x28];   // 0x08 - 0x2F
-    long refCount;              // +0x30
+    long iRefCount;              // +0x30
 };
 
 // One entry of the chained bucket array: key, referenced object, chain link.
@@ -2329,7 +2329,7 @@ struct HashEntry
 {
     uint32_t key;               // +0x00
     uint32_t reserved04;        // +0x04
-    RefObject* value;           // +0x08
+    CellLoaderTask* value;           // +0x08
     HashEntry* next;            // +0x10
 };
 
@@ -2343,7 +2343,7 @@ struct HashTable
     HashEntry* lastEntry;       // +0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, RefObject** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_ExteriorCellLoader(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, CellLoaderTask** out)
 {
     HashEntry* found = 0;
     if (entries)
@@ -2371,14 +2371,14 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CellLoaderTask_
     bool result = found != 0;
     if (result)
     {
-        RefObject* value = found->value;
-        RefObject* old = *out;
+        CellLoaderTask* value = found->value;
+        CellLoaderTask* old = *out;
         if (old != value)
         {
             if (value)
-                _InterlockedIncrement(&value->refCount);
+                _InterlockedIncrement(&value->iRefCount);
             *out = value;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+            if (old && _InterlockedDecrement(&old->iRefCount) == 0)
                 old->Delete(1);
         }
     }
@@ -2396,18 +2396,18 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-class Resource
+class CellLoaderTask
 {
 public:
     virtual void* Delete(uint32_t flags);
     char pad08[0x28];
-    long refCount;      // 0x30
+    long iRefCount;      // 0x30
 };
 
 struct Entry
 {
     char pad0[8];
-    Resource* value;  // 0x08
+    CellLoaderTask* value;  // 0x08
     uint64_t used;              // 0x10
 };
 
@@ -2415,7 +2415,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 
-typedef void (*Callback)(Entry*, Resource**);
+typedef void (*Callback)(Entry*, CellLoaderTask**);
 
 struct Table
 {
@@ -2439,9 +2439,9 @@ void Table::BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask(Callback call
                 --n;
                 if (e->used != 0) {
                     callback(e, &e->value);
-                    Resource* r = e->value;
+                    CellLoaderTask* r = e->value;
                     e->used = 0;
-                    if (r && AtomicDecrement(&r->refCount) == 0)
+                    if (r && AtomicDecrement(&r->iRefCount) == 0)
                         r->Delete(1);
                 }
                 ++e;
@@ -2920,21 +2920,21 @@ ChunkQueue::~ChunkQueue() {
 // @f4 0x140394a80
 namespace ns_BSTScatterTableBase_dtor_CellLoaderTask {
 
-struct RefObject
+struct CellLoaderTask
 {
     virtual void unk00(int flags) = 0;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    long refCount;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
+    long iRefCount;
 };
 
 struct MapEntry
 {
     uint64_t unk00;
-    RefObject* value;
+    CellLoaderTask* value;
     MapEntry* next;
 };
 
@@ -2953,7 +2953,7 @@ struct HashMap
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSTScatterTableKernel_NoOpFunctor_CellLoaderTask(MapEntry* entry, RefObject** value);
+void BSTScatterTableKernel_NoOpFunctor_CellLoaderTask(MapEntry* entry, CellLoaderTask** value);
 void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
@@ -2967,10 +2967,10 @@ void BSTScatterTableBase_dtor_CellLoaderTask(HashMap* map)
                 --remaining;
                 if (entry->next != 0) {
                     BSTScatterTableKernel_NoOpFunctor_CellLoaderTask(entry, &entry->value);
-                    RefObject* value = entry->value;
+                    CellLoaderTask* value = entry->value;
                     entry->next = 0;
                     if (value != 0) {
-                        long count0 = _InterlockedDecrement(&value->refCount);
+                        long count0 = _InterlockedDecrement(&value->iRefCount);
                         if (count0 == 0)
                             value->unk00(1);
                     }
@@ -3162,7 +3162,7 @@ inline MemoryManager* GetMemoryManager()
 }
 
 // A shared object: its reference count is at 0x30 and its first virtual function destroys it.
-class SharedObject {
+class CellLoaderTask {
 public:
     virtual void Destroy(uint32_t flags);
 
@@ -3173,11 +3173,11 @@ public:
         }
     }
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     volatile long refCount;
 };
 
@@ -3190,7 +3190,7 @@ struct SharedPointer {
         }
     }
 
-    SharedObject* object;
+    CellLoaderTask* object;
 };
 
 struct Holder {
@@ -3295,15 +3295,15 @@ struct Member10
 	char data[0x8];
 };
 
-struct Object
+struct ExteriorCellLoader
 {
 	char pad00[0x10];
 	Member10 k10;
 };
-void ExteriorCellLoader_ClearData(Object* apThis);
+void ExteriorCellLoader_ClearData(ExteriorCellLoader* apThis);
 void BSTScatterTableBase_dtor_CellLoaderTask(void* apThis);
 
-Object* ExteriorCellLoader_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+ExteriorCellLoader* ExteriorCellLoader_scalar_deleting_dtor(ExteriorCellLoader* apThis, unsigned int auiFlags)
 {
 	ExteriorCellLoader_ClearData(apThis);
 	BSTScatterTableBase_dtor_CellLoaderTask(&apThis->k10);
@@ -4023,18 +4023,18 @@ extern "C" {
     void BSTScatterTableEntry_operator_assign_CellLoaderTask(void* dst, const void* src);
 }
 
-struct ValObj {
+struct CellLoaderTask {
     void (**vtbl)(...);
     uint8_t pad08[0x28];
     volatile long uiRefCount;
     void Destroy(uint32_t flag) {
-        reinterpret_cast<void (*)(ValObj*, uint32_t)>(vtbl[0])(this, flag);
+        reinterpret_cast<void (*)(CellLoaderTask*, uint32_t)>(vtbl[0])(this, flag);
     }
 };
 struct Entry {
     uint32_t key;
     uint32_t pad04;
-    ValObj* val;
+    CellLoaderTask* val;
     Entry* next;
 };
 
@@ -4085,7 +4085,7 @@ Iter Table::RemoveAtImpl(Iter pos)
                 }
                 toFree = next;
             }
-            ValObj* v = toFree->val;
+            CellLoaderTask* v = toFree->val;
             toFree->next = 0;
             if (v && _InterlockedDecrement(&v->uiRefCount) == 0) {
                 v->Destroy(1);

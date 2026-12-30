@@ -26,13 +26,13 @@ struct NiMatrix3 {
     }
 };
 struct Actor { char referenceData[0xd0]; NiPoint3A position; };
-struct DirectionTest {
+struct ActorTargetFinder {
     char state[0x10];
     NiPoint3 origin;
     NiPoint3 previous;
     NiPoint3 direction;
     char directionState[0x14];
-    bool enabled;
+    bool bIsValid;
 };
 extern float fMagnetismFalloffBorderMinRange_uValue_str, fMagnetismFalloffBorderMaxRange_uValue_str, fMagnetismMinActorWidth_uValue_str, fMagnetismFalloffBorderMaxMult_uValue_str, fMagnetismFalloffBorderMinMult_uValue_str;
 extern float Actor_GetWidth(Actor*);
@@ -44,9 +44,9 @@ static float clamp(float const& value, float const& low, float const& high) {
     return value;
 }
 
-void PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism(const DirectionTest& test, float& result, const NiPoint3& angle, Actor* actor, float margin) {
+void PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism(const ActorTargetFinder& test, float& result, const NiPoint3& angle, Actor* actor, float margin) {
     result = 1.0f;
-    if (actor && test.enabled) {
+    if (actor && test.bIsValid) {
         NiPoint3A delta = actor->position - NiPoint3A(test.origin);
         float distance = sqrtf(delta.dot(delta));
         if (distance > fMagnetismFalloffBorderMaxRange_uValue_str) distance = fMagnetismFalloffBorderMaxRange_uValue_str;

@@ -36,7 +36,7 @@ struct ModelData
     void* m_pObject;
 };
 
-struct OldPSystem
+struct NiParticleSystem
 {
     char pad[0x160];
     ModelData* m_spModelData;
@@ -55,13 +55,13 @@ struct NiPSysSpawnModifier
     unsigned short m_usNumSpawnGenerations; // src: PDB 1.10.155
     float m_fPercentageSpawned;            // src: PDB 1.10.155
 
-    void SpawnParticles(float fCurrentTime, float fSpawnTime, unsigned short usOldIndex, OldPSystem* pkOldPSystem);
+    void SpawnParticles(float fCurrentTime, float fSpawnTime, unsigned short usOldIndex, NiParticleSystem* pkOldPSystem);
 };
 
 // NiPSysSpawnModifier::SpawnParticles  // src: PDB 1.10.155
-void NiPSysSpawnModifier::SpawnParticles(float fCurrentTime, float fSpawnTime, unsigned short usOldIndex, OldPSystem* pkOldPSystem)
+void NiPSysSpawnModifier::SpawnParticles(float fCurrentTime, float fSpawnTime, unsigned short usOldIndex, NiParticleSystem* pkOldPSystem)
 {
-    OldPSystem* system = pkOldPSystem;
+    NiParticleSystem* system = pkOldPSystem;
     unsigned short index = usOldIndex;
     void* modelDataPtr = system->m_spModelData;
     unsigned short numGenerations = m_usNumSpawnGenerations;

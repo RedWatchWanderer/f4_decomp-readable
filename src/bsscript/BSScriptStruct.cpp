@@ -72,7 +72,7 @@ struct Stream;
 struct TypeInfo;
 
 // Serialization interface; slot 23 gives the stream the object writes through.
-class Serializer
+class IVMSaveLoadInterface
 {
 public:
     virtual void Function00();
@@ -109,7 +109,7 @@ struct TypeInfo
 };
 
 // One 16-byte value slot.
-struct ValueSlot
+struct Variable
 {
     uint64_t data[2];
 };
@@ -120,16 +120,16 @@ struct TypedObject
     uint8_t pad00[0x10];
     TypeInfo* type;      // 0x10
     bool hasSlots;       // 0x18
-    ValueSlot slots[1];  // 0x20
+    Variable slots[1];  // 0x20
 
-    void BSScript_Struct_PreSave(Serializer* serializer);
+    void BSScript_Struct_PreSave(IVMSaveLoadInterface* serializer);
 };
 
-void BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(Stream* stream, TypeInfo** type, Serializer* serializer);
-void BSScript_Variable_PreSave(ValueSlot* slot, Serializer* serializer);
+void BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(Stream* stream, TypeInfo** type, IVMSaveLoadInterface* serializer);
+void BSScript_Variable_PreSave(Variable* slot, IVMSaveLoadInterface* serializer);
 
 // Serializes the type, then every value slot when the object has them.
-void TypedObject::BSScript_Struct_PreSave(Serializer* serializer)
+void TypedObject::BSScript_Struct_PreSave(IVMSaveLoadInterface* serializer)
 {
     BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(serializer->GetStream(), &type, serializer);
     if (hasSlots)
@@ -147,7 +147,7 @@ void TypedObject::BSScript_Struct_PreSave(Serializer* serializer)
 namespace ns_BSScript_Struct_SaveEmptyStruct {
 
 // Output stream: writes go straight into the buffer when direct access is on, else through Write.
-class OutputStream
+class BSStorage
 {
 public:
     virtual void Unk00();
@@ -162,7 +162,7 @@ public:
     template <class T>
     int WriteValue(T value)
     {
-        if (direct && buffer)
+        if (UseStreamBuffer && buffer)
         {
             int error = BSStorage_PrepareStreamBuffer(sizeof(T));
             if (error)
@@ -179,11 +179,11 @@ public:
 
     char pad08[0x10 - 0x8];
     StreamBuffer* buffer;    // 0x10
-    bool direct;                       // 0x18
+    bool UseStreamBuffer;                       // 0x18
 };
 
 // Writes an empty record: a zero byte and a zero count.
-bool OutputStream::BSScript_Struct_SaveEmptyStruct()
+bool BSStorage::BSScript_Struct_SaveEmptyStruct()
 {
     if (WriteValue<char>(0) == 0 && WriteValue<uint32_t>(0) == 0)
         return true;
@@ -199,14 +199,14 @@ struct StructTypeInfo {
 };
 
 struct TypePtr { StructTypeInfo* ptr; };
-struct S { unsigned int refCount; BSSpinLock lock; TypePtr pType; bool bConstructed; bool bValid; };
+struct Struct { unsigned int refCount; BSSpinLock lock; TypePtr pType; bool bConstructed; bool bValid; };
 
 #pragma pack(push, 4)
 struct LockView { unsigned int refCount; volatile uint64_t lockWord; };
 #pragma pack(pop)
 
 // BSScript::Struct::Struct — src: PC_PDB_2019 0x14271c440
-S* BSScript_Struct_ctor(S* self, const TypePtr* apType)
+Struct* BSScript_Struct_ctor(Struct* self, const TypePtr* apType)
 {
     self->refCount = 0;
     self->lock.owningThread = 0;

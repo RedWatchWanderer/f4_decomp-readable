@@ -15,7 +15,7 @@ extern "C" int32_t AutoRumblePauseObjCount;
 extern "C" void XInputSetState_2(void* a, void* b);
 
 // src: reasoned name
-struct Self
+struct AutoRumblePause
 {
     uint8_t m_auGap00[8];
 };
@@ -27,7 +27,7 @@ struct State
 };
 
 // src: reasoned name
-Self* Rumble_AutoRumblePause_ctor(Self* self)
+AutoRumblePause* Rumble_AutoRumblePause_ctor(AutoRumblePause* self)
 {
     ++AutoRumblePauseObjCount;
     State state = {};
@@ -431,27 +431,27 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_Discrete_BSTArr
 // @f4 0x141b271e0
 namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_Add {
 // `anonymous_namespace'::Pattern
-struct Anonymous_namespace_Pattern {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-    uint32_t value3;
-    uint32_t value4;
+struct Pattern {
+    uint32_t fIntensity;
+    uint32_t uiDuration;
+    uint32_t ePattern;
+    uint32_t uiPeriod;
+    uint32_t uiRumbleCounter;
 };
 
 // BSTArray<`anonymous_namespace'::Pattern, BSTArrayHeapAllocator>
 struct Anonymous_namespace_PatternArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const Anonymous_namespace_Pattern& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const Pattern& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t Anonymous_namespace_PatternArray::Add(const Anonymous_namespace_Pattern& item)
+uint32_t Anonymous_namespace_PatternArray::Add(const Pattern& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Anonymous_namespace_Pattern));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Pattern));
     if (index != (uint32_t)-1) {
-        new (&static_cast<Anonymous_namespace_Pattern*>(data)[index]) Anonymous_namespace_Pattern(item);
+        new (&static_cast<Pattern*>(data)[index]) Pattern(item);
     }
     return index;
 }

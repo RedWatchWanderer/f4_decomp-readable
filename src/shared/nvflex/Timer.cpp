@@ -243,10 +243,10 @@ template void std::_Insertion_sort1<char const**, compCharStar, char const*>(cha
 
 // @f4 0x140271b20
 namespace ns_std_Insertion_sort_char_NVFlex_printTimerInfo_6_compCharStar {
-struct CompCharStar {};
-extern void std_Insertion_sort1_char_NVFlex_printTimerInfo_6_compCharStar_char(const char** first, const char** last, CompCharStar predicate, const char*);
+struct compCharStar {};
+extern void std_Insertion_sort1_char_NVFlex_printTimerInfo_6_compCharStar_char(const char** first, const char** last, compCharStar predicate, const char*);
 
-void std_Insertion_sort_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, const char** last, CompCharStar predicate)
+void std_Insertion_sort_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, const char** last, compCharStar predicate)
 {
     std_Insertion_sort1_char_NVFlex_printTimerInfo_6_compCharStar_char(first, last, predicate, 0);
 }
@@ -323,16 +323,16 @@ namespace ns_std_Median_char_NVFlex_printTimerInfo_6_compCharStar {
 // src: reasoned name unknown; kept as the placeholder.
 // Median-of-nine pivot selection for sorting C strings (the standard library's _Median shape).
 
-struct CStringLess
+struct compCharStar
 {
     bool caseSensitive;
 };
 
-void std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, const char** mid, const char** last, CStringLess pred);
+void std_Med3_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, const char** mid, const char** last, compCharStar pred);
 
-void std_Median_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, const char** mid, const char** last, CStringLess pred)
+void std_Median_char_NVFlex_printTimerInfo_6_compCharStar(const char** first, const char** mid, const char** last, compCharStar pred)
 {
-    CStringLess local = pred;
+    compCharStar local = pred;
     if (40 < last - first)
     {
         size_t step = (last - first + 1) / 8;
@@ -385,7 +385,7 @@ uint64_t std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t _First,
 // @f4 0x140271ef0
 namespace ns_std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar {
 // The by-value flag argument.  src: reasoned name
-struct Flag
+struct compCharStar
 {
     uint8_t v;   // +0x00
 };
@@ -394,7 +394,7 @@ struct Flag
 extern "C" void std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* begin, int64_t start, int64_t count, void* cmp, uint8_t flag);
 
 // Copies the first element to the output and sorts the range.  src: reasoned name
-void std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* begin, uint64_t* end, uint64_t* out, void* cmp, Flag flag)
+void std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* begin, uint64_t* end, uint64_t* out, void* cmp, compCharStar flag)
 {
     *out = *begin;
     std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(begin, 0, end - begin, cmp, flag.v);
@@ -428,7 +428,7 @@ void std_Push_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const ch
 
 // @f4 0x140272020
 namespace ns_std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar {
-struct Comp
+struct compCharStar
 {
     unsigned char m0;
 };
@@ -439,12 +439,12 @@ struct Object
     const char** second;
 };
 
-void std_Insertion_sort1_char_NVFlex_printTimerInfo_6_compCharStar_char(const char**, const char**, Comp, const char***);
-void std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char**, const char**, Comp, __int64*, const char***);
-void std_Sort_heap_char_NVFlex_printTimerInfo_6_compCharStar(const char**, const char**, Comp);
-Object std_Unguarded_partition_char_NVFlex_printTimerInfo_6_compCharStar(const char**, const char**, Comp);
+void std_Insertion_sort1_char_NVFlex_printTimerInfo_6_compCharStar_char(const char**, const char**, compCharStar, const char***);
+void std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char**, const char**, compCharStar, __int64*, const char***);
+void std_Sort_heap_char_NVFlex_printTimerInfo_6_compCharStar(const char**, const char**, compCharStar);
+Object std_Unguarded_partition_char_NVFlex_printTimerInfo_6_compCharStar(const char**, const char**, compCharStar);
 
-void std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar(const char** _First, const char** _Last, __int64 _Ideal, Comp _Pred)
+void std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar(const char** _First, const char** _Last, __int64 _Ideal, compCharStar _Pred)
 {
     __int64 _Count = _Last - _First;
     for (; 32 < _Count && 0 < _Ideal; _Count = _Last - _First)

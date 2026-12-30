@@ -11,7 +11,7 @@
 
 // @f4 0x141c44600
 namespace ns_NiRotData_LoadBinary {
-class StreamReader {
+class NiBinaryStream {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -20,16 +20,16 @@ public:
     virtual void Unk_04();
     virtual uint64_t Read(void* buffer, uint32_t size);
 
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-class Stream {
+class NiStream {
 public:
     uint64_t unk000[115];
-    StreamReader* reader;
+    NiBinaryStream* m_pkIstr;
 };
 
-typedef void* (*MakeFunc)(Stream*, uint32_t);
+typedef void* (*MakeFunc)(NiStream*, uint32_t);
 typedef void (*FillFunc)(void*, uint32_t, uint8_t);
 
 // Per value type: element size, construct and fill functions.
@@ -37,24 +37,24 @@ extern uint8_t NiAnimationKey_ms_keysizes_12[];
 extern MakeFunc NiAnimationKey_ms_loaders_12[];
 extern FillFunc NiAnimationKey_ms_fillderived_12[];
 
-void NiObject_LoadBinary(void* self, Stream* stream);
+void NiObject_LoadBinary(void* self, NiStream* stream);
 
-struct Value {
+struct NiRotData {
     uint64_t unk00, unk08, unk10, unk18;
     uint32_t unk20;
     uint8_t unk24;
 };
 
 // Takes over the data block.
-void NiRotData_ReplaceAnim(Value* value, void* data, int count, int type);
+void NiRotData_ReplaceAnim(NiRotData* value, void* data, int count, int type);
 
-static inline void ReadBytes(Stream* stream, void* buffer, uint32_t size)
+static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
 {
-    StreamReader* r = stream->reader;
-    r->unk08 += r->Read(buffer, size);
+    NiBinaryStream* r = stream->m_pkIstr;
+    r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
 }
 
-void NiRotData_LoadBinary(Value* self, Stream* stream)
+void NiRotData_LoadBinary(NiRotData* self, NiStream* stream)
 {
     int type;
     uint32_t count;
@@ -204,7 +204,7 @@ bool IsEqual(NiRotDataView* data, NiRotDataView* other)
 
 // @f4 0x141c44900
 namespace ns_NiRotData_ctor {
-struct Object
+struct NiRotData
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -215,9 +215,9 @@ struct Object
 	unsigned char u24;
 };
 extern void* NiRotData_vftable[];
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(NiRotData* apThis);
 
-Object* NiRotData_ctor(Object* apThis)
+NiRotData* NiRotData_ctor(NiRotData* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiRotData_vftable;
@@ -333,7 +333,7 @@ void NiRotData::GuaranteeKeysAtStartAndEnd(float startTime, float endTime) {
 // @f4 0x141c44ab0
 namespace ns_NiRotData_GetSequenceData {
 struct Object;
-struct Object2;
+struct NiRotData;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -345,13 +345,13 @@ struct Object
     int m8;
 };
 
-struct Object2
+struct NiRotData
 {
     uint8_t pad0[0x10];
-    int m10;
+    int m_uiNumKeys;
     uint8_t pad14[0x4];
-    void* m18;
-    int m20;
+    void* m_pkKeys;
+    int m_eType;
 };
 
 struct Object3
@@ -373,11 +373,11 @@ struct Object5
     int m8;
 };
 
-extern "C" void NiObject_CreateDeepCopy(Object2*, Object**, float, void*);
+extern "C" void NiObject_CreateDeepCopy(NiRotData*, Object**, float, void*);
 extern "C" void NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 extern "C" void NiRotData_ReplaceAnim(Object*, void*, int, int);
 
-void NiRotData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Object3* apArg4)
+void NiRotData_GetSequenceData(NiRotData* apArg1, float apArg2, float apArg3, Object3* apArg4)
 {
     Object* tmp;
     int tmp2;
@@ -389,15 +389,15 @@ void NiRotData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Obje
     {
         _InterlockedIncrement((long*)&value8->m8);
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->m_uiNumKeys != 0)
     {
-        int value2 = apArg1->m10;
-        void* value3 = apArg1->m18;
-        int value4 = apArg1->m20;
+        int value2 = apArg1->m_uiNumKeys;
+        void* value3 = apArg1->m_pkKeys;
+        int value4 = apArg1->m_eType;
         (&tmp3)[0] = 0;
         (&tmp2)[0] = 0;
         NiAnimationKey_CopySequence(2, value4, value3, value2, apArg2, apArg3, &tmp3, &tmp2);
-        NiRotData_ReplaceAnim(value8, tmp3, tmp2, apArg1->m20);
+        NiRotData_ReplaceAnim(value8, tmp3, tmp2, apArg1->m_eType);
     }
     if ((void*)apArg4->m0 != (void*)value8)
     {
@@ -456,25 +456,25 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern void (*NiAnimationKey_ms_deletes_12[])(void*);
 
-struct RotData
+struct NiRotData
 {
     const void* const* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    void* unk18;
-    int32_t callbackIndex;
+    void* m_pkKeys;
+    int32_t m_eType;
 };
 void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(uint64_t* heap, RotData* object, int mode);
+void MemoryManager_Deallocate(uint64_t* heap, NiRotData* object, int mode);
 
-void* NiRotData_scalar_deleting_dtor(RotData* object, uint32_t flags)
+void* NiRotData_scalar_deleting_dtor(NiRotData* object, uint32_t flags)
 {
     object->vtable = NiRotData_vftable;
 
-    if (object->unk18)
+    if (object->m_pkKeys)
     {
-        int index = object->callbackIndex;
-        NiAnimationKey_ms_deletes_12[index](object->unk18);
+        int index = object->m_eType;
+        NiAnimationKey_ms_deletes_12[index](object->m_pkKeys);
     }
 
     object->vtable = NiRefObject_vftable;

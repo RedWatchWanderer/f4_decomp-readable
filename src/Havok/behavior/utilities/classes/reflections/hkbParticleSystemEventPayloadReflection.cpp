@@ -64,16 +64,16 @@ void* Obj::hkEnum_hkbParticleSystemEventPayload_SystemType_unsigned_char_ctor()
 
 // @f4 0x141dee950
 namespace ns_hkbParticleSystemEventPayload_ctor {
-struct Object;
+struct hkbParticleSystemEventPayload;
 
-struct Object
+struct hkbParticleSystemEventPayload
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbParticleSystemEventPayload_vftable[];
 
-Object* hkbParticleSystemEventPayload_ctor(Object* apArg1)
+hkbParticleSystemEventPayload* hkbParticleSystemEventPayload_ctor(hkbParticleSystemEventPayload* apArg1)
 {
     apArg1->m0 = hkbParticleSystemEventPayload_vftable;
     return apArg1;
@@ -82,16 +82,16 @@ Object* hkbParticleSystemEventPayload_ctor(Object* apArg1)
 
 // @f4 0x141dee960
 namespace ns_hkbParticleSystemEventPayload_dtor {
-struct Object;
+struct hkbParticleSystemEventPayload;
 
-struct Object
+struct hkbParticleSystemEventPayload
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbParticleSystemEventPayload_dtor(Object* apArg1)
+void* hkbParticleSystemEventPayload_dtor(hkbParticleSystemEventPayload* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

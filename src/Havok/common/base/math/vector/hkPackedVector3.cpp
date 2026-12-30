@@ -12,13 +12,13 @@
 
 // @f4 0x14175ad50
 namespace ns_hkIntVector_getU8_3 {
-struct Obj
+struct hkIntVector
 {
     char pad[3];
     unsigned char f;
 };
 
-unsigned char hkIntVector_getU8_3(Obj* p)
+unsigned char hkIntVector_getU8_3(hkIntVector* p)
 {
     return p->f;
 }
@@ -26,14 +26,14 @@ unsigned char hkIntVector_getU8_3(Obj* p)
 
 // @f4 0x14175ad60
 namespace ns_hkIntVector_getU8_7 {
-struct Obj
+struct hkIntVector
 {
     char pad[7];
     unsigned char f;
     unsigned char hkIntVector_getU8_7();
 };
 
-unsigned char Obj::hkIntVector_getU8_7()
+unsigned char hkIntVector::hkIntVector_getU8_7()
 {
     return f;
 }
@@ -41,14 +41,14 @@ unsigned char Obj::hkIntVector_getU8_7()
 
 // @f4 0x14175ad70
 namespace ns_hkIntVector_getU8_11 {
-struct Obj
+struct hkIntVector
 {
     char pad[11];
     unsigned char f;
     unsigned char hkIntVector_getU8_11();
 };
 
-unsigned char Obj::hkIntVector_getU8_11()
+unsigned char hkIntVector::hkIntVector_getU8_11()
 {
     return f;
 }

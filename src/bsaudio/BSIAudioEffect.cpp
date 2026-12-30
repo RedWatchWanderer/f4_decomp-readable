@@ -43,7 +43,7 @@ struct Element
     uint32_t unknown008;
 };
 
-class Visitor
+class BSAudioEffectTypeVisitorBase
 {
 public:
     virtual uint32_t unknown000(void* source, uint32_t value);
@@ -52,7 +52,7 @@ public:
 extern uint32_t EffectIDA_iSize;
 extern Element** EffectIDA;
 
-void BSAudioEffects_ForEachEffectTypeImpl(Visitor* object)
+void BSAudioEffects_ForEachEffectTypeImpl(BSAudioEffectTypeVisitorBase* object)
 {
     uint32_t count = EffectIDA_iSize;
     Element** data = EffectIDA;
@@ -296,7 +296,7 @@ public:
 	uint64_t c;         // 0x28
 };
 
-class Target
+class BSOverdriveParams
 {
 public:
 	virtual void v0();
@@ -311,7 +311,7 @@ public:
 uint64_t BSCounterStorage_GetPosition(BSCounterStorage* storage) throw();
 void BSStorage_dtor(BSCounterStorage* storage) throw();
 
-uint32_t BSAudioEffects_BSOverdriveParams_QSerializationSize(Target* self)
+uint32_t BSAudioEffects_BSOverdriveParams_QSerializationSize(BSOverdriveParams* self)
 {
 	BSCounterStorage storage;
 	self->Run(&storage);
@@ -323,27 +323,27 @@ uint32_t BSAudioEffects_BSOverdriveParams_QSerializationSize(Target* self)
 
 // @f4 0x141aebd20
 namespace ns_BSAudioEffects_BSOverdriveParams_Serialize {
-struct BinaryOutput;
-extern int BSStorage_PrepareStreamBuffer(BinaryOutput*, unsigned);
+struct BSStorage;
+extern int BSStorage_PrepareStreamBuffer(BSStorage*, unsigned);
 
 struct OutputMethods {
     void (*operations[5])();
-    int (*write)(BinaryOutput*, unsigned, const void*);
+    int (*write)(BSStorage*, unsigned, const void*);
 };
 
-struct BinaryOutput {
+struct BSStorage {
     OutputMethods* methods;
     void* source;
-    StreamBuffer* buffer;
-    bool buffered;
+    StreamBuffer* upStreamBuffer;
+    bool UseStreamBuffer;
 
     template <class T>
     int put(T& value) {
         int error;
-        if (buffered && buffer) {
+        if (UseStreamBuffer && upStreamBuffer) {
             error = BSStorage_PrepareStreamBuffer(this, sizeof(T));
             if (!error) {
-                StreamBuffer* active = buffer;
+                StreamBuffer* active = upStreamBuffer;
                 *reinterpret_cast<T*>(active->cursor) = value;
                 active->cursor += sizeof(T);
             }
@@ -354,12 +354,12 @@ struct BinaryOutput {
     }
 };
 
-struct OverdriveParams {
+struct BSOverdriveParams {
     void* methods;
     float gain, mix, output, drive;
 };
 
-bool BSAudioEffects_BSOverdriveParams_Serialize(const OverdriveParams* effect, BinaryOutput* stream) {
+bool BSAudioEffects_BSOverdriveParams_Serialize(const BSOverdriveParams* effect, BSStorage* stream) {
     {
         unsigned version = 1;
         if (stream->put(version)) goto failed;
@@ -690,7 +690,7 @@ public:
 	uint64_t c;         // 0x28
 };
 
-class Target
+class BSStateVariableFilterParams
 {
 public:
 	virtual void v0();
@@ -705,7 +705,7 @@ public:
 uint64_t BSCounterStorage_GetPosition(BSCounterStorage* storage) throw();
 void BSStorage_dtor(BSCounterStorage* storage) throw();
 
-uint32_t BSAudioEffects_BSStateVariableFilterParams_QSerializationSize(Target* self)
+uint32_t BSAudioEffects_BSStateVariableFilterParams_QSerializationSize(BSStateVariableFilterParams* self)
 {
 	BSCounterStorage storage;
 	self->Run(&storage);
@@ -1318,7 +1318,7 @@ bool BSAudioEffects::BSDelayEffectParams::Deserialize(const BSStorage& arBuffer)
 
 // @f4 0x141aecc10
 namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_ForEach_lambda_1a25823b {
-class Callback
+class BSAudioEffectTypeVisitorBase
 {
 public:
     virtual uint32_t unknown000(void* data, uint32_t value);
@@ -1327,7 +1327,7 @@ public:
 class Visitor
 {
 public:
-    Callback* callback;
+    BSAudioEffectTypeVisitorBase* callback;
 };
 
 class Item
@@ -1355,7 +1355,7 @@ uint32_t ItemArray::BSTArray_EffectIDData_BSTArrayHeapAllocator_ForEach_lambda_1
     for (Item* const* element = begin; element != end; ++element)
     {
         Item* item = *element;
-        Callback* callback = visitor->callback;
+        BSAudioEffectTypeVisitorBase* callback = visitor->callback;
         uint32_t value = item->value;
         result = callback->unknown000(item->data, value);
         if (result != 1)

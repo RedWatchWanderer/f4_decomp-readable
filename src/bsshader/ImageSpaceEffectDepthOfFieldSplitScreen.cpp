@@ -177,7 +177,7 @@ void ImageSpaceEffectDepthOfFieldSplitScreen_dtor(Object* apArg1)
 
 // @f4 0x1428d19f0
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_Setup {
-struct ImageEffectBase;
+struct ImageSpaceEffect;
 struct ShaderPass {
     struct Stencil { bool enabled; unsigned mode, mask; };
     Stencil& StencilState() { return *reinterpret_cast<Stencil*>(reinterpret_cast<char*>(this) + 0x20); }
@@ -185,17 +185,17 @@ struct ShaderPass {
 struct ShaderBase {
     char shaderState[0x118];
 };
-struct ImageEffectBase { const void* dispatch; };
-struct ImageShader : ShaderBase, ImageEffectBase {
+struct ImageSpaceEffect { const void* dispatch; };
+struct ImageShader : ShaderBase, ImageSpaceEffect {
     bool enabled;
     char textureState[0xcf];
     unsigned textureCount;
     char targetState[0x14];
     unsigned targetCount;
 };
-struct ImageManager {
+struct ImageSpaceManager {
     char managerState[0x18];
-    ImageEffectBase** effects;
+    ImageSpaceEffect** pEffectList_m_pBase;
 };
 struct PassArray {
     ShaderPass** entries;
@@ -209,7 +209,7 @@ struct PassArray {
         entries[index] = pass;
     }
 };
-struct ImageEffect {
+struct ImageSpaceEffectDepthOfFieldSplitScreen {
     PassArray& Passes() { return *reinterpret_cast<PassArray*>(reinterpret_cast<char*>(this) + 0x30); }
 };
 struct MemoryManager;
@@ -222,22 +222,22 @@ ShaderPass* ImageSpaceShaderParam_ctor(void*);
 void ImageSpaceShaderParam_SetBlurClearMode(ShaderPass*);
 void ImageSpaceShaderParam_SetPixelConstant_3(ShaderPass*,unsigned,const float*,unsigned);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*,unsigned,unsigned);
-void ImageSpaceEffect_SetEffectCount(ImageEffect*,unsigned);
-void ImageSpaceEffect_SetEffect(ImageEffect*,unsigned,ImageEffectBase&,ShaderPass*,unsigned);
-void ImageSpaceEffect_SetEffectInputs(ImageEffect*,unsigned,unsigned,unsigned);
-void ImageSpaceEffect_SetEffectInputs_2(ImageEffect*,unsigned,unsigned,unsigned,unsigned,unsigned);
-void ImageSpaceEffect_SetEffectInputs_3(ImageEffect*,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
+void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectDepthOfFieldSplitScreen*,unsigned);
+void ImageSpaceEffect_SetEffect(ImageSpaceEffectDepthOfFieldSplitScreen*,unsigned,ImageSpaceEffect&,ShaderPass*,unsigned);
+void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectDepthOfFieldSplitScreen*,unsigned,unsigned,unsigned);
+void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffectDepthOfFieldSplitScreen*,unsigned,unsigned,unsigned,unsigned,unsigned);
+void ImageSpaceEffect_SetEffectInputs_3(ImageSpaceEffectDepthOfFieldSplitScreen*,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
 static inline ShaderPass* NewPass() {
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,0x90,0,false);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
-void ImageSpaceEffectDepthOfFieldSplitScreen_Setup(ImageEffect* effect, ImageManager* manager) {
+void ImageSpaceEffectDepthOfFieldSplitScreen_Setup(ImageSpaceEffectDepthOfFieldSplitScreen* effect, ImageSpaceManager* manager) {
     ImageSpaceEffect_SetEffectCount(effect,7);
     {
         ShaderPass* pass=NewPass();
         ImageSpaceShaderParam_SetBlurClearMode(pass);
-        ImageShader* shader=static_cast<ImageShader*>(manager->effects[102]);
+        ImageShader* shader=static_cast<ImageShader*>(manager->pEffectList_m_pBase[102]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         ImageSpaceShaderParam_SetPixelConstant_3(pass,2,fDownSample1024,64);
         ImageSpaceEffect_SetEffect(effect,0,*shader,pass,2);
@@ -248,17 +248,17 @@ void ImageSpaceEffectDepthOfFieldSplitScreen_Setup(ImageEffect* effect, ImageMan
         ShaderPass* pass=NewPass();
         effect->Passes().SetAt(1,pass);
         ImageSpaceEffect_SetEffectInputs_2(effect,1,2,5,0,0);
-        ImageSpaceEffect_SetEffect(effect,1,*manager->effects[25],pass,3);
+        ImageSpaceEffect_SetEffect(effect,1,*manager->pEffectList_m_pBase[25],pass,3);
     }
     {
         ShaderPass* pass=NewPass();
         effect->Passes().SetAt(2,pass);
         ImageSpaceEffect_SetEffectInputs_2(effect,2,2,5,0,0);
-        ImageSpaceEffect_SetEffect(effect,2,*manager->effects[25],pass,4);
+        ImageSpaceEffect_SetEffect(effect,2,*manager->pEffectList_m_pBase[25],pass,4);
     }
     {
         ShaderPass* pass=NewPass();
-        ImageShader* shader=static_cast<ImageShader*>(manager->effects[86]);
+        ImageShader* shader=static_cast<ImageShader*>(manager->pEffectList_m_pBase[86]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         pass->StencilState().enabled=true;
         pass->StencilState().mask=255;
@@ -268,11 +268,11 @@ void ImageSpaceEffectDepthOfFieldSplitScreen_Setup(ImageEffect* effect, ImageMan
         ImageSpaceEffect_SetEffect(effect,3,*shader,pass,0);
         effect->Passes().SetAt(5,pass);
         ImageSpaceEffect_SetEffectInputs(effect,5,1,0);
-        ImageSpaceEffect_SetEffect(effect,5,*manager->effects[72],pass,0);
+        ImageSpaceEffect_SetEffect(effect,5,*manager->pEffectList_m_pBase[72],pass,0);
     }
     {
         ShaderPass* pass=NewPass();
-        ImageShader* shader=static_cast<ImageShader*>(manager->effects[87]);
+        ImageShader* shader=static_cast<ImageShader*>(manager->pEffectList_m_pBase[87]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         pass->StencilState().enabled=true;
         pass->StencilState().mode=21;
@@ -282,14 +282,14 @@ void ImageSpaceEffectDepthOfFieldSplitScreen_Setup(ImageEffect* effect, ImageMan
         ImageSpaceEffect_SetEffect(effect,4,*shader,pass,0);
         effect->Passes().SetAt(6,pass);
         ImageSpaceEffect_SetEffectInputs(effect,6,1,0);
-        ImageSpaceEffect_SetEffect(effect,6,*manager->effects[72],pass,0);
+        ImageSpaceEffect_SetEffect(effect,6,*manager->pEffectList_m_pBase[72],pass,0);
     }
 }
 }   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_Setup
 
 // @f4 0x1428d24c0
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams {
-struct Buffer { char shaderData[0x2c]; float kernelRadius; };
+struct ImageSpaceShaderParam { char shaderData[0x2c]; float kernelRadius; };
 template<class T>
 struct EffectList {
     T** entries;
@@ -313,7 +313,7 @@ struct ImageEffect {
     char effectState[0x18];
     EffectList<Stage> stages;
     void* passAllocator;
-    EffectList<Buffer> passes;
+    EffectList<ImageSpaceShaderParam> passes;
     void* textureAllocator;
     EffectList<Texture> textures;
     char additionalTargets[0x60];
@@ -340,10 +340,10 @@ extern Color BSWaterShader_kUnderwaterFogColor, BSWaterShaderProperty_WaterColor
 extern float BSWaterShader_kUnderwaterFogParams[3];
 extern bool ImageSpaceEffectBlur_bForceBlurInComputeShaders;
 extern float ImageSpaceEffectBlur_fBlurRadius;
-void ImageSpaceShaderParam_SetPixelConstant_2(Buffer* buffer, uint32_t slot, float x, float y, float z, float w);
-void ImageSpaceShaderParam_SetBlurClearMode(Buffer* buffer);
+void ImageSpaceShaderParam_SetPixelConstant_2(ImageSpaceShaderParam* buffer, uint32_t slot, float x, float y, float z, float w);
+void ImageSpaceShaderParam_SetBlurClearMode(ImageSpaceShaderParam* buffer);
 void ImageSpaceTexture_GetDimensions(Texture* texture, int32_t* width, int32_t* height);
-void ImageSpaceEffect_SetEffect(ImageEffect* effect, uint32_t slot, Stage* stage, Buffer* setup, uint32_t flags);
+void ImageSpaceEffect_SetEffect(ImageEffect* effect, uint32_t slot, Stage* stage, ImageSpaceShaderParam* setup, uint32_t flags);
 
 bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, const ImageSpaceEffectParam*) {
     const float nearPlane = BSShaderManager_spCamera->nearPlane;
@@ -359,12 +359,12 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
     float nearEnabled = mode > 1 ? 0.0f : 1.0f;
     float farEnabled = (mode == 0 || mode == 2) ? 1.0f : 0.0f;
     const float useMask = (settings & 4) > 0 ? 1.0f : 0.0f;
-    Buffer* pass = effect->passes.entries[3];
+    ImageSpaceShaderParam* pass = effect->passes.entries[3];
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, distance - (distance - range), (range + distance) - distance, distance, fRenderDepthMaxDepth_uValue_str);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, strength, nearEnabled, farEnabled, useMask);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, nearPlane, depthRange, depthProduct);
     {
-        Buffer* blur = effect->passes.entries[1];
+        ImageSpaceShaderParam* blur = effect->passes.entries[1];
         uint32_t kernel = settings >> 3;
         if (!kernel) kernel = 3;
         blur->kernelRadius = static_cast<float>(kernel);
@@ -401,7 +401,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, 1.0f / pixelWidth, 1.0f / pixelHeight, 0, 0);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 2.0f / (width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio), 2.0f / (height * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
     {
-        Buffer* blur = effect->passes.entries[2];
+        ImageSpaceShaderParam* blur = effect->passes.entries[2];
         uint32_t kernel = settings >> 3;
         if (!kernel) kernel = 3;
         blur->kernelRadius = static_cast<float>(kernel);

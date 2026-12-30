@@ -1409,7 +1409,7 @@ void BSTGlobalEvent_EventSource_dtor_PlayerActiveEffectIconsEvent(RegisteredObje
 
 // @f4 0x140a08520
 namespace ns_BSGFxDisplayObject_DisplayObjectInit_dtor {
-struct Node_140a08520;
+struct DisplayObjectInit;
 
 void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(void* owner, void* pending);
 void BSFixedStringCS_dtor(void* object);
@@ -1433,21 +1433,21 @@ struct Manager_140a08520
 
 extern Manager_140a08520* Scaleform_Memory_pGlobalHeap;
 
-struct Node_140a08520
+struct DisplayObjectInit
 {
     uint8_t unk00[0xe0];
     uint8_t unkE0[0x08];
     uint8_t unkE8[0x10];
-    void* unkF8;
-    void* unk100;
+    void* initArgs_Data_Data;
+    void* initArgs_Data_Size;
 };
 
-void BSGFxDisplayObject_DisplayObjectInit_dtor(Node_140a08520* node)
+void BSGFxDisplayObject_DisplayObjectInit_dtor(DisplayObjectInit* node)
 {
-    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(node->unkF8, node->unk100);
+    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(node->initArgs_Data_Data, node->initArgs_Data_Size);
 
-    if (node->unkF8)
-        Scaleform_Memory_pGlobalHeap->unk60(node->unkF8);
+    if (node->initArgs_Data_Data)
+        Scaleform_Memory_pGlobalHeap->unk60(node->initArgs_Data_Data);
 
     BSFixedStringCS_dtor(node->unkE8);
     BSFixedStringCS_dtor(node->unkE0);
@@ -1575,20 +1575,20 @@ public:
 extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap (reasoned name)
 
 // src: reasoned name (Scaleform::ArrayDataBase): the block of items and how many there are.
-struct ScaleformArrayData {
-    void* data;     // 00
-    uint64_t size;  // 08
+struct MemberValueSet {
+    void* Data_Data;     // 00
+    uint64_t Data_Size;  // 08
 };
 
 void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(void* items, uint64_t count);  // destroys count items
 
 // src: reasoned name (Scaleform::ArrayDataBase<T>::~ArrayDataBase, one instance of the template, written out as a
 // free function). Destroys the items, then frees the block to the global heap when there is one.
-void Scaleform_GFx_MemberValueSet_dtor(ScaleformArrayData* array)
+void Scaleform_GFx_MemberValueSet_dtor(MemberValueSet* array)
 {
-    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(array->data, array->size);
-    if (array->data) {
-        Scaleform_Memory_pGlobalHeap->Free(array->data);
+    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(array->Data_Data, array->Data_Size);
+    if (array->Data_Data) {
+        Scaleform_Memory_pGlobalHeap->Free(array->Data_Data);
     }
 }
 }   // namespace ns_Scaleform_GFx_MemberValueSet_dtor
@@ -1763,14 +1763,14 @@ EventSource140a08920* EventSource140a08920::BSTGlobalEvent_EventSource_scalar_de
 // @f4 0x140a08990
 namespace ns_std_unique_ptr_scalar_deleting_dtor_BSGFxShaderFXTarget {
 // src: reasoned name. An object owned outright and deleted through its virtual destructor.
-class OwnedPolymorphicObject {
+class BSGFxShaderFXTarget {
 public:
-    virtual ~OwnedPolymorphicObject();
+    virtual ~BSGFxShaderFXTarget();
 };
 
 // src: reasoned name (a unique-pointer holder: one owned object).
 struct OwnedObjectHolder {
-    OwnedPolymorphicObject* object;
+    BSGFxShaderFXTarget* object;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -2135,19 +2135,19 @@ public:
     virtual void v0b();
     virtual void Free(void* p) throw();
 };
-class Value_140a08eb0;
+class Value;
 struct ObjectInterface_140a08eb0;
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface_140a08eb0* self, Value_140a08eb0* val, void* pobj) throw();
-class Value_140a08eb0 {
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface_140a08eb0* self, Value* val, void* pobj) throw();
+class Value {
 public:
     ObjectInterface_140a08eb0* pObjectInterface;
     unsigned int Type;
-    void* pData;
+    void* mValue;
     void* DataAux;
-    ~Value_140a08eb0() {
+    ~Value() {
         bool managed = (Type & 0x40) != 0;
         if (managed) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, pData);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue);
             pObjectInterface = 0;
         }
         Type = 0;
@@ -2158,20 +2158,20 @@ struct StringData_140a08eb0 {
     unsigned long long Size;
     long RefCount;
 };
-struct String_140a08eb0 {
+struct String {
     unsigned long long HeapTypeBits;
-    ~String_140a08eb0() {
+    ~String() {
         StringData_140a08eb0* d = (StringData_140a08eb0*)(HeapTypeBits & ~(unsigned long long)3);
         if (_InterlockedDecrement(&d->RefCount) == 0) Scaleform_Memory_pGlobalHeap->Free(d);
     }
 };
-struct MemberValue_140a08eb0 {
-    String_140a08eb0 Key;
-    Value_140a08eb0 Val;
+struct MemberValue {
+    String Key;
+    Value mValue;
 };
-void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(MemberValue_140a08eb0* p, unsigned long long count) {
+void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(MemberValue* p, unsigned long long count) {
     p += count - 1;
-    for (unsigned long long i = 0; i < count; ++i, --p) p->~MemberValue_140a08eb0();
+    for (unsigned long long i = 0; i < count; ++i, --p) p->~MemberValue();
 }
 }   // namespace ns_Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray
 

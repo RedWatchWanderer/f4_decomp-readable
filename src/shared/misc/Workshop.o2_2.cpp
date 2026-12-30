@@ -8983,15 +8983,15 @@ namespace std {
 struct _Nil {};
 }
 
-struct LambdaCallable {
-    uint32_t node;
+struct GridAdjacencyMapNode {
+    uint32_t uiFormID;
     uint8_t pad04[4];
-    PowerUtils::PowerGrid* grid;
+    PowerUtils::PowerGrid* pConnectionSet;
 };
 
 struct FuncImplLambda {
     uint8_t pad0[8];
-    LambdaCallable* callable;
+    GridAdjacencyMapNode* callable;
     PowerUtils::PowerGrid** gridPtr;
 };
 
@@ -9000,8 +9000,8 @@ void PowerUtils_PowerGrid_AddEdgeToNode(PowerUtils::PowerGrid* grid, uint32_t a,
 // src: PC_PDB_2019 0x14024f630
 BSContainer::ForEachResult FuncImplLambda_Do_call(FuncImplLambda* obj, const PowerUtils::GridConnection& _V0)
 {
-    LambdaCallable* callable = obj->callable;
-    uint32_t node = callable->node;
+    GridAdjacencyMapNode* callable = obj->callable;
+    uint32_t node = callable->uiFormID;
     uint32_t connector = _V0.uiConnector;
     uint32_t connection = _V0.uiConnection;
     PowerUtils::PowerGrid* grid = *obj->gridPtr;
@@ -10482,42 +10482,42 @@ void dispatchShapeCastQuery_Workshop(Dispatcher* dispatchTable, Context* ctx, Bo
 namespace ns_hkArrayBase_hknpBodyCinfo_expandOne {
 // One 0x60-byte record of the array below.  src: reasoned (the record's
 // constructor at hknpBodyCinfo_ctor initialises these fields).
-struct Element {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0C;
+struct hknpBodyCinfo {
+    void* m_shape;
+    uint32_t m_reservedBodyId;
+    uint32_t m_motionId;
     uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1C;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint32_t m_collisionFilterInfo;
+    uint32_t m_flags;
+    uint32_t m_collisionLookAheadDistance;
+    uint64_t m_name;
+    uint64_t m_userData;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t m_localFrame;
 };
 
 // A growable block of Element records.  src: reasoned (the growth helper
 // hkArrayUtil_reserveMore reads the same three fields).
 struct ElementArray {
-    Element* data;
+    hknpBodyCinfo* data;
     int32_t size;
     uint32_t capacityFlags;
 };
 
 void hkArrayUtil_reserveMore(void* allocator, ElementArray* array, uint32_t itemSize);
-void hknpBodyCinfo_ctor(Element* element);
+void hknpBodyCinfo_ctor(hknpBodyCinfo* element);
 
 // Appends one default-constructed record and returns it.
-Element* hkArrayBase_hknpBodyCinfo_expandOne(ElementArray* array, void* allocator)
+hknpBodyCinfo* hkArrayBase_hknpBodyCinfo_expandOne(ElementArray* array, void* allocator)
 {
     if (array->size == (int32_t)(array->capacityFlags & 0x3FFFFFFFu))
-        hkArrayUtil_reserveMore(allocator, array, sizeof(Element));
+        hkArrayUtil_reserveMore(allocator, array, sizeof(hknpBodyCinfo));
 
-    Element* element = &array->data[array->size];
+    hknpBodyCinfo* element = &array->data[array->size];
     if (element)
         hknpBodyCinfo_ctor(element);
 
@@ -10892,7 +10892,7 @@ void _initializeUnwrapShapeCastFunctions(
 // @f4 0x140251030
 namespace ns_hkArrayBase_hkAabb_pushBack {
 // 32-byte vector pair (two 16-byte SIMD values).
-struct VectorPair
+struct hkAabb
 {
     __m128 first;
     __m128 second;  // 0x10
@@ -10903,21 +10903,21 @@ struct Heap;
 // Growable array whose capacity word keeps two flag bits at the top.
 struct VectorPairArray
 {
-    VectorPair* data;
+    hkAabb* data;
     int size;            // 0x08
     uint32_t capacity;   // 0x0c
 
-    void hkArrayBase_hkAabb_pushBack(Heap* heap, const VectorPair& value);
+    void hkArrayBase_hkAabb_pushBack(Heap* heap, const hkAabb& value);
 };
 
 void hkArrayUtil_reserveMore(Heap* heap, VectorPairArray* array, uint32_t itemSize);
 
 // Appends a copy of the value, growing the array first when it is full.
-void VectorPairArray::hkArrayBase_hkAabb_pushBack(Heap* heap, const VectorPair& value)
+void VectorPairArray::hkArrayBase_hkAabb_pushBack(Heap* heap, const hkAabb& value)
 {
     if (size == (capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(heap, this, sizeof(VectorPair));
-    new (&data[size]) VectorPair(value);
+        hkArrayUtil_reserveMore(heap, this, sizeof(hkAabb));
+    new (&data[size]) hkAabb(value);
     ++size;
 }
 }   // namespace ns_hkArrayBase_hkAabb_pushBack
@@ -13324,14 +13324,14 @@ namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_expandOne {
 // src: reasoned from PC_PDB_2019 0x140253c60
 // hkArray<hknpBodyCinfo,hkContainerHeapAllocator>::expandOne
 
-struct LocalHknpBodyCinfo
+struct hknpBodyCinfo
 {
     uint64_t m_storage[12];
 };
 
 struct hkArrayBodyCinfo
 {
-    LocalHknpBodyCinfo* m_data;
+    hknpBodyCinfo* m_data;
     int32_t m_size;
     uint32_t m_capacityAndFlags;
 };
@@ -13341,14 +13341,14 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 // hkArrayUtil::_reserveMore
 void hkArrayUtil_reserveMore(void* allocator, void* array, int sizeElem);
 // hknpBodyCinfo constructor
-void hknpBodyCinfo_ctor(LocalHknpBodyCinfo* self);
+void hknpBodyCinfo_ctor(hknpBodyCinfo* self);
 
-LocalHknpBodyCinfo* hkArray_hknpBodyCinfo_hkContainerHeapAllocator_expandOne(hkArrayBodyCinfo* array)
+hknpBodyCinfo* hkArray_hknpBodyCinfo_hkContainerHeapAllocator_expandOne(hkArrayBodyCinfo* array)
 {
     if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x60);
 
-    LocalHknpBodyCinfo* slot = array->m_data + array->m_size;
+    hknpBodyCinfo* slot = array->m_data + array->m_size;
     if (slot != 0)
         hknpBodyCinfo_ctor(slot);
 
@@ -13358,14 +13358,14 @@ LocalHknpBodyCinfo* hkArray_hknpBodyCinfo_hkContainerHeapAllocator_expandOne(hkA
 
 // @f4 0x140253cc0
 namespace ns_hkArray_hknpShapeInstance_hkContainerHeapAllocator_expandOne {
-struct Object
+struct hknpShapeInstance
 {
     __m128 unk00;
     __m128 unk10;
     __m128 unk20;
     __m128 unk30;
     __m128 unk40;
-    uint64_t unk50;
+    uint64_t m_shape;
     uint32_t unk58;
     uint32_t unk5c;
     uint64_t unk60;
@@ -13376,7 +13376,7 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    hknpShapeInstance* data;
     int32_t size;
     uint32_t flags;
 };
@@ -13390,12 +13390,12 @@ extern __m128 g_vectorfConstants_3_m128_f32_0;
 void hkArrayUtil_reserveMore(void*,void*,int);
 void hkString_memSet(uint32_t* object, uint32_t a, uint32_t b);
 
-Object* hkArray_hknpShapeInstance_hkContainerHeapAllocator_expandOne(EntryArray* array)
+hknpShapeInstance* hkArray_hknpShapeInstance_hkContainerHeapAllocator_expandOne(EntryArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc), (void*)array, 0x80);
 
-    Object* entry = array->data + array->size;
+    hknpShapeInstance* entry = array->data + array->size;
     if (entry != 0)
     {
         __m128 v0 = g_vectorfConstants_29_m128_f32_0;
@@ -13407,7 +13407,7 @@ Object* hkArray_hknpShapeInstance_hkContainerHeapAllocator_expandOne(EntryArray*
         entry->unk20 = v2;
         entry->unk30 = v3;
         entry->unk40 = g_vectorfConstants_3_m128_f32_0;
-        (&entry->unk50)[0] = 0;
+        (&entry->m_shape)[0] = 0;
         entry->unk58 = 0xffffffff;
         entry->unk00.m128_u32[3] = 0x3f000040;
         hkString_memSet(&entry->unk5c, 0, 30);
@@ -13553,16 +13553,16 @@ unsigned int hknpShapeCastQueryResult::getHitShapeKey() const
 
 // @f4 0x140254290
 namespace ns_hknpFlippedShapeCastQueryCollector_getHits {
-struct Object;
-struct Object2;
+struct hknpFlippedShapeCastQueryCollector;
+struct hknpCollisionQueryCollector;
 
-struct Object
+struct hknpFlippedShapeCastQueryCollector
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpCollisionQueryCollector* m_childCollector; // +0x30
 };
 
-struct Object2
+struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
@@ -13574,9 +13574,9 @@ struct Object2
 };
 
 
-void hknpFlippedShapeCastQueryCollector_getHits(Object* apArg1)
+void hknpFlippedShapeCastQueryCollector_getHits(hknpFlippedShapeCastQueryCollector* apArg1)
 {
-    apArg1->m30->vf6();
+    apArg1->m_childCollector->vf6();
 }
 }   // namespace ns_hknpFlippedShapeCastQueryCollector_getHits
 
@@ -13603,13 +13603,13 @@ hkMonitorStream* hkMonitorStream::getInstancePtr()
 
 // @f4 0x1402542c0
 namespace ns_hknpLodShape_getLodSubShape {
-struct Table
+struct hknpLodShape
 {
     uint8_t unk00[0xa8];
     void* entries[1];
 };
 
-void* hknpLodShape_getLodSubShape(Table* table, int index)
+void* hknpLodShape_getLodSubShape(hknpLodShape* table, int index)
 {
     return table->entries[index];
 }
@@ -13628,16 +13628,16 @@ uint64_t hknpMaskedShape_getMask(const SettingsStorage* self) {
 
 // @f4 0x1402542e0
 namespace ns_hknpFlippedShapeCastQueryCollector_getNumHits {
-struct Object;
-struct Object2;
+struct hknpFlippedShapeCastQueryCollector;
+struct hknpCollisionQueryCollector;
 
-struct Object
+struct hknpFlippedShapeCastQueryCollector
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpCollisionQueryCollector* m_childCollector; // +0x30
 };
 
-struct Object2
+struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
@@ -13648,9 +13648,9 @@ struct Object2
 };
 
 
-void hknpFlippedShapeCastQueryCollector_getNumHits(Object* apArg1)
+void hknpFlippedShapeCastQueryCollector_getNumHits(hknpFlippedShapeCastQueryCollector* apArg1)
 {
-    apArg1->m30->vf5();
+    apArg1->m_childCollector->vf5();
 }
 }   // namespace ns_hknpFlippedShapeCastQueryCollector_getNumHits
 
@@ -13777,16 +13777,16 @@ int hknpConvexPolytopeShape_getType()
 
 // @f4 0x140254420
 namespace ns_hknpFlippedShapeCastQueryCollector_hasHit {
-struct Object;
-struct Object2;
+struct hknpFlippedShapeCastQueryCollector;
+struct hknpCollisionQueryCollector;
 
-struct Object
+struct hknpFlippedShapeCastQueryCollector
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpCollisionQueryCollector* m_childCollector; // +0x30
 };
 
-struct Object2
+struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
@@ -13796,9 +13796,9 @@ struct Object2
 };
 
 
-void hknpFlippedShapeCastQueryCollector_hasHit(Object* apArg1)
+void hknpFlippedShapeCastQueryCollector_hasHit(hknpFlippedShapeCastQueryCollector* apArg1)
 {
-    apArg1->m30->vf4();
+    apArg1->m_childCollector->vf4();
 }
 }   // namespace ns_hknpFlippedShapeCastQueryCollector_hasHit
 
@@ -13867,7 +13867,7 @@ void hknpConvexPolytopeShape::init(int numVertices, int numFaces, int numIndices
 
 // @f4 0x1402545a0
 namespace ns_hkArray_hkAabb_hkContainerHeapAllocator_pushBack {
-struct Object
+struct hkAabb
 {
     __m128 unk00;
     __m128 unk10;
@@ -13875,7 +13875,7 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    hkAabb* data;
     int32_t size;
     uint32_t capacity;
 };
@@ -13883,12 +13883,12 @@ struct EntryArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_hkAabb_hkContainerHeapAllocator_pushBack(EntryArray* array, const Object* entry)
+void hkArray_hkAabb_hkContainerHeapAllocator_pushBack(EntryArray* array, const hkAabb* entry)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
 
-    Object* slot = array->data + array->size;
+    hkAabb* slot = array->data + array->size;
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;
@@ -14154,16 +14154,16 @@ void Workshop::hknpCheckShelterHitsCollector::reset()
 
 // @f4 0x140254780
 namespace ns_hknpFlippedShapeCastQueryCollector_reset {
-struct Object;
-struct Object2;
+struct hknpFlippedShapeCastQueryCollector;
+struct hknpCollisionQueryCollector;
 
-struct Object
+struct hknpFlippedShapeCastQueryCollector
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpCollisionQueryCollector* m_childCollector; // +0x30
 };
 
-struct Object2
+struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
@@ -14171,64 +14171,64 @@ struct Object2
 };
 
 
-void hknpFlippedShapeCastQueryCollector_reset(Object* apArg1)
+void hknpFlippedShapeCastQueryCollector_reset(hknpFlippedShapeCastQueryCollector* apArg1)
 {
-    apArg1->m30->vf2();
+    apArg1->m_childCollector->vf2();
 }
 }   // namespace ns_hknpFlippedShapeCastQueryCollector_reset
 
 // @f4 0x140254790
 namespace ns_Workshop_hknpWorkshopCastCollector_reset {
-struct Object;
+struct hknpWorkshopCastCollector;
 
-struct Object
+struct hknpWorkshopCastCollector
 {
     uint8_t pad0[0x10];
     __m128 m10; // +0x10
     __m128 m20; // +0x20
     __m128 m30; // +0x30
-    int m40; // +0x40
+    int m_hit_m_fraction; // +0x40
     uint8_t pad44[0x4];
-    int m48; // +0x48
-    unsigned short m4c; // +0x4c
+    int m_hit_m_queryBodyInfo_m_bodyId; // +0x48
+    unsigned short m_hit_m_queryBodyInfo_m_shapeMaterialId; // +0x4c
     uint8_t pad4e[0x2];
-    unsigned int m50; // +0x50
-    int m54; // +0x54
-    void* m58; // +0x58
-    int m60; // +0x60
-    unsigned short m64; // +0x64
+    unsigned int m_hit_m_queryBodyInfo_m_shapeKey; // +0x50
+    int m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo; // +0x54
+    void* m_hit_m_queryBodyInfo_m_shapeUserData; // +0x58
+    int m_hit_m_hitBodyInfo_m_bodyId; // +0x60
+    unsigned short m_hit_m_hitBodyInfo_m_shapeMaterialId; // +0x64
     char pad66[0x2];
-    unsigned int m68; // +0x68
-    int m6c; // +0x6c
-    void* m70; // +0x70
+    unsigned int m_hit_m_hitBodyInfo_m_shapeKey; // +0x68
+    int m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo; // +0x6c
+    void* m_hit_m_hitBodyInfo_m_shapeUserData; // +0x70
     void* m78; // +0x78
-    uint8_t m80; // +0x80
+    uint8_t m_hasHit; // +0x80
     uint8_t pad81[0x1f];
-    void* ma0; // +0xa0
+    void* pSettledRef; // +0xa0
 };
 
 
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 
-int Workshop_hknpWorkshopCastCollector_reset(Object* apArg1)
+int Workshop_hknpWorkshopCastCollector_reset(hknpWorkshopCastCollector* apArg1)
 {
-    apArg1->ma0 = 0;
+    apArg1->pSettledRef = 0;
     (&apArg1->m10)[0] = g_vectorfConstants_34_m128_f32_0;
     apArg1->m78 = 0;
-    (&apArg1->m40)[0] = 0x7f7fffee;
+    (&apArg1->m_hit_m_fraction)[0] = 0x7f7fffee;
     apArg1->m20 = _mm_setzero_ps();
     (&apArg1->m30)[0] = _mm_setzero_ps();
-    (&apArg1->m48)[0] = 0x7fffffff;
-    apArg1->m50 = 0xffffffff;
-    apArg1->m4c = 0xffff;
-    apArg1->m54 = 0;
-    apArg1->m58 = 0;
-    (&apArg1->m60)[0] = 0x7fffffff;
-    apArg1->m68 = 0xffffffff;
-    apArg1->m64 = 0xffff;
-    (&apArg1->m6c)[0] = 0;
-    apArg1->m70 = 0;
-    apArg1->m80 = 0;
+    (&apArg1->m_hit_m_queryBodyInfo_m_bodyId)[0] = 0x7fffffff;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeKey = 0xffffffff;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeMaterialId = 0xffff;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo = 0;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeUserData = 0;
+    (&apArg1->m_hit_m_hitBodyInfo_m_bodyId)[0] = 0x7fffffff;
+    apArg1->m_hit_m_hitBodyInfo_m_shapeKey = 0xffffffff;
+    apArg1->m_hit_m_hitBodyInfo_m_shapeMaterialId = 0xffff;
+    (&apArg1->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo)[0] = 0;
+    apArg1->m_hit_m_hitBodyInfo_m_shapeUserData = 0;
+    apArg1->m_hasHit = 0;
     return 0xffff;
 }
 }   // namespace ns_Workshop_hknpWorkshopCastCollector_reset
@@ -14304,17 +14304,17 @@ const hknpShape* hknpLodShape::resolveLod(int levelOfDetail, hknpShapeQueryInfo*
 namespace ns_hkRefPtr_hknpPhysicsSystemData_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hknpPhysicsSystemData
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hknpPhysicsSystemData();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -14323,18 +14323,18 @@ public:
     };
 };
 
-void hkRefPtr_hknpPhysicsSystemData_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hknpPhysicsSystemData_setAndDontIncrementRefCount(hknpPhysicsSystemData** slot, hknpPhysicsSystemData* object)
 {
-    RefCountedObject* old = *slot;
+    hknpPhysicsSystemData* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -14346,17 +14346,17 @@ void hkRefPtr_hknpPhysicsSystemData_setAndDontIncrementRefCount(RefCountedObject
 namespace ns_hkRefPtr_hknpTriangleShape_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hknpTriangleShape
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hknpTriangleShape();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -14365,18 +14365,18 @@ public:
     };
 };
 
-void hkRefPtr_hknpTriangleShape_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hknpTriangleShape_setAndDontIncrementRefCount(hknpTriangleShape** slot, hknpTriangleShape* object)
 {
-    RefCountedObject* old = *slot;
+    hknpTriangleShape* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }

@@ -134,7 +134,7 @@ struct ReadLockScope
     }
 };
 
-struct ObjectReference
+struct TESObjectREFR
 {
     LockedExtraData* GetExtraData() const
     {
@@ -145,7 +145,7 @@ struct ObjectReference
     bool BGSConveyorBelt_GetLinVelLocalSpace(__m128& result) const;
 };
 
-bool ObjectReference::BGSConveyorBelt_GetLinVelLocalSpace(__m128& result) const
+bool TESObjectREFR::BGSConveyorBelt_GetLinVelLocalSpace(__m128& result) const
 {
     LockedExtraData* extras = GetExtraData();
     ReadLockScope scope;
@@ -294,11 +294,11 @@ struct ReadLockScope
     BSReadWriteLock* lock;
 };
 
-struct ExtraOwner;
+struct TESObjectREFR;
 
 struct ExtraEntry
 {
-    void BGSConveyorBelt_ConveyorBelt_SetOn(ExtraOwner* owner, bool flag);
+    void BGSConveyorBelt_ConveyorBelt_SetOn(TESObjectREFR* owner, bool flag);
 };
 
 struct ExtraData
@@ -320,14 +320,14 @@ struct ExtraContainer
     BSReadWriteLock lock;
 };
 
-struct ExtraOwner
+struct TESObjectREFR
 {
     ExtraContainer* GetContainer() const { return *reinterpret_cast<ExtraContainer* const*>(reinterpret_cast<const uint8_t*>(this) + 0x100); }
 
     bool BGSConveyorBelt_SetOn(bool flag);
 };
 
-bool ExtraOwner::BGSConveyorBelt_SetOn(bool flag)
+bool TESObjectREFR::BGSConveyorBelt_SetOn(bool flag)
 {
     ExtraContainer* container = GetContainer();
     ReadLockScope scope = { &container->lock };
@@ -352,10 +352,10 @@ bool ExtraOwner::BGSConveyorBelt_SetOn(bool flag)
 namespace ns_BGSConveyorBelt_SetReverse {
 // BGSConveyorBelt::SetReverse  // src: PDB 1.10.155
 
-struct ReadLock
+struct BSReadWriteLock
 {
-    uint32_t writerThread;
-    uint32_t state;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
 struct ExtraDataRecord;
@@ -371,13 +371,13 @@ struct LockedExtraData
 {
     uint64_t reserved00;
     ExtraDataList list;
-    ReadLock lock;
+    BSReadWriteLock lock;
 };
 
-struct ObjectReference
+struct TESObjectREFR
 {
     uint64_t reserved00;
-    uint64_t reserved08;
+    uint64_t SourceFiles;
     uint64_t reserved10;
     uint64_t reserved18;
     uint64_t reserved20;
@@ -388,42 +388,42 @@ struct ObjectReference
     uint64_t reserved48;
     uint64_t reserved50;
     uint64_t reserved58;
-    uint64_t reserved60;
-    uint64_t reserved68;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t reserved70;
     uint64_t reserved78;
-    uint64_t reserved80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t reserved88;
     uint64_t reserved90;
-    uint64_t reserved98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t reserveda0;
     uint64_t reserveda8;
     uint64_t reservedb0;
-    uint64_t reservedb8;
+    uint64_t pParentCell;
     uint64_t reservedc0;
     uint64_t reservedc8;
     uint64_t reservedd0;
     uint64_t reservedd8;
-    uint64_t reservede0;
+    uint64_t data_pObjectReference;
     uint64_t reservede8;
-    uint64_t reservedf0;
-    uint64_t reservedf8;
-    LockedExtraData* extraData;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    LockedExtraData* spExtraList;
 };
 
 extern __m128 g_vectorfConstants_1_m128_f32_0;
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 
-void BSReadWriteLock_LockForRead(ReadLock* lock);
-void BSReadWriteLock_UnlockRead(ReadLock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 ExtraDataRecord* BaseExtraList_GetExtraData(ExtraDataList* list, uint8_t type);
 __m128* ExtraInitActions_Find(ExtraDataRecord* extra, uint32_t propertyType);
 
 struct ReadGuard
 {
-    ReadLock* lock;
+    BSReadWriteLock* lock;
 
-    void Enter(ReadLock& readLock)
+    void Enter(BSReadWriteLock& readLock)
     {
         lock = &readLock;
         BSReadWriteLock_LockForRead(lock);
@@ -436,9 +436,9 @@ struct ReadGuard
     }
 };
 
-bool BGSConveyorBelt_SetReverse(ObjectReference* reference, bool enabled)
+bool BGSConveyorBelt_SetReverse(TESObjectREFR* reference, bool enabled)
 {
-    LockedExtraData* extraData = reference->extraData;
+    LockedExtraData* extraData = reference->spExtraList;
     ReadGuard guard;
     guard.Enter(extraData->lock);
     ExtraDataRecord* extra = BaseExtraList_GetExtraData(&extraData->list, 0x16);
@@ -1254,18 +1254,18 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 
 // @f4 0x140058610
 namespace ns_BGSConveyorBelt_ConveyorBelt_dtor {
-struct Object;
-struct Object2;
+struct ConveyorBelt;
+struct InitActionI;
 
-struct Object
+struct ConveyorBelt
 {
     void* m0; // +0x0
-    Object2* m8; // +0x8
+    InitActionI* m8; // +0x8
     void* m10; // +0x10
     unsigned char m18; // +0x18
 };
 
-struct Object2
+struct InitActionI
 {
     virtual void vf0(int);
 };
@@ -1292,7 +1292,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void BGSConveyorBelt_ConveyorBelt_dtor(Object* apArg1)
+void BGSConveyorBelt_ConveyorBelt_dtor(ConveyorBelt* apArg1)
 {
     BSFixedString_dtor(&apArg1->m18);
     if (apArg1->m10 != 0)
@@ -1314,8 +1314,8 @@ void BGSConveyorBelt_ConveyorBelt_dtor(Object* apArg1)
 namespace ns_bhkAutoWorldMark_dtor {
 extern "C" void hknpBSWorld_unmarkForRead(void*);
 extern "C" void hknpBSWorld_unmarkForWrite(void*);
-struct S { void* field0; uint32_t field8; };
-void bhkAutoWorldMark_dtor(S* self)
+struct bhkAutoWorldMark { void* field0; uint32_t field8; };
+void bhkAutoWorldMark_dtor(bhkAutoWorldMark* self)
 {
     void* p = self->field0;
     if (p) {
@@ -1648,66 +1648,66 @@ void BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Destroy(void*, I
 // @f4 0x140058bf0
 namespace ns_NiAVObject_GetCollisionObject {
 // An object holding a pointer member at offset 0x100.
-struct Object {
+struct NiAVObject {
     uint8_t unk000[0x100];
-    void* unk100;
+    void* m_spCollisionObject;
 
     void* NiAVObject_GetCollisionObject();
 };
 
 // Returns the pointer stored at 0x100.
-void* Object::NiAVObject_GetCollisionObject()
+void* NiAVObject::NiAVObject_GetCollisionObject()
 {
-    return unk100;
+    return m_spCollisionObject;
 }
 }   // namespace ns_NiAVObject_GetCollisionObject
 
 // @f4 0x140058c00
 namespace ns_LOADED_REF_DATA_GetFlag {
-struct Obj {
+struct LOADED_REF_DATA {
     char pad[0x20];
-    uint16_t flags;
+    uint16_t iFlags;
 };
 
-bool LOADED_REF_DATA_GetFlag(const Obj* self, uint32_t mask)
+bool LOADED_REF_DATA_GetFlag(const LOADED_REF_DATA* self, uint32_t mask)
 {
-    return (mask & self->flags) != 0;
+    return (mask & self->iFlags) != 0;
 }
 }   // namespace ns_LOADED_REF_DATA_GetFlag
 
 // @f4 0x140058c10
 namespace ns_TESObjectREFR_GetLoadedDataFlag {
-struct Sub58c10 {
+struct LOADED_REF_DATA {
     char pad[0x20];
-    uint16_t flags;
+    uint16_t iFlags;
 };
-struct T58c10 {
+struct TESObjectREFR {
     char pad[0xf0];
-    Sub58c10* sub;
+    LOADED_REF_DATA* pLoadedData;
 };
 
-bool TESObjectREFR_GetLoadedDataFlag(T58c10* self, uint32_t mask) {
-    Sub58c10* s = self->sub;
+bool TESObjectREFR_GetLoadedDataFlag(TESObjectREFR* self, uint32_t mask) {
+    LOADED_REF_DATA* s = self->pLoadedData;
     bool result = false;
     if (s)
-        result = (mask & s->flags) != 0;
+        result = (mask & s->iFlags) != 0;
     return result;
 }
 }   // namespace ns_TESObjectREFR_GetLoadedDataFlag
 
 // @f4 0x140058c30
 namespace ns_NiAVObject_GetLocalTransform {
-struct UnkObject {
+struct NiAVObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint8_t unk30;
 };
 
-void* NiAVObject_GetLocalTransform(UnkObject* self) {
+void* NiAVObject_GetLocalTransform(NiAVObject* self) {
     return &self->unk30;
 }
 }   // namespace ns_NiAVObject_GetLocalTransform
@@ -1871,16 +1871,16 @@ namespace ns_bhkAutoWorldMark_MarkWorld {
 void hknpBSWorld_markForRead(void* p);
 void hknpBSWorld_markForWrite(void* p);
 
-struct T58e30 {
-    void* ptr;
-    uint32_t flag;
+struct bhkAutoWorldMark {
+    void* pWorld;
+    uint32_t eMark;
 };
 
-void bhkAutoWorldMark_MarkWorld(T58e30* self) {
-    void* p = self->ptr;
+void bhkAutoWorldMark_MarkWorld(bhkAutoWorldMark* self) {
+    void* p = self->pWorld;
     if (!p)
         return;
-    if (self->flag == 0)
+    if (self->eMark == 0)
         return hknpBSWorld_markForRead(p);
     return hknpBSWorld_markForWrite(p);
 }
@@ -1891,7 +1891,7 @@ namespace ns_BGSConveyorBelt_ConveyorBelt_OnDetach {
 // addr: 0x140058e50
 // src: public PC_PDB_2019 0x140058e50
 
-class LocalBSFixedString {
+class BSFixedString {
 public:
     void* pData;
 };
@@ -2069,7 +2069,7 @@ public:
     virtual void unk08();
     void* unk08_pad;                       // 0x08
     void* spSurfVel;                       // 0x10
-    LocalBSFixedString Target;        // 0x18
+    BSFixedString Target;        // 0x18
     __m128 LinVelLS;                       // 0x20
     bool On;                               // 0x30
     bool Reverse;                          // 0x31
@@ -2084,7 +2084,7 @@ struct CollisionFunctor {
     void operator()(NiAVObject* apObject) const;
 };
 
-extern "C" bool BSFlattenedBoneTree_GetBoneByName(NiAVObject* apRoot, LocalBSFixedString const& arName, BSFlattenedBoneRef& arRef) throw();
+extern "C" bool BSFlattenedBoneTree_GetBoneByName(NiAVObject* apRoot, BSFixedString const& arName, BSFlattenedBoneRef& arRef) throw();
 extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_9ecf11c3(NiAVObject* apRoot, CollisionFunctor& arFunctor) throw();
 
 unsigned int ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnDetach(TESObjectREFR& arReference)
@@ -2117,32 +2117,32 @@ unsigned int ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnDetach(TESObjectREFR& 
 
 // @f4 0x140058f10
 namespace ns_BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame {
-struct SubData {
+struct LOADED_REF_DATA {
     uint8_t pad0[0x20];
     uint8_t flags;
 };
 
-struct Target {
+struct TESObjectREFR {
     uint8_t pad0[0xf0];
-    SubData* subData;
+    LOADED_REF_DATA* pLoadedData;
 };
 
-class Handler {
+class ConveyorBelt {
 public:
     virtual void VFunc0();
-    virtual void Process(Target* target);
+    virtual void Process(TESObjectREFR* target);
 };
 
-static inline bool HasFlag(Target* target)
+static inline bool HasFlag(TESObjectREFR* target)
 {
-    SubData* sub = target->subData;
+    LOADED_REF_DATA* sub = target->pLoadedData;
     if (sub) {
         return sub->flags & 1;
     }
     return false;
 }
 
-void BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame(Handler* handler, Target* target)
+void BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame(ConveyorBelt* handler, TESObjectREFR* target)
 {
     if (HasFlag(target)) {
         handler->Process(target);
@@ -2438,7 +2438,7 @@ struct SmartPointer
     int unk08;
 };
 
-struct SourceObject
+struct TESObjectREFR
 {
     virtual void unk00();
     virtual void unk08();
@@ -2583,28 +2583,28 @@ struct SourceObject
     virtual void* unk460();
 };
 
-struct TargetObject
+struct ConveyorBelt
 {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-    uint64_t unk18;
+    uint64_t upNext;
+    void* spSurfVel;
+    uint64_t Target;
     uint64_t unk20;
     uint64_t unk28;
-    uint8_t flag30;
+    uint8_t On;
 };
 
 bool BSFlattenedBoneTree_GetBoneByName(void* object, void* out, SmartPointer* result);
-void BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(RefCountedHandle* handle, TargetObject** arg);
+void BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(RefCountedHandle* handle, ConveyorBelt** arg);
 
-void BGSConveyorBelt_ConveyorBelt_SetOn(TargetObject* target, SourceObject* source, uint8_t value)
+void BGSConveyorBelt_ConveyorBelt_SetOn(ConveyorBelt* target, TESObjectREFR* source, uint8_t value)
 {
-    if (target->flag30 == value)
+    if (target->On == value)
         return;
 
-    target->flag30 = value;
+    target->On = value;
 
-    if (target->unk10 == 0)
+    if (target->spSurfVel == 0)
         return;
 
     void* found = source->unk460();
@@ -2615,9 +2615,9 @@ void BGSConveyorBelt_ConveyorBelt_SetOn(TargetObject* target, SourceObject* sour
     sp.ptr = 0;
     sp.unk08 = -1;
 
-    if (BSFlattenedBoneTree_GetBoneByName(found, &target->unk18, &sp))
+    if (BSFlattenedBoneTree_GetBoneByName(found, &target->Target, &sp))
     {
-        TargetObject* arg = target;
+        ConveyorBelt* arg = target;
         BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(sp.ptr, &arg);
     }
 
@@ -2637,11 +2637,11 @@ namespace ns_BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity {
 // src: public symbol name, PC_PDB_2019 0x140059620
 
 // hkStringPtr
-struct LocalHkStringPtr
+struct hknpMaterial
 {
-    const char* m_stringAndFlag;
+    const char* m_name;
 
-    ~LocalHkStringPtr() { hkStringPtr_dtor(); }
+    ~hknpMaterial() { hkStringPtr_dtor(); }
 
     // destructor body
     void hkStringPtr_dtor() throw();
@@ -2658,7 +2658,7 @@ struct hknpSurfaceVelocity;
 // hknpMaterial
 struct LocalHknpMaterial
 {
-    LocalHkStringPtr m_name;                       // 0x00
+    hknpMaterial m_name;                       // 0x00
     char pad08[0x28];
     hknpSurfaceVelocity* m_surfaceVelocity;   // 0x30
     char pad38[0x18];
@@ -2670,19 +2670,19 @@ struct LocalHknpMaterial
 };
 
 // hknpMaterialLibrary
-struct LocalHknpMaterialLibrary
+struct hknpMaterialLibrary
 {
     char pad00[0x28];
-    LocalHknpMaterial* m_entries;                  // 0x28
+    LocalHknpMaterial* m_entries_m_elements_m_data;                  // 0x28
 
-    LocalHknpMaterial& getEntry(LocalHknpMaterialId id) { return m_entries[id.m_value]; }
+    LocalHknpMaterial& getEntry(LocalHknpMaterialId id) { return m_entries_m_elements_m_data[id.m_value]; }
 
     // updateEntry
     void hknpMaterialLibrary_updateEntry(LocalHknpMaterialId id, const LocalHknpMaterial& material) throw();
 };
 
 // hknpThreadSafetyCheck
-struct LocalHknpThreadSafetyCheck
+struct hknpThreadSafetyCheck
 {
     // acquireReadAccess
     void hknpThreadSafetyCheck_acquireReadAccess() throw();
@@ -2717,9 +2717,9 @@ struct LocalHknpBody
 // scoped read access
 struct hknpReadLock
 {
-    LocalHknpThreadSafetyCheck& m_check;
+    hknpThreadSafetyCheck& m_check;
 
-    hknpReadLock(LocalHknpThreadSafetyCheck& check) : m_check(check) { m_check.hknpThreadSafetyCheck_acquireReadAccess(); }
+    hknpReadLock(hknpThreadSafetyCheck& check) : m_check(check) { m_check.hknpThreadSafetyCheck_acquireReadAccess(); }
     ~hknpReadLock() { m_check.hknpThreadSafetyCheck_releaseReadAccess(); }
 };
 
@@ -2731,25 +2731,25 @@ enum LocalRebuildCachesMode
 };
 
 // hknpBSWorld
-struct LocalHknpBSWorld
+struct hknpBSWorld
 {
     char pad0[0x5c8];
-    LocalHknpMaterialLibrary* m_materialLibrary;   // 0x5c8
+    hknpMaterialLibrary* m_materialLibrary;   // 0x5c8
     char pad1[0x690 - 0x5d0];
-    LocalHknpThreadSafetyCheck m_threadSafetyCheck; // 0x690
+    hknpThreadSafetyCheck m_threadSafetyCheck; // 0x690
 
-    LocalHknpMaterialLibrary* getMaterialLibrary()
+    hknpMaterialLibrary* getMaterialLibrary()
     {
         hknpReadLock lock(m_threadSafetyCheck);
         return m_materialLibrary;
     }
 
-    LocalHknpMaterialLibrary* accessMaterialLibrary()
+    hknpMaterialLibrary* accessMaterialLibrary()
     {
         m_threadSafetyCheck.hknpThreadSafetyCheck_acquireWriteAccess();
         m_threadSafetyCheck.hknpThreadSafetyCheck_acquireReadAccess();
         m_threadSafetyCheck.hknpThreadSafetyCheck_releaseReadAccess();
-        LocalHknpMaterialLibrary* lib = m_materialLibrary;
+        hknpMaterialLibrary* lib = m_materialLibrary;
         m_threadSafetyCheck.hknpThreadSafetyCheck_releaseWriteAccess();
         return lib;
     }
@@ -2761,7 +2761,7 @@ struct LocalHknpBSWorld
 };
 
 // bhkNPCollisionObject
-struct LocalBhkNPCollisionObject
+struct bhkNPCollisionObject
 {
     // GetBody
     const LocalHknpBody* bhkNPCollisionObject_GetBody() const throw();
@@ -2770,13 +2770,13 @@ struct LocalBhkNPCollisionObject
 };
 
 // BGSConveyorBelt::ConveyorBelt
-struct LocalConveyorBelt
+struct ConveyorBelt
 {
     // SetSurfaceVelocity
-    void BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(LocalHknpBSWorld& arWorld, const LocalBhkNPCollisionObject& arColObj, hknpSurfaceVelocity* apSurfaceVel);
+    void BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(hknpBSWorld& arWorld, const bhkNPCollisionObject& arColObj, hknpSurfaceVelocity* apSurfaceVel);
 };
 
-void LocalConveyorBelt::BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(LocalHknpBSWorld& arWorld, const LocalBhkNPCollisionObject& arColObj, hknpSurfaceVelocity* apSurfaceVel)
+void ConveyorBelt::BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(hknpBSWorld& arWorld, const bhkNPCollisionObject& arColObj, hknpSurfaceVelocity* apSurfaceVel)
 {
     LocalHknpMaterialId id = arColObj.bhkNPCollisionObject_GetBody()->m_materialId;
     LocalHknpMaterial material(arWorld.getMaterialLibrary()->getEntry(id));
@@ -2796,9 +2796,9 @@ namespace ns_bhkAutoWorldMark_UnmarkWorld {
 extern "C" void hknpBSWorld_unmarkForRead(void*);
 extern "C" void hknpBSWorld_unmarkForWrite(void*);
 
-struct LocalS { void* f0; int f8; };
+struct bhkAutoWorldMark { void* f0; int f8; };
 
-void bhkAutoWorldMark_UnmarkWorld(LocalS* self)
+void bhkAutoWorldMark_UnmarkWorld(bhkAutoWorldMark* self)
 {
     void* p = self->f0;
     if (!p)
@@ -2827,35 +2827,35 @@ extern "C" void hknpThreadSafetyCheck_releaseReadAccess(void* sub);
 extern "C" void hknpThreadSafetyCheck_releaseWriteAccess(void* sub);
 
 // The sub-object reset four times in turn.  src: reasoned name
-struct Sub {
+struct hknpThreadSafetyCheck {
     uint8_t m_pad000[0x30];
 };
 
 // The owner.  src: reasoned name
-struct Self {
+struct hknpWorld {
     uint8_t m_pad000[0x5c8];
-    void* m_pField5c8;   // +0x5c8
+    void* m_materialLibrary;   // +0x5c8
     uint8_t m_pad5d0[0xc0];
-    Sub m_sub690;        // +0x690
+    hknpThreadSafetyCheck m_threadSafetyCheck;        // +0x690
 };
 
 // A handle to the sub-object; the struct wrapper pins the register colouring.
 // src: reasoned name
 struct SubHandle {
-    Sub* m_pSub;
+    hknpThreadSafetyCheck* m_pSub;
 };
 
 // Resets the four sub-systems and returns the saved field.  src: reasoned name
-void* hknpWorld_accessMaterialLibrary(Self* self)
+void* hknpWorld_accessMaterialLibrary(hknpWorld* self)
 {
     SubHandle handle;
-    handle.m_pSub = &self->m_sub690;
+    handle.m_pSub = &self->m_threadSafetyCheck;
 
     hknpThreadSafetyCheck_acquireWriteAccess(handle.m_pSub);
     hknpThreadSafetyCheck_acquireReadAccess(handle.m_pSub);
     hknpThreadSafetyCheck_releaseReadAccess(handle.m_pSub);
 
-    void* r = self->m_pField5c8;
+    void* r = self->m_materialLibrary;
 
     hknpThreadSafetyCheck_releaseWriteAccess(handle.m_pSub);
     return r;
@@ -2864,23 +2864,23 @@ void* hknpWorld_accessMaterialLibrary(Self* self)
 
 // @f4 0x1400597d0
 namespace ns_hkReferencedObject_addReference {
-struct Object
+struct hkReferencedObject
 {
     uint8_t unknown000[0x8];
-    uint32_t unknown008;
+    uint32_t m_memSizeAndRefCount;
 };
 
-void hkReferencedObject_addReference(Object* object)
+void hkReferencedObject_addReference(hkReferencedObject* object)
 {
-    if (((object->unknown008 >> 16) & 0xFFFF) != 0)
+    if (((object->m_memSizeAndRefCount >> 16) & 0xFFFF) != 0)
     {
-        _m_prefetchw(&object->unknown008);
-        long* address = reinterpret_cast<long*>(&object->unknown008);
+        _m_prefetchw(&object->m_memSizeAndRefCount);
+        long* address = reinterpret_cast<long*>(&object->m_memSizeAndRefCount);
         uint32_t previous;
         uint32_t updated;
         do
         {
-            previous = object->unknown008;
+            previous = object->m_memSizeAndRefCount;
             updated = previous ^ ((previous ^ (previous + 1)) & 0xFFFF);
         } while (_InterlockedCompareExchange(address, updated, previous) != static_cast<long>(previous));
     }
@@ -2925,11 +2925,11 @@ uint64_t hknpWorld_getMaterialLibrary(int64_t self)
 // @f4 0x140059890
 namespace ns_hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount {
 struct LocalVT { char pad[0x18]; void (*dtor)(void*); };
-struct Obj { LocalVT* vt; uint32_t ref; };
+struct hknpLinearSurfaceVelocity { LocalVT* vt; uint32_t ref; };
 
-void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(Obj** self, Obj* p)
+void hkRefPtr_hknpLinearSurfaceVelocity_setAndDontIncrementRefCount(hknpLinearSurfaceVelocity** self, hknpLinearSurfaceVelocity* p)
 {
-    Obj* old = *self;
+    hknpLinearSurfaceVelocity* old = *self;
     if (old && old != p && (uint16_t)(old->ref >> 16) != 0) {
         uint32_t o, n;
         do {

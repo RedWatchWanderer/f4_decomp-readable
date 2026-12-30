@@ -412,7 +412,7 @@ struct Info
     uint16_t id;                // 0x12
 };
 
-class Owner
+class bhkNPCollisionObject
 {
 public:
     bool bhkNPCollisionObject_IsTrigger();
@@ -427,7 +427,7 @@ Info* bhkPhysicsSystem_GetBodyCinfo(void* source, uint32_t key) throw();
 Row* bhkPhysicsSystem_GetMaterialCinfo(void* source, uint32_t id) throw();
 void hknpThreadSafetyCheck_acquireReadAccess(void* lock) throw();
 void hknpThreadSafetyCheck_releaseReadAccess(void* lock) throw();
-Item* bhkNPCollisionObject_GetBody(Owner* owner) throw();
+Item* bhkNPCollisionObject_GetBody(bhkNPCollisionObject* owner) throw();
 
 struct AutoLock
 {
@@ -435,7 +435,7 @@ struct AutoLock
     ~AutoLock() throw() { hknpThreadSafetyCheck_releaseReadAccess(lock); }
     void* lock;
 };
-bool Owner::bhkNPCollisionObject_IsTrigger()
+bool bhkNPCollisionObject::bhkNPCollisionObject_IsTrigger()
 {
     bool result;
     if (bhkPhysicsSystem_getWorld(source))
@@ -502,10 +502,10 @@ struct Item {
 uint32_t bhkPhysicsSystem_GetNumConstraintCinfo(void* a);
 uint8_t* bhkPhysicsSystem_GetConstraintCinfo(void* a, uint32_t i);
 
-struct Holder {
+struct bhkNPCollisionObject {
     uint8_t pad0[0x20];
-    void* list;
-    uint32_t key;
+    void* spSystem;
+    uint32_t uiSystemBodyIdx;
 };
 
 struct Entry {
@@ -514,18 +514,18 @@ struct Entry {
     uint32_t b;
 };
 
-bool bhkNPCollisionObject_IsBodyConstrained(Holder* h)
+bool bhkNPCollisionObject_IsBodyConstrained(bhkNPCollisionObject* h)
 {
-    if (h->list)
+    if (h->spSystem)
     {
-        uint32_t n = bhkPhysicsSystem_GetNumConstraintCinfo(h->list);
+        uint32_t n = bhkPhysicsSystem_GetNumConstraintCinfo(h->spSystem);
         uint32_t i = 0;
         if (n != 0)
         {
             do
             {
-                Entry* e = (Entry*)bhkPhysicsSystem_GetConstraintCinfo(h->list, i);
-                uint32_t k = h->key;
+                Entry* e = (Entry*)bhkPhysicsSystem_GetConstraintCinfo(h->spSystem, i);
+                uint32_t k = h->uiSystemBodyIdx;
                 if (e->a == k || e->b == k)
                 {
                     typedef int (*Fn)(void*);

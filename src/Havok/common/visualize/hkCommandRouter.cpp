@@ -90,10 +90,10 @@ void hkCommandRouter_unregisterProcess(hkCommandRouter* self, hkProcess* handler
 
 // @f4 0x141a91c60
 namespace ns_hkReplayStreamReader_dtor {
-struct Object;
+struct hkReplayStreamReader;
 struct Object2;
 
-struct Object
+struct hkReplayStreamReader
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -136,7 +136,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkReplayStreamReader_dtor(Object* apArg1)
+void* hkReplayStreamReader_dtor(hkReplayStreamReader* apArg1)
 {
     apArg1->m0 = hkReplayStreamReader_vftable;
     HkRemoveReference(apArg1->m10);

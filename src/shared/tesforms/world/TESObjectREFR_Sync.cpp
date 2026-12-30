@@ -88,7 +88,7 @@ struct HandleBase
     }
 };
 
-class Named
+class NiAVObject
 {
 public:
     virtual void Dummy0();
@@ -241,7 +241,7 @@ public:
     virtual void Dummy137();
     virtual void Dummy138();
     virtual void Dummy139();
-    virtual Named* GetNamed();
+    virtual NiAVObject* GetNamed();
     char pad08[0x18];
     HandleBase handle;
 };
@@ -250,19 +250,19 @@ extern const char NiTransform_IDENTITY[];
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* handle, Target** out) throw();
 
-struct Owner
+struct TESObjectREFR
 {
-    void TESObjectREFRSync_Add_BSPointerHandle(void* handle, Named* named);
+    void TESObjectREFRSync_Add_BSPointerHandle(void* handle, NiAVObject* named);
     void TESObjectREFRSync_Add_NiTransform(Target* target, void* name, const char* text, bool flag);
 };
 
-void Owner::TESObjectREFRSync_Add_BSPointerHandle(void* handle, Named* named)
+void TESObjectREFR::TESObjectREFRSync_Add_BSPointerHandle(void* handle, NiAVObject* named)
 {
     void* name = 0;
     Target* found = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, &found);
     Target* target = found;
-    Named* source = named;
+    NiAVObject* source = named;
     if (!source && target)
         source = target->GetNamed();
     if (source)
@@ -1068,52 +1068,52 @@ LocalREFRSyncController::LocalREFRSyncController(Handle ahSource,
 
 // @f4 0x1404882c0
 namespace ns_TESObjectREFRSync_REFRSyncController_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct REFRSyncController;
+struct bhkNPCollisionObject;
+struct NiAVObject;
 
-struct Object
+struct REFRSyncController
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    Object3* m50; // +0x50
-    Object2* m58; // +0x58
+    NiAVObject* spSourceObject; // +0x50
+    bhkNPCollisionObject* spSource; // +0x58
 };
 
-struct Object2
+struct bhkNPCollisionObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiAVObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
 extern unsigned char TESObjectREFRSync_REFRSyncController_vftable[];
 void NiTimeController_dtor(void*);
 
-void TESObjectREFRSync_REFRSyncController_dtor(Object* apArg1)
+void TESObjectREFRSync_REFRSyncController_dtor(REFRSyncController* apArg1)
 {
     apArg1->m0 = TESObjectREFRSync_REFRSyncController_vftable;
-    if (apArg1->m58 != 0)
+    if (apArg1->spSource != 0)
     {
-        Object2* value = apArg1->m58;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m58->m8);
+        bhkNPCollisionObject* value = apArg1->spSource;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spSource->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apArg1->m50 != 0)
+    if (apArg1->spSourceObject != 0)
     {
-        Object3* value3 = apArg1->m50;
-        if (_InterlockedDecrement((long*)&apArg1->m50->m8) == 0)
+        NiAVObject* value3 = apArg1->spSourceObject;
+        if (_InterlockedDecrement((long*)&apArg1->spSourceObject->m_uiRefCount) == 0)
         {
             value3->vf1();
         }
@@ -1124,30 +1124,30 @@ void TESObjectREFRSync_REFRSyncController_dtor(Object* apArg1)
 
 // @f4 0x140488320
 namespace ns_TESObjectREFRSync_REFRSyncController_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct REFRSyncController;
+struct bhkNPCollisionObject;
+struct NiAVObject;
 
-struct Object
+struct REFRSyncController
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    Object3* m50; // +0x50
-    Object2* m58; // +0x58
+    NiAVObject* spSourceObject; // +0x50
+    bhkNPCollisionObject* spSource; // +0x58
 };
 
-struct Object2
+struct bhkNPCollisionObject
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiAVObject
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -1158,22 +1158,22 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* NiTimeController_dtor(void*);
 
-void* TESObjectREFRSync_REFRSyncController_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* TESObjectREFRSync_REFRSyncController_scalar_deleting_dtor(REFRSyncController* apArg1, int apArg2)
 {
     apArg1->m0 = TESObjectREFRSync_REFRSyncController_vftable;
-    if (apArg1->m58 != 0)
+    if (apArg1->spSource != 0)
     {
-        Object2* value = apArg1->m58;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m58->m8);
+        bhkNPCollisionObject* value = apArg1->spSource;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spSource->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1(apArg2);
         }
     }
-    if (apArg1->m50 != 0)
+    if (apArg1->spSourceObject != 0)
     {
-        Object3* value3 = apArg1->m50;
-        if (_InterlockedDecrement((long*)&apArg1->m50->m8) == 0)
+        NiAVObject* value3 = apArg1->spSourceObject;
+        if (_InterlockedDecrement((long*)&apArg1->spSourceObject->m_uiRefCount) == 0)
         {
             value3->vf1();
         }

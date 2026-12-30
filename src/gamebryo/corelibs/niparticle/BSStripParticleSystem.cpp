@@ -93,20 +93,20 @@ void BSStripParticleSystem_OnVisible(void)
 
 // @f4 0x141c62ba0
 namespace ns_BSStripParticleSystem_ctor {
-struct Object
+struct BSStripParticleSystem
 {
 	void** pVtable;
 	char pad08[0x150];
-	unsigned char uiValue;
+	unsigned char ucType;
 };
 extern void* BSStripParticleSystem_vftable[];
-void NiParticleSystem_ctor(Object* apThis);
+void NiParticleSystem_ctor(BSStripParticleSystem* apThis);
 
-Object* BSStripParticleSystem_ctor(Object* apThis)
+BSStripParticleSystem* BSStripParticleSystem_ctor(BSStripParticleSystem* apThis)
 {
 	NiParticleSystem_ctor(apThis);
 	apThis->pVtable = BSStripParticleSystem_vftable;
-	apThis->uiValue = 2;
+	apThis->ucType = 2;
 	return apThis;
 }
 }   // namespace ns_BSStripParticleSystem_ctor
@@ -131,13 +131,13 @@ struct Inner {
     void NiTPointerListBase_RemoveAll_NiPSysModifier();
 };
 
-struct Object {
+struct BSStripParticleSystem {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -164,19 +164,19 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject;  // 100
+    uint64_t m_uFlags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
+    uint64_t spSkinInstance;  // 140
+    uint64_t pRendererData;  // 148
+    uint64_t uiVertexDesc;  // 150
     uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
+    uint64_t m_spModelData;  // 160
     uint64_t unk168;  // 168
     Inner part;  // 170
 
@@ -184,7 +184,7 @@ struct Object {
     void BSStripParticleSystem_dtor();
 };
 
-void Object::BSStripParticleSystem_dtor()
+void BSStripParticleSystem::BSStripParticleSystem_dtor()
 {
     part.NiTPointerListBase_RemoveAll_NiPSysModifier();
     NiParticles_dtor();
@@ -193,9 +193,9 @@ void Object::BSStripParticleSystem_dtor()
 
 // @f4 0x141c62c10
 namespace ns_BSStripParticleSystem_scalar_deleting_dtor {
-struct Object;
+struct BSStripParticleSystem;
 
-struct Object
+struct BSStripParticleSystem
 {
     uint8_t pad0[0x170];
     unsigned char m170; // +0x170
@@ -208,7 +208,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* NiParticles_dtor(void*);
 void* NiTPointerListBase_RemoveAll_NiPSysModifier(void*, int);
 
-void* BSStripParticleSystem_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSStripParticleSystem_scalar_deleting_dtor(BSStripParticleSystem* apArg1, int apArg2)
 {
     NiTPointerListBase_RemoveAll_NiPSysModifier(&apArg1->m170, apArg2);
     NiParticles_dtor(apArg1);

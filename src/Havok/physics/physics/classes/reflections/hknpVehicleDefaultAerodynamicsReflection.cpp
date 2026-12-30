@@ -52,16 +52,16 @@ void* getVtablehknpVehicleDefaultAerodynamics()
 
 // @f4 0x141e07d20
 namespace ns_hknpVehicleAerodynamics_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpVehicleAerodynamics;
 
-struct Object
+struct hknpVehicleAerodynamics
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleAerodynamics_vftable[];
 
-Object* hknpVehicleAerodynamics_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hknpVehicleAerodynamics* hknpVehicleAerodynamics_ctor_hkFinishLoadedObjectFlag(hknpVehicleAerodynamics* apArg1)
 {
     apArg1->m0 = hknpVehicleAerodynamics_vftable;
     return apArg1;
@@ -70,16 +70,16 @@ Object* hknpVehicleAerodynamics_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 
 // @f4 0x141e07d30
 namespace ns_hknpVehicleDefaultAerodynamics_ctor {
-struct Object;
+struct hknpVehicleDefaultAerodynamics;
 
-struct Object
+struct hknpVehicleDefaultAerodynamics
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleDefaultAerodynamics_vftable[];
 
-Object* hknpVehicleDefaultAerodynamics_ctor(Object* apArg1)
+hknpVehicleDefaultAerodynamics* hknpVehicleDefaultAerodynamics_ctor(hknpVehicleDefaultAerodynamics* apArg1)
 {
     apArg1->m0 = hknpVehicleDefaultAerodynamics_vftable;
     return apArg1;
@@ -88,16 +88,16 @@ Object* hknpVehicleDefaultAerodynamics_ctor(Object* apArg1)
 
 // @f4 0x141e07d40
 namespace ns_hknpVehicleAerodynamics_dtor {
-struct Object;
+struct hknpVehicleAerodynamics;
 
-struct Object
+struct hknpVehicleAerodynamics
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpVehicleAerodynamics_dtor(Object* apArg1)
+void* hknpVehicleAerodynamics_dtor(hknpVehicleAerodynamics* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -106,16 +106,16 @@ void* hknpVehicleAerodynamics_dtor(Object* apArg1)
 
 // @f4 0x141e07d50
 namespace ns_hknpVehicleDefaultAerodynamics_dtor {
-struct Object;
+struct hknpVehicleDefaultAerodynamics;
 
-struct Object
+struct hknpVehicleDefaultAerodynamics
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpVehicleDefaultAerodynamics_dtor(Object* apArg1)
+void* hknpVehicleDefaultAerodynamics_dtor(hknpVehicleDefaultAerodynamics* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

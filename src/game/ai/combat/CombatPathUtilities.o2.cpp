@@ -2360,25 +2360,25 @@ struct Location
     uint32_t flags;
 };
 
-struct DestinationParameters
+struct AITimer
 {
-    uint32_t filter;
-    uint32_t state;
+    uint32_t fStartTime;
+    uint32_t fTargetTime;
 };
 
-struct Destination
+struct CombatPathDestinationRef
 {
     const void* dispatch;
-    Location location;
-    uint32_t reference;
-    DestinationParameters parameters;
+    Location Destination;
+    uint32_t hRef;
+    AITimer UpdateRefTimer;
 };
 
 struct CombatSharedPath
 {
     const void* dispatch;
     uint8_t sharedPathState[0x90];
-    Destination destination;
+    CombatPathDestinationRef destination;
     void* searchState;
 };
 
@@ -2389,20 +2389,20 @@ extern const void* CombatPathT_vftable_42;
 void CombatSharedPathT_CombatPath_ctor_Actor(CombatSharedPath* path, PathOwner* owner, PathRequest* request);
 
 CombatSharedPath* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(CombatSharedPath* path, PathOwner* owner,
-                                const Destination* destination, PathRequest* request)
+                                const CombatPathDestinationRef* destination, PathRequest* request)
 {
     CombatSharedPathT_CombatPath_ctor_Actor(path, owner, request);
     path->searchState = 0;
 
-    const Location* location = destination ? &destination->location : 0;
-    path->destination.location.x = location->x;
-    path->destination.location.y = location->y;
-    path->destination.location.z = location->z;
-    path->destination.location.space = location->space;
-    path->destination.location.flags = location->flags;
+    const Location* location = destination ? &destination->Destination : 0;
+    path->destination.Destination.x = location->x;
+    path->destination.Destination.y = location->y;
+    path->destination.Destination.z = location->z;
+    path->destination.Destination.space = location->space;
+    path->destination.Destination.flags = location->flags;
     path->destination.dispatch = &CombatPathDestinationRef_vftable;
-    path->destination.reference = destination->reference;
-    path->destination.parameters = destination->parameters;
+    path->destination.hRef = destination->hRef;
+    path->destination.UpdateRefTimer = destination->UpdateRefTimer;
 
     path->dispatch = &CombatPathT_vftable_41;
     path->destination.dispatch = &CombatPathT_vftable_42;
@@ -3467,7 +3467,7 @@ void** CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlyingAttack(void** o
 
 // @f4 0x14120bd60
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone_Actor {
-struct HoverPathReference {
+struct CombatPathingRequest {
     const void* dispatch;
     volatile long referenceCount;
 };
@@ -3479,7 +3479,7 @@ struct HoverWaypointArray {
 
 class CombatPathRequestHover {
 public:
-    HoverPathReference* reference;
+    CombatPathingRequest* reference;
     HoverWaypointArray waypoints;
 };
 
@@ -3503,7 +3503,7 @@ CoveredHoverPath* ConstructCoveredHoverPath(CoveredHoverPath* path, const void* 
     CombatCoveredPath_ctor_Actor(path, context, flags);
 
     unsigned char* storage = reinterpret_cast<unsigned char*>(path);
-    *reinterpret_cast<HoverPathReference**>(storage + 0x78) = request->reference;
+    *reinterpret_cast<CombatPathingRequest**>(storage + 0x78) = request->reference;
     if (request->reference) {
         _InterlockedIncrement(&request->reference->referenceCount);
     }
@@ -5286,13 +5286,13 @@ namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDesti
 struct Actor;
 struct NavigationSpace;
 
-struct FlightDestination
+struct CombatPathDestinationLocation
 {
-    float x;
-    float y;
-    float z;
-    NavigationSpace* space;
-    uint32_t flags;
+    float Destination_Point_x;
+    float Destination_Point_y;
+    float Destination_Point_z;
+    NavigationSpace* Destination_pSpace;
+    uint32_t fRadius;
 };
 
 class CombatPathController;
@@ -5320,22 +5320,22 @@ struct FlightPath
 {
     CombatPath path;
     FlightRequest request;
-    FlightDestination destination;
+    CombatPathDestinationLocation destination;
 };
 
 extern const void* CombatPathT_vftable_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation[];
 CombatPath* CombatPath_ctor(CombatPath* path, Actor* actor, uint64_t mode);
 FlightRequest* CombatPathRequestFlight_ctor(FlightRequest* request);
 
-FlightPath* CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(FlightPath* flight, Actor* actor, const FlightDestination& destination, uint64_t mode)
+FlightPath* CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(FlightPath* flight, Actor* actor, const CombatPathDestinationLocation& destination, uint64_t mode)
 {
     CombatPath_ctor(&flight->path, actor, mode);
     CombatPathRequestFlight_ctor(&flight->request);
-    flight->destination.x = destination.x;
-    flight->destination.y = destination.y;
-    flight->destination.z = destination.z;
-    flight->destination.space = destination.space;
-    flight->destination.flags = destination.flags;
+    flight->destination.Destination_Point_x = destination.Destination_Point_x;
+    flight->destination.Destination_Point_y = destination.Destination_Point_y;
+    flight->destination.Destination_Point_z = destination.Destination_Point_z;
+    flight->destination.Destination_pSpace = destination.Destination_pSpace;
+    flight->destination.fRadius = destination.fRadius;
     flight->path.dispatch = CombatPathT_vftable_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation;
     return flight;
 }
@@ -5819,9 +5819,9 @@ public:
     uint32_t m_uiRefCount;   // 08
 };
 
-struct FloatRange
+struct AITimer
 {
-    FloatRange() : min(-3.402823466e+38f), max(-3.402823466e+38f) {}
+    AITimer() : min(-3.402823466e+38f), max(-3.402823466e+38f) {}
     float min;
     float max;
 };
@@ -5838,8 +5838,8 @@ public:
 
     U32 unk10;                    // 10
     char unk14[0x20 - 0x14];
-    FloatRange first;    // 20
-    FloatRange second;   // 28
+    AITimer first;    // 20
+    AITimer second;   // 28
     Ptr unk30;                    // 30
     U32 unk38;                    // 38
 };
@@ -6353,9 +6353,9 @@ struct SrcPart {
     uint32_t unk1c;
 };
 
-struct Source {
+struct CombatPathDestinationRef {
     void* vptr;
-    SrcPart part;
+    SrcPart Destination;
     uint32_t f;
     uint64_t g;
 };
@@ -6385,14 +6385,14 @@ struct Dest {
 
 #pragma pack(pop)
 
-void* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(void* self, uint32_t apActor, Source* other, uint64_t aParameters)
+void* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(void* self, uint32_t apActor, CombatPathDestinationRef* other, uint64_t aParameters)
 {
     CombatPath_ctor(self, apActor, aParameters);
 
     Dest* d = (Dest*)self;
     d->h = 0;
 
-    SrcPart const* part = other ? &other->part : 0;
+    SrcPart const* part = other ? &other->Destination : 0;
     d->a = part->a;
     d->b = part->b;
     d->c = part->c;
@@ -6934,9 +6934,9 @@ CombatPathT<CombatPath, CombatPathRequestWeightedMultiGoal, CombatPathDestinatio
 
 // @f4 0x14120db90
 namespace ns_CombatPathingRequestGeneric_ctor_CombatPathUtilities {
-struct CombatPathingRequestGeneric_ctor_CombatPathUtilities_Goal {
-    uint64_t first;
-    uint64_t second;
+struct CombatPathingSearchPolicyStandard {
+    uint64_t pSearch;
+    uint64_t pRequest;
     uint64_t third;
 };
 
@@ -6944,7 +6944,7 @@ struct CombatPathingRequestGeneric_ctor_CombatPathUtilities_Request {
     void** vtable;
     uint8_t base[0x160];
     uint8_t member[0x68];
-    CombatPathingRequestGeneric_ctor_CombatPathUtilities_Goal goal;
+    CombatPathingSearchPolicyStandard goal;
 };
 
 void CombatPathingRequest_ctor(CombatPathingRequestGeneric_ctor_CombatPathUtilities_Request* request);
@@ -6953,7 +6953,7 @@ void CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(void* member, void* 
 extern void* CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFollow[];
 
 // Constructor: runs the base constructor, installs the vtable, initialises the member and copies the goal.
-CombatPathingRequestGeneric_ctor_CombatPathUtilities_Request* CombatPathingRequestGeneric_ctor_CombatPathUtilities(CombatPathingRequestGeneric_ctor_CombatPathUtilities_Request* request, void* argument, const CombatPathingRequestGeneric_ctor_CombatPathUtilities_Goal* goal)
+CombatPathingRequestGeneric_ctor_CombatPathUtilities_Request* CombatPathingRequestGeneric_ctor_CombatPathUtilities(CombatPathingRequestGeneric_ctor_CombatPathUtilities_Request* request, void* argument, const CombatPathingSearchPolicyStandard* goal)
 {
     CombatPathingRequest_ctor(request);
     request->vtable = CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFollow;
@@ -7288,34 +7288,34 @@ struct ArrayStorage : BSTArrayHeapAllocator
     }
 };
 
-struct DestinationRefs
+struct CombatPathDestinationRefs
 {
     const void* vftable;
-    float startX;
-    float startY;
-    float startZ;
-    uint64_t unk18;
-    float heading;
+    float Destination_Point_x;
+    float Destination_Point_y;
+    float Destination_Point_z;
+    uint64_t Destination_pSpace;
+    float fRadius;
     uint32_t unk24;
-    uint32_t unk28;
-    uint32_t maxDistance;
-    uint32_t minDistance;
+    uint32_t hRef;
+    uint32_t UpdateRefTimer_fStartTime;
+    uint32_t UpdateRefTimer_fTargetTime;
     uint32_t unk34;
-    ArrayStorage storage;
+    ArrayStorage ReferenceArray;
 };
 
-DestinationRefs* CombatPathDestinationRefs_ctor_CombatPathUtilities_2(DestinationRefs* object)
+CombatPathDestinationRefs* CombatPathDestinationRefs_ctor_CombatPathUtilities_2(CombatPathDestinationRefs* object)
 {
-    object->startX = NiPoint3_ZERO;
-    ArrayStorage* storage = &object->storage;
-    object->startY = NiPoint3_ZERO_y;
-    object->startZ = NiPoint3_ZERO_z;
-    object->unk18 = 0;
-    object->heading = CombatPath_DEFAULT_RADIUS;
-    (&object->unk28)[0] = 0;
-    object->maxDistance = 0xff7fffff;
+    object->Destination_Point_x = NiPoint3_ZERO;
+    ArrayStorage* storage = &object->ReferenceArray;
+    object->Destination_Point_y = NiPoint3_ZERO_y;
+    object->Destination_Point_z = NiPoint3_ZERO_z;
+    object->Destination_pSpace = 0;
+    object->fRadius = CombatPath_DEFAULT_RADIUS;
+    (&object->hRef)[0] = 0;
+    object->UpdateRefTimer_fStartTime = 0xff7fffff;
     object->vftable = CombatPathDestinationRefs_vftable;
-    object->minDistance = 0xff7fffff;
+    object->UpdateRefTimer_fTargetTime = 0xff7fffff;
     storage->ArrayStorage::ArrayStorage();
     return object;
 }
@@ -7999,7 +7999,7 @@ void CombatPathLandingLocation0fdc0::CombatPathT_dtor_CombatSharedPathT_CombatCo
 // @f4 0x14120fe10
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 struct Object;
-class Type1_d0;
+class CombatPathingRequest;
 
 #pragma pack(push, 1)
 struct Object
@@ -8008,13 +8008,13 @@ struct Object
 	char pad08[0xc];
 	unsigned int u14;
 	char pad18[0xb8];
-	Type1_d0* pd0;
+	CombatPathingRequest* pd0;
 	BSTArrayHeapAllocator kd8;
 	unsigned int ue8;
 };
 #pragma pack(pop)
 
-class Type1_d0
+class CombatPathingRequest
 {
 
 public:
@@ -8042,7 +8042,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMulti
 	}
 	BSTArrayBase_dtor(&apThis->ue8);
 	BSTArrayHeapAllocator_dtor(&apThis->kd8);
-	Type1_d0* pd02 = apThis->pd0;
+	CombatPathingRequest* pd02 = apThis->pd0;
 	if (pd02)
 	{
 	if (!_InterlockedDecrement(&pd02->u8))
@@ -8057,7 +8057,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMulti
 // @f4 0x14120fea0
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 struct Object;
-class Type1_120;
+class CombatPathingRequest;
 
 #pragma pack(push, 1)
 struct Object
@@ -8071,11 +8071,11 @@ struct Object
 	BSTArrayHeapAllocator k108;
 	unsigned int u118;
 	char pad11c[0x4];
-	Type1_120* p120;
+	CombatPathingRequest* p120;
 };
 #pragma pack(pop)
 
-class Type1_120
+class CombatPathingRequest
 {
 
 public:
@@ -8105,7 +8105,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMulti
 	}
 	BSTArrayBase_dtor(&apThis->u118);
 	BSTArrayHeapAllocator_dtor(&apThis->k108);
-	Type1_120* p1202 = apThis->p120;
+	CombatPathingRequest* p1202 = apThis->p120;
 	if (p1202)
 	{
 	if (!_InterlockedDecrement(&p1202->u8))
@@ -8402,7 +8402,7 @@ void CombatPathT_SharedPathT_CoveredPath_RequestStandard_DestinationRef_Destruct
 // @f4 0x141210140
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 struct Object;
-class Type1_d0;
+class CombatPathingRequest;
 
 #pragma pack(push, 1)
 struct Object
@@ -8411,7 +8411,7 @@ struct Object
 	char pad08[0xc];
 	unsigned int u14;
 	char pad18[0xb8];
-	Type1_d0* pd0;
+	CombatPathingRequest* pd0;
 	BSTArrayHeapAllocator kd8;
 	unsigned int ue8;
 	char padec[0x4];
@@ -8420,7 +8420,7 @@ struct Object
 };
 #pragma pack(pop)
 
-class Type1_d0
+class CombatPathingRequest
 {
 
 public:
@@ -8455,7 +8455,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeigh
 	}
 	BSTArrayBase_dtor(&apThis->ue8);
 	BSTArrayHeapAllocator_dtor(&apThis->kd8);
-	Type1_d0* pd02 = apThis->pd0;
+	CombatPathingRequest* pd02 = apThis->pd0;
 	if (pd02)
 	{
 	if (!_InterlockedDecrement(&pd02->u8))
@@ -8470,7 +8470,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeigh
 // @f4 0x141210210
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 struct Object;
-class Type1_120;
+class CombatPathingRequest;
 
 #pragma pack(push, 1)
 struct Object
@@ -8484,13 +8484,13 @@ struct Object
 	BSTArrayHeapAllocator k108;
 	unsigned int u118;
 	char pad11c[0x4];
-	Type1_120* p120;
+	CombatPathingRequest* p120;
 	BSTArrayHeapAllocator k128;
 	unsigned int u138;
 };
 #pragma pack(pop)
 
-class Type1_120
+class CombatPathingRequest
 {
 
 public:
@@ -8527,7 +8527,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeigh
 	}
 	BSTArrayBase_dtor(&apThis->u138);
 	BSTArrayHeapAllocator_dtor(&apThis->k128);
-	Type1_120* p1202 = apThis->p120;
+	CombatPathingRequest* p1202 = apThis->p120;
 	if (p1202)
 	{
 	if (!_InterlockedDecrement(&p1202->u8))
@@ -8938,7 +8938,7 @@ void CombatPathLandingLocation10520::CombatPathT_dtor_CombatSharedPathT_CombatPa
 // @f4 0x141210570
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal {
 struct Object;
-class Type1_98;
+class CombatPathingRequest;
 
 struct Object
 {
@@ -8946,12 +8946,12 @@ struct Object
 	char pad08[0xc];
 	unsigned int u14;
 	char pad18[0x80];
-	Type1_98* p98;
+	CombatPathingRequest* p98;
 	BSTArrayHeapAllocator ka0;
 	unsigned int ub0;
 };
 
-class Type1_98
+class CombatPathingRequest
 {
 
 public:
@@ -8979,7 +8979,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal(Ob
 	}
 	BSTArrayBase_dtor(&apThis->ub0);
 	BSTArrayHeapAllocator_dtor(&apThis->ka0);
-	Type1_98* p982 = apThis->p98;
+	CombatPathingRequest* p982 = apThis->p98;
 	if (p982)
 	{
 	if (!_InterlockedDecrement(&p982->u8))
@@ -9370,7 +9370,7 @@ void CombatPathStraightPathLocation10850::CombatPathT_dtor_CombatSharedPathT_Com
 // @f4 0x1412108a0
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 struct Object;
-class Type1_98;
+class CombatPathingRequest;
 
 #pragma pack(push, 1)
 struct Object
@@ -9379,7 +9379,7 @@ struct Object
 	char pad08[0xc];
 	unsigned int u14;
 	char pad18[0x80];
-	Type1_98* p98;
+	CombatPathingRequest* p98;
 	BSTArrayHeapAllocator ka0;
 	unsigned int ub0;
 	char padb4[0x4];
@@ -9388,7 +9388,7 @@ struct Object
 };
 #pragma pack(pop)
 
-class Type1_98
+class CombatPathingRequest
 {
 
 public:
@@ -9423,7 +9423,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMult
 	}
 	BSTArrayBase_dtor(&apThis->ub0);
 	BSTArrayHeapAllocator_dtor(&apThis->ka0);
-	Type1_98* p982 = apThis->p98;
+	CombatPathingRequest* p982 = apThis->p98;
 	if (p982)
 	{
 	if (!_InterlockedDecrement(&p982->u8))
@@ -9438,7 +9438,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMult
 // @f4 0x141210970
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 struct Object;
-class Type1_e8;
+class CombatPathingRequest;
 
 struct Object
 {
@@ -9451,12 +9451,12 @@ struct Object
 	BSTArrayHeapAllocator kd0;
 	unsigned int ue0;
 	char pade4[0x4];
-	Type1_e8* pe8;
+	CombatPathingRequest* pe8;
 	BSTArrayHeapAllocator kf0;
 	unsigned int u100;
 };
 
-class Type1_e8
+class CombatPathingRequest
 {
 
 public:
@@ -9493,7 +9493,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMult
 	}
 	BSTArrayBase_dtor(&apThis->u100);
 	BSTArrayHeapAllocator_dtor(&apThis->kf0);
-	Type1_e8* pe82 = apThis->pe8;
+	CombatPathingRequest* pe82 = apThis->pe8;
 	if (pe82)
 	{
 	if (!_InterlockedDecrement(&pe82->u8))
@@ -9830,7 +9830,7 @@ void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestLanding_Com
 // @f4 0x141210cd0
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 struct Object;
-struct Object2;
+struct CombatPathingRequest;
 
 struct Object
 {
@@ -9838,16 +9838,16 @@ struct Object
     uint8_t pad8[0xc];
     int m14; // +0x14
     uint8_t pad18[0x60];
-    Object2* m78; // +0x78
+    CombatPathingRequest* m78; // +0x78
     void* m80; // +0x80
     uint8_t pad88[0x8];
     int m90; // +0x90
 };
 
-struct Object2
+struct CombatPathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -9874,8 +9874,8 @@ void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDes
     BSTArrayHeapAllocator_dtor(&apArg1->m80);
     if (apArg1->m78 != 0)
     {
-        Object2* value5 = apArg1->m78;
-        if (_InterlockedDecrement((long*)&apArg1->m78->m8) == 0)
+        CombatPathingRequest* value5 = apArg1->m78;
+        if (_InterlockedDecrement((long*)&apArg1->m78->uiRefCount) == 0)
         {
             value5->vf0(1);
         }
@@ -9887,7 +9887,7 @@ void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDes
 // @f4 0x141210d60
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 struct Object;
-struct Object2;
+struct CombatPathingRequest;
 
 struct Object
 {
@@ -9901,13 +9901,13 @@ struct Object
     uint8_t padb8[0x8];
     int mc0; // +0xc0
     uint8_t padc4[0x4];
-    Object2* mc8; // +0xc8
+    CombatPathingRequest* mc8; // +0xc8
 };
 
-struct Object2
+struct CombatPathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -9936,8 +9936,8 @@ void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDes
     BSTArrayHeapAllocator_dtor(&apArg1->mb0);
     if (apArg1->mc8 != 0)
     {
-        Object2* value5 = apArg1->mc8;
-        if (_InterlockedDecrement((long*)&apArg1->mc8->m8) == 0)
+        CombatPathingRequest* value5 = apArg1->mc8;
+        if (_InterlockedDecrement((long*)&apArg1->mc8->uiRefCount) == 0)
         {
             value5->vf0(1);
         }
@@ -10165,12 +10165,12 @@ void CombatPathT_dtor_CombatPathRequestStandard_CombatPathDestinationRef(CombatC
 
 // @f4 0x141210fb0
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation {
-class CountedObject
+class CombatPathingRequest
 {
 public:
-    virtual ~CountedObject();
+    virtual ~CombatPathingRequest();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 struct CombatCoveredPathStraight
@@ -10181,7 +10181,7 @@ struct CombatCoveredPathStraight
     uint32_t unk10;              // 10
     int32_t state;               // 14
     uint8_t unk18[0x60];         // 18
-    CountedObject* request;      // 78
+    CombatPathingRequest* request;      // 78
 
     bool IsInProgress() const { return state >= 1 && state <= 4; }
     void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation();
@@ -10198,8 +10198,8 @@ void CombatCoveredPathStraight::CombatPathT_dtor_CombatCoveredPath_CombatPathReq
     vtable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation;
     if (IsInProgress())
         CombatPath_Fail(this);
-    CountedObject* current = request;
-    if (current && _InterlockedDecrement(&current->refCount) == 0)
+    CombatPathingRequest* current = request;
+    if (current && _InterlockedDecrement(&current->uiRefCount) == 0)
         delete current;
     CombatCoveredPath_dtor(this);
 }
@@ -10208,7 +10208,7 @@ void CombatCoveredPathStraight::CombatPathT_dtor_CombatCoveredPath_CombatPathReq
 // @f4 0x141211000
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 struct Object;
-struct Object2;
+struct CombatPathingRequest;
 
 struct Object
 {
@@ -10216,7 +10216,7 @@ struct Object
     uint8_t pad8[0xc];
     int m14; // +0x14
     uint8_t pad18[0x60];
-    Object2* m78; // +0x78
+    CombatPathingRequest* m78; // +0x78
     void* m80; // +0x80
     uint8_t pad88[0x8];
     int m90; // +0x90
@@ -10226,10 +10226,10 @@ struct Object
     int ma8; // +0xa8
 };
 
-struct Object2
+struct CombatPathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -10263,8 +10263,8 @@ void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_Comba
     BSTArrayHeapAllocator_dtor(&apArg1->m80);
     if (apArg1->m78 != 0)
     {
-        Object2* value8 = apArg1->m78;
-        if (_InterlockedDecrement((long*)&apArg1->m78->m8) == 0)
+        CombatPathingRequest* value8 = apArg1->m78;
+        if (_InterlockedDecrement((long*)&apArg1->m78->uiRefCount) == 0)
         {
             value8->vf0(1);
         }
@@ -10277,7 +10277,7 @@ void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_Comba
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 struct Object;
-struct Object2;
+struct CombatPathingRequest;
 
 struct Object
 {
@@ -10291,16 +10291,16 @@ struct Object
     uint8_t padb8[0x8];
     int mc0; // +0xc0
     uint8_t padc4[0x4];
-    Object2* mc8; // +0xc8
+    CombatPathingRequest* mc8; // +0xc8
     void* md0; // +0xd0
     uint8_t padd8[0x8];
     int me0; // +0xe0
 };
 
-struct Object2
+struct CombatPathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -10337,8 +10337,8 @@ void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_Comba
     BSTArrayHeapAllocator_dtor(&apArg1->md0);
     if (apArg1->mc8 != 0)
     {
-        Object2* value8 = apArg1->mc8;
-        if (_InterlockedDecrement((long*)&apArg1->mc8->m8) == 0)
+        CombatPathingRequest* value8 = apArg1->mc8;
+        if (_InterlockedDecrement((long*)&apArg1->mc8->uiRefCount) == 0)
         {
             value8->vf0(1);
         }
@@ -10425,9 +10425,9 @@ extern char CombatPathT_vftable_CombatPath_CombatPathRequestFlight_CombatPathDes
 void CombatPath_Fail(void* object);
 void* CombatPath_dtor(void* object);
 
-struct ReferenceCounted {
-    virtual ~ReferenceCounted();
-    long refCount;
+struct CombatPathingRequest {
+    virtual ~CombatPathingRequest();
+    long uiRefCount;
 };
 
 struct ObjectWithShared {
@@ -10440,7 +10440,7 @@ struct ObjectWithShared {
     uint64_t field_28;
     uint64_t field_30;
     uint64_t field_38;
-    ReferenceCounted* shared;
+    CombatPathingRequest* shared;
 };
 
 // Restores the vtable, releases the state owned by the path, then runs the base destructor.
@@ -10453,10 +10453,10 @@ void* CombatPathT_dtor_CombatPath_CombatPathRequestFlight_CombatPathDestinationL
         CombatPath_Fail(object);
     }
 
-    ReferenceCounted* shared = object->shared;
+    CombatPathingRequest* shared = object->shared;
     if (shared)
     {
-        if (_InterlockedDecrement(&shared->refCount) == 0)
+        if (_InterlockedDecrement(&shared->uiRefCount) == 0)
         {
             delete shared;
         }
@@ -10591,9 +10591,9 @@ extern char CombatPathT_vftable_CombatPath_CombatPathRequestLanding_CombatPathDe
 void CombatPath_Fail(void* object);
 void* CombatPath_dtor(void* object);
 
-struct ReferenceCounted {
-    virtual ~ReferenceCounted();
-    long refCount;
+struct CombatPathingRequest {
+    virtual ~CombatPathingRequest();
+    long uiRefCount;
 };
 
 struct ObjectWithShared {
@@ -10606,7 +10606,7 @@ struct ObjectWithShared {
     uint64_t field_28;
     uint64_t field_30;
     uint64_t field_38;
-    ReferenceCounted* shared;
+    CombatPathingRequest* shared;
 };
 
 // Restores the vtable, releases the state owned by the path, then runs the base destructor.
@@ -10619,10 +10619,10 @@ void* CombatPathT_dtor_CombatPath_CombatPathRequestLanding_CombatPathDestination
         CombatPath_Fail(object);
     }
 
-    ReferenceCounted* shared = object->shared;
+    CombatPathingRequest* shared = object->shared;
     if (shared)
     {
-        if (_InterlockedDecrement(&shared->refCount) == 0)
+        if (_InterlockedDecrement(&shared->uiRefCount) == 0)
         {
             delete shared;
         }
@@ -10635,7 +10635,7 @@ void* CombatPathT_dtor_CombatPath_CombatPathRequestLanding_CombatPathDestination
 // @f4 0x141211420
 namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
 struct Object;
-class Type1_40;
+class CombatPathingRequest;
 
 #pragma pack(push, 1)
 struct Object
@@ -10644,13 +10644,13 @@ struct Object
 	char pad08[0xc];
 	unsigned int u14;
 	char pad18[0x28];
-	Type1_40* p40;
+	CombatPathingRequest* p40;
 	BSTArrayHeapAllocator k48;
 	unsigned int u58;
 };
 #pragma pack(pop)
 
-class Type1_40
+class CombatPathingRequest
 {
 
 public:
@@ -10678,7 +10678,7 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinatio
 	}
 	BSTArrayBase_dtor(&apThis->u58);
 	BSTArrayHeapAllocator_dtor(&apThis->k48);
-	Type1_40* p402 = apThis->p40;
+	CombatPathingRequest* p402 = apThis->p40;
 	if (p402)
 	{
 	if (!_InterlockedDecrement(&p402->u8))
@@ -10693,7 +10693,7 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinatio
 // @f4 0x1412114a0
 namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 struct Object;
-class Type1_90;
+class CombatPathingRequest;
 
 #pragma pack(push, 1)
 struct Object
@@ -10707,11 +10707,11 @@ struct Object
 	BSTArrayHeapAllocator k78;
 	unsigned int u88;
 	char pad8c[0x4];
-	Type1_90* p90;
+	CombatPathingRequest* p90;
 };
 #pragma pack(pop)
 
-class Type1_90
+class CombatPathingRequest
 {
 
 public:
@@ -10741,7 +10741,7 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinatio
 	}
 	BSTArrayBase_dtor(&apThis->u88);
 	BSTArrayHeapAllocator_dtor(&apThis->k78);
-	Type1_90* p902 = apThis->p90;
+	CombatPathingRequest* p902 = apThis->p90;
 	if (p902)
 	{
 	if (!_InterlockedDecrement(&p902->u8))
@@ -10760,9 +10760,9 @@ extern char CombatPathT_vftable_CombatPath_CombatPathRequestOrbit_CombatPathDest
 void CombatPath_Fail(void* object);
 void* CombatPath_dtor(void* object);
 
-struct ReferenceCounted {
-    virtual ~ReferenceCounted();
-    long refCount;
+struct CombatPathingRequest {
+    virtual ~CombatPathingRequest();
+    long uiRefCount;
 };
 
 struct CombatPathTemplate {
@@ -10775,7 +10775,7 @@ struct CombatPathTemplate {
     uint64_t field_28;
     uint64_t field_30;
     uint64_t field_38;
-    ReferenceCounted* sharedObject;
+    CombatPathingRequest* sharedObject;
 };
 
 // Restores the vtable, releases the state owned by the path, then runs the base destructor.
@@ -10788,10 +10788,10 @@ void* CombatPathT_dtor_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLo
         CombatPath_Fail(object);
     }
 
-    ReferenceCounted* sharedObject = object->sharedObject;
+    CombatPathingRequest* sharedObject = object->sharedObject;
     if (sharedObject)
     {
-        if (_InterlockedDecrement(&sharedObject->refCount) == 0)
+        if (_InterlockedDecrement(&sharedObject->uiRefCount) == 0)
         {
             delete sharedObject;
         }
@@ -10889,9 +10889,9 @@ extern char CombatPathT_vftable_CombatPath_CombatPathRequestStandard_CombatPathD
 void CombatPath_Fail(void* object);
 void* CombatPath_dtor(void* object);
 
-struct ReferenceCounted {
-    virtual ~ReferenceCounted();
-    long refCount;
+struct CombatPathingRequest {
+    virtual ~CombatPathingRequest();
+    long uiRefCount;
 };
 
 struct ObjectWithShared {
@@ -10904,7 +10904,7 @@ struct ObjectWithShared {
     uint64_t field_28;
     uint64_t field_30;
     uint64_t field_38;
-    ReferenceCounted* shared;
+    CombatPathingRequest* shared;
 };
 
 // Restores the vtable, releases the state owned by the path, then runs the base destructor.
@@ -10917,10 +10917,10 @@ void* CombatPathT_dtor_CombatPath_CombatPathRequestStandard_CombatPathDestinatio
         CombatPath_Fail(object);
     }
 
-    ReferenceCounted* shared = object->shared;
+    CombatPathingRequest* shared = object->shared;
     if (shared)
     {
-        if (_InterlockedDecrement(&shared->refCount) == 0)
+        if (_InterlockedDecrement(&shared->uiRefCount) == 0)
         {
             delete shared;
         }
@@ -10971,9 +10971,9 @@ extern char CombatPathT_vftable_CombatPath_CombatPathRequestStraightPath_CombatP
 void CombatPath_Fail(void* object);
 void* CombatPath_dtor(void* object);
 
-struct ReferenceCounted {
-    virtual ~ReferenceCounted();
-    long refCount;
+struct CombatPathingRequest {
+    virtual ~CombatPathingRequest();
+    long uiRefCount;
 };
 
 struct ObjectWithShared {
@@ -10986,7 +10986,7 @@ struct ObjectWithShared {
     uint64_t field_28;
     uint64_t field_30;
     uint64_t field_38;
-    ReferenceCounted* shared;
+    CombatPathingRequest* shared;
 };
 
 // Restores the vtable, releases the state owned by the path, then runs the base destructor.
@@ -10999,10 +10999,10 @@ void* CombatPathT_dtor_CombatPath_CombatPathRequestStraightPath_CombatPathDestin
         CombatPath_Fail(object);
     }
 
-    ReferenceCounted* shared = object->shared;
+    CombatPathingRequest* shared = object->shared;
     if (shared)
     {
-        if (_InterlockedDecrement(&shared->refCount) == 0)
+        if (_InterlockedDecrement(&shared->uiRefCount) == 0)
         {
             delete shared;
         }
@@ -11015,7 +11015,7 @@ void* CombatPathT_dtor_CombatPath_CombatPathRequestStraightPath_CombatPathDestin
 // @f4 0x141211730
 namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations {
 struct Object;
-class Type1_40;
+class CombatPathingRequest;
 
 #pragma pack(push, 1)
 struct Object
@@ -11024,7 +11024,7 @@ struct Object
 	char pad08[0xc];
 	unsigned int u14;
 	char pad18[0x28];
-	Type1_40* p40;
+	CombatPathingRequest* p40;
 	BSTArrayHeapAllocator k48;
 	unsigned int u58;
 	char pad5c[0x4];
@@ -11033,7 +11033,7 @@ struct Object
 };
 #pragma pack(pop)
 
-class Type1_40
+class CombatPathingRequest
 {
 
 public:
@@ -11068,7 +11068,7 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDe
 	}
 	BSTArrayBase_dtor(&apThis->u58);
 	BSTArrayHeapAllocator_dtor(&apThis->k48);
-	Type1_40* p402 = apThis->p40;
+	CombatPathingRequest* p402 = apThis->p40;
 	if (p402)
 	{
 	if (!_InterlockedDecrement(&p402->u8))
@@ -11083,7 +11083,7 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDe
 // @f4 0x1412117e0
 namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
 struct Object;
-class Type1_90;
+class CombatPathingRequest;
 
 #pragma pack(push, 1)
 struct Object
@@ -11097,13 +11097,13 @@ struct Object
 	BSTArrayHeapAllocator k78;
 	unsigned int u88;
 	char pad8c[0x4];
-	Type1_90* p90;
+	CombatPathingRequest* p90;
 	BSTArrayHeapAllocator k98;
 	unsigned int ua8;
 };
 #pragma pack(pop)
 
-class Type1_90
+class CombatPathingRequest
 {
 
 public:
@@ -11140,7 +11140,7 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDe
 	}
 	BSTArrayBase_dtor(&apThis->ua8);
 	BSTArrayHeapAllocator_dtor(&apThis->k98);
-	Type1_90* p902 = apThis->p90;
+	CombatPathingRequest* p902 = apThis->p90;
 	if (p902)
 	{
 	if (!_InterlockedDecrement(&p902->u8))
@@ -11156,8 +11156,8 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDe
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyFollow {
 // CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyFollow: runs CombatPathingGoalPolicyFollow_dtor on its part at +0x168, then CombatPathingRequest_dtor on itself.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
+struct CombatPathingGoalPolicyFollow {
+    uint64_t pSearch;  // 00
 
     void CombatPathingGoalPolicyFollow_dtor();
 };
@@ -11208,7 +11208,7 @@ struct Object {
     uint64_t unk150;  // 150
     uint64_t unk158;  // 158
     uint64_t unk160;  // 160
-    Inner part;  // 168
+    CombatPathingGoalPolicyFollow part;  // 168
 
     void CombatPathingRequest_dtor();
     void CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyFollow();
@@ -11245,19 +11245,19 @@ struct ReleasePairBase118e0
 
 // Two reference-counted pointers at +0x10 and +0x28 over the base part; CombatFollowTargetPathController_dtor releases them, the later one
 // first, then tears the base part down and returns what that teardown returns.
-struct ReleasePairOwner118e0 : ReleasePairBase118e0
+struct CombatFollowTargetPathController : ReleasePairBase118e0
 {
 	void*                  unk00;       // 00
 	void*                  unk08;       // 08
 	NiPointer<NiRefObject> m_object10;  // 10
 	void*                  unk18;       // 18
-	void*                  unk20;       // 20
+	void*                  UpdateTimer;       // 20
 	NiPointer<NiRefObject> m_object28;  // 28
 
 	void* CombatFollowTargetPathController_dtor();
 };
 
-void* ReleasePairOwner118e0::CombatFollowTargetPathController_dtor()
+void* CombatFollowTargetPathController::CombatFollowTargetPathController_dtor()
 {
 	m_object28.Release();
 	m_object10.Release();
@@ -11276,12 +11276,12 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>
-struct BGSProcedureBase_ParameterArray_ParameterArray : BSTArrayHeapAllocator, BSTArrayBase {
+struct CombatPathDestinationLocations : BSTArrayHeapAllocator, BSTArrayBase {
     void CombatPathDestinationLocations_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSProcedureBase_ParameterArray_ParameterArray::CombatPathDestinationLocations_dtor()
+void CombatPathDestinationLocations::CombatPathDestinationLocations_dtor()
 {
     if (data) {
         Deallocate();
@@ -11301,14 +11301,14 @@ extern "C" void BSTArrayBase_dtor(void* pBase);
 extern "C" void BSTArrayHeapAllocator_dtor(void* pAllocator);
 
 // The object holding the array allocator and base.  src: reasoned name
-struct ArrayOwner {
+struct CombatPathDestinationRefs {
     uint8_t m_pad00[0x38];
     BSTArrayHeapAllocator m_allocator;   // +0x38
     BSTArrayBase m_base;                 // +0x48
 };
 
 // Releases the array's storage and destroys its base.  src: reasoned name
-void CombatPathDestinationRefs_dtor(ArrayOwner* self)
+void CombatPathDestinationRefs_dtor(CombatPathDestinationRefs* self)
 {
     BSTArrayHeapAllocator* pAllocator = &self->m_allocator;
 
@@ -11349,35 +11349,35 @@ extern "C" void CombatPathRequestHover_dtor(void* self)
 
 // @f4 0x141211b30
 namespace ns_CombatPathingGoalPolicyFollow_dtor {
-struct Object;
-struct Type1_58;
+struct CombatPathingGoalPolicyFollow;
+struct BSPathingSolution;
 
 #pragma pack(push, 1)
-struct Object
+struct CombatPathingGoalPolicyFollow
 {
 	char pad00[0x38];
 	BSTArrayHeapAllocator k38;
-	unsigned int u48;
+	unsigned int GoalLocationArray_iSize;
 	char pad4c[0xc];
-	Type1_58* p58;
+	BSPathingSolution* TargetPath_spPath;
 };
 #pragma pack(pop)
 
-struct Type1_58
+struct BSPathingSolution
 {
 	volatile long u0;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-void BSPathingSolution_dtor(Type1_58*);
+void BSPathingSolution_dtor(BSPathingSolution*);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 
-void CombatPathingGoalPolicyFollow_dtor(Object* apThis)
+void CombatPathingGoalPolicyFollow_dtor(CombatPathingGoalPolicyFollow* apThis)
 {
-	Type1_58* p582 = apThis->p58;
+	BSPathingSolution* p582 = apThis->TargetPath_spPath;
 	if (p582)
 	{
 	if (!_InterlockedDecrement(&p582->u0))
@@ -11393,9 +11393,9 @@ void CombatPathingGoalPolicyFollow_dtor(Object* apThis)
 	if (apThis->k38.data)
 	{
 	apThis->k38.Deallocate();
-	apThis->u48 = 0;
+	apThis->GoalLocationArray_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u48);
+	BSTArrayBase_dtor(&apThis->GoalLocationArray_iSize);
 	BSTArrayHeapAllocator_dtor(&apThis->k38);
 }
 }   // namespace ns_CombatPathingGoalPolicyFollow_dtor

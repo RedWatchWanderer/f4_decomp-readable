@@ -5,7 +5,7 @@
 class GameSettingCollection;
 extern SettingT<GameSettingCollection> fCombatRangedGrenadeThrowMinimumRange;
 
-struct CombatRanges
+struct CombatInventory
 {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
@@ -14,10 +14,10 @@ struct CombatRanges
     uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
     uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
     uint64_t unk180, unk188, unk190, unk198, unk1A0, unk1A8, unk1B0, unk1B8;
-    uint32_t unk1C0;
-    float targetDistance;   // 0x1c4
-    uint32_t unk1C8;
-    float maximumRange;   // 0x1cc
+    uint32_t fActorCollisionExtents;
+    float fEffectiveDistanceMin;   // 0x1c4
+    uint32_t fEffectiveDistanceMax;
+    float fMaximumOffensiveRange;   // 0x1cc
 };
 
 class CombatController
@@ -25,13 +25,13 @@ class CombatController
 public:
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
     uint64_t unk40, unk48;
-    CombatRanges* ranges;   // 0x50
+    CombatInventory* ranges;   // 0x50
 };
 
 bool IsActorAdvancing(Actor* attacker)
 {
-    const CombatRanges* const ranges = attacker->pCombatController->ranges;
+    const CombatInventory* const ranges = attacker->pCombatController->ranges;
     const float minimumRange = fCombatRangedGrenadeThrowMinimumRange.Float();
-    const float range = ranges->maximumRange > minimumRange ? ranges->maximumRange : minimumRange;
-    return !(range >= ranges->targetDistance);
+    const float range = ranges->fMaximumOffensiveRange > minimumRange ? ranges->fMaximumOffensiveRange : minimumRange;
+    return !(range >= ranges->fEffectiveDistanceMin);
 }

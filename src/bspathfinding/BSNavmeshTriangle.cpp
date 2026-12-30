@@ -47,7 +47,7 @@ void Data::BSNavmeshTriangle_Write(Stream* stream)
 
 // @f4 0x14250fcd0
 // Input stream with typed reads and the data version.
-struct LoadStream {
+struct BSPathingStreamRead {
     virtual void v00();
     virtual void ReadFloat(float* value);
     virtual void v10();
@@ -81,7 +81,7 @@ struct LoadedEntry {
 
 // Reads the entry; data older than version 0x3a has no value or options, so the value gets the default and the
 // options are derived from the flags.
-void BSNavmeshTriangle_Read(LoadedEntry* entry, LoadStream* stream)
+void BSNavmeshTriangle_Read(LoadedEntry* entry, BSPathingStreamRead* stream)
 {
     for (int i = 0; i < 3; ++i)
         stream->ReadUInt16(&entry->first[i]);

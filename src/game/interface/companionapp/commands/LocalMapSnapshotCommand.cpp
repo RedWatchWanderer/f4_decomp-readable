@@ -59,32 +59,32 @@ bool LocalMapSnapshotCommand_lambda_4b841932_operator_call(void* context, Entry*
 
 // @f4 0x1409f90b0
 namespace ns_LocalMapSnapshotCommand_ctor {
-struct Object
+struct LocalMapSnapshotCommand
 {
 	void** pVtable;
 	char pad08[0x18];
-	unsigned char uiValue;
+	unsigned char IsReadOnly;
 };
 extern void* LocalMapSnapshotCommand_vftable[];
-void PipboyCommand_ctor(Object* apThis);
+void PipboyCommand_ctor(LocalMapSnapshotCommand* apThis);
 
-Object* LocalMapSnapshotCommand_ctor(Object* apThis)
+LocalMapSnapshotCommand* LocalMapSnapshotCommand_ctor(LocalMapSnapshotCommand* apThis)
 {
 	PipboyCommand_ctor(apThis);
 	apThis->pVtable = LocalMapSnapshotCommand_vftable;
-	apThis->uiValue = 1;
+	apThis->IsReadOnly = 1;
 	return apThis;
 }
 }   // namespace ns_LocalMapSnapshotCommand_ctor
 
 // @f4 0x1409f90e0
 namespace ns_LocalMapSnapshotCommand_DoExecute {
-struct Object;
+struct LocalMapSnapshotCommand;
 
-struct Object
+struct LocalMapSnapshotCommand
 {
 	char pad00[0x8];
-	unsigned int u8;
+	unsigned int uiId;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -93,7 +93,7 @@ void nsPipboy_LocalMap_CreateCompanionMapRenderer();
 void MemoryManager_UpdateInitState(void*, void*);
 void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, unsigned int);
 
-void LocalMapSnapshotCommand_DoExecute(Object* apThis)
+void LocalMapSnapshotCommand_DoExecute(LocalMapSnapshotCommand* apThis)
 {
 	nsPipboy_LocalMap_CreateCompanionMapRenderer();
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -103,7 +103,7 @@ void LocalMapSnapshotCommand_DoExecute(Object* apThis)
 	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
 	if (r2)
 	{
-	PipboyCommandResult_ctor(r2, apThis->u8, 1, 0);
+	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
 	return;
 	}
 }

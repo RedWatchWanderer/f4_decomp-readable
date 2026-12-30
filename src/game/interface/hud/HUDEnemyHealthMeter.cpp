@@ -641,27 +641,27 @@ template BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent>::EventSource(BS
 // @f4 0x140a2c7e0
 namespace ns_HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter {
 // src: reasoned name. A string followed by plain fields.
-struct NamedRecord44_3B {
-    void* name;      // 00  string
-    uint32_t first;  // 08
-    uint32_t second; // 0C
-    uint8_t flag0;   // 10
-    uint8_t flag1;   // 11
-    uint8_t flag2;   // 12
+struct HUDEnemyHealthDisplayData {
+    void* TargetName;      // 00  string
+    uint32_t EnemyHealth;  // 08
+    uint32_t BackgroundHealth; // 0C
+    uint8_t UseHUDWarningColor;   // 10
+    uint8_t ShowLegendaryIcon;   // 11
+    uint8_t ShowSkullIcon;   // 12
 };
 
 void BSFixedString_ctor_2(void* string, const void* other);  // copies the string
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies the string with
 // 0x141b41d70 and the plain fields one by one; returns the copy.
-NamedRecord44_3B* HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter(NamedRecord44_3B* record, const NamedRecord44_3B* other)
+HUDEnemyHealthDisplayData* HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter(HUDEnemyHealthDisplayData* record, const HUDEnemyHealthDisplayData* other)
 {
-    BSFixedString_ctor_2(&record->name, &other->name);
-    record->first = other->first;
-    record->second = other->second;
-    record->flag0 = other->flag0;
-    record->flag1 = other->flag1;
-    record->flag2 = other->flag2;
+    BSFixedString_ctor_2(&record->TargetName, &other->TargetName);
+    record->EnemyHealth = other->EnemyHealth;
+    record->BackgroundHealth = other->BackgroundHealth;
+    record->UseHUDWarningColor = other->UseHUDWarningColor;
+    record->ShowLegendaryIcon = other->ShowLegendaryIcon;
+    record->ShowSkullIcon = other->ShowSkullIcon;
     return record;
 }
 }   // namespace ns_HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter
@@ -2007,52 +2007,52 @@ void BSTArray_RemoveFast_BSTEventSink_HUDEnemyHealthDisplayEvent(void* storage, 
 // @f4 0x140a2dc30
 namespace ns_BSTOptional_HUDEnemyHealthDisplayData_SetValue {
 // src: modding community (BSFixedString: one pooled string handle).
-struct PooledFixedString {
-    void* handle;  // 00
+struct BSFixedString {
+    void* pData;  // 00
 };
 
-void BSFixedString_ctor_2(PooledFixedString* string, const PooledFixedString* other);  // BSFixedString's copy constructor
-void BSFixedString_operator_assign(PooledFixedString* string, const PooledFixedString* other);  // BSFixedString's assignment
+void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
+void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* other);  // BSFixedString's assignment
 
 // src: reasoned name. The value kept by the optional, as its members are copied.
-struct SetValue_s0_48_4c_110_111_112 {
-    PooledFixedString field00;  // 00
-    uint32_t field08;  // 08
-    uint32_t field0C;  // 0C
-    uint8_t field10;  // 10
-    uint8_t field11;  // 11
-    uint8_t field12;  // 12
+struct HUDEnemyHealthDisplayData {
+    BSFixedString TargetName;  // 00
+    uint32_t EnemyHealth;  // 08
+    uint32_t BackgroundHealth;  // 0C
+    uint8_t UseHUDWarningColor;  // 10
+    uint8_t ShowLegendaryIcon;  // 11
+    uint8_t ShowSkullIcon;  // 12
     char unk13[0x5];
 };
 
 // Constructs the value in place from the other one, member by member.
-inline void ConstructCopy(SetValue_s0_48_4c_110_111_112* self, const SetValue_s0_48_4c_110_111_112* other)
+inline void ConstructCopy(HUDEnemyHealthDisplayData* self, const HUDEnemyHealthDisplayData* other)
 {
-    BSFixedString_ctor_2(&self->field00, &other->field00);
-    self->field08 = other->field08;
-    self->field0C = other->field0C;
-    self->field10 = other->field10;
-    self->field11 = other->field11;
-    self->field12 = other->field12;
+    BSFixedString_ctor_2(&self->TargetName, &other->TargetName);
+    self->EnemyHealth = other->EnemyHealth;
+    self->BackgroundHealth = other->BackgroundHealth;
+    self->UseHUDWarningColor = other->UseHUDWarningColor;
+    self->ShowLegendaryIcon = other->ShowLegendaryIcon;
+    self->ShowSkullIcon = other->ShowSkullIcon;
 }
 
 // src: reasoned name. An optional value with its flag at +0x18.
 struct Optional_SetValue_s0_48_4c_110_111_112 {
-    SetValue_s0_48_4c_110_111_112 value;  // 00
+    HUDEnemyHealthDisplayData value;  // 00
     bool present;  // 18
 };
 
 // src: reasoned name (one instance of an optional template, written out). Assigns the value member by member when
 // one is held; otherwise constructs it member by member and marks it held.
-void BSTOptional_HUDEnemyHealthDisplayData_SetValue(Optional_SetValue_s0_48_4c_110_111_112* optional, const SetValue_s0_48_4c_110_111_112* value)
+void BSTOptional_HUDEnemyHealthDisplayData_SetValue(Optional_SetValue_s0_48_4c_110_111_112* optional, const HUDEnemyHealthDisplayData* value)
 {
     if (optional->present) {
-        BSFixedString_operator_assign(&optional->value.field00, &value->field00);
-        optional->value.field08 = value->field08;
-        optional->value.field0C = value->field0C;
-        optional->value.field10 = value->field10;
-        optional->value.field11 = value->field11;
-        optional->value.field12 = value->field12;
+        BSFixedString_operator_assign(&optional->value.TargetName, &value->TargetName);
+        optional->value.EnemyHealth = value->EnemyHealth;
+        optional->value.BackgroundHealth = value->BackgroundHealth;
+        optional->value.UseHUDWarningColor = value->UseHUDWarningColor;
+        optional->value.ShowLegendaryIcon = value->ShowLegendaryIcon;
+        optional->value.ShowSkullIcon = value->ShowSkullIcon;
     } else {
         ConstructCopy(&optional->value, value);
         optional->present = true;

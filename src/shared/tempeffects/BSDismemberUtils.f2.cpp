@@ -7,54 +7,54 @@
 // @f4 0x14029b800
 typedef unsigned short VertexIndex;
 typedef unsigned __int64 FaceKey;
-struct Point3 {
+struct NiPoint3 {
     float x, y, z;
-    void operator=(const Point3 &rhs) {
+    void operator=(const NiPoint3 &rhs) {
         x = rhs.x;
         y = rhs.y;
         z = rhs.z;
     }
 };
-struct Point4 {
+struct NiColorA {
     float x, y, z, w;
 };
-struct TexCoord {
+struct NiPoint2 {
     float u, v;
 };
 struct BoneIndices {
     unsigned char components[4];
 };
-extern const Point4 NiColorA_WHITE;
-extern const Point3 NiPoint3_ZERO;
-extern const TexCoord NiPoint2_ZERO;
-struct __declspec(align(16)) VertexDirection {
-    Point3 direction;
+extern const NiColorA NiColorA_WHITE;
+extern const NiPoint3 NiPoint3_ZERO;
+extern const NiPoint2 NiPoint2_ZERO;
+struct __declspec(align(16)) NiPoint3A {
+    NiPoint3 direction;
     float w;
-    VertexDirection &operator=(const VertexDirection &rhs) {
+    NiPoint3A &operator=(const NiPoint3A &rhs) {
         _mm_store_ps(&direction.x, _mm_load_ps(&rhs.direction.x));
         return *this;
     }
-    VertexDirection() {}
-    explicit VertexDirection(const Point3 &p) { direction = p; }
-    bool near(const Point3 &p, float epsilon) const {
-        VertexDirection other(p);
+    NiPoint3A() {}
+    explicit NiPoint3A(const NiPoint3 &p) { direction = p; }
+    bool near(const NiPoint3 &p, float epsilon) const {
+        NiPoint3A other(p);
         __m128 delta = _mm_sub_ps(_mm_load_ps(&direction.x), _mm_load_ps(&other.direction.x));
         __m128 magnitude = _mm_max_ps(_mm_sub_ps(_mm_setzero_ps(), delta), delta);
         return (_mm_movemask_ps(_mm_cmple_ps(magnitude, _mm_set1_ps(epsilon))) & 7) == 7;
     }
 };
-struct TriangleVertex {
-    Point4 color, boneWeights;
-    VertexDirection position, normal, tangent, bitangent;
-    __declspec(align(16)) TexCoord uv, uv2;
+struct VertexData {
+    NiColorA color, boneWeights;
+    NiPoint3A position, normal, tangent, bitangent;
+    __declspec(align(16)) NiPoint2 uv, uv2;
     __declspec(align(16)) BoneIndices bones;
     __declspec(align(16)) VertexIndex sourceIndex, meshIndex;
     __declspec(align(16)) float attribute;
 
-    TriangleVertex() {
+    VertexData() {
         color = NiColorA_WHITE;
         {
-            Point4 zero = {0.0f, 0.0f, 0.0f, 0.0f};
+            NiColorA zero = {0.0f, 0.0f, 0.0f, 0.0f};
             boneWeights = zero;
         }
         bitangent.direction = NiPoint3_ZERO;
@@ -67,39 +67,39 @@ struct TriangleVertex {
         memset(&attribute, 0, sizeof(attribute));
     }
 };
-struct EdgeTriangles {
+struct EdgeIntersect {
     FaceKey faces[64];
     VertexIndex low, high, vertex, count;
 };
-struct TriangleMeshBuffer {
-    Point3 positions[2048], normals[2048], tangents[2048], bitangents[2048];
-    TexCoord uv[2048], uv2[2048];
-    Point4 colors[2048], boneWeights[2048];
+struct MeatCapData {
+    NiPoint3 positions[2048], normals[2048], tangents[2048], bitangents[2048];
+    NiPoint2 uv[2048], uv2[2048];
+    NiColorA colors[2048], boneWeights[2048];
     BoneIndices bones[2048];
     float attributes[2048];
     VertexIndex indices[6144], sourceIndices[2048];
     unsigned char vertexWorkspace[0x3a000 - 0x38000];
-    EdgeTriangles edges[6144];
+    EdgeIntersect edges[6144];
     VertexIndex triangleGroups[2048], indexCount, vertexCount;
     unsigned meshState, edgeCount;
 };
 struct SplittingPlane {
-    Point3 normal;
+    NiPoint3 normal;
     float distance;
 };
-extern SplittingPlane *NiPlane_ctor_NiPoint3(SplittingPlane *, const Point3 &, const Point3 &);
-extern float BSDismember_EdgePlaneIntersect(const SplittingPlane &, const TriangleVertex &, const TriangleVertex &,
-                           TriangleVertex &);
-extern void BSDismember_StoreTriData(TriangleVertex &, TriangleVertex &, TriangleVertex &, TriangleMeshBuffer &,
+extern SplittingPlane *NiPlane_ctor_NiPoint3(SplittingPlane *, const NiPoint3 &, const NiPoint3 &);
+extern float BSDismember_EdgePlaneIntersect(const SplittingPlane &, const VertexData &, const VertexData &,
+                           VertexData &);
+extern void BSDismember_StoreTriData(VertexData &, VertexData &, VertexData &, MeatCapData &,
                           unsigned char);
-extern void BSDismember_VertexData_dtor(TriangleVertex *);
-static inline FaceKey faceOf(const TriangleVertex &a, const TriangleVertex &b, const TriangleVertex &c) {
+extern void BSDismember_VertexData_dtor(VertexData *);
+static inline FaceKey faceOf(const VertexData &a, const VertexData &b, const VertexData &c) {
     return (((FaceKey(c.sourceIndex) << 16) | b.sourceIndex) << 16) | a.sourceIndex;
 }
 static inline VertexIndex lower(VertexIndex a, VertexIndex b) { return a < b ? a : b; }
 static inline VertexIndex higher(VertexIndex a, VertexIndex b) { return a > b ? a : b; }
-static inline void reuseEdge(TriangleMeshBuffer &mesh, unsigned i, const TriangleVertex &a,
-                             const TriangleVertex &b, TriangleVertex &result, FaceKey face) {
+static inline void reuseEdge(MeatCapData &mesh, unsigned i, const VertexData &a,
+                             const VertexData &b, VertexData &result, FaceKey face) {
     if (mesh.edges[i].low == lower(a.sourceIndex, b.sourceIndex) &&
         mesh.edges[i].high == higher(a.sourceIndex, b.sourceIndex)) {
         result.meshIndex = mesh.edges[i].vertex;
@@ -109,9 +109,9 @@ static inline void reuseEdge(TriangleMeshBuffer &mesh, unsigned i, const Triangl
         }
     }
 }
-static inline void reusePosition(TriangleMeshBuffer &mesh, VertexIndex i, TriangleVertex &result,
-                                 float &fraction, float epsilon, const TriangleVertex &a,
-                                 const TriangleVertex &b, const TriangleVertex &c) {
+static inline void reusePosition(MeatCapData &mesh, VertexIndex i, VertexData &result,
+                                 float &fraction, float epsilon, const VertexData &a,
+                                 const VertexData &b, const VertexData &c) {
     if (result.position.near(mesh.positions[mesh.edges[i].vertex], epsilon)) {
         result.meshIndex = mesh.edges[i].vertex;
         if (mesh.edges[i].count) {
@@ -122,13 +122,13 @@ static inline void reusePosition(TriangleMeshBuffer &mesh, VertexIndex i, Triang
     }
 }
 
-void BSDismember_DoFacePlaneCut(const __m128 &origin, const __m128 &normal, TriangleVertex &a, TriangleVertex &b,
-                   TriangleVertex &c, TriangleMeshBuffer &mesh) {
+void BSDismember_DoFacePlaneCut(const __m128 &origin, const __m128 &normal, VertexData &a, VertexData &b,
+                   VertexData &c, MeatCapData &mesh) {
     __m128 point = origin, direction = normal;
     SplittingPlane plane;
-    NiPlane_ctor_NiPoint3(&plane, *reinterpret_cast<const Point3 *>(&direction),
-                  *reinterpret_cast<const Point3 *>(&point));
-    TriangleVertex ab, bc, ca;
+    NiPlane_ctor_NiPoint3(&plane, *reinterpret_cast<const NiPoint3 *>(&direction),
+                  *reinterpret_cast<const NiPoint3 *>(&point));
+    VertexData ab, bc, ca;
     ab.sourceIndex = bc.sourceIndex = ca.sourceIndex = 0xffff;
     ab.meshIndex = bc.meshIndex = ca.meshIndex = 0xffff;
     const FaceKey face = faceOf(a, b, c);

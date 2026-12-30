@@ -299,7 +299,7 @@ struct RefObject
     uint32_t unk0c;
 };
 
-struct Entity
+struct Actor
 {
     uint8_t unk00[0x20];
     RefObject refBase;
@@ -312,14 +312,14 @@ struct Key;
 
 extern Key* TESObjectREFR_pPlayerRefr;
 
-bool Actor_GetMount(Key* key, Entity** entity);
-bool Actor_IsDismountable(Entity* entity);
+bool Actor_GetMount(Key* key, Actor** entity);
+bool Actor_IsDismountable(Actor* entity);
 void Actor_Dismount(Key* key, int32_t flag);
 void AIProcess_AddToProcedureIndexRunning(Manager* manager, Key* key, int32_t flag);
 
 struct EntityRef
 {
-    Entity* entity;
+    Actor* entity;
 
     void Release()
     {
@@ -809,16 +809,16 @@ struct Interface {
     virtual bool unk250(void* arg, int zero, float value, bool flag);
 };
 
-struct Context {
+struct Actor {
     uint8_t unk000[0x128];
     Interface target;
 };
 
-Interface* AIProcess_GetPackageThatIsRunning_2(void* owner, Context* context);
+Interface* AIProcess_GetPackageThatIsRunning_2(void* owner, Actor* context);
 void AIProcess_SetProcedureIndexRunning(void* owner, int zero);
 void AIProcess_SetCurrentActionComplete(void* owner, bool flag);
 
-bool AIProcess_ProcessSleepOneHour_High(void* owner, Context* context)
+bool AIProcess_ProcessSleepOneHour_High(void* owner, Actor* context)
 {
     Interface* obj = AIProcess_GetPackageThatIsRunning_2(owner, context);
     if (obj == 0)
@@ -836,15 +836,15 @@ bool AIProcess_ProcessSleepOneHour_High(void* owner, Context* context)
 // @f4 0x140e60240
 namespace ns_AIProcess_ProcessPickPocket_High {
 // src: reasoned layout from this function: the second argument (flags at +0x130)
-struct GuardedFlagsSubject {
+struct Actor {
     uint8_t unk000[0x130];
     uint32_t flags;   // 130
 };
 
-bool AIProcess_ProcessActivate_High(void* owner, GuardedFlagsSubject* subject, void* extra);   // the guarded work
+bool AIProcess_ProcessActivate_High(void* owner, Actor* subject, void* extra);   // the guarded work
 
 // src: the function's name is not known. Sets flag 0x40000000 around AIProcess_ProcessActivate_High and clears it again when that succeeds.
-void AIProcess_ProcessPickPocket_High(void* owner, GuardedFlagsSubject* subject)
+void AIProcess_ProcessPickPocket_High(void* owner, Actor* subject)
 {
     subject->flags |= 0x40000000;
     if (AIProcess_ProcessActivate_High(owner, subject, 0)) {
@@ -924,15 +924,15 @@ void AIProcess_ProcessKill_High(AIProcess* this_, Actor* apActor)
 // @f4 0x140e60330
 namespace ns_AIProcess_ProcessSteal_High {
 // src: reasoned layout from this function: the second argument (flags at +0x130)
-struct GuardedFlagsSubject {
+struct Actor {
     uint8_t unk000[0x130];
     uint32_t flags;   // 130
 };
 
-bool AIProcess_ProcessActivate_High(void* owner, GuardedFlagsSubject* subject, void* extra);   // the guarded work
+bool AIProcess_ProcessActivate_High(void* owner, Actor* subject, void* extra);   // the guarded work
 
 // src: the function's name is not known. Sets flag 0x40000000 around AIProcess_ProcessActivate_High and clears it again when that succeeds.
-void AIProcess_ProcessSteal_High(void* owner, GuardedFlagsSubject* subject)
+void AIProcess_ProcessSteal_High(void* owner, Actor* subject)
 {
     subject->flags |= 0x40000000;
     if (AIProcess_ProcessActivate_High(owner, subject, 0)) {
@@ -969,36 +969,36 @@ int AIProcess_High_lambda_a0e9cc4b_operator_call(Target** slot)
 
 // @f4 0x140e61140
 namespace ns_AIProcessPriv_FindDoorsToSendYellAlarm {
-struct Object;
-struct Type1_e0;
+struct TESObjectREFR;
+struct TESBoundObject;
 
-struct Object
+struct TESObjectREFR
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int iFormFlags;
 	char pad14[0xcc];
-	Type1_e0* pe0;
+	TESBoundObject* data_pObjectReference;
 };
 
-struct Type1_e0
+struct TESBoundObject
 {
 	char pad00[0x1a];
-	unsigned char u1a;
+	unsigned char cFormType;
 };
 
-unsigned __int64 TESObjectREFR_GetTeleport(Object*, unsigned __int64, unsigned int);
+unsigned __int64 TESObjectREFR_GetTeleport(TESObjectREFR*, unsigned __int64, unsigned int);
 void BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add(unsigned __int64, void*);
 
-unsigned char AIProcessPriv_FindDoorsToSendYellAlarm(Object* apThis, unsigned __int64 auiArg1)
+unsigned char AIProcessPriv_FindDoorsToSendYellAlarm(TESObjectREFR* apThis, unsigned __int64 auiArg1)
 {
 	if (apThis)
 	{
-	unsigned int u102 = apThis->u10;
+	unsigned int u102 = apThis->iFormFlags;
 	if (!((unsigned char)(u102 >> 5) & 1))
 	{
 	if (!((unsigned char)(u102 >> 0xe) & 1))
 	{
-	if (apThis->pe0->u1a == 0x20)
+	if (apThis->data_pObjectReference->cFormType == 0x20)
 	{
 	unsigned __int64 teleport = TESObjectREFR_GetTeleport(apThis, auiArg1, u102 >> 0xe);
 	if (teleport)
@@ -3640,33 +3640,33 @@ bool CheckShouldAggro(Actor* apOwner, Actor* apTarget)  // src: PDB 1.10.155 ('a
 
 // @f4 0x140e64600
 namespace ns_CheckShouldSpectate {
-struct Entity
+struct Actor
 {
     void** vtable;
     uint8_t unk08[0x2c8];
-    uint32_t flags2d0;
+    uint32_t m_uFlags;
     uint8_t unk2d4[0x168];
-    uint32_t flags43c;
+    uint32_t uiFlags;
 };
 
 extern void* pPlayer_2;
 
-bool Actor_IsInActiveCombat(Entity* entity);
-bool Actor_IsInCombatWithActor(Entity* entity, Entity* other);
-bool Actor_IsAlarmed(Entity* other);
+bool Actor_IsInActiveCombat(Actor* entity);
+bool Actor_IsInCombatWithActor(Actor* entity, Actor* other);
+bool Actor_IsAlarmed(Actor* other);
 
-bool CheckShouldSpectate(Entity* other, Entity* entity)
+bool CheckShouldSpectate(Actor* other, Actor* entity)
 {
     bool result = false;
 
     if (entity != pPlayer_2) {
-        if (!((bool (__fastcall *)(Entity*))other->vtable[0x7f0 / 8])(other)) {
+        if (!((bool (__fastcall *)(Actor*))other->vtable[0x7f0 / 8])(other)) {
             if (Actor_IsInActiveCombat(entity)) {
-                if (!((uint8_t)(entity->flags2d0 >> 14) & 1)) {
-                    if (!((bool (__fastcall *)(Entity*, uint32_t))entity->vtable[0x600 / 8])(entity, 0)) {
+                if (!((uint8_t)(entity->m_uFlags >> 14) & 1)) {
+                    if (!((bool (__fastcall *)(Actor*, uint32_t))entity->vtable[0x600 / 8])(entity, 0)) {
                         if (!Actor_IsInCombatWithActor(entity, other)) {
                             if (!Actor_IsAlarmed(other)) {
-                                if (!((uint8_t)(other->flags43c >> 3) & 1))
+                                if (!((uint8_t)(other->uiFlags >> 3) & 1))
                                     result = true;
                             }
                         }
@@ -4902,7 +4902,7 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 extern float AITimer_fTimer;
 extern float fDetectionStateExpireTime_uValue_str;
 
-struct DetectionTarget
+struct DetectionState
 {
     virtual void DeleteThis0();
     virtual void DeleteThis();
@@ -4918,7 +4918,7 @@ struct DetectionTarget
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint32_t uiLastSeenTime;
+    uint32_t fDetectionRunTimeStamp;
 };
 
 struct ActorHandle
@@ -4937,7 +4937,7 @@ struct ActorKnowledge
     ActorHandle hTarget;
     uint64_t unk18;
     uint64_t unk20;
-    DetectionTarget* pDetection;
+    DetectionState* pDetection;
 };
 
 struct KnowledgePair
@@ -4978,11 +4978,11 @@ ForEachResult KnowledgeUpdater::AIProcess_High_lambda_359b4acd_operator_call(Kno
     ActorKnowledge* knowledge = arPair.pKnowledge;
     if (IsHandleValid(knowledge->hTarget))
     {
-        DetectionTarget* detection = knowledge->pDetection;
+        DetectionState* detection = knowledge->pDetection;
         if (detection)
         {
             detection->IncRefCount();
-            if (AITimer_fTimer - AsFloat(detection->uiLastSeenTime) > fDetectionStateExpireTime_uValue_str)
+            if (AITimer_fTimer - AsFloat(detection->fDetectionRunTimeStamp) > fDetectionStateExpireTime_uValue_str)
                 knowledge->ClearDetectionState();
             detection->DecRefCount();
         }
@@ -6300,7 +6300,7 @@ uint32_t BlockArray::BSTArray_ForEach_QueuedDialogueType()
 
 // @f4 0x140e67010
 namespace ns_BSTArray_ForEach_RandomDialogueFunctor {
-class Visitor
+class RandomDialogueFunctor
 {
 public:
     uint32_t RandomDialogueFunctor_operator_call(uint32_t* value);
@@ -6309,14 +6309,14 @@ public:
 class ValueArray
 {
 public:
-    uint32_t BSTArray_ForEach_RandomDialogueFunctor(Visitor* visitor);
+    uint32_t BSTArray_ForEach_RandomDialogueFunctor(RandomDialogueFunctor* visitor);
 
     uint32_t* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_RandomDialogueFunctor(Visitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_RandomDialogueFunctor(RandomDialogueFunctor* visitor)
 {
     uint32_t result = 1;
     uint32_t* begin = count == 0 ? 0 : data;
@@ -6425,16 +6425,16 @@ namespace BSContainer
 }
 
 // The base object of an equipped item; only the form type byte is read here.
-struct EquippedObject
+struct TESForm
 {
     uint8_t pad00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 // One entry of the equipped item list (40 bytes).
 struct EquippedItem
 {
-    EquippedObject* pObject;
+    TESForm* pObject;
     uint8_t pad08[0x20];
 };
 
@@ -6451,7 +6451,7 @@ struct EquippedItemLambda7b855bfb
 
     BSContainer::ForEachResult operator()(const EquippedItem& item) const
     {
-        if (item.pObject->formType == *pFormType)
+        if (item.pObject->cFormType == *pFormType)
             return AIProcess_High_lambda_c5a9f73b_operator_call(pContext, &item);
         return BSContainer::kContinue;
     }
@@ -6709,7 +6709,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_acacc005(Context* context)
 
 // @f4 0x140e67490
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f5ba1f7d_lambda_f9b33f71 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -6717,27 +6717,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f5ba1f7d_lambda_f9b33f71(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f5ba1f7d_lambda_f9b33f71(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_f5ba1f7d_lambda_f9b33f71(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -6746,7 +6746,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f5ba1f7d_lambda_f9b33f71(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f5ba1f7d_lambda_f9b33f71
 
@@ -6852,13 +6852,13 @@ namespace ns_AIProcess_ForEachEquippedItem_lambda_c5a9f73b {
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
-struct EquippedItemInfo {
+struct TESForm {
     uint8_t unknown00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 struct EquippedItem {
-    EquippedItemInfo* pInfo;
+    TESForm* pInfo;
     uint8_t unknown08[0x20];
 };
 
@@ -6892,7 +6892,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_c5a9f73b(const LocalAIProcess* apP
             pIter = pArray->pData;
         EquippedItem* pEnd = !pArray->uiSize ? 0 : pArray->pData + pArray->uiSize;
         for (; pIter != pEnd; ++pIter) {
-            if (pIter->pInfo->formType == aeFormType) {
+            if (pIter->pInfo->cFormType == aeFormType) {
                 eResult = AIProcess_High_lambda_c5a9f73b_operator_call(arFunctor, pIter);
                 if (eResult != 1)
                     break;
@@ -6910,7 +6910,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_c5a9f73b(const LocalAIProcess* apP
 // @f4 0x140e677e0
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_6073d2ea {
 // Stand-in (Q5 flagged until include/ has the class).
-class Rel {
+class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
@@ -6921,11 +6921,11 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_898fbaca(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_6073d2ea(Rel* self, void* arFunctor)
+int AIProcess_ForEachEquippedWeapon_lambda_6073d2ea(AIProcess* self, void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }
@@ -6972,7 +6972,7 @@ struct Resolver {
     virtual bool Resolve(SharedObject** result);
 };
 
-struct Context {
+struct TESObjectREFR {
     char pad[0x48];
     Resolver resolver;
 };
@@ -6989,9 +6989,9 @@ extern NameString FixedStrings_strAnimObjDraw;
 
 const char* BSFixedString_QString(const void* str);
 uint32_t BSFixedString_QLength(const void* str);
-void BGSAnimationSystemUtils_NotifySinksAnimEvent(SharedObject** target, const char* key, const char* value, Context* context);
+void BGSAnimationSystemUtils_NotifySinksAnimEvent(SharedObject** target, const char* key, const char* value, TESObjectREFR* context);
 
-void BoundAnimationData_ForEachEvent_lambda_2b9d4475(NameList* list, Context** pContext)
+void BoundAnimationData_ForEachEvent_lambda_2b9d4475(NameList* list, TESObjectREFR** pContext)
 {
     for (uint32_t i = 0; i < list->count; ++i) {
         const char* dot = strchr(BSFixedString_QString(&list->names[i]), '.');
@@ -7019,16 +7019,16 @@ namespace ns_AnimationSystemUtils_UtilsClipData_ForEachEvent_lambda_2b9d4475 {
 void ClipGeneratorData_ForEachEvent_lambda_2b9d4475(void* a);
 void BoundAnimationData_ForEachEvent_lambda_2b9d4475(void* a, void* b);
 
-struct CallbackHolder {
-    void* first;   // offset 0
-    void* second;  // offset 8
+struct UtilsClipData {
+    void* pClipData;   // offset 0
+    void* pAnimData;  // offset 8
 };
 
-void AnimationSystemUtils_UtilsClipData_ForEachEvent_lambda_2b9d4475(CallbackHolder* self, void* arg) {
-    if (self->first)
-        ClipGeneratorData_ForEachEvent_lambda_2b9d4475(self->first);
-    if (self->second)
-        BoundAnimationData_ForEachEvent_lambda_2b9d4475(self->second, arg);
+void AnimationSystemUtils_UtilsClipData_ForEachEvent_lambda_2b9d4475(UtilsClipData* self, void* arg) {
+    if (self->pClipData)
+        ClipGeneratorData_ForEachEvent_lambda_2b9d4475(self->pClipData);
+    if (self->pAnimData)
+        BoundAnimationData_ForEachEvent_lambda_2b9d4475(self->pAnimData, arg);
 }
 }   // namespace ns_AnimationSystemUtils_UtilsClipData_ForEachEvent_lambda_2b9d4475
 
@@ -7998,23 +7998,23 @@ extern "C" BSFixedString* AnimationSpeedInformationTypes_AnimationStateAdjustmen
 namespace ns_FindActorsToRespondCrimeAlarmVisitor_ctor {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* a, void* b);
 
-struct Cls {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    uint8_t unk20;
+struct FindActorsToRespondCrimeAlarmVisitor {
+    void* rActor;
+    void* rCrime;
+    void* rDoorsA;
+    void* spCriminal;
+    uint8_t bReported;
 };
 
-extern "C" Cls* FindActorsToRespondCrimeAlarmVisitor_ctor(Cls* self, void* a, void* b, void* c)
+extern "C" FindActorsToRespondCrimeAlarmVisitor* FindActorsToRespondCrimeAlarmVisitor_ctor(FindActorsToRespondCrimeAlarmVisitor* self, void* a, void* b, void* c)
 {
-    self->unk00 = a;
-    self->unk08 = b;
-    self->unk10 = c;
+    self->rActor = a;
+    self->rCrime = b;
+    self->rDoorsA = c;
     uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(b) + 0xC);
-    self->unk18 = nullptr;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&v, &self->unk18);
-    self->unk20 = 0;
+    self->spCriminal = nullptr;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&v, &self->spCriminal);
+    self->bReported = 0;
     return self;
 }
 }   // namespace ns_FindActorsToRespondCrimeAlarmVisitor_ctor
@@ -8084,16 +8084,16 @@ Pointer* RandomDialogueFunctor_ctor(Pointer* ptr)
 
 // @f4 0x140e69ab0
 namespace ns_RandomDialogueStoryEventProcessor_ctor {
-struct Object
+struct RandomDialogueStoryEventProcessor
 {
 	void** pVtable;
-	unsigned char u8;
+	unsigned char bRegistered;
 };
 extern void* RandomDialogueStoryEventProcessor_vftable[];
 
-Object* RandomDialogueStoryEventProcessor_ctor(Object* apThis)
+RandomDialogueStoryEventProcessor* RandomDialogueStoryEventProcessor_ctor(RandomDialogueStoryEventProcessor* apThis)
 {
-	apThis->u8 = 0;
+	apThis->bRegistered = 0;
 	apThis->pVtable = RandomDialogueStoryEventProcessor_vftable;
 	return apThis;
 }
@@ -8115,9 +8115,9 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
 // The object, as far as this reaches: the two fields written here and nothing else. The four bytes
 // between them are left alone, and whatever precedes and follows this pair is not seen from here.
-struct Sampled
+struct ReanimateData
 {
-    unsigned int sample;             // +0x00 takes the reading of the global
+    unsigned int hCaster;             // +0x00 takes the reading of the global
     unsigned long long clearedField; // +0x08 is given the value zero
 };
 
@@ -8129,9 +8129,9 @@ struct Sampled
 // opposite of the order the two stores happen in here. Reaching either field through a bound name is
 // enough to keep the order as written, and the bytes do not say which of the two was bound, so only
 // one is bound rather than claiming both.
-Sampled* ReanimateData_ctor(Sampled* object)
+ReanimateData* ReanimateData_ctor(ReanimateData* object)
 {
-    unsigned int& sample = object->sample;
+    unsigned int& sample = object->hCaster;
     sample = BSUntypedPointerHandle_21_5_hNull;
     object->clearedField = 0;
     return object;
@@ -9271,14 +9271,14 @@ extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
 extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class DetectionListener {
 public:
     void* vtbl;         // +0x00
 
-    Cls* DetectionListener_scalar_deleting_dtor(int flags);
+    DetectionListener* DetectionListener_scalar_deleting_dtor(int flags);
 };
 
-Cls* Cls::DetectionListener_scalar_deleting_dtor(int flags)
+DetectionListener* DetectionListener::DetectionListener_scalar_deleting_dtor(int flags)
 {
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -9464,14 +9464,14 @@ extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
 extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class StandardDetectionListener {
 public:
     void* vtbl;         // +0x00
 
-    Cls* StandardDetectionListener_scalar_deleting_dtor(int flags);
+    StandardDetectionListener* StandardDetectionListener_scalar_deleting_dtor(int flags);
 };
 
-Cls* Cls::StandardDetectionListener_scalar_deleting_dtor(int flags)
+StandardDetectionListener* StandardDetectionListener::StandardDetectionListener_scalar_deleting_dtor(int flags)
 {
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -9621,12 +9621,12 @@ uint32_t SmallArray::BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_Add(co
 // @f4 0x140e6bb90
 namespace ns_BSTObjectArena_Add_AnimationSpeedInformationTypes {
 // src: reasoned (an entry: a name string, a value and two flags)
-struct Entry
+struct AnimationStateAdjustment
 {
     uint8_t  name[8]; // 0x00
-    uint32_t value;   // 0x08
-    bool     flag0C;  // 0x0C
-    bool     flag0D;  // 0x0D
+    uint32_t AdjustmentVariable;   // 0x08
+    bool     bUseFloat;  // 0x0C
+    bool     bIsVariable;  // 0x0D
 };
 
 void BSFixedString_ctor_2(void* dest, const void* source); // copies the name string
@@ -9634,23 +9634,23 @@ void BSFixedString_ctor_2(void* dest, const void* source); // copies the name st
 // src: reasoned
 struct List
 {
-    int32_t          BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_16(const Entry& entry);
-    Entry* BSTObjectArena_Reserve_AnimationSpeedInformationTypes(); // adds an uninitialised slot
+    int32_t          BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_16(const AnimationStateAdjustment& entry);
+    AnimationStateAdjustment* BSTObjectArena_Reserve_AnimationSpeedInformationTypes(); // adds an uninitialised slot
 
     uint8_t  unk00[0x38];
     int32_t  count; // 0x38
 };
 
 // Appends a copy of the entry; returns its index.
-int32_t List::BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_16(const Entry& entry)
+int32_t List::BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_16(const AnimationStateAdjustment& entry)
 {
-    Entry* slot = BSTObjectArena_Reserve_AnimationSpeedInformationTypes();
+    AnimationStateAdjustment* slot = BSTObjectArena_Reserve_AnimationSpeedInformationTypes();
     if (slot)
     {
         BSFixedString_ctor_2(slot->name, entry.name);
-        slot->value = entry.value;
-        slot->flag0C = entry.flag0C;
-        slot->flag0D = entry.flag0D;
+        slot->AdjustmentVariable = entry.AdjustmentVariable;
+        slot->bUseFloat = entry.bUseFloat;
+        slot->bIsVariable = entry.bIsVariable;
     }
     return count - 1;
 }
@@ -10399,42 +10399,42 @@ void StandardDetectionListener::ClearDetected(void* listener)
 
 // @f4 0x140e6c530
 namespace ns_StandardDetectionListener_DetectionUpdated {
-class RefCounted
+class DetectionState
 {
 public:
     virtual void unknown000();
     virtual void unknown008();
 
-    long refCount;
+    long m_uiRefCount;
     uint8_t unknown00C[0x40];
-    int16_t unknown04C;
-    int16_t unknown04E;
+    int16_t DetectionLevel_sVisualLevel;
+    int16_t DetectionLevel_sSoundLevel;
 };
 
-struct Holder
+struct ActorKnowledge
 {
     uint8_t unknown000[0x28];
-    RefCounted* object;
+    DetectionState* spDetectionState;
 };
 
-bool HandleDetection(Holder* holder);
+bool HandleDetection(ActorKnowledge* holder);
 
-int StandardDetectionListener_DetectionUpdated(void* context, Holder* holder)
+int StandardDetectionListener_DetectionUpdated(void* context, ActorKnowledge* holder)
 {
-    RefCounted* object = holder->object;
+    DetectionState* object = holder->spDetectionState;
     int result = 3;
     if (object != NULL)
     {
-        _InterlockedIncrement(&object->refCount);
-        int16_t value = object->unknown04E;
-        if (object->unknown04C > value)
-            value = object->unknown04C;
+        _InterlockedIncrement(&object->m_uiRefCount);
+        int16_t value = object->DetectionLevel_sSoundLevel;
+        if (object->DetectionLevel_sVisualLevel > value)
+            value = object->DetectionLevel_sVisualLevel;
         if (value >= 0)
         {
             if (!HandleDetection(holder))
                 result = 0;
         }
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
             object->unknown008();
     }
     return result;
@@ -10828,10 +10828,10 @@ namespace ns_BSTArray_Insert_ActorKnowledge {
 // BSTArrayBase::InsertUninitialized
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& allocator, void* items, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-struct ActorKnowledge_140e6cba0
+struct ActorKnowledge
 {
     void* vtable;
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct ActorKnowledgePtr_140e6cba0
@@ -10839,13 +10839,13 @@ struct ActorKnowledgePtr_140e6cba0
     ActorKnowledgePtr_140e6cba0(const ActorKnowledgePtr_140e6cba0& rhs)
     {
         ptr = rhs.ptr;
-        ActorKnowledge_140e6cba0* p = rhs.ptr;
+        ActorKnowledge* p = rhs.ptr;
         if (p)
-            _InterlockedIncrement(&p->refCount);
+            _InterlockedIncrement(&p->m_uiRefCount);
         ptr = p;
     }
 
-    ActorKnowledge_140e6cba0* ptr;
+    ActorKnowledge* ptr;
 };
 
 struct ActorKnowledgeTuple_140e6cba0
@@ -10900,7 +10900,7 @@ void Array::BSTArray_InsertUninitialized_ActorKnowledge(uint32_t count)
 // @f4 0x140e6ccb0
 namespace ns_BSPathingLocation_IsLoaded {
 // Answers a yes/no question.  src: reasoned name
-struct Part {
+struct BSPathingCell {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -10915,15 +10915,15 @@ struct Part {
 };
 
 // An object with an optional part at +0x20.  src: reasoned name
-struct Owner {
+struct BSPathingLocation {
     char unknown000[0x20];
-    Part* part;
+    BSPathingCell* part;
 
     bool BSPathingLocation_IsLoaded() const;
 };
 
 // True when there is a part and it says yes.
-bool Owner::BSPathingLocation_IsLoaded() const
+bool BSPathingLocation::BSPathingLocation_IsLoaded() const
 {
     return part && part->Check();
 }
@@ -11786,22 +11786,22 @@ bool BSTArrayHeapAllocator_Reallocate(void* self, uint32_t auiMinCount, uint32_t
                    uint32_t auiBackCount, uint32_t auiItemSize);         // BSTArrayHeapAllocator::Reallocate
 
 // The reference-counted form that is released by deleting it once its count reaches zero.
-class EquipCountedObject
+class TBO_InstanceData
 {
 public:
-    virtual ~EquipCountedObject();
+    virtual ~TBO_InstanceData();
 
-    long lRefCount;             // 0x08
+    long uiRefCount;             // 0x08
 };
 
 // The reference-counted form that releases itself through its own virtual call.
-class EquipInstanceObject
+class EquippedItemData
 {
 public:
     virtual void Unused00();
     virtual void DeleteThis();  // 0x08
 
-    long lRefCount;             // 0x08
+    long m_uiRefCount;             // 0x08
 };
 
 // A counted pointer to an owned object; the last reference deletes it.
@@ -11810,16 +11810,16 @@ class EquipOwningPointer
 public:
     void DecRefCount()
     {
-        EquipCountedObject* pObject = m_pObject;
+        TBO_InstanceData* pObject = m_pObject;
         if (pObject != NULL)
         {
-            long lNewCount = _InterlockedDecrement(&pObject->lRefCount);
+            long lNewCount = _InterlockedDecrement(&pObject->uiRefCount);
             if (lNewCount == 0)
                 delete pObject;
         }
     }
 
-    EquipCountedObject* m_pObject;
+    TBO_InstanceData* m_pObject;
 };
 
 // A counted pointer to a shared instance; the last reference lets the instance go.
@@ -11828,16 +11828,16 @@ class EquipInstancePointer
 public:
     void DecRefCount()
     {
-        EquipInstanceObject* pObject = m_pObject;
+        EquippedItemData* pObject = m_pObject;
         if (pObject != NULL)
         {
-            long lNewCount = _InterlockedDecrement(&pObject->lRefCount);
+            long lNewCount = _InterlockedDecrement(&pObject->m_uiRefCount);
             if (lNewCount == 0)
                 pObject->DeleteThis();
         }
     }
 
-    EquipInstanceObject* m_pObject;
+    EquippedItemData* m_pObject;
 };
 
 // One thing an actor can have equipped.  Only the two counted pointers own a reference.
@@ -11926,29 +11926,29 @@ bool EquippedArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_SetSize(uint32_t
 
 // @f4 0x140e6e3d0
 namespace ns_Actor_ShouldAIProcessActor {
-struct Object;
+struct Actor;
 
-struct Object
+struct Actor
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int iFormFlags;
 	char pad14[0x2bc];
-	unsigned int u2d0;
+	unsigned int m_uFlags;
 	char pad2d4[0x2c];
-	unsigned __int64 u300;
+	unsigned __int64 pCurrentProcess;
 };
 
-unsigned char Actor_ShouldAIProcessActor(Object* apThis)
+unsigned char Actor_ShouldAIProcessActor(Actor* apThis)
 {
-	unsigned int u2d02 = apThis->u2d0;
+	unsigned int u2d02 = apThis->m_uFlags;
 	if (!((unsigned char)(u2d02 >> 9) & 1))
 	{
-	unsigned int v1 = apThis->u10 >> 0x15;
+	unsigned int v1 = apThis->iFormFlags >> 0x15;
 	if (!((unsigned char)(v1) & 1))
 	{
 	if (((unsigned char)(u2d02 >> 1) & 1))
 	{
-	if (apThis->u300)
+	if (apThis->pCurrentProcess)
 	{
 	return 1;
 	}
@@ -12382,16 +12382,16 @@ void init_PendingLock()
 
 // @f4 0x142aa8210
 namespace ns_init_PendingTrackStaticDataA {
-struct Entry {
+struct PendingTrack {
     char data[0x20];
 };
-extern Entry PendingTrackStaticDataA[32];
-void PendingTrack_ctor(Entry* entry);
+extern PendingTrack PendingTrackStaticDataA[32];
+void PendingTrack_ctor(PendingTrack* entry);
 
 // Constructs each of the 32 entries of the table at 0x145ac7520.
 void init_PendingTrackStaticDataA()
 {
-    Entry* entry = PendingTrackStaticDataA;
+    PendingTrack* entry = PendingTrackStaticDataA;
     int count = 31;
     do {
         PendingTrack_ctor(entry);

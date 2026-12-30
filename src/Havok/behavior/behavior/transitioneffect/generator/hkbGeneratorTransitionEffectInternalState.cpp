@@ -82,19 +82,19 @@ void hkbGeneratorTransitionEffect_setInternalState(int64_t self,int64_t internal
 
 // @f4 0x1419be9f0
 namespace ns_hkbGeneratorTransitionEffectInternalState_ctor {
-struct Object;
+struct hkbGeneratorTransitionEffectInternalState;
 
-struct Object
+struct hkbGeneratorTransitionEffectInternalState
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbGeneratorTransitionEffectInternalState_vftable[];
 
-Object* hkbGeneratorTransitionEffectInternalState_ctor(Object* apArg1)
+hkbGeneratorTransitionEffectInternalState* hkbGeneratorTransitionEffectInternalState_ctor(hkbGeneratorTransitionEffectInternalState* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbGeneratorTransitionEffectInternalState_vftable;
     return apArg1;
 }
@@ -102,16 +102,16 @@ Object* hkbGeneratorTransitionEffectInternalState_ctor(Object* apArg1)
 
 // @f4 0x1419bea10
 namespace ns_hkbGeneratorTransitionEffectInternalState_dtor {
-struct Object;
+struct hkbGeneratorTransitionEffectInternalState;
 
-struct Object
+struct hkbGeneratorTransitionEffectInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbGeneratorTransitionEffectInternalState_dtor(Object* apArg1)
+void* hkbGeneratorTransitionEffectInternalState_dtor(hkbGeneratorTransitionEffectInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

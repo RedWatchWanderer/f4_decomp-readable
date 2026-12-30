@@ -6,25 +6,25 @@
 extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(void* a1, void* a2);
 
 // The compared object.  src: reasoned name
-struct CompareObject {
-    uint32_t m_uField0;        // +0x00
-    float m_fField4;           // +0x04
-    uint8_t m_ucField8;        // +0x08
+struct ScriptVariable {
+    uint32_t data_uiID;        // +0x00
+    float data_fValue;           // +0x04
+    uint8_t data_bIsInteger;        // +0x08
     uint8_t m_pad009[7];
     uint8_t m_subField10[0x10]; // +0x10
 };
 
 // Reports whether the objects differ.  src: reasoned name
-bool ScriptVariable_Compare(CompareObject* self, CompareObject* other)
+bool ScriptVariable_Compare(ScriptVariable* self, ScriptVariable* other)
 {
     if (!other)
         return true;
 
-    if (self->m_ucField8 != other->m_ucField8)
+    if (self->data_bIsInteger != other->data_bIsInteger)
         return true;
-    if (self->m_uField0 != other->m_uField0)
+    if (self->data_uiID != other->data_uiID)
         return true;
-    if (self->m_fField4 != other->m_fField4)
+    if (self->data_fValue != other->data_fValue)
         return true;
 
     return BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(self->m_subField10, other->m_subField10) != 0;

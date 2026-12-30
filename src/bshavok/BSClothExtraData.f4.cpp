@@ -630,9 +630,9 @@ extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(uns
 struct Array{BSTArrayHeapAllocator allocator;BSTArrayBase base;void BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(bool);void BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(bool);};void BSTArrayBase_dtor(BSTArrayBase*);void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 struct World:Ref{void hclBSWorld_RemoveClothInstances(Array*);};
 struct Table{void* unk00;unsigned long long kernel00,kernel08,kernel10,kernel18,kernel20;};void BSTScatterTableBase_KillTable_hkRefPtr(void*,void(*)(),bool);void BSTScatterTableKernel_NoOpFunctor_hkRefPtr();extern void* BSClothExtraData_vftable[];
-struct Object{void** vtable;unsigned long long unk08,unk10;Array clothData;Table skeletons;Array instances;World* world;void NiExtraData_dtor();void BSClothExtraData_dtor();};
+struct BSClothExtraData{void** vtable;unsigned long long unk08,unk10;Array clothData;Table skeletons;Array instances;World* world;void NiExtraData_dtor();void BSClothExtraData_dtor();};
 // src: PC_PDB_2019 0x141da6720
-void Object::BSClothExtraData_dtor(){vtable=BSClothExtraData_vftable;{Tag tag(0x32);if(world&&instances.base.size){world->hclBSWorld_RemoveClothInstances(&instances);if(world)world->Drop();world=0;}}if(world)world->Drop();world=0;instances.BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(true);BSTArrayBase_dtor(&instances.base);BSTArrayHeapAllocator_dtor(&instances.allocator);BSTScatterTableBase_KillTable_hkRefPtr(&skeletons.kernel00,BSTScatterTableKernel_NoOpFunctor_hkRefPtr,true);clothData.BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(true);BSTArrayBase_dtor(&clothData.base);BSTArrayHeapAllocator_dtor(&clothData.allocator);NiExtraData_dtor();}
+void BSClothExtraData::BSClothExtraData_dtor(){vtable=BSClothExtraData_vftable;{Tag tag(0x32);if(world&&instances.base.size){world->hclBSWorld_RemoveClothInstances(&instances);if(world)world->Drop();world=0;}}if(world)world->Drop();world=0;instances.BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_Clear(true);BSTArrayBase_dtor(&instances.base);BSTArrayHeapAllocator_dtor(&instances.allocator);BSTScatterTableBase_KillTable_hkRefPtr(&skeletons.kernel00,BSTScatterTableKernel_NoOpFunctor_hkRefPtr,true);clothData.BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(true);BSTArrayBase_dtor(&clothData.base);BSTArrayHeapAllocator_dtor(&clothData.allocator);NiExtraData_dtor();}
 }   // namespace ns_BSClothExtraData_dtor
 
 // @f4 0x141da6890
@@ -655,9 +655,9 @@ struct HeapScope {
   HeapScope() : previous(etMemContextS) { etMemContextS = 50; }
   ~HeapScope() { etMemContextS = previous; }
 };
-struct SimCloth {
+struct hclSimClothData {
   char simData[224];
-  int runtime;
+  int m_simClothPoses_m_size;
 };
 struct Options {
   unsigned m_initialState;
@@ -668,7 +668,7 @@ struct Options {
 class hclClothData {
 public:
   char objectData[24];
-  SimCloth **simCloths;
+  hclSimClothData **simCloths;
   int count;
 };
 struct InstantiationInput {
@@ -788,7 +788,7 @@ bool BSClothExtraData::CreateInstance(NiAVObject &arCloth3d,
       options.m_transform.setTranslation(clothTransf.m_translation);
       bool enabled = true;
       for (int i = 0; i < cloth->count && enabled; ++i)
-        enabled = cloth->simCloths[i] && cloth->simCloths[i]->runtime;
+        enabled = cloth->simCloths[i] && cloth->simCloths[i]->m_simClothPoses_m_size;
       options.m_setPose = enabled;
       options.m_poseIndex = 0;
       hclClothInstance *inst = hclClothData_createInstance(cloth, &options);

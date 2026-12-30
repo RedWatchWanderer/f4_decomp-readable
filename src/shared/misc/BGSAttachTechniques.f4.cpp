@@ -57,7 +57,7 @@ struct Item
     bool Has() const { return count > 0; }
 };
 
-struct Owner
+struct NiNode
 {
     virtual void Dummy0();
     virtual void Dummy1();
@@ -130,20 +130,20 @@ public:
     };
 };
 
-struct Util
+struct RefAttachTechniqueInput
 {
     char pad[8];
-    Owner* owner;
+    NiNode* owner;
     void* source;
 
     bool BGSAttachTechniques_AttachItem();
 };
 
-void BGSAttachTechniquesUtil_ProcessAttachTechniques(Util* self, BGSAttachTechniquesUtil::AttachTechniquesFunctor* functor);
+void BGSAttachTechniquesUtil_ProcessAttachTechniques(RefAttachTechniqueInput* self, BGSAttachTechniquesUtil::AttachTechniquesFunctor* functor);
 void BGSAttachTechniques_AddLightsAndAddonNodes(Item* item);
 void* NiControllerManager_GetNiControllerManager(Item* item);
 
-bool Util::BGSAttachTechniques_AttachItem()
+bool RefAttachTechniqueInput::BGSAttachTechniques_AttachItem()
 {
     if (source)
     {

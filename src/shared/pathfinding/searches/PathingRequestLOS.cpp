@@ -928,7 +928,7 @@ struct SourceArray {
 
 // Stand-in sink: virtual add(float) lives in vtable slot 1 (+0x08),
 // reserve(uint32_t) lives in vtable slot 4 (+0x20).
-class FloatSink {
+class BSPathingStreamWrite {
 public:
     virtual void slot00() = 0;
     virtual void add(float value) = 0;
@@ -937,7 +937,7 @@ public:
     virtual void reserve(uint32_t count) = 0;
 };
 
-bool BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(FloatSink* sink, const SourceArray* src) {
+bool BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(BSPathingStreamWrite* sink, const SourceArray* src) {
     uint32_t count = src->count;
     sink->reserve(count);
     if (count == 0)

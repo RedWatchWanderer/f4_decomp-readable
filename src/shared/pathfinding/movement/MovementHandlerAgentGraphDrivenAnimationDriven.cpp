@@ -26,7 +26,7 @@
 
 // @f4 0x140282b10
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_ctor {
-struct Object
+struct MovementHandlerAgentGraphDrivenAnimationDriven
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -37,10 +37,10 @@ struct Object
 	unsigned int u30;
 };
 extern void* MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent[];
-void MovementHandlerAgent_ctor(Object* apThis);
+void MovementHandlerAgent_ctor(MovementHandlerAgentGraphDrivenAnimationDriven* apThis);
 extern void* MovementHandlerAgentGraphDrivenAnimationDriven_vftable_IMovementHandlerAgent[];
 
-Object* MovementHandlerAgentGraphDrivenAnimationDriven_ctor(Object* apThis)
+MovementHandlerAgentGraphDrivenAnimationDriven* MovementHandlerAgentGraphDrivenAnimationDriven_ctor(MovementHandlerAgentGraphDrivenAnimationDriven* apThis)
 {
 	MovementHandlerAgent_ctor(apThis);
 	apThis->pVtable = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent;
@@ -95,13 +95,13 @@ public:
     virtual void Reset(uint32_t arg);
 };
 
-class Container {
+class IMovementControllerRegisterInterface {
 public:
     virtual void V0(); virtual void V1(); virtual void V2();
     virtual SubObj* Find(void* key);
 };
 
-class IdProvider {
+class IMovementState {
 public:
     virtual void V0();
     virtual uint32_t GetFormID();
@@ -110,17 +110,17 @@ public:
 extern "C" char IMovementMotionDrivenControl_TypeString[];
 extern "C" BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 
-struct Target {
+struct MovementHandlerAgentGraphDrivenAnimationDriven {
     uint8_t pad00[0x10];
-    IdProvider* provider;
+    IMovementState* provider;
     uint8_t pad18[8];
     uint32_t state20;
     uint32_t pad24;
-    Container* container28;
+    IMovementControllerRegisterInterface* container28;
     BSUntypedPointerHandle<21, 5> handle30;
 };
 
-void MovementHandlerAgentGraphDrivenAnimationDriven_Activate(Target* self) {
+void MovementHandlerAgentGraphDrivenAnimationDriven_Activate(MovementHandlerAgentGraphDrivenAnimationDriven* self) {
     self->state20 = 0;
     if (self->container28) {
         SubObj* sub = self->container28->Find(IMovementMotionDrivenControl_TypeString);
@@ -156,7 +156,7 @@ public:
     virtual void SetActive(bool active);
 };
 
-class MovementAnimationGraph {
+class IMovementControllerRegisterInterface {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -164,13 +164,13 @@ public:
     virtual MovementAnimationControl* FindControl(const AnimationEventName* name);
 };
 
-struct AnimationMovementHandler {
+struct MovementHandlerAgentGraphDrivenAnimationDriven {
     char base[0x20];
     unsigned int mode;
-    MovementAnimationGraph* graph;
+    IMovementControllerRegisterInterface* graph;
 };
 
-void MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate(AnimationMovementHandler* handler)
+void MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate(MovementHandlerAgentGraphDrivenAnimationDriven* handler)
 {
     if (handler->mode == 1) {
         if (handler->graph) {
@@ -749,22 +749,22 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Object
+struct MovementHandlerAgentGraphDrivenAnimationDriven
 {
 	void** pVtable;
 	char pad08[0x10];
 	void** pVtable18;
 	char pad20[0x8];
-	unsigned __int64 u28;
+	unsigned __int64 pRegisterInterface;
 };
 extern void* MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent[];
 extern void* MovementHandlerAgentGraphDrivenAnimationDriven_vftable_IMovementHandlerAgent[];
-void MovementHandlerAgent_dtor(Object* apThis);
+void MovementHandlerAgent_dtor(MovementHandlerAgentGraphDrivenAnimationDriven* apThis);
 
-Object* MovementHandlerAgentGraphDrivenAnimationDriven_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+MovementHandlerAgentGraphDrivenAnimationDriven* MovementHandlerAgentGraphDrivenAnimationDriven_scalar_deleting_dtor(MovementHandlerAgentGraphDrivenAnimationDriven* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent;
-	apThis->u28 = 0;
+	apThis->pRegisterInterface = 0;
 	apThis->pVtable18 = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_IMovementHandlerAgent;
 	MovementHandlerAgent_dtor(apThis);
 	if (auiFlags & 1)

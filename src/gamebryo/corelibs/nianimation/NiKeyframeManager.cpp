@@ -114,17 +114,17 @@ uint64_t NiKeyframeManager_ctor(uint64_t self)
 namespace ns_NiKeyframeManager_TargetIsRequiredType {
 struct Node;
 
-struct Child
+struct NiObjectNET
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual Node* unknown010();
 };
 
-struct Object
+struct NiKeyframeManager
 {
     uint8_t unknown000[0x38];
-    Child* unknown038;
+    NiObjectNET* m_pkTarget;
 };
 
 struct Node
@@ -135,9 +135,9 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool NiKeyframeManager_TargetIsRequiredType(Object* object)
+bool NiKeyframeManager_TargetIsRequiredType(NiKeyframeManager* object)
 {
-    Child* child = object->unknown038;
+    NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
     Node* node = child->unknown010();
@@ -158,27 +158,27 @@ namespace ns_NiKeyframeManager_Add_NiSequence {
 extern "C" void NiTStringTemplateMap_SetAt_NiPointer(void* container, void* value, void** ref);
 
 // src: reasoned name
-struct RefObject
+struct NiSequence
 {
     uint8_t  m_auGap00[8];
-    long     m_nRefCount;   // 0x08
+    long     m_uiRefCount;   // 0x08
     uint8_t  m_auGap0c[4];
-    void*    m_pField10;    // 0x10
+    void*    m_pcName;    // 0x10
 };
 
 // src: reasoned name
-struct Self
+struct NiKeyframeManager
 {
     uint8_t m_auGap00[0x48];
     uint8_t m_kField48[8];  // 0x48
 };
 
 // src: reasoned name — adds a referenced value to the container at +0x48.
-bool NiKeyframeManager_Add(Self* self, RefObject* object)
+bool NiKeyframeManager_Add(NiKeyframeManager* self, NiSequence* object)
 {
-    void* value = object->m_pField10;
-    RefObject* ref = object;
-    _InterlockedIncrement(&object->m_nRefCount);
+    void* value = object->m_pcName;
+    NiSequence* ref = object;
+    _InterlockedIncrement(&object->m_uiRefCount);
     NiTStringTemplateMap_SetAt_NiPointer(&self->m_kField48, value, (void**)&ref);
     return true;
 }
@@ -457,7 +457,7 @@ struct Inner {
     void NiTStringTemplateMap_dtor_NiPointer();
 };
 
-struct Object {
+struct NiKeyframeManager {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -465,15 +465,15 @@ struct Object {
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
+    uint64_t m_pkTarget;  // 38
+    uint64_t m_spNext;  // 40
     Inner part;  // 48
 
     void NiTimeController_dtor();
     void NiKeyframeManager_dtor();
 };
 
-void Object::NiKeyframeManager_dtor()
+void NiKeyframeManager::NiKeyframeManager_dtor()
 {
     part.NiTStringTemplateMap_dtor_NiPointer();
     NiTimeController_dtor();
@@ -827,7 +827,7 @@ namespace ns_NiPointer_NiSequence_Release {
 // NiPointer_NiSequence_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiSequence {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -838,10 +838,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiSequence_Release(Inner* a_object);
+    void NiPointer_NiSequence_Release(NiSequence* a_object);
 };
 
-void Object::NiPointer_NiSequence_Release(Inner* a_object)
+void Object::NiPointer_NiSequence_Release(NiSequence* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();

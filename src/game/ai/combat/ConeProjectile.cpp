@@ -238,10 +238,10 @@ ConeProjectile::ConeProjectile(const ProjectileLaunchData& arLaunchData)
 
 // @f4 0x140fa7890
 namespace ns_ConeProjectile_dtor {
-struct Object;
+struct ConeProjectile;
 struct Object2;
 
-struct Object
+struct ConeProjectile
 {
     void* m0;
     uint8_t pad8[0x18];
@@ -254,7 +254,7 @@ struct Object
     void* m50;
     void* m58;
     uint8_t pad60[0x230];
-    void* m290;
+    void* spCollisionShape;
     unsigned char m298;
 };
 
@@ -273,7 +273,7 @@ extern unsigned char ConeProjectile_vftable_BGSInventoryListEvent[];
 extern unsigned char ConeProjectile_vftable_IAnimationGraphManagerHolder[];
 extern unsigned char ConeProjectile_vftable_IKeywordFormBase[];
 extern unsigned char ConeProjectile_vftable_ActorValueOwner[];
-extern "C" void TESObjectREFR_Predestroy(Object*);
+extern "C" void TESObjectREFR_Predestroy(ConeProjectile*);
 extern "C" void Projectile_dtor(void*);
 extern "C" void BSTArrayBase_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(Object2*);
@@ -298,7 +298,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void ConeProjectile_dtor(Object* apArg1)
+void ConeProjectile_dtor(ConeProjectile* apArg1)
 {
     (&apArg1->m0)[0] = ConeProjectile_vftable_TESForm;
     (&apArg1->m20)[0] = ConeProjectile_vftable_BSHandleRefObject;
@@ -322,11 +322,11 @@ void ConeProjectile_dtor(Object* apArg1)
     }
     BSTArrayBase_dtor(&sub->m10);
     BSTArrayHeapAllocator_dtor(sub);
-    if (apArg1->m290 != 0)
+    if (apArg1->spCollisionShape != 0)
     {
-        HkRemoveReference(apArg1->m290);
+        HkRemoveReference(apArg1->spCollisionShape);
     }
-    (&apArg1->m290)[0] = 0;
+    (&apArg1->spCollisionShape)[0] = 0;
     Projectile_dtor(apArg1);
 }
 }   // namespace ns_ConeProjectile_dtor
@@ -976,10 +976,10 @@ extern "C" void* Projectile_GetProjectileBase(void* self);
 extern "C" float tanf_2(float x);
 extern "C" float DEG_TO_RAD_ConeProjectile;
 
-struct Cls {
+struct ConeProjectile {
     uint8_t unk00[0x278];
-    float f278;
-    uint32_t u27c;
+    float fConeAngleTangent;
+    uint32_t fInitialCollisionSphereRadius;
 };
 
 struct LocalCls {
@@ -988,15 +988,15 @@ struct LocalCls {
     uint32_t u124;
 };
 
-extern "C" void ConeProjectile_InitializeCollisionRadiusData(Cls* self)
+extern "C" void ConeProjectile_InitializeCollisionRadiusData(ConeProjectile* self)
 {
     LocalCls* p = static_cast<LocalCls*>(Projectile_GetProjectileBase(self));
     float v = 0.0f;
     if (p->f120 > 0.0f) {
         v = tanf_2(p->f120 * DEG_TO_RAD_ConeProjectile);
     }
-    self->f278 = v;
-    self->u27c = p->u124;
+    self->fConeAngleTangent = v;
+    self->fInitialCollisionSphereRadius = p->u124;
 }
 }   // namespace ns_ConeProjectile_InitializeCollisionRadiusData
 

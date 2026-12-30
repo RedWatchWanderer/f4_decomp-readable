@@ -68,13 +68,13 @@ NiObject* NiPSysAgeDeathModifier_CreateClone(NiPSysAgeDeathModifier* self, NiClo
 
 // @f4 0x141c69fc0
 namespace ns_NiPSysAgeDeathModifier_CopyMembers {
-struct Object;
+struct NiPSysAgeDeathModifier;
 struct Arg1;
 
-struct Object
+struct NiPSysAgeDeathModifier
 {
 	char pad00[0x30];
-	unsigned char u30;
+	unsigned char m_bSpawnOnDeath;
 };
 
 struct Arg1
@@ -85,10 +85,10 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysAgeDeathModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiPSysAgeDeathModifier_CopyMembers(NiPSysAgeDeathModifier* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	unsigned char u302 = apThis->u30;
+	unsigned char u302 = apThis->m_bSpawnOnDeath;
 	apArg1->u30 = (unsigned char)u302;
 }
 }   // namespace ns_NiPSysAgeDeathModifier_CopyMembers
@@ -162,19 +162,19 @@ struct ParticleModifier
     bool active;
 };
 
-struct AgeDeathModifier : ParticleModifier
+struct NiPSysAgeDeathModifier : ParticleModifier
 {
-    bool spawnOnDeath;
-    NiPSysSpawnModifier* spawnModifier;
+    bool m_bSpawnOnDeath;
+    NiPSysSpawnModifier* m_pkSpawnModifier;
 };
 
 void NiPSysModifier_LinkObject(ParticleModifier* modifier, ObjectStream* stream);
 NiPSysSpawnModifier* NiStream_GetObjectFromLinkID(ObjectStream* stream);
 
-void NiPSysAgeDeathModifier_LinkObject(AgeDeathModifier* modifier, ObjectStream* stream)
+void NiPSysAgeDeathModifier_LinkObject(NiPSysAgeDeathModifier* modifier, ObjectStream* stream)
 {
     NiPSysModifier_LinkObject(modifier, stream);
-    modifier->spawnModifier = NiStream_GetObjectFromLinkID(stream);
+    modifier->m_pkSpawnModifier = NiStream_GetObjectFromLinkID(stream);
 }
 }   // namespace ns_NiPSysAgeDeathModifier_LinkObject
 
@@ -402,44 +402,44 @@ struct NiCloningProcess {
     CloneMap cloneMap;  // +0x08
 };
 
-struct Owner {
+struct NiPSysAgeDeathModifier {
     char pad00[0x38];
-    NiObject* field;   // +0x38
+    NiObject* m_pkSpawnModifier;   // +0x38
 };
 
-void NiPSysAgeDeathModifier_ProcessClone(Owner* self, NiCloningProcess* cloning)
+void NiPSysAgeDeathModifier_ProcessClone(NiPSysAgeDeathModifier* self, NiCloningProcess* cloning)
 {
     NiPSysModifier_ProcessClone((NiObject*)self, cloning);
     NiObject* clone = 0;
     cloning->cloneMap.Lookup((NiObject*)self, clone);
-    Owner* dest = (Owner*)clone;
-    if (self->field) {
+    NiPSysAgeDeathModifier* dest = (NiPSysAgeDeathModifier*)clone;
+    if (self->m_pkSpawnModifier) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->field, fieldClone);
-        dest->field = cloned ? fieldClone : self->field;
+        bool cloned = cloning->cloneMap.Lookup(self->m_pkSpawnModifier, fieldClone);
+        dest->m_pkSpawnModifier = cloned ? fieldClone : self->m_pkSpawnModifier;
     }
 }
 }   // namespace ns_NiPSysAgeDeathModifier_ProcessClone
 
 // @f4 0x141c6a570
 namespace ns_NiPSysAgeDeathModifier_ctor {
-struct Object
+struct NiPSysAgeDeathModifier
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned char u30;
+	unsigned char m_bSpawnOnDeath;
 	char pad31[0x7];
-	unsigned __int64 u38;
+	unsigned __int64 m_pkSpawnModifier;
 };
 extern void* NiPSysAgeDeathModifier_vftable[];
-void NiPSysModifier_ctor(Object* apThis);
+void NiPSysModifier_ctor(NiPSysAgeDeathModifier* apThis);
 
-Object* NiPSysAgeDeathModifier_ctor(Object* apThis)
+NiPSysAgeDeathModifier* NiPSysAgeDeathModifier_ctor(NiPSysAgeDeathModifier* apThis)
 {
 	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = NiPSysAgeDeathModifier_vftable;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
+	apThis->m_bSpawnOnDeath = 0;
+	apThis->m_pkSpawnModifier = 0;
 	return apThis;
 }
 }   // namespace ns_NiPSysAgeDeathModifier_ctor

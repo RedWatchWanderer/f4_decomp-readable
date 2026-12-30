@@ -389,17 +389,17 @@ struct ArrayMember
 };
 
 // The object holding the array at 0x68.  src: reasoned name
-struct Owner
+struct BGSSceneActionConversationBase
 {
     char pad000[0x68];
-    ArrayMember m_array;  // 0x68
+    ArrayMember iHeadTrackTargetA;  // 0x68
 };
 
 // Releases the array's block and clears its size.
 // src: reasoned name
-void BGSSceneActionConversationBase_OnDelete(Owner* self)
+void BGSSceneActionConversationBase_OnDelete(BGSSceneActionConversationBase* self)
 {
-    ArrayMember* array = &self->m_array;
+    ArrayMember* array = &self->iHeadTrackTargetA;
     if (array->alloc.data != NULL)
     {
         array->alloc.Deallocate();
@@ -1154,35 +1154,35 @@ void* BGSSceneAction_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
 // @f4 0x1402c1f10
 namespace ns_BGSSceneActionConversationBase_scalar_deleting_dtor {
-struct Object;
+struct BGSSceneActionConversationBase;
 
-struct Object
+struct BGSSceneActionConversationBase
 {
     void* m0; // +0x0
     uint8_t pad8[0x60];
-    void* m68; // +0x68
+    void* iHeadTrackTargetA_pBuffer; // +0x68
     uint8_t pad70[0x8];
-    int m78; // +0x78
+    int iHeadTrackTargetA_iSize; // +0x78
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSSceneAction_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, BGSSceneActionConversationBase*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-Object* BGSSceneActionConversationBase_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BGSSceneActionConversationBase* BGSSceneActionConversationBase_scalar_deleting_dtor(BGSSceneActionConversationBase* apArg1, int apArg2)
 {
-    if (apArg1->m68 != 0)
+    if (apArg1->iHeadTrackTargetA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m68, apArg2);
-        apArg1->m78 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->iHeadTrackTargetA_pBuffer, apArg2);
+        apArg1->iHeadTrackTargetA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m78);
-    BSTArrayHeapAllocator_dtor(&apArg1->m68);
+    BSTArrayBase_dtor(&apArg1->iHeadTrackTargetA_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->iHeadTrackTargetA_pBuffer);
     apArg1->m0 = BGSSceneAction_vftable;
     if ((apArg2 & 1) != 0)
     {
@@ -1328,27 +1328,27 @@ struct Owner;
 
 bool BGSScene_QPlayerDialogueScene(void* object);
 
-struct StateObject
+struct BGSScene
 {
     uint8_t unk00[0xB0];
-    void* owner;
-    uint32_t flags;
+    void* pTemplateScene;
+    uint32_t uiFlags;
 };
 
-uint32_t BGSScene_QAllowDialogueCamera(StateObject* self)
+uint32_t BGSScene_QAllowDialogueCamera(BGSScene* self)
 {
     bool flag;
-    if (self->owner != 0)
-        flag = BGSScene_QPlayerDialogueScene(self->owner);
+    if (self->pTemplateScene != 0)
+        flag = BGSScene_QPlayerDialogueScene(self->pTemplateScene);
     else
-        flag = ((self->flags >> 5) & 1) != 0;
+        flag = ((self->uiFlags >> 5) & 1) != 0;
 
     if (flag)
     {
-        uint8_t inverted = (uint8_t)~(uint8_t)(self->flags >> 11);
+        uint8_t inverted = (uint8_t)~(uint8_t)(self->uiFlags >> 11);
         return inverted & 1;
     }
-    return (self->flags >> 11) & 1;
+    return (self->uiFlags >> 11) & 1;
 }
 }   // namespace ns_BGSScene_QAllowDialogueCamera
 
@@ -1357,22 +1357,22 @@ namespace ns_BGSScene_QPlayerDialogueScene {
 class Parent_1402c21f0;
 bool BGSScene_QPlayerDialogueScene(Parent_1402c21f0* p);
 
-class Node_1402c21f0
+class BGSScene
 {
 public:
     bool BGSScene_QPlayerDialogueScene();
-    bool Bit5() const { return (flags >> 5) & 1; }
+    bool Bit5() const { return (uiFlags >> 5) & 1; }
 
     char pad00[0xb0];
-    Parent_1402c21f0* parent;         // 0xb0
-    uint32_t flags;                   // 0xb8
+    Parent_1402c21f0* pTemplateScene;         // 0xb0
+    uint32_t uiFlags;                   // 0xb8
 };
 
-bool Node_1402c21f0::BGSScene_QPlayerDialogueScene()
+bool BGSScene::BGSScene_QPlayerDialogueScene()
 {
-    if (parent)
-        return ns_BGSScene_QPlayerDialogueScene::BGSScene_QPlayerDialogueScene(parent);
-    return (flags & 0x20) ? true : false;
+    if (pTemplateScene)
+        return ns_BGSScene_QPlayerDialogueScene::BGSScene_QPlayerDialogueScene(pTemplateScene);
+    return (uiFlags & 0x20) ? true : false;
 }
 }   // namespace ns_BGSScene_QPlayerDialogueScene
 

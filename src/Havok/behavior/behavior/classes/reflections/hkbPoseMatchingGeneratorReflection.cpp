@@ -80,9 +80,9 @@ void* getVtablehkbPoseMatchingGenerator()
 
 // @f4 0x1418d1580
 namespace ns_hkbPoseMatchingGenerator_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbPoseMatchingGenerator;
 
-struct Object
+struct hkbPoseMatchingGenerator
 {
     void* m0; // +0x0
 };
@@ -90,7 +90,7 @@ struct Object
 extern unsigned char hkbPoseMatchingGenerator_vftable[];
 void hkbBlenderGenerator_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkbPoseMatchingGenerator_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkbPoseMatchingGenerator_ctor_hkFinishLoadedObjectFlag(hkbPoseMatchingGenerator* apArg1)
 {
     hkbBlenderGenerator_ctor_hkFinishLoadedObjectFlag(apArg1);
     apArg1->m0 = hkbPoseMatchingGenerator_vftable;

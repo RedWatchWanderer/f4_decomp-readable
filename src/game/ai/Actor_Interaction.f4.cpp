@@ -1765,7 +1765,7 @@ struct ReadLockScope {
     }
 };
 
-struct Reference {
+struct Actor {
     bool TESObjectREFR_GetInteraction(NiPointer<HandleSource>& out);
     bool IsLinked() const { return (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0x43c) >> 1) & 1; }
     ExtraData* GetExtra() const { return *reinterpret_cast<ExtraData* const*>(reinterpret_cast<const uint8_t*>(this) + 0x100); }
@@ -1774,7 +1774,7 @@ struct Reference {
 };
 
 // Returns the handle held by the reference's linked source, or the invalid handle.
-ObjectRefHandle Reference::Actor_GetRiderHandle()
+ObjectRefHandle Actor::Actor_GetRiderHandle()
 {
     ObjectRefHandle result(BSUntypedPointerHandle_21_5_hNull);
     NiPointer<HandleSource> source;

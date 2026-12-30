@@ -162,27 +162,27 @@ public:
 };
 
 // src: RTTI (.?AVDarknessEffect@@, an ActiveEffect); fields from this function
-struct DarknessEffectView {
+struct DarknessEffect {
     uint8_t unk00[0x58];
-    MagicTarget* target;   // 58
+    MagicTarget* pTarget;   // 58
     uint8_t unk60[0x38];
-    void* unk98;           // 98 (the value looked up)
+    void* pWhichActorValue;           // 98 (the value looked up)
 };
 
 extern float real_3f800000;   // 1.0
 extern float real_3c23d70a;   // the scale
 DarknessTargetActor* MagicTarget_GetTargetAsActor(MagicTarget* target);  // the target's actor
-void ValueModifierEffect_Start(DarknessEffectView* effect);           // the base effect's finish
+void ValueModifierEffect_Start(DarknessEffect* effect);           // the base effect's finish
 void BSShaderManager_RecursiveSetForcedDarkness(NiAVObject* node, float value);        // sets the node's value
 
 // src: RTTI (slot 22 of DarknessEffect's vtable); the function's name is not known. Runs the base finish, then sets
 // the target actor's node value to 1 minus the scaled +0x98 value, clamped to [0, 1].
-void DarknessEffect_Start(DarknessEffectView* effect)
+void DarknessEffect_Start(DarknessEffect* effect)
 {
-    DarknessTargetActor* actor = effect->target ? MagicTarget_GetTargetAsActor(effect->target) : 0;
+    DarknessTargetActor* actor = effect->pTarget ? MagicTarget_GetTargetAsActor(effect->pTarget) : 0;
     ValueModifierEffect_Start(effect);
     if (actor && actor->v140()) {
-        float value = real_3f800000 - actor->values.v01(effect->unk98) * real_3c23d70a;
+        float value = real_3f800000 - actor->values.v01(effect->pWhichActorValue) * real_3c23d70a;
         if (value < 0.0f) {
             value = 0.0f;
         } else if (value > real_3f800000) {

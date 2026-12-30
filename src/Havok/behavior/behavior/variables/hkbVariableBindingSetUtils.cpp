@@ -1100,7 +1100,7 @@ bool hkbVariableBindingSetUtils_MemberTypeToVariableTypeConverter_convert_bool_i
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_copy_hkbSyncVariableSetup {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct Binding
+struct hkbVariableBounds
 {
     signed char variableIndex;
     uint8_t unknown001[0x3];
@@ -1111,7 +1111,7 @@ struct Binding
 struct hkbSyncVariableSetup
 {
     uint8_t unknown000[0x30];
-    Binding* bindings;
+    hkbVariableBounds* bindings;
     uint8_t unknown038[0x8];
     int32_t bindingCount;
 };
@@ -1125,11 +1125,11 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_copy(hkbSyncVariableSetup
 {
     if (reverse)
     {
-        Binding* bindings = syncVariableSetup.bindings;
+        hkbVariableBounds* bindings = syncVariableSetup.bindings;
         signed char result = *memberDataPtr;
         if (bindings != NULL && variableIndex < syncVariableSetup.bindingCount)
         {
-            Binding& binding = bindings[variableIndex];
+            hkbVariableBounds& binding = bindings[variableIndex];
             signed char lower = binding.variableIndex;
             signed char upper = binding.memberValue;
             if (result < lower)
@@ -1148,7 +1148,7 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_copy(hkbSyncVariableSetup
 
 // @f4 0x1418d2680
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_short_copy {
-struct TableEntry
+struct hkbVariableBounds
 {
     uint8_t minValue;
     uint8_t unk01;
@@ -1160,21 +1160,21 @@ struct TableEntry
     uint8_t unk07;
 };
 
-struct Object
+struct hkbSyncVariableSetup
 {
     uint8_t unk00[0x30];
-    TableEntry* entries;
+    hkbVariableBounds* m_variableBounds;
     uint64_t unk38;
-    int32_t count;
+    int32_t m_numMinMaxVariableValues;
 };
 
-void hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_short_copy(Object* object, int32_t* out, int32_t index, int16_t* buffer, bool readMode)
+void hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_short_copy(hkbSyncVariableSetup* object, int32_t* out, int32_t index, int16_t* buffer, bool readMode)
 {
     if (readMode)
     {
-        TableEntry* entries = object->entries;
+        hkbVariableBounds* entries = object->m_variableBounds;
         int8_t value = (int8_t)*(uint8_t*)buffer;
-        if (entries != 0 && index < object->count)
+        if (entries != 0 && index < object->m_numMinMaxVariableValues)
         {
             int8_t minValue = (int8_t)entries[index].minValue;
             int8_t maxValue = (int8_t)entries[index].maxValue;
@@ -1196,7 +1196,7 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_short_copy(Ob
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_int_copy {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct VariableRange
+struct hkbVariableBounds
 {
     uint8_t minValue;
     uint8_t unknown001[3];
@@ -1207,7 +1207,7 @@ struct VariableRange
 struct hkbSyncVariableSetup
 {
     uint8_t unknown000[0x30];
-    VariableRange* ranges;
+    hkbVariableBounds* ranges;
     uint8_t unknown038[0x8];
     int32_t rangeCount;
 };
@@ -1221,11 +1221,11 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_signed_char_int_copy(hkbS
 {
     if (reverse)
     {
-        VariableRange* ranges = syncVariableSetup.ranges;
+        hkbVariableBounds* ranges = syncVariableSetup.ranges;
         uint8_t member = (uint8_t)*memberDataPtr;
         if (ranges && variableIndex < syncVariableSetup.rangeCount)
         {
-            VariableRange& range = ranges[variableIndex];
+            hkbVariableBounds& range = ranges[variableIndex];
             uint8_t minValue = range.minValue;
             uint8_t maxValue = range.maxValue;
             if ((int8_t)member < (int8_t)minValue)
@@ -1416,7 +1416,7 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_short_short_copy(hkbVaria
 
 // @f4 0x1418d2860
 namespace ns_hkbVariableBindingSetUtils_VariableToMemberCopier_short_int_copy {
-struct Entry
+struct hkbVariableBounds
 {
     uint16_t unknown000;
     uint8_t unknown002[2];
@@ -1424,21 +1424,21 @@ struct Entry
     uint8_t unknown006[2];
 };
 
-struct Object
+struct hkbSyncVariableSetup
 {
     uint8_t unknown000[0x30];
-    Entry* entries;
+    hkbVariableBounds* m_variableBounds;
     uint8_t unknown038[8];
-    int32_t count;
+    int32_t m_numMinMaxVariableValues;
 };
 
-void hkbVariableBindingSetUtils_VariableToMemberCopier_short_int_copy(Object* object, int32_t* out, int32_t index, int32_t* valuePtr, bool flag)
+void hkbVariableBindingSetUtils_VariableToMemberCopier_short_int_copy(hkbSyncVariableSetup* object, int32_t* out, int32_t index, int32_t* valuePtr, bool flag)
 {
     if (flag)
     {
-        Entry* entries = object->entries;
+        hkbVariableBounds* entries = object->m_variableBounds;
         uint16_t value = (uint16_t)*valuePtr;
-        if (entries != NULL && index < object->count)
+        if (entries != NULL && index < object->m_numMinMaxVariableValues)
         {
             uint16_t low = entries[index].unknown000;
             uint16_t high = entries[index].unknown004;
@@ -1669,16 +1669,16 @@ struct hkbVariableValue
     int value;
 };
 
-struct VariableRange
+struct hkbVariableBounds
 {
-    int unknown000;
-    int unknown004;
+    int m_min;
+    int m_max;
 };
 
 struct hkbSyncVariableSetup
 {
     uint8_t unknown000[0x30];
-    VariableRange* m_variableBounds;
+    hkbVariableBounds* m_variableBounds;
     uint8_t unknown038[0x8];
     int m_numMinMaxVariableValues;
 };
@@ -1687,12 +1687,12 @@ void hkbVariableBindingSetUtils_VariableToMemberCopier_int_int_copy(hkbSyncVaria
 {
     if (reverse)
     {
-        VariableRange* range = syncVariableSetup.m_variableBounds;
+        hkbVariableBounds* range = syncVariableSetup.m_variableBounds;
         int memberValue = *memberDataPtr;
         if (range != nullptr && variableIndex < syncVariableSetup.m_numMinMaxVariableValues)
         {
-            int lower = range[variableIndex].unknown000;
-            int upper = range[variableIndex].unknown004;
+            int lower = range[variableIndex].m_min;
+            int upper = range[variableIndex].m_max;
             if (memberValue < lower)
                 memberValue = lower;
             else if (memberValue > upper)

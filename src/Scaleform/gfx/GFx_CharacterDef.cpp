@@ -5,25 +5,25 @@
 #include "shared/Matrix3x4.h"
 
 // @f4 0x14239d820
-struct Cls {
-    void** data;
-    uint32_t size;
+struct Frame {
+    void** pTagPtrList;
+    uint32_t TagCount;
     uint32_t pad0c;
 };
 
-extern "C" void Scaleform_GFx_TimelineDef_Frame_DestroyTags(Cls* self)
+extern "C" void Scaleform_GFx_TimelineDef_Frame_DestroyTags(Frame* self)
 {
     uint32_t i = 0;
-    if (self->size > 0) {
+    if (self->TagCount > 0) {
         do {
-            void* obj = self->data[i];
+            void* obj = self->pTagPtrList[i];
             void** vtbl = *static_cast<void***>(obj);
             reinterpret_cast<void(*)(void*, void*)>(vtbl[0])(obj, nullptr);
             ++i;
-        } while (i < self->size);
+        } while (i < self->TagCount);
     }
-    self->data = nullptr;
-    self->size = 0;
+    self->pTagPtrList = nullptr;
+    self->TagCount = 0;
 }
 
 // @f4 0x14239d890

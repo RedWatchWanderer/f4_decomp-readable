@@ -18,39 +18,39 @@
 
 // @f4 0x141dcdef0
 namespace ns_hknpSafeEaseConstraintsAction_ctor {
-struct Arg1;
-struct Object;
+struct hknpBSWorld;
+struct hknpSafeEaseConstraintsAction;
 
-struct Member558_Arg1
+struct ConstraintDestroyedSignal
 {
 	char data[0x8];
 };
 
-struct Arg1
+struct hknpBSWorld
 {
 	char pad00[0x558];
-	Member558_Arg1 k558;
+	ConstraintDestroyedSignal m_signals_m_constraintDestroyed;
 };
 
-struct Object
+struct hknpSafeEaseConstraintsAction
 {
 	void** pVtable;
 	char pad08[0x48];
-	Arg1* p50;
+	hknpBSWorld* pWorld;
 };
 
 extern char str_hknpSafeEaseConstraintsAction[];
 extern void* hknpSafeEaseConstraintsAction_vftable[];
 void hknpEaseConstraintsAction_ctor();
 void hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal();
-void hkSignal2_subscribe_hknpSafeEaseConstraintsAction(void*, Object*, void*, void*);
+void hkSignal2_subscribe_hknpSafeEaseConstraintsAction(void*, hknpSafeEaseConstraintsAction*, void*, void*);
 
-Object* hknpSafeEaseConstraintsAction_ctor(Object* apThis, Arg1* apArg1)
+hknpSafeEaseConstraintsAction* hknpSafeEaseConstraintsAction_ctor(hknpSafeEaseConstraintsAction* apThis, hknpBSWorld* apArg1)
 {
 	hknpEaseConstraintsAction_ctor();
-	apThis->p50 = apArg1;
+	apThis->pWorld = apArg1;
 	apThis->pVtable = hknpSafeEaseConstraintsAction_vftable;
-	hkSignal2_subscribe_hknpSafeEaseConstraintsAction(&apArg1->k558, apThis, hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal, str_hknpSafeEaseConstraintsAction);
+	hkSignal2_subscribe_hknpSafeEaseConstraintsAction(&apArg1->m_signals_m_constraintDestroyed, apThis, hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal, str_hknpSafeEaseConstraintsAction);
 	return apThis;
 }
 }   // namespace ns_hknpSafeEaseConstraintsAction_ctor
@@ -87,16 +87,16 @@ hknpSafeEaseConstraintsAction::~hknpSafeEaseConstraintsAction() throw()
 
 // @f4 0x141dcdf90
 namespace ns_hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal {
-struct Object;
+struct hknpSafeEaseConstraintsAction;
 struct Object2;
 
-struct Object
+struct hknpSafeEaseConstraintsAction
 {
     uint8_t pad0[0x30];
-    void* m30;
-    int m38;
+    void* m_constraintIds_m_data;
+    int m_constraintIds_m_size;
     uint8_t pad3c[0x14];
-    void* m50;
+    void* pWorld;
 };
 
 struct Object2
@@ -104,11 +104,11 @@ struct Object2
     int m0;
 };
 
-void* hknpActionManager_removeAction(void*, void*, Object*);
-void* hknpEaseConstraintsAction_restoreConstraints(Object*, void*, float, int);
+void* hknpActionManager_removeAction(void*, void*, hknpSafeEaseConstraintsAction*);
+void* hknpEaseConstraintsAction_restoreConstraints(hknpSafeEaseConstraintsAction*, void*, float, int);
 void* hknpBSWorld_getActionManager(void*);
 
-void hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal(Object* apArg1, void* apArg2, int apArg3)
+void hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal(hknpSafeEaseConstraintsAction* apArg1, void* apArg2, int apArg3)
 {
     __int64 tmp;
     __int64 value;
@@ -119,12 +119,12 @@ void hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal(Object* apArg1, v
     void* result;
     void* result2;
     void* result3;
-    value = (__int64)apArg1->m38;
+    value = (__int64)apArg1->m_constraintIds_m_size;
     cur = 0;
     cur3 = cur;
     if (value > 0)
     {
-        value2 = apArg1->m30;
+        value2 = apArg1->m_constraintIds_m_data;
         cur2 = (Object2*)value2;
         do
         {
@@ -140,8 +140,8 @@ void hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal(Object* apArg1, v
         L_3a: ;
         if (cur != -1)
         {
-            result = hknpEaseConstraintsAction_restoreConstraints(apArg1, apArg1->m50, 0.0f, cur);
-            result2 = hknpBSWorld_getActionManager(apArg1->m50);
+            result = hknpEaseConstraintsAction_restoreConstraints(apArg1, apArg1->pWorld, 0.0f, cur);
+            result2 = hknpBSWorld_getActionManager(apArg1->pWorld);
             result3 = hknpActionManager_removeAction(result2, &tmp, apArg1);
         }
     }
@@ -380,12 +380,12 @@ namespace ns_hknpSafeEaseConstraintsAction_scalar_deleting_dtor {
 extern uint8_t hknpSafeEaseConstraintsAction_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Object {
+struct hknpSafeEaseConstraintsAction {
     void* vtable;
     uint16_t unk08;
     uint16_t unk0a;
     uint8_t unk0c[0x44];
-    void* unk50;
+    void* pWorld;
 };
 
 struct TlsBlock {
@@ -402,10 +402,10 @@ struct Allocator {
 void hkSignal_unsubscribeAll(void* target, void* object);
 void hknpEaseConstraintsAction_dtor(void* object);
 
-Object* hknpSafeEaseConstraintsAction_scalar_deleting_dtor(Object* object, int flags)
+hknpSafeEaseConstraintsAction* hknpSafeEaseConstraintsAction_scalar_deleting_dtor(hknpSafeEaseConstraintsAction* object, int flags)
 {
     object->vtable = hknpSafeEaseConstraintsAction_vftable;
-    hkSignal_unsubscribeAll((char*)object->unk50 + 0x558, object);
+    hkSignal_unsubscribeAll((char*)object->pWorld + 0x558, object);
     hknpEaseConstraintsAction_dtor(object);
 
     if (flags & 1)

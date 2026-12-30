@@ -498,7 +498,7 @@ struct PipboyStateView {
 };
 
 // src: RTTI (.?AVPipboyMenu@@); fields from this function
-struct PipboyMenuView {
+struct PipboyMenu {
     uint8_t unk000[0x1c0];
     uint8_t unk1C0[8];       // 1C0
 };
@@ -510,7 +510,7 @@ void PipboyMapMenu_InitMapTextures(void* value);          // the menu's update
 
 // src: RTTI (slot 5 of PipboyMenu's vtable); the function's name is not known. Unless the Pipboy menu is open with
 // the manager idle (both flags clear and no count), updates the manager's +0x40 member and the menu's +0x1C0 member.
-void PipboyMenu_PreDisplay(PipboyMenuView* menu)
+void PipboyMenu_PreDisplay(PipboyMenu* menu)
 {
     UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     bool open = ui->GetMenuOpen(InterfaceStrings_QExamineMenu());
@@ -715,7 +715,7 @@ struct MenuState {
 
 extern MenuState* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
-struct MenuOwner {
+struct PipboyMenu {
     bool PipboyMenu_ShouldHandleEvent();
 
     uint8_t unk00[0x248];
@@ -723,7 +723,7 @@ struct MenuOwner {
 };
 
 // True when no menu blocks the action.
-bool MenuOwner::PipboyMenu_ShouldHandleEvent() {
+bool PipboyMenu::PipboyMenu_ShouldHandleEvent() {
     return !JobListManager_CheckState(1) && !(openCount > 0) && !BSTSingletonSDMBase_pinstanceS_PipboyManager->busy && !BSTSingletonSDMBase_pinstanceS_PipboyManager->locked && !BSTSingletonSDMBase_pinstanceS_PipboyManager->pendingCount;
 }
 }   // namespace ns_PipboyMenu_ShouldHandleEvent
@@ -1476,16 +1476,16 @@ struct GlobalState {
     uint8_t flag1c7;
 };
 
-struct ObjectState {
+struct PipboyMenu {
     uint8_t unk000[0x258];
-    uint8_t field258;
+    uint8_t DisableInputCounter;
 };
 
 extern GlobalState* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
-bool PipboyMenu_ShouldProcessInput(ObjectState* obj)
+bool PipboyMenu_ShouldProcessInput(PipboyMenu* obj)
 {
-    if (obj->field258 > 0)
+    if (obj->DisableInputCounter > 0)
         goto fail;
 
     {
@@ -2086,43 +2086,43 @@ struct Slot
 void PipboyDataManager_UnregisterSink(SlotManager* a_manager, Slot* a_slot, int a_index);
 
 // An object with ten slots: indices 0 to 6 at +0x110 to +0x1c0, index 8 at +0x220 and 9 at +0x240.
-struct SlotOwner
+struct PipboyMenu
 {
 	uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;  // 000-03F
 	uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;  // 040-07F
 	uint64_t unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8;  // 080-0BF
 	uint64_t unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;  // 0C0-0FF
 	uint64_t unk100, unk108;                                                  // 100-10F
-	Slot     m_slot0;   // 110
-	uint64_t unk128;    // 128
-	Slot     m_slot1;   // 130
-	Slot     m_slot2;   // 148
-	Slot     m_slot3;   // 160
-	Slot     m_slot4;   // 178
-	Slot     m_slot5;   // 190
-	Slot     m_slot6;   // 1A8
-	Slot     m_slot7;   // 1C0
+	Slot     StatsMenuObj;   // 110
+	uint64_t StatsMenuObj_hPerkSound;    // 128
+	Slot     SpecialMenuObj;   // 130
+	Slot     PerksMenuObj;   // 148
+	Slot     InventoryMenuObj;   // 160
+	Slot     QuestMenuObj;   // 178
+	Slot     WorkshopMenuObj;   // 190
+	Slot     LogMenuObj;   // 1A8
+	Slot     MapMenuObj;   // 1C0
 	uint64_t unk1D8, unk1E0, unk1E8, unk1F0, unk1F8, unk200, unk208, unk210, unk218;  // 1D8-21F
-	Slot     m_slot8;   // 220
+	Slot     RadioMenuObj;   // 220
 	uint64_t unk238;    // 238
-	Slot     m_slot9;   // 240
+	Slot     PlayerInfoMenuObj;   // 240
 
 	void PipboyMenu_RemoveAllDataListeners();
 };
 
 // Registers the ten slots with the manager, 8 before 7.
-void SlotOwner::PipboyMenu_RemoveAllDataListeners()
+void PipboyMenu::PipboyMenu_RemoveAllDataListeners()
 {
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &m_slot0, 0);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &m_slot1, 1);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &m_slot2, 2);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &m_slot3, 3);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &m_slot4, 4);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &m_slot5, 5);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &m_slot6, 6);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &m_slot8, 8);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &m_slot7, 7);
-	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &m_slot9, 9);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &StatsMenuObj, 0);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &SpecialMenuObj, 1);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &PerksMenuObj, 2);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &InventoryMenuObj, 3);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &QuestMenuObj, 4);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &WorkshopMenuObj, 5);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &LogMenuObj, 6);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &RadioMenuObj, 8);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &MapMenuObj, 7);
+	PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &PlayerInfoMenuObj, 9);
 }
 }   // namespace ns_PipboyMenu_RemoveAllDataListeners
 
@@ -2132,14 +2132,14 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern "C" bool PipboyManager_QPipboyActive(void* self);
 extern "C" void IMenu_SetMenuCanBeVisible(void* self, bool flag);
 
-struct Cls {
+struct PipboyMenu {
     uint8_t unk00[0x25B];
-    uint8_t unk25B;
+    uint8_t bPipboyHiddenByAnotherMenu;
 };
 
-extern "C" void PipboyMenu_UpdateSitWaitVisibility(Cls* self)
+extern "C" void PipboyMenu_UpdateSitWaitVisibility(PipboyMenu* self)
 {
-    if (self->unk25B == 0) {
+    if (self->bPipboyHiddenByAnotherMenu == 0) {
         if (PipboyManager_QPipboyActive(BSTSingletonSDMBase_pinstanceS_PipboyManager)) {
             IMenu_SetMenuCanBeVisible(self, true);
             return;

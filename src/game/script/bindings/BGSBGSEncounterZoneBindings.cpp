@@ -362,42 +362,42 @@ bool BGSBGSEncounterZoneBindings_lambda_896736dc_helper_func_cdecl(void* entry)
 
 // @f4 0x1413a72b0
 namespace ns_BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings {
-struct SharedCounted;
+struct ObjectTypeInfo;
 struct SharedCountedVTable {
-    void (*destroy)(SharedCounted* self, uint32_t flags);
+    void (*destroy)(ObjectTypeInfo* self, uint32_t flags);
 };
-struct SharedCounted {
+struct ObjectTypeInfo {
     SharedCountedVTable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
-    void* payload;
+    void* sName;
 };
 
-struct Pair {
+struct Object {
     void* field_00;
-    SharedCounted* shared;
+    ObjectTypeInfo* pType;
 };
 
 struct Holder {
-    Pair* pair;
+    Object* pair;
 };
 
-struct Sink;
+struct IObjectHandlePolicy;
 struct SinkVTable {
     void* slot_00;
-    bool (*accept)(Sink* self, uint32_t value, void* item);
+    bool (*accept)(IObjectHandlePolicy* self, uint32_t value, void* item);
     void* slot_10;
     void* slot_18;
     void* slot_20;
     void* slot_28;
-    void* (*current)(Sink* self);
-    void* (*open)(Sink* self, uint32_t kind, void* context);
+    void* (*current)(IObjectHandlePolicy* self);
+    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
-struct Sink {
+struct IObjectHandlePolicy {
     SinkVTable* vtable;
 };
 
-struct Source;
+struct IVirtualMachine;
 struct SourceVTable {
     void* slot_00;
     void* slot_08;
@@ -411,7 +411,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(Source* self, void* payload, uint32_t* result);
+    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -452,31 +452,31 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(Source* self);
+    void* (*target)(IVirtualMachine* self);
 };
-struct Source {
+struct IVirtualMachine {
     SourceVTable* vtable;
 };
 
 void BSScript_ObjectBindPolicy_BindObject(void* object, Holder* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings(Holder* holder, void* context, Sink* sink, Source* source)
+void BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings(Holder* holder, void* context, IObjectHandlePolicy* sink, IVirtualMachine* source)
 {
-    SharedCounted* held = 0;
+    ObjectTypeInfo* held = 0;
     uint32_t value = 0;
-    if (holder->pair->shared) {
-        held = holder->pair->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&held->refCount));
+    if (holder->pair->pType) {
+        held = holder->pair->pType;
+        _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (source->vtable->probe(source, &held->payload, &value)) {
+    if (source->vtable->probe(source, &held->sName, &value)) {
         void* item = sink->vtable->open(sink, 0x41, context);
         if (sink->vtable->accept(sink, value, item) || item == sink->vtable->current(sink)) {
             BSScript_ObjectBindPolicy_BindObject(source->vtable->target(source), holder, item);
         }
     }
     if (held) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             held->vtable->destroy(held, 1);
         }
     }
@@ -961,16 +961,16 @@ namespace ns_BSScript_NativeFunction0_BGSEncounterZone_void_ctor {
 struct EncounterZone;
 typedef void (*EncounterZoneCallback)(EncounterZone* zone);
 
-union ScriptType
+union TypeInfo
 {
     void* complexType;
-    uint32_t rawType;
+    uint32_t uData_eRawType;
 
-    ScriptType() : complexType(0) {}
+    TypeInfo() : complexType(0) {}
 
     void SetNone()
     {
-        rawType = 0;
+        uData_eRawType = 0;
     }
 };
 
@@ -981,7 +981,7 @@ struct NativeFunction
     const char* functionName;
     const char* className;
     const char* stateName;
-    ScriptType resultType;
+    TypeInfo resultType;
     uint8_t argumentMetadata[0x20];
     EncounterZoneCallback callback;
 };
@@ -1015,7 +1015,7 @@ NativeFunction* BSScript_NativeFunction0_BGSEncounterZone_void_ctor(NativeFuncti
 
     AllocationScope scope;
     scope.Enter();
-    ScriptType result;
+    TypeInfo result;
     result.SetNone();
     function->resultType = result;
     scope.Leave();
@@ -1236,12 +1236,12 @@ struct ScratchAllocator;
 struct ScriptResult;
 typedef void (*ScriptCallback)(ScriptVM*, uint32_t stackId, ScriptArguments*);
 
-struct ScratchBlock
+struct StackFrame
 {
     ScratchAllocator* allocator;
 };
 
-uint32_t BSScript_Stack_GetPageForFrame(ScratchAllocator* allocator, const ScratchBlock* block);
+uint32_t BSScript_Stack_GetPageForFrame(ScratchAllocator* allocator, const StackFrame* block);
 bool BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0(ScriptOutput* output, ScriptCallback callback, ScriptVM* vm, uint32_t stackId, ScriptResult* result);
 
 struct NativeScriptCall
@@ -1251,7 +1251,7 @@ struct NativeScriptCall
 };
 
 bool BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch(NativeScriptCall* call, ScriptOutput* output, ScriptVM* vm,
-                    uint32_t stackId, ScriptResult* result, const ScratchBlock* block)
+                    uint32_t stackId, ScriptResult* result, const StackFrame* block)
 {
     BSScript_Stack_GetPageForFrame(block->allocator, block);
     return BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0(output, call->callback, vm, stackId, result);

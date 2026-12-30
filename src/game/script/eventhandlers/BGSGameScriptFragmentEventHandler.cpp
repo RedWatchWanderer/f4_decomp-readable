@@ -282,7 +282,7 @@ void GameScript_FragmentEventHandler_dtor(char* self)
 
 // @f4 0x141307810
 namespace ns_GameScript_FragmentEventHandler_RegisterForAllGameEvents {
-struct Obj {
+struct FragmentEventHandler {
     char b0[8];
     char m8[8];
     char m10[8];
@@ -302,7 +302,7 @@ void TESObjectREFR_Events_RegisterForScenePhase(void* p) throw();
 void TESObjectREFR_Events_RegisterForTerminalMenuItemRun(void* p) throw();
 void* TESObjectREFR_Events_RegisterForTopicInfo(void* p) throw();
 
-void* GameScript_FragmentEventHandler_RegisterForAllGameEvents(Obj* self) {
+void* GameScript_FragmentEventHandler_RegisterForAllGameEvents(FragmentEventHandler* self) {
     TESObjectREFR_Events_RegisterForPackage(self ? self->m8 : 0);
     TESObjectREFR_Events_RegisterForPerkEntryRun(self ? self->m10 : 0);
     TESObjectREFR_Events_RegisterForQuestStage(self ? self->m18 : 0);
@@ -325,7 +325,7 @@ extern "C" void TESObjectREFR_Events_UnregisterForScenePhase(void* self);
 extern "C" void TESObjectREFR_Events_UnregisterForTerminalMenuItemRun(void* self);
 extern "C" void TESObjectREFR_Events_UnregisterForTopicInfo(void* self);
 
-struct Cls {
+struct FragmentEventHandler {
     uint8_t unk00[8];
     uint8_t unk08[8];
     uint8_t unk10[8];
@@ -336,7 +336,7 @@ struct Cls {
     uint8_t unk38[8];
 };
 
-extern "C" void GameScript_FragmentEventHandler_UnregisterForAllGameEvents(Cls* self)
+extern "C" void GameScript_FragmentEventHandler_UnregisterForAllGameEvents(FragmentEventHandler* self)
 {
     void* rcx;
     if (self != nullptr) {
@@ -1769,26 +1769,26 @@ bool BGSGameScriptFragmentEventHandler_lambda_f6f22546_helper_func_cdecl(void* e
 
 // @f4 0x14130a690
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandler {
-struct Shared
+struct ObjectTypeInfo
 {
     virtual void* destroy(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
     uint8_t field_10;
 };
 
-struct Node
+struct Object
 {
     void* field_00;
-    Shared* shared;
+    ObjectTypeInfo* pType;
 };
 
 struct Wrapper
 {
-    Node* node;
+    Object* node;
 };
 
-struct Allocator
+struct IObjectHandlePolicy
 {
     virtual void slot_00();
     virtual bool slot_08(uint32_t value, void* item);
@@ -1803,7 +1803,7 @@ struct Allocator
 struct Registry;
 extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner, void* item);
 
-struct Query
+struct IVirtualMachine
 {
     virtual void slot_00();
     virtual void slot_08();
@@ -1862,13 +1862,13 @@ struct Query
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandler(Wrapper* wrapper, void* owner, Allocator* allocator, Query* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandler(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
 {
-    Shared* shared = 0;
+    ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->shared) {
-        shared = wrapper->node->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
+    if (wrapper->node->pType) {
+        shared = wrapper->node->pType;
+        _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (query->slot_60(&shared->field_10, &value)) {
         void* item = allocator->slot_38(0x40, owner);
@@ -1877,7 +1877,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandl
         }
     }
     if (shared) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->uiRefCount)) == 0) {
             shared->destroy(1);
         }
     }
@@ -1886,26 +1886,26 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandl
 
 // @f4 0x14130a760
 namespace ns_BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler {
-struct RefCounted
+struct ObjectTypeInfo
 {
-    virtual ~RefCounted();
-    long refCount;
+    virtual ~ObjectTypeInfo();
+    long uiRefCount;
     uint32_t pad0C;
-    uint64_t key10;
+    uint64_t sName;
 };
 
-struct RefHolder
+struct Object
 {
     uint64_t unk00;
-    RefCounted* object;
+    ObjectTypeInfo* pType;
 };
 
 struct Owner
 {
-    RefHolder* holder;
+    Object* holder;
 };
 
-class Source
+class IObjectHandlePolicy
 {
 public:
     virtual void Unk00();
@@ -1918,7 +1918,7 @@ public:
     virtual void* Lookup(uint32_t type, void* key);
 };
 
-class Context
+class IVirtualMachine
 {
 public:
     virtual void Unk00();
@@ -1979,66 +1979,66 @@ public:
 
 void BSScript_ObjectBindPolicy_BindObject(void* target, Owner* owner, void* entry);
 
-void BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler(Owner* owner, void* key, Source* source, Context* context)
+void BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler(Owner* owner, void* key, IObjectHandlePolicy* source, IVirtualMachine* context)
 {
     uint32_t id = 0;
-    RefCounted* object = 0;
-    if (owner->holder->object)
+    ObjectTypeInfo* object = 0;
+    if (owner->holder->pType)
     {
-        object = owner->holder->object;
-        _InterlockedIncrement(&object->refCount);
+        object = owner->holder->pType;
+        _InterlockedIncrement(&object->uiRefCount);
     }
 
-    if (context->Resolve(&object->key10, &id))
+    if (context->Resolve(&object->sName, &id))
     {
         void* entry = source->Lookup(0x52, key);
         if (source->IsValid(id, entry) || entry == source->GetDefault())
             BSScript_ObjectBindPolicy_BindObject(context->GetTarget(), owner, entry);
     }
 
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
 }
 }   // namespace ns_BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler
 
 // @f4 0x14130a830
 namespace ns_BSScript_Internal_BindCObject_Actor_BGSGameScriptFragmentEventHandler {
-struct SharedCounted;
+struct ObjectTypeInfo;
 struct SharedCountedVTable {
-    void (*destroy)(SharedCounted* self, uint32_t flags);
+    void (*destroy)(ObjectTypeInfo* self, uint32_t flags);
 };
-struct SharedCounted {
+struct ObjectTypeInfo {
     SharedCountedVTable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
-    void* payload;
+    void* sName;
 };
 
-struct Pair {
+struct Object {
     void* field_00;
-    SharedCounted* shared;
+    ObjectTypeInfo* pType;
 };
 
 struct Holder {
-    Pair* pair;
+    Object* pair;
 };
 
-struct Sink;
+struct IObjectHandlePolicy;
 struct SinkVTable {
     void* slot_00;
-    bool (*accept)(Sink* self, uint32_t value, void* item);
+    bool (*accept)(IObjectHandlePolicy* self, uint32_t value, void* item);
     void* slot_10;
     void* slot_18;
     void* slot_20;
     void* slot_28;
-    void* (*current)(Sink* self);
-    void* (*open)(Sink* self, uint32_t kind, void* context);
+    void* (*current)(IObjectHandlePolicy* self);
+    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
-struct Sink {
+struct IObjectHandlePolicy {
     SinkVTable* vtable;
 };
 
-struct Source;
+struct IVirtualMachine;
 struct SourceVTable {
     void* slot_00;
     void* slot_08;
@@ -2052,7 +2052,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(Source* self, void* payload, uint32_t* result);
+    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -2093,31 +2093,31 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(Source* self);
+    void* (*target)(IVirtualMachine* self);
 };
-struct Source {
+struct IVirtualMachine {
     SourceVTable* vtable;
 };
 
 void BSScript_ObjectBindPolicy_BindObject(void* object, Holder* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSGameScriptFragmentEventHandler(Holder* holder, void* context, Sink* sink, Source* source)
+void BSScript_Internal_BindCObject_Actor_BGSGameScriptFragmentEventHandler(Holder* holder, void* context, IObjectHandlePolicy* sink, IVirtualMachine* source)
 {
-    SharedCounted* held = 0;
+    ObjectTypeInfo* held = 0;
     uint32_t value = 0;
-    if (holder->pair->shared) {
-        held = holder->pair->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&held->refCount));
+    if (holder->pair->pType) {
+        held = holder->pair->pType;
+        _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (source->vtable->probe(source, &held->payload, &value)) {
+    if (source->vtable->probe(source, &held->sName, &value)) {
         void* item = sink->vtable->open(sink, 0x41, context);
         if (sink->vtable->accept(sink, value, item) || item == sink->vtable->current(sink)) {
             BSScript_ObjectBindPolicy_BindObject(source->vtable->target(source), holder, item);
         }
     }
     if (held) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             held->vtable->destroy(held, 1);
         }
     }
@@ -2143,7 +2143,7 @@ struct PayloadLink {
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
-struct PayloadResolver {
+struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool vm01(int id, void* payload);   // +0x08
     virtual void vm02();
@@ -2156,7 +2156,7 @@ struct PayloadResolver {
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
 // slot 53 returns the service the dispatch is forwarded to.
-struct PayloadSource {
+struct IVirtualMachine {
     virtual void vm00();
     virtual void vm01();
     virtual void vm02();
@@ -2217,8 +2217,8 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_BGSRefAlias(PayloadLink** self, void* key, PayloadResolver* resolver,
-                   PayloadSource* source)
+void BSScript_Internal_BindCObject_BGSRefAlias(PayloadLink** self, void* key, IObjectHandlePolicy* resolver,
+                   IVirtualMachine* source)
 {
     int id = 0;
     Payload* held = 0;
@@ -3834,17 +3834,17 @@ struct ThreadScrapSTLAllocator_30dce0 {
 struct ThreadScrapAllocatorCopy_30dce0 {
 };
 
-struct RefCountedObject {
+struct TESObjectREFR {
     uint8_t pad00[0x28];
     volatile long refCount;
 };
 
 struct EventArgumentPointer {
-    RefCountedObject* object;
+    TESObjectREFR* object;
     EventArgumentPointer(const EventArgumentPointer& rhs)
     {
         object = rhs.object;
-        RefCountedObject* ref = rhs.object;
+        TESObjectREFR* ref = rhs.object;
         if (ref) {
             _InterlockedIncrement(&ref->refCount);
         }
@@ -4627,7 +4627,7 @@ struct BSHandleRefObject
 };
 
 // Object carrying the handle base at offset 0x20.  // src: PDB 1.10.155 — TESObjectREFR layout
-struct ActorObject
+struct TESObjectREFR
 {
     unsigned char pad0[0x20];
     BSHandleRefObject handleRef;
@@ -4638,14 +4638,14 @@ struct ActorObject
 struct FuncImplActor
 {
     const void* vftable;
-    ActorObject* pObject;
+    TESObjectREFR* pObject;
 };
 
 // Destructor of the std::function wrapper for GameScript::SingleActorArgument.  // src: PDB 1.10.155
 void std_Func_impl_dtor_SingleActorArgument(FuncImplActor* self)
 {
     self->vftable = std_Func_impl_vftable_SingleActorArgument;
-    ActorObject* object = self->pObject;
+    TESObjectREFR* object = self->pObject;
     if (object != nullptr)
         object->handleRef.DecRefHandle();
     self->vftable = std_Func_base_vftable_BSScrapArray;
@@ -5419,16 +5419,16 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_SingleSimpleArg
 // @f4 0x14130fef0
 namespace ns_std_Func_impl_scalar_deleting_dtor_SingleActorArgument {
 struct Object;
-struct Object2;
+struct TESObjectREFR;
 struct Object3;
 
 struct Object
 {
     void* m0; // +0x0
-    Object2* m8; // +0x8
+    TESObjectREFR* m8; // +0x8
 };
 
-struct Object2
+struct TESObjectREFR
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -5477,16 +5477,16 @@ void* std_Func_impl_scalar_deleting_dtor_SingleActorArgument(Object* apArg1, int
 // @f4 0x14130ff80
 namespace ns_std_Func_impl_scalar_deleting_dtor_SingleObjectRefrHandleArgument {
 struct Object;
-struct Object2;
+struct TESObjectREFR;
 struct Object3;
 
 struct Object
 {
     void* m0; // +0x0
-    Object2* m8; // +0x8
+    TESObjectREFR* m8; // +0x8
 };
 
-struct Object2
+struct TESObjectREFR
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -5535,16 +5535,16 @@ void* std_Func_impl_scalar_deleting_dtor_SingleObjectRefrHandleArgument(Object* 
 // @f4 0x141310010
 namespace ns_std_Func_impl_scalar_deleting_dtor_TopicInfoEventArguments {
 struct Object;
-struct Object2;
+struct TESObjectREFR;
 struct Object3;
 
 struct Object
 {
     void* m0; // +0x0
-    Object2* m8; // +0x8
+    TESObjectREFR* m8; // +0x8
 };
 
-struct Object2
+struct TESObjectREFR
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -6492,14 +6492,14 @@ void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_GetThreadScrapHeap(void*);
 void* ScrapHeap_Allocate(void*, int, int);
 
-struct Ref {
+struct TESObjectREFR {
     uint8_t pad0[0x28];
-    uint32_t count;
+    uint32_t m_uiRefCount;
 };
 
 struct Entry {
     void* vtable;
-    Ref* ref;
+    TESObjectREFR* ref;
     uint8_t flag;
     uint8_t pad11[0x7];
     uint64_t extra;
@@ -6527,10 +6527,10 @@ void* std_Func_impl_Copy_TopicInfoEventArguments(Entry* src, void* mem)
     {
         dst->vtable = std_Func_impl_vftable_TopicInfoEventArguments;
         dst->ref = src->ref;
-        Ref* r = src->ref;
+        TESObjectREFR* r = src->ref;
         if (r != nullptr)
         {
-            _InterlockedIncrement((long*)&r->count);
+            _InterlockedIncrement((long*)&r->m_uiRefCount);
         }
         dst->ref = r;
         dst->flag = src->flag;

@@ -483,11 +483,11 @@ bool BSWaterShader::SetupTechnique(unsigned int auiCurrentPass) {
 
 // @f4 0x14288c850
 namespace ns_BSWaterShader_SetupMaterial {
-struct WaterColor {
+struct NiColorA {
     float r, g, b, a;
 
-    WaterColor operator*(const WaterColor &other) const {
-        WaterColor result = *this;
+    NiColorA operator*(const NiColorA &other) const {
+        NiColorA result = *this;
         result.r *= other.r;
         result.g *= other.g;
         result.b *= other.b;
@@ -500,8 +500,8 @@ struct BSShaderMaterial {
     char materialState[0x58];
 };
 struct BSWaterShaderMaterial : BSShaderMaterial {
-    WaterColor shallow, deep, reflection, alternateShallow, refraction, specular;
-    WaterColor surface, waveParameters[4], textureParameters[3], depthParameters;
+    NiColorA shallow, deep, reflection, alternateShallow, refraction, specular;
+    NiColorA surface, waveParameters[4], textureParameters[3], depthParameters;
 };
 struct BSWaterShader {
     char shaderState[0x11c];
@@ -515,8 +515,8 @@ struct WaterLayout {
 struct ConstantGroup {
     void *buffer;
     float *data;
-    WaterColor &at(unsigned char offset) {
-        return *reinterpret_cast<WaterColor *>(data + offset);
+    NiColorA &at(unsigned char offset) {
+        return *reinterpret_cast<NiColorA *>(data + offset);
     }
 };
 struct MappedResource {
@@ -552,8 +552,8 @@ extern WaterRenderer *BSGraphics_pDefaultContext;
 extern __declspec(thread) DeviceContext *BSGraphics_pContext;
 extern __declspec(thread) WaterRenderer *BSGraphics_pCurContext;
 extern WaterLayout *BSShader_pCurrentVertexShader, *BSShader_pCurrentPixelShader;
-extern WaterColor BSGraphics_Renderer_GetShaderConstantPointer_tmp_2, BSWaterShaderProperty_WaterColorMult;
-extern WaterColor BSWaterShader_HorizonSkyColor, BSWaterShader_LowerSkyColor, BSWaterShader_UpperSkyColor, BSWaterShader_WorldSpaceDeepWaterColor;
+extern NiColorA BSGraphics_Renderer_GetShaderConstantPointer_tmp_2, BSWaterShaderProperty_WaterColorMult;
+extern NiColorA BSWaterShader_HorizonSkyColor, BSWaterShader_LowerSkyColor, BSWaterShader_UpperSkyColor, BSWaterShader_WorldSpaceDeepWaterColor;
 extern bool BSWaterShader_bUnderWater;
 extern void BSGraphics_CheckCurrentThread();
 extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_VertexShader(WaterRenderer *, WaterLayout *, unsigned);
@@ -563,7 +563,7 @@ extern void BSGraphics_Renderer_FlushConstantGroup(ShaderManager *, ConstantGrou
 static inline WaterBindings &currentBindings() {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->bindings : BSGraphics_pDefaultContext->bindings;
 }
-static inline void copyConstant(ConstantGroup &group, unsigned char slot, const WaterColor &value) {
+static inline void copyConstant(ConstantGroup &group, unsigned char slot, const NiColorA &value) {
     if (slot != 255)
         group.at(slot) = value;
 }
@@ -598,9 +598,9 @@ void BSWaterShader::SetupMaterial(const BSShaderMaterial *material) {
                 unsigned char second = BSShader_pCurrentPixelShader->offsets[5];
                 unsigned char third = BSShader_pCurrentPixelShader->offsets[6];
                 unsigned char first = BSShader_pCurrentPixelShader->offsets[4];
-                WaterColor &lo = first != 255 ? pixel->at(first) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
-                WaterColor &mid = pixel->at(second);
-                WaterColor &hi = pixel->at(third);
+                NiColorA &lo = first != 255 ? pixel->at(first) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+                NiColorA &mid = pixel->at(second);
+                NiColorA &hi = pixel->at(third);
                 if (technique & 32) {
                     lo = water.reflection * BSWaterShaderProperty_WaterColorMult;
                     mid = water.reflection * BSWaterShaderProperty_WaterColorMult;
@@ -625,7 +625,7 @@ void BSWaterShader::SetupMaterial(const BSShaderMaterial *material) {
             copyConstant(*pixel, BSShader_pCurrentPixelShader->offsets[21], water.waveParameters[3]);
             unsigned char slot = BSShader_pCurrentPixelShader->offsets[1];
             if (slot != 255) {
-                WaterColor &color = pixel->at(slot);
+                NiColorA &color = pixel->at(slot);
                 if (BSWaterShader_bUnderWater)
                     color = water.alternateShallow * BSWaterShaderProperty_WaterColorMult;
                 else
@@ -758,16 +758,16 @@ static inline RenderStateBlock& StateOf(RenderContext* current)
     return RenderField<RenderStateBlock>(BSGraphics_pDefaultContext, stateOffset);
 }
 
-struct WaterPassData {
+struct BSRenderPass {
     uint32_t& Flags() { return RenderField<uint32_t>(this, 0x48); }
 };
 
 struct BSWaterShader {
     uint32_t& Options() { return RenderField<uint32_t>(this, 0x11c); }
-    void RestoreGeometry(WaterPassData* pass);
+    void RestoreGeometry(BSRenderPass* pass);
 };
 
-void BSWaterShader::RestoreGeometry(WaterPassData* pass)
+void BSWaterShader::RestoreGeometry(BSRenderPass* pass)
 {
     uint32_t flags = pass->Flags();
     uint32_t options = Options();

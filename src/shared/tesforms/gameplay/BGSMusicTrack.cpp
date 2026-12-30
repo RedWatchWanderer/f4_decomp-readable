@@ -113,13 +113,13 @@ BGSMusicTrack::BGSMusicTrack() : m10(0) {}
 
 // @f4 0x1404ba1f0
 namespace ns_BGSMusicTrack_dtor {
-struct Object;
+struct BGSMusicTrack;
 
-struct Object
+struct BGSMusicTrack
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned __int64 u10;
+	unsigned __int64 pConditions;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -129,9 +129,9 @@ extern void* BSIMusicTrack_vftable[];
 void TESCondition_dtor(unsigned __int64);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BGSMusicTrack_dtor(Object* apThis)
+void BGSMusicTrack_dtor(BGSMusicTrack* apThis)
 {
-	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 u102 = apThis->pConditions;
 	apThis->pVtable = BGSMusicTrack_vftable;
 	if (u102)
 	{
@@ -175,12 +175,12 @@ bool BGSMusicTrack_IsConditionChunk(void*, uint32_t value2)
 
 // @f4 0x1404ba2b0
 namespace ns_BGSMusicTrack_LoadConditions {
-struct Object;
+struct BGSMusicTrack;
 
-struct Object
+struct BGSMusicTrack
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pConditions;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -190,9 +190,9 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 TESCondition_ctor(unsigned __int64);
 void TESCondition_LoadCompact(unsigned __int64, unsigned __int64);
 
-void BGSMusicTrack_LoadConditions(Object* apThis, unsigned __int64 auiArg1)
+void BGSMusicTrack_LoadConditions(BGSMusicTrack* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 u102 = apThis->pConditions;
 	if (u102)
 	{
 	TESCondition_dtor(u102);
@@ -214,7 +214,7 @@ void BGSMusicTrack_LoadConditions(Object* apThis, unsigned __int64 auiArg1)
 	unsigned __int64 r5 = TESCondition_ctor(r4);
 	v1 = r5;
 	}
-	apThis->u10 = v1;
+	apThis->pConditions = v1;
 	TESCondition_LoadCompact(v1, auiArg1);
 }
 }   // namespace ns_BGSMusicTrack_LoadConditions

@@ -66,18 +66,18 @@ void hkFourTransposedPointsf::setTransformedInverseDir(const hkMatrix3f& m, cons
 namespace ns_hkFourTransposedPointsf_setTransformedInversePos {
 void hkFourTransposedPointsf_setTransformedInverseDir(void* object, void* origin, void* offset);
 
-struct Vec
+struct hkFourTransposedPointsf
 {
     __declspec(align(16)) float components[4];
 };
 
-struct Object
+struct hkTransformf
 {
     uint8_t unk000[0x30];
     __declspec(align(16)) float position[4];
 };
 
-void hkFourTransposedPointsf_setTransformedInversePos(void* object, Object* actor, Vec* target)
+void hkFourTransposedPointsf_setTransformedInversePos(void* object, hkTransformf* actor, hkFourTransposedPointsf* target)
 {
     __m128 origin = *(__m128*)actor->position;
     __m128 a = _mm_shuffle_ps(origin, origin, 0);
@@ -277,7 +277,7 @@ void hkFourTransposedPointsf::_setTransformedInverseDir(hkMatrix3f const& m, hkF
 namespace ns_hkFourTransposedPointsf_setTransformedInversePos_2 {
 void hkFourTransposedPointsf_setTransformedInverseDir(void* object, void* origin, void* offset);
 
-struct Vec
+struct hkFourTransposedPointsf
 {
     __declspec(align(16)) float components[4];
 };
@@ -288,7 +288,7 @@ struct Actor
     __declspec(align(16)) float position[4];
 };
 
-void hkFourTransposedPointsf_setTransformedInversePos_2(void* object, Actor* actor, Vec* target)
+void hkFourTransposedPointsf_setTransformedInversePos_2(void* object, Actor* actor, hkFourTransposedPointsf* target)
 {
     __m128 origin = *(__m128*)actor->position;
     __m128 a = _mm_shuffle_ps(origin, origin, 0);

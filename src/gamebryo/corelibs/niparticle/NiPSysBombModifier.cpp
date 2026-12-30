@@ -13,10 +13,10 @@
 
 // @f4 0x141c6a790
 namespace ns_NiPSysBombModifier_CopyMembers {
-struct Object;
+struct NiPSysBombModifier;
 struct Arg1;
 
-struct Object
+struct NiPSysBombModifier
 {
 	char pad00[0x38];
 	unsigned int u38;
@@ -25,7 +25,7 @@ struct Object
 	unsigned int u44;
 	unsigned int u48;
 	unsigned int u4c;
-	unsigned int u50;
+	unsigned int m_eSymmType;
 };
 
 struct Arg1
@@ -42,7 +42,7 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysBombModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiPSysBombModifier_CopyMembers(NiPSysBombModifier* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
 	apArg1->u38 = apThis->u38;
@@ -51,7 +51,7 @@ void NiPSysBombModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u44 = apThis->u44;
 	apArg1->u48 = apThis->u48;
 	apArg1->u4c = apThis->u4c;
-	unsigned int u502 = apThis->u50;
+	unsigned int u502 = apThis->m_eSymmType;
 	apArg1->u50 = u502;
 }
 }   // namespace ns_NiPSysBombModifier_CopyMembers
@@ -114,24 +114,24 @@ void NiPSysBombModifier_LoadBinary(NiPSysBombModifier* self, NiStream* stream)
 
 // @f4 0x141c6a8a0
 namespace ns_NiPSysBombModifier_LinkObject {
-struct Object;
+struct NiPSysBombModifier;
 
-struct Object
+struct NiPSysBombModifier
 {
 	char pad00[0x30];
-	unsigned __int64 u30;
+	unsigned __int64 m_pkBombObj;
 };
 
 unsigned __int64 NiPSysModifier_LinkObject();
 unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 
-void NiPSysBombModifier_LinkObject(Object* apThis, unsigned __int64 auiArg1)
+void NiPSysBombModifier_LinkObject(NiPSysBombModifier* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
 	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(auiArg1);
 	unsigned __int64 v1 = objectFromLinkID;
-	apThis->u30 = v1;
+	apThis->m_pkBombObj = v1;
 }
 }   // namespace ns_NiPSysBombModifier_LinkObject
 
@@ -411,7 +411,7 @@ void CreateNS_NiPSysBombModifier_Create(void)
 
 // @f4 0x141c6b390
 namespace ns_NiBinaryStreamLoadEnum_NiPSysBombModifier_DecayType {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -420,18 +420,18 @@ struct Stream
 	virtual void F4();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiPSysBombModifier_DecayType(Stream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiPSysBombModifier_DecayType(NiBinaryStream* apThis, void* apValue)
 {
-	apThis->iPos += apThis->Read(apValue, 4);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysBombModifier_DecayType
 
 // @f4 0x141c6b3b0
 namespace ns_NiBinaryStreamLoadEnum_NiPSysBombModifier_SymmType {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -440,12 +440,12 @@ struct Stream
 	virtual void F4();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiPSysBombModifier_SymmType(Stream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiPSysBombModifier_SymmType(NiBinaryStream* apThis, void* apValue)
 {
-	apThis->iPos += apThis->Read(apValue, 4);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysBombModifier_SymmType
 
@@ -539,15 +539,15 @@ void Reader::NiStreamLoadEnum_NiPSysBombModifier_SymmType(void* value)
 
 // @f4 0x141c6b470
 namespace ns_NiStreamSaveEnum_NiPSysBombModifier_DecayType {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiPSysBombModifier_DecayType(Object* object, void* context)
+void NiStreamSaveEnum_NiPSysBombModifier_DecayType(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -555,15 +555,15 @@ void NiStreamSaveEnum_NiPSysBombModifier_DecayType(Object* object, void* context
 
 // @f4 0x141c6b4a0
 namespace ns_NiStreamSaveEnum_NiPSysBombModifier_SymmType {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiPSysBombModifier_SymmType(Object* object, void* context)
+void NiStreamSaveEnum_NiPSysBombModifier_SymmType(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }

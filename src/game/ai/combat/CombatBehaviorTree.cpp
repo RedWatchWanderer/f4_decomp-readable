@@ -437,10 +437,10 @@ ConstructedObject* CombatBehaviorTreeRootNode_ctor(ConstructedObject* object)
 
 // @f4 0x1410c9c20
 namespace ns_CombatBehaviorTree_TreeBuilder_ctor {
-struct Object;
+struct TreeBuilder;
 struct Elem1_0;
 
-struct Object
+struct TreeBuilder
 {
 	BSTArrayHeapAllocator k0;
 	BSTArrayBase k10;
@@ -454,7 +454,7 @@ struct Elem1_0
 void BSTArrayHeapAllocator_ctor();
 void BSTArrayBase_ctor(void*);
 
-Object* CombatBehaviorTree_TreeBuilder_ctor(Object* apThis, unsigned __int64 auiArg1)
+TreeBuilder* CombatBehaviorTree_TreeBuilder_ctor(TreeBuilder* apThis, unsigned __int64 auiArg1)
 {
 	BSTArrayHeapAllocator_ctor();
 	BSTArrayBase_ctor(&apThis->k10);
@@ -477,17 +477,17 @@ Object* CombatBehaviorTree_TreeBuilder_ctor(Object* apThis, unsigned __int64 aui
 
 // @f4 0x1410c9cb0
 namespace ns_CombatBehaviorTreeLinkNode_dtor {
-struct Object {
+struct CombatBehaviorTreeLinkNode {
     uint8_t pad0[0x28];
     uintptr_t vtable;
 };
 
-void BSFixedString_dtor(Object* obj);
-void CombatBehaviorTreeNode_dtor(Object* obj);
+void BSFixedString_dtor(CombatBehaviorTreeLinkNode* obj);
+void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeLinkNode* obj);
 
-void CombatBehaviorTreeLinkNode_dtor(Object* obj)
+void CombatBehaviorTreeLinkNode_dtor(CombatBehaviorTreeLinkNode* obj)
 {
-    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 0x28));
+    BSFixedString_dtor(reinterpret_cast<CombatBehaviorTreeLinkNode*>(reinterpret_cast<uintptr_t>(obj) + 0x28));
     CombatBehaviorTreeNode_dtor(obj);
 }
 }   // namespace ns_CombatBehaviorTreeLinkNode_dtor

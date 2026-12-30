@@ -343,13 +343,13 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct LocalItem {
+struct BSiStateData {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    LocalItem* data;  // 00
+    BSiStateData* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
@@ -362,7 +362,7 @@ void HavokArray::hkArray_dtor_BSIStateManagerModifier()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(BSiStateData)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -460,9 +460,9 @@ void* DeleteBSIStateManagerModifier(void* object, uint32_t flags) {
 
 // @f4 0x141f685a0
 namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate {
-struct Element { void* agent; void* collidable; };
+struct BSiStateData { void* agent; void* collidable; };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -472,17 +472,17 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
+    BSiStateData* data;
     int count;
     int capacity;
-    void hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(BSiStateData));
     data = 0;
     capacity = 0x80000000;
 }
@@ -535,12 +535,12 @@ void hkArray_clearAndDeallocate_BSIStateManagerModifier(PhysicsArrayStorage* arr
 // @f4 0x141f686f0
 namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_copyFromArray {
 // Reference: FNV Havok array assignment; explicit allocator and result-out ABI from target.
-struct Entry {void* first;void* second;};
-inline void Copy(Entry* d,const Entry* p,int n){for(int i=0;i<n;++i)d[i]=p[i];}
-inline void Construct(Entry* d,int n,const Entry* p){for(int i=0;i<n;++i)::new(d+i) Entry(p[i]);}
+struct BSiStateData {void* first;void* second;};
+inline void Copy(BSiStateData* d,const BSiStateData* p,int n){for(int i=0;i<n;++i)d[i]=p[i];}
+inline void Construct(BSiStateData* d,int n,const BSiStateData* p){for(int i=0;i<n;++i)::new(d+i) BSiStateData(p[i]);}
 struct Heap;
 struct Array;
 extern void hkArrayUtil_reserve(int*,Heap&,Array*,int,int);
-struct Array {Entry* data;int count,capacity;Array& hkArrayBase_BSIStateManagerModifier_BSiStateData_copyFromArray(Heap&,const Array&);};
-Array& Array::hkArrayBase_BSIStateManagerModifier_BSiStateData_copyFromArray(Heap& heap,const Array& rhs){int old=count;int total=rhs.count;int common=total>old?old:total;int available=capacity&0x3fffffff;if(available<total){int twice=2*available;int target=total<twice?twice:total;int result;hkArrayUtil_reserve(&result,heap,this,target,sizeof(Entry));}Copy(data,rhs.data,common);Construct(data+common,total-common,rhs.data+common);count=total;return *this;}
+struct Array {BSiStateData* data;int count,capacity;Array& hkArrayBase_BSIStateManagerModifier_BSiStateData_copyFromArray(Heap&,const Array&);};
+Array& Array::hkArrayBase_BSIStateManagerModifier_BSiStateData_copyFromArray(Heap& heap,const Array& rhs){int old=count;int total=rhs.count;int common=total>old?old:total;int available=capacity&0x3fffffff;if(available<total){int twice=2*available;int target=total<twice?twice:total;int result;hkArrayUtil_reserve(&result,heap,this,target,sizeof(BSiStateData));}Copy(data,rhs.data,common);Construct(data+common,total-common,rhs.data+common);count=total;return *this;}
 }   // namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_copyFromArray

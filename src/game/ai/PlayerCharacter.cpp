@@ -344,7 +344,7 @@ void Bounty_UnregisterSink(Object* object)
 // @f4 0x140e95c20
 namespace ns_Bounty_NotifyOfBounty {
 // src: reasoned layout from this function: the record passed on
-struct PointerIntsArgument {
+struct Event {
     void* pointer;    // 00
     int32_t first;    // 08
     int32_t second;   // 0C
@@ -352,12 +352,12 @@ struct PointerIntsArgument {
 
 class TripleHandler;
 TripleHandler* Bounty_QEventSource();                                              // the handler
-void BSTEventSource_Bounty_Event_Notify(TripleHandler* handler, PointerIntsArgument* argument);   // takes the record
+void BSTEventSource_Bounty_Event_Notify(TripleHandler* handler, Event* argument);   // takes the record
 
 // src: the function's name is not known. Passes the three arguments, as one record, to the handler from Bounty_QEventSource.
 void Bounty_NotifyOfBounty(void* pointer, int32_t first, int32_t second)
 {
-    PointerIntsArgument argument = { pointer, first, second };
+    Event argument = { pointer, first, second };
     BSTEventSource_Bounty_Event_Notify(Bounty_QEventSource(), &argument);
 }
 }   // namespace ns_Bounty_NotifyOfBounty
@@ -1253,19 +1253,19 @@ void PlayerDifficultySettingChanged_UnregisterSink(Object* object)
 // @f4 0x140e96880
 namespace ns_PlayerDifficultySettingChanged_NotifyOfPlayerDifficultySettingChanged {
 // src: reasoned layout from this function: the pair passed on
-struct IntPairArgument {
+struct Event {
     int32_t first;    // 00
     int32_t second;   // 04
 };
 
 class PairHandler;
 PairHandler* PlayerDifficultySettingChanged_QEventSource();                                          // the handler
-void BSTEventSource_PlayerDifficultySettingChanged_Event_Notify(PairHandler* handler, IntPairArgument* argument);   // takes the pair
+void BSTEventSource_PlayerDifficultySettingChanged_Event_Notify(PairHandler* handler, Event* argument);   // takes the pair
 
 // src: the function's name is not known. Passes the two arguments, as a pair, to the handler from PlayerDifficultySettingChanged_QEventSource.
 void PlayerDifficultySettingChanged_NotifyOfPlayerDifficultySettingChanged(int32_t first, int32_t second)
 {
-    IntPairArgument argument = { first, second };
+    Event argument = { first, second };
     BSTEventSource_PlayerDifficultySettingChanged_Event_Notify(PlayerDifficultySettingChanged_QEventSource(), &argument);
 }
 }   // namespace ns_PlayerDifficultySettingChanged_NotifyOfPlayerDifficultySettingChanged
@@ -1757,7 +1757,7 @@ void PlayerActiveEffectChanged_UnregisterSink(Object* object)
 // @f4 0x140e96f20
 namespace ns_PlayerActiveEffectChanged_Notify {
 // A reference-counted guard that keeps an object alive across a deferred callback.
-struct DeferredGuard
+struct ActiveEffect
 {
     volatile long refCount;     // 0x008 - atomic reference count (vtable at 0x000)
 
@@ -1765,18 +1765,18 @@ struct DeferredGuard
 };
 
 // State handed to the deferred-callback helper by address.
-struct GuardContext
+struct Event
 {
-    DeferredGuard* guard;   // 0x000
+    ActiveEffect* guard;   // 0x000
     unsigned int arg;       // 0x008
 };
 
-extern void* PlayerActiveEffectChanged_QEventSource(DeferredGuard* guard, unsigned int arg);
-extern void BSTEventSource_PlayerActiveEffectChanged_Event_Notify(void* result, GuardContext* context);
+extern void* PlayerActiveEffectChanged_QEventSource(ActiveEffect* guard, unsigned int arg);
+extern void BSTEventSource_PlayerActiveEffectChanged_Event_Notify(void* result, Event* context);
 
-void PlayerActiveEffectChanged_Notify(DeferredGuard* guard, unsigned int arg)
+void PlayerActiveEffectChanged_Notify(ActiveEffect* guard, unsigned int arg)
 {
-    GuardContext context;
+    Event context;
     context.guard = guard;
     if (guard)
     {
@@ -1785,7 +1785,7 @@ void PlayerActiveEffectChanged_Notify(DeferredGuard* guard, unsigned int arg)
     context.arg = arg;
     void* result = PlayerActiveEffectChanged_QEventSource(guard, arg);
     BSTEventSource_PlayerActiveEffectChanged_Event_Notify(result, &context);
-    DeferredGuard* held = context.guard;
+    ActiveEffect* held = context.guard;
     if (held)
     {
         if (_InterlockedDecrement(&held->refCount) == 0)
@@ -1926,9 +1926,9 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveFormBuffer* apSaveGameBuffer) const
 
 // @f4 0x140e971f0
 namespace ns_PLAYER_TARGET_LOC_LoadData {
-class TESWorldSpace:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);struct Point{float x,y,z;};struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);};
-struct Object{TESWorldSpace* world;void* field8;void* field10;Point field18,field24;void* field30;void* field38;void* field40;unsigned field48,field4c,field50;unsigned char field54,field55,field56,field57;bool enabled;void PLAYER_TARGET_LOC_LoadData(Buffer*);};
-void Object::PLAYER_TARGET_LOC_LoadData(Buffer* b){b->BGSLoadGameBuffer_LoadDataEndian(&enabled,1,1);if(enabled){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);world=dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(id));b->BGSLoadGameBuffer_LoadDataEndian(&field18,12,4);b->BGSLoadGameBuffer_LoadDataEndian(&field24,12,4);b->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&field48);b->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&field4c);b->BGSLoadGameBuffer_LoadDataEndian(&field54,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&field55,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&field56,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&field57,1,1);}}
+class TESWorldSpace:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);struct Point{float x,y,z;};struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);};
+struct PLAYER_TARGET_LOC{TESWorldSpace* world;void* field8;void* field10;Point field18,field24;void* field30;void* field38;void* field40;unsigned field48,field4c,field50;unsigned char field54,field55,field56,field57;bool enabled;void PLAYER_TARGET_LOC_LoadData(BGSLoadFormBuffer*);};
+void PLAYER_TARGET_LOC::PLAYER_TARGET_LOC_LoadData(BGSLoadFormBuffer* b){b->BGSLoadGameBuffer_LoadDataEndian(&enabled,1,1);if(enabled){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);world=dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(id));b->BGSLoadGameBuffer_LoadDataEndian(&field18,12,4);b->BGSLoadGameBuffer_LoadDataEndian(&field24,12,4);b->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&field48);b->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&field4c);b->BGSLoadGameBuffer_LoadDataEndian(&field54,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&field55,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&field56,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&field57,1,1);}}
 }   // namespace ns_PLAYER_TARGET_LOC_LoadData
 
 // @f4 0x140e97310
@@ -2005,18 +2005,18 @@ EventSource* PlayerCharacterQuestEvent_QEventSource()
 
 // @f4 0x140e97410
 namespace ns_PlayerCharacterQuestEvent_Notify {
-struct Values
+struct Event
 {
     uint32_t first;
     uint64_t second;
 };
 
 void* PlayerCharacterQuestEvent_QEventSource();
-void BSTEventSource_PlayerCharacterQuestEvent_Event_Notify(void* object, Values* values);
+void BSTEventSource_PlayerCharacterQuestEvent_Event_Notify(void* object, Event* values);
 
 void PlayerCharacterQuestEvent_Notify(uint32_t first, uint64_t second)
 {
-    Values values;
+    Event values;
     values.first = first;
     values.second = second;
     void* object = PlayerCharacterQuestEvent_QEventSource();
@@ -2035,12 +2035,12 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void* pDefLootBag;
 
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0xd80];
-    void* unk_d80;
+    void* pWeaponAmmoRef;
 };
 
-extern "C" void PlayerCharacter_CreateJunkContainer(Cls* self)
+extern "C" void PlayerCharacter_CreateJunkContainer(PlayerCharacter* self)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2052,31 +2052,31 @@ extern "C" void PlayerCharacter_CreateJunkContainer(Cls* self)
     } else {
         obj = nullptr;
     }
-    self->unk_d80 = obj;
+    self->pWeaponAmmoRef = obj;
     void** vtbl = *reinterpret_cast<void***>(obj);
     reinterpret_cast<void(*)(void*, uint32_t, bool)>(vtbl[0x41])(obj, 0x295, true);
-    void* p = self->unk_d80;
+    void* p = self->pWeaponAmmoRef;
     void** vtbl2 = *reinterpret_cast<void***>(p);
     reinterpret_cast<void(*)(void*, void*)>(vtbl2[0xaa])(p, pDefLootBag);
-    TESForm_SetTemporary(self->unk_d80);
-    TESObjectREFR_MakeInventoryChanges(self->unk_d80);
+    TESForm_SetTemporary(self->pWeaponAmmoRef);
+    TESObjectREFR_MakeInventoryChanges(self->pWeaponAmmoRef);
 }
 }   // namespace ns_PlayerCharacter_CreateJunkContainer
 
 // @f4 0x140e99520
 namespace ns_PlayerCharacter_IsSleepingorResting {
-struct Object
+struct PlayerCharacter
 {
     bool PlayerCharacter_IsSleepingorResting() const;
 
     uint8_t unk00[0xB6C];
-    uint32_t value; // 0xB6C
+    uint32_t uiSleepSeconds; // 0xB6C
 };
 
 // Whether the field is set.
-bool Object::PlayerCharacter_IsSleepingorResting() const
+bool PlayerCharacter::PlayerCharacter_IsSleepingorResting() const
 {
-    return value ? true : false;
+    return uiSleepSeconds ? true : false;
 }
 }   // namespace ns_PlayerCharacter_IsSleepingorResting
 
@@ -2454,19 +2454,19 @@ extern "C" bool PlayerCharacter_GetCannibal(PlayerCharacter_GetCannibal_Struct* 
 
 // @f4 0x140e99d50
 namespace ns_PlayerCharacter_GetVampireFeed {
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0x300];
-    void* ptr300;
+    void* pCurrentProcess;
     uint8_t unk308[0xaf5];
     uint8_t b0dfd;
     uint8_t b0dfe;
 };
 
-extern "C" bool PlayerCharacter_GetVampireFeed(Cls* self)
+extern "C" bool PlayerCharacter_GetVampireFeed(PlayerCharacter* self)
 {
     uint8_t al = self->b0dfe;
     if ((al & 1) != 0 || (self->b0dfd & 0x80) != 0 || (al & 2) != 0) {
-        void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->ptr300) + 0x20);
+        void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pCurrentProcess) + 0x20);
         if (p != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 0x24) == 0x25) {
             return true;
         }
@@ -2479,7 +2479,7 @@ extern "C" bool PlayerCharacter_GetVampireFeed(Cls* self)
 namespace ns_PlayerCharacter_InitiateWalkThroughDoor {
 struct Object;
 struct Object2;
-struct Object3;
+struct PlayerCharacter;
 struct Object4;
 
 struct Object
@@ -2493,7 +2493,7 @@ struct Object2
     unsigned char m88; // +0x88
 };
 
-struct Object3
+struct PlayerCharacter
 {
     virtual void vf0();
     virtual void vf1();
@@ -2747,9 +2747,9 @@ struct Object3
     virtual void vf249();
     virtual void* vf250(Object4*, int, unsigned char, unsigned char);
     uint8_t pad8[0x2f8];
-    void* m300; // +0x300
+    void* pCurrentProcess; // +0x300
     uint8_t pad308[0xa28];
-    void* md30; // +0xd30
+    void* pWalkThroughDoor; // +0xd30
     uint8_t padd38[0xc6];
     unsigned char mdfe; // +0xdfe
 };
@@ -2779,7 +2779,7 @@ void* AIProcess_ClearActionHeadTrackTarget(void*, void*, int);
 void* AIProcess_SetRunOncePackage(void*, int, void*);
 void* MovementControllerNPC_SetAIDriven(void*);
 
-void PlayerCharacter_InitiateWalkThroughDoor(Object3* apArg1, void* apArg2)
+void PlayerCharacter_InitiateWalkThroughDoor(PlayerCharacter* apArg1, void* apArg2)
 {
     unsigned char tmp[32];
     unsigned char tmp2[24];
@@ -2790,11 +2790,11 @@ void PlayerCharacter_InitiateWalkThroughDoor(Object3* apArg1, void* apArg2)
         Actor_StopSprinting(apArg1);
         BSTSingletonSDMBase_pinstanceS_PlayerControls->m88 = 0;
         apArg1->mdfe |= 2;
-        apArg1->md30 = apArg2;
+        apArg1->pWalkThroughDoor = apArg2;
         TESObjectREFR_SetNoCollision(apArg1, 1);
-        BGSOpenCloseForm_SetOpenState(apArg1->md30, 1, 0);
-        AIProcess_SetRunOncePackage(apArg1->m300, 0, apArg1);
-        AIProcess_ClearActionHeadTrackTarget(apArg1->m300, apArg1, 0);
+        BGSOpenCloseForm_SetOpenState(apArg1->pWalkThroughDoor, 1, 0);
+        AIProcess_SetRunOncePackage(apArg1->pCurrentProcess, 0, apArg1);
+        AIProcess_ClearActionHeadTrackTarget(apArg1->pCurrentProcess, apArg1, 0);
         Object4* result8 = (Object4*)TESPackage_CreatePackage(6);
         result8->m20 |= 6;
         PackageLocation_ctor(tmp);
@@ -2803,7 +2803,7 @@ void PlayerCharacter_InitiateWalkThroughDoor(Object3* apArg1, void* apArg2)
         TESPackage_SetPackageLocation(result8, tmp);
         PackageTarget_ctor(tmp2);
         TESPackage_SetPackageTarget(result8, tmp2);
-        AIProcess_ComputeLastTimeProcessed(apArg1->m300);
+        AIProcess_ComputeLastTimeProcessed(apArg1->pCurrentProcess);
         apArg1->vf250(result8, 0, 1, 0);
         PackageTarget_dtor(tmp2);
         PackageLocation_dtor(tmp);
@@ -2815,8 +2815,8 @@ void PlayerCharacter_InitiateWalkThroughDoor(Object3* apArg1, void* apArg2)
 namespace ns_PlayerCharacter_InitiateCannibalPackage {
 struct Object;
 struct Object2;
-struct Object3;
-struct Object4;
+struct PlayerCharacter;
+struct Actor;
 struct Object5;
 
 struct Object
@@ -2830,7 +2830,7 @@ struct Object2
     unsigned char m88;
 };
 
-struct Object3
+struct PlayerCharacter
 {
     virtual void vf0();
     virtual void vf1();
@@ -3089,10 +3089,10 @@ struct Object3
     void* __restrict m300;
     uint8_t pad308[0xaf6];
     unsigned char mdfe;
-    void PlayerCharacter_InitiateCannibalPackage(Object4* apArg2);
+    void PlayerCharacter_InitiateCannibalPackage(Actor* apArg2);
 };
 
-struct Object4
+struct Actor
 {
     uint8_t pad0[0xd0];
     __m128 md0;
@@ -3141,7 +3141,7 @@ void* MovementControllerNPC_SetAIDriven(void*);
 void* PlayerCamera_StartTempForced3rdPerson(void*);
 float NiPoint3_GetZAngleFromVector(void*);
 
-void Object3::PlayerCharacter_InitiateCannibalPackage(Object4* apArg2)
+void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
 {
     __m128 tmp;
     StackObj30 tmp2;
@@ -3452,22 +3452,22 @@ void PlayerCharacter::SetCurrentAmmoCount(uint32_t count, BGSEquipIndex equipInd
 
 // @f4 0x140e9be00
 namespace ns_PlayerCharacter_ReloadWeapon {
-struct Target
+struct TESAmmo
 {
     uint8_t unk000[0x168];
-    int32_t unk168;
+    int32_t data_uiHealth;
 };
 
 struct Source
 {
     uint8_t unk000[0x200];
-    Target* target;
+    TESAmmo* target;
 };
 
 struct Holder
 {
     uint8_t unk000[0x68];
-    Target* target;
+    TESAmmo* target;
 };
 
 struct Handle
@@ -3483,32 +3483,32 @@ struct Config
 };
 
 
-struct Self
+struct PlayerCharacter
 {
     uint8_t unk000[0xd80];
-    void* callback;
-    int32_t count;
+    void* pWeaponAmmoRef;
+    int32_t EquippingAmmoCount;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern Config* BSTSingletonSDMBase_pinstanceS_VATS;
-extern Target* AmmoJunkJet_DO_pForm;
+extern TESAmmo* AmmoJunkJet_DO_pForm;
 extern int32_t BGSEquipIndex_DEFAULT;
 
-extern "C" bool TESAmmo_GetReloadsWithAmmoRef(Target* target);
+extern "C" bool TESAmmo_GetReloadsWithAmmoRef(TESAmmo* target);
 extern "C" void* InterfaceStrings_QVATSMenu();
 extern "C" bool UI_GetMenuOpen_BSFixedString(void* owner, void* item);
 extern "C" void ContainerMenu_OpenContainerMenu(void* callback, int32_t mode, int32_t flags);
-extern "C" bool Actor_ReloadWeapon(Self* self, Handle* handle, BGSEquipIndex value);
-extern "C" unsigned int Actor_GetCurrentAmmoCount(Self* self, int32_t id);
-extern "C" void Actor_SetCurrentAmmoCount(Self* self, int32_t id, unsigned int count);
+extern "C" bool Actor_ReloadWeapon(PlayerCharacter* self, Handle* handle, BGSEquipIndex value);
+extern "C" unsigned int Actor_GetCurrentAmmoCount(PlayerCharacter* self, int32_t id);
+extern "C" void Actor_SetCurrentAmmoCount(PlayerCharacter* self, int32_t id, unsigned int count);
 extern "C" void SendHUDMessage_OnPlayerReloaded();
 
-bool PlayerCharacter_ReloadWeapon(Self* self, Handle* handle, BGSEquipIndex value)
+bool PlayerCharacter_ReloadWeapon(PlayerCharacter* self, Handle* handle, BGSEquipIndex value)
 {
     Source* first = handle->first;
     bool result = false;
-    Target* target = first != nullptr
+    TESAmmo* target = first != nullptr
         ? (handle->second != nullptr ? handle->second->target : first->target)
         : nullptr;
 
@@ -3519,19 +3519,19 @@ bool PlayerCharacter_ReloadWeapon(Self* self, Handle* handle, BGSEquipIndex valu
         if (!UI_GetMenuOpen_BSFixedString(owner, item) || BSTSingletonSDMBase_pinstanceS_VATS->unk40 != 0)
         {
             int32_t mode = target == AmmoJunkJet_DO_pForm ? 5 : 7;
-            ContainerMenu_OpenContainerMenu(self->callback, mode, 0);
+            ContainerMenu_OpenContainerMenu(self->pWeaponAmmoRef, mode, 0);
             result = true;
         }
     }
     else
     {
         result = Actor_ReloadWeapon(self, handle, value);
-        if (self->count >= 0 && target != nullptr && target->unk168 == 0)
+        if (self->EquippingAmmoCount >= 0 && target != nullptr && target->data_uiHealth == 0)
         {
             unsigned int limit = Actor_GetCurrentAmmoCount(self, BGSEquipIndex_DEFAULT);
-            int32_t count = self->count;
+            int32_t count = self->EquippingAmmoCount;
             Actor_SetCurrentAmmoCount(self, BGSEquipIndex_DEFAULT, limit < (unsigned int)count ? limit : (unsigned int)count);
-            self->count = -1;
+            self->EquippingAmmoCount = -1;
         }
     }
 
@@ -3753,12 +3753,12 @@ extern "C" void Actor_SetLifeState(void* self);
 extern "C" void* PlayerLifeStateChanged_QEventSource();
 extern "C" void BSTEventSource_PlayerLifeStateChanged_Event_Notify(void* self, uint32_t* value);
 
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0x130];
     uint32_t flags130;
 };
 
-extern "C" void PlayerCharacter_SetLifeState(Cls* self)
+extern "C" void PlayerCharacter_SetLifeState(PlayerCharacter* self)
 {
     Actor_SetLifeState(self);
     uint32_t value = (self->flags130 >> 0x11) & 0xF;
@@ -3769,75 +3769,75 @@ extern "C" void PlayerCharacter_SetLifeState(Cls* self)
 
 // @f4 0x140e9c100
 namespace ns_PlayerCharacter_RequestPositionPlayer {
-struct Settings {
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint32_t unk18;
-	uint32_t unk1c;
-	uint32_t unk20;
-	uint32_t unk24;
-	uint32_t unk28;
-	uint32_t unk2c;
-	uint64_t unk30;
-	uint64_t unk38;
-	uint64_t unk40;
-	uint32_t unk48;
-	uint32_t unk4c;
-	uint32_t unk50;
-	uint8_t unk54;
-	uint8_t unk55;
-	uint8_t unk56;
-	uint8_t unk57;
-	uint8_t unk58;
+struct PLAYER_TARGET_LOC {
+	uint64_t pWorld;
+	uint64_t pInterior;
+	uint64_t pTransitionTel;
+	uint32_t Location_x;
+	uint32_t Location_y;
+	uint32_t Location_z;
+	uint32_t Angle_x;
+	uint32_t Angle_y;
+	uint32_t Angle_z;
+	uint64_t pWalkThroughDoor;
+	uint64_t pfnArrivalFunc;
+	uint64_t iArrivalFuncData;
+	uint32_t hFurnitureRef;
+	uint32_t hFastTravelMarker;
+	uint32_t fFastTravelDist;
+	uint8_t bResetWeather;
+	uint8_t bAllowAutoSave;
+	uint8_t bPreventLoadMenu;
+	uint8_t bSkyTransition;
+	uint8_t bIsValid;
 };
 
-struct Holder {
+struct PlayerCharacter {
 	uint8_t unk000[0x8e8];
-	uint64_t unk8e8;
-	uint64_t unk8f0;
-	uint64_t unk8f8;
-	uint32_t unk900;
-	uint32_t unk904;
-	uint32_t unk908;
-	uint32_t unk90c;
-	uint32_t unk910;
-	uint32_t unk914;
-	uint64_t unk918;
-	uint64_t unk920;
-	uint64_t unk928;
-	uint32_t unk930;
-	uint32_t unk934;
-	uint32_t unk938;
-	uint8_t unk93c;
-	uint8_t unk93d;
-	uint8_t unk93e;
-	uint8_t unk93f;
-	uint8_t unk940;
+	uint64_t kQueuedTargetLoc_pWorld;
+	uint64_t kQueuedTargetLoc_pInterior;
+	uint64_t kQueuedTargetLoc_pTransitionTel;
+	uint32_t kQueuedTargetLoc_Location_x;
+	uint32_t kQueuedTargetLoc_Location_y;
+	uint32_t kQueuedTargetLoc_Location_z;
+	uint32_t kQueuedTargetLoc_Angle_x;
+	uint32_t kQueuedTargetLoc_Angle_y;
+	uint32_t kQueuedTargetLoc_Angle_z;
+	uint64_t kQueuedTargetLoc_pWalkThroughDoor;
+	uint64_t kQueuedTargetLoc_pfnArrivalFunc;
+	uint64_t kQueuedTargetLoc_iArrivalFuncData;
+	uint32_t kQueuedTargetLoc_hFurnitureRef;
+	uint32_t kQueuedTargetLoc_hFastTravelMarker;
+	uint32_t kQueuedTargetLoc_fFastTravelDist;
+	uint8_t kQueuedTargetLoc_bResetWeather;
+	uint8_t kQueuedTargetLoc_bAllowAutoSave;
+	uint8_t kQueuedTargetLoc_bPreventLoadMenu;
+	uint8_t kQueuedTargetLoc_bSkyTransition;
+	uint8_t kQueuedTargetLoc_bIsValid;
 };
 
-void PlayerCharacter_RequestPositionPlayer(Holder* holder, const Settings* settings)
+void PlayerCharacter_RequestPositionPlayer(PlayerCharacter* holder, const PLAYER_TARGET_LOC* settings)
 {
-	holder->unk8e8 = settings->unk00;
-	holder->unk8f0 = settings->unk08;
-	holder->unk8f8 = settings->unk10;
-	holder->unk900 = settings->unk18;
-	holder->unk904 = settings->unk1c;
-	holder->unk908 = settings->unk20;
-	holder->unk90c = settings->unk24;
-	holder->unk910 = settings->unk28;
-	holder->unk914 = settings->unk2c;
-	holder->unk918 = settings->unk30;
-	holder->unk920 = settings->unk38;
-	holder->unk928 = settings->unk40;
-	holder->unk930 = settings->unk48;
-	holder->unk934 = settings->unk4c;
-	holder->unk938 = settings->unk50;
-	holder->unk93c = settings->unk54;
-	holder->unk93d = settings->unk55;
-	holder->unk93e = settings->unk56;
-	holder->unk93f = settings->unk57;
-	holder->unk940 = settings->unk58;
+	holder->kQueuedTargetLoc_pWorld = settings->pWorld;
+	holder->kQueuedTargetLoc_pInterior = settings->pInterior;
+	holder->kQueuedTargetLoc_pTransitionTel = settings->pTransitionTel;
+	holder->kQueuedTargetLoc_Location_x = settings->Location_x;
+	holder->kQueuedTargetLoc_Location_y = settings->Location_y;
+	holder->kQueuedTargetLoc_Location_z = settings->Location_z;
+	holder->kQueuedTargetLoc_Angle_x = settings->Angle_x;
+	holder->kQueuedTargetLoc_Angle_y = settings->Angle_y;
+	holder->kQueuedTargetLoc_Angle_z = settings->Angle_z;
+	holder->kQueuedTargetLoc_pWalkThroughDoor = settings->pWalkThroughDoor;
+	holder->kQueuedTargetLoc_pfnArrivalFunc = settings->pfnArrivalFunc;
+	holder->kQueuedTargetLoc_iArrivalFuncData = settings->iArrivalFuncData;
+	holder->kQueuedTargetLoc_hFurnitureRef = settings->hFurnitureRef;
+	holder->kQueuedTargetLoc_hFastTravelMarker = settings->hFastTravelMarker;
+	holder->kQueuedTargetLoc_fFastTravelDist = settings->fFastTravelDist;
+	holder->kQueuedTargetLoc_bResetWeather = settings->bResetWeather;
+	holder->kQueuedTargetLoc_bAllowAutoSave = settings->bAllowAutoSave;
+	holder->kQueuedTargetLoc_bPreventLoadMenu = settings->bPreventLoadMenu;
+	holder->kQueuedTargetLoc_bSkyTransition = settings->bSkyTransition;
+	holder->kQueuedTargetLoc_bIsValid = settings->bIsValid;
 }
 }   // namespace ns_PlayerCharacter_RequestPositionPlayer
 
@@ -3998,12 +3998,12 @@ extern "C" void MemoryLevelManager_EndMemoryFree(void* self, void* flags);
 extern "C" void* pPlayer_2;
 extern "C" void* tes_2;
 
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0xb8];
-    void* unk_b8;
+    void* pParentCell;
 };
 
-extern "C" void PlayerCharacter_ClearCellsIfTargetNotLoaded(Cls* self, void* arg)
+extern "C" void PlayerCharacter_ClearCellsIfTargetNotLoaded(PlayerCharacter* self, void* arg)
 {
     if (arg != nullptr) {
         void* r = TESObjectCELL_Get3D(arg);
@@ -4012,12 +4012,12 @@ extern "C" void PlayerCharacter_ClearCellsIfTargetNotLoaded(Cls* self, void* arg
         }
     }
 
-    void* rdi = self->unk_b8;
+    void* rdi = self->pParentCell;
     if (rdi != nullptr) {
         TESObjectCELL_RemoveReference(rdi, pPlayer_2);
-        self->unk_b8 = rdi;
+        self->pParentCell = rdi;
         TES_DetachAllCells(tes_2);
-        self->unk_b8 = nullptr;
+        self->pParentCell = nullptr;
         void** vtbl = *reinterpret_cast<void***>(pPlayer_2);
         reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x84])(pPlayer_2, 0);
     }
@@ -4452,19 +4452,19 @@ void PlayerCharacter::ModifyMovementData(float deltaTime, NiPoint3& translation,
 
 // @f4 0x140e9eb70
 namespace ns_PlayerCharacter_SelectPerk {
-struct Node {
+struct BGSPerk {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
-    uint16_t unk18;
-    uint8_t unk1a;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     uint8_t unk1b;
     uint8_t unk1c;
     uint8_t unk1d;
     uint8_t unk1e;
     uint8_t unk1f;
     uint8_t unk20[0x60];
-    Node* unk80;
+    BGSPerk* pNextPerk;
 };
 
 extern uint8_t* pPlayer_2;
@@ -4472,19 +4472,19 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEvent;
 
-Node* TESForm_GetFormByNumericID(int id);
-void Actor_AddPerk(void* a, Node* node, int zero);
+BGSPerk* TESForm_GetFormByNumericID(int id);
+void Actor_AddPerk(void* a, BGSPerk* node, int zero);
 void* BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(void* a, void* b);
 void BSTEventSource_PerkPointIncreaseEvent_Notify(void* a, uint8_t* b);
 
 void PlayerCharacter_SelectPerk(void* self, int id, uint32_t depth)
 {
-    Node* node = TESForm_GetFormByNumericID(id);
-    if (!node || node->unk1a != 0x5f)
+    BGSPerk* node = TESForm_GetFormByNumericID(id);
+    if (!node || node->cFormType != 0x5f)
         return;
 
     for (uint32_t i = 0; node && i < depth; ++i)
-        node = node->unk80;
+        node = node->pNextPerk;
 
     if (!node)
         return;
@@ -4790,10 +4790,10 @@ void PlayerCharacter::UpdateAlpha()
 
 // @f4 0x140e9f180
 namespace ns_PlayerCharacter_AddPlayerRemoveItemEvent {
-struct HitEvent {
+struct BGSRemoveFromPlayerEvent {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pLocation;
+    uint64_t pItemBase;
     uint64_t unk18;
 };
 
@@ -4802,22 +4802,22 @@ struct Weapon;
 struct Projectile;
 struct EventSource;
 uint32_t TESValueForm_GetFormValue(Actor* actor, void* unused);
-void BGSRemoveFromPlayerEvent_ctor(HitEvent* event, void* c, void* b, void* weapon, Actor* actor, uint32_t flags, uint32_t id);
+void BGSRemoveFromPlayerEvent_ctor(BGSRemoveFromPlayerEvent* event, void* c, void* b, void* weapon, Actor* actor, uint32_t flags, uint32_t id);
 EventSource* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-void BGSStoryEventManager_AddEvent(EventSource* source, uint32_t type, HitEvent* event);
+void BGSStoryEventManager_AddEvent(EventSource* source, uint32_t type, BGSRemoveFromPlayerEvent* event);
 extern uint32_t BGSRemoveFromPlayerEvent_uiIndex;
 
-struct HitSource;
-void* TESObjectREFR_GetCurrentLocation(HitSource* source);
+struct PlayerCharacter;
+void* TESObjectREFR_GetCurrentLocation(PlayerCharacter* source);
 
-struct HitSource {
+struct PlayerCharacter {
     void PlayerCharacter_AddPlayerRemoveItemEvent(Actor* actor, void* b, void* c, uint32_t flags);
 };
 
 // Builds a hit event for the actor and dispatches it.
-void HitSource::PlayerCharacter_AddPlayerRemoveItemEvent(Actor* actor, void* b, void* c, uint32_t flags) {
+void PlayerCharacter::PlayerCharacter_AddPlayerRemoveItemEvent(Actor* actor, void* b, void* c, uint32_t flags) {
     uint32_t id = TESValueForm_GetFormValue(actor, 0);
-    HitEvent event;
+    BGSRemoveFromPlayerEvent event;
     BGSRemoveFromPlayerEvent_ctor(&event, c, b, TESObjectREFR_GetCurrentLocation(this), actor, flags, id);
     BGSStoryEventManager_AddEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSRemoveFromPlayerEvent_uiIndex, &event);
 }
@@ -4876,11 +4876,11 @@ struct Vtbl {
     void* (__fastcall* fn168)(void* self, uint8_t flag);
 };
 
-struct Obj {
+struct NiAVObject {
     Vtbl* vtable;
 };
 
-extern "C" void PlayerCharacter_Setup3rdPerson3D(void* a, Obj* obj, uint8_t flag)
+extern "C" void PlayerCharacter_Setup3rdPerson3D(void* a, NiAVObject* obj, uint8_t flag)
 {
     if (obj == nullptr) {
         return;
@@ -5061,11 +5061,11 @@ struct SelfVtbl
 };
 
 // The object.  src: reasoned name
-struct Self
+struct PlayerCharacter
 {
     SelfVtbl* m_pVtbl;  // 0x00
     char pad008[0xb70];
-    void* m_pB78;       // 0xb78
+    void* sp1stPerson3D;       // 0xb78
 };
 
 // Returns the current input target.  src: reasoned name
@@ -5073,10 +5073,10 @@ extern "C" void* TESObjectREFR_Get3D(void* aSelf);
 
 // Returns the current target when the object is ready, otherwise the stored one.
 // src: reasoned name
-void* PlayerCharacter_GetCurrent3D(Self* self)
+void* PlayerCharacter_GetCurrent3D(PlayerCharacter* self)
 {
     if (!self->m_pVtbl->m_pfn470(self))
-        return self->m_pB78;
+        return self->sp1stPerson3D;
 
     return TESObjectREFR_Get3D(self);
 }
@@ -6144,15 +6144,15 @@ const BSTSmartPointer<BipedAnim>& PlayerCharacter::GetBiped(bool firstPerson) co
 
 // @f4 0x140ea0ca0
 namespace ns_PlayerCharacter_Is1stPersonBiped {
-struct TargetStruct
+struct PlayerCharacter
 {
     uint8_t unk00[0xb70];
-    void* unk1b0;
+    void* sp1stPersonBipedAnim;
 };
 
-extern "C" bool PlayerCharacter_Is1stPersonBiped(TargetStruct* self, void** other)
+extern "C" bool PlayerCharacter_Is1stPersonBiped(PlayerCharacter* self, void** other)
 {
-    void* val = self->unk1b0;
+    void* val = self->sp1stPersonBipedAnim;
     if (val != nullptr)
     {
         if (val == other[0])
@@ -6481,12 +6481,12 @@ extern char str_empty[];
 extern char str_s_s_11[];
 extern void* DefaultMessageBoxCallback_vftable[];
 
-struct Session_140ea0e40
+struct PlayerCharacter
 {
     uint8_t unk00[0xf8];
-    void* unkF8;
+    void* pInventoryList;
     uint8_t unk100[0xb00];
-    void* unkC00;
+    void* pPendingPoison;
 };
 
 struct RefCounted_140ea0e40
@@ -6536,8 +6536,8 @@ struct Locals_140ea0e40
     char formatBuffer[0x100];
 };
 
-extern "C" void Actor_GetCurrentWeapon(Session_140ea0e40* session, Holder_140ea0e40* holder, int context);
-extern "C" void* Actor_GetCurrentWeaponPoison(Session_140ea0e40* session, int context);
+extern "C" void Actor_GetCurrentWeapon(PlayerCharacter* session, Holder_140ea0e40* holder, int context);
+extern "C" void* Actor_GetCurrentWeaponPoison(PlayerCharacter* session, int context);
 extern "C" const char* BGSInventoryList_GetDisplayFullName(void* target, Record_140ea0e40* record, uint32_t flags);
 extern "C" void MessageMenuManager_CreateOKMessage(void* ui, const char* title, const char* message, void* callback, uint32_t flags, uint8_t extra);
 extern "C" void MessageMenuManager_CreateYesNoMessage(void* ui, const char* title, const char* message, void* callback, uint32_t flags, uint8_t extra, uint8_t extra2);
@@ -6546,7 +6546,7 @@ extern "C" void PlayerCharacter_PoisonWeapon();
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 void* AllocateDefaultAlignedBytes(uint64_t size);
 
-void PlayerCharacter_CheckPoisonWeapon(Session_140ea0e40* session, void* argument)
+void PlayerCharacter_CheckPoisonWeapon(PlayerCharacter* session, void* argument)
 {
     Locals_140ea0e40 locals;
 
@@ -6576,8 +6576,8 @@ void PlayerCharacter_CheckPoisonWeapon(Session_140ea0e40* session, void* argumen
     }
     else
     {
-        void* target = session->unkF8;
-        session->unkC00 = argument;
+        void* target = session->pInventoryList;
+        session->pPendingPoison = argument;
 
         const char* detail;
         if (target != 0)
@@ -7003,7 +7003,7 @@ void PlayerCharacter::InitiateGetUpPackage() // src: PC_PDB_2019 0x140ea17a0
 
 // @f4 0x140ea1810
 namespace ns_PlayerCharacter_PutActorInChairBedQuick {
-struct Object {
+struct PlayerCharacter {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -7206,17 +7206,17 @@ struct Object {
     virtual void unk638() = 0;
     virtual void unk640(bool value) = 0;
     char pad08[0x2d0 - 0x8];
-    uint32_t field2d0;
+    uint32_t m_uFlags;
     char pad2d4[0xdfd - 0x2d4];
     uint8_t fieldDfd;
     uint8_t fieldDfe;
 };
 
-void Actor_PutActorInChairBedQuick(Object* object, void* arg2, uint32_t arg3);
+void Actor_PutActorInChairBedQuick(PlayerCharacter* object, void* arg2, uint32_t arg3);
 
-void PlayerCharacter_PutActorInChairBedQuick(Object* object, void* apFurniture, uint32_t aiIndex)
+void PlayerCharacter_PutActorInChairBedQuick(PlayerCharacter* object, void* apFurniture, uint32_t aiIndex)
 {
-    object->field2d0 &= 0xfffeffff;
+    object->m_uFlags &= 0xfffeffff;
     uint8_t* pFlags = &object->fieldDfe;
     uint8_t flags = *pFlags;
     object->fieldDfd |= 0x80;
@@ -7243,12 +7243,12 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 extern "C" uint16_t Actor_GetLevel(void* self);
 extern "C" float GamePlayFormulas_GetRequiredExperiencePoints(uint16_t index);
 
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0x58];
     void* vtable58;
 };
 
-extern "C" float PlayerCharacter_GetLevelProgress(Cls* self)
+extern "C" float PlayerCharacter_GetLevelProgress(PlayerCharacter* self)
 {
     void* obj = BSTSingletonImplicit_ActorValue_QInstance(self);
     void* vtbl = self->vtable58;
@@ -7282,18 +7282,18 @@ struct GameManager {
 };
 
 // The owner: an embedded provider at +0x58.  src: reasoned name
-struct Owner {
+struct PlayerCharacter {
     char pad00[0x58];
     Provider provider;  // +0x58
 };
 
-extern "C" uint16_t Actor_GetLevel(Owner* self);
+extern "C" uint16_t Actor_GetLevel(PlayerCharacter* self);
 extern "C" float GamePlayFormulas_GetRequiredExperiencePoints(int index);
 extern "C" GameManager* BSTSingletonImplicit_ActorValue_QInstance();
 
 // Returns the normalised position of a point along the indexed timeline; a
 // negative input is resolved through the provider first.  src: reasoned name
-extern "C" float PlayerCharacter_GetLevelProgressPct(Owner* self, float value)
+extern "C" float PlayerCharacter_GetLevelProgressPct(PlayerCharacter* self, float value)
 {
     uint16_t index = Actor_GetLevel(self);
     float high = GamePlayFormulas_GetRequiredExperiencePoints(index + 1);
@@ -7338,12 +7338,12 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 extern "C" uint16_t Actor_GetLevel(void* self);
 extern "C" float GamePlayFormulas_GetRequiredExperiencePoints(uint32_t index);
 
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0x58];
     void* vtable58;
 };
 
-extern "C" bool PlayerCharacter_IsReadyToLevelUp(Cls* self)
+extern "C" bool PlayerCharacter_IsReadyToLevelUp(PlayerCharacter* self)
 {
     void* obj = BSTSingletonImplicit_ActorValue_QInstance(self);
     void* vtbl = self->vtable58;
@@ -7577,11 +7577,11 @@ void PlayerCharacter::RaiseLevelTo(unsigned int level)
 
 // @f4 0x140ea1ed0
 namespace ns_PlayerCharacter_Resurrect {
-struct Object;
+struct PlayerCharacter;
 struct Object2;
 struct Object3;
 
-struct Object
+struct PlayerCharacter
 {
     virtual void vf0();
     virtual void vf1();
@@ -7718,7 +7718,7 @@ struct Object
     virtual void vf132();
     virtual void vf133();
     uint8_t pad8[0x2f8];
-    void* m300;
+    void* pCurrentProcess;
 };
 
 struct Object2
@@ -7737,24 +7737,24 @@ extern int MemoryManager_Instance_uiinitFence;
 extern int hPlayer_2;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-void TESObjectREFR_InitAnimation(Object*);
-int Actor_GetCurrentProcessType(Object*);
-void Actor_Resurrect(Object*, int, int);
+void TESObjectREFR_InitAnimation(PlayerCharacter*);
+int Actor_GetCurrentProcessType(PlayerCharacter*);
+void Actor_Resurrect(PlayerCharacter*, int, int);
 void* AIProcess_ctor(void*);
 void* AIProcess_dtor(void*);
-void* AIProcess_MoveToHigh(void*, Object*);
+void* AIProcess_MoveToHigh(void*, PlayerCharacter*);
 void* ProcessLists_RemoveReference(void*, void*, int);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void PlayerCharacter_Resurrect(Object* apArg1)
+void PlayerCharacter_Resurrect(PlayerCharacter* apArg1)
 {
-    void* value5 = apArg1->m300;
-    if (apArg1->m300 != 0)
+    void* value5 = apArg1->pCurrentProcess;
+    if (apArg1->pCurrentProcess != 0)
     {
-        void* value = apArg1->m300;
-        AIProcess_dtor(apArg1->m300);
+        void* value = apArg1->pCurrentProcess;
+        AIProcess_dtor(apArg1->pCurrentProcess);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7773,14 +7773,14 @@ void PlayerCharacter_Resurrect(Object* apArg1)
         void* result6 = AIProcess_ctor(result5);
         value9 = result6;
     }
-    apArg1->m300 = value9;
+    apArg1->pCurrentProcess = value9;
     {
         int tmp;
         tmp = hPlayer_2;
         void* value10 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
         int result7 = Actor_GetCurrentProcessType(apArg1);
         ProcessLists_RemoveReference(value10, &tmp, result7);
-        AIProcess_MoveToHigh(apArg1->m300, apArg1);
+        AIProcess_MoveToHigh(apArg1->pCurrentProcess, apArg1);
         tmp = hPlayer_2;
         value10 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
         int result10 = Actor_GetCurrentProcessType(apArg1);
@@ -8004,7 +8004,7 @@ bool PlayerCharacter::IsActorFollowingEscortingPlayer(Actor* apActor)
 
 // @f4 0x140ea2270
 namespace ns_PlayerCharacter_IsActorFollowingPlayer {
-class Reference
+class Actor
 {
 public:
     virtual void v0();
@@ -8201,29 +8201,29 @@ public:
     virtual void v191();
     virtual bool Query600(int flag);
     char pad[0x10 - 8];
-    uint32_t flags10;
+    uint32_t iFormFlags;
     char pad14[0x130 - 0x14];
     uint32_t flags130;
     char pad134[0x2d0 - 0x134];
-    uint32_t flags2d0;
+    uint32_t m_uFlags;
     char pad2d4[0x300 - 0x2d4];
-    void* process;
+    void* pCurrentProcess;
 
-    bool IsFlag10() const { return (flags10 >> 11) & 1; }
-    bool IsFlag2d0() const { return (flags2d0 >> 31) & 1; }
+    bool IsFlag10() const { return (iFormFlags >> 11) & 1; }
+    bool IsFlag2d0() const { return (m_uFlags >> 31) & 1; }
 };
 
 extern uint32_t hPlayer_2;
 
-bool Actor_IsWaiting(Reference* ref);
+bool Actor_IsWaiting(Actor* ref);
 uint32_t* AIProcess_GetFollowTarget(void* process, uint32_t* out);
 
-struct Checker
+struct PlayerCharacter
 {
-    bool PlayerCharacter_IsActorFollowingPlayer(Reference* ref);
+    bool PlayerCharacter_IsActorFollowingPlayer(Actor* ref);
 };
 
-bool Checker::PlayerCharacter_IsActorFollowingPlayer(Reference* ref)
+bool PlayerCharacter::PlayerCharacter_IsActorFollowingPlayer(Actor* ref)
 {
     bool result = false;
     if (!Actor_IsWaiting(ref) && !ref->Query600(0)
@@ -8231,7 +8231,7 @@ bool Checker::PlayerCharacter_IsActorFollowingPlayer(Reference* ref)
         && !ref->IsFlag2d0()
         && (ref->flags130 & 0x1e0000) != 0xc0000) {
         uint32_t tmp;
-        if (*AIProcess_GetFollowTarget(ref->process, &tmp) == hPlayer_2) {
+        if (*AIProcess_GetFollowTarget(ref->pCurrentProcess, &tmp) == hPlayer_2) {
             if (!Actor_IsWaiting(ref))
                 result = true;
         }
@@ -8244,15 +8244,15 @@ bool Checker::PlayerCharacter_IsActorFollowingPlayer(Reference* ref)
 namespace ns_PlayerCharacter_ModAwarePlayerTimer {
 // PlayerCharacter_ModAwarePlayerTimer: passes the call on to the object held at +0x300.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
 
     void AIProcess_ModAwarePlayerTimer();
 };
 
-struct Object {
+struct PlayerCharacter {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -8274,19 +8274,19 @@ struct Object {
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pParentCell;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
+    uint64_t data_pObjectReference;  // E0
     uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
+    uint64_t pLoadedData;  // F0
+    uint64_t pInventoryList;  // F8
+    uint64_t spExtraList;  // 100
     uint64_t unk108;  // 108
     uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t pPostUpdateDispelList;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -8330,14 +8330,14 @@ struct Object {
     uint64_t unk260;  // 260
     uint64_t unk268;  // 268
     uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
+    uint64_t mLock;  // 278
+    uint64_t pSinksA_pBuffer;  // 280
     uint64_t unk288;  // 288
     uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t pPendingRegistersA_pBuffer;  // 298
     uint64_t unk2A0;  // 2A0
     uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pPendingUnregistersA_pBuffer;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
@@ -8345,14 +8345,14 @@ struct Object {
     uint64_t unk2D8;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    Inner* inner;  // 300
+    uint64_t pEditorLocForm;  // 2F0
+    uint64_t pEditorLocation;  // 2F8
+    AIProcess* inner;  // 300
 
     void PlayerCharacter_ModAwarePlayerTimer();
 };
 
-void Object::PlayerCharacter_ModAwarePlayerTimer()
+void PlayerCharacter::PlayerCharacter_ModAwarePlayerTimer()
 {
     inner->AIProcess_ModAwarePlayerTimer();
 }
@@ -8362,15 +8362,15 @@ void Object::PlayerCharacter_ModAwarePlayerTimer()
 namespace ns_PlayerCharacter_GetPlayerAwareTimer {
 // PlayerCharacter_GetPlayerAwareTimer: passes the call on to the object held at +0x300.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
 
     void AIProcess_GetAwarePlayerTimer();
 };
 
-struct Object {
+struct PlayerCharacter {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -8392,19 +8392,19 @@ struct Object {
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pParentCell;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
+    uint64_t data_pObjectReference;  // E0
     uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
+    uint64_t pLoadedData;  // F0
+    uint64_t pInventoryList;  // F8
+    uint64_t spExtraList;  // 100
     uint64_t unk108;  // 108
     uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t pPostUpdateDispelList;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -8448,14 +8448,14 @@ struct Object {
     uint64_t unk260;  // 260
     uint64_t unk268;  // 268
     uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
+    uint64_t mLock;  // 278
+    uint64_t pSinksA_pBuffer;  // 280
     uint64_t unk288;  // 288
     uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t pPendingRegistersA_pBuffer;  // 298
     uint64_t unk2A0;  // 2A0
     uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pPendingUnregistersA_pBuffer;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
@@ -8463,14 +8463,14 @@ struct Object {
     uint64_t unk2D8;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    Inner* inner;  // 300
+    uint64_t pEditorLocForm;  // 2F0
+    uint64_t pEditorLocation;  // 2F8
+    AIProcess* inner;  // 300
 
     void PlayerCharacter_GetPlayerAwareTimer();
 };
 
-void Object::PlayerCharacter_GetPlayerAwareTimer()
+void PlayerCharacter::PlayerCharacter_GetPlayerAwareTimer()
 {
     inner->AIProcess_GetAwarePlayerTimer();
 }
@@ -8983,7 +8983,7 @@ namespace ns_PlayerCharacter_GetEyeHeading {
 // src: RTTI
 struct Actor;
 
-class Base
+class PlayerCharacter
 {
 public:
     virtual void unk00();
@@ -9188,9 +9188,9 @@ public:
     virtual void unk638();
 };
 
-void Actor_GetEyeHeading(Base* actor);
+void Actor_GetEyeHeading(PlayerCharacter* actor);
 
-void PlayerCharacter_GetEyeHeading(Base* actor)
+void PlayerCharacter_GetEyeHeading(PlayerCharacter* actor)
 {
     if (actor->unk470())
     {
@@ -9203,12 +9203,12 @@ void PlayerCharacter_GetEyeHeading(Base* actor)
 
 // @f4 0x140ea3d10
 namespace ns_PlayerCharacter_GetEyeAngles {
-class PlayerCharacter230View;
-void Actor_GetEyeAngles(PlayerCharacter230View* actor, float* first, float* second);  // the other way of getting both values
-float Actor_GetLooking(PlayerCharacter230View* actor);                              // the second value
+class PlayerCharacter;
+void Actor_GetEyeAngles(PlayerCharacter* actor, float* first, float* second);  // the other way of getting both values
+float Actor_GetLooking(PlayerCharacter* actor);                              // the second value
 
 // src: RTTI (.?AVPlayerCharacter@@, an Actor); slots 142 and 199 used here
-class PlayerCharacter230View {
+class PlayerCharacter {
 public:
     virtual void Slot000();
     virtual void Slot001();
@@ -9414,7 +9414,7 @@ public:
 
 // src: RTTI (slot 230 of PlayerCharacter's vtable); the function's name is not known. Fills the two values either
 // through Actor_GetEyeAngles (when slot 142 says so) or from slot 199 and Actor_GetLooking.
-void PlayerCharacter_GetEyeAngles(PlayerCharacter230View* player, float* first, float* second)
+void PlayerCharacter_GetEyeAngles(PlayerCharacter* player, float* first, float* second)
 {
     if (player->Slot142()) {
         Actor_GetEyeAngles(player, first, second);
@@ -9520,14 +9520,14 @@ struct PlayerCharacter {
   NiPoint3 position;
   float Actor_GetLooking();
 };
-struct CameraState {
+struct TESCameraState {
   char cameraState[32];
-  unsigned id;
+  unsigned uiID;
 };
 struct PlayerCamera {
   char cameraData[0x28];
-  CameraState *state;
-  bool offsetState() const { return state ? state->id >= 8 : false; }
+  TESCameraState *state;
+  bool offsetState() const { return state ? state->uiID >= 8 : false; }
   void Get1stPersonCameraPosition(NiPoint3 &result);
   void Get3rdPersonShoulderOffset(NiPoint3 &result, bool option);
 };
@@ -9565,10 +9565,10 @@ struct GlobalSettings
     uint32_t count1e0;
 };
 
-struct Owner
+struct ActiveEffect
 {
     uint8_t unk00[0x58];
-    void* target58;
+    void* pTarget;
 };
 
 void* MagicTarget_GetTargetAsActor(void* object);
@@ -9577,9 +9577,9 @@ extern void* TESObjectREFR_pPlayerRefr;
 extern GlobalSettings* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern int32_t iDeferredHitEffectCount;
 
-bool PlayerCharacter_AllowHitEffects(Owner* owner)
+bool PlayerCharacter_AllowHitEffects(ActiveEffect* owner)
 {
-    void* target = MagicTarget_GetTargetAsActor(owner->target58);
+    void* target = MagicTarget_GetTargetAsActor(owner->pTarget);
     if (target == 0 || target != TESObjectREFR_pPlayerRefr)
         return true;
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->count1e0 <= 0)
@@ -9754,7 +9754,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct PlayerCharacter {
     uint8_t unk00[0x630];
     BSSpinLock lock;
     uint8_t unk638[0x1c0];
@@ -9763,7 +9763,7 @@ struct Obj {
 
 extern "C" bool BSTScatterTableBase_GetAtImpl_QuestTargetArray(void* sub, void* a, void* b);
 
-bool PlayerCharacter_GetQuestTargetArray(Obj* self, void* a, void* b) {
+bool PlayerCharacter_GetQuestTargetArray(PlayerCharacter* self, void* a, void* b) {
     LockGuard guard(&self->lock);
     return BSTScatterTableBase_GetAtImpl_QuestTargetArray(self->sub7f8, a, b);
 }
@@ -9830,7 +9830,7 @@ public:
     }
 };
 
-class LocalPlayerCharacter
+class PlayerCharacter
 {
 public:
     void PlayerCharacter_RemoveQuestObjectives(TESQuest* apQuest);
@@ -9839,7 +9839,7 @@ public:
     QuestObjectiveArray listObjectives;   // 7d8
 };
 
-void LocalPlayerCharacter::PlayerCharacter_RemoveQuestObjectives(TESQuest* apQuest)
+void PlayerCharacter::PlayerCharacter_RemoveQuestObjectives(TESQuest* apQuest)
 {
     QuestObjectiveArray& rArray = listObjectives;
     QuestObjectiveArray::iterator iter(rArray, 0);
@@ -10358,20 +10358,20 @@ void PlayerCharacter_Get1stPersonGraphName(void* apArg1, void* apArg2)
 
 // @f4 0x140ea6970
 namespace ns_PlayerCharacter_ResetPlayerGreetFlag {
-struct Object;
+struct PlayerCharacter;
 
-struct Object
+struct PlayerCharacter
 {
 	char pad00[0xb94];
-	unsigned int ub94;
+	unsigned int fGreetTimer;
 	char padb98[0x265];
 	unsigned char udfd;
 };
 
-void PlayerCharacter_ResetPlayerGreetFlag(Object* apThis)
+void PlayerCharacter_ResetPlayerGreetFlag(PlayerCharacter* apThis)
 {
 	apThis->udfd = apThis->udfd & 0xef;
-	apThis->ub94 = 0;
+	apThis->fGreetTimer = 0;
 }
 }   // namespace ns_PlayerCharacter_ResetPlayerGreetFlag
 
@@ -10732,7 +10732,7 @@ bool PlayerCharacter_IsAMurderer(const char* object)
 // @f4 0x140ea6b50
 namespace ns_PlayerCharacter_SetIsAMurderer {
 // The object whose counter and flag are updated.
-struct Self
+struct PlayerCharacter
 {
     unsigned char pad[0xbf0];
     volatile uint32_t count;  // 0xbf0
@@ -10741,7 +10741,7 @@ struct Self
 };
 
 // Marks the flag and counts one more.
-extern "C" void PlayerCharacter_SetIsAMurderer(Self* self)
+extern "C" void PlayerCharacter_SetIsAMurderer(PlayerCharacter* self)
 {
     self->flag = 1;
     ++self->count;
@@ -10750,14 +10750,14 @@ extern "C" void PlayerCharacter_SetIsAMurderer(Self* self)
 
 // @f4 0x140ea6b70
 namespace ns_PlayerCharacter_HasBeenAttacked {
-struct Flags
+struct PlayerCharacter
 {
 	char pad00[0xdfd];
 	unsigned char ucLow : 5;
 	unsigned char ucField : 1;
 };
 
-bool PlayerCharacter_HasBeenAttacked(const Flags* apThis)
+bool PlayerCharacter_HasBeenAttacked(const PlayerCharacter* apThis)
 {
 	return apThis->ucField;
 }
@@ -10854,7 +10854,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlayerCharacter::
 
 // @f4 0x140ea7220
 namespace ns_PlayerCharacter_SetPlayerMapMarker {
-struct Object;
+struct PlayerCharacter;
 
 struct Memberbc4_Object
 {
@@ -10866,18 +10866,18 @@ struct Memberbc8_Object
 	char data[0x8];
 };
 
-struct Object
+struct PlayerCharacter
 {
 	char pad00[0xbc4];
-	Memberbc4_Object kbc4;
+	Memberbc4_Object hPlayerMapMarker;
 	Memberbc8_Object kbc8;
 };
 
 void SetMapMarkerHelper(unsigned __int64, unsigned __int64, void*, void*);
 
-void PlayerCharacter_SetPlayerMapMarker(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void PlayerCharacter_SetPlayerMapMarker(PlayerCharacter* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	SetMapMarkerHelper(auiArg1, auiArg2, &apThis->kbc4, &apThis->kbc8);
+	SetMapMarkerHelper(auiArg1, auiArg2, &apThis->hPlayerMapMarker, &apThis->kbc8);
 }
 }   // namespace ns_PlayerCharacter_SetPlayerMapMarker
 
@@ -11054,17 +11054,17 @@ extern "C" void TeleportPath_Clear(void* self);
 extern "C" void* CustomMarkerUpdate_QEventSource();
 extern "C" void BSTEventSource_CustomMarkerUpdate_Event_Notify(void* self, void* out);
 
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0xd90];
-    uint32_t field0d90;
+    uint32_t hLastUsedPowerArmor;
     uint8_t unk0d94[0x4];
-    void* field0d98;
+    void* pLastUsedPowerArmorMarkerPath;
 };
 
-extern "C" void PlayerCharacter_RemoveLastUsedPowerArmor(Cls* self)
+extern "C" void PlayerCharacter_RemoveLastUsedPowerArmor(PlayerCharacter* self)
 {
-    self->field0d90 = BSUntypedPointerHandle_21_5_hNull;
-    TeleportPath_Clear(self->field0d98);
+    self->hLastUsedPowerArmor = BSUntypedPointerHandle_21_5_hNull;
+    TeleportPath_Clear(self->pLastUsedPowerArmorMarkerPath);
     void* p = CustomMarkerUpdate_QEventSource();
     uint8_t out[8];
     BSTEventSource_CustomMarkerUpdate_Event_Notify(p, out);
@@ -11114,24 +11114,24 @@ void PlayerCharacter::EnablePowerArmorInteriorSounds()
 
 // @f4 0x140ea7490
 namespace ns_PlayerCharacter_DisablePowerArmorInteriorSounds {
-struct Object;
+struct PlayerCharacter;
 
-struct Memberda8_Object
+struct BSSoundHandle
 {
 	char data[0x8];
 };
 
-struct Object
+struct PlayerCharacter
 {
 	char pad00[0xda8];
-	Memberda8_Object kda8;
+	BSSoundHandle hPowerArmorInteriorSoundHandle;
 };
 
 unsigned __int64 PowerArmor_GetInteriorSoundCategorySnapshot();
 void TESAudio_RemoveCategorySnapshot(unsigned __int64);
 void BSSoundHandle_Stop(void*);
 
-void PlayerCharacter_DisablePowerArmorInteriorSounds(Object* apThis)
+void PlayerCharacter_DisablePowerArmorInteriorSounds(PlayerCharacter* apThis)
 {
 	unsigned __int64 interiorSoundCategorySnapshot = PowerArmor_GetInteriorSoundCategorySnapshot();
 	unsigned __int64 v0 = interiorSoundCategorySnapshot;
@@ -11139,7 +11139,7 @@ void PlayerCharacter_DisablePowerArmorInteriorSounds(Object* apThis)
 	{
 	TESAudio_RemoveCategorySnapshot(v0);
 	}
-	BSSoundHandle_Stop(&apThis->kda8);
+	BSSoundHandle_Stop(&apThis->hPowerArmorInteriorSoundHandle);
 }
 }   // namespace ns_PlayerCharacter_DisablePowerArmorInteriorSounds
 
@@ -12486,37 +12486,37 @@ extern "C" void BSSoundHandle_Play(void* self);
 extern "C" void* MagicSystem_GetMagicFailureSound(uint32_t formId);
 extern "C" void* Actor_PlayASound(void* self, void** out, void* form, uint32_t a);
 
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0x9d0];
-    void* unk_9d0;
+    void* MagicFailureSound;
 };
 
-extern "C" void PlayerCharacter_PlayMagicFailureSound(Cls* self, uint32_t formId)
+extern "C" void PlayerCharacter_PlayMagicFailureSound(PlayerCharacter* self, uint32_t formId)
 {
-    if (BSSoundHandle_IsValid(&self->unk_9d0)) {
-        BSSoundHandle_Stop(&self->unk_9d0);
+    if (BSSoundHandle_IsValid(&self->MagicFailureSound)) {
+        BSSoundHandle_Stop(&self->MagicFailureSound);
         void** vtbl = *reinterpret_cast<void***>(self);
         void* form = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(self);
-        BSSoundHandle_SetObjectToFollow(&self->unk_9d0, form);
-        BSSoundHandle_Play(&self->unk_9d0);
+        BSSoundHandle_SetObjectToFollow(&self->MagicFailureSound, form);
+        BSSoundHandle_Play(&self->MagicFailureSound);
         return;
     }
     void* form = MagicSystem_GetMagicFailureSound(formId);
     if (form != nullptr) {
         void* out;
         void* result = Actor_PlayASound(self, &out, form, 0);
-        self->unk_9d0 = *reinterpret_cast<void**>(result);
+        self->MagicFailureSound = *reinterpret_cast<void**>(result);
     }
 }
 }   // namespace ns_PlayerCharacter_PlayMagicFailureSound
 
 // @f4 0x140eb0eb0
 namespace ns_PlayerCharacter_Update1stPersonLights {
-struct Point3
+struct NiPoint3
 {
-    Point3 operator+(const Point3& other) const
+    NiPoint3 operator+(const NiPoint3& other) const
     {
-        Point3 result = { x + other.x, y + other.y, z + other.z };
+        NiPoint3 result = { x + other.x, y + other.y, z + other.z };
         return result;
     }
 
@@ -12528,7 +12528,7 @@ struct Point3
 struct Node
 {
     char pad000[0xa0];
-    Point3 worldTranslate;    // 0xa0
+    NiPoint3 worldTranslate;    // 0xa0
 };
 
 // An attached node and whether it follows its owner.
@@ -12550,7 +12550,7 @@ struct AttachmentIterator
     Attachment* position;
 };
 
-class Owner
+class PlayerCharacter
 {
 public:
     virtual void Slot000();
@@ -12697,26 +12697,26 @@ public:
     virtual void Slot141();
     virtual bool Slot142();             // 0x470: true when attachments must not be moved
 
-    void PlayerCharacter_Update1stPersonLights(const Point3& offset);
+    void PlayerCharacter_Update1stPersonLights(const NiPoint3& offset);
 
     char pad008[0x7b0 - 0x8];
-    Attachment* attachments;  // 0x7b0
-    uint32_t attachmentCapacity;        // 0x7b8
+    Attachment* PlayerLights_pBuffer;  // 0x7b0
+    uint32_t PlayerLights_iAllocSize;        // 0x7b8
     uint32_t pad7bc;
-    uint32_t attachmentCount;           // 0x7c0
+    uint32_t PlayerLights_iSize;           // 0x7c0
 };
 
 // Moves the world position of every following attachment by offset.
-void Owner::PlayerCharacter_Update1stPersonLights(const Point3& offset)
+void PlayerCharacter::PlayerCharacter_Update1stPersonLights(const NiPoint3& offset)
 {
     if (Slot142())
         return;
     Attachment* final = 0;
     Attachment* first = 0;
-    if (attachmentCount)
+    if (PlayerLights_iSize)
     {
-        first = attachments;
-        final = attachments + attachmentCount;
+        first = PlayerLights_pBuffer;
+        final = PlayerLights_pBuffer + PlayerLights_iSize;
     }
     for (AttachmentIterator it(first), last(final); it != last; ++it)
     {
@@ -12791,7 +12791,7 @@ struct TorchLightFunctor
 };
 
 // The player's equipment (names assumed).
-class EquippedItems
+class AIProcess
 {
 public:
     void AIProcess_ForEachEquippedItem_lambda_f601dcb3(char acEquipSlot, TorchLightFunctor& arFunctor);
@@ -12964,7 +12964,7 @@ public:
     unsigned int uiSitSleepState : 3;
     unsigned int uiActorFlags1 : 28;
     char cPlayerData138[0x300 - 0x138];
-    EquippedItems* pEquippedItems;       // 0x300
+    AIProcess* pEquippedItems;       // 0x300
     char cPlayerData308[0x7b0 - 0x308];
     BSTArray<TorchNode> kTorchNodes;     // 0x7b0
     char cPlayerData7c8[0xc28 - 0x7c8];
@@ -13135,33 +13135,33 @@ void PlayerCharacter::UpdateRefLight(float afDelta) {
 
 // @f4 0x140eb1280
 namespace ns_PlayerCharacter_SetLightPointer {
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0xc28];
-    RefCounted* ptr0c28;
-    RefCounted* ptr0c30;
+    RefCounted* sp1stPersonLight;
+    RefCounted* sp3rdPersonLight;
 };
 
-extern "C" void PlayerCharacter_SetLightPointer(Cls* self, RefCounted* value, bool flag)
+extern "C" void PlayerCharacter_SetLightPointer(PlayerCharacter* self, RefCounted* value, bool flag)
 {
     RefCounted* old;
     if (flag) {
-        old = self->ptr0c28;
+        old = self->sp1stPersonLight;
         if (old == value) {
             return;
         }
         if (value != nullptr) {
             _InterlockedIncrement(&value->refCount);
         }
-        self->ptr0c28 = value;
+        self->sp1stPersonLight = value;
     } else {
-        old = self->ptr0c30;
+        old = self->sp3rdPersonLight;
         if (old == value) {
             return;
         }
         if (value != nullptr) {
             _InterlockedIncrement(&value->refCount);
         }
-        self->ptr0c30 = value;
+        self->sp3rdPersonLight = value;
     }
     if (old != nullptr) {
         if (_InterlockedDecrement(&old->refCount) == 0) {
@@ -13541,12 +13541,12 @@ struct CountContext {
 };
 void BSTArray_ConditionalRemove_lambda_91616393(FollowerList* list, CountContext& context, bool flag);
 
-struct FollowerCounter {
+struct PlayerCharacter {
     uint32_t PlayerCharacter_GetNumberOfFollowers();
 };
 
 // Counts the player's followers matching this counter.
-uint32_t FollowerCounter::PlayerCharacter_GetNumberOfFollowers() {
+uint32_t PlayerCharacter::PlayerCharacter_GetNumberOfFollowers() {
     uint32_t count = 0;
     AutoWriteLock locker(&pPlayer_2->extraList->lock);
     ExtraDataList* list = pPlayer_2->extraList;
@@ -13581,20 +13581,20 @@ extern "C" void PlayerCharacter_ResetInsufficientChargeMessage(void* rcx, uint8_
 
 // @f4 0x140eb19c0
 namespace ns_PlayerCharacter_ShowInsufficientChargeMessage {
-struct Tag {};
+struct BGSEquipIndex {};
 
-struct Object
+struct PlayerCharacter
 {
     uint8_t unk000[0xdfe];
     uint8_t flags;
 };
 
-int Actor_GetMagicCastingSource_BGSEquipIndex(Object* object);
+int Actor_GetMagicCastingSource_BGSEquipIndex(PlayerCharacter* object);
 void* MagicSystem_GetCannotCastString(uint32_t kind);
 void SendHUDMessage_ShowHUDMessage(void* ptr, uint32_t mode, uint8_t flagA, uint8_t flagB);
 void TutorialMenu_OpenTutorialMenu(uint32_t value);
 
-void PlayerCharacter_ShowInsufficientChargeMessage(Object* object, Tag)
+void PlayerCharacter_ShowInsufficientChargeMessage(PlayerCharacter* object, BGSEquipIndex)
 {
     uint8_t flags;
     if (!Actor_GetMagicCastingSource_BGSEquipIndex(object))
@@ -13704,15 +13704,15 @@ namespace ns_PlayerCharacter_ModWarnToLeave {
 extern float fWarningTimer_uValue_str;
 extern float AITimer_fTimer;
 
-struct Owner {
+struct PlayerCharacter {
     uint8_t pad0[0xa18];
-    uint32_t value;
+    uint32_t WarnToLeaveTimeStamp;
 };
 
-void PlayerCharacter_ModWarnToLeave(Owner* obj)
+void PlayerCharacter_ModWarnToLeave(PlayerCharacter* obj)
 {
     float sum = AITimer_fTimer + fWarningTimer_uValue_str;
-    obj->value = *(uint32_t*)&sum;
+    obj->WarnToLeaveTimeStamp = *(uint32_t*)&sum;
 }
 }   // namespace ns_PlayerCharacter_ModWarnToLeave
 
@@ -13722,14 +13722,14 @@ extern "C" {
     extern float AITimer_fTimer;
 }
 
-struct Target {
+struct PlayerCharacter {
     uint8_t unk00[0xa1c];
-    float value;
+    float UsingTeleportDoorTimeStamp;
 };
 
-extern "C" bool PlayerCharacter_QIsBusyActivatingTeleportDoor(Target* self)
+extern "C" bool PlayerCharacter_QIsBusyActivatingTeleportDoor(PlayerCharacter* self)
 {
-    float val = self->value;
+    float val = self->UsingTeleportDoorTimeStamp;
     float sub = AITimer_fTimer;
     val -= sub;
     if (val > 0.0f)
@@ -13749,17 +13749,17 @@ extern float fTeleportDoorActivatePlayerBusyTimer_uValue_str; // the delay
 extern float AITimer_fTimer; // the running game time, in seconds
 
 // Reasoned: schedules the next update (0xa1c) one delay from now.
-struct PlayerCharacter_SetBusyActivatingTeleportDoor_Object
+struct PlayerCharacter
 {
     void PlayerCharacter_SetBusyActivatingTeleportDoor();
 
     uint8_t unk000[0xa1c];
-    float   nextTime; // 0xa1c
+    float   UsingTeleportDoorTimeStamp; // 0xa1c
 };
 
-void PlayerCharacter_SetBusyActivatingTeleportDoor_Object::PlayerCharacter_SetBusyActivatingTeleportDoor()
+void PlayerCharacter::PlayerCharacter_SetBusyActivatingTeleportDoor()
 {
-    nextTime = AITimer_fTimer + fTeleportDoorActivatePlayerBusyTimer_uValue_str;
+    UsingTeleportDoorTimeStamp = AITimer_fTimer + fTeleportDoorActivatePlayerBusyTimer_uValue_str;
 }
 }   // namespace ns_PlayerCharacter_SetBusyActivatingTeleportDoor
 
@@ -13772,12 +13772,12 @@ extern "C" void TESObjectREFR_ReenableInputForPlayer();
 extern "C" void MovementControllerNPC_SetControlsDriven(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0xdfe];
     uint8_t flags_dfe;
 };
 
-extern "C" void PlayerCharacter_SetAIControlledPackage(Cls* self, uint8_t enable)
+extern "C" void PlayerCharacter_SetAIControlledPackage(PlayerCharacter* self, uint8_t enable)
 {
     if (enable) {
         void* p = Actor_QMovementControllerNPC(self);
@@ -13985,10 +13985,10 @@ pivot:
 
 // @f4 0x140eb2e10
 namespace ns_PlayerCharacter_YieldRequest {
-class Object;
-struct Type1_cf8;
+class PlayerCharacter;
+struct Crime;
 
-class Object
+class PlayerCharacter
 {
 
 public:
@@ -14248,21 +14248,21 @@ public:
 	virtual void V253();
 	virtual unsigned char V254();
 	char pad08[0xcf0];
-	Type1_cf8* pcf8;
+	Crime* pResistArrestCrime;
 	char padd00[0xff];
 	unsigned char udff;
 };
 
-struct Type1_cf8
+struct Crime
 {
 	char pad00[0x60];
-	unsigned __int64 u60;
+	unsigned __int64 pCrimeFaction;
 };
 
-void PlayerCharacter_AttemptYield(Object*, unsigned int);
+void PlayerCharacter_AttemptYield(PlayerCharacter*, unsigned int);
 void TESFaction_SetUpResistArrestTimeStamp(unsigned __int64);
 
-void PlayerCharacter_YieldRequest(Object* apThis, unsigned char auiArg1)
+void PlayerCharacter_YieldRequest(PlayerCharacter* apThis, unsigned char auiArg1)
 {
 	unsigned char r0 = apThis->V254();
 	if ((unsigned char)r0)
@@ -14274,10 +14274,10 @@ void PlayerCharacter_YieldRequest(Object* apThis, unsigned char auiArg1)
 	}
 	if ((apThis->udff & 4))
 	{
-	Type1_cf8* pcf82 = apThis->pcf8;
+	Crime* pcf82 = apThis->pResistArrestCrime;
 	if (pcf82)
 	{
-	unsigned __int64 u602 = pcf82->u60;
+	unsigned __int64 u602 = pcf82->pCrimeFaction;
 	if (u602)
 	{
 	TESFaction_SetUpResistArrestTimeStamp(u602);
@@ -14311,14 +14311,14 @@ namespace ns_PlayerCharacter_StealthMeterChanged {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" float fSkillUsageSneakHidden_uValue_str;
 
-struct Cls {
+struct PlayerCharacter {
     void** vtable;
 };
 
-extern "C" void PlayerCharacter_StealthMeterChanged(Cls* self, uint8_t flag)
+extern "C" void PlayerCharacter_StealthMeterChanged(PlayerCharacter* self, uint8_t flag)
 {
-    typedef bool (*Fn7f0)(Cls*);
-    typedef void (*Fn840)(Cls*, void*, float, int);
+    typedef bool (*Fn7f0)(PlayerCharacter*);
+    typedef void (*Fn840)(PlayerCharacter*, void*, float, int);
     if (!reinterpret_cast<Fn7f0>(self->vtable[0x7f0 / 8])(self)) {
         return;
     }
@@ -14360,7 +14360,7 @@ struct PlayerSoundSource {
 PlayerSoundSource* Actor_GetPickUpSound() throw();  // the sound to play
 
 // src: RTTI (.?AVPlayerCharacter@@); slot 140 gives the node the sound follows
-class PlayerCharacterSoundView {
+class PlayerCharacter {
 public:
     virtual void v000();
     virtual void v001();
@@ -14505,14 +14505,14 @@ public:
     virtual NiAVObject* v140();
 
     uint8_t unk008[0xa28];
-    uint32_t unkA30;   // A30 (0 lets the sound play)
+    uint32_t iJailSentence;   // A30 (0 lets the sound play)
 };
 
 // src: RTTI (slot 198 of PlayerCharacter's vtable); the function's name is not known. With an argument and +0xA30
 // clear, plays Actor_GetPickUpSound's sound following the player's slot-140 node.
-void PlayerCharacter_PlayPickUpSound(PlayerCharacterSoundView* player, void* argument)
+void PlayerCharacter_PlayPickUpSound(PlayerCharacter* player, void* argument)
 {
-    if (argument && !player->unkA30) {
+    if (argument && !player->iJailSentence) {
         PlayerSoundSource* source = Actor_GetPickUpSound();
         if (source) {
             PlayerSoundHandle handle;
@@ -14544,7 +14544,7 @@ uint8_t PlayerCharacter_GetAIControlledToPosition_Object::PlayerCharacter_GetAIC
 namespace ns_PlayerCharacter_SetAIControlledToPosition {
 extern float fAiControlTimer;
 
-struct Object
+struct PlayerCharacter
 {
     virtual void unk00();
     virtual void unk08();
@@ -14749,24 +14749,24 @@ struct Object
     virtual void unk640(bool value);
 
     char pad08[0x2d0 - 0x08];
-    uint32_t flags2d0;
+    uint32_t m_uFlags;
     char pad2d4[0xdfd - 0x2d4];
     uint8_t flagsDfd;
     uint8_t flagsDfe;
 };
 
-void PlayerCharacter_SetAIControlledToPosition(Object* object, uint8_t value)
+void PlayerCharacter_SetAIControlledToPosition(PlayerCharacter* object, uint8_t value)
 {
     if ((object->flagsDfd & 0x80) != 0)
     {
         if (value == 0)
             fAiControlTimer = 0.0f;
         else
-            object->flags2d0 &= 0xfffeffff;
+            object->m_uFlags &= 0xfffeffff;
     }
     else if (value != 0)
     {
-        object->flags2d0 &= 0xfffeffff;
+        object->m_uFlags &= 0xfffeffff;
     }
 
     object->flagsDfd &= 0x7f;
@@ -14782,7 +14782,7 @@ void PlayerCharacter_SetAIControlledToPosition(Object* object, uint8_t value)
 
 // @f4 0x140eb32b0
 namespace ns_PlayerCharacter_GetAIControlledFromPosition {
-struct Object
+struct PlayerCharacter
 {
     bool PlayerCharacter_GetAIControlledFromPosition() const;
 
@@ -14791,7 +14791,7 @@ struct Object
 };
 
 // Whether flag bit 0 is set.
-bool Object::PlayerCharacter_GetAIControlledFromPosition() const
+bool PlayerCharacter::PlayerCharacter_GetAIControlledFromPosition() const
 {
     return flag;
 }
@@ -14801,7 +14801,7 @@ bool Object::PlayerCharacter_GetAIControlledFromPosition() const
 namespace ns_PlayerCharacter_SetAIControlledFromPosition {
 extern float fAiControlTimer;
 
-struct Object
+struct PlayerCharacter
 {
     virtual void unk00();  virtual void unk08();  virtual void unk10();  virtual void unk18();  virtual void unk20();
     virtual void unk28();  virtual void unk30();  virtual void unk38();  virtual void unk40();  virtual void unk48();
@@ -14846,13 +14846,13 @@ struct Object
     virtual void unk640(bool arg);
 
     char pad08[0x2c8];
-    uint32_t unk2d0Value;
+    uint32_t m_uFlags;
     char pad2d4[0xb29];
     uint8_t unkdfdValue;
     uint8_t flags;
 };
 
-void PlayerCharacter_SetAIControlledFromPosition(Object* object, bool enable)
+void PlayerCharacter_SetAIControlledFromPosition(PlayerCharacter* object, bool enable)
 {
     uint8_t flag = object->flags;
     if ((flag & 1) != 0 && !enable)
@@ -14865,7 +14865,7 @@ void PlayerCharacter_SetAIControlledFromPosition(Object* object, bool enable)
     (&object->flags)[0] = mixed;
 
     if (enable)
-        object->unk2d0Value &= 0xfffeffff;
+        object->m_uFlags &= 0xfffeffff;
 
     uint8_t current = object->flags;
     if ((current & 1) != 0 || (object->unkdfdValue & 0x80) != 0 || (current & 2) != 0)
@@ -14884,13 +14884,13 @@ struct Slot {
     uint32_t unk08;
 };
 
-class SlotOwner {
+class PlayerCharacter {
 public:
     bool PlayerCharacter_IsActionInList(int32_t index) const;
 };
 
 // True when slot index exists and is not of type 0x10.
-bool SlotOwner::PlayerCharacter_IsActionInList(int32_t index) const {
+bool PlayerCharacter::PlayerCharacter_IsActionInList(int32_t index) const {
     const Slot* slots = reinterpret_cast<const Slot*>(reinterpret_cast<const char*>(this) + 0xA6C);
     if (index < 15 && slots[index].type != 0x10) {
         return true;
@@ -15001,8 +15001,8 @@ enum PLAYER_ACTION {
     kUnusedPlayerAction = 16
 };
 
-struct PlayerActionEntry {
-    float duration;
+struct PlayerActionObject {
+    float fTimer;
     BSPointerHandle<TESObjectREFR> object;
     PLAYER_ACTION next;
 };
@@ -15019,7 +15019,7 @@ private:
 
     const VTable* vtable;
     unsigned char actorAndPlayerData[0xa64 - sizeof(VTable*)];
-    PlayerActionEntry playerActions[kNoPlayerAction];
+    PlayerActionObject playerActions[kNoPlayerAction];
     PLAYER_ACTION recentAction;
 };
 
@@ -15036,7 +15036,7 @@ void PlayerCharacter::AddPlayerAction(PLAYER_ACTION action, TESObjectREFR* objec
 
     PLAYER_ACTION current = recentAction;
     PLAYER_ACTION previous = kNoPlayerAction;
-    PlayerActionEntry& entry = playerActions[action];
+    PlayerActionObject& entry = playerActions[action];
     while (current < kNoPlayerAction) {
         if (current == action) {
             if (recentAction == current) {
@@ -15046,12 +15046,12 @@ void PlayerCharacter::AddPlayerAction(PLAYER_ACTION action, TESObjectREFR* objec
             }
             break;
         }
-        const PlayerActionEntry& currentEntry = playerActions[current];
+        const PlayerActionObject& currentEntry = playerActions[current];
         previous = current;
         current = currentEntry.next;
     }
 
-    entry.duration = fAICommentTimeWindow_uValue_str;
+    entry.fTimer = fAICommentTimeWindow_uValue_str;
     if (object) {
         object->SetTargeted(true);
     }
@@ -15164,9 +15164,9 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct PlayerCharacter {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -15188,19 +15188,19 @@ struct Object {
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pParentCell;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
+    uint64_t data_pObjectReference;  // E0
     uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
+    uint64_t pLoadedData;  // F0
+    uint64_t pInventoryList;  // F8
+    uint64_t spExtraList;  // 100
     uint64_t unk108;  // 108
     uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t pPostUpdateDispelList;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -15259,23 +15259,23 @@ struct Object {
     uint64_t unk2D8;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pEditorLocForm;  // 2F0
+    uint64_t pEditorLocation;  // 2F8
+    uint64_t pCurrentProcess;  // 300
+    uint64_t pActorMover;  // 308
+    uint64_t pSpeakingAnimArchType;  // 310
+    uint64_t spMovementController;  // 318
+    uint64_t pInitialPackage;  // 320
+    uint64_t pCombatController;  // 328
+    uint64_t pVendorFaction;  // 330
+    uint64_t AVStorage_BaseValuesA_pBuffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
+    uint64_t AVStorage_ModifiersA_pBuffer;  // 350
     uint64_t unk358;  // 358
     uint64_t unk360;  // 360
-    uint64_t unk368;  // 368
-    uint64_t unk370;  // 370
+    uint64_t AVStorage_AVLock;  // 368
+    uint64_t pExclusiveBranch;  // 370
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
@@ -15284,7 +15284,7 @@ struct Object {
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
     uint64_t unk3B0;  // 3B0
-    uint64_t unk3B8;  // 3B8
+    uint64_t AddedSpellsA_ExtendedBuffer_Core_Buffer;  // 3B8
     uint64_t unk3C0;  // 3C0
     uint64_t unk3C8;  // 3C8
     uint64_t unk3D0;  // 3D0
@@ -15294,11 +15294,11 @@ struct Object {
     uint64_t unk3F0;  // 3F0
     uint64_t unk3F8;  // 3F8
     uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
-    uint64_t unk428;  // 428
+    uint64_t pCastPowerItems;  // 408
+    uint64_t pSelectedPower;  // 410
+    uint64_t pRace;  // 418
+    uint64_t pPerks;  // 420
+    uint64_t spBiped;  // 428
     uint64_t unk430;  // 430
     uint64_t unk438;  // 438
     uint64_t unk440;  // 440
@@ -15351,31 +15351,31 @@ struct Object {
     uint64_t unk5B8;  // 5B8
     uint64_t unk5C0;  // 5C0
     uint64_t unk5C8;  // 5C8
-    uint64_t unk5D0;  // 5D0
-    uint64_t unk5D8;  // 5D8
+    uint64_t mLock;  // 5D0
+    uint64_t pSinksA_pBuffer;  // 5D8
     uint64_t unk5E0;  // 5E0
     uint64_t unk5E8;  // 5E8
-    uint64_t unk5F0;  // 5F0
+    uint64_t pPendingRegistersA_pBuffer;  // 5F0
     uint64_t unk5F8;  // 5F8
     uint64_t unk600;  // 600
-    uint64_t unk608;  // 608
+    uint64_t pPendingUnregistersA_pBuffer;  // 608
     uint64_t unk610;  // 610
     uint64_t unk618;  // 618
     uint64_t unk620;  // 620
-    uint64_t unk628;  // 628
-    uint64_t unk630;  // 630
+    uint64_t ActorToDisplayOnHUDLock;  // 628
+    uint64_t QuestTargetLock;  // 630
     uint64_t unk638;  // 638
     uint64_t unk640;  // 640
     uint64_t unk648;  // 648
-    uint64_t unk650;  // 650
+    uint64_t CrimeGoldMap_pTerminator;  // 650
     uint64_t unk658;  // 658
-    uint64_t unk660;  // 660
+    uint64_t CrimeGoldMap_pTable;  // 660
     uint64_t unk668;  // 668
     uint64_t unk670;  // 670
     uint64_t unk678;  // 678
-    uint64_t unk680;  // 680
+    uint64_t StolenItemValueMap_pTerminator;  // 680
     uint64_t unk688;  // 688
-    uint64_t unk690;  // 690
+    uint64_t StolenItemValueMap_pTable;  // 690
     uint64_t unk698;  // 698
     uint64_t unk6A0;  // 6A0
     uint64_t unk6A8;  // 6A8
@@ -15385,9 +15385,9 @@ struct Object {
     uint64_t unk6C8;  // 6C8
     uint64_t unk6D0;  // 6D0
     uint64_t unk6D8;  // 6D8
-    uint64_t unk6E0;  // 6E0
+    uint64_t FactionOwnerFriendsMap_pTerminator;  // 6E0
     uint64_t unk6E8;  // 6E8
-    uint64_t unk6F0;  // 6F0
+    uint64_t FactionOwnerFriendsMap_pTable;  // 6F0
     uint64_t unk6F8;  // 6F8
     uint64_t unk700;  // 700
     uint64_t unk708;  // 708
@@ -15396,105 +15396,105 @@ struct Object {
     uint64_t unk720;  // 720
     uint64_t unk728;  // 728
     uint64_t unk730;  // 730
-    uint64_t unk738;  // 738
+    uint64_t CurrentMapMarkers_pBuffer;  // 738
     uint64_t unk740;  // 740
     uint64_t unk748;  // 748
-    uint64_t unk750;  // 750
+    uint64_t VelocityArray_pBuffer;  // 750
     uint64_t unk758;  // 758
     uint64_t unk760;  // 760
-    uint64_t unk768;  // 768
+    uint64_t RunesCast_pBuffer;  // 768
     uint64_t unk770;  // 770
     uint64_t unk778;  // 778
-    uint64_t unk780;  // 780
+    uint64_t pAnimationImageSpaceModifierA_pBuffer;  // 780
     uint64_t unk788;  // 788
     uint64_t unk790;  // 790
-    uint64_t unk798;  // 798
+    uint64_t pAnimationImageSpaceInstanceA_pBuffer;  // 798
     uint64_t unk7A0;  // 7A0
     uint64_t unk7A8;  // 7A8
-    uint64_t unk7B0;  // 7B0
+    uint64_t PlayerLights_pBuffer;  // 7B0
     uint64_t unk7B8;  // 7B8
     uint64_t unk7C0;  // 7C0
-    uint64_t unk7C8;  // 7C8
-    uint64_t unk7D0;  // 7D0
-    uint64_t unk7D8;  // 7D8
+    uint64_t listQuestLog_m_item;  // 7C8
+    uint64_t listQuestLog_m_pkNext;  // 7D0
+    uint64_t listObjectives_pBuffer;  // 7D8
     uint64_t unk7E0;  // 7E0
     uint64_t unk7E8;  // 7E8
     uint64_t unk7F0;  // 7F0
     uint64_t unk7F8;  // 7F8
     uint64_t unk800;  // 800
-    uint64_t unk808;  // 808
+    uint64_t QuestTargets_pTerminator;  // 808
     uint64_t unk810;  // 810
-    uint64_t unk818;  // 818
+    uint64_t QuestTargets_pTable;  // 818
     uint64_t unk820;  // 820
     uint64_t unk828;  // 828
     uint64_t unk830;  // 830
-    uint64_t unk838;  // 838
+    uint64_t CurrentSayOnceInfosMap_pTerminator;  // 838
     uint64_t unk840;  // 840
-    uint64_t unk848;  // 848
+    uint64_t CurrentSayOnceInfosMap_pTable;  // 848
     uint64_t unk850;  // 850
     uint64_t unk858;  // 858
     uint64_t unk860;  // 860
-    uint64_t unk868;  // 868
+    uint64_t CurrentSpeechRepeatMap_pTerminator;  // 868
     uint64_t unk870;  // 870
-    uint64_t unk878;  // 878
+    uint64_t CurrentSpeechRepeatMap_pTable;  // 878
     uint64_t unk880;  // 880
-    uint64_t unk888;  // 888
+    uint64_t DroppedRefList_m_pkNext;  // 888
     uint64_t unk890;  // 890
     uint64_t unk898;  // 898
-    uint64_t unk8A0;  // 8A0
+    uint64_t RandomDoorSpaceMap_m_ppkHashTable;  // 8A0
     uint64_t unk8A8;  // 8A8
-    uint64_t unk8B0;  // 8B0
+    uint64_t pCachedWorldspace;  // 8B0
     uint64_t unk8B8;  // 8B8
     uint64_t unk8C0;  // 8C0
     uint64_t unk8C8;  // 8C8
-    uint64_t unk8D0;  // 8D0
+    uint64_t PipboyAnimSubGraph_ExtendedBuffer_Core_Buffer;  // 8D0
     uint64_t unk8D8;  // 8D8
     uint64_t unk8E0;  // 8E0
-    uint64_t unk8E8;  // 8E8
-    uint64_t unk8F0;  // 8F0
-    uint64_t unk8F8;  // 8F8
+    uint64_t kQueuedTargetLoc_pWorld;  // 8E8
+    uint64_t kQueuedTargetLoc_pInterior;  // 8F0
+    uint64_t kQueuedTargetLoc_pTransitionTel;  // 8F8
     uint64_t unk900;  // 900
     uint64_t unk908;  // 908
     uint64_t unk910;  // 910
-    uint64_t unk918;  // 918
-    uint64_t unk920;  // 920
-    uint64_t unk928;  // 928
+    uint64_t kQueuedTargetLoc_pWalkThroughDoor;  // 918
+    uint64_t kQueuedTargetLoc_pfnArrivalFunc;  // 920
+    uint64_t kQueuedTargetLoc_iArrivalFuncData;  // 928
     uint64_t unk930;  // 930
     uint64_t unk938;  // 938
     uint64_t unk940;  // 940
-    uint64_t unk948;  // 948
-    uint64_t unk950;  // 950
-    uint64_t unk958;  // 958
+    uint64_t QueuedFlightLoc_pWorld;  // 948
+    uint64_t QueuedFlightLoc_pInterior;  // 950
+    uint64_t QueuedFlightLoc_pTransitionTel;  // 958
     uint64_t unk960;  // 960
     uint64_t unk968;  // 968
     uint64_t unk970;  // 970
-    uint64_t unk978;  // 978
-    uint64_t unk980;  // 980
-    uint64_t unk988;  // 988
+    uint64_t QueuedFlightLoc_pWalkThroughDoor;  // 978
+    uint64_t QueuedFlightLoc_pfnArrivalFunc;  // 980
+    uint64_t QueuedFlightLoc_iArrivalFuncData;  // 988
     uint64_t unk990;  // 990
     uint64_t unk998;  // 998
     uint64_t unk9A0;  // 9A0
     uint64_t unk9A8;  // 9A8
     uint64_t unk9B0;  // 9B0
     uint64_t unk9B8;  // 9B8
-    uint64_t unk9C0;  // 9C0
-    uint64_t unk9C8;  // 9C8
-    uint64_t unk9D0;  // 9D0
-    uint64_t unk9D8;  // 9D8
+    uint64_t pFlightMountPathingSolution;  // 9C0
+    uint64_t pFlightMountPreloadCell;  // 9C8
+    uint64_t MagicFailureSound;  // 9D0
+    uint64_t RumorTopicInfoList_pBuffer;  // 9D8
     uint64_t unk9E0;  // 9E0
     uint64_t unk9E8;  // 9E8
     uint64_t unk9F0;  // 9F0
-    uint64_t unk9F8;  // 9F8
-    uint64_t unkA00;  // A00
+    uint64_t pClosestConversation;  // 9F8
+    uint64_t pAIConversationRunning;  // A00
     uint64_t unkA08;  // A08
     uint64_t unkA10;  // A10
     uint64_t unkA18;  // A18
-    uint64_t unkA20;  // A20
-    uint64_t unkA28;  // A28
+    uint64_t spIronsightsDOFInstance;  // A20
+    uint64_t pCurrentPrisonFaction;  // A28
     uint64_t unkA30;  // A30
-    uint64_t unkA38;  // A38
-    uint64_t unkA40;  // A40
-    uint64_t unkA48;  // A48
+    uint64_t spAutoAimDebugSphere;  // A38
+    uint64_t pCurrHolotape;  // A40
+    uint64_t soundHand;  // A48
     uint64_t unkA50;  // A50
     uint64_t unkA58;  // A58
     uint64_t unkA60;  // A60
@@ -15522,19 +15522,19 @@ struct Object {
     uint64_t unkB10;  // B10
     uint64_t unkB18;  // B18
     uint64_t unkB20;  // B20
-    uint64_t unkB28;  // B28
-    uint64_t unkB30;  // B30
-    uint64_t unkB38;  // B38
+    uint64_t PlayerCurrentCommandType_OptionalValue;  // B28
+    uint64_t PlayerCurrentCommandType_DataLock;  // B30
+    uint64_t GrabSpringA_pBuffer;  // B38
     uint64_t unkB40;  // B40
     uint64_t unkB48;  // B48
     uint64_t unkB50;  // B50
     uint64_t unkB58;  // B58
     uint64_t unkB60;  // B60
     uint64_t unkB68;  // B68
-    uint64_t unkB70;  // B70
-    uint64_t unkB78;  // B78
-    uint64_t unkB80;  // B80
-    uint64_t unkB88;  // B88
+    uint64_t sp1stPersonBipedAnim;  // B70
+    uint64_t sp1stPerson3D;  // B78
+    uint64_t p1stPersonTorso;  // B80
+    uint64_t p1stPersonEye;  // B88
     uint64_t unkB90;  // B90
     uint64_t unkB98;  // B98
     uint64_t unkBA0;  // BA0
@@ -15542,32 +15542,32 @@ struct Object {
     uint64_t unkBB0;  // BB0
     uint64_t unkBB8;  // BB8
     uint64_t unkBC0;  // BC0
-    uint64_t unkBC8;  // BC8
+    uint64_t pPlayerMarkerPath;  // BC8
     uint64_t unkBD0;  // BD0
-    uint64_t unkBD8;  // BD8
+    uint64_t pDefaultClass;  // BD8
     uint64_t unkBE0;  // BE0
     uint64_t unkBE8;  // BE8
     uint64_t unkBF0;  // BF0
     uint64_t unkBF8;  // BF8
-    uint64_t unkC00;  // C00
-    uint64_t unkC08;  // C08
-    uint64_t unkC10;  // C10
+    uint64_t pPendingPoison;  // C00
+    uint64_t iLastPlayingTimeUpdate;  // C08
+    uint64_t iTotalPlayingTime;  // C10
     uint64_t unkC18;  // C18
-    uint64_t unkC20;  // C20
-    uint64_t unkC28;  // C28
-    uint64_t unkC30;  // C30
-    uint64_t unkC38;  // C38
-    uint64_t unkC40;  // C40
+    uint64_t pLastKnownGoodLocation;  // C20
+    uint64_t sp1stPersonLight;  // C28
+    uint64_t sp3rdPersonLight;  // C30
+    uint64_t spPipboyLight;  // C38
+    uint64_t spNiPipboyLight;  // C40
     uint64_t unkC48;  // C48
     uint64_t unkC50;  // C50
-    uint32_t handle;  // C58
+    uint32_t hAutoAimActor_OptionalValue_AlignedBuffer;  // C58
 
     Handle PlayerCharacter_GetAutoAimActorSimple();
 };
 
-Handle Object::PlayerCharacter_GetAutoAimActorSimple()
+Handle PlayerCharacter::PlayerCharacter_GetAutoAimActorSimple()
 {
-    return Handle(handle);
+    return Handle(hAutoAimActor_OptionalValue_AlignedBuffer);
 }
 }   // namespace ns_PlayerCharacter_GetAutoAimActorSimple
 
@@ -15760,7 +15760,7 @@ bool PlayerCharacter::CalculateRelationshipShouldIgnoreCrime(Actor const* apActo
 namespace ns_PlayerCharacter_SetLightTarget {
 struct Local8;
 struct Result0;
-struct Object;
+struct PlayerCharacter;
 
 struct Local8
 {
@@ -15772,19 +15772,19 @@ struct Result0
 	unsigned int u0;
 };
 
-struct Object
+struct PlayerCharacter
 {
 	char pad00[0xbb8];
-	unsigned int ubb8;
+	unsigned int hLightTarget;
 };
 
 Result0* BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void*);
 
-void PlayerCharacter_SetLightTarget(Object* apThis)
+void PlayerCharacter_SetLightTarget(PlayerCharacter* apThis)
 {
 	Local8 kLocal8;
 	Result0* createHandle = BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&kLocal8);
-	apThis->ubb8 = createHandle->u0;
+	apThis->hLightTarget = createHandle->u0;
 }
 }   // namespace ns_PlayerCharacter_SetLightTarget
 
@@ -16052,24 +16052,24 @@ void PlayerCharacter::SetCrimeGoldValue(TESFaction* apFaction, bool abViolent, u
 namespace ns_PlayerCharacter_ModCrimeGoldValue {
 // src: RTTI
 class TESFaction;
-struct Player;
+struct PlayerCharacter;
 
 struct PlayerVtbl
 {
     void* slots0[214];
-    void (*unk6b0)(Player* self, TESFaction* apFaction, bool abViolent, unsigned int auiValue);
+    void (*unk6b0)(PlayerCharacter* self, TESFaction* apFaction, bool abViolent, unsigned int auiValue);
     void* slots215[93];
-    int (*unk9a0)(Player* self, TESFaction* apFaction);
-    int (*unk9a8)(Player* self, TESFaction* apFaction);
+    int (*unk9a0)(PlayerCharacter* self, TESFaction* apFaction);
+    int (*unk9a8)(PlayerCharacter* self, TESFaction* apFaction);
 };
 
-struct Player
+struct PlayerCharacter
 {
     PlayerVtbl* vtbl;
 };
 
 // src: PC_PDB_2019 0x140eb3fd0
-unsigned int PlayerCharacter_ModCrimeGoldValue(Player* self, TESFaction* apFaction, bool abViolent, int aiValue)
+unsigned int PlayerCharacter_ModCrimeGoldValue(PlayerCharacter* self, TESFaction* apFaction, bool abViolent, int aiValue)
 {
     unsigned int uiNewValue = 0;
     if (apFaction)
@@ -16594,22 +16594,22 @@ struct Entry
     Entry* next;        // 0x18
 };
 
-struct Owner
+struct PlayerCharacter
 {
     char pad00[0x640];
     uint32_t pad640;
-    uint32_t capacity;            // 0x644
+    uint32_t CrimeGoldMap_uiSize;            // 0x644
     char pad648[8];
-    Entry* sentinel;    // 0x650
+    Entry* CrimeGoldMap_pTerminator;    // 0x650
     char pad658[8];
-    Entry* entries;     // 0x660
+    Entry* CrimeGoldMap_pTable;     // 0x660
 
     Entry* Find(Entry* table, uint32_t hash, uint64_t key)
     {
         Entry* result = 0;
         if (table)
         {
-            Entry* entry = &table[hash & (capacity - 1)];
+            Entry* entry = &table[hash & (CrimeGoldMap_uiSize - 1)];
             if (entry && entry->next)
             {
                 do
@@ -16620,7 +16620,7 @@ struct Owner
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != CrimeGoldMap_pTerminator);
             }
         }
         return result;
@@ -16631,7 +16631,7 @@ struct Owner
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed) throw();
 
-int Owner::PlayerCharacter_GetNonViolentCrimeGoldValue(uint64_t key)
+int PlayerCharacter::PlayerCharacter_GetNonViolentCrimeGoldValue(uint64_t key)
 {
     int result = 0;
     if (key)
@@ -16641,7 +16641,7 @@ int Owner::PlayerCharacter_GetNonViolentCrimeGoldValue(uint64_t key)
         v.b = 0;
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        Entry* e = Find(entries, hash, key);
+        Entry* e = Find(CrimeGoldMap_pTable, hash, key);
         if (e)
             v = e->values;
         result = v.b;
@@ -16690,22 +16690,22 @@ struct Entry
     Entry* next;        // 0x18
 };
 
-struct Owner
+struct PlayerCharacter
 {
     char pad00[0x640];
     uint32_t pad640;
-    uint32_t capacity;            // 0x644
+    uint32_t CrimeGoldMap_uiSize;            // 0x644
     char pad648[8];
-    Entry* sentinel;    // 0x650
+    Entry* CrimeGoldMap_pTerminator;    // 0x650
     char pad658[8];
-    Entry* entries;     // 0x660
+    Entry* CrimeGoldMap_pTable;     // 0x660
 
     Entry* Find(Entry* table, uint32_t hash, uint64_t key) const
     {
         Entry* result = 0;
         if (table)
         {
-            Entry* entry = &table[hash & (capacity - 1)];
+            Entry* entry = &table[hash & (CrimeGoldMap_uiSize - 1)];
             if (entry && entry->next)
             {
                 do
@@ -16716,7 +16716,7 @@ struct Owner
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != CrimeGoldMap_pTerminator);
             }
         }
         return result;
@@ -16727,7 +16727,7 @@ struct Owner
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed) throw();
 
-uint32_t Owner::PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(uint64_t key) const
+uint32_t PlayerCharacter::PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(uint64_t key) const
 {
     uint32_t result = 0;
     if (key)
@@ -16737,7 +16737,7 @@ uint32_t Owner::PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(uint64_t key
         v.d = 0;
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        Entry* e = Find(entries, hash, key);
+        Entry* e = Find(CrimeGoldMap_pTable, hash, key);
         if (e)
             v = e->values;
         result = v.d;
@@ -16754,34 +16754,34 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
-struct Value {
-    uint32_t first;
-    uint32_t second;
-    uint32_t third;
-    uint32_t fourth;
+struct CrimeGoldStruct {
+    uint32_t iViolent;
+    uint32_t iNonViolent;
+    uint32_t iTotalNonViolentAccumulated;
+    uint32_t iTotalViolentAccumulated;
 };
 
 struct Slot {
     uint64_t key;
-    Value value;
+    CrimeGoldStruct value;
     Slot* next;
 };
 
-struct Table {
+struct PlayerCharacter {
     uint8_t unk000[0x644];
-    uint32_t size;
+    uint32_t CrimeGoldMap_uiSize;
     uint8_t unk648[8];
-    Slot* end;
+    Slot* CrimeGoldMap_pTerminator;
     uint8_t unk658[8];
-    Slot* slots;
+    Slot* CrimeGoldMap_pTable;
 };
 
-static inline Slot* Find(Table* table, uint32_t hash, uint64_t key)
+static inline Slot* Find(PlayerCharacter* table, uint32_t hash, uint64_t key)
 {
     Slot* found = 0;
-    Slot* slots = table->slots;
+    Slot* slots = table->CrimeGoldMap_pTable;
     if (slots != 0) {
-        Slot* slot = &slots[hash & (table->size - 1)];
+        Slot* slot = &slots[hash & (table->CrimeGoldMap_uiSize - 1)];
         if (slot != 0 && slot->next != 0) {
             do {
                 if (slot->key == key) {
@@ -16791,13 +16791,13 @@ static inline Slot* Find(Table* table, uint32_t hash, uint64_t key)
                 slot = slot->next;
                 if (slot == 0)
                     break;
-            } while (slot != table->end);
+            } while (slot != table->CrimeGoldMap_pTerminator);
         }
     }
     return found;
 }
 
-uint32_t PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(Table* table, uint64_t key)
+uint32_t PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(PlayerCharacter* table, uint64_t key)
 {
     uint32_t result = 0;
     if (key != 0) {
@@ -16808,8 +16808,8 @@ uint32_t PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(Table* table, ui
 
         Slot* found = Find(table, hash, key);
         if (found != 0) {
-            Value value = found->value;
-            result = value.third;
+            CrimeGoldStruct value = found->value;
+            result = value.iTotalNonViolentAccumulated;
         }
 
         BSReadWriteLock_UnlockRead(&CrimeGoldMapLock);
@@ -17179,7 +17179,7 @@ struct ScatterTable
     }
 };
 
-struct CountOwner
+struct PlayerCharacter
 {
     ScatterTable& GetTable() { return *reinterpret_cast<ScatterTable*>(reinterpret_cast<uint8_t*>(this) + 0x670); }
 
@@ -17187,7 +17187,7 @@ struct CountOwner
 };
 
 // Returns the count stored for the key, or 0 when the key is not in the table.
-uint32_t CountOwner::PlayerCharacter_GetStolenItemValueCrime(const void* key)
+uint32_t PlayerCharacter::PlayerCharacter_GetStolenItemValueCrime(const void* key)
 {
     if (key)
     {
@@ -19014,11 +19014,11 @@ struct VTable {
     uint32_t (*func_6c8)(void*);
 };
 
-struct Object {
+struct PlayerCharacter {
     VTable* vtable;
 };
 
-extern "C" uint32_t PlayerCharacter_CalculateDaysInJail(Object* self)
+extern "C" uint32_t PlayerCharacter_CalculateDaysInJail(PlayerCharacter* self)
 {
     uint32_t divisor = iCrimeDaysInPrisonMod_uValue_str;
     uint32_t result = self->vtable->func_6c8(self);
@@ -19164,7 +19164,7 @@ bool PlayerCharacter_SetWeaponState()
 namespace ns_PlayerCharacter_GetLookingAtLocation {
 // PlayerCharacter, virtual function slot 123 (src: RTTI). Only the part this
 // function reads is modelled here.
-struct Float3
+struct NiPoint3
 {
     float x;
     float y;
@@ -19319,7 +19319,7 @@ public:
     // Query that decides whether the fallback offset is used.
     virtual bool useFallbackOffset() = 0;
 
-    Float3* ComputeAttachmentOffset(Float3* aResult);
+    NiPoint3* ComputeAttachmentOffset(NiPoint3* aResult);
 };
 
 extern float NiPoint3_ZERO;
@@ -19328,12 +19328,12 @@ extern float NiPoint3_ZERO_z;
 extern float fFirstPersonLookAtVertOffset_uValue_str;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
-extern bool PlayerCamera_GetCameraPosition(void* aManager, Float3* aOut, bool aFlag);
-extern Float3* Actor_GetLookingAtLocation(void* aSelf, Float3* aBuf);
+extern bool PlayerCamera_GetCameraPosition(void* aManager, NiPoint3* aOut, bool aFlag);
+extern NiPoint3* Actor_GetLookingAtLocation(void* aSelf, NiPoint3* aBuf);
 
 // src: reasoned - PlayerCharacter virtual slot 123; fills a 3-float offset with
 // defaults, then resolves it through the character or a manager.
-Float3* PlayerCharacter::ComputeAttachmentOffset(Float3* aResult)
+NiPoint3* PlayerCharacter::ComputeAttachmentOffset(NiPoint3* aResult)
 {
     aResult->x = NiPoint3_ZERO;
     aResult->y = NiPoint3_ZERO_y;
@@ -19348,8 +19348,8 @@ Float3* PlayerCharacter::ComputeAttachmentOffset(Float3* aResult)
         }
     }
 
-    Float3 buffered;
-    Float3* source = Actor_GetLookingAtLocation(this, &buffered);
+    NiPoint3 buffered;
+    NiPoint3* source = Actor_GetLookingAtLocation(this, &buffered);
     *aResult = *source;
     return aResult;
 }
@@ -19431,8 +19431,8 @@ struct HandleRefObject
     }
 };
 
-struct ObjectReference;
-struct ActorProcess;
+struct Actor;
+struct AIProcess;
 struct LinkedHandle
 {
     uint32_t value;
@@ -19442,28 +19442,28 @@ struct LinkedHandle
 struct ObjectReferenceVtbl
 {
     void* slots000[0xfe];
-    bool (*IsFocusable)(ObjectReference* self);     // 7f0
+    bool (*IsFocusable)(Actor* self);     // 7f0
     void* slot7f8;
-    void (*OnFocusGained)(ObjectReference* self);   // 800
+    void (*OnFocusGained)(Actor* self);   // 800
 };
 
-struct ObjectReference
+struct Actor
 {
     ObjectReferenceVtbl* vtbl;
     uint8_t unk08[0x18];
     HandleRefObject handleRef;   // 20
     uint8_t unk30[0x2d0];
-    ActorProcess* process;       // 300
+    AIProcess* pCurrentProcess;       // 300
 
     LinkedHandle TESObjectREFR_GetHandle();
 };
 
-struct ActorProcess
+struct AIProcess
 {
     uint8_t unk00[0x20];
-    void* processData;           // 20
+    void* CurrentPackage_pPackage;           // 20
 
-    void AIProcess_CalculateIgnoreCombatState(ObjectReference* reference, void* data);
+    void AIProcess_CalculateIgnoreCombatState(Actor* reference, void* data);
 };
 
 struct LinkedObject;
@@ -19511,33 +19511,33 @@ extern EventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStat
 extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent;
 extern EventManager* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t* handle, ObjectReference** reference);
-void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* handle, ObjectReference* reference);
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t* handle, Actor** reference);
+void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* handle, Actor* reference);
 void TESObjectREFR_Events_SendCommandModeExit(LinkedObject** object);
 void TESObjectREFR_Events_SendCommandModeEnter(LinkedObject** object);
-void Actor_EvaluatePackage(ObjectReference* reference, bool update, int32_t mode);
-void Actor_DropDogItems(ObjectReference* reference);
+void Actor_EvaluatePackage(Actor* reference, bool update, int32_t mode);
+void Actor_DropDogItems(Actor* reference);
 EventSourceHolder* BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(uint8_t* storage, uint8_t* registry);
 void BSTEventSource_PickRefStateChangedEvent_Notify(uint8_t* source, FocusEvent* event);
 
-struct PlayerFocus
+struct PlayerCharacter
 {
     uint8_t unk000[0xb1c];
-    uint32_t focusHandle;              // b1c
+    uint32_t hActorDoingPlayerCommand;              // b1c
     uint8_t unkb20[0x208];
-    ObjectReference* focusReference;   // d28
+    Actor* pCommandTarget;   // d28
 
     void PlayerCharacter_ClearCommandType();
-    void PlayerCharacter_SetActorDoingPlayerCommand(ObjectReference* reference);
+    void PlayerCharacter_SetActorDoingPlayerCommand(Actor* reference);
 };
 
-void PlayerFocus::PlayerCharacter_SetActorDoingPlayerCommand(ObjectReference* reference)
+void PlayerCharacter::PlayerCharacter_SetActorDoingPlayerCommand(Actor* reference)
 {
-    ObjectReference* lookedUp = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&focusHandle, &lookedUp);
+    Actor* lookedUp = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&hActorDoingPlayerCommand, &lookedUp);
     if (lookedUp)
         lookedUp->handleRef.Release();
-    ObjectReference* previous = lookedUp;
+    Actor* previous = lookedUp;
 
     if (reference != previous)
     {
@@ -19545,10 +19545,10 @@ void PlayerFocus::PlayerCharacter_SetActorDoingPlayerCommand(ObjectReference* re
         {
             LinkedPointer linked(previous->TESObjectREFR_GetHandle());
             TESObjectREFR_Events_SendCommandModeExit(&linked.object);
-            if (previous->process && previous->vtbl->IsFocusable(previous))
+            if (previous->pCurrentProcess && previous->vtbl->IsFocusable(previous))
             {
                 Actor_EvaluatePackage(previous, true, 0);
-                previous->process->AIProcess_CalculateIgnoreCombatState(previous, previous->process->processData);
+                previous->pCurrentProcess->AIProcess_CalculateIgnoreCombatState(previous, previous->pCurrentProcess->CurrentPackage_pPackage);
             }
             linked.Release();
         }
@@ -19556,21 +19556,21 @@ void PlayerFocus::PlayerCharacter_SetActorDoingPlayerCommand(ObjectReference* re
         {
             reference->vtbl->OnFocusGained(reference);
             Actor_DropDogItems(reference);
-            reference->process->AIProcess_CalculateIgnoreCombatState(reference, reference->process->processData);
+            reference->pCurrentProcess->AIProcess_CalculateIgnoreCombatState(reference, reference->pCurrentProcess->CurrentPackage_pPackage);
             uint32_t handle;
             if (!(reference->handleRef.packedRefCount & 0x3ff))
                 handle = BSUntypedPointerHandle_21_5_hNull;
             else
                 BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&handle, reference);
-            focusHandle = handle;
+            hActorDoingPlayerCommand = handle;
             LinkedPointer linked(reference->TESObjectREFR_GetHandle());
             TESObjectREFR_Events_SendCommandModeEnter(&linked.object);
             linked.Release();
         }
         else
         {
-            focusReference = 0;
-            focusHandle = BSUntypedPointerHandle_21_5_hNull;
+            pCommandTarget = 0;
+            hActorDoingPlayerCommand = BSUntypedPointerHandle_21_5_hNull;
             PlayerCharacter_ClearCommandType();
         }
     }
@@ -19587,17 +19587,17 @@ namespace ns_PlayerCharacter_SetCurrentCommandTarget {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* self, void** out);
 extern "C" uint32_t PlayerCharacter_EvaluateForCommandType(void* self, void* a, void* b);
 
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0xb1c];
     uint8_t unk_b1c[0x20c];
-    void* unk_d28;
+    void* pCommandTarget;
     uint8_t unk_d30[8];
-    uint32_t unk_d38;
+    uint32_t eCurrentCommand;
 };
 
-extern "C" void PlayerCharacter_SetCurrentCommandTarget(Cls* self, void* arg)
+extern "C" void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* self, void* arg)
 {
-    self->unk_d28 = arg;
+    self->pCommandTarget = arg;
     if (arg != nullptr) {
         void* result = nullptr;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&self->unk_b1c, &result);
@@ -19612,7 +19612,7 @@ extern "C" void PlayerCharacter_SetCurrentCommandTarget(Cls* self, void* arg)
             }
             ptr = result;
         }
-        self->unk_d38 = PlayerCharacter_EvaluateForCommandType(self, ptr, arg);
+        self->eCurrentCommand = PlayerCharacter_EvaluateForCommandType(self, ptr, arg);
     }
 }
 }   // namespace ns_PlayerCharacter_SetCurrentCommandTarget
@@ -20221,12 +20221,12 @@ void PlayerCharacter::RemoveOwnerFactionFriendship(TESFaction* apFaction, BGSRel
 
 // @f4 0x140eb7540
 namespace ns_PlayerCharacter_GetOwnerFactionFriendshipValue {
-struct Form
+struct TESFaction
 {
-    bool HasFlag15() const { return (flags >> 15) & 1; }
+    bool HasFlag15() const { return (data >> 15) & 1; }
 
     char pad00[0x58];
-    uint32_t flags;                     // 0x58
+    uint32_t data;                     // 0x58
 };
 
 struct Counts
@@ -20236,7 +20236,7 @@ struct Counts
 
 struct HashEntry
 {
-    Form* key;                // 0x00
+    TESFaction* key;                // 0x00
     Counts value;             // 0x08
     HashEntry* next;          // 0x10: null when the slot is empty
 };
@@ -20252,10 +20252,10 @@ struct HashTable
     HashEntry* entries;       // 0x20
 };
 
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, Form* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, TESFaction* key, uint32_t seed);
 int BGSRelationship_GetFavorPointsValue(uint32_t index);
 
-inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t hash, Form* key)
+inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t hash, TESFaction* key)
 {
     HashEntry* result = 0;
     if (entries)
@@ -20277,15 +20277,15 @@ inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t hash, Form
     return result;
 }
 
-struct Owner
+struct PlayerCharacter
 {
     char pad000[0x6d0];
     HashTable table;          // 0x6d0
 
-    int PlayerCharacter_GetOwnerFactionFriendshipValue(Form* form);
+    int PlayerCharacter_GetOwnerFactionFriendshipValue(TESFaction* form);
 };
 
-int Owner::PlayerCharacter_GetOwnerFactionFriendshipValue(Form* form)
+int PlayerCharacter::PlayerCharacter_GetOwnerFactionFriendshipValue(TESFaction* form)
 {
     int result = 0;
     if (form && form->HasFlag15())
@@ -20629,14 +20629,14 @@ struct RefCountedSubobject {
     long refCount;
 };
 
-struct RefCountedNode {
+struct Actor {
     unsigned char unk00[0x20];
     RefCountedSubobject subobject;
 };
 
-RefCountedNode* PlayerCharacter_GetAssumedIdentity(void* self)
+Actor* PlayerCharacter_GetAssumedIdentity(void* self)
 {
-    RefCountedNode* result = 0;
+    Actor* result = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((char*)self + 0xcec, (void**)&result);
     if (result != 0) {
         RefCountedSubobject* subobject = &result->subobject;
@@ -20683,7 +20683,7 @@ struct PlayerState
 
 struct DifficultyContext;
 
-struct ActorValueSystem
+struct PlayerCharacter
 {
     unsigned char systemState[0x58];
     ActorValues values;
@@ -20698,7 +20698,7 @@ extern int32_t iDifficultySetting_G_uValue_str;
 extern bool bStroud_uValue_str;
 
 PlayerState* BSTSingletonImplicit_ActorValue_QInstance();
-void Actor_CheckClampDamageModifier(ActorValueSystem* system, Actor* actor, float change);
+void Actor_CheckClampDamageModifier(PlayerCharacter* system, Actor* actor, float change);
 
 inline int32_t EffectiveDifficulty(int32_t difficulty)
 {
@@ -20717,7 +20717,7 @@ inline int32_t EffectiveDifficulty(int32_t difficulty)
     return result;
 }
 
-void ActorValueSystem::PlayerCharacter_CheckClampDamageModifier(Actor* actor, float change)
+void PlayerCharacter::PlayerCharacter_CheckClampDamageModifier(Actor* actor, float change)
 {
     const float noChange = 0.0f;
     if (bImmortalMode && EffectiveDifficulty(iDifficultySetting_G_uValue_str) != 6 &&
@@ -20874,14 +20874,14 @@ bool PlayerCharacter_GetIsPlayerOwner(PlayerCharacter* object)
 
 // @f4 0x140eb7f80
 namespace ns_PlayerCharacter_AddSayOnceTopicInfo {
-struct Object;
+struct TESTopicInfo;
 struct PlayerCharacter;
 struct Object3;
 
-struct Object
+struct TESTopicInfo
 {
     uint8_t pad0[0x14];
-    int m14;
+    int iFormID;
 };
 
 struct PlayerCharacter
@@ -20908,7 +20908,7 @@ int AIProcess_GetPackedDate();
 unsigned char BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor(Object3*, void*, int, void*, void*, void*);
 void* BSTScatterTableBase_Rehash_SayOnceTimeStampStruct(Object3*);
 void* BSCRC32_GenerateCRC_2(void*, int, int) throw();
-void PlayerCharacter_AddSayOnceTopicInfo(PlayerCharacter* apThis, Object* apTopicInfo)
+void PlayerCharacter_AddSayOnceTopicInfo(PlayerCharacter* apThis, TESTopicInfo* apTopicInfo)
 {
     int tmp2;
     StackObj30 timestamp;
@@ -20919,7 +20919,7 @@ void PlayerCharacter_AddSayOnceTopicInfo(PlayerCharacter* apThis, Object* apTopi
         BSSpinLock* __restrict lock = (BSSpinLock*)&CurrentSayOnceInfosMapLock;
         lock->Lock();
         int result2 = AIProcess_GetPackedDate();
-        int value3 = apTopicInfo->m14;
+        int value3 = apTopicInfo->iFormID;
         tmp3 = value3;
         timestamp.m4 = AIProcess_fCurrentGameHour;
         timestamp.m0 = result2;
@@ -20959,18 +20959,18 @@ struct ScatterEntry {
     ScatterEntry* next;
 };
 
-struct ScatterTable {
+struct PlayerCharacter {
     char pad0000[0x82c];
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    ScatterEntry* pTerminator;
+    unsigned int CurrentSayOnceInfosMap_uiSize;
+    unsigned int CurrentSayOnceInfosMap_uiFree;
+    unsigned int CurrentSayOnceInfosMap_uiLastFree;
+    ScatterEntry* CurrentSayOnceInfosMap_pTerminator;
     unsigned int unk0840;
     unsigned int unk0844;
-    ScatterEntry* pTable;
+    ScatterEntry* CurrentSayOnceInfosMap_pTable;
 };
 
-class TopicInfo {
+class TESTopicInfo {
 public:
     char pad0000[0x14];
     unsigned int iFormID;
@@ -20983,7 +20983,7 @@ extern "C" extern "C" BSSpinLock CurrentSayOnceInfosMapLock;
 extern "C" void BSCRC32_GenerateCRC_2(unsigned int* pOut, unsigned int uiData, unsigned int uiOld);
 
 // Drops the topic info's form id from the say-once map while the shared lock is held.
-void PlayerCharacter_RemoveSayOnceTopicInfo(ScatterTable* pMap, const TopicInfo* pTopicInfo)
+void PlayerCharacter_RemoveSayOnceTopicInfo(PlayerCharacter* pMap, const TESTopicInfo* pTopicInfo)
 {
     if (pTopicInfo == NULL) {
         return;
@@ -20995,9 +20995,9 @@ void PlayerCharacter_RemoveSayOnceTopicInfo(ScatterTable* pMap, const TopicInfo*
     unsigned int hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
 
-    ScatterEntry* pTable = pMap->pTable;
+    ScatterEntry* pTable = pMap->CurrentSayOnceInfosMap_pTable;
     if (pTable != NULL) {
-        const unsigned long long slot = (unsigned long long)(pMap->uiSize - 1) & hash;
+        const unsigned long long slot = (unsigned long long)(pMap->CurrentSayOnceInfosMap_uiSize - 1) & hash;
         ScatterEntry* entry = &pTable[slot];
         if (entry->next != NULL) {
             ScatterEntry* previous = NULL;
@@ -21007,12 +21007,12 @@ void PlayerCharacter_RemoveSayOnceTopicInfo(ScatterTable* pMap, const TopicInfo*
                 }
                 previous = entry;
                 entry = entry->next;
-            } while (entry != pMap->pTerminator);
+            } while (entry != pMap->CurrentSayOnceInfosMap_pTerminator);
             goto released;
 
         found:
             ScatterEntry* successor = entry->next;
-            ScatterEntry* terminator = pMap->pTerminator;
+            ScatterEntry* terminator = pMap->CurrentSayOnceInfosMap_pTerminator;
             if (successor == terminator) {
                 if (previous != NULL) {
                     previous->next = terminator;
@@ -21023,7 +21023,7 @@ void PlayerCharacter_RemoveSayOnceTopicInfo(ScatterTable* pMap, const TopicInfo*
                 memcpy_s(entry, sizeof(ScatterEntry), successor, sizeof(ScatterEntry));
                 successor->next = NULL;
             }
-            ++pMap->uiFree;
+            ++pMap->CurrentSayOnceInfosMap_uiFree;
         }
     }
 
@@ -21066,10 +21066,10 @@ struct FormIDMap
 
 extern BSSpinLock CurrentSayOnceInfosMapLock;
 
-struct FormOwner
+struct PlayerCharacter
 {
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
@@ -21091,19 +21091,19 @@ struct FormOwner
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t pParentCell;
     uint64_t unk0C0;
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
-    uint64_t unk0E0;
+    uint64_t data_pObjectReference;
     uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -21162,23 +21162,23 @@ struct FormOwner
     uint64_t unk2D8;
     uint64_t unk2E0;
     uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    uint64_t pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController;
+    uint64_t pInitialPackage;
+    uint64_t pCombatController;
+    uint64_t pVendorFaction;
+    uint64_t AVStorage_BaseValuesA_pBuffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
+    uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
-    uint64_t unk368;
-    uint64_t unk370;
+    uint64_t AVStorage_AVLock;
+    uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
@@ -21187,7 +21187,7 @@ struct FormOwner
     uint64_t unk3A0;
     uint64_t unk3A8;
     uint64_t unk3B0;
-    uint64_t unk3B8;
+    uint64_t AddedSpellsA_ExtendedBuffer_Core_Buffer;
     uint64_t unk3C0;
     uint64_t unk3C8;
     uint64_t unk3D0;
@@ -21197,11 +21197,11 @@ struct FormOwner
     uint64_t unk3F0;
     uint64_t unk3F8;
     uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
+    uint64_t pCastPowerItems;
+    uint64_t pSelectedPower;
+    uint64_t pRace;
+    uint64_t pPerks;
+    uint64_t spBiped;
     uint64_t unk430;
     uint64_t unk438;
     uint64_t unk440;
@@ -21254,31 +21254,31 @@ struct FormOwner
     uint64_t unk5B8;
     uint64_t unk5C0;
     uint64_t unk5C8;
-    uint64_t unk5D0;
-    uint64_t unk5D8;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk5E0;
     uint64_t unk5E8;
-    uint64_t unk5F0;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk5F8;
     uint64_t unk600;
-    uint64_t unk608;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk610;
     uint64_t unk618;
     uint64_t unk620;
-    uint64_t unk628;
-    uint64_t unk630;
+    uint64_t ActorToDisplayOnHUDLock;
+    uint64_t QuestTargetLock;
     uint64_t unk638;
     uint64_t unk640;
     uint64_t unk648;
-    uint64_t unk650;
+    uint64_t CrimeGoldMap_pTerminator;
     uint64_t unk658;
-    uint64_t unk660;
+    uint64_t CrimeGoldMap_pTable;
     uint64_t unk668;
     uint64_t unk670;
     uint64_t unk678;
-    uint64_t unk680;
+    uint64_t StolenItemValueMap_pTerminator;
     uint64_t unk688;
-    uint64_t unk690;
+    uint64_t StolenItemValueMap_pTable;
     uint64_t unk698;
     uint64_t unk6A0;
     uint64_t unk6A8;
@@ -21288,9 +21288,9 @@ struct FormOwner
     uint64_t unk6C8;
     uint64_t unk6D0;
     uint64_t unk6D8;
-    uint64_t unk6E0;
+    uint64_t FactionOwnerFriendsMap_pTerminator;
     uint64_t unk6E8;
-    uint64_t unk6F0;
+    uint64_t FactionOwnerFriendsMap_pTable;
     uint64_t unk6F8;
     uint64_t unk700;
     uint64_t unk708;
@@ -21299,39 +21299,39 @@ struct FormOwner
     uint64_t unk720;
     uint64_t unk728;
     uint64_t unk730;
-    uint64_t unk738;
+    uint64_t CurrentMapMarkers_pBuffer;
     uint64_t unk740;
     uint64_t unk748;
-    uint64_t unk750;
+    uint64_t VelocityArray_pBuffer;
     uint64_t unk758;
     uint64_t unk760;
-    uint64_t unk768;
+    uint64_t RunesCast_pBuffer;
     uint64_t unk770;
     uint64_t unk778;
-    uint64_t unk780;
+    uint64_t pAnimationImageSpaceModifierA_pBuffer;
     uint64_t unk788;
     uint64_t unk790;
-    uint64_t unk798;
+    uint64_t pAnimationImageSpaceInstanceA_pBuffer;
     uint64_t unk7A0;
     uint64_t unk7A8;
-    uint64_t unk7B0;
+    uint64_t PlayerLights_pBuffer;
     uint64_t unk7B8;
     uint64_t unk7C0;
-    uint64_t unk7C8;
-    uint64_t unk7D0;
-    uint64_t unk7D8;
+    uint64_t listQuestLog_m_item;
+    uint64_t listQuestLog_m_pkNext;
+    uint64_t listObjectives_pBuffer;
     uint64_t unk7E0;
     uint64_t unk7E8;
     uint64_t unk7F0;
     uint64_t unk7F8;
     uint64_t unk800;
-    uint64_t unk808;
+    uint64_t QuestTargets_pTerminator;
     uint64_t unk810;
-    uint64_t unk818;
-    FormIDMap forms;
+    uint64_t QuestTargets_pTable;
+    FormIDMap CurrentSayOnceInfosMap;
 };
 
-bool PlayerCharacter_HasSaidTopicInfo(FormOwner* a_this, const TESForm* a_form)
+bool PlayerCharacter_HasSaidTopicInfo(PlayerCharacter* a_this, const TESForm* a_form)
 {
     CurrentSayOnceInfosMapLock.Lock();
     bool result;
@@ -21340,9 +21340,9 @@ bool PlayerCharacter_HasSaidTopicInfo(FormOwner* a_this, const TESForm* a_form)
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
         FormIDEntry* found = 0;
-        FormIDEntry* entries = a_this->forms.entries;
+        FormIDEntry* entries = a_this->CurrentSayOnceInfosMap.entries;
         if (entries) {
-            FormIDEntry* entry = &entries[hash & (a_this->forms.capacity - 1)];
+            FormIDEntry* entry = &entries[hash & (a_this->CurrentSayOnceInfosMap.capacity - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -21350,7 +21350,7 @@ bool PlayerCharacter_HasSaidTopicInfo(FormOwner* a_this, const TESForm* a_form)
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != a_this->forms.sentinel);
+                } while (entry && entry != a_this->CurrentSayOnceInfosMap.sentinel);
             }
         }
         result = found != 0;
@@ -21372,17 +21372,17 @@ public:
     unsigned char cFormType;
 };
 
-struct TopicInfoData
+struct TESGlobal
 {
     char pad00[0x30];
-    float fResetHours;
+    float fValue;
 };
 
 class TESTopicInfo : public TESForm
 {
 public:
     char pad1b[0x28 - 0x1b];
-    TopicInfoData* pData;
+    TESGlobal* pData;
     char pad30[0x46 - 0x30];
     unsigned short usResetHours;
 };
@@ -21547,7 +21547,7 @@ void PlayerCharacter::UpdateTopicInfoSayOnce()
         if (pForm && pForm->cFormType == 0x4f)
         {
             TESTopicInfo* pInfo = static_cast<TESTopicInfo*>(pForm);
-            float fHours = pInfo->pData ? pInfo->pData->fResetHours * 24.0f : (float)pInfo->usResetHours * (1.0f / 65535.0f) * 24.0f;
+            float fHours = pInfo->pData ? pInfo->pData->fValue * 24.0f : (float)pInfo->usResetHours * (1.0f / 65535.0f) * 24.0f;
             timestamp.fHour += fHours;
             int iDay = timestamp.uiDate & 0x1ff;
             int iMonth = (timestamp.uiDate >> 9) & 0xf;
@@ -21577,17 +21577,17 @@ void PlayerCharacter::UpdateTopicInfoSayOnce()
 
 // @f4 0x140eb8600
 namespace ns_PlayerCharacter_AddRepeatableSpeechChallengeTopicInfo {
-struct Object;
-struct Object2;
+struct TESTopicInfo;
+struct PlayerCharacter;
 struct Object3;
 
-struct Object
+struct TESTopicInfo
 {
     uint8_t pad0[0x14];
-    int m14; // +0x14
+    int iFormID; // +0x14
 };
 
-struct Object2
+struct PlayerCharacter
 {
     uint8_t pad0[0x858];
     unsigned char m858; // +0x858
@@ -21611,7 +21611,7 @@ unsigned char BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_NoOpPreviousVal
 void* BSTScatterTableBase_Rehash_SayOnceTimeStampStruct(Object3*);
 void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-void PlayerCharacter_AddRepeatableSpeechChallengeTopicInfo(Object2* apArg1, Object* apArg2)
+void PlayerCharacter_AddRepeatableSpeechChallengeTopicInfo(PlayerCharacter* apArg1, TESTopicInfo* apArg2)
 {
     int tmp;
     StackObj30 tmp2;
@@ -21621,7 +21621,7 @@ void PlayerCharacter_AddRepeatableSpeechChallengeTopicInfo(Object2* apArg1, Obje
     {
         int result;
         result = AIProcess_GetPackedDate(apArg1, apArg2);
-        int value2 = (&apArg2->m14)[0];
+        int value2 = (&apArg2->iFormID)[0];
         (&tmp2.m4)[0] = AIProcess_fCurrentGameHour;
         tmp2.m0 = result;
         tmp3 = value2;
@@ -21673,16 +21673,16 @@ struct GameDate
 
 extern GameDate searchFunc;
 
-struct DateStamp
+struct SayOnceTimeStampStruct
 {
-    uint32_t date;         // day in bits 0-8, month in bits 9-12, year in bits 13-26
-    float hour;
+    uint32_t uiDate;         // day in bits 0-8, month in bits 9-12, year in bits 13-26
+    float fHour;
 };
 
 struct StampEntry
 {
     uint32_t formID;       // 0x00
-    DateStamp stamp;       // 0x04
+    SayOnceTimeStampStruct stamp;       // 0x04
     StampEntry* next;      // 0x10
 };
 
@@ -21701,7 +21701,7 @@ struct StampTable
 
 };
 
-struct TimedFormOwner
+struct PlayerCharacter
 {
     uint8_t unknown000[0x850];
     StampTable timedForms;  // 0x850
@@ -21723,7 +21723,7 @@ static inline StampEntry* SkipEmpty(StampEntry* entry, StampEntry* last)
     return entry;
 }
 
-void TimedFormOwner::PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo()
+void PlayerCharacter::PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo()
 {
     StampEntry* entry = 0;
     StampEntry* last = 0;
@@ -21739,7 +21739,7 @@ void TimedFormOwner::PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo()
 
     while (entry != timedForms.End())
     {
-        DateStamp stamp = { 0, 0.0f };
+        SayOnceTimeStampStruct stamp = { 0, 0.0f };
         uint32_t formID = 0;
         if (entry)
         {
@@ -21754,10 +21754,10 @@ void TimedFormOwner::PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo()
             {
                 // The record stays until its stamp, pushed one day ahead, is reached by the current date and hour.
                 bool expired = false;
-                float expireHour = stamp.hour + 24.0f;
-                int32_t day = stamp.date & 0x1ff;
-                int32_t month = (stamp.date >> 9) & 0xf;
-                int32_t year = (stamp.date >> 13) & 0x3fff;
+                float expireHour = stamp.fHour + 24.0f;
+                int32_t day = stamp.uiDate & 0x1ff;
+                int32_t month = (stamp.uiDate >> 9) & 0xf;
+                int32_t year = (stamp.uiDate >> 13) & 0x3fff;
                 if (expireHour > 23.0f || currentDay > day || currentMonth > month || currentYear > year)
                 {
                     if (!(expireHour > 23.0f))
@@ -21915,18 +21915,18 @@ struct Member;
 
 void BGSCharacterTint_Entries_CopyFrom(Member* member);
 
-struct Object
+struct PlayerCharacter
 {
     void PlayerCharacter_CopyTintingDataFrom();
 
     uint8_t unk00[0xD00];
-    Member* member; // 0xD00
+    Member* pTintingData; // 0xD00
 };
 
 // Forwards to the member.
-void Object::PlayerCharacter_CopyTintingDataFrom()
+void PlayerCharacter::PlayerCharacter_CopyTintingDataFrom()
 {
-    BGSCharacterTint_Entries_CopyFrom(member);
+    BGSCharacterTint_Entries_CopyFrom(pTintingData);
 }
 }   // namespace ns_PlayerCharacter_CopyTintingDataFrom
 
@@ -21934,15 +21934,15 @@ void Object::PlayerCharacter_CopyTintingDataFrom()
 namespace ns_PlayerCharacter_FreeTintingData {
 // PlayerCharacter_FreeTintingData: passes the call on to the object held at +0xD00.
 // src: reasoned (name unknown)
-struct Inner {
+struct Entries {
     uint64_t unk00;  // 00
 
     void BGSCharacterTint_Entries_Clear();
 };
 
-struct Object {
+struct PlayerCharacter {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -21964,19 +21964,19 @@ struct Object {
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pParentCell;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
+    uint64_t data_pObjectReference;  // E0
     uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
+    uint64_t pLoadedData;  // F0
+    uint64_t pInventoryList;  // F8
+    uint64_t spExtraList;  // 100
     uint64_t unk108;  // 108
     uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t pPostUpdateDispelList;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -22035,23 +22035,23 @@ struct Object {
     uint64_t unk2D8;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pEditorLocForm;  // 2F0
+    uint64_t pEditorLocation;  // 2F8
+    uint64_t pCurrentProcess;  // 300
+    uint64_t pActorMover;  // 308
+    uint64_t pSpeakingAnimArchType;  // 310
+    uint64_t spMovementController;  // 318
+    uint64_t pInitialPackage;  // 320
+    uint64_t pCombatController;  // 328
+    uint64_t pVendorFaction;  // 330
+    uint64_t AVStorage_BaseValuesA_pBuffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
+    uint64_t AVStorage_ModifiersA_pBuffer;  // 350
     uint64_t unk358;  // 358
     uint64_t unk360;  // 360
-    uint64_t unk368;  // 368
-    uint64_t unk370;  // 370
+    uint64_t AVStorage_AVLock;  // 368
+    uint64_t pExclusiveBranch;  // 370
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
@@ -22060,7 +22060,7 @@ struct Object {
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
     uint64_t unk3B0;  // 3B0
-    uint64_t unk3B8;  // 3B8
+    uint64_t AddedSpellsA_ExtendedBuffer_Core_Buffer;  // 3B8
     uint64_t unk3C0;  // 3C0
     uint64_t unk3C8;  // 3C8
     uint64_t unk3D0;  // 3D0
@@ -22070,11 +22070,11 @@ struct Object {
     uint64_t unk3F0;  // 3F0
     uint64_t unk3F8;  // 3F8
     uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
-    uint64_t unk428;  // 428
+    uint64_t pCastPowerItems;  // 408
+    uint64_t pSelectedPower;  // 410
+    uint64_t pRace;  // 418
+    uint64_t pPerks;  // 420
+    uint64_t spBiped;  // 428
     uint64_t unk430;  // 430
     uint64_t unk438;  // 438
     uint64_t unk440;  // 440
@@ -22127,31 +22127,31 @@ struct Object {
     uint64_t unk5B8;  // 5B8
     uint64_t unk5C0;  // 5C0
     uint64_t unk5C8;  // 5C8
-    uint64_t unk5D0;  // 5D0
-    uint64_t unk5D8;  // 5D8
+    uint64_t mLock;  // 5D0
+    uint64_t pSinksA_pBuffer;  // 5D8
     uint64_t unk5E0;  // 5E0
     uint64_t unk5E8;  // 5E8
-    uint64_t unk5F0;  // 5F0
+    uint64_t pPendingRegistersA_pBuffer;  // 5F0
     uint64_t unk5F8;  // 5F8
     uint64_t unk600;  // 600
-    uint64_t unk608;  // 608
+    uint64_t pPendingUnregistersA_pBuffer;  // 608
     uint64_t unk610;  // 610
     uint64_t unk618;  // 618
     uint64_t unk620;  // 620
-    uint64_t unk628;  // 628
-    uint64_t unk630;  // 630
+    uint64_t ActorToDisplayOnHUDLock;  // 628
+    uint64_t QuestTargetLock;  // 630
     uint64_t unk638;  // 638
     uint64_t unk640;  // 640
     uint64_t unk648;  // 648
-    uint64_t unk650;  // 650
+    uint64_t CrimeGoldMap_pTerminator;  // 650
     uint64_t unk658;  // 658
-    uint64_t unk660;  // 660
+    uint64_t CrimeGoldMap_pTable;  // 660
     uint64_t unk668;  // 668
     uint64_t unk670;  // 670
     uint64_t unk678;  // 678
-    uint64_t unk680;  // 680
+    uint64_t StolenItemValueMap_pTerminator;  // 680
     uint64_t unk688;  // 688
-    uint64_t unk690;  // 690
+    uint64_t StolenItemValueMap_pTable;  // 690
     uint64_t unk698;  // 698
     uint64_t unk6A0;  // 6A0
     uint64_t unk6A8;  // 6A8
@@ -22161,9 +22161,9 @@ struct Object {
     uint64_t unk6C8;  // 6C8
     uint64_t unk6D0;  // 6D0
     uint64_t unk6D8;  // 6D8
-    uint64_t unk6E0;  // 6E0
+    uint64_t FactionOwnerFriendsMap_pTerminator;  // 6E0
     uint64_t unk6E8;  // 6E8
-    uint64_t unk6F0;  // 6F0
+    uint64_t FactionOwnerFriendsMap_pTable;  // 6F0
     uint64_t unk6F8;  // 6F8
     uint64_t unk700;  // 700
     uint64_t unk708;  // 708
@@ -22172,105 +22172,105 @@ struct Object {
     uint64_t unk720;  // 720
     uint64_t unk728;  // 728
     uint64_t unk730;  // 730
-    uint64_t unk738;  // 738
+    uint64_t CurrentMapMarkers_pBuffer;  // 738
     uint64_t unk740;  // 740
     uint64_t unk748;  // 748
-    uint64_t unk750;  // 750
+    uint64_t VelocityArray_pBuffer;  // 750
     uint64_t unk758;  // 758
     uint64_t unk760;  // 760
-    uint64_t unk768;  // 768
+    uint64_t RunesCast_pBuffer;  // 768
     uint64_t unk770;  // 770
     uint64_t unk778;  // 778
-    uint64_t unk780;  // 780
+    uint64_t pAnimationImageSpaceModifierA_pBuffer;  // 780
     uint64_t unk788;  // 788
     uint64_t unk790;  // 790
-    uint64_t unk798;  // 798
+    uint64_t pAnimationImageSpaceInstanceA_pBuffer;  // 798
     uint64_t unk7A0;  // 7A0
     uint64_t unk7A8;  // 7A8
-    uint64_t unk7B0;  // 7B0
+    uint64_t PlayerLights_pBuffer;  // 7B0
     uint64_t unk7B8;  // 7B8
     uint64_t unk7C0;  // 7C0
-    uint64_t unk7C8;  // 7C8
-    uint64_t unk7D0;  // 7D0
-    uint64_t unk7D8;  // 7D8
+    uint64_t listQuestLog_m_item;  // 7C8
+    uint64_t listQuestLog_m_pkNext;  // 7D0
+    uint64_t listObjectives_pBuffer;  // 7D8
     uint64_t unk7E0;  // 7E0
     uint64_t unk7E8;  // 7E8
     uint64_t unk7F0;  // 7F0
     uint64_t unk7F8;  // 7F8
     uint64_t unk800;  // 800
-    uint64_t unk808;  // 808
+    uint64_t QuestTargets_pTerminator;  // 808
     uint64_t unk810;  // 810
-    uint64_t unk818;  // 818
+    uint64_t QuestTargets_pTable;  // 818
     uint64_t unk820;  // 820
     uint64_t unk828;  // 828
     uint64_t unk830;  // 830
-    uint64_t unk838;  // 838
+    uint64_t CurrentSayOnceInfosMap_pTerminator;  // 838
     uint64_t unk840;  // 840
-    uint64_t unk848;  // 848
+    uint64_t CurrentSayOnceInfosMap_pTable;  // 848
     uint64_t unk850;  // 850
     uint64_t unk858;  // 858
     uint64_t unk860;  // 860
-    uint64_t unk868;  // 868
+    uint64_t CurrentSpeechRepeatMap_pTerminator;  // 868
     uint64_t unk870;  // 870
-    uint64_t unk878;  // 878
+    uint64_t CurrentSpeechRepeatMap_pTable;  // 878
     uint64_t unk880;  // 880
-    uint64_t unk888;  // 888
+    uint64_t DroppedRefList_m_pkNext;  // 888
     uint64_t unk890;  // 890
     uint64_t unk898;  // 898
-    uint64_t unk8A0;  // 8A0
+    uint64_t RandomDoorSpaceMap_m_ppkHashTable;  // 8A0
     uint64_t unk8A8;  // 8A8
-    uint64_t unk8B0;  // 8B0
+    uint64_t pCachedWorldspace;  // 8B0
     uint64_t unk8B8;  // 8B8
     uint64_t unk8C0;  // 8C0
     uint64_t unk8C8;  // 8C8
-    uint64_t unk8D0;  // 8D0
+    uint64_t PipboyAnimSubGraph_ExtendedBuffer_Core_Buffer;  // 8D0
     uint64_t unk8D8;  // 8D8
     uint64_t unk8E0;  // 8E0
-    uint64_t unk8E8;  // 8E8
-    uint64_t unk8F0;  // 8F0
-    uint64_t unk8F8;  // 8F8
+    uint64_t kQueuedTargetLoc_pWorld;  // 8E8
+    uint64_t kQueuedTargetLoc_pInterior;  // 8F0
+    uint64_t kQueuedTargetLoc_pTransitionTel;  // 8F8
     uint64_t unk900;  // 900
     uint64_t unk908;  // 908
     uint64_t unk910;  // 910
-    uint64_t unk918;  // 918
-    uint64_t unk920;  // 920
-    uint64_t unk928;  // 928
+    uint64_t kQueuedTargetLoc_pWalkThroughDoor;  // 918
+    uint64_t kQueuedTargetLoc_pfnArrivalFunc;  // 920
+    uint64_t kQueuedTargetLoc_iArrivalFuncData;  // 928
     uint64_t unk930;  // 930
     uint64_t unk938;  // 938
     uint64_t unk940;  // 940
-    uint64_t unk948;  // 948
-    uint64_t unk950;  // 950
-    uint64_t unk958;  // 958
+    uint64_t QueuedFlightLoc_pWorld;  // 948
+    uint64_t QueuedFlightLoc_pInterior;  // 950
+    uint64_t QueuedFlightLoc_pTransitionTel;  // 958
     uint64_t unk960;  // 960
     uint64_t unk968;  // 968
     uint64_t unk970;  // 970
-    uint64_t unk978;  // 978
-    uint64_t unk980;  // 980
-    uint64_t unk988;  // 988
+    uint64_t QueuedFlightLoc_pWalkThroughDoor;  // 978
+    uint64_t QueuedFlightLoc_pfnArrivalFunc;  // 980
+    uint64_t QueuedFlightLoc_iArrivalFuncData;  // 988
     uint64_t unk990;  // 990
     uint64_t unk998;  // 998
     uint64_t unk9A0;  // 9A0
     uint64_t unk9A8;  // 9A8
     uint64_t unk9B0;  // 9B0
     uint64_t unk9B8;  // 9B8
-    uint64_t unk9C0;  // 9C0
-    uint64_t unk9C8;  // 9C8
-    uint64_t unk9D0;  // 9D0
-    uint64_t unk9D8;  // 9D8
+    uint64_t pFlightMountPathingSolution;  // 9C0
+    uint64_t pFlightMountPreloadCell;  // 9C8
+    uint64_t MagicFailureSound;  // 9D0
+    uint64_t RumorTopicInfoList_pBuffer;  // 9D8
     uint64_t unk9E0;  // 9E0
     uint64_t unk9E8;  // 9E8
     uint64_t unk9F0;  // 9F0
-    uint64_t unk9F8;  // 9F8
-    uint64_t unkA00;  // A00
+    uint64_t pClosestConversation;  // 9F8
+    uint64_t pAIConversationRunning;  // A00
     uint64_t unkA08;  // A08
     uint64_t unkA10;  // A10
     uint64_t unkA18;  // A18
-    uint64_t unkA20;  // A20
-    uint64_t unkA28;  // A28
+    uint64_t spIronsightsDOFInstance;  // A20
+    uint64_t pCurrentPrisonFaction;  // A28
     uint64_t unkA30;  // A30
-    uint64_t unkA38;  // A38
-    uint64_t unkA40;  // A40
-    uint64_t unkA48;  // A48
+    uint64_t spAutoAimDebugSphere;  // A38
+    uint64_t pCurrHolotape;  // A40
+    uint64_t soundHand;  // A48
     uint64_t unkA50;  // A50
     uint64_t unkA58;  // A58
     uint64_t unkA60;  // A60
@@ -22298,19 +22298,19 @@ struct Object {
     uint64_t unkB10;  // B10
     uint64_t unkB18;  // B18
     uint64_t unkB20;  // B20
-    uint64_t unkB28;  // B28
-    uint64_t unkB30;  // B30
-    uint64_t unkB38;  // B38
+    uint64_t PlayerCurrentCommandType_OptionalValue;  // B28
+    uint64_t PlayerCurrentCommandType_DataLock;  // B30
+    uint64_t GrabSpringA_pBuffer;  // B38
     uint64_t unkB40;  // B40
     uint64_t unkB48;  // B48
     uint64_t unkB50;  // B50
     uint64_t unkB58;  // B58
     uint64_t unkB60;  // B60
     uint64_t unkB68;  // B68
-    uint64_t unkB70;  // B70
-    uint64_t unkB78;  // B78
-    uint64_t unkB80;  // B80
-    uint64_t unkB88;  // B88
+    uint64_t sp1stPersonBipedAnim;  // B70
+    uint64_t sp1stPerson3D;  // B78
+    uint64_t p1stPersonTorso;  // B80
+    uint64_t p1stPersonEye;  // B88
     uint64_t unkB90;  // B90
     uint64_t unkB98;  // B98
     uint64_t unkBA0;  // BA0
@@ -22318,51 +22318,51 @@ struct Object {
     uint64_t unkBB0;  // BB0
     uint64_t unkBB8;  // BB8
     uint64_t unkBC0;  // BC0
-    uint64_t unkBC8;  // BC8
+    uint64_t pPlayerMarkerPath;  // BC8
     uint64_t unkBD0;  // BD0
-    uint64_t unkBD8;  // BD8
+    uint64_t pDefaultClass;  // BD8
     uint64_t unkBE0;  // BE0
     uint64_t unkBE8;  // BE8
     uint64_t unkBF0;  // BF0
     uint64_t unkBF8;  // BF8
-    uint64_t unkC00;  // C00
-    uint64_t unkC08;  // C08
-    uint64_t unkC10;  // C10
+    uint64_t pPendingPoison;  // C00
+    uint64_t iLastPlayingTimeUpdate;  // C08
+    uint64_t iTotalPlayingTime;  // C10
     uint64_t unkC18;  // C18
-    uint64_t unkC20;  // C20
-    uint64_t unkC28;  // C28
-    uint64_t unkC30;  // C30
-    uint64_t unkC38;  // C38
-    uint64_t unkC40;  // C40
+    uint64_t pLastKnownGoodLocation;  // C20
+    uint64_t sp1stPersonLight;  // C28
+    uint64_t sp3rdPersonLight;  // C30
+    uint64_t spPipboyLight;  // C38
+    uint64_t spNiPipboyLight;  // C40
     uint64_t unkC48;  // C48
     uint64_t unkC50;  // C50
-    uint64_t unkC58;  // C58
-    uint64_t unkC60;  // C60
+    uint64_t hAutoAimActor_OptionalValue;  // C58
+    uint64_t hAutoAimActor_DataLock;  // C60
     uint64_t unkC68;  // C68
-    uint64_t unkC70;  // C70
-    uint64_t unkC78;  // C78
-    uint64_t unkC80;  // C80
+    uint64_t spTargeted3D;  // C70
+    uint64_t pCombatGroup;  // C78
+    uint64_t ActorsToDisplayOnTheHUDArray_pBuffer;  // C80
     uint64_t unkC88;  // C88
     uint64_t unkC90;  // C90
-    uint64_t unkC98;  // C98
+    uint64_t LastOneHandItemArray_pBuffer;  // C98
     uint64_t unkCA0;  // CA0
     uint64_t unkCA8;  // CA8
     uint64_t unkCB0;  // CB0
     uint64_t unkCB8;  // CB8
     uint64_t unkCC0;  // CC0
-    uint64_t unkCC8;  // CC8
+    uint64_t pCurrentLocation;  // CC8
     uint64_t unkCD0;  // CD0
     uint64_t unkCD8;  // CD8
     uint64_t unkCE0;  // CE0
     uint64_t unkCE8;  // CE8
     uint64_t unkCF0;  // CF0
-    uint64_t unkCF8;  // CF8
-    Inner* inner;  // D00
+    uint64_t pResistArrestCrime;  // CF8
+    Entries* inner;  // D00
 
     void PlayerCharacter_FreeTintingData();
 };
 
-void Object::PlayerCharacter_FreeTintingData()
+void PlayerCharacter::PlayerCharacter_FreeTintingData()
 {
     inner->BGSCharacterTint_Entries_Clear();
 }
@@ -22389,19 +22389,19 @@ public:
 };
 }
 
-struct FaceData
+struct FaceRelatedData
 {
-    BGSCharacterTint::Template::Groups* tintGroups;
+    BGSCharacterTint::Template::Groups* pTintingTemplate;
 };
 
-struct Race
+struct TESRace
 {
     char unk00[0x698];
-    FaceData* faceData[2];
+    FaceRelatedData* faceData[2];
 
     BGSCharacterTint::Template::Groups* GetTintGroups(SEX aeSex) const
     {
-        return faceData[aeSex] ? faceData[aeSex]->tintGroups : 0;
+        return faceData[aeSex] ? faceData[aeSex]->pTintingTemplate : 0;
     }
 };
 
@@ -22421,7 +22421,7 @@ public:
     char unk00[0xd00];
     BGSCharacterTint::Entries* pTintingData;
     char unkd08[8];
-    Race* pCharGenRace;
+    TESRace* pCharGenRace;
 };
 
 // src: PC_PDB_2019 0x140eb8ac0
@@ -22455,19 +22455,19 @@ struct Manager {
 };
 
 // The owner object; only the flag at +0xb6c is read.  src: reasoned name
-struct Owner {
+struct PlayerCharacter {
     uint8_t m_pad00[0xb6c];
-    uint32_t m_fieldB6C;  // +0xb6c
+    uint32_t uiSleepSeconds;  // +0xb6c
 };
 
 // src: reasoned name — refreshes the owner's sub-object when the manager allows.
-void PlayerCharacter_RefreshMagicForUI(Owner* self)
+void PlayerCharacter_RefreshMagicForUI(PlayerCharacter* self)
 {
     Manager* manager = (Manager*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
     if (manager->m_count1e0 > 0)
     {
-        if (self->m_fieldB6C != 0)
+        if (self->uiSleepSeconds != 0)
             return;
 
         if (UI_GetMenuOpen_BSFixedString(manager, InterfaceStrings_QConsole()))
@@ -22504,50 +22504,50 @@ namespace ns_PlayerCharacter_GetChallengeTestInfo {
 struct Form;
 Form* TESForm_GetFormByNumericID(uint32_t formId);
 
-struct FormReferenceOwner {
+struct PlayerCharacter {
     uint8_t objectState[0x9f0];
-    uint32_t linkedFormId;
+    uint32_t TestChallangeInfoID;
 
     Form* PlayerCharacter_GetChallengeTestInfo() const;
 };
 
-Form* FormReferenceOwner::PlayerCharacter_GetChallengeTestInfo() const
+Form* PlayerCharacter::PlayerCharacter_GetChallengeTestInfo() const
 {
-    const uint32_t formId = linkedFormId;
+    const uint32_t formId = TestChallangeInfoID;
     return formId ? TESForm_GetFormByNumericID(formId) : nullptr;
 }
 }   // namespace ns_PlayerCharacter_GetChallengeTestInfo
 
 // @f4 0x140eb8c20
 namespace ns_PlayerCharacter_SetChallengeTestInfo {
-struct Arg1;
-struct Object;
+struct TESTopicInfo;
+struct PlayerCharacter;
 
-struct Arg1
+struct TESTopicInfo
 {
 	char pad00[0x14];
-	unsigned int u14;
+	unsigned int iFormID;
 };
 
-struct Object
+struct PlayerCharacter
 {
 	char pad00[0x9f0];
-	unsigned int u9f0;
+	unsigned int TestChallangeInfoID;
 	char pad9f4[0x40d];
 	unsigned char ue01;
 };
 
-void PlayerCharacter_SetChallengeTestInfo(Object* apThis, Arg1* apArg1)
+void PlayerCharacter_SetChallengeTestInfo(PlayerCharacter* apThis, TESTopicInfo* apArg1)
 {
 	if (apArg1)
 	{
-	unsigned int u142 = apArg1->u14;
+	unsigned int u142 = apArg1->iFormID;
 	apThis->ue01 = apThis->ue01 & 0xef;
-	apThis->u9f0 = u142;
+	apThis->TestChallangeInfoID = u142;
 	return;
 	}
 	apThis->ue01 = apThis->ue01 & 0xef;
-	apThis->u9f0 = 0;
+	apThis->TestChallangeInfoID = 0;
 }
 }   // namespace ns_PlayerCharacter_SetChallengeTestInfo
 
@@ -22566,12 +22566,12 @@ struct SelfVTable {
 };
 
 // The object.  src: reasoned name
-struct Self {
+struct PlayerCharacter {
     SelfVTable* m_pVTable;   // +0x00
 };
 
 // Returns true when the object is active and its value exceeds the threshold.
-bool PlayerCharacter_CanSaveOnPause(Self* self)
+bool PlayerCharacter_CanSaveOnPause(PlayerCharacter* self)
 {
     if (!self->m_pVTable->m_pMethod254(self))
     {
@@ -22644,14 +22644,14 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: modding community (BSIntrusiveRefCounted: the reference count first)
-struct PlayerSharedData {
+struct ExtraDataList {
     volatile long refCount;  // 00
 };
-void ExtraDataList_dtor(PlayerSharedData* data) throw();  // the data's destructor
+void ExtraDataList_dtor(ExtraDataList* data) throw();  // the data's destructor
 
 // src: modding community (BSTSmartPointer: copying takes a reference, the last release destroys and frees it)
 struct PlayerSharedPointer {
-    PlayerSharedData* object;
+    ExtraDataList* object;
 
     PlayerSharedPointer(const PlayerSharedPointer& other) throw() : object(other.object)
     {
@@ -22661,7 +22661,7 @@ struct PlayerSharedPointer {
     }
     ~PlayerSharedPointer() throw()
     {
-        PlayerSharedData* released = object;
+        ExtraDataList* released = object;
         if (released && _InterlockedDecrement(&released->refCount) == 0) {
             ExtraDataList_dtor(released);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -22681,21 +22681,21 @@ struct PlayerItemForm {
 };
 
 // src: RTTI (.?AVPlayerCharacter@@); fields from this function
-struct PlayerCharacterItemView {
+struct PlayerCharacter {
     uint8_t unk000[0xda0];
-    void* unkDA0;   // DA0 (cleared for kinds 10 and 11 of type 0x2B)
+    void* pLastUsedThrownWeapon;   // DA0 (cleared for kinds 10 and 11 of type 0x2B)
 };
 
-bool Actor_AddWornItem(PlayerCharacterItemView* player, PlayerItemForm* form, PlayerSharedPointer data, void* extra,
+bool Actor_AddWornItem(PlayerCharacter* player, PlayerItemForm* form, PlayerSharedPointer data, void* extra,
                    bool flag, uint32_t count) throw();  // the base class's handler
 
 // src: RTTI (slot 111 of PlayerCharacter's vtable); the function's name is not known. Clears +0xDA0 for a type-0x2B
 // form of kind 10 or 11, then hands everything to the base class's handler.
-bool PlayerCharacter_AddWornItem(PlayerCharacterItemView* player, PlayerItemForm* form, PlayerSharedPointer data, void* extra,
+bool PlayerCharacter_AddWornItem(PlayerCharacter* player, PlayerItemForm* form, PlayerSharedPointer data, void* extra,
                    bool flag, uint32_t count)
 {
-    if (player->unkDA0 && form->formType == 0x2b && static_cast<uint8_t>(form->kind - 10) <= 1) {
-        player->unkDA0 = 0;
+    if (player->pLastUsedThrownWeapon && form->formType == 0x2b && static_cast<uint8_t>(form->kind - 10) <= 1) {
+        player->pLastUsedThrownWeapon = 0;
     }
     return Actor_AddWornItem(player, form, data, extra, flag, count);
 }
@@ -22746,9 +22746,9 @@ void PlayerCharacter::WornArmorChanged()
 
 // @f4 0x140eb8f80
 namespace ns_PlayerCharacter_ClearPrison {
-class Object;
+class PlayerCharacter;
 
-class Object
+class PlayerCharacter
 {
 
 public:
@@ -23064,10 +23064,10 @@ public:
 	virtual void V309();
 	virtual unsigned __int64 V310(unsigned __int64);
 	char pad08[0x2f8];
-	unsigned __int64 u300;
+	unsigned __int64 pCurrentProcess;
 	char pad308[0x720];
-	unsigned __int64 ua28;
-	unsigned int ua30;
+	unsigned __int64 pCurrentPrisonFaction;
+	unsigned int iJailSentence;
 	char pada34[0x3cc];
 	unsigned char ue00;
 };
@@ -23075,17 +23075,17 @@ public:
 void TESFaction_SetPCAnEnemy(unsigned __int64, unsigned int, unsigned int);
 void AIProcess_SetEndAlarm(unsigned __int64, unsigned int);
 
-void PlayerCharacter_ClearPrison(Object* apThis)
+void PlayerCharacter_ClearPrison(PlayerCharacter* apThis)
 {
-	unsigned __int64 ua282 = apThis->ua28;
+	unsigned __int64 ua282 = apThis->pCurrentPrisonFaction;
 	if (ua282)
 	{
 	TESFaction_SetPCAnEnemy(ua282, 0, 0);
-	unsigned __int64 ua283 = apThis->ua28;
-	apThis->ua30 = 0;
+	unsigned __int64 ua283 = apThis->pCurrentPrisonFaction;
+	apThis->iJailSentence = 0;
 	unsigned __int64 r1 = apThis->V310(ua283);
-	unsigned __int64 u3002 = apThis->u300;
-	apThis->ua28 = 0;
+	unsigned __int64 u3002 = apThis->pCurrentProcess;
+	apThis->pCurrentPrisonFaction = 0;
 	unsigned __int64 v3 = r1;
 	AIProcess_SetEndAlarm(u3002, 0);
 	}
@@ -23248,12 +23248,12 @@ uint64_t PlayerCharacter_TogglePipboyLight(uint64_t self)
 
 // @f4 0x140eb93f0
 namespace ns_PlayerCharacter_IsPipboyLightOn {
-struct Obj {
+struct PlayerCharacter {
     char m_pad_0x0[0xc38];
-    void* m_value;
+    void* spPipboyLight;
 };
 
-bool PlayerCharacter_IsPipboyLightOn(Obj* self) { return self->m_value != 0; }
+bool PlayerCharacter_IsPipboyLightOn(PlayerCharacter* self) { return self->spPipboyLight != 0; }
 }   // namespace ns_PlayerCharacter_IsPipboyLightOn
 
 // @f4 0x140eb98b0
@@ -23284,7 +23284,7 @@ struct Container {
     Block* data;
 };
 
-struct GameObject {
+struct PlayerCharacter {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -23458,14 +23458,14 @@ extern uint32_t S116;
 extern Object strRadLevelVar;
 extern uint8_t atexit_PlayerCharacter_UpdatePipboyRadNeedle_strRadLevelVar;
 extern char str_fRadLevel;
-int TESObjectREFR_GetPipboyObject(GameObject* object);
+int TESObjectREFR_GetPipboyObject(PlayerCharacter* object);
 void BSFixedString_ctor_char(Object* str, const char* text);
 void atexit_atonexit(void* registry);
 float nsStatsMenuUtils_CalculateRadiationDamagePercentOfLethal();
 void IAnimationGraphManagerHolder_SetGraphVariable_float(void* target, void* name, float value);
 }
 
-void PlayerCharacter_UpdatePipboyRadNeedle(GameObject* object)
+void PlayerCharacter_UpdatePipboyRadNeedle(PlayerCharacter* object)
 {
     int index = TESObjectREFR_GetPipboyObject(object);
     uint32_t flags = S116;
@@ -23921,12 +23921,12 @@ namespace ns_PlayerCharacter_EnableRadio {
 extern "C" bool RadioManager_QPlayerRadioEnabled();
 extern "C" void RadioManager_EnablePlayerRadio(uint8_t flag, uint8_t value);
 
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0xe00];
     uint8_t flags;
 };
 
-extern "C" void PlayerCharacter_EnableRadio(Cls* self, uint8_t enable)
+extern "C" void PlayerCharacter_EnableRadio(PlayerCharacter* self, uint8_t enable)
 {
     uint8_t value = enable;
     if (enable == 0) {
@@ -23945,22 +23945,22 @@ extern "C" void PlayerCharacter_EnableRadio(Cls* self, uint8_t enable)
 
 // @f4 0x140eb9e80
 namespace ns_PlayerCharacter_NotifyOnLoadItemsInInventory {
-struct Lock;
+struct BSReadWriteLock;
 
-void BSReadWriteLock_LockForRead(Lock* lock) throw();       // lock
-void BSReadWriteLock_UnlockRead(Lock* lock) throw();       // unlock
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();       // lock
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();       // unlock
 
-struct Lock
+struct BSReadWriteLock
 {
 	char data[8];
 };
 
 struct AutoLock
 {
-	explicit AutoLock(Lock* l) throw() : lock(l) { BSReadWriteLock_LockForRead(l); }
+	explicit AutoLock(BSReadWriteLock* l) throw() : lock(l) { BSReadWriteLock_LockForRead(l); }
 	~AutoLock() throw() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 
-	Lock* lock;
+	BSReadWriteLock* lock;
 };
 
 struct Param
@@ -23968,11 +23968,11 @@ struct Param
 	uint64_t value;
 };
 
-struct Queue
+struct BGSInventoryList
 {
 	char pad0[0x58];
 	char list[0x20];
-	Lock lock;
+	BSReadWriteLock RWLock;
 };
 
 struct Pending
@@ -23981,10 +23981,10 @@ struct Pending
 	Param* param;
 };
 
-struct Owner
+struct PlayerCharacter
 {
 	char pad[0xf8];
-	Queue* queue;
+	BGSInventoryList* pInventoryList;
 };
 
 void BSTArray_ForEach_StatInventoryVisitor(void* list, Param* p) throw();
@@ -23992,12 +23992,12 @@ void* TESObjectREFR_HasContainer() throw();
 void* BGSInventoryItem_GetScratchItem() throw();
 void TESContainer_ForEachContainerObject_lambda_b3337e21(void* target, Pending* p) throw();
 
-void PlayerCharacter_NotifyOnLoadItemsInInventory(Owner* self)
+void PlayerCharacter_NotifyOnLoadItemsInInventory(PlayerCharacter* self)
 {
 	Param param;
-	Queue* q = self->queue;
+	BGSInventoryList* q = self->pInventoryList;
 	if (q) {
-		AutoLock guard(&q->lock);
+		AutoLock guard(&q->RWLock);
 		BSTArray_ForEach_StatInventoryVisitor(q->list, &param);
 	} else {
 		void* target = TESObjectREFR_HasContainer();
@@ -24014,9 +24014,9 @@ void PlayerCharacter_NotifyOnLoadItemsInInventory(Owner* self)
 // @f4 0x140eb9f10
 namespace ns_PlayerCharacter_StartHolotapeSoundfile {
 // src: reasoned (the parts of the three inputs the effect uses)
-struct PartA { uint8_t unk00[0x20]; uint8_t data[0x10]; }; // data at 0x20
-struct PartB { uint8_t unk00[0x20]; uint8_t data[0x10]; }; // data at 0x20
-struct PartC { uint8_t unk00[0x30]; uint8_t data[0x10]; }; // data at 0x30
+struct BGSSoundDescriptorForm { uint8_t unk00[0x20]; uint8_t data[0x10]; }; // data at 0x20
+struct BGSSoundOutput { uint8_t unk00[0x20]; uint8_t data[0x10]; }; // data at 0x20
+struct BGSSoundCategory { uint8_t unk00[0x30]; uint8_t data[0x10]; }; // data at 0x30
 
 void* BSAudioManager_QInstance();
 void  BSAudioManager_GetSoundHandle(void* device, void* effect, void* a, float start, uint32_t flags, void* extra);
@@ -24025,16 +24025,16 @@ void  BSSoundHandle_SetSoundCategory(void* effect, void* c, uint32_t durationMs)
 void  BSSoundHandle_Play(void* effect);
 
 // src: reasoned
-struct Owner
+struct PlayerCharacter
 {
-    void PlayerCharacter_StartHolotapeSoundfile(PartA* a, PartB* b, PartC* c);
+    void PlayerCharacter_StartHolotapeSoundfile(BGSSoundDescriptorForm* a, BGSSoundOutput* b, BGSSoundCategory* c);
 
     uint8_t unk000[0xA48];
     uint8_t effect[0x40]; // 0xA48
 };
 
 // Sets the owner's effect up from the three inputs (each optional) and starts it.
-void Owner::PlayerCharacter_StartHolotapeSoundfile(PartA* a, PartB* b, PartC* c)
+void PlayerCharacter::PlayerCharacter_StartHolotapeSoundfile(BGSSoundDescriptorForm* a, BGSSoundOutput* b, BGSSoundCategory* c)
 {
     BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), effect, a ? a->data : NULL, 0.0f, 0x10, NULL);
     BSSoundHandle_SetOutputModel(effect, b ? b->data : NULL);
@@ -24045,30 +24045,30 @@ void Owner::PlayerCharacter_StartHolotapeSoundfile(PartA* a, PartB* b, PartC* c)
 
 // @f4 0x140eb9fc0
 namespace ns_PlayerCharacter_SetStimpakTarget {
-struct TargetStruct
+struct PlayerCharacter
 {
     uint8_t unk00[0xd40];
-    void* unk_d40;
+    void* pStimpakTarget;
 };
 
-struct SourceStruct
+struct ActorValueInfo
 {
     uint8_t unk00[0x170];
-    uint32_t type;
+    uint32_t eAVType;
 };
 
-extern "C" void PlayerCharacter_SetStimpakTarget(TargetStruct* self, SourceStruct* source)
+extern "C" void PlayerCharacter_SetStimpakTarget(PlayerCharacter* self, ActorValueInfo* source)
 {
     if (source != nullptr)
     {
-        if (source->type == 5)
+        if (source->eAVType == 5)
         {
-            self->unk_d40 = source;
+            self->pStimpakTarget = source;
             return;
         }
     }
 
-    self->unk_d40 = nullptr;
+    self->pStimpakTarget = nullptr;
 }
 }   // namespace ns_PlayerCharacter_SetStimpakTarget
 
@@ -24247,12 +24247,12 @@ bool PlayerCharacter::IsReadyForAttach(const IO_TASK_PRIORITY& priority) const
 
 // @f4 0x140eba340
 namespace ns_PlayerCharacter_SetVATSCriticalCount {
-struct Obj {
+struct PlayerCharacter {
     char m_pad[0xd4c];
-    int m_value;
+    int uiVATSCriticalCount;
 };
 
-void PlayerCharacter_SetVATSCriticalCount(Obj* self, int v) { self->m_value = v; }
+void PlayerCharacter_SetVATSCriticalCount(PlayerCharacter* self, int v) { self->uiVATSCriticalCount = v; }
 }   // namespace ns_PlayerCharacter_SetVATSCriticalCount
 
 // @f4 0x140eba350
@@ -25391,12 +25391,12 @@ void PlayerCharacter::RemovePlayerLight(const NiPointer<NiLight>& aspLight, bool
 
 // @f4 0x140ebad30
 namespace ns_PlayerCharacter_RemovePlayerLights {
-struct Object;
+struct PlayerCharacter;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct PlayerCharacter
 {
     uint8_t pad0[0x7b0];
     unsigned char m7b0; // +0x7b0
@@ -25424,7 +25424,7 @@ struct Object4
 
 void BSTArrayHeapAllocator_Deallocate(Object2*);
 
-void PlayerCharacter_RemovePlayerLights(Object* apArg1)
+void PlayerCharacter_RemovePlayerLights(PlayerCharacter* apArg1)
 {
     Object2* sub = (Object2*)&apArg1->m7b0;
     Object3* value10 = (Object3*)sub->m0;
@@ -25620,9 +25620,9 @@ namespace ns_PlayerCharacter_DoReparentWeapon {
 struct HandData;
 
 // A 4-byte value type passed by value (MSVC homes it and reloads it for each call).
-struct HandSlotValue
+struct BGSEquipIndex
 {
-    uint32_t index;
+    uint32_t uiIndex;
 };
 
 class PlayerCharacter
@@ -25791,11 +25791,11 @@ public:
     virtual void CollectPickNodes();
     virtual HandData* GetHandData(bool leftHand);   // slot 161 (+0x508)
 
-    void DoReparentWeapon(void* target, HandSlotValue value, bool flag);
-    void Actor_ReparentWeaponHelper(void* target, HandSlotValue value, bool flag, HandData* hand);
+    void DoReparentWeapon(void* target, BGSEquipIndex value, bool flag);
+    void Actor_ReparentWeaponHelper(void* target, BGSEquipIndex value, bool flag, HandData* hand);
 };
 
-void PlayerCharacter::DoReparentWeapon(void* target, HandSlotValue value, bool flag)
+void PlayerCharacter::DoReparentWeapon(void* target, BGSEquipIndex value, bool flag)
 {
     Actor_ReparentWeaponHelper(target, value, flag, GetHandData(false));
     Actor_ReparentWeaponHelper(target, value, flag, GetHandData(true));
@@ -25876,9 +25876,9 @@ void PlayerCharacter_UpdateMotionDrivenState(Object* actor)
 // @f4 0x140ebc080
 namespace ns_PlayerCharacter_ProcessEvent_MenuOpenCloseEvent {
 // A form reference: the form pointer and whether the reference is transient.
-struct FormRef {
-    void* form;
-    bool transient;
+struct MenuOpenCloseEvent {
+    void* MenuName;
+    bool bOpening;
 };
 
 // The player character.  Only the field used by this function is modelled.
@@ -25906,20 +25906,20 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStat
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent;
 
 // PlayerCharacter, virtual function slot 1.  src: RTTI
-int PlayerCharacter_ProcessEvent_MenuOpenCloseEvent(PlayerCharacter* self, FormRef* ref)
+int PlayerCharacter_ProcessEvent_MenuOpenCloseEvent(PlayerCharacter* self, MenuOpenCloseEvent* ref)
 {
     void* found = InterfaceStrings_QLoadingMenu();
-    if (ref->form == *(void**)found) {
-        AIProcess_SetAllowForceReadyWeapon(*(void**)((char*)self - 0x190), !ref->transient);
+    if (ref->MenuName == *(void**)found) {
+        AIProcess_SetAllowForceReadyWeapon(*(void**)((char*)self - 0x190), !ref->bOpening);
         return 0;
     }
 
     void* candidate = InterfaceStrings_QTweenMenu();
-    if (ref->form != *(void**)candidate) {
-        if (ref->form != *(void**)InterfaceStrings_QContainerMenu(*(void**)candidate))
+    if (ref->MenuName != *(void**)candidate) {
+        if (ref->MenuName != *(void**)InterfaceStrings_QContainerMenu(*(void**)candidate))
             return 0;
     }
-    if (ref->transient)
+    if (ref->bOpening)
         return 0;
 
     void* service = BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
@@ -25938,14 +25938,14 @@ namespace ns_PlayerCharacter_ProcessEvent_MenuModeChangeEvent {
 extern "C" void Actor_ClearCachedActorValues(void* self, uint32_t value);
 extern "C" uint32_t iDeferredHitEffectCount;
 
-struct Param {
-    uint64_t unk00;
-    uint8_t unk08;
+struct MenuModeChangeEvent {
+    uint64_t MenuName;
+    uint8_t bEnteringMenuMode;
 };
 
-extern "C" int32_t PlayerCharacter_ProcessEvent_MenuModeChangeEvent(void* self, Param* param)
+extern "C" int32_t PlayerCharacter_ProcessEvent_MenuModeChangeEvent(void* self, MenuModeChangeEvent* param)
 {
-    if (param->unk08 != 0) {
+    if (param->bEnteringMenuMode != 0) {
         iDeferredHitEffectCount = 0;
         Actor_ClearCachedActorValues(reinterpret_cast<uint8_t*>(self) - 0x498, 0);
     } else {
@@ -26013,14 +26013,14 @@ struct PlayerTargetValue {
 };
 
 // src: reasoned layout from this function: the event (a 16-bit kind first, the object at +8)
-struct PlayerTargetEvent {
-    uint16_t kind;      // 00
+struct Event {
+    uint16_t ChangeType;      // 00
     uint8_t unk02[6];
-    void* object;       // 08
+    void* pObjAffected;       // 08
 };
 
 // src: RTTI (PlayerCharacter's event-sink base at +0x40); fields from this function
-struct PlayerCharacterTargetView {
+struct PlayerCharacter {
     uint8_t unk000[0xd60];
     void* target;   // D60 (the object waited for)
 };
@@ -26031,14 +26031,14 @@ extern PlayerTargetManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;  /
 void BGSObjectInstance_ctor_TESForm(PlayerTargetValue* value, void* object, uint32_t flags) throw();  // builds the value for the object
 void ActorEquipManager_EquipObject(PlayerTargetManager* manager, PlayerCharacterActorView* player, PlayerTargetValue* value, void* a,
                    uint32_t b, void* c, bool d, bool e, bool f, bool g, bool h) throw();  // hands it to the manager
-int32_t Actor_ProcessEvent_BGSInventoryListEvent(PlayerCharacterTargetView* sink, PlayerTargetEvent* event, void* source);  // the base class's handler
+int32_t Actor_ProcessEvent_BGSInventoryListEvent(PlayerCharacter* sink, Event* event, void* source);  // the base class's handler
 
 // src: RTTI (slot 1 of PlayerCharacter's vtable for its event-sink base at +0x40); the function's name is not known.
 // When a kind-2 event names the object at +0xD60, hands that object to BSTSingletonSDMBase_pinstanceS_ActorEquipManager and clears +0xD60; then
 // passes the event to the base handler.
-int32_t PlayerCharacter_ProcessEvent_BGSInventoryListEvent(PlayerCharacterTargetView* sink, PlayerTargetEvent* event, void* source)
+int32_t PlayerCharacter_ProcessEvent_BGSInventoryListEvent(PlayerCharacter* sink, Event* event, void* source)
 {
-    if (sink->target && event->kind == 2 && event->object == sink->target) {
+    if (sink->target && event->ChangeType == 2 && event->pObjAffected == sink->target) {
         {
             PlayerTargetValue value;
             BGSObjectInstance_ctor_TESForm(&value, sink->target, 0);
@@ -26654,17 +26654,17 @@ public:
 };
 
 // src: RTTI (PlayerCharacter, its base at +0x128); fields from this function
-struct PlayerSlotBaseView {
+struct PlayerCharacter {
     uint8_t unk000[0xb98];
-    float unkB98;  // B98 (reset to -FLT_MAX)
+    float fEncumberedTimer;  // B98 (reset to -FLT_MAX)
 };
 
-void Actor_SetWeaponMagicDrawn(PlayerSlotBaseView* base, bool flag);  // the base class's version of this slot
+void Actor_SetWeaponMagicDrawn(PlayerCharacter* base, bool flag);  // the base class's version of this slot
 
 // src: RTTI (slot 33 of PlayerCharacter's vtable for its base at +0x128); the function's name is not known. When one
 // of the player's two handles is the tracker's, sets the tracker's byte (the first handle stores the inverse of the
 // flag, the second stores true); then resets +0xB98 and runs the base slot.
-void PlayerCharacter_SetWeaponMagicDrawn(PlayerSlotBaseView* base, bool flag)
+void PlayerCharacter_SetWeaponMagicDrawn(PlayerCharacter* base, bool flag)
 {
     PlayerSlotCharacter* player = reinterpret_cast<PlayerSlotCharacter*>(reinterpret_cast<char*>(base) - 0x128);
     PlayerSlotTracker* tracker = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -26676,7 +26676,7 @@ void PlayerCharacter_SetWeaponMagicDrawn(PlayerSlotBaseView* base, bool flag)
             BSTSingletonSDMBase_pinstanceS_PlayerCamera->flag1A6 = true;
         }
     }
-    base->unkB98 = -FLT_MAX;
+    base->fEncumberedTimer = -FLT_MAX;
     Actor_SetWeaponMagicDrawn(base, flag);
 }
 }   // namespace ns_PlayerCharacter_SetWeaponMagicDrawn

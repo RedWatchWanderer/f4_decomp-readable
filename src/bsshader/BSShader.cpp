@@ -322,7 +322,7 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-struct Buffers
+struct Instance
 {
     char pad00[0x38];
     uint32_t count;             // 0x38
@@ -331,18 +331,18 @@ struct Buffers
     void* second;               // 0xa8
 };
 
-struct Owner
+struct BSGeometry
 {
     char pad00[0x140];
-    Buffers* buffers; // 0x140
+    Instance* spSkinInstance; // 0x140
 };
 
-void BSGraphics_Utility_CalculateBoneMatrices(Owner* owner) throw();
+void BSGraphics_Utility_CalculateBoneMatrices(BSGeometry* owner) throw();
 
-void BSShader_SetupBoneMatrices(void* unused, Owner* owner, void* dstFirst, void* dstSecond, uint32_t size)
+void BSShader_SetupBoneMatrices(void* unused, BSGeometry* owner, void* dstFirst, void* dstSecond, uint32_t size)
 {
     ScopedMemoryContext memoryContext(0x18);
-    Buffers* b = owner->buffers;
+    Instance* b = owner->spSkinInstance;
     if (b && b->count != 0)
     {
         BSGraphics_Utility_CalculateBoneMatrices(owner);
@@ -598,14 +598,14 @@ struct ScatterTable
     uint64_t pad28;
 };
 
-struct LoadStream
+struct BSIStream
 {
     uint64_t pad00;
-    uint64_t input;
-    bool hasData;
+    uint64_t spStream;
+    bool bValid;
 };
 
-struct ObjectMaps
+struct BSShader
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -618,16 +618,16 @@ struct ObjectMaps
     ScatterTable<ObjectEntry> mapD;
     ScatterTable<ObjectEntry> mapE;
 
-    void BSShader_Load(LoadStream* stream);
+    void BSShader_Load(BSIStream* stream);
 };
 
 extern uint8_t BSGraphics_gRenderer;
 extern void BSIOStreamTraits_Read(uint64_t* input, uint32_t* out, uint32_t size);
-extern KeyedObject* BSGraphics_Renderer_CreateVertexShaderFromStream(void* registry, LoadStream* stream);
-extern KeyedObject* BSGraphics_Renderer_CreateHullShaderFromStream(void* registry, LoadStream* stream);
-extern KeyedObject* BSGraphics_Renderer_CreateDomainShaderFromStream(void* registry, LoadStream* stream);
-extern KeyedObject* BSGraphics_Renderer_CreatePixelShaderFromStream(void* registry, LoadStream* stream);
-extern KeyedObject* BSGraphics_Renderer_CreateComputeShaderFromStream(void* registry, LoadStream* stream);
+extern KeyedObject* BSGraphics_Renderer_CreateVertexShaderFromStream(void* registry, BSIStream* stream);
+extern KeyedObject* BSGraphics_Renderer_CreateHullShaderFromStream(void* registry, BSIStream* stream);
+extern KeyedObject* BSGraphics_Renderer_CreateDomainShaderFromStream(void* registry, BSIStream* stream);
+extern KeyedObject* BSGraphics_Renderer_CreatePixelShaderFromStream(void* registry, BSIStream* stream);
+extern KeyedObject* BSGraphics_Renderer_CreateComputeShaderFromStream(void* registry, BSIStream* stream);
 extern void BSTScatterTableBase_Rehash_VertexShader(ScatterTable<ObjectEntry>* table);
 extern void BSTScatterTableBase_Rehash_HullShader(ScatterTable<IdEntry>* table);
 extern void BSTScatterTableBase_Rehash_DomainShader(ScatterTable<IdEntry>* table);
@@ -652,7 +652,7 @@ static inline E* FindFree(ScatterTable<E>* t, E* entries)
 }
 
 // Reads five id-keyed object lists from a save stream into the five lookup maps.
-void ObjectMaps::BSShader_Load(LoadStream* stream)
+void BSShader::BSShader_Load(BSIStream* stream)
 {
     uint32_t countA = 0;
     uint32_t countB = 0;
@@ -660,12 +660,12 @@ void ObjectMaps::BSShader_Load(LoadStream* stream)
     uint32_t countD = 0;
     uint32_t countE = 0;
     uint32_t key;
-    if (stream->hasData) {
-        BSIOStreamTraits_Read(&stream->input, &countA, 4);
-        BSIOStreamTraits_Read(&stream->input, &countB, 4);
-        BSIOStreamTraits_Read(&stream->input, &countC, 4);
-        BSIOStreamTraits_Read(&stream->input, &countD, 4);
-        BSIOStreamTraits_Read(&stream->input, &countE, 4);
+    if (stream->bValid) {
+        BSIOStreamTraits_Read(&stream->spStream, &countA, 4);
+        BSIOStreamTraits_Read(&stream->spStream, &countB, 4);
+        BSIOStreamTraits_Read(&stream->spStream, &countC, 4);
+        BSIOStreamTraits_Read(&stream->spStream, &countD, 4);
+        BSIOStreamTraits_Read(&stream->spStream, &countE, 4);
         for (uint32_t i = 0; i < countA; ++i) {
             KeyedObject* obj = BSGraphics_Renderer_CreateVertexShaderFromStream(&BSGraphics_gRenderer, stream);
             if (obj) {
@@ -923,45 +923,45 @@ void ObjectMaps::BSShader_Load(LoadStream* stream)
 
 // @f4 0x142891bf0
 namespace ns_BSShader_DeleteShaders {
-struct Object;
+struct BSShader;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
 
-struct Object
+struct BSShader
 {
     uint8_t pad0[0x2c];
-    int m2c;
-    int m30;
-    int m34;
+    int VertexShaderMap_uiSize;
+    int VertexShaderMap_uiFree;
+    int VertexShaderMap_uiLastFree;
     uint8_t pad38[0x10];
-    Object2* m48;
+    Object2* VertexShaderMap_pTable;
     uint8_t pad50[0xc];
-    int m5c;
-    int m60;
-    int m64;
+    int HullShaderMap_uiSize;
+    int HullShaderMap_uiFree;
+    int HullShaderMap_uiLastFree;
     uint8_t pad68[0x10];
-    Object3* m78;
+    Object3* HullShaderMap_pTable;
     uint8_t pad80[0xc];
-    int m8c;
-    int m90;
-    int m94;
+    int DomainShaderMap_uiSize;
+    int DomainShaderMap_uiFree;
+    int DomainShaderMap_uiLastFree;
     uint8_t pad98[0x10];
-    Object4* ma8;
+    Object4* DomainShaderMap_pTable;
     uint8_t padb0[0xc];
-    int mbc;
-    int mc0;
-    int mc4;
+    int PixelShaderMap_uiSize;
+    int PixelShaderMap_uiFree;
+    int PixelShaderMap_uiLastFree;
     uint8_t padc8[0x10];
-    Object5* md8;
+    Object5* PixelShaderMap_pTable;
     uint8_t pade0[0xc];
-    int mec;
-    int mf0;
-    int mf4;
+    int ComputeShaderMap_uiSize;
+    int ComputeShaderMap_uiFree;
+    int ComputeShaderMap_uiLastFree;
     uint8_t padf8[0x10];
-    Object6* m108;
+    Object6* ComputeShaderMap_pTable;
 };
 
 struct Object2
@@ -1001,13 +1001,13 @@ extern "C" void BSGraphics_Renderer_DestroyShader_DomainShader(void*, void*);
 extern "C" void BSGraphics_Renderer_DestroyShader_PixelShader(void*, void*);
 extern "C" void BSGraphics_Renderer_DestroyShader_ComputeShader(void*, void*);
 
-void BSShader_DeleteShaders(Object* apArg1)
+void BSShader_DeleteShaders(BSShader* apArg1)
 {
-    Object2* value2 = apArg1->m48;
+    Object2* value2 = apArg1->VertexShaderMap_pTable;
     int value3 = 0;
     if (value2 != 0)
     {
-        int value4 = apArg1->m2c;
+        int value4 = apArg1->VertexShaderMap_uiSize;
         if (value4 != 0)
         {
             do
@@ -1024,17 +1024,17 @@ void BSShader_DeleteShaders(Object* apArg1)
     }
     else
     {
-        (&apArg1->m2c)[0] = value3;
+        (&apArg1->VertexShaderMap_uiSize)[0] = value3;
     }
-    int value5 = apArg1->m2c;
-    (&apArg1->m30)[0] = value5;
-    (&apArg1->m34)[0] = value5;
-    if (apArg1->m78 != 0)
+    int value5 = apArg1->VertexShaderMap_uiSize;
+    (&apArg1->VertexShaderMap_uiFree)[0] = value5;
+    (&apArg1->VertexShaderMap_uiLastFree)[0] = value5;
+    if (apArg1->HullShaderMap_pTable != 0)
     {
-        int value7 = apArg1->m5c;
+        int value7 = apArg1->HullShaderMap_uiSize;
         if (value7 != 0)
         {
-            Object3* value6 = (Object3*)((uint8_t*)apArg1->m78 + 0x10);
+            Object3* value6 = (Object3*)((uint8_t*)apArg1->HullShaderMap_pTable + 0x10);
             do
             {
                 value7--;
@@ -1049,17 +1049,17 @@ void BSShader_DeleteShaders(Object* apArg1)
     }
     else
     {
-        (&apArg1->m5c)[0] = value3;
+        (&apArg1->HullShaderMap_uiSize)[0] = value3;
     }
-    int value8 = apArg1->m5c;
-    (&apArg1->m60)[0] = value8;
-    (&apArg1->m64)[0] = value8;
-    if (apArg1->ma8 != 0)
+    int value8 = apArg1->HullShaderMap_uiSize;
+    (&apArg1->HullShaderMap_uiFree)[0] = value8;
+    (&apArg1->HullShaderMap_uiLastFree)[0] = value8;
+    if (apArg1->DomainShaderMap_pTable != 0)
     {
-        int value10 = apArg1->m8c;
+        int value10 = apArg1->DomainShaderMap_uiSize;
         if (value10 != 0)
         {
-            Object4* value9 = (Object4*)((uint8_t*)apArg1->ma8 + 0x10);
+            Object4* value9 = (Object4*)((uint8_t*)apArg1->DomainShaderMap_pTable + 0x10);
             do
             {
                 value10--;
@@ -1074,17 +1074,17 @@ void BSShader_DeleteShaders(Object* apArg1)
     }
     else
     {
-        (&apArg1->m8c)[0] = value3;
+        (&apArg1->DomainShaderMap_uiSize)[0] = value3;
     }
-    int value11 = apArg1->m8c;
-    (&apArg1->m90)[0] = value11;
-    (&apArg1->m94)[0] = value11;
-    if (apArg1->md8 != 0)
+    int value11 = apArg1->DomainShaderMap_uiSize;
+    (&apArg1->DomainShaderMap_uiFree)[0] = value11;
+    (&apArg1->DomainShaderMap_uiLastFree)[0] = value11;
+    if (apArg1->PixelShaderMap_pTable != 0)
     {
-        int value13 = apArg1->mbc;
+        int value13 = apArg1->PixelShaderMap_uiSize;
         if (value13 != 0)
         {
-            Object5* value12 = apArg1->md8;
+            Object5* value12 = apArg1->PixelShaderMap_pTable;
             do
             {
                 value13--;
@@ -1099,17 +1099,17 @@ void BSShader_DeleteShaders(Object* apArg1)
     }
     else
     {
-        (&apArg1->mbc)[0] = value3;
+        (&apArg1->PixelShaderMap_uiSize)[0] = value3;
     }
-    int value14 = apArg1->mbc;
-    (&apArg1->mc0)[0] = value14;
-    (&apArg1->mc4)[0] = value14;
-    if (apArg1->m108 != 0)
+    int value14 = apArg1->PixelShaderMap_uiSize;
+    (&apArg1->PixelShaderMap_uiFree)[0] = value14;
+    (&apArg1->PixelShaderMap_uiLastFree)[0] = value14;
+    if (apArg1->ComputeShaderMap_pTable != 0)
     {
-        int value16 = apArg1->mec;
+        int value16 = apArg1->ComputeShaderMap_uiSize;
         if (value16 != 0)
         {
-            Object6* value15 = apArg1->m108;
+            Object6* value15 = apArg1->ComputeShaderMap_pTable;
             do
             {
                 value16--;
@@ -1124,11 +1124,11 @@ void BSShader_DeleteShaders(Object* apArg1)
     }
     else
     {
-        (&apArg1->mec)[0] = value3;
+        (&apArg1->ComputeShaderMap_uiSize)[0] = value3;
     }
-    int value17 = apArg1->mec;
-    (&apArg1->mf0)[0] = value17;
-    (&apArg1->mf4)[0] = value17;
+    int value17 = apArg1->ComputeShaderMap_uiSize;
+    (&apArg1->ComputeShaderMap_uiFree)[0] = value17;
+    (&apArg1->ComputeShaderMap_uiLastFree)[0] = value17;
 }
 }   // namespace ns_BSShader_DeleteShaders
 
@@ -1351,22 +1351,22 @@ struct HashEntry {
     HashEntry* next;
 };
 
-struct HashTable {
+struct BSShader {
     uint8_t unk000[0xec];
-    uint32_t bucketCount;
+    uint32_t ComputeShaderMap_uiSize;
     uint8_t unk0f0[0x08];
-    HashEntry* end;
+    HashEntry* ComputeShaderMap_pTerminator;
     uint8_t unk100[0x08];
-    HashEntry* buckets;
+    HashEntry* ComputeShaderMap_pTable;
 };
 
 extern uint32_t* BSShader_pCurrentComputeShader;
 
-bool BSShader_BeginTechniqueCS(HashTable* table, uint32_t key)
+bool BSShader_BeginTechniqueCS(BSShader* table, uint32_t key)
 {
     HashEntry* found = 0;
-    if (table->buckets != 0) {
-        HashEntry* entry = &table->buckets[(table->bucketCount - 1) & key];
+    if (table->ComputeShaderMap_pTable != 0) {
+        HashEntry* entry = &table->ComputeShaderMap_pTable[(table->ComputeShaderMap_uiSize - 1) & key];
         if (entry != 0 && entry->next != 0) {
             do {
                 if (*entry->key == key) {
@@ -1374,7 +1374,7 @@ bool BSShader_BeginTechniqueCS(HashTable* table, uint32_t key)
                     break;
                 }
                 entry = entry->next;
-            } while (entry != 0 && entry != table->end);
+            } while (entry != 0 && entry != table->ComputeShaderMap_pTerminator);
         }
     }
     bool ok = found != 0;
@@ -3100,18 +3100,18 @@ inline void Free(void* memory)
     ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
 }
 
-struct Key
+struct VertexShader
 {
-    uint32_t id;
+    uint32_t uiID;
 };
 
 struct Entry
 {
-    Key* key;     // 0x00
+    VertexShader* key;     // 0x00
     void* value;            // 0x08
 };
 
-void BSTScatterTableKernel_NoOpFunctor_VertexShader(Key* copy, Key** source);
+void BSTScatterTableKernel_NoOpFunctor_VertexShader(VertexShader* copy, VertexShader** source);
 
 struct Table
 {
@@ -3136,9 +3136,9 @@ void Table::BSTScatterTableBase_dtor_VertexShader()
             --n;
             if (it->value)
             {
-                Key* source = it->key;
-                Key copy;
-                copy.id = source->id;
+                VertexShader* source = it->key;
+                VertexShader copy;
+                copy.uiID = source->uiID;
                 BSTScatterTableKernel_NoOpFunctor_VertexShader(&copy, &source);
                 it->value = 0;
             }
@@ -4352,12 +4352,12 @@ extern unsigned int MemoryManager_Instance_uiinitFence;      // pool state word
 extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
 
 // Private stand-ins (Q5 debt): intrusive hash chain cells.
-struct MapEntry {
+struct ComputeShader {
     unsigned int hash;
 };
 
 struct MapBucket {
-    MapEntry* entry;
+    ComputeShader* entry;
     MapBucket* next;
 };
 
@@ -4592,12 +4592,12 @@ extern unsigned int MemoryManager_Instance_uiinitFence;      // pool state word
 extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
 
 // Private stand-ins (Q5 debt): intrusive hash chain cells.
-struct MapEntry {
-    unsigned int hash;
+struct PixelShader {
+    unsigned int uiID;
 };
 
 struct MapBucket {
-    MapEntry* entry;
+    PixelShader* entry;
     MapBucket* next;
 };
 
@@ -4659,7 +4659,7 @@ void BSTScatterTableBase_Rehash_PixelShader(HashMap* self)
             while (oldCount != 0) {
                 --oldCount;
                 if (s->next != NULL) {
-                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy(self, self->buckets, s->entry->hash, s);
+                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy(self, self->buckets, s->entry->uiID, s);
                 }
                 ++s;
             }
@@ -4678,12 +4678,12 @@ extern unsigned int MemoryManager_Instance_uiinitFence;      // pool state word
 extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
 
 // Private stand-ins (Q5 debt): intrusive hash chain cells.
-struct MapEntry {
-    unsigned int hash;
+struct VertexShader {
+    unsigned int uiID;
 };
 
 struct MapBucket {
-    MapEntry* entry;
+    VertexShader* entry;
     MapBucket* next;
 };
 
@@ -4745,7 +4745,7 @@ void BSTScatterTableBase_Rehash_VertexShader(HashMap* self)
             while (oldCount != 0) {
                 --oldCount;
                 if (s->next != NULL) {
-                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy(self, self->buckets, s->entry->hash, s);
+                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy(self, self->buckets, s->entry->uiID, s);
                 }
                 ++s;
             }
@@ -4968,14 +4968,14 @@ bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullSh
 
 // @f4 0x142895790
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy {
-struct Key
+struct PixelShader
 {
-    uint32_t hash;
+    uint32_t uiID;
 };
 
 struct Entry
 {
-    Key* key;
+    PixelShader* key;
     Entry* next;
 };
 
@@ -5019,7 +5019,7 @@ bool Table::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics
             --freeCount;
         }
 
-        Entry* home = &entries[entry->key->hash & mask];
+        Entry* home = &entries[entry->key->uiID & mask];
         if (entry == home)
         {
             memcpy_s(freeEntry, 0x10, value, 0x10);
@@ -5044,14 +5044,14 @@ bool Table::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics
 
 // @f4 0x142895920
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy {
-struct Key
+struct VertexShader
 {
-    uint32_t hash;
+    uint32_t uiID;
 };
 
 struct Entry
 {
-    Key* key;
+    VertexShader* key;
     Entry* next;
 };
 
@@ -5095,7 +5095,7 @@ bool Table::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics
             --freeCount;
         }
 
-        Entry* home = &entries[entry->key->hash & mask];
+        Entry* home = &entries[entry->key->uiID & mask];
         if (entry == home)
         {
             memcpy_s(freeEntry, 0x10, value, 0x10);

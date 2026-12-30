@@ -66,15 +66,15 @@ struct RendererData {
 struct ShaderLayout {
     unsigned char slots[0x80];
 };
-struct RendererTexture {
-    void *resourceView;
+struct Texture {
+    void *pSRView;
     char textureData[0x3c - 8];
-    unsigned char mode;
+    unsigned char uiMinLOD;
 };
 class NiTexture {
 public:
     char textureInfo[0x38];
-    RendererTexture *rendererTexture;
+    Texture *rendererTexture;
 };
 struct Float4 {
     float x, y, z, w;
@@ -169,7 +169,7 @@ struct ParticleProperty {
     char emitterPad[4];
     ParticleEmitter *emitter;
 };
-struct ParticleGeometry {
+struct BSGeometry {
     char sceneAndLocal[0x70];
     NiTransform world;
 };
@@ -177,7 +177,7 @@ class BSRenderPass {
 public:
     char linkAndShader[0x10];
     ParticleProperty *property;
-    ParticleGeometry *geometry;
+    BSGeometry *geometry;
     char passData[0x4d - 0x20];
     unsigned char lod;
 };
@@ -202,7 +202,7 @@ extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_VertexShader(Renderer
 extern ConstantGroup *BSGraphics_Context_GetConstantBuffer_PixelShader(RendererData *self, ShaderLayout *apShader, int aeLevel);
 extern void BSParticleShader_GeometrySetupConstantWorldViewProj(BSParticleShader *self, unsigned int auiCurrentTechnique, ConstantGroup *apPerGeomVS, const NiTransform &aWorld);
 // The texture call takes the renderer singleton and the address mode as an integer.
-extern void BSGraphics_Renderer_SetTexture_TextureAddressMode(ShaderManager *self, unsigned int auiStage, RendererTexture *apTexture, int aeMode);
+extern void BSGraphics_Renderer_SetTexture_TextureAddressMode(ShaderManager *self, unsigned int auiStage, Texture *apTexture, int aeMode);
 
 static inline RendererState &CurrentState() {
     RendererData *data = BSGraphics_pCurContext;
@@ -243,7 +243,7 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     unsigned technique = uiCurrentTechniqueID;
     ParticleProperty *property = apCurrentPass->property;
     ShaderLayout *layout = BSShader_pCurrentVertexShader;
-    ParticleGeometry *geometry = apCurrentPass->geometry;
+    BSGeometry *geometry = apCurrentPass->geometry;
     BSGraphics_CheckCurrentThread();
     ConstantGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, 2);
     MapGroup(vertex);
@@ -371,14 +371,14 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     }
     {
         NiTexture *texture = property->base;
-        RendererTexture *rendererTexture = texture ? texture->rendererTexture : 0;
-        void *view = rendererTexture ? rendererTexture->resourceView : 0;
+        Texture *rendererTexture = texture ? texture->rendererTexture : 0;
+        void *view = rendererTexture ? rendererTexture->pSRView : 0;
         RendererState &state = CurrentState();
         if (state.texture[0] != view) {
             state.textureDirty |= 1;
             state.texture[0] = view;
             if (rendererTexture)
-                state.SetTextureMode(0, rendererTexture->mode);
+                state.SetTextureMode(0, rendererTexture->uiMinLOD);
         }
     }
     {

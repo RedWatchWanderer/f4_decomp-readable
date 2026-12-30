@@ -3,14 +3,14 @@
 #include <math.h>
 
 // @f4 0x141ba98e0
-struct Color {
+struct NiColor {
     float r;
     float g;
     float b;
 };
 
 // src: reasoned; clamps each channel to at most 1. Name unknown.
-void NiColor_Clamp(Color* color)
+void NiColor_Clamp(NiColor* color)
 {
     if (color->r > 1.0f) {
         color->r = 1.0f;

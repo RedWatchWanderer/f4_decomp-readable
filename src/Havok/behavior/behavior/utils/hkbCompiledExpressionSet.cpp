@@ -893,7 +893,7 @@ struct FunctionOpStruct {
 };
 extern FunctionOpStruct hkbCompiledExpressionSet_m_functionOps[27];
 
-struct TokenX {
+struct Token {
   float m_data;
   signed char m_type;
   signed char m_operator;
@@ -901,13 +901,13 @@ struct TokenX {
 
 class hkbCompiledExpressionSet {
 public:
-  bool getNextFunctionOperatorToken(const hkStringBuf &exprBuf, TokenX &token, int &currIndex);
+  bool getNextFunctionOperatorToken(const hkStringBuf &exprBuf, Token &token, int &currIndex);
 private:
   bool isNextCharacterOperand(const hkStringBuf &expression, int currIndex);
 };
 
 // src: PC_PDB_2019 0x141a654b0
-bool hkbCompiledExpressionSet::getNextFunctionOperatorToken(const hkStringBuf &exprBuf, TokenX &token, int &currIndex)
+bool hkbCompiledExpressionSet::getNextFunctionOperatorToken(const hkStringBuf &exprBuf, Token &token, int &currIndex)
 {
   const StrBufView &expression = *reinterpret_cast<const StrBufView *>(&exprBuf);
   token.m_type = 1;
@@ -932,19 +932,19 @@ namespace ns_hkbCompiledExpressionSet_isNextCharacterOperand {
 extern void* OPERATORS_2;
 extern "C" void* hkString_strStr(void* context, uint8_t* bytes);
 
-struct StringData
+struct hkStringBuf
 {
-    uint8_t* unk00;
-    uint32_t length;
+    uint8_t* m_string_m_data;
+    uint32_t m_string_m_size;
 };
 
-bool hkbCompiledExpressionSet_isNextCharacterOperand(void* self, const StringData* data, int32_t index)
+bool hkbCompiledExpressionSet_isNextCharacterOperand(void* self, const hkStringBuf* data, int32_t index)
 {
-    int32_t limit = (int32_t)data->length - 2;
+    int32_t limit = (int32_t)data->m_string_m_size - 2;
     if (index > limit)
         return false;
 
-    uint8_t ch = data->unk00[index];
+    uint8_t ch = data->m_string_m_data[index];
     uint8_t bytes[2];
     bytes[1] = 0;
     bytes[0] = ch;
@@ -1513,10 +1513,10 @@ public:
     hkBaseObject() {}
 };
 struct hkArrayRaw { void* data; int size; int capAndFlags; };
-struct hkbBlenderGeneratorInternalState_x {
+struct hkbCompiledExpressionSet {
     void* vt; int ref; int pad;
-    hkArrayRaw children;
-    hkArrayRaw weights;
+    hkArrayRaw m_rpn;
+    hkArrayRaw m_expressionToRpnIndex;
 };
 static void hkArrayClear(hkArrayRaw& a, int elemSize)
 {
@@ -1526,10 +1526,10 @@ static void hkArrayClear(hkArrayRaw& a, int elemSize)
     a.data = 0;
     a.capAndFlags = 0x80000000;
 }
-void hkbCompiledExpressionSet_dtor(hkbBlenderGeneratorInternalState_x* self)
+void hkbCompiledExpressionSet_dtor(hkbCompiledExpressionSet* self)
 {
-    hkArrayClear(self->weights, 4);
-    hkArrayClear(self->children, 8);
+    hkArrayClear(self->m_expressionToRpnIndex, 4);
+    hkArrayClear(self->m_rpn, 8);
     new (self) hkBaseObject();
 }
 }   // namespace ns_hkbCompiledExpressionSet_dtor
@@ -1583,7 +1583,7 @@ namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1592,7 +1592,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbCompiledExpressionSet_Token_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbCompiledExpressionSet_Token_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

@@ -558,20 +558,20 @@ extern "C" void CombatGroup_AddTarget(void* self, void* arg);
 extern "C" void Actor_NotifyCombatStateChanged(void* self, int flag);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 
-struct Cls {
+struct PlayerCharacter {
     uint8_t unk00[0xc78];
-    void* unk_c78;
+    void* pCombatGroup;
 };
 
-extern "C" void PlayerCharacter_AddActorToPlayerCombatList(Cls* self, void* arg)
+extern "C" void PlayerCharacter_AddActorToPlayerCombatList(PlayerCharacter* self, void* arg)
 {
-    bool created = (self->unk_c78 == nullptr);
+    bool created = (self->pCombatGroup == nullptr);
     if (created) {
         void* obj = CombatManager_CreateCombatGroup(BSTSingletonSDMBase_pinstanceS_CombatManager);
-        self->unk_c78 = obj;
+        self->pCombatGroup = obj;
         CombatGroup_AddMember(obj, self);
     }
-    CombatGroup_AddTarget(self->unk_c78, arg);
+    CombatGroup_AddTarget(self->pCombatGroup, arg);
     if (created) {
         Actor_NotifyCombatStateChanged(self, 1);
     }
@@ -968,29 +968,29 @@ extern SoundGroup PlayerCoverSoundWeaponDefaultIn;
 void PlayerControls_DoAction(TaskQueue* queue, uint32_t id, uint32_t priority);
 void UIUtils_PlayMenuSound_BGSSoundDescriptorForm(void* sound, bool play);
 
-struct MenuState
+struct PlayerCharacter
 {
     uint8_t unk000[0x6b0];
-    uint32_t unk6B0;
+    uint32_t CoverData_fPeekTimer;
     uint8_t unk6B4[8];
-    uint32_t mode;
-    bool ready;
+    uint32_t CoverData_ePeekState;
+    bool CoverData_bGunBlocked;
 
     bool PlayerCharacter_CanUseCover();
     bool PlayerCharacter_CanEnterIronSights();
     void PlayerCharacter_EnterIronSights();
 };
 
-void MenuState::PlayerCharacter_EnterIronSights()
+void PlayerCharacter::PlayerCharacter_EnterIronSights()
 {
     if (!PlayerCharacter_CanUseCover())
         return;
-    if (mode == 0 && (!PlayerCharacter_CanEnterIronSights() || !ready))
+    if (CoverData_ePeekState == 0 && (!PlayerCharacter_CanEnterIronSights() || !CoverData_bGunBlocked))
         return;
-    if (mode == 1)
+    if (CoverData_ePeekState == 1)
         PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x30, 2);
     else
-        unk6B0 = 0;
+        CoverData_fPeekTimer = 0;
     LookupResult result = pPlayer_2->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
     if (result.actor)
     {
@@ -1112,12 +1112,12 @@ void PlayerCharacter::ExitIronSights()
 
 // @f4 0x140efd190
 namespace ns_PlayerCharacter_GetNumberActorsInCombat {
-struct Obj {
+struct PlayerCharacter {
     char m_pad_0x0[0xc78];
-    char* m_value;
+    char* pCombatGroup;
 };
 
-int PlayerCharacter_GetNumberActorsInCombat(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x18) : 0; }
+int PlayerCharacter_GetNumberActorsInCombat(PlayerCharacter* self) { return self->pCombatGroup ? *(int*)(self->pCombatGroup + 0x18) : 0; }
 }   // namespace ns_PlayerCharacter_GetNumberActorsInCombat
 
 // @f4 0x140efe5b0
@@ -1424,25 +1424,25 @@ void PlayerCharacter::GetAutoAimActor(NiPointer<Actor>& arAutoAimActor) const
 namespace ns_PlayerCharacter_GetAutoAimDistance {
 extern __m128 DirectX_g_XMInfinity;
 
-struct Object
+struct PlayerCharacter
 {
     uint8_t unknown000[0xd0];
-    float positionX;
-    float positionY;
-    float positionZ;
+    float data_Location_x;
+    float data_Location_y;
+    float data_Location_z;
     uint8_t unknown0dc[0x644];
-    float targetX;
-    float targetY;
-    float targetZ;
+    float BulletAutoAim_x;
+    float BulletAutoAim_y;
+    float BulletAutoAim_z;
 };
 
-float PlayerCharacter_GetAutoAimDistance(Object* object)
+float PlayerCharacter_GetAutoAimDistance(PlayerCharacter* object)
 {
     __m128 values;
-    float dx = object->targetX - object->positionX;
-    float dy = object->targetY - object->positionY;
+    float dx = object->BulletAutoAim_x - object->data_Location_x;
+    float dy = object->BulletAutoAim_y - object->data_Location_y;
     values.m128_f32[0] = dx;
-    float dz = object->targetZ - object->positionZ;
+    float dz = object->BulletAutoAim_z - object->data_Location_z;
     values.m128_f32[1] = dy;
     values.m128_f32[2] = dz;
 
@@ -1466,19 +1466,19 @@ namespace ns_PlayerCharacter_StopIronSightsImageSpace {
 extern "C" void ImageSpaceModifierInstance_Stop(void* self);
 
 
-struct Obj {
+struct PlayerCharacter {
     uint8_t unk00[0xA20];
-    RefCounted* ptr;
+    RefCounted* spIronsightsDOFInstance;
 };
 
-extern "C" void PlayerCharacter_StopIronSightsImageSpace(Obj* self)
+extern "C" void PlayerCharacter_StopIronSightsImageSpace(PlayerCharacter* self)
 {
-    RefCounted* p = self->ptr;
+    RefCounted* p = self->spIronsightsDOFInstance;
     if (p != nullptr) {
         ImageSpaceModifierInstance_Stop(p);
-        p = self->ptr;
+        p = self->spIronsightsDOFInstance;
         if (p != nullptr) {
-            self->ptr = nullptr;
+            self->spIronsightsDOFInstance = nullptr;
             if (_InterlockedDecrement(&p->refCount) == 0) {
                 void** vt = *reinterpret_cast<void***>(p);
                 reinterpret_cast<void(*)(RefCounted*)>(vt[1])(p);
@@ -1707,14 +1707,14 @@ void PlayerCharacter::DetachArrow(BSTSmartPointer<BipedAnim, BSTSmartPointerIntr
 
 // @f4 0x140eff9d0
 namespace ns_PlayerCharacter_ClearLastOneHandItems {
-struct Object;
+struct PlayerCharacter;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
 
-struct Object
+struct PlayerCharacter
 {
     uint8_t pad0[0xc98];
     unsigned char mc98; // +0xc98
@@ -1756,7 +1756,7 @@ struct Object6
 
 void BSTArrayHeapAllocator_Deallocate(Object2*);
 
-void PlayerCharacter_ClearLastOneHandItems(Object* apArg1)
+void PlayerCharacter_ClearLastOneHandItems(PlayerCharacter* apArg1)
 {
     Object2* sub = (Object2*)&apArg1->mc98;
     Object4* value12 = (Object4*)sub->m0;
@@ -2928,7 +2928,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_5cd76efe(PointerL
 
 // @f4 0x140f006d0
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -2936,27 +2936,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -2965,7 +2965,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_0d2081ef_lambda_968d5fc9
 
@@ -3042,21 +3042,21 @@ void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 
 
 // @f4 0x140f008b0
 namespace ns_ProcessLists_ForHighProcessArray_PlayerMagnetismUtil_ActorTargetFinder {
-struct Object
+struct ProcessLists
 {
     uint8_t unknown000[0x40];
-    uint32_t* items;
+    uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unknown048[0x8];
-    uint32_t count;
+    uint32_t HighActorHandleArray_iSize;
 };
 
 bool PlayerMagnetismUtil_ActorTargetFinder_operator_call(void* destination, uint32_t* element, uint32_t* items);
 
-void ProcessLists_ForHighProcessArray_PlayerMagnetismUtil_ActorTargetFinder(Object* object, void* destination)
+void ProcessLists_ForHighProcessArray_PlayerMagnetismUtil_ActorTargetFinder(ProcessLists* object, void* destination)
 {
     bool keepGoing = true;
-    for (uint32_t index = 0; index < object->count && keepGoing; ++index)
-        keepGoing = PlayerMagnetismUtil_ActorTargetFinder_operator_call(destination, &object->items[index], object->items);
+    for (uint32_t index = 0; index < object->HighActorHandleArray_iSize && keepGoing; ++index)
+        keepGoing = PlayerMagnetismUtil_ActorTargetFinder_operator_call(destination, &object->HighActorHandleArray_pBuffer[index], object->HighActorHandleArray_pBuffer);
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_PlayerMagnetismUtil_ActorTargetFinder
 
@@ -3067,18 +3067,18 @@ struct Ref {
     virtual void Destroy();
     volatile long refCount;
 };
-struct Sub {
+struct Actor {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     Ref r;
 };
-struct Pair {
-    Sub* a;
-    Sub* b;
+struct ActorTargetFinder {
+    Actor* spActorTarget;
+    Actor* spAutoAimActor;
 };
-static inline void DecRef(Sub* s) {
+static inline void DecRef(Actor* s) {
     if (s) {
         Ref* r = &s->r;
         if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
@@ -3086,9 +3086,9 @@ static inline void DecRef(Sub* s) {
         }
     }
 }
-void PlayerMagnetismUtil_ActorTargetFinder_dtor(Pair* p) {
-    DecRef(p->b);
-    DecRef(p->a);
+void PlayerMagnetismUtil_ActorTargetFinder_dtor(ActorTargetFinder* p) {
+    DecRef(p->spAutoAimActor);
+    DecRef(p->spActorTarget);
 }
 }   // namespace ns_PlayerMagnetismUtil_ActorTargetFinder_dtor
 
@@ -3177,45 +3177,45 @@ struct Functor {
     ~Functor() { vftable = &BSTArrayBase_IAllocatorFunctor_vftable; }
 };
 
-struct Ref {
+struct EquippedItemData {
     uint64_t m_o0;
-    long m_o8;
+    long m_uiRefCount;
 };
 
-struct Elem {
-    uint64_t m_o0;
-    uint64_t m_o8;
-    uint64_t m_o10;
-    uint32_t m_o18;
+struct EquippedItem {
+    uint64_t Item_pObject;
+    uint64_t Item_spInstanceData;
+    uint64_t pEquipSlot;
+    uint32_t EquipIndex;
     uint32_t m_o1c;
-    Ref* m_o20;
+    EquippedItemData* spData;
 };
 
 struct Obj {
-    Elem* m_o0;
+    EquippedItem* m_o0;
     uint32_t m_o8;
 
-    uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(const Elem* src);
+    uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(const EquippedItem* src);
 };
 
-uint32_t Obj::BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(const Elem* src) {
+uint32_t Obj::BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(const EquippedItem* src) {
     uint32_t idx;
     {
         Functor f(this);
         idx = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(this) + 0x10, &f, m_o8, 0x28);
     }
     if (idx != 0xFFFFFFFF) {
-        Elem* dst = reinterpret_cast<Elem*>(reinterpret_cast<char*>(m_o0) + static_cast<uint64_t>(idx) * 0x28);
+        EquippedItem* dst = reinterpret_cast<EquippedItem*>(reinterpret_cast<char*>(m_o0) + static_cast<uint64_t>(idx) * 0x28);
         if (dst) {
             BGSObjectInstance_ctor(dst, src);
-            dst->m_o10 = src->m_o10;
-            dst->m_o18 = src->m_o18;
-            dst->m_o20 = src->m_o20;
-            Ref* p = src->m_o20;
+            dst->pEquipSlot = src->pEquipSlot;
+            dst->EquipIndex = src->EquipIndex;
+            dst->spData = src->spData;
+            EquippedItemData* p = src->spData;
             if (p) {
-                _InterlockedIncrement(&p->m_o8);
+                _InterlockedIncrement(&p->m_uiRefCount);
             }
-            dst->m_o20 = p;
+            dst->spData = p;
         }
     }
     return idx;

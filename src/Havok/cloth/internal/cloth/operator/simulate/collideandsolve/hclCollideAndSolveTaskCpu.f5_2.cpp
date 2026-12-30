@@ -146,7 +146,7 @@ public:
 	hkReal m_maxParticleRadius;
 };
 
-struct hclPinchedContactData
+struct ContactPoint
 {
 	hkVector4f m_contactPoint;
 	hkVector4f m_contactNormal;
@@ -155,7 +155,7 @@ struct hclPinchedContactData
 
 struct hclContactPointSet
 {
-	hclPinchedContactData* m_contactData;
+	ContactPoint* m_contactData;
 	uint64_t m_particleIndices;
 	hkBool* m_isPinched;
 	hkBool* m_wasContacted;
@@ -201,7 +201,7 @@ public:
 	hkBool* m_isPinched;
 	hkBool* m_wasContacted;
 	hkInt8* m_priorities;
-	hclPinchedContactData* m_contactData;
+	ContactPoint* m_contactData;
 	hkUint16 m_firstParticle;
 
 	// Q14: stand-in constructor (fields read in the order the original reads them)
@@ -1342,7 +1342,7 @@ public:
 	hkReal m_maxParticleRadius;
 };
 
-struct hclPinchedContactData
+struct ContactPoint
 {
 	hkVector4f m_contactPoint;
 	hkVector4f m_contactNormal;
@@ -1351,7 +1351,7 @@ struct hclPinchedContactData
 
 struct hclContactPointSet
 {
-	hclPinchedContactData* m_contactData;
+	ContactPoint* m_contactData;
 	uint64_t m_particleIndices;
 	hkBool* m_isPinched;
 	hkBool* m_wasContacted;
@@ -1399,12 +1399,12 @@ public:
 	hkBool* m_isPinched;
 	hkBool* m_wasContacted;
 	hkInt8* m_priorities;
-	hclPinchedContactData* m_contactData;
+	ContactPoint* m_contactData;
 	hkUint16 m_firstParticle;
 };
 
 void hclSinkParticle(hkUint16 particleIndex, hkReal radius, hkReal friction, hkReal timestep);
-void hclSinkHandler(const hkBool* isPinched, const hkBool* wasContacted, const hkInt8* priorities, const hclPinchedContactData* contactData, hkUint16 firstParticle);
+void hclSinkHandler(const hkBool* isPinched, const hkBool* wasContacted, const hkInt8* priorities, const ContactPoint* contactData, hkUint16 firstParticle);
 
 // Q14: stand-in body (the game's own body is matched separately): it only reads the particle lists
 void collideAndSolveSingleCollidable_hclTaperedCapsuleShape_hclPinchedContactHandlerCPU(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)

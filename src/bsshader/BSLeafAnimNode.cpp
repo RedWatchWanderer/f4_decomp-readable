@@ -20,21 +20,21 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 class NiCloningProcess;
 
 // src: RTTI (.?AVBSLeafAnimNode@@); the fields this function copies
-struct BSLeafAnimNodeCloneView {
+struct BSLeafAnimNode {
     uint8_t unk00[8];
 };
 
 void* BSLeafAnimNode_ctor(void* memory);   // the constructor; returns the object
-void BSFadeNode_CopyMembers(BSLeafAnimNodeCloneView* object, BSLeafAnimNodeCloneView* clone, NiCloningProcess& process);  // copies the members
+void BSFadeNode_CopyMembers(BSLeafAnimNode* object, BSLeafAnimNode* clone, NiCloningProcess& process);  // copies the members
 
 // src: RTTI (slot 26 of BSLeafAnimNode's vtable) and Gamebryo (CreateClone): a new BSLeafAnimNode on the engine heap (0x1e0 bytes, 16-byte aligned) with the base members copied.
-BSLeafAnimNodeCloneView* CreateClone(BSLeafAnimNodeCloneView* object, NiCloningProcess& process)
+BSLeafAnimNode* CreateClone(BSLeafAnimNode* object, NiCloningProcess& process)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1e0, 0x10, true);
-    BSLeafAnimNodeCloneView* clone = memory ? static_cast<BSLeafAnimNodeCloneView*>(BSLeafAnimNode_ctor(memory)) : 0;
+    BSLeafAnimNode* clone = memory ? static_cast<BSLeafAnimNode*>(BSLeafAnimNode_ctor(memory)) : 0;
     BSFadeNode_CopyMembers(object, clone, process);
     return clone;
 }

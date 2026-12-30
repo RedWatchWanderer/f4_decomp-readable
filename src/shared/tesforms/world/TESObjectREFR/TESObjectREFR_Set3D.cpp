@@ -341,14 +341,14 @@ public:
     long uiRefCount;
 };
 // the holder base at +0x48 of the reference (kit IAnimationGraphManagerHolder leaves slot 4 unnamed)
-class AnimationGraphHolder {
+class IAnimationGraphManagerHolder {
 public:
-    virtual ~AnimationGraphHolder();
+    virtual ~IAnimationGraphManagerHolder();
     VPAD(1) VPAD(2) VPAD(3)
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arManager) const;  // slot 4 (+0x20)
 };
 // IAnimationGraphManagerHolder::ClearAnimationGraphManager (protected in the PDB)
-extern void IAnimationGraphManagerHolder_ClearAnimationGraphManager(AnimationGraphHolder* self);
+extern void IAnimationGraphManagerHolder_ClearAnimationGraphManager(IAnimationGraphManagerHolder* self);
 // DeferredDeleter::Add for the graph manager and for the 3D (the PDB names both after the NiPointer<NiAVObject> form)
 extern void DeferredDeleter_Add_BSAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager>& aspManager);
 extern void DeferredDeleter_Add_NiAVObject(const NiPointer<NiAVObject>& aspActor3D);
@@ -420,7 +420,7 @@ public:
     static bool RemoveAddonNodes(NiNode* apNode);
 
     char pad_0030[0x18];
-    AnimationGraphHolder AnimGraphHolder;                     // 0x48 (IAnimationGraphManagerHolder base)
+    IAnimationGraphManagerHolder AnimGraphHolder;                     // 0x48 (IAnimationGraphManagerHolder base)
     char pad_0050[0x68];
     TESObjectCELL* pParentCell;                               // 0xb8
     OBJ_REFR data;                                            // 0xc0

@@ -2,14 +2,14 @@
 
 struct HINSTANCE;
 
-struct CRYPT_BLOB {
+struct _CRYPTOAPI_BLOB {
     unsigned long cbData;
     unsigned char* pbData;
 };
 
 struct CRYPT_ALGORITHM_IDENTIFIER {
     char* pszObjId;
-    CRYPT_BLOB Parameters;
+    _CRYPTOAPI_BLOB Parameters;
 };
 
 struct CRYPT_BIT_BLOB {
@@ -30,12 +30,12 @@ struct FILETIME {
 
 struct CERT_INFO {
     unsigned long dwVersion;
-    CRYPT_BLOB SerialNumber;
+    _CRYPTOAPI_BLOB SerialNumber;
     CRYPT_ALGORITHM_IDENTIFIER SignatureAlgorithm;
-    CRYPT_BLOB Issuer;
+    _CRYPTOAPI_BLOB Issuer;
     FILETIME NotBefore;
     FILETIME NotAfter;
-    CRYPT_BLOB Subject;
+    _CRYPTOAPI_BLOB Subject;
     CERT_PUBLIC_KEY_INFO SubjectPublicKeyInfo;
     CRYPT_BIT_BLOB IssuerUniqueId;
     CRYPT_BIT_BLOB SubjectUniqueId;
@@ -44,10 +44,10 @@ struct CERT_INFO {
 };
 
 // The leading members of CMSG_SIGNER_INFO
-struct LocalCMSG_SIGNER_INFO {
+struct _CMSG_SIGNER_INFO {
     unsigned long dwVersion;
-    CRYPT_BLOB Issuer;
-    CRYPT_BLOB SerialNumber;
+    _CRYPTOAPI_BLOB Issuer;
+    _CRYPTOAPI_BLOB SerialNumber;
 };
 
 struct CERT_CONTEXT;
@@ -73,7 +73,7 @@ int FileExists(const wchar_t* pszFileName);
 // Checks the signer certificate (uses CertGetNameStringA / CryptDecodeObject)
 unsigned long IsPeNvidiaSigned(const CERT_CONTEXT* pCertContext);
 // Gets the timestamp counter-signer of a signer (LocalAlloc'd)
-int GetTimeStampSignerInfo(LocalCMSG_SIGNER_INFO* pInfo, LocalCMSG_SIGNER_INFO** ppCounterSignerInfo);
+int GetTimeStampSignerInfo(_CMSG_SIGNER_INFO* pInfo, _CMSG_SIGNER_INFO** ppCounterSignerInfo);
 
 extern const wchar_t nvVerifyFileSignatureW_data[];   // the crypt32 module name
 extern HINSTANCE* hModCrypt32;
@@ -92,9 +92,9 @@ extern "C" int __cdecl nvVerifyFileSignatureW(const wchar_t* pszFileName, unsign
     void* hFile = 0;
     void* hStore = 0;
     void* hCryptMsg = 0;
-    LocalCMSG_SIGNER_INFO* pInfo = 0;
+    _CMSG_SIGNER_INFO* pInfo = 0;
     const CERT_CONTEXT* pCertContext = 0;
-    LocalCMSG_SIGNER_INFO* pCountersignerInfo = 0;
+    _CMSG_SIGNER_INFO* pCountersignerInfo = 0;
     int bResult = 0;
     unsigned long dwCertEncoding;
     unsigned long dwContentType;
@@ -147,7 +147,7 @@ extern "C" int __cdecl nvVerifyFileSignatureW(const wchar_t* pszFileName, unsign
             }
             else
             {
-                pInfo = (LocalCMSG_SIGNER_INFO*)LocalAlloc(0x40, dwSignerInfo);
+                pInfo = (_CMSG_SIGNER_INFO*)LocalAlloc(0x40, dwSignerInfo);
                 if (!pInfo)
                 {
                     unsigned long dwLastError = GetLastError();

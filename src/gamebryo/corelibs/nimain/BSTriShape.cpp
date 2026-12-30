@@ -265,25 +265,25 @@ BSTriShape::BSTriShape(void* rendererData, uint64_t vertexDesc, unsigned int ver
 
 // @f4 0x141bb6640
 namespace ns_BSTriShape_ctor {
-struct Object
+struct BSTriShape
 {
 	void** pVtable;
 	char pad08[0x150];
-	unsigned char u158;
+	unsigned char ucType;
 	char pad159[0x7];
-	unsigned int u160;
-	unsigned short u164;
+	unsigned int TriangleCount;
+	unsigned short VertexCount;
 };
 extern void* BSTriShape_vftable[];
-void BSGeometry_ctor(Object* apThis);
+void BSGeometry_ctor(BSTriShape* apThis);
 
-Object* BSTriShape_ctor(Object* apThis)
+BSTriShape* BSTriShape_ctor(BSTriShape* apThis)
 {
 	BSGeometry_ctor(apThis);
 	apThis->pVtable = BSTriShape_vftable;
-	apThis->u158 = 3;
-	apThis->u160 = 0;
-	apThis->u164 = 0;
+	apThis->ucType = 3;
+	apThis->TriangleCount = 0;
+	apThis->VertexCount = 0;
 	return apThis;
 }
 }   // namespace ns_BSTriShape_ctor
@@ -295,15 +295,15 @@ extern "C" void* IRendererResourceManager_pInstance;
 extern "C" void BSGeometry_SetRendererData(void* self, void* ptr);
 extern "C" void BSGeometry_dtor(void* self);
 
-struct BSTriShape_141bb6680 {
+struct BSTriShape {
     void* vtable;
     uint8_t unk08[0x140];
-    void* unk148;
+    void* pRendererData;
 };
 
-extern "C" void BSTriShape_dtor(BSTriShape_141bb6680* self)
+extern "C" void BSTriShape_dtor(BSTriShape* self)
 {
-    void* rdx = self->unk148;
+    void* rdx = self->pRendererData;
     self->vtable = &BSTriShape_vftable;
     if (rdx != nullptr) {
         void* rcx = IRendererResourceManager_pInstance;
@@ -319,23 +319,23 @@ extern "C" void BSTriShape_dtor(BSTriShape_141bb6680* self)
 
 // @f4 0x141bb66e0
 namespace ns_BSDynPosData_ctor {
-struct Object;
+struct BSDynPosData;
 
-struct Object
+struct BSDynPosData
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned __int64 u18;
+	unsigned __int64 pBuffer;
 };
 
 extern char BSDynPosData_TagS[];
 extern void* BSDynPosData_vftable[];
-void NiExtraData_ctor_BSFixedString(Object*, void*);
+void NiExtraData_ctor_BSFixedString(BSDynPosData*, void*);
 
-Object* BSDynPosData_ctor(Object* apThis, unsigned __int64 auiArg1)
+BSDynPosData* BSDynPosData_ctor(BSDynPosData* apThis, unsigned __int64 auiArg1)
 {
 	NiExtraData_ctor_BSFixedString(apThis, BSDynPosData_TagS);
-	apThis->u18 = auiArg1;
+	apThis->pBuffer = auiArg1;
 	apThis->pVtable = BSDynPosData_vftable;
 	return apThis;
 }
@@ -395,13 +395,13 @@ void BSDynPosData::BSDynPosData_dtor()
 
 // @f4 0x141bb6790
 namespace ns_BSDynPosData_scalar_deleting_dtor {
-struct Object;
+struct BSDynPosData;
 
-struct Object
+struct BSDynPosData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* pBuffer; // +0x18
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -409,18 +409,18 @@ extern unsigned char BSDynPosData_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* NiExtraData_dtor(Object*);
+void* NiExtraData_dtor(BSDynPosData*);
 
-Object* BSDynPosData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BSDynPosData* BSDynPosData_scalar_deleting_dtor(BSDynPosData* apArg1, int apArg2)
 {
-    void* value = apArg1->m18;
+    void* value = apArg1->pBuffer;
     apArg1->m0 = BSDynPosData_vftable;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
-    apArg1->m18 = 0;
+    apArg1->pBuffer = 0;
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -436,14 +436,14 @@ Object* BSDynPosData_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x141bb6840
 namespace ns_BSTriShape_scalar_deleting_dtor {
-struct Object;
+struct BSTriShape;
 struct Object2;
 
-struct Object
+struct BSTriShape
 {
     void* m0; // +0x0
     uint8_t pad8[0x140];
-    void* m148; // +0x148
+    void* pRendererData; // +0x148
 };
 
 struct Object2
@@ -462,14 +462,14 @@ extern Object2* IRendererResourceManager_pInstance;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTriShape_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, unsigned char);
+void* MemoryManager_Deallocate(void*, BSTriShape*, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* BSGeometry_dtor(Object*);
-void* BSGeometry_SetRendererData(Object*, int);
+void* BSGeometry_dtor(BSTriShape*);
+void* BSGeometry_SetRendererData(BSTriShape*, int);
 
-Object* BSTriShape_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BSTriShape* BSTriShape_scalar_deleting_dtor(BSTriShape* apArg1, int apArg2)
 {
-    void* value = apArg1->m148;
+    void* value = apArg1->pRendererData;
     apArg1->m0 = BSTriShape_vftable;
     if (value != 0)
     {

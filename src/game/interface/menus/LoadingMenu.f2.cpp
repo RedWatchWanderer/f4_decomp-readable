@@ -585,24 +585,24 @@ int Closure::LoadingMenu_lambda_b09249c7_operator_call(BSGeometry *apGeom) {
 
 // @f4 0x14129ac20
 namespace ns_BinarySearch_lambda_2158f985 {
-struct LoadingPreviewState {
+struct Renderer {
     unsigned char previewState[0x1b0];
-    NiCamera* camera;
+    NiCamera* spCamera_NativeAspect;
     float offsetX;
 };
-struct LoadingPreviewVerticalBounds {
+struct LoadingMenu {
     unsigned char previewState[0x1bc];
     float halfHeight, centerZ;
 };
 extern float fLoadingModel_MinScreenThresholdY_uValue_str;
 struct LoadingScreenTopEdge {
     const NiPoint3& origin;
-    const LoadingPreviewVerticalBounds& bounds;
-    LoadingPreviewState* const& preview;
+    const LoadingMenu& bounds;
+    Renderer* const& preview;
     int operator()(float offset) const {
         NiPoint3 point = NiPoint3(0, 0, offset + bounds.halfHeight + bounds.centerZ) + origin;
         float screenX = 0, screenY = 0;
-        preview->camera->WorldPtToScreenPtNoClip(point, screenX, screenY, 1e-5f);
+        preview->spCamera_NativeAspect->WorldPtToScreenPtNoClip(point, screenX, screenY, 1e-5f);
         return screenY >= fLoadingModel_MinScreenThresholdY_uValue_str ? int(screenY > fLoadingModel_MinScreenThresholdY_uValue_str) : -1;
     }
 };

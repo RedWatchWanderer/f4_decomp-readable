@@ -60,41 +60,41 @@ struct ScopedMemoryContext
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-struct Node
+struct BSExtraData
 {
-    virtual Node* Destroy(uint32_t flags);
-    Node* next;       // 0x08
+    virtual BSExtraData* Destroy(uint32_t flags);
+    BSExtraData* pNext;       // 0x08
 };
 
-struct List
+struct BaseExtraList
 {
-    Node* head;       // 0x00
-    void* self;                 // 0x08
-    void* buffer;               // 0x10
+    BSExtraData* pHead;       // 0x00
+    void* ppTail;                 // 0x08
+    void* pFlags;               // 0x10
 };
 
-void BaseExtraList_RemoveAll(List* list, bool destroy)
+void BaseExtraList_RemoveAll(BaseExtraList* list, bool destroy)
 {
     ScopedMemoryContext scope(0x5e);
     if (destroy)
     {
-        Node* node = list->head;
+        BSExtraData* node = list->pHead;
         while (node)
         {
-            list->head = node->next;
+            list->pHead = node->pNext;
             node->Destroy(1);
-            node = list->head;
+            node = list->pHead;
         }
     }
-    void* buffer = list->buffer;
-    list->head = 0;
-    list->self = list;
+    void* buffer = list->pFlags;
+    list->pHead = 0;
+    list->ppTail = list;
     if (buffer)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(buffer, false);
-        list->buffer = 0;
+        list->pFlags = 0;
     }
 }
 }   // namespace ns_BaseExtraList_RemoveAll
@@ -432,9 +432,9 @@ public:
     uint32_t alias; // 20
 };
 
-struct OwnerData
+struct OWNERSHIP_DATA
 {
-    OwnerData() : owner(0), rank(0), flag(0) {}
+    OWNERSHIP_DATA() : owner(0), rank(0), flag(0) {}
     void* owner;   // 00
     uint32_t rank; // 08
     uint8_t flag;  // 0c
@@ -457,7 +457,7 @@ class ExtraOwnership : public BSExtraData
 {
 public:
     ExtraOwnership() : BSExtraData(0x21) {}
-    OwnerData data; // 18
+    OWNERSHIP_DATA data; // 18
 };
 
 class ExtraLitWaterRefs : public BSExtraData
@@ -481,27 +481,27 @@ public:
     uint32_t value; // 18
 };
 
-struct DecalScale
+struct ProjectedDecalData
 {
-    DecalScale()
+    ProjectedDecalData()
     {
-        height = 1.0f;
-        width = 1.0f;
+        fHeightScale = 1.0f;
+        fWidthScale = 1.0f;
     }
-    float width;
-    float height;
+    float fWidthScale;
+    float fHeightScale;
 };
 
 class ExtraProjectedDecalData : public BSExtraData
 {
 public:
     ExtraProjectedDecalData() : BSExtraData(0xbe) {}
-    DecalScale scale; // 18
+    ProjectedDecalData scale; // 18
 };
 
-struct RadioData
+struct RadioReceiverData
 {
-    RadioData() : source(0), id(0), volume(1.0f), enabled(true), muted(false) {}
+    RadioReceiverData() : source(0), id(0), volume(1.0f), enabled(true), muted(false) {}
     void* source;  // 00
     uint32_t id;   // 08
     float volume;  // 0c
@@ -513,7 +513,7 @@ class ExtraRadioReceiver : public BSExtraData
 {
 public:
     ExtraRadioReceiver() : BSExtraData(0xc0) {}
-    RadioData data; // 18
+    RadioReceiverData data; // 18
 };
 
 class ExtraRadioRepeater : public BSExtraData
@@ -533,10 +533,10 @@ public:
     uint32_t id; // 18
 };
 
-class SomeClass
+class ActorValueStorage
 {
 public:
-    void CopyArraysLocked(const SomeClass& other);
+    void CopyArraysLocked(const ActorValueStorage& other);
     uint64_t body[7];
 };
 
@@ -544,7 +544,7 @@ class ExtraActorValueStorage : public BSExtraData
 {
 public:
     ExtraActorValueStorage() throw();
-    SomeClass storage; // 18
+    ActorValueStorage storage; // 18
 };
 
 class TESWorldSpace : public TESForm
@@ -554,24 +554,24 @@ class TESObjectCELL : public TESForm
 {
 };
 
-struct PackageInfo : GameHeap
+struct REFR_LOCK : GameHeap
 {
-    PackageInfo() : first(0), target(0), second(0), value(0) {}
+    REFR_LOCK() : first(0), target(0), second(0), value(0) {}
     uint8_t first;  // 00
     void* target;   // 08
     uint8_t second; // 10
     uint32_t value; // 14
 };
 
-struct FourValues : GameHeap
+struct OcclusionPlaneLinkedRefData : GameHeap
 {
-    FourValues() : a(0), b(0), c(0), d(0) {}
+    OcclusionPlaneLinkedRefData() : a(0), b(0), c(0), d(0) {}
     uint32_t a, b, c, d;
 };
 
-struct KindValue : GameHeap
+struct CollisionData : GameHeap
 {
-    KindValue() : value(0x16) {}
+    CollisionData() : value(0x16) {}
     uint32_t value;
 };
 
@@ -716,7 +716,7 @@ void ExtraDataList_SetHealthPerc(ExtraDataList* list, float v);
 void ExtraDataList_SetTimeLeft(ExtraDataList* list, float v);
 void ExtraDataList_SetCurrentCharge(ExtraDataList* list, float v);
 void ExtraDataList_SetScale(ExtraDataList* list, float v);
-void ExtraDataList_SetLockPtr(ExtraDataList* list, PackageInfo* v);
+void ExtraDataList_SetLockPtr(ExtraDataList* list, REFR_LOCK* v);
 void ExtraDataList_SetRadioData(ExtraDataList* list, void* v);
 void ExtraDataList_SetTeleportPtr(ExtraDataList* list, void* v);
 void ExtraDataList_SetTeleportNameMessage(ExtraDataList* list, void* v);
@@ -766,12 +766,12 @@ void ExtraDataList_SetMultiBound(ExtraDataList* list, void* v);
 void ExtraDataList_SetRoom(ExtraDataList* list, void* v);
 void ExtraDataList_SetPatrolRefData(ExtraDataList* list, void* v);
 void ExtraDataList_SetOcclusionShape(ExtraDataList* list, void* v);
-void ExtraDataList_SetOcclusionPlaneLinkedRefData(ExtraDataList* list, FourValues* v);
+void ExtraDataList_SetOcclusionPlaneLinkedRefData(ExtraDataList* list, OcclusionPlaneLinkedRefData* v);
 void ExtraDataList_SetPortalLinkedRoomRef(ExtraDataList* list, int index, uint32_t* v);
 void ExtraDataList_AddRoomLinkedRoomRef(ExtraDataList* list, uint32_t* v);
 void ExtraDataList_SetRoomLightingTemplate(ExtraDataList* list, void* v);
 void ExtraDataList_SetRoomImageSpace(ExtraDataList* list, void* v);
-void ExtraDataList_SetCollisionData(ExtraDataList* list, KindValue* v);
+void ExtraDataList_SetCollisionData(ExtraDataList* list, CollisionData* v);
 void ExtraDataList_SetExtraSayTopicInfoOnceADayExtra(ExtraDataList* list, void* v);
 void ExtraDataList_SetPortal(ExtraDataList* list, NiRefObject* v);
 void ExtraDataList_SetIgnoredBySandbox(ExtraDataList* list, bool v);
@@ -922,8 +922,8 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         break;
     case 0x2a:
     {
-        PackageInfo* info = new PackageInfo();
-        *info = *At<PackageInfo*>(src, 0x18);
+        REFR_LOCK* info = new REFR_LOCK();
+        *info = *At<REFR_LOCK*>(src, 0x18);
         ExtraDataList_SetLockPtr(list, info);
         break;
     }
@@ -1226,8 +1226,8 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         break;
     case 0x72:
     {
-        FourValues* values = new FourValues();
-        FourValues* from = At<FourValues*>(src, 0x18);
+        OcclusionPlaneLinkedRefData* values = new OcclusionPlaneLinkedRefData();
+        OcclusionPlaneLinkedRefData* from = At<OcclusionPlaneLinkedRefData*>(src, 0x18);
         values->a = from->a;
         values->b = from->b;
         values->c = from->c;
@@ -1263,8 +1263,8 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
     }
     case 0x6e:
     {
-        KindValue* kind = new KindValue();
-        kind->value = At<KindValue*>(src, 0x18)->value;
+        CollisionData* kind = new CollisionData();
+        kind->value = At<CollisionData*>(src, 0x18)->value;
         ExtraDataList_SetCollisionData(list, kind);
         break;
     }
@@ -3627,12 +3627,12 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-class RefCountedObject
+class TBO_InstanceData
 {
 public:
     virtual void Destroy(uint32_t flags);
 
-    long refCount;
+    long uiRefCount;
 };
 
 struct ObjectPtr
@@ -3640,12 +3640,12 @@ struct ObjectPtr
     ObjectPtr() : ptr(0) {}
     ~ObjectPtr()
     {
-        RefCountedObject* old = ptr;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+        TBO_InstanceData* old = ptr;
+        if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
             old->Destroy(1);
     }
 
-    RefCountedObject* ptr;
+    TBO_InstanceData* ptr;
 };
 
 class BSExtraData
@@ -3699,7 +3699,7 @@ public:
 };
 
 class ExtraDataList;
-ExtraBA* ExtraInstanceData_ctor_TESBoundObject(void* memory, void* owner, RefCountedObject* object);
+ExtraBA* ExtraInstanceData_ctor_TESBoundObject(void* memory, void* owner, TBO_InstanceData* object);
 void BaseExtraList_AddExtra(BaseExtraList* list, BSExtraData* data);
 void ExtraDataList_SetDisplayNameFromInstanceData(ExtraDataList* list, BSExtraData* source, void* owner, ObjectPtr* object);
 
@@ -5290,7 +5290,7 @@ BSPortal* ExtraDataList::GetPortal()
 // @f4 0x140090e70
 namespace ns_ExtraDataList_GetRoom {
 // An object shared through a reference count; the second virtual function destroys it.
-class CountedObject {
+class BSMultiBoundRoom {
 public:
     virtual void Unk00() throw();
     virtual void DeleteThis() throw();
@@ -5313,7 +5313,7 @@ private:
 // Holds one reference to a counted object.
 struct CountedPointer {
     CountedPointer() throw() : object(0) {}
-    CountedPointer(CountedObject* pointer) throw()
+    CountedPointer(BSMultiBoundRoom* pointer) throw()
     {
         if (pointer) {
             pointer->IncRef();
@@ -5326,9 +5326,9 @@ struct CountedPointer {
             object->DecRef();
         }
     }
-    operator CountedObject*() const throw() { return object; }
+    operator BSMultiBoundRoom*() const throw() { return object; }
 
-    CountedObject* object;
+    BSMultiBoundRoom* object;
 };
 
 // An extra record that refers to a counted object.
@@ -5336,14 +5336,14 @@ struct ObjectExtra {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    CountedObject* object;
+    BSMultiBoundRoom* object;
 };
 
 struct ExtraList;
 ObjectExtra* ExtraDataList_GetExtraData(ExtraList* list, uint8_t type) throw();
 
 // The object of the list's extra of type 0x75, or null when the list has no such extra.
-CountedObject* ExtraDataList_GetRoom(ExtraList* list)
+BSMultiBoundRoom* ExtraDataList_GetRoom(ExtraList* list)
 {
     ObjectExtra* extra = ExtraDataList_GetExtraData(list, 0x75);
     return extra ? CountedPointer(extra->object) : CountedPointer();
@@ -5634,9 +5634,9 @@ public:
 class BGSLightingTemplate;
 
 // src: PC_PDB_2019 (ROOM_REF_DATA, the room data an ExtraRoomRefData owns; reasoned field names)
-struct ROOM_REF_DATA
+struct RoomRefData
 {
-    ROOM_REF_DATA()
+    RoomRefData()
         : iRoomCount(0), pRooms(0), iPortalCount(0), pPortals(0), bInitialized(false), pLightingTemplate(0), pOcclusion(0)
     {
     }
@@ -5659,7 +5659,7 @@ public:
     ExtraRoomRefData();
 
     char unk08[0x10];       // 08 (BSExtraData fields)
-    ROOM_REF_DATA* pData;   // 18
+    RoomRefData* pData;   // 18
 };
 
 // src: PC_PDB_2019 (EXTRA_DATA_TYPE)
@@ -5691,7 +5691,7 @@ void ExtraDataList::SetRoomLightingTemplate(BGSLightingTemplate* apLightingTempl
         if (!pExtra)
         {
             pExtra = new ExtraRoomRefData;
-            pExtra->pData = new ROOM_REF_DATA;
+            pExtra->pData = new RoomRefData;
             AddExtra(pExtra);
         }
         pExtra->pData->pLightingTemplate = apLightingTemplate;
@@ -8382,16 +8382,16 @@ void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *apTask)
 
 // @f4 0x140099440
 namespace ns_ExtraDataList_GetAddGrassTask {
-struct VObj {
+struct AddCellGrassTask {
     virtual void DeleteThis(int a) = 0;
 };
 
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 
 struct TaskPtr {
-    VObj* p;
+    AddCellGrassTask* p;
 
-    TaskPtr(VObj* q) {
+    TaskPtr(AddCellGrassTask* q) {
         if (q)
             _InterlockedIncrement((long*)((char*)q + 0x30));
         p = q;
@@ -8401,7 +8401,7 @@ struct TaskPtr {
             _InterlockedIncrement((long*)((char*)p + 0x30));
     }
     ~TaskPtr() {
-        VObj* q = p;
+        AddCellGrassTask* q = p;
         if (q) {
             long n = _InterlockedDecrement((long*)((char*)q + 0x30));
             if (n == 0)
@@ -8409,7 +8409,7 @@ struct TaskPtr {
         }
     }
     TaskPtr& operator=(const TaskPtr& o) {
-        VObj* old = p;
+        AddCellGrassTask* old = p;
         if (old != o.p) {
             if (o.p)
                 _InterlockedIncrement((long*)((char*)o.p + 0x30));
@@ -8427,7 +8427,7 @@ struct TaskPtr {
 void ExtraDataList_GetAddGrassTask(void* self, TaskPtr& arTask)
 {
     void* extra = ExtraDataList_GetExtraData(self, 0xa7);
-    arTask = extra ? TaskPtr(*(VObj**)((char*)extra + 0x30)) : TaskPtr((VObj*)0);
+    arTask = extra ? TaskPtr(*(AddCellGrassTask**)((char*)extra + 0x30)) : TaskPtr((AddCellGrassTask*)0);
 }
 }   // namespace ns_ExtraDataList_GetAddGrassTask
 
@@ -8647,26 +8647,26 @@ void ExtraDataList::RemoveInteractionByRider(const BSPointerHandle<Actor>& arRid
 
 // @f4 0x14009a800
 namespace ns_ExtraDataList_SetBendableSplineInfo {
-struct ExtraDataB4 {
+struct ExtraBendableSplineParams {
     const void* vtable;
-    void* next;
-    uint16_t flags;
-    uint8_t type;
+    void* pNext;
+    uint16_t usFlags;
+    uint8_t cEtype;
     uint8_t field_13;
     uint32_t field_14;
-    float radius;
-    float scale;
-    float x;
-    float y;
-    float z;
-    uint8_t mode;
+    float Data_fSlack;
+    float Data_fThickness;
+    float Data_HalfExtents_x;
+    float Data_HalfExtents_y;
+    float Data_HalfExtents_z;
+    uint8_t Data_bEndDetached;
 };
 
 struct Notified {
     virtual void Notify(int flag);
 };
 
-struct ExtraListOwner {
+struct ExtraDataList {
     uint8_t field_00[8];
     uint8_t table[0x18];
     uint8_t lock[0x10];
@@ -8676,10 +8676,10 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 extern char BSExtraData_vftable;
 
-ExtraDataB4* ExtraDataList_GetExtraData(ExtraListOwner* owner, uint8_t type);
-void ExtraDataList_AddExtra(ExtraListOwner* owner, ExtraDataB4* data);
-ExtraDataB4* ExtraBendableSplineParams_ctor(void* memory);
-bool ExtraBendableSplineParams_IsDefault(ExtraDataB4* data);
+ExtraBendableSplineParams* ExtraDataList_GetExtraData(ExtraDataList* owner, uint8_t type);
+void ExtraDataList_AddExtra(ExtraDataList* owner, ExtraBendableSplineParams* data);
+ExtraBendableSplineParams* ExtraBendableSplineParams_ctor(void* memory);
+bool ExtraBendableSplineParams_IsDefault(ExtraBendableSplineParams* data);
 void MemoryManager_UpdateInitState(void* heap, void* flag);
 void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, bool aligned);
 void BSReadWriteLock_LockForWrite(void* lock);
@@ -8693,24 +8693,24 @@ struct AutoLock {
 };
 
 struct ProbeData {
-    ExtraDataB4 data;
+    ExtraBendableSplineParams data;
     ProbeData() { ExtraBendableSplineParams_ctor(&data); }
     ~ProbeData() { data.vtable = &BSExtraData_vftable; }
 };
 
-void ExtraDataList_SetBendableSplineInfo(ExtraListOwner* owner, const float* scale, const float* radius, const float* position, const uint8_t* mode)
+void ExtraDataList_SetBendableSplineInfo(ExtraDataList* owner, const float* scale, const float* radius, const float* position, const uint8_t* mode)
 {
-    ExtraDataB4* data = ExtraDataList_GetExtraData(owner, 0xB4);
+    ExtraBendableSplineParams* data = ExtraDataList_GetExtraData(owner, 0xB4);
     if (!data) {
         ProbeData probe;
-        if (scale) probe.data.scale = *scale;
-        if (radius) probe.data.radius = *radius;
+        if (scale) probe.data.Data_fThickness = *scale;
+        if (radius) probe.data.Data_fSlack = *radius;
         if (position) {
-            probe.data.x = position[0];
-            probe.data.y = position[1];
-            probe.data.z = position[2];
+            probe.data.Data_HalfExtents_x = position[0];
+            probe.data.Data_HalfExtents_y = position[1];
+            probe.data.Data_HalfExtents_z = position[2];
         }
-        if (mode) probe.data.mode = *mode;
+        if (mode) probe.data.Data_bEndDetached = *mode;
         if (!ExtraBendableSplineParams_IsDefault(&probe.data)) {
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
@@ -8719,18 +8719,18 @@ void ExtraDataList_SetBendableSplineInfo(ExtraListOwner* owner, const float* sca
         }
     }
     if (data) {
-        if (scale) data->scale = *scale;
-        if (radius) data->radius = *radius;
+        if (scale) data->Data_fThickness = *scale;
+        if (radius) data->Data_fSlack = *radius;
         if (position) {
-            data->x = position[0];
-            data->y = position[1];
-            data->z = position[2];
+            data->Data_HalfExtents_x = position[0];
+            data->Data_HalfExtents_y = position[1];
+            data->Data_HalfExtents_z = position[2];
         }
-        if (mode) data->mode = *mode;
+        if (mode) data->Data_bEndDetached = *mode;
         if (ExtraBendableSplineParams_IsDefault(data)) {
             AutoLock guard(owner->lock);
             if (data) {
-                Notified* notified = BaseExtraList_UnlinkExtra(owner->table, data->type);
+                Notified* notified = BaseExtraList_UnlinkExtra(owner->table, data->cEtype);
                 if (notified) notified->Notify(1);
             }
         }
@@ -10275,24 +10275,24 @@ struct ScrapBuffer
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
-struct VersionedBuffer
+struct ScrapStreamer
 {
-    VersionedBuffer(uint32_t a_size) :
+    ScrapStreamer(uint32_t a_size) :
         buffer(a_size)
     {}
 
     ScrapBuffer buffer;   // 00
-    void* current;        // 10
+    void* pLoc;        // 10
     uint16_t version;     // 18
 };
 
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
-void WORLD_LOCATION_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
+void WORLD_LOCATION_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 
 bool TESFile_GetChunkDataStructStream_WORLD_LOCATION(SaveSource* a_source, void* a_target)
 {
-    VersionedBuffer buffer(a_source->dataSize);
-    buffer.current = buffer.buffer.data;
+    ScrapStreamer buffer(a_source->dataSize);
+    buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
     const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
@@ -10322,24 +10322,24 @@ struct ScrapBuffer
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
-struct VersionedBuffer
+struct ScrapStreamer
 {
-    VersionedBuffer(uint32_t a_size) :
+    ScrapStreamer(uint32_t a_size) :
         buffer(a_size)
     {}
 
     ScrapBuffer buffer;   // 00
-    void* current;        // 10
+    void* pLoc;        // 10
     uint16_t version;     // 18
 };
 
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
-void ExtraInteriorLODWorldspace_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
+void ExtraInteriorLODWorldspace_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 
 bool TESFile_GetChunkDataStructStream_ExtraInteriorLODWorldspace(SaveSource* a_source, void* a_target)
 {
-    VersionedBuffer buffer(a_source->dataSize);
-    buffer.current = buffer.buffer.data;
+    ScrapStreamer buffer(a_source->dataSize);
+    buffer.pLoc = buffer.buffer.data;
     buffer.version = a_source->version;
     const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
@@ -10761,21 +10761,21 @@ struct Obj68 {
   uint8_t data[8];
 };
 
-class Holder {
+class ExtraCombinedRefs {
 public:
-  ~Holder() {}
+  ~ExtraCombinedRefs() {}
 private:
   BSExtraData base;
   uint8_t pad18[8];
   Obj20 obj20;
-  ArrayStorage array;
+  ArrayStorage KeyA;
   uint8_t pad[8];
   Obj68 obj68;
 };
 
 // src: reasoned teardown of an extra-data object through member destructors.
-void ExtraCombinedRefs_dtor(Holder *object) {
-  object->~Holder();
+void ExtraCombinedRefs_dtor(ExtraCombinedRefs *object) {
+  object->~ExtraCombinedRefs();
 }
 }   // namespace ns_ExtraCombinedRefs_dtor
 

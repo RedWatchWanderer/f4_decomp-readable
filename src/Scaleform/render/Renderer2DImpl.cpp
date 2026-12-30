@@ -294,65 +294,65 @@ __int64 Scaleform_Render_MeshKeyManager_ctor(__int64 selfAddr, __int64 heap)
 
 // @f4 0x1423239d0
 namespace ns_Scaleform_Render_StrokeGenerator_ctor {
-struct Object;
+struct StrokeGenerator;
 
-struct Object
+struct StrokeGenerator
 {
-    void* m0; // +0x0
-    __int64 m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    void* m28; // +0x28
-    __int64 m30; // +0x30
-    void* m38; // +0x38
-    void* m40; // +0x40
-    void* m48; // +0x48
+    void* Heap1_pHeap; // +0x0
+    __int64 Heap1_Granularity; // +0x8
+    void* Heap1_pPagePool; // +0x10
+    void* Heap1_pLastPage; // +0x18
+    void* Heap1_MaxPages; // +0x20
+    void* Heap2_pHeap; // +0x28
+    __int64 Heap2_Granularity; // +0x30
+    void* Heap2_pPagePool; // +0x38
+    void* Heap2_pLastPage; // +0x40
+    void* Heap2_MaxPages; // +0x48
     unsigned char m50; // +0x50
     uint8_t pad51[0x57];
     bool ma8; // +0xa8
     uint8_t pada9[0xcf];
     void* m178; // +0x178
-    void* m180; // +0x180
-    void* m188; // +0x188
-    void* m190; // +0x190
-    void* m198; // +0x198
-    void* m1a0; // +0x1a0
+    void* mPath_Vertices_pHeap; // +0x180
+    void* mPath_Vertices_Size; // +0x188
+    void* mPath_Vertices_NumPages; // +0x190
+    void* mPath_Vertices_MaxPages; // +0x198
+    void* mPath_Vertices_Pages; // +0x1a0
     void* __restrict m1a8; // +0x1a8
     void* __restrict m1b0; // +0x1b0
-    void* m1b8; // +0x1b8
-    void* m1c0; // +0x1c0
-    void* m1c8; // +0x1c8
+    void* mPath_Paths_NumPages; // +0x1b8
+    void* mPath_Paths_MaxPages; // +0x1c0
+    void* mPath_Paths_Pages; // +0x1c8
 };
 
 extern uint8_t Scaleform_Render_VertexPath_vftable[];
 void Scaleform_Render_StrokeSorter_ctor(void*, void*);
-void Scaleform_Render_Stroker_ctor(void*, Object*);
+void Scaleform_Render_Stroker_ctor(void*, StrokeGenerator*);
 
-Object* Scaleform_Render_StrokeGenerator_ctor(Object* apArg1, void* __restrict apArg2)
+StrokeGenerator* Scaleform_Render_StrokeGenerator_ctor(StrokeGenerator* apArg1, void* __restrict apArg2)
 {
-    apArg1->m8 = 0x2000;
-    apArg1->m0 = apArg2;
-    (&apArg1->m10)[0] = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    (&apArg1->m28)[0] = apArg2;
-    (&apArg1->m30)[0] = 0x2000;
-    (&apArg1->m38)[0] = 0;
-    (&apArg1->m40)[0] = 0;
-    (&apArg1->m48)[0] = 0;
+    apArg1->Heap1_Granularity = 0x2000;
+    apArg1->Heap1_pHeap = apArg2;
+    (&apArg1->Heap1_pPagePool)[0] = 0;
+    apArg1->Heap1_pLastPage = 0;
+    apArg1->Heap1_MaxPages = 0;
+    (&apArg1->Heap2_pHeap)[0] = apArg2;
+    (&apArg1->Heap2_Granularity)[0] = 0x2000;
+    (&apArg1->Heap2_pPagePool)[0] = 0;
+    (&apArg1->Heap2_pLastPage)[0] = 0;
+    (&apArg1->Heap2_MaxPages)[0] = 0;
     Scaleform_Render_Stroker_ctor(&apArg1->m50, apArg1);
-    Scaleform_Render_StrokeSorter_ctor(&apArg1->ma8, &apArg1->m28);
+    Scaleform_Render_StrokeSorter_ctor(&apArg1->ma8, &apArg1->Heap2_pHeap);
     (&apArg1->m178)[0] = Scaleform_Render_VertexPath_vftable;
-    apArg1->m188 = 0;
-    apArg1->m190 = 0;
-    (&apArg1->m198)[0] = 0;
-    apArg1->m1a0 = 0;
-    (&apArg1->m180)[0] = apArg1;
+    apArg1->mPath_Vertices_Size = 0;
+    apArg1->mPath_Vertices_NumPages = 0;
+    (&apArg1->mPath_Vertices_MaxPages)[0] = 0;
+    apArg1->mPath_Vertices_Pages = 0;
+    (&apArg1->mPath_Vertices_pHeap)[0] = apArg1;
     apArg1->m1b0 = 0;
-    apArg1->m1b8 = 0;
-    (&apArg1->m1c0)[0] = 0;
-    apArg1->m1c8 = 0;
+    apArg1->mPath_Paths_NumPages = 0;
+    (&apArg1->mPath_Paths_MaxPages)[0] = 0;
+    apArg1->mPath_Paths_Pages = 0;
     apArg1->m1a8 = apArg1;
     return apArg1;
 }
@@ -374,33 +374,33 @@ struct Object2
     void* second;
 };
 
-struct Object
+struct TreeCacheRoot
 {
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t self;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pPrev;
+    uint64_t pNext;
+    uint64_t pRoot;
+    uint64_t pNode;
+    uint64_t pRenderer2D;
+    uint64_t pParent;
+    uint64_t Effects;
+    uint64_t pMask;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t pNextUpdate;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    Sub sub;
-    void* unk80;
-    void* unk88;
-    uint32_t unk90;
+    Sub Children;
+    void* CachedChildPattern_pFirst;
+    void* CachedChildPattern_pLast;
+    uint32_t CachedChildPattern_Length;
     uint32_t unk94;
-    void* unk98;
+    void* pHAL;
     void* unkA0;
     void* unkA8;
     uint64_t unkB0;
-    void* unkB8;
-    uint8_t unkC0;
+    void* pUpdateList;
+    uint8_t DepthUpdatesChained;
     uint8_t unkC1;
     uint8_t unkC2;
     uint8_t unkC3;
@@ -408,11 +408,11 @@ struct Object
     uint8_t unkC5;
     uint8_t unkC6;
     uint8_t unkC7;
-    void* unkC8;
-    uint32_t unkD0;
-    uint32_t unkD4;
-    void* unkD8;
-    void* unkE0;
+    void* DepthUpdates_pDepth;
+    uint32_t DepthUpdates_DepthUsed;
+    uint32_t DepthUpdates_DepthAvailable;
+    void* DepthUpdates_pHeap;
+    void* DepthUpdates_NullValue;
     Object2 pairs[16];
 };
 
@@ -433,52 +433,52 @@ struct Manager
     virtual void unk60() = 0;
     virtual void unk68() = 0;
     virtual void unk70() = 0;
-    virtual void* unk78(Object* object) = 0;
+    virtual void* unk78(TreeCacheRoot* object) = 0;
 };
 
 extern void* Scaleform_Render_TreeCacheContainer_vftable;
 extern void* Scaleform_Render_TreeCacheRoot_vftable;
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_TreeCacheNode_ctor(Object* object, void* arg5, void* arg2, void* arg4);
+void Scaleform_Render_TreeCacheNode_ctor(TreeCacheRoot* object, void* arg5, void* arg2, void* arg4);
 
-Object* Scaleform_Render_TreeCacheRoot_ctor(Object* object, void* prenderer2D, void* phal, void* flags, void* pnode)
+TreeCacheRoot* Scaleform_Render_TreeCacheRoot_ctor(TreeCacheRoot* object, void* prenderer2D, void* phal, void* flags, void* pnode)
 {
     Scaleform_Render_TreeCacheNode_ctor(object, pnode, prenderer2D, flags);
 
     object->vtable = &Scaleform_Render_TreeCacheContainer_vftable;
-    Sub* sub = &object->sub;
+    Sub* sub = &object->Children;
     void* anchor = sub ? (reinterpret_cast<char*>(sub) - 8) : 0;
     sub->unk00 = anchor;
     sub->unk08 = anchor;
-    object->unk80 = 0;
-    object->unk88 = 0;
-    object->unk90 = 0x80000000u;
-    object->unk98 = phal;
+    object->CachedChildPattern_pFirst = 0;
+    object->CachedChildPattern_pLast = 0;
+    object->CachedChildPattern_Length = 0x80000000u;
+    object->pHAL = phal;
 
     (&object->vtable)[0] = &Scaleform_Render_TreeCacheRoot_vftable;
     object->unkA0 = 0;
     object->unkA8 = 0;
-    object->unkB8 = 0;
-    object->unkC0 = 0;
+    object->pUpdateList = 0;
+    object->DepthUpdatesChained = 0;
 
     void* result = (*reinterpret_cast<Manager**>(&Scaleform_Memory_pGlobalHeap))->unk78(object);
 
-    object->unkD0 = 0;
-    object->unkC8 = object->pairs;
-    object->unkD4 = 0x20;
-    object->unkE0 = 0;
-    object->unkD8 = result;
+    object->DepthUpdates_DepthUsed = 0;
+    object->DepthUpdates_pDepth = object->pairs;
+    object->DepthUpdates_DepthAvailable = 0x20;
+    object->DepthUpdates_NullValue = 0;
+    object->DepthUpdates_pHeap = result;
 
     for (uint32_t index = 0; index < 16; ++index) {
-        object->pairs[index].first = object->unkE0;
-        object->pairs[index].second = object->unkE0;
+        object->pairs[index].first = object->DepthUpdates_NullValue;
+        object->pairs[index].second = object->DepthUpdates_NullValue;
     }
 
-    (&object->self)[0] = reinterpret_cast<uint64_t>(object);
-    object->unk88 = 0;
-    object->unk80 = 0;
-    object->unk90 = 0;
+    (&object->pRoot)[0] = reinterpret_cast<uint64_t>(object);
+    object->CachedChildPattern_pLast = 0;
+    object->CachedChildPattern_pFirst = 0;
+    object->CachedChildPattern_Length = 0;
 
     return object;
 }
@@ -804,7 +804,7 @@ void Scaleform_HashSetLH_dtor_PrimitiveFill(TableOwner* owner)
 
 // @f4 0x142323f60
 namespace ns_Scaleform_Render_MeshGenerator_dtor {
-struct Member28
+struct LinearHeap
 {
 	char data[0x28];
 };
@@ -819,12 +819,12 @@ struct Member78
 	char data[0x28];
 };
 
-struct Object
+struct MeshGenerator
 {
 	char pad00[0x28];
-	Member28 k28;
-	Member50 k50;
-	Member78 k78;
+	LinearHeap Heap2;
+	Member50 Heap3;
+	Member78 Heap4;
 	void** pVtablea0;
 	char pada8[0x560];
 	void** pVtable608;
@@ -838,16 +838,16 @@ struct Object
 extern void* Scaleform_Render_TessBase_vftable[];
 void Scaleform_Render_LinearHeap_ClearAndRelease(void* apThis);
 
-void Scaleform_Render_MeshGenerator_dtor(Object* apThis)
+void Scaleform_Render_MeshGenerator_dtor(MeshGenerator* apThis)
 {
 	apThis->pVtable9d0 = Scaleform_Render_TessBase_vftable;
 	apThis->pVtable730 = Scaleform_Render_TessBase_vftable;
 	apThis->pVtable660 = Scaleform_Render_TessBase_vftable;
 	apThis->pVtable608 = Scaleform_Render_TessBase_vftable;
 	apThis->pVtablea0 = Scaleform_Render_TessBase_vftable;
-	Scaleform_Render_LinearHeap_ClearAndRelease(&apThis->k78);
-	Scaleform_Render_LinearHeap_ClearAndRelease(&apThis->k50);
-	Scaleform_Render_LinearHeap_ClearAndRelease(&apThis->k28);
+	Scaleform_Render_LinearHeap_ClearAndRelease(&apThis->Heap4);
+	Scaleform_Render_LinearHeap_ClearAndRelease(&apThis->Heap3);
+	Scaleform_Render_LinearHeap_ClearAndRelease(&apThis->Heap2);
 	Scaleform_Render_LinearHeap_ClearAndRelease(apThis);
 }
 }   // namespace ns_Scaleform_Render_MeshGenerator_dtor
@@ -867,18 +867,18 @@ void Scaleform_Lock_dtor(void* member);
 void Scaleform_RefCountImplCore_dtor(void* self);
 
 // Object torn down here.  src: reasoned name
-struct Teardown {
+struct MeshKeyManager {
     void** vtable;      // +0
     char pad008[8];
-    void* member10;     // +0x10
+    void* KeySetLock_cs_DebugInfo;     // +0x10
 };
 
 // Tears the object down: derived vtable, member, then the base destructor.  src: reasoned name
-void Scaleform_Render_MeshKeyManager_dtor(Teardown* self)
+void Scaleform_Render_MeshKeyManager_dtor(MeshKeyManager* self)
 {
     self->vtable = (void**)Scaleform_Render_MeshKeyManager_vftable;
     Scaleform_Render_MeshKeyManager_DestroyAllKeys(self);
-    Scaleform_Lock_dtor(&self->member10);
+    Scaleform_Lock_dtor(&self->KeySetLock_cs_DebugInfo);
     Scaleform_RefCountImplCore_dtor(self);
 }
 }   // namespace ns_Scaleform_Render_MeshKeyManager_dtor
@@ -962,15 +962,15 @@ void Scaleform_Render_PrimitiveFillManager_dtor(Object* object)
 
 // @f4 0x142324210
 namespace ns_Scaleform_Render_StrokeGenerator_dtor {
-struct Member28
+struct LinearHeap
 {
 	char data[0x28];
 };
 
-struct Object
+struct StrokeGenerator
 {
 	char pad00[0x28];
-	Member28 k28;
+	LinearHeap Heap2;
 	void** pVtable50;
 	char pad58[0x50];
 	void** pVtablea8;
@@ -980,12 +980,12 @@ struct Object
 extern void* Scaleform_Render_TessBase_vftable[];
 void Scaleform_Render_LinearHeap_ClearAndRelease(void* apThis);
 
-void Scaleform_Render_StrokeGenerator_dtor(Object* apThis)
+void Scaleform_Render_StrokeGenerator_dtor(StrokeGenerator* apThis)
 {
 	apThis->pVtable178 = Scaleform_Render_TessBase_vftable;
 	apThis->pVtablea8 = Scaleform_Render_TessBase_vftable;
 	apThis->pVtable50 = Scaleform_Render_TessBase_vftable;
-	Scaleform_Render_LinearHeap_ClearAndRelease(&apThis->k28);
+	Scaleform_Render_LinearHeap_ClearAndRelease(&apThis->Heap2);
 	Scaleform_Render_LinearHeap_ClearAndRelease(apThis);
 }
 }   // namespace ns_Scaleform_Render_StrokeGenerator_dtor
@@ -1121,23 +1121,23 @@ namespace ns_Scaleform_Render_MeshKeyManager_scalar_deleting_dtor {
 
 struct ResourceState;
 
-struct Resource
+struct MeshKeyManager
 {
     const void* vtable;
     uintptr_t resourceFlags;
 
     ResourceState& State() { return *reinterpret_cast<ResourceState*>(this + 1); }
-    Resource* Scaleform_Render_MeshKeyManager_scalar_deleting_dtor(uint32_t deleteFlags);
+    MeshKeyManager* Scaleform_Render_MeshKeyManager_scalar_deleting_dtor(uint32_t deleteFlags);
 };
 
 extern const void* Scaleform_Render_MeshKeyManager_vftable;
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_MeshKeyManager_DestroyAllKeys(Resource* resource);
+void Scaleform_Render_MeshKeyManager_DestroyAllKeys(MeshKeyManager* resource);
 void Scaleform_Lock_dtor(ResourceState* state);
-void Scaleform_RefCountImplCore_dtor(Resource* resource);
+void Scaleform_RefCountImplCore_dtor(MeshKeyManager* resource);
 
-Resource* Resource::Scaleform_Render_MeshKeyManager_scalar_deleting_dtor(uint32_t deleteFlags)
+MeshKeyManager* MeshKeyManager::Scaleform_Render_MeshKeyManager_scalar_deleting_dtor(uint32_t deleteFlags)
 {
     vtable = &Scaleform_Render_MeshKeyManager_vftable;
     Scaleform_Render_MeshKeyManager_DestroyAllKeys(this);
@@ -1358,23 +1358,23 @@ struct Handle
     Handle(const Handle& other) : value(other.value) {}
 };
 
-struct Settings
+struct Viewport
 {
     uint32_t values[11];
 };
 
-struct Owner
+struct Renderer2DImpl
 {
     char pad000[0x50];
     void* registry;             // 0x50
     char pad058[0xe28 - 0x58];
-    Settings settings;   // 0xE28
+    Viewport settings;   // 0xE28
 };
 
 void Scaleform_Render_HAL_BeginDisplay(void* registry, Handle handle);
 
 // Registers the handle and stores the settings block.
-void Scaleform_Render_Renderer2DImpl_BeginDisplay(Owner* owner, const Handle* handle, const Settings* settings)
+void Scaleform_Render_Renderer2DImpl_BeginDisplay(Renderer2DImpl* owner, const Handle* handle, const Viewport* settings)
 {
     Scaleform_Render_HAL_BeginDisplay(owner->registry, *handle);
     owner->settings = *settings;
@@ -1405,25 +1405,25 @@ extern "C" void Scaleform_Render_Renderer2DImpl_BeginFrame(Cls* self)
 
 // @f4 0x142324b60
 namespace ns_Scaleform_Render_Renderer2DImpl_EndDisplay {
-struct Object;
+struct Renderer2DImpl;
 
-struct Memberd48_Object
+struct MatrixPool
 {
 	char data[0x8];
 };
 
-struct Object
+struct Renderer2DImpl
 {
 	char pad00[0x50];
 	unsigned __int64 u50;
 	char pad58[0xcf0];
-	Memberd48_Object kd48;
+	MatrixPool kd48;
 };
 
 void Scaleform_Render_HAL_EndDisplay(unsigned __int64);
 void Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze(void*, unsigned int);
 
-void Scaleform_Render_Renderer2DImpl_EndDisplay(Object* apThis)
+void Scaleform_Render_Renderer2DImpl_EndDisplay(Renderer2DImpl* apThis)
 {
 	Scaleform_Render_HAL_EndDisplay(apThis->u50);
 	Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze(&apThis->kd48, 0);
@@ -1432,7 +1432,7 @@ void Scaleform_Render_Renderer2DImpl_EndDisplay(Object* apThis)
 
 // @f4 0x142324b90
 namespace ns_Scaleform_Render_Renderer2DImpl_EndFrame {
-struct Helper
+struct HAL
 {
     virtual void unk00();
     virtual void unk01();
@@ -1447,19 +1447,19 @@ struct Part;
 
 void Scaleform_Render_GlyphCache_OnEndFrame(Part* part);
 
-struct Object
+struct Renderer2DImpl
 {
     void Scaleform_Render_Renderer2DImpl_EndFrame();
     void Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify();
 
     uint8_t           unk000[0x50];
-    Helper* helper; // 0x50
+    HAL* helper; // 0x50
     uint8_t           unk058[0xD80];
     Part*   part;   // 0xDD8
 };
 
 // Shuts the helper down, then releases the part when there is one.
-void Object::Scaleform_Render_Renderer2DImpl_EndFrame()
+void Renderer2DImpl::Scaleform_Render_Renderer2DImpl_EndFrame()
 {
     helper->Shutdown();
     Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify();
@@ -1524,7 +1524,7 @@ void Renderer2DImpl::EntryFlush(ContextImpl::Entry* p)
 namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute {
 // Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute: calls virtual function 3 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class RenderNotify {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1532,15 +1532,15 @@ public:
     virtual void Unk03();  // 18
 };
 
-struct Object {
+struct ServiceCommand {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    RenderNotify* inner;  // 10
 
     void Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute();
 };
 
-void Object::Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute()
+void ServiceCommand::Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute()
 {
     inner->Unk03();
 }
@@ -1550,7 +1550,7 @@ void Object::Scaleform_Render_ContextImpl_RenderNotify_ServiceCommand_Execute()
 namespace ns_Scaleform_Render_Renderer2DImpl_FinishFrame {
 // Scaleform_Render_Renderer2DImpl_FinishFrame: calls virtual function 7 of the object held at +0x50.
 // src: reasoned (name unknown)
-class Inner {
+class HAL {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1562,23 +1562,23 @@ public:
     virtual void Unk07();  // 38
 };
 
-struct Object {
+struct Renderer2DImpl {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t ActiveContextSet_Root_pPrev;  // 08
+    uint64_t ActiveContextSet_Root_pNext;  // 10
+    uint64_t pRTCommandQueue;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t ServiceCommandInstance_pNotify;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    Inner* inner;  // 50
+    uint64_t pPrev;  // 40
+    uint64_t pNext;  // 48
+    HAL* inner;  // 50
 
     void Scaleform_Render_Renderer2DImpl_FinishFrame();
 };
 
-void Object::Scaleform_Render_Renderer2DImpl_FinishFrame()
+void Renderer2DImpl::Scaleform_Render_Renderer2DImpl_FinishFrame()
 {
     inner->Unk07();
 }
@@ -1586,12 +1586,12 @@ void Object::Scaleform_Render_Renderer2DImpl_FinishFrame()
 
 // @f4 0x142324ef0
 namespace ns_Scaleform_Render_Renderer2DImpl_ForceUpdateImages {
-struct ListedObject;
+struct TreeCacheRoot;
 
 // The links of an intrusive list; they point at the listed objects themselves.
 struct ListLinks {
-    ListedObject* prev;
-    ListedObject* next;
+    TreeCacheRoot* prev;
+    TreeCacheRoot* next;
 };
 
 // The polymorphic part of a listed object.
@@ -1612,30 +1612,30 @@ struct ListedObjectBase {
 };
 
 // An object kept in the owner's list: vtable, list links, then its source.
-struct ListedObject : ListedObjectBase, ListLinks {
-    void* unk18;
-    void* source;
+struct TreeCacheRoot : ListedObjectBase, ListLinks {
+    void* pRoot;
+    void* pNode;
 };
 
 void* Scaleform_Render_ContextImpl_Entry_GetContext(void* source);
-void Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth(ListedObject* object);
-void Scaleform_Render_TreeCacheRoot_UpdateTreeData(ListedObject* object);
+void Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth(TreeCacheRoot* object);
+void Scaleform_Render_TreeCacheRoot_UpdateTreeData(TreeCacheRoot* object);
 
 // The owner of the list.
-struct ListedObjectOwner {
+struct Renderer2DImpl {
     void Scaleform_Render_Renderer2DImpl_ForceUpdateImages(void* match);
 
     ListLinks& Objects() { return *reinterpret_cast<ListLinks*>(reinterpret_cast<char*>(this) + 0xe58); }
 };
 
-void Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes(ListedObjectOwner* owner, void* match);
+void Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes(Renderer2DImpl* owner, void* match);
 
 // Shuts down every listed object whose source resolves to match (every object when match is null).
-void ListedObjectOwner::Scaleform_Render_Renderer2DImpl_ForceUpdateImages(void* match) {
+void Renderer2DImpl::Scaleform_Render_Renderer2DImpl_ForceUpdateImages(void* match) {
     Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes(this, match);
-    for (ListedObject* object = Objects().next; object != static_cast<ListedObject*>(&Objects());
+    for (TreeCacheRoot* object = Objects().next; object != static_cast<TreeCacheRoot*>(&Objects());
          object = object->next) {
-        if (!match || match == Scaleform_Render_ContextImpl_Entry_GetContext(object->source)) {
+        if (!match || match == Scaleform_Render_ContextImpl_Entry_GetContext(object->pNode)) {
             object->Function12();
             Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth(object);
             Scaleform_Render_TreeCacheRoot_UpdateTreeData(object);
@@ -1764,21 +1764,21 @@ float Scaleform_Render_VertexPath_GetLastY_Deque::Scaleform_Render_VertexPath_Ge
 
 // @f4 0x142325090
 namespace ns_Scaleform_Render_ComplexMesh_UpdateNode_GetMesh {
-struct Member
+struct UpdateNode
 {
     uint8_t unk00;
 };
 
-struct Owner
+struct ComplexMesh
 {
     uint8_t unk00[0xA0];
-    Member member; // 0xA0
+    UpdateNode UpdateListNode; // 0xA0
 };
 
 // The owner of the member (the member lives at 0xA0).
-Owner* Scaleform_Render_ComplexMesh_UpdateNode_GetMesh(Member* member)
+ComplexMesh* Scaleform_Render_ComplexMesh_UpdateNode_GetMesh(UpdateNode* member)
 {
-    return reinterpret_cast<Owner*>(reinterpret_cast<uint8_t*>(member) - 0xA0);
+    return reinterpret_cast<ComplexMesh*>(reinterpret_cast<uint8_t*>(member) - 0xA0);
 }
 }   // namespace ns_Scaleform_Render_ComplexMesh_UpdateNode_GetMesh
 
@@ -2053,17 +2053,17 @@ bool Scaleform_HashsetCachedEntry_IsEmpty_PrimitiveFill(const uint64_t* self)
 // @f4 0x142325240
 namespace ns_Scaleform_Render_TreeCacheNode_IsMaskNode {
 // An object with packed flags at +0x4a.  src: reasoned name
-struct Flags {
+struct TreeCacheNode {
     char unknown000[0x4a];
-    uint16_t bits;
+    uint16_t Flags;
 
     uint32_t Scaleform_Render_TreeCacheNode_IsMaskNode() const;
 };
 
 // The 1-bit field at bit 5.
-uint32_t Flags::Scaleform_Render_TreeCacheNode_IsMaskNode() const
+uint32_t TreeCacheNode::Scaleform_Render_TreeCacheNode_IsMaskNode() const
 {
-    return (bits >> 5) & 1;
+    return (Flags >> 5) & 1;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_IsMaskNode
 
@@ -2093,13 +2093,13 @@ bool Scaleform_Render_Viewport_IsValid_Pair::Scaleform_Render_Viewport_IsValid()
 
 // @f4 0x142325280
 namespace ns_Scaleform_Render_Renderer2DImpl_OnHALEvent {
-struct Widget {
+struct Renderer2DImpl {
     char pad0[0x18];
-    void* field18;
+    void* pRTCommandQueue;
     char pad1[0xce8 - 0x20];
     char block[0xb0];
-    void* ref_d98;
-    void* ref_da0;
+    void* MPool_HandleTable_PartiallyFreePages_Root_pPrev;
+    void* MPool_HandleTable_PartiallyFreePages_Root_pNext;
 };
 
 extern void Scaleform_Render_GlyphCache_Initialize(void*, void*, void*);
@@ -2107,19 +2107,19 @@ extern void Scaleform_Render_GlyphCache_Destroy(void*);
 extern void Scaleform_Render_ContextImpl_RenderNotify_ReleaseAllContextData(void*);
 extern void Scaleform_Render_MeshKeyManager_DestroyAllKeys(void*);
 
-void Scaleform_Render_Renderer2DImpl_OnHALEvent(Widget* self, int mode) {
+void Scaleform_Render_Renderer2DImpl_OnHALEvent(Renderer2DImpl* self, int mode) {
     switch (mode) {
     case 0:
     case 3:
-        Scaleform_Render_GlyphCache_Initialize(self->ref_da0, self->field18, self->block);
+        Scaleform_Render_GlyphCache_Initialize(self->MPool_HandleTable_PartiallyFreePages_Root_pNext, self->pRTCommandQueue, self->block);
         break;
     case 1:
         Scaleform_Render_ContextImpl_RenderNotify_ReleaseAllContextData((char*)self - 0x38);
-        Scaleform_Render_MeshKeyManager_DestroyAllKeys(self->ref_d98);
-        Scaleform_Render_GlyphCache_Destroy(self->ref_da0);
+        Scaleform_Render_MeshKeyManager_DestroyAllKeys(self->MPool_HandleTable_PartiallyFreePages_Root_pPrev);
+        Scaleform_Render_GlyphCache_Destroy(self->MPool_HandleTable_PartiallyFreePages_Root_pNext);
         break;
     case 2:
-        Scaleform_Render_GlyphCache_Destroy(self->ref_da0);
+        Scaleform_Render_GlyphCache_Destroy(self->MPool_HandleTable_PartiallyFreePages_Root_pNext);
         break;
     }
 }
@@ -2240,7 +2240,7 @@ public:
     CRITICAL_SECTION cs;  // 00
 };
 
-struct SharedLock
+struct MeshKeyManager
 {
     void*    pVtable;  // 00
     uint64_t uiOwner;  // 08
@@ -2256,18 +2256,18 @@ struct ListedItem
     ListNode node;  // A0
 };
 
-struct ItemOwner
+struct Renderer2DImpl
 {
     char        header[0xdd0];
-    SharedLock* pLock;   // DD0
+    MeshKeyManager* pMeshKeyManager;   // DD0
     char        gap[0x40];
-    ListNode    items;   // E18
+    ListNode    mComplexMeshUpdateList;   // E18
 };
 
-void Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes(ItemOwner* owner)
+void Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes(Renderer2DImpl* owner)
 {
-    Lock::Locker guard(&owner->pLock->lock);
-    for (ListNode* node = owner->items.pNext; node != &owner->items; node = node->pNext) {
+    Lock::Locker guard(&owner->pMeshKeyManager->lock);
+    for (ListNode* node = owner->mComplexMeshUpdateList.pNext; node != &owner->mComplexMeshUpdateList; node = node->pNext) {
         Scaleform_Render_ComplexMesh_updateFills((ListedItem*)((char*)node - 0xa0));
     }
 }

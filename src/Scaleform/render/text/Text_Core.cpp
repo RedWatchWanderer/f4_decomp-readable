@@ -927,15 +927,15 @@ __int64 HashSetBase<FormatPtr, FormatHash, FormatHash, AllocatorLH<FormatPtr, 74
 
 // @f4 0x14226e780
 namespace ns_Scaleform_Render_Text_ParagraphFormat_ctor {
-struct Object;
+struct ParagraphFormat;
 struct Object2;
 
-struct Object
+struct ParagraphFormat
 {
     void* m0; // +0x0
     int m8; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* pTabStops; // +0x10
     unsigned short m18; // +0x18
     unsigned short m1a; // +0x1a
     unsigned short m1c; // +0x1c
@@ -956,13 +956,13 @@ struct Object2
     unsigned short m22; // +0x22
 };
 
-void Scaleform_Render_Text_ParagraphFormat_CopyTabStops(Object*, void*, void*);
+void Scaleform_Render_Text_ParagraphFormat_CopyTabStops(ParagraphFormat*, void*, void*);
 
-Object* Scaleform_Render_Text_ParagraphFormat_ctor(Object* apArg1, Object2* apArg2, void* apArg3)
+ParagraphFormat* Scaleform_Render_Text_ParagraphFormat_ctor(ParagraphFormat* apArg1, Object2* apArg2, void* apArg3)
 {
     apArg1->m0 = apArg3;
     apArg1->m8 = 1;
-    apArg1->m10 = 0;
+    apArg1->pTabStops = 0;
     apArg1->m18 = apArg2->m18;
     apArg1->m1a = apArg2->m1a;
     apArg1->m1c = apArg2->m1c;
@@ -976,11 +976,11 @@ Object* Scaleform_Render_Text_ParagraphFormat_ctor(Object* apArg1, Object2* apAr
 
 // @f4 0x14226e800
 namespace ns_Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core {
-struct Object;
+struct TextFormat;
 struct Object2;
-struct Object3;
+struct HTMLImageTagDesc;
 
-struct Object
+struct TextFormat
 {
     void* m0; // +0x0
     int m8; // +0x8
@@ -1007,7 +1007,7 @@ struct Object2
     void* m18; // +0x18
     unsigned char m20; // +0x20
     uint8_t pad21[0xf];
-    Object3* m30; // +0x30
+    HTMLImageTagDesc* m30; // +0x30
     void* m38; // +0x38
     int m40; // +0x40
     unsigned short m44; // +0x44
@@ -1017,16 +1017,16 @@ struct Object2
     unsigned short m4a; // +0x4a
 };
 
-struct Object3
+struct HTMLImageTagDesc
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int RefCount; // +0x8
 };
 
 void Scaleform_RefCountImpl_AddRef(void*);
 void Scaleform_StringDH_CopyConstructHelper(void*, void*, void*);
 
-Object* Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core(Object* apArg1, Object2* apArg2, void* apArg3)
+TextFormat* Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core(TextFormat* apArg1, Object2* apArg2, void* apArg3)
 {
     apArg1->m0 = apArg3;
     apArg1->m8 = 1;
@@ -1034,7 +1034,7 @@ Object* Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core(Object* apArg1
     Scaleform_StringDH_CopyConstructHelper(&apArg1->m20, &apArg2->m20, apArg2->m18);
     if (apArg2->m30 != 0)
     {
-        ++apArg2->m30->m8;
+        ++apArg2->m30->RefCount;
     }
     apArg1->m30 = apArg2->m30;
     if (apArg2->m38 != 0)
@@ -1131,9 +1131,9 @@ TextFormat* TextFormat::Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Cor
 
 // @f4 0x14226e920
 namespace ns_Scaleform_Render_Text_TextFormat_ctor_MemoryHeap {
-struct Object;
+struct TextFormat;
 
-struct Object
+struct TextFormat
 {
     void* m0; // +0x0
     int m8; // +0x8
@@ -1154,7 +1154,7 @@ struct Object
 extern void* Scaleform_Memory_pGlobalHeap;
 void Scaleform_StringDH_ctor_MemoryHeap_SF_String(void*, void*);
 
-Object* Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Object* apArg1, void* apArg2)
+TextFormat* Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(TextFormat* apArg1, void* apArg2)
 {
     apArg1->m8 = 1;
     apArg1->m0 = 0;
@@ -1172,18 +1172,18 @@ Object* Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Object* apArg1, void* a
 
 // @f4 0x14226e9b0
 namespace ns_Scaleform_Render_Text_ParagraphFormat_dtor {
-struct Object;
-struct Object2;
+struct ParagraphFormat;
+struct Allocator;
 struct Object3;
 
-struct Object
+struct ParagraphFormat
 {
-    Object2* m0; // +0x0
+    Allocator* m0; // +0x0
     uint8_t pad8[0x8];
     void* m10; // +0x10
 };
 
-struct Object2
+struct Allocator
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -1209,7 +1209,7 @@ struct Object3
 extern Object3* Scaleform_Memory_pGlobalHeap;
 void Scaleform_HashSetBase_RemoveAlt_ParagraphFormat(void*, void*);
 
-void Scaleform_Render_Text_ParagraphFormat_dtor(Object* apArg1)
+void Scaleform_Render_Text_ParagraphFormat_dtor(ParagraphFormat* apArg1)
 {
     void* tmp;
     if (apArg1->m0 != 0)
@@ -1335,7 +1335,7 @@ struct Allocator {
     virtual void unk60(void* ptr);
 };
 
-struct Target {
+struct ParagraphFormat {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t* data;
@@ -1343,7 +1343,7 @@ struct Target {
 
 extern void* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_Text_ParagraphFormat_AllocTabStops(Target* target, uint32_t value)
+void Scaleform_Render_Text_ParagraphFormat_AllocTabStops(ParagraphFormat* target, uint32_t value)
 {
     (*reinterpret_cast<Allocator**>(&Scaleform_Memory_pGlobalHeap))->unk60(target->data);
     target->data = 0;
@@ -1685,7 +1685,7 @@ void HashSetBase<FormatPtr, FormatHash, FormatHash, AllocatorLH<FormatPtr, 74>, 
 
 // @f4 0x14226f540
 namespace ns_Scaleform_Render_Text_TextFormat_ClearFontHandle {
-struct Object
+struct TextFormat
 {
     char unk00[0x38];
     void* unk38;
@@ -1695,7 +1695,7 @@ struct Object
 
 void Scaleform_RefCountImpl_Release(void* ptr);
 
-void Scaleform_Render_Text_TextFormat_ClearFontHandle(Object* object)
+void Scaleform_Render_Text_TextFormat_ClearFontHandle(TextFormat* object)
 {
     if (object->unk38 != 0)
         Scaleform_RefCountImpl_Release(object->unk38);
@@ -1724,24 +1724,24 @@ struct Manager {
     virtual void unk60(void* ptr);
 };
 
-struct Target {
-    uint64_t unk00;
+struct ParagraphFormat {
+    uint64_t pAllocator;
     uint64_t unk08;
     void* pointer;
-    uint16_t unk18;
-    uint16_t unk1a;
+    uint16_t BlockIndent;
+    uint16_t Indent;
     uint16_t unk1c;
-    uint16_t unk1e;
-    uint16_t unk20;
-    uint16_t flags;
+    uint16_t LeftMargin;
+    uint16_t RightMargin;
+    uint16_t PresentMask;
 };
 
-void Scaleform_Render_Text_ParagraphFormat_ClearTabStops(Target* target)
+void Scaleform_Render_Text_ParagraphFormat_ClearTabStops(ParagraphFormat* target)
 {
     Manager* manager = (Manager*)Scaleform_Memory_pGlobalHeap;
     manager->unk60(target->pointer);
     target->pointer = 0;
-    target->flags &= 0xffbf;
+    target->PresentMask &= 0xffbf;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_ClearTabStops
 
@@ -1939,7 +1939,7 @@ bool Scaleform_Render_Text_Allocator_FlushTextFormatCache(TextAllocator* pThis, 
 // @f4 0x14226f8d0
 namespace ns_Scaleform_Render_Text_ParagraphFormat_FreeTabStops {
 struct Object;
-struct Object2;
+struct ParagraphFormat;
 
 struct Object
 {
@@ -1958,7 +1958,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-struct Object2
+struct ParagraphFormat
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
@@ -1966,7 +1966,7 @@ struct Object2
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_Text_ParagraphFormat_FreeTabStops(Object2* apArg1)
+void Scaleform_Render_Text_ParagraphFormat_FreeTabStops(ParagraphFormat* apArg1)
 {
     Scaleform_Memory_pGlobalHeap->vf12(apArg1->m10);
     apArg1->m10 = 0;
@@ -1976,25 +1976,25 @@ void Scaleform_Render_Text_ParagraphFormat_FreeTabStops(Object2* apArg1)
 // @f4 0x14226f980
 namespace ns_Scaleform_Render_Text_TextFormat_GetFontList {
 // Stand-in for the one-pointer Scaleform string used by the shared empty-string global.
-struct FontListString
+struct String
 {
 	void* pData;
 };
 
 // Scaleform::StringDH holds two pointers; the format has a font list and a URL of that type.
-struct FontListStringDH
+struct StringDH
 {
 	void* pData;
 	void* m_heap;
 };
 
 // The real layout of TextFormat: the presentation mask at 0x4a selects the font list at 0x10.
-struct FontListFormat
+struct TextFormat
 {
 	void* pAllocator;                                   // 00
 	unsigned int RefCount;                              // 08
-	FontListStringDH FontList;                          // 10
-	FontListStringDH Url;                               // 20
+	StringDH FontList;                          // 10
+	StringDH Url;                               // 20
 	void* pImageDesc;                                   // 30
 	void* pFontHandle;                                  // 38
 	unsigned long ColorV;                               // 40
@@ -2004,18 +2004,18 @@ struct FontListFormat
 	unsigned short PresentMask;                         // 4a
 
 	bool IsFontListSet() const { return (PresentMask & 4) != 0; }
-	FontListString const& Scaleform_Render_Text_TextFormat_GetFontList() const;
+	String const& Scaleform_Render_Text_TextFormat_GetFontList() const;
 };
 
-extern FontListString emptyStr;
+extern String emptyStr;
 extern unsigned int S1_Text_Core;
 
-void Scaleform_String_ctor_SF_String_2(FontListString* a_string);
+void Scaleform_String_ctor_SF_String_2(String* a_string);
 void atexit_Scaleform_Render_Text_TextFormat_GetFontList_emptyStr();
 int atexit_atonexit(void (*a_function)());
 
 // src: PC_PDB_2019 0x14226f980
-FontListString const& FontListFormat::Scaleform_Render_Text_TextFormat_GetFontList() const
+String const& TextFormat::Scaleform_Render_Text_TextFormat_GetFontList() const
 {
 	unsigned int state = S1_Text_Core;
 	if (!(state & 1)) {
@@ -2025,7 +2025,7 @@ FontListString const& FontListFormat::Scaleform_Render_Text_TextFormat_GetFontLi
 	}
 	// The mask bit selects the format's own font list over the shared empty string.
 	if (IsFontListSet()) {
-		return *(FontListString const*)&FontList;
+		return *(String const*)&FontList;
 	}
 	return emptyStr;
 }
@@ -2545,14 +2545,14 @@ namespace Scaleform
 namespace ns_Scaleform_Render_Text_TextFormat_IsUrlCleared {
 void* Scaleform_String_GetLength(void* object);
 
-struct FlaggedObject
+struct TextFormat
 {
     uint8_t unk00[0x20];
     uint8_t sub[0x2a];
     uint16_t flags;
 };
 
-bool Scaleform_Render_Text_TextFormat_IsUrlCleared(FlaggedObject* object)
+bool Scaleform_Render_Text_TextFormat_IsUrlCleared(TextFormat* object)
 {
     if ((object->flags & 0x100) != 0)
     {
@@ -2585,7 +2585,7 @@ void Scaleform_Render_Text_Allocator_Remove_TextFormat(int64_t self,uint64_t pfm
 
 // @f4 0x1422712d0
 namespace ns_Scaleform_Render_Text_TextFormat_SetBold {
-struct StateObject
+struct TextFormat
 {
     uint8_t unk00[0x38];
     void* unk38;
@@ -2597,7 +2597,7 @@ struct StateObject
 
 void Scaleform_RefCountImpl_Release(void* object);
 
-void Scaleform_Render_Text_TextFormat_SetBold(StateObject* self, uint8_t enable)
+void Scaleform_Render_Text_TextFormat_SetBold(TextFormat* self, uint8_t enable)
 {
     uint16_t flags = self->flags4a;
     if (((uint8_t)(flags >> 11) & 1) != 0 && (self->flags48 & 1) != enable)
@@ -2619,9 +2619,9 @@ void Scaleform_Render_Text_TextFormat_SetBold(StateObject* self, uint8_t enable)
 
 // @f4 0x142271490
 namespace ns_Scaleform_Render_Text_TextFormat_SetFontHandle {
-struct Object;
+struct TextFormat;
 
-struct Object
+struct TextFormat
 {
     uint8_t pad0[0x38];
     void* m38;
@@ -2632,7 +2632,7 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_Render_Text_TextFormat_SetFontHandle(Object* apArg1, void* apArg2)
+void Scaleform_Render_Text_TextFormat_SetFontHandle(TextFormat* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -2649,22 +2649,22 @@ void Scaleform_Render_Text_TextFormat_SetFontHandle(Object* apArg1, void* apArg2
 
 // @f4 0x1422714e0
 namespace ns_Scaleform_Render_Text_TextFormat_SetFontList_String {
-struct TaggedString {
+struct String {
     void* data;
 };
 
-struct Object {
+struct TextFormat {
     uint8_t unk00[0x10];
-    TaggedString string;
+    String string;
     uint8_t unk18[0x20];
     void* cleanup;
     uint8_t unk40[0x0a];
-    uint16_t flags;
+    uint16_t PresentMask;
 };
 void* Scaleform_String_GetLength(void*);
 int Scaleform_String_CompareNoCase_SF_String(const char*,const char*);
 void Scaleform_RefCountImpl_Release(void* target);
-void Scaleform_String_operator_assign_SF_String(TaggedString* dest, TaggedString* src);
+void Scaleform_String_operator_assign_SF_String(String* dest, String* src);
 extern "C" char* strchr_2(const char* str, int ch);
 
 static inline char* stringData(void* tagged)
@@ -2672,26 +2672,26 @@ static inline char* stringData(void* tagged)
     return (char*)((uintptr_t)tagged & ~(uintptr_t)3) + 0xc;
 }
 
-void Scaleform_Render_Text_TextFormat_SetFontList_String(Object* self, TaggedString* other)
+void Scaleform_Render_Text_TextFormat_SetFontList_String(TextFormat* self, String* other)
 {
-    if (((uint8_t)(self->flags >> 11) & 1) != 0) {
+    if (((uint8_t)(self->PresentMask >> 11) & 1) != 0) {
         void* first = Scaleform_String_GetLength((void*)&self->string);
         void* second = Scaleform_String_GetLength(other);
         if (first != second || Scaleform_String_CompareNoCase_SF_String((const char*)(stringData(self->string.data)), (const char*)(stringData(other->data)))) {
             if (self->cleanup)
                 Scaleform_RefCountImpl_Release(self->cleanup);
             self->cleanup = 0;
-            self->flags &= 0xf7ff;
+            self->PresentMask &= 0xf7ff;
         }
     }
 
     Scaleform_String_operator_assign_SF_String(&self->string, other);
     void* tagged = self->string.data;
-    self->flags |= 4;
+    self->PresentMask |= 4;
     if (!strchr_2(stringData(tagged), ','))
-        self->flags |= 0x1000;
+        self->PresentMask |= 0x1000;
     else
-        self->flags &= 0xefff;
+        self->PresentMask &= 0xefff;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetFontList_String
 
@@ -2795,7 +2795,7 @@ namespace ns_Scaleform_Render_Text_TextFormat_SetFontSize {
 extern float real_454ccccd;
 extern float real_41a00000;
 
-struct Value
+struct TextFormat
 {
     uint8_t unk00[0x46];
     uint16_t field46;
@@ -2803,7 +2803,7 @@ struct Value
     uint16_t flags4a;
 };
 
-void Scaleform_Render_Text_TextFormat_SetFontSize(Value* value, float amount)
+void Scaleform_Render_Text_TextFormat_SetFontSize(TextFormat* value, float amount)
 {
     if (real_454ccccd > amount)
     {
@@ -2833,7 +2833,7 @@ namespace ns_Scaleform_Render_Text_TextFormat_SetImageDesc {
 void Scaleform_RefCountNTSImpl_Release(void* ptr);
 
 
-struct Object
+struct TextFormat
 {
     uint8_t unk00[0x30];
     RefCounted* ref;
@@ -2841,7 +2841,7 @@ struct Object
     uint16_t flags;
 };
 
-void Scaleform_Render_Text_TextFormat_SetImageDesc(Object* self, RefCounted* ref)
+void Scaleform_Render_Text_TextFormat_SetImageDesc(TextFormat* self, RefCounted* ref)
 {
     if (ref != nullptr)
         ++ref->refCount;
@@ -2943,7 +2943,7 @@ namespace Text
 
 // @f4 0x142271970
 namespace ns_Scaleform_Render_Text_TextFormat_SetKerning {
-struct Object
+struct TextFormat
 {
     uint8_t unk00[0x48];
     uint8_t flags48;
@@ -2951,7 +2951,7 @@ struct Object
     uint16_t flags4a;
 };
 
-void Scaleform_Render_Text_TextFormat_SetKerning(Object* object, bool enabled)
+void Scaleform_Render_Text_TextFormat_SetKerning(TextFormat* object, bool enabled)
 {
     if (enabled)
         object->flags48 |= 8;
@@ -2964,23 +2964,23 @@ void Scaleform_Render_Text_TextFormat_SetKerning(Object* object, bool enabled)
 
 // @f4 0x142271990
 namespace ns_Scaleform_Render_Text_ParagraphFormat_SetLeading {
-struct FlagsObject
+struct ParagraphFormat
 {
-    uint64_t unk00;
+    uint64_t pAllocator;
     uint64_t unk08;
     uint64_t unk10;
     uint16_t unk18;
     uint16_t unk1a;
-    uint16_t value;
+    uint16_t RightMargin;
     uint16_t unk1e;
     uint16_t unk20;
-    uint16_t flags;
+    uint16_t PresentMask;
 };
 
-void Scaleform_Render_Text_ParagraphFormat_SetLeading(FlagsObject* object, uint16_t value)
+void Scaleform_Render_Text_ParagraphFormat_SetLeading(ParagraphFormat* object, uint16_t value)
 {
-    object->flags |= 8;
-    object->value = value;
+    object->PresentMask |= 8;
+    object->RightMargin = value;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetLeading
 
@@ -3022,7 +3022,7 @@ void ParagraphFormat::SetLeftMargin(unsigned short value)
 
 // @f4 0x1422719b0
 namespace ns_Scaleform_Render_Text_TextFormat_SetLetterSpacingInFixp {
-struct Object
+struct TextFormat
 {
     uint8_t unk00[0x44];
     uint16_t value;
@@ -3030,7 +3030,7 @@ struct Object
     uint16_t flags;
 };
 
-void Scaleform_Render_Text_TextFormat_SetLetterSpacingInFixp(Object* object, uint16_t value)
+void Scaleform_Render_Text_TextFormat_SetLetterSpacingInFixp(TextFormat* object, uint16_t value)
 {
     object->flags |= 2;
     object->value = value;
@@ -3039,14 +3039,14 @@ void Scaleform_Render_Text_TextFormat_SetLetterSpacingInFixp(Object* object, uin
 
 // @f4 0x1422719c0
 namespace ns_Scaleform_Render_Text_ParagraphFormat_SetRightMargin {
-struct FlagsObject
+struct ParagraphFormat
 {
     uint8_t unk00[0x20];
     uint16_t value;
     uint16_t flags;
 };
 
-void Scaleform_Render_Text_ParagraphFormat_SetRightMargin(FlagsObject* object, uint16_t value)
+void Scaleform_Render_Text_ParagraphFormat_SetRightMargin(ParagraphFormat* object, uint16_t value)
 {
     object->flags |= 0x20;
     object->value = value;
@@ -3161,14 +3161,14 @@ namespace Scaleform
 // @f4 0x142271ad0
 namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStops_Text_Core_2 {
 
-struct HandleObject
+struct ParagraphFormat
 {
-    uint64_t unk00;
+    uint64_t pAllocator;
     uint64_t unk08;
-    void* handle;
+    void* pTabStops;
     uint64_t unk18;
-    uint16_t unk20;
-    uint16_t flags;
+    uint16_t RightMargin;
+    uint16_t PresentMask;
 };
 
 class HandleManager
@@ -3191,20 +3191,20 @@ public:
 
 extern MemoryManager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_Text_ParagraphFormat_CopyTabStops(HandleObject* object, void* arg);
+void Scaleform_Render_Text_ParagraphFormat_CopyTabStops(ParagraphFormat* object, void* arg);
 
-void Scaleform_Render_Text_ParagraphFormat_SetTabStops(HandleObject* object, uint32_t* count)
+void Scaleform_Render_Text_ParagraphFormat_SetTabStops(ParagraphFormat* object, uint32_t* count)
 {
     if (count != 0 && *count > 0)
     {
         Scaleform_Render_Text_ParagraphFormat_CopyTabStops(object, count);
-        object->flags |= 0x40;
+        object->PresentMask |= 0x40;
         return;
     }
 
-    (*reinterpret_cast<HandleManager**>(&Scaleform_Memory_pGlobalHeap))->unk60(object->handle);
-    object->handle = 0;
-    object->flags &= 0xffbf;
+    (*reinterpret_cast<HandleManager**>(&Scaleform_Memory_pGlobalHeap))->unk60(object->pTabStops);
+    object->pTabStops = 0;
+    object->PresentMask &= 0xffbf;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStops_Text_Core_2
 

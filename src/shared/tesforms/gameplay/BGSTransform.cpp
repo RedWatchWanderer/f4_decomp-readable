@@ -17,7 +17,7 @@ void TESForm_ctor(void* self);   // TESForm base constructor  // src: PDB 1.10.1
 void BGSTransform_InitializeData(void* self);   // transform setup  // src: PDB 1.10.155
 }
 
-struct BGSTransformData
+struct TransformData
 {
     NiPoint3 Position;
     NiPoint3 Rotation;
@@ -32,7 +32,7 @@ struct BGSTransform
     unsigned char gap[0x12];
     unsigned char cFormType;
     unsigned char gap2[5];
-    BGSTransformData Data;
+    TransformData Data;
 
     BGSTransform();
 };
@@ -62,41 +62,41 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-struct Values
+struct TransformData
 {
-    float unknown000;
-    float unknown004;
-    float unknown008;
-    float unknown00c;
-    float unknown010;
-    float unknown014;
-    float unknown018;
-    float unknown01c;
-    float unknown020;
+    float Position_x;
+    float Position_y;
+    float Position_z;
+    float Rotation_x;
+    float Rotation_y;
+    float Rotation_z;
+    float fScale;
+    float MinZoom;
+    float MaxZoom;
 };
 
-struct Container
+struct BGSTransform
 {
     uint8_t unknown000[0x20];
-    Values unknown020;
+    TransformData Data;
 };
 
-void BGSTransform_InitializeData(Container* object)
+void BGSTransform_InitializeData(BGSTransform* object)
 {
-    Values* values = &object->unknown020;
+    TransformData* values = &object->Data;
     if (values == nullptr)
         return;
 
-    float* fields = &values->unknown000;
+    float* fields = &values->Position_x;
     fields[0] = NiPoint3_ZERO;
     fields[1] = NiPoint3_ZERO_y;
     fields[2] = NiPoint3_ZERO_z;
     fields[3] = NiPoint3_ZERO;
     fields[4] = NiPoint3_ZERO_y;
     fields[5] = NiPoint3_ZERO_z;
-    values->unknown018 = 1.0f;
-    values->unknown01c = -1.0f;
-    values->unknown020 = 1.0f;
+    values->fScale = 1.0f;
+    values->MinZoom = -1.0f;
+    values->MaxZoom = 1.0f;
 }
 }   // namespace ns_BGSTransform_InitializeData
 

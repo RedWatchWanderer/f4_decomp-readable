@@ -96,20 +96,20 @@ void NiLinPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int a
 
 // @f4 0x141c4f250
 namespace ns_NiLinPosKey_SaveToStream {
-struct Element
+struct NiAnimationKey
 {
     uint8_t unknown000[0x10];
 };
 
 extern "C" void NiPosKey_SaveBinary(void* object, void* element);
 
-void NiLinPosKey_SaveToStream(void* object, Element* elements, uint32_t count)
+void NiLinPosKey_SaveToStream(void* object, NiAnimationKey* elements, uint32_t count)
 {
     if (count == 0)
         return;
 
     uint64_t remaining = count;
-    Element* current = elements;
+    NiAnimationKey* current = elements;
 
     do
     {

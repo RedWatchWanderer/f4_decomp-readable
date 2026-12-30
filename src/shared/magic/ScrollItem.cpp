@@ -32,9 +32,9 @@ extern "C" void* ScrollItem_vftable_BGSPickupPutdownSounds;
 extern "C" void* ScrollItem_vftable_TESWeightForm;
 extern "C" void* ScrollItem_vftable_TESValueForm;
 
-struct Cls {
+struct ScrollItem {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
     uint8_t unk1b[0x4d];
     uint8_t unk68[0x10];
     uint8_t unk78[0x8];
@@ -49,7 +49,7 @@ struct Cls {
     uint8_t unk1a8[0x8];
 };
 
-extern "C" Cls* ScrollItem_ctor(Cls* self)
+extern "C" ScrollItem* ScrollItem_ctor(ScrollItem* self)
 {
     SpellItem_ctor(self);
     BGSModelMaterialSwap_ctor(&self->unk130);
@@ -58,7 +58,7 @@ extern "C" Cls* ScrollItem_ctor(Cls* self)
     TESWeightForm_ctor(&self->unk198);
     TESValueForm_ctor(&self->unk1a8);
     *reinterpret_cast<void**>(self) = &ScrollItem_vftable_TESBoundObject;
-    self->unk1a = 0x1a;
+    self->cFormType = 0x1a;
     *reinterpret_cast<void**>(&self->unk68) = &ScrollItem_vftable_TESFullName;
     *reinterpret_cast<void**>(&self->unk78) = &ScrollItem_vftable_BaseFormComponent;
     *reinterpret_cast<void**>(&self->unk80) = &ScrollItem_vftable_IKeywordFormBase;
@@ -517,9 +517,9 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, int c);
 
-struct S { char pad[0x200]; };
+struct ScrollItem { char pad[0x200]; };
 
-void* ScrollItem_scalar_deleting_dtor(S* self, uint32_t flags)
+void* ScrollItem_scalar_deleting_dtor(ScrollItem* self, uint32_t flags)
 {
     TESValueForm_dtor((char*)self + 0x1a8);
     TESWeightForm_dtor((char*)self + 0x198);
@@ -584,14 +584,14 @@ unsigned int SpellItem_GetChunkID(const ScrollItem*)
 
 // @f4 0x14007d120
 namespace ns_SpellItem_GetData_ScrollItem {
-struct Obj { char m_pad[1]; };
-Obj* SpellItem_GetData_ScrollItem(Obj* self) { return (Obj*)(self + 0x108); }
+struct SpellItem { char m_pad[1]; };
+SpellItem* SpellItem_GetData_ScrollItem(SpellItem* self) { return (SpellItem*)(self + 0x108); }
 }   // namespace ns_SpellItem_GetData_ScrollItem
 
 // @f4 0x14007d130
 namespace ns_SpellItem_GetData_ScrollItem_2 {
-struct Obj { char m_pad[1]; };
-Obj* SpellItem_GetData_ScrollItem_2(Obj* self) { return (Obj*)(self + 0x108); }
+struct SpellItem { char m_pad[1]; };
+SpellItem* SpellItem_GetData_ScrollItem_2(SpellItem* self) { return (SpellItem*)(self + 0x108); }
 }   // namespace ns_SpellItem_GetData_ScrollItem_2
 
 // @f4 0x14007d140
@@ -604,12 +604,12 @@ unsigned int SpellItem_GetDataSize(const ScrollItem*)
 
 // @f4 0x14007d150
 namespace ns_SpellItem_GetDelivery {
-struct Obj {
+struct SpellItem {
     char m_pad[0x11c];
-    int m_value;
+    int data_eDelivery;
 };
 
-int SpellItem_GetDelivery(Obj* self) { return self->m_value; }
+int SpellItem_GetDelivery(SpellItem* self) { return self->data_eDelivery; }
 }   // namespace ns_SpellItem_GetDelivery
 
 // @f4 0x14007d160

@@ -59,29 +59,29 @@ char BSTempEffectDebris_lambda_4b841932_operator_call(void* aHandle, ModelDBEntr
 
 // @f4 0x14072f1f0
 namespace ns_BSTempEffectDebris_ctor {
-struct Object;
+struct BSTempEffectDebris;
 
-struct Object
+struct BSTempEffectDebris
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned __int64 u30;
-	unsigned __int64 u38;
+	unsigned __int64 sp3D;
+	unsigned __int64 pFilename;
 	unsigned short u40;
-	unsigned char u42;
+	unsigned char b1stPerson;
 };
 
 extern void* BSTempEffectDebris_vftable[];
-void BSTempEffect_ctor_TESObjectCELL(Object*, unsigned int, float);
+void BSTempEffect_ctor_TESObjectCELL(BSTempEffectDebris*, unsigned int, float);
 
-Object* BSTempEffectDebris_ctor(Object* apThis)
+BSTempEffectDebris* BSTempEffectDebris_ctor(BSTempEffectDebris* apThis)
 {
 	BSTempEffect_ctor_TESObjectCELL(apThis, 0, 0.0f);
 	apThis->pVtable = BSTempEffectDebris_vftable;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
+	apThis->sp3D = 0;
+	apThis->pFilename = 0;
 	apThis->u40 = 0;
-	apThis->u42 = 0;
+	apThis->b1stPerson = 0;
 	return apThis;
 }
 }   // namespace ns_BSTempEffectDebris_ctor
@@ -349,18 +349,18 @@ void BSTempEffectDebris::InitHavok(TESObjectREFR* apSourceRef)
 
 // @f4 0x14072f9e0
 namespace ns_BSTempEffectDebris_Get3D {
-struct UnkObject {
+struct BSTempEffectDebris {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pCell;
     uint64_t unk20;
     uint64_t unk28;
-    void* unk30;
+    void* sp3D;
 };
 
-void* BSTempEffectDebris_Get3D(UnkObject* self) {
-    return self->unk30;
+void* BSTempEffectDebris_Get3D(BSTempEffectDebris* self) {
+    return self->sp3D;
 }
 }   // namespace ns_BSTempEffectDebris_Get3D
 

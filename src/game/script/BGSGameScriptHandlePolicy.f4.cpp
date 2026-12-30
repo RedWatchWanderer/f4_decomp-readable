@@ -3012,29 +3012,29 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GameScript::FindUn
 // @f4 0x1412e6200
 namespace ns_TESObjectREFR_ForEachInventoryItem_GameScript_FindBaseObjVisitor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_FindBaseObjVisitor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -3042,8 +3042,8 @@ void TESContainer_ForEachContainerObject_lambda_2cbcd039(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -3053,11 +3053,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_GameScript_FindBaseObjVisitor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_GameScript_FindBaseObjVisitor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_FindBaseObjVisitor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_FindBaseObjVisitor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -3073,29 +3073,29 @@ void TESObjectREFR_ForEachInventoryItem_GameScript_FindBaseObjVisitor(Holder* ho
 // @f4 0x1412e6290
 namespace ns_TESObjectREFR_ForEachInventoryItem_GameScript_FindRefrObjVisitor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_FindRefrObjVisitor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -3103,8 +3103,8 @@ void TESContainer_ForEachContainerObject_lambda_3c69f32d(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -3114,11 +3114,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_GameScript_FindRefrObjVisitor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_GameScript_FindRefrObjVisitor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_FindRefrObjVisitor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_FindRefrObjVisitor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -3277,24 +3277,24 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> GetOriginalReferenceHandle() const;
 };
 
-struct SelfObj {
+struct AddUniqueIDVisitor {
     uint8_t pad0[0x18];
-    TESForm* form;
+    TESForm* pRefr;
     uint8_t pad20[6];
-    uint8_t flag26;
+    uint8_t bSuccess;
 };
 
-struct ArgObj {
+struct Stack {
     uint8_t pad0[0x18];
-    ExtraDataList* extraList;
+    ExtraDataList* spExtra;
 };
 
-extern "C" bool GameScript_AddUniqueIDVisitor_CompareData(SelfObj* self, ArgObj* arg) {
+extern "C" bool GameScript_AddUniqueIDVisitor_CompareData(AddUniqueIDVisitor* self, Stack* arg) {
     bool result = false;
-    if (self->flag26 == 0) {
-        SmartPtr ref = arg->extraList->GetOriginalReferenceHandle().get();
+    if (self->bSuccess == 0) {
+        SmartPtr ref = arg->spExtra->GetOriginalReferenceHandle().get();
         if (ref.ptr) {
-            if (ref.ptr->formID == self->form->formID) {
+            if (ref.ptr->formID == self->pRefr->formID) {
                 result = true;
             }
         }

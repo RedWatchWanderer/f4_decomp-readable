@@ -78,15 +78,15 @@ struct Slot790Ret {
     unsigned int ui30;
 };
 
-struct Actor328Sub48 {
+struct CombatState {
     uint64_t f00[0x54 / 8];
-    uint32_t f50;
-    float f54;
+    uint32_t fTargetLastObstructedTimeStamp;
+    float fTargetVisibility;
 };
 
-struct Actor328 {
+struct CombatController {
     uint64_t f00[0x48 / 8];
-    Actor328Sub48* p48;
+    CombatState* pCombatState;
 };
 
 #define VPAD10(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3(); virtual void v##n##_4(); virtual void v##n##_5(); virtual void v##n##_6(); virtual void v##n##_7(); virtual void v##n##_8(); virtual void v##n##_9()
@@ -101,7 +101,7 @@ public:
     virtual Slot790Ret* GetSlot790();
 
     uint64_t f08[(0x328 - 0x08) / 8];
-    Actor328* p328;
+    CombatController* p328;
 
     TESCombatStyle* GetCombatStyle() const;
 };
@@ -130,7 +130,7 @@ float CombatAIFormulas::CalcOptimalRangeMult(Actor* apActor)
     float fExtraMult = 1.0f;
     if (apActor->p328 && apActor->GetSlot790()->ui30 >= iCombatOptimalRangeTargetVisibilityGroupCount_uValue_str) {
         fExtraMult = MapRangeClamped(
-            apActor->p328->p48->f54,
+            apActor->p328->pCombatState->fTargetVisibility,
             fCombatOptimalRangeTargetVisibilityThresholdMin_uValue_str,
             fCombatOptimalRangeTargetVisibilityThresholdMax_uValue_str,
             fCombatOptimalRangeTargetVisibilityMultMin_uValue_str,
@@ -228,15 +228,15 @@ extern const float fCombatSearchStartWaitDistanceMax_uValue_str;
 extern const float fCombatSearchStartWaitTimeMin_uValue_str;
 extern const float fCombatSearchStartWaitTimeMax_uValue_str;
 
-struct Object;
-float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(Object* object); // squared distance
+struct Actor;
+float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(Actor* object); // squared distance
 
-struct Object
+struct Actor
 {
     float CombatAIFormulas_CalcSearchStartWaitTime();
 };
 
-float Object::CombatAIFormulas_CalcSearchStartWaitTime()
+float Actor::CombatAIFormulas_CalcSearchStartWaitTime()
 {
     float value = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(this);
     return MapRangeClamped(value, fCombatSearchStartWaitDistanceMin_uValue_str * fCombatSearchStartWaitDistanceMin_uValue_str, fCombatSearchStartWaitDistanceMax_uValue_str * fCombatSearchStartWaitDistanceMax_uValue_str, fCombatSearchStartWaitTimeMin_uValue_str, fCombatSearchStartWaitTimeMax_uValue_str);

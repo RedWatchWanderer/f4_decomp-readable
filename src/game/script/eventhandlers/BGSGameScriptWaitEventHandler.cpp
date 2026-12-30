@@ -96,7 +96,7 @@ struct BSTSmartPointer
     }
 };
 
-struct SleepEventHandler
+struct WaitEventHandler
 {
     void* vt0;
     void* vt8;
@@ -105,7 +105,7 @@ struct SleepEventHandler
     uint8_t eventManager[0x20];
 };
 
-void* GameScript_WaitEventHandler_ctor(SleepEventHandler* self)
+void* GameScript_WaitEventHandler_ctor(WaitEventHandler* self)
 {
     void* p = (uint8_t*)self + 0x10;
     BSTSingletonSDMBase_pinstanceS_WaitEventHandler = p ? (void*)((uint8_t*)p - 0x10) : 0;
@@ -170,13 +170,13 @@ namespace ns_GameScript_WaitEventHandler_RegisterForAllGameEvents {
 void TESObjectREFR_Events_RegisterForWaitStartEvent(void* object);
 void TESObjectREFR_Events_RegisterForWaitStopEvent(void* part);
 
-struct Object {
+struct WaitEventHandler {
     void* unk00;   // 00
     char part[8];  // 08
 };
 
 // src: reasoned; TESObjectREFR_Events_RegisterForWaitStartEvent on the object, then TESObjectREFR_Events_RegisterForWaitStopEvent on its +8 base part (null-safe). Name unknown.
-void GameScript_WaitEventHandler_RegisterForAllGameEvents(Object* object)
+void GameScript_WaitEventHandler_RegisterForAllGameEvents(WaitEventHandler* object)
 {
     TESObjectREFR_Events_RegisterForWaitStartEvent(object);
     TESObjectREFR_Events_RegisterForWaitStopEvent(object ? object->part : 0);
@@ -188,13 +188,13 @@ namespace ns_GameScript_WaitEventHandler_UnregisterForAllGameEvents {
 void TESObjectREFR_Events_UnregisterForWaitStartEvent(void* object);
 void TESObjectREFR_Events_UnregisterForWaitStopEvent(void* part);
 
-struct Object {
+struct WaitEventHandler {
     void* unk00;   // 00
     char part[8];  // 08
 };
 
 // src: reasoned; TESObjectREFR_Events_UnregisterForWaitStartEvent on the object, then TESObjectREFR_Events_UnregisterForWaitStopEvent on its +8 base part (null-safe). Name unknown.
-void GameScript_WaitEventHandler_UnregisterForAllGameEvents(Object* object)
+void GameScript_WaitEventHandler_UnregisterForAllGameEvents(WaitEventHandler* object)
 {
     TESObjectREFR_Events_UnregisterForWaitStartEvent(object);
     TESObjectREFR_Events_UnregisterForWaitStopEvent(object ? object->part : 0);
@@ -203,9 +203,9 @@ void GameScript_WaitEventHandler_UnregisterForAllGameEvents(Object* object)
 
 // @f4 0x14147f9f0
 namespace ns_GameScript_WaitEventHandler_DropAllRunningData {
-struct Object;
+struct WaitEventHandler;
 
-struct Object
+struct WaitEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -213,7 +213,7 @@ struct Object
 
 void GameScript_Internal_BroadcastEventManager_DropAllRunningData(void*);
 
-void GameScript_WaitEventHandler_DropAllRunningData(Object* apArg1)
+void GameScript_WaitEventHandler_DropAllRunningData(WaitEventHandler* apArg1)
 {
     GameScript_Internal_BroadcastEventManager_DropAllRunningData(&apArg1->m20);
 }
@@ -221,9 +221,9 @@ void GameScript_WaitEventHandler_DropAllRunningData(Object* apArg1)
 
 // @f4 0x14147fa00
 namespace ns_GameScript_WaitEventHandler_SaveGame {
-struct Object;
+struct WaitEventHandler;
 
-struct Object
+struct WaitEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -231,7 +231,7 @@ struct Object
 
 void GameScript_Internal_BroadcastEventManager_SaveGame(void*);
 
-void GameScript_WaitEventHandler_SaveGame(Object* apArg1)
+void GameScript_WaitEventHandler_SaveGame(WaitEventHandler* apArg1)
 {
     GameScript_Internal_BroadcastEventManager_SaveGame(&apArg1->m20);
 }
@@ -239,29 +239,29 @@ void GameScript_WaitEventHandler_SaveGame(Object* apArg1)
 
 // @f4 0x14147fa10
 namespace ns_GameScript_WaitEventHandler_LoadGame {
-struct Object;
+struct WaitEventHandler;
 
-struct Object
+struct WaitEventHandler
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
+	unsigned __int64 spVM;
 	Member20_Object k20;
 };
 
 extern char str_wait[];
 void GameScript_Internal_BroadcastEventManager_LoadGame(void*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-void GameScript_WaitEventHandler_LoadGame(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void GameScript_WaitEventHandler_LoadGame(WaitEventHandler* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	GameScript_Internal_BroadcastEventManager_LoadGame(&apThis->k20, auiArg1, auiArg2, auiArg3, str_wait, apThis->u18);
+	GameScript_Internal_BroadcastEventManager_LoadGame(&apThis->k20, auiArg1, auiArg2, auiArg3, str_wait, apThis->spVM);
 }
 }   // namespace ns_GameScript_WaitEventHandler_LoadGame
 
 // @f4 0x14147fa40
 namespace ns_GameScript_WaitEventHandler_RegisterObjForEvents {
-struct Object;
+struct WaitEventHandler;
 
-struct Object
+struct WaitEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -269,7 +269,7 @@ struct Object
 
 void GameScript_Internal_BroadcastEventManager_Register(void*);
 
-void GameScript_WaitEventHandler_RegisterObjForEvents(Object* apArg1)
+void GameScript_WaitEventHandler_RegisterObjForEvents(WaitEventHandler* apArg1)
 {
     GameScript_Internal_BroadcastEventManager_Register(&apArg1->m20);
 }
@@ -277,9 +277,9 @@ void GameScript_WaitEventHandler_RegisterObjForEvents(Object* apArg1)
 
 // @f4 0x14147fa50
 namespace ns_GameScript_WaitEventHandler_UnregisterObjForEvents {
-struct Object;
+struct WaitEventHandler;
 
-struct Object
+struct WaitEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -287,7 +287,7 @@ struct Object
 
 void GameScript_Internal_BroadcastEventManager_Unregister(void*);
 
-void GameScript_WaitEventHandler_UnregisterObjForEvents(Object* apArg1)
+void GameScript_WaitEventHandler_UnregisterObjForEvents(WaitEventHandler* apArg1)
 {
     GameScript_Internal_BroadcastEventManager_Unregister(&apArg1->m20);
 }
@@ -517,18 +517,18 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_ctor(CachedErrorM
 // @f4 0x141480ca0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.

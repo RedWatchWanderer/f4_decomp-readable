@@ -73,16 +73,16 @@ void* Obj::hkArrayBase_hkbStateMachine_DelayedTransitionInfo_ctor()
 
 // @f4 0x141de7660
 namespace ns_hkbStateMachineInternalState_ctor {
-struct Object;
+struct hkbStateMachineInternalState;
 
-struct Object
+struct hkbStateMachineInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbStateMachineInternalState_vftable[];
 
-Object* hkbStateMachineInternalState_ctor(Object* apArg1)
+hkbStateMachineInternalState* hkbStateMachineInternalState_ctor(hkbStateMachineInternalState* apArg1)
 {
     apArg1->m0 = hkbStateMachineInternalState_vftable;
     return apArg1;

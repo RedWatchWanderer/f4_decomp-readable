@@ -124,7 +124,7 @@ float ReadOptionalFloatAt8Offset44C(const float* const* ptr);
 void BSLightingShaderProperty_SetRefractionRecurse(void* target, uint8_t flag, float value, int zero);
 void ExtraDataList_SetRefractionPropertyExtra(void* target, uint8_t flag, float value);
 
-struct Object {
+struct Actor {
     virtual void v000();
     virtual void v008();
     virtual void v010();
@@ -267,16 +267,16 @@ struct Object {
     virtual void v458();
     virtual void* getTarget460();
     uint8_t pad08[0xf8];
-    void* target100;
+    void* spExtraList;
     uint8_t pad108[0x1f8];
-    const float* const* ptr300;
+    const float* const* pCurrentProcess;
 };
 
-void Actor_SetRefraction(Object* self, uint8_t flag, float value)
+void Actor_SetRefraction(Actor* self, uint8_t flag, float value)
 {
     float chosen = value;
-    if (flag && !(value > 0.0f) && self->ptr300 != 0)
-        chosen = ReadOptionalFloatAt8Offset44C(self->ptr300);
+    if (flag && !(value > 0.0f) && self->pCurrentProcess != 0)
+        chosen = ReadOptionalFloatAt8Offset44C(self->pCurrentProcess);
 
     uint8_t useFlag = flag;
     if (flag && !(chosen > 0.0f))
@@ -284,7 +284,7 @@ void Actor_SetRefraction(Object* self, uint8_t flag, float value)
 
     void* target = self->getTarget460();
     BSLightingShaderProperty_SetRefractionRecurse(target, useFlag, chosen, 0);
-    ExtraDataList_SetRefractionPropertyExtra(self->target100, useFlag, value);
+    ExtraDataList_SetRefractionPropertyExtra(self->spExtraList, useFlag, value);
 }
 }   // namespace ns_Actor_SetRefraction
 
@@ -631,21 +631,21 @@ struct ActorVTable {
 };
 
 // The Actor layout fields used here.
-struct ActorSelf {
+struct Actor {
     ActorVTable* vtable;
     char unk08[0x2f8];
-    void* unk300;
+    void* pCurrentProcess;
 };
 
 extern "C" int Actor_GetProcessLevel(void* self);
 extern "C" void AIProcess_SetMaxAlpha(void* target, float value);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
-void Actor_SetAlpha(ActorSelf* self, float value) {
+void Actor_SetAlpha(Actor* self, float value) {
     if (Actor_GetProcessLevel(self))
         return;
 
-    AIProcess_SetMaxAlpha(self->unk300, value);
+    AIProcess_SetMaxAlpha(self->pCurrentProcess, value);
 
     if (self == TESObjectREFR_pPlayerRefr) {
         Float118* result = self->vtable->slot458(self, false);
@@ -669,15 +669,15 @@ extern float real_3f800000;
 int Actor_GetProcessLevel(void* self);
 float AIProcess_QMaxAlpha(void* object);
 
-struct ObjectWithTarget {
+struct Actor {
     char unk000[0x300];
-    void* target;
+    void* pCurrentProcess;
 };
 
-float Actor_GetAlpha(ObjectWithTarget* self)
+float Actor_GetAlpha(Actor* self)
 {
     if (Actor_GetProcessLevel(self) == 0) {
-        return AIProcess_QMaxAlpha(self->target);
+        return AIProcess_QMaxAlpha(self->pCurrentProcess);
     }
     return real_3f800000;
 }
@@ -691,14 +691,14 @@ extern "C" {
     extern float real_3f800000;
 }
 
-struct Obj {
+struct Actor {
     uint8_t unk00[0x300];
-    void* unk300;
+    void* pCurrentProcess;
 };
 
-extern "C" float Actor_GetAlphaMult(Obj* self)
+extern "C" float Actor_GetAlphaMult(Actor* self)
 {
-    void* ptr = self->unk300;
+    void* ptr = self->pCurrentProcess;
     if (ptr != nullptr)
     {
         return AIProcess_GetAlphaMult(ptr);
@@ -713,32 +713,32 @@ namespace ns_Actor_SetAlphaMult {
 struct Part;
 
 // An object holding an optional part at +0x300.  src: reasoned name
-struct Owner {
+struct Actor {
     char unknown000[0x300];
-    Part* part;
+    Part* pCurrentProcess;
 };
 
 void AIProcess_SetAlphaMult(Part* part);
 
 // Passes the part on when there is one.
-void Actor_SetAlphaMult(Owner* owner)
+void Actor_SetAlphaMult(Actor* owner)
 {
-    if (owner->part)
-        AIProcess_SetAlphaMult(owner->part);
+    if (owner->pCurrentProcess)
+        AIProcess_SetAlphaMult(owner->pCurrentProcess);
 }
 }   // namespace ns_Actor_SetAlphaMult
 
 // @f4 0x140e10ea0
 namespace ns_Actor_SetCurrentWeaponEnchantment {
-struct Object;
+struct Actor;
 struct Localm18;
 struct Result0;
 class Type3_8;
 
-struct Object
+struct Actor
 {
 	char pad00[0xf8];
-	unsigned __int64 uf8;
+	unsigned __int64 pInventoryList;
 };
 
 struct Localm18
@@ -760,16 +760,16 @@ public:
 	volatile long u8;
 };
 
-Result0* Actor_GetCurrentWeapon(Object*, void*);
+Result0* Actor_GetCurrentWeapon(Actor*, void*);
 unsigned __int64 BGSInventoryList_EnchantObject(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void Actor_SetCurrentWeaponEnchantment(Object* apThis, unsigned __int64 auiArg1)
+void Actor_SetCurrentWeaponEnchantment(Actor* apThis, unsigned __int64 auiArg1)
 {
 	Localm18 kLocalm18;
-	if (apThis->uf8)
+	if (apThis->pInventoryList)
 	{
 	Result0* currentWeapon = Actor_GetCurrentWeapon(apThis, &kLocalm18);
-	unsigned __int64 enchantObject = BGSInventoryList_EnchantObject(apThis->uf8, currentWeapon->u0, auiArg1);
+	unsigned __int64 enchantObject = BGSInventoryList_EnchantObject(apThis->pInventoryList, currentWeapon->u0, auiArg1);
 	Type3_8* v0 = kLocalm18.p8;
 	unsigned __int64 v2;
 	v2 = enchantObject;
@@ -833,11 +833,11 @@ extern "C" float MagicUtilities_GetCooldownTimer(void* self);
 extern "C" void Actor_AddCastPower_float(void* self, void* other, float value);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
-struct Cls {
+struct SpellItem {
     void* vtable;
 };
 
-extern "C" void Actor_AddCastPower_Actor_Magic(void* self, Cls* other)
+extern "C" void Actor_AddCastPower_Actor_Magic(void* self, SpellItem* other)
 {
     if (other == nullptr) {
         return;
@@ -904,13 +904,13 @@ public:
 namespace MagicUtilities { const ActorValueInfo* GetSpellResistance(const MagicItem& s); }
 struct CombatFormulas { static float CalcResistedPercentage(const ActorValueInfo& av, float mag, float cur); };
 extern const float real_3f800000;
-class MagicTargetBase
+class Actor
 {
 public:
     float Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffect, TESBoundObject* apSource) const;
 };
 // src: PC_PDB_2019 0x140e11940
-float MagicTargetBase::Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffect, TESBoundObject* apSource) const
+float Actor::Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffect, TESBoundObject* apSource) const
 {
     if (apSpell && apEffect)
     {
@@ -990,7 +990,7 @@ public:
 };
 
 // One effect entry of a magic item.  src: PC_PDB_2019 (class name)
-class Effect {
+class EffectItem {
 public:
     // src: PC_PDB_2019 0x14006d2f0
     uint32_t GetHostileFlag() const;
@@ -1131,7 +1131,7 @@ public:
     uint64_t unk38;
     uint64_t spSourceNode_m_pObject;
     MagicItem* spell;
-    Effect* effect;
+    EffectItem* effect;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -1332,12 +1332,12 @@ extern "C" void* ActiveEffect_QEffectSetting(void* self);
 extern "C" int MagicSystem_CheckEffectFlares(void* self);
 extern "C" void AIProcess_SetRefreshFlareFlags(void* self);
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x1f0];
     void* ptr1f0;
 };
 
-extern "C" void Actor_EffectRemoved(Cls* self, void* arg)
+extern "C" void Actor_EffectRemoved(Actor* self, void* arg)
 {
     if (arg == nullptr) {
         return;
@@ -2320,42 +2320,42 @@ unsigned int Actor_CanCastAllWornEnchantments(unsigned __int64 auiArg0, unsigned
 
 // @f4 0x140e12740
 namespace ns_Actor_CheckEquipWornEnchantment {
-struct Form
+struct TESForm
 {
     uint8_t unk00[0x1a];
-    uint8_t formType; // 0x1a
+    uint8_t cFormType; // 0x1a
 };
 
-struct Pair
+struct BGSObjectInstance
 {
-    Form* form;  // 0x00
-    void*           extra; // 0x08
+    TESForm* pObject;  // 0x00
+    void*           spInstanceData; // 0x08
 };
 
-struct Object;
+struct Actor;
 
 // What the callback receives.
 struct Context
 {
-    Object* object;
-    Pair*   pair;
+    Actor* object;
+    BGSObjectInstance*   pair;
 };
 
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(Form* form, void* value, void* extra, Context* context);
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(TESForm* form, void* value, void* extra, Context* context);
 
-struct Object
+struct Actor
 {
-    void Actor_CheckEquipWornEnchantment(Pair* pair, void* value);
+    void Actor_CheckEquipWornEnchantment(BGSObjectInstance* pair, void* value);
 };
 
 // Only forms of type 0x1d or 0x2b are passed on.
-void Object::Actor_CheckEquipWornEnchantment(Pair* pair, void* value)
+void Actor::Actor_CheckEquipWornEnchantment(BGSObjectInstance* pair, void* value)
 {
-    uint32_t type = pair->form->formType;
+    uint32_t type = pair->pObject->cFormType;
     if (type == 0x1d || type == 0x2b)
     {
         Context context = { this, pair };
-        TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(pair->form, value, pair->extra, &context);
+        TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(pair->pObject, value, pair->spInstanceData, &context);
     }
 }
 }   // namespace ns_Actor_CheckEquipWornEnchantment
@@ -3164,7 +3164,7 @@ bool Actor::CheckCast(MagicItem* apSpell, bool abDualCast, MagicSystem::CannotCa
 namespace ns_Actor_IsCasting {
 struct Owner;
 
-class Slot
+class ActorMagicCaster
 {
 public:
     virtual void Slot0();
@@ -3191,24 +3191,24 @@ public:
     virtual void Slot21();
     virtual uint32_t GetIndex();     // 0xb0
     char pad[0x28 - 8];
-    Owner* owner;           // 0x28
+    Owner* pCurrentSpell;           // 0x28
 };
 
-struct Holder
+struct Actor
 {
     char pad[0x3c8];
-    Slot* slots[4];         // 0x3c8
+    ActorMagicCaster* slots[4];         // 0x3c8
 };
 
-bool Actor_IsCasting(Holder* self, Owner* target)
+bool Actor_IsCasting(Actor* self, Owner* target)
 {
     uint8_t mask = 0;
     bool keepGoing = true;
     for (uint32_t i = 0; i < 4 && keepGoing; ++i) {
-        Slot* slot = self->slots[i];
+        ActorMagicCaster* slot = self->slots[i];
         if (slot) {
             uint32_t index = slot->GetIndex();
-            Owner* o = slot->owner;
+            Owner* o = slot->pCurrentSpell;
             if (o && (!target || o == target))
                 mask |= (uint8_t)(1 << index);
         }
@@ -3349,15 +3349,15 @@ bool Actor::ShouldRestoreActionPoints()
 
 // @f4 0x140e138d0
 namespace ns_Actor_DualCastSpell {
-struct Widget {
+struct MagicItem {
     void** vtable;
 };
 
 struct Target_AIProcess_SetDualCasting;
 
-struct Owner_Actor_DualCastSpell {
+struct Actor {
     void** vtable;
-    void* unk008;
+    void* SourceFiles;
     void* unk010;
     void* unk018;
     void* unk020;
@@ -3379,19 +3379,19 @@ struct Owner_Actor_DualCastSpell {
     void* unk0A0;
     void* unk0A8;
     void* unk0B0;
-    void* unk0B8;
+    void* pParentCell;
     void* unk0C0;
     void* unk0C8;
     void* unk0D0;
     void* unk0D8;
-    void* unk0E0;
+    void* data_pObjectReference;
     void* unk0E8;
-    void* unk0F0;
-    void* unk0F8;
-    void* unk100;
+    void* pLoadedData;
+    void* pInventoryList;
+    void* spExtraList;
     void* unk108;
     void* unk110;
-    void* unk118;
+    void* pPostUpdateDispelList;
     void* unk120;
     void* unk128;
     void* unk130;
@@ -3435,14 +3435,14 @@ struct Owner_Actor_DualCastSpell {
     void* unk260;
     void* unk268;
     void* unk270;
-    void* unk278;
-    void* unk280;
+    void* mLock;
+    void* pSinksA_pBuffer;
     void* unk288;
     void* unk290;
-    void* unk298;
+    void* pPendingRegistersA_pBuffer;
     void* unk2A0;
     void* unk2A8;
-    void* unk2B0;
+    void* pPendingUnregistersA_pBuffer;
     void* unk2B8;
     void* unk2C0;
     void* unk2C8;
@@ -3450,23 +3450,23 @@ struct Owner_Actor_DualCastSpell {
     void* unk2D8;
     void* unk2E0;
     void* unk2E8;
-    void* unk2F0;
-    void* unk2F8;
-    Target_AIProcess_SetDualCasting* target;
-    void* unk308;
-    void* unk310;
-    void* unk318;
-    void* unk320;
-    void* unk328;
-    void* unk330;
-    void* unk338;
+    void* pEditorLocForm;
+    void* pEditorLocation;
+    Target_AIProcess_SetDualCasting* pCurrentProcess;
+    void* pActorMover;
+    void* pSpeakingAnimArchType;
+    void* spMovementController;
+    void* pInitialPackage;
+    void* pCombatController;
+    void* pVendorFaction;
+    void* AVStorage_BaseValuesA_pBuffer;
     void* unk340;
     void* unk348;
-    void* unk350;
+    void* AVStorage_ModifiersA_pBuffer;
     void* unk358;
     void* unk360;
-    void* unk368;
-    void* unk370;
+    void* AVStorage_AVLock;
+    void* pExclusiveBranch;
     void* unk378;
     void* unk380;
     void* unk388;
@@ -3475,35 +3475,35 @@ struct Owner_Actor_DualCastSpell {
     void* unk3A0;
     void* unk3A8;
     void* unk3B0;
-    void* unk3B8;
+    void* AddedSpellsA_ExtendedBuffer_Core_Buffer;
     void* unk3C0;
     void* unk3C8;
     void* unk3D0;
     void* unk3D8;
     void* unk3E0;
-    Widget* widget;
+    MagicItem* widget;
 };
 
-bool Actor_GetCanDualCast(Owner_Actor_DualCastSpell* self);
+bool Actor_GetCanDualCast(Actor* self);
 void AIProcess_SetDualCasting(Target_AIProcess_SetDualCasting* target, uint8_t value);
-bool MagicCaster_CastSpell(void* a, Widget* b, void* c, int d);
+bool MagicCaster_CastSpell(void* a, MagicItem* b, void* c, int d);
 
-bool Actor_DualCastSpell(Owner_Actor_DualCastSpell* self, void* arg)
+bool Actor_DualCastSpell(Actor* self, void* arg)
 {
     if (Actor_GetCanDualCast(self)) {
-        if (self->target) {
+        if (self->pCurrentProcess) {
             if (self->widget) {
-                if (!((bool (*)(Widget*))self->widget->vtable[0x398 / 8])(self->widget))
-                    AIProcess_SetDualCasting(self->target, 1);
+                if (!((bool (*)(MagicItem*))self->widget->vtable[0x398 / 8])(self->widget))
+                    AIProcess_SetDualCasting(self->pCurrentProcess, 1);
             }
         }
-        Widget* widget = self->widget;
-        void* a = ((void* (*)(Owner_Actor_DualCastSpell*, int))self->vtable[0x3e0 / 8])(self, 0);
+        MagicItem* widget = self->widget;
+        void* a = ((void* (*)(Actor*, int))self->vtable[0x3e0 / 8])(self, 0);
         bool result = MagicCaster_CastSpell(a, widget, arg, 0);
-        if (self->target) {
+        if (self->pCurrentProcess) {
             if (self->widget) {
-                if (!((bool (*)(Widget*))self->widget->vtable[0x398 / 8])(self->widget))
-                    AIProcess_SetDualCasting(self->target, result);
+                if (!((bool (*)(MagicItem*))self->widget->vtable[0x398 / 8])(self->widget))
+                    AIProcess_SetDualCasting(self->pCurrentProcess, result);
             }
         }
         return result;
@@ -3521,16 +3521,16 @@ struct Vtbl {
     bool (__fastcall* fn398)(void*);
 };
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x300];
-    void* ptr300;
+    void* pCurrentProcess;
     uint8_t unk308[0xe0];
     void* ptr3e8;
 };
 
-extern "C" void Actor_SetDualCasting(Cls* self, bool flag)
+extern "C" void Actor_SetDualCasting(Actor* self, bool flag)
 {
-    if (self->ptr300 == nullptr)
+    if (self->pCurrentProcess == nullptr)
         return;
     void* p = self->ptr3e8;
     if (p == nullptr)
@@ -3538,7 +3538,7 @@ extern "C" void Actor_SetDualCasting(Cls* self, bool flag)
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(p);
     if (vtbl->fn398(p))
         return;
-    AIProcess_SetDualCasting(self->ptr300, flag);
+    AIProcess_SetDualCasting(self->pCurrentProcess, flag);
 }
 }   // namespace ns_Actor_SetDualCasting
 
@@ -3617,16 +3617,16 @@ void Actor::ApplySpell(SpellItem* apSpell, Actor* apCaster, TESBoundObject* apSo
 
 // @f4 0x140e13c50
 namespace ns_Actor_HasCastableSpell {
-struct Object;
-class Elem1_3e8;
+struct Actor;
+class MagicItem;
 
-struct Object
+struct Actor
 {
 	char pad00[0x3e8];
-	Elem1_3e8* a3e8[1];
+	MagicItem* a3e8[1];
 };
 
-class Elem1_3e8
+class MagicItem
 {
 
 public:
@@ -3736,9 +3736,9 @@ public:
 	virtual unsigned int V103();
 };
 
-unsigned char Actor_HasCastableSpell(Object* apThis, unsigned int auiArg1)
+unsigned char Actor_HasCastableSpell(Actor* apThis, unsigned int auiArg1)
 {
-	Elem1_3e8* v0 = apThis->a3e8[(int)((unsigned int)auiArg1)];
+	MagicItem* v0 = apThis->a3e8[(int)((unsigned int)auiArg1)];
 	if (v0)
 	{
 	unsigned int r0 = v0->V103();
@@ -3757,12 +3757,12 @@ extern "C" void Actor_SetSelectedPower(void* self, void* a);
 extern "C" void* BGSEquipType_GetFormAsEquipType(void* self);
 extern "C" void Actor_DoSetSelectedSpell(void* self, int a, void* b);
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x3e8];
     void* unk3e8[1];
 };
 
-extern "C" void Actor_SetSelectedSpell(Cls* self, int index, void* ptr)
+extern "C" void Actor_SetSelectedSpell(Actor* self, int index, void* ptr)
 {
     int idx = index;
     if (idx == 2) {
@@ -3794,12 +3794,12 @@ extern "C" void Actor_SetSelectedSpell(Cls* self, int index, void* ptr)
 // @f4 0x140e13d30
 namespace ns_Actor_DeselectSpell {
 // The object whose slots are searched.
-struct Self
+struct Actor
 {
     unsigned char pad3e8[0x3e8];
     void* slots[4];        // 0x3e8
     unsigned char pad408[8];
-    void* current;         // 0x410
+    void* pSelectedPower;         // 0x410
 };
 
 // The current holder, with a type byte.
@@ -3809,12 +3809,12 @@ struct Holder
     unsigned char type;    // 0x1a
 };
 
-extern "C" void Actor_ClearFromEquippedItems(Self* self, void* item);
+extern "C" void Actor_ClearFromEquippedItems(Actor* self, void* item);
 extern "C" void MagicCaster_DeselectSpell(void* object);
 extern "C" void MagicItem_Unload(void* item, bool release);
 
 // Removes the item from the active slots and clears the current holder.
-extern "C" void Actor_DeselectSpell(Self* self, void* item)
+extern "C" void Actor_DeselectSpell(Actor* self, void* item)
 {
     if (item == 0)
         return;
@@ -3829,20 +3829,20 @@ extern "C" void Actor_DeselectSpell(Self* self, void* item)
             Actor_ClearFromEquippedItems(self, item);
 
             void** vtable = *(void***)self;
-            void* result = reinterpret_cast<void*(__fastcall*)(Self*, uint32_t)>(
+            void* result = reinterpret_cast<void*(__fastcall*)(Actor*, uint32_t)>(
                 vtable[0x3e0 / 8])(self, i);
             if (result != 0)
                 MagicCaster_DeselectSpell(result);
         }
     }
 
-    Holder* current = (Holder*)self->current;
+    Holder* current = (Holder*)self->pSelectedPower;
     if (current == 0 || current->type != 0x19)
         current = 0;
 
     if ((void*)current == item)
     {
-        self->current = 0;
+        self->pSelectedPower = 0;
         MagicItem_Unload(item, true);
     }
     else if (found)
@@ -3881,7 +3881,7 @@ namespace ns_Actor_IsImmune {
 extern "C" float MagicUtilities_GetImmunityThreshold();
 extern "C" float real_42c80000;
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x58];
     void* vtable58;
 };
@@ -3891,7 +3891,7 @@ struct Obj {
     uint8_t flags16f;
 };
 
-extern "C" int Actor_IsImmune(Cls* self, Obj* obj)
+extern "C" int Actor_IsImmune(Actor* self, Obj* obj)
 {
     Obj* rbx = *reinterpret_cast<Obj**>(reinterpret_cast<uint8_t*>(obj) + 0x20);
     if (rbx != nullptr) {
@@ -4115,21 +4115,21 @@ extern "C" void ActorMagicCaster_DetachCastingArt(void* self, uint8_t arg);
 extern "C" void* MagicCaster_GetSoundHandle(void* self, void* arg);
 extern "C" void BSSoundHandle_Stop(void* self);
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0xb8];
-    void* unk_b8;
+    void* pParentCell;
     uint8_t unk_c0[0x328];
     void* unk_3e8;
 };
 
-extern "C" void Actor_HandleCastingAudioVisuals(Cls* self, int index, uint8_t flag1, uint8_t flag2)
+extern "C" void Actor_HandleCastingAudioVisuals(Actor* self, int index, uint8_t flag1, uint8_t flag2)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
     void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(self);
     if (r == nullptr) {
         return;
     }
-    if (self->unk_b8 == nullptr) {
+    if (self->pParentCell == nullptr) {
         return;
     }
     void** vtbl2 = *reinterpret_cast<void***>(self);
@@ -4489,18 +4489,18 @@ struct Part;
 int AIProcess_GetWardState(Part* part);
 
 // An object with an optional part at +0x300.  src: reasoned name
-struct Owner {
+struct Actor {
     char unknown000[0x300];
-    Part* part;
+    Part* pCurrentProcess;
 
     int Actor_GetWardState();
 };
 
 // Hands the part on when there is one.
-int Owner::Actor_GetWardState()
+int Actor::Actor_GetWardState()
 {
-    if (part)
-        return AIProcess_GetWardState(part);
+    if (pCurrentProcess)
+        return AIProcess_GetWardState(pCurrentProcess);
     return 0;
 }
 }   // namespace ns_Actor_GetWardState
@@ -4510,18 +4510,18 @@ namespace ns_Actor_SetWardState {
 struct Part;
 
 // An object holding an optional part at +0x300.  src: reasoned name
-struct Owner {
+struct Actor {
     char unknown000[0x300];
-    Part* part;
+    Part* pCurrentProcess;
 };
 
 void AIProcess_SetWardState(Part* part);
 
 // Passes the part on when there is one.
-void Actor_SetWardState(Owner* owner)
+void Actor_SetWardState(Actor* owner)
 {
-    if (owner->part)
-        AIProcess_SetWardState(owner->part);
+    if (owner->pCurrentProcess)
+        AIProcess_SetWardState(owner->pCurrentProcess);
 }
 }   // namespace ns_Actor_SetWardState
 
@@ -4643,18 +4643,18 @@ namespace ns_Actor_SetMaxWardPower {
 struct Part;
 
 // An object holding an optional part at +0x300.  src: reasoned name
-struct Owner {
+struct Actor {
     char unknown000[0x300];
-    Part* part;
+    Part* pCurrentProcess;
 };
 
 void AIProcess_SetMaxWardPower(Part* part);
 
 // Passes the part on when there is one.
-void Actor_SetMaxWardPower(Owner* owner)
+void Actor_SetMaxWardPower(Actor* owner)
 {
-    if (owner->part)
-        AIProcess_SetMaxWardPower(owner->part);
+    if (owner->pCurrentProcess)
+        AIProcess_SetMaxWardPower(owner->pCurrentProcess);
 }
 }   // namespace ns_Actor_SetMaxWardPower
 
@@ -4667,14 +4667,14 @@ struct MagicTarget
 };
 
 // Actor  // src: PDB 1.10.155
-struct ActorForMagicTarget
+struct Actor
 {
     char pad[0x110];
     MagicTarget magicTarget;
 };
 
 // Actor::GetMagicTarget  // src: PDB 1.10.155
-MagicTarget* Actor_GetMagicTarget(ActorForMagicTarget* thisActor)
+MagicTarget* Actor_GetMagicTarget(Actor* thisActor)
 {
     if (thisActor != nullptr)
         return &thisActor->magicTarget;
@@ -4747,23 +4747,23 @@ struct ActionDefaults
 };
 
 // Stack image of a TESActionData (ActionInput, then the BGSActionData strings, then TESActionData fields).
-struct ActionDataImage
+struct BGSActionData
 {
     const void* const* vtable;
-    void* source;
-    void* target;
-    BGSAction* action;
-    uint32_t type;
-    uint32_t priority;
-    const char* animEvent;
-    const char* targetEvent;
-    uint32_t unk38;
+    void* spRef;
+    void* spTargetRef;
+    BGSAction* pAction;
+    uint32_t ePriority;
+    uint32_t ActionData;
+    const char* AnimEvent;
+    const char* TargetAnimEvent;
+    uint32_t iResult;
     uint32_t unk3C;
-    void* unk40;
-    void* unk48;
-    uint32_t unk50;
+    void* pSequence;
+    void* pAnimObjIdle;
+    uint32_t uiSequenceIndex;
     uint32_t unk54;
-    uint32_t unk58;
+    uint32_t uiFlags;
     uint32_t unk5C;
 };
 
@@ -4773,11 +4773,11 @@ extern void* BSTSingletonSDMBase_pinstanceS_ActorMediator;
 
 void AIProcess_SetIsSummonedCreature(void* controller, bool enable);
 ActionDefaults* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-void ActionInput_ctor(ActionDataImage* self, uint32_t type, void* source, BGSAction* action, void* target, ActionPriority priority);
+void ActionInput_ctor(BGSActionData* self, uint32_t type, void* source, BGSAction* action, void* target, ActionPriority priority);
 void BSFixedString_ctor(const char** str);
-bool ActorMediator_DoAction(void* processor, ActionDataImage* action);
+bool ActorMediator_DoAction(void* processor, BGSActionData* action);
 
-class ActionOwner
+class Actor
 {
 public:
     void* GetController() const { return *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(this) + 0x300); }
@@ -4787,29 +4787,29 @@ public:
 };
 
 // Queues the default action for this actor; falls back when it cannot be processed.
-void ActionOwner::Actor_StartBeingSummoned()
+void Actor::Actor_StartBeingSummoned()
 {
     void* controller = GetController();
     if (controller)
     {
         AIProcess_SetIsSummonedCreature(controller, true);
-        ActionDataImage data;
+        BGSActionData data;
         BGSAction* action = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->GetDefaultAction();
         ActionPriority priority = { 0.0f };
         ActionInput_ctor(&data, 2, this, action, 0, priority);
-        BSFixedString_ctor(&data.animEvent);
-        BSFixedString_ctor(&data.targetEvent);
+        BSFixedString_ctor(&data.AnimEvent);
+        BSFixedString_ctor(&data.TargetAnimEvent);
         data.vtable = TESActionData_vftable;
-        data.unk40 = 0;
-        data.unk48 = 0;
-        data.unk38 = 0;
-        data.unk50 = 0;
-        data.unk58 = 0;
+        data.pSequence = 0;
+        data.pAnimObjIdle = 0;
+        data.iResult = 0;
+        data.uiSequenceIndex = 0;
+        data.uiFlags = 0;
         if (!ActorMediator_DoAction(BSTSingletonSDMBase_pinstanceS_ActorMediator, &data))
             Actor_BeginSummonBehavior();
         data.vtable = BGSActionData_vftable;
-        reinterpret_cast<BSFixedString*>(&data.targetEvent)->~BSFixedString();
-        reinterpret_cast<BSFixedString*>(&data.animEvent)->~BSFixedString();
+        reinterpret_cast<BSFixedString*>(&data.TargetAnimEvent)->~BSFixedString();
+        reinterpret_cast<BSFixedString*>(&data.AnimEvent)->~BSFixedString();
         reinterpret_cast<ActionInput*>(&data)->ActionInput::~ActionInput();
     }
 }
@@ -4822,9 +4822,9 @@ struct RefPart {
     uint32_t refCount;
 };
 
-struct Entry {
+struct Actor {
     void* field00;
-    void* field08;
+    void* SourceFiles;
     void* field10;
     void* field18;
     RefPart part;
@@ -4934,16 +4934,16 @@ struct Owner {
 };
 
 Lookup* AIProcess_GetCommandingActor(Source* source, uint32_t* scratch);
-void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(Lookup* lookup, Entry** result);
-void Actor_InitCommandedActor(Owner* owner, Entry* entry, uint32_t mode);
+void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(Lookup* lookup, Actor** result);
+void Actor_InitCommandedActor(Owner* owner, Actor* entry, uint32_t mode);
 
 void Actor_BeginSummonBehavior(Owner* self)
 {
     uint32_t scratch;
     Lookup* lookup = AIProcess_GetCommandingActor(self->source, &scratch);
-    Entry* entry = 0;
+    Actor* entry = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(lookup, &entry);
-    Entry* current = entry;
+    Actor* current = entry;
     if (current) {
         Actor_InitCommandedActor(self, current, 0);
         RefPart* part = &current->part;
@@ -5081,56 +5081,56 @@ void Actor::InitCommandedActor(Actor* commander, ActiveEffect* commandEffect)
 
 // @f4 0x140e151d0
 namespace ns_Actor_CleanupCommandedActor {
-struct ByteField {
+struct SpellItem {
     uint8_t unk00[0x1a];
-    uint8_t code;
+    uint8_t cFormType;
 };
 
 struct ReturnedObject {
     uint8_t unk00[0xb8];
-    ByteField* unkB8;
+    SpellItem* unkB8;
 };
 
-struct SubObject {
+struct AIProcess {
     uint8_t unk00[0x20];
-    void* unk20;
+    void* CurrentPackage_pPackage;
 };
 
-struct MainObject {
+struct Actor {
     uint8_t unk00[0x2d0];
-    uint32_t flags;
+    uint32_t m_uFlags;
     uint8_t unk2d4[0x2c];
-    SubObject* subObject;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" {
     extern int BSUntypedPointerHandle_21_5_hNull;
 }
 
-void AIProcess_SetCommandingActor(SubObject* sub, int* value, MainObject* obj, void* arg);
+void AIProcess_SetCommandingActor(AIProcess* sub, int* value, Actor* obj, void* arg);
 ReturnedObject* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-void Actor_RemoveSpell(MainObject* obj, ByteField* field);
+void Actor_RemoveSpell(Actor* obj, SpellItem* field);
 void TESPackage_SetScriptPackage(void* target, int flags);
 
-void Actor_CleanupCommandedActor(MainObject* obj, void* arg)
+void Actor_CleanupCommandedActor(Actor* obj, void* arg)
 {
-    SubObject* first = obj->subObject;
+    AIProcess* first = obj->pCurrentProcess;
     if (first != 0) {
         int value = BSUntypedPointerHandle_21_5_hNull;
         AIProcess_SetCommandingActor(first, &value, obj, arg);
     }
 
-    ByteField* field = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->unkB8;
-    if (field != 0 && field->code == 0x19) {
+    SpellItem* field = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->unkB8;
+    if (field != 0 && field->cFormType == 0x19) {
         Actor_RemoveSpell(obj, field);
     }
 
-    SubObject* second = obj->subObject;
-    if (second != 0 && second->unk20 != 0) {
-        TESPackage_SetScriptPackage(second->unk20, 0);
+    AIProcess* second = obj->pCurrentProcess;
+    if (second != 0 && second->CurrentPackage_pPackage != 0) {
+        TESPackage_SetScriptPackage(second->CurrentPackage_pPackage, 0);
     }
 
-    obj->flags |= 0x10000;
+    obj->m_uFlags |= 0x10000;
 }
 }   // namespace ns_Actor_CleanupCommandedActor
 
@@ -5140,7 +5140,7 @@ struct Part;
 void AIProcess_InvalidateCommandedActorEffect(Part* part);
 
 // An object with an optional part at +0x1f0.  src: reasoned name
-struct Owner {
+struct Actor {
     char unknown000[0x1f0];
     Part* part;
 
@@ -5148,7 +5148,7 @@ struct Owner {
 };
 
 // Hands the part on when there is one.
-void Owner::Actor_InvalidateCommandedActorEffect()
+void Actor::Actor_InvalidateCommandedActorEffect()
 {
     if (part)
         AIProcess_InvalidateCommandedActorEffect(part);
@@ -5170,14 +5170,14 @@ extern "C" uint16_t Actor_GetLevel(void* self);
 extern "C" uint32_t MagicFormulas_GetActorSoulLevel(uint16_t a, uint8_t b);
 extern "C" void TESSoulGem_GetSoulLevelValue(uint32_t value);
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x300];
-    void* unk300;
+    void* pCurrentProcess;
 };
 
-extern "C" void Actor_GetSoul(Cls* self)
+extern "C" void Actor_GetSoul(Actor* self)
 {
-    void* ptr = self->unk300;
+    void* ptr = self->pCurrentProcess;
     uint32_t r;
     if (ptr != nullptr && !AIProcess_GetSoulTrapped(ptr)) {
         uint8_t b = Actor_IsNPC(self);
@@ -5197,14 +5197,14 @@ extern "C" uint8_t Actor_IsNPC(void* self);
 extern "C" uint16_t Actor_GetLevel(void* self);
 extern "C" uint32_t MagicFormulas_GetActorSoulLevel(uint16_t a, uint8_t b);
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x300];
-    void* ptr300;
+    void* pCurrentProcess;
 };
 
-extern "C" uint32_t Actor_GetSoulLevel(Cls* self)
+extern "C" uint32_t Actor_GetSoulLevel(Actor* self)
 {
-    void* p = self->ptr300;
+    void* p = self->pCurrentProcess;
     if (p != nullptr && !AIProcess_GetSoulTrapped(p)) {
         uint8_t b = Actor_IsNPC(self);
         uint16_t a = Actor_GetLevel(self);
@@ -5223,26 +5223,26 @@ bool Actor_TrapSoul()
 
 // @f4 0x140e155b0
 namespace ns_Actor_DispelAlteredStates {
-struct Object;
+struct Actor;
 
 struct Member110_Object
 {
 	char data[0x10];
 };
 
-struct Object
+struct Actor
 {
 	char pad00[0x110];
 	Member110_Object k110;
-	unsigned char u120;
+	unsigned char ucFlags;
 };
 
 void MagicTarget_Dispel_EffectArchetypes(void*, unsigned int, unsigned int);
-unsigned char Actor_GetGhost(Object*);
+unsigned char Actor_GetGhost(Actor*);
 
-void Actor_DispelAlteredStates(Object* apThis, unsigned int auiArg1)
+void Actor_DispelAlteredStates(Actor* apThis, unsigned int auiArg1)
 {
-	if ((apThis->u120 & 2))
+	if ((apThis->ucFlags & 2))
 	{
 	if ((unsigned int)auiArg1 != 0xb)
 	{
@@ -5262,7 +5262,7 @@ void Actor_DispelAlteredStates(Object* apThis, unsigned int auiArg1)
 
 // @f4 0x140e15620
 namespace ns_Actor_PostReanimate {
-struct Object;
+struct Actor;
 struct Object2;
 struct Object3;
 struct Object4;
@@ -5279,7 +5279,7 @@ struct Object7
     virtual unsigned char vf4(void* f);
 };
 
-struct Object
+struct Actor
 {
     virtual void vf0();
     virtual void vf1();
@@ -5576,7 +5576,7 @@ struct Object
     uint8_t pad50[0xe4];
     int m134;
     uint8_t pad138[0x1c8];
-    void* m300;
+    void* pCurrentProcess;
 };
 
 struct Object2
@@ -5634,16 +5634,16 @@ void* AIProcess_GetReanimateSpell(void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void Actor_PostReanimate(Object* apArg1)
+void Actor_PostReanimate(Actor* apArg1)
 {
     void* targetInstance;
     StackObj40 spellInstance;
     StackObj30 tmp3;
     Object4* removeRagdollFunctor;
     unsigned char tmp5;
-    if (apArg1->m300 != 0)
+    if (apArg1->pCurrentProcess != 0)
     {
-        void* result = AIProcess_GetReanimateCaster(apArg1->m300);
+        void* result = AIProcess_GetReanimateCaster(apArg1->pCurrentProcess);
         if (result != 0)
         {
             Actor_SetReanimated(apArg1, 1);
@@ -5660,12 +5660,12 @@ void Actor_PostReanimate(Object* apArg1)
                 }
                 value6 = (Object3*)value4;
             }
-            if (apArg1->m300 != 0)
+            if (apArg1->pCurrentProcess != 0)
             {
-                void* value7 = apArg1->m300;
+                void* value7 = apArg1->pCurrentProcess;
                 targetInstance = 0;
                 void* result5 = AIProcess_GetReanimateCaster(value7);
-                void* result6 = AIProcess_GetReanimateSpell(apArg1->m300);
+                void* result6 = AIProcess_GetReanimateSpell(apArg1->pCurrentProcess);
                 BGSObjectInstance_ctor_TESForm(&spellInstance, result6, 0);
                 BGSObjectInstance_ctor_TESForm(&tmp3, apArg1, 0);
                 BGSEntryPoint_HandleEntryPoint(0x35, result5, &spellInstance, &tmp3, &targetInstance);
@@ -5673,7 +5673,7 @@ void Actor_PostReanimate(Object* apArg1)
                 {
                     Actor_ApplySpell(apArg1, targetInstance, result5, 0);
                 }
-                AIProcess_InvalidateReanimateData(apArg1->m300);
+                AIProcess_InvalidateReanimateData(apArg1->pCurrentProcess);
                 apArg1->vf289();
                 tmp5 = 0;
                 removeRagdollFunctor = 0;
@@ -5940,41 +5940,41 @@ struct ThreadFlagGuard { uint32_t m_saved; };
 
 // One scheduled entry: a remaining time followed by the next entry.
 // src: reasoned name
-struct Entry
+struct CastPowerItem
 {
     uint8_t m_auGap00[8];
-    float m_fTime;       // 0x08
+    float fTimeRemaining;       // 0x08
     uint8_t m_auGap0c[4];
-    Entry* m_pNext;      // 0x10
+    CastPowerItem* pNext;      // 0x10
 };
 
 // The holder whose first list starts at 0x408.  src: reasoned name
-struct Holder
+struct Actor
 {
     uint8_t m_auGap000[0x408];
-    Entry* m_pHead;      // 0x408
+    CastPowerItem* pCastPowerItems;      // 0x408
 };
 
 // src: reasoned name — advances the schedule times, dropping expired entries.
-void Actor_UpdateCastPowers(Holder* self, float amount)
+void Actor_UpdateCastPowers(Actor* self, float amount)
 {
     ThreadFlagGuard guard;
     guard.m_saved = etMemContextS;
     etMemContextS = 0x5c;
 
-    Entry* prev = NULL;
-    Entry* entry = self->m_pHead;
+    CastPowerItem* prev = NULL;
+    CastPowerItem* entry = self->pCastPowerItems;
     while (entry != NULL)
     {
-        float time = entry->m_fTime;
+        float time = entry->fTimeRemaining;
         if (!(time >= 0.0f))
         {
-            Entry* removed = entry;
-            entry = entry->m_pNext;
+            CastPowerItem* removed = entry;
+            entry = entry->pNext;
             if (prev != NULL)
-                prev->m_pNext = entry;
+                prev->pNext = entry;
             else
-                self->m_pHead = entry;
+                self->pCastPowerItems = entry;
 
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5982,9 +5982,9 @@ void Actor_UpdateCastPowers(Holder* self, float amount)
         }
         else
         {
-            entry->m_fTime = time - amount;
+            entry->fTimeRemaining = time - amount;
             prev = entry;
-            entry = entry->m_pNext;
+            entry = entry->pNext;
         }
     }
 
@@ -6013,27 +6013,27 @@ struct MemoryScope
     uint32_t saved;
 };
 
-struct Node
+struct CastPowerItem
 {
     char pad[0x10];
-    Node* next;   // 0x10
+    CastPowerItem* pNext;   // 0x10
 };
 
-struct Owner
+struct Actor
 {
     char pad[0x408];
-    Node* head;   // 0x408
+    CastPowerItem* pCastPowerItems;   // 0x408
 
     void Actor_DeleteCastPowers();
 };
 
-void Owner::Actor_DeleteCastPowers()
+void Actor::Actor_DeleteCastPowers()
 {
     MemoryScope scope(0x5c);
-    while (head)
+    while (pCastPowerItems)
     {
-        Node* node = head;
-        head = node->next;
+        CastPowerItem* node = pCastPowerItems;
+        pCastPowerItems = node->pNext;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(node, false);
@@ -6782,21 +6782,21 @@ namespace ns_Actor_Magic_lambda_d7f70a92_helper_func_cdecl {
 // Drops one reference from the object once it is no longer used.  src: reasoned name
 void MagicItem_Unload(void* self, bool release);
 
-struct Object;
+struct EnchantmentItem;
 
 // The part of the object's virtual table this routine reaches.  src: reasoned name
 struct ObjectVTable {
     void* pad000[0x348 / 8];
-    int (*isBusy)(Object*);      // +0x348
+    int (*isBusy)(EnchantmentItem*);      // +0x348
     void* pad350;
-    int (*isLocked)(Object*);    // +0x358
+    int (*isLocked)(EnchantmentItem*);    // +0x358
 };
 
-struct Object {
+struct EnchantmentItem {
     ObjectVTable* vtable;  // +0x00
 };
 
-int Actor_Magic_lambda_d7f70a92_helper_func_cdecl(Object* self)
+int Actor_Magic_lambda_d7f70a92_helper_func_cdecl(EnchantmentItem* self)
 {
     if (self && self->vtable->isBusy(self) == 0 && self->vtable->isLocked(self) == 0)
         MagicItem_Unload(self, true);
@@ -9065,7 +9065,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -9076,7 +9076,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_29703125(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_29703125(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_29703125(items, argument);
@@ -9154,17 +9154,17 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9b0fc83f(PointerL
 
 // @f4 0x140e179e0
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe {
-struct BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Target
+struct FindEquippedWeaponMagicItemFunctor
 {
     void*    key;   // 0x00
     uint8_t  unk08[0x10];
-    void*    unk18; // 0x18
+    void*    pFoundMagic; // 0x18
 };
 
 struct BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Entry
 {
     bool BGSInventoryItem_IsEquipped_uint(int32_t mode);
-    void BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Target* target);
+    void BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(FindEquippedWeaponMagicItemFunctor* target);
 
     void*    key;   // 0x00
     uint64_t unk08;
@@ -9179,16 +9179,16 @@ enum BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Res
 // The visitor: merges matching active entries into the target, and stops once the target is filled.
 struct BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Visitor
 {
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Target* target;
+    FindEquippedWeaponMagicItemFunctor* target;
 
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Result operator()(BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Entry* entry) const
     {
         if (entry->BGSInventoryItem_IsEquipped_uint(0))
         {
-            BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe_Target* t = target;
+            FindEquippedWeaponMagicItemFunctor* t = target;
             if (entry->key == t->key)
                 entry->BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(t);
-            return t->unk18 == NULL ? kContinue : kStop;
+            return t->pFoundMagic == NULL ? kContinue : kStop;
         }
         return kContinue;
     }
@@ -9231,7 +9231,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -9242,7 +9242,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_b12e2cbe(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_b12e2cbe(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(items, argument);
@@ -9524,7 +9524,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -9535,7 +9535,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_a16fca6a(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_a16fca6a(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a(items, argument);
@@ -9720,7 +9720,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -9731,7 +9731,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_434d2c2d(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_434d2c2d(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_434d2c2d(items, argument);
@@ -9968,7 +9968,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -9979,7 +9979,7 @@ struct Collection {
 void BSTArray_ForEach_FindEquippedExtraFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_FindEquippedExtraFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_FindEquippedExtraFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_FindEquippedExtraFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_FindEquippedExtraFunctor(items, argument);
@@ -9996,7 +9996,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -10010,7 +10010,7 @@ struct Source {
 void BSTArray_ForEach_CanCastWornEnchantmentVisitor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_CanCastWornEnchantmentVisitor(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_CanCastWornEnchantmentVisitor(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -10030,7 +10030,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -10044,7 +10044,7 @@ struct Source {
 void BSTArray_ForEach_CheckSummonedActorEffect(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_CheckSummonedActorEffect(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_CheckSummonedActorEffect(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -10056,7 +10056,7 @@ void MagicTarget_ForEachActiveEffect_CheckSummonedActorEffect(Source* source, Ar
 
 // @f4 0x140e18120
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -10064,27 +10064,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -10093,7 +10093,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_c73d6c71_lambda_1431b975
 
@@ -10109,16 +10109,16 @@ struct Target {
     Inner* inner;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
@@ -10129,13 +10129,13 @@ struct Holder {
 uint32_t BGSInventoryList_IsQuestObjectFunctor_operator_call(void* owner, Target* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
         Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
+        uint32_t count = record->i_count;
+        target->field_00 = record->pObj;
         if (target->inner)
             target->inner->limit = count < 1 ? 1 : count;
         result = BGSInventoryList_IsQuestObjectFunctor_operator_call(holder->owner, holder->target);
@@ -10143,13 +10143,13 @@ inline uint32_t ApplyRecord(Record* record, Holder* holder)
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_49856243(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_49856243(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -10496,15 +10496,15 @@ extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a(void* self, void* param);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
-struct TESObjectREFR_ForEachEquippedItem_FindEquippedObjFunctor_Struct
+struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* unkf8;
+    void* pInventoryList;
 };
 
-extern "C" void TESObjectREFR_ForEachEquippedItem_DispelWornItemEnchantsVisitor(TESObjectREFR_ForEachEquippedItem_FindEquippedObjFunctor_Struct* self, void* param)
+extern "C" void TESObjectREFR_ForEachEquippedItem_DispelWornItemEnchantsVisitor(TESObjectREFR* self, void* param)
 {
-    void* p = self->unkf8;
+    void* p = self->pInventoryList;
     if (p != nullptr)
     {
         void* rbx = (uint8_t*)p + 0x78;
@@ -10525,15 +10525,15 @@ extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(void* self, void* param);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
-struct TESObjectREFR_ForEachEquippedItem_FindEquippedObjFunctor_Struct
+struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* unkf8;
+    void* pInventoryList;
 };
 
-extern "C" void TESObjectREFR_ForEachEquippedItem_FindEquippedWeaponMagicItemFunctor(TESObjectREFR_ForEachEquippedItem_FindEquippedObjFunctor_Struct* self, void* param)
+extern "C" void TESObjectREFR_ForEachEquippedItem_FindEquippedWeaponMagicItemFunctor(TESObjectREFR* self, void* param)
 {
-    void* p = self->unkf8;
+    void* p = self->pInventoryList;
     if (p != nullptr)
     {
         void* rbx = (uint8_t*)p + 0x78;
@@ -10563,7 +10563,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_de079bdf(void* process, const void* c
 
 // @f4 0x140e18bb0
 namespace ns_Actor_ForEachMagicCaster_CheckCastMagicCasterVisitor {
-class Handler
+class ActorMagicCaster
 {
 public:
     virtual void unknown000();
@@ -10580,36 +10580,36 @@ public:
     virtual bool unknown058(uint64_t key, uint8_t flag, uint32_t third, uint64_t value, uint8_t fifth);
 };
 
-struct Object
+struct Actor
 {
     uint8_t unknown000[0x3c8];
-    Handler* handlers[4];
+    ActorMagicCaster* handlers[4];
 };
 
-struct Result
+struct CheckCastMagicCasterVisitor
 {
-    uint64_t key;
-    uint8_t state;
-    uint8_t flag;
+    uint64_t pSpell;
+    uint8_t bCastOK;
+    uint8_t bDualCast;
     uint8_t unknown00a[0x6];
-    uint64_t value;
+    uint64_t pReason;
 };
 
-void Actor_ForEachMagicCaster_CheckCastMagicCasterVisitor(Object* object, Result* result)
+void Actor_ForEachMagicCaster_CheckCastMagicCasterVisitor(Actor* object, CheckCastMagicCasterVisitor* result)
 {
     bool proceed = true;
     for (uint32_t index = 0; index < 4; ++index)
     {
         if (!proceed)
             break;
-        Handler* handler = object->handlers[index];
+        ActorMagicCaster* handler = object->handlers[index];
         if (handler)
         {
-            uint64_t value = result->value;
-            bool ok = handler->unknown058(result->key, result->flag, 0, value, 0);
-            result->state = ok;
+            uint64_t value = result->pReason;
+            bool ok = handler->unknown058(result->pSpell, result->bDualCast, 0, value, 0);
+            result->bCastOK = ok;
         }
-        proceed = (result->state == 0);
+        proceed = (result->bCastOK == 0);
     }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_CheckCastMagicCasterVisitor
@@ -10743,23 +10743,23 @@ extern "C" void Actor_ForEachMagicCaster_ReAddCasterLightsVisitor(void* self, vo
 
 // @f4 0x140e18d70
 namespace ns_Actor_ForEachMagicCaster_UpdateMagicCasterVisitor {
-class Child
+class ActorMagicCaster
 {
 public:
     virtual void Slot0();
     virtual void SetValue(float value);
 };
 
-class Owner
+class Actor
 {
 public:
     void Actor_ForEachMagicCaster_UpdateMagicCasterVisitor(const float* value);
 
     char pad00[0x3c8];
-    Child* children[4];   // 0x3c8
+    ActorMagicCaster* children[4];   // 0x3c8
 };
 
-void Owner::Actor_ForEachMagicCaster_UpdateMagicCasterVisitor(const float* value)
+void Actor::Actor_ForEachMagicCaster_UpdateMagicCasterVisitor(const float* value)
 {
     for (int i = 0; i < 4; ++i)
     {
@@ -10775,34 +10775,34 @@ int CastPermanentMagicFunctor_operator_call(void* a, void* b);
 
 struct Node;
 
-struct Entry {
+struct SpellItem {
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
 };
 
-struct EntryArray {
-    Entry** items;
+struct SpellData {
+    SpellItem** pSpellsA;
     uint8_t unk08[0x10];
-    uint32_t count;
+    uint32_t uiNumSpells;
 };
 
-struct Holder {
+struct TESSpellList {
     void* unk00;
-    EntryArray* list;
+    SpellData* pSpellData;
 };
 
-void TESSpellList_ForEachSpellItem_CastPermanentMagicFunctor(Holder* holder, void* target)
+void TESSpellList_ForEachSpellItem_CastPermanentMagicFunctor(TESSpellList* holder, void* target)
 {
-    EntryArray* list = holder->list;
+    SpellData* list = holder->pSpellData;
     if (list == 0)
         return;
 
-    uint32_t count = list->count;
+    uint32_t count = list->uiNumSpells;
     uint32_t index = 0;
     if (count != 0) {
         do {
-            int result = CastPermanentMagicFunctor_operator_call(target, holder->list->items[index]);
+            int result = CastPermanentMagicFunctor_operator_call(target, holder->pSpellData->pSpellsA[index]);
             index = (result != 1) ? count : index;
             ++index;
         } while (index < count);
@@ -10935,41 +10935,41 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraFunct
 
 // @f4 0x140e18ea0
 namespace ns_BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor {
-struct Node {
+struct Stack {
     char pad0[0x10];
-    Node* next;
-    void* key;
+    Stack* spNextStack;
+    void* spExtra;
     char pad1[0x4];
-    uint16_t mask;
+    uint16_t usFlags;
 };
 
-struct Visitor {
-    void* vptr;
-    void* target;
-    uint32_t bit;
-    void* result;
-    void* (*fn)(Visitor*, Node*);
+struct FindEquippedWeaponMagicItemFunctor {
+    void* Object_pObject;
+    void* Object_spInstanceData;
+    uint32_t SlotIndex;
+    void* pFoundMagic;
+    void* (*fn)(FindEquippedWeaponMagicItemFunctor*, Stack*);
 };
 
-struct Owner {
-    void* pad;
-    Node* head;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
 void* ExtraDataList_GetInstanceData(void* p);
 
-int BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(Owner* self, Visitor* v)
+int BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(BGSInventoryItem* self, FindEquippedWeaponMagicItemFunctor* v)
 {
     int result = 1;
-    Node* node = self->head;
+    Stack* node = self->spStackData;
     do {
         if (!node)
             break;
-        void* target = v->target;
-        if (ExtraDataList_GetInstanceData(node->key) == target && (node->mask & (1 << v->bit)))
-            v->result = v->fn(v, node);
-        node = node->next;
-        result = v->result == 0;
+        void* target = v->Object_spInstanceData;
+        if (ExtraDataList_GetInstanceData(node->spExtra) == target && (node->usFlags & (1 << v->SlotIndex)))
+            v->pFoundMagic = v->fn(v, node);
+        node = node->spNextStack;
+        result = v->pFoundMagic == 0;
     } while (result == 1);
     return result;
 }
@@ -11193,26 +11193,26 @@ namespace ns_FindEquippedExtraFunctor_ctor {
 extern "C" void BGSObjectInstance_ctor(void* aSelf, void* a2);
 
 // The value passed by value.  src: reasoned name
-struct IntRef
+struct BGSInventoryEquipSlotIndex
 {
-    int m_iValue;
+    int uiSlotIndex;
 };
 
 // The object being initialised.  src: reasoned name
-struct Owner
+struct FindEquippedExtraFunctor
 {
     char pad000[0x10];
-    int m_i10;    // 0x10
+    int SlotIndex;    // 0x10
     char pad014[0x04];
-    void* m_p18;  // 0x18
+    void* pExtra;  // 0x18
 };
 
 // Initialises the object.  src: reasoned name
-Owner* FindEquippedExtraFunctor_ctor(Owner* self, void* arObject, IntRef aSlotIndex)
+FindEquippedExtraFunctor* FindEquippedExtraFunctor_ctor(FindEquippedExtraFunctor* self, void* arObject, BGSInventoryEquipSlotIndex aSlotIndex)
 {
     BGSObjectInstance_ctor(self, arObject);
-    self->m_i10 = aSlotIndex.m_iValue;
-    self->m_p18 = NULL;
+    self->SlotIndex = aSlotIndex.uiSlotIndex;
+    self->pExtra = NULL;
     return self;
 }
 }   // namespace ns_FindEquippedExtraFunctor_ctor
@@ -11220,30 +11220,30 @@ Owner* FindEquippedExtraFunctor_ctor(Owner* self, void* arObject, IntRef aSlotIn
 // @f4 0x140e19380
 namespace ns_FindEquippedWeaponMagicItemFunctor_ctor {
 // A 32-bit id passed by value.
-struct LocalId
+struct BGSInventoryEquipSlotIndex
 {
-    int32_t value;
+    int32_t uiSlotIndex;
 };
 
-struct Object;
-void BGSObjectInstance_ctor(Object* object, void* a, LocalId b, void* c); // base constructor
+struct FindEquippedWeaponMagicItemFunctor;
+void BGSObjectInstance_ctor(FindEquippedWeaponMagicItemFunctor* object, void* a, BGSInventoryEquipSlotIndex b, void* c); // base constructor
 
-struct Object
+struct FindEquippedWeaponMagicItemFunctor
 {
-    Object* FindEquippedWeaponMagicItemFunctor_ctor(void* a, LocalId b, void* c); // constructor
+    FindEquippedWeaponMagicItemFunctor* FindEquippedWeaponMagicItemFunctor_ctor(void* a, BGSInventoryEquipSlotIndex b, void* c); // constructor
 
     uint8_t unk00[0x10];
-    LocalId unk10; // 0x10
-    void*   unk18; // 0x18
-    void*   unk20; // 0x20
+    BGSInventoryEquipSlotIndex SlotIndex; // 0x10
+    void*   pFoundMagic; // 0x18
+    void*   CheckFn; // 0x20
 };
 
-Object* Object::FindEquippedWeaponMagicItemFunctor_ctor(void* a, LocalId b, void* c)
+FindEquippedWeaponMagicItemFunctor* FindEquippedWeaponMagicItemFunctor::FindEquippedWeaponMagicItemFunctor_ctor(void* a, BGSInventoryEquipSlotIndex b, void* c)
 {
     BGSObjectInstance_ctor(this, a, b, c);
-    unk18 = NULL;
-    unk20 = c;
-    unk10 = b;
+    pFoundMagic = NULL;
+    CheckFn = c;
+    SlotIndex = b;
     return this;
 }
 }   // namespace ns_FindEquippedWeaponMagicItemFunctor_ctor
@@ -13484,63 +13484,63 @@ unsigned long long BGSRefAlias_QAliasSpellArray(unsigned long long key)
 
 // @f4 0x140e1ae30
 namespace ns_CheckCastMagicCasterVisitor_QCastOK {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+struct CheckCastMagicCasterVisitor {
+    uint64_t pSpell;
+    uint8_t bCastOK;
 };
 
-unsigned int CheckCastMagicCasterVisitor_QCastOK(UnkObject* self) {
-    return self->unk08;
+unsigned int CheckCastMagicCasterVisitor_QCastOK(CheckCastMagicCasterVisitor* self) {
+    return self->bCastOK;
 }
 }   // namespace ns_CheckCastMagicCasterVisitor_QCastOK
 
 // @f4 0x140e1ae40
 namespace ns_IsCastingMagicCasterVisitor_QCastersCasting {
-struct UnkObject {
-    uint64_t unk00;
+struct IsCastingMagicCasterVisitor {
+    uint64_t pSpell;
     uint16_t unk08;
-    uint8_t unk0A;
+    uint8_t ucCastersCasting;
 };
 
-unsigned int IsCastingMagicCasterVisitor_QCastersCasting(UnkObject* self) {
-    return self->unk0A;
+unsigned int IsCastingMagicCasterVisitor_QCastersCasting(IsCastingMagicCasterVisitor* self) {
+    return self->ucCastersCasting;
 }
 }   // namespace ns_IsCastingMagicCasterVisitor_QCastersCasting
 
 // @f4 0x140e1ae50
 namespace ns_EffectSetting_QEquipAbility {
-struct Obj {
+struct EffectSetting {
     char m_pad_0x0[0x148];
-    void* m_value;
+    void* data_pEquipAbility;
 };
 
-void* EffectSetting_QEquipAbility(Obj* self) { return self->m_value; }
+void* EffectSetting_QEquipAbility(EffectSetting* self) { return self->data_pEquipAbility; }
 }   // namespace ns_EffectSetting_QEquipAbility
 
 // @f4 0x140e1ae60
 namespace ns_FindEquippedExtraFunctor_QExtra {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
+struct FindEquippedExtraFunctor {
+    uint64_t Object_pObject;
+    uint64_t Object_spInstanceData;
     uint64_t unk10;
-    void* unk18;
+    void* pExtra;
 };
 
-void* FindEquippedExtraFunctor_QExtra(UnkObject* self) {
-    return self->unk18;
+void* FindEquippedExtraFunctor_QExtra(FindEquippedExtraFunctor* self) {
+    return self->pExtra;
 }
 }   // namespace ns_FindEquippedExtraFunctor_QExtra
 
 // @f4 0x140e1ae70
 namespace ns_HasSpellVisitor_QFound {
-struct UnkObject {
+struct HasSpellVisitor {
     uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+    uint64_t pSearch;
+    uint8_t bFound;
 };
 
-unsigned int HasSpellVisitor_QFound(UnkObject* self) {
-    return self->unk10;
+unsigned int HasSpellVisitor_QFound(HasSpellVisitor* self) {
+    return self->bFound;
 }
 }   // namespace ns_HasSpellVisitor_QFound
 
@@ -13576,7 +13576,7 @@ int BGSNewVoicePowerEvent_QIndex(void)
 
 // @f4 0x140e1aeb0
 namespace ns_IsCastingMagicCasterVisitor_QIsCasting {
-struct Record
+struct IsCastingMagicCasterVisitor
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -13586,13 +13586,13 @@ struct Record
     unsigned char unk05;
     unsigned char unk06;
     unsigned char unk07;
-    unsigned char unk08;
-    unsigned char unk09;
-    unsigned char unk0a;
+    unsigned char bIgnoreReadyState;
+    unsigned char bFindAllCasters;
+    unsigned char ucCastersCasting;
 };
-bool IsCastingMagicCasterVisitor_QIsCasting(const Record* record, unsigned char mask)
+bool IsCastingMagicCasterVisitor_QIsCasting(const IsCastingMagicCasterVisitor* record, unsigned char mask)
 {
-    return (record->unk0a & mask) != 0;
+    return (record->ucCastersCasting & mask) != 0;
 }
 }   // namespace ns_IsCastingMagicCasterVisitor_QIsCasting
 
@@ -13600,88 +13600,88 @@ bool IsCastingMagicCasterVisitor_QIsCasting(const Record* record, unsigned char 
 namespace ns_IngredientItem_QKnownEffectFlags {
 // IngredientItem_QKnownEffectFlags: returns the 16-bit value at +0x180.
 // src: reasoned (name unknown)
-struct Object {
+struct IngredientItem {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t ObjectTemplate_ItemA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t PreviewTransform_pTransform;  // 58
+    uint64_t SoundTagComponent;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t strFullName;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
+    uint64_t pKeywordsA;  // 88
     uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t listOfEffects_pBuffer;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pAVEffectSetting;  // B8
     uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
+    uint64_t spPreloadedItem;  // C8
     uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
+    uint64_t cModel;  // D8
+    uint64_t pTexturesA;  // E0
+    uint64_t pMaterialsA;  // E8
+    uint64_t pAddonsA;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
+    uint64_t pSwapForm;  // 100
     uint64_t unk108;  // 108
     uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t TextureName;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
+    uint64_t pEquipSlot;  // 138
     uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
+    uint64_t pData;  // 148
     uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
+    uint64_t pPickupSound;  // 158
+    uint64_t pPutdownSound;  // 160
     uint64_t unk168;  // 168
     uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint16_t value;  // 180
+    uint64_t data;  // 178
+    uint16_t gamedata_usKnownEffectFlags;  // 180
 
     uint16_t IngredientItem_QKnownEffectFlags();
 };
 
-uint16_t Object::IngredientItem_QKnownEffectFlags()
+uint16_t IngredientItem::IngredientItem_QKnownEffectFlags()
 {
-    return value;
+    return gamedata_usKnownEffectFlags;
 }
 }   // namespace ns_IngredientItem_QKnownEffectFlags
 
 // @f4 0x140e1aed0
 namespace ns_FindEquippedWeaponMagicItemFunctor_QMagicFound {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
+struct FindEquippedWeaponMagicItemFunctor {
+    uint64_t Object_pObject;
+    uint64_t Object_spInstanceData;
     uint64_t unk10;
-    void* unk18;
+    void* pFoundMagic;
 };
 
-void* FindEquippedWeaponMagicItemFunctor_QMagicFound(UnkObject* self) {
-    return self->unk18;
+void* FindEquippedWeaponMagicItemFunctor_QMagicFound(FindEquippedWeaponMagicItemFunctor* self) {
+    return self->pFoundMagic;
 }
 }   // namespace ns_FindEquippedWeaponMagicItemFunctor_QMagicFound
 
 // @f4 0x140e1aee0
 namespace ns_TESSpellList_QSpellCount {
-struct Obj {
+struct TESSpellList {
     char m_pad_0x0[0x8];
-    char* m_value;
+    char* pSpellData;
 };
 
-int TESSpellList_QSpellCount(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x18) : 0; }
+int TESSpellList_QSpellCount(TESSpellList* self) { return self->pSpellData ? *(int*)(self->pSpellData + 0x18) : 0; }
 }   // namespace ns_TESSpellList_QSpellCount
 
 // @f4 0x140e1aef0

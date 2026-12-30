@@ -975,16 +975,16 @@ struct HashTable {
 };
 
 // The two qwords copied out of a found node.  src: reasoned name
-struct LookupOut {
+struct BGSFormChanges {
     void* m_pValue0;  // +0x00
-    void* m_pValue1;  // +0x08
+    void* UnloadedFormBuffer;  // +0x08
 };
 
 // Hashes the 32-bit key.  src: reasoned name
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* puiHash, uint32_t uiKey, uint32_t uiSeed);
 
 // Looks the key up and copies its two payload pointers out.  src: reasoned name
-bool BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(HashTable* pTable, uint32_t* pKey, LookupOut* pOut)
+bool BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(HashTable* pTable, uint32_t* pKey, BGSFormChanges* pOut)
 {
     uint32_t uiHash;
     BSCRC32_GenerateCRC_2(&uiHash, *pKey, 0);
@@ -1017,7 +1017,7 @@ bool BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(HashTable* pTable, uint32
     if (bFound)
     {
         pOut->m_pValue0 = pFound->m_pValue0;
-        pOut->m_pValue1 = pFound->m_pValue1;
+        pOut->UnloadedFormBuffer = pFound->m_pValue1;
     }
     return bFound;
 }

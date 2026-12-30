@@ -37,9 +37,9 @@ uint64_t * hkxAttributeHolder_findAttributeGroupByName(int64_t self,int64_t name
 
 // @f4 0x141a87cc0
 namespace ns_hkxAttributeGroup_ctor_hkxAttributeHolder {
-struct Object;
+struct hkxAttributeGroup;
 
-struct Object
+struct hkxAttributeGroup
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -50,7 +50,7 @@ struct Object
 void hkStringPtr_ctor(void*, void*);
 void hkxAttributeGroup_operator_assign(void*, void*);
 
-void* hkxAttributeGroup_ctor_hkxAttributeHolder(Object* apArg1, void* apArg2)
+void* hkxAttributeGroup_ctor_hkxAttributeHolder(hkxAttributeGroup* apArg1, void* apArg2)
 {
     hkStringPtr_ctor(apArg1, apArg2);
     apArg1->m8 = 0;

@@ -23,7 +23,7 @@
 
 // @f4 0x1407779a0
 namespace ns_PathingDoor_dtor {
-struct Member18
+struct BSPathingLocation
 {
 	char data[0x30];
 };
@@ -33,22 +33,22 @@ struct Member48
 	char data[0x8];
 };
 
-struct Object
+struct PathingDoor
 {
 	void** pVtable;
 	char pad08[0x10];
-	Member18 k18;
-	Member48 k48;
+	BSPathingLocation ThisSideDoorLoc;
+	Member48 OtherSideDoorLoc;
 };
 extern void* PathingDoor_vftable[];
 void BSPathingLocation_dtor(void* apThis);
 extern void* BSPathingDoor_vftable[];
 
-void PathingDoor_dtor(Object* apThis)
+void PathingDoor_dtor(PathingDoor* apThis)
 {
 	apThis->pVtable = PathingDoor_vftable;
-	BSPathingLocation_dtor(&apThis->k48);
-	BSPathingLocation_dtor(&apThis->k18);
+	BSPathingLocation_dtor(&apThis->OtherSideDoorLoc);
+	BSPathingLocation_dtor(&apThis->ThisSideDoorLoc);
 	apThis->pVtable = BSPathingDoor_vftable;
 }
 }   // namespace ns_PathingDoor_dtor
@@ -150,19 +150,19 @@ void PathingDoor::Save(Stream* stream)
 namespace ns_PathingDoor_Read {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct Object
+struct PathingDoor
 {
     uint8_t unknown000[0x10];
     uint8_t unknown010;
     uint8_t unknown011[0x3];
-    uint32_t unknown014;
+    uint32_t hDoor;
     uint8_t unknown018[0x2a];
-    uint8_t unknown042;
+    uint8_t ThisSideDoorLoc_uiFlags;
     uint8_t unknown043[0x2f];
-    uint8_t unknown072;
+    uint8_t OtherSideDoorLoc_uiFlags;
 };
 
-struct Source
+struct BSPathingStreamRead
 {
     virtual void unknown000() {}
     virtual void unknown008() {}
@@ -179,12 +179,12 @@ struct Source
     virtual void unknown060(uint8_t* data) {}
 };
 
-void PathingDoor_Read(Object* object, Source* source)
+void PathingDoor_Read(PathingDoor* object, BSPathingStreamRead* source)
 {
     source->unknown060(&object->unknown010);
-    object->unknown042 |= 2;
-    object->unknown072 |= 2;
-    object->unknown014 = BSUntypedPointerHandle_21_5_hNull;
+    object->ThisSideDoorLoc_uiFlags |= 2;
+    object->OtherSideDoorLoc_uiFlags |= 2;
+    object->hDoor = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_PathingDoor_Read
 
@@ -456,18 +456,18 @@ struct RefData {
 };
 RefData* TESObjectREFR_GetLinkedDoorTeleportRotation(TESObjectREFR* reference);
 
-struct LinkedRef {
+struct PathingDoor {
     bool PathingDoor_GetThisSideHeading(uint32_t* value);
 
     uint8_t unk00[0x10];
-    uint32_t formID;
-    uint32_t handle;
+    uint32_t DoorID;
+    uint32_t hDoor;
 };
 
 // Resolves the cached handle once, then reads the referenced object's value.
-bool LinkedRef::PathingDoor_GetThisSideHeading(uint32_t* value) {
-    if (handle == BSUntypedPointerHandle_21_5_hNull) {
-        TESObjectREFR* form = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, formID);
+bool PathingDoor::PathingDoor_GetThisSideHeading(uint32_t* value) {
+    if (hDoor == BSUntypedPointerHandle_21_5_hNull) {
+        TESObjectREFR* form = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, DoorID);
         TESObjectREFR* reference = 0;
         if (form) {
             reference = form->formType == 0x40 ? form : 0;
@@ -478,9 +478,9 @@ bool LinkedRef::PathingDoor_GetThisSideHeading(uint32_t* value) {
         } else {
             BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&created, reference);
         }
-        handle = created;
+        hDoor = created;
     }
-    uint32_t current = handle;
+    uint32_t current = hDoor;
     TESObjectREFR* found = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&current, &found);
     TESObjectREFR* reference = found;
@@ -1591,9 +1591,9 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
-struct Member_BSPathingLocation_dtor
+struct BSPathingLocation
 {
-	~Member_BSPathingLocation_dtor() throw();
+	~BSPathingLocation() throw();
 	char data[0x10];
 };
 
@@ -1619,9 +1619,9 @@ public:
 
 	void* PathingDoor_scalar_deleting_dtor(uint32_t flags);
 
-	Member_BSPathingLocation_dtor first;     // 0x18
+	BSPathingLocation first;     // 0x18
 	char pad28[0x20];
-	Member_BSPathingLocation_dtor second;    // 0x48
+	BSPathingLocation second;    // 0x48
 };
 
 void* PathingDoor::PathingDoor_scalar_deleting_dtor(uint32_t flags)

@@ -276,10 +276,10 @@ __forceinline void ResetMap(FloatMap*& map)
 }
 
 struct TintEntry;
-class TintEntries : public BSTArrayHeapAllocator, public BSTArrayBase
+class Entries : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    __forceinline TintEntries() throw() { Clear(); size = 0; }
+    __forceinline Entries() throw() { Clear(); size = 0; }
     void Clear() { if (data) size = 0; }
     void BGSCharacterTint_Entries_Add(TintEntry*, void*);   // Add
 };
@@ -413,7 +413,7 @@ public:
     unsigned char uiBodyTintColorA;       // 0x2ed
     void* pRelationshipA;                 // 0x2f0
     FloatMap* pMorphSliderValues;         // 0x2f8
-    TintEntries* pTintingData;            // 0x300
+    Entries* pTintingData;            // 0x300
 };
 static_assert(sizeof(TESNPC) == 0x308, "TESNPC layout");
 static_assert(sizeof(FloatMap) == 0x30, "map layout");
@@ -759,7 +759,7 @@ bool TESNPC::Load(TESFile* apFile)
                 TintEntry* entry = BGSCharacterTint_Entry_CreateFromHeader(uiheader);
                 if (!pTintingData) {
                     pCurrentEntry = entry;
-                    TintEntries* const created = new TintEntries();
+                    Entries* const created = new Entries();
                     entry = pCurrentEntry;
                     pTintingData = created;
                 } else {

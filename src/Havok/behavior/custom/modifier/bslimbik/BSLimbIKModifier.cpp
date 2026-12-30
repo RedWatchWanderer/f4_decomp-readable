@@ -222,52 +222,52 @@ extern "C" char BSLimbIKModifier_vftable[];
 extern "C" void hkbNode_ctor_hkFinishLoadedObjectFlag(void* aSelf, int a2);
 
 // The mode passed by value.  src: reasoned name
-struct IntRef
+struct hkFinishLoadedObjectFlag
 {
-    int m_value;  // 0x00
+    int m_finishing;  // 0x00
 };
 
 // The modifier object.  src: reasoned name
-struct Self
+struct BSLimbIKModifier
 {
     void* m_pVtbl;           // 0x00
     char pad008[0x3b];
-    unsigned char m_b43;     // 0x43
+    unsigned char m_type;     // 0x43
     char pad044[0x34];
-    void* m_p78;             // 0x78
+    void* m_pSkeletonMemory;             // 0x78
 };
 
 // Initialises the limb IK modifier.
 // src: reasoned name
-Self* BSLimbIKModifier_ctor_hkFinishLoadedObjectFlag(Self* self, IntRef flag)
+BSLimbIKModifier* BSLimbIKModifier_ctor_hkFinishLoadedObjectFlag(BSLimbIKModifier* self, hkFinishLoadedObjectFlag flag)
 {
-    hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_value);
+    hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_finishing);
     self->m_pVtbl = BSLimbIKModifier_vftable;
-    self->m_p78 = NULL;
-    if (flag.m_value != 0)
-        self->m_b43 = 0x73;
+    self->m_pSkeletonMemory = NULL;
+    if (flag.m_finishing != 0)
+        self->m_type = 0x73;
     return self;
 }
 }   // namespace ns_BSLimbIKModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f6acb0
 namespace ns_BSLimbIKModifier_activate {
-struct Obj {
+struct BSLimbIKModifier {
     char m_pad_0x0[0x5c];
-    int m_value;
+    int m_currentAngle;
 };
 
-void BSLimbIKModifier_activate(Obj* self) { self->m_value = 0; }
+void BSLimbIKModifier_activate(BSLimbIKModifier* self) { self->m_currentAngle = 0; }
 }   // namespace ns_BSLimbIKModifier_activate
 
 // @f4 0x141f6acc0
 namespace ns_BSLimbIKModifier_deactivate {
-struct Obj {
+struct BSLimbIKModifier {
     char m_pad_0x0[0x70];
-    int m_value;
+    int m_timeStep;
 };
 
-void BSLimbIKModifier_deactivate(Obj* self) { self->m_value = 0; }
+void BSLimbIKModifier_deactivate(BSLimbIKModifier* self) { self->m_timeStep = 0; }
 }   // namespace ns_BSLimbIKModifier_deactivate
 
 // @f4 0x141f6acd0
@@ -353,25 +353,25 @@ void BSLimbIKModifier_update(Record* record, unsigned int context, float value)
 
 // @f4 0x141f6bf10
 namespace ns_BSLimbIKModifier_ctor_2 {
-struct Object;
+struct BSLimbIKModifier;
 struct Arg1;
 
-struct Object
+struct BSLimbIKModifier
 {
 	void** pVtable;
 	char pad08[0x48];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned short u60;
-	unsigned short u62;
-	unsigned int u64;
-	unsigned int u68;
-	unsigned int u6c;
-	unsigned int u70;
+	unsigned int m_limitAngleDegrees;
+	unsigned int m_currentAngle;
+	unsigned short m_startBoneIndex;
+	unsigned short m_endBoneIndex;
+	unsigned int m_gain;
+	unsigned int m_boneRadius;
+	unsigned int m_castOffset;
+	unsigned int m_timeStep;
 	char pad74[0x4];
-	unsigned __int64 u78;
+	unsigned __int64 m_pSkeletonMemory;
 };
 
 struct Arg1
@@ -393,21 +393,21 @@ extern void* hkbModifier_vftable[];
 extern void* BSLimbIKModifier_vftable[];
 void hkbNode_ctor();
 
-Object* BSLimbIKModifier_ctor(Object* apThis, Arg1* apArg1)
+BSLimbIKModifier* BSLimbIKModifier_ctor(BSLimbIKModifier* apThis, Arg1* apArg1)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->u50 = (unsigned char)apArg1->u50;
+	apThis->m_enable = (unsigned char)apArg1->u50;
 	apThis->pVtable = BSLimbIKModifier_vftable;
-	apThis->u58 = apArg1->u58;
-	apThis->u5c = apArg1->u5c;
-	apThis->u60 = (unsigned short)apArg1->u60;
-	apThis->u62 = (unsigned short)apArg1->u62;
-	apThis->u64 = apArg1->u64;
-	apThis->u68 = apArg1->u68;
-	apThis->u6c = apArg1->u6c;
-	apThis->u70 = apArg1->u70;
-	apThis->u78 = 0;
+	apThis->m_limitAngleDegrees = apArg1->u58;
+	apThis->m_currentAngle = apArg1->u5c;
+	apThis->m_startBoneIndex = (unsigned short)apArg1->u60;
+	apThis->m_endBoneIndex = (unsigned short)apArg1->u62;
+	apThis->m_gain = apArg1->u64;
+	apThis->m_boneRadius = apArg1->u68;
+	apThis->m_castOffset = apArg1->u6c;
+	apThis->m_timeStep = apArg1->u70;
+	apThis->m_pSkeletonMemory = 0;
 	return apThis;
 }
 }   // namespace ns_BSLimbIKModifier_ctor_2

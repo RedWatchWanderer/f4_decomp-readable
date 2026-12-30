@@ -137,11 +137,11 @@ namespace ns_ContainerObject_dtor {
 struct MemoryManager;
 struct OwnedRecord;
 
-struct RecordHolder
+struct ContainerObject
 {
     void* owner;
-    void* context;
-    OwnedRecord* record;
+    void* pObj;
+    OwnedRecord* pItemExtra;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -151,9 +151,9 @@ void ContainerItemExtra_dtor(OwnedRecord* record);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-void ContainerObject_dtor(RecordHolder* holder)
+void ContainerObject_dtor(ContainerObject* holder)
 {
-    OwnedRecord* record = holder->record;
+    OwnedRecord* record = holder->pItemExtra;
     if (record)
     {
         ContainerItemExtra_dtor(record);
@@ -203,7 +203,7 @@ void ContainerObject_InitItem(uint64_t self, uint64_t apOwner)
 // @f4 0x14014e3b0
 namespace ns_ContainerObject_Compare {
 struct Arg1;
-struct Object;
+struct ContainerObject;
 
 struct Arg1
 {
@@ -213,32 +213,32 @@ struct Arg1
 	unsigned __int64 u10;
 };
 
-struct Object
+struct ContainerObject
 {
-	unsigned int u0;
+	unsigned int i_count;
 	char pad04[0x4];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 pObj;
+	unsigned __int64 pItemExtra;
 };
 
 unsigned char ContainerItemExtra_IsDefault(unsigned __int64);
 unsigned char ContainerItemExtra_Compare(unsigned __int64, unsigned __int64);
 
-unsigned char ContainerObject_Compare(Object* apThis, Arg1* apArg1)
+unsigned char ContainerObject_Compare(ContainerObject* apThis, Arg1* apArg1)
 {
 	if (!apArg1)
 	{
 	return 1;
 	}
-	if (apThis->u0 != apArg1->u0)
+	if (apThis->i_count != apArg1->u0)
 	{
 	return 1;
 	}
-	if (apThis->u8 != apArg1->u8)
+	if (apThis->pObj != apArg1->u8)
 	{
 	return 1;
 	}
-	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 u102 = apThis->pItemExtra;
 	if (u102)
 	{
 	unsigned char r0 = ContainerItemExtra_IsDefault(u102);
@@ -250,7 +250,7 @@ unsigned char ContainerObject_Compare(Object* apThis, Arg1* apArg1)
 	}
 	}
 	}
-	if (!apThis->u10)
+	if (!apThis->pItemExtra)
 	{
 	unsigned __int64 u103 = apArg1->u10;
 	if (u103)
@@ -262,7 +262,7 @@ unsigned char ContainerObject_Compare(Object* apThis, Arg1* apArg1)
 	}
 	}
 	}
-	unsigned __int64 u104 = apThis->u10;
+	unsigned __int64 u104 = apThis->pItemExtra;
 	if (u104)
 	{
 	unsigned __int64 u105 = apArg1->u10;
@@ -281,7 +281,7 @@ unsigned char ContainerObject_Compare(Object* apThis, Arg1* apArg1)
 
 // @f4 0x14014e520
 namespace ns_TESContainer_ctor {
-struct Object
+struct TESContainer
 {
 	void** pVtable;
 	unsigned __int64 u8;
@@ -289,7 +289,7 @@ struct Object
 };
 extern void* TESContainer_vftable[];
 
-Object* TESContainer_ctor(Object* apThis)
+TESContainer* TESContainer_ctor(TESContainer* apThis)
 {
 	apThis->pVtable = TESContainer_vftable;
 	apThis->u8 = 0;
@@ -507,36 +507,36 @@ void TESContainer::RemoveContainerObject(ContainerObject* apCObj)
 
 // @f4 0x14014eff0
 namespace ns_TESContainer_HasObject_TESObject {
-struct Entry
+struct TESObject
 {
     uint8_t unknown000[0x14];
-    uint32_t unknown014;
+    uint32_t iFormID;
 };
 
-struct Wrapper
+struct ContainerObject
 {
     uint8_t unknown000[0x8];
-    Entry* entry;
+    TESObject* pObj;
 };
 
-struct Object
+struct TESContainer
 {
     uint8_t unknown000[0x8];
-    Wrapper** wrappers;
-    uint32_t count;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
-bool TESContainer_HasObject_TESObject(Object* object, Entry* target)
+bool TESContainer_HasObject_TESObject(TESContainer* object, TESObject* target)
 {
     if (target != 0)
     {
-        uint32_t count = object->count;
-        uint32_t wanted = target->unknown014;
+        uint32_t count = object->uiNumContainerObjects;
+        uint32_t wanted = target->iFormID;
         bool found = false;
         for (uint32_t index = 0; index < count; ++index)
         {
-            Wrapper* wrapper = object->wrappers[index];
-            if (wrapper->entry->unknown014 == wanted)
+            ContainerObject* wrapper = object->pContainerObjectsA[index];
+            if (wrapper->pObj->iFormID == wanted)
             {
                 found = true;
                 index = count;
@@ -555,10 +555,10 @@ struct KeyedEntry {
     void* data;
 };
 
-struct KeyedList {
+struct TESContainer {
     uint8_t unk00[0x08];
-    void** items;
-    uint32_t count;
+    void** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct DataWithKey {
@@ -566,20 +566,20 @@ struct DataWithKey {
     uint32_t key;
 };
 
-bool TESContainer_HasObject_uint(KeyedList* list, uint32_t key)
+bool TESContainer_HasObject_uint(TESContainer* list, uint32_t key)
 {
     bool found = false;
     uint32_t i = 0;
-    if (list->count != 0) {
+    if (list->uiNumContainerObjects != 0) {
         do {
-            KeyedEntry* entry = (KeyedEntry*)list->items[i];
+            KeyedEntry* entry = (KeyedEntry*)list->pContainerObjectsA[i];
             DataWithKey* data = (DataWithKey*)entry->data;
             if (data->key == key) {
                 found = true;
-                i = list->count;
+                i = list->uiNumContainerObjects;
             }
             ++i;
-        } while (i < list->count);
+        } while (i < list->uiNumContainerObjects);
     }
     return found;
 }
@@ -596,25 +596,25 @@ struct TESForm {
 
 float TESWeightForm_GetFormWeight(TESForm* form, void* unused);
 
-struct CountedForm {
-    int32_t count;
+struct ContainerObject {
+    int32_t i_count;
     uint32_t unk04;
-    TESForm* form;
+    TESForm* pObj;
 };
 
-struct CountedFormList {
+struct TESContainer {
     uint64_t unk00;
-    CountedForm** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 // The total weight of the list: each live form's value times its absolute count.
-float TESContainer_GetContainerWeight(CountedFormList* list) {
+float TESContainer_GetContainerWeight(TESContainer* list) {
     float total = 0.0f;
-    for (uint32_t i = 0; i < list->size; ++i) {
-        CountedForm* entry = list->data[i];
-        if (!entry->form->IsDeleted()) {
-            total += TESWeightForm_GetFormWeight(entry->form, 0) * static_cast<float>(abs(entry->count));
+    for (uint32_t i = 0; i < list->uiNumContainerObjects; ++i) {
+        ContainerObject* entry = list->pContainerObjectsA[i];
+        if (!entry->pObj->IsDeleted()) {
+            total += TESWeightForm_GetFormWeight(entry->pObj, 0) * static_cast<float>(abs(entry->i_count));
         }
     }
     return total;
@@ -625,33 +625,33 @@ float TESContainer_GetContainerWeight(CountedFormList* list) {
 namespace ns_TESContainer_GetObjectCount {
 struct ItemForm;
 
-struct ItemCount
+struct ContainerObject
 {
     int32_t count;
-    const ItemForm* form;
+    const ItemForm* pObj;
 };
 
-struct ItemCounts
+struct TESContainer
 {
     void* allocator;
-    ItemCount** entries;
+    ContainerObject** pContainerObjectsA;
     uint32_t count;
 
     int32_t TESContainer_GetObjectCount(const ItemForm* form) const;
 };
 
-int32_t ItemCounts::TESContainer_GetObjectCount(const ItemForm* form) const
+int32_t TESContainer::TESContainer_GetObjectCount(const ItemForm* form) const
 {
     const uint32_t size = count;
     int32_t total = 0;
     if (size)
     {
-        ItemCount* const* entry = entries;
+        ContainerObject* const* entry = pContainerObjectsA;
         size_t remaining = size;
         do
         {
-            const ItemCount* item = *entry;
-            if (item && item->form == form)
+            const ContainerObject* item = *entry;
+            if (item && item->pObj == form)
             {
                 total += item->count;
             }
@@ -672,25 +672,25 @@ struct TESForm
     int8_t sortPriority;  // 2CF
 };
 
-struct InventoryEntry
+struct ContainerObject
 {
     void* unk00;
-    TESForm* object;  // 08
+    TESForm* pObj;  // 08
 };
 
-struct InventorySorter
+struct TESContainer
 {
-    int8_t TESContainer_Compare(const InventoryEntry* a, const InventoryEntry* b) const;
+    int8_t TESContainer_Compare(const ContainerObject* a, const ContainerObject* b) const;
 };
 
 // Orders two inventory entries: armour, then weapons and ammunition, then the rest by form type.
-int8_t InventorySorter::TESContainer_Compare(const InventoryEntry* a, const InventoryEntry* b) const
+int8_t TESContainer::TESContainer_Compare(const ContainerObject* a, const ContainerObject* b) const
 {
     if (!a || !b)
         return 0;
     int8_t result = 1;
-    uint8_t firstType = a->object->formType;
-    uint8_t secondType = b->object->formType;
+    uint8_t firstType = a->pObj->formType;
+    uint8_t secondType = b->pObj->formType;
     switch (firstType)
     {
     default:
@@ -708,8 +708,8 @@ int8_t InventorySorter::TESContainer_Compare(const InventoryEntry* a, const Inve
         {
         case 0x2b:
             {
-                int firstPriority = a->object->sortPriority;
-                int secondPriority = b->object->sortPriority;
+                int firstPriority = a->pObj->sortPriority;
+                int secondPriority = b->pObj->sortPriority;
                 if (secondPriority > firstPriority)
                     result = -1;
                 else if (secondPriority == firstPriority)
@@ -879,15 +879,15 @@ bool TESContainer::ContainerCanHoldForm(const TESForm* form)
 // @f4 0x14014f320
 namespace ns_TESContainer_IsGold {
 // An object with its kind at +0x14.  src: reasoned name
-struct Object {
+struct TESObject {
     char unknown000[0x14];
-    uint32_t kind;
+    uint32_t iFormID;
 };
 
 // True for an object of kind 15.
-bool TESContainer_IsGold(const Object* object)
+bool TESContainer_IsGold(const TESObject* object)
 {
-    return object && object->kind == 15;
+    return object && object->iFormID == 15;
 }
 }   // namespace ns_TESContainer_IsGold
 
@@ -1085,12 +1085,12 @@ void* ContainerItemExtra_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14014f810
 namespace ns_ContainerObject_scalar_deleting_dtor {
-struct Object;
+struct ContainerObject;
 
-struct Object
+struct ContainerObject
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* pItemExtra; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1099,13 +1099,13 @@ void* ContainerItemExtra_dtor(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-Object* ContainerObject_scalar_deleting_dtor(Object* apArg1, int apArg2)
+ContainerObject* ContainerObject_scalar_deleting_dtor(ContainerObject* apArg1, int apArg2)
 {
-    void* value5 = apArg1->m10;
-    if (apArg1->m10 != 0)
+    void* value5 = apArg1->pItemExtra;
+    if (apArg1->pItemExtra != 0)
     {
-        void* value = apArg1->m10;
-        ContainerItemExtra_dtor(apArg1->m10, apArg2);
+        void* value = apArg1->pItemExtra;
+        ContainerItemExtra_dtor(apArg1->pItemExtra, apArg2);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

@@ -88,25 +88,25 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(hkMemoryAllocator* allocator, void* array, int32_t elementSize);
 
 
-struct PhysicsWorld {
+struct hkbBehaviorGraphData {
     uint8_t unk00[0x68];
     void* bodies;
 };
 
-struct PhysicsSystem;
-void hkbBehaviorLinkingUtils_linkBehaviors(hkArray<PhysicsSystem*>* systems, void* a, void* b, void* c, void* d);
+struct hkbBehaviorGraph;
+void hkbBehaviorLinkingUtils_linkBehaviors(hkArray<hkbBehaviorGraph*>* systems, void* a, void* b, void* c, void* d);
 
-struct PhysicsSystem {
+struct hkbBehaviorGraph {
     void hkbBehaviorLinkingUtils_linkBehavior(void* a, void* b, void* c, void* d);
 
     uint8_t unk00[0xc8];
-    PhysicsWorld* world;
+    hkbBehaviorGraphData* world;
 };
 
 // Runs the batch operation on this system alone.
-void PhysicsSystem::hkbBehaviorLinkingUtils_linkBehavior(void* a, void* b, void* c, void* d) {
+void hkbBehaviorGraph::hkbBehaviorLinkingUtils_linkBehavior(void* a, void* b, void* c, void* d) {
     if (world && world->bodies) {
-        hkArray<PhysicsSystem*> systems;
+        hkArray<hkbBehaviorGraph*> systems;
         systems.pushBack(this);
         hkbBehaviorLinkingUtils_linkBehaviors(&systems, a, b, c, d);
     }
@@ -234,7 +234,7 @@ namespace ns_hkbBehaviorLinkingUtils_linkBehaviorAttributes {
 
 
 
-class hkbStringData
+class hkbBehaviorGraphStringData
 {
 public:
     char pad00[0x20];
@@ -245,7 +245,7 @@ class hkbBehaviorGraphData
 {
 public:
     char pad00[0x68];
-    hkbStringData* m_stringData;            // 0x68
+    hkbBehaviorGraphStringData* m_stringData;            // 0x68
 };
 
 class hkbBehaviorGraph
@@ -278,7 +278,7 @@ struct hkRefPtr_hkbSymbolIdMap
 // src: PC_PDB_2019 0x1418b23c0
 void hkbBehaviorLinkingUtils::linkBehaviorAttributes(hkbBehaviorGraph& behavior, hkbSymbolLinker& attributeLinker)
 {
-    hkbStringData& names = *behavior.m_data->m_stringData;
+    hkbBehaviorGraphStringData& names = *behavior.m_data->m_stringData;
     hkbSymbolIdMap* map = attributeLinker.link(names.m_attributeNames.begin(), names.m_attributeNames.getSize());
     hkRefPtr_hkbSymbolIdMap idMap(map);
     behavior.setAttributeIdMap(map);
@@ -524,15 +524,15 @@ public:
 };
 
 // src: reasoned name
-struct hkbAnimationBinding {
+struct hkaDefaultAnimationControl {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_transformTrackWeights_m_data;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_floatTrackWeights_m_data;
     uint64_t unk30;
-    void* m_annotations;  // src: reasoned name
+    void* m_binding;  // src: reasoned name
 };
 
 // src: Havok (class name)
@@ -562,7 +562,7 @@ public:
     uint8_t m_flags;  // src: reasoned name
     uint64_t m_animDatas_m_data;
     uint64_t unkC8;
-    hkbAnimationBinding* m_binding;  // src: reasoned name
+    hkaDefaultAnimationControl* m_binding;  // src: reasoned name
 };
 
 // src: Havok (class name)
@@ -603,7 +603,7 @@ void hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(
             continue;
         }
         hkbClipGenerator* clip = static_cast<hkbClipGenerator*>(node);
-        if (clip->m_binding && clip->m_binding->m_annotations
+        if (clip->m_binding && clip->m_binding->m_binding
             && (clip->m_flags & hkbClipGenerator::FLAG_IGNORE_ANNOTATIONS) == 0 && clip->m_animationInternalId < 0) {
             convertAnnotationsToTriggers(*clip, eventNameToIdMap, nodes[i].m_behavior->m_eventIdMap);
         }
@@ -1168,18 +1168,18 @@ struct BundleDesc {
     int m_pad14;
 };
 
-struct SrcBindingSet {
+struct hkbCharacterStringData {
     hkUint8 m_pad0[0x30];
     hkArray<BundleDesc> m_bundles;
 };
 
-struct DstBindingSet {
+struct hkbAnimationBindingSet {
     hkUint8 m_pad0[0x10];
     hkArray<hkbAnimationBindingWithTriggers*> m_bindings;
     hkArray<hkRefPtr<hkReferencedObject> > m_bundles;
 };
 
-void initAnimationBindingSet(const SrcBindingSet* src, DstBindingSet* dst) {
+void initAnimationBindingSet(const hkbCharacterStringData* src, hkbAnimationBindingSet* dst) {
     if (!src || !dst) {
         return;
     }

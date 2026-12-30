@@ -81,7 +81,7 @@ virtual void slot24();
 virtual void slot25();
 virtual Child* CreateClone(Clone*);};
 struct Array {void* vtable;Child** data;unsigned short capacity,size,occupied,growth;void NiTArray_SetSize_NiAVObject_NiTNewInterface(unsigned);};
-struct Object:Child {
+struct NiNode:Child {
 virtual void slot27();
 virtual void slot28();
 virtual void slot29();
@@ -122,10 +122,10 @@ virtual void slot63();
 virtual void slot64();
 virtual void SetChild(unsigned,Child*);
 void* field8;
-void* field10;
-void* field18;
-void* field20;
-void* field28;
+void* m_kName;
+void* m_spControllers;
+void* pExtra;
+void* m_pkParent;
 void* field30;
 void* field38;
 void* field40;
@@ -152,12 +152,12 @@ void* fielde0;
 void* fielde8;
 void* fieldf0;
 void* fieldf8;
-void* field100;
-void* field108;
-void* field110;
+void* m_spCollisionObject;
+void* m_uFlags;
+void* uiUserData;
 void* field118;
-Array children;void NiAVObject_CopyMembers(Object*,Clone*);void NiNode_CopyMembers(Object*,Clone*);};
-void Object::NiNode_CopyMembers(Object* destination,Clone* clone){NiAVObject_CopyMembers(destination,clone);destination->children.NiTArray_SetSize_NiAVObject_NiTNewInterface(children.size);for(unsigned i=0;i<children.size;++i){Child* child=children.data[i];if(child){Child* result=child->CreateClone(clone);destination->SetChild(i,result);}}}
+Array children;void NiAVObject_CopyMembers(NiNode*,Clone*);void NiNode_CopyMembers(NiNode*,Clone*);};
+void NiNode::NiNode_CopyMembers(NiNode* destination,Clone* clone){NiAVObject_CopyMembers(destination,clone);destination->children.NiTArray_SetSize_NiAVObject_NiTNewInterface(children.size);for(unsigned i=0;i<children.size;++i){Child* child=children.data[i];if(child){Child* result=child->CreateClone(clone);destination->SetChild(i,result);}}}
 }   // namespace ns_NiNode_CopyMembers
 
 // @f4 0x141b98560
@@ -602,27 +602,27 @@ NiNode::NiNode(unsigned cap):children(cap,1),field138(0){}
 
 // @f4 0x141b989c0
 namespace ns_NiNode_dtor {
-struct Object;
+struct NiNode;
 
-struct Object
+struct NiNode
 {
 	void** pVtable;
 	char pad08[0x118];
 	void** pVtable120;
-	unsigned __int64 u128;
+	unsigned __int64 m_kChildren_m_pBase;
 };
 
 extern void* NiNode_vftable[];
 extern void* NiTArray_vftable_NiAVObject_NiTNewInterface[];
 void NiNode_DetachAllChildren();
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(unsigned __int64);
-void NiAVObject_dtor(Object*);
+void NiAVObject_dtor(NiNode*);
 
-void NiNode_dtor(Object* apThis)
+void NiNode_dtor(NiNode* apThis)
 {
 	apThis->pVtable = NiNode_vftable;
 	NiNode_DetachAllChildren();
-	unsigned __int64 u1282 = apThis->u128;
+	unsigned __int64 u1282 = apThis->m_kChildren_m_pBase;
 	apThis->pVtable120 = NiTArray_vftable_NiAVObject_NiTNewInterface;
 	NiTNewInterface_NiPointer_NiAVObject_Deallocate(u1282);
 	NiAVObject_dtor(apThis);
@@ -708,19 +708,19 @@ uint64_t NiNode_DetachChild(uint64_t self, uint64_t pkChild)
 
 // @f4 0x141b98ba0
 namespace ns_NiNode_DetachChild_NiPointer {
-struct NiAVObject_141b98ba0 {
+struct NiAVObject {
     virtual void unk00();
     virtual void unk08();
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct NiNode_141b98ba0 {
+struct NiNode {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -747,72 +747,72 @@ struct NiNode_141b98ba0 {
     uint64_t unke8;
     uint64_t unkf0;
     uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject;
+    uint64_t m_uFlags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
-    NiAVObject_141b98ba0** children;
-    uint16_t unk130;
-    uint16_t childCount;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 
 struct NiPointerConv_141b98ba0 {
-    NiAVObject_141b98ba0* m_pObject;
-    operator NiAVObject_141b98ba0*() const throw() { return m_pObject; }
-    NiAVObject_141b98ba0* operator->() const throw() { return m_pObject; }
+    NiAVObject* m_pObject;
+    operator NiAVObject*() const throw() { return m_pObject; }
+    NiAVObject* operator->() const throw() { return m_pObject; }
 };
 
-extern "C" void NiAVObject_DetachParent(NiAVObject_141b98ba0* object);
-extern "C" void NiTArray_RemoveAt_NiAVObject_NiTNewInterface(void* context, NiAVObject_141b98ba0** result, uint32_t index);
-extern "C" void NiAVObject_SetScenegraphChange(NiNode_141b98ba0* self);
+extern "C" void NiAVObject_DetachParent(NiAVObject* object);
+extern "C" void NiTArray_RemoveAt_NiAVObject_NiTNewInterface(void* context, NiAVObject** result, uint32_t index);
+extern "C" void NiAVObject_SetScenegraphChange(NiNode* self);
 
 // src: PC_PDB_2019 0x141b98ba0
-void DetachChild_141b98ba0(NiNode_141b98ba0* self, NiAVObject_141b98ba0* target, NiAVObject_141b98ba0** out)
+void DetachChild_141b98ba0(NiNode* self, NiAVObject* target, NiAVObject** out)
 {
-    for (uint32_t index = 0; index < self->childCount; ++index)
+    for (uint32_t index = 0; index < self->m_kChildren_m_usSize; ++index)
     {
-        NiAVObject_141b98ba0* child = self->children[index];
+        NiAVObject* child = self->m_kChildren_m_pBase[index];
         if (child == nullptr)
             continue;
 
-        _InterlockedIncrement(&child->refCount);
+        _InterlockedIncrement(&child->m_uiRefCount);
         if (child == target)
         {
             NiAVObject_DetachParent(child);
 
             NiPointerConv_141b98ba0 removed;
             NiTArray_RemoveAt_NiAVObject_NiTNewInterface(&self->unk120, &removed.m_pObject, index);
-            if (removed && _InterlockedDecrement(&removed->refCount) == 0)
+            if (removed && _InterlockedDecrement(&removed->m_uiRefCount) == 0)
                 removed->unk08();
 
-            NiAVObject_141b98ba0* previous = *out;
+            NiAVObject* previous = *out;
             if (previous != child)
             {
-                _InterlockedIncrement(&child->refCount);
+                _InterlockedIncrement(&child->m_uiRefCount);
                 *out = child;
-                if (previous != nullptr && _InterlockedDecrement(&previous->refCount) == 0)
+                if (previous != nullptr && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
                     previous->unk08();
             }
 
             NiAVObject_SetScenegraphChange(self);
-            long count0 = _InterlockedDecrement(&child->refCount);
+            long count0 = _InterlockedDecrement(&child->m_uiRefCount);
             if (count0 != 0)
                 return;
             child->unk08();
             return;
         }
 
-        if (_InterlockedDecrement(&child->refCount) == 0)
+        if (_InterlockedDecrement(&child->m_uiRefCount) == 0)
             child->unk08();
     }
 
-    NiAVObject_141b98ba0* old = *out;
+    NiAVObject* old = *out;
     if (old != nullptr)
     {
         *out = nullptr;
-        if (_InterlockedDecrement(&old->refCount) == 0)
+        if (_InterlockedDecrement(&old->m_uiRefCount) == 0)
             old->unk08();
     }
 }
@@ -1093,7 +1093,7 @@ void NiNode::NiNode_SetAt_NiPointer(unsigned int i, NiAVObject* pkChild, NiPoint
 
 // @f4 0x141b99060
 namespace ns_NiNode_PerformOp {
-struct Visitor {
+struct PerformOpFunc {
     virtual bool unk00();
     virtual bool unk08(void* arg);
 };
@@ -1140,25 +1140,25 @@ struct Entry {
     virtual void unk130();
     virtual void unk138();
     virtual void unk140();
-    virtual void unk148(Visitor* visitor);
+    virtual void unk148(PerformOpFunc* visitor);
 };
 
-struct Table {
+struct NiNode {
     uint8_t unk000[0x128];
-    Entry** entries;
+    Entry** m_kChildren_m_pBase;
     uint8_t unk130[0x2];
-    uint16_t count;
+    uint16_t m_kChildren_m_usSize;
 };
 
-void NiNode_PerformOp(Table* table, Visitor* visitor)
+void NiNode_PerformOp(NiNode* table, PerformOpFunc* visitor)
 {
     if (!visitor->unk08(table))
         return;
 
-    uint16_t count = table->count;
+    uint16_t count = table->m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        Entry* entry = table->entries[i];
+        Entry* entry = table->m_kChildren_m_pBase[i];
         if (entry != 0)
             entry->unk148(visitor);
     }
@@ -1253,13 +1253,13 @@ void* FindFirst(SearchOwner* self, void* arg)
 
 // @f4 0x141b99170
 namespace ns_NiNode_UpdateControllers {
-struct Visitor
+struct NiUpdateData
 {
     char pad00[0x10];
     uint8_t flags;                    // 0x10
 };
 
-struct ChildNode
+struct NiTimeController
 {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -1272,9 +1272,9 @@ struct ChildNode
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29();
-    virtual void Accept(Visitor* v);
+    virtual void Accept(NiUpdateData* v);
     char pad08[0x38];
-    ChildNode* next;        // 0x40
+    NiTimeController* m_spNext;        // 0x40
 };
 
 struct Item
@@ -1289,39 +1289,39 @@ struct Item
     virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void Accept(Visitor* v);
+    virtual void Accept(NiUpdateData* v);
 };
 
 struct Node
 {
     char pad00[0x18];
-    ChildNode* children;    // 0x18
+    NiTimeController* children;    // 0x18
     char pad20[0x108];
     Item** items;           // 0x128
     uint16_t itemCount;               // 0x130 (+0x132 in original layout)
 };
 
-struct Node2
+struct NiNode
 {
     char pad00[0x18];
-    ChildNode* children;    // 0x18
+    NiTimeController* m_spControllers;    // 0x18
     char pad20[0x108];
-    Item** items;           // 0x128
+    Item** m_kChildren_m_pBase;           // 0x128
     char pad130[2];
-    uint16_t itemCount;               // 0x132
+    uint16_t m_kChildren_m_usSize;               // 0x132
 };
 
-void NiNode_UpdateControllers(Node2* self, Visitor* visitor)
+void NiNode_UpdateControllers(NiNode* self, NiUpdateData* visitor)
 {
     if (visitor->flags & 1)
     {
-        for (ChildNode* child = self->children; child; child = child->next)
+        for (NiTimeController* child = self->m_spControllers; child; child = child->m_spNext)
             child->Accept(visitor);
     }
-    uint32_t count = self->itemCount;
+    uint32_t count = self->m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        Item* item = self->items[i];
+        Item* item = self->m_kChildren_m_pBase[i];
         if (item)
             item->Accept(visitor);
     }
@@ -2206,20 +2206,20 @@ struct Item {
     virtual void unk1b0(void* arg);
 };
 
-struct Table {
+struct NiNode {
     uint8_t unk00[0x128];
-    Item** items;
+    Item** m_kChildren_m_pBase;
     uint8_t unk130[0x2];
-    uint16_t count;
+    uint16_t m_kChildren_m_usSize;
 };
 
-void NiNode_UpdateTransforms(Table* table, void* arg)
+void NiNode_UpdateTransforms(NiNode* table, void* arg)
 {
     NiAVObject_UpdateTransforms(table);
 
     uint32_t i = 0;
-    while (i < table->count) {
-        Item* item = table->items[i];
+    while (i < table->m_kChildren_m_usSize) {
+        Item* item = table->m_kChildren_m_pBase[i];
         if (item != 0)
             item->unk1b0(arg);
         i++;
@@ -2524,14 +2524,14 @@ struct TableBucket
     TableBucket* next;  // 0x10
 };
 
-struct HashTable
+struct NiCloningProcess
 {
     uint8_t unk00[0xc];
-    uint32_t mask;         // 0x0c
+    uint32_t m_kCloneMap_uiSize;         // 0x0c
     uint8_t unk10[0x8];
-    TableBucket* end;      // 0x18
+    TableBucket* m_kCloneMap_pTerminator;      // 0x18
     uint8_t unk20[0x8];
-    TableBucket* buckets;  // 0x28
+    TableBucket* m_kCloneMap_pTable;  // 0x28
 };
 
 class Child
@@ -2541,18 +2541,18 @@ public:
 };
 
 // A node that visits its children after a table lookup.
-struct Parent
+struct NiNode
 {
     uint8_t unk00[0x128];
-    Child** children;   // 0x128
+    Child** m_kChildren_m_pBase;   // 0x128
     uint8_t unk130[2];
-    uint16_t childCount;          // 0x132
+    uint16_t m_kChildren_m_usSize;          // 0x132
 };
 
-void NiAVObject_ProcessClone(Parent* parent, HashTable* table);
+void NiAVObject_ProcessClone(NiNode* parent, NiCloningProcess* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t*,const void*,uint32_t);
 
-void NiNode_ProcessClone(Parent* parent, HashTable* table)
+void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* table)
 {
     NiAVObject_ProcessClone(parent, table);
 
@@ -2560,9 +2560,9 @@ void NiNode_ProcessClone(Parent* parent, HashTable* table)
     BSCRC32_GenerateCRC_uint64(&hash, (const void*)((uint64_t)parent), 0);
 
     TableBucket* found = nullptr;
-    if (table->buckets != nullptr)
+    if (table->m_kCloneMap_pTable != nullptr)
     {
-        TableBucket* bucket = &table->buckets[hash & (table->mask - 1)];
+        TableBucket* bucket = &table->m_kCloneMap_pTable[hash & (table->m_kCloneMap_uiSize - 1)];
         if (bucket != nullptr && bucket->next != nullptr)
         {
             do
@@ -2573,15 +2573,15 @@ void NiNode_ProcessClone(Parent* parent, HashTable* table)
                     break;
                 }
                 bucket = bucket->next;
-            } while (bucket != nullptr && bucket != table->end);
+            } while (bucket != nullptr && bucket != table->m_kCloneMap_pTerminator);
         }
     }
 
-    for (uint32_t i = 0; i < parent->childCount; i++)
+    for (uint32_t i = 0; i < parent->m_kChildren_m_usSize; i++)
     {
-        Child* child = parent->children[i];
+        Child* child = parent->m_kChildren_m_pBase[i];
         if (child)
-            ((void (*)(Child*, HashTable*))(*(void***)child)[0x100 / 8])(child, table);
+            ((void (*)(Child*, NiCloningProcess*))(*(void***)child)[0x100 / 8])(child, table);
     }
 }
 }   // namespace ns_NiNode_ProcessClone
@@ -2907,17 +2907,17 @@ const void* BGSProcedureRangeExecState::NiNode_GetRTTI() const
 // @f4 0x141b9a210
 namespace ns_NiAVObject_GetSelectiveUpdateTransformsOverride {
 // An object with packed flags at +0x108.  src: reasoned name
-struct Flags {
+struct NiAVObject {
     char unknown000[0x108];
-    uint64_t bits;
+    uint64_t m_uFlags;
 
     uint32_t NiAVObject_GetSelectiveUpdateTransformsOverride() const;
 };
 
 // The 1-bit field at bit 7.
-uint32_t Flags::NiAVObject_GetSelectiveUpdateTransformsOverride() const
+uint32_t NiAVObject::NiAVObject_GetSelectiveUpdateTransformsOverride() const
 {
-    return (bits >> 7) & 1;
+    return (m_uFlags >> 7) & 1;
 }
 }   // namespace ns_NiAVObject_GetSelectiveUpdateTransformsOverride
 

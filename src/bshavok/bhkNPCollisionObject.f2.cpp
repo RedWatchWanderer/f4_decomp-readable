@@ -149,45 +149,45 @@ void bhkNPCollisionObjectBase::SetSceneGraphTransformAndNotify(const NiTransform
 
 // @f4 0x141d805c0
 // The entry selected by the owner's current cursor carries the index of a record.
-struct RecordEntry {
+struct hknpBodyCinfo {
     uint32_t unused0;
     uint32_t unused1;
-    uint32_t unused2;
-    uint32_t recordIndex;
+    uint32_t m_reservedBodyId;
+    uint32_t m_motionId;
     uint8_t remainder[0x50];
 };
 
 // Records hold a value used as the divisor.
-struct Record {
+struct hknpMotionCinfo {
     float unused;
-    float value;
+    float m_inverseMass;
     uint8_t remainder[0x68];
 };
 
 
-struct RecordOwner {
+struct bhkNPCollisionObject {
     uint8_t padding[0x20];
-    RecordTable* table;
-    uint32_t cursor;
+    RecordTable* spSystem;
+    uint32_t uiSystemBodyIdx;
 };
 
 extern "C" {
-RecordEntry* bhkPhysicsSystem_GetBodyCinfo(RecordTable* table, uint32_t index);
-Record* bhkPhysicsSystem_GetMotionCinfo(RecordTable* table, uint32_t index);
+hknpBodyCinfo* bhkPhysicsSystem_GetBodyCinfo(RecordTable* table, uint32_t index);
+hknpMotionCinfo* bhkPhysicsSystem_GetMotionCinfo(RecordTable* table, uint32_t index);
 
 // Returns the reciprocal of the selected record's value, or zero when the
 // cursor, the record or the value is not usable.
-float bhkNPCollisionObject_GetMassFromSystemData(RecordOwner* owner)
+float bhkNPCollisionObject_GetMassFromSystemData(bhkNPCollisionObject* owner)
 {
     float result = 0.0f;
-    uint32_t cursor = owner->cursor;
-    RecordEntry* entry = bhkPhysicsSystem_GetBodyCinfo(owner->table, cursor);
-    uint32_t recordIndex = entry->recordIndex;
+    uint32_t cursor = owner->uiSystemBodyIdx;
+    hknpBodyCinfo* entry = bhkPhysicsSystem_GetBodyCinfo(owner->spSystem, cursor);
+    uint32_t recordIndex = entry->m_motionId;
     if (recordIndex != 0x7fffffffu) {
-        Record* record = bhkPhysicsSystem_GetMotionCinfo(owner->table, recordIndex);
-        if (record->value > 0.0f) {
-            record = bhkPhysicsSystem_GetMotionCinfo(owner->table, entry->recordIndex);
-            result = 1.0f / record->value;
+        hknpMotionCinfo* record = bhkPhysicsSystem_GetMotionCinfo(owner->spSystem, recordIndex);
+        if (record->m_inverseMass > 0.0f) {
+            record = bhkPhysicsSystem_GetMotionCinfo(owner->spSystem, entry->m_motionId);
+            result = 1.0f / record->m_inverseMass;
         }
     }
     return result;

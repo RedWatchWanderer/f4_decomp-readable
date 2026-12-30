@@ -28,12 +28,12 @@ namespace ns_hclBoneSpaceSkinOperator_ctor_hkFinishLoadedObjectFlag {
 
 // The name string of a Havok object. Its out-of-line constructor (0x1414b01b0) has no bound name yet, so this
 // stand-in only forwards to it.
-struct NameString {
-    NameString() { hkStringPtr_ctor_hkFinishLoadedObjectFlag(); }
+struct hkStringPtr {
+    hkStringPtr() { hkStringPtr_ctor_hkFinishLoadedObjectFlag(); }
 
     void hkStringPtr_ctor_hkFinishLoadedObjectFlag();  // the string's constructor body
 
-    const char* text;  // 00
+    const char* m_stringAndFlag;  // 00
 };
 
 // src: RTTI (Havok cloth)
@@ -43,7 +43,7 @@ public:
     virtual ~hclOperator();
 
     uint64_t           unk08;  // 08
-    NameString   name;   // 10
+    hkStringPtr   name;   // 10
     uint32_t           type;   // 18
 };
 

@@ -437,12 +437,12 @@ public:
     uint32_t flags;
 };
 
-class Effect {
+class EffectItem {
 public:
     unsigned int GetHostileFlag() const;
 
     char precedingFields[0x10];
-    EffectSetting* baseEffect;
+    EffectSetting* pEffectSetting;
 };
 
 class ActiveEffect {
@@ -452,7 +452,7 @@ public:
 private:
     char beforeMagicItem[0x48];
     MagicItem* magicItem;
-    Effect* effect;
+    EffectItem* effect;
     char beforeDuration[0x7c - 0x58];
     float duration;
     float magnitude;
@@ -469,13 +469,13 @@ void ActiveEffect::Adjust(float multiplier, bool hostileOnly)
         return;
 
     const unsigned int unscaled = (1u << EffectSetting::kNoDuration) | (1u << EffectSetting::kNoMagnitude);
-    if ((effect->baseEffect->flags & unscaled) == unscaled || multiplier == 1.0f || !(multiplier >= 0.0f))
+    if ((effect->pEffectSetting->flags & unscaled) == unscaled || multiplier == 1.0f || !(multiplier >= 0.0f))
         return;
 
-    if (effect->baseEffect->HasFlag(EffectSetting::kNoMagnitude) ||
-        (IsDualCast() && effect->baseEffect->HasFlag(EffectSetting::kPowerAffectsDuration))) {
+    if (effect->pEffectSetting->HasFlag(EffectSetting::kNoMagnitude) ||
+        (IsDualCast() && effect->pEffectSetting->HasFlag(EffectSetting::kPowerAffectsDuration))) {
         duration *= multiplier;
-        if (!IsDualCast() || !effect->baseEffect->HasFlag(EffectSetting::kPowerAffectsMagnitude))
+        if (!IsDualCast() || !effect->pEffectSetting->HasFlag(EffectSetting::kPowerAffectsMagnitude))
             return;
     }
     magnitude *= multiplier;
@@ -486,7 +486,7 @@ void ActiveEffect::Adjust(float multiplier, bool hostileOnly)
 namespace ns_ActiveEffect_OnAdd {
 // Stand-in for the object an active effect keeps at offset 0x48: the slots this function
 // uses are the ones at table offsets 0x338, 0x348 and 0x358.
-class EffectCondition
+class MagicItem
 {
 public:
     virtual void Unk000();
@@ -600,32 +600,32 @@ public:
 };
 
 // The innermost object reached through the effect's offset 0x50; only its flag word matters.
-class EffectFlagWord
+class EffectSetting
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pMenuDispObject;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pFilterValidationFunction;
+    uint64_t pFilterValidationItem;
     uint32_t unk70;
 };
 
-class EffectFlagSource
+class EffectItem
 {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    EffectFlagWord* unk10;
+    EffectSetting* unk10;
 };
 
 // src: RTTI - ActiveEffect.
@@ -649,8 +649,8 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    EffectCondition* unk48;
-    EffectFlagSource* unk50;
+    MagicItem* unk48;
+    EffectItem* unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
@@ -852,13 +852,13 @@ struct EffectItem
     EffectSetting* pEffectSetting;    // 0x10
 };
 
-class LocalActiveEffect
+class ActiveEffect
 {
 public:
     char pad00[0x50];
     EffectItem* pEffect;  // 0x50
     char pad58[0x20];
-    float fElapsed;             // 0x78
+    float fElapsedSeconds;             // 0x78
     float fDuration;            // 0x7c
     float fMagnitude;           // 0x80
     unsigned int uiFlags;       // 0x84
@@ -871,18 +871,18 @@ public:
     int ActiveEffect_IsExpired();
 };
 
-int LocalActiveEffect::ActiveEffect_IsExpired()
+int ActiveEffect::ActiveEffect_IsExpired()
 {
     EffectSetting* pSetting = pEffect->pEffectSetting;
     if (pSetting->iCastingType == 2 && !IsBitSet(uiFlags, 13) && fDuration == 0.0f)
     {
-        return fElapsed >= fMagicConcentrationNotCasterMaintainedTimer_uValue_str;
+        return fElapsedSeconds >= fMagicConcentrationNotCasterMaintainedTimer_uValue_str;
     }
     if (IsBitSet(uiFlags, 14) || IsBitSet(uiFlags, 8))
     {
         return 0;
     }
-    if (IsBitSet(pSetting->uiFlags, 9) || fElapsed >= fDuration)
+    if (IsBitSet(pSetting->uiFlags, 9) || fElapsedSeconds >= fDuration)
     {
         return 1;
     }

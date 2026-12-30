@@ -1699,27 +1699,27 @@ struct ItemList
 	void* unk18;
 };
 
-struct Inner
+struct BGSInventoryList
 {
-	void* unk00;
-	void* unk08;
+	void* mLock;
+	void* pSinksA_pBuffer;
 	void* unk10;
 	void* unk18;
-	void* unk20;
+	void* pPendingRegistersA_pBuffer;
 	void* unk28;
 	void* unk30;
-	void* unk38;
+	void* pPendingUnregistersA_pBuffer;
 	void* unk40;
 	void* unk48;
 	void* unk50;
-	ItemList list;
+	ItemList DataA;
 	BSSpinLock lock;
 };
 
-struct Owner
+struct TESObjectREFR
 {
 	void* unk00;
-	void* unk08;
+	void* SourceFiles;
 	void* unk10;
 	void* unk18;
 	void* unk20;
@@ -1730,38 +1730,38 @@ struct Owner
 	void* unk48;
 	void* unk50;
 	void* unk58;
-	void* unk60;
-	void* unk68;
+	void* mLock;
+	void* pSinksA_pBuffer;
 	void* unk70;
 	void* unk78;
-	void* unk80;
+	void* pPendingRegistersA_pBuffer;
 	void* unk88;
 	void* unk90;
-	void* unk98;
+	void* pPendingUnregistersA_pBuffer;
 	void* unkA0;
 	void* unkA8;
 	void* unkB0;
-	void* unkB8;
+	void* pParentCell;
 	void* unkC0;
 	void* unkC8;
 	void* unkD0;
 	void* unkD8;
-	void* unkE0;
+	void* data_pObjectReference;
 	void* unkE8;
-	void* unkF0;
-	Inner* inner;
+	void* pLoadedData;
+	BGSInventoryList* pInventoryList;
 
 	void TESObjectREFR_ForEachEquippedItem_lambda_5cbc311f(Item* a_item);
 };
 
-void Owner::TESObjectREFR_ForEachEquippedItem_lambda_5cbc311f(Item* a_item)
+void TESObjectREFR::TESObjectREFR_ForEachEquippedItem_lambda_5cbc311f(Item* a_item)
 {
-	Inner* held = inner;
+	BGSInventoryList* held = pInventoryList;
 	if (held)
 	{
 		Item* item = a_item;
 		ScopedLock guard(&held->lock);
-		BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a(&held->list, &item);
+		BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a(&held->DataA, &item);
 	}
 }
 }   // namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_5cbc311f

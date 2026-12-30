@@ -913,7 +913,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathReq
 namespace ns_BSTDerivedCreator_Create_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 
 // A 0x98-byte object built in place by CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs.
-struct ManagedObject
+struct CombatObjectBase
 {
     uint8_t contents[0x98];
 };
@@ -921,7 +921,7 @@ struct ManagedObject
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
-ManagedObject* CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(void* memory);
+CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(void* memory);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
@@ -935,9 +935,9 @@ inline void* AllocateObject(size_t size)
 }
 
 // Allocates and constructs a managed object; returns null when the allocation fails.
-ManagedObject* BSTDerivedCreator_Create_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs()
+CombatObjectBase* BSTDerivedCreator_Create_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs()
 {
-    void* memory = AllocateObject(sizeof(ManagedObject));
+    void* memory = AllocateObject(sizeof(CombatObjectBase));
     return memory ? CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(memory) : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
@@ -1194,10 +1194,10 @@ public:
 
 // The path's four pattern words.  Nothing here says what the pattern means, only
 // that these four are written first and all to the same value.
-class CombatPathPattern
+class AITimer
 {
 public:
-    __forceinline CombatPathPattern()
+    __forceinline AITimer()
     {
         field20[0] = 0xff7fffff;
         field20[1] = 0xff7fffff;
@@ -1260,7 +1260,7 @@ public:
     virtual ~CombatPath();
 
     CombatPathHead head;        // 0x10
-    CombatPathPattern pattern;  // 0x20
+    AITimer pattern;  // 0x20
     CombatPathCleared cleared;  // 0x30
     CombatPathFloats floats;    // 0x48
 };
@@ -1693,8 +1693,8 @@ struct Timestamp {
 };
 
 // A pair of floats that start at the lowest float.  src: reasoned
-struct FloatRange {
-    FloatRange() : low(-3.402823466e+38f), high(-3.402823466e+38f) {}
+struct AITimer {
+    AITimer() : low(-3.402823466e+38f), high(-3.402823466e+38f) {}
 
     float low;
     float high;
@@ -1726,7 +1726,7 @@ public:
 
     Counter state;
     uint8_t unknown1c[0x10];
-    FloatRange distance;
+    AITimer distance;
     Counter count;
 };
 
@@ -1932,29 +1932,29 @@ extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFollow;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
-struct Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow
+struct CombatPathingRequest
 {
     char pad[0x144];
-    int flags;
+    int Flags;
 };
 
 struct PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow
 {
     void* vtbl;
-    Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* owner;
+    CombatPathingRequest* owner;
 };
 
-struct Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow
+struct CombatNavmeshSearch
 {
     void* vtbl;
 };
 
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* builder, Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow** owner);
-Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* builder, Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow** owner);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* builder, CombatPathingRequest** owner);
+CombatNavmeshSearch* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* builder, CombatPathingRequest** owner);
 
-Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow(PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* self)
+CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow(PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* self)
 {
-    switch ((self->owner->flags >> 30) & 3)
+    switch ((self->owner->Flags >> 30) & 3)
     {
     case 0:
         {
@@ -1971,7 +1971,7 @@ Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* Com
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow* search = (Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFollow*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x258, 0, false);
+            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x258, 0, false);
             if (search)
             {
                 CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(search, self, &self->owner);
@@ -1994,15 +1994,15 @@ void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* CombatPathingRequestMultiGoal_ctor(void*);
 
-struct Ref
+struct CombatPathingRequest
 {
     virtual void Release(int);
-    long m8;
+    long uiRefCount;
 };
 
 struct Object
 {
-    Ref* m0;
+    CombatPathingRequest* m0;
 };
 
 void* CombatPathRequest_CombatPathingRequestMultiGoal_CreateRequest(Object* apArg1)
@@ -2012,22 +2012,22 @@ void* CombatPathRequest_CombatPathingRequestMultiGoal_CreateRequest(Object* apAr
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1a0, 0, 0);
-    Ref* req = (Ref*)mem;
+    CombatPathingRequest* req = (CombatPathingRequest*)mem;
     if (mem != 0)
     {
-        req = (Ref*)CombatPathingRequestMultiGoal_ctor(mem);
+        req = (CombatPathingRequest*)CombatPathingRequestMultiGoal_ctor(mem);
     }
-    Ref* old = apArg1->m0;
+    CombatPathingRequest* old = apArg1->m0;
     if (req != old)
     {
         if (req != 0)
         {
-            _InterlockedIncrement(&req->m8);
+            _InterlockedIncrement(&req->uiRefCount);
         }
         apArg1->m0 = req;
         if (old != 0)
         {
-            if (_InterlockedDecrement(&old->m8) == 0)
+            if (_InterlockedDecrement(&old->uiRefCount) == 0)
             {
                 old->Release(1);
             }
@@ -2147,12 +2147,12 @@ struct NiRefObject
 };
 
 struct InnerObject;
-struct OuterObject : NiRefObject
+struct CombatPathingRequestAdapter : NiRefObject
 {
 };
 
 InnerObject* PathingRequestFly_ctor(void* memory);
-OuterObject* CombatPathingRequestAdapter_ctor(void* memory, InnerObject* inner);
+CombatPathingRequestAdapter* CombatPathingRequestAdapter_ctor(void* memory, InnerObject* inner);
 
 // Creates an inner object on the game heap.
 inline InnerObject* CreateInner()
@@ -2164,11 +2164,11 @@ inline InnerObject* CreateInner()
 // Smart pointer to an outer object.
 struct OuterObjectPtr
 {
-    OuterObject* object;
+    CombatPathingRequestAdapter* object;
 
-    OuterObjectPtr& operator=(OuterObject* other)
+    OuterObjectPtr& operator=(CombatPathingRequestAdapter* other)
     {
-        OuterObject* old = object;
+        CombatPathingRequestAdapter* old = object;
         if (other != old)
         {
             if (other)
@@ -2180,11 +2180,11 @@ struct OuterObjectPtr
         return *this;
     }
 
-    OuterObject* CombatPathRequestAdapter_PathingRequestFly_CreateRequest();
+    CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFly_CreateRequest();
 };
 
 // Creates a new outer object around a new inner object, stores it here and returns it.
-OuterObject* OuterObjectPtr::CombatPathRequestAdapter_PathingRequestFly_CreateRequest()
+CombatPathingRequestAdapter* OuterObjectPtr::CombatPathRequestAdapter_PathingRequestFly_CreateRequest()
 {
     void* memory = GameHeapAlloc(0x170);
     *this = memory ? CombatPathingRequestAdapter_ctor(memory, CreateInner()) : 0;
@@ -2195,17 +2195,17 @@ OuterObject* OuterObjectPtr::CombatPathRequestAdapter_PathingRequestFly_CreateRe
 // @f4 0x1412204f0
 namespace ns_CombatPathRequestAdapter_PathingRequestFlyAction_CreateRequest {
 struct Object;
-struct Object3;
+struct CombatPathingRequest;
 
 struct Object
 {
-    Object3* m0;
+    CombatPathingRequest* m0;
 };
 
-struct Object3
+struct CombatPathingRequest
 {
     virtual void* vf0(int);
-    int m8;
+    int uiRefCount;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2245,17 +2245,17 @@ void* CombatPathRequestAdapter_PathingRequestFlyAction_CreateRequest(Object* apA
     {
         result = adapter;
     }
-    Object3* oldPtr = apArg1->m0;
+    CombatPathingRequest* oldPtr = apArg1->m0;
     if (result != oldPtr)
     {
         if (result != 0)
         {
-            _InterlockedIncrement((long*)&((Object3*)result)->m8);
+            _InterlockedIncrement((long*)&((CombatPathingRequest*)result)->uiRefCount);
         }
-        apArg1->m0 = (Object3*)result;
+        apArg1->m0 = (CombatPathingRequest*)result;
         if (oldPtr != 0)
         {
-            if (_InterlockedDecrement((long*)&oldPtr->m8) == 0)
+            if (_InterlockedDecrement((long*)&oldPtr->uiRefCount) == 0)
             {
                 oldPtr->vf0(1);
             }
@@ -2274,10 +2274,10 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-class Object
+class CombatPathingRequestAdapter
 {
 public:
-    virtual ~Object();
+    virtual ~CombatPathingRequestAdapter();
 
     volatile long refCount;     // 0x08
 };
@@ -2285,7 +2285,7 @@ public:
 struct Inner;
 
 Inner* PathingRequestFlyHover_ctor(void* memory) throw();
-Object* CombatPathingRequestAdapter_ctor(void* memory, Inner* inner) throw();
+CombatPathingRequestAdapter* CombatPathingRequestAdapter_ctor(void* memory, Inner* inner) throw();
 
 inline Inner* NewInner()
 {
@@ -2295,13 +2295,13 @@ inline Inner* NewInner()
     return innerMemory ? PathingRequestFlyHover_ctor(innerMemory) : 0;
 }
 
-Object* CombatPathRequestAdapter_PathingRequestFlyHover_CreateRequest(Object** slot)
+CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFlyHover_CreateRequest(CombatPathingRequestAdapter** slot)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x170, 0, false);
-    Object* object = memory ? CombatPathingRequestAdapter_ctor(memory, NewInner()) : 0;
-    Object* old = *slot;
+    CombatPathingRequestAdapter* object = memory ? CombatPathingRequestAdapter_ctor(memory, NewInner()) : 0;
+    CombatPathingRequestAdapter* old = *slot;
     if (object != old)
     {
         if (object)
@@ -2330,7 +2330,7 @@ static inline void* LocalAllocate(size_t size)
 
 class Payload;
 
-class Node
+class CombatPathingRequestAdapter
 {
 public:
     virtual void* Delete(uint32_t flags);   // 0x00
@@ -2338,20 +2338,20 @@ public:
 };
 
 Payload* PathingRequestFlyOrbit_ctor(void* memory) throw();
-Node* CombatPathingRequestAdapter_ctor(void* memory, Payload* payload) throw();
+CombatPathingRequestAdapter* CombatPathingRequestAdapter_ctor(void* memory, Payload* payload) throw();
 
-static inline Node* Create(void* memory)
+static inline CombatPathingRequestAdapter* Create(void* memory)
 {
     void* payloadMemory = LocalAllocate(0x168);
     Payload* payload = payloadMemory ? PathingRequestFlyOrbit_ctor(payloadMemory) : 0;
     return CombatPathingRequestAdapter_ctor(memory, payload);
 }
 
-Node* CombatPathRequestAdapter_PathingRequestFlyOrbit_CreateRequest(Node** slot)
+CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFlyOrbit_CreateRequest(CombatPathingRequestAdapter** slot)
 {
     void* memory = LocalAllocate(0x170);
-    Node* node = memory ? Create(memory) : 0;
-    Node* old = *slot;
+    CombatPathingRequestAdapter* node = memory ? Create(memory) : 0;
+    CombatPathingRequestAdapter* old = *slot;
     if (node != old)
     {
         if (node)

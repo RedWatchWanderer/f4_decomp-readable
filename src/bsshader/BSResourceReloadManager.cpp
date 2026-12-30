@@ -63,11 +63,11 @@ template <class T> inline void FreeField(T& f) {
         f.p = 0;
     }
 }
-struct Mgr {
+struct BSResourceReloadManager {
     void* vt; ListA a; ListB b; Res r1; Res r2;
     void BSResourceReloadManager_dtor();
 };
-void Mgr::BSResourceReloadManager_dtor() {
+void BSResourceReloadManager::BSResourceReloadManager_dtor() {
     r1.BSDirectoryMonitor_StopMonitoring();
     r2.BSDirectoryMonitor_StopMonitoring();
     r2.BSDirectoryMonitor_dtor();
@@ -82,9 +82,9 @@ void Mgr::BSResourceReloadManager_dtor() {
 
 // @f4 0x14289a9b0
 namespace ns_BSResourceReloadManager_Shutdown {
-struct Object;
+struct BSResourceReloadManager;
 
-struct Object
+struct BSResourceReloadManager
 {
 	char pad00[0x18];
 	Member18_Object k18;
@@ -93,7 +93,7 @@ struct Object
 
 void BSDirectoryMonitor_StopMonitoring(void*);
 
-void BSResourceReloadManager_Shutdown(Object* apThis)
+void BSResourceReloadManager_Shutdown(BSResourceReloadManager* apThis)
 {
 	BSDirectoryMonitor_StopMonitoring(&apThis->k18);
 	BSDirectoryMonitor_StopMonitoring(&apThis->k20);
@@ -347,7 +347,7 @@ void* MaterialNameContext_ctor(char* apThis, const char* apName)
 namespace ns_BSResourceReloadManager_MaterialReloadData_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, void* other);
 
-struct Cls {
+struct MaterialReloadData {
     uint64_t unk00;
     uint32_t unk08;
     uint32_t unk0c;
@@ -356,7 +356,7 @@ struct Cls {
     uint64_t unk18;
 };
 
-extern "C" Cls* BSResourceReloadManager_MaterialReloadData_ctor(Cls* self, Cls* other)
+extern "C" MaterialReloadData* BSResourceReloadManager_MaterialReloadData_ctor(MaterialReloadData* self, MaterialReloadData* other)
 {
     BSFixedString_ctor_2(self, other);
     self->unk08 = other->unk08;
@@ -369,17 +369,17 @@ extern "C" Cls* BSResourceReloadManager_MaterialReloadData_ctor(Cls* self, Cls* 
 
 // @f4 0x14289b440
 namespace ns_BSResourceReloadManager_MaterialReloadData_ctor_BSFixedString {
-struct Object {
+struct MaterialReloadData {
     char head[8];
     char name[0x10];  // 08
     void* extra;      // 18
 };
-void BSFixedString_ctor_2(Object* object);
+void BSFixedString_ctor_2(MaterialReloadData* object);
 const char* BSFixedString_QString(void* name);
 void BSResource_ID_ctor_char_BSResourceID(void* name, const char* text);
 
 // Constructs the object from the source name: its head, the name text at +8, and a null +0x18.
-Object* BSResourceReloadManager_MaterialReloadData_ctor_BSFixedString(Object* object, void* source)
+MaterialReloadData* BSResourceReloadManager_MaterialReloadData_ctor_BSFixedString(MaterialReloadData* object, void* source)
 {
     BSFixedString_ctor_2(object);
     BSResource_ID_ctor_char_BSResourceID(object->name, BSFixedString_QString(source));
@@ -852,34 +852,34 @@ extern "C" void BSTList_BSFixedString_BSTListHeapAllocator_Clear(List* self)
 namespace ns_BSTListNode_BSResourceReloadManager_MaterialReloadData_ConstructT {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct LocalBSFixedString {
-    void* data;
+struct BSFixedString {
+    void* pData;
 };
 
-struct Sub {
-    LocalBSFixedString str;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
+struct MaterialReloadData {
+    BSFixedString MaterialPath;
+    uint32_t MaterialResID_uiFile;
+    uint32_t MaterialResID_uiExt;
+    uint32_t MaterialResID_uiDir;
     uint32_t unk14;
-    uint64_t unk18;
+    uint64_t pShaderData;
 };
 
 struct Obj {
     uint64_t unk00;
     uint64_t unk08;
-    Sub sub;
+    MaterialReloadData sub;
 };
 
-extern "C" void BSTListNode_BSResourceReloadManager_MaterialReloadData_ConstructT(Obj* self, Sub* src)
+extern "C" void BSTListNode_BSResourceReloadManager_MaterialReloadData_ConstructT(Obj* self, MaterialReloadData* src)
 {
-    Sub* dst = &self->sub;
+    MaterialReloadData* dst = &self->sub;
     if (dst != nullptr) {
-        BSFixedString_ctor_2(&dst->str, &src->str);
-        dst->unk08 = src->unk08;
-        dst->unk0c = src->unk0c;
-        dst->unk10 = src->unk10;
-        dst->unk18 = src->unk18;
+        BSFixedString_ctor_2(&dst->MaterialPath, &src->MaterialPath);
+        dst->MaterialResID_uiFile = src->MaterialResID_uiFile;
+        dst->MaterialResID_uiExt = src->MaterialResID_uiExt;
+        dst->MaterialResID_uiDir = src->MaterialResID_uiDir;
+        dst->pShaderData = src->pShaderData;
     }
 }
 }   // namespace ns_BSTListNode_BSResourceReloadManager_MaterialReloadData_ConstructT
@@ -1026,19 +1026,19 @@ extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 
-struct Triple {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
+struct ID {
+    uint32_t uiFile;
+    uint32_t uiExt;
+    uint32_t uiDir;
 };
 
-struct Item {
+struct MaterialReloadData {
     BSFixedString name;
-    Triple triple;
+    ID triple;
     uint32_t pad14;
     uint64_t value18;
 
-    Item(const Item& other) throw()
+    MaterialReloadData(const MaterialReloadData& other) throw()
         : name(other.name), triple(other.triple), value18(other.value18)
     {
     }
@@ -1047,18 +1047,18 @@ struct Item {
 struct Node {
     void* next;
     void* prev;
-    Item item;
+    MaterialReloadData item;
 };
 
-Node* BSTList_CreateNode_BSResourceReloadManager(void* unused, const Item* source)
+Node* BSTList_CreateNode_BSResourceReloadManager(void* unused, const MaterialReloadData* source)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     Node* node = (Node*)MemoryManager_Instance_cbuffer.Allocate(sizeof(Node), 0, false);
     if (node) {
-        Item* slot = &node->item;
+        MaterialReloadData* slot = &node->item;
         if (slot)
-            new (slot) Item(*source);
+            new (slot) MaterialReloadData(*source);
     }
     return node;
 }

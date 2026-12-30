@@ -18,20 +18,20 @@
 
 // @f4 0x141c558f0
 namespace ns_NiBSplineInterpolator_CopyMembers {
-struct Object;
+struct NiBSplineInterpolator;
 struct Object2;
-struct Object3;
+struct NiBSplineData;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiBSplineBasisData;
 
-struct Object
+struct NiBSplineInterpolator
 {
     uint8_t pad0[0x18];
     int m18; // +0x18
     int m1c; // +0x1c
-    Object3* m20; // +0x20
-    void* m28; // +0x28
+    NiBSplineData* m20; // +0x20
+    void* m_spBasisData; // +0x28
 };
 
 struct Object2
@@ -40,10 +40,10 @@ struct Object2
     int m18; // +0x18
     int m1c; // +0x1c
     Object4* m20; // +0x20
-    Object6* m28; // +0x28
+    NiBSplineBasisData* m28; // +0x28
 };
 
-struct Object3
+struct NiBSplineData
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
@@ -62,7 +62,7 @@ struct Object5
     int m8; // +0x8
 };
 
-struct Object6
+struct NiBSplineBasisData
 {
     virtual void vf0();
     virtual void* vf1();
@@ -73,7 +73,7 @@ struct Object6
 Object5* NiObject_CreateSharedClone(void*, void*);
 void* NiInterpolator_CopyMembers(void*, void*, void*);
 
-void NiBSplineInterpolator_CopyMembers(Object* apArg1, Object2* apArg2, void* apArg3)
+void NiBSplineInterpolator_CopyMembers(NiBSplineInterpolator* apArg1, Object2* apArg2, void* apArg3)
 {
     NiInterpolator_CopyMembers(apArg1, apArg2, apArg3);
     apArg2->m1c = apArg1->m1c;
@@ -100,19 +100,19 @@ void NiBSplineInterpolator_CopyMembers(Object* apArg1, Object2* apArg2, void* ap
             }
         }
     }
-    if (apArg1->m28 != 0)
+    if (apArg1->m_spBasisData != 0)
     {
-        Object5* result3 = (Object5*)(NiObject_CreateSharedClone(apArg1->m28, apArg3));
+        Object5* result3 = (Object5*)(NiObject_CreateSharedClone(apArg1->m_spBasisData, apArg3));
         if ((void*)apArg2->m28 != (void*)result3)
         {
-            Object6* value9 = apArg2->m28;
+            NiBSplineBasisData* value9 = apArg2->m28;
             if (result3 != 0)
             {
                 void* value8 = apArg2->m28;
                 _InterlockedIncrement((long*)&result3->m8);
-                value9 = (Object6*)value8;
+                value9 = (NiBSplineBasisData*)value8;
             }
-            apArg2->m28 = (Object6*)result3;
+            apArg2->m28 = (NiBSplineBasisData*)result3;
             if (value9 != 0)
             {
                 if (_InterlockedDecrement((long*)&value9->m8) == 0)
@@ -203,18 +203,18 @@ void NiBSplineInterpolator_LinkObject(void)
 
 // @f4 0x141c55a80
 namespace ns_NiBSplineInterpolator_RegisterStreamables {
-struct Object;
-class Type1_20;
-class Type2_28;
+struct NiBSplineInterpolator;
+class NiBSplineData;
+class NiBSplineBasisData;
 
-struct Object
+struct NiBSplineInterpolator
 {
 	char pad00[0x20];
-	Type1_20* p20;
-	Type2_28* p28;
+	NiBSplineData* m_spData;
+	NiBSplineBasisData* m_spBasisData;
 };
 
-class Type1_20
+class NiBSplineData
 {
 
 public:
@@ -250,7 +250,7 @@ public:
 	virtual void V29(unsigned __int64);
 };
 
-class Type2_28
+class NiBSplineBasisData
 {
 
 public:
@@ -288,19 +288,19 @@ public:
 
 unsigned char NiInterpolator_RegisterStreamables();
 
-unsigned char NiBSplineInterpolator_RegisterStreamables(Object* apThis, unsigned __int64 auiArg1)
+unsigned char NiBSplineInterpolator_RegisterStreamables(NiBSplineInterpolator* apThis, unsigned __int64 auiArg1)
 {
 	unsigned char registerStreamables = NiInterpolator_RegisterStreamables();
 	if (!(unsigned char)registerStreamables)
 	{
 	return (unsigned char)registerStreamables;
 	}
-	Type1_20* p202 = apThis->p20;
+	NiBSplineData* p202 = apThis->m_spData;
 	if (p202)
 	{
 	p202->V29(auiArg1);
 	}
-	Type2_28* p282 = apThis->p28;
+	NiBSplineBasisData* p282 = apThis->m_spBasisData;
 	if (p282)
 	{
 	p282->V29(auiArg1);
@@ -636,15 +636,15 @@ NiBSplineInterpolator* NiBSplineInterpolator_ctor(NiBSplineInterpolator* self, O
 
 // @f4 0x141c55f20
 namespace ns_NiBSplineInterpolator_GetActiveTimeRangeImpl {
-struct Object;
+struct NiBSplineInterpolator;
 struct Arg1;
 struct Arg2;
 
-struct Object
+struct NiBSplineInterpolator
 {
 	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
+	unsigned int m_fStartTime;
+	unsigned int m_fEndTime;
 };
 
 struct Arg1
@@ -657,10 +657,10 @@ struct Arg2
 	unsigned int u0;
 };
 
-void NiBSplineInterpolator_GetActiveTimeRangeImpl(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+void NiBSplineInterpolator_GetActiveTimeRangeImpl(NiBSplineInterpolator* apThis, Arg1* apArg1, Arg2* apArg2)
 {
-	apArg1->u0 = apThis->u18;
-	unsigned int u1c2 = apThis->u1c;
+	apArg1->u0 = apThis->m_fStartTime;
+	unsigned int u1c2 = apThis->m_fEndTime;
 	apArg2->u0 = u1c2;
 }
 }   // namespace ns_NiBSplineInterpolator_GetActiveTimeRangeImpl
@@ -773,30 +773,30 @@ OwnedRef** NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator(OwnedRe
 
 // @f4 0x141c56050
 namespace ns_NiBSplineInterpolator_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct NiBSplineInterpolator;
+struct NiBSplineBasisData;
+struct NiBSplineData;
 
-struct Object
+struct NiBSplineInterpolator
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    Object3* m20; // +0x20
-    Object2* m28; // +0x28
+    NiBSplineData* m_spData; // +0x20
+    NiBSplineBasisData* m_spBasisData; // +0x28
 };
 
-struct Object2
+struct NiBSplineBasisData
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiBSplineData
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -807,22 +807,22 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* NiInterpolator_dtor(void*);
 
-void* NiBSplineInterpolator_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiBSplineInterpolator_scalar_deleting_dtor(NiBSplineInterpolator* apArg1, int apArg2)
 {
     apArg1->m0 = NiBSplineInterpolator_vftable;
-    if (apArg1->m28 != 0)
+    if (apArg1->m_spBasisData != 0)
     {
-        Object2* value = apArg1->m28;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m28->m8);
+        NiBSplineBasisData* value = apArg1->m_spBasisData;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m_spBasisData->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1(apArg2);
         }
     }
-    if (apArg1->m20 != 0)
+    if (apArg1->m_spData != 0)
     {
-        Object3* value3 = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->m8) == 0)
+        NiBSplineData* value3 = apArg1->m_spData;
+        if (_InterlockedDecrement((long*)&apArg1->m_spData->m_uiRefCount) == 0)
         {
             value3->vf1();
         }
@@ -861,7 +861,7 @@ namespace ns_NiPointer_NiBSplineBasisData_Release {
 // NiPointer_NiBSplineBasisData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiBSplineBasisData {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -872,10 +872,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiBSplineBasisData_Release(Inner* a_object);
+    void NiPointer_NiBSplineBasisData_Release(NiBSplineBasisData* a_object);
 };
 
-void Object::NiPointer_NiBSplineBasisData_Release(Inner* a_object)
+void Object::NiPointer_NiBSplineBasisData_Release(NiBSplineBasisData* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();

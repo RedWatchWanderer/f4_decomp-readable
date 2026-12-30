@@ -41,13 +41,13 @@ hkbCharacterControllerDriver::hkbCharacterControllerDriver()
 
 // @f4 0x14198bfe0
 namespace ns_hkbCharacterControllerDriver_dtor {
-struct Object;
+struct hkbCharacterControllerDriver;
 
-struct Object
+struct hkbCharacterControllerDriver
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_controller; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -72,14 +72,14 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbCharacterControllerDriver_dtor(Object* apArg1)
+void* hkbCharacterControllerDriver_dtor(hkbCharacterControllerDriver* apArg1)
 {
     apArg1->m0 = hkbCharacterControllerDriver_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->m_controller != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_controller);
     }
-    apArg1->m10 = 0;
+    apArg1->m_controller = 0;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -126,13 +126,13 @@ public:
   }
 };
 
-struct hkbCharacterX {
+struct hkbCharacter {
   char pad[0x58];
   hkbFootIkDriver *m_footIkDriver;
 };
 class hkbContext {
 public:
-  hkbCharacterX *m_character;
+  hkbCharacter *m_character;
   hkbPhysicsInterface *getPhysicsInterface() const;
   const hkVector4f &getWorldUpWS() const;
   void unmarkPhysicsForWrite() const;
@@ -252,18 +252,18 @@ hkVector4f const& hkbCharacterControllerDriver_getLinearVelocity(hkbCharacterCon
 
 // @f4 0x14198c4c0
 namespace ns_hkbCharacterControllerDriver_isSupported {
-struct Object;
+struct hkbCharacterControllerDriver;
 
-struct Object
+struct hkbCharacterControllerDriver
 {
     uint8_t pad0[0x44];
-    unsigned char m44; // +0x44
+    unsigned char m_isSupported; // +0x44
 };
 
 
-bool hkbCharacterControllerDriver_isSupported(Object* apArg1)
+bool hkbCharacterControllerDriver_isSupported(hkbCharacterControllerDriver* apArg1)
 {
-    return (apArg1->m44 != 0);
+    return (apArg1->m_isSupported != 0);
 }
 }   // namespace ns_hkbCharacterControllerDriver_isSupported
 
@@ -291,7 +291,7 @@ uint64_t* hkbCharacterControllerDriver_getSupportingNormal(Word50Holder* object)
 
 // @f4 0x14198c4e0
 namespace ns_hkbCharacterControllerDriver_reset {
-struct Object
+struct hkbCharacterControllerDriver
 {
     uint8_t pad0[0x10];
     void* m_controller;
@@ -330,7 +330,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void Object::hkbCharacterControllerDriver_reset()
+void hkbCharacterControllerDriver::hkbCharacterControllerDriver_reset()
 {
     if (this->m_controller != 0)
     {

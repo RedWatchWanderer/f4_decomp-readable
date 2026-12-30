@@ -48,16 +48,16 @@ void* getVtablehkbGeneratorTransitionEffectInternalState()
 
 // @f4 0x141de4180
 namespace ns_hkbGeneratorTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbGeneratorTransitionEffectInternalState;
 
-struct Object
+struct hkbGeneratorTransitionEffectInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbGeneratorTransitionEffectInternalState_vftable[];
 
-Object* hkbGeneratorTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbGeneratorTransitionEffectInternalState* hkbGeneratorTransitionEffectInternalState_ctor_hkFinishLoadedObjectFlag(hkbGeneratorTransitionEffectInternalState* apArg1)
 {
     apArg1->m0 = hkbGeneratorTransitionEffectInternalState_vftable;
     return apArg1;

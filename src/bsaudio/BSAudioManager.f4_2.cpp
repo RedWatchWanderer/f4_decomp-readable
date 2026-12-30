@@ -31,11 +31,11 @@ struct BSISoundDescriptor
     virtual bool IsMultisound() const = 0;
 };
 
-struct SoundResourceID
+struct ID
 {
-    uint32_t file;
-    uint32_t directory;
-    uint32_t extension;
+    uint32_t uiFile;
+    uint32_t uiExt;
+    uint32_t uiDir;
 };
 
 struct SmallArrayStorage
@@ -47,14 +47,14 @@ struct SmallArrayStorage
     uint64_t inlineItems[2];
 };
 
-void BSResource_ID_ctor_char_BSResourceID(SoundResourceID* id, const char* path);
+void BSResource_ID_ctor_char_BSResourceID(ID* id, const char* path);
 void BSTArrayBase_ctor(BSTArrayBase* array);
 void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArrayStorage* allocator);
 
 struct BSISoundDescriptor::Resolution
 {
-    SoundResourceID resource;
+    ID resource;
     uint32_t playbackFlags;
     uint32_t volume;
     uint32_t frequency;

@@ -358,16 +358,16 @@ hkSingleton_hkReferencedObjectLock_ctor::hkSingleton_hkReferencedObjectLock_ctor
 
 // @f4 0x1414ba3b0
 namespace ns_hkBaseObject_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkBaseObject;
 
-struct Object
+struct hkBaseObject
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-Object* hkBaseObject_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkBaseObject* hkBaseObject_ctor_hkFinishLoadedObjectFlag(hkBaseObject* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return apArg1;
@@ -376,55 +376,55 @@ Object* hkBaseObject_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 
 // @f4 0x1414ba3c0
 namespace ns_hkFinishLoadedObjectFlag_ctor {
-struct Object;
+struct hkFinishLoadedObjectFlag;
 
-struct Object
+struct hkFinishLoadedObjectFlag
 {
-    int m0; // +0x0
+    int m_finishing; // +0x0
 };
 
 
-Object* hkFinishLoadedObjectFlag_ctor(Object* apArg1)
+hkFinishLoadedObjectFlag* hkFinishLoadedObjectFlag_ctor(hkFinishLoadedObjectFlag* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->m_finishing = 0;
     return apArg1;
 }
 }   // namespace ns_hkFinishLoadedObjectFlag_ctor
 
 // @f4 0x1414ba3d0
 namespace ns_hkMultiThreadCheck_ctor {
-struct Object;
+struct hkMultiThreadCheck;
 
-struct Object
+struct hkMultiThreadCheck
 {
-    unsigned int m0; // +0x0
+    unsigned int m_threadId; // +0x0
     uint8_t pad4[0x4];
-    unsigned short m8; // +0x8
+    unsigned short m_markCount; // +0x8
 };
 
 
-Object* hkMultiThreadCheck_ctor(Object* apArg1)
+hkMultiThreadCheck* hkMultiThreadCheck_ctor(hkMultiThreadCheck* apArg1)
 {
-    apArg1->m0 = 0xfffffff1;
-    apArg1->m8 = 0x8000;
+    apArg1->m_threadId = 0xfffffff1;
+    apArg1->m_markCount = 0x8000;
     return apArg1;
 }
 }   // namespace ns_hkMultiThreadCheck_ctor
 
 // @f4 0x1414ba3f0
 namespace ns_hkReferencedObjectLock_ctor {
-struct Object;
+struct hkReferencedObjectLock;
 
-struct Object
+struct hkReferencedObjectLock
 {
     void* __restrict m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    int m10; // +0x10
-    int m14; // +0x14
-    unsigned int m18; // +0x18
+    int m_lockMode; // +0x10
+    int m_lockCount; // +0x14
+    unsigned int m_multiThreadCheck_m_threadId; // +0x18
     uint8_t pad1c[0x4];
-    unsigned short m20; // +0x20
+    unsigned short m_multiThreadCheck_m_markCount; // +0x20
     uint8_t pad22[0x6];
     unsigned char m28; // +0x28
 };
@@ -433,16 +433,16 @@ extern unsigned char hkReferencedObjectLock_vftable[];
 void hkCriticalSection_ctor(void*, int);
 void hkMultiThreadCheck_enableChecks(void*);
 
-Object* hkReferencedObjectLock_ctor(Object* apArg1)
+hkReferencedObjectLock* hkReferencedObjectLock_ctor(hkReferencedObjectLock* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hkReferencedObjectLock_vftable;
-    (&apArg1->m18)[0] = 0xfffffff1;
-    (&apArg1->m20)[0] = 0x8000;
+    (&apArg1->m_multiThreadCheck_m_threadId)[0] = 0xfffffff1;
+    (&apArg1->m_multiThreadCheck_m_markCount)[0] = 0x8000;
     hkCriticalSection_ctor(&apArg1->m28, 0xfa0);
-    apArg1->m10 = 1;
-    hkMultiThreadCheck_enableChecks(&apArg1->m18);
-    (&apArg1->m14)[0] = 0;
+    apArg1->m_lockMode = 1;
+    hkMultiThreadCheck_enableChecks(&apArg1->m_multiThreadCheck_m_threadId);
+    (&apArg1->m_lockCount)[0] = 0;
     return apArg1;
 }
 }   // namespace ns_hkReferencedObjectLock_ctor
@@ -525,7 +525,7 @@ struct TlsData
     Allocator* allocator;
 };
 
-struct Object
+struct hkReferencedObjectLock
 {
     void* vtable;
     char pad08[0x2];
@@ -534,7 +534,7 @@ struct Object
     CRITICAL_SECTION cs28;
 };
 
-Object* hkReferencedObjectLock_scalar_deleting_dtor(Object* self, int flags)
+hkReferencedObjectLock* hkReferencedObjectLock_scalar_deleting_dtor(hkReferencedObjectLock* self, int flags)
 {
     DeleteCriticalSection(&self->cs28);
     self->vtable = &hkBaseObject_vftable;
@@ -561,9 +561,9 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct Cls {
+struct hkReferencedObjectLock {
     uint8_t unk00[0x14];
-    uint32_t lockCount;
+    uint32_t m_lockCount;
     uint8_t unk18[0x10];
     uint8_t criticalSection[0x28];
 };
@@ -573,15 +573,15 @@ struct TlsBlock {
     uint32_t marker;
 };
 
-extern "C" void hkReferencedObjectLock_lock(Cls* self)
+extern "C" void hkReferencedObjectLock_lock(hkReferencedObjectLock* self)
 {
     TlsBlock* tls = static_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     if (tls->marker == 0x23df4554U) {
-        ++self->lockCount;
+        ++self->m_lockCount;
         return;
     }
     EnterCriticalSection(self->criticalSection);
-    self->lockCount = 1;
+    self->m_lockCount = 1;
     tls->marker = 0x23df4554U;
 }
 }   // namespace ns_hkReferencedObjectLock_lock
@@ -590,7 +590,7 @@ extern "C" void hkReferencedObjectLock_lock(Cls* self)
 namespace ns_hkSingleton_hkReferencedObjectLock_replaceInstance {
 extern "C" void* hkSingleton_hkReferencedObjectLock_s_instance;
 
-struct Cls {
+struct hkReferencedObjectLock {
     void* vtable;
     volatile long refCount;
     uint16_t unk0c;
@@ -598,9 +598,9 @@ struct Cls {
     uint16_t unk10;
 };
 
-extern "C" void hkSingleton_hkReferencedObjectLock_replaceInstance(Cls* obj)
+extern "C" void hkSingleton_hkReferencedObjectLock_replaceInstance(hkReferencedObjectLock* obj)
 {
-    Cls* p = static_cast<Cls*>(hkSingleton_hkReferencedObjectLock_s_instance);
+    hkReferencedObjectLock* p = static_cast<hkReferencedObjectLock*>(hkSingleton_hkReferencedObjectLock_s_instance);
     if (p != nullptr && *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(p) + 0xa) != 0) {
         long old;
         long val;
@@ -611,7 +611,7 @@ extern "C" void hkSingleton_hkReferencedObjectLock_replaceInstance(Cls* obj)
         } while (_InterlockedCompareExchange(&p->refCount, val, old) != old);
         if ((val & 0xFFFF) == 0) {
             void** vt = static_cast<void**>(p->vtable);
-            typedef void (*Fn)(Cls*);
+            typedef void (*Fn)(hkReferencedObjectLock*);
             Fn fn = reinterpret_cast<Fn>(vt[3]);
             fn(p);
         }
@@ -633,19 +633,19 @@ struct ThreadContext {
     unsigned int owned;  // 78
 };
 
-struct Lock {
+struct hkReferencedObjectLock {
     char unk00[0x14];
-    int depth;            // 14
+    int m_lockCount;            // 14
     char unk18[0x10];
     char section[0x28];   // 28
 };
 
 // src: Windows import (LeaveCriticalSection); drops one level and leaves the section at zero, clearing the thread marker. Name unknown.
-void hkReferencedObjectLock_unlock(Lock* lock)
+void hkReferencedObjectLock_unlock(hkReferencedObjectLock* lock)
 {
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    --lock->depth;
-    if (lock->depth <= 0) {
+    --lock->m_lockCount;
+    if (lock->m_lockCount <= 0) {
         context->owned = 0;
         LeaveCriticalSection(lock->section);
     }

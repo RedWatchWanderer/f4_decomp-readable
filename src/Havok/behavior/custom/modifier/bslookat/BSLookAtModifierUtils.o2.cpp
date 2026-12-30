@@ -11,7 +11,7 @@ template <class T> struct MyArray
     uint32_t capacity;
 };
 
-struct MySkeleton
+struct hkaSkeleton
 {
     uint8_t pad00[0x18];
     MyArray<int16_t> m_parentIndices;   // +0x18
@@ -19,14 +19,14 @@ struct MySkeleton
     MyArray<hkQsTransformf> m_referencePose;  // +0x38
 };
 
-struct MyBoneData
+struct BSLookAtModifierBoneData
 {
     int16_t m_index;   // +0
 };
 
 // src: PC_PDB_2019 0x14200a0c0
-void BSLookAtModifierUtils_ComputeRefPoseBoneModelSpaceTransform(const MySkeleton* arSkeletonC,
-                   const MyBoneData* arBoneC,
+void BSLookAtModifierUtils_ComputeRefPoseBoneModelSpaceTransform(const hkaSkeleton* arSkeletonC,
+                   const BSLookAtModifierBoneData* arBoneC,
                    hkQsTransformf& arBoneMS)
 {
     const hkQsTransformf* refPose = arSkeletonC->m_referencePose.data;

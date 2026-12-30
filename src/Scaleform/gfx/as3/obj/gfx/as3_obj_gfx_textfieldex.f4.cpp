@@ -50,7 +50,7 @@ struct SPtr {
     }
 };
 
-struct LocalVU {
+struct VU {
     union {
         bool vbool;
         int32_t vint;
@@ -68,7 +68,7 @@ struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
     __forceinline void AssignUnsafe(const SPtr& v) {
         SPtr tmp(v);
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
@@ -122,12 +122,12 @@ struct UnboxArgV2 : UnboxArgV1 {
 };
 
 
-struct ThunkFunc2 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x142406230
-void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     UnboxArgV2 args(vm, result, argc, argv, false, 0u);
     if (!vm.handleException) {
@@ -188,7 +188,7 @@ struct ASString {
     }
 };
 
-struct LocalVU {
+struct VU {
     union {
         bool vbool;
         int32_t vint;
@@ -206,7 +206,7 @@ struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
 
 };
 
@@ -263,12 +263,12 @@ struct UnboxArgV2 : UnboxArgV1 {
 };
 
 
-struct ThunkFunc2 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1424064b0
-void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     ASString def1(&vm.strHolder->stringMgr->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, def1, 0u);
@@ -2019,7 +2019,7 @@ struct ASString {
     }
 };
 
-struct LocalVU {
+struct VU {
     union {
         bool vbool;
         int32_t vint;
@@ -2030,14 +2030,14 @@ struct LocalVU {
             void* p2;
         } vptr;
     };
-    __forceinline LocalVU() {}
+    __forceinline VU() {}
 };
 
 struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
     __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
     __forceinline Value(const Value& o)
         : flags(o.flags), bonus(o.bonus), value(o.value) {
@@ -2096,12 +2096,12 @@ struct UnboxArgV1 : UnboxBase {
 };
 
 
-struct ThunkFunc1 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x142407540
-void ThunkFunc1::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     DefArgs defs = DefArgs(Value(Scaleform_GFx_AS3_Value_GetUndefined()));
     UnboxArgV1 args(vm, result, argc, argv, defs);
@@ -2949,28 +2949,28 @@ void ThunkFunc1<Classes::fl_gfx::InteractiveObjectEx, 3, bool, Instances::fl_dis
 
 // @f4 0x142407f90
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2 {
-struct Counter
+struct ASStringNode
 {
     uint8_t field_00[0x18];
     int32_t refCount;
 };
 
-struct Manager
+struct ASStringManager
 {
     uint8_t field_00[0x40];
-    Counter counter;
+    ASStringNode counter;
 };
 
-struct Context
+struct StringManager
 {
     uint8_t field_00[0x208];
-    Manager* manager;
+    ASStringManager* manager;
 };
 
-struct SourceObject
+struct VM
 {
     uint8_t field_00[0x10];
-    Context* context;
+    StringManager* context;
     uint8_t field_18[0x90];
     uint8_t skipNotify;
 };
@@ -3008,7 +3008,7 @@ struct Target : BaseA, BaseB
     uint8_t field_08[0x10];
 };
 
-struct TargetHolder
+struct Value
 {
     uint8_t field_00[0x10];
     Target* target;
@@ -3016,26 +3016,26 @@ struct TargetHolder
 
 struct CounterRef
 {
-    Counter* counter;
+    ASStringNode* counter;
 };
 
 extern char Scaleform_GFx_AS3_fl_text_TextFieldTI;
 extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_2)(CounterRef*, uint64_t);
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(SourceObject* object, void* name, Variable* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Variable* result, void* argument);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variable* variable);
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, CounterRef* ref);
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counter* counter);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* counter);
 
 struct Guard
 {
-    SourceObject* object;
+    VM* object;
     void* argument;
     CounterRef ref;
     uint64_t result;
 
-    Guard(SourceObject* sourceObject, void* guardArgument)
+    Guard(VM* sourceObject, void* guardArgument)
         : object(sourceObject), argument(guardArgument)
     {
         ref.counter = &object->context->manager->counter;
@@ -3047,14 +3047,14 @@ struct Guard
     {
         if (object->skipNotify == 0)
             Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(argument, &ref);
-        Counter* held = ref.counter;
+        ASStringNode* held = ref.counter;
         if (--held->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(held);
     }
 };
 
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2(void* unused, SourceObject* object, TargetHolder* holder, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2(void* unused, VM* object, Value* holder, void* argument, uint32_t count, void* extra)
 {
     Target* target = holder->target;
     Guard guard(object, argument);
@@ -3504,28 +3504,28 @@ void ThunkFunc1<Classes::fl_gfx::FocusManager, 10, unsigned long, Instances::fl_
 
 // @f4 0x142408430
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4 {
-struct Counter
+struct ASStringNode
 {
     uint8_t field_00[0x18];
     int32_t refCount;
 };
 
-struct Manager
+struct ASStringManager
 {
     uint8_t field_00[0x40];
-    Counter counter;
+    ASStringNode counter;
 };
 
-struct Context
+struct StringManager
 {
     uint8_t field_00[0x208];
-    Manager* manager;
+    ASStringManager* pStringManager;
 };
 
-struct SourceObject
+struct VM
 {
     uint8_t field_00[0x10];
-    Context* context;
+    StringManager* context;
     uint8_t field_18[0x90];
     uint8_t skipNotify;
 };
@@ -3563,7 +3563,7 @@ struct Target : BaseA, BaseB
     uint8_t field_08[0x10];
 };
 
-struct TargetHolder
+struct Value
 {
     uint8_t field_00[0x10];
     Target* target;
@@ -3571,29 +3571,29 @@ struct TargetHolder
 
 struct CounterRef
 {
-    Counter* counter;
+    ASStringNode* counter;
 };
 
 extern char Scaleform_GFx_AS3_fl_text_TextFieldTI;
 extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_4)(CounterRef*, uint64_t);
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(SourceObject* object, void* name, Variable* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Variable* result, void* argument);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variable* variable);
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, CounterRef* ref);
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counter* counter);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* counter);
 
 struct Guard
 {
-    SourceObject* object;
+    VM* object;
     void* argument;
     CounterRef ref;
     uint64_t result;
 
-    Guard(SourceObject* sourceObject, void* guardArgument)
+    Guard(VM* sourceObject, void* guardArgument)
         : object(sourceObject), argument(guardArgument)
     {
-        ref.counter = &object->context->manager->counter;
+        ref.counter = &object->context->pStringManager->counter;
         ++ref.counter->refCount;
         result = 0;
     }
@@ -3602,14 +3602,14 @@ struct Guard
     {
         if (object->skipNotify == 0)
             Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(argument, &ref);
-        Counter* held = ref.counter;
+        ASStringNode* held = ref.counter;
         if (--held->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(held);
     }
 };
 
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4(void* unused, SourceObject* object, TargetHolder* holder, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4(void* unused, VM* object, Value* holder, void* argument, uint32_t count, void* extra)
 {
     Target* target = holder->target;
     Guard guard(object, argument);
@@ -3938,28 +3938,28 @@ void ThunkFunc1<Classes::fl_gfx::FocusManager, 12, unsigned long, unsigned long>
 
 // @f4 0x142408830
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6 {
-struct Counter
+struct ASStringNode
 {
     uint8_t field_00[0x18];
     int32_t refCount;
 };
 
-struct Manager
+struct ASStringManager
 {
     uint8_t field_00[0x40];
-    Counter counter;
+    ASStringNode counter;
 };
 
-struct Context
+struct StringManager
 {
     uint8_t field_00[0x208];
-    Manager* manager;
+    ASStringManager* manager;
 };
 
-struct SourceObject
+struct VM
 {
     uint8_t field_00[0x10];
-    Context* context;
+    StringManager* context;
     uint8_t field_18[0x90];
     uint8_t skipNotify;
 };
@@ -3997,7 +3997,7 @@ struct Target : BaseA, BaseB
     uint8_t field_08[0x10];
 };
 
-struct TargetHolder
+struct Value
 {
     uint8_t field_00[0x10];
     Target* target;
@@ -4005,26 +4005,26 @@ struct TargetHolder
 
 struct CounterRef
 {
-    Counter* counter;
+    ASStringNode* counter;
 };
 
 extern char Scaleform_GFx_AS3_fl_text_TextFieldTI;
 extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_6)(CounterRef*, uint64_t);
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(SourceObject* object, void* name, Variable* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Variable* result, void* argument);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variable* variable);
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, CounterRef* ref);
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counter* counter);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* counter);
 
 struct Guard
 {
-    SourceObject* object;
+    VM* object;
     void* argument;
     CounterRef ref;
     uint64_t result;
 
-    Guard(SourceObject* sourceObject, void* guardArgument)
+    Guard(VM* sourceObject, void* guardArgument)
         : object(sourceObject), argument(guardArgument)
     {
         ref.counter = &object->context->manager->counter;
@@ -4036,14 +4036,14 @@ struct Guard
     {
         if (object->skipNotify == 0)
             Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(argument, &ref);
-        Counter* held = ref.counter;
+        ASStringNode* held = ref.counter;
         if (--held->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(held);
     }
 };
 
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6(void* unused, SourceObject* object, TargetHolder* holder, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6(void* unused, VM* object, Value* holder, void* argument, uint32_t count, void* extra)
 {
     Target* target = holder->target;
     Guard guard(object, argument);
@@ -4380,12 +4380,12 @@ struct UnboxArgV2 : UnboxArgV1 {
 };
 
 
-struct ThunkFunc2 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x142408ca0
-void ThunkFunc2::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     DefArgs defs(0, Value(Scaleform_GFx_AS3_Value_GetUndefined()));
     UnboxArgV2 args(vm, result, argc, argv, defs);
@@ -7782,28 +7782,28 @@ void ThunkFunc2<Classes::fl_gfx::DisplayObjectEx, 0, Value, Instances::fl_displa
 
 // @f4 0x14240a800
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_DisplayObjectEx_3 {
-struct Counter
+struct ASStringNode
 {
     uint8_t field_00[0x18];
     int32_t refCount;
 };
 
-struct Manager
+struct ASStringManager
 {
     uint8_t field_00[0x40];
-    Counter counter;
+    ASStringNode counter;
 };
 
-struct Context
+struct StringManager
 {
     uint8_t field_00[0x208];
-    Manager* manager;
+    ASStringManager* manager;
 };
 
-struct SourceObject
+struct VM
 {
     uint8_t field_00[0x10];
-    Context* context;
+    StringManager* context;
     uint8_t field_18[0x90];
     uint8_t skipNotify;
 };
@@ -7841,7 +7841,7 @@ struct Target : BaseA, BaseB
     uint8_t field_08[0x10];
 };
 
-struct TargetHolder
+struct Value
 {
     uint8_t field_00[0x10];
     Target* target;
@@ -7849,26 +7849,26 @@ struct TargetHolder
 
 struct CounterRef
 {
-    Counter* counter;
+    ASStringNode* counter;
 };
 
 extern char Scaleform_GFx_AS3_fl_display_DisplayObjectTI;
 extern void (Target::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_DisplayObjectEx_3)(CounterRef*, uint64_t);
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(SourceObject* object, void* name, Variable* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Variable* result, void* argument);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variable* variable);
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, CounterRef* ref);
-void Scaleform_GFx_ASStringNode_ReleaseNode(Counter* counter);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* counter);
 
 struct Guard
 {
-    SourceObject* object;
+    VM* object;
     void* argument;
     CounterRef ref;
     uint64_t result;
 
-    Guard(SourceObject* sourceObject, void* guardArgument)
+    Guard(VM* sourceObject, void* guardArgument)
         : object(sourceObject), argument(guardArgument)
     {
         ref.counter = &object->context->manager->counter;
@@ -7880,14 +7880,14 @@ struct Guard
     {
         if (object->skipNotify == 0)
             Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(argument, &ref);
-        Counter* held = ref.counter;
+        ASStringNode* held = ref.counter;
         if (--held->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(held);
     }
 };
 
 // Runs a script call and forwards its result through a pointer-to-member callback unless notification is suppressed.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_gfx_DisplayObjectEx_3(void* unused, SourceObject* object, TargetHolder* holder, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_gfx_DisplayObjectEx_3(void* unused, VM* object, Value* holder, void* argument, uint32_t count, void* extra)
 {
     Target* target = holder->target;
     Guard guard(object, argument);
@@ -7913,7 +7913,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_gfx_DisplayObjectEx_3(void* un
 
 // @f4 0x14240aa50
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_IMEEx {
-struct Source {
+struct Value {
     char field_00[0x10];
     int64_t base;
 };
@@ -7951,7 +7951,7 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_IMEEx(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_IMEEx(void* unused, Subject* subject, Value* source, void* argument, uint32_t count, void* extra)
 {
     int64_t base = source->base;
     void* value = 0;
@@ -8804,7 +8804,7 @@ struct SPtr {
     }
 };
 
-struct LocalVU {
+struct VU {
     union {
         bool vbool;
         int32_t vint;
@@ -8822,7 +8822,7 @@ struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    LocalVU value;
+    VU value;
     __forceinline void AssignUnsafe(const SPtr& v) {
         SPtr tmp(v);
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
@@ -8886,12 +8886,12 @@ struct UnboxArgV3 : UnboxArgV2 {
 };
 
 
-struct ThunkFunc3 {
+struct ThunkInfo {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x14240b410
-void ThunkFunc3::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     UnboxArgV3 args(vm, result, argc, argv, Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN(), false);
     if (!vm.handleException) {

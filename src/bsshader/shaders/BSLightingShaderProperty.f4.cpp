@@ -95,11 +95,11 @@ void BSRenderPass_dtor(BSRenderPass* pass);
 void BSRenderPass_operator_delete(BSRenderPass* pass, size_t size);
 
 // Holds a list of render passes; its destructor is BSShaderProperty_RenderPassArray_Clear.
-struct RenderPassList_BSShaderProperty_RenderPassArray_Clear
+struct RenderPassArray
 {
-    ~RenderPassList_BSShaderProperty_RenderPassArray_Clear();
+    ~RenderPassArray();
 
-    BSRenderPass* head;
+    BSRenderPass* pPassList;
 };
 
 // src: RTTI (BSShaderProperty is the base of BSLightingShaderProperty); its destructor is BSShaderProperty_dtor.
@@ -133,9 +133,9 @@ public:
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    RenderPassList_BSShaderProperty_RenderPassArray_Clear passLists[3];
+    RenderPassArray passLists[3];
     BSRenderPass* depthPass;
-    RenderPassList_BSShaderProperty_RenderPassArray_Clear passList;
+    RenderPassArray passList;
     NiColor* ownedData;
     BSFixedString rootName;
 };
@@ -183,15 +183,15 @@ struct GeometryProperty {
 };
 
 // The geometry being drawn.
-struct Geometry {
+struct BSGeometry {
     uint8_t unknown000[0x130];
     GeometryProperty* property;
 };
 
 // The node that fades the object in and out.
-struct FadeNode {
+struct BSFadeNode {
     uint8_t unknown000[0x1a0];
-    float currentFade;
+    float fCurrentFade;
 };
 
 // The material of the shader property.
@@ -201,48 +201,48 @@ struct LightingMaterial {
 };
 
 // One render pass.
-struct RenderPass {
-    void* commands;
+struct BSRenderPass {
+    void* pCommandBuffer;
     uint8_t unknown08[0x44];
-    uint8_t accumulationHint;
+    uint8_t eAccumulationHint;
 };
 
 // The list of render passes a property builds.
-struct RenderPassList {
-    void* head;
+struct RenderPassArray {
+    void* pPassList;
 };
 
-void BSShaderProperty_RenderPassArray_Clear(RenderPassList* passes);
-RenderPass* BSShaderProperty_RenderPassArray_Add(RenderPassList* passes, void* shader, void* property, Geometry* geometry, uint32_t technique,
+void BSShaderProperty_RenderPassArray_Clear(RenderPassArray* passes);
+BSRenderPass* BSShaderProperty_RenderPassArray_Add(RenderPassArray* passes, void* shader, void* property, BSGeometry* geometry, uint32_t technique,
                           uint8_t hint, void* light0, void* light1, void* light2, void* light3);
 void BSGraphics_Renderer_CleanupCommandBuffer(void* renderer, void* commands);
 void operator_delete_array(void* commands);
-void* BSUtilityShader_CreateCommandBuffer(void* shader, RenderPass* pass);
+void* BSUtilityShader_CreateCommandBuffer(void* shader, BSRenderPass* pass);
 
 typedef uint32_t (*GetTechniqueCall)(void* property);
 
 // A lighting shader property.  src: RTTI (BSLightingShaderProperty)
 struct BSLightingShaderProperty {
-    RenderPassList* GetRenderPasses_LocalMap(Geometry* geometry, uint32_t renderMode, void* accumulator);
+    RenderPassArray* GetRenderPasses_LocalMap(BSGeometry* geometry, uint32_t renderMode, void* accumulator);
 
     void** vtable;
     uint8_t unknown08[0x24];
     uint32_t lastRenderState;
     uint64_t flags;
-    RenderPassList passes;
+    RenderPassArray passes;
     uint64_t kDebugRenderPassList_pPassList;
-    FadeNode* fadeNode;
+    BSFadeNode* fadeNode;
     uint64_t pEffectData;
     LightingMaterial* material;
 };
 
 // Builds the property's render pass for one render mode, or returns none when the object is hidden.
-RenderPassList* BSLightingShaderProperty::GetRenderPasses_LocalMap(Geometry* geometry, uint32_t renderMode, void* accumulator)
+RenderPassArray* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* geometry, uint32_t renderMode, void* accumulator)
 {
     MemoryContextScope context(28);
-    RenderPassList* result = 0;
+    RenderPassArray* result = 0;
     GeometryProperty* property = geometry->property;
-    float fade = fadeNode->currentFade * material->alpha;
+    float fade = fadeNode->fCurrentFade * material->alpha;
     if (!(flags & 0x8002) && !(property && (property->flags & 1)) && fade >= real_3f800000) {
         uint32_t state = renderMode << 8;
         if (lastRenderState != state) {
@@ -257,13 +257,13 @@ RenderPassList* BSLightingShaderProperty::GetRenderPasses_LocalMap(Geometry* geo
             } else {
                 technique |= 0x2000000;
             }
-            RenderPass* pass = BSShaderProperty_RenderPassArray_Add(&passes, BSUtilityShader_pInstance, this, geometry, technique, 0, 0, 0, 0, 0);
-            pass->accumulationHint = 0;
-            if (pass->commands) {
-                BSGraphics_Renderer_CleanupCommandBuffer(&BSGraphics_gRenderer, pass->commands);
-                operator_delete_array(pass->commands);
+            BSRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&passes, BSUtilityShader_pInstance, this, geometry, technique, 0, 0, 0, 0, 0);
+            pass->eAccumulationHint = 0;
+            if (pass->pCommandBuffer) {
+                BSGraphics_Renderer_CleanupCommandBuffer(&BSGraphics_gRenderer, pass->pCommandBuffer);
+                operator_delete_array(pass->pCommandBuffer);
             }
-            pass->commands = BSUtilityShader_CreateCommandBuffer(BSUtilityShader_pInstance, pass);
+            pass->pCommandBuffer = BSUtilityShader_CreateCommandBuffer(BSUtilityShader_pInstance, pass);
         }
         result = &passes;
     }

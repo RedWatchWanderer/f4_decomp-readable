@@ -22,13 +22,13 @@ void Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_toString(void)
 
 // @f4 0x14222d090
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDGet {
-struct Record
+struct TouchEvent
 {
     unsigned char unknown[0xa8];
     unsigned value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDGet(const Record* self, unsigned* result)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDGet(const TouchEvent* self, unsigned* result)
 {
     *result = self->value;
 }
@@ -50,36 +50,36 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet(Record* se
 
 // @f4 0x14222d0b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_typeGet {
-struct RefCounted
+struct ASStringNode
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int32_t refCount;
+    uint64_t pData;
+    uint64_t pManager;
+    uint64_t pLower;
+    int32_t RefCount;
 };
 
-struct Owner
+struct Event
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    RefCounted* target;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    ASStringNode* Type;
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted* object);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 
-void Scaleform_GFx_AS3_Instances_fl_events_Event_typeGet(Owner* owner, RefCounted** slot)
+void Scaleform_GFx_AS3_Instances_fl_events_Event_typeGet(Event* owner, ASStringNode** slot)
 {
-    RefCounted* incoming = owner->target;
-    ++incoming->refCount;
+    ASStringNode* incoming = owner->Type;
+    ++incoming->RefCount;
 
-    RefCounted* previous = *slot;
-    if (--previous->refCount == 0)
+    ASStringNode* previous = *slot;
+    if (--previous->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(previous);
 
     *slot = incoming;
@@ -388,24 +388,24 @@ void TouchEvent::updateAfterEvent(const Value&)
 
 // @f4 0x14222d1e0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracyGet {
-struct Record
+struct GeolocationEvent
 {
     unsigned char unknown[0x80];
-    unsigned __int64 value;
+    unsigned __int64 vAccuracy;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracyGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracyGet(const GeolocationEvent* self, unsigned __int64* result)
 {
-    *result = self->value;
+    *result = self->vAccuracy;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracyGet
 
 // @f4 0x14222d1f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracySet {
-struct Source { unsigned char unknown[0x10]; uint64_t value; };
-struct Target { unsigned char unknown[0x80]; uint64_t value; };
+struct Value { unsigned char unknown[0x10]; uint64_t value; };
+struct GeolocationEvent { unsigned char unknown[0x80]; uint64_t value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracySet(Target* target, const Source* source)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracySet(GeolocationEvent* target, const Value* source)
 {
     target->value = source->value;
 }

@@ -8,16 +8,16 @@
 
 // @f4 0x1428c7c10
 namespace ns_BSPSysLODModifier_CopyMembers {
-struct Object;
+struct BSPSysLODModifier;
 struct Arg1;
 
-struct Object
+struct BSPSysLODModifier
 {
 	char pad00[0x30];
 	unsigned int u30;
 	unsigned int u34;
 	unsigned int u38;
-	unsigned int u3c;
+	unsigned int fEndSizeScale;
 };
 
 struct Arg1
@@ -31,13 +31,13 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSPSysLODModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSPSysLODModifier_CopyMembers(BSPSysLODModifier* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
 	apArg1->u30 = apThis->u30;
 	apArg1->u34 = apThis->u34;
 	apArg1->u38 = apThis->u38;
-	unsigned int u3c2 = apThis->u3c;
+	unsigned int u3c2 = apThis->fEndSizeScale;
 	apArg1->u3c = u3c2;
 }
 }   // namespace ns_BSPSysLODModifier_CopyMembers
@@ -45,7 +45,7 @@ void BSPSysLODModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x1428c7c50
 namespace ns_BSPSysLODModifier_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -55,58 +55,58 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSPSysLODModifier@@); the fields this function streams
-struct BSPSysLODModifierLoadView {
+struct BSPSysLODModifier {
     void* vtable;
     void* unk08;
-    void* unk10;
-    uint32_t value18;  // 18
+    void* m_kName;
+    uint32_t m_uiOrder;  // 18
     uint32_t unk1C;
-    void* unk20;
+    void* m_pkTarget;
     void* unk28;
-    uint32_t value30;  // 30
-    uint32_t value34;  // 34
-    uint32_t value38;  // 38
-    uint32_t value3C;  // 3C
+    uint32_t fBeginLODDist;  // 30
+    uint32_t fEndLODDist;  // 34
+    uint32_t fEndEmitScale;  // 38
+    uint32_t fEndSizeScale;  // 3C
 };
 
-void NiPSysModifier_LoadBinary(BSPSysLODModifierLoadView* object, PairStream& stream);  // the base class's LoadBinary
+void NiPSysModifier_LoadBinary(BSPSysLODModifier* object, NiStream& stream);  // the base class's LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by BSPSysLODModifier) and RTTI. Streams the base part, then
 // 4 fields in the order the format keeps them, and sets the word at +0x18 to 1.
-void LoadBinary(BSPSysLODModifierLoadView* object, PairStream& stream)
+void LoadBinary(BSPSysLODModifier* object, NiStream& stream)
 {
     NiPSysModifier_LoadBinary(object, stream);
-    PairLoadBinary(stream, object->value30);
-    PairLoadBinary(stream, object->value34);
-    PairLoadBinary(stream, object->value38);
-    PairLoadBinary(stream, object->value3C);
-    object->value18 = 1;
+    PairLoadBinary(stream, object->fBeginLODDist);
+    PairLoadBinary(stream, object->fEndLODDist);
+    PairLoadBinary(stream, object->fEndEmitScale);
+    PairLoadBinary(stream, object->fEndSizeScale);
+    object->m_uiOrder = 1;
 }
 }   // namespace ns_BSPSysLODModifier_LoadBinary
 
@@ -131,7 +131,7 @@ void BSPSysLODModifier_RegisterStreamables(void)
 // @f4 0x1428c7d20
 namespace ns_BSPSysLODModifier_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -141,56 +141,56 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSPSysLODModifier@@); the fields this function streams
-struct BSPSysLODModifierStreamView {
+struct BSPSysLODModifier {
     void* vtable;
     void* unk08;
-    void* unk10;
+    void* m_kName;
     void* unk18;
-    void* unk20;
+    void* m_pkTarget;
     void* unk28;
-    uint32_t value30;  // 30
-    uint32_t value34;  // 34
-    uint32_t value38;  // 38
-    uint32_t value3C;  // 3C
+    uint32_t fBeginLODDist;  // 30
+    uint32_t fEndLODDist;  // 34
+    uint32_t fEndEmitScale;  // 38
+    uint32_t fEndSizeScale;  // 3C
 };
 
-void NiPSysModifier_SaveBinary(BSPSysLODModifierStreamView* object, PairStream& stream);  // the base class's SaveBinary
+void NiPSysModifier_SaveBinary(BSPSysLODModifier* object, NiStream& stream);  // the base class's SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by BSPSysLODModifier) and RTTI. Streams the base part, then
 // 4 fields in the order the format keeps them.
-void SaveBinary(BSPSysLODModifierStreamView* object, PairStream& stream)
+void SaveBinary(BSPSysLODModifier* object, NiStream& stream)
 {
     NiPSysModifier_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->value30);
-    PairSaveBinary(stream, object->value34);
-    PairSaveBinary(stream, object->value38);
-    PairSaveBinary(stream, object->value3C);
+    PairSaveBinary(stream, object->fBeginLODDist);
+    PairSaveBinary(stream, object->fEndLODDist);
+    PairSaveBinary(stream, object->fEndEmitScale);
+    PairSaveBinary(stream, object->fEndSizeScale);
 }
 }   // namespace ns_BSPSysLODModifier_SaveBinary
 
@@ -229,26 +229,26 @@ bool BSPSysLODModifier_Update(Obj* self)
 
 // @f4 0x1428c8040
 namespace ns_BSPSysLODModifier_ctor {
-struct Object
+struct BSPSysLODModifier
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
+	unsigned int fBeginLODDist;
+	unsigned int fEndLODDist;
+	unsigned int fEndEmitScale;
+	unsigned int fEndSizeScale;
 };
 extern void* BSPSysLODModifier_vftable[];
-void NiPSysModifier_ctor(Object* apThis);
+void NiPSysModifier_ctor(BSPSysLODModifier* apThis);
 
-Object* BSPSysLODModifier_ctor(Object* apThis)
+BSPSysLODModifier* BSPSysLODModifier_ctor(BSPSysLODModifier* apThis)
 {
 	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = BSPSysLODModifier_vftable;
-	apThis->u30 = 0x3f800000;
-	apThis->u34 = 0x3f800000;
-	apThis->u38 = 0x3f800000;
-	apThis->u3c = 0x3f800000;
+	apThis->fBeginLODDist = 0x3f800000;
+	apThis->fEndLODDist = 0x3f800000;
+	apThis->fEndEmitScale = 0x3f800000;
+	apThis->fEndSizeScale = 0x3f800000;
 	return apThis;
 }
 }   // namespace ns_BSPSysLODModifier_ctor

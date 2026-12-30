@@ -2630,11 +2630,11 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read16(void* self, uint16_t* out)
 
 // @f4 0x1421b1f80
 namespace ns_Scaleform_GFx_AS3_Abc_Read_ValueDetail {
-struct Object;
+struct ValueDetail;
 struct Object2;
 struct Object3;
 
-struct Object
+struct ValueDetail
 {
     uint8_t pad0[0x4];
     int m4;
@@ -2652,7 +2652,7 @@ struct Object3
 
 int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(void*, void*);
 
-bool Scaleform_GFx_AS3_Abc_Read_ValueDetail(Object2* apArg1, Object* apArg2)
+bool Scaleform_GFx_AS3_Abc_Read_ValueDetail(Object2* apArg1, ValueDetail* apArg2)
 {
     apArg2->m4 = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(apArg1, apArg2);
     Object3* ptr = apArg1->m0;
@@ -2736,18 +2736,18 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_ExceptionInfo {
 struct State;
 
-struct Stream {
+struct Reader {
     uint64_t unk00;
 };
 
-struct Values {
+struct ExceptionInfo {
     uint32_t values[5];
 };
 uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(State*);
 
-bool Scaleform_GFx_AS3_Abc_Reader_Read_ExceptionInfo(Stream* stream, Values* out)
+bool Scaleform_GFx_AS3_Abc_Reader_Read_ExceptionInfo(Reader* stream, ExceptionInfo* out)
 {
-    Stream* reader = (Stream*)((char*)stream + 8);
+    Reader* reader = (Reader*)((char*)stream + 8);
     out->values[0] = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)reader);
     out->values[1] = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)reader);
     out->values[2] = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)reader);
@@ -2759,20 +2759,20 @@ bool Scaleform_GFx_AS3_Abc_Reader_Read_ExceptionInfo(Stream* stream, Values* out
 
 // @f4 0x1421b2ac0
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_File {
-struct Object;
-struct Object2;
+struct Reader;
+struct File;
 
-struct Object
+struct Reader
 {
     uint8_t pad0[0x8];
     unsigned char m8;
 };
 
-struct Object2
+struct File
 {
     uint8_t pad0[0x20];
-    unsigned short m20;
-    unsigned short m22;
+    unsigned short MinorVersion;
+    unsigned short MajorVersion;
     uint8_t pad24[0x4];
     unsigned char m28;
     uint8_t pad29[0xb7];
@@ -2798,13 +2798,13 @@ extern "C" unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_MethodBodyTable(void*
 extern "C" unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_ScriptTable(void*, void*, void*);
 extern "C" unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(void*, void*, void*);
 
-bool Scaleform_GFx_AS3_Abc_Reader_Read_File(Object* apArg1, Object2* apArg2)
+bool Scaleform_GFx_AS3_Abc_Reader_Read_File(Reader* apArg1, File* apArg2)
 {
     Scaleform_GFx_AS3_Abc_File_Clear(apArg2, apArg2);
-    (&apArg2->m20)[0] = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&apArg1->m8);
+    (&apArg2->MinorVersion)[0] = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&apArg1->m8);
     unsigned short minor = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&apArg1->m8);
-    (&apArg2->m22)[0] = minor;
-    if (minor == 0x2e && apArg2->m20 == 0x10)
+    (&apArg2->MajorVersion)[0] = minor;
+    if (minor == 0x2e && apArg2->MinorVersion == 0x10)
     {
         if (!Scaleform_GFx_AS3_Abc_Reader_Read_ConstPool(apArg1, &apArg2->m28))
             goto fail;
@@ -2911,20 +2911,20 @@ bool Reader::Read(Instance::Interfaces& obj)
 
 // @f4 0x1421b2c80
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Item {
-struct State {
+struct Reader {
     uint64_t unk00;
 };
 
-struct Object {
+struct Item {
     uint32_t first;
     uint32_t second;
 };
 
-uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(State* state);
+uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(Reader* state);
 
-bool Scaleform_GFx_AS3_Abc_Reader_Read_Item(State* state, Object* output)
+bool Scaleform_GFx_AS3_Abc_Reader_Read_Item(Reader* state, Item* output)
 {
-    State* generator = &state[1];
+    Reader* generator = &state[1];
     output->first = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(generator);
     output->second = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(generator);
     return true;
@@ -3071,15 +3071,15 @@ bool Reader::Read(NamespaceSetInfo& obj)
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_HasCode {
 struct State;
 
-struct Result
+struct HasCode
 {
     uint8_t unk00[0x18];
     int32_t index;
 };
 uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(State*);
-bool Scaleform_GFx_AS3_Abc_Reader_ReadTraits(void *self, void *key, Result *result);
+bool Scaleform_GFx_AS3_Abc_Reader_ReadTraits(void *self, void *key, HasCode *result);
 
-bool Scaleform_GFx_AS3_Abc_Reader_Read_HasCode(void *self, void *key, Result *result)
+bool Scaleform_GFx_AS3_Abc_Reader_Read_HasCode(void *self, void *key, HasCode *result)
 {
     int index = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)((char *)self + 8));
     result->index = index;
@@ -3174,25 +3174,25 @@ bool Scaleform::GFx::AS3::Abc::Reader::Read(Scaleform::GFx::AS3::Abc::TraitTable
 
 // @f4 0x1421b3460
 namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_TraitTable_MethodBodyInfo {
-struct Object;
-struct Object2;
+struct Reader;
+struct MethodBodyInfo;
 
-struct Object
+struct Reader
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
 };
 
-struct Object2
+struct MethodBodyInfo
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
-    int m1c; // +0x1c
-    int m20; // +0x20
-    int m24; // +0x24
-    int m28; // +0x28
+    int method_info_ind; // +0x18
+    int max_stack; // +0x1c
+    int local_reg_count; // +0x20
+    int init_scope_depth; // +0x24
+    int max_scope_depth; // +0x28
     uint8_t pad2c[0xc];
-    void* m38; // +0x38
+    void* code_code; // +0x38
     unsigned char m40; // +0x40
 };
 
@@ -3200,17 +3200,17 @@ int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(void*);
 unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_Exception(void*, void*);
 unsigned char Scaleform_GFx_AS3_Abc_Reader_ReadTraits(void*, void*, void*);
 
-unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_TraitTable_MethodBodyInfo(Object* apArg1, void* apArg2, Object2* apArg3)
+unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_TraitTable_MethodBodyInfo(Reader* apArg1, void* apArg2, MethodBodyInfo* apArg3)
 {
-    apArg3->m18 = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
-    apArg3->m1c = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
-    apArg3->m20 = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
-    apArg3->m24 = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
-    apArg3->m28 = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
-    apArg3->m38 = apArg1->m8;
+    apArg3->method_info_ind = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
+    apArg3->max_stack = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
+    apArg3->local_reg_count = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
+    apArg3->init_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
+    apArg3->max_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
+    apArg3->code_code = apArg1->m8;
     (*(__int64*)&apArg1->m8) += (__int64)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&apArg1->m8);
     unsigned char value2;
-    if (((Scaleform_GFx_AS3_Abc_Reader_Read_Exception(apArg1, &apArg3->m40)) != 0 && (Scaleform_GFx_AS3_Abc_Reader_ReadTraits(apArg1, apArg2, apArg3)) != 0) && apArg3->m18 >= 0)
+    if (((Scaleform_GFx_AS3_Abc_Reader_Read_Exception(apArg1, &apArg3->m40)) != 0 && (Scaleform_GFx_AS3_Abc_Reader_ReadTraits(apArg1, apArg2, apArg3)) != 0) && apArg3->method_info_ind >= 0)
     {
         value2 = 1;
     }
@@ -3289,20 +3289,20 @@ namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo {
 struct Result;
 struct State;
 
-struct LocalResult
+struct StaticInfo
 {
     uint8_t unk00[0x18];
-    int32_t index;
+    int32_t method_info_ind;
 };
 uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(State*);
 bool Scaleform_GFx_AS3_Abc_Reader_ReadTraits(void*,void*,Result*);
 
-bool Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo(void *self, void *key, LocalResult *result)
+bool Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo(void *self, void *key, StaticInfo *result)
 {
     int index = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)((char *)self + 8));
-    result->index = index;
+    result->method_info_ind = index;
     bool found = Scaleform_GFx_AS3_Abc_Reader_ReadTraits(self, key, (Result*)result);
-    int32_t resultIndex = result->index;
+    int32_t resultIndex = result->method_info_ind;
     return found && resultIndex >= 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_StaticInfo

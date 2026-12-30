@@ -19,35 +19,35 @@ struct FloatValueContext {
     const FloatValueTable* table;
 };
 
-struct FloatController {
+struct BShkFloatController {
     uint8_t pad00[0x8];
-    uint32_t valueIndex;
+    uint32_t uiSource;
 };
 
-float BShkFloatController_GetRawValue(const FloatController* controller, const FloatValueContext* context) {
+float BShkFloatController_GetRawValue(const BShkFloatController* controller, const FloatValueContext* context) {
     const FloatValueTable* table = context->table;
-    if (controller->valueIndex < static_cast<uint32_t>(table->count)) {
+    if (controller->uiSource < static_cast<uint32_t>(table->count)) {
         const float* values = reinterpret_cast<const float*>(
             reinterpret_cast<const char*>(table) + table->valuesOffset);
-        return values[controller->valueIndex];
+        return values[controller->uiSource];
     }
     return 0.0f;
 }
 
 // @f4 0x1416e6f10
 // src: reasoned; a 16-byte element
-struct Element {
+struct TrackHeader {
     void* unk[2];
 };
 
-struct Array {
-    Element* elements;  // 00
+struct hkbGeneratorOutput {
+    TrackHeader* m_tracks;  // 00
 };
 
 // src: reasoned; address of element i + 1 (the first element is a header). Name unknown.
-Element* hkbGeneratorOutput_accessTrackHeader(const Array* array, int i)
+TrackHeader* hkbGeneratorOutput_accessTrackHeader(const hkbGeneratorOutput* array, int i)
 {
-    return array->elements + i + 1;
+    return array->m_tracks + i + 1;
 }
 
 // @f4 0x1416e6f20
@@ -60,19 +60,19 @@ struct Entry {
 };
 
 // src: reasoned layout: a 16-byte header, then the entries
-struct Block {
+struct Tracks {
     void* unk00;                   // 00
-    void* unk08;                   // 08
+    void* m_masterHeader_m_unused;                   // 08
     Entry entries[1];    // 10
 };
 
 struct Handle {
-    Block* block;  // 00
+    Tracks* block;  // 00
 };
 
 // src: reasoned; the address entry i points at inside the block. Name unknown.
 char* hkbGeneratorOutput_getTrackDataReal(const Handle* handle, int i)
 {
-    Block* block = handle->block;
+    Tracks* block = handle->block;
     return (char*)block + block->entries[i].offset;
 }

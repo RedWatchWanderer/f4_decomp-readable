@@ -73,18 +73,18 @@ extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern void* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
 
 
-struct Node
+struct NiNode
 {
     virtual void Slot0();
     virtual void Destroy() throw();
-    long refCount;       // 0x08
+    long m_uiRefCount;       // 0x08
     char pad0c[0x28 - 0xc];
-    void* field28;
+    void* m_pkParent;
 };
 void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* manager, void* object) throw();
-void QueuedCellAttachManager_QueueAttach(void* manager, Node** parent, void* object, uint8_t flag) throw();
+void QueuedCellAttachManager_QueueAttach(void* manager, NiNode** parent, void* object, uint8_t flag) throw();
 
-class Owner
+class TESObjectREFR
 {
 public:
     virtual void Slot0();
@@ -237,26 +237,26 @@ struct Scope
     ~Scope() throw() { etMemContextS = saved; }
 };
 
-void TESObjectCELL_QueueAttachChild(Owner* obj, Node* parent, uint8_t flag)
+void TESObjectCELL_QueueAttachChild(TESObjectREFR* obj, NiNode* parent, uint8_t flag)
 {
     Scope scope(0x67);
     if (obj)
     {
-        Node* data = (Node*)obj->GetData();
+        NiNode* data = (NiNode*)obj->GetData();
         if (data)
         {
-            if (data->field28 == parent)
+            if (data->m_pkParent == parent)
             {
                 QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager, obj);
             }
             else
             {
-                Node* ref = parent;
+                NiNode* ref = parent;
                 if (ref)
-                    _InterlockedIncrement(&ref->refCount);
+                    _InterlockedIncrement(&ref->m_uiRefCount);
                 QueuedCellAttachManager_QueueAttach(BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager, &ref, obj, flag);
-                Node* p = ref;
-                if (p && AtomicDecrement(&p->refCount) == 0)
+                NiNode* p = ref;
+                if (p && AtomicDecrement(&p->m_uiRefCount) == 0)
                     p->Destroy();
             }
         }
@@ -277,7 +277,7 @@ public:
 
 void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* manager, void* object);
 
-class Owner
+class TESObjectREFR
 {
 public:
     virtual void Slot0();
@@ -429,7 +429,7 @@ struct Scope
     Scope(uint32_t v) throw() { saved = etMemContextS; etMemContextS = v; }
     ~Scope() throw() { etMemContextS = saved; }
 };
-void TESObjectCELL_UnqueueAttachChild(Owner* obj)
+void TESObjectCELL_UnqueueAttachChild(TESObjectREFR* obj)
 {
     Scope scope(0x67);
     if (obj && obj->GetData())
@@ -1733,7 +1733,7 @@ public:
     }
 };
 
-struct CELL_LOADED_DATA {
+struct LOADED_CELL_DATA {
     unsigned char pad00[0x60];
     BSTHashMap<unsigned __int64, NiPointer<BSMultiBoundNode> > kMultiBoundMap;
 };
@@ -1741,7 +1741,7 @@ struct CELL_LOADED_DATA {
 class TESObjectCELL {
 public:
     unsigned char pad00[0xD0];
-    CELL_LOADED_DATA* pLoadedData;
+    LOADED_CELL_DATA* pLoadedData;
 
     NiNode* Get3D() const;
     void AttachMultiBoundNodes();
@@ -1760,7 +1760,7 @@ void TESObjectCELL::AttachMultiBoundNodes() {
         return;
     }
 
-    CELL_LOADED_DATA* pData = pLoadedData;
+    LOADED_CELL_DATA* pData = pLoadedData;
     if (!pData) {
         return;
     }
@@ -2918,29 +2918,29 @@ public:
     BSReadWriteLock* lock;
 };
 
-struct SortedEntryList
+struct NiExtraDataContainer
 {
-    void** entries;
-    uint32_t capacity;
+    void** ExtraA_pBuffer;
+    uint32_t ExtraA_iAllocSize;
     uint32_t unk0C;
-    uint32_t count;
+    uint32_t ExtraA_iSize;
     uint32_t unk14;
     BSReadWriteLock lock;
 };
 
-int NiExtraDataContainer_FindIndex(SortedEntryList* list, void* key);
-void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(SortedEntryList* list, void* entry);
-void NiExtraDataContainer_CheckLargeSize(SortedEntryList* list);
+int NiExtraDataContainer_FindIndex(NiExtraDataContainer* list, void* key);
+void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtraDataContainer* list, void* entry);
+void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* list);
 void* TESObjectCELL_Reference_lambda_0655501c_operator_call(void* data);
 
-void* NiExtraDataContainer_GetOrCreate_lambda_0655501c(SortedEntryList* list, void* key, void* data)
+void* NiExtraDataContainer_GetOrCreate_lambda_0655501c(NiExtraDataContainer* list, void* key, void* data)
 {
     BSAutoWriteLock guard(&list->lock);
     void* entry;
     int index = NiExtraDataContainer_FindIndex(list, key);
     if (index >= 0)
     {
-        entry = list->entries[(uint32_t)index];
+        entry = list->ExtraA_pBuffer[(uint32_t)index];
     }
     else
     {

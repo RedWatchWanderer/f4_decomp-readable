@@ -393,17 +393,17 @@ struct ParticleMesh {
   char sceneData[0xb0];
   NiBound worldBound;
 };
-struct ParticleNode : ParticleMesh {
+struct NiNode : ParticleMesh {
   char nodeData[0x128 - 0xc0];
-  ParticleMesh **children;
+  ParticleMesh **m_kChildren_m_pBase;
 };
-struct MeshParticleData {
+struct NiMeshPSysData {
   char objectFields[0x12];
   unsigned short capacity, active;
   char particleFields[0x48 - 0x16];
-  float *radii, *sizes;
+  float *radii, *m_pfSizes;
   char meshFields[0xb0 - 0x58];
-  ParticleNode *node;
+  NiNode *m_spParticleMeshes;
 };
 struct NiPSysBoundUpdateModifier {
   char modifierData[0x30];
@@ -411,21 +411,21 @@ struct NiPSysBoundUpdateModifier {
   unsigned short updateIndex;
   NiBound *bounds;
   void SetUpdateSkip(short);
-  void UpdateMeshBounds(float, const MeshParticleData &data);
+  void UpdateMeshBounds(float, const NiMeshPSysData &data);
 };
 void NiPSysBoundUpdateModifier::UpdateMeshBounds(float,
-                                              const MeshParticleData &data) {
+                                              const NiMeshPSysData &data) {
   unsigned short active = data.active;
-  ParticleNode *node = data.node;
+  NiNode *node = data.m_spParticleMeshes;
   if (updateSkip == -1)
     SetUpdateSkip(static_cast<short>(data.capacity / 20 + 1));
   int requested = active / 20 + 1;
   int capped = updateSkip < requested ? updateSkip : requested;
   int stride = capped > 1 ? capped : 1;
-  NiBound bound = node->children[0]->worldBound;
+  NiBound bound = node->m_kChildren_m_pBase[0]->worldBound;
   for (unsigned short index = updateIndex; index < active;
        index += static_cast<unsigned short>(stride)) {
-    bound.Merge(node->children[index]->worldBound);
+    bound.Merge(node->m_kChildren_m_pBase[index]->worldBound);
   }
   bounds[updateIndex].center = bound.center;
   bounds[updateIndex].radius = bound.radius;
@@ -439,7 +439,7 @@ void NiPSysBoundUpdateModifier::UpdateMeshBounds(float,
   }
   float radius = bound.radius;
   if (radius == 0.0f)
-    radius = data.radii[0] * data.sizes[0];
+    radius = data.radii[0] * data.m_pfSizes[0];
   node->worldBound.center = bound.center;
   node->worldBound.radius = radius;
   if (++updateIndex >= stride)

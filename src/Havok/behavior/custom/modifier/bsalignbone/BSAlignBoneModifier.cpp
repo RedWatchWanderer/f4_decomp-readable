@@ -84,32 +84,32 @@ void* BSAlignBoneModifier_cloneNode(const LocalBSAlignBoneModifier* object)
 namespace ns_BSAlignBoneModifier_dtor {
 // BSAlignBoneModifier_dtor: runs hkStringPtr_dtor on its part at +0x60, then hkbNode_dtor on itself.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
+struct hkStringPtr {
+    uint64_t m_stringAndFlag;  // 00
 
     void hkStringPtr_dtor();
 };
 
-struct Object {
+struct BSAlignBoneModifier {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t m_variableBindingSet;  // 10
+    uint64_t m_cachedBindables_m_data;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t m_userData;  // 30
+    uint64_t m_name;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t m_nodeInfo;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    Inner part;  // 60
+    hkStringPtr part;  // 60
 
     void hkbNode_dtor();
     void BSAlignBoneModifier_dtor();
 };
 
-void Object::BSAlignBoneModifier_dtor()
+void BSAlignBoneModifier::BSAlignBoneModifier_dtor()
 {
     part.hkStringPtr_dtor();
     hkbNode_dtor();
@@ -174,21 +174,21 @@ void BSAlignBoneModifier_operator_delete(void* p, hk_size_t nbytes)
 
 // @f4 0x141f5bb50
 namespace ns_BSAlignBoneModifier_scalar_deleting_dtor {
-struct Object;
+struct BSAlignBoneModifier;
 struct Result2;
 class Type2_58;
 
-struct Member60_Object
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct BSAlignBoneModifier
 {
 	char pad00[0xa];
 	unsigned short ua;
 	char pad0c[0x54];
-	Member60_Object k60;
+	hkStringPtr m_targetName;
 };
 
 struct Result2
@@ -203,17 +203,17 @@ class Type2_58
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2(Object*, unsigned int);
+	virtual void V2(BSAlignBoneModifier*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 void hkStringPtr_dtor(void*);
-void hkbNode_dtor(Object*);
+void hkbNode_dtor(BSAlignBoneModifier*);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-Object* BSAlignBoneModifier_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+BSAlignBoneModifier* BSAlignBoneModifier_scalar_deleting_dtor(BSAlignBoneModifier* apThis, unsigned int auiArg1)
 {
-	hkStringPtr_dtor(&apThis->k60);
+	hkStringPtr_dtor(&apThis->m_targetName);
 	hkbNode_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{

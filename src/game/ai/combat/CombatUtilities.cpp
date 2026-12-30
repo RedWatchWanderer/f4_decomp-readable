@@ -124,18 +124,18 @@ extern void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 extern float fHk2BSScaleSC_CombatUtilities;
 extern float CombatUtilities_fWorldGravity;
 
-struct ScalarSource_180 {
+struct hkVector4f {
     uint32_t unk00;
     float value;
     float scale;
 };
 
-ScalarSource_180* bhkWorld_GetGravity(void* owner);
+hkVector4f* bhkWorld_GetGravity(void* owner);
 
 void CombatUtilities_Init()
 {
     void* owner = *(void**)BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
-    ScalarSource_180* source = bhkWorld_GetGravity(owner);
+    hkVector4f* source = bhkWorld_GetGravity(owner);
     CombatUtilities_fWorldGravity = -(fHk2BSScaleSC_CombatUtilities * source->scale);
 }
 }   // namespace ns_CombatUtilities_Init
@@ -148,10 +148,10 @@ struct Pair
     float b;
 };
 
-class Object;
-float Actor_GetForwardLength(Object* self);
+class TESObjectREFR;
+float Actor_GetForwardLength(TESObjectREFR* self);
 
-class Object
+class TESObjectREFR
 {
 public:
     virtual void v0();
@@ -308,12 +308,12 @@ public:
     float TESObjectREFR_GetScale();
 
     char pad08[0x1a - 8];
-    uint8_t type;       // 0x1a
+    uint8_t cFormType;       // 0x1a
 };
 
-float Object::CombatUtilities_GetForwardExtent()
+float TESObjectREFR::CombatUtilities_GetForwardExtent()
 {
-    Object* cast = type == 0x41 ? this : 0;
+    TESObjectREFR* cast = cFormType == 0x41 ? this : 0;
     if (cast)
         return Actor_GetForwardLength(cast);
     char buffer[16];
@@ -347,10 +347,10 @@ struct Mover
     uint8_t flag;
 };
 
-class Form
+class TESObjectREFR
 {
 public:
-    virtual ~Form() {}
+    virtual ~TESObjectREFR() {}
     virtual void v0() {}
     virtual void v1() {}
     virtual void v2() {}
@@ -502,7 +502,7 @@ public:
 
     char pad[0x18 - 8];
     char pad3[2];
-    uint8_t formType;
+    uint8_t cFormType;
 
     float CombatUtilities_GetForwardCollisionExtent();
 };
@@ -511,9 +511,9 @@ char* Actor_GetCharController(void* actor);
 float Actor_GetForwardLength(void* actor);
 float TESObjectREFR_GetScale(void* form);
 
-float Form::CombatUtilities_GetForwardCollisionExtent()
+float TESObjectREFR::CombatUtilities_GetForwardCollisionExtent()
 {
-    Form* actor = formType == 0x41 ? this : 0;
+    TESObjectREFR* actor = cFormType == 0x41 ? this : 0;
     if (actor) {
         char* mover = Actor_GetCharController(actor);
         if (mover) {
@@ -729,14 +729,14 @@ float CombatUtilities::GetAttackerTargetExtents(const TESObjectREFR* apAttacker,
 // @f4 0x1410aea20
 namespace ns_CombatUtilities_GetAttackerTargetExtents_Actor {
 // src: reasoned
-struct Object
+struct Actor
 {
-    float CombatUtilities_GetAttackerTargetExtents_Actor(Object* other);
+    float CombatUtilities_GetAttackerTargetExtents_Actor(Actor* other);
     float Actor_GetForwardLength();
 };
 
 // The object's value plus the other's (0 when there is no other).
-float Object::CombatUtilities_GetAttackerTargetExtents_Actor(Object* other)
+float Actor::CombatUtilities_GetAttackerTargetExtents_Actor(Actor* other)
 {
     float extra = other ? other->Actor_GetForwardLength() : 0.0f;
     return Actor_GetForwardLength() + extra;
@@ -814,32 +814,32 @@ struct NiPoint3A {
     }
 };
 
-struct PositionedForm;
+struct TESObjectREFR;
 
 // Virtual table of the form: bounds corners at slots 147/148, own position lookup at slot 275.
 struct PositionedFormVtbl {
     void* slots0[147];
-    const NiPoint3* (*GetBoundLow)(PositionedForm* self, NiPoint3* out);   // 498
-    const NiPoint3* (*GetBoundHigh)(PositionedForm* self, NiPoint3* out);   // 4a0
+    const NiPoint3* (*GetBoundLow)(TESObjectREFR* self, NiPoint3* out);   // 498
+    const NiPoint3* (*GetBoundHigh)(TESObjectREFR* self, NiPoint3* out);   // 4a0
     void* slots149[126];
-    const NiPoint3* (*GetLookupPosition)(PositionedForm* self, NiPoint3* out, int mode);   // 898
+    const NiPoint3* (*GetLookupPosition)(TESObjectREFR* self, NiPoint3* out, int mode);   // 898
 };
 
 // Reference whose form type 0x41 carries its own position lookup.
-struct PositionedForm {
+struct TESObjectREFR {
     PositionedFormVtbl* vtbl;
     char pad08[0x12];
-    unsigned char formType;
+    unsigned char cFormType;
     char pad1B[0xb5];
-    NiPoint3A position;
+    NiPoint3A data_Location;
 };
 
 // Returns the centre of a form: type 0x41 asks the form itself (mode 3 when none is given),
 // others take the middle of their bounds plus their position.
 // src: reasoned name (FUN_ placeholder until the owning class is known)
-NiPoint3 CombatUtilities_GetTargetAttackLocation(PositionedForm* form, int mode)
+NiPoint3 CombatUtilities_GetTargetAttackLocation(TESObjectREFR* form, int mode)
 {
-    PositionedForm* typed = form->formType == 0x41 ? form : 0;
+    TESObjectREFR* typed = form->cFormType == 0x41 ? form : 0;
     if (typed) {
         NiPoint3 scratch;
         const NiPoint3& found = *typed->vtbl->GetLookupPosition(typed, &scratch, mode ? mode : 3);
@@ -851,7 +851,7 @@ NiPoint3 CombatUtilities_GetTargetAttackLocation(PositionedForm* form, int mode)
         NiPoint3 highScratch;
         centre = (*form->vtbl->GetBoundHigh(form, &highScratch) + *form->vtbl->GetBoundLow(form, &lowScratch)) * 0.5f;
     }
-    NiPoint3A sum = form->position + centre;
+    NiPoint3A sum = form->data_Location + centre;
     return NiPoint3(sum.x, sum.y, sum.z);
 }
 }   // namespace ns_CombatUtilities_GetTargetAttackLocation
@@ -1359,22 +1359,22 @@ struct NiPoint3 {
 
 struct MovementController;
 
-struct MovingActor {
+struct Projectile {
     void CombatUtilities_ComputeProjectileTime_Projectile(const NiPoint3& target, bool immediate);
 
     uint8_t unk00[0xd0];
-    NiPoint3 position;
+    NiPoint3 data_Location;
 };
 
-MovementController* Projectile_GetProjectileBase(MovingActor* actor);
-float Projectile_GetSpeed(MovingActor* actor);
+MovementController* Projectile_GetProjectileBase(Projectile* actor);
+float Projectile_GetSpeed(Projectile* actor);
 void CombatUtilities_ComputeProjectileTime_BGSProjectile(MovementController* controller, const NiPoint3& from, const NiPoint3& to, bool immediate, float speed);
 
 // Moves the actor from its position toward target at its current speed.
-void MovingActor::CombatUtilities_ComputeProjectileTime_Projectile(const NiPoint3& target, bool immediate) {
+void Projectile::CombatUtilities_ComputeProjectileTime_Projectile(const NiPoint3& target, bool immediate) {
     MovementController* controller = Projectile_GetProjectileBase(this);
     NiPoint3 to = target;
-    NiPoint3 from = position;
+    NiPoint3 from = data_Location;
     CombatUtilities_ComputeProjectileTime_BGSProjectile(controller, from, to, immediate, Projectile_GetSpeed(this));
 }
 }   // namespace ns_CombatUtilities_ComputeProjectileTime_Projectile
@@ -1638,10 +1638,10 @@ void CombatUtilities_CalculateProjectileTrajectory_Projectile(const Projectile& 
 // @f4 0x1410b0010
 namespace ns_CombatUtilities_CalculateProjectileTrajectory_Projectile_2 {
 // Stand-in vector used by the movement code.
-struct Vec3 { float x, y, z; };
+struct NiPoint3 { float x, y, z; };
 
 // The host class has a large vtable; the two calls used here live at vtable slots 172 and 217.
-class Host {
+class Projectile {
 public:
     virtual void slot0();
     virtual void slot1();
@@ -1815,7 +1815,7 @@ public:
     virtual void slot169();
     virtual void slot170();
     virtual void slot171();
-    virtual void slot172(Vec3* out);   // 0x560
+    virtual void slot172(NiPoint3* out);   // 0x560
     virtual void slot173();
     virtual void slot174();
     virtual void slot175();
@@ -1863,13 +1863,13 @@ public:
     virtual float slot217();           // 0x6c8
     int unk008;
     int unk00c;
-    int unk010;
-    int unk014;
+    int iFormFlags;
+    int iFormID;
     int unk018;
     int unk01c;
     int unk020;
     int unk024;
-    int unk028;
+    int m_uiRefCount;
     int unk02c;
     int unk030;
     int unk034;
@@ -1883,81 +1883,81 @@ public:
     int unk054;
     int unk058;
     int unk05c;
-    int unk060;
-    int unk064;
+    int mLock_OwningThread;
+    int mLock_uiLockCount;
     int unk068;
     int unk06c;
-    int unk070;
+    int pSinksA_iAllocSize;
     int unk074;
-    int unk078;
+    int pSinksA_iSize;
     int unk07c;
     int unk080;
     int unk084;
-    int unk088;
+    int pPendingRegistersA_iAllocSize;
     int unk08c;
-    int unk090;
+    int pPendingRegistersA_iSize;
     int unk094;
     int unk098;
     int unk09c;
-    int unk0a0;
+    int pPendingUnregistersA_iAllocSize;
     int unk0a4;
-    int unk0a8;
+    int pPendingUnregistersA_iSize;
     int unk0ac;
     int unk0b0;
     int unk0b4;
     int unk0b8;
     int unk0bc;
-    int unk0c0;
-    int unk0c4;
-    int unk0c8;
+    int data_Angle_x;
+    int data_Angle_y;
+    int data_Angle_z;
     int unk0cc;
-    Vec3 position;  // 0xd0
+    NiPoint3 data_Location;  // 0xd0
 
-    void CombatUtilities_CalculateProjectileTrajectory_Projectile_2(Vec3* dir, float factor, Vec3* out);
+    void CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* dir, float factor, NiPoint3* out);
 };
 
-bool CombatUtilities_CalculateProjectileTrajectory(const Vec3* from, const Vec3* to, float scale, const Vec3* dir, float angle, Vec3* result);
+bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3* from, const NiPoint3* to, float scale, const NiPoint3* dir, float angle, NiPoint3* result);
 
-void Host::CombatUtilities_CalculateProjectileTrajectory_Projectile_2(Vec3* dir, float factor, Vec3* out) {
-    Vec3 local;
+void Projectile::CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* dir, float factor, NiPoint3* out) {
+    NiPoint3 local;
     slot172(&local);
     float scale = slot217();
-    CombatUtilities_CalculateProjectileTrajectory(&position, &local, scale, dir, factor, out);
+    CombatUtilities_CalculateProjectileTrajectory(&data_Location, &local, scale, dir, factor, out);
 }
 }   // namespace ns_CombatUtilities_CalculateProjectileTrajectory_Projectile_2
 
 // @f4 0x1410b0090
 namespace ns_CombatUtilities_CalculateProjectileTrajectory {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  Point() {}
-  Point(float a, float b, float c) : x(a), y(b), z(c) {}
-  Point(const Point &v) : x(v.x), y(v.y), z(v.z) {}
-  Point &operator=(const Point &p) {
+  NiPoint3() {}
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &v) : x(v.x), y(v.y), z(v.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) {
     x = p.x;
     y = p.y;
     z = p.z;
     return *this;
   }
-  Point operator+(const Point &v) const {
-    return Point(x + v.x, y + v.y, z + v.z);
+  NiPoint3 operator+(const NiPoint3 &v) const {
+    return NiPoint3(x + v.x, y + v.y, z + v.z);
   }
-  Point operator-(const Point &v) const {
-    return Point(x - v.x, y - v.y, z - v.z);
+  NiPoint3 operator-(const NiPoint3 &v) const {
+    return NiPoint3(x - v.x, y - v.y, z - v.z);
   }
-  Point operator*(float scale) const {
-    return Point(x * scale, y * scale, z * scale);
+  NiPoint3 operator*(float scale) const {
+    return NiPoint3(x * scale, y * scale, z * scale);
   }
   float squaredLength() const {
-    Point squared(x * x, y * y, z * z);
+    NiPoint3 squared(x * x, y * y, z * z);
     return squared.x + squared.y + squared.z;
   }
-  float dot(const Point &v) const { return x * v.x + y * v.y + z * v.z; }
+  float dot(const NiPoint3 &v) const { return x * v.x + y * v.y + z * v.z; }
 };
 struct Segment {
-  Point origin, direction;
+  NiPoint3 origin, direction;
   float lengthSquared;
-  Segment(const Point &start, const Point &end)
+  Segment(const NiPoint3 &start, const NiPoint3 &end)
       : origin(start), direction(end - start),
         lengthSquared(direction.squaredLength()) {}
 };
@@ -1968,17 +1968,17 @@ extern float CombatUtilities_fWorldGravity;
 struct Plane {
   unsigned short flags;
   unsigned char group, options;
-  Point normal;
+  NiPoint3 normal;
   float constant;
-  Point origin;
+  NiPoint3 origin;
   Plane() : flags(0), group(CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType), options(0) {}
 };
 
 extern bool CombatMathUtilities_CalculateIntersection_Line_HalfSpace(const Segment &, const Plane &, float &, float &);
 
-bool CombatUtilities_CalculateProjectileTrajectory(const Point &start, const Point &velocity,
-                   float gravityScale, const Point &planeOrigin, float heading,
-                   Point &result) {
+bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3 &start, const NiPoint3 &velocity,
+                   float gravityScale, const NiPoint3 &planeOrigin, float heading,
+                   NiPoint3 &result) {
   Segment segment(start, start + velocity);
   Plane plane;
   plane.normal.z = NiPoint3_ZERO_z;
@@ -1989,7 +1989,7 @@ bool CombatUtilities_CalculateProjectileTrajectory(const Point &start, const Poi
   float enter = 0.0f, leave = 0.0f;
   if (CombatMathUtilities_CalculateIntersection_Line_HalfSpace(segment, plane, enter, leave)) {
     float t = leave >= FLT_MAX ? enter : leave;
-    Point hit = segment.origin + segment.direction * t;
+    NiPoint3 hit = segment.origin + segment.direction * t;
     result = hit;
     float drop = 0.0f;
     if (gravityScale > 0) {
@@ -2009,16 +2009,16 @@ bool CombatUtilities_CalculateProjectileTrajectory(const Point &start, const Poi
 
 // @f4 0x1410b04d0
 namespace ns_CombatUtilities_IsTargetWithinStrikeAngle {
-struct Object;
-struct Object2;
+struct TESObjectREFR;
+struct Actor;
 
-struct Object
+struct TESObjectREFR
 {
     uint8_t pad0[0xd0];
     unsigned char md0; // +0xd0
 };
 
-struct Object2
+struct Actor
 {
     uint8_t pad0[0xd0];
     unsigned char md0; // +0xd0
@@ -2027,7 +2027,7 @@ struct Object2
 void* Actor_GetActorRotation(void*, void*, void*);
 void* CombatUtilities_IsTargetWithinStrikeAngle_NiPoint3(void*, void*, void*, void*, void*, void*, float, void*, unsigned char);
 
-void CombatUtilities_IsTargetWithinStrikeAngle(Object2* apArg1, Object* apArg2, void* apArg3, float apArg4, void* apArg5, unsigned char apArg6)
+void CombatUtilities_IsTargetWithinStrikeAngle(Actor* apArg1, TESObjectREFR* apArg2, void* apArg3, float apArg4, void* apArg5, unsigned char apArg6)
 {
     unsigned char tmp[16];
     CombatUtilities_IsTargetWithinStrikeAngle_NiPoint3(apArg1, apArg2, &apArg1->md0, (Actor_GetActorRotation(apArg1, tmp, apArg3)), &apArg2->md0, apArg3, apArg4, apArg5, apArg6);
@@ -2166,13 +2166,13 @@ struct CollisionSettings
 
 extern CollisionSettings* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 
-struct PickQuery
+struct Actor
 {
 	bool CalculateLOSInternal(void* a_from, void* a_to, uint64_t a_filter, void* a_extra, void** a_hit, void* a_options);
 	bool CombatUtilities_CalculateMovementLOS_2(void* a_target, void* a_from, void* a_to, void* a_extra, void** a_hit, void* a_options);
 };
 
-bool PickQuery::CombatUtilities_CalculateMovementLOS_2(void* a_target, void* a_from, void* a_to, void* a_extra, void** a_hit, void* a_options)
+bool Actor::CombatUtilities_CalculateMovementLOS_2(void* a_target, void* a_from, void* a_to, void* a_extra, void** a_hit, void* a_options)
 {
 	void* hit = 0;
 	return CalculateLOSInternal(a_from, a_to, BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->filterMask & ~0x1D05130ull, a_extra, a_hit ? a_hit : &hit,
@@ -2267,23 +2267,23 @@ struct FoundVisitor {
 struct FormList;
 void AIProcess_ForEachEquippedItem_lambda_7b4684cb(FormList* list, uint8_t formType, FoundVisitor* visitor);
 
-struct Owner {
+struct Actor {
     bool CombatUtilities_IsActorUsingUnarmed();
     bool CombatUtilities_IsActorUsingMelee();
 
     uint8_t unk000[0x300];
-    FormList* list;
+    FormList* pCurrentProcess;
 };
 
 // Returns whether a matching entry exists.
-bool Owner::CombatUtilities_IsActorUsingMelee() {
+bool Actor::CombatUtilities_IsActorUsingMelee() {
     bool found = false;
-    if (list) {
+    if (pCurrentProcess) {
     FoundFlag flag;
     flag.found = &found;
     FoundVisitor visitor;
     visitor.flag = &flag;
-    AIProcess_ForEachEquippedItem_lambda_7b4684cb(list, 0x2b, &visitor);
+    AIProcess_ForEachEquippedItem_lambda_7b4684cb(pCurrentProcess, 0x2b, &visitor);
     if (found) {
         return found;
     }
@@ -2375,33 +2375,33 @@ bool Actor::CombatUtilities_IsActorFightingTarget(Reference* target)
 
 // @f4 0x1410b21b0
 namespace ns_CombatUtilities_IsActorEngagingTarget {
-struct Inner
+struct CombatController
 {
     char pad00[0x48];
-    void* handle;           // 0x48
+    void* pCombatState;           // 0x48
 };
 
-struct Object
+struct Actor
 {
     char pad00[0x328];
-    Inner* inner; // 0x328
+    CombatController* pCombatController; // 0x328
 };
 
-bool CombatUtilities_IsActorFightingTarget(Object* self, void* arg);
-bool Actor_Request360LOS(Object* self, void* arg, int mode);
+bool CombatUtilities_IsActorFightingTarget(Actor* self, void* arg);
+bool Actor_Request360LOS(Actor* self, void* arg, int mode);
 bool CombatState_CheckTargetEngaged(void* handle);
-extern Object* TESObjectREFR_pPlayerRefr;
+extern Actor* TESObjectREFR_pPlayerRefr;
 
-bool CombatUtilities_IsActorEngagingTarget(Object* self, void* arg)
+bool CombatUtilities_IsActorEngagingTarget(Actor* self, void* arg)
 {
     bool result = false;
     if (CombatUtilities_IsActorFightingTarget(self, arg))
     {
         if (self != TESObjectREFR_pPlayerRefr || !Actor_Request360LOS(self, arg, 2))
         {
-            if (self->inner)
+            if (self->pCombatController)
             {
-                if (CombatState_CheckTargetEngaged(self->inner->handle))
+                if (CombatState_CheckTargetEngaged(self->pCombatController->pCombatState))
                     result = true;
             }
         }
@@ -3125,33 +3125,33 @@ float CombatUtilities_CalculatePathingHeightOffset(const NiPoint3& a, const NiPo
 
 // @f4 0x1410b66f0
 namespace ns_CombatUtilities_CalculatePathingDistanceSquared_Actor {
-struct Object;
+struct Actor;
 
-struct Memberd0_Object
+struct NiPoint3A
 {
 	char data[0x8];
 };
 
-struct Object
+struct Actor
 {
 	char pad00[0xd0];
-	Memberd0_Object kd0;
+	NiPoint3A data_Location;
 };
 
 float Actor_GetHeight();
 void CombatUtilities_CalculatePathingDistanceSquared(void*, unsigned __int64, float, float);
 
-void CombatUtilities_CalculatePathingDistanceSquared_Actor(Object* apThis, unsigned __int64 auiArg1, float afArg2)
+void CombatUtilities_CalculatePathingDistanceSquared_Actor(Actor* apThis, unsigned __int64 auiArg1, float afArg2)
 {
 	float height = Actor_GetHeight();
-	CombatUtilities_CalculatePathingDistanceSquared(&apThis->kd0, auiArg1, height, afArg2);
+	CombatUtilities_CalculatePathingDistanceSquared(&apThis->data_Location, auiArg1, height, afArg2);
 }
 }   // namespace ns_CombatUtilities_CalculatePathingDistanceSquared_Actor
 
 // @f4 0x1410b6740
 namespace ns_CombatUtilities_CalculatePathingDistanceSquared {
 // A three-float point.  src: reasoned name
-struct Vec3
+struct NiPoint3
 {
     float x;   // +0x00
     float y;   // +0x04
@@ -3162,7 +3162,7 @@ struct Vec3
 extern "C" float fCombatPathingHeightOffsetMult_uValue_str;
 
 // Squared distance between two vertical spans.  src: reasoned name
-float CombatUtilities_CalculatePathingDistanceSquared(const Vec3* a, const Vec3* b, float heightA, float heightB)
+float CombatUtilities_CalculatePathingDistanceSquared(const NiPoint3* a, const NiPoint3* b, float heightA, float heightB)
 {
     float dx = a->x - b->x;
     float dy = a->y - b->y;
@@ -3315,9 +3315,9 @@ float CombatUtilities_CalculateDistanceSquared_NiPoint3(CombatUtilities_Calculat
 // @f4 0x1410b6b70
 namespace ns_CombatUtilities_CalculateMeleeDistanceSquared {
 struct Arg1;
-struct Object;
+struct Actor;
 
-struct Memberd0_Arg1
+struct NiPoint3A
 {
 	char data[0x8];
 };
@@ -3325,7 +3325,7 @@ struct Memberd0_Arg1
 struct Arg1
 {
 	char pad00[0xd0];
-	Memberd0_Arg1 kd0;
+	NiPoint3A kd0;
 };
 
 struct Memberd0_Object
@@ -3333,31 +3333,31 @@ struct Memberd0_Object
 	char data[0x8];
 };
 
-struct Object
+struct Actor
 {
 	char pad00[0xd0];
-	Memberd0_Object kd0;
+	Memberd0_Object data_Location;
 };
 
-void CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(Object*, void*, Arg1*, void*);
+void CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(Actor*, void*, Arg1*, void*);
 
-void CombatUtilities_CalculateMeleeDistanceSquared(Object* apThis, Arg1* apArg1)
+void CombatUtilities_CalculateMeleeDistanceSquared(Actor* apThis, Arg1* apArg1)
 {
-	CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(apThis, &apThis->kd0, apArg1, &apArg1->kd0);
+	CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(apThis, &apThis->data_Location, apArg1, &apArg1->kd0);
 }
 }   // namespace ns_CombatUtilities_CalculateMeleeDistanceSquared
 
 // @f4 0x1410b6e20
 namespace ns_CombatUtilities_CalculateBoundDistanceSquared {
 struct ReferenceMethods;
-struct Reference {
+struct TESObjectREFR {
   const ReferenceMethods *methods;
   char formAndReferenceData[0xc8];
   NiPoint3 position;
   NiMatrix3 TESObjectREFR_GetOrientation() const;
 };
 
-typedef NiPoint3 (Reference::*BoundGetter)() const;
+typedef NiPoint3 (TESObjectREFR::*BoundGetter)() const;
 struct ReferenceMethods {
   void *formAndReferenceMethods[147];
   BoundGetter minimum;
@@ -3378,7 +3378,7 @@ struct OrientedBox {
 typedef float (*BoxDistance)(const OrientedBox &, const OrientedBox &);
 extern BoxDistance **CombatMathUtilities_pCalculateDistanceFunctionArray;
 
-float CombatUtilities_CalculateBoundDistanceSquared(const Reference &first, const Reference &second) {
+float CombatUtilities_CalculateBoundDistanceSquared(const TESObjectREFR &first, const TESObjectREFR &second) {
   OrientedBox left(first.TESObjectREFR_GetOrientation(),
                    first.position + (first.*first.methods->minimum)(),
                    first.position + (first.*first.methods->maximum)());
@@ -4215,16 +4215,16 @@ bool CombatUtilities::IsActorMovingToward(Actor* apActor, const NiPoint3& arLoca
 
 // @f4 0x1410b74a0
 namespace ns_CombatUtilities_IsTargetIncapacitated {
-struct Obj134 {
+struct Actor {
     char pad0000[0x134];
     uint32_t flags134;
 };
 
-bool Actor_IsMovementAnimationDriven(Obj134* self);
-bool Actor_IsMobile(Obj134* self);
-extern Obj134* TESObjectREFR_pPlayerRefr;
+bool Actor_IsMovementAnimationDriven(Actor* self);
+bool Actor_IsMobile(Actor* self);
+extern Actor* TESObjectREFR_pPlayerRefr;
 
-bool CombatUtilities_IsTargetIncapacitated(Obj134* self)
+bool CombatUtilities_IsTargetIncapacitated(Actor* self)
 {
     uint8_t b = (uint8_t)(self->flags134 >> 9);
     if (!(b & 1) || (self != TESObjectREFR_pPlayerRefr && !Actor_IsMovementAnimationDriven(self))) {
@@ -4588,13 +4588,13 @@ namespace ns_CombatUtilities_CalculateHeadingVector {
 extern "C" float sinf_2(float x);
 extern "C" float cosf_2(float x);
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-extern "C" Vec3* CombatUtilities_CalculateHeadingVector(float angle, Vec3* out)
+extern "C" NiPoint3* CombatUtilities_CalculateHeadingVector(float angle, NiPoint3* out)
 {
     float s = sinf_2(angle);
     out->x = s;
@@ -4608,20 +4608,20 @@ extern "C" Vec3* CombatUtilities_CalculateHeadingVector(float angle, Vec3* out)
 // @f4 0x1410b7880
 namespace ns_CombatUtilities_CalculateHeadingVector_2 {
 // Stand-in (Q5 flagged until include/ has the class).
-class Obj {
+class NiPoint3 {
 public:
-    uint32_t f0;        // +0x00
-    float f4;           // +0x04
-    float f8;           // +0x08
+    uint32_t x;        // +0x00
+    float y;           // +0x04
+    float z;           // +0x08
 };
 
-extern void BSUtilities_RotateVector(Obj*, float, int);
+extern void BSUtilities_RotateVector(NiPoint3*, float, int);
 
-Obj* CombatUtilities_CalculateHeadingVector_2(float a, float b, Obj* obj)
+NiPoint3* CombatUtilities_CalculateHeadingVector_2(float a, float b, NiPoint3* obj)
 {
-    obj->f4 = 1.0f;
-    obj->f8 = 0.0f;
-    obj->f0 = 0;
+    obj->y = 1.0f;
+    obj->z = 0.0f;
+    obj->x = 0;
     BSUtilities_RotateVector(obj, -b, 0);
     BSUtilities_RotateVector(obj, -a, 2);
     return obj;
@@ -4631,17 +4631,17 @@ Obj* CombatUtilities_CalculateHeadingVector_2(float a, float b, Obj* obj)
 // @f4 0x1410b78e0
 namespace ns_CombatUtilities_CalculateHeadingVector_3 {
 
-struct Point
+struct NiPoint3
 {
     float x; // +0x0
     float y; // +0x4
     float z; // +0x8
 };
 
-void BSUtilities_RotateVector(Point*, float, unsigned int);
-void ActorUtils_ApplyActorRotation(const Point*, Point*);
+void BSUtilities_RotateVector(NiPoint3*, float, unsigned int);
+void ActorUtils_ApplyActorRotation(const NiPoint3*, NiPoint3*);
 
-Point* CombatUtilities_CalculateHeadingVector_3(float afAimHeadingAngle, float afAimLookingAngle, const Point* actorRotation, Point* headingVector)
+NiPoint3* CombatUtilities_CalculateHeadingVector_3(float afAimHeadingAngle, float afAimLookingAngle, const NiPoint3* actorRotation, NiPoint3* headingVector)
 {
     headingVector->x = 0.0f;
     headingVector->y = 1.0f;
@@ -4656,35 +4656,35 @@ Point* CombatUtilities_CalculateHeadingVector_3(float afAimHeadingAngle, float a
 // @f4 0x1410b7960
 namespace ns_CombatUtilities_CheckEncounterZoneBoundary {
 // Zone object reached from a reference; only its flags byte at +0x32 is read here.
-struct Zone
+struct BGSEncounterZone
 {
     bool HasFlagBit2() const { return (static_cast<uint32_t>(*(reinterpret_cast<const int8_t*>(this) + 0x32)) >> 2) & 1; }
 };
 
-extern Zone* BGSEncounterZone_pNoZone;  // shared default zone used in place of a missing one
+extern BGSEncounterZone* BGSEncounterZone_pNoZone;  // shared default zone used in place of a missing one
 
-static inline Zone* OrDefault(Zone* zone)
+static inline BGSEncounterZone* OrDefault(BGSEncounterZone* zone)
 {
     return zone == 0 ? BGSEncounterZone_pNoZone : zone;
 }
 
-struct Reference
+struct Actor
 {
-    Zone* TESObjectREFR_GetLocationEncounterZone();
-    Zone* TESObjectREFR_GetEncounterZone();
-    bool CombatUtilities_CheckEncounterZoneBoundary(Zone* zone);
+    BGSEncounterZone* TESObjectREFR_GetLocationEncounterZone();
+    BGSEncounterZone* TESObjectREFR_GetEncounterZone();
+    bool CombatUtilities_CheckEncounterZoneBoundary(BGSEncounterZone* zone);
 };
 
 // True when either zone of this reference is the given zone (missing ones count as the default) or has flag bit 2 set.
-bool Reference::CombatUtilities_CheckEncounterZoneBoundary(Zone* zone)
+bool Actor::CombatUtilities_CheckEncounterZoneBoundary(BGSEncounterZone* zone)
 {
     bool result = false;
-    Zone* current = OrDefault(TESObjectREFR_GetLocationEncounterZone());
+    BGSEncounterZone* current = OrDefault(TESObjectREFR_GetLocationEncounterZone());
     if (current == OrDefault(zone) || current->HasFlagBit2())
         result = true;
     else
     {
-        Zone* other = OrDefault(TESObjectREFR_GetEncounterZone());
+        BGSEncounterZone* other = OrDefault(TESObjectREFR_GetEncounterZone());
         if (other == OrDefault(zone) || other->HasFlagBit2())
             result = true;
     }
@@ -5446,20 +5446,20 @@ int CombatUtilities_GetCombatDirection(float angle)
 
 // @f4 0x1410b8aa0
 namespace ns_CombatUtilities_GetAimAnglesFromVector_2 {
-struct Point
+struct NiPoint3
 {
     float x, y, z;
 };
 
 struct Space;
 
-void  ActorUtils_ApplyActorRotationInverse(Space* space, Point* point); // converts the point in place
-void* CombatUtilities_GetAimAnglesFromVector(const Point* point, void* first, void* second);
+void  ActorUtils_ApplyActorRotationInverse(Space* space, NiPoint3* point); // converts the point in place
+void* CombatUtilities_GetAimAnglesFromVector(const NiPoint3* point, void* first, void* second);
 
 // Converts a copy of the point into the given space and passes it on.
-void* CombatUtilities_GetAimAnglesFromVector_2(const Point* point, Space* space, void* first, void* second)
+void* CombatUtilities_GetAimAnglesFromVector_2(const NiPoint3* point, Space* space, void* first, void* second)
 {
-    Point local;
+    NiPoint3 local;
     local.x = point->x;
     local.y = point->y;
     local.z = point->z;
@@ -5923,9 +5923,9 @@ struct Other
 	uint32_t flags;			// 0x110
 };
 
-struct Ref
+struct BGSObjectInstance
 {
-	Form* form;	// 0x00
+	Form* pObject;	// 0x00
 	Other* other;	// 0x08
 
 	bool CombatUtilities_IsOffensiveItem();
@@ -5937,11 +5937,11 @@ static inline bool Flag(uint32_t flags)
 	return (flags >> 23) & 1;
 }
 
-bool Ref::CombatUtilities_lambda_855d791c_helper_func_cdecl()
+bool BGSObjectInstance::CombatUtilities_lambda_855d791c_helper_func_cdecl()
 {
 	if (CombatUtilities_IsOffensiveItem())
 	{
-		Form* f = form;
+		Form* f = pObject;
 		if (f->type != 0x2b || ((uint8_t)(f->kind - 10) > 1 && !(other ? Flag(other->flags) : Flag(f->flags))))
 			return true;
 	}
@@ -7870,7 +7870,7 @@ namespace CombatNavmeshUtilities {
 
 // @f4 0x1410bc910
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities {
-struct PathPosition;
+struct BSPathingLocation;
 struct NavmeshInfo;
 struct Navmesh;
 struct NavmeshReference;
@@ -7884,32 +7884,32 @@ struct NavmeshQueryResult
     Point3 point;
 };
 
-struct PathPosition
+struct BSPathingLocation
 {
     Point3 point;
-    Navmesh* mesh;
-    NavmeshReference* reference;
-    NavmeshReference* owner;
-    uint16_t triangle;
-    bool valid;
+    Navmesh* pNavMesh;
+    NavmeshReference* pNavMeshes;
+    NavmeshReference* spCell;
+    uint16_t usTriangle;
+    bool uiFlags;
 };
 
-bool BSPathingLocation_ResolveNavMeshInfo(const PathPosition* start);
-bool BSPathingLocation_HasNavMeshData(const PathPosition* start);
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation(const PathPosition* start, const Point3* target, NavmeshQueryResult* result, const NavmeshQueryFilter* filter);
+bool BSPathingLocation_ResolveNavMeshInfo(const BSPathingLocation* start);
+bool BSPathingLocation_HasNavMeshData(const BSPathingLocation* start);
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation(const BSPathingLocation* start, const Point3* target, NavmeshQueryResult* result, const NavmeshQueryFilter* filter);
 Navmesh* BSNavmesh_QNavmeshInfo(NavmeshInfo* meshInfo);
-PathPosition* BSPathingLocation_ctor_ushort(PathPosition* position, const Point3* point, Navmesh* mesh, uint16_t triangle);
-void BSPathingLocation_operator_assign(PathPosition* output, const PathPosition* position);
-void BSPathingLocation_dtor(PathPosition* position);
+BSPathingLocation* BSPathingLocation_ctor_ushort(BSPathingLocation* position, const Point3* point, Navmesh* mesh, uint16_t triangle);
+void BSPathingLocation_operator_assign(BSPathingLocation* output, const BSPathingLocation* position);
+void BSPathingLocation_dtor(BSPathingLocation* position);
 
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities(const PathPosition* start, const Point3* target, PathPosition* output, const NavmeshQueryFilter* filter)
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities(const BSPathingLocation* start, const Point3* target, BSPathingLocation* output, const NavmeshQueryFilter* filter)
 {
     if (BSPathingLocation_ResolveNavMeshInfo(start) && BSPathingLocation_HasNavMeshData(start))
     {
         NavmeshQueryResult result;
         const bool reachedTarget = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation(start, target, &result, filter);
         Navmesh* mesh = BSNavmesh_QNavmeshInfo(result.meshInfo);
-        PathPosition position;
+        BSPathingLocation position;
         BSPathingLocation_operator_assign(output, BSPathingLocation_ctor_ushort(&position, &result.point, mesh, result.triangle));
         BSPathingLocation_dtor(&position);
         return reachedTarget;
@@ -9154,7 +9154,7 @@ struct Element
     uint8_t unknown000[0x28];
 };
 
-class Visitor
+class CheckMagicFunctor
 {
 public:
     uint32_t CheckMagicFunctor_operator_call(Element* element);
@@ -9163,14 +9163,14 @@ public:
 class ElementArray
 {
 public:
-    uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor(Visitor* visitor);
+    uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor(CheckMagicFunctor* visitor);
 
     Element* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor(Visitor* visitor)
+uint32_t ElementArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor(CheckMagicFunctor* visitor)
 {
     uint32_t result = 1;
     Element* begin = count == 0 ? 0 : data;
@@ -9187,7 +9187,7 @@ uint32_t ElementArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_Check
 
 // @f4 0x1410bd710
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -9195,27 +9195,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -9224,7 +9224,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_8c31f8ff_lambda_e860b016
 
@@ -9237,13 +9237,13 @@ struct EventHandler {
     int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a33a0595(void* event);
 };
 
-struct LockedHandlerOwner {
+struct AIProcess {
     BSSpinLock* AIProcess_GetEquippedItemArrayLock();
     EventHandler* AIProcess_GetEquippedItemArray();
     int AIProcess_ForEachEquippedItem_lambda_a33a0595(void* event);
 };
 
-int LockedHandlerOwner::AIProcess_ForEachEquippedItem_lambda_a33a0595(void* event) {
+int AIProcess::AIProcess_ForEachEquippedItem_lambda_a33a0595(void* event) {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock();
     if (lock)
         BSSpinLock_Lock(lock, 0);
@@ -10107,7 +10107,7 @@ void* DeleteProjectileLOSCollector(void* object, uint32_t flags) {
 // @f4 0x1410be920
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUtilities {
 struct Object;
-struct Arg1;
+struct BSFastNavmeshEdgeHandle;
 struct Elem2_8;
 
 struct Object
@@ -10116,7 +10116,7 @@ struct Object
 	BSTArrayBase k18;
 };
 
-struct Arg1
+struct BSFastNavmeshEdgeHandle
 {
 	unsigned __int64 u0;
 	unsigned short u8;
@@ -10133,7 +10133,7 @@ struct Elem2_8
 	char pad14[0x4];
 };
 
-unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUtilities(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUtilities(Object* apThis, BSFastNavmeshEdgeHandle* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);

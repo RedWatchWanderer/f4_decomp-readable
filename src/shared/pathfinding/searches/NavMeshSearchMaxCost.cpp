@@ -11,31 +11,31 @@
 
 // @f4 0x14078c1b0
 namespace ns_NavMeshSearchMaxCost_ctor {
-struct Object;
+struct NavMeshSearchMaxCost;
 
-struct Object
+struct NavMeshSearchMaxCost
 {
 	void** pVtable;
 	char pad08[0x1b0];
-	unsigned __int64 u1b8;
-	unsigned __int64 u1c0;
-	unsigned __int64 u1c8;
-	unsigned int u1d0;
-	unsigned char u1d4;
+	unsigned __int64 rCurrentRequest;
+	unsigned __int64 rBadNodes;
+	unsigned __int64 rHighLevelSolution;
+	unsigned int fMaxDist;
+	unsigned char bHasGoalNode;
 };
 
 extern void* NavMeshSearchMaxCost_vftable[];
 void BSNavmeshSearch_ctor();
 
-Object* NavMeshSearchMaxCost_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+NavMeshSearchMaxCost* NavMeshSearchMaxCost_ctor(NavMeshSearchMaxCost* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
 	BSNavmeshSearch_ctor();
-	apThis->u1b8 = auiArg1;
-	apThis->u1c0 = auiArg3;
+	apThis->rCurrentRequest = auiArg1;
+	apThis->rBadNodes = auiArg3;
 	apThis->pVtable = NavMeshSearchMaxCost_vftable;
-	apThis->u1c8 = auiArg2;
-	apThis->u1d0 = 0;
-	apThis->u1d4 = 0;
+	apThis->rHighLevelSolution = auiArg2;
+	apThis->fMaxDist = 0;
+	apThis->bHasGoalNode = 0;
 	return apThis;
 }
 }   // namespace ns_NavMeshSearchMaxCost_ctor

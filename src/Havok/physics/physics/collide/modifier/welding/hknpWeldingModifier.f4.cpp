@@ -375,31 +375,31 @@ __declspec(align(16)) struct MotionWeldConfig
     char m_data[0x140];
 };
 
-struct MotionData
+struct hknpMaterial
 {
     char m_pad0[0x1a];
     hkHalf m_maxLinearAccelerationDistancePerStep;
     char m_pad1c[0x34];
 };
 
-struct ShapeData
+struct hknpShape
 {
     char m_pad0[0x14];
     float m_convexRadius;
 };
 
-struct hknpBodyData
+struct hknpBody
 {
     char m_pad0[0x70];
-    unsigned short m_motionId;
+    unsigned short m_materialId;
 };
 
 struct hknpCdBodyBase
 {
-    const hknpBodyData* m_body;
+    const hknpBody* m_body;
     char m_pad8[0x10];
-    const ShapeData* m_shape;
-    const MotionData* m_quality;
+    const hknpShape* m_shape;
+    const hknpMaterial* m_quality;
 };
 
 struct hknpCdBody : public hknpCdBodyBase
@@ -449,7 +449,7 @@ class hknpSimulationThreadContext
 {
 public:
     char m_pad0[0x18];
-    const MotionData* m_motions;
+    const hknpMaterial* m_motions;
     char m_pad20[0x218];
     void* m_dispatcher;
 };
@@ -489,7 +489,7 @@ void hknpMotionWeldingModifier::postMeshCollideCallback(const hknpSimulationThre
     hkSimdFloat32 accuracyA; accuracyA.setFromHalf(cdBodyA.m_quality->m_maxLinearAccelerationDistancePerStep);
     hkSimdFloat32 accuracyB; accuracyB.setFromHalf(cdBodyB.m_quality->m_maxLinearAccelerationDistancePerStep);
     hkSimdFloat32 accuracyAB; accuracyAB.setMax(accuracyA, accuracyB);
-    hkSimdFloat32 motionAccuracy; motionAccuracy.setFromHalf(tl.m_motions[cdBodyB.m_body->m_motionId].m_maxLinearAccelerationDistancePerStep);
+    hkSimdFloat32 motionAccuracy; motionAccuracy.setFromHalf(tl.m_motions[cdBodyB.m_body->m_materialId].m_maxLinearAccelerationDistancePerStep);
     hkSimdFloat32 accuracy; accuracy.setMax(accuracyAB, motionAccuracy);
 
     {

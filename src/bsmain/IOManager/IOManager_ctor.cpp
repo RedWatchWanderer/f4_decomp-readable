@@ -2,14 +2,14 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "shared/BSTaskManagerTaskCycleComleteEvent.h"
-struct CRITICAL_SECTION {
-  void *debugInfo;
+struct _RTL_CRITICAL_SECTION {
+  void *DebugInfo;
   long lockCount, recursionCount;
-  void *owningThread, *lockSemaphore;
-  size_t spinCount;
+  void *owningThread, *LockSemaphore;
+  size_t SpinCount;
 };
 extern "C" __declspec(dllimport) void __stdcall
-InitializeCriticalSection(CRITICAL_SECTION *);
+InitializeCriticalSection(_RTL_CRITICAL_SECTION *);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -51,9 +51,9 @@ extern bool BSThread_Initialize(IOManagerThread *, int, const char *);
 extern void BSResource_IEntryDB_SetPrimaryLoadingThreadID(unsigned);
 typedef void (*RequestQueuedCB)();
 extern RequestQueuedCB BSResource_IEntryDB_SetRequestQueuedCB(RequestQueuedCB);
-struct SystemTaskLock {
-  CRITICAL_SECTION lock;
-  SystemTaskLock() { InitializeCriticalSection(&lock); }
+struct BSCriticalSection {
+  _RTL_CRITICAL_SECTION CriticalSection;
+  BSCriticalSection() { InitializeCriticalSection(&CriticalSection); }
 };
 class IOManager : BSTEventSource<BSTaskManagerWaitAction>,
                   BSTEventSource<BSTaskManagerTaskCycleComleteEvent> {
@@ -68,7 +68,7 @@ public:
   char queueAlignment[0x48];
   ProcessQueue PostProcessQueue;
   IOArray ResourceDBA;
-  SystemTaskLock SystemTaskProt;
+  BSCriticalSection SystemTaskProt;
   IOManagerThread *pThread;
   volatile int *pBucketCounts;
   void *pSchedRoot, *pSchedLowest, *pSystemTasks, *pGetExternalCountCallback,

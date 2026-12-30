@@ -66,81 +66,81 @@ bool BSTempEffectGeometryDecal_lambda_4b841932_operator_call(void* context, Entr
 
 // @f4 0x140730640
 namespace ns_SkinnedDecalCSData_DeleteBuffers {
-struct Pool { char data[8]; };
-extern Pool BSGraphics_gRenderer;
+struct Renderer { char data[8]; };
+extern Renderer BSGraphics_gRenderer;
 
-void BSGraphics_Renderer_DecRef_StructuredBuffer(Pool* pool, void* item);
+void BSGraphics_Renderer_DecRef_StructuredBuffer(Renderer* pool, void* item);
 void NiAlignedFree(void* item);
 
-struct Owner
+struct SkinnedDecalCSData
 {
     char pad[0x18];
-    void* a;
-    void* b;
-    void* c;
-    void* d;
-    void* e;
-    void* f;
+    void* pOutputSkinnedData;
+    void* pOutputIndexData;
+    void* pOutputPackedData;
+    void* pSBOutputSkinnedData;
+    void* pSBOutputIndexData;
+    void* pSBOutputPackedData;
 
     void SkinnedDecalCSData_DeleteBuffers();
 };
 
-void Owner::SkinnedDecalCSData_DeleteBuffers()
+void SkinnedDecalCSData::SkinnedDecalCSData_DeleteBuffers()
 {
-    BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, d);
-    NiAlignedFree(a);
-    BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, e);
-    NiAlignedFree(b);
-    BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, f);
-    NiAlignedFree(c);
+    BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, pSBOutputSkinnedData);
+    NiAlignedFree(pOutputSkinnedData);
+    BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, pSBOutputIndexData);
+    NiAlignedFree(pOutputIndexData);
+    BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, pSBOutputPackedData);
+    NiAlignedFree(pOutputPackedData);
 }
 }   // namespace ns_SkinnedDecalCSData_DeleteBuffers
 
 // @f4 0x1407306a0
 namespace ns_BSTempEffectGeometryDecal_ctor {
-struct Object;
+struct BSTempEffectGeometryDecal;
 
-struct Object
+struct BSTempEffectGeometryDecal
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    void* m30; // +0x30
-    void* m38; // +0x38
-    void* m40; // +0x40
-    void* m48; // +0x48
-    void* m50; // +0x50
-    void* m58; // +0x58
-    void* m60; // +0x60
+    void* pCSData; // +0x30
+    void* hBaseTexture; // +0x38
+    void* spDecalGeometry; // +0x40
+    void* spGeometry; // +0x48
+    void* pOldIndex; // +0x50
+    void* spParent; // +0x58
+    void* spDecalParent; // +0x60
     uint8_t pad68[0x50];
     __int64 mb8; // +0xb8
-    int mc0; // +0xc0
-    float mc4; // +0xc4
-    uint8_t mc8;
-    uint8_t mc8_hi; // +0xc8
-    unsigned char mca; // +0xca
+    int iBodyParts; // +0xc0
+    float fDecalRotation; // +0xc4
+    uint8_t SubTex;
+    uint8_t bDecalLoaded; // +0xc8
+    unsigned char bFading; // +0xca
 };
 
 extern unsigned char BSTempEffectGeometryDecal_vftable[];
 void BSTempEffect_ctor_TESObjectCELL(void*, int, float);
 float BSRandom_FloatTwoPi();
 
-void* BSTempEffectGeometryDecal_ctor(Object* apArg1)
+void* BSTempEffectGeometryDecal_ctor(BSTempEffectGeometryDecal* apArg1)
 {
     BSTempEffect_ctor_TESObjectCELL(apArg1, 0, 0.0f);
     apArg1->m0 = BSTempEffectGeometryDecal_vftable;
-    apArg1->m30 = 0;
-    apArg1->m38 = 0;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    apArg1->m50 = 0;
-    apArg1->m58 = 0;
-    apArg1->m60 = 0;
+    apArg1->pCSData = 0;
+    apArg1->hBaseTexture = 0;
+    apArg1->spDecalGeometry = 0;
+    apArg1->spGeometry = 0;
+    apArg1->pOldIndex = 0;
+    apArg1->spParent = 0;
+    apArg1->spDecalParent = 0;
     (&apArg1->mb8)[0] = 0x3f800000;
-    apArg1->mc0 = 0;
+    apArg1->iBodyParts = 0;
     float result2 = BSRandom_FloatTwoPi();
-    apArg1->mc8 = 0xff; apArg1->mc8_hi = 0x0;
-    apArg1->mca = 0;
-    apArg1->mc4 = result2;
+    apArg1->SubTex = 0xff; apArg1->bDecalLoaded = 0x0;
+    apArg1->bFading = 0;
+    apArg1->fDecalRotation = result2;
     return apArg1;
 }
 }   // namespace ns_BSTempEffectGeometryDecal_ctor
@@ -189,22 +189,22 @@ void* BSTempEffectGeometryDecal_Get3D(UnkObject* self) {
 
 // @f4 0x140731fa0
 namespace ns_BSTempEffectGeometryDecal_StartFading {
-struct Object
+struct BSTempEffectGeometryDecal
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int fLifetime;
 	char pad14[0xc];
-	unsigned int u20;
+	unsigned int fAge;
 	char pad24[0xa6];
-	unsigned char uca;
+	unsigned char bFading;
 };
 
 
-void BSTempEffectGeometryDecal_StartFading(Object* apThis)
+void BSTempEffectGeometryDecal_StartFading(BSTempEffectGeometryDecal* apThis)
 {
-	apThis->u20 = 0;
-	apThis->u10 = 0x3f800000;
-	apThis->uca = 1;
+	apThis->fAge = 0;
+	apThis->fLifetime = 0x3f800000;
+	apThis->bFading = 1;
 }
 }   // namespace ns_BSTempEffectGeometryDecal_StartFading
 
@@ -274,7 +274,7 @@ public:
     bool AtomicUpdateGeomArray(bool bForce) throw();
 };
 
-class LocalBSTempEffectGeometryDecal
+class BSTempEffectGeometryDecal
 {
 public:
     void BSTempEffectGeometryDecal_DetachFromWorld();
@@ -285,7 +285,7 @@ public:
     NiPointer<NiNode> spAttachNode;
 };
 
-void LocalBSTempEffectGeometryDecal::BSTempEffectGeometryDecal_DetachFromWorld()
+void BSTempEffectGeometryDecal::BSTempEffectGeometryDecal_DetachFromWorld()
 {
     spAttachNode->DetachChild(spGeometry);
     BSFadeNode* spFadeNode = BSFadeNode::FindParentFadeNode(spAttachNode);

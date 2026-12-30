@@ -13,13 +13,13 @@ void NiAnimationSDM_Shutdown();
 void NiStaticDataManager_AddLibrary(void (*initialize)(), void (*shutdown)());
 
 // One of the objects that share a reference count over a subsystem's start-up and shut-down routines.
-struct SubsystemUser
+struct NiAnimationSDM
 {
-    SubsystemUser* NiAnimationSDM_ctor();
+    NiAnimationSDM* NiAnimationSDM_ctor();
 };
 
 // Registers the subsystem's routines for the first user only.
-SubsystemUser* SubsystemUser::NiAnimationSDM_ctor()
+NiAnimationSDM* NiAnimationSDM::NiAnimationSDM_ctor()
 {
     if (siCounter_NiAnimationSDM++ == 0)
         NiStaticDataManager_AddLibrary(NiAnimationSDM_Init, NiAnimationSDM_Shutdown);

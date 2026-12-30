@@ -1135,12 +1135,12 @@ struct Base
 	int           m_i8;           // +0x08
 };
 
-struct Writer
+struct hknpCsUint8Writer
 {
-	Base* m_pBase0;     // +0x00
-	void*           m_pData8;     // +0x08
-	int             m_i10;        // +0x10
-	int             m_i14;        // +0x14
+	Base* m_blockStream;     // +0x00
+	void*           m_currentBlock;     // +0x08
+	int             m_currentByteLocation;        // +0x10
+	int             m_currentBlockNumElems;        // +0x14
 };
 
 struct Range
@@ -1151,34 +1151,34 @@ struct Range
 	int            m_iC;          // +0x0c
 };
 
-struct LocalC
+struct hknpCsContactJacRange
 {
 	unsigned char   m_auPad000[0x0c];
-	int             m_iC;         // +0x0c
+	int             m_numElements;         // +0x0c
 	unsigned char   m_auPad010[0x20];
-	Range m_range30;    // +0x30
+	Range m_tempsRange;    // +0x30
 };
 
-extern "C" void hkBlockStreamBase_Writer_batchReserveAndAdvance(Writer* apWriter, int aiValue, int aiCount);
-extern "C" void hkBlockStreamBase_Range_setEndPoint(Range* apRange, const Writer* apWriter);
+extern "C" void hkBlockStreamBase_Writer_batchReserveAndAdvance(hknpCsUint8Writer* apWriter, int aiValue, int aiCount);
+extern "C" void hkBlockStreamBase_Range_setEndPoint(Range* apRange, const hknpCsUint8Writer* apWriter);
 
 // The range head keeps only the low words of the writer's two 32-bit counters.
-void hknpMxContactSolver_allocateTemps_Impl_allocateTemps(LocalC* apThis, Writer* apWriter)
+void hknpMxContactSolver_allocateTemps_Impl_allocateTemps(hknpCsContactJacRange* apThis, hknpCsUint8Writer* apWriter)
 {
-	void* pData = apWriter->m_pData8;
-	unsigned short uWord10 = (unsigned short)apWriter->m_i10;
-	unsigned short uWord14 = (unsigned short)apWriter->m_i14;
-	int iCount = -(apWriter->m_pBase0->m_i8 + apWriter->m_i14);
+	void* pData = apWriter->m_currentBlock;
+	unsigned short uWord10 = (unsigned short)apWriter->m_currentByteLocation;
+	unsigned short uWord14 = (unsigned short)apWriter->m_currentBlockNumElems;
+	int iCount = -(apWriter->m_blockStream->m_i8 + apWriter->m_currentBlockNumElems);
 
-	Range& kRange = apThis->m_range30;
+	Range& kRange = apThis->m_tempsRange;
 	kRange.m_pData0 = pData;
 	kRange.m_u8 = uWord10;
 	kRange.m_uA = uWord14;
 	kRange.m_iC = iCount;
 
-	hkBlockStreamBase_Writer_batchReserveAndAdvance(apWriter, apThis->m_iC, 16);
+	hkBlockStreamBase_Writer_batchReserveAndAdvance(apWriter, apThis->m_numElements, 16);
 
-	hkBlockStreamBase_Range_setEndPoint(&apThis->m_range30, apWriter);
+	hkBlockStreamBase_Range_setEndPoint(&apThis->m_tempsRange, apWriter);
 }
 }   // namespace ns_hknpMxContactSolver_allocateTemps_Impl_allocateTemps
 
@@ -1767,36 +1767,36 @@ template hknpMxContactJacobianBase<1>* hkBlockStream<unsigned char>::Writer::wri
 
 // @f4 0x1417b7790
 namespace ns_hknpMxJacobianSorter_getJacobianLocation_hknpMxContactSolver {
-struct ArenaBlock {
-    uint64_t unk00;
-    char* data;
-    int32_t offset;
-    int32_t count;
+struct hknpCsContactJacWriter {
+    uint64_t m_blockStream;
+    char* m_currentBlock;
+    int32_t m_currentByteLocation;
+    int32_t m_currentBlockNumElems;
 };
 
-struct ArenaOwner {
+struct hknpMxJacobianSorter {
     uint8_t unk000[0x810];
-    ArenaBlock* block;
+    hknpCsContactJacWriter* m_jacWriter;
 };
 
-void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(ArenaBlock* block);
+void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(hknpCsContactJacWriter* block);
 
-int hknpMxJacobianSorter_getJacobianLocation_hknpMxContactSolver(ArenaOwner* owner, int unused, void** out1, void** out2)
+int hknpMxJacobianSorter_getJacobianLocation_hknpMxContactSolver(hknpMxJacobianSorter* owner, int unused, void** out1, void** out2)
 {
-    ArenaBlock* block = owner->block;
-    int32_t offset = block->offset;
+    hknpCsContactJacWriter* block = owner->m_jacWriter;
+    int32_t offset = block->m_currentByteLocation;
     void* result;
     if (offset + 0x150 <= 0xfe0)
-        result = block->data + 0x20 + offset;
+        result = block->m_currentBlock + 0x20 + offset;
     else
         result = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(block);
 
     *out1 = result;
     *out2 = result;
 
-    ArenaBlock* block2 = owner->block;
-    block2->offset += 0x150;
-    ++block2->count;
+    hknpCsContactJacWriter* block2 = owner->m_jacWriter;
+    block2->m_currentByteLocation += 0x150;
+    ++block2->m_currentBlockNumElems;
     return 0;
 }
 }   // namespace ns_hknpMxJacobianSorter_getJacobianLocation_hknpMxContactSolver
@@ -1903,17 +1903,17 @@ __declspec(align(16)) struct MxJacobianElement
     int unk0c;
 };
 
-struct JacobianSorter
+struct hknpMxJacobianSorter
 {
     MxJacobianElement elements[128];
-    int searchOffset;
-    int numOpenElements;
+    int m_searchOffset;
+    int m_numOpenElements;
 };
 
 // src: PC_PDB_2019 0x1417b7dc0
-void hknpMxJacobianSorter_flushElementRange(JacobianSorter* sorter, int startIndex, int numElementsToFlush)
+void hknpMxJacobianSorter_flushElementRange(hknpMxJacobianSorter* sorter, int startIndex, int numElementsToFlush)
 {
-    int numElems = sorter->numOpenElements;
+    int numElems = sorter->m_numOpenElements;
     if (numElementsToFlush == 0)
         return;
 
@@ -1933,7 +1933,7 @@ void hknpMxJacobianSorter_flushElementRange(JacobianSorter* sorter, int startInd
         *dst++ = *cursor++;
     }
 
-    sorter->numOpenElements = numElems - numElementsToFlush;
+    sorter->m_numOpenElements = numElems - numElementsToFlush;
 }
 }   // namespace ns_hknpMxJacobianSorter_flushElementRange
 

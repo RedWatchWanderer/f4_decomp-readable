@@ -191,21 +191,21 @@ void hkPackfileData_setName(int64_t self,uint64_t n)
 
 // @f4 0x14193fa50
 namespace ns_hkPackfileData_getContentsTypeName {
-struct Holder
+struct hkPackfileData
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    void* m_topLevelObject;
+    uint64_t m_name;
+    uint64_t m_trackedObjects_m_map_m_elem;
 };
 
 void* hkMapBase_getWithDefault_uint64(void* data, void* arg, int flags);
 
-void* hkPackfileData_getContentsTypeName(Holder* holder)
+void* hkPackfileData_getContentsTypeName(hkPackfileData* holder)
 {
-    if (holder->unk10 != 0)
-        return hkMapBase_getWithDefault_uint64(&holder->unk20, holder->unk10, 0);
+    if (holder->m_topLevelObject != 0)
+        return hkMapBase_getWithDefault_uint64(&holder->m_trackedObjects_m_map_m_elem, holder->m_topLevelObject, 0);
     return 0;
 }
 }   // namespace ns_hkPackfileData_getContentsTypeName
@@ -214,7 +214,7 @@ void* hkPackfileData_getContentsTypeName(Holder* holder)
 namespace ns_hkPackfileData_addExport {
 struct EntryArray;
 
-struct PairEntry
+struct Export
 {
     void* first;
     void* second;
@@ -222,28 +222,28 @@ struct PairEntry
 
 struct PairArray
 {
-    PairEntry* data;
+    Export* data;
     int32_t size;
     uint32_t flags;
 };
 
-struct Owner
+struct hkPackfileData
 {
     uint8_t unk00[0x78];
-    PairArray array;
+    PairArray m_exports;
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,EntryArray*,uint32_t);
 
-void hkPackfileData_addExport(Owner* owner, void* first, void* second)
+void hkPackfileData_addExport(hkPackfileData* owner, void* first, void* second)
 {
-    PairArray* array = &owner->array;
+    PairArray* array = &owner->m_exports;
 
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (EntryArray*)array, 0x10);
 
-    PairEntry* entry = array->data + array->size;
+    Export* entry = array->data + array->size;
     array->size++;
     entry->first = first;
     entry->second = second;
@@ -300,7 +300,7 @@ void hkPackfileData::removeExport(void* object)
 namespace ns_hkPackfileData_addImport {
 struct EntryArray;
 
-struct PairEntry
+struct Import
 {
     void* first;
     void* second;
@@ -308,28 +308,28 @@ struct PairEntry
 
 struct PairArray
 {
-    PairEntry* data;
+    Import* data;
     int32_t size;
     uint32_t flags;
 };
 
-struct PairArrayOwner
+struct hkPackfileData
 {
     uint8_t unk00[0x88];
-    PairArray array;
+    PairArray m_imports;
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,EntryArray*,uint32_t);
 
-void hkPackfileData_addImport(PairArrayOwner* owner, void* first, void* second)
+void hkPackfileData_addImport(hkPackfileData* owner, void* first, void* second)
 {
-    PairArray* array = &owner->array;
+    PairArray* array = &owner->m_imports;
 
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (EntryArray*)array, 0x10);
 
-    PairEntry* entry = array->data + array->size++;
+    Import* entry = array->data + array->size++;
     entry->first = first;
     entry->second = second;
 }
@@ -351,12 +351,12 @@ void hkPackfileData::setContentsWithName(void * arg0, char const *)
 
 // @f4 0x14193fc90
 namespace ns_hkPackfileData_setPackfileClassNameRegistry {
-struct Object;
+struct hkPackfileData;
 
-struct Object
+struct hkPackfileData
 {
     uint8_t pad0[0x48];
-    void* m48; // +0x48
+    void* m_packfileClassRegistry; // +0x48
 };
 
 struct HkReferencedObject
@@ -402,35 +402,35 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkPackfileData_setPackfileClassNameRegistry(Object* apArg1, void* apArg2)
+void hkPackfileData_setPackfileClassNameRegistry(hkPackfileData* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m48 != 0)
+    if (apArg1->m_packfileClassRegistry != 0)
     {
-        auto t1 = apArg1->m48;
+        auto t1 = apArg1->m_packfileClassRegistry;
         HkRemoveReference(t1);
     }
-    apArg1->m48 = apArg2;
+    apArg1->m_packfileClassRegistry = apArg2;
 }
 }   // namespace ns_hkPackfileData_setPackfileClassNameRegistry
 
 // @f4 0x14193fd20
 namespace ns_hkPackfileData_finishedObjects {
-struct Object;
+struct hkPackfileData;
 
-struct Object
+struct hkPackfileData
 {
     uint8_t pad0[0x38];
-    int m38; // +0x38
+    int m_trackedTypes_m_map_m_numElems; // +0x38
 };
 
 
-bool hkPackfileData_finishedObjects(Object* apArg1)
+bool hkPackfileData_finishedObjects(hkPackfileData* apArg1)
 {
-    return (apArg1->m38 != 0);
+    return (apArg1->m_trackedTypes_m_map_m_numElems != 0);
 }
 }   // namespace ns_hkPackfileData_finishedObjects
 

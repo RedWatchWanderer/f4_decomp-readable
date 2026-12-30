@@ -163,9 +163,9 @@ struct BSReadWriteLock
 BSReadWriteLock* BSReadWriteLock_ctor(BSReadWriteLock* apLock) throw();
 
 // src: modding community (a spin lock constructed unlocked)
-struct BSSpinLockConstructed
+struct BSSpinLock
 {
-    BSSpinLockConstructed() { uiOwningThread = 0; uiLockCount = 0; }
+    BSSpinLock() { uiOwningThread = 0; uiLockCount = 0; }
 
     volatile uint32_t uiOwningThread;
     volatile uint32_t uiLockCount;
@@ -225,7 +225,7 @@ public:
 
     long uiRefCount;                   // 00
     BSTSmallArray<void*, 3> messages;  // 08
-    BSSpinLockConstructed lock;        // 30
+    BSSpinLock lock;        // 30
 };
 
 // src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
@@ -498,21 +498,21 @@ struct VTable {
     void (*func08)(void* self, void* key, void* out);
 };
 
-struct Object {
+struct MovementPathManagerArbiter {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pAgentsA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    void* unk40;
+    void* pRegisterInterface;
 };
 
-extern "C" void MovementPathManagerArbiter_RegisterWithController(Object* self, void* obj)
+extern "C" void MovementPathManagerArbiter_RegisterWithController(MovementPathManagerArbiter* self, void* obj)
 {
-    self->unk40 = obj;
+    self->pRegisterInterface = obj;
     VTable* vtable = *reinterpret_cast<VTable**>(obj);
     vtable->func08(obj, &IMovementSetGoal_TypeString, &self->unk18);
     VTable* vtable2 = *reinterpret_cast<VTable**>(obj);
@@ -612,7 +612,7 @@ struct Listener {
     virtual void OnStateOther();
 };
 
-struct Factory {
+struct MovementAgent {
     virtual void v00();
     virtual void v08();
     virtual void v10();
@@ -620,7 +620,7 @@ struct Factory {
 };
 
 struct FactoryHolder {
-    Factory* factory;
+    MovementAgent* factory;
 };
 
 template <class T>
@@ -638,37 +638,37 @@ public:
     }
 };
 
-struct Manager {
+struct MovementPathManagerArbiter {
     virtual void v00();
     virtual void* GetArg();
     char pad08[0x20];
     ListenerArray<Listener*> listeners;
     char pad40[0x08];
-    int32_t state;
+    int32_t eState;
     uint32_t pad4C;
-    uint64_t field50;
-    uint64_t field58;
-    uint64_t pad60;
+    uint64_t spRequest;
+    uint64_t spPath;
+    uint64_t spMessageQueue;
     BSReadWriteLock lock;
 };
 
-extern "C" bool MovementPathManagerArbiter_AddAgent(Manager* self, const FactoryHolder* holder) {
+extern "C" bool MovementPathManagerArbiter_AddAgent(MovementPathManagerArbiter* self, const FactoryHolder* holder) {
     BSAutoWriteLock guard(self->lock);
-    Factory* factory = holder->factory;
+    MovementAgent* factory = holder->factory;
     bool ok = false;
     if (factory) {
         Listener* item = factory->Create(self->GetArg());
         ok = (item != nullptr);
         if (ok) {
             self->listeners.Add(item);
-            switch (self->state) {
+            switch (self->eState) {
             case 0:
             case 1:
             case 3:
                 item->OnStateOther();
                 break;
             case 2:
-                item->OnState2(&self->field50, &self->field58);
+                item->OnState2(&self->spRequest, &self->spPath);
                 break;
             }
         }
@@ -752,21 +752,21 @@ namespace ns_MovementPathManagerArbiter_RemoveAllAgents {
 extern "C" void BSReadWriteLock_LockForWrite(void* self);
 extern "C" void BSReadWriteLock_UnlockWrite(void* self);
 
-struct Cls {
+struct MovementPathManagerArbiter {
     uint8_t unk00[0x28];
-    void* ptr28;
+    void* pAgentsA_pBuffer;
     uint8_t unk30[0x8];
-    uint32_t field38;
+    uint32_t pAgentsA_iSize;
     uint8_t unk3c[0x2c];
     uint8_t lock68[0x10];
 };
 
-extern "C" void MovementPathManagerArbiter_RemoveAllAgents(Cls* self)
+extern "C" void MovementPathManagerArbiter_RemoveAllAgents(MovementPathManagerArbiter* self)
 {
     uint8_t* lock = self->lock68;
     BSReadWriteLock_LockForWrite(lock);
-    if (self->ptr28 != nullptr) {
-        self->field38 = 0;
+    if (self->pAgentsA_pBuffer != nullptr) {
+        self->pAgentsA_iSize = 0;
     }
     if (lock != nullptr) {
         BSReadWriteLock_UnlockWrite(lock);
@@ -883,21 +883,21 @@ public:
 };
 
 // src: modding community (BSIntrusiveRefCounted object with a virtual destructor: deleted when its count reaches 0)
-class ArbiterRequestObject {
+class BSPathingRequest {
 public:
-    virtual ~ArbiterRequestObject();
+    virtual ~BSPathingRequest();
 
     volatile long refCount;  // 08
 };
 
 // src: modding community (BSTSmartPointer: assignment takes the new reference first, deletes the old object at zero)
 struct ArbiterRequestPointer {
-    ArbiterRequestObject* object;
+    BSPathingRequest* object;
 
     ArbiterRequestPointer& operator=(const ArbiterRequestPointer& other) throw()
     {
-        ArbiterRequestObject* next = other.object;
-        ArbiterRequestObject* old = object;
+        BSPathingRequest* next = other.object;
+        BSPathingRequest* old = object;
         if (next != old) {
             if (next) {
                 _InterlockedIncrement(&next->refCount);
@@ -1148,7 +1148,7 @@ struct ReadLockScope {
     }
 };
 
-struct Object {
+struct MovementPathManagerArbiter {
     uint8_t unk00[0x28];
     uint32_t state;
     uint8_t unk2C[0x4];
@@ -1158,7 +1158,7 @@ struct Object {
 };
 
 // Whether the object holds this key in state 1, checked under its lock.
-uint32_t MovementPathManagerArbiter_IsRequestBuilding(Object* object, void* const* key)
+uint32_t MovementPathManagerArbiter_IsRequestBuilding(MovementPathManagerArbiter* object, void* const* key)
 {
     ReadLockScope scope;
     scope.Enter(object->lock);
@@ -1210,7 +1210,7 @@ int MovementPathManagerArbiter_GetRequestState(MovementPathManagerArbiter* objec
 namespace ns_MovementPathManagerArbiter_SaveGame {
 class MovementPathManagerArbiter;
 
-struct Stream {
+struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1229,7 +1229,7 @@ struct Stream {
 
 // src: RTTI (slot 13 of MovementPathManagerArbiter's vtable); the function's name is not known. Writes the 32-bit value
 // at +0x48 and the members at +0x50 and +0x58 to the stream.
-void MovementPathManagerArbiter_SaveGame(MovementPathManagerArbiter* object, Stream* stream)
+void MovementPathManagerArbiter_SaveGame(MovementPathManagerArbiter* object, BSPathingStreamWrite* stream)
 {
     char* bytes = reinterpret_cast<char*>(object);
     stream->WriteUInt32(*reinterpret_cast<uint32_t*>(bytes + 0x48));
@@ -1240,9 +1240,9 @@ void MovementPathManagerArbiter_SaveGame(MovementPathManagerArbiter* object, Str
 
 // @f4 0x142500020
 namespace ns_MovementPathManagerArbiter_LoadGame {
-struct Object4;
+struct BSActorPathingMessageQueue;
 
-struct Object
+struct BSPathingStreamRead
 {
     virtual void vf0();
     virtual void vf1();
@@ -1262,19 +1262,19 @@ struct Object
     virtual void vf14(void*);
 };
 
-struct Object4
+struct BSActorPathingMessageQueue
 {
-    int m0;
+    int uiRefCount;
 };
 
-struct Object2
+struct MovementPathManagerArbiter
 {
     uint8_t pad0[0x48];
-    int m48;
+    int eState;
     uint8_t pad4c[0x4];
-    void* m50;
-    void* m58;
-    Object4* m60;
+    void* spRequest;
+    void* spPath;
+    BSActorPathingMessageQueue* spMessageQueue;
 };
 
 struct Object3
@@ -1310,23 +1310,23 @@ extern "C" bool BSPathManager_BuildPath(void*, void*, void*, bool);
 void* MovementPathManagerArbiter_ClearPath(void*, unsigned char);
 extern "C" int __cdecl atexit(void (__cdecl*)(void));
 
-void MovementPathManagerArbiter_LoadGame(Object2* apArg1, Object* apArg2)
+void MovementPathManagerArbiter_LoadGame(MovementPathManagerArbiter* apArg1, BSPathingStreamRead* apArg2)
 {
     int state;
     apArg2->vf4(&state);
-    (&apArg1->m48)[0] = state;
-    apArg2->vf13(&apArg1->m50);
-    apArg2->vf14(&apArg1->m58);
+    (&apArg1->eState)[0] = state;
+    apArg2->vf13(&apArg1->spRequest);
+    apArg2->vf14(&apArg1->spPath);
 
-    if (apArg1->m58 != 0)
+    if (apArg1->spPath != 0)
     {
-        if (BSPathingSolution_IsValid((&apArg1->m58)[0]) == 0)
+        if (BSPathingSolution_IsValid((&apArg1->spPath)[0]) == 0)
         {
             MovementPathManagerArbiter_ClearPath(apArg1, 1);
         }
     }
 
-    if ((&apArg1->m48)[0] == 1)
+    if ((&apArg1->eState)[0] == 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -1351,17 +1351,17 @@ void MovementPathManagerArbiter_LoadGame(Object2* apArg1, Object* apArg2)
             value10 = 0;
         }
 
-        Object4* pOld = (&apArg1->m60)[0];
+        BSActorPathingMessageQueue* pOld = (&apArg1->spMessageQueue)[0];
         if ((void*)value10 != (void*)pOld)
         {
             if (value10 != 0)
             {
                 _InterlockedIncrement((long*)&value10->m0);
             }
-            (&apArg1->m60)[0] = (Object4*)value10;
+            (&apArg1->spMessageQueue)[0] = (BSActorPathingMessageQueue*)value10;
             if (pOld != 0)
             {
-                if (_InterlockedDecrement((long*)&pOld->m0) == 0)
+                if (_InterlockedDecrement((long*)&pOld->uiRefCount) == 0)
                 {
                     BSActorPathingMessageQueue_scalar_deleting_dtor(pOld, 1);
                 }
@@ -1375,7 +1375,7 @@ void MovementPathManagerArbiter_LoadGame(Object2* apArg1, Object* apArg2)
             atexit((void (__cdecl*)(void))(void*)atexit_BSPathManager_QInstance_instance);
         }
 
-        if (BSPathManager_BuildPath(BSPathManager_QInstance_instance, &apArg1->m50, &apArg1->m60, 1) == 0)
+        if (BSPathManager_BuildPath(BSPathManager_QInstance_instance, &apArg1->spRequest, &apArg1->spMessageQueue, 1) == 0)
         {
             MovementPathManagerArbiter_ClearPath(apArg1, 1);
         }
@@ -1874,7 +1874,7 @@ public:
     virtual void Release();                 // 0x20
 };
 
-class Registry
+class IMovementControllerRegisterInterface
 {
 public:
     virtual void v00();
@@ -1883,15 +1883,15 @@ public:
     virtual Movie* Find(const void* key);    // 0x18
 };
 
-struct Target
+struct BSPathingRequest
 {
     char pad000[0xd8];
-    uint32_t flags;                         // 0xd8
+    uint32_t ActorAttributes_uiData;                         // 0xd8
 
-    bool IsBlocked() const { return (flags >> 8) & 1; }
+    bool IsBlocked() const { return (ActorAttributes_uiData >> 8) & 1; }
 };
 
-class Loader
+class IMovementState
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -1901,7 +1901,7 @@ public:
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24();
-    virtual bool Load(Target** target);  // 0xc8
+    virtual bool Load(BSPathingRequest** target);  // 0xc8
 };
 
 class Listener
@@ -1909,7 +1909,7 @@ class Listener
 public:
     virtual void v00();
     virtual void v01();
-    virtual void Notify(Target** target);  // 0x10
+    virtual void Notify(BSPathingRequest** target);  // 0x10
 };
 
 struct Handle
@@ -1919,9 +1919,9 @@ struct Handle
 
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(Handle* handle, void* value);
 void* BSPathManager_QInstance();
-bool BSPathManager_BuildPath(void* manager, Target** target, Handle* out, bool flag);
+bool BSPathManager_BuildPath(void* manager, BSPathingRequest** target, Handle* out, bool flag);
 
-class Menu
+class MovementPathManagerArbiter
 {
 public:
     void MovementPathManagerArbiter_ProcessAgentResult(int state, bool* handled);
@@ -1929,19 +1929,19 @@ public:
 
     void* vtable;                           // 0x00
     char pad08[0x10 - 0x08];
-    Loader* loader;               // 0x10
+    IMovementState* loader;               // 0x10
     Listener listener;            // 0x18
     char pad20[0x40 - 0x20];
-    Registry* registry;           // 0x40
+    IMovementControllerRegisterInterface* registry;           // 0x40
     uint32_t status;                        // 0x48
     char pad4c[0x50 - 0x4c];
-    Target* target;               // 0x50
-    Handle pending;               // 0x58
+    BSPathingRequest* target;               // 0x50
+    Handle spPath;               // 0x58
     Handle result;                // 0x60
 };
 
 
-void Menu::MovementPathManagerArbiter_ProcessAgentResult(int state, bool* handled)
+void MovementPathManagerArbiter::MovementPathManagerArbiter_ProcessAgentResult(int state, bool* handled)
 {
     *handled = false;
     switch (state)
@@ -1977,7 +1977,7 @@ void Menu::MovementPathManagerArbiter_ProcessAgentResult(int state, bool* handle
         {
         bool loaded = loader->Load(&target);
         listener.Notify(&target);
-        BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(&pending, 0);
+        BSTSmartPointer_operator_assign_BSPathingSolution_BGSProcedureRange(&spPath, 0);
         if (loaded && BSPathManager_BuildPath(BSPathManager_QInstance(), &target, &result, true))
             status = 1;
         else
@@ -2001,20 +2001,20 @@ void Menu::MovementPathManagerArbiter_ProcessAgentResult(int state, bool* handle
 
 // @f4 0x142500ac0
 namespace ns_MovementPathManagerArbiter_SetStaticPathState {
-struct Object;
-class Type1_40;
+struct MovementPathManagerArbiter;
+class IMovementControllerRegisterInterface;
 class Result3;
 struct Local8;
 class Type4_0;
 class Result0;
 
-struct Object
+struct MovementPathManagerArbiter
 {
 	char pad00[0x40];
-	Type1_40* p40;
+	IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
-class Type1_40
+class IMovementControllerRegisterInterface
 {
 
 public:
@@ -2060,10 +2060,10 @@ extern char IMovementMessageInterface_TypeString[];
 void MemoryManager_UpdateInitState(void*, void*);
 Result3* MovementMessageSetStaticPath_ctor_bool(unsigned __int64, unsigned int);
 
-void MovementPathManagerArbiter_SetStaticPathState(Object* apThis, unsigned char auiArg1)
+void MovementPathManagerArbiter_SetStaticPathState(MovementPathManagerArbiter* apThis, unsigned char auiArg1)
 {
 	Local8 kLocal8;
-	Type1_40* p402 = (Type1_40*)apThis->p40;
+	IMovementControllerRegisterInterface* p402 = (IMovementControllerRegisterInterface*)apThis->pRegisterInterface;
 	if (p402)
 	{
 	Result0* r0 = p402->V3(IMovementMessageInterface_TypeString);
@@ -2143,9 +2143,9 @@ void MovementPathManagerNullTracker_TrackPathingRequestResult(MovementPathManage
 
 // @f4 0x142501090
 namespace ns_IStaticAvoidNodeManager_dtor {
-struct Object;
+struct IStaticAvoidNodeManager;
 
-struct Object
+struct IStaticAvoidNodeManager
 {
 	void** pVtable;
 };
@@ -2153,7 +2153,7 @@ struct Object
 extern unsigned __int64 BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS;
 extern void* IStaticAvoidNodeManager_vftable[];
 
-void IStaticAvoidNodeManager_dtor(Object* apThis)
+void IStaticAvoidNodeManager_dtor(IStaticAvoidNodeManager* apThis)
 {
 	apThis->pVtable = IStaticAvoidNodeManager_vftable;
 	BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS = 0;
@@ -2272,7 +2272,7 @@ uint32_t Find(IMovementPathManagerAgentPtrArray& array, IMovementPathManagerAgen
 // @f4 0x142501240
 namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter {
 // An object; slot 4 writes a 32-bit value and returns a status.
-struct Source {
+struct BSPathingStreamRead {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -2281,7 +2281,7 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter(BSPathingStreamRead* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);
@@ -2418,9 +2418,9 @@ struct MovementCreator
     const void* const* vtable;
 };
 
-struct FixedString
+struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 };
 
 struct CreatorTable
@@ -2439,10 +2439,10 @@ extern const void* const AutoRegisterFactory_vftable_MovementPathManagerArbiter[
 extern const void* const AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_vftable[];
 
 CreatorManager* BSTSingletonImplicit_QInstance_MovementArbiter();
-void BSTScatterTableBase_SetAtImpl_MovementArbiter(CreatorTable* table, const FixedString& name, MovementCreator* const& creator);
-void MovementArbiter_RegisterSaveType(uint8_t category, const FixedString& name);
+void BSTScatterTableBase_SetAtImpl_MovementArbiter(CreatorTable* table, const BSFixedString& name, MovementCreator* const& creator);
+void MovementArbiter_RegisterSaveType(uint8_t category, const BSFixedString& name);
 
-MovementCreator* AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_ctor(MovementCreator* creator, const FixedString& name, uint8_t category)
+MovementCreator* AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_ctor(MovementCreator* creator, const BSFixedString& name, uint8_t category)
 {
     MovementCreator* const entry = creator;
     creator->vtable = AutoRegisterFactory_vftable_MovementPathManagerArbiter;
@@ -2533,7 +2533,7 @@ namespace ns_MovementMessageNewPath_ctor {
 extern "C" void MovementMessagePathEvent_ctor(void* self);
 extern "C" void* MovementMessageNewPath_vftable;
 
-struct RefCounted {
+struct BSPathingSolution {
     volatile long refCount;
 };
 
@@ -2541,15 +2541,15 @@ struct MovementMessageNewPath {
     void* vtable;
     uint64_t unk08;
     uint64_t spRequest_pPtr;
-    RefCounted* ref;
+    BSPathingSolution* ref;
 };
 
-extern "C" MovementMessageNewPath* MovementMessageNewPath_ctor(MovementMessageNewPath* self, void* aspRequest, RefCounted** src)
+extern "C" MovementMessageNewPath* MovementMessageNewPath_ctor(MovementMessageNewPath* self, void* aspRequest, BSPathingSolution** src)
 {
     MovementMessagePathEvent_ctor(self);
     self->vtable = &MovementMessageNewPath_vftable;
     self->ref = *src;
-    RefCounted* p = *src;
+    BSPathingSolution* p = *src;
     if (p != nullptr) {
         _InterlockedIncrement(&p->refCount);
     }
@@ -2729,19 +2729,19 @@ extern "C" void* MovementMessageNewPath_vftable;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct BSPathingSolution {
     volatile long refCount;
 };
 
-struct Cls {
+struct MovementMessageNewPath {
     void* vtable;
     uint8_t unk08[0x10];
-    RefCounted* unk18;
+    BSPathingSolution* spPath;
 };
 
-extern "C" void MovementMessageNewPath_dtor(Cls* self)
+extern "C" void MovementMessageNewPath_dtor(MovementMessageNewPath* self)
 {
-    RefCounted* rbx = self->unk18;
+    BSPathingSolution* rbx = self->spPath;
     self->vtable = &MovementMessageNewPath_vftable;
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->refCount) == 0) {
@@ -3196,7 +3196,7 @@ MovementPathManagerAgent* MovementPathManagerAgent_ScalarDeletingDestructor(Move
 
 // @f4 0x142501d90
 namespace ns_MovementPathManagerAgentReturnData_scalar_deleting_dtor {
-struct MovementPathManagerAgentReturnData_scalar_deleting_dtor_Object {
+struct MovementPathManagerAgentReturnData {
     uint8_t base[8];
     uint8_t member[1];
 };
@@ -3209,7 +3209,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Scalar deleting destructor: destroys the member at +8 and releases the object on request.
-MovementPathManagerAgentReturnData_scalar_deleting_dtor_Object* MovementPathManagerAgentReturnData_scalar_deleting_dtor(MovementPathManagerAgentReturnData_scalar_deleting_dtor_Object* object, uint32_t flags)
+MovementPathManagerAgentReturnData* MovementPathManagerAgentReturnData_scalar_deleting_dtor(MovementPathManagerAgentReturnData* object, uint32_t flags)
 {
     BSPathingLocation_dtor(object->member);
     if (flags & 1) {
@@ -3415,18 +3415,18 @@ void BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_DestructItems()
 namespace ns_BSTArray_DestructItems_MovementPathManagerAgentReturnData {
 class ScrapHeap;
 
-struct PathLocation;
-extern void BSPathingLocation_dtor(PathLocation* location);
+struct BSPathingLocation;
+extern void BSPathingLocation_dtor(BSPathingLocation* location);
 
-struct PathLocation {
+struct BSPathingLocation {
     float position[3];
     unsigned char locationData[36];
-    ~PathLocation() { BSPathingLocation_dtor(this); }
+    ~BSPathingLocation() { BSPathingLocation_dtor(this); }
 };
 
 struct MovementPathManagerAgentReturnData {
     unsigned char agentData[8];
-    PathLocation location;
+    BSPathingLocation location;
     unsigned char resultData[8];
 };
 

@@ -1437,14 +1437,14 @@ extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void FanFgFileDataS_ctor(void* self);
 extern "C" void fanReadFgFile(void* self, void* out);
 
-struct Cls {
+struct CoordData {
     uint32_t unk00;
     uint32_t unk04;
     uint8_t unk08[8];
     uint8_t unk10[0x10];
 };
 
-extern "C" Cls* BSFaceGenDB_FG_CoordData_ctor(Cls* self, void* src)
+extern "C" CoordData* BSFaceGenDB_FG_CoordData_ctor(CoordData* self, void* src)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(src);
     uint8_t* q = p + 8;
@@ -1471,7 +1471,7 @@ struct Second {
 };
 
 // An object with members at +0x8 and +0x10.  src: reasoned name
-struct Owner {
+struct CoordData {
     char unknown000[0x8];
     First first;
     char unknown009[0x7];
@@ -1484,7 +1484,7 @@ void FanFgFileDataS_dtor(Second* second);
 void BSFixedString_dtor(First* first);
 
 // Tears the members down, last first.
-void Owner::BSFaceGenDB_FG_CoordData_dtor()
+void CoordData::BSFaceGenDB_FG_CoordData_dtor()
 {
     FanFgFileDataS_dtor(&second);
     BSFixedString_dtor(&first);
@@ -3650,16 +3650,16 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
 
 // @f4 0x14066e9b0
 namespace ns_BSResource_StreamRequestGetStreamKey_CoordData {
-struct Resource;
+struct Stream;
 struct ResourceData;
 
 struct ResourceDispatch
 {
     std::aligned_storage<0x18, 8>::type resourceMethods;
-    ResourceData* (*getData)(Resource* resource);
+    ResourceData* (*getData)(Stream* resource);
 };
 
-struct Resource
+struct Stream
 {
     const ResourceDispatch* dispatch;
 };
@@ -3668,12 +3668,12 @@ struct ResourceView
 {
     const void* dispatch;
     void* context;
-    Resource* resource;
+    Stream* resource;
 };
 
 ResourceData* BSResource_StreamRequestGetStreamKey_CoordData(const ResourceView* view)
 {
-    Resource* resource = view->resource;
+    Stream* resource = view->resource;
     if (resource)
         return resource->dispatch->getData(resource);
     return 0;
@@ -4872,17 +4872,17 @@ Holder* BSQueuedResourceCollection_HandleEntry_ctor_BSTSmartPointer(Holder* self
 
 // @f4 0x14066fd80
 namespace ns_BSFaceGenDB_NameContext_ctor {
-struct MeshPath
+struct NameContext
 {
     char buffer[260];
-    const char* relativePath;
+    const char* pName;
 };
 
 const char* BSResource_PrepareName(char* destination, uint32_t capacity, const char* path, const char* prefix);
 
-MeshPath* BSFaceGenDB_NameContext_ctor(MeshPath* mesh, const char* path)
+NameContext* BSFaceGenDB_NameContext_ctor(NameContext* mesh, const char* path)
 {
-    mesh->relativePath = BSResource_PrepareName(mesh->buffer, sizeof(mesh->buffer), path, "meshes\\");
+    mesh->pName = BSResource_PrepareName(mesh->buffer, sizeof(mesh->buffer), path, "meshes\\");
     return mesh;
 }
 }   // namespace ns_BSFaceGenDB_NameContext_ctor
@@ -5675,11 +5675,11 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void* self);
 
-struct Cls {
+struct FanFgResidualS {
     uint8_t unk00[0x68];
 };
 
-extern "C" void FanFgResidualS_dtor(Cls* self)
+extern "C" void FanFgResidualS_dtor(FanFgResidualS* self)
 {
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 0x88;
     int edi = 3;
@@ -5725,17 +5725,17 @@ struct HeapArray {
 };
 
 // An object whose array sits at +0x10.  src: reasoned name
-struct ArrayOwner {
+struct FffTriDiffMorphS {
     char unknown000[0x10];
     HeapArray array;
 
     void FffTriDiffMorphS_dtor();
 };
 
-void BSFixedString_dtor(ArrayOwner* owner);
+void BSFixedString_dtor(FffTriDiffMorphS* owner);
 
 // Tears the array down, then runs the base teardown.
-void ArrayOwner::FffTriDiffMorphS_dtor()
+void FffTriDiffMorphS::FffTriDiffMorphS_dtor()
 {
     array.Destroy();
     BSFixedString_dtor(this);
@@ -5777,17 +5777,17 @@ struct HeapArray {
 };
 
 // An object whose array sits at +0x18.  src: reasoned name
-struct ArrayOwner {
+struct FffTriStatMorphS {
     char unknown000[0x18];
     HeapArray array;
 
     void FffTriStatMorphS_dtor();
 };
 
-void BSFixedString_dtor(ArrayOwner* owner);
+void BSFixedString_dtor(FffTriStatMorphS* owner);
 
 // Tears the array down, then runs the base teardown.
-void ArrayOwner::FffTriStatMorphS_dtor()
+void FffTriStatMorphS::FffTriStatMorphS_dtor()
 {
     array.Destroy();
     BSFixedString_dtor(this);
@@ -6453,21 +6453,21 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSFaceGenDB_FG(void* a
 // @f4 0x140671530
 namespace ns_FanFgResidualS_scalar_deleting_dtor {
 struct MemoryManager;
-struct RenderResource;
+struct FanFgResidualS;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-void FanFgResidualS_dtor(RenderResource* resource);
+void FanFgResidualS_dtor(FanFgResidualS* resource);
 
-struct RenderResource
+struct FanFgResidualS
 {
-    RenderResource* FanFgResidualS_scalar_deleting_dtor(uint32_t deletionFlags);
+    FanFgResidualS* FanFgResidualS_scalar_deleting_dtor(uint32_t deletionFlags);
 };
 
-RenderResource* RenderResource::FanFgResidualS_scalar_deleting_dtor(uint32_t deletionFlags)
+FanFgResidualS* FanFgResidualS::FanFgResidualS_scalar_deleting_dtor(uint32_t deletionFlags)
 {
     FanFgResidualS_dtor(this);
     if (deletionFlags & 1)
@@ -6532,8 +6532,8 @@ struct FffTriStatMorphS_scalar_deleting_dtor_Array {
     uint32_t size;
 };
 
-struct FffTriStatMorphS_scalar_deleting_dtor_Object {
-    void* name;
+struct FffTriStatMorphS {
+    void* label;
     uint8_t base[0x10];
     FffTriStatMorphS_scalar_deleting_dtor_Array array;
 };
@@ -6549,7 +6549,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Scalar deleting destructor: frees the array storage, tears down its members and the name, and releases the object on request.
-FffTriStatMorphS_scalar_deleting_dtor_Object* FffTriStatMorphS_scalar_deleting_dtor(FffTriStatMorphS_scalar_deleting_dtor_Object* object, uint32_t flags)
+FffTriStatMorphS* FffTriStatMorphS_scalar_deleting_dtor(FffTriStatMorphS* object, uint32_t flags)
 {
     if (object->array.data) {
         BSTArrayHeapAllocator_Deallocate(&object->array);

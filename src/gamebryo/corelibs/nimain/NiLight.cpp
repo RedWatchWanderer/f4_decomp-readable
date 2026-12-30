@@ -12,10 +12,10 @@
 
 // @f4 0x141bb57d0
 namespace ns_NiLight_CopyMembers {
-struct Object;
+struct NiLight;
 struct Object2;
 
-struct Object
+struct NiLight
 {
     uint8_t pad0[0x120];
     int m120;
@@ -32,7 +32,7 @@ struct Object
     int m150;
     int m154;
     int m158;
-    float m15c;
+    float ModelBound_m_fRadius;
 };
 
 struct Object2
@@ -57,7 +57,7 @@ struct Object2
 
 void NiAVObject_CopyMembers(void*, void*);
 
-void NiLight_CopyMembers(Object* apArg1, Object2* apArg2)
+void NiLight_CopyMembers(NiLight* apArg1, Object2* apArg2)
 {
     NiAVObject_CopyMembers(apArg1, apArg2);
     apArg2->m144 = apArg1->m144;
@@ -70,7 +70,7 @@ void NiLight_CopyMembers(Object* apArg1, Object2* apArg2)
     apArg2->m138 = apArg1->m138;
     apArg2->m13c = apArg1->m13c;
     apArg2->m140 = apArg1->m140;
-    float value = apArg1->m15c;
+    float value = apArg1->ModelBound_m_fRadius;
     apArg2->m150 = apArg1->m150;
     apArg2->m154 = apArg1->m154;
     apArg2->m158 = apArg1->m158;
@@ -81,7 +81,7 @@ void NiLight_CopyMembers(Object* apArg1, Object2* apArg2)
 // @f4 0x141bb58b0
 namespace ns_NiLight_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -91,59 +91,59 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: modding community (NiColor: three floats, streamed by its own LoadBinary)
-struct NiLightColor {
+struct NiColor {
     float r;
     float g;
     float b;
 };
 
 // src: RTTI (.?AVNiLight@@, an NiAVObject); the fields this function streams
-struct NiLightStreamView {
+struct NiLight {
     uint8_t unk000[0x120];
-    NiLightColor ambient;    // 120
-    NiLightColor diffuse;    // 12C
-    NiLightColor specular;   // 138
-    float dimmer;            // 144
+    NiColor m_kAmb;    // 120
+    NiColor m_kDiff;    // 12C
+    NiColor m_kSpec;   // 138
+    float m_fDimmer;            // 144
 };
 
-void NiAVObject_LoadBinary(NiLightStreamView* light, PairStream& stream);   // NiAVObject::LoadBinary
-void NiColor_LoadBinary(NiLightColor* color, PairStream& stream);      // NiColor::LoadBinary
+void NiAVObject_LoadBinary(NiLight* light, NiStream& stream);   // NiAVObject::LoadBinary
+void NiColor_LoadBinary(NiColor* color, NiStream& stream);      // NiColor::LoadBinary
 
 // src: RTTI (slot 27 of NiLight's vtable) and Gamebryo (NiLight::LoadBinary); the base object, the dimmer, then the
 // ambient, diffuse and specular colors.
-void LoadBinary(NiLightStreamView* light, PairStream& stream)
+void LoadBinary(NiLight* light, NiStream& stream)
 {
     NiAVObject_LoadBinary(light, stream);
-    PairLoadBinary(stream, light->dimmer);
-    NiColor_LoadBinary(&light->ambient, stream);
-    NiColor_LoadBinary(&light->diffuse, stream);
-    NiColor_LoadBinary(&light->specular, stream);
+    PairLoadBinary(stream, light->m_fDimmer);
+    NiColor_LoadBinary(&light->m_kAmb, stream);
+    NiColor_LoadBinary(&light->m_kDiff, stream);
+    NiColor_LoadBinary(&light->m_kSpec, stream);
 }
 }   // namespace ns_NiLight_LoadBinary
 
@@ -168,7 +168,7 @@ void NiLight_RegisterStreamables(void)
 // @f4 0x141bb5950
 namespace ns_NiLight_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -178,59 +178,59 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: modding community (NiColor: three floats, streamed by its own SaveBinary)
-struct NiLightColor {
+struct NiColor {
     float r;
     float g;
     float b;
 };
 
 // src: RTTI (.?AVNiLight@@, an NiAVObject); the fields this function streams
-struct NiLightStreamView {
+struct NiLight {
     uint8_t unk000[0x120];
-    NiLightColor ambient;    // 120
-    NiLightColor diffuse;    // 12C
-    NiLightColor specular;   // 138
-    float dimmer;            // 144
+    NiColor m_kAmb;    // 120
+    NiColor m_kDiff;    // 12C
+    NiColor m_kSpec;   // 138
+    float m_fDimmer;            // 144
 };
 
-void NiAVObject_SaveBinary(NiLightStreamView* light, PairStream& stream);   // NiAVObject::SaveBinary
-void NiColor_SaveBinary(const NiLightColor* color, PairStream& stream);      // NiColor::SaveBinary
+void NiAVObject_SaveBinary(NiLight* light, NiStream& stream);   // NiAVObject::SaveBinary
+void NiColor_SaveBinary(const NiColor* color, NiStream& stream);      // NiColor::SaveBinary
 
 // src: RTTI (slot 30 of NiLight's vtable) and Gamebryo (NiLight::SaveBinary); the base object, the dimmer, then the
 // ambient, diffuse and specular colors.
-void SaveBinary(NiLightStreamView* light, PairStream& stream)
+void SaveBinary(NiLight* light, NiStream& stream)
 {
     NiAVObject_SaveBinary(light, stream);
-    PairSaveBinary(stream, light->dimmer);
-    NiColor_SaveBinary(&light->ambient, stream);
-    NiColor_SaveBinary(&light->diffuse, stream);
-    NiColor_SaveBinary(&light->specular, stream);
+    PairSaveBinary(stream, light->m_fDimmer);
+    NiColor_SaveBinary(&light->m_kAmb, stream);
+    NiColor_SaveBinary(&light->m_kDiff, stream);
+    NiColor_SaveBinary(&light->m_kSpec, stream);
 }
 }   // namespace ns_NiLight_SaveBinary
 
@@ -297,13 +297,13 @@ NiLight::NiLight()
 
 // @f4 0x141bb5c10
 namespace ns_NiLight_dtor {
-struct Obj {
+struct NiLight {
     void* m_value;
 };
 
 extern "C" char NiLight_vftable;
-extern "C" void NiAVObject_dtor(Obj*);
-void NiLight_dtor(Obj* self) { self->m_value = &NiLight_vftable; NiAVObject_dtor(self); }
+extern "C" void NiAVObject_dtor(NiLight*);
+void NiLight_dtor(NiLight* self) { self->m_value = &NiLight_vftable; NiAVObject_dtor(self); }
 }   // namespace ns_NiLight_dtor
 
 // @f4 0x141bb5e30
@@ -365,9 +365,9 @@ bool NiLight_lambda_515eba8c_helper_func_cdecl(void* item)
 
 // @f4 0x141bb5f30
 namespace ns_NiLight_scalar_deleting_dtor {
-struct Object;
+struct NiLight;
 
-struct Object
+struct NiLight
 {
     void* m0; // +0x0
 };
@@ -377,9 +377,9 @@ extern unsigned char NiLight_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* NiAVObject_dtor(Object*, int);
+void* NiAVObject_dtor(NiLight*, int);
 
-void* NiLight_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiLight_scalar_deleting_dtor(NiLight* apArg1, int apArg2)
 {
     apArg1->m0 = NiLight_vftable;
     NiAVObject_dtor(apArg1, apArg2);

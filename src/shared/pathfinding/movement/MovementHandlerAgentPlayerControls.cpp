@@ -83,33 +83,33 @@ extern "C" PlayerControlsMovementData_operator_assign_Struct* PlayerControlsMove
 
 // @f4 0x140283690
 namespace ns_PlayerControlsMovementData_Clear {
-struct Point3 {
+struct NiPoint3A {
     float x, y, z;
-    Point3 &operator=(const Point3 &p) {
+    NiPoint3A &operator=(const NiPoint3A &p) {
         x = p.x;
         y = p.y;
         z = p.z;
         return *this;
     }
 };
-extern const Point3 NiPoint3_ZERO;
+extern const NiPoint3A NiPoint3_ZERO;
 
-struct Frame {
-    Point3 a;           // 0x00
+struct PlayerControlsMovementData {
+    NiPoint3A MovementRotation;           // 0x00
     float pad0c;
-    Point3 b;           // 0x10
+    NiPoint3A RotationSpeed;           // 0x10
     float pad1c;
-    uint32_t flags;     // 0x20
+    uint32_t fMovementSpeed;     // 0x20
     char pad24[0xc];
-    Point3 c;           // 0x30
+    NiPoint3A TargetAngle_WS;           // 0x30
     void PlayerControlsMovementData_Clear();
 };
 
-void Frame::PlayerControlsMovementData_Clear() {
-    a = NiPoint3_ZERO;
-    b = NiPoint3_ZERO;
-    flags = 0;
-    c = NiPoint3_ZERO;
+void PlayerControlsMovementData::PlayerControlsMovementData_Clear() {
+    MovementRotation = NiPoint3_ZERO;
+    RotationSpeed = NiPoint3_ZERO;
+    fMovementSpeed = 0;
+    TargetAngle_WS = NiPoint3_ZERO;
 }
 }   // namespace ns_PlayerControlsMovementData_Clear
 
@@ -141,8 +141,8 @@ public:
     HandlerBase_MovementHandlerAgent_ctor() throw();
 };
 
-struct BSSpinLock_BSReadWriteLock_ctor : BSSpinLock {
-    BSSpinLock_BSReadWriteLock_ctor() throw();
+struct BSReadWriteLock : BSSpinLock {
+    BSReadWriteLock() throw();
 };
 
 struct Slots {
@@ -167,7 +167,7 @@ public:
 
 private:
     Slots slots;
-    BSSpinLock_BSReadWriteLock_ctor lock;
+    BSReadWriteLock lock;
     void* pointer68;
     uint8_t flag70;
     float scale74;
@@ -258,19 +258,19 @@ struct Vtbl {
     void (*func08)(void* self, void* a, void* b);
 };
 
-struct Obj {
+struct MovementHandlerAgentPlayerControls {
     uint8_t unk00[0x20];
     uint8_t unk20[0x08];
     uint8_t unk28[0x30];
-    void* unk58;
+    void* pRegisterInterface;
 };
 
-extern "C" void MovementHandlerAgentPlayerControls_RegisterWithController(Obj* self, void* arg)
+extern "C" void MovementHandlerAgentPlayerControls_RegisterWithController(MovementHandlerAgentPlayerControls* self, void* arg)
 {
-    self->unk58 = arg;
+    self->pRegisterInterface = arg;
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arg);
     vtbl->func08(arg, &IMovementSetPlayerControls_TypeString, self->unk20);
-    void* p = self->unk58;
+    void* p = self->pRegisterInterface;
     Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(p);
     vtbl2->func08(p, &IMovementQueryDesiredDeltas_TypeString, self->unk28);
 }
@@ -281,22 +281,22 @@ namespace ns_MovementHandlerAgentPlayerControls_UnregisterWithController {
 extern "C" void* IMovementSetPlayerControls_TypeString;
 extern "C" void* IMovementQueryDesiredDeltas_TypeString;
 
-struct MovementHandlerAgentPlayerControls_UnregisterWithController_Obj {
+struct MovementHandlerAgentPlayerControls {
     uint64_t unk00[11];
-    void* unk58;
+    void* pRegisterInterface;
 };
 
-extern "C" void MovementHandlerAgentPlayerControls_UnregisterWithController(MovementHandlerAgentPlayerControls_UnregisterWithController_Obj* self)
+extern "C" void MovementHandlerAgentPlayerControls_UnregisterWithController(MovementHandlerAgentPlayerControls* self)
 {
-    void* p = self->unk58;
+    void* p = self->pRegisterInterface;
     if (p != nullptr) {
         void** vtable = *reinterpret_cast<void***>(p);
         typedef void (*Fn)(void*, void*);
         reinterpret_cast<Fn>(vtable[4])(p, &IMovementSetPlayerControls_TypeString);
-        void* q = self->unk58;
+        void* q = self->pRegisterInterface;
         void** vtable2 = *reinterpret_cast<void***>(q);
         reinterpret_cast<Fn>(vtable2[4])(q, &IMovementQueryDesiredDeltas_TypeString);
-        self->unk58 = nullptr;
+        self->pRegisterInterface = nullptr;
     }
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_UnregisterWithController
@@ -306,21 +306,21 @@ namespace ns_MovementHandlerAgentPlayerControls_Activate {
 extern float fLockToWalkTimeSC_uValue_str;
 extern float fLockCooldownFromRunTimeSC_uValue_str;
 
-struct Object
+struct MovementHandlerAgentPlayerControls
 {
     uint8_t unk00[0x10];
-    void* handle;
+    void* pMovementState;
     uint8_t unk18[0x84 - 0x18];
-    float field84;
-    float field88;
+    float TimeUntilRun;
+    float TimeSinceRun;
 };
 
 bool IMovementState_RequestedMoving(void* handle);
 
-void MovementHandlerAgentPlayerControls_Activate(Object* object)
+void MovementHandlerAgentPlayerControls_Activate(MovementHandlerAgentPlayerControls* object)
 {
-    object->field84 = IMovementState_RequestedMoving(object->handle) ? 0.0f : fLockToWalkTimeSC_uValue_str;
-    object->field88 = IMovementState_RequestedMoving(object->handle) ? 0.0f : fLockCooldownFromRunTimeSC_uValue_str;
+    object->TimeUntilRun = IMovementState_RequestedMoving(object->pMovementState) ? 0.0f : fLockToWalkTimeSC_uValue_str;
+    object->TimeSinceRun = IMovementState_RequestedMoving(object->pMovementState) ? 0.0f : fLockCooldownFromRunTimeSC_uValue_str;
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_Activate
 
@@ -339,7 +339,7 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-class Stream
+class BSPathingStreamRead
 {
 public:
     virtual void v00();
@@ -352,7 +352,7 @@ public:
 // Value read from the save stream on construction.
 struct LoadedValue
 {
-    explicit LoadedValue(Stream* stream) { stream->Read(&value); }
+    explicit LoadedValue(BSPathingStreamRead* stream) { stream->Read(&value); }
 
     uint32_t value;
 };
@@ -367,7 +367,7 @@ public:
     virtual void RegisterWithController();
     virtual void GetDebugRenderingInterface();
     virtual void Activate();
-    virtual void Init(Stream* stream);     // 0x38
+    virtual void Init(BSPathingStreamRead* stream);     // 0x38
 
     void CheckIdleState();
 
@@ -382,7 +382,7 @@ public:
     uint32_t value;                 // 0x68
 };
 
-void MovementHandlerAgentPlayerControls::Init(Stream* stream)
+void MovementHandlerAgentPlayerControls::Init(BSPathingStreamRead* stream)
 {
     SetValue(LoadedValue(stream));
     CheckIdleState();
@@ -456,19 +456,19 @@ struct VTable {
     void (*unk20)(void*, uint32_t);
 };
 
-struct Obj {
+struct MovementHandlerAgentPlayerControls {
     uint8_t unk00[0x68];
-    uint32_t unk68;
+    uint32_t eInputType;
     uint8_t unk6c[0x8];
-    float unk74;
+    float DampenAccelerationMultiplier;
 };
 
-extern "C" void MovementHandlerAgentPlayerControls_SaveGame(Obj* self, VTable** obj)
+extern "C" void MovementHandlerAgentPlayerControls_SaveGame(MovementHandlerAgentPlayerControls* self, VTable** obj)
 {
     VTable* vtable = *obj;
-    vtable->unk20(obj, self->unk68);
+    vtable->unk20(obj, self->eInputType);
     VTable* vtable2 = *obj;
-    float value = self->unk74;
+    float value = self->DampenAccelerationMultiplier;
     typedef void (*Func08)(void*, float);
     Func08 func = reinterpret_cast<Func08>(vtable2->unk08);
     func(obj, value);
@@ -813,8 +813,8 @@ namespace ns_MovementHandlerAgentPlayerControls_GetPipelineStageInterface {
 extern uint64_t IMovementHandlerAgent_StageString;
 extern uint64_t IMovementTweenerAgent_StageString;
 
-struct ControlDescriptor {
-    uint64_t type;
+struct BSFixedString {
+    uint64_t pData;
 };
 
 struct MovementHandlerAgentPlayerControls {
@@ -824,9 +824,9 @@ struct MovementHandlerAgentPlayerControls {
 };
 
 // Returns the sub-controller matching the descriptor's type tag, or null.
-void* MovementHandlerAgentPlayerControls_GetPipelineStageInterface(MovementHandlerAgentPlayerControls* self, const ControlDescriptor* desc)
+void* MovementHandlerAgentPlayerControls_GetPipelineStageInterface(MovementHandlerAgentPlayerControls* self, const BSFixedString* desc)
 {
-    uint64_t type = desc->type;
+    uint64_t type = desc->pData;
     if (type == IMovementHandlerAgent_StageString) {
         if (!self) return nullptr;
         return &self->field18;
@@ -1392,9 +1392,9 @@ void IMovementState_GetEulerAngles(__int64 self)
 
 // @f4 0x1402859d0
 namespace ns_IMovementState_GetSprinting {
-struct Object;
+struct IMovementState;
 
-struct Object
+struct IMovementState
 {
     virtual void vf0();
     virtual void vf1();
@@ -1431,7 +1431,7 @@ struct Object
 };
 
 
-void IMovementState_GetSprinting(Object* apArg1)
+void IMovementState_GetSprinting(IMovementState* apArg1)
 {
     apArg1->vf31();
 }

@@ -14,16 +14,16 @@
 
 // @f4 0x14175dab0
 namespace ns_hkBlockStreamBase_Stream_initBlockStream {
-struct Object;
-struct Object2;
+struct hkThreadLocalBlockStreamAllocator;
+struct Stream;
 
-struct Object
+struct hkThreadLocalBlockStreamAllocator
 {
     uint8_t pad0[0x8];
-    void* m8;
+    void* m_blockStreamAllocator;
 };
 
-struct Object2
+struct Stream
 {
     void* m0;
     int m8;
@@ -32,11 +32,11 @@ struct Object2
     unsigned char m19;
 };
 
-void hkBlockStreamBase_Stream_blockAlloc(Object2*, Object*, unsigned char);
+void hkBlockStreamBase_Stream_blockAlloc(Stream*, hkThreadLocalBlockStreamAllocator*, unsigned char);
 
-void hkBlockStreamBase_Stream_initBlockStream(Object2* apArg1, Object* apArg2, unsigned char apArg3)
+void hkBlockStreamBase_Stream_initBlockStream(Stream* apArg1, hkThreadLocalBlockStreamAllocator* apArg2, unsigned char apArg3)
 {
-    void* value = apArg2->m8;
+    void* value = apArg2->m_blockStreamAllocator;
     apArg1->m8 = 0;
     apArg1->m0 = value;
     (&apArg1->m18)[0] = 0;

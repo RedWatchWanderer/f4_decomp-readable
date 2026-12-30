@@ -53,16 +53,16 @@ struct ScrapArray {
 };
 
 // The holder whose first field remembers the array.
-struct Holder {
-    void* field00;  // 0x00
+struct CopyOutHeadParts {
+    void* rIntoArray;  // 0x00
 };
 
 void BSTArrayBase_SetAllocSize(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor* functor,
                    uint32_t capacity, uint32_t needed, uint32_t itemSize);
 
-Holder* BSFaceGenUtils_CopyOutHeadParts_ctor(Holder* self, ScrapArray* array, uint32_t extra)
+CopyOutHeadParts* BSFaceGenUtils_CopyOutHeadParts_ctor(CopyOutHeadParts* self, ScrapArray* array, uint32_t extra)
 {
-    self->field00 = array;
+    self->rIntoArray = array;
 
     uint32_t needed = array->base.size + extra;
     if (needed > array->capacity) {

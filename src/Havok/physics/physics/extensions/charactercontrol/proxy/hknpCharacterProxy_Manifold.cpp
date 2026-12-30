@@ -852,21 +852,21 @@ void hknpCharacterProxyInternals::validateManifold() throw()
 
 // @f4 0x141a8b000
 namespace ns_hknpCharacterProxyInternals_createConstraintsFromManifold {
-struct Object;
+struct hknpCharacterProxyInternals;
 struct Object2;
 struct StackObj60;
 
-struct Object
+struct hknpCharacterProxyInternals
 {
     uint8_t pad0[0x10];
-    void* m10;
-    int m18;
+    void* m_manifold_m_data;
+    int m_manifold_m_size;
     uint8_t pad1c[0xb4];
     unsigned char md0;
     uint8_t padd1[0x1b];
-    int mec;
+    int m_userPlanes;
     uint8_t padf0[0x30];
-    float m120;
+    float m_maxSlopeCosine;
 };
 
 struct Object2
@@ -882,13 +882,13 @@ struct StackObj60
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserve(void*, void*, void*, int, int);
-void hknpCharacterProxyInternals_createSurfaceConstraint(Object*, void*, float, void*);
+void hknpCharacterProxyInternals_createSurfaceConstraint(hknpCharacterProxyInternals*, void*, float, void*);
 void hknpCharacterProxyInternals_addMaxSlopePlane(void*, float, void*, int, Object2*);
 
-void hknpCharacterProxyInternals_createConstraintsFromManifold(Object* apArg1, float apArg2, Object2* apArg3)
+void hknpCharacterProxyInternals_createConstraintsFromManifold(hknpCharacterProxyInternals* apArg1, float apArg2, Object2* apArg3)
 {
     StackObj60 tmp;
-    int value = apArg1->m18;
+    int value = apArg1->m_manifold_m_size;
     int count = 0;
     __int64 offset = 0;
     (&apArg3->m8)[0] = value;
@@ -898,16 +898,16 @@ void hknpCharacterProxyInternals_createConstraintsFromManifold(Object* apArg1, f
         __int64 r14v = 0;
         do
         {
-            hknpCharacterProxyInternals_createSurfaceConstraint(apArg1, (uint8_t*)apArg1->m10 + r14v, apArg2, (uint8_t*)apArg3->m0 + r14v);
-            hknpCharacterProxyInternals_addMaxSlopePlane(&tmp, apArg1->m120, &apArg1->md0, count, apArg3);
+            hknpCharacterProxyInternals_createSurfaceConstraint(apArg1, (uint8_t*)apArg1->m_manifold_m_data + r14v, apArg2, (uint8_t*)apArg3->m0 + r14v);
+            hknpCharacterProxyInternals_addMaxSlopePlane(&tmp, apArg1->m_maxSlopeCosine, &apArg1->md0, count, apArg3);
             count = count + 1;
             r14v = r14v + 0x40;
         } while (count < value);
         offset = r14v;
     }
-    if (((int)((apArg3->mc & 0x3fffffff) - apArg3->m8)) < apArg1->mec && ((int)(apArg3->mc & 0x3fffffff)) < ((int)(apArg1->mec + apArg3->m8)))
+    if (((int)((apArg3->mc & 0x3fffffff) - apArg3->m8)) < apArg1->m_userPlanes && ((int)(apArg3->mc & 0x3fffffff)) < ((int)(apArg1->m_userPlanes + apArg3->m8)))
     {
-        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg3, (((int)(apArg1->mec + apArg3->m8)) < ((int)((apArg3->mc & 0x3fffffff) + (apArg3->mc & 0x3fffffff))) ? (apArg3->mc & 0x3fffffff) + (apArg3->mc & 0x3fffffff) : apArg1->mec + apArg3->m8), 0x40);
+        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg3, (((int)(apArg1->m_userPlanes + apArg3->m8)) < ((int)((apArg3->mc & 0x3fffffff) + (apArg3->mc & 0x3fffffff))) ? (apArg3->mc & 0x3fffffff) + (apArg3->mc & 0x3fffffff) : apArg1->m_userPlanes + apArg3->m8), 0x40);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_createConstraintsFromManifold
@@ -1260,15 +1260,15 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
 
-struct Element {
+struct Contact {
     char bytes[0x40];
 };
 
 // src: PC_PDB_2019 0x141a8b980 (hkDeallocateStack<hknpCharacterProxy::Contact>)
 // Frees a stack (LIFO) allocation of n elements: pops it when it is the top block, otherwise the slow path.
-void hkDeallocateStack_hknpCharacterProxy_Contact(Element* ptr, int n)
+void hkDeallocateStack_hknpCharacterProxy_Contact(Contact* ptr, int n)
 {
-    int numBytes = (n * (int)sizeof(Element) + 127) & ~127;
+    int numBytes = (n * (int)sizeof(Contact) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hknpCharacterProxy_Contact

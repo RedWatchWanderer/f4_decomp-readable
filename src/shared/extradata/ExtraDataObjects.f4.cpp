@@ -78,10 +78,10 @@
 
 // @f4 0x1400b71e0
 namespace ns_ExtraAnimGraphManager_dtor {
-struct RC { virtual ~RC(); long rc; };
-struct Ptr { RC* p;
-  void Reset() { RC* o = p; if (o) { p = 0; if (_InterlockedDecrement(&o->rc) == 0) delete o; } }
-  ~Ptr() { RC* o = p; if (o && _InterlockedDecrement(&o->rc) == 0) delete o; } };
+struct BSAnimationGraphManager { virtual ~BSAnimationGraphManager(); long rc; };
+struct Ptr { BSAnimationGraphManager* p;
+  void Reset() { BSAnimationGraphManager* o = p; if (o) { p = 0; if (_InterlockedDecrement(&o->rc) == 0) delete o; } }
+  ~Ptr() { BSAnimationGraphManager* o = p; if (o && _InterlockedDecrement(&o->rc) == 0) delete o; } };
 // src: RTTI
 struct BSExtraData { virtual ~BSExtraData() {} BSExtraData* next; unsigned short flags; unsigned char type; };
 // src: RTTI
@@ -450,16 +450,16 @@ extern __declspec(thread) int etMemContextS;
 void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
 void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool zeroed);
 
-struct ListEntry {
-    void* key;
-    bool flag;
+struct RunOncePackage {
+    void* pPackage;
+    bool cday;
 };
 
 struct ListNode {
-    ListEntry* item;
+    RunOncePackage* item;
     ListNode* next;
 
-    ListNode(ListEntry* first)
+    ListNode(RunOncePackage* first)
     {
         item = first;
         next = 0;
@@ -469,9 +469,9 @@ struct ListNode {
 inline void* operator new(size_t, void* where) { return where; }
 inline void operator delete(void*, void*) {}
 
-struct EntryOwner {
+struct ExtraRunOncePacks {
     char pad_00[0x18];
-    ListNode* entries;
+    ListNode* pPackageList;
 };
 
 struct AllocationTagScope {
@@ -491,21 +491,21 @@ static void* AllocateNode()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 16, 0, false);
 }
 
-void ExtraRunOncePacks_AddRunOncePack(EntryOwner* owner, void* key, bool flag)
+void ExtraRunOncePacks_AddRunOncePack(ExtraRunOncePacks* owner, void* key, bool flag)
 {
     AllocationTagScope scope(0x5e);
 
-    ListEntry* entry = 0;
-    for (ListNode* node = owner->entries; node; node = node->next) {
+    RunOncePackage* entry = 0;
+    for (ListNode* node = owner->pPackageList; node; node = node->next) {
         entry = node->item;
         if (!entry)
             break;
-        if (entry->key == key)
+        if (entry->pPackage == key)
             goto done;
     }
 
-    entry = static_cast<ListEntry*>(AllocateNode());
-    ListNode* head = owner->entries;
+    entry = static_cast<RunOncePackage*>(AllocateNode());
+    ListNode* head = owner->pPackageList;
     if (entry) {
         if (head->item) {
             void* memory = AllocateNode();
@@ -518,8 +518,8 @@ void ExtraRunOncePacks_AddRunOncePack(EntryOwner* owner, void* key, bool flag)
         }
     }
 done:
-    entry->key = key;
-    entry->flag = flag;
+    entry->pPackage = key;
+    entry->cday = flag;
 }
 
 }   // namespace ns_ExtraRunOncePacks_AddRunOncePack
@@ -1271,11 +1271,11 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 inline void Free(void* p) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); MemoryManager_Instance_cbuffer.Deallocate(p, false); }
-struct Holder { void* p; ~Holder() { Free(p); p = 0; } };
+struct BGSLoadGameSubBuffer { void* p; ~BGSLoadGameSubBuffer() { Free(p); p = 0; } };
 // src: RTTI
 struct BSExtraData { virtual ~BSExtraData() {} BSExtraData* next; unsigned short flags; unsigned char type; };
 // src: RTTI
-struct ExtraSavedAnimation : BSExtraData { Holder data; virtual ~ExtraSavedAnimation(); };
+struct ExtraSavedAnimation : BSExtraData { BGSLoadGameSubBuffer data; virtual ~ExtraSavedAnimation(); };
 // src: RTTI
 ExtraSavedAnimation::~ExtraSavedAnimation() {}
 }   // namespace ns_ExtraSavedAnimation_dtor
@@ -1286,11 +1286,11 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 inline void Free(void* p) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); MemoryManager_Instance_cbuffer.Deallocate(p, false); }
-struct Holder { void* p; ~Holder() { Free(p); p = 0; } };
+struct BGSLoadGameSubBuffer { void* p; ~BGSLoadGameSubBuffer() { Free(p); p = 0; } };
 // src: RTTI
 struct BSExtraData { virtual ~BSExtraData() {} BSExtraData* next; unsigned short flags; unsigned char type; };
 // src: RTTI
-struct ExtraSavedHavokData : BSExtraData { Holder data; virtual ~ExtraSavedHavokData(); };
+struct ExtraSavedHavokData : BSExtraData { BGSLoadGameSubBuffer data; virtual ~ExtraSavedHavokData(); };
 // src: RTTI
 ExtraSavedHavokData::~ExtraSavedHavokData() {}
 }   // namespace ns_ExtraSavedHavokData_dtor
@@ -2948,7 +2948,7 @@ struct TableLocker
 };
 
 // src: reasoned (a BSTArray of pointers at 0x18)
-struct Owner
+struct ExtraPromotedRef
 {
     void ExtraPromotedRef_RemoveOwner(void* item);
 
@@ -2958,7 +2958,7 @@ struct Owner
 };
 
 // In memory context 0x5E and under the shared lock, removes the item from the array (the last entry fills its slot).
-void Owner::ExtraPromotedRef_RemoveOwner(void* item)
+void ExtraPromotedRef::ExtraPromotedRef_RemoveOwner(void* item)
 {
     MemoryContextScope    context(0x5E);
     TableLocker locker;
@@ -3727,7 +3727,7 @@ bool ExtraKeywords::GetOverride(const BGSKeyword& arKeyword, bool& arKeywordAdde
 
 // @f4 0x1400c5350
 namespace ns_ExtraKeywords_ApplyOverrides_bool {
-struct Object
+struct BSReadWriteLock
 {
     uint64_t unk00;
 };
@@ -3746,24 +3746,24 @@ struct OverrideArray
     uint32_t unk14;
 };
 
-struct ExtraKeywordsState
+struct ExtraKeywords
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    OverrideArray overrides;
-    Object lock;
+    OverrideArray Overrides;
+    BSReadWriteLock KeywordLock;
 };
 
-void BSReadWriteLock_LockForRead(Object* lock);
-void BSReadWriteLock_UnlockRead(Object* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 int KeywordComparator(void* keyword, const OverrideEntry* entry);
 
 struct ReadLockGuard
 {
-    Object* lock;
+    BSReadWriteLock* lock;
 
-    explicit ReadLockGuard(Object& target) : lock(&target)
+    explicit ReadLockGuard(BSReadWriteLock& target) : lock(&target)
     {
         BSReadWriteLock_LockForRead(lock);
     }
@@ -3777,11 +3777,11 @@ struct ReadLockGuard
 
 
 // src: PC_PDB_2019 0x1400c5350
-bool ExtraKeywords_ApplyOverrides(ExtraKeywordsState* self, void* arKeyword, bool aAlreadyFound)
+bool ExtraKeywords_ApplyOverrides(ExtraKeywords* self, void* arKeyword, bool aAlreadyFound)
 {
-    ReadLockGuard guard(self->lock);
+    ReadLockGuard guard(self->KeywordLock);
 
-    uint32_t size = self->overrides.size;
+    uint32_t size = self->Overrides.size;
     int index = -1;
     bool found = false;
     int low = 0;
@@ -3793,7 +3793,7 @@ bool ExtraKeywords_ApplyOverrides(ExtraKeywordsState* self, void* arKeyword, boo
             while (low <= high && index == -1)
             {
                 int mid = low + ((high - low) >> 1);
-                int compare = KeywordComparator(arKeyword, &self->overrides.data[(uint32_t)mid]);
+                int compare = KeywordComparator(arKeyword, &self->Overrides.data[(uint32_t)mid]);
                 if (compare > 0)
                     low = mid + 1;
                 else if (compare < 0)
@@ -3815,7 +3815,7 @@ bool ExtraKeywords_ApplyOverrides(ExtraKeywordsState* self, void* arKeyword, boo
         if (aAlreadyFound)
             return true;
     }
-    else if (!(&self->overrides.data[match].applied)[0])
+    else if (!(&self->Overrides.data[match].applied)[0])
     {
         return true;
     }

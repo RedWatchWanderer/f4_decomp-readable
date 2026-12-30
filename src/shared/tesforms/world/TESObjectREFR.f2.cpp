@@ -514,34 +514,34 @@ namespace ns_TESObjectREFR_SaveControllerManager {
 extern float fCellAppTime; // the default scale
 
 // src: reasoned (an entry with a name at 0x10 and a count at 0x68)
-struct Entry
+struct NiControllerSequence
 {
     uint8_t  unk00[0x10];
     uint8_t  name[0x58]; // 0x10
-    uint32_t count;      // 0x68
+    uint32_t m_eState;      // 0x68
 };
 
 // src: reasoned
-struct Form
+struct NiControllerManager
 {
     bool HasEntries() const { uint8_t f = flags >> 3; return f & 1; }
 
     uint8_t           unk00[0x10];
     volatile uint8_t  flags;      // 0x10
     uint8_t           unk11[0x3F];
-    Entry** entries;    // 0x50
+    NiControllerSequence** m_kSequenceArray_m_pBase;    // 0x50
     uint8_t           unk58[2];
-    uint16_t          numEntries; // 0x5A
+    uint16_t          m_kSequenceArray_m_usSize; // 0x5A
 };
 
 const char* BSFixedString_QString(void* name);
 uint32_t    BGSSaveGameBuffer_StartVariableSizedValue(void* writer);
 void        BGSSaveGameBuffer_SaveString(void* writer, const char* name, void* unk);
-void        SequenceSaveGame(Entry* entry, void* writer, float scale);
+void        SequenceSaveGame(NiControllerSequence* entry, void* writer, float scale);
 void        BGSSaveGameBuffer_SaveVariableSizedValue_2(void* writer, uint32_t count, uint32_t start);
 
 // Writes every used entry of the form (scaled; -1 means the default scale), then closes the list with the count.
-void TESObjectREFR_SaveControllerManager(Form* form, void* writer, float scale)
+void TESObjectREFR_SaveControllerManager(NiControllerManager* form, void* writer, float scale)
 {
     if (scale == -1.0f)
         scale = fCellAppTime;
@@ -549,10 +549,10 @@ void TESObjectREFR_SaveControllerManager(Form* form, void* writer, float scale)
     uint32_t start = BGSSaveGameBuffer_StartVariableSizedValue(writer);
     if (form && form->HasEntries())
     {
-        for (uint32_t i = 0; i < form->numEntries; ++i)
+        for (uint32_t i = 0; i < form->m_kSequenceArray_m_usSize; ++i)
         {
-            Entry* entry = form->entries[i];
-            if (entry && entry->count)
+            NiControllerSequence* entry = form->m_kSequenceArray_m_pBase[i];
+            if (entry && entry->m_eState)
             {
                 BGSSaveGameBuffer_SaveString(writer, BSFixedString_QString(entry->name), NULL);
                 SequenceSaveGame(entry, writer, scale);
@@ -625,7 +625,7 @@ extern void MenuTopicManager_SpeakerShutMenu(MenuTopicManager *self, class TESOb
                           class BGSScene *apCurrentScene,
                           bool abShutMenu) throw();
 
-struct __declspec(align(16)) AlignedPoint : NiPoint3 {
+struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   float w;
 };
 static inline float SquaredLength(__m128 point) {
@@ -650,7 +650,7 @@ public:
 struct SoundFormBase {
   char form[32];
 };
-struct SoundForm : SoundFormBase, BSISoundDescriptor {};
+struct BGSSoundDescriptorForm : SoundFormBase, BSISoundDescriptor {};
 class BSSoundHandle {
 public:
   unsigned iSoundID;
@@ -664,7 +664,7 @@ public:
   unsigned short uiPercent;
   BSFixedString strVoice;
   void *pSpeakerIdle, *pListenIdle;
-  SoundForm *pVoiceSound;
+  BGSSoundDescriptorForm *pVoiceSound;
 };
 struct TOPIC_INFO_DATA {
   unsigned short otherFlags : 6, disallowSkip : 1, spare : 9;
@@ -719,9 +719,9 @@ public:
       bLeaveMenuOpen, bShowhelpbutton;
 };
 class TESObjectREFR;
-struct LoadedData {
-  void *root;
-  NiAVObject *data3D;
+struct LOADED_REF_DATA {
+  void *HandleList;
+  NiAVObject *m_spData3D;
 };
 // An 8-byte primary base keeps the aligned transform at its original offset.
 struct ReferenceBase { virtual void ReservedSlot00(); };
@@ -830,9 +830,9 @@ public:
   unsigned flags;
   bool TestFlag(unsigned b) const { return (flags >> b) & 1; }
   char referenceState[0xbc];
-  AlignedPoint location;
+  NiPoint3A location;
   char transform[16];
-  LoadedData *pLoadedData;
+  LOADED_REF_DATA *pLoadedData;
   BGSInventoryList* pInventoryList;
   ExtraDataList *spExtraList;
 };
@@ -859,7 +859,7 @@ struct __declspec(align(16)) PackedPoint {
 };
 
 static __forceinline float SqrDistance(PackedPoint &d, NiPoint3 a,
-                                       const AlignedPoint &b) {
+                                       const NiPoint3A &b) {
   d.x = a.x - b.x;
   d.y = a.y - b.y;
   d.z = a.z - b.z;
@@ -879,7 +879,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
       if (this == TESObjectREFR_pBackgroundLoadingRef)
         object = TESObjectREFR_pBackgroundLoading3D;
       else if (pLoadedData)
-        object = pLoadedData->data3D;
+        object = pLoadedData->m_spData3D;
       float dist = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), location);
       BSSoundHandle phan;
       BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), phan,
@@ -991,21 +991,21 @@ class ExtraDataList;
 BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* list);
 
 // Handle of a playing sound.
-struct SoundHandle
+struct BSSoundHandle
 {
-    uint32_t soundID;
-    uint8_t assumeSuccess;
-    uint8_t state;
+    uint32_t iSoundID;
+    uint8_t bAssumeSuccess;
+    uint8_t eState;
 };
 
-bool BSSoundHandle_IsValid(SoundHandle* handle);
-void BSSoundHandle_Pause(SoundHandle* handle);
+bool BSSoundHandle_IsValid(BSSoundHandle* handle);
+void BSSoundHandle_Pause(BSSoundHandle* handle);
 
 // Extra data of a reference saying a topic.
 struct ExtraSayToTopicInfo
 {
     uint8_t pad00[0x30];
-    SoundHandle sound;  // 0x30
+    BSSoundHandle sound;  // 0x30
     uint8_t pad38[0x10];
     float timer;        // 0x48
     uint8_t pad4c[4];
@@ -1027,7 +1027,7 @@ void TESObjectREFR::PauseCurrentDialogue()
     ExtraSayToTopicInfo* info = (ExtraSayToTopicInfo*)GetSayToTopicInfoExtraData(extraList);
     if (info)
     {
-        SoundHandle sound = info->sound;
+        BSSoundHandle sound = info->sound;
         if (BSSoundHandle_IsValid(&sound) || info->timer > 0.0f)
             BSSoundHandle_Pause(&sound);
         info->stopped = true;
@@ -1062,18 +1062,18 @@ public:
     bool     active;   // 0x50
 };
 
-struct Reference
+struct TESObjectREFR
 {
     void TESObjectREFR_ResumeCurrentDialogue();
 
     uint8_t        unk000[0x100];
-    ExtraDataList* extraList; // 0x100
+    ExtraDataList* spExtraList; // 0x100
 };
 
 // Stops the topic's sound when it is playing or has time left, and marks the topic inactive.
-void Reference::TESObjectREFR_ResumeCurrentDialogue()
+void TESObjectREFR::TESObjectREFR_ResumeCurrentDialogue()
 {
-    ExtraSayToTopicInfo* info = static_cast<ExtraSayToTopicInfo*>(GetSayToTopicInfoExtraData(extraList));
+    ExtraSayToTopicInfo* info = static_cast<ExtraSayToTopicInfo*>(GetSayToTopicInfoExtraData(spExtraList));
     if (info)
     {
         SoundHandle handle;
@@ -2026,18 +2026,18 @@ namespace ns_TESObjectREFR_GetSplineGenerationParams {
 extern float fBendableSplineSagPct_uValue_str;
 
 
-struct SplineGenerationParams {
+struct GenerationParams {
     NiPoint3 kStart;            // 0x00
     NiPoint3 kEnd;              // 0x0C
     float fThickness;           // 0x18
     uint8_t pad1C[0x08];        // 0x1C
     float fSlack;               // 0x24
-    float fWindSensibility;     // 0x28
+    float fFlexibility;     // 0x28
     float fWindFlexibility;     // 0x2C
-    bool bDetached;             // 0x30
-    float fTileCount;           // 0x34
+    bool bEndDetached;             // 0x30
+    float fNumTiles;           // 0x34
     NiColor kColor;             // 0x38
-    uint16_t usNumTiles;        // 0x44
+    uint16_t usNumSlices;        // 0x44
 };
 
 class ExtraDataList {
@@ -2061,7 +2061,7 @@ public:
 
 class TESObjectREFR {
 public:
-    void GetSplineGenerationParams(SplineGenerationParams& arParams) const;
+    void GetSplineGenerationParams(GenerationParams& arParams) const;
 
     uint8_t pad00[0xE0];
     TESBoundObject* pObjectReference; // 0xE0
@@ -2069,7 +2069,7 @@ public:
     ExtraDataList* pExtraList;        // 0x100
 };
 
-void TESObjectREFR::GetSplineGenerationParams(SplineGenerationParams& arParams) const {
+void TESObjectREFR::GetSplineGenerationParams(GenerationParams& arParams) const {
     if (!pObjectReference || pObjectReference->ucFormType != 0x35) {
         return;
     }
@@ -2077,7 +2077,7 @@ void TESObjectREFR::GetSplineGenerationParams(SplineGenerationParams& arParams) 
 
     NiPoint3 kHalfExtent;
     float fLength = 0.0f;
-    pExtraList->GetBendableSplineInfo(&arParams.fThickness, &arParams.fSlack, &kHalfExtent, &arParams.bDetached);
+    pExtraList->GetBendableSplineInfo(&arParams.fThickness, &arParams.fSlack, &kHalfExtent, &arParams.bEndDetached);
 
     if ((pBase->ucFlags & 1) > 0) {
         float fHalfLen = kHalfExtent.Length() * 2.0f;
@@ -2095,9 +2095,9 @@ void TESObjectREFR::GetSplineGenerationParams(SplineGenerationParams& arParams) 
     }
 
     arParams.kColor = pBase->kDefaultColor;
-    arParams.fTileCount = ((pBase->ucFlags & 1) != 0) ? (fLength * pBase->fTilesPerLength) : pBase->fTilesPerLength;
-    arParams.usNumTiles = pBase->usNumTiles;
-    arParams.fWindSensibility = pBase->fWindSensibility;
+    arParams.fNumTiles = ((pBase->ucFlags & 1) != 0) ? (fLength * pBase->fTilesPerLength) : pBase->fTilesPerLength;
+    arParams.usNumSlices = pBase->usNumTiles;
+    arParams.fFlexibility = pBase->fWindSensibility;
     arParams.fWindFlexibility = pBase->fWindFlexibility;
     arParams.kStart = -kHalfExtent;
     arParams.kEnd = kHalfExtent;
@@ -2208,9 +2208,9 @@ void TESObjectREFR::SetAngleOnReference(const NiPoint3& arPoint)
 
 // @f4 0x14040be70
 namespace ns_TESObjectREFR_SetAngleOnReferenceX {
-struct LoadedRefDataAngle {
+struct LOADED_REF_DATA {
     uint8_t pad00[0x20];
-    uint16_t flags;
+    uint16_t iFlags;
 };
 
 struct TESObjectREFR;
@@ -2225,7 +2225,7 @@ struct TESObjectREFR {
     uint8_t pad08[0xb8];
     float angleX;
     uint8_t padc4[0x2c];
-    LoadedRefDataAngle* pLoadedData;
+    LOADED_REF_DATA* pLoadedData;
 
     void SetAngleOnReferenceX(float afx);
 };
@@ -2241,7 +2241,7 @@ void TESObjectREFR::SetAngleOnReferenceX(float afx)
 
     TESObjectREFR_EnsureStartingPosition(this);
 
-    LoadedRefDataAngle* loadedData = pLoadedData;
+    LOADED_REF_DATA* loadedData = pLoadedData;
     angleX = afx;
 
     if (!loadedData) {
@@ -2249,7 +2249,7 @@ void TESObjectREFR::SetAngleOnReferenceX(float afx)
         return;
     }
 
-    uint8_t flag = (uint8_t)(loadedData->flags >> 4);
+    uint8_t flag = (uint8_t)(loadedData->iFlags >> 4);
     if ((flag & 1) != 0) {
         return;
     }
@@ -2258,7 +2258,7 @@ void TESObjectREFR::SetAngleOnReferenceX(float afx)
         return;
     }
 
-    pLoadedData->flags |= 0x10;
+    pLoadedData->iFlags |= 0x10;
 }
 }   // namespace ns_TESObjectREFR_SetAngleOnReferenceX
 
@@ -2267,7 +2267,7 @@ namespace ns_TESObjectREFR_SetAngleOnReferenceY {
 // Sets a float property (+0xc4) when it changes: runs TESObjectREFR_EnsureStartingPosition first, then requests update 2 through virtual
 // slot 13; with loaded data (+0xf0) the request is made only once, recorded in its flag bit 4. Real names unknown.
 
-struct LoadedData
+struct LOADED_REF_DATA
 {
     bool IsUpdatePending() const { return updatePending; }
 
@@ -2276,7 +2276,7 @@ struct LoadedData
     uint16_t updatePending : 1;
 };
 
-class Object
+class TESObjectREFR
 {
 public:
     virtual void Unk00();
@@ -2298,16 +2298,16 @@ public:
     void TESObjectREFR_SetAngleOnReferenceY(float value);
 
     char unk08[0xc4 - 0x08];
-    float value;                 // c4
+    float data_Angle_y;                 // c4
     char unkc8[0xf0 - 0xc8];
-    LoadedData* loaded; // f0
+    LOADED_REF_DATA* loaded; // f0
 };
 
-void Object::TESObjectREFR_SetAngleOnReferenceY(float newValue)
+void TESObjectREFR::TESObjectREFR_SetAngleOnReferenceY(float newValue)
 {
-    if (newValue != value) {
+    if (newValue != data_Angle_y) {
         TESObjectREFR_EnsureStartingPosition();
-        value = newValue;
+        data_Angle_y = newValue;
         if (!loaded) {
             RequestUpdate(2);
         } else if (!loaded->IsUpdatePending()) {
@@ -2325,12 +2325,12 @@ namespace ns_TESObjectREFR_SetAngleOnReferenceZ {
 
 extern const float DEG_360_TESObjectREFR;
 
-struct LoadedRefData
+struct LOADED_REF_DATA
 {
-    bool IsFlag4() const { return ((flags >> 4) & 1) != 0; }
+    bool IsFlag4() const { return ((iFlags >> 4) & 1) != 0; }
 
     uint8_t pad00[0x20];
-    uint16_t flags;
+    uint16_t iFlags;
 };
 
 struct TESObjectREFR;
@@ -2358,7 +2358,7 @@ struct TESObjectREFR
     uint8_t pad1b[0xc8 - 0x1b];
     float angleZ;
     uint8_t padcc[0xf0 - 0xcc];
-    LoadedRefData* pLoadedData;
+    LOADED_REF_DATA* pLoadedData;
 
     void TESObjectREFR_SetAngleOnReferenceZ(float afz);
 };
@@ -2384,7 +2384,7 @@ void TESObjectREFR::TESObjectREFR_SetAngleOnReferenceZ(float afz)
         }
         if (!pLoadedData->IsFlag4() && AddChange(2))
         {
-            pLoadedData->flags |= 0x10;
+            pLoadedData->iFlags |= 0x10;
         }
     }
 }
@@ -2720,7 +2720,7 @@ struct WorldPoint
     float z;
 };
 
-struct WorldReference
+struct TESObjectREFR
 {
     static const size_t formFlagsOffset = 0x10;
     static const size_t positionOffset = 0xd0;
@@ -2735,12 +2735,12 @@ struct WorldReference
         return *reinterpret_cast<const WorldPoint*>(reinterpret_cast<const char*>(this) + positionOffset);
     }
 
-    float TESObjectREFR_GetDistanceFromReference(const WorldReference* target, bool allowDisabled, bool ignoreSpace) const;
+    float TESObjectREFR_GetDistanceFromReference(const TESObjectREFR* target, bool allowDisabled, bool ignoreSpace) const;
 };
 
-bool TESObjectREFR_Util_ExistInSameSpace(const WorldReference* source, const WorldReference* target, bool allowExterior);
+bool TESObjectREFR_Util_ExistInSameSpace(const TESObjectREFR* source, const TESObjectREFR* target, bool allowExterior);
 
-float WorldReference::TESObjectREFR_GetDistanceFromReference(const WorldReference* target, bool allowDisabled, bool ignoreSpace) const
+float TESObjectREFR::TESObjectREFR_GetDistanceFromReference(const TESObjectREFR* target, bool allowDisabled, bool ignoreSpace) const
 {
     float distance = FLT_MAX;
     if (target)
@@ -2776,7 +2776,7 @@ public:
     NiPoint3A(const NiPoint3& p) : NiPoint3(p) {}
 };
 
-struct __declspec(align(16)) NiRow {
+struct __declspec(align(16)) NiPoint4 {
     float x, y, z, w;
     void Set(float newX, float newY, float newZ, float newW)
     {
@@ -2789,11 +2789,11 @@ struct __declspec(align(16)) NiRow {
 
 class NiMatrix3 {
 public:
-    NiRow row[3];
+    NiPoint4 row[3];
     NiMatrix3& operator=(const NiMatrix3& other)
     {
         for (int i = 0; i < 3; ++i) {
-            const NiRow& source = other.row[i];
+            const NiPoint4& source = other.row[i];
             row[i].Set(source.x, source.y, source.z, source.w);
         }
         return *this;

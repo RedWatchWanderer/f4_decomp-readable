@@ -245,17 +245,17 @@ BSNavmeshSearchFilters::BSNavmeshSearchFilters(
 namespace ns_NavmeshSearchEdgeLengthFilter_CanCrossEdge {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-struct BSNavmeshData {
+struct BSNavmesh {
     uint64_t unk00;
     uint64_t unk08;
-    NiPoint3* pVertices;
+    NiPoint3* Vertices_pBuffer;
 };
 
 struct NavmeshSearchTraversalData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    BSNavmeshData* pNavmesh;
+    BSNavmesh* pNavmesh;
     uint64_t unk20;
     uint32_t uiEdge;
     uint32_t unk2c;
@@ -274,7 +274,7 @@ public:
 // src: PC_PDB_2019 0x14251a470
 bool NavmeshSearchEdgeLengthFilter::CanCrossEdge(const NavmeshSearchTraversalData& arTraversalData, float& arfInOutCost)
 {
-    const NiPoint3* pVerts = arTraversalData.pNavmesh->pVertices;
+    const NiPoint3* pVerts = arTraversalData.pNavmesh->Vertices_pBuffer;
     const NiPoint3& a = pVerts[arTraversalData.pTriangle[arTraversalData.uiEdge]];
     NiPoint2 kA = { a.x, a.y };
     const NiPoint3& b = pVerts[arTraversalData.pTriangle[(uint32_t)((int)(arTraversalData.uiEdge + 1) % 3)]];

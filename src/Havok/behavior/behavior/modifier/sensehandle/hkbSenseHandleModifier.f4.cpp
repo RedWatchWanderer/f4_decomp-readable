@@ -670,7 +670,7 @@ namespace ns_hkbSenseHandleModifier_senseInSkeletons {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define hkSse_floatThree hkMath_hkSse_floatThree
 
-struct CharacterTracks {
+struct Tracks {
   char header[20];
   short worldFromModelOffset;
   const hkVector4f &position() const {
@@ -679,7 +679,7 @@ struct CharacterTracks {
   }
 };
 struct hkbGeneratorOutput {
-  CharacterTracks *tracks;
+  Tracks *tracks;
 };
 class hkbCharacter : public hkReferencedObject {
 public:

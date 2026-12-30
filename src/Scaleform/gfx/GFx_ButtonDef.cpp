@@ -116,7 +116,7 @@ Scaleform_GFx_ButtonDef_ctor::Scaleform_GFx_ButtonDef_ctor()
 // @f4 0x14231e2b0
 namespace ns_Scaleform_GFx_ButtonRecord_ctor_GFx_ButtonDef {
 struct Arg1;
-struct Object;
+struct ButtonRecord;
 
 struct Arg1
 {
@@ -140,7 +140,7 @@ struct Arg1
 	unsigned char u54;
 };
 
-struct Object
+struct ButtonRecord
 {
 	unsigned int u0;
 	unsigned int u4;
@@ -164,7 +164,7 @@ struct Object
 
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 
-Object* Scaleform_GFx_ButtonRecord_ctor(Object* apThis, Arg1* apArg1)
+ButtonRecord* Scaleform_GFx_ButtonRecord_ctor(ButtonRecord* apThis, Arg1* apArg1)
 {
 	apThis->u0 = apArg1->u0;
 	apThis->u4 = apArg1->u4;
@@ -415,14 +415,14 @@ struct Allocator {
     virtual void unk60(void* ptr);
 };
 
-struct Object {
+struct ButtonDef {
     void* vtable;
     uint8_t unk08[0x18];
     uint8_t unk20[0x18];
-    void** items;
-    uint64_t count;
+    void** ButtonActions_Data_Data;
+    uint64_t ButtonActions_Data_Size;
     uint8_t unk48[8];
-    void* unk50;
+    void* pScale9Grid;
 };
 
 extern void* Scaleform_GFx_ButtonDef_vftable;
@@ -432,13 +432,13 @@ extern Allocator* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(void* ptr);
 void Scaleform_ArrayDataBase_dtor_ButtonRecord(void* obj);
 
-void Scaleform_GFx_ButtonDef_dtor(Object* obj)
+void Scaleform_GFx_ButtonDef_dtor(ButtonDef* obj)
 {
     obj->vtable = &Scaleform_GFx_ButtonDef_vftable;
-    Scaleform_Memory_pGlobalHeap->unk60(obj->unk50);
+    Scaleform_Memory_pGlobalHeap->unk60(obj->pScale9Grid);
 
-    uint64_t count = obj->count;
-    void** items = obj->items;
+    uint64_t count = obj->ButtonActions_Data_Size;
+    void** items = obj->ButtonActions_Data_Data;
     void** end = items + (count - 1);
     for (uint64_t i = count; i != 0; i--)
     {
@@ -448,7 +448,7 @@ void Scaleform_GFx_ButtonDef_dtor(Object* obj)
         end--;
     }
 
-    Scaleform_Memory_pGlobalHeap->unk60(obj->items);
+    Scaleform_Memory_pGlobalHeap->unk60(obj->ButtonActions_Data_Data);
     Scaleform_ArrayDataBase_dtor_ButtonRecord(&obj->unk20);
     obj->vtable = &Scaleform_GFx_Resource_vftable;
 }
@@ -963,21 +963,21 @@ namespace Scaleform {
 namespace ns_Scaleform_ArrayData_Resize_ButtonRecord {
 struct DisplayResource;
 
-struct DisplayEntry
+struct ButtonRecord
 {
     float transform[2][4];
     void* resourceState[4];
-    DisplayResource* resource;
-    uint32_t depthAndFlags;
+    DisplayResource* pFilters;
+    uint32_t CharacterId;
     uint32_t characterId;
-    uint32_t clipDepth;
-    bool active;
+    uint32_t BlendMode;
+    bool Flags;
     uintptr_t renderState;
 };
 
 struct DisplayEntryArray
 {
-    DisplayEntry* entries;
+    ButtonRecord* entries;
     size_t count;
     size_t capacity;
 
@@ -985,7 +985,7 @@ struct DisplayEntryArray
 };
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(DisplayEntryArray* array, const void* heapAddress, size_t newCount);
-void Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_ConstructArray(DisplayEntry* first, size_t count);
+void Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_ConstructArray(ButtonRecord* first, size_t count);
 
 void DisplayEntryArray::Scaleform_ArrayData_Resize_ButtonRecord(size_t newCount)
 {
@@ -1046,15 +1046,15 @@ extern "C" void Scaleform_RefCountImpl_Release(void* value);
 extern "C" void Scaleform_ArrayDataBase_Reserve_ButtonRecord(void* self, void* arg, size_t capacity);
 
 // One 0x60-byte slot of the table.  src: reasoned name
-struct Slot {
+struct ButtonRecord {
     char pad00[0x40];
-    void* value;            // +0x40
+    void* pFilters;            // +0x40
     char pad48[0x18];
 };
 
 // The growable table.  src: reasoned name
 struct Table {
-    Slot* data;             // +0x00
+    ButtonRecord* data;             // +0x00
     size_t size;            // +0x08
     size_t capacity;        // +0x10
 };
@@ -1065,10 +1065,10 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(Table* self, void* a
     size_t oldSize = self->size;
     if (newSize < oldSize) {
         size_t count = oldSize - newSize;
-        Slot* slot = self->data + count + newSize - 1;
+        ButtonRecord* slot = self->data + count + newSize - 1;
         for (; count != 0; --count) {
-            if (slot->value != NULL)
-                Scaleform_RefCountImpl_Release(slot->value);
+            if (slot->pFilters != NULL)
+                Scaleform_RefCountImpl_Release(slot->pFilters);
             --slot;
         }
 

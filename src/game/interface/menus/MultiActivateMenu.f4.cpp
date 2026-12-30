@@ -723,34 +723,34 @@ struct Entry
     char pad1d[0x3];
 };
 
-class Owner
+class MultiActivateManager
 {
 public:
     void MultiActivateManager_OnButtonRelease(uint32_t index);
 
     char pad00[0x14];
-    BSReadWriteLock lock;   // 0x14
+    BSReadWriteLock RWLock;   // 0x14
     char pad1c[0x38 - 0x1c];
     uint32_t capacity;                // 0x38: high bit set = stored inline
     char pad3c[0x4];
     union
     {
-        Entry* heap;
+        Entry* ButtonsDataA_ExtendedBuffer_Core_Buffer;
         char local[1];
     };                                // 0x40
     char pad48[0xc0 - 0x48];
-    uint32_t size;                    // 0xc0
+    uint32_t ButtonsDataA_iSize;                    // 0xc0
     char padc4[0xe0 - 0xc4];
-    uint8_t active;                   // 0xe0
-    uint8_t locked;                   // 0xe1
+    uint8_t ButtonsActive;                   // 0xe0
+    uint8_t ButtonsDirty;                   // 0xe1
 
-    Entry* GetData() { return (capacity & 0x80000000) ? (Entry*)local : heap; }
+    Entry* GetData() { return (capacity & 0x80000000) ? (Entry*)local : ButtonsDataA_ExtendedBuffer_Core_Buffer; }
 };
 
-void Owner::MultiActivateManager_OnButtonRelease(uint32_t index)
+void MultiActivateManager::MultiActivateManager_OnButtonRelease(uint32_t index)
 {
-    BSAutoWriteLock guard(&lock);
-    if (active && !locked && index < size)
+    BSAutoWriteLock guard(&RWLock);
+    if (ButtonsActive && !ButtonsDirty && index < ButtonsDataA_iSize)
     {
         Entry* entry = &GetData()[index];
         if (entry->enabled && entry->listener)
@@ -868,7 +868,7 @@ struct Item;
 bool UIUtils_ArraysEqual_MultiActivateManager(ItemSet* set, Item* item);
 void BSTArray_CopyTo_MultiActivateManager(Item* item, ItemSet* set);
 
-struct LockedSet {
+struct MultiActivateManager {
     bool MultiActivateManager_SetButtonArrayIfDifferent(Item* item);
 
     uint8_t unk00[0x14];
@@ -878,7 +878,7 @@ struct LockedSet {
 };
 
 // Adds the item under the write lock; false when it was already present.
-bool LockedSet::MultiActivateManager_SetButtonArrayIfDifferent(Item* item) {
+bool MultiActivateManager::MultiActivateManager_SetButtonArrayIfDifferent(Item* item) {
     WriteGuard guard(&lock);
     ItemSet* items = reinterpret_cast<ItemSet*>(set);
     bool added;

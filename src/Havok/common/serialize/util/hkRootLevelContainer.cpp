@@ -20,7 +20,7 @@ void* hkRootLevelContainer_ctor(void* value)
 
 // @f4 0x141748c60
 namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkClass {
-struct ParseNode
+struct NamedVariant
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -33,7 +33,7 @@ void hkRefVariant_set(void* node, void* text, void* context);
 void* hkRefVariant_getClass(void* node);
 void* hkClass_getName(void* value);
 
-ParseNode* hkRootLevelContainer_NamedVariant_ctor_char(ParseNode* node, void* first, void* text, void* context)
+NamedVariant* hkRootLevelContainer_NamedVariant_ctor_char(NamedVariant* node, void* first, void* text, void* context)
 {
     hkStringPtr_ctor(node);
     hkStringPtr_ctor(&node->unk08);
@@ -189,14 +189,14 @@ bool hasRootLevelContainer(int64_t top)
 
 // @f4 0x1417492a0
 namespace ns_hkRootLevelContainer_NamedVariant_dtor {
-struct Object;
+struct NamedVariant;
 
-struct Object
+struct NamedVariant
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    void* m10; // +0x10
+    void* m_variant; // +0x10
 };
 
 void hkStringPtr_dtor(void*);
@@ -220,13 +220,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkRootLevelContainer_NamedVariant_dtor(Object* apArg1)
+void hkRootLevelContainer_NamedVariant_dtor(NamedVariant* apArg1)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->m_variant != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_variant);
     }
-    apArg1->m10 = 0;
+    apArg1->m_variant = 0;
     hkStringPtr_dtor(&apArg1->m8);
     hkStringPtr_dtor(apArg1);
 }
@@ -325,16 +325,16 @@ void hkRefVariant::operator=(const hkRefVariant& other)
 
 // @f4 0x141749400
 namespace ns_hkRootLevelContainer_NamedVariant_scalar_deleting_dtor {
-struct Object;
+struct NamedVariant;
 struct Object2;
 struct Object3;
 
-struct Object
+struct NamedVariant
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    void* m10; // +0x10
+    void* m_variant; // +0x10
 };
 
 struct Object2
@@ -347,7 +347,7 @@ struct Object3
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void vf2(NamedVariant*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -373,13 +373,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkRootLevelContainer_NamedVariant_scalar_deleting_dtor(Object* apArg1, int apArg2)
+NamedVariant* hkRootLevelContainer_NamedVariant_scalar_deleting_dtor(NamedVariant* apArg1, int apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->m_variant != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_variant);
     }
-    apArg1->m10 = 0;
+    apArg1->m_variant = 0;
     hkStringPtr_dtor(&apArg1->m8);
     hkStringPtr_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -396,19 +396,19 @@ namespace ns_hkRootLevelContainer_NamedVariant_getTypeName {
 void* hkRefVariant_getClass(void* arg);
 void* hkClass_getName(void* arg);
 
-struct State {
-    uint64_t unk00;
-    uint64_t flags;
-    uint64_t unk10;
+struct NamedVariant {
+    uint64_t m_name;
+    uint64_t m_className;
+    uint64_t m_variant;
 };
 
-void* hkRootLevelContainer_NamedVariant_getTypeName(State* state)
+void* hkRootLevelContainer_NamedVariant_getTypeName(NamedVariant* state)
 {
-    if (hkRefVariant_getClass(&state->unk10) != 0) {
-        void* result = hkRefVariant_getClass(&state->unk10);
+    if (hkRefVariant_getClass(&state->m_variant) != 0) {
+        void* result = hkRefVariant_getClass(&state->m_variant);
         return hkClass_getName(result);
     }
-    return (void*)(state->flags & 0xfffffffffffffffeULL);
+    return (void*)(state->m_className & 0xfffffffffffffffeULL);
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_getTypeName
 
@@ -419,13 +419,13 @@ void hkRefVariant_set(void* self, void* a, void* b);
 void* hkRefVariant_getClass(void* self);
 void* hkClass_getName(void* self);
 
-struct Obj {
-    void* unk00;
-    void* unk08;
+struct NamedVariant {
+    void* m_name;
+    void* m_className;
     char unk10[0x10];
 };
 
-void hkRootLevelContainer_NamedVariant_set(Obj* self, void* a, void* b, void* c)
+void hkRootLevelContainer_NamedVariant_set(NamedVariant* self, void* a, void* b, void* c)
 {
     hkStringPtr_operator_assign_char(self, a);
     hkRefVariant_set(&self->unk10, b, c);
@@ -433,7 +433,7 @@ void hkRootLevelContainer_NamedVariant_set(Obj* self, void* a, void* b, void* c)
     if (result != 0) {
         result = hkClass_getName(hkRefVariant_getClass(&self->unk10));
     }
-    hkStringPtr_operator_assign_char(&self->unk08, result);
+    hkStringPtr_operator_assign_char(&self->m_className, result);
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_set_hkClass
 

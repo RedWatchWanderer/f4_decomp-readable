@@ -15,8 +15,8 @@ struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigne
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
 extern void* hclConvexGeometryShape_vftable[];extern void* hkBaseObject_vftable[];
-struct ArrayOwner{void* vtable;unsigned long long unk08,unk10;ArrayStorage first,second,third;void hclConvexGeometryShape_dtor();};
-void ArrayOwner::hclConvexGeometryShape_dtor(){vtable=hclConvexGeometryShape_vftable;third.release(64);second.release(1);first.release(2);vtable=hkBaseObject_vftable;}
+struct hclConvexGeometryShape{void* vtable;unsigned long long unk08,unk10;ArrayStorage first,second,third;void hclConvexGeometryShape_dtor();};
+void hclConvexGeometryShape::hclConvexGeometryShape_dtor(){vtable=hclConvexGeometryShape_vftable;third.release(64);second.release(1);first.release(2);vtable=hkBaseObject_vftable;}
 }   // namespace ns_hclConvexGeometryShape_dtor
 
 // @f4 0x141f82a00
@@ -64,22 +64,22 @@ void hclConvexGeometryShape_createConvexGeometry_hkArray(void* a_source, void* a
 
 // @f4 0x141f82d50
 namespace ns_hclConvexGeometryShape_createTransformedShape {
-struct Mat4
+struct hkTransformf
 {
     __m128 r0, r1, r2, r3;
 };
 
-struct Out
+struct hclShapeBufferStorage
 {
     char pad[0x50];
     char sub[0x40];     // 0x50
-    Mat4 m;   // 0x90
+    hkTransformf m;   // 0x90
 };
 
-void hkString_memCpy(Out* out, void* src, uint32_t size) throw();
-void hkTransformf_setInverse(void* dst, const Mat4* m) throw();
+void hkString_memCpy(hclShapeBufferStorage* out, void* src, uint32_t size) throw();
+void hkTransformf_setInverse(void* dst, const hkTransformf* m) throw();
 
-Out* hclConvexGeometryShape_createTransformedShape(void* src, const Mat4* m, Out* out)
+hclShapeBufferStorage* hclConvexGeometryShape_createTransformedShape(void* src, const hkTransformf* m, hclShapeBufferStorage* out)
 {
     hkString_memCpy(out, src, 0x120);
     out->m = *m;
@@ -92,15 +92,15 @@ Out* hclConvexGeometryShape_createTransformedShape(void* src, const Mat4* m, Out
 namespace ns_hclConvexGeometryShape_getClosestPoint {
 // A ray-clipping volume: the two traversal paths (grid and cell list) share
 // its transform, bounds and cell storage. The grid side length sits at 0x110.
-struct ClipVolume {
+struct hclConvexGeometryShape {
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t m_tetrahedraGrid_m_data;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_gridCells_m_data;
     uint64_t unk030;
-    uint64_t unk038;
+    uint64_t m_tetrahedraEquations_m_data;
     uint64_t unk040;
     uint64_t unk048;
     uint64_t unk050;
@@ -127,19 +127,19 @@ struct ClipVolume {
     uint64_t unk0F8;
     uint64_t unk100;
     uint64_t unk108;
-    uint16_t gridSide110;
+    uint16_t m_gridRes;
 };
 
-void hclConvexGeometryShape_getClosestPoint_ConvexGridSizeN(ClipVolume* volume, const float* origin, const float* extent,
+void hclConvexGeometryShape_getClosestPoint_ConvexGridSizeN(hclConvexGeometryShape* volume, const float* origin, const float* extent,
                    int32_t unkR9, int64_t unkStack1, int64_t unkStack2, float* out);
-void hclConvexGeometryShape_getClosestPoint_ConvexGridSizeOne(ClipVolume* volume, const float* origin, const float* extent,
+void hclConvexGeometryShape_getClosestPoint_ConvexGridSizeOne(hclConvexGeometryShape* volume, const float* origin, const float* extent,
                    int32_t unkR9, int64_t unkStack1, int64_t unkStack2, float* out);
 
 // Clips the ray against the volume, choosing the grid walk for volumes wider
 // than one cell and the flat cell list otherwise.
-void hclConvexGeometryShape_getClosestPoint(ClipVolume* volume, const float* origin, const float* extent,
+void hclConvexGeometryShape_getClosestPoint(hclConvexGeometryShape* volume, const float* origin, const float* extent,
                    int32_t unkR9, int64_t unkStack1, int64_t unkStack2, float* out) {
-    if (volume->gridSide110 > 1) {
+    if (volume->m_gridRes > 1) {
         hclConvexGeometryShape_getClosestPoint_ConvexGridSizeN(volume, origin, extent, unkR9, unkStack1, unkStack2, out);
     } else {
         hclConvexGeometryShape_getClosestPoint_ConvexGridSizeOne(volume, origin, extent, unkR9, unkStack1, unkStack2, out);

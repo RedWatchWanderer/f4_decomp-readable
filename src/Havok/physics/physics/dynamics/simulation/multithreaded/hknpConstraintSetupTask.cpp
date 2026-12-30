@@ -15,27 +15,27 @@
 
 // @f4 0x1418fd440
 namespace ns_hknpPrepareConstraintsTask_ctor {
-struct Object;
+struct hknpPrepareConstraintsTask;
 
-struct Object
+struct hknpPrepareConstraintsTask
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* m_simulationContext; // +0x10
+    void* m_constraintStates; // +0x18
+    void* m_activeConstraintGroups; // +0x20
 };
 
 extern unsigned char hknpPrepareConstraintsTask_vftable[];
 
-Object* hknpPrepareConstraintsTask_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
+hknpPrepareConstraintsTask* hknpPrepareConstraintsTask_ctor(hknpPrepareConstraintsTask* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = apArg2;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_simulationContext = apArg2;
     apArg1->m0 = hknpPrepareConstraintsTask_vftable;
-    apArg1->m18 = apArg3;
-    apArg1->m20 = apArg4;
+    apArg1->m_constraintStates = apArg3;
+    apArg1->m_activeConstraintGroups = apArg4;
     return apArg1;
 }
 }   // namespace ns_hknpPrepareConstraintsTask_ctor
@@ -75,12 +75,12 @@ struct hknpSimulationContext
     hknpSimulationThreadContext threadContexts[1];
 };
 
-struct hknpConstraintAtomSolverSetup_ConstraintStates
+struct ConstraintStates
 {
     uint8_t pad00[8];
-    int32_t countInt;
+    int32_t m_size;
     uint8_t pad0c[4];
-    int32_t groupCount;
+    int32_t m_numActive;
 };
 
 struct hknpConstraintAtomSolverSetup_ConstraintGroups;
@@ -115,11 +115,11 @@ struct ProfileBuffer
     uint8_t* end;
 };
 
-void hknpConstraintAtomSolverSetup_ConstraintStates_init(hknpConstraintAtomSolverSetup_ConstraintStates* states,
+void hknpConstraintAtomSolverSetup_ConstraintStates_init(ConstraintStates* states,
                    hknpWorld* world, const hknpConstraint* constraint, int32_t count);
 void hknpConstraintAtomSolverSetup_ConstraintGroups_init(hknpConstraintAtomSolverSetup_ConstraintGroups* groups,
                    hknpWorld* world,
-                   const hknpConstraintAtomSolverSetup_ConstraintStates& states,
+                   const ConstraintStates& states,
                    int32_t first, int32_t second, const hknpConstraint* constraint);
 
 static inline void PushStamp(ProfileBuffer* buffer, const char* name)
@@ -151,7 +151,7 @@ class hknpPrepareConstraintsTask : public hkTask
 {
 public:
     hknpSimulationContext& m_simulationContext;
-    hknpConstraintAtomSolverSetup_ConstraintStates* m_constraintStates;
+    ConstraintStates* m_constraintStates;
     hknpConstraintAtomSolverSetup_ConstraintGroups* m_activeConstraintGroups;
 
     virtual void process();
@@ -176,7 +176,7 @@ void hknpPrepareConstraintsTask::process()
 
     PushStamp(profile, str_StGroup);
 
-    int32_t groupCount = m_constraintStates->groupCount - 1;
+    int32_t groupCount = m_constraintStates->m_numActive - 1;
     hknpConstraintAtomSolverSetup_ConstraintGroups_init(m_activeConstraintGroups, world, *m_constraintStates, 0, groupCount, constraint);
 
     uint8_t* cursor = profile->current;
@@ -185,7 +185,7 @@ void hknpPrepareConstraintsTask::process()
     {
         FloatProfileMarker* marker = reinterpret_cast<FloatProfileMarker*>(cursor);
         marker->name = str_MiNumConstraints;
-        float fv = static_cast<float>(m_constraintStates->countInt);
+        float fv = static_cast<float>(m_constraintStates->m_size);
         profile->current = cursor + 0x10;
         marker->value = fv;
     }
@@ -435,18 +435,18 @@ void hknpBuildConstraintJacobiansTask::process() {
 
 // @f4 0x1418fda30
 namespace ns_hknpBuildConstraintJacobiansTask_getName {
-struct Task
+struct hknpBuildConstraintJacobiansTask
 {
     uint64_t unk00;
     uint64_t unk08;
-    int flag;
+    int m_inputType;
 };
 
 void hkStringBuf_operator_assign_char(void* task, const char* name);
 
-void hknpBuildConstraintJacobiansTask_getName(Task* self, void* task)
+void hknpBuildConstraintJacobiansTask_getName(hknpBuildConstraintJacobiansTask* self, void* task)
 {
-    const char* name = self->flag == 0 ? "Build Active Constraint Jacobians" : "Build Activated Constraint Jacobians";
+    const char* name = self->m_inputType == 0 ? "Build Active Constraint Jacobians" : "Build Activated Constraint Jacobians";
     hkStringBuf_operator_assign_char(task, name);
 }
 }   // namespace ns_hknpBuildConstraintJacobiansTask_getName
@@ -476,16 +476,16 @@ template hkPadSpu<hknpSolverData**>::hkPadSpu(hknpSolverData** e);
 
 // @f4 0x1418fda70
 namespace ns_hknpBuildConstraintJacobiansTask_dtor {
-struct Object;
+struct hknpBuildConstraintJacobiansTask;
 
-struct Object
+struct hknpBuildConstraintJacobiansTask
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpBuildConstraintJacobiansTask_dtor(Object* apArg1)
+void* hknpBuildConstraintJacobiansTask_dtor(hknpBuildConstraintJacobiansTask* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -494,16 +494,16 @@ void* hknpBuildConstraintJacobiansTask_dtor(Object* apArg1)
 
 // @f4 0x1418fda80
 namespace ns_hknpPrepareConstraintsTask_dtor {
-struct Object;
+struct hknpPrepareConstraintsTask;
 
-struct Object
+struct hknpPrepareConstraintsTask
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpPrepareConstraintsTask_dtor(Object* apArg1)
+void* hknpPrepareConstraintsTask_dtor(hknpPrepareConstraintsTask* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -549,7 +549,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern char hkBaseObject_vftable;
 
 // Base object header: the vtable pointer and the packed block size (0xffff means 0x40).
-struct hkBaseObjectLayout {
+struct hknpBuildConstraintJacobiansTask {
     void* vtable;
     unsigned char pad0008[2];
     uint16_t memSizeAndFlags;
@@ -557,7 +557,7 @@ struct hkBaseObjectLayout {
 
 typedef void (*BlockFreeFn)(void* allocator, void* block, unsigned int size);
 
-void* hknpBuildConstraintJacobiansTask_scalar_deleting_dtor(hkBaseObjectLayout* self, unsigned int flags)
+void* hknpBuildConstraintJacobiansTask_scalar_deleting_dtor(hknpBuildConstraintJacobiansTask* self, unsigned int flags)
 {
     self->vtable = &hkBaseObject_vftable;
     if (flags & 1) {

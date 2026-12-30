@@ -145,26 +145,26 @@ struct Object_141cc6980 {
     uint32_t unk1c;
 };
 
-struct Reader_141cc6980 {
+struct NiBinaryStream {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
     virtual uint64_t unk28(void* buffer, uint32_t size) = 0;
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Stream_141cc6980 {
+struct NiStream {
     uint8_t unk00[0x398];
-    Reader_141cc6980* reader;
+    NiBinaryStream* m_pkIstr;
 };
 
-struct ExtraData_141cc6980 {
+struct BSFurnitureMarkerNode {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    Object_141cc6980* entries;
+    uint64_t m_kName;
+    Object_141cc6980* MarkersA_pBuffer;
 };
 
 extern float NiPoint3_ZERO;
@@ -173,20 +173,20 @@ extern float NiPoint3_ZERO_z;
 
 void NiExtraData_LoadBinary(void* object, void* stream);
 void BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(Object_141cc6980** entries, uint32_t count);
-void NiPoint3_LoadBinary(Object_141cc6980* entry, Stream_141cc6980* stream);
+void NiPoint3_LoadBinary(Object_141cc6980* entry, NiStream* stream);
 
-void BSFurnitureMarkerNode_LoadBinary(ExtraData_141cc6980* self, Stream_141cc6980* stream)
+void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream* stream)
 {
     NiExtraData_LoadBinary(self, stream);
 
-    Reader_141cc6980* reader = stream->reader;
+    NiBinaryStream* reader = stream->m_pkIstr;
     uint32_t count;
-    reader->position += reader->unk28(&count, 4);
+    reader->m_uiAbsoluteCurrentPos += reader->unk28(&count, 4);
 
     if (count == 0)
         return;
 
-    BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(&self->entries, count);
+    BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(&self->MarkersA_pBuffer, count);
 
     Object_141cc6980 item;
     item.unk1c = -1;
@@ -200,14 +200,14 @@ void BSFurnitureMarkerNode_LoadBinary(ExtraData_141cc6980* self, Stream_141cc698
     while (index < count) {
         NiPoint3_LoadBinary(&item, stream);
 
-        reader = stream->reader;
-        reader->position += reader->unk28(&item.unk18, 4);
+        reader = stream->m_pkIstr;
+        reader->m_uiAbsoluteCurrentPos += reader->unk28(&item.unk18, 4);
 
         uint32_t skipped = 0;
-        reader = stream->reader;
-        reader->position += reader->unk28(&skipped, 4);
+        reader = stream->m_pkIstr;
+        reader->m_uiAbsoluteCurrentPos += reader->unk28(&skipped, 4);
 
-        Object_141cc6980* dest = &self->entries[index];
+        Object_141cc6980* dest = &self->MarkersA_pBuffer[index];
         dest->unk00 = item.unk00;
         dest->unk04 = item.unk04;
         dest->unk08 = item.unk08;
@@ -240,7 +240,7 @@ void BSFurnitureMarkerNode_RegisterStreamables(void)
 
 // @f4 0x141cc6b10
 namespace ns_BSFurnitureMarkerNode_SaveBinary {
-class StreamWriter_141cc6b10 {
+class NiBinaryStream {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -250,7 +250,7 @@ public:
     virtual void Unk_05();
     virtual uint64_t Write(const void* buffer, uint32_t size);
 
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // src: RTTI
@@ -285,7 +285,7 @@ public:
     uint64_t unk340, unk348, unk350, unk358;
     uint64_t unk360, unk368, unk370, unk378;
     uint64_t unk380, unk388, unk390, unk398;
-    StreamWriter_141cc6b10* writer;
+    NiBinaryStream* writer;
 };
 
 struct Marker_141cc6b10 {
@@ -306,8 +306,8 @@ public:
 
 static inline void WriteBytes(NiStream* stream, const void* buffer, uint32_t size)
 {
-    StreamWriter_141cc6b10* writer = stream->writer;
-    writer->unk08 += writer->Write(buffer, size);
+    NiBinaryStream* writer = stream->writer;
+    writer->m_uiAbsoluteCurrentPos += writer->Write(buffer, size);
 }
 
 static inline void WriteValue(NiStream* stream, uint32_t value)
@@ -363,16 +363,16 @@ struct NiFixedName;
 extern RTTIEntry BSFurnitureMarkerNode_ms_RTTI;
 extern NiFixedName BSFurnitureMarkerNode_TagS;
 
-struct ListOwner
+struct BSFurnitureMarkerNode
 {
     virtual void*      Unknown0();
     virtual void*      Unknown1() throw();
     virtual RTTIEntry* GetList();
 };
 
-ListOwner* NiObjectNET_GetExtraData(NiObjectNET* object, NiFixedName* name) throw();
+BSFurnitureMarkerNode* NiObjectNET_GetExtraData(NiObjectNET* object, NiFixedName* name) throw();
 
-inline bool HasEntry(ListOwner* owner)
+inline bool HasEntry(BSFurnitureMarkerNode* owner)
 {
     RTTIEntry* entry = owner->GetList();
     if (entry != nullptr)
@@ -387,16 +387,16 @@ inline bool HasEntry(ListOwner* owner)
     return false;
 }
 
-inline ListOwner* DynamicCast(ListOwner* owner)
+inline BSFurnitureMarkerNode* DynamicCast(BSFurnitureMarkerNode* owner)
 {
     if (!owner)
         return 0;
     return HasEntry(owner) ? owner : 0;
 }
 
-ListOwner* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(NiObjectNET* object)
+BSFurnitureMarkerNode* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(NiObjectNET* object)
 {
-    ListOwner* result = 0;
+    BSFurnitureMarkerNode* result = 0;
 
     if (object)
         result = DynamicCast(NiObjectNET_GetExtraData(object, &BSFurnitureMarkerNode_TagS));

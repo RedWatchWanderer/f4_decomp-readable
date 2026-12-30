@@ -193,10 +193,10 @@ struct BGSProcedureUseWeaponExecState {
     int uiWeaponType;
     ObjectHandle actorHandle, attackTarget;
 };
-struct PackageContext { Actor *pActor; TESPackage *pPackage; BGSPackageDataList *pData; };
+struct BGSProcessParams { Actor *pActor; TESPackage *pPackage; BGSPackageDataList *pData; };
 class BGSProcessContext {
 public:
-    PackageContext *pPackageContext;
+    BGSProcessParams *pPackageContext;
     BGSProcedureUseWeaponExecState *pExecState;
 };
 class BGSProcedureBase {

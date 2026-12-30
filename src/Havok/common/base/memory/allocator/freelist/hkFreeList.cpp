@@ -55,9 +55,9 @@ void hkFreeList::init(unsigned __int64 elementSize, unsigned __int64 align, unsi
 
 // @f4 0x1419e8dd0
 namespace ns_hkFreeList_freeAllMemory {
-struct Object;
+struct hkFreeList;
 
-struct Object
+struct hkFreeList
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -73,9 +73,9 @@ struct Object
     void* m68; // +0x68
 };
 
-void hkFreeList_freeBlocks(Object*, void*);
+void hkFreeList_freeBlocks(hkFreeList*, void*);
 
-void hkFreeList_freeAllMemory(Object* apArg1)
+void hkFreeList_freeAllMemory(hkFreeList* apArg1)
 {
     hkFreeList_freeBlocks(apArg1, apArg1->m18);
     void* value = apArg1->m20;
@@ -342,17 +342,17 @@ bool* hkFreeList_incrementalFindGarbage(Queue* queue, bool* empty, int maxCount,
 
 // @f4 0x1419e9100
 namespace ns_hkFreeList_freeAllFreeBlocks {
-struct Object;
+struct hkFreeList;
 
-struct Object
+struct hkFreeList
 {
     uint8_t pad0[0x20];
     void* m20; // +0x20
 };
 
-void hkFreeList_freeBlocks(Object*, void*);
+void hkFreeList_freeBlocks(hkFreeList*, void*);
 
-void hkFreeList_freeAllFreeBlocks(Object* apArg1)
+void hkFreeList_freeAllFreeBlocks(hkFreeList* apArg1)
 {
     hkFreeList_freeBlocks(apArg1, apArg1->m20);
     apArg1->m20 = 0;
@@ -584,7 +584,7 @@ int hkFreeList_calcNumBlocks(uint64_t *blocks)
 namespace ns_hkFreeList_getSortedBlockHeads {
 void* hkAlgorithm_sortList_hkFreeList_Block(void* handle);
 
-struct PairHolder
+struct hkFreeList
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -593,7 +593,7 @@ struct PairHolder
     void* second;
 };
 
-int32_t hkFreeList_getSortedBlockHeads(PairHolder* holder, void** out)
+int32_t hkFreeList_getSortedBlockHeads(hkFreeList* holder, void** out)
 {
     holder->first = hkAlgorithm_sortList_hkFreeList_Block(holder->first);
     holder->second = hkAlgorithm_sortList_hkFreeList_Block(holder->second);
@@ -912,7 +912,7 @@ size_t hkFreeList::_calculateBlockAllocatedSize(Block* cur) const
 namespace ns_hkFreeList_init_2 {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
-struct Allocator
+struct hkFreeList
 {
     uint64_t unk00;
     uint64_t alignment;
@@ -930,7 +930,7 @@ struct Allocator
     uint64_t unk68;
 };
 
-void hkFreeList_init(Allocator* allocator, uint64_t start, uint64_t end, uint64_t size, void* tlsArg, uint64_t extra)
+void hkFreeList_init(hkFreeList* allocator, uint64_t start, uint64_t end, uint64_t size, void* tlsArg, uint64_t extra)
 {
     void* tls = tlsArg;
     if (tls == 0) {
@@ -1217,23 +1217,23 @@ namespace ns_hkDeallocateStack_hkFreeList_Element {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hkFreeList_Element(void* ptr, int n) {
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);

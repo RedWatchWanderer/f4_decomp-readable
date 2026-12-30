@@ -69,64 +69,64 @@ extern "C" void ITempEffectFactory_UnregisterFactory(uint8_t index)
 
 // @f4 0x14072e530
 namespace ns_BSTempEffect_ctor {
-struct Object
+struct BSTempEffect
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int fLifetime;
 	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned char u24;
+	unsigned __int64 pCell;
+	unsigned int fAge;
+	unsigned char bInitialized;
 	char pad25[0x3];
-	unsigned int u28;
+	unsigned int uiEffectID;
 };
 extern void* BSTempEffect_vftable[];
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(BSTempEffect* apThis);
 
-Object* BSTempEffect_ctor(Object* apThis)
+BSTempEffect* BSTempEffect_ctor(BSTempEffect* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = BSTempEffect_vftable;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u24 = 0;
-	apThis->u28 = 0;
+	apThis->fLifetime = 0;
+	apThis->pCell = 0;
+	apThis->fAge = 0;
+	apThis->bInitialized = 0;
+	apThis->uiEffectID = 0;
 	return apThis;
 }
 }   // namespace ns_BSTempEffect_ctor
 
 // @f4 0x14072e570
 namespace ns_BSTempEffect_ctor_TESObjectCELL {
-struct Object;
+struct BSTempEffect;
 
-struct Object
+struct BSTempEffect
 {
 	void** pVtable;
 	char pad08[0x8];
-	float f10;
+	float fLifetime;
 	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned char u24;
+	unsigned __int64 pCell;
+	unsigned int fAge;
+	unsigned char bInitialized;
 	char pad25[0x3];
-	unsigned int u28;
+	unsigned int uiEffectID;
 };
 
 extern unsigned int BSTempEffect_uiNextID;
 extern void* BSTempEffect_vftable[];
 void NiObject_ctor();
 
-Object* BSTempEffect_ctor_TESObjectCELL(Object* apThis, unsigned __int64 auiArg1, float afArg2)
+BSTempEffect* BSTempEffect_ctor_TESObjectCELL(BSTempEffect* apThis, unsigned __int64 auiArg1, float afArg2)
 {
 	NiObject_ctor();
-	apThis->u18 = auiArg1;
-	apThis->f10 = afArg2;
-	apThis->u20 = 0;
-	apThis->u24 = 0;
+	apThis->pCell = auiArg1;
+	apThis->fLifetime = afArg2;
+	apThis->fAge = 0;
+	apThis->bInitialized = 0;
 	apThis->pVtable = BSTempEffect_vftable;
-	apThis->u28 = BSTempEffect_uiNextID;
+	apThis->uiEffectID = BSTempEffect_uiNextID;
 	BSTempEffect_uiNextID = (BSTempEffect_uiNextID + 1) == 0xffffffff ? 1 : (BSTempEffect_uiNextID + 1);
 	return apThis;
 }
@@ -197,15 +197,15 @@ int BSTempEffect_Get3D(const BSTempEffect*)
 
 // @f4 0x14072e650
 namespace ns_BSTempEffect_SaveGame {
-struct Object
+struct BSTempEffect
 {
     uint64_t unk00;
     uint64_t unk08;
-    float    unk10;
-    uint64_t unk14;
-    float    unk20;
-    uint8_t  unk24;
-    uint32_t unk28;
+    float    fLifetime;
+    uint64_t pCell;
+    float    fAge;
+    uint8_t  bInitialized;
+    uint32_t uiEffectID;
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(void* writer, uint32_t size);
@@ -240,18 +240,18 @@ static inline void WriterUInt32(Writer* writer, uint32_t value)
     writer->used = end;
 }
 
-void BSTempEffect_SaveGame(Object* location, Writer* writer)
+void BSTempEffect_SaveGame(BSTempEffect* location, Writer* writer)
 {
-    WriterFloat(writer, location->unk10);
-    WriterFloat(writer, location->unk20);
-    WriterByte(writer, location->unk24);
-    WriterUInt32(writer, location->unk28);
+    WriterFloat(writer, location->fLifetime);
+    WriterFloat(writer, location->fAge);
+    WriterByte(writer, location->bInitialized);
+    WriterUInt32(writer, location->uiEffectID);
 }
 }   // namespace ns_BSTempEffect_SaveGame
 
 // @f4 0x14072e730
 namespace ns_BSTempEffect_LoadGame {
-struct Object;
+struct BSTempEffect;
 
 struct Member10_Object
 {
@@ -268,7 +268,7 @@ struct Member24_Object
 	char data[0x4];
 };
 
-struct Object
+struct BSTempEffect
 {
 	char pad00[0x10];
 	Member10_Object k10;
@@ -279,7 +279,7 @@ struct Object
 
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void BSTempEffect_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void BSTempEffect_LoadGame(BSTempEffect* apThis, unsigned __int64 auiArg1)
 {
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k10, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k20, 4, 4);
@@ -377,9 +377,9 @@ void BSTempEffect_Pop()
 
 // @f4 0x14072e880
 namespace ns_BSTempEffect_HandleDeferredDelete {
-class Object;
+class BSTempEffect;
 
-class Object
+class BSTempEffect
 {
 
 public:
@@ -442,12 +442,12 @@ public:
 	virtual void V56();
 	virtual void V57();
 	char pad08[0x10];
-	unsigned __int64 u18;
+	unsigned __int64 pCell;
 };
 
-void BSTempEffect_HandleDeferredDelete(Object* apThis)
+void BSTempEffect_HandleDeferredDelete(BSTempEffect* apThis)
 {
-	apThis->u18 = 0;
+	apThis->pCell = 0;
 	apThis->V57();
 }
 }   // namespace ns_BSTempEffect_HandleDeferredDelete
@@ -860,17 +860,17 @@ EffectFactory* ConcreteTempEffectFactory_BSTempEffect_7_scalar_deleting_dtor(Eff
 
 // @f4 0x14072ee20
 namespace ns_BSTempEffect_scalar_deleting_dtor {
-struct Object;
+struct BSTempEffect;
 
-struct Object
+struct BSTempEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int fLifetime; // +0x10
     uint8_t pad14[0x4];
-    void* m18; // +0x18
-    int m20; // +0x20
-    unsigned char m24; // +0x24
+    void* pCell; // +0x18
+    int fAge; // +0x20
+    unsigned char bInitialized; // +0x24
 };
 
 
@@ -881,12 +881,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTempEffect_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* BSTempEffect_scalar_deleting_dtor(BSTempEffect* apArg1, unsigned char apArg2)
 {
-    apArg1->m18 = 0;
-    apArg1->m10 = 0;
-    apArg1->m20 = 0;
-    apArg1->m24 = 0;
+    apArg1->pCell = 0;
+    apArg1->fLifetime = 0;
+    apArg1->fAge = 0;
+    apArg1->bInitialized = 0;
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
@@ -952,43 +952,43 @@ BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_1_Create()
 
 // @f4 0x14072ef10
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_4_Create {
-struct Result1;
+struct BSTempEffect;
 
-struct Result1
+struct BSTempEffect
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int fLifetime;
 	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned char u24;
+	unsigned __int64 pCell;
+	unsigned int fAge;
+	unsigned char bInitialized;
 	char pad25[0x3];
-	unsigned int u28;
+	unsigned int uiEffectID;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSTempEffect_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void NiObject_ctor(Result1*);
+void NiObject_ctor(BSTempEffect*);
 
-Result1* ConcreteTempEffectFactory_BSTempEffect_4_Create()
+BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_4_Create()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false));
+	BSTempEffect* r1 = static_cast<BSTempEffect*>(MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false));
 	if (r1)
 	{
 	NiObject_ctor(r1);
 	r1->pVtable = BSTempEffect_vftable;
-	r1->u10 = 0;
-	r1->u18 = 0;
-	r1->u20 = 0;
-	r1->u24 = 0;
-	r1->u28 = 0;
+	r1->fLifetime = 0;
+	r1->pCell = 0;
+	r1->fAge = 0;
+	r1->bInitialized = 0;
+	r1->uiEffectID = 0;
 	return r1;
 	}
 	return r1;
@@ -997,43 +997,43 @@ Result1* ConcreteTempEffectFactory_BSTempEffect_4_Create()
 
 // @f4 0x14072ef90
 namespace ns_ConcreteTempEffectFactory_BSTempEffect_5_Create {
-struct Result1;
+struct BSTempEffect;
 
-struct Result1
+struct BSTempEffect
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int fLifetime;
 	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned char u24;
+	unsigned __int64 pCell;
+	unsigned int fAge;
+	unsigned char bInitialized;
 	char pad25[0x3];
-	unsigned int u28;
+	unsigned int uiEffectID;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSTempEffect_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void NiObject_ctor(Result1*);
+void NiObject_ctor(BSTempEffect*);
 
-Result1* ConcreteTempEffectFactory_BSTempEffect_5_Create()
+BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_5_Create()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false));
+	BSTempEffect* r1 = static_cast<BSTempEffect*>(MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false));
 	if (r1)
 	{
 	NiObject_ctor(r1);
 	r1->pVtable = BSTempEffect_vftable;
-	r1->u10 = 0;
-	r1->u18 = 0;
-	r1->u20 = 0;
-	r1->u24 = 0;
-	r1->u28 = 0;
+	r1->fLifetime = 0;
+	r1->pCell = 0;
+	r1->fAge = 0;
+	r1->bInitialized = 0;
+	r1->uiEffectID = 0;
 	return r1;
 	}
 	return r1;

@@ -171,16 +171,16 @@ NiObject* NiPSysSphericalColliderFactory::CreateObject()
 
 // @f4 0x141c79e50
 namespace ns_NiPSysSphericalCollider_ctor {
-struct ColliderPoint {
+struct NiPoint3 {
   float x, y, z;
-  ColliderPoint &operator=(const ColliderPoint &p) {
+  NiPoint3 &operator=(const NiPoint3 &p) {
     x = p.x;
     y = p.y;
     z = p.z;
     return *this;
   }
 };
-struct ColliderRow {
+struct NiPoint4 {
   float x, y, z, w;
   void set(float a, float b, float c, float d) {
     x = a;
@@ -188,18 +188,18 @@ struct ColliderRow {
     z = c;
     w = d;
   }
-  ColliderRow &operator=(const ColliderRow &p) {
+  NiPoint4 &operator=(const NiPoint4 &p) {
     set(p.x, p.y, p.z, p.w);
     return *this;
   }
 };
-struct ColliderRotation {
-  ColliderRow rows[3];
+struct NiMatrix3 {
+  NiPoint4 rows[3];
 };
-struct ColliderTransform {
-  ColliderRotation rotation;
-  ColliderPoint translation;
-  float scale;
+struct NiTransform {
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
 };
 struct NiAVObject;
 struct NiPSysSpawnModifier;
@@ -212,7 +212,7 @@ struct NiPSysCollider : ColliderRefObject {
   float restitution;
   bool spawnOnCollide, dieOnCollide;
   NiPSysSpawnModifier *spawnModifier;
-  ColliderPoint previousPosition;
+  NiPoint3 previousPosition;
   float collisionTime;
   NiPSysColliderManager* manager;
   NiPSysCollider *next;
@@ -220,11 +220,11 @@ struct NiPSysCollider : ColliderRefObject {
 struct NiPSysSphericalCollider : NiPSysCollider {
   NiAVObject *colliderObject;
   float radius, radiusSquared, worldRadius;
-  ColliderPoint center;
-  ColliderTransform previous, current;
+  NiPoint3 center;
+  NiTransform previous, current;
 };
-extern const ColliderPoint NiPoint3_ZERO;
-extern const ColliderRotation NiMatrix3_ZERO;
+extern const NiPoint3 NiPoint3_ZERO;
+extern const NiMatrix3 NiMatrix3_ZERO;
 extern const void *const NiPSysSphericalCollider_vftable[];
 extern void NiPSysCollider_ctor(NiPSysCollider *, float, bool, bool,
                           NiPSysSpawnModifier *);
@@ -240,14 +240,14 @@ InitializeSphericalCollider(NiPSysSphericalCollider *sphere, float bounce,
   sphere->radiusSquared = 0.0f;
   sphere->worldRadius = 1.0f;
   sphere->center = NiPoint3_ZERO;
-  sphere->previous.scale = 1.0f;
-  sphere->current.scale = 1.0f;
+  sphere->previous.m_fScale = 1.0f;
+  sphere->current.m_fScale = 1.0f;
   if (radius >= 0.0f)
     sphere->radius = radius;
-  ColliderPoint invalid = {-FLT_MAX, -FLT_MAX, -FLT_MAX};
-  sphere->previous.translation = sphere->current.translation = invalid;
-  sphere->previous.rotation = sphere->current.rotation = NiMatrix3_ZERO;
-  sphere->previous.scale = sphere->current.scale = -FLT_MAX;
+  NiPoint3 invalid = {-FLT_MAX, -FLT_MAX, -FLT_MAX};
+  sphere->previous.m_Translate = sphere->current.m_Translate = invalid;
+  sphere->previous.m_Rotate = sphere->current.m_Rotate = NiMatrix3_ZERO;
+  sphere->previous.m_fScale = sphere->current.m_fScale = -FLT_MAX;
   return sphere;
 }
 }   // namespace ns_NiPSysSphericalCollider_ctor
@@ -621,21 +621,21 @@ struct NiCloningProcess {
     CloneMap cloneMap;  // +0x08
 };
 
-struct Owner {
+struct NiPSysSphericalCollider {
     char pad00[0x40];
-    NiObject* field;   // +0x40
+    NiObject* m_pkColliderObj;   // +0x40
 };
 
-void NiPSysSphericalCollider_ProcessClone(Owner* self, NiCloningProcess* cloning)
+void NiPSysSphericalCollider_ProcessClone(NiPSysSphericalCollider* self, NiCloningProcess* cloning)
 {
     NiPSysCollider_ProcessClone((NiObject*)self, cloning);
     NiObject* clone = 0;
     cloning->cloneMap.Lookup((NiObject*)self, clone);
-    Owner* dest = (Owner*)clone;
-    if (self->field) {
+    NiPSysSphericalCollider* dest = (NiPSysSphericalCollider*)clone;
+    if (self->m_pkColliderObj) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->field, fieldClone);
-        dest->field = cloned ? fieldClone : self->field;
+        bool cloned = cloning->cloneMap.Lookup(self->m_pkColliderObj, fieldClone);
+        dest->m_pkColliderObj = cloned ? fieldClone : self->m_pkColliderObj;
     }
 }
 }   // namespace ns_NiPSysSphericalCollider_ProcessClone
@@ -685,11 +685,11 @@ extern "C" void NiPSysSphericalCollider_dtor(NiRefObject* self)
 // @f4 0x141c7ac70
 namespace ns_NiPSysSphericalCollider_scalar_deleting_dtor {
 // Base of the reference-counted Gamebryo objects: slot 0 destructor, slot 1 DeleteThis.
-struct NiRefCountedTarget
+struct NiPSysCollider
 {
-    virtual ~NiRefCountedTarget();
+    virtual ~NiPSysCollider();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 class HeapManager;
@@ -713,7 +713,7 @@ struct NiPSysSphericalCollider
     void* unk20;
     void* unk28;
     NiPSysColliderManager* m_pkManager;
-    NiRefCountedTarget* m_spNext_m_pObject;
+    NiPSysCollider* m_spNext_m_pObject;
 
     NiPSysSphericalCollider* NiPSysSphericalCollider_scalar_deleting_dtor(uint32_t flags);
 };
@@ -721,8 +721,8 @@ struct NiPSysSphericalCollider
 // Deleting destructor: drops the held object, falls back to the NiRefObject state, then frees the block when asked.
 NiPSysSphericalCollider* NiPSysSphericalCollider::NiPSysSphericalCollider_scalar_deleting_dtor(uint32_t flags)
 {
-    NiRefCountedTarget* held = m_spNext_m_pObject;
-    if (held && _InterlockedDecrement(&held->refCount) == 0)
+    NiPSysCollider* held = m_spNext_m_pObject;
+    if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0)
         held->DeleteThis();
     vtable = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);

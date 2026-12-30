@@ -196,27 +196,27 @@ void PatrolActorPackageData_dtor(uint64_t *self)
 
 // @f4 0x140f57590
 namespace ns_PatrolActorPackageData_Init {
-struct ActionState
+struct PatrolActorPackageData
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t handle;
+    uint32_t hActor;
     uint32_t unk14;
-    uint64_t unk18;
+    uint64_t References_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
-    uint32_t unk30;
-    uint8_t unk34;
-    uint8_t flag35;
+    uint32_t iLoopAroundIndex;
+    uint8_t bCircularArray;
+    uint8_t bPatrolDirection;
     uint8_t unk36;
     uint8_t unk37;
-    uint32_t unk38;
+    uint32_t iCurrentReference;
 };
 
-struct Reference
+struct Actor
 {
     uint8_t unk00[0x28];
-    uint32_t handleBits;
+    uint32_t m_uiRefCount;
     uint8_t unk2c[0xa4];
     uint8_t unkd0;
 };
@@ -228,28 +228,28 @@ struct Holder
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* handle, Reference* reference);
-uint8_t PatrolActorPackageData_BuildReferenceArray(ActionState* state, uint32_t* value, uint8_t flag1);
-uint8_t PatrolActorPackageData_SetCurrentReference(ActionState* state, int mode, uint8_t flag3);
-void PatrolActorPackageData_StartAtNearestPoint(ActionState* state, uint8_t* detail, uint8_t flag1, uint8_t flag3);
+void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* handle, Actor* reference);
+uint8_t PatrolActorPackageData_BuildReferenceArray(PatrolActorPackageData* state, uint32_t* value, uint8_t flag1);
+uint8_t PatrolActorPackageData_SetCurrentReference(PatrolActorPackageData* state, int mode, uint8_t flag3);
+void PatrolActorPackageData_StartAtNearestPoint(PatrolActorPackageData* state, uint8_t* detail, uint8_t flag1, uint8_t flag3);
 
-uint8_t PatrolActorPackageData_Init(ActionState* state, Reference* reference,
+uint8_t PatrolActorPackageData_Init(PatrolActorPackageData* state, Actor* reference,
                       Holder* holder, uint8_t flag1, uint8_t flag2, uint8_t flag3)
 {
     uint32_t local;
     uint32_t handle;
-    if (reference && (reference->handleBits & 0x3ff) == 0)
+    if (reference && (reference->m_uiRefCount & 0x3ff) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
         BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&local, reference);
         handle = local;
     }
-    state->handle = handle;
+    state->hActor = handle;
 
-    state->flag35 = 1;
-    state->unk38 = 0;
-    state->unk30 = 0;
+    state->bPatrolDirection = 1;
+    state->iCurrentReference = 0;
+    state->iLoopAroundIndex = 0;
 
     local = holder->value;
     uint8_t result = PatrolActorPackageData_BuildReferenceArray(state, &local, flag1);
@@ -262,15 +262,15 @@ uint8_t PatrolActorPackageData_Init(ActionState* state, Reference* reference,
 
 // @f4 0x140f57860
 namespace ns_PatrolActorPackageData_QHasPatrolPoints {
-struct Self {
+struct PatrolActorPackageData {
     void* f00; void* f08; void* f10; void* f18; void* f20;
-    int value;
+    int References_iSize;
 };
 
 // src: reasoned — tests a dword field for non-zero
-bool PatrolActorPackageData_QHasPatrolPoints(Self* self)
+bool PatrolActorPackageData_QHasPatrolPoints(PatrolActorPackageData* self)
 {
-    return !(self->value == 0);
+    return !(self->References_iSize == 0);
 }
 }   // namespace ns_PatrolActorPackageData_QHasPatrolPoints
 
@@ -279,24 +279,24 @@ namespace ns_PatrolActorPackageData_GetCurrentReference {
 
 extern const ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
 
-struct HandleQueue
+struct PatrolActorPackageData
 {
     std::aligned_storage<0x18, 8>::type queueState;
-    ReferenceHandle* entries;
-    uint32_t capacity;
+    ReferenceHandle* References_pBuffer;
+    uint32_t References_iAllocSize;
     uint32_t allocationFlags;
-    uint32_t count;
+    uint32_t References_iSize;
     std::aligned_storage<0xc, 4>::type cursorState;
-    uint32_t head;
+    uint32_t iCurrentReference;
 
     ReferenceHandle PatrolActorPackageData_GetCurrentReference() const;
 };
 
-ReferenceHandle HandleQueue::PatrolActorPackageData_GetCurrentReference() const
+ReferenceHandle PatrolActorPackageData::PatrolActorPackageData_GetCurrentReference() const
 {
     const ReferenceHandle* source;
-    if (count)
-        source = &entries[head];
+    if (References_iSize)
+        source = &References_pBuffer[iCurrentReference];
     else
         source = &BSUntypedPointerHandle_21_5_hNull;
     return *source;

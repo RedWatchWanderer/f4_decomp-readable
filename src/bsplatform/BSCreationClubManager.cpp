@@ -40,9 +40,9 @@
 
 // @f4 0x1425c3fb0
 namespace ns_BSPlatform_BSCreationClubManager_dtor {
-struct Object;
+struct BSCreationClubManager;
 
-struct Object
+struct BSCreationClubManager
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -50,7 +50,7 @@ struct Object
 
 void* BSTArray_dtor_CreationClubMenu(void*);
 
-void BSPlatform_BSCreationClubManager_dtor(Object* apArg1)
+void BSPlatform_BSCreationClubManager_dtor(BSCreationClubManager* apArg1)
 {
     BSTArray_dtor_CreationClubMenu(&apArg1->m10);
 }
@@ -1433,7 +1433,7 @@ public:
 
 } // namespace BSPlatform
 
-struct RequestHolder {
+struct BSCreationClubManager {
     void* request;
 };
 
@@ -1446,7 +1446,7 @@ struct StringRange {
     char inlineData[0x10];
 };
 
-void BSPlatform_BSCreationClubManager_OnCreateCreation(RequestHolder* holder, uint64_t owner, StringRange** range,
+void BSPlatform_BSCreationClubManager_OnCreateCreation(BSCreationClubManager* holder, uint64_t owner, StringRange** range,
                    void* key, void* extra)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(reinterpret_cast<void*>(owner), key, extra);
@@ -1518,14 +1518,14 @@ extern "C" LocalBSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(voi
 extern "C" BSPlatform::BNetResult BSPlatform_GetBNetResult(void* response);
 extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsigned long long id);
 
-struct RequestOwner
+struct BSCreationClubManager
 {
     void* manager;
 };
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSPlatform_BSCreationClubManager_OnUpdateCreation(RequestOwner* a_self, unsigned long long a_id, void* a_unused,
+void BSPlatform_BSCreationClubManager_OnUpdateCreation(BSCreationClubManager* a_self, unsigned long long a_id, void* a_unused,
                  void* a_response, void* a_extra)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
@@ -12957,22 +12957,22 @@ void* bnet_Callback_GetStatus_PurchaseResult(void* object)
 
 // @f4 0x1425d62a0
 namespace ns_bnet_VCCS_Fulfillment_Details_GetType {
-struct Obj {
+struct Details {
     char m_pad_0x0[0x238];
-    int m_value;
+    int m_type;
 };
 
-int bnet_VCCS_Fulfillment_Details_GetType(Obj* self) { return self->m_value; }
+int bnet_VCCS_Fulfillment_Details_GetType(Details* self) { return self->m_type; }
 }   // namespace ns_bnet_VCCS_Fulfillment_Details_GetType
 
 // @f4 0x1425d62b0
 namespace ns_bnet_VCCS_Fulfillment_Item_GetType {
-struct Obj {
+struct Item {
     char m_pad_0x0[0x270];
-    int m_value;
+    int m_details_m_type;
 };
 
-int bnet_VCCS_Fulfillment_Item_GetType(Obj* self) { return self->m_value; }
+int bnet_VCCS_Fulfillment_Item_GetType(Item* self) { return self->m_details_m_type; }
 }   // namespace ns_bnet_VCCS_Fulfillment_Item_GetType
 
 // @f4 0x1425d62c0
@@ -14056,18 +14056,18 @@ namespace ns_bnet_UgcCreationInfo_SetCreationClubContent {
 // the flag are stored directly. Only the slot is modelled; the
 // shared headers do not define the enclosing class yet.
 
-struct LazyByteSlotObject
+struct UgcCreationInfo
 {
     char reserved[0x1b9a];
-    unsigned char slotValue;
-    unsigned char slotInitialized;
+    unsigned char m_cc_isCreationClubContent_m_data;
+    unsigned char m_cc_isCreationClubContent_m_hasData;
 };
 
 unsigned char* bnet_detail_Optional_bool_GetRefData_BSModsManager(unsigned char* slot);
 
-void bnet_UgcCreationInfo_SetCreationClubContent(LazyByteSlotObject* object, unsigned char value)
+void bnet_UgcCreationInfo_SetCreationClubContent(UgcCreationInfo* object, unsigned char value)
 {
-    unsigned char* slot = &object->slotValue;
+    unsigned char* slot = &object->m_cc_isCreationClubContent_m_data;
     if (slot[1])
     {
         *bnet_detail_Optional_bool_GetRefData_BSModsManager(slot) = value;
@@ -14090,18 +14090,18 @@ namespace ns_bnet_detail_UgcFilterInfo_SetCreationClubContent {
 // the flag are stored directly. Only the slot is modelled; the
 // shared headers do not define the enclosing class yet.
 
-struct LazyByteSlotObject
+struct UgcFilterInfo
 {
     char reserved[0x1250];
-    unsigned char slotValue;
-    unsigned char slotInitialized;
+    unsigned char m_creationClubContent_m_data;
+    unsigned char m_creationClubContent_m_hasData;
 };
 
 unsigned char* bnet_detail_Optional_bool_GetRefData_BSModsManager(unsigned char* slot);
 
-void bnet_detail_UgcFilterInfo_SetCreationClubContent(LazyByteSlotObject* object, unsigned char value)
+void bnet_detail_UgcFilterInfo_SetCreationClubContent(UgcFilterInfo* object, unsigned char value)
 {
-    unsigned char* slot = &object->slotValue;
+    unsigned char* slot = &object->m_creationClubContent_m_data;
     if (slot[1])
     {
         *bnet_detail_Optional_bool_GetRefData_BSModsManager(slot) = value;
@@ -14124,18 +14124,18 @@ namespace ns_bnet_UgcCreationInfo_SetIsBundle {
 // the flag are stored directly. Only the slot is modelled; the
 // shared headers do not define the enclosing class yet.
 
-struct LazyByteSlotObject
+struct UgcCreationInfo
 {
     char reserved[0x1b9c];
-    unsigned char slotValue;
-    unsigned char slotInitialized;
+    unsigned char m_isBundle_m_data;
+    unsigned char m_isBundle_m_hasData;
 };
 
 unsigned char* bnet_detail_Optional_bool_GetRefData_BSModsManager(unsigned char* slot);
 
-void bnet_UgcCreationInfo_SetIsBundle(LazyByteSlotObject* object, unsigned char value)
+void bnet_UgcCreationInfo_SetIsBundle(UgcCreationInfo* object, unsigned char value)
 {
-    unsigned char* slot = &object->slotValue;
+    unsigned char* slot = &object->m_isBundle_m_data;
     if (slot[1])
     {
         *bnet_detail_Optional_bool_GetRefData_BSModsManager(slot) = value;

@@ -113,44 +113,44 @@ int AccumulateSecondObjectStatus(ObjectStatusAccumulator* context, const void* k
 namespace ns_EffectItemData_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
-struct Src {
-    float f00;
-    uint32_t u04;
-    uint32_t u08;
+struct EffectItemData {
+    float fMagnitude;
+    uint32_t iArea;
+    uint32_t iDuration;
 };
 
-struct Dst {
+struct BGSSaveGameBuffer {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void EffectItemData_SaveGame(Src* src, Dst* dst)
+extern "C" void EffectItemData_SaveGame(EffectItemData* src, BGSSaveGameBuffer* dst)
 {
-    uint32_t idx = dst->size + 4;
-    float f = src->f00;
-    if (idx > dst->capacity) {
+    uint32_t idx = dst->iBufferPosition + 4;
+    float f = src->fMagnitude;
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
+    *reinterpret_cast<float*>(dst->Buffer + dst->iBufferPosition) = f;
+    dst->iBufferPosition = idx;
 
-    uint32_t u082 = src->u08;
+    uint32_t u082 = src->iDuration;
     idx += 4;
-    if (idx > dst->capacity) {
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = u082;
-    dst->size = idx;
+    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = u082;
+    dst->iBufferPosition = idx;
 
-    uint32_t u042 = src->u04;
+    uint32_t u042 = src->iArea;
     idx += 4;
-    if (idx > dst->capacity) {
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = u042;
-    dst->size = idx;
+    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = u042;
+    dst->iBufferPosition = idx;
 }
 }   // namespace ns_EffectItemData_SaveGame
 
@@ -172,7 +172,7 @@ namespace ns_EffectItem_ctor {
 struct BlendDefinition;
 struct BlendController;
 
-struct BlendState
+struct EffectItem
 {
     float blend;
     int32_t firstIndex;
@@ -183,10 +183,10 @@ struct BlendState
 };
 
 void TESCondition_ctor(BlendController** controller);
-void EffectItem_RecalculateRawCost(BlendState* state);
-void EffectItem_Copy(BlendState* state, const BlendState* source);
+void EffectItem_RecalculateRawCost(EffectItem* state);
+void EffectItem_Copy(EffectItem* state, const EffectItem* source);
 
-BlendState* EffectItem_ctor(BlendState* state, const BlendState* source)
+EffectItem* EffectItem_ctor(EffectItem* state, const EffectItem* source)
 {
     state->blend = 0.0f;
     state->firstIndex = 0;
@@ -297,7 +297,7 @@ void DestroyDualBufferContext(DualBufferContext* context)
 
 // @f4 0x14006cdd0
 namespace ns_EffectItem_Load {
-struct PluginFile
+struct TESFile
 {
     uint16_t FormatVersion() const
     {
@@ -308,11 +308,11 @@ struct PluginFile
 
 struct EffectSetting;
 struct Condition;
-struct EffectParameters
+struct EffectItemData
 {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
+    float fMagnitude;
+    uint32_t iArea;
+    uint32_t iDuration;
 };
 
 struct LegacyEffectParameters
@@ -324,36 +324,36 @@ struct LegacyEffectParameters
 
 struct EffectItem
 {
-    EffectParameters parameters;
+    EffectItemData parameters;
     EffectSetting* setting;
     float cost;
     Condition* conditions;
 
-    bool Load(PluginFile* file);
+    bool Load(TESFile* file);
 };
 
-uint32_t TESFile_GetTESChunk(PluginFile* file);
-bool TESFile_GetChunkData_uint(PluginFile* file, void* data, uint32_t size);
-void TESCondition_Load(Condition** conditions, PluginFile* file);
+uint32_t TESFile_GetTESChunk(TESFile* file);
+bool TESFile_GetChunkData_uint(TESFile* file, void* data, uint32_t size);
+void TESCondition_Load(Condition** conditions, TESFile* file);
 void EffectItem_RecalculateRawCost(EffectItem* effect);
 
-bool EffectItem::Load(PluginFile* file)
+bool EffectItem::Load(TESFile* file)
 {
     const uint32_t tag = TESFile_GetTESChunk(file);
     switch (tag)
     {
     case 0x54494645: // EFIT
     {
-        parameters.magnitude = 0.0f;
-        parameters.area = 0;
-        parameters.duration = 0;
+        parameters.fMagnitude = 0.0f;
+        parameters.iArea = 0;
+        parameters.iDuration = 0;
         if (file->FormatVersion() < 22)
         {
             LegacyEffectParameters legacy = {};
             TESFile_GetChunkData_uint(file, &legacy, sizeof(legacy));
-            parameters.area = legacy.area;
-            parameters.magnitude = static_cast<float>(legacy.magnitude);
-            parameters.duration = legacy.duration;
+            parameters.iArea = legacy.area;
+            parameters.fMagnitude = static_cast<float>(legacy.magnitude);
+            parameters.iDuration = legacy.duration;
             EffectItem_RecalculateRawCost(this);
             return true;
         }
@@ -392,46 +392,46 @@ void EffectItem_InitItem(char* self, B* apForm)
 // @f4 0x14006d0a0
 namespace ns_EffectItem_SaveGame {
 struct SavedReference;
-struct SaveBuffer;
+struct BGSSaveGameBuffer;
 
-void BGSSaveGameBuffer_ExpandBuffer(SaveBuffer* buffer, uint32_t size);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t size);
 
 // Growable byte buffer the record is written into.
-struct SaveBuffer
+struct BGSSaveGameBuffer
 {
     void* vtable;
-    uint8_t* data;      // 0x08
-    uint32_t capacity;  // 0x10
-    uint32_t position;  // 0x14
+    uint8_t* Buffer;      // 0x08
+    uint32_t iBufferSize;  // 0x10
+    uint32_t iBufferPosition;  // 0x14
 
     void WriteFloat(float value)
     {
-        uint32_t end = position + 4;
-        if (end > capacity)
+        uint32_t end = iBufferPosition + 4;
+        if (end > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(this, end);
-        *reinterpret_cast<float*>(data + position) = value;
-        position = end;
+        *reinterpret_cast<float*>(Buffer + iBufferPosition) = value;
+        iBufferPosition = end;
     }
 };
 
 // Record saved as its reference, its base data and one float.
-struct FloatRecord
+struct EffectItem
 {
     void* vtable;
     uint8_t baseData[0x8];
-    SavedReference* reference;  // 0x10
-    float value;                // 0x18
+    SavedReference* pEffectSetting;  // 0x10
+    float fRawCost;                // 0x18
 };
 
-void BGSSaveGameBuffer_SaveFormID_TESForm(SaveBuffer* buffer, SavedReference* reference, int flags);
-void EffectItemData_SaveGame(FloatRecord* record, SaveBuffer* buffer);
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, SavedReference* reference, int flags);
+void EffectItemData_SaveGame(EffectItem* record, BGSSaveGameBuffer* buffer);
 
 // Writes the record: its reference, the shared part, then its value.
-void EffectItem_SaveGame(FloatRecord* record, SaveBuffer* buffer)
+void EffectItem_SaveGame(EffectItem* record, BGSSaveGameBuffer* buffer)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, record->reference, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, record->pEffectSetting, 0);
     EffectItemData_SaveGame(record, buffer);
-    buffer->WriteFloat(record->value);
+    buffer->WriteFloat(record->fRawCost);
 }
 }   // namespace ns_EffectItem_SaveGame
 
@@ -451,46 +451,46 @@ inline TESForm* ReadForm(Reader* reader)
     return TESForm_GetFormByNumericID(formID);
 }
 
-struct EffectData
+struct EffectItem
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t data_fMagnitude;
+    uint32_t data_iArea;
+    uint32_t data_iDuration;
     uint32_t unk0c;
-    EffectSetting* effect;
-    uint32_t unk18;
+    EffectSetting* pEffectSetting;
+    uint32_t fRawCost;
 };
 
-void EffectItem_LoadGame(EffectData* data, Reader* reader)
+void EffectItem_LoadGame(EffectItem* data, Reader* reader)
 {
-    data->effect = dynamic_cast<EffectSetting*>(ReadForm(reader));
+    data->pEffectSetting = dynamic_cast<EffectSetting*>(ReadForm(reader));
     BGSLoadGameBuffer_LoadDataEndian(reader, data, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk08, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk04, 4, 4);
-    return BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk18, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &data->data_iDuration, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &data->data_iArea, 4, 4);
+    return BGSLoadGameBuffer_LoadDataEndian(reader, &data->fRawCost, 4, 4);
 }
 }   // namespace ns_EffectItem_LoadGame
 
 // @f4 0x14006d1d0
 namespace ns_EffectItem_GetMagnitude {
-struct Flags70 {
+struct EffectSetting {
     char pad[0x70];
-    unsigned int bits;
+    unsigned int data_iFlags;
 };
 
-struct Self {
-    float value;
+struct EffectItem {
+    float data_fMagnitude;
     char pad0[0xc];
-    Flags70* flags;
+    EffectSetting* pEffectSetting;
 };
 
-float EffectItem_GetMagnitude(Self* self)
+float EffectItem_GetMagnitude(EffectItem* self)
 {
-    unsigned int bits = self->flags->bits;
+    unsigned int bits = self->pEffectSetting->data_iFlags;
     unsigned char bit = (unsigned char)(bits >> 10);
     if (bit & 1)
         return 0.0f;
-    return self->value;
+    return self->data_fMagnitude;
 }
 }   // namespace ns_EffectItem_GetMagnitude
 
@@ -504,7 +504,7 @@ public:
         return (flags >> 10) & 1;
     }
 };
-class Effect {
+class EffectItem {
 public:
     bool SetMagnitude(float magnitude);
     bool SetArea(int32_t area);
@@ -512,10 +512,10 @@ public:
     EffectItemData data;
     EffectSetting* baseEffect;
 };
-extern void EffectItem_RecalculateRawCost(Effect* effect);
+extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
 // src: reasoned name; updates the effect parameter when the base effect permits it.
-bool Effect::SetMagnitude(float magnitude)
+bool EffectItem::SetMagnitude(float magnitude)
 {
     if (!baseEffect->HasNoMagnitude() && magnitude >= 0.0f) {
         data.magnitude = magnitude;
@@ -528,25 +528,25 @@ bool Effect::SetMagnitude(float magnitude)
 
 // @f4 0x14006d230
 namespace ns_EffectItem_GetArea {
-struct Flags70 {
+struct EffectSetting {
     char pad[0x70];
-    unsigned int bits;
+    unsigned int data_iFlags;
 };
 
-struct Self {
+struct EffectItem {
     char pad0[4];
-    int value;
+    int data_iArea;
     char pad1[8];
-    Flags70* flags;
+    EffectSetting* pEffectSetting;
 };
 
-int EffectItem_GetArea(Self* self)
+int EffectItem_GetArea(EffectItem* self)
 {
-    unsigned int bits = self->flags->bits;
+    unsigned int bits = self->pEffectSetting->data_iFlags;
     unsigned char bit = (unsigned char)(bits >> 11);
     if (bit & 1)
         return 0;
-    return self->value;
+    return self->data_iArea;
 }
 }   // namespace ns_EffectItem_GetArea
 
@@ -560,7 +560,7 @@ public:
         return (flags >> 11) & 1;
     }
 };
-class Effect {
+class EffectItem {
 public:
     bool SetMagnitude(float magnitude);
     bool SetArea(int32_t area);
@@ -568,10 +568,10 @@ public:
     EffectItemData data;
     EffectSetting* baseEffect;
 };
-extern void EffectItem_RecalculateRawCost(Effect* effect);
+extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
 // src: reasoned name; updates the effect parameter when the base effect permits it.
-bool Effect::SetArea(int32_t area)
+bool EffectItem::SetArea(int32_t area)
 {
     if (!baseEffect->HasNoArea() && area >= 0) {
         data.area = area;
@@ -584,25 +584,25 @@ bool Effect::SetArea(int32_t area)
 
 // @f4 0x14006d290
 namespace ns_EffectItem_GetDuration {
-struct Flags70 {
+struct EffectSetting {
     char pad[0x70];
-    unsigned int bits;
+    unsigned int data_iFlags;
 };
 
-struct Self {
+struct EffectItem {
     char pad0[8];
-    int value;
+    int data_iDuration;
     char pad1[4];
-    Flags70* flags;
+    EffectSetting* pEffectSetting;
 };
 
-int EffectItem_GetDuration(Self* self)
+int EffectItem_GetDuration(EffectItem* self)
 {
-    unsigned int bits = self->flags->bits;
+    unsigned int bits = self->pEffectSetting->data_iFlags;
     unsigned char bit = (unsigned char)(bits >> 9);
     if (bit & 1)
         return 0;
-    return self->value;
+    return self->data_iDuration;
 }
 }   // namespace ns_EffectItem_GetDuration
 
@@ -616,7 +616,7 @@ public:
         return (flags >> 9) & 1;
     }
 };
-class Effect {
+class EffectItem {
 public:
     bool SetMagnitude(float magnitude);
     bool SetArea(int32_t area);
@@ -624,10 +624,10 @@ public:
     EffectItemData data;
     EffectSetting* baseEffect;
 };
-extern void EffectItem_RecalculateRawCost(Effect* effect);
+extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
 // src: reasoned name; updates the effect parameter when the base effect permits it.
-bool Effect::SetDuration(int32_t duration)
+bool EffectItem::SetDuration(int32_t duration)
 {
     if (!baseEffect->HasNoDuration() && duration >= 0) {
         data.duration = duration;
@@ -869,43 +869,43 @@ void EffectItem_GetDescription(Message* message, GameString* result, const Forma
 
 // @f4 0x14006d570
 namespace ns_EffectItem_RecalculateRawCost {
-struct Settings {
+struct EffectSetting {
     char pad00[0x70];
-    uint32_t flags;             // 0x70
-    float value;                // 0x74
+    uint32_t data_iFlags;             // 0x70
+    float data_fBaseCost;                // 0x74
     char pad78[0xf0 - 0x78];
-    int modeA;                  // 0xf0
-    int modeB;                  // 0xf4
+    int data_eCastingType;                  // 0xf0
+    int data_eDelivery;                  // 0xf4
 
-    bool Bit(int n) const { return (flags >> n) & 1; }
-    static int GetModeA(const Settings* p) { return p ? p->modeA : 3; }
-    static int GetModeB(const Settings* p) { return p ? p->modeB : 5; }
+    bool Bit(int n) const { return (data_iFlags >> n) & 1; }
+    static int GetModeA(const EffectSetting* p) { return p ? p->data_eCastingType : 3; }
+    static int GetModeB(const EffectSetting* p) { return p ? p->data_eDelivery : 5; }
 };
 
-struct Params {
-    float x;                    // 0x00
-    int y;                      // 0x04
-    int z;                      // 0x08
+struct EffectItem {
+    float data_fMagnitude;                    // 0x00
+    int data_iArea;                      // 0x04
+    int data_iDuration;                      // 0x08
     char pad0c[4];
-    Settings* settings;   // 0x10
-    float result;               // 0x18
+    EffectSetting* pEffectSetting;   // 0x10
+    float fRawCost;               // 0x18
 
     void EffectItem_RecalculateRawCost();
-    int ModeA() const { Settings* s = settings; return s ? s->modeA : 3; }
-    int ModeB() const { Settings* s = settings; return s ? s->modeB : 5; }
+    int ModeA() const { EffectSetting* s = pEffectSetting; return s ? s->data_eCastingType : 3; }
+    int ModeB() const { EffectSetting* s = pEffectSetting; return s ? s->data_eDelivery : 5; }
 };
 
 float MagicFormulas_GetMagicEffectCost(float value, int y, int z, float x, bool modeB, bool modeA);
 
-void Params::EffectItem_RecalculateRawCost()
+void EffectItem::EffectItem_RecalculateRawCost()
 {
     int a = ModeA();
-    Settings* p = settings;
+    EffectSetting* p = pEffectSetting;
     int b = ModeB();
-    float fx = p->Bit(10) ? 0.0f : x;
-    int fz = p->Bit(9) ? 0 : z;
-    int fy = p->Bit(11) ? 0 : y;
-    result = MagicFormulas_GetMagicEffectCost(p->value, fy, fz, fx, b == 2, a == 2);
+    float fx = p->Bit(10) ? 0.0f : data_fMagnitude;
+    int fz = p->Bit(9) ? 0 : data_iDuration;
+    int fy = p->Bit(11) ? 0 : data_iArea;
+    fRawCost = MagicFormulas_GetMagicEffectCost(p->data_fBaseCost, fy, fz, fx, b == 2, a == 2);
 }
 }   // namespace ns_EffectItem_RecalculateRawCost
 
@@ -913,27 +913,27 @@ void Params::EffectItem_RecalculateRawCost()
 namespace ns_EffectItem_Initialize {
 struct EffectSetting;
 
-struct EffectValues
+struct EffectItem
 {
-    float magnitude;
-    uint32_t area;
-    uint32_t duration;
-    EffectSetting* setting;
-    float cost;
+    float data_fMagnitude;
+    uint32_t data_iArea;
+    uint32_t data_iDuration;
+    EffectSetting* pEffectSetting;
+    float fRawCost;
 
     void EffectItem_RecalculateRawCost();
     void EffectItem_Initialize(EffectSetting* effect, float newMagnitude,
                        uint32_t newDuration, uint32_t newArea);
 };
 
-void EffectValues::EffectItem_Initialize(EffectSetting* effect, float newMagnitude,
+void EffectItem::EffectItem_Initialize(EffectSetting* effect, float newMagnitude,
                                  uint32_t newDuration, uint32_t newArea)
 {
-    setting = effect;
+    pEffectSetting = effect;
     EffectItem_RecalculateRawCost();
-    magnitude = newMagnitude;
-    area = newArea;
-    duration = newDuration;
+    data_fMagnitude = newMagnitude;
+    data_iArea = newArea;
+    data_iDuration = newDuration;
     EffectItem_RecalculateRawCost();
 }
 }   // namespace ns_EffectItem_Initialize
@@ -1090,14 +1090,14 @@ bool EffectItem_lambda_04fde7f1_helper_func_cdecl(ManagedObject* const& object)
 // @f4 0x14006d9f0
 namespace ns_BGSLoadGameBuffer_LoadFormID_EffectSetting {
 
-struct Stream
+struct BGSLoadGameBuffer
 {
     bool BGSLoadGameBuffer_LoadFormID(uint32_t* value) throw();
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formId) throw();
 
-bool BGSLoadGameBuffer_LoadFormID_EffectSetting(Stream* stream, EffectSetting** result)
+bool BGSLoadGameBuffer_LoadFormID_EffectSetting(BGSLoadGameBuffer* stream, EffectSetting** result)
 {
     uint32_t formId = 0;
     bool ok = stream->BGSLoadGameBuffer_LoadFormID(&formId);
@@ -1320,23 +1320,23 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 // Pointer to a block on the game heap.
-struct HeapBlockPointer
+struct EffectItemReplaceTagsFunc
 {
-    void* block;
+    void* cBuffer_pString;
 
     void EffectItemReplaceTagsFunc_dtor();
 };
 
 // Frees the block, if any, and clears the pointer.
-void HeapBlockPointer::EffectItemReplaceTagsFunc_dtor()
+void EffectItemReplaceTagsFunc::EffectItemReplaceTagsFunc_dtor()
 {
-    void* memory = block;
+    void* memory = cBuffer_pString;
     if (memory)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-        block = 0;
+        cBuffer_pString = 0;
     }
 }
 }   // namespace ns_EffectItemReplaceTagsFunc_dtor
@@ -1413,9 +1413,9 @@ size_t BSStringT_char_1_DynamicMemoryManagementPol_QLength(CachedString* string)
 
 // @f4 0x14006e450
 namespace ns_EffectSetting_QMagicItemDescription {
-struct Object;
+struct EffectSetting;
 
-struct Object
+struct EffectSetting
 {
     uint8_t pad0[0x198];
     unsigned char m8; // +0x8
@@ -1423,7 +1423,7 @@ struct Object
 
 void BGSLocalizedString_QString(void*);
 
-void EffectSetting_QMagicItemDescription(Object* apArg1)
+void EffectSetting_QMagicItemDescription(EffectSetting* apArg1)
 {
     BGSLocalizedString_QString(&apArg1->m8);
 }
@@ -1431,14 +1431,14 @@ void EffectSetting_QMagicItemDescription(Object* apArg1)
 
 // @f4 0x14006e460
 namespace ns_EffectSetting_QPrimaryAV {
-struct Object {
+struct EffectSetting {
     uint8_t pad0[0xd8];
-    void* field;
+    void* data_pPrimaryAV;
 };
 
-void* EffectSetting_QPrimaryAV(Object* obj)
+void* EffectSetting_QPrimaryAV(EffectSetting* obj)
 {
-    return obj->field;
+    return obj->data_pPrimaryAV;
 }
 }   // namespace ns_EffectSetting_QPrimaryAV
 
@@ -1446,13 +1446,13 @@ void* EffectSetting_QPrimaryAV(Object* obj)
 namespace ns_EffectItem_QRawCost {
 // EffectItem_QRawCost: float getter at offset 0x18.
 // src: reasoned â€” movss getter shape.
-struct Self {
+struct EffectItem {
     void* f00;
     void* f08;
-    void* f10;
-    float value;
+    void* pEffectSetting;
+    float fRawCost;
 };
-float EffectItem_QRawCost(Self* self) { return self->value; }
+float EffectItem_QRawCost(EffectItem* self) { return self->fRawCost; }
 }   // namespace ns_EffectItem_QRawCost
 
 // @f4 0x14006e480

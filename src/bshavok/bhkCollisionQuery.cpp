@@ -169,9 +169,9 @@ uint64_t* bhkCollisionQuery_RequestQuery(uint64_t* a1, int64_t a2)
 
 // @f4 0x141dbcde0
 namespace ns_bhkCollisionQuery_CancelQuery {
-struct Handle
+struct bhkCollisionQueryResultHandle
 {
-    uint64_t value;
+    uint64_t ullData;
 };
 
 extern uint64_t ullRayCastRequestedBegin;
@@ -183,9 +183,9 @@ extern uint8_t ShapeCastRequestA;
 
 void bhkCollisionQueryRequest_Cancel(void* entry);
 
-bool bhkCollisionQuery_CancelQuery(Handle* handle)
+bool bhkCollisionQuery_CancelQuery(bhkCollisionQueryResultHandle* handle)
 {
-    uint64_t value = handle->value;
+    uint64_t value = handle->ullData;
     uint64_t index = value & 0x1fffffffffffffffULL;
     uint8_t type = (uint8_t)((value >> 0x3d) & 7);
     bool result = false;
@@ -198,7 +198,7 @@ bool bhkCollisionQuery_CancelQuery(Handle* handle)
         result = true;
     }
 
-    uint64_t value3 = handle->value;
+    uint64_t value3 = handle->ullData;
     uint8_t type2 = (uint8_t)((value3 >> 0x3d) & 7);
     if (type2 == 1 && index >= ullShapeCastRequestedBegin && index <= ullShapeCastRequestedEnd)
     {
@@ -846,24 +846,24 @@ bool bhkCollisionQueryRequest::InitializeCommand(hknpShapeCastQuery& arQuery, hk
 
 // @f4 0x141dbf500
 namespace ns_bhkCollisionQueryResult_HasHit {
-struct Item {
+struct hknpCollisionResult {
     char unused0[0x58];
     uint32_t active;
     char unused5c[4];
 };
 
-struct Array {
-    Item* data;
-    uint32_t count;
+struct bhkCollisionQueryResult {
+    hknpCollisionResult* pCollisionResultA;
+    uint32_t uiResultSize;
 };
 
 // Answers whether any item of the array is active (+0x58).
-bool bhkCollisionQueryResult_HasHit(const Array* array)
+bool bhkCollisionQueryResult_HasHit(const bhkCollisionQueryResult* array)
 {
     bool found = false;
-    if (array->count && array->data) {
-        for (uint32_t i = 0; i < array->count && !found; ++i) {
-            found = array->data[i].active != 0;
+    if (array->uiResultSize && array->pCollisionResultA) {
+        for (uint32_t i = 0; i < array->uiResultSize && !found; ++i) {
+            found = array->pCollisionResultA[i].active != 0;
         }
     }
     return found;
@@ -2422,7 +2422,7 @@ void Array::ClearAndDeallocate() {
 
 // @f4 0x141dc0630
 namespace ns_hkArray_hknpRayCastQuery_hkContainerHeapAllocator_dtor {
-struct SolverBlock
+struct hknpRayCastQuery
 {
     float coefficients[24];
 };
@@ -2440,7 +2440,7 @@ extern HeapAllocator hkContainerHeapAllocator_s_alloc;
 
 struct SolverArray
 {
-    SolverBlock* entries;
+    hknpRayCastQuery* entries;
     int32_t count;
     int32_t capacityAndFlags;
 
@@ -2454,7 +2454,7 @@ void SolverArray::hkArray_hknpRayCastQuery_hkContainerHeapAllocator_dtor()
     if (capacity >= 0)
     {
         HeapAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->BufferFree(entries, (capacity & 0x3fffffff) * sizeof(SolverBlock));
+        heap->BufferFree(entries, (capacity & 0x3fffffff) * sizeof(hknpRayCastQuery));
     }
     entries = 0;
     capacityAndFlags = INT32_MIN;
@@ -2708,32 +2708,32 @@ public:
 extern Allocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
-struct EntryBuffer {
+struct hknpCollisionResult {
     uint8_t unk00[32];
 };
 
-struct BufferEntry {
+struct hknpFixedClosestHitCollector {
     const void* const* vtable;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    EntryBuffer* entries;
-    uint32_t unk28;
-    int32_t count;
+    hknpCollisionResult* Results_m_data;
+    uint32_t Results_m_size;
+    int32_t Results_m_capacityAndFlags;
 };
 
-void hknpFixedClosestHitCollector_dtor(BufferEntry* object)
+void hknpFixedClosestHitCollector_dtor(hknpFixedClosestHitCollector* object)
 {
-    object->unk28 = 0;
-    if (object->count >= 0)
+    object->Results_m_size = 0;
+    if (object->Results_m_capacityAndFlags >= 0)
     {
-        uint32_t entryCount = static_cast<uint32_t>(object->count) & 0x3fffffffu;
+        uint32_t entryCount = static_cast<uint32_t>(object->Results_m_capacityAndFlags) & 0x3fffffffu;
         uint32_t bytes = entryCount * 96;
         Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(object->entries, bytes);
+        allocator->unk20(object->Results_m_data, bytes);
     }
-    object->entries = 0;
-    object->count = static_cast<int32_t>(0x80000000u);
+    object->Results_m_data = 0;
+    object->Results_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     object->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hknpFixedClosestHitCollector_dtor
@@ -2858,14 +2858,14 @@ void* bhkCollisionQueryRequest_operator_assign(Object2* apArg1, Object* apArg2)
 
 // @f4 0x141dc1060
 namespace ns_bhkCollisionQueryRequest_Cancel {
-struct Object;
+struct bhkCollisionQueryRequest;
 
-struct Object
+struct bhkCollisionQueryRequest
 {
     uint8_t pad0[0x38];
-    void* m38;
+    void* spShape;
     uint8_t pad40[0x4];
-    int m44;
+    int uiFlags;
 };
 
 static inline void HkRemoveReference(void* p)
@@ -2887,16 +2887,16 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void bhkCollisionQueryRequest_Cancel(Object* apArg1)
+void bhkCollisionQueryRequest_Cancel(bhkCollisionQueryRequest* apArg1)
 {
-    int* pFlags = &apArg1->m44;
+    int* pFlags = &apArg1->uiFlags;
     *pFlags |= 7;
-    void* p = apArg1->m38;
+    void* p = apArg1->spShape;
     if (p != 0)
     {
         HkRemoveReference(p);
     }
-    apArg1->m38 = 0;
+    apArg1->spShape = 0;
 }
 }   // namespace ns_bhkCollisionQueryRequest_Cancel
 
@@ -2905,7 +2905,7 @@ namespace ns_hkArrayBase_hknpShape_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -2914,7 +2914,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hknpShape_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hknpShape_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -2930,7 +2930,7 @@ void hkArrayBase_hknpShape_clearAndDeallocate(ValueBuffer* buffer, Allocator* al
 
 // @f4 0x141dc1220
 namespace ns_hkArrayBase_hknpClosestPointsQuery_clearAndDeallocate {
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -2945,7 +2945,7 @@ struct Object2 {
     int32_t count;
 };
 
-void hkArrayBase_hknpClosestPointsQuery_clearAndDeallocate(Object2* buffer, Object* allocator)
+void hkArrayBase_hknpClosestPointsQuery_clearAndDeallocate(Object2* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->field08 = 0;
@@ -3394,7 +3394,7 @@ template void hkArrayBase<hknpShapeCastQuery>::_pushBack(hkMemoryAllocator& allo
 namespace ns_hkArrayBase_hkRotationf_pushBack {
 class Allocator;
 
-struct Object
+struct hkRotationf
 {
     __m128 unk00;
     __m128 unk10;
@@ -3403,7 +3403,7 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    hkRotationf* data;
     int32_t size;
     uint32_t capacity;
 };
@@ -3411,12 +3411,12 @@ struct EntryArray
 extern Allocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArrayBase_hkRotationf_pushBack(EntryArray* array, void* allocator, const Object* entry)
+void hkArrayBase_hkRotationf_pushBack(EntryArray* array, void* allocator, const hkRotationf* entry)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(allocator, array, 0x30);
 
-    Object* slot = array->data + array->size;
+    hkRotationf* slot = array->data + array->size;
     slot->unk00 = entry->unk00;
     slot->unk10 = entry->unk10;
     slot->unk20 = entry->unk20;
@@ -3958,23 +3958,23 @@ void hkArray<hknpClosestPointsQuery>::pushBack(const hknpClosestPointsQuery& e)
 namespace ns_hkArray_hknpRayCastQuery_hkContainerHeapAllocator_pushBack {
 class Allocator;
 
-struct Object
+struct hknpRayCastQuery
 {
-    uint64_t unk00;
+    uint64_t m_filter;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_filterData_m_userData;
     uint64_t unk18;
     __m128 unk20;
     __m128 unk30;
     __m128 unk40;
-    uint32_t unk50;
+    uint32_t m_flags;
     uint32_t unk54;
     uint64_t unk58;
 };
 
 struct EntryArray
 {
-    Object* data;
+    hknpRayCastQuery* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -3983,22 +3983,22 @@ extern Allocator hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArray_hknpRayCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* array, const Object* entry)
+void hkArray_hknpRayCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpRayCastQuery* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x60);
 
-    Object* slot = array->data + array->size;
+    hknpRayCastQuery* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
+        slot->m_filter = entry->m_filter;
         slot->unk08 = entry->unk08;
-        slot->unk10 = entry->unk10;
+        slot->m_filterData_m_userData = entry->m_filterData_m_userData;
         slot->unk18 = entry->unk18;
         slot->unk20 = entry->unk20;
         slot->unk30 = entry->unk30;
         slot->unk40 = entry->unk40;
-        slot->unk50 = entry->unk50;
+        slot->m_flags = entry->m_flags;
     }
 
     array->size++;
@@ -4009,27 +4009,27 @@ void hkArray_hknpRayCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* arra
 namespace ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_pushBack {
 class Allocator;
 
-struct Object
+struct hknpShapeCastQuery
 {
-    uint64_t unk00;
+    uint64_t m_filter;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_filterData_m_userData;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_shape;
     __m128 unk30;
     __m128 unk40;
     __m128 unk50;
-    uint32_t unk60;
-    uint32_t unk64;
-    uint32_t unk68;
+    uint32_t m_accuracy;
+    uint32_t m_startTolerance;
+    uint32_t m_hitTolerance;
     uint32_t unk6c;
-    uint64_t unk70;
+    uint64_t m_body;
     uint64_t unk78;
 };
 
 struct EntryArray
 {
-    Object* data;
+    hknpShapeCastQuery* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -4038,26 +4038,26 @@ extern Allocator hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* array, const Object* entry)
+void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpShapeCastQuery* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x80);
 
-    Object* slot = array->data + array->size;
+    hknpShapeCastQuery* slot = array->data + array->size;
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
+        slot->m_filter = entry->m_filter;
         slot->unk08 = entry->unk08;
-        slot->unk10 = entry->unk10;
+        slot->m_filterData_m_userData = entry->m_filterData_m_userData;
         slot->unk18 = entry->unk18;
-        slot->unk20 = entry->unk20;
+        slot->m_shape = entry->m_shape;
         slot->unk30 = entry->unk30;
         slot->unk40 = entry->unk40;
         slot->unk50 = entry->unk50;
-        slot->unk60 = entry->unk60;
-        slot->unk64 = entry->unk64;
-        slot->unk68 = entry->unk68;
-        slot->unk70 = entry->unk70;
+        slot->m_accuracy = entry->m_accuracy;
+        slot->m_startTolerance = entry->m_startTolerance;
+        slot->m_hitTolerance = entry->m_hitTolerance;
+        slot->m_body = entry->m_body;
     }
 
     array->size++;

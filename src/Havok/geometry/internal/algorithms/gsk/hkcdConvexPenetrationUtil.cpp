@@ -18,7 +18,7 @@ struct hkVector4f
 
 struct hkcdConvexPenetrationUtil;
 
-struct Solver
+struct ShapeInterface
 {
     virtual void unknown000();
     virtual void unknown008(uint64_t second, const hkVector4f& point,
@@ -30,7 +30,7 @@ struct Solver
 struct hkcdConvexPenetrationUtil
 {
     uint8_t unknown000[0x50];
-    Solver* m_shapeInterface_m_storage;
+    ShapeInterface* m_shapeInterface_m_storage;
     uint8_t unknown058[0x18];
     uint64_t m_shapeA_m_storage;
     uint64_t m_shapeB_m_storage;

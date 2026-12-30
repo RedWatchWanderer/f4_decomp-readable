@@ -123,22 +123,22 @@ extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void* NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable;
 extern "C" void* NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
 
-struct NiTArray {
+struct BGSCameraPathManager {
     void* vtable;
-    void* unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+    void* PathArray_m_pBase;
+    uint32_t PathArray_m_uiMaxSize;
+    uint32_t PathArray_m_uiSize;
     uint32_t unk18;
     uint32_t unk1c;
     void* vtable20;
     void* unk28;
 };
 
-extern "C" void BGSCameraPathManager_dtor(NiTArray* self)
+extern "C" void BGSCameraPathManager_dtor(BGSCameraPathManager* self)
 {
     self->vtable20 = &NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable;
     NiFree_NiMemoryDefines(self->unk28);
-    void* ptr = self->unk08;
+    void* ptr = self->PathArray_m_pBase;
     self->vtable = &NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
     NiFree_NiMemoryDefines(ptr);
 }
@@ -153,7 +153,7 @@ struct CameraPathObj {
     void* vtable;
 };
 
-struct CameraPathOwner {
+struct BGSCameraPathManager {
     int unk00;
     int unk04;
     int unk08;
@@ -180,7 +180,7 @@ void NiFormArray_InsertFormAt(void*, int, void*);
 typedef void (*SetPathFn)(void*, int, bool);
 typedef void (*LoadPathFn)(void*, const char*);
 
-void BGSCameraPathManager_CreateDefaultPath(CameraPathOwner* owner)
+void BGSCameraPathManager_CreateDefaultPath(BGSCameraPathManager* owner)
 {
     if (BGSCameraPathManager_pDefaultPath == nullptr) {
         CameraPathObj* path;
@@ -271,25 +271,25 @@ void BGSCameraPathManager::AddLoadedPath(BGSCameraPath* apPath)
 
 // @f4 0x1404a2010
 namespace ns_BGSCameraPathManager_InitLoadedPaths {
-struct CameraShot
+struct BGSCameraPath
 {
     void* vtable;
-    void* formSource;
-    uint32_t flags;
+    void* SourceFiles;
+    uint32_t iFormFlags;
 
     bool IsInitialized() const
     {
-        return (flags & 8) ? true : false;
+        return (iFormFlags & 8) ? true : false;
     }
 };
 
-void TESForm_InitItem(CameraShot* shot);
-bool BGSCameraPath_InitParents(CameraShot* shot, bool linkNextShot);
+void TESForm_InitItem(BGSCameraPath* shot);
+bool BGSCameraPath_InitParents(BGSCameraPath* shot, bool linkNextShot);
 
 struct CameraShotArray
 {
     void* vtable;
-    CameraShot** entries;
+    BGSCameraPath** entries;
     uint16_t capacity;
     uint16_t length;
     uint16_t count;
@@ -306,10 +306,10 @@ struct CameraShotArray
 };
 void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(CameraShotArray* shots);
 
-struct CameraRegistry
+struct BGSCameraPathManager
 {
     void* vtable;
-    void* pathData;
+    void* PathArray_m_pBase;
     void* shotData;
     void* sourceData;
     CameraShotArray shots;
@@ -317,12 +317,12 @@ struct CameraRegistry
     void BGSCameraPathManager_InitLoadedPaths();
 };
 
-void CameraRegistry::BGSCameraPathManager_InitLoadedPaths()
+void BGSCameraPathManager::BGSCameraPathManager_InitLoadedPaths()
 {
     const uint32_t length = shots.length;
     for (uint32_t index = 0; index < length; ++index)
     {
-        CameraShot* shot = shots.entries[index];
+        BGSCameraPath* shot = shots.entries[index];
         if (shot && !shot->IsInitialized())
         {
             TESForm_InitItem(shot);
@@ -455,30 +455,30 @@ struct BGSCameraPath
     BGSCameraPath* previousPath;
 };
 
-struct CameraPathCollection
+struct BGSCameraPathManager
 {
     void* allocator;
-    BGSCameraPath** paths;
-    uint32_t capacity;
-    uint32_t count;
+    BGSCameraPath** PathArray_m_pBase;
+    uint32_t PathArray_m_uiMaxSize;
+    uint32_t PathArray_m_uiSize;
     CameraContext* selectionContext;
     CameraTarget* dialogueSubject;
-    CameraTarget* dialogueTarget;
+    CameraTarget* LoadedPathArray_m_pBase;
     CameraTarget* previousTarget;
-    CameraTarget* activeTarget;
+    CameraTarget* pEvaluatingActionRef;
 };
 
-BGSCameraPath* NiFormArray_GetFormAt(CameraPathCollection* collection, uint32_t index);
+BGSCameraPath* NiFormArray_GetFormAt(BGSCameraPathManager* collection, uint32_t index);
 BGSCameraPath* BGSCameraPath_GetCameraPathToPlay(BGSCameraPath* path, CameraTarget* target, CameraContext* context);
 bool BGSCameraPath_GetAllowNoShots(const BGSCameraPath* path);
 
-BGSCameraPath* BGSCameraPathManager_GetCameraPathToPlay(CameraPathCollection* collection, CameraTarget* target, CameraContext* context, uint32_t* selection)
+BGSCameraPath* BGSCameraPathManager_GetCameraPathToPlay(BGSCameraPathManager* collection, CameraTarget* target, CameraContext* context, uint32_t* selection)
 {
-    collection->activeTarget = target;
+    collection->pEvaluatingActionRef = target;
     BGSCameraPath* selected = nullptr;
     if (target)
     {
-        const uint32_t count = collection->count;
+        const uint32_t count = collection->PathArray_m_uiSize;
         bool searching = true;
         for (uint32_t index = 0; index < count && searching; ++index)
         {
@@ -501,7 +501,7 @@ BGSCameraPath* BGSCameraPathManager_GetCameraPathToPlay(CameraPathCollection* co
     {
         *selection = 0;
     }
-    collection->activeTarget = nullptr;
+    collection->pEvaluatingActionRef = nullptr;
     return selected;
 }
 }   // namespace ns_BGSCameraPathManager_GetCameraPathToPlay

@@ -229,25 +229,25 @@ void BSAttachRefController::Update(NiUpdateData& UpdateData)
 
 // @f4 0x1401c9100
 namespace ns_BSAttachRefController_SetParent {
-struct RefCounted2 {
+struct TESObjectREFR {
     uint8_t unk00[0x28];
     volatile long refCount;
 };
 
-struct Cls {
+struct BSAttachRefController {
     uint8_t unk00[0x90];
-    RefCounted2* unk90;
-    RefCounted* unk98;
+    TESObjectREFR* spParentRef;
+    RefCounted* spParentNode;
 };
 
-extern "C" void BSAttachRefController_SetParent(Cls* self, RefCounted2* a, RefCounted* b)
+extern "C" void BSAttachRefController_SetParent(BSAttachRefController* self, TESObjectREFR* a, RefCounted* b)
 {
-    RefCounted* rcx = self->unk98;
+    RefCounted* rcx = self->spParentNode;
     if (rcx != b) {
         if (b != nullptr) {
             _InterlockedIncrement(&b->refCount);
         }
-        self->unk98 = b;
+        self->spParentNode = b;
         if (rcx != nullptr) {
             long count28 = _InterlockedDecrement(&rcx->refCount);
             if (count28 == 0) {
@@ -256,12 +256,12 @@ extern "C" void BSAttachRefController_SetParent(Cls* self, RefCounted2* a, RefCo
             }
         }
     }
-    RefCounted2* rcx2 = self->unk90;
+    TESObjectREFR* rcx2 = self->spParentRef;
     if (rcx2 != a) {
         if (a != nullptr) {
             _InterlockedIncrement(&a->refCount);
         }
-        self->unk90 = a;
+        self->spParentRef = a;
         if (rcx2 != nullptr) {
             RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rcx2) + 0x20);
             long old = _InterlockedDecrement(&rc->refCount);
@@ -302,17 +302,17 @@ void LocalD::BSAttachRefController_SetOffset(const LocalS* src)
 namespace ns_BSAttachRefController_TargetIsRequiredType {
 struct Node;
 
-struct Child
+struct NiObjectNET
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual Node* unknown010();
 };
 
-struct Object
+struct BSAttachRefController
 {
     uint8_t unknown000[0x38];
-    Child* unknown038;
+    NiObjectNET* m_pkTarget;
 };
 
 struct Node
@@ -323,9 +323,9 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool BSAttachRefController_TargetIsRequiredType(Object* object)
+bool BSAttachRefController_TargetIsRequiredType(BSAttachRefController* object)
 {
-    Child* child = object->unknown038;
+    NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
     Node* node = child->unknown010();
@@ -518,13 +518,13 @@ struct RefCounted {
     long refCount;                    // offset 8
 };
 
-struct Owner {
+struct BSAttachRefController {
     char before[0x90];
-    RefCounted* weakRef;              // offset 0x90
-    RefCounted* strongRef;            // offset 0x98
+    RefCounted* spParentRef;              // offset 0x90
+    RefCounted* spParentNode;            // offset 0x98
 };
 
-extern "C" void NiTimeController_dtor(Owner* self);
+extern "C" void NiTimeController_dtor(BSAttachRefController* self);
 
 // Small wrappers around the interlocked primitives, as used by the engine's
 // refcount helpers.
@@ -538,14 +538,14 @@ inline long addRefCount(volatile long* count, long amount) {
     return _InterlockedExchangeAdd(count, previous);
 }
 
-void BSAttachRefController_dtor(Owner* self) {
+void BSAttachRefController_dtor(BSAttachRefController* self) {
     long adjustment = -1;
-    RefCounted* strong = self->strongRef;
+    RefCounted* strong = self->spParentNode;
     if (strong) {
         if (decRefCount(&strong->refCount) == 0)
             strong->release();
     }
-    RefCounted* weak = self->weakRef;
+    RefCounted* weak = self->spParentRef;
     if (weak) {
         RefCounted* object = (RefCounted*)((char*)weak + 0x20);
         if (((addRefCount(&object->refCount, adjustment) - 1) & 0x3ff) == 0)
@@ -557,26 +557,26 @@ void BSAttachRefController_dtor(Owner* self) {
 
 // @f4 0x1401c9750
 namespace ns_BSAttachRefController_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct BSAttachRefController;
+struct NiAVObject;
+struct TESObjectREFR;
 struct Object4;
 
-struct Object
+struct BSAttachRefController
 {
     uint8_t pad0[0x90];
-    Object3* m90; // +0x90
-    Object2* m98; // +0x98
+    TESObjectREFR* spParentRef; // +0x90
+    NiAVObject* spParentNode; // +0x98
 };
 
-struct Object2
+struct NiAVObject
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct TESObjectREFR
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -596,21 +596,21 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* NiTimeController_dtor(void*);
 
-void* BSAttachRefController_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSAttachRefController_scalar_deleting_dtor(BSAttachRefController* apArg1, int apArg2)
 {
-    if (apArg1->m98 != 0)
+    if (apArg1->spParentNode != 0)
     {
-        Object2* value = apArg1->m98;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m98->m8);
+        NiAVObject* value = apArg1->spParentNode;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spParentNode->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1(apArg2);
         }
     }
     int value6 = -1;
-    if (apArg1->m90 != 0)
+    if (apArg1->spParentRef != 0)
     {
-        Object4* sub = (Object4*)&apArg1->m90->m20;
+        Object4* sub = (Object4*)&apArg1->spParentRef->m20;
         long result2 = _InterlockedDecrement((long*)&sub->m8);
         if (((result2) & 0x3ff) == 0)
         {
@@ -643,51 +643,51 @@ const NiRTTI* BSAttachRefController::GetRTTI() const
 // @f4 0x1401c9820
 namespace ns_NiAVObject_GetSelectiveUpdateTransforms {
 // An object with packed flags at +0x108.  src: reasoned name
-struct Flags {
+struct NiAVObject {
     char unknown000[0x108];
-    uint64_t bits;
+    uint64_t m_uFlags;
 
     uint32_t NiAVObject_GetSelectiveUpdateTransforms() const;
 };
 
 // The 1-bit field at bit 2.
-uint32_t Flags::NiAVObject_GetSelectiveUpdateTransforms() const
+uint32_t NiAVObject::NiAVObject_GetSelectiveUpdateTransforms() const
 {
-    return (bits >> 2) & 1;
+    return (m_uFlags >> 2) & 1;
 }
 }   // namespace ns_NiAVObject_GetSelectiveUpdateTransforms
 
 // @f4 0x1401c9830
 namespace ns_NiAVObject_GetTransIsIdentity {
-struct Flags
+struct NiAVObject
 {
 	char pad00[0x108];
-	unsigned __int64 uiFlags;
+	unsigned __int64 m_uFlags;
 };
 
-unsigned int NiAVObject_GetTransIsIdentity(const Flags* apThis)
+unsigned int NiAVObject_GetTransIsIdentity(const NiAVObject* apThis)
 {
-	return static_cast<unsigned int>((apThis->uiFlags >> 45) & 0x1);
+	return static_cast<unsigned int>((apThis->m_uFlags >> 45) & 0x1);
 }
 }   // namespace ns_NiAVObject_GetTransIsIdentity
 
 // @f4 0x1401c9840
 namespace ns_NiTimeController_SetComputeScaledTime {
 // An object with 16-bit flags at +0x10.  src: reasoned name
-struct Flags {
+struct NiTimeController {
     char unknown000[0x10];
-    uint16_t bits;
+    uint16_t m_uFlags;
 
     void NiTimeController_SetComputeScaledTime(bool on);
 };
 
 // Turns flag 0x40 on or off.
-void Flags::NiTimeController_SetComputeScaledTime(bool on)
+void NiTimeController::NiTimeController_SetComputeScaledTime(bool on)
 {
     if (on)
-        bits |= 0x40;
+        m_uFlags |= 0x40;
     else
-        bits &= ~0x40;
+        m_uFlags &= ~0x40;
 }
 }   // namespace ns_NiTimeController_SetComputeScaledTime
 

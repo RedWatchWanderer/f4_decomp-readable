@@ -13,9 +13,9 @@
 
 // @f4 0x141ece160
 namespace ns_hkbComputeDirectionModifier_ctor {
-struct Object;
+struct hkbComputeDirectionModifier;
 
-struct Object
+struct hkbComputeDirectionModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
@@ -33,7 +33,7 @@ extern __m128 g_vectorfConstants_2_m128_f32_0;
 extern unsigned char hkbComputeDirectionModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbComputeDirectionModifier_ctor(Object* apArg1)
+void* hkbComputeDirectionModifier_ctor(hkbComputeDirectionModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x44);
     apArg1->m50 = 1;
@@ -52,7 +52,7 @@ namespace ns_hkbComputeDirectionModifier_ctor_2 {
 // Stand-in for the Havok object layout (src: PC_PDB_2019 0x141ece1c0).
 // Offsets match hkbComputeDirectionModifier: base data, one modifier byte at
 // +0x50, then the copy-constructed fields from +0x60 onward.
-struct __declspec(align(16)) Ctx {
+struct __declspec(align(16)) hkbComputeDirectionModifier {
     char m_base[0x50];
     unsigned char m_modifierFlag;
     char m_pad[0x0f];
@@ -77,7 +77,7 @@ extern "C" {
     void hkString_memCpy(void* dst, const void* src, int count);
 }
 
-extern "C" Ctx* hkbComputeDirectionModifier_ctor_2(Ctx* self, const Ctx* that)
+extern "C" hkbComputeDirectionModifier* hkbComputeDirectionModifier_ctor_2(hkbComputeDirectionModifier* self, const hkbComputeDirectionModifier* that)
 {
     hkbNode_ctor(self, that);
     *(char**)self = hkbModifier_vftable;

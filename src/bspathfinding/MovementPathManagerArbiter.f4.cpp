@@ -424,15 +424,15 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void* AllocateDefaultAlignedBytes(size_t size);
 
 // A block whose reference count sits at 0x00.
-struct UnknownData
+struct BSPathingSolution
 {
-    long refCount;
+    long uiRefCount;
 };
 
 // A reference-counted object (0x38 bytes) whose count sits at 0x00.
-struct UnknownShared
+struct BSActorPathingMessageQueue
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct UnknownHandle
@@ -440,11 +440,11 @@ struct UnknownHandle
     void* object;
 };
 
-void BSPathingSolution_dtor(UnknownData* data);
-UnknownShared* BSActorPathingMessageQueue_ctor(void* memory);
-void BSActorPathingMessageQueue_scalar_deleting_dtor(UnknownShared* shared, uint32_t flags);
+void BSPathingSolution_dtor(BSPathingSolution* data);
+BSActorPathingMessageQueue* BSActorPathingMessageQueue_ctor(void* memory);
+void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue* shared, uint32_t flags);
 void* BSPathManager_QInstance();
-bool BSPathManager_BuildPath(void* manager, UnknownHandle* handle, UnknownShared** shared, bool flag);
+bool BSPathManager_BuildPath(void* manager, UnknownHandle* handle, BSActorPathingMessageQueue** shared, bool flag);
 
 class UnknownOwner
 {
@@ -477,7 +477,7 @@ public:
     virtual bool UnkC8(UnknownHandle* handle);
 };
 
-class UnknownListener
+class IMovementPathManagerDataTracker
 {
 public:
     virtual void Unk00();
@@ -503,30 +503,30 @@ public:
     virtual void MovementPathManagerArbiter_ForceRepath();
 };
 
-class Unknown;
-void MovementPathManagerArbiter_ClearPath(Unknown* object, bool flag);
+class MovementPathManagerArbiter;
+void MovementPathManagerArbiter_ClearPath(MovementPathManagerArbiter* object, bool flag);
 
-class Unknown : public UnknownBaseA, public UnknownBaseB
+class MovementPathManagerArbiter : public UnknownBaseA, public UnknownBaseB
 {
 public:
     virtual void MovementPathManagerArbiter_ForceRepath();
 
 
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pAgentsA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pRegisterInterface;
     int state;
     UnknownHandle handle;
-    UnknownData* data;
-    UnknownShared* shared;
+    BSPathingSolution* spPath;
+    BSActorPathingMessageQueue* shared;
     BSReadWriteLock lock;
     uint64_t unk70;
-    UnknownListener* listener;
+    IMovementPathManagerDataTracker* listener;
 };
 
-void Unknown::MovementPathManagerArbiter_ForceRepath()
+void MovementPathManagerArbiter::MovementPathManagerArbiter_ForceRepath()
 {
     BSAutoWriteLock guard(&lock);
     if (!handle.object)
@@ -537,23 +537,23 @@ void Unknown::MovementPathManagerArbiter_ForceRepath()
         switch (state) {
         case 1: {
             void* memory = AllocateDefaultAlignedBytes(0x38);
-            UnknownShared* created = memory ? BSActorPathingMessageQueue_ctor(memory) : nullptr;
-            UnknownShared* old = shared;
+            BSActorPathingMessageQueue* created = memory ? BSActorPathingMessageQueue_ctor(memory) : nullptr;
+            BSActorPathingMessageQueue* old = shared;
             if (created != old) {
                 if (created)
-                    _InterlockedIncrement(&created->refCount);
+                    _InterlockedIncrement(&created->uiRefCount);
                 shared = created;
-                if (old && !_InterlockedDecrement(&old->refCount))
+                if (old && !_InterlockedDecrement(&old->uiRefCount))
                     BSActorPathingMessageQueue_scalar_deleting_dtor(old, 1);
             }
         }
         case 2: {
             bool accepted = owner->UnkC8(&handle);
             Unk10(&handle);
-            UnknownData* held = data;
+            BSPathingSolution* held = spPath;
             if (held) {
-                data = nullptr;
-                if (!_InterlockedDecrement(&held->refCount)) {
+                spPath = nullptr;
+                if (!_InterlockedDecrement(&held->uiRefCount)) {
                     BSPathingSolution_dtor(held);
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -568,10 +568,10 @@ void Unknown::MovementPathManagerArbiter_ForceRepath()
         }
         }
     }
-    UnknownData* held = data;
+    BSPathingSolution* held = spPath;
     if (held) {
-        data = nullptr;
-        if (!_InterlockedDecrement(&held->refCount)) {
+        spPath = nullptr;
+        if (!_InterlockedDecrement(&held->uiRefCount)) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

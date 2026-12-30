@@ -664,20 +664,20 @@ public:
 extern SettingT<INISettingCollection> uPlayBinkMenuSkipWindow;
 
 // A playing Bink movie.  src: reasoned (the field the player reads)
-struct BinkMovie {
+struct Movie {
     uint8_t pad00[0x30];
-    unsigned int frameCount;      // +30
+    unsigned int ePlayingState;      // +30
 };
 
 // Plays Bink movies.  src: PC_PDB_2019 (class name); layout src: reasoned
 class MoviePlayer {
 public:
     // Whether a movie is playing.  src: reasoned
-    bool IsPlaying() const { return movie && movie->frameCount && !paused; }
+    bool IsPlaying() const { return movie && movie->ePlayingState && !paused; }
 
     virtual ~MoviePlayer();
     uint8_t pad08[0x10];
-    BinkMovie* movie;             // +18
+    Movie* movie;             // +18
     uint8_t pad20[0x21];
     bool paused;                  // +41
 };
@@ -741,8 +741,8 @@ public:
     };
 };
 
-struct Object {
-    virtual ~Object();
+struct UIMessage {
+    virtual ~UIMessage();
 };
 
 struct SmallArray {
@@ -750,14 +750,14 @@ struct SmallArray {
     BSTArrayBase base;
 };
 
-struct Container {
+struct UIMessageQueue {
     char field_000[8];
-    SmallArray array;
+    SmallArray MessagesA;
     BSSpinLock lock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spin);
-void UIMessage_SetMenuAndType(Object* object, void* source, int count);
+void UIMessage_SetMenuAndType(UIMessage* object, void* source, int count);
 
 struct SpinLockGuard {
     BSSpinLock* lock;
@@ -771,17 +771,17 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue_AddMessage_nsPlayBinkMenu_InitDataMessage(Container* self, void* source, int count, Object** objectSlot)
+void UIMessageQueue_AddMessage_nsPlayBinkMenu_InitDataMessage(UIMessageQueue* self, void* source, int count, UIMessage** objectSlot)
 {
     SpinLockGuard guard(&self->lock);
     UIMessage_SetMenuAndType(*objectSlot, source, count);
-    Object* object = *objectSlot;
+    UIMessage* object = *objectSlot;
     *objectSlot = 0;
-    SmallArray* array = &self->array;
+    SmallArray* array = &self->MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
-    Object** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<Object**>(&array->allocator.localData) : static_cast<Object**>(array->allocator.heapData);
-    Object** slot = &data[index];
+    UIMessage** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<UIMessage**>(&array->allocator.localData) : static_cast<UIMessage**>(array->allocator.heapData);
+    UIMessage** slot = &data[index];
     if (slot)
         *slot = object;
     else if (object)

@@ -366,7 +366,7 @@ struct TLSAutoTag {
     }
 };
 
-struct WaitingObj {
+struct WaitingOnSoundScripts {
     volatile long refCount;
     uint32_t unk;
     uint8_t arr[0x18];
@@ -374,12 +374,12 @@ struct WaitingObj {
 
 struct Entry {
     uint64_t m_00;
-    WaitingObj* m_08;
+    WaitingOnSoundScripts* m_08;
     uint64_t m_10;
 };
 
 extern "C" {
-    void __fastcall BSTScatterTableKernel_NoOpFunctor_SoundMgrInternal(Entry* e, WaitingObj** p); // NoOpFunctor
+    void __fastcall BSTScatterTableKernel_NoOpFunctor_SoundMgrInternal(Entry* e, WaitingOnSoundScripts** p); // NoOpFunctor
     void __fastcall BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(void* arr); // ~BSTArray<SuspendedScript>
     void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* tlsIdx);
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -410,7 +410,7 @@ void SoundCallbackMgr::DropAllRunningData() {
             --n;
             if (e->m_10) {
                 BSTScatterTableKernel_NoOpFunctor_SoundMgrInternal(e, &e->m_08);
-                WaitingObj* obj = e->m_08;
+                WaitingOnSoundScripts* obj = e->m_08;
                 e->m_10 = 0;
                 if (obj && _InterlockedDecrement(&obj->refCount) == 0) {
                     BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(obj->arr);

@@ -852,19 +852,19 @@ struct Array {
 
     uint32_t Count() const { return end - begin; }
 };
-struct Pair {
-    Array* first;
-    Array* second;
+struct WritableTypeTable {
+    Array* pObjTypeMap;
+    Array* pStructTypeMap;
 };
 
 // True when either array is missing or empty.
-bool BSScript_Internal_WritableTypeTable_QEmpty(Pair* pair)
+bool BSScript_Internal_WritableTypeTable_QEmpty(WritableTypeTable* pair)
 {
-    Array* first = pair->first;
+    Array* first = pair->pObjTypeMap;
     if (!first || !first->Count()) {
         return true;
     }
-    Array* second = pair->second;
+    Array* second = pair->pStructTypeMap;
     if (!second || !second->Count()) {
         return true;
     }
@@ -913,7 +913,7 @@ uint32_t GetSecondBitFromDword(const uint32_t* value) {
 
 // @f4 0x142768300
 namespace ns_BSScript_Stack_QIsInitStack {
-struct Object
+struct Stack
 {
     char pad00[0x84];
     uint32_t state;                 // 0x84
@@ -921,7 +921,7 @@ struct Object
     bool BSScript_Stack_QIsInitStack() const;
 };
 
-bool Object::BSScript_Stack_QIsInitStack() const
+bool Stack::BSScript_Stack_QIsInitStack() const
 {
     return state - 1 <= 1;
 }
@@ -1094,25 +1094,25 @@ bool BSScript_Object_QLockedForRunning(const void* self)
 
 // @f4 0x142768470
 namespace ns_BSScript_Internal_PreSaveFunctor_QObjectCount {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    int unk10;
+struct PreSaveFunctor {
+    uint64_t rSaveLoadInterface;
+    uint64_t TheVM;
+    int uiObjectCount;
 };
 
-int BSScript_Internal_PreSaveFunctor_QObjectCount(UnkObject* self) {
-    return self->unk10;
+int BSScript_Internal_PreSaveFunctor_QObjectCount(PreSaveFunctor* self) {
+    return self->uiObjectCount;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_QObjectCount
 
 // @f4 0x142768480
 namespace ns_BSScript_Stack_QOwningTasklet {
-struct Obj {
+struct Stack {
     char m_pad_0x0[0x88];
     void* m_value;
 };
 
-void* BSScript_Stack_QOwningTasklet(Obj* self) { return self->m_value; }
+void* BSScript_Stack_QOwningTasklet(Stack* self) { return self->m_value; }
 }   // namespace ns_BSScript_Stack_QOwningTasklet
 
 // @f4 0x142768490
@@ -1302,17 +1302,17 @@ uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
 
 // @f4 0x1427685d0
 namespace ns_BSScript_Stack_QStackType {
-struct Obj {
+struct Stack {
     char m_pad_0x0[0x84];
     int m_value;
 };
 
-int BSScript_Stack_QStackType(Obj* self) { return self->m_value; }
+int BSScript_Stack_QStackType(Stack* self) { return self->m_value; }
 }   // namespace ns_BSScript_Stack_QStackType
 
 // @f4 0x1427685e0
 namespace ns_BSScript_Stack_QState {
-struct UnkObject {
+struct Stack {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1329,199 +1329,199 @@ struct UnkObject {
     int unk68;
 };
 
-int BSScript_Stack_QState(UnkObject* self) {
+int BSScript_Stack_QState(Stack* self) {
     return self->unk68;
 }
 }   // namespace ns_BSScript_Stack_QState
 
 // @f4 0x1427685f0
 namespace ns_BSScript_Internal_PreSaveFunctor_QStructCount {
-struct Object
+struct PreSaveFunctor
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint64_t rSaveLoadInterface;
+    uint64_t TheVM;
+    uint32_t uiObjectCount;
+    uint32_t uiStructCount;
 };
 
-uint32_t BSScript_Internal_PreSaveFunctor_QStructCount(Object* self)
+uint32_t BSScript_Internal_PreSaveFunctor_QStructCount(PreSaveFunctor* self)
 {
-    return self->unk14;
+    return self->uiStructCount;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_QStructCount
 
 // @f4 0x142768600
 namespace ns_BSScript_Internal_WriteArrayTableFunctor_QSuccess {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+struct WriteArrayTableFunctor {
+    uint64_t rStorage;
+    uint64_t SaveLoadInterface;
+    uint64_t TheVM;
+    uint8_t bSuccess;
 };
 
-unsigned int BSScript_Internal_WriteArrayTableFunctor_QSuccess(UnkObject* self) {
-    return self->unk18;
+unsigned int BSScript_Internal_WriteArrayTableFunctor_QSuccess(WriteArrayTableFunctor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteArrayTableFunctor_QSuccess
 
 // @f4 0x142768610
 namespace ns_BSScript_Internal_WriteArraysFunctor_QSuccess {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+struct WriteArraysFunctor {
+    uint64_t rkStorage;
+    uint64_t kSaveLoadInterface;
+    uint64_t kVM;
+    uint8_t bSuccess;
 };
 
-unsigned int BSScript_Internal_WriteArraysFunctor_QSuccess(UnkObject* self) {
-    return self->unk18;
+unsigned int BSScript_Internal_WriteArraysFunctor_QSuccess(WriteArraysFunctor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteArraysFunctor_QSuccess
 
 // @f4 0x142768620
 namespace ns_BSScript_Internal_WriteDetachedObjectTableFunctor_QSuccess {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+struct WriteDetachedObjectTableFunctor {
+    uint64_t rkStorage;
+    uint64_t kSaveLoadInterface;
+    uint64_t kVM;
+    uint8_t bSuccess;
 };
 
-unsigned int BSScript_Internal_WriteDetachedObjectTableFunctor_QSuccess(UnkObject* self) {
-    return self->unk18;
+unsigned int BSScript_Internal_WriteDetachedObjectTableFunctor_QSuccess(WriteDetachedObjectTableFunctor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteDetachedObjectTableFunctor_QSuccess
 
 // @f4 0x142768630
 namespace ns_BSScript_Internal_WriteEventRelayFunctor_QSuccess {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+struct WriteEventRelayFunctor {
+    uint64_t rkStorage;
+    uint64_t kHandleReaderWriter;
+    uint64_t kSaveLoadInterface;
+    uint8_t bSuccess;
 };
 
-unsigned int BSScript_Internal_WriteEventRelayFunctor_QSuccess(UnkObject* self) {
-    return self->unk18;
+unsigned int BSScript_Internal_WriteEventRelayFunctor_QSuccess(WriteEventRelayFunctor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteEventRelayFunctor_QSuccess
 
 // @f4 0x142768640
 namespace ns_BSScript_Internal_WriteFunctionMsgFunctor_QSuccess {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+struct WriteFunctionMsgFunctor {
+    uint64_t rkStorage;
+    uint64_t kSaveLoadInterface;
+    uint8_t bSuccess;
 };
 
-unsigned int BSScript_Internal_WriteFunctionMsgFunctor_QSuccess(UnkObject* self) {
-    return self->unk10;
+unsigned int BSScript_Internal_WriteFunctionMsgFunctor_QSuccess(WriteFunctionMsgFunctor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteFunctionMsgFunctor_QSuccess
 
 // @f4 0x142768650
 namespace ns_BSScript_Internal_WriteObjectTableEntryFunctor_QSuccess {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
+struct WriteObjectTableEntryFunctor {
+    uint64_t rkStorage;
+    uint64_t kHandleReaderWriter;
+    uint64_t kHandlePolicy;
+    uint64_t kSaveLoadInterface;
+    uint64_t kVM;
+    uint64_t kObjHandle;
+    uint8_t bSuccess;
 };
 
-unsigned int BSScript_Internal_WriteObjectTableEntryFunctor_QSuccess(UnkObject* self) {
-    return self->unk30;
+unsigned int BSScript_Internal_WriteObjectTableEntryFunctor_QSuccess(WriteObjectTableEntryFunctor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteObjectTableEntryFunctor_QSuccess
 
 // @f4 0x142768660
 namespace ns_BSScript_Internal_WriteObjectTableFunctor_QSuccess {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint8_t unk28;
+struct WriteObjectTableFunctor {
+    uint64_t rkStorage;
+    uint64_t kHandleReaderWriter;
+    uint64_t kHandlePolicy;
+    uint64_t kSaveLoadInterface;
+    uint64_t kVM;
+    uint8_t bSuccess;
 };
 
-unsigned int BSScript_Internal_WriteObjectTableFunctor_QSuccess(UnkObject* self) {
-    return self->unk28;
+unsigned int BSScript_Internal_WriteObjectTableFunctor_QSuccess(WriteObjectTableFunctor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteObjectTableFunctor_QSuccess
 
 // @f4 0x142768670
 namespace ns_BSScript_Internal_WriteObjectsFunctor_QSuccess {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
+struct WriteObjectsFunctor {
+    uint64_t rkStorage;
+    uint64_t kHandlePolicy;
+    uint64_t kVM;
+    uint64_t kSaveLoadInterface;
+    uint8_t bSuccess;
 };
 
-unsigned int BSScript_Internal_WriteObjectsFunctor_QSuccess(UnkObject* self) {
-    return self->unk20;
+unsigned int BSScript_Internal_WriteObjectsFunctor_QSuccess(WriteObjectsFunctor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteObjectsFunctor_QSuccess
 
 // @f4 0x142768680
 namespace ns_BSScript_Internal_WriteSingleObjectFunctor_QSuccess {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint8_t unk28;
+struct WriteSingleObjectFunctor {
+    uint64_t rkStorage;
+    uint64_t kHandlePolicy;
+    uint64_t kSaveLoadInterface;
+    uint64_t kVM;
+    uint64_t kObjHandle;
+    uint8_t bSuccess;
 };
 
-unsigned int BSScript_Internal_WriteSingleObjectFunctor_QSuccess(UnkObject* self) {
-    return self->unk28;
+unsigned int BSScript_Internal_WriteSingleObjectFunctor_QSuccess(WriteSingleObjectFunctor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteSingleObjectFunctor_QSuccess
 
 // @f4 0x142768690
 namespace ns_BSScript_Internal_WriteStackTableFunctor_QSuccess {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+struct WriteStackTableFunctor {
+    uint64_t rkStorage;
+    uint64_t kVM;
+    uint8_t bSuccess;
 };
 
-unsigned int BSScript_Internal_WriteStackTableFunctor_QSuccess(UnkObject* self) {
-    return self->unk10;
+unsigned int BSScript_Internal_WriteStackTableFunctor_QSuccess(WriteStackTableFunctor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteStackTableFunctor_QSuccess
 
 // @f4 0x1427686a0
 namespace ns_BSScript_Internal_WriteStacksFunctor_QSuccess {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint8_t unk28;
+struct WriteStacksFunctor {
+    uint64_t rkStorage;
+    uint64_t kHandlePolicy;
+    uint64_t kSaveLoadInterface;
+    uint64_t kVM;
+    uint64_t rkStackCallbackSaveInterface;
+    uint8_t bSuccess;
 };
 
-unsigned int BSScript_Internal_WriteStacksFunctor_QSuccess(UnkObject* self) {
-    return self->unk28;
+unsigned int BSScript_Internal_WriteStacksFunctor_QSuccess(WriteStacksFunctor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteStacksFunctor_QSuccess
 
 // @f4 0x1427686b0
 namespace ns_BSScript_Internal_WriteSuspendedStackFunctor_QSuccess {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+struct WriteSuspendedStackFunctor {
+    uint64_t rkStorage;
+    uint64_t kSaveLoadInterface;
+    uint8_t bSuccess;
 };
 
-unsigned int BSScript_Internal_WriteSuspendedStackFunctor_QSuccess(UnkObject* self) {
-    return self->unk10;
+unsigned int BSScript_Internal_WriteSuspendedStackFunctor_QSuccess(WriteSuspendedStackFunctor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_BSScript_Internal_WriteSuspendedStackFunctor_QSuccess
 
@@ -1719,12 +1719,12 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_ui
 
 // @f4 0x142768780
 namespace ns_BSScript_Array_QType {
-struct UnkObject {
+struct Array {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSScript_Array_QType(UnkObject* self) {
+void* BSScript_Array_QType(Array* self) {
     return &self->unk08;
 }
 }   // namespace ns_BSScript_Array_QType
@@ -2850,16 +2850,16 @@ void BSTScatterTableBase_KillTable_TargetList(void* contents, void (*destroy)(vo
 void BSTScatterTableKernel_NoOpFunctor_TargetList(void* item);
 
 // A BSIntrusiveRefCounted container.
-struct Shared {
-    long refCount;      // 00
+struct EventRelay {
+    long uiRefCount;      // 00
     char pad04[0xc];
     char contents[8];   // 10
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_BSScript_Internal_EventRelay_Release(Shared* shared)
+void BSTSmartPointerIntrusiveRefCount_BSScript_Internal_EventRelay_Release(EventRelay* shared)
 {
-    if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
+    if (shared != NULL && _InterlockedDecrement(&shared->uiRefCount) == 0)
     {
         BSTScatterTableBase_KillTable_TargetList(shared->contents, BSTScatterTableKernel_NoOpFunctor_TargetList, true);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2875,19 +2875,19 @@ void BSTSmartPointerIntrusiveRefCount_BSScript_Internal_EventRelay_Release(Share
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release {
 class MemoryManager;
 
-struct ReferencedResourceStorag {
+struct ScriptNode {
     volatile long referenceCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void BSScript_Internal_ScriptNode_dtor(ReferencedResourceStorag* resource);
+void BSScript_Internal_ScriptNode_dtor(ScriptNode* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ReferencedResourceStorag* resource)
+void ReleaseReferencedResourceStorage(ScriptNode* resource)
 {
     if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
         BSScript_Internal_ScriptNode_dtor(resource);
@@ -2922,17 +2922,17 @@ struct EntryTable
 	uint64_t unk00;  // 00
 };
 
-struct SharedBlock
+struct TargetList
 {
-	long refCount;     // 00
+	long uiRefCount;     // 00
 	uint32_t unk04;    // 04
 	uint64_t unk08;    // 08
 	EntryTable table;  // 10
 };
 
-void BSTSmartPointerIntrusiveRefCount_Release_BSScript(SharedBlock* a_block)
+void BSTSmartPointerIntrusiveRefCount_Release_BSScript(TargetList* a_block)
 {
-	if (a_block && _InterlockedDecrement(&a_block->refCount) == 0) {
+	if (a_block && _InterlockedDecrement(&a_block->uiRefCount) == 0) {
 		a_block->table.BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
@@ -5303,9 +5303,9 @@ struct SourceRecord {
 };
 
 // The owned portion of a destination record.
-struct Payload {
-    SharedHandle handle;   // offset 0
-    uint32_t tag;          // offset 8
+struct LoadedArrayEntry {
+    SharedHandle pArray;   // offset 0
+    uint32_t uiArraySize;          // offset 8
 };
 
 struct TargetRecord;
@@ -5318,15 +5318,15 @@ void BSTSmartPointer_operator_assign_BSScript_Array_BSTSmartPointerIntrusiveRefC
 // src: modding community
 struct TargetRecord {
     void* prefix;          // offset 0
-    Payload payload;       // offset 8
+    LoadedArrayEntry payload;       // offset 8
 
     void BSTScatterTableEntry_SetValue_Internal(SourceRecord* source);
 };
 
 void TargetRecord::BSTScatterTableEntry_SetValue_Internal(SourceRecord* source) {
-    Payload* owned = &payload;
-    BSTSmartPointer_operator_assign_BSScript_Array_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine(&owned->handle, source);
-    owned->tag = source->tag;
+    LoadedArrayEntry* owned = &payload;
+    BSTSmartPointer_operator_assign_BSScript_Array_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine(&owned->pArray, source);
+    owned->uiArraySize = source->tag;
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_Internal
 
@@ -5560,21 +5560,21 @@ struct Cls {
     void* unk1c80;
 };
 
-struct RefCounted {
+struct Stack {
     volatile long refCount;
 };
 
-struct RefCountedB {
+struct IFuncCallQuery {
     uint8_t unk00[8];
     volatile long refCount;
 };
 
-struct Pair {
-    RefCounted* first;
-    RefCountedB* second;
+struct SuspendedStack {
+    Stack* pStack;
+    IFuncCallQuery* pFuncCallQuery;
 };
 
-extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPush(Cls* self, Pair* src)
+extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPush(Cls* self, SuspendedStack* src)
 {
     void* rcx = static_cast<uint8_t*>(self->unk1c80) + 0x1200;
     void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(rcx);
@@ -5582,15 +5582,15 @@ extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128
     bool dil = (rax != nullptr);
     if (dil) {
         if (rax != nullptr) {
-            RefCounted* a = src->first;
-            *reinterpret_cast<RefCounted**>(rdx) = a;
-            RefCounted* a2 = src->first;
+            Stack* a = src->pStack;
+            *reinterpret_cast<Stack**>(rdx) = a;
+            Stack* a2 = src->pStack;
             if (a2 != nullptr) {
                 _InterlockedIncrement(&a2->refCount);
             }
-            RefCountedB* b = src->second;
-            *reinterpret_cast<RefCountedB**>(reinterpret_cast<uint8_t*>(rdx) + 8) = b;
-            RefCountedB* b2 = src->second;
+            IFuncCallQuery* b = src->pFuncCallQuery;
+            *reinterpret_cast<IFuncCallQuery**>(reinterpret_cast<uint8_t*>(rdx) + 8) = b;
+            IFuncCallQuery* b2 = src->pFuncCallQuery;
             if (b2 != nullptr) {
                 _InterlockedIncrement(&b2->refCount);
             }

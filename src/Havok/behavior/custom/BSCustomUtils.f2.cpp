@@ -87,8 +87,8 @@ extern "C" float real_c0490fdb;
 extern "C" float real_40c90fdb;
 extern "C" float real_40490fdb;
 extern "C" float real_c0c90fdb;
-struct Vec { float x, y, z; };
-float BSCustomUtils_ComputePitchOffsetBetweenVectors(const Vec* self, const Vec* from)
+struct hkVector4f { float x, y, z; };
+float BSCustomUtils_ComputePitchOffsetBetweenVectors(const hkVector4f* self, const hkVector4f* from)
 {
     float len2 = from->x * from->x + from->y * from->y;
     __m128 sv = _mm_load_ss(&len2);

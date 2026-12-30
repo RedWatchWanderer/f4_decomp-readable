@@ -35,33 +35,33 @@ namespace ns_NiLookAtInterpolator_CopyMembers {
 // src: PC_PDB_2019 0x141c3e0b0
 // NiLookAtInterpolator::CopyMembers(NiLookAtInterpolator* pkDest, NiCloningProcess& kCloning)
 
-class String {
+class BSFixedString {
 public:
-    const char* value;
+    const char* pData;
     void BSFixedString_ctor_char(const char* text);
-    void BSFixedString_operator_assign(const String& other);
+    void BSFixedString_operator_assign(const BSFixedString& other);
 };
-extern "C" String BSFixedString_QEmptyString_empty;
+extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern "C" const char str_empty[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 extern "C" int atexit(void (*)());
 
-struct Ref {
+struct NiInterpolator {
     virtual void v0();
     virtual void DeleteThis();
-    long count;
-    Ref* NiObject_Clone();
+    long m_uiRefCount;
+    NiInterpolator* NiObject_Clone();
 };
 struct Ptr {
-    Ref* value;
-    Ptr& operator=(Ref* p) {
-        Ref* old = value;
+    NiInterpolator* value;
+    Ptr& operator=(NiInterpolator* p) {
+        NiInterpolator* old = value;
         if (old != p) {
-            if (p) _InterlockedIncrement(&p->count);
+            if (p) _InterlockedIncrement(&p->m_uiRefCount);
             value = p;
             if (old) {
-                uint32_t newRefCount = _InterlockedDecrement(&old->count);
+                uint32_t newRefCount = _InterlockedDecrement(&old->m_uiRefCount);
                 if (newRefCount == 0) old->DeleteThis();
             }
         }
@@ -78,7 +78,7 @@ union Flags {
     } f;
     void SetBit(bool b, unsigned short m) { if (b) w |= m; else w &= ~m; }
 };
-struct Transform {
+struct NiQuatTransform {
     unsigned field00, field04, field08, field0c, field10, field14, field18, field1c;
 };
 class NiLookAtInterpolator {
@@ -90,8 +90,8 @@ public:
     unsigned short field1a;
     unsigned field1c;
     NiAVObject* m_pkLookAt;
-    String name;
-    Transform transform;
+    BSFixedString name;
+    NiQuatTransform transform;
     Ptr refs[3];
     void NiInterpolator_CopyMembers(NiLookAtInterpolator* dest, NiCloningProcess& clone);
     void CopyMembers(NiLookAtInterpolator* dest, NiCloningProcess& clone); // src: PC_PDB_2019 0x141c3e0b0
@@ -240,8 +240,8 @@ bool NiLookAtInterpolator::NiLookAtInterpolator_RegisterStreamables(NiStream& st
 // @f4 0x141c3e340
 namespace ns_NiLookAtInterpolator_SaveBinary {
 // Reference: saved FNV nilookatinterpolator.cpp SaveToStream; binary stream and virtual link ABI independently checked, local helper family task0849.
-struct BinaryStream {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual unsigned __int64 Write(const void*,unsigned __int64);unsigned __int64 position;void BinaryWrite(const void* p,unsigned __int64 bytes){position+=Write(p,bytes);}};
-struct Stream {
+struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual unsigned __int64 Write(const void*,unsigned __int64);unsigned __int64 position;void BinaryWrite(const void* p,unsigned __int64 bytes){position+=Write(p,bytes);}};
+struct NiStream {
 virtual void slot0();
 virtual void slot1();
 virtual void slot2();
@@ -312,7 +312,7 @@ void* field1b8;
 void* field1c0;
 void* field1c8;
 void* field1d0;
-void* field1d8;
+void* m_kGroups_ExtendedBuffer_Core_Buffer;
 void* field1e0;
 void* field1e8;
 void* field1f0;
@@ -351,28 +351,28 @@ void* field2f0;
 void* field2f8;
 void* field300;
 void* field308;
-void* field310;
+void* m_pkSearchPath;
 void* field318;
-void* field320;
+void* m_kObjects_m_pBase;
 void* field328;
 void* field330;
 void* field338;
-void* field340;
+void* m_kObjectSizes_m_pBase;
 void* field348;
 void* field350;
 void* field358;
-void* field360;
+void* m_kTopObjects_m_pBase;
 void* field368;
 void* field370;
 void* field378;
-void* field380;
+void* m_kFixedStrings_m_pBase;
 void* field388;
 void* field390;
-void* field398;
-BinaryStream* underlying;void NiStream_SaveFixedString(const void*);};
-struct Name {void* data;};struct Transform {void* field0;void* field8;void* field10;void* field18;void NiQuatTransform_SaveBinary(Stream*);};
-struct Object {void* field0;void* field8;void* field10;unsigned short flags,field1a;unsigned field1c;void* target;Name name;Transform transform;void* children[3];void NiInterpolator_SaveBinary(Stream*);void NiLookAtInterpolator_SaveBinary(Stream*);};
-void Object::NiLookAtInterpolator_SaveBinary(Stream* stream){NiInterpolator_SaveBinary(stream);stream->underlying->BinaryWrite(&flags,sizeof(flags));stream->RegisterObject(target);stream->NiStream_SaveFixedString(&name);transform.NiQuatTransform_SaveBinary(stream);for(unsigned i=0;i<3;++i)stream->RegisterObject(children[i]);}
+void* m_pkIstr;
+NiBinaryStream* m_pkOstr;void NiStream_SaveFixedString(const void*);};
+struct Name {void* data;};struct Transform {void* field0;void* field8;void* field10;void* field18;void NiQuatTransform_SaveBinary(NiStream*);};
+struct NiLookAtInterpolator {void* field0;void* field8;void* field10;unsigned short flags,field1a;unsigned field1c;void* target;Name name;Transform transform;void* children[3];void NiInterpolator_SaveBinary(NiStream*);void NiLookAtInterpolator_SaveBinary(NiStream*);};
+void NiLookAtInterpolator::NiLookAtInterpolator_SaveBinary(NiStream* stream){NiInterpolator_SaveBinary(stream);stream->m_pkOstr->BinaryWrite(&flags,sizeof(flags));stream->RegisterObject(target);stream->NiStream_SaveFixedString(&name);transform.NiQuatTransform_SaveBinary(stream);for(unsigned i=0;i<3;++i)stream->RegisterObject(children[i]);}
 }   // namespace ns_NiLookAtInterpolator_SaveBinary
 
 // @f4 0x141c3e3e0
@@ -592,7 +592,7 @@ void NiLookAtInterpolator_ProcessClone(NiLookAtInterpolator* self, NiCloningProc
 
 // @f4 0x141c3f190
 namespace ns_NiLookAtInterpolator_ResolveDependencies {
-class Stream {
+class NiAVObjectPalette {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -637,21 +637,21 @@ public:
     virtual void* Slot40(void* name);
 };
 
-struct Controller {
+struct NiLookAtInterpolator {
     char unk00[0x20];
-    void* target;    // 20
+    void* m_pkLookAt;    // 20
     char name[8];    // 28
 };
 
 // src: reasoned; resolves the target by name (slot 40 of the argument) once; false when it cannot. Name unknown.
-bool NiLookAtInterpolator_ResolveDependencies(Controller* controller, Stream* stream)
+bool NiLookAtInterpolator_ResolveDependencies(NiLookAtInterpolator* controller, NiAVObjectPalette* stream)
 {
-    if (controller->target) {
+    if (controller->m_pkLookAt) {
         return true;
     }
     void* target = stream->Slot40(controller->name);
     if (target) {
-        controller->target = target;
+        controller->m_pkLookAt = target;
         return true;
     }
     return false;
@@ -727,7 +727,7 @@ void NiLookAtInterpolator::GuaranteeTimeRange(float start, float end)
 // @f4 0x141c3f2d0
 namespace ns_NiLookAtInterpolator_GetSequenceInterpolator {
 // Reference: saved FNV nilookatinterpolator.cpp interval-clone method. Target adds null-result guard and retained child replacement; method identity unknown.
-struct Interpolator {virtual void slot0();virtual void DeleteThis();
+struct NiInterpolator {virtual void slot0();virtual void DeleteThis();
 virtual void slot2();
 virtual void slot3();
 virtual void slot4();
@@ -780,19 +780,19 @@ virtual void slot50();
 virtual void slot51();
 virtual void slot52();
 virtual void slot53();
-virtual Interpolator* GetInterval(float,float);long references;};
-struct Ptr {Interpolator* data;Ptr& operator=(Interpolator* replacement){Interpolator* old=data;if(old!=replacement){if(replacement)_InterlockedIncrement(&replacement->references);data=replacement;if(old && !_InterlockedDecrement(&old->references))old->DeleteThis();}return *this;}};
-struct Object:Interpolator {
+virtual NiInterpolator* GetInterval(float,float);long references;};
+struct Ptr {NiInterpolator* data;Ptr& operator=(NiInterpolator* replacement){NiInterpolator* old=data;if(old!=replacement){if(replacement)_InterlockedIncrement(&replacement->references);data=replacement;if(old && !_InterlockedDecrement(&old->references))old->DeleteThis();}return *this;}};
+struct NiLookAtInterpolator:NiInterpolator {
 void* field10;
 void* field18;
-void* field20;
-void* field28;
+void* m_pkLookAt;
+void* m_kLookAtName;
 void* field30;
 void* field38;
 void* field40;
 void* field48;
-Ptr children[3];Object* NiInterpolator_GetSequenceInterpolator(float,float);Object* NiLookAtInterpolator_GetSequenceInterpolator(float,float);};
-Object* Object::NiLookAtInterpolator_GetSequenceInterpolator(float start,float end){Object* result=NiInterpolator_GetSequenceInterpolator(start,end);if(result){for(int i=0;i<3;++i)if(children[i].data)result->children[i]=children[i].data->GetInterval(start,end);}return result;}
+Ptr children[3];NiLookAtInterpolator* NiInterpolator_GetSequenceInterpolator(float,float);NiLookAtInterpolator* NiLookAtInterpolator_GetSequenceInterpolator(float,float);};
+NiLookAtInterpolator* NiLookAtInterpolator::NiLookAtInterpolator_GetSequenceInterpolator(float start,float end){NiLookAtInterpolator* result=NiInterpolator_GetSequenceInterpolator(start,end);if(result){for(int i=0;i<3;++i)if(children[i].data)result->children[i]=children[i].data->GetInterval(start,end);}return result;}
 }   // namespace ns_NiLookAtInterpolator_GetSequenceInterpolator
 
 // @f4 0x141c3f380
@@ -805,9 +805,9 @@ bool NiLookAtInterpolator_AlwaysUpdate(const NiLookAtInterpolator*)
 
 // @f4 0x141c3f390
 namespace ns_NiLookAtInterpolator_SetLookAtName {
-struct Object;
+struct NiLookAtInterpolator;
 
-struct Object
+struct NiLookAtInterpolator
 {
     uint8_t pad0[0x28];
     unsigned char m28; // +0x28
@@ -815,7 +815,7 @@ struct Object
 
 void BSFixedString_operator_assign(void*);
 
-void NiLookAtInterpolator_SetLookAtName(Object* apArg1)
+void NiLookAtInterpolator_SetLookAtName(NiLookAtInterpolator* apArg1)
 {
     BSFixedString_operator_assign(&apArg1->m28);
 }
@@ -833,7 +833,7 @@ void CreateNS_NiLookAtInterpolator_Create(void)
 
 // @f4 0x141c3f470
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtInterpolator {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -841,12 +841,12 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtInterpolator(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtInterpolator(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLookAtInterpolator
 
@@ -966,13 +966,13 @@ const NiRTTI* NiLookAtInterpolator::GetRTTI() const
 
 // @f4 0x141c3f610
 namespace ns_NiLookAtInterpolator_GetRollInterpolator {
-struct GetterSelf {
+struct NiLookAtInterpolator {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
     long long value;
 };
 
 // src: reasoned - trivial 8-byte field getter at offset 0x58
-long long NiLookAtInterpolator_GetRollInterpolator(GetterSelf* self)
+long long NiLookAtInterpolator_GetRollInterpolator(NiLookAtInterpolator* self)
 {
     return self->value;
 }
@@ -980,14 +980,14 @@ long long NiLookAtInterpolator_GetRollInterpolator(GetterSelf* self)
 
 // @f4 0x141c3f620
 namespace ns_NiLookAtInterpolator_GetScaleInterpolator {
-struct GetterSelf {
+struct NiLookAtInterpolator {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
     long long unk50, unk58;
     void* value; // 0x60
 };
 
 // src: reasoned â€” returns the pointer member at +0x60.
-void* NiLookAtInterpolator_GetScaleInterpolator(GetterSelf* self)
+void* NiLookAtInterpolator_GetScaleInterpolator(NiLookAtInterpolator* self)
 {
     return self->value;
 }

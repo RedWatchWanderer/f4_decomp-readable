@@ -190,18 +190,18 @@ unsigned int BGSSceneActionStartScene_GetActionType(const BGSSceneActionStartSce
 
 // @f4 0x1402c8d10
 namespace ns_BGSSceneActionStartScene_EndAction {
-struct Object
+struct BGSSceneActionStartScene
 {
 	char pad00[0x38];
-	unsigned __int64 u38;
-	unsigned short u40;
+	unsigned __int64 pScene;
+	unsigned short usSceneStartPhase;
 };
-void BGSSceneAction_EndAction(Object* apThis);
+void BGSSceneAction_EndAction(BGSSceneActionStartScene* apThis);
 
-void BGSSceneActionStartScene_EndAction(Object* apThis)
+void BGSSceneActionStartScene_EndAction(BGSSceneActionStartScene* apThis)
 {
-	apThis->u38 = 0;
-	apThis->u40 = 0;
+	apThis->pScene = 0;
+	apThis->usSceneStartPhase = 0;
 	BGSSceneAction_EndAction(apThis);
 }
 }   // namespace ns_BGSSceneActionStartScene_EndAction
@@ -301,18 +301,18 @@ void BGSSceneActionStartScene_SaveGame(Source_1402c8df0* source, ByteBufferWrite
 
 // @f4 0x1402c8e90
 namespace ns_BGSSceneActionStartScene_Revert {
-struct Object
+struct BGSSceneActionStartScene
 {
 	char pad00[0x38];
-	unsigned __int64 u38;
-	unsigned short u40;
+	unsigned __int64 pScene;
+	unsigned short usSceneStartPhase;
 };
-void BGSSceneAction_Revert(Object* apThis);
+void BGSSceneAction_Revert(BGSSceneActionStartScene* apThis);
 
-void BGSSceneActionStartScene_Revert(Object* apThis)
+void BGSSceneActionStartScene_Revert(BGSSceneActionStartScene* apThis)
 {
-	apThis->u38 = 0;
-	apThis->u40 = 0;
+	apThis->pScene = 0;
+	apThis->usSceneStartPhase = 0;
 	BGSSceneAction_Revert(apThis);
 }
 }   // namespace ns_BGSSceneActionStartScene_Revert
@@ -688,25 +688,25 @@ Obj* BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1402c9460
 namespace ns_STARTSCENEACTIONDATA_ctor {
-struct Object;
+struct STARTSCENEACTIONDATA;
 
-struct Object
+struct STARTSCENEACTIONDATA
 {
-	unsigned __int64 u0;
-	unsigned short u8;
+	unsigned __int64 pScene;
+	unsigned short usSceneStartPhase;
 	char pad0a[0x6];
-	unsigned __int64 u10;
+	unsigned __int64 pParentQuest;
 	Member18_Object k18;
 };
 
 void TESCondition_ctor(void*);
 
-Object* STARTSCENEACTIONDATA_ctor(Object* apThis, unsigned __int64 auiArg1)
+STARTSCENEACTIONDATA* STARTSCENEACTIONDATA_ctor(STARTSCENEACTIONDATA* apThis, unsigned __int64 auiArg1)
 {
 	TESCondition_ctor(&apThis->k18);
-	apThis->u10 = auiArg1;
-	apThis->u0 = 0;
-	apThis->u8 = 0;
+	apThis->pParentQuest = auiArg1;
+	apThis->pScene = 0;
+	apThis->usSceneStartPhase = 0;
 	return apThis;
 }
 }   // namespace ns_STARTSCENEACTIONDATA_ctor
@@ -775,15 +775,15 @@ TESQuest* TESForm_DefaultFormIDResolver_TESQuest_operator_call(Context* context,
 
 // @f4 0x1402c95e0
 namespace ns_BGSSceneActionStartScene_scalar_deleting_dtor {
-struct Object;
+struct BGSSceneActionStartScene;
 
-struct Object
+struct BGSSceneActionStartScene
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
+    void* ScenesA_pBuffer; // +0x20
     uint8_t pad28[0x8];
-    int m30; // +0x30
+    int ScenesA_iSize; // +0x30
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -797,17 +797,17 @@ void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-void* BGSSceneActionStartScene_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSSceneActionStartScene_scalar_deleting_dtor(BGSSceneActionStartScene* apArg1, int apArg2)
 {
     apArg1->m0 = BGSSceneActionStartScene_vftable;
-    ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator(&apArg1->m20, 1);
-    if (apArg1->m20 != 0)
+    ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator(&apArg1->ScenesA_pBuffer, 1);
+    if (apArg1->ScenesA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m20);
-        apArg1->m30 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->ScenesA_pBuffer);
+        apArg1->ScenesA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m30);
-    BSTArrayHeapAllocator_dtor(&apArg1->m20);
+    BSTArrayBase_dtor(&apArg1->ScenesA_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->ScenesA_pBuffer);
     apArg1->m0 = BGSSceneAction_vftable;
     if ((apArg2 & 1) != 0)
     {

@@ -143,12 +143,12 @@ namespace ns_hclObjectSpaceMeshMeshDeformOperator_ctor_hkFinishLoadedObjectFlag 
 
 // The name string of a Havok object. Its out-of-line constructor (0x1414b01b0) has no bound name yet, so this
 // stand-in only forwards to it.
-struct NameString {
-    NameString() { hkStringPtr_ctor_hkFinishLoadedObjectFlag(); }
+struct hkStringPtr {
+    hkStringPtr() { hkStringPtr_ctor_hkFinishLoadedObjectFlag(); }
 
     void hkStringPtr_ctor_hkFinishLoadedObjectFlag();  // the string's constructor body
 
-    const char* text;  // 00
+    const char* m_stringAndFlag;  // 00
 };
 
 // src: RTTI (Havok cloth)
@@ -158,7 +158,7 @@ public:
     virtual ~hclOperator();
 
     uint64_t           unk08;  // 08
-    NameString   name;   // 10
+    hkStringPtr   name;   // 10
     uint32_t           type;   // 18
 };
 
@@ -257,7 +257,7 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // container heap allocator
 
-struct Element256
+struct LocalBlockPN
 {
 	uint64_t unk00;  // 00
 	uint64_t unk08;  // 08
@@ -297,7 +297,7 @@ struct Element256Array
 {
 	void hkArray_dtor_LocalBlockPN();
 
-	Element256* data;           // 00
+	LocalBlockPN* data;           // 00
 	int32_t size;               // 08
 	int32_t capacityAndFlags;   // 0C
 };
@@ -308,7 +308,7 @@ void Element256Array::hkArray_dtor_LocalBlockPN()
 	if (capacityAndFlags >= 0)
 	{
 		hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-		allocator->bufFree(data, (int32_t)((capacityAndFlags & 0x3FFFFFFF) * sizeof(Element256)));
+		allocator->bufFree(data, (int32_t)((capacityAndFlags & 0x3FFFFFFF) * sizeof(LocalBlockPN)));
 	}
 	data = 0;
 	capacityAndFlags = 0x80000000;
@@ -409,7 +409,7 @@ void hkArray_dtor_hclObjectSpaceDeformer_TwoBlendEntryBlock(hkArray48* self) {
 
 // @f4 0x141dfd3a0
 namespace ns_hclObjectSpaceDeformer_dtor {
-struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hkBaseObject_vftable[];struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};struct Object{Array a,b,c,d,e;void hclObjectSpaceDeformer_dtor();};void Object::hclObjectSpaceDeformer_dtor(){e.Clear(1);d.Clear(64);c.Clear(128);b.Clear(176);a.Clear(224);}
+struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hkBaseObject_vftable[];struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};struct hclObjectSpaceDeformer{Array a,b,c,d,e;void hclObjectSpaceDeformer_dtor();};void hclObjectSpaceDeformer::hclObjectSpaceDeformer_dtor(){e.Clear(1);d.Clear(64);c.Clear(128);b.Clear(176);a.Clear(224);}
 }   // namespace ns_hclObjectSpaceDeformer_dtor
 
 // @f4 0x141dfd4e0
@@ -490,7 +490,7 @@ struct HavokMemoryRouter
     HavokAllocator* heap;
 };
 
-struct MeshDeformOperator
+struct hclObjectSpaceMeshMeshDeformOperator
 {
     void* dispatch;
     uint16_t referenceCount;
@@ -500,9 +500,9 @@ struct MeshDeformOperator
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 
-void hclObjectSpaceMeshMeshDeformOperator_dtor(MeshDeformOperator* object);
+void hclObjectSpaceMeshMeshDeformOperator_dtor(hclObjectSpaceMeshMeshDeformOperator* object);
 
-MeshDeformOperator* hclObjectSpaceMeshMeshDeformOperator_scalar_deleting_dtor(MeshDeformOperator* object, uint32_t flags)
+hclObjectSpaceMeshMeshDeformOperator* hclObjectSpaceMeshMeshDeformOperator_scalar_deleting_dtor(hclObjectSpaceMeshMeshDeformOperator* object, uint32_t flags)
 {
     hclObjectSpaceMeshMeshDeformOperator_dtor(object);
     if (flags & 1)
@@ -610,9 +610,9 @@ void hkArrayBase_clearAndDeallocate_LocalBlockUnpackedPN(hkArray48* self, hkMemo
 
 // @f4 0x141dfd760
 namespace ns_hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate {
-struct Element { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
+struct OneBlendEntryBlock { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -622,17 +622,17 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
+    OneBlendEntryBlock* data;
     int count;
     int capacity;
-    void hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hclObjectSpaceDeformer_OneBlendEntryBlock_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(OneBlendEntryBlock));
     data = 0;
     capacity = 0x80000000;
 }

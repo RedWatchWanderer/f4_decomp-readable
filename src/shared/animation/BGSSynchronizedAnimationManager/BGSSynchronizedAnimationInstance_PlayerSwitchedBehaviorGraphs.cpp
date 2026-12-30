@@ -157,7 +157,7 @@ public:
     }
 };
 
-struct SynchronizedLeadTransform
+struct NiTransform
 {
     uint8_t kMatrixAndTranslation[0x40];
 };
@@ -173,7 +173,7 @@ public:
     uint8_t AllSceneCharactersA[0x18];
     BSReadWriteLock CharacterALock;
     CharacterData* pLeadCharacter;
-    SynchronizedLeadTransform LeadOffsetMS;
+    NiTransform LeadOffsetMS;
     float fSceneLocalTimeOffset;
     float fTotalSyncTime;
     uint32_t uiFramesSinceProcessed;

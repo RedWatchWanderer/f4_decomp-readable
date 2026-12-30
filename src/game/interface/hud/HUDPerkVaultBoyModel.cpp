@@ -48,14 +48,14 @@ struct Arena
     uint32_t m30;
 };
 
-struct Timer
+struct CountdownTimer
 {
-    void* m0;
-    void* m8;
-    uint8_t m10;
+    void* StartTime;
+    void* EndTime;
+    uint8_t IsActive;
 };
 
-struct Lock
+struct BSSpinLock
 {
     union
     {
@@ -76,8 +76,8 @@ struct HUDPerkVaultBoyModel
     uint8_t CurrentPerkVB[0x18];
     uint8_t HUDShowingVaultBoy[0x18];
     uint8_t VATSShowingAnim[0x18];
-    Timer CooldownTimer;
-    Lock DataLock;
+    CountdownTimer CooldownTimer;
+    BSSpinLock DataLock;
 };
 
 HUDPerkVaultBoyModel* HUDPerkVaultBoyModel_ctor(HUDPerkVaultBoyModel* self)
@@ -100,9 +100,9 @@ HUDPerkVaultBoyModel* HUDPerkVaultBoyModel_ctor(HUDPerkVaultBoyModel* self)
     BSTValueEventSink_ShowingPerkVaultBoyState_ctor((uint8_t*)self + 0x70);
     BSTValueEventSink_ShowingVATSCritAnim_ctor((uint8_t*)self + 0x88);
     BSTValueEventSink_ShowingDialogueSpeechChallengeAnim_ctor((uint8_t*)self + 0xa0);
-    self->CooldownTimer.m0 = zero;
-    self->CooldownTimer.m8 = zero;
-    self->CooldownTimer.m10 = (uint8_t)zero;
+    self->CooldownTimer.StartTime = zero;
+    self->CooldownTimer.EndTime = zero;
+    self->CooldownTimer.IsActive = (uint8_t)zero;
     (&self->DataLock.m0)[0] = (uint32_t)zero;
     (&self->DataLock.m4)[0] = (uint32_t)zero;
     eventSource = (void*)self->DataLock.both;
@@ -179,49 +179,49 @@ struct MessageQueue {
   Message *write, *read;
   unsigned count;
 };
-struct MessageTimer {
+struct CountdownTimer {
   unsigned long long start, end;
-  bool active;
+  bool IsActive;
 };
-struct QueuedMessageModel {
+struct HUDPerkVaultBoyModel {
   void *model;
-  MessageQueue queue;
-  MessageSlot current;
+  MessageQueue DisplayDataA;
+  MessageSlot CurrentPerkVB;
   BoolSlot general, first, third;
-  MessageTimer timer;
+  CountdownTimer CooldownTimer;
   BSSpinLock lock;
 };
 extern void BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ClearValue(MessageSlot *);
 extern void BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_SetValue(MessageSlot *, Message *);
 extern unsigned long long appTimer_uiLastTime;
 extern unsigned uPerkVaultBoyCooldownTimeMS_uValue_str;
-void HUDPerkVaultBoyModel_UpdateHUDModel(QueuedMessageModel *model) {
-  bool first = model->current.hasValue() &&
-               (model->current.value.first || model->current.value.second);
-  bool third = model->current.hasValue() && model->current.value.third;
-  bool general = model->current.hasValue() && !first && !third;
+void HUDPerkVaultBoyModel_UpdateHUDModel(HUDPerkVaultBoyModel *model) {
+  bool first = model->CurrentPerkVB.hasValue() &&
+               (model->CurrentPerkVB.value.first || model->CurrentPerkVB.value.second);
+  bool third = model->CurrentPerkVB.hasValue() && model->CurrentPerkVB.value.third;
+  bool general = model->CurrentPerkVB.hasValue() && !first && !third;
   bool showFirst = model->first.isSet();
   bool showThird = model->third.isSet();
   bool showGeneral = model->general.isSet();
   if ((first && !showFirst) || (third && !showThird) ||
       (general && !showGeneral)) {
-    BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ClearValue(&model->current);
+    BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ClearValue(&model->CurrentPerkVB);
     unsigned duration = uPerkVaultBoyCooldownTimeMS_uValue_str;
-    model->timer.start = appTimer_uiLastTime;
-    model->timer.end = appTimer_uiLastTime + duration;
-    model->timer.active = true;
+    model->CooldownTimer.start = appTimer_uiLastTime;
+    model->CooldownTimer.end = appTimer_uiLastTime + duration;
+    model->CooldownTimer.IsActive = true;
   }
-  if (model->timer.active) {
-    if (appTimer_uiLastTime >= model->timer.end)
-      model->timer.active = false;
-    if (model->timer.active)
+  if (model->CooldownTimer.IsActive) {
+    if (appTimer_uiLastTime >= model->CooldownTimer.end)
+      model->CooldownTimer.IsActive = false;
+    if (model->CooldownTimer.IsActive)
       return;
   }
-  if (!model->current.hasValue()) {
+  if (!model->CurrentPerkVB.hasValue()) {
     QueueLock guard(model->lock);
-    if (model->queue.count) {
-      BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_SetValue(&model->current, model->queue.read);
-      MessageQueue &queue = model->queue;
+    if (model->DisplayDataA.count) {
+      BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_SetValue(&model->CurrentPerkVB, model->DisplayDataA.read);
+      MessageQueue &queue = model->DisplayDataA;
       BSFixedString_dtor(&queue.read->text);
       if (++queue.read >= queue.head->messages + 32) {
         MessageQueue::Page *next = queue.head->next;
@@ -257,34 +257,34 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Item {
-    void* str;
-    void* ptr8;
-    uint8_t b10;
-    uint8_t b11;
-    uint8_t b12;
+struct HUDPerkVaultBoyData {
+    void* SwfName;
+    void* pSoundForm;
+    uint8_t VATSCritAppliedAnim;
+    uint8_t VATSCritFilledAnim;
+    uint8_t DialogueSpeechChallengeAnim;
 };
 
-struct Obj {
+struct HUDPerkVaultBoyModel {
     uint8_t unk00[8];
     uint8_t sub8[0xc8];
     BSSpinLock lock;
 };
 
 extern "C" {
-Item* BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve(void* sub8);
+HUDPerkVaultBoyData* BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve(void* sub8);
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
 
-void* HUDPerkVaultBoyModel_ProcessEvent(Obj* self, const Item* src) {
+void* HUDPerkVaultBoyModel_ProcessEvent(HUDPerkVaultBoyModel* self, const HUDPerkVaultBoyData* src) {
     LockGuard guard(&self->lock);
-    Item* dst = BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve(self->sub8);
+    HUDPerkVaultBoyData* dst = BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve(self->sub8);
     if (dst) {
-        BSFixedString_ctor_2(&dst->str, &src->str);
-        dst->ptr8 = src->ptr8;
-        dst->b10 = src->b10;
-        dst->b11 = src->b11;
-        dst->b12 = src->b12;
+        BSFixedString_ctor_2(&dst->SwfName, &src->SwfName);
+        dst->pSoundForm = src->pSoundForm;
+        dst->VATSCritAppliedAnim = src->VATSCritAppliedAnim;
+        dst->VATSCritFilledAnim = src->VATSCritFilledAnim;
+        dst->DialogueSpeechChallengeAnim = src->DialogueSpeechChallengeAnim;
     }
     return 0;
 }
@@ -3056,23 +3056,23 @@ struct Cls {
     uint32_t unk30;
 };
 
-struct Node {
+struct HUDPerkVaultBoyData {
     uint8_t unk00[8];
-    uint64_t unk08;
-    uint8_t unk10;
-    uint8_t unk11;
-    uint8_t unk12;
+    uint64_t pSoundForm;
+    uint8_t VATSCritAppliedAnim;
+    uint8_t VATSCritFilledAnim;
+    uint8_t DialogueSpeechChallengeAnim;
 };
 
-extern "C" uint32_t BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Add(Cls* self, const Node* src)
+extern "C" uint32_t BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Add(Cls* self, const HUDPerkVaultBoyData* src)
 {
-    Node* node = static_cast<Node*>(BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve(self));
+    HUDPerkVaultBoyData* node = static_cast<HUDPerkVaultBoyData*>(BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve(self));
     if (node != nullptr) {
         BSFixedString_ctor_2(node, src);
-        node->unk08 = src->unk08;
-        node->unk10 = src->unk10;
-        node->unk11 = src->unk11;
-        node->unk12 = src->unk12;
+        node->pSoundForm = src->pSoundForm;
+        node->VATSCritAppliedAnim = src->VATSCritAppliedAnim;
+        node->VATSCritFilledAnim = src->VATSCritFilledAnim;
+        node->DialogueSpeechChallengeAnim = src->DialogueSpeechChallengeAnim;
     }
     return self->unk30 - 1;
 }

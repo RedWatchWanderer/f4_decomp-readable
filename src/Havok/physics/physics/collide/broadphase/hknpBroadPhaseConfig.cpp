@@ -17,16 +17,16 @@
 
 // @f4 0x141769dc0
 namespace ns_hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpBroadPhaseConfig;
 
-struct Object
+struct hknpBroadPhaseConfig
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpBroadPhaseConfig_vftable[];
 
-Object* hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hknpBroadPhaseConfig* hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag(hknpBroadPhaseConfig* apArg1)
 {
     apArg1->m0 = hknpBroadPhaseConfig_vftable;
     return apArg1;
@@ -140,19 +140,19 @@ hknpBroadPhaseConfig_Layer_ctor::hknpBroadPhaseConfig_Layer_ctor()
 
 // @f4 0x141769ef0
 namespace ns_hknpBroadPhaseConfig_ctor {
-struct Object;
+struct hknpBroadPhaseConfig;
 
-struct Object
+struct hknpBroadPhaseConfig
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hknpBroadPhaseConfig_vftable[];
 
-Object* hknpBroadPhaseConfig_ctor(Object* apArg1)
+hknpBroadPhaseConfig* hknpBroadPhaseConfig_ctor(hknpBroadPhaseConfig* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hknpBroadPhaseConfig_vftable;
     return apArg1;
 }
@@ -160,16 +160,16 @@ Object* hknpBroadPhaseConfig_ctor(Object* apArg1)
 
 // @f4 0x141769f10
 namespace ns_hknpBroadPhaseConfig_dtor {
-struct Object;
+struct hknpBroadPhaseConfig;
 
-struct Object
+struct hknpBroadPhaseConfig
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpBroadPhaseConfig_dtor(Object* apArg1)
+void* hknpBroadPhaseConfig_dtor(hknpBroadPhaseConfig* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -178,16 +178,16 @@ void* hknpBroadPhaseConfig_dtor(Object* apArg1)
 
 // @f4 0x141769f20
 namespace ns_hknpDefaultBroadPhaseConfig_dtor {
-struct Object;
+struct hknpDefaultBroadPhaseConfig;
 
-struct Object
+struct hknpDefaultBroadPhaseConfig
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpDefaultBroadPhaseConfig_dtor(Object* apArg1)
+void* hknpDefaultBroadPhaseConfig_dtor(hknpDefaultBroadPhaseConfig* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

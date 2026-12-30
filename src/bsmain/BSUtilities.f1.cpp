@@ -16,7 +16,7 @@ struct PackedFloat4 {
 
 template <int order> static __m128 permute(PackedFloat4 v) { return _mm_shuffle_ps(v, v, order); }
 
-struct BasisDirection {
+struct NiPoint4 {
     union {
         __m128 v;
         float xyz[4];
@@ -24,7 +24,7 @@ struct BasisDirection {
 
     __m128 get() const { return _mm_load_ps(xyz); }
     void put(__m128 value) { v = value; }
-    BasisDirection &normalize() {
+    NiPoint4 &normalize() {
         __m128 direction = get();
         PackedFloat4 squares = _mm_mul_ps(direction, direction);
         PackedFloat4 yz = permute<0x99>(squares);
@@ -38,14 +38,14 @@ struct BasisDirection {
         v = _mm_and_ps(unit, finite);
         return *this;
     }
-    BasisDirection crossFrom(const BasisDirection &other) const {
+    NiPoint4 crossFrom(const NiPoint4 &other) const {
         __m128 byzx = permute<0xc9>(other.v);
         __m128 azxy = permute<0xd2>(v);
         __m128 ayzx = permute<0xd2>(azxy);
         __m128 bzxy = permute<0xc9>(byzx);
         __m128 positive = _mm_mul_ps(azxy, byzx);
         __m128 negative = _mm_mul_ps(ayzx, bzxy);
-        BasisDirection result;
+        NiPoint4 result;
         result.v = _mm_and_ps(_mm_sub_ps(positive, negative), DirectX_g_XMMask3);
         return result;
     }
@@ -53,7 +53,7 @@ struct BasisDirection {
 
 class __declspec(align(16)) NiMatrix3 {
 public:
-    BasisDirection entry[3];
+    NiPoint4 entry[3];
 };
 
 class BSUtilities {
@@ -63,12 +63,12 @@ public:
 
 // src: PC_PDB_2019 0x141c93b60
 void BSUtilities::GetRotationZToVector(const NiPoint3A& arVector, NiMatrix3& arRotation) {
-    const BasisDirection &input = reinterpret_cast<const BasisDirection&>(arVector);
-    BasisDirection *axes = arRotation.entry;
-    BasisDirection seed[2];
-    BasisDirection &normal = seed[0];
-    BasisDirection &tangent = seed[1];
-    BasisDirection unit = input;
+    const NiPoint4 &input = reinterpret_cast<const NiPoint4&>(arVector);
+    NiPoint4 *axes = arRotation.entry;
+    NiPoint4 seed[2];
+    NiPoint4 &normal = seed[0];
+    NiPoint4 &tangent = seed[1];
+    NiPoint4 unit = input;
     unit.normalize();
     __m128 reversed = _mm_sub_ps(_mm_setzero_ps(), unit.get());
     _mm_store_ps(normal.xyz, unit.v);
@@ -88,9 +88,9 @@ void BSUtilities::GetRotationZToVector(const NiPoint3A& arVector, NiMatrix3& arR
     }
     // Complete the orthonormal frame from the least-aligned coordinate axis.
     tangent.normalize();
-    BasisDirection side = unit.crossFrom(tangent);
+    NiPoint4 side = unit.crossFrom(tangent);
     side.normalize();
-    BasisDirection up = unit.crossFrom(side);
+    NiPoint4 up = unit.crossFrom(side);
     up.normalize();
     __m128 r0 = up.get();
     __m128 r1 = side.get();

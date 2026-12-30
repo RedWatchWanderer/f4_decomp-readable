@@ -287,9 +287,9 @@ void ContainerMenuBase_dtor(__int64 obj)
 
 // @f4 0x140b0a800
 namespace ns_ContainerMenuBase_PreDisplay {
-struct Object;
+struct ContainerMenuBase;
 
-struct Object
+struct ContainerMenuBase
 {
     uint8_t pad0[0x2a0];
     unsigned char m8; // +0x8
@@ -297,7 +297,7 @@ struct Object
 
 void Inventory3DManager_Display(void*);
 
-void ContainerMenuBase_PreDisplay(Object* apArg1)
+void ContainerMenuBase_PreDisplay(ContainerMenuBase* apArg1)
 {
     Inventory3DManager_Display(&apArg1->m8);
 }
@@ -305,15 +305,15 @@ void ContainerMenuBase_PreDisplay(Object* apArg1)
 
 // @f4 0x140b0a820
 namespace ns_ContainerMenuBase_AdvanceMovie {
-struct FrameUpdate {
-    float elapsed;
-    float reserved;
+struct NiPoint2 {
+    float x;
+    float y;
 };
 
-struct BarterMenuState { char unknown; };
+struct Inventory3DManager { char unknown; };
 extern const float fPipboyItemRotateSpeed_uValue_str;
 extern float nsContainerMenuBase_FrameTimeDelta;
-void Inventory3DManager_RotateModel(BarterMenuState* state, const FrameUpdate& update);
+void Inventory3DManager_RotateModel(Inventory3DManager* state, const NiPoint2& update);
 
 class GameMenuBase {
     char unknown[0x2a0];
@@ -322,7 +322,7 @@ public:
 };
 
 struct BarterMenu : GameMenuBase {
-    BarterMenuState state;
+    Inventory3DManager state;
 
     void ContainerMenuBase_AdvanceMovie(float elapsed, unsigned frame);
 };
@@ -331,7 +331,7 @@ void BarterMenu::ContainerMenuBase_AdvanceMovie(float elapsed, unsigned frame)
 {
     AdvanceMovie(elapsed, frame);
     nsContainerMenuBase_FrameTimeDelta = elapsed;
-    FrameUpdate update = { fPipboyItemRotateSpeed_uValue_str * elapsed, 0.0f };
+    NiPoint2 update = { fPipboyItemRotateSpeed_uValue_str * elapsed, 0.0f };
     Inventory3DManager_RotateModel(&state, update);
 }
 }   // namespace ns_ContainerMenuBase_AdvanceMovie
@@ -542,24 +542,24 @@ struct BSAutoReadLock
     BSReadWriteLock* lock;
 };
 
-struct Entry
+struct BGSInventoryItem
 {
-    void* first;
-    void* second;
+    void* pObject;
+    void* spStackData;
 };
 
 struct Holder
 {
     char pad00[0x58];
-    Entry* entries;           // 0x58
+    BGSInventoryItem* entries;           // 0x58
     uint32_t capacity;                  // 0x60
     char pad64[4];
     uint32_t count;                     // 0x68
     char pad6c[0x78 - 0x6c];
     BSReadWriteLock lock;     // 0x78
 
-    Entry* begin() const { return count == 0 ? 0 : entries; }
-    Entry* end() const { return count == 0 ? 0 : entries + count; }
+    BGSInventoryItem* begin() const { return count == 0 ? 0 : entries; }
+    BGSInventoryItem* end() const { return count == 0 ? 0 : entries + count; }
 };
 
 struct Player
@@ -570,7 +570,7 @@ struct Player
 
 struct Closure
 {
-    Entry* target;
+    BGSInventoryItem* target;
     bool* found;
 };
 
@@ -588,7 +588,7 @@ Manager* TESObjectREFR_HasContainer(Player* ref) throw();
 void* BGSInventoryItem_GetScratchItem() throw();
 void TESContainer_ForEachContainerObject_lambda_b3c08ac7(Manager* manager, Visitor* visitor) throw();
 
-bool ContainerMenuBase_GetPlayerOwnsItem(Entry* target)
+bool ContainerMenuBase_GetPlayerOwnsItem(BGSInventoryItem* target)
 {
     bool found = false;
     Closure closure = { target, &found };
@@ -597,8 +597,8 @@ bool ContainerMenuBase_GetPlayerOwnsItem(Entry* target)
     if (holder)
     {
         BSAutoReadLock guard(&holder->lock);
-        Entry* it = holder->begin();
-        Entry* last = holder->end();
+        BGSInventoryItem* it = holder->begin();
+        BGSInventoryItem* last = holder->end();
         for (; it != last; ++it)
         {
             if (it == closure.target)
@@ -820,12 +820,12 @@ void ContainerMenuBase_ClampItemAmountByWeight_Owner::ContainerMenuBase_ClampIte
 
 // @f4 0x140b0c2f0
 namespace ns_ContainerMenuBase_UpdateList_Helper {
-struct Target {
+struct InventoryUserUIInterface {
     uint8_t unk00[0x78];
-    uint8_t dirty;                  // 78
+    uint8_t bEntriesInvalid;                  // 78
 };
 
-struct Source {
+struct Value {
     void* first;                    // 00
     uint64_t unk08;
     uint64_t second;                // 10
@@ -836,18 +836,18 @@ struct PointerArray {
     BSTArrayBase base;              // 10
 };
 
-struct Context {
+struct ContainerMenuBase {
     uint8_t unk000[0xf0];
     uint8_t first[0x3c];            // f0
     uint8_t second[4];              // 12c
 };
 
-void InventoryUserUIInterface_UpdateInventory_Partial_ContainerMenuBase(Target* target, PointerArray* array, uint64_t key, void* slot);
+void InventoryUserUIInterface_UpdateInventory_Partial_ContainerMenuBase(InventoryUserUIInterface* target, PointerArray* array, uint64_t key, void* slot);
 void Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* first, uint64_t second, uint32_t a, uint32_t b);
-void InventoryUserUIInterface_ClearEntries(Target* target);
-void InventoryUserUIInterface_AddEntries_ContainerMenuBase(Target* target, uint64_t key, void* slot);
+void InventoryUserUIInterface_ClearEntries(InventoryUserUIInterface* target);
+void InventoryUserUIInterface_AddEntries_ContainerMenuBase(InventoryUserUIInterface* target, uint64_t key, void* slot);
 
-void ContainerMenuBase_UpdateList_Helper(Context* context, Target* target, PointerArray* array, Source* source, uint64_t key, bool useFirst)
+void ContainerMenuBase_UpdateList_Helper(ContainerMenuBase* context, InventoryUserUIInterface* target, PointerArray* array, Value* source, uint64_t key, bool useFirst)
 {
     if (array->base.size != 0) {
         InventoryUserUIInterface_UpdateInventory_Partial_ContainerMenuBase(target, array, key, useFirst ? context->first : context->second);
@@ -860,7 +860,7 @@ void ContainerMenuBase_UpdateList_Helper(Context* context, Target* target, Point
         void* slot = useFirst ? context->first : context->second;
         InventoryUserUIInterface_ClearEntries(target);
         InventoryUserUIInterface_AddEntries_ContainerMenuBase(target, key, slot);
-        target->dirty = 0;
+        target->bEntriesInvalid = 0;
     }
 }
 }   // namespace ns_ContainerMenuBase_UpdateList_Helper
@@ -871,16 +871,16 @@ extern "C" void Inventory3DManager_StoreModelXRotation(void* self);
 extern "C" void Inventory3DManager_LoadInventoryItem_InventoryUserUIInterfaceEntry(void* self, void* ptr);
 extern "C" float nsContainerMenuBase_CurrentZoom;
 
-struct Cls {
+struct ContainerMenuBase {
     void* vtable;
 };
 
-extern "C" void ContainerMenuBase_ShowCurrent3D(Cls* self, int index, uint8_t flag)
+extern "C" void ContainerMenuBase_ShowCurrent3D(ContainerMenuBase* self, int index, uint8_t flag)
 {
     void* rbx;
     if (index != -1) {
         void** vtbl = *reinterpret_cast<void***>(self);
-        rbx = reinterpret_cast<void*(*)(Cls*, uint8_t, int)>(vtbl[0x1b])(self, flag, index);
+        rbx = reinterpret_cast<void*(*)(ContainerMenuBase*, uint8_t, int)>(vtbl[0x1b])(self, flag, index);
     } else {
         rbx = nullptr;
     }
@@ -2001,7 +2001,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -2012,7 +2012,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3a6dacf1(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3a6dacf1 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_3a6dacf1(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_3a6dacf1(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3a6dacf1(items, argument);
@@ -2063,7 +2063,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -2074,7 +2074,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3dafc956(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3dafc956 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_3dafc956(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_3dafc956(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3dafc956(items, argument);
@@ -2125,7 +2125,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -2136,7 +2136,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dfe16f1f(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dfe16f1f on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_dfe16f1f(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_dfe16f1f(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dfe16f1f(items, argument);
@@ -2145,57 +2145,57 @@ void Collection::BGSInventoryList_ForEach_lambda_dfe16f1f(void* argument)
 
 // @f4 0x140b0eed0
 namespace ns_TESContainer_ForEachContainerObject_lambda_26f6d9d0 {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
-    uint32_t limit;
+    uint32_t uiCount;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t ContainerMenuBase_lambda_dfe16f1f_operator_call(void* owner, Target* target);
+uint32_t ContainerMenuBase_lambda_dfe16f1f_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->uiCount = count < 1 ? 1 : count;
         result = ContainerMenuBase_lambda_dfe16f1f_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_26f6d9d0(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_26f6d9d0(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -2203,57 +2203,57 @@ uint32_t TESContainer_ForEachContainerObject_lambda_26f6d9d0(RecordList* list, H
 
 // @f4 0x140b0ef60
 namespace ns_TESContainer_ForEachContainerObject_lambda_3e64961e {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
-    uint32_t limit;
+    uint32_t uiCount;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t ContainerMenuBase_lambda_3a6dacf1_operator_call(void* owner, Target* target);
+uint32_t ContainerMenuBase_lambda_3a6dacf1_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->uiCount = count < 1 ? 1 : count;
         result = ContainerMenuBase_lambda_3a6dacf1_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_3e64961e(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_3e64961e(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -2275,42 +2275,42 @@ struct ContainerObject {
     TESBoundObject* pObj;
 };
 
-struct StackData {
+struct Stack {
     uint8_t pad[0x20];
     uint32_t uiCount;
 };
 
-struct ItemEntry {
+struct BGSInventoryItem {
     void* pObject;
-    StackData* pStack;
+    Stack* spStackData;
 };
 
 struct FoundCheck {
-    ItemEntry* pTarget;
+    BGSInventoryItem* pTarget;
     bool* pbFound;
 };
 
 struct ContainerFunc {
-    ItemEntry* pEntry;
+    BGSInventoryItem* pEntry;
     FoundCheck* pCheck;
 };
 
-struct LocalTESContainer {
+struct TESContainer {
     void* vtbl;
     ContainerObject** pContainerObjectsA;
     uint32_t uiNumContainerObjects;
 };
 
-ForEachResult TESContainer_ForEachContainerObject_lambda_b3c08ac7(LocalTESContainer* self, ContainerFunc& arFunc) {
+ForEachResult TESContainer_ForEachContainerObject_lambda_b3c08ac7(TESContainer* self, ContainerFunc& arFunc) {
     ForEachResult eResult = kContinue;
     for (uint32_t i = 0; i < self->uiNumContainerObjects; ++i) {
         ContainerObject* pObject = self->pContainerObjectsA[i];
         ForEachResult eLocal = kContinue;
         if (pObject) {
             uint32_t uiCount = pObject->iCount;
-            ItemEntry* pEntry = arFunc.pEntry;
+            BGSInventoryItem* pEntry = arFunc.pEntry;
             pEntry->pObject = pObject->pObj;
-            if (pEntry->pStack) pEntry->pStack->uiCount = uiCount < 1u ? 1u : uiCount;
+            if (pEntry->spStackData) pEntry->spStackData->uiCount = uiCount < 1u ? 1u : uiCount;
             FoundCheck* pCheck = arFunc.pCheck;
             if (arFunc.pEntry == pCheck->pTarget) *pCheck->pbFound = true;
             eLocal = (ForEachResult)!*pCheck->pbFound;
@@ -2324,57 +2324,57 @@ ForEachResult TESContainer_ForEachContainerObject_lambda_b3c08ac7(LocalTESContai
 
 // @f4 0x140b0f080
 namespace ns_TESContainer_ForEachContainerObject_lambda_d8c9897b {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
-    uint32_t limit;
+    uint32_t uiCount;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t ContainerMenuBase_lambda_3dafc956_operator_call(void* owner, Target* target);
+uint32_t ContainerMenuBase_lambda_3dafc956_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->uiCount = count < 1 ? 1 : count;
         result = ContainerMenuBase_lambda_3dafc956_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_d8c9897b(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_d8c9897b(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -2387,15 +2387,15 @@ extern "C" void* TESObjectREFR_HasContainer(void* self);
 extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_b3c08ac7(void* self, void* param);
 
-struct TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct
+struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* unkf8;
+    void* pInventoryList;
 };
 
-extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_18b0deeb(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
+extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_18b0deeb(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {
-    void* p = self->unkf8;
+    void* p = self->pInventoryList;
     if (p != nullptr) {
         BGSInventoryList_ForEach_lambda_18b0deeb(p, arFunctor);
         return;
@@ -2458,11 +2458,11 @@ public:
 };
 
 // BGSInventoryItem::Stack
-struct InventoryStack
+struct Stack
 {
     uint8_t unk00[0x10];
-    InventoryStack* nextStack;  // 10
-    ExtraDataList* extra;                // 18
+    Stack* spNextStack;  // 10
+    ExtraDataList* spExtra;                // 18
 };
 
 // Lambda: note whether a stack that is not a quest item belongs to a misc item with components.
@@ -2471,9 +2471,9 @@ struct FindScrappableStack
     TESBoundObject*& object;
     bool& found;
 
-    uint32_t operator()(InventoryStack* stack) const
+    uint32_t operator()(Stack* stack) const
     {
-        if (!stack->extra->HasQuestObjectAlias()) {
+        if (!stack->spExtra->HasQuestObjectAlias()) {
             LocalTESForm* form = object;
             TESObjectMISC* misc = (form && form->formType == TESObjectMISC::kFormType)
                 ? form->As<TESObjectMISC>() : 0;
@@ -2486,19 +2486,19 @@ struct FindScrappableStack
 };
 
 // BGSInventoryItem
-struct InventoryItem
+struct BGSInventoryItem
 {
-    TESBoundObject* object;      // 00
-    InventoryStack* stackData;   // 08
+    TESBoundObject* pObject;      // 00
+    Stack* spStackData;   // 08
 
     // ForEachStack: call the functor on each stack until it asks to stop.
     uint32_t BGSInventoryItem_ForEachStack_lambda_007edd8b(FindScrappableStack& functor) const;
 };
 
-uint32_t InventoryItem::BGSInventoryItem_ForEachStack_lambda_007edd8b(FindScrappableStack& functor) const
+uint32_t BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_007edd8b(FindScrappableStack& functor) const
 {
     uint32_t result = 1;
-    for (InventoryStack* stack = stackData; result == 1 && stack; stack = stack->nextStack) {
+    for (Stack* stack = spStackData; result == 1 && stack; stack = stack->spNextStack) {
         result = functor(stack);
     }
     return result;
@@ -2981,14 +2981,14 @@ void BSGFxObject_make_unique_ptr_char_60(Object** slot, char* source, void* argu
 
 // @f4 0x140b100c0
 namespace ns_BSGFxObject_make_unique_ptr_Movie_22 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -3009,7 +3009,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_22(Holder* target, void* first, void* second)
@@ -3175,13 +3175,13 @@ extern "C" void ContainerMenuBase_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct ContainerMenuBase
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *ContainerMenuBase_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::ContainerMenuBase_scalar_deleting_dtor(unsigned int flag)
+void *ContainerMenuBase::ContainerMenuBase_scalar_deleting_dtor(unsigned int flag)
 {
     ContainerMenuBase_dtor(this);
 
@@ -3203,7 +3203,7 @@ struct Memberb0
 	char data[0xb0];
 };
 
-struct Member160
+struct BSGFxShaderFXTarget
 {
 	char data[0xb0];
 };
@@ -3213,20 +3213,20 @@ struct Member210
 	char data[0x8];
 };
 
-struct Object
+struct FXQuantityMenu
 {
 	char pad00[0xb0];
-	Memberb0 kb0;
-	Member160 k160;
-	Member210 k210;
+	Memberb0 Label_tf;
+	BSGFxShaderFXTarget Value_tf;
+	Member210 QuantityBracketHolder_mc;
 };
 void BSGFxShaderFXTarget_dtor(void* apThis);
 
-Object* ContainerMenuBase_FXQuantityMenu_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+FXQuantityMenu* ContainerMenuBase_FXQuantityMenu_scalar_deleting_dtor(FXQuantityMenu* apThis, unsigned int auiFlags)
 {
-	BSGFxShaderFXTarget_dtor(&apThis->k210);
-	BSGFxShaderFXTarget_dtor(&apThis->k160);
-	BSGFxShaderFXTarget_dtor(&apThis->kb0);
+	BSGFxShaderFXTarget_dtor(&apThis->QuantityBracketHolder_mc);
+	BSGFxShaderFXTarget_dtor(&apThis->Value_tf);
+	BSGFxShaderFXTarget_dtor(&apThis->Label_tf);
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -3263,7 +3263,7 @@ void BSTArray_TESBoundObject_BSTArrayHeapAllocator_Clear(TESBoundObjectPtrArray*
 // @f4 0x140b10560
 namespace ns_Inventory3DManager_ClearInterface3DRenderer {
 // The object whose field at +0xc0 is assigned.  src: reasoned name
-struct Owner {
+struct Inventory3DManager {
     char pad00[0xc0];
     char fieldC0;   // +0xc0
 };
@@ -3281,7 +3281,7 @@ void atexit_atonexit(void* destructor);
 void BSFixedString_operator_assign(void* destination, void* source);
 
 // Assigns the shared static name to the owner's field.  src: reasoned name
-void Inventory3DManager_ClearInterface3DRenderer(Owner* self)
+void Inventory3DManager_ClearInterface3DRenderer(Inventory3DManager* self)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -3387,14 +3387,14 @@ void BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink(RegistrationLists*
 namespace ns_Scaleform_GFx_Value_SetBoolean {
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* a, void* b, void* c);
 
-struct Cls {
+struct Value {
     void* ptr00;
     uint32_t flags08;
     uint32_t pad0c;
     uint8_t byte10;
 };
 
-extern "C" void Scaleform_GFx_Value_SetBoolean(Cls* self, uint8_t arg)
+extern "C" void Scaleform_GFx_Value_SetBoolean(Value* self, uint8_t arg)
 {
     uint32_t eax = self->flags08;
     uint8_t bit = static_cast<uint8_t>(eax >> 6) & 1;

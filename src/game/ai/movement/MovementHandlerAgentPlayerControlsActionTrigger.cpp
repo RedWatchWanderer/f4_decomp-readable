@@ -101,7 +101,7 @@ bool MovementHandlerAgentPlayerControlsAction_lambda_4b841932_operator_call(void
 
 // @f4 0x140f38d00
 namespace ns_MovementHandlerAgentPlayerControlsActionTrigger_ctor {
-struct Object
+struct MovementHandlerAgentPlayerControlsActionTrigger
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -109,10 +109,10 @@ struct Object
 	volatile unsigned int u20;
 };
 extern void* MovementHandlerAgentPlayerControlsActionTrigger_vftable_MovementAgent[];
-void MovementHandlerAgent_ctor(Object* apThis);
+void MovementHandlerAgent_ctor(MovementHandlerAgentPlayerControlsActionTrigger* apThis);
 extern void* MovementHandlerAgentPlayerControlsActionTrigger_vftable_IMovementHandlerAgent[];
 
-Object* MovementHandlerAgentPlayerControlsActionTrigger_ctor(Object* apThis)
+MovementHandlerAgentPlayerControlsActionTrigger* MovementHandlerAgentPlayerControlsActionTrigger_ctor(MovementHandlerAgentPlayerControlsActionTrigger* apThis)
 {
 	MovementHandlerAgent_ctor(apThis);
 	apThis->pVtable = MovementHandlerAgentPlayerControlsActionTrigger_vftable_MovementAgent;
@@ -194,18 +194,18 @@ public:
     FormHandle Actor_GetActorHandle();
 };
 
-class IdSource {
+class IMovementState {
 public:
     virtual void Unk00();
     virtual uint32_t GetId();
 };
 
-struct HandleWatcher {
+struct MovementHandlerAgentPlayerControlsActionTrigger {
     uint64_t unk00;
     uint64_t unk08;
-    IdSource* source;
+    IMovementState* pMovementState;
     uint64_t unk18;
-    FormHandle handle;
+    FormHandle MyHandle;
 };
 
 LinkedForm* TESForm_GetFormByNumericID(uint32_t id);
@@ -214,12 +214,12 @@ extern HandleRegistry* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 void PlayerControls_RegisterActor(HandleRegistry* registry, FormHandle* handle);
 
 // Looks up the source's form; for type 0x41 stores its handle and registers it.
-void MovementHandlerAgentPlayerControlsActionTrigger_Activate(HandleWatcher* watcher) {
-    LinkedForm* form = TESForm_GetFormByNumericID(watcher->source->GetId());
+void MovementHandlerAgentPlayerControlsActionTrigger_Activate(MovementHandlerAgentPlayerControlsActionTrigger* watcher) {
+    LinkedForm* form = TESForm_GetFormByNumericID(watcher->pMovementState->GetId());
     if (form && form->formType == 0x41) {
-        watcher->handle = form->Actor_GetActorHandle();
+        watcher->MyHandle = form->Actor_GetActorHandle();
         if (BSTSingletonSDMBase_pinstanceS_PlayerControls) {
-            PlayerControls_RegisterActor(BSTSingletonSDMBase_pinstanceS_PlayerControls, &watcher->handle);
+            PlayerControls_RegisterActor(BSTSingletonSDMBase_pinstanceS_PlayerControls, &watcher->MyHandle);
         }
     }
 }

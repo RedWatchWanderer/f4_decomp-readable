@@ -39,28 +39,28 @@ struct TrackArray
     BSTArrayBase count;
 };
 
-struct Object
+struct BGSMusicPaletteTrack
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pConditions;
     TrackArray arrays[3];
     uint32_t field60;
     uint32_t field64;
     uint32_t field68;
-    uint32_t field6c;
-    uint32_t field70;
-    uint64_t field78;
-    uint64_t field80;
+    uint32_t fDuration;
+    uint32_t fFadeOutTime;
+    uint64_t uiPlayTime;
+    uint64_t uiPauseTime;
 };
 
 extern void* BGSMusicPaletteTrack_vftable[];
 
-extern "C" void BGSMusicTrack_ctor(Object* object);
+extern "C" void BGSMusicTrack_ctor(BGSMusicPaletteTrack* object);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* storage);
 void BSTArrayBase_ctor(BSTArrayBase* count);
 
-Object* BGSMusicPaletteTrack_ctor(Object* object)
+BGSMusicPaletteTrack* BGSMusicPaletteTrack_ctor(BGSMusicPaletteTrack* object)
 {
     BGSMusicTrack_ctor(object);
     object->vtable = BGSMusicPaletteTrack_vftable;
@@ -71,13 +71,13 @@ Object* BGSMusicPaletteTrack_ctor(Object* object)
         BSTArrayBase_ctor(&array->count);
         ++array;
     } while (--index >= 0);
-    object->field6c = 0;
-    object->field70 = 0;
-    object->field78 = 0;
-    object->field80 = 0;
+    object->fDuration = 0;
+    object->fFadeOutTime = 0;
+    object->uiPlayTime = 0;
+    object->uiPauseTime = 0;
     (&object->field60)[0] = (uint32_t)-1;
     object->field64 = (uint32_t)-1;
-    Object* result = object;
+    BGSMusicPaletteTrack* result = object;
     object->field68 = (uint32_t)-1;
     return result;
 }
@@ -183,7 +183,7 @@ void BGSMusicPaletteTrack::DoUpdate()
 namespace ns_BGSMusicPaletteTrack_DoPlay {
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
-struct TimedSequence;
+struct BGSMusicPaletteTrack;
 struct SequenceItem;
 
 struct SequenceItemMethods
@@ -208,30 +208,30 @@ struct SequenceTrack
 struct TimedSequenceMethods
 {
     void* sequenceMethods[8];
-    uint32_t (*GetState)(TimedSequence* sequence);
+    uint32_t (*GetState)(BGSMusicPaletteTrack* sequence);
 };
 
-struct TimedSequence
+struct BGSMusicPaletteTrack
 {
     const TimedSequenceMethods* methods;
-    uint32_t state;
+    uint32_t eTrackStatus;
     uint32_t sequenceFlags;
-    void* owner;
+    void* pConditions;
     SequenceTrack tracks[3];
     int32_t activeIndices[3];
     void* callback;
-    uint64_t elapsed;
-    uint64_t startedAt;
+    uint64_t uiPlayTime;
+    uint64_t uiPauseTime;
 };
 
 bool BGSMusicUtil_PickRandomTrack(int32_t* selected, SequenceTrack* track, bool multiple, int32_t previous);
 
-void BGSMusicPaletteTrack_DoPlay(TimedSequence* sequence)
+void BGSMusicPaletteTrack_DoPlay(BGSMusicPaletteTrack* sequence)
 {
     const uint64_t now = GetTickCount64();
     if (sequence->methods->GetState(sequence) == 2)
     {
-        sequence->elapsed += now - sequence->startedAt;
+        sequence->uiPlayTime += now - sequence->uiPauseTime;
     }
     else
     {
@@ -243,7 +243,7 @@ void BGSMusicPaletteTrack_DoPlay(TimedSequence* sequence)
             activeIndex = BGSMusicUtil_PickRandomTrack(&selected, &sequence->tracks[index], multiple, activeIndex)
                 ? selected : -1;
         }
-        sequence->elapsed = now;
+        sequence->uiPlayTime = now;
     }
 
     for (uint32_t index = 0; index < 3; ++index)
@@ -255,7 +255,7 @@ void BGSMusicPaletteTrack_DoPlay(TimedSequence* sequence)
             item->methods->Start(item);
         }
     }
-    sequence->state = 1;
+    sequence->eTrackStatus = 1;
 }
 }   // namespace ns_BGSMusicPaletteTrack_DoPlay
 
@@ -473,29 +473,29 @@ struct Entry
     uint8_t unknown008[0x10];
 };
 
-struct Source
+struct FinishFunctor
 {
-    uint8_t flag;
+    uint8_t bImmediate;
     uint8_t unknown001[3];
-    float value;
+    float fFadeTime;
 };
 
-struct Object
+struct BGSMusicPaletteTrack
 {
     uint8_t unknown000[0x18];
     Entry entries[3];
     uint32_t indices[3];
 };
 
-void BGSMusicPaletteTrack_ForEachPlayingSubTrack_FinishFunctor(Object* object, const Source* source)
+void BGSMusicPaletteTrack_ForEachPlayingSubTrack_FinishFunctor(BGSMusicPaletteTrack* object, const FinishFunctor* source)
 {
     for (uint32_t i = 0; i < 3; ++i)
     {
         uint32_t index = object->indices[i];
         if ((int32_t)index >= 0)
         {
-            uint8_t flag = source->flag;
-            float value = source->value;
+            uint8_t flag = source->bImmediate;
+            float value = source->fFadeTime;
             Entry* entry = &object->entries[i];
             Element* element = entry->elements[index];
             element->unknown020(flag, value);
@@ -582,7 +582,7 @@ void BGSMusicPaletteTrack_ForEachPlayingSubTrack_PlayFunctor(ComponentOwner* own
 // @f4 0x1404b7320
 namespace ns_BGSMusicPaletteTrack_ForEachSubTrack_InitTrackFunctor {
 struct PluginFile;
-struct TrackLoadContext
+struct InitTrackFunctor
 {
     void* fileGroup;
 };
@@ -634,7 +634,7 @@ struct TrackArray
     }
 };
 
-struct TrackCollection
+struct BGSMusicPaletteTrack
 {
     MusicTrack track;
     TrackArray layers[3];
@@ -655,7 +655,7 @@ inline MusicTrackForm* ResolveTrack(MusicTrackForm* form, void* fileGroup)
     return form;
 }
 
-void BGSMusicPaletteTrack_ForEachSubTrack_InitTrackFunctor(TrackCollection* collection, const TrackLoadContext* context)
+void BGSMusicPaletteTrack_ForEachSubTrack_InitTrackFunctor(BGSMusicPaletteTrack* collection, const InitTrackFunctor* context)
 {
     for (size_t layer = 0; layer < 3; ++layer)
     {
@@ -971,10 +971,10 @@ void BSTScatterTableBase_dtor_BSIMusicTrack(Owner* owner) {
 
 // @f4 0x1404b7ac0
 namespace ns_BGSMusicPaletteTrack_dtor {
-struct Object;
+struct BGSMusicPaletteTrack;
 struct Object2;
 
-struct Object
+struct BGSMusicPaletteTrack
 {
     uint8_t pad0[0x60];
     unsigned char m60; // +0x60
@@ -993,7 +993,7 @@ void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(Object2*);
 void BSTArrayHeapAllocator_dtor(Object2*);
 
-void BGSMusicPaletteTrack_dtor(Object* apArg1)
+void BGSMusicPaletteTrack_dtor(BGSMusicPaletteTrack* apArg1)
 {
     Object2* sub = (Object2*)&apArg1->m60;
     int cur2 = 2;

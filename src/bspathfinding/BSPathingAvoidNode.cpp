@@ -119,9 +119,9 @@ float BSPathingAvoidNodeArray::GetCostForPoint(const NiPoint3& arPoint) const
 
 // @f4 0x142519b10
 namespace ns_BSTArray_CopyTo_BSPathingAvoidNode {
-struct AvoidNodePoint
+struct NiPoint3
 {
-    AvoidNodePoint& operator=(const AvoidNodePoint& arOther)
+    NiPoint3& operator=(const NiPoint3& arOther)
     {
         x = arOther.x;
         y = arOther.y;
@@ -137,8 +137,8 @@ struct AvoidNodePoint
 class BSPathingAvoidNode
 {
 public:
-    AvoidNodePoint kPointA;
-    AvoidNodePoint kPointB;
+    NiPoint3 kPointA;
+    NiPoint3 kPointB;
     float fRadius;
     float fCost;
     uint32_t eType;

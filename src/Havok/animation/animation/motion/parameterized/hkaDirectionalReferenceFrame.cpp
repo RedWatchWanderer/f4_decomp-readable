@@ -9,9 +9,9 @@
 
 // @f4 0x141f9f7b0
 namespace ns_hkaDirectionalReferenceFrame_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkaDirectionalReferenceFrame;
 
-struct Object
+struct hkaDirectionalReferenceFrame
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -20,7 +20,7 @@ struct Object
 
 extern unsigned char hkaDirectionalReferenceFrame_vftable[];
 
-Object* hkaDirectionalReferenceFrame_ctor(Object* apArg1)
+hkaDirectionalReferenceFrame* hkaDirectionalReferenceFrame_ctor(hkaDirectionalReferenceFrame* apArg1)
 {
     apArg1->m10 = 2;
     apArg1->m0 = hkaDirectionalReferenceFrame_vftable;
@@ -130,16 +130,16 @@ hkReal hkaDirectionalReferenceFrame::getDistanceCovered() const
 
 // @f4 0x141f9fb60
 namespace ns_hkaDirectionalReferenceFrame_dtor {
-struct Object;
+struct hkaDirectionalReferenceFrame;
 struct Object2;
 
-struct Object
+struct hkaDirectionalReferenceFrame
 {
     void* m0; // +0x0
     uint8_t pad8[0x40];
-    void* m48; // +0x48
-    int m50; // +0x50
-    int m54; // +0x54
+    void* m_referenceFrameSamples_m_data; // +0x48
+    int m_referenceFrameSamples_m_size; // +0x50
+    int m_referenceFrameSamples_m_capacityAndFlags; // +0x54
 };
 
 struct Object2
@@ -155,17 +155,17 @@ extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkaParameterizedReferenceFrame_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hkaDirectionalReferenceFrame_dtor(Object* apArg1)
+void* hkaDirectionalReferenceFrame_dtor(hkaDirectionalReferenceFrame* apArg1)
 {
     apArg1->m0 = hkaParameterizedReferenceFrame_vftable;
-    int value = (&apArg1->m54)[0];
-    apArg1->m50 = 0;
+    int value = (&apArg1->m_referenceFrameSamples_m_capacityAndFlags)[0];
+    apArg1->m_referenceFrameSamples_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m48, (value & 0x3fffffff) * 0x10);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_referenceFrameSamples_m_data, (value & 0x3fffffff) * 0x10);
     }
-    apArg1->m48 = 0;
-    apArg1->m54 = 0x80000000;
+    apArg1->m_referenceFrameSamples_m_data = 0;
+    apArg1->m_referenceFrameSamples_m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

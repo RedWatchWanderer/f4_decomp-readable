@@ -133,12 +133,12 @@ struct ParsedRecord {
 };
 
 // The record the caller receives.  src: reasoned name (call site)
-struct Record {
-    uint8_t flag;          // 0x00
+struct TESQuestTarget {
+    uint8_t cFlags;          // 0x00
     uint8_t pad001[0x0f];  // 0x01
-    uint32_t value;        // 0x10
+    uint32_t uiTargetAlias;        // 0x10
     uint32_t pad014;       // 0x14
-    uint64_t signature;    // 0x18
+    uint64_t pKeyword;    // 0x18
 };
 
 // The reader's current record id.  src: traced callee
@@ -148,7 +148,7 @@ extern "C" void TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(Reader* r
 
 // Parses a QSTA record into the caller's record structure.
 // src: reasoned name (QSTA record parser; 0x41545351 is "QSTA")
-void TESQuestTarget_Load(Record* out, Reader* reader)
+void TESQuestTarget_Load(TESQuestTarget* out, Reader* reader)
 {
     if (!reader)
         return;
@@ -159,9 +159,9 @@ void TESQuestTarget_Load(Record* out, Reader* reader)
     ParsedRecord parsed = {};
     TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(reader, &parsed);
 
-    out->flag = parsed.flag;
-    out->value = parsed.value;
-    out->signature = parsed.signature;
+    out->cFlags = parsed.flag;
+    out->uiTargetAlias = parsed.value;
+    out->pKeyword = parsed.signature;
 }
 }   // namespace ns_TESQuestTarget_Load
 
@@ -211,13 +211,13 @@ struct Tmp {
 };
 
 // The owner.  src: reasoned name
-struct Self {
+struct TESQuestTarget {
     uint8_t m_pad000[8];
 };
 
 // Sets the object, through a temporary when no object is supplied.
 // src: reasoned name
-void TESQuestTarget_SetConditions(Self* self, void* apCond)
+void TESQuestTarget_SetConditions(TESQuestTarget* self, void* apCond)
 {
     if (apCond)
     {
@@ -1225,27 +1225,27 @@ struct RecordReader {
 void BSStreamer_ScrapAllocator_Allocate(RecordReader* reader);
 void BSStreamer_ScrapAllocator_Free(RecordReader* reader);
 
-struct ColorRecord {
+struct QUEST_TARGET_FILEDATA {
     uint8_t first[4];
     uint8_t second[4];
-    uint8_t flags;
+    uint8_t cFlags;
 };
 
-struct LoadedForm {
+struct TESFile {
     uint8_t unk00[0x2b0];
     uint16_t version;
     uint8_t unk2b2[6];
-    uint32_t dataSize;
+    uint32_t m_actualChunkSize;
 
-    bool TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(ColorRecord* record);
+    bool TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(QUEST_TARGET_FILEDATA* record);
 };
 
-bool TESFile_GetChunkData_uint(LoadedForm* form, const uint8_t* data, uint32_t size);
+bool TESFile_GetChunkData_uint(TESFile* form, const uint8_t* data, uint32_t size);
 
 // Loads the colour record; files before version 0x52 have no first colour.
-bool LoadedForm::TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(ColorRecord* record) {
+bool TESFile::TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(QUEST_TARGET_FILEDATA* record) {
     RecordReader reader;
-    reader.size = dataSize;
+    reader.size = m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&reader);
     reader.cursor = reader.data;
     reader.version = version;
@@ -1255,7 +1255,7 @@ bool LoadedForm::TESFile_GetChunkDataStructStream_QUEST_TARGET_FILEDATA(ColorRec
         record->second[1] = reader.ReadByte();
         record->second[2] = reader.ReadByte();
         record->second[3] = reader.ReadByte();
-        record->flags = *reader.cursor;
+        record->cFlags = *reader.cursor;
         reader.cursor += 4;
         if (reader.version >= 0x52) {
             record->first[0] = reader.ReadByte();
@@ -1283,26 +1283,26 @@ Obj* BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1405fc8d0
 namespace ns_TESQuestTarget_REF_DATA_ctor {
-struct Object;
+struct REF_DATA;
 
-struct Object
+struct REF_DATA
 {
 	char pad00[0x50];
-	unsigned int u50;
+	unsigned int hReference;
 	char pad54[0x4];
-	unsigned __int64 u58;
-	unsigned char u60;
+	unsigned __int64 spPathMessageQueue;
+	unsigned char ForceRebuildQueued;
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 void TeleportPath_ctor();
 
-Object* TESQuestTarget_REF_DATA_ctor(Object* apThis)
+REF_DATA* TESQuestTarget_REF_DATA_ctor(REF_DATA* apThis)
 {
 	TeleportPath_ctor();
-	apThis->u50 = BSUntypedPointerHandle_21_5_hNull;
-	apThis->u58 = 0;
-	apThis->u60 = 0;
+	apThis->hReference = BSUntypedPointerHandle_21_5_hNull;
+	apThis->spPathMessageQueue = 0;
+	apThis->ForceRebuildQueued = 0;
 	return apThis;
 }
 }   // namespace ns_TESQuestTarget_REF_DATA_ctor
@@ -1421,18 +1421,18 @@ unsigned int BSContainer_ArrayElementDeleter_TESQuestTarget_REF_DATA_operator_ca
 
 // @f4 0x1405fcb00
 namespace ns_TESQuestTarget_REF_DATA_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct REF_DATA;
+struct BSActorPathingMessageQueue;
 
-struct Object
+struct REF_DATA
 {
     uint8_t pad0[0x58];
-    Object2* m58; // +0x58
+    BSActorPathingMessageQueue* spPathMessageQueue; // +0x58
 };
 
-struct Object2
+struct BSActorPathingMessageQueue
 {
-    int m0; // +0x0
+    int uiRefCount; // +0x0
 };
 
 
@@ -1443,12 +1443,12 @@ void* TeleportPath_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* TESQuestTarget_REF_DATA_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* TESQuestTarget_REF_DATA_scalar_deleting_dtor(REF_DATA* apArg1, int apArg2)
 {
-    if (apArg1->m58 != 0)
+    if (apArg1->spPathMessageQueue != 0)
     {
-        void* value = apArg1->m58;
-        if (_InterlockedDecrement((long*)&apArg1->m58->m0) == 0)
+        void* value = apArg1->spPathMessageQueue;
+        if (_InterlockedDecrement((long*)&apArg1->spPathMessageQueue->uiRefCount) == 0)
         {
             BSActorPathingMessageQueue_scalar_deleting_dtor(value, 1);
         }
@@ -1623,55 +1623,55 @@ void BSTArray_TESQuestTarget_REF_DATA_BSTArrayHeapAllocator_RemoveFast_uint(void
 
 // @f4 0x1405fcf00
 namespace ns_BSPathingRequest_SetDestination {
-struct Object;
+struct BSPathingRequest;
 
-struct Member58_Object
+struct BSPathingLocation
 {
 	char data[0x2b];
 };
 
-struct Object
+struct BSPathingRequest
 {
 	char pad00[0x58];
-	Member58_Object k58;
-	unsigned char u83;
+	BSPathingLocation Goal_Location;
+	unsigned char Goal_Location_uiClientData;
 };
 
 unsigned __int64 BSPathingLocation_operator_assign(void*);
 
-void BSPathingRequest_SetDestination(Object* apThis)
+void BSPathingRequest_SetDestination(BSPathingRequest* apThis)
 {
-	unsigned char u832 = apThis->u83;
-	unsigned __int64 k582 = BSPathingLocation_operator_assign(&apThis->k58);
+	unsigned char u832 = apThis->Goal_Location_uiClientData;
+	unsigned __int64 k582 = BSPathingLocation_operator_assign(&apThis->Goal_Location);
 	unsigned __int64 v1 = k582;
-	apThis->u83 = (unsigned char)u832;
+	apThis->Goal_Location_uiClientData = (unsigned char)u832;
 }
 }   // namespace ns_BSPathingRequest_SetDestination
 
 // @f4 0x1405fcf50
 namespace ns_BSPathingGoal_SetLocation {
-struct Object;
+struct BSPathingGoal;
 
-struct Member10_Object
+struct BSPathingLocation
 {
 	char data[0x2b];
 };
 
-struct Object
+struct BSPathingGoal
 {
 	char pad00[0x10];
-	Member10_Object k10;
-	unsigned char u3b;
+	BSPathingLocation Location;
+	unsigned char Location_uiClientData;
 };
 
 unsigned __int64 BSPathingLocation_operator_assign(void*);
 
-void BSPathingGoal_SetLocation(Object* apThis)
+void BSPathingGoal_SetLocation(BSPathingGoal* apThis)
 {
-	unsigned char u3b2 = apThis->u3b;
-	unsigned __int64 k102 = BSPathingLocation_operator_assign(&apThis->k10);
+	unsigned char u3b2 = apThis->Location_uiClientData;
+	unsigned __int64 k102 = BSPathingLocation_operator_assign(&apThis->Location);
 	unsigned __int64 v1 = k102;
-	apThis->u3b = (unsigned char)u3b2;
+	apThis->Location_uiClientData = (unsigned char)u3b2;
 }
 }   // namespace ns_BSPathingGoal_SetLocation
 

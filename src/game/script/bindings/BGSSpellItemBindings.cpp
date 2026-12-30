@@ -88,10 +88,10 @@ namespace ns_GameScript_CastHelper {
 // Papyrus Spell.Cast helper: checks the source reference and casts the spell through its magic caster.
 // src: strings "Cannot cast a spell from a None source", "Ref does not have capacity to cast spells."
 
-struct CastVM;
+struct IVirtualMachine;
 struct CastSpell;
 struct CastRef;
-struct CastCaster;
+struct MagicCaster;
 struct CastCell;
 
 struct CachedErrorMessage
@@ -104,10 +104,10 @@ struct CachedErrorMessage
 struct CastVMVtbl
 {
     void* pad[0x3c];
-    void (*PostError)(CastVM* vm, CachedErrorMessage* message, uint32_t stackId, int severity);
+    void (*PostError)(IVirtualMachine* vm, CachedErrorMessage* message, uint32_t stackId, int severity);
 };
 
-struct CastVM
+struct IVirtualMachine
 {
     CastVMVtbl* vt;
 };
@@ -126,7 +126,7 @@ struct CastSpell
 struct CastRefVtbl
 {
     void* pad[0x7c];
-    CastCaster* (*GetMagicCaster)(CastRef* ref, int source);
+    MagicCaster* (*GetMagicCaster)(CastRef* ref, int source);
 };
 
 struct CastRef
@@ -139,11 +139,11 @@ struct CastRef
 struct CastCasterVtbl
 {
     void* pad[2];
-    void (*CastSpellImmediate)(CastCaster* caster, CastSpell* spell, bool noHitEffectArt, CastRef* target,
+    void (*CastSpellImmediate)(MagicCaster* caster, CastSpell* spell, bool noHitEffectArt, CastRef* target,
         float effectiveness, bool hostileOnly, float magnitude, void* blame);
 };
 
-struct CastCaster
+struct MagicCaster
 {
     CastCasterVtbl* vt;
 };
@@ -160,11 +160,11 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
 void BSFixedString_ctor(void** cached);
 void BSFixedString_dtor(void** cached);
-void GameScript_LogFormError_TESForm(void* object, const char* text, CastVM* vm, uint32_t stackId, int severity);
+void GameScript_LogFormError_TESForm(void* object, const char* text, IVirtualMachine* vm, uint32_t stackId, int severity);
 bool TES_IsCellLoaded(void* manager, CastCell* cell, bool flag);
-void MagicCaster_InterruptCast(CastCaster* caster, int value);
+void MagicCaster_InterruptCast(MagicCaster* caster, int value);
 
-void GameScript_CastHelper(CastSpell* spell, CastRef* source, CastRef* target, void* blame, CastVM* vm, uint32_t stackId)
+void GameScript_CastHelper(CastSpell* spell, CastRef* source, CastRef* target, void* blame, IVirtualMachine* vm, uint32_t stackId)
 {
     if (source)
     {
@@ -174,7 +174,7 @@ void GameScript_CastHelper(CastSpell* spell, CastRef* source, CastRef* target, v
             GameScript_LogFormError_TESForm(spell, str_Spell_is_permanent_e_g_an_ability_addict, vm, stackId, 2);
             return;
         }
-        CastCaster* caster = source->vt->GetMagicCaster(source, 3);
+        MagicCaster* caster = source->vt->GetMagicCaster(source, 3);
         if (caster)
         {
             CastCell* cell = source->parentCell;
@@ -728,14 +728,14 @@ extern char BSScript_NativeFunction0_SpellItem_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
 
-struct TypeCode {
+struct TypeInfo {
     struct Fields {
         uint32_t type;
         uint32_t field_04;
     };
-    TypeCode() { raw = 0; }
+    TypeInfo() { uData = 0; }
     union {
-        uint64_t raw;
+        uint64_t uData;
         Fields fields;
     };
 };
@@ -752,7 +752,7 @@ struct ScopedTag {
 struct Function {
     void* vtable;
     char field_08[0x20];
-    TypeCode returnType;
+    TypeInfo returnType;
     char field_30[0x20];
     void* callback;
 };
@@ -762,7 +762,7 @@ Function* BSScript_NativeFunction0_SpellItem_bool_ctor(Function* object, void* f
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_SpellItem_bool_vftable;
-    TypeCode code;
+    TypeInfo code;
     code.fields.type = 5;
     ScopedTag scope(5);
     object->returnType = code;
@@ -911,19 +911,19 @@ void CastFunctorFactory_Destruct(CastFunctorFactory* factory)
 // @f4 0x1413e8640
 namespace ns_GameScript_CastFunctor_dtor {
 // An object holding a counted pointer at +0x28.  src: reasoned name
-struct Holder {
+struct CastFunctor {
     char unknown000[0x28];
-    RefObject* object;
+    RefObject* pVM;
 
     void GameScript_CastFunctor_dtor();
 };
 
-void GameScript_DelayFunctor_dtor(Holder* holder);
+void GameScript_DelayFunctor_dtor(CastFunctor* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::GameScript_CastFunctor_dtor()
+void CastFunctor::GameScript_CastFunctor_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = pVM) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -1089,23 +1089,23 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager*, void* memory, bool aligned);
 
-struct RefCountedObject {
+struct IVirtualMachine {
     virtual void Destroy(uint32_t flags);
     volatile long referenceCount;
 };
 
-struct ScriptDelayFunctor {
+struct CastFunctor {
     const void* dispatch;
     uint64_t requestState[4];
-    RefCountedObject* object;
+    IVirtualMachine* object;
 
     void GameScript_DelayFunctor_dtor();
-    ScriptDelayFunctor* GameScript_CastFunctor_scalar_deleting_dtor(uint32_t flags);
+    CastFunctor* GameScript_CastFunctor_scalar_deleting_dtor(uint32_t flags);
 };
 
-ScriptDelayFunctor* ScriptDelayFunctor::GameScript_CastFunctor_scalar_deleting_dtor(uint32_t flags)
+CastFunctor* CastFunctor::GameScript_CastFunctor_scalar_deleting_dtor(uint32_t flags)
 {
-    RefCountedObject* retained = object;
+    IVirtualMachine* retained = object;
     if (retained && _InterlockedDecrement(&retained->referenceCount) == 0)
         retained->Destroy(1);
 

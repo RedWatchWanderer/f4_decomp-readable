@@ -31,15 +31,15 @@ struct NiPoint3 {
     return *this;
   }
 };
-struct __declspec(align(16)) PathVector : NiPoint3 {
-  PathVector() {}
-  PathVector(float a, float b, float c) : NiPoint3(a, b, c) {}
-  PathVector operator+(const PathVector &p) const {
-    PathVector sum;
+struct __declspec(align(16)) NiPoint3A : NiPoint3 {
+  NiPoint3A() {}
+  NiPoint3A(float a, float b, float c) : NiPoint3(a, b, c) {}
+  NiPoint3A operator+(const NiPoint3A &p) const {
+    NiPoint3A sum;
     _mm_store_ps(&sum.x, _mm_add_ps(_mm_load_ps(&x), _mm_load_ps(&p.x)));
     return sum;
   }
-  PathVector &operator=(const PathVector &p) {
+  NiPoint3A &operator=(const NiPoint3A &p) {
     _mm_store_ps(&x, _mm_load_ps(&p.x));
     return *this;
   }
@@ -75,32 +75,32 @@ struct ParameterRef {
     return *this;
   }
 };
-struct MovementRequest {
+struct BSPathingRequest {
   char requestData[0x83];
-  unsigned char mode;
+  unsigned char Goal_Location_uiClientData;
   char pathOptions[0x7c];
-  ParameterRef parameters;
+  ParameterRef spDefaultParameters;
 };
 struct PathKnot {
   NiPoint3 position;
   char pathData[60];
 };
-struct MovementPath {
+struct BSPathingSolution {
   char pathState[0x90];
-  PathKnot *knots;
+  PathKnot *CurrentPathingNodes_pBuffer;
 };
-struct FollowerInput {
-  PathVector position, rotation;
-  MovementRequest *request;
-  MovementPath *path;
+struct PathFollowerStateUpdateData {
+  NiPoint3A position, rotation;
+  BSPathingRequest *request;
+  BSPathingSolution *spPath;
 };
-struct Motion {
-  PathVector angles;
+struct MovementVector {
+  NiPoint3A EulerAngles;
   float speed;
 };
 struct WeightedMotion {
   float weight;
-  Motion motion;
+  MovementVector motion;
 };
 struct WeightedParameters {
   float weight;
@@ -108,11 +108,11 @@ struct WeightedParameters {
   WeightedParameters(const ParameterRef &p, float w)
       : weight(w), parameters(p) {}
 };
-struct FollowerOutput {
-  WeightedMotion movement;
-  float targetWeight;
-  NiPoint3 target;
-  WeightedParameters motionParameters;
+struct MovementPlannerAgentReturnDataSmallDelta {
+  WeightedMotion Translation;
+  float Angle_fWeight;
+  NiPoint3 Angle_Value;
+  WeightedParameters spParameters;
   char timing[0x10];
   float distance, stopDistance;
   char movementState[8];
@@ -127,23 +127,23 @@ struct PathFollowerStateShortcut {
   float time;
   unsigned first, selected;
   bool shortcut;
-  virtual int Update(const FollowerInput &, FollowerOutput &);
+  virtual int Update(const PathFollowerStateUpdateData &, MovementPlannerAgentReturnDataSmallDelta &);
 };
-extern bool PathFollowerStateShortcut_UpdateCanShortcut(PathFollowerStateShortcut *, const FollowerInput &);
+extern bool PathFollowerStateShortcut_UpdateCanShortcut(PathFollowerStateShortcut *, const PathFollowerStateUpdateData &);
 // src: RTTI identifies PathFollowerStateShortcut.
-int PathFollowerStateShortcut::Update(const FollowerInput &input,
-                                             FollowerOutput &out) {
+int PathFollowerStateShortcut::Update(const PathFollowerStateUpdateData &input,
+                                             MovementPlannerAgentReturnDataSmallDelta &out) {
   enum StateUpdate { Continue, Handled };
   StateUpdate handled = Continue;
   PathFollowerStateShortcut_UpdateCanShortcut(this, input);
-  const PathVector origin = input.position + PathVector(0, 0, 128);
-  const PathKnot *knot = input.path->knots + selected;
+  const NiPoint3A origin = input.position + NiPoint3A(0, 0, 128);
+  const PathKnot *knot = input.spPath->CurrentPathingNodes_pBuffer + selected;
   if (knot) {
     NiPoint3 direction = (knot->position + NiPoint3(0, 0, 128)) - origin;
     float distance = direction.length();
     if (distance > 0.f) {
       direction *= 1.f / distance;
-      float speed = input.request->parameters.value->speed();
+      float speed = input.request->spDefaultParameters.value->speed();
       if (shortcut) {
         if (distance <= fMaxArrivalDistanceSC) {
           handled = Handled;
@@ -151,7 +151,7 @@ int PathFollowerStateShortcut::Update(const FollowerInput &input,
         }
         out.distance = distance;
         out.stopDistance = 0;
-        const bool specialMode = (input.request->mode & 3) == 1;
+        const bool specialMode = (input.request->Goal_Location_uiClientData & 3) == 1;
         out.steer = true;
         out.specialMode = specialMode;
       } else {
@@ -159,24 +159,24 @@ int PathFollowerStateShortcut::Update(const FollowerInput &input,
         handled = Handled;
         out.steer = false;
       }
-      Motion desired;
+      MovementVector desired;
       desired.speed = speed;
-      desired.angles.x = -atan2f(direction.z, sqrtf(direction.x * direction.x +
+      desired.EulerAngles.x = -atan2f(direction.z, sqrtf(direction.x * direction.x +
                                                     direction.y * direction.y));
-      desired.angles.y = 0;
-      desired.angles.z = atan2f(direction.x, direction.y);
+      desired.EulerAngles.y = 0;
+      desired.EulerAngles.z = atan2f(direction.x, direction.y);
       WeightedMotion command;
       command.weight = real_3f800000;
       command.motion = desired;
-      out.movement = command;
+      out.Translation = command;
     }
   }
-  WeightedParameters weighted(input.request->parameters, 1.f);
-  out.motionParameters.weight = weighted.weight;
-  out.motionParameters.parameters = weighted.parameters;
+  WeightedParameters weighted(input.request->spDefaultParameters, 1.f);
+  out.spParameters.weight = weighted.weight;
+  out.spParameters.parameters = weighted.parameters;
   weighted.parameters.reset();
   NiPoint3 target = NiPoint3_INFINITY_POINT3;
-  out.targetWeight = .5f;
-  out.target = target;
+  out.Angle_fWeight = .5f;
+  out.Angle_Value = target;
   return handled;
 }

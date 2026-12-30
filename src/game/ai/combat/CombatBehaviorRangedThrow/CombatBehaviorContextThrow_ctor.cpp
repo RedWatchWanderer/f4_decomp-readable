@@ -128,33 +128,33 @@ public:
 };
 
 // src: PC_PDB_2019 TESObjectWEAP::Data  (shared/tesforms/objects/tesobjectweap.h)
-class WeaponData
+class Data
 {
 public:
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
+    uint64_t pAttackSound;
+    uint64_t pAttackSound2D;
+    uint64_t pAttackLoop;
+    uint64_t pAttackFailSound;
+    uint64_t pIdleSound;
+    uint64_t pEquipSound;
+    uint64_t pUnEquipSound;
+    uint64_t pFastEquipSound;
+    uint64_t pBlockBashData;
+    uint64_t pImpactDataSet;
+    uint64_t pNPCAddAmmoList;
+    uint64_t pAmmo;
+    uint64_t pEquipSlot;
+    uint64_t pEffect;
+    uint64_t pKeywords;
+    uint64_t pAimModel;
+    uint64_t pZoomData;
     BGSAttackData* pAttackData;             // +0x98
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t unk0b8;
+    uint64_t pEnchantments;
+    uint64_t pMaterialSwapA;
+    uint64_t pDamageTypesA;
+    uint64_t pActorValuesA;
     uint64_t unk0c0;
     float fAttackSpeed;                     // +0xc8
 };
@@ -210,7 +210,7 @@ public:
     uint64_t unk180;
     uint64_t unk188;
     uint64_t pInstanceNamingRules;
-    WeaponData Data;                        // +0x198
+    Data Data;                        // +0x198
 };
 
 // The weapon data an object instance carries: it overrides the form's field by field.

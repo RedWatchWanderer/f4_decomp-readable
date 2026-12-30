@@ -34,11 +34,11 @@ hkOArchive::hkOArchive(hkStreamWriter* sw, hkBool bs) : m_writer(sw), m_byteSwap
 
 // @f4 0x1417c57e0
 namespace ns_hkOArchive_ctor_hkArray {
-struct Object;
+struct hkOArchive;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkOArchive
 {
     void* m0; // +0x0
     unsigned int m8; // +0x8
@@ -83,7 +83,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkOArchive_ctor_hkArray(Object* apArg1, void* apArg2, unsigned char apArg3)
+hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* apArg2, unsigned char apArg3)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkOArchive_vftable;
@@ -399,16 +399,16 @@ void hkOArchive::writeArrayGeneric(const void* ptr, int elemSize, int arraySize)
 
 // @f4 0x1417c5ea0
 namespace ns_hkOArchive_writeRaw {
-struct Object;
-struct Object2;
+struct hkOArchive;
+struct hkStreamWriter;
 
-struct Object
+struct hkOArchive
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkStreamWriter* m10; // +0x10
 };
 
-struct Object2
+struct hkStreamWriter
 {
     virtual void vf0();
     virtual void vf1();
@@ -419,7 +419,7 @@ struct Object2
 };
 
 
-void hkOArchive_writeRaw(Object* apArg1)
+void hkOArchive_writeRaw(hkOArchive* apArg1)
 {
     apArg1->m10->vf5();
 }

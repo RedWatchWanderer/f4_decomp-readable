@@ -498,43 +498,43 @@ struct ItemArray {
     uint32_t size;
 };
 
-struct Source {
+struct TESObjectCELL {
     uint64_t unk0;
-    uint64_t unk8;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t strFullName;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
     uint64_t unk40;
-    void* owner;
+    void* spExtraList;
 };
 
-class Registry {
+class BGSGrassManager {
 public:
-    void BGSGrassManager_ShowCellGrass(Source* source, bool flag);
+    void BGSGrassManager_ShowCellGrass(TESObjectCELL* source, bool flag);
     bool Lookup(const Item* item, uint32_t hash, SlotTable**& binding);
 
     uint64_t unk00;
     uint64_t unk08;
     uint32_t unk10;
-    uint32_t capacity;
+    uint32_t GrassTypeMap_uiSize;
     uint64_t unk18;
-    Entry* sentinel;
+    Entry* GrassTypeMap_pTerminator;
     uint64_t unk28;
-    Entry* entries;
+    Entry* GrassTypeMap_pTable;
 };
 
 ItemArray* ExtraDataList_GetGrassHandleArray(void* owner, uint32_t arg);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-bool Registry::Lookup(const Item* item, uint32_t hash, SlotTable**& binding)
+bool BGSGrassManager::Lookup(const Item* item, uint32_t hash, SlotTable**& binding)
 {
     Entry* found = 0;
     Entry* entry = 0;
-    if (entries)
-        entry = (Entry*)((uint8_t*)entries + (size_t)((capacity - 1) & hash) * 0x18);
+    if (GrassTypeMap_pTable)
+        entry = (Entry*)((uint8_t*)GrassTypeMap_pTable + (size_t)((GrassTypeMap_uiSize - 1) & hash) * 0x18);
     if (entry && entry->next) {
         do {
             if (entry->key == item->key) {
@@ -542,7 +542,7 @@ bool Registry::Lookup(const Item* item, uint32_t hash, SlotTable**& binding)
                 break;
             }
             entry = entry->next;
-        } while (entry && entry != sentinel);
+        } while (entry && entry != GrassTypeMap_pTerminator);
     }
     bool ok = found != 0;
     if (ok)
@@ -550,9 +550,9 @@ bool Registry::Lookup(const Item* item, uint32_t hash, SlotTable**& binding)
     return ok;
 }
 
-void Registry::BGSGrassManager_ShowCellGrass(Source* source, bool flag)
+void BGSGrassManager::BGSGrassManager_ShowCellGrass(TESObjectCELL* source, bool flag)
 {
-    ItemArray* array = ExtraDataList_GetGrassHandleArray(source->owner, 0);
+    ItemArray* array = ExtraDataList_GetGrassHandleArray(source->spExtraList, 0);
     if (!array)
         return;
     for (uint32_t i = 0; i < array->size; ++i) {
@@ -616,7 +616,7 @@ void BGSGrassManager::UpdateGrassRadius() {
 // @f4 0x140191dc0
 namespace ns_BGSGrassManager_CreateCellGrassDirectory {
 
-struct FileNameHash
+struct FileID
 {
     uint32_t nameHash;
     uint32_t extension;
@@ -625,7 +625,7 @@ struct FileNameHash
 extern ResourceId CellGrassDir;
 
 ResourceId* BSResource_ID_ctor_char_BSResourceID(ResourceId* id, const char* path);
-FileNameHash* BSResource_FileID_ctor_char(FileNameHash* hash, const char* name);
+FileID* BSResource_FileID_ctor_char(FileID* hash, const char* name);
 void BSResource_SDirectory2_ReplicateDirTo(const ResourceId* path, const ResourceId* replacement, bool matchExtension, uint32_t extension);
 
 void BGSGrassManager_CreateCellGrassDirectory()
@@ -633,8 +633,8 @@ void BGSGrassManager_CreateCellGrassDirectory()
     ResourceId grassDirectory;
     BSResource_ID_ctor_char_BSResourceID(&grassDirectory, "meshes\\landscape\\grass\\");
 
-    FileNameHash nifName;
-    const FileNameHash* nif = BSResource_FileID_ctor_char(&nifName, ".nif");
+    FileID nifName;
+    const FileID* nif = BSResource_FileID_ctor_char(&nifName, ".nif");
     BSResource_SDirectory2_ReplicateDirTo(&grassDirectory, &CellGrassDir, true, nif->extension);
 }
 }   // namespace ns_BGSGrassManager_CreateCellGrassDirectory
@@ -3129,18 +3129,18 @@ Unsigned___int64GrassTypeEntry* Unsigned___int64GrassTypeEntry::BSTScatterTableE
 
 // @f4 0x140195cc0
 namespace ns_NiPointer_BSInstanceTriShape_scalar_deleting_dtor {
-class RefCountedObject
+class BSInstanceTriShape
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~BSInstanceTriShape();
     virtual void DeleteThis();
 
-    long referenceCount;
+    long m_uiRefCount;
 };
 
 struct ObjectPointer
 {
-    RefCountedObject* object;
+    BSInstanceTriShape* object;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3150,8 +3150,8 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 
 ObjectPointer* NiPointer_BSInstanceTriShape_scalar_deleting_dtor(ObjectPointer* pointer, uint32_t deleteFlags)
 {
-    RefCountedObject* object = pointer->object;
-    if (object && _InterlockedDecrement(&object->referenceCount) == 0)
+    BSInstanceTriShape* object = pointer->object;
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0)
         object->DeleteThis();
 
     if (deleteFlags & 1)
@@ -3224,10 +3224,10 @@ struct HandleArray {
 };
 
 // // src: PC_PDB_2019 0x140195d30
-struct QueuedCollection : QueuedFile, PostFlushNotify {
-    __forceinline ~QueuedCollection() throw() {}
-    HandleArray handles;
-    uint32_t busyList;
+struct BGSQueuedGrassModelHandles : QueuedFile, PostFlushNotify {
+    __forceinline ~BGSQueuedGrassModelHandles() throw() {}
+    HandleArray HandlesA;
+    uint32_t BusyList;
 };
 
 static inline void HeapFree(void* block) {
@@ -3237,8 +3237,8 @@ static inline void HeapFree(void* block) {
 }
 
 // Destroys the queued collection and, when asked, returns its memory to the heap.
-QueuedCollection* BGSQueuedGrassModelHandles_scalar_deleting_dtor(QueuedCollection* self, unsigned int flags) {
-    self->~QueuedCollection();
+BGSQueuedGrassModelHandles* BGSQueuedGrassModelHandles_scalar_deleting_dtor(BGSQueuedGrassModelHandles* self, unsigned int flags) {
+    self->~BGSQueuedGrassModelHandles();
     if (flags & 1)
         HeapFree(self);
     return self;
@@ -3507,27 +3507,27 @@ FaceGenCacheTraits::TEntry* REntryCache<FaceGenCacheTraits>::AcquireIfExist(cons
 
 // @f4 0x1401960b0
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_NiNode {
-struct Key
+struct ID
 {
-    uint32_t lo;    // 00
-    uint32_t hi;    // 04
-    uint32_t extra; // 08
+    uint32_t uiFile;    // 00
+    uint32_t uiExt;    // 04
+    uint32_t uiDir; // 08
 
-    uint64_t Wide() const { return ((uint64_t)hi << 32) | lo; }
-    bool operator==(const Key& a_rhs) const { return (Wide() == a_rhs.Wide()) & (extra == a_rhs.extra); }
+    uint64_t Wide() const { return ((uint64_t)uiExt << 32) | uiFile; }
+    bool operator==(const ID& a_rhs) const { return (Wide() == a_rhs.Wide()) & (uiDir == a_rhs.uiDir); }
 };
 
 struct Entry
 {
-    Key key;                // 00
+    ID key;                // 00
     volatile long refCount; // 0C
 };
 
 extern Entry BSResource_REntryCache_deadbeef_NiNode;
 
-Entry** BSResource_REntryCache_Search_NiNode(void* a_map, const Key* a_key, Entry* a_sentinel);
+Entry** BSResource_REntryCache_Search_NiNode(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_NiNode(void* a_map, const Key* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_NiNode(void* a_map, const ID* a_key)
 {
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_NiNode(a_map, a_key, &BSResource_REntryCache_deadbeef_NiNode);
@@ -3623,11 +3623,11 @@ struct Unknown_Functor {
     Unknown_Allocator* allocator;
 };
 
-struct Unknown_Field {
-    void* unk00;
+struct BSFixedString {
+    void* pData;
 };
 
-void BSFixedString_ctor_3(Unknown_Field* field, Unknown_Field* other) throw();
+void BSFixedString_ctor_3(BSFixedString* field, BSFixedString* other) throw();
 
 // An item of the array; moving it leaves the source empty.
 struct Unknown_Item {
@@ -3641,7 +3641,7 @@ struct Unknown_Item {
     }
 
     void* unk00;
-    Unknown_Field unk08;
+    BSFixedString unk08;
     uint32_t unk10;
 };
 
@@ -4218,9 +4218,9 @@ uint64_t BSResource_EntryDBBase_Demand_BSModelDB_ID(uint64_t self, uint64_t arNa
 
 // @f4 0x140196c20
 namespace ns_BSResource_EntryDBBase_DemandEntry_BSModelDB {
-struct LocalString
+struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 };
 
 struct NiPtr
@@ -4255,7 +4255,7 @@ struct EntryObject
     virtual void unk60() = 0;
     virtual void unk68() = 0;
     virtual void unk70() = 0;
-    virtual bool unk78(const LocalString* str) = 0;
+    virtual bool unk78(const BSFixedString* str) = 0;
 
     uint32_t unk08Data;
     long refCountAndFlags;
@@ -4279,12 +4279,12 @@ struct EntryObject
 uint32_t BSResource_EntryDBBaseUtil_DemandEntryAction(void* context, const char* name, QueryContext* query,
                        EntryObject** entry, int* state, bool flag);
 void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void* arg4, QueryContext* query);
-void BSFixedString_ctor(LocalString* str);
-const char* BSFixedString_QString(LocalString* str);
+void BSFixedString_ctor(BSFixedString* str);
+const char* BSFixedString_QString(BSFixedString* str);
 void BSModelDB_DBTraits_Create(EntryObject** entry, const char* name, void* arg5,
                    NiPtr& first, unsigned int& second);
 void BSResource_EntryDBBaseUtil_PostDemandEntryAction(QueryContext* query);
-void BSFixedString_dtor(LocalString* str);
+void BSFixedString_dtor(BSFixedString* str);
 
 uint32_t BSResource_EntryDBBase_DemandEntry_BSModelDB(void* context, const char* name, QueryContext* query,
                        void* arResult, void* arUserArgs, bool flag)
@@ -4298,7 +4298,7 @@ uint32_t BSResource_EntryDBBase_DemandEntry_BSModelDB(void* context, const char*
     if (state == 1)
     {
         const char* pName = name;
-        LocalString text;
+        BSFixedString text;
         BSFixedString_ctor(&text);
 
         if (name == 0 || *name == 0)
@@ -4803,7 +4803,7 @@ namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_NiNode {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 struct CacheObject;
-struct ObjectHandle { CacheObject* object; };
+struct BSFixedString { CacheObject* object; };
 
 struct CacheEntry
 {
@@ -4858,10 +4858,10 @@ struct EntryProperties
     uint8_t ready : 1;
     uint8_t resident : 1;
     uint8_t retained : 1;
-    ObjectHandle attachment;
+    BSFixedString attachment;
 };
 
-ObjectHandle* BSFixedString_operator_assign(ObjectHandle* target, const ObjectHandle* source);
+BSFixedString* BSFixedString_operator_assign(BSFixedString* target, const BSFixedString* source);
 
 inline void CopyProperties(EntryProperties& target, const EntryProperties& source)
 {
@@ -4876,7 +4876,7 @@ inline void CopyProperties(EntryProperties& target, const EntryProperties& sourc
     BSFixedString_operator_assign(&target.attachment, &source.attachment);
 }
 
-struct CacheLock
+struct BSNonReentrantSpinLock
 {
     long state;
 
@@ -4910,7 +4910,7 @@ struct ObjectCache
     unsigned char pendingQueue[0x10200];
     unsigned char freeQueue[0x10200];
     EntryProperties properties[4096];
-    CacheLock lock;
+    BSNonReentrantSpinLock lock;
     unsigned char treeState[0x8c];
     CacheEntry* firstEntry;
     CacheEntry* vacantSlot;
@@ -4924,9 +4924,9 @@ void BSResource_Streamer_ReleaseRequestList_NiNode(ObjectCache* cache, CacheEntr
 
 struct CacheLockScope
 {
-    CacheLock* lock;
+    BSNonReentrantSpinLock* lock;
 
-    void Enter(CacheLock* target)
+    void Enter(BSNonReentrantSpinLock* target)
     {
         lock = target;
         lock->Acquire();
@@ -4944,7 +4944,7 @@ CacheObject* BSResource_Streamer_PopRequestIfSameOrBetter_NiNode(ObjectCache* ca
     CacheObject* object = 0;
     CacheEntry* discarded = 0;
     BSResource_Streamer_ConsumeToSchedule_NiNode(cache, &discarded);
-    CacheLock* lock = &cache->lock;
+    BSNonReentrantSpinLock* lock = &cache->lock;
     do
     {
         lock->Acquire();
@@ -5744,7 +5744,7 @@ void BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableHeapAllocator
 
 // @f4 0x140198980
 namespace ns_BSLightingShaderProperty_SetDiffuseTexture {
-struct RefObject {
+struct NiTexture {
     virtual void unk00();
     virtual void unk08() = 0;
 
@@ -5754,18 +5754,18 @@ struct RefObject {
 
 struct HolderSlot {
     uint64_t unk00[9];
-    RefObject* current;
+    NiTexture* current;
 };
 
-struct RefHolder {
+struct BSLightingShaderProperty {
     uint64_t unk00[11];
-    HolderSlot* slot;
+    HolderSlot* pMaterial;
 };
 
-void BSLightingShaderProperty_SetDiffuseTexture(RefHolder* holder, RefObject* object)
+void BSLightingShaderProperty_SetDiffuseTexture(BSLightingShaderProperty* holder, NiTexture* object)
 {
-    HolderSlot* slot = holder->slot;
-    RefObject* previous = slot->current;
+    HolderSlot* slot = holder->pMaterial;
+    NiTexture* previous = slot->current;
 
     if (previous != object) {
         if (object != 0)
@@ -5782,17 +5782,17 @@ void BSLightingShaderProperty_SetDiffuseTexture(RefHolder* holder, RefObject* ob
 // @f4 0x1401989b0
 namespace ns_BSLightingShaderProperty_SetEmitColor {
 // An object with a position pointer at +0xb8.  src: reasoned name
-struct Object {
+struct BSLightingShaderProperty {
     char unknown000[0xb8];
-    NiPoint3* position;
+    NiPoint3* pEmitColor;
 
     void BSLightingShaderProperty_SetEmitColor(const NiPoint3* value);
 };
 
 // Copies the value into the position.
-void Object::BSLightingShaderProperty_SetEmitColor(const NiPoint3* value)
+void BSLightingShaderProperty::BSLightingShaderProperty_SetEmitColor(const NiPoint3* value)
 {
-    *position = *value;
+    *pEmitColor = *value;
 }
 }   // namespace ns_BSLightingShaderProperty_SetEmitColor
 

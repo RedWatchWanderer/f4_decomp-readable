@@ -259,18 +259,18 @@ struct HeapArrayStorage
 void BSTArrayHeapAllocator_ctor(HeapArrayStorage* storage);
 void BSTArrayBase_ctor(uint32_t* count);
 
-struct ConditionArray
+struct ParameterArray
 {
-    HeapArrayStorage storage;
-    uint32_t count;
+    HeapArrayStorage ParametersA;
+    uint32_t ParametersA_iSize;
     uint32_t allocationFlags;
-    bool active;
+    bool bPointerMode;
 
     void Initialize()
     {
-        BSTArrayHeapAllocator_ctor(&storage);
-        BSTArrayBase_ctor(&count);
-        active = false;
+        BSTArrayHeapAllocator_ctor(&ParametersA);
+        BSTArrayBase_ctor(&ParametersA_iSize);
+        bPointerMode = false;
     }
 };
 
@@ -281,7 +281,7 @@ extern ProcedureVTable BGSProcedureRange_vftable;
 struct BGSProcedureBase
 {
     ProcedureVTable* vtable;
-    ConditionArray conditions;
+    ParameterArray conditions;
 
     void Initialize()
     {
@@ -342,7 +342,7 @@ void BGSProcedureRange_UpdateStartIdlingCooldown(void*, void*);
 bool BGSProcedureRange_DoGuidedRanging(void*, void*);
 void BGSProcedureRange_DoDynamicRanging(void*, void*);
 
-struct VClass {
+struct BGSProcedureRange {
     virtual void v0() {}
     virtual void v1() {}
     virtual void v2() {}
@@ -355,19 +355,19 @@ struct VClass {
     virtual void v9(void* arg) = 0;
 };
 
-struct Inner {
+struct BGSProcessParams {
     char pad[0x2c];
-    int field2c;
+    int eProcessLevel;
 };
 
-struct Arg2 {
-    Inner* ptr;
+struct BGSProcessContext {
+    BGSProcessParams* rParams;
 };
 
-void BGSProcedureRange_Process(VClass* self, Arg2* arContext)
+void BGSProcedureRange_Process(BGSProcedureRange* self, BGSProcessContext* arContext)
 {
     self->v9(arContext);
-    int v = arContext->ptr->field2c;
+    int v = arContext->rParams->eProcessLevel;
     if (v < 0)
         return;
     if (v > 1) {
@@ -583,48 +583,48 @@ struct Subobject128 {
     virtual float Slot5();
 };
 
-struct Object;
-typedef bool (*ObjectPredicate)(Object*);
+struct Actor;
+typedef bool (*ObjectPredicate)(Actor*);
 
-struct Object {
+struct Actor {
     ObjectPredicate* vtable;
     uint8_t pad08[0x12];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t pad1B[0x10D];
     Subobject128 subobject;
     uint8_t pad130[0x1D0];
-    void* state;
+    void* pCurrentProcess;
 };
 
 struct Reference {
     uint8_t pad00[0xF8];
-    Object* baseForm;
+    Actor* baseForm;
 };
 
 struct Arguments {
-    Object** source;
+    Actor** source;
     Reference* target;
 };
 
 extern "C" {
 extern float real_40a00000;
 extern void* pPlayer_2;
-Object* PlayerCharacter_GetActorDoingPlayerCommand(void* manager);
+Actor* PlayerCharacter_GetActorDoingPlayerCommand(void* manager);
 void AIProcess_StartRangeWaypointIdleTimer(void* state);
 }
 
 void BGSProcedureRange_UpdateStartIdlingCooldown(void*, const Arguments* args)
 {
-    Object* form = args->target->baseForm;
-    Object* target = form->formType == 0x41 ? form : 0;
+    Actor* form = args->target->baseForm;
+    Actor* target = form->cFormType == 0x41 ? form : 0;
     if (target) {
-        Object* source = *args->source;
-        if (source->state) {
+        Actor* source = *args->source;
+        if (source->pCurrentProcess) {
             if (target->subobject.Slot5() > real_40a00000 ||
                 source->vtable[0xFE](source) ||
                 target->vtable[0xFE](target) ||
                 PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) == source) {
-                AIProcess_StartRangeWaypointIdleTimer(source->state);
+                AIProcess_StartRangeWaypointIdleTimer(source->pCurrentProcess);
             }
         }
     }
@@ -988,7 +988,7 @@ namespace ns_BGSProcedureRangeExecState_RecycleChildren {
 extern unsigned int uRangingCompanionFailsBeforeWarpAttempt_uValue_str;
 extern float fRangingCompanionFailsAtDistanceRatio_uValue_str;
 
-struct LocalNiPoint3
+struct NiPoint3
 {
     float x;
     float y;
@@ -997,19 +997,19 @@ struct LocalNiPoint3
 
 struct BSNavmeshWaypoint
 {
-    LocalNiPoint3 Position;
+    NiPoint3 Position;
     unsigned short usTriangleIndex;
     unsigned int uiFlags;
 };
 
-class LocalBSPathingLocation;
-class LocalCompanionWarpUtil;
+class BSPathingLocation;
+class CompanionWarpUtil;
 
 // BSPathingLocation::ClearTriangleData, CompanionWarpUtil::Initialize
-extern void BSPathingLocation_ClearTriangleData(LocalBSPathingLocation* self);
-extern void CompanionWarpUtil_Initialize(LocalCompanionWarpUtil* self, unsigned int uiMaxAttempts, float fDistance, unsigned int uiType, bool bEnabled);
+extern void BSPathingLocation_ClearTriangleData(BSPathingLocation* self);
+extern void CompanionWarpUtil_Initialize(CompanionWarpUtil* self, unsigned int uiMaxAttempts, float fDistance, unsigned int uiType, bool bEnabled);
 
-class LocalBSPathingLocation
+class BSPathingLocation
 {
 public:
     unsigned long long unk00;
@@ -1020,10 +1020,10 @@ public:
     unsigned long long unk28;
 };
 
-class LocalCompanionWarpUtil
+class CompanionWarpUtil
 {
 public:
-    unsigned int unk00;
+    unsigned int PathToStraightLineFailRatio;
     unsigned int unk04;
     unsigned int unk08;
 };
@@ -1114,13 +1114,13 @@ public:
     T* m_pObject;
 };
 
-class LocalBGSProcedureRangeExecState
+class BGSProcedureRangeExecState
 {
 public:
     void* vtable;
     unsigned long long unk08;
     NiPointer<NiNode> spWaypointGeometry;
-    LocalBSPathingLocation CurrentTargetLocation;
+    BSPathingLocation CurrentTargetLocation;
     unsigned long long unk48;
     unsigned long long unk50;
     unsigned long long unk58;
@@ -1128,7 +1128,7 @@ public:
     unsigned long long unk68;
     unsigned long long unk70;
     BSNavmeshWaypoint CurrentWaypoint;
-    LocalCompanionWarpUtil WarpUtil;
+    CompanionWarpUtil WarpUtil;
     float fLastWaypointEvalTime;
     unsigned int hActor;
     BSTSmartPointer<BSPathingRequest> spRequest;
@@ -1143,7 +1143,7 @@ public:
     int MovementTimer;
     int GoToLeaderCooldown;
     int SideSwitchCooldown;
-    LocalNiPoint3 IdleWanderPoint;
+    NiPoint3 IdleWanderPoint;
     bool bDoSplice;
     bool bPreferRightSide;
     bool RequiresDirectPathFromLeader;
@@ -1152,7 +1152,7 @@ public:
     NiPointer<TESObjectREFR> spLeaderRef;
 };
 
-void BGSProcedureRangeExecState_RecycleChildren(LocalBGSProcedureRangeExecState* self)
+void BGSProcedureRangeExecState_RecycleChildren(BGSProcedureRangeExecState* self)
 {
     BSPathingLocation_ClearTriangleData(&self->CurrentTargetLocation);
     self->CurrentWaypoint.usTriangleIndex = 0xffff;
@@ -1754,25 +1754,25 @@ extern "C" float BSPathingSolution_ComputeDistanceBetweenNodes(const void* path,
 extern "C" void SetDesiredMoveModeAndPathingSpeed_BGSProcedureRange(void* self, float value);
 extern "C" float real_34000000;
 
-struct Cls {
+struct BGSProcedureRangeExecState {
     uint8_t unk00[0x94];
     uint8_t unk94[0x24];
     uint32_t unk_b8;
 };
 
-struct PathHolder {
+struct MovementMessageUpdateRequestImmediate {
     uint8_t unk00[0x18];
-    void* path;
+    void* spPath;
 };
 
-extern "C" int BGSProcedureRangeExecState_ProcessEvent(Cls* self, PathHolder* holder)
+extern "C" int BGSProcedureRangeExecState_ProcessEvent(BGSProcedureRangeExecState* self, MovementMessageUpdateRequestImmediate* holder)
 {
     void* result = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&self->unk94, &result);
     void* ptr = result;
     if (ptr != nullptr) {
         if (self->unk_b8 == 4U) {
-            float len = BSPathingSolution_ComputeDistanceBetweenNodes(holder->path, 0, 0xFFFFFFFFU);
+            float len = BSPathingSolution_ComputeDistanceBetweenNodes(holder->spPath, 0, 0xFFFFFFFFU);
             if (len > real_34000000) {
                 SetDesiredMoveModeAndPathingSpeed_BGSProcedureRange(ptr, len);
             }
@@ -1796,9 +1796,9 @@ extern const float real_3a83126f;  // tick scale
 extern const float fRangingSearchDistanceSC_uValue_str;
 extern const float fRangingearchHeightSC_uValue_str;
 
-struct CandidateInfo
+struct BSNavmeshWaypoint
 {
-	CandidateInfo& operator=(const CandidateInfo& a_rhs)
+	BSNavmeshWaypoint& operator=(const BSNavmeshWaypoint& a_rhs)
 	{
 		a = a_rhs.a;
 		b = a_rhs.b;
@@ -1820,7 +1820,7 @@ struct Candidate
 {
 	float         score;  // 00
 	uint32_t      unk04;  // 04
-	CandidateInfo info;   // 08
+	BSNavmeshWaypoint info;   // 08
 };
 
 struct CandidateArray
@@ -1834,30 +1834,30 @@ struct CandidateArray
 	uint32_t   size;      // 10
 };
 
-struct TargetData
+struct TESObjectREFR
 {
 	uint8_t unk00[0xD0];
 	uint8_t position[0x10];  // D0
 };
 
-class CandidatePicker
+class BGSProcedureRangeExecState
 {
 public:
 	void BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor(void* a_context, void* a_position, float a_first, float a_second);
-	bool BGSProcedureRangeExecState_SelectBestWaypointForActor(void* a_context, CandidateInfo* a_best);
+	bool BGSProcedureRangeExecState_SelectBestWaypointForActor(void* a_context, BSNavmeshWaypoint* a_best);
 
 	uint8_t        unk000[0x48];
 	CandidateArray candidates;  // 48
 	uint8_t        unk060[0x38];
-	float          time;        // 98
+	float          fLastWaypointEvalTime;        // 98
 	uint8_t        unk09C[0x5C];
-	TargetData*    target;      // F8
+	TESObjectREFR*    target;      // F8
 };
 
-bool CandidatePicker::BGSProcedureRangeExecState_SelectBestWaypointForActor(void* a_context, CandidateInfo* a_best)
+bool BGSProcedureRangeExecState::BGSProcedureRangeExecState_SelectBestWaypointForActor(void* a_context, BSNavmeshWaypoint* a_best)
 {
 	bool found = false;
-	time = static_cast<float>(appTimer_uiLastTime) * real_3a83126f;
+	fLastWaypointEvalTime = static_cast<float>(appTimer_uiLastTime) * real_3a83126f;
 	BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor(a_context, target->position, fRangingSearchDistanceSC_uValue_str, fRangingearchHeightSC_uValue_str);
 	if (candidates.size != 0) {
 		float best = 0.0f;
@@ -1883,50 +1883,50 @@ struct Payload {
     float z;
 };
 
-struct WriteBuffer {
+struct BGSSaveGameBuffer {
     void* header;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 extern "C" {
-void AITimeStamp_SaveGame(const Payload* self, WriteBuffer* buffer);
-void BGSSaveGameBuffer_ExpandBuffer(WriteBuffer* buffer, uint32_t requiredSize);
+void AITimeStamp_SaveGame(const Payload* self, BGSSaveGameBuffer* buffer);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredSize);
 }
 
-void FUN_ADDRESS(const Payload* self, WriteBuffer* buffer)
+void FUN_ADDRESS(const Payload* self, BGSSaveGameBuffer* buffer)
 {
     AITimeStamp_SaveGame(self, buffer);
 
-    uint32_t end = buffer->size;
+    uint32_t end = buffer->iBufferPosition;
     const uint32_t value = self->value;
     end += 4;
-    if (end > buffer->capacity)
+    if (end > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, end);
-    *reinterpret_cast<uint32_t*>(buffer->data + buffer->size) = value;
-    buffer->size = end;
+    *reinterpret_cast<uint32_t*>(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = end;
 
     end += 4;
     const float x = self->x;
-    if (end > buffer->capacity)
+    if (end > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, end);
-    *reinterpret_cast<float*>(buffer->data + buffer->size) = x;
-    buffer->size = end;
+    *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = x;
+    buffer->iBufferPosition = end;
 
     end += 4;
     const float y = self->y;
-    if (end > buffer->capacity)
+    if (end > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, end);
-    *reinterpret_cast<float*>(buffer->data + buffer->size) = y;
-    buffer->size = end;
+    *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = y;
+    buffer->iBufferPosition = end;
 
     end += 4;
     const float z = self->z;
-    if (end > buffer->capacity)
+    if (end > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, end);
-    *reinterpret_cast<float*>(buffer->data + buffer->size) = z;
-    buffer->size = end;
+    *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = z;
+    buffer->iBufferPosition = end;
 }
 }   // namespace ns_RangeFollowerInfo_SaveGame
 
@@ -1950,18 +1950,18 @@ uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void*);
 void BSTArray_SetSize_Actor(void*, uint32_t);
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void*, void*);
 
-struct S {
+struct RangeLeaderInfo {
     char pad[8];
-    int* arr;
+    int* FollowersA_pBuffer;
 };
 
-void RangeLeaderInfo_LoadGame(S* self, void* apLoadGameBuffer)
+void RangeLeaderInfo_LoadGame(RangeLeaderInfo* self, void* apLoadGameBuffer)
 {
     AITimeStamp_LoadGame(self, apLoadGameBuffer);
     uint32_t n = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-    BSTArray_SetSize_Actor(&self->arr, n);
+    BSTArray_SetSize_Actor(&self->FollowersA_pBuffer, n);
     for (uint32_t i = 0; i < n; i++)
-        BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &self->arr[i]);
+        BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &self->FollowersA_pBuffer[i]);
 }
 }   // namespace ns_RangeLeaderInfo_LoadGame
 
@@ -3247,29 +3247,29 @@ void BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
 // @f4 0x14001ccf0
 namespace ns_BSTArray_ConstructItems_BGSProcedureRange {
 // A 0x48-byte element with an out-of-line copy constructor.
-struct LargeElement {
+struct BSPathingNode {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Location_pNavMesh;
+    uint64_t Location_pNavMeshes;
+    uint64_t Location_spCell;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t spActionAtNode;
     uint64_t unk38;
     uint64_t unk40;
 };
 
-void BSPathingNode_ctor_2(LargeElement* element, const LargeElement* source);
+void BSPathingNode_ctor_2(BSPathingNode* element, const BSPathingNode* source);
 
 struct ElementArray {
-    LargeElement* data;
+    BSPathingNode* data;
 };
 
 // Copy-constructs count elements from source starting at index.
-void BSTArray_ConstructItems_BGSProcedureRange(ElementArray* array, uint32_t index, uint32_t count, const LargeElement* source) {
-    LargeElement* element = &array->data[index];
+void BSTArray_ConstructItems_BGSProcedureRange(ElementArray* array, uint32_t index, uint32_t count, const BSPathingNode* source) {
+    BSPathingNode* element = &array->data[index];
     for (uint32_t i = 0; i < count; ++i) {
-        LargeElement* slot = &element[i];
+        BSPathingNode* slot = &element[i];
         if (slot) {
             BSPathingNode_ctor_2(slot, source);
         }
@@ -3330,9 +3330,9 @@ uint32_t Find_BSTEventSink_MovementMessageUpdateRequestImmediate(BSTEventSinkMov
 namespace ns_Find_BGSProcedureRangeExecState {
 extern const float real_3c23d70a;  // squared position tolerance
 
-struct LocationPoint {
+struct NiPoint3 {
     float x, y, z;
-    float DistanceSquared(const LocationPoint& other) const {
+    float DistanceSquared(const NiPoint3& other) const {
         const float dx = x - other.x;
         const float dy = y - other.y;
         const float dz = z - other.z;
@@ -3340,21 +3340,21 @@ struct LocationPoint {
     }
 };
 
-struct SearchLocation {
-    LocationPoint point;
-    unsigned short kind;
-    unsigned int context;
+struct BSNavmeshWaypoint {
+    NiPoint3 Position;
+    unsigned short usTriangleIndex;
+    unsigned int uiFlags;
 };
 
-struct ScoredLocation {
+struct WaypointRecord {
     float score, weight;
-    SearchLocation position;
+    BSNavmeshWaypoint Waypoint;
 };
 
 struct LocationEqual {
-    bool operator()(const SearchLocation& lhs, const SearchLocation& rhs) const {
-        if (lhs.kind == rhs.kind) {
-            if (!(lhs.point.DistanceSquared(rhs.point) >= real_3c23d70a))
+    bool operator()(const BSNavmeshWaypoint& lhs, const BSNavmeshWaypoint& rhs) const {
+        if (lhs.usTriangleIndex == rhs.usTriangleIndex) {
+            if (!(lhs.Position.DistanceSquared(rhs.Position) >= real_3c23d70a))
                 return true;
         }
         return false;
@@ -3363,12 +3363,12 @@ struct LocationEqual {
 
 struct LocationArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
-int Find_BGSProcedureRangeExecState(const LocationArray* locations, const ScoredLocation& target,
+int Find_BGSProcedureRangeExecState(const LocationArray* locations, const WaypointRecord& target,
                   unsigned start, const LocationEqual& equal) {
     int result = -1;
     for (unsigned i = start; i < locations->size && result == -1; ++i) {
-        const ScoredLocation& entry = static_cast<const ScoredLocation*>(locations->data)[i];
-        if (equal(entry.position, target.position))
+        const WaypointRecord& entry = static_cast<const WaypointRecord*>(locations->data)[i];
+        if (equal(entry.Waypoint, target.Waypoint))
             result = i;
     }
     return result;
@@ -3499,10 +3499,10 @@ struct Result {
 };
 extern Result* BGSProcedureBase_ParameterArray_GetParam_2(void*, uint32_t, void*, uint32_t);
 
-struct Self { char pad[8]; char a; };
+struct BGSProcedureBase { char pad[8]; char a; };
 struct Obj { char pad[0x10]; char b; };
 
-uint32_t BGSProcedureBase_GetParam_BGSPackageDataInt_int(Self* self, void** pp, uint32_t auiParamIndex, uint32_t def)
+uint32_t BGSProcedureBase_GetParam_BGSPackageDataInt_int(BGSProcedureBase* self, void** pp, uint32_t auiParamIndex, uint32_t def)
 {
     Obj* obj = (Obj*)*pp;
     void* x = *(void**)((char*)obj + 0x10);
@@ -3979,14 +3979,14 @@ bool RemoveEntry(void* self, void** link, void* key, void* context)
 namespace ns_BSTBTreePolicy_RemoveEntry_Setting_SettingCollectionMap_BSTObjectArenaHeapAlloc_uint {
 struct NameTree;
 
-struct InternedName
+struct BSFixedString
 {
-    const void* entry;
+    const void* pData;
 };
 
 struct NameRecord
 {
-    InternedName name;
+    BSFixedString name;
     void* value;
 };
 
@@ -3997,14 +3997,14 @@ struct NameNode
     uint32_t count;
 };
 
-const char* BSFixedString_QString(const InternedName* name);
-void BSFixedString_dtor(InternedName* name);
+const char* BSFixedString_QString(const BSFixedString* name);
+void BSFixedString_dtor(BSFixedString* name);
 void BSTBTreePolicy_ShiftLeft_Setting(NameNode* node, uint32_t index, uint32_t newCount);
 void BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting(NameTree* tree, NameNode* node, NameNode* child, uint32_t* needsRebalance, uint32_t index);
 void BSTBTreePolicy_HandleUnderflow_Setting(NameTree* tree, NameNode* node, NameNode* child, uint32_t* needsRebalance, uint32_t index);
 
 bool BSTBTreePolicy_RemoveEntry_Setting(NameTree* tree, NameNode* node, uint32_t* needsRebalance,
-                  const InternedName* name, void* removalContext)
+                  const BSFixedString* name, void* removalContext)
 {
     uint32_t count = node->count;
     uint32_t lower = 0;
@@ -4021,7 +4021,7 @@ bool BSTBTreePolicy_RemoveEntry_Setting(NameTree* tree, NameNode* node, uint32_t
     }
 
     NameNode* child = node->children[upper];
-    if (upper < count && node->records[upper].name.entry == name->entry)
+    if (upper < count && node->records[upper].name.pData == name->pData)
     {
         BSFixedString_dtor(&node->records[upper].name);
         if (!child)
@@ -4091,29 +4091,29 @@ namespace ns_BGSSaveGameBuffer_SaveSimpleData_int {
 // A growable byte buffer: makes room for one more 32-bit word and stores it.
 // src: reasoned name (byte buffer writer)
 
-struct ByteBuffer {
+struct BGSSaveGameBuffer {
     void* vtable;        // 0x00
-    char* data;          // 0x08
-    uint32_t size;       // 0x10
-    uint32_t position;   // 0x14
+    char* Buffer;          // 0x08
+    uint32_t iBufferSize;       // 0x10
+    uint32_t iBufferPosition;   // 0x14
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer* buffer, uint32_t newSize);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
 
-void BGSSaveGameBuffer_SaveSimpleData_int(ByteBuffer* buffer, uint32_t value)
+void BGSSaveGameBuffer_SaveSimpleData_int(BGSSaveGameBuffer* buffer, uint32_t value)
 {
-    uint32_t newPosition = buffer->position + 4;
-    if (newPosition > buffer->size)
+    uint32_t newPosition = buffer->iBufferPosition + 4;
+    if (newPosition > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-    *reinterpret_cast<uint32_t*>(buffer->data + buffer->position) = value;
-    buffer->position = newPosition;
+    *reinterpret_cast<uint32_t*>(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = newPosition;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_int
 
 // @f4 0x14001e290
 namespace ns_BSTBTreePolicy_Search_Setting {
 // A key that compares by the value BSFixedString_QString reads from it.
-struct MapKey
+struct BSFixedString
 {
 	unsigned long long m_handle;
 
@@ -4122,7 +4122,7 @@ struct MapKey
 
 struct MapEntry
 {
-	MapKey m_key;
+	BSFixedString m_key;
 	void* m_value;
 };
 
@@ -4133,10 +4133,10 @@ struct MapNode
 	MapNode* m_children[5];
 	unsigned int m_count;
 
-	bool BSTBTreePolicy_Search_Setting(const MapKey& a_key, void**& a_result);
+	bool BSTBTreePolicy_Search_Setting(const BSFixedString& a_key, void**& a_result);
 };
 
-bool MapNode::BSTBTreePolicy_Search_Setting(const MapKey& a_key, void**& a_result)
+bool MapNode::BSTBTreePolicy_Search_Setting(const BSFixedString& a_key, void**& a_result)
 {
 	MapNode* node = this;
 	do
@@ -5315,21 +5315,21 @@ hknpClosestHitCollector::hknpClosestHitCollector()
 
 // @f4 0x14001f970
 namespace ns_hknpCollisionQuery_ctor {
-struct MidHeader {
-    uint64_t f0;
-    uint16_t f8;
-    uint32_t fc;
-    uint64_t f10;
-    uint8_t f18;
+struct hknpCollisionQuery {
+    uint64_t m_filter;
+    uint16_t m_filterData_m_materialId;
+    uint32_t m_filterData_m_collisionFilterInfo;
+    uint64_t m_filterData_m_userData;
+    uint8_t m_levelOfDetail;
 };
 
-MidHeader* hknpCollisionQuery_ctor(MidHeader* self)
+hknpCollisionQuery* hknpCollisionQuery_ctor(hknpCollisionQuery* self)
 {
-    self->f8 = 0xffff;
-    self->fc = 0;
-    self->f10 = 0;
-    self->f0 = 0;
-    self->f18 = 0;
+    self->m_filterData_m_materialId = 0xffff;
+    self->m_filterData_m_collisionFilterInfo = 0;
+    self->m_filterData_m_userData = 0;
+    self->m_filter = 0;
+    self->m_levelOfDetail = 0;
     return self;
 }
 }   // namespace ns_hknpCollisionQuery_ctor
@@ -5360,43 +5360,43 @@ hknpCollisionQueryCollector::hknpCollisionQueryCollector()
 
 // @f4 0x14001f9b0
 namespace ns_hknpCollisionResult_ctor {
-struct State
+struct hknpCollisionResult
 {
     __m128 unk00;
     __m128 unk10;
-    uint32_t unk20;
+    uint32_t m_fraction;
     uint32_t unk24;
-    uint32_t unk28;
-    uint16_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint64_t unk38;
-    uint32_t unk40;
-    uint16_t unk44;
-    uint32_t unk48;
-    uint32_t unk4c;
-    uint64_t unk50;
+    uint32_t m_queryBodyInfo_m_bodyId;
+    uint16_t m_queryBodyInfo_m_shapeMaterialId;
+    uint32_t m_queryBodyInfo_m_shapeKey;
+    uint32_t m_queryBodyInfo_m_shapeCollisionFilterInfo;
+    uint64_t m_queryBodyInfo_m_shapeUserData;
+    uint32_t m_hitBodyInfo_m_bodyId;
+    uint16_t m_hitBodyInfo_m_shapeMaterialId;
+    uint32_t m_hitBodyInfo_m_shapeKey;
+    uint32_t m_hitBodyInfo_m_shapeCollisionFilterInfo;
+    uint64_t m_hitBodyInfo_m_shapeUserData;
     uint64_t unk58;
 };
 
-State* hknpCollisionResult_ctor(State* state)
+hknpCollisionResult* hknpCollisionResult_ctor(hknpCollisionResult* state)
 {
-    state->unk20 = 0x7f7fffee;
+    state->m_fraction = 0x7f7fffee;
     uint16_t flag = 0xffff;
     (&state->unk58)[0] = 0;
     __m128 zero = _mm_setzero_ps();
     state->unk00 = zero;
     (&state->unk10)[0] = zero;
-    state->unk28 = 0x7fffffff;
-    (&state->unk30)[0] = 0xffffffff;
-    state->unk2c = flag;
-    state->unk34 = 0;
-    state->unk38 = 0;
-    state->unk40 = 0x7fffffff;
-    (&state->unk48)[0] = 0xffffffff;
-    state->unk44 = flag;
-    state->unk4c = 0;
-    state->unk50 = 0;
+    state->m_queryBodyInfo_m_bodyId = 0x7fffffff;
+    (&state->m_queryBodyInfo_m_shapeKey)[0] = 0xffffffff;
+    state->m_queryBodyInfo_m_shapeMaterialId = flag;
+    state->m_queryBodyInfo_m_shapeCollisionFilterInfo = 0;
+    state->m_queryBodyInfo_m_shapeUserData = 0;
+    state->m_hitBodyInfo_m_bodyId = 0x7fffffff;
+    (&state->m_hitBodyInfo_m_shapeKey)[0] = 0xffffffff;
+    state->m_hitBodyInfo_m_shapeMaterialId = flag;
+    state->m_hitBodyInfo_m_shapeCollisionFilterInfo = 0;
+    state->m_hitBodyInfo_m_shapeUserData = 0;
     return state;
 }
 }   // namespace ns_hknpCollisionResult_ctor
@@ -5422,20 +5422,20 @@ void* hknpMaterialId_ctor(void* object)
 
 // @f4 0x14001fa30
 namespace ns_hknpQueryFilterData_ctor {
-struct Object
+struct hknpQueryFilterData
 {
-	unsigned short u0;
+	unsigned short m_materialId;
 	char pad02[0x2];
-	unsigned int u4;
-	unsigned __int64 u8;
+	unsigned int m_collisionFilterInfo;
+	unsigned __int64 m_userData;
 };
 
 
-Object* hknpQueryFilterData_ctor(Object* apThis)
+hknpQueryFilterData* hknpQueryFilterData_ctor(hknpQueryFilterData* apThis)
 {
-	apThis->u0 = 0xffff;
-	apThis->u4 = 0;
-	apThis->u8 = 0;
+	apThis->m_materialId = 0xffff;
+	apThis->m_collisionFilterInfo = 0;
+	apThis->m_userData = 0;
 	return apThis;
 }
 }   // namespace ns_hknpQueryFilterData_ctor
@@ -5471,43 +5471,43 @@ Entry::Entry()
 
 // @f4 0x14001fa70
 namespace ns_hknpRayCastQueryResult_ctor {
-struct BoundsState
+struct hknpRayCastQueryResult
 {
     __m128 unk00;
     __m128 unk10;
-    uint32_t unk20;
+    uint32_t m_fraction;
     uint32_t unk24;
-    uint32_t unk28;
-    uint16_t unk2c;
+    uint32_t m_queryBodyInfo_m_bodyId;
+    uint16_t m_queryBodyInfo_m_shapeMaterialId;
     uint16_t unk2e;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint64_t unk38;
-    uint32_t unk40;
-    uint16_t unk44;
+    uint32_t m_queryBodyInfo_m_shapeKey;
+    uint32_t m_queryBodyInfo_m_shapeCollisionFilterInfo;
+    uint64_t m_queryBodyInfo_m_shapeUserData;
+    uint32_t m_hitBodyInfo_m_bodyId;
+    uint16_t m_hitBodyInfo_m_shapeMaterialId;
     uint16_t unk46;
-    uint32_t unk48;
-    uint32_t unk4c;
-    uint64_t unk50;
+    uint32_t m_hitBodyInfo_m_shapeKey;
+    uint32_t m_hitBodyInfo_m_shapeCollisionFilterInfo;
+    uint64_t m_hitBodyInfo_m_shapeUserData;
     uint64_t unk58;
 };
 
-BoundsState* hknpRayCastQueryResult_ctor(BoundsState* state)
+hknpRayCastQueryResult* hknpRayCastQueryResult_ctor(hknpRayCastQueryResult* state)
 {
-    state->unk20 = 0x7f7fffee;
+    state->m_fraction = 0x7f7fffee;
     (&state->unk58)[0] = 0;
     state->unk00 = _mm_setzero_ps();
     (&state->unk10)[0] = _mm_setzero_ps();
-    state->unk28 = 0x7fffffff;
-    (&state->unk30)[0] = 0xffffffff;
-    state->unk2c = 0xffff;
-    state->unk34 = 0;
-    state->unk38 = 0;
-    state->unk40 = 0x7fffffff;
-    (&state->unk48)[0] = 0xffffffff;
-    state->unk44 = 0xffff;
-    state->unk4c = 0;
-    state->unk50 = 0;
+    state->m_queryBodyInfo_m_bodyId = 0x7fffffff;
+    (&state->m_queryBodyInfo_m_shapeKey)[0] = 0xffffffff;
+    state->m_queryBodyInfo_m_shapeMaterialId = 0xffff;
+    state->m_queryBodyInfo_m_shapeCollisionFilterInfo = 0;
+    state->m_queryBodyInfo_m_shapeUserData = 0;
+    state->m_hitBodyInfo_m_bodyId = 0x7fffffff;
+    (&state->m_hitBodyInfo_m_shapeKey)[0] = 0xffffffff;
+    state->m_hitBodyInfo_m_shapeMaterialId = 0xffff;
+    state->m_hitBodyInfo_m_shapeCollisionFilterInfo = 0;
+    state->m_hitBodyInfo_m_shapeUserData = 0;
     return state;
 }
 }   // namespace ns_hknpRayCastQueryResult_ctor
@@ -5664,7 +5664,7 @@ struct Counted
     long refCount;
 };
 
-struct Object
+struct Actor
 {
     uint8_t unknown000[0x20];
     Counted counted;
@@ -5672,12 +5672,12 @@ struct Object
 
 struct RefPtr
 {
-    Object* object;
+    Actor* object;
 };
 
 void BSPointerHandleSmartPointer_dtor(RefPtr* reference)
 {
-    Object* object = reference->object;
+    Actor* object = reference->object;
     if (object != NULL)
     {
         Counted* counted = &object->counted;
@@ -6221,14 +6221,14 @@ struct Inner {
     BSTArrayHeapAllocator alloc;
     BSTArrayBase base;
 };
-struct Outer {
+struct RangeLeaderInfo {
     void* pad0;
-    Inner inner;
+    Inner FollowersA;
 };
 
-void RangeLeaderInfo_dtor(Outer* self)
+void RangeLeaderInfo_dtor(RangeLeaderInfo* self)
 {
-    Inner* a = &self->inner;
+    Inner* a = &self->FollowersA;
     if (a->alloc.data) {
         a->alloc.Deallocate();
         a->base.size = 0;
@@ -6240,35 +6240,35 @@ void RangeLeaderInfo_dtor(Outer* self)
 
 // @f4 0x1400203f0
 namespace ns_bhkPickData_dtor {
-struct RefObj {
+struct hknpBSWorld {
     void** vtbl;
-    uint32_t ref;
+    uint32_t m_memSizeAndRefCount;
 };
-struct Self {
+struct bhkPickData {
     char pad[0xc0];
-    RefObj* ptr;
+    hknpBSWorld* spCastWorld;
 };
 
-void bhkPickData_dtor(Self* self)
+void bhkPickData_dtor(bhkPickData* self)
 {
-    RefObj* p = self->ptr;
+    hknpBSWorld* p = self->spCastWorld;
     if (!p || !*(uint16_t*)((char*)p + 0xa)) {
-        self->ptr = nullptr;
+        self->spCastWorld = nullptr;
         return;
     }
     uint32_t oldv;
     uint32_t desired;
     do {
-        oldv = p->ref;
+        oldv = p->m_memSizeAndRefCount;
         desired = oldv ^ (((oldv - 1) ^ oldv) & 0xffff);
-    } while (_InterlockedCompareExchange((long*)&p->ref, desired, oldv) != oldv);
+    } while (_InterlockedCompareExchange((long*)&p->m_memSizeAndRefCount, desired, oldv) != oldv);
     if ((uint16_t)desired != 0) {
-        self->ptr = nullptr;
+        self->spCastWorld = nullptr;
         return;
     }
     void** vt = p->vtbl;
-    ((void (*)(RefObj*))vt[3])(p);
-    self->ptr = nullptr;
+    ((void (*)(hknpBSWorld*))vt[3])(p);
+    self->spCastWorld = nullptr;
 }
 }   // namespace ns_bhkPickData_dtor
 
@@ -6945,12 +6945,12 @@ namespace ns_BSTSmartPointer_scalar_deleting_dtor_BSNavmesh {
 // Destroys a holder of one counted reference (releasing it) and, when bit 0 of the flags is set, frees the holder to
 // the game heap; returns the holder.
 
-class CountedObject
+class BSNavmesh
 {
 public:
 	virtual void* DeleteThis(uint32_t a_flags);  // slot 0: deleting destructor
 
-	long refCount;  // 08
+	long uiRefCount;  // 08
 };
 
 struct MemoryManager
@@ -6966,13 +6966,13 @@ struct RefHolder
 {
 	RefHolder* BSTSmartPointer_scalar_deleting_dtor_BSNavmesh(uint32_t a_flags);
 
-	CountedObject* object;  // 00
+	BSNavmesh* object;  // 00
 };
 
 RefHolder* RefHolder::BSTSmartPointer_scalar_deleting_dtor_BSNavmesh(uint32_t a_flags)
 {
-	CountedObject* held = object;
-	if (held && _InterlockedDecrement(&held->refCount) == 0)
+	BSNavmesh* held = object;
+	if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
 		held->DeleteThis(1);
 	if (a_flags & 1) {
 		if (MemoryManager_Instance_uiinitFence != 2)
@@ -7409,16 +7409,16 @@ void* Setting::Setting_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x140021b40
 namespace ns_hkBaseObject_scalar_deleting_dtor {
-struct Object;
+struct hkBaseObject;
 
-struct Object
+struct hkBaseObject
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-Object* hkBaseObject_scalar_deleting_dtor(Object* apArg1)
+hkBaseObject* hkBaseObject_scalar_deleting_dtor(hkBaseObject* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return apArg1;
@@ -7981,7 +7981,7 @@ struct BSHandleRefObject {
     }
 };
 
-struct Object {
+struct Actor {
     uint8_t pad00[0x20];
     BSHandleRefObject kRefObj;
 };
@@ -8005,7 +8005,7 @@ void __fastcall BSReadWriteLock_UnlockWrite(void* lock);
 void __fastcall NiPointer_BSHandleRefObject_operator_assign(void** dst, BSHandleRefObject* obj);
 }
 
-__forceinline BSPointerHandle GetHandle(Object* apObject) {
+__forceinline BSPointerHandle GetHandle(Actor* apObject) {
     BSPointerHandle h;
     if (apObject->kRefObj.IsHandleValid()) {
         uint32_t idx = apObject->kRefObj.GetHandleEntryIndex();
@@ -8016,7 +8016,7 @@ __forceinline BSPointerHandle GetHandle(Object* apObject) {
 
 // Acquires or allocates a managed pointer handle for the target handle-ref object.
 // src: PC_PDB_2019 0x1400229c0
-BSPointerHandle __fastcall CreateHandle(Object* apObject) {
+BSPointerHandle __fastcall CreateHandle(Actor* apObject) {
     BSPointerHandle outHandle;
     if (apObject) {
         outHandle = GetHandle(apObject);
@@ -8192,15 +8192,15 @@ void BSTArray_DestructItems_BGSProcedureRange()
 
 // @f4 0x140022d20
 namespace ns_NiPoint3_Dot {
-struct Vec3
+struct NiPoint3
 {
     float x, y, z;
-    float NiPoint3_Dot(const Vec3* o) const;
-    float Dot(const Vec3& o) const { return y * o.y + x * o.x + z * o.z; }
-    float DotR(const Vec3& o) const { return o.y * y + o.x * x + o.z * z; }
+    float NiPoint3_Dot(const NiPoint3* o) const;
+    float Dot(const NiPoint3& o) const { return y * o.y + x * o.x + z * o.z; }
+    float DotR(const NiPoint3& o) const { return o.y * y + o.x * x + o.z * z; }
 };
 
-float Vec3::NiPoint3_Dot(const Vec3* o) const
+float NiPoint3::NiPoint3_Dot(const NiPoint3* o) const
 {
     return Dot(*o);
 }
@@ -8208,16 +8208,16 @@ float Vec3::NiPoint3_Dot(const Vec3* o) const
 
 // @f4 0x140022d50
 namespace ns_NiPoint3A_Dot {
-struct Vec4
+struct NiPoint3A
 {
     float x;
     float y;
     float z;
     float w;
-    float NiPoint3A_Dot(Vec4* b);
+    float NiPoint3A_Dot(NiPoint3A* b);
 };
 
-float Vec4::NiPoint3A_Dot(Vec4* b)
+float NiPoint3A::NiPoint3A_Dot(NiPoint3A* b)
 {
     __m128 t = _mm_mul_ps(_mm_load_ps((float*)this), _mm_load_ps((float*)b));
     __m128 u = _mm_shuffle_ps(t, t, 0x99);
@@ -8422,18 +8422,18 @@ void** FUN_00000000(const uint8_t* self, void** result)
 namespace ns_BSNavmeshRaycast_FindExitEdge {
 extern "C" int BSNavmesh_FindExitEdge(void* a, uint16_t b, void* c, void* d, void* e);
 
-struct S {
-    void* p0;
-    uint16_t f8;
+struct BSFastNavmeshEdgeLocation {
+    void* pNavMesh;
+    uint16_t usTriangle;
     char pad[6];
-    int f10;
+    int iEdgeIndex;
     char pad2[8];
 };
 
-bool BSNavmeshRaycast_FindExitEdge(void* unused, S* s, void* arRayStart, void* arRayEnd)
+bool BSNavmeshRaycast_FindExitEdge(void* unused, BSFastNavmeshEdgeLocation* s, void* arRayStart, void* arRayEnd)
 {
-    int r = BSNavmesh_FindExitEdge(s->p0, s->f8, arRayStart, arRayEnd, (char*)s + 0x18);
-    s->f10 = r;
+    int r = BSNavmesh_FindExitEdge(s->pNavMesh, s->usTriangle, arRayStart, arRayEnd, (char*)s + 0x18);
+    s->iEdgeIndex = r;
     return r != -1;
 }
 }   // namespace ns_BSNavmeshRaycast_FindExitEdge
@@ -8442,11 +8442,11 @@ bool BSNavmeshRaycast_FindExitEdge(void* unused, S* s, void* arRayStart, void* a
 namespace ns_MovementParameters_GetAcceleration {
 // MovementParameters_GetAcceleration: float getter at offset 0x20.
 // src: reasoned â€” movss getter shape.
-struct Self {
+struct MovementParameters {
     void* f00; void* f08; void* f10; void* f18;
-    float value;
+    float fAcceleration;
 };
-float MovementParameters_GetAcceleration(Self* self) { return self->value; }
+float MovementParameters_GetAcceleration(MovementParameters* self) { return self->fAcceleration; }
 }   // namespace ns_MovementParameters_GetAcceleration
 
 // @f4 0x140022f20
@@ -8867,12 +8867,12 @@ uint32_t* FUN_Unknown(uint32_t* out, const void* object)
 namespace ns_MovementParameters_GetDeceleration {
 // MovementParameters_GetDeceleration: float getter at offset 0x24.
 // src: reasoned â€” movss getter shape.
-struct Self {
+struct MovementParameters {
     void* f00; void* f08; void* f10; void* f18;
-    int   f20;
-    float value;
+    int   fAcceleration;
+    float fDeceleration;
 };
-float MovementParameters_GetDeceleration(Self* self) { return self->value; }
+float MovementParameters_GetDeceleration(MovementParameters* self) { return self->fDeceleration; }
 }   // namespace ns_MovementParameters_GetDeceleration
 
 // @f4 0x140023430
@@ -8888,29 +8888,29 @@ void* BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataInt()
 
 // @f4 0x140023440
 namespace ns_TESForm_GetDeleted {
-struct Record
+struct TESForm
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned __int64 SourceFiles;
+    unsigned int iFormFlags;
 };
-unsigned char TESForm_GetDeleted(const Record* record)
+unsigned char TESForm_GetDeleted(const TESForm* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 5);
+    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 5);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESForm_GetDeleted
 
 // @f4 0x140023450
 namespace ns_BSPathingRequest_GetDestination {
-struct Object
+struct BSPathingRequest
 {
     uint8_t unk00[0x58];
     uint8_t value; // 0x58
 };
 
 // Returns the address of the member at offset 0x58.
-uint8_t* BSPathingRequest_GetDestination(Object* object)
+uint8_t* BSPathingRequest_GetDestination(BSPathingRequest* object)
 {
     return &object->value;
 }
@@ -8918,16 +8918,16 @@ uint8_t* BSPathingRequest_GetDestination(Object* object)
 
 // @f4 0x140023460
 namespace ns_TESForm_GetDisabled {
-struct Record
+struct TESForm
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned __int64 SourceFiles;
+    unsigned int iFormFlags;
 };
 
-unsigned char TESForm_GetDisabled(const Record* record)
+unsigned char TESForm_GetDisabled(const TESForm* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 11);
+    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 11);
     return static_cast<unsigned char>(bits & 1ULL);
 }
 }   // namespace ns_TESForm_GetDisabled
@@ -8948,18 +8948,18 @@ namespace ns_BSPathingSolution_GetFirstNode_BGSProcedureRange {
 // BSPathingSolution_GetFirstNode_BGSProcedureRange: small accessor; the real name is unknown (Q9).
 // The object stores an entries pointer at +0x90 and a 32-bit count/flag at +0xA0.
 // The accessor yields the pointer only when that count/flag is non-zero.
-struct EntryHolder {
+struct BSPathingSolution {
     uint8_t preceding[0x90];   // +0x00: earlier fields, not used here
-    void* entries;             // +0x90
+    void* CurrentPathingNodes_pBuffer;             // +0x90
     uint64_t gap;              // +0x98: intervening field
-    uint32_t count;            // +0xA0
+    uint32_t CurrentPathingNodes_iSize;            // +0xA0
 };
 
-void* BSPathingSolution_GetFirstNode_BGSProcedureRange(EntryHolder* self)
+void* BSPathingSolution_GetFirstNode_BGSProcedureRange(BSPathingSolution* self)
 {
-    if (self->count == 0)
+    if (self->CurrentPathingNodes_iSize == 0)
         return nullptr;
-    return self->entries;
+    return self->CurrentPathingNodes_pBuffer;
 }
 }   // namespace ns_BSPathingSolution_GetFirstNode_BGSProcedureRange
 
@@ -8984,30 +8984,30 @@ bool IsBitSet(FlagHolder* self, uint32_t bit)
 // @f4 0x1400234c0
 namespace ns_TESForm_GetFormID {
 // Object read by this accessor: the word of interest sits at 0x14.
-struct Source14
+struct TESForm
 {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
 };
 
-uint32_t TESForm_GetFormID(Source14* self)
+uint32_t TESForm_GetFormID(TESForm* self)
 {
-    return self->unk14;
+    return self->iFormID;
 }
 }   // namespace ns_TESForm_GetFormID
 
 // @f4 0x1400234d0
 namespace ns_CFilter_GetGroup {
-struct UnkObject {
+struct CFilter {
     uint16_t unk00;
     uint16_t unk02;
 };
 
-unsigned int CFilter_GetGroup(UnkObject* self) {
+unsigned int CFilter_GetGroup(CFilter* self) {
     return self->unk02;
 }
 }   // namespace ns_CFilter_GetGroup
@@ -9234,20 +9234,20 @@ void* GetPtr_IMovementParameters(PointerField* self)
 
 // @f4 0x140023720
 namespace ns_MovementParameters_GetRotationSpeedMult {
-struct Value
+struct NiPoint3
 {
     uint32_t elements[3];
 };
 
-struct Source
+struct MovementParameters
 {
     char prefix[16];
-    Value value;
+    NiPoint3 MaxRotationSpeedMult;
 };
 
-void MovementParameters_GetRotationSpeedMult(const Source* source, Value* destination)
+void MovementParameters_GetRotationSpeedMult(const MovementParameters* source, NiPoint3* destination)
 {
-    *destination = source->value;
+    *destination = source->MaxRotationSpeedMult;
 }
 }   // namespace ns_MovementParameters_GetRotationSpeedMult
 
@@ -9513,13 +9513,13 @@ unsigned short BSNavmeshTriangle_GetVert(const unsigned short* values, unsigned 
 // @f4 0x140023a90
 namespace ns_BSNavmesh_GetVertex {
 // Private stand-in (Q5 debt): owner of triple-int records behind a header.
-struct TriplesOwner {
+struct BSNavmesh {
     char pad0000[0x10];
     int (*records)[3];           // 0x10
 };
 
 // Addresses the record at the given index.
-int* BSNavmesh_GetVertex(TriplesOwner* self, unsigned short index)
+int* BSNavmesh_GetVertex(BSNavmesh* self, unsigned short index)
 {
     return &self->records[index][0];
 }
@@ -9772,35 +9772,35 @@ uint32_t InsertUninitialized72(BSTArrayHeapAllocator* allocator, uint32_t index)
 // @f4 0x140024370
 namespace ns_Actor_IsOnMount {
 struct ExtraData;
-struct ExtraDataRecords
+struct BaseExtraList
 {
-    ExtraData* first;
-    ExtraData** tailLink;
-    const uint8_t* typeBits;
+    ExtraData* pHead;
+    ExtraData** ppTail;
+    const uint8_t* pFlags;
 };
 
-struct ExtraDataReadLock
+struct BSReadWriteLock
 {
-    uint32_t ownerThread;
-    uint32_t state;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
 struct ExtraDataList
 {
     void* dispatch;
-    ExtraDataRecords records;
-    ExtraDataReadLock lock;
+    BaseExtraList records;
+    BSReadWriteLock lock;
 };
 
-void BSReadWriteLock_LockForRead(ExtraDataReadLock* lock);
-void BSReadWriteLock_UnlockRead(ExtraDataReadLock* lock);
-bool BaseExtraList_HasExtra(const ExtraDataRecords* records, uint8_t type);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
+bool BaseExtraList_HasExtra(const BaseExtraList* records, uint8_t type);
 
 struct ExtraDataReadScope
 {
-    ExtraDataReadLock* lock;
+    BSReadWriteLock* lock;
 
-    void Enter(ExtraDataReadLock* target)
+    void Enter(BSReadWriteLock* target)
     {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
@@ -9829,7 +9829,7 @@ bool Actor_IsOnMount(const Actor* actor)
     {
         ExtraDataList* extraData = actor->extraData;
         ExtraDataReadScope scope;
-        scope.Enter(reinterpret_cast<ExtraDataReadLock*>(
+        scope.Enter(reinterpret_cast<BSReadWriteLock*>(
             reinterpret_cast<uintptr_t>(extraData) + offsetof(ExtraDataList, lock)));
         const bool present = BaseExtraList_HasExtra(&extraData->records, 0xa9);
         scope.Leave();
@@ -10056,39 +10056,39 @@ uint32_t BSTArray_QAllocSize_BGSProcedureRangeExecState(DwordAt08* self)
 // @f4 0x1400248d0
 namespace ns_BSTArrayHeapAllocator_QAllocSize {
 // A read-only word at offset 8 (distinct from the DwordAt08 type already in this unit).
-struct DwordAt08B
+struct BSTArrayHeapAllocator
 {
-    void* unk00;      // 00
-    uint32_t unk08;   // 08
+    void* pBuffer;      // 00
+    uint32_t iAllocSize;   // 08
 };
 
-uint32_t BSTArrayHeapAllocator_QAllocSize(DwordAt08B* self)
+uint32_t BSTArrayHeapAllocator_QAllocSize(BSTArrayHeapAllocator* self)
 {
-    return self->unk08;
+    return self->iAllocSize;
 }
 }   // namespace ns_BSTArrayHeapAllocator_QAllocSize
 
 // @f4 0x1400248e0
 namespace ns_TESRace_QAngleTolerance {
-struct Obj {
+struct TESRace {
     char m_pad_0x0[0x1d4];
-    float m_value;
+    float Data_fAngleTolerance;
 };
 
-float TESRace_QAngleTolerance(Obj* self) { return self->m_value; }
+float TESRace_QAngleTolerance(TESRace* self) { return self->Data_fAngleTolerance; }
 }   // namespace ns_TESRace_QAngleTolerance
 
 // @f4 0x1400248f0
 namespace ns_BSTArrayHeapAllocator_QBuffer_BGSProcedureRange {
 // The object this reads from; only the pointer it returns is known.
-struct SlotObject
+struct BSTArrayHeapAllocator
 {
-    void* unk00;
+    void* pBuffer;
 };
 
-void* BSTArrayHeapAllocator_QBuffer_BGSProcedureRange(SlotObject* self)
+void* BSTArrayHeapAllocator_QBuffer_BGSProcedureRange(BSTArrayHeapAllocator* self)
 {
-    return self->unk00;
+    return self->pBuffer;
 }
 }   // namespace ns_BSTArrayHeapAllocator_QBuffer_BGSProcedureRange
 
@@ -10167,30 +10167,30 @@ const void* RangeProcedure::BGSProcedureTyped_QExpectedParamTypeName_kProcedureR
 
 // @f4 0x140024a00
 namespace ns_TESObjectREFR_QExtra_BGSProcedureRange {
-struct Owner {
+struct TESObjectREFR {
     uint8_t unk000[0x100];
-    void* unk100;
+    void* spExtraList;
 
     void* TESObjectREFR_QExtra_BGSProcedureRange();
 };
 
 // Returns the pointer stored at offset 0x100.
-void* Owner::TESObjectREFR_QExtra_BGSProcedureRange()
+void* TESObjectREFR::TESObjectREFR_QExtra_BGSProcedureRange()
 {
-    return unk100;
+    return spExtraList;
 }
 }   // namespace ns_TESObjectREFR_QExtra_BGSProcedureRange
 
 // @f4 0x140024a10
 namespace ns_BSPathingRequest_QGoal {
-struct Object
+struct BSPathingRequest
 {
     uint8_t unk00[0x48];
     uint8_t value; // 0x48
 };
 
 // Returns the address of the member at offset 0x48.
-uint8_t* BSPathingRequest_QGoal(Object* object)
+uint8_t* BSPathingRequest_QGoal(BSPathingRequest* object)
 {
     return &object->value;
 }
@@ -11512,12 +11512,12 @@ bool BSTScatterTableBase_RemoveImpl_RangeFollowerInfo(ScatterTable* self, const 
 
 // @f4 0x140025db0
 namespace ns_BGSSaveGameBuffer_SaveData_int {
-struct Arr { char pad[8]; char* data; uint32_t cap; uint32_t pos; };
+struct BGSSaveGameBuffer { char pad[8]; char* data; uint32_t cap; uint32_t pos; };
 
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(Arr* self, uint32_t n);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(Arr* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
+extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* self, uint32_t n);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
 
-void BGSSaveGameBuffer_SaveData_int(Arr* self, void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer_SaveData_int(BGSSaveGameBuffer* self, void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
 {
     if (type == 4) {
         uint32_t value = *(uint32_t*)apData;
@@ -12018,18 +12018,18 @@ bool BSPathingStream_Trait_BSPathingLocation_Write(void* a, void* b)
 
 // @f4 0x140026ca0
 namespace ns_MovementParameters_Write {
-struct S {
+struct MovementParameters {
     char pad[0x10];
     float f10, f14, f18, f1c, f20, f24, f28;
 };
 
-class Sink {
+class BSPathingStreamWrite {
 public:
     virtual void a() {}
     virtual void set(float v) {}
 };
 
-void MovementParameters_Write(S* self, Sink* sink)
+void MovementParameters_Write(MovementParameters* self, BSPathingStreamWrite* sink)
 {
     sink->set(self->f1c);
     sink->set(self->f20);

@@ -228,7 +228,7 @@ public:
     unsigned int uiIndex;
 };
 
-struct BSFlattenedBone
+struct FlattenedBone
 {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
     uint64_t unk60, unk68, unk70, unk78, unk80, unk88;
@@ -247,7 +247,7 @@ public:
     uint64_t unk120, unk128, unk130, unk138;
     unsigned int uiNumBones;
     unsigned int iExpandedBoneCount;
-    BSFlattenedBone* pBones;
+    FlattenedBone* pBones;
 };
 
 class BSUtilities

@@ -6,20 +6,20 @@ namespace ns_BGSModelMaterialSwap_SwapMaterials {
 extern float real_7f7fffff;
 extern void BGSModelMaterialSwap_Apply(void*, void*, float, float, uint64_t);
 
-struct S {
+struct BGSModelMaterialSwap {
     char pad[0x30];
-    void* f30;
-    float f38;
+    void* pSwapForm;
+    float fColorRemappingIndex;
 };
 
-void BGSModelMaterialSwap_SwapMaterials(S* self, void* p)
+void BGSModelMaterialSwap_SwapMaterials(BGSModelMaterialSwap* self, void* p)
 {
     if (!p)
         return;
     float f = real_7f7fffff;
-    if (!self->f30 && f <= self->f38)
+    if (!self->pSwapForm && f <= self->fColorRemappingIndex)
         return;
-    BGSModelMaterialSwap_Apply(p, self->f30, self->f38, f, 0);
+    BGSModelMaterialSwap_Apply(p, self->pSwapForm, self->fColorRemappingIndex, f, 0);
 }
 }   // namespace ns_BGSModelMaterialSwap_SwapMaterials
 

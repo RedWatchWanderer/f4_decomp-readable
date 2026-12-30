@@ -90,16 +90,16 @@ hkbnpRagdollInterface::hkbnpRagdollInterface(hkbnpPhysicsInterface* physicsInter
 
 // @f4 0x1417363f0
 namespace ns_hkbnpRagdollInterface_isInWorld {
-struct Object;
+struct hkbnpRagdollInterface;
 
-struct Object
+struct hkbnpRagdollInterface
 {
     uint8_t pad0[0x58];
     unsigned char m58; // +0x58
 };
 
 
-bool hkbnpRagdollInterface_isInWorld(Object* apArg1)
+bool hkbnpRagdollInterface_isInWorld(hkbnpRagdollInterface* apArg1)
 {
     return (apArg1->m58 != 0);
 }
@@ -131,70 +131,70 @@ struct hkbnpPhysicsInterface {
     hkbnpRefCountedId<ConstraintHandle>* createHandle(ConstraintHandle handle) const;
 };
 
-struct Data {
+struct hknpRagdoll {
     char pad0[0x30];
-    uint32_t* m30;
+    uint32_t* m_constraintIds_m_data;
     char pad38[0x10];
-    uint32_t* m48;
+    uint32_t* m_boneToBodyMap_m_data;
 };
 
-struct Outer {
+struct hkbnpRagdollInterface {
     char pad0[0x10];
     hkbnpPhysicsInterface* m10;
-    Data* m18;
+    hknpRagdoll* m_ragdoll;
 };
 
-hkbnpRefCountedId<ConstraintHandle>* hkbnpRagdollInterface_getConstraintOfBone(Outer* self, int index)
+hkbnpRefCountedId<ConstraintHandle>* hkbnpRagdollInterface_getConstraintOfBone(hkbnpRagdollInterface* self, int index)
 {
-    Data* data = self->m18;
-    int slot = (int)data->m48[index] - 1;
-    ConstraintHandle handle = (slot < 0) ? ConstraintHandle::invalid() : ConstraintHandle((int)data->m30[slot]);
+    hknpRagdoll* data = self->m_ragdoll;
+    int slot = (int)data->m_boneToBodyMap_m_data[index] - 1;
+    ConstraintHandle handle = (slot < 0) ? ConstraintHandle::invalid() : ConstraintHandle((int)data->m_constraintIds_m_data[slot]);
     return self->m10->createHandle(handle);
 }
 }   // namespace ns_hkbnpRagdollInterface_getConstraintOfBone
 
 // @f4 0x141736cc0
 namespace ns_hkbnpRagdollInterface_getSkeleton {
-struct Object;
-struct Object2;
+struct hkbnpRagdollInterface;
+struct hknpRagdoll;
 
-struct Object
+struct hkbnpRagdollInterface
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    hknpRagdoll* m_ragdoll; // +0x18
 };
 
-struct Object2
+struct hknpRagdoll
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* m_skeleton; // +0x40
 };
 
 
-void* hkbnpRagdollInterface_getSkeleton(Object* apArg1)
+void* hkbnpRagdollInterface_getSkeleton(hkbnpRagdollInterface* apArg1)
 {
-    return apArg1->m18->m40;
+    return apArg1->m_ragdoll->m_skeleton;
 }
 }   // namespace ns_hkbnpRagdollInterface_getSkeleton
 
 // @f4 0x141736cd0
 namespace ns_hkbnpRagdollInterface_setSkeleton {
-struct Object;
-struct Object2;
+struct hkbnpRagdollInterface;
+struct hknpRagdoll;
 struct Object3;
 
-struct Object
+struct hkbnpRagdollInterface
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    hknpRagdoll* m_ragdoll; // +0x18
 };
 
-struct Object2
+struct hknpRagdoll
 {
     uint8_t pad0[0x10];
-    Object3* m10; // +0x10
+    Object3* m_data; // +0x10
     uint8_t pad18[0x28];
-    void* m40; // +0x40
+    void* m_skeleton; // +0x40
 };
 
 struct Object3
@@ -237,12 +237,12 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbnpRagdollInterface_setSkeleton(Object* apArg1, void* apArg2)
+void hkbnpRagdollInterface_setSkeleton(hkbnpRagdollInterface* apArg1, void* apArg2)
 {
-    Object3* value3 = apArg1->m18->m10;
+    Object3* value3 = apArg1->m_ragdoll->m_data;
     if (apArg2 != 0)
     {
-        void* value2 = apArg1->m18->m10;
+        void* value2 = apArg1->m_ragdoll->m_data;
         HkAddReference(apArg2);
         value3 = (Object3*)value2;
     }
@@ -251,44 +251,44 @@ void hkbnpRagdollInterface_setSkeleton(Object* apArg1, void* apArg2)
         HkRemoveReference(value3->m78);
     }
     value3->m78 = apArg2;
-    Object2* value5 = apArg1->m18;
+    hknpRagdoll* value5 = apArg1->m_ragdoll;
     if (apArg2 != 0)
     {
-        void* value4 = apArg1->m18;
+        void* value4 = apArg1->m_ragdoll;
         HkAddReference(apArg2);
-        value5 = (Object2*)value4;
+        value5 = (hknpRagdoll*)value4;
     }
-    if (value5->m40 != 0)
+    if (value5->m_skeleton != 0)
     {
-        HkRemoveReference(value5->m40);
+        HkRemoveReference(value5->m_skeleton);
     }
-    value5->m40 = apArg2;
+    value5->m_skeleton = apArg2;
 }
 }   // namespace ns_hkbnpRagdollInterface_setSkeleton
 
 // @f4 0x141736de0
 namespace ns_hkbnpRagdollInterface_getPoseWorldSpace {
-struct Object;
+struct hkbnpRagdollInterface;
 
-struct Object
+struct hkbnpRagdollInterface
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_ragdoll; // +0x18
 };
 
 void hknpRagdoll_getPoseWorldSpace(void*);
 
-void hkbnpRagdollInterface_getPoseWorldSpace(Object* apArg1)
+void hkbnpRagdollInterface_getPoseWorldSpace(hkbnpRagdollInterface* apArg1)
 {
-    hknpRagdoll_getPoseWorldSpace(apArg1->m18);
+    hknpRagdoll_getPoseWorldSpace(apArg1->m_ragdoll);
 }
 }   // namespace ns_hkbnpRagdollInterface_getPoseWorldSpace
 
 // @f4 0x141736df0
 namespace ns_hkbnpRagdollInterface_setPoseWorldSpace {
-struct Object;
+struct hkbnpRagdollInterface;
 
-struct Object
+struct hkbnpRagdollInterface
 {
     uint8_t pad0[0x18];
     void* m18; // +0x18
@@ -296,7 +296,7 @@ struct Object
 
 void hknpRagdoll_setPoseWorldSpace(void*);
 
-void hkbnpRagdollInterface_setPoseWorldSpace(Object* apArg1)
+void hkbnpRagdollInterface_setPoseWorldSpace(hkbnpRagdollInterface* apArg1)
 {
     hknpRagdoll_setPoseWorldSpace(apArg1->m18);
 }
@@ -305,7 +305,7 @@ void hkbnpRagdollInterface_setPoseWorldSpace(Object* apArg1)
 // @f4 0x141736e00
 namespace ns_hkbnpRagdollInterface_addToWorld {
 
-class hkbRagdoll {
+class hknpPhysicsSystem {
 };
 
 class hkbnpRagdollInterface {
@@ -315,7 +315,7 @@ public:
 private:
     void* unk08;
     hkbnpPhysicsInterface* m_physicsInterface_m_pntr;
-    hkbRagdoll* m_ragdoll;
+    hknpPhysicsSystem* m_ragdoll;
     void* m_scaledObjects_m_data;
     void* unk28;
     void* m_rigidBodyHandles_m_data;
@@ -326,7 +326,7 @@ private:
     mutable bool m_addedToWorld;
 };
 
-extern "C" void hknpPhysicsSystem_addToWorld(hkbRagdoll* ragdoll, int count, bool flag, int level);
+extern "C" void hknpPhysicsSystem_addToWorld(hknpPhysicsSystem* ragdoll, int count, bool flag, int level);
 
 // src: PC_PDB_2019 0x141736e00
 void hkbnpRagdollInterface::addToWorld(hkbPhysicsInterface* physicsInterface) const
@@ -338,21 +338,21 @@ void hkbnpRagdollInterface::addToWorld(hkbPhysicsInterface* physicsInterface) co
 
 // @f4 0x141736e30
 namespace ns_hkbnpRagdollInterface_removeFromWorld {
-struct Object;
+struct hkbnpRagdollInterface;
 
-struct Object
+struct hkbnpRagdollInterface
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_ragdoll; // +0x18
     uint8_t pad20[0x38];
     unsigned char m58; // +0x58
 };
 
 void hknpPhysicsSystem_removeFromWorld(void*);
 
-void hkbnpRagdollInterface_removeFromWorld(Object* apArg1)
+void hkbnpRagdollInterface_removeFromWorld(hkbnpRagdollInterface* apArg1)
 {
-    hknpPhysicsSystem_removeFromWorld(apArg1->m18);
+    hknpPhysicsSystem_removeFromWorld(apArg1->m_ragdoll);
     apArg1->m58 = 0;
 }
 }   // namespace ns_hkbnpRagdollInterface_removeFromWorld
@@ -365,25 +365,25 @@ uint64_t hkbnpRagdollInterface_getPhysicsInterface(Scaleform_ArrayDataBase_GetCa
 
 // @f4 0x141736e70
 namespace ns_hkbnpRagdollInterface_getRagdollData {
-struct Object;
-struct Object2;
+struct hkbnpRagdollInterface;
+struct hknpRagdoll;
 
-struct Object
+struct hkbnpRagdollInterface
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    hknpRagdoll* m18; // +0x18
 };
 
-struct Object2
+struct hknpRagdoll
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_data; // +0x10
 };
 
 
-void* hkbnpRagdollInterface_getRagdollData(Object* apArg1)
+void* hkbnpRagdollInterface_getRagdollData(hkbnpRagdollInterface* apArg1)
 {
-    return apArg1->m18->m10;
+    return apArg1->m18->m_data;
 }
 }   // namespace ns_hkbnpRagdollInterface_getRagdollData
 
@@ -1082,91 +1082,91 @@ void hkbnpRagdollInterface::cacheRigidBodyHandles()
 
 // @f4 0x141738290
 namespace ns_hkbnpRagdollInterface_ctor {
-struct Object;
+struct hkbnpRagdollInterface;
 
-struct Object
+struct hkbnpRagdollInterface
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    int m28; // +0x28
-    unsigned int m2c; // +0x2c
-    void* m30; // +0x30
-    int m38; // +0x38
-    unsigned int m3c; // +0x3c
-    void* m40; // +0x40
-    int m48; // +0x48
-    unsigned int m4c; // +0x4c
-    int m50; // +0x50
+    void* m_physicsInterface; // +0x10
+    void* m_ragdoll; // +0x18
+    void* m_scaledObjects_m_data; // +0x20
+    int m_scaledObjects_m_size; // +0x28
+    unsigned int m_scaledObjects_m_capacityAndFlags; // +0x2c
+    void* m_rigidBodyHandles_m_data; // +0x30
+    int m_rigidBodyHandles_m_size; // +0x38
+    unsigned int m_rigidBodyHandles_m_capacityAndFlags; // +0x3c
+    void* m_disabledRigidBodies_m_storage_m_words_m_data; // +0x40
+    int m_disabledRigidBodies_m_storage_m_words_m_size; // +0x48
+    unsigned int m_disabledRigidBodies_m_storage_m_words_m_capacityAndFlags; // +0x4c
+    int m_disabledRigidBodies_m_storage_m_numBits; // +0x50
     uint8_t pad54[0x4];
-    unsigned char m58; // +0x58
+    unsigned char m_addedToWorld; // +0x58
 };
 
 extern unsigned char hkbnpRagdollInterface_vftable[];
 
-Object* hkbnpRagdollInterface_ctor(Object* apArg1)
+hkbnpRagdollInterface* hkbnpRagdollInterface_ctor(hkbnpRagdollInterface* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbnpRagdollInterface_vftable;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
-    (&apArg1->m2c)[0] = 0x80000000;
-    apArg1->m30 = 0;
-    apArg1->m38 = 0;
-    (&apArg1->m3c)[0] = 0x80000000;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    (&apArg1->m4c)[0] = 0x80000000;
-    apArg1->m50 = 0;
-    apArg1->m58 = 0;
+    apArg1->m_physicsInterface = 0;
+    apArg1->m_ragdoll = 0;
+    apArg1->m_scaledObjects_m_data = 0;
+    apArg1->m_scaledObjects_m_size = 0;
+    (&apArg1->m_scaledObjects_m_capacityAndFlags)[0] = 0x80000000;
+    apArg1->m_rigidBodyHandles_m_data = 0;
+    apArg1->m_rigidBodyHandles_m_size = 0;
+    (&apArg1->m_rigidBodyHandles_m_capacityAndFlags)[0] = 0x80000000;
+    apArg1->m_disabledRigidBodies_m_storage_m_words_m_data = 0;
+    apArg1->m_disabledRigidBodies_m_storage_m_words_m_size = 0;
+    (&apArg1->m_disabledRigidBodies_m_storage_m_words_m_capacityAndFlags)[0] = 0x80000000;
+    apArg1->m_disabledRigidBodies_m_storage_m_numBits = 0;
+    apArg1->m_addedToWorld = 0;
     return apArg1;
 }
 }   // namespace ns_hkbnpRagdollInterface_ctor
 
 // @f4 0x1417382f0
 namespace ns_hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbnpRagdollInterface;
 
-struct Object
+struct hkbnpRagdollInterface
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    int m28; // +0x28
-    unsigned int m2c; // +0x2c
-    void* m30; // +0x30
-    int m38; // +0x38
-    unsigned int m3c; // +0x3c
-    void* m40; // +0x40
-    int m48; // +0x48
-    unsigned int m4c; // +0x4c
-    int m50; // +0x50
+    void* m_physicsInterface; // +0x10
+    void* m_ragdoll; // +0x18
+    void* m_scaledObjects_m_data; // +0x20
+    int m_scaledObjects_m_size; // +0x28
+    unsigned int m_scaledObjects_m_capacityAndFlags; // +0x2c
+    void* m_rigidBodyHandles_m_data; // +0x30
+    int m_rigidBodyHandles_m_size; // +0x38
+    unsigned int m_rigidBodyHandles_m_capacityAndFlags; // +0x3c
+    void* m_disabledRigidBodies_m_storage_m_words_m_data; // +0x40
+    int m_disabledRigidBodies_m_storage_m_words_m_size; // +0x48
+    unsigned int m_disabledRigidBodies_m_storage_m_words_m_capacityAndFlags; // +0x4c
+    int m_disabledRigidBodies_m_storage_m_numBits; // +0x50
 };
 
 extern unsigned char hkbnpRagdollInterface_vftable[];
 
-Object* hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbnpRagdollInterface* hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag(hkbnpRagdollInterface* apArg1)
 {
     apArg1->m0 = hkbnpRagdollInterface_vftable;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
-    (&apArg1->m2c)[0] = 0x80000000;
-    apArg1->m30 = 0;
-    apArg1->m38 = 0;
-    (&apArg1->m3c)[0] = 0x80000000;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
-    apArg1->m4c = 0x80000000;
-    (&apArg1->m50)[0] = 0;
+    apArg1->m_physicsInterface = 0;
+    apArg1->m_ragdoll = 0;
+    apArg1->m_scaledObjects_m_data = 0;
+    apArg1->m_scaledObjects_m_size = 0;
+    (&apArg1->m_scaledObjects_m_capacityAndFlags)[0] = 0x80000000;
+    apArg1->m_rigidBodyHandles_m_data = 0;
+    apArg1->m_rigidBodyHandles_m_size = 0;
+    (&apArg1->m_rigidBodyHandles_m_capacityAndFlags)[0] = 0x80000000;
+    apArg1->m_disabledRigidBodies_m_storage_m_words_m_data = 0;
+    apArg1->m_disabledRigidBodies_m_storage_m_words_m_size = 0;
+    apArg1->m_disabledRigidBodies_m_storage_m_words_m_capacityAndFlags = 0x80000000;
+    (&apArg1->m_disabledRigidBodies_m_storage_m_numBits)[0] = 0;
     return apArg1;
 }
 }   // namespace ns_hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag
@@ -1206,14 +1206,14 @@ hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface_2::hkPointerMap_StoreCast
 
 // @f4 0x141738370
 namespace ns_hkMemoryAllocator_bufAlloc_hkReferencedObject {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkReferencedObject(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkReferencedObject(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);
@@ -1721,7 +1721,7 @@ void ExternalPointerArray::hkArrayBase_hkLocalFrame_clearAndDeallocate(ArrayBloc
 // @f4 0x141738d20
 namespace ns_hkArrayBase_hkReferencedObject_clearAndDeallocate {
 typedef void* Element;
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -1732,10 +1732,10 @@ struct Array {
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hkReferencedObject_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hkReferencedObject_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkReferencedObject_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hkReferencedObject_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
         allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
@@ -2108,9 +2108,9 @@ void hkArray_clearAndDeallocate_hkReferencedObject(PointerArray* array)
 namespace ns_hkArrayBase_hkReferencedObject_copyFromArray {
 // Reviewed against this target independently: all instructions and virtual slots agree with local matched task-0837. Distinct address-specific target symbol retained.
 // Reference: FNV hkserverprocesshandler.cpp copyFromArray; target has 8-byte elements and returns this.
-struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);};
-struct Array {unsigned __int64* data;int count,capacity;Array& hkArrayBase_hkReferencedObject_copyFromArray(Allocator&,const Array&);};
-Array& Array::hkArrayBase_hkReferencedObject_copyFromArray(Allocator& allocator,const Array& other){if((capacity&0x3fffffff)<other.count){if(capacity>=0)allocator.Free(data,(capacity&0x3fffffff)*8);int bytes=other.count*8;data=(unsigned __int64*)allocator.AllocBytes(&bytes);capacity=bytes/8;}int n=other.count;count=n;unsigned __int64* d=data;const unsigned __int64* source=other.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
+struct hkMemoryAllocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);};
+struct Array {unsigned __int64* data;int count,capacity;Array& hkArrayBase_hkReferencedObject_copyFromArray(hkMemoryAllocator&,const Array&);};
+Array& Array::hkArrayBase_hkReferencedObject_copyFromArray(hkMemoryAllocator& allocator,const Array& other){if((capacity&0x3fffffff)<other.count){if(capacity>=0)allocator.Free(data,(capacity&0x3fffffff)*8);int bytes=other.count*8;data=(unsigned __int64*)allocator.AllocBytes(&bytes);capacity=bytes/8;}int n=other.count;count=n;unsigned __int64* d=data;const unsigned __int64* source=other.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArrayBase_hkReferencedObject_copyFromArray
 
 // @f4 0x141739360

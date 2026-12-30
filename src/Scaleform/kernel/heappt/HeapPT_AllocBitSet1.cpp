@@ -83,7 +83,7 @@ inline void SetBit(uint32_t* bits, size_t index)
     bits[index >> 5] |= 1 << (index & 31);
 }
 
-struct BitSetAllocator {
+struct AllocBitSet1 {
     size_t minAlignShift;
     void* unk08;
     FreeBin bin;
@@ -93,7 +93,7 @@ struct BitSetAllocator {
 
 // Takes the best-fitting free block for the request, returns an oversized tail to the free bin and marks the first
 // and last block of the allocation in the segment's bit set.
-void* BitSetAllocator::Scaleform_HeapPT_AllocBitSet1_Alloc(size_t size, HeapSegment** allocSegment)
+void* AllocBitSet1::Scaleform_HeapPT_AllocBitSet1_Alloc(size_t size, HeapSegment** allocSegment)
 {
     size_t shift = minAlignShift;
     size_t blocks = size >> shift;

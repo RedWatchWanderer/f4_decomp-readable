@@ -154,16 +154,16 @@ hkbClipGenerator_Echo_ctor::hkbClipGenerator_Echo_ctor()
 
 // @f4 0x1418e1de0
 namespace ns_hkbClipTriggerArray_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbClipTriggerArray;
 
-struct Object
+struct hkbClipTriggerArray
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbClipTriggerArray_vftable[];
 
-Object* hkbClipTriggerArray_ctor(Object* apArg1)
+hkbClipTriggerArray* hkbClipTriggerArray_ctor(hkbClipTriggerArray* apArg1)
 {
     apArg1->m0 = hkbClipTriggerArray_vftable;
     return apArg1;

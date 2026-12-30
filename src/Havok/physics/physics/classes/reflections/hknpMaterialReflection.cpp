@@ -136,9 +136,9 @@ void* getDefaulthknpRefMaterialName()
 
 // @f4 0x141a5e580
 namespace ns_hknpMaterialDescriptor_dtor {
-struct Object;
+struct hknpMaterialDescriptor;
 
-struct Object
+struct hknpMaterialDescriptor
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -165,7 +165,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpMaterialDescriptor_dtor(Object* apArg1)
+void hknpMaterialDescriptor_dtor(hknpMaterialDescriptor* apArg1)
 {
     if (apArg1->m8 != 0)
     {
@@ -197,11 +197,11 @@ void hknpMaterialDescriptor_operator_delete(void* p)
 
 // @f4 0x141a5e650
 namespace ns_hknpMaterialDescriptor_scalar_deleting_dtor {
-struct Object;
+struct hknpMaterialDescriptor;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hknpMaterialDescriptor
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -217,11 +217,11 @@ struct Object3
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void vf2(hknpMaterialDescriptor*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
-void hkStringPtr_dtor(Object*);
+void hkStringPtr_dtor(hknpMaterialDescriptor*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
 static inline void HkRemoveReference(void* p)
@@ -243,7 +243,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hknpMaterialDescriptor_scalar_deleting_dtor(Object* apArg1, int apArg2)
+hknpMaterialDescriptor* hknpMaterialDescriptor_scalar_deleting_dtor(hknpMaterialDescriptor* apArg1, int apArg2)
 {
     if (apArg1->m8 != 0)
     {

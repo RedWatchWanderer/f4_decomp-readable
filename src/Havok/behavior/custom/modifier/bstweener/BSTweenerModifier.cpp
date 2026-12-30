@@ -11,40 +11,40 @@
 
 // @f4 0x141f762e0
 namespace ns_BSTweenerModifier_ctor {
-struct Object;
+struct BSTweenerModifier;
 
-struct Object
+struct BSTweenerModifier
 {
     void* m0;
     uint8_t pad8[0x48];
-    unsigned char m50;
+    unsigned char m_enable;
     uint8_t pad51[0x7];
-    unsigned char m59;
-    unsigned char m58;
-    unsigned char m5a;
+    unsigned char m_tweenPosition;
+    unsigned char m_tweenRotation;
+    unsigned char m_useTweenDuration;
     uint8_t pad5b[0x1];
     volatile int m5c;
     __m128 m60;
     __m128 m70;
-    int m80;
+    int m_duration;
     uint8_t pad84[0xc];
     __m128 m90;
     __m128 ma0;
     __m128 mb0;
-    unsigned int mc0;
-    Object& operator=(const Object& rhs_) { m0 = (&rhs_.m0)[0]; m50 = rhs_.m50; m58 = rhs_.m58; m59 = (&rhs_.m59)[0]; m5a = rhs_.m5a; m5c = rhs_.m5c; m60 = rhs_.m60; m70 = rhs_.m70; m80 = rhs_.m80; m90 = rhs_.m90; ma0 = rhs_.ma0; mb0 = rhs_.mb0; mc0 = rhs_.mc0; memcpy(pad8, rhs_.pad8, sizeof(pad8)); memcpy(pad51, rhs_.pad51, sizeof(pad51)); memcpy(pad5b, rhs_.pad5b, sizeof(pad5b)); memcpy(pad84, rhs_.pad84, sizeof(pad84)); return *this; }
+    unsigned int m_time;
+    BSTweenerModifier& operator=(const BSTweenerModifier& rhs_) { m0 = (&rhs_.m0)[0]; m_enable = rhs_.m_enable; m_tweenRotation = rhs_.m_tweenRotation; m_tweenPosition = (&rhs_.m_tweenPosition)[0]; m_useTweenDuration = rhs_.m_useTweenDuration; m5c = rhs_.m5c; m60 = rhs_.m60; m70 = rhs_.m70; m_duration = rhs_.m_duration; m90 = rhs_.m90; ma0 = rhs_.ma0; mb0 = rhs_.mb0; m_time = rhs_.m_time; memcpy(pad8, rhs_.pad8, sizeof(pad8)); memcpy(pad51, rhs_.pad51, sizeof(pad51)); memcpy(pad5b, rhs_.pad5b, sizeof(pad5b)); memcpy(pad84, rhs_.pad84, sizeof(pad84)); return *this; }
 };
 
 extern "C" unsigned char BSTweenerModifier_vftable[];
 extern "C" __m128 xmm_3f800000000000000000000000000000;
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* BSTweenerModifier_ctor(Object* apArg1)
+void* BSTweenerModifier_ctor(BSTweenerModifier* apArg1)
 {
 
 
     hkbNode_ctor_hkbNodeType(apArg1, 0x7c);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     int zeroInt;
     {
       __m128 rotation;
@@ -53,21 +53,21 @@ void* BSTweenerModifier_ctor(Object* apArg1)
 
       {
         __m128 zero = _mm_setzero_ps();
-        apArg1->m59 = 1;
-        apArg1->m58 = 1;
-        __m128 rw_a = zero; apArg1->m5a = 0;
+        apArg1->m_tweenPosition = 1;
+        apArg1->m_tweenRotation = 1;
+        __m128 rw_a = zero; apArg1->m_useTweenDuration = 0;
 
         zeroInt = 0;
         (&apArg1->m5c)[0] = zeroInt;
         apArg1->m60 = rw_a;
         apArg1->m70 = rotation;
-        (&apArg1->m80)[0] = zeroInt;
+        (&apArg1->m_duration)[0] = zeroInt;
         (&apArg1->m90)[0] = rw_a;
         (&apArg1->ma0)[0] = rw_a;
         apArg1->mb0 = rw_a;
       }
     }
-    (&apArg1->mc0)[0] = zeroInt;
+    (&apArg1->m_time)[0] = zeroInt;
     return apArg1;
 }
 }   // namespace ns_BSTweenerModifier_ctor

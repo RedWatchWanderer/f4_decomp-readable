@@ -27,17 +27,17 @@ extern void (*imp_Sleep)(uint32_t);
 
 void* BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Reserve(void* allocator);
 
-struct RefObject {
+struct NiRefObject {
     uint64_t unk00;
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct SourceHolder {
-    RefObject* object;
+    NiRefObject* object;
 };
 
 struct Slot {
-    RefObject* object;
+    NiRefObject* object;
 };
 
 bool NiObjectGarbage_Add(SourceHolder* holder)
@@ -62,15 +62,15 @@ bool NiObjectGarbage_Add(SourceHolder* holder)
     }
 
     if (NiObjectGarbage_bClearing == 0) {
-        RefObject* checked = holder->object;
-        if (checked != 0 && checked->refCount <= 2) {
+        NiRefObject* checked = holder->object;
+        if (checked != 0 && checked->m_uiRefCount <= 2) {
             added = true;
             Slot* slot = (Slot*)BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Reserve(&NiObjectGarbage_ObjectGarbageA);
             if (slot != 0) {
                 slot->object = holder->object;
-                RefObject* tracked = holder->object;
+                NiRefObject* tracked = holder->object;
                 if (tracked != 0)
-                    _InterlockedIncrement((long*)&tracked->refCount);
+                    _InterlockedIncrement((long*)&tracked->m_uiRefCount);
                 slot->object = tracked;
             }
         }

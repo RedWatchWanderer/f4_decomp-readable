@@ -8,16 +8,16 @@
 
 // @f4 0x14174c980
 namespace ns_hkMemoryAllocator_dtor {
-struct Object;
+struct hkMemoryAllocator;
 
-struct Object
+struct hkMemoryAllocator
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkMemoryAllocator_vftable[];
 
-void* hkMemoryAllocator_dtor(Object* apArg1)
+void* hkMemoryAllocator_dtor(hkMemoryAllocator* apArg1)
 {
     apArg1->m0 = hkMemoryAllocator_vftable;
     return hkMemoryAllocator_vftable;
@@ -26,10 +26,10 @@ void* hkMemoryAllocator_dtor(Object* apArg1)
 
 // @f4 0x14174c9a0
 namespace ns_hkMemoryAllocator_bufAlloc {
-struct Object;
+struct hkMemoryAllocator;
 struct Object2;
 
-struct Object
+struct hkMemoryAllocator
 {
     virtual void vf0();
     virtual void vf1(int);
@@ -41,7 +41,7 @@ struct Object2
 };
 
 
-void hkMemoryAllocator_bufAlloc(Object* apArg1, Object2* apArg2)
+void hkMemoryAllocator_bufAlloc(hkMemoryAllocator* apArg1, Object2* apArg2)
 {
     apArg1->vf1(apArg2->m0);
 }

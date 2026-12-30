@@ -73,7 +73,7 @@ namespace ns_BSStreamer_BGSFormStreamer_WriteHeader {
 class TESFile;
 
 // The save game's write buffer.
-struct SaveBuffer
+struct BGSFormStreamer
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -96,9 +96,9 @@ struct SaveBuffer
 // Writes one plugin entry to the save buffer.
 struct SaveFileEntryWriter
 {
-    explicit SaveFileEntryWriter(SaveBuffer* buffer) : buffer(buffer) {}
+    explicit SaveFileEntryWriter(BGSFormStreamer* buffer) : buffer(buffer) {}
 
-    SaveBuffer* buffer;
+    BGSFormStreamer* buffer;
 };
 
 // A BSTArray of pointers.
@@ -155,7 +155,7 @@ void BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432(PointerArray
 void BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_c2f858c9(PointerArray* files, const SaveFileEntryWriter& writer);
 
 // Writes the version and the names of the loaded plugins, full ones first, then light ones.
-void BSStreamer_BGSFormStreamer_WriteHeader(SaveBuffer* buffer)
+void BSStreamer_BGSFormStreamer_WriteHeader(BGSFormStreamer* buffer)
 {
     buffer->WriteUInt32(2);
     TESDataHandler* dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -507,29 +507,29 @@ struct LocalTESFile
     char cFileName[0x104];   // 0x70
 };
 
-struct FormStream
+struct BGSFormStreamer
 {
     char pad00[0x10];
-    char* pCursor;           // 0x10
+    char* Streamer_pLoc;           // 0x10
 
     void WriteBytes(const void* apData, unsigned int auiSize)
     {
         const char* pBytes = (const char*)apData;
         for (unsigned int i = 0; i < auiSize; ++i)
         {
-            *pCursor = pBytes[i];
-            ++pCursor;
+            *Streamer_pLoc = pBytes[i];
+            ++Streamer_pLoc;
         }
     }
 };
 
 struct WriteFileNameFunctor
 {
-    FormStream* pStream;   // 0x00
+    BGSFormStreamer* pStream;   // 0x00
 
     void operator()(LocalTESFile* apFile) const
     {
-        FormStream* pOut = pStream;
+        BGSFormStreamer* pOut = pStream;
         const char* pName = apFile->cFileName;
         unsigned int uiLength = (unsigned int)strlen(pName) + 1;
         pOut->WriteBytes(&uiLength, sizeof(uiLength));
@@ -596,29 +596,29 @@ struct LocalTESFile
     char cFileName[0x104];   // 0x70
 };
 
-struct FormStream
+struct BGSFormStreamer
 {
     char pad00[0x10];
-    char* pCursor;           // 0x10
+    char* Streamer_pLoc;           // 0x10
 
     void WriteBytes(const void* apData, unsigned int auiSize)
     {
         const char* pBytes = (const char*)apData;
         for (unsigned int i = 0; i < auiSize; ++i)
         {
-            *pCursor = pBytes[i];
-            ++pCursor;
+            *Streamer_pLoc = pBytes[i];
+            ++Streamer_pLoc;
         }
     }
 };
 
 struct WriteFileNameFunctor
 {
-    FormStream* pStream;   // 0x00
+    BGSFormStreamer* pStream;   // 0x00
 
     void operator()(LocalTESFile* apFile) const
     {
-        FormStream* pOut = pStream;
+        BGSFormStreamer* pOut = pStream;
         const char* pName = apFile->cFileName;
         unsigned int uiLength = (unsigned int)strlen(pName) + 1;
         pOut->WriteBytes(&uiLength, sizeof(uiLength));

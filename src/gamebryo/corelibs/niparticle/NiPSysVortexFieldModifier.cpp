@@ -21,7 +21,7 @@ void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignme
 void NiPSysFieldModifier_ctor(void* self);
 void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
 
-struct Point3_NiPSysVortexFieldModifier_CreateClone
+struct NiPoint3
 {
 	float x;
 	float y;
@@ -30,7 +30,7 @@ struct Point3_NiPSysVortexFieldModifier_CreateClone
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern const Point3_NiPSysVortexFieldModifier_CreateClone NiPoint3_ZERO;  // default direction
+extern const NiPoint3 NiPoint3_ZERO;  // default direction
 extern void* NiPSysVortexFieldModifier_vftable;  // NiPSysVortexFieldModifier vtable
 
 struct NiObject;
@@ -47,7 +47,7 @@ struct NiPSysVortexFieldModifier
 {
 	void* vtbl;
 	char pad08[0x48];
-	Point3_NiPSysVortexFieldModifier_CreateClone direction;   // +0x50
+	NiPoint3 direction;   // +0x50
 	uint32_t pad5C;
 };
 
@@ -155,15 +155,15 @@ void Owner::NiPSysVortexFieldModifier_SaveBinary(Arg* arg)
 
 // @f4 0x141c7be10
 namespace ns_NiPSysVortexFieldModifier_ctor_char {
-struct Vec3 { float x, y, z; };
+struct NiPoint3 { float x, y, z; };
 void* NiPSysFieldModifier_ctor_char(void* self, void* a, void* b, void* c, float d, bool e, float f);
 struct NiPSysVortexFieldModifier {
     virtual ~NiPSysVortexFieldModifier() {}
     char pad[0x48];
-    Vec3 direction;
-    NiPSysVortexFieldModifier* NiPSysVortexFieldModifier_ctor_char(void* a, void* b, void* c, float d, bool e, float f, const Vec3& dir);
+    NiPoint3 direction;
+    NiPSysVortexFieldModifier* NiPSysVortexFieldModifier_ctor_char(void* a, void* b, void* c, float d, bool e, float f, const NiPoint3& dir);
 };
-NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::NiPSysVortexFieldModifier_ctor_char(void* a, void* b, void* c, float d, bool e, float f, const Vec3& dir) {
+NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::NiPSysVortexFieldModifier_ctor_char(void* a, void* b, void* c, float d, bool e, float f, const NiPoint3& dir) {
     NiPSysFieldModifier_ctor_char(this, a, b, c, d, e, f);
     this->NiPSysVortexFieldModifier::~NiPSysVortexFieldModifier();
     direction = dir;

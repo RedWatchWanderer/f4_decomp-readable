@@ -1403,7 +1403,7 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
 
-struct hkCollisionFlags
+struct hknpCollisionFlags
 {
     unsigned int m_storage;
 };
@@ -1427,7 +1427,7 @@ struct hknpBodyCinfo
     hknpBodyQualityId m_qualityId;        // 16
     hknpMaterialId m_materialId;          // 18
     unsigned int m_collisionFilterInfo;   // 20
-    hkCollisionFlags m_flags;             // 24
+    hknpCollisionFlags m_flags;             // 24
     float m_collisionLookAheadDistance;   // 28
     hkStringPtr m_name;                   // 32
     unsigned __int64 m_userData;          // 40

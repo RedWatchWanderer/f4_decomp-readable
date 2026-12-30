@@ -150,23 +150,23 @@ extern "C" void* NiBackToFrontAccumulator_ctor(void* aSelf);
 extern "C" char NiAlphaAccumulator_vftable[];
 
 // The accumulator object.  src: reasoned name
-struct Self
+struct NiAlphaAccumulator
 {
     void* m_pVtbl;              // 0x00
     char pad008[0x48];
-    unsigned char m_b50;        // 0x50
-    unsigned char m_b51;        // 0x51
-    unsigned char m_b52;        // 0x52
+    unsigned char m_bObserveNoSortHint;        // 0x50
+    unsigned char m_bSortByClosestPoint;        // 0x51
+    unsigned char m_bInterfaceSort;        // 0x52
 };
 
 // Constructs the alpha accumulator.  src: reasoned name
-Self* NiAlphaAccumulator_ctor(Self* self)
+NiAlphaAccumulator* NiAlphaAccumulator_ctor(NiAlphaAccumulator* self)
 {
     NiBackToFrontAccumulator_ctor(self);
     self->m_pVtbl = NiAlphaAccumulator_vftable;
-    self->m_b50 = 1;
-    self->m_b51 = 0;
-    self->m_b52 = 0;
+    self->m_bObserveNoSortHint = 1;
+    self->m_bSortByClosestPoint = 0;
+    self->m_bInterfaceSort = 0;
     return self;
 }
 }   // namespace ns_NiAlphaAccumulator_ctor

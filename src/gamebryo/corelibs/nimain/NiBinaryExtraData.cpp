@@ -14,7 +14,7 @@
 // @f4 0x141bcfea0
 namespace ns_NiBinaryExtraData_CopyMembers {
 struct Arg1;
-struct Object;
+struct NiBinaryExtraData;
 
 struct Arg1
 {
@@ -23,27 +23,27 @@ struct Arg1
 	unsigned int u20;
 };
 
-struct Object
+struct NiBinaryExtraData
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
-	unsigned int u20;
+	unsigned __int64 m_pcBinaryData;
+	unsigned int m_uiSize;
 };
 
 void NiExtraData_CopyMembers();
 unsigned __int64 NiMalloc_uint64(unsigned __int64);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 
-void NiBinaryExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiBinaryExtraData_CopyMembers(NiBinaryExtraData* apThis, Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
-	unsigned int u202 = apThis->u20;
+	unsigned int u202 = apThis->m_uiSize;
 	if (u202)
 	{
 	unsigned __int64 uint = NiMalloc_uint64(u202);
 	apArg1->u18 = uint;
-	memcpy_s((void*)uint, apThis->u20, (const void*)apThis->u18, apThis->u20);
-	unsigned int u203 = apThis->u20;
+	memcpy_s((void*)uint, apThis->m_uiSize, (const void*)apThis->m_pcBinaryData, apThis->m_uiSize);
+	unsigned int u203 = apThis->m_uiSize;
 	apArg1->u20 = u203;
 	return;
 	}
@@ -55,16 +55,16 @@ void NiBinaryExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x141bcff10
 namespace ns_NiBinaryExtraData_LoadBinary {
 struct NiStream;
-struct Entry;
+struct NiBinaryStream;
 struct NiBinaryExtraData;
 
 struct NiStream
 {
     uint8_t unknown000[0x398];
-    Entry* m_pkIstr;
+    NiBinaryStream* m_pkIstr;
 };
 
-struct Entry
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknownVirtual008();
@@ -73,7 +73,7 @@ struct Entry
     virtual void unknown020();
     virtual int64_t unknown028(void*, int);
 
-    int64_t unknown008;
+    int64_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiBinaryExtraData
@@ -91,21 +91,21 @@ void NiExtraData_LoadBinary(NiBinaryExtraData*, NiStream*);  // NiExtraData::Loa
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
 void NiBinaryExtraData::LoadBinary(NiStream* stream)
 {
-    Entry* entry;
+    NiBinaryStream* entry;
     int64_t value;
     void* object;
 
     NiExtraData_LoadBinary(this, stream);
     entry = stream->m_pkIstr;
     value = entry->unknown028(&this->m_uiSize, 4);
-    entry->unknown008 = entry->unknown008 + value;
+    entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
     if (this->m_uiSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiSize);
         this->m_pcBinaryData = object;
         entry = stream->m_pkIstr;
         value = entry->unknown028(object, this->m_uiSize);
-        entry->unknown008 = entry->unknown008 + value;
+        entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
     }
 }
 }   // namespace ns_NiBinaryExtraData_LoadBinary
@@ -213,22 +213,22 @@ extern "C" bool NiBinaryExtraData_IsEqual(NiBinaryExtraData_IsEqual_Struct* self
 
 // @f4 0x141bd0150
 namespace ns_NiBinaryExtraData_ctor {
-struct Object
+struct NiBinaryExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned __int64 u18;
-	unsigned int u20;
+	unsigned __int64 m_pcBinaryData;
+	unsigned int m_uiSize;
 };
 extern void* NiBinaryExtraData_vftable[];
-void NiExtraData_ctor(Object* apThis);
+void NiExtraData_ctor(NiBinaryExtraData* apThis);
 
-Object* NiBinaryExtraData_ctor(Object* apThis)
+NiBinaryExtraData* NiBinaryExtraData_ctor(NiBinaryExtraData* apThis)
 {
 	NiExtraData_ctor(apThis);
 	apThis->pVtable = NiBinaryExtraData_vftable;
-	apThis->u20 = 0;
-	apThis->u18 = 0;
+	apThis->m_uiSize = 0;
+	apThis->m_pcBinaryData = 0;
 	return apThis;
 }
 }   // namespace ns_NiBinaryExtraData_ctor
@@ -239,18 +239,18 @@ extern "C" void* NiBinaryExtraData_vftable;
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiExtraData_dtor(void* self);
 
-struct NiBinaryExtraData_141bd0180 {
+struct NiBinaryExtraData {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+    uint64_t m_kName;
+    void* m_pcBinaryData;
 };
 
-extern "C" void NiBinaryExtraData_dtor(NiBinaryExtraData_141bd0180* self)
+extern "C" void NiBinaryExtraData_dtor(NiBinaryExtraData* self)
 {
     self->vtable = &NiBinaryExtraData_vftable;
-    NiFree_NiMemoryDefines(self->unk18);
-    self->unk18 = nullptr;
+    NiFree_NiMemoryDefines(self->m_pcBinaryData);
+    self->m_pcBinaryData = nullptr;
     NiExtraData_dtor(self);
 }
 }   // namespace ns_NiBinaryExtraData_dtor
@@ -265,18 +265,18 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct NiBinaryExtraData_141bd01c0 {
+struct NiBinaryExtraData {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    void* ptr18;
+    uint64_t m_kName;
+    void* m_pcBinaryData;
 };
 
-extern "C" NiBinaryExtraData_141bd01c0* NiBinaryExtraData_scalar_deleting_dtor(NiBinaryExtraData_141bd01c0* self, uint32_t flags)
+extern "C" NiBinaryExtraData* NiBinaryExtraData_scalar_deleting_dtor(NiBinaryExtraData* self, uint32_t flags)
 {
     self->vtable = &NiBinaryExtraData_vftable;
-    NiFree_NiMemoryDefines(self->ptr18);
-    self->ptr18 = nullptr;
+    NiFree_NiMemoryDefines(self->m_pcBinaryData);
+    self->m_pcBinaryData = nullptr;
     NiExtraData_dtor(self);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {

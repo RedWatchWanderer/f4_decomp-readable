@@ -93,41 +93,41 @@ extern uint32_t    iDevelopmentMinHttpResonseStatusToLog;
 extern bool        bDevelopmentIsLiveEventLogging;
 
 // Reasoned: a block of default settings, filled from the global defaults.
-struct BSPlatform_BSBNetEnvironment_SetToDevelopment_Settings
+struct BSBNetEnvironment
 {
     void BSPlatform_BSBNetEnvironment_SetToDevelopment(bool alternate);
 
-    uint32_t             version;  // 0x00
+    uint32_t             eEnvironment;  // 0x00
     uint32_t             unk04;
     BSPlatform_BSBNetEnvironment_SetToDevelopment_String name;     // 0x08
     BSPlatform_BSBNetEnvironment_SetToDevelopment_String path;     // 0x18
-    uint32_t             unk28;    // 0x28
-    uint32_t             unk2C;    // 0x2c
+    uint32_t             iEntitlementsProductId;    // 0x28
+    uint32_t             iMotdProductId;    // 0x2c
     BSPlatform_BSBNetEnvironment_SetToDevelopment_String format;   // 0x30
-    uint32_t             unk40;    // 0x40
-    bool                 unk44;    // 0x44
+    uint32_t             iLoggingProductId;    // 0x40
+    bool                 bEnableLogging;    // 0x44
     uint8_t              unk45[3];
-    uint32_t             unk48;    // 0x48
-    bool                 unk4C;    // 0x4c
-    bool                 unk4D;    // 0x4d
+    uint32_t             iMinHttpResonseStatusToLog;    // 0x48
+    bool                 bEnableEventLogging;    // 0x4c
+    bool                 bIsLiveEventLogging;    // 0x4d
     uint8_t              unk4E[2];
     BSPlatform_BSBNetEnvironment_SetToDevelopment_String extra1;   // 0x50
     BSPlatform_BSBNetEnvironment_SetToDevelopment_String extra2;   // 0x60
 };
 
-void BSPlatform_BSBNetEnvironment_SetToDevelopment_Settings::BSPlatform_BSBNetEnvironment_SetToDevelopment(bool alternate)
+void BSBNetEnvironment::BSPlatform_BSBNetEnvironment_SetToDevelopment(bool alternate)
 {
-    version = 1;
+    eEnvironment = 1;
     name.BSStringT_char_1_DynamicMemoryManagementPol_Set(alternate ? szDevelopmentEditorKey : szDevelopmentClientKey, 0);
     path.BSStringT_char_1_DynamicMemoryManagementPol_Set(szDevelopmentOAuthId, 0);
-    unk28 = 5;
-    unk2C = 6;
+    iEntitlementsProductId = 5;
+    iMotdProductId = 6;
     format.BSStringT_char_1_DynamicMemoryManagementPol_Set(szDevelopmentLoggingKey, 0);
-    unk40 = 1;
-    unk44 = bDevelopmentEnableLogging;
-    unk48 = iDevelopmentMinHttpResonseStatusToLog;
-    unk4C = bDevelopmentEnableEventLogging;
-    unk4D = bDevelopmentIsLiveEventLogging;
+    iLoggingProductId = 1;
+    bEnableLogging = bDevelopmentEnableLogging;
+    iMinHttpResonseStatusToLog = iDevelopmentMinHttpResonseStatusToLog;
+    bEnableEventLogging = bDevelopmentEnableEventLogging;
+    bIsLiveEventLogging = bDevelopmentIsLiveEventLogging;
     extra1.BSStringT_char_1_DynamicMemoryManagementPol_Set(szDevelopmentAccountsURL, 0);
     extra2.BSStringT_char_1_DynamicMemoryManagementPol_Set(szDevelopmentModsURL, 0);
 }

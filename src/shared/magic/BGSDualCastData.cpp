@@ -17,14 +17,14 @@ namespace ns_BGSDualCastDataDEF_LoadFrom {
 // src: PC_PDB_2019 0x14006b480
 // src: PC_PDB_2019 0x14006b480
 
-struct LoadBuf {
-    uint64_t f0;
+struct ScrapStreamer {
+    uint64_t BufferA;
     uint64_t f8;
-    uint8_t* m_ptr;
+    uint8_t* pLoc;
 
     void Read(void* dst, uint32_t size) {
         for (uint32_t i = 0; i < size; ++i) {
-            ((uint8_t*)dst)[i] = *m_ptr++;
+            ((uint8_t*)dst)[i] = *pLoc++;
         }
     }
 };
@@ -37,10 +37,10 @@ struct BGSDualCastDataDEF {
     uint64_t pImpactDataSet;
     uint32_t uiFlags;
 
-    void LoadFrom(LoadBuf* buf);
+    void LoadFrom(ScrapStreamer* buf);
 };
 
-void BGSDualCastDataDEF::LoadFrom(LoadBuf* buf) {
+void BGSDualCastDataDEF::LoadFrom(ScrapStreamer* buf) {
     uint32_t f1 = 0;
     uint32_t f2 = 0;
     uint32_t f3 = 0;
@@ -65,7 +65,7 @@ void BGSDualCastDataDEF::LoadFrom(LoadBuf* buf) {
 
 // @f4 0x14006b620
 namespace ns_BGSDualCastData_ctor {
-struct Object
+struct BGSDualCastData
 {
 	void** pVtable;
 	char pad08[0x12];
@@ -79,9 +79,9 @@ struct Object
 	volatile unsigned int u90;
 };
 extern void* BGSDualCastData_vftable[];
-void TESBoundObject_ctor(Object* apThis);
+void TESBoundObject_ctor(BGSDualCastData* apThis);
 
-Object* BGSDualCastData_ctor(Object* apThis)
+BGSDualCastData* BGSDualCastData_ctor(BGSDualCastData* apThis)
 {
 	TESBoundObject_ctor(apThis);
 	apThis->pVtable = BGSDualCastData_vftable;
@@ -950,8 +950,8 @@ extern "C" void TESForm_ClearData(void*);
 extern "C" void TESBoundObject_dtor(void*);
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, void*);
-struct S { void* vtbl; };
-S* BGSDualCastData_scalar_deleting_dtor(S* self, uint32_t flags)
+struct BGSDualCastData { void* vtbl; };
+BGSDualCastData* BGSDualCastData_scalar_deleting_dtor(BGSDualCastData* self, uint32_t flags)
 {
     self->vtbl = BGSDualCastData_vftable;
     TESForm_ClearData(self);

@@ -5,13 +5,13 @@
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct CRITICAL_SECTION {
+struct BSCriticalSection {
     uint8_t ucData[0x28];
 };
 
 extern "C" {
-    __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-    __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+    __declspec(dllimport) void __stdcall EnterCriticalSection(BSCriticalSection* lpCriticalSection);
+    __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalSection* lpCriticalSection);
 }
 
 struct AutoMemContext {
@@ -43,25 +43,25 @@ public:
 
 void QuickSortHashArray(BSHash** appArray, int32_t aiLow, int32_t aiHigh);
 
-struct ArchiveFileEntry {
+struct BSFileEntry {
     BSHash kHash;
-    uint32_t uiOffset;
-    uint32_t uiSizeAndFlags;
+    uint32_t iSize;
+    uint32_t iOffset;
 };
 
-struct ArchiveDirEntry {
+struct BSDirectoryEntry {
     BSHash kHash;
-    uint32_t uiFileCount;
+    uint32_t uiFiles;
     uint32_t pad0c;
-    ArchiveFileEntry* pFiles;
+    BSFileEntry* pFiles;
 };
 
 class Archive {
 public:
     uint8_t pad00[0x1e8];
-    ArchiveDirEntry* pDirectories;
+    BSDirectoryEntry* pDirectories;
     uint8_t pad1f0[0x20];
-    CRITICAL_SECTION csLock;
+    BSCriticalSection csLock;
     uint8_t ucFlags;
 
     __declspec(noalias) bool FindDirectory(BSHash& arDirHash, uint64_t& aruiDirIndex, const char* apDebugName); // Q14: same TU (BSArchive.cpp); MSVC C2 intramodule escape analysis sees &uiDirIndex does not escape
@@ -110,15 +110,15 @@ BSHash** ArchiveManager::AddArchiveToFileList(
             QuickSortHashArray(appHashArray, 0, static_cast<int32_t>(auiNumHashes - 1));
         }
 
-        ArchiveDirEntry* pDir = &apArchive->pDirectories[uiDirIndex];
-        for (uint64_t i = 0; i < pDir->uiFileCount; ++i) {
-            ArchiveFileEntry* pFile = &pDir->pFiles[i];
+        BSDirectoryEntry* pDir = &apArchive->pDirectories[uiDirIndex];
+        for (uint64_t i = 0; i < pDir->uiFiles; ++i) {
+            BSFileEntry* pFile = &pDir->pFiles[i];
             bool bA = ((apArchive->ucFlags >> 3) & 1) != 0;
-            bool bF = (pFile->uiSizeAndFlags >> 31) != 0;
+            bool bF = (pFile->iOffset >> 31) != 0;
             if (bA != bF) {
                 continue;
             }
-            if ((pFile->uiSizeAndFlags & 0x7fffffff) == 0) {
+            if ((pFile->iOffset & 0x7fffffff) == 0) {
                 continue;
             }
 

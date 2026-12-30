@@ -271,18 +271,18 @@ BSFixedString::BSFixedString(const char* string)
 
 // @f4 0x141b41d70
 namespace ns_BSFixedString_ctor_2 {
-struct Object {
-    uint64_t unk00;
+struct Entry {
+    uint64_t pLeft;
     long refCountAndFlags;
 };
 
-struct RefPtr {
-    Object* object;
+struct BSFixedString {
+    Entry* pData;
 };
 
-RefPtr* BSFixedString_ctor_2(RefPtr* self, Object** source)
+BSFixedString* BSFixedString_ctor_2(BSFixedString* self, Entry** source)
 {
-    Object* incoming = *source;
+    Entry* incoming = *source;
 
     if (incoming != 0) {
         long current = incoming->refCountAndFlags;
@@ -299,7 +299,7 @@ RefPtr* BSFixedString_ctor_2(RefPtr* self, Object** source)
         } while (current != expected);
     }
 
-    self->object = incoming;
+    self->pData = incoming;
     return self;
 }
 }   // namespace ns_BSFixedString_ctor_2
@@ -626,7 +626,7 @@ bool operator_ne_char_BSFixedString(void* object, void* object2)
 
 // @f4 0x141b42170
 namespace ns_BSFixedString_QLength {
-struct BSFixedString_QLength_Data
+struct Entry
 {
     bool IsIndirect() const { return indirect ? true : false; }
     uint64_t unk00;
@@ -644,13 +644,13 @@ struct BSFixedString_QLength_Data
 uint32_t BSStringPool_Entry_GetLength(void* source);
 
 // Reasoned: the value, direct or through its source when flagged (bit 14 at 0x08); 0 without data.
-struct BSFixedString_QLength_Ref
+struct BSFixedString
 {
     uint32_t BSFixedString_QLength() const;
-    BSFixedString_QLength_Data* data;
+    Entry* data;
 };
 
-uint32_t BSFixedString_QLength_Ref::BSFixedString_QLength() const
+uint32_t BSFixedString::BSFixedString_QLength() const
 {
     if (data)
     {
@@ -945,24 +945,24 @@ bool operator_ne_wchar_t_BSFixedStringW(void* object, void* object2)
 
 // @f4 0x141b426a0
 namespace ns_BSFixedStringCS_ctor {
-struct RefCountedGlobal {
+struct Entry {
     uint64_t unk00;
     uint32_t refCount;
 };
 
-struct ResultSlot {
-    RefCountedGlobal* object;
+struct BSFixedStringCS {
+    Entry* object;
 };
 
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
-extern RefCountedGlobal* BSFixedStringCS_QEmptyString_empty;
+extern Entry* BSFixedStringCS_QEmptyString_empty;
 extern char str_empty;
 extern char atexit_BSFixedStringCS_QEmptyString_empty;
 
-void GetEntry_char(RefCountedGlobal** target, const char* name, bool flag);
+void GetEntry_char(Entry** target, const char* name, bool flag);
 void atexit_atonexit(void* object);
 
-ResultSlot* BSFixedStringCS_ctor(ResultSlot* result)
+BSFixedStringCS* BSFixedStringCS_ctor(BSFixedStringCS* result)
 {
     uint32_t flags = BSFixedStringCS_QEmptyString_local_static_guard;
     if ((flags & 1) == 0)
@@ -974,7 +974,7 @@ ResultSlot* BSFixedStringCS_ctor(ResultSlot* result)
         atexit_atonexit(&atexit_BSFixedStringCS_QEmptyString_empty);
     }
 
-    RefCountedGlobal* object = BSFixedStringCS_QEmptyString_empty;
+    Entry* object = BSFixedStringCS_QEmptyString_empty;
     if (object != 0)
     {
         uint32_t observed = object->refCount;
@@ -995,14 +995,14 @@ ResultSlot* BSFixedStringCS_ctor(ResultSlot* result)
 
 // @f4 0x141b42740
 namespace ns_BSFixedStringCS_ctor_char {
-struct Object
+struct BSFixedStringCS
 {
     void* unknown000;
 };
 
-void GetEntry_char(Object* object, void* source, bool flag);
+void GetEntry_char(BSFixedStringCS* object, void* source, bool flag);
 
-Object* BSFixedStringCS_ctor_char(Object* object, void* source)
+BSFixedStringCS* BSFixedStringCS_ctor_char(BSFixedStringCS* object, void* source)
 {
     object->unknown000 = NULL;
     if (source != NULL)
@@ -1164,18 +1164,18 @@ struct DataBlock
 
 void* BSStringPool_Entry_GetStringC(void* a_external);
 
-struct BlockHandle
+struct BSFixedStringCS
 {
-	DataBlock* m_block;  // 00
+	DataBlock* pData;  // 00
 
 	void* BSFixedStringCS_QString();
 };
 
 // Returns the block's data: the external object's data when the block is external, else the
 // inline data after the header; none without a block.
-void* BlockHandle::BSFixedStringCS_QString()
+void* BSFixedStringCS::BSFixedStringCS_QString()
 {
-	DataBlock* block = m_block;
+	DataBlock* block = pData;
 	if (block)
 	{
 		if (block->IsExternal())
@@ -1281,7 +1281,7 @@ bool operator_ne_char_BSFixedStringCS(void* object, void* object2)
 
 // @f4 0x141b42a90
 namespace ns_BSFixedStringCS_QLength {
-struct BSFixedStringCS_QLength_Data
+struct Entry
 {
     bool IsIndirect() const { return indirect ? true : false; }
     uint64_t unk00;
@@ -1299,13 +1299,13 @@ struct BSFixedStringCS_QLength_Data
 uint32_t BSStringPool_Entry_GetLength(void* source);
 
 // Reasoned: the value, direct or through its source when flagged (bit 14 at 0x08); 0 without data.
-struct BSFixedStringCS_QLength_Ref
+struct BSFixedStringCS
 {
     uint32_t BSFixedStringCS_QLength() const;
-    BSFixedStringCS_QLength_Data* data;
+    Entry* data;
 };
 
-uint32_t BSFixedStringCS_QLength_Ref::BSFixedStringCS_QLength() const
+uint32_t BSFixedStringCS::BSFixedStringCS_QLength() const
 {
     if (data)
     {
@@ -1393,7 +1393,7 @@ BSFixedString::BSFixedString(const wchar_t* string)
 
 // @f4 0x141b42b90
 namespace ns_BSFixedStringWCS_ctor_2 {
-struct BSStringPoolEntry {
+struct Entry {
     uint8_t pad00[8];
     volatile long refCount;
 };
@@ -1401,14 +1401,14 @@ struct BSStringPoolEntry {
 class BSFixedStringWCS
 {
 public:
-    BSStringPoolEntry* pData;
+    Entry* pData;
     BSFixedStringWCS(const BSFixedStringWCS& aRhs);
 };
 
 // src: PC_PDB_2019 0x141b42b90
 BSFixedStringWCS::BSFixedStringWCS(const BSFixedStringWCS& aRhs)
 {
-    BSStringPoolEntry* entry = aRhs.pData;
+    Entry* entry = aRhs.pData;
     if (entry)
     {
         long count = entry->refCount;
@@ -1553,13 +1553,13 @@ struct BSFixedStringWCS_QString_Data
 void* BSStringPool_Entry_GetStringW(void* source);
 
 // Reasoned: the value storage, direct (0x18) or through its source when flagged (bit 14 at 0x08); none without data.
-struct BSFixedStringWCS_QString_Ref
+struct BSFixedStringWCS
 {
     void* BSFixedStringWCS_QString() const;
     BSFixedStringWCS_QString_Data* data;
 };
 
-void* BSFixedStringWCS_QString_Ref::BSFixedStringWCS_QString() const
+void* BSFixedStringWCS::BSFixedStringWCS_QString() const
 {
     if (data)
     {
@@ -1659,10 +1659,10 @@ bool operator_ne_wchar_t_BSFixedStringWCS(void* object, void* object2)
 
 // @f4 0x141b42eb0
 namespace ns_BSFixedStringWCS_QLength {
-struct Data
+struct Entry
 {
     char pad00[8];
-    uint32_t flags;         // 0x08
+    uint32_t uiFlags;         // 0x08
     uint32_t pad0c;
     union
     {
@@ -1670,21 +1670,21 @@ struct Data
         uint32_t value;
     };                      // 0x10
 
-    bool IsPtr() const { return (flags >> 14) & 1; }
+    bool IsPtr() const { return (uiFlags >> 14) & 1; }
 };
 
 uint32_t BSStringPool_Entry_GetLength(void* ptr);
 
-struct Handle
+struct BSFixedStringWCS
 {
-    Data* data;   // 0x00
+    Entry* pData;   // 0x00
 
     uint32_t BSFixedStringWCS_QLength();
 };
 
-uint32_t Handle::BSFixedStringWCS_QLength()
+uint32_t BSFixedStringWCS::BSFixedStringWCS_QLength()
 {
-    Data* d = data;
+    Entry* d = pData;
     if (d)
     {
         if (d->IsPtr())
@@ -1942,20 +1942,20 @@ void BSStringPool::Entry::CreateAfter(Entry*& apResult, Entry* apPrevEntry, cons
 
 // @f4 0x141b432d0
 namespace ns_BSStringPool_Entry_CreateIndirect {
-struct StringEntry
+struct Entry
 {
-    StringEntry* next;    // 0x00
+    Entry* next;    // 0x00
     volatile uint32_t flags;            // 0x08
     uint32_t pad0c;
-    StringEntry* source;  // 0x10
+    Entry* source;  // 0x10
 };
 
-StringEntry* BSStringPool_Entry_Allocate(void* a, uint32_t b);
-StringEntry** GetBucketTable_BSFixedString();
+Entry* BSStringPool_Entry_Allocate(void* a, uint32_t b);
+Entry** GetBucketTable_BSFixedString();
 
-void BSStringPool_Entry_CreateIndirect(StringEntry** out, StringEntry* src, uint16_t length)
+void BSStringPool_Entry_CreateIndirect(Entry** out, Entry* src, uint16_t length)
 {
-    StringEntry* entry = BSStringPool_Entry_Allocate(0, 0);
+    Entry* entry = BSStringPool_Entry_Allocate(0, 0);
     uint32_t packed = ((src->flags >> 15) & 1) | (length * 2);
     entry->flags = (packed << 15) | 0x4001;
     entry->source = src;
@@ -1969,7 +1969,7 @@ void BSStringPool_Entry_CreateIndirect(StringEntry** out, StringEntry* src, uint
         old = _InterlockedCompareExchange((long*)&src->flags, old + 1, old);
     } while (old != seen);
 
-    StringEntry** table = GetBucketTable_BSFixedString();
+    Entry** table = GetBucketTable_BSFixedString();
     if (length == (uint16_t)(src->flags >> 16))
     {
         entry->next = src->next;
@@ -1987,19 +1987,19 @@ void BSStringPool_Entry_CreateIndirect(StringEntry** out, StringEntry* src, uint
 // @f4 0x141b43460
 namespace ns_BSStringPool_Entry_CreateNoLink {
 // BSStringPool::Entry  // src: PDB 1.10.155
-struct BSStringPoolEntry {
-    BSStringPoolEntry* pLeft;
+struct Entry {
+    Entry* pLeft;
     unsigned int uiFlags;
     unsigned __int64 uiLengthOrPtr;
 };
 
 // BSStringPool::Entry::Allocate  // src: PDB 1.10.155
-extern "C" BSStringPoolEntry* BSStringPool_Entry_Allocate(unsigned int auiStringLength, unsigned int auiLenInBytesWithNull);
+extern "C" Entry* BSStringPool_Entry_Allocate(unsigned int auiStringLength, unsigned int auiLenInBytesWithNull);
 
 // BSStringPool::Entry::CreateNoLink  // src: PDB 1.10.155
-void BSStringPool_Entry_CreateNoLink(BSStringPoolEntry** apResult, const void* apString, unsigned int auiStringLength, unsigned int auiLenInBytesWithNull)
+void BSStringPool_Entry_CreateNoLink(Entry** apResult, const void* apString, unsigned int auiStringLength, unsigned int auiLenInBytesWithNull)
 {
-    BSStringPoolEntry* entry = BSStringPool_Entry_Allocate(auiStringLength, auiLenInBytesWithNull);
+    Entry* entry = BSStringPool_Entry_Allocate(auiStringLength, auiLenInBytesWithNull);
     if (auiStringLength != 0) {
         memcpy_s(&entry[1], auiLenInBytesWithNull, apString, auiLenInBytesWithNull);
         *apResult = entry;
@@ -2012,9 +2012,9 @@ void BSStringPool_Entry_CreateNoLink(BSStringPoolEntry** apResult, const void* a
 // @f4 0x141b434e0
 namespace ns_BSStringPool_Entry_Free {
 // BSStringPool::Entry  // src: PDB 1.10.155
-struct BSStringPoolEntry
+struct Entry
 {
-    BSStringPoolEntry* pLeft;        // 0x00
+    Entry* pLeft;        // 0x00
     volatile unsigned int uiFlags;   // 0x08
     unsigned __int64 uiLengthOrPtr;  // 0x10
 };
@@ -2024,17 +2024,17 @@ extern unsigned MemoryManager_Instance_uiinitFence;         // MemoryManager ini
 
 extern "C" void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);       // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 extern "C" void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool zero);  // MemoryManager::Deallocate  // src: PDB 1.10.155
-extern "C" unsigned int BSStringPool_Entry_GetLength(BSStringPoolEntry* entry);    // BSStringPool::Entry::GetLength  // src: PDB 1.10.155
+extern "C" unsigned int BSStringPool_Entry_GetLength(Entry* entry);    // BSStringPool::Entry::GetLength  // src: PDB 1.10.155
 
 // BSStringPool::Entry::Free  // src: PDB 1.10.155
-void BSStringPool_Entry_Free(BSStringPoolEntry* apEntry)
+void BSStringPool_Entry_Free(Entry* apEntry)
 {
     unsigned char flagByte = (unsigned char)(apEntry->uiFlags >> 14);
     if ((flagByte & 1u) == 0)
     {
         flagByte = (unsigned char)(apEntry->uiFlags >> 14);
         if ((flagByte & 1u) != 0)
-            BSStringPool_Entry_GetLength((BSStringPoolEntry*)apEntry->uiLengthOrPtr);
+            BSStringPool_Entry_GetLength((Entry*)apEntry->uiLengthOrPtr);
         (void)apEntry->uiFlags;
     }
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2603,8 +2603,8 @@ namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_dec0f289 {
 // Windows import: a plain prototype gives a direct call, so declare it dllimport.
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned int milliseconds);
 
-struct LockWord {
-    long state;
+struct AlignedLock {
+    long uiVal;
 };
 
 struct WorkDesc {
@@ -2619,20 +2619,20 @@ struct WorkDesc {
 
 void BSStringPool_Entry_Create(void* first, void* second, uint16_t word, uint32_t dword14, uint32_t dword18, uint8_t byte1c);
 
-bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_dec0f289(LockWord* lock, uint32_t* spinCount, WorkDesc* work)
+bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_dec0f289(AlignedLock* lock, uint32_t* spinCount, WorkDesc* work)
 {
-    bool acquired = _InterlockedCompareExchange(&lock->state, (long)0x80000000, 1) == 1;
+    bool acquired = _InterlockedCompareExchange(&lock->uiVal, (long)0x80000000, 1) == 1;
     if (acquired)
     {
         _mm_mfence();
         BSStringPool_Entry_Create(work->first, work->second, work->word, work->dword14, work->dword18, work->byte1c);
         *work->flag = 1;
         _mm_mfence();
-        _InterlockedExchange(&lock->state, 0);
+        _InterlockedExchange(&lock->uiVal, 0);
     }
     else
     {
-        _InterlockedDecrement(&lock->state);
+        _InterlockedDecrement(&lock->uiVal);
         if (*spinCount < 10000)
         {
             ++*spinCount;
@@ -2663,26 +2663,26 @@ struct TaskArguments
 
 void BSStringPool_Entry_Create(void* first, void* second, uint16_t kind, uint32_t value14, uint32_t value18, bool flag);
 
-struct ExclusiveLock
+struct AlignedLock
 {
-    long state;
+    long uiVal;
 };
 
 // Takes the lock exclusively when it is held once (1 -> 0x80000000), runs the task and releases the lock;
 // otherwise drops the hold and backs off.
-bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_8d622647(ExclusiveLock* lock, uint32_t& spinCount, const TaskArguments& arguments)
+bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_8d622647(AlignedLock* lock, uint32_t& spinCount, const TaskArguments& arguments)
 {
-    bool acquired = _InterlockedCompareExchange(&lock->state, 0x80000000, 1) == 1;
+    bool acquired = _InterlockedCompareExchange(&lock->uiVal, 0x80000000, 1) == 1;
     if (acquired)
     {
         _mm_mfence();
         BSStringPool_Entry_Create(arguments.first, arguments.second, arguments.kind, arguments.value14, arguments.value18, arguments.flag);
         _mm_mfence();
-        _InterlockedExchange(&lock->state, 0);
+        _InterlockedExchange(&lock->uiVal, 0);
     }
     else
     {
-        _InterlockedDecrement(&lock->state);
+        _InterlockedDecrement(&lock->uiVal);
         if (spinCount < 10000)
         {
             ++spinCount;
@@ -2700,8 +2700,8 @@ namespace ns_BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_b0e97e04 {
 // Windows import: a plain prototype gives a direct call, so declare it dllimport.
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned int milliseconds);
 
-struct LockWord {
-    long state;
+struct AlignedLock {
+    long uiVal;
 };
 
 struct WorkDesc {
@@ -2716,20 +2716,20 @@ struct WorkDesc {
 
 void BSStringPool_Entry_Create(void* first, void* second, uint16_t word, uint32_t dword14, uint32_t dword18, uint8_t byte1c);
 
-bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_b0e97e04(LockWord* lock, uint32_t* spinCount, WorkDesc* work)
+bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_b0e97e04(AlignedLock* lock, uint32_t* spinCount, WorkDesc* work)
 {
-    bool acquired = _InterlockedCompareExchange(&lock->state, (long)0x80000000, 1) == 1;
+    bool acquired = _InterlockedCompareExchange(&lock->uiVal, (long)0x80000000, 1) == 1;
     if (acquired)
     {
         _mm_mfence();
         BSStringPool_Entry_Create(work->first, work->second, work->word, work->dword14, work->dword18, work->byte1c);
         *work->flag = 1;
         _mm_mfence();
-        _InterlockedExchange(&lock->state, 0);
+        _InterlockedExchange(&lock->uiVal, 0);
     }
     else
     {
-        _InterlockedDecrement(&lock->state);
+        _InterlockedDecrement(&lock->uiVal);
         if (*spinCount < 10000)
         {
             ++*spinCount;
@@ -2760,26 +2760,26 @@ struct TaskArguments
 
 void BSStringPool_Entry_Create(void* first, void* second, uint16_t kind, uint32_t value14, uint32_t value18, bool flag);
 
-struct ExclusiveLock
+struct AlignedLock
 {
-    long state;
+    long uiVal;
 };
 
 // Takes the lock exclusively when it is held once (1 -> 0x80000000), runs the task and releases the lock;
 // otherwise drops the hold and backs off.
-bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_bef22a03(ExclusiveLock* lock, uint32_t& spinCount, const TaskArguments& arguments)
+bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_bef22a03(AlignedLock* lock, uint32_t& spinCount, const TaskArguments& arguments)
 {
-    bool acquired = _InterlockedCompareExchange(&lock->state, 0x80000000, 1) == 1;
+    bool acquired = _InterlockedCompareExchange(&lock->uiVal, 0x80000000, 1) == 1;
     if (acquired)
     {
         _mm_mfence();
         BSStringPool_Entry_Create(arguments.first, arguments.second, arguments.kind, arguments.value14, arguments.value18, arguments.flag);
         _mm_mfence();
-        _InterlockedExchange(&lock->state, 0);
+        _InterlockedExchange(&lock->uiVal, 0);
     }
     else
     {
-        _InterlockedDecrement(&lock->state);
+        _InterlockedDecrement(&lock->uiVal);
         if (spinCount < 10000)
         {
             ++spinCount;
@@ -2870,35 +2870,35 @@ WriteLockGuard::WriteLockGuard(WriteLockWord* lock) : lock(lock)
 namespace ns_BucketTable_ctor {
 struct StringEntry;
 
-struct PoolLock
+struct AlignedLock
 {
-    uint32_t owner;
+    uint32_t uiVal;
     uint32_t count;
     void* waiters;
 };
 
-struct StringPool
+struct BucketTable
 {
     static const size_t BucketCount = 65536;
     static const int StripeCount = 128;
 
     StringEntry* buckets[BucketCount];
-    PoolLock locks[StripeCount];
-    bool initialized;
+    AlignedLock locks[StripeCount];
+    bool bInitialized;
 
-    StringPool* BucketTable_ctor();
+    BucketTable* BucketTable_ctor();
 };
 
-StringPool* StringPool::BucketTable_ctor()
+BucketTable* BucketTable::BucketTable_ctor()
 {
-    PoolLock* lock = locks;
+    AlignedLock* lock = locks;
     for (int remaining = StripeCount - 1; remaining >= 0; --remaining)
     {
-        lock->owner = 0;
+        lock->uiVal = 0;
         ++lock;
     }
 
-    initialized = true;
+    bInitialized = true;
     memset(buckets, 0, sizeof(buckets));
     return this;
 }
@@ -3062,12 +3062,12 @@ unsigned int ChainedEntry_GetValue(ChainedEntry* entry)
 // @f4 0x141b452d0
 namespace ns_BucketTable_GetLock {
 // src: reasoned; a 16-byte entry
-struct Entry {
+struct BucketTable {
     void* unk[2];
 };
 
 // src: reasoned; address of entry 0x8000 + the low seven bits of the index. Name unknown.
-Entry* BucketTable_GetLock(Entry* table, unsigned short index)
+BucketTable* BucketTable_GetLock(BucketTable* table, unsigned short index)
 {
     return &table[(unsigned long long)(index & 0x7f) + 0x8000];
 }
@@ -3076,28 +3076,28 @@ Entry* BucketTable_GetLock(Entry* table, unsigned short index)
 // @f4 0x141b452f0
 namespace ns_BSStringPool_Entry_GetSizeInBytes {
 // The object holding the flags and the value/slot at +0x10.  src: reasoned name
-struct Object
+struct Entry
 {
     uint8_t  pad8[8];
-    uint32_t field8;    // +0x08
+    uint32_t uiFlags;    // +0x08
     uint8_t  pad0c[4];
-    uint64_t field10;   // +0x10
+    uint64_t uiLengthOrPtr;   // +0x10
 };
 
 // Resolves the value slot.  src: reasoned name
 extern "C" uint32_t BSStringPool_Entry_GetLength(void* p);
 
 // Computes the shifted value.  src: reasoned name
-uint64_t BSStringPool_Entry_GetSizeInBytes(Object* self)
+uint64_t BSStringPool_Entry_GetSizeInBytes(Entry* self)
 {
     uint32_t value;
-    bool flag = ((self->field8 >> 14) & 1) != 0;
+    bool flag = ((self->uiFlags >> 14) & 1) != 0;
     if (flag)
-        value = BSStringPool_Entry_GetLength((void*)self->field10);
+        value = BSStringPool_Entry_GetLength((void*)self->uiLengthOrPtr);
     else
-        value = (uint32_t)self->field10;
+        value = (uint32_t)self->uiLengthOrPtr;
 
-    uint8_t shift = (uint8_t)((self->field8 >> 15) & 1);
+    uint8_t shift = (uint8_t)((self->uiFlags >> 15) & 1);
     return (uint64_t)(value + 1) << shift;
 }
 }   // namespace ns_BSStringPool_Entry_GetSizeInBytes
@@ -3182,13 +3182,13 @@ void target(Lock* self) {
 namespace ns_BSAutoLockWriteLockPolicy_BucketTable_AlignedLock_Lock {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct WriteLock
+struct AlignedLock
 {
     long state;
     void BSAutoLockWriteLockPolicy_BucketTable_AlignedLock_Lock();
 };
 
-void WriteLock::BSAutoLockWriteLockPolicy_BucketTable_AlignedLock_Lock()
+void AlignedLock::BSAutoLockWriteLockPolicy_BucketTable_AlignedLock_Lock()
 {
     const long writerHeld = static_cast<long>(0x80000000u);
     uint32_t attempts = 0;
@@ -3213,11 +3213,11 @@ void WriteLock::BSAutoLockWriteLockPolicy_BucketTable_AlignedLock_Lock()
 namespace ns_BucketTable_AlignedLock_LockForRead {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-struct Lock {
+struct AlignedLock {
     volatile long raw;
 };
 
-void BucketTable_AlignedLock_LockForRead(Lock* self) {
+void BucketTable_AlignedLock_LockForRead(AlignedLock* self) {
     uint32_t spins = 0;
     long expected = (long)((uint32_t)self->raw & 0x7FFFFFFFu);
     long prev = _InterlockedCompareExchange(&self->raw, expected + 1, expected);
@@ -3242,7 +3242,7 @@ namespace ns_BucketTable_AlignedLock_LockForWrite {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 // Read/write lock word: bit 31 is the writer, the low bits count readers.
-struct ReadWriteLock
+struct AlignedLock
 {
     long lockWord;
 
@@ -3250,7 +3250,7 @@ struct ReadWriteLock
 };
 
 // Takes the lock for writing, spinning (then sleeping) until no reader or writer holds it.
-void ReadWriteLock::BucketTable_AlignedLock_LockForWrite()
+void AlignedLock::BucketTable_AlignedLock_LockForWrite()
 {
     uint32_t spinCount = 0;
     while (_InterlockedCompareExchange(&lockWord, (long)0x80000000, 0) != 0)

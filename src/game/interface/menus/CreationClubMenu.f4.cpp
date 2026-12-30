@@ -4875,14 +4875,14 @@ void CreationClub::QueueCreationDownload(Scaleform::GFx::Value& arCreation)
 // @f4 0x140b509d0
 namespace ns_CreationClub_DownloadCreation {
 struct Movie;
-struct MovieValue;
+struct Value;
 struct ObjectInterface;
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const MovieValue*, bool);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Value*, bool);
 struct ObjectInterface { void* methods; Movie* movie; };
-bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, const char*, MovieValue*, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, MovieValue*, void*);
+bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, const char*, Value*, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
 
-struct MovieValue {
+struct Value {
     ObjectInterface* objectInterface;
     enum ValueType { Undefined, Int = 3, StringType = 6, Boolean = 2, UInt = 4, Number = 5, DisplayObject = 10, Mask = 0x8f };
     ValueType type;
@@ -4897,14 +4897,14 @@ struct MovieValue {
     } data;
     void* movieState;
 
-    MovieValue() : objectInterface(0), type(Undefined) {}
+    Value() : objectInterface(0), type(Undefined) {}
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     ValueType Type() const { return static_cast<ValueType>(type & Mask); }
     const char* String() const { return IsManaged() ? *data.managedString : data.string; }
-    bool Get(const char* member, MovieValue& result) const {
+    bool Get(const char* member, Value& result) const {
         return Scaleform_GFx_Value_ObjectInterface_GetMember(objectInterface, data.object, member, &result, (type & Mask) == DisplayObject);
     }
-    void Set(const char* name, MovieValue& value) {
+    void Set(const char* name, Value& value) {
         Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, name, &value, Type() == DisplayObject);
     }
     void Release() {
@@ -4939,8 +4939,8 @@ uint64_t BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(ModService*, cons
 void BSFixedString_ctor(FixedString*);
 void BSFixedString_dtor(FixedString*);
 const char* BSFixedString_QString(FixedString*);
-void CreationClubPluginUtility_GetManifestFilepath(MovieValue*, FixedString*);
-void CreationClub_DoDeleteCreation(MovieValue*);
+void CreationClubPluginUtility_GetManifestFilepath(Value*, FixedString*);
+void CreationClub_DoDeleteCreation(Value*);
 int BSSystemFile_DeleteFileA(const char*);
 void* AllocateDefaultAlignedBytes(size_t);
 
@@ -4963,25 +4963,25 @@ public:
 };
 }
 void CreationClub_AddAsyncRequest_NoCreate(CreationClub::Request*);
-void CreationClub_DownloadCreation(MovieValue* mod) {
-    MovieValue syncing;
+void CreationClub_DownloadCreation(Value* mod) {
+    Value syncing;
     mod->Get("subscribeSyncing", syncing);
-    if (syncing.Type() != MovieValue::Boolean || !syncing.data.boolean) {
-        MovieValue content, project, branch, upper, lower;
+    if (syncing.Type() != Value::Boolean || !syncing.data.boolean) {
+        Value content, project, branch, upper, lower;
         mod->Get("contentId", content);
         mod->Get("projectId", project);
         mod->Get("branchId", branch);
         mod->Get("fileSizeUpper", upper);
         mod->Get("fileSizeLower", lower);
         uint64_t size = (static_cast<uint64_t>(upper.data.integer) << 32) | lower.data.integer;
-        if (content.Type() == MovieValue::StringType &&
-            project.Type() == MovieValue::Int && project.data.signedInteger > -1 &&
-            branch.Type() == MovieValue::Int && branch.data.signedInteger > -1 && size) {
+        if (content.Type() == Value::StringType &&
+            project.Type() == Value::Int && project.data.signedInteger > -1 &&
+            branch.Type() == Value::Int && branch.data.signedInteger > -1 && size) {
             FixedString path;
             BSFixedString_ctor(&path);
-            MovieValue localVersion;
+            Value localVersion;
             if (mod->Get("localVersion", localVersion)) {
-                MovieValue clearedVersion;
+                Value clearedVersion;
                 CreationClubPluginUtility_GetManifestFilepath(mod, &path);
                 CreationClub_DoDeleteCreation(mod);
                 BSSystemFile_DeleteFileA(BSFixedString_QString(&path));

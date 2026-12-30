@@ -280,12 +280,12 @@ StripData* NiTriStripsData_ctor_NiPoint2_DataFlags(StripData* data, uint16_t cou
                                    uint64_t arg4, uint32_t arg5, uint16_t arg6, uint16_t arg7,
                                    uint64_t arg8, uint64_t arg9);
 
-struct LocalConstructedObject {
+struct NiTriStrips {
     const void* vtable;
 };
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(ConstructedObject*);
 
-LocalConstructedObject* NiTriStrips_ctor_NiPoint2_DataFlags(LocalConstructedObject* self, uint16_t count, Handle pkVertex, Handle pkNormal,
+NiTriStrips* NiTriStrips_ctor_NiPoint2_DataFlags(NiTriStrips* self, uint16_t count, Handle pkVertex, Handle pkNormal,
                                       uint64_t pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, uint16_t usStrips,
                                       uint64_t pusStripLengths, uint64_t pusStripLists)
 {
@@ -294,7 +294,7 @@ LocalConstructedObject* NiTriStrips_ctor_NiPoint2_DataFlags(LocalConstructedObje
     StripData* data = (StripData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xa0, 0, false);
     if (data)
         data = NiTriStripsData_ctor_NiPoint2_DataFlags(data, count, pkVertex, pkNormal, pkTexture, eNBTMethod, usTriangles, usStrips, pusStripLengths, pusStripLists);
-    ((void (*)(LocalConstructedObject*, StripData*))NiTriBasedGeom_ctor_NiTriBasedGeomData)(self, data);
+    ((void (*)(NiTriStrips*, StripData*))NiTriBasedGeom_ctor_NiTriBasedGeomData)(self, data);
     self->vtable = (decltype(self->vtable))&NiTriStrips_vftable;
     return self;
 }

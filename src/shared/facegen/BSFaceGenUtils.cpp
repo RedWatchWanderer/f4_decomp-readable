@@ -99,7 +99,7 @@ bool BSFaceGenUtils_lambda_4b841932_operator_call(void* unused, Record** recordS
 
 // @f4 0x140687850
 namespace ns_BSFaceGenUtils_FaceGenData_ctor {
-struct Object
+struct FaceGenData
 {
 	unsigned int u0;
 	char pad04[0x4];
@@ -112,9 +112,9 @@ struct Object
 	char pad34[0x200];
 	unsigned int u234;
 };
-void BSFaceGenUtils_FaceGenData_Reset(Object* apThis);
+void BSFaceGenUtils_FaceGenData_Reset(FaceGenData* apThis);
 
-Object* BSFaceGenUtils_FaceGenData_ctor(Object* apThis)
+FaceGenData* BSFaceGenUtils_FaceGenData_ctor(FaceGenData* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 0;
@@ -135,7 +135,7 @@ namespace ns_BSFaceGenUtils_FaceGenData_FindLayer {
 
 struct Obj;
 
-struct Key
+struct ID
 {
     unsigned int m_lo;
     unsigned int m_hi;
@@ -150,13 +150,13 @@ struct Obj
     const unsigned int* m_table;
 };
 
-struct Self
+struct FaceGenData
 {
     void* m_unknown;
     Obj* m_pages[4];
 };
 
-int BSFaceGenUtils_FaceGenData_FindLayer(Self* self, const Key* keys)
+int BSFaceGenUtils_FaceGenData_FindLayer(FaceGenData* self, const ID* keys)
 {
     for (unsigned int i = 0; i < 0x80; ++i)
     {
@@ -332,7 +332,7 @@ extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSFaceGenDB_TRI_Demand(void* self, void* a, void* b);
 
-struct Cls {
+struct BSFaceGenModelMeshData {
     uint8_t unk00[0x18];
 };
 
@@ -345,7 +345,7 @@ struct Param {
     uint8_t unk0e;
 };
 
-extern "C" void BSFaceGenUtils_LoadFaceGenMorphData(Cls* self, char* name, uint8_t flag)
+extern "C" void BSFaceGenUtils_LoadFaceGenMorphData(BSFaceGenModelMeshData* self, char* name, uint8_t flag)
 {
     if (name == nullptr) {
         return;
@@ -1014,12 +1014,12 @@ namespace BGSCharacterTint {
 struct Entry;
 }
 
-struct TintEntry {
+struct Entry {
     uint8_t data[1];
 };
 
 struct TintEntryArray {
-    TintEntry** data;
+    Entry** data;
     uint32_t capacity;
     uint8_t pad0c[4];
     uint32_t size;
@@ -1032,7 +1032,7 @@ struct HeapAllocatorFunctorVtable;
 extern AllocatorFunctorVtable BSTArrayBase_IAllocatorFunctor_vftable;
 extern HeapAllocatorFunctorVtable BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 
-extern "C" TintEntry* BGSCharacterTint_Entry_Clone(TintEntry* entry);
+extern "C" Entry* BGSCharacterTint_Entry_Clone(Entry* entry);
 extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* array, void* functor, uint32_t capacity, int64_t elementSize);
 
 struct BSFaceGenUtils {
@@ -1051,8 +1051,8 @@ void BSFaceGenUtils::DuplicateFaceTintData(TintEntryArray const& arOriginal, Tin
 
     do
     {
-        TintEntry* source = arOriginal.data[index];
-        TintEntry* cloned = BGSCharacterTint_Entry_Clone(source);
+        Entry* source = arOriginal.data[index];
+        Entry* cloned = BGSCharacterTint_Entry_Clone(source);
 
         void* functor[2];
         functor[0] = heapFunctor;
@@ -1065,9 +1065,9 @@ void BSFaceGenUtils::DuplicateFaceTintData(TintEntryArray const& arOriginal, Tin
         {
             uint32_t slotIndex;
             slotIndex = added;
-            TintEntry** data;
+            Entry** data;
             data = arDuplicate.data;
-            TintEntry** slot = slotIndex + data;
+            Entry** slot = slotIndex + data;
             if (slot)
                 *slot = cloned;
         }
@@ -1281,15 +1281,15 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // A compact key derived from a model path: the file-name hash, the four-character
 // extension tag and the directory hash, in that order.
-struct PathKey {
+struct ID {
     uint32_t fileNameHash;
     uint32_t extensionTag;
     uint32_t directoryHash;
 };
 
 extern "C" {
-bool BSResource_ID_GenerateFromPath(PathKey* key, const char* path);
-bool BSResource_IEntryDB_ExistsIn(void* registry, PathKey* key);
+bool BSResource_ID_GenerateFromPath(ID* key, const char* path);
+bool BSResource_IEntryDB_ExistsIn(void* registry, ID* key);
 }
 
 // Registers a model path with the archive service.  A path carrying an extension is
@@ -1297,7 +1297,7 @@ bool BSResource_IEntryDB_ExistsIn(void* registry, PathKey* key);
 bool BSFaceGenUtils_VerifyFileOkay(const char* source, bool useExtension)
 {
     if (source) {
-        PathKey key = {0, 0, 0};
+        ID key = {0, 0, 0};
         const char* path = nullptr;
         if (useExtension) {
             char buffer[260];
@@ -1395,10 +1395,10 @@ void BSFaceGenUtils_UpdateFaceCustomizationTexturesOnScene(unsigned __int64 auiA
 
 // @f4 0x14068c5d0
 namespace ns_BSFaceGenUtils_UpdateBodyTintOnActor {
-class Object;
+class Actor;
 struct Local8;
 
-class Object
+class Actor
 {
 
 public:
@@ -1552,7 +1552,7 @@ struct Local8
 
 void BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(unsigned __int64, void*);
 
-void BSFaceGenUtils_UpdateBodyTintOnActor(Object* apThis, unsigned __int64 auiArg1)
+void BSFaceGenUtils_UpdateBodyTintOnActor(Actor* apThis, unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
 	kLocal8.u0 = auiArg1;
@@ -1563,10 +1563,10 @@ void BSFaceGenUtils_UpdateBodyTintOnActor(Object* apThis, unsigned __int64 auiAr
 
 // @f4 0x14068c600
 namespace ns_BSFaceGenUtils_UpdateHairColorOnActor {
-class Object;
+class Actor;
 struct Local8;
 
-class Object
+class Actor
 {
 
 public:
@@ -1720,7 +1720,7 @@ struct Local8
 
 void BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(unsigned __int64, void*);
 
-void BSFaceGenUtils_UpdateHairColorOnActor(Object* apThis, unsigned __int64 auiArg1)
+void BSFaceGenUtils_UpdateHairColorOnActor(Actor* apThis, unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
 	kLocal8.u0 = auiArg1;
@@ -2055,7 +2055,7 @@ namespace ns_BSFaceGenUtils_RemoveHeadPartOnActor {
 extern "C" void* Actor_GetNPC(void* self);
 extern "C" void BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(void* self, void* args);
 
-struct Cls {
+struct Actor {
     void** vtable;
 };
 
@@ -2065,7 +2065,7 @@ struct Args {
     void* unk10;
 };
 
-extern "C" void BSFaceGenUtils_RemoveHeadPartOnActor(Cls* self, void* apHeadPartToRemove)
+extern "C" void BSFaceGenUtils_RemoveHeadPartOnActor(Actor* self, void* apHeadPartToRemove)
 {
     void* rdi = Actor_GetNPC(self);
     void** vtable2 = self->vtable;
@@ -2569,7 +2569,7 @@ inline void BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Reset(BSFaceGenUtil
 }
 
 // Reasoned: the owner's scene graph, reached through virtual 0x408.
-class BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Owner
+class TESObjectREFR
 {
 public:
     virtual void Unk000();
@@ -2707,7 +2707,7 @@ public:
 };
 
 // Finds the four nodes and resets the timer of the first two when their data is flagged.
-void BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Owner::BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR()
+void TESObjectREFR::BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR()
 {
     BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Node* c = NULL;
     BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Node* a = NULL;
@@ -2771,7 +2771,7 @@ void BSFaceGenUtils_HighlightHair_TESObjectREFR(void* apRefObject) // BSFaceGenU
 namespace ns_BSFaceGenUtils_FindFace {
 // A visitor whose virtual function at vtable offset 0x408 returns the object
 // that receives the collected arguments.
-struct Visitor {
+struct TESObjectREFR {
     virtual void Unk00();
     virtual void Unk08();
     virtual void Unk10();
@@ -2914,7 +2914,7 @@ struct CallArgs {
 
 void BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(void* target, CallArgs* args);
 
-void BSFaceGenUtils_FindFace(Visitor* visitor, void* a, void* b, void* c, void* d)
+void BSFaceGenUtils_FindFace(TESObjectREFR* visitor, void* a, void* b, void* c, void* d)
 {
     void* target = visitor->GetTarget();
     CallArgs args;
@@ -3390,7 +3390,7 @@ void BSFaceGenUtils_lambda_1a2458ae_operator_call(void* unused, Result* result, 
 
 // @f4 0x14068f0d0
 namespace ns_BSFaceGenUtils_lambda_1a2458ae_helper_func_cdecl {
-struct BSResourceId
+struct ID
 {
     uint32_t field0;
     uint32_t field4;
@@ -3402,12 +3402,12 @@ struct BSTextureDBNameContext
     uint8_t data[0x118];
 };
 
-extern "C" BSResourceId* BSResource_ID_ctor_char_BSResourceID(BSResourceId* result, const char* name);
+extern "C" ID* BSResource_ID_ctor_char_BSResourceID(ID* result, const char* name);
 extern "C" BSTextureDBNameContext* BSTextureDB_NameContext_ctor(BSTextureDBNameContext* context, const char* name);
 extern "C" void BSTextureDB_NameContext_dtor(BSTextureDBNameContext* context);
 
 // src: PC_PDB_2019 0x14068f0d0
-void BSFaceGenUtils_lambda_1a2458ae_helper_func_cdecl(BSResourceId* arID, const char* apName)
+void BSFaceGenUtils_lambda_1a2458ae_helper_func_cdecl(ID* arID, const char* apName)
 {
     if (*apName == 0)
     {
@@ -3419,7 +3419,7 @@ void BSFaceGenUtils_lambda_1a2458ae_helper_func_cdecl(BSResourceId* arID, const 
     BSTextureDBNameContext context;
     BSTextureDBNameContext* nameContext = reinterpret_cast<BSTextureDBNameContext*>(reinterpret_cast<uint8_t*>(&context) + 0x10);
     BSTextureDB_NameContext_ctor(nameContext, apName);
-    BSResourceId* id = BSResource_ID_ctor_char_BSResourceID(reinterpret_cast<BSResourceId*>(reinterpret_cast<uint8_t*>(&context)), *reinterpret_cast<const char**>(reinterpret_cast<uint8_t*>(&context) + 0x118));
+    ID* id = BSResource_ID_ctor_char_BSResourceID(reinterpret_cast<ID*>(reinterpret_cast<uint8_t*>(&context)), *reinterpret_cast<const char**>(reinterpret_cast<uint8_t*>(&context) + 0x118));
     arID->field8 = id->field8;
     uint64_t value = static_cast<uint64_t>(id->field4) << 0x20;
     value |= static_cast<uint64_t>(id->field0);
@@ -4486,13 +4486,13 @@ struct Npc {
     void* unk1b8;
 };
 
-struct Object {
+struct BGSHeadPart {
     uint8_t unk00[0x70];
-    int8_t flag70;
+    int8_t cFlags;
     uint8_t unk71[3];
-    uint32_t state;
+    uint32_t eType;
     uint8_t unk78[0x18];
-    void* unk90;
+    void* pTextureSet;
 };
 
 struct Record {
@@ -4503,24 +4503,24 @@ struct Record {
 struct Context {
     Npc* npc;
     Record** record;
-    Object** slot;
+    BGSHeadPart** slot;
 };
 
-extern "C" bool BGSHeadPart_GetIsValidForRace(Object* object, void* value);
+extern "C" bool BGSHeadPart_GetIsValidForRace(BGSHeadPart* object, void* value);
 extern "C" int32_t TESActorBase_GetSex(Npc* npc);
 
 // src: PC_PDB_2019 0x1406902e0 (<lambda_aa13ca36f8b140f2a04217d8eb9593e1>::operator())
-bool BSFaceGenUtils_lambda_aa13ca36_operator_call(Context* self, Object* object)
+bool BSFaceGenUtils_lambda_aa13ca36_operator_call(Context* self, BGSHeadPart* object)
 {
-    if (object->state == 2)
+    if (object->eType == 2)
     {
         void* npcData = self->npc->unk1b8;
         if (BGSHeadPart_GetIsValidForRace(object, npcData))
         {
-            bool ok = (TESActorBase_GetSex(self->npc) == 0) ? ((static_cast<uint32_t>(object->flag70) >> 2) & 1) == 0 : ((static_cast<uint32_t>(object->flag70) >> 1) & 1) == 0;
+            bool ok = (TESActorBase_GetSex(self->npc) == 0) ? ((static_cast<uint32_t>(object->cFlags) >> 2) & 1) == 0 : ((static_cast<uint32_t>(object->cFlags) >> 1) & 1) == 0;
             if (ok) {
                 void* recorded = (*self->record)->unk90;
-                if (object->unk90 == recorded)
+                if (object->pTextureSet == recorded)
                     *self->slot = object;
             }
         }
@@ -4807,7 +4807,7 @@ namespace BSContainer
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class LocalBSFixedString
+class BSFixedString
 {
 public:
     const char* BSFixedString_QString() const;   // QString
@@ -4864,7 +4864,7 @@ public:
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetAppCulled();
-    virtual NiAVObject* GetObjectByName(const LocalBSFixedString& arName);
+    virtual NiAVObject* GetObjectByName(const BSFixedString& arName);
 };
 
 class bhkWorld
@@ -4903,11 +4903,11 @@ class BGSHeadPart
 {
 public:
     char pad000[0x38];
-    LocalBSFixedString strName;
+    BSFixedString strName;
     char pad040[0x74 - 0x40];
     int iType;
     char pad078[0x170 - 0x78];
-    LocalBSFixedString strModel;
+    BSFixedString strModel;
 };
 
 struct ClothLambda
@@ -6194,26 +6194,26 @@ struct Child {
     void* target;       // 0x140
 };
 
-struct Parent {
+struct NiNode {
     char pad[0x128];
-    Child** children;     // 0x128
-    uint16_t pad130;
-    uint16_t childCount;            // 0x132
+    Child** m_kChildren_m_pBase;     // 0x128
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;            // 0x132
 
     int NiNode_ForEachChild_lambda_6ec21535(void*** context);
 };
 
 void TESNPC_ScaleFaceBones_BSSkin(void* a, void* b);
 
-int Parent::NiNode_ForEachChild_lambda_6ec21535(void*** context)
+int NiNode::NiNode_ForEachChild_lambda_6ec21535(void*** context)
 {
     uint32_t i = 0;
     bool done = false;
     while (!done) {
-        if (i >= childCount) {
+        if (i >= m_kChildren_m_usSize) {
             done = true;
         } else {
-            Child* child = children[i];
+            Child* child = m_kChildren_m_pBase[i];
             if (child && child->GetNode() && child->target)
                 TESNPC_ScaleFaceBones_BSSkin(**context, child->target);
             ++i;
@@ -6229,21 +6229,21 @@ class Item;
 
 extern "C" void BSFaceGenUtils_AddHeadPartOnActor(Item* first, Item* second);
 
-class Container
+class BGSHeadPart
 {
 public:
     void BGSHeadPart_ForEachExtraHeadPart(Item* const& source);
 
     uint8_t unknown000[0x78];
-    Item** elements;
+    Item** ExtraParts_pBuffer;
     uint8_t unknown080[0x8];
-    uint32_t count;
+    uint32_t ExtraParts_iSize;
 };
 
-void Container::BGSHeadPart_ForEachExtraHeadPart(Item* const& source)
+void BGSHeadPart::BGSHeadPart_ForEachExtraHeadPart(Item* const& source)
 {
-    Item** current = count == 0 ? 0 : elements;
-    Item** end = count == 0 ? 0 : elements + count;
+    Item** current = ExtraParts_iSize == 0 ? 0 : ExtraParts_pBuffer;
+    Item** end = ExtraParts_iSize == 0 ? 0 : ExtraParts_pBuffer + ExtraParts_iSize;
     for (; current != end; ++current)
         BSFaceGenUtils_AddHeadPartOnActor(source, *current);
 }
@@ -6275,29 +6275,29 @@ struct TargetArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct Broadcaster {
+struct BGSHeadPart {
     void BGSHeadPart_ForEachExtraHeadPart_lambda_0d841901(Source** source) throw();
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pSwapForm;
     uint64_t unk68;
     uint64_t unk70;
     TargetArray targets;
 };
 
 // Applies the source to every target in the list.
-void Broadcaster::BGSHeadPart_ForEachExtraHeadPart_lambda_0d841901(Source** source) throw()
+void BGSHeadPart::BGSHeadPart_ForEachExtraHeadPart_lambda_0d841901(Source** source) throw()
 {
     Target** target = targets.begin();
     Target** last = targets.end();
@@ -6309,19 +6309,19 @@ void Broadcaster::BGSHeadPart_ForEachExtraHeadPart_lambda_0d841901(Source** sour
 
 // @f4 0x140691b80
 namespace ns_BGSHeadPart_ForEachExtraHeadPart_lambda_a18f3f1b {
-struct EntryGroup;
+struct BGSHeadPart;
 struct EntryOwner;
 
 struct EntryArray
 {
-    EntryGroup** entries;
+    BGSHeadPart** entries;
     uint32_t capacity;
     uint32_t growth;
     uint32_t count;
 
     struct Iterator
     {
-        EntryGroup** entry;
+        BGSHeadPart** entry;
     };
 
     Iterator Begin() const
@@ -6341,24 +6341,24 @@ struct EntryArray
     }
 };
 
-struct EntryGroup
+struct BGSHeadPart
 {
     void* dispatch;
-    uint64_t groupData08;
+    uint64_t SourceFiles;
     uint64_t groupData10;
     uint64_t groupData18;
     uint64_t groupData20;
-    uint64_t groupData28;
+    uint64_t strFullName;
     uint64_t groupData30;
-    uint64_t groupData38;
-    uint64_t groupData40;
-    uint64_t groupData48;
-    uint64_t groupData50;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t groupData58;
-    uint64_t groupData60;
+    uint64_t pSwapForm;
     uint64_t groupData68;
     uint64_t groupData70;
-    EntryArray children;
+    EntryArray ExtraParts;
 };
 
 struct RemovalContext
@@ -6366,12 +6366,12 @@ struct RemovalContext
     EntryOwner* owner;
 };
 
-void TESNPC_RemoveHeadPart(EntryOwner* owner, EntryGroup* entry, bool includeChildren);
+void TESNPC_RemoveHeadPart(EntryOwner* owner, BGSHeadPart* entry, bool includeChildren);
 
-void BGSHeadPart_ForEachExtraHeadPart_lambda_a18f3f1b(const EntryGroup& group, const RemovalContext& context)
+void BGSHeadPart_ForEachExtraHeadPart_lambda_a18f3f1b(const BGSHeadPart& group, const RemovalContext& context)
 {
-    EntryArray::Iterator current = group.children.Begin();
-    EntryArray::Iterator end = group.children.End();
+    EntryArray::Iterator current = group.ExtraParts.Begin();
+    EntryArray::Iterator end = group.ExtraParts.End();
 
     for (; current.entry != end.entry; ++current.entry)
         TESNPC_RemoveHeadPart(context.owner, *current.entry, false);
@@ -6432,21 +6432,21 @@ template<>void TESDataHandler::ForEachFormOfType<HeadPartMatch>(ENUM_FORM_ID typ
 
 // @f4 0x140691d00
 namespace ns_TESNPC_ForEachHeadPart_BSFaceGenUtils_CopyOutHeadParts {
-struct Object;
-struct Object2;
+struct TESNPC;
+struct CopyOutHeadParts;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct TESNPC
 {
     uint8_t pad0[0x2d0];
-    void* m2d0;
+    void* pHeadPartsA;
     uint8_t pad2d8[0x10];
-    unsigned char m2e8;
+    unsigned char uiNumHeadParts;
 };
 
-struct Object2
+struct CopyOutHeadParts
 {
     Object4* m0;
 };
@@ -6478,16 +6478,16 @@ struct StackObj20
 
 extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-unsigned char TESNPC_QUsingAlternateHeadPartList(Object*, void*);
-void* TESNPC_GetAlternateHeadPartList(Object*);
-int TESNPC_GetAlternateHeadPartListSize(Object*);
+unsigned char TESNPC_QUsingAlternateHeadPartList(TESNPC*, void*);
+void* TESNPC_GetAlternateHeadPartList(TESNPC*);
+int TESNPC_GetAlternateHeadPartListSize(TESNPC*);
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
-void TESNPC_ForEachHeadPart_BSFaceGenUtils_CopyOutHeadParts(Object* t, Object2* apArg1)
+void TESNPC_ForEachHeadPart_BSFaceGenUtils_CopyOutHeadParts(TESNPC* t, CopyOutHeadParts* apArg1)
 {
     StackObj20 tmp;
-    void* value = t->m2d0;
-    int value2 = t->m2e8;
+    void* value = t->pHeadPartsA;
+    int value2 = t->uiNumHeadParts;
     unsigned char result = TESNPC_QUsingAlternateHeadPartList(t, apArg1);
     void* value6 = value;
     int value7 = value2;
@@ -6545,22 +6545,22 @@ struct Entry {
     uint64_t value;
 };
 
-struct Owner {
+struct TESNPC {
     uint8_t unk00[0x2d0];
-    Entry* entries;
+    Entry* pHeadPartsA;
     uint8_t unk2d8[0x10];
-    uint8_t count;
+    uint8_t uiNumHeadParts;
 };
 
-bool TESNPC_QUsingAlternateHeadPartList(Owner* owner);
-Entry* TESNPC_GetAlternateHeadPartList(Owner* owner);
-uint32_t TESNPC_GetAlternateHeadPartListSize(Owner* owner);
+bool TESNPC_QUsingAlternateHeadPartList(TESNPC* owner);
+Entry* TESNPC_GetAlternateHeadPartList(TESNPC* owner);
+uint32_t TESNPC_GetAlternateHeadPartListSize(TESNPC* owner);
 void BSFaceGenUtils_PreparePreprocessedHeadPart(uint64_t first, uint64_t second, uint64_t value);
 
-void TESNPC_ForEachHeadPart_lambda_a03f22cc(Owner* owner, Source* source)
+void TESNPC_ForEachHeadPart_lambda_a03f22cc(TESNPC* owner, Source* source)
 {
-    Entry* entries = owner->entries;
-    uint32_t count = owner->count;
+    Entry* entries = owner->pHeadPartsA;
+    uint32_t count = owner->uiNumHeadParts;
 
     if (TESNPC_QUsingAlternateHeadPartList(owner)) {
         entries = TESNPC_GetAlternateHeadPartList(owner);
@@ -6607,7 +6607,7 @@ struct SkinNode {
     unsigned short childCount;
 };
 
-struct SkinProvider {
+struct NiNode {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -6618,7 +6618,7 @@ struct SkinProvider {
 struct ForEachFunctor {
     void* target;
     void* extra;
-    SkinProvider** provider;
+    NiNode** provider;
 };
 
 struct EntryVisitor {
@@ -6679,7 +6679,7 @@ void MorphTable::ForEachImpl(const ForEachFunctor& functor) const
         void* target;
         EntryVisitor visitor;
         visitor.entry = first;
-        SkinProvider* provider = *functor.provider;
+        NiNode* provider = *functor.provider;
         target = functor.target;
         visitor.target = &target;
         visitor.extra = functor.extra;
@@ -7048,7 +7048,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -7063,7 +7063,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -7072,7 +7072,7 @@ struct Node {
 int CacheBoneNamesFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_CacheBoneNamesFunctor(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_CacheBoneNamesFunctor(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -7083,7 +7083,7 @@ int BSVisit_TraverseScenegraphGeometries_CacheBoneNamesFunctor(Object* object, v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_CacheBoneNamesFunctor(child, visitor);
             }
         }
@@ -7212,7 +7212,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -7227,7 +7227,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -7236,7 +7236,7 @@ struct Node {
 int BSFaceGenUtils_lambda_85f794f5_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_85f794f5(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_85f794f5(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -7247,7 +7247,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_85f794f5(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_85f794f5(child, visitor);
             }
         }
@@ -7262,7 +7262,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -7277,7 +7277,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -7286,7 +7286,7 @@ struct Node {
 int BSFaceGenUtils_lambda_8689f2c3_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -7297,7 +7297,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(child, visitor);
             }
         }
@@ -7411,7 +7411,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -7426,7 +7426,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -7435,7 +7435,7 @@ struct Node {
 int BSFaceGenUtils_DoUpdateBodyTint_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -7446,7 +7446,7 @@ int BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(Object*
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(child, visitor);
             }
         }
@@ -7461,7 +7461,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -7476,7 +7476,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -7485,7 +7485,7 @@ struct Node {
 int BSFaceGenUtils_UpdateFaceCustomizationTexturesFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -7496,7 +7496,7 @@ int BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(child, visitor);
             }
         }
@@ -7511,7 +7511,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -7526,7 +7526,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -7535,7 +7535,7 @@ struct Node {
 int BSFaceGenUtils_UpdateHairColorFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -7546,7 +7546,7 @@ int BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(Object* object, 
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(child, visitor);
             }
         }
@@ -8418,16 +8418,16 @@ struct LookupTable
     void** entries;
 };
 
-struct OwnerWithTable
+struct NiExtraDataContainer
 {
     char pad00[0x18];
-    void* lock;
+    void* Lock;
 };
 
-void* NiExtraDataContainer_GetAt(OwnerWithTable* owner, uint32_t index)
+void* NiExtraDataContainer_GetAt(NiExtraDataContainer* owner, uint32_t index)
 {
     LookupTable* table = (LookupTable*)owner;
-    ScopedReadLock guard(&owner->lock);
+    ScopedReadLock guard(&owner->Lock);
 
     return table->entries[index];
 }
@@ -8439,19 +8439,19 @@ namespace ns_NiObjectNET_GetExtraDataAt {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 
-struct Container {
-    void** entries;
+struct NiExtraDataContainer {
+    void** ExtraA_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
     BSSpinLock lock;
 };
 
-struct Holder {
+struct NiObjectNET {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    Container* container;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    NiExtraDataContainer* pExtra;
 };
 
 // Holds the container's spin lock for as long as the guard lives; the lock is
@@ -8464,12 +8464,12 @@ struct SpinLockGuard {
 };
 
 // Looks up an entry in the container's pointer table by index, under its lock.
-void* NiObjectNET_GetExtraDataAt(Holder* self, uint16_t index) {
-    Container* c = self->container;
+void* NiObjectNET_GetExtraDataAt(NiObjectNET* self, uint16_t index) {
+    NiExtraDataContainer* c = self->pExtra;
     void* result = 0;
     if (c) {
         SpinLockGuard guard(&c->lock);
-        result = c->entries[index];
+        result = c->ExtraA_pBuffer[index];
     }
     return result;
 }
@@ -8519,48 +8519,48 @@ struct BSReadLocker {
     }
 };
 
-struct LockedCounter {
-    void* vtable;
+struct NiExtraDataContainer {
+    void* ExtraA_pBuffer;
     void* unk08;
-    uint32_t count;
+    uint32_t ExtraA_iSize;
     uint32_t unk14;
-    BSReadWriteLock lock;
+    BSReadWriteLock Lock;
 
     uint32_t NiExtraDataContainer_GetSize();
 };
 
 // Reads the count while holding the read lock.
-uint32_t LockedCounter::NiExtraDataContainer_GetSize()
+uint32_t NiExtraDataContainer::NiExtraDataContainer_GetSize()
 {
-    BSReadLocker locker(&lock);
-    return count;
+    BSReadLocker locker(&Lock);
+    return ExtraA_iSize;
 }
 }   // namespace ns_NiExtraDataContainer_GetSize
 
 // @f4 0x140694050
 namespace ns_BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils {
-struct TypeInfo; struct Object { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType(); bool BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils(const TypeInfo* type); };
-bool Object::BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils(const TypeInfo* type) { return GetType()==type; }
+struct TypeInfo; struct BSFaceGenMorphData { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType(); bool BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils(const TypeInfo* type); };
+bool BSFaceGenMorphData::BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils(const TypeInfo* type) { return GetType()==type; }
 }   // namespace ns_BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils
 
 // @f4 0x140694070
 namespace ns_BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils_2 {
 struct TypeInfo;
-struct Object { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* getType() const; };
+struct BSFaceGenMorphData { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* getType() const; };
 // Compares the exact runtime type, rejecting null objects.
-bool BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils_2(const TypeInfo* type,const Object* object) { if(!object) return false; return object->getType()==type; }
+bool BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils_2(const TypeInfo* type,const BSFaceGenMorphData* object) { if(!object) return false; return object->getType()==type; }
 }   // namespace ns_BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils_2
 
 // @f4 0x1406940a0
 namespace ns_TESNPC_IsHeadPartInArray {
-struct List {
+struct TESNPC {
     char pad[0x2d0]; void** items; char pad2[0x10]; unsigned char count;
     bool TESNPC_QUsingAlternateHeadPartList();
     void** TESNPC_GetAlternateHeadPartList();
     unsigned int TESNPC_GetAlternateHeadPartListSize();
     bool TESNPC_IsHeadPartInArray(void* item);
 };
-bool List::TESNPC_IsHeadPartInArray(void* item) {
+bool TESNPC::TESNPC_IsHeadPartInArray(void* item) {
     void** it = items;
     unsigned int n = count;
     if (TESNPC_QUsingAlternateHeadPartList()) {

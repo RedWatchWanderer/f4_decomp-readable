@@ -984,28 +984,28 @@ void* TESObjectARMA_GetBipedTESModel(char* self, int which)
 
 // @f4 0x14032f0e0
 namespace ns_TESObjectARMA_GetBipedTESModel1stPerson {
-struct ModelName {
-    const char* text;
+struct BSFixedString {
+    const char* pData;
 };
 
-struct ModelSlot {
+struct TESModel {
     const void* dispatch;
-    ModelName name;
+    BSFixedString cModel;
     uint64_t modelData[6];
 };
 
-uint32_t BSFixedString_QLength(const ModelName*);
+uint32_t BSFixedString_QLength(const BSFixedString*);
 
-struct ModelOwner {
+struct TESObjectARMA {
     uint8_t formData[0x150];
-    ModelSlot models[2];
+    TESModel models[2];
 
-    ModelSlot* TESObjectARMA_GetBipedTESModel1stPerson(int32_t index);
+    TESModel* TESObjectARMA_GetBipedTESModel1stPerson(int32_t index);
 };
 
-ModelSlot* ModelOwner::TESObjectARMA_GetBipedTESModel1stPerson(int32_t index)
+TESModel* TESObjectARMA::TESObjectARMA_GetBipedTESModel1stPerson(int32_t index)
 {
-    if (index == 1 && !BSFixedString_QLength(&models[1].name)) {
+    if (index == 1 && !BSFixedString_QLength(&models[1].cModel)) {
         index = 0;
     }
     return &models[index];
@@ -1096,24 +1096,24 @@ struct ElementVtbl {
 };
 
 // One 64-byte element.  src: reasoned name
-struct Element {
+struct BGSModelMaterialSwap {
     ElementVtbl* m_pVTable;   // +0x00
     uint8_t m_pad008[0x38];
 };
 
 // The object holding the element array at +0x50.  src: reasoned name
-struct ElementOwner {
+struct TESObjectARMA {
     uint8_t m_pad000[0x50];
-    Element m_elements[1];
+    BGSModelMaterialSwap m_elements[1];
 };
 
 // The follow-up call.  src: traced callee
 extern "C" void TESObjectARMA_UpdateBipedFacebonesModel(void* pSelf, int index, bool bFlag);
 
 // Applies the element handler and then the follow-up.  src: reasoned name
-void TESObjectARMA_SetBipedModel(ElementOwner* self, int index, void* pArg)
+void TESObjectARMA_SetBipedModel(TESObjectARMA* self, int index, void* pArg)
 {
-    Element* pElement = &self->m_elements[index];
+    BGSModelMaterialSwap* pElement = &self->m_elements[index];
     pElement->m_pVTable->Apply(pElement, pArg);
     TESObjectARMA_UpdateBipedFacebonesModel(self, index, true);
 }
@@ -1175,7 +1175,7 @@ public:
 };
 
 // Model swap slot paired with each model, also one per gender.
-class TESModelSwap
+class BGSModelMaterialSwap
 {
 public:
     virtual void Unk_00();
@@ -1195,7 +1195,7 @@ class TESObjectARMA
 public:
     uint8_t unk_00[0x50];
     TESModel models[2];       // +0x50
-    TESModelSwap swaps[2];    // +0xd0
+    BGSModelMaterialSwap swaps[2];    // +0xd0
 };
 
 void TESObjectARMA_UpdateBipedFacebonesModel(TESObjectARMA* self, int index, bool useChargen)
@@ -1402,7 +1402,7 @@ namespace ns_TESObjectARMA_UpdateRangeValues {
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 bool TESModelDB_ExistsIn(const char* path);
 
-struct Slot {
+struct BGSModelMaterialSwap {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -1414,16 +1414,16 @@ struct Slot {
     char pad[0x38];
 };
 
-struct Owner {
+struct TESObjectARMA {
     char pad0[0x42];
     uint8_t counts[2];
     char pad1[0x50 - 0x44];
-    Slot slots[2];
+    BGSModelMaterialSwap slots[2];
 
     void TESObjectARMA_UpdateRangeValues();
 };
 
-void Owner::TESObjectARMA_UpdateRangeValues()
+void TESObjectARMA::TESObjectARMA_UpdateRangeValues()
 {
     for (int i = 0; i < 2; ++i) {
         int idx = i & 1;
@@ -1451,12 +1451,12 @@ void Owner::TESObjectARMA_UpdateRangeValues()
 namespace ns_TESObjectARMA_GetTextureCount {
 void* BGSListForm_QSizeOfArray(void* entry);
 
-class Owner {
+class TESObjectARMA {
 public:
     void* TESObjectARMA_GetTextureCount(int index);
 };
 
-void* Owner::TESObjectARMA_GetTextureCount(int index)
+void* TESObjectARMA::TESObjectARMA_GetTextureCount(int index)
 {
     void* entry = ((void**)(this + 0x1e0))[index];
     if (entry != nullptr)
@@ -1711,16 +1711,16 @@ extern "C" Result* BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor(R
 // @f4 0x140330060
 namespace ns_BSTScatterTableEntry_ctor_NiPoint3 {
 // src: reasoned
-struct FixedName {
-    const char* text;
+struct BSFixedString {
+    const char* pData;
 };
 
 // src: reasoned
-extern FixedName* BSFixedString_ctor_2(FixedName* self, const char* text);
+extern BSFixedString* BSFixedString_ctor_2(BSFixedString* self, const char* text);
 
 // src: reasoned
 struct NamedPointEntry {
-    FixedName name;
+    BSFixedString name;
     NiPoint3 position;
     void* owner;
 };

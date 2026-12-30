@@ -24,7 +24,7 @@ namespace ns_BSTreadTransfInterpolator_RegisterStreamables {
 class BSFixedString;
 
 // src: modding community (NiStream: RegisterFixedString is vtable slot 7)
-class TreadStream {
+class NiStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -37,7 +37,7 @@ public:
 };
 
 // src: modding community (Gamebryo NiObject: RegisterStreamables is vtable slot 29)
-class TreadData {
+class NiFloatData {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -68,38 +68,38 @@ public:
     virtual void Slot26();
     virtual void Slot27();
     virtual void Slot28();
-    virtual bool RegisterStreamables(TreadStream& stream);  // slot 29
+    virtual bool RegisterStreamables(NiStream& stream);  // slot 29
 };
 
 // src: reasoned layout from this function: one 0x48-byte tread, its name at +0x40
-struct TreadEntry {
+struct LinkInfo {
     uint8_t unk00[0x40];
     BSFixedString* nameStorage[1];  // 40 (a BSFixedString)
 };
 
 // src: RTTI (.?AVBSTreadTransfInterpolator@@, a NiKeyBasedInterpolator); fields from this function
-struct TreadTransfInterpolatorView {
+struct BSTreadTransfInterpolator {
     uint8_t unk00[0x18];
-    TreadEntry* treads;    // 18
-    uint32_t treadCount;   // 20
-    uint32_t unk24;
+    LinkInfo* Links;    // 18
+    uint32_t uiNumLinks;   // 20
+    uint32_t fCurrLerp;
     void* unk28;
-    TreadData* data;       // 30
+    NiFloatData* spLerpData;       // 30
 };
 
-bool NiKeyBasedInterpolator_RegisterStreamables(TreadTransfInterpolatorView* interpolator, TreadStream& stream);  // the base RegisterStreamables
+bool NiKeyBasedInterpolator_RegisterStreamables(BSTreadTransfInterpolator* interpolator, NiStream& stream);  // the base RegisterStreamables
 
 // src: modding community (NiObject::RegisterStreamables, slot 29, overridden by BSTreadTransfInterpolator) and RTTI.
 // Registers the base part, every tread's name, and the data.
-bool RegisterStreamables(TreadTransfInterpolatorView* interpolator, TreadStream& stream)
+bool RegisterStreamables(BSTreadTransfInterpolator* interpolator, NiStream& stream)
 {
     bool result = NiKeyBasedInterpolator_RegisterStreamables(interpolator, stream);
     if (result) {
-        for (unsigned int i = 0; i < interpolator->treadCount; ++i) {
-            stream.RegisterFixedString(*reinterpret_cast<BSFixedString*>(interpolator->treads[i].nameStorage));
+        for (unsigned int i = 0; i < interpolator->uiNumLinks; ++i) {
+            stream.RegisterFixedString(*reinterpret_cast<BSFixedString*>(interpolator->Links[i].nameStorage));
         }
-        if (interpolator->data) {
-            interpolator->data->RegisterStreamables(stream);
+        if (interpolator->spLerpData) {
+            interpolator->spLerpData->RegisterStreamables(stream);
         }
     }
     return result;
@@ -108,7 +108,7 @@ bool RegisterStreamables(TreadTransfInterpolatorView* interpolator, TreadStream&
 
 // @f4 0x141c49cb0
 namespace ns_BSTreadTransfInterpolator_SaveBinary {
-class StreamWriter {
+class NiBinaryStream {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -118,10 +118,10 @@ public:
     virtual void Unk_05();
     virtual uint64_t Write(const void* buffer, uint32_t size);
 
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-class Stream {
+class NiStream {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -165,45 +165,45 @@ public:
     uint64_t unk348, unk350, unk358, unk360;
     uint64_t unk368, unk370, unk378, unk380;
     uint64_t unk388, unk390, unk398;
-    StreamWriter* writer;
+    NiBinaryStream* m_pkOstr;
 };
 
-static inline void WriteBytes(Stream* stream, const void* buffer, uint32_t size)
+static inline void WriteBytes(NiStream* stream, const void* buffer, uint32_t size)
 {
-    StreamWriter* writer = stream->writer;
-    writer->unk08 += writer->Write(buffer, size);
+    NiBinaryStream* writer = stream->m_pkOstr;
+    writer->m_uiAbsoluteCurrentPos += writer->Write(buffer, size);
 }
 
-struct Part {
+struct NiQuatTransform {
     uint64_t unk00, unk08, unk10, unk18;
 };
 
-struct Item {
-    Part first;
-    Part second;
+struct LinkInfo {
+    NiQuatTransform first;
+    NiQuatTransform second;
     uint64_t third;
 };
 
 // src: RTTI
 class BSTreadTransfInterpolator;
-void NiKeyBasedInterpolator_SaveBinary(BSTreadTransfInterpolator* self, Stream* stream);
-void NiStream_SaveFixedString(Stream* stream, uint64_t* value);
-void NiQuatTransform_SaveBinary(Part* part, Stream* stream);
+void NiKeyBasedInterpolator_SaveBinary(BSTreadTransfInterpolator* self, NiStream* stream);
+void NiStream_SaveFixedString(NiStream* stream, uint64_t* value);
+void NiQuatTransform_SaveBinary(NiQuatTransform* part, NiStream* stream);
 
 // src: RTTI
 class BSTreadTransfInterpolator {
 public:
     uint64_t unk00, unk08, unk10;
-    Item* items;
+    LinkInfo* items;
     uint32_t itemCount;
     uint32_t fCurrLerp;
     uint64_t unk28;
     NiFloatData* target;
 
-    void SaveBinary(Stream* stream);
+    void SaveBinary(NiStream* stream);
 };
 
-void BSTreadTransfInterpolator::SaveBinary(Stream* stream)
+void BSTreadTransfInterpolator::SaveBinary(NiStream* stream)
 {
     NiKeyBasedInterpolator_SaveBinary(this, stream);
     WriteBytes(stream, &itemCount, 4);
@@ -227,26 +227,26 @@ void BSTreadTransfInterpolator_IsEqual(void)
 
 // @f4 0x141c4a170
 namespace ns_BSTreadTransfInterpolator_ctor {
-struct Object
+struct BSTreadTransfInterpolator
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned __int64 u18;
+	unsigned __int64 Links;
 	unsigned __int64 u20;
 	unsigned __int64 u28;
-	unsigned __int64 u30;
+	unsigned __int64 spLerpData;
 };
 extern void* BSTreadTransfInterpolator_vftable[];
-void NiKeyBasedInterpolator_ctor(Object* apThis);
+void NiKeyBasedInterpolator_ctor(BSTreadTransfInterpolator* apThis);
 
-Object* BSTreadTransfInterpolator_ctor(Object* apThis)
+BSTreadTransfInterpolator* BSTreadTransfInterpolator_ctor(BSTreadTransfInterpolator* apThis)
 {
 	NiKeyBasedInterpolator_ctor(apThis);
 	apThis->pVtable = BSTreadTransfInterpolator_vftable;
-	apThis->u18 = 0;
+	apThis->Links = 0;
 	apThis->u20 = 0;
 	apThis->u28 = 0;
-	apThis->u30 = 0;
+	apThis->spLerpData = 0;
 	return apThis;
 }
 }   // namespace ns_BSTreadTransfInterpolator_ctor
@@ -386,22 +386,22 @@ namespace ns_BSTreadTransfInterpolator_GetKeyCount {
 // Returns the count held by the +0x30 object for index 0; any other index, or no object, gives 0.
 // src: reasoned name unknown; kept as the placeholder.
 
-struct Data {
+struct NiFloatData {
     uint8_t unk00[0x10];
     uint32_t count;
 };
 
-struct Object {
+struct BSTreadTransfInterpolator {
     uint8_t unk00[0x30];
-    Data* data;
+    NiFloatData* spLerpData;
 
     uint32_t BSTreadTransfInterpolator_GetKeyCount(uint16_t index);
 };
 
-uint32_t Object::BSTreadTransfInterpolator_GetKeyCount(uint16_t index)
+uint32_t BSTreadTransfInterpolator::BSTreadTransfInterpolator_GetKeyCount(uint16_t index)
 {
-    if (index == 0 && data)
-        return data->count;
+    if (index == 0 && spLerpData)
+        return spLerpData->count;
     return 0;
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetKeyCount
@@ -558,9 +558,9 @@ uint8_t BSTreadTransfInterpolator::GetKeyStride(uint16_t channel) const
 
 // @f4 0x141c4a380
 namespace ns_BSTreadTransfInterpolator_GetChannelPosed {
-class Object;
+class BSTreadTransfInterpolator;
 
-class Object
+class BSTreadTransfInterpolator
 {
 
 public:
@@ -627,12 +627,12 @@ public:
 	virtual void V60();
 	virtual void V61();
 	char pad08[0x28];
-	unsigned __int64 u30;
+	unsigned __int64 spLerpData;
 };
 
-unsigned char BSTreadTransfInterpolator_GetChannelPosed(Object* apThis)
+unsigned char BSTreadTransfInterpolator_GetChannelPosed(BSTreadTransfInterpolator* apThis)
 {
-	if (apThis->u30)
+	if (apThis->spLerpData)
 	{
 	apThis->V61();
 	}

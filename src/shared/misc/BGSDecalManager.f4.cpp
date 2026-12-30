@@ -1142,13 +1142,13 @@ public:
 };
 
 // src: PC_PDB_2019 (NiAVObject: the world transform at its offset)
-class NiAVObjectWorld
+class NiAVObject
 {
 public:
 	hkUint64 unknown000[0xe];
 	NiMatrix3 kWorldRotate;               // 0x70
 	NiPoint3 kWorldTranslate;             // 0xa0
-	float fWorldScale;                    // 0xac
+	float m_kWorld_m_fScale;                    // 0xac
 };
 
 // src: PC_PDB_2019 (BSTempEffect: the lifetime, the cell and the age; BSTempEffectParticle: the particle object)
@@ -1160,7 +1160,7 @@ public:
 	float fAge;                           // 0x20
 	bool bInitialized;                    // 0x24
 	unsigned int uiEffectID;              // 0x28
-	NiAVObjectWorld* spParticleObject;    // 0x30
+	NiAVObject* spParticleObject;    // 0x30
 };
 
 class BGSDecalEmitter

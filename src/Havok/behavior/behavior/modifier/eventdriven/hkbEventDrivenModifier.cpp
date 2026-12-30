@@ -14,30 +14,30 @@
 
 // @f4 0x141ed36e0
 namespace ns_hkbEventDrivenModifier_ctor {
-struct Object;
+struct hkbEventDrivenModifier;
 
-struct Object
+struct hkbEventDrivenModifier
 {
     void* m0;
     uint8_t pad8[0x28];
-    __int64 m30;
+    __int64 m_userData;
     uint8_t pad38[0x28];
     __int64 m60;
-    uint8_t m68;
-    uint8_t pad69;
+    uint8_t m_activeByDefault;
+    uint8_t m_isActive;
 };
 
 extern unsigned char hkbEventDrivenModifier_vftable[];
 void hkbModifierWrapper_ctor_hkbNodeType(void*, int);
 
-void* hkbEventDrivenModifier_ctor(Object* apArg1)
+void* hkbEventDrivenModifier_ctor(hkbEventDrivenModifier* apArg1)
 {
     hkbModifierWrapper_ctor_hkbNodeType(apArg1, 0x4b);
     apArg1->m60 = -1;
     apArg1->m0 = hkbEventDrivenModifier_vftable;
-    (&apArg1->m68)[0] = 0x0;
-    apArg1->pad69 = 0x0;
-    apArg1->m30 |= 1;
+    (&apArg1->m_activeByDefault)[0] = 0x0;
+    apArg1->m_isActive = 0x0;
+    apArg1->m_userData |= 1;
     return apArg1;
 }
 }   // namespace ns_hkbEventDrivenModifier_ctor
@@ -60,20 +60,20 @@ uint64_t * hkbEventDrivenModifier_ctor_2(uint64_t *self,int64_t mod)
 
 // @f4 0x141ed3770
 namespace ns_hkbEventDrivenModifier_activate {
-struct Object;
+struct hkbEventDrivenModifier;
 
-struct Object
+struct hkbEventDrivenModifier
 {
     uint8_t pad0[0x68];
-    unsigned char m68; // +0x68
-    unsigned char m69; // +0x69
+    unsigned char m_activeByDefault; // +0x68
+    unsigned char m_isActive; // +0x69
 };
 
 
-int hkbEventDrivenModifier_activate(Object* apArg1)
+int hkbEventDrivenModifier_activate(hkbEventDrivenModifier* apArg1)
 {
-    apArg1->m69 = apArg1->m68;
-    return apArg1->m68;
+    apArg1->m_isActive = apArg1->m_activeByDefault;
+    return apArg1->m_activeByDefault;
 }
 }   // namespace ns_hkbEventDrivenModifier_activate
 
@@ -220,27 +220,27 @@ void hkbEventDrivenModifier_cloneNode(uint64_t self)
 
 // @f4 0x141ed3940
 namespace ns_hkbEventDrivenModifier_getActiveEvents {
-struct Object;
+struct hkbEventDrivenModifier;
 
-struct Object
+struct hkbEventDrivenModifier
 {
     uint8_t pad0[0x60];
-    int m60; // +0x60
-    int m64; // +0x64
+    int m_activateEventId; // +0x60
+    int m_deactivateEventId; // +0x64
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(void*, void*, __int64, int);
 
-void hkbEventDrivenModifier_getActiveEvents(Object* apArg1, void* apArg2)
+void hkbEventDrivenModifier_getActiveEvents(hkbEventDrivenModifier* apArg1, void* apArg2)
 {
-    if (apArg1->m60 >= 0)
+    if (apArg1->m_activateEventId >= 0)
     {
-        hkMapBase_insert_uint64(apArg2, hkContainerHeapAllocator_s_alloc, (__int64)apArg1->m60, 1);
+        hkMapBase_insert_uint64(apArg2, hkContainerHeapAllocator_s_alloc, (__int64)apArg1->m_activateEventId, 1);
     }
-    if (apArg1->m64 >= 0)
+    if (apArg1->m_deactivateEventId >= 0)
     {
-        hkMapBase_insert_uint64(apArg2, hkContainerHeapAllocator_s_alloc, (__int64)apArg1->m64, 1);
+        hkMapBase_insert_uint64(apArg2, hkContainerHeapAllocator_s_alloc, (__int64)apArg1->m_deactivateEventId, 1);
     }
 }
 }   // namespace ns_hkbEventDrivenModifier_getActiveEvents
@@ -302,22 +302,22 @@ extern "C" {
     extern const void* const hkbEventDrivenModifier_vftable[];
 }
 
-struct EventDrivenModifier
+struct hkbEventDrivenModifier
 {
     const void* vtable;
     char unk08[0x28];
-    uint64_t unk30;
+    uint64_t m_userData;
     char unk38[0x0b];
-    uint8_t flags43;
+    uint8_t m_type;
 };
 
-EventDrivenModifier* hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag(EventDrivenModifier* self, hkFinishLoadedObjectFlag flag)
+hkbEventDrivenModifier* hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag(hkbEventDrivenModifier* self, hkFinishLoadedObjectFlag flag)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag);
     self->vtable = hkbEventDrivenModifier_vftable;
     if (flag.flag != 0)
-        self->flags43 = 0x4b;
-    self->unk30 |= 1;
+        self->m_type = 0x4b;
+    self->m_userData |= 1;
     return self;
 }
 }   // namespace ns_hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag

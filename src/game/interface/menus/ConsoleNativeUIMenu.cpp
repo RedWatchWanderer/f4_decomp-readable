@@ -3,28 +3,28 @@
 
 // @f4 0x141263320
 namespace ns_ConsoleNativeUIMenu_ctor {
-struct Object;
+struct ConsoleNativeUIMenu;
 
-struct Object
+struct ConsoleNativeUIMenu
 {
 	void** pVtable;
 	char pad08[0x8];
 	void** pVtable10;
 	char pad18[0x40];
-	unsigned int u58;
+	unsigned int uiMenuFlags;
 	char pad5c[0x84];
-	unsigned char ue0;
+	unsigned char bShiftKeyUpDetected;
 };
 
 extern void* ConsoleNativeUIMenu_vftable_SWFToCodeFunctionHandler[];
 extern void* ConsoleNativeUIMenu_vftable_BSInputEventUser[];
 void GameMenuBase_ctor();
 
-Object* ConsoleNativeUIMenu_ctor(Object* apThis)
+ConsoleNativeUIMenu* ConsoleNativeUIMenu_ctor(ConsoleNativeUIMenu* apThis)
 {
 	GameMenuBase_ctor();
-	apThis->u58 = apThis->u58 | 1;
-	apThis->ue0 = 0;
+	apThis->uiMenuFlags = apThis->uiMenuFlags | 1;
+	apThis->bShiftKeyUpDetected = 0;
 	apThis->pVtable = ConsoleNativeUIMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = ConsoleNativeUIMenu_vftable_BSInputEventUser;
 	return apThis;

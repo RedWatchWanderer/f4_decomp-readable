@@ -7,11 +7,11 @@
 extern float fLoadingModel_MaxScreenThresholdY_uValue_str;
 
 
-struct CameraData
+struct LoadingMenu
 {
     uint8_t unk00[0x1bc];
-    float fOffset1BC;
-    float fOffset1C0;
+    float VerticalBound;
+    float VerticalBoundOffset;
 };
 
 struct SceneNode
@@ -28,12 +28,12 @@ struct SceneHolder
 struct LoadingEvalLambda
 {
     const NiPoint3& rPosition;
-    const CameraData& rCameraData;
+    const LoadingMenu& rCameraData;
     const SceneHolder& rScene;
 
     int operator()(float afValue) const
     {
-        NiPoint3 kOffset = { 0.0f, 0.0f, (afValue - rCameraData.fOffset1BC) + rCameraData.fOffset1C0 };
+        NiPoint3 kOffset = { 0.0f, 0.0f, (afValue - rCameraData.VerticalBound) + rCameraData.VerticalBoundOffset };
         float fPz = kOffset.z + rPosition.z;
         float fPy = kOffset.y + rPosition.y;
         float fPx = kOffset.x + rPosition.x;

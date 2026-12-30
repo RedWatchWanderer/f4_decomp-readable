@@ -10293,9 +10293,9 @@ static inline bool IsHandleValid(const uint32_t& auiHandle)
 }
 
 // A 4-byte time value copied by value (the copy goes through memory in the game's code); name is a guess.
-struct TimeStamp
+struct AITimeStamp
 {
-    float fTime;
+    float fTimeStamp;
 };
 
 // The object ActorKnowledge+0x28 points to (ClearDetectionState releases it). Names are guesses.
@@ -10309,7 +10309,7 @@ public:
     uint64_t uiUnknown30;   // meaning unknown
     uint64_t uiUnknown38;   // meaning unknown
     uint64_t uiUnknown40;   // meaning unknown
-    TimeStamp kTimeStamp;   // compared with the current time; name is a guess
+    AITimeStamp kTimeStamp;   // compared with the current time; name is a guess
 };
 
 // Only the members this function uses; field names are guesses.
@@ -10415,8 +10415,8 @@ struct RemoveInvalidKnowledge
         NiPointer<DetectionState> spState(pKnowledge->spDetectionState);
         if (spState)
         {
-            TimeStamp kStamp = spState->kTimeStamp;
-            if (AITimer_fTimer - kStamp.fTime > fDetectionStateExpireTime_uValue_str)
+            AITimeStamp kStamp = spState->kTimeStamp;
+            if (AITimer_fTimer - kStamp.fTimeStamp > fDetectionStateExpireTime_uValue_str)
                 pKnowledge->ClearDetectionState();
         }
         abRemove = false;

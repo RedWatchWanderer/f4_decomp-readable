@@ -60,28 +60,28 @@ void BSXAudio2DataSrc_KillSDM()
 
 // @f4 0x141af5da0
 namespace ns_BSXAudio2DataSrc_GetStorageSize {
-struct Obj {
+struct BSXAudio2DataSrc {
     char m_pad[0xc8];
-    int m_value;
+    int LeadBuff_uiSize;
 };
 
-int BSXAudio2DataSrc_GetStorageSize(Obj* self) { return self->m_value; }
+int BSXAudio2DataSrc_GetStorageSize(BSXAudio2DataSrc* self) { return self->LeadBuff_uiSize; }
 }   // namespace ns_BSXAudio2DataSrc_GetStorageSize
 
 // @f4 0x141af5db0
 namespace ns_BSXAudio2DataSrc_GetDurationMS {
 // src: Windows SDK (WAVEFORMATEX followed by the XMA2 fields of XMA2WAVEFORMATEX), reproduced for this file
-struct AudioFormat {
-    uint16_t formatTag;           // 00
-    uint16_t channels;            // 02
+struct XAudio2CompatibleFormat {
+    uint16_t WavFmt_Format_wFormatTag;           // 00
+    uint16_t WavFmt_Format_nChannels;            // 02
     uint32_t samplesPerSec;       // 04
     uint32_t avgBytesPerSec;      // 08
-    uint16_t blockAlign;          // 0C
-    uint16_t bitsPerSample;       // 0E
+    uint16_t WavFmt_Format_nBlockAlign;          // 0C
+    uint16_t WavFmt_Format_wBitsPerSample;       // 0E
     uint16_t extraSize;           // 10
     uint16_t streamCount;         // 12
-    uint32_t channelMask;         // 14
-    uint32_t samplesEncoded;      // 18
+    uint32_t WavFmt_dwChannelMask;         // 14
+    uint32_t WavFmt_SubFormat_Data1;      // 18
 };
 
 // src: RTTI (.?AVBSXAudio2DataSrc@@); fields from this function
@@ -92,7 +92,7 @@ public:
     void* unk08;
     void* spAsyncStream_pPtr;
     void* pExtPayload;
-    AudioFormat format;           // 20
+    XAudio2CompatibleFormat format;           // 20
     uint32_t unk3C;
     uint32_t unk40;
     uint32_t unk44;
@@ -134,16 +134,16 @@ public:
 uint32_t GetDurationMS(BSXAudio2DataSrc* source)
 {
     uint32_t samples = 0;
-    switch (source->format.formatTag) {
+    switch (source->format.WavFmt_Format_wFormatTag) {
     case 0x0001:  // WAVE_FORMAT_PCM
-        samples = source->dataSize / source->format.blockAlign;
+        samples = source->dataSize / source->format.WavFmt_Format_nBlockAlign;
         break;
     case 0x0161:  // WAVE_FORMAT_WMAUDIO2
         samples = (source->packetCumulativeBytes[source->packetCount - 1] * 8) /
-                  (source->format.bitsPerSample * source->format.channels);
+                  (source->format.WavFmt_Format_wBitsPerSample * source->format.WavFmt_Format_nChannels);
         break;
     case 0x0166:  // WAVE_FORMAT_XMA2
-        samples = source->format.samplesEncoded;
+        samples = source->format.WavFmt_SubFormat_Data1;
         break;
     }
     return (uint32_t)(1000.0f / (float)source->format.samplesPerSec * (float)samples);
@@ -576,7 +576,7 @@ void Ranged::GetRange(uint32_t& start, uint32_t& end)
 
 // @f4 0x141af6d40
 namespace ns_BSXAudio2DataSrc_GetTotalSamples {
-struct AudioXmaFormat
+struct XAudio2CompatibleFormat
 {
     unsigned short formatTag;
     unsigned short channels;
@@ -597,7 +597,7 @@ public:
 
 private:
     unsigned char audioSourceState[0x20];
-    AudioXmaFormat format;
+    XAudio2CompatibleFormat format;
     unsigned char streamState[0x40];
     unsigned int audioBytes;
     unsigned int xmaBlockSize;
@@ -628,17 +628,17 @@ unsigned int BSXAudio2DataSrc::GetTotalSamples() const
 // @f4 0x141af6da0
 namespace ns_BSXAudio2DataSrc_GetPlayBegin {
 // Reasoned: a typed value (16-bit type at 0x20); the payload at 0x40 for types 1, 0x161 and 0x166, else 0.
-struct BSXAudio2DataSrc_GetPlayBegin_Value
+struct BSXAudio2DataSrc
 {
     uint32_t BSXAudio2DataSrc_GetPlayBegin() const;
 
     uint8_t  unk00[0x20];
     uint16_t type;  // 0x20
     uint8_t  unk22[0x1e];
-    uint32_t value; // 0x40
+    uint32_t XA2Format_XMA2Fmt_PlayBegin; // 0x40
 };
 
-uint32_t BSXAudio2DataSrc_GetPlayBegin_Value::BSXAudio2DataSrc_GetPlayBegin() const
+uint32_t BSXAudio2DataSrc::BSXAudio2DataSrc_GetPlayBegin() const
 {
     switch (type)
     {
@@ -647,7 +647,7 @@ uint32_t BSXAudio2DataSrc_GetPlayBegin_Value::BSXAudio2DataSrc_GetPlayBegin() co
     case 0x161:
         return 0;
     case 0x166:
-        return value;
+        return XA2Format_XMA2Fmt_PlayBegin;
     }
     return 0;
 }
@@ -655,36 +655,36 @@ uint32_t BSXAudio2DataSrc_GetPlayBegin_Value::BSXAudio2DataSrc_GetPlayBegin() co
 
 // @f4 0x141af6dd0
 namespace ns_BSXAudio2DataSrc_GetDataOffsetForSample {
-struct Object
+struct BSXAudio2DataSrc
 {
     uint8_t unknown000[0x20];
-    uint16_t type;
-    uint16_t unknown022;
+    uint16_t XA2Format_WavFmt_Format_wFormatTag;
+    uint16_t XA2Format_WavFmt_Format_nChannels;
     uint8_t unknown024[0x8];
-    uint16_t unknown02c;
-    uint16_t unknown02e;
+    uint16_t XA2Format_WavFmt_Format_nBlockAlign;
+    uint16_t XA2Format_WavFmt_Format_wBitsPerSample;
     uint8_t unknown030[0x54];
-    uint32_t count;
+    uint32_t RiffData_uiDPDSPackets;
     uint8_t unknown088[0x38];
-    uint32_t* values;
+    uint32_t* pDPDSArray;
 };
 
-uint32_t BSXAudio2DataSrc_GetDataOffsetForSample(Object* object, uint32_t value)
+uint32_t BSXAudio2DataSrc_GetDataOffsetForSample(BSXAudio2DataSrc* object, uint32_t value)
 {
     uint32_t result = 0;
-    switch (object->type)
+    switch (object->XA2Format_WavFmt_Format_wFormatTag)
     {
     case 1:
-        result = object->unknown02c * value;
+        result = object->XA2Format_WavFmt_Format_nBlockAlign * value;
         break;
     case 0x161:
         {
-            uint32_t scaled = (object->unknown02e * object->unknown022 >> 3) * value;
-            uint32_t count = object->count - 1;
+            uint32_t scaled = (object->XA2Format_WavFmt_Format_wBitsPerSample * object->XA2Format_WavFmt_Format_nChannels >> 3) * value;
+            uint32_t count = object->RiffData_uiDPDSPackets - 1;
             uint32_t index = 0;
             if (count != 0)
             {
-                uint32_t* current = object->values;
+                uint32_t* current = object->pDPDSArray;
                 do
                 {
                     if (*current > scaled)
@@ -693,7 +693,7 @@ uint32_t BSXAudio2DataSrc_GetDataOffsetForSample(Object* object, uint32_t value)
                     ++current;
                 } while (index < count);
             }
-            return index * object->unknown02c;
+            return index * object->XA2Format_WavFmt_Format_nBlockAlign;
         }
     }
     return result;
@@ -770,38 +770,38 @@ namespace ns_BSXAudio2DataSrc_MillisecondsToSamples {
 extern float fSecondsPerMillisecondC_BSXAudio2DataSrc;
 
 // Stand-in for the owning object: the value used as scale is at offset 0x24.
-struct ScaleOwner {
+struct BSXAudio2DataSrc {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
+    uint32_t uiRefCount;
+    uint32_t uiFlags;
     uint32_t unk10;
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1C;
     uint32_t unk20;
-    uint32_t unk24;
+    uint32_t XA2Format_WavFmt_Format_nSamplesPerSec;
 
     int64_t BSXAudio2DataSrc_MillisecondsToSamples(uint32_t a2);
 };
 
-int64_t ScaleOwner::BSXAudio2DataSrc_MillisecondsToSamples(uint32_t self) {
-    return (int64_t)(unk24 * fSecondsPerMillisecondC_BSXAudio2DataSrc * self);
+int64_t BSXAudio2DataSrc::BSXAudio2DataSrc_MillisecondsToSamples(uint32_t self) {
+    return (int64_t)(XA2Format_WavFmt_Format_nSamplesPerSec * fSecondsPerMillisecondC_BSXAudio2DataSrc * self);
 }
 }   // namespace ns_BSXAudio2DataSrc_MillisecondsToSamples
 
 // @f4 0x141af6f20
 namespace ns_BSXAudio2DataSrc_AlignForFormat {
-struct Object
+struct BSXAudio2DataSrc
 {
     uint8_t unknown000[0x20];
-    uint16_t unknown020;
+    uint16_t XA2Format_WavFmt_Format_wFormatTag;
 };
 
-void BSXAudio2DataSrc_AlignForFormat(Object* object, uint32_t* value, bool roundUp)
+void BSXAudio2DataSrc_AlignForFormat(BSXAudio2DataSrc* object, uint32_t* value, bool roundUp)
 {
     uint32_t alignment = 0;
-    switch (object->unknown020)
+    switch (object->XA2Format_WavFmt_Format_wFormatTag)
     {
     case 1:
     case 0x161:
@@ -962,21 +962,21 @@ bool BSXAudio2DataSrc::StartReadFromStream(StreamPacket& arPacket)
 // @f4 0x141af7050
 namespace ns_BSXAudio2DataSrc_TestReadFromStream {
 struct Local8;
-struct Object;
-class Type2_10;
+struct BSXAudio2DataSrc;
+class AsyncStream;
 
 struct Local8
 {
 	char pad00[0x8];
 };
 
-struct Object
+struct BSXAudio2DataSrc
 {
 	char pad00[0x10];
-	Type2_10* p10;
+	AsyncStream* spAsyncStream;
 };
 
-class Type2_10
+class AsyncStream
 {
 
 public:
@@ -996,12 +996,12 @@ public:
 
 extern __declspec(thread) unsigned int etMemContextS;
 
-unsigned char BSXAudio2DataSrc_TestReadFromStream(Object* apThis)
+unsigned char BSXAudio2DataSrc_TestReadFromStream(BSXAudio2DataSrc* apThis)
 {
 	Local8 kLocal8;
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x30;
-	unsigned int r0 = apThis->p10->V11(&kLocal8, 0);
+	unsigned int r0 = apThis->spAsyncStream->V11(&kLocal8, 0);
 	etMemContextS = v0;
 	return !(unsigned int)r0;
 }
@@ -1010,23 +1010,23 @@ unsigned char BSXAudio2DataSrc_TestReadFromStream(Object* apThis)
 // @f4 0x141af70b0
 namespace ns_BSXAudio2DataSrc_IsLastStreamPacket {
 // src: reasoned; a range (count at +4, start at +8)
-struct Range {
-    unsigned int unk00;  // 00
+struct StreamPacket {
+    unsigned int uiRefCount;  // 00
     unsigned int count;  // 04
     unsigned int start;  // 08
 };
 
-struct Buffer {
+struct BSXAudio2DataSrc {
     char unk00[0x10];
-    void* data;          // 10
+    void* spAsyncStream;          // 10
     char unk18[0x64];
-    unsigned int limit;  // 7c
+    unsigned int RiffData_uiDataSize;  // 7c
 };
 
 // src: reasoned; true when the buffer has data and the range ends at or past the limit. Name unknown.
-bool BSXAudio2DataSrc_IsLastStreamPacket(const Buffer* buffer, const Range* range)
+bool BSXAudio2DataSrc_IsLastStreamPacket(const BSXAudio2DataSrc* buffer, const StreamPacket* range)
 {
-    return buffer->data && range->start + range->count >= buffer->limit;
+    return buffer->spAsyncStream && range->start + range->count >= buffer->RiffData_uiDataSize;
 }
 }   // namespace ns_BSXAudio2DataSrc_IsLastStreamPacket
 
@@ -1034,52 +1034,52 @@ bool BSXAudio2DataSrc_IsLastStreamPacket(const Buffer* buffer, const Range* rang
 namespace ns_BSXAudio2StreamState_OnPacketReady {
 extern "C" void BSTEventSource_BSXAudio2StreamEvent_Notify(void* self, void* arg);
 
-struct Cls {
+struct BSXAudio2StreamState {
     uint8_t unk00[8];
     uint8_t unk08[0x78];
-    uint32_t unk80;
+    uint32_t uiCurrentDataOffset;
     uint8_t unk84[4];
-    uint32_t unk88;
-    uint32_t unk8c;
+    uint32_t uiLoopStartDataOffset;
+    uint32_t uiLoopEndDataOffset;
     volatile long refCount;
-    uint8_t unk94;
+    uint8_t LoopState;
 };
 
-struct Cls_arg {
+struct StreamPacket {
     uint8_t unk00[4];
-    uint32_t unk04;
+    uint32_t uiPlaybackBufferUtilization;
     uint8_t unk08[0xc];
     uint32_t unk14;
 };
 
-extern "C" void BSXAudio2StreamState_OnPacketReady(Cls* self, Cls_arg* arg)
+extern "C" void BSXAudio2StreamState_OnPacketReady(BSXAudio2StreamState* self, StreamPacket* arg)
 {
     _InterlockedIncrement(&self->refCount);
     uint32_t eax = static_cast<uint32_t>(self->refCount);
     arg->unk14 = eax;
     struct Local {
-        Cls_arg* ptr;
+        StreamPacket* ptr;
         uint32_t count;
     } local;
     local.ptr = arg;
     local.count = 1;
     BSTEventSource_BSXAudio2StreamEvent_Notify(&self->unk08, &local);
-    uint32_t edx = self->unk80;
-    uint32_t ecx = arg->unk04 + edx;
-    if (self->unk94 == 0) {
-        uint32_t eax2 = self->unk88;
+    uint32_t edx = self->uiCurrentDataOffset;
+    uint32_t ecx = arg->uiPlaybackBufferUtilization + edx;
+    if (self->LoopState == 0) {
+        uint32_t eax2 = self->uiLoopStartDataOffset;
         if (edx <= eax2 && ecx > eax2) {
-            self->unk94 = 1;
+            self->LoopState = 1;
         }
     }
-    if (self->unk94 == 1) {
-        uint32_t eax3 = self->unk8c;
+    if (self->LoopState == 1) {
+        uint32_t eax3 = self->uiLoopEndDataOffset;
         if (edx < eax3 && ecx >= eax3) {
-            self->unk80 = self->unk88;
+            self->uiCurrentDataOffset = self->uiLoopStartDataOffset;
             return;
         }
     }
-    self->unk80 = ecx;
+    self->uiCurrentDataOffset = ecx;
 }
 }   // namespace ns_BSXAudio2StreamState_OnPacketReady
 
@@ -1205,7 +1205,7 @@ struct ContextSave {
     uint32_t old;
 };
 
-class Provider {
+class AsyncStream {
 public:
     virtual void Unused00();
     virtual void Unused01();
@@ -1221,70 +1221,70 @@ public:
     virtual int Fetch(void* out, int flags);
 };
 
-struct ProviderHolder {
+struct BSXAudio2DataSrc {
     uint64_t unk00;
     uint64_t unk08;
-    Provider* provider;
+    AsyncStream* spAsyncStream;
 };
 
-struct Counter {
+struct StreamPacket {
     long refs;
     uint32_t unk04;
     uint32_t unk08;
-    uint32_t flags;
+    uint32_t uiFlags;
     uint32_t count;
 };
 
-void BSXAudio2DataSrc_ReleaseStreamPacket(Counter* counter);
+void BSXAudio2DataSrc_ReleaseStreamPacket(StreamPacket* counter);
 
-class BaseState {
+class BSSpinLock {
 public:
     void BSTEventSource_BSXAudio2StreamEvent_dtor();
     uint64_t unk00;
 };
 
-class StateOwner {
+class BSXAudio2StreamState {
 public:
     void BSXAudio2StreamState_dtor();
 
     uint64_t unk00;
-    BaseState base;
-    uint64_t unk10;
+    BSSpinLock base;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    Counter* counters[3];
-    ProviderHolder* holder;
+    StreamPacket* counters[3];
+    BSXAudio2DataSrc* rDataSrc;
     uint64_t unk80;
     uint64_t unk88;
-    uint32_t unk90;
-    uint8_t unk94;
+    uint32_t uiSubmitOrdinal;
+    uint8_t LoopState;
     int8_t slot;
 };
 
-void StateOwner::BSXAudio2StreamState_dtor()
+void BSXAudio2StreamState::BSXAudio2StreamState_dtor()
 {
     if (slot >= 0) {
-        ProviderHolder* source = holder;
+        BSXAudio2DataSrc* source = rDataSrc;
         ContextSave context(0x30);
         uint32_t scratch;
-        int result = source->provider->Fetch(&scratch, 0);
+        int result = source->spAsyncStream->Fetch(&scratch, 0);
         context.Restore();
         if (result == 0) {
             _InterlockedDecrement(&counters[slot]->refs);
             slot = -1;
         }
     }
-    Counter** it = counters;
-    Counter** end = it + 3;
+    StreamPacket** it = counters;
+    StreamPacket** end = it + 3;
     while (it != end) {
-        Counter* counter = *it;
+        StreamPacket* counter = *it;
         uint32_t count = counter->count;
         if (count) {
             uint64_t n = count;
@@ -1294,7 +1294,7 @@ void StateOwner::BSXAudio2StreamState_dtor()
                 --n;
             } while (n);
             if (counter->refs == 0)
-                counter->flags &= 0xfffffffd;
+                counter->uiFlags &= 0xfffffffd;
         }
         BSXAudio2DataSrc_ReleaseStreamPacket(counter);
         ++it;
@@ -1305,7 +1305,7 @@ void StateOwner::BSXAudio2StreamState_dtor()
 
 // @f4 0x141af7460
 namespace ns_BSXAudio2StreamState_GetActivePacketCount {
-struct Cls {
+struct BSXAudio2StreamState {
     uint8_t unk00[0x60];
     uint8_t unk60[0x18];
 };
@@ -1315,7 +1315,7 @@ struct Elem {
     uint32_t flags;
 };
 
-extern "C" uint32_t BSXAudio2StreamState_GetActivePacketCount(Cls* self)
+extern "C" uint32_t BSXAudio2StreamState_GetActivePacketCount(BSXAudio2StreamState* self)
 {
     uint8_t* begin = self->unk60;
     uint8_t* end = begin + 0x18;
@@ -1337,9 +1337,9 @@ extern "C" uint32_t BSXAudio2StreamState_GetActivePacketCount(Cls* self)
 
 // @f4 0x141af7620
 namespace ns_BSXAudio2StreamState_RegisterForStreamEvents {
-struct Object;
+struct BSXAudio2StreamState;
 
-struct Object
+struct BSXAudio2StreamState
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -1347,7 +1347,7 @@ struct Object
 
 void BSTEventSource_BSXAudio2StreamEvent_RegisterSink(void*);
 
-void BSXAudio2StreamState_RegisterForStreamEvents(Object* apArg1)
+void BSXAudio2StreamState_RegisterForStreamEvents(BSXAudio2StreamState* apArg1)
 {
     BSTEventSource_BSXAudio2StreamEvent_RegisterSink(&apArg1->m8);
 }
@@ -1355,9 +1355,9 @@ void BSXAudio2StreamState_RegisterForStreamEvents(Object* apArg1)
 
 // @f4 0x141af7630
 namespace ns_BSXAudio2StreamState_UnregisterForStreamEvents {
-struct Object;
+struct BSXAudio2StreamState;
 
-struct Object
+struct BSXAudio2StreamState
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -1365,7 +1365,7 @@ struct Object
 
 void BSTEventSource_BSXAudio2StreamEvent_UnregisterSink(void*);
 
-void BSXAudio2StreamState_UnregisterForStreamEvents(Object* apArg1)
+void BSXAudio2StreamState_UnregisterForStreamEvents(BSXAudio2StreamState* apArg1)
 {
     BSTEventSource_BSXAudio2StreamEvent_UnregisterSink(&apArg1->m8);
 }
@@ -1373,7 +1373,7 @@ void BSXAudio2StreamState_UnregisterForStreamEvents(Object* apArg1)
 
 // @f4 0x141af7640
 namespace ns_BSXAudio2StreamState_Update {
-struct AudioBuffer {
+struct StreamPacket {
   long users;
   unsigned length, offset, flags;
   long completed;
@@ -1383,63 +1383,63 @@ struct AudioBuffer {
   unsigned char *samples;
 };
 struct BufferEvent {
-  AudioBuffer *buffer;
+  StreamPacket *buffer;
   unsigned kind;
 };
-struct EventQueue {
+struct BSSpinLock {
   char queueState[0x58];
 };
-void BSTEventSource_BSXAudio2StreamEvent_Notify(EventQueue *, const BufferEvent &);
-struct StreamIO {
+void BSTEventSource_BSXAudio2StreamEvent_Notify(BSSpinLock *, const BufferEvent &);
+struct AsyncStream {
   struct Methods {
     void *base[11];
-    int (*poll)(StreamIO *, unsigned *, bool);
+    int (*poll)(AsyncStream *, unsigned *, bool);
   } *methods;
 };
-struct AudioStream {
+struct BSXAudio2DataSrc {
   void *streamState[2];
-  StreamIO *io;
+  AsyncStream *spAsyncStream;
   char format[0x14];
-  unsigned short blockAlign;
+  unsigned short XA2Format_WavFmt_Format_nBlockAlign;
   char waveState[0x4e];
   unsigned length;
   char sampleInfo[0x48];
-  unsigned memoryLength;
-  const unsigned char *memory;
+  unsigned LeadBuff_uiSize;
+  const unsigned char *LeadBuff_pbBuffer;
 };
 extern __declspec(thread) unsigned etMemContextS;
-struct BufferPump {
+struct BSXAudio2StreamState {
   void *engine;
-  EventQueue events;
-  AudioBuffer *buffers[3];
-  AudioStream *stream;
-  unsigned position;
-  int seekPosition;
+  BSSpinLock mLock;
+  StreamPacket *buffers[3];
+  BSXAudio2DataSrc *rDataSrc;
+  unsigned uiCurrentDataOffset;
+  int iDesiredDataOffset;
   unsigned loopStart, loopEnd, sequence;
-  bool loop;
-  signed char active;
+  bool LoopState;
+  signed char cActivePacketIndex;
   bool refillFromMemory, stopping;
 };
-void BSXAudio2StreamState_OnPacketReady(BufferPump *, AudioBuffer *);
-bool BSXAudio2DataSrc_StartReadFromStream(AudioStream *, AudioBuffer *);
+void BSXAudio2StreamState_OnPacketReady(BSXAudio2StreamState *, StreamPacket *);
+bool BSXAudio2DataSrc_StartReadFromStream(BSXAudio2DataSrc *, StreamPacket *);
 // src: the three streaming buffers, completion callbacks and queued audio reads
-void UpdateAudioStreamBuffers(BufferPump *pump) {
-  if (pump->active >= 0) {
-    AudioStream *stream = pump->stream;
+void UpdateAudioStreamBuffers(BSXAudio2StreamState *pump) {
+  if (pump->cActivePacketIndex >= 0) {
+    BSXAudio2DataSrc *stream = pump->rDataSrc;
     unsigned saved = etMemContextS;
     etMemContextS = 0x30;
     unsigned read;
-    int status = stream->io->methods->poll(stream->io, &read, false);
+    int status = stream->spAsyncStream->methods->poll(stream->spAsyncStream, &read, false);
     etMemContextS = saved;
     if (status == 0) {
-      AudioBuffer *b = pump->buffers[pump->active];
-      if (!pump->stopping && !pump->refillFromMemory && pump->seekPosition < 0)
+      StreamPacket *b = pump->buffers[pump->cActivePacketIndex];
+      if (!pump->stopping && !pump->refillFromMemory && pump->iDesiredDataOffset < 0)
         BSXAudio2StreamState_OnPacketReady(pump, b);
       _InterlockedDecrement(&b->users);
-      pump->active = -1;
+      pump->cActivePacketIndex = -1;
     }
   }
-  for (AudioBuffer *b : pump->buffers) {
+  for (StreamPacket *b : pump->buffers) {
     unsigned completed = b->completed;
     if (completed) {
       size_t left = completed;
@@ -1450,45 +1450,45 @@ void UpdateAudioStreamBuffers(BufferPump *pump) {
       if (!b->users) {
         b->flags &= ~2u;
         BufferEvent event = {b, 2};
-        BSTEventSource_BSXAudio2StreamEvent_Notify(&pump->events, event);
+        BSTEventSource_BSXAudio2StreamEvent_Notify(&pump->mLock, event);
       }
     }
   }
   if (pump->refillFromMemory) {
-    if (pump->active >= 0)
+    if (pump->cActivePacketIndex >= 0)
       return;
-    pump->position = 0;
+    pump->uiCurrentDataOffset = 0;
     pump->refillFromMemory = false;
-    const unsigned char *source = pump->stream->memory;
-    unsigned length = pump->stream->memoryLength;
-    unsigned chunk = 0x10000 - 0x10000u % pump->stream->blockAlign;
-    for (AudioBuffer *b : pump->buffers) {
-      if (!b->users && pump->position < length) {
-        unsigned available = length - pump->position;
+    const unsigned char *source = pump->rDataSrc->LeadBuff_pbBuffer;
+    unsigned length = pump->rDataSrc->LeadBuff_uiSize;
+    unsigned chunk = 0x10000 - 0x10000u % pump->rDataSrc->XA2Format_WavFmt_Format_nBlockAlign;
+    for (StreamPacket *b : pump->buffers) {
+      if (!b->users && pump->uiCurrentDataOffset < length) {
+        unsigned available = length - pump->uiCurrentDataOffset;
         unsigned count = chunk < available ? chunk : available;
         b->length = count;
-        memcpy_s(b->data, sizeof(b->data), source + pump->position, count);
+        memcpy_s(b->data, sizeof(b->data), source + pump->uiCurrentDataOffset, count);
         b->samples = b->data;
-        b->offset = pump->position;
+        b->offset = pump->uiCurrentDataOffset;
         BSXAudio2StreamState_OnPacketReady(pump, b);
       }
     }
   } else if (!pump->stopping) {
-    for (unsigned i = 0; pump->active < 0 && i < 3; ++i) {
-      AudioBuffer *b = pump->buffers[i];
-      unsigned offset = pump->seekPosition < 0
-                            ? pump->position
-                            : static_cast<unsigned>(pump->seekPosition);
-      if (!b->users && offset < pump->stream->length) {
+    for (unsigned i = 0; pump->cActivePacketIndex < 0 && i < 3; ++i) {
+      StreamPacket *b = pump->buffers[i];
+      unsigned offset = pump->iDesiredDataOffset < 0
+                            ? pump->uiCurrentDataOffset
+                            : static_cast<unsigned>(pump->iDesiredDataOffset);
+      if (!b->users && offset < pump->rDataSrc->length) {
         b->offset = offset;
-        if (BSXAudio2DataSrc_StartReadFromStream(pump->stream, b)) {
+        if (BSXAudio2DataSrc_StartReadFromStream(pump->rDataSrc, b)) {
           BufferEvent event = {b, 0};
-          BSTEventSource_BSXAudio2StreamEvent_Notify(&pump->events, event);
-          if (pump->seekPosition >= 0) {
-            pump->position = offset;
-            pump->seekPosition = -1;
+          BSTEventSource_BSXAudio2StreamEvent_Notify(&pump->mLock, event);
+          if (pump->iDesiredDataOffset >= 0) {
+            pump->uiCurrentDataOffset = offset;
+            pump->iDesiredDataOffset = -1;
           }
-          pump->active = static_cast<signed char>(i);
+          pump->cActivePacketIndex = static_cast<signed char>(i);
           _InterlockedIncrement(&b->users);
         }
       }
@@ -1500,57 +1500,57 @@ void UpdateAudioStreamBuffers(BufferPump *pump) {
 // @f4 0x141af78f0
 namespace ns_BSXAudio2StreamState_ResetStream {
 // src: reasoned layout from this function
-struct Voice {
+struct BSXAudio2StreamState {
     char unk00[0x84];
-    int index;        // 84
+    int iDesiredDataOffset;        // 84
     char unk88[0xe];
-    bool pending;     // 96
+    bool bResetQueued;     // 96
 };
 
 // src: reasoned; marks the voice pending with no index. Name unknown.
-void BSXAudio2StreamState_ResetStream(Voice* voice)
+void BSXAudio2StreamState_ResetStream(BSXAudio2StreamState* voice)
 {
-    voice->pending = true;
-    voice->index = -1;
+    voice->bResetQueued = true;
+    voice->iDesiredDataOffset = -1;
 }
 }   // namespace ns_BSXAudio2StreamState_ResetStream
 
 // @f4 0x141af7910
 namespace ns_BSXAudio2StreamState_Seek {
-struct Item
+struct StreamPacket
 {
     uint8_t unknown000[0xc];
     uint32_t flags;
 };
 
-struct Source
+struct BSXAudio2DataSrc
 {
     uint8_t unknown000[0x7c];
     uint32_t count;
 };
 
-class Container
+class BSXAudio2StreamState
 {
 public:
     void BSXAudio2StreamState_Seek(uint32_t index);
 
     uint8_t unknown000[0x60];
-    Item* items[3];
-    Source* source;
+    StreamPacket* items[3];
+    BSXAudio2DataSrc* rDataSrc;
     uint8_t unknown080[0x4];
-    uint32_t selectedIndex;
+    uint32_t iDesiredDataOffset;
     uint8_t unknown088[0xe];
-    uint8_t unknown096;
+    uint8_t bResetQueued;
 };
 
-void Container::BSXAudio2StreamState_Seek(uint32_t index)
+void BSXAudio2StreamState::BSXAudio2StreamState_Seek(uint32_t index)
 {
-    if (index >= source->count)
+    if (index >= rDataSrc->count)
         return;
-    Item** begin = items;
-    selectedIndex = index;
-    unknown096 = 0;
-    Item** end = begin + 3;
+    StreamPacket** begin = items;
+    iDesiredDataOffset = index;
+    bResetQueued = 0;
+    StreamPacket** end = begin + 3;
     for (; begin != end; ++begin)
         (*begin)->flags &= ~1u;
 }
@@ -1710,21 +1710,21 @@ int32_t Find_BSTEventSink_BSXAudio2StreamEvent(PointerArray* array, void* const&
 
 // @f4 0x141af7d10
 namespace ns_FindFirstGreaterEqualSorted_BSXAudio2DataSrc {
-struct SortedRecord {
+struct StreamPacket {
     std::aligned_storage<0x14, 4>::type recordState;
     uint32_t key;
 };
 
 struct SortedRecords {
     void* allocator;
-    SortedRecord** entries;
+    StreamPacket** entries;
     uint32_t capacity;
     uint32_t allocatorState;
     int32_t count;
-    int32_t FindFirstGreaterEqualSorted_BSXAudio2DataSrc(SortedRecord* const& target) const;
+    int32_t FindFirstGreaterEqualSorted_BSXAudio2DataSrc(StreamPacket* const& target) const;
 };
 
-int32_t SortedRecords::FindFirstGreaterEqualSorted_BSXAudio2DataSrc(SortedRecord* const& target) const
+int32_t SortedRecords::FindFirstGreaterEqualSorted_BSXAudio2DataSrc(StreamPacket* const& target) const
 {
     int32_t found = -1;
     int32_t lower = 0;
@@ -2196,15 +2196,15 @@ void MemoryManager_UpdateInitState(uint64_t*, int*);
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-struct PairObject {
-    uint64_t unk00;
+struct PacketAlignedBuffer {
+    uint64_t uiResultOffset;
     uint64_t unk08;
-    void* unk10;
+    void* pPacketBuffer;
 };
 
 struct PairEntry {
     void* key;
-    PairObject* object;
+    PacketAlignedBuffer* object;
     int64_t unk10;
 };
 
@@ -2228,8 +2228,8 @@ int BSTScatterTableBase_KillTable_lambda_7e3a8f9c(PairTable* self, void* unused,
         {
             if (entry->unk10 != 0)
             {
-                PairObject* object = entry->object;
-                void* inner = object->unk10;
+                PacketAlignedBuffer* object = entry->object;
+                void* inner = object->pPacketBuffer;
                 if (MemoryManager_Instance_uiinitFence != 2)
                 {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3242,7 +3242,7 @@ struct Functor {
     void* allocator;
 };
 
-struct Elem {
+struct ID {
     uint32_t a;
     uint32_t b;
     uint32_t c;
@@ -3252,20 +3252,20 @@ struct Array {
     uint32_t m_o0;
     uint32_t m_o4;
     union {
-        Elem m_o8_inline[1];
-        Elem* m_o8_heap;
+        ID m_o8_inline[1];
+        ID* m_o8_heap;
     };
 };
 
-uint32_t BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Add(Array* self, const Elem* item) {
+uint32_t BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Add(Array* self, const ID* item) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
     functor.allocator = self;
 
     uint32_t idx = BSTArrayBase_AddUninitialized((char*)self + 0x30, &functor, self->m_o0 & 0x7FFFFFFF, 0xC);
     if (idx != 0xFFFFFFFF) {
-        Elem* data = (self->m_o0 & 0x80000000) ? self->m_o8_inline : self->m_o8_heap;
-        Elem* elem = &data[idx];
+        ID* data = (self->m_o0 & 0x80000000) ? self->m_o8_inline : self->m_o8_heap;
+        ID* elem = &data[idx];
         if (elem) {
             elem->a = item->a;
             elem->b = item->b;

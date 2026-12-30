@@ -4328,13 +4328,13 @@ public:
 // CombatMathUtilities::CheckIntersection<Capsule,SweptShape<HalfSpace> >
 extern bool CombatMathUtilities_CheckIntersection_Capsule_SweptShape_HalfSpace_2(const LocalCapsule& arShape1, const SweptHalfSpace& arShape2);
 
-class LocalCheckIntersectionDispatcher2
+class Sphere
 {
 public:
     static bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_HalfSpace(const LocalSphere& arShape1, const SweptSweptHalfSpace& arShape2);
 };
 
-bool LocalCheckIntersectionDispatcher2::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_HalfSpace(const LocalSphere& arShape1, const SweptSweptHalfSpace& arShape2)
+bool Sphere::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_HalfSpace(const LocalSphere& arShape1, const SweptSweptHalfSpace& arShape2)
 {
     // the moving sphere is tested as a capsule swept along the reversed translation
     LocalCapsule capsule(arShape1.Center, -arShape2.Translation, arShape1.fRadius);
@@ -5094,13 +5094,13 @@ public:
 // CombatMathUtilities::CalculateDistanceSquared(LineSegment const&, NiPoint3 const&)
 extern float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const LocalLineSegment& arSegment, const LocalNiPoint3& arPoint);
 
-class LocalCheckIntersectionDispatcher2
+class Sphere
 {
 public:
     static bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_2(const LocalSphere& arShape1, const SweptSphere& arShape2);
 };
 
-bool LocalCheckIntersectionDispatcher2::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_2(const LocalSphere& arShape1, const SweptSphere& arShape2)
+bool Sphere::CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_SweptShape_2(const LocalSphere& arShape1, const SweptSphere& arShape2)
 {
     // the moving sphere is tested as a capsule swept along the reversed translation
     Capsule capsule(arShape1.Center, -arShape2.Translation, arShape1.fRadius);
@@ -5125,12 +5125,12 @@ extern "C" {
     float CombatMathUtilities_CalculateDistanceSquared_Box(void* param1, void* param2);
 }
 
-struct TargetObject {
+struct Sphere {
     uint8_t unk_0[16];
     float unk_10;
 };
 
-bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Box(TargetObject* self, void* arShape2) {
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Box(Sphere* self, void* arShape2) {
     float result_val = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, (uint8_t*)self + 4);
     float self_val = self->unk_10;
     return (self_val * self_val) >= result_val;
@@ -5141,7 +5141,7 @@ bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_B
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Capsule {
 // The records touched by this routine: a bounded point and a capsule whose
 // segment is an origin, an axis and the length of that axis.
-struct RangePoint {
+struct Sphere {
     uint32_t kind;
     float x;
     float y;
@@ -5149,7 +5149,7 @@ struct RangePoint {
     float radius;
 };
 
-struct RangeCapsule {
+struct Capsule {
     uint32_t kind;
     float x;
     float y;
@@ -5166,7 +5166,7 @@ struct RangeCapsule {
 float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(const float* capsule, const float* point);
 
 // No published symbol name is known at this address.
-bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Capsule(const RangePoint* point, const RangeCapsule* capsule) {
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Capsule(const Sphere* point, const Capsule* capsule) {
     float reach = capsule->radius + point->radius;
     float distanceSq = CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3(&capsule->x, &point->x);
     return distanceSq <= reach * reach;
@@ -5324,19 +5324,19 @@ bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptSha
 
 // @f4 0x1409a1ef0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere {
-struct Point
+struct NiPoint3
 {
     float x, y, z;
 
-    Point operator+(const Point& other) const
+    NiPoint3 operator+(const NiPoint3& other) const
     {
-        Point sum = { x + other.x, y + other.y, z + other.z };
+        NiPoint3 sum = { x + other.x, y + other.y, z + other.z };
         return sum;
     }
 
-    Point operator-(const Point& other) const
+    NiPoint3 operator-(const NiPoint3& other) const
     {
-        Point difference = { x - other.x, y - other.y, z - other.z };
+        NiPoint3 difference = { x - other.x, y - other.y, z - other.z };
         return difference;
     }
 
@@ -5346,9 +5346,9 @@ struct Point
 struct SearchInput
 {
     uintptr_t unknown00;
-    Point origin;
+    NiPoint3 origin;
     float radius;
-    Point offset;
+    NiPoint3 offset;
 };
 
 struct SearchQuery
@@ -5356,8 +5356,8 @@ struct SearchQuery
     uint16_t flags;
     uint8_t mode;
     uint8_t reserved;
-    Point origin;
-    Point direction;
+    NiPoint3 origin;
+    NiPoint3 direction;
     float distanceSquared;
     float radius;
 };
@@ -5368,12 +5368,12 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_3(SearchConte
 
 bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere(SearchContext* context, const SearchInput* input)
 {
-    const Point origin = input->origin;
+    const NiPoint3 origin = input->origin;
     SearchQuery query;
     query.reserved = 0;
     query.flags = 0;
     query.mode = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-    const Point end = origin + input->offset;
+    const NiPoint3 end = origin + input->offset;
     query.direction = end - origin;
     query.origin = origin;
     query.distanceSquared = query.direction.LengthSquared();
@@ -5414,19 +5414,19 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Swep
 
 // @f4 0x1409a22b0
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere {
-struct Point
+struct NiPoint3
 {
     float x, y, z;
 
-    Point operator+(const Point& other) const
+    NiPoint3 operator+(const NiPoint3& other) const
     {
-        Point sum = { x + other.x, y + other.y, z + other.z };
+        NiPoint3 sum = { x + other.x, y + other.y, z + other.z };
         return sum;
     }
 
-    Point operator-(const Point& other) const
+    NiPoint3 operator-(const NiPoint3& other) const
     {
-        Point difference = { x - other.x, y - other.y, z - other.z };
+        NiPoint3 difference = { x - other.x, y - other.y, z - other.z };
         return difference;
     }
 
@@ -5436,9 +5436,9 @@ struct Point
 struct SearchInput
 {
     uintptr_t searchDescriptor;
-    Point origin;
+    NiPoint3 origin;
     float radius;
-    Point offset;
+    NiPoint3 offset;
 };
 
 struct SearchQuery
@@ -5446,8 +5446,8 @@ struct SearchQuery
     uint16_t flags;
     uint8_t mode;
     uint8_t reserved;
-    Point origin;
-    Point direction;
+    NiPoint3 origin;
+    NiPoint3 direction;
     float distanceSquared;
     float radius;
 };
@@ -5458,12 +5458,12 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_3(SearchCont
 
 bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Point_Sphere(SearchContext* context, const SearchInput* input)
 {
-    const Point origin = input->origin;
+    const NiPoint3 origin = input->origin;
     SearchQuery query;
     query.reserved = 0;
     query.flags = 0;
     query.mode = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-    const Point end = origin + input->offset;
+    const NiPoint3 end = origin + input->offset;
     query.direction = end - origin;
     query.origin = origin;
     query.distanceSquared = query.direction.LengthSquared();
@@ -5504,19 +5504,19 @@ uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Swep
 
 // @f4 0x1409a2670
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere_2 {
-struct Point
+struct NiPoint3
 {
     float x, y, z;
 
-    Point operator+(const Point& other) const
+    NiPoint3 operator+(const NiPoint3& other) const
     {
-        Point sum = { x + other.x, y + other.y, z + other.z };
+        NiPoint3 sum = { x + other.x, y + other.y, z + other.z };
         return sum;
     }
 
-    Point operator-(const Point& other) const
+    NiPoint3 operator-(const NiPoint3& other) const
     {
-        Point difference = { x - other.x, y - other.y, z - other.z };
+        NiPoint3 difference = { x - other.x, y - other.y, z - other.z };
         return difference;
     }
 
@@ -5526,9 +5526,9 @@ struct Point
 struct SearchInput
 {
     uintptr_t unknown00;
-    Point origin;
+    NiPoint3 origin;
     float radius;
-    Point offset;
+    NiPoint3 offset;
 };
 
 struct SearchQuery
@@ -5536,8 +5536,8 @@ struct SearchQuery
     uint16_t flags;
     uint8_t mode;
     uint8_t reserved;
-    Point origin;
-    Point direction;
+    NiPoint3 origin;
+    NiPoint3 direction;
     float distanceSquared;
     float radius;
 };
@@ -5548,12 +5548,12 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_AABB_Capsule_6(SearchConte
 
 bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_AABB_Sphere_2(SearchContext* context, const SearchInput* input)
 {
-    const Point origin = input->origin;
+    const NiPoint3 origin = input->origin;
     SearchQuery query;
     query.reserved = 0;
     query.flags = 0;
     query.mode = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-    const Point end = origin + input->offset;
+    const NiPoint3 end = origin + input->offset;
     query.direction = end - origin;
     query.origin = origin;
     query.distanceSquared = query.direction.LengthSquared();
@@ -6672,12 +6672,12 @@ extern "C" {
     float CombatMathUtilities_CalculateDistanceSquared_Box(void* param1, void* param2);
 }
 
-struct TargetObject {
+struct Sphere {
     uint8_t unk_0[16];
     float unk_10;
 };
 
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Box(TargetObject* self, void* arShape2) {
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Box(Sphere* self, void* arShape2) {
     float result_val = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, (uint8_t*)self + 4);
     float self_val = self->unk_10;
     return (self_val * self_val) >= result_val;
@@ -6700,12 +6700,12 @@ extern "C" {
     float CombatMathUtilities_CalculateDistanceSquared_Cone(void* param1, void* param2);
 }
 
-struct TargetObject {
+struct Sphere {
     uint8_t unk_0[16];
     float unk_10;
 };
 
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Cone(TargetObject* self, void* arShape2) {
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Cone(Sphere* self, void* arShape2) {
     float result_val = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape2, (uint8_t*)self + 4);
     float self_val = self->unk_10;
     return (self_val * self_val) >= result_val;
@@ -7547,7 +7547,7 @@ struct ShapeTransform
 
 struct ShapeOrigin;
 
-struct ShapeOwner
+struct Shape
 {
     uint8_t unk00;
     uint8_t unk01;
@@ -7568,11 +7568,11 @@ inline const NiPoint3& GetOriginCenter(const ShapeOrigin* origin)
 
 extern uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
 
-void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_2(const ShapeTransform* shape, const ShapeOwner* owner);
+void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_2(const ShapeTransform* shape, const Shape* owner);
 void CombatMathUtilities_CheckIntersection_SweptShape_AABB_Box_3(const ShapeTransform* shape, const ShapeOrigin* origin);
 
 // When both are transformed, runs the query with the shape moved into the owner's origin space.
-void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_2(const ShapeTransform* shape, const ShapeOwner* owner)
+void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_AABB_Box_2(const ShapeTransform* shape, const Shape* owner)
 {
     if (shape->IsTransformed() && owner->IsTransformed())
     {

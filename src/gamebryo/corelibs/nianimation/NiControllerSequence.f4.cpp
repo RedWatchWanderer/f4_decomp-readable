@@ -1383,9 +1383,9 @@ public:
     NiPtr<NiTimeController> m_spNext;   // 0x40
 };
 
-struct BlendInterp {
+struct BSBlendTreadTransfInterpolator {
     unsigned char pad[0x18];
-    unsigned char flags;   // 0x18
+    unsigned char m_uFlags;   // 0x18
     unsigned char pad2[0x2f];
 };
 
@@ -1404,7 +1404,7 @@ public:
         AllocateStorage(a_count);
     }
     void AllocateStorage(unsigned short a_count);
-    BlendInterp* blends;   // 0x48 (72-byte elements)
+    BSBlendTreadTransfInterpolator* blends;   // 0x48 (72-byte elements)
     NiAVObject** targets;   // 0x50
     unsigned short count;   // 0x58
 };
@@ -1422,12 +1422,12 @@ public:
     unsigned short AddInterpolatorTarget(NiAVObject* a_obj, unsigned short a_idx, LinkInfo* a_info);
     void SetInterpolatorTarget(unsigned short a_slot, NiAVObject* a_obj, unsigned short a_idx, LinkInfo* a_info);
 };
-BlendInterp* BSMultiTargetTreadTransfController_GetBlendInterpolator(BSMultiTargetTreadTransfController* a_ctrl, unsigned short a_idx);
+BSBlendTreadTransfInterpolator* BSMultiTargetTreadTransfController_GetBlendInterpolator(BSMultiTargetTreadTransfController* a_ctrl, unsigned short a_idx);
 
 class NiAVObject : public NiObjectNET {
 };
 
-struct TagEntry {
+struct IDTag {
     unsigned char pad[0x10];
     BSFixedString name;   // 0x10
     unsigned char pad2[0x10];
@@ -1444,10 +1444,10 @@ struct InterpData : public NiRefObject {
     unsigned int itemCount;   // 0x20
 };
 
-struct SeqEntry {
-    InterpData* interp;   // 0x0
+struct InterpArrayItem {
+    InterpData* m_spInterpolator;   // 0x0
     NiPtr<NiTimeController> ctrl;   // 0x8
-    BlendInterp* blend;   // 0x10
+    BSBlendTreadTransfInterpolator* m_pkBlendInterp;   // 0x10
     void* pad;
 };
 
@@ -1498,15 +1498,15 @@ public:
     virtual void GetGroup();
     virtual void SetGroup();
     virtual void IsNiControllerManager();
-    virtual NiAVObject* FindObject(TagEntry* a_tag);   // 0x140
+    virtual NiAVObject* FindObject(IDTag* a_tag);   // 0x140
 };
 
-struct Manager {
+struct NiControllerManager {
     unsigned char pad[0x38];
-    NiAVObject* root;   // 0x38
+    NiAVObject* m_pkTarget;   // 0x38
     NiPtr<NiTimeController> controller;   // 0x40
     unsigned char pad2[0x60];
-    bool skipAccum;   // 0xa8
+    bool m_bCumulative;   // 0xa8
 };
 
 class NiControllerSequence : public NiRefObject {
@@ -1515,10 +1515,10 @@ public:
 
     unsigned char pad_10[0x8];
     unsigned int numBlocks;   // 0x18
-    SeqEntry* entries;   // 0x20
-    TagEntry* tags;   // 0x28
+    InterpArrayItem* entries;   // 0x20
+    IDTag* tags;   // 0x28
     unsigned char pad_30[0x30];
-    Manager* manager;   // 0x60
+    NiControllerManager* manager;   // 0x60
     unsigned char pad_68[0x28];
     NiAVObject* accumRoot;   // 0x90
 };
@@ -1584,7 +1584,7 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, 
     unsigned short treadTargets = 0;
     for (unsigned int i = 0; i < numBlocks; i++) {
         if (IsTreadTag(tags[i].name)) {
-            treadTargets += (unsigned short)entries[i].interp->itemCount;
+            treadTargets += (unsigned short)entries[i].m_spInterpolator->itemCount;
             treadEntries++;
         }
     }
@@ -1614,7 +1614,7 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, 
             spCtlr->SetTarget(a_target);
             spCtlr->m_usFlags |= 0x20;
             bAdded = true;
-            if (a_target == manager->root) {
+            if (a_target == manager->m_pkTarget) {
                 a_target->RemoveController(spCtlr);
                 spCtlr->m_spNext = manager->controller;
                 manager->controller = spCtlr;
@@ -1631,7 +1631,7 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, 
             spTread->SetTarget(a_target);
             spTread->m_usFlags |= 0x20;
             bAdded = true;
-            if (a_target == manager->root) {
+            if (a_target == manager->m_pkTarget) {
                 a_target->RemoveController(spTread);
                 spTread->m_spNext = manager->controller;
                 manager->controller = spTread;
@@ -1641,11 +1641,11 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, 
 
     unsigned short idx = 0;
     for (unsigned int i = 0; i < numBlocks; i++) {
-        SeqEntry& entry = entries[i];
-        TagEntry& tag = tags[i];
+        InterpArrayItem& entry = entries[i];
+        IDTag& tag = tags[i];
         if (IsTransformTag(tag.name)) {
             NiAVObject* obj = a_palette->FindObject(&tag);
-            if (!obj || (accumRoot == obj && manager->skipAccum))
+            if (!obj || (accumRoot == obj && manager->m_bCumulative))
                 continue;
             NiTimeController* z = obj->GetController(&NiTransformController_ms_RTTI);
             unsigned short s = FindTarget(spCtlr, obj);
@@ -1659,13 +1659,13 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, 
             }
             obj->RemoveController(z);
             entry.ctrl = spCtlr;
-            entry.blend = &spCtlr->blends[s];
-            entry.blend->flags |= 1;
+            entry.m_pkBlendInterp = &spCtlr->blends[s];
+            entry.m_pkBlendInterp->m_uFlags |= 1;
         } else if (IsTreadTag(tag.name)) {
-            InterpData* interp = entry.interp;
+            InterpData* interp = entry.m_spInterpolator;
             for (unsigned int j = 0; j < interp->itemCount; j++) {
                 InterpItem* item = &interp->items[j];
-                NiAVObject* obj = a_palette->FindObject((TagEntry*)item->name);
+                NiAVObject* obj = a_palette->FindObject((IDTag*)item->name);
                 unsigned short slot = spTread->GetInterpolatorTargetIndex(obj);
                 if (slot == NiInterpController_INVALID_INDEX)
                     spTread->AddInterpolatorTarget(obj, idx, (LinkInfo*)item);
@@ -1673,9 +1673,9 @@ bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, 
                     spTread->SetInterpolatorTarget(slot, obj, idx, (LinkInfo*)item);
             }
             entry.ctrl = spTread;
-            entry.blend = BSMultiTargetTreadTransfController_GetBlendInterpolator(spTread, idx);
+            entry.m_pkBlendInterp = BSMultiTargetTreadTransfController_GetBlendInterpolator(spTread, idx);
             idx++;
-            entry.blend->flags |= 1;
+            entry.m_pkBlendInterp->m_uFlags |= 1;
         }
     }
 

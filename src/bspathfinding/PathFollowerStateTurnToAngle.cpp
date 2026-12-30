@@ -251,9 +251,9 @@ PathFollowerStateTurnToAngle::Update(const PathFollowerStateUpdateData &arData,
 
 // @f4 0x14256a1e0
 namespace ns_PathFollowerStateTurnToAngle_SaveGame {
-struct Object;
+struct PathFollowerStateTurnToAngle;
 
-struct Object
+struct PathFollowerStateTurnToAngle
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -261,7 +261,7 @@ struct Object
 
 void BSPathingFaceTarget_Write(void*);
 
-void PathFollowerStateTurnToAngle_SaveGame(Object* apArg1)
+void PathFollowerStateTurnToAngle_SaveGame(PathFollowerStateTurnToAngle* apArg1)
 {
     BSPathingFaceTarget_Write(&apArg1->m8);
 }
@@ -269,9 +269,9 @@ void PathFollowerStateTurnToAngle_SaveGame(Object* apArg1)
 
 // @f4 0x14256a1f0
 namespace ns_PathFollowerStateTurnToAngle_LoadGame {
-struct Object;
+struct PathFollowerStateTurnToAngle;
 
-struct Object
+struct PathFollowerStateTurnToAngle
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -279,7 +279,7 @@ struct Object
 
 void BSPathingFaceTarget_Read(void*);
 
-void PathFollowerStateTurnToAngle_LoadGame(Object* apArg1)
+void PathFollowerStateTurnToAngle_LoadGame(PathFollowerStateTurnToAngle* apArg1)
 {
     BSPathingFaceTarget_Read(&apArg1->m8);
 }

@@ -174,25 +174,25 @@ extern const char str_empty[];
 }
 
 // Stand-in layout for the object this initializer resets.
-struct Obj {
-    uint64_t unk00;   // 0x00
-    uint64_t unk08;   // 0x08
-    uint64_t unk10;   // 0x10
-    uint32_t unk18;   // 0x18
-    uint16_t unk1c;   // 0x1c
+struct BGSQuestObjective {
+    uint64_t strDisplayText;   // 0x00
+    uint64_t pOwnerQuest;   // 0x08
+    uint64_t pTargetsA;   // 0x10
+    uint32_t uiNumTargets;   // 0x18
+    uint16_t usIndex;   // 0x1c
     uint16_t unk1e;   // 0x1e
-    uint32_t unk20;   // 0x20
+    uint32_t uiFlags;   // 0x20
 };
 
-Obj* BGSQuestObjective_ctor(Obj* self) {
+BGSQuestObjective* BGSQuestObjective_ctor(BGSQuestObjective* self) {
     BGSLocalizedString_ctor(self);
-    self->unk1c = 0;
+    self->usIndex = 0;
     BGSLocalizedString_SetString(self, str_empty);
     self->unk1e = 0;
-    self->unk08 = 0;
-    self->unk20 = 0;
-    self->unk18 = 0;
-    self->unk10 = 0;
+    self->pOwnerQuest = 0;
+    self->uiFlags = 0;
+    self->uiNumTargets = 0;
+    self->pTargetsA = 0;
     return self;
 }
 }   // namespace ns_BGSQuestObjective_ctor
@@ -209,57 +209,57 @@ void BGSQuestObjective_dtor(void* apArg1)
 
 // @f4 0x1405773b0
 namespace ns_BGSQuestObjective_InitializeData {
-struct Object;
+struct BGSQuestObjective;
 
-struct Object
+struct BGSQuestObjective
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
-	unsigned short u1c;
+	unsigned __int64 pOwnerQuest;
+	unsigned __int64 pTargetsA;
+	unsigned int uiNumTargets;
+	unsigned short usIndex;
 	unsigned short u1e;
-	unsigned int u20;
+	unsigned int uiFlags;
 };
 
 extern char str_empty[];
-unsigned __int64 BGSLocalizedString_SetString(Object*, void*);
+unsigned __int64 BGSLocalizedString_SetString(BGSQuestObjective*, void*);
 
-void BGSQuestObjective_InitializeData(Object* apThis)
+void BGSQuestObjective_InitializeData(BGSQuestObjective* apThis)
 {
-	apThis->u1c = 0;
+	apThis->usIndex = 0;
 	unsigned __int64 setString = BGSLocalizedString_SetString(apThis, str_empty);
 	unsigned __int64 v0 = setString;
 	apThis->u1e = 0;
-	apThis->u8 = 0;
-	apThis->u20 = 0;
-	apThis->u18 = 0;
-	apThis->u10 = 0;
+	apThis->pOwnerQuest = 0;
+	apThis->uiFlags = 0;
+	apThis->uiNumTargets = 0;
+	apThis->pTargetsA = 0;
 }
 }   // namespace ns_BGSQuestObjective_InitializeData
 
 // @f4 0x140577410
 namespace ns_BGSQuestObjective_InitItem {
-struct Object
+struct BGSQuestObjective
 {
     uint8_t unknown000[0x8];
-    void* unknown008;
-    void** items;
-    uint32_t count;
+    void* pOwnerQuest;
+    void** pTargetsA;
+    uint32_t uiNumTargets;
     uint8_t unknown01c[0x2];
-    uint8_t unknown01e;
+    uint8_t bInitialized;
 };
 
 void TESQuestTarget_InitItem(void* item, void* value);
 
-void BGSQuestObjective_InitItem(Object* object, void* value)
+void BGSQuestObjective_InitItem(BGSQuestObjective* object, void* value)
 {
-    if (object->unknown01e == 0)
+    if (object->bInitialized == 0)
     {
-        object->unknown008 = value;
-        for (uint32_t i = 0; i < object->count; ++i)
-            TESQuestTarget_InitItem(object->items[i], value);
-        object->unknown01e = 1;
+        object->pOwnerQuest = value;
+        for (uint32_t i = 0; i < object->uiNumTargets; ++i)
+            TESQuestTarget_InitItem(object->pTargetsA[i], value);
+        object->bInitialized = 1;
     }
 }
 }   // namespace ns_BGSQuestObjective_InitItem
@@ -326,38 +326,38 @@ inline void FreeMemory(void* memory)
     MemoryManager_Instance_cbuffer.Deallocate(memory, false);
 }
 
-struct ListItem {
+struct TESQuestTarget {
     void TESQuestTarget_dtor();
 };
 
-struct ItemList {
-    void* unk00;
-    void* unk08;
-    ListItem** items;
-    uint32_t count;
+struct BGSQuestObjective {
+    void* strDisplayText;
+    void* pOwnerQuest;
+    TESQuestTarget** pTargetsA;
+    uint32_t uiNumTargets;
 
-    void BGSQuestObjective_RemoveTarget(ListItem* item);
+    void BGSQuestObjective_RemoveTarget(TESQuestTarget* item);
 };
 
 // Removes the item from the list, destroys it, and frees the list storage once it is empty.
-void ItemList::BGSQuestObjective_RemoveTarget(ListItem* item)
+void BGSQuestObjective::BGSQuestObjective_RemoveTarget(TESQuestTarget* item)
 {
-    if (count == 0)
+    if (uiNumTargets == 0)
         return;
     bool notFound = true;
     uint32_t i = 0;
-    for (i = 0; i < count && notFound; ++i)
-        notFound = item != items[i];
+    for (i = 0; i < uiNumTargets && notFound; ++i)
+        notFound = item != pTargetsA[i];
     if (!notFound) {
-        for (; i < count; ++i)
-            items[i - 1] = items[i];
+        for (; i < uiNumTargets; ++i)
+            pTargetsA[i - 1] = pTargetsA[i];
         if (item) {
             item->TESQuestTarget_dtor();
             FreeMemory(item);
         }
-        if (--count == 0) {
-            FreeMemory(items);
-            items = 0;
+        if (--uiNumTargets == 0) {
+            FreeMemory(pTargetsA);
+            pTargetsA = 0;
         }
     }
 }
@@ -408,10 +408,10 @@ void BGSQuestObjective_ClearTargetList(BGSQuestObjective* apThis)
 
 // @f4 0x140577840
 namespace ns_BGSQuestObjective_SetState {
-class StateTarget
+class TESQuest
 {
 public:
-    virtual ~StateTarget();
+    virtual ~TESQuest();
     virtual void V1();
     virtual void V2();
     virtual void V3();
@@ -434,36 +434,36 @@ public:
     bool IsFlag7() const { return (GetFlags() >> 7) & 1; }
 };
 
-class StateOwner;
+class BGSQuestObjective;
 
 struct StateChangeEvent
 {
     int32_t oldState;
     int32_t newState;
-    StateOwner* owner;
+    BGSQuestObjective* owner;
 };
 
 class LocalBSTEventSource;
 LocalBSTEventSource* GetEventSource();
 void BSTEventSource_ObjectiveState_Event_Notify(LocalBSTEventSource* source, const StateChangeEvent* event);
-void TESQuest_OnObjectiveDisplayed(StateTarget* target);
-void PlayerCharacter_UpdateInstancedQuestObjective(void* manager, StateOwner* owner, uint32_t id);
+void TESQuest_OnObjectiveDisplayed(TESQuest* target);
+void PlayerCharacter_UpdateInstancedQuestObjective(void* manager, BGSQuestObjective* owner, uint32_t id);
 extern void* pPlayer_2;
 
-class StateOwner
+class BGSQuestObjective
 {
 public:
-    void* unk00;
-    StateTarget* target;
-    void* unk10;
+    void* strDisplayText;
+    TESQuest* pOwnerQuest;
+    void* pTargetsA;
     uint8_t unk18;
     uint8_t unk19;
     uint8_t unk1A;
     uint8_t unk1B;
     uint8_t unk1C;
     uint8_t unk1D;
-    uint8_t unk1E;
-    int8_t state;
+    uint8_t bInitialized;
+    int8_t cState;
 
     void BGSQuestObjective_SetState(uint32_t newState);
     void BGSQuestObjective_SetORedObjectiveStates(uint32_t newState);
@@ -473,9 +473,9 @@ public:
 };
 
 // Switches the owner to a new state, runs the per-state hooks and sends the change event.
-void StateOwner::BGSQuestObjective_SetState(uint32_t newState)
+void BGSQuestObjective::BGSQuestObjective_SetState(uint32_t newState)
 {
-    StateTarget* current = target;
+    TESQuest* current = pOwnerQuest;
     if (current && (current->IsFlag0() || current->IsFlag7()))
     {
         current->V13(0x20000000);
@@ -489,16 +489,16 @@ void StateOwner::BGSQuestObjective_SetState(uint32_t newState)
             TESQuest_OnObjectiveDisplayed(current);
             SendHUDMessage_DisplayObjectiveStarted();
         }
-        if (state == 1 && (!current->IsFlag1() || current->GetKind() == 6))
+        if (cState == 1 && (!current->IsFlag1() || current->GetKind() == 6))
         {
             if (newState == 3)
                 SendHUDMessage_DisplayObjectiveComplete();
             else if (newState == 5)
                 SendHUDMessage_DisplayObjectiveFailed();
         }
-        StateChangeEvent event = { state, static_cast<int32_t>(newState), this };
+        StateChangeEvent event = { cState, static_cast<int32_t>(newState), this };
         BSTEventSource_ObjectiveState_Event_Notify(GetEventSource(), &event);
-        state = static_cast<int8_t>(newState);
+        cState = static_cast<int8_t>(newState);
         PlayerCharacter_UpdateInstancedQuestObjective(pPlayer_2, this, current->GetID());
     }
 }
@@ -533,29 +533,29 @@ struct Job_BGSQuestObjective_UpdateCurrentTargetList {
     uint8_t flag;
 };
 
-struct Holder_BGSQuestObjective_UpdateCurrentTargetList {
-    void* field0;
-    void* field8;
-    void* field10;
-    uint32_t field18;
-    uint16_t field1c;
-    uint8_t field1e;
-    uint8_t mode;
+struct BGSQuestObjective {
+    void* strDisplayText;
+    void* pOwnerQuest;
+    void* pTargetsA;
+    uint32_t uiNumTargets;
+    uint16_t usIndex;
+    uint8_t bInitialized;
+    uint8_t cState;
     void BGSQuestObjective_UpdateCurrentTargetList(void* source, uint8_t flag);
 };
 
-void BGSQuestObjective_VisitTargets_TargetListUpdater_TESQuestTarget(Holder_BGSQuestObjective_UpdateCurrentTargetList* self, Job_BGSQuestObjective_UpdateCurrentTargetList* job);
+void BGSQuestObjective_VisitTargets_TargetListUpdater_TESQuestTarget(BGSQuestObjective* self, Job_BGSQuestObjective_UpdateCurrentTargetList* job);
 
-void Holder_BGSQuestObjective_UpdateCurrentTargetList::BGSQuestObjective_UpdateCurrentTargetList(void* source, uint8_t flag)
+void BGSQuestObjective::BGSQuestObjective_UpdateCurrentTargetList(void* source, uint8_t flag)
 {
-    if (mode == 1) {
+    if (cState == 1) {
         Scratch_BGSQuestObjective_UpdateCurrentTargetList scratch;
         uint8_t* buf = (uint8_t*)&scratch;
         ConditionCheckParams_ctor_TESCondition(buf);
-        ConditionCheckParams_InitFromForm(buf, field8);
+        ConditionCheckParams_InitFromForm(buf, pOwnerQuest);
         Job_BGSQuestObjective_UpdateCurrentTargetList job;
         job.source = source;
-        job.target = field8;
+        job.target = pOwnerQuest;
         job.buffer = buf;
         job.flag = flag;
         BGSQuestObjective_VisitTargets_TargetListUpdater_TESQuestTarget(this, &job);

@@ -437,10 +437,10 @@ void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
 
 class Listener;
 
-class Subject
+class BGSMusicTrack
 {
 public:
-    virtual ~Subject();
+    virtual ~BGSMusicTrack();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -454,7 +454,7 @@ class Listener
 public:
     virtual ~Listener();
     virtual void Unk01();
-    virtual void OnRelease(Subject* subject);
+    virtual void OnRelease(BGSMusicTrack* subject);
 };
 
 struct ListenerEntry
@@ -510,20 +510,20 @@ struct ListenerManager
 
 ListenerManager* BSTSingletonImplicit_QInstance_BSIMusicTrack();
 
-struct SubjectHolder
+struct BGSMusicTrackFormWrapper
 {
     uint8_t unk00[0x30];
-    Subject* subject;
+    BGSMusicTrack* subject;
 
     void BGSMusicTrackFormWrapper_ClearData();
 };
 
 // Tells the listener registered for the held subject's id that it is released, then forgets the subject.
-void SubjectHolder::BGSMusicTrackFormWrapper_ClearData()
+void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_ClearData()
 {
     if (subject) {
         uint32_t id = subject->GetID();
-        Subject* released = subject;
+        BGSMusicTrack* released = subject;
         ListenerManager* manager = BSTSingletonImplicit_QInstance_BSIMusicTrack();
         ListenerIterator it = manager->listeners.Find(id);
         if (it.entry && it.entry->value)
@@ -543,15 +543,15 @@ public:
     virtual void Unk01();  // 08
 };
 
-struct Object {
+struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     Inner* inner;  // 10
 
     void BGSMusicTrackFormWrapper_DoUpdate();
 };
 
-void Object::BGSMusicTrackFormWrapper_DoUpdate()
+void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoUpdate()
 {
     inner->Unk01();
 }
@@ -568,15 +568,15 @@ public:
     virtual void Unk02();  // 10
 };
 
-struct Object {
+struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     Inner* inner;  // 10
 
     void BGSMusicTrackFormWrapper_DoPlay();
 };
 
-void Object::BGSMusicTrackFormWrapper_DoPlay()
+void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoPlay()
 {
     inner->Unk02();
 }
@@ -594,15 +594,15 @@ public:
     virtual void Unk03();  // 18
 };
 
-struct Object {
+struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     Inner* inner;  // 10
 
     void BGSMusicTrackFormWrapper_DoPause();
 };
 
-void Object::BGSMusicTrackFormWrapper_DoPause()
+void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoPause()
 {
     inner->Unk03();
 }
@@ -621,15 +621,15 @@ public:
     virtual void Unk04();  // 20
 };
 
-struct Object {
+struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     Inner* inner;  // 10
 
     void BGSMusicTrackFormWrapper_DoFinish();
 };
 
-void Object::BGSMusicTrackFormWrapper_DoFinish()
+void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoFinish()
 {
     inner->Unk04();
 }
@@ -649,15 +649,15 @@ public:
     virtual void Unk05();  // 28
 };
 
-struct Object {
+struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     Inner* inner;  // 10
 
     void BGSMusicTrackFormWrapper_GetDurationImpl();
 };
 
-void Object::BGSMusicTrackFormWrapper_GetDurationImpl()
+void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetDurationImpl()
 {
     inner->Unk05();
 }
@@ -678,15 +678,15 @@ public:
     virtual void Unk06();  // 30
 };
 
-struct Object {
+struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     Inner* inner;  // 10
 
     void BGSMusicTrackFormWrapper_GetType();
 };
 
-void Object::BGSMusicTrackFormWrapper_GetType()
+void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetType()
 {
     inner->Unk06();
 }
@@ -708,15 +708,15 @@ public:
     virtual void Unk07();  // 38
 };
 
-struct Object {
+struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     Inner* inner;  // 10
 
     void BGSMusicTrackFormWrapper_TestCanPlay();
 };
 
-void Object::BGSMusicTrackFormWrapper_TestCanPlay()
+void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_TestCanPlay()
 {
     inner->Unk07();
 }
@@ -739,15 +739,15 @@ public:
     virtual void Unk08();  // 40
 };
 
-struct Object {
+struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     Inner* inner;  // 10
 
     void BGSMusicTrackFormWrapper_GetMusicStatus();
 };
 
-void Object::BGSMusicTrackFormWrapper_GetMusicStatus()
+void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetMusicStatus()
 {
     inner->Unk08();
 }
@@ -771,15 +771,15 @@ public:
     virtual void Unk09();  // 48
 };
 
-struct Object {
+struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     Inner* inner;  // 10
 
     void BGSMusicTrackFormWrapper_DoSetDuckingAttenuation();
 };
 
-void Object::BGSMusicTrackFormWrapper_DoSetDuckingAttenuation()
+void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoSetDuckingAttenuation()
 {
     inner->Unk09();
 }
@@ -804,15 +804,15 @@ public:
     virtual void Unk0A();  // 50
 };
 
-struct Object {
+struct BGSMusicTrackFormWrapper {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     Inner* inner;  // 10
 
     void BGSMusicTrackFormWrapper_DoClearDucking();
 };
 
-void Object::BGSMusicTrackFormWrapper_DoClearDucking()
+void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoClearDucking()
 {
     inner->Unk0A();
 }

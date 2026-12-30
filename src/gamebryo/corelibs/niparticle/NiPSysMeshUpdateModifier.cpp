@@ -190,7 +190,7 @@ bool Slot29(NiPSysMeshUpdateModifier* modifier, void* argument)
 // @f4 0x141c656b0
 namespace ns_NiPSysMeshUpdateModifier_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -206,28 +206,28 @@ public:
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* input;   // 398
+    NiBinaryStream* output;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
+    NiBinaryStream* input = stream.input;
     input->bytesDone += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
+    NiBinaryStream* output = stream.output;
     output->bytesDone += output->Write(&value, sizeof(T));
 }
 
 
 // src: modding community (NiStream: SaveLinkID is vtable slot 11; its output stream at +0x3A0)
-class MeshUpdateStream {
+class NiStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -243,30 +243,30 @@ public:
     virtual void SaveLinkID(NiObject* object);  // slot 11
 
     uint8_t unk008[0x3a0 - 8];
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* output;  // 3A0
 };
 
 // src: RTTI (.?AVNiPSysMeshUpdateModifier@@, a NiPSysModifier); fields from this function, names from the modding
 // community (Gamebryo NiTObjectArray of meshes: storage at +0x38, size at +0x42)
-struct MeshUpdateModifierSaveView {
+struct NiPSysMeshUpdateModifier {
     uint8_t unk00[0x38];
-    NiObject** meshes;      // 38
-    uint16_t maxSize;       // 40
-    uint16_t meshCount;     // 42
+    NiObject** m_kMeshes_m_pBase;      // 38
+    uint16_t m_kMeshes_m_usMaxSize;       // 40
+    uint16_t m_kMeshes_m_usSize;     // 42
 };
 
-void NiPSysModifier_SaveBinary(MeshUpdateModifierSaveView* modifier, MeshUpdateStream& stream);  // NiPSysModifier::SaveBinary
+void NiPSysModifier_SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& stream);  // NiPSysModifier::SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiPSysMeshUpdateModifier) and RTTI. Saves the
 // base modifier, the mesh count, and a link to each mesh.
-void SaveBinary(MeshUpdateModifierSaveView* modifier, MeshUpdateStream& stream)
+void SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& stream)
 {
     NiPSysModifier_SaveBinary(modifier, stream);
-    unsigned int count = modifier->meshCount;
-    PairBinaryStream* output = stream.output;
+    unsigned int count = modifier->m_kMeshes_m_usSize;
+    NiBinaryStream* output = stream.output;
     output->bytesDone += output->Write(&count, sizeof(count));
     for (unsigned int i = 0; i < count; ++i) {
-        stream.SaveLinkID(modifier->meshes[i]);
+        stream.SaveLinkID(modifier->m_kMeshes_m_pBase[i]);
     }
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_SaveBinary
@@ -382,9 +382,9 @@ void NiPSysMeshUpdateModifier_ProcessClone(uint64_t self, uint64_t kCloning)
 // @f4 0x141c65d60
 namespace ns_NiPSysMeshUpdateModifier_PostLinkObject {
 // src: modding community (Gamebryo NiObject: vtable slot 29, here the per-mesh step the modifier forwards)
-class NiAVObjectMesh {
+class NiAVObject {
 public:
-    virtual ~NiAVObjectMesh();
+    virtual ~NiAVObject();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -428,7 +428,7 @@ public:
     NiParticleSystem* m_pkTarget;
     void* unk28;
     void* unk30;
-    NiAVObjectMesh** meshes;  // 38 (array storage)
+    NiAVObject** meshes;  // 38 (array storage)
     uint16_t m_kMeshes_m_usMaxSize;
     uint16_t meshCount;       // 42
 };
@@ -437,31 +437,31 @@ class NiStream;
 
 // src: reasoned layout. The particle data of the modifier's system: whether it uses meshes (+0xB8) and how many
 // particles it holds (+0xD2).
-struct MeshParticleData {
+struct NiMeshPSysData {
     void* unk00;
     void* unk08;
     void* unk10;
     void* unk18;
     void* unk20;
     void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
+    void* m_pkRotations;
+    void* pPositions;
+    void* pColors;
+    void* m_pfRadii;
+    void* m_pfSizes;
+    void* m_pfRotationAngles;
+    void* m_pkRotationAxes;
+    void* m_pkSubTextureOffsets;
+    void* m_pucTextureIndices;
     void* unk78;
     void* unk80;
     void* unk88;
-    void* unk90;
-    void* unk98;
+    void* m_pkParticleInfo;
+    void* m_pfRotationSpeeds;
     void* unkA0;
     void* unkA8;
-    void* unkB0;
-    bool usesMeshes;          // B8
+    void* m_spParticleMeshes;
+    bool m_bFillPoolsOnLoad;          // B8
     uint8_t unkB9;
     uint8_t unkBA;
     uint8_t unkBB;
@@ -487,7 +487,7 @@ struct MeshParticleData {
     uint8_t unkCF;
     uint8_t unkD0;
     uint8_t unkD1;
-    uint16_t particleCount;   // D2
+    uint16_t m_kPools_m_usSize;   // D2
 };
 
 // src: reasoned layout. The particle system the modifier targets (its data at +0x160).
@@ -536,20 +536,20 @@ struct MeshParticleSystem {
     void* unk148;
     void* unk150;
     void* unk158;
-    MeshParticleData* data;   // 160
+    NiMeshPSysData* data;   // 160
 };
 
 void NiObject_PostLinkObject(NiPSysMeshUpdateModifier* modifier, NiStream& stream);  // NiPSysModifier::PostLinkObject
-void NiMeshPSysData_FillPool(MeshParticleData* data, uint32_t index, NiAVObjectMesh* mesh);  // sets the mesh of a particle
+void NiMeshPSysData_FillPool(NiMeshPSysData* data, uint32_t index, NiAVObject* mesh);  // sets the mesh of a particle
 
 // src: modding community (NiObject::PostLinkObject, slot 33, overridden by NiPSysMeshUpdateModifier) and RTTI. Once
 // linked, gives every particle of a mesh-using system the matching mesh of the modifier.
 void PostLinkObject(NiPSysMeshUpdateModifier* modifier, NiStream& stream)
 {
     NiObject_PostLinkObject(modifier, stream);
-    MeshParticleData* data = ((MeshParticleSystem*)modifier->m_pkTarget)->data;
-    if (data->usesMeshes) {
-        for (uint32_t i = 0; i < data->particleCount; ++i) {
+    NiMeshPSysData* data = ((MeshParticleSystem*)modifier->m_pkTarget)->data;
+    if (data->m_bFillPoolsOnLoad) {
+        for (uint32_t i = 0; i < data->m_kPools_m_usSize; ++i) {
             if (i < modifier->m_kMeshes_m_usMaxSize && modifier->meshes[i]) {
                 NiMeshPSysData_FillPool(data, i, modifier->meshes[i]);
             }
@@ -630,9 +630,9 @@ struct ParticleModifier
     bool active;
 };
 
-struct ParticleObjectModifier : ParticleModifier
+struct NiPSysMeshUpdateModifier : ParticleModifier
 {
-    ModifierObjectArray targets;
+    ModifierObjectArray m_kMeshes;
 };
 
 extern const void* const NiTArray_vftable_NiAVObject_NiTNewInterface[];
@@ -644,10 +644,10 @@ void NiPSysModifier_dtor(ParticleModifier* modifier);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-ParticleObjectModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(ParticleObjectModifier* modifier, uint32_t deletionFlags)
+NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(NiPSysMeshUpdateModifier* modifier, uint32_t deletionFlags)
 {
-    modifier->targets.vtable = NiTArray_vftable_NiAVObject_NiTNewInterface;
-    NiTNewInterface_NiPointer_NiAVObject_Deallocate(modifier->targets.objects);
+    modifier->m_kMeshes.vtable = NiTArray_vftable_NiAVObject_NiTNewInterface;
+    NiTNewInterface_NiPointer_NiAVObject_Deallocate(modifier->m_kMeshes.objects);
     NiPSysModifier_dtor(modifier);
     if (deletionFlags & 1)
     {
@@ -663,16 +663,16 @@ ParticleObjectModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(ParticleOb
 
 // @f4 0x141c65eb0
 namespace ns_NiMeshPSysData_FillPool {
-struct Object;
+struct NiMeshPSysData;
 struct Object2;
 struct Object3;
 
-struct Object
+struct NiMeshPSysData
 {
     uint8_t pad0[0xc8];
-    void* mc8; // +0xc8
+    void* m_kPools_m_pBase; // +0xc8
     uint8_t padd0[0x2];
-    unsigned short md2; // +0xd2
+    unsigned short m_kPools_m_usSize; // +0xd2
 };
 
 struct Object2
@@ -692,15 +692,15 @@ struct Object3
 Object3* NiObject_Clone(void*);
 void* NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(Object2*, int, void*);
 
-void NiMeshPSysData_FillPool(Object* apArg1, int apArg2, void* apArg3)
+void NiMeshPSysData_FillPool(NiMeshPSysData* apArg1, int apArg2, void* apArg3)
 {
     void* tmp;
-    if ((unsigned int)apArg2 < (unsigned int)apArg1->md2)
+    if ((unsigned int)apArg2 < (unsigned int)apArg1->m_kPools_m_usSize)
     {
-        Object2* value8 = (Object2*)(((void**)apArg1->mc8)[(unsigned int)apArg2]);
-        if ((((void**)apArg1->mc8)[(unsigned int)apArg2]) != 0)
+        Object2* value8 = (Object2*)(((void**)apArg1->m_kPools_m_pBase)[(unsigned int)apArg2]);
+        if ((((void**)apArg1->m_kPools_m_pBase)[(unsigned int)apArg2]) != 0)
         {
-            Object2* sub = (Object2*)(((void**)apArg1->mc8)[(unsigned int)apArg2]);
+            Object2* sub = (Object2*)(((void**)apArg1->m_kPools_m_pBase)[(unsigned int)apArg2]);
             int value7 = 0;
             if (0 < sub->m10)
             {
@@ -751,7 +751,7 @@ const NiRTTI* NiPSysMeshUpdateModifier::GetRTTI() const
 
 // @f4 0x141c65f90
 namespace ns_NiParticlesData_GetRotationAngles {
-struct C {
+struct NiParticlesData {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -763,12 +763,12 @@ struct C {
     long long unk40;
     long long unk48;
     long long unk50;
-    void* unk58;
+    void* m_pfRotationAngles;
 };
 
-void* NiParticlesData_GetRotationAngles(C* self)
+void* NiParticlesData_GetRotationAngles(NiParticlesData* self)
 {
-    return self->unk58;
+    return self->m_pfRotationAngles;
 }
 }   // namespace ns_NiParticlesData_GetRotationAngles
 

@@ -9,20 +9,20 @@
 
 // @f4 0x1402f8e10
 namespace ns_BGSPackIn_ctor {
-struct Object
+struct BGSPackIn
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char uiValue;
+	unsigned char cFormType;
 };
 extern void* BGSPackIn_vftable[];
-void TESForm_ctor(Object* apThis);
+void TESForm_ctor(BGSPackIn* apThis);
 
-Object* BGSPackIn_ctor(Object* apThis)
+BGSPackIn* BGSPackIn_ctor(BGSPackIn* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSPackIn_vftable;
-	apThis->uiValue = 0x8b;
+	apThis->cFormType = 0x8b;
 	return apThis;
 }
 }   // namespace ns_BGSPackIn_ctor
@@ -304,32 +304,32 @@ void* BGSPackIn::BGSPackIn_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x1402f94c0
 namespace ns_ConcreteFormFactory_BGSPackIn_139_Create {
-struct Result1;
+struct TESForm;
 
-struct Result1
+struct TESForm
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BGSPackIn_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void TESForm_ctor(Result1*);
+void TESForm_ctor(TESForm*);
 
-Result1* ConcreteFormFactory_BGSPackIn_139_Create()
+TESForm* ConcreteFormFactory_BGSPackIn_139_Create()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
+	TESForm* r1 = static_cast<TESForm*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
 	if (r1)
 	{
 	TESForm_ctor(r1);
-	r1->u1a = 0x8b;
+	r1->cFormType = 0x8b;
 	r1->pVtable = BGSPackIn_vftable;
 	return r1;
 	}

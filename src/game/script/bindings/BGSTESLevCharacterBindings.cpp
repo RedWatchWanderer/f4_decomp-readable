@@ -29,7 +29,7 @@ uint32_t BGSTESLevCharacterBindings_lambda_e192f167_operator_call(char* self, ch
 // @f4 0x1413f2230
 namespace ns_GameScript_mem_LeveledActor_AddForm {
 // Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
-struct VirtualMachine {
+struct IVirtualMachine {
     virtual void Slot00() {}
     virtual void Slot01() {}
     virtual void Slot02() {}
@@ -93,7 +93,7 @@ struct VirtualMachine {
     virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
 };
 
-struct LeveledList {
+struct TESLeveledList {
     virtual void Slot00() {}
     virtual void Slot01() {}
     virtual void Slot02() {}
@@ -110,7 +110,7 @@ struct LeveledList {
 
 struct TESLevCharacter {
     unsigned char field_00[0x68];
-    LeveledList leveledList;
+    TESLeveledList leveledList;
 };
 
 struct TESForm {
@@ -118,25 +118,25 @@ struct TESForm {
     unsigned char formType;
 };
 
-struct CachedErrorMessageBase {
+struct ICachedErrorMessage {
     void* vtable;
 };
 
-struct CachedErrorMessageImpl : CachedErrorMessageBase {
+struct CachedErrorMessageImpl : ICachedErrorMessage {
     const char* message;
     BSFixedString name;
 };
 
-void TESLeveledList_AddScriptAddedLeveledObject(LeveledList* list, TESLevCharacter* leveledActor, uint16_t level, int flag, TESForm* form);
-void GameScript_LogFormError_TESForm(TESForm* form, const char* message, VirtualMachine* vm, unsigned int stackId, int severity);
-void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* object);
-void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* object);
+void TESLeveledList_AddScriptAddedLeveledObject(TESLeveledList* list, TESLevCharacter* leveledActor, uint16_t level, int flag, TESForm* form);
+void GameScript_LogFormError_TESForm(TESForm* form, const char* message, IVirtualMachine* vm, unsigned int stackId, int severity);
+void BSScript_ICachedErrorMessage_ctor(ICachedErrorMessage* object);
+void BSScript_ICachedErrorMessage_dtor(ICachedErrorMessage* object);
 void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
 // Papyrus native: adds a form to a leveled actor at the given level.
-void GameScript_mem_LeveledActor_AddForm(VirtualMachine* vm, unsigned int stackId, TESLevCharacter* leveledActor, TESForm* form, uint16_t level)
+void GameScript_mem_LeveledActor_AddForm(IVirtualMachine* vm, unsigned int stackId, TESLevCharacter* leveledActor, TESForm* form, uint16_t level)
 {
     if (form != 0) {
         if (leveledActor->leveledList.AcceptsFormType(form->formType)) {
@@ -202,17 +202,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };

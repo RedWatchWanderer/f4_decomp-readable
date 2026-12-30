@@ -243,7 +243,7 @@ struct BSAutoLock
 
 void BSTScatterTableKernel_NoOpFunctor_StatsEventList();   // callback passed to the table
 
-struct Owner
+struct TrackedStatsEventHandler
 {
     struct Table
     {
@@ -260,7 +260,7 @@ struct Owner
 };
 
 // Under the lock and memory context 0x12, runs the table's BSTScatterTableBase_KillTable_StatsEventList with the BSTScatterTableKernel_NoOpFunctor_StatsEventList callback.
-void Owner::GameScript_TrackedStatsEventHandler_DropAllRunningData()
+void TrackedStatsEventHandler::GameScript_TrackedStatsEventHandler_DropAllRunningData()
 {
     ScopedMemoryContext memoryContext(0x12);
     BSAutoLock guard(&lock);
@@ -417,7 +417,7 @@ struct Table
     void GameScript_GetFromMapCallAndClear_lambda_f42dd066(void* arg, void* context) throw();
 };
 
-class Handler
+class TrackedStatsEventHandler
 {
 public:
     void GameScript_TrackedStatsEventHandler_UnregisterObjForEvent(void* event, void* arg);
@@ -428,7 +428,7 @@ public:
     Table table;
 };
 
-void Handler::GameScript_TrackedStatsEventHandler_UnregisterObjForEvent(void* event, void* arg)
+void TrackedStatsEventHandler::GameScript_TrackedStatsEventHandler_UnregisterObjForEvent(void* event, void* arg)
 {
     ScopedMemoryContext memoryContext(0x12);
     BSAutoLock guard(&lock);
@@ -483,7 +483,7 @@ struct Table
     void BSTScatterTableBase_ConditionalRemoveImpl_StatsEventList(void** arg) throw();
 };
 
-struct Handler
+struct TrackedStatsEventHandler
 {
     void GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(void* source);
 
@@ -494,7 +494,7 @@ struct Handler
     Table table;          // 0x28
 };
 
-void Handler::GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(void* source)
+void TrackedStatsEventHandler::GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(void* source)
 {
     ScopedMemoryContext memoryContext(0x12);
     BSAutoLock guard(&lock);
@@ -727,7 +727,7 @@ bool PackStruct(const Src& src, VarArray& outArr) {
 // @f4 0x141475400
 namespace ns_GameScript_Internal_StatsEventList_Unregister {
 // src: reasoned layout: the container passed on sits at +8
-struct Owner {
+struct StatsEventList {
     void* unk00;   // 00
     char list[8];  // 08
 };
@@ -735,7 +735,7 @@ struct Owner {
 void* BSTArray_ConditionalRemove_lambda_ef217828(void* list, void** item, bool flag);
 
 // src: reasoned; passes the address of its second argument to BSTArray_ConditionalRemove_lambda_ef217828 for the list at +8. Name unknown.
-void* GameScript_Internal_StatsEventList_Unregister(Owner* owner, void* item)
+void* GameScript_Internal_StatsEventList_Unregister(StatsEventList* owner, void* item)
 {
     void* local = item;
     return BSTArray_ConditionalRemove_lambda_ef217828(owner->list, &local, true);
@@ -754,13 +754,13 @@ struct Item {
 
 void* BSTArray_ConditionalRemove_lambda_1c5c8b85(void* list, const Item& item, bool flag);
 
-struct Owner {
+struct StatsEventList {
     void* unk00;   // 00
     char list[8];  // 08
 };
 
 // src: reasoned; adds an item built from the three values to the +8 list. Name unknown.
-void* GameScript_Internal_StatsEventList_DispatchEvents(Owner* owner, void* first, int second, void* third)
+void* GameScript_Internal_StatsEventList_DispatchEvents(StatsEventList* owner, void* first, int second, void* third)
 {
     return BSTArray_ConditionalRemove_lambda_1c5c8b85(owner->list, Item(first, second, third), true);
 }
@@ -882,7 +882,7 @@ struct WriteBuffer
     int* writePointer;
 };
 
-class Object
+class BSStorage
 {
 public:
     virtual void unknown000();
@@ -893,22 +893,22 @@ public:
     virtual int unknown028(int count, int* value);
 
     uint8_t unknown008Bytes[0x8];
-    WriteBuffer* buffer;
-    uint8_t flag;
+    WriteBuffer* upStreamBuffer;
+    uint8_t UseStreamBuffer;
 };
 
-int BSStorage_PrepareStreamBuffer(Object* object, int count);
+int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_Internal_StatsEventList_SaveEmpty(Object* object)
+bool GameScript_Internal_StatsEventList_SaveEmpty(BSStorage* object)
 {
     int value = 0;
-    if (object->flag == 0 || object->buffer == 0)
+    if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
         return object->unknown028(4, &value) == 0;
 
     int result = BSStorage_PrepareStreamBuffer(object, 4);
     if (result == 0)
     {
-        WriteBuffer* buffer = object->buffer;
+        WriteBuffer* buffer = object->upStreamBuffer;
         *buffer->writePointer = value;
         ++buffer->writePointer;
     }
@@ -1044,11 +1044,11 @@ namespace BSStorageDefs
     };
 }
 
-struct BSStorageStream
+struct StreamBuffer
 {
-    void* unk00;
-    void* unk08;
-    char* pWritePos;
+    void* Capacity;
+    void* Buffer;
+    char* pHead;
 };
 
 class BSStorage
@@ -1070,9 +1070,9 @@ public:
             err = PrepareStreamBuffer(sizeof(T));
             if (err == BSStorageDefs::kNoError)
             {
-                BSStorageStream* pS = pStream;
-                *(T*)pS->pWritePos = aValue;
-                pS->pWritePos += sizeof(T);
+                StreamBuffer* pS = pStream;
+                *(T*)pS->pHead = aValue;
+                pS->pHead += sizeof(T);
             }
         }
         else
@@ -1083,7 +1083,7 @@ public:
     }
 
     void* unk08;
-    BSStorageStream* pStream;
+    StreamBuffer* pStream;
     bool bUseStream;
 
 protected:
@@ -1221,15 +1221,15 @@ namespace BSStorageDefs {
     };
 }
 
-struct BSStorageStreamBuffer {
-    char* m_start;
-    size_t m_size;
-    char* m_current;
+struct StreamBuffer {
+    char* Capacity;
+    size_t Buffer;
+    char* pHead;
 
     template <class T>
     void WriteValue(T aValue) {
-        *reinterpret_cast<T*>(m_current) = aValue;
-        m_current += sizeof(T);
+        *reinterpret_cast<T*>(pHead) = aValue;
+        pHead += sizeof(T);
     }
 };
 
@@ -1252,7 +1252,7 @@ protected:
 
 public:
     uint64_t m_field08;
-    BSStorageStreamBuffer* m_buffer;
+    StreamBuffer* m_buffer;
     bool m_useBuffer;
 };
 
@@ -1270,12 +1270,12 @@ bool TrackedStatWriter::BGSGameScriptTrackedStatsEventHandler_lambda_da361e62_op
     if (storage->m_useBuffer && storage->m_buffer) {
         err = storage->PrepareStreamBuffer(static_cast<size_t>(length) + sizeof(uint32_t));
         if (err == BSStorageDefs::kError_None) {
-            BSStorageStreamBuffer* buf = storage->m_buffer;
+            StreamBuffer* buf = storage->m_buffer;
             uint32_t strLen = str ? static_cast<uint32_t>(strlen(str)) : 0;
             buf->WriteValue<uint32_t>(strLen);
             if (strLen != 0) {
-                memcpy_s(buf->m_current, buf->m_size - (buf->m_current - buf->m_start), str, strLen);
-                buf->m_current += strLen;
+                memcpy_s(buf->pHead, buf->Buffer - (buf->pHead - buf->Capacity), str, strLen);
+                buf->pHead += strLen;
             }
         }
     } else {
@@ -1943,12 +1943,12 @@ void BSTScatterTableBase_ForEachImpl_lambda_6b907b9b(Table* table, void* context
 
 // @f4 0x141477230
 namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptTrackedStatsEventHandler {
-struct Obj { volatile long refCount; };
+struct StatsEventList { volatile long refCount; };
 
 struct Entry
 {
     uint64_t key;                     // 0x00
-    Obj* value;             // 0x08
+    StatsEventList* value;             // 0x08
     Entry* next;            // 0x10: null when the slot is empty
 };
 
@@ -1960,9 +1960,9 @@ struct Table
     Entry* sentinel;        // 0x10
 };
 
-void BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(Obj* old);
+void BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(StatsEventList* old);
 
-bool BSTScatterTableKernel_GetAt_BGSGameScriptTrackedStatsEventHandler(Table* table, Entry* entries, uint32_t hash, const uint64_t* key, Obj** out)
+bool BSTScatterTableKernel_GetAt_BGSGameScriptTrackedStatsEventHandler(Table* table, Entry* entries, uint32_t hash, const uint64_t* key, StatsEventList** out)
 {
     Entry* result = 0;
     if (entries)
@@ -1984,8 +1984,8 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptTrackedStatsEventHandler(Table* ta
     bool found = result != 0;
     if (found)
     {
-        Obj* value = result->value;
-        Obj* old = *out;
+        StatsEventList* value = result->value;
+        StatsEventList* old = *out;
         if (value != old)
         {
             if (value)
@@ -2168,7 +2168,7 @@ struct MessageObject {
     StringHandle name;
 };
 // The receiving object: Report is virtual slot 0x3d.
-class Target {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2241,7 +2241,7 @@ void BSFixedString_dtor(StringHandle* handle);
 void BSScript_ICachedErrorMessage_dtor(MessageObject* object);
 
 // Builds a temporary message object around the text, passes it to the target, then releases it.
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_256019cf(Target* target, char* text, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_256019cf(IVirtualMachine* target, char* text, uint32_t flags)
 {
     MessageObject message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -2271,10 +2271,10 @@ enum ErrorCode {
 };
 }
 
-struct BSStorageStream {
-	void* unk00;
-	void* unk08;
-	char* pWritePos;
+struct StreamBuffer {
+	void* Capacity;
+	void* Buffer;
+	char* pHead;
 };
 
 class BSStorage {
@@ -2294,9 +2294,9 @@ public:
 		if (bUseStream && pStream) {
 			err = PrepareStreamBuffer(sizeof(T));
 			if (err == BSStorageDefs::kNoError) {
-				BSStorageStream* pS = pStream;
-				*(T*)pS->pWritePos = aValue;
-				pS->pWritePos += sizeof(T);
+				StreamBuffer* pS = pStream;
+				*(T*)pS->pHead = aValue;
+				pS->pHead += sizeof(T);
 			}
 		} else {
 			err = Write(sizeof(T), (const char*)&aValue);
@@ -2305,7 +2305,7 @@ public:
 	}
 
 	void* unk08;
-	BSStorageStream* pStream;
+	StreamBuffer* pStream;
 	bool bUseStream;
 
 protected:
@@ -2433,12 +2433,12 @@ bool GameScript_SaveMap_StatsEventList(const StatsMap& aMapToSave, const Compare
 
 // @f4 0x141477ca0
 namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptTrackedStatsEventHandler {
-struct FixedStr;
-extern "C" void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
+struct BSFixedString;
+extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
-struct FixedStr {
+struct BSFixedString {
     void* pData;
-    __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_2(this, &o); }
+    __forceinline BSFixedString(const BSFixedString& o) { BSFixedString_ctor_2(this, &o); }
 };
 
 extern "C" {
@@ -2469,14 +2469,14 @@ struct SmartPtr {
 };
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_StatsEventList(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_StatsEventList(ScatterEntry* dst, ScatterEntry* next, const BSFixedString* key, const SmartPtr* value);
 
 struct ScatterEntry {
-    FixedStr key;
+    BSFixedString key;
     SmartPtr value;
     ScatterEntry* next;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const SmartPtr& newValue)
+    __forceinline ScatterEntry(ScatterEntry* nextEntry, const BSFixedString& newKey, const SmartPtr& newValue)
         : key(newKey), value(newValue), next(nextEntry) {}
 };
 
@@ -2490,11 +2490,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const SmartPtr* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value);
 };
 
 // src: PC_PDB_2019 0x141477ca0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const SmartPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
@@ -2673,21 +2673,21 @@ namespace ns_BSTScatterTableEntry_ctor_StatsEventList {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 
-struct RefCounted {
+struct StatsEventList {
     volatile long refCount;
 };
 
 struct Result {
     BSFixedString str;
-    RefCounted* ref;
+    StatsEventList* ref;
     void* unk10;
 };
 
-extern "C" Result* BSTScatterTableEntry_ctor_StatsEventList(Result* self, void* apNext, const void* aKey, RefCounted** aValue)
+extern "C" Result* BSTScatterTableEntry_ctor_StatsEventList(Result* self, void* apNext, const void* aKey, StatsEventList** aValue)
 {
     BSFixedString_ctor_2(&self->str, aKey);
     self->ref = *aValue;
-    RefCounted* ref = *aValue;
+    StatsEventList* ref = *aValue;
     if (ref != nullptr) {
         _InterlockedIncrement(&ref->refCount);
     }
@@ -2805,18 +2805,18 @@ struct Array
 };
 
 // A 32-bit value followed by a BSTArray.
-struct CountedArray
+struct StatsEventList
 {
-	int32_t         m_value;  // 00
+	int32_t         uiRefCount;  // 00
 	Array m_array;  // 08
 
-	CountedArray* GameScript_Internal_StatsEventList_ctor();
+	StatsEventList* GameScript_Internal_StatsEventList_ctor();
 };
 
 // Constructor: the value cleared, then the empty array.
-CountedArray* CountedArray::GameScript_Internal_StatsEventList_ctor()
+StatsEventList* StatsEventList::GameScript_Internal_StatsEventList_ctor()
 {
-	m_value = 0;
+	uiRefCount = 0;
 	m_array.Init();
 	return this;
 }
@@ -2912,18 +2912,18 @@ extern "C" void BSTTuple_dtor_BSScript(GameScript_CleanupListFunctor_dtor_Struct
 // @f4 0x1414786e0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1a42f860_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_1a42f860_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2937,18 +2937,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_1a42f860_dtor()
 // @f4 0x141478700
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_256019cf_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_256019cf_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2962,18 +2962,18 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_256019cf_dtor()
 // @f4 0x141478720
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cfe91902_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_cfe91902_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -2995,15 +2995,15 @@ struct Array {
     char base[8];          // 10
 };
 
-struct Object {
+struct StatsEventList {
     void* unk00;            // 00
-    Array array;  // 08
+    Array Objects;  // 08
 };
 
 // src: reasoned; clears the +8 array (BSTArray_Clear_Object_int), then destroys its parts. Name unknown.
-void GameScript_Internal_StatsEventList_dtor(Object* object)
+void GameScript_Internal_StatsEventList_dtor(StatsEventList* object)
 {
-    Array* array = &object->array;
+    Array* array = &object->Objects;
     BSTArray_Clear_Object_int(array, true);
     BSTArrayBase_dtor(array->base);
     BSTArrayHeapAllocator_dtor(array);
@@ -3320,22 +3320,22 @@ extern "C" void* GameScript_Internal_StatsEventList_scalar_deleting_dtor(void* s
 
 // @f4 0x141478cd0
 namespace ns_GameScript_TrackedStatsEventHandler_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct TrackedStatsEventHandler;
+struct IVirtualMachine;
 
-struct Object
+struct TrackedStatsEventHandler
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    IVirtualMachine* spVM; // +0x10
     uint8_t pad18[0x10];
     unsigned char m28; // +0x28
 };
 
-struct Object2
+struct IVirtualMachine
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -3349,14 +3349,14 @@ void BSTScatterTableKernel_NoOpFunctor_StatsEventList();
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* GameScript_TrackedStatsEventHandler_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* GameScript_TrackedStatsEventHandler_scalar_deleting_dtor(TrackedStatsEventHandler* apArg1, int apArg2)
 {
     apArg1->m0 = GameScript_TrackedStatsEventHandler_vftable;
     BSTScatterTableBase_KillTable_StatsEventList(&apArg1->m28, BSTScatterTableKernel_NoOpFunctor_StatsEventList, 1);
-    if (apArg1->m10 != 0)
+    if (apArg1->spVM != 0)
     {
-        Object2* value2 = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
+        IVirtualMachine* value2 = apArg1->spVM;
+        if (_InterlockedDecrement((long*)&apArg1->spVM->uiRefCount) == 0)
         {
             value2->vf0(1);
         }
@@ -3609,9 +3609,9 @@ void BSTArray_DestructItems_int(Table* table, uint32_t start, uint32_t count)
 
 // @f4 0x1414791a0
 namespace ns_BSTHashMapBase_GetAt_StatsEventList {
-struct FixedString
+struct BSFixedString
 {
-    const char* entry;
+    const char* pData;
 };
 
 struct RegistryEntry;
@@ -3641,13 +3641,13 @@ struct Registry
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 bool BSTScatterTableKernel_GetAt_BGSGameScriptTrackedStatsEventHandler(RegistryMap* map, RegistryEntry* entries, uint32_t hash,
-                   const FixedString& key, ValueHandle& result);
+                   const BSFixedString& key, ValueHandle& result);
 
-bool BSTHashMapBase_GetAt_StatsEventList(Registry* registry, const FixedString& key, ValueHandle& result)
+bool BSTHashMapBase_GetAt_StatsEventList(Registry* registry, const BSFixedString& key, ValueHandle& result)
 {
     RegistryMap& map = registry->map;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key.entry, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key.pData, 0);
     return BSTScatterTableKernel_GetAt_BGSGameScriptTrackedStatsEventHandler(&map, map.entries, hash, key, result);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_StatsEventList
@@ -3712,22 +3712,22 @@ void Table::BSTScatterTableBase_GetAtImpl_StatsEventList(void* const& a_key, voi
 
 // @f4 0x1414792c0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_1a42f860_GetErrorMsg {
-struct LocalBSFixedString {
-    const char* data;
-    bool operator==(const LocalBSFixedString& rhs) const { return data == rhs.data; }
+struct BSFixedString {
+    const char* pData;
+    bool operator==(const BSFixedString& rhs) const { return pData == rhs.pData; }
 };
 
 extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-    extern LocalBSFixedString BSFixedString_QEmptyString_empty;
+    extern BSFixedString BSFixedString_QEmptyString_empty;
     extern const char str_empty[];
     extern const char str_sTracked_stat_events[];
     void atexit_BSFixedString_QEmptyString_empty();
     int atexit(void (*fn)());
-    LocalBSFixedString* BSFixedString_ctor_char(LocalBSFixedString* self, const char* s);
+    BSFixedString* BSFixedString_ctor_char(BSFixedString* self, const char* s);
     void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(void* buf, const char* fmt, const char* arg);
-    LocalBSFixedString* BSFixedString_operator_shl(LocalBSFixedString* self, const char* s);
-    LocalBSFixedString* BSFixedString_operator_assign(LocalBSFixedString* self, const LocalBSFixedString& rhs);
+    BSFixedString* BSFixedString_operator_shl(BSFixedString* self, const char* s);
+    BSFixedString* BSFixedString_operator_assign(BSFixedString* self, const BSFixedString& rhs);
 }
 
 struct BSStringT {
@@ -3741,14 +3741,14 @@ struct BSStringT {
 struct CachedErrorMessageImpl {
     void* vtbl;
     const char** pStr;
-    LocalBSFixedString cachedMsg;
+    BSFixedString cachedMsg;
 
     // Formats and caches the error message string on first query.
     // src: PC_PDB_2019 0x1414792c0
-    void GetErrorMsg(LocalBSFixedString* arMessage) const;
+    void GetErrorMsg(BSFixedString* arMessage) const;
 };
 
-void CachedErrorMessageImpl::GetErrorMsg(LocalBSFixedString* arMessage) const {
+void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
@@ -3760,7 +3760,7 @@ void CachedErrorMessageImpl::GetErrorMsg(LocalBSFixedString* arMessage) const {
             BSStringT b;
             BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_sTracked_stat_events, s);
             const char* c = b.CStr();
-            BSFixedString_operator_shl(const_cast<LocalBSFixedString*>(&cachedMsg), c);
+            BSFixedString_operator_shl(const_cast<BSFixedString*>(&cachedMsg), c);
         }
     }
     BSFixedString_operator_assign(arMessage, cachedMsg);
@@ -3987,10 +3987,10 @@ inline MemoryManager& GetMemoryManager() {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-struct SharedList;
+struct StatsEventList;
 void BSTArray_Clear_Object_int(BSTArrayHeapAllocator* array, bool freeMemory);
 
-struct SharedList {
+struct StatsEventList {
     volatile long refCount;
     uint32_t unk04;
     BSTArrayHeapAllocator allocator;
@@ -3998,7 +3998,7 @@ struct SharedList {
 };
 
 // Drops a reference to the shared list, destroying and freeing it on the last one.
-void BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(SharedList* list) {
+void BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(StatsEventList* list) {
     if (list && _InterlockedDecrement(&list->refCount) == 0) {
         BSTArray_Clear_Object_int(&list->allocator, true);
         BSTArrayBase_dtor(&list->base);
@@ -4362,7 +4362,7 @@ void BSTScatterTableBase_ReserveImpl_StatsEventList(HashTable* table, uint32_t r
 
 // @f4 0x141479d20
 namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptTrackedStatsEventHan {
-struct Counted {
+struct StatsEventList {
     volatile long refCount;  // 00
 };
 
@@ -4371,15 +4371,15 @@ void BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(void* member);
 
 struct Object {
     void* unk00;                  // 00
-    Counted* object;    // 08
+    StatsEventList* object;    // 08
 };
 
 // src: reasoned; copies the base part (BSFixedString_operator_assign), then the +8 reference. Name unknown.
 void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptTrackedStatsEventHan(Object* target, Object* source)
 {
     BSFixedString_operator_assign(target, source);
-    Counted* incoming = source->object;
-    Counted* old = target->object;
+    StatsEventList* incoming = source->object;
+    StatsEventList* old = target->object;
     if (incoming != old) {
         if (incoming) {
             _InterlockedIncrement(&incoming->refCount);
@@ -4392,7 +4392,7 @@ void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScrip
 
 // @f4 0x141479d60
 namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptTrackedStatsEventHan_2 {
-struct Counted {
+struct StatsEventList {
     volatile long refCount;  // 00
 };
 
@@ -4401,15 +4401,15 @@ void BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(void* member);
 
 struct Object {
     void* unk00;                  // 00
-    Counted* object;    // 08
+    StatsEventList* object;    // 08
 };
 
 // src: reasoned; copies the base part (BSFixedString_operator_assign), then takes the third argument reference into +8. Name unknown.
-void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptTrackedStatsEventHan_2(Object* target, void* source, Counted* const* reference)
+void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptTrackedStatsEventHan_2(Object* target, void* source, StatsEventList* const* reference)
 {
     BSFixedString_operator_assign(target, source);
-    Counted* incoming = *reference;
-    Counted* old = target->object;
+    StatsEventList* incoming = *reference;
+    StatsEventList* old = target->object;
     if (incoming != old) {
         if (incoming) {
             _InterlockedIncrement(&incoming->refCount);

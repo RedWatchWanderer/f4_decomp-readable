@@ -81,7 +81,7 @@ struct Entry_141276b50
     char pad3a[6];
 };
 
-struct Owner_141276b50
+struct HelpMessageManager
 {
     void HelpMessageManager_ClearHelpMessages() throw();
     void HelpMessageManager_DeactivateMessageIndex(uint32_t index) throw();
@@ -94,7 +94,7 @@ struct Owner_141276b50
     BSSpinLock lock;            // 0x40
 };
 
-void Owner_141276b50::HelpMessageManager_ClearHelpMessages() throw()
+void HelpMessageManager::HelpMessageManager_ClearHelpMessages() throw()
 {
     BSAutoLock_141276b50 guard(&lock);
     for (uint32_t i = 0; i < count; ++i)
@@ -238,14 +238,14 @@ void HelpMessageManager::UpdateHelpMessages(BSTOptional<BSFixedString>& arOutMes
 // @f4 0x141276e30
 namespace ns_HelpMessageManager_SaveGame {
 // The save-game buffer written by the serializers below.
-void BGSSaveGameBuffer_ExpandBuffer(struct SaveBuffer141276e30* buffer, uint32_t size) throw();
+void BGSSaveGameBuffer_ExpandBuffer(struct BGSSaveGameBuffer* buffer, uint32_t size) throw();
 
-struct SaveBuffer141276e30 {
+struct BGSSaveGameBuffer {
     // Appends one 32-bit value, growing the buffer first when needed.
     void WriteUInt32(uint32_t value)
     {
         uint32_t end = position + 4;
-        if (end > capacity)
+        if (end > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(this, end);
         *(uint32_t*)(data + position) = value;
         position = end;
@@ -253,7 +253,7 @@ struct SaveBuffer141276e30 {
 
     uint64_t unk00;
     uint8_t* data;
-    uint32_t capacity;
+    uint32_t iBufferSize;
     uint32_t position;
 };
 
@@ -273,7 +273,7 @@ struct Entry141276e30 {
 struct EntryArray141276e30 : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
-struct EntryList141276e30 {
+struct HelpMessageManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -305,11 +305,11 @@ struct SpinLockGuard141276e30 {
 
     BSSpinLock* lock;
 };
-void BGSSaveGameBuffer_SaveVariableSizedValue(SaveBuffer141276e30* buffer, uint32_t count) throw();
-void HelpMessageManager_Data_SaveGame(Entry141276e30* entry, SaveBuffer141276e30* buffer) throw();
+void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buffer, uint32_t count) throw();
+void HelpMessageManager_Data_SaveGame(Entry141276e30* entry, BGSSaveGameBuffer* buffer) throw();
 
 // Writes the entry count, each entry and the two trailing values to the buffer, under the list's lock.
-void HelpMessageManager_SaveGame(EntryList141276e30* list, SaveBuffer141276e30* buffer)
+void HelpMessageManager_SaveGame(HelpMessageManager* list, BGSSaveGameBuffer* buffer)
 {
     SpinLockGuard141276e30 guard(&list->lock);
     EntryArray141276e30* entries = &list->entries;
@@ -588,10 +588,10 @@ void HelpMessageManager::Data::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) con
 
 // @f4 0x1412777a0
 namespace ns_HelpMessageManager_Data_LoadGame {
-class BGSMessage:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadStringA_BSFixedString(void*);void BGSLoadGameBuffer_LoadFormID(unsigned*);};
-BGSMessage* ReadMessage(Buffer*b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<BGSMessage*>(TESForm_GetFormByNumericID(id));}
-struct Object{BGSMessage* p0;void*p8;void*p10;void*p18;unsigned f20,f24,f28,f2c,f30,f34;unsigned char f38,f39;void HelpMessageManager_Data_LoadGame(Buffer*);};
-void Object::HelpMessageManager_Data_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p8);b->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p10);b->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);b->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p18);b->BGSLoadGameBuffer_LoadDataEndian(&f34,4,4);p0=ReadMessage(b);b->BGSLoadGameBuffer_LoadDataEndian(&f38,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f39,1,1);}
+class BGSMessage:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadStringA_BSFixedString(void*);void BGSLoadGameBuffer_LoadFormID(unsigned*);};
+BGSMessage* ReadMessage(BGSLoadGameBuffer*b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<BGSMessage*>(TESForm_GetFormByNumericID(id));}
+struct Data{BGSMessage* p0;void*p8;void*p10;void*p18;unsigned f20,f24,f28,f2c,f30,f34;unsigned char f38,f39;void HelpMessageManager_Data_LoadGame(BGSLoadGameBuffer*);};
+void Data::HelpMessageManager_Data_LoadGame(BGSLoadGameBuffer*b){b->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p8);b->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p10);b->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);b->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p18);b->BGSLoadGameBuffer_LoadDataEndian(&f34,4,4);p0=ReadMessage(b);b->BGSLoadGameBuffer_LoadDataEndian(&f38,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f39,1,1);}
 }   // namespace ns_HelpMessageManager_Data_LoadGame
 
 // @f4 0x1412778c0
@@ -957,7 +957,7 @@ char* HelpMessageManager_Data_ctor(char* self, char* arg1)
 
 // @f4 0x141277e30
 namespace ns_HelpMessageManager_Data_ctor_2 {
-struct BoundsRecord {
+struct Data {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -974,7 +974,7 @@ struct BoundsRecord {
 
 void BSFixedString_ctor(void* object);
 
-BoundsRecord* HelpMessageManager_Data_ctor_2(BoundsRecord* record)
+Data* HelpMessageManager_Data_ctor_2(Data* record)
 {
     record->unk00 = 0;
     BSFixedString_ctor(&record->unk08);

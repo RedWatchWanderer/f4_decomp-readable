@@ -94,22 +94,22 @@ bool MovementTweenerAgentNodeFollower_lambda_4b841932_operator_call(void* contex
 
 // @f4 0x140f3ef40
 namespace ns_MovementTweenerAgentNodeFollower_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct MovementTweenerAgentNodeFollower;
+struct IMovementControllerRegisterInterface;
+struct NiAVObject;
 
-struct Object
+struct MovementTweenerAgentNodeFollower
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
     void* m20; // +0x20
-    Object2* m28; // +0x28
+    IMovementControllerRegisterInterface* pRegisterInterface; // +0x28
     uint8_t pad30[0x8];
-    Object3* m38; // +0x38
+    NiAVObject* spNodeToFollow; // +0x38
 };
 
-struct Object2
+struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -118,11 +118,11 @@ struct Object2
     virtual void vf4(void*);
 };
 
-struct Object3
+struct NiAVObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -134,20 +134,20 @@ extern unsigned char ITweenerNodeFollowerSetup_TypeString[];
 void IMovementInterface_dtor(void*);
 void MovementTweenerAgent_dtor(void*);
 
-void MovementTweenerAgentNodeFollower_dtor(Object* apArg1)
+void MovementTweenerAgentNodeFollower_dtor(MovementTweenerAgentNodeFollower* apArg1)
 {
     apArg1->m0 = MovementTweenerAgentNodeFollower_vftable_MovementAgent;
     apArg1->m18 = MovementTweenerAgentNodeFollower_vftable_IMovementTweenerAgent;
     apArg1->m20 = MovementTweenerAgentNodeFollower_vftable;
-    if (apArg1->m28 != 0)
+    if (apArg1->pRegisterInterface != 0)
     {
-        apArg1->m28->vf4(ITweenerNodeFollowerSetup_TypeString);
-        apArg1->m28 = 0;
+        apArg1->pRegisterInterface->vf4(ITweenerNodeFollowerSetup_TypeString);
+        apArg1->pRegisterInterface = 0;
     }
-    if (apArg1->m38 != 0)
+    if (apArg1->spNodeToFollow != 0)
     {
-        Object3* value2 = apArg1->m38;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m38->m8);
+        NiAVObject* value2 = apArg1->spNodeToFollow;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spNodeToFollow->m_uiRefCount);
         if (count0 == 0)
         {
             value2->vf1();
@@ -161,14 +161,14 @@ void MovementTweenerAgentNodeFollower_dtor(Object* apArg1)
 
 // @f4 0x140f3efd0
 namespace ns_MovementTweenerAgentNodeFollower_Activate {
-struct Form
+struct TESForm
 {
     void* dispatch;
-    uint64_t formMetadata;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t fileIndex;
-    uint8_t type;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     uint8_t recordState[5];
 };
 
@@ -187,12 +187,12 @@ struct ReferenceCount
     }
 };
 
-struct Actor : Form
+struct Actor : TESForm
 {
     ReferenceCount references;
 };
 
-struct FormSource
+struct IMovementState
 {
     virtual void Release() = 0;
     virtual uint32_t GetFormId() = 0;
@@ -203,29 +203,29 @@ struct ActorHandle
     uint32_t value;
 };
 
-struct ActorBinding
+struct MovementTweenerAgentNodeFollower
 {
     void* dispatch;
     void* bindingOwner;
-    FormSource* source;
+    IMovementState* pMovementState;
     uint8_t sourceState[0x18];
-    uint32_t formId;
-    uint32_t handle;
+    uint32_t MyID;
+    uint32_t hActor;
 };
 
-Form* TESForm_GetFormByNumericID(uint32_t formId);
+TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 ActorHandle* Actor_GetActorHandle(Actor* actor, ActorHandle* handle);
 
-void MovementTweenerAgentNodeFollower_Activate(ActorBinding* binding)
+void MovementTweenerAgentNodeFollower_Activate(MovementTweenerAgentNodeFollower* binding)
 {
-    binding->formId = binding->source->GetFormId();
-    Form* form = TESForm_GetFormByNumericID(binding->formId);
-    if (form && form->type == 0x41)
+    binding->MyID = binding->pMovementState->GetFormId();
+    TESForm* form = TESForm_GetFormByNumericID(binding->MyID);
+    if (form && form->cFormType == 0x41)
     {
         Actor* actor = static_cast<Actor*>(form);
         actor->references.AddReference();
         ActorHandle handle;
-        binding->handle = Actor_GetActorHandle(actor, &handle)->value;
+        binding->hActor = Actor_GetActorHandle(actor, &handle)->value;
         actor->references.Release();
     }
 }
@@ -233,15 +233,15 @@ void MovementTweenerAgentNodeFollower_Activate(ActorBinding* binding)
 
 // @f4 0x140f3f050
 namespace ns_MovementTweenerAgentNodeFollower_RegisterWithController {
-struct Holder
+struct MovementTweenerAgentNodeFollower
 {
     uint8_t unknown000[0x20];
     uint8_t unknown020;
     uint8_t unknown021[0x7];
-    void* unknown028;
+    void* pRegisterInterface;
 };
 
-class Listener
+class IMovementControllerRegisterInterface
 {
 public:
     virtual void unknown000();
@@ -250,9 +250,9 @@ public:
 
 extern unsigned char ITweenerNodeFollowerSetup_TypeString[];
 
-void MovementTweenerAgentNodeFollower_RegisterWithController(Holder* holder, Listener* listener)
+void MovementTweenerAgentNodeFollower_RegisterWithController(MovementTweenerAgentNodeFollower* holder, IMovementControllerRegisterInterface* listener)
 {
-    holder->unknown028 = listener;
+    holder->pRegisterInterface = listener;
     listener->unknown008(ITweenerNodeFollowerSetup_TypeString, &holder->unknown020);
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_RegisterWithController
@@ -260,7 +260,7 @@ void MovementTweenerAgentNodeFollower_RegisterWithController(Holder* holder, Lis
 // @f4 0x140f3f080
 namespace ns_MovementTweenerAgentNodeFollower_UnregisterWithController {
 // src: reasoned layout from this function: the held object (slot 4 takes a key)
-class KeyedReleaseTarget {
+class IMovementControllerRegisterInterface {
 public:
     virtual void v00();
     virtual void v01();
@@ -270,19 +270,19 @@ public:
 };
 
 // src: reasoned layout from this function: the owner (the held object at +0x28)
-struct KeyedReleaseOwner {
+struct MovementTweenerAgentNodeFollower {
     uint8_t unk00[0x28];
-    KeyedReleaseTarget* target;   // 28
+    IMovementControllerRegisterInterface* pRegisterInterface;   // 28
 };
 
 extern uint8_t ITweenerNodeFollowerSetup_TypeString;   // the key
 
 // src: the function's name is not known. Passes ITweenerNodeFollowerSetup_TypeString to the held object's slot 4 and forgets the object.
-void MovementTweenerAgentNodeFollower_UnregisterWithController(KeyedReleaseOwner* owner)
+void MovementTweenerAgentNodeFollower_UnregisterWithController(MovementTweenerAgentNodeFollower* owner)
 {
-    if (owner->target) {
-        owner->target->v04(&ITweenerNodeFollowerSetup_TypeString);
-        owner->target = 0;
+    if (owner->pRegisterInterface) {
+        owner->pRegisterInterface->v04(&ITweenerNodeFollowerSetup_TypeString);
+        owner->pRegisterInterface = 0;
     }
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_UnregisterWithController

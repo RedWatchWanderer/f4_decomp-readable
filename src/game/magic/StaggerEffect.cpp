@@ -115,16 +115,16 @@ struct Inner
     uint32_t flags;
 };
 
-struct Holder
+struct CheckTargetArgs
 {
-    Inner *first;
+    Inner *pTarget;
 };
 
 extern Inner *MagicTarget_GetTargetAsActor(Inner *a);
 
-bool StaggerEffect_CheckTarget(Holder *h)
+bool StaggerEffect_CheckTarget(CheckTargetArgs *h)
 {
-    Inner *a = h->first;
+    Inner *a = h->pTarget;
     Inner *b = a ? MagicTarget_GetTargetAsActor(a) : nullptr;
     return b && !b->table->fn(b, 0) && (b->flags & 0x1e0000) != 0x20000;
 }

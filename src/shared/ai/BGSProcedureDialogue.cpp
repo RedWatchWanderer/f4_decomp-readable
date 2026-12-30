@@ -147,24 +147,24 @@ uint32_t BGSProcedureDialogue::GetNumParamsExpected()
 namespace ns_BGSProcedureDialogue_Process {
 struct BGSProcedureDialogue;
 
-struct ProcedureKey {
-    void* key;
+struct BGSProcessParams {
+    void* rProcessingActor;
 };
 
-struct ProcedureSlot {
-    ProcedureKey* keyHolder;
-    void* value;
+struct BGSProcessContext {
+    BGSProcessParams* rParams;
+    void* rExecState;
 };
 
 int Actor_GetProcessLevel(void* key);
-int BGSProcedureDialogueExecState_ProcessHigh(void* value, ProcedureSlot* slot);
-int BGSProcedureDialogueExecState_ProcessLow(void* value, ProcedureSlot* slot);
+int BGSProcedureDialogueExecState_ProcessHigh(void* value, BGSProcessContext* slot);
+int BGSProcedureDialogueExecState_ProcessLow(void* value, BGSProcessContext* slot);
 
-int BGSProcedureDialogue_Process(BGSProcedureDialogue* dialogue, ProcedureSlot* slot)
+int BGSProcedureDialogue_Process(BGSProcedureDialogue* dialogue, BGSProcessContext* slot)
 {
-    ProcedureKey* keyHolder = slot->keyHolder;
-    void* value = slot->value;
-    void* key = keyHolder->key;
+    BGSProcessParams* keyHolder = slot->rParams;
+    void* value = slot->rExecState;
+    void* key = keyHolder->rProcessingActor;
     int kind = Actor_GetProcessLevel(key);
     int result = kind;
     if (kind >= 0) {
@@ -281,25 +281,25 @@ void RegisterProcedureDialogueFactory() // src: RTTI
 
 // @f4 0x1406c8460
 namespace ns_BGSProcedureDialogueExecState_dtor {
-struct Member14
+struct BGSTopicSubtypeUnion
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSProcedureDialogueExecState
 {
 	void** pVtable;
 	char pad08[0xc];
-	Member14 k14;
+	BGSTopicSubtypeUnion TopicSelection;
 };
 extern void* BGSProcedureDialogueExecState_vftable[];
 void BGSTopicSubtypeUnion_dtor(void* apThis);
 extern void* IProcedureTreeExecState_vftable[];
 
-void BGSProcedureDialogueExecState_dtor(Object* apThis)
+void BGSProcedureDialogueExecState_dtor(BGSProcedureDialogueExecState* apThis)
 {
 	apThis->pVtable = BGSProcedureDialogueExecState_vftable;
-	BGSTopicSubtypeUnion_dtor(&apThis->k14);
+	BGSTopicSubtypeUnion_dtor(&apThis->TopicSelection);
 	apThis->pVtable = IProcedureTreeExecState_vftable;
 }
 }   // namespace ns_BGSProcedureDialogueExecState_dtor
@@ -525,7 +525,7 @@ void BGSProcedureDialogueExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 
 // @f4 0x1406c8640
 namespace ns_BGSProcedureDialogueExecState_LoadGame {
-struct Object;
+struct BGSProcedureDialogueExecState;
 
 struct Member8_Object
 {
@@ -542,7 +542,7 @@ struct Member10_Object
 	char data[0x4];
 };
 
-struct Member14_Object
+struct BGSTopicSubtypeUnion
 {
 	char data[0x8];
 };
@@ -552,13 +552,13 @@ struct Member1c_Object
 	char data[0x8];
 };
 
-struct Object
+struct BGSProcedureDialogueExecState
 {
 	char pad00[0x8];
 	Member8_Object k8;
-	Memberc_Object kc;
-	Member10_Object k10;
-	Member14_Object k14;
+	Memberc_Object hInitiatingActor;
+	Member10_Object hTargetActor;
+	BGSTopicSubtypeUnion TopicSelection;
 	Member1c_Object k1c;
 };
 
@@ -566,12 +566,12 @@ void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, uns
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(unsigned __int64, void*);
 void BGSTopicSubtypeUnion_LoadGame(void*, unsigned __int64);
 
-void BGSProcedureDialogueExecState_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void BGSProcedureDialogueExecState_LoadGame(BGSProcedureDialogueExecState* apThis, unsigned __int64 auiArg1)
 {
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 4, 4);
-	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &apThis->kc);
-	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &apThis->k10);
-	BGSTopicSubtypeUnion_LoadGame(&apThis->k14, auiArg1);
+	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &apThis->hInitiatingActor);
+	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(auiArg1, &apThis->hTargetActor);
+	BGSTopicSubtypeUnion_LoadGame(&apThis->TopicSelection, auiArg1);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k1c, 1, 1);
 }
 }   // namespace ns_BGSProcedureDialogueExecState_LoadGame
@@ -1180,11 +1180,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1193,7 +1193,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1223,9 +1223,9 @@ namespace ns_BGSProcedureDialogue_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1251,7 +1251,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -1420,16 +1420,16 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const BGSProcedureDialogue_vftable[];
 
-struct DialogueProcedure
+struct BGSProcedureDialogue
 {
     const void* const* dispatch;
 };
 
-void BGSProcedureBase_dtor(DialogueProcedure* procedure);
+void BGSProcedureBase_dtor(BGSProcedureDialogue* procedure);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-DialogueProcedure* BGSProcedureDialogue_scalar_deleting_dtor(DialogueProcedure* procedure, unsigned int flags)
+BGSProcedureDialogue* BGSProcedureDialogue_scalar_deleting_dtor(BGSProcedureDialogue* procedure, unsigned int flags)
 {
     procedure->dispatch = BGSProcedureDialogue_vftable;
     BGSProcedureBase_dtor(procedure);

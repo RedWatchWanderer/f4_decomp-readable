@@ -114,16 +114,16 @@ void* Obj::hkArrayBase_ctor()
 
 // @f4 0x141e08ea0
 namespace ns_hknpVehicleDefaultSuspension_ctor {
-struct Object;
+struct hknpVehicleDefaultSuspension;
 
-struct Object
+struct hknpVehicleDefaultSuspension
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleDefaultSuspension_vftable[];
 
-Object* hknpVehicleDefaultSuspension_ctor(Object* apArg1)
+hknpVehicleDefaultSuspension* hknpVehicleDefaultSuspension_ctor(hknpVehicleDefaultSuspension* apArg1)
 {
     apArg1->m0 = hknpVehicleDefaultSuspension_vftable;
     return apArg1;
@@ -132,16 +132,16 @@ Object* hknpVehicleDefaultSuspension_ctor(Object* apArg1)
 
 // @f4 0x141e08eb0
 namespace ns_hknpVehicleSuspension_ctor {
-struct Object;
+struct hknpVehicleSuspension;
 
-struct Object
+struct hknpVehicleSuspension
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleSuspension_vftable[];
 
-Object* hknpVehicleSuspension_ctor(Object* apArg1)
+hknpVehicleSuspension* hknpVehicleSuspension_ctor(hknpVehicleSuspension* apArg1)
 {
     apArg1->m0 = hknpVehicleSuspension_vftable;
     return apArg1;
@@ -232,11 +232,11 @@ struct BufferBlock {
     int32_t count;
 };
 
-struct DoubleBuffer {
+struct hknpVehicleDefaultSuspension {
     const void* const* vtable;
     uint64_t unk08;
-    BufferBlock blockA;
-    BufferBlock blockB;
+    BufferBlock m_wheelParams;
+    BufferBlock m_wheelSpringParams;
 };
 
 static void FreeBlock(BufferBlock* block, uint32_t itemSize)
@@ -253,10 +253,10 @@ static void FreeBlock(BufferBlock* block, uint32_t itemSize)
     block->count = static_cast<int32_t>(0x80000000u);
 }
 
-void hknpVehicleDefaultSuspension_dtor(DoubleBuffer* object)
+void hknpVehicleDefaultSuspension_dtor(hknpVehicleDefaultSuspension* object)
 {
-    FreeBlock(&object->blockB, 12);
-    FreeBlock(&object->blockA, 48);
+    FreeBlock(&object->m_wheelSpringParams, 12);
+    FreeBlock(&object->m_wheelParams, 48);
     object->vtable = reinterpret_cast<const void* const*>(&hkBaseObject_vftable);
 }
 }   // namespace ns_hknpVehicleDefaultSuspension_dtor
@@ -277,30 +277,30 @@ public:
 extern Allocator hkContainerHeapAllocator_s_alloc;
 extern char hkBaseObject_vftable;
 
-struct EntryBuffer {
+struct SuspensionWheelParameters {
     uint8_t unk00[16];
 };
 
-struct BufferEntry {
+struct hknpVehicleSuspension {
     const void* const* vtable;
     uint64_t unk08;
-    EntryBuffer* entries;
-    uint32_t unk18;
-    int32_t count;
+    SuspensionWheelParameters* m_wheelParams_m_data;
+    uint32_t m_wheelParams_m_size;
+    int32_t m_wheelParams_m_capacityAndFlags;
 };
 
-void hknpVehicleSuspension_dtor(BufferEntry* object)
+void hknpVehicleSuspension_dtor(hknpVehicleSuspension* object)
 {
-    object->unk18 = 0;
-    if (object->count >= 0)
+    object->m_wheelParams_m_size = 0;
+    if (object->m_wheelParams_m_capacityAndFlags >= 0)
     {
-        uint32_t entryCount = static_cast<uint32_t>(object->count) & 0x3fffffffu;
+        uint32_t entryCount = static_cast<uint32_t>(object->m_wheelParams_m_capacityAndFlags) & 0x3fffffffu;
         uint32_t bytes = entryCount * 48;
         LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(object->entries, bytes);
+        allocator->unk20(object->m_wheelParams_m_data, bytes);
     }
-    object->entries = 0;
-    object->count = static_cast<int32_t>(0x80000000u);
+    object->m_wheelParams_m_data = 0;
+    object->m_wheelParams_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     object->vtable = reinterpret_cast<const void* const*>(&hkBaseObject_vftable);
 }
 }   // namespace ns_hknpVehicleSuspension_dtor

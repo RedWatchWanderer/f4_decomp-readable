@@ -907,7 +907,7 @@ hkArray<hkbHandIkDriver::InternalHandData, hkContainerHeapAllocator>::~hkArray()
 
 // @f4 0x14187ccd0
 namespace ns_hkbHandIkDriver_InternalHandData_dtor {
-struct Object
+struct InternalHandData
 {
     void* m0;
     uint8_t pad8[0x10];
@@ -944,7 +944,7 @@ static inline void HkReleaseSlot(void** slot)
     *slot = 0;
 }
 
-void hkbHandIkDriver_InternalHandData_dtor(Object* apArg1)
+void hkbHandIkDriver_InternalHandData_dtor(InternalHandData* apArg1)
 {
     HkReleaseSlot(&apArg1->m48);
     ((void**)apArg1)[6] = hkBaseObject_vftable;
@@ -955,9 +955,9 @@ void hkbHandIkDriver_InternalHandData_dtor(Object* apArg1)
 
 // @f4 0x14187ce20
 namespace ns_hkbHandle_dtor {
-struct Object;
+struct hkbHandle;
 
-struct Object
+struct hkbHandle
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -985,7 +985,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbHandle_dtor(Object* apArg1)
+void* hkbHandle_dtor(hkbHandle* apArg1)
 {
     if (apArg1->m18 != 0)
     {

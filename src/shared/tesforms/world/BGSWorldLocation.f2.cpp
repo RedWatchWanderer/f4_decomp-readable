@@ -11,23 +11,23 @@ namespace ns_BGSWorldLocation_GetDistance {
 extern "C" float real_7f7fffff;
 
 // The positioned point.  src: reasoned name
-struct PositionedPoint {
-    float m_fX;            // +0x00
-    float m_fY;            // +0x04
-    float m_fZ;            // +0x08
+struct BGSWorldLocation {
+    float Point_x;            // +0x00
+    float Point_y;            // +0x04
+    float Point_z;            // +0x08
     uint8_t m_pad00c[4];
-    void* m_pField10;      // +0x10
+    void* pSpace;      // +0x10
 };
 
 // Returns the distance between two points that share a parent.  src: reasoned name
-float BGSWorldLocation_GetDistance(PositionedPoint* a, PositionedPoint* b)
+float BGSWorldLocation_GetDistance(BGSWorldLocation* a, BGSWorldLocation* b)
 {
-    if (a->m_pField10 != b->m_pField10)
+    if (a->pSpace != b->pSpace)
         return real_7f7fffff;
 
-    float dx = b->m_fX - a->m_fX;
-    float dy = b->m_fY - a->m_fY;
-    float dz = b->m_fZ - a->m_fZ;
+    float dx = b->Point_x - a->Point_x;
+    float dy = b->Point_y - a->Point_y;
+    float dz = b->Point_z - a->Point_z;
     return sqrtf(dx*dx + dy*dy + dz*dz);
 }
 }   // namespace ns_BGSWorldLocation_GetDistance

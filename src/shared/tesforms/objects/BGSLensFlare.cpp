@@ -43,8 +43,8 @@ struct BSLensFlareSpriteArray {
     BSTArrayBase base;
 };
 
-union LensFlarePair {
-    LensFlarePair()
+union BSSpinLock {
+    BSSpinLock()
     {
         first = 0;
         second = 0;
@@ -67,7 +67,7 @@ public:
     float fadeDistRadiusScale;
     float colorInfluence;
     BSLensFlareSpriteArray sprites;
-    LensFlarePair unk40;
+    BSSpinLock unk40;
     uint32_t uiRefCount;
 };
 
@@ -159,10 +159,10 @@ struct SpriteArray : BSTArrayHeapAllocator, BSTArrayBase
     }
 };
 
-class LocalBGSLensFlare
+class BGSLensFlare
 {
 public:
-    virtual ~LocalBGSLensFlare();
+    virtual ~BGSLensFlare();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -176,7 +176,7 @@ public:
     SpriteArray sprites;
 };
 
-void LocalBGSLensFlare::BGSLensFlare_ClearData()
+void BGSLensFlare::BGSLensFlare_ClearData()
 {
     sprites.Clear();
 }

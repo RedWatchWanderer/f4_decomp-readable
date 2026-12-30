@@ -71,7 +71,7 @@ struct ProjectileDefinition {
     float temporaryLifetime;
 };
 
-struct ProjectileCollision {
+struct LOADED_REF_DATA {
     unsigned char collisionData[0x20];
     uint8_t flags;
 
@@ -102,7 +102,7 @@ private:
     unsigned char referenceData[0xa0];
     TESObjectCELL* parentCell;
     unsigned char referenceVisuals[0x30];
-    ProjectileCollision* collision;
+    LOADED_REF_DATA* collision;
     unsigned char projectileState[0xb4];
     ObjectHandle target;
     unsigned char launchState[0x74];
@@ -251,7 +251,7 @@ struct GrenadeProjectileData {
 class NiAVObject;
 
 // src: RTTI (.?AVGrenadeProjectile@@, a Projectile); slot 140 gives its 3D node
-class GrenadeProjectileView {
+class GrenadeProjectile {
 public:
     virtual void v000();
     virtual void v001();
@@ -396,22 +396,22 @@ public:
     virtual NiAVObject* v140();
 
     uint8_t unk008[0x170];
-    void* unk178;   // 178
+    void* spDroppedRefr;   // 178
 };
 
-GrenadeProjectileData* Projectile_GetProjectileBase(GrenadeProjectileView* grenade);                       // the projectile's data
+GrenadeProjectileData* Projectile_GetProjectileBase(GrenadeProjectile* grenade);                       // the projectile's data
 void bhkWorld_SetMotion(NiAVObject* node, uint32_t a, bool b, void* c, bool d);                    // updates the node
-void Projectile_DropRef(GrenadeProjectileView* grenade);                                         // a step when +0x178 is set
-void Projectile_Kill(GrenadeProjectileView* grenade);                                         // the next step
+void Projectile_DropRef(GrenadeProjectile* grenade);                                         // a step when +0x178 is set
+void Projectile_Kill(GrenadeProjectile* grenade);                                         // the next step
 
 // src: RTTI (slot 214 of GrenadeProjectile's vtable); the function's name is not known. Updates the 3D node when
 // the data has bit 2 and a positive +0xE0, then runs the two steps when +0x178 is set.
-void GrenadeProjectile_ReportHavokDeactivation(GrenadeProjectileView* grenade)
+void GrenadeProjectile_ReportHavokDeactivation(GrenadeProjectile* grenade)
 {
     if (Projectile_GetProjectileBase(grenade)->TestFlag(2) && 0.0f < Projectile_GetProjectileBase(grenade)->unkE0) {
         bhkWorld_SetMotion(grenade->v140(), 0, true, 0, true);
     }
-    if (grenade->unk178) {
+    if (grenade->spDroppedRefr) {
         Projectile_DropRef(grenade);
         Projectile_Kill(grenade);
     }

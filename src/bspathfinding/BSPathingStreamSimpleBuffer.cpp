@@ -67,7 +67,7 @@ int BSPathingStreamSimpleBufferRead_GetType()
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_bool {
 class BSPathingStreamSimpleBufferRead;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferRead {
     void* vtable;
     char* begin;
     char* cursor;
@@ -80,7 +80,7 @@ struct Buffer {
 
 // src: RTTI (slot 10 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a char
 // (1 byte) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_bool(Buffer* stream, char* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_bool(BSPathingStreamSimpleBufferRead* stream, char* value)
 {
     bool available = stream->HasData(sizeof(char));
     if (available) {
@@ -95,7 +95,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_bool(Buffer* stream, char* value)
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_char {
 class BSPathingStreamSimpleBufferRead;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferRead {
     void* vtable;
     char* begin;
     char* cursor;
@@ -108,7 +108,7 @@ struct Buffer {
 
 // src: RTTI (slot 9 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a unsigned char
 // (1 byte) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_char(Buffer* stream, unsigned char* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_char(BSPathingStreamSimpleBufferRead* stream, unsigned char* value)
 {
     bool available = stream->HasData(sizeof(unsigned char));
     if (available) {
@@ -123,7 +123,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_char(Buffer* stream, unsigned char* 
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uchar {
 class BSPathingStreamSimpleBufferRead;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferRead {
     void* vtable;
     char* begin;
     char* cursor;
@@ -136,7 +136,7 @@ struct Buffer {
 
 // src: RTTI (slot 8 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a bool
 // (1 byte) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_uchar(Buffer* stream, bool* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_uchar(BSPathingStreamSimpleBufferRead* stream, bool* value)
 {
     bool available = stream->HasData(sizeof(bool));
     if (available) {
@@ -151,7 +151,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_uchar(Buffer* stream, bool* value)
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_short {
 class BSPathingStreamSimpleBufferRead;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferRead {
     void* vtable;
     char* begin;
     char* cursor;
@@ -164,7 +164,7 @@ struct Buffer {
 
 // src: RTTI (slot 7 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a uint16_t
 // (2 bytes) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_short(Buffer* stream, uint16_t* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_short(BSPathingStreamSimpleBufferRead* stream, uint16_t* value)
 {
     bool available = stream->HasData(sizeof(uint16_t));
     if (available) {
@@ -179,7 +179,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_short(Buffer* stream, uint16_t* valu
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_ushort {
 class BSPathingStreamSimpleBufferRead;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferRead {
     void* vtable;
     char* begin;
     char* cursor;
@@ -192,7 +192,7 @@ struct Buffer {
 
 // src: RTTI (slot 6 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a int16_t
 // (2 bytes) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_ushort(Buffer* stream, int16_t* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_ushort(BSPathingStreamSimpleBufferRead* stream, int16_t* value)
 {
     bool available = stream->HasData(sizeof(int16_t));
     if (available) {
@@ -207,7 +207,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_ushort(Buffer* stream, int16_t* valu
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_int {
 class BSPathingStreamSimpleBufferRead;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferRead {
     void* vtable;
     char* begin;
     char* cursor;
@@ -220,7 +220,7 @@ struct Buffer {
 
 // src: RTTI (slot 5 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a uint32_t
 // (4 bytes) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_int(Buffer* stream, uint32_t* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_int(BSPathingStreamSimpleBufferRead* stream, uint32_t* value)
 {
     bool available = stream->HasData(sizeof(uint32_t));
     if (available) {
@@ -235,7 +235,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_int(Buffer* stream, uint32_t* value)
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uint {
 class BSPathingStreamSimpleBufferRead;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferRead {
     void* vtable;
     char* begin;
     char* cursor;
@@ -248,7 +248,7 @@ struct Buffer {
 
 // src: RTTI (slot 4 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a int32_t
 // (4 bytes) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_uint(Buffer* stream, int32_t* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_uint(BSPathingStreamSimpleBufferRead* stream, int32_t* value)
 {
     bool available = stream->HasData(sizeof(int32_t));
     if (available) {
@@ -263,7 +263,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_uint(Buffer* stream, int32_t* value)
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_int64 {
 class BSPathingStreamSimpleBufferRead;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferRead {
     void* vtable;
     char* begin;
     char* cursor;
@@ -276,7 +276,7 @@ struct Buffer {
 
 // src: RTTI (slot 3 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a uint64_t
 // (8 bytes) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_int64(Buffer* stream, uint64_t* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_int64(BSPathingStreamSimpleBufferRead* stream, uint64_t* value)
 {
     bool available = stream->HasData(sizeof(uint64_t));
     if (available) {
@@ -291,7 +291,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_int64(Buffer* stream, uint64_t* valu
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uint64 {
 class BSPathingStreamSimpleBufferRead;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferRead {
     void* vtable;
     char* begin;
     char* cursor;
@@ -304,7 +304,7 @@ struct Buffer {
 
 // src: RTTI (slot 2 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a int64_t
 // (8 bytes) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_uint64(Buffer* stream, int64_t* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_uint64(BSPathingStreamSimpleBufferRead* stream, int64_t* value)
 {
     bool available = stream->HasData(sizeof(int64_t));
     if (available) {
@@ -319,7 +319,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_uint64(Buffer* stream, int64_t* valu
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_float {
 class BSPathingStreamSimpleBufferRead;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferRead {
     void* vtable;
     char* begin;
     char* cursor;
@@ -332,7 +332,7 @@ struct Buffer {
 
 // src: RTTI (slot 1 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a float
 // (4 bytes) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_float(Buffer* stream, float* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_float(BSPathingStreamSimpleBufferRead* stream, float* value)
 {
     bool available = stream->HasData(sizeof(float));
     if (available) {
@@ -347,7 +347,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_float(Buffer* stream, float* value)
 namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID {
 class BSPathingStreamSimpleBufferRead;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferRead {
     void* vtable;
     char* begin;
     char* cursor;
@@ -360,7 +360,7 @@ struct Buffer {
 
 // src: RTTI (slot 12 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a uint32_t
 // (4 bytes) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoReadNumericID(Buffer* stream, uint32_t* value)
+bool BSPathingStreamSimpleBufferRead_DoReadNumericID(BSPathingStreamSimpleBufferRead* stream, uint32_t* value)
 {
     bool available = stream->HasData(sizeof(uint32_t));
     if (available) {
@@ -471,25 +471,25 @@ int BSPathingStreamSimpleBufferWrite_GetType()
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_bool {
 class BSPathingStreamSimpleBufferWrite;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferWrite {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasRoom() const
     {
-        return cursor <= begin + size - 1;
+        return pPointer <= pBuffer + uiBufferSize - 1;
     }
 };
 
 // src: RTTI (slot 10 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends one byte
 // when the buffer has room for it; answers whether it did.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_bool(Buffer* stream, char value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_bool(BSPathingStreamSimpleBufferWrite* stream, char value)
 {
     bool room = stream->HasRoom();
     if (room) {
-        *stream->cursor = value;
-        ++stream->cursor;
+        *stream->pPointer = value;
+        ++stream->pPointer;
     }
     return room;
 }
@@ -499,25 +499,25 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_bool(Buffer* stream, char value)
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_char {
 class BSPathingStreamSimpleBufferWrite;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferWrite {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasRoom() const
     {
-        return cursor <= begin + size - 1;
+        return pPointer <= pBuffer + uiBufferSize - 1;
     }
 };
 
 // src: RTTI (slot 9 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends one
 // unsigned byte when there is room left in the buffer; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_char(Buffer* stream, unsigned char value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_char(BSPathingStreamSimpleBufferWrite* stream, unsigned char value)
 {
     bool room = stream->HasRoom();
     if (room) {
-        *stream->cursor = value;
-        ++stream->cursor;
+        *stream->pPointer = value;
+        ++stream->pPointer;
     }
     return room;
 }
@@ -527,25 +527,25 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_char(Buffer* stream, unsigned char
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uchar {
 class BSPathingStreamSimpleBufferWrite;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferWrite {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasRoom() const
     {
-        return cursor <= begin + size - 1;
+        return pPointer <= pBuffer + uiBufferSize - 1;
     }
 };
 
 // src: RTTI (slot 8 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a bool
 // as one byte while the buffer has room; answers whether it fit.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_uchar(Buffer* stream, bool value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_uchar(BSPathingStreamSimpleBufferWrite* stream, bool value)
 {
     bool room = stream->HasRoom();
     if (room) {
-        *stream->cursor = value;
-        ++stream->cursor;
+        *stream->pPointer = value;
+        ++stream->pPointer;
     }
     return room;
 }
@@ -555,25 +555,25 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_uchar(Buffer* stream, bool value)
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_short {
 class BSPathingStreamSimpleBufferWrite;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferWrite {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasRoom(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
 // src: RTTI (slot 7 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a uint16_t
 // (two bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_short(Buffer* stream, uint16_t value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_short(BSPathingStreamSimpleBufferWrite* stream, uint16_t value)
 {
     bool room = stream->HasRoom(sizeof(uint16_t));
     if (room) {
-        *reinterpret_cast<uint16_t*>(stream->cursor) = value;
-        stream->cursor += sizeof(uint16_t);
+        *reinterpret_cast<uint16_t*>(stream->pPointer) = value;
+        stream->pPointer += sizeof(uint16_t);
     }
     return room;
 }
@@ -583,25 +583,25 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_short(Buffer* stream, uint16_t val
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_ushort {
 class BSPathingStreamSimpleBufferWrite;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferWrite {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasRoom(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
 // src: RTTI (slot 6 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a int16_t
 // (two bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_ushort(Buffer* stream, int16_t value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_ushort(BSPathingStreamSimpleBufferWrite* stream, int16_t value)
 {
     bool room = stream->HasRoom(sizeof(int16_t));
     if (room) {
-        *reinterpret_cast<int16_t*>(stream->cursor) = value;
-        stream->cursor += sizeof(int16_t);
+        *reinterpret_cast<int16_t*>(stream->pPointer) = value;
+        stream->pPointer += sizeof(int16_t);
     }
     return room;
 }
@@ -611,25 +611,25 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_ushort(Buffer* stream, int16_t val
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_int {
 class BSPathingStreamSimpleBufferWrite;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferWrite {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasRoom(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
 // src: RTTI (slot 5 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a uint32_t
 // (four bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_int(Buffer* stream, uint32_t value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_int(BSPathingStreamSimpleBufferWrite* stream, uint32_t value)
 {
     bool room = stream->HasRoom(sizeof(uint32_t));
     if (room) {
-        *reinterpret_cast<uint32_t*>(stream->cursor) = value;
-        stream->cursor += sizeof(uint32_t);
+        *reinterpret_cast<uint32_t*>(stream->pPointer) = value;
+        stream->pPointer += sizeof(uint32_t);
     }
     return room;
 }
@@ -639,25 +639,25 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_int(Buffer* stream, uint32_t value
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uint {
 class BSPathingStreamSimpleBufferWrite;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferWrite {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasRoom(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
 // src: RTTI (slot 4 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a int32_t
 // (four bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_uint(Buffer* stream, int32_t value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_uint(BSPathingStreamSimpleBufferWrite* stream, int32_t value)
 {
     bool room = stream->HasRoom(sizeof(int32_t));
     if (room) {
-        *reinterpret_cast<int32_t*>(stream->cursor) = value;
-        stream->cursor += sizeof(int32_t);
+        *reinterpret_cast<int32_t*>(stream->pPointer) = value;
+        stream->pPointer += sizeof(int32_t);
     }
     return room;
 }
@@ -667,25 +667,25 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_uint(Buffer* stream, int32_t value
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_int64 {
 class BSPathingStreamSimpleBufferWrite;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferWrite {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasRoom(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
 // src: RTTI (slot 3 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a uint64_t
 // (eight bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_int64(Buffer* stream, uint64_t value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_int64(BSPathingStreamSimpleBufferWrite* stream, uint64_t value)
 {
     bool room = stream->HasRoom(sizeof(uint64_t));
     if (room) {
-        *reinterpret_cast<uint64_t*>(stream->cursor) = value;
-        stream->cursor += sizeof(uint64_t);
+        *reinterpret_cast<uint64_t*>(stream->pPointer) = value;
+        stream->pPointer += sizeof(uint64_t);
     }
     return room;
 }
@@ -717,25 +717,25 @@ bool ByteWriter::BSPathingStreamSimpleBufferWrite_DoWrite_uint64(uint64_t value)
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_float {
 class BSPathingStreamSimpleBufferWrite;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferWrite {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasRoom(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
 // src: RTTI (slot 1 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a float
 // (four bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_float(Buffer* stream, float value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_float(BSPathingStreamSimpleBufferWrite* stream, float value)
 {
     bool room = stream->HasRoom(sizeof(float));
     if (room) {
-        *reinterpret_cast<float*>(stream->cursor) = value;
-        stream->cursor += sizeof(float);
+        *reinterpret_cast<float*>(stream->pPointer) = value;
+        stream->pPointer += sizeof(float);
     }
     return room;
 }
@@ -745,25 +745,25 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_float(Buffer* stream, float value)
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWriteNumericID {
 class BSPathingStreamSimpleBufferWrite;
 
-struct Buffer {
+struct BSPathingStreamSimpleBufferWrite {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasRoom(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
 // src: RTTI (slot 11 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a uint32_t
 // (four bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWriteNumericID(Buffer* stream, uint32_t value)
+bool BSPathingStreamSimpleBufferWrite_DoWriteNumericID(BSPathingStreamSimpleBufferWrite* stream, uint32_t value)
 {
     bool room = stream->HasRoom(sizeof(uint32_t));
     if (room) {
-        *reinterpret_cast<uint32_t*>(stream->cursor) = value;
-        stream->cursor += sizeof(uint32_t);
+        *reinterpret_cast<uint32_t*>(stream->pPointer) = value;
+        stream->pPointer += sizeof(uint32_t);
     }
     return room;
 }

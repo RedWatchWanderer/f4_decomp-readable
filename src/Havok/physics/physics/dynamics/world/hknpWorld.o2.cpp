@@ -167,18 +167,18 @@ struct ArrayStorage {
     unsigned capacity;
 };
 
-struct Sized {
+struct hknpDeactivationManager {
     char pad0[8];
-    ArrayStorage array;
+    ArrayStorage m_deactivationStates;
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(int* result, void* table, ArrayStorage* array, int newCapacity, int elemSize);
 
-void hknpDeactivationManager_reserveNumMotions(Sized* self, int count) {
-    if (count > (int)self->array.size) {
-        int capacity = self->array.capacity & 0x3fffffff;
-        ArrayStorage* array = &self->array;
+void hknpDeactivationManager_reserveNumMotions(hknpDeactivationManager* self, int count) {
+    if (count > (int)self->m_deactivationStates.size) {
+        int capacity = self->m_deactivationStates.capacity & 0x3fffffff;
+        ArrayStorage* array = &self->m_deactivationStates;
         if (capacity < count) {
             int doubled = capacity * 2;
             int newCapacity = count < doubled ? doubled : count;
@@ -196,7 +196,7 @@ extern "C" long _InterlockedCompareExchange(long volatile* destination, long exc
 
 // src: reasoned name. The object is an intrusively reference-counted node: a 16-bit count
 // packed next to a 16-bit flag word, released through its vtable when the count drops to zero.
-class RefCountedObject {
+class hknpBodyQualityLibrary {
 public:
     virtual void Fn0();
     virtual void Fn1();
@@ -215,14 +215,14 @@ public:
 // src: reasoned name. A single-owner handle that releases the object it used to point at.
 class RefCountedHandle {
 public:
-    void hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount(RefCountedObject* object);
+    void hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount(hknpBodyQualityLibrary* object);
 
-    RefCountedObject* m_ptr;
+    hknpBodyQualityLibrary* m_ptr;
 };
 
-void RefCountedHandle::hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount(RefCountedObject* object)
+void RefCountedHandle::hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCount(hknpBodyQualityLibrary* object)
 {
-    RefCountedObject* old = m_ptr;
+    hknpBodyQualityLibrary* old = m_ptr;
     if (old && old != object && old->m_parts.m_flags != 0) {
         long oldValue;
         long newValue;
@@ -241,17 +241,17 @@ void RefCountedHandle::hkRefPtr_hknpBodyQualityLibrary_setAndDontIncrementRefCou
 namespace ns_hkRefPtr_hknpMaterialLibrary_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hknpMaterialLibrary
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hknpMaterialLibrary();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -260,18 +260,18 @@ public:
     };
 };
 
-void hkRefPtr_hknpMaterialLibrary_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hknpMaterialLibrary_setAndDontIncrementRefCount(hknpMaterialLibrary** slot, hknpMaterialLibrary* object)
 {
-    RefCountedObject* old = *slot;
+    hknpMaterialLibrary* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -283,17 +283,17 @@ void hkRefPtr_hknpMaterialLibrary_setAndDontIncrementRefCount(RefCountedObject**
 namespace ns_hkRefPtr_hknpMotionPropertiesLibrary_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hknpMotionPropertiesLibrary
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hknpMotionPropertiesLibrary();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -302,18 +302,18 @@ public:
     };
 };
 
-void hkRefPtr_hknpMotionPropertiesLibrary_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hknpMotionPropertiesLibrary_setAndDontIncrementRefCount(hknpMotionPropertiesLibrary** slot, hknpMotionPropertiesLibrary* object)
 {
-    RefCountedObject* old = *slot;
+    hknpMotionPropertiesLibrary* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }

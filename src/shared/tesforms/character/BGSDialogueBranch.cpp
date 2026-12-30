@@ -14,30 +14,30 @@
 
 // @f4 0x1405601f0
 namespace ns_BGSDialogueBranch_ctor {
-struct Object
+struct BGSDialogueBranch
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x5];
-	unsigned int u20;
+	unsigned int uiFlags;
 	char pad24[0x4];
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned int u38;
+	unsigned __int64 pQuest;
+	unsigned __int64 pStartingTopic;
+	unsigned int eType;
 };
 extern void* BGSDialogueBranch_vftable[];
-void TESForm_ctor(Object* apThis);
+void TESForm_ctor(BGSDialogueBranch* apThis);
 
-Object* BGSDialogueBranch_ctor(Object* apThis)
+BGSDialogueBranch* BGSDialogueBranch_ctor(BGSDialogueBranch* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSDialogueBranch_vftable;
-	apThis->u1a = 0x77;
-	apThis->u38 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u20 = 1;
+	apThis->cFormType = 0x77;
+	apThis->eType = 0;
+	apThis->pQuest = 0;
+	apThis->pStartingTopic = 0;
+	apThis->uiFlags = 1;
 	return apThis;
 }
 }   // namespace ns_BGSDialogueBranch_ctor
@@ -426,10 +426,10 @@ void BGSDialogueBranch_InitItemImpl(BGSDialogueBranch* self)
 // @f4 0x140560620
 namespace ns_BGSDialogueBranch_SetAltered {
 struct Quest;
-struct Topic;
-typedef void (*TopicStateSetter)(Topic*, bool);
+struct TESQuest;
+typedef void (*TopicStateSetter)(TESQuest*, bool);
 
-struct Topic {
+struct TESQuest {
     const void* const* dispatch;
 };
 
@@ -442,7 +442,7 @@ struct BGSDialogueBranch {
     uint16_t fileIndex;
     uint8_t formType;
     Quest* quest;
-    Topic* startingTopic;
+    TESQuest* startingTopic;
 
     void SetAltered(bool enabled);
 };
@@ -456,7 +456,7 @@ void BGSDialogueBranch::SetAltered(bool enabled)
     if (!isTemporary && enabled) {
         const bool initialized = (flags >> 3) & 1;
         if (initialized && startingTopic) {
-            Topic* topic = startingTopic;
+            TESQuest* topic = startingTopic;
             const size_t stateSetterSlot = 41;
             reinterpret_cast<TopicStateSetter>(topic->dispatch[stateSetterSlot])(topic, true);
         }
@@ -470,15 +470,15 @@ namespace ns_BGSDialogueBranch_BelongsInGroup {
 // addr: 0x140560680
 // src: public PC_PDB_2019 0x140560680 BGSDialogueBranch::BelongsInGroup
 
-struct GroupForm
+struct FORM
 {
     unsigned int form;
     unsigned int length;
-    unsigned int label;
-    unsigned int groupType;
+    unsigned int flags;
+    unsigned int iFormID;
 };
 
-struct Quest
+struct TESForm
 {
     virtual void v0();
     virtual void v1();
@@ -535,37 +535,37 @@ struct Quest
     virtual void v52();
     virtual void v53();
     virtual void v54();
-    virtual bool BelongsInGroup(GroupForm* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
+    virtual bool BelongsInGroup(FORM* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
 };
 
-struct Branch
+struct BGSDialogueBranch
 {
     char pad00[0x20];
     unsigned int uiFlags;
     char pad24[4];
-    Quest* pQuest;
+    TESForm* pQuest;
 };
 
 extern unsigned int formEnumString_2_iFormString;
 extern unsigned int formEnumString_119_iFormString;
 
-bool TESForm_FormIDMatchesWithoutIndex(const Quest* apForm, unsigned int aiFormID);
+bool TESForm_FormIDMatchesWithoutIndex(const TESForm* apForm, unsigned int aiFormID);
 
-bool BGSDialogueBranch_BelongsInGroup(Branch* self, GroupForm* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
+bool BGSDialogueBranch_BelongsInGroup(BGSDialogueBranch* self, FORM* apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly)
 {
     bool result = false;
     if (apGroupFORM && apGroupFORM->form == formEnumString_2_iFormString)
     {
-        Quest* quest = self->pQuest;
+        TESForm* quest = self->pQuest;
         if (quest)
         {
             if (abAllowParentGroups)
                 result = quest->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
             if (!result)
             {
-                if (apGroupFORM->groupType == 10 && TESForm_FormIDMatchesWithoutIndex(quest, apGroupFORM->label))
+                if (apGroupFORM->iFormID == 10 && TESForm_FormIDMatchesWithoutIndex(quest, apGroupFORM->flags))
                     result = true;
-                else if (apGroupFORM->groupType == 0 && apGroupFORM->label == formEnumString_119_iFormString)
+                else if (apGroupFORM->iFormID == 0 && apGroupFORM->flags == formEnumString_119_iFormString)
                     result = true;
             }
         }
@@ -697,38 +697,38 @@ bool IndexedEntryOwner::HasEntryWithIndex(uint32_t index)
 
 // @f4 0x140560810
 namespace ns_BGSDialogueBranch_SetQuest {
-struct Object;
+struct BGSDialogueBranch;
 
-struct Object
+struct BGSDialogueBranch
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int iFormFlags;
 	char pad14[0x14];
-	unsigned __int64 u28;
+	unsigned __int64 pQuest;
 	char pad30[0x8];
-	unsigned int u38;
+	unsigned int eType;
 };
 
-void TESQuest_RemoveBranch(unsigned __int64, unsigned int, Object*);
-void TESQuest_AddBranch(unsigned __int64, unsigned int, Object*);
+void TESQuest_RemoveBranch(unsigned __int64, unsigned int, BGSDialogueBranch*);
+void TESQuest_AddBranch(unsigned __int64, unsigned int, BGSDialogueBranch*);
 
-void BGSDialogueBranch_SetQuest(Object* apThis, unsigned __int64 auiArg1)
+void BGSDialogueBranch_SetQuest(BGSDialogueBranch* apThis, unsigned __int64 auiArg1)
 {
-	if (!((unsigned char)(apThis->u10 >> 0xe) & 1))
+	if (!((unsigned char)(apThis->iFormFlags >> 0xe) & 1))
 	{
-	unsigned __int64 u282 = apThis->u28;
+	unsigned __int64 u282 = apThis->pQuest;
 	if (u282)
 	{
-	TESQuest_RemoveBranch(u282, apThis->u38, apThis);
+	TESQuest_RemoveBranch(u282, apThis->eType, apThis);
 	}
 	}
-	unsigned int u102 = apThis->u10;
-	apThis->u28 = auiArg1;
+	unsigned int u102 = apThis->iFormFlags;
+	apThis->pQuest = auiArg1;
 	if (!((unsigned char)(u102 >> 0xe) & 1))
 	{
 	if (auiArg1)
 	{
-	TESQuest_AddBranch(auiArg1, apThis->u38, apThis);
+	TESQuest_AddBranch(auiArg1, apThis->eType, apThis);
 	}
 	}
 }
@@ -736,18 +736,18 @@ void BGSDialogueBranch_SetQuest(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x140560870
 namespace ns_BGSDialogueBranch_SetStartingTopic {
-struct UnkObject {
+struct BGSDialogueBranch {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+    uint64_t pQuest;
+    void* pStartingTopic;
 };
 
-void BGSDialogueBranch_SetStartingTopic(UnkObject* self, void* value) {
-    self->unk30 = value;
+void BGSDialogueBranch_SetStartingTopic(BGSDialogueBranch* self, void* value) {
+    self->pStartingTopic = value;
 }
 }   // namespace ns_BGSDialogueBranch_SetStartingTopic
 
@@ -1036,17 +1036,17 @@ void *ConcreteFormFactory_BGSDialogueBranch_119_GetFormName(ObjectWithPointer8 *
 
 // @f4 0x140560bd0
 namespace ns_BGSDialogueBranch_QQuest {
-struct UnkObject {
+struct BGSDialogueBranch {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    void* unk28;
+    void* pQuest;
 };
 
-void* BGSDialogueBranch_QQuest(UnkObject* self) {
-    return self->unk28;
+void* BGSDialogueBranch_QQuest(BGSDialogueBranch* self) {
+    return self->pQuest;
 }
 }   // namespace ns_BGSDialogueBranch_QQuest
 

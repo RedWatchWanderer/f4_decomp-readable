@@ -152,16 +152,16 @@ void* Obj::hkArrayBase_hknpBSMaterial_ctor()
 
 // @f4 0x141e12630
 namespace ns_hknpBSMaterial_ctor {
-struct Object;
+struct hknpBSMaterial;
 
-struct Object
+struct hknpBSMaterial
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpBSMaterial_vftable[];
 
-Object* hknpBSMaterial_ctor(Object* apArg1)
+hknpBSMaterial* hknpBSMaterial_ctor(hknpBSMaterial* apArg1)
 {
     apArg1->m0 = hknpBSMaterial_vftable;
     return apArg1;
@@ -170,16 +170,16 @@ Object* hknpBSMaterial_ctor(Object* apArg1)
 
 // @f4 0x141e12640
 namespace ns_hknpBSMaterialProperties_ctor {
-struct Object;
+struct hknpBSMaterialProperties;
 
-struct Object
+struct hknpBSMaterialProperties
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpBSMaterialProperties_vftable[];
 
-Object* hknpBSMaterialProperties_ctor(Object* apArg1)
+hknpBSMaterialProperties* hknpBSMaterialProperties_ctor(hknpBSMaterialProperties* apArg1)
 {
     apArg1->m0 = hknpBSMaterialProperties_vftable;
     return apArg1;

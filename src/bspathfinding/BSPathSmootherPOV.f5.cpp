@@ -173,8 +173,8 @@ template <class Node, class Link> struct CopyConstructNodeHelper {
     const Node *pNode;
 };
 
-struct PathFilter {
-    virtual ~PathFilter();
+struct BSPathingLockData {
+    virtual ~BSPathingLockData();
     volatile long uiRefCount;
 };
 
@@ -188,12 +188,12 @@ struct BSPathSmootherRayCastParams {
         bPolicy = arOther.bPolicy;
     }
     ~BSPathSmootherRayCastParams() {
-        PathFilter *pOld = pFilter;
+        BSPathingLockData *pOld = pFilter;
         if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
             delete pOld;
     }
     float fWeight;
-    PathFilter *pFilter;
+    BSPathingLockData *pFilter;
     bool bMode;
     bool bPolicy;
 };

@@ -212,16 +212,16 @@ void NiBezRotKey::FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys
 namespace ns_NiBezRotKey_ctor {
 void NiQuaternion_ctor(float* object, float first, float second, float third, float fourth);
 
-struct Object
+struct NiBezRotKey
 {
-    float unknown000;
-    float unknown004;
+    float m_fTime;
+    float m_quat_m_fW;
 };
 
-Object* NiBezRotKey_ctor(Object* object)
+NiBezRotKey* NiBezRotKey_ctor(NiBezRotKey* object)
 {
-    object->unknown000 = -1.0f;
-    NiQuaternion_ctor(&object->unknown004, 0.0f, 0.0f, 0.0f, 0.0f);
+    object->m_fTime = -1.0f;
+    NiQuaternion_ctor(&object->m_quat_m_fW, 0.0f, 0.0f, 0.0f, 0.0f);
     return object;
 }
 }   // namespace ns_NiBezRotKey_ctor
@@ -230,14 +230,14 @@ Object* NiBezRotKey_ctor(Object* object)
 namespace ns_NiBezRotKeyautoloader_ctor {
 extern uint32_t NiBezRotKeyautoloaderresult;
 
-struct Object
+struct NiBezRotKeyautoloader
 {
-    Object* NiBezRotKeyautoloader_ctor();
+    NiBezRotKeyautoloader* NiBezRotKeyautoloader_ctor();
     uint32_t          NiBezRotKey_RegisterLoader(); // registers the object
 };
 
 // Constructor: registers the object and records its id.
-Object* Object::NiBezRotKeyautoloader_ctor()
+NiBezRotKeyautoloader* NiBezRotKeyautoloader::NiBezRotKeyautoloader_ctor()
 {
     NiBezRotKeyautoloaderresult = NiBezRotKey_RegisterLoader();
     return this;

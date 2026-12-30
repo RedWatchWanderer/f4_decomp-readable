@@ -11,43 +11,43 @@
 
 // @f4 0x140aecc40
 namespace ns_InventoryUserUIInterfaceEntry_DropItem {
-class Unknown_Key {
+class InventoryUserUIInterfaceEntry {
 public:
     void InventoryUserUIInterfaceEntry_DropItem(int32_t value);
 };
 
 // The entry found for a key; its first field is handed on.
-struct Unknown_Entry {
-    uint64_t unk00;
+struct BGSInventoryItem {
+    uint64_t pObject;
 };
 
 class LocalUnknown;
 extern LocalUnknown* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-Unknown_Entry* BGSInventoryInterface_RequestInventoryItem(LocalUnknown* table, Unknown_Key* key);
+BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(LocalUnknown* table, InventoryUserUIInterfaceEntry* key);
 
 // A reference-counted object whose count sits at 0x08.
-class Unknown_Object {
+class TBO_InstanceData {
 public:
     virtual void DeleteThis(uint32_t flags);
 
-    int32_t refCount;
+    int32_t uiRefCount;
 };
 
 // A value built from an entry; holds a reference at 0x08.
-struct Unknown {
-    ~Unknown()
+struct BGSObjectInstance {
+    ~BGSObjectInstance()
     {
-        Unknown_Object* held = unk08;
-        if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->refCount))) {
+        TBO_InstanceData* held = unk08;
+        if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount))) {
             held->DeleteThis(1);
         }
     }
 
-    uint64_t unk00;
-    Unknown_Object* unk08;
+    uint64_t pObject;
+    TBO_InstanceData* unk08;
 };
 
-void BGSObjectInstance_ctor_TESForm(Unknown* value, uint64_t source, int32_t flags);
+void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* value, uint64_t source, int32_t flags);
 
 // The heap block of a small array: kept inline while the local bit is set.
 struct Unknown_Allocator {
@@ -89,13 +89,13 @@ struct Unknown_Collector {
 
 // The arguments of the visit at 0x140af6c80.
 struct Unknown_Visit {
-    Unknown_Key* key;
+    InventoryUserUIInterfaceEntry* key;
     int32_t* unk08;
     int32_t* unk10;
     Unknown_Collector* collector;
 };
 
-void BGSInventoryItem_ForEachStack_lambda_fcae2324(Unknown_Entry* entry, Unknown_Visit* visit);
+void BGSInventoryItem_ForEachStack_lambda_fcae2324(BGSInventoryItem* entry, Unknown_Visit* visit);
 
 // The object at pPlayer_2; the class is not identified yet.
 class UnknownCopy {
@@ -335,23 +335,23 @@ public:
     virtual void Unk740();
     virtual void Unk748();
     virtual void Unk750();
-    virtual void Unk758(uint32_t* result, Unknown* value, Unknown_Array* array, int32_t unk20, void* unk28, void* unk30);
+    virtual void Unk758(uint32_t* result, BGSObjectInstance* value, Unknown_Array* array, int32_t unk20, void* unk28, void* unk30);
 };
 
 extern UnknownCopy* pPlayer_2;
 
 // Collects what the key's entry holds into a small array and hands it to the object at pPlayer_2.
-void Unknown_Key::InventoryUserUIInterfaceEntry_DropItem(int32_t value)
+void InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_DropItem(int32_t value)
 {
-    Unknown_Key* key = this;
+    InventoryUserUIInterfaceEntry* key = this;
     int32_t first;
     int32_t second;
-    Unknown_Entry* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, key);
+    BGSInventoryItem* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, key);
     if (entry) {
         Unknown_Array array;
         Unknown_Collector collector;
         collector.array = &array;
-        Unknown_Entry* found = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, key);
+        BGSInventoryItem* found = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, key);
         if (found) {
             first = 0;
             second = 0;
@@ -362,8 +362,8 @@ void Unknown_Key::InventoryUserUIInterfaceEntry_DropItem(int32_t value)
             visit.collector = &collector;
             BGSInventoryItem_ForEachStack_lambda_fcae2324(found, &visit);
         }
-        Unknown built;
-        BGSObjectInstance_ctor_TESForm(&built, entry->unk00, 0);
+        BGSObjectInstance built;
+        BGSObjectInstance_ctor_TESForm(&built, entry->pObject, 0);
         uint32_t result;
         pPlayer_2->Unk758(&result, &built, &array, value, nullptr, nullptr);
     }

@@ -50,16 +50,16 @@ void* getVtablehkbComputeDirectionModifierInternalState()
 
 // @f4 0x141de1280
 namespace ns_hkbComputeDirectionModifierInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbComputeDirectionModifierInternalState;
 
-struct Object
+struct hkbComputeDirectionModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbComputeDirectionModifierInternalState_vftable[];
 
-Object* hkbComputeDirectionModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbComputeDirectionModifierInternalState* hkbComputeDirectionModifierInternalState_ctor_hkFinishLoadedObjectFlag(hkbComputeDirectionModifierInternalState* apArg1)
 {
     apArg1->m0 = hkbComputeDirectionModifierInternalState_vftable;
     return apArg1;
@@ -68,16 +68,16 @@ Object* hkbComputeDirectionModifierInternalState_ctor_hkFinishLoadedObjectFlag(O
 
 // @f4 0x141de1290
 namespace ns_hkbComputeDirectionModifierInternalState_dtor {
-struct Object;
+struct hkbComputeDirectionModifierInternalState;
 
-struct Object
+struct hkbComputeDirectionModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbComputeDirectionModifierInternalState_dtor(Object* apArg1)
+void* hkbComputeDirectionModifierInternalState_dtor(hkbComputeDirectionModifierInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

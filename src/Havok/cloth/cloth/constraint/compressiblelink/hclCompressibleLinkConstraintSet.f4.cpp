@@ -78,42 +78,42 @@ public:
 };
 
 
-struct LinkBuffers
+struct hclSimClothData
 {
     uint8_t unknown00[0x38];
-    void* unknown38;
+    void* m_particleDatas_m_data;
 };
 
-struct SolverInput
+struct hclSimClothInstance
 {
     uint8_t unknown00[0x10];
-    LinkBuffers* unknown10;
-    void* unknown18;
+    hclSimClothData* m_simClothData;
+    void* m_particlePositions_m_data;
 };
 
 void solveCompressibleLinkBatch(int32_t linkCount, void* positions, void* buffers, void* links, const hkSimdFloat32& weight);
 
-struct LinkSolver
+struct hclCompressibleLinkConstraintSet
 {
-    void hclCompressibleLinkConstraintSet_apply(SolverInput* input, void* unused1, void* unused2, float weight);
+    void hclCompressibleLinkConstraintSet_apply(hclSimClothInstance* input, void* unused1, void* unused2, float weight);
 
     uint8_t unknown00[0x20];
-    void* unknown20;
-    int32_t unknown28;
+    void* m_links_m_data;
+    int32_t m_links_m_size;
 };
 
-void LinkSolver::hclCompressibleLinkConstraintSet_apply(SolverInput* input, void* unused1, void* unused2, float weight)
+void hclCompressibleLinkConstraintSet::hclCompressibleLinkConstraintSet_apply(hclSimClothInstance* input, void* unused1, void* unused2, float weight)
 {
     if (weight > 0.0f)
     {
-        void* positions = input->unknown18;
-        void* buffers = input->unknown10->unknown38;
+        void* positions = input->m_particlePositions_m_data;
+        void* buffers = input->m_simClothData->m_particleDatas_m_data;
 
         // HK_TIME_CODE_BLOCK(name, HK_NULL)
         hkMonitorStream* timerStream = hkMonitorStream::getInstancePtr();
         hkTimerIntern(*timerStream, "TtSolve Compressible Links");
         hkTimeFunctionHelper timer(timerStream);
 
-        solveCompressibleLinkBatch(unknown28, positions, buffers, unknown20, weight);
+        solveCompressibleLinkBatch(m_links_m_size, positions, buffers, m_links_m_data, weight);
     }
 }

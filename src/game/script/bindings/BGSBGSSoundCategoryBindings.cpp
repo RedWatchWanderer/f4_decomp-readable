@@ -13,11 +13,11 @@
 // @f4 0x1413b78d0
 namespace ns_GameScript_mem_SoundCategory_Pause {
 struct EventSource;
-struct SourceScope {
-    uint64_t unk00;
+struct BSSoundCategoryHandle {
+    uint64_t pCategory;
 };
-void BSSoundCategoryHandle_ctor(SourceScope* scope, EventSource* source);
-void BSSoundCategoryHandle_Pause(SourceScope* scope, void* a, void* b);
+void BSSoundCategoryHandle_ctor(BSSoundCategoryHandle* scope, EventSource* source);
+void BSSoundCategoryHandle_Pause(BSSoundCategoryHandle* scope, void* a, void* b);
 
 struct SourceOwnerBase {
     uint64_t unk00;
@@ -37,7 +37,7 @@ struct SourceOwner : SourceOwnerBase, EventSource {
 
 // Opens a scope on owner's event source and fires it with no arguments.
 void GameScript_mem_SoundCategory_Pause(void* unused1, void* unused2, SourceOwner* owner) {
-    SourceScope scope;
+    BSSoundCategoryHandle scope;
     BSSoundCategoryHandle_ctor(&scope, owner);
     BSSoundCategoryHandle_Pause(&scope, 0, 0);
 }
@@ -210,17 +210,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -259,17 +259,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -282,7 +282,7 @@ NativeFunction* BSScript_NativeFunction1_BGSSoundCategory_void_float_ctor(Native
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
-		ParamArray& kArray = apThis->kParams;
+		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(4);
 	}
 	return apThis;
@@ -378,34 +378,34 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t
 
 // @f4 0x1413b8150
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory {
-struct BSScriptValue;
+struct Variable;
 
-extern "C" void BSScript_Variable_Assign(BSScriptValue* self, const BSScriptValue* other);
-extern "C" void BSScript_Variable_Cleanup(BSScriptValue* self);
+extern "C" void BSScript_Variable_Assign(Variable* self, const Variable* other);
+extern "C" void BSScript_Variable_Cleanup(Variable* self);
 
 // A 16-byte script value: the first word is the tagged representation (a small
 // immediate value or a tagged pointer) and the second the payload that the tag
 // describes.  The destructor and the assignment are the engine's own routines.
 // src: reasoned name (tagged script value, tagged-immediate shape in the code)
-struct BSScriptValue {
+struct Variable {
     union {
         uint64_t representation;
-        uint32_t type;
+        uint32_t VarType_uData_eRawType;
     };
     void* payload;
 
-    BSScriptValue() {
+    Variable() {
         representation = 0;
-        type = 0;
+        VarType_uData_eRawType = 0;
         payload = 0;
     }
 
-    BSScriptValue& operator=(const BSScriptValue& other) {
+    Variable& operator=(const Variable& other) {
         BSScript_Variable_Assign(this, &other);
         return *this;
     }
 
-    void swap(BSScriptValue& other) {
+    void swap(Variable& other) {
         uint64_t tag = representation;
         uint64_t otherTag = other.representation;
         other.representation = tag;
@@ -416,13 +416,13 @@ struct BSScriptValue {
         other.payload = data;
     }
 
-    ~BSScriptValue() { BSScript_Variable_Cleanup(this); }
+    ~Variable() { BSScript_Variable_Cleanup(this); }
 };
 
 extern "C" void* BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(void* a1, void* a4, float value);
 extern "C" void atexit_atonexit(void* registration);
 
-extern "C" BSScriptValue BSScript_Variable_QNoneValue_noneVar;
+extern "C" Variable BSScript_Variable_QNoneValue_noneVar;
 extern "C" uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 extern "C" uint8_t atexit_BSScript_Variable_QNoneValue_noneVar_address;
 
@@ -431,7 +431,7 @@ typedef void (*VisitFunc)(void* context, int mode, void* hit, float value);
 // Looks the hit up, reports it through the visitor and hands the caller a copy
 // of the cached script value.
 extern "C" bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory(void* arSelf, VisitFunc visit, float value, void* apVM, int mode,
-                              BSScriptValue* out) {
+                              Variable* out) {
     bool ok = true;
     void* hit = BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(arSelf, apVM, value);
     if (hit)
@@ -441,11 +441,11 @@ extern "C" bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory(v
 
     if ((BSScript_Variable_QNoneValue_local_static_guard & 1) == 0) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        new (&BSScript_Variable_QNoneValue_noneVar) BSScriptValue();
+        new (&BSScript_Variable_QNoneValue_noneVar) Variable();
         atexit_atonexit(&atexit_BSScript_Variable_QNoneValue_noneVar_address);
     }
 
-    BSScriptValue temp;
+    Variable temp;
     temp = BSScript_Variable_QNoneValue_noneVar;
     temp.swap(*out);
     return ok;

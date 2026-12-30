@@ -71,7 +71,7 @@ struct __declspec(align(16)) hkBlockStream {
         unkF0, unkF8;
 };
 
-struct __declspec(align(16)) hkBlockStreamBaseLinkedRange {
+struct __declspec(align(16)) LinkedRange {
     uint64_t unk00, unk08, m_motion, unk18;
 };
 
@@ -107,7 +107,7 @@ public:
     hkBlockStream<hkCommand> m_commandBlockStream;
     hkBlockStreamCommandWriter* m_commandWriter;
     hknpCommandGrid* m_commandGrid;
-    hkBlockStreamBaseLinkedRange m_currentGridEntryRange;
+    LinkedRange m_currentGridEntryRange;
     int m_currentGridEntryDebug;
 };
 
@@ -808,7 +808,7 @@ namespace hkcdGsk {
 
 
 
-struct hknpInplaceTriangleShapePlaceholder
+struct hknpInplaceTriangleShape
 {
     __m128 m_vec00; __m128 m_vec01; __m128 m_vec02; __m128 m_vec03;
     __m128 m_vec04; __m128 m_vec05; __m128 m_vec06; __m128 m_vec07;
@@ -848,8 +848,8 @@ public:
     hknpContactSolverType::Enum m_contactSolverType;
     unsigned int unk044;
     unsigned __int64 unk048;
-    hknpInplaceTriangleShapePlaceholder m_triangleShapePrototype0;
-    hknpInplaceTriangleShapePlaceholder m_triangleShapePrototype1;
+    hknpInplaceTriangleShape m_triangleShapePrototype0;
+    hknpInplaceTriangleShape m_triangleShapePrototype1;
     void* m_triangleShapePrototypePtr0;
     void* m_triangleShapePrototypePtr1;
     hknpDeactivationThreadData* m_deactivationData;

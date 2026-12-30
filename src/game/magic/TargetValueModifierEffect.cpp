@@ -225,12 +225,12 @@ ValueModifierEffect *TargetValueModifierEffect_Instantiate(MagicTarget *target, 
 
 // @f4 0x140c880d0
 namespace ns_TargetValueModifierEffect_CheckTarget {
-struct Object;
+struct CheckTargetArgs;
 struct Result0;
 
-struct Object
+struct CheckTargetArgs
 {
-	unsigned __int64 u0;
+	unsigned __int64 pTarget;
 };
 
 struct Result0
@@ -240,13 +240,13 @@ struct Result0
 };
 
 Result0* MagicTarget_GetTargetAsActor(unsigned __int64);
-unsigned char ValueModifierEffect_CheckTarget(Object*);
+unsigned char ValueModifierEffect_CheckTarget(CheckTargetArgs*);
 unsigned short Actor_GetLevel(Result0*);
-unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, Object*);
+unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, CheckTargetArgs*);
 
-unsigned char TargetValueModifierEffect_CheckTarget(Object* apThis)
+unsigned char TargetValueModifierEffect_CheckTarget(CheckTargetArgs* apThis)
 {
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->pTarget;
 	if (v0)
 	{
 	Result0* targetAsActor = MagicTarget_GetTargetAsActor(v0);
@@ -452,13 +452,13 @@ class MagicTarget;
 class CombatManagerLike;
 
 // src: reasoned layout from this function: the object AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2 gives (a kind byte at +0x24; 0x16 is the kind)
-struct CalmPackage {
+struct TESPackage {
     uint8_t unk00[0x24];
-    uint8_t kind;   // 24
+    uint8_t PackData_cPackType;   // 24
 };
 
 // src: RTTI (.?AVActor@@); fields from this function; slot 256 is called when +0x328 is set
-class CalmTargetActor {
+class Actor {
 public:
     virtual void v000();
     virtual void v001();
@@ -719,39 +719,39 @@ public:
     virtual void v256();
 
     uint8_t unk008[0x2f8];
-    void* unk300;   // 300
+    void* pCurrentProcess;   // 300
     uint8_t unk308[0x20];
-    void* unk328;   // 328
+    void* pCombatController;   // 328
 };
 
 // src: RTTI (.?AVCalmEffect@@, an ActiveEffect); fields from this function
-struct CalmEffectView {
+struct CalmEffect {
     uint8_t unk00[0x58];
-    MagicTarget* target;   // 58
+    MagicTarget* pTarget;   // 58
 };
 
 extern CombatManagerLike* BSTSingletonSDMBase_pinstanceS_CombatManager;                                 // the manager told about the actor
-CalmTargetActor* MagicTarget_GetTargetAsActor(MagicTarget* target);                     // the target's actor
-void CombatManager_StopCombatWithActor(CombatManagerLike* manager, CalmTargetActor* actor);  // tells the manager about the actor
-bool Actor_IsFleeing(CalmTargetActor* actor);                              // a state test
-CalmPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(void* value);                                 // the actor's current package
-void Actor_EndInterruptPackage(CalmTargetActor* actor, uint32_t value);              // an actor update
-void TargetValueModifierEffect_Start(CalmEffectView* effect);                              // the base effect's step
+Actor* MagicTarget_GetTargetAsActor(MagicTarget* target);                     // the target's actor
+void CombatManager_StopCombatWithActor(CombatManagerLike* manager, Actor* actor);  // tells the manager about the actor
+bool Actor_IsFleeing(Actor* actor);                              // a state test
+TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(void* value);                                 // the actor's current package
+void Actor_EndInterruptPackage(Actor* actor, uint32_t value);              // an actor update
+void TargetValueModifierEffect_Start(CalmEffect* effect);                              // the base effect's step
 
 // src: RTTI (slot 22 of CalmEffect's vtable); the function's name is not known. For a target actor with +0x328 set,
 // calls its slot 256 and tells BSTSingletonSDMBase_pinstanceS_CombatManager; otherwise, with +0x300 set, the state test passing and a kind-0x16
 // package, updates the actor with 0. Then runs the base step.
-void CalmEffect_Start(CalmEffectView* effect)
+void CalmEffect_Start(CalmEffect* effect)
 {
-    if (effect->target) {
-        CalmTargetActor* actor = MagicTarget_GetTargetAsActor(effect->target);
+    if (effect->pTarget) {
+        Actor* actor = MagicTarget_GetTargetAsActor(effect->pTarget);
         if (actor) {
-            if (actor->unk328) {
+            if (actor->pCombatController) {
                 actor->v256();
                 CombatManager_StopCombatWithActor(BSTSingletonSDMBase_pinstanceS_CombatManager, actor);
-            } else if (actor->unk300 && Actor_IsFleeing(actor)) {
-                CalmPackage* package = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(actor->unk300);
-                if (package && package->kind == 0x16) {
+            } else if (actor->pCurrentProcess && Actor_IsFleeing(actor)) {
+                TESPackage* package = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(actor->pCurrentProcess);
+                if (package && package->PackData_cPackType == 0x16) {
                     Actor_EndInterruptPackage(actor, 0);
                 }
             }
@@ -774,14 +774,14 @@ namespace ns_FrenzyEffect_Start {
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void TargetValueModifierEffect_Start(void* self);
 
-struct Cls {
+struct FrenzyEffect {
     uint8_t unk00[0x58];
-    void* ptr58;
+    void* pTarget;
 };
 
-extern "C" void FrenzyEffect_Start(Cls* self)
+extern "C" void FrenzyEffect_Start(FrenzyEffect* self)
 {
-    void* p = self->ptr58;
+    void* p = self->pTarget;
     if (p != nullptr) {
         void* r = MagicTarget_GetTargetAsActor(p);
         if (r != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x328) != nullptr) {

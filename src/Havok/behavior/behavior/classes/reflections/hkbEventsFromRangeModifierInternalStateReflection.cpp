@@ -51,16 +51,16 @@ void* getVtablehkbEventsFromRangeModifierInternalState()
 
 // @f4 0x141de3270
 namespace ns_hkbEventsFromRangeModifierInternalState_ctor {
-struct Object;
+struct hkbEventsFromRangeModifierInternalState;
 
-struct Object
+struct hkbEventsFromRangeModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbEventsFromRangeModifierInternalState_vftable[];
 
-Object* hkbEventsFromRangeModifierInternalState_ctor(Object* apArg1)
+hkbEventsFromRangeModifierInternalState* hkbEventsFromRangeModifierInternalState_ctor(hkbEventsFromRangeModifierInternalState* apArg1)
 {
     apArg1->m0 = hkbEventsFromRangeModifierInternalState_vftable;
     return apArg1;
@@ -83,26 +83,26 @@ public:
 extern Object hkContainerHeapAllocator_s_alloc;
 extern char hkBaseObject_vftable;
 
-struct LocalObject {
+struct hkbEventsFromRangeModifierInternalState {
     const void* const* vtable;
     uint64_t unk08;
-    void* data;
-    uint32_t unk18;
-    int32_t count;
+    void* m_wasActiveInPreviousFrame_m_data;
+    uint32_t m_wasActiveInPreviousFrame_m_size;
+    int32_t m_wasActiveInPreviousFrame_m_capacityAndFlags;
 };
 
-void hkbEventsFromRangeModifierInternalState_dtor(LocalObject* buffer)
+void hkbEventsFromRangeModifierInternalState_dtor(hkbEventsFromRangeModifierInternalState* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk18 = 0;
+    int32_t count = buffer->m_wasActiveInPreviousFrame_m_capacityAndFlags;
+    buffer->m_wasActiveInPreviousFrame_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count) & 0x3fffffffu;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_wasActiveInPreviousFrame_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_wasActiveInPreviousFrame_m_data = 0;
+    buffer->m_wasActiveInPreviousFrame_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     buffer->vtable = reinterpret_cast<const void* const*>(&hkBaseObject_vftable);
 }
 }   // namespace ns_hkbEventsFromRangeModifierInternalState_dtor

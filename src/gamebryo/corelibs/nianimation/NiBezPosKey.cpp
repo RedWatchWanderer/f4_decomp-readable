@@ -388,15 +388,15 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(HeapManager* manager, int* initState);
 void MemoryManager_Deallocate(HeapManager* manager, void* block, bool aligned);
 
-struct HeapObject
+struct NiBezPosKey
 {
-    int unk00;
+    int m_fTime;
 
     void* NiBezPosKey_vector_deleting_dtor(unsigned int flags);
 };
 
 // Frees the object (or the array block that starts 4 bytes before it) on the game heap and returns the block.
-void* HeapObject::NiBezPosKey_vector_deleting_dtor(unsigned int flags)
+void* NiBezPosKey::NiBezPosKey_vector_deleting_dtor(unsigned int flags)
 {
     if (flags & 2)
     {

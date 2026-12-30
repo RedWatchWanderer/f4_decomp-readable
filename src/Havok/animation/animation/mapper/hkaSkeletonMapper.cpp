@@ -16,9 +16,9 @@
 
 // @f4 0x141873340
 namespace ns_hkaSkeletonMapper_ctor_hkaSkeletonMapperData {
-struct Object;
+struct hkaSkeletonMapper;
 
-struct Object
+struct hkaSkeletonMapper
 {
     void* m0; // +0x0
     unsigned int m8; // +0x8
@@ -30,7 +30,7 @@ extern unsigned char hkaSkeletonMapper_vftable[];
 void hkaSkeletonMapperData_operator_assign(void*, void*);
 void hkaSkeletonMapperData_ctor(void*, void*);
 
-void* hkaSkeletonMapper_ctor(Object* apArg1, void* apArg2)
+void* hkaSkeletonMapper_ctor(hkaSkeletonMapper* apArg1, void* apArg2)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkaSkeletonMapper_vftable;
@@ -148,16 +148,16 @@ void hkaSkeletonMapper::mapPoseLocalSpace(
 
 // @f4 0x1418742f0
 namespace ns_hkaSkeletonMapper_mapPose_hkaPose {
-struct Object;
+struct hkaSkeletonMapper;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct hkaSkeletonMapper
 {
     uint8_t pad0[0xb4];
-    int mb4; // +0xb4
+    int m_mapping_m_mappingType; // +0xb4
 };
 
 struct Object2
@@ -180,16 +180,16 @@ struct Object5
     void* m0; // +0x0
 };
 
-void hkaSkeletonMapper_mapPose_hkQsTransformf(Object*, void*, void*, void*, int);
-void hkaSkeletonMapper_mapPoseLocalSpace(Object*, void*, void*, int);
+void hkaSkeletonMapper_mapPose_hkQsTransformf(hkaSkeletonMapper*, void*, void*, void*, int);
+void hkaSkeletonMapper_mapPoseLocalSpace(hkaSkeletonMapper*, void*, void*, int);
 Object3* hkaPose_getSyncedPoseLocalSpace(void*);
 Object2* hkaPose_getSyncedPoseModelSpace(void*, void*, void*, int);
 Object5* hkaPose_accessSyncedPoseLocalSpace(void*);
 Object4* hkaPose_accessSyncedPoseModelSpace(void*);
 
-void hkaSkeletonMapper_mapPose_hkaPose(Object* apArg1, void* apArg2, void* apArg3, int apArg4)
+void hkaSkeletonMapper_mapPose_hkaPose(hkaSkeletonMapper* apArg1, void* apArg2, void* apArg3, int apArg4)
 {
-    if (apArg1->mb4 == 0)
+    if (apArg1->m_mapping_m_mappingType == 0)
     {
         Object2* result = (Object2*)(hkaPose_getSyncedPoseModelSpace(apArg2, apArg2, apArg3, apArg4));
         void* value2 = result->m0;
@@ -200,7 +200,7 @@ void hkaSkeletonMapper_mapPose_hkaPose(Object* apArg1, void* apArg2, void* apArg
     }
     else
     {
-        if (apArg1->mb4 == 1)
+        if (apArg1->m_mapping_m_mappingType == 1)
         {
             Object3* result5 = hkaPose_getSyncedPoseLocalSpace(apArg2);
             void* value8 = result5->m0;
@@ -213,9 +213,9 @@ void hkaSkeletonMapper_mapPose_hkaPose(Object* apArg1, void* apArg2, void* apArg
 
 // @f4 0x1418743a0
 namespace ns_hkaSkeletonMapper_mapExtractedMotion {
-struct Object;
+struct hkaSkeletonMapper;
 
-struct Object
+struct hkaSkeletonMapper
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
@@ -225,7 +225,7 @@ struct Object
 
 void hkaSkeletonMapper_setMulWithScaling(int, void*, void*, void*);
 
-void hkaSkeletonMapper_mapExtractedMotion(Object* apArg1, void* apArg2, void* apArg3)
+void hkaSkeletonMapper_mapExtractedMotion(hkaSkeletonMapper* apArg1, void* apArg2, void* apArg3)
 {
     hkaSkeletonMapper_setMulWithScaling(apArg1->mb4, apArg3, &apArg1->m80, apArg2);
 }
@@ -669,14 +669,14 @@ ChainMapping* hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_ChainMapping(hkMe
 
 // @f4 0x141877010
 namespace ns_hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_PartitionMappingRange {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_PartitionMappingRange(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_PartitionMappingRange(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);
@@ -761,15 +761,15 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
 
-struct Element {
+struct Partition {
     char bytes[0x10];
 };
 
 // src: PC_PDB_2019 0x1418771a0 (hkDeallocateStack<hkaSkeleton::Partition>)
 // Frees a stack (LIFO) allocation of n elements: pops it when it is the top block, otherwise the slow path.
-void hkDeallocateStack_hkaSkeleton_Partition(Element* ptr, int n)
+void hkDeallocateStack_hkaSkeleton_Partition(Partition* ptr, int n)
 {
-    int numBytes = (n * (int)sizeof(Element) + 127) & ~127;
+    int numBytes = (n * (int)sizeof(Partition) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hkaSkeleton_Partition
@@ -1288,17 +1288,17 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141877dd0
 namespace ns_hkArrayBase_hkaSkeleton_Partition_pushBack {
-struct Object
+struct Partition
 {
-    uint64_t unk00;
-    uint16_t unk08;
-    uint16_t unk0a;
+    uint64_t m_name;
+    uint16_t m_startBoneIndex;
+    uint16_t m_numBones;
     uint32_t unk0c;
 };
 
 struct EntryArray
 {
-    Object* data;
+    Partition* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -1306,17 +1306,17 @@ struct EntryArray
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 void hkStringPtr_ctor_2(void*,void*);
 
-void hkArrayBase_hkaSkeleton_Partition_pushBack(EntryArray* array, void* lock, const Object* entry)
+void hkArrayBase_hkaSkeleton_Partition_pushBack(EntryArray* array, void* lock, const Partition* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0x10);
 
-    Object* slot = &array->data[array->size];
+    Partition* slot = &array->data[array->size];
     if (slot != 0)
     {
         hkStringPtr_ctor_2((void*)slot, (void*)entry);
-        slot->unk08 = entry->unk08;
-        slot->unk0a = entry->unk0a;
+        slot->m_startBoneIndex = entry->m_startBoneIndex;
+        slot->m_numBones = entry->m_numBones;
     }
 
     array->size++;
@@ -1713,17 +1713,17 @@ hkArrayBase<hkaSkeletonMapperData::SimpleMapping>& hkArrayBase<hkaSkeletonMapper
 
 // @f4 0x141878330
 namespace ns_hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack {
-struct Object
+struct Partition
 {
-    uint64_t unk00;
-    uint16_t unk08;
-    uint16_t unk0a;
+    uint64_t m_name;
+    uint16_t m_startBoneIndex;
+    uint16_t m_numBones;
     uint32_t unk0c;
 };
 
 struct EntryArray
 {
-    Object* data;
+    Partition* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -1733,17 +1733,17 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 void hkStringPtr_ctor_2(void*,void*);
 
-void hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack(EntryArray* array, const Object* entry)
+void hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack(EntryArray* array, const Partition* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x10);
 
-    Object* slot = &array->data[array->size];
+    Partition* slot = &array->data[array->size];
     if (slot != 0)
     {
         hkStringPtr_ctor_2((void*)slot, (void*)entry);
-        slot->unk08 = entry->unk08;
-        slot->unk0a = entry->unk0a;
+        slot->m_startBoneIndex = entry->m_startBoneIndex;
+        slot->m_numBones = entry->m_numBones;
     }
 
     ++array->size;

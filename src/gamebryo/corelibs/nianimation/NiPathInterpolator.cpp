@@ -39,17 +39,17 @@ void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool a
 void NiKeyBasedInterpolator_ctor(void* object);
 void NiPathInterpolator_CopyMembers(void* self, void* clone, void* process);
 
-struct Interpolator_141c21070
+struct NiPathInterpolator
 {
     void* vptr;
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
-    uint16_t flags;
+    uint16_t m_uFlags;
     uint16_t unk1a;
-    uint32_t unk1c;
-    uint32_t unk20;
+    uint32_t m_uiLastPathIdx;
+    uint32_t m_uiLastPctIdx;
     uint32_t unk24;
     uint32_t unk28;
     uint32_t unk2c;
@@ -57,21 +57,21 @@ struct Interpolator_141c21070
     uint32_t unk34;
     uint32_t unk38;
     uint32_t unk3c;
-    float unk40;
-    uint32_t unk44;
-    uint32_t unk48;
-    uint16_t unk4c;
+    float m_fTotalLength;
+    uint32_t m_fMaxBankAngle;
+    uint32_t m_fSmoothing;
+    uint16_t m_sFollowAxis;
     uint16_t unk4e;
-    uint32_t unk50;
-    uint32_t unk54;
-    uint32_t unk58;
-    uint32_t unk5c;
-    uint32_t unk60;
-    uint32_t unk64;
-    float unk68;
-    float unk6c;
-    float unk70;
-    uint32_t unk74;
+    uint32_t m_fMaxCurvature;
+    uint32_t m_eBankDir;
+    uint32_t m_kRotation_m_fW;
+    uint32_t m_kRotation_m_fX;
+    uint32_t m_kRotation_m_fY;
+    uint32_t m_kRotation_m_fZ;
+    float m_kPosition_x;
+    float m_kPosition_y;
+    float m_kPosition_z;
+    uint32_t m_fLastTime;
 };
 
 struct AllocationContextScope_141c21070
@@ -91,7 +91,7 @@ struct AllocationContextScope_141c21070
 };
 
 // src: PC_PDB_2019 0x141c21070
-Interpolator_141c21070* NiPathInterpolator_CreateClone(Interpolator_141c21070* self, void* process)
+NiPathInterpolator* NiPathInterpolator_CreateClone(NiPathInterpolator* self, void* process)
 {
     AllocationContextScope_141c21070 scope;
     scope.Enter(0x74);
@@ -99,38 +99,38 @@ Interpolator_141c21070* NiPathInterpolator_CreateClone(Interpolator_141c21070* s
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    Interpolator_141c21070* clone = (Interpolator_141c21070*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x78, 0, false);
+    NiPathInterpolator* clone = (NiPathInterpolator*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x78, 0, false);
     if (clone != 0)
     {
         NiKeyBasedInterpolator_ctor(clone);
         clone->vptr = NiPathInterpolator_vftable;
-        (&clone->flags)[0] = 0;
+        (&clone->m_uFlags)[0] = 0;
         clone->unk28 = 0;
         clone->unk2c = 0;
         clone->unk30 = 0;
         clone->unk34 = 0;
-        clone->unk58 = NiInterpolator_INVALID_QUATERNION;
-        clone->unk5c = NiInterpolator_INVALID_QUATERNION_m_fX;
-        clone->unk60 = NiInterpolator_INVALID_QUATERNION_m_fY;
-        clone->unk64 = NiInterpolator_INVALID_QUATERNION_m_fZ;
-        clone->unk68 = NiInterpolator_INVALID_POINT3;
-        clone->unk6c = NiInterpolator_INVALID_POINT3_y;
-        clone->unk70 = NiInterpolator_INVALID_POINT3_z;
-        (&clone->flags)[0] = 0;
-        clone->unk1c = 0;
-        clone->unk20 = 0;
-        (&clone->flags)[0] &= 0xffcb;
-        clone->unk44 = 0;
-        clone->unk48 = 0;
-        clone->unk54 = 1;
-        clone->unk4c = 0;
-        (&clone->flags)[0] &= 0xffbf;
-        (&clone->flags)[0] |= 2;
-        clone->unk50 = 0;
+        clone->m_kRotation_m_fW = NiInterpolator_INVALID_QUATERNION;
+        clone->m_kRotation_m_fX = NiInterpolator_INVALID_QUATERNION_m_fX;
+        clone->m_kRotation_m_fY = NiInterpolator_INVALID_QUATERNION_m_fY;
+        clone->m_kRotation_m_fZ = NiInterpolator_INVALID_QUATERNION_m_fZ;
+        clone->m_kPosition_x = NiInterpolator_INVALID_POINT3;
+        clone->m_kPosition_y = NiInterpolator_INVALID_POINT3_y;
+        clone->m_kPosition_z = NiInterpolator_INVALID_POINT3_z;
+        (&clone->m_uFlags)[0] = 0;
+        clone->m_uiLastPathIdx = 0;
+        clone->m_uiLastPctIdx = 0;
+        (&clone->m_uFlags)[0] &= 0xffcb;
+        clone->m_fMaxBankAngle = 0;
+        clone->m_fSmoothing = 0;
+        clone->m_eBankDir = 1;
+        clone->m_sFollowAxis = 0;
+        (&clone->m_uFlags)[0] &= 0xffbf;
+        (&clone->m_uFlags)[0] |= 2;
+        clone->m_fMaxCurvature = 0;
         *(uint64_t*)&clone->unk38 = 0;
-        clone->unk40 = -1.0f;
-        (&clone->flags)[0] |= 1;
-        clone->unk74 = 0xff7fffff;
+        clone->m_fTotalLength = -1.0f;
+        (&clone->m_uFlags)[0] |= 1;
+        clone->m_fLastTime = 0xff7fffff;
     }
     else
     {
@@ -374,43 +374,43 @@ struct SharedObject_141c214a0
     int32_t unk20;
 };
 
-struct TargetObject_141c214a0
+struct NiPathInterpolator
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint16_t flags;
+    uint16_t m_uFlags;
     uint16_t unk1a;
-    uint32_t unk1c;
+    uint32_t m_uiLastPathIdx;
     uint64_t unk20;
-    SharedObject_141c214a0* first;
-    SharedObject_141c214a0* second;
-    uint64_t unk38;
-    float value40;
-    uint32_t unk44;
+    SharedObject_141c214a0* m_spPathData;
+    SharedObject_141c214a0* m_spPctData;
+    uint64_t m_pfPartialLength;
+    float m_fTotalLength;
+    uint32_t m_fMaxBankAngle;
     uint64_t unk48;
-    float value50;
+    float m_fMaxCurvature;
 };
 
 typedef float (*ValueFn_141c214a0)(void* context, int32_t arg);
 
 extern void* NiAnimationKey_ms_curves_6;
 
-void NiKeyBasedInterpolator_LinkObject(TargetObject_141c214a0* object, void* source);
+void NiKeyBasedInterpolator_LinkObject(NiPathInterpolator* object, void* source);
 SharedObject_141c214a0* NiStream_GetObjectFromLinkID(void* source);
-float NiPathInterpolator_GetTotalPathLength(TargetObject_141c214a0* object);
+float NiPathInterpolator_GetTotalPathLength(NiPathInterpolator* object);
 
-void NiPathInterpolator_LinkObject(TargetObject_141c214a0* object, void* source)
+void NiPathInterpolator_LinkObject(NiPathInterpolator* object, void* source)
 {
     NiKeyBasedInterpolator_LinkObject(object, source);
 
     SharedObject_141c214a0* first = NiStream_GetObjectFromLinkID(source);
-    SharedObject_141c214a0* oldFirst = object->first;
+    SharedObject_141c214a0* oldFirst = object->m_spPathData;
     if (oldFirst != first)
     {
         if (first != 0)
             _InterlockedIncrement(&first->refCount);
-        object->first = first;
+        object->m_spPathData = first;
         if (oldFirst != 0)
         {
             long remaining = _InterlockedDecrement(&oldFirst->refCount);
@@ -420,12 +420,12 @@ void NiPathInterpolator_LinkObject(TargetObject_141c214a0* object, void* source)
     }
 
     SharedObject_141c214a0* second = NiStream_GetObjectFromLinkID(source);
-    SharedObject_141c214a0* oldSecond = object->second;
+    SharedObject_141c214a0* oldSecond = object->m_spPctData;
     if (oldSecond != second)
     {
         if (second != 0)
             _InterlockedIncrement(&second->refCount);
-        object->second = second;
+        object->m_spPctData = second;
         if (oldSecond != 0)
         {
             long remaining = _InterlockedDecrement(&oldSecond->refCount);
@@ -434,15 +434,15 @@ void NiPathInterpolator_LinkObject(TargetObject_141c214a0* object, void* source)
         }
     }
 
-    object->flags |= 1;
-    if (((uint8_t)(object->flags >> 4) & 1) != 0 && ((uint8_t)object->flags & 1) != 0)
+    object->m_uFlags |= 1;
+    if (((uint8_t)(object->m_uFlags >> 4) & 1) != 0 && ((uint8_t)object->m_uFlags & 1) != 0)
     {
         float updated = NiPathInterpolator_GetTotalPathLength(object);
-        (&object->value40)[0] = updated;
-        object->flags &= 0xfffe;
+        (&object->m_fTotalLength)[0] = updated;
+        object->m_uFlags &= 0xfffe;
     }
 
-    SharedObject_141c214a0* valueObject = object->first;
+    SharedObject_141c214a0* valueObject = object->m_spPathData;
     if (valueObject != 0)
     {
         int32_t arg = valueObject->unk10;
@@ -450,7 +450,7 @@ void NiPathInterpolator_LinkObject(TargetObject_141c214a0* object, void* source)
         if (arg != 0)
         {
             ValueFn_141c214a0 resolver = reinterpret_cast<ValueFn_141c214a0*>(&NiAnimationKey_ms_curves_6)[valueObject->unk20];
-            object->value50 = resolver(context, arg);
+            object->m_fMaxCurvature = resolver(context, arg);
         }
     }
 }
@@ -947,16 +947,16 @@ bool NiPathInterpolator_IsTransformValueSupported(const NiPathInterpolator*)
 
 // @f4 0x141c21f70
 namespace ns_NiPathInterpolator_ReplacePctKeys {
-struct Object;
+struct NiPathInterpolator;
 struct Object2;
-struct Object3;
+struct NiFloatData;
 
-struct Object
+struct NiPathInterpolator
 {
     uint8_t pad0[0x20];
-    int m20; // +0x20
+    int m_uiLastPctIdx; // +0x20
     uint8_t pad24[0xc];
-    Object3* m30; // +0x30
+    NiFloatData* m_spPctData; // +0x30
 };
 
 struct Object2
@@ -971,11 +971,11 @@ struct Object2
     unsigned char m24; // +0x24
 };
 
-struct Object3
+struct NiFloatData
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -987,9 +987,9 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiFloatData_ReplaceAnim(void*, void*, int, int);
 
-void NiPathInterpolator_ReplacePctKeys(Object* apArg1, void* apArg2, int apArg3, int apArg4)
+void NiPathInterpolator_ReplacePctKeys(NiPathInterpolator* apArg1, void* apArg2, int apArg3, int apArg4)
 {
-    if (apArg1->m30 == 0)
+    if (apArg1->m_spPctData == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -1011,19 +1011,19 @@ void NiPathInterpolator_ReplacePctKeys(Object* apArg1, void* apArg2, int apArg3,
         {
             value5 = 0;
         }
-        if ((void*)apArg1->m30 != (void*)value5)
+        if ((void*)apArg1->m_spPctData != (void*)value5)
         {
-            Object3* value7 = apArg1->m30;
+            NiFloatData* value7 = apArg1->m_spPctData;
             if (value5 != 0)
             {
-                void* value6 = apArg1->m30;
+                void* value6 = apArg1->m_spPctData;
                 _InterlockedIncrement((long*)&value5->m8);
-                value7 = (Object3*)value6;
+                value7 = (NiFloatData*)value6;
             }
-            apArg1->m30 = (Object3*)value5;
+            apArg1->m_spPctData = (NiFloatData*)value5;
             if (value7 != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&value7->m8);
+                long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
                 if (count0 == 0)
                 {
                     value7->vf1();
@@ -1031,8 +1031,8 @@ void NiPathInterpolator_ReplacePctKeys(Object* apArg1, void* apArg2, int apArg3,
             }
         }
     }
-    NiFloatData_ReplaceAnim(apArg1->m30, apArg2, apArg3, apArg4);
-    apArg1->m20 = 0;
+    NiFloatData_ReplaceAnim(apArg1->m_spPctData, apArg2, apArg3, apArg4);
+    apArg1->m_uiLastPctIdx = 0;
 }
 }   // namespace ns_NiPathInterpolator_ReplacePctKeys
 
@@ -1572,23 +1572,23 @@ namespace ns_NiPathInterpolator_SetConstantVelocityData {
 extern "C" float NiPathInterpolator_GetTotalPathLength(void* aSelf);
 
 // The object.  src: reasoned name
-struct Self
+struct NiPathInterpolator
 {
     char pad000[0x18];
-    unsigned short m_uFlags18;  // 0x18
+    unsigned short m_uFlags;  // 0x18
     char pad01A[0x26];
-    float m_f40;                // 0x40
+    float m_fTotalLength;                // 0x40
 };
 
 // Refreshes the value when the object is dirty.
 // src: reasoned name
-void NiPathInterpolator_SetConstantVelocityData(Self* self)
+void NiPathInterpolator_SetConstantVelocityData(NiPathInterpolator* self)
 {
-    if (self->m_uFlags18 & 1)
+    if (self->m_uFlags & 1)
     {
-        float* pValue = &self->m_f40;
+        float* pValue = &self->m_fTotalLength;
         *pValue = NiPathInterpolator_GetTotalPathLength(self);
-        self->m_uFlags18 &= 0xFFFE;
+        self->m_uFlags &= 0xFFFE;
     }
 }
 }   // namespace ns_NiPathInterpolator_SetConstantVelocityData
@@ -1608,7 +1608,7 @@ void CreateNS_NiPathInterpolator_Create(void)
 
 // @f4 0x141c234c0
 namespace ns_NiBinaryStreamLoad_short {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -1616,18 +1616,18 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_short(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_short(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_short
 
 // @f4 0x141c234e0
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathInterpolator {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -1635,18 +1635,18 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathInterpolator(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathInterpolator(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathInterpolator
 
 // @f4 0x141c23500
 namespace ns_NiBinaryStreamLoadEnum_NiPathInterpolator_BankDir {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -1655,12 +1655,12 @@ struct Stream
 	virtual void F4();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiPathInterpolator_BankDir(Stream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiPathInterpolator_BankDir(NiBinaryStream* apThis, void* apValue)
 {
-	apThis->iPos += apThis->Read(apValue, 4);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPathInterpolator_BankDir
 
@@ -1799,7 +1799,7 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
 
 // @f4 0x141c23580
 namespace ns_NiStreamLoadBinary_short_NiPathInterpolator {
-struct SubObject
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1807,26 +1807,26 @@ struct SubObject
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t unknown028(uint64_t value, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x398];
-    SubObject* unknown398;
+    NiBinaryStream* m_pkIstr;
 };
 
-void NiStreamLoadBinary_short(Object* object, uint64_t value)
+void NiStreamLoadBinary_short(NiStream* object, uint64_t value)
 {
-    SubObject* subObject = object->unknown398;
+    NiBinaryStream* subObject = object->m_pkIstr;
     uint64_t result = subObject->unknown028(value, 2);
-    subObject->total += result;
+    subObject->m_uiAbsoluteCurrentPos += result;
 }
 }   // namespace ns_NiStreamLoadBinary_short_NiPathInterpolator
 
 // @f4 0x141c235b0
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathInterpolator {
-struct SubObject
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1834,20 +1834,20 @@ struct SubObject
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t unknown028(uint64_t value, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x398];
-    SubObject* unknown398;
+    NiBinaryStream* m_pkIstr;
 };
 
-void NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathInterpolator(Object* object, uint64_t value)
+void NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathInterpolator(NiStream* object, uint64_t value)
 {
-    SubObject* subObject = object->unknown398;
+    NiBinaryStream* subObject = object->m_pkIstr;
     uint64_t result = subObject->unknown028(value, 2);
-    subObject->total += result;
+    subObject->m_uiAbsoluteCurrentPos += result;
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathInterpolator
 
@@ -1874,15 +1874,15 @@ void NiStreamLoadEnum_NiPathInterpolator_BankDir(char* apThis, void* apValue)
 
 // @f4 0x141c23610
 namespace ns_NiStreamSaveBinary_short_NiPathInterpolator {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveBinary_short(Object* object, void* context)
+void NiStreamSaveBinary_short(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 2);
     vo->total += value;
 }
@@ -1890,15 +1890,15 @@ void NiStreamSaveBinary_short(Object* object, void* context)
 
 // @f4 0x141c23640
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator(Object* object, void* context)
+void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 2);
     vo->total += value;
 }
@@ -1906,15 +1906,15 @@ void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathInterpolator(Object* objec
 
 // @f4 0x141c23670
 namespace ns_NiStreamSaveEnum_NiPathInterpolator_BankDir {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiPathInterpolator_BankDir(Object* object, void* context)
+void NiStreamSaveEnum_NiPathInterpolator_BankDir(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -1922,7 +1922,7 @@ void NiStreamSaveEnum_NiPathInterpolator_BankDir(Object* object, void* context)
 
 // @f4 0x141c236d0
 namespace ns_NiPosData_ctor {
-struct Object
+struct NiPosData
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -1933,9 +1933,9 @@ struct Object
 	unsigned char u24;
 };
 extern void* NiPosData_vftable[];
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(NiPosData* apThis);
 
-Object* NiPosData_ctor(Object* apThis)
+NiPosData* NiPosData_ctor(NiPosData* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiPosData_vftable;
@@ -2057,15 +2057,15 @@ const NiRTTI* NiPosData::GetRTTI() const
 
 // @f4 0x141c23a70
 namespace ns_NiPathInterpolator_GetSmoothing {
-struct Self {
+struct NiPathInterpolator {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
-    float value;
+    float m_fSmoothing;
 };
 
 // src: reasoned - float accessor at offset 0x48
-float NiPathInterpolator_GetSmoothing(Self* self)
+float NiPathInterpolator_GetSmoothing(NiPathInterpolator* self)
 {
-    return self->value;
+    return self->m_fSmoothing;
 }
 }   // namespace ns_NiPathInterpolator_GetSmoothing
 
@@ -2123,21 +2123,21 @@ void NiPointer_NiPosData_Release(void*, RefCounted* obj)
 namespace ns_NiPathInterpolator_SetAllowFlip {
 // NiPathInterpolator_SetAllowFlip: sets or clears flag 0x4 of the 16-bit flags at +0x18.
 // src: reasoned (name unknown)
-struct Object {
+struct NiPathInterpolator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint16_t flags;  // 18
+    uint16_t m_uFlags;  // 18
 
     void NiPathInterpolator_SetAllowFlip(bool a_set);
 };
 
-void Object::NiPathInterpolator_SetAllowFlip(bool a_set)
+void NiPathInterpolator::NiPathInterpolator_SetAllowFlip(bool a_set)
 {
     if (a_set) {
-        flags |= 0x4;
+        m_uFlags |= 0x4;
     } else {
-        flags &= ~0x4;
+        m_uFlags &= ~0x4;
     }
 }
 }   // namespace ns_NiPathInterpolator_SetAllowFlip
@@ -2146,37 +2146,37 @@ void Object::NiPathInterpolator_SetAllowFlip(bool a_set)
 namespace ns_NiPathInterpolator_SetBank {
 // NiPathInterpolator_SetBank: sets or clears flag 0x8 of the 16-bit flags at +0x18.
 // src: reasoned (name unknown)
-struct Object {
+struct NiPathInterpolator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint16_t flags;  // 18
+    uint16_t m_uFlags;  // 18
 
     void NiPathInterpolator_SetBank(bool a_set);
 };
 
-void Object::NiPathInterpolator_SetBank(bool a_set)
+void NiPathInterpolator::NiPathInterpolator_SetBank(bool a_set)
 {
     if (a_set) {
-        flags |= 0x8;
+        m_uFlags |= 0x8;
     } else {
-        flags &= ~0x8;
+        m_uFlags &= ~0x8;
     }
 }
 }   // namespace ns_NiPathInterpolator_SetBank
 
 // @f4 0x141c23b10
 namespace ns_NiPathInterpolator_SetBankDir {
-struct Object
+struct NiPathInterpolator
 {
     uint8_t unk00[0x54];
-    uint32_t value; // 0x54
+    uint32_t m_eBankDir; // 0x54
 };
 
 // Sets the 32-bit field at offset 0x54.
-void NiPathInterpolator_SetBankDir(Object* object, uint32_t value)
+void NiPathInterpolator_SetBankDir(NiPathInterpolator* object, uint32_t value)
 {
-    object->value = value;
+    object->m_eBankDir = value;
 }
 }   // namespace ns_NiPathInterpolator_SetBankDir
 
@@ -2191,18 +2191,18 @@ void NiTFlags_unsigned_short_NiPathInterpolator_SetBit(uint16_t* value, bool ena
 
 // @f4 0x141c23b40
 namespace ns_NiPathInterpolator_SetBit {
-struct Object
+struct NiPathInterpolator
 {
     uint8_t unknown000[0x18];
-    uint16_t unknown018;
+    uint16_t m_uFlags;
 };
 
-void NiPathInterpolator_SetBit(Object* object, bool set, uint16_t mask)
+void NiPathInterpolator_SetBit(NiPathInterpolator* object, bool set, uint16_t mask)
 {
     if (set)
-        object->unknown018 |= mask;
+        object->m_uFlags |= mask;
     else
-        object->unknown018 &= ~mask;
+        object->m_uFlags &= ~mask;
 }
 }   // namespace ns_NiPathInterpolator_SetBit
 
@@ -2210,21 +2210,21 @@ void NiPathInterpolator_SetBit(Object* object, bool set, uint16_t mask)
 namespace ns_NiPathInterpolator_SetCVDataNeedsUpdate {
 // NiPathInterpolator_SetCVDataNeedsUpdate: sets or clears flag 0x1 of the 16-bit flags at +0x18.
 // src: reasoned (name unknown)
-struct Object {
+struct NiPathInterpolator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint16_t flags;  // 18
+    uint16_t m_uFlags;  // 18
 
     void NiPathInterpolator_SetCVDataNeedsUpdate(bool a_set);
 };
 
-void Object::NiPathInterpolator_SetCVDataNeedsUpdate(bool a_set)
+void NiPathInterpolator::NiPathInterpolator_SetCVDataNeedsUpdate(bool a_set)
 {
     if (a_set) {
-        flags |= 0x1;
+        m_uFlags |= 0x1;
     } else {
-        flags &= ~0x1;
+        m_uFlags &= ~0x1;
     }
 }
 }   // namespace ns_NiPathInterpolator_SetCVDataNeedsUpdate
@@ -2233,22 +2233,22 @@ void Object::NiPathInterpolator_SetCVDataNeedsUpdate(bool a_set)
 namespace ns_NiPathInterpolator_SetConstVelocity {
 extern "C" float NiPathInterpolator_GetTotalPathLength(void* self);
 
-struct Self
+struct NiPathInterpolator
 {
     char pad000[0x18];
     unsigned short m_uFlags;
     char pad01a[0x26];
-    float m_f40;
+    float m_fTotalLength;
 };
 
-void NiPathInterpolator_SetConstVelocity(Self* self, bool bConstVelocity)
+void NiPathInterpolator_SetConstVelocity(NiPathInterpolator* self, bool bConstVelocity)
 {
     if (bConstVelocity)
     {
         self->m_uFlags |= 0x10;
         if (self->m_uFlags & 1)
         {
-            float& f = self->m_f40;
+            float& f = self->m_fTotalLength;
             f = NiPathInterpolator_GetTotalPathLength(self);
             self->m_uFlags &= 0xFFFE;
         }

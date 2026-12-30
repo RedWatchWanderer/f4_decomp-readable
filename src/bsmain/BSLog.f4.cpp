@@ -344,16 +344,16 @@ struct Arr {
     BSTArrayBase base;
 };
 
-struct Self {
+struct LogWriteThread {
     uint8_t unk0[0x5c];
     BSSpinLock lock;
     uint32_t unk64;
-    Arr arr;
+    Arr kLogs;
 };
 
-void LogWriteThread_AddLog(Self* self, void* item) {
+void LogWriteThread_AddLog(LogWriteThread* self, void* item) {
     LockGuard guard(&self->lock);
-    Arr* arr = &self->arr;
+    Arr* arr = &self->kLogs;
     uint32_t n = arr->base.size;
     int found = -1;
     for (uint32_t i = 0; i < n && found == -1; ++i) {

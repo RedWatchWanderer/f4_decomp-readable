@@ -984,33 +984,33 @@ struct TelekinesisState {
 };
 
 // src: RTTI (.?AVTelekinesisEffect@@, an ActiveEffect); fields from this function
-struct TelekinesisEffectView {
+struct TelekinesisEffect {
     uint8_t unk00[0xa0];
-    uint32_t handle;   // A0
+    uint32_t hTargetRef;   // A0
     uint8_t unkA4[5];
-    bool unkA9;        // A9
+    bool bFirstUpdate;        // A9
 };
 
 uint32_t* ViewCasterBase_QTelekinesisPickRef(TelekinesisSource* source, uint32_t* handle);                          // gives a handle
-bool TelekinesisEffect_CreateSpring(TelekinesisEffectView* effect);                                            // a state test
+bool TelekinesisEffect_CreateSpring(TelekinesisEffect* effect);                                            // a state test
 TelekinesisState* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();                                                           // the state object
 void Actor_PlayASound(PlayerCharacter* player, uint32_t* handle, void* value, bool flag);       // hands it to the player
-void ActiveEffect_Dispel(TelekinesisEffectView* effect, uint32_t value);                           // an effect update
+void ActiveEffect_Dispel(TelekinesisEffect* effect, uint32_t value);                           // an effect update
 
 // src: RTTI (slot 22 of TelekinesisEffect's vtable); the function's name is not known. Takes a handle from
 // BSTSingletonSDMBase_pinstanceS_ViewCaster into +0xA0; when the test passes, hands the state's +0x728 value to the player and clears +0xA9,
 // otherwise updates the effect.
-void TelekinesisEffect_Start(TelekinesisEffectView* effect)
+void TelekinesisEffect_Start(TelekinesisEffect* effect)
 {
     {
         uint32_t handle;
-        effect->handle = *ViewCasterBase_QTelekinesisPickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &handle);
+        effect->hTargetRef = *ViewCasterBase_QTelekinesisPickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &handle);
         if (TelekinesisEffect_CreateSpring(effect)) {
             TelekinesisState* state = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
             if (state->unk728) {
                 Actor_PlayASound(pPlayer_2, &handle, state->unk728, true);
             }
-            effect->unkA9 = false;
+            effect->bFirstUpdate = false;
             return;
         }
     }

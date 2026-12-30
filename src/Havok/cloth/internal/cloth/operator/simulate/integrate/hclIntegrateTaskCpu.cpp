@@ -110,41 +110,41 @@ struct ParticleData {
     float friction;
 };
 
-struct SimCloth {
+struct hclSimClothData {
     void* vtable;
-    unsigned memorySizeAndFlags;
+    unsigned m_memSizeAndRefCount;
     unsigned referenceCount;
     __m128 gravity;
     const char* name;
-    float collisionTolerance;
+    float m_simulationInfo_m_subSteps;
     float subSteps;
     float totalMass;
     float minParticleRadius;
     Array<ParticleData> particles;
 };
 
-struct ClothInstance;
+struct hclSimClothInstance;
 
 struct ClothAction {
     virtual void Destroy();
     virtual void Reserved1();
     virtual void Reserved2();
     virtual void Reserved3();
-    virtual void Apply(ClothInstance* instance, float timeStep, __m128* forces);
+    virtual void Apply(hclSimClothInstance* instance, float timeStep, __m128* forces);
 };
 
-struct ClothInstance {
+struct hclSimClothInstance {
     void* vtable;
-    unsigned memorySizeAndFlags;
+    unsigned m_memSizeAndRefCount;
     unsigned referenceCount;
-    SimCloth* cloth;
+    hclSimClothData* m_simClothData;
     Array<__m128> positions;
     Array<__m128> previousPositions;
     Array<__m128> workBuffers[13];      // not read here; purpose unconfirmed
-    float timeScale;
-    float velocityScale;
+    float m_lastTimeStepUsed;
+    float m_effectiveGlobalDampingInv;
     Array<void*> constraintStates[5];   // not read here; purpose unconfirmed
-    void* world;
+    void* m_forceAccumulator;
     Array<ClothAction*> actions;
 };
 
@@ -218,11 +218,11 @@ struct VectorBlock {
     }
 };
 
-const __m128* hclSimClothInstance_getSimulationInfo(ClothInstance* instance);
+const __m128* hclSimClothInstance_getSimulationInfo(hclSimClothInstance* instance);
 
 // Advances every particle of a cloth instance by one Verlet step: applies the
 // registered actions to a scratch force array, then integrates positions.
-void hclSimulateOperator_integrateTaskCpu(void* job, void* context, ClothInstance* instance, float timeStep)
+void hclSimulateOperator_integrateTaskCpu(void* job, void* context, hclSimClothInstance* instance, float timeStep)
 {
     if (!HK_flyingcolors_cloth_hclIntegrateTaskCpu) {
         hclCheckKeycode();
@@ -233,11 +233,11 @@ void hclSimulateOperator_integrateTaskCpu(void* job, void* context, ClothInstanc
 
     static_cast<MonitorStream*>(TlsGetValue(hkMonitorStream_m_instance))->Mark("TtIntegrate");
 
-    SimCloth* cloth = instance->cloth;
+    hclSimClothData* cloth = instance->m_simClothData;
     const __m128 timeStepSquared = _mm_set1_ps(timeStep * timeStep);
     const __m128* gravity = hclSimClothInstance_getSimulationInfo(instance);
     int particleCount = instance->positions.count;
-    const __m128 velocityScale = _mm_set1_ps(instance->velocityScale);
+    const __m128 velocityScale = _mm_set1_ps(instance->m_effectiveGlobalDampingInv);
 
     // Per-particle external forces, taken from the thread's stack allocator.
     __m128* forces;

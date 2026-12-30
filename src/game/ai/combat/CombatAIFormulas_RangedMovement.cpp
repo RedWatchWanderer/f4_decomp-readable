@@ -110,7 +110,7 @@ struct Subsystem
     char field128[0x10];        // 0x128
 };
 
-struct Owner
+struct Actor
 {
     char pad00[0xd0];
     char position[0x10];        // 0xd0
@@ -121,11 +121,11 @@ struct Owner
 };
 
 bool IMovementState_CanStrafe(void* field) throw();
-bool Actor_GetMaximumAimHeadingAngles(Owner* owner, float* a, float* b) throw();
-Stats* Actor_GetCombatStyle(Owner* owner) throw();
+bool Actor_GetMaximumAimHeadingAngles(Actor* owner, float* a, float* b) throw();
+Stats* Actor_GetCombatStyle(Actor* owner) throw();
 bool Actor_IsPointInAimCone(Target* target, void* position, float radius) throw();
 
-float Owner::CombatAIFormulas_CalcStrafeChance(Target* target)
+float Actor::CombatAIFormulas_CalcStrafeChance(Target* target)
 {
     float a = 0.0f;
     float b = 0.0f;
@@ -191,12 +191,12 @@ extern "C" float real_3f800000;
 
 extern "C" float CombatAIFormulas_Interpolate(float, float, float);
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x134];
     uint32_t flags;
 };
 
-extern "C" float CombatAIFormulas_CalcCrouchChance(Cls* self)
+extern "C" float CombatAIFormulas_CalcCrouchChance(Actor* self)
 {
     void* rax = Actor_GetCombatStyle(self);
     float f = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rax) + 0xb0);

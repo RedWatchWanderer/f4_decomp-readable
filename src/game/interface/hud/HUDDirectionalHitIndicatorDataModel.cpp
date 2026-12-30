@@ -1245,19 +1245,19 @@ EventSource::EventSource()
 // @f4 0x140a28f80
 namespace ns_DirectionalHitIndicatorResultEvent_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x18.
-struct OptionalInPlaceF18 {
+struct DirectionalHitIndicatorResultEvent {
     char value[0x18];  // 00
-    bool present;       // 18
+    bool OptionalValue_hasValue;       // 18
 };
 
-void BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(OptionalInPlaceF18* optional);  // constructs the value in place
+void BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(DirectionalHitIndicatorResultEvent* optional);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceF18* DirectionalHitIndicatorResultEvent_ctor(OptionalInPlaceF18* optional)
+DirectionalHitIndicatorResultEvent* DirectionalHitIndicatorResultEvent_ctor(DirectionalHitIndicatorResultEvent* optional)
 {
-    optional->present = false;
+    optional->OptionalValue_hasValue = false;
     BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(optional);
-    optional->present = true;
+    optional->OptionalValue_hasValue = true;
     return optional;
 }
 }   // namespace ns_DirectionalHitIndicatorResultEvent_ctor
@@ -1277,9 +1277,9 @@ void* HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataMod
 namespace ns_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel_2 {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+struct HUDDirectionalHitIndicatorDataArray { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel_2(Obj* self)
+HUDDirectionalHitIndicatorDataArray* HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel_2(HUDDirectionalHitIndicatorDataArray* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
@@ -1676,34 +1676,34 @@ struct PlainHeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name. An optional BSTArray: the array and whether there is one.
-struct OptionalHeapArray {
-    PlainHeapArray array;  // 00
-    bool present;          // 18
+struct DirectionalHitIndicatorResultEvent {
+    PlainHeapArray OptionalValue;  // 00
+    bool OptionalValue_hasValue;          // 18
 };
 
 // src: reasoned name (one instance of an optional reset template). Destroys the held array (freeing its block)
 // and clears the flag.
-void DirectionalHitIndicatorResultEvent_dtor(OptionalHeapArray* optional)
+void DirectionalHitIndicatorResultEvent_dtor(DirectionalHitIndicatorResultEvent* optional)
 {
-    if (optional->present) {
-        if (optional->array.data) {
-            optional->array.Deallocate();
-            optional->array.size = 0;
+    if (optional->OptionalValue_hasValue) {
+        if (optional->OptionalValue.data) {
+            optional->OptionalValue.Deallocate();
+            optional->OptionalValue.size = 0;
         }
-        BSTArrayBase_dtor(&optional->array);
-        BSTArrayHeapAllocator_dtor(&optional->array);
-        optional->present = false;
+        BSTArrayBase_dtor(&optional->OptionalValue);
+        BSTArrayHeapAllocator_dtor(&optional->OptionalValue);
+        optional->OptionalValue_hasValue = false;
     }
 }
 }   // namespace ns_DirectionalHitIndicatorResultEvent_dtor
 
 // @f4 0x140a29650
 namespace ns_HUDDirectionalHitIndicatorDataArray_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct HUDDirectionalHitIndicatorDataArray : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(HUDDirectionalHitIndicatorDataArray* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void HUDDirectionalHitIndicatorDataArray_dtor(Arr* self)
+void HUDDirectionalHitIndicatorDataArray_dtor(HUDDirectionalHitIndicatorDataArray* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -1942,14 +1942,14 @@ void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, void* c);
 
 // A BSTArray holder: the allocator occupies offset 0, the lock at 0x10.
-class ArrayHolder : public BSTArrayHeapAllocator {
+class HUDDirectionalHitIndicatorDataArray : public BSTArrayHeapAllocator {
 public:
     BSSpinLock lock;
 
-    ArrayHolder* HUDDirectionalHitIndicatorDataArray_scalar_deleting_dtor(uint32_t flags);
+    HUDDirectionalHitIndicatorDataArray* HUDDirectionalHitIndicatorDataArray_scalar_deleting_dtor(uint32_t flags);
 };
 
-ArrayHolder* ArrayHolder::HUDDirectionalHitIndicatorDataArray_scalar_deleting_dtor(uint32_t flags) {
+HUDDirectionalHitIndicatorDataArray* HUDDirectionalHitIndicatorDataArray::HUDDirectionalHitIndicatorDataArray_scalar_deleting_dtor(uint32_t flags) {
     if (data != 0) {
         Deallocate();
         lock.owningThread = 0;

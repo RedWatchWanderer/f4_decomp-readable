@@ -324,22 +324,22 @@ void Precipitation_ToggleRainSplashes()
 
 // @f4 0x140648fd0
 namespace ns_Precipitation_SetWetnessEnvMap {
-struct Object;
-struct Object2;
+struct Precipitation;
+struct BSFixedString;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct Precipitation
 {
     uint8_t pad0[0x70];
-    void* m70;
+    void* WaterEnvMapName;
     unsigned char m78;
 };
 
-struct Object2
+struct BSFixedString
 {
-    void* m0;
+    void* pData;
 };
 
 struct Object3
@@ -364,16 +364,16 @@ struct Object5
 extern Object3* BSShaderManager_St;
 extern Object4* BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
 void* BSResource_RHandleType_operator_assign_TESDataHandler(void*, int);
-void* BSFixedString_operator_assign(void*, Object2*);
+void* BSFixedString_operator_assign(void*, BSFixedString*);
 void* BSFixedString_QString(void*);
 int BSFixedString_QLength(void*);
 void* BSTextureDB_Request_char(void*, void*, unsigned char, unsigned char, int, int, unsigned char, unsigned char, unsigned char);
 
-void Precipitation_SetWetnessEnvMap(Object* apArg1, Object2* apArg2)
+void Precipitation_SetWetnessEnvMap(Precipitation* apArg1, BSFixedString* apArg2)
 {
-    if (apArg2->m0 != apArg1->m70)
+    if (apArg2->pData != apArg1->WaterEnvMapName)
     {
-        BSFixedString_operator_assign(&apArg1->m70, apArg2);
+        BSFixedString_operator_assign(&apArg1->WaterEnvMapName, apArg2);
         BSResource_RHandleType_operator_assign_TESDataHandler(&apArg1->m78, 0);
         Object3* value1 = BSShaderManager_St;
         Object4* value2 = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
@@ -396,9 +396,9 @@ void Precipitation_SetWetnessEnvMap(Object* apArg1, Object2* apArg2)
                 }
             }
         }
-        if (BSFixedString_QLength(&apArg1->m70) != 0)
+        if (BSFixedString_QLength(&apArg1->WaterEnvMapName) != 0)
         {
-            BSTextureDB_Request_char((BSFixedString_QString(&apArg1->m70)), &apArg1->m78, 1, 1, 0, 0, 0, 1, 1);
+            BSTextureDB_Request_char((BSFixedString_QString(&apArg1->WaterEnvMapName)), &apArg1->m78, 1, 1, 0, 0, 0, 1, 1);
         }
     }
 }
@@ -406,37 +406,37 @@ void Precipitation_SetWetnessEnvMap(Object* apArg1, Object2* apArg2)
 
 // @f4 0x140649090
 namespace ns_Precipitation_UpdateWetnessEnvMap {
-struct RefCountedObject {
+struct NiTexture {
     virtual void unk00();
     virtual void unk08();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct SourceObject {
     uint8_t unk00[0xc];
     uint32_t flags;
     uint8_t unk10[0x10];
-    RefCountedObject* child;
+    NiTexture* child;
 };
 
-struct Object {
+struct Precipitation {
     uint8_t unk00[0x78];
-    SourceObject* source;
+    SourceObject* hWaterEnvMapTexture;
 };
 
 struct Globals {
     uint8_t unk00[0x320];
-    RefCountedObject* current;
+    NiTexture* current;
 };
 
 extern void* BSShaderManager_St;
 
 void BSResource_RHandleType_operator_assign_TESDataHandler(SourceObject** field, int32_t arg);
 
-void Precipitation_UpdateWetnessEnvMap(Object* object)
+void Precipitation_UpdateWetnessEnvMap(Precipitation* object)
 {
-    SourceObject* __restrict source = object->source;
-    SourceObject** field = &object->source;
+    SourceObject* __restrict source = object->hWaterEnvMapTexture;
+    SourceObject** field = &object->hWaterEnvMapTexture;
 
     if (!source)
         return;
@@ -445,15 +445,15 @@ void Precipitation_UpdateWetnessEnvMap(Object* object)
 
     SourceObject* __restrict current = *field;
     Globals* globals = (Globals*)BSShaderManager_St;
-    RefCountedObject* previous = globals->current;
-    RefCountedObject* incoming = current->child;
+    NiTexture* previous = globals->current;
+    NiTexture* incoming = current->child;
 
     if (previous != incoming)
     {
         if (incoming)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->m_uiRefCount);
         (&globals->current)[0] = incoming;
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->unk08();
     }
 
@@ -491,15 +491,15 @@ uint64_t Precipitation_ctor(uint64_t self)
 namespace ns_Precipitation_OcclusionMapData_ctor {
 struct OcclusionMapData;
 struct Object2;
-struct Object3;
+struct NiCamera;
 struct Object4;
-struct Object5;
+struct BSShaderAccumulator;
 
 struct OcclusionMapData
 {
     uint8_t pad0[0x40];
-    Object3* m40; // +0x40
-    Object5* m48; // +0x48
+    NiCamera* m40; // +0x40
+    BSShaderAccumulator* m48; // +0x48
     uint8_t pad50[0x8];
     void* m58; // +0x58
 };
@@ -510,11 +510,11 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct NiCamera
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
@@ -523,13 +523,13 @@ struct Object4
     int m8; // +0x8
 };
 
-struct Object5
+struct BSShaderAccumulator
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x554];
-    int m560; // +0x560
+    int eRenderMode; // +0x560
 };
 
 
@@ -578,17 +578,17 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     }
     if ((void*)apThis->m40 != (void*)value8)
     {
-        Object3* value10 = apThis->m40;
+        NiCamera* value10 = apThis->m40;
         if (value8 != 0)
         {
             void* value9 = apThis->m40;
             _InterlockedIncrement((long*)&value8->m8);
-            value10 = (Object3*)value9;
+            value10 = (NiCamera*)value9;
         }
-        apThis->m40 = (Object3*)value8;
+        apThis->m40 = (NiCamera*)value8;
         if (value10 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value10->m8);
+            long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
             if (count0 == 0)
             {
                 value10->vf1();
@@ -608,23 +608,23 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     }
     if ((void*)apThis->m48 != (void*)value15)
     {
-        Object5* value17 = apThis->m48;
+        BSShaderAccumulator* value17 = apThis->m48;
         if (value15 != 0)
         {
             void* value16 = apThis->m48;
             _InterlockedIncrement((long*)&value15->m8);
-            value17 = (Object5*)value16;
+            value17 = (BSShaderAccumulator*)value16;
         }
-        apThis->m48 = (Object5*)value15;
+        apThis->m48 = (BSShaderAccumulator*)value15;
         if (value17 != 0)
         {
-            if (_InterlockedDecrement((long*)&value17->m8) == 0)
+            if (_InterlockedDecrement((long*)&value17->m_uiRefCount) == 0)
             {
                 value17->vf1();
             }
         }
     }
-    apThis->m48->m560 = 0xe;
+    apThis->m48->eRenderMode = 0xe;
     return apThis;
 }
 }   // namespace ns_Precipitation_OcclusionMapData_ctor
@@ -637,7 +637,7 @@ struct RefTarget {
     long refCount;
 };
 
-struct Slot58Object {
+struct BSCullingProcess {
     virtual void unk00() = 0;
     virtual void unk01() = 0;
     virtual void unk02() = 0;
@@ -665,7 +665,7 @@ struct Slot58Object {
     virtual void unkc0(int flags) = 0;
 };
 
-struct MainObject {
+struct OcclusionMapData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -674,34 +674,34 @@ struct MainObject {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    RefTarget* field40;
-    RefTarget* field48;
+    RefTarget* spCamera;
+    RefTarget* spAccumulator;
     uint64_t unk50;
-    Slot58Object* field58;
+    BSCullingProcess* pCullingProcess;
 };
 
-void Precipitation_OcclusionMapData_dtor(MainObject* object)
+void Precipitation_OcclusionMapData_dtor(OcclusionMapData* object)
 {
-    Slot58Object* slot58 = object->field58;
+    BSCullingProcess* slot58 = object->pCullingProcess;
     if (slot58)
         slot58->unkc0(1);
 
-    RefTarget* first = object->field40;
+    RefTarget* first = object->spCamera;
     if (first) {
-        object->field40 = 0;
+        object->spCamera = 0;
         long count = _InterlockedDecrement(&first->refCount);
         if (count == 0)
             first->unk08();
     }
 
-    RefTarget* second = object->field48;
+    RefTarget* second = object->spAccumulator;
     if (second) {
         long count = _InterlockedDecrement(&second->refCount);
         if (count == 0)
             second->unk08();
     }
 
-    RefTarget* third = object->field40;
+    RefTarget* third = object->spCamera;
     if (third) {
         long count = _InterlockedDecrement(&third->refCount);
         if (count == 0)
@@ -2248,7 +2248,7 @@ void StateOwner::NiCullingProcess_SetCustomCullPlanes(const RecordState& source)
 
 // @f4 0x14064b8d0
 namespace ns_BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj {
-struct SourceData
+struct XMMATRIX
 {
     __m128 data0;
     __m128 data1;
@@ -2256,7 +2256,7 @@ struct SourceData
     __m128 data3;
 };
 
-struct TargetData
+struct BSParticleShaderCubeEmitter
 {
     uint8_t unknown000[0xed0];
     __m128 data0;
@@ -2265,7 +2265,7 @@ struct TargetData
     __m128 data3;
 };
 
-void BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj(TargetData* object, const SourceData* source)
+void BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj(BSParticleShaderCubeEmitter* object, const XMMATRIX* source)
 {
     object->data0 = source->data0;
     object->data1 = source->data1;
@@ -2304,43 +2304,43 @@ void NiFrustumPlanes::SetPlane(uint32_t index, const NiPlane& plane)
 
 // @f4 0x14064b930
 namespace ns_NiCullingProcess_SetUseCustomCullPlanes {
-struct Obj {
+struct NiCullingProcess {
     char m_pad[0x11f];
-    unsigned char m_value;
+    unsigned char bCustomCullPlanes;
 };
 
-void NiCullingProcess_SetUseCustomCullPlanes(Obj* self, unsigned char v) { self->m_value = v; }
+void NiCullingProcess_SetUseCustomCullPlanes(NiCullingProcess* self, unsigned char v) { self->bCustomCullPlanes = v; }
 }   // namespace ns_NiCullingProcess_SetUseCustomCullPlanes
 
 // @f4 0x14064b940
 namespace ns_ShadowSceneNode_SetWetnessEnvMap {
-struct RefCounted
+struct NiTexture
 {
     virtual void Unk00();
     virtual void Release();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Holder
+struct ShadowSceneNode
 {
     uint8_t unk000[0x320];
-    RefCounted* object;
+    NiTexture* spWetnessEnvMap;
 };
 
-void ShadowSceneNode_SetWetnessEnvMap(Holder* holder, RefCounted** source)
+void ShadowSceneNode_SetWetnessEnvMap(ShadowSceneNode* holder, NiTexture** source)
 {
-    RefCounted* incoming = *source;
-    RefCounted* previous = holder->object;
+    NiTexture* incoming = *source;
+    NiTexture* previous = holder->spWetnessEnvMap;
 
     if (previous != incoming)
     {
         if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->m_uiRefCount);
 
-        holder->object = incoming;
+        holder->spWetnessEnvMap = incoming;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->Release();
     }
 }

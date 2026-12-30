@@ -371,7 +371,7 @@ bool Struct::SaveStruct(BSStorage& storage, const IVMSaveLoadInterface& saveLoad
 namespace ns_BSScript_Struct_CountRefsToRef {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
-struct Child
+struct Variable
 {
     char pad00[0x10];
 };
@@ -382,7 +382,7 @@ struct Header
     uint32_t count;     // 0x30
 };
 
-uint32_t BSScript_Variable_CountRefsToRef(Child* child, void* a, void* b, uint32_t depth);
+uint32_t BSScript_Variable_CountRefsToRef(Variable* child, void* a, void* b, uint32_t depth);
 
 struct BSAutoLock
 {
@@ -402,7 +402,7 @@ public:
     char pad0c[0x10 - 0xc];
     Header* header;       // 0x10
     char pad18[0x20 - 0x18];
-    Child children[1];    // 0x20
+    Variable children[1];    // 0x20
 };
 
 uint32_t Node::BSScript_Struct_CountRefsToRef(void* a, void* b, uint32_t depth)

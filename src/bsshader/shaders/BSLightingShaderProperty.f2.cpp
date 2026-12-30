@@ -79,13 +79,13 @@ struct SceneObject {
   bool isFadeBoundary() const { return ((flags >> 14) & 1) != 0; }
 };
 
-struct Geometry : SceneObject {
+struct BSGeometry : SceneObject {
   char geometryData[0x30];
-  void *skin;
-  void *rendererData;
-  uint64_t geometryFlags;
+  void *spSkinInstance;
+  void *pRendererData;
+  uint64_t uiVertexDesc;
   unsigned attributeOffset(unsigned index) const {
-    return static_cast<unsigned>((geometryFlags >> (4 * index + 2)) & 0x3c);
+    return static_cast<unsigned>((uiVertexDesc >> (4 * index + 2)) & 0x3c);
   }
 };
 
@@ -97,12 +97,12 @@ struct BSLightingShaderProperty {
 };
 extern void BSShaderProperty_SetFlag(BSLightingShaderProperty *, unsigned, bool);
 
-extern uint64_t BSGeometry_GetVertexDesc(Geometry *);
+extern uint64_t BSGeometry_GetVertexDesc(BSGeometry *);
 struct TextureManager;
 extern TextureManager BSGraphics_gRenderer;
 extern bool BSGraphics_Renderer_IsTextureCubeMap(TextureManager *, Texture *);
 
-void BSLightingShaderProperty_MakeValidForRendering(BSLightingShaderProperty *property, Geometry *geometry) {
+void BSLightingShaderProperty_MakeValidForRendering(BSLightingShaderProperty *property, BSGeometry *geometry) {
   BSShaderProperty_SetFlag(property, 37, geometry->attributeOffset(5) != 0);
   for (SceneObject *node = geometry; node->parent; node = node->parent) {
     if (node->isFadeBoundary() && node->methods->asFadeNode(node))
@@ -123,7 +123,7 @@ void BSLightingShaderProperty_MakeValidForRendering(BSLightingShaderProperty *pr
   if ((property->flags & (1ull << 61)) > 0 &&
       !((property->flags & (1ull << 37)) > 0))
     BSShaderProperty_SetFlag(property, 61, false);
-  if ((property->flags & (1ull << 17)) > 0 && !geometry->skin)
+  if ((property->flags & (1ull << 17)) > 0 && !geometry->spSkinInstance)
     BSShaderProperty_SetFlag(property, 17, false);
   if ((property->flags & 1) > 0 &&
       property->material->specular * property->material->intensity ==

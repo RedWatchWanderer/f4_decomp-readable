@@ -131,12 +131,12 @@ struct LoadSource;
 
 NiRefObject* NiStream_GetObjectFromLinkID(LoadSource* a_source);
 
-class LoadedObject;
+class NiFloatController;
 
-void NiTimeController_LinkObject(LoadedObject* a_object, LoadSource* a_source);
+void NiTimeController_LinkObject(NiFloatController* a_object, LoadSource* a_source);
 
 // Loads the first part through NiTimeController_LinkObject, then the object pointer at +0x50 from the source.
-class LoadedObject
+class NiFloatController
 {
 public:
 	void NiFloatController_LinkObject(LoadSource* a_source);
@@ -154,7 +154,7 @@ public:
 	NiPointer<NiRefObject> m_object;  // 50
 };
 
-void LoadedObject::NiFloatController_LinkObject(LoadSource* a_source)
+void NiFloatController::NiFloatController_LinkObject(LoadSource* a_source)
 {
 	NiTimeController_LinkObject(this, a_source);
 	NiRefObject* object = NiStream_GetObjectFromLinkID(a_source);
@@ -175,7 +175,7 @@ void LoadedObject::NiFloatController_LinkObject(LoadSource* a_source)
 namespace ns_NiFloatController_RegisterStreamables {
 struct NiStream;
 
-class ControlledInterpolator {
+class NiFloatData {
 public:
     virtual void UnusedSlot0();
     virtual void UnusedSlot1();
@@ -211,7 +211,7 @@ public:
 
 struct NiFloatController {
     char base[0x50];
-    ControlledInterpolator* interpolator;
+    NiFloatData* interpolator;
 };
 
 bool NiTimeController_RegisterStreamables(NiFloatController* controller, NiStream* stream);
@@ -476,7 +476,7 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
 namespace ns_NiFloatController_ProcessClone {
 struct ControllerContext;
 
-struct ControllerInterpolator {
+struct NiFloatData {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -514,7 +514,7 @@ struct ControllerInterpolator {
 
 struct NiFloatController {
     char unknown[0x50];
-    ControllerInterpolator* interpolator;
+    NiFloatData* interpolator;
 
     void ProcessClone(ControllerContext* context);
 };

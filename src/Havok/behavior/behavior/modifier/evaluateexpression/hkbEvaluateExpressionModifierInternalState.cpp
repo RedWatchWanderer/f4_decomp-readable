@@ -52,7 +52,7 @@ public:
     hkArray<Elem16> m_values;
 };
 // stand-in: modifier with one array of 16-bit values
-class hkbModifierU16 : public hkReferencedObject {
+class hkbEvaluateExpressionModifier : public hkReferencedObject {
 public:
     char pad[0x68 - sizeof(hkReferencedObject)];
     hkArray<Elem16> m_values;
@@ -60,7 +60,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141fcb590
-void hkbModifierU16::getInternalState(hkReferencedObject& internalStateOut) const
+void hkbEvaluateExpressionModifier::getInternalState(hkReferencedObject& internalStateOut) const
 {
     hkbInternalStateU16& state = static_cast<hkbInternalStateU16&>(internalStateOut);
     state.m_values = m_values;

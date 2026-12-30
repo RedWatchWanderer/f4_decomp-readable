@@ -673,9 +673,9 @@ hkbNamedStringEventPayload::hkbNamedStringEventPayload(hkFinishLoadedObjectFlag 
 
 // @f4 0x1419865e0
 namespace ns_hkbNamedEventPayload_dtor {
-struct Object;
+struct hkbNamedEventPayload;
 
-struct Object
+struct hkbNamedEventPayload
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -685,7 +685,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkbNamedEventPayload_dtor(Object* apArg1)
+void* hkbNamedEventPayload_dtor(hkbNamedEventPayload* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;
@@ -695,9 +695,9 @@ void* hkbNamedEventPayload_dtor(Object* apArg1)
 
 // @f4 0x141986610
 namespace ns_hkbNamedIntEventPayload_dtor {
-struct Object;
+struct hkbNamedIntEventPayload;
 
-struct Object
+struct hkbNamedIntEventPayload
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -707,7 +707,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkbNamedIntEventPayload_dtor(Object* apArg1)
+void* hkbNamedIntEventPayload_dtor(hkbNamedIntEventPayload* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;
@@ -717,9 +717,9 @@ void* hkbNamedIntEventPayload_dtor(Object* apArg1)
 
 // @f4 0x141986640
 namespace ns_hkbNamedRealEventPayload_dtor {
-struct Object;
+struct hkbNamedRealEventPayload;
 
-struct Object
+struct hkbNamedRealEventPayload
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -729,7 +729,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkbNamedRealEventPayload_dtor(Object* apArg1)
+void* hkbNamedRealEventPayload_dtor(hkbNamedRealEventPayload* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;
@@ -739,9 +739,9 @@ void* hkbNamedRealEventPayload_dtor(Object* apArg1)
 
 // @f4 0x141986670
 namespace ns_hkbNamedStringEventPayload_dtor {
-struct Object;
+struct hkbNamedStringEventPayload;
 
-struct Object
+struct hkbNamedStringEventPayload
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -753,7 +753,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkbNamedStringEventPayload_dtor(Object* apArg1)
+void* hkbNamedStringEventPayload_dtor(hkbNamedStringEventPayload* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m18);
     hkStringPtr_dtor(&apArg1->m10);
@@ -982,11 +982,11 @@ void* hkbNamedIntEventPayload_VectorDeletingDestructor(hkbNamedIntEventPayload* 
 
 // @f4 0x141986a60
 namespace ns_hkbNamedRealEventPayload_scalar_deleting_dtor {
-struct Object;
+struct hkbNamedRealEventPayload;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkbNamedRealEventPayload
 {
     void* m0; // +0x0
     uint8_t pad8[0x2];
@@ -1013,7 +1013,7 @@ extern unsigned char hkBaseObject_vftable[];
 void* hkStringPtr_dtor(void*, int);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkbNamedRealEventPayload_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* hkbNamedRealEventPayload_scalar_deleting_dtor(hkbNamedRealEventPayload* apArg1, int apArg2)
 {
     hkStringPtr_dtor(&apArg1->m10, apArg2);
     apArg1->m0 = hkBaseObject_vftable;

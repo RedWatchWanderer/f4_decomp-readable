@@ -49,48 +49,48 @@ namespace ns_ImageSpaceEffectBlur_dtor {
 extern "C" void* ImageSpaceEffectBlur_vftable;
 extern "C" void ImageSpaceEffect_dtor(void* self);
 
-struct Cls {
+struct ImageSpaceEffectBlur {
     void* vtable;
     uint8_t unk08[0x28];
-    void** unk30;
+    void** pEffectParamList_m_pBase;
     uint8_t unk38[2];
-    uint16_t unk3a;
-    uint16_t unk3c;
+    uint16_t pEffectParamList_m_usSize;
+    uint16_t pEffectParamList_m_usESize;
 };
 
-extern "C" void ImageSpaceEffectBlur_dtor(Cls* self)
+extern "C" void ImageSpaceEffectBlur_dtor(ImageSpaceEffectBlur* self)
 {
     self->vtable = &ImageSpaceEffectBlur_vftable;
-    void** slot = self->unk30;
+    void** slot = self->pEffectParamList_m_pBase;
     void* obj = slot[0];
     if (obj != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(obj);
         reinterpret_cast<void(*)(void*, int)>(vtbl[0])(obj, 1);
-        if (0 >= self->unk3a) {
-            self->unk3a = 1;
+        if (0 >= self->pEffectParamList_m_usSize) {
+            self->pEffectParamList_m_usSize = 1;
         } else {
-            void** s = self->unk30;
+            void** s = self->pEffectParamList_m_pBase;
             if (s[0] != nullptr) {
-                self->unk3c += 0xffff;
+                self->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        void** s2 = self->unk30;
+        void** s2 = self->pEffectParamList_m_pBase;
         s2[0] = nullptr;
     }
-    void** slot2 = self->unk30;
+    void** slot2 = self->pEffectParamList_m_pBase;
     void* obj2 = slot2[1];
     if (obj2 != nullptr) {
         void** vtbl2 = *reinterpret_cast<void***>(obj2);
         reinterpret_cast<void(*)(void*, int)>(vtbl2[0])(obj2, 1);
-        if (1 >= self->unk3a) {
-            self->unk3a = 2;
+        if (1 >= self->pEffectParamList_m_usSize) {
+            self->pEffectParamList_m_usSize = 2;
         } else {
-            void** s = self->unk30;
+            void** s = self->pEffectParamList_m_pBase;
             if (s[1] != nullptr) {
-                self->unk3c += 0xffff;
+                self->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        void** s2 = self->unk30;
+        void** s2 = self->pEffectParamList_m_pBase;
         s2[1] = nullptr;
     }
     ImageSpaceEffect_dtor(self);
@@ -140,7 +140,7 @@ protected:
     bool enabled;
 };
 
-struct TextureBinding
+struct ImageSpaceTexture
 {
     bool enabled;
     void* texture;
@@ -151,7 +151,7 @@ struct TextureBinding
     uint32_t height;
     bool persistent;
 
-    TextureBinding()
+    ImageSpaceTexture()
         : enabled(false), texture(0), target(-1), source(-1), sampler(-1),
           width(0), height(0), persistent(false)
     {
@@ -172,7 +172,7 @@ public:
     ImageSpaceEffectFullScreenBlur* ImageSpaceEffectFullScreenBlur_ctor();
 
 private:
-    TextureBinding bindings[3];
+    ImageSpaceTexture bindings[3];
 };
 
 ImageSpaceEffectFullScreenBlur* ImageSpaceEffectFullScreenBlur::ImageSpaceEffectFullScreenBlur_ctor()
@@ -188,35 +188,35 @@ extern "C" void ImageSpaceTexture_dtor(void* self);
 extern "C" void ImageSpaceEffect_dtor(void* self);
 extern "C" void* ImageSpaceEffectFullScreenBlur_vftable;
 
-struct Cls {
+struct ImageSpaceEffectFullScreenBlur {
     void* vftable;
     uint8_t unk08[0x28];
-    void** unk30;
+    void** pEffectParamList_m_pBase;
     uint8_t unk38[2];
-    uint16_t unk3a;
-    uint16_t unk3c;
+    uint16_t pEffectParamList_m_usSize;
+    uint16_t pEffectParamList_m_usESize;
     uint8_t unk3e[0xea];
 };
 
-extern "C" void ImageSpaceEffectFullScreenBlur_dtor(Cls* self)
+extern "C" void ImageSpaceEffectFullScreenBlur_dtor(ImageSpaceEffectFullScreenBlur* self)
 {
     self->vftable = &ImageSpaceEffectFullScreenBlur_vftable;
     uint32_t edi = 0;
     do {
-        void** arr = self->unk30;
+        void** arr = self->pEffectParamList_m_pBase;
         void* ptr = arr[edi];
         if (ptr != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(ptr);
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(ptr, 1);
-            if (edi >= self->unk3a) {
-                self->unk3a = static_cast<uint16_t>(edi + 1);
+            if (edi >= self->pEffectParamList_m_usSize) {
+                self->pEffectParamList_m_usSize = static_cast<uint16_t>(edi + 1);
             } else {
-                void** arr2 = self->unk30;
+                void** arr2 = self->pEffectParamList_m_pBase;
                 if (arr2[edi] != nullptr) {
-                    self->unk3c = static_cast<uint16_t>(self->unk3c - 1);
+                    self->pEffectParamList_m_usESize = static_cast<uint16_t>(self->pEffectParamList_m_usESize - 1);
                 }
             }
-            void** arr3 = self->unk30;
+            void** arr3 = self->pEffectParamList_m_pBase;
             arr3[edi] = nullptr;
         }
         ++edi;
@@ -246,8 +246,8 @@ struct ShaderPass;
 struct ShaderBase {
     char shaderState[0x118];
 };
-struct ImageEffectBase { const void* dispatch; };
-struct ImageShader : ShaderBase, ImageEffectBase {
+struct ImageSpaceEffect { const void* dispatch; };
+struct ImageShader : ShaderBase, ImageSpaceEffect {
     char effectState[0xa0];
     bool enabled;
     char textureState[0x2f];
@@ -255,9 +255,9 @@ struct ImageShader : ShaderBase, ImageEffectBase {
     char targetState[0x14];
     unsigned targetCount;
 };
-struct ImageManager {
+struct ImageSpaceManager {
     char managerState[0x18];
-    ImageEffectBase** effects;
+    ImageSpaceEffect** pEffectList_m_pBase;
 };
 struct PassArray {
     ShaderPass** entries;
@@ -280,19 +280,19 @@ struct RenderTargets {
     void** entries;
     unsigned short capacity, size, occupied, growBy;
 };
-struct ImageEffect {
+struct ImageSpaceEffectFullScreenBlur {
     char effectState[0x30];
     PassArray passes;
-    RenderTargets targets;
+    RenderTargets pTextures;
 };
 
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 void ImageSpaceShaderParam_SetBlurClearMode(ShaderPass*);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, unsigned targets);
 void ImageSpaceShaderParam_SetPixelConstant_3(ShaderPass*, unsigned slot, const float* constants, unsigned size);
-void ImageSpaceEffect_SetEffectCount(ImageEffect*, unsigned passCount);
+void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectFullScreenBlur*, unsigned passCount);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(RenderTargets*, unsigned count);
-void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageSpaceEffectFullScreenBlur*, unsigned index, ImageSpaceEffect& shader, ShaderPass* pass, unsigned flags);
 extern const float fDownSample1024[];
 
 static inline ShaderPass* NewShaderPass() {
@@ -303,14 +303,14 @@ static inline ShaderPass* NewShaderPass() {
 }
 
 
-void ImageSpaceEffect_SetEffectInputs(ImageEffect*,unsigned,unsigned,unsigned);
-void ImageSpaceEffect_SetEffectInputs_2(ImageEffect*,unsigned,unsigned,unsigned,unsigned,unsigned);
-void ImageSpaceEffectFullScreenBlur_Setup(ImageEffect* effect, ImageManager* manager) {
+void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectFullScreenBlur*,unsigned,unsigned,unsigned);
+void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffectFullScreenBlur*,unsigned,unsigned,unsigned,unsigned,unsigned);
+void ImageSpaceEffectFullScreenBlur_Setup(ImageSpaceEffectFullScreenBlur* effect, ImageSpaceManager* manager) {
     ImageSpaceEffect_SetEffectCount(effect,18);
     {
         ShaderPass* pass=NewShaderPass();
         ImageSpaceShaderParam_SetBlurClearMode(pass);
-        ImageShader* shader=static_cast<ImageShader*>(manager->effects[102]);
+        ImageShader* shader=static_cast<ImageShader*>(manager->pEffectList_m_pBase[102]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         ImageSpaceShaderParam_SetPixelConstant_3(pass,2,fDownSample1024,64);
         ImageSpaceEffect_SetEffect(effect,0,*shader,pass,2);
@@ -319,57 +319,57 @@ void ImageSpaceEffectFullScreenBlur_Setup(ImageEffect* effect, ImageManager* man
     ImageSpaceEffect_SetEffectInputs(effect,0,1,1);
     effect->passes.SetAt(1,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,1,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,1,*manager->effects[23],0,2);
+    ImageSpaceEffect_SetEffect(effect,1,*manager->pEffectList_m_pBase[23],0,2);
     effect->passes.SetAt(2,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,2,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,2,*manager->effects[24],0,2);
+    ImageSpaceEffect_SetEffect(effect,2,*manager->pEffectList_m_pBase[24],0,2);
     effect->passes.SetAt(3,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,3,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,3,*manager->effects[25],0,2);
+    ImageSpaceEffect_SetEffect(effect,3,*manager->pEffectList_m_pBase[25],0,2);
     effect->passes.SetAt(4,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,4,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,4,*manager->effects[26],0,2);
+    ImageSpaceEffect_SetEffect(effect,4,*manager->pEffectList_m_pBase[26],0,2);
     effect->passes.SetAt(5,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,5,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,5,*manager->effects[27],0,2);
+    ImageSpaceEffect_SetEffect(effect,5,*manager->pEffectList_m_pBase[27],0,2);
     effect->passes.SetAt(6,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,6,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,6,*manager->effects[28],0,2);
+    ImageSpaceEffect_SetEffect(effect,6,*manager->pEffectList_m_pBase[28],0,2);
     effect->passes.SetAt(7,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,7,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,7,*manager->effects[29],0,2);
+    ImageSpaceEffect_SetEffect(effect,7,*manager->pEffectList_m_pBase[29],0,2);
     effect->passes.SetAt(10,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,10,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,10,*manager->effects[47],0,2);
+    ImageSpaceEffect_SetEffect(effect,10,*manager->pEffectList_m_pBase[47],0,2);
     effect->passes.SetAt(11,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,11,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,11,*manager->effects[48],0,2);
+    ImageSpaceEffect_SetEffect(effect,11,*manager->pEffectList_m_pBase[48],0,2);
     effect->passes.SetAt(12,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,12,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,12,*manager->effects[49],0,2);
+    ImageSpaceEffect_SetEffect(effect,12,*manager->pEffectList_m_pBase[49],0,2);
     effect->passes.SetAt(13,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,13,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,13,*manager->effects[50],0,2);
+    ImageSpaceEffect_SetEffect(effect,13,*manager->pEffectList_m_pBase[50],0,2);
     effect->passes.SetAt(14,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,14,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,14,*manager->effects[51],0,2);
+    ImageSpaceEffect_SetEffect(effect,14,*manager->pEffectList_m_pBase[51],0,2);
     effect->passes.SetAt(15,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,15,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,15,*manager->effects[52],0,2);
+    ImageSpaceEffect_SetEffect(effect,15,*manager->pEffectList_m_pBase[52],0,2);
     effect->passes.SetAt(16,0);
     ImageSpaceEffect_SetEffectInputs_2(effect,16,2,3,0,0);
-    ImageSpaceEffect_SetEffect(effect,16,*manager->effects[53],0,2);
+    ImageSpaceEffect_SetEffect(effect,16,*manager->pEffectList_m_pBase[53],0,2);
     {
         ShaderPass* pass=NewShaderPass();
         ImageSpaceShaderParam_SetBlurClearMode(pass);
-        ImageShader* shader=static_cast<ImageShader*>(manager->effects[102]);
+        ImageShader* shader=static_cast<ImageShader*>(manager->pEffectList_m_pBase[102]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
         ImageSpaceShaderParam_SetPixelConstant_3(pass,2,fDownSample1024,64);
         ImageSpaceEffect_SetEffect(effect,8,*shader,pass,0);
         effect->passes.SetAt(8,pass);
     }
     ImageSpaceEffect_SetEffectInputs(effect,8,2,1);
-    ImageSpaceEffect_SetEffect(effect,9,*manager->effects[72],0,0);
+    ImageSpaceEffect_SetEffect(effect,9,*manager->pEffectList_m_pBase[72],0,0);
     effect->passes.SetAt(9,0);
     ImageSpaceEffect_SetEffectInputs(effect,9,1,0);
 }
@@ -629,22 +629,22 @@ void* ImageSpaceEffectFullScreenBlur_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1428995b0
 namespace ns_ImageSpaceEffectBlur_SetBrightPass {
-struct Obj {
+struct ImageSpaceEffectBlur {
     char m_pad_0x0[0xb4];
-    unsigned char m_value;
+    unsigned char bBrightPass;
 };
 
-void ImageSpaceEffectBlur_SetBrightPass(Obj* self, unsigned char v) { self->m_value = v; }
+void ImageSpaceEffectBlur_SetBrightPass(ImageSpaceEffectBlur* self, unsigned char v) { self->bBrightPass = v; }
 }   // namespace ns_ImageSpaceEffectBlur_SetBrightPass
 
 // @f4 0x1428995c0
 namespace ns_ImageSpaceEffectBlur_SetComputeShader {
-struct Obj {
+struct ImageSpaceEffectBlur {
     char m_pad_0x0[0xb6];
-    unsigned char m_value;
+    unsigned char bComputeShader;
 };
 
-void ImageSpaceEffectBlur_SetComputeShader(Obj* self, unsigned char v) { self->m_value = v; }
+void ImageSpaceEffectBlur_SetComputeShader(ImageSpaceEffectBlur* self, unsigned char v) { self->bComputeShader = v; }
 }   // namespace ns_ImageSpaceEffectBlur_SetComputeShader
 
 // @f4 0x1428995d0
@@ -663,22 +663,22 @@ void ImageSpaceShaderParam_SetDispatchValues(Object* object, uint32_t width, uin
 
 // @f4 0x1428995e0
 namespace ns_ImageSpaceEffectBlur_SetHDRPass {
-struct Obj {
+struct ImageSpaceEffectBlur {
     char m_pad_0x0[0xb5];
-    unsigned char m_value;
+    unsigned char bHDRPass;
 };
 
-void ImageSpaceEffectBlur_SetHDRPass(Obj* self, unsigned char v) { self->m_value = v; }
+void ImageSpaceEffectBlur_SetHDRPass(ImageSpaceEffectBlur* self, unsigned char v) { self->bHDRPass = v; }
 }   // namespace ns_ImageSpaceEffectBlur_SetHDRPass
 
 // @f4 0x1428995f0
 namespace ns_ImageSpaceEffectBlur_SetRadius {
-struct Obj {
+struct ImageSpaceEffectBlur {
     char m_pad_0x0[0xb0];
-    int m_value;
+    int iRadius;
 };
 
-void ImageSpaceEffectBlur_SetRadius(Obj* self, int v) { self->m_value = v; }
+void ImageSpaceEffectBlur_SetRadius(ImageSpaceEffectBlur* self, int v) { self->iRadius = v; }
 }   // namespace ns_ImageSpaceEffectBlur_SetRadius
 
 // @f4 0x142b4eee0

@@ -9,13 +9,13 @@ struct Quaternion
 {
     float w, x, y, z;
 };
-struct PackedTransform
+struct hkQsTransformf
 {
     __m128 translation;
     float x, y, z, w;
     __m128 scale;
 };
-struct AlignedTransform
+struct NiTransform
 {
     __m128 basis[3];
     __m128 translationAndScale;
@@ -24,9 +24,9 @@ struct AlignedTransform
 
 extern const __m128 DirectX_g_XMMask3;
 extern const __m128 DirectX_g_XMMaskW;
-void NiQuaternion_ToRotation(const Quaternion* rotation, AlignedTransform* output);
+void NiQuaternion_ToRotation(const Quaternion* rotation, NiTransform* output);
 
-AlignedTransform* HK2NINS_NiTransform(AlignedTransform* output, const PackedTransform* input)
+NiTransform* HK2NINS_NiTransform(NiTransform* output, const hkQsTransformf* input)
 {
     Quaternion rotation;
     rotation.x = input->x;

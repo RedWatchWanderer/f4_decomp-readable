@@ -389,23 +389,23 @@ namespace ns_hkDeallocateStack_PolygonIdDiscriminant {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_PolygonIdDiscriminant(void* ptr, int n) {
     int sz = (n * 4 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -715,21 +715,21 @@ void* hkcdConvexCellsTree_dtor_hkcdPlanarGeometryPolygonCollection(Object* apArg
 
 // @f4 0x141ff0870
 namespace ns_hkndPlanarSimplificationImpl_Simplifier_dtor {
-struct Object;
+struct Simplifier;
 struct Object2;
 
-struct Object
+struct Simplifier
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
-    void* m20; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
-    void* m30; // +0x30
-    int m38; // +0x38
-    int m3c; // +0x3c
+    void* m_edgePolyPairs_m_data; // +0x10
+    int m_edgePolyPairs_m_size; // +0x18
+    int m_edgePolyPairs_m_capacityAndFlags; // +0x1c
+    void* m_polyGroupIds_m_data; // +0x20
+    int m_polyGroupIds_m_size; // +0x28
+    int m_polyGroupIds_m_capacityAndFlags; // +0x2c
+    void* m_boundaryPlanes_m_data; // +0x30
+    int m_boundaryPlanes_m_size; // +0x38
+    int m_boundaryPlanes_m_capacityAndFlags; // +0x3c
     unsigned char m40; // +0x40
     uint8_t pad41[0x2f];
     unsigned char m70; // +0x70
@@ -751,35 +751,35 @@ void* hkcdPlanarGeometry_dtor(void*);
 void* hkcdPlanarSolid_dtor(void*);
 void* hkcdConvexCellsTree_dtor_hkcdPlanarGeometryPolygonCollection(void*);
 
-void hkndPlanarSimplificationImpl_Simplifier_dtor(Object* apArg1)
+void hkndPlanarSimplificationImpl_Simplifier_dtor(Simplifier* apArg1)
 {
     hkcdConvexCellsTree_dtor_hkcdPlanarGeometryPolygonCollection(&apArg1->ma0);
     hkcdPlanarSolid_dtor(&apArg1->m70);
     hkcdPlanarGeometry_dtor(&apArg1->m40);
-    int value4 = apArg1->m3c;
-    apArg1->m38 = 0;
+    int value4 = apArg1->m_boundaryPlanes_m_capacityAndFlags;
+    apArg1->m_boundaryPlanes_m_size = 0;
     if (value4 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m30, (value4 & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_boundaryPlanes_m_data, (value4 & 0x3fffffff) * 4);
     }
-    apArg1->m30 = 0;
-    apArg1->m3c = 0x80000000;
-    int value6 = (&apArg1->m2c)[0];
-    apArg1->m28 = 0;
+    apArg1->m_boundaryPlanes_m_data = 0;
+    apArg1->m_boundaryPlanes_m_capacityAndFlags = 0x80000000;
+    int value6 = (&apArg1->m_polyGroupIds_m_capacityAndFlags)[0];
+    apArg1->m_polyGroupIds_m_size = 0;
     if (value6 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m20, (value6 & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_polyGroupIds_m_data, (value6 & 0x3fffffff) * 4);
     }
-    apArg1->m20 = 0;
-    (&apArg1->m2c)[0] = 0x80000000;
-    int value8 = apArg1->m1c;
-    apArg1->m18 = 0;
+    apArg1->m_polyGroupIds_m_data = 0;
+    (&apArg1->m_polyGroupIds_m_capacityAndFlags)[0] = 0x80000000;
+    int value8 = apArg1->m_edgePolyPairs_m_capacityAndFlags;
+    apArg1->m_edgePolyPairs_m_size = 0;
     if (value8 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m10, (value8 & 0x3fffffff) * 8);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_edgePolyPairs_m_data, (value8 & 0x3fffffff) * 8);
     }
-    apArg1->m1c = 0x80000000;
-    (&apArg1->m10)[0] = 0;
+    apArg1->m_edgePolyPairs_m_capacityAndFlags = 0x80000000;
+    (&apArg1->m_edgePolyPairs_m_data)[0] = 0;
 }
 }   // namespace ns_hkndPlanarSimplificationImpl_Simplifier_dtor
 
@@ -788,7 +788,7 @@ namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_clearAndDeall
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -797,7 +797,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -816,7 +816,7 @@ namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_PolyMtlPair_clearAndDeallo
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -825,7 +825,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkndPlanarSimplificationImpl_PolyMtlPair_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkndPlanarSimplificationImpl_PolyMtlPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1220,9 +1220,9 @@ uint64_t* hkArray_expandOne_PolyMtlPair(LocalQwordArray* array)
 
 // @f4 0x141ff0f50
 namespace ns_hkndPlanarSimplificationImpl_PolyMtlPair_less {
-struct Entry { unsigned key, index; };
+struct PolyMtlPair { unsigned key, index; };
 
-bool hkndPlanarSimplificationImpl_PolyMtlPair_less(const Entry* left, const Entry* right)
+bool hkndPlanarSimplificationImpl_PolyMtlPair_less(const PolyMtlPair* left, const PolyMtlPair* right)
 {
     return left->key < right->key || (left->key == right->key && left->index < right->index);
 }
@@ -1230,9 +1230,9 @@ bool hkndPlanarSimplificationImpl_PolyMtlPair_less(const Entry* left, const Entr
 
 // @f4 0x141ff0f70
 namespace ns_hkndPlanarSimplificationImpl_EdgePolyPair_polyLess {
-struct Entry { unsigned char unknown[4]; unsigned key; };
+struct EdgePolyPair { unsigned char unknown[4]; unsigned key; };
 
-bool hkndPlanarSimplificationImpl_EdgePolyPair_polyLess(const Entry* left, const Entry* right)
+bool hkndPlanarSimplificationImpl_EdgePolyPair_polyLess(const EdgePolyPair* left, const EdgePolyPair* right)
 {
     return left->key < right->key;
 }

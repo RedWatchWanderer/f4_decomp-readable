@@ -141,14 +141,14 @@ namespace ns_BGSProcedureHover_InitExecState {
 extern "C" void BGSProcedureBase_AllocateLocation(void* self, void* a, uint32_t b, void* c);
 extern "C" void BGSProcessContext_SetNodeFailed(void* self);
 
-struct Cls {
+struct BGSProcessContext {
     uint8_t unk00[8];
-    void* unk08;
+    void* rExecState;
 };
 
-extern "C" void BGSProcedureHover_InitExecState(void* self, Cls* obj)
+extern "C" void BGSProcedureHover_InitExecState(void* self, BGSProcessContext* obj)
 {
-    void* rdi = obj->unk08;
+    void* rdi = obj->rExecState;
     void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdi) + 8);
     if (rcx != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rcx);
@@ -263,16 +263,16 @@ struct BGSProcedureHoverExecState {
     BSTSmartPointer<BSIntrusiveRefCounted> spPath;
 };
 
-struct PackageContext {
-    Actor *actor;
-    void *package;
-    BGSPackageDataList *data;
+struct BGSProcessParams {
+    Actor *rProcessingActor;
+    void *pQuest;
+    BGSPackageDataList *PackageData;
 };
 class BGSProcessContext {
 public:
-    PackageContext *package;
+    BGSProcessParams *package;
     BGSProcedureHoverExecState *state;
-    BGSPackageDataList &Data() const { return *package->data; }
+    BGSPackageDataList &Data() const { return *package->PackageData; }
 };
 
 class BGSVisitProceduresInitActorLocation {
@@ -324,7 +324,7 @@ void BGSProcedureHover::InitActorLocation(BGSProcessContext &arContext, BGSVisit
     if (!pState->pLocation || !pState->pLocation->IsValid())
         InitExecState(arContext);
     if (pState->pLocation && pState->pLocation->IsValid()) {
-        Actor *pActor = arContext.package->actor;
+        Actor *pActor = arContext.package->rProcessingActor;
         const IAIWorldLocation *pLocation = pState->pLocation;
         NiPoint3 elevatedPos = pLocation->GetLocation();
         elevatedPos.z += GetFloat(arContext, 1, 0.0f);
@@ -402,10 +402,10 @@ bool BGSProcedureHover_GetContinueWhenDone(const BGSProcedureHover*)
 // @f4 0x1406e5450
 namespace ns_BGSProcedureHover_Process {
 // The target object, with the state word far into it.
-struct Object
+struct Actor
 {
     unsigned char pad300[0x300];
-    void* state;              // 0x300
+    void* pCurrentProcess;              // 0x300
 };
 
 // A helper object exposing a virtual test.
@@ -415,10 +415,10 @@ struct Helper
 };
 
 // The parameter pair.
-struct Param
+struct BGSProcessContext
 {
-    Object** target;          // 0x00
-    struct Holder* holder;    // 0x08
+    Actor** rParams;          // 0x00
+    struct Holder* rExecState;    // 0x08
     unsigned char pad10[0x10];
 };
 
@@ -429,25 +429,25 @@ struct Holder
 };
 
 // The procedure object.
-struct Self
+struct BGSProcedureHover
 {
     void** vtable;            // 0x00
 };
 
 typedef bool (*HelperTest)(Helper* helper);
-typedef void (*SelfSlot)(Self* self, Param* param);
+typedef void (*SelfSlot)(BGSProcedureHover* self, BGSProcessContext* param);
 
-extern "C" int32_t Actor_GetProcessLevel(Object* object);
-extern "C" void BGSProcessContext_SetNodeFailed(Param* param);
-extern "C" void BGSProcedureHover_ProcessHigh(Self* self, Param* param);
-extern "C" void BGSProcedureHover_ProcessLow(Self* self, Param* param);
+extern "C" int32_t Actor_GetProcessLevel(Actor* object);
+extern "C" void BGSProcessContext_SetNodeFailed(BGSProcessContext* param);
+extern "C" void BGSProcedureHover_ProcessHigh(BGSProcedureHover* self, BGSProcessContext* param);
+extern "C" void BGSProcedureHover_ProcessLow(BGSProcedureHover* self, BGSProcessContext* param);
 
 // Runs the hover procedure for the current state.
-extern "C" void BGSProcedureHover_Process(Self* self, Param* param)
+extern "C" void BGSProcedureHover_Process(BGSProcedureHover* self, BGSProcessContext* param)
 {
-    Object* object = *param->target;
-    Holder* holder = param->holder;
-    void* state = object->state;
+    Actor* object = *param->rParams;
+    Holder* holder = param->rExecState;
+    void* state = object->pCurrentProcess;
     Helper* helper = holder->helper;
     if (helper == 0 || !((HelperTest)helper->vtable[19])(helper))
         ((SelfSlot)self->vtable[9])(self, param);
@@ -578,28 +578,28 @@ void RegisterProcedureHoverFactory() // src: RTTI
 
 // @f4 0x1406e5f60
 namespace ns_BGSProcedureHoverExecState_ctor {
-struct Object
+struct BGSProcedureHoverExecState
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned char u18;
+	unsigned __int64 pTargetLocation;
+	unsigned __int64 spPathRequest;
+	unsigned char bHasPathingRequest;
 };
 extern void* BGSProcedureHoverExecState_vftable[];
 
-Object* BGSProcedureHoverExecState_ctor(Object* apThis)
+BGSProcedureHoverExecState* BGSProcedureHoverExecState_ctor(BGSProcedureHoverExecState* apThis)
 {
 	apThis->pVtable = BGSProcedureHoverExecState_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->pTargetLocation = 0;
+	apThis->spPathRequest = 0;
+	apThis->bHasPathingRequest = 0;
 	return apThis;
 }
 }   // namespace ns_BGSProcedureHoverExecState_ctor
 
 // @f4 0x1406e5f90
 namespace ns_BGSProcedureHoverExecState_dtor {
-struct RefObj {
+struct PathingRequest {
     virtual void* Destroy(uint32_t flags) throw();
     volatile long refCount;
     int pad;
@@ -611,7 +611,7 @@ struct IProcedureTreeExecState {
 
 struct BGSProcedureHoverExecState : IProcedureTreeExecState {
     char pad[8];
-    RefObj* ref;
+    PathingRequest* ref;
 
     void BGSProcedureHoverExecState_RecycleChildren() throw();
     virtual ~BGSProcedureHoverExecState() throw();
@@ -619,7 +619,7 @@ struct BGSProcedureHoverExecState : IProcedureTreeExecState {
 
 BGSProcedureHoverExecState::~BGSProcedureHoverExecState() throw() {
     BGSProcedureHoverExecState_RecycleChildren();
-    RefObj* r = ref;
+    PathingRequest* r = ref;
     if (r && _InterlockedDecrement((long*)&r->refCount) == 0)
         r->Destroy(1);
 }
@@ -645,14 +645,14 @@ namespace ns_BGSProcedureHoverExecState_RecycleChildren {
 extern "C" void* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 extern "C" void* BSTFactoryManager_GetFactory_IAIWorldLocation(void* a, void* b);
 
-struct Obj {
+struct BGSProcedureHoverExecState {
     uint64_t unk00;
-    void* unk08;
+    void* pTargetLocation;
 };
 
-extern "C" void BGSProcedureHoverExecState_RecycleChildren(Obj* self)
+extern "C" void BGSProcedureHoverExecState_RecycleChildren(BGSProcedureHoverExecState* self)
 {
-    void* p = self->unk08;
+    void* p = self->pTargetLocation;
     if (p != nullptr) {
         void** vtable = *reinterpret_cast<void***>(p);
         typedef void* (*FnB8)(void*);
@@ -664,9 +664,9 @@ extern "C" void BGSProcedureHoverExecState_RecycleChildren(Obj* self)
             typedef void (*Fn10)(void*, void*);
             reinterpret_cast<Fn10>(vt[2])(b, p);
         }
-        self->unk08 = nullptr;
+        self->pTargetLocation = nullptr;
     } else {
-        self->unk08 = nullptr;
+        self->pTargetLocation = nullptr;
     }
 }
 }   // namespace ns_BGSProcedureHoverExecState_RecycleChildren
@@ -1004,17 +1004,17 @@ struct Actor;
 struct ActorProcess;
 struct AnimationState;
 
-struct ProcessAnimation
+struct ActorPackage
 {
     unsigned char animationState[0x24];
-    uint32_t flags;
+    uint32_t iModifiedPackageFlag;
     unsigned char blendState[3];
-    uint8_t activeSlot;
+    uint8_t ucPreferredSpeed;
 
-    bool HasActiveSlot() const { return (static_cast<uint8_t>(flags >> 13) & 1) != 0; }
+    bool HasActiveSlot() const { return (static_cast<uint8_t>(iModifiedPackageFlag >> 13) & 1) != 0; }
 };
 
-ProcessAnimation* AIProcess_GetActorPackageThatIsRunning(ActorProcess* process);
+ActorPackage* AIProcess_GetActorPackageThatIsRunning(ActorProcess* process);
 uint16_t ActorState_GetMoveModeForMaxSpeed(AnimationState* animation, uint8_t slot);
 void AIProcess_SetActorsAnimation(ActorProcess* process, Actor* actor, uint32_t state, bool refresh);
 
@@ -1032,9 +1032,9 @@ void Actor::UpdateActorSpeed()
     ActorProcess* currentProcess = process;
     if (currentProcess)
     {
-        ProcessAnimation* animation = AIProcess_GetActorPackageThatIsRunning(currentProcess);
+        ActorPackage* animation = AIProcess_GetActorPackageThatIsRunning(currentProcess);
         const uint32_t state = animation && animation->HasActiveSlot()
-            ? ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<AnimationState*>(animationState), animation->activeSlot)
+            ? ActorState_GetMoveModeForMaxSpeed(reinterpret_cast<AnimationState*>(animationState), animation->ucPreferredSpeed)
             : 0x41;
         AIProcess_SetActorsAnimation(currentProcess, this, state, true);
     }
@@ -1326,11 +1326,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1339,7 +1339,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1369,9 +1369,9 @@ namespace ns_BGSProcedureHover_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1397,7 +1397,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -1602,20 +1602,20 @@ void* BGSProcedureHover::BGSProcedureHover_scalar_deleting_dtor(unsigned int fla
 
 // @f4 0x1406e6c20
 namespace ns_BGSProcedureHoverExecState_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct BGSProcedureHoverExecState;
+struct PathingRequest;
 
-struct Object
+struct BGSProcedureHoverExecState
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    PathingRequest* spPathRequest; // +0x10
 };
 
-struct Object2
+struct PathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -1623,18 +1623,18 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IProcedureTreeExecState_vftable[];
 extern unsigned char BGSProcedureHoverExecState_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* BGSProcedureHoverExecState_RecycleChildren(Object*, int);
+void* BGSProcedureHoverExecState_RecycleChildren(BGSProcedureHoverExecState*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSProcedureHoverExecState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSProcedureHoverExecState_scalar_deleting_dtor(BGSProcedureHoverExecState* apArg1, int apArg2)
 {
     apArg1->m0 = BGSProcedureHoverExecState_vftable;
     BGSProcedureHoverExecState_RecycleChildren(apArg1, apArg2);
-    if (apArg1->m10 != 0)
+    if (apArg1->spPathRequest != 0)
     {
-        Object2* value2 = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
+        PathingRequest* value2 = apArg1->spPathRequest;
+        if (_InterlockedDecrement((long*)&apArg1->spPathRequest->uiRefCount) == 0)
         {
             value2->vf0(1);
         }
@@ -1678,9 +1678,9 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHoverParamTypes(const void*
 
 // @f4 0x1406e6da0
 namespace ns_IMovementState_IsHovering {
-struct Object;
+struct IMovementState;
 
-struct Object
+struct IMovementState
 {
     virtual void vf0();
     virtual void vf1();
@@ -1718,7 +1718,7 @@ struct Object
 };
 
 
-void IMovementState_IsHovering(Object* apArg1)
+void IMovementState_IsHovering(IMovementState* apArg1)
 {
     apArg1->vf32();
 }
@@ -1834,25 +1834,25 @@ const char* BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_QTypeS(
 
 // @f4 0x1406e6e40
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyHover_Release {
-struct RefCounted
+struct PathingRequestFlyHover
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyHover_Release(RefCounted* apObject)
+void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyHover_Release(PathingRequestFlyHover* apObject)
 {
-	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyHover_Release
 
 // @f4 0x1406e6e60
 namespace ns_BSPathingRequest_SetFaceTarget {
-struct Object;
+struct BSPathingRequest;
 
-struct Object
+struct BSPathingRequest
 {
     uint8_t pad0[0x48];
     unsigned char m48; // +0x48
@@ -1860,7 +1860,7 @@ struct Object
 
 void BSPathingGoal_SetFaceTarget(void*);
 
-void BSPathingRequest_SetFaceTarget(Object* apArg1)
+void BSPathingRequest_SetFaceTarget(BSPathingRequest* apArg1)
 {
     BSPathingGoal_SetFaceTarget(&apArg1->m48);
 }

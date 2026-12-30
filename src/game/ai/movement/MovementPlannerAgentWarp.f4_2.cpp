@@ -103,20 +103,20 @@ public:
     bool ResolveNavMeshInfo(FindTriangleForLocationFilter&) throw();
     bool HasNavMeshData() const throw();
 };
-struct MovementState {
+struct IMovementState {
     struct Methods {
         void* identity[2];
-        void (*getPathingLocation)(MovementState*, BSPathingLocation&);
+        void (*getPathingLocation)(IMovementState*, BSPathingLocation&);
         void* orientationAndSpeed[8];
-        float (*getMovementRadius)(MovementState*);
+        float (*getMovementRadius)(IMovementState*);
         void* dimensions[2];
-        float (*getMovementHeight)(MovementState*);
+        float (*getMovementHeight)(IMovementState*);
     } *methods;
 };
 class Actor {
 public:
     char actorData[0x128];
-    MovementState movement;
+    IMovementState movement;
     unsigned char GetTraversalFlags() const throw();
 };
 extern bool Actor_DoesSwim(const Actor*) throw();
@@ -248,7 +248,7 @@ public:
 extern IMovementAvoidanceManager* BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
 class MovementPlannerAgentWarp {
     char agentState[0x10];
-    MovementState* movement;
+    IMovementState* movement;
     char warpState[0x90-0x18];
     Actor* pActor;
     bool BuildBackwardRequest(BSTSmartPointer<BSPathingRequest>&,const BSPathingRequest&,BSTSmartPointer<BSPathingSolution>);

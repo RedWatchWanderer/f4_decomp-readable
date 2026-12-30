@@ -248,7 +248,7 @@ public:
 };
 
 // src: reasoned name (named member at 0x20, virtual setter at slot 8)
-class MaterialTypeName
+class TESModel
 {
 public:
     virtual void vf00();
@@ -274,7 +274,7 @@ public:
 
     void BGSMaterialType_CalcMaterialID();                                         // CalcMaterialID
 
-    MaterialTypeName m_name;                // 20 ANAM
+    TESModel m_name;                // 20 ANAM
     BGSMaterialType* m_parent;              // 50 PNAM
     BGSImpactDataSet* m_havokImpactDataSet; // 58 HNAM
     BSFixedString m_breakableFXModel;       // 60 MNAM
@@ -660,16 +660,16 @@ bool BGSMaterialType_IsDescendant(Node* first, Node* last)
 
 // @f4 0x1404b3570
 namespace ns_BGSMaterialType_GetModelForBreakableFX {
-struct UnkObject {
+struct BGSMaterialType {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint8_t unk28;
 };
 
-void* BGSMaterialType_GetModelForBreakableFX(UnkObject* self) {
+void* BGSMaterialType_GetModelForBreakableFX(BGSMaterialType* self) {
     return &self->unk28;
 }
 }   // namespace ns_BGSMaterialType_GetModelForBreakableFX
@@ -1743,25 +1743,25 @@ void* BSTScatterTableEntry_QKey_uint_BGSMaterialType(void* self) { return self; 
 
 // @f4 0x1404b4350
 namespace ns_BGSMaterialType_QMaterialColor {
-struct UnkObject {
+struct BGSMaterialType {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t BreakableFXModel_cModel;
+    uint64_t BreakableFXModel_pTexturesA;
+    uint64_t BreakableFXModel_pMaterialsA;
+    uint64_t BreakableFXModel_pAddonsA;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint32_t unk68;
+    uint64_t pParentType;
+    uint64_t pHavokImpactDataSet;
+    uint64_t MaterialName;
+    uint32_t uiMaterialID;
     uint8_t unk6C;
 };
 
-void* BGSMaterialType_QMaterialColor(UnkObject* self) {
+void* BGSMaterialType_QMaterialColor(BGSMaterialType* self) {
     return &self->unk6C;
 }
 }   // namespace ns_BGSMaterialType_QMaterialColor

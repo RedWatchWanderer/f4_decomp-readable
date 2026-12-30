@@ -16,7 +16,7 @@ extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 extern "C" void MovementUtils_ComputeDirectionVector(void* a, void* b, void* c, uint8_t d);
 
-struct Cls {
+struct IMovementState {
     virtual void vf00();
     virtual void vf08();
     virtual void vf10();
@@ -29,7 +29,7 @@ struct Cls {
     virtual void vf48(void* out);
 };
 
-extern "C" void IMovementState_GetDirectionVector(Cls* self, void* arg, uint8_t flag)
+extern "C" void IMovementState_GetDirectionVector(IMovementState* self, void* arg, uint8_t flag)
 {
     float a = NiPoint3_ZERO;
     float b = NiPoint3_ZERO_y;
@@ -68,11 +68,11 @@ struct PackedRow {
 struct PackedBasis {
   PackedRow x, y, z;
 };
-struct MatrixRow {
+struct NiPoint4 {
   float x, y, z, w;
 };
 struct __declspec(align(16)) NiMatrix3 {
-  MatrixRow rows[3];
+  NiPoint4 rows[3];
   bool ToEulerAnglesZXY(float &, float &, float &) const;
   void FromEulerAnglesZXY(float z, float x, float y);
   PackedBasis multiply(const NiMatrix3 &base) const {
@@ -171,7 +171,7 @@ struct Vec3 {
     float z;
 };
 
-struct Obj {
+struct IMovementState {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -184,7 +184,7 @@ struct Obj {
     virtual void v9(Vec3*);
 };
 
-float IMovementState_GetMovementHeading(Obj* pThis) {
+float IMovementState_GetMovementHeading(IMovementState* pThis) {
     Vec3 a;
     a.x = NiPoint3_ZERO;
     a.y = NiPoint3_ZERO_y;
@@ -206,7 +206,7 @@ struct Point {
     float z;
 };
 
-struct Self {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -217,7 +217,7 @@ struct Self {
 void MovementUtils_ComputeRotationFromEulerAngles(float z, float x, float y, void* target);
 
 // Reads the object's point (its fifth virtual function) and hands z, x and y with the target to MovementUtils_ComputeRotationFromEulerAngles.
-void IMovementState_GetRotation(Self* object, void* target)
+void IMovementState_GetRotation(IMovementState* object, void* target)
 {
     Point point;
     object->GetPoint(&point);
@@ -228,7 +228,7 @@ void IMovementState_GetRotation(Self* object, void* target)
 // @f4 0x1424cb5f0
 namespace ns_IMovementState_GetTransform {
 // Interface whose first three virtual slots are not used by this function.
-class VectorSource {
+class IMovementState {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -237,22 +237,22 @@ public:
     virtual void FillDirection(float* vector);
 };
 
-struct VectorTarget {
+struct NiTransform {
     unsigned char prefix[0x30];
     float position[3];
-    float field_3c;
+    float m_fScale;
 };
 
-void MovementUtils_ComputeRotationFromEulerAngles(float first, float second, float third, VectorTarget* target);
+void MovementUtils_ComputeRotationFromEulerAngles(float first, float second, float third, NiTransform* target);
 
 // Reads the position into the target, takes the direction from the source, passes both on, and sets the target's scale to one.
-void IMovementState_GetTransform(VectorSource* source, VectorTarget* target)
+void IMovementState_GetTransform(IMovementState* source, NiTransform* target)
 {
     float direction[3];
     source->FillPosition(target->position);
     source->FillDirection(direction);
     MovementUtils_ComputeRotationFromEulerAngles(direction[2], direction[0], direction[1], target);
-    target->field_3c = 1.0f;
+    target->m_fScale = 1.0f;
 }
 }   // namespace ns_IMovementState_GetTransform
 
@@ -284,9 +284,9 @@ struct NiMatrix3
 
 // The movement state's vtable as this function dispatches it; slot 4 (+0x20) is DoGetEulerAngles.
 // src: PDB 1.10.155
-struct IMovementStateVtbl
+struct IMovementState
 {
-    virtual ~IMovementStateVtbl();
+    virtual ~IMovementState();
     virtual void unresolved_vfunc_1();
     virtual void unresolved_vfunc_2();
     virtual void unresolved_vfunc_3();
@@ -295,7 +295,7 @@ struct IMovementStateVtbl
 
 
 // src: PC_PDB_2019 0x1424cb650
-void IMovementState_GetCCRotation(const IMovementStateVtbl* thisPtr, NiMatrix3& arRetRotation)
+void IMovementState_GetCCRotation(const IMovementState* thisPtr, NiMatrix3& arRetRotation)
 {
     NiPoint3 euler;
     thisPtr->DoGetEulerAngles(euler);
@@ -316,18 +316,18 @@ void IMovementState_GetCCRotation(const IMovementStateVtbl* thisPtr, NiMatrix3& 
 
 // @f4 0x1424cb6d0
 namespace ns_IMovementState_GetCCTransform {
-struct Self {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
     virtual void Fill(void* target);
 };
 
-void IMovementState_GetCCRotation(Self* object, void* record);
+void IMovementState_GetCCRotation(IMovementState* object, void* record);
 
 // Lets the object fill the record's part at +0x30, completes the record with IMovementState_GetCCRotation and sets its float at
 // +0x3C to 1.
-void IMovementState_GetCCTransform(Self* object, char* record)
+void IMovementState_GetCCTransform(IMovementState* object, char* record)
 {
     object->Fill(record + 0x30);
     IMovementState_GetCCRotation(object, record);
@@ -420,7 +420,7 @@ struct ColorChannel
     float samples[4];
 };
 
-struct ColorRamp
+struct MaxSpeeds
 {
     static const size_t channelsOffset = 0x40;
 
@@ -438,10 +438,10 @@ struct ColorRamp
     }
 };
 
-struct ColorSource
+struct IMovementState
 {
-    typedef bool (*EndpointQuery)(const ColorSource*);
-    typedef float (*ValueQuery)(const ColorSource*);
+    typedef bool (*EndpointQuery)(const IMovementState*);
+    typedef float (*ValueQuery)(const IMovementState*);
     static const size_t endpointSlot = 31;
     static const size_t valueSlot = 5;
 
@@ -452,15 +452,15 @@ struct ColorSource
         return reinterpret_cast<ValueQuery>(dispatch[valueSlot])(this);
     }
 
-    void IMovementState_GetMaxRotationSpeed(const ColorRamp& ramp, Color& output) const;
+    void IMovementState_GetMaxRotationSpeed(const MaxSpeeds& ramp, Color& output) const;
 };
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-void MovementUtils_GetMaxRotationSpeedFromSpeed(float value, const ColorRamp& ramp, Color& output);
+void MovementUtils_GetMaxRotationSpeedFromSpeed(float value, const MaxSpeeds& ramp, Color& output);
 
-void ColorSource::IMovementState_GetMaxRotationSpeed(const ColorRamp& ramp, Color& output) const
+void IMovementState::IMovementState_GetMaxRotationSpeed(const MaxSpeeds& ramp, Color& output) const
 {
     const void* const* operations = dispatch;
     output.red = NiPoint3_ZERO;
@@ -509,7 +509,7 @@ bool IMovementState_CanStrafe(ValueOwner* self)
 namespace ns_IMovementState_RequestedMoving {
 extern const float real_40a00000;  // a float threshold
 
-struct Self {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -519,7 +519,7 @@ struct Self {
 };
 
 // Answers whether the value the object reports (its virtual function at +0x28) reaches the threshold real_40a00000.
-bool IMovementState_RequestedMoving(Self* object)
+bool IMovementState_RequestedMoving(IMovementState* object)
 {
     return object->GetValue() >= real_40a00000;
 }
@@ -529,7 +529,7 @@ bool IMovementState_RequestedMoving(Self* object)
 namespace ns_IMovementState_CurrentlyMoving {
 extern const float real_40a00000;  // a float threshold
 
-struct Self {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -541,7 +541,7 @@ struct Self {
 };
 
 // Answers whether the value the object reports (its virtual function at +0x38) reaches the threshold real_40a00000.
-bool IMovementState_CurrentlyMoving(Self* object)
+bool IMovementState_CurrentlyMoving(IMovementState* object)
 {
     return object->GetValue() >= real_40a00000;
 }
@@ -594,7 +594,7 @@ bool IMovementState::CanMoveBackwards() const
 
 // @f4 0x1424cbb70
 namespace ns_IMovementState_IsCharacterStateGroundBased {
-struct Self {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -620,7 +620,7 @@ struct Self {
 };
 
 // Answers whether the state the object reports (its virtual function at +0xA8) is at most 2.
-bool IMovementState_IsCharacterStateGroundBased(Self* object)
+bool IMovementState_IsCharacterStateGroundBased(IMovementState* object)
 {
     return object->GetState() <= 2;
 }
@@ -628,7 +628,7 @@ bool IMovementState_IsCharacterStateGroundBased(Self* object)
 
 // @f4 0x1424cbb90
 namespace ns_IMovementState_CanMoveVertical {
-struct Self {
+struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -654,7 +654,7 @@ struct Self {
 };
 
 // Answers whether the state the object reports (its virtual function at +0xA8) is between 3 and 6.
-bool IMovementState_CanMoveVertical(Self* object)
+bool IMovementState_CanMoveVertical(IMovementState* object)
 {
     int32_t state = object->GetState();
     return state >= 3 && state <= 6;
@@ -663,11 +663,11 @@ bool IMovementState_CanMoveVertical(Self* object)
 
 // @f4 0x1424cbbc0
 namespace ns_IMovementState_NormalizeSpeed {
-struct ProbeResult {
+struct MaxSpeeds {
     uint32_t unk00[0x1c];
 };
 
-struct ProbeSource {
+struct IMovementState {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -678,14 +678,14 @@ struct ProbeSource {
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual bool unk50(ProbeResult* result);
+    virtual bool unk50(MaxSpeeds* result);
 };
 
-float MovementUtils_NormalizeSpeed(float value, ProbeResult* result);
+float MovementUtils_NormalizeSpeed(float value, MaxSpeeds* result);
 
-float IMovementState_NormalizeSpeed(ProbeSource* source, float value)
+float IMovementState_NormalizeSpeed(IMovementState* source, float value)
 {
-    ProbeResult result;
+    MaxSpeeds result;
     for (uint32_t i = 0; i < 0x1c; ++i)
         result.unk00[i] = 0;
 
@@ -765,32 +765,32 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-struct Obj {
+struct IMovementState {
     void** vtable;
 };
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct Scratch {
+struct MaxSpeeds {
     uint32_t data[28];
 };
 
-void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float value, Scratch* scratch, Vec3* out);
+void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float value, MaxSpeeds* scratch, NiPoint3* out);
 
-void IMovementState_DenormalizeMaxRotationSpeed(Obj* self, float value, Vec3* out)
+void IMovementState_DenormalizeMaxRotationSpeed(IMovementState* self, float value, NiPoint3* out)
 {
-    Scratch scratch;
+    MaxSpeeds scratch;
     for (int i = 0; i < 28; i++) {
         scratch.data[i] = 0;
     }
     out->x = NiPoint3_ZERO;
     out->y = NiPoint3_ZERO_y;
     out->z = NiPoint3_ZERO_z;
-    bool ok = ((bool (*)(Obj*, Scratch*))self->vtable[10])(self, &scratch);
+    bool ok = ((bool (*)(IMovementState*, MaxSpeeds*))self->vtable[10])(self, &scratch);
     if (ok) {
         MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(value, &scratch, out);
     }
@@ -799,11 +799,11 @@ void IMovementState_DenormalizeMaxRotationSpeed(Obj* self, float value, Vec3* ou
 
 // @f4 0x1424cbd50
 namespace ns_IMovementState_DenormalizeAcceleration {
-struct ProbeResult {
+struct MaxSpeeds {
     uint32_t unk00[0x1c];
 };
 
-struct ProbeSource {
+struct IMovementState {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -814,14 +814,14 @@ struct ProbeSource {
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual bool unk50(ProbeResult* result);
+    virtual bool unk50(MaxSpeeds* result);
 };
 
-float MovementUtils_DenormalizeAcceleration(float value, ProbeResult* result);
+float MovementUtils_DenormalizeAcceleration(float value, MaxSpeeds* result);
 
-float IMovementState_DenormalizeAcceleration(ProbeSource* source, float value)
+float IMovementState_DenormalizeAcceleration(IMovementState* source, float value)
 {
-    ProbeResult result;
+    MaxSpeeds result;
     for (uint32_t i = 0; i < 0x1c; ++i)
         result.unk00[i] = 0;
 
@@ -833,16 +833,16 @@ float IMovementState_DenormalizeAcceleration(ProbeSource* source, float value)
 
 // @f4 0x1424cbdc0
 namespace ns_IMovementState_NormalizeAngleAcceleration {
-struct Data
+struct MaxSpeeds
 {
     uint32_t words[28];
 };
 
 struct Target;
 
-float MovementUtils_NormalizeAngleAcceleration(float first, float value, Data* data);
+float MovementUtils_NormalizeAngleAcceleration(float first, float value, MaxSpeeds* data);
 
-class Owner
+class IMovementState
 {
 public:
     virtual void v0();
@@ -855,14 +855,14 @@ public:
     virtual void v7();
     virtual void v8();
     virtual void v9();
-    virtual bool Fill(Data* data);    // slot 10 (+0x50)
+    virtual bool Fill(MaxSpeeds* data);    // slot 10 (+0x50)
 
     float IMovementState_NormalizeAngleAcceleration(float value);
 };
 
-float Owner::IMovementState_NormalizeAngleAcceleration(float value)
+float IMovementState::IMovementState_NormalizeAngleAcceleration(float value)
 {
-    Data data;
+    MaxSpeeds data;
     for (int i = 0; i < 28; ++i) data.words[i] = 0;
     if (Fill(&data))
         return MovementUtils_NormalizeAngleAcceleration(GetTarget(), value, &data);
@@ -975,13 +975,13 @@ public:
 
 extern NiPoint3 NiPoint3_ZERO; // the stored point
 
-struct Object
+struct NullMovementState
 {
     void NullMovementState_DoGetEulerAngles(NiPoint3& point) const;
 };
 
 // Copies the stored point out.
-void Object::NullMovementState_DoGetEulerAngles(NiPoint3& point) const
+void NullMovementState::NullMovementState_DoGetEulerAngles(NiPoint3& point) const
 {
     point = NiPoint3_ZERO;
 }
@@ -1275,7 +1275,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1315,7 +1315,7 @@ struct MovementState {
 // src: RTTI (slot 1 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 1 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetNumericID(MovementState* state)
+void MovementStateTransformOverride_DoGetNumericID(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -1337,7 +1337,7 @@ struct MovementStateTarget {
     virtual void Forward(void* argument);
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1377,7 +1377,7 @@ struct MovementState {
 // src: RTTI (slot 10 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call and its argument to virtual function 10 of the object the
 // state's virtual function 33 returns.
-void MovementStateTransformOverride_DoGetCurrentMaxSpeeds(MovementState* state, void* argument)
+void MovementStateTransformOverride_DoGetCurrentMaxSpeeds(MovementStateTransformOverride* state, void* argument)
 {
     state->GetTarget()->Forward(argument);
 }
@@ -1402,7 +1402,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1442,7 +1442,7 @@ struct MovementState {
 // src: RTTI (slot 11 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 11 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetMovementRadius(MovementState* state)
+void MovementStateTransformOverride_DoGetMovementRadius(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -1468,7 +1468,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1508,7 +1508,7 @@ struct MovementState {
 // src: RTTI (slot 12 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 12 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetMovementWidth(MovementState* state)
+void MovementStateTransformOverride_DoGetMovementWidth(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -1535,7 +1535,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1575,7 +1575,7 @@ struct MovementState {
 // src: RTTI (slot 13 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 13 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetMovementLength(MovementState* state)
+void MovementStateTransformOverride_DoGetMovementLength(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -1603,7 +1603,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1643,7 +1643,7 @@ struct MovementState {
 // src: RTTI (slot 14 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 14 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetMovementHeight(MovementState* state)
+void MovementStateTransformOverride_DoGetMovementHeight(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -1672,7 +1672,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1712,7 +1712,7 @@ struct MovementState {
 // src: RTTI (slot 15 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 15 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetMovementPitch(MovementState* state)
+void MovementStateTransformOverride_DoGetMovementPitch(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -1740,7 +1740,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1780,7 +1780,7 @@ struct MovementState {
 // src: RTTI (slot 16 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 16 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetLookingHeight(MovementState* state)
+void MovementStateTransformOverride_DoGetLookingHeight(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -1809,7 +1809,7 @@ struct Result {
 	virtual void* Forward();
 };
 
-struct Target {
+struct MovementStateTransformOverride {
 	virtual void V0();
 	virtual void V1();
 	virtual void V2();
@@ -1848,7 +1848,7 @@ struct Target {
 	void* MovementStateTransformOverride_DoGetPathingRadius();
 };
 
-void* Target::MovementStateTransformOverride_DoGetPathingRadius()
+void* MovementStateTransformOverride::MovementStateTransformOverride_DoGetPathingRadius()
 {
 	Result* r = V33();
 	return r->Forward();
@@ -1879,7 +1879,7 @@ struct MovementStateTarget {
     virtual void Forward(void* argument);
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1919,7 +1919,7 @@ struct MovementState {
 // src: RTTI (slot 18 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call and its argument to virtual function 18 of the object the
 // state's virtual function 33 returns.
-void MovementStateTransformOverride_DoMakeDefaultMovementParameters(MovementState* state, void* argument)
+void MovementStateTransformOverride_DoMakeDefaultMovementParameters(MovementStateTransformOverride* state, void* argument)
 {
     state->GetTarget()->Forward(argument);
 }
@@ -1950,7 +1950,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1990,7 +1990,7 @@ struct MovementState {
 // src: RTTI (slot 19 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 19 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetDefaultMovementParameters(MovementState* state)
+void MovementStateTransformOverride_DoGetDefaultMovementParameters(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -2022,7 +2022,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2062,7 +2062,7 @@ struct MovementState {
 // src: RTTI (slot 20 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 20 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetFlightAngleGain(MovementState* state)
+void MovementStateTransformOverride_DoGetFlightAngleGain(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -2095,7 +2095,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2135,7 +2135,7 @@ struct MovementState {
 // src: RTTI (slot 21 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 21 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetCharacterState(MovementState* state)
+void MovementStateTransformOverride_DoGetCharacterState(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -2169,7 +2169,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2209,7 +2209,7 @@ struct MovementState {
 // src: RTTI (slot 22 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 22 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetUseVelocityObstacles(MovementState* state)
+void MovementStateTransformOverride_DoGetUseVelocityObstacles(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -2282,7 +2282,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2322,7 +2322,7 @@ struct MovementState {
 // src: RTTI (slot 23 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 23 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetCollisionFilter(MovementState* state)
+void MovementStateTransformOverride_DoGetCollisionFilter(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -2358,7 +2358,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2398,7 +2398,7 @@ struct MovementState {
 // src: RTTI (slot 24 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 24 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoCanRotate(MovementState* state)
+void MovementStateTransformOverride_DoCanRotate(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -2435,7 +2435,7 @@ struct MovementStateTarget {
     virtual void Forward(void* argument);
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2475,7 +2475,7 @@ struct MovementState {
 // src: RTTI (slot 25 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call and its argument to virtual function 25 of the object the
 // state's virtual function 33 returns.
-void MovementStateTransformOverride_DoUpdatePathingRequest(MovementState* state, void* argument)
+void MovementStateTransformOverride_DoUpdatePathingRequest(MovementStateTransformOverride* state, void* argument)
 {
     state->GetTarget()->Forward(argument);
 }
@@ -2513,7 +2513,7 @@ struct MovementStateTarget {
     virtual void Forward(void* first, void* second);
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2553,7 +2553,7 @@ struct MovementState {
 // src: RTTI (slot 26 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call and its two arguments to virtual function 26 of the object the
 // state's virtual function 33 returns.
-void MovementStateTransformOverride_DoGetFaceTargetSource(MovementState* state, void* first, void* second)
+void MovementStateTransformOverride_DoGetFaceTargetSource(MovementStateTransformOverride* state, void* first, void* second)
 {
     state->GetTarget()->Forward(first, second);
 }
@@ -2592,7 +2592,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2632,7 +2632,7 @@ struct MovementState {
 // src: RTTI (slot 27 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 27 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetFaceTargetAllowRoll(MovementState* state)
+void MovementStateTransformOverride_DoGetFaceTargetAllowRoll(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -2672,7 +2672,7 @@ struct MovementStateTarget {
     virtual void Forward(float value, void* argument);
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2712,7 +2712,7 @@ struct MovementState {
 // src: RTTI (slot 28 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call with its float and pointer arguments to virtual function 28 of
 // the object the state's virtual function 33 returns.
-void MovementStateTransformOverride_DoShouldDecelerateToStop(MovementState* state, float value, void* argument)
+void MovementStateTransformOverride_DoShouldDecelerateToStop(MovementStateTransformOverride* state, float value, void* argument)
 {
     state->GetTarget()->Forward(value, argument);
 }
@@ -2753,7 +2753,7 @@ struct MovementStateTarget {
     virtual void Forward(void* argument);
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2793,7 +2793,7 @@ struct MovementState {
 // src: RTTI (slot 29 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call and its argument to virtual function 29 of the object the
 // state's virtual function 33 returns.
-void MovementStateTransformOverride_DoGetMaxAngles(MovementState* state, void* argument)
+void MovementStateTransformOverride_DoGetMaxAngles(MovementStateTransformOverride* state, void* argument)
 {
     state->GetTarget()->Forward(argument);
 }
@@ -2835,7 +2835,7 @@ struct MovementStateTarget {
     virtual void Forward(void* argument);
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2875,7 +2875,7 @@ struct MovementState {
 // src: RTTI (slot 30 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call and its argument to virtual function 30 of the object the
 // state's virtual function 33 returns.
-void MovementStateTransformOverride_DoGetLookingLocation(MovementState* state, void* argument)
+void MovementStateTransformOverride_DoGetLookingLocation(MovementStateTransformOverride* state, void* argument)
 {
     state->GetTarget()->Forward(argument);
 }
@@ -2918,7 +2918,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2958,7 +2958,7 @@ struct MovementState {
 // src: RTTI (slot 31 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 31 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoGetSprinting(MovementState* state)
+void MovementStateTransformOverride_DoGetSprinting(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }
@@ -3002,7 +3002,7 @@ struct MovementStateTarget {
     virtual void Forward();
 };
 
-struct MovementState {
+struct MovementStateTransformOverride {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -3042,7 +3042,7 @@ struct MovementState {
 // src: RTTI (slot 32 of the vtables of MovementStateTweener, MovementStateFollowPath and MovementStateTransformOverride);
 // the function's name is not known. Forwards the call to virtual function 32 of the object the state's virtual
 // function 33 returns.
-void MovementStateTransformOverride_DoIsHovering(MovementState* state)
+void MovementStateTransformOverride_DoIsHovering(MovementStateTransformOverride* state)
 {
     state->GetTarget()->Forward();
 }

@@ -154,16 +154,16 @@ public:
 
 BSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState() throw();
 
-struct ChildInfo
+struct BGSProcedureTreeOneChildExecState
 {
     unsigned int iIndex;
     uint8_t pad4[0x4];
-    IProcedureTreeExecState* pExecState;
+    IProcedureTreeExecState* pChildState;
 
     void BGSProcedureTreeOneChildExecState_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData);
 };
 
-void ChildInfo::BGSProcedureTreeOneChildExecState_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData)
+void BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData)
 {
     BSFixedString string;
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &string);
@@ -175,7 +175,7 @@ void ChildInfo::BGSProcedureTreeOneChildExecState_LoadGame(BGSLoadGameBuffer* ap
         if (pCreator)
             pState = pCreator->Create();
     }
-    pExecState = pState;
+    pChildState = pState;
     if (pState)
         pState->LoadGame(apLoadGameBuffer, apCustomData);
 }
@@ -188,7 +188,7 @@ namespace ns_BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame {
 // BGSProcedureTreeSimultaneousExecState::ChildInfo::LoadGame
 
 class LocalBGSLoadGameBuffer;
-class LocalIProcedureTreeExecState;
+class IProcedureTreeExecState;
 
 // BSFixedString::BSFixedString
 void BSFixedString_ctor(void* apString) throw();
@@ -210,7 +210,7 @@ public:
     const char* m_pData;
 };
 
-class LocalIProcedureTreeExecState
+class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
@@ -226,7 +226,7 @@ public:
 struct LocalIBSTCreator
 {
     virtual void Unk00();
-    virtual LocalIProcedureTreeExecState* Create() const throw();
+    virtual IProcedureTreeExecState* Create() const throw();
 };
 
 struct FactoryEntry
@@ -281,21 +281,21 @@ public:
 // BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IProcedureTreeExecState>,256,BSTSingletonImplicit>>::QInstance
 LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState() throw();
 
-struct LocalChildInfo
+struct ChildInfo
 {
     unsigned int iIndex;                            // +0x00
-    LocalIProcedureTreeExecState* pExecState;  // +0x08
+    IProcedureTreeExecState* pExecState;  // +0x08
 
     void BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData);
 };
 
 // Restores the child index, then recreates the child state from its saved factory name and loads it.
-void LocalChildInfo::BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData)
+void ChildInfo::BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iIndex, 4, 4);
     LocalBSFixedString string;
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &string);
-    LocalIProcedureTreeExecState* pState = 0;
+    IProcedureTreeExecState* pState = 0;
     const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().FindEntry(string);
     if (pEntry)
     {

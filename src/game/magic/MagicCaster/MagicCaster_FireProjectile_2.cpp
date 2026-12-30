@@ -145,17 +145,17 @@ public:
   char materialData[0x68];
   unsigned materialID;
 };
-class InstanceData {
+class TBO_InstanceData {
 public:
-  virtual ~InstanceData();
-  long count;
+  virtual ~TBO_InstanceData();
+  long uiRefCount;
 };
 struct WeaponInstance {
   void *weapon;
-  InstanceData *instance;
+  TBO_InstanceData *instance;
   ~WeaponInstance() {
-    InstanceData *p = instance;
-    if (p && !_InterlockedDecrement(&p->count))
+    TBO_InstanceData *p = instance;
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
 };

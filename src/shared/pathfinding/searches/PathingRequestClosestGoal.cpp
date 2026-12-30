@@ -122,10 +122,10 @@ int PathingRequestClosestGoal_GetClassType()
 
 // @f4 0x14078f070
 namespace ns_PathingRequestClosestGoal_Write {
-struct Object;
-struct Object2;
+struct PathingRequestClosestGoal;
+struct BSPathingStreamWrite;
 
-struct Object
+struct PathingRequestClosestGoal
 {
     uint8_t pad0[0x140];
     void* m140; // +0x140
@@ -135,7 +135,7 @@ struct Object
     int m158; // +0x158
 };
 
-struct Object2
+struct BSPathingStreamWrite
 {
     virtual void unk0();
     virtual void unk8();
@@ -147,7 +147,7 @@ struct Object2
 void* PathingRequest_Write(void*, void*);
 void* BSPathingLocation_Write(void*, void*);
 
-void PathingRequestClosestGoal_Write(Object* apArg1, Object2* apArg2)
+void PathingRequestClosestGoal_Write(PathingRequestClosestGoal* apArg1, BSPathingStreamWrite* apArg2)
 {
     PathingRequest_Write(apArg1, apArg2);
     int value2 = apArg1->m150;
@@ -171,8 +171,8 @@ void PathingRequestClosestGoal_Write(Object* apArg1, Object2* apArg2)
 
 // @f4 0x14078f100
 namespace ns_PathingRequestClosestGoal_Read {
-struct Object;
-class Arg1;
+struct PathingRequestClosestGoal;
+class BSPathingStreamRead;
 
 struct Member140_Object
 {
@@ -184,14 +184,14 @@ struct Member158_Object
 	char data[0x8];
 };
 
-struct Object
+struct PathingRequestClosestGoal
 {
 	char pad00[0x140];
 	Member140_Object k140;
 	Member158_Object k158;
 };
 
-class Arg1
+class BSPathingStreamRead
 {
 
 public:
@@ -203,9 +203,9 @@ public:
 };
 
 void PathingRequest_Read();
-void BSPathingStream_Trait_Read_BSPathingLocation(Arg1*, void*);
+void BSPathingStream_Trait_Read_BSPathingLocation(BSPathingStreamRead*, void*);
 
-void PathingRequestClosestGoal_Read(Object* apThis, Arg1* apArg1)
+void PathingRequestClosestGoal_Read(PathingRequestClosestGoal* apThis, BSPathingStreamRead* apArg1)
 {
 	PathingRequest_Read();
 	BSPathingStream_Trait_Read_BSPathingLocation(apArg1, &apThis->k140);
@@ -863,10 +863,10 @@ struct Array : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct Owner;
-void PathingRequest_dtor(Owner* owner);
+struct PathingRequestClosestGoal;
+void PathingRequest_dtor(PathingRequestClosestGoal* owner);
 
-struct Owner {
+struct PathingRequestClosestGoal {
     void PathingRequestClosestGoal_dtor();
 
     uint8_t unk000[0x140];
@@ -874,7 +874,7 @@ struct Owner {
 };
 
 // Destroys the element array, then the base part.
-void Owner::PathingRequestClosestGoal_dtor() {
+void PathingRequestClosestGoal::PathingRequestClosestGoal_dtor() {
     elements.Destroy();
     PathingRequest_dtor(this);
 }
@@ -1249,8 +1249,8 @@ void BSPathingLocationArray::ConstructDefaultItems(uint32_t start, uint32_t coun
 namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_ConstructDefaultItems {
 // One element of the array (0xB0 bytes). Its constructor clears a word at the start, stores
 // 0x80000000 at +0x08, builds two empty sub-arrays and ends with a -1 float and a zero word.
-struct ArrayElement {
-    uint32_t unk00;    // +0x00
+struct BSPathingSolution {
+    uint32_t uiRefCount;    // +0x00
     uint32_t unk04;    // +0x04
     uint32_t unk08;    // +0x08
     uint32_t unk0C;    // +0x0C
@@ -1282,17 +1282,17 @@ struct ArrayElement {
     uint32_t unk74;    // +0x74
     uint32_t unk78;    // +0x78
     uint32_t unk7C;    // +0x7C
-    uint32_t unk80;    // +0x80
+    uint32_t VirtualPathingNodes_iSize;    // +0x80
     uint32_t unk84;    // +0x84
-    uint32_t unk88;    // +0x88
-    uint32_t unk8C;    // +0x8C
+    uint32_t iFirstLoadedVirtualNodeIndex;    // +0x88
+    uint32_t iLastLoadedVirtualNodeIndex;    // +0x8C
     uint32_t unk90;    // +0x90
     uint32_t unk94;    // +0x94
-    uint32_t unk98;    // +0x98
+    uint32_t CurrentPathingNodes_iAllocSize;    // +0x98
     uint32_t unk9C;    // +0x9C
-    uint32_t unkA0;    // +0xA0
+    uint32_t CurrentPathingNodes_iSize;    // +0xA0
     uint32_t unkA4;    // +0xA4
-    uint32_t unkA8;    // +0xA8
+    uint32_t fGoalRadius;    // +0xA8
     uint32_t unkAC;    // +0xAC
 };
 
@@ -1304,12 +1304,12 @@ public:
     void BSTArray_BSPathingSolution_BSScrapArrayAllocator_ConstructDefaultItems(uint32_t start, uint32_t count);
 };
 
-void BSPathingSolution_ctor(ArrayElement* element);
+void BSPathingSolution_ctor(BSPathingSolution* element);
 
 // Default-constructs count elements of the block, starting at the given index.
 void ElementArray::BSTArray_BSPathingSolution_BSScrapArrayAllocator_ConstructDefaultItems(uint32_t start, uint32_t count)
 {
-    ArrayElement* element = static_cast<ArrayElement*>(data) + start;
+    BSPathingSolution* element = static_cast<BSPathingSolution*>(data) + start;
     if (count == 0)
         return;
     uint64_t remaining = count;
@@ -1411,7 +1411,7 @@ void Array::BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve(uint
 // @f4 0x140790a00
 namespace ns_BSPathingStream_Trait_Read_BSPathingLocation {
 // The object that reports the entry count.  src: reasoned name
-struct CountSource {
+struct BSPathingStreamRead {
     virtual void slot0();                     // +0x00
     virtual void slot1();                     // +0x08
     virtual void slot2();                     // +0x10
@@ -1432,10 +1432,10 @@ struct EntryArray {
 // Prepares the array for the requested entry count.  src: traced callee
 extern "C" void BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(EntryArray* pArray, uint32_t uiCount);
 // Builds one entry.  src: traced callee
-extern "C" void BSPathingLocation_Read(Entry* pEntry, CountSource* pSource);
+extern "C" void BSPathingLocation_Read(Entry* pEntry, BSPathingStreamRead* pSource);
 
 // Rebuilds every entry from the source.  src: reasoned name
-bool BSPathingStream_Trait_Read_BSPathingLocation(CountSource* pSource, EntryArray* pArray)
+bool BSPathingStream_Trait_Read_BSPathingLocation(BSPathingStreamRead* pSource, EntryArray* pArray)
 {
     uint32_t uiCount;
     pSource->GetCount(&uiCount);

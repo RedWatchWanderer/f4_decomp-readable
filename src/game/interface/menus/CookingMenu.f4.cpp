@@ -1442,14 +1442,14 @@ namespace ns_CookingMenu_lambda_df302c8a_operator_call {
 // src: symbol map
 class BSString;
 // src: RTTI
-struct MenuValue;
+struct Value;
 
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, MenuValue* value, uint64_t data);
-void Scaleform_GFx_Value_ObjectInterface_SetMember(void* objectInterface, uint64_t data, const char* name, const MenuValue* value, bool isDisplayObject);
-void Scaleform_GFx_Value_ObjectInterface_PushBack(void* objectInterface, uint64_t data, const MenuValue* value);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, Value* value, uint64_t data);
+void Scaleform_GFx_Value_ObjectInterface_SetMember(void* objectInterface, uint64_t data, const char* name, const Value* value, bool isDisplayObject);
+void Scaleform_GFx_Value_ObjectInterface_PushBack(void* objectInterface, uint64_t data, const Value* value);
 
 // A Scaleform value: its object interface, type tag and payload.
-struct MenuValue
+struct Value
 {
     void* objectInterface;           // 0x00
     uint32_t type;                   // 0x08
@@ -1461,10 +1461,10 @@ struct MenuValue
     };                               // 0x10
     uint64_t unk18;
 
-    MenuValue() : objectInterface(0), type(0) {}
-    explicit MenuValue(bool value) : objectInterface(0), type(2) { boolean = value; }
-    explicit MenuValue(const char* value) : objectInterface(0), type(6) { string = value; }
-    ~MenuValue()
+    Value() : objectInterface(0), type(0) {}
+    explicit Value(bool value) : objectInterface(0), type(2) { boolean = value; }
+    explicit Value(const char* value) : objectInterface(0), type(6) { string = value; }
+    ~Value()
     {
         if (IsManaged())
         {
@@ -1488,12 +1488,12 @@ struct MenuValue
         boolean = value;
     }
 
-    void SetMember(const char* name, const MenuValue& value)
+    void SetMember(const char* name, const Value& value)
     {
         Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, raw, name, &value, IsDisplayObject());
     }
 
-    void PushBack(const MenuValue& value)
+    void PushBack(const Value& value)
     {
         Scaleform_GFx_Value_ObjectInterface_PushBack(objectInterface, raw, &value);
     }
@@ -1540,37 +1540,37 @@ public:
     void Get(BSString* text, TESForm* owner);
 };
 
-struct Conditions
+struct TESCondition
 {
-    void* head;                      // 0x00
+    void* pHead;                      // 0x00
 };
 
-struct ItemInstance
+struct BGSConstructibleObject
 {
     uint8_t unk00[0x58];
-    Conditions conditions; // 0x58
+    TESCondition Conditions; // 0x58
 };
 
-struct PerkEntry
+struct ModChoiceData
 {
     TESBoundObject* form;            // 0x00
-    ItemInstance* instance;// 0x08
+    BGSConstructibleObject* instance;// 0x08
     void* requirement;               // 0x10
 };
 
-struct PerkMenu
+struct ExamineMenu
 {
     uint8_t unk00[0x40];
-    void* view;                      // 0x40
+    void* pUIMovie;                      // 0x40
     uint8_t unk48[0x250 - 0x48];
     uint8_t requirementContext[0x2e8 - 0x250]; // 0x250
-    uint32_t selectedIndex;          // 0x2e8
+    uint32_t uiModChoiceIndex;          // 0x2e8
 };
 
 struct AddPerkEntry
 {
-    PerkMenu* menu;        // 0x00
-    MenuValue* list;       // 0x08
+    ExamineMenu* menu;        // 0x00
+    Value* list;       // 0x08
     TESBoundObject** selected;       // 0x10
     uint32_t* index;                 // 0x18
 };
@@ -1578,54 +1578,54 @@ struct AddPerkEntry
 extern void* pPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
-void Scaleform_GFx_Movie_CreateObject(void* view, MenuValue* value, void* first, void* second, uint32_t count);
-void Scaleform_GFx_Movie_CreateArray(void* view, MenuValue* value);
+void Scaleform_GFx_Movie_CreateObject(void* view, Value* value, void* first, void* second, uint32_t count);
+void Scaleform_GFx_Movie_CreateArray(void* view, Value* value);
 const char* TESFullName_GetFullName_TESForm(TESBoundObject* form);
-void UIUtils_CreateManagedString(void* view, MenuValue* value, const char* text);
+void UIUtils_CreateManagedString(void* view, Value* value, const char* text);
 bool BGSConstructibleObject_ListHasRequiredItems(void* requirement, void* context, void* first, void* second);
-bool TESCondition_IsTrue_TESObjectREFR(Conditions* conditions, void* subject, void* target);
-bool FavoritesManager_IsModFavorite(void* manager, ItemInstance* instance);
-void ExamineMenu_FillPerkArrayForRecipe(PerkMenu* menu, PerkEntry* entry, MenuValue* value);
+bool TESCondition_IsTrue_TESObjectREFR(TESCondition* conditions, void* subject, void* target);
+bool FavoritesManager_IsModFavorite(void* manager, BGSConstructibleObject* instance);
+void ExamineMenu_FillPerkArrayForRecipe(ExamineMenu* menu, ModChoiceData* entry, Value* value);
 
-static inline bool ConditionsPass(ItemInstance* instance)
+static inline bool ConditionsPass(BGSConstructibleObject* instance)
 {
-    return !instance->conditions.head || TESCondition_IsTrue_TESObjectREFR(&instance->conditions, pPlayer_2, pPlayer_2);
+    return !instance->Conditions.pHead || TESCondition_IsTrue_TESObjectREFR(&instance->Conditions, pPlayer_2, pPlayer_2);
 }
 
 // Builds one perk's display object and appends it to the menu's list.
-int CookingMenu_lambda_df302c8a_operator_call(AddPerkEntry* context, PerkEntry* entry)
+int CookingMenu_lambda_df302c8a_operator_call(AddPerkEntry* context, ModChoiceData* entry)
 {
-    MenuValue perk;
-    Scaleform_GFx_Movie_CreateObject(context->menu->view, &perk, 0, 0, 0);
+    Value perk;
+    Scaleform_GFx_Movie_CreateObject(context->menu->pUIMovie, &perk, 0, 0, 0);
 
-    MenuValue text;
-    void* view = context->menu->view;
+    Value text;
+    void* view = context->menu->pUIMovie;
     UIUtils_CreateManagedString(view, &text, TESFullName_GetFullName_TESForm(entry->form));
     perk.SetMember("text", text);
-    perk.SetMember("noScroll", MenuValue(true));
+    perk.SetMember("noScroll", Value(true));
 
     TESDescription* source = dynamic_cast<TESDescription*>(entry->form);
     StringBuffer description;
     if (source)
         source->Get((BSString*)&description, 0);
-    perk.SetMember("description", MenuValue(description.c_str()));
+    perk.SetMember("description", Value(description.c_str()));
 
     const bool hasRequired = BGSConstructibleObject_ListHasRequiredItems(entry->requirement, context->menu->requirementContext, 0, 0)
         && ConditionsPass(entry->instance);
-    perk.SetMember("hasRequired", MenuValue(hasRequired));
+    perk.SetMember("hasRequired", Value(hasRequired));
 
-    MenuValue tagged;
+    Value tagged;
     tagged.SetBoolean(FavoritesManager_IsModFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, entry->instance));
     perk.SetMember("modTaggedForSearch", tagged);
 
-    MenuValue perkData;
-    Scaleform_GFx_Movie_CreateArray(context->menu->view, &perkData);
+    Value perkData;
+    Scaleform_GFx_Movie_CreateArray(context->menu->pUIMovie, &perkData);
     ExamineMenu_FillPerkArrayForRecipe(context->menu, entry, &perkData);
     perk.SetMember("perkData", perkData);
 
     context->list->PushBack(perk);
     if (entry->form == *context->selected)
-        context->menu->selectedIndex = *context->index;
+        context->menu->uiModChoiceIndex = *context->index;
     ++*context->index;
     return 1;
 }

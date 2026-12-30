@@ -100,9 +100,9 @@ hkbModifierWrapper::hkbModifierWrapper(const hkbModifierWrapper& mod) // src: PC
 
 // @f4 0x141ef1050
 namespace ns_hkbModifierWrapper_dtor {
-struct Object;
+struct hkbModifierWrapper;
 
-struct Object
+struct hkbModifierWrapper
 {
     void* m0; // +0x0
     uint8_t pad8[0x50];
@@ -131,7 +131,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbModifierWrapper_dtor(Object* apArg1)
+void hkbModifierWrapper_dtor(hkbModifierWrapper* apArg1)
 {
     apArg1->m0 = hkbModifierWrapper_vftable;
     if (apArg1->m58 != 0)

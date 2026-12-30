@@ -203,11 +203,11 @@ struct NiPSysDragFieldModifier {
     float maximumDistanceSquared;
 };
 
-struct Particle {
-    NiPoint3 velocity;
-    float age;
-    float lifespan;
-    float lastUpdate;
+struct NiParticleInfo {
+    NiPoint3 m_kVelocity;
+    float m_fAge;
+    float m_fLifeSpan;
+    float m_fLastUpdate;
     unsigned char particleState[8];
 };
 
@@ -215,7 +215,7 @@ struct NiPSysData {
     unsigned char geometryState[0x14];
     unsigned short activeCount;
     unsigned char particleState[0x7a];
-    Particle *particles;
+    NiParticleInfo *particles;
 };
 
 void NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(const NiPSysDragFieldModifier &modifier, float time, NiPSysData &data,
@@ -227,8 +227,8 @@ void NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(const NiPSysDragFieldModif
     NiTransform relative;
     relative = inverse * field;
     for (unsigned short i = 0; i < data.activeCount; ++i) {
-        Particle &particle = data.particles[i];
-        float delta = time - particle.lastUpdate;
+        NiParticleInfo &particle = data.particles[i];
+        float delta = time - particle.m_fLastUpdate;
         if (delta < 0.0f)
             delta = 0.0f;
         float strength = delta * modifier.magnitude;
@@ -238,11 +238,11 @@ void NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(const NiPSysDragFieldModif
             modifier.maximumDistanceSquared) {
             if (strength < 1.0f) {
                 float factor = 1.0f - strength;
-                NiPoint3 slowed(particle.velocity.x * factor, particle.velocity.y * factor,
-                                particle.velocity.z * factor);
-                particle.velocity = slowed;
+                NiPoint3 slowed(particle.m_kVelocity.x * factor, particle.m_kVelocity.y * factor,
+                                particle.m_kVelocity.z * factor);
+                particle.m_kVelocity = slowed;
             } else {
-                particle.velocity = NiPoint3_ZERO;
+                particle.m_kVelocity = NiPoint3_ZERO;
             }
         }
     }

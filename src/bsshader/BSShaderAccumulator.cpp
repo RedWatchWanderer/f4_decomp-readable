@@ -44,10 +44,10 @@ public:
     char pad08[0x58 - 0x8];
 };
 
-class BSBatchRenderer_dtor_
+class BSBatchRenderer
 {
 public:
-    virtual ~BSBatchRenderer_dtor_() throw();
+    virtual ~BSBatchRenderer() throw();
     char pad08[0x480 - 0x8];
 };
 
@@ -80,7 +80,7 @@ public:
     char pad58[0x68 - 0x58];
     SunOcclusionTest pSunTests[3];                 // 0x68
     char padB0[0xc8 - 0xb0];
-    BSBatchRenderer_dtor_ BatchRenderer;   // 0xc8
+    BSBatchRenderer BatchRenderer;   // 0xc8
     char pad548[0x568 - 0x548];
     NiPointer_BSLight spShadowLight;               // 0x568
 };
@@ -103,14 +103,14 @@ BSShaderAccumulator::~BSShaderAccumulator() throw()
 
 // @f4 0x14282cec0
 namespace ns_BSShaderAccumulator_StartAccumulating {
-struct UnkObject {
+struct BSShaderAccumulator {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* m_pkCamera;
 };
 
-void BSShaderAccumulator_StartAccumulating(UnkObject* self, void* value) {
-    self->unk10 = value;
+void BSShaderAccumulator_StartAccumulating(BSShaderAccumulator* self, void* value) {
+    self->m_pkCamera = value;
 }
 }   // namespace ns_BSShaderAccumulator_StartAccumulating
 
@@ -217,7 +217,7 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* apGeometry) {
 
 // @f4 0x14282cfd0
 namespace ns_BSShaderAccumulator_FinishAccumulating {
-class Object {
+class BSShaderAccumulator {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -270,7 +270,7 @@ public:
 };
 
 // Calls slots 46 and 47.
-void BSShaderAccumulator_FinishAccumulating(Object* object)
+void BSShaderAccumulator_FinishAccumulating(BSShaderAccumulator* object)
 {
     object->First();
     object->Second();
@@ -804,7 +804,7 @@ bool BSShaderAccumulator_RegisterObject_ScreenSplatter(int64_t apAccumulator,uin
 namespace ns_BSShaderAccumulator_RegisterObject_LocalMap {
 extern const float real_42c80000;
 
-struct Source
+struct BSShaderProperty
 {
     virtual void unk00();
     virtual void unk08();
@@ -863,10 +863,10 @@ struct Source
     virtual int unk1b0();
 
     char data[0x28];
-    uint64_t flags;
+    uint64_t ulFlags;
 };
 
-struct Target
+struct BSGeometry
 {
     virtual void unk00();
     virtual void unk08();
@@ -881,16 +881,16 @@ struct Target
     virtual void* unk50();
 
     char data[0x124];
-    float value;
+    float kModelBound_m_fRadius;
 };
 
 struct Context;
 
-bool BSShaderAccumulator_RegisterObject_Standard(Context* context, Target* target, Source* source);
+bool BSShaderAccumulator_RegisterObject_Standard(Context* context, BSGeometry* target, BSShaderProperty* source);
 
-bool BSShaderAccumulator_RegisterObject_LocalMap(Context* context, Target* target, Source* source)
+bool BSShaderAccumulator_RegisterObject_LocalMap(Context* context, BSGeometry* target, BSShaderProperty* source)
 {
-    if (target->value < real_42c80000)
+    if (target->kModelBound_m_fRadius < real_42c80000)
         return true;
 
     if (source->unk1b0() == 0)
@@ -899,7 +899,7 @@ bool BSShaderAccumulator_RegisterObject_LocalMap(Context* context, Target* targe
     if (target->unk50() == 0)
         return true;
 
-    if ((source->flags & 0x4000000000000ULL) > 0)
+    if ((source->ulFlags & 0x4000000000000ULL) > 0)
         return true;
 
     return BSShaderAccumulator_RegisterObject_Standard(context, target, source);
@@ -927,12 +927,12 @@ struct RenderPassArray {
     RenderPass* head;
 };
 
-struct ShaderAccumulator;
+struct BSShaderAccumulator;
 
 // Shader property of a geometry; slot 44 builds its render passes.
-class ShaderProperty {
+class BSShaderProperty {
 public:
-    virtual ~ShaderProperty();
+    virtual ~BSShaderProperty();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -976,45 +976,45 @@ public:
     virtual void Unk29();
     virtual void Unk2A();
     virtual void Unk2B();
-    virtual RenderPassArray* GetRenderPasses(NiObject* geometry, uint32_t renderMode, ShaderAccumulator* accumulator);
+    virtual RenderPassArray* GetRenderPasses(NiObject* geometry, uint32_t renderMode, BSShaderAccumulator* accumulator);
 
     uint8_t unk08[0x28];
-    uint64_t flags;  // 30
+    uint64_t ulFlags;  // 30
     uint8_t unk38[0x28];
-    uint32_t lastRenderPassState;  // 60
+    uint32_t uiLastAccumTime;  // 60
 };
 
-RenderPassArray* NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(NiObject* geometry, uint32_t renderMode, ShaderAccumulator* accumulator);
-RenderPassArray* BSInstanceGroup_GetRenderPasses(NiObject* geometry, uint32_t renderMode, ShaderAccumulator* accumulator);
+RenderPassArray* NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(NiObject* geometry, uint32_t renderMode, BSShaderAccumulator* accumulator);
+RenderPassArray* BSInstanceGroup_GetRenderPasses(NiObject* geometry, uint32_t renderMode, BSShaderAccumulator* accumulator);
 
 // Batch renderer the passes are queued on.
-struct BatchRenderer {
+struct BSBatchRenderer {
     void BSBatchRenderer_RegisterPassGeometryGroup(RenderPass* pass, int32_t group, bool alphaTest);
 };
 
-struct ShaderAccumulator {
+struct BSShaderAccumulator {
     uint8_t unk000[0xc8];
-    BatchRenderer batchRenderer;  // C8
+    BSBatchRenderer batchRenderer;  // C8
     uint8_t unk0c9[0x497];
-    uint32_t renderMode;  // 560
+    uint32_t eRenderMode;  // 560
 
-    bool BSShaderAccumulator_RegisterObject_ShadowMapOrMask(NiObject* geometry, ShaderProperty* property);
+    bool BSShaderAccumulator_RegisterObject_ShadowMapOrMask(NiObject* geometry, BSShaderProperty* property);
 };
 
 // Collects the render passes of a geometry and queues each of them.
-bool ShaderAccumulator::BSShaderAccumulator_RegisterObject_ShadowMapOrMask(NiObject* geometry, ShaderProperty* property)
+bool BSShaderAccumulator::BSShaderAccumulator_RegisterObject_ShadowMapOrMask(NiObject* geometry, BSShaderProperty* property)
 {
-    if ((property->flags & 0x4000000) > 0)
+    if ((property->ulFlags & 0x4000000) > 0)
         return true;
     RenderPassArray* passes;
     if (geometry && geometry->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI)
-        passes = NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(geometry, renderMode, this);
+        passes = NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(geometry, eRenderMode, this);
     else if (geometry && geometry->GetRTTI() == &BSInstanceGroup_ms_RTTI)
-        passes = BSInstanceGroup_GetRenderPasses(geometry, renderMode, this);
+        passes = BSInstanceGroup_GetRenderPasses(geometry, eRenderMode, this);
     else
-        passes = property->GetRenderPasses(geometry, renderMode, this);
+        passes = property->GetRenderPasses(geometry, eRenderMode, this);
     if (passes && passes->head) {
-        property->lastRenderPassState = BSShaderManager_St_uiFrameCount;
+        property->uiLastAccumTime = BSShaderManager_St_uiFrameCount;
         for (RenderPass* pass = passes->head; pass; pass = pass->next) {
             if (pass->technique == 0xb)
                 batchRenderer.BSBatchRenderer_RegisterPassGeometryGroup(pass, 9, false);
@@ -1443,19 +1443,19 @@ void BSShaderAccumulator_FinishAccumulatingPreResolveDepth(BSShaderAccumulator* 
 
 // @f4 0x14282dcb0
 namespace ns_BSShaderAccumulator_FinishAccumulatingPostResolveDepth {
-struct Object {
+struct BSShaderAccumulator {
     char pad00[0xc8];
     char member[0x498];  // C8
-    int32_t mode;        // 560
+    int32_t eRenderMode;        // 560
 };
-void BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(Object* object);
+void BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(BSShaderAccumulator* object);
 void BSBatchRenderer_ResetGroupingAlphaGroups(void* member);
-void NiAccumulator_FinishAccumulating(Object* object);
+void NiAccumulator_FinishAccumulating(BSShaderAccumulator* object);
 
 // Runs BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth in mode 0, else BSBatchRenderer_ResetGroupingAlphaGroups on +0xc8; then NiAccumulator_FinishAccumulating.
-void BSShaderAccumulator_FinishAccumulatingPostResolveDepth(Object* object)
+void BSShaderAccumulator_FinishAccumulatingPostResolveDepth(BSShaderAccumulator* object)
 {
-    if (object->mode == 0) {
+    if (object->eRenderMode == 0) {
         BSShaderAccumulator_FinishAccumulating_Standard_PostResolveDepth(object);
     } else {
         BSBatchRenderer_ResetGroupingAlphaGroups(object->member);
@@ -1932,14 +1932,14 @@ void BSShaderAccumulator_FinishAccumulating_ShadowMapOrMask(BSShaderAccumulator*
 // @f4 0x14282e4e0
 namespace ns_BSShaderAccumulator_FinishAccumulating_LODOnly {
 extern bool BSShaderManager_bLODLandscapeNoise;
-struct Object {
+struct BSShaderAccumulator {
     char pad00[0x4a0];
     void* child;  // 4A0
 };
-void BSShaderAccumulator_RenderGeometryGroup(Object* object, uint32_t a, uint32_t b);
+void BSShaderAccumulator_RenderGeometryGroup(BSShaderAccumulator* object, uint32_t a, uint32_t b);
 
 // When the object has its +0x10 data, runs BSShaderAccumulator_RenderGeometryGroup for 0 and 1 with the flag at 0x1438c50a6 cleared.
-void BSShaderAccumulator_FinishAccumulating_LODOnly(Object* object)
+void BSShaderAccumulator_FinishAccumulating_LODOnly(BSShaderAccumulator* object)
 {
     if (*reinterpret_cast<void**>(object->pad00 + 0x10)) {
         BSShaderManager_bLODLandscapeNoise = false;
@@ -1955,7 +1955,7 @@ namespace ns_BSShaderAccumulator_FinishAccumulating_VatsMask {
 struct FlagObject;
 struct Manager;
 
-struct Object
+struct BSShaderAccumulator
 {
     uint8_t unk00[0x4a0];
     void* unk4a0;
@@ -1967,7 +1967,7 @@ void BSBatchRenderer_GeometryGroup_ClearAndFreePasses(void*,uint32_t);
 void BSBatchRenderer_GeometryGroup_Render(FlagObject*,uint32_t);
 void BSShaderAccumulator_RenderBatches(Manager*,uint32_t,uint32_t,uint32_t);
 
-void BSShaderAccumulator_FinishAccumulating_VatsMask(Object* self)
+void BSShaderAccumulator_FinishAccumulating_VatsMask(BSShaderAccumulator* self)
 {
     BSShaderManager_SetRenderMode(0x23);
     BSShaderAccumulator_RenderGeometryGroup((Manager*)self, 0x10, 0);
@@ -1999,7 +1999,7 @@ void BSShaderAccumulator_FinishAccumulating_VatsMask(Object* self)
 
 // @f4 0x14282e5f0
 namespace ns_BSShaderAccumulator_FinishAccumulating_VatsMaskDebug {
-struct Manager {
+struct BSShaderAccumulator {
     uint8_t unk00[0x4a0];
     void* unk4a0;
     void* unk4a8;
@@ -2011,12 +2011,12 @@ struct FlagObject {
 };
 
 void BSShaderManager_SetRenderMode(uint32_t index);
-void BSShaderAccumulator_RenderGeometryGroup(Manager* manager, uint32_t count, uint32_t flags);
+void BSShaderAccumulator_RenderGeometryGroup(BSShaderAccumulator* manager, uint32_t count, uint32_t flags);
 void BSBatchRenderer_GeometryGroup_ClearAndFreePasses(void* object, uint32_t value);
 void BSBatchRenderer_GeometryGroup_Render(FlagObject* object, uint32_t value);
-void BSShaderAccumulator_RenderBatches(Manager* manager, uint32_t index, uint32_t flags, uint32_t count);
+void BSShaderAccumulator_RenderBatches(BSShaderAccumulator* manager, uint32_t index, uint32_t flags, uint32_t count);
 
-void BSShaderAccumulator_FinishAccumulating_VatsMaskDebug(Manager* manager)
+void BSShaderAccumulator_FinishAccumulating_VatsMaskDebug(BSShaderAccumulator* manager)
 {
     BSShaderManager_SetRenderMode(0x23);
     BSShaderAccumulator_RenderGeometryGroup(manager, 0x10, 0);
@@ -2045,15 +2045,15 @@ void BSShaderAccumulator_FinishAccumulating_VatsMaskDebug(Manager* manager)
 
 // @f4 0x14282e6b0
 namespace ns_BSShaderAccumulator_FinishAccumulating_VatsQuery {
-struct Object {
+struct BSShaderAccumulator {
     char pad00[0x4a0];
     void* child;  // 4A0
 };
-void BSShaderAccumulator_RenderGeometryGroup(Object* object, uint32_t a, uint32_t b);
+void BSShaderAccumulator_RenderGeometryGroup(BSShaderAccumulator* object, uint32_t a, uint32_t b);
 void BSBatchRenderer_GeometryGroup_ClearAndFreePasses(void* child, uint32_t code);
 
 // Runs BSShaderAccumulator_RenderGeometryGroup(16, 0), then BSBatchRenderer_GeometryGroup_ClearAndFreePasses(13) on the child at +0x4a0.
-void BSShaderAccumulator_FinishAccumulating_VatsQuery(Object* object)
+void BSShaderAccumulator_FinishAccumulating_VatsQuery(BSShaderAccumulator* object)
 {
     BSShaderAccumulator_RenderGeometryGroup(object, 0x10, 0);
     if (object->child) {
@@ -2064,7 +2064,7 @@ void BSShaderAccumulator_FinishAccumulating_VatsQuery(Object* object)
 
 // @f4 0x14282e6f0
 namespace ns_BSShaderAccumulator_FinishAccumulating_OcclusionMap {
-struct Sub
+struct BSBatchRenderer
 {
     uint8_t pad000[0x2e8];
     uint32_t idA;               // 0x2e8
@@ -2072,27 +2072,27 @@ struct Sub
     uint32_t idB;               // 0x330
 };
 
-struct Owner
+struct BSShaderAccumulator
 {
     uint8_t pad00[0x10];
-    void* active;               // 0x10
+    void* m_pkCamera;               // 0x10
     uint8_t pad18[0xc8 - 0x18];
-    Sub sub;          // 0xc8
+    BSBatchRenderer BatchRenderer;          // 0xc8
 
     void BSShaderAccumulator_FinishAccumulating_OcclusionMap();
 };
 
-void BSShaderManager_SetCurrentAccumulator(Owner* self);
-void BSBatchRenderer_RenderBatches(Sub* sub, uint32_t a, uint32_t b, uint32_t c);
+void BSShaderManager_SetCurrentAccumulator(BSShaderAccumulator* self);
+void BSBatchRenderer_RenderBatches(BSBatchRenderer* sub, uint32_t a, uint32_t b, uint32_t c);
 void BSBatchRenderer_EndPass();
-void BSShaderAccumulator_RenderGeometryGroup(Owner* self, uint32_t a, uint32_t b);
+void BSShaderAccumulator_RenderGeometryGroup(BSShaderAccumulator* self, uint32_t a, uint32_t b);
 
-void Owner::BSShaderAccumulator_FinishAccumulating_OcclusionMap()
+void BSShaderAccumulator::BSShaderAccumulator_FinishAccumulating_OcclusionMap()
 {
-    if (active)
+    if (m_pkCamera)
     {
         BSShaderManager_SetCurrentAccumulator(this);
-        Sub* p = &sub;
+        BSBatchRenderer* p = &BatchRenderer;
         if (p && p->idA != 0xffff)
             BSBatchRenderer_RenderBatches(p, 1, 0, 0xffffffffu);
         BSBatchRenderer_EndPass();
@@ -2119,28 +2119,28 @@ struct Node {
     void* unk10;
 };
 
-struct Owner {
+struct BSShaderAccumulator {
     uint8_t unk00[0x18];
-    Node* head;
-    void* unk20;
-    uint32_t count;
+    Node* m_kItems_m_pkHead;
+    void* m_kItems_m_pkTail;
+    uint32_t m_kItems_m_kAllocator;
 };
 
 extern "C" void BSPointerAllocator_Deallocate(void* container, void* node);
 
-void BSShaderAccumulator_ClearRenderPasses(Owner* owner)
+void BSShaderAccumulator_ClearRenderPasses(BSShaderAccumulator* owner)
 {
-    Node* next = owner->head;
+    Node* next = owner->m_kItems_m_pkHead;
     while (next)
     {
         Node* node = next;
         next = next->next;
         node->unk10 = 0;
-        BSPointerAllocator_Deallocate(&owner->count, node);
+        BSPointerAllocator_Deallocate(&owner->m_kItems_m_kAllocator, node);
     }
-    owner->count = 0;
-    owner->head = 0;
-    owner->unk20 = 0;
+    owner->m_kItems_m_kAllocator = 0;
+    owner->m_kItems_m_pkHead = 0;
+    owner->m_kItems_m_pkTail = 0;
 }
 }   // namespace ns_BSShaderAccumulator_ClearRenderPasses
 
@@ -2150,13 +2150,13 @@ struct Inner {
     char pad00[0x1c];
     uint32_t value;  // 1C
 };
-struct Object {
+struct BSShaderAccumulator {
     char pad00[0x448];
     Inner* inner;  // 448
 };
 
 // Returns the value at +0x1c of the object at +0x448.
-uint32_t BSShaderAccumulator_GetRefractivePassCount(Object* object)
+uint32_t BSShaderAccumulator_GetRefractivePassCount(BSShaderAccumulator* object)
 {
     return object->inner->value;
 }
@@ -2301,7 +2301,7 @@ bool BSShaderAccumulator::RenderNormals(NiCamera* ap1stPersonCamera, float af1st
 
 // @f4 0x14282ead0
 namespace ns_BSShaderAccumulator_ClearGroupPasses {
-struct Object {
+struct BSShaderAccumulator {
     char pad000[0x420];
     void* slots[1];    // 420
     void BSShaderAccumulator_ClearGroupPasses(int32_t index, bool on);
@@ -2310,7 +2310,7 @@ struct Object {
 void BSBatchRenderer_GeometryGroup_ClearAndFreePasses(void* slot, uint32_t id);
 void BSBatchRenderer_GeometryGroup_ClearPasses(void* slot, uint32_t id);
 
-void Object::BSShaderAccumulator_ClearGroupPasses(int32_t index, bool on)
+void BSShaderAccumulator::BSShaderAccumulator_ClearGroupPasses(int32_t index, bool on)
 {
     void* s = slots[index];
     if (s) {
@@ -2324,28 +2324,28 @@ void Object::BSShaderAccumulator_ClearGroupPasses(int32_t index, bool on)
 
 // @f4 0x14282eb00
 namespace ns_BSShaderAccumulator_StartGroupingAlphas {
-struct Object {
+struct BSShaderAccumulator {
     char pad00[0x10];
-    void* source;   // 10
+    void* m_pkCamera;   // 10
     char pad18[0x39];
-    bool flag;      // 51
+    bool m_bSortByClosestPoint;      // 51
     char pad52[0x76];
     char member[1]; // C8
 };
 void* BSBatchRenderer_StartGroupingAlphas(void* member, void* a, void* b, void* source, bool flag);
 
 // Calls BSBatchRenderer_StartGroupingAlphas on the member at +0xc8 with the source (+0x10) and flag (+0x51).
-void* BSShaderAccumulator_StartGroupingAlphas(Object* object, void* a, void* b)
+void* BSShaderAccumulator_StartGroupingAlphas(BSShaderAccumulator* object, void* a, void* b)
 {
-    return BSBatchRenderer_StartGroupingAlphas(object->member, a, b, object->source, object->flag);
+    return BSBatchRenderer_StartGroupingAlphas(object->member, a, b, object->m_pkCamera, object->m_bSortByClosestPoint);
 }
 }   // namespace ns_BSShaderAccumulator_StartGroupingAlphas
 
 // @f4 0x14282eb30
 namespace ns_BSShaderAccumulator_StopGroupingAlphas {
-struct Object;
+struct BSShaderAccumulator;
 
-struct Object
+struct BSShaderAccumulator
 {
     uint8_t pad0[0xc8];
     unsigned char mc8; // +0xc8
@@ -2353,7 +2353,7 @@ struct Object
 
 void BSBatchRenderer_StopGroupingAlphas(void*);
 
-void BSShaderAccumulator_StopGroupingAlphas(Object* apArg1)
+void BSShaderAccumulator_StopGroupingAlphas(BSShaderAccumulator* apArg1)
 {
     BSBatchRenderer_StopGroupingAlphas(&apArg1->mc8);
 }
@@ -2381,45 +2381,45 @@ bool BSShaderAccumulator_IsAlphaGroupZPrePass()
 // @f4 0x14282ed50
 namespace ns_BSShaderAccumulator_ResetSunOcclusion {
 // One tracked metric source.  src: reasoned from the field layout and the writer at 0x14282f240.
-struct MetricSlot {
-    void* source;     // +0x00: object the value is sampled from
-    float value;      // +0x08: last sampled value
-    uint32_t count;   // +0x0c: sample count
-    uint32_t retries; // +0x10: number of failed refreshes
-    uint8_t pending;  // +0x14: needs a refresh
+struct SunOcclusionTest {
+    void* pOcclusionQuery;     // +0x00: object the value is sampled from
+    float fPercentOccluded;      // +0x08: last sampled value
+    uint32_t uiPixelCount;   // +0x0c: sample count
+    uint32_t uiFrameCount; // +0x10: number of failed refreshes
+    uint8_t bWaiting;  // +0x14: needs a refresh
 };
 
 // Aggregates the per-source metrics into the object's summary fields.
-struct MetricTracker {
+struct BSShaderAccumulator {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
-    uint32_t minCount;    // +0x58
-    uint8_t dirty;        // +0x5c
-    float maxValue;       // +0x60
-    MetricSlot slots[3];  // +0x68
+    uint32_t uiSunPixelCount;    // +0x58
+    uint8_t bWaitingForSunQueury;        // +0x5c
+    float fPercentSunOccludedStored;       // +0x60
+    SunOcclusionTest slots[3];  // +0x68
 };
 
-void BSShaderAccumulator_EvaluateSunOcclusionResults(MetricTracker* self, uint32_t index);
+void BSShaderAccumulator_EvaluateSunOcclusionResults(BSShaderAccumulator* self, uint32_t index);
 
-void BSShaderAccumulator_ResetSunOcclusion(MetricTracker* self)
+void BSShaderAccumulator_ResetSunOcclusion(BSShaderAccumulator* self)
 {
     uint32_t minCount = 0x7fffffff;
     float maxValue = 0.0f;
     bool allClear = true;
 
     for (int i = 0; i < 3; ++i) {
-        MetricSlot& slot = self->slots[i];
-        if (slot.pending) {
+        SunOcclusionTest& slot = self->slots[i];
+        if (slot.bWaiting) {
             BSShaderAccumulator_EvaluateSunOcclusionResults(self, i);
-            if (slot.pending) {
-                ++slot.retries;
-                self->dirty = 1;
+            if (slot.bWaiting) {
+                ++slot.uiFrameCount;
+                self->bWaitingForSunQueury = 1;
                 allClear = false;
             }
         }
-        float value = slot.value;
-        if (value > 0.0f || slot.count > 0u) {
-            if (slot.count < minCount) {
-                minCount = slot.count;
+        float value = slot.fPercentOccluded;
+        if (value > 0.0f || slot.uiPixelCount > 0u) {
+            if (slot.uiPixelCount < minCount) {
+                minCount = slot.uiPixelCount;
             }
             if (value > maxValue) {
                 maxValue = value;
@@ -2428,15 +2428,15 @@ void BSShaderAccumulator_ResetSunOcclusion(MetricTracker* self)
     }
 
     if (allClear) {
-        self->maxValue = maxValue;
-        self->dirty = 0;
+        self->fPercentSunOccludedStored = maxValue;
+        self->bWaitingForSunQueury = 0;
         if (minCount < 10u) {
-            self->maxValue = 1.0f;
+            self->fPercentSunOccludedStored = 1.0f;
         }
-        self->minCount = minCount;
+        self->uiSunPixelCount = minCount;
         for (int i = 0; i < 3; ++i) {
-            self->slots[i].value = 0.0f;
-            self->slots[i].count = 0;
+            self->slots[i].fPercentOccluded = 0.0f;
+            self->slots[i].uiPixelCount = 0;
         }
     }
 }
@@ -2448,30 +2448,30 @@ extern int BSGraphics_gRenderer;
 
 void BSGraphics_Renderer_DestroyOcclusionQuery(void* manager, void* handle);
 
-struct HandleSlot {
-    void* handle;
+struct SunOcclusionTest {
+    void* pOcclusionQuery;
     uint64_t unk08;
-    uint32_t unk10;
-    uint8_t flag;
+    uint32_t uiFrameCount;
+    uint8_t bWaiting;
     uint8_t unk15;
     uint16_t unk16;
 };
 
-struct HandleOwner {
+struct BSShaderAccumulator {
     uint8_t unk00[0x68];
-    HandleSlot slots[3];
+    SunOcclusionTest slots[3];
 };
 
-void BSShaderAccumulator_ClearSunQueries(HandleOwner* owner)
+void BSShaderAccumulator_ClearSunQueries(BSShaderAccumulator* owner)
 {
     for (int i = 0; i < 3; ++i)
     {
-        HandleSlot* slot = &owner->slots[i];
-        if (slot->handle != 0)
+        SunOcclusionTest* slot = &owner->slots[i];
+        if (slot->pOcclusionQuery != 0)
         {
-            BSGraphics_Renderer_DestroyOcclusionQuery(&BSGraphics_gRenderer, slot->handle);
-            slot->handle = 0;
-            slot->flag = 0;
+            BSGraphics_Renderer_DestroyOcclusionQuery(&BSGraphics_gRenderer, slot->pOcclusionQuery);
+            slot->pOcclusionQuery = 0;
+            slot->bWaiting = 0;
         }
     }
     owner->unk00[0x5c] = 0;
@@ -2480,14 +2480,14 @@ void BSShaderAccumulator_ClearSunQueries(HandleOwner* owner)
 
 // @f4 0x14282eeb0
 namespace ns_BSShaderAccumulator_ClearBloodSplatter {
-struct Object {
+struct BSShaderAccumulator {
     char pad00[0xc8];
     char member[1];  // C8
 };
 void BSBatchRenderer_ClearRenderPasses(void* member, void* a, void* b, void* c);
 
 // Calls BSBatchRenderer_ClearRenderPasses on the member at +0xc8 with kind 9.
-void BSShaderAccumulator_ClearBloodSplatter(Object* object)
+void BSShaderAccumulator_ClearBloodSplatter(BSShaderAccumulator* object)
 {
     BSBatchRenderer_ClearRenderPasses(object->member, reinterpret_cast<void*>(9), 0, 0);
 }
@@ -2495,14 +2495,14 @@ void BSShaderAccumulator_ClearBloodSplatter(Object* object)
 
 // @f4 0x14282eed0
 namespace ns_BSShaderAccumulator_ClearEffectPasses {
-struct Object {
+struct BSShaderAccumulator {
     char pad00[0xc8];
     char member[1];  // C8
 };
 void BSBatchRenderer_ClearRenderPasses(void* member, void* a, void* b, void* c);
 
 // Calls BSBatchRenderer_ClearRenderPasses on the member at +0xc8 with three null arguments.
-void BSShaderAccumulator_ClearEffectPasses(Object* object)
+void BSShaderAccumulator_ClearEffectPasses(BSShaderAccumulator* object)
 {
     BSBatchRenderer_ClearRenderPasses(object->member, 0, 0, 0);
 }
@@ -2566,36 +2566,36 @@ struct PassSlot {
     uint32_t unk04;
 };
 
-struct PassData {
+struct BSBatchRenderer {
     uint8_t unk00[0x2e0];
     PassSlot slots[0xe];
-    bool active;
+    bool bAutoClearPasses;
 };
 
-struct PassHolder {
-    PassData* data;
+struct GeometryGroup {
+    BSBatchRenderer* data;
 };
 
-struct Renderer;
-void BSShaderManager_SetCurrentAccumulator(Renderer* renderer);
-void BSBatchRenderer_RenderBatches(PassData* data, uint32_t index, bool flag, int32_t slot);
-void BSBatchRenderer_GeometryGroup_ClearPasses(PassHolder* holder, uint32_t index);
+struct BSShaderAccumulator;
+void BSShaderManager_SetCurrentAccumulator(BSShaderAccumulator* renderer);
+void BSBatchRenderer_RenderBatches(BSBatchRenderer* data, uint32_t index, bool flag, int32_t slot);
+void BSBatchRenderer_GeometryGroup_ClearPasses(GeometryGroup* holder, uint32_t index);
 void BSBatchRenderer_EndPass();
 
-struct Renderer {
+struct BSShaderAccumulator {
     void BSShaderAccumulator_RenderBatches(uint32_t index, bool flag, int32_t slot);
 
     uint8_t unk00[0xc8];
-    PassData defaultData;
-    uint8_t unk_pad[0x420 - 0xc8 - sizeof(PassData)];
-    PassHolder* holders[8];
+    BSBatchRenderer BatchRenderer;
+    uint8_t unk_pad[0x420 - 0xc8 - sizeof(BSBatchRenderer)];
+    GeometryGroup* holders[8];
 };
 
 // Runs a render pass on the default or slot data, then flushes.
-void Renderer::BSShaderAccumulator_RenderBatches(uint32_t index, bool flag, int32_t slot) {
+void BSShaderAccumulator::BSShaderAccumulator_RenderBatches(uint32_t index, bool flag, int32_t slot) {
     BSShaderManager_SetCurrentAccumulator(this);
-    PassHolder* holder = 0;
-    PassData* data = &defaultData;
+    GeometryGroup* holder = 0;
+    BSBatchRenderer* data = &BatchRenderer;
     if (slot > -1) {
         holder = holders[slot];
         data = holder->data;
@@ -2603,7 +2603,7 @@ void Renderer::BSShaderAccumulator_RenderBatches(uint32_t index, bool flag, int3
     if (data && data->slots[index].id != 0xffff) {
         BSBatchRenderer_RenderBatches(data, index, flag, slot);
     }
-    if (holder && data && data->active) {
+    if (holder && data && data->bAutoClearPasses) {
         BSBatchRenderer_GeometryGroup_ClearPasses(holder, index);
     }
     BSBatchRenderer_EndPass();
@@ -2676,21 +2676,21 @@ void BSBatchRenderer_ClearPassGroups(Cache* cache);
 struct Channel;
 void BSBatchRenderer_GeometryGroup_ClearPasses(Channel* channel, uint32_t flags);
 
-struct ChannelSet {
+struct BSShaderAccumulator {
     void BSShaderAccumulator_ClearActivePasses(bool force);
 
     uint8_t unk000[0xc8];
     uint8_t cache[0x2e0];
     SlotRange ranges[13];
     uint64_t unk410;
-    bool dirty;
+    bool BatchRenderer_bAutoClearPasses;
     uint8_t unk419[7];
     Channel* channels[23];
 };
 
 // Resets the slot ranges (when dirty or forced), clears the cache and flushes every channel.
-void ChannelSet::BSShaderAccumulator_ClearActivePasses(bool force) {
-    if (force || dirty) {
+void BSShaderAccumulator::BSShaderAccumulator_ClearActivePasses(bool force) {
+    if (force || BatchRenderer_bAutoClearPasses) {
         for (int i = 0; i < 13; ++i) {
             ranges[i].last = 0xffff;
             ranges[i].first = 0xffff;
@@ -2749,28 +2749,28 @@ void BSShaderAccumulator_RenderGeometryGroup(BSShaderAccumulator* object, unsign
 
 // @f4 0x14282f1a0
 namespace ns_BSShaderAccumulator_SortAlphaPasses {
-struct Object {
+struct BSShaderAccumulator {
     char pad00[0x10];
-    void* source;   // 10
+    void* m_pkCamera;   // 10
     char pad18[0x39];
-    bool flag;      // 51
+    bool m_bSortByClosestPoint;      // 51
     char pad52[0x76];
     char member[1]; // C8
 };
 void BSBatchRenderer_SortAlphaPasses(void* member, void* source, bool flag);
 
 // Calls BSBatchRenderer_SortAlphaPasses on the member at +0xc8 with the source (+0x10) and the flag (+0x51).
-void BSShaderAccumulator_SortAlphaPasses(Object* object)
+void BSShaderAccumulator_SortAlphaPasses(BSShaderAccumulator* object)
 {
-    BSBatchRenderer_SortAlphaPasses(object->member, object->source, object->flag);
+    BSBatchRenderer_SortAlphaPasses(object->member, object->m_pkCamera, object->m_bSortByClosestPoint);
 }
 }   // namespace ns_BSShaderAccumulator_SortAlphaPasses
 
 // @f4 0x14282f1c0
 namespace ns_BSShaderAccumulator_QPassesWithinRange {
-struct Object;
+struct BSShaderAccumulator;
 
-struct Object
+struct BSShaderAccumulator
 {
     uint8_t pad0[0xc8];
     unsigned char mc8; // +0xc8
@@ -2778,7 +2778,7 @@ struct Object
 
 void BSBatchRenderer_QPassesWithinRange(void*);
 
-void BSShaderAccumulator_QPassesWithinRange(Object* apArg1)
+void BSShaderAccumulator_QPassesWithinRange(BSShaderAccumulator* apArg1)
 {
     BSBatchRenderer_QPassesWithinRange(&apArg1->mc8);
 }
@@ -2786,17 +2786,17 @@ void BSShaderAccumulator_QPassesWithinRange(Object* apArg1)
 
 // @f4 0x14282f1e0
 namespace ns_BSShaderAccumulator_GetPassesInGroup {
-struct Entry {
+struct GeometryGroup {
     char pad00[0x1c];
     int32_t count;  // 1C
 };
-struct Object {
+struct BSShaderAccumulator {
     char pad00[0x420];
-    Entry* entries[1];  // 420
+    GeometryGroup* entries[1];  // 420
 };
 
 // True when entry index (+0x420) has a positive count.
-bool BSShaderAccumulator_GetPassesInGroup(Object* object, int32_t index)
+bool BSShaderAccumulator_GetPassesInGroup(BSShaderAccumulator* object, int32_t index)
 {
     return object->entries[index]->count > 0;
 }
@@ -2804,26 +2804,26 @@ bool BSShaderAccumulator_GetPassesInGroup(Object* object, int32_t index)
 
 // @f4 0x14282f200
 namespace ns_BSShaderAccumulator_SetShadowLight {
-class RefObject {
+class BSLight {
 public:
     virtual void Unk00();
     virtual void DeleteThis();  // slot 1
     volatile long refCount;     // 08
 };
-struct Owner {
+struct BSShaderAccumulator {
     char pad00[0x568];
-    RefObject* object;  // 568
+    BSLight* spShadowLight;  // 568
 };
 
 // Sets the reference-counted object at +0x568.
-void BSShaderAccumulator_SetShadowLight(Owner* owner, RefObject* object)
+void BSShaderAccumulator_SetShadowLight(BSShaderAccumulator* owner, BSLight* object)
 {
-    RefObject* old = owner->object;
+    BSLight* old = owner->spShadowLight;
     if (old != object) {
         if (object) {
             _InterlockedIncrement(&object->refCount);
         }
-        owner->object = object;
+        owner->spShadowLight = object;
         if (old && _InterlockedDecrement(&old->refCount) == 0) {
             old->DeleteThis();
         }
@@ -2842,36 +2842,36 @@ extern const float real_3a2ec33e;
 
 int32_t BSGraphics_Renderer_GetOcclusionQueryResults(void* manager, void* handle, uint32_t flags, bool wait);
 
-struct PendingRequest
+struct SunOcclusionTest
 {
-	void* handle;
-	float weight;
-	uint32_t result;
-	uint32_t unk10;
-	bool pending;
+	void* pOcclusionQuery;
+	float fPercentOccluded;
+	uint32_t uiPixelCount;
+	uint32_t uiFrameCount;
+	bool bWaiting;
 };
 
-struct RequestOwner
+struct BSShaderAccumulator
 {
 	uint8_t pad00[0x68];
-	PendingRequest requests[3];
+	SunOcclusionTest requests[3];
 
 	void BSShaderAccumulator_EvaluateSunOcclusionResults(uint32_t a_index);
 };
 
-void RequestOwner::BSShaderAccumulator_EvaluateSunOcclusionResults(uint32_t a_index)
+void BSShaderAccumulator::BSShaderAccumulator_EvaluateSunOcclusionResults(uint32_t a_index)
 {
 	if (a_index < 3) {
-		PendingRequest& request = requests[a_index];
-		if (request.pending && request.handle) {
-			uint32_t code = BSGraphics_Renderer_GetOcclusionQueryResults(&BSGraphics_gRenderer, request.handle, 0, true);
+		SunOcclusionTest& request = requests[a_index];
+		if (request.bWaiting && request.pOcclusionQuery) {
+			uint32_t code = BSGraphics_Renderer_GetOcclusionQueryResults(&BSGraphics_gRenderer, request.pOcclusionQuery, 0, true);
 			if (code != (uint32_t)-1) {
 				if (code == 0)
-					request.weight = 1.0f;
+					request.fPercentOccluded = 1.0f;
 				else
-					request.weight = real_3f800000 - (float)(code > 1500 ? 1500 : code) * real_3a2ec33e;
-				request.result = code;
-				request.pending = false;
+					request.fPercentOccluded = real_3f800000 - (float)(code > 1500 ? 1500 : code) * real_3a2ec33e;
+				request.uiPixelCount = code;
+				request.bWaiting = false;
 			}
 		}
 	}
@@ -3068,18 +3068,18 @@ namespace ns_RenderDebugGeo_Recursive {
 extern uint32_t BSShaderManager_St_uiFrameCount;
 extern uint64_t BSGraphics_pDefaultContext;
 
-struct Accumulator {
+struct BSShaderAccumulator {
     uint8_t unk00[0x560];
-    uint32_t field560;
+    uint32_t eRenderMode;
 };
 
-struct Pass {
+struct BSRenderPass {
     uint8_t unk00[0x48];
-    uint32_t field48;
+    uint32_t uiPassEnum;
 };
 
 struct Wrapper {
-    Pass* pass;
+    BSRenderPass* pass;
 };
 
 struct Extra {
@@ -3117,7 +3117,7 @@ struct Geo {
 
 struct Node;
 
-struct Target {
+struct NiAVObject {
     virtual void unk00() {}
     virtual void unk08() {}
     virtual void unk10() {}
@@ -3129,7 +3129,7 @@ struct Target {
     virtual Geo* unk40() = 0;
 };
 
-struct Node : Target {
+struct Node : NiAVObject {
     uint8_t nodePad08[0x100];
     uint8_t flag108;
     uint8_t nodePad109[0x1f];
@@ -3182,7 +3182,7 @@ struct Source {
     virtual void unk140() {}
     virtual void unk148() {}
     virtual void unk150() {}
-    virtual Wrapper* unk158(Geo* geo, uint32_t flags, Accumulator* accumulator) = 0;
+    virtual Wrapper* unk158(Geo* geo, uint32_t flags, BSShaderAccumulator* accumulator) = 0;
 
     uint8_t srcPad08[0x28];
     uint64_t flags30;
@@ -3190,16 +3190,16 @@ struct Source {
     uint32_t field60;
 };
 
-bool BSBatchRenderer_RenderPassImmediately(Pass* pass, uint32_t flags, bool extraFlag);
+bool BSBatchRenderer_RenderPassImmediately(BSRenderPass* pass, uint32_t flags, bool extraFlag);
 
 // src: PC_PDB_2019 0x14282f580
-void RenderDebugGeo_Recursive(Target* object, Accumulator* accumulator)
+void RenderDebugGeo_Recursive(NiAVObject* object, BSShaderAccumulator* accumulator)
 {
     Geo* geo = object->unk40();
     if (geo)
     {
         Source* source = (Source*)geo->source138;
-        uint32_t passFlags = accumulator->field560;
+        uint32_t passFlags = accumulator->eRenderMode;
         Wrapper* wrapper = source->unk158(geo, passFlags, accumulator);
         source->field60 = BSShaderManager_St_uiFrameCount;
         if (wrapper)
@@ -3236,7 +3236,7 @@ void RenderDebugGeo_Recursive(Target* object, Accumulator* accumulator)
                 }
             }
 
-            BSBatchRenderer_RenderPassImmediately(wrapper->pass, wrapper->pass->field48, geo->HasExtraFlag());
+            BSBatchRenderer_RenderPassImmediately(wrapper->pass, wrapper->pass->uiPassEnum, geo->HasExtraFlag());
 
             RenderState* state = GetState(BSGraphics_pCurContext);
             if (state->mode != 3)
@@ -3418,15 +3418,15 @@ bool BSBatchRenderer_IsGroupingAlphas()
 
 // @f4 0x14282fa50
 namespace ns_BSMultiIndexTriShape_QAdditionalShaderProperty {
-struct Obj { char m_pad[1]; };
-Obj* BSMultiIndexTriShape_QAdditionalShaderProperty(Obj* self) { return (Obj*)(self + 0x1c0); }
+struct BSMultiIndexTriShape { char m_pad[1]; };
+BSMultiIndexTriShape* BSMultiIndexTriShape_QAdditionalShaderProperty(BSMultiIndexTriShape* self) { return (BSMultiIndexTriShape*)(self + 0x1c0); }
 }   // namespace ns_BSMultiIndexTriShape_QAdditionalShaderProperty
 
 // @f4 0x14282fa60
 namespace ns_BSBatchRenderer_QAutoClearPasses {
 // BSBatchRenderer_QAutoClearPasses: returns the byte at +0x350.
 // src: reasoned (name unknown)
-struct Object {
+struct BSBatchRenderer {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -3533,14 +3533,14 @@ struct Object {
     uint64_t unk338;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint8_t  value;  // 350
+    uint8_t  bAutoClearPasses;  // 350
 
     uint8_t BSBatchRenderer_QAutoClearPasses();
 };
 
-uint8_t Object::BSBatchRenderer_QAutoClearPasses()
+uint8_t BSBatchRenderer::BSBatchRenderer_QAutoClearPasses()
 {
-    return value;
+    return bAutoClearPasses;
 }
 }   // namespace ns_BSBatchRenderer_QAutoClearPasses
 
@@ -3550,13 +3550,13 @@ struct Slot {
     uint32_t id;
     uint32_t extra;
 };
-struct Object {
+struct BSBatchRenderer {
     char pad00[0x2e0];
     Slot slots[1];  // 2E0
 };
 
 // True when slot index (+0x2e0, 8 bytes each) is in use (id not 0xffff).
-bool BSBatchRenderer_QHasActivePasses(Object* object, uint32_t index)
+bool BSBatchRenderer_QHasActivePasses(BSBatchRenderer* object, uint32_t index)
 {
     return object->slots[index].id != 0xFFFF;
 }
@@ -3564,47 +3564,47 @@ bool BSBatchRenderer_QHasActivePasses(Object* object, uint32_t index)
 
 // @f4 0x14282fa90
 namespace ns_NiAVObject_QInInstanceGroup {
-struct Object {
+struct NiAVObject {
     char pad00[0x108];
-    uint64_t flags;  // 108
+    uint64_t m_uFlags;  // 108
 };
 
 // Bit 35 of the flags at +0x108.
-uint32_t NiAVObject_QInInstanceGroup(Object* object)
+uint32_t NiAVObject_QInInstanceGroup(NiAVObject* object)
 {
-    return (object->flags >> 35) & 1;
+    return (object->m_uFlags >> 35) & 1;
 }
 }   // namespace ns_NiAVObject_QInInstanceGroup
 
 // @f4 0x14282faa0
 namespace ns_ImageSpaceManager_QPartialScreenTriShape {
-struct UnkObject {
+struct ImageSpaceManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pEffectList_m_pBase;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+    uint64_t spScreenTriShape;
+    uint64_t spScreenTriShapeColors;
+    uint64_t spDynamicScreenTriShape;
+    void* spPartialScreenTriShape;
 };
 
-void* ImageSpaceManager_QPartialScreenTriShape(UnkObject* self) {
-    return self->unk40;
+void* ImageSpaceManager_QPartialScreenTriShape(ImageSpaceManager* self) {
+    return self->spPartialScreenTriShape;
 }
 }   // namespace ns_ImageSpaceManager_QPartialScreenTriShape
 
 // @f4 0x14282fab0
 namespace ns_BSBatchRenderer_RenderGeometryGroup {
-struct Object {
+struct BSBatchRenderer {
     char pad00[0x358];
     void* entries[1];  // 358
 };
 void BSBatchRenderer_GeometryGroup_Render(void* entry, bool flag);
 
 // Calls BSBatchRenderer_GeometryGroup_Render on entry index of the array at +0x358.
-void BSBatchRenderer_RenderGeometryGroup(Object* object, int32_t index, bool flag)
+void BSBatchRenderer_RenderGeometryGroup(BSBatchRenderer* object, int32_t index, bool flag)
 {
     BSBatchRenderer_GeometryGroup_Render(object->entries[index], flag);
 }
@@ -3622,36 +3622,36 @@ void ImageSpaceEffectRefraction_SetActive()
 
 // @f4 0x14282fae0
 namespace ns_BSShaderProperty_SetLastAccumTime {
-struct UnkObject {
+struct BSShaderProperty {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    int unk60;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList;
+    uint64_t kDebugRenderPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
+    int uiLastAccumTime;
 };
 
-void BSShaderProperty_SetLastAccumTime(UnkObject* self, int value) {
-    self->unk60 = value;
+void BSShaderProperty_SetLastAccumTime(BSShaderProperty* self, int value) {
+    self->uiLastAccumTime = value;
 }
 }   // namespace ns_BSShaderProperty_SetLastAccumTime
 
 // @f4 0x14282faf0
 namespace ns_BSShaderPropertyLightData_SetLightListChanged {
-struct UnkObject {
+struct BSShaderPropertyLightData {
     uint64_t unk00;
-    int unk08;
+    int uiLightListChanged;
 };
 
-void BSShaderPropertyLightData_SetLightListChanged(UnkObject* self, int value) {
-    self->unk08 = value;
+void BSShaderPropertyLightData_SetLightListChanged(BSShaderPropertyLightData* self, int value) {
+    self->uiLightListChanged = value;
 }
 }   // namespace ns_BSShaderPropertyLightData_SetLightListChanged
 

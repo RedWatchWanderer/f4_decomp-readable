@@ -1292,7 +1292,7 @@ struct LambdaErrorMessage : public LambdaErrorHead {
     {}
 };
 
-class SaveStream {
+class BSStorage {
 public:
     virtual void V00();
     virtual void V01();
@@ -1302,7 +1302,7 @@ public:
 };
 
 template <class T>
-static inline bool ReadValue(SaveStream* stream, T& out)
+static inline bool ReadValue(BSStorage* stream, T& out)
 {
     __declspec(align(8)) T value;
     int result = stream->Read(sizeof(T), &value);
@@ -1545,35 +1545,35 @@ struct TypeMap {
     TypeMap_BSTScatterTableBase_ctor_CustomEventTargets base;
 };
 
-struct TypeMapHolder {
-    TypeMapHolder() : refCount(0) {}
+struct CustomEventRelay {
+    CustomEventRelay() : refCount(0) {}
     long refCount;
     uint32_t pad04;
-    TypeMap map;                            // +0x08 (base at +0x10)
+    TypeMap EventsMap;                            // +0x08 (base at +0x10)
 };
 
 struct TypeMapPtr {
-    void Assign(TypeMapHolder* p)
+    void Assign(CustomEventRelay* p)
     {
         if (p)
             _InterlockedIncrement(&p->refCount);
-        TypeMapHolder* old = ptr;
+        CustomEventRelay* old = ptr;
         if (old != p) {
             ptr = p;
             p = old;
         }
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
-            p->map.base.~TypeMap_BSTScatterTableBase_ctor_CustomEventTargets();
+            p->EventsMap.base.~TypeMap_BSTScatterTableBase_ctor_CustomEventTargets();
             HeapFree(p);
         }
     }
-    TypeMapHolder* ptr;
+    CustomEventRelay* ptr;
 };
 
 class StringTable;
-bool BSScript_Internal_ReadableStringTable_ReadString(StringTable* strings, SaveStream* stream, CachedString_BSFixedString_ctor* name);
+bool BSScript_Internal_ReadableStringTable_ReadString(StringTable* strings, BSStorage* stream, CachedString_BSFixedString_ctor* name);
 
-class LoadContext {
+class IVMSaveLoadInterface {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
     virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
@@ -1585,7 +1585,7 @@ public:
     virtual StringTable* GetStrings();
 };
 
-class ErrorLog {
+class IVirtualMachine {
 public:
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
     virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
@@ -1606,7 +1606,7 @@ public:
     virtual void PostError(const ErrorMessage_BSScript_ICachedErrorMessage_dtor& error, int severity);
 };
 
-bool GameScript_Internal_CustomEventRelay_Load(SaveStream* stream, LoadContext* context, ErrorLog* log, bool* outOk, TypeMapPtr* outMap)
+bool GameScript_Internal_CustomEventRelay_Load(BSStorage* stream, IVMSaveLoadInterface* context, IVirtualMachine* log, bool* outOk, TypeMapPtr* outMap)
 {
     uint32_t count = 0;
     bool ok = ReadValue(stream, count);
@@ -1701,10 +1701,10 @@ bool GameScript_Internal_CustomEventRelay_Load(SaveStream* stream, LoadContext* 
         }
     }
     if (ok && (map.base.capacity - map.base.free) != 0) {
-        void* memory = HeapAllocate(sizeof(TypeMapHolder));
-        TypeMapHolder* holder = memory ? new (memory) TypeMapHolder : 0;
+        void* memory = HeapAllocate(sizeof(CustomEventRelay));
+        CustomEventRelay* holder = memory ? new (memory) CustomEventRelay : 0;
         outMap->Assign(holder);
-        map.base.Swap(outMap->ptr->map.base);
+        map.base.Swap(outMap->ptr->EventsMap.base);
     }
     return ok;
 }

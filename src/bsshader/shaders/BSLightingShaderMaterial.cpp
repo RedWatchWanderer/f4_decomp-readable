@@ -148,32 +148,32 @@ BSLightingShaderMaterialBase::BSLightingShaderMaterialBase()
 
 // @f4 0x142825b50
 namespace ns_BSLightingShaderMaterialBase_dtor {
-struct Object;
-struct Object2;
+struct BSLightingShaderMaterialBase;
+struct NiTexture;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct BSTextureSet;
 struct Object7;
 
-struct Object
+struct BSLightingShaderMaterialBase
 {
     void* m0; // +0x0
     uint8_t pad8[0x40];
-    Object2* m48; // +0x48
-    Object3* m50; // +0x50
-    Object4* m58; // +0x58
-    Object5* m60; // +0x60
-    Object7* m68; // +0x68
+    NiTexture* spDiffuseTexture; // +0x48
+    Object3* spNormalTexture; // +0x50
+    Object4* spRimSoftLightingTexture; // +0x58
+    Object5* spSmoothnessSpecMaskTexture; // +0x60
+    Object7* spLookupTexture; // +0x68
     uint8_t pad70[0x8];
-    Object6* m78; // +0x78
+    BSTextureSet* spTextureSet; // +0x78
 };
 
-struct Object2
+struct NiTexture
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
@@ -197,11 +197,11 @@ struct Object5
     int m8; // +0x8
 };
 
-struct Object6
+struct BSTextureSet
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object7
@@ -215,90 +215,90 @@ struct Object7
 extern unsigned char BSLightingShaderMaterialBase_vftable[];
 void BSShaderMaterial_dtor(void*);
 
-void BSLightingShaderMaterialBase_dtor(Object* apArg1)
+void BSLightingShaderMaterialBase_dtor(BSLightingShaderMaterialBase* apArg1)
 {
     apArg1->m0 = BSLightingShaderMaterialBase_vftable;
-    if (apArg1->m48 != 0)
+    if (apArg1->spDiffuseTexture != 0)
     {
-        Object2* value = apArg1->m48;
-        apArg1->m48 = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        NiTexture* value = apArg1->spDiffuseTexture;
+        apArg1->spDiffuseTexture = 0;
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apArg1->m50 != 0)
+    if (apArg1->spNormalTexture != 0)
     {
-        Object3* value3 = apArg1->m50;
-        apArg1->m50 = 0;
+        Object3* value3 = apArg1->spNormalTexture;
+        apArg1->spNormalTexture = 0;
         if (_InterlockedDecrement((long*)&value3->m8) == 0)
         {
             value3->vf1();
         }
     }
-    if (apArg1->m58 != 0)
+    if (apArg1->spRimSoftLightingTexture != 0)
     {
-        Object4* value5 = apArg1->m58;
-        apArg1->m58 = 0;
+        Object4* value5 = apArg1->spRimSoftLightingTexture;
+        apArg1->spRimSoftLightingTexture = 0;
         if (_InterlockedDecrement((long*)&value5->m8) == 0)
         {
             value5->vf1();
         }
     }
-    if (apArg1->m60 != 0)
+    if (apArg1->spSmoothnessSpecMaskTexture != 0)
     {
-        Object5* value7 = apArg1->m60;
-        apArg1->m60 = 0;
+        Object5* value7 = apArg1->spSmoothnessSpecMaskTexture;
+        apArg1->spSmoothnessSpecMaskTexture = 0;
         if (_InterlockedDecrement((long*)&value7->m8) == 0)
         {
             value7->vf1();
         }
     }
-    if (apArg1->m78 != 0)
+    if (apArg1->spTextureSet != 0)
     {
-        Object6* value9 = apArg1->m78;
-        if (_InterlockedDecrement((long*)&apArg1->m78->m8) == 0)
+        BSTextureSet* value9 = apArg1->spTextureSet;
+        if (_InterlockedDecrement((long*)&apArg1->spTextureSet->m_uiRefCount) == 0)
         {
             value9->vf1();
         }
     }
-    if (apArg1->m68 != 0)
+    if (apArg1->spLookupTexture != 0)
     {
-        Object7* value11 = apArg1->m68;
-        if (_InterlockedDecrement((long*)&apArg1->m68->m8) == 0)
+        Object7* value11 = apArg1->spLookupTexture;
+        if (_InterlockedDecrement((long*)&apArg1->spLookupTexture->m8) == 0)
         {
             value11->vf1();
         }
     }
-    if (apArg1->m60 != 0)
+    if (apArg1->spSmoothnessSpecMaskTexture != 0)
     {
-        Object5* value13 = apArg1->m60;
-        if (_InterlockedDecrement((long*)&apArg1->m60->m8) == 0)
+        Object5* value13 = apArg1->spSmoothnessSpecMaskTexture;
+        if (_InterlockedDecrement((long*)&apArg1->spSmoothnessSpecMaskTexture->m8) == 0)
         {
             value13->vf1();
         }
     }
-    if (apArg1->m58 != 0)
+    if (apArg1->spRimSoftLightingTexture != 0)
     {
-        Object4* value15 = apArg1->m58;
-        if (_InterlockedDecrement((long*)&apArg1->m58->m8) == 0)
+        Object4* value15 = apArg1->spRimSoftLightingTexture;
+        if (_InterlockedDecrement((long*)&apArg1->spRimSoftLightingTexture->m8) == 0)
         {
             value15->vf1();
         }
     }
-    if (apArg1->m50 != 0)
+    if (apArg1->spNormalTexture != 0)
     {
-        Object3* value17 = apArg1->m50;
-        if (_InterlockedDecrement((long*)&apArg1->m50->m8) == 0)
+        Object3* value17 = apArg1->spNormalTexture;
+        if (_InterlockedDecrement((long*)&apArg1->spNormalTexture->m8) == 0)
         {
             value17->vf1();
         }
     }
-    if (apArg1->m48 != 0)
+    if (apArg1->spDiffuseTexture != 0)
     {
-        Object2* value19 = apArg1->m48;
-        if (_InterlockedDecrement((long*)&apArg1->m48->m8) == 0)
+        NiTexture* value19 = apArg1->spDiffuseTexture;
+        if (_InterlockedDecrement((long*)&apArg1->spDiffuseTexture->m_uiRefCount) == 0)
         {
             value19->vf1();
         }
@@ -403,19 +403,19 @@ void BSLightingShaderMaterialBase::CopyMembers(const BSShaderMaterial* source)
 
 // @f4 0x142825e70
 namespace ns_BSLightingShaderMaterialBase_ComputeCRC32 {
-struct TextureSet;
+struct BSTextureSet;
 struct TextureSetMethods {
     void* precedingMethods[41];
-    const char* (*getPath)(const TextureSet*, uint32_t);
+    const char* (*getPath)(const BSTextureSet*, uint32_t);
 };
-struct TextureSet { TextureSetMethods* methods; };
-struct MaterialColor { float red, green, blue; };
+struct BSTextureSet { TextureSetMethods* methods; };
+struct NiColor { float red, green, blue; };
 struct BSLightingShaderMaterial {
     unsigned char materialBase[0x38];
-    MaterialColor specular;
+    NiColor specular;
     void* loadedTextures[5];
     uint32_t textureFlags;
-    TextureSet* textureSet;
+    BSTextureSet* textureSet;
     float alpha;
     float refractionPower;
     float smoothness;
@@ -441,7 +441,7 @@ inline uint32_t Quantize(float value) {
     return static_cast<uint32_t>(static_cast<float>(integral + (value - integral >= 0.5f)));
 }
 
-inline void HashPath(uint32_t& hash, const TextureSet* textures, uint32_t slot) {
+inline void HashPath(uint32_t& hash, const BSTextureSet* textures, uint32_t slot) {
     const char* name = textures->methods->getPath(textures, slot);
     BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, name, 2, hash);
 }
@@ -576,24 +576,24 @@ uint32_t BSLightingShaderMaterial::BSLightingShaderMaterialBase_GetTextures(Mate
 
 // @f4 0x1428267d0
 namespace ns_BSLightingShaderMaterialBase_SaveBinary {
-struct BinaryOutput {
+struct NiBinaryStream {
     struct Methods {
         void* unknown[6];
-        size_t (*write)(BinaryOutput*, const void*, size_t);
+        size_t (*write)(NiBinaryStream*, const void*, size_t);
     };
 
     const Methods* methods;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     template<class T>
     void Write(const T& value) {
-        position += methods->write(this, &value, sizeof(value));
+        m_uiAbsoluteCurrentPos += methods->write(this, &value, sizeof(value));
     }
 };
 
 struct NiStream {
     uint8_t unknown00[0x3a0];
-    BinaryOutput* output;
+    NiBinaryStream* output;
 };
 
 void NiColor_SaveBinary(const float components[3], NiStream& stream);
@@ -797,14 +797,14 @@ void BSLightingShaderMaterial_DestroyDefault()
 // @f4 0x142827430
 namespace ns_BSLightingShaderMaterialEnvmap_ctor {
 
-struct Material {
+struct BSLightingShaderMaterialEnvmap {
     void* vtable;
     char unk08[0xb8];
-    RefCounted* unkC0;
-    RefCounted* unkC8;
-    float unkD0;
-    uint8_t unkD4;
-    uint8_t unkD4_hi;
+    RefCounted* spEnvTexture;
+    RefCounted* spEnvMaskTexture;
+    float fEnvmapScale;
+    uint8_t bUseScreenSpaceReflections;
+    uint8_t bWetnessControl_UseScreenSpaceReflections;
 };
 
 extern char BSLightingShaderMaterialEnvmap_vftable;
@@ -813,25 +813,25 @@ extern RefCounted* BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 
 void BSLightingShaderMaterialBase_ctor(void* self);
 
-Material* BSLightingShaderMaterialEnvmap_ctor(Material* self)
+BSLightingShaderMaterialEnvmap* BSLightingShaderMaterialEnvmap_ctor(BSLightingShaderMaterialEnvmap* self)
 {
     BSLightingShaderMaterialBase_ctor(self);
     self->vtable = &BSLightingShaderMaterialEnvmap_vftable;
 
-    self->unkC0 = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
+    self->spEnvTexture = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
     RefCounted* first = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
     if (first)
         _InterlockedIncrement(&first->refCount);
-    self->unkC0 = first;
+    self->spEnvTexture = first;
 
-    self->unkC8 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+    self->spEnvMaskTexture = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
     RefCounted* second = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
     if (second)
         _InterlockedIncrement(&second->refCount);
-    self->unkC8 = second;
+    self->spEnvMaskTexture = second;
 
-    self->unkD0 = 1.0f;
-    self->unkD4 = 0x0; self->unkD4_hi = 0x0;
+    self->fEnvmapScale = 1.0f;
+    self->bUseScreenSpaceReflections = 0x0; self->bWetnessControl_UseScreenSpaceReflections = 0x0;
     return self;
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_ctor
@@ -946,7 +946,7 @@ extern void* BSLightingShaderMaterialEnvmap_vftable;
 
 // A BSLightingShaderMaterialEnvmap: the base material part (torn down by BSLightingShaderMaterialBase_dtor), then two
 // counted texture pointers at +0xc0 and +0xc8.
-struct EnvmapMaterial : CountedCopyBase
+struct BSLightingShaderMaterialEnvmap : CountedCopyBase
 {
 	NiPointerAssign<NiRefObject> m_objectC0;  // c0
 	NiPointerAssign<NiRefObject> m_objectC8;  // c8
@@ -957,7 +957,7 @@ struct EnvmapMaterial : CountedCopyBase
 
 // The destructor written out: installs the class's vtable, sets the pointers at +0xc0 and +0xc8 to null, runs
 // the two pointers' destructors last to first, then the base part's teardown.
-void EnvmapMaterial::BSLightingShaderMaterialEnvmap_dtor()
+void BSLightingShaderMaterialEnvmap::BSLightingShaderMaterialEnvmap_dtor()
 {
 	m_unk00 = &BSLightingShaderMaterialEnvmap_vftable;
 	m_objectC0 = 0;
@@ -1053,7 +1053,7 @@ void BSLightingShaderMaterialEnvmap::CopyMembers(BSShaderMaterial* source)
 // @f4 0x142827690
 namespace ns_BSLightingShaderMaterialEnvmap_ComputeCRC32 {
 // src: reasoned (a texture: its name from slot 41)
-class Texture
+class BSTextureSet
 {
 public:
     virtual void Unk00();
@@ -1111,7 +1111,7 @@ public:
     uint32_t BSLightingShaderMaterialBase_ComputeCRC32(); // the base material's CRC
 
     uint8_t            unk00[0x78];
-    Texture* envTexture; // 0x78
+    BSTextureSet* envTexture; // 0x78
     uint8_t            unk80[0x50];
     uint32_t           envMapScale; // 0xD0, the float's bits
 };
@@ -1234,7 +1234,7 @@ public:
 };
 
 // A derived part with two counted pointers at +0xc0 and +0xc8; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0C8B : CountedCopyBase
+struct BSLightingShaderMaterialEnvmap : CountedCopyBase
 {
 	NiPointerAssign<NiRefObject> m_objectC0;  // c0
 	NiPointerAssign<NiRefObject> m_objectC8;  // c8
@@ -1245,7 +1245,7 @@ struct CountedResetC0C8B : CountedCopyBase
 
 // Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets each counted pointer at +0xc0 and +0xc8 to null,
 // releasing what it held (store before release).
-void CountedResetC0C8B::BSLightingShaderMaterialEnvmap_ClearTextures()
+void BSLightingShaderMaterialEnvmap::BSLightingShaderMaterialEnvmap_ClearTextures()
 {
 	BSLightingShaderMaterialBase_ClearTextures();
 	m_objectC0 = 0;
@@ -1334,8 +1334,8 @@ int BSLightingShaderMaterialEnvmap_GetFeature(void* self) { return 1; }
 
 // @f4 0x142827810
 namespace ns_BSLightingShaderMaterialEnvmap_SaveBinary {
-struct SaveStream {
-    virtual ~SaveStream();
+struct NiBinaryStream {
+    virtual ~NiBinaryStream();
     virtual void Unk08();
     virtual void Unk10();
     virtual void Unk18();
@@ -1343,83 +1343,83 @@ struct SaveStream {
     virtual void Unk28();
     virtual uint64_t Write(const void* data, uint32_t size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct SaveContext {
+struct NiStream {
     uint8_t unk000[0x3a0];
-    SaveStream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
-struct Object {
+struct BSLightingShaderMaterialEnvmap {
     uint8_t unk00[0xd0];
-    uint32_t value;
-    bool flagA;
-    bool flagB;
+    uint32_t fEnvmapScale;
+    bool bUseScreenSpaceReflections;
+    bool bWetnessControl_UseScreenSpaceReflections;
 };
 
-void BSLightingShaderMaterialBase_SaveBinary(Object* object, SaveContext* context);
+void BSLightingShaderMaterialBase_SaveBinary(BSLightingShaderMaterialEnvmap* object, NiStream* context);
 
 // Saves the base part, then the value and the two flags.
-void BSLightingShaderMaterialEnvmap_SaveBinary(Object* object, SaveContext* context)
+void BSLightingShaderMaterialEnvmap_SaveBinary(BSLightingShaderMaterialEnvmap* object, NiStream* context)
 {
     BSLightingShaderMaterialBase_SaveBinary(object, context);
 
-    SaveStream* stream = context->stream;
-    stream->position += stream->Write(&object->value, 4);
-    stream = context->stream;
-    stream->position += stream->Write(&object->flagA, 1);
-    stream = context->stream;
-    stream->position += stream->Write(&object->flagB, 1);
+    NiBinaryStream* stream = context->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Write(&object->fEnvmapScale, 4);
+    stream = context->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Write(&object->bUseScreenSpaceReflections, 1);
+    stream = context->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Write(&object->bWetnessControl_UseScreenSpaceReflections, 1);
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_SaveBinary
 
 // @f4 0x1428278b0
 namespace ns_BSLightingShaderMaterialEnvmap_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, the count so far at +8)
-class EnvmapBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();
     virtual size_t Read(void* buffer, size_t bytes);   // slot 5
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: the file version at +8, its input stream at +0x398)
-struct EnvmapStream {
+struct NiStream {
     uint8_t unk000[8];
-    uint32_t version;              // 08
+    uint32_t m_BSStreamHeader_uiVersion;              // 08
     uint8_t unk00C[0x38c];
-    EnvmapBinaryStream* input;     // 398
+    NiBinaryStream* m_pkIstr;     // 398
 };
 
 // src: modding community (NiStreamLoadBinary, inlined)
 template <class T>
-inline void EnvmapLoadBinary(EnvmapStream& stream, T& value)
+inline void EnvmapLoadBinary(NiStream& stream, T& value)
 {
-    EnvmapBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSLightingShaderMaterialEnvmap@@); the fields this function loads
-struct BSLightingShaderMaterialEnvmapView {
+struct BSLightingShaderMaterialEnvmap {
     uint8_t unk00[0xd0];
-    float envmapScale;      // D0
-    bool unkD4;             // D4
-    bool unkD5;             // D5
+    float fEnvmapScale;      // D0
+    bool bUseScreenSpaceReflections;             // D4
+    bool bWetnessControl_UseScreenSpaceReflections;             // D5
 };
 
-void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialEnvmapView* material, EnvmapStream& stream);   // the base material's load
+void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialEnvmap* material, NiStream& stream);   // the base material's load
 
 // src: RTTI (slot 13 of BSLightingShaderMaterialEnvmap's vtable); the function's name is not known. Loads the base
 // material and the envmap scale, then (from stream version 0x7D) the two flags at +0xD4 and +0xD5.
-void BSLightingShaderMaterialEnvmap_LoadBinary(BSLightingShaderMaterialEnvmapView* material, EnvmapStream& stream)
+void BSLightingShaderMaterialEnvmap_LoadBinary(BSLightingShaderMaterialEnvmap* material, NiStream& stream)
 {
     BSLightingShaderMaterialBase_LoadBinary(material, stream);
-    EnvmapLoadBinary(stream, material->envmapScale);
-    if (stream.version >= 0x7d) {
-        EnvmapLoadBinary(stream, material->unkD4);
-        EnvmapLoadBinary(stream, material->unkD5);
+    EnvmapLoadBinary(stream, material->fEnvmapScale);
+    if (stream.m_BSStreamHeader_uiVersion >= 0x7d) {
+        EnvmapLoadBinary(stream, material->bUseScreenSpaceReflections);
+        EnvmapLoadBinary(stream, material->bWetnessControl_UseScreenSpaceReflections);
     }
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_LoadBinary
@@ -1646,17 +1646,17 @@ void BSLightingShaderMaterialEnvmap::OnLoadTextureSet(const BSTextureSet* apText
 
 // @f4 0x142827b40
 namespace ns_BSLightingShaderMaterialEnvmap_DoReceiveValuesFromRootMaterial {
-struct Source {
+struct BSShaderData {
     char pad00[0x54];
     bool value;  // 54
 };
-struct Object {
+struct BSLightingShaderMaterialEnvmap {
     char pad00[0xd5];
     bool value;  // D5
 };
 
 // Takes the source's flag (+0x54) unless the object's flag (+0xd5) is already set.
-void BSLightingShaderMaterialEnvmap_DoReceiveValuesFromRootMaterial(Object* object, Source* source)
+void BSLightingShaderMaterialEnvmap_DoReceiveValuesFromRootMaterial(BSLightingShaderMaterialEnvmap* object, BSShaderData* source)
 {
     if (!object->value) {
         object->value = source->value;
@@ -1672,56 +1672,56 @@ extern "C" void BSLightingShaderMaterialBase_ctor(void* self);
 extern "C" void* BSLightingShaderMaterialEye_vftable[];
 
 // A reference-counted object with the count at +0x08.  src: reasoned name
-struct RefObject
+struct NiTexture
 {
     uint8_t m_auGap00[8];
     volatile long m_uRefCount;  // 0x08
 };
 
-extern "C" RefObject* BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
-extern "C" RefObject* BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+extern "C" NiTexture* BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
+extern "C" NiTexture* BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 
 extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
 // The material being constructed.  src: reasoned name
-struct EyeMaterial
+struct BSLightingShaderMaterialEye
 {
     void* m_pVtable;        // 0x000
     uint8_t m_auGap008[0xb8];
-    RefObject* m_pFieldC0;  // 0x0c0
-    RefObject* m_pFieldC8;  // 0x0c8
+    NiTexture* spEnvTexture;  // 0x0c0
+    NiTexture* spEnvMaskTexture;  // 0x0c8
     float m_fFieldD0;       // 0x0d0
     float m_fFieldD4;       // 0x0d4
     float m_fFieldD8;       // 0x0d8
     float m_fFieldDC;       // 0x0dc
     float m_fFieldE0;       // 0x0e0
     float m_fFieldE4;       // 0x0e4
-    float m_fFieldE8;       // 0x0e8
+    float fEnvmapScale;       // 0x0e8
 };
 
 // src: reasoned name — constructs the eye material.
-EyeMaterial* BSLightingShaderMaterialEye_ctor(EyeMaterial* self)
+BSLightingShaderMaterialEye* BSLightingShaderMaterialEye_ctor(BSLightingShaderMaterialEye* self)
 {
     BSLightingShaderMaterialBase_ctor(self);
     self->m_pVtable = BSLightingShaderMaterialEye_vftable;
 
-    RefObject* first = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
-    self->m_pFieldC0 = first;
+    NiTexture* first = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
+    self->spEnvTexture = first;
     first = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
     if (first)
         _InterlockedIncrement(&first->m_uRefCount);
-    self->m_pFieldC0 = first;
+    self->spEnvTexture = first;
 
-    RefObject* second = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-    self->m_pFieldC8 = second;
+    NiTexture* second = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+    self->spEnvMaskTexture = second;
     second = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
     if (second)
         _InterlockedIncrement(&second->m_uRefCount);
-    self->m_pFieldC8 = second;
+    self->spEnvMaskTexture = second;
 
-    self->m_fFieldE8 = 1.0f;
+    self->fEnvmapScale = 1.0f;
     self->m_fFieldD0 = NiPoint3_ZERO;
     self->m_fFieldD4 = NiPoint3_ZERO_y;
     self->m_fFieldD8 = NiPoint3_ZERO_z;
@@ -1843,7 +1843,7 @@ extern void* BSLightingShaderMaterialEye_vftable;
 
 // A BSLightingShaderMaterialEye: the base material part (torn down by BSLightingShaderMaterialBase_dtor), then two
 // counted texture pointers at +0xc0 and +0xc8.
-struct EyeMaterial : CountedCopyBase
+struct BSLightingShaderMaterialEye : CountedCopyBase
 {
 	NiPointerAssign<NiRefObject> m_objectC0;  // c0
 	NiPointerAssign<NiRefObject> m_objectC8;  // c8
@@ -1854,7 +1854,7 @@ struct EyeMaterial : CountedCopyBase
 
 // The destructor written out: installs the class's vtable, sets the pointers at +0xc0 and +0xc8 to null, runs
 // the two pointers' destructors last to first, then the base part's teardown.
-void EyeMaterial::BSLightingShaderMaterialEye_dtor()
+void BSLightingShaderMaterialEye::BSLightingShaderMaterialEye_dtor()
 {
 	m_unk00 = &BSLightingShaderMaterialEye_vftable;
 	m_objectC0 = 0;
@@ -2208,7 +2208,7 @@ public:
 };
 
 // A derived part with two counted pointers at +0xc0 and +0xc8; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0C8 : CountedCopyBase
+struct BSLightingShaderMaterialEye : CountedCopyBase
 {
 	NiPointerAssign<NiRefObject> m_objectC0;  // c0
 	NiPointerAssign<NiRefObject> m_objectC8;  // c8
@@ -2219,7 +2219,7 @@ struct CountedResetC0C8 : CountedCopyBase
 
 // Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets each counted pointer at +0xc0 and +0xc8 to null,
 // releasing what it held (store before release).
-void CountedResetC0C8::BSLightingShaderMaterialEye_ClearTextures()
+void BSLightingShaderMaterialEye::BSLightingShaderMaterialEye_ClearTextures()
 {
 	BSLightingShaderMaterialBase_ClearTextures();
 	m_objectC0 = 0;
@@ -2309,7 +2309,7 @@ int BSLightingShaderMaterialEye_GetFeature(void* self) { return 16; }
 // @f4 0x142828020
 namespace ns_BSLightingShaderMaterialEye_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2319,33 +2319,33 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: modding community (NiPoint3)
-struct EyeMaterialPoint3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -2353,7 +2353,7 @@ struct EyeMaterialPoint3 {
 
 // src: RTTI (.?AVBSLightingShaderMaterialEye@@, a BSLightingShaderMaterialBase); fields from these functions, names
 // from the modding community
-struct EyeMaterialStreamView {
+struct BSLightingShaderMaterialEye {
     void* vtable;
     void* unk008;
     void* unk010;
@@ -2363,13 +2363,13 @@ struct EyeMaterialStreamView {
     void* unk030;
     void* unk038;
     void* unk040;
-    void* unk048;
-    void* unk050;
-    void* unk058;
-    void* unk060;
-    void* unk068;
+    void* spDiffuseTexture;
+    void* spNormalTexture;
+    void* spRimSoftLightingTexture;
+    void* spSmoothnessSpecMaskTexture;
+    void* spLookupTexture;
     void* unk070;
-    void* unk078;
+    void* spTextureSet;
     void* unk080;
     void* unk088;
     void* unk090;
@@ -2378,22 +2378,22 @@ struct EyeMaterialStreamView {
     void* unk0A8;
     void* unk0B0;
     void* unk0B8;
-    void* unk0C0;
-    void* unk0C8;
-    EyeMaterialPoint3 leftEyeReflectionCenter;   // D0
-    EyeMaterialPoint3 rightEyeReflectionCenter;  // DC
-    float eyeEnvmapScale;                        // E8
+    void* spEnvTexture;
+    void* spEnvMaskTexture;
+    NiPoint3 leftEyeReflectionCenter;   // D0
+    NiPoint3 rightEyeReflectionCenter;  // DC
+    float fEnvmapScale;                        // E8
 };
 
-void BSLightingShaderMaterialBase_SaveBinary(EyeMaterialStreamView* material, PairStream& stream);  // the base material's SaveBinary
-void NiPoint3_SaveBinary(const EyeMaterialPoint3* point, PairStream& stream);  // NiPoint3::SaveBinary
+void BSLightingShaderMaterialBase_SaveBinary(BSLightingShaderMaterialEye* material, NiStream& stream);  // the base material's SaveBinary
+void NiPoint3_SaveBinary(const NiPoint3* point, NiStream& stream);  // NiPoint3::SaveBinary
 
 // src: modding community (BSShaderMaterial::SaveBinary, slot 12, overridden by BSLightingShaderMaterialEye) and RTTI.
 // Streams the base material, the environment-map scale and the two eye reflection centers.
-void SaveBinary(EyeMaterialStreamView* material, PairStream& stream)
+void SaveBinary(BSLightingShaderMaterialEye* material, NiStream& stream)
 {
     BSLightingShaderMaterialBase_SaveBinary(material, stream);
-    PairSaveBinary(stream, material->eyeEnvmapScale);
+    PairSaveBinary(stream, material->fEnvmapScale);
     NiPoint3_SaveBinary(&material->leftEyeReflectionCenter, stream);
     NiPoint3_SaveBinary(&material->rightEyeReflectionCenter, stream);
 }
@@ -2402,7 +2402,7 @@ void SaveBinary(EyeMaterialStreamView* material, PairStream& stream)
 // @f4 0x142828090
 namespace ns_BSLightingShaderMaterialEye_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -2412,33 +2412,33 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: modding community (NiPoint3)
-struct EyeMaterialPoint3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -2446,7 +2446,7 @@ struct EyeMaterialPoint3 {
 
 // src: RTTI (.?AVBSLightingShaderMaterialEye@@, a BSLightingShaderMaterialBase); fields from these functions, names
 // from the modding community
-struct EyeMaterialStreamView {
+struct BSLightingShaderMaterialEye {
     void* vtable;
     void* unk008;
     void* unk010;
@@ -2456,13 +2456,13 @@ struct EyeMaterialStreamView {
     void* unk030;
     void* unk038;
     void* unk040;
-    void* unk048;
-    void* unk050;
-    void* unk058;
-    void* unk060;
-    void* unk068;
+    void* spDiffuseTexture;
+    void* spNormalTexture;
+    void* spRimSoftLightingTexture;
+    void* spSmoothnessSpecMaskTexture;
+    void* spLookupTexture;
     void* unk070;
-    void* unk078;
+    void* spTextureSet;
     void* unk080;
     void* unk088;
     void* unk090;
@@ -2471,22 +2471,22 @@ struct EyeMaterialStreamView {
     void* unk0A8;
     void* unk0B0;
     void* unk0B8;
-    void* unk0C0;
-    void* unk0C8;
-    EyeMaterialPoint3 leftEyeReflectionCenter;   // D0
-    EyeMaterialPoint3 rightEyeReflectionCenter;  // DC
-    float eyeEnvmapScale;                        // E8
+    void* spEnvTexture;
+    void* spEnvMaskTexture;
+    NiPoint3 leftEyeReflectionCenter;   // D0
+    NiPoint3 rightEyeReflectionCenter;  // DC
+    float fEnvmapScale;                        // E8
 };
 
-void BSLightingShaderMaterialBase_LoadBinary(EyeMaterialStreamView* material, PairStream& stream);  // the base material's LoadBinary
-void NiPoint3_LoadBinary(EyeMaterialPoint3* point, PairStream& stream);  // NiPoint3::LoadBinary
+void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialEye* material, NiStream& stream);  // the base material's LoadBinary
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream& stream);  // NiPoint3::LoadBinary
 
 // src: modding community (BSShaderMaterial::LoadBinary, slot 13, overridden by BSLightingShaderMaterialEye) and RTTI.
 // Streams the base material, the environment-map scale and the two eye reflection centers.
-void LoadBinary(EyeMaterialStreamView* material, PairStream& stream)
+void LoadBinary(BSLightingShaderMaterialEye* material, NiStream& stream)
 {
     BSLightingShaderMaterialBase_LoadBinary(material, stream);
-    PairLoadBinary(stream, material->eyeEnvmapScale);
+    PairLoadBinary(stream, material->fEnvmapScale);
     NiPoint3_LoadBinary(&material->leftEyeReflectionCenter, stream);
     NiPoint3_LoadBinary(&material->rightEyeReflectionCenter, stream);
 }
@@ -2562,7 +2562,7 @@ struct CountedCopyBase
 
 // The object the material's textures are handed to (its type is not known): only the virtuals at slots 0x2a and
 // 0x2b (0x150, 0x158) are used by the material classes.
-class TextureSlotTarget
+class BSTextureSet
 {
 public:
 	virtual void Unk00();
@@ -2613,16 +2613,16 @@ public:
 
 // A BSLightingShaderMaterialGlowmap as this method sees it: the base material part (its own method
 // BSLightingShaderMaterialBase_LoadBaseTextures does the base textures), then the texture pointer at +0xc0.
-struct GlowmapMaterialTextures : CountedCopyBase
+struct BSLightingShaderMaterialEye : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
-	void BSLightingShaderMaterialBase_LoadBaseTextures(TextureSlotTarget* a_target);
-	void BSLightingShaderMaterialEye_OnLoadTextureSet(TextureSlotTarget* a_target);
+	void BSLightingShaderMaterialBase_LoadBaseTextures(BSTextureSet* a_target);
+	void BSLightingShaderMaterialEye_OnLoadTextureSet(BSTextureSet* a_target);
 };
 
 // Hands the material's textures to the target: the base part's first, then the texture at +0xc0 as slot 4.
-void GlowmapMaterialTextures::BSLightingShaderMaterialEye_OnLoadTextureSet(TextureSlotTarget* a_target)
+void BSLightingShaderMaterialEye::BSLightingShaderMaterialEye_OnLoadTextureSet(BSTextureSet* a_target)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures(a_target);
 	a_target->Unk2B(4, &m_objectC0, true);
@@ -2685,7 +2685,7 @@ struct CountedCopyBase
 
 // The object the material's textures are handed to (its type is not known): only the virtuals at slots 0x2a and
 // 0x2b (0x150, 0x158) are used by the material classes.
-class MaterialTextureTarget
+class BSTextureSet
 {
 public:
 	virtual void Unk00();
@@ -2746,17 +2746,17 @@ struct MaterialTextureNames
 
 // A BSLightingShaderMaterialGlowmap as this method sees it: the base material part (its own method
 // BSLightingShaderMaterialBase_LoadBaseTextures_BSResource loads the base textures), then the texture pointer at +0xc0.
-struct GlowmapMaterialLoad : CountedCopyBase
+struct BSLightingShaderMaterialEye : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
-	void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names);
-	void BSLightingShaderMaterialEye_OnLoadTextureSet_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names);
+	void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names);
+	void BSLightingShaderMaterialEye_OnLoadTextureSet_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names);
 };
 
 // Loads the material's textures through the target: the base part's first, then the texture at +0xc0 from the
 // name of slot 4.
-void GlowmapMaterialLoad::BSLightingShaderMaterialEye_OnLoadTextureSet_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names)
+void BSLightingShaderMaterialEye::BSLightingShaderMaterialEye_OnLoadTextureSet_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(a_target, a_names);
 	a_target->Unk2A(&a_names->m_unk20, 4, &m_objectC0, true);
@@ -2856,17 +2856,17 @@ extern NiRefObject* BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 
 // A BSLightingShaderMaterialGlowmap: the base material part (built by BSLightingShaderMaterialBase_ctor), then one counted
 // texture pointer at +0xc0.
-struct GlowmapMaterialCtor : CountedCopyBase
+struct BSLightingShaderMaterialGlowmap : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
 	void BSLightingShaderMaterialBase_ctor();
-	GlowmapMaterialCtor* BSLightingShaderMaterialGlowmap_ctor();
+	BSLightingShaderMaterialGlowmap* BSLightingShaderMaterialGlowmap_ctor();
 };
 
 // The constructor written out: builds the base part, installs the class's vtable, then points the texture at +0xc0
 // at the default texture, raising its count.
-GlowmapMaterialCtor* GlowmapMaterialCtor::BSLightingShaderMaterialGlowmap_ctor()
+BSLightingShaderMaterialGlowmap* BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_ctor()
 {
 	BSLightingShaderMaterialBase_ctor();
 	m_unk00 = &BSLightingShaderMaterialGlowmap_vftable;
@@ -2972,7 +2972,7 @@ extern void* BSLightingShaderMaterialGlowmap_vftable;
 
 // A BSLightingShaderMaterialGlowmap: the base material part (torn down by BSLightingShaderMaterialBase_dtor), then one counted texture
 // pointer at +0xc0.
-struct GlowmapMaterial : CountedCopyBase
+struct BSLightingShaderMaterialGlowmap : CountedCopyBase
 {
 	NiPointerAssign<NiRefObject> m_objectC0;  // c0
 
@@ -2982,7 +2982,7 @@ struct GlowmapMaterial : CountedCopyBase
 
 // The destructor written out: installs the class's vtable, sets the pointer at +0xc0 to null, runs its destructor,
 // then the base part's teardown (its result returned).
-void* GlowmapMaterial::BSLightingShaderMaterialGlowmap_dtor()
+void* BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_dtor()
 {
 	m_unk00 = &BSLightingShaderMaterialGlowmap_vftable;
 	NiRefObject* old = m_objectC0.m_object;
@@ -3225,7 +3225,7 @@ void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* a_hash, const char* a_
 
 // A BSLightingShaderMaterialGlowmap as this method sees it: the base material part (its own hash
 // BSLightingShaderMaterialBase_ComputeCRC32), the texture set at +0x78 in it.
-struct GlowmapMaterialHash : CountedCopyBase
+struct BSLightingShaderMaterialGlowmap : CountedCopyBase
 {
 	unsigned int BSLightingShaderMaterialBase_ComputeCRC32();
 	unsigned int BSLightingShaderMaterialGlowmap_ComputeCRC32();
@@ -3233,7 +3233,7 @@ struct GlowmapMaterialHash : CountedCopyBase
 
 // The material's hash: the base part's, then folded with the name of the texture set's slot 2 when there is a
 // texture set.
-unsigned int GlowmapMaterialHash::BSLightingShaderMaterialGlowmap_ComputeCRC32()
+unsigned int BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_ComputeCRC32()
 {
 	unsigned int hash = BSLightingShaderMaterialBase_ComputeCRC32();
 	if (m_object78.m_object) {
@@ -3329,7 +3329,7 @@ struct CountedCopyBase
 
 
 // A derived part with one counted pointer at +0xc0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0B : CountedCopyBase
+struct BSLightingShaderMaterialGlowmap : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
@@ -3339,7 +3339,7 @@ struct CountedResetC0B : CountedCopyBase
 
 // Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets the counted pointer at +0xc0 to null, releasing what it
 // held (store before release; the count's decrement and the deletion at zero written out).
-void CountedResetC0B::BSLightingShaderMaterialGlowmap_ClearTextures()
+void BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_ClearTextures()
 {
 	BSLightingShaderMaterialBase_ClearTextures();
 	NiRefObject* old = m_objectC0.m_object;
@@ -3483,7 +3483,7 @@ struct CountedCopyBase
 
 // The object the material's textures are handed to (its type is not known): only the virtuals at slots 0x2a and
 // 0x2b (0x150, 0x158) are used by the material classes.
-class MaterialTextureTarget
+class BSTextureSet
 {
 public:
 	virtual void Unk00();
@@ -3534,16 +3534,16 @@ public:
 
 // A BSLightingShaderMaterialParallax as this method sees it: the base material part (its own method
 // BSLightingShaderMaterialBase_LoadBaseTextures does the base textures), then the texture pointer at +0xc0.
-struct ParallaxMaterialTextures : CountedCopyBase
+struct BSLightingShaderMaterialGlowmap : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
-	void BSLightingShaderMaterialBase_LoadBaseTextures(MaterialTextureTarget* a_target);
-	void BSLightingShaderMaterialGlowmap_OnLoadTextureSet(MaterialTextureTarget* a_target);
+	void BSLightingShaderMaterialBase_LoadBaseTextures(BSTextureSet* a_target);
+	void BSLightingShaderMaterialGlowmap_OnLoadTextureSet(BSTextureSet* a_target);
 };
 
 // Hands the material's textures to the target: the base part's first, then the texture at +0xc0 as slot 2.
-void ParallaxMaterialTextures::BSLightingShaderMaterialGlowmap_OnLoadTextureSet(MaterialTextureTarget* a_target)
+void BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_OnLoadTextureSet(BSTextureSet* a_target)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures(a_target);
 	a_target->Unk2B(2, &m_objectC0, 0);
@@ -3606,7 +3606,7 @@ struct CountedCopyBase
 
 // The object the material's textures are handed to (its type is not known): only the virtuals at slots 0x2a and
 // 0x2b (0x150, 0x158) are used by the material classes.
-class MaterialTextureTarget
+class BSTextureSet
 {
 public:
 	virtual void Unk00();
@@ -3667,17 +3667,17 @@ struct MaterialTextureNames
 
 // A BSLightingShaderMaterialParallax as this method sees it: the base material part (its own method
 // BSLightingShaderMaterialBase_LoadBaseTextures_BSResource loads the base textures), then the texture pointer at +0xc0.
-struct ParallaxMaterialLoad : CountedCopyBase
+struct BSLightingShaderMaterialGlowmap : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
-	void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names);
-	void BSLightingShaderMaterialGlowmap_OnLoadTextureSet_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names);
+	void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names);
+	void BSLightingShaderMaterialGlowmap_OnLoadTextureSet_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names);
 };
 
 // Loads the material's textures through the target: the base part's first, then the texture at +0xc0 from the
 // name of slot 2.
-void ParallaxMaterialLoad::BSLightingShaderMaterialGlowmap_OnLoadTextureSet_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names)
+void BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_OnLoadTextureSet_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(a_target, a_names);
 	a_target->Unk2A(&a_names->m_unk10, 2, &m_objectC0, false);
@@ -3777,17 +3777,17 @@ extern NiRefObject* BSGraphics_gState_pDefaultHeightMap_m_pObject;
 
 // A BSLightingShaderMaterialParallax: the base material part (built by BSLightingShaderMaterialBase_ctor), then one counted
 // texture pointer at +0xc0.
-struct ParallaxMaterialCtor : CountedCopyBase
+struct BSLightingShaderMaterialParallax : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
 	void BSLightingShaderMaterialBase_ctor();
-	ParallaxMaterialCtor* BSLightingShaderMaterialParallax_ctor();
+	BSLightingShaderMaterialParallax* BSLightingShaderMaterialParallax_ctor();
 };
 
 // The constructor written out: builds the base part, installs the class's vtable, then points the texture at +0xc0
 // at the default texture, raising its count.
-ParallaxMaterialCtor* ParallaxMaterialCtor::BSLightingShaderMaterialParallax_ctor()
+BSLightingShaderMaterialParallax* BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_ctor()
 {
 	BSLightingShaderMaterialBase_ctor();
 	m_unk00 = &BSLightingShaderMaterialParallax_vftable;
@@ -3893,7 +3893,7 @@ extern void* BSLightingShaderMaterialParallax_vftable;
 
 // A BSLightingShaderMaterialParallax: the base material part (torn down by BSLightingShaderMaterialBase_dtor), then one counted texture
 // pointer at +0xc0.
-struct ParallaxMaterial : CountedCopyBase
+struct BSLightingShaderMaterialParallax : CountedCopyBase
 {
 	NiPointerAssign<NiRefObject> m_objectC0;  // c0
 
@@ -3903,7 +3903,7 @@ struct ParallaxMaterial : CountedCopyBase
 
 // The destructor written out: installs the class's vtable, sets the pointer at +0xc0 to null, runs its destructor,
 // then the base part's teardown (its result returned).
-void* ParallaxMaterial::BSLightingShaderMaterialParallax_dtor()
+void* BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_dtor()
 {
 	m_unk00 = &BSLightingShaderMaterialParallax_vftable;
 	NiRefObject* old = m_objectC0.m_object;
@@ -4074,7 +4074,7 @@ void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* a_hash, const char* a_
 
 // A BSLightingShaderMaterialParallax as this method sees it: the base material part (its own hash
 // BSLightingShaderMaterialBase_ComputeCRC32), the texture set at +0x78 in it.
-struct ParallaxMaterialHash : CountedCopyBase
+struct BSLightingShaderMaterialParallax : CountedCopyBase
 {
 	unsigned int BSLightingShaderMaterialBase_ComputeCRC32();
 	unsigned int BSLightingShaderMaterialParallax_ComputeCRC32();
@@ -4082,7 +4082,7 @@ struct ParallaxMaterialHash : CountedCopyBase
 
 // The material's hash: the base part's, then folded with the name of the texture set's slot 3 when there is a
 // texture set.
-unsigned int ParallaxMaterialHash::BSLightingShaderMaterialParallax_ComputeCRC32()
+unsigned int BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_ComputeCRC32()
 {
 	unsigned int hash = BSLightingShaderMaterialBase_ComputeCRC32();
 	if (m_object78.m_object) {
@@ -4178,7 +4178,7 @@ struct CountedCopyBase
 
 
 // A derived part with one counted pointer at +0xc0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0C : CountedCopyBase
+struct BSLightingShaderMaterialParallax : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
@@ -4188,7 +4188,7 @@ struct CountedResetC0C : CountedCopyBase
 
 // Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets the counted pointer at +0xc0 to null, releasing what it
 // held (store before release; the count's decrement and the deletion at zero written out).
-void CountedResetC0C::BSLightingShaderMaterialParallax_ClearTextures()
+void BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_ClearTextures()
 {
 	BSLightingShaderMaterialBase_ClearTextures();
 	NiRefObject* old = m_objectC0.m_object;
@@ -4287,13 +4287,13 @@ extern const int ctextures_BSLightingShaderMaterial_3[];
 void BSTextureSet_AttemptPrefetch(void* a_target, void* a_source, const int* a_slots, int a_count, int a_flags);
 
 // A BSLightingShaderMaterialParallaxOcc as this method sees it: nothing of its own is read.
-struct ParallaxOccMaterialSlots
+struct BSLightingShaderMaterialParallax
 {
 	void BSLightingShaderMaterialParallax_OnPrefetchTextures(void* a_source, void* a_target);
 };
 
 // Registers the material's texture slots: the five shared ones, then the class's own one.
-void ParallaxOccMaterialSlots::BSLightingShaderMaterialParallax_OnPrefetchTextures(void* a_source, void* a_target)
+void BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_OnPrefetchTextures(void* a_source, void* a_target)
 {
 	BSTextureSet_AttemptPrefetch(a_target, a_source, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
 	BSTextureSet_AttemptPrefetch(a_target, a_source, ctextures_BSLightingShaderMaterial_3, 1, 0);
@@ -4356,7 +4356,7 @@ struct CountedCopyBase
 
 // The object the material's textures are handed to (its type is not known): only the virtuals at slots 0x2a and
 // 0x2b (0x150, 0x158) are used by the material classes.
-class MaterialTextureTarget
+class BSTextureSet
 {
 public:
 	virtual void Unk00();
@@ -4407,16 +4407,16 @@ public:
 
 // A BSLightingShaderMaterialParallaxOcc as this method sees it: the base material part (its own method
 // BSLightingShaderMaterialBase_LoadBaseTextures does the base textures), then the texture pointer at +0xc0.
-struct ParallaxOccMaterialTextures : CountedCopyBase
+struct BSLightingShaderMaterialParallax : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
-	void BSLightingShaderMaterialBase_LoadBaseTextures(MaterialTextureTarget* a_target);
-	void BSLightingShaderMaterialParallax_OnLoadTextureSet(MaterialTextureTarget* a_target);
+	void BSLightingShaderMaterialBase_LoadBaseTextures(BSTextureSet* a_target);
+	void BSLightingShaderMaterialParallax_OnLoadTextureSet(BSTextureSet* a_target);
 };
 
 // Hands the material's textures to the target: the base part's first, then the texture at +0xc0 as slot 3.
-void ParallaxOccMaterialTextures::BSLightingShaderMaterialParallax_OnLoadTextureSet(MaterialTextureTarget* a_target)
+void BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_OnLoadTextureSet(BSTextureSet* a_target)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures(a_target);
 	a_target->Unk2B(3, &m_objectC0, 0);
@@ -4479,7 +4479,7 @@ struct CountedCopyBase
 
 // The object the material's textures are handed to (its type is not known): only the virtuals at slots 0x2a and
 // 0x2b (0x150, 0x158) are used by the material classes.
-class MaterialTextureTarget
+class BSTextureSet
 {
 public:
 	virtual void Unk00();
@@ -4540,17 +4540,17 @@ struct MaterialTextureNames
 
 // A BSLightingShaderMaterialParallaxOcc as this method sees it: the base material part (its own method
 // BSLightingShaderMaterialBase_LoadBaseTextures_BSResource loads the base textures), then the texture pointer at +0xc0.
-struct ParallaxOccMaterialLoad : CountedCopyBase
+struct BSLightingShaderMaterialParallax : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
-	void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names);
-	void BSLightingShaderMaterialParallax_OnLoadTextureSet_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names);
+	void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names);
+	void BSLightingShaderMaterialParallax_OnLoadTextureSet_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names);
 };
 
 // Loads the material's textures through the target: the base part's first, then the texture at +0xc0 from the
 // name of slot 3.
-void ParallaxOccMaterialLoad::BSLightingShaderMaterialParallax_OnLoadTextureSet_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names)
+void BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_OnLoadTextureSet_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(a_target, a_names);
 	a_target->Unk2A(&a_names->m_unk18, 3, &m_objectC0, false);
@@ -4650,19 +4650,19 @@ extern NiRefObject* BSGraphics_gState_pDefaultHeightMap_m_pObject;
 
 // A BSLightingShaderMaterialParallaxOcc: the base material part (built by BSLightingShaderMaterialBase_ctor), then one counted
 // texture pointer at +0xc0 and two floats at +0xc8 and +0xcc.
-struct ParallaxOccMaterialCtor : CountedCopyBase
+struct BSLightingShaderMaterialParallaxOcc : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
-	float m_unkC8;  // c8
-	float m_unkCC;  // cc
+	float fParallaxOccMaxPasses;  // c8
+	float fParallaxOccScale;  // cc
 
 	void BSLightingShaderMaterialBase_ctor();
-	ParallaxOccMaterialCtor* BSLightingShaderMaterialParallaxOcc_ctor();
+	BSLightingShaderMaterialParallaxOcc* BSLightingShaderMaterialParallaxOcc_ctor();
 };
 
 // The constructor written out: builds the base part, installs the class's vtable, then points the texture at +0xc0
 // at the default texture, raising its count, and zeroes the two floats.
-ParallaxOccMaterialCtor* ParallaxOccMaterialCtor::BSLightingShaderMaterialParallaxOcc_ctor()
+BSLightingShaderMaterialParallaxOcc* BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_ctor()
 {
 	BSLightingShaderMaterialBase_ctor();
 	m_unk00 = &BSLightingShaderMaterialParallaxOcc_vftable;
@@ -4672,8 +4672,8 @@ ParallaxOccMaterialCtor* ParallaxOccMaterialCtor::BSLightingShaderMaterialParall
 		_InterlockedIncrement(&object->m_refCount);
 	}
 	m_objectC0.m_object = object;
-	m_unkC8 = 0.0f;
-	m_unkCC = 0.0f;
+	fParallaxOccMaxPasses = 0.0f;
+	fParallaxOccScale = 0.0f;
 	return this;
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_ctor
@@ -4770,7 +4770,7 @@ extern void* BSLightingShaderMaterialParallaxOcc_vftable;
 
 // A BSLightingShaderMaterialParallaxOcc: the base material part (torn down by BSLightingShaderMaterialBase_dtor), then one counted texture
 // pointer at +0xc0.
-struct ParallaxOccMaterial : CountedCopyBase
+struct BSLightingShaderMaterialParallaxOcc : CountedCopyBase
 {
 	NiPointerAssign<NiRefObject> m_objectC0;  // c0
 
@@ -4780,7 +4780,7 @@ struct ParallaxOccMaterial : CountedCopyBase
 
 // The destructor written out: installs the class's vtable, sets the pointer at +0xc0 to null, runs its destructor,
 // then the base part's teardown (its result returned).
-void* ParallaxOccMaterial::BSLightingShaderMaterialParallaxOcc_dtor()
+void* BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_dtor()
 {
 	m_unk00 = &BSLightingShaderMaterialParallaxOcc_vftable;
 	NiRefObject* old = m_objectC0.m_object;
@@ -5012,11 +5012,11 @@ inline unsigned int CombinePairHash(MaterialFloatPair a_pair, unsigned int a_see
 
 // A BSLightingShaderMaterialParallaxOcc as this method sees it: the base material part (its own hash
 // BSLightingShaderMaterialBase_ComputeCRC32), the texture set at +0x78 in it, then the two parallax floats at +0xc8 and +0xcc.
-struct ParallaxOccMaterialHash : CountedCopyBase
+struct BSLightingShaderMaterialParallaxOcc : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
-	float m_unkC8;  // c8
-	float m_unkCC;  // cc
+	float fParallaxOccMaxPasses;  // c8
+	float fParallaxOccScale;  // cc
 
 	unsigned int BSLightingShaderMaterialBase_ComputeCRC32();
 	unsigned int BSLightingShaderMaterialParallaxOcc_ComputeCRC32(void* a_unused1, void* a_unused2);
@@ -5024,13 +5024,13 @@ struct ParallaxOccMaterialHash : CountedCopyBase
 
 // The material's hash: the base part's, folded with the name of the texture set's slot 3 when there is a texture
 // set, then with the two floats.
-unsigned int ParallaxOccMaterialHash::BSLightingShaderMaterialParallaxOcc_ComputeCRC32(void* a_unused1, void* a_unused2)
+unsigned int BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_ComputeCRC32(void* a_unused1, void* a_unused2)
 {
 	unsigned int hash = BSLightingShaderMaterialBase_ComputeCRC32();
 	if (m_object78.m_object) {
 		BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, static_cast<MaterialTextureSet*>(m_object78.m_object)->Unk29(3), 2, hash);
 	}
-	return CombinePairHash(MaterialFloatPair(m_unkC8, m_unkCC), hash);
+	return CombinePairHash(MaterialFloatPair(fParallaxOccMaxPasses, fParallaxOccScale), hash);
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_ComputeCRC32
 
@@ -5120,7 +5120,7 @@ struct CountedCopyBase
 
 
 // A derived part with one counted pointer at +0xc0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0D : CountedCopyBase
+struct BSLightingShaderMaterialParallaxOcc : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
@@ -5130,7 +5130,7 @@ struct CountedResetC0D : CountedCopyBase
 
 // Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets the counted pointer at +0xc0 to null, releasing what it
 // held (store before release; the count's decrement and the deletion at zero written out).
-void CountedResetC0D::BSLightingShaderMaterialParallaxOcc_ClearTextures()
+void BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_ClearTextures()
 {
 	BSLightingShaderMaterialBase_ClearTextures();
 	NiRefObject* old = m_objectC0.m_object;
@@ -5221,7 +5221,7 @@ int BSLightingShaderMaterialParallaxOcc_GetFeature(void* self) { return 7; }
 // @f4 0x142828cc0
 namespace ns_BSLightingShaderMaterialParallaxOcc_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -5231,33 +5231,33 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSLightingShaderMaterialParallaxOcc@@); the fields this function streams
-struct BSLightingShaderMaterialParallaxOccStreamView {
+struct BSLightingShaderMaterialParallaxOcc {
     void* vtable;
     void* unk08;
     void* unk10;
@@ -5267,13 +5267,13 @@ struct BSLightingShaderMaterialParallaxOccStreamView {
     void* unk30;
     void* unk38;
     void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
+    void* spDiffuseTexture;
+    void* spNormalTexture;
+    void* spRimSoftLightingTexture;
+    void* spSmoothnessSpecMaskTexture;
+    void* spLookupTexture;
     void* unk70;
-    void* unk78;
+    void* spTextureSet;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -5282,27 +5282,27 @@ struct BSLightingShaderMaterialParallaxOccStreamView {
     void* unkA8;
     void* unkB0;
     void* unkB8;
-    void* unkC0;
-    uint32_t valueC8;  // C8
-    uint32_t valueCC;  // CC
+    void* spHeightTexture;
+    uint32_t fParallaxOccMaxPasses;  // C8
+    uint32_t fParallaxOccScale;  // CC
 };
 
-void BSLightingShaderMaterialBase_SaveBinary(BSLightingShaderMaterialParallaxOccStreamView* object, PairStream& stream);  // the base material's SaveBinary
+void BSLightingShaderMaterialBase_SaveBinary(BSLightingShaderMaterialParallaxOcc* object, NiStream& stream);  // the base material's SaveBinary
 
 // src: modding community (BSShaderMaterial::SaveBinary, slot 12, overridden by BSLightingShaderMaterialParallaxOcc) and RTTI. Streams the base part, then
 // 2 fields in the order the format keeps them.
-void SaveBinary(BSLightingShaderMaterialParallaxOccStreamView* object, PairStream& stream)
+void SaveBinary(BSLightingShaderMaterialParallaxOcc* object, NiStream& stream)
 {
     BSLightingShaderMaterialBase_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->valueC8);
-    PairSaveBinary(stream, object->valueCC);
+    PairSaveBinary(stream, object->fParallaxOccMaxPasses);
+    PairSaveBinary(stream, object->fParallaxOccScale);
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_SaveBinary
 
 // @f4 0x142828d40
 namespace ns_BSLightingShaderMaterialParallaxOcc_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -5312,33 +5312,33 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSLightingShaderMaterialParallaxOcc@@); the fields this function streams
-struct BSLightingShaderMaterialParallaxOccStreamView {
+struct BSLightingShaderMaterialParallaxOcc {
     void* vtable;
     void* unk08;
     void* unk10;
@@ -5348,13 +5348,13 @@ struct BSLightingShaderMaterialParallaxOccStreamView {
     void* unk30;
     void* unk38;
     void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
+    void* spDiffuseTexture;
+    void* spNormalTexture;
+    void* spRimSoftLightingTexture;
+    void* spSmoothnessSpecMaskTexture;
+    void* spLookupTexture;
     void* unk70;
-    void* unk78;
+    void* spTextureSet;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -5363,20 +5363,20 @@ struct BSLightingShaderMaterialParallaxOccStreamView {
     void* unkA8;
     void* unkB0;
     void* unkB8;
-    void* unkC0;
-    uint32_t valueC8;  // C8
-    uint32_t valueCC;  // CC
+    void* spHeightTexture;
+    uint32_t fParallaxOccMaxPasses;  // C8
+    uint32_t fParallaxOccScale;  // CC
 };
 
-void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialParallaxOccStreamView* object, PairStream& stream);  // the base material's LoadBinary
+void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialParallaxOcc* object, NiStream& stream);  // the base material's LoadBinary
 
 // src: modding community (BSShaderMaterial::LoadBinary, slot 13, overridden by BSLightingShaderMaterialParallaxOcc) and RTTI. Streams the base part, then
 // 2 fields in the order the format keeps them.
-void LoadBinary(BSLightingShaderMaterialParallaxOccStreamView* object, PairStream& stream)
+void LoadBinary(BSLightingShaderMaterialParallaxOcc* object, NiStream& stream)
 {
     BSLightingShaderMaterialBase_LoadBinary(object, stream);
-    PairLoadBinary(stream, object->valueC8);
-    PairLoadBinary(stream, object->valueCC);
+    PairLoadBinary(stream, object->fParallaxOccMaxPasses);
+    PairLoadBinary(stream, object->fParallaxOccScale);
 }
 }   // namespace ns_BSLightingShaderMaterialParallaxOcc_LoadBinary
 
@@ -5391,13 +5391,13 @@ extern const int ctextures_BSLightingShaderMaterial_4[];
 void BSTextureSet_AttemptPrefetch(void* a_target, void* a_source, const int* a_slots, int a_count, int a_flags);
 
 // A BSLightingShaderMaterialDismemberment as this method sees it: nothing of its own is read.
-struct DismembermentMaterialSlots
+struct BSLightingShaderMaterialParallaxOcc
 {
 	void BSLightingShaderMaterialParallaxOcc_OnPrefetchTextures(void* a_source, void* a_target);
 };
 
 // Registers the material's texture slots: the five shared ones, then the class's own one.
-void DismembermentMaterialSlots::BSLightingShaderMaterialParallaxOcc_OnPrefetchTextures(void* a_source, void* a_target)
+void BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_OnPrefetchTextures(void* a_source, void* a_target)
 {
 	BSTextureSet_AttemptPrefetch(a_target, a_source, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
 	BSTextureSet_AttemptPrefetch(a_target, a_source, ctextures_BSLightingShaderMaterial_4, 1, 0);
@@ -5460,7 +5460,7 @@ struct CountedCopyBase
 
 // The object the material's textures are handed to (its type is not known): only the virtuals at slots 0x2a and
 // 0x2b (0x150, 0x158) are used by the material classes.
-class MaterialTextureTarget
+class BSTextureSet
 {
 public:
 	virtual void Unk00();
@@ -5511,16 +5511,16 @@ public:
 
 // A BSLightingShaderMaterialDismemberment as this method sees it: the base material part (its own method
 // BSLightingShaderMaterialBase_LoadBaseTextures does the base textures), then the texture pointer at +0xc0.
-struct DismembermentMaterialTextures : CountedCopyBase
+struct BSLightingShaderMaterialParallaxOcc : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
-	void BSLightingShaderMaterialBase_LoadBaseTextures(MaterialTextureTarget* a_target);
-	void BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet(MaterialTextureTarget* a_target);
+	void BSLightingShaderMaterialBase_LoadBaseTextures(BSTextureSet* a_target);
+	void BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet(BSTextureSet* a_target);
 };
 
 // Hands the material's textures to the target: the base part's first, then the texture at +0xc0 as slot 3.
-void DismembermentMaterialTextures::BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet(MaterialTextureTarget* a_target)
+void BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet(BSTextureSet* a_target)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures(a_target);
 	a_target->Unk2B(3, &m_objectC0, 0);
@@ -5583,7 +5583,7 @@ struct CountedCopyBase
 
 // The object the material's textures are handed to (its type is not known): only the virtuals at slots 0x2a and
 // 0x2b (0x150, 0x158) are used by the material classes.
-class MaterialTextureTarget
+class BSTextureSet
 {
 public:
 	virtual void Unk00();
@@ -5644,17 +5644,17 @@ struct MaterialTextureNames
 
 // A BSLightingShaderMaterialDismemberment as this method sees it: the base material part (its own method
 // BSLightingShaderMaterialBase_LoadBaseTextures_BSResource loads the base textures), then the texture pointer at +0xc0.
-struct DismembermentMaterialLoad : CountedCopyBase
+struct BSLightingShaderMaterialParallaxOcc : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
-	void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names);
-	void BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names);
+	void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names);
+	void BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names);
 };
 
 // Loads the material's textures through the target: the base part's first, then the texture at +0xc0 from the
 // name of slot 3.
-void DismembermentMaterialLoad::BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names)
+void BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(a_target, a_names);
 	a_target->Unk2A(&a_names->m_unk18, 3, &m_objectC0, false);
@@ -5754,17 +5754,17 @@ extern NiRefObject* BSGraphics_gState_pDefaultHeightMap_m_pObject;
 
 // A BSLightingShaderMaterialDismemberment: the base material part (built by BSLightingShaderMaterialBase_ctor), then one counted
 // texture pointer at +0xc0.
-struct DismembermentMaterialCtor : CountedCopyBase
+struct BSLightingShaderMaterialDismemberment : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
 	void BSLightingShaderMaterialBase_ctor();
-	DismembermentMaterialCtor* BSLightingShaderMaterialDismemberment_ctor();
+	BSLightingShaderMaterialDismemberment* BSLightingShaderMaterialDismemberment_ctor();
 };
 
 // The constructor written out: builds the base part, installs the class's vtable, then points the texture at +0xc0
 // at the default texture, raising its count.
-DismembermentMaterialCtor* DismembermentMaterialCtor::BSLightingShaderMaterialDismemberment_ctor()
+BSLightingShaderMaterialDismemberment* BSLightingShaderMaterialDismemberment::BSLightingShaderMaterialDismemberment_ctor()
 {
 	BSLightingShaderMaterialBase_ctor();
 	m_unk00 = &BSLightingShaderMaterialDismemberment_vftable;
@@ -5870,7 +5870,7 @@ extern void* BSLightingShaderMaterialDismemberment_vftable;
 
 // A BSLightingShaderMaterialDismemberment: the base material part (torn down by BSLightingShaderMaterialBase_dtor), then one counted texture
 // pointer at +0xc0.
-struct DismembermentMaterial : CountedCopyBase
+struct BSLightingShaderMaterialDismemberment : CountedCopyBase
 {
 	NiPointerAssign<NiRefObject> m_objectC0;  // c0
 
@@ -5880,7 +5880,7 @@ struct DismembermentMaterial : CountedCopyBase
 
 // The destructor written out: installs the class's vtable, sets the pointer at +0xc0 to null, runs its destructor,
 // then the base part's teardown (its result returned).
-void* DismembermentMaterial::BSLightingShaderMaterialDismemberment_dtor()
+void* BSLightingShaderMaterialDismemberment::BSLightingShaderMaterialDismemberment_dtor()
 {
 	m_unk00 = &BSLightingShaderMaterialDismemberment_vftable;
 	NiRefObject* old = m_objectC0.m_object;
@@ -6132,7 +6132,7 @@ struct CountedCopyBase
 
 
 // A derived part with one counted pointer at +0xc0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0 : CountedCopyBase
+struct BSLightingShaderMaterialDismemberment : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
@@ -6142,7 +6142,7 @@ struct CountedResetC0 : CountedCopyBase
 
 // Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets the counted pointer at +0xc0 to null, releasing what it
 // held (store before release; the count's decrement and the deletion at zero written out).
-void CountedResetC0::BSLightingShaderMaterialDismemberment_ClearTextures()
+void BSLightingShaderMaterialDismemberment::BSLightingShaderMaterialDismemberment_ClearTextures()
 {
 	BSLightingShaderMaterialBase_ClearTextures();
 	NiRefObject* old = m_objectC0.m_object;
@@ -6263,13 +6263,13 @@ extern const int ctextures_BSLightingShaderMaterial_5[];
 void BSTextureSet_AttemptPrefetch(void* a_target, void* a_source, const int* a_slots, int a_count, int a_flags);
 
 // A BSLightingShaderMaterialFace as this method sees it: nothing of its own is read.
-struct FaceMaterialSlots
+struct BSLightingShaderMaterialDismemberment
 {
 	void BSLightingShaderMaterialDismemberment_OnPrefetchTextures(void* a_source, void* a_target);
 };
 
 // Registers the material's texture slots: the five shared ones, then the class's own one.
-void FaceMaterialSlots::BSLightingShaderMaterialDismemberment_OnPrefetchTextures(void* a_source, void* a_target)
+void BSLightingShaderMaterialDismemberment::BSLightingShaderMaterialDismemberment_OnPrefetchTextures(void* a_source, void* a_target)
 {
 	BSTextureSet_AttemptPrefetch(a_target, a_source, BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures, 5, 0);
 	BSTextureSet_AttemptPrefetch(a_target, a_source, ctextures_BSLightingShaderMaterial_5, 1, 0);
@@ -6345,7 +6345,7 @@ struct CountedCopyBase
 
 // The object the material's textures are handed to (its type is not known): only the virtuals at slots 0x2a and
 // 0x2b (0x150, 0x158) are used by the material classes.
-class MaterialTextureTarget
+class BSTextureSet
 {
 public:
 	virtual void Unk00();
@@ -6404,16 +6404,16 @@ public:
 
 // A BSLightingShaderMaterialFace as this method sees it: the base material part (its own method
 // BSLightingShaderMaterialBase_LoadBaseTextures does the base textures), then the texture pointer at +0xc0.
-struct FaceMaterialTextures : CountedCopyBase
+struct BSLightingShaderMaterialDismemberment : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
-	void BSLightingShaderMaterialBase_LoadBaseTextures(MaterialTextureTarget* a_target);
-	void BSLightingShaderMaterialDismemberment_OnLoadTextureSet(MaterialTextureTarget* a_target);
+	void BSLightingShaderMaterialBase_LoadBaseTextures(BSTextureSet* a_target);
+	void BSLightingShaderMaterialDismemberment_OnLoadTextureSet(BSTextureSet* a_target);
 };
 
 // Hands the material's textures to the target: the base part's first, then the texture at +0xc0 as slot 3; then flag 0x40 of that texture is cleared.
-void FaceMaterialTextures::BSLightingShaderMaterialDismemberment_OnLoadTextureSet(MaterialTextureTarget* a_target)
+void BSLightingShaderMaterialDismemberment::BSLightingShaderMaterialDismemberment_OnLoadTextureSet(BSTextureSet* a_target)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures(a_target);
 	a_target->Unk2B(3, &m_objectC0, 0);
@@ -6492,7 +6492,7 @@ struct CountedCopyBase
 
 // The object the material's textures are handed to (its type is not known): only the virtuals at slots 0x2a and
 // 0x2b (0x150, 0x158) are used by the material classes.
-class MaterialTextureTarget
+class BSTextureSet
 {
 public:
 	virtual void Unk00();
@@ -6561,17 +6561,17 @@ struct MaterialTextureNames
 
 // A BSLightingShaderMaterialFace as this method sees it: the base material part (its own method
 // BSLightingShaderMaterialBase_LoadBaseTextures_BSResource loads the base textures), then the texture pointer at +0xc0.
-struct FaceMaterialLoad : CountedCopyBase
+struct BSLightingShaderMaterialDismemberment : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
-	void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names);
-	void BSLightingShaderMaterialDismemberment_OnLoadTextureSet_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names);
+	void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names);
+	void BSLightingShaderMaterialDismemberment_OnLoadTextureSet_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names);
 };
 
 // Loads the material's textures through the target: the base part's first, then the texture at +0xc0 from the
 // name of slot 3; then flag 0x40 of that texture is cleared.
-void FaceMaterialLoad::BSLightingShaderMaterialDismemberment_OnLoadTextureSet_BSResource(MaterialTextureTarget* a_target, MaterialTextureNames* a_names)
+void BSLightingShaderMaterialDismemberment::BSLightingShaderMaterialDismemberment_OnLoadTextureSet_BSResource(BSTextureSet* a_target, MaterialTextureNames* a_names)
 {
 	BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(a_target, a_names);
 	a_target->Unk2A(&a_names->m_unk18, 3, &m_objectC0, false);
@@ -6674,17 +6674,17 @@ extern NiRefObject* BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 
 // A BSLightingShaderMaterialFace: the base material part (built by BSLightingShaderMaterialBase_ctor), then one counted
 // texture pointer at +0xc0.
-struct FaceMaterialCtor : CountedCopyBase
+struct BSLightingShaderMaterialFace : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
 	void BSLightingShaderMaterialBase_ctor();
-	FaceMaterialCtor* BSLightingShaderMaterialFace_ctor();
+	BSLightingShaderMaterialFace* BSLightingShaderMaterialFace_ctor();
 };
 
 // The constructor written out: builds the base part, installs the class's vtable, then points the texture at +0xc0
 // at the default texture, raising its count.
-FaceMaterialCtor* FaceMaterialCtor::BSLightingShaderMaterialFace_ctor()
+BSLightingShaderMaterialFace* BSLightingShaderMaterialFace::BSLightingShaderMaterialFace_ctor()
 {
 	BSLightingShaderMaterialBase_ctor();
 	m_unk00 = &BSLightingShaderMaterialFace_vftable;
@@ -6790,7 +6790,7 @@ extern void* BSLightingShaderMaterialFace_vftable;
 
 // A BSLightingShaderMaterialFace: the base material part (torn down by BSLightingShaderMaterialBase_dtor), then one counted texture
 // pointer at +0xc0.
-struct FaceMaterial : CountedCopyBase
+struct BSLightingShaderMaterialFace : CountedCopyBase
 {
 	NiPointerAssign<NiRefObject> m_objectC0;  // c0
 
@@ -6800,7 +6800,7 @@ struct FaceMaterial : CountedCopyBase
 
 // The destructor written out: installs the class's vtable, sets the pointer at +0xc0 to null, runs its destructor,
 // then the base part's teardown (its result returned).
-void* FaceMaterial::BSLightingShaderMaterialFace_dtor()
+void* BSLightingShaderMaterialFace::BSLightingShaderMaterialFace_dtor()
 {
 	m_unk00 = &BSLightingShaderMaterialFace_vftable;
 	NiRefObject* old = m_objectC0.m_object;
@@ -7043,7 +7043,7 @@ void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* a_hash, const char* a_
 
 // A BSLightingShaderMaterialFace as this method sees it: the base material part (its own hash
 // BSLightingShaderMaterialBase_ComputeCRC32), the texture set at +0x78 in it.
-struct FaceMaterialHash : CountedCopyBase
+struct BSLightingShaderMaterialFace : CountedCopyBase
 {
 	unsigned int BSLightingShaderMaterialBase_ComputeCRC32();
 	unsigned int BSLightingShaderMaterialFace_ComputeCRC32();
@@ -7051,7 +7051,7 @@ struct FaceMaterialHash : CountedCopyBase
 
 // The material's hash: the base part's, then folded with the name of the texture set's slot 5 when there is a
 // texture set.
-unsigned int FaceMaterialHash::BSLightingShaderMaterialFace_ComputeCRC32()
+unsigned int BSLightingShaderMaterialFace::BSLightingShaderMaterialFace_ComputeCRC32()
 {
 	unsigned int hash = BSLightingShaderMaterialBase_ComputeCRC32();
 	if (m_object78.m_object) {
@@ -7147,7 +7147,7 @@ struct CountedCopyBase
 
 
 // A derived part with one counted pointer at +0xc0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0E : CountedCopyBase
+struct BSLightingShaderMaterialFace : CountedCopyBase
 {
 	NiPointer<NiRefObject> m_objectC0;  // c0
 
@@ -7157,7 +7157,7 @@ struct CountedResetC0E : CountedCopyBase
 
 // Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets the counted pointer at +0xc0 to null, releasing what it
 // held (store before release; the count's decrement and the deletion at zero written out).
-void CountedResetC0E::BSLightingShaderMaterialFace_ClearTextures()
+void BSLightingShaderMaterialFace::BSLightingShaderMaterialFace_ClearTextures()
 {
 	BSLightingShaderMaterialBase_ClearTextures();
 	NiRefObject* old = m_objectC0.m_object;
@@ -7298,13 +7298,13 @@ void BSLightingShaderMaterialFace_OnLoadTextureSet(uint8_t* self, uint8_t* apTex
 
 // @f4 0x1428296e0
 namespace ns_BSLightingShaderMaterialFace_OnLoadTextureSet_BSResource {
-struct Object;
-struct Object2;
+struct BSTextureSet;
+struct BSLightingShaderMaterialFace;
 struct Object3;
-struct Object4;
+struct NiTexture;
 struct Object5;
 
-struct Object
+struct BSTextureSet
 {
     virtual void vf0();
     virtual void vf1();
@@ -7352,7 +7352,7 @@ struct Object
     virtual void vf43(int, void*, unsigned char);
 };
 
-struct Object2
+struct BSLightingShaderMaterialFace
 {
     uint8_t pad0[0x48];
     unsigned char m48;
@@ -7361,7 +7361,7 @@ struct Object2
     uint8_t pad51[0x7];
     unsigned char m58;
     uint8_t pad59[0x7];
-    Object4* m60;
+    NiTexture* spSmoothnessSpecMaskTexture;
     unsigned char m68;
     uint8_t pad69[0x57];
     unsigned char mc0;
@@ -7373,11 +7373,11 @@ struct Object3
     int m8;
 };
 
-struct Object4
+struct NiTexture
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object5
@@ -7386,31 +7386,31 @@ struct Object5
     unsigned char m28;
 };
 
-extern Object4* BSGraphics_gState_pDefaultTextureWhite_m_pObject;
-extern Object4* BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+extern NiTexture* BSGraphics_gState_pDefaultTextureWhite_m_pObject;
+extern NiTexture* BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 
-void BSLightingShaderMaterialFace_OnLoadTextureSet_BSResource(Object2* apArg1, Object* apArg2, Object5* apArg3)
+void BSLightingShaderMaterialFace_OnLoadTextureSet_BSResource(BSLightingShaderMaterialFace* apArg1, BSTextureSet* apArg2, Object5* apArg3)
 {
     apArg2->vf43(0, &apArg1->m48, 1);
     apArg2->vf43(1, &apArg1->m50, 0);
     apArg2->vf43(2, &apArg1->m58, 0);
-    apArg2->vf43(7, &apArg1->m60, 0);
+    apArg2->vf43(7, &apArg1->spSmoothnessSpecMaskTexture, 0);
     apArg2->vf43(3, &apArg1->m68, 1);
 
-    Object4* oldTexture = apArg1->m60;
+    NiTexture* oldTexture = apArg1->spSmoothnessSpecMaskTexture;
     if (oldTexture == BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)
     {
-        Object4* newTexture = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
+        NiTexture* newTexture = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
         if (oldTexture != newTexture)
         {
             if (newTexture != 0)
             {
-                _InterlockedIncrement((long*)&newTexture->m8);
+                _InterlockedIncrement((long*)&newTexture->m_uiRefCount);
             }
-            apArg1->m60 = newTexture;
+            apArg1->spSmoothnessSpecMaskTexture = newTexture;
             if (oldTexture != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&oldTexture->m8);
+                long count0 = _InterlockedDecrement((long*)&oldTexture->m_uiRefCount);
                 if (count0 == 0)
                 {
                     oldTexture->vf1();
@@ -7425,7 +7425,7 @@ void BSLightingShaderMaterialFace_OnLoadTextureSet_BSResource(Object2* apArg1, O
 
 // @f4 0x1428297f0
 namespace ns_BSLightingShaderMaterialSkinTint_ctor {
-struct Object
+struct BSLightingShaderMaterialSkinTint
 {
 	void** pVtable;
 	char pad08[0xb8];
@@ -7433,9 +7433,9 @@ struct Object
 	unsigned __int64 uc8;
 };
 extern void* BSLightingShaderMaterialSkinTint_vftable[];
-void BSLightingShaderMaterialBase_ctor(Object* apThis);
+void BSLightingShaderMaterialBase_ctor(BSLightingShaderMaterialSkinTint* apThis);
 
-Object* BSLightingShaderMaterialSkinTint_ctor(Object* apThis)
+BSLightingShaderMaterialSkinTint* BSLightingShaderMaterialSkinTint_ctor(BSLightingShaderMaterialSkinTint* apThis)
 {
 	BSLightingShaderMaterialBase_ctor(apThis);
 	apThis->pVtable = BSLightingShaderMaterialSkinTint_vftable;
@@ -7447,13 +7447,13 @@ Object* BSLightingShaderMaterialSkinTint_ctor(Object* apThis)
 
 // @f4 0x142829830
 namespace ns_BSLightingShaderMaterialSkinTint_dtor {
-struct Obj {
+struct BSLightingShaderMaterialSkinTint {
     void* m_value;
 };
 
 extern "C" char BSLightingShaderMaterialSkinTint_vftable;
-extern "C" void BSLightingShaderMaterialBase_dtor(Obj*);
-void BSLightingShaderMaterialSkinTint_dtor(Obj* self) { self->m_value = &BSLightingShaderMaterialSkinTint_vftable; BSLightingShaderMaterialBase_dtor(self); }
+extern "C" void BSLightingShaderMaterialBase_dtor(BSLightingShaderMaterialSkinTint*);
+void BSLightingShaderMaterialSkinTint_dtor(BSLightingShaderMaterialSkinTint* self) { self->m_value = &BSLightingShaderMaterialSkinTint_vftable; BSLightingShaderMaterialBase_dtor(self); }
 }   // namespace ns_BSLightingShaderMaterialSkinTint_dtor
 
 // @f4 0x142829850
@@ -7501,16 +7501,16 @@ BSLightingShaderMaterialSkinTint* BSLightingShaderMaterialSkinTint_Create()
 
 // @f4 0x1428298d0
 namespace ns_BSLightingShaderMaterialSkinTint_CopyMembers {
-struct SkinTintColor {
-    float red;
-    float green;
-    float blue;
-    float alpha;
+struct NiColorA {
+    float r;
+    float g;
+    float b;
+    float a;
 };
 
 struct BSLightingShaderMaterialSkinTint {
     char unknown[0xc0];
-    SkinTintColor tintColor;
+    NiColorA tintColor;
 
     void CopyMembers(const BSLightingShaderMaterialSkinTint& source);
 };
@@ -7527,7 +7527,7 @@ void BSLightingShaderMaterialSkinTint::CopyMembers(const BSLightingShaderMateria
 
 // @f4 0x142829930
 namespace ns_BSLightingShaderMaterialSkinTint_ComputeCRC32 {
-struct Object {
+struct BSLightingShaderMaterialSkinTint {
     char pad00[0xc0];
     char key[0x10];  // C0
 };
@@ -7535,7 +7535,7 @@ uint32_t BSLightingShaderMaterialBase_ComputeCRC32(void* object);
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);
 
 // Checksum of the 16-byte key at +0xc0, seeded with BSLightingShaderMaterialBase_ComputeCRC32's value.
-uint32_t BSLightingShaderMaterialSkinTint_ComputeCRC32(Object* object)
+uint32_t BSLightingShaderMaterialSkinTint_ComputeCRC32(BSLightingShaderMaterialSkinTint* object)
 {
     uint32_t result;
     BSCRC32_GenerateCRC(&result, object->key, 0x10, BSLightingShaderMaterialBase_ComputeCRC32(object));
@@ -7549,19 +7549,19 @@ int BSLightingShaderMaterialSkinTint_GetFeature(void* self) { return 5; }
 // @f4 0x142829980
 namespace ns_BSLightingShaderMaterialSkinTint_SaveBinary {
 struct NiStream;
-struct ColorChannels { float red, green, blue; };
+struct NiColorA { float red, green, blue; };
 
-struct SkinTintMaterial {
+struct BSLightingShaderMaterialSkinTint {
     char base[0xC0];
-    ColorChannels tint;
+    NiColorA kTintColor;
 };
 
-void BSLightingShaderMaterialBase_SaveBinary(SkinTintMaterial* material, NiStream* stream);
-void NiColorA_SaveBinary(const ColorChannels* tint, NiStream* stream);
+void BSLightingShaderMaterialBase_SaveBinary(BSLightingShaderMaterialSkinTint* material, NiStream* stream);
+void NiColorA_SaveBinary(const NiColorA* tint, NiStream* stream);
 
-void BSLightingShaderMaterialSkinTint_SaveBinary(SkinTintMaterial* material, NiStream* stream) {
+void BSLightingShaderMaterialSkinTint_SaveBinary(BSLightingShaderMaterialSkinTint* material, NiStream* stream) {
     BSLightingShaderMaterialBase_SaveBinary(material, stream);
-    NiColorA_SaveBinary(&material->tint, stream);
+    NiColorA_SaveBinary(&material->kTintColor, stream);
 }
 }   // namespace ns_BSLightingShaderMaterialSkinTint_SaveBinary
 
@@ -7569,51 +7569,51 @@ void BSLightingShaderMaterialSkinTint_SaveBinary(SkinTintMaterial* material, NiS
 namespace ns_BSLightingShaderMaterialSkinTint_LoadBinary {
 struct NiStream;
 
-struct SkinTintColor {
-    float red;
-    float green;
-    float blue;
+struct NiColorA {
+    float r;
+    float g;
+    float b;
 };
 
-struct SkinTintMaterial {
+struct BSLightingShaderMaterialSkinTint {
     char base[0xc0];
-    SkinTintColor tint;
+    NiColorA kTintColor;
 };
 
-extern void BSLightingShaderMaterialBase_LoadBinary(SkinTintMaterial*, NiStream*);
-extern void NiColorA_LoadBinary(SkinTintColor*, NiStream*);
+extern void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialSkinTint*, NiStream*);
+extern void NiColorA_LoadBinary(NiColorA*, NiStream*);
 
-void BSLightingShaderMaterialSkinTint_LoadBinary(SkinTintMaterial* material, NiStream* stream)
+void BSLightingShaderMaterialSkinTint_LoadBinary(BSLightingShaderMaterialSkinTint* material, NiStream* stream)
 {
     BSLightingShaderMaterialBase_LoadBinary(material, stream);
-    NiColorA_LoadBinary(&material->tint, stream);
+    NiColorA_LoadBinary(&material->kTintColor, stream);
 }
 }   // namespace ns_BSLightingShaderMaterialSkinTint_LoadBinary
 
 // @f4 0x142829a00
 namespace ns_BSLightingShaderMaterialHairTint_ctor {
-struct HairTintMaterial
+struct BSLightingShaderMaterialHairTint
 {
     const void* dispatch;
     uint8_t baseMaterial[0xb8];
-    float tintRed;
-    float tintGreen;
-    float tintBlue;
+    float kTintColor_r;
+    float kTintColor_g;
+    float kTintColor_b;
 };
 
 extern const void* BSLightingShaderMaterialHairTint_vftable[];
 extern const float NiColor_WHITE;
 extern const float NiColor_WHITE_g;
 extern const float NiColor_WHITE_b;
-void BSLightingShaderMaterialBase_ctor(HairTintMaterial* material);
+void BSLightingShaderMaterialBase_ctor(BSLightingShaderMaterialHairTint* material);
 
-HairTintMaterial* BSLightingShaderMaterialHairTint_ctor(HairTintMaterial* material)
+BSLightingShaderMaterialHairTint* BSLightingShaderMaterialHairTint_ctor(BSLightingShaderMaterialHairTint* material)
 {
     BSLightingShaderMaterialBase_ctor(material);
     material->dispatch = BSLightingShaderMaterialHairTint_vftable;
-    memcpy(&material->tintRed, &NiColor_WHITE, sizeof(float));
-    memcpy(&material->tintGreen, &NiColor_WHITE_g, sizeof(float));
-    memcpy(&material->tintBlue, &NiColor_WHITE_b, sizeof(float));
+    memcpy(&material->kTintColor_r, &NiColor_WHITE, sizeof(float));
+    memcpy(&material->kTintColor_g, &NiColor_WHITE_g, sizeof(float));
+    memcpy(&material->kTintColor_b, &NiColor_WHITE_b, sizeof(float));
     return material;
 }
 }   // namespace ns_BSLightingShaderMaterialHairTint_ctor
@@ -7862,10 +7862,10 @@ struct TextureRef {
 };
 extern TextureRef BSGraphics_gState_pDefaultTextureNormalMap_m_pObject, BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
 extern float BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecScale, BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecPowerScale, BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_SpecMin, BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_EnvMapScale, BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_FresnelPower, BSLightingShaderMaterialLandscape_fCachedDefaultLandscape_WetnessControl_Metalness;
-struct TerrainColor {
+struct NiColorA {
     float r, g, b, a;
 };
-extern TerrainColor NiColorA_WHITE;
+extern NiColorA NiColorA_WHITE;
 
 struct __declspec(novtable) BSShaderMaterial {
     virtual ~BSShaderMaterial() {}
@@ -7894,7 +7894,7 @@ struct BSLightingShaderMaterialLandscape : BSLightingShaderMaterialBase {
     float layerWetness[6][3];
     unsigned layerCount;
     TextureRef diffuse[3], normal[3], masks[3], detail, noise, blend;
-    TerrainColor terrainColor;
+    NiColorA terrainColor;
     void* terrainData;
     unsigned terrainFlags;
 };
@@ -7935,43 +7935,43 @@ BSLightingShaderMaterialLandscape::BSLightingShaderMaterialLandscape()
 namespace ns_BSLightingShaderMaterialLandscape_dtor {
 extern "C" void BSLightingShaderMaterialBase_dtor(void* self);
 
-struct RefObject
+struct NiTexture
 {
     virtual void unk00();
     virtual void Release();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct BSLightingShaderMaterialLandscape
 {
     virtual ~BSLightingShaderMaterialLandscape();
     unsigned char pad08[0x108];
-    RefObject* diffuse[3];
-    RefObject* normal[3];
-    RefObject* smoothSpec[3];
-    RefObject* lodBlend;
-    RefObject* noise;
-    RefObject* detailNormal;
+    NiTexture* diffuse[3];
+    NiTexture* normal[3];
+    NiTexture* smoothSpec[3];
+    NiTexture* lodBlend;
+    NiTexture* noise;
+    NiTexture* detailNormal;
     unsigned char pad170[0x20];
 };
 
-static inline void ClearRef(RefObject*& slot)
+static inline void ClearRef(NiTexture*& slot)
 {
-    RefObject* object = slot;
+    NiTexture* object = slot;
     if (object)
     {
         slot = 0;
-        long r = _InterlockedDecrement(&object->refCount);
+        long r = _InterlockedDecrement(&object->m_uiRefCount);
         if (!r)
             object->Release();
     }
 }
 
-static inline void ReleaseRef(RefObject* object)
+static inline void ReleaseRef(NiTexture* object)
 {
     if (object)
     {
-        long r = _InterlockedDecrement(&object->refCount);
+        long r = _InterlockedDecrement(&object->m_uiRefCount);
         if (!r)
             object->Release();
     }
@@ -7980,7 +7980,7 @@ static inline void ReleaseRef(RefObject* object)
 // src: PC_PDB_2019 0x142829ea0
 BSLightingShaderMaterialLandscape::~BSLightingShaderMaterialLandscape()
 {
-    RefObject** p = normal;
+    NiTexture** p = normal;
     for (size_t index = 3; index != 0; --index)
     {
         ClearRef(p[-3]);
@@ -7995,21 +7995,21 @@ BSLightingShaderMaterialLandscape::~BSLightingShaderMaterialLandscape()
     ReleaseRef(noise);
     ReleaseRef(lodBlend);
 
-    RefObject** q = &lodBlend;
+    NiTexture** q = &lodBlend;
     int count = 2;
     do {
         --q;
         ReleaseRef(q[0]);
     } while (--count >= 0);
 
-    RefObject** r = smoothSpec;
+    NiTexture** r = smoothSpec;
     count = 2;
     do {
         --r;
         ReleaseRef(r[0]);
     } while (--count >= 0);
 
-    RefObject** s = normal;
+    NiTexture** s = normal;
     count = 2;
     do {
         --s;
@@ -8022,21 +8022,21 @@ BSLightingShaderMaterialLandscape::~BSLightingShaderMaterialLandscape()
 
 // @f4 0x14282a020
 namespace ns_BSLightingShaderMaterialLandscape_Create {
-struct LandscapeMaterial {
+struct BSShaderMaterial {
     char data[0x190];
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned int*);
-extern LandscapeMaterial* BSLightingShaderMaterialLandscape_ctor(void*);
+extern BSShaderMaterial* BSLightingShaderMaterialLandscape_ctor(void*);
 
-LandscapeMaterial* BSLightingShaderMaterialLandscape_Create(const LandscapeMaterial*)
+BSShaderMaterial* BSLightingShaderMaterialLandscape_Create(const BSShaderMaterial*)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(LandscapeMaterial), 0, false);
+    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(BSShaderMaterial), 0, false);
     if (memory)
         return BSLightingShaderMaterialLandscape_ctor(memory);
     return NULL;
@@ -8107,21 +8107,21 @@ void BSLightingShaderMaterialLandscape::CopyMembers(const BSShaderMaterial *apSo
 
 // @f4 0x14282a240
 namespace ns_BSLightingShaderMaterialLandscape_ClearTextures {
-struct Object;
+struct BSLightingShaderMaterialLandscape;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiTexture;
 struct Object7;
 
-struct Object
+struct BSLightingShaderMaterialLandscape
 {
     uint8_t pad0[0x128];
     unsigned char m128; // +0x128
     uint8_t pad129[0x2f];
-    Object6* m158; // +0x158
-    Object7* m160; // +0x160
+    NiTexture* spLandscapeLODBlendTexture; // +0x158
+    Object7* spLandscapeNoiseTexture; // +0x160
 };
 
 struct Object2
@@ -8154,11 +8154,11 @@ struct Object5
     int m8; // +0x8
 };
 
-struct Object6
+struct NiTexture
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object7
@@ -8171,7 +8171,7 @@ struct Object7
 
 void BSLightingShaderMaterialBase_ClearTextures(void*);
 
-void BSLightingShaderMaterialLandscape_ClearTextures(Object* apArg1)
+void BSLightingShaderMaterialLandscape_ClearTextures(BSLightingShaderMaterialLandscape* apArg1)
 {
     BSLightingShaderMaterialBase_ClearTextures(apArg1);
     Object2* cur = (Object2*)&apArg1->m128;
@@ -8209,19 +8209,19 @@ void BSLightingShaderMaterialLandscape_ClearTextures(Object* apArg1)
         cur = (Object2*)((uint8_t*)cur + 0x8);
         cur2 = cur2 - 1;
     } while ((cur2) != 0);
-    if (apArg1->m158 != 0)
+    if (apArg1->spLandscapeLODBlendTexture != 0)
     {
-        Object6* value6 = apArg1->m158;
-        apArg1->m158 = 0;
-        if (_InterlockedDecrement((long*)&value6->m8) == 0)
+        NiTexture* value6 = apArg1->spLandscapeLODBlendTexture;
+        apArg1->spLandscapeLODBlendTexture = 0;
+        if (_InterlockedDecrement((long*)&value6->m_uiRefCount) == 0)
         {
             value6->vf1();
         }
     }
-    if (apArg1->m160 != 0)
+    if (apArg1->spLandscapeNoiseTexture != 0)
     {
-        Object7* value7 = apArg1->m160;
-        apArg1->m160 = 0;
+        Object7* value7 = apArg1->spLandscapeNoiseTexture;
+        apArg1->spLandscapeNoiseTexture = 0;
         if (_InterlockedDecrement((long*)&value7->m8) == 0)
         {
             value7->vf1();
@@ -8503,7 +8503,7 @@ extern void* BSLightingShaderMaterialLODLandscape_vftable;
 
 // A BSLightingShaderMaterialLODLandscape: the base material part (torn down by BSLightingShaderMaterialBase_dtor), then four counted
 // texture pointers at +0xc0 to +0xd8.
-struct LODLandscapeMaterial : CountedCopyBase
+struct BSLightingShaderMaterialLODLandscape : CountedCopyBase
 {
 	NiPointerAssign<NiRefObject> m_objectC0;  // c0
 	NiPointerAssign<NiRefObject> m_objectC8;  // c8
@@ -8516,7 +8516,7 @@ struct LODLandscapeMaterial : CountedCopyBase
 
 // The destructor written out: installs the class's vtable, sets the pointers at +0xc0, +0xc8, +0xd0 to null, runs
 // the four pointers' destructors last to first, then the base part's teardown.
-void LODLandscapeMaterial::BSLightingShaderMaterialLODLandscape_dtor()
+void BSLightingShaderMaterialLODLandscape::BSLightingShaderMaterialLODLandscape_dtor()
 {
 	m_unk00 = &BSLightingShaderMaterialLODLandscape_vftable;
 	m_objectC0 = 0;
@@ -8739,7 +8739,7 @@ public:
 };
 
 // A derived part with three counted pointers at +0xc0, +0xc8 and +0xd0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0D0 : CountedCopyBase
+struct BSLightingShaderMaterialLODLandscape : CountedCopyBase
 {
 	NiPointerAssign<NiRefObject> m_objectC0;  // c0
 	NiPointerAssign<NiRefObject> m_objectC8;  // c8
@@ -8751,7 +8751,7 @@ struct CountedResetC0D0 : CountedCopyBase
 
 // Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets each counted pointer at +0xc0, +0xc8, +0xd0 to null,
 // releasing what it held (store before release).
-void CountedResetC0D0::BSLightingShaderMaterialLODLandscape_ClearTextures()
+void BSLightingShaderMaterialLODLandscape::BSLightingShaderMaterialLODLandscape_ClearTextures()
 {
 	BSLightingShaderMaterialBase_ClearTextures();
 	m_objectC0 = 0;
@@ -8845,7 +8845,7 @@ int BSLightingShaderMaterialLODLandscape_GetFeature(void* self) { return 18; }
 
 // @f4 0x14282a8f0
 namespace ns_BSLightingShaderMaterialSnow_ctor {
-struct SnowMaterial
+struct BSLightingShaderMaterialSnow
 {
     const void* dispatch;
     uint8_t baseMaterial[0xb8];
@@ -8857,9 +8857,9 @@ extern uint32_t NiColorA_WHITE;
 extern uint32_t NiColorA_WHITE_g;
 extern uint32_t NiColorA_WHITE_b;
 extern uint32_t NiColorA_WHITE_a;
-void BSLightingShaderMaterialBase_ctor(SnowMaterial* material);
+void BSLightingShaderMaterialBase_ctor(BSLightingShaderMaterialSnow* material);
 
-SnowMaterial* BSLightingShaderMaterialSnow_ctor(SnowMaterial* material)
+BSLightingShaderMaterialSnow* BSLightingShaderMaterialSnow_ctor(BSLightingShaderMaterialSnow* material)
 {
     BSLightingShaderMaterialBase_ctor(material);
     material->dispatch = BSLightingShaderMaterialSnow_vftable;
@@ -8955,7 +8955,7 @@ void BSLightingShaderMaterialSnow::CopyMembers(const BSLightingShaderMaterialSno
 
 // @f4 0x14282aa50
 namespace ns_BSLightingShaderMaterialSnow_ComputeCRC32 {
-struct Object {
+struct BSLightingShaderMaterialSnow {
     char pad00[0xc0];
     char key[0x10];  // C0
 };
@@ -8963,7 +8963,7 @@ uint32_t BSLightingShaderMaterialBase_ComputeCRC32(void* object);
 void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);
 
 // Checksum of the 16-byte key at +0xc0, seeded with BSLightingShaderMaterialBase_ComputeCRC32's value.
-uint32_t BSLightingShaderMaterialSnow_ComputeCRC32(Object* object)
+uint32_t BSLightingShaderMaterialSnow_ComputeCRC32(BSLightingShaderMaterialSnow* object)
 {
     uint32_t result;
     BSCRC32_GenerateCRC(&result, object->key, 0x10, BSLightingShaderMaterialBase_ComputeCRC32(object));
@@ -8977,10 +8977,10 @@ int BSLightingShaderMaterialSnow_GetFeature(void* self) { return 14; }
 // @f4 0x14282aaa0
 namespace ns_BSLightingShaderMaterialSnow_SaveBinary {
 
-struct SnowColor {
-    float red;
-    float green;
-    float blue;
+struct NiColorA {
+    float r;
+    float g;
+    float b;
 };
 
 // src: RTTI and SaveBinary symbol
@@ -8990,16 +8990,16 @@ public:
     char base[0xc0];
 };
 
-struct SnowMaterial : BSLightingShaderMaterial {
-    SnowColor tint;
+struct BSLightingShaderMaterialSnow : BSLightingShaderMaterial {
+    NiColorA kSparkleParams;
 };
 
-extern void NiColorA_SaveBinary(const SnowColor* color, NiStream* stream);
+extern void NiColorA_SaveBinary(const NiColorA* color, NiStream* stream);
 
-void BSLightingShaderMaterialSnow_SaveBinary(SnowMaterial* material, NiStream* stream)
+void BSLightingShaderMaterialSnow_SaveBinary(BSLightingShaderMaterialSnow* material, NiStream* stream)
 {
     material->SaveBinary(stream);
-    NiColorA_SaveBinary(&material->tint, stream);
+    NiColorA_SaveBinary(&material->kSparkleParams, stream);
 }
 }   // namespace ns_BSLightingShaderMaterialSnow_SaveBinary
 
@@ -9007,22 +9007,22 @@ void BSLightingShaderMaterialSnow_SaveBinary(SnowMaterial* material, NiStream* s
 namespace ns_BSLightingShaderMaterialSnow_LoadBinary {
 struct SnowMaterialStream;
 
-struct SnowColor {
-    float red;
-    float green;
-    float blue;
-    float alpha;
+struct NiColorA {
+    float r;
+    float g;
+    float b;
+    float a;
 };
 
 struct BSLightingShaderMaterialSnow {
     char unknown[0xc0];
-    SnowColor color;
+    NiColorA color;
 
     void LoadBinary(SnowMaterialStream* stream);
 };
 
 void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialSnow* material, SnowMaterialStream* stream);
-void NiColorA_LoadBinary(SnowColor* color, SnowMaterialStream* stream);
+void NiColorA_LoadBinary(NiColorA* color, SnowMaterialStream* stream);
 
 void BSLightingShaderMaterialSnow::LoadBinary(SnowMaterialStream* stream)
 {
@@ -9182,7 +9182,7 @@ extern void* BSLightingShaderMaterialMultiLayerParallax_vftable;
 
 // A BSLightingShaderMaterialMultiLayerParallax: the base material part (torn down by BSLightingShaderMaterialBase_dtor), then three
 // counted texture pointers at +0xc0 to +0xd0.
-struct MultiLayerParallaxMaterial : CountedCopyBase
+struct BSLightingShaderMaterialMultiLayerParallax : CountedCopyBase
 {
 	NiPointerAssign<NiRefObject> m_objectC0;  // c0
 	NiPointerAssign<NiRefObject> m_objectC8;  // c8
@@ -9194,7 +9194,7 @@ struct MultiLayerParallaxMaterial : CountedCopyBase
 
 // The destructor written out: installs the class's vtable, sets the pointers at +0xc0, +0xc8, +0xd0 to null, runs
 // the three pointers' destructors last to first, then the base part's teardown.
-void MultiLayerParallaxMaterial::BSLightingShaderMaterialMultiLayerParallax_dtor()
+void BSLightingShaderMaterialMultiLayerParallax::BSLightingShaderMaterialMultiLayerParallax_dtor()
 {
 	m_unk00 = &BSLightingShaderMaterialMultiLayerParallax_vftable;
 	m_objectC0 = 0;
@@ -9235,19 +9235,19 @@ struct BSLightingShaderMaterialMultiLayerParallax;
 
 void BSLightingShaderMaterialBase_CopyMembers(BSLightingShaderMaterialMultiLayerParallax* apThis);
 
-struct RefCounted
+struct NiTexture
 {
     virtual void Unknown() = 0;
     virtual void Release() = 0;
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct BSShaderMaterial
 {
     uint8_t pad0[0xc0];
-    RefCounted* spTexture0;
-    RefCounted* spTexture1;
-    RefCounted* spTexture2;
+    NiTexture* spTexture0;
+    NiTexture* spTexture1;
+    NiTexture* spTexture2;
     uint32_t valueD8;
     uint32_t valueDC;
     uint32_t valueE0;
@@ -9260,9 +9260,9 @@ struct BSLightingShaderMaterialMultiLayerParallax
     virtual void CopyMembers(const BSShaderMaterial* apSource);
 
     uint8_t pad8[0xb8];
-    RefCounted* spTexture0;
-    RefCounted* spTexture1;
-    RefCounted* spTexture2;
+    NiTexture* spTexture0;
+    NiTexture* spTexture1;
+    NiTexture* spTexture2;
     uint32_t valueD8;
     uint32_t valueDC;
     uint32_t valueE0;
@@ -9270,21 +9270,21 @@ struct BSLightingShaderMaterialMultiLayerParallax
     uint32_t valueE8;
 };
 
-static inline void AssignSmartPointer(RefCounted*& apDest, RefCounted* const& arSource)
+static inline void AssignSmartPointer(NiTexture*& apDest, NiTexture* const& arSource)
 {
-    RefCounted* oldPtr = apDest;
-    RefCounted* newPtr = arSource;
+    NiTexture* oldPtr = apDest;
+    NiTexture* newPtr = arSource;
 
     if (oldPtr != newPtr)
     {
         if (newPtr != 0)
-            _InterlockedIncrement(&newPtr->refCount);
+            _InterlockedIncrement(&newPtr->m_uiRefCount);
 
         apDest = newPtr;
 
         if (oldPtr != 0)
         {
-            long count0 = _InterlockedDecrement(&oldPtr->refCount);
+            long count0 = _InterlockedDecrement(&oldPtr->m_uiRefCount);
             if (count0 == 0)
                 oldPtr->Release();
         }
@@ -9558,7 +9558,7 @@ public:
 };
 
 // A derived part with three counted pointers at +0xc0, +0xc8 and +0xd0; BSLightingShaderMaterialBase_ClearTextures resets the base part.
-struct CountedResetC0D0B : CountedCopyBase
+struct BSLightingShaderMaterialMultiLayerParallax : CountedCopyBase
 {
 	NiPointerAssign<NiRefObject> m_objectC0;  // c0
 	NiPointerAssign<NiRefObject> m_objectC8;  // c8
@@ -9570,7 +9570,7 @@ struct CountedResetC0D0B : CountedCopyBase
 
 // Resets the base part through BSLightingShaderMaterialBase_ClearTextures, then sets each counted pointer at +0xc0, +0xc8, +0xd0 to null,
 // releasing what it held (store before release).
-void CountedResetC0D0B::BSLightingShaderMaterialMultiLayerParallax_ClearTextures()
+void BSLightingShaderMaterialMultiLayerParallax::BSLightingShaderMaterialMultiLayerParallax_ClearTextures()
 {
 	BSLightingShaderMaterialBase_ClearTextures();
 	m_objectC0 = 0;
@@ -9889,7 +9889,7 @@ struct MultiLayerTextureSet {
 class NiTexture;
 
 // src: reasoned layout: the loader the material gets its textures from (slot 42 loads one)
-class MultiLayerTextureLoader {
+class BSTextureSet {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -9937,7 +9937,7 @@ public:
 };
 
 // src: RTTI (.?AVBSLightingShaderMaterialMultiLayerParallax@@, a BSLightingShaderMaterialBase); fields from this function
-struct MultiLayerParallaxMaterialView {
+struct BSLightingShaderMaterialMultiLayerParallax {
     void* vtable;
     void* unk008;
     void* unk010;
@@ -9947,13 +9947,13 @@ struct MultiLayerParallaxMaterialView {
     void* unk030;
     void* unk038;
     void* unk040;
-    void* unk048;
-    void* unk050;
-    void* unk058;
-    void* unk060;
-    void* unk068;
+    void* spDiffuseTexture;
+    void* spNormalTexture;
+    void* spRimSoftLightingTexture;
+    void* spSmoothnessSpecMaskTexture;
+    void* spLookupTexture;
     void* unk070;
-    void* unk078;
+    void* spTextureSet;
     void* unk080;
     void* unk088;
     void* unk090;
@@ -9962,19 +9962,19 @@ struct MultiLayerParallaxMaterialView {
     void* unk0A8;
     void* unk0B0;
     void* unk0B8;
-    NiTexture* unkC0;              // C0 (texture set slot 6)
-    NiTexture* unkC8;              // C8 (texture set slot 4)
+    NiTexture* spLayerTexture;              // C0 (texture set slot 6)
+    NiTexture* spEnvTexture;              // C8 (texture set slot 4)
 };
 
-void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(MultiLayerParallaxMaterialView* material, MultiLayerTextureLoader* loader, MultiLayerTextureSet* textures);  // the base material's version
+void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(BSLightingShaderMaterialMultiLayerParallax* material, BSTextureSet* loader, MultiLayerTextureSet* textures);  // the base material's version
 
 // src: RTTI (slot 15 of BSLightingShaderMaterialMultiLayerParallax's vtable); the function's name is not known. Loads
 // the base material's textures, then the two extra ones (set slots 6 and 4).
-void BSLightingShaderMaterialMultiLayerParallax_OnLoadTextureSet_BSResource(MultiLayerParallaxMaterialView* material, MultiLayerTextureLoader* loader, MultiLayerTextureSet* textures)
+void BSLightingShaderMaterialMultiLayerParallax_OnLoadTextureSet_BSResource(BSLightingShaderMaterialMultiLayerParallax* material, BSTextureSet* loader, MultiLayerTextureSet* textures)
 {
     BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(material, loader, textures);
-    loader->LoadTexture(textures->texture6, 6, &material->unkC0, true);
-    loader->LoadTexture(textures->texture4, 4, &material->unkC8, true);
+    loader->LoadTexture(textures->texture6, 6, &material->spLayerTexture, true);
+    loader->LoadTexture(textures->texture4, 4, &material->spEnvTexture, true);
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_OnLoadTextureSet_BSResource
 
@@ -10214,7 +10214,7 @@ uint32_t BSCRC32_CRC_NiColorA_BSIntToType_16(const void* object, uint32_t seed, 
 
 // @f4 0x14282b780
 namespace ns_NiBinaryStreamLoad_BSGraphics_TextureAddressMode {
-struct Object
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -10222,12 +10222,12 @@ struct Object
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t unknown028(uint64_t value, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_BSGraphics_TextureAddressMode(Object* object, uint64_t value, uint32_t count)
+void NiBinaryStreamLoad_BSGraphics_TextureAddressMode(NiBinaryStream* object, uint64_t value, uint32_t count)
 {
-    object->total += object->unknown028(value, (uint64_t)count << 2);
+    object->m_uiAbsoluteCurrentPos += object->unknown028(value, (uint64_t)count << 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_BSGraphics_TextureAddressMode
 
@@ -10301,15 +10301,15 @@ void NiStreamLoadBinary_BSGraphics_TextureAddressMode(char* apThis, void* apValu
 
 // @f4 0x14282b800
 namespace ns_NiStreamSaveBinary_BSGraphics_TextureAddressMode {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveBinary_BSGraphics_TextureAddressMode(Object* object, void* context)
+void NiStreamSaveBinary_BSGraphics_TextureAddressMode(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -10365,14 +10365,14 @@ extern "C" {
 extern const void* const BSLightingShaderMaterialDismemberment_vftable[];
 }
 
-struct RefCountedHandle
+struct NiTexture
 {
     virtual void unk00();
     virtual void unk08();
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct ShaderMaterial
+struct BSLightingShaderMaterialDismemberment
 {
     const void* const* vtable;
     uint64_t unk08;
@@ -10383,13 +10383,13 @@ struct ShaderMaterial
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t spDiffuseTexture;
+    uint64_t spNormalTexture;
+    uint64_t spRimSoftLightingTexture;
+    uint64_t spSmoothnessSpecMaskTexture;
+    uint64_t spLookupTexture;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t spTextureSet;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
@@ -10398,28 +10398,28 @@ struct ShaderMaterial
     uint64_t unkA8;
     uint64_t unkB0;
     uint64_t unkB8;
-    RefCountedHandle* handle;
+    NiTexture* spDisplacementTexture;
 };
 
-void BSLightingShaderMaterialBase_dtor(ShaderMaterial* object);
+void BSLightingShaderMaterialBase_dtor(BSLightingShaderMaterialDismemberment* object);
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 
-void* BSLightingShaderMaterialDismemberment_scalar_deleting_dtor(ShaderMaterial* object, uint32_t flags)
+void* BSLightingShaderMaterialDismemberment_scalar_deleting_dtor(BSLightingShaderMaterialDismemberment* object, uint32_t flags)
 {
     object->vtable = BSLightingShaderMaterialDismemberment_vftable;
 
-    RefCountedHandle* handle = object->handle;
+    NiTexture* handle = object->spDisplacementTexture;
     if (handle) {
-        object->handle = 0;
-        long count0 = _InterlockedDecrement(&handle->refCount);
+        object->spDisplacementTexture = 0;
+        long count0 = _InterlockedDecrement(&handle->m_uiRefCount);
         if (count0 == 0)
             handle->unk08();
     }
 
-    handle = object->handle;
+    handle = object->spDisplacementTexture;
     if (handle) {
-        if (_InterlockedDecrement(&handle->refCount) == 0)
+        if (_InterlockedDecrement(&handle->m_uiRefCount) == 0)
             handle->unk08();
     }
 
@@ -10488,15 +10488,15 @@ extern const void* const BSLightingShaderMaterialFace_vftable[];
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct RefCountedHandle
+struct NiTexture
 {
     virtual void unk00();
     virtual void unk08();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct MaterialFace
+struct BSLightingShaderMaterialFace
 {
     const void* const* vtable;
     uint64_t unk08;
@@ -10507,13 +10507,13 @@ struct MaterialFace
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t spDiffuseTexture;
+    uint64_t spNormalTexture;
+    uint64_t spRimSoftLightingTexture;
+    uint64_t spSmoothnessSpecMaskTexture;
+    uint64_t spLookupTexture;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t spTextureSet;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
@@ -10522,27 +10522,27 @@ struct MaterialFace
     uint64_t unkA8;
     uint64_t unkB0;
     uint64_t unkB8;
-    RefCountedHandle* unkC0;
+    NiTexture* spWrinklesTexture;
 };
 void BSLightingShaderMaterialBase_dtor(ShaderMaterial*);
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 
-void* BSLightingShaderMaterialFace_scalar_deleting_dtor(MaterialFace* object, uint32_t flags)
+void* BSLightingShaderMaterialFace_scalar_deleting_dtor(BSLightingShaderMaterialFace* object, uint32_t flags)
 {
     object->vtable = BSLightingShaderMaterialFace_vftable;
 
-    RefCountedHandle* handle = object->unkC0;
+    NiTexture* handle = object->spWrinklesTexture;
     if (handle) {
-        object->unkC0 = 0;
-        long count0 = _InterlockedDecrement(&handle->refCount);
+        object->spWrinklesTexture = 0;
+        long count0 = _InterlockedDecrement(&handle->m_uiRefCount);
         if (count0 == 0)
             handle->unk08();
     }
 
-    handle = object->unkC0;
+    handle = object->spWrinklesTexture;
     if (handle) {
-        if (_InterlockedDecrement(&handle->refCount) == 0)
+        if (_InterlockedDecrement(&handle->m_uiRefCount) == 0)
             handle->unk08();
     }
 
@@ -10567,15 +10567,15 @@ extern const void* const BSLightingShaderMaterialGlowmap_vftable[];
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct RefCountedHandle
+struct NiTexture
 {
     virtual void unk00();
     virtual void unk08();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct MaterialObject
+struct BSLightingShaderMaterialGlowmap
 {
     const void* const* vtable;
     uint64_t unk08;
@@ -10586,13 +10586,13 @@ struct MaterialObject
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t spDiffuseTexture;
+    uint64_t spNormalTexture;
+    uint64_t spRimSoftLightingTexture;
+    uint64_t spSmoothnessSpecMaskTexture;
+    uint64_t spLookupTexture;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t spTextureSet;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
@@ -10601,29 +10601,29 @@ struct MaterialObject
     uint64_t unkA8;
     uint64_t unkB0;
     uint64_t unkB8;
-    RefCountedHandle* unkC0;
+    NiTexture* spGlowTexture;
 };
 void BSLightingShaderMaterialBase_dtor(ShaderMaterial*);
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 
-void* BSLightingShaderMaterialGlowmap_scalar_deleting_dtor(MaterialObject* object, uint32_t flags)
+void* BSLightingShaderMaterialGlowmap_scalar_deleting_dtor(BSLightingShaderMaterialGlowmap* object, uint32_t flags)
 {
     object->vtable = BSLightingShaderMaterialGlowmap_vftable;
 
-    RefCountedHandle* first = object->unkC0;
+    NiTexture* first = object->spGlowTexture;
     if (first)
     {
-        object->unkC0 = 0;
-        long count0 = _InterlockedDecrement(&first->refCount);
+        object->spGlowTexture = 0;
+        long count0 = _InterlockedDecrement(&first->m_uiRefCount);
         if (count0 == 0)
             first->unk08();
     }
 
-    RefCountedHandle* second = object->unkC0;
+    NiTexture* second = object->spGlowTexture;
     if (second)
     {
-        if (_InterlockedDecrement(&second->refCount) == 0)
+        if (_InterlockedDecrement(&second->m_uiRefCount) == 0)
             second->unk08();
     }
 
@@ -10741,15 +10741,15 @@ extern const void* const BSLightingShaderMaterialParallax_vftable[];
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct RefCountedHandle
+struct NiTexture
 {
     virtual void unk00();
     virtual void unk08();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct LocalShaderMaterial
+struct BSLightingShaderMaterialParallax
 {
     const void* const* vtable;
     uint64_t unk08;
@@ -10760,13 +10760,13 @@ struct LocalShaderMaterial
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t spDiffuseTexture;
+    uint64_t spNormalTexture;
+    uint64_t spRimSoftLightingTexture;
+    uint64_t spSmoothnessSpecMaskTexture;
+    uint64_t spLookupTexture;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t spTextureSet;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
@@ -10775,27 +10775,27 @@ struct LocalShaderMaterial
     uint64_t unkA8;
     uint64_t unkB0;
     uint64_t unkB8;
-    RefCountedHandle* unkC0;
+    NiTexture* spHeightTexture;
 };
 void BSLightingShaderMaterialBase_dtor(ShaderMaterial*);
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 
-void* BSLightingShaderMaterialParallax_scalar_deleting_dtor(LocalShaderMaterial* object, uint32_t flags)
+void* BSLightingShaderMaterialParallax_scalar_deleting_dtor(BSLightingShaderMaterialParallax* object, uint32_t flags)
 {
     object->vtable = BSLightingShaderMaterialParallax_vftable;
 
-    RefCountedHandle* handle = object->unkC0;
+    NiTexture* handle = object->spHeightTexture;
     if (handle != 0) {
-        object->unkC0 = 0;
-        long count0 = _InterlockedDecrement(&handle->refCount);
+        object->spHeightTexture = 0;
+        long count0 = _InterlockedDecrement(&handle->m_uiRefCount);
         if (count0 == 0)
             handle->unk08();
     }
 
-    handle = object->unkC0;
+    handle = object->spHeightTexture;
     if (handle != 0) {
-        if (_InterlockedDecrement(&handle->refCount) == 0)
+        if (_InterlockedDecrement(&handle->m_uiRefCount) == 0)
             handle->unk08();
     }
 
@@ -10820,15 +10820,15 @@ extern "C" const void* const BSLightingShaderMaterialParallaxOcc_vftable[];
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct RefCountedHandle
+struct NiTexture
 {
     virtual void unk00();
     virtual void unk08();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Object
+struct BSLightingShaderMaterialParallaxOcc
 {
     const void* const* vtable;
     uint64_t unk08;
@@ -10839,13 +10839,13 @@ struct Object
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t spDiffuseTexture;
+    uint64_t spNormalTexture;
+    uint64_t spRimSoftLightingTexture;
+    uint64_t spSmoothnessSpecMaskTexture;
+    uint64_t spLookupTexture;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t spTextureSet;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
@@ -10854,27 +10854,27 @@ struct Object
     uint64_t unkA8;
     uint64_t unkB0;
     uint64_t unkB8;
-    RefCountedHandle* unkC0;
+    NiTexture* spHeightTexture;
 };
 void BSLightingShaderMaterialBase_dtor(ShaderMaterial*);
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 
-void* BSLightingShaderMaterialParallaxOcc_scalar_deleting_dtor(Object* object, uint32_t flags)
+void* BSLightingShaderMaterialParallaxOcc_scalar_deleting_dtor(BSLightingShaderMaterialParallaxOcc* object, uint32_t flags)
 {
     object->vtable = BSLightingShaderMaterialParallaxOcc_vftable;
 
-    RefCountedHandle* previous = object->unkC0;
+    NiTexture* previous = object->spHeightTexture;
     if (previous) {
-        object->unkC0 = 0;
-        long count0 = _InterlockedDecrement(&previous->refCount);
+        object->spHeightTexture = 0;
+        long count0 = _InterlockedDecrement(&previous->m_uiRefCount);
         if (count0 == 0)
             previous->unk08();
     }
 
-    RefCountedHandle* current = object->unkC0;
+    NiTexture* current = object->spHeightTexture;
     if (current) {
-        if (_InterlockedDecrement(&current->refCount) == 0)
+        if (_InterlockedDecrement(&current->m_uiRefCount) == 0)
             current->unk08();
     }
 

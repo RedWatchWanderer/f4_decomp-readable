@@ -120,7 +120,7 @@ bool ActorValue_lambda_4b841932_operator_call(void* unused, Record** recordSlot)
 namespace ns_ActorValue_ctor {
 // The constructed object: two engine arrays, five pointers, then the arrays'
 // helpers are initialised.  src: reasoned name
-struct Constructed {
+struct ActorValue {
     char pad00[0x420];
     BSTArrayHeapAllocator firstAllocator;   // +0x420
     BSTArrayBase firstBase;                 // +0x430
@@ -143,11 +143,11 @@ extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* base);
 
 // Finishes the construction.  src: reasoned name
-extern "C" void ActorValue_RegisterActorValues(Constructed* self);
+extern "C" void ActorValue_RegisterActorValues(ActorValue* self);
 
 // Builds the object with two empty arrays and five null pointers.
 // src: reasoned name
-Constructed* ActorValue_ctor(Constructed* self)
+ActorValue* ActorValue_ctor(ActorValue* self)
 {
     BSTArrayHeapAllocator_ctor(&self->firstAllocator);
     BSTArrayBase_ctor(&self->firstBase);
@@ -787,140 +787,140 @@ enum class ActorValueKind : uint32_t {
     Resource = 9
 };
 
-struct ActorValues {
-    ActorValueInfo* absorbChance;
-    ActorValueInfo* actionPoints;
-    ActorValueInfo* aggression;
-    ActorValueInfo* agility;
-    ActorValueInfo* aimStability;
-    ActorValueInfo* alchemy;
-    ActorValueInfo* animationMult;
-    ActorValueInfo* armorPerks;
-    ActorValueInfo* assistance;
-    ActorValueInfo* attackDamageMult;
-    ActorValueInfo* blindness;
-    ActorValueInfo* block;
-    ActorValueInfo* bloodyMess;
-    ActorValueInfo* bowSpeedBonus;
-    ActorValueInfo* bowStaggerBonus;
-    ActorValueInfo* brainCondition;
-    ActorValueInfo* carryWeight;
-    ActorValueInfo* charisma;
-    ActorValueInfo* combatHealthRegenMult;
-    ActorValueInfo* confidence;
-    ActorValueInfo* critChance;
-    ActorValueInfo* damageResist;
-    ActorValueInfo* deafness;
-    ActorValueInfo* enchanting;
-    ActorValueInfo* endurance;
-    ActorValueInfo* enduranceCondition;
-    ActorValueInfo* experience;
-    ActorValueInfo* health;
-    ActorValueInfo* healRateMult;
-    ActorValueInfo* idleChatterTimeMin;
-    ActorValueInfo* idleChatterTimeMax;
-    ActorValueInfo* ignoreCrippledLimbs;
-    ActorValueInfo* intelligence;
-    ActorValueInfo* invisibility;
-    ActorValueInfo* kARMA;
-    ActorValueInfo* leftAttackCondition;
-    ActorValueInfo* leftItemCharge;
-    ActorValueInfo* leftMobilityCondition;
-    ActorValueInfo* leftWeaponSpeedMult;
-    ActorValueInfo* lockpicking;
-    ActorValueInfo* luck;
-    ActorValueInfo* mass;
-    ActorValueInfo* meleeDamage;
-    ActorValueInfo* morality;
-    ActorValueInfo* movementNoiseMult;
-    ActorValueInfo* nightEye;
-    ActorValueInfo* perception;
-    ActorValueInfo* perceptionCondition;
-    ActorValueInfo* pickpocket;
-    ActorValueInfo* poisonResist;
-    ActorValueInfo* powerArmorBattery;
-    ActorValueInfo* powerArmorHeadCondition;
-    ActorValueInfo* powerArmorTorsoCondition;
-    ActorValueInfo* powerArmorLeftArmCondition;
-    ActorValueInfo* powerArmorRightArmCondition;
-    ActorValueInfo* powerArmorLeftLegCondition;
-    ActorValueInfo* powerArmorRightLegCondition;
-    ActorValueInfo* radHealthMax;
-    ActorValueInfo* rads;
-    ActorValueInfo* fatigueAPMax;
-    ActorValueInfo* fatigue;
-    ActorValueInfo* reflectDamage;
-    ActorValueInfo* conditionRate;
-    ActorValueInfo* rightAttackCondition;
-    ActorValueInfo* rightItemCharge;
-    ActorValueInfo* rightMobilityCondition;
-    ActorValueInfo* rotationSpeedCondition;
-    ActorValueInfo* shieldPerks;
-    ActorValueInfo* shoutRecoveryMult;
-    ActorValueInfo* sneak;
-    ActorValueInfo* speechcraft;
-    ActorValueInfo* speedMult;
-    ActorValueInfo* unusedStamina;
-    ActorValueInfo* strength;
-    ActorValueInfo* suspicious;
-    ActorValueInfo* telekinesis;
-    ActorValueInfo* unarmedDamage;
-    ActorValueInfo* vANSPerk;
-    ActorValueInfo* wardPower;
-    ActorValueInfo* waitingForPlayer;
-    ActorValueInfo* waterBreathing;
-    ActorValueInfo* waterWalking;
-    ActorValueInfo* weaponSpeedMult;
-    ActorValueInfo* weapReloadSpeedMult;
-    ActorValueInfo* healRate;
-    ActorValueInfo* actionPointsRate;
-    ActorValueInfo* actionPointsRateMult;
-    ActorValueInfo* radsRate;
-    ActorValueInfo* radsRateMult;
-    ActorValueInfo* fatigueRate;
-    ActorValueInfo* fatigueRateMult;
-    ActorValueInfo* conditionRateMult;
-    ActorValueInfo* fireResist;
-    ActorValueInfo* electricResist;
-    ActorValueInfo* frostResist;
-    ActorValueInfo* magicResist;
-    ActorValueInfo* radResistIngestion;
-    ActorValueInfo* radResistExposure;
-    ActorValueInfo* energy;
-    ActorValueInfo* energyResist;
-    ActorValueInfo* paralysis;
-    ActorValueInfo* attackConditionAlt1;
-    ActorValueInfo* attackConditionAlt2;
-    ActorValueInfo* attackConditionAlt3;
-    ActorValueInfo* powerGenerated;
-    ActorValueInfo* powerRadiation;
-    ActorValueInfo* powerRequired;
-    ActorValueInfo* food;
-    ActorValueInfo* water;
-    ActorValueInfo* safety;
-    ActorValueInfo* resourceBed;
-    ActorValueInfo* happiness;
-    ActorValueInfo* artillery;
-    ActorValueInfo* workshopItemOverlap;
-    ActorValueInfo* workshopItemClampDirection;
-    ActorValueInfo* workshopItemZOffset;
-    ActorValueInfo* workshopPlayerOwned;
-    ActorValueInfo* workshopActorWounded;
-    ActorValueInfo* workshopStackableItem;
-    ActorValueInfo* workshopSnapPointRadius;
-    ActorValueInfo* workshopAnythingIsGround;
-    ActorValueInfo* workshopMaxTriangles;
-    ActorValueInfo* workshopMaxDraws;
-    ActorValueInfo* workshopCurrentTriangles;
-    ActorValueInfo* workshopCurrentDraws;
-    ActorValueInfo* workshopIgnoreSimpleIntersections;
-    ActorValueInfo* workshopAllowUnsupportedStacking;
-    ActorValueInfo* workshopSnapTransmitsPower;
-    ActorValueInfo* workshopPowerConnection;
-    ActorValueInfo* logicOperation;
-    ActorValueInfo* logicOutput;
-    ActorValueInfo* ignorePlayerWhileFrenzied;
-    ActorValueArray builtIn;
+struct ActorValue {
+    ActorValueInfo* pABSORB_CHANCE;
+    ActorValueInfo* pACTION_POINTS;
+    ActorValueInfo* pAGGRESSION;
+    ActorValueInfo* pAGILITY;
+    ActorValueInfo* pAIM_STABILITY;
+    ActorValueInfo* pALCHEMY;
+    ActorValueInfo* pANIMATION_MULT;
+    ActorValueInfo* pARMOR_PERKS;
+    ActorValueInfo* pASSISTANCE;
+    ActorValueInfo* pATTACK_DAMAGE_MULT;
+    ActorValueInfo* pBLINDNESS;
+    ActorValueInfo* pBLOCK;
+    ActorValueInfo* pBLOODY_MESS;
+    ActorValueInfo* pBOW_SPEED_BONUS;
+    ActorValueInfo* pBOW_STAGGER_BONUS;
+    ActorValueInfo* pBRAIN_CONDITION;
+    ActorValueInfo* pCARRY_WEIGHT;
+    ActorValueInfo* pCHARISMA;
+    ActorValueInfo* pCOMBAT_HEALTH_REGEN_MULT;
+    ActorValueInfo* pCONFIDENCE;
+    ActorValueInfo* pCRITICAL_CHANCE;
+    ActorValueInfo* pDAMAGE_RESISTANCE;
+    ActorValueInfo* pDEAFNESS;
+    ActorValueInfo* pENCHANTING;
+    ActorValueInfo* pENDURANCE;
+    ActorValueInfo* pENDURANCE_CONDITION;
+    ActorValueInfo* pEXPERIENCE;
+    ActorValueInfo* pHEALTH;
+    ActorValueInfo* pHEAL_RATE_MULT;
+    ActorValueInfo* pIDLE_CHATTER_TIME_MIN;
+    ActorValueInfo* pIDLE_CHATTER_TIME_MAX;
+    ActorValueInfo* pIGNORE_CRIPPLED_LIMBS;
+    ActorValueInfo* pINTELLIGENCE;
+    ActorValueInfo* pINVISIBILITY;
+    ActorValueInfo* pKARMA;
+    ActorValueInfo* pLEFT_ATTACK_CONDITION;
+    ActorValueInfo* pLEFT_ITEM_CHARGE;
+    ActorValueInfo* pLEFT_MOBILITY_CONDITION;
+    ActorValueInfo* pLEFT_WEAPON_SPEED_MULT;
+    ActorValueInfo* pLOCKPICKING;
+    ActorValueInfo* pLUCK;
+    ActorValueInfo* pMASS;
+    ActorValueInfo* pMELEE_DAMAGE;
+    ActorValueInfo* pMORALITY;
+    ActorValueInfo* pMOVEMENT_NOISE_MULT;
+    ActorValueInfo* pNIGHT_EYE_BONUS;
+    ActorValueInfo* pPERCEPTION;
+    ActorValueInfo* pPERCEPTION_CONDITION;
+    ActorValueInfo* pPICKPOCKET;
+    ActorValueInfo* pPOISON_RESISTANCE;
+    ActorValueInfo* pPOWER_ARMOR_BATTERY;
+    ActorValueInfo* pPOWER_ARMOR_HEAD_CONDITION;
+    ActorValueInfo* pPOWER_ARMOR_TORSO_CONDITION;
+    ActorValueInfo* pPOWER_ARMOR_LEFT_ARM_CONDITION;
+    ActorValueInfo* pPOWER_ARMOR_RIGHT_ARM_CONDITION;
+    ActorValueInfo* pPOWER_ARMOR_LEFT_LEG_CONDITION;
+    ActorValueInfo* pPOWER_ARMOR_RIGHT_LEG_CONDITION;
+    ActorValueInfo* pRAD_HEALTH_MAX;
+    ActorValueInfo* pRADS;
+    ActorValueInfo* pFATIGUE_AP_MAX;
+    ActorValueInfo* pFATIGUE;
+    ActorValueInfo* pREFLECT_DAMAGE;
+    ActorValueInfo* pRESTORE_CONDITION_RATE;
+    ActorValueInfo* pRIGHT_ATTACK_CONDITION;
+    ActorValueInfo* pRIGHT_ITEM_CHARGE;
+    ActorValueInfo* pRIGHT_MOBILITY_CONDITION;
+    ActorValueInfo* pROTATION_SPEED_CONDITION;
+    ActorValueInfo* pSHIELD_PERKS;
+    ActorValueInfo* pSHOUT_RECOVERY_MULT;
+    ActorValueInfo* pSNEAK;
+    ActorValueInfo* pSPEECHCRAFT;
+    ActorValueInfo* pSPEED_MULT;
+    ActorValueInfo* pSTAMINA;
+    ActorValueInfo* pSTRENGTH;
+    ActorValueInfo* pSUSPICIOUS;
+    ActorValueInfo* pTELEKINESIS;
+    ActorValueInfo* pUNARMED_DAMAGE;
+    ActorValueInfo* pVANS_PERK;
+    ActorValueInfo* pWARD_POWER;
+    ActorValueInfo* pWAITING_FOR_PLAYER;
+    ActorValueInfo* pWATER_BREATHING;
+    ActorValueInfo* pWATER_WALKING;
+    ActorValueInfo* pWEAPON_SPEED_MULT;
+    ActorValueInfo* pWEAP_RELOAD_SPEED_MULT;
+    ActorValueInfo* pRESTORE_HEALTH_RATE;
+    ActorValueInfo* pRESTORE_AP_RATE;
+    ActorValueInfo* pAP_RATE_MULT;
+    ActorValueInfo* pRESTORE_RADS_RATE;
+    ActorValueInfo* pRADS_RATE_MULT;
+    ActorValueInfo* pRESTORE_FATIGUE_RATE;
+    ActorValueInfo* pFATIGUE_RATE_MULT;
+    ActorValueInfo* pCONDITION_RATE_MULT;
+    ActorValueInfo* pFIRE_RESISTANCE;
+    ActorValueInfo* pELECTRICAL_RESISTANCE;
+    ActorValueInfo* pFROST_RESISTANCE;
+    ActorValueInfo* pMAGIC_RESISTANCE;
+    ActorValueInfo* pRAD_INGESTION_RESISTANCE;
+    ActorValueInfo* pRAD_EXPOSURE_RESISTANCE;
+    ActorValueInfo* pENERGY;
+    ActorValueInfo* pENERGY_RESISTANCE;
+    ActorValueInfo* pPARALYSIS;
+    ActorValueInfo* pATTACK_CONDITION_ALT1;
+    ActorValueInfo* pATTACK_CONDITION_ALT2;
+    ActorValueInfo* pATTACK_CONDITION_ALT3;
+    ActorValueInfo* pPOWER_GENERATED;
+    ActorValueInfo* pPOWER_RADIATION;
+    ActorValueInfo* pPOWER_REQUIRED;
+    ActorValueInfo* pRESOURCE_FOOD;
+    ActorValueInfo* pRESOURCE_WATER;
+    ActorValueInfo* pRESOURCE_SAFETY;
+    ActorValueInfo* pRESOURCE_BED;
+    ActorValueInfo* pRESOURCE_HAPPINESS;
+    ActorValueInfo* pRESOURCE_ARTILLERY;
+    ActorValueInfo* pWORKSHOP_ITEM_OVERLAP;
+    ActorValueInfo* pWORKSHOP_ITEM_CLAMP_DIRECTION;
+    ActorValueInfo* pWORKSHOP_ITEM_Z_OFFSET;
+    ActorValueInfo* pWORKSHOP_PLAYER_OWNED;
+    ActorValueInfo* pWORKSHOP_ACTOR_WOUNDED;
+    ActorValueInfo* pWORKSHOP_STACKABLE_ITEM;
+    ActorValueInfo* pWORKSHOP_SNAP_POINT_RADIUS;
+    ActorValueInfo* pWORKSHOP_ANYTHING_IS_GROUND;
+    ActorValueInfo* pWORKSHOP_MAX_TRIANGLES;
+    ActorValueInfo* pWORKSHOP_MAX_DRAWS;
+    ActorValueInfo* pWORKSHOP_CURRENT_TRIANGLES;
+    ActorValueInfo* pWORKSHOP_CURRENT_DRAWS;
+    ActorValueInfo* pWORKSHOP_IGNORE_SIMPLE_INTERSECTIONS;
+    ActorValueInfo* pWORKSHOP_ALLOW_UNSUPPORTED_STACKING;
+    ActorValueInfo* pWORKSHOP_SNAP_TRANSMITS_POWER;
+    ActorValueInfo* pWORKSHOP_POWER_CONNECTION;
+    ActorValueInfo* pLOGIC_OPERATION;
+    ActorValueInfo* pLOGIC_OUTPUT;
+    ActorValueInfo* pIGNORE_PLAYER_WHILE_FRENZIED;
+    ActorValueArray kHardcodedActorValuesA;
 };
 
 struct ConditionCallbackVisitor {};
@@ -963,7 +963,7 @@ void Actor_CarryWeightModifiedCallback(Actor* actor, const ActorValueInfo& value
 void Actor_SpeedMultModifiedCallback(Actor* actor, const ActorValueInfo& value, float previous, float delta, Actor* source);
 void Actor_HealthModifiedCallback(Actor* actor, const ActorValueInfo& value, float previous, float delta, Actor* source);
 
-ActorValueInfo* ActorValue_RegisterActorValue(ActorValues* values, int32_t legacyId, const char* name, ActorValueKind kind,
+ActorValueInfo* ActorValue_RegisterActorValue(ActorValue* values, int32_t legacyId, const char* name, ActorValueKind kind,
                              uint32_t sortIndex, uint32_t flags, CallbackStorage* derive, uint32_t dependentCount, ...);
 CallbackStorage* std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(CallbackStorage* storage, ChangeCallback callback);
 void std_function_operator_assign_Actor(CallbackStorage* current, CallbackStorage* incoming);
@@ -983,7 +983,7 @@ inline void SetInlineCallback(ActorValueInfo* value, CallbackStorage& storage, C
     storage.Destroy();
 }
 
-void ActorValue_RegisterActorValues(ActorValues* values)
+void ActorValue_RegisterActorValues(ActorValue* values)
 {
     if (bActorValuesRegistered)
         return;
@@ -991,89 +991,89 @@ void ActorValue_RegisterActorValues(ActorValues* values)
     bActorValuesRegistered = true;
     const uint32_t Unsorted = 99;
     CallbackStorage scratch;
-    values->aggression = ActorValue_RegisterActorValue(values, 0, "Aggression", ActorValueKind::AiAttribute, Unsorted,
+    values->pAGGRESSION = ActorValue_RegisterActorValue(values, 0, "Aggression", ActorValueKind::AiAttribute, Unsorted,
         0x1c, scratch.Empty(), 0);
-    LoadEnumNames(values->aggression, cAggressionValues);
-    values->confidence = ActorValue_RegisterActorValue(values, 1, "Confidence", ActorValueKind::AiAttribute, Unsorted,
+    LoadEnumNames(values->pAGGRESSION, cAggressionValues);
+    values->pCONFIDENCE = ActorValue_RegisterActorValue(values, 1, "Confidence", ActorValueKind::AiAttribute, Unsorted,
         0xc, scratch.Empty(), 0);
-    LoadEnumNames(values->confidence, cConfidenceValues);
-    values->energy = ActorValue_RegisterActorValue(values, 2, "Energy", ActorValueKind::AiAttribute, Unsorted,
+    LoadEnumNames(values->pCONFIDENCE, cConfidenceValues);
+    values->pENERGY = ActorValue_RegisterActorValue(values, 2, "Energy", ActorValueKind::AiAttribute, Unsorted,
         0x0, scratch.Empty(), 0);
-    values->morality = ActorValue_RegisterActorValue(values, 3, "Morality", ActorValueKind::AiAttribute, Unsorted,
+    values->pMORALITY = ActorValue_RegisterActorValue(values, 3, "Morality", ActorValueKind::AiAttribute, Unsorted,
         0x1c, scratch.Empty(), 0);
-    LoadEnumNames(values->morality, cMoralityValues);
-    values->assistance = ActorValue_RegisterActorValue(values, 5, "Assistance", ActorValueKind::AiAttribute, Unsorted,
+    LoadEnumNames(values->pMORALITY, cMoralityValues);
+    values->pASSISTANCE = ActorValue_RegisterActorValue(values, 5, "Assistance", ActorValueKind::AiAttribute, Unsorted,
         0x1c, scratch.Empty(), 0);
-    LoadEnumNames(values->assistance, cAssistanceValues);
-    values->fatigueAPMax = ActorValue_RegisterActorValue(values, 148, "FatigueAPMax", ActorValueKind::DerivedAttribute, Unsorted,
+    LoadEnumNames(values->pASSISTANCE, cAssistanceValues);
+    values->pFATIGUE_AP_MAX = ActorValue_RegisterActorValue(values, 148, "FatigueAPMax", ActorValueKind::DerivedAttribute, Unsorted,
         0x8000, scratch.BindDerivation(AiFormulas_AVDeriveFatigueAPMax), 0);
-    values->radHealthMax = ActorValue_RegisterActorValue(values, 50, "RadHealthMax", ActorValueKind::DerivedAttribute, Unsorted,
+    values->pRAD_HEALTH_MAX = ActorValue_RegisterActorValue(values, 50, "RadHealthMax", ActorValueKind::DerivedAttribute, Unsorted,
         0x8000, scratch.BindDerivation(AiFormulas_AVDeriveRadHealthMax), 0);
-    values->health = ActorValue_RegisterActorValue(values, 24, "Health", ActorValueKind::DerivedAttribute, 7,
-        0x8018030, scratch.BindDerivation(AiFormulas_AVDeriveHealth), 1, values->radHealthMax);
-    values->actionPoints = ActorValue_RegisterActorValue(values, 25, "ActionPoints", ActorValueKind::DerivedAttribute, Unsorted,
-        0xa018030, scratch.BindDerivation(AiFormulas_AVDeriveActionPoints), 1, values->fatigueAPMax);
-    values->unusedStamina = ActorValue_RegisterActorValue(values, 26, "UnusedStamina", ActorValueKind::DerivedAttribute, Unsorted,
+    values->pHEALTH = ActorValue_RegisterActorValue(values, 24, "Health", ActorValueKind::DerivedAttribute, 7,
+        0x8018030, scratch.BindDerivation(AiFormulas_AVDeriveHealth), 1, values->pRAD_HEALTH_MAX);
+    values->pACTION_POINTS = ActorValue_RegisterActorValue(values, 25, "ActionPoints", ActorValueKind::DerivedAttribute, Unsorted,
+        0xa018030, scratch.BindDerivation(AiFormulas_AVDeriveActionPoints), 1, values->pFATIGUE_AP_MAX);
+    values->pSTAMINA = ActorValue_RegisterActorValue(values, 26, "UnusedStamina", ActorValueKind::DerivedAttribute, Unsorted,
         0x2, scratch.Empty(), 0);
-    values->healRate = ActorValue_RegisterActorValue(values, 27, "HealRate", ActorValueKind::DerivedAttribute, Unsorted,
+    values->pRESTORE_HEALTH_RATE = ActorValue_RegisterActorValue(values, 27, "HealRate", ActorValueKind::DerivedAttribute, Unsorted,
         0x8010, scratch.Empty(), 0);
-    values->actionPointsRate = ActorValue_RegisterActorValue(values, 28, "ActionPointsRate", ActorValueKind::DerivedAttribute, Unsorted,
+    values->pRESTORE_AP_RATE = ActorValue_RegisterActorValue(values, 28, "ActionPointsRate", ActorValueKind::DerivedAttribute, Unsorted,
         0x8010, scratch.Empty(), 0);
-    values->conditionRate = ActorValue_RegisterActorValue(values, 29, "ConditionRate", ActorValueKind::DerivedAttribute, Unsorted,
+    values->pRESTORE_CONDITION_RATE = ActorValue_RegisterActorValue(values, 29, "ConditionRate", ActorValueKind::DerivedAttribute, Unsorted,
         0x8010, scratch.Empty(), 0);
-    values->radsRate = ActorValue_RegisterActorValue(values, 31, "RadsRate", ActorValueKind::DerivedAttribute, Unsorted,
+    values->pRESTORE_RADS_RATE = ActorValue_RegisterActorValue(values, 31, "RadsRate", ActorValueKind::DerivedAttribute, Unsorted,
         0x8010, scratch.Empty(), 0);
-    values->fatigueRate = ActorValue_RegisterActorValue(values, 149, "FatigueRate", ActorValueKind::DerivedAttribute, Unsorted,
+    values->pRESTORE_FATIGUE_RATE = ActorValue_RegisterActorValue(values, 149, "FatigueRate", ActorValueKind::DerivedAttribute, Unsorted,
         0x8010, scratch.Empty(), 0);
-    values->speedMult = ActorValue_RegisterActorValue(values, 30, "SpeedMult", ActorValueKind::DerivedAttribute, Unsorted,
+    values->pSPEED_MULT = ActorValue_RegisterActorValue(values, 30, "SpeedMult", ActorValueKind::DerivedAttribute, Unsorted,
         0x10, scratch.Empty(), 0);
-    values->carryWeight = ActorValue_RegisterActorValue(values, 32, "CarryWeight", ActorValueKind::DerivedAttribute, Unsorted,
+    values->pCARRY_WEIGHT = ActorValue_RegisterActorValue(values, 32, "CarryWeight", ActorValueKind::DerivedAttribute, Unsorted,
         0x8010, scratch.BindDerivation(AiFormulas_AVDeriveCarryWeight), 0);
-    values->critChance = ActorValue_RegisterActorValue(values, 33, "CritChance", ActorValueKind::DerivedAttribute, Unsorted,
+    values->pCRITICAL_CHANCE = ActorValue_RegisterActorValue(values, 33, "CritChance", ActorValueKind::DerivedAttribute, Unsorted,
         0x8000, scratch.Empty(), 0);
-    values->meleeDamage = ActorValue_RegisterActorValue(values, 34, "MeleeDamage", ActorValueKind::DerivedAttribute, Unsorted,
+    values->pMELEE_DAMAGE = ActorValue_RegisterActorValue(values, 34, "MeleeDamage", ActorValueKind::DerivedAttribute, Unsorted,
         0x8000, scratch.BindDerivation(AiFormulas_AVDeriveMeleeDamage), 0);
-    values->unarmedDamage = ActorValue_RegisterActorValue(values, 35, "UnarmedDamage", ActorValueKind::DerivedAttribute, Unsorted,
+    values->pUNARMED_DAMAGE = ActorValue_RegisterActorValue(values, 35, "UnarmedDamage", ActorValueKind::DerivedAttribute, Unsorted,
         0x8000, scratch.BindDerivation(AiFormulas_AVDeriveUnarmedDamage), 0);
-    values->mass = ActorValue_RegisterActorValue(values, 36, "Mass", ActorValueKind::DerivedAttribute, Unsorted,
+    values->pMASS = ActorValue_RegisterActorValue(values, 36, "Mass", ActorValueKind::DerivedAttribute, Unsorted,
         0x8000, scratch.Empty(), 0);
-    values->fatigue = ActorValue_RegisterActorValue(values, 147, "Fatigue", ActorValueKind::DerivedAttribute, Unsorted,
-        0x4000030, scratch.Empty(), 1, values->fatigueAPMax);
-    values->rads = ActorValue_RegisterActorValue(values, 37, "Rads", ActorValueKind::DerivedAttribute, Unsorted,
-        0x4000030, scratch.Empty(), 1, values->radHealthMax);
+    values->pFATIGUE = ActorValue_RegisterActorValue(values, 147, "Fatigue", ActorValueKind::DerivedAttribute, Unsorted,
+        0x4000030, scratch.Empty(), 1, values->pFATIGUE_AP_MAX);
+    values->pRADS = ActorValue_RegisterActorValue(values, 37, "Rads", ActorValueKind::DerivedAttribute, Unsorted,
+        0x4000030, scratch.Empty(), 1, values->pRAD_HEALTH_MAX);
     ActorValue_RegisterActorValue(values, 38, "VoiceRate", ActorValueKind::DerivedAttribute, Unsorted,
         0x8010, scratch.BindDerivation(AiFormulas_AVDeriveVoiceRate), 0);
-    values->strength = ActorValue_RegisterActorValue(values, 6, "Strength", ActorValueKind::Attribute, 0,
-        0x2100040, scratch.Empty(), 3, values->carryWeight, values->meleeDamage, values->unarmedDamage);
-    values->perception = ActorValue_RegisterActorValue(values, 7, "Perception", ActorValueKind::Attribute, 1,
+    values->pSTRENGTH = ActorValue_RegisterActorValue(values, 6, "Strength", ActorValueKind::Attribute, 0,
+        0x2100040, scratch.Empty(), 3, values->pCARRY_WEIGHT, values->pMELEE_DAMAGE, values->pUNARMED_DAMAGE);
+    values->pPERCEPTION = ActorValue_RegisterActorValue(values, 7, "Perception", ActorValueKind::Attribute, 1,
         0x2100040, scratch.Empty(), 0);
-    values->endurance = ActorValue_RegisterActorValue(values, 8, "Endurance", ActorValueKind::Attribute, 2,
-        0x2100040, scratch.Empty(), 2, values->health, values->radHealthMax);
-    values->charisma = ActorValue_RegisterActorValue(values, 9, "Charisma", ActorValueKind::Attribute, 3,
+    values->pENDURANCE = ActorValue_RegisterActorValue(values, 8, "Endurance", ActorValueKind::Attribute, 2,
+        0x2100040, scratch.Empty(), 2, values->pHEALTH, values->pRAD_HEALTH_MAX);
+    values->pCHARISMA = ActorValue_RegisterActorValue(values, 9, "Charisma", ActorValueKind::Attribute, 3,
         0x2100040, scratch.Empty(), 0);
-    values->intelligence = ActorValue_RegisterActorValue(values, 10, "Intelligence", ActorValueKind::Attribute, 4,
+    values->pINTELLIGENCE = ActorValue_RegisterActorValue(values, 10, "Intelligence", ActorValueKind::Attribute, 4,
         0x2100040, scratch.Empty(), 0);
-    values->agility = ActorValue_RegisterActorValue(values, 11, "Agility", ActorValueKind::Attribute, 5,
-        0x2100040, scratch.Empty(), 2, values->actionPoints, values->fatigueAPMax);
-    values->luck = ActorValue_RegisterActorValue(values, 12, "Luck", ActorValueKind::Attribute, 6,
+    values->pAGILITY = ActorValue_RegisterActorValue(values, 11, "Agility", ActorValueKind::Attribute, 5,
+        0x2100040, scratch.Empty(), 2, values->pACTION_POINTS, values->pFATIGUE_AP_MAX);
+    values->pLUCK = ActorValue_RegisterActorValue(values, 12, "Luck", ActorValueKind::Attribute, 6,
         0x2100040, scratch.Empty(), 0);
-    values->damageResist = ActorValue_RegisterActorValue(values, 39, "DamageResist", ActorValueKind::Resistance, 9,
+    values->pDAMAGE_RESISTANCE = ActorValue_RegisterActorValue(values, 39, "DamageResist", ActorValueKind::Resistance, 9,
         0x8000, scratch.BindDerivation(Actor_GetBaseDamageResistance), 0);
-    values->poisonResist = ActorValue_RegisterActorValue(values, 40, "PoisonResist", ActorValueKind::Resistance, 10,
+    values->pPOISON_RESISTANCE = ActorValue_RegisterActorValue(values, 40, "PoisonResist", ActorValueKind::Resistance, 10,
         0x430, scratch.Empty(), 0);
-    values->fireResist = ActorValue_RegisterActorValue(values, 41, "FireResist", ActorValueKind::Resistance, 11,
+    values->pFIRE_RESISTANCE = ActorValue_RegisterActorValue(values, 41, "FireResist", ActorValueKind::Resistance, 11,
         0x430, scratch.Empty(), 0);
-    values->electricResist = ActorValue_RegisterActorValue(values, 42, "ElectricResist", ActorValueKind::Resistance, 12,
+    values->pELECTRICAL_RESISTANCE = ActorValue_RegisterActorValue(values, 42, "ElectricResist", ActorValueKind::Resistance, 12,
         0x430, scratch.Empty(), 0);
-    values->frostResist = ActorValue_RegisterActorValue(values, 43, "FrostResist", ActorValueKind::Resistance, 13,
+    values->pFROST_RESISTANCE = ActorValue_RegisterActorValue(values, 43, "FrostResist", ActorValueKind::Resistance, 13,
         0x430, scratch.Empty(), 0);
-    values->magicResist = ActorValue_RegisterActorValue(values, 44, "MagicResist", ActorValueKind::Resistance, Unsorted,
+    values->pMAGIC_RESISTANCE = ActorValue_RegisterActorValue(values, 44, "MagicResist", ActorValueKind::Resistance, Unsorted,
         0x1000430, scratch.Empty(), 0);
-    values->radResistIngestion = ActorValue_RegisterActorValue(values, 45, "RadResistIngestion", ActorValueKind::Resistance, 14,
+    values->pRAD_INGESTION_RESISTANCE = ActorValue_RegisterActorValue(values, 45, "RadResistIngestion", ActorValueKind::Resistance, 14,
         0x430, scratch.Empty(), 0);
-    values->radResistExposure = ActorValue_RegisterActorValue(values, 46, "RadResistExposure", ActorValueKind::Resistance, 15,
+    values->pRAD_EXPOSURE_RESISTANCE = ActorValue_RegisterActorValue(values, 46, "RadResistExposure", ActorValueKind::Resistance, 15,
         0x430, scratch.Empty(), 0);
-    values->energyResist = ActorValue_RegisterActorValue(values, 47, "EnergyResist", ActorValueKind::Resistance, 16,
+    values->pENERGY_RESISTANCE = ActorValue_RegisterActorValue(values, 47, "EnergyResist", ActorValueKind::Resistance, 16,
         0x400, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 186, "One Handed Weapons", ActorValueKind::Skill, Unsorted,
         0x400002, scratch.Empty(), 0);
@@ -1083,9 +1083,9 @@ void ActorValue_RegisterActorValues(ActorValues* values)
         0x400002, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 193, "PickPocket", ActorValueKind::Skill, Unsorted,
         0x400002, scratch.Empty(), 0);
-    values->lockpicking = ActorValue_RegisterActorValue(values, 194, "Lockpicking", ActorValueKind::Skill, Unsorted,
+    values->pLOCKPICKING = ActorValue_RegisterActorValue(values, 194, "Lockpicking", ActorValueKind::Skill, Unsorted,
         0x400002, scratch.Empty(), 0);
-    values->sneak = ActorValue_RegisterActorValue(values, 195, "Sneak", ActorValueKind::Skill, Unsorted,
+    values->pSNEAK = ActorValue_RegisterActorValue(values, 195, "Sneak", ActorValueKind::Skill, Unsorted,
         0x400002, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 190, "Smithing", ActorValueKind::Skill, Unsorted,
         0x400002, scratch.Empty(), 0);
@@ -1093,9 +1093,9 @@ void ActorValue_RegisterActorValues(ActorValues* values)
         0x400002, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 192, "Light Armor", ActorValueKind::Skill, Unsorted,
         0x400002, scratch.Empty(), 0);
-    values->block = ActorValue_RegisterActorValue(values, 189, "Block", ActorValueKind::Skill, Unsorted,
+    values->pBLOCK = ActorValue_RegisterActorValue(values, 189, "Block", ActorValueKind::Skill, Unsorted,
         0x400002, scratch.Empty(), 0);
-    values->alchemy = ActorValue_RegisterActorValue(values, 196, "Alchemy", ActorValueKind::Skill, Unsorted,
+    values->pALCHEMY = ActorValue_RegisterActorValue(values, 196, "Alchemy", ActorValueKind::Skill, Unsorted,
         0x400002, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 197, "Speechcraft", ActorValueKind::Skill, Unsorted,
         0x400002, scratch.Empty(), 0);
@@ -1111,29 +1111,29 @@ void ActorValue_RegisterActorValues(ActorValues* values)
         0x400002, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 203, "Enchanting", ActorValueKind::Skill, Unsorted,
         0x400002, scratch.Empty(), 0);
-    values->experience = ActorValue_RegisterActorValue(values, 13, "Experience", ActorValueKind::Integer, Unsorted,
+    values->pEXPERIENCE = ActorValue_RegisterActorValue(values, 13, "Experience", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->bloodyMess = ActorValue_RegisterActorValue(values, 49, "BloodyMess", ActorValueKind::Integer, Unsorted,
+    values->pBLOODY_MESS = ActorValue_RegisterActorValue(values, 49, "BloodyMess", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->paralysis = ActorValue_RegisterActorValue(values, 54, "Paralysis", ActorValueKind::Integer, Unsorted,
+    values->pPARALYSIS = ActorValue_RegisterActorValue(values, 54, "Paralysis", ActorValueKind::Integer, Unsorted,
         0x410, scratch.Empty(), 0);
-    values->invisibility = ActorValue_RegisterActorValue(values, 55, "Invisibility", ActorValueKind::Integer, Unsorted,
+    values->pINVISIBILITY = ActorValue_RegisterActorValue(values, 55, "Invisibility", ActorValueKind::Integer, Unsorted,
         0x410, scratch.Empty(), 0);
-    values->nightEye = ActorValue_RegisterActorValue(values, 56, "NightEye", ActorValueKind::Integer, Unsorted,
+    values->pNIGHT_EYE_BONUS = ActorValue_RegisterActorValue(values, 56, "NightEye", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 57, "DetectLifeRange", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->waterBreathing = ActorValue_RegisterActorValue(values, 58, "WaterBreathing", ActorValueKind::Integer, Unsorted,
+    values->pWATER_BREATHING = ActorValue_RegisterActorValue(values, 58, "WaterBreathing", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->waterWalking = ActorValue_RegisterActorValue(values, 59, "WaterWalking", ActorValueKind::Integer, Unsorted,
+    values->pWATER_WALKING = ActorValue_RegisterActorValue(values, 59, "WaterWalking", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->idleChatterTimeMin = ActorValue_RegisterActorValue(values, 16, "IdleChatterTimeMin", ActorValueKind::Variable, Unsorted,
+    values->pIDLE_CHATTER_TIME_MIN = ActorValue_RegisterActorValue(values, 16, "IdleChatterTimeMin", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->idleChatterTimeMax = ActorValue_RegisterActorValue(values, 17, "IdleChatterTimeMax", ActorValueKind::Variable, Unsorted,
+    values->pIDLE_CHATTER_TIME_MAX = ActorValue_RegisterActorValue(values, 17, "IdleChatterTimeMax", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->ignoreCrippledLimbs = ActorValue_RegisterActorValue(values, 60, "IgnoreCrippledLimbs", ActorValueKind::Variable, Unsorted,
+    values->pIGNORE_CRIPPLED_LIMBS = ActorValue_RegisterActorValue(values, 60, "IgnoreCrippledLimbs", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->telekinesis = ActorValue_RegisterActorValue(values, 89, "Telekinesis", ActorValueKind::Variable, Unsorted,
+    values->pTELEKINESIS = ActorValue_RegisterActorValue(values, 89, "Telekinesis", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 61, "Fame", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
@@ -1141,21 +1141,21 @@ void ActorValue_RegisterActorValues(ActorValues* values)
         0x400, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 63, "JumpingBonus", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->wardPower = ActorValue_RegisterActorValue(values, 64, "WardPower", ActorValueKind::Variable, Unsorted,
+    values->pWARD_POWER = ActorValue_RegisterActorValue(values, 64, "WardPower", ActorValueKind::Variable, Unsorted,
         0x410, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 68, "WardDeflection", ActorValueKind::Variable, Unsorted,
         0x410, scratch.Empty(), 0);
-    values->rightItemCharge = ActorValue_RegisterActorValue(values, 65, "RightItemCharge", ActorValueKind::Variable, Unsorted,
+    values->pRIGHT_ITEM_CHARGE = ActorValue_RegisterActorValue(values, 65, "RightItemCharge", ActorValueKind::Variable, Unsorted,
         0x8000010, scratch.Empty(), 0);
-    values->leftItemCharge = ActorValue_RegisterActorValue(values, 83, "LeftItemCharge", ActorValueKind::Variable, Unsorted,
+    values->pLEFT_ITEM_CHARGE = ActorValue_RegisterActorValue(values, 83, "LeftItemCharge", ActorValueKind::Variable, Unsorted,
         0x8000010, scratch.Empty(), 0);
-    values->armorPerks = ActorValue_RegisterActorValue(values, 66, "ArmorPerks", ActorValueKind::Variable, Unsorted,
+    values->pARMOR_PERKS = ActorValue_RegisterActorValue(values, 66, "ArmorPerks", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->shieldPerks = ActorValue_RegisterActorValue(values, 67, "ShieldPerks", ActorValueKind::Variable, Unsorted,
+    values->pSHIELD_PERKS = ActorValue_RegisterActorValue(values, 67, "ShieldPerks", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->bowSpeedBonus = ActorValue_RegisterActorValue(values, 79, "BowSpeedBonus", ActorValueKind::Variable, Unsorted,
+    values->pBOW_SPEED_BONUS = ActorValue_RegisterActorValue(values, 79, "BowSpeedBonus", ActorValueKind::Variable, Unsorted,
         0x8000, scratch.BindDerivation(AiFormulas_AVDeriveBowSpeedBonus), 0);
-    values->bowStaggerBonus = ActorValue_RegisterActorValue(values, 88, "BowStaggerBonus", ActorValueKind::Variable, Unsorted,
+    values->pBOW_STAGGER_BONUS = ActorValue_RegisterActorValue(values, 88, "BowStaggerBonus", ActorValueKind::Variable, Unsorted,
         0x420, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 80, "FavorActive", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
@@ -1163,19 +1163,19 @@ void ActorValue_RegisterActorValues(ActorValues* values)
         0x400, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 82, "FavorsPerDayTimer", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->absorbChance = ActorValue_RegisterActorValue(values, 84, "AbsorbChance", ActorValueKind::Variable, Unsorted,
+    values->pABSORB_CHANCE = ActorValue_RegisterActorValue(values, 84, "AbsorbChance", ActorValueKind::Variable, Unsorted,
         0x410, scratch.Empty(), 0);
-    values->blindness = ActorValue_RegisterActorValue(values, 85, "Blindness", ActorValueKind::Variable, Unsorted,
+    values->pBLINDNESS = ActorValue_RegisterActorValue(values, 85, "Blindness", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->deafness = ActorValue_RegisterActorValue(values, 113, "Deafness", ActorValueKind::Variable, Unsorted,
+    values->pDEAFNESS = ActorValue_RegisterActorValue(values, 113, "Deafness", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->weaponSpeedMult = ActorValue_RegisterActorValue(values, 86, "WeaponSpeedMult", ActorValueKind::Variable, Unsorted,
+    values->pWEAPON_SPEED_MULT = ActorValue_RegisterActorValue(values, 86, "WeaponSpeedMult", ActorValueKind::Variable, Unsorted,
         0x410, scratch.Empty(), 0);
-    values->weapReloadSpeedMult = ActorValue_RegisterActorValue(values, 23, "WeapReloadSpeedMult", ActorValueKind::Variable, Unsorted,
+    values->pWEAP_RELOAD_SPEED_MULT = ActorValue_RegisterActorValue(values, 23, "WeapReloadSpeedMult", ActorValueKind::Variable, Unsorted,
         0x410, scratch.Empty(), 0);
-    values->leftWeaponSpeedMult = ActorValue_RegisterActorValue(values, 133, "LeftWeaponSpeedMult", ActorValueKind::Variable, Unsorted,
+    values->pLEFT_WEAPON_SPEED_MULT = ActorValue_RegisterActorValue(values, 133, "LeftWeaponSpeedMult", ActorValueKind::Variable, Unsorted,
         0x410, scratch.Empty(), 0);
-    values->shoutRecoveryMult = ActorValue_RegisterActorValue(values, 87, "ShoutRecoveryMult", ActorValueKind::Variable, Unsorted,
+    values->pSHOUT_RECOVERY_MULT = ActorValue_RegisterActorValue(values, 87, "ShoutRecoveryMult", ActorValueKind::Variable, Unsorted,
         0x4000800, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 90, "FavorPointsBonus", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
@@ -1183,15 +1183,15 @@ void ActorValue_RegisterActorValues(ActorValues* values)
         0x400, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 92, "LastFlattered", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->movementNoiseMult = ActorValue_RegisterActorValue(values, 93, "MovementNoiseMult", ActorValueKind::Variable, Unsorted,
+    values->pMOVEMENT_NOISE_MULT = ActorValue_RegisterActorValue(values, 93, "MovementNoiseMult", ActorValueKind::Variable, Unsorted,
         0x4000800, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 94, "BypassVendorStolenCheck", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 95, "BypassVendorKeywordCheck", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->waitingForPlayer = ActorValue_RegisterActorValue(values, 96, "WaitingForPlayer", ActorValueKind::Variable, Unsorted,
+    values->pWAITING_FOR_PLAYER = ActorValue_RegisterActorValue(values, 96, "WaitingForPlayer", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->suspicious = ActorValue_RegisterActorValue(values, 48, "Suspicious", ActorValueKind::Variable, Unsorted,
+    values->pSUSPICIOUS = ActorValue_RegisterActorValue(values, 48, "Suspicious", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 69, "Variable01", ActorValueKind::Variable, Unsorted,
         0x0, scratch.Empty(), 0);
@@ -1245,7 +1245,7 @@ void ActorValue_RegisterActorValues(ActorValues* values)
         0x400, scratch.Empty(), 0);
     ActorValueInfo* dragonSouls = ActorValue_RegisterActorValue(values, 134, "DragonSouls", ActorValueKind::Variable, Unsorted,
         0x402, scratch.Empty(), 0);
-    values->combatHealthRegenMult = ActorValue_RegisterActorValue(values, 135, "CombatHealthRegenMult", ActorValueKind::Variable, Unsorted,
+    values->pCOMBAT_HEALTH_REGEN_MULT = ActorValue_RegisterActorValue(values, 135, "CombatHealthRegenMult", ActorValueKind::Variable, Unsorted,
         0x800410, scratch.Empty(), 0);
     ActorValueInfo* dragonRend = ActorValue_RegisterActorValue(values, 154, "DragonRend", ActorValueKind::Variable, Unsorted,
         0x402, scratch.Empty(), 0);
@@ -1257,35 +1257,35 @@ void ActorValue_RegisterActorValues(ActorValues* values)
         0x400, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 139, "FollowerStanceAllowCombatOverride", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->attackDamageMult = ActorValue_RegisterActorValue(values, 155, "AttackDamageMult", ActorValueKind::Variable, Unsorted,
+    values->pATTACK_DAMAGE_MULT = ActorValue_RegisterActorValue(values, 155, "AttackDamageMult", ActorValueKind::Variable, Unsorted,
         0x810, scratch.Empty(), 0);
-    values->healRateMult = ActorValue_RegisterActorValue(values, 156, "HealRateMult", ActorValueKind::Variable, Unsorted,
+    values->pHEAL_RATE_MULT = ActorValue_RegisterActorValue(values, 156, "HealRateMult", ActorValueKind::Variable, Unsorted,
         0x1010, scratch.Empty(), 0);
-    values->actionPointsRateMult = ActorValue_RegisterActorValue(values, 157, "ActionPointsRateMult", ActorValueKind::Variable, Unsorted,
+    values->pAP_RATE_MULT = ActorValue_RegisterActorValue(values, 157, "ActionPointsRateMult", ActorValueKind::Variable, Unsorted,
         0x1010, scratch.Empty(), 0);
-    values->conditionRateMult = ActorValue_RegisterActorValue(values, 158, "ConditionRateMult", ActorValueKind::Variable, Unsorted,
+    values->pCONDITION_RATE_MULT = ActorValue_RegisterActorValue(values, 158, "ConditionRateMult", ActorValueKind::Variable, Unsorted,
         0x1010, scratch.Empty(), 0);
-    values->fatigueRateMult = ActorValue_RegisterActorValue(values, 150, "FatigueRateMult", ActorValueKind::Variable, Unsorted,
+    values->pFATIGUE_RATE_MULT = ActorValue_RegisterActorValue(values, 150, "FatigueRateMult", ActorValueKind::Variable, Unsorted,
         0x1010, scratch.Empty(), 0);
-    values->radsRateMult = ActorValue_RegisterActorValue(values, 153, "RadsRateMult", ActorValueKind::Variable, Unsorted,
+    values->pRADS_RATE_MULT = ActorValue_RegisterActorValue(values, 153, "RadsRateMult", ActorValueKind::Variable, Unsorted,
         0x1010, scratch.Empty(), 0);
-    values->aimStability = ActorValue_RegisterActorValue(values, 159, "AimStability", ActorValueKind::Variable, Unsorted,
+    values->pAIM_STABILITY = ActorValue_RegisterActorValue(values, 159, "AimStability", ActorValueKind::Variable, Unsorted,
         0x2000, scratch.Empty(), 0);
-    values->powerArmorBattery = ActorValue_RegisterActorValue(values, 160, "PowerArmorBattery", ActorValueKind::Variable, Unsorted,
+    values->pPOWER_ARMOR_BATTERY = ActorValue_RegisterActorValue(values, 160, "PowerArmorBattery", ActorValueKind::Variable, Unsorted,
         0x2000030, scratch.Empty(), 0);
-    values->reflectDamage = ActorValue_RegisterActorValue(values, 163, "ReflectDamage", ActorValueKind::Variable, Unsorted,
+    values->pREFLECT_DAMAGE = ActorValue_RegisterActorValue(values, 163, "ReflectDamage", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->powerArmorHeadCondition = ActorValue_RegisterActorValue(values, 51, "PowerArmorHeadCondition", ActorValueKind::Condition, Unsorted,
+    values->pPOWER_ARMOR_HEAD_CONDITION = ActorValue_RegisterActorValue(values, 51, "PowerArmorHeadCondition", ActorValueKind::Condition, Unsorted,
         0x1a001000, scratch.Empty(), 0);
-    values->powerArmorTorsoCondition = ActorValue_RegisterActorValue(values, 52, "PowerArmorTorsoCondition", ActorValueKind::Condition, Unsorted,
+    values->pPOWER_ARMOR_TORSO_CONDITION = ActorValue_RegisterActorValue(values, 52, "PowerArmorTorsoCondition", ActorValueKind::Condition, Unsorted,
         0x1a001000, scratch.Empty(), 0);
-    values->powerArmorLeftArmCondition = ActorValue_RegisterActorValue(values, 53, "PowerArmorLeftArmCondition", ActorValueKind::Condition, Unsorted,
+    values->pPOWER_ARMOR_LEFT_ARM_CONDITION = ActorValue_RegisterActorValue(values, 53, "PowerArmorLeftArmCondition", ActorValueKind::Condition, Unsorted,
         0x1a001000, scratch.Empty(), 0);
-    values->powerArmorRightArmCondition = ActorValue_RegisterActorValue(values, 161, "PowerArmorRightArmCondition", ActorValueKind::Condition, Unsorted,
+    values->pPOWER_ARMOR_RIGHT_ARM_CONDITION = ActorValue_RegisterActorValue(values, 161, "PowerArmorRightArmCondition", ActorValueKind::Condition, Unsorted,
         0x1a001000, scratch.Empty(), 0);
-    values->powerArmorLeftLegCondition = ActorValue_RegisterActorValue(values, 162, "PowerArmorLeftLegCondition", ActorValueKind::Condition, Unsorted,
+    values->pPOWER_ARMOR_LEFT_LEG_CONDITION = ActorValue_RegisterActorValue(values, 162, "PowerArmorLeftLegCondition", ActorValueKind::Condition, Unsorted,
         0x1a001000, scratch.Empty(), 0);
-    values->powerArmorRightLegCondition = ActorValue_RegisterActorValue(values, 204, "PowerArmorRightLegCondition", ActorValueKind::Condition, Unsorted,
+    values->pPOWER_ARMOR_RIGHT_LEG_CONDITION = ActorValue_RegisterActorValue(values, 204, "PowerArmorRightLegCondition", ActorValueKind::Condition, Unsorted,
         0x1a001000, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 164, "CraftingAbilityGeneral", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
@@ -1311,21 +1311,21 @@ void ActorValue_RegisterActorValues(ActorValues* values)
         0x800, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 175, "ComponentUsageMultTechnical", ActorValueKind::Variable, Unsorted,
         0x800, scratch.Empty(), 0);
-    values->perceptionCondition = ActorValue_RegisterActorValue(values, 176, "PerceptionCondition", ActorValueKind::Condition, Unsorted,
+    values->pPERCEPTION_CONDITION = ActorValue_RegisterActorValue(values, 176, "PerceptionCondition", ActorValueKind::Condition, Unsorted,
         0xa009000, scratch.Empty(), 0);
-    values->enduranceCondition = ActorValue_RegisterActorValue(values, 177, "EnduranceCondition", ActorValueKind::Condition, Unsorted,
+    values->pENDURANCE_CONDITION = ActorValue_RegisterActorValue(values, 177, "EnduranceCondition", ActorValueKind::Condition, Unsorted,
         0xa009000, scratch.Empty(), 0);
-    values->leftAttackCondition = ActorValue_RegisterActorValue(values, 178, "LeftAttackCondition", ActorValueKind::Condition, Unsorted,
+    values->pLEFT_ATTACK_CONDITION = ActorValue_RegisterActorValue(values, 178, "LeftAttackCondition", ActorValueKind::Condition, Unsorted,
         0xa009000, scratch.Empty(), 0);
-    values->rightAttackCondition = ActorValue_RegisterActorValue(values, 179, "RightAttackCondition", ActorValueKind::Condition, Unsorted,
+    values->pRIGHT_ATTACK_CONDITION = ActorValue_RegisterActorValue(values, 179, "RightAttackCondition", ActorValueKind::Condition, Unsorted,
         0xa009000, scratch.Empty(), 0);
-    values->leftMobilityCondition = ActorValue_RegisterActorValue(values, 180, "LeftMobilityCondition", ActorValueKind::Condition, Unsorted,
+    values->pLEFT_MOBILITY_CONDITION = ActorValue_RegisterActorValue(values, 180, "LeftMobilityCondition", ActorValueKind::Condition, Unsorted,
         0xa009010, scratch.Empty(), 0);
-    values->rightMobilityCondition = ActorValue_RegisterActorValue(values, 181, "RightMobilityCondition", ActorValueKind::Condition, Unsorted,
+    values->pRIGHT_MOBILITY_CONDITION = ActorValue_RegisterActorValue(values, 181, "RightMobilityCondition", ActorValueKind::Condition, Unsorted,
         0xa009010, scratch.Empty(), 0);
-    values->rotationSpeedCondition = ActorValue_RegisterActorValue(values, 18, "RotationSpeedCondition", ActorValueKind::Condition, Unsorted,
+    values->pROTATION_SPEED_CONDITION = ActorValue_RegisterActorValue(values, 18, "RotationSpeedCondition", ActorValueKind::Condition, Unsorted,
         0xa009000, scratch.Empty(), 0);
-    values->brainCondition = ActorValue_RegisterActorValue(values, 182, "BrainCondition", ActorValueKind::Condition, Unsorted,
+    values->pBRAIN_CONDITION = ActorValue_RegisterActorValue(values, 182, "BrainCondition", ActorValueKind::Condition, Unsorted,
         0xa009000, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 183, "AvailableCondition1", ActorValueKind::Condition, Unsorted,
         0x2009000, scratch.Empty(), 0);
@@ -1333,129 +1333,129 @@ void ActorValue_RegisterActorValues(ActorValues* values)
         0x2009000, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 185, "AvailableCondition3", ActorValueKind::Condition, Unsorted,
         0x2009000, scratch.Empty(), 0);
-    values->attackConditionAlt1 = ActorValue_RegisterActorValue(values, 14, "AttackConditionAlt1", ActorValueKind::Condition, Unsorted,
+    values->pATTACK_CONDITION_ALT1 = ActorValue_RegisterActorValue(values, 14, "AttackConditionAlt1", ActorValueKind::Condition, Unsorted,
         0x2009000, scratch.Empty(), 0);
-    values->attackConditionAlt2 = ActorValue_RegisterActorValue(values, 15, "AttackConditionAlt2", ActorValueKind::Condition, Unsorted,
+    values->pATTACK_CONDITION_ALT2 = ActorValue_RegisterActorValue(values, 15, "AttackConditionAlt2", ActorValueKind::Condition, Unsorted,
         0x2009000, scratch.Empty(), 0);
-    values->attackConditionAlt3 = ActorValue_RegisterActorValue(values, 19, "AttackConditionAlt3", ActorValueKind::Condition, Unsorted,
+    values->pATTACK_CONDITION_ALT3 = ActorValue_RegisterActorValue(values, 19, "AttackConditionAlt3", ActorValueKind::Condition, Unsorted,
         0x2009000, scratch.Empty(), 0);
     ActorValue_RegisterActorValue(values, 21, "WorkshopID", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->animationMult = ActorValue_RegisterActorValue(values, 22, "AnimationMult", ActorValueKind::Variable, Unsorted,
+    values->pANIMATION_MULT = ActorValue_RegisterActorValue(values, 22, "AnimationMult", ActorValueKind::Variable, Unsorted,
         0x1010, scratch.Empty(), 0);
-    values->vANSPerk = ActorValue_RegisterActorValue(values, 205, "VANSPerk", ActorValueKind::Variable, Unsorted,
+    values->pVANS_PERK = ActorValue_RegisterActorValue(values, 205, "VANSPerk", ActorValueKind::Variable, Unsorted,
         0x10, scratch.Empty(), 0);
-    values->kARMA = ActorValue_RegisterActorValue(values, 112, "KARMA", ActorValueKind::Variable, Unsorted,
+    values->pKARMA = ActorValue_RegisterActorValue(values, 112, "KARMA", ActorValueKind::Variable, Unsorted,
         0x402, scratch.Empty(), 0);
-    values->powerRadiation = ActorValue_RegisterActorValue(values, 115, "PowerRadiation", ActorValueKind::Resource, Unsorted,
+    values->pPOWER_RADIATION = ActorValue_RegisterActorValue(values, 115, "PowerRadiation", ActorValueKind::Resource, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->powerGenerated = ActorValue_RegisterActorValue(values, 114, "PowerGenerated", ActorValueKind::Resource, Unsorted,
+    values->pPOWER_GENERATED = ActorValue_RegisterActorValue(values, 114, "PowerGenerated", ActorValueKind::Resource, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->powerRequired = ActorValue_RegisterActorValue(values, 116, "PowerRequired", ActorValueKind::Variable, Unsorted,
+    values->pPOWER_REQUIRED = ActorValue_RegisterActorValue(values, 116, "PowerRequired", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->food = ActorValue_RegisterActorValue(values, 117, "Food", ActorValueKind::Resource, Unsorted,
+    values->pRESOURCE_FOOD = ActorValue_RegisterActorValue(values, 117, "Food", ActorValueKind::Resource, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->water = ActorValue_RegisterActorValue(values, 118, "Water", ActorValueKind::Resource, Unsorted,
+    values->pRESOURCE_WATER = ActorValue_RegisterActorValue(values, 118, "Water", ActorValueKind::Resource, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->safety = ActorValue_RegisterActorValue(values, 119, "Safety", ActorValueKind::Resource, Unsorted,
+    values->pRESOURCE_SAFETY = ActorValue_RegisterActorValue(values, 119, "Safety", ActorValueKind::Resource, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->resourceBed = ActorValue_RegisterActorValue(values, 120, "Bed", ActorValueKind::Resource, Unsorted,
+    values->pRESOURCE_BED = ActorValue_RegisterActorValue(values, 120, "Bed", ActorValueKind::Resource, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->happiness = ActorValue_RegisterActorValue(values, 121, "Happiness", ActorValueKind::Resource, Unsorted,
+    values->pRESOURCE_HAPPINESS = ActorValue_RegisterActorValue(values, 121, "Happiness", ActorValueKind::Resource, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->artillery = ActorValue_RegisterActorValue(values, 122, "Artillery", ActorValueKind::Resource, Unsorted,
+    values->pRESOURCE_ARTILLERY = ActorValue_RegisterActorValue(values, 122, "Artillery", ActorValueKind::Resource, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopItemOverlap = ActorValue_RegisterActorValue(values, 123, "WorkshopItemOverlap", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_ITEM_OVERLAP = ActorValue_RegisterActorValue(values, 123, "WorkshopItemOverlap", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopItemClampDirection = ActorValue_RegisterActorValue(values, 125, "WorkshopItemClampDirection", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_ITEM_CLAMP_DIRECTION = ActorValue_RegisterActorValue(values, 125, "WorkshopItemClampDirection", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopItemZOffset = ActorValue_RegisterActorValue(values, 126, "WorkshopItemZOffset", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_ITEM_Z_OFFSET = ActorValue_RegisterActorValue(values, 126, "WorkshopItemZOffset", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopActorWounded = ActorValue_RegisterActorValue(values, 127, "WorkshopActorWounded", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_ACTOR_WOUNDED = ActorValue_RegisterActorValue(values, 127, "WorkshopActorWounded", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopPlayerOwned = ActorValue_RegisterActorValue(values, 128, "WorkshopPlayerOwned", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_PLAYER_OWNED = ActorValue_RegisterActorValue(values, 128, "WorkshopPlayerOwned", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopStackableItem = ActorValue_RegisterActorValue(values, 129, "WorkshopStackableItem", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_STACKABLE_ITEM = ActorValue_RegisterActorValue(values, 129, "WorkshopStackableItem", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopSnapPointRadius = ActorValue_RegisterActorValue(values, 130, "WorkshopSnapPointRadius", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_SNAP_POINT_RADIUS = ActorValue_RegisterActorValue(values, 130, "WorkshopSnapPointRadius", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopAnythingIsGround = ActorValue_RegisterActorValue(values, 131, "WorkshopAnythingIsGround", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_ANYTHING_IS_GROUND = ActorValue_RegisterActorValue(values, 131, "WorkshopAnythingIsGround", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopMaxTriangles = ActorValue_RegisterActorValue(values, 141, "WorkshopMaxTriangles", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_MAX_TRIANGLES = ActorValue_RegisterActorValue(values, 141, "WorkshopMaxTriangles", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopMaxDraws = ActorValue_RegisterActorValue(values, 143, "WorkshopMaxDraws", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_MAX_DRAWS = ActorValue_RegisterActorValue(values, 143, "WorkshopMaxDraws", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopCurrentTriangles = ActorValue_RegisterActorValue(values, 140, "WorkshopCurrentTriangles", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_CURRENT_TRIANGLES = ActorValue_RegisterActorValue(values, 140, "WorkshopCurrentTriangles", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopCurrentDraws = ActorValue_RegisterActorValue(values, 142, "WorkshopCurrentDraws", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_CURRENT_DRAWS = ActorValue_RegisterActorValue(values, 142, "WorkshopCurrentDraws", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopIgnoreSimpleIntersections = ActorValue_RegisterActorValue(values, 145, "WorkshopIgnoreSimpleIntersections", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_IGNORE_SIMPLE_INTERSECTIONS = ActorValue_RegisterActorValue(values, 145, "WorkshopIgnoreSimpleIntersections", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopAllowUnsupportedStacking = ActorValue_RegisterActorValue(values, 146, "WorkshopAllowUnsupportedStacking", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_ALLOW_UNSUPPORTED_STACKING = ActorValue_RegisterActorValue(values, 146, "WorkshopAllowUnsupportedStacking", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopSnapTransmitsPower = ActorValue_RegisterActorValue(values, 152, "WorkshopSnapTransmitsPower", ActorValueKind::Integer, Unsorted,
+    values->pWORKSHOP_SNAP_TRANSMITS_POWER = ActorValue_RegisterActorValue(values, 152, "WorkshopSnapTransmitsPower", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->workshopPowerConnection = ActorValue_RegisterActorValue(values, 20, "WorkshopPowerConnection", ActorValueKind::Variable, Unsorted,
+    values->pWORKSHOP_POWER_CONNECTION = ActorValue_RegisterActorValue(values, 20, "WorkshopPowerConnection", ActorValueKind::Variable, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->logicOperation = ActorValue_RegisterActorValue(values, 124, "LogicOperation", ActorValueKind::Integer, Unsorted,
+    values->pLOGIC_OPERATION = ActorValue_RegisterActorValue(values, 124, "LogicOperation", ActorValueKind::Integer, Unsorted,
         0xc, scratch.Empty(), 0);
-    LoadEnumNames(values->logicOperation, cLogicOperationValues);
-    values->logicOutput = ActorValue_RegisterActorValue(values, 151, "LogicOutput", ActorValueKind::Integer, Unsorted,
+    LoadEnumNames(values->pLOGIC_OPERATION, cLogicOperationValues);
+    values->pLOGIC_OUTPUT = ActorValue_RegisterActorValue(values, 151, "LogicOutput", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
-    values->ignorePlayerWhileFrenzied = ActorValue_RegisterActorValue(values, 132, "IgnorePlayerWhileFrenzied", ActorValueKind::Integer, Unsorted,
+    values->pIGNORE_PLAYER_WHILE_FRENZIED = ActorValue_RegisterActorValue(values, 132, "IgnorePlayerWhileFrenzied", ActorValueKind::Integer, Unsorted,
         0x400, scratch.Empty(), 0);
 
-    SetInlineCallback(values->carryWeight, scratch, Actor_CarryWeightModifiedCallback);
-    SetInlineCallback(values->speedMult, scratch, Actor_SpeedMultModifiedCallback);
-    SetInlineCallback(values->health, scratch, Actor_HealthModifiedCallback);
-    ActorValueInfo_SetModifiedCallback(values->actionPoints, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&scratch, Actor_APModifiedCallback));
-    ActorValueInfo_SetModifiedCallback(values->fatigue, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&scratch, Actor_FatigueModifiedCallback));
-    ActorValueInfo_SetModifiedCallback(values->leftItemCharge, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&scratch, Actor_ItemChargeModifiedCallback));
-    ActorValueInfo_SetModifiedCallback(values->rightItemCharge, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&scratch, Actor_ItemChargeModifiedCallback));
+    SetInlineCallback(values->pCARRY_WEIGHT, scratch, Actor_CarryWeightModifiedCallback);
+    SetInlineCallback(values->pSPEED_MULT, scratch, Actor_SpeedMultModifiedCallback);
+    SetInlineCallback(values->pHEALTH, scratch, Actor_HealthModifiedCallback);
+    ActorValueInfo_SetModifiedCallback(values->pACTION_POINTS, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&scratch, Actor_APModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pFATIGUE, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&scratch, Actor_FatigueModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pLEFT_ITEM_CHARGE, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&scratch, Actor_ItemChargeModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pRIGHT_ITEM_CHARGE, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&scratch, Actor_ItemChargeModifiedCallback));
     CallbackStorage unusedStaminaChange;
-    ActorValueInfo_SetModifiedCallback(values->unusedStamina, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&unusedStaminaChange, Actor_StaminaModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pSTAMINA, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&unusedStaminaChange, Actor_StaminaModifiedCallback));
     CallbackStorage wardPowerChange;
-    ActorValueInfo_SetModifiedCallback(values->wardPower, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&wardPowerChange, Actor_WardPowerModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pWARD_POWER, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&wardPowerChange, Actor_WardPowerModifiedCallback));
     CallbackStorage radsChange;
-    ActorValueInfo_SetModifiedCallback(values->rads, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&radsChange, Actor_RadsModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pRADS, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&radsChange, Actor_RadsModifiedCallback));
     CallbackStorage experienceChange;
-    ActorValueInfo_SetModifiedCallback(values->experience, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&experienceChange, Actor_ExperienceModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pEXPERIENCE, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&experienceChange, Actor_ExperienceModifiedCallback));
     CallbackStorage invisibilityChange;
-    ActorValueInfo_SetModifiedCallback(values->invisibility, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&invisibilityChange, Actor_InvisibilityModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pINVISIBILITY, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&invisibilityChange, Actor_InvisibilityModifiedCallback));
     CallbackStorage confidenceChange;
-    ActorValueInfo_SetModifiedCallback(values->confidence, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&confidenceChange, Actor_ConfidenceModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pCONFIDENCE, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&confidenceChange, Actor_ConfidenceModifiedCallback));
     CallbackStorage damageResistChange;
-    ActorValueInfo_SetModifiedCallback(values->damageResist, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&damageResistChange, Actor_DamageResistanceModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pDAMAGE_RESISTANCE, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&damageResistChange, Actor_DamageResistanceModifiedCallback));
     CallbackStorage telekinesisChange;
-    ActorValueInfo_SetModifiedCallback(values->telekinesis, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&telekinesisChange, Actor_TelekinesisModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pTELEKINESIS, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&telekinesisChange, Actor_TelekinesisModifiedCallback));
     CallbackStorage combatHealthRegenMultChange;
-    ActorValueInfo_SetModifiedCallback(values->combatHealthRegenMult, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&combatHealthRegenMultChange, Actor_CombatHealthRegenMultModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pCOMBAT_HEALTH_REGEN_MULT, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&combatHealthRegenMultChange, Actor_CombatHealthRegenMultModifiedCallback));
     CallbackStorage paralysisChange;
-    ActorValueInfo_SetModifiedCallback(values->paralysis, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&paralysisChange, Actor_ParalysisModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pPARALYSIS, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&paralysisChange, Actor_ParalysisModifiedCallback));
     CallbackStorage weapReloadSpeedMultChange;
-    ActorValueInfo_SetModifiedCallback(values->weapReloadSpeedMult, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&weapReloadSpeedMultChange, Actor_WeapReloadSpeedModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pWEAP_RELOAD_SPEED_MULT, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&weapReloadSpeedMultChange, Actor_WeapReloadSpeedModifiedCallback));
     CallbackStorage strengthChange;
-    ActorValueInfo_SetModifiedCallback(values->strength, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&strengthChange, Actor_SPECIALModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pSTRENGTH, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&strengthChange, Actor_SPECIALModifiedCallback));
     CallbackStorage perceptionChange;
-    ActorValueInfo_SetModifiedCallback(values->perception, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&perceptionChange, Actor_SPECIALModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pPERCEPTION, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&perceptionChange, Actor_SPECIALModifiedCallback));
     CallbackStorage enduranceChange;
-    ActorValueInfo_SetModifiedCallback(values->endurance, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&enduranceChange, Actor_SPECIALModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pENDURANCE, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&enduranceChange, Actor_SPECIALModifiedCallback));
     CallbackStorage charismaChange;
-    ActorValueInfo_SetModifiedCallback(values->charisma, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&charismaChange, Actor_SPECIALModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pCHARISMA, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&charismaChange, Actor_SPECIALModifiedCallback));
     CallbackStorage intelligenceChange;
-    ActorValueInfo_SetModifiedCallback(values->intelligence, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&intelligenceChange, Actor_SPECIALModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pINTELLIGENCE, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&intelligenceChange, Actor_SPECIALModifiedCallback));
     CallbackStorage agilityChange;
-    ActorValueInfo_SetModifiedCallback(values->agility, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&agilityChange, Actor_SPECIALModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pAGILITY, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&agilityChange, Actor_SPECIALModifiedCallback));
     CallbackStorage luckChange;
-    ActorValueInfo_SetModifiedCallback(values->luck, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&luckChange, Actor_SPECIALModifiedCallback));
+    ActorValueInfo_SetModifiedCallback(values->pLUCK, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&luckChange, Actor_SPECIALModifiedCallback));
     CallbackStorage dragonSoulsChange;
     ActorValueInfo_SetModifiedCallback(dragonSouls, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&dragonSoulsChange, Actor_DragonSoulsModifiedCallback));
     CallbackStorage dragonRendChange;
     ActorValueInfo_SetModifiedCallback(dragonRend, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&dragonRendChange, Actor_BlockFlyingModifiedCallback));
     CallbackStorage powerArmorBatteryChange;
     ConditionCallbackVisitor conditionVisitor;
-    BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ForEach_lambda_c07e0742(&values->builtIn, &conditionVisitor);
-    ActorValueInfo_SetModifiedCallback(values->powerArmorBattery, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&powerArmorBatteryChange, PowerArmor_BatteryModifiedCallback));
+    BSTArray_ActorValueInfo_BSTArrayHeapAllocator_ForEach_lambda_c07e0742(&values->kHardcodedActorValuesA, &conditionVisitor);
+    ActorValueInfo_SetModifiedCallback(values->pPOWER_ARMOR_BATTERY, std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_ctor(&powerArmorBatteryChange, PowerArmor_BatteryModifiedCallback));
 }
 }   // namespace ns_ActorValue_RegisterActorValues
 
@@ -1473,7 +1473,7 @@ struct Array
     BSTArrayBase          base;
 };
 
-struct Object
+struct ActorValue
 {
     void ActorValue_FreeActorValues(); // clear
 
@@ -1481,7 +1481,7 @@ struct Object
     Array array; // 0x420
 };
 
-void Object::ActorValue_FreeActorValues()
+void ActorValue::ActorValue_FreeActorValues()
 {
     array.Free();
     ActorValue_iFullCacheIndexCounter = 0;
@@ -1679,7 +1679,7 @@ public:
     virtual const char* GetName();
 };
 
-class NamedObject {
+class ActorValueInfo {
 public:
     virtual void v00();
     virtual void v01();
@@ -1748,7 +1748,7 @@ public:
 };
 
 // Returns the custom name when set, else the default name.
-const char* NamedObject::ActorValueInfo_GetActorValueName() {
+const char* ActorValueInfo::ActorValueInfo_GetActorValueName() {
     if (name.GetName() && strlen(name.GetName()) != 0) {
         return name.GetName();
     }
@@ -1819,9 +1819,9 @@ bool EvaluateOptionalQueryCallback(CallbackQueryContext* context, CallbackQueryA
 
 // @f4 0x14069f7f0
 namespace ns_ActorValueInfo_QAbbreviation {
-struct Object;
+struct ActorValueInfo;
 
-struct Object
+struct ActorValueInfo
 {
     uint8_t pad0[0x160];
     unsigned char m8; // +0x8
@@ -1829,7 +1829,7 @@ struct Object
 
 void BGSLocalizedString_QString(void*);
 
-void ActorValueInfo_QAbbreviation(Object* apArg1)
+void ActorValueInfo_QAbbreviation(ActorValueInfo* apArg1)
 {
     BGSLocalizedString_QString(&apArg1->m8);
 }
@@ -1858,9 +1858,9 @@ struct ContextSave
     uint32_t old;
 };
 
-struct ScrapBuffer
+struct AutoScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
 class AVFormPart
@@ -1884,14 +1884,14 @@ public:
     uint64_t unk08[3];
 };
 
-class AVFullName
+class TESFullName
 {
 public:
     virtual void Unk00();
-    uint64_t name;
+    uint64_t strFullName;
 };
 
-class AVDescription
+class TESDescription
 {
 public:
     virtual void Unk00();
@@ -1904,7 +1904,7 @@ public:
     virtual void Unk00();
 };
 
-class ActorValueInfo : public AVFormPart, public AVFullName, public AVDescription
+class ActorValueInfo : public AVFormPart, public TESFullName, public TESDescription
 {
 public:
     bool Load(TESFile* file);
@@ -1923,12 +1923,12 @@ void    TESForm_SetInitialized(ActorValueInfo* form, uint32_t value);
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
 bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
-void    TESDescription_LoadDescriptionData(AVDescription* description, TESFile* file);
+void    TESDescription_LoadDescriptionData(TESDescription* description, TESFile* file);
 void    TESForm_LoadVMData(ActorValueInfo* form, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
-void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 void    BGSLocalizedString_LoadChunk(void* list, TESFile* file);
-void    TESFullName_LoadFullNameChunk(AVFullName* fullName, TESFile* file);
+void    TESFullName_LoadFullNameChunk(TESFullName* fullName, TESFile* file);
 void    TESTexture_LoadTextureChunk(TESTexture* texture, TESFile* file);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    TESForm_LoadSoundTagComponent(ActorValueInfo* form, TESFile* file);
@@ -1982,9 +1982,9 @@ bool ActorValueInfo::Load(TESFile* file)
             case 'DIDE':
                 {
                     ContextSave context(0x62);
-                    ScrapBuffer buffer;
+                    AutoScrapBuffer buffer;
                     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-                    char* text = buffer.data;
+                    char* text = buffer.pPtr;
                     TESFile_GetChunkData_uint(file, text, file->chunkSize);
                     SetFormEditorID(text);
                     MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -2007,7 +2007,7 @@ bool ActorValueInfo::Load(TESFile* file)
                 BGSLocalizedString_LoadChunk(unk160, file);
                 break;
             case 'LLUF':
-                TESFullName_LoadFullNameChunk(static_cast<AVFullName*>(this), file);
+                TESFullName_LoadFullNameChunk(static_cast<TESFullName*>(this), file);
                 break;
             case 'NOCI':
                 TESTexture_LoadTextureChunk(dynamic_cast<TESTexture*>(this), file);
@@ -2035,10 +2035,10 @@ bool ActorValueInfo::Load(TESFile* file)
 
 // @f4 0x14069fd40
 namespace ns_ActorValueInfo_CallModifiedCallback {
-struct Owner;
-typedef std::function<void(void*, Owner&, float, float, void*)> Callback;
+struct ActorValueInfo;
+typedef std::function<void(void*, ActorValueInfo&, float, float, void*)> Callback;
 
-struct Owner {
+struct ActorValueInfo {
     void ActorValueInfo_CallModifiedCallback(void* a, float b, float c, void* d);
 
     uint8_t unk00[0x48];
@@ -2046,7 +2046,7 @@ struct Owner {
 };
 
 // Invokes the callback when set.
-void Owner::ActorValueInfo_CallModifiedCallback(void* a, float b, float c, void* d) {
+void ActorValueInfo::ActorValueInfo_CallModifiedCallback(void* a, float b, float c, void* d) {
     if (callback) {
         callback(a, *this, b, c, d);
     }
@@ -2059,15 +2059,15 @@ extern "C" void std_function_operator_assign_Actor(void* self, void* result);
 extern "C" void Actor_ConditionModifiedCallback();
 extern "C" char std_Func_impl_vftable_Actor;
 
-struct Cls {
+struct ActorValueInfo {
     uint8_t unk00[0x48];
     uint8_t callable[0x128];
-    uint32_t unk170;
+    uint32_t eAVType;
 };
 
-extern "C" int ActorValue_lambda_c07e0742_helper_func_cdecl(Cls* self)
+extern "C" int ActorValue_lambda_c07e0742_helper_func_cdecl(ActorValueInfo* self)
 {
-    if (self != nullptr && self->unk170 == 5) {
+    if (self != nullptr && self->eAVType == 5) {
         struct {
             void* vtable;
             void (*fn)();
@@ -3613,20 +3613,20 @@ const char* ActorValueInfo_GetFormEditorID_Object::ActorValueInfo_GetFormEditorI
 // @f4 0x1406a1830
 namespace ns_ActorValueInfo_GetFormEditorIDLength {
 // Reasoned: the name length (0x70), measured from the text (0x68) when not cached (0xffff).
-struct ActorValueInfo_GetFormEditorIDLength_Name
+struct ActorValueInfo
 {
     size_t ActorValueInfo_GetFormEditorIDLength() const;
 
     uint8_t     unk00[0x68];
-    const char* text;   // 0x68
-    uint16_t    length; // 0x70
+    const char* cFormEditorID_pString;   // 0x68
+    uint16_t    cFormEditorID_sLen; // 0x70
 };
 
-size_t ActorValueInfo_GetFormEditorIDLength_Name::ActorValueInfo_GetFormEditorIDLength() const
+size_t ActorValueInfo::ActorValueInfo_GetFormEditorIDLength() const
 {
-    if (length == 0xffff)
-        return strlen(text);
-    return length;
+    if (cFormEditorID_sLen == 0xffff)
+        return strlen(cFormEditorID_pString);
+    return cFormEditorID_sLen;
 }
 }   // namespace ns_ActorValueInfo_GetFormEditorIDLength
 
@@ -3775,7 +3775,7 @@ unsigned int ActorValueInfo_QFullCacheIndex(C* self)
 
 // @f4 0x1406a18c0
 namespace ns_ActorValueInfo_QPermanentCacheIndex {
-struct C {
+struct ActorValueInfo {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -3824,12 +3824,12 @@ struct C {
     long long unk168;
     long long unk170;
     long long unk178;
-    unsigned int unk180;
+    unsigned int iPermanentCacheIndex;
 };
 
-unsigned int ActorValueInfo_QPermanentCacheIndex(C* self)
+unsigned int ActorValueInfo_QPermanentCacheIndex(ActorValueInfo* self)
 {
-    return self->unk180;
+    return self->iPermanentCacheIndex;
 }
 }   // namespace ns_ActorValueInfo_QPermanentCacheIndex
 
@@ -3855,12 +3855,12 @@ void Flags::ActorValueInfo_SetFlag(uint32_t mask, bool on)
 namespace ns_ActorValueInfo_SetModifiedCallback {
 extern "C" void std_function_operator_assign_Actor(void* self);
 
-struct Cls {
+struct ActorValueInfo {
     uint8_t unk00[0x18];
     void* ptr18;
 };
 
-extern "C" void ActorValueInfo_SetModifiedCallback(Cls* self, Cls* other)
+extern "C" void ActorValueInfo_SetModifiedCallback(ActorValueInfo* self, ActorValueInfo* other)
 {
     std_function_operator_assign_Actor(reinterpret_cast<uint8_t*>(self) + 0x48);
     void* p = other->ptr18;

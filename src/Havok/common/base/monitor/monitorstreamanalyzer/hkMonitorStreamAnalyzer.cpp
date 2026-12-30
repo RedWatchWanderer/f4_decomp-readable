@@ -28,21 +28,21 @@
 
 // @f4 0x141a9e400
 namespace ns_hkMonitorStreamStringMap_ctor_hkMonitorStreamAnalyzer {
-struct Object;
+struct hkMonitorStreamStringMap;
 
-struct Object
+struct hkMonitorStreamStringMap
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_map_m_data; // +0x0
+    int m_map_m_size; // +0x8
+    unsigned int m_map_m_capacityAndFlags; // +0xc
 };
 
 
-Object* hkMonitorStreamStringMap_ctor_hkMonitorStreamAnalyzer(Object* apArg1)
+hkMonitorStreamStringMap* hkMonitorStreamStringMap_ctor_hkMonitorStreamAnalyzer(hkMonitorStreamStringMap* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_map_m_capacityAndFlags = 0x80000000;
+    apArg1->m_map_m_data = 0;
+    apArg1->m_map_m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkMonitorStreamStringMap_ctor_hkMonitorStreamAnalyzer
@@ -60,9 +60,9 @@ hkMonitorStreamStringMap_ctor_hkFinishLoadedObjectFlag::hkMonitorStreamStringMap
 
 // @f4 0x141a9e430
 namespace ns_hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer {
-struct Object;
+struct StringMap;
 
-struct Object
+struct StringMap
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -70,7 +70,7 @@ struct Object
 
 void hkStringPtr_ctor(void*);
 
-void* hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(Object* apArg1)
+void* hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(StringMap* apArg1)
 {
     hkStringPtr_ctor(&apArg1->m8);
     return apArg1;
@@ -79,9 +79,9 @@ void* hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(Object* ap
 
 // @f4 0x141a9e460
 namespace ns_hkMonitorStreamStringMap_StringMap_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct StringMap;
 
-struct Object
+struct StringMap
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -89,7 +89,7 @@ struct Object
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkMonitorStreamStringMap_StringMap_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkMonitorStreamStringMap_StringMap_ctor_hkFinishLoadedObjectFlag(StringMap* apArg1)
 {
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m8);
     return apArg1;
@@ -1767,22 +1767,22 @@ namespace ns_hkFindChildByName {
 namespace hkString { int strCmp(const char* string1, const char* string2); }
 
 
-class hkxNode
+class Node
 {
 public:
     char pad[0x60];
-    hkxNode** m_childrenData;  // +0x60 (hkArray<hkRefPtr<hkxNode> >)
+    Node** m_childrenData;  // +0x60 (hkArray<hkRefPtr<hkxNode> >)
     int m_childrenSize;        // +0x68
     int m_childrenCapacity;
     char pad70[0x10];
     const char* m_name;        // +0x80
 };
 
-hkxNode* hkFindChildByName(hkxNode* node, const char* name, hkBool returnFirstIfNotFound)
+Node* hkFindChildByName(Node* node, const char* name, hkBool returnFirstIfNotFound)
 {
     for (int i = 0; i < node->m_childrenSize; ++i)
     {
-        hkxNode* child = node->m_childrenData[i];
+        Node* child = node->m_childrenData[i];
         if (hkString::strCmp(name, child->m_name) == 0)
             return node->m_childrenData[i];
     }
@@ -1795,9 +1795,9 @@ hkxNode* hkFindChildByName(hkxNode* node, const char* name, hkBool returnFirstIf
 // @f4 0x141aa3e70
 namespace ns_hkFindNextChildByName {
 namespace hkString { int strCmp(const char*, const char*); }
-struct NamedObject { char objectState[0x80]; const char* name; };
-struct ObjectCollection { char collectionState[0x60]; hkArray<NamedObject*> objects; NamedObject* hkFindNextChildByName(const char*, NamedObject*) const; };
-NamedObject* ObjectCollection::hkFindNextChildByName(const char* name, NamedObject* previous) const {
+struct Node { char objectState[0x80]; const char* name; };
+struct ObjectCollection { char collectionState[0x60]; hkArray<Node*> objects; Node* hkFindNextChildByName(const char*, Node*) const; };
+Node* ObjectCollection::hkFindNextChildByName(const char* name, Node* previous) const {
     const int initialCount = objects.getSize();
     int index = 0;
     for (; index < initialCount; ++index) {
@@ -1821,7 +1821,7 @@ namespace hkString {
 int snprintf(char* buffer, int count, const char* fmt, ...);
 }
 
-struct hkMonitorNode {
+struct Node {
     float m_samples[12];
     unsigned int m_counts[12];
     char m_reserved[0x20];
@@ -1837,7 +1837,7 @@ extern const char str_12_3f[];
 extern const char str_empty_12[];
 }
 
-void printSingleNodeValues(hkOstream* outstream, float maxMem, const hkMonitorNode* node)
+void printSingleNodeValues(hkOstream* outstream, float maxMem, const Node* node)
 {
     char buffer[248];
     unsigned int maxCount = 0;
@@ -1901,20 +1901,20 @@ hkMonitorStreamAnalyzer::Node* getNodeAtSample(hkMonitorStreamAnalyzer::Node* cu
 
 // @f4 0x141aa4900
 namespace ns_outputStatsForFrame {
-struct MonitorNode;
+struct Node;
 
 struct NodeArray {
-  MonitorNode** m_data;
+  Node** m_data;
   int m_size;
   int m_capacityAndFlags;
 
   int getSize() const { return m_size; }
-  MonitorNode*& operator[](int i) { return m_data[i]; }
-  MonitorNode*& back() { return m_data[m_size - 1]; }
-  void pushBack(MonitorNode* node);
+  Node*& operator[](int i) { return m_data[i]; }
+  Node*& back() { return m_data[m_size - 1]; }
+  void pushBack(Node* node);
 };
 
-struct MonitorNode {
+struct Node {
   float m_value[24];
   NodeArray m_children;
   double m_absoluteStartTime;
@@ -1925,17 +1925,17 @@ struct MonitorNode {
 extern double real_3ff0000000000000;
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(void*, void*, int);
-extern MonitorNode* getNodeAtSample_hkMonitorStreamAnalyzer_Node(MonitorNode*, MonitorNode*, double, int);
+extern Node* getNodeAtSample_hkMonitorStreamAnalyzer_Node(Node*, Node*, double, int);
 
-inline void NodeArray::pushBack(MonitorNode* node) {
+inline void NodeArray::pushBack(Node* node) {
   if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
-    hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(MonitorNode*));
+    hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(Node*));
   }
   m_data[m_size++] = node;
 }
 
-void outputStatsForFrame(MonitorNode* rootNode, float frameStartTime, float sampleInterval, int numSamples, NodeArray& outputNodes, int valueIndex) {
-  MonitorNode* firstNode = rootNode->m_children[0];
+void outputStatsForFrame(Node* rootNode, float frameStartTime, float sampleInterval, int numSamples, NodeArray& outputNodes, int valueIndex) {
+  Node* firstNode = rootNode->m_children[0];
   int i = 0;
   while (firstNode && firstNode->m_type == 2) {
     i++;
@@ -1946,7 +1946,7 @@ void outputStatsForFrame(MonitorNode* rootNode, float frameStartTime, float samp
     firstNode = rootNode->m_children[i];
   }
 
-  MonitorNode* lastNode = rootNode->m_children.back();
+  Node* lastNode = rootNode->m_children.back();
   int j = rootNode->m_children.getSize() - 1;
   while (lastNode && lastNode->m_type == 2) {
     j--;
@@ -1972,7 +1972,7 @@ void outputStatsForFrame(MonitorNode* rootNode, float frameStartTime, float samp
   rootNode->m_absoluteStartTime = firstNode->m_absoluteStartTime;
   rootNode->m_value[valueIndex] = (float)(((double)frameStartTime + endTime - rootNode->m_absoluteStartTime) + real_3ff0000000000000);
 
-  MonitorNode* lastFound = 0;
+  Node* lastFound = 0;
   while (numSamples != 0 && currentTime < endTime) {
     lastFound = getNodeAtSample_hkMonitorStreamAnalyzer_Node(rootNode, lastFound, (double)frameStartTime + currentTime, valueIndex);
     if (lastFound) {
@@ -2034,12 +2034,12 @@ struct Node
     int m_sampleCount;
 };
 
-struct FrameInfo
+struct hkMonitorStreamFrameInfo
 {
     char m_pad[8];
-    int m_field08;
-    int m_field0c;
-    int m_field10;
+    int m_indexOfTimer0;
+    int m_indexOfTimer1;
+    int m_absoluteTimeCounter;
 };
 
 struct NodeArray
@@ -2070,7 +2070,7 @@ static void clearAndDeallocate(hkMemoryAllocator& alloc, PtrArray& arr)
 extern "C" void outputStatsForFrame(Node* node, float absoluteFrameStartTimes, float ratio,
                               int count, void* outNodes, int mode);
 
-void* getNodeSampledAtTick(FrameInfo* info, int frameIndex, int tick,
+void* getNodeSampledAtTick(hkMonitorStreamFrameInfo* info, int frameIndex, int tick,
                            NodeArray* nodes, int maxX, float frameTime,
                            float absoluteFrameStartTimes)
 {
@@ -2084,7 +2084,7 @@ void* getNodeSampledAtTick(FrameInfo* info, int frameIndex, int tick,
     if (nodes->m_data[frameIndex]->m_sampleCount > 0)
     {
         timerNodesAtTicks.m_size = 0;
-        int mode = (info->m_field10 == 0) ? info->m_field08 : info->m_field0c;
+        int mode = (info->m_absoluteTimeCounter == 0) ? info->m_indexOfTimer0 : info->m_indexOfTimer1;
         outputStatsForFrame(nodes->m_data[frameIndex], absoluteFrameStartTimes, ratio, maxX,
                       &timerNodesAtTicks, mode);
         if (tick < timerNodesAtTicks.m_size)
@@ -2175,14 +2175,14 @@ bool needsRebase(int64_t *a1,double a2,double *a3)
 
 // @f4 0x141aa53d0
 namespace ns_hkMemoryAllocator_bufAlloc_double {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_double(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_double(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);
@@ -2193,14 +2193,14 @@ void* hkMemoryAllocator_bufAlloc_double(Allocator* allocator, uint32_t* size)
 
 // @f4 0x141aa5410
 namespace ns_hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_Node {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_Node(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_Node(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);
@@ -2213,7 +2213,7 @@ void* hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_Node(Allocator* allocat
 namespace ns_hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_TimerCollector {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct TimerCollector
+struct hkMonitorStreamAnalyzer_TimerCollector
 {
     uint8_t unknown000[0xb0];
 };
@@ -2226,12 +2226,12 @@ struct hkMemoryAllocator
     virtual void* bufAlloc(int& size);
 };
 
-TimerCollector* hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_TimerCollector(hkMemoryAllocator* object, int& reqNumInOut)
+hkMonitorStreamAnalyzer_TimerCollector* hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_TimerCollector(hkMemoryAllocator* object, int& reqNumInOut)
 {
     int n = reqNumInOut * 0xb0;
     void* memory = object->bufAlloc(n);
     reqNumInOut = n / 0xb0;
-    return static_cast<TimerCollector*>(memory);
+    return static_cast<hkMonitorStreamAnalyzer_TimerCollector*>(memory);
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_TimerCollector
 
@@ -2520,23 +2520,23 @@ namespace ns_hkDeallocateStack_hkMonitorStreamAnalyzer_Node {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hkMonitorStreamAnalyzer_Node(void* ptr, int n) {
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -2608,10 +2608,10 @@ template class hkStringMap<hkMonitorStreamAnalyzerPrintByTypeInfo *, hkContainer
 
 // @f4 0x141aa61d0
 namespace ns_hkMonitorStreamColorTable_ColorPair_ctor_hkMonitorStreamAnalyzer {
-struct Object;
+struct ColorPair;
 struct Object2;
 
-struct Object
+struct ColorPair
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
@@ -2625,7 +2625,7 @@ struct Object2
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkMonitorStreamColorTable_ColorPair_ctor_hkMonitorStreamAnalyzer(Object2* apArg1, Object* apArg2)
+void* hkMonitorStreamColorTable_ColorPair_ctor_hkMonitorStreamAnalyzer(Object2* apArg1, ColorPair* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
     apArg1->m8 = apArg2->m8;
@@ -2635,20 +2635,20 @@ void* hkMonitorStreamColorTable_ColorPair_ctor_hkMonitorStreamAnalyzer(Object2* 
 
 // @f4 0x141aa6200
 namespace ns_hkMonitorStreamColorTable_ColorPair_ctor_char {
-struct Object;
+struct ColorPair;
 
-struct Object
+struct ColorPair
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_color; // +0x8
 };
 
 void hkStringPtr_ctor_char(void*, void*, int);
 
-void* hkMonitorStreamColorTable_ColorPair_ctor_char(Object* apArg1, void* apArg2, int apArg3)
+void* hkMonitorStreamColorTable_ColorPair_ctor_char(ColorPair* apArg1, void* apArg2, int apArg3)
 {
     hkStringPtr_ctor_char(apArg1, apArg2, apArg3);
-    apArg1->m8 = apArg3;
+    apArg1->m_color = apArg3;
     return apArg1;
 }
 }   // namespace ns_hkMonitorStreamColorTable_ColorPair_ctor_char
@@ -3579,8 +3579,8 @@ public:
     virtual void unk20(void* block, uint32_t size);
 };
 
-struct Item {
-    uint64_t unk00;
+struct hkMonitorStreamFrameInfo {
+    uint64_t m_heading;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -3588,7 +3588,7 @@ struct Item {
 };
 
 struct ItemArray {
-    Item* data;
+    hkMonitorStreamFrameInfo* data;
     uint32_t size;
     uint32_t capacity;
 };
@@ -3597,11 +3597,11 @@ extern Object hkContainerHeapAllocator_s_alloc;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* imp_TlsGetValue;
 
-void hkStringPtr_dtor(Item* item);
+void hkStringPtr_dtor(hkMonitorStreamFrameInfo* item);
 
 ItemArray* hkArray_scalar_deleting_dtor_hkMonitorStreamFrameInfo(ItemArray* array, int flags)
 {
-    Item* items = array->data;
+    hkMonitorStreamFrameInfo* items = array->data;
     for (int index = (int)array->size - 1; index >= 0; --index)
         hkStringPtr_dtor(&items[index]);
 
@@ -3750,7 +3750,7 @@ namespace ns_hkArrayBase_double_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -3759,7 +3759,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_double_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_double_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -3778,7 +3778,7 @@ namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -3787,7 +3787,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkMonitorStreamAnalyzer_Node_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkMonitorStreamAnalyzer_Node_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -3806,7 +3806,7 @@ namespace ns_hkArrayBase_hkMonitorStreamAnalyzerPrintByTypeInfo_clearAndDealloca
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -3815,7 +3815,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkMonitorStreamAnalyzerPrintByTypeInfo_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkMonitorStreamAnalyzerPrintByTypeInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -4470,33 +4470,33 @@ struct SourceEntry
     uint32_t unk0c;
 };
 
-struct DestEntry
+struct ColorPair
 {
-    uint64_t unk00;
-    uint32_t unk08;
+    uint64_t m_colorName;
+    uint32_t m_color;
     uint32_t unk0c;
 };
 
 struct EntryArray
 {
-    DestEntry* data;
+    ColorPair* data;
     int32_t size;
     uint32_t capacityBits;
 };
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
-void hkStringPtr_ctor_2(DestEntry* dest, const SourceEntry* source);
+void hkStringPtr_ctor_2(ColorPair* dest, const SourceEntry* source);
 
 void hkArrayBase_hkMonitorStreamColorTable_ColorPair_pushBack(EntryArray* array, void* lock, const SourceEntry* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0x10);
 
-    DestEntry* slot = array->data + array->size;
+    ColorPair* slot = array->data + array->size;
     if (slot != 0)
     {
         hkStringPtr_ctor_2(slot, entry);
-        slot->unk08 = entry->unk08;
+        slot->m_color = entry->unk08;
     }
 
     array->size++;
@@ -4505,7 +4505,7 @@ void hkArrayBase_hkMonitorStreamColorTable_ColorPair_pushBack(EntryArray* array,
 
 // @f4 0x141aa79a0
 namespace ns_hkArrayBase_hkMonitorStream_TimerCommand_pushBack {
-struct TwoQwordEntry
+struct TimerCommand
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -4513,19 +4513,19 @@ struct TwoQwordEntry
 
 struct TwoQwordEntryArray
 {
-    TwoQwordEntry* data;
+    TimerCommand* data;
     int32_t size;
     uint32_t capacityBits;
 };
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArrayBase_hkMonitorStream_TimerCommand_pushBack(TwoQwordEntryArray* array, void* lock, const TwoQwordEntry* entry)
+void hkArrayBase_hkMonitorStream_TimerCommand_pushBack(TwoQwordEntryArray* array, void* lock, const TimerCommand* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0x10);
 
-    TwoQwordEntry* slot = array->data + array->size;
+    TimerCommand* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 
@@ -5084,10 +5084,10 @@ void hkArrayBase<hkMonitorStreamAnalyzer::Node>::clear()
 // @f4 0x141aa7fb0
 namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_TimerCollector_clear {
 struct hkMonitorStreamAnalyzer { struct Node { char unk00[0xb0]; ~Node() throw(); }; };
-struct TimerCollector { hkMonitorStreamAnalyzer::Node node; };
+struct hkMonitorStreamAnalyzer_TimerCollector { hkMonitorStreamAnalyzer::Node node; };
 struct hkArrayBaseTimerCollector
 {
-    TimerCollector* m_data;
+    hkMonitorStreamAnalyzer_TimerCollector* m_data;
     int m_size;
     int m_capacityAndFlags;
     void hkArrayBase_hkMonitorStreamAnalyzer_TimerCollector_clear();
@@ -5095,9 +5095,9 @@ struct hkArrayBaseTimerCollector
 // src: PC_PDB_2019 0x141aa7fb0
 void hkArrayBaseTimerCollector::hkArrayBase_hkMonitorStreamAnalyzer_TimerCollector_clear()
 {
-    TimerCollector* d = m_data;
+    hkMonitorStreamAnalyzer_TimerCollector* d = m_data;
     for (int i = m_size - 1; i >= 0; --i)
-        d[i].~TimerCollector();
+        d[i].~hkMonitorStreamAnalyzer_TimerCollector();
     m_size = 0;
 }
 }   // namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_TimerCollector_clear
@@ -5272,14 +5272,14 @@ template void hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAlloc
 
 // @f4 0x141aa8150
 namespace ns_Indenter_clear {
-struct Object;
+struct Indenter;
 struct Object2;
 
-struct Object
+struct Indenter
 {
     Object2* m0;
-    int m8;
-    int mc;
+    int m_indent_m_size;
+    int m_indent_m_capacityAndFlags;
 };
 
 struct Object2
@@ -5288,16 +5288,16 @@ struct Object2
 };
 
 extern unsigned char hkContainerDebugAllocator_s_alloc[];
-void hkArrayUtil_reserve(void*, void*, Object*, int, int);
+void hkArrayUtil_reserve(void*, void*, Indenter*, int, int);
 
-void Indenter_clear(Object* apArg1)
+void Indenter_clear(Indenter* apArg1)
 {
     __int64 tmp;
-    if (((int)(apArg1->mc & 0x3fffffff)) < 1)
+    if (((int)(apArg1->m_indent_m_capacityAndFlags & 0x3fffffff)) < 1)
     {
-        hkArrayUtil_reserve(&tmp, hkContainerDebugAllocator_s_alloc, apArg1, (((int)((apArg1->mc & 0x3fffffff) + (apArg1->mc & 0x3fffffff))) > 1 ? (apArg1->mc & 0x3fffffff) + (apArg1->mc & 0x3fffffff) : 1), 1);
+        hkArrayUtil_reserve(&tmp, hkContainerDebugAllocator_s_alloc, apArg1, (((int)((apArg1->m_indent_m_capacityAndFlags & 0x3fffffff) + (apArg1->m_indent_m_capacityAndFlags & 0x3fffffff))) > 1 ? (apArg1->m_indent_m_capacityAndFlags & 0x3fffffff) + (apArg1->m_indent_m_capacityAndFlags & 0x3fffffff) : 1), 1);
     }
-    (&apArg1->m8)[0] = 1;
+    (&apArg1->m_indent_m_size)[0] = 1;
     apArg1->m0->m0 = 0;
 }
 }   // namespace ns_Indenter_clear
@@ -6049,16 +6049,16 @@ struct DestEntry;
 class LocalObject;
 struct SourceEntry;
 
-struct Object
+struct ColorPair
 {
-    uint64_t unk00;
-    uint32_t unk08;
+    uint64_t m_colorName;
+    uint32_t m_color;
     uint32_t unk0c;
 };
 
 struct EntryArray
 {
-    Object* data;
+    ColorPair* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -6068,16 +6068,16 @@ extern LocalObject hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 void hkStringPtr_ctor_2(DestEntry*,const SourceEntry*);
 
-void hkArray_pushBack_hkMonitorStreamColorTable(EntryArray* array, const Object* entry)
+void hkArray_pushBack_hkMonitorStreamColorTable(EntryArray* array, const ColorPair* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x10);
 
-    Object* slot = &array->data[array->size];
+    ColorPair* slot = &array->data[array->size];
     if (slot != 0)
     {
         hkStringPtr_ctor_2((DestEntry*)slot, (const SourceEntry*)entry);
-        slot->unk08 = entry->unk08;
+        slot->m_color = entry->m_color;
     }
 
     ++array->size;

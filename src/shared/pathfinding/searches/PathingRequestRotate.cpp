@@ -18,20 +18,20 @@ extern "C" void* PathingRequest_ctor(void* aSelf);
 extern "C" char PathingRequestRotate_vftable[];
 
 // The object being constructed.  src: reasoned name
-struct Self
+struct PathingRequestRotate
 {
     void* m_pVtbl;              // 0x00
     char pad008[0xd0];
-    unsigned int m_uFlagsD8;    // 0xD8
+    unsigned int ActorAttributes_uiData;    // 0xD8
 };
 
 // Constructs the rotate pathing request.  src: reasoned name
-Self* PathingRequestRotate_ctor(Self* self)
+PathingRequestRotate* PathingRequestRotate_ctor(PathingRequestRotate* self)
 {
     PathingRequest_ctor(self);
     void** pVtbl = &self->m_pVtbl;
     *pVtbl = PathingRequestRotate_vftable;
-    self->m_uFlagsD8 |= 0x200;
+    self->ActorAttributes_uiData |= 0x200;
     return self;
 }
 }   // namespace ns_PathingRequestRotate_ctor

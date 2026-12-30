@@ -60,16 +60,16 @@ Buffer* BSStaticTriShapeDB_CpuBuffer_ctor_uint64(Buffer* buffer, void* owner, un
 
 // @f4 0x141c81480
 namespace ns_BSStaticTriShapeDB_CpuBuffer_ctor {
-struct Buffer {
+struct CpuBuffer {
     char* begin;                 // 00
     char* end;                   // 08
-    Buffer* parent;    // 10
+    CpuBuffer* parent;    // 10
     void* owner;                 // 18
     volatile long refs;          // 20
 };
 
 // src: reasoned; a view sharing the source buffer: copies its range and owner, points at it and adds a reference to it. Name unknown.
-Buffer* BSStaticTriShapeDB_CpuBuffer_ctor(Buffer* buffer, Buffer* source)
+CpuBuffer* BSStaticTriShapeDB_CpuBuffer_ctor(CpuBuffer* buffer, CpuBuffer* source)
 {
     buffer->begin = source->begin;
     buffer->end = source->end;
@@ -88,7 +88,7 @@ struct Part;
 void BSStaticTriShapeDB_DecRef(Part* part);
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct CpuBuffer {
     char unknown000[0x10];
     Part* part;
 
@@ -96,7 +96,7 @@ struct Owner {
 };
 
 // Hands the part on when there is one.
-void Owner::BSStaticTriShapeDB_CpuBuffer_dtor()
+void CpuBuffer::BSStaticTriShapeDB_CpuBuffer_dtor()
 {
     if (part)
         BSStaticTriShapeDB_DecRef(part);
@@ -145,11 +145,11 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-struct Obj;
-struct Obj
+struct CpuBuffer;
+struct CpuBuffer
 {
     char pad[0x10];
-    Obj* member;           // 0x10
+    CpuBuffer* member;           // 0x10
     char pad2[0x20 - 0x18];
     long refCount;          // 0x20
 
@@ -157,7 +157,7 @@ struct Obj
 };
 
 
-void Obj::BSStaticTriShapeDB_DecRef()
+void CpuBuffer::BSStaticTriShapeDB_DecRef()
 {
     if (_InterlockedDecrement(&refCount) == 0)
     {
@@ -205,13 +205,13 @@ extern "C" void BSStaticTriShapeDB_DBTraits_Destroy(void** self)
 
 // @f4 0x141c81770
 namespace ns_BSStaticTriShapeDB_DBTraits_IsReleasable {
-struct Object {
+struct CpuBuffer {
     char unk00[0x20];
     int kind;  // 20
 };
 
 // src: reasoned; true when the object kind is 1. Name unknown.
-bool BSStaticTriShapeDB_DBTraits_IsReleasable(void* unused, Object* const* object)
+bool BSStaticTriShapeDB_DBTraits_IsReleasable(void* unused, CpuBuffer* const* object)
 {
     return (*object)->kind == 1;
 }
@@ -277,7 +277,7 @@ extern "C" void BSResource_FileID_ctor_uint(void* self, uint32_t a, uint32_t b);
 extern "C" void BSStaticTriShapeDB_Request_ID(void* self, void* a, uint32_t b, uint8_t c);
 extern "C" uint32_t BSStaticTriShapeDB_ExtC_uiExt;
 
-struct Cls {
+struct ShapeID {
     uint32_t unk00;
     uint32_t unk04;
 };
@@ -287,7 +287,7 @@ struct Local {
     uint32_t unk08;
 };
 
-extern "C" void BSStaticTriShapeDB_Request_ShapeID(Cls* self, void* a, uint32_t b, uint8_t c)
+extern "C" void BSStaticTriShapeDB_Request_ShapeID(ShapeID* self, void* a, uint32_t b, uint8_t c)
 {
     uint32_t ebx = self->unk00;
     uint32_t edx = self->unk04;
@@ -300,8 +300,8 @@ extern "C" void BSStaticTriShapeDB_Request_ShapeID(Cls* self, void* a, uint32_t 
 
 // @f4 0x141c82220
 namespace ns_BSStaticTriShapeDB_Request_ID {
-struct BSStaticTriShapeStream {
-    virtual ~BSStaticTriShapeStream() throw();
+struct Stream {
+    virtual ~Stream() throw();
     uint32_t unk8;
     volatile long refCount;
 };
@@ -311,14 +311,14 @@ struct BSStaticTriShapeReqItem {
     uint64_t b;
 };
 
-struct BSStaticTriShapeReqCtx {
+struct Reader {
     BSStaticTriShapeReqItem items[3];
     uint32_t flags[3];
     uint32_t count;
     uint64_t unk40;
     uint32_t unk48;
     uint32_t pad4c;
-    BSStaticTriShapeStream* stream;
+    Stream* stream;
     uint64_t unk58;
     uint64_t unk60;
     uint8_t* db;
@@ -327,14 +327,14 @@ struct BSStaticTriShapeReqCtx {
 extern "C" {
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager;
 void BSReadWriteLock_LockForRead(void* lock);
-uint32_t BSStaticTriShapeDB_Request_Reader(BSStaticTriShapeReqCtx* ctx, const void* id, void* handle, uint32_t flags, bool flag4);
+uint32_t BSStaticTriShapeDB_Request_Reader(Reader* ctx, const void* id, void* handle, uint32_t flags, bool flag4);
 void BSReadWriteLock_UnlockRead(void* lock);
 }
 
 // Acquires the BSStaticTriShapeDB lock, dispatches the request, clears temporary items, and releases the stream.
 // src: PC_PDB_2019 0x141c82220
 uint32_t BSStaticTriShapeDB_Request(const void* id, void* handle, uint32_t flags, bool flag4) {
-    BSStaticTriShapeReqCtx ctx;
+    Reader ctx;
     ctx.items[0].a = 0;
     ctx.items[0].b = 0;
     ctx.items[1].a = 0;
@@ -360,7 +360,7 @@ uint32_t BSStaticTriShapeDB_Request(const void* id, void* handle, uint32_t flags
         ctx.count = 0;
     }
     BSReadWriteLock_UnlockRead(ctx.db + 0x20);
-    BSStaticTriShapeStream* s = ctx.stream;
+    Stream* s = ctx.stream;
     if (s) {
         long cur = s->refCount;
         long old;
@@ -408,17 +408,17 @@ struct ShapeID {
     uint32_t offset;
 };
 
-struct ResourceID {
+struct ID {
     BSResource::FileID fileID;
     uint32_t uiDir;
 };
 
-void BSStaticTriShapeDB_ShapeIDToResourceID(ResourceID& outID, const ShapeID& shapeID) {
+void BSStaticTriShapeDB_ShapeIDToResourceID(ID& outID, const ShapeID& shapeID) {
     uint32_t dir = shapeID.fileID;
     uint32_t offset = shapeID.offset;
     uint32_t base = BSStaticTriShapeDB_ExtC_uiExt;
 
-    ResourceID tmp;
+    ID tmp;
     tmp.fileID.FileID::FileID(offset, base);
     uint64_t value = (uint64_t(tmp.fileID.high) << 32) | uint64_t(tmp.fileID.low);
     outID.fileID.low = uint32_t(value);
@@ -459,7 +459,7 @@ void BSStaticTriShapeDB_UnregisterPSGRegisteredEvent(void* rcx, void* rdx) {
 namespace ns_BSStaticTriShapeDB_QueuedHandles_ctor {
 // BSStaticTriShapeDB::QueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>, 2> (primary vtable at +0,
 // BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
-struct BSStaticTriShapeDB_QueuedHandles {
+struct QueuedHandles {
     const void* const* vtable;
     uint8_t unk08[0x58];
     const void* const* postFlushNotifyVtable;
@@ -477,12 +477,12 @@ extern const void* const BSQueuedResourceCollection_vftable_BSStaticTriShapeDB_I
 extern const void* const BSStaticTriShapeDB_QueuedHandles_vftable_QueuedFile[];
 extern const void* const BSStaticTriShapeDB_QueuedHandles_vftable_BSResource[];
 // base-class constructor
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSStaticTriShapeDB_QueuedHandles* collection, void* arg1, void* arg2, bool arg3);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(QueuedHandles* collection, void* arg1, void* arg2, bool arg3);
 // BSTArrayBase constructor
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSStaticTriShapeDB::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-BSStaticTriShapeDB_QueuedHandles* ConstructBSStaticTriShapeDB_QueuedHandles(BSStaticTriShapeDB_QueuedHandles* handles, void* aePriority, void* apParent)
+QueuedHandles* ConstructBSStaticTriShapeDB_QueuedHandles(QueuedHandles* handles, void* aePriority, void* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, false);
     handles->vtable = BSQueuedResourceCollection_vftable_BSStaticTriShapeDB_QueuedFile;
@@ -565,7 +565,7 @@ namespace ns_BSStaticTriShapeDB_QueuedHandles_GetDescription {
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // A task queue whose queued count sits at +0xc0.  src: STRING "Queued %u static tri shapes."
-struct StaticTriShapeQueue {
+struct QueuedHandles {
     char unknown000[0xc0];
     unsigned int queuedCount;
 
@@ -573,7 +573,7 @@ struct StaticTriShapeQueue {
 };
 
 // Writes the queue's status line.
-bool StaticTriShapeQueue::BSStaticTriShapeDB_QueuedHandles_GetDescription(char* buffer, unsigned int bufferSize)
+bool QueuedHandles::BSStaticTriShapeDB_QueuedHandles_GetDescription(char* buffer, unsigned int bufferSize)
 {
     FormatTextBuffer(buffer, bufferSize, "Queued %u static tri shapes.", queuedCount);
     return true;
@@ -634,7 +634,7 @@ struct Pool {
     }
 };
 
-struct LocalBuilder {
+struct Builder {
     const void* vtable;         // 0x00
     Chain chain;      // 0x08
     uint8_t unk40[8];
@@ -648,7 +648,7 @@ struct LocalBuilder {
     uint8_t unk89;
 };
 
-LocalBuilder* BSStaticTriShapeDB_Builder_ctor(LocalBuilder* self, const Vector3* origin, uint8_t flag)
+Builder* BSStaticTriShapeDB_Builder_ctor(Builder* self, const Vector3* origin, uint8_t flag)
 {
     self->vtable = &BSStaticTriShapeDB_Builder_vftable;
     self->chain.Chain::Chain();
@@ -759,7 +759,7 @@ struct ScopedTempBuffer : TempBuffer
 };
 
 // Geometry source: vertex data, 16-bit index data and the vertex descriptor.
-struct GeometrySource
+struct CpuBuffer
 {
     void* vertices;
     void* indices;    // 0x08
@@ -767,16 +767,16 @@ struct GeometrySource
     uint64_t vertexDesc;  // 0x18; the low four bits are the vertex size in dwords
 };
 
-struct GeometryBuilder
+struct Builder
 {
-    bool BSStaticTriShapeDB_Builder_AddShape_CpuBuffer(const GeometrySource* source, uint32_t vertexCount, uint32_t indexCount, void* userData);
+    bool BSStaticTriShapeDB_Builder_AddShape_CpuBuffer(const CpuBuffer* source, uint32_t vertexCount, uint32_t indexCount, void* userData);
 };
 
-bool BSStaticTriShapeDB_Builder_AddShape_uint64(GeometryBuilder* builder, uint64_t vertexDesc, const char* data, uint32_t size,
+bool BSStaticTriShapeDB_Builder_AddShape_uint64(Builder* builder, uint64_t vertexDesc, const char* data, uint32_t size,
                    uint32_t vertexCount, uint32_t indexCount, void* userData) throw();
 
 // Packs the vertices and the indices into one block and builds from it.
-bool GeometryBuilder::BSStaticTriShapeDB_Builder_AddShape_CpuBuffer(const GeometrySource* source, uint32_t vertexCount, uint32_t indexCount,
+bool Builder::BSStaticTriShapeDB_Builder_AddShape_CpuBuffer(const CpuBuffer* source, uint32_t vertexCount, uint32_t indexCount,
                                     void* userData)
 {
     uint32_t vertexBytes = (static_cast<uint32_t>(source->vertexDesc << 2) & 0x3C) * vertexCount;
@@ -1005,22 +1005,22 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct SharedResource
+struct CpuBuffer
 {
     const void* operations;
     void* data;
-    SharedResource* parent;
+    CpuBuffer* parent;
     void* metadata;
     long references;
 };
 
-SharedResource* BSStaticTriShapeDB_CreateCpuBuffer_CpuBuffer(SharedResource* source)
+CpuBuffer* BSStaticTriShapeDB_CreateCpuBuffer_CpuBuffer(CpuBuffer* source)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    SharedResource* resource = static_cast<SharedResource*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(SharedResource), 16, true));
+    CpuBuffer* resource = static_cast<CpuBuffer*>(
+        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CpuBuffer), 16, true));
     if (resource)
     {
         resource->operations = source->operations;
@@ -1044,21 +1044,21 @@ struct GridSpec
     uint32_t dimC;
 };
 
-struct GridData
+struct CpuBuffer
 {
     void* first;
     void* second;
 };
 
-GridData* BSStaticTriShapeDB_CreateCpuBuffer_uint64(uint64_t count, uint32_t span, uint32_t bytes);
+CpuBuffer* BSStaticTriShapeDB_CreateCpuBuffer_uint64(uint64_t count, uint32_t span, uint32_t bytes);
 
-void BSStaticTriShapeDB_lambda_7d859c20_operator_call(GridSpec* spec, GridData** out)
+void BSStaticTriShapeDB_lambda_7d859c20_operator_call(GridSpec* spec, CpuBuffer** out)
 {
     uint64_t count = spec->count;
     uint32_t dimC = spec->dimC;
     uint32_t span = (uint32_t)((count << 2) & 0x3c) * spec->dimB;
     uint32_t bytes = dimC * 2;
-    GridData* data = BSStaticTriShapeDB_CreateCpuBuffer_uint64(count, span, bytes);
+    CpuBuffer* data = BSStaticTriShapeDB_CreateCpuBuffer_uint64(count, span, bytes);
     memset(data->first, 0, span);
     memset(data->second, 0, bytes);
     *out = data;
@@ -2921,34 +2921,34 @@ uint32_t Find(BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEventPtrArray& array, 
 
 // @f4 0x141c85560
 namespace ns_BSTBTreePolicy_InsertEntry_BSSHA1_Value_BSStaticTriShapeDB_BSStaticTriShapeDB {
-struct Digest {
+struct Value {
   unsigned char data[20];
-  Digest() {}
-  Digest(const Digest &rhs) {
+  Value() {}
+  Value(const Value &rhs) {
     memcpy_s(data, sizeof(data), rhs.data, sizeof(data));
   }
-  Digest &operator=(const Digest &rhs) {
+  Value &operator=(const Value &rhs) {
     memcpy_s(data, sizeof(data), rhs.data, sizeof(data));
     return *this;
   }
-  bool operator==(const Digest &rhs) const {
+  bool operator==(const Value &rhs) const {
     return memcmp(data, rhs.data, sizeof(data)) == 0;
   }
 };
-struct ResourceID {
+struct DataList {
   unsigned __int64 file;
   unsigned directory;
-  ResourceID() : file(0), directory(0) {}
-  ResourceID &operator=(const ResourceID &r) {
+  DataList() : file(0), directory(0) {}
+  DataList &operator=(const DataList &r) {
     file = r.file;
     directory = r.directory;
     return *this;
   }
-  ResourceID(const ResourceID &r) : file(r.file), directory(r.directory) {}
+  DataList(const DataList &r) : file(r.file), directory(r.directory) {}
 };
 struct ResourceEntry {
-  Digest key;
-  ResourceID value;
+  Value key;
+  DataList value;
   ResourceEntry() {}
   ResourceEntry(const ResourceEntry &rhs) : key(rhs.key), value(rhs.value) {}
 };
@@ -2975,8 +2975,8 @@ extern void BSTBTreePolicy_Node_SetFromAccum_BSSHA1(ResourcePage *, unsigned, co
 extern void BSTBTreePolicy_ShiftRight_BSSHA1(ResourcePage *, unsigned, unsigned);
 // src: the key length, paired records, child array, and median split.
 bool BSTBTreePolicy_InsertEntry_BSSHA1_Value_BSStaticTriShapeDB_BSStaticTriShapeDB(ResourceTree *tree, ResourcePage *page, unsigned &split,
-                   Promotion &promoted, const Digest &key,
-                   const ResourceID &value, InsertResult &result, bool unique) {
+                   Promotion &promoted, const Value &key,
+                   const DataList &value, InsertResult &result, bool unique) {
   unsigned index = 0;
   unsigned count = page->count;
   unsigned first = 0, last = count;
@@ -4250,19 +4250,19 @@ BSResource::Streamer<BSResource::TargetHandle, 16384>::Streamer()
 namespace ns_BSStaticTriShapeDB_Builder_BTEntry_ctor {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct BSStaticTriShapeDB_Builder_BTEntry_ctor_Struct {
+struct BTEntry {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
+    uint64_t Value_pList;
+    uint32_t Value_Count;
 };
 
-extern "C" BSStaticTriShapeDB_Builder_BTEntry_ctor_Struct* BSStaticTriShapeDB_Builder_BTEntry_ctor(BSStaticTriShapeDB_Builder_BTEntry_ctor_Struct* self, BSStaticTriShapeDB_Builder_BTEntry_ctor_Struct* src)
+extern "C" BTEntry* BSStaticTriShapeDB_Builder_BTEntry_ctor(BTEntry* self, BTEntry* src)
 {
     memcpy_s(self, 0x14, src, 0x14);
-    self->unk18 = src->unk18;
-    self->unk20 = src->unk20;
+    self->Value_pList = src->Value_pList;
+    self->Value_Count = src->Value_Count;
     return self;
 }
 }   // namespace ns_BSStaticTriShapeDB_Builder_BTEntry_ctor
@@ -4337,7 +4337,7 @@ SharedRecord* BSResource_EntryDBTraits_CArgs_ctor_BSStaticTriShapeDB(SharedRecor
 
 // @f4 0x141c86e70
 namespace ns_BSStaticTriShapeDB_Index_Entry_ctor {
-struct Cls {
+struct Entry {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
@@ -4353,7 +4353,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" Cls* BSStaticTriShapeDB_Index_Entry_ctor(Cls* self, Cls* other)
+extern "C" Entry* BSStaticTriShapeDB_Index_Entry_ctor(Entry* self, Entry* other)
 {
     self->unk00 = other->unk00;
     self->unk04 = other->unk04;
@@ -4379,34 +4379,34 @@ extern "C" Cls* BSStaticTriShapeDB_Index_Entry_ctor(Cls* self, Cls* other)
 
 // @f4 0x141c86ee0
 namespace ns_BSStaticTriShapeDB_Index_Entry_ctor_BSResource {
-struct RefObject {
+struct Stream {
     uint64_t unk00;
     uint32_t unk08;
     long refCountAndFlags;
 };
 
 struct RefPtr {
-    RefObject* object;
+    Stream* object;
 };
 
-struct Source {
+struct ID {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
 };
 
-struct Destination {
+struct Entry {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t value;
-    RefObject* object;
+    Stream* object;
     uint64_t unk18;
     uint32_t unk20;
     uint32_t unk24;
 };
 
-Destination* BSStaticTriShapeDB_Index_Entry_ctor_BSResource(Destination* self, Source* source, uint32_t value, RefPtr* refPtr, uint64_t aVertexDesc, uint32_t aVertexCount, uint32_t aIndexCount)
+Entry* BSStaticTriShapeDB_Index_Entry_ctor_BSResource(Entry* self, ID* source, uint32_t value, RefPtr* refPtr, uint64_t aVertexDesc, uint32_t aVertexCount, uint32_t aIndexCount)
 {
     self->unk00 = source->unk00;
     self->unk04 = source->unk04;
@@ -4415,7 +4415,7 @@ Destination* BSStaticTriShapeDB_Index_Entry_ctor_BSResource(Destination* self, S
     *valueSlot = value;
 
     self->object = refPtr->object;
-    RefObject* obj = refPtr->object;
+    Stream* obj = refPtr->object;
 
     if (obj != 0) {
         long current = obj->refCountAndFlags;
@@ -4465,17 +4465,17 @@ void* BSTBTreePolicy_ExtractValueFunctor_ctor(void** self, void* value) { *self 
 
 // @f4 0x141c86f80
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSStaticTriShapeDB_2 {
-struct Inner
+struct BSFixedString
 {
     void* data;
 };
 
-void BSFixedString_ctor_3(Inner* dest, Inner* source);
+void BSFixedString_ctor_3(BSFixedString* dest, BSFixedString* source);
 
 struct Handle
 {
     void* object;               // 0x00
-    Inner inner;      // 0x08
+    BSFixedString inner;      // 0x08
     uint32_t id;                // 0x10
 };
 
@@ -4512,25 +4512,25 @@ struct Object2
     int mffc;
 };
 
-struct Lock
+struct BSReadWriteLock
 {
     void* volatile m0; // +0x0
 };
 
-struct Object
+struct Index
 {
     void* volatile m0; // +0x0
     void* m8; // +0x8
     uint64_t m10; // +0x10
     uint32_t m18; // +0x18
     uint32_t m1c; // +0x1c
-    Lock m20; // +0x20
+    BSReadWriteLock m20; // +0x20
 };
 
 bool BSBTreeFile_MemoryPager_AcquireRoot(void*, void*&, uint64_t&, uint32_t&);
-Lock* BSReadWriteLock_ctor(void*);
+BSReadWriteLock* BSReadWriteLock_ctor(void*);
 
-void* BSStaticTriShapeDB_Index_ctor(Object* apArg1, void* apArg2)
+void* BSStaticTriShapeDB_Index_ctor(Index* apArg1, void* apArg2)
 {
     apArg1->m0 = apArg2;
     (&apArg1->m8)[0] = 0;
@@ -4822,20 +4822,20 @@ struct RecordCounts
     uint32_t written;
 };
 
-struct LockedWork
+struct Writer
 {
     WorkRange pending;
     WorkRange completed;
     RecordCounts counts;
     void* scratch;
     void* result;
-    uint32_t resultCount;
-    void* context;
-    void* iterator;
+    uint32_t E_NameID_uiDir;
+    void* E_Stream;
+    void* E_VertexDesc;
     void* handler;
     SharedState::ProtectedData* protectedData;
 
-    LockedWork* BSStaticTriShapeDB_Writer_ctor();
+    Writer* BSStaticTriShapeDB_Writer_ctor();
 };
 
 ReadWriteLock* SharedState::ProtectedData::Lock()
@@ -4843,7 +4843,7 @@ ReadWriteLock* SharedState::ProtectedData::Lock()
     return reinterpret_cast<ReadWriteLock*>(this + 1);
 }
 
-LockedWork* LockedWork::BSStaticTriShapeDB_Writer_ctor()
+Writer* Writer::BSStaticTriShapeDB_Writer_ctor()
 {
     pending.begin = 0;
     pending.end = 0;
@@ -4854,8 +4854,8 @@ LockedWork* LockedWork::BSStaticTriShapeDB_Writer_ctor()
     scratch = 0;
     memset(&counts, 0, sizeof(counts));
     result = 0;
-    resultCount = 0;
-    context = 0;
+    E_NameID_uiDir = 0;
+    E_Stream = 0;
 
     protectedData = &BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager->protectedData;
     BSReadWriteLock_LockForWrite(protectedData->Lock());
@@ -5445,7 +5445,7 @@ struct ManagerDispatch;
 struct RegistryIndex;
 struct RegistryStorage;
 
-struct StaticTriShapeManager {
+struct Manager {
     const ManagerDispatch* dispatch;
     uint32_t registrationState;
     unsigned char registryIndexState[0x2c];
@@ -5453,14 +5453,14 @@ struct StaticTriShapeManager {
     void BSStaticTriShapeDB_Manager_dtor();
 };
 
-extern StaticTriShapeManager* BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager;
+extern Manager* BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager;
 extern const ManagerDispatch BSStaticTriShapeDB_Manager_vftable;
 extern const ManagerDispatch BSTEventSink_BSResource_Archive2_ClearRegistryEvent_vftable;
 
 void BSBTreeFile_MemoryPager_dtor(RegistryIndex* index);
 void BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_dtor(RegistryStorage* storage);
 
-void StaticTriShapeManager::BSStaticTriShapeDB_Manager_dtor()
+void Manager::BSStaticTriShapeDB_Manager_dtor()
 {
     dispatch = &BSStaticTriShapeDB_Manager_vftable;
     BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_dtor(reinterpret_cast<RegistryStorage*>(this + 1));
@@ -5997,12 +5997,12 @@ void* BSStaticTriShapeDB_Builder_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141c883d0
 namespace ns_BSStaticTriShapeDB_CpuBuffer_scalar_deleting_dtor {
-struct Object;
+struct CpuBuffer;
 
-struct Object
+struct CpuBuffer
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* pParent; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -6011,11 +6011,11 @@ void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSStaticTriShapeDB_DecRef(void*, int);
 
-void* BSStaticTriShapeDB_CpuBuffer_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSStaticTriShapeDB_CpuBuffer_scalar_deleting_dtor(CpuBuffer* apArg1, int apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->pParent != 0)
     {
-        BSStaticTriShapeDB_DecRef(apArg1->m10, apArg2);
+        BSStaticTriShapeDB_DecRef(apArg1->pParent, apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -6061,21 +6061,21 @@ void MemoryManager_UpdateInitState(void* manager, int32_t* state);        // laz
 void MemoryManager_Deallocate(void* manager, void* block, bool flag);// manager free/deallocate
 
 // The object held at +0x10 of the owner: vtable at +0, packed refcount at +0xc.
-struct Counter {
+struct Stream {
     virtual void OnZero(int release);   // vtable slot 0, 32-bit arg
     uint32_t unk08;                     // +0x08
     volatile long count;                // +0x0c : high 20 bits = strong refs, low 12 = flags/weak
 };
-struct Owner {
+struct Entry {
     uint64_t  unk00, unk08;   // +0x00, +0x08
-    Counter*  counter;       // +0x10
+    Stream*  counter;       // +0x10
 };
 
 // returns `this`  (rax = rbx)
-Owner* BSStaticTriShapeDB_Index_Entry_scalar_deleting_dtor(Owner* self, uint32_t flags)
+Entry* BSStaticTriShapeDB_Index_Entry_scalar_deleting_dtor(Entry* self, uint32_t flags)
 {
     // +0x000a..0x0016: rbx=self; rcx=[self+0x10]; edi=flags(32-bit!); null-check ref target
-    Counter* c = self->counter;
+    Stream* c = self->counter;
     if (c)
     {
         // +0x0018..0x0033: CAS retry loop.  Crucially, the *return* of the CAS
@@ -6134,9 +6134,9 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSStaticTriSha
 
 // @f4 0x141c88580
 namespace ns_BSStaticTriShapeDB_Manager_scalar_deleting_dtor {
-struct Object;
+struct Manager;
 
-struct Object
+struct Manager
 {
     void* m0; // +0x0
     uint8_t pad8[0x4];
@@ -6155,7 +6155,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSBTreeFile_MemoryPager_dtor(void*);
 void* BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_dtor(void*, int);
 
-void* BSStaticTriShapeDB_Manager_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSStaticTriShapeDB_Manager_scalar_deleting_dtor(Manager* apArg1, int apArg2)
 {
     apArg1->m0 = BSStaticTriShapeDB_Manager_vftable;
     BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_dtor(&apArg1->m38, apArg2);
@@ -6307,7 +6307,7 @@ extern unsigned char BSResource_REntryCache_deadbeef_BSStaticTriShapeDB[];
 void** BSResource_REntryCache_Search_BSStaticTriShapeDB(void* self, const void* arID, const void* tombstone);
 
 // BSResource::ID: file, extension and directory identifiers. // src: PDB 1.10.155
-struct ResourceID
+struct ID
 {
     unsigned int uiFile;
     unsigned int uiExt;
@@ -6317,15 +6317,15 @@ struct ResourceID
 // Common part of every resource entry. // src: PDB 1.10.155
 struct EntryBase
 {
-    ResourceID nameId;
+    ID nameId;
     volatile long ctrl;
 };
 
 // BSResource::REntryCache<...>::AcquireIfExistImpl: look up an existing entry
 // by resource ID and add a reference to it. // src: PDB 1.10.155
-EntryBase* BSResource_REntryCache_AcquireIfExistImpl_BSStaticTriShapeDB(void* self, const ResourceID* arID)
+EntryBase* BSResource_REntryCache_AcquireIfExistImpl_BSStaticTriShapeDB(void* self, const ID* arID)
 {
-    const ResourceID* id = arID;
+    const ID* id = arID;
     void** slot = BSResource_REntryCache_Search_BSStaticTriShapeDB(self, id, BSResource_REntryCache_deadbeef_BSStaticTriShapeDB);
     if (slot == nullptr)
         return nullptr;
@@ -6463,11 +6463,11 @@ struct Unknown_Functor {
     Unknown_Allocator* allocator;
 };
 
-struct Unknown_Field {
+struct BSFixedString {
     void* unk00;
 };
 
-void BSFixedString_ctor_3(Unknown_Field* field, Unknown_Field* other) throw();
+void BSFixedString_ctor_3(BSFixedString* field, BSFixedString* other) throw();
 
 // An item of the array; moving it leaves the source empty.
 struct Unknown_Item {
@@ -6481,7 +6481,7 @@ struct Unknown_Item {
     }
 
     void* unk00;
-    Unknown_Field unk08;
+    BSFixedString unk08;
     uint32_t unk10;
 };
 
@@ -6594,14 +6594,14 @@ uint32_t Array::BSTArray_AddUninitialized_BSStaticTriShapeDB()
 
 // @f4 0x141c88c80
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSSHA1 {
-struct Item
+struct BTEntry
 {
     uint8_t unk00[0x28];
 };
 
 struct Source
 {
-    Item items[20]; // 0x000
+    BTEntry items[20]; // 0x000
     void*          extras[1]; // 0x320
 };
 
@@ -6609,7 +6609,7 @@ struct Entry
 {
     void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSSHA1(const Source* source, uint32_t index);
 
-    Item item;  // 0x00
+    BTEntry item;  // 0x00
     void*          extra; // 0x28
 };
 
@@ -7516,24 +7516,24 @@ template<> bool TriShapeTree::CursorInsertAt(Cursor& arCursor, const TriShapeEnt
 
 // @f4 0x141c89c90
 namespace ns_BSStaticTriShapeDB_Index_CursorInsertAt {
-struct Arg1;
+struct CursorWithEntry;
 
-struct Member40_Arg1
+struct Entry
 {
 	char data[0x8];
 };
 
-struct Arg1
+struct CursorWithEntry
 {
 	char pad00[0x40];
-	Member40_Arg1 k40;
+	Entry E;
 };
 
-void BSBTreeFile_BPTree_CursorInsertAt_BSStaticTriShapeDB(unsigned __int64, Arg1*, unsigned __int64, void*, unsigned char);
+void BSBTreeFile_BPTree_CursorInsertAt_BSStaticTriShapeDB(unsigned __int64, CursorWithEntry*, unsigned __int64, void*, unsigned char);
 
-void BSStaticTriShapeDB_Index_CursorInsertAt(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
+void BSStaticTriShapeDB_Index_CursorInsertAt(unsigned __int64 auiArg0, CursorWithEntry* apArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
 {
-	BSBTreeFile_BPTree_CursorInsertAt_BSStaticTriShapeDB(auiArg0, apArg1, auiArg2, &apArg1->k40, (unsigned char)((unsigned char)auiArg3));
+	BSBTreeFile_BPTree_CursorInsertAt_BSStaticTriShapeDB(auiArg0, apArg1, auiArg2, &apArg1->E, (unsigned char)((unsigned char)auiArg3));
 }
 }   // namespace ns_BSStaticTriShapeDB_Index_CursorInsertAt
 
@@ -8037,7 +8037,7 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSStaticTriShapeDB(UnkSlotLi
 
 // @f4 0x141c8a2f0
 namespace ns_BSStaticTriShapeDB_CsgStream_DoGetName {
-struct Base {
+struct Stream {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -8055,12 +8055,12 @@ struct Base {
     virtual void a14();
     virtual void target();
 };
-struct Obj {
+struct CsgStream {
     char m_pad[0x88];
-    Base* m_obj;
+    Stream* m_obj;
 };
 
-void BSStaticTriShapeDB_CsgStream_DoGetName(Obj* self) { self->m_obj->target(); }
+void BSStaticTriShapeDB_CsgStream_DoGetName(CsgStream* self) { self->m_obj->target(); }
 }   // namespace ns_BSStaticTriShapeDB_CsgStream_DoGetName
 
 // @f4 0x141c8a300
@@ -8214,7 +8214,7 @@ uint64_t BSStaticTriShapeDB_CsgStream_DoRead(uint64_t self, uint64_t apBuffer, u
 // @f4 0x141c8a400
 namespace ns_BSStaticTriShapeDB_CsgStream_DoReadAt {
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct CRITICAL_SECTION {
+struct _RTL_CRITICAL_SECTION {
     _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
@@ -8222,8 +8222,8 @@ struct CRITICAL_SECTION {
     void* LockSemaphore;
     uint64_t SpinCount;
 };
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);
 
 // src: zlib 1.2.7 public interface
 typedef unsigned char Bytef;
@@ -8313,7 +8313,7 @@ struct BSCriticalSection {
     void Lock() { EnterCriticalSection(&section); }
     void Unlock() { LeaveCriticalSection(&section); }
 
-    CRITICAL_SECTION section;
+    _RTL_CRITICAL_SECTION section;
 };
 
 // src: PC_PDB_2019 for the page cache types and methods
@@ -8472,17 +8472,17 @@ void BSQueuedResourceCollection_DoRegisterPostFlush_BSStaticTriShapeDB(Object* o
 
 // @f4 0x141c8a750
 namespace ns_BSStaticTriShapeDB_CsgStream_DoSeek {
-struct StandInStream {
+struct CsgStream {
     uint8_t pad0[8];
-    uint32_t size;
+    uint32_t uiTotalSize;
     uint8_t pad1[0x98 - 0xc];
-    int64_t position;
+    int64_t CurrentOffset;
 };
 
 // src: reasoned
-int32_t BSStaticTriShapeDB_CsgStream_DoSeek(StandInStream* self, int64_t offset, int32_t origin, int64_t* outPosition) {
-    int64_t pos = self->position;
-    int64_t size = self->size;
+int32_t BSStaticTriShapeDB_CsgStream_DoSeek(CsgStream* self, int64_t offset, int32_t origin, int64_t* outPosition) {
+    int64_t pos = self->CurrentOffset;
+    int64_t size = self->uiTotalSize;
     switch (origin) {
     case 0: pos = offset; break;
     case 1: pos += offset; break;
@@ -8490,7 +8490,7 @@ int32_t BSStaticTriShapeDB_CsgStream_DoSeek(StandInStream* self, int64_t offset,
     }
     if (pos < 0) pos = 0;
     else if (pos >= size) pos = size;
-    self->position = pos;
+    self->CurrentOffset = pos;
     *outPosition = pos;
     return 0;
 }
@@ -8631,7 +8631,7 @@ bool BSTHashMapBase_GetAt_BSSHA1(Owner* owner, void* a, void* b)
 
 // @f4 0x141c8aa10
 namespace ns_BSBTreeFile_PGFSEDL_GetAt_BSStaticTriShapeDB {
-struct StreamRecord
+struct Entry
 {
     uint32_t key[3];
     uint32_t flags;
@@ -8643,16 +8643,16 @@ struct StreamRecord
 
 struct StreamRecordPage
 {
-    StreamRecord records[102];
+    Entry records[102];
     uint32_t pageLink;
     uint32_t pageIndex;
     uint32_t pageFlags;
     uint32_t countAndFlags;
 };
 
-StreamRecord* BSStaticTriShapeDB_Index_Entry_operator_assign(StreamRecord* destination, const StreamRecord* source);
+Entry* BSStaticTriShapeDB_Index_Entry_operator_assign(Entry* destination, const Entry* source);
 
-bool BSBTreeFile_PGFSEDL_GetAt_BSStaticTriShapeDB(const StreamRecordPage* page, uint32_t index, StreamRecord* record)
+bool BSBTreeFile_PGFSEDL_GetAt_BSStaticTriShapeDB(const StreamRecordPage* page, uint32_t index, Entry* record)
 {
     const uint32_t count = page->countAndFlags & 0x7fffffff;
     const bool found = index < count;
@@ -8931,7 +8931,7 @@ namespace ns_BSBTreeFile_BPTree_NewRoot_BSStaticTriShapeDB {
 struct Object;
 struct Local20;
 struct Local8;
-struct Arg1;
+struct ID;
 struct Type4_8;
 
 struct Object
@@ -8952,7 +8952,7 @@ struct Local8
 	unsigned __int64 u0;
 };
 
-struct Arg1
+struct ID
 {
 	unsigned int u0;
 	unsigned int u4;
@@ -8974,7 +8974,7 @@ struct Type4_8
 unsigned char BSBTreeFile_MemoryPager_AllocatePage(unsigned __int64, void*, void*);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 
-void BSBTreeFile_BPTree_NewRoot_BSStaticTriShapeDB(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+void BSBTreeFile_BPTree_NewRoot_BSStaticTriShapeDB(Object* apThis, ID* apArg1, unsigned __int64 auiArg2)
 {
 	Local8 kLocal8;
 	Local20 kLocal20;
@@ -9211,7 +9211,7 @@ struct BPTree
     char pad[0x20];
 };
 
-struct IndexLayout
+struct Index
 {
     BPTree Tr;
     BSReadWriteLock Lock;
@@ -9219,7 +9219,7 @@ struct IndexLayout
 
 void BSBTreeFile_BPTree_CursorClearEach_BSStaticTriShapeDB(BPTree* apTree, Cursor* apCursor, NOOPFunctor* apFunctor) throw();
 
-void BSStaticTriShapeDB_Index_OnClearRegistry(IndexLayout* self)
+void BSStaticTriShapeDB_Index_OnClearRegistry(Index* self)
 {
     BSAutoWriteLock lock(self->Lock);
     {
@@ -9361,21 +9361,21 @@ bool EntryDBBase::BSResource_EntryDBBase_PopIfSameOrBetter_BSStaticTriShapeDB(un
 
 // @f4 0x141c8baa0
 namespace ns_BSStaticTriShapeDB_Manager_ProcessEvent {
-struct Member10
+struct Index
 {
 	char data[0x8];
 };
 
-struct Object
+struct Manager
 {
 	char pad00[0x10];
-	Member10 k10;
+	Index Registry;
 };
 void BSStaticTriShapeDB_Index_OnClearRegistry(void* apThis);
 
-int BSStaticTriShapeDB_Manager_ProcessEvent(Object* apThis)
+int BSStaticTriShapeDB_Manager_ProcessEvent(Manager* apThis)
 {
-	BSStaticTriShapeDB_Index_OnClearRegistry(&apThis->k10);
+	BSStaticTriShapeDB_Index_OnClearRegistry(&apThis->Registry);
 	return 0;
 }
 }   // namespace ns_BSStaticTriShapeDB_Manager_ProcessEvent
@@ -10807,12 +10807,12 @@ HashKey** BSResource_REntryCache_Search_BSStaticTriShapeDB(HashTable* table, con
 namespace ns_BSStaticTriShapeDB_Builder_BTEntry_Set {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct Src {
-    uint64_t unk00;
-    uint32_t unk08;
+struct DataList {
+    uint64_t pList;
+    uint32_t Count;
 };
 
-extern "C" void BSStaticTriShapeDB_Builder_BTEntry_Set(void* self, const void* src, Src* extra)
+extern "C" void BSStaticTriShapeDB_Builder_BTEntry_Set(void* self, const void* src, DataList* extra)
 {
     memcpy_s(self, 0x14, src, 0x14);
     uint8_t* p = reinterpret_cast<uint8_t*>(self);

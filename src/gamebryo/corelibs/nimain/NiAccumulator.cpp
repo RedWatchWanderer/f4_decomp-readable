@@ -61,20 +61,20 @@ void NiAccumulator_IsEqual(void)
 
 // @f4 0x141bda610
 namespace ns_NiAccumulator_ctor {
-struct Object
+struct NiAccumulator
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned __int64 uiValue;
+	unsigned __int64 m_pkCamera;
 };
 extern void* NiAccumulator_vftable[];
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(NiAccumulator* apThis);
 
-Object* NiAccumulator_ctor(Object* apThis)
+NiAccumulator* NiAccumulator_ctor(NiAccumulator* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiAccumulator_vftable;
-	apThis->uiValue = 0;
+	apThis->m_pkCamera = 0;
 	return apThis;
 }
 }   // namespace ns_NiAccumulator_ctor
@@ -98,30 +98,30 @@ void NiAccumulator_FinishAccumulating(void* rcx)
 
 // @f4 0x141bda660
 namespace ns_NiAccumulator_IsAccumulating {
-struct Object
+struct NiAccumulator
 {
     bool NiAccumulator_IsAccumulating() const;
 
     uint8_t unk00[0x10];
-    void* value; // 0x10
+    void* m_pkCamera; // 0x10
 };
 
 // Whether the field is set.
-bool Object::NiAccumulator_IsAccumulating() const
+bool NiAccumulator::NiAccumulator_IsAccumulating() const
 {
-    return value ? true : false;
+    return m_pkCamera ? true : false;
 }
 }   // namespace ns_NiAccumulator_IsAccumulating
 
 // @f4 0x141bda670
 namespace ns_NiAccumulator_dtor {
-struct Obj {
+struct NiAccumulator {
     void* m_vt;
 };
 extern "C" char NiRefObject_vftable;
 extern "C" long NiRefObject_ms_uiObjects;
 extern "C" long __cdecl _InterlockedDecrement(long volatile*);
-void NiAccumulator_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
+void NiAccumulator_dtor(NiAccumulator* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace ns_NiAccumulator_dtor
 
 // @f4 0x141bda690

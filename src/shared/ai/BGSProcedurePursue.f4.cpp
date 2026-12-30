@@ -146,16 +146,16 @@ public:
   bool bFlag6b;
 };
 
-struct PackageContext {
-  Actor *actor;
+struct BGSProcessParams {
+  Actor *rProcessingActor;
   TESPackage *package;
-  BGSPackageDataList *data;
+  BGSPackageDataList *PackageData;
 };
 class BGSProcessContext {
 public:
-  PackageContext *package;
+  BGSProcessParams *package;
   BGSProcedurePursueExecState *state;
-  BGSPackageDataList &Data() const { return *package->data; }
+  BGSPackageDataList &Data() const { return *package->PackageData; }
   void SetNodeFailed();
 };
 class BGSProcedureBase {
@@ -185,13 +185,13 @@ public:
 // src: PC_PDB_2019 0x1406f22e0
 void BGSProcedurePursue::InitExecState(BGSProcessContext &arContext) const {
   BGSProcedurePursueExecState *pState = arContext.state;
-  Actor &actor = *arContext.package->actor;
+  Actor &rProcessingActor = *arContext.package->rProcessingActor;
   NiPointer<TESObjectREFR> sptarget;
   RefrHandles::GetSmartPointer(pState->hTarget, sptarget);
   if (!sptarget) {
     TargetData *pTarget = static_cast<TargetData *>(Parameters.GetParam(0, arContext.Data()));
     if (pTarget) {
-      TargetContext targContext(actor, arContext.package->package);
+      TargetContext targContext(rProcessingActor, arContext.package->package);
       ObjectHandle htarget = pTarget->GetTarget(targContext);
       RefrHandles::GetSmartPointer(htarget, sptarget);
       while (!sptarget && pTarget->HasNextTarget()) {
@@ -377,12 +377,12 @@ struct UnkArray
     BSTArrayBase base;
 };
 
-struct UnkList
+struct ParameterArray
 {
-    UnkList() { unk18 = false; }
+    ParameterArray() { bPointerMode = false; }
 
-    UnkArray unk00;
-    bool unk18;
+    UnkArray ParametersA;
+    bool bPointerMode;
 };
 
 class BGSProcedureBase
@@ -399,7 +399,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList unk08;
+    ParameterArray unk08;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

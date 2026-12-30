@@ -108,23 +108,23 @@ extern "C" void* BaseFormComponent_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct TESObjectTREE {
     uint8_t unk00[0x68];
     uint8_t unk68[0x40];
     uint8_t unk_a8[0x8];
     uint8_t unk_b0[0x8];
     uint8_t unk_b8[0x50];
-    void* unk_108;
+    void* pBaseData;
 };
 
-extern "C" void TESObjectTREE_dtor(Cls* self)
+extern "C" void TESObjectTREE_dtor(TESObjectTREE* self)
 {
     *reinterpret_cast<void**>(self) = &TESObjectTREE_vftable_TESBoundObject;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x68) = &TESObjectTREE_vftable_BGSModelMaterialSwap;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xa8) = &TESObjectTREE_vftable_TESFullName;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xb8) = &TESObjectTREE_vftable_TESProduceForm;
     TESForm_ClearData(self);
-    void* rdi = self->unk_108;
+    void* rdi = self->pBaseData;
     if (rdi != nullptr) {
         BaseTreeData_dtor(rdi);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -355,7 +355,7 @@ public:
 };
 
 // CNAM of a tree.  src: modding community (TESObjectTREE::data)
-struct TESObjectTREEData
+struct OBJ_TREE
 {
     uint8_t pad00[0x30];
 };
@@ -365,7 +365,7 @@ class TESObjectTREE : public TESBoundObject, public TESModelTextureSwap, public 
 public:
     bool Load(TESFile* file);
 
-    TESObjectTREEData m_data;       // d8
+    OBJ_TREE m_data;       // d8
 };
 
 // src: RTTI (TESObjectTREE vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -442,7 +442,7 @@ bool TESObjectTREE::Load(TESFile* file)
             break;
         }
         case CHUNK_CNAM:
-            if (file->m_chunkSize == sizeof(TESObjectTREEData))
+            if (file->m_chunkSize == sizeof(OBJ_TREE))
                 file->GetChunkData(&m_data, sizeof(m_data));
             break;
         case CHUNK_STCP:
@@ -462,47 +462,47 @@ bool TESObjectTREE::Load(TESFile* file)
 
 // @f4 0x1403475d0
 namespace ns_TESObjectTREE_InitializeData {
-struct Object
+struct TESObjectTREE
 {
 	char pad00[0xd8];
-	unsigned int ud8;
-	unsigned int udc;
-	unsigned int ue0;
-	unsigned int ue4;
-	unsigned int ue8;
-	unsigned int uec;
-	unsigned int uf0;
-	unsigned int uf4;
-	unsigned int uf8;
-	unsigned int ufc;
-	unsigned int u100;
-	unsigned int u104;
+	unsigned int Data_fTrunkFlexibility;
+	unsigned int Data_fBranchFlexibility;
+	unsigned int Data_fTrunkAmplitude;
+	unsigned int Data_fFrontAmplitude;
+	unsigned int Data_fBackAmplitude;
+	unsigned int Data_fSideAmplitude;
+	unsigned int Data_fFrontFrequency;
+	unsigned int Data_fBackFrequency;
+	unsigned int Data_fSideFrequency;
+	unsigned int Data_fLeafFlexibility;
+	unsigned int Data_fLeafAmplitude;
+	unsigned int Data_fLeafFrequency;
 	char pad108[0x8];
-	unsigned int u110;
+	unsigned int eType;
 };
 
 
-void TESObjectTREE_InitializeData(Object* apThis)
+void TESObjectTREE_InitializeData(TESObjectTREE* apThis)
 {
-	apThis->ud8 = 0x3f800000;
-	apThis->udc = 0x3f800000;
-	apThis->ue0 = 0x3cf5c28f;
-	apThis->ue4 = 0x3f19999a;
-	apThis->ue8 = 0x3e4ccccd;
-	apThis->uec = 0x3ecccccd;
-	apThis->uf0 = 0x3d99999a;
-	apThis->uf4 = 0x3ccccccd;
-	apThis->uf8 = 0x3d0f5c29;
-	apThis->ufc = 0x3f800000;
-	apThis->u100 = 0x3f800000;
-	apThis->u104 = 0x3f800000;
-	apThis->u110 = 2;
+	apThis->Data_fTrunkFlexibility = 0x3f800000;
+	apThis->Data_fBranchFlexibility = 0x3f800000;
+	apThis->Data_fTrunkAmplitude = 0x3cf5c28f;
+	apThis->Data_fFrontAmplitude = 0x3f19999a;
+	apThis->Data_fBackAmplitude = 0x3e4ccccd;
+	apThis->Data_fSideAmplitude = 0x3ecccccd;
+	apThis->Data_fFrontFrequency = 0x3d99999a;
+	apThis->Data_fBackFrequency = 0x3ccccccd;
+	apThis->Data_fSideFrequency = 0x3d0f5c29;
+	apThis->Data_fLeafFlexibility = 0x3f800000;
+	apThis->Data_fLeafAmplitude = 0x3f800000;
+	apThis->Data_fLeafFrequency = 0x3f800000;
+	apThis->eType = 2;
 }
 }   // namespace ns_TESObjectTREE_InitializeData
 
 // @f4 0x140347660
 namespace ns_TESObjectTREE_Activate {
-struct Object;
+struct TESObjectTREE;
 
 class Membera8_Object
 {
@@ -523,7 +523,7 @@ struct Memberb8_Object
 	char data[0x8];
 };
 
-struct Object
+struct TESObjectTREE
 {
 	char pad00[0xa8];
 	Membera8_Object ka8;
@@ -532,7 +532,7 @@ struct Object
 
 unsigned char TESProduceForm_HandleActivate(void*, unsigned __int64, unsigned __int64);
 
-unsigned char TESObjectTREE_Activate(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+unsigned char TESObjectTREE_Activate(TESObjectTREE* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	unsigned int r0 = apThis->ka8.V7();
 	if ((unsigned int)r0)
@@ -589,23 +589,23 @@ bool TreeObject::TESObjectTREE_GetActivateText(ObjectReference* reference, BSStr
 
 // @f4 0x140347760
 namespace ns_TESObjectTREE_ReplaceModel {
-struct Object;
+struct TESObjectTREE;
 
-struct Object
+struct TESObjectTREE
 {
 	char pad00[0xd8];
-	float fd8;
-	float fdc;
+	float Data_fTrunkFlexibility;
+	float Data_fBranchFlexibility;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTreeManager;
-void BSTreeManager_SetTreeFlexibility(unsigned __int64, Object*, float, unsigned int);
-void TESObject_ReplaceModel(Object*);
+void BSTreeManager_SetTreeFlexibility(unsigned __int64, TESObjectTREE*, float, unsigned int);
+void TESObject_ReplaceModel(TESObjectTREE*);
 
-void TESObjectTREE_ReplaceModel(Object* apThis)
+void TESObjectTREE_ReplaceModel(TESObjectTREE* apThis)
 {
-	BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager, apThis, apThis->fd8, 0);
-	BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager, apThis, apThis->fdc, 1);
+	BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager, apThis, apThis->Data_fTrunkFlexibility, 0);
+	BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager, apThis, apThis->Data_fBranchFlexibility, 1);
 	TESObject_ReplaceModel(apThis);
 }
 }   // namespace ns_TESObjectTREE_ReplaceModel
@@ -899,7 +899,7 @@ struct PlainArray
     }
 };
 
-struct ArrayPair
+struct BaseTreeData
 {
     void* unk00;
     PlainArray first;
@@ -909,7 +909,7 @@ struct ArrayPair
 };
 
 // Frees both arrays, the second one first.
-void ArrayPair::BaseTreeData_dtor()
+void BaseTreeData::BaseTreeData_dtor()
 {
     second.Destroy();
     first.Destroy();

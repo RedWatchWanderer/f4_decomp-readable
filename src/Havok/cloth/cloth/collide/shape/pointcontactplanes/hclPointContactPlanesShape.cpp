@@ -130,13 +130,13 @@ hclPointContactPlanesShape* hclPointContactPlanesShape_createTransformedShapeVir
 
 // @f4 0x141ec3980
 namespace ns_hclPointContactPlanesShape_getClosestPoint4 {
-struct Obj {
+struct hclPointContactPlanesShape {
     uint8_t unk00[0x18];
-    const __m128* data;
+    const __m128* m_contactPlanes;
 };
 
 void hclPointContactPlanesShape_getClosestPoint4(
-    Obj* obj,
+    hclPointContactPlanesShape* obj,
     const __m128* inMat,
     const __m128* offset,
     const uint16_t* idx,
@@ -144,10 +144,10 @@ void hclPointContactPlanesShape_getClosestPoint4(
     __m128* tmpMat,
     __m128* outVec)
 {
-    tmpMat[0] = obj->data[idx[0]];
-    tmpMat[1] = obj->data[idx[1]];
-    tmpMat[2] = obj->data[idx[2]];
-    tmpMat[3] = obj->data[idx[3]];
+    tmpMat[0] = obj->m_contactPlanes[idx[0]];
+    tmpMat[1] = obj->m_contactPlanes[idx[1]];
+    tmpMat[2] = obj->m_contactPlanes[idx[2]];
+    tmpMat[3] = obj->m_contactPlanes[idx[3]];
 
     __m128 m0 = _mm_mul_ps(inMat[0], tmpMat[0]);
     __m128 m1 = _mm_mul_ps(inMat[1], tmpMat[1]);
@@ -180,13 +180,13 @@ void hclPointContactPlanesShape_getClosestPoint4(
 
 // @f4 0x141ec3ad0
 namespace ns_hclPointContactPlanesShape_getClosestPoint4Virtual {
-struct Obj {
+struct hclPointContactPlanesShape {
     uint8_t unk00[0x18];
-    const __m128* data;
+    const __m128* m_contactPlanes;
 };
 
 void hclPointContactPlanesShape_getClosestPoint4Virtual(
-    Obj* obj,
+    hclPointContactPlanesShape* obj,
     const __m128* inMat,
     const __m128* offset,
     const uint16_t* idx,
@@ -194,10 +194,10 @@ void hclPointContactPlanesShape_getClosestPoint4Virtual(
     __m128* tmpMat,
     __m128* outVec)
 {
-    tmpMat[0] = obj->data[idx[0]];
-    tmpMat[1] = obj->data[idx[1]];
-    tmpMat[2] = obj->data[idx[2]];
-    tmpMat[3] = obj->data[idx[3]];
+    tmpMat[0] = obj->m_contactPlanes[idx[0]];
+    tmpMat[1] = obj->m_contactPlanes[idx[1]];
+    tmpMat[2] = obj->m_contactPlanes[idx[2]];
+    tmpMat[3] = obj->m_contactPlanes[idx[3]];
 
     __m128 m0 = _mm_mul_ps(inMat[0], tmpMat[0]);
     __m128 m1 = _mm_mul_ps(inMat[1], tmpMat[1]);

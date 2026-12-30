@@ -100,13 +100,13 @@ struct ScopedBlock
     uint32_t size;
 };
 
-struct Created
+struct PipboyCommandResult
 {
     char data[0x28];
 };
 
 bool PlayerCharacter_CanFastTravel(void* owner, int id, ScopedBlock* block) throw();
-Created* FastTravelCommandResult_ctor(Created* self, uint32_t id, bool a, bool b, ScopedBlock* block) throw();
+PipboyCommandResult* FastTravelCommandResult_ctor(PipboyCommandResult* self, uint32_t id, bool a, bool b, ScopedBlock* block) throw();
 extern void* pPlayer_2;
 
 struct CheckFastTravelCommand
@@ -114,19 +114,19 @@ struct CheckFastTravelCommand
     char pad00[8];
     uint32_t id;
 
-    Created* DoExecute();
+    PipboyCommandResult* DoExecute();
 };
 
-Created* CheckFastTravelCommand::DoExecute()
+PipboyCommandResult* CheckFastTravelCommand::DoExecute()
 {
-    Created* result = 0;
+    PipboyCommandResult* result = 0;
     ScopedBlock block;
     bool flag = PlayerCharacter_CanFastTravel(pPlayer_2, -1, &block);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* mem = MemoryManager_Instance_cbuffer.Allocate(sizeof(Created), 0, false);
+    void* mem = MemoryManager_Instance_cbuffer.Allocate(sizeof(PipboyCommandResult), 0, false);
     if (mem)
-        result = FastTravelCommandResult_ctor((Created*)mem, id, true, flag, &block);
+        result = FastTravelCommandResult_ctor((PipboyCommandResult*)mem, id, true, flag, &block);
     return result;
 }
 }   // namespace ns_CheckFastTravelCommand_DoExecute

@@ -223,21 +223,21 @@ void ImageSpaceEffect_Dispatch(ImageSpaceEffectVatsTarget*)
 // @f4 0x1428ce4e0
 namespace ns_ImageSpaceEffect_AcquireRenderTargets {
 // An entry tracked by the owner; each entry holds three signed handle slots and a state byte.
-struct Entry {
+struct ImageSpaceTexture {
     uint8_t pad00[0x10];
-    int32_t handle0;
-    int32_t handle1;
-    int32_t handle2;
+    int32_t iRenderTarget;
+    int32_t iDepthBuffer;
+    int32_t iStencilBuffer;
     uint8_t pad1C[8];
-    uint8_t state;
+    uint8_t AcquiredTarget;
 };
 
 // The owner: a plain array of entry pointers plus a 16-bit live count.
-struct Owner {
+struct ImageSpaceEffect {
     uint8_t pad00[0x48];
-    Entry** items;
-    uint16_t pad50;
-    uint16_t count;
+    ImageSpaceTexture** pTextures_m_pBase;
+    uint16_t pTextures_m_usMaxSize;
+    uint16_t pTextures_m_usSize;
 };
 
 extern uint8_t BSGraphics_gRenderTargetManager;
@@ -247,26 +247,26 @@ void BSGraphics_RenderTargetManager_AcquireRenderTarget(void* manager, int32_t h
 bool BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(void* manager, int32_t handle);
 void BSGraphics_RenderTargetManager_AcquireDepthStencil(void* manager, int32_t handle);
 
-void ImageSpaceEffect_AcquireRenderTargets(Owner* self)
+void ImageSpaceEffect_AcquireRenderTargets(ImageSpaceEffect* self)
 {
-    uint32_t count = self->count;
+    uint32_t count = self->pTextures_m_usSize;
     for (uint32_t i = 2; i < count; ++i) {
-        Entry* entry = self->items[i];
-        if (entry->handle0 >= 0) {
-            bool done = !BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(&BSGraphics_gRenderTargetManager, entry->handle0);
-            entry->state = done;
+        ImageSpaceTexture* entry = self->pTextures_m_pBase[i];
+        if (entry->iRenderTarget >= 0) {
+            bool done = !BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(&BSGraphics_gRenderTargetManager, entry->iRenderTarget);
+            entry->AcquiredTarget = done;
             if (done)
-                BSGraphics_RenderTargetManager_AcquireRenderTarget(&BSGraphics_gRenderTargetManager, entry->handle0);
-        } else if (entry->handle1 >= 0) {
-            bool done = !BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(&BSGraphics_gRenderTargetManager, entry->handle1);
-            entry->state = done;
+                BSGraphics_RenderTargetManager_AcquireRenderTarget(&BSGraphics_gRenderTargetManager, entry->iRenderTarget);
+        } else if (entry->iDepthBuffer >= 0) {
+            bool done = !BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(&BSGraphics_gRenderTargetManager, entry->iDepthBuffer);
+            entry->AcquiredTarget = done;
             if (done)
-                BSGraphics_RenderTargetManager_AcquireDepthStencil(&BSGraphics_gRenderTargetManager, entry->handle1);
-        } else if (entry->handle2 >= 0) {
-            bool done = !BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(&BSGraphics_gRenderTargetManager, entry->handle2);
-            entry->state = done;
+                BSGraphics_RenderTargetManager_AcquireDepthStencil(&BSGraphics_gRenderTargetManager, entry->iDepthBuffer);
+        } else if (entry->iStencilBuffer >= 0) {
+            bool done = !BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(&BSGraphics_gRenderTargetManager, entry->iStencilBuffer);
+            entry->AcquiredTarget = done;
             if (done)
-                BSGraphics_RenderTargetManager_AcquireDepthStencil(&BSGraphics_gRenderTargetManager, entry->handle2);
+                BSGraphics_RenderTargetManager_AcquireDepthStencil(&BSGraphics_gRenderTargetManager, entry->iStencilBuffer);
         }
     }
 }
@@ -279,52 +279,52 @@ extern HandlePool BSGraphics_gRenderTargetManager;
 void BSGraphics_RenderTargetManager_ReleaseRenderTarget(HandlePool* pool, int index);
 void BSGraphics_RenderTargetManager_ReleaseDepthStencil(HandlePool* pool, int index);
 
-struct PendingEntry
+struct ImageSpaceTexture
 {
     uint64_t unk00;
-    uint64_t unk08;
-    int primaryIndex;    // 10
-    int secondaryIndex;  // 14
-    int fallbackIndex;   // 18
-    uint32_t unk1c;
-    uint32_t unk20;
-    bool pending;        // 24
+    uint64_t pTexture;
+    int iRenderTarget;    // 10
+    int iDepthBuffer;  // 14
+    int iStencilBuffer;   // 18
+    uint32_t iFilterMode;
+    uint32_t iClampMode;
+    bool AcquiredTarget;        // 24
 };
 
-struct PendingOwner
+struct ImageSpaceEffect
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pEffectList_m_pBase;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pEffectParamList_m_pBase;
     uint64_t unk38;
     uint64_t unk40;
-    PendingEntry** entries;  // 48
-    uint16_t capacity;       // 50
-    uint16_t count;          // 52
+    ImageSpaceTexture** pTextures_m_pBase;  // 48
+    uint16_t pTextures_m_usMaxSize;       // 50
+    uint16_t pTextures_m_usSize;          // 52
 
     void ImageSpaceEffect_ReleaseRenderTargets();
 };
 
-void PendingOwner::ImageSpaceEffect_ReleaseRenderTargets()
+void ImageSpaceEffect::ImageSpaceEffect_ReleaseRenderTargets()
 {
-    uint32_t total = count;
+    uint32_t total = pTextures_m_usSize;
     for (uint32_t i = 2; i < total; ++i)
     {
-        PendingEntry* entry = entries[i];
-        if (entry->pending)
+        ImageSpaceTexture* entry = pTextures_m_pBase[i];
+        if (entry->AcquiredTarget)
         {
-            if (entry->primaryIndex >= 0)
-                BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, entry->primaryIndex);
-            else if (entry->secondaryIndex >= 0)
-                BSGraphics_RenderTargetManager_ReleaseDepthStencil(&BSGraphics_gRenderTargetManager, entry->secondaryIndex);
-            else if (entry->fallbackIndex >= 0)
-                BSGraphics_RenderTargetManager_ReleaseDepthStencil(&BSGraphics_gRenderTargetManager, entry->fallbackIndex);
+            if (entry->iRenderTarget >= 0)
+                BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, entry->iRenderTarget);
+            else if (entry->iDepthBuffer >= 0)
+                BSGraphics_RenderTargetManager_ReleaseDepthStencil(&BSGraphics_gRenderTargetManager, entry->iDepthBuffer);
+            else if (entry->iStencilBuffer >= 0)
+                BSGraphics_RenderTargetManager_ReleaseDepthStencil(&BSGraphics_gRenderTargetManager, entry->iStencilBuffer);
         }
-        entry->pending = false;
+        entry->AcquiredTarget = false;
     }
 }
 }   // namespace ns_ImageSpaceEffect_ReleaseRenderTargets
@@ -379,24 +379,24 @@ struct Node
     uint32_t first;     // +0xa4
 };
 
-struct Owner
+struct ImageSpaceEffect
 {
     uint8_t pad0[0x10];
-    PtrArray nodes;     // +0x10
+    PtrArray pEffectList;     // +0x10
     uint8_t pad28[0x18];
-    PtrArray objects;   // +0x40
+    PtrArray pTextures;   // +0x40
     uint8_t pad58[0x18];
-    PtrArray links;     // +0x70
-    PtrArray indices;   // +0x88
+    PtrArray pEffectInputs;     // +0x70
+    PtrArray pEffectOutput;   // +0x88
 };
 
 void ImageSpaceTexture_SetFilterMode(void* object, int32_t arg);
 
-void ImageSpaceEffect_ApplyEffectTextures(Owner* owner, uint32_t index)
+void ImageSpaceEffect_ApplyEffectTextures(ImageSpaceEffect* owner, uint32_t index)
 {
-    Node* node = (Node*)owner->nodes.base[index];
-    ChildLink* links = (ChildLink*)owner->links.base[index];
-    uint32_t* indices = (uint32_t*)owner->indices.base[index];
+    Node* node = (Node*)owner->pEffectList.base[index];
+    ChildLink* links = (ChildLink*)owner->pEffectInputs.base[index];
+    uint32_t* indices = (uint32_t*)owner->pEffectOutput.base[index];
     uint32_t first = node->first;
     int32_t count = node->children.maxSize;
     for (int32_t i = first; i < count; ++i)
@@ -405,7 +405,7 @@ void ImageSpaceEffect_ApplyEffectTextures(Owner* owner, uint32_t index)
         if ((int32_t)link->object >= 0)
         {
             int32_t arg = link->arg;
-            void* object = owner->objects.base[link->object];
+            void* object = owner->pTextures.base[link->object];
             node->children.SetAt(i, object);
             if (object)
                 ImageSpaceTexture_SetFilterMode(object, arg);
@@ -413,7 +413,7 @@ void ImageSpaceEffect_ApplyEffectTextures(Owner* owner, uint32_t index)
     }
     for (uint32_t i = 0; i < first; ++i)
     {
-        void* object = owner->objects.base[indices[i]];
+        void* object = owner->pTextures.base[indices[i]];
         node->children.SetAt(i, object);
         if (object)
             ImageSpaceTexture_SetFilterMode(object, 0);
@@ -497,13 +497,13 @@ struct PtrArray
     }
 };
 
-struct Owner
+struct ImageSpaceEffect
 {
     uint8_t pad0[0x10];
-    PtrArray first;   // +0x10
-    PtrArray second;  // +0x28
+    PtrArray pEffectList;   // +0x10
+    PtrArray pEffectParamList;  // +0x28
     uint8_t pad40[0x48];
-    PtrArray third;   // +0x88
+    PtrArray pEffectOutput;   // +0x88
 };
 
 struct Target
@@ -517,11 +517,11 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-void ImageSpaceEffect_SetEffect(Owner* owner, uint32_t index, Target* a, void* b, int value)
+void ImageSpaceEffect_SetEffect(ImageSpaceEffect* owner, uint32_t index, Target* a, void* b, int value)
 {
-    owner->first.SetAt(index, a);
-    owner->second.SetAt(index, b);
-    int* rec = (int*)owner->third.base[index];
+    owner->pEffectList.SetAt(index, a);
+    owner->pEffectParamList.SetAt(index, b);
+    int* rec = (int*)owner->pEffectOutput.base[index];
     if (rec == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -529,7 +529,7 @@ void ImageSpaceEffect_SetEffect(Owner* owner, uint32_t index, Target* a, void* b
         rec = (int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     }
     *rec = value;
-    owner->third.SetAt(index, rec);
+    owner->pEffectOutput.SetAt(index, rec);
     a->dirty = 1;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect
@@ -569,13 +569,13 @@ struct PtrArray
     }
 };
 
-struct Owner
+struct ImageSpaceEffect
 {
     uint8_t pad0[0x10];
-    PtrArray first;   // +0x10
-    PtrArray second;  // +0x28
+    PtrArray pEffectList;   // +0x10
+    PtrArray pEffectParamList;  // +0x28
     uint8_t pad40[0x48];
-    PtrArray third;   // +0x88
+    PtrArray pEffectOutput;   // +0x88
 };
 
 struct Target
@@ -589,11 +589,11 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-void ImageSpaceEffect_SetEffect_2(Owner* owner, uint32_t index, Target* a, void* b, int aiOutput1, int aiOutput2)
+void ImageSpaceEffect_SetEffect_2(ImageSpaceEffect* owner, uint32_t index, Target* a, void* b, int aiOutput1, int aiOutput2)
 {
-    owner->first.SetAt(index, a);
-    owner->second.SetAt(index, b);
-    int* rec = (int*)owner->third.base[index];
+    owner->pEffectList.SetAt(index, a);
+    owner->pEffectParamList.SetAt(index, b);
+    int* rec = (int*)owner->pEffectOutput.base[index];
     if (rec == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -602,7 +602,7 @@ void ImageSpaceEffect_SetEffect_2(Owner* owner, uint32_t index, Target* a, void*
     }
     rec[0] = aiOutput1;
     rec[1] = aiOutput2;
-    owner->third.SetAt(index, rec);
+    owner->pEffectOutput.SetAt(index, rec);
     a->dirty = 2;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect_2
@@ -642,13 +642,13 @@ struct PtrArray
     }
 };
 
-struct Owner
+struct ImageSpaceEffect
 {
     uint8_t pad0[0x10];
-    PtrArray first;   // +0x10
-    PtrArray second;  // +0x28
+    PtrArray pEffectList;   // +0x10
+    PtrArray pEffectParamList;  // +0x28
     uint8_t pad40[0x48];
-    PtrArray third;   // +0x88
+    PtrArray pEffectOutput;   // +0x88
 };
 
 struct Target
@@ -662,11 +662,11 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-void ImageSpaceEffect_SetEffect_3(Owner* owner, uint32_t index, Target* a, void* b, int aiOutput1, int aiOutput2, int aiOutput3)
+void ImageSpaceEffect_SetEffect_3(ImageSpaceEffect* owner, uint32_t index, Target* a, void* b, int aiOutput1, int aiOutput2, int aiOutput3)
 {
-    owner->first.SetAt(index, a);
-    owner->second.SetAt(index, b);
-    int* rec = (int*)owner->third.base[index];
+    owner->pEffectList.SetAt(index, a);
+    owner->pEffectParamList.SetAt(index, b);
+    int* rec = (int*)owner->pEffectOutput.base[index];
     if (rec == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -676,7 +676,7 @@ void ImageSpaceEffect_SetEffect_3(Owner* owner, uint32_t index, Target* a, void*
     rec[0] = aiOutput1;
     rec[1] = aiOutput2;
     rec[2] = aiOutput3;
-    owner->third.SetAt(index, rec);
+    owner->pEffectOutput.SetAt(index, rec);
     a->dirty = 3;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect_3
@@ -716,13 +716,13 @@ struct PtrArray
     }
 };
 
-struct Owner
+struct ImageSpaceEffect
 {
     uint8_t pad0[0x10];
-    PtrArray first;   // +0x10
-    PtrArray second;  // +0x28
+    PtrArray pEffectList;   // +0x10
+    PtrArray pEffectParamList;  // +0x28
     uint8_t pad40[0x48];
-    PtrArray third;   // +0x88
+    PtrArray pEffectOutput;   // +0x88
 };
 
 struct Target
@@ -736,11 +736,11 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-void ImageSpaceEffect_SetEffect_4(Owner* owner, uint32_t index, Target* a, void* b, int aiOutput1, int aiOutput2, int aiOutput3, int aiOutput4)
+void ImageSpaceEffect_SetEffect_4(ImageSpaceEffect* owner, uint32_t index, Target* a, void* b, int aiOutput1, int aiOutput2, int aiOutput3, int aiOutput4)
 {
-    owner->first.SetAt(index, a);
-    owner->second.SetAt(index, b);
-    int* rec = (int*)owner->third.base[index];
+    owner->pEffectList.SetAt(index, a);
+    owner->pEffectParamList.SetAt(index, b);
+    int* rec = (int*)owner->pEffectOutput.base[index];
     if (rec == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -751,7 +751,7 @@ void ImageSpaceEffect_SetEffect_4(Owner* owner, uint32_t index, Target* a, void*
     rec[1] = aiOutput2;
     rec[2] = aiOutput3;
     rec[3] = aiOutput4;
-    owner->third.SetAt(index, rec);
+    owner->pEffectOutput.SetAt(index, rec);
     a->dirty = 4;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffect_4
@@ -763,15 +763,15 @@ extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, b
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct ImageSpaceEffect {
     uint8_t unk00[0x78];
-    void** data;
+    void** pEffectInputs_m_pBase;
     uint8_t unk80[2];
-    uint16_t unk82;
-    uint16_t unk84;
+    uint16_t pEffectInputs_m_usSize;
+    uint16_t pEffectInputs_m_usESize;
 };
 
-extern "C" void ImageSpaceEffect_SetEffectInputs(Cls* self, uint32_t edx, uint32_t r8d, uint32_t r9d)
+extern "C" void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffect* self, uint32_t edx, uint32_t r8d, uint32_t r9d)
 {
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -780,18 +780,18 @@ extern "C" void ImageSpaceEffect_SetEffectInputs(Cls* self, uint32_t edx, uint32
     void* rdx = rax;
     *reinterpret_cast<uint32_t*>(rax) = r8d;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 4) = r9d;
-    uint16_t cx = self->unk82;
+    uint16_t cx = self->pEffectInputs_m_usSize;
     if (edx >= cx) {
-        self->unk82 = static_cast<uint16_t>(edx + 1);
+        self->pEffectInputs_m_usSize = static_cast<uint16_t>(edx + 1);
     } else {
-        void** arr = self->data;
+        void** arr = self->pEffectInputs_m_pBase;
         if (arr[edx] != nullptr) {
             goto store;
         }
     }
-    ++self->unk84;
+    ++self->pEffectInputs_m_usESize;
 store:
-    self->data[edx] = rdx;
+    self->pEffectInputs_m_pBase[edx] = rdx;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs
 
@@ -814,16 +814,16 @@ struct TableEntry
 
 // The index table: a heap block of slot pointers, its high-water mark and
 // the number of occupied slots.
-struct IndexTable
+struct ImageSpaceEffect
 {
     uint64_t unk00[15];         // +0x00 .. +0x77
-    TableEntry** entries;       // +0x78
-    uint16_t unk80;             // +0x80
-    uint16_t capacity;          // +0x82
-    uint16_t used;              // +0x84
+    TableEntry** pEffectInputs_m_pBase;       // +0x78
+    uint16_t pEffectInputs_m_usMaxSize;             // +0x80
+    uint16_t pEffectInputs_m_usSize;          // +0x82
+    uint16_t pEffectInputs_m_usESize;              // +0x84
 };
 
-void ImageSpaceEffect_SetEffectInputs_2(IndexTable* self, uint32_t index, uint32_t value1,
+void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffect* self, uint32_t index, uint32_t value1,
                    uint32_t value2, uint32_t value3, uint32_t value4)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -835,17 +835,17 @@ void ImageSpaceEffect_SetEffectInputs_2(IndexTable* self, uint32_t index, uint32
     entry->unk08 = value2;
     entry->unk0c = value4;
 
-    if (index >= self->capacity)
+    if (index >= self->pEffectInputs_m_usSize)
     {
-        self->capacity = (uint16_t)(index + 1);
-        ++self->used;
+        self->pEffectInputs_m_usSize = (uint16_t)(index + 1);
+        ++self->pEffectInputs_m_usESize;
     }
-    else if (self->entries[index] == nullptr)
+    else if (self->pEffectInputs_m_pBase[index] == nullptr)
     {
-        ++self->used;
+        ++self->pEffectInputs_m_usESize;
     }
 
-    self->entries[index] = entry;
+    self->pEffectInputs_m_pBase[index] = entry;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_2
 
@@ -857,12 +857,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(LocalMemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(LocalMemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct SlotTable {
+struct ImageSpaceEffect {
     uint8_t unk00[0x78];
-    void** slots;
+    void** pEffectInputs_m_pBase;
     uint8_t unk80[2];
-    uint16_t capacity;
-    uint16_t count;
+    uint16_t pEffectInputs_m_usSize;
+    uint16_t pEffectInputs_m_usESize;
 };
 
 struct Entry {
@@ -874,7 +874,7 @@ struct Entry {
     uint32_t unk14;
 };
 
-void ImageSpaceEffect_SetEffectInputs_3(SlotTable* table, uint32_t index, uint32_t a, uint32_t b, uint32_t c,
+void ImageSpaceEffect_SetEffectInputs_3(ImageSpaceEffect* table, uint32_t index, uint32_t a, uint32_t b, uint32_t c,
                    uint32_t d, uint32_t e, uint32_t f)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -888,17 +888,17 @@ void ImageSpaceEffect_SetEffectInputs_3(SlotTable* table, uint32_t index, uint32
     entry->unk10 = c;
     entry->unk14 = f;
 
-    uint16_t capacity = table->capacity;
+    uint16_t capacity = table->pEffectInputs_m_usSize;
     if (index >= capacity) {
-        table->capacity = (uint16_t)(index + 1);
+        table->pEffectInputs_m_usSize = (uint16_t)(index + 1);
     } else {
-        if (table->slots[index] != 0)
+        if (table->pEffectInputs_m_pBase[index] != 0)
             goto store;
     }
-    ++table->count;
+    ++table->pEffectInputs_m_usESize;
 
 store:
-    table->slots[index] = entry;
+    table->pEffectInputs_m_pBase[index] = entry;
 }
 }   // namespace ns_ImageSpaceEffect_SetEffectInputs_3
 
@@ -1200,35 +1200,35 @@ void ImageSpaceEffect::SetEffectInputs(int aiEffectIndex, int aiInput1, int aiIn
 
 // @f4 0x1428cf2d0
 namespace ns_ImageSpaceEffect_SetTexture {
-struct SlotTable {
+struct ImageSpaceEffect {
     uint8_t unk00[0x48];
-    void** slots;
-    uint16_t unk50;
-    uint16_t highWater;
-    uint16_t count;
+    void** pTextures_m_pBase;
+    uint16_t pTextures_m_usMaxSize;
+    uint16_t pTextures_m_usSize;
+    uint16_t pTextures_m_usESize;
 };
 
 void ImageSpaceTexture_SetFilterMode(void* object, uint32_t index);
 
-void ImageSpaceEffect_SetTexture(SlotTable* table, uint32_t index, void* object, uint32_t arg)
+void ImageSpaceEffect_SetTexture(ImageSpaceEffect* table, uint32_t index, void* object, uint32_t arg)
 {
-    uint16_t highWater = table->highWater;
+    uint16_t highWater = table->pTextures_m_usSize;
     if (index >= highWater) {
-        table->highWater = (uint16_t)(index + 1);
+        table->pTextures_m_usSize = (uint16_t)(index + 1);
         if (object != 0)
-            ++table->count;
+            ++table->pTextures_m_usESize;
     } else {
-        void** slot = &table->slots[index];
+        void** slot = &table->pTextures_m_pBase[index];
         if (object != 0) {
             if (*slot == 0)
-                ++table->count;
+                ++table->pTextures_m_usESize;
         } else {
             if (*slot != 0)
-                table->count += 0xffff;
+                table->pTextures_m_usESize += 0xffff;
         }
     }
 
-    table->slots[index] = object;
+    table->pTextures_m_pBase[index] = object;
 
     if (object != 0)
         ImageSpaceTexture_SetFilterMode(object, arg);
@@ -1240,40 +1240,40 @@ namespace ns_ImageSpaceEffect_SetVSTexture {
 struct IndexedEntry;
 void ImageSpaceTexture_SetFilterMode(IndexedEntry* entry, uint32_t ownerIndex);
 
-struct EntryTable
+struct ImageSpaceEffect
 {
     std::aligned_storage<0x60, 8>::type ownerState;
-    IndexedEntry** entries;
-    uint16_t capacity;
-    uint16_t extent;
-    uint16_t occupiedCount;
+    IndexedEntry** pVSTextures_m_pBase;
+    uint16_t pVSTextures_m_usMaxSize;
+    uint16_t pVSTextures_m_usSize;
+    uint16_t pVSTextures_m_usESize;
 
     void ImageSpaceEffect_SetVSTexture(uint32_t slot, IndexedEntry* entry, uint32_t ownerIndex);
 };
 
-void EntryTable::ImageSpaceEffect_SetVSTexture(uint32_t slot, IndexedEntry* entry, uint32_t ownerIndex)
+void ImageSpaceEffect::ImageSpaceEffect_SetVSTexture(uint32_t slot, IndexedEntry* entry, uint32_t ownerIndex)
 {
-    if (slot >= extent)
+    if (slot >= pVSTextures_m_usSize)
     {
-        extent = static_cast<uint16_t>(slot + 1);
+        pVSTextures_m_usSize = static_cast<uint16_t>(slot + 1);
         if (entry)
         {
-            ++occupiedCount;
+            ++pVSTextures_m_usESize;
         }
     }
     else if (entry)
     {
-        if (!entries[slot])
+        if (!pVSTextures_m_pBase[slot])
         {
-            ++occupiedCount;
+            ++pVSTextures_m_usESize;
         }
     }
-    else if (entries[slot])
+    else if (pVSTextures_m_pBase[slot])
     {
-        occupiedCount += static_cast<uint16_t>(-1);
+        pVSTextures_m_usESize += static_cast<uint16_t>(-1);
     }
 
-    entries[slot] = entry;
+    pVSTextures_m_pBase[slot] = entry;
     if (entry)
     {
         return ImageSpaceTexture_SetFilterMode(entry, ownerIndex);

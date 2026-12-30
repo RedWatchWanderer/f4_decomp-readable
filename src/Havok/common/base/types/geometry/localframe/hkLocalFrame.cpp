@@ -16,39 +16,39 @@
 
 // @f4 0x14198b590
 namespace ns_hkLocalFrame_getTransformToRoot {
-struct Transform {
+struct hkTransformf {
     uint8_t unk00[0x40];
 };
 
-struct Object {
+struct hkLocalFrame {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(Transform* out);
+    virtual void unk20(hkTransformf* out);
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
     virtual void unk40();
-    virtual Object* unk48();
+    virtual hkLocalFrame* unk48();
 };
 
-void hkTransformf_setMul(void* dest, Transform* a, Transform* b);
+void hkTransformf_setMul(void* dest, hkTransformf* a, hkTransformf* b);
 
-void hkLocalFrame_getTransformToRoot(Object* object, void* dest)
+void hkLocalFrame_getTransformToRoot(hkLocalFrame* object, void* dest)
 {
     if (object->unk48() != 0)
     {
-        __declspec(align(16)) Transform local60;
-        __declspec(align(16)) Transform local20;
-        Object* node = object->unk48();
+        __declspec(align(16)) hkTransformf local60;
+        __declspec(align(16)) hkTransformf local20;
+        hkLocalFrame* node = object->unk48();
         hkLocalFrame_getTransformToRoot(node, &local60);
         object->unk20(&local20);
         hkTransformf_setMul(dest, &local60, &local20);
     }
     else
     {
-        object->unk20((Transform*)dest);
+        object->unk20((hkTransformf*)dest);
     }
 }
 }   // namespace ns_hkLocalFrame_getTransformToRoot
@@ -302,12 +302,12 @@ hkLocalFrame* hkSimpleLocalFrame::getChildFrame(int i) const
 
 // @f4 0x14198ba40
 namespace ns_hkSimpleLocalFrame_setGroup {
-struct Object;
+struct hkSimpleLocalFrame;
 
-struct Object
+struct hkSimpleLocalFrame
 {
     uint8_t pad0[0x68];
-    void* m68; // +0x68
+    void* m_group; // +0x68
 };
 
 static inline void HkAddReference(void* p)
@@ -344,17 +344,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkSimpleLocalFrame_setGroup(Object* apArg1, void* apArg2)
+void hkSimpleLocalFrame_setGroup(hkSimpleLocalFrame* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m68 != 0)
+    if (apArg1->m_group != 0)
     {
-        HkRemoveReference(apArg1->m68);
+        HkRemoveReference(apArg1->m_group);
     }
-    apArg1->m68 = apArg2;
+    apArg1->m_group = apArg2;
 }
 }   // namespace ns_hkSimpleLocalFrame_setGroup
 
@@ -450,15 +450,15 @@ template void hkArrayBase<const hkLocalFrame*>::_pushBack(hkMemoryAllocator& all
 
 // @f4 0x14198bc40
 namespace ns_hkSimpleLocalFrame_getGroup {
-struct Obj
+struct hkSimpleLocalFrame
 {
     char pad[104];
-    __int64 f;
+    __int64 m_group;
 };
 
-__int64 hkSimpleLocalFrame_getGroup(Obj* p)
+__int64 hkSimpleLocalFrame_getGroup(hkSimpleLocalFrame* p)
 {
-    return p->f;
+    return p->m_group;
 }
 }   // namespace ns_hkSimpleLocalFrame_getGroup
 
@@ -475,16 +475,16 @@ uint64_t hkSimpleLocalFrame_getName(UnkObject* obj)
 
 // @f4 0x14198bc60
 namespace ns_hkSimpleLocalFrame_getParentFrame {
-struct Obj
+struct hkSimpleLocalFrame
 {
     char pad[96];
-    __int64 f;
+    __int64 m_parentFrame;
     __int64 hkSimpleLocalFrame_getParentFrame();
 };
 
-__int64 Obj::hkSimpleLocalFrame_getParentFrame()
+__int64 hkSimpleLocalFrame::hkSimpleLocalFrame_getParentFrame()
 {
-    return f;
+    return m_parentFrame;
 }
 }   // namespace ns_hkSimpleLocalFrame_getParentFrame
 

@@ -28,12 +28,12 @@ struct RefCounted
     long refCount;
 };
 
-struct Object
+struct NetStatusEvent
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -67,7 +67,7 @@ extern Manager* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
 void Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(Holder*);
 
-Object* Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_scalar_deleting_dtor(Object* object, int flags)
+NetStatusEvent* Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_scalar_deleting_dtor(NetStatusEvent* object, int flags)
 {
     RefCounted* a = object->unk68;
     if (--a->refCount == 0)
@@ -1456,14 +1456,14 @@ struct SourceData
     uint64_t value;
 };
 
-struct TargetData
+struct ErrorEvent
 {
     uint8_t unk00[0x68];
     uint32_t field68;
 };
 void Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(SourceObject*,uint32_t,TargetObject*);
 
-void Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_AS3Constructor(TargetData* target, uint32_t count, SourceData* source)
+void Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_AS3Constructor(ErrorEvent* target, uint32_t count, SourceData* source)
 {
     Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor((SourceObject*)target, count, (TargetObject*)source);
 
@@ -1485,19 +1485,19 @@ void Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_AS3Constructor(TargetData*
 
 // @f4 0x14221cb90
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor {
-struct Shared {
+struct ASStringNode {
     char pad[0x18];
-    int refCount;
+    int RefCount;
 };
 
-struct Temp {
+struct Error {
     void* pad0;
-    Shared* shared;
+    ASStringNode* Message;
 };
 
-Temp* Scaleform_GFx_AS3_VM_Error_ctor(Temp* out, int id, void* arg);
-void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* arg, Temp* text);
-void Scaleform_GFx_ASStringNode_ReleaseNode(Shared* shared);
+Error* Scaleform_GFx_AS3_VM_Error_ctor(Error* out, int id, void* arg);
+void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* arg, Error* text);
+void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* shared);
 
 namespace Scaleform { namespace GFx {
 
@@ -1564,10 +1564,10 @@ void Event::AS3Constructor(unsigned int argc, const Value* argv)
     if (argc < 1)
     {
         void* settings = services->settings;
-        Temp temp;
+        Error temp;
         Scaleform_GFx_AS3_VM_ThrowArgumentError(settings, Scaleform_GFx_AS3_VM_Error_ctor(&temp, 0x427, settings));
-        Shared* shared = temp.shared;
-        if (--shared->refCount == 0)
+        ASStringNode* shared = temp.Message;
+        if (--shared->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(shared);
         return;
     }
@@ -1583,13 +1583,13 @@ void Event::AS3Constructor(unsigned int argc, const Value* argv)
 
 // @f4 0x14221cc50
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_AS3Constructor {
-struct Object;
+struct FocusEvent;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct FocusEvent
 {
     uint8_t pad0[0x28];
     Object4* m28; // +0x28
@@ -1641,7 +1641,7 @@ void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void* Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(void*, int, void*);
 void* Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_AS3Constructor(Object* apArg1, int apArg2, Object3* apArg3)
+void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_AS3Constructor(FocusEvent* apArg1, int apArg2, Object3* apArg3)
 {
     int tmp;
     StackObj48 tmp2;
@@ -1692,7 +1692,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_AS3Constructor(Object* apA
 
 // @f4 0x14221cea0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_AS3Constructor {
-struct SourceObject
+struct IOErrorEvent
 {
     void* unk00;
     void* unk08;
@@ -1728,10 +1728,10 @@ struct TargetObject
     void* unk60;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(SourceObject* source, uint32_t count, TargetObject* target);
+void Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(IOErrorEvent* source, uint32_t count, TargetObject* target);
 void Scaleform_GFx_AS3_Value_Convert2String_ASString(void* targetData, uint32_t* result, void* sourceData);
 
-void Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_AS3Constructor(SourceObject* source, uint32_t count, TargetObject* target)
+void Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_AS3Constructor(IOErrorEvent* source, uint32_t count, TargetObject* target)
 {
     Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(source, count, target);
 
@@ -2246,16 +2246,16 @@ void StageOrientationEvent::AS3Constructor(unsigned int argc, const Value* argv)
 
 // @f4 0x14221d430
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_AS3Constructor {
-struct Object;
+struct TouchEvent;
 struct Object2;
 struct Object3;
-struct Object4;
-struct Object5;
+struct Traits;
+struct VM;
 
-struct Object
+struct TouchEvent
 {
     uint8_t pad0[0x28];
-    Object4* m28; // +0x28
+    Traits* m28; // +0x28
     uint8_t pad30[0x30];
     unsigned char m60; // +0x60
     unsigned char m61; // +0x61
@@ -2315,13 +2315,13 @@ struct Object3
     int m20; // +0x20
 };
 
-struct Object4
+struct Traits
 {
     uint8_t pad0[0x80];
-    Object5* m80; // +0x80
+    VM* m80; // +0x80
 };
 
-struct Object5
+struct VM
 {
     uint8_t pad0[0x1a0];
     void* m1a0; // +0x1a0
@@ -2339,7 +2339,7 @@ void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void* Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(void*, int, void*);
 void* Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_AS3Constructor(Object* apArg1, int apArg2, Object2* apArg3)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_AS3Constructor(TouchEvent* apArg1, int apArg2, Object2* apArg3)
 {
     StackObj58 tmp;
     double tmp2;
@@ -4450,7 +4450,7 @@ uint8_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events
 
 // @f4 0x142221690
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ExecuteBubblePhase {
-struct State {
+struct Event {
     uint8_t unk00[0x58];
     uint32_t status;
 };
@@ -4467,10 +4467,10 @@ struct Context {
     Sub** items;
 };
 
-bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent(Sub* item, State* state, int zero);
-bool Scaleform_GFx_AS3_Instances_fl_events_Event_IsPropagationStopped(State* state);
+bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent(Sub* item, Event* state, int zero);
+bool Scaleform_GFx_AS3_Instances_fl_events_Event_IsPropagationStopped(Event* state);
 
-bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ExecuteBubblePhase(void* unused, State* state, Context* context)
+bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ExecuteBubblePhase(void* unused, Event* state, Context* context)
 {
     state->status = 3;
     uint64_t count = context->count;
@@ -4723,7 +4723,7 @@ void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_ForEachChild_GC(int64_t
 
 // @f4 0x1422218e0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ForEachChild_GC {
-struct Context
+struct EventDispatcher
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -4737,10 +4737,10 @@ struct Context
     void* unk48;
 };
 
-void Scaleform_GFx_AS3_Object_ForEachChild_GC(Context* context);
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_ForEachChild_GC(void* list, void* a, void* b, void* c, Context* context, bool flag);
+void Scaleform_GFx_AS3_Object_ForEachChild_GC(EventDispatcher* context);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_ForEachChild_GC(void* list, void* a, void* b, void* c, EventDispatcher* context, bool flag);
 
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ForEachChild_GC(Context* context, void* a, void* b)
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ForEachChild_GC(EventDispatcher* context, void* a, void* b)
 {
     Scaleform_GFx_AS3_Object_ForEachChild_GC(context);
 
@@ -5178,16 +5178,16 @@ void Scaleform_HashsetNodeEntry_Free_ArrayLH(Object* object)
 
 // @f4 0x142221d90
 namespace ns_Scaleform_Hash_Get_fl_events {
-struct StringNode {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    unsigned long unk18;
+struct ASStringNode {
+    void* pData;
+    void* pManager;
+    void* pLower;
+    unsigned long RefCount;
     unsigned long m_hash; // hash value of the string
 };
 
-struct Ptr {
-    StringNode* pObject;
+struct ASString {
+    ASStringNode* pObject;
 };
 
 struct HashHeader {
@@ -5212,10 +5212,10 @@ struct HashOwner {
     HashData* mHash;
 };
 
-long long Scaleform_HashSetBase_findIndexCore_fl_events(HashOwner* self, const Ptr* key, unsigned long long hashValue);
+long long Scaleform_HashSetBase_findIndexCore_fl_events(HashOwner* self, const ASString* key, unsigned long long hashValue);
 
 // src: PC_PDB_2019 0x142221d90
-const unsigned long* Scaleform_Hash_Get_ArrayLH(const HashOwner* self, const Ptr* key)
+const unsigned long* Scaleform_Hash_Get_ArrayLH(const HashOwner* self, const ASString* key)
 {
     HashData* hash = self->mHash;
     if (hash) {
@@ -5264,11 +5264,11 @@ void* Scaleform_GFx_AS3_Instances_fl_events_AppLifecycleEvent_GetEventClass(Obje
 
 // @f4 0x142221e40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_GetEventClass {
-struct Object;
+struct Event;
 struct Object2;
 struct Object3;
 
-struct Object
+struct Event
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
@@ -5287,7 +5287,7 @@ struct Object3
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_events_Event_GetEventClass(Object* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_events_Event_GetEventClass(Event* apArg1)
 {
     return apArg1->m28->m80->m308;
 }
@@ -5349,7 +5349,7 @@ struct Object2 {
     uint64_t length;
 };
 
-struct Object {
+struct IOErrorEvent {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -5435,7 +5435,7 @@ struct Target {
 };
 void Scaleform_GFx_AS3_VM_GetClass(NetStatusEventDispatcher*,LocalObject*,void*);
 
-void Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_GetEventClass(Object* object)
+void Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_GetEventClass(IOErrorEvent* object)
 {
     Object2 name;
     name.data = str_flash_events_IOErrorEvent;
@@ -5449,11 +5449,11 @@ void Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_GetEventClass(Object* ob
 
 // @f4 0x142221ed0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_GetEventClass {
-struct Object;
+struct KeyboardEvent;
 struct Object2;
 struct Object3;
 
-struct Object
+struct KeyboardEvent
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
@@ -5472,7 +5472,7 @@ struct Object3
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_GetEventClass(Object* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_GetEventClass(KeyboardEvent* apArg1)
 {
     return apArg1->m28->m80->m320;
 }
@@ -5480,11 +5480,11 @@ void* Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_GetEventClass(Object* 
 
 // @f4 0x142221ef0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_GetEventClass {
-struct Object;
+struct MouseEvent;
 struct Object2;
 struct Object3;
 
-struct Object
+struct MouseEvent
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
@@ -5503,7 +5503,7 @@ struct Object3
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_GetEventClass(Object* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_GetEventClass(MouseEvent* apArg1)
 {
     return apArg1->m28->m80->m310;
 }
@@ -5516,33 +5516,33 @@ struct LocalObject {
     uint64_t length;
 };
 
-struct NetStatusEventTarget {
+struct Traits {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t FirstOwnSlotNum;
+    uint64_t Parent;
+    uint64_t VArray_Data_Data;
+    uint64_t VArray_Data_Size;
+    uint64_t VArray_Data_Policy;
+    uint64_t Set;
+    uint64_t FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t Flags;
     uint64_t unk78;
     void* unk80;
 };
 
-struct NetStatusEventOwner {
+struct NetStatusEvent {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    NetStatusEventTarget* target;
+    Traits* target;
 };
 
 struct NetStatusEventDispatcher {
@@ -5603,13 +5603,13 @@ struct NetStatusEventDispatcher {
 
 void Scaleform_GFx_AS3_VM_GetClass(NetStatusEventDispatcher* dispatcher, LocalObject* type, void* target);
 
-void Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_GetEventClass(NetStatusEventOwner* owner)
+void Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_GetEventClass(NetStatusEvent* owner)
 {
     LocalObject type;
     type.data = "flash.events.NetStatusEvent";
     type.length = 0x1b;
 
-    NetStatusEventTarget* target = owner->target;
+    Traits* target = owner->target;
     NetStatusEventDispatcher* dispatcher = (NetStatusEventDispatcher*)target->unk80;
     Scaleform_GFx_AS3_VM_GetClass(dispatcher, &type, dispatcher->unk1a0);
 }
@@ -5630,11 +5630,11 @@ int BGSActionData::Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent
 
 // @f4 0x142221f60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_GetEventClass {
-struct Object;
+struct ProgressEvent;
 struct Object2;
 struct Object3;
 
-struct Object
+struct ProgressEvent
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
@@ -5653,7 +5653,7 @@ struct Object3
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_GetEventClass(Object* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_events_ProgressEvent_GetEventClass(ProgressEvent* apArg1)
 {
     return apArg1->m28->m80->m360;
 }
@@ -5716,11 +5716,11 @@ void* Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_GetEventClass(Object* ap
 
 // @f4 0x142221fc0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TextEvent_GetEventClass {
-struct Object;
+struct TextEvent;
 struct Object2;
 struct Object3;
 
-struct Object
+struct TextEvent
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
@@ -5739,7 +5739,7 @@ struct Object3
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_events_TextEvent_GetEventClass(Object* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_events_TextEvent_GetEventClass(TextEvent* apArg1)
 {
     return apArg1->m28->m80->m348;
 }
@@ -5747,17 +5747,17 @@ void* Scaleform_GFx_AS3_Instances_fl_events_TextEvent_GetEventClass(Object* apAr
 
 // @f4 0x142221fe0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_GetEventClass {
-struct Object;
-struct Object2;
+struct TimerEvent;
+struct Traits;
 struct Object3;
 
-struct Object
+struct TimerEvent
 {
     uint8_t pad0[0x28];
-    Object2* m28; // +0x28
+    Traits* pTraits; // +0x28
 };
 
-struct Object2
+struct Traits
 {
     uint8_t pad0[0x80];
     Object3* m80; // +0x80
@@ -5770,9 +5770,9 @@ struct Object3
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_GetEventClass(Object* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_GetEventClass(TimerEvent* apArg1)
 {
-    return apArg1->m28->m80->m358;
+    return apArg1->pTraits->m80->m358;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TimerEvent_GetEventClass
 
@@ -8360,7 +8360,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_events_Event_MakeObject(void* apArg1, v
 // @f4 0x142223de0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_MakeObject {
 struct Object;
-struct Object2;
+struct Traits;
 
 struct Object
 {
@@ -8371,7 +8371,7 @@ struct Object
     unsigned char m50; // +0x50
 };
 
-struct Object2
+struct Traits
 {
     uint8_t pad0[0x80];
     void* m80; // +0x80
@@ -8382,7 +8382,7 @@ Object* Scaleform_GFx_AS3_Traits_Alloc(void*, void*, void*);
 void Scaleform_GFx_AS3_Value_Pick_Object(void*, Object*);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object*, void*);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_MakeObject(void* apArg1, void* apArg2, Object2* apArg3)
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_MakeObject(void* apArg1, void* apArg2, Traits* apArg3)
 {
     Object* result = (Object*)(Scaleform_GFx_AS3_Traits_Alloc(apArg3, apArg2, apArg3));
     Object* value5;
@@ -8787,7 +8787,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_events_TimerEvent_MakeObject(void* apAr
 
 // @f4 0x1422243b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveActivateHandler {
-struct Owner
+struct EventDispatcher
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -8808,7 +8808,7 @@ struct Target
     uint16_t flags;
 };
 
-bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveActivateHandler(Owner* owner)
+bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveActivateHandler(EventDispatcher* owner)
 {
     Target* target = (Target*)owner->unk48;
     if (target != 0)
@@ -8819,7 +8819,7 @@ bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveActivateHandle
 
 // @f4 0x1422243d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveDeactivateHandler {
-struct Owner
+struct EventDispatcher
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -8840,7 +8840,7 @@ struct Target
     uint16_t flags;
 };
 
-bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveDeactivateHandler(Owner* owner)
+bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveDeactivateHandler(EventDispatcher* owner)
 {
     Target* target = (Target*)owner->unk48;
     if (target != 0)
@@ -8894,7 +8894,7 @@ namespace Scaleform
 
 // @f4 0x142224410
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveExitFrameHandler {
-struct Object
+struct EventDispatcher
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -8915,7 +8915,7 @@ struct Child
     uint16_t flags;
 };
 
-bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveExitFrameHandler(Object* object)
+bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveExitFrameHandler(EventDispatcher* object)
 {
     Child* child = (Child*)object->child;
     if (child != 0)
@@ -8933,7 +8933,7 @@ struct ExtraData
     uint16_t flags;
 };
 
-struct Object
+struct EventDispatcher
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -8947,7 +8947,7 @@ struct Object
     ExtraData* extra;
 };
 
-uint32_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveFrameConstructedHandler(Object* object)
+uint32_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveFrameConstructedHandler(EventDispatcher* object)
 {
     ExtraData* extra = object->extra;
     if (extra != 0)
@@ -8958,14 +8958,14 @@ uint32_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveFrameConst
 
 // @f4 0x142224450
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveRenderHandler {
-struct DataHolder
+struct EventDispatcherImpl
 {
     uint64_t unk00;
     uint64_t unk08;
     uint16_t flags;
 };
 
-struct Owner
+struct EventDispatcher
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -8976,12 +8976,12 @@ struct Owner
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    DataHolder* holder;
+    EventDispatcherImpl* holder;
 };
 
-bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveRenderHandler(Owner* owner)
+bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_MayHaveRenderHandler(EventDispatcher* owner)
 {
-    DataHolder* holder = owner->holder;
+    EventDispatcherImpl* holder = owner->holder;
     if (holder != 0)
         return ((holder->flags >> 3) & 1) != 0;
     return false;
@@ -9361,13 +9361,13 @@ struct Value {
     uint64_t unk18;
 };
 
-struct Element {
+struct Listener {
     uint64_t unk00;
     Value value;
 };
 
 struct Container {
-    Element* data;
+    Listener* data;
     uint64_t size;
 };
 void Scaleform_ArrayDataBase_ResizeNoConstruct_fl_events(Object*, Object*, uint64_t);
@@ -9392,7 +9392,7 @@ void Scaleform_ArrayBase_RemoveAt_fl_events(Container* container, uint64_t index
     }
 
     uint64_t remaining = container->size - index - 1;
-    memmove_2(&container->data[index], &container->data[index + 1], remaining * sizeof(Element));
+    memmove_2(&container->data[index], &container->data[index + 1], remaining * sizeof(Listener));
     --container->size;
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_fl_events
@@ -9783,10 +9783,10 @@ namespace Scaleform
 
 // @f4 0x142224da0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_RemoveListenersForMovieDef_AS3_Obj_Events_All {
-struct Object;
+struct EventDispatcher;
 struct Object2;
 
-struct Object
+struct EventDispatcher
 {
     uint8_t pad0[0x48];
     Object2* m48; // +0x48
@@ -9798,9 +9798,9 @@ struct Object2
     unsigned char m8; // +0x8
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_RemoveListenersForMovieDef_fl_events(Object*, void*, void*);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_RemoveListenersForMovieDef_fl_events(EventDispatcher*, void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_RemoveListenersForMovieDef_AS3_Obj_Events_All(Object* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_RemoveListenersForMovieDef_AS3_Obj_Events_All(EventDispatcher* apArg1, void* apArg2)
 {
     if (apArg1->m48 != 0)
     {
@@ -10698,20 +10698,20 @@ RCntPtr** target(RCntPtr** self, RCntPtr** other) {
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_SetCode_AS3_Obj_Events_All {
 struct RefCounted;
 
-struct Object;
+struct ASStringNode;
 
-Object* Scaleform_GFx_ASStringManager_CreateStringNode_wchar_t(void* context, void* arg, long long sentinel);
+ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_wchar_t(void* context, void* arg, long long sentinel);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 
-struct Object
+struct ASStringNode
 {
     void* unk000;
     void* unk008;
     void* unk010;
-    int refCount;
+    int RefCount;
 };
 
-struct Level3
+struct StringManager
 {
     void* unk000;
     void* unk008;
@@ -10781,14 +10781,14 @@ struct Level3
     void* unk208;
 };
 
-struct Level2
+struct VM
 {
     void* unk000;
     void* unk008;
-    Level3* unk010;
+    StringManager* unk010;
 };
 
-struct Level1
+struct Traits
 {
     void* unk000;
     void* unk008;
@@ -10806,36 +10806,36 @@ struct Level1
     void* unk068;
     void* unk070;
     void* unk078;
-    Level2* unk080;
+    VM* unk080;
 };
 
-struct MainObject
+struct StatusEvent
 {
     void* unk000;
     void* unk008;
     void* unk010;
     void* unk018;
     void* unk020;
-    Level1* unk028;
+    Traits* unk028;
     void* unk030;
     void* unk038;
     void* unk040;
     void* unk048;
     void* unk050;
     void* unk058;
-    Object* unk060;
+    ASStringNode* unk060;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_SetCode(MainObject* object, void* arg)
+void Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_SetCode(StatusEvent* object, void* arg)
 {
     void* context = object->unk028->unk080->unk010->unk208;
-    Object* newObject = Scaleform_GFx_ASStringManager_CreateStringNode_wchar_t(context, arg, -1);
-    newObject->refCount += 2;
-    Object* oldObject = object->unk060;
-    if (--oldObject->refCount == 0)
+    ASStringNode* newObject = Scaleform_GFx_ASStringManager_CreateStringNode_wchar_t(context, arg, -1);
+    newObject->RefCount += 2;
+    ASStringNode* oldObject = object->unk060;
+    if (--oldObject->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(reinterpret_cast<RefCounted*>(oldObject));
     object->unk060 = newObject;
-    if (--newObject->refCount == 0)
+    if (--newObject->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(reinterpret_cast<RefCounted*>(newObject));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_SetCode_AS3_Obj_Events_All
@@ -11008,10 +11008,10 @@ struct Holder1 { char pad[0x80]; struct Holder2* h; };
 struct Holder2 { char pad[0x10]; struct Holder3* h; };
 struct Holder3 { char pad[0x208]; ASStringMgr_x* mgr; };
 struct Vm_x { char pad[0x80]; Holder2* h; };
-struct StatusEvent_x {
+struct StatusEvent {
     char pad[0x28]; Vm_x* vm28; char pad2[0x68 - 0x30]; ASStringNode_x* Level;
 };
-void Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_SetLevel(StatusEvent_x* self, wchar_t ch)
+void Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_SetLevel(StatusEvent* self, wchar_t ch)
 {
     Holder3* h3 = self->vm28->h->h;
     ASStringMgr_x* m = h3->mgr;
@@ -11153,10 +11153,10 @@ struct Holder1 { char pad[0x80]; struct Holder2* h; };
 struct Holder2 { char pad[0x10]; struct Holder3* h; };
 struct Holder3 { char pad[0x208]; ASStringMgr_x* mgr; };
 struct Vm_x { char pad[0x80]; Holder2* h; };
-struct StatusEvent_x {
+struct TextEvent {
     char pad[0x28]; Vm_x* vm28; char pad2[0x60 - 0x30]; ASStringNode_x* Level;
 };
-void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_SetText(StatusEvent_x* self, wchar_t ch)
+void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_SetText(TextEvent* self, wchar_t ch)
 {
     Holder3* h3 = self->vm28->h->h;
     ASStringMgr_x* m = h3->mgr;
@@ -11651,15 +11651,15 @@ namespace Scaleform
 
 // @f4 0x142225800
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationXGet {
-struct Record
+struct AccelerometerEvent
 {
     unsigned char unknown[0x60];
-    unsigned __int64 value;
+    unsigned __int64 accelerationY;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationXGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationXGet(const AccelerometerEvent* self, unsigned __int64* result)
 {
-    *result = self->value;
+    *result = self->accelerationY;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationXGet
 
@@ -11700,15 +11700,15 @@ void AccelerometerEvent::accelerationXSet(const Value&, double value)
 
 // @f4 0x142225820
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationYGet {
-struct Record
+struct AccelerometerEvent
 {
     unsigned char unknown[0x68];
-    unsigned __int64 value;
+    unsigned __int64 accelerationZ;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationYGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationYGet(const AccelerometerEvent* self, unsigned __int64* result)
 {
-    *result = self->value;
+    *result = self->accelerationZ;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationYGet
 
@@ -11728,13 +11728,13 @@ void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationYSet(R
 
 // @f4 0x142225840
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationZGet {
-struct Record
+struct AccelerometerEvent
 {
     unsigned char unknown[0x70];
     unsigned __int64 value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationZGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_accelerationZGet(const AccelerometerEvent* self, unsigned __int64* result)
 {
     *result = self->value;
 }
@@ -11845,13 +11845,13 @@ void Obj::GetString(ASString& result) {
 
 // @f4 0x142225d90
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_altKeyGet {
-struct Record
+struct GestureEvent
 {
     unsigned char unknown[0x60];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_altKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_altKeyGet(const GestureEvent* self, unsigned char* result)
 {
     *result = self->value;
 }
@@ -11895,27 +11895,27 @@ void KeyboardEvent::altKeyGet(bool& result)
 
 // @f4 0x142225db0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_altKeyGet {
-struct Record
+struct MouseEvent
 {
     unsigned char unknown[0x84];
-    unsigned char value;
+    unsigned char CtrlKey;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_altKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_altKeyGet(const MouseEvent* self, unsigned char* result)
 {
-    *result = self->value;
+    *result = self->CtrlKey;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_altKeyGet
 
 // @f4 0x142225dc0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_altKeyGet {
-struct Record
+struct TouchEvent
 {
     unsigned char unknown[0x60];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_altKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_altKeyGet(const TouchEvent* self, unsigned char* result)
 {
     *result = self->value;
 }
@@ -12027,13 +12027,13 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_altKeySet(Record* self, vo
 
 // @f4 0x142225e10
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_altitudeGet {
-struct Record
+struct GeolocationEvent
 {
     unsigned char unknown[0x70];
     unsigned __int64 value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_altitudeGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_altitudeGet(const GeolocationEvent* self, unsigned __int64* result)
 {
     *result = self->value;
 }
@@ -12208,13 +12208,13 @@ void StageOrientationEvent::beforeOrientationGet(ASString& result)
 
 // @f4 0x142225e90
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_bubblesGet {
-struct Record
+struct Event
 {
     unsigned char unknown[0x5c];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_Event_bubblesGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_Event_bubblesGet(const Event* self, unsigned char* result)
 {
     *result = self->value & 1;
 }
@@ -12222,15 +12222,15 @@ void Scaleform_GFx_AS3_Instances_fl_events_Event_bubblesGet(const Record* self, 
 
 // @f4 0x142225ea0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_buttonDownGet {
-struct Record
+struct MouseEvent
 {
     unsigned char unknown[0x80];
-    unsigned char value;
+    unsigned char CtrlKey;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_buttonDownGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_buttonDownGet(const MouseEvent* self, unsigned char* result)
 {
-    *result = self->value & 1;
+    *result = self->CtrlKey & 1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_buttonDownGet
 
@@ -12448,13 +12448,13 @@ void Event::cancelableGet(bool& result)
 
 // @f4 0x142225fa0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_charCodeGet {
-struct Record
+struct KeyboardEvent
 {
     unsigned char unknown[0x6c];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_charCodeGet(const Record* self, unsigned* result)
+void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_charCodeGet(const KeyboardEvent* self, unsigned* result)
 {
     *result = self->value;
 }
@@ -13179,7 +13179,7 @@ void TransformGestureEvent::clone(SPtr<Event>& result)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_codeGet {
 struct LocalRefCounted;
 
-struct RefCounted
+struct ASStringNode
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -13187,7 +13187,7 @@ struct RefCounted
     int32_t refCount;
 };
 
-struct Owner
+struct StatusEvent
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -13201,16 +13201,16 @@ struct Owner
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    RefCounted* target;
+    ASStringNode* target;
 };
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
 
-void Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_codeGet(Owner* owner, RefCounted** slot)
+void Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_codeGet(StatusEvent* owner, ASStringNode** slot)
 {
-    RefCounted* incoming = owner->target;
+    ASStringNode* incoming = owner->target;
     ++incoming->refCount;
 
-    RefCounted* previous = *slot;
+    ASStringNode* previous = *slot;
     if (--previous->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((LocalRefCounted*)previous);
 
@@ -13273,13 +13273,13 @@ void Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_codeSet(Scaleform::GFx::A
 
 // @f4 0x142226d20
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_commandKeyGet {
-struct Record
+struct GestureEvent
 {
     unsigned char unknown[0x63];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_commandKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_commandKeyGet(const GestureEvent* self, unsigned char* result)
 {
     *result = self->value;
 }
@@ -13323,13 +13323,13 @@ void KeyboardEvent::commandKeyGet(bool& result)
 
 // @f4 0x142226d40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_commandKeyGet {
-struct Record
+struct MouseEvent
 {
     unsigned char unknown[0x85];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_commandKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_commandKeyGet(const MouseEvent* self, unsigned char* result)
 {
     *result = self->value;
 }
@@ -13337,13 +13337,13 @@ void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_commandKeyGet(const Record
 
 // @f4 0x142226d50
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_commandKeyGet {
-struct Record
+struct TouchEvent
 {
     unsigned char unknown[0x63];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_commandKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_commandKeyGet(const TouchEvent* self, unsigned char* result)
 {
     *result = self->value;
 }
@@ -13434,13 +13434,13 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_commandKeySet(Record* self
 
 // @f4 0x142226da0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_controlKeyGet {
-struct Record
+struct GestureEvent
 {
     unsigned char unknown[0x64];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_controlKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_controlKeyGet(const GestureEvent* self, unsigned char* result)
 {
     *result = self->value;
 }
@@ -13484,13 +13484,13 @@ void KeyboardEvent::controlKeyGet(bool& result)
 
 // @f4 0x142226dc0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_controlKeyGet {
-struct Record
+struct MouseEvent
 {
     unsigned char unknown[0x85];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_controlKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_controlKeyGet(const MouseEvent* self, unsigned char* result)
 {
     *result = self->value;
 }
@@ -13498,13 +13498,13 @@ void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_controlKeyGet(const Record
 
 // @f4 0x142226dd0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_controlKeyGet {
-struct Record
+struct TouchEvent
 {
     unsigned char unknown[0x64];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_controlKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_controlKeyGet(const TouchEvent* self, unsigned char* result)
 {
     *result = self->value;
 }
@@ -13595,13 +13595,13 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_controlKeySet(Record* self
 
 // @f4 0x142226e20
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctrlKeyGet {
-struct Record
+struct GestureEvent
 {
     unsigned char unknown[0x61];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctrlKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctrlKeyGet(const GestureEvent* self, unsigned char* result)
 {
     *result = self->value;
 }
@@ -13645,13 +13645,13 @@ void KeyboardEvent::ctrlKeyGet(bool& result)
 
 // @f4 0x142226e40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctrlKeyGet {
-struct Record
+struct MouseEvent
 {
     unsigned char unknown[0x85];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctrlKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctrlKeyGet(const MouseEvent* self, unsigned char* result)
 {
     *result = self->value;
 }
@@ -13659,13 +13659,13 @@ void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctrlKeyGet(const Record* s
 
 // @f4 0x142226e50
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_ctrlKeyGet {
-struct Record
+struct TouchEvent
 {
     unsigned char unknown[0x61];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_ctrlKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_ctrlKeyGet(const TouchEvent* self, unsigned char* result)
 {
     *result = self->value;
 }
@@ -13992,27 +13992,27 @@ void FocusEvent::directionSet(const Value&, const ASString&)
 
 // @f4 0x1422273d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_errorIDGet {
-struct Record
+struct ErrorEvent
 {
     unsigned char unknown[0x68];
-    unsigned value;
+    unsigned errorID;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_errorIDGet(const Record* self, unsigned* result)
+void Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_errorIDGet(const ErrorEvent* self, unsigned* result)
 {
-    *result = self->value;
+    *result = self->errorID;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_errorIDGet
 
 // @f4 0x1422273e0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_eventPhaseGet {
-struct Record
+struct Event
 {
     unsigned char unknown[0x58];
     unsigned value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_Event_eventPhaseGet(const Record* self, unsigned* result)
+void Scaleform_GFx_AS3_Instances_fl_events_Event_eventPhaseGet(const Event* self, unsigned* result)
 {
     *result = self->value;
 }
@@ -14020,24 +14020,24 @@ void Scaleform_GFx_AS3_Instances_fl_events_Event_eventPhaseGet(const Record* sel
 
 // @f4 0x142227a80
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_headingGet {
-struct Record
+struct GeolocationEvent
 {
     unsigned char unknown[0x90];
-    unsigned __int64 value;
+    unsigned __int64 heading;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_headingGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_headingGet(const GeolocationEvent* self, unsigned __int64* result)
 {
-    *result = self->value;
+    *result = self->heading;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_headingGet
 
 // @f4 0x142227a90
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_headingSet {
-struct Source { unsigned char unknown[0x10]; uint64_t value; };
-struct Target { unsigned char unknown[0x90]; uint64_t value; };
+struct Value { unsigned char unknown[0x10]; uint64_t value; };
+struct GeolocationEvent { unsigned char unknown[0x90]; uint64_t value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_headingSet(Target* target, const Source* source)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_headingSet(GeolocationEvent* target, const Value* source)
 {
     target->value = source->value;
 }
@@ -14045,24 +14045,24 @@ void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_headingSet(Target* t
 
 // @f4 0x142227aa0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_horizontalAccuracyGet {
-struct Record
+struct GeolocationEvent
 {
     unsigned char unknown[0x78];
-    unsigned __int64 value;
+    unsigned __int64 hAccuracy;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_horizontalAccuracyGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_horizontalAccuracyGet(const GeolocationEvent* self, unsigned __int64* result)
 {
-    *result = self->value;
+    *result = self->hAccuracy;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_horizontalAccuracyGet
 
 // @f4 0x142227ab0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_horizontalAccuracySet {
-struct Source { unsigned char unknown[0x10]; uint64_t value; };
-struct Target { unsigned char unknown[0x78]; uint64_t value; };
+struct Value { unsigned char unknown[0x10]; uint64_t value; };
+struct GeolocationEvent { unsigned char unknown[0x78]; uint64_t value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_horizontalAccuracySet(Target* target, const Source* source)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_horizontalAccuracySet(GeolocationEvent* target, const Value* source)
 {
     target->value = source->value;
 }
@@ -14385,15 +14385,15 @@ void Event::isDefaultPrevented(bool& result)
 
 // @f4 0x142227ee0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isPrimaryTouchPointGet {
-struct Record
+struct TouchEvent
 {
     unsigned char unknown[0xac];
-    unsigned char value;
+    unsigned char ShiftKey;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isPrimaryTouchPointGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isPrimaryTouchPointGet(const TouchEvent* self, unsigned char* result)
 {
-    *result = self->value;
+    *result = self->ShiftKey;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isPrimaryTouchPointGet
 
@@ -14449,27 +14449,27 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isRelatedObjectInaccessibl
 
 // @f4 0x142227f20
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_keyCodeGet {
-struct Record
+struct FocusEvent
 {
     unsigned char unknown[0x64];
-    unsigned value;
+    unsigned KeyCode;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_keyCodeGet(const Record* self, unsigned* result)
+void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_keyCodeGet(const FocusEvent* self, unsigned* result)
 {
-    *result = self->value;
+    *result = self->KeyCode;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_keyCodeGet
 
 // @f4 0x142227f30
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_keyCodeGet {
-struct Record
+struct KeyboardEvent
 {
     unsigned char unknown[0x68];
     unsigned value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_keyCodeGet(const Record* self, unsigned* result)
+void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_keyCodeGet(const KeyboardEvent* self, unsigned* result)
 {
     *result = self->value;
 }
@@ -14568,24 +14568,24 @@ void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_keyLocationSet(Record* 
 
 // @f4 0x142227fa0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_latitudeGet {
-struct Record
+struct GeolocationEvent
 {
     unsigned char unknown[0x60];
-    unsigned __int64 value;
+    unsigned __int64 latitude;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_latitudeGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_latitudeGet(const GeolocationEvent* self, unsigned __int64* result)
 {
-    *result = self->value;
+    *result = self->latitude;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_latitudeGet
 
 // @f4 0x142227fb0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_latitudeSet {
-struct Source { unsigned char unknown[0x10]; uint64_t value; };
-struct Target { unsigned char unknown[0x60]; uint64_t value; };
+struct Value { unsigned char unknown[0x10]; uint64_t value; };
+struct GeolocationEvent { unsigned char unknown[0x60]; uint64_t value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_latitudeSet(Target* target, const Source* source)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_latitudeSet(GeolocationEvent* target, const Value* source)
 {
     target->value = source->value;
 }
@@ -14934,9 +14934,9 @@ namespace Scaleform
 
 // @f4 0x142228180
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_localYGet {
-struct Record { unsigned char unknown[0x78]; double value; };
+struct MouseEvent { unsigned char unknown[0x78]; double value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_localYGet(const Record* self, double* result)
+void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_localYGet(const MouseEvent* self, double* result)
 {
     *result = self->value * 0.05;
 }
@@ -15140,24 +15140,24 @@ void TouchEvent::localYSet(Value const& result, double value)
 
 // @f4 0x142228250
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_longitudeGet {
-struct Record
+struct GeolocationEvent
 {
     unsigned char unknown[0x68];
-    unsigned __int64 value;
+    unsigned __int64 longitude;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_longitudeGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_longitudeGet(const GeolocationEvent* self, unsigned __int64* result)
 {
-    *result = self->value;
+    *result = self->longitude;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_longitudeGet
 
 // @f4 0x142228260
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_longitudeSet {
-struct Source { unsigned char unknown[0x10]; uint64_t value; };
-struct Target { unsigned char unknown[0x68]; uint64_t value; };
+struct Value { unsigned char unknown[0x10]; uint64_t value; };
+struct GeolocationEvent { unsigned char unknown[0x68]; uint64_t value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_longitudeSet(Target* target, const Source* source)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_longitudeSet(GeolocationEvent* target, const Value* source)
 {
     target->value = source->value;
 }
@@ -15204,72 +15204,72 @@ namespace Scaleform
 
 // @f4 0x1422282b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_offsetXSet {
-struct Object
+struct TransformGestureEvent
 {
     uint8_t unk00[0xa0];
-    double unkA0;
+    double LocalOffsetX;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_InitLocalCoords(Object* object, double x, double y);
+void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_InitLocalCoords(TransformGestureEvent* object, double x, double y);
 
-void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_offsetXSet(Object* object, double x, double y)
+void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_offsetXSet(TransformGestureEvent* object, double x, double y)
 {
     Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_InitLocalCoords(object, x, y);
-    object->unkA0 = y * 20.0;
+    object->LocalOffsetX = y * 20.0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_offsetXSet
 
 // @f4 0x1422282f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_offsetYGet {
-struct AnimationState
+struct TransformGestureEvent
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    uint64_t Type;
+    uint64_t CurrentTarget;
+    uint64_t Target;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
+    uint64_t LocalX;
+    uint64_t LocalY;
+    uint64_t StageX;
+    uint64_t StageY;
     uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    double value;
+    uint64_t OffsetX;
+    uint64_t OffsetY;
+    uint64_t LocalOffsetX;
+    double LocalOffsetY;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_InitLocalCoords(AnimationState* state, double* out);
+void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_InitLocalCoords(TransformGestureEvent* state, double* out);
 
-void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_offsetYGet(AnimationState* state, double* out)
+void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_offsetYGet(TransformGestureEvent* state, double* out)
 {
     Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_InitLocalCoords(state, out);
-    *out = state->value * 0.05;
+    *out = state->LocalOffsetY * 0.05;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_offsetYGet
 
 // @f4 0x142228330
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_offsetYSet {
-struct State
+struct TransformGestureEvent
 {
     uint8_t unk00[0xa8];
-    double unkA8;
+    double LocalOffsetY;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_InitLocalCoords(State* state, float weight, double seconds);
+void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_InitLocalCoords(TransformGestureEvent* state, float weight, double seconds);
 
-void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_offsetYSet(State* state, float weight, double seconds)
+void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_offsetYSet(TransformGestureEvent* state, float weight, double seconds)
 {
     Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_InitLocalCoords(state, weight, seconds);
-    state->unkA8 = seconds * 20.0;
+    state->LocalOffsetY = seconds * 20.0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_offsetYSet
 
@@ -15589,7 +15589,7 @@ struct Event
     uint64_t field58;
 };
 
-struct FocusEvent
+struct MouseEvent
 {
     Event base;
     bool ShiftKey;
@@ -15601,7 +15601,7 @@ struct FocusEvent
 
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(InteractiveObject*);
 
-void FocusEvent::Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_relatedObjectGet_SPtr(SPtr& result)
+void MouseEvent::Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_relatedObjectGet_SPtr(SPtr& result)
 {
     if (&RelatedObj != &result)
     {
@@ -15648,55 +15648,55 @@ void* Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_relatedObjectGet_AS3_Obj_
 
 // @f4 0x1422286a0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_relatedObjectGet_SPtr {
-struct RefCounted
+struct InteractiveObject
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t flags;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
+    uint32_t RefCount;
 };
 
-struct Holder
+struct TouchEvent
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    uint64_t Type;
+    uint64_t CurrentTarget;
+    uint64_t Target;
     uint64_t unk58;
     uint64_t unk60;
-    RefCounted* ptr;
+    InteractiveObject* ptr;
 };
 
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefCounted* object);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(InteractiveObject* object);
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_relatedObjectGet_SPtr(Holder* holder, RefCounted** target)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_relatedObjectGet_SPtr(TouchEvent* holder, InteractiveObject** target)
 {
-    RefCounted* const* slot = &holder->ptr;
+    InteractiveObject* const* slot = &holder->ptr;
     if (slot == target)
         return;
 
-    RefCounted* old = holder->ptr;
+    InteractiveObject* old = holder->ptr;
     if (old != 0)
-        old->flags = (old->flags + 1) & 0x8fbfffff;
+        old->RefCount = (old->RefCount + 1) & 0x8fbfffff;
 
-    RefCounted* incoming = *target;
+    InteractiveObject* incoming = *target;
     if (incoming != 0)
     {
         if ((uintptr_t)incoming & 1)
         {
-            *target = (RefCounted*)((uintptr_t)incoming - 1);
+            *target = (InteractiveObject*)((uintptr_t)incoming - 1);
         }
-        else if ((incoming->flags & 0x3fffff) != 0)
+        else if ((incoming->RefCount & 0x3fffff) != 0)
         {
-            incoming->flags = incoming->flags - 1;
+            incoming->RefCount = incoming->RefCount - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(incoming);
         }
     }
@@ -15765,28 +15765,28 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_relatedObjectSet(Binding* 
 // @f4 0x142228750
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener {
 
-struct Context;
+struct ASString;
 struct Element;
 struct Object2;
 struct Region;
-struct State;
+struct EventDispatcher;
 
-int64_t Scaleform_HashSetBase_findIndexCore_fl_events(Region** slots, Context* context, uint64_t mask);
+int64_t Scaleform_HashSetBase_findIndexCore_fl_events(Region** slots, ASString* context, uint64_t mask);
 bool Scaleform_GFx_AS3_Value_IsValidWeakRef(uint64_t* value);
 bool Scaleform_GFx_AS3_StrictEqual(uint64_t* value, void* arg);
 void Scaleform_ArrayBase_RemoveAt_fl_events(Container*,uint64_t);
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_OnRemoveEventListener(State* state, Context* context, bool flag, uint64_t count);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_OnRemoveEventListener(EventDispatcher* state, ASString* context, bool flag, uint64_t count);
 
-struct Filter {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+struct ASStringNode {
+    uint64_t pData;
+    uint64_t pManager;
+    uint64_t pLower;
     uint32_t unk18;
     uint32_t flags;
 };
 
-struct Context {
-    Filter* filter;
+struct ASString {
+    ASStringNode* filter;
 };
 
 struct Element {
@@ -15815,22 +15815,22 @@ struct Region {
     Object entries[1];
 };
 
-struct State {
+struct EventDispatcher {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    Region** slots;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    uint64_t VMRef;
+    Region** pImpl_pObject;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener(State* state, void* unused, Context* context, void* listener, bool flag)
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener(EventDispatcher* state, void* unused, ASString* context, void* listener, bool flag)
 {
-    Region** slot = state->slots;
+    Region** slot = state->pImpl_pObject;
     if (!slot)
         return;
     if (!flag)
@@ -15868,15 +15868,15 @@ void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener(S
 
 // @f4 0x142228870
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_rotationGet {
-struct Record
+struct TransformGestureEvent
 {
     unsigned char unknown[0xc0];
-    unsigned __int64 value;
+    unsigned __int64 Rotation;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_rotationGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_rotationGet(const TransformGestureEvent* self, unsigned __int64* result)
 {
-    *result = self->value;
+    *result = self->Rotation;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_rotationGet
 
@@ -15896,15 +15896,15 @@ void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_rotationSet(Rec
 
 // @f4 0x142228890
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scaleXGet {
-struct Record
+struct TransformGestureEvent
 {
     unsigned char unknown[0xb0];
-    unsigned __int64 value;
+    unsigned __int64 ScaleX;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scaleXGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scaleXGet(const TransformGestureEvent* self, unsigned __int64* result)
 {
-    *result = self->value;
+    *result = self->ScaleX;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scaleXGet
 
@@ -15924,15 +15924,15 @@ void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scaleXSet(Recor
 
 // @f4 0x1422288b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scaleYGet {
-struct Record
+struct TransformGestureEvent
 {
     unsigned char unknown[0xb8];
-    unsigned __int64 value;
+    unsigned __int64 ScaleY;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scaleYGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scaleYGet(const TransformGestureEvent* self, unsigned __int64* result)
 {
-    *result = self->value;
+    *result = self->ScaleY;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_scaleYGet
 
@@ -16039,41 +16039,41 @@ void HashSetBase::setRawCapacity(void* pmemAddr, uintptr_t newSize) {
 
 // @f4 0x142228a20
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_shiftKeyGet {
-struct Record
+struct FocusEvent
 {
     unsigned char unknown[0x60];
-    unsigned char value;
+    unsigned char ShiftKey;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_shiftKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_shiftKeyGet(const FocusEvent* self, unsigned char* result)
 {
-    *result = self->value;
+    *result = self->ShiftKey;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_shiftKeyGet
 
 // @f4 0x142228a30
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_shiftKeyGet {
-struct Record
+struct GestureEvent
 {
     unsigned char unknown[0x62];
-    unsigned char value;
+    unsigned char ShiftKey;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_shiftKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_shiftKeyGet(const GestureEvent* self, unsigned char* result)
 {
-    *result = self->value;
+    *result = self->ShiftKey;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_shiftKeyGet
 
 // @f4 0x142228a40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_shiftKeyGet {
-struct Record
+struct KeyboardEvent
 {
     unsigned char unknown[0x72];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_shiftKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_shiftKeyGet(const KeyboardEvent* self, unsigned char* result)
 {
     *result = self->value & 1;
 }
@@ -16081,27 +16081,27 @@ void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_shiftKeyGet(const Recor
 
 // @f4 0x142228a50
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_shiftKeyGet {
-struct Record
+struct MouseEvent
 {
     unsigned char unknown[0x86];
-    unsigned char value;
+    unsigned char ShiftKey;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_shiftKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_shiftKeyGet(const MouseEvent* self, unsigned char* result)
 {
-    *result = self->value;
+    *result = self->ShiftKey;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_shiftKeyGet
 
 // @f4 0x142228a60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_shiftKeyGet {
-struct Record
+struct TouchEvent
 {
     unsigned char unknown[0x62];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_shiftKeyGet(const Record* self, unsigned char* result)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_shiftKeyGet(const TouchEvent* self, unsigned char* result)
 {
     *result = self->value;
 }
@@ -16206,32 +16206,32 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_shiftKeySet(Record* self, 
 
 // @f4 0x142228ac0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_sizeXGet {
-struct Object {
+struct TouchEvent {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    uint64_t Type;
+    uint64_t CurrentTarget;
+    uint64_t Target;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    double value;
+    uint64_t RelatedObj;
+    uint64_t LocalX;
+    uint64_t LocalY;
+    double SizeY;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_InitLocalCoords(Object* self);
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_InitLocalCoords(TouchEvent* self);
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_sizeXGet(Object* self, double* out)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_sizeXGet(TouchEvent* self, double* out)
 {
     Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_InitLocalCoords(self);
-    double value = self->value;
+    double value = self->SizeY;
     value *= 0.05;
     *out = value;
 }
@@ -16280,7 +16280,7 @@ namespace Scaleform
 
 // @f4 0x142228b40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_sizeYGet {
-struct StatValueHolder {
+struct TouchEvent {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -16301,9 +16301,9 @@ struct StatValueHolder {
     double value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_InitLocalCoords(StatValueHolder* self, double* out);
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_InitLocalCoords(TouchEvent* self, double* out);
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_sizeYGet(StatValueHolder* self, double* out)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_sizeYGet(TouchEvent* self, double* out)
 {
     Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_InitLocalCoords(self, out);
     *out = self->value * 0.05;
@@ -16336,24 +16336,24 @@ void TouchEvent::sizeYSet(const Value& result, double value)
 
 // @f4 0x142228bc0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_speedGet {
-struct Record
+struct GeolocationEvent
 {
     unsigned char unknown[0x88];
-    unsigned __int64 value;
+    unsigned __int64 speed;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_speedGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_speedGet(const GeolocationEvent* self, unsigned __int64* result)
 {
-    *result = self->value;
+    *result = self->speed;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_speedGet
 
 // @f4 0x142228bd0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_speedSet {
-struct Source { unsigned char unknown[0x10]; uint64_t value; };
-struct Target { unsigned char unknown[0x88]; uint64_t value; };
+struct Value { unsigned char unknown[0x10]; uint64_t value; };
+struct GeolocationEvent { unsigned char unknown[0x88]; uint64_t value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_speedSet(Target* target, const Source* source)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_speedSet(GeolocationEvent* target, const Value* source)
 {
     target->value = source->value;
 }
@@ -16361,9 +16361,9 @@ void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_speedSet(Target* tar
 
 // @f4 0x142228be0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_stageXGet {
-struct Record { unsigned char unknown[0x78]; double value; };
+struct GestureEvent { unsigned char unknown[0x78]; double value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_stageXGet(const Record* self, double* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_stageXGet(const GestureEvent* self, double* result)
 {
     *result = self->value * 0.05;
 }
@@ -16371,9 +16371,9 @@ void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_stageXGet(const Record* 
 
 // @f4 0x142228d50
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_stageXGet {
-struct Record { unsigned char unknown[0x90]; double value; };
+struct TouchEvent { unsigned char unknown[0x90]; double value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_stageXGet(const Record* self, double* result)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_stageXGet(const TouchEvent* self, double* result)
 {
     *result = self->value * 0.05;
 }
@@ -16381,9 +16381,9 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_stageXGet(const Record* se
 
 // @f4 0x142228d70
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_stageYGet {
-struct Record { unsigned char unknown[0x80]; double value; };
+struct GestureEvent { unsigned char unknown[0x80]; double value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_stageYGet(const Record* self, double* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_stageYGet(const GestureEvent* self, double* result)
 {
     *result = self->value * 0.05;
 }
@@ -16391,9 +16391,9 @@ void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_stageYGet(const Record* 
 
 // @f4 0x142228ee0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_stageYGet {
-struct Record { unsigned char unknown[0x98]; double value; };
+struct TouchEvent { unsigned char unknown[0x98]; double value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_stageYGet(const Record* self, double* result)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_stageYGet(const TouchEvent* self, double* result)
 {
     *result = self->value * 0.05;
 }
@@ -16465,13 +16465,13 @@ void AppLifecycleEvent::statusGet(SPtr<fl::Object>& result)
 
 // @f4 0x142228f20
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_stopImmediatePropagation {
-struct Record
+struct Event
 {
     unsigned char unknown[0x5c];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_Event_stopImmediatePropagation(Record* self)
+void Scaleform_GFx_AS3_Instances_fl_events_Event_stopImmediatePropagation(Event* self)
 {
     self->value |= 0x10;
 }
@@ -16479,13 +16479,13 @@ void Scaleform_GFx_AS3_Instances_fl_events_Event_stopImmediatePropagation(Record
 
 // @f4 0x142228f30
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_stopPropagation {
-struct Record
+struct Event
 {
     unsigned char unknown[0x5c];
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_Event_stopPropagation(Record* self)
+void Scaleform_GFx_AS3_Instances_fl_events_Event_stopPropagation(Event* self)
 {
     self->value |= 8;
 }
@@ -16495,7 +16495,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_Event_stopPropagation(Record* self)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalXGet {
 void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_InitLocalCoords(void* object, double* out);
 
-struct DoubleValueObject {
+struct PressAndTapGestureEvent {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -16517,7 +16517,7 @@ struct DoubleValueObject {
     double value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalXGet(DoubleValueObject* object, double* out)
+void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalXGet(PressAndTapGestureEvent* object, double* out)
 {
     Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_InitLocalCoords(object, out);
     *out = object->value * 0.05;
@@ -16526,14 +16526,14 @@ void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalXGet(
 
 // @f4 0x142228f80
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalXSet {
-struct Object {
+struct PressAndTapGestureEvent {
     uint8_t unk00[0x90];
     double unk90;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_InitLocalCoords(Object* obj, uint32_t arg2, double value);
+void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_InitLocalCoords(PressAndTapGestureEvent* obj, uint32_t arg2, double value);
 
-void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalXSet(Object* obj, uint32_t result, double value)
+void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalXSet(PressAndTapGestureEvent* obj, uint32_t result, double value)
 {
     Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_InitLocalCoords(obj, result, value);
     obj->unk90 = value * 20.0;
@@ -16582,25 +16582,25 @@ namespace Scaleform
 // @f4 0x142229000
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalYSet {
 
-struct Object {
+struct PressAndTapGestureEvent {
     uint8_t unk00[0x98];
-    double value;
+    double TapLocalY;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_InitLocalCoords(Object* self, double first, double second);
+void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_InitLocalCoords(PressAndTapGestureEvent* self, double first, double second);
 
-void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalYSet(Object* self, double first, double second)
+void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalYSet(PressAndTapGestureEvent* self, double first, double second)
 {
     Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_InitLocalCoords(self, first, second);
-    self->value = second * 20.0;
+    self->TapLocalY = second * 20.0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalYSet
 
 // @f4 0x142229040
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapStageXGet {
-struct Record { unsigned char unknown[0xa0]; double value; };
+struct PressAndTapGestureEvent { unsigned char unknown[0xa0]; double value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapStageXGet(const Record* self, double* result)
+void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapStageXGet(const PressAndTapGestureEvent* self, double* result)
 {
     *result = self->value * 0.05;
 }
@@ -16608,9 +16608,9 @@ void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapStageXGet(
 
 // @f4 0x142229060
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapStageYGet {
-struct Record { unsigned char unknown[0xa8]; double value; };
+struct PressAndTapGestureEvent { unsigned char unknown[0xa8]; double value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapStageYGet(const Record* self, double* result)
+void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapStageYGet(const PressAndTapGestureEvent* self, double* result)
 {
     *result = self->value * 0.05;
 }
@@ -16687,39 +16687,39 @@ void TextEvent::textGet(ASString& result) {
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TextEvent_textGet {
 struct LocalRefCounted;
 
-struct RefCounted
+struct ASStringNode
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    int32_t refCount;
+    int32_t RefCount;
 };
 
-struct Owner
+struct TextEvent
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t _pRCC;
+    uint64_t pNext;
+    uint64_t pPrev;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    uint64_t Type;
+    uint64_t CurrentTarget;
+    uint64_t Target;
     uint64_t unk58;
-    RefCounted* target;
+    ASStringNode* Text;
 };
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
 
-void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_textGet(Owner* owner, RefCounted** slot)
+void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_textGet(TextEvent* owner, ASStringNode** slot)
 {
-    RefCounted* incoming = owner->target;
-    ++incoming->refCount;
+    ASStringNode* incoming = owner->Text;
+    ++incoming->RefCount;
 
-    RefCounted* previous = *slot;
-    if (--previous->refCount == 0)
+    ASStringNode* previous = *slot;
+    if (--previous->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((LocalRefCounted*)previous);
 
     *slot = incoming;
@@ -16827,29 +16827,29 @@ void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_textSet(Scaleform::GFx::AS3
 
 // @f4 0x142229170
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_timestampGet {
-struct Record
+struct AccelerometerEvent
 {
     unsigned char unknown[0x78];
-    unsigned __int64 value;
+    unsigned __int64 timestamp;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_timestampGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_timestampGet(const AccelerometerEvent* self, unsigned __int64* result)
 {
-    *result = self->value;
+    *result = self->timestamp;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_timestampGet
 
 // @f4 0x142229180
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_timestampGet {
-struct Record
+struct GeolocationEvent
 {
     unsigned char unknown[0x98];
-    unsigned __int64 value;
+    unsigned __int64 timestamp;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_timestampGet(const Record* self, unsigned __int64* result)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_timestampGet(const GeolocationEvent* self, unsigned __int64* result)
 {
-    *result = self->value;
+    *result = self->timestamp;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_timestampGet
 
@@ -16869,10 +16869,10 @@ void Scaleform_GFx_AS3_Instances_fl_events_AccelerometerEvent_timestampSet(Recor
 
 // @f4 0x1422291a0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_timestampSet {
-struct Source { unsigned char unknown[0x10]; uint64_t value; };
-struct Target { unsigned char unknown[0x98]; uint64_t value; };
+struct Value { unsigned char unknown[0x10]; uint64_t value; };
+struct GeolocationEvent { unsigned char unknown[0x98]; uint64_t value; };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_timestampSet(Target* target, const Source* source)
+void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_timestampSet(GeolocationEvent* target, const Value* source)
 {
     target->value = source->value;
 }

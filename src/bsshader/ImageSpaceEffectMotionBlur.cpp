@@ -3,9 +3,9 @@
 
 // @f4 0x142871590
 namespace ns_ImageSpaceEffectMotionBlur_ctor {
-struct Object;
+struct ImageSpaceEffectMotionBlur;
 
-struct Object
+struct ImageSpaceEffectMotionBlur
 {
 	void** pVtable;
 	unsigned char u8;
@@ -15,7 +15,7 @@ extern float ImageSpaceEffectMotionBlur_fThreshold;
 extern void* ImageSpaceEffectMotionBlur_vftable[];
 void ImageSpaceEffect_ctor();
 
-Object* ImageSpaceEffectMotionBlur_ctor(Object* apThis)
+ImageSpaceEffectMotionBlur* ImageSpaceEffectMotionBlur_ctor(ImageSpaceEffectMotionBlur* apThis)
 {
 	ImageSpaceEffect_ctor();
 	apThis->u8 = 1;
@@ -82,11 +82,11 @@ void DestroyImageSpaceEffectMotionBlur(ImageSpaceEffectMotionBlur_Object* effect
 
 // @f4 0x142871820
 namespace ns_ImageSpaceEffectMotionBlur_UpdateParams {
-struct Object;
+struct ImageSpaceEffectMotionBlur;
 struct Object2;
 struct Object3;
 
-struct Object
+struct ImageSpaceEffectMotionBlur
 {
     uint8_t pad0[0x30];
     Object2* m30; // +0x30
@@ -114,7 +114,7 @@ extern int BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth;
 extern int BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight;
 void ImageSpaceShaderParam_SetPixelConstant_2(void*, int, float, float, float, float);
 
-bool ImageSpaceEffectMotionBlur_UpdateParams(Object* apArg1)
+bool ImageSpaceEffectMotionBlur_UpdateParams(ImageSpaceEffectMotionBlur* apArg1)
 {
     void* value = apArg1->m30->m0;
     ImageSpaceShaderParam_SetPixelConstant_2(apArg1->m30->m0, 0, (ImageSpaceManager_pInstance->m124 * 0.001f) * (1.0f / appTimer_fRealTimeDelta), ImageSpaceManager_pInstance->m1ac, ImageSpaceEffectMotionBlur_fThreshold, 0.0f);
@@ -126,13 +126,13 @@ bool ImageSpaceEffectMotionBlur_UpdateParams(Object* apArg1)
 // @f4 0x142871910
 namespace ns_ImageSpaceEffectMotionBlur_IsActive {
 extern bool bMBEnable_uValue_str;
-struct Object {
+struct ImageSpaceEffectMotionBlur {
     char pad00[8];
     bool enabled;  // 08
 };
 
 // True when both the global flag at 0x1438c9ad8 and the object's flag are set.
-bool ImageSpaceEffectMotionBlur_IsActive(Object* object)
+bool ImageSpaceEffectMotionBlur_IsActive(ImageSpaceEffectMotionBlur* object)
 {
     return bMBEnable_uValue_str && object->enabled;
 }

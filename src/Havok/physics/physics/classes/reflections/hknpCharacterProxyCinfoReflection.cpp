@@ -66,16 +66,16 @@ hkRangeInt32Attribute::hkRangeInt32Attribute(int absmin, int absmax, int softmin
 
 // @f4 0x1419c81d0
 namespace ns_hknpCharacterProxyCinfo_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpCharacterProxyCinfo;
 
-struct Object
+struct hknpCharacterProxyCinfo
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpCharacterProxyCinfo_vftable[];
 
-Object* hknpCharacterProxyCinfo_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hknpCharacterProxyCinfo* hknpCharacterProxyCinfo_ctor_hkFinishLoadedObjectFlag(hknpCharacterProxyCinfo* apArg1)
 {
     apArg1->m0 = hknpCharacterProxyCinfo_vftable;
     return apArg1;

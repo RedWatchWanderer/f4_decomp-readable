@@ -523,7 +523,7 @@ namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_15c2dda6_lambda_37dac662 {
 class Visitor;
 class Value;
 
-class Node
+class BGSEquipSlot
 {
 public:
     // The children, a BSTArray of node pointers.
@@ -531,31 +531,31 @@ public:
     {
     public:
         bool empty() const { return items.size == 0; }
-        Node** begin() const { return empty() ? 0 : reinterpret_cast<Node**>(allocator.data); }
-        Node** end() const { return empty() ? 0 : reinterpret_cast<Node**>(allocator.data) + items.size; }
+        BGSEquipSlot** begin() const { return empty() ? 0 : reinterpret_cast<BGSEquipSlot**>(allocator.data); }
+        BGSEquipSlot** end() const { return empty() ? 0 : reinterpret_cast<BGSEquipSlot**>(allocator.data) + items.size; }
 
         BSTArrayHeapAllocator allocator;
         BSTArrayBase items;
     };
 
-    bool IsEnabled() const { return (flags & 2) == 0; }
+    bool IsEnabled() const { return (uiFlags & 2) == 0; }
 
     uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_15c2dda6_lambda_37dac662(Visitor* visitor, Value** const& wanted);
 
     unsigned char unknown000[0x20];
     ChildArray children;
-    uint32_t flags;
-    Value* value;
+    uint32_t uiFlags;
+    Value* pConditionActorValue;
 };
 
-uint32_t Node::BGSEquipSlot_ForEachBaseSlot_lambda_15c2dda6_lambda_37dac662(Visitor* visitor, Value** const& wanted)
+uint32_t BGSEquipSlot::BGSEquipSlot_ForEachBaseSlot_lambda_15c2dda6_lambda_37dac662(Visitor* visitor, Value** const& wanted)
 {
     if (!children.empty())
     {
         if (IsEnabled())
         {
             uint32_t result = 1;
-            for (Node* child : children)
+            for (BGSEquipSlot* child : children)
             {
                 result = child->BGSEquipSlot_ForEachBaseSlot_lambda_15c2dda6_lambda_37dac662(visitor, wanted);
                 if (result != 1)
@@ -565,7 +565,7 @@ uint32_t Node::BGSEquipSlot_ForEachBaseSlot_lambda_15c2dda6_lambda_37dac662(Visi
         }
         return 1;
     }
-    return value != *wanted;
+    return pConditionActorValue != *wanted;
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_15c2dda6_lambda_37dac662
 
@@ -1136,29 +1136,29 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicSystem()
 namespace ns_atexit_EffectNoCastReasonsA {
 struct Entry;
 
-struct ArrayAllocator
+struct BSTArrayHeapAllocator
 {
-    Entry* entries;
-    uint32_t capacity;
+    Entry* pBuffer;
+    uint32_t iAllocSize;
 };
 
 struct EntryArray
 {
-    ArrayAllocator allocator;
+    BSTArrayHeapAllocator allocator;
     uint32_t count;
 };
 
 extern EntryArray EffectNoCastReasonsA;
 
 void BSTArray_char_cdecl_void_BSTArrayHeapAllocator_DestructItems(EntryArray* array, uint32_t first, uint32_t count);
-void BSTArrayHeapAllocator_Deallocate(ArrayAllocator* allocator);
+void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_dtor(uint32_t* count);
-void BSTArrayHeapAllocator_dtor(ArrayAllocator* allocator);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 void atexit_EffectNoCastReasonsA()
 {
     EntryArray& array = EffectNoCastReasonsA;
-    if (array.allocator.entries)
+    if (array.allocator.pBuffer)
     {
         BSTArray_char_cdecl_void_BSTArrayHeapAllocator_DestructItems(&array, 0, array.count);
         BSTArrayHeapAllocator_Deallocate(&array.allocator);

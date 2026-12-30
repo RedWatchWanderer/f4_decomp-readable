@@ -2090,16 +2090,16 @@ void hknpEventDispatcher::freeEntry(hknpBodyId id, Entry& entry)
 namespace ns_hkArrayUtil_destruct_hknpEventDispatcher_Entry {
 void hkSignal_destroy(void* entry);
 
-struct Object {
+struct hknpEventSignal {
     char unk00[0x10];
 };
 
-struct Table {
+struct Entry {
     uint64_t unk00;
-    Object entries[1];
+    hknpEventSignal entries[1];
 };
 
-void hkArrayUtil_destruct_hknpEventDispatcher_Entry(Table* table, int count)
+void hkArrayUtil_destruct_hknpEventDispatcher_Entry(Entry* table, int count)
 {
     for (int index = count - 1; index >= 0; --index)
     {
@@ -2923,35 +2923,35 @@ int hkArrayBase::getSize() const
 
 // @f4 0x141774520
 namespace ns_hknpEvent_isBinaryEvent {
-struct Object;
+struct hknpEvent;
 
-struct Object
+struct hknpEvent
 {
     uint8_t pad0[0x4];
-    unsigned short m4; // +0x4
+    unsigned short m_secondaryType; // +0x4
 };
 
 
-bool hknpEvent_isBinaryEvent(Object* apArg1)
+bool hknpEvent_isBinaryEvent(hknpEvent* apArg1)
 {
-    return (apArg1->m4 < 0xa);
+    return (apArg1->m_secondaryType < 0xa);
 }
 }   // namespace ns_hknpEvent_isBinaryEvent
 
 // @f4 0x141774530
 namespace ns_hknpEvent_isUnaryEvent {
-struct Object;
+struct hknpEvent;
 
-struct Object
+struct hknpEvent
 {
     uint8_t pad0[0x4];
-    unsigned short m4; // +0x4
+    unsigned short m_secondaryType; // +0x4
 };
 
 
-bool hknpEvent_isUnaryEvent(Object* apArg1)
+bool hknpEvent_isUnaryEvent(hknpEvent* apArg1)
 {
-    return (((unsigned short)(apArg1->m4 - 0xb)) <= 8);
+    return (((unsigned short)(apArg1->m_secondaryType - 0xb)) <= 8);
 }
 }   // namespace ns_hknpEvent_isUnaryEvent
 

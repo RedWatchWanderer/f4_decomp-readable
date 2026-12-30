@@ -184,33 +184,33 @@ Atmosphere::Atmosphere() throw()
 // @f4 0x140644920
 namespace ns_Atmosphere_dtor {
 struct Atmosphere;
-struct Object2;
-struct Object3;
+struct BSFogProperty;
+struct BSTriShape;
 struct Object4;
-struct Object5;
+struct NiNode;
 
 struct Atmosphere
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object3* spAtmosphere_m_pObject; // +0x10
-    Object2* spFog_m_pObject; // +0x18
-    Object5* spSkyQuadNode_m_pObject; // +0x20
+    BSTriShape* spAtmosphere_m_pObject; // +0x10
+    BSFogProperty* spFog_m_pObject; // +0x18
+    NiNode* spSkyQuadNode_m_pObject; // +0x20
     Object4* spSkyQuad_m_pObject; // +0x28
 };
 
-struct Object2
+struct BSFogProperty
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct BSTriShape
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
@@ -220,11 +220,11 @@ struct Object4
     int m8; // +0x8
 };
 
-struct Object5
+struct NiNode
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -236,9 +236,9 @@ void Atmosphere_dtor(Atmosphere* apThis)
     apThis->m0 = Atmosphere_vftable;
     if (apThis->spFog_m_pObject != 0)
     {
-        Object2* value = apThis->spFog_m_pObject;
+        BSFogProperty* value = apThis->spFog_m_pObject;
         apThis->spFog_m_pObject = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
@@ -246,9 +246,9 @@ void Atmosphere_dtor(Atmosphere* apThis)
     }
     if (apThis->spAtmosphere_m_pObject != 0)
     {
-        Object3* value3 = apThis->spAtmosphere_m_pObject;
+        BSTriShape* value3 = apThis->spAtmosphere_m_pObject;
         apThis->spAtmosphere_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value3->m8) == 0)
+        if (_InterlockedDecrement((long*)&value3->m_uiRefCount) == 0)
         {
             value3->vf1();
         }
@@ -264,9 +264,9 @@ void Atmosphere_dtor(Atmosphere* apThis)
     }
     if (apThis->spSkyQuadNode_m_pObject != 0)
     {
-        Object5* value7 = apThis->spSkyQuadNode_m_pObject;
+        NiNode* value7 = apThis->spSkyQuadNode_m_pObject;
         apThis->spSkyQuadNode_m_pObject = 0;
-        if (_InterlockedDecrement((long*)&value7->m8) == 0)
+        if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
         {
             value7->vf1();
         }
@@ -281,24 +281,24 @@ void Atmosphere_dtor(Atmosphere* apThis)
     }
     if (apThis->spSkyQuadNode_m_pObject != 0)
     {
-        Object5* value11 = apThis->spSkyQuadNode_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spSkyQuadNode_m_pObject->m8) == 0)
+        NiNode* value11 = apThis->spSkyQuadNode_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spSkyQuadNode_m_pObject->m_uiRefCount) == 0)
         {
             value11->vf1();
         }
     }
     if (apThis->spFog_m_pObject != 0)
     {
-        Object2* value13 = apThis->spFog_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spFog_m_pObject->m8) == 0)
+        BSFogProperty* value13 = apThis->spFog_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spFog_m_pObject->m_uiRefCount) == 0)
         {
             value13->vf1();
         }
     }
     if (apThis->spAtmosphere_m_pObject != 0)
     {
-        Object3* value15 = apThis->spAtmosphere_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spAtmosphere_m_pObject->m8) == 0)
+        BSTriShape* value15 = apThis->spAtmosphere_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spAtmosphere_m_pObject->m_uiRefCount) == 0)
         {
             value15->vf1();
         }
@@ -309,44 +309,44 @@ void Atmosphere_dtor(Atmosphere* apThis)
 
 // @f4 0x140644a20
 namespace ns_Atmosphere_GetFog {
-struct UnkObject {
+struct Atmosphere {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+    uint64_t spRoot;
+    uint64_t spAtmosphere;
+    void* spFog;
 };
 
-void* Atmosphere_GetFog(UnkObject* self) {
-    return self->unk18;
+void* Atmosphere_GetFog(Atmosphere* self) {
+    return self->spFog;
 }
 }   // namespace ns_Atmosphere_GetFog
 
 // @f4 0x140644a30
 namespace ns_Atmosphere_GetAthmosphereGeo {
-struct UnkObject {
+struct Atmosphere {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t spRoot;
+    void* spAtmosphere;
 };
 
-void* Atmosphere_GetAthmosphereGeo(UnkObject* self) {
-    return self->unk10;
+void* Atmosphere_GetAthmosphereGeo(Atmosphere* self) {
+    return self->spAtmosphere;
 }
 }   // namespace ns_Atmosphere_GetAthmosphereGeo
 
 // @f4 0x140644a40
 namespace ns_Atmosphere_GetSkyQuadGeo {
-struct UnkObject {
+struct Atmosphere {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+    uint64_t spRoot;
+    uint64_t spAtmosphere;
+    uint64_t spFog;
+    uint64_t spSkyQuadNode;
+    void* spSkyQuad;
 };
 
-void* Atmosphere_GetSkyQuadGeo(UnkObject* self) {
-    return self->unk28;
+void* Atmosphere_GetSkyQuadGeo(Atmosphere* self) {
+    return self->spSkyQuad;
 }
 }   // namespace ns_Atmosphere_GetSkyQuadGeo
 

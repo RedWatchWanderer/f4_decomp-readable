@@ -182,45 +182,45 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct Part
+struct TransformTracker
 {
     uint8_t unk00[0x48];
 
-    ~Part() { hclTransformSetUsage_TransformTracker_dtor(); }
+    ~TransformTracker() { hclTransformSetUsage_TransformTracker_dtor(); }
     void hclTransformSetUsage_TransformTracker_dtor();
 };
 
-struct PartPair
+struct ComponentTransformTrackers
 {
-    Part parts[2];
+    TransformTracker parts[2];
 
 };
 
 struct PartPairArray
 {
-    PartPair* data;
+    ComponentTransformTrackers* data;
     int size;
     int capacityAndFlags;
 };
 
-struct PartOwner
+struct hclTransformSetUsageTracker
 {
-    void* unk00;
+    void* m_clothData;
     PartPairArray pairs;
 
     void hclTransformSetUsageTracker_dtor();
 };
 
-void PartOwner::hclTransformSetUsageTracker_dtor()
+void hclTransformSetUsageTracker::hclTransformSetUsageTracker_dtor()
 {
-    PartPair* items = pairs.data;
+    ComponentTransformTrackers* items = pairs.data;
     for (int i = pairs.size - 1; i >= 0; --i)
-        items[i].~PartPair();
+        items[i].~ComponentTransformTrackers();
     pairs.size = 0;
     if (pairs.capacityAndFlags >= 0)
     {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->BufFree(pairs.data, (pairs.capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(PartPair)));
+        allocator->BufFree(pairs.data, (pairs.capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(ComponentTransformTrackers)));
     }
     pairs.data = 0;
     pairs.capacityAndFlags = 0x80000000;

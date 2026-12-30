@@ -1557,49 +1557,49 @@ namespace ns_AutoMoveHandler_HandleEvent {
 // and held-down time)
 
 // A button was pressed, held or let go.  src: modding community (InputEvent / ButtonEvent layout)
-struct LocalButtonEvent {
+struct ButtonEvent {
     uint64_t unk00;         // 00
     uint64_t unk08;         // 08
     uint64_t unk10;         // 10
-    uint64_t unk18;         // 18
-    uint32_t unk20;         // 20
-    uint32_t handled;       // 24
-    uint64_t unk28;         // 28
-    uint32_t idCode;        // 30
+    uint64_t pNext;         // 18
+    uint32_t uiTimeCode;         // 20
+    uint32_t eHandled;       // 24
+    uint64_t strUserEvent;         // 28
+    uint32_t iIDCode;        // 30
     uint32_t unk34;         // 34
-    float    value;         // 38: 0 when let go
-    float    heldDownSecs;  // 3C
+    float    fValue;         // 38: 0 when let go
+    float    fHeldDownSecs;  // 3C
 };
 
 // The player controls' shared input state.  src: modding community (PlayerControlsData)
-struct LocalPlayerControlsData {
-    uint64_t unk00;     // 00
-    uint64_t unk08;     // 08
-    uint64_t unk10;     // 10
-    uint64_t unk18;     // 18
-    uint64_t unk20;     // 20
+struct PlayerControlsData {
+    uint64_t MoveInputVec;     // 00
+    uint64_t LookInputVec;     // 08
+    uint64_t LookInputVecNormalized;     // 10
+    uint64_t PrevMoveVec;     // 18
+    uint64_t PrevLookVec;     // 20
     uint64_t unk28;     // 28
     uint64_t unk30;     // 30
     uint64_t unk38;     // 38
-    uint32_t unk40;     // 40
-    bool     autoMove;  // 44
+    uint32_t RotationSpeedSpring_fSpringConstant;     // 40
+    bool     bAutoMove;  // 44
 };
 
 // Handles the auto-move control.  src: RTTI
 class AutoMoveHandler {
 public:
-    virtual void HandleEvent(LocalButtonEvent* a_event);
+    virtual void HandleEvent(ButtonEvent* a_event);
 
     uint64_t                      unk08;  // 08
-    LocalPlayerControlsData* data;   // 10
+    PlayerControlsData* data;   // 10
 };
 
-void AutoMoveHandler::HandleEvent(LocalButtonEvent* a_event)
+void AutoMoveHandler::HandleEvent(ButtonEvent* a_event)
 {
-    if (a_event->value == 0.0f && a_event->heldDownSecs >= 0.0f) {
-        data->autoMove = !data->autoMove;
+    if (a_event->fValue == 0.0f && a_event->fHeldDownSecs >= 0.0f) {
+        data->bAutoMove = !data->bAutoMove;
     }
-    a_event->handled = 2;
+    a_event->eHandled = 2;
 }
 }   // namespace ns_AutoMoveHandler_HandleEvent
 
@@ -1610,30 +1610,30 @@ struct StringRef
     void* value;
 };
 
-struct Action
+struct ButtonEvent
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual StringRef* unk10() = 0;
     uint64_t unk08Data;
     uint64_t unk10Data;
-    uint64_t unk18Data;
-    uint32_t unk20Data;
-    uint32_t phase;
-    uint64_t unk28Data;
+    uint64_t pNext;
+    uint32_t uiTimeCode;
+    uint32_t eHandled;
+    uint64_t strUserEvent;
     uint64_t unk30Data;
-    float magnitude;
-    float threshold;
+    float fValue;
+    float fHeldDownSecs;
 };
 
-struct State
+struct GrabRotationHandler
 {
     uint64_t unk00Data;
     uint64_t unk08Data;
-    uint64_t unk10Data;
+    uint64_t rData;
     uint64_t unk18Data;
     uint64_t unk20Data;
-    uint8_t mode;
+    uint8_t ucCurrentGrabRotAxis;
 };
 
 extern "C" {
@@ -1654,7 +1654,7 @@ void atexit_atonexit(void* registry);
 void PlayerCharacter_ModGrabUserRotation(void* target, uint8_t index, float value);
 }
 
-void GrabRotationHandler_HandleEvent(State* source, Action* action)
+void GrabRotationHandler_HandleEvent(GrabRotationHandler* source, ButtonEvent* action)
 {
     if ((UserEvents_QSprint_local_static_guard & 1) == 0)
     {
@@ -1666,8 +1666,8 @@ void GrabRotationHandler_HandleEvent(State* source, Action* action)
     StringRef* ref = action->unk10();
     if (ref->value == UserEvents_QSprint_SprintStr)
     {
-        if (action->magnitude == 0.0f && action->threshold >= 0.0f)
-            source->mode = (source->mode + 1) % 3;
+        if (action->fValue == 0.0f && action->fHeldDownSecs >= 0.0f)
+            source->ucCurrentGrabRotAxis = (source->ucCurrentGrabRotAxis + 1) % 3;
     }
     else
     {
@@ -1680,10 +1680,10 @@ void GrabRotationHandler_HandleEvent(State* source, Action* action)
 
         StringRef* other = action->unk10();
         float scale = (other->value == UserEvents_QPrimaryAttack_PrimaryAttackStr) ? real_3f800000 : real_bf800000;
-        PlayerCharacter_ModGrabUserRotation(pPlayer_2, source->mode, scale * action->magnitude * real_3d4ccccd);
+        PlayerCharacter_ModGrabUserRotation(pPlayer_2, source->ucCurrentGrabRotAxis, scale * action->fValue * real_3d4ccccd);
     }
 
-    action->phase = 2;
+    action->eHandled = 2;
 }
 }   // namespace ns_GrabRotationHandler_HandleEvent
 
@@ -1703,12 +1703,12 @@ extern "C" void PlayerControls_DoAction(void* owner, uint32_t id, uint32_t mode)
 
 // The jump parameters handed to the handler: the height, the offset from the
 // ground and the result word the handler always arms.  src: reasoned name
-struct JumpParams {
+struct ButtonEvent {
     uint8_t pad024[0x24];
-    int32_t m_iJumpState;     // 0x24
+    int32_t eHandled;     // 0x24
     uint8_t pad028[0x10];
-    float m_fHeight;          // 0x38
-    float m_fGroundOffset;    // 0x3c
+    float fValue;          // 0x38
+    float fHeldDownSecs;    // 0x3c
 };
 
 // JumpHandler state: whether the airborne transition was already reported.
@@ -1721,25 +1721,25 @@ struct JumpHandler {
 // Handles the jump transition for this frame: an instant jump when the actor
 // leaves the ground without an offset, otherwise tracks the airborne report.
 // src: JumpHandler, virtual function slot 8 (RTTI)
-void JumpHandler_HandleEvent(JumpHandler* self, JumpParams* params)
+void JumpHandler_HandleEvent(JumpHandler* self, ButtonEvent* params)
 {
-    float height = params->m_fHeight;
+    float height = params->fValue;
 
-    if (height != 0.0f && params->m_fGroundOffset == 0.0f) {
+    if (height != 0.0f && params->fHeldDownSecs == 0.0f) {
         void* actor = Actor_GetCharController(pPlayer_2);
         bool skipAnimation = ((*(uint32_t*)((char*)actor + 0x300) >> 10) & 1) ? true : false;
         if ((actor != 0 && skipAnimation)
             || Actor_IsOnMount(pPlayer_2)
             || ActorState_DoGetMoveModeBits((char*)pPlayer_2 + 0x128, 0x400))
             Actor_Jump(pPlayer_2, -FLT_MAX);
-    } else if (!self->m_bAirborneReported && height != 0.0f && params->m_fGroundOffset >= 0.4f) {
+    } else if (!self->m_bAirborneReported && height != 0.0f && params->fHeldDownSecs >= 0.4f) {
         PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x8c, 2);
         self->m_bAirborneReported = 1;
-    } else if (height == 0.0f && params->m_fGroundOffset >= 0.0f) {
+    } else if (height == 0.0f && params->fHeldDownSecs >= 0.0f) {
         self->m_bAirborneReported = 0;
     }
 
-    params->m_iJumpState = 1;
+    params->eHandled = 1;
 }
 }   // namespace ns_JumpHandler_HandleEvent
 
@@ -1753,25 +1753,25 @@ namespace ns_LookHandler_HandleEvent_ThumbstickEvent {
 // handled field)
 
 // A thumbstick moved.  src: modding community (InputEvent / ThumbstickEvent layout)
-struct LocalThumbstickEvent {
+struct ThumbstickEvent {
     uint64_t unk00;    // 00
     uint64_t unk08;    // 08
     uint64_t unk10;    // 10
-    uint64_t unk18;    // 18
-    uint32_t unk20;    // 20
-    uint32_t handled;  // 24: 1 = handled
-    uint64_t unk28;    // 28
-    uint32_t idCode;   // 30
+    uint64_t pNext;    // 18
+    uint32_t uiTimeCode;    // 20
+    uint32_t eHandled;  // 24: 1 = handled
+    uint64_t strUserEvent;    // 28
+    uint32_t iIDCode;   // 30
     uint32_t unk34;    // 34
-    float    x;        // 38
-    float    y;        // 3C
+    float    fXValue;        // 38
+    float    fYValue;        // 3C
 };
 
 // The player controls' shared input state.  src: modding community (PlayerControlsData)
-struct LocalPlayerControlsData {
-    uint64_t unk00;  // 00
-    float    lookX;  // 08
-    float    lookY;  // 0C
+struct PlayerControlsData {
+    uint64_t MoveInputVec;  // 00
+    float    LookInputVec_x;  // 08
+    float    LookInputVec_y;  // 0C
 };
 
 struct Player {
@@ -1801,23 +1801,23 @@ extern CameraSide* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 // Handles the look controls.  src: RTTI
 class LookHandler {
 public:
-    virtual void HandleEvent(LocalThumbstickEvent* a_event);
+    virtual void HandleEvent(ThumbstickEvent* a_event);
 
     uint64_t                     unk08;  // 08
-    LocalPlayerControlsData* data;   // 10
+    PlayerControlsData* data;   // 10
 };
 
-void LookHandler::HandleEvent(LocalThumbstickEvent* a_event)
+void LookHandler::HandleEvent(ThumbstickEvent* a_event)
 {
-    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active && (a_event->x > 0.05f || a_event->y > 0.05f) && pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation() &&
+    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active && (a_event->fXValue > 0.05f || a_event->fYValue > 0.05f) && pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation() &&
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->MenuTopicManager_StopRotation()) {
         pPlayer_2->PlayerCharacter_StopRotation();
     }
     if (!pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation()) {
-        data->lookX = a_event->x;
-        data->lookY = a_event->y;
+        data->LookInputVec_x = a_event->fXValue;
+        data->LookInputVec_y = a_event->fYValue;
     }
-    a_event->handled = 1;
+    a_event->eHandled = 1;
 }
 }   // namespace ns_LookHandler_HandleEvent_ThumbstickEvent
 
@@ -1940,10 +1940,10 @@ void PowerArmor_FireFusionCore(Actor* actor);
 void* PowerArmor_GetFusionCoreLaunchPerk();
 uint8_t Actor_GetPerkRank(Actor* actor, void* perk);
 
-struct Controls { uint8_t unk00; };
-extern Controls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
-bool PlayerControls_CanPerformAction(Controls* controls, uint32_t action);
-bool PlayerControls_DoAction(Controls* controls, uint32_t action, uint32_t count);
+struct PlayerControls { uint8_t unk00; };
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
+bool PlayerControls_CanPerformAction(PlayerControls* controls, uint32_t action);
+bool PlayerControls_DoAction(PlayerControls* controls, uint32_t action, uint32_t count);
 
 void BGSObjectInstance_ctor_TESForm(ObjectInstance* instance, void* form, void* data);
 void AIProcess_ForEachEquippedItem_lambda_d7ee3447(void* manager, uint8_t action, ObjectInstance** out);
@@ -2117,18 +2117,18 @@ struct ButtonEvent
 	float value3c;
 };
 
-struct HandlerData
+struct PlayerControlsData
 {
 	char pad0[4];
-	float x;
+	float MoveInputVec_y;
 	char pad1[0x44 - 8];
-	char flag44;
+	char bAutoMove;
 };
 
 struct MovementHandler
 {
 	char pad0[0x10];
-	HandlerData* data;
+	PlayerControlsData* data;
 };
 
 // src: PC_PDB_2019 0x140f49c20
@@ -2153,8 +2153,8 @@ void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const Button
 	BSFixedString* forward = (BSFixedString*)&UserEvents_QForward_ForwardStr;
 	if (*evt == *forward)
 	{
-		self->data->x = 1.0f;
-		self->data->flag44 = 0;
+		self->data->MoveInputVec_y = 1.0f;
+		self->data->bAutoMove = 0;
 		event->handled = 1;
 		return;
 	}
@@ -2164,8 +2164,8 @@ void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const Button
 		evt = ((PFN*)*(void***)event)[2](event);
 		if (*evt == *back)
 		{
-			self->data->x = -1.0f;
-			self->data->flag44 = 0;
+			self->data->MoveInputVec_y = -1.0f;
+			self->data->bAutoMove = 0;
 			event->handled = 1;
 			return;
 		}
@@ -2513,12 +2513,12 @@ extern void* pPlayer_2;
 
 
 
-struct InputLayer
+struct BSInputEnableLayer
 {
-    unsigned int layerId;
+    unsigned int uiLayerID;
 };
 
-struct PlayerData
+struct PlayerControlsData
 {
     unsigned char pad00[0x46];
     bool bTogglePOV;
@@ -2578,9 +2578,9 @@ struct PlayerCharacter
 struct TogglePOVHandler
 {
     unsigned char pad00[0x10];
-    PlayerData* rData;
+    PlayerControlsData* rData;
     unsigned char pad18[0x10];
-    InputLayer* spInputLayer;
+    BSInputEnableLayer* spInputLayer;
     bool bPressRegistered;
     bool NearbyWorkshop;
 };
@@ -2593,10 +2593,10 @@ extern void PlayerCharacter_StopDialogueCamera(void* player, bool first, bool se
 extern void DialogueMenuUtils_CloseMenu();
 extern void MemoryManager_Deallocate(void* manager, void* block, bool immediate);
 extern void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence);
-extern void BSInputEnableManager_AllocateNewLayer(void* manager, InputLayer** layer, const char* name);
+extern void BSInputEnableManager_AllocateNewLayer(void* manager, BSInputEnableLayer** layer, const char* name);
 extern bool BSInputEnableManager_UserEventEnabled(void* manager, unsigned event);
 extern void BSInputEnableManager_EnableUserEvent(void* manager, unsigned layer, unsigned event, bool enable, int sender);
-extern int BSInputEnableLayer_DecRef(InputLayer* layer);
+extern int BSInputEnableLayer_DecRef(BSInputEnableLayer* layer);
 extern bool UI_GetMenuOpen_BSFixedString(void* ui, const BSFixedString* name);
 extern BSFixedString* InterfaceStrings_QScopeMenu();
 extern BSFixedString* InterfaceStrings_QWorkshopMenu();
@@ -2654,11 +2654,11 @@ void TogglePOVHandler_HandleEvent(TogglePOVHandler* self, ButtonEvent* apEvent)
     if (wantLayer && self->spInputLayer == nullptr)
     {
         BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &self->spInputLayer, "Toggle POV Input Layer");
-        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, self->spInputLayer->layerId, 0x100u, false, 2);
+        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, self->spInputLayer->uiLayerID, 0x100u, false, 2);
     }
     else if (!self->rData->bTogglePOV && self->spInputLayer != nullptr)
     {
-        InputLayer* layer = self->spInputLayer;
+        BSInputEnableLayer* layer = self->spInputLayer;
         self->spInputLayer = nullptr;
         if (BSInputEnableLayer_DecRef(layer) == 0)
         {
@@ -2959,28 +2959,28 @@ void AttackBlockHandler::HandleLeftAttackEvent(const ButtonEvent& arEvent)
 
 // @f4 0x140f4a7b0
 namespace ns_ActivateHandler_HandleLoopingActivate {
-struct Arg1;
-struct Object;
+struct ButtonEvent;
+struct ActivateHandler;
 struct Type;
 struct Local10;
 struct Result1;
-struct Type5_28;
+struct BSInputEnableLayer;
 
-struct Arg1
+struct ButtonEvent
 {
 	char pad00[0x24];
-	unsigned int u24;
+	unsigned int eHandled;
 	char pad28[0x10];
-	float f38;
-	float f3c;
+	float fValue;
+	float fHeldDownSecs;
 };
 
-struct Object
+struct ActivateHandler
 {
 	char pad00[0x28];
-	Type5_28* p28;
+	BSInputEnableLayer* spInputLayer;
 	char pad30[0x4];
-	unsigned char u34;
+	unsigned char bProcessingLoopingActivate;
 };
 
 struct Type
@@ -2999,9 +2999,9 @@ struct Result1
 	unsigned int u0;
 };
 
-struct Type5_28
+struct BSInputEnableLayer
 {
-	unsigned int u0;
+	unsigned int uiLayerID;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PlayerControls;
@@ -3014,40 +3014,40 @@ void PlayerControls_DoAction(unsigned __int64, unsigned int, unsigned int);
 Result1* ViewCasterBase_QActivatePickRef(unsigned __int64, void*);
 void BSInputEnableManager_AllocateNewLayer(unsigned __int64, void*, void*);
 void BSInputEnableManager_EnableUserEvent(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned int);
-void ActivateHandler_ReenableInput(Object*);
+void ActivateHandler_ReenableInput(ActivateHandler*);
 
-void ActivateHandler_HandleLoopingActivate(Object* apThis, Arg1* apArg1)
+void ActivateHandler_HandleLoopingActivate(ActivateHandler* apThis, ButtonEvent* apArg1)
 {
 	Local10 kLocal10;
-	if (0.0f != apArg1->f38)
+	if (0.0f != apArg1->fValue)
 	{
-	if (0.0f == apArg1->f3c)
+	if (0.0f == apArg1->fHeldDownSecs)
 	{
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x176, 2);
-	apThis->u34 = 1;
+	apThis->bProcessingLoopingActivate = 1;
 	Type* v0 = pPlayer_2;
 	Result1* activatePickRef = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
 	v0->ua5c = activatePickRef->u0;
-	apArg1->u24 = 2;
-	if (!apThis->p28)
+	apArg1->eHandled = 2;
+	if (!apThis->spInputLayer)
 	{
-	BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &apThis->p28, str_Activation_Handler_Disable);
-	Type5_28* p282 = apThis->p28;
+	BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &apThis->spInputLayer, str_Activation_Handler_Disable);
+	BSInputEnableLayer* p282 = apThis->spInputLayer;
 	if (p282)
 	{
-	BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, p282->u0, 0x100, 0, 2);
+	BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, p282->uiLayerID, 0x100, 0, 2);
 	}
 	}
 	}
 	}
-	if (0.0f == apArg1->f38)
+	if (0.0f == apArg1->fValue)
 	{
-	if (0.0f <= apArg1->f3c)
+	if (0.0f <= apArg1->fHeldDownSecs)
 	{
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x177, 2);
-	apThis->u34 = 0;
+	apThis->bProcessingLoopingActivate = 0;
 	pPlayer_2->ua5c = BSUntypedPointerHandle_21_5_hNull;
-	apArg1->u24 = 2;
+	apArg1->eHandled = 2;
 	ActivateHandler_ReenableInput(apThis);
 	}
 	}
@@ -3671,10 +3671,10 @@ namespace ns_LookHandler_PerFrameUpdate {
 // src: modding community (CommonLibF4: PlayerInputHandler::PerFrameUpdate is vtable slot 9)
 
 // The player controls' shared input state.  src: modding community (PlayerControlsData)
-struct LocalPlayerControlsData {
-    uint64_t unk00;  // 00
-    float    lookX;  // 08
-    float    lookY;  // 0C
+struct PlayerControlsData {
+    uint64_t MoveInputVec;  // 00
+    float    LookInputVec_x;  // 08
+    float    LookInputVec_y;  // 0C
 };
 
 struct InputDeviceManager {
@@ -3690,7 +3690,7 @@ public:
     virtual void PerFrameUpdate();
 
     uint64_t                      unk08;          // 08
-    LocalPlayerControlsData* data;           // 10
+    PlayerControlsData* data;           // 10
     uint64_t                      unk18;          // 18
     float                         fullTiltTime;   // 20 (reasoned)
 };
@@ -3698,8 +3698,8 @@ public:
 void LookHandler::PerFrameUpdate()
 {
     if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->BSInputDeviceManager_IsGamepadConnected()) {
-        LocalPlayerControlsData* d = data;
-        if (fabsf(d->lookX * d->lookX + d->lookY * d->lookY - 1.0f) <= 0.0001f) {
+        PlayerControlsData* d = data;
+        if (fabsf(d->LookInputVec_x * d->LookInputVec_x + d->LookInputVec_y * d->LookInputVec_y - 1.0f) <= 0.0001f) {
             fullTiltTime += appTimer_fRealTimeDelta;
             return;
         }
@@ -3751,11 +3751,11 @@ struct NiPoint2 {
 };
 
 // The player controls' shared input state.  src: modding community (PlayerControlsData)
-struct LocalPlayerControlsData {
-    uint64_t unk00;      // 00
-    uint64_t unk08;      // 08
-    uint64_t unk10;      // 10
-    NiPoint2 moveInput;  // 18
+struct PlayerControlsData {
+    uint64_t MoveInputVec;      // 00
+    uint64_t LookInputVec;      // 08
+    uint64_t LookInputVecNormalized;      // 10
+    NiPoint2 PrevMoveVec;  // 18
 };
 
 struct Manager {
@@ -3771,7 +3771,7 @@ public:
     virtual bool ShouldHandleEvent(const InputEvent* a_event);
 
     uint64_t                     unk08;  // 08
-    LocalPlayerControlsData* data;   // 10
+    PlayerControlsData* data;   // 10
 };
 
 bool SprintHandler::ShouldHandleEvent(const InputEvent* a_event)
@@ -3782,7 +3782,7 @@ bool SprintHandler::ShouldHandleEvent(const InputEvent* a_event)
         atexit_atonexit(atexit_UserEvents_QSprint_SprintStr);
     }
     return a_event->QUserEvent() == UserEvents_QSprint_SprintStr && pPlayer_2->Actor_CanRun() &&
-           data->moveInput.Length() > fSprintStopSpeedPercentageThreshold_G_uValue_str;
+           data->PrevMoveVec.Length() > fSprintStopSpeedPercentageThreshold_G_uValue_str;
 }
 }   // namespace ns_SprintHandler_ShouldHandleEvent
 

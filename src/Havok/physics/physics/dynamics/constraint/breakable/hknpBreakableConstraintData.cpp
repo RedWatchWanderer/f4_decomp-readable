@@ -12,32 +12,32 @@
 
 // @f4 0x1418de6d0
 namespace ns_hknpBreakableConstraintData_ctor_hkpConstraintData {
-struct Object;
+struct hknpBreakableConstraintData;
 
-struct Object
+struct hknpBreakableConstraintData
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    int m20; // +0x20
+    int m_threshold; // +0x20
 };
 
 extern unsigned char hknpBreakableConstraintData_vftable[];
 void hkpWrappedConstraintData_ctor_hkpConstraintData(void*);
 
-void* hknpBreakableConstraintData_ctor_hkpConstraintData(Object* apArg1)
+void* hknpBreakableConstraintData_ctor_hkpConstraintData(hknpBreakableConstraintData* apArg1)
 {
     hkpWrappedConstraintData_ctor_hkpConstraintData(apArg1);
     apArg1->m0 = hknpBreakableConstraintData_vftable;
-    apArg1->m20 = 0x41200000;
+    apArg1->m_threshold = 0x41200000;
     return apArg1;
 }
 }   // namespace ns_hknpBreakableConstraintData_ctor_hkpConstraintData
 
 // @f4 0x1418de700
 namespace ns_hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpBreakableConstraintData;
 
-struct Object
+struct hknpBreakableConstraintData
 {
     void* m0; // +0x0
 };
@@ -45,7 +45,7 @@ struct Object
 extern unsigned char hknpBreakableConstraintData_vftable[];
 void hkpWrappedConstraintData_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(hknpBreakableConstraintData* apArg1)
 {
     hkpWrappedConstraintData_ctor_hkFinishLoadedObjectFlag(apArg1);
     apArg1->m0 = hknpBreakableConstraintData_vftable;
@@ -104,13 +104,13 @@ int Obj::hknpBreakableConstraintData_getType()
 
 // @f4 0x1418de820
 namespace ns_hknpBreakableConstraintData_dtor {
-struct Object;
+struct hknpBreakableConstraintData;
 
-struct Object
+struct hknpBreakableConstraintData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* m_constraintData; // +0x18
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -134,13 +134,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hknpBreakableConstraintData_dtor(Object* apArg1)
+void* hknpBreakableConstraintData_dtor(hknpBreakableConstraintData* apArg1)
 {
-    if (apArg1->m18 != 0)
+    if (apArg1->m_constraintData != 0)
     {
-        HkRemoveReference(apArg1->m18);
+        HkRemoveReference(apArg1->m_constraintData);
     }
-    apArg1->m18 = 0;
+    apArg1->m_constraintData = 0;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

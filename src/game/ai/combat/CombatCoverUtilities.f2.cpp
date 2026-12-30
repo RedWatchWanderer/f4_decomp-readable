@@ -22,14 +22,14 @@
 
 // @f4 0x141008880
 namespace ns_CombatCoverEdge_GetCoverHeight_CombatCoverUtilities {
-struct Object;
+struct CombatCoverEdge;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct CombatCoverEdge
 {
-    void* m0;
+    void* hEdge_pNavMeshInfo;
     uint8_t pad8[0x40];
     float fLength;
     uint8_t pad4c[0x4];
@@ -61,12 +61,12 @@ Object2* BSNavmesh_QCoverEdge(void*, unsigned short);
 float BSNavmeshCoverUtilities_GetVertexPosition(Object2*, unsigned int);
 unsigned char BSNavmeshInfo_GetNavMesh_BSTSmartPointer(void*, void*);
 
-unsigned char CombatCoverEdge_GetCoverHeight(Object* apArg1, float afOffset)
+unsigned char CombatCoverEdge_GetCoverHeight(CombatCoverEdge* apArg1, float afOffset)
 {
     Object4 spnavmesh;
     spnavmesh.m0 = 0;
     unsigned char result = 0;
-    void* navmeshInfo = apArg1->m0;
+    void* navmeshInfo = apArg1->hEdge_pNavMeshInfo;
     if (navmeshInfo != 0)
     {
         if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(navmeshInfo, &spnavmesh) != 0)
@@ -361,23 +361,23 @@ float CombatCoverSearchData::GetCoverOffset(const CombatCoverEdgeSegment& arCove
 
 // @f4 0x141009e30
 namespace ns_CombatCoverSearchData_GetAttackOffset {
-struct UnkObject
+struct CombatCoverSearchData
 {
-    int32_t unk00;
-    uint32_t unk04;
+    int32_t hActor;
+    uint32_t Flags;
 };
 
-struct SampleKey
+struct ActorStance
 {
-    uint8_t kind;
-    uint8_t form;
-    uint8_t negative;
+    uint8_t ucStance;
+    uint8_t ucStanceModifier;
+    uint8_t bMirrored;
 
     void Reset(uint8_t newKind)
     {
-        kind = newKind;
-        form = 1;
-        negative = 0;
+        ucStance = newKind;
+        ucStanceModifier = 1;
+        bMirrored = 0;
     }
 };
 
@@ -388,7 +388,7 @@ struct ScanKey
     uint8_t negative;
 };
 
-struct Vec3
+struct NiPoint3
 {
     float x;
     float y;
@@ -400,13 +400,13 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern float real_bf800000;
 
-extern "C" float Actor_GetFireLocationHorizontalOffset(void* object, int index, SampleKey* key);
+extern "C" float Actor_GetFireLocationHorizontalOffset(void* object, int index, ActorStance* key);
 extern "C" float Actor_GetFireLocationVerticalOffset(void* object, int index, ScanKey* key);
-extern "C" bool Actor_GetStanceLocationOffset(void* object, int index, SampleKey* key, Vec3* out);
+extern "C" bool Actor_GetStanceLocationOffset(void* object, int index, ActorStance* key, NiPoint3* out);
 
-float CombatCoverSearchData_GetAttackOffset(UnkObject* self, void* object, int kind, int* index)
+float CombatCoverSearchData_GetAttackOffset(CombatCoverSearchData* self, void* object, int kind, int* index)
 {
-    SampleKey key;
+    ActorStance key;
     float value;
     if (kind >= 4)
     {
@@ -419,10 +419,10 @@ float CombatCoverSearchData_GetAttackOffset(UnkObject* self, void* object, int k
         value = Actor_GetFireLocationVerticalOffset(object, *index, &scanKey);
     }
 
-    Vec3 found = { NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z };
+    NiPoint3 found = { NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z };
     if (value <= 0.0f)
     {
-        const uint8_t shifted = (uint8_t)(self->unk04 >> 2);
+        const uint8_t shifted = (uint8_t)(self->Flags >> 2);
         if (shifted & 1)
         {
             key.Reset((uint8_t)kind);
@@ -451,11 +451,11 @@ struct NiPoint3 {
 };
 
 // Ring around a centre: inner radius at +0x10, outer radius at +0x14, centre at +0x3c.
-struct LocalRing {
+struct CombatCoverSearchData {
     void* unk00;
-    void* unk08;
-    float innerRadius;
-    float outerRadius;
+    void* OptimalRange;
+    float MaximumRange_fMinRange;
+    float MaximumRange_fMaxRange;
     uint8_t unk18[0x24];
     NiPoint3 center;
 
@@ -463,11 +463,11 @@ struct LocalRing {
 };
 
 // True when the point lies between the inner radius and the outer radius plus the margin.
-bool LocalRing::CombatCoverSearchData_CheckRange(const NiPoint3& point, float margin) const
+bool CombatCoverSearchData::CombatCoverSearchData_CheckRange(const NiPoint3& point, float margin) const
 {
     float distanceSquared = (point - center).SqrLength();
-    float outer = margin + outerRadius;
-    return distanceSquared >= innerRadius * innerRadius && distanceSquared <= outer * outer;
+    float outer = margin + MaximumRange_fMaxRange;
+    return distanceSquared >= MaximumRange_fMinRange * MaximumRange_fMinRange && distanceSquared <= outer * outer;
 }
 }   // namespace ns_CombatCoverSearchData_CheckRange
 
@@ -476,24 +476,24 @@ namespace ns_CombatCoverSearch_AddCoverEdgeLocation {
 // addr: 0x14100af70
 // src: reasoned from the cover search layout and callee signatures
 
-struct CoverEdge
+struct CombatCoverEdge
 {
     char pad00[0x4c];
     uint32_t uiCoverKey;    // 0x4c
     char pad50[8];
 };
 
-struct CoverEdgeSegment
+struct CombatCoverEdgeSegment
 {
-    uint32_t uiKey;             // 0x00
+    uint32_t eCoverType;             // 0x00
     uint32_t pad04;
     float fOffsetArray[2];      // 0x08
     float fLOSOffsetArray[2];   // 0x10
 
-    bool operator==(const CoverEdgeSegment& arRHS) const { return uiKey == arRHS.uiKey && fOffsetArray[0] == arRHS.fOffsetArray[0] && fOffsetArray[1] == arRHS.fOffsetArray[1]; }
+    bool operator==(const CombatCoverEdgeSegment& arRHS) const { return eCoverType == arRHS.eCoverType && fOffsetArray[0] == arRHS.fOffsetArray[0] && fOffsetArray[1] == arRHS.fOffsetArray[1]; }
 };
 
-struct CoverEdgeLocation
+struct CombatCoverEdgeLocation
 {
     unsigned short usCoverEdgeIndex;
     unsigned short usCoverEdgeSegmentIndex;
@@ -502,53 +502,53 @@ struct CoverEdgeLocation
 
 struct LocalCoverEdgeArray
 {
-    CoverEdge* data;  // 0x00
+    CombatCoverEdge* data;  // 0x00
     uint32_t capacity;          // 0x08
     uint32_t pad0c;
     uint32_t size;              // 0x10
     uint32_t pad14;
 
-    CoverEdge& back() { return data[size - 1]; }
-    uint32_t BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add(const CoverEdge& arItem);
+    CombatCoverEdge& back() { return data[size - 1]; }
+    uint32_t BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Add(const CombatCoverEdge& arItem);
 };
 
 struct LocalCoverEdgeSegmentArray
 {
-    CoverEdgeSegment* data;   // 0x00
+    CombatCoverEdgeSegment* data;   // 0x00
     uint32_t capacity;                  // 0x08
     uint32_t pad0c;
     uint32_t size;                      // 0x10
     uint32_t pad14;
 
-    CoverEdgeSegment& back() { return data[size - 1]; }
-    uint32_t BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Add(const CoverEdgeSegment& arItem);
+    CombatCoverEdgeSegment& back() { return data[size - 1]; }
+    uint32_t BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_Add(const CombatCoverEdgeSegment& arItem);
 };
 
 struct LocalCoverEdgeLocationArray
 {
-    CoverEdgeLocation* data;  // 0x00
+    CombatCoverEdgeLocation* data;  // 0x00
     uint32_t capacity;                  // 0x08
     uint32_t pad0c;
     uint32_t size;                      // 0x10
     uint32_t pad14;
 
-    CoverEdgeLocation& back() { return data[size - 1]; }
+    CombatCoverEdgeLocation& back() { return data[size - 1]; }
     uint32_t BSTArray_Add_CombatCoverEdgeLocation_uint(uint32_t auiEdgeIndex, uint32_t auiSegmentIndex, float afCoverOffset);
 };
 
 // CombatCoverSearch
-struct CoverSearch
+struct CombatCoverSearch
 {
     char pad00[0x88];
     LocalCoverEdgeArray CoverEdgeArray;                    // 0x88
     LocalCoverEdgeSegmentArray CoverEdgeSegmentArray;      // 0xa0
     LocalCoverEdgeLocationArray CoverEdgeLocationArray;    // 0xb8
 
-    const CoverEdgeLocation& CombatCoverSearch_AddCoverEdgeLocation(const CoverEdge& arCoverEdge, const CoverEdgeSegment& arCoverEdgeSegment, float afCoverOffset);
+    const CombatCoverEdgeLocation& CombatCoverSearch_AddCoverEdgeLocation(const CombatCoverEdge& arCoverEdge, const CombatCoverEdgeSegment& arCoverEdgeSegment, float afCoverOffset);
 };
 
 // CombatCoverSearch::AddCoverEdgeLocation
-const CoverEdgeLocation& CoverSearch::CombatCoverSearch_AddCoverEdgeLocation(const CoverEdge& arCoverEdge, const CoverEdgeSegment& arCoverEdgeSegment, float afCoverOffset)
+const CombatCoverEdgeLocation& CombatCoverSearch::CombatCoverSearch_AddCoverEdgeLocation(const CombatCoverEdge& arCoverEdge, const CombatCoverEdgeSegment& arCoverEdgeSegment, float afCoverOffset)
 {
     uint32_t edgeIndex;
     uint32_t segmentIndex;
@@ -718,10 +718,10 @@ namespace ns_CombatCoverUtilities_CheckCover_CombatNavmeshSearchNode {
 // src: reasoned from PC_PDB_2019 0x14100c2f0 names
 
 struct NavmeshTri { char pad[0x10]; uint32_t flags; char pad14[4]; };
-struct NavmeshInfo { char pad[0x28]; NavmeshTri* triangles; };
+struct BSNavmesh { char pad[0x28]; NavmeshTri* triangles; };
 
 struct CombatNavmeshSearchNode {
-    NavmeshInfo* pNavmesh;
+    BSNavmesh* pNavmesh;
     uint16_t usTriangle;
     char pad0a[6];
     float x, y, z;
@@ -1189,7 +1189,7 @@ struct BSNavmeshEdgeHandle
     char pad08[0x18 - 8];
 };
 
-struct LocalNiPoint3
+struct NiPoint3
 {
     float x, y, z;
 };
@@ -1201,9 +1201,9 @@ class CombatCoverEdge
 {
 public:
     BSNavmeshEdgeHandle hEdge;          // 0x00
-    LocalNiPoint3 VertexArray[2];            // 0x18
-    LocalNiPoint3 Normal;                    // 0x30
-    LocalNiPoint3 EdgeVector;                // 0x3c
+    NiPoint3 VertexArray[2];            // 0x18
+    NiPoint3 Normal;                    // 0x30
+    NiPoint3 EdgeVector;                // 0x3c
     float fLength;                      // 0x48
     uint32_t uiCoverKey;                // 0x4c
     uint16_t usCoverEdgeIndexArray[4];  // 0x50

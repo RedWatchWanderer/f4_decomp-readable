@@ -162,7 +162,7 @@ bool Actor_GetCannibal(const Actor*)
 
 // @f4 0x140deae10
 namespace ns_TESObjectWEAP_GetCantDrop {
-struct TESObjectWEAP_GetCantDrop_Other
+struct InstanceData
 {
     bool IsSet() const { return flag ? true : false; }
     uint8_t  unk00[0x110];
@@ -172,9 +172,9 @@ struct TESObjectWEAP_GetCantDrop_Other
 };
 
 // Reasoned: the flag of the given object (bit 17 at 0x110), or this object's own (bit 17 at 0x2a8).
-struct TESObjectWEAP_GetCantDrop_Object
+struct TESObjectWEAP
 {
-    bool TESObjectWEAP_GetCantDrop(const TESObjectWEAP_GetCantDrop_Other* other) const;
+    bool TESObjectWEAP_GetCantDrop(const InstanceData* other) const;
     bool IsSet() const { return flag ? true : false; }
 
     uint8_t  unk00[0x2a8];
@@ -183,7 +183,7 @@ struct TESObjectWEAP_GetCantDrop_Object
     uint32_t unkHigh : 14;
 };
 
-bool TESObjectWEAP_GetCantDrop_Object::TESObjectWEAP_GetCantDrop(const TESObjectWEAP_GetCantDrop_Other* other) const
+bool TESObjectWEAP::TESObjectWEAP_GetCantDrop(const InstanceData* other) const
 {
     if (other)
         return other->IsSet();
@@ -200,17 +200,17 @@ uint8_t TESForm_GetChildCanUse(const void* object)
 
 // @f4 0x140deae40
 namespace ns_TESRace_GetChildRace {
-struct Object
+struct TESRace
 {
     char pad00[0x1a0];
-    uint32_t flags;             // 0x1a0
+    uint32_t Data_iFlags;             // 0x1a0
 
     uint32_t TESRace_GetChildRace() const;
 };
 
-uint32_t Object::TESRace_GetChildRace() const
+uint32_t TESRace::TESRace_GetChildRace() const
 {
-    return (flags >> 2) & 1;
+    return (Data_iFlags >> 2) & 1;
 }
 }   // namespace ns_TESRace_GetChildRace
 
@@ -293,39 +293,39 @@ int MovementMessageUpdateRequestImmediate_GetClassType()
 
 // @f4 0x140deafe0
 namespace ns_bhkCharacterController_GetCurrentState {
-struct Object;
+struct bhkCharacterController;
 
-struct Member2a0_Object
+struct hknpCharacterContext
 {
 	char data[0x18];
 };
 
-struct Object
+struct bhkCharacterController
 {
 	char pad00[0x2a0];
-	Member2a0_Object k2a0;
-	unsigned __int64 u2b8;
+	hknpCharacterContext Context;
+	unsigned __int64 Context_m_stateManager;
 };
 
 unsigned int hknpCharacterContext_getState(void*);
 void hknpCharacterStateManager_getState(unsigned __int64, unsigned int);
 
-void bhkCharacterController_GetCurrentState(Object* apThis)
+void bhkCharacterController_GetCurrentState(bhkCharacterController* apThis)
 {
-	unsigned __int64 u2b82 = apThis->u2b8;
-	unsigned int k2a02 = hknpCharacterContext_getState(&apThis->k2a0);
+	unsigned __int64 u2b82 = apThis->Context_m_stateManager;
+	unsigned int k2a02 = hknpCharacterContext_getState(&apThis->Context);
 	hknpCharacterStateManager_getState(u2b82, (unsigned int)k2a02);
 }
 }   // namespace ns_bhkCharacterController_GetCurrentState
 
 // @f4 0x140deb060
 namespace ns_Actor_GetEditorLocation {
-struct Obj {
+struct Actor {
     char m_pad_0x0[0x2f8];
-    void* m_value;
+    void* pEditorLocation;
 };
 
-void* Actor_GetEditorLocation(Obj* self) { return self->m_value; }
+void* Actor_GetEditorLocation(Actor* self) { return self->pEditorLocation; }
 }   // namespace ns_Actor_GetEditorLocation
 
 // @f4 0x140deb070
@@ -357,21 +357,21 @@ extern "C" bool Actor_IsOnMount(void* self);
 extern "C" float Actor_CalcEquippedWeight(void* self);
 
 // The owner.  src: reasoned name
-struct Self
+struct Actor
 {
     char pad000[0x3ac];
-    float m_f3ac;  // 0x3ac
+    float fEquippedWeight;  // 0x3ac
 };
 
 // Returns the object's value, or a fallback.
 // src: reasoned name
-float Actor_GetEquippedWeight(Self* self)
+float Actor_GetEquippedWeight(Actor* self)
 {
     if (Actor_IsOnMount(self))
         return 0.0f;
 
-    if (self->m_f3ac >= 0.0f)
-        return self->m_f3ac;
+    if (self->fEquippedWeight >= 0.0f)
+        return self->fEquippedWeight;
 
     return Actor_CalcEquippedWeight(self);
 }
@@ -379,12 +379,12 @@ float Actor_GetEquippedWeight(Self* self)
 
 // @f4 0x140deb100
 namespace ns_Actor_GetExclusiveBranch {
-struct Obj {
+struct Actor {
     char m_pad_0x0[0x370];
-    void* m_value;
+    void* pExclusiveBranch;
 };
 
-void* Actor_GetExclusiveBranch(Obj* self) { return self->m_value; }
+void* Actor_GetExclusiveBranch(Actor* self) { return self->pExclusiveBranch; }
 }   // namespace ns_Actor_GetExclusiveBranch
 
 // @f4 0x140deb110
@@ -397,21 +397,21 @@ unsigned char BGSBodyPart_GetExplosionChance(void* self, void* a2)
 
 // @f4 0x140deb120
 namespace ns_BGSBodyPart_GetExplosionSpecialDebris {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+struct BGSBodyPart {
+    uint64_t NodeName;
+    uint64_t TargetName;
+    uint64_t HitReactionVariablePrefix;
+    uint64_t RuntimeHitReactionData_ChainStart;
+    uint64_t RuntimeHitReactionData_ChainEnd;
+    uint64_t RuntimeHitReactionData_VariableX;
+    uint64_t RuntimeHitReactionData_VariableY;
+    uint64_t RuntimeHitReactionData_VariableZ;
+    uint64_t PartName;
+    uint64_t GoreObjectName;
     uint8_t unk50;
 };
 
-void* BGSBodyPart_GetExplosionSpecialDebris(UnkObject* self) {
+void* BGSBodyPart_GetExplosionSpecialDebris(BGSBodyPart* self) {
     return &self->unk50;
 }
 }   // namespace ns_BGSBodyPart_GetExplosionSpecialDebris
@@ -433,7 +433,7 @@ uint8_t ActorPackage_GetFOEnableAggroRadiusBehavior(const void* object)
 
 // @f4 0x140deb150
 namespace ns_ActorPackage_GetFOEnableAvoidRadiationBehavior {
-struct Record
+struct ActorPackage
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -478,7 +478,7 @@ struct Record
     unsigned char unk28;
     bool flag : 1;
 };
-bool ActorPackage_GetFOEnableAvoidRadiationBehavior(const Record* record)
+bool ActorPackage_GetFOEnableAvoidRadiationBehavior(const ActorPackage* record)
 {
     return record->flag;
 }
@@ -502,7 +502,7 @@ uint8_t ActorPackage_GetFOEnableGreetCorpseBehavior(const void* object)
 
 // @f4 0x140deb180
 namespace ns_ActorPackage_GetFOEnableHellosToPlayer {
-struct Record
+struct ActorPackage
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -546,7 +546,7 @@ struct Record
     unsigned char unk27;
     bool flag : 1;
 };
-bool ActorPackage_GetFOEnableHellosToPlayer(const Record* record)
+bool ActorPackage_GetFOEnableHellosToPlayer(const ActorPackage* record)
 {
     return record->flag;
 }
@@ -554,15 +554,15 @@ bool ActorPackage_GetFOEnableHellosToPlayer(const Record* record)
 
 // @f4 0x140deb190
 namespace ns_ActorPackage_GetFOEnableIdleChatterBehavior {
-struct Unk {
-    int unk00; int unk04; int unk08; int unk0c; int unk10;
+struct ActorPackage {
+    int PackageLock_OwningThread; int unk04; int unk08; int unk0c; int unk10;
     int unk14; int unk18; int unk1c; int unk20; int unk24;
     unsigned short unk28 : 7;
     unsigned short unk28_high : 1;
     bool ActorPackage_GetFOEnableIdleChatterBehavior();
 };
 
-bool Unk::ActorPackage_GetFOEnableIdleChatterBehavior()
+bool ActorPackage::ActorPackage_GetFOEnableIdleChatterBehavior()
 {
     return unk28_high;
 }
@@ -570,7 +570,7 @@ bool Unk::ActorPackage_GetFOEnableIdleChatterBehavior()
 
 // @f4 0x140deb1a0
 namespace ns_ActorPackage_GetFOEnableIdleChatterOffforScene {
-struct Object
+struct ActorPackage
 {
     bool ActorPackage_GetFOEnableIdleChatterOffforScene() const;
 
@@ -580,7 +580,7 @@ struct Object
 };
 
 // Returns flag bit 10.
-bool Object::ActorPackage_GetFOEnableIdleChatterOffforScene() const
+bool ActorPackage::ActorPackage_GetFOEnableIdleChatterOffforScene() const
 {
     return flag;
 }
@@ -611,7 +611,7 @@ uint8_t ActorPackage_GetFOEnableReactionToPlayerActions(const void* object)
 
 // @f4 0x140deb1e0
 namespace ns_ActorPackage_GetFOEnableWorldInteractions {
-struct Object
+struct ActorPackage
 {
     bool ActorPackage_GetFOEnableWorldInteractions() const;
 
@@ -621,7 +621,7 @@ struct Object
 };
 
 // Returns flag bit 9.
-bool Object::ActorPackage_GetFOEnableWorldInteractions() const
+bool ActorPackage::ActorPackage_GetFOEnableWorldInteractions() const
 {
     return flag;
 }
@@ -629,9 +629,9 @@ bool Object::ActorPackage_GetFOEnableWorldInteractions() const
 
 // @f4 0x140deb1f0
 namespace ns_IMovementState_GetFaceTargetSource {
-struct Object;
+struct IMovementState;
 
-struct Object
+struct IMovementState
 {
     virtual void vf0();
     virtual void vf1();
@@ -663,7 +663,7 @@ struct Object
 };
 
 
-void IMovementState_GetFaceTargetSource(Object* apArg1)
+void IMovementState_GetFaceTargetSource(IMovementState* apArg1)
 {
     apArg1->vf26();
 }
@@ -849,70 +849,70 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct FleePackage {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pPackData;  // 30
+    uint64_t pPackLoc;  // 38
+    uint64_t pPackTarg;  // 40
+    uint64_t pIdleCollection;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t packConditions;  // 60
+    uint64_t pCombatStyle;  // 68
+    uint64_t pOwnerQuest;  // 70
+    uint64_t OnBegin_pIdle;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t OnEnd_pIdle;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
+    uint64_t OnChange_pIdle;  // A8
     uint64_t unkB0;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
+    uint64_t AvoidRefsA_pBuffer;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
     uint64_t unkE0;  // E0
     uint64_t unkE8;  // E8
-    uint32_t unkF0;  // F0
-    uint32_t handle;  // F4
+    uint32_t hTeleportDoor;  // F0
+    uint32_t hRefFleeTo;  // F4
 
     Handle FleePackage_GetRefFleeTo();
 };
 
-Handle Object::FleePackage_GetRefFleeTo()
+Handle FleePackage::FleePackage_GetRefFleeTo()
 {
-    return Handle(handle);
+    return Handle(hRefFleeTo);
 }
 }   // namespace ns_FleePackage_GetRefFleeTo
 
 // @f4 0x140deb760
 namespace ns_Crime_GetReportedflag {
-struct UnkObject {
+struct Crime {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    uint8_t breported;
 };
 
-unsigned int Crime_GetReportedflag(UnkObject* self) {
-    return self->unk10;
+unsigned int Crime_GetReportedflag(Crime* self) {
+    return self->breported;
 }
 }   // namespace ns_Crime_GetReportedflag
 
 // @f4 0x140deb770
 namespace ns_Actor_GetResetAI {
-struct Obj {
+struct Actor {
     char m_pad_0x0[0x2d0];
-    unsigned m_value;
+    unsigned m_uFlags;
 };
 
-unsigned Actor_GetResetAI(Obj* self) { return (self->m_value >> 17) & 1; }
+unsigned Actor_GetResetAI(Actor* self) { return (self->m_uFlags >> 17) & 1; }
 }   // namespace ns_Actor_GetResetAI
 
 // @f4 0x140deb780
@@ -934,7 +934,7 @@ void CopyDword78To0And7CTo4(const uint32_t* src, uint32_t* dest) {
 
 // @f4 0x140deb7a0
 namespace ns_ActorPackage_GetServicesEnabled {
-struct Record
+struct ActorPackage
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -974,7 +974,7 @@ struct Record
     unsigned char unk23;
     bool flag : 1;
 };
-bool ActorPackage_GetServicesEnabled(const Record* record)
+bool ActorPackage_GetServicesEnabled(const ActorPackage* record)
 {
     return record->flag;
 }
@@ -982,22 +982,22 @@ bool ActorPackage_GetServicesEnabled(const Record* record)
 
 // @f4 0x140deb7b0
 namespace ns_Actor_GetSoundCallbackSuccess {
-struct Obj {
+struct Actor {
     char m_pad_0x0[0x2d0];
-    unsigned m_value;
+    unsigned m_uFlags;
 };
 
-unsigned Actor_GetSoundCallbackSuccess(Obj* self) { return (self->m_value >> 28) & 1; }
+unsigned Actor_GetSoundCallbackSuccess(Actor* self) { return (self->m_uFlags >> 28) & 1; }
 }   // namespace ns_Actor_GetSoundCallbackSuccess
 
 // @f4 0x140deb7c0
 namespace ns_Actor_GetSpeakingAnimArchType {
-struct Obj {
+struct Actor {
     char m_pad_0x0[0x310];
-    void* m_value;
+    void* pSpeakingAnimArchType;
 };
 
-void* Actor_GetSpeakingAnimArchType(Obj* self) { return self->m_value; }
+void* Actor_GetSpeakingAnimArchType(Actor* self) { return self->pSpeakingAnimArchType; }
 }   // namespace ns_Actor_GetSpeakingAnimArchType
 
 // @f4 0x140deb7d0
@@ -1020,7 +1020,7 @@ int32_t ActorState_GetStanceModifier_Object::ActorState_GetStanceModifier() cons
 
 // @f4 0x140deb7f0
 namespace ns_PlayerCharacter_GetStealWarning {
-struct C {
+struct PlayerCharacter {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -1342,18 +1342,18 @@ struct C {
     long long unk9f0;
     long long unk9f8;
     long long unka00;
-    unsigned int unka08;
+    unsigned int iNumberofStealWarnings;
 };
 
-unsigned int PlayerCharacter_GetStealWarning(C* self)
+unsigned int PlayerCharacter_GetStealWarning(PlayerCharacter* self)
 {
-    return self->unka08;
+    return self->iNumberofStealWarnings;
 }
 }   // namespace ns_PlayerCharacter_GetStealWarning
 
 // @f4 0x140deb800
 namespace ns_ActorState_GetTalkingToPlayer {
-struct Object
+struct ActorState
 {
     uint32_t ActorState_GetTalkingToPlayer() const;
 
@@ -1363,7 +1363,7 @@ struct Object
 };
 
 // Returns flag bit 28.
-uint32_t Object::ActorState_GetTalkingToPlayer() const
+uint32_t ActorState::ActorState_GetTalkingToPlayer() const
 {
     return flag;
 }
@@ -1379,24 +1379,24 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint32_t handle;  // 18
+struct ActorPackage {
+    uint64_t PackageLock;  // 00
+    uint64_t pPackage;  // 08
+    uint64_t pData;  // 10
+    uint32_t hTarget;  // 18
 
     Handle ActorPackage_GetTarget();
 };
 
-Handle Object::ActorPackage_GetTarget()
+Handle ActorPackage::ActorPackage_GetTarget()
 {
-    return Handle(handle);
+    return Handle(hTarget);
 }
 }   // namespace ns_ActorPackage_GetTarget
 
 // @f4 0x140deb820
 namespace ns_Actor_GetTargetStatsObject {
-struct Member
+struct Actor
 {
     uint8_t unk00;
 };
@@ -1404,11 +1404,11 @@ struct Member
 struct Owner
 {
     uint8_t unk00[0x110];
-    Member member; // 0x110
+    Actor member; // 0x110
 };
 
 // The owner of the member (the member lives at 0x110).
-Owner* Actor_GetTargetStatsObject(Member* member)
+Owner* Actor_GetTargetStatsObject(Actor* member)
 {
     return reinterpret_cast<Owner*>(reinterpret_cast<uint8_t*>(member) - 0x110);
 }
@@ -1423,39 +1423,39 @@ uint8_t TESFaction_GetTrackCrime(const void* object)
 
 // @f4 0x140deb840
 namespace ns_TrespassPackage_GetTrespassOwner {
-struct Object {
+struct TrespassPackage {
     uint8_t pad0[0xd0];
-    void* field_d0;
+    void* pOwner;
 };
 
-void* TrespassPackage_GetTrespassOwner(Object* obj)
+void* TrespassPackage_GetTrespassOwner(TrespassPackage* obj)
 {
-    return obj->field_d0;
+    return obj->pOwner;
 }
 }   // namespace ns_TrespassPackage_GetTrespassOwner
 
 // @f4 0x140deb850
 namespace ns_BSNavmesh_GetTriangle_Safe {
-struct BSNavmesh_GetTriangle_Safe_Entry
+struct BSNavmeshTriangle
 {
     uint8_t data[0x18];
 };
 
 // Reasoned: entry i (24-byte entries at 0x28, count at 0x38), or NULL out of range.
-struct BSNavmesh_GetTriangle_Safe_Table
+struct BSNavmesh
 {
-    BSNavmesh_GetTriangle_Safe_Entry* BSNavmesh_GetTriangle_Safe(uint16_t index);
+    BSNavmeshTriangle* BSNavmesh_GetTriangle_Safe(uint16_t index);
 
     uint8_t              unk00[0x28];
-    BSNavmesh_GetTriangle_Safe_Entry* entries; // 0x28
+    BSNavmeshTriangle* Triangles_pBuffer; // 0x28
     uint64_t             unk30;
-    uint32_t             count;   // 0x38
+    uint32_t             Triangles_iSize;   // 0x38
 };
 
-BSNavmesh_GetTriangle_Safe_Entry* BSNavmesh_GetTriangle_Safe_Table::BSNavmesh_GetTriangle_Safe(uint16_t index)
+BSNavmeshTriangle* BSNavmesh::BSNavmesh_GetTriangle_Safe(uint16_t index)
 {
-    if (index < count)
-        return &entries[index];
+    if (index < Triangles_iSize)
+        return &Triangles_pBuffer[index];
     return NULL;
 }
 }   // namespace ns_BSNavmesh_GetTriangle_Safe
@@ -1470,19 +1470,19 @@ uint32_t bhkCharacterController_GetUseCharRB()
 
 // @f4 0x140deb880
 namespace ns_DialogueResponse_GetUseEmotion {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
+struct DialogueResponse {
+    uint64_t cText;
+    uint64_t pAnimFaceArchType;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
+    uint64_t strVoice;
+    uint64_t pSpeakerIdle;
+    uint64_t pListenIdle;
+    uint64_t pVoiceSound;
+    uint8_t bUseEmotion;
 };
 
-unsigned int DialogueResponse_GetUseEmotion(UnkObject* self) {
-    return self->unk38;
+unsigned int DialogueResponse_GetUseEmotion(DialogueResponse* self) {
+    return self->bUseEmotion;
 }
 }   // namespace ns_DialogueResponse_GetUseEmotion
 
@@ -1517,7 +1517,7 @@ uint8_t TESFaction_GetVendorFaction(const void* object)
 
 // @f4 0x140deb8c0
 namespace ns_TESPackage_GetWaiting {
-struct Record
+struct TESPackage
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -1545,7 +1545,7 @@ struct Record
     unsigned char unk17;
     unsigned char unk18;
     unsigned char unk19;
-    unsigned char unk1a;
+    unsigned char cFormType;
     unsigned char unk1b;
     unsigned char unk1c;
     unsigned char unk1d;
@@ -1555,7 +1555,7 @@ struct Record
     unsigned char unk21;
     bool flag : 1;
 };
-bool TESPackage_GetWaiting(const Record* record)
+bool TESPackage_GetWaiting(const TESPackage* record)
 {
     return record->flag;
 }
@@ -1573,21 +1573,21 @@ void Actor_GoToPrison(Actor* object)
 
 // @f4 0x140deb8e0
 namespace ns_TESRace_GoesOverWater {
-struct Object;
+struct TESRace;
 
-struct Object
+struct TESRace
 {
 	char pad00[0x1a0];
-	unsigned int u1a0;
+	unsigned int Data_iFlags;
 	char pad1a4[0x34];
-	unsigned int u1d8;
+	unsigned int Data_uiFlags2;
 };
 
-unsigned char TESRace_GoesOverWater(Object* apThis)
+unsigned char TESRace_GoesOverWater(TESRace* apThis)
 {
-	if (!((unsigned char)(apThis->u1a0 >> 7) & 1))
+	if (!((unsigned char)(apThis->Data_iFlags >> 7) & 1))
 	{
-	unsigned int v0 = apThis->u1d8 >> 2;
+	unsigned int v0 = apThis->Data_uiFlags2 >> 2;
 	if (!((unsigned char)(v0) & 1))
 	{
 	return 0;
@@ -1605,34 +1605,34 @@ void __stdcall DoNothingUnhandledPolicy_BSFixedString_HandleUnhandled() {}
 namespace ns_AIProcess_HasCachedValues {
 // AIProcess_HasCachedValues: whether the pointer at +0x58 is set.
 // src: reasoned (name unknown)
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    uint64_t pHigh;  // 10
+    uint64_t CurrentPackage_PackageLock;  // 18
+    uint64_t CurrentPackage_pPackage;  // 20
+    uint64_t CurrentPackage_pData;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    void*    value;  // 58
+    void*    pCachedValues;  // 58
 
     bool AIProcess_HasCachedValues();
 };
 
-bool Object::AIProcess_HasCachedValues()
+bool AIProcess::AIProcess_HasCachedValues()
 {
-    return value != 0;
+    return pCachedValues != 0;
 }
 }   // namespace ns_AIProcess_HasCachedValues
 
 // @f4 0x140deb920
 namespace ns_bhkCharacterController_HasPhysicsStepSubscriptions {
-struct Object;
+struct bhkCharacterController;
 
-struct Object
+struct bhkCharacterController
 {
     virtual void vf0();
     virtual void vf1();
@@ -1708,7 +1708,7 @@ struct Object
 };
 
 
-void bhkCharacterController_HasPhysicsStepSubscriptions(Object* apArg1)
+void bhkCharacterController_HasPhysicsStepSubscriptions(bhkCharacterController* apArg1)
 {
     apArg1->vf70();
 }
@@ -1818,7 +1818,7 @@ unsigned int BSTScatterTableKernel_HashToIndex_IHandlerFunctor(unsigned int* rin
 // @f4 0x140deba20
 namespace ns_PlayerCharacter_IncNumCrimes {
 // Reasoned: per-slot counters at 0xbe0.
-struct PlayerCharacter_IncNumCrimes_Object
+struct PlayerCharacter
 {
     void PlayerCharacter_IncNumCrimes(int32_t slot, int32_t amount);
 
@@ -1826,7 +1826,7 @@ struct PlayerCharacter_IncNumCrimes_Object
     int32_t counters[1]; // 0xbe0
 };
 
-void PlayerCharacter_IncNumCrimes_Object::PlayerCharacter_IncNumCrimes(int32_t slot, int32_t amount)
+void PlayerCharacter::PlayerCharacter_IncNumCrimes(int32_t slot, int32_t amount)
 {
     counters[slot] += amount;
 }
@@ -2079,70 +2079,70 @@ bool Actor_MagicTargetIsActor(const Actor*)
 
 // @f4 0x140dec040
 namespace ns_bhkCharacterControllerCinfo_MarkFlag {
-struct UnknownRecord
+struct bhkCharacterControllerCinfo
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    int unk10;
+    int iColFilter;
     int unk14;
     int unk18;
     int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
+    int fAcrobatics;
+    int fGravity;
+    int eStartState;
     int unk2c;
     int unk30;
     int unk34;
     int unk38;
     int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
+    int fStepHeight;
+    int fScale;
+    int eShapeType;
+    int iPriority;
+    int fCenter;
+    int fHeight;
+    int fRadius;
+    int fDestRadius;
+    int fActorHeight;
+    int uiFlags;
 };
-void bhkCharacterControllerCinfo_MarkFlag(UnknownRecord* record, int value)
+void bhkCharacterControllerCinfo_MarkFlag(bhkCharacterControllerCinfo* record, int value)
 {
-    record->unk64 |= value;
+    record->uiFlags |= value;
 }
 }   // namespace ns_bhkCharacterControllerCinfo_MarkFlag
 
 // @f4 0x140dec050
 namespace ns_FleePackage_ModFleeTimer {
-struct Object;
+struct FleePackage;
 
-struct Object
+struct FleePackage
 {
 	char pad00[0xec];
-	float fec;
+	float fFleeTimer;
 };
 
-void FleePackage_ModFleeTimer(Object* apThis, float afArg1)
+void FleePackage_ModFleeTimer(FleePackage* apThis, float afArg1)
 {
-	apThis->fec = afArg1 + apThis->fec;
+	apThis->fFleeTimer = afArg1 + apThis->fFleeTimer;
 }
 }   // namespace ns_FleePackage_ModFleeTimer
 
 // @f4 0x140dec070
 namespace ns_TrespassPackage_ModNumberActors {
-struct Record
+struct TrespassPackage
 {
     int unk00;
     int unk04;
     int unk08;
     int unk0c;
-    int unk10;
-    int unk14;
+    int iFormFlags;
+    int iFormID;
     int unk18;
     int unk1c;
-    int unk20;
+    int PackData_iPackFlags;
     int unk24;
     int unk28;
     int unk2c;
@@ -2156,7 +2156,7 @@ struct Record
     int unk4c;
     int unk50;
     int unk54;
-    int unk58;
+    int packSched_PSData_iDuration;
     int unk5c;
     int unk60;
     int unk64;
@@ -2166,43 +2166,43 @@ struct Record
     int unk74;
     int unk78;
     int unk7c;
-    int unk80;
-    int unk84;
-    int unk88;
+    int OnBegin_eType;
+    int OnBegin_TopicSubtypeUnion_eMode;
+    int OnBegin_TopicSubtypeUnion_eGeneralTopicSubtype;
     int unk8c;
     int unk90;
     int unk94;
-    int unk98;
-    int unk9c;
-    int unka0;
+    int OnEnd_eType;
+    int OnEnd_TopicSubtypeUnion_eMode;
+    int OnEnd_TopicSubtypeUnion_eGeneralTopicSubtype;
     int unka4;
     int unka8;
     int unkac;
-    int unkb0;
-    int unkb4;
-    int unkb8;
+    int OnChange_eType;
+    int OnChange_TopicSubtypeUnion_eMode;
+    int OnChange_TopicSubtypeUnion_eGeneralTopicSubtype;
     int unkbc;
-    int unkc0;
-    int unkc4;
-    int unkc8;
-    int unkcc;
+    int ePROCEDURE_TYPE;
+    int uiRefCount;
+    int fwarningtimer;
+    int iwarning;
     int unkd0;
     int unkd4;
-    int unkd8;
-    int unkdc;
-    int unke0;
+    int iCrimeNumber;
+    int iwarninglevel;
+    int iNumberActors;
 };
-void TrespassPackage_ModNumberActors(Record* record, int value)
+void TrespassPackage_ModNumberActors(TrespassPackage* record, int value)
 {
-    record->unke0 += value;
+    record->iNumberActors += value;
 }
 }   // namespace ns_TrespassPackage_ModNumberActors
 
 // @f4 0x140dec080
 namespace ns_Movement_MaxSpeeds_ModifyRotationSpeeds {
-struct Object;
+struct MaxSpeeds;
 
-struct Object
+struct MaxSpeeds
 {
     uint8_t pad0[0x40u];
     float m40; // +0x40
@@ -2220,7 +2220,7 @@ struct Object
 };
 
 
-void Movement_MaxSpeeds_ModifyRotationSpeeds(Object* apArg1, float apArg2)
+void Movement_MaxSpeeds_ModifyRotationSpeeds(MaxSpeeds* apArg1, float apArg2)
 {
     if (apArg2 >= 0.0f)
     {
@@ -2244,9 +2244,9 @@ void Movement_MaxSpeeds_ModifyRotationSpeeds(Object* apArg1, float apArg2)
 
 // @f4 0x140dec1b0
 namespace ns_Movement_MaxSpeeds_ModifyTranslationSpeeds {
-struct Object;
+struct MaxSpeeds;
 
-struct Object
+struct MaxSpeeds
 {
     float m0;
     float m4;
@@ -2266,7 +2266,7 @@ struct Object
     float m3c;
 };
 
-void Movement_MaxSpeeds_ModifyTranslationSpeeds(Object* apArg1, float apArg2)
+void Movement_MaxSpeeds_ModifyTranslationSpeeds(MaxSpeeds* apArg1, float apArg2)
 {
     if (apArg2 >= 0.0f)
     {
@@ -4881,32 +4881,32 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct MenuTopicManager {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint32_t handle;  // 18
+    uint32_t hLastSpeaker;  // 18
 
     Handle MenuTopicManager_QLastSpeaker();
 };
 
-Handle Object::MenuTopicManager_QLastSpeaker()
+Handle MenuTopicManager::MenuTopicManager_QLastSpeaker()
 {
-    return Handle(handle);
+    return Handle(hLastSpeaker);
 }
 }   // namespace ns_MenuTopicManager_QLastSpeaker
 
 // @f4 0x140defdd0
 namespace ns_DetectionState_QLastVisibleLocation {
-struct UnkObject {
+struct DetectionState {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint32_t unk18;
+    uint32_t Last360LOSLocation_z;
     uint8_t unk1C;
 };
 
-void* DetectionState_QLastVisibleLocation(UnkObject* self) {
+void* DetectionState_QLastVisibleLocation(DetectionState* self) {
     return &self->unk1C;
 }
 }   // namespace ns_DetectionState_QLastVisibleLocation
@@ -4929,7 +4929,7 @@ const void* BGSProcedureRangeExecState::FixedStrings_QLeftWeaponSpeed() const
 
 // @f4 0x140defdf0
 namespace ns_CFilter_QLinkedGroup {
-struct Object
+struct CFilter
 {
     uint32_t CFilter_QLinkedGroup() const;
 
@@ -4938,7 +4938,7 @@ struct Object
 };
 
 // Returns flag bit 15.
-uint32_t Object::CFilter_QLinkedGroup() const
+uint32_t CFilter::CFilter_QLinkedGroup() const
 {
     return flag;
 }
@@ -4946,13 +4946,13 @@ uint32_t Object::CFilter_QLinkedGroup() const
 
 // @f4 0x140defe00
 namespace ns_MovementMessageWarpToLocation_QLocation {
-struct UnkObject {
+struct MovementMessageWarpToLocation {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* MovementMessageWarpToLocation_QLocation(UnkObject* self) {
+void* MovementMessageWarpToLocation_QLocation(MovementMessageWarpToLocation* self) {
     return &self->unk10;
 }
 }   // namespace ns_MovementMessageWarpToLocation_QLocation
@@ -5091,7 +5091,7 @@ uint8_t Actor_QStartSceneInfoRun(const void* object)
 
 // @f4 0x140df02a0
 namespace ns_BSTransformDeltaEvent_QStartTransform {
-struct UnkObject {
+struct BSTransformDeltaEvent {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -5103,21 +5103,21 @@ struct UnkObject {
     uint8_t unk40;
 };
 
-void* BSTransformDeltaEvent_QStartTransform(UnkObject* self) {
+void* BSTransformDeltaEvent_QStartTransform(BSTransformDeltaEvent* self) {
     return &self->unk40;
 }
 }   // namespace ns_BSTransformDeltaEvent_QStartTransform
 
 // @f4 0x140df02b0
 namespace ns_MovementMessageSetStaticPath_QStaticPath {
-struct UnkObject {
+struct MovementMessageSetStaticPath {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    uint8_t bStaticPath;
 };
 
-unsigned int MovementMessageSetStaticPath_QStaticPath(UnkObject* self) {
-    return self->unk10;
+unsigned int MovementMessageSetStaticPath_QStaticPath(MovementMessageSetStaticPath* self) {
+    return self->bStaticPath;
 }
 }   // namespace ns_MovementMessageSetStaticPath_QStaticPath
 
@@ -5140,55 +5140,55 @@ float bhkWorld_QStepTime()
 
 // @f4 0x140df02e0
 namespace ns_CreatureSounds_QStopLoopWhenUnconscious {
-struct UnkObject {
-    uint64_t unk00;
+struct CreatureSounds {
+    uint64_t ConsciousLoopsA_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    uint8_t unk18;
+    uint8_t StopLoopWhenUnconscious;
 };
 
-unsigned int CreatureSounds_QStopLoopWhenUnconscious(UnkObject* self) {
-    return self->unk18;
+unsigned int CreatureSounds_QStopLoopWhenUnconscious(CreatureSounds* self) {
+    return self->StopLoopWhenUnconscious;
 }
 }   // namespace ns_CreatureSounds_QStopLoopWhenUnconscious
 
 // @f4 0x140df02f0
 namespace ns_TESTopicInfo_QSubtitlePriority {
-struct UnkObject {
+struct TESTopicInfo {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint16_t unk40;
-    uint8_t unk42;
+    uint64_t pParentTopic;
+    uint64_t pResetGlobal;
+    uint64_t pDataInfo;
+    uint64_t objConditions;
+    uint16_t iInfoIndex;
+    uint8_t ucSubtitlePriority;
 };
 
-unsigned int TESTopicInfo_QSubtitlePriority(UnkObject* self) {
-    return self->unk42;
+unsigned int TESTopicInfo_QSubtitlePriority(TESTopicInfo* self) {
+    return self->ucSubtitlePriority;
 }
 }   // namespace ns_TESTopicInfo_QSubtitlePriority
 
 // @f4 0x140df0300
 namespace ns_DialogueItem_QSubtitleShown {
-struct UnkObject {
-    uint64_t unk00;
+struct DialogueItem {
+    uint64_t lResponses_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
+    uint64_t pInfo;
+    uint64_t pTopic;
+    uint64_t pQuest;
+    uint64_t pSpeaker;
+    uint32_t CurrentResponse;
     uint16_t unk3C;
-    uint8_t unk3E;
+    uint8_t bSubtitle;
 };
 
-unsigned int DialogueItem_QSubtitleShown(UnkObject* self) {
-    return self->unk3E;
+unsigned int DialogueItem_QSubtitleShown(DialogueItem* self) {
+    return self->bSubtitle;
 }
 }   // namespace ns_DialogueItem_QSubtitleShown
 
@@ -5312,21 +5312,21 @@ const void* BGSProcedureRangeExecState::BSBoneMap_QTag() const
 
 // @f4 0x140df0390
 namespace ns_ExtraCanTalkToPlayer_QTalkToPlayer {
-struct UnkObject {
+struct ExtraCanTalkToPlayer {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
-    uint8_t unk18;
+    uint8_t bTalk;
 };
 
-unsigned int ExtraCanTalkToPlayer_QTalkToPlayer(UnkObject* self) {
-    return self->unk18;
+unsigned int ExtraCanTalkToPlayer_QTalkToPlayer(ExtraCanTalkToPlayer* self) {
+    return self->bTalk;
 }
 }   // namespace ns_ExtraCanTalkToPlayer_QTalkToPlayer
 
 // @f4 0x140df03a0
 namespace ns_PathingRequestFlyAction_QTargetCollisionGroup {
-struct C {
+struct PathingRequestFlyAction {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -5377,16 +5377,16 @@ struct C {
     long long unk178;
     long long unk180;
     long long unk188;
-    unsigned char pad190;
+    unsigned char bDisableCollisionChecks;
     unsigned char pad191;
     unsigned char pad192;
     unsigned char pad193;
-    unsigned int unk194;
+    unsigned int uiTargetCollisionGroup;
 };
 
-unsigned int PathingRequestFlyAction_QTargetCollisionGroup(C* self)
+unsigned int PathingRequestFlyAction_QTargetCollisionGroup(PathingRequestFlyAction* self)
 {
-    return self->unk194;
+    return self->uiTargetCollisionGroup;
 }
 }   // namespace ns_PathingRequestFlyAction_QTargetCollisionGroup
 
@@ -5400,18 +5400,18 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct RefrInteraction {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint32_t unk10;  // 10
-    uint32_t handle;  // 14
+    uint32_t hActor;  // 10
+    uint32_t hTargetRefr;  // 14
 
     Handle RefrInteraction_QTargetHandle();
 };
 
-Handle Object::RefrInteraction_QTargetHandle()
+Handle RefrInteraction::RefrInteraction_QTargetHandle()
 {
-    return Handle(handle);
+    return Handle(hTargetRefr);
 }
 }   // namespace ns_RefrInteraction_QTargetHandle
 
@@ -5439,58 +5439,58 @@ float BGSBodyPart_QTessellationFactor(const void* self)
 
 // @f4 0x140df03e0
 namespace ns_bhkCharacterStateChangeEvent_QTo {
-struct UnknownRecord
+struct bhkCharacterStateChangeEvent
 {
-    int unk00;
-    int unk04;
+    int eFromState;
+    int eToState;
 };
-int bhkCharacterStateChangeEvent_QTo(const UnknownRecord* record)
+int bhkCharacterStateChangeEvent_QTo(const bhkCharacterStateChangeEvent* record)
 {
-    return record->unk04;
+    return record->eToState;
 }
 }   // namespace ns_bhkCharacterStateChangeEvent_QTo
 
 // @f4 0x140df03f0
 namespace ns_CalcEquippedWeightFunctor_QTotal {
 // src: reasoned name - the owner of the float this accessor returns.
-class FirstFieldHolder
+class CalcEquippedWeightFunctor
 {
 public:
-    uint64_t unk00;
-    float unk08;
+    uint64_t pOwner;
+    float fTotal;
 };
 
-float CalcEquippedWeightFunctor_QTotal(FirstFieldHolder* object)
+float CalcEquippedWeightFunctor_QTotal(CalcEquippedWeightFunctor* object)
 {
-    return object->unk08;
+    return object->fTotal;
 }
 }   // namespace ns_CalcEquippedWeightFunctor_QTotal
 
 // @f4 0x140df0400
 namespace ns_GetClothingValueVisitor_QTotal {
-struct UnkObject {
-    float unk00;
+struct GetClothingValueVisitor {
+    float fTotal;
 };
 
-float GetClothingValueVisitor_QTotal(UnkObject* self) {
-    return self->unk00;
+float GetClothingValueVisitor_QTotal(GetClothingValueVisitor* self) {
+    return self->fTotal;
 }
 }   // namespace ns_GetClothingValueVisitor_QTotal
 
 // @f4 0x140df0410
 namespace ns_AIProcess_QTrackedDamage {
-struct Self {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
-    void* f28; void* f30; void* f38; void* f40; void* f48;
+struct AIProcess {
+    void* pMiddleLow; void* f08; void* f10; void* f18; void* f20;
+    void* CurrentPackage_pData; void* f30; void* f38; void* f40; void* f48;
     void* f50; void* f58; void* f60; void* f68; void* f70;
-    void* f78; void* f80; void* f88; void* f90; void* f98;
-    float value;
+    void* GenericLocationsList_m_item; void* f80; void* f88; void* f90; void* f98;
+    float fTrackedDamage;
 };
 
 // src: reasoned — float getter at offset 0xa0
-float AIProcess_QTrackedDamage(Self* self)
+float AIProcess_QTrackedDamage(AIProcess* self)
 {
-    return self->value;
+    return self->fTrackedDamage;
 }
 }   // namespace ns_AIProcess_QTrackedDamage
 
@@ -5505,35 +5505,35 @@ uint8_t PlayerCharacter_QTravelUseDoor(const void* object)
 namespace ns_TESFaction_QTrespassCrimeGold {
 // TESFaction_QTrespassCrimeGold: returns the 16-bit value at +0x96.
 // src: reasoned (name unknown)
-struct Object {
+struct TESFaction {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t strFullName;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
+    uint64_t m_reactionList_m_item;  // 38
+    uint64_t m_reactionList_m_pkNext;  // 40
     uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
+    uint64_t pCrimeGoldMap;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
+    uint64_t CrimeData_pFactionJailMarker;  // 60
+    uint64_t CrimeData_pFactionWaitMarker;  // 68
+    uint64_t CrimeData_pFactionStolenContainer;  // 70
+    uint64_t CrimeData_pFactionPlayerInventoryContainer;  // 78
+    uint64_t CrimeData_pCrimeGroup;  // 80
+    uint64_t CrimeData_pJailOutfit;  // 88
     uint32_t unk90;  // 90
-    uint16_t unk94;  // 94
-    uint16_t value;  // 96
+    uint16_t CrimeData_Crimevalues_iAssaultCrimeGold;  // 94
+    uint16_t CrimeData_Crimevalues_iTrespassCrimeGold;  // 96
 
     uint16_t TESFaction_QTrespassCrimeGold();
 };
 
-uint16_t Object::TESFaction_QTrespassCrimeGold()
+uint16_t TESFaction::TESFaction_QTrespassCrimeGold()
 {
-    return value;
+    return CrimeData_Crimevalues_iTrespassCrimeGold;
 }
 }   // namespace ns_TESFaction_QTrespassCrimeGold
 
@@ -5571,22 +5571,22 @@ const void* BGSProcedureRangeExecState::FixedStrings_QTweenRotation() const
 
 // @f4 0x140df0460
 namespace ns_TESRace_QUseLowPriorityPushable {
-struct Obj {
+struct TESRace {
     char m_pad_0x0[0x1d8];
-    unsigned m_value;
+    unsigned Data_uiFlags2;
 };
 
-unsigned TESRace_QUseLowPriorityPushable(Obj* self) { return (self->m_value >> 21) & 1; }
+unsigned TESRace_QUseLowPriorityPushable(TESRace* self) { return (self->Data_uiFlags2 >> 21) & 1; }
 }   // namespace ns_TESRace_QUseLowPriorityPushable
 
 // @f4 0x140df0470
 namespace ns_TESRace_QUseOptimalSpeeds {
-struct Obj {
+struct TESRace {
     char m_pad_0x0[0x1d8];
-    unsigned m_value;
+    unsigned Data_uiFlags2;
 };
 
-unsigned TESRace_QUseOptimalSpeeds(Obj* self) { return (self->m_value >> 17) & 1; }
+unsigned TESRace_QUseOptimalSpeeds(TESRace* self) { return (self->Data_uiFlags2 >> 17) & 1; }
 }   // namespace ns_TESRace_QUseOptimalSpeeds
 
 // @f4 0x140df0480
@@ -5616,12 +5616,12 @@ bool FlagMaskObject::TESForm_QUsedAsMovingPlatform() const
 
 // @f4 0x140df04a0
 namespace ns_TESRace_QUsesLargeActorPathing {
-struct Obj {
+struct TESRace {
     char m_pad_0x0[0x1d8];
-    unsigned m_value;
+    unsigned Data_uiFlags2;
 };
 
-unsigned TESRace_QUsesLargeActorPathing(Obj* self) { return (self->m_value >> 11) & 1; }
+unsigned TESRace_QUsesLargeActorPathing(TESRace* self) { return (self->Data_uiFlags2 >> 11) & 1; }
 }   // namespace ns_TESRace_QUsesLargeActorPathing
 
 // @f4 0x140df04b0
@@ -5722,32 +5722,32 @@ void* BSTScatterTableEntry_QValue_IHandlerFunctor(UnkObject* self) {
 
 // @f4 0x140df0530
 namespace ns_TargetEntry_QVelocityAtHit {
-struct UnkObject {
+struct TargetEntry {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pNext;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint8_t unk30;
 };
 
-void* TargetEntry_QVelocityAtHit(UnkObject* self) {
+void* TargetEntry_QVelocityAtHit(TargetEntry* self) {
     return &self->unk30;
 }
 }   // namespace ns_TargetEntry_QVelocityAtHit
 
 // @f4 0x140df0540
 namespace ns_bhkCharacterController_QVelocityTime {
-struct Self {
+struct bhkCharacterController {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8; void* f200; void* f208; void* f210; void* f218; void* f220; void* f228; void* f230; void* f238; void* f240; void* f248; void* f250; void* f258; void* f260; void* f268; void* f270; void* f278; void* f280; void* f288; void* f290; void* f298; void* f2a0; void* f2a8; void* f2b0; void* f2b8; void* f2c0; void* f2c8; void* f2d0; void* f2d8; void* f2e0; void* f2e8; void* f2f0; void* f2f8; void* f300;
-    float value;
+    float fVelocityTime;
 };
 
 // src: reasoned - field accessor at offset 0x308
-float bhkCharacterController_QVelocityTime(Self* self)
+float bhkCharacterController_QVelocityTime(bhkCharacterController* self)
 {
-    return self->value;
+    return self->fVelocityTime;
 }
 }   // namespace ns_bhkCharacterController_QVelocityTime
 
@@ -7002,31 +7002,31 @@ void EraseOrderedInlineRangeOfItemSize10(uint8_t* fields, uint32_t first, uint32
 namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveAt {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
-struct LinkedRefChild
+struct IDLE_REPLAY_DELAY
 {
-    uint64_t unk00;
+    uint64_t pIdleForm;
     uint64_t unk08;
 };
 
 struct BSTArrayIterator
 {
-    explicit BSTArrayIterator(LinkedRefChild* p) : ptr(p) {}
+    explicit BSTArrayIterator(IDLE_REPLAY_DELAY* p) : ptr(p) {}
     BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
-    LinkedRefChild* ptr;
+    IDLE_REPLAY_DELAY* ptr;
 };
 
 struct SmallArray
 {
     uint32_t flags;
     uint32_t pad04;
-    LinkedRefChild* heapData;
+    IDLE_REPLAY_DELAY* heapData;
     uint64_t inlineSlot1;
     BSTArrayBase base;
 
-    LinkedRefChild* Data()
+    IDLE_REPLAY_DELAY* Data()
     {
         if (flags & 0x80000000)
-            return (LinkedRefChild*)&heapData;
+            return (IDLE_REPLAY_DELAY*)&heapData;
         return heapData;
     }
     BSTArrayIterator BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveAt(BSTArrayIterator aWhere);
@@ -7947,29 +7947,29 @@ void Actor_ServePrisonTime(Actor* object)
 
 // @f4 0x140df2a80
 namespace ns_bhkCharacterControllerCinfo_SetAcrobatics {
-struct Self {
+struct bhkCharacterControllerCinfo {
     void* f000; void* f008; void* f010; void* f018;
-    float value;
+    float fAcrobatics;
 };
 
 // src: reasoned - field accessor at offset 0x20
-void bhkCharacterControllerCinfo_SetAcrobatics(Self* self, float value)
+void bhkCharacterControllerCinfo_SetAcrobatics(bhkCharacterControllerCinfo* self, float value)
 {
-    self->value = value;
+    self->fAcrobatics = value;
 }
 }   // namespace ns_bhkCharacterControllerCinfo_SetAcrobatics
 
 // @f4 0x140df2a90
 namespace ns_BSPathingRequest_SetActorFloatHeight {
-struct Self {
+struct BSPathingRequest {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0;
-    float value;
+    float ActorAttributes_fFloatHeight;
 };
 
 // src: reasoned - field accessor at offset 0xc8
-void BSPathingRequest_SetActorFloatHeight(Self* self, float value)
+void BSPathingRequest_SetActorFloatHeight(BSPathingRequest* self, float value)
 {
-    self->value = value;
+    self->ActorAttributes_fFloatHeight = value;
 }
 }   // namespace ns_BSPathingRequest_SetActorFloatHeight
 
@@ -7987,15 +7987,15 @@ void SetDwordBitAt2D0Mask40000000(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df2ac0
 namespace ns_BSPathingRequest_SetActorHeight {
-struct Self {
+struct BSPathingRequest {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; int f0c0;
-    float value;
+    float ActorAttributes_fHeight;
 };
 
 // src: reasoned - field accessor at offset 0xc4
-void BSPathingRequest_SetActorHeight(Self* self, float value)
+void BSPathingRequest_SetActorHeight(BSPathingRequest* self, float value)
 {
-    self->value = value;
+    self->ActorAttributes_fHeight = value;
 }
 }   // namespace ns_BSPathingRequest_SetActorHeight
 
@@ -8071,18 +8071,18 @@ public:
 };
 
 // The object that stores an interned name at +0x50.  src: reasoned name
-struct NamedObject {
+struct TESIdleForm {
     char pad00[0x50];
-    BSFixedString name;   // +0x50
+    BSFixedString AnimEventName;   // +0x50
 };
 
 extern "C" void BSFixedString_operator_assign_2(BSFixedString* target, const BSFixedString& source);
 
 // Interns the caller's text and stores it into the object's name slot.
 // src: reasoned name
-void TESIdleForm_SetAnimEventName(NamedObject* self, const char* text)
+void TESIdleForm_SetAnimEventName(TESIdleForm* self, const char* text)
 {
-    BSFixedString_operator_assign_2(&self->name, BSFixedString(text));
+    BSFixedString_operator_assign_2(&self->AnimEventName, BSFixedString(text));
 }
 }   // namespace ns_TESIdleForm_SetAnimEventName
 
@@ -8275,12 +8275,12 @@ void Actor_SetCannibal(Actor* object)
 
 // @f4 0x140df3180
 namespace ns_FleePackage_SetCombatMode {
-struct Obj {
+struct FleePackage {
     char m_pad[0xf9];
-    unsigned char m_value;
+    unsigned char bCombatMode;
 };
 
-void FleePackage_SetCombatMode(Obj* self, unsigned char v) { self->m_value = v; }
+void FleePackage_SetCombatMode(FleePackage* self, unsigned char v) { self->bCombatMode = v; }
 }   // namespace ns_FleePackage_SetCombatMode
 
 // @f4 0x140df3190
@@ -8304,69 +8304,69 @@ void PlayerCharacter_SetCommandTimer(void* self, float v)
 
 // @f4 0x140df31c0
 namespace ns_Crime_SetCrimeFaction {
-struct UnkObject {
+struct Crime {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pObjectStolen;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pActorsknowofCrime_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pOwnership;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    void* unk60;
+    void* pCrimeFaction;
 };
 
-void Crime_SetCrimeFaction(UnkObject* self, void* value) {
-    self->unk60 = value;
+void Crime_SetCrimeFaction(Crime* self, void* value) {
+    self->pCrimeFaction = value;
 }
 }   // namespace ns_Crime_SetCrimeFaction
 
 // @f4 0x140df31d0
 namespace ns_Crime_SetCrimeGoldAdded {
-struct UnknownRecord
+struct Crime
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
+    int iRefCount;
+    int ecrime;
+    int hCrimetarget;
+    int hCriminal;
     int unk10;
     int unk14;
     int unk18;
     int unk1c;
-    int unk20;
+    int iNumberstolen;
     int unk24;
     int unk28;
     int unk2c;
-    int unk30;
+    int pActorsknowofCrime_iAllocSize;
     int unk34;
-    int unk38;
+    int pActorsknowofCrime_iSize;
     int unk3c;
     int unk40;
     int unk44;
-    int unk48;
+    int iCrimeNumber;
     int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
+    int iCrimeStamp;
+    int fCrimeTimeStamp;
+    int iCrimeGoldAdded;
 };
-void Crime_SetCrimeGoldAdded(UnknownRecord* record, int value)
+void Crime_SetCrimeGoldAdded(Crime* record, int value)
 {
-    record->unk58 = value;
+    record->iCrimeGoldAdded = value;
 }
 }   // namespace ns_Crime_SetCrimeGoldAdded
 
 // @f4 0x140df31e0
 namespace ns_TrespassPackage_SetCrimeNumber {
-struct Obj {
+struct TrespassPackage {
     char m_pad[0xd8];
-    int m_value;
+    int iCrimeNumber;
 };
 
-void TrespassPackage_SetCrimeNumber(Obj* self, int v) { self->m_value = v; }
+void TrespassPackage_SetCrimeNumber(TrespassPackage* self, int v) { self->iCrimeNumber = v; }
 }   // namespace ns_TrespassPackage_SetCrimeNumber
 
 // @f4 0x140df31f0
@@ -8403,16 +8403,16 @@ void SetDwordBitAt2D0Mask1(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3250
 namespace ns_DetectionLevels_SetDetectionLevels {
-struct Self {
-    short f00;
-    short f02;
+struct DetectionLevels {
+    short sVisualLevel;
+    short sSoundLevel;
 };
 
 // src: reasoned — writes two 16-bit fields
-void DetectionLevels_SetDetectionLevels(Self* self, short a, short b)
+void DetectionLevels_SetDetectionLevels(DetectionLevels* self, short a, short b)
 {
-    self->f00 = a;
-    self->f02 = b;
+    self->sVisualLevel = a;
+    self->sSoundLevel = b;
 }
 }   // namespace ns_DetectionLevels_SetDetectionLevels
 
@@ -8452,16 +8452,16 @@ void SetDwordBitAt20Mask20(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3280
 namespace ns_CachedValues_SetDirty {
-struct Self {
+struct CachedValues {
     void* f00; void* f08; void* f10; void* f18; void* f20;
-    int f28;
-    unsigned int value;
+    int uiBooleanValues;
+    unsigned int iFlags;
 };
 
 // src: reasoned — clears the given bits in the field at 0x2c
-void CachedValues_SetDirty(Self* self, unsigned int mask)
+void CachedValues_SetDirty(CachedValues* self, unsigned int mask)
 {
-    self->value &= ~mask;
+    self->iFlags &= ~mask;
 }
 }   // namespace ns_CachedValues_SetDirty
 
@@ -8499,7 +8499,7 @@ void SetDwordBitAt2D0Mask10000(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df32f0
 namespace ns_ExtraDismemberedLimbs_SetEaten {
-struct UnknownRecord
+struct ExtraDismemberedLimbs
 {
     int unk00;
     int unk04;
@@ -8508,17 +8508,17 @@ struct UnknownRecord
     int unk10;
     int unk14;
     int unk18;
-    unsigned char unk1c;
+    unsigned char bEaten;
 };
-void ExtraDismemberedLimbs_SetEaten(UnknownRecord* record, unsigned char value)
+void ExtraDismemberedLimbs_SetEaten(ExtraDismemberedLimbs* record, unsigned char value)
 {
-    record->unk1c = value;
+    record->bEaten = value;
 }
 }   // namespace ns_ExtraDismemberedLimbs_SetEaten
 
 // @f4 0x140df3300
 namespace ns_BSSimpleScaleController_SetEndScale {
-struct ObjectWithFloat4c {
+struct BSSimpleScaleController {
   void *unk00;
   void *unk08;
   void *unk10;
@@ -8526,14 +8526,14 @@ struct ObjectWithFloat4c {
   void *unk20;
   void *unk28;
   void *unk30;
-  void *unk38;
-  void *unk40;
-  uint32_t unk48;
-  float value4c;
+  void *m_pkTarget;
+  void *m_spNext;
+  uint32_t fStartScale;
+  float fEndScale;
 };
 
-void BSSimpleScaleController_SetEndScale(ObjectWithFloat4c *object, float value) {
-  object->value4c = value;
+void BSSimpleScaleController_SetEndScale(BSSimpleScaleController *object, float value) {
+  object->fEndScale = value;
 }
 }   // namespace ns_BSSimpleScaleController_SetEndScale
 
@@ -8546,26 +8546,26 @@ void BSSimpleScaleController_SetEndTime(float* fields, float value)
 
 // @f4 0x140df3320
 namespace ns_Actor_SetEquippedWeight {
-struct Self {
+struct Actor {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; void* f1b8; void* f1c0; void* f1c8; void* f1d0; void* f1d8; void* f1e0; void* f1e8; void* f1f0; void* f1f8; void* f200; void* f208; void* f210; void* f218; void* f220; void* f228; void* f230; void* f238; void* f240; void* f248; void* f250; void* f258; void* f260; void* f268; void* f270; void* f278; void* f280; void* f288; void* f290; void* f298; void* f2a0; void* f2a8; void* f2b0; void* f2b8; void* f2c0; void* f2c8; void* f2d0; void* f2d8; void* f2e0; void* f2e8; void* f2f0; void* f2f8; void* f300; void* f308; void* f310; void* f318; void* f320; void* f328; void* f330; void* f338; void* f340; void* f348; void* f350; void* f358; void* f360; void* f368; void* f370; void* f378; void* f380; void* f388; void* f390; void* f398; void* f3a0; int f3a8;
-    float value;
+    float fEquippedWeight;
 };
 
 // src: reasoned - field accessor at offset 0x3ac
-void Actor_SetEquippedWeight(Self* self, float value)
+void Actor_SetEquippedWeight(Actor* self, float value)
 {
-    self->value = value;
+    self->fEquippedWeight = value;
 }
 }   // namespace ns_Actor_SetEquippedWeight
 
 // @f4 0x140df3330
 namespace ns_PlayerCharacter_SetEquippingAmmoCount {
-struct Obj {
+struct PlayerCharacter {
     char m_pad[0xd88];
-    int m_value;
+    int EquippingAmmoCount;
 };
 
-void PlayerCharacter_SetEquippingAmmoCount(Obj* self, int v) { self->m_value = v; }
+void PlayerCharacter_SetEquippingAmmoCount(PlayerCharacter* self, int v) { self->EquippingAmmoCount = v; }
 }   // namespace ns_PlayerCharacter_SetEquippingAmmoCount
 
 // @f4 0x140df3340
@@ -8582,31 +8582,31 @@ void SetDwordBitAt440Mask4000(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3360
 namespace ns_Actor_SetExclusiveBranch {
-struct Obj {
+struct Actor {
     char m_pad_0x0[0x370];
-    void* m_value;
+    void* pExclusiveBranch;
 };
 
-void Actor_SetExclusiveBranch(Obj* self, void* v) { self->m_value = v; }
+void Actor_SetExclusiveBranch(Actor* self, void* v) { self->pExclusiveBranch = v; }
 }   // namespace ns_Actor_SetExclusiveBranch
 
 // @f4 0x140df3370
 namespace ns_ActorPackage_SetFOEnableAggroRadiusBehavior {
 // An object with 16-bit flags at +0x28.  src: reasoned name
-struct Flags {
+struct ActorPackage {
     char unknown000[0x28];
-    uint16_t bits;
+    uint16_t iModifiedInterruptFlag;
 
     void ActorPackage_SetFOEnableAggroRadiusBehavior(bool on);
 };
 
 // Turns flag 0x40 on or off.
-void Flags::ActorPackage_SetFOEnableAggroRadiusBehavior(bool on)
+void ActorPackage::ActorPackage_SetFOEnableAggroRadiusBehavior(bool on)
 {
     if (on)
-        bits |= 0x40;
+        iModifiedInterruptFlag |= 0x40;
     else
-        bits &= ~0x40;
+        iModifiedInterruptFlag &= ~0x40;
 }
 }   // namespace ns_ActorPackage_SetFOEnableAggroRadiusBehavior
 
@@ -8614,23 +8614,23 @@ void Flags::ActorPackage_SetFOEnableAggroRadiusBehavior(bool on)
 namespace ns_ActorPackage_SetFOEnableAvoidRadiationBehavior {
 // ActorPackage_SetFOEnableAvoidRadiationBehavior: sets or clears flag 0x100 of the 16-bit flags at +0x28.
 // src: reasoned (name unknown)
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct ActorPackage {
+    uint64_t PackageLock;  // 00
+    uint64_t pPackage;  // 08
+    uint64_t pData;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint16_t flags;  // 28
+    uint16_t iModifiedInterruptFlag;  // 28
 
     void ActorPackage_SetFOEnableAvoidRadiationBehavior(bool a_set);
 };
 
-void Object::ActorPackage_SetFOEnableAvoidRadiationBehavior(bool a_set)
+void ActorPackage::ActorPackage_SetFOEnableAvoidRadiationBehavior(bool a_set)
 {
     if (a_set) {
-        flags |= 0x100;
+        iModifiedInterruptFlag |= 0x100;
     } else {
-        flags &= ~0x100;
+        iModifiedInterruptFlag &= ~0x100;
     }
 }
 }   // namespace ns_ActorPackage_SetFOEnableAvoidRadiationBehavior
@@ -8638,40 +8638,40 @@ void Object::ActorPackage_SetFOEnableAvoidRadiationBehavior(bool a_set)
 // @f4 0x140df33b0
 namespace ns_ActorPackage_SetFOEnableFriendlyFireComments {
 // An object with 16-bit flags at +0x28.  src: reasoned name
-struct Flags {
+struct ActorPackage {
     char unknown000[0x28];
-    uint16_t bits;
+    uint16_t iModifiedInterruptFlag;
 
     void ActorPackage_SetFOEnableFriendlyFireComments(bool on);
 };
 
 // Turns flag 0x20 on or off.
-void Flags::ActorPackage_SetFOEnableFriendlyFireComments(bool on)
+void ActorPackage::ActorPackage_SetFOEnableFriendlyFireComments(bool on)
 {
     if (on)
-        bits |= 0x20;
+        iModifiedInterruptFlag |= 0x20;
     else
-        bits &= ~0x20;
+        iModifiedInterruptFlag &= ~0x20;
 }
 }   // namespace ns_ActorPackage_SetFOEnableFriendlyFireComments
 
 // @f4 0x140df33d0
 namespace ns_ActorPackage_SetFOEnableGreetCorpseBehavior {
 // An object with 16-bit flags at +0x28.  src: reasoned name
-struct Flags {
+struct ActorPackage {
     char unknown000[0x28];
-    uint16_t bits;
+    uint16_t iModifiedInterruptFlag;
 
     void ActorPackage_SetFOEnableGreetCorpseBehavior(bool on);
 };
 
 // Turns flag 0x8 on or off.
-void Flags::ActorPackage_SetFOEnableGreetCorpseBehavior(bool on)
+void ActorPackage::ActorPackage_SetFOEnableGreetCorpseBehavior(bool on)
 {
     if (on)
-        bits |= 0x8;
+        iModifiedInterruptFlag |= 0x8;
     else
-        bits &= ~0x8;
+        iModifiedInterruptFlag &= ~0x8;
 }
 }   // namespace ns_ActorPackage_SetFOEnableGreetCorpseBehavior
 
@@ -8689,40 +8689,40 @@ void ActorPackage_SetFOEnableHellosToPlayer(void* alphaProperty, bool enabled)
 // @f4 0x140df3410
 namespace ns_ActorPackage_SetFOEnableObserveCombatBehavior {
 // An object with 16-bit flags at +0x28.  src: reasoned name
-struct Flags {
+struct ActorPackage {
     char unknown000[0x28];
-    uint16_t bits;
+    uint16_t iModifiedInterruptFlag;
 
     void ActorPackage_SetFOEnableObserveCombatBehavior(bool on);
 };
 
 // Turns flag 0x4 on or off.
-void Flags::ActorPackage_SetFOEnableObserveCombatBehavior(bool on)
+void ActorPackage::ActorPackage_SetFOEnableObserveCombatBehavior(bool on)
 {
     if (on)
-        bits |= 0x4;
+        iModifiedInterruptFlag |= 0x4;
     else
-        bits &= ~0x4;
+        iModifiedInterruptFlag &= ~0x4;
 }
 }   // namespace ns_ActorPackage_SetFOEnableObserveCombatBehavior
 
 // @f4 0x140df3430
 namespace ns_ActorPackage_SetFOEnableReactionToPlayerActions {
 // An object with 16-bit flags at +0x28.  src: reasoned name
-struct Flags {
+struct ActorPackage {
     char unknown000[0x28];
-    uint16_t bits;
+    uint16_t iModifiedInterruptFlag;
 
     void ActorPackage_SetFOEnableReactionToPlayerActions(bool on);
 };
 
 // Turns flag 0x10 on or off.
-void Flags::ActorPackage_SetFOEnableReactionToPlayerActions(bool on)
+void ActorPackage::ActorPackage_SetFOEnableReactionToPlayerActions(bool on)
 {
     if (on)
-        bits |= 0x10;
+        iModifiedInterruptFlag |= 0x10;
     else
-        bits &= ~0x10;
+        iModifiedInterruptFlag &= ~0x10;
 }
 }   // namespace ns_ActorPackage_SetFOEnableReactionToPlayerActions
 
@@ -8755,103 +8755,103 @@ void SetDwordBitAt440Mask80(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3490
 namespace ns_EquippedWeaponData_SetFireNode {
-struct UnkObject {
+struct EquippedWeaponData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pAmmo;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+    uint64_t pAimModel;
+    uint64_t pMuzzleFlash;
+    void* pFireNode;
 };
 
-void EquippedWeaponData_SetFireNode(UnkObject* self, void* value) {
-    self->unk30 = value;
+void EquippedWeaponData_SetFireNode(EquippedWeaponData* self, void* value) {
+    self->pFireNode = value;
 }
 }   // namespace ns_EquippedWeaponData_SetFireNode
 
 // @f4 0x140df34a0
 namespace ns_ActorKnowledge_SetFlag {
 // An object with 32-bit flags at +0x48.  src: reasoned name
-struct Flags {
+struct ActorKnowledge {
     char unknown000[0x48];
-    uint32_t bits;
+    uint32_t iFlags;
 
     void ActorKnowledge_SetFlag(uint32_t mask, bool on);
 };
 
 // Sets or clears the masked flags.
-void Flags::ActorKnowledge_SetFlag(uint32_t mask, bool on)
+void ActorKnowledge::ActorKnowledge_SetFlag(uint32_t mask, bool on)
 {
     if (on)
-        bits |= mask;
+        iFlags |= mask;
     else
-        bits &= ~mask;
+        iFlags &= ~mask;
 }
 }   // namespace ns_ActorKnowledge_SetFlag
 
 // @f4 0x140df34b0
 namespace ns_CachedValues_SetFlag {
 // An object with 32-bit flags at +0x2c.  src: reasoned name
-struct Flags {
+struct CachedValues {
     char unknown000[0x2c];
-    uint32_t bits;
+    uint32_t iFlags;
 
     void CachedValues_SetFlag(uint32_t mask, bool on);
 };
 
 // Sets or clears the masked flags.
-void Flags::CachedValues_SetFlag(uint32_t mask, bool on)
+void CachedValues::CachedValues_SetFlag(uint32_t mask, bool on)
 {
     if (on)
-        bits |= mask;
+        iFlags |= mask;
     else
-        bits &= ~mask;
+        iFlags &= ~mask;
 }
 }   // namespace ns_CachedValues_SetFlag
 
 // @f4 0x140df34c0
 namespace ns_bhkCharacterControllerCinfo_SetFlag {
 // An object with 32-bit flags at +0x64.  src: reasoned name
-struct Flags {
+struct bhkCharacterControllerCinfo {
     char unknown000[0x64];
-    uint32_t bits;
+    uint32_t uiFlags;
 
     void bhkCharacterControllerCinfo_SetFlag(uint32_t mask, bool on);
 };
 
 // Sets or clears the masked flags.
-void Flags::bhkCharacterControllerCinfo_SetFlag(uint32_t mask, bool on)
+void bhkCharacterControllerCinfo::bhkCharacterControllerCinfo_SetFlag(uint32_t mask, bool on)
 {
     if (on)
-        bits |= mask;
+        uiFlags |= mask;
     else
-        bits &= ~mask;
+        uiFlags &= ~mask;
 }
 }   // namespace ns_bhkCharacterControllerCinfo_SetFlag
 
 // @f4 0x140df34d0
 namespace ns_FleePackage_SetFleeSucceeded {
-struct Obj {
+struct FleePackage {
     char m_pad[0xfa];
-    unsigned char m_value;
+    unsigned char bFleeSucceeded;
 };
 
-void FleePackage_SetFleeSucceeded(Obj* self, unsigned char v) { self->m_value = v; }
+void FleePackage_SetFleeSucceeded(FleePackage* self, unsigned char v) { self->bFleeSucceeded = v; }
 }   // namespace ns_FleePackage_SetFleeSucceeded
 
 // @f4 0x140df34e0
 namespace ns_BSPathingActorAttributes_SetFloatHeight {
 // The object whose float at 8 is written.
-struct ScalarHolder
+struct BSPathingActorAttributes
 {
     uint64_t unk00;
-    float value;
+    float fFloatHeight;
 };
 
-void BSPathingActorAttributes_SetFloatHeight(ScalarHolder* self, float value)
+void BSPathingActorAttributes_SetFloatHeight(BSPathingActorAttributes* self, float value)
 {
-    self->value = value;
+    self->fFloatHeight = value;
 }
 }   // namespace ns_BSPathingActorAttributes_SetFloatHeight
 
@@ -8859,24 +8859,24 @@ void BSPathingActorAttributes_SetFloatHeight(ScalarHolder* self, float value)
 namespace ns_TESPackage_SetFlyProceduralCrashLand {
 // TESPackage_SetFlyProceduralCrashLand: sets or clears flag 0x2000 of the 16-bit flags at +0x2A.
 // src: reasoned (name unknown)
-struct Object {
+struct TESPackage {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint16_t unk28;  // 28
-    uint16_t flags;  // 2A
+    uint16_t PackData_iFOBehaviorFlags;  // 28
+    uint16_t PackData_iPackageSpecificFlags;  // 2A
 
     void TESPackage_SetFlyProceduralCrashLand(bool a_set);
 };
 
-void Object::TESPackage_SetFlyProceduralCrashLand(bool a_set)
+void TESPackage::TESPackage_SetFlyProceduralCrashLand(bool a_set)
 {
     if (a_set) {
-        flags |= 0x2000;
+        PackData_iPackageSpecificFlags |= 0x2000;
     } else {
-        flags &= ~0x2000;
+        PackData_iPackageSpecificFlags &= ~0x2000;
     }
 }
 }   // namespace ns_TESPackage_SetFlyProceduralCrashLand
@@ -8884,7 +8884,7 @@ void Object::TESPackage_SetFlyProceduralCrashLand(bool a_set)
 // @f4 0x140df3510
 namespace ns_ActorState_SetFlyState {
 // A flags word with a three-bit field at bit 14.  src: reasoned name
-struct Flags
+struct ActorState
 {
     char pad0[8];
     unsigned int m_uiLow : 14;   // bits 0..13
@@ -8893,7 +8893,7 @@ struct Flags
 };
 
 // Stores the three-bit field.  src: reasoned name
-bool ActorState_SetFlyState(Flags* self, unsigned int aValue)
+bool ActorState_SetFlyState(ActorState* self, unsigned int aValue)
 {
     self->m_uiValue = aValue;
     return true;
@@ -8902,32 +8902,32 @@ bool ActorState_SetFlyState(Flags* self, unsigned int aValue)
 
 // @f4 0x140df3530
 namespace ns_Crime_SetGuardResponding {
-struct UnknownRecord
+struct Crime
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
+    int iRefCount;
+    int ecrime;
+    int hCrimetarget;
+    int hCriminal;
     int unk10;
     int unk14;
     int unk18;
     int unk1c;
-    int unk20;
+    int iNumberstolen;
     int unk24;
     int unk28;
     int unk2c;
-    int unk30;
+    int pActorsknowofCrime_iAllocSize;
     int unk34;
-    int unk38;
+    int pActorsknowofCrime_iSize;
     int unk3c;
     int unk40;
     int unk44;
-    int unk48;
-    unsigned char unk4c;
+    int iCrimeNumber;
+    unsigned char bguardrespond;
 };
-void Crime_SetGuardResponding(UnknownRecord* record, unsigned char value)
+void Crime_SetGuardResponding(Crime* record, unsigned char value)
 {
-    record->unk4c = value;
+    record->bguardrespond = value;
 }
 }   // namespace ns_Crime_SetGuardResponding
 
@@ -8955,15 +8955,15 @@ void SetDwordBitAt2D0Mask10(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3580
 namespace ns_BSPathingActorAttributes_SetHeight {
-struct Self {
-    int f000;
-    float value;
+struct BSPathingActorAttributes {
+    int fRadius;
+    float fHeight;
 };
 
 // src: reasoned - field accessor at offset 0x4
-void BSPathingActorAttributes_SetHeight(Self* self, float value)
+void BSPathingActorAttributes_SetHeight(BSPathingActorAttributes* self, float value)
 {
-    self->value = value;
+    self->fHeight = value;
 }
 }   // namespace ns_BSPathingActorAttributes_SetHeight
 
@@ -8979,29 +8979,29 @@ void SetDwordBitAt8Mask1(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df35a0
 namespace ns_HitData_SetHitDirection {
-struct TargetStruct
+struct HitData
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t ImpactData_kLocation_x;
+    uint32_t ImpactData_kLocation_y;
+    uint32_t ImpactData_kLocation_z;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
+    uint32_t ImpactData_kNormal_x;
+    uint32_t ImpactData_kNormal_y;
+    uint32_t ImpactData_kNormal_z;
 };
 
-struct SourceStruct
+struct NiPoint3
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t x;
+    uint32_t y;
+    uint32_t z;
 };
 
-extern "C" void HitData_SetHitDirection(TargetStruct* dest, SourceStruct* src)
+extern "C" void HitData_SetHitDirection(HitData* dest, NiPoint3* src)
 {
-    dest->unk10 = src->unk00;
-    dest->unk14 = src->unk04;
-    dest->unk18 = src->unk08;
+    dest->ImpactData_kNormal_x = src->x;
+    dest->ImpactData_kNormal_y = src->y;
+    dest->ImpactData_kNormal_z = src->z;
 }
 }   // namespace ns_HitData_SetHitDirection
 
@@ -9015,12 +9015,12 @@ void CopyDword0To0And4To4And8To8(uint32_t* dest, const uint32_t* src) {
 
 // @f4 0x140df35e0
 namespace ns_bhkCharacterControllerCinfo_SetImmobile {
-struct Obj {
+struct bhkCharacterControllerCinfo {
     char m_pad[0x98];
-    unsigned char m_value;
+    unsigned char bImmobile;
 };
 
-void bhkCharacterControllerCinfo_SetImmobile(Obj* self, unsigned char v) { self->m_value = v; }
+void bhkCharacterControllerCinfo_SetImmobile(bhkCharacterControllerCinfo* self, unsigned char v) { self->bImmobile = v; }
 }   // namespace ns_bhkCharacterControllerCinfo_SetImmobile
 
 // @f4 0x140df35f0
@@ -9047,12 +9047,12 @@ void SetDwordBitAt2D0Mask40000(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3630
 namespace ns_ActorState_SetInWrongProcessLevel {
-struct Flags {
+struct ActorState {
     char pad[0xc];
     uint32_t flags;
 };
 
-bool ActorState_SetInWrongProcessLevel(Flags* self, bool value)
+bool ActorState_SetInWrongProcessLevel(ActorState* self, bool value)
 {
     self->flags &= ~0x400u;
     self->flags |= (uint32_t)(value & 1) << 10;
@@ -9062,15 +9062,15 @@ bool ActorState_SetInWrongProcessLevel(Flags* self, bool value)
 
 // @f4 0x140df3650
 namespace ns_ActorState_SetInteractingState {
-struct Object;
+struct ActorState;
 
-struct Object
+struct ActorState
 {
 	char pad00[0xc];
 	unsigned int uc;
 };
 
-void ActorState_SetInteractingState(Object* apThis, unsigned int auiArg1)
+void ActorState_SetInteractingState(ActorState* apThis, unsigned int auiArg1)
 {
 	apThis->uc = apThis->uc & 0xfff3ffff;
 	apThis->uc = apThis->uc | (((unsigned int)auiArg1 & 3) << 0x12);
@@ -9079,14 +9079,14 @@ void ActorState_SetInteractingState(Object* apThis, unsigned int auiArg1)
 
 // @f4 0x140df3670
 namespace ns_GuardActorPackageData_SetInterruptMode {
-struct UnknownRecord
+struct GuardActorPackageData
 {
     int unk00;
     int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
+    int eState;
+    int hGuardWarnedActor;
+    int iWarningCount;
+    int fGuardTimer;
     int unk18;
     int unk1c;
     int unk20;
@@ -9097,11 +9097,11 @@ struct UnknownRecord
     int unk34;
     int unk38;
     int unk3c;
-    unsigned char unk40;
+    unsigned char bInterruptMode;
 };
-void GuardActorPackageData_SetInterruptMode(UnknownRecord* record, unsigned char value)
+void GuardActorPackageData_SetInterruptMode(GuardActorPackageData* record, unsigned char value)
 {
-    record->unk40 = value;
+    record->bInterruptMode = value;
 }
 }   // namespace ns_GuardActorPackageData_SetInterruptMode
 
@@ -9129,22 +9129,22 @@ void SetDwordBitAt43CMask2(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df36b0
 namespace ns_bhkCharacterControllerCinfo_SetKeepScaledCharacterStep {
-struct Obj {
+struct bhkCharacterControllerCinfo {
     char m_pad[0x94];
-    unsigned char m_value;
+    unsigned char bKeepScaledCharacterStep;
 };
 
-void bhkCharacterControllerCinfo_SetKeepScaledCharacterStep(Obj* self, unsigned char v) { self->m_value = v; }
+void bhkCharacterControllerCinfo_SetKeepScaledCharacterStep(bhkCharacterControllerCinfo* self, unsigned char v) { self->bKeepScaledCharacterStep = v; }
 }   // namespace ns_bhkCharacterControllerCinfo_SetKeepScaledCharacterStep
 
 // @f4 0x140df36c0
 namespace ns_FleePackage_SetKnowsTarget {
-struct Obj {
+struct FleePackage {
     char m_pad[0xfb];
-    unsigned char m_value;
+    unsigned char bknowstarget;
 };
 
-void FleePackage_SetKnowsTarget(Obj* self, unsigned char v) { self->m_value = v; }
+void FleePackage_SetKnowsTarget(FleePackage* self, unsigned char v) { self->bknowstarget = v; }
 }   // namespace ns_FleePackage_SetKnowsTarget
 
 // @f4 0x140df36d0
@@ -9164,11 +9164,11 @@ struct Vec4 {
     float w;
 };
 
-struct Cls {
+struct bhkCharacterController {
     void** vtable;
 };
 
-extern "C" void bhkCharacterController_SetLinearVelocity(Cls* self, Vec4* in)
+extern "C" void bhkCharacterController_SetLinearVelocity(bhkCharacterController* self, Vec4* in)
 {
     float s = fBS2HkScaleSC_Actor;
     Vec4 out;
@@ -9177,7 +9177,7 @@ extern "C" void bhkCharacterController_SetLinearVelocity(Cls* self, Vec4* in)
     out.z = s * in->z;
     out.w = 0.0f;
     void** vt = self->vtable;
-    typedef void (*Fn)(Cls*, Vec4*);
+    typedef void (*Fn)(bhkCharacterController*, Vec4*);
     Fn fn = reinterpret_cast<Fn>(vt[0x1d0 / 8]);
     fn(self, &out);
 }
@@ -9185,22 +9185,22 @@ extern "C" void bhkCharacterController_SetLinearVelocity(Cls* self, Vec4* in)
 
 // @f4 0x140df38a0
 namespace ns_bhkCharacterControllerCinfo_SetOrientation {
-struct Vec4 {
-    float x;
-    float y;
-    float z;
-    float w;
+struct NiQuaternion {
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
-extern "C" void bhkCharacterControllerCinfo_SetOrientation(void* self, Vec4* src)
+extern "C" void bhkCharacterControllerCinfo_SetOrientation(void* self, NiQuaternion* src)
 {
-    Vec4 tmp;
-    tmp.x = src->y;
-    tmp.y = src->z;
-    tmp.z = src->w;
-    tmp.w = src->x;
+    NiQuaternion tmp;
+    tmp.m_fW = src->m_fX;
+    tmp.m_fX = src->m_fY;
+    tmp.m_fY = src->m_fZ;
+    tmp.m_fZ = src->m_fW;
     void** vtable = *reinterpret_cast<void***>(self);
-    reinterpret_cast<void(*)(void*, Vec4*)>(vtable[2])(self, &tmp);
+    reinterpret_cast<void(*)(void*, NiQuaternion*)>(vtable[2])(self, &tmp);
 }
 }   // namespace ns_bhkCharacterControllerCinfo_SetOrientation
 
@@ -9209,7 +9209,7 @@ namespace ns_bhkCharacterControllerCinfo_SetPosition {
 extern __m128 vBS2HkScaleSC_Actor;
 
 // Reasoned: passes the scaled vector to the virtual at 0x08.
-class bhkCharacterControllerCinfo_SetPosition_Target
+class bhkCharacterControllerCinfo
 {
 public:
     virtual void Unk000();
@@ -9218,7 +9218,7 @@ public:
     void bhkCharacterControllerCinfo_SetPosition(const __m128* value);
 };
 
-void bhkCharacterControllerCinfo_SetPosition_Target::bhkCharacterControllerCinfo_SetPosition(const __m128* value)
+void bhkCharacterControllerCinfo::bhkCharacterControllerCinfo_SetPosition(const __m128* value)
 {
     __m128 scaled = _mm_mul_ps(*value, vBS2HkScaleSC_Actor);
     Set(&scaled);
@@ -9303,43 +9303,43 @@ void SetDwordBitAt2D0Mask200000(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3fb0
 namespace ns_bhkCharacterControllerCinfo_SetWorld {
-struct UnkObject {
+struct bhkCharacterControllerCinfo {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pObject;
     uint64_t unk10;
-    void* unk18;
+    void* pWorld;
 };
 
-void bhkCharacterControllerCinfo_SetWorld(UnkObject* self, void* value) {
-    self->unk18 = value;
+void bhkCharacterControllerCinfo_SetWorld(bhkCharacterControllerCinfo* self, void* value) {
+    self->pWorld = value;
 }
 }   // namespace ns_bhkCharacterControllerCinfo_SetWorld
 
 // @f4 0x140df3fc0
 namespace ns_FindTriangleForLocationFilterCheckDeltaZ_Setup {
 // An object holding a pair of floats at +0x8/+0xC (its first field is not known here).
-struct FloatPairHolder
+struct FindTriangleForLocationFilterCheckDeltaZ
 {
 	void* unk00;
-	float m_first;   // 08
-	float m_second;  // 0C
+	float fMaxDistAbove;   // 08
+	float fMaxDistBelow;  // 0C
 
 	void FindTriangleForLocationFilterCheckDeltaZ_Setup(float a_first, float a_second);
 };
 
 // Sets both floats of the pair.
-void FloatPairHolder::FindTriangleForLocationFilterCheckDeltaZ_Setup(float a_first, float a_second)
+void FindTriangleForLocationFilterCheckDeltaZ::FindTriangleForLocationFilterCheckDeltaZ_Setup(float a_first, float a_second)
 {
-	m_first = a_first;
-	m_second = a_second;
+	fMaxDistAbove = a_first;
+	fMaxDistBelow = a_second;
 }
 }   // namespace ns_FindTriangleForLocationFilterCheckDeltaZ_Setup
 
 // @f4 0x140df3fd0
 namespace ns_IMovementState_ShouldDecelerateToStop {
-struct Object;
+struct IMovementState;
 
-struct Object
+struct IMovementState
 {
     virtual void vf0();
     virtual void vf1();
@@ -9373,7 +9373,7 @@ struct Object
 };
 
 
-void IMovementState_ShouldDecelerateToStop(Object* apArg1)
+void IMovementState_ShouldDecelerateToStop(IMovementState* apArg1)
 {
     apArg1->vf28();
 }
@@ -9418,16 +9418,16 @@ void Actor_ShouldHandleEquipNow(void)
 
 // @f4 0x140df4010
 namespace ns_ActorUtils_ArmorRatingVisitor_ShouldProcess {
-struct Cls {
+struct ArmorRatingVisitor {
     uint8_t unk00[0x28];
-    void** data;
+    void** FoundArmorA_pBuffer;
     uint8_t unk30[0x8];
-    uint32_t count;
+    uint32_t FoundArmorA_iSize;
 };
 
-extern "C" bool ActorUtils_ArmorRatingVisitor_ShouldProcess(Cls* self, void* value)
+extern "C" bool ActorUtils_ArmorRatingVisitor_ShouldProcess(ArmorRatingVisitor* self, void* value)
 {
-    uint32_t count = self->count;
+    uint32_t count = self->FoundArmorA_iSize;
     uint32_t idx = 0xFFFFFFFF;
     uint32_t i = 0;
     if (count != 0) {
@@ -9436,7 +9436,7 @@ extern "C" bool ActorUtils_ArmorRatingVisitor_ShouldProcess(Cls* self, void* val
             if (idx != 0xFFFFFFFF) {
                 break;
             }
-            if (*(void**)((uint8_t*)self->data + offset) == value) {
+            if (*(void**)((uint8_t*)self->FoundArmorA_pBuffer + offset) == value) {
                 idx = i;
             }
             ++i;
@@ -10707,16 +10707,16 @@ int AddPackagesToListFunc_VisitPackage(Container* object, void* value)
 namespace ns_QualifyAsCurrentPackage_VisitPackage {
 extern "C" bool TESPackage_QualifyAsCurrentPackage(void* self, void* arg);
 
-struct QualifyAsCurrentPackage_VisitPackage_Struct {
+struct QualifyAsCurrentPackage {
     uint64_t unk00;
-    void* unk08;
-    void* unk10;
+    void* pActor;
+    void* pResult;
 };
 
-extern "C" int32_t QualifyAsCurrentPackage_VisitPackage(QualifyAsCurrentPackage_VisitPackage_Struct* self, void* arg)
+extern "C" int32_t QualifyAsCurrentPackage_VisitPackage(QualifyAsCurrentPackage* self, void* arg)
 {
-    if (arg != nullptr && TESPackage_QualifyAsCurrentPackage(arg, self->unk08)) {
-        self->unk10 = arg;
+    if (arg != nullptr && TESPackage_QualifyAsCurrentPackage(arg, self->pActor)) {
+        self->pResult = arg;
         return 0;
     }
     return 1;

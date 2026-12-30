@@ -13,7 +13,7 @@ struct ListNode {
 extern ListNode* hkTrackerTypeInit_s_initLinkedList;
 
 // A visitor; slot 6 is called for every item.
-struct Visitor {
+struct hkMemoryTracker {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -24,7 +24,7 @@ struct Visitor {
 };
 
 // Call `visitor` for every item of the global list.
-void hkTrackerTypeInit_registerTypes(Visitor* visitor)
+void hkTrackerTypeInit_registerTypes(hkMemoryTracker* visitor)
 {
     for (ListNode* node = hkTrackerTypeInit_s_initLinkedList; node != NULL; node = node->next)
     {

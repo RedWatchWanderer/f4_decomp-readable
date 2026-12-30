@@ -15,19 +15,19 @@ void* hkClassMemberAccessor_ctor_hkClassMember(void* apArg1)
 
 // @f4 0x141938940
 namespace ns_hkClassMemberAccessor_ctor_hkVariant {
-struct Object;
+struct hkVariant;
 
-struct Object
+struct hkVariant
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_object; // +0x0
+    void* m_class; // +0x8
 };
 
 void hkClassMemberAccessor_connect_hkClass(void*, void*, void*, void*);
 
-void* hkClassMemberAccessor_ctor_hkVariant(void* apArg1, Object* apArg2, void* apArg3)
+void* hkClassMemberAccessor_ctor_hkVariant(void* apArg1, hkVariant* apArg2, void* apArg3)
 {
-    hkClassMemberAccessor_connect_hkClass(apArg1, apArg2->m0, apArg2->m8, apArg3);
+    hkClassMemberAccessor_connect_hkClass(apArg1, apArg2->m_object, apArg2->m_class, apArg3);
     return apArg1;
 }
 }   // namespace ns_hkClassMemberAccessor_ctor_hkVariant
@@ -117,37 +117,37 @@ void* hkClassMemberAccessor_getAddress::getPtr() const
 
 // @f4 0x1419389e0
 namespace ns_hkClassMemberAccessor_asPointer {
-struct PointerArray {
-    void** data;
+struct hkClassMemberAccessor {
+    void** m_address;
 };
 
-void** hkClassMemberAccessor_asPointer(const PointerArray* array, int index)
+void** hkClassMemberAccessor_asPointer(const hkClassMemberAccessor* array, int index)
 {
-    return array->data + index;
+    return array->m_address + index;
 }
 }   // namespace ns_hkClassMemberAccessor_asPointer
 
 // @f4 0x141938a00
 namespace ns_hkClassMemberAccessor_asCstring {
-struct PointerArray {
-    void** data;
+struct hkClassMemberAccessor {
+    void** m_address;
 };
 
-void** hkClassMemberAccessor_asCstring(const PointerArray* array, int index)
+void** hkClassMemberAccessor_asCstring(const hkClassMemberAccessor* array, int index)
 {
-    return array->data + index;
+    return array->m_address + index;
 }
 }   // namespace ns_hkClassMemberAccessor_asCstring
 
 // @f4 0x141938a20
 namespace ns_hkClassMemberAccessor_asStringPtr {
-struct PointerArray {
-    void** data;
+struct hkClassMemberAccessor {
+    void** m_address;
 };
 
-void** hkClassMemberAccessor_asStringPtr(const PointerArray* array, int index)
+void** hkClassMemberAccessor_asStringPtr(const hkClassMemberAccessor* array, int index)
 {
-    return array->data + index;
+    return array->m_address + index;
 }
 }   // namespace ns_hkClassMemberAccessor_asStringPtr
 
@@ -225,37 +225,37 @@ unsigned int& hkClassMemberAccessor::asUint32(int index) const
 
 // @f4 0x141938ad0
 namespace ns_hkClassMemberAccessor_asInt64 {
-struct PointerArray {
-    void** data;
+struct hkClassMemberAccessor {
+    void** m_address;
 };
 
-void** hkClassMemberAccessor_asInt64(const PointerArray* array, int index)
+void** hkClassMemberAccessor_asInt64(const hkClassMemberAccessor* array, int index)
 {
-    return array->data + index;
+    return array->m_address + index;
 }
 }   // namespace ns_hkClassMemberAccessor_asInt64
 
 // @f4 0x141938af0
 namespace ns_hkClassMemberAccessor_asUint64 {
-struct PointerArray {
-    void** data;
+struct hkClassMemberAccessor {
+    void** m_address;
 };
 
-void** hkClassMemberAccessor_asUint64(const PointerArray* array, int index)
+void** hkClassMemberAccessor_asUint64(const hkClassMemberAccessor* array, int index)
 {
-    return array->data + index;
+    return array->m_address + index;
 }
 }   // namespace ns_hkClassMemberAccessor_asUint64
 
 // @f4 0x141938b10
 namespace ns_hkClassMemberAccessor_asUlong {
-struct PointerArray {
-    void** data;
+struct hkClassMemberAccessor {
+    void** m_address;
 };
 
-void** hkClassMemberAccessor_asUlong(const PointerArray* array, int index)
+void** hkClassMemberAccessor_asUlong(const hkClassMemberAccessor* array, int index)
 {
-    return array->data + index;
+    return array->m_address + index;
 }
 }   // namespace ns_hkClassMemberAccessor_asUlong
 
@@ -298,14 +298,14 @@ unsigned char& hkClassMemberAccessor_asUint8(void* self, int index)
 
 // @f4 0x141938b90
 namespace ns_hkClassMemberAccessor_asSimpleArray {
-struct Table
+struct hkClassMemberAccessor
 {
-    void* data;
+    void* m_address;
 };
 
-void* hkClassMemberAccessor_asSimpleArray(Table* table, int32_t index)
+void* hkClassMemberAccessor_asSimpleArray(hkClassMemberAccessor* table, int32_t index)
 {
-    return (uint8_t*)table->data + (int64_t)index * 16;
+    return (uint8_t*)table->m_address + (int64_t)index * 16;
 }
 }   // namespace ns_hkClassMemberAccessor_asSimpleArray
 
@@ -321,27 +321,27 @@ void* hkClassMemberAccessor_asHomogeneousArray(const Container* container, int i
 
 // @f4 0x141938bd0
 namespace ns_hkClassMemberAccessor_asVariant {
-struct Table
+struct hkClassMemberAccessor
 {
-    void* data;
+    void* m_address;
 };
 
-void* hkClassMemberAccessor_asVariant(Table* table, int32_t index)
+void* hkClassMemberAccessor_asVariant(hkClassMemberAccessor* table, int32_t index)
 {
-    return (uint8_t*)table->data + (int64_t)index * 16;
+    return (uint8_t*)table->m_address + (int64_t)index * 16;
 }
 }   // namespace ns_hkClassMemberAccessor_asVariant
 
 // @f4 0x141938bf0
 namespace ns_hkClassMemberAccessor_asVector4 {
-struct Table
+struct hkClassMemberAccessor
 {
-    void* data;
+    void* m_address;
 };
 
-void* hkClassMemberAccessor_asVector4(Table* table, int32_t index)
+void* hkClassMemberAccessor_asVector4(hkClassMemberAccessor* table, int32_t index)
 {
-    return (uint8_t*)table->data + (int64_t)index * 16;
+    return (uint8_t*)table->m_address + (int64_t)index * 16;
 }
 }   // namespace ns_hkClassMemberAccessor_asVector4
 
@@ -436,20 +436,20 @@ namespace ns_hkClassMemberAccessor_member {
 // addr: 0x141938c70
 // src: FUN
 
-struct ClassMemberAccessor {
-    void* address;
-    const void* member;
+struct hkClassMemberAccessor {
+    void* m_address;
+    const void* m_member;
 };
 
 const void* hkClassMember_getStructClass(const void* member);
-void hkClassMemberAccessor_ctor_hkClass(ClassMemberAccessor* out, void* address, const void* structClass, const char* name);
+void hkClassMemberAccessor_ctor_hkClass(hkClassMemberAccessor* out, void* address, const void* structClass, const char* name);
 
-ClassMemberAccessor* hkClassMemberAccessor_member(
-    const ClassMemberAccessor* self,
-    ClassMemberAccessor* out,
+hkClassMemberAccessor* hkClassMemberAccessor_member(
+    const hkClassMemberAccessor* self,
+    hkClassMemberAccessor* out,
     const char* name)
 {
-    hkClassMemberAccessor_ctor_hkClass(out, self->address, hkClassMember_getStructClass(self->member), name);
+    hkClassMemberAccessor_ctor_hkClass(out, self->m_address, hkClassMember_getStructClass(self->m_member), name);
     return out;
 }
 }   // namespace ns_hkClassMemberAccessor_member
@@ -475,94 +475,94 @@ void* hkClassMemberAccessor_object(SourceObject* holder, void* dest)
 
 // @f4 0x141938d00
 namespace ns_hkClassMemberAccessor_connect_hkClassMember {
-struct Holder
+struct hkClassMemberAccessor
 {
-    void* data;
-    void* owner;
+    void* m_address;
+    void* m_member;
 };
 
-struct Owner
+struct hkClassMember
 {
     uint8_t unk00[0x1e];
-    uint16_t offset;
+    uint16_t m_offset;
 };
 
-void hkClassMemberAccessor_connect_hkClassMember(Holder* holder, uint64_t base, Owner* owner)
+void hkClassMemberAccessor_connect_hkClassMember(hkClassMemberAccessor* holder, uint64_t base, hkClassMember* owner)
 {
-    uint64_t offset = owner->offset;
-    holder->owner = owner;
-    holder->data = (void*)(base + offset);
+    uint64_t offset = owner->m_offset;
+    holder->m_member = owner;
+    holder->m_address = (void*)(base + offset);
 }
 }   // namespace ns_hkClassMemberAccessor_connect_hkClassMember
 
 // @f4 0x141938d20
 namespace ns_hkClassMemberAccessor_connect_hkClass {
-struct Result
+struct hkClassMemberAccessor
 {
-    void* data;
-    void* object;
+    void* m_address;
+    void* m_member;
 };
 
-struct SourceObject
+struct hkClassMember
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name;
+    uint64_t m_class;
+    uint64_t m_enum;
     uint32_t unk18;
-    uint16_t unk1c;
-    uint16_t offset;
+    uint16_t m_flags;
+    uint16_t m_offset;
 };
 
-SourceObject* hkClass_getMemberByName(void* arg3, void* arg4);
+hkClassMember* hkClass_getMemberByName(void* arg3, void* arg4);
 
-void hkClassMemberAccessor_connect_hkClass(Result* result, uint8_t* base, void* klass, void* memberName)
+void hkClassMemberAccessor_connect_hkClass(hkClassMemberAccessor* result, uint8_t* base, void* klass, void* memberName)
 {
-    result->data = 0;
-    SourceObject* source = hkClass_getMemberByName(klass, memberName);
-    result->object = source;
+    result->m_address = 0;
+    hkClassMember* source = hkClass_getMemberByName(klass, memberName);
+    result->m_member = source;
     if (source != 0)
-        result->data = base + source->offset;
+        result->m_address = base + source->m_offset;
 }
 }   // namespace ns_hkClassMemberAccessor_connect_hkClass
 
 // @f4 0x141938d70
 namespace ns_hkClassAccessor_ctor_hkClass {
-struct Object;
+struct hkClassAccessor;
 
-struct Object
+struct hkClassAccessor
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_variant_m_object; // +0x0
+    void* m_variant_m_class; // +0x8
 };
 
 
-Object* hkClassAccessor_ctor_hkClass(Object* apArg1, void* apArg2, void* apArg3)
+hkClassAccessor* hkClassAccessor_ctor_hkClass(hkClassAccessor* apArg1, void* apArg2, void* apArg3)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3;
+    apArg1->m_variant_m_object = apArg2;
+    apArg1->m_variant_m_class = apArg3;
     return apArg1;
 }
 }   // namespace ns_hkClassAccessor_ctor_hkClass
 
 // @f4 0x141938d90
 namespace ns_hkClassAccessor_ctor_hkVariant {
-struct Object;
-struct Object2;
+struct hkVariant;
+struct hkClassAccessor;
 
-struct Object
+struct hkVariant
 {
     void* m0; // +0x0
     void* m8; // +0x8
 };
 
-struct Object2
+struct hkClassAccessor
 {
     void* m0; // +0x0
     void* m8; // +0x8
 };
 
 
-Object2* hkClassAccessor_ctor_hkVariant(Object2* apArg1, Object* apArg2)
+hkClassAccessor* hkClassAccessor_ctor_hkVariant(hkClassAccessor* apArg1, hkVariant* apArg2)
 {
     apArg1->m0 = apArg2->m0;
     apArg1->m8 = apArg2->m8;

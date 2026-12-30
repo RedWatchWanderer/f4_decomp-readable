@@ -234,20 +234,20 @@ struct MessageQueue
     BSTArrayBase base;
 };
 
-struct DecalManager
+struct BGSDecalManager
 {
     uint8_t unk000[0x80];
     const void* const* vtable;
     uint8_t unk088[0x2078];
-    void* unk2100;
+    void* PendingSkinnedDecalAttachQueue_pLLQueue;
     uint8_t unk2108[0x78];
-    MessageQueue queue;
+    MessageQueue DecalEmitterA;
     uint8_t unk21a8[0x10];
     uint8_t unk21b8[0x10];
     uint8_t unk21c8[0x10];
 };
 
-void BGSDecalManager_dtor(DecalManager* manager)
+void BGSDecalManager_dtor(BGSDecalManager* manager)
 {
     BGSDecalManager_RemoveAllDecals_bool(manager, 0);
 
@@ -272,7 +272,7 @@ void BGSDecalManager_dtor(DecalManager* manager)
     BSTArrayBase_dtor(&queue->base);
     BSTArrayHeapAllocator_dtor(queue);
 
-    manager->unk2100 = 0;
+    manager->PendingSkinnedDecalAttachQueue_pLLQueue = 0;
     manager->vtable = BSTMessageQueue_BGSDecalManager_PendingSkinnedDecal_vftable;
     BSTSingletonSDMBase_pinstanceS_BGSDecalManager = 0;
 }
@@ -555,27 +555,27 @@ struct Table
     char data[0x20];
 };
 
-struct Object
+struct BGSDecalManager
 {
     char pad00[4];
-    uint32_t first;                 // 0x04
-    uint32_t second;                // 0x08
+    uint32_t uiDecalsThisFrame;                 // 0x04
+    uint32_t uiSkinnedDecalsThisFrame;                // 0x08
     char pad0c[0x2180 - 0x0c];
-    Table table;          // 0x2180
+    Table DecalEmitterA;          // 0x2180
 };
 
-void BSTArray_ConditionalRemove_lambda_71b4343a(Table* table, Object** out, bool flag) throw();
-void BGSDecalManager_UpdateDecalNodeA(Object* self) throw();
+void BSTArray_ConditionalRemove_lambda_71b4343a(Table* table, BGSDecalManager** out, bool flag) throw();
+void BGSDecalManager_UpdateDecalNodeA(BGSDecalManager* self) throw();
 
-inline void Reset(Object* self)
+inline void Reset(BGSDecalManager* self)
 {
-    self->first = 0;
-    self->second = 0;
-    Object* result;
-    BSTArray_ConditionalRemove_lambda_71b4343a(&self->table, &result, true);
+    self->uiDecalsThisFrame = 0;
+    self->uiSkinnedDecalsThisFrame = 0;
+    BGSDecalManager* result;
+    BSTArray_ConditionalRemove_lambda_71b4343a(&self->DecalEmitterA, &result, true);
 }
 
-void BGSDecalManager_UpdateDecals(Object* self)
+void BGSDecalManager_UpdateDecals(BGSDecalManager* self)
 {
     Reset(self);
     BGSDecalManager_UpdateDecalNodeA(self);
@@ -739,13 +739,13 @@ void BGSDecalManager_RemoveDecal_bool()
 
 // @f4 0x140181c20
 namespace ns_BGSDecalManager_RemoveStaticDecalsIntersecting {
-struct Reference;
+struct TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, Reference* reference);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, TESObjectREFR* reference);
 void* TESObjectREFR_GetMultiBound(uint32_t* handle);
 
-struct Reference
+struct TESObjectREFR
 {
     virtual void unk00(), unk08(), unk10(), unk18(), unk20(), unk28(), unk30(), unk38();
     virtual void unk40(), unk48(), unk50(), unk58(), unk60(), unk68(), unk70(), unk78();
@@ -767,18 +767,18 @@ struct Reference
     virtual void unk440(), unk448(), unk450(), unk458();
     virtual void* unk460();
     uint8_t padding[0x20];
-    uint32_t handleBits;
+    uint32_t m_uiRefCount;
 };
 
 struct Holder
 {
-    Reference* reference;
+    TESObjectREFR* reference;
 };
 
-struct Owner
+struct BGSDecalManager
 {
     uint8_t unk00[0x21b8];
-    void* unk21b8;
+    void* kDecalA_pBuffer;
 };
 
 struct HandlePair
@@ -789,11 +789,11 @@ struct HandlePair
 
 void BSTArray_ConditionalRemove_lambda_b048149b(void* component, HandlePair* pair, bool flag);
 
-void BGSDecalManager_RemoveStaticDecalsIntersecting(Owner* owner, Holder* holder)
+void BGSDecalManager_RemoveStaticDecalsIntersecting(BGSDecalManager* owner, Holder* holder)
 {
-    Reference* ref = holder->reference;
+    TESObjectREFR* ref = holder->reference;
     uint32_t handle;
-    if (ref != 0 && (ref->handleBits & 0x3ff) == 0)
+    if (ref != 0 && (ref->m_uiRefCount & 0x3ff) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&handle, ref);
@@ -802,7 +802,7 @@ void BGSDecalManager_RemoveStaticDecalsIntersecting(Owner* owner, Holder* holder
     pair.first = TESObjectREFR_GetMultiBound(&handle);
     pair.second = holder->reference->unk460();
 
-    BSTArray_ConditionalRemove_lambda_b048149b(&owner->unk21b8, &pair, true);
+    BSTArray_ConditionalRemove_lambda_b048149b(&owner->kDecalA_pBuffer, &pair, true);
 }
 }   // namespace ns_BGSDecalManager_RemoveStaticDecalsIntersecting
 
@@ -1096,7 +1096,7 @@ void BGSDecalManager::RemoveAllDecalsFrom3D(const BSGeometry* apGeom)
 // @f4 0x140181ee0
 namespace ns_BGSDecalManager_RemoveAllDecalsFromCell {
 struct Local8;
-struct Object;
+struct BGSDecalManager;
 
 struct Local8
 {
@@ -1118,27 +1118,27 @@ struct Member21d8_Object
 	char data[0x8];
 };
 
-struct Object
+struct BGSDecalManager
 {
 	char pad00[0x2180];
-	Member2180_Object k2180;
-	Member21b8_Object k21b8;
-	Member21d8_Object k21d8;
+	Member2180_Object DecalEmitterA;
+	Member21b8_Object kDecalA;
+	Member21d8_Object kPermanentDecalA;
 };
 
 void BSTArray_ConditionalRemove_lambda_c8617226(void*, void*, unsigned char);
 void BSTArray_ConditionalRemove_lambda_1a4c5243(void*, void*, unsigned char);
 void BSTArray_ConditionalRemove_lambda_5b5d2d1a(void*, void*, unsigned char);
 
-void BGSDecalManager_RemoveAllDecalsFromCell(Object* apThis, unsigned __int64 auiArg1)
+void BGSDecalManager_RemoveAllDecalsFromCell(BGSDecalManager* apThis, unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
 	kLocal8.p0 = &auiArg1;
-	BSTArray_ConditionalRemove_lambda_c8617226(&apThis->k21b8, &kLocal8, 1);
+	BSTArray_ConditionalRemove_lambda_c8617226(&apThis->kDecalA, &kLocal8, 1);
 	kLocal8.p0 = &auiArg1;
-	BSTArray_ConditionalRemove_lambda_1a4c5243(&apThis->k21d8, &kLocal8, 1);
+	BSTArray_ConditionalRemove_lambda_1a4c5243(&apThis->kPermanentDecalA, &kLocal8, 1);
 	kLocal8.p0 = &auiArg1;
-	BSTArray_ConditionalRemove_lambda_5b5d2d1a(&apThis->k2180, &kLocal8, 1);
+	BSTArray_ConditionalRemove_lambda_5b5d2d1a(&apThis->DecalEmitterA, &kLocal8, 1);
 }
 }   // namespace ns_BGSDecalManager_RemoveAllDecalsFromCell
 
@@ -1149,18 +1149,18 @@ struct Item;
 int BGSDecalNode_GetOldestSkinnedDecalCreationFrameIndex(Item* item, uint32_t* key);
 void BGSDecalNode_FadeSkinnedDecalAtIndex(Item* item, int value);
 
-struct Owner {
+struct BGSDecalManager {
     char pad[0x2198];
-    Item** data;
-    uint32_t capacity;
+    Item** DecalNodeA_pBuffer;
+    uint32_t DecalNodeA_iAllocSize;
     uint32_t pad2;
-    uint32_t size;
+    uint32_t DecalNodeA_iSize;
 
-    Item** begin() { return size == 0 ? 0 : data; }
-    Item** end() { return size == 0 ? 0 : data + size; }
+    Item** begin() { return DecalNodeA_iSize == 0 ? 0 : DecalNodeA_pBuffer; }
+    Item** end() { return DecalNodeA_iSize == 0 ? 0 : DecalNodeA_pBuffer + DecalNodeA_iSize; }
 };
 
-void BGSDecalManager_FadeOldestSkinnedDecal(Owner* self) {
+void BGSDecalManager_FadeOldestSkinnedDecal(BGSDecalManager* self) {
     Item* best = 0;
     int bestValue = 0;
     uint32_t bestKey = 0xffffffff;
@@ -1182,9 +1182,9 @@ void BGSDecalManager_FadeOldestSkinnedDecal(Owner* self) {
 
 // @f4 0x140182510
 namespace ns_BGSDecalManager_IsValidDecalImpact {
-struct BGSDecalManager_IsValidDecalImpact_Struct {
+struct TESObjectREFR {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -1195,32 +1195,32 @@ struct BGSDecalManager_IsValidDecalImpact_Struct {
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t data_pObjectReference;
 };
 
-extern "C" bool BGSDecalManager_IsValidDecalImpact(BGSDecalManager_IsValidDecalImpact_Struct* self)
+extern "C" bool BGSDecalManager_IsValidDecalImpact(TESObjectREFR* self)
 {
-    uint8_t result = reinterpret_cast<uint8_t (*)(BGSDecalManager_IsValidDecalImpact_Struct*)>(
+    uint8_t result = reinterpret_cast<uint8_t (*)(TESObjectREFR*)>(
         *reinterpret_cast<uint64_t*>(self->unk00 + 0x188))(self);
     bool flag = (result == 0);
     if (flag) {
-        uint8_t* ptr = reinterpret_cast<uint8_t*>(self->unkE0);
+        uint8_t* ptr = reinterpret_cast<uint8_t*>(self->data_pObjectReference);
         uint32_t value = ptr[0x1A];
         if (value == 0x2D || value == 0x33) {
             flag = false;
@@ -1744,12 +1744,12 @@ void BGSDecalManager::UpdateDecalNodeA()
 namespace ns_BGSDecalManager_FindDecal {
 // src: PC_PDB_2019 0x1401829a0
 
-struct BSTempEffectD {
+struct BSTempEffect {
     virtual void Unk0();
     virtual void Destroy();
     volatile long refCount;
     uint8_t pad0[0x1c];
-    uint32_t effectID;
+    uint32_t uiEffectID;
 
     void IncRefCount() { _InterlockedIncrement(&refCount); }
     void DecRefCount() {
@@ -1759,9 +1759,9 @@ struct BSTempEffectD {
 };
 
 struct NiPointerD {
-    BSTempEffectD* m_pObject;
-    NiPointerD& operator=(BSTempEffectD* object) {
-        BSTempEffectD* previous = m_pObject;
+    BSTempEffect* m_pObject;
+    NiPointerD& operator=(BSTempEffect* object) {
+        BSTempEffect* previous = m_pObject;
         if (previous != object) {
             if (object) object->IncRefCount();
             m_pObject = object;
@@ -1772,13 +1772,13 @@ struct NiPointerD {
 };
 
 struct ArrayD {
-    BSTempEffectD** data;
+    BSTempEffect** data;
     uint8_t pad0[8];
     uint32_t count;
     uint8_t pad1[4];
 };
 
-struct BGSDecalManagerD {
+struct BGSDecalManager {
     uint8_t pad0[0x21b8];
     ArrayD kDecalA;
     uint32_t uiNextDecalWriteIdx;
@@ -1786,14 +1786,14 @@ struct BGSDecalManagerD {
     ArrayD kPermanentDecalA;
 };
 
-bool FindDecal(BGSDecalManagerD* self, NiPointerD& arTempEffect, unsigned int uiEffectID, bool abPermanent)
+bool FindDecal(BGSDecalManager* self, NiPointerD& arTempEffect, unsigned int uiEffectID, bool abPermanent)
 {
     ArrayD* arr = abPermanent ? &self->kPermanentDecalA : &self->kDecalA;
     uint32_t i = 0;
     bool found = false;
     for (; i < arr->count && !found; ++i) {
-        BSTempEffectD* p = self->kPermanentDecalA.data[i];
-        if (p->effectID == uiEffectID) {
+        BSTempEffect* p = self->kPermanentDecalA.data[i];
+        if (p->uiEffectID == uiEffectID) {
             arTempEffect = p;
             found = true;
         }
@@ -2203,28 +2203,28 @@ void BGSDecalManager::UpdateDecalLighting(NiAVObject& arAVObject, unsigned short
 
 // @f4 0x140182d90
 namespace ns_BGSDecalEmitter_ctor {
-struct BGSDecalEmitter_ctor_Struct {
-    uint32_t unk00;
-    uint8_t unk04;
+struct BGSDecalEmitter {
+    uint32_t iDecalsToEmit;
+    uint8_t bFinished;
     uint8_t unk05;
     uint16_t unk06;
-    void* unk08;
-    void* unk10;
+    void* pDecalImpactData;
+    void* spParticleData;
 };
 
-extern "C" BGSDecalEmitter_ctor_Struct* BGSDecalEmitter_ctor(BGSDecalEmitter_ctor_Struct* self, void* src_ptr, void* r8_ptr, uint32_t r9_val)
+extern "C" BGSDecalEmitter* BGSDecalEmitter_ctor(BGSDecalEmitter* self, void* src_ptr, void* r8_ptr, uint32_t r9_val)
 {
-    self->unk10 = nullptr;
+    self->spParticleData = nullptr;
 
     if (src_ptr != nullptr)
     {
         _InterlockedIncrement((long*)((uint8_t*)src_ptr + 8));
-        self->unk10 = src_ptr;
+        self->spParticleData = src_ptr;
     }
 
-    self->unk08 = r8_ptr;
-    self->unk00 = r9_val;
-    self->unk04 = 0;
+    self->pDecalImpactData = r8_ptr;
+    self->iDecalsToEmit = r9_val;
+    self->bFinished = 0;
 
     return self;
 }
@@ -2534,20 +2534,20 @@ public:
     virtual const NiRTTI* GetRTTI() const;
 };
 
-class RenderPassTarget : public NiObject
+class BSLightingShaderProperty : public NiObject
 {
 public:
     uint8_t unk08[0xda];
-    uint16_t passIndex;
+    uint16_t uiStencilRef;
 };
 
 struct VisitedObject
 {
     uint8_t unk000[0x138];
-    RenderPassTarget* target;
+    BSLightingShaderProperty* target;
 };
 
-void BSLightingShaderProperty_UpdateStencilRef(RenderPassTarget* target, uint16_t passIndex);
+void BSLightingShaderProperty_UpdateStencilRef(BSLightingShaderProperty* target, uint16_t passIndex);
 
 inline bool IsExactKindOf(const NiRTTI& rtti, const NiObject* object)
 {
@@ -2566,10 +2566,10 @@ struct SetPassIndexVisitor
 
 int SetPassIndexVisitor::BGSDecalManager_lambda_09e6c714_operator_call(VisitedObject* object)
 {
-    RenderPassTarget* target = object->target;
-    if (IsExactKindOf(BSLightingShaderProperty_ms_RTTI, target) && target->passIndex != *passIndex)
+    BSLightingShaderProperty* target = object->target;
+    if (IsExactKindOf(BSLightingShaderProperty_ms_RTTI, target) && target->uiStencilRef != *passIndex)
     {
-        target->passIndex = *passIndex;
+        target->uiStencilRef = *passIndex;
         BSLightingShaderProperty_UpdateStencilRef(target, *passIndex);
     }
     return 0;
@@ -2773,19 +2773,19 @@ bool BGSDecalManager_lambda_e22655ed_helper_func_cdecl(void* const& item)
 
 // @f4 0x140184160
 namespace ns_BSTArray_Add_BSTempEffect {
-struct RefCounted {
+struct BSTempEffectScreenSpaceDecal {
     void* field_00;
     unsigned int refCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(BSTempEffectScreenSpaceDecal* source) : object(source)
     {
         if (object) {
             _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
         }
     }
-    RefCounted* object;
+    BSTempEffectScreenSpaceDecal* object;
 };
 
 struct RefArray {
@@ -2794,7 +2794,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_BSTempEffect(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_BSTempEffect(RefArray* array, BSTempEffectScreenSpaceDecal* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -2887,17 +2887,17 @@ public:
 };
 
 // The decal being placed, compared against the existing ones (names assumed).
-struct DecalQuery
+struct DECAL_CREATION_DATA
 {
     unsigned char aucUnknown00[0x30];   // +0x00
     __m128 kPosition;                   // +0x30
     unsigned char aucUnknown40[0x4c];   // +0x40
-    float fWidth;                       // +0x8c
-    float fHeight;                      // +0x90
+    float fDecalWidth;                       // +0x8c
+    float fDecalHeight;                      // +0x90
     unsigned char aucUnknown94[0x24];   // +0x94
-    float fSpacing;                     // +0xb8
+    float fPlacementRadius;                     // +0xb8
     unsigned char aucUnknownBC[0x24];   // +0xbc
-    bool bHasSubTextures;               // +0xe0
+    bool bDynamic;               // +0xe0
 };
 
 struct DecalOverlapLambda;
@@ -2908,7 +2908,7 @@ struct DecalOverlapLambda
 {
     BSContainer::ForEachResult operator()(BSTempEffect* apEffect) const { return BGSDecalManager_lambda_021bdc3a_operator_call(this, apEffect); }
 
-    const DecalQuery* pQuery;   // +0x00
+    const DECAL_CREATION_DATA* pQuery;   // +0x00
     bool* pbCanPlace;           // +0x08
 };
 
@@ -2966,17 +2966,17 @@ static BSContainer::ForEachResult BGSDecalManager_lambda_021bdc3a_operator_call(
     const DecalPlacement* pPlacement = apEffect->pPlacement;
     if (pPlacement)
     {
-        const DecalQuery* pQuery = apLambda->pQuery;
-        if ((pPlacement->usSubTextures > 0) == pQuery->bHasSubTextures)
+        const DECAL_CREATION_DATA* pQuery = apLambda->pQuery;
+        if ((pPlacement->usSubTextures > 0) == pQuery->bDynamic)
         {
             const float fExtent = pPlacement->fWidth > pPlacement->fHeight ? pPlacement->fWidth : pPlacement->fHeight;
             __m128 kDelta = _mm_sub_ps(pQuery->kPosition, pPlacement->kPosition);
             kDelta = _mm_mul_ps(kDelta, kDelta);
             float afDelta[4];
             _mm_storeu_ps(afDelta, kDelta);
-            const float fQueryExtent = pQuery->fWidth > pQuery->fHeight ? pQuery->fWidth : pQuery->fHeight;
+            const float fQueryExtent = pQuery->fDecalWidth > pQuery->fDecalHeight ? pQuery->fDecalWidth : pQuery->fDecalHeight;
             const float fReach = fQueryExtent + fExtent;
-            const float fLimit = fReach * fReach / pQuery->fSpacing;
+            const float fLimit = fReach * fReach / pQuery->fPlacementRadius;
             if (!(afDelta[1] + afDelta[0] + afDelta[2] > fLimit))
             {
                 *apLambda->pbCanPlace = false;
@@ -3166,9 +3166,9 @@ class Unknown_Node;
 class Unknown_Leaf;
 
 // A scene-graph object: slot 4 returns it as a node with children, slot 8 as a leaf.
-class Unknown_Object {
+class NiAVObject {
 public:
-    virtual ~Unknown_Object();
+    virtual ~NiAVObject();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -3180,7 +3180,7 @@ public:
 };
 
 typedef unsigned short ChildCount;
-typedef Unknown_Object* ChildPointer;
+typedef NiAVObject* ChildPointer;
 
 // A node with an array of children and a 16-bit child count.
 class Unknown_Node {
@@ -3231,7 +3231,7 @@ public:
 int BGSDecalManager_lambda_09e6c714_operator_call(void* context, Unknown_Leaf* leaf);
 
 // Visits every leaf under object; stops as soon as a visit returns 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(Unknown_Object* object, void* context)
+int BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(NiAVObject* object, void* context)
 {
     int result = 0;
     if (object) {
@@ -3243,7 +3243,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(Unknown_Object* object,
             if (node) {
                 unsigned int count = node->unk132;
                 for (unsigned int i = 0; i < count && result != 1; ++i) {
-                    Unknown_Object* child = node->unk128[i];
+                    NiAVObject* child = node->unk128[i];
                     result = BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(child, context);
                 }
             }
@@ -3259,7 +3259,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -3274,7 +3274,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -3283,7 +3283,7 @@ struct Node {
 int BGSDecalManager_lambda_25264f67_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_25264f67(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_25264f67(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -3294,7 +3294,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_25264f67(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_25264f67(child, visitor);
             }
         }
@@ -3551,7 +3551,7 @@ Setting::Setting(void* a2, uint32_t a3)
 namespace ns_BSMultiBoundAABB_ctor_NiPoint3 {
 struct BoundsVTable;
 
-struct __declspec(align(16)) AlignedPoint3
+struct __declspec(align(16)) NiPoint3A
 {
     Point3 position;
 };
@@ -3564,21 +3564,21 @@ struct __declspec(align(16)) MultiBoundShape
     uint32_t updateCount;
 };
 
-struct MultiBoundBox : MultiBoundShape
+struct BSMultiBoundAABB : MultiBoundShape
 {
-    AlignedPoint3 center;
-    AlignedPoint3 extent;
+    NiPoint3A Center;
+    NiPoint3A HalfExtents;
 };
 
 extern const BoundsVTable BSMultiBoundAABB_vftable;
 void BSMultiBoundShape_ctor(MultiBoundShape* bounds);
 
-MultiBoundBox* BSMultiBoundAABB_ctor_NiPoint3(MultiBoundBox* box, const Point3& center, const Point3& extent)
+BSMultiBoundAABB* BSMultiBoundAABB_ctor_NiPoint3(BSMultiBoundAABB* box, const Point3& center, const Point3& extent)
 {
     BSMultiBoundShape_ctor(box);
     box->vtable = &BSMultiBoundAABB_vftable;
-    box->center.position = center;
-    box->extent.position = extent;
+    box->Center.position = center;
+    box->HalfExtents.position = extent;
     return box;
 }
 }   // namespace ns_BSMultiBoundAABB_ctor_NiPoint3
@@ -3634,19 +3634,19 @@ BSMultiBoundOBB* BSMultiBoundOBB::BSMultiBoundOBB_ctor_NiPoint3(const NiPoint3& 
 
 // @f4 0x140185950
 namespace ns_BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal {
-struct Object;
+struct DECAL_CREATION_DATA;
 struct BSTempEffectScreenSpaceDecal;
-struct Object3;
+struct BSDFDecal;
 struct Object4;
 
-struct Object
+struct DECAL_CREATION_DATA
 {
     uint8_t pad0[0x98];
-    void* m98; // +0x98
+    void* pParentCell; // +0x98
     uint8_t pada0[0x2d];
-    unsigned char mcd; // +0xcd
+    unsigned char bPermanent; // +0xcd
     uint8_t padce[0xe];
-    float mdc; // +0xdc
+    float fDecalLifetime; // +0xdc
 };
 
 struct BSTempEffectScreenSpaceDecal
@@ -3658,10 +3658,10 @@ struct BSTempEffectScreenSpaceDecal
     Object4* m38; // +0x38
 };
 
-struct Object3
+struct BSDFDecal
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
@@ -3677,11 +3677,11 @@ extern void* BSShaderManager_St;
 void BSTempEffect_ctor_TESObjectCELL(void*, void*, float);
 void ShadowSceneNode_AddDecal(void*, void*);
 
-void* BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal(BSTempEffectScreenSpaceDecal* apThis, Object3* apDecal, Object* arDecalData)
+void* BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal(BSTempEffectScreenSpaceDecal* apThis, BSDFDecal* apDecal, DECAL_CREATION_DATA* arDecalData)
 {
-    BSTempEffect_ctor_TESObjectCELL(apThis, arDecalData->m98, arDecalData->mdc);
+    BSTempEffect_ctor_TESObjectCELL(apThis, arDecalData->pParentCell, arDecalData->fDecalLifetime);
     apThis->m0 = BSTempEffectScreenSpaceDecal_vftable;
-    apThis->m30 = arDecalData->mcd;
+    apThis->m30 = arDecalData->bPermanent;
     (&apThis->m38)[0] = 0;
     ShadowSceneNode_AddDecal(BSShaderManager_St, apDecal);
     if ((void*)apThis->m38 != (void*)apDecal)
@@ -3690,7 +3690,7 @@ void* BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal(BSTempEffectScreenSpaceD
         if (apDecal != 0)
         {
             void* value4 = apThis->m38;
-            _InterlockedIncrement((long*)&apDecal->m8);
+            _InterlockedIncrement((long*)&apDecal->m_uiRefCount);
             value5 = (Object4*)value4;
         }
         apThis->m38 = (Object4*)apDecal;
@@ -3709,7 +3709,7 @@ void* BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal(BSTempEffectScreenSpaceD
 
 // @f4 0x1401859f0
 namespace ns_BSTempEffectScreenSpaceDecal_ctor_BGSDecalManager {
-struct Object
+struct BSTempEffectScreenSpaceDecal
 {
 	void** pVtable;
 	char pad08[0x28];
@@ -3718,9 +3718,9 @@ struct Object
 	unsigned __int64 u38;
 };
 extern void* BSTempEffectScreenSpaceDecal_vftable[];
-void BSTempEffect_ctor(Object* apThis);
+void BSTempEffect_ctor(BSTempEffectScreenSpaceDecal* apThis);
 
-Object* BSTempEffectScreenSpaceDecal_ctor_BGSDecalManager(Object* apThis)
+BSTempEffectScreenSpaceDecal* BSTempEffectScreenSpaceDecal_ctor_BGSDecalManager(BSTempEffectScreenSpaceDecal* apThis)
 {
 	BSTempEffect_ctor(apThis);
 	apThis->pVtable = BSTempEffectScreenSpaceDecal_vftable;
@@ -3747,8 +3747,8 @@ public:
     float z;
 };
 // One row of a rotation.  src: reasoned (four floats, as CommonLibF4's NiMatrix3 rows)
-struct NiMatrixRow {
-    NiMatrixRow& operator=(const NiMatrixRow& row)
+struct NiPoint4 {
+    NiPoint4& operator=(const NiPoint4& row)
     {
         Set(row.x, row.y, row.z, row.w);
         return *this;
@@ -3771,7 +3771,7 @@ public:
             rows[i] = mat.rows[i];
         return *this;
     }
-    NiMatrixRow rows[3];
+    NiPoint4 rows[3];
 };
 // A colour.  src: PC_PDB_2019 (class name); layout src: modding community (Gamebryo)
 class NiColor {
@@ -3956,16 +3956,16 @@ struct CountedRef
 	RefCounted* ptr;  // 00
 };
 
-struct RefPair
+struct PendingSkinnedDecal
 {
-	RefPair* BGSDecalManager_PendingSkinnedDecal_ctor(const RefPair& a_source);
+	PendingSkinnedDecal* BGSDecalManager_PendingSkinnedDecal_ctor(const PendingSkinnedDecal& a_source);
 
 	CountedRef first;   // 00
 	CountedRef second;  // 08
 	uint32_t value;     // 10
 };
 
-RefPair* RefPair::BGSDecalManager_PendingSkinnedDecal_ctor(const RefPair& a_source)
+PendingSkinnedDecal* PendingSkinnedDecal::BGSDecalManager_PendingSkinnedDecal_ctor(const PendingSkinnedDecal& a_source)
 {
 	first.Assign(a_source.first);
 	second.Assign(a_source.second);
@@ -3992,12 +3992,12 @@ void* RemoveTempDecalNodeFunctor_ctor(void* self) { return self; }
 
 // @f4 0x140185cd0
 namespace ns_DirectX_XMMATRIX_ctor_m128 {
-struct Matrix4x4
+struct XMMATRIX
 {
     __m128 rows[4];
 };
 
-Matrix4x4* DirectX_XMMATRIX_ctor_m128(Matrix4x4* result, const __m128& source1, const __m128& source2, const __m128& source3, const __m128& source4)
+XMMATRIX* DirectX_XMMATRIX_ctor_m128(XMMATRIX* result, const __m128& source1, const __m128& source2, const __m128& source3, const __m128& source4)
 {
     result->rows[0] = source1;
     result->rows[1] = source2;
@@ -4142,19 +4142,19 @@ inline uint32_t DecRefCount(RefObj* object) {
     return count;
 }
 
-struct Elem {
+struct PendingSkinnedDecal {
     RefObj* a;
     RefObj* b;
     uint64_t pad;
 };
 
 struct Table {
-    Elem elems[128];
+    PendingSkinnedDecal elems[128];
     void BSTLocklessQueue_ObjQueueBase_dtor_BGSDecalManager();
 };
 
 void Table::BSTLocklessQueue_ObjQueueBase_dtor_BGSDecalManager() {
-    Elem* p = elems + 128;
+    PendingSkinnedDecal* p = elems + 128;
     for (int i = 127; i >= 0; --i) {
         --p;
         RefObj* o = p->b;
@@ -4168,7 +4168,7 @@ void Table::BSTLocklessQueue_ObjQueueBase_dtor_BGSDecalManager() {
 // @f4 0x1401860a0
 namespace ns_BSTempEffectScreenSpaceDecal_dtor {
 // A reference-counted object; the count sits after the vtable pointer.  src: reasoned name
-class RefObject {
+class BSDFDecal {
 public:
     virtual void Destroy();     // vtable +0
     virtual void Release();     // vtable +8
@@ -4176,10 +4176,10 @@ public:
 };
 
 // A screen-space decal effect.  src: reasoned name
-struct ScreenSpaceDecal {
+struct BSTempEffectScreenSpaceDecal {
     void* vtable;           // +0x00
     char pad08[0x30];
-    RefObject* payload;     // +0x38
+    BSDFDecal* payload;     // +0x38
 };
 
 // The decal vtable.  src: RTTI
@@ -4188,18 +4188,18 @@ extern "C" char BSTempEffectScreenSpaceDecal_vftable[];
 // The decal manager.  src: reasoned name
 extern "C" void* BSShaderManager_St;
 
-extern "C" void ShadowSceneNode_RemoveDecal(void* manager, RefObject* payload);
+extern "C" void ShadowSceneNode_RemoveDecal(void* manager, BSDFDecal* payload);
 extern "C" void BSTempEffect_dtor(void* self);
 
 // Releases the decal's payload and then destroys the base object.
-void BSTempEffectScreenSpaceDecal_dtor(ScreenSpaceDecal* self)
+void BSTempEffectScreenSpaceDecal_dtor(BSTempEffectScreenSpaceDecal* self)
 {
-    RefObject* payload = self->payload;
+    BSDFDecal* payload = self->payload;
     self->vtable = BSTempEffectScreenSpaceDecal_vftable;
     if (payload != NULL)
         ShadowSceneNode_RemoveDecal(BSShaderManager_St, payload);
 
-    RefObject* current = self->payload;
+    BSDFDecal* current = self->payload;
     if (current != NULL) {
         long count = _InterlockedDecrement(&current->refCount);
         if (count == 0)
@@ -4212,13 +4212,13 @@ void BSTempEffectScreenSpaceDecal_dtor(ScreenSpaceDecal* self)
 
 // @f4 0x140186120
 namespace ns_NiObject_dtor {
-struct Obj {
+struct NiObject {
     void* m_vt;
 };
 extern "C" char NiRefObject_vftable;
 extern "C" long NiRefObject_ms_uiObjects;
 extern "C" long __cdecl _InterlockedDecrement(long volatile*);
-void NiObject_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
+void NiObject_dtor(NiObject* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace ns_NiObject_dtor
 
 // @f4 0x140186140
@@ -4239,7 +4239,7 @@ public:
 };
 
 // Two reference-counted pointers; BGSDecalManager_PendingSkinnedDecal_dtor releases both, the second first.
-struct PointerPair
+struct PendingSkinnedDecal
 {
 	NiPointer<NiRefObject> m_first;   // 00
 	NiPointer<NiRefObject> m_second;  // 08
@@ -4247,7 +4247,7 @@ struct PointerPair
 	void BGSDecalManager_PendingSkinnedDecal_dtor();
 };
 
-void PointerPair::BGSDecalManager_PendingSkinnedDecal_dtor()
+void PendingSkinnedDecal::BGSDecalManager_PendingSkinnedDecal_dtor()
 {
 	m_second.Release();
 	m_first.Release();
@@ -5123,42 +5123,42 @@ extern void* BSShaderManager_St;
 extern const void* const BSTempEffectScreenSpaceDecal_vftable[];
 }
 
-struct RefCountedHandle
+struct BSDFDecal
 {
     virtual void unk00();
     virtual void unk08();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Object
+struct BSTempEffectScreenSpaceDecal
 {
     const void* const* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pCell;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    RefCountedHandle* effect;
+    BSDFDecal* effect;
 };
 
-void ShadowSceneNode_RemoveDecal(void* manager, RefCountedHandle* effect);
-void BSTempEffect_dtor(Object* object);
+void ShadowSceneNode_RemoveDecal(void* manager, BSDFDecal* effect);
+void BSTempEffect_dtor(BSTempEffectScreenSpaceDecal* object);
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, void* object, int mode);
 
-void* BSTempEffectScreenSpaceDecal_scalar_deleting_dtor(Object* object, uint32_t flags)
+void* BSTempEffectScreenSpaceDecal_scalar_deleting_dtor(BSTempEffectScreenSpaceDecal* object, uint32_t flags)
 {
-    RefCountedHandle* effect = object->effect;
+    BSDFDecal* effect = object->effect;
 
     object->vtable = BSTempEffectScreenSpaceDecal_vftable;
 
     if (effect)
         ShadowSceneNode_RemoveDecal(BSShaderManager_St, effect);
 
-    RefCountedHandle* handle = object->effect;
-    if (handle && _InterlockedDecrement(&handle->refCount) == 0)
+    BSDFDecal* handle = object->effect;
+    if (handle && _InterlockedDecrement(&handle->m_uiRefCount) == 0)
         handle->unk08();
 
     BSTempEffect_dtor(object);
@@ -5205,24 +5205,24 @@ void* ITempEffectFactory_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
 // @f4 0x140186dc0
 namespace ns_BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct PendingSkinnedDecal;
+struct BSTriShape;
+struct BSTempEffect;
 
-struct Object
+struct PendingSkinnedDecal
 {
-    Object3* m0; // +0x0
-    Object2* m8; // +0x8
+    BSTempEffect* m0; // +0x0
+    BSTriShape* m8; // +0x8
 };
 
-struct Object2
+struct BSTriShape
 {
     virtual void vf0();
     virtual void vf1(int);
     int m8; // +0x8
 };
 
-struct Object3
+struct BSTempEffect
 {
     virtual void vf0();
     virtual void vf1();
@@ -5235,11 +5235,11 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor(PendingSkinnedDecal* apArg1, int apArg2)
 {
     if (apArg1->m8 != 0)
     {
-        Object2* value = apArg1->m8;
+        BSTriShape* value = apArg1->m8;
         long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
         if (count0 == 0)
         {
@@ -5248,7 +5248,7 @@ void* BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor(Object* apArg1, i
     }
     if (apArg1->m0 != 0)
     {
-        Object3* value2 = apArg1->m0;
+        BSTempEffect* value2 = apArg1->m0;
         if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
         {
             value2->vf1();
@@ -5387,17 +5387,17 @@ namespace ns_BGSDecalGroup_AddDecalID {
 extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor* functor, uint32_t capacity, uint32_t itemSize);
 
-struct LocalBSTArray {
+struct BGSDecalGroup {
     uint8_t unk00[8];
-    void* data;
-    uint32_t capacity;
+    void* kDecalGroupA_pBuffer;
+    uint32_t kDecalGroupA_iAllocSize;
     uint32_t pad14;
-    uint32_t size;
+    uint32_t kDecalGroupA_iSize;
 };
 
-extern "C" void BGSDecalGroup_AddDecalID(LocalBSTArray* self, uint32_t value)
+extern "C" void BGSDecalGroup_AddDecalID(BGSDecalGroup* self, uint32_t value)
 {
-    uint32_t capacity = self->capacity;
+    uint32_t capacity = self->kDecalGroupA_iAllocSize;
     uint8_t* base = reinterpret_cast<uint8_t*>(self) + 8;
     uint32_t index;
     {
@@ -5721,31 +5721,31 @@ void BSTLocklessQueue_ObjQueueBase_FreeObject_BGSDecalManager(Object* apArg1)
 namespace ns_BSTempEffect_GetAge {
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x20.
-struct FloatValueAt20 {
+struct BSTempEffect {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    float value20;
+    uint64_t pCell;
+    float fAge;
 };
 
 // Returns the float at offset 0x20.
-float BSTempEffect_GetAge(FloatValueAt20* self)
+float BSTempEffect_GetAge(BSTempEffect* self)
 {
-    return self->value20;
+    return self->fAge;
 }
 }   // namespace ns_BSTempEffect_GetAge
 
 // @f4 0x140187460
 namespace ns_BGSImpactData_GetAlphaBlending {
-struct Flags
+struct BGSImpactData
 {
 	char pad00[0xb5];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
 };
 
-bool BGSImpactData_GetAlphaBlending(const Flags* apThis)
+bool BGSImpactData_GetAlphaBlending(const BGSImpactData* apThis)
 {
 	return apThis->ucField;
 }
@@ -5753,14 +5753,14 @@ bool BGSImpactData_GetAlphaBlending(const Flags* apThis)
 
 // @f4 0x140187470
 namespace ns_DecalData_GetAlphaBlending {
-struct Flags
+struct DecalData
 {
 	char pad00[0x1d];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
 };
 
-bool DecalData_GetAlphaBlending(const Flags* apThis)
+bool DecalData_GetAlphaBlending(const DecalData* apThis)
 {
 	return apThis->ucField;
 }
@@ -5768,31 +5768,31 @@ bool DecalData_GetAlphaBlending(const Flags* apThis)
 
 // @f4 0x140187480
 namespace ns_NiAlphaProperty_GetAlphaBlending {
-struct Object
+struct NiAlphaProperty
 {
     bool NiAlphaProperty_GetAlphaBlending() const;
 
     uint8_t unk00[0x28];
-    uint16_t flags; // 0x28
+    uint16_t m_uFlags; // 0x28
 };
 
 // Whether flag bit 0 is set.
-bool Object::NiAlphaProperty_GetAlphaBlending() const
+bool NiAlphaProperty::NiAlphaProperty_GetAlphaBlending() const
 {
-    return (flags & 1) != 0;
+    return (m_uFlags & 1) != 0;
 }
 }   // namespace ns_NiAlphaProperty_GetAlphaBlending
 
 // @f4 0x140187490
 namespace ns_BGSImpactData_GetAlphaTesting {
-struct Flags
+struct BGSImpactData
 {
 	char pad00[0xb5];
 	unsigned char ucLow : 2;
 	unsigned char ucField : 1;
 };
 
-bool BGSImpactData_GetAlphaTesting(const Flags* apThis)
+bool BGSImpactData_GetAlphaTesting(const BGSImpactData* apThis)
 {
 	return apThis->ucField;
 }
@@ -5800,14 +5800,14 @@ bool BGSImpactData_GetAlphaTesting(const Flags* apThis)
 
 // @f4 0x1401874a0
 namespace ns_DecalData_GetAlphaTesting {
-struct Flags
+struct DecalData
 {
 	char pad00[0x1d];
 	unsigned char ucLow : 2;
 	unsigned char ucField : 1;
 };
 
-bool DecalData_GetAlphaTesting(const Flags* apThis)
+bool DecalData_GetAlphaTesting(const DecalData* apThis)
 {
 	return apThis->ucField;
 }
@@ -5816,17 +5816,17 @@ bool DecalData_GetAlphaTesting(const Flags* apThis)
 // @f4 0x1401874b0
 namespace ns_NiAlphaProperty_GetAlphaTesting {
 // An object with packed flags at +0x28.  src: reasoned name
-struct Flags {
+struct NiAlphaProperty {
     char unknown000[0x28];
-    uint16_t bits;
+    uint16_t m_uFlags;
 
     uint32_t NiAlphaProperty_GetAlphaTesting() const;
 };
 
 // The 1-bit field at bit 9.
-uint32_t Flags::NiAlphaProperty_GetAlphaTesting() const
+uint32_t NiAlphaProperty::NiAlphaProperty_GetAlphaTesting() const
 {
-    return (bits >> 9) & 1;
+    return (m_uFlags >> 9) & 1;
 }
 }   // namespace ns_NiAlphaProperty_GetAlphaTesting
 
@@ -5888,15 +5888,15 @@ bool WordAt28HasMaskBits(const uint16_t* fields, uint16_t mask) {
 
 // @f4 0x140187510
 namespace ns_BSTempEffect_GetCell {
-struct UnkObject {
+struct BSTempEffect {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* unk18;
+    void* pCell;
 };
 
-void* BSTempEffect_GetCell(UnkObject* self) {
-    return self->unk18;
+void* BSTempEffect_GetCell(BSTempEffect* self) {
+    return self->pCell;
 }
 }   // namespace ns_BSTempEffect_GetCell
 
@@ -5914,20 +5914,20 @@ extern "C" bool BSTempEffect_GetClearWhenCellIsUnloaded(const BSTempEffect*)
 // @f4 0x140187530
 namespace ns_NiMatrix3_GetCol {
 // src: Havok hkVector4
-struct LocalHkVector4
+struct NiPoint3A
 {
     __m128 quad;
 };
 
 // Reasoned: an array of vectors; copies vector i out.
-struct NiMatrix3_GetCol_Vectors
+struct NiMatrix3
 {
-    void NiMatrix3_GetCol(uint32_t index, LocalHkVector4& out) const;
+    void NiMatrix3_GetCol(uint32_t index, NiPoint3A& out) const;
 
-    LocalHkVector4 items[1];
+    NiPoint3A items[1];
 };
 
-void NiMatrix3_GetCol_Vectors::NiMatrix3_GetCol(uint32_t index, LocalHkVector4& out) const
+void NiMatrix3::NiMatrix3_GetCol(uint32_t index, NiPoint3A& out) const
 {
     out.quad = items[index].quad;
 }
@@ -5937,48 +5937,48 @@ void NiMatrix3_GetCol_Vectors::NiMatrix3_GetCol(uint32_t index, LocalHkVector4& 
 namespace ns_BGSImpactData_GetDecalAngleThreshold {
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x58.
-struct FloatValueAt58 {
+struct BGSImpactData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk48;
     uint64_t unk50;
-    float value58;
+    float Data_fAngleThreshold;
 };
 
 // Returns the float at offset 0x58.
-float BGSImpactData_GetDecalAngleThreshold(FloatValueAt58* self)
+float BGSImpactData_GetDecalAngleThreshold(BGSImpactData* self)
 {
-    return self->value58;
+    return self->Data_fAngleThreshold;
 }
 }   // namespace ns_BGSImpactData_GetDecalAngleThreshold
 
 // @f4 0x140187550
 namespace ns_BGSImpactData_GetDecalColor {
-struct Obj {
+struct BGSImpactData {
     char m_pad[0xb8];
-    int m_value;
+    int DData_Data_iColor;
 };
 
-int BGSImpactData_GetDecalColor(Obj* self) { return self->m_value; }
+int BGSImpactData_GetDecalColor(BGSImpactData* self) { return self->DData_Data_iColor; }
 }   // namespace ns_BGSImpactData_GetDecalColor
 
 // @f4 0x140187560
 namespace ns_DecalData_GetDecalColor {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct DecalData {
     uint8_t unknown0[32];
-    int value;
+    int Data_iColor;
 };
 
 // Reads the value through argument 1.
-int DecalData_GetDecalColor(Owner* p) { return p->value; }
+int DecalData_GetDecalColor(DecalData* p) { return p->Data_iColor; }
 }   // namespace ns_DecalData_GetDecalColor
 
 // @f4 0x140187570
@@ -5993,36 +5993,36 @@ float BGSImpactData_GetDecalMaxWidth(const void* record)
 // @f4 0x140187580
 namespace ns_DecalData_GetDecalMaxWidth {
 // The object this getter reads: a float at +0x04.
-struct FloatValueAt04
+struct DecalData
 {
-    uint32_t unk00; // 00
-    float value;    // 04
+    uint32_t Data_fDecalMinWidth; // 00
+    float Data_fDecalMaxWidth;    // 04
 };
 
-float DecalData_GetDecalMaxWidth(FloatValueAt04* object)
+float DecalData_GetDecalMaxWidth(DecalData* object)
 {
-    return object->value;
+    return object->Data_fDecalMaxWidth;
 }
 }   // namespace ns_DecalData_GetDecalMaxWidth
 
 // @f4 0x140187590
 namespace ns_BGSImpactData_GetDecalMinWidth {
-struct Obj {
+struct BGSImpactData {
     char m_pad_0x0[0x98];
-    float m_value;
+    float DData_Data_fDecalMinWidth;
 };
 
-float BGSImpactData_GetDecalMinWidth(Obj* self) { return self->m_value; }
+float BGSImpactData_GetDecalMinWidth(BGSImpactData* self) { return self->DData_Data_fDecalMinWidth; }
 }   // namespace ns_BGSImpactData_GetDecalMinWidth
 
 // @f4 0x1401875a0
 namespace ns_DecalData_GetDecalMinWidth {
-struct UnkObject {
-    float unk00;
+struct DecalData {
+    float Data_fDecalMinWidth;
 };
 
-float DecalData_GetDecalMinWidth(UnkObject* self) {
-    return self->unk00;
+float DecalData_GetDecalMinWidth(DecalData* self) {
+    return self->Data_fDecalMinWidth;
 }
 }   // namespace ns_DecalData_GetDecalMinWidth
 
@@ -6038,32 +6038,32 @@ unsigned char BGSImpactData_GetDecalParallaxPasses(void* self, void* a2)
 
 // @f4 0x1401875c0
 namespace ns_DecalData_GetDecalParallaxPasses {
-struct UnkObject {
+struct DecalData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint32_t unk18;
-    uint8_t unk1C;
+    uint32_t Data_fParallaxScale;
+    uint8_t Data_cParallaxPasses;
 };
 
-unsigned int DecalData_GetDecalParallaxPasses(UnkObject* self) {
-    return self->unk1C;
+unsigned int DecalData_GetDecalParallaxPasses(DecalData* self) {
+    return self->Data_cParallaxPasses;
 }
 }   // namespace ns_DecalData_GetDecalParallaxPasses
 
 // @f4 0x1401875d0
 namespace ns_BGSImpactData_GetDecalParallaxScale {
-struct GetterSelf {
+struct BGSImpactData {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
     long long unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98;
     long long unkA0, unkA8;
-    float value; // 0xB0
+    float DData_Data_fParallaxScale; // 0xB0
 };
 
 // src: reasoned â€” reads the float member at +0xB0.
-float BGSImpactData_GetDecalParallaxScale(GetterSelf* self)
+float BGSImpactData_GetDecalParallaxScale(BGSImpactData* self)
 {
-    return self->value;
+    return self->DData_Data_fParallaxScale;
 }
 }   // namespace ns_BGSImpactData_GetDecalParallaxScale
 
@@ -6078,12 +6078,12 @@ float DecalData_GetDecalParallaxScale(float* self)
 
 // @f4 0x1401875f0
 namespace ns_BGSImpactData_GetDecalShininess {
-struct Obj {
+struct BGSImpactData {
     char m_pad_0x0[0xac];
-    float m_value;
+    float DData_Data_fShininess;
 };
 
-float BGSImpactData_GetDecalShininess(Obj* self) { return self->m_value; }
+float BGSImpactData_GetDecalShininess(BGSImpactData* self) { return self->DData_Data_fShininess; }
 }   // namespace ns_BGSImpactData_GetDecalShininess
 
 // @f4 0x140187600
@@ -6097,38 +6097,38 @@ float DecalData_GetDecalShininess(float* self)
 
 // @f4 0x140187610
 namespace ns_BGSImpactData_GetDecalTextureSet {
-struct UnkObject {
+struct BGSImpactData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    void* unk68;
+    void* pDecalTextureSet;
 };
 
-void* BGSImpactData_GetDecalTextureSet(UnkObject* self) {
-    return self->unk68;
+void* BGSImpactData_GetDecalTextureSet(BGSImpactData* self) {
+    return self->pDecalTextureSet;
 }
 }   // namespace ns_BGSImpactData_GetDecalTextureSet
 
 // @f4 0x140187620
 namespace ns_DecalData_GetDoNotSubdivide {
-struct Flags
+struct DecalData
 {
 	char pad00[0x1d];
 	unsigned char ucLow : 3;
 	unsigned char ucField : 1;
 };
 
-bool DecalData_GetDoNotSubdivide(const Flags* apThis)
+bool DecalData_GetDoNotSubdivide(const DecalData* apThis)
 {
 	return apThis->ucField;
 }
@@ -6136,13 +6136,13 @@ bool DecalData_GetDoNotSubdivide(const Flags* apThis)
 
 // @f4 0x140187630
 namespace ns_BGSDecalEmitter_GetFinished {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
+struct BGSDecalEmitter {
+    uint32_t iDecalsToEmit;
+    uint8_t bFinished;
 };
 
-unsigned int BGSDecalEmitter_GetFinished(UnkObject* self) {
-    return self->unk04;
+unsigned int BGSDecalEmitter_GetFinished(BGSDecalEmitter* self) {
+    return self->bFinished;
 }
 }   // namespace ns_BGSDecalEmitter_GetFinished
 
@@ -6183,14 +6183,14 @@ extern "C" bool BSTempEffect_GetManagerHandlesSaveLoad(const BSTempEffect*)
 
 // @f4 0x1401876e0
 namespace ns_BGSImpactData_GetMultiplicativeBlending {
-struct Flags
+struct BGSImpactData
 {
 	char pad00[0xb5];
 	unsigned char ucLow : 4;
 	unsigned char ucField : 1;
 };
 
-bool BGSImpactData_GetMultiplicativeBlending(const Flags* apThis)
+bool BGSImpactData_GetMultiplicativeBlending(const BGSImpactData* apThis)
 {
 	return apThis->ucField;
 }
@@ -6199,20 +6199,20 @@ bool BGSImpactData_GetMultiplicativeBlending(const Flags* apThis)
 // @f4 0x1401876f0
 namespace ns_NiAVObject_GetNoDecals {
 // Stand-in for the object whose flags word is examined (src: offset 0x108 field, bit 10).
-struct FlagHolder {
+struct NiAVObject {
     char pad[0x108];
-    uint64_t flags;
+    uint64_t m_uFlags;
 };
 
-bool NiAVObject_GetNoDecals(FlagHolder* holder) {
-    return ((holder->flags >> 10) & 1) != 0;
+bool NiAVObject_GetNoDecals(NiAVObject* holder) {
+    return ((holder->m_uFlags >> 10) & 1) != 0;
 }
 }   // namespace ns_NiAVObject_GetNoDecals
 
 // @f4 0x140187700
 namespace ns_BSTempEffectScreenSpaceDecal_GetOrigin {
 
-struct Inner {
+struct BSDFDecal {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -6225,8 +6225,8 @@ struct Inner {
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
+    uint64_t spDynamicObject;  // 60
+    uint64_t pMultibound;  // 68
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
@@ -6236,7 +6236,7 @@ struct Inner {
     Part part;  // A0
 };
 
-struct Object {
+struct BSTempEffectScreenSpaceDecal {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -6244,12 +6244,12 @@ struct Object {
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    Inner* inner;  // 38
+    BSDFDecal* inner;  // 38
 
     Part* BSTempEffectScreenSpaceDecal_GetOrigin();
 };
 
-Part* Object::BSTempEffectScreenSpaceDecal_GetOrigin()
+Part* BSTempEffectScreenSpaceDecal::BSTempEffectScreenSpaceDecal_GetOrigin()
 {
     return &inner->part;
 }
@@ -6257,18 +6257,18 @@ Part* Object::BSTempEffectScreenSpaceDecal_GetOrigin()
 
 // @f4 0x140187710
 namespace ns_BSTempEffectParticle_GetParticleObject {
-struct UnkObject {
+struct BSTempEffectParticle {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pCell;
     uint64_t unk20;
     uint64_t unk28;
-    void* unk30;
+    void* spParticleObject;
 };
 
-void* BSTempEffectParticle_GetParticleObject(UnkObject* self) {
-    return self->unk30;
+void* BSTempEffectParticle_GetParticleObject(BSTempEffectParticle* self) {
+    return self->spParticleObject;
 }
 }   // namespace ns_BSTempEffectParticle_GetParticleObject
 
@@ -6328,26 +6328,26 @@ void** BSTempEffectScreenSpaceDecal_GetRTTI()
 
 // @f4 0x140187760
 namespace ns_BGSImpactData_GetSecondaryDecalTextureSet {
-struct UnkObject {
+struct BGSImpactData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+    uint64_t pDecalTextureSet;
+    void* pDecalTextureSet2;
 };
 
-void* BGSImpactData_GetSecondaryDecalTextureSet(UnkObject* self) {
-    return self->unk70;
+void* BGSImpactData_GetSecondaryDecalTextureSet(BGSImpactData* self) {
+    return self->pDecalTextureSet2;
 }
 }   // namespace ns_BGSImpactData_GetSecondaryDecalTextureSet
 
@@ -6365,31 +6365,31 @@ extern "C" TEMP_EFFECT_TYPE BSTempEffectScreenSpaceDecal_GetType(const BSTempEff
 
 // @f4 0x140187780
 namespace ns_BSTempEffectScreenSpaceDecal_GetWidth {
-struct Inner
+struct BSDFDecal
 {
     uint8_t unk00[0xB0];
-    float value; // 0xB0
+    float fDecalWidth; // 0xB0
 };
 
-struct Object
+struct BSTempEffectScreenSpaceDecal
 {
     float BSTempEffectScreenSpaceDecal_GetWidth() const;
 
     uint8_t unk00[0x38];
-    Inner* inner; // 0x38
+    BSDFDecal* inner; // 0x38
 };
 
 // Returns the inner object's value.
-float Object::BSTempEffectScreenSpaceDecal_GetWidth() const
+float BSTempEffectScreenSpaceDecal::BSTempEffectScreenSpaceDecal_GetWidth() const
 {
-    return inner->value;
+    return inner->fDecalWidth;
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_GetWidth
 
 // @f4 0x140187790
 namespace ns_NiAVObject_GetWorldBound {
-struct Obj { char m_pad[1]; };
-Obj* NiAVObject_GetWorldBound(Obj* self) { return (Obj*)((char*)self + 0xb0); }
+struct NiAVObject { char m_pad[1]; };
+NiAVObject* NiAVObject_GetWorldBound(NiAVObject* self) { return (NiAVObject*)((char*)self + 0xb0); }
 }   // namespace ns_NiAVObject_GetWorldBound
 
 // @f4 0x1401877a0
@@ -6406,7 +6406,7 @@ extern "C" __m128 HK2NI_m128(const __m128* value)
 // @f4 0x1401877b0
 namespace ns_HK2NI_NiPoint3A {
 // src: Havok hkVector4 (returned through memory)
-struct LocalHkVector4
+struct NiPoint3A
 {
     __m128 quad;
 };
@@ -6414,9 +6414,9 @@ struct LocalHkVector4
 extern const __m128 vHk2BSScaleSC_BGSDecalManager; // a global scale vector
 
 // Reasoned: a vector scaled by the global scale.
-LocalHkVector4 HK2NI_NiPoint3A(const LocalHkVector4& v)
+NiPoint3A HK2NI_NiPoint3A(const NiPoint3A& v)
 {
-    LocalHkVector4 result;
+    NiPoint3A result;
     result.quad = _mm_mul_ps(v.quad, vHk2BSScaleSC_BGSDecalManager);
     return result;
 }
@@ -6425,15 +6425,15 @@ LocalHkVector4 HK2NI_NiPoint3A(const LocalHkVector4& v)
 // @f4 0x1401877d0
 namespace ns_HK2NINS_NiPoint3A {
 // Four floats held as one 16-byte vector.
-struct Quad
+struct hkVector4f
 {
 	__m128 m_value;  // 00
 
-	Quad* HK2NINS_NiPoint3A(const Quad& a_other);
+	hkVector4f* HK2NINS_NiPoint3A(const hkVector4f& a_other);
 };
 
 // Copies the other vector and returns this.
-Quad* Quad::HK2NINS_NiPoint3A(const Quad& a_other)
+hkVector4f* hkVector4f::HK2NINS_NiPoint3A(const hkVector4f& a_other)
 {
 	m_value = a_other.m_value;
 	return this;
@@ -6466,15 +6466,15 @@ bool FlaggedRecord::BGSImpactData_HasParallaxShadows() const
 
 // @f4 0x140187800
 namespace ns_DecalData_HasParallaxShadows {
-struct Self {
+struct DecalData {
     void* f000; void* f008; void* f010; int f018; char f01c;
-    unsigned char value;
+    unsigned char Data_cFlags;
 };
 
 // src: reasoned - low bit of the byte at 0x1d
-bool DecalData_HasParallaxShadows(Self* self)
+bool DecalData_HasParallaxShadows(DecalData* self)
 {
-    if (self->value & 1)
+    if (self->Data_cFlags & 1)
         return true;
     return false;
 }
@@ -6482,17 +6482,17 @@ bool DecalData_HasParallaxShadows(Self* self)
 
 // @f4 0x140187810
 namespace ns_BSTempEffect_Initialize {
-struct UnkObject {
+struct BSTempEffect {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+    uint64_t pCell;
+    uint32_t fAge;
+    uint8_t bInitialized;
 };
 
-void BSTempEffect_Initialize(UnkObject* self) {
-    self->unk24 = 1;
+void BSTempEffect_Initialize(BSTempEffect* self) {
+    self->bInitialized = 1;
 }
 }   // namespace ns_BSTempEffect_Initialize
 
@@ -6515,14 +6515,14 @@ int BSTempEffect_IsBhkLimitedHingeConstraint()
 namespace ns_BSTempEffect_IsBhkNiCollisionObject {
 // Screen-space decal temporary effect (src: RTTI). Only the virtual this
 // function needs is declared here.
-class BSTempEffectScreenSpaceDecal
+class BSTempEffect
 {
 public:
 	virtual int BSTempEffect_IsBhkNiCollisionObject();
 };
 
 // Stub override: returns zero.
-int BSTempEffectScreenSpaceDecal::BSTempEffect_IsBhkNiCollisionObject()
+int BSTempEffect::BSTempEffect_IsBhkNiCollisionObject()
 {
 	return 0;
 }
@@ -6553,14 +6553,14 @@ int BSTempEffect_IsDynamicTriShape()
 
 // @f4 0x140187870
 namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager {
-struct TypeInfo; struct Object { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType(); bool BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* type); };
-bool Object::BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* type) { return GetType()==type; }
+struct TypeInfo; struct BSTempEffect { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType(); bool BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* type); };
+bool BSTempEffect::BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* type) { return GetType()==type; }
 }   // namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager
 
 // @f4 0x140187890
 namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager_2 {
-struct TypeInfo; struct Object { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType() const; };
-bool BSTempEffect_IsExactKindOf_BGSDecalManager_2(const TypeInfo* type,const Object* object) { if(!object) return false; return object->GetType()==type; }
+struct TypeInfo; struct BSTempEffect { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType() const; };
+bool BSTempEffect_IsExactKindOf_BGSDecalManager_2(const TypeInfo* type,const BSTempEffect* object) { if(!object) return false; return object->GetType()==type; }
 }   // namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager_2
 
 // @f4 0x1401878c0
@@ -6745,7 +6745,7 @@ int BSTempEffect_IsTriStrips(const BSTempEffect*)
 namespace ns_BSTempEffectScreenSpaceDecal_IsValidDecal {
 // BSTempEffectScreenSpaceDecal_IsValidDecal: whether the pointer at +0x38 is set.
 // src: reasoned (name unknown)
-struct Object {
+struct BSTempEffectScreenSpaceDecal {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -6758,7 +6758,7 @@ struct Object {
     bool BSTempEffectScreenSpaceDecal_IsValidDecal();
 };
 
-bool Object::BSTempEffectScreenSpaceDecal_IsValidDecal()
+bool BSTempEffectScreenSpaceDecal::BSTempEffectScreenSpaceDecal_IsValidDecal()
 {
     return value != 0;
 }
@@ -6951,30 +6951,30 @@ void* BSResource_Entry_QData_NiPointer(UnkObject* self) {
 
 // @f4 0x140188170
 namespace ns_BGSDecalNode_QDecalA {
-struct Obj { char m_pad[1]; };
-Obj* BGSDecalNode_QDecalA(Obj* self) { return (Obj*)(self + 0x140); }
+struct BGSDecalNode { char m_pad[1]; };
+BGSDecalNode* BGSDecalNode_QDecalA(BGSDecalNode* self) { return (BGSDecalNode*)(self + 0x140); }
 }   // namespace ns_BGSDecalNode_QDecalA
 
 // @f4 0x140188180
 namespace ns_BSDeferredDecal_BSDFDecal_QDecalDepth {
-struct Obj {
+struct BSDFDecal {
     char m_pad_0x0[0xb8];
-    float m_value;
+    float fDecalDepth;
 };
 
-float BSDeferredDecal_BSDFDecal_QDecalDepth(Obj* self) { return self->m_value; }
+float BSDeferredDecal_BSDFDecal_QDecalDepth(BSDFDecal* self) { return self->fDecalDepth; }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QDecalDepth
 
 // @f4 0x140188190
 namespace ns_BGSImpactData_QDecalDoNotSubdivide {
-struct Flags
+struct BGSImpactData
 {
 	char pad00[0xb5];
 	unsigned char ucLow : 3;
 	unsigned char ucField : 1;
 };
 
-bool BGSImpactData_QDecalDoNotSubdivide(const Flags* apThis)
+bool BGSImpactData_QDecalDoNotSubdivide(const BGSImpactData* apThis)
 {
 	return apThis->ucField;
 }
@@ -6982,50 +6982,50 @@ bool BGSImpactData_QDecalDoNotSubdivide(const Flags* apThis)
 
 // @f4 0x1401881a0
 namespace ns_BSDeferredDecal_BSDFDecal_QDecalHeight {
-struct Obj {
+struct BSDFDecal {
     char m_pad_0x0[0xb4];
-    float m_value;
+    float fDecalHeight;
 };
 
-float BSDeferredDecal_BSDFDecal_QDecalHeight(Obj* self) { return self->m_value; }
+float BSDeferredDecal_BSDFDecal_QDecalHeight(BSDFDecal* self) { return self->fDecalHeight; }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QDecalHeight
 
 // @f4 0x1401881b0
 namespace ns_BSTempEffectGeometryDecal_QDecalParent {
-struct UnkObject {
+struct BSTempEffectGeometryDecal {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pCell;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    void* unk60;
+    uint64_t pCSData;
+    uint64_t hBaseTexture;
+    uint64_t spDecalGeometry;
+    uint64_t spGeometry;
+    uint64_t pOldIndex;
+    uint64_t spParent;
+    void* spDecalParent;
 };
 
-void* BSTempEffectGeometryDecal_QDecalParent(UnkObject* self) {
-    return self->unk60;
+void* BSTempEffectGeometryDecal_QDecalParent(BSTempEffectGeometryDecal* self) {
+    return self->spDecalParent;
 }
 }   // namespace ns_BSTempEffectGeometryDecal_QDecalParent
 
 // @f4 0x1401881c0
 namespace ns_BSDeferredDecal_BSDFDecal_QDecalWidth {
-struct Obj {
+struct BSDFDecal {
     char m_pad_0x0[0xb0];
-    float m_value;
+    float fDecalWidth;
 };
 
-float BSDeferredDecal_BSDFDecal_QDecalWidth(Obj* self) { return self->m_value; }
+float BSDeferredDecal_BSDFDecal_QDecalWidth(BSDFDecal* self) { return self->fDecalWidth; }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QDecalWidth
 
 // @f4 0x1401881d0
 namespace ns_BSTempEffectScreenSpaceDecal_QDynamic {
-struct TargetStruct
+struct BSTempEffectScreenSpaceDecal
 {
     uint8_t unk00[0x38];
     void* unk38;
@@ -7037,7 +7037,7 @@ struct SubStruct
     uint16_t unk1c4;
 };
 
-extern "C" uint8_t BSTempEffectScreenSpaceDecal_QDynamic(TargetStruct* self)
+extern "C" uint8_t BSTempEffectScreenSpaceDecal_QDynamic(BSTempEffectScreenSpaceDecal* self)
 {
     if (self->unk38 != nullptr)
     {
@@ -7063,44 +7063,44 @@ void *BSTempEffectScreenSpaceDecal_QDynamicObject(const void *object) {
 // @f4 0x140188200
 namespace ns_BSTempEffect_QEffectID {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct BSTempEffect {
     uint8_t unknown0[40];
-    int value;
+    int uiEffectID;
 };
 
 // Reads the value through argument 1.
-int BSTempEffect_QEffectID(Owner* p) { return p->value; }
+int BSTempEffect_QEffectID(BSTempEffect* p) { return p->uiEffectID; }
 }   // namespace ns_BSTempEffect_QEffectID
 
 // @f4 0x140188210
 namespace ns_BSResource_FileID_QExt {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct FileID {
     uint8_t unknown0[4];
-    int value;
+    int uiExt;
 };
 
 // Reads the value through argument 1.
-int BSResource_FileID_QExt(Owner* p) { return p->value; }
+int BSResource_FileID_QExt(FileID* p) { return p->uiExt; }
 }   // namespace ns_BSResource_FileID_QExt
 
 // @f4 0x140188220
 namespace ns_BSShaderProperty_QFadeNode {
-struct UnkObject {
+struct BSShaderProperty {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList;
+    uint64_t kDebugRenderPassList;
+    void* pFadeNode;
 };
 
-void* BSShaderProperty_QFadeNode(UnkObject* self) {
-    return self->unk48;
+void* BSShaderProperty_QFadeNode(BSShaderProperty* self) {
+    return self->pFadeNode;
 }
 }   // namespace ns_BSShaderProperty_QFadeNode
 
@@ -7148,14 +7148,14 @@ void* BSTSingletonSDMBase_QInstancePtr_BGSDecalManager()
 
 // @f4 0x140188270
 namespace ns_NiTexture_QIsSRGB {
-struct Flags
+struct NiTexture
 {
 	char pad00[0x42];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
 };
 
-bool NiTexture_QIsSRGB(const Flags* apThis)
+bool NiTexture_QIsSRGB(const NiTexture* apThis)
 {
 	return apThis->ucField;
 }
@@ -7163,14 +7163,14 @@ bool NiTexture_QIsSRGB(const Flags* apThis)
 
 // @f4 0x140188280
 namespace ns_BSMultiBoundAABB_QMultiBoundRadius {
-struct Object {
+struct BSMultiBoundAABB {
     uint8_t unknown000[0x30];
     __m128 unknown030;
 };
 
 extern __m128 DirectX_g_XMInfinity;
 
-__m128 BSMultiBoundAABB_QMultiBoundRadius(const Object* object)
+__m128 BSMultiBoundAABB_QMultiBoundRadius(const BSMultiBoundAABB* object)
 {
     __m128 source = object->unknown030;
     __m128 squared = _mm_mul_ps(source, source);
@@ -7188,7 +7188,7 @@ __m128 BSMultiBoundAABB_QMultiBoundRadius(const Object* object)
 // @f4 0x1401882b0
 namespace ns_DecalData_QMultiplicativeBlending {
 // Stand-in for the object this reads; the flags byte is split into named bit fields.
-struct FlagByteObject {
+struct DecalData {
     uint8_t field_0[0x1d];
     uint8_t lowNibble : 4;
     uint8_t flagBit4 : 1;
@@ -7196,33 +7196,33 @@ struct FlagByteObject {
 };
 
 // Returns bit 4 of the flags byte.
-uint8_t DecalData_QMultiplicativeBlending(FlagByteObject* object) {
+uint8_t DecalData_QMultiplicativeBlending(DecalData* object) {
     return object->flagBit4;
 }
 }   // namespace ns_DecalData_QMultiplicativeBlending
 
 // @f4 0x1401882c0
 namespace ns_BSDeferredDecal_BSDFDecal_QOrigin {
-struct Obj { char m_pad[1]; };
-Obj* BSDeferredDecal_BSDFDecal_QOrigin(Obj* self) { return (Obj*)((char*)self + 0xa0); }
+struct BSDFDecal { char m_pad[1]; };
+BSDFDecal* BSDeferredDecal_BSDFDecal_QOrigin(BSDFDecal* self) { return (BSDFDecal*)((char*)self + 0xa0); }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QOrigin
 
 // @f4 0x1401882d0
 namespace ns_BGSDecalEmitter_QParticleData {
-struct UnkObject {
+struct BGSDecalEmitter {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t pDecalImpactData;
+    void* spParticleData;
 };
 
-void* BGSDecalEmitter_QParticleData(UnkObject* self) {
-    return self->unk10;
+void* BGSDecalEmitter_QParticleData(BGSDecalEmitter* self) {
+    return self->spParticleData;
 }
 }   // namespace ns_BGSDecalEmitter_QParticleData
 
 // @f4 0x1401882e0
 namespace ns_BSDeferredDecal_BSDFDecal_QProjection {
-struct UnkObject {
+struct BSDFDecal {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -7235,24 +7235,24 @@ struct UnkObject {
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t spDynamicObject;
+    uint64_t pMultibound;
     uint8_t unk70;
 };
 
-void* BSDeferredDecal_BSDFDecal_QProjection(UnkObject* self) {
+void* BSDeferredDecal_BSDFDecal_QProjection(BSDFDecal* self) {
     return &self->unk70;
 }
 }   // namespace ns_BSDeferredDecal_BSDFDecal_QProjection
 
 // @f4 0x1401882f0
 namespace ns_BSGeometry_QSkinInstance {
-struct Obj {
+struct BSGeometry {
     char m_pad_0x0[0x140];
-    void* m_value;
+    void* spSkinInstance;
 };
 
-void* BSGeometry_QSkinInstance(Obj* self) { return self->m_value; }
+void* BSGeometry_QSkinInstance(BSGeometry* self) { return self->spSkinInstance; }
 }   // namespace ns_BSGeometry_QSkinInstance
 
 // @f4 0x140188300
@@ -7277,43 +7277,43 @@ uint16_t ReadWordAtE2(const uint16_t* fields) {
 
 // @f4 0x140188320
 namespace ns_BSTempEffectScreenSpaceDecal_QStencilRef {
-struct Object;
-struct Type1_38;
+struct BSTempEffectScreenSpaceDecal;
+struct BSDFDecal;
 
-struct Object
+struct BSTempEffectScreenSpaceDecal
 {
 	char pad00[0x38];
-	Type1_38* p38;
+	BSDFDecal* p38;
 };
 
-struct Type1_38
+struct BSDFDecal
 {
 	char pad00[0xc4];
-	unsigned short uc4;
+	unsigned short uiStencilRef;
 };
 
-unsigned int BSTempEffectScreenSpaceDecal_QStencilRef(Object* apThis)
+unsigned int BSTempEffectScreenSpaceDecal_QStencilRef(BSTempEffectScreenSpaceDecal* apThis)
 {
 
-	return apThis->p38->uc4;
+	return apThis->p38->uiStencilRef;
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_QStencilRef
 
 // @f4 0x140188330
 namespace ns_BSGeometrySegmentData_QTotalNumPrimitives {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct BSGeometrySegmentData {
     uint8_t unknown0[52];
-    int value;
+    int uiTotalNumPrimitives;
 };
 
 // Reads the value through argument 1.
-int BSGeometrySegmentData_QTotalNumPrimitives(Owner* p) { return p->value; }
+int BSGeometrySegmentData_QTotalNumPrimitives(BSGeometrySegmentData* p) { return p->uiTotalNumPrimitives; }
 }   // namespace ns_BSGeometrySegmentData_QTotalNumPrimitives
 
 // @f4 0x140188340
 namespace ns_BSTriShape_QTriangleCount {
-struct C {
+struct BSTriShape {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -7358,12 +7358,12 @@ struct C {
     long long unk148;
     long long unk150;
     long long unk158;
-    unsigned int unk160;
+    unsigned int TriangleCount;
 };
 
-unsigned int BSTriShape_QTriangleCount(C* self)
+unsigned int BSTriShape_QTriangleCount(BSTriShape* self)
 {
-    return self->unk160;
+    return self->TriangleCount;
 }
 }   // namespace ns_BSTriShape_QTriangleCount
 
@@ -7371,19 +7371,19 @@ unsigned int BSTriShape_QTriangleCount(C* self)
 namespace ns_NiPointer_BGSDecalNode_Release {
 extern "C" long _InterlockedDecrement(long* addend);
 
-class RefCounted
+class BGSDecalNode
 {
 public:
     virtual void unknown000();
     virtual void unknown008();
-    long refCount;
+    long m_uiRefCount;
 };
 
-void NiPointer_BGSDecalNode_Release(void* context, RefCounted* object)
+void NiPointer_BGSDecalNode_Release(void* context, BGSDecalNode* object)
 {
     if (object != NULL)
     {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
             object->unknown008();
     }
 }
@@ -7394,7 +7394,7 @@ namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_Release {
 // NiPointer_BSDeferredDecal_BSDFDecal_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class BSDFDecal {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -7405,10 +7405,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_BSDeferredDecal_BSDFDecal_Release(Inner* a_object);
+    void NiPointer_BSDeferredDecal_BSDFDecal_Release(BSDFDecal* a_object);
 };
 
-void Object::NiPointer_BSDeferredDecal_BSDFDecal_Release(Inner* a_object)
+void Object::NiPointer_BSDeferredDecal_BSDFDecal_Release(BSDFDecal* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();
@@ -7421,7 +7421,7 @@ namespace ns_NiPointer_BSTempEffect_Release {
 // NiPointer_BSTempEffect_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class BSTempEffect {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -7432,10 +7432,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_BSTempEffect_Release(Inner* a_object);
+    void NiPointer_BSTempEffect_Release(BSTempEffect* a_object);
 };
 
-void Object::NiPointer_BSTempEffect_Release(Inner* a_object)
+void Object::NiPointer_BSTempEffect_Release(BSTempEffect* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();
@@ -7448,7 +7448,7 @@ namespace ns_NiPointer_BSTempEffectGeometryDecal_Release {
 // NiPointer_BSTempEffectGeometryDecal_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class BSTempEffectGeometryDecal {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -7459,10 +7459,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_BSTempEffectGeometryDecal_Release(Inner* a_object);
+    void NiPointer_BSTempEffectGeometryDecal_Release(BSTempEffectGeometryDecal* a_object);
 };
 
-void Object::NiPointer_BSTempEffectGeometryDecal_Release(Inner* a_object)
+void Object::NiPointer_BSTempEffectGeometryDecal_Release(BSTempEffectGeometryDecal* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();
@@ -7475,7 +7475,7 @@ namespace ns_NiPointer_BSTempEffectParticle_Release {
 // NiPointer_BSTempEffectParticle_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class BSTempEffectParticle {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -7486,10 +7486,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_BSTempEffectParticle_Release(Inner* a_object);
+    void NiPointer_BSTempEffectParticle_Release(BSTempEffectParticle* a_object);
 };
 
-void Object::NiPointer_BSTempEffectParticle_Release(Inner* a_object)
+void Object::NiPointer_BSTempEffectParticle_Release(BSTempEffectParticle* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();
@@ -7502,7 +7502,7 @@ namespace ns_NiPointer_BSTriShape_Release {
 // NiPointer_BSTriShape_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class BSTriShape {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -7513,10 +7513,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_BSTriShape_Release(Inner* a_object);
+    void NiPointer_BSTriShape_Release(BSTriShape* a_object);
 };
 
-void Object::NiPointer_BSTriShape_Release(Inner* a_object)
+void Object::NiPointer_BSTriShape_Release(BSTriShape* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();
@@ -9120,7 +9120,7 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct hknpRayCastQueryResult {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -9128,15 +9128,15 @@ struct Object {
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint32_t handle;  // 40
+    uint64_t m_queryBodyInfo_m_shapeUserData;  // 38
+    uint32_t m_hitBodyInfo_m_bodyId;  // 40
 
     Handle hknpRayCastQueryResult_getBodyId();
 };
 
-Handle Object::hknpRayCastQueryResult_getBodyId()
+Handle hknpRayCastQueryResult::hknpRayCastQueryResult_getBodyId()
 {
-    return Handle(handle);
+    return Handle(m_hitBodyInfo_m_bodyId);
 }
 }   // namespace ns_hknpRayCastQueryResult_getBodyId
 
@@ -9159,13 +9159,13 @@ uint64_t NiPointer_BSTempEffect_getPtr(Owner* p) { return p->value; }
 
 // @f4 0x14018a5c0
 namespace ns_hknpRayCastQueryResult_getSurfaceNormal {
-struct UnkObject {
+struct hknpRayCastQueryResult {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* hknpRayCastQueryResult_getSurfaceNormal(UnkObject* self) {
+void* hknpRayCastQueryResult_getSurfaceNormal(hknpRayCastQueryResult* self) {
     return &self->unk10;
 }
 }   // namespace ns_hknpRayCastQueryResult_getSurfaceNormal

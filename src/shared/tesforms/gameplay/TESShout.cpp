@@ -82,10 +82,10 @@ uint32_t Callback::TESShout_lambda_8070c6ed_operator_call(void* a_key, Item* a_i
 
 // @f4 0x140558540
 namespace ns_TESShout_dtor {
-struct Object;
+struct TESShout;
 struct Object2;
 
-struct Object
+struct TESShout
 {
     void* m0; // +0x0
     int8_t pad8[24u];
@@ -112,7 +112,7 @@ void BGSMenuDisplayObject_dtor(Object2*);
 void TESForm_dtor(void*);
 void BSFixedStringCS_dtor(void*);
 
-void TESShout_dtor(Object* apArg1)
+void TESShout_dtor(TESShout* apArg1)
 {
     apArg1->m0 = TESShout_vftable_TESForm;
     (&apArg1->m20)[0] = TESShout_vftable_TESFullName;
@@ -570,24 +570,24 @@ unsigned int TESShout_GetHighestKnownVariation(TESShout* pShout)
 
 // @f4 0x1405589d0
 namespace ns_TESShout_GetHighestVariation {
-struct Entry
+struct Variation
 {
     void* unknown000;
     void* unknown008;
     uint8_t unknown010[8];
 };
 
-struct Object
+struct TESShout
 {
     uint8_t unknown000[0x68];
-    Entry entries[3];
+    Variation entries[3];
 };
 
-int TESShout_GetHighestVariation(Object* object)
+int TESShout_GetHighestVariation(TESShout* object)
 {
     for (int index = 2; index >= 0; --index)
     {
-        Entry* entry = &object->entries[index];
+        Variation* entry = &object->entries[index];
         if (entry->unknown000 && entry->unknown008)
         {
             return index;
@@ -599,25 +599,25 @@ int TESShout_GetHighestVariation(Object* object)
 
 // @f4 0x140558a10
 namespace ns_TESShout_GetLowestVariation {
-struct Entry
+struct Variation
 {
     void*   m_pField0;
     void*   m_pField8;
     uint8_t m_auGap10[8];
 };
 
-struct Self
+struct TESShout
 {
     uint8_t m_auGap00[0x68];
-    Entry   m_kEntries[3];
+    Variation   m_kEntries[3];
 };
 
-int TESShout_GetLowestVariation(Self* self)
+int TESShout_GetLowestVariation(TESShout* self)
 {
     int count = 0;
     for (int i = 0; i < 3; ++i)
     {
-        Entry* p = &self->m_kEntries[i];
+        Variation* p = &self->m_kEntries[i];
         if (p->m_pField0 && p->m_pField8)
             break;
         ++count;
@@ -630,7 +630,7 @@ int TESShout_GetLowestVariation(Self* self)
 namespace ns_TESShout_GetKnown {
 // Minimal view of TESWordOfPower/TESForm; only the flag byte is needed.
 // iFormFlags sits at +0x10; byte 2 of it is the "known" bit. (src: PDB 1.10.155)
-struct WordFlagView
+struct TESWordOfPower
 {
     char pad[0x12];
     unsigned char knownFlag : 1;  // BYTE2 of TESForm::iFormFlags
@@ -638,29 +638,29 @@ struct WordFlagView
 };
 
 // src: PDB 1.10.155 - TESShout::Variation
-struct TESShoutVariation
+struct Variation
 {
-    WordFlagView* pWord;  // +0x00
+    TESWordOfPower* pWord;  // +0x00
     void* pSpell;         // +0x08
     float fRecoveryTime;  // +0x10
 };  // size 0x18
 
-struct TESShoutView
+struct TESShout
 {
     char pad[0x68];
-    TESShoutVariation pVariationsA[3];  // +0x68
+    Variation pVariationsA[3];  // +0x68
 };
 
 // TESShout::GetKnown  // src: PDB 1.10.155
-bool GetKnown(TESShoutView* self)
+bool GetKnown(TESShout* self)
 {
     unsigned int index = 0;
-    TESShoutVariation* current = self->pVariationsA;
+    Variation* current = self->pVariationsA;
     do
     {
         if (current->pWord != nullptr)
         {
-            WordFlagView* word = self->pVariationsA[index].pWord;
+            TESWordOfPower* word = self->pVariationsA[index].pWord;
             return word->knownFlag;
         }
         ++index;
@@ -970,15 +970,15 @@ public:
 };
 
 // One localized shout word.  src: reasoned layout (the text at +0x30)
-struct TESShoutWord {
+struct TESWordOfPower {
     uint8_t m_pad000[0x30];
-    BSFixedStringCS m_text;   // +0x30
+    BSFixedStringCS Translation;   // +0x30
 };
 
 // One variation slot: a pointer to the word record (24-byte stride).
 // src: reasoned layout
 struct Variation {
-    TESShoutWord* pWord;      // +0x00
+    TESWordOfPower* pWord;      // +0x00
     uint8_t m_pad008[16];
 };
 
@@ -1011,9 +1011,9 @@ const char* TESShout::GetWordText(VariationID aeVariation, unsigned int* apStrin
     if (var.pWord)
     {
         if (apStringLength)
-            *apStringLength = BGSLocalizedString_QLength(&var.pWord->m_text);
+            *apStringLength = BGSLocalizedString_QLength(&var.pWord->Translation);
 
-        return BGSLocalizedString_QString(&var.pWord->m_text);
+        return BGSLocalizedString_QString(&var.pWord->Translation);
     }
     return 0;
 }
@@ -1136,7 +1136,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_30eb5cf8(PointerL
 
 // @f4 0x140559230
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -1144,27 +1144,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -1173,7 +1173,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_3f69ae31_lambda_b926c904
 
@@ -1183,12 +1183,12 @@ namespace ns_TESFile_GetChunkDataStructStream_TESShout_Variation {
 // pick the fields it knows out of the front of the record and still let the buffer
 // release consume whatever the record actually held.
 
-struct RecordStream
+struct TESFile
 {
     uint8_t pad000[0x2b0];
-    uint16_t field2b0;
+    uint16_t m_currentform_sFormVersion;
     uint8_t pad2B2[0x6];
-    uint32_t field2b8;
+    uint32_t m_actualChunkSize;
 };
 
 struct ScratchBuffer
@@ -1199,10 +1199,10 @@ struct ScratchBuffer
     uint16_t field18;
 };
 
-struct RecordEntry
+struct Variation
 {
-    uint64_t field00;
-    uint64_t field08;
+    uint64_t pWord;
+    uint64_t pSpell;
     uint8_t field10[4];
     uint8_t pad14[4];
 };
@@ -1210,7 +1210,7 @@ struct RecordEntry
 extern "C" {
 void BSStreamer_ScrapAllocator_Allocate(ScratchBuffer* self);
 void BSStreamer_ScrapAllocator_Free(ScratchBuffer* self);
-bool TESFile_GetChunkData_uint(RecordStream* stream, void* dest, uint32_t size);
+bool TESFile_GetChunkData_uint(TESFile* stream, void* dest, uint32_t size);
 }
 
 static inline void ReadBytes(ScratchBuffer& self, void* dest, uint32_t size)
@@ -1220,13 +1220,13 @@ static inline void ReadBytes(ScratchBuffer& self, void* dest, uint32_t size)
         out[i] = *self.pos++;
 }
 
-bool TESFile_GetChunkDataStructStream_TESShout_Variation(RecordStream* stream, RecordEntry* entry)
+bool TESFile_GetChunkDataStructStream_TESShout_Variation(TESFile* stream, Variation* entry)
 {
     ScratchBuffer scratch;
-    scratch.size = stream->field2b8;
+    scratch.size = stream->m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&scratch);
     scratch.pos = scratch.buffer;
-    scratch.field18 = stream->field2b0;
+    scratch.field18 = stream->m_currentform_sFormVersion;
 
     bool result = TESFile_GetChunkData_uint(stream, scratch.pos, scratch.size);
     if (result)
@@ -1236,8 +1236,8 @@ bool TESFile_GetChunkDataStructStream_TESShout_Variation(RecordStream* stream, R
         ReadBytes(scratch, &first, 4);
         ReadBytes(scratch, &second, 4);
         ReadBytes(scratch, entry->field10, 4);
-        entry->field00 = first;
-        entry->field08 = second;
+        entry->pWord = first;
+        entry->pSpell = second;
     }
 
     BSStreamer_ScrapAllocator_Free(&scratch);
@@ -1528,9 +1528,9 @@ OBJECT_TYPE GetObjectType(const TESShoutObjectFactory*)
 
 // @f4 0x140559790
 namespace ns_TESWordOfPower_GetTranslation {
-struct Object;
+struct TESWordOfPower;
 
-struct Object
+struct TESWordOfPower
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -1538,7 +1538,7 @@ struct Object
 
 void BGSLocalizedString_QString(void*);
 
-void TESWordOfPower_GetTranslation(Object* apArg1)
+void TESWordOfPower_GetTranslation(TESWordOfPower* apArg1)
 {
     BGSLocalizedString_QString(&apArg1->m30);
 }
@@ -1546,9 +1546,9 @@ void TESWordOfPower_GetTranslation(Object* apArg1)
 
 // @f4 0x1405597a0
 namespace ns_TESWordOfPower_GetTranslationLength {
-struct Object;
+struct TESWordOfPower;
 
-struct Object
+struct TESWordOfPower
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -1556,7 +1556,7 @@ struct Object
 
 extern "C" uint32_t BGSLocalizedString_QLength(void*);
 
-void TESWordOfPower_GetTranslationLength(Object* apArg1)
+void TESWordOfPower_GetTranslationLength(TESWordOfPower* apArg1)
 {
     BGSLocalizedString_QLength(&apArg1->m30);
 }
@@ -1564,7 +1564,7 @@ void TESWordOfPower_GetTranslationLength(Object* apArg1)
 
 // @f4 0x1405597b0
 namespace ns_TESForm_GetUnlocked {
-struct Record
+struct TESForm
 {
     unsigned char unk00;
     unsigned char unk01;
@@ -1586,7 +1586,7 @@ struct Record
     unsigned char unk11;
     bool flag : 1;
 };
-bool TESForm_GetUnlocked(const Record* record)
+bool TESForm_GetUnlocked(const TESForm* record)
 {
     return record->flag;
 }

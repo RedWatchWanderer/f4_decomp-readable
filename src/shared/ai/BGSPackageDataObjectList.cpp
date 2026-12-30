@@ -313,17 +313,17 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct ObjectListItem {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint32_t handle;  // 10
+    uint32_t hRef;  // 10
 
     Handle ObjectListItem_GetRefOrContainer();
 };
 
-Handle Object::ObjectListItem_GetRefOrContainer()
+Handle ObjectListItem::ObjectListItem_GetRefOrContainer()
 {
-    return Handle(handle);
+    return Handle(hRef);
 }
 }   // namespace ns_ObjectListItem_GetRefOrContainer
 
@@ -388,13 +388,13 @@ TESForm* ObjectListItem::GetTargetBaseObject(void* a_context)
 // @f4 0x1406ae860
 namespace ns_ObjectListItem_GetAcquireType {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct ObjectListItem {
     uint8_t unknown0[36];
-    int value;
+    int uiAcquireType;
 };
 
 // Reads the value through argument 1.
-int ObjectListItem_GetAcquireType(Owner* p) { return p->value; }
+int ObjectListItem_GetAcquireType(ObjectListItem* p) { return p->uiAcquireType; }
 }   // namespace ns_ObjectListItem_GetAcquireType
 
 // @f4 0x1406ae870
@@ -430,16 +430,16 @@ void ObjectListItem_AdvanceToNextTarget()
 
 // @f4 0x1406ae8c0
 namespace ns_ObjectListItem_GetCount {
-struct Object
+struct ObjectListItem
 {
     uint8_t unk00[0x20];
-    uint32_t value; // 0x20
+    uint32_t iAmount; // 0x20
 };
 
 // Returns the 32-bit field at offset 0x20.
-uint32_t ObjectListItem_GetCount(const Object* object)
+uint32_t ObjectListItem_GetCount(const ObjectListItem* object)
 {
-    return object->value;
+    return object->iAmount;
 }
 }   // namespace ns_ObjectListItem_GetCount
 
@@ -774,7 +774,7 @@ void BGSLoadGameBuffer_LoadFormID(SaveStream* stream, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* value, uint32_t size, uint32_t alignment);
 
-struct PlacedObjectData {
+struct ObjectListItem {
     void ObjectListItem_LoadGame(SaveStream* stream);
 
     uint64_t unk00;
@@ -784,7 +784,7 @@ struct PlacedObjectData {
 };
 
 // Loads the object reference and its four values from a save.
-void PlacedObjectData::ObjectListItem_LoadGame(SaveStream* stream) {
+void ObjectListItem::ObjectListItem_LoadGame(SaveStream* stream) {
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(stream, header);
     {
         uint32_t formID = 0;
@@ -1061,20 +1061,20 @@ struct Link {
     int32_t value;
 };
 
-struct Object {
+struct BGSPackageDataObjectList {
     uint8_t pad0[0x20];
-    Link* link;
+    Link* Array_pBuffer;
     uint8_t pad28[0x8];
-    int32_t flag;
+    int32_t Array_iSize;
 };
 
-int32_t* BGSPackageDataObjectList_GetRefOrContainer(Object* object, int32_t* result)
+int32_t* BGSPackageDataObjectList_GetRefOrContainer(BGSPackageDataObjectList* object, int32_t* result)
 {
     int32_t* source;
-    if (object->flag == 0) {
+    if (object->Array_iSize == 0) {
         source = &BSUntypedPointerHandle_21_5_hNull;
     } else {
-        source = &object->link->value;
+        source = &object->Array_pBuffer->value;
     }
     *result = *source;
     return result;
@@ -1120,16 +1120,16 @@ namespace ns_BGSPackageDataObjectList_IsValidTarget {
 struct Table {
     uint64_t value;
 };
-struct Owner {
+struct BGSPackageDataObjectList {
     uint8_t pad00[0x20];
-    Table table;   // 0x20
+    Table Array;   // 0x20
 };
 int Find_ObjectListItem(Table* table, void* key, void* hint, void* out);
 
-bool BGSPackageDataObjectList_IsValidTarget(Owner* owner, void* b, void* c)
+bool BGSPackageDataObjectList_IsValidTarget(BGSPackageDataObjectList* owner, void* b, void* c)
 {
     uint64_t out;
-    return Find_ObjectListItem(&owner->table, c, NULL, &out) != -1;
+    return Find_ObjectListItem(&owner->Array, c, NULL, &out) != -1;
 }
 }   // namespace ns_BGSPackageDataObjectList_IsValidTarget
 
@@ -1137,42 +1137,42 @@ bool BGSPackageDataObjectList_IsValidTarget(Owner* owner, void* b, void* c)
 namespace ns_BGSPackageDataObjectList_GetHasFurtherTargets {
 // BGSPackageDataObjectList_GetHasFurtherTargets: whether the 32-bit value at +0x30 is not zero.
 // src: reasoned (name unknown)
-struct Object {
+struct BGSPackageDataObjectList {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t NameAndFlags;  // 10
+    uint64_t IterInterface;  // 18
+    uint64_t Array_pBuffer;  // 20
     uint64_t unk28;  // 28
-    uint32_t value;  // 30
+    uint32_t Array_iSize;  // 30
 
     bool BGSPackageDataObjectList_GetHasFurtherTargets();
 };
 
-bool Object::BGSPackageDataObjectList_GetHasFurtherTargets()
+bool BGSPackageDataObjectList::BGSPackageDataObjectList_GetHasFurtherTargets()
 {
-    return value != 0;
+    return Array_iSize != 0;
 }
 }   // namespace ns_BGSPackageDataObjectList_GetHasFurtherTargets
 
 // @f4 0x1406af470
 namespace ns_BGSPackageDataObjectList_AdvanceToNextTarget {
-struct BGSPackageDataObjectList_AdvanceToNextTarget_Target
+struct BGSPackageDataObjectList
 {
     uint8_t unk00[0x30];
-    uint32_t flag_30;
+    uint32_t Array_iSize;
 };
 
-extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(BGSPackageDataObjectList_AdvanceToNextTarget_Target* rcx, uint32_t edx, uint32_t r8d);
+extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Remove(BGSPackageDataObjectList* rcx, uint32_t edx, uint32_t r8d);
 
-extern "C" void BGSPackageDataObjectList_AdvanceToNextTarget(BGSPackageDataObjectList_AdvanceToNextTarget_Target* rcx)
+extern "C" void BGSPackageDataObjectList_AdvanceToNextTarget(BGSPackageDataObjectList* rcx)
 {
-    if (rcx->flag_30 != 0)
+    if (rcx->Array_iSize != 0)
     {
         struct BGSPackageDataObjectList_AdvanceToNextTarget_RCX_Adjusted
         {
             uint8_t unk00[0x20];
-            BGSPackageDataObjectList_AdvanceToNextTarget_Target target;
+            BGSPackageDataObjectList target;
         };
 
         BGSPackageDataObjectList_AdvanceToNextTarget_RCX_Adjusted* rcx_adj = (BGSPackageDataObjectList_AdvanceToNextTarget_RCX_Adjusted*)rcx;
@@ -1225,21 +1225,21 @@ void* GetValue(Owner* self)
 namespace ns_BGSPackageDataObjectList_IsEmpty {
 // BGSPackageDataObjectList_IsEmpty: whether the 32-bit value at +0x30 is zero.
 // src: reasoned (name unknown)
-struct Object {
+struct BGSPackageDataObjectList {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t NameAndFlags;  // 10
+    uint64_t IterInterface;  // 18
+    uint64_t Array_pBuffer;  // 20
     uint64_t unk28;  // 28
-    uint32_t value;  // 30
+    uint32_t Array_iSize;  // 30
 
     bool BGSPackageDataObjectList_IsEmpty();
 };
 
-bool Object::BGSPackageDataObjectList_IsEmpty()
+bool BGSPackageDataObjectList::BGSPackageDataObjectList_IsEmpty()
 {
-    return value == 0;
+    return Array_iSize == 0;
 }
 }   // namespace ns_BGSPackageDataObjectList_IsEmpty
 
@@ -1348,26 +1348,26 @@ struct Object
     }
 };
 
-struct ObjectList
+struct BGSPackageDataObjectList
 {
     void* unk00;
     void* field08;
-    void* field10;
-    void* field18;
-    Object* entries;
+    void* NameAndFlags;
+    void* IterInterface;
+    Object* Array_pBuffer;
     void* field28;
-    uint32_t count;
+    uint32_t Array_iSize;
 };
 
-void BGSPackageDataObjectList_Randomize(ObjectList* list)
+void BGSPackageDataObjectList_Randomize(BGSPackageDataObjectList* list)
 {
-    if (list->count <= 1)
+    if (list->Array_iSize <= 1)
         return;
 
     uint32_t first = 0;
-    while (first < list->count)
+    while (first < list->Array_iSize)
     {
-        if (list->entries[first].unk30() != 0)
+        if (list->Array_pBuffer[first].unk30() != 0)
             break;
         ++first;
     }
@@ -1379,14 +1379,14 @@ void BGSPackageDataObjectList_Randomize(ObjectList* list)
     temp.unk24 = 0xffffffff;
     temp.unk2c = fAIDistanceRadiusMinLocation_uValue_str;
 
-    for (uint32_t i = list->count - 1; i > first; --i)
+    for (uint32_t i = list->Array_iSize - 1; i > first; --i)
     {
         uint32_t j = (uint32_t)BSRandom_Int_2((int)first, (int)i);
         if (i != j)
         {
-            temp = list->entries[i];
-            list->entries[i].CopyFrom(list->entries[j]);
-            list->entries[j].StoreFrom(temp);
+            temp = list->Array_pBuffer[i];
+            list->Array_pBuffer[i].CopyFrom(list->Array_pBuffer[j]);
+            list->Array_pBuffer[j].StoreFrom(temp);
         }
     }
 }
@@ -1427,7 +1427,7 @@ struct ObjectListArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // List-valued package data (BGSPackageDataObjectList).
-struct PackageDataObjectList
+struct BGSPackageDataObjectList
 {
     uint8_t headerData[0x18];
     ObjectListArray entries;  // 0x18
@@ -1437,7 +1437,7 @@ struct PackageDataObjectList
 
 void BGSSaveGameBuffer_SaveVariableSizedValue(SaveBuffer* buffer, uint32_t count);
 // Writes the entry count, then each entry's value.
-void PackageDataObjectList::BGSPackageDataObjectList_SaveGame(SaveBuffer* buffer)
+void BGSPackageDataObjectList::BGSPackageDataObjectList_SaveGame(SaveBuffer* buffer)
 {
     const ObjectListArray* list = &entries;
     uint32_t count = list ? entries.count() : 0;
@@ -1452,20 +1452,20 @@ namespace ns_BGSPackageDataObjectList_LoadGame {
 extern "C" uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* self);
 extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 
-struct Cls {
+struct BGSPackageDataObjectList {
     uint8_t unk00[0x18];
-    void** unk18;
+    void** IterInterface;
 };
 
-extern "C" void BGSPackageDataObjectList_LoadGame(Cls* self, void* arg)
+extern "C" void BGSPackageDataObjectList_LoadGame(BGSPackageDataObjectList* self, void* arg)
 {
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(arg);
-    BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(&self->unk18, count);
+    BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(&self->IterInterface, count);
     if (count != 0) {
         uint64_t n = count;
         uint64_t offset = 0;
         do {
-            uint8_t* p = reinterpret_cast<uint8_t*>(self->unk18) + 8 + offset;
+            uint8_t* p = reinterpret_cast<uint8_t*>(self->IterInterface) + 8 + offset;
             void** vtbl = *reinterpret_cast<void***>(p);
             reinterpret_cast<void(*)(void*, void*)>(vtbl[8])(p, arg);
             offset += 0x30;
@@ -1952,7 +1952,7 @@ bool BSTArray<ObjectListItem, BSTArrayHeapAllocator>::CopyTo<ObjectListItem, BST
 // @f4 0x1406b0060
 namespace ns_Find_ObjectListItem {
 
-class Reference
+class TESObjectREFR
 {
 public:
     virtual void Unknown00();
@@ -1962,7 +1962,7 @@ public:
 
 struct ReferencePtr
 {
-    Reference* pointer;
+    TESObjectREFR* pointer;
 };
 
 struct HandleEntry
@@ -1976,12 +1976,12 @@ struct HandleArray
     char pad08[8];
     uint32_t size;          // 0x10
 
-    uint32_t Find_ObjectListItem(Reference* target, uint32_t start);
+    uint32_t Find_ObjectListItem(TESObjectREFR* target, uint32_t start);
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* handle, ReferencePtr* reference);
 
-uint32_t HandleArray::Find_ObjectListItem(Reference* target, uint32_t start)
+uint32_t HandleArray::Find_ObjectListItem(TESObjectREFR* target, uint32_t start)
 {
     uint32_t found = (uint32_t)-1;
     uint32_t count = size;
@@ -1990,7 +1990,7 @@ uint32_t HandleArray::Find_ObjectListItem(Reference* target, uint32_t start)
         ReferencePtr ref;
         ref.pointer = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&((HandleEntry*)(data + 0x10))[i], &ref);
-        Reference* r = ref.pointer;
+        TESObjectREFR* r = ref.pointer;
         bool same = r == target;
         if (r)
         {
@@ -2392,19 +2392,19 @@ void* BGSPackageDataObjectList_scalar_deleting_dtor(void* object, uint32_t flags
 
 // @f4 0x1406b0910
 namespace ns_ObjectListItem_scalar_deleting_dtor {
-struct Object;
+struct ObjectListItem;
 
-struct Object
+struct ObjectListItem
 {
     void* m0; // +0x0
     void* m8; // +0x8
-    int m10; // +0x10
+    int hRef; // +0x10
     uint8_t pad14[0x4];
-    void* m18; // +0x18
-    int m20; // +0x20
-    unsigned int m24; // +0x24
-    int m28; // +0x28
-    float m2c; // +0x2c
+    void* pObject; // +0x18
+    int iAmount; // +0x20
+    unsigned int uiAcquireType; // +0x24
+    int fSortDist; // +0x28
+    float fRadius; // +0x2c
 };
 
 extern float fAIDistanceRadiusMinLocation_uValue_str;
@@ -2418,16 +2418,16 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* ObjectListItem_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* ObjectListItem_scalar_deleting_dtor(ObjectListItem* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = ObjectListItem_vftable_IAIWorldLocationHandle;
     apArg1->m8 = ObjectListItem_vftable_IPackageData;
-    (&apArg1->m10)[0] = BSUntypedPointerHandle_21_5_hNull;
-    apArg1->m24 = 0xffffffff;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
-    apArg1->m2c = fAIDistanceRadiusMinLocation_uValue_str;
+    (&apArg1->hRef)[0] = BSUntypedPointerHandle_21_5_hNull;
+    apArg1->uiAcquireType = 0xffffffff;
+    apArg1->pObject = 0;
+    apArg1->iAmount = 0;
+    apArg1->fSortDist = 0;
+    apArg1->fRadius = fAIDistanceRadiusMinLocation_uValue_str;
     apArg1->m8 = IPackageData_vftable;
     apArg1->m0 = IAIWorldLocationHandle_vftable;
     if ((apArg2 & 1) != 0)
@@ -2813,14 +2813,14 @@ const BSFixedString& BGSPackageDataObjectList::GetTypeName() const
 // @f4 0x1406b0de0
 namespace ns_AIWorldLocationContext_QUser {
 // An object that hands out the pointer it holds.  src: reasoned from the field read
-struct Holder
+struct AIWorldLocationContext
 {
-    void* value;   // 00
+    void* rUser;   // 00
 };
 
-void* AIWorldLocationContext_QUser(Holder* holder)
+void* AIWorldLocationContext_QUser(AIWorldLocationContext* holder)
 {
-    return holder->value;
+    return holder->rUser;
 }
 }   // namespace ns_AIWorldLocationContext_QUser
 

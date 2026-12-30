@@ -2122,7 +2122,7 @@ struct BehaviorStackFrameArray
 
 class CombatBehaviorThread;
 
-struct BehaviorContextPtr
+struct ObjectPtr
 {
     CombatBehaviorThread* pThread;  // 0x00
     unsigned int uiStackIndex;      // 0x08
@@ -2146,7 +2146,7 @@ public:
     unsigned int uiSize;                      // 0x00c
     BehaviorStackFrameArray StackFrameArray;  // 0x010
     unsigned int uiStackPosition;             // 0x120
-    BehaviorContextPtr ContextPtr;            // 0x128
+    ObjectPtr ContextPtr;            // 0x128
     unsigned char pad138[0x20];               // 0x138
     CombatBehaviorController* pController;    // 0x158
 };
@@ -2408,7 +2408,7 @@ public:
     }
 };
 
-struct CombatBehaviorControl
+struct CombatBehaviorController
 {
     uint8_t pad00[0x68];
     CombatController* pCombatController;
@@ -2417,7 +2417,7 @@ struct CombatBehaviorControl
 struct CombatBehaviorThread
 {
     uint8_t pad00[0x158];
-    CombatBehaviorControl* pControl;
+    CombatBehaviorController* pControl;
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;

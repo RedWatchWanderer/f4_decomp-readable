@@ -18,9 +18,9 @@
 
 // @f4 0x141f53110
 namespace ns_hkbRadialSelectorGenerator_ctor {
-struct Object;
+struct hkbRadialSelectorGenerator;
 
-struct Object
+struct hkbRadialSelectorGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
@@ -34,7 +34,7 @@ struct Object
     void* m98; // +0x98
     __int64 ma0; // +0xa0
     int ma8; // +0xa8
-    unsigned char mac; // +0xac
+    unsigned char m_hasSetLocalTime; // +0xac
 };
 
 extern unsigned char hkbGenerator_vftable[];
@@ -42,7 +42,7 @@ extern unsigned char hkbRadialSelectorGenerator_vftable[];
 void hkbGeneratorPartitionInfo_ctor(void*);
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbRadialSelectorGenerator_ctor(Object* apArg1)
+void* hkbRadialSelectorGenerator_ctor(hkbRadialSelectorGenerator* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0xe);
     apArg1->m0 = hkbGenerator_vftable;
@@ -55,24 +55,24 @@ void* hkbRadialSelectorGenerator_ctor(Object* apArg1)
     apArg1->m98 = 0;
     apArg1->ma0 = -1;
     apArg1->ma8 = 0;
-    (&apArg1->mac)[0] = 0;
+    (&apArg1->m_hasSetLocalTime)[0] = 0;
     return apArg1;
 }
 }   // namespace ns_hkbRadialSelectorGenerator_ctor
 
 // @f4 0x141f534e0
 namespace ns_hkbRadialSelectorGenerator_activate {
-struct Object;
+struct hkbRadialSelectorGenerator;
 
-struct Object
+struct hkbRadialSelectorGenerator
 {
     uint8_t pad0[0xac];
     unsigned char mac; // +0xac
 };
 
-void hkbRadialSelectorGenerator_chooseBestPair(Object*);
+void hkbRadialSelectorGenerator_chooseBestPair(hkbRadialSelectorGenerator*);
 
-void hkbRadialSelectorGenerator_activate(Object* apArg1)
+void hkbRadialSelectorGenerator_activate(hkbRadialSelectorGenerator* apArg1)
 {
     apArg1->mac = 0;
     hkbRadialSelectorGenerator_chooseBestPair(apArg1);
@@ -317,18 +317,18 @@ void hkbRadialSelectorGenerator::generate(const hkbContext& context, const hkbGe
 
 // @f4 0x141f53a10
 namespace ns_hkbRadialSelectorGenerator_canRecycleOutput {
-struct Object;
+struct hkbRadialSelectorGenerator;
 
-struct Object
+struct hkbRadialSelectorGenerator
 {
     uint8_t pad0[0xa4];
-    int ma4; // +0xa4
+    int m_currentEndpointIndex; // +0xa4
 };
 
 
-bool hkbRadialSelectorGenerator_canRecycleOutput(Object* apArg1)
+bool hkbRadialSelectorGenerator_canRecycleOutput(hkbRadialSelectorGenerator* apArg1)
 {
-    return (apArg1->ma4 != -1);
+    return (apArg1->m_currentEndpointIndex != -1);
 }
 }   // namespace ns_hkbRadialSelectorGenerator_canRecycleOutput
 
@@ -502,7 +502,7 @@ struct Object {
     float upper;
 };
 
-struct Generator {
+struct hkbRadialSelectorGenerator {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -541,7 +541,7 @@ static inline __m128 MinVec(float left, float right)
     return _mm_min_ss(_mm_load_ss(&left), _mm_load_ss(&right));
 }
 
-void hkbRadialSelectorGenerator_chooseBestPair(Generator* generator)
+void hkbRadialSelectorGenerator_chooseBestPair(hkbRadialSelectorGenerator* generator)
 {
     int64_t count = generator->count;
     int32_t chosen = 0;
@@ -881,7 +881,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141f544a0
 namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallocate {
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -896,7 +896,7 @@ struct Buffer {
     int32_t count;
 };
 
-void hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallocate(Buffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* allocator)
 {
     buffer->field08 = 0;
     int32_t count = buffer->count;

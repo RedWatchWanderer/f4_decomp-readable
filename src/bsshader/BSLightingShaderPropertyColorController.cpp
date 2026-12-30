@@ -69,56 +69,56 @@ BSLightingShaderPropertyColorController* BSLightingShaderPropertyColorController
 
 // @f4 0x1428c5590
 namespace ns_BSLightingShaderPropertyColorController_CopyMembers {
-struct Obj
+struct BSLightingShaderPropertyColorController
 {
     char pad[0x50];
-    uint32_t value;
+    uint32_t uiType;
 };
 
-void NiPoint3InterpController_CopyMembers(Obj* from, Obj* to);
+void NiPoint3InterpController_CopyMembers(BSLightingShaderPropertyColorController* from, BSLightingShaderPropertyColorController* to);
 
-void BSLightingShaderPropertyColorController_CopyMembers(Obj* from, Obj* to)
+void BSLightingShaderPropertyColorController_CopyMembers(BSLightingShaderPropertyColorController* from, BSLightingShaderPropertyColorController* to)
 {
     NiPoint3InterpController_CopyMembers(from, to);
-    to->value = from->value;
+    to->uiType = from->uiType;
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_CopyMembers
 
 // @f4 0x1428c55c0
 namespace ns_BSLightingShaderPropertyColorController_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 4-byte field at +0x50.  src: reasoned name
-struct Record {
+struct BSLightingShaderPropertyColorController {
     char unknown000[0x50];
-    uint32_t value;
+    uint32_t uiType;
 
-    void BSLightingShaderPropertyColorController_LoadBinary(File* file);
+    void BSLightingShaderPropertyColorController_LoadBinary(NiStream* file);
 };
 
-void NiPoint3InterpController_LoadBinary(Record* record, File* file);
+void NiPoint3InterpController_LoadBinary(BSLightingShaderPropertyColorController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::BSLightingShaderPropertyColorController_LoadBinary(File* file)
+void BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController_LoadBinary(NiStream* file)
 {
     NiPoint3InterpController_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_LoadBinary
 
@@ -143,7 +143,7 @@ void BSLightingShaderPropertyColorController_RegisterStreamables(void)
 // @f4 0x1428c5630
 namespace ns_BSLightingShaderPropertyColorController_SaveBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -151,31 +151,31 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 // A record with a 4-byte field at +0x50.  src: reasoned name
-struct Record {
+struct BSLightingShaderPropertyColorController {
     char unknown000[0x50];
     uint32_t value;
 
-    void BSLightingShaderPropertyColorController_SaveBinary(File* file);
+    void BSLightingShaderPropertyColorController_SaveBinary(NiStream* file);
 };
 
-void NiPoint3InterpController_SaveBinary(Record* record, File* file);
+void NiPoint3InterpController_SaveBinary(BSLightingShaderPropertyColorController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::BSLightingShaderPropertyColorController_SaveBinary(File* file)
+void BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController_SaveBinary(NiStream* file)
 {
     NiPoint3InterpController_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&value, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_SaveBinary
 
@@ -405,17 +405,17 @@ void BSLightingShaderPropertyColorController_InitSDM()
 namespace ns_BSLightingShaderPropertyColorController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; const TypeInfo* base; };
 extern TypeInfo BSLightingShaderProperty_ms_RTTI;
-struct Object
+struct NiObjectNET
 {
     virtual void slot0();
     virtual void slot1();
     virtual TypeInfo* GetType();
 };
-struct Controller
+struct BSLightingShaderPropertyColorController
 {
-    bool BSLightingShaderPropertyColorController_InterpTargetIsCorrectType(Object* target) const;
+    bool BSLightingShaderPropertyColorController_InterpTargetIsCorrectType(NiObjectNET* target) const;
 };
-bool Controller::BSLightingShaderPropertyColorController_InterpTargetIsCorrectType(Object* target) const
+bool BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController_InterpTargetIsCorrectType(NiObjectNET* target) const
 {
     if (target)
     {
@@ -436,10 +436,10 @@ bool Controller::BSLightingShaderPropertyColorController_InterpTargetIsCorrectTy
 
 // @f4 0x1428c58f0
 namespace ns_BSLightingShaderPropertyColorController_GetTargetPoint3Value {
-struct ShaderColor {
-    float red;
-    float green;
-    float blue;
+struct NiPoint3 {
+    float x;
+    float y;
+    float z;
 };
 
 extern const uint32_t BSLightingShaderPropertyColorController_uiOffsetTableA[];
@@ -455,16 +455,16 @@ struct BSLightingShaderPropertyColorController {
     char unknown1[0x10];
     uint32_t colorIndex;
 
-    void GetTargetPoint3Value(ShaderColor& color) const;
+    void GetTargetPoint3Value(NiPoint3& color) const;
 };
 
-void BSLightingShaderPropertyColorController::GetTargetPoint3Value(ShaderColor& color) const
+void BSLightingShaderPropertyColorController::GetTargetPoint3Value(NiPoint3& color) const
 {
     const uint32_t offset = BSLightingShaderPropertyColorController_uiOffsetTableA[colorIndex];
-    const ShaderColor& source = *reinterpret_cast<const ShaderColor*>(property->material + offset);
-    color.red = source.red;
-    color.green = source.green;
-    color.blue = source.blue;
+    const NiPoint3& source = *reinterpret_cast<const NiPoint3*>(property->material + offset);
+    color.x = source.x;
+    color.y = source.y;
+    color.z = source.z;
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_GetTargetPoint3Value
 
@@ -523,22 +523,22 @@ bool BSLightingShaderPropertyColorController_lambda_8a775754_helper_func_cdecl(v
 
 // @f4 0x1428c5a20
 namespace ns_BSLightingShaderPropertyColorController_dtor {
-struct RefCounted
+struct NiInterpolator
 {
-	virtual ~RefCounted() {}
+	virtual ~NiInterpolator() {}
 	virtual void DeleteThis() {}
-	long refCount;
+	long m_uiRefCount;
 
 	void DecRef()
 	{
-		if ( _InterlockedDecrement( &refCount ) == 0 )
+		if ( _InterlockedDecrement( &m_uiRefCount ) == 0 )
 		{
 			DeleteThis();
 		}
 	}
 };
 
-struct Container
+struct BSLightingShaderPropertyColorController
 {
 	uint64_t unk_field_1;
 	uint64_t unk_field_2;
@@ -547,16 +547,16 @@ struct Container
 	uint64_t unk_field_5;
 	uint64_t unk_field_6;
 	uint64_t unk_field_7;
-	uint64_t unk_field_8;
-	uint64_t unk_field_9;
-	RefCounted* refCountedPtr;
+	uint64_t m_pkTarget;
+	uint64_t m_spNext;
+	NiInterpolator* m_spInterpolator;
 };
 
 extern "C" void NiTimeController_dtor(void* param);
 
-void BSLightingShaderPropertyColorController_dtor(Container* container)
+void BSLightingShaderPropertyColorController_dtor(BSLightingShaderPropertyColorController* container)
 {
-	RefCounted* ptr = container->refCountedPtr;
+	NiInterpolator* ptr = container->m_spInterpolator;
 	if ( ptr )
 	{
 		ptr->DecRef();
@@ -597,15 +597,15 @@ void* BSLightingShaderPropertyColorController_scalar_deleting_dtor(void** self, 
 // @f4 0x1428c5ac0
 namespace ns_BSLightingShaderPropertyColorController_GetCtlrID {
 extern void* BSLightingShaderPropertyColorController_GetCtlrID_pID2Str[];
-struct Object {
+struct BSLightingShaderPropertyColorController {
     char pad00[0x50];
-    uint32_t kind;  // 50
+    uint32_t uiType;  // 50
 };
 
 // Looks up the object's kind (+0x50) in the table at 0x1438cb1a0.
-void* BSLightingShaderPropertyColorController_GetCtlrID(Object* object)
+void* BSLightingShaderPropertyColorController_GetCtlrID(BSLightingShaderPropertyColorController* object)
 {
-    return BSLightingShaderPropertyColorController_GetCtlrID_pID2Str[object->kind];
+    return BSLightingShaderPropertyColorController_GetCtlrID_pID2Str[object->uiType];
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_GetCtlrID
 
@@ -629,23 +629,23 @@ struct Inner {
     char pad00[0x58];
     char* base;  // 58
 };
-struct Object {
+struct BSLightingShaderPropertyColorController {
     char pad00[0x38];
-    Inner* inner;  // 38
+    Inner* m_pkTarget;  // 38
     char pad40[0x10];
-    uint32_t kind;           // 50
+    uint32_t uiType;           // 50
 };
 
 // The inner object's base (+0x58) plus the offset the table at 0x146733288 gives for the kind.
-char* BSLightingShaderPropertyColorController_QTarget(Object* object)
+char* BSLightingShaderPropertyColorController_QTarget(BSLightingShaderPropertyColorController* object)
 {
-    return object->inner->base + BSLightingShaderPropertyColorController_uiOffsetTableA[object->kind];
+    return object->m_pkTarget->base + BSLightingShaderPropertyColorController_uiOffsetTableA[object->uiType];
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_QTarget
 
 // @f4 0x1428c5b00
 namespace ns_BSLightingShaderPropertyColorController_QType {
-struct UnkObject {
+struct BSLightingShaderPropertyColorController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -653,20 +653,20 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext;
+    uint64_t m_spInterpolator;
+    int uiType;
 };
 
-int BSLightingShaderPropertyColorController_QType(UnkObject* self) {
-    return self->unk50;
+int BSLightingShaderPropertyColorController_QType(BSLightingShaderPropertyColorController* self) {
+    return self->uiType;
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_QType
 
 // @f4 0x1428c5b10
 namespace ns_BSLightingShaderPropertyColorController_SetType {
-struct UnkObject {
+struct BSLightingShaderPropertyColorController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -674,14 +674,14 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    int unk50;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext;
+    uint64_t m_spInterpolator;
+    int uiType;
 };
 
-void BSLightingShaderPropertyColorController_SetType(UnkObject* self, int value) {
-    self->unk50 = value;
+void BSLightingShaderPropertyColorController_SetType(BSLightingShaderPropertyColorController* self, int value) {
+    self->uiType = value;
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_SetType
 

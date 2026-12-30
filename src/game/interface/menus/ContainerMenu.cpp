@@ -67,18 +67,18 @@ struct PluginFileList;
 struct ExtraDataList;
 struct Keyword;
 
-struct ObjectReference
+struct TESObjectREFR
 {
     void** dispatch;
-    PluginFileList* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t runtimeFlags;
-    uint8_t formType;
+    PluginFileList* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 
-    const ObjectReference* AsActor() const
+    const TESObjectREFR* AsActor() const
     {
-        return formType == 0x41 ? this : 0;
+        return cFormType == 0x41 ? this : 0;
     }
 
     ExtraDataList* GetExtraData() const
@@ -90,29 +90,29 @@ struct ObjectReference
 
 
 extern Keyword* pPlayer_2;
-ReferenceHandle* TESObjectREFR_GetHandle(ObjectReference* reference, ReferenceHandle* handle);
-bool TESObjectREFR_IsAnOwner(ObjectReference* reference, const Keyword* keyword, bool checkBase, bool checkInstance);
+ReferenceHandle* TESObjectREFR_GetHandle(TESObjectREFR* reference, ReferenceHandle* handle);
+bool TESObjectREFR_IsAnOwner(TESObjectREFR* reference, const Keyword* keyword, bool checkBase, bool checkInstance);
 bool ExtraDataList_GetOwnedNoCrime(ExtraDataList* extras);
 
-struct ReferenceRequest
+struct OpenContainerMenuEventData
 {
     ReferenceHandle handle;
-    uint32_t mode;
-    bool useFallback;
+    uint32_t eMode;
+    bool ContainerAnimatingOpen;
 
-    ReferenceRequest* OpenContainerMenuEventData_ctor(ObjectReference* reference, uint32_t requestedMode, bool fallback);
+    OpenContainerMenuEventData* OpenContainerMenuEventData_ctor(TESObjectREFR* reference, uint32_t requestedMode, bool fallback);
 };
 
-ReferenceRequest* ReferenceRequest::OpenContainerMenuEventData_ctor(ObjectReference* reference, uint32_t requestedMode, bool fallback)
+OpenContainerMenuEventData* OpenContainerMenuEventData::OpenContainerMenuEventData_ctor(TESObjectREFR* reference, uint32_t requestedMode, bool fallback)
 {
     TESObjectREFR_GetHandle(reference, &handle);
-    mode = requestedMode;
-    useFallback = fallback;
+    eMode = requestedMode;
+    ContainerAnimatingOpen = fallback;
     if (requestedMode == 0 && !reference->AsActor()
         && !TESObjectREFR_IsAnOwner(reference, pPlayer_2, true, false)
         && !ExtraDataList_GetOwnedNoCrime(reference->GetExtraData()))
     {
-        mode = 1;
+        eMode = 1;
     }
     return this;
 }
@@ -155,7 +155,7 @@ struct Counter
 
 extern Counter* ImageSpaceManager_pInstance;
 
-struct Owned
+struct BSGFxShaderFXTarget
 {
     virtual void DeleteThis(uint32_t flags); // slot 0, deleting destructor
 };
@@ -165,12 +165,12 @@ extern void* ContainerMenu_vftable_BSInputEventUser[]; // its vtable for the bas
 extern void* ContainerMenu_vftable_InvInterfaceStateChangeEvent[]; // its vtable for the base at 0xE0
 extern void* ContainerMenu_vftable_MenuOpenCloseEvent[]; // its vtable for the base at 0xE8
 
-struct LocalContainerMenu;
+struct ContainerMenu;
 
-void ContainerMenuBase_dtor(LocalContainerMenu* menu); // base class destructor
+void ContainerMenuBase_dtor(ContainerMenu* menu); // base class destructor
 
 // src: RTTI (ContainerMenu)
-struct LocalContainerMenu
+struct ContainerMenu
 {
     void ContainerMenu_dtor();
 
@@ -181,11 +181,11 @@ struct LocalContainerMenu
     void**           vtableE0;    // 0x0E0
     void**           vtableE8;    // 0x0E8
     uint8_t          unk0F0[0x340];
-    Owned* owned;       // 0x430
+    BSGFxShaderFXTarget* owned;       // 0x430
 };
 
 // Destructor: reinstalls the vtables, updates the open-menu count, deletes the owned object and runs the base destructor.
-void LocalContainerMenu::ContainerMenu_dtor()
+void ContainerMenu::ContainerMenu_dtor()
 {
     vtable = ContainerMenu_vftable_SWFToCodeFunctionHandler;
     vtable10 = ContainerMenu_vftable_BSInputEventUser;
@@ -215,7 +215,7 @@ struct HandleRefObject
     }
 };
 
-struct Owner;
+struct ContainerMenu;
 struct Closure;
 struct Target
 {
@@ -243,29 +243,29 @@ struct RefPtr
     }
 };
 
-struct Owner;
+struct ContainerMenu;
 
 struct Closure
 {
     RefPtr* ref;
-    Owner* self;
-    Closure(RefPtr* r, Owner* s) : ref(r), self(s) {}
+    ContainerMenu* self;
+    Closure(RefPtr* r, ContainerMenu* s) : ref(r), self(s) {}
 };
 
-struct Owner
+struct ContainerMenu
 {
     char pad[0x428];
-    uint32_t handle;            // 0x428
+    uint32_t hContainerRef;            // 0x428
 
     void ContainerMenu_AddTempDroppedItems();
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(uint32_t* handle, RefPtr* reference) throw();
 
-void Owner::ContainerMenu_AddTempDroppedItems()
+void ContainerMenu::ContainerMenu_AddTempDroppedItems()
 {
     RefPtr reference;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &reference);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&hContainerRef, &reference);
     if (reference)
     {
         Target* target = reference->target;
@@ -276,16 +276,16 @@ void Owner::ContainerMenu_AddTempDroppedItems()
 
 // @f4 0x141265b00
 namespace ns_ContainerMenu_AddTempFusionCore {
-struct Object;
+struct ContainerMenu;
 struct Object2;
 struct Object3;
 
-struct Object
+struct ContainerMenu
 {
     uint8_t pad0[0x428];
     unsigned char m428; // +0x428
     uint8_t pad429[0x14];
-    unsigned char m43d; // +0x43d
+    unsigned char bAddedTempItems; // +0x43d
 };
 
 struct Object2
@@ -313,7 +313,7 @@ void* TESObjectREFR_AddTemporaryInventoryItem(void*, void*);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void ContainerMenu_AddTempFusionCore(Object* apArg1)
+void ContainerMenu_AddTempFusionCore(ContainerMenu* apArg1)
 {
     void* tmp;
     unsigned char tmp2[16];
@@ -341,7 +341,7 @@ void ContainerMenu_AddTempFusionCore(Object* apArg1)
             }
             BGSInventoryItem_ctor_ExtraDataList(tmp2, result2, value7, 1);
             TESObjectREFR_AddTemporaryInventoryItem(value2, tmp2);
-            apArg1->m43d = 1;
+            apArg1->bAddedTempItems = 1;
             BGSInventoryItem_dtor(tmp2);
             value11 = value7;
         }
@@ -380,25 +380,25 @@ struct ObjectRefHandle
 };
 
 // src: reasoned - runs the pending action on the stored reference once and clears the pending flag.
-struct PendingRefAction
+struct ContainerMenu
 {
 	void ContainerMenu_RemoveTempItems();
 
 	uint8_t         unk000[0x428];
 	ObjectRefHandle target;   // 428
 	uint8_t         unk42C[0x11];
-	bool            pending;  // 43D
+	bool            bAddedTempItems;  // 43D
 };
 
-void PendingRefAction::ContainerMenu_RemoveTempItems()
+void ContainerMenu::ContainerMenu_RemoveTempItems()
 {
-	if (pending) {
+	if (bAddedTempItems) {
 		TESObjectREFR* looked = 0;
 		target.BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&looked);
 		TESObjectREFR* ref = looked;
 		if (ref)
 			ref->RemoveTemporaryInventoryItems();
-		pending = false;
+		bAddedTempItems = false;
 		if (ref)
 			ref->handleRef.DecRefCount();
 	}
@@ -407,17 +407,17 @@ void PendingRefAction::ContainerMenu_RemoveTempItems()
 
 // @f4 0x141265e70
 namespace ns_ContainerMenu_GetIsItemEquipped {
-struct ItemSlot;
-extern ItemSlot InventoryUserUIInterface_INVALID_ENTRY;
+struct InventoryUserUIInterfaceEntry;
+extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
 extern void* pPlayer_2;
 void* TESObjectREFR_GetHandle(void* source, void* scratch);
-int InventoryUserUIInterfaceEntry_GetEquipState(ItemSlot* item, void* owner, uint8_t flag);
+int InventoryUserUIInterfaceEntry_GetEquipState(InventoryUserUIInterfaceEntry* item, void* owner, uint8_t flag);
 
-struct ItemSlot
+struct InventoryUserUIInterfaceEntry
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t usStackIndexA_ExtendedBuffer_Core_Buffer;
     uint64_t unk18;
 };
 
@@ -425,14 +425,14 @@ struct ItemSlot
 struct ContainerMenu
 {
     uint8_t pad008[0x1f8];
-    ItemSlot* playerItems;
+    InventoryUserUIInterfaceEntry* playerItems;
     uint32_t PlayerInv_StackedEntriesA_iAllocSize;
     uint32_t unk20c;
     uint32_t playerItemCount;
     uint32_t unk214;
     uint8_t playerLocked;
     uint8_t pad219[0x67];
-    ItemSlot* containerItems;
+    InventoryUserUIInterfaceEntry* containerItems;
     uint32_t ContainerInv_StackedEntriesA_iAllocSize;
     uint32_t unk28c;
     uint32_t containerItemCount;
@@ -450,7 +450,7 @@ bool ContainerMenu::GetIsItemEquipped(int index, bool fromContainer)
 {
     if (index > -1)
     {
-        ItemSlot* item;
+        InventoryUserUIInterfaceEntry* item;
         void* owner;
         uint32_t handle;
         uint64_t scratch;
@@ -493,7 +493,7 @@ bool ContainerMenu::GetIsItemEquipped(int index, bool fromContainer)
 
 // @f4 0x141266820
 namespace ns_ContainerMenu_IsPlantedExplosiveWeapon {
-struct Form
+struct Stack
 {
     char pad00[0x1a];
     uint8_t type;           // 0x1a
@@ -503,50 +503,50 @@ struct Form
 
 };
 
-struct Ref
+struct TESObjectWEAP
 {
     char pad00[0x1a];
-    uint8_t type;           // 0x1a
+    uint8_t cFormType;           // 0x1a
     char pad1b[0x200 - 0x1b];
-    void* f200;
+    void* WeaponData_pAmmo;
     char pad208[0x2cf - 0x208];
-    uint8_t f2cf;
+    uint8_t WeaponData_eType;
 };
 
-struct Handle
+struct BGSInventoryItem
 {
-    Ref* object;
+    TESObjectWEAP* pObject;
 };
 
-struct Result
+struct BGSProjectile
 {
     char pad00[0xe8];
-    void* fe8;
+    void* Data_pExplosionType;
 };
 
-Form* BGSInventoryItem_GetStackAt(Handle* handle, uint32_t arg);
-Result* TESObjectWEAP_GetProjectile(Ref* ref, void* arg, uint32_t flag);
+Stack* BGSInventoryItem_GetStackAt(BGSInventoryItem* handle, uint32_t arg);
+BGSProjectile* TESObjectWEAP_GetProjectile(TESObjectWEAP* ref, void* arg, uint32_t flag);
 
-struct Owner
+struct ContainerMenu
 {
     char pad00[0x410];
-    int state;      // 0x410
+    int eMode;      // 0x410
 
-    bool ContainerMenu_IsPlantedExplosiveWeapon(Handle* handle, uint32_t arg);
+    bool ContainerMenu_IsPlantedExplosiveWeapon(BGSInventoryItem* handle, uint32_t arg);
 };
 
-bool Owner::ContainerMenu_IsPlantedExplosiveWeapon(Handle* handle, uint32_t arg)
+bool ContainerMenu::ContainerMenu_IsPlantedExplosiveWeapon(BGSInventoryItem* handle, uint32_t arg)
 {
     bool result = false;
-    Form* form = BGSInventoryItem_GetStackAt(handle, arg);
-    if (state == 2 && form && form->IsBit5())
+    Stack* form = BGSInventoryItem_GetStackAt(handle, arg);
+    if (eMode == 2 && form && form->IsBit5())
     {
-        Ref* obj = handle->object;
-        Ref* ref = obj->type == 0x2b ? obj : 0;
-        if (ref && (uint8_t)(ref->f2cf - 10) <= 1)
+        TESObjectWEAP* obj = handle->pObject;
+        TESObjectWEAP* ref = obj->cFormType == 0x2b ? obj : 0;
+        if (ref && (uint8_t)(ref->WeaponData_eType - 10) <= 1)
         {
-            Result* r = TESObjectWEAP_GetProjectile(ref, ref->f200, 0);
-            if (r && r->fe8)
+            BGSProjectile* r = TESObjectWEAP_GetProjectile(ref, ref->WeaponData_pAmmo, 0);
+            if (r && r->Data_pExplosionType)
                 result = true;
         }
     }
@@ -1865,7 +1865,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -1876,7 +1876,7 @@ struct Collection {
 void BSTArray_ForEach_nsContainerMenu(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_nsContainerMenu on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_nsContainerMenu_BatteryCollector(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_nsContainerMenu_BatteryCollector(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_nsContainerMenu(items, argument);
@@ -2021,23 +2021,23 @@ struct EntryArray
     }
 };
 
-struct EntryOwner
+struct InventoryUserUIInterface
 {
     uint8_t ownerState[0x60];
-    EntryArray array;
-    bool stop;
+    EntryArray StackedEntriesA;
+    bool bEntriesInvalid;
 };
 
 uint32_t ContainerMenu_lambda_418c70d6_operator_call(VisitContext* visitor, Entry* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_418c70d6(EntryOwner* owner, VisitContext* visitor)
+void InventoryUserUIInterface_ForEachEntry_lambda_418c70d6(InventoryUserUIInterface* owner, VisitContext* visitor)
 {
-    const uint32_t count = owner->array.count;
-    Entry* entry = owner->array.GetIterator(0, count);
-    Entry* end = owner->array.GetIterator(count, count);
+    const uint32_t count = owner->StackedEntriesA.count;
+    Entry* entry = owner->StackedEntriesA.GetIterator(0, count);
+    Entry* end = owner->StackedEntriesA.GetIterator(count, count);
     for (; entry != end; ++entry)
     {
-        if (owner->stop || !ContainerMenu_lambda_418c70d6_operator_call(visitor, entry))
+        if (owner->bEntriesInvalid || !ContainerMenu_lambda_418c70d6_operator_call(visitor, entry))
         {
             break;
         }
@@ -2051,27 +2051,27 @@ struct Entry32 {
     uint8_t data[0x20];
 };
 
-struct Container {
+struct InventoryUserUIInterface {
     uint8_t field_0[0x60];
-    Entry32* entries;
+    Entry32* StackedEntriesA_pBuffer;
     uint8_t field_68[0x8];
-    uint32_t count;
+    uint32_t StackedEntriesA_iSize;
     uint8_t pad_74[0x4];
-    bool flag;
+    bool bEntriesInvalid;
 };
 
 int ContainerMenu_lambda_7c9e9ead_operator_call(void* context, Entry32* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_7c9e9ead(Container* container, void* context)
+void InventoryUserUIInterface_ForEachEntry_lambda_7c9e9ead(InventoryUserUIInterface* container, void* context)
 {
     Entry32* end = 0;
     Entry32* begin = 0;
-    if (container->count != 0) {
-        begin = container->entries;
-        end = begin + container->count;
+    if (container->StackedEntriesA_iSize != 0) {
+        begin = container->StackedEntriesA_pBuffer;
+        end = begin + container->StackedEntriesA_iSize;
     }
     for (Entry32* it = begin; it != end; ++it) {
-        if (container->flag)
+        if (container->bEntriesInvalid)
             break;
         if (ContainerMenu_lambda_7c9e9ead_operator_call(context, it) == 0)
             break;
@@ -2219,7 +2219,7 @@ struct SmallArrayUInt16 {
 	uint32_t size;
 };
 
-struct Entry {
+struct InventoryUserUIInterfaceEntry {
 	char pad00[8];
 	SmallArrayUInt16 usStackIndexA;
 };
@@ -2233,19 +2233,19 @@ struct ItemFunctor {
 
 // captures of the barter menu stack lambda, all by reference
 struct Lambda {
-	const Entry& entry;
+	const InventoryUserUIInterfaceEntry& entry;
 	uint32_t& uiourStackID;
 	uint32_t& uiitemStackID;
 	const ItemFunctor& functor;
 };
 
-struct LocalBGSInventoryItem {
+struct BGSInventoryItem {
 	void* pObject;
 	Stack* spStackData;
 };
 
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
-ForEachResult BGSInventoryItem_ForEachStack_lambda_e684aac8(const LocalBGSInventoryItem* apItem, const Lambda& arFunctor)
+ForEachResult BGSInventoryItem_ForEachStack_lambda_e684aac8(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
 	ForEachResult result = kContinue;
 	Stack* s = apItem->spStackData;
@@ -2270,41 +2270,41 @@ ForEachResult BGSInventoryItem_ForEachStack_lambda_e684aac8(const LocalBGSInvent
 
 // @f4 0x141268a90
 namespace ns_BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector {
-struct Node
+struct Stack
 {
     char pad00[0x10];
-    Node* next;       // 0x10
+    Stack* spNextStack;       // 0x10
     char pad18[0x20 - 0x18];
-    uint32_t value;             // 0x20
+    uint32_t uiCount;             // 0x20
 };
 
 struct Source { void* first; };
 
-struct Target
+struct BatteryCollector
 {
     char pad00[0x18];
-    Source** source;  // 0x18
-    uint32_t index;             // 0x20
+    Source** pCurrItem;  // 0x18
+    uint32_t uiStackID;             // 0x20
 
-    Source* GetSource() const { return *source; }
+    Source* GetSource() const { return *pCurrItem; }
 };
 
 bool PowerArmor_IsPowerArmorBattery(void* p);
-void BSTArray_Add_nsContainerMenu(Target* t, uint32_t a, void* b, uint32_t c);
+void BSTArray_Add_nsContainerMenu(BatteryCollector* t, uint32_t a, void* b, uint32_t c);
 
-class List
+class BGSInventoryItem
 {
 public:
     char pad00[8];
-    Node* head;       // 0x08
+    Stack* spStackData;       // 0x08
 
-    int BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector(Target* t);
+    int BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector(BatteryCollector* t);
 };
 
-int List::BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector(Target* t)
+int BGSInventoryItem::BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector(BatteryCollector* t)
 {
     bool done = false;
-    Node* n = head;
+    Stack* n = spStackData;
     while (!done)
     {
         if (!n)
@@ -2314,9 +2314,9 @@ int List::BGSInventoryItem_ForEachStack_nsContainerMenu_BatteryCollector(Target*
         else
         {
             if (PowerArmor_IsPowerArmorBattery(t->GetSource()))
-                BSTArray_Add_nsContainerMenu(t, n->value, t->GetSource(), t->index);
-            ++t->index;
-            n = n->next;
+                BSTArray_Add_nsContainerMenu(t, n->uiCount, t->GetSource(), t->uiStackID);
+            ++t->uiStackID;
+            n = n->spNextStack;
         }
     }
     return 1;
@@ -2461,14 +2461,14 @@ int SortedInsert_unsigned_int_lambda_77cf2765_BSTSmallArrayHeapAllocator_16(Sort
 
 // @f4 0x141268c90
 namespace ns_BSGFxObject_make_unique_ptr_Movie_48 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -2489,7 +2489,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_48(Holder* target, void* first, void* second)
@@ -2570,22 +2570,22 @@ struct Member10
 	char data[0x8];
 };
 
-struct Object
+struct BatteryCollector
 {
 	char pad00[0x10];
 	Member10 k10;
-	unsigned __int64 u18;
-	unsigned int u20;
+	unsigned __int64 pCurrItem;
+	unsigned int uiStackID;
 };
-void BSTArrayHeapAllocator_ctor(Object* apThis);
+void BSTArrayHeapAllocator_ctor(BatteryCollector* apThis);
 void BSTArrayBase_ctor(void* apThis);
 
-Object* nsContainerMenu_BatteryCollector_ctor(Object* apThis)
+BatteryCollector* nsContainerMenu_BatteryCollector_ctor(BatteryCollector* apThis)
 {
 	BSTArrayHeapAllocator_ctor(apThis);
 	BSTArrayBase_ctor(&apThis->k10);
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->pCurrItem = 0;
+	apThis->uiStackID = 0;
 	return apThis;
 }
 }   // namespace ns_nsContainerMenu_BatteryCollector_ctor
@@ -2650,12 +2650,12 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>
-struct BGSProcedureBase_ParameterArray_ParameterArray : BSTArrayHeapAllocator, BSTArrayBase {
+struct BatteryCollector : BSTArrayHeapAllocator, BSTArrayBase {
     void nsContainerMenu_BatteryCollector_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSProcedureBase_ParameterArray_ParameterArray::nsContainerMenu_BatteryCollector_dtor()
+void BatteryCollector::nsContainerMenu_BatteryCollector_dtor()
 {
     if (data) {
         Deallocate();
@@ -2853,13 +2853,13 @@ extern "C" void ContainerMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct ContainerMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *ContainerMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::ContainerMenu_scalar_deleting_dtor(unsigned int flag)
+void *ContainerMenu::ContainerMenu_scalar_deleting_dtor(unsigned int flag)
 {
     ContainerMenu_dtor(this);
 

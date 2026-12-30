@@ -266,40 +266,40 @@ bool TESRegionPointList::Move(TESRegionPoint* apOldPointToFind, TESRegionPoint* 
 
 // @f4 0x140297a40
 namespace ns_TESRegionPointList_Find {
-struct Point2 {
-    float x;
-    float y;
+struct TESRegionPoint {
+    float Point_x;
+    float Point_y;
 };
 
-struct PointNode {
-    Point2* data;
-    PointNode* next;
-    uint64_t unk10;
+struct TESRegionPointList {
+    TESRegionPoint* m_item;
+    TESRegionPointList* m_pkNext;
+    uint64_t pLastScaleResult;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint32_t count;
+    uint32_t iCount;
 };
 
-Point2* TESRegionPointList_Find(PointNode* list, Point2* point, float tolerance)
+TESRegionPoint* TESRegionPointList_Find(TESRegionPointList* list, TESRegionPoint* point, float tolerance)
 {
-    if (!point || list->count == 0)
+    if (!point || list->iCount == 0)
         return 0;
-    for (PointNode* node = list; node; node = node->next) {
-        if (node->data == point)
+    for (TESRegionPointList* node = list; node; node = node->m_pkNext) {
+        if (node->m_item == point)
             return point;
     }
     if (!(tolerance > 0.0f)) {
-        for (PointNode* node = list; node; node = node->next) {
-            Point2* p = node->data;
-            if (p && point->x == p->x && point->y == p->y)
+        for (TESRegionPointList* node = list; node; node = node->m_pkNext) {
+            TESRegionPoint* p = node->m_item;
+            if (p && point->Point_x == p->Point_x && point->Point_y == p->Point_y)
                 return p;
         }
         return 0;
     }
-    for (PointNode* node = list; node; node = node->next) {
-        Point2* p = node->data;
-        if (!(fabsf(point->x - p->x) > tolerance) && !(fabsf(point->y - p->y) > tolerance))
+    for (TESRegionPointList* node = list; node; node = node->m_pkNext) {
+        TESRegionPoint* p = node->m_item;
+        if (!(fabsf(point->Point_x - p->Point_x) > tolerance) && !(fabsf(point->Point_y - p->Point_y) > tolerance))
             return p;
     }
     return 0;
@@ -668,10 +668,10 @@ namespace ns_TESRegionPointList_GetNearestPoint {
 struct Point;
 
 // Singly linked list node (BSSimpleList<Point*>): the item, then the next node.
-struct PointListNode
+struct TESRegionPointList
 {
-    Point* item;
-    PointListNode* next;  // 0x08
+    Point* m_item;
+    TESRegionPointList* m_pkNext;  // 0x08
 };
 
 extern const float real_7f7fffff;
@@ -679,20 +679,20 @@ extern const float real_7f7fffff;
 float TESRegionPoint_GetDistanceSquared(Point* from, Point* to);
 
 // Returns the listed point closest to target (other than target itself), or null.
-Point* TESRegionPointList_GetNearestPoint(PointListNode* node, Point* target)
+Point* TESRegionPointList_GetNearestPoint(TESRegionPointList* node, Point* target)
 {
     Point* closest = 0;
     float closestDistance = real_7f7fffff;
     if (!target)
         return 0;
-    for (; node && node->item; node = node->next)
+    for (; node && node->m_item; node = node->m_pkNext)
     {
-        if (node->item != target)
+        if (node->m_item != target)
         {
-            float distance = TESRegionPoint_GetDistanceSquared(node->item, target);
+            float distance = TESRegionPoint_GetDistanceSquared(node->m_item, target);
             if (distance < closestDistance)
             {
-                closest = node->item;
+                closest = node->m_item;
                 closestDistance = distance;
             }
         }
@@ -709,17 +709,17 @@ extern float real_40000000;
 float TESRegionPoint_GetDistanceSquared(void* first, void* second);
 float TESRegionPoint_GetDistance(void* first, void* second);
 
-struct Node { void* unk00; Node* unk08; };
+struct TESRegionPointList { void* unk00; TESRegionPointList* unk08; };
 
-float TESRegionPointList_CalcDistanceToPoint(Node* root, void* observer)
+float TESRegionPointList_CalcDistanceToPoint(TESRegionPointList* root, void* observer)
 {
     float best = real_7f7fffff;
     float two = real_40000000;
     bool wrapped = false;
-    Node* current = root;
+    TESRegionPointList* current = root;
     do
     {
-        Node* next = current->unk08;
+        TESRegionPointList* next = current->unk08;
         if (next == 0) { next = root; wrapped = true; }
         float da = TESRegionPoint_GetDistanceSquared(observer, current->unk00);
         float db = TESRegionPoint_GetDistanceSquared(observer, next->unk00);

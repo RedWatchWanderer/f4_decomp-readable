@@ -10,45 +10,45 @@ extern "C" void* hclConstraintSet_vftable;
 extern "C" const char str_Unnamed[];
 extern "C" void hkStringPtr_ctor_char(void* self, const char* name);
 
-struct hclConstraintSet_141f78270 {
+struct hclConstraintSet {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t m_name;
+    uint32_t m_type;
 };
 
-extern "C" hclConstraintSet_141f78270* hclConstraintSet_ctor_hclConstraintSetType(hclConstraintSet_141f78270* self, uint32_t value)
+extern "C" hclConstraintSet* hclConstraintSet_ctor_hclConstraintSetType(hclConstraintSet* self, uint32_t value)
 {
-    self->unk08 = 0xFFFF0001;
+    self->m_memSizeAndRefCount = 0xFFFF0001;
     self->vtable = &hclConstraintSet_vftable;
     hkStringPtr_ctor_char(reinterpret_cast<uint8_t*>(self) + 0x10, str_Unnamed);
-    self->unk18 = value;
+    self->m_type = value;
     return self;
 }
 }   // namespace ns_hclConstraintSet_ctor_hclConstraintSetType
 
 // @f4 0x141f782c0
 namespace ns_hclConstraintSet_dtor {
-struct Member10
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct hclConstraintSet
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
+	hkStringPtr m_name;
 };
 extern void* hclConstraintSet_vftable[];
 void hkStringPtr_dtor(void* apThis);
 extern void* hkBaseObject_vftable[];
 
-void hclConstraintSet_dtor(Object* apThis)
+void hclConstraintSet_dtor(hclConstraintSet* apThis)
 {
 	apThis->pVtable = hclConstraintSet_vftable;
-	hkStringPtr_dtor(&apThis->k10);
+	hkStringPtr_dtor(&apThis->m_name);
 	apThis->pVtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hclConstraintSet_dtor

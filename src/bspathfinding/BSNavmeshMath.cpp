@@ -433,20 +433,20 @@ float BSNavmeshMath::GetFullXYAngle(const NiPoint3& aVCenter, const NiPoint3& aV
 
 // @f4 0x1424c5240
 namespace ns_BSNavmeshMath_Get2DBaryCentricCoord_NiPoint2 {
-struct Point2
+struct NiPoint2
 {
     float x;
     float y;
 };
 
-struct Object
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 };
 
-bool BSNavmeshMath_Get2DBaryCentricCoord_NiPoint2(const Point2* a, const Point2* b, const Point2* c, const Point2* d, Object* result)
+bool BSNavmeshMath_Get2DBaryCentricCoord_NiPoint2(const NiPoint2* a, const NiPoint2* b, const NiPoint2* c, const NiPoint2* d, NiPoint3* result)
 {
     float denom = (b->x - a->x) * (c->y - a->y) - (c->x - a->x) * (b->y - a->y);
     if (denom == 0.0f)
@@ -1236,7 +1236,7 @@ namespace ns_BSNavmeshMath_ComputeTriangleXYArea {
 // src: reasoned name unknown; kept as the placeholder.
 // Area of the triangle a, b, c in the xy plane: half the length of the cross product of its edges.
 
-struct Point2
+struct NiPoint3
 {
     float x, y;
 };
@@ -1258,7 +1258,7 @@ struct Vector3
     float x, y, z;
 };
 
-float BSNavmeshMath_ComputeTriangleXYArea(const Point2* a, const Point2* b, const Point2* c)
+float BSNavmeshMath_ComputeTriangleXYArea(const NiPoint3* a, const NiPoint3* b, const NiPoint3* c)
 {
     Vector3 ab(b->x - a->x, b->y - a->y, 0.0f);
     Vector3 ac(c->x - a->x, c->y - a->y, 0.0f);
@@ -1477,12 +1477,12 @@ class NiPoint3
     float GetSquaredXYLength() const {return x*x+y*y;}
     void ScaleByInverse(float f) {float inv=1.0f/f; x*=inv; y*=inv; z*=inv;}
 };
-class SineCosine
+class AngleSinCos
 {
   public:
     float fCos, fSin;
-    SineCosine operator-(const SineCosine&) const;
-    bool FUN_006a06f0(const SineCosine&) const;
+    AngleSinCos operator-(const AngleSinCos&) const;
+    bool FUN_006a06f0(const AngleSinCos&) const;
 };
 class Sphere
 {
@@ -1495,23 +1495,23 @@ enum ANGLE_DIRECTION
     CLOCKWISE,
     COUNTERCLOCKWISE
 };
-class SphereTangent
+class CCTResult
 {
   public:
     ANGLE_DIRECTION direction;
-    SineCosine start, end;
+    AngleSinCos start, end;
 };
-class SphereTangents
+class CCTResults
 {
   public:
-    int count;
-    SphereTangent tangents[2];
+    int eType;
+    CCTResult tangents[2];
 };
 
 inline float FUN_004019b0(float x) {return sqrtf(x);}
 // @fnv 0x006bb570
 int BSNavmeshMath_ComputeTangentPoints(const Sphere& aSphereA, const Sphere& aSphereB, ANGLE_DIRECTION direction,
-                                         SphereTangents& aTangents)
+                                         CCTResults& aTangents)
 {
     int sumSquared = 0;
     NiPoint3 center = aSphereB.Center - aSphereA.Center;
@@ -1532,7 +1532,7 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aSphereA, const Sphere& aSp
     float r2 = center.GetSquaredXYLength();
     if (r2 == 0.0)
     {
-        aTangents.count = 0;
+        aTangents.eType = 0;
         return 0;
     }
     float difference = delta - count;
@@ -1579,7 +1579,7 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aSphereA, const Sphere& aSp
         aTangents.tangents[sumSquared].end.fSin = -aTangents.tangents[sumSquared].start.fSin;
         sumSquared++;
     }
-    aTangents.count = sumSquared;
+    aTangents.eType = sumSquared;
     return sumSquared;
 }
 }   // namespace ns_BSNavmeshMath_ComputeTangentPoints

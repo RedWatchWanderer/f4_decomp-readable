@@ -49,9 +49,9 @@ uint8_t* hkTrackerTypeTreeCache_getTypeExpressionTree(LookupTable* self, uint8_t
 
 // @f4 0x141abc620
 namespace ns_hkTrackerTypeTreeCache_setTypeExpressionTree {
-struct Object;
+struct hkTrackerTypeTreeCache;
 
-struct Object
+struct hkTrackerTypeTreeCache
 {
     uint8_t pad0[0x158];
     unsigned char m158; // +0x158
@@ -59,7 +59,7 @@ struct Object
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*);
 
-void hkTrackerTypeTreeCache_setTypeExpressionTree(Object* apArg1)
+void hkTrackerTypeTreeCache_setTypeExpressionTree(hkTrackerTypeTreeCache* apArg1)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&apArg1->m158);
 }
@@ -235,9 +235,9 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeCache::newNamedNode(hkTrackerTypeT
 
 // @f4 0x141abc8a0
 namespace ns_hkTrackerTypeTreeCache_getNamedNode {
-struct Object;
+struct hkTrackerTypeTreeCache;
 
-struct Object
+struct hkTrackerTypeTreeCache
 {
     uint8_t pad0[0x140];
     unsigned char m140; // +0x140
@@ -245,7 +245,7 @@ struct Object
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
-void hkTrackerTypeTreeCache_getNamedNode(Object* apArg1, void* apArg2)
+void hkTrackerTypeTreeCache_getNamedNode(hkTrackerTypeTreeCache* apArg1, void* apArg2)
 {
     hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m140, apArg2, 0);
 }
@@ -389,9 +389,9 @@ const char* hkTrackerTypeTreeCache::newText(const char* text)
 
 // @f4 0x141abc9b0
 namespace ns_hkTrackerTypeTreeCache_clear {
-struct Object;
+struct hkTrackerTypeTreeCache;
 
-struct Object
+struct hkTrackerTypeTreeCache
 {
     uint8_t pad0[0xb8];
     unsigned char mb8; // +0xb8
@@ -407,7 +407,7 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear(void*)
 void hkStorageStringMap_int_hkContainerHeapAllocator_clear(void*);
 void hkFreeList_freeAllMemory(void*);
 
-void hkTrackerTypeTreeCache_clear(Object* apArg1)
+void hkTrackerTypeTreeCache_clear(hkTrackerTypeTreeCache* apArg1)
 {
     hkFreeList_freeAllMemory(&apArg1->mb8);
     hkStorageStringMap_int_hkContainerHeapAllocator_clear(&apArg1->m128);
@@ -492,9 +492,9 @@ template class hkStringMap<const hkTrackerTypeTreeNode *, hkContainerHeapAllocat
 
 // @f4 0x141abcb10
 namespace ns_hkTrackerTypeTreeCache_dtor {
-struct Object;
+struct hkTrackerTypeTreeCache;
 
-struct Object
+struct hkTrackerTypeTreeCache
 {
     void* m0; // +0x0
     uint8_t pad8[0xb0];
@@ -512,7 +512,7 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
 void hkStorageStringMap_int_hkContainerHeapAllocator_clear(void*);
 void hkFreeList_freeAllMemory(void*);
 
-void* hkTrackerTypeTreeCache_dtor(Object* apArg1)
+void* hkTrackerTypeTreeCache_dtor(hkTrackerTypeTreeCache* apArg1)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m158);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m140);
@@ -541,11 +541,11 @@ void hkTrackerTypeTreeCache_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x141abcbe0
 namespace ns_hkTrackerTypeTreeCache_scalar_deleting_dtor {
-struct Object;
+struct hkTrackerTypeTreeCache;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkTrackerTypeTreeCache
 {
     void* m0; // +0x0
     uint8_t pad8[0x2];
@@ -580,7 +580,7 @@ void hkStorageStringMap_int_hkContainerHeapAllocator_clear(void*);
 void hkFreeList_freeAllMemory(void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkTrackerTypeTreeCache_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* hkTrackerTypeTreeCache_scalar_deleting_dtor(hkTrackerTypeTreeCache* apArg1, int apArg2)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m158);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m140);

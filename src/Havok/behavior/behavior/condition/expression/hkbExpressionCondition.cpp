@@ -313,12 +313,12 @@ void* hkbExpressionCondition_scalar_deleting_dtor(hkReferencedObject* self, unsi
 
 // @f4 0x1419b0b90
 namespace ns_hkbCondition_requiresLua {
-struct Obj
+struct hkbCondition
 {
     bool hkbCondition_requiresLua();
 };
 
-bool Obj::hkbCondition_requiresLua()
+bool hkbCondition::hkbCondition_requiresLua()
 {
     return false;
 }

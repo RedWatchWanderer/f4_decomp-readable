@@ -241,12 +241,12 @@ unsigned char NiBlendAccumTransformInterpolator::AddInterpInfo(
 namespace ns_NiBlendAccumTransformInterpolator_RemoveInterpInfo {
 extern const float real_ff7fffff;
 
-struct Point3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 
-    Point3& operator=(const Point3& source)
+    NiPoint3& operator=(const NiPoint3& source)
     {
         x = source.x;
         y = source.y;
@@ -255,25 +255,25 @@ struct Point3 {
     }
 };
 
-struct Quaternion {
-    float w;
+struct NiQuaternion {
+    float m_fW;
     float x;
-    float y;
-    float z;
+    float m_fY;
+    float m_fZ;
 
-    Quaternion& operator=(const Quaternion& source)
+    NiQuaternion& operator=(const NiQuaternion& source)
     {
-        w = source.w;
+        m_fW = source.m_fW;
         x = source.x;
-        y = source.y;
-        z = source.z;
+        m_fY = source.m_fY;
+        m_fZ = source.m_fZ;
         return *this;
     }
 };
 
-struct QuatTransform {
-    Point3 translation;
-    Quaternion rotation;
+struct NiQuatTransform {
+    NiPoint3 translation;
+    NiQuaternion rotation;
     float scale;
 
     bool IsValid() const
@@ -281,7 +281,7 @@ struct QuatTransform {
         return real_ff7fffff != scale || real_ff7fffff != rotation.x || real_ff7fffff != translation.x;
     }
 
-    QuatTransform& operator=(const QuatTransform& source)
+    NiQuatTransform& operator=(const NiQuatTransform& source)
     {
         translation = source.translation;
         rotation = source.rotation;
@@ -289,12 +289,12 @@ struct QuatTransform {
         return *this;
     }
 
-    QuatTransform& NiQuatTransform_HierApply(QuatTransform& result, const QuatTransform& other) const;
+    NiQuatTransform& NiQuatTransform_HierApply(NiQuatTransform& result, const NiQuatTransform& other) const;
 };
 
-struct AccumulatedBlend {
-    float weight;
-    QuatTransform transform;
+struct AccumArrayItem {
+    float m_fLastTime;
+    NiQuatTransform m_kLastValue;
     unsigned char accumulationState[0x5c];
 
     void NiBlendAccumTransformInterpolator_AccumArrayItem_ClearValues();
@@ -302,8 +302,8 @@ struct AccumulatedBlend {
 
 struct Interpolator;
 
-struct BlendSlot {
-    Interpolator* interpolator;
+struct InterpArrayItem {
+    Interpolator* m_spInterpolator;
     unsigned char blendState[0x18];
 };
 
@@ -311,10 +311,10 @@ struct NiBlendAccumTransformInterpolator {
     unsigned char interpolatorState[0x1a];
     uint8_t activeCount;
     uint8_t singleIndex;
-    BlendSlot* slots;
+    InterpArrayItem* slots;
     unsigned char blendState[0x20];
-    QuatTransform accumulated;
-    AccumulatedBlend* blends;
+    NiQuatTransform accumulated;
+    AccumArrayItem* blends;
     bool resetAccumulation;
 
     void NiBlendInterpolator_RemoveInterpInfo(uint8_t index);
@@ -328,16 +328,16 @@ void NiBlendAccumTransformInterpolator::RemoveInterpInfo(uint8_t index)
         const uint8_t activeIndex = singleIndex;
         if (index == activeIndex && accumulated.IsValid())
         {
-            const QuatTransform& transform = blends[activeIndex].transform;
+            const NiQuatTransform& transform = blends[activeIndex].m_kLastValue;
             if (transform.IsValid())
             {
-                QuatTransform combined;
+                NiQuatTransform combined;
                 accumulated = accumulated.NiQuatTransform_HierApply(combined, transform);
             }
         }
     }
 
-    const bool occupied = slots[index].interpolator != 0;
+    const bool occupied = slots[index].m_spInterpolator != 0;
     NiBlendInterpolator_RemoveInterpInfo(index);
     if (activeCount == 1 && occupied)
     {
@@ -368,8 +368,8 @@ struct NiQuatTransform {
   void HierInvert(NiQuatTransform &) const;
   NiQuatTransform HierApply(const NiQuatTransform &) const;
 };
-struct AccumulationEntry {
-  float time;
+struct AccumArrayItem {
+  float m_fLastTime;
   NiQuatTransform current, previous;
   float cachedMotion[15];
 };
@@ -381,7 +381,7 @@ struct NiBlendAccumTransformInterpolator {
   float singleTime;
   float blendWeights[4];
   NiQuatTransform accumulated;
-  AccumulationEntry *entries;
+  AccumArrayItem *entries;
   bool reset;
   void CalculateSingleValue(float, void *);
   bool StoreSingleValue(float, void *, NiQuatTransform &);
@@ -622,35 +622,35 @@ struct NiInterpolator {
     return methods->update(this, time, target, result);
   }
 };
-struct InterpItem {
+struct InterpArrayItem {
   NiInterpolator *interpolator;
   float weight, normalizedWeight;
   int priority;
   float easeSpinner, updateTime;
 };
-struct AccumulationEntry {
-  float time;
+struct AccumArrayItem {
+  float m_fLastTime;
   NiQuatTransform current, previous;
   float cachedMotion[15];
 };
 struct NiBlendAccumTransformInterpolator {
   unsigned char interpolatorState[0x18];
   unsigned char flags, capacity, activeCount, singleIndex;
-  InterpItem *items;
+  InterpArrayItem *items;
   float blendParameters[3];
   float singleTime;
   float blendWeights[4];
   NiQuatTransform accumulated;
-  AccumulationEntry *entries;
+  AccumArrayItem *entries;
   bool reset;
   void CalculateSingleValue(float, void *);
 };
 
 void NiBlendAccumTransformInterpolator::CalculateSingleValue(float time, void *target) {
   NiInterpolator *child = items[singleIndex].interpolator;
-  AccumulationEntry &entry = entries[singleIndex];
-  if (entry.time != time) {
-    if (time < entry.time) {
+  AccumArrayItem &entry = entries[singleIndex];
+  if (entry.m_fLastTime != time) {
+    if (time < entry.m_fLastTime) {
       if (entry.previous.invalid()) {
         float begin, end;
         child->GetActiveTimeRange(begin, end, true);
@@ -667,7 +667,7 @@ void NiBlendAccumTransformInterpolator::CalculateSingleValue(float time, void *t
     }
     child->Update(time, target, entry.current);
   }
-  entry.time = time;
+  entry.m_fLastTime = time;
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_CalculateSingleValue
 

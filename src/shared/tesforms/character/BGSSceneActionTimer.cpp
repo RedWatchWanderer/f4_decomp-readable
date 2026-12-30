@@ -273,7 +273,7 @@ void BGSSceneActionTimer_ClearData(void* object)
 // @f4 0x14059cf90
 namespace ns_BGSSceneActionTimer_Copy {
 struct Arg1;
-struct Object;
+struct BGSSceneActionTimer;
 
 struct Arg1
 {
@@ -282,26 +282,26 @@ struct Arg1
 	unsigned int u24;
 };
 
-struct Object
+struct BGSSceneActionTimer
 {
 	char pad00[0x20];
-	unsigned int u20;
-	unsigned int u24;
+	unsigned int fSeconds;
+	unsigned int fMinSeconds;
 };
 
 void BGSSceneAction_Copy();
 unsigned short BGSSceneActionTimer_GetQuestStage(Arg1*);
-void BGSSceneActionTimer_SetQuestStage(Object*, unsigned int);
+void BGSSceneActionTimer_SetQuestStage(BGSSceneActionTimer*, unsigned int);
 
-void BGSSceneActionTimer_Copy(Object* apThis, Arg1* apArg1)
+void BGSSceneActionTimer_Copy(BGSSceneActionTimer* apThis, Arg1* apArg1)
 {
 	BGSSceneAction_Copy();
-	apThis->u20 = apArg1->u20;
+	apThis->fSeconds = apArg1->u20;
 	unsigned int u202 = apArg1->u20;
 	unsigned short questStage = BGSSceneActionTimer_GetQuestStage(apArg1);
 	BGSSceneActionTimer_SetQuestStage(apThis, (unsigned short)questStage);
 	unsigned int u242 = apArg1->u24;
-	apThis->u24 = u242;
+	apThis->fMinSeconds = u242;
 }
 }   // namespace ns_BGSSceneActionTimer_Copy
 
@@ -764,7 +764,7 @@ void BGSSceneActionTimer::ResetActionData()
 
 // @f4 0x14059d3d0
 namespace ns_BGSSceneActionTimer_LoadGame {
-struct Object;
+struct BGSSceneActionTimer;
 
 struct Member28_Object
 {
@@ -786,7 +786,7 @@ struct Member30_Object
 	char data[0x8];
 };
 
-struct Object
+struct BGSSceneActionTimer
 {
 	char pad00[0x28];
 	Member28_Object k28;
@@ -796,9 +796,9 @@ struct Object
 };
 
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-void BGSSceneAction_LoadGame(Object*, unsigned __int64, unsigned __int64);
+void BGSSceneAction_LoadGame(BGSSceneActionTimer*, unsigned __int64, unsigned __int64);
 
-void BGSSceneActionTimer_LoadGame(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void BGSSceneActionTimer_LoadGame(BGSSceneActionTimer* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	BGSLoadGameBuffer_LoadDataEndian(auiArg2, &apThis->k28, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(auiArg2, &apThis->k2d, 1, 1);
@@ -813,57 +813,57 @@ namespace ns_BGSSceneActionTimer_SaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" void BGSSceneAction_SaveGame(void* self, void* dst);
 
-struct Src {
+struct BGSSceneActionTimer {
     uint8_t unk00[0x28];
-    float f28;
-    uint8_t unk2c;
-    uint8_t unk2d;
+    float fTimer;
+    uint8_t bScriptEndRun;
+    uint8_t bRunEnd;
     uint8_t unk2e[2];
-    float f30;
+    float fCurrentSeconds;
 };
 
-struct Dst {
+struct BGSSaveFormBuffer {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void BGSSceneActionTimer_SaveGame(Src* src, Dst* dst)
+extern "C" void BGSSceneActionTimer_SaveGame(BGSSceneActionTimer* src, BGSSaveFormBuffer* dst)
 {
-    uint32_t idx = dst->size + 4;
-    float f = src->f28;
-    if (idx > dst->capacity) {
+    uint32_t idx = dst->iBufferPosition + 4;
+    float f = src->fTimer;
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
+    *reinterpret_cast<float*>(dst->Buffer + dst->iBufferPosition) = f;
+    dst->iBufferPosition = idx;
 
-    uint8_t b1 = src->unk2d;
+    uint8_t b1 = src->bRunEnd;
     idx += 1;
-    if (idx > dst->capacity) {
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    dst->data[dst->size] = b1;
-    dst->size = idx;
+    dst->Buffer[dst->iBufferPosition] = b1;
+    dst->iBufferPosition = idx;
 
-    uint8_t b2 = src->unk2c;
+    uint8_t b2 = src->bScriptEndRun;
     idx += 1;
-    if (idx > dst->capacity) {
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    dst->data[dst->size] = b2;
-    dst->size = idx;
+    dst->Buffer[dst->iBufferPosition] = b2;
+    dst->iBufferPosition = idx;
 
     BGSSceneAction_SaveGame(src, dst);
 
-    idx = dst->size + 4;
-    float f2 = src->f30;
-    if (idx > dst->capacity) {
+    idx = dst->iBufferPosition + 4;
+    float f2 = src->fCurrentSeconds;
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f2;
-    dst->size = idx;
+    *reinterpret_cast<float*>(dst->Buffer + dst->iBufferPosition) = f2;
+    dst->iBufferPosition = idx;
 }
 }   // namespace ns_BGSSceneActionTimer_SaveGame
 
@@ -982,7 +982,7 @@ int BGSSceneActionTimer_lambda_ca60abbb_operator_call(void* self, Closable21e* t
 // @f4 0x14059d650
 namespace ns_BGSSceneActionTimer_lambda_ca60abbb_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -993,7 +993,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSSceneActionTimer_lambda_ca60abbb_helper_func_cdecl(Closable221* self)
+int BGSSceneActionTimer_lambda_ca60abbb_helper_func_cdecl(BGSBaseAlias* self)
 {
     if (self != NULL) {
         self->close();
@@ -2029,10 +2029,10 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSSceneActionTimer_Hash(Context* cont
 
 // @f4 0x14059e5f0
 namespace ns_SceneActionResultsCallBack_Load {
-struct Object;
+struct BSStorage;
 struct SceneActionResultsCallBack;
 
-struct Object
+struct BSStorage
 {
     virtual void vf0();
     virtual void vf1();
@@ -2058,7 +2058,7 @@ struct StackObj30
 unsigned char REFREventCallbacks_IEventCallback_Load(void*, void*);
 int BGSNumericIDIndex_GetNumericID(void*);
 
-bool SceneActionResultsCallBack_Load(SceneActionResultsCallBack* apThis, Object* akStorage)
+bool SceneActionResultsCallBack_Load(SceneActionResultsCallBack* apThis, BSStorage* akStorage)
 {
     StackObj30 tmp;
     int tmp2;
@@ -2122,7 +2122,7 @@ void* BSTScatterTableEntry_QKey_BGSSceneActionTimer(void* self) { return self; }
 namespace ns_BGSSceneActionTimer_QSeconds {
 // The object whose value this accessor exposes; only the fields before the
 // returned one are named here.
-struct UnkValueSource
+struct BGSSceneActionTimer
 {
     void* vtable;      // 00
     uint64_t unk08;    // 08
@@ -2130,12 +2130,12 @@ struct UnkValueSource
     uint64_t unk18;    // 18
     uint64_t unk20;    // 20
     uint64_t unk28;    // 28
-    float unk30;       // 30
+    float fCurrentSeconds;       // 30
 };
 
-float BGSSceneActionTimer_QSeconds(UnkValueSource* self)
+float BGSSceneActionTimer_QSeconds(BGSSceneActionTimer* self)
 {
-    return self->unk30;
+    return self->fCurrentSeconds;
 }
 }   // namespace ns_BGSSceneActionTimer_QSeconds
 

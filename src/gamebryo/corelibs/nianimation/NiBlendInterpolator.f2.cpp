@@ -12,10 +12,10 @@
 // @f4 0x141c29f70
 namespace ns_NiBlendInterpolator_IsEqual {
 
-struct Item { char data[0x20]; };
+struct InterpArrayItem { char data[0x20]; };
 
 bool NiInterpolator_IsEqual(void* self, void* other);
-bool NiBlendInterpolator_InterpArrayItem_IsEqual(Item* a, Item* b);
+bool NiBlendInterpolator_InterpArrayItem_IsEqual(InterpArrayItem* a, InterpArrayItem* b);
 
 struct Blend
 {
@@ -27,7 +27,7 @@ struct Blend
     uint8_t b1c;                    // 0x1c
     uint8_t b1d;                    // 0x1d
     char pad1e[2];
-    Item* items;          // 0x20
+    InterpArrayItem* items;          // 0x20
     NiObject* object;     // 0x28
     float f30;                      // 0x30
     float f34;                      // 0x34
@@ -319,37 +319,37 @@ namespace ns_NiBlendInterpolator_GetActiveTimeRangeImpl {
 struct Interp;
 void NiInterpolator_GetActiveTimeRange(Interp* interp, float* a, float* b, int flag);
 
-struct Item
+struct InterpArrayItem
 {
     Interp* interp;         // 0x00
     char pad[0x18];
 };
 
-struct Blend
+struct NiBlendInterpolator
 {
     char pad00[0x19];
-    uint8_t count;                    // 0x19
-    uint8_t mode;                     // 0x1a
-    uint8_t special;                  // 0x1b
+    uint8_t m_ucArraySize;                    // 0x19
+    uint8_t m_ucInterpCount;                     // 0x1a
+    uint8_t m_ucSingleIdx;                  // 0x1b
     char pad1c[4];
-    Item* items;            // 0x20
-    Interp* single;         // 0x28
+    InterpArrayItem* m_pkInterpArray;            // 0x20
+    Interp* m_pkSingleInterpolator;         // 0x28
 
     Interp* Get(uint8_t i) const
     {
-        if (mode == 1 && i == special)
-            return single;
-        return items[i].interp;
+        if (m_ucInterpCount == 1 && i == m_ucSingleIdx)
+            return m_pkSingleInterpolator;
+        return m_pkInterpArray[i].interp;
     }
 
     void NiBlendInterpolator_GetActiveTimeRangeImpl(float& start, float& end);
 };
 
-void Blend::NiBlendInterpolator_GetActiveTimeRangeImpl(float& start, float& end)
+void NiBlendInterpolator::NiBlendInterpolator_GetActiveTimeRangeImpl(float& start, float& end)
 {
     start = 3.402823466e+38f;
     end = -3.402823466e+38f;
-    int n = count;
+    int n = m_ucArraySize;
     for (uint8_t i = 0; i < n; ++i)
     {
         Interp* interp = Get(i);

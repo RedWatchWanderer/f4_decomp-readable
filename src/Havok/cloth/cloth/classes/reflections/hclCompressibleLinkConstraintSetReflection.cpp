@@ -168,12 +168,12 @@ struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigne
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};struct Owner{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;ArrayStorage array;void hclConstraintSet_dtor();Owner* hclCompressibleLinkConstraintSet_scalar_deleting_dtor(unsigned);};Owner* Owner::hclCompressibleLinkConstraintSet_scalar_deleting_dtor(unsigned flags){array.release(16);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};struct hclCompressibleLinkConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;ArrayStorage array;void hclConstraintSet_dtor();hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet_scalar_deleting_dtor(unsigned);};hclCompressibleLinkConstraintSet* hclCompressibleLinkConstraintSet::hclCompressibleLinkConstraintSet_scalar_deleting_dtor(unsigned flags){array.release(16);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_hclCompressibleLinkConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141dfa670
 namespace ns_hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate {
-struct ArrayAllocator
+struct hkMemoryAllocator
 {
     virtual void Destroy();
     virtual void* Allocate(uint32_t bytes);
@@ -188,10 +188,10 @@ struct BlockArray
     uint32_t count;
     int32_t capacityAndFlags;
 
-    void hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate(ArrayAllocator* allocator);
+    void hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate(hkMemoryAllocator* allocator);
 };
 
-void BlockArray::hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate(ArrayAllocator* allocator)
+void BlockArray::hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate(hkMemoryAllocator* allocator)
 {
     int32_t capacity = capacityAndFlags;
     count = 0;

@@ -17,7 +17,7 @@ struct GlobalObject
     virtual void* unk20();
 };
 
-struct SelfObject
+struct hkLoader
 {
     virtual void unk00();
     virtual void unk08();
@@ -33,7 +33,7 @@ struct SelfObject
 
 extern GlobalObject* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
-void hkLoader_load_char(SelfObject* self, void* arg)
+void hkLoader_load_char(hkLoader* self, void* arg)
 {
     void* result = hkSingleton_hkBuiltinTypeRegistry_s_instance->unk20();
     self->unk48(arg, result);
@@ -51,7 +51,7 @@ struct Service
     virtual void* acquire();
 };
 
-struct Handler
+struct hkLoader
 {
     virtual void unk00();
     virtual void unk08();
@@ -66,7 +66,7 @@ struct Handler
 
 extern Service* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
-void hkLoader_load_hkStreamReader(Handler* handler, void* arg)
+void hkLoader_load_hkStreamReader(hkLoader* handler, void* arg)
 {
     void* value = hkSingleton_hkBuiltinTypeRegistry_s_instance->acquire();
     handler->invoke(arg, value);
@@ -75,9 +75,9 @@ void hkLoader_load_hkStreamReader(Handler* handler, void* arg)
 
 // @f4 0x141748860
 namespace ns_hkLoader_load_char_hkTypeInfoRegistry {
-struct Object;
+struct hkLoader;
 
-struct Object
+struct hkLoader
 {
     virtual void vf0();
     virtual void vf1();
@@ -89,7 +89,7 @@ struct Object
 
 extern unsigned char hkRootLevelContainerClass[];
 
-void hkLoader_load_char_hkTypeInfoRegistry(Object* apArg1, void* apArg2, void* apArg3)
+void hkLoader_load_char_hkTypeInfoRegistry(hkLoader* apArg1, void* apArg2, void* apArg3)
 {
     apArg1->vf5(apArg2, hkRootLevelContainerClass, apArg3);
 }
@@ -97,9 +97,9 @@ void hkLoader_load_char_hkTypeInfoRegistry(Object* apArg1, void* apArg2, void* a
 
 // @f4 0x141748880
 namespace ns_hkLoader_load_hkStreamReader_hkTypeInfoRegistry {
-struct Object;
+struct hkLoader;
 
-struct Object
+struct hkLoader
 {
     virtual void vf0();
     virtual void vf1();
@@ -110,7 +110,7 @@ struct Object
 
 extern unsigned char hkRootLevelContainerClass[];
 
-void hkLoader_load_hkStreamReader_hkTypeInfoRegistry(Object* apArg1, void* apArg2, void* apArg3)
+void hkLoader_load_hkStreamReader_hkTypeInfoRegistry(hkLoader* apArg1, void* apArg2, void* apArg3)
 {
     apArg1->vf4(apArg2, hkRootLevelContainerClass, apArg3);
 }
@@ -139,12 +139,12 @@ struct TargetVtbl
     void* (*apply)(void* self, void* key, void* arg, void* resolved);
 };
 
-struct Target
+struct hkLoader
 {
     TargetVtbl* vtbl;
 };
 
-void* hkLoader_load_char_hkClass(Target* target, void* key, void* arg)
+void* hkLoader_load_char_hkClass(hkLoader* target, void* key, void* arg)
 {
     Manager* manager = (Manager*)hkSingleton_hkBuiltinTypeRegistry_s_instance;
     void* resolved = manager->vtbl->resolve(manager, key, arg);
@@ -172,14 +172,14 @@ struct CallerVtbl
     void* (*dispatch)(void* self, void* arg1, void* arg2, void* value);
 };
 
-struct Caller
+struct hkLoader
 {
     CallerVtbl* vtbl;
 };
 
 extern Service* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
-void* hkLoader_load_hkStreamReader_hkClass(Caller* caller, void* reader, void* expectedTopLevelClass)
+void* hkLoader_load_hkStreamReader_hkClass(hkLoader* caller, void* reader, void* expectedTopLevelClass)
 {
     void* value = hkSingleton_hkBuiltinTypeRegistry_s_instance->vtbl->get(hkSingleton_hkBuiltinTypeRegistry_s_instance);
     return caller->vtbl->dispatch(caller, reader, expectedTopLevelClass, value);
@@ -189,14 +189,14 @@ void* hkLoader_load_hkStreamReader_hkClass(Caller* caller, void* reader, void* e
 // @f4 0x141748940
 namespace ns_hkLoader_load_char_hkClass_hkTypeInfoRegistry {
 struct Object;
-struct Object2;
+struct hkLoader;
 
 struct Object
 {
     unsigned char m0; // +0x0
 };
 
-struct Object2
+struct hkLoader
 {
     virtual void vf0();
     virtual void vf1();
@@ -215,7 +215,7 @@ void* hkIstream_ctor_char(void*, void*, void*, void*);
 void* hkIstream_dtor(void*);
 Object* hkIstream_isOk(void*, void*);
 
-void* hkLoader_load_char_hkClass_hkTypeInfoRegistry(Object2* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void* hkLoader_load_char_hkClass_hkTypeInfoRegistry(hkLoader* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     StackObj28 tmp;
     unsigned char tmp2[8];
@@ -238,20 +238,20 @@ void* hkLoader_load_char_hkClass_hkTypeInfoRegistry(Object2* apArg1, void* apArg
 
 // @f4 0x141748ad0
 namespace ns_hkSerializeUtil_ErrorDetails_ctor {
-struct Object;
+struct ErrorDetails;
 
-struct Object
+struct ErrorDetails
 {
-    int m0; // +0x0
+    int id; // +0x0
     uint8_t pad4[0x4];
     unsigned char m8; // +0x8
 };
 
 void hkStringPtr_ctor(void*);
 
-void* hkSerializeUtil_ErrorDetails_ctor(Object* apArg1)
+void* hkSerializeUtil_ErrorDetails_ctor(ErrorDetails* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->id = 0;
     hkStringPtr_ctor(&apArg1->m8);
     return apArg1;
 }

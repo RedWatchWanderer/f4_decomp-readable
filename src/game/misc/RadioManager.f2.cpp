@@ -1603,19 +1603,19 @@ bool BSTScatterTableBase::GetAtImpl(float const& aKey, int& aValue) const
 namespace ns_ReceiverData_GetTunedFreqDist {
 extern float real_7f7fffff;
 
-struct Object
+struct ReceiverData
 {
     uint8_t unknown000[0x48];
-    float unknown048;
-    float unknown04c;
+    float fTunedFreq;
+    float fCurrFreq;
 };
 
-float ReceiverData_GetTunedFreqDist(Object* object)
+float ReceiverData_GetTunedFreqDist(ReceiverData* object)
 {
-    float value = object->unknown048;
+    float value = object->fTunedFreq;
     if (value == 0.0f)
         return real_7f7fffff;
-    return fabsf(object->unknown04c - value);
+    return fabsf(object->fCurrFreq - value);
 }
 }   // namespace ns_ReceiverData_GetTunedFreqDist
 

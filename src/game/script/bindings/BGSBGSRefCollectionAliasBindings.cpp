@@ -56,24 +56,24 @@ int BGSBGSRefCollectionAliasBindings_lambda_dd5f5dcd_helper_func_cdecl(Closable2
 namespace ns_GameScript_mem_RefCollectionAlias_AddRef {
 struct Quest;
 // A reference alias: its quest at +0x10.
-struct Alias {
+struct BGSRefCollectionAlias {
     char pad00[0x10];
-    Quest* quest;  // 10
+    Quest* pOwningQuest;  // 10
 };
 
 // Add `reference` to the alias in its quest.
-void TESQuest_AddRefToCollectionAlias(Quest* quest, Alias* alias, void* reference);
+void TESQuest_AddRefToCollectionAlias(Quest* quest, BGSRefCollectionAlias* alias, void* reference);
 // Report a script error (object, message, VM, stack, severity).
-void GameScript_LogAliasError(Alias* alias, const char* message, void* vm, uint32_t stackId, uint32_t severity);
+void GameScript_LogAliasError(BGSRefCollectionAlias* alias, const char* message, void* vm, uint32_t stackId, uint32_t severity);
 
 // src: string "Cannot add a None reference to the alias" - Papyrus native: add `reference` to the alias.
-void GameScript_mem_RefCollectionAlias_AddRef(void* vm, uint32_t stackId, Alias* alias, void* reference)
+void GameScript_mem_RefCollectionAlias_AddRef(void* vm, uint32_t stackId, BGSRefCollectionAlias* alias, void* reference)
 {
     if (reference != NULL)
     {
-        if (alias->quest != NULL)
+        if (alias->pOwningQuest != NULL)
         {
-            TESQuest_AddRefToCollectionAlias(alias->quest, alias, reference);
+            TESQuest_AddRefToCollectionAlias(alias->pOwningQuest, alias, reference);
         }
     }
     else
@@ -85,18 +85,18 @@ void GameScript_mem_RefCollectionAlias_AddRef(void* vm, uint32_t stackId, Alias*
 
 // @f4 0x1413b2fa0
 namespace ns_GameScript_mem_RefCollectionAlias_Find {
-struct Source
+struct BGSRefCollectionAlias
 {
     char pad[0x10];
-    void* target;
+    void* pOwningQuest;
 };
 
-uint32_t TESQuest_FindRefInCollectionAlias(void* target, Source* source, void* key);
-int GameScript_mem_RefCollectionAlias_Find(void* self, void* unused, Source* source, void* key)
+uint32_t TESQuest_FindRefInCollectionAlias(void* target, BGSRefCollectionAlias* source, void* key);
+int GameScript_mem_RefCollectionAlias_Find(void* self, void* unused, BGSRefCollectionAlias* source, void* key)
 {
     int result = -1;
-    if (key && source->target) {
-        uint32_t index = TESQuest_FindRefInCollectionAlias(source->target, source, key);
+    if (key && source->pOwningQuest) {
+        uint32_t index = TESQuest_FindRefInCollectionAlias(source->pOwningQuest, source, key);
         result = index == 0xFFFFFFFF ? -1 : index;
     }
     return result;
@@ -108,7 +108,7 @@ namespace ns_GameScript_mem_RefCollectionAlias_GetAt {
 // Papyrus native: returns the element at the given index of the alias's reference collection, or null when the
 // index is outside the collection and reports the error to the script VM.
 struct VirtualMachine;
-struct RefCollectionAlias;
+struct BGSRefCollectionAlias;
 
 struct RefCountedBase {
     virtual void Destroy();
@@ -121,20 +121,20 @@ struct ObjectRef {
     RefCountedBase refBase;
 };
 
-struct RefCollectionAlias {
+struct BGSRefCollectionAlias {
     uint8_t unk_0000[0x10];
-    void* collection;
+    void* pOwningQuest;
 };
 
-uint32_t TESQuest_GetRefCollectionCount(void* collection, RefCollectionAlias* alias);
-void TESQuest_GetAtRefCollection(void* collection, RefCollectionAlias* alias, int32_t index, ObjectRef** result);
+uint32_t TESQuest_GetRefCollectionCount(void* collection, BGSRefCollectionAlias* alias);
+void TESQuest_GetAtRefCollection(void* collection, BGSRefCollectionAlias* alias, int32_t index, ObjectRef** result);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-void GameScript_LogAliasError(RefCollectionAlias* alias, const char* message, VirtualMachine* vm, uint32_t stackId, int32_t severity);
+void GameScript_LogAliasError(BGSRefCollectionAlias* alias, const char* message, VirtualMachine* vm, uint32_t stackId, int32_t severity);
 
-ObjectRef* GameScript_mem_RefCollectionAlias_GetAt(VirtualMachine* vm, uint32_t stackId, RefCollectionAlias* alias, int32_t index)
+ObjectRef* GameScript_mem_RefCollectionAlias_GetAt(VirtualMachine* vm, uint32_t stackId, BGSRefCollectionAlias* alias, int32_t index)
 {
     ObjectRef* result = 0;
-    void* collection = alias->collection;
+    void* collection = alias->pOwningQuest;
     if (collection != 0) {
         uint32_t count = TESQuest_GetRefCollectionCount(collection, alias);
         if ((uint32_t)index < count) {
@@ -686,17 +686,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -735,17 +735,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };

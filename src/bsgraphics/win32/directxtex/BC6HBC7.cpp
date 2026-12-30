@@ -2530,28 +2530,28 @@ int DirectX_NBits(int value, uint8_t roundUp)
 namespace ns_DirectX_D3DX_BC6H_EncodeParams_ctor {
 extern "C" void DirectX_INTColor_Set(void* self, void* a, uint8_t b);
 
-struct Cls {
-    float unk00;
-    uint8_t unk04;
-    uint8_t unk05;
-    uint8_t unk06;
-    void* unk08;
+struct EncodeParams {
+    float fBestErr;
+    uint8_t bSigned;
+    uint8_t uMode;
+    uint8_t uShape;
+    void* aHDRPixels;
     uint8_t unk10[0x600];
     uint8_t unk610[0xC0];
 };
 
-extern "C" Cls* DirectX_D3DX_BC6H_EncodeParams_ctor(Cls* self, void* a, uint8_t b)
+extern "C" EncodeParams* DirectX_D3DX_BC6H_EncodeParams_ctor(EncodeParams* self, void* a, uint8_t b)
 {
-    self->unk00 = 3.402823466e38f;
-    self->unk04 = b;
-    self->unk05 = 0;
-    self->unk06 = 0;
-    self->unk08 = a;
+    self->fBestErr = 3.402823466e38f;
+    self->bSigned = b;
+    self->uMode = 0;
+    self->uShape = 0;
+    self->aHDRPixels = a;
     uint8_t* rdi = self->unk610;
     void* rbx = a;
     uint64_t ebp = 0x10;
     do {
-        uint8_t r8b = self->unk04;
+        uint8_t r8b = self->bSigned;
         DirectX_INTColor_Set(rdi, rbx, r8b);
         rbx = static_cast<uint8_t*>(rbx) + 0x10;
         rdi += 0xC;

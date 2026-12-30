@@ -2639,14 +2639,14 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorConte
 
 // @f4 0x14119cc00
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFunc2 {
-struct Stack_14119cc00;
+struct CombatBehaviorStack;
 struct ObjPtr_14119cc00 {
-    Stack_14119cc00* stack;
+    CombatBehaviorStack* stack;
     uint32_t offset;
-    ObjPtr_14119cc00(Stack_14119cc00* s, uint32_t off) : stack(s), offset(off) {}
+    ObjPtr_14119cc00(CombatBehaviorStack* s, uint32_t off) : stack(s), offset(off) {}
 };
 extern "C" {
-void CombatBehaviorStack_CheckBuffer(Stack_14119cc00* self, uint32_t newSize);
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* self, uint32_t newSize);
 void* CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(const uint8_t* target);
 void* CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(const uint8_t* attacker);
 void CombatBehaviorIdle_ctor(void* dst, float val);
@@ -2663,21 +2663,21 @@ struct Idle_14119cc00 {
     uint64_t dummy;
     Idle_14119cc00(float v) { CombatBehaviorIdle_ctor(this, v); }
 };
-struct Stack_14119cc00 {
-    uint8_t* buffer;
-    uint32_t capacity;
-    uint32_t size;
+struct CombatBehaviorStack {
+    uint8_t* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
 
     ObjPtr_14119cc00 Allocate(const Expr_14119cc00& expr);
 };
 // src: PC_PDB_2019 0x14119cc00
-ObjPtr_14119cc00 Stack_14119cc00::Allocate(const Expr_14119cc00& expr) {
-    uint32_t newSize = size + 8;
+ObjPtr_14119cc00 CombatBehaviorStack::Allocate(const Expr_14119cc00& expr) {
+    uint32_t newSize = uiSize + 8;
     CombatBehaviorStack_CheckBuffer(this, newSize);
-    uint32_t oldSize = size;
+    uint32_t oldSize = uiSize;
     ObjPtr_14119cc00 res(this, oldSize);
-    size = newSize;
-    void* p = buffer + oldSize;
+    uiSize = newSize;
+    void* p = pBuffer + oldSize;
     if (p) {
         new (p) Idle_14119cc00(expr);
     }
@@ -3828,26 +3828,26 @@ void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bo
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);                      // src: symbol map (MemoryManager::Deallocate)
 
 // Reference-counted object (count at 0x08), released through its first virtual function.
-class Shared {
+class CombatPathingRequest {
 public:
     virtual void Unk00(uint32_t flags);     // called with 1 when the last reference goes
 
     // Drops one reference; the last one releases the object.
     void DecRef()
     {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&unk08)) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0)
             Unk00(1);
     }
 
-    uint32_t unk08;                 // 0x08  reference count
+    uint32_t uiRefCount;                 // 0x08  reference count
 };
 
 // Owning reference to a Shared.
 struct SharedRef {
-    SharedRef(Shared* target) : object(target)
+    SharedRef(CombatPathingRequest* target) : object(target)
     {
         if (object)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->unk08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
     }
     ~SharedRef()
     {
@@ -3855,7 +3855,7 @@ struct SharedRef {
             object->DecRef();
     }
 
-    Shared* object;
+    CombatPathingRequest* object;
 };
 
 // The 0xB0-byte request object, reference counted at 0x00.
@@ -3889,7 +3889,7 @@ struct RequestRef {
 
 // The object whose first field the request is made for.
 struct Source {
-    Shared* target;       // 0x00
+    CombatPathingRequest* target;       // 0x00
 };
 
 struct Queue;
@@ -4094,23 +4094,23 @@ struct SharedPointer {
     }
 };
 
-struct CountedBase {
+struct BSPathingRequest {
     virtual void* DeleteThis(uint32_t flags);
     virtual int GetType();
-    int field_08;
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&field_08)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             DeleteThis(1);
         }
     }
 };
 
 struct CountedPointer {
-    CountedBase* object;
+    BSPathingRequest* object;
     CountedPointer(const CountedPointer& other) {
         object = other.object;
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->field_08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     ~CountedPointer() {
@@ -4182,23 +4182,23 @@ struct SharedPointer {
     }
 };
 
-struct CountedBase {
+struct BSPathingRequest {
     virtual void* DeleteThis(uint32_t flags);
     virtual int GetType();
-    int field_08;
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&field_08)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             DeleteThis(1);
         }
     }
 };
 
 struct CountedPointer {
-    CountedBase* object;
+    BSPathingRequest* object;
     CountedPointer(const CountedPointer& other) {
         object = other.object;
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->field_08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     ~CountedPointer() {
@@ -4272,23 +4272,23 @@ struct SharedPointer {
     }
 };
 
-struct CountedBase {
+struct BSPathingRequest {
     virtual void* DeleteThis(uint32_t flags);
     virtual int GetType();
-    int field_08;
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&field_08)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             DeleteThis(1);
         }
     }
 };
 
 struct CountedPointer {
-    CountedBase* object;
+    BSPathingRequest* object;
     CountedPointer(const CountedPointer& other) {
         object = other.object;
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->field_08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     ~CountedPointer() {
@@ -4539,35 +4539,35 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextSearch>::LoadGame(
 
 // @f4 0x1411b46f0
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyInvestigateLocation {
-struct RefCounted;
+struct CombatPathingRequest;
 
 struct RefCountedVtable
 {
-    void* (*destroy)(RefCounted* object, uint32_t flags);
+    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
 };
 
-struct RefCounted
+struct CombatPathingRequest
 {
     const RefCountedVtable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
 };
 
 struct RefPtr
 {
-    RefCounted* object;
+    CombatPathingRequest* object;
 
     RefPtr() : object(0) {}
     RefPtr(const RefPtr& other) : object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     RefPtr& operator=(const RefPtr& other)
     {
         RefPtr copy(other);
-        RefCounted* previous = object;
+        CombatPathingRequest* previous = object;
         if (previous != copy.object) {
             object = copy.object;
             copy.object = previous;
@@ -4576,9 +4576,9 @@ struct RefPtr
     }
     ~RefPtr() { Release(object); }
 
-    static void Release(RefCounted* target)
+    static void Release(CombatPathingRequest* target)
     {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->refCount)) == 0) {
+        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
             target->vtable->destroy(target, 1);
         }
     }
@@ -4620,35 +4620,35 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyInvestigateLocation(RefPt
 
 // @f4 0x1411b4790
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicySearch {
-struct RefCounted;
+struct CombatPathingRequest;
 
 struct RefCountedVtable
 {
-    void* (*destroy)(RefCounted* object, uint32_t flags);
+    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
 };
 
-struct RefCounted
+struct CombatPathingRequest
 {
     const RefCountedVtable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
 };
 
 struct RefPtr
 {
-    RefCounted* object;
+    CombatPathingRequest* object;
 
     RefPtr() : object(0) {}
     RefPtr(const RefPtr& other) : object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     RefPtr& operator=(const RefPtr& other)
     {
         RefPtr copy(other);
-        RefCounted* previous = object;
+        CombatPathingRequest* previous = object;
         if (previous != copy.object) {
             object = copy.object;
             copy.object = previous;
@@ -4657,9 +4657,9 @@ struct RefPtr
     }
     ~RefPtr() { Release(object); }
 
-    static void Release(RefCounted* target)
+    static void Release(CombatPathingRequest* target)
     {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->refCount)) == 0) {
+        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
             target->vtable->destroy(target, 1);
         }
     }
@@ -4703,9 +4703,9 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicySearch(RefPtr* destinatio
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicySearchWander {
 // Asks a temporary source object for its current object (virtual slot 13, through an out pointer) and stores it in
 // the reference-counted pointer at +0x00, releasing what was held before.
-struct RefObject
+struct CombatPathingRequest
 {
-	virtual ~RefObject();
+	virtual ~CombatPathingRequest();
 
 	void IncRef() { _InterlockedIncrement(&refCount); }
 	void DecRef()
@@ -4739,13 +4739,13 @@ struct ISource
 	virtual void Unk0A();
 	virtual void Unk0B();
 	virtual void Unk0C();
-	virtual void GetObject(RefObject** a_out);
+	virtual void GetObject(CombatPathingRequest** a_out);
 };
 
 void PathingStreamLoadGame_ctor(SourceStorage* a_source);
 void PathingStreamLoadGame_dtor(SourceStorage* a_source);
 
-static inline void Release(RefObject* a_object)
+static inline void Release(CombatPathingRequest* a_object)
 {
 	if (a_object)
 		a_object->DecRef();
@@ -4753,7 +4753,7 @@ static inline void Release(RefObject* a_object)
 
 struct ObjectPtr
 {
-	RefObject* ptr;
+	CombatPathingRequest* ptr;
 
 	ObjectPtr() : ptr(0) {}
 	ObjectPtr(const ObjectPtr& a_rhs) : ptr(a_rhs.ptr)
@@ -4768,7 +4768,7 @@ struct ObjectPtr
 		ObjectPtr copy(a_rhs);
 		if (ptr != copy.ptr)
 		{
-			RefObject* old = ptr;
+			CombatPathingRequest* old = ptr;
 			ptr = copy.ptr;
 			copy.ptr = old;
 		}

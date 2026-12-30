@@ -9,19 +9,19 @@
 #include "NiPoint3.h"
 
 // @f4 0x140ae5770
-struct Params
+struct XPChangeData
 {
-    uint32_t id;
-    float a;
-    float b;
-    uint8_t flag;
+    uint32_t PlayerLevel;
+    float InitialExperiencePoints;
+    float ExperiencePointsAdded;
+    uint8_t SyncedXP;
 };
 
-Params* XPChangeData_ctor(Params* self, uint32_t id, float a, float b, uint8_t flag)
+XPChangeData* XPChangeData_ctor(XPChangeData* self, uint32_t id, float a, float b, uint8_t flag)
 {
-    self->id = id;
-    self->a = a;
-    self->b = b;
-    self->flag = flag;
+    self->PlayerLevel = id;
+    self->InitialExperiencePoints = a;
+    self->ExperiencePointsAdded = b;
+    self->SyncedXP = flag;
     return self;
 }

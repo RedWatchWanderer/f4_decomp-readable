@@ -35,11 +35,11 @@
 
 // @f4 0x1416eb4d0
 namespace ns_AnimationSpeedInformationTypes_RequestedSpeed_ctor {
-struct Integer {
+struct RequestedSpeed {
     int value;
 };
 
-Integer* AnimationSpeedInformationTypes_RequestedSpeed_ctor(Integer* integer)
+RequestedSpeed* AnimationSpeedInformationTypes_RequestedSpeed_ctor(RequestedSpeed* integer)
 {
     integer->value = 0;
     return integer;
@@ -48,15 +48,15 @@ Integer* AnimationSpeedInformationTypes_RequestedSpeed_ctor(Integer* integer)
 
 // @f4 0x1416eb4e0
 namespace ns_AnimationSpeedInformationTypes_RequestedSpeed_ctor_float {
-struct Object
+struct RequestedSpeed
 {
-    Object* AnimationSpeedInformationTypes_RequestedSpeed_ctor_float(float value);
+    RequestedSpeed* AnimationSpeedInformationTypes_RequestedSpeed_ctor_float(float value);
 
     float value; // 0x00
 };
 
 // Constructor.
-Object* Object::AnimationSpeedInformationTypes_RequestedSpeed_ctor_float(float value)
+RequestedSpeed* RequestedSpeed::AnimationSpeedInformationTypes_RequestedSpeed_ctor_float(float value)
 {
     this->value = value;
     return this;
@@ -65,30 +65,30 @@ Object* Object::AnimationSpeedInformationTypes_RequestedSpeed_ctor_float(float v
 
 // @f4 0x1416eb4f0
 namespace ns_AnimationSpeedInformationTypes_GraphSpeedInput_ctor {
-struct Integer {
-    int value;
+struct GraphSpeedInput {
+    int fGraphSpeedInput;
 };
 
-Integer* AnimationSpeedInformationTypes_GraphSpeedInput_ctor(Integer* integer)
+GraphSpeedInput* AnimationSpeedInformationTypes_GraphSpeedInput_ctor(GraphSpeedInput* integer)
 {
-    integer->value = 0;
+    integer->fGraphSpeedInput = 0;
     return integer;
 }
 }   // namespace ns_AnimationSpeedInformationTypes_GraphSpeedInput_ctor
 
 // @f4 0x1416eb500
 namespace ns_AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float {
-struct Object
+struct GraphSpeedInput
 {
-    Object* AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(float value);
+    GraphSpeedInput* AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(float value);
 
-    float value; // 0x00
+    float fGraphSpeedInput; // 0x00
 };
 
 // Constructor.
-Object* Object::AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(float value)
+GraphSpeedInput* GraphSpeedInput::AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(float value)
 {
-    this->value = value;
+    this->fGraphSpeedInput = value;
     return this;
 }
 }   // namespace ns_AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float
@@ -114,10 +114,10 @@ public:
 };
 
 void BSFixedString_ctor(void* self) throw();
-struct String
+struct BSFixedString
 {
-    String() throw() { BSFixedString_ctor(this); }
-    const char* data;
+    BSFixedString() throw() { BSFixedString_ctor(this); }
+    const char* pData;
 };
 
 class VBase
@@ -140,8 +140,8 @@ public:
 
     LocalBSTArray<void*> a;    // 0x10
     LocalBSTArray<void*> b;    // 0x28
-    String s1;            // 0x40
-    String s2;            // 0x48
+    BSFixedString s1;            // 0x40
+    BSFixedString s2;            // 0x48
     int32_t iStateToSet;
     uint32_t fMoveStopDistanceSpeedFactor;
 };
@@ -160,22 +160,22 @@ struct HeapArray {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSFixedString {
     void* data;
 };
 
-struct Object2 {
+struct AnimationSpeedContour {
     void* vtable;
     uint64_t unk08;
-    HeapArray first;
-    HeapArray second;
-    Object string1;
-    Object string2;
+    HeapArray DirectionMinA;
+    HeapArray DirectionMaxA;
+    BSFixedString EventToReachNode;
+    BSFixedString StateVariableToSet;
 };
 
 extern void* AnimationSpeedContour_vftable[];
 
-void BSFixedString_dtor(Object* str);
+void BSFixedString_dtor(BSFixedString* str);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -190,13 +190,13 @@ static inline void ClearArray(HeapArray* array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void AnimationSpeedContour_dtor(Object2* object)
+void AnimationSpeedContour_dtor(AnimationSpeedContour* object)
 {
     object->vtable = AnimationSpeedContour_vftable;
-    BSFixedString_dtor(&object->string2);
-    BSFixedString_dtor(&object->string1);
-    ClearArray(&object->second);
-    ClearArray(&object->first);
+    BSFixedString_dtor(&object->StateVariableToSet);
+    BSFixedString_dtor(&object->EventToReachNode);
+    ClearArray(&object->DirectionMaxA);
+    ClearArray(&object->DirectionMinA);
 }
 }   // namespace ns_AnimationSpeedContour_dtor
 
@@ -357,12 +357,12 @@ float AnimationSpeedContour::CompareSpeedToContour(
 
 // @f4 0x1416eb7d0
 namespace ns_AnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection {
-struct AnimationSpeedInformationTypes_RequestedSpeed
+struct RequestedSpeed
 {
     float fRequestedSpeed;
 };
 
-struct AnimationSpeedInformationTypes_GraphSpeedInput
+struct GraphSpeedInput
 {
     float fGraphSpeedInput;
 };
@@ -396,10 +396,10 @@ public:
 
 typedef AnimationSpeedInformationTypes_GraphSpeedInputResponse (*GraphSpeedVirtualFn)(
     class AnimationSpeedContour const*,
-    AnimationSpeedInformationTypes_RequestedSpeed const&,
+    RequestedSpeed const&,
     float,
     BSTObjectArena<AnimationSpeedInformationTypes_AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> const&,
-    AnimationSpeedInformationTypes_GraphSpeedInput&,
+    GraphSpeedInput&,
     BSTObjectArena<AnimationSpeedInformationTypes_AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>&);
 
 struct AnimationSpeedContourVTable
@@ -412,10 +412,10 @@ class AnimationSpeedContour
 {
 public:
     AnimationSpeedInformationTypes_GraphSpeedInputResponse GetGraphSpeedForRequestedSpeedAndDirection(
-        AnimationSpeedInformationTypes_RequestedSpeed const& arRequestedSpeedC,
+        RequestedSpeed const& arRequestedSpeedC,
         float afDirectionC,
         BSTObjectArena<AnimationSpeedInformationTypes_AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> const& arLastStateAdjustementMadeAC,
-        AnimationSpeedInformationTypes_GraphSpeedInput& arGraphSpeedInput,
+        GraphSpeedInput& arGraphSpeedInput,
         BSTObjectArena<AnimationSpeedInformationTypes_AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>& arStateAdjustementToMakeA) const;
 
     AnimationSpeedContourVTable* vtable;
@@ -434,10 +434,10 @@ extern "C" void BSFixedString_ctor_2(BSFixedString* dst, BSFixedString const& sr
 
 // src: PC_PDB_2019 0x1416eb7d0
 AnimationSpeedInformationTypes_GraphSpeedInputResponse AnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirection(
-    AnimationSpeedInformationTypes_RequestedSpeed const& arRequestedSpeedC,
+    RequestedSpeed const& arRequestedSpeedC,
     float afDirectionC,
     BSTObjectArena<AnimationSpeedInformationTypes_AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> const& arLastStateAdjustementMadeAC,
-    AnimationSpeedInformationTypes_GraphSpeedInput& arGraphSpeedInput,
+    GraphSpeedInput& arGraphSpeedInput,
     BSTObjectArena<AnimationSpeedInformationTypes_AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16>& arStateAdjustementToMakeA) const
 {
     if (BSFixedString_QLength(&StateVariableToSet) != 0 && iStateToSet >= 0)
@@ -484,7 +484,7 @@ void* AnimationSpeedInformation_ctor(void* rcx)
 // @f4 0x1416ebae0
 namespace ns_AnimationSpeedInformation_dtor {
 // src: reasoned layout: a list at +8
-struct Owner {
+struct AnimationSpeedInformation {
     void* unk00;   // 00
     char list[8];  // 08
 };
@@ -493,7 +493,7 @@ void BSTScatterTableKernel_NoOpFunctor_AnimationSpeedContour_BSTSmartPointerIntr
 void* BSTScatterTableBase_KillTable_BSTSmartPointer_AnimationSpeedContour(void* list, void (*visit)(), bool flag);
 
 // src: reasoned; runs BSTScatterTableBase_KillTable_BSTSmartPointer_AnimationSpeedContour over the +8 list with the BSTScatterTableKernel_NoOpFunctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount visitor. Name unknown.
-void* AnimationSpeedInformation_dtor(Owner* owner)
+void* AnimationSpeedInformation_dtor(AnimationSpeedInformation* owner)
 {
     return BSTScatterTableBase_KillTable_BSTSmartPointer_AnimationSpeedContour(owner->list, BSTScatterTableKernel_NoOpFunctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount, true);
 }
@@ -501,24 +501,24 @@ void* AnimationSpeedInformation_dtor(Owner* owner)
 
 // @f4 0x1416ebd40
 namespace ns_AnimationSpeedInformation_GetContourForStateMachine {
-struct Container
+struct AnimationSpeedInformation
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t SpeedCountours_pTerminator;
     uint64_t unk20;
-    void*    unk28;
+    void*    SpeedCountours_pTable;
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, void* key, int zero);
-bool BSTScatterTableKernel_GetAt_AnimationSpeedInformation(Container* container, void* unk, uint32_t count, void* key, void* out);
+bool BSTScatterTableKernel_GetAt_AnimationSpeedInformation(AnimationSpeedInformation* container, void* unk, uint32_t count, void* key, void* out);
 
-bool AnimationSpeedInformation_GetContourForStateMachine(Container* container, void** key, void** out)
+bool AnimationSpeedInformation_GetContourForStateMachine(AnimationSpeedInformation* container, void** key, void** out)
 {
     void** keyArg = key;
     void* keyValue = *key;
-    Container* base = (Container*)((uint8_t*)container + 8);
+    AnimationSpeedInformation* base = (AnimationSpeedInformation*)((uint8_t*)container + 8);
     void** outArg = out;
 
     uint32_t count;
@@ -673,14 +673,14 @@ Unknown_ScrapArray::Unknown_ScrapArray(const Unknown_Array& copy)
 
 // @f4 0x1416ec670
 namespace ns_BSTObjectArena_Add_AnimationSpeedInformationTypes_int {
-struct ObjectHandle
+struct BSFixedString
 {
-    void* object;
+    void* pData;
 };
 
 struct ObjectEntry
 {
-    ObjectHandle handle;
+    BSFixedString handle;
     uint32_t key;
     bool removed;
     bool active;
@@ -699,9 +699,9 @@ struct EntryPool
 };
 
 ObjectEntry* BSTObjectArena_Reserve_AnimationSpeedInformationTypes(EntryPool* pool);
-ObjectHandle* BSFixedString_ctor_2(ObjectHandle* target, const ObjectHandle* source);
+BSFixedString* BSFixedString_ctor_2(BSFixedString* target, const BSFixedString* source);
 
-uint32_t BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_int(EntryPool* pool, const ObjectHandle& handle, uint32_t key)
+uint32_t BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_int(EntryPool* pool, const BSFixedString& handle, uint32_t key)
 {
     ObjectEntry* entry = BSTObjectArena_Reserve_AnimationSpeedInformationTypes(pool);
     if (entry)
@@ -954,23 +954,23 @@ struct Chunk {
     Chunk* next;
 };
 
-struct Info {
+struct AnimationSpeedContour {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t DirectionMinA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t DirectionMaxA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    void* targetKey;
-    uint32_t targetId;
+    uint64_t EventToReachNode;
+    void* StateVariableToSet;
+    uint32_t iStateToSet;
 };
 
 struct State {
     uint8_t* flag;
-    Info* info;
+    AnimationSpeedContour* info;
 };
 
 struct Context {
@@ -998,12 +998,12 @@ int BSTObjectArena_ForEach_AnimationSpeedInformationTypes(Context* context, Stat
             if (result != 1)
                 break;
 
-            Info* info = state->info;
+            AnimationSpeedContour* info = state->info;
             int value;
-            if (element->key == info->targetKey
+            if (element->key == info->StateVariableToSet
                 && element->flagD != 0
                 && element->flagC == 0
-                && element->id == info->targetId) {
+                && element->id == info->iStateToSet) {
                 value = result;
             } else {
                 value = 0;
@@ -1363,7 +1363,7 @@ void Stream::LoadStringHelper_BSStaticStringT_260(void* out)
 
 // @f4 0x1416ecf80
 namespace ns_NiBinaryStreamLoad_unsigned_char {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -1371,18 +1371,18 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_unsigned_char(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_unsigned_char(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, auiCount);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
 }
 }   // namespace ns_NiBinaryStreamLoad_unsigned_char
 
 // @f4 0x1416ecfa0
 namespace ns_NiBinaryStreamSave_char {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -1391,18 +1391,18 @@ struct Stream
 	virtual void F4();
 	virtual void F5();
 	virtual __int64 Op(const void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamSave_char(Stream* apThis, const void* apValue, unsigned int auiCount)
+void NiBinaryStreamSave_char(NiBinaryStream* apThis, const void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, auiCount);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
 }
 }   // namespace ns_NiBinaryStreamSave_char
 
 // @f4 0x1416ecfc0
 namespace ns_NiBinaryStreamSave_unsigned_char {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -1411,18 +1411,18 @@ struct Stream
 	virtual void F4();
 	virtual void F5();
 	virtual __int64 Op(const void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamSave_unsigned_char(Stream* apThis, const void* apValue, unsigned int auiCount)
+void NiBinaryStreamSave_unsigned_char(NiBinaryStream* apThis, const void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, auiCount);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
 }
 }   // namespace ns_NiBinaryStreamSave_unsigned_char
 
 // @f4 0x1416ecfe0
 namespace ns_NiStreamLoadBinary_char_NiBinaryStream_uint {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -1430,12 +1430,12 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiStreamLoadBinary_char_uint(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiStreamLoadBinary_char_uint(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, auiCount);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
 }
 }   // namespace ns_NiStreamLoadBinary_char_NiBinaryStream_uint
 
@@ -1463,7 +1463,7 @@ void Stream::NiStreamLoadBinary_unsigned_char_NiBinaryStream(void* buffer)
 
 // @f4 0x1416ed020
 namespace ns_NiStreamSaveBinary_char_NiBinaryStream {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -1472,12 +1472,12 @@ struct Stream
 	virtual void F4();
 	virtual void F5();
 	virtual __int64 Op(const void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiStreamSaveBinary_char(Stream* apThis, const void* apValue, unsigned int auiCount)
+void NiStreamSaveBinary_char(NiBinaryStream* apThis, const void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, auiCount);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
 }
 }   // namespace ns_NiStreamSaveBinary_char_NiBinaryStream
 
@@ -1560,19 +1560,19 @@ extern "C" void SaveStringHelper_BSFixedString(Cls* self, void* arg)
 
 // @f4 0x1416ed230
 namespace ns_BSTScatterTableKernel_SetAt_AnimationSpeedInformation {
-struct FixedStr {
+struct BSFixedString {
     const void* pData;
 };
 
-extern "C" void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
+extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
-struct RefObj {
-    virtual ~RefObj();
+struct AnimationSpeedContour {
+    virtual ~AnimationSpeedContour();
     volatile long refCount;
 };
 
 struct SmartPtr {
-    RefObj* ptr;
+    AnimationSpeedContour* ptr;
 
     __forceinline void InitFrom(const SmartPtr& o) {
         ptr = o.ptr;
@@ -1582,8 +1582,8 @@ struct SmartPtr {
     }
 
     __forceinline void Assign(const SmartPtr& o) {
-        RefObj* old = ptr;
-        RefObj* np = o.ptr;
+        AnimationSpeedContour* old = ptr;
+        AnimationSpeedContour* np = o.ptr;
         if (np != old) {
             if (np) {
                 _InterlockedIncrement(&np->refCount);
@@ -1599,16 +1599,16 @@ struct SmartPtr {
 struct ScatterEntry;
 struct ScatterTable;
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_AnimationSpeedContour(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_AnimationSpeedContour(ScatterEntry* dst, ScatterEntry* next, const BSFixedString* key, const SmartPtr* value);
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(ScatterTable* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const void* key, uint32_t seed);
 
 struct ScatterEntry {
-    FixedStr key;
+    BSFixedString key;
     SmartPtr value;
     ScatterEntry* next;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const SmartPtr& newValue) {
+    __forceinline ScatterEntry(ScatterEntry* nextEntry, const BSFixedString& newKey, const SmartPtr& newValue) {
         BSFixedString_ctor_2(&key, &newKey);
         value.InitFrom(newValue);
         next = nextEntry;
@@ -1622,11 +1622,11 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const SmartPtr* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value);
 };
 
 // src: PC_PDB_2019 0x1416ed230
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const SmartPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
@@ -1742,23 +1742,23 @@ struct BSFixedString {
     void* data;
 };
 
-struct RefCounted {
+struct AnimationSpeedContour {
     void** vtable;
     volatile long refCount;
 };
 
 struct Target {
     BSFixedString str;
-    RefCounted* ptr;
+    AnimationSpeedContour* ptr;
     void* unk10;
 };
 
-extern "C" Target* BSTScatterTableEntry_ctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(Target* self, void* apNext, const void* aKey, RefCounted** aValue)
+extern "C" Target* BSTScatterTableEntry_ctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(Target* self, void* apNext, const void* aKey, AnimationSpeedContour** aValue)
 {
     BSFixedString_ctor_2(&self->str, aKey);
-    RefCounted* obj = *aValue;
+    AnimationSpeedContour* obj = *aValue;
     self->ptr = obj;
-    RefCounted* obj2 = *aValue;
+    AnimationSpeedContour* obj2 = *aValue;
     if (obj2 != nullptr) {
         _InterlockedIncrement(&obj2->refCount);
     }
@@ -1771,7 +1771,7 @@ extern "C" Target* BSTScatterTableEntry_ctor_AnimationSpeedContour_BSTSmartPoint
 namespace ns_AnimationSpeedInformationTypes_AnimationStateAdjustment_ctor_BSFixedString {
 void BSFixedString_ctor_2(void* object, void* source);
 
-struct Object {
+struct AnimationStateAdjustment {
     void* unk00;          // 00
     unsigned int value;   // 08
     unsigned char flagA;  // 0c
@@ -1779,7 +1779,7 @@ struct Object {
 };
 
 // src: reasoned; copies the base part (BSFixedString_ctor_2), then clears the value and flags; returns the object. Name unknown.
-Object* AnimationSpeedInformationTypes_AnimationStateAdjustment_ctor_BSFixedString(Object* object, void* source)
+AnimationStateAdjustment* AnimationSpeedInformationTypes_AnimationStateAdjustment_ctor_BSFixedString(AnimationStateAdjustment* object, void* source)
 {
     BSFixedString_ctor_2(object, source);
     object->value = 0;
@@ -1978,7 +1978,7 @@ void Holder::BSTScatterTableDefaultKVStorage_dtor_AnimationSpeedContour()
 
 // @f4 0x1416eda40
 namespace ns_BSTScatterTableEntry_dtor_AnimationSpeedContour {
-struct SharedObject {
+struct AnimationSpeedContour {
     virtual void Destroy(unsigned flags);
     volatile long references;
 };
@@ -1986,7 +1986,7 @@ struct SharedObject {
 
 struct NamedResource {
     FixedString name;
-    SharedObject* object;
+    AnimationSpeedContour* object;
     void* cachedData;
 };
 
@@ -1995,7 +1995,7 @@ extern "C" void BSFixedString_dtor(FixedString*);
 void BSTScatterTableEntry_dtor_AnimationSpeedContour(NamedResource* resource)
 {
     resource->cachedData = 0;
-    SharedObject* object = resource->object;
+    AnimationSpeedContour* object = resource->object;
     if (object && _InterlockedDecrement(&object->references) == 0)
         object->Destroy(1);
     BSFixedString_dtor(&resource->name);
@@ -2094,15 +2094,15 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 void BSFixedString_dtor(FixedString* string);
 
-struct SharedObject
+struct AnimationSpeedContour
 {
     virtual void* Destroy(uint32_t flags);
 
-    long referenceCount;
+    long uiRefCount;
 
     void Release()
     {
-        if (_InterlockedDecrement(&referenceCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             Destroy(1);
     }
 };
@@ -2110,7 +2110,7 @@ struct SharedObject
 struct NamedObject
 {
     FixedString name;
-    SharedObject* object;
+    AnimationSpeedContour* object;
     void* association;
 
     NamedObject* BSTScatterTableEntry_scalar_deleting_dtor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(uint32_t destructionFlags);
@@ -2148,13 +2148,13 @@ inline void ReleaseMemory(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
 }
 
-struct ReferencedObject;
+struct AnimationSpeedContour;
 struct ReferencedObjectDispatch
 {
-    void (*Destroy)(ReferencedObject* object, uint32_t deleteFlags);
+    void (*Destroy)(AnimationSpeedContour* object, uint32_t deleteFlags);
 };
 
-struct ReferencedObject
+struct AnimationSpeedContour
 {
     const ReferencedObjectDispatch* dispatch;
     volatile long referenceCount;
@@ -2162,11 +2162,11 @@ struct ReferencedObject
 
 struct ObjectReference
 {
-    ReferencedObject* object;
+    AnimationSpeedContour* object;
 
     void Release()
     {
-        ReferencedObject* current = object;
+        AnimationSpeedContour* current = object;
         if (current && !_InterlockedDecrement(&current->referenceCount))
             current->dispatch->Destroy(current, 1);
     }

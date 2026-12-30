@@ -84,14 +84,14 @@ Bool LocalHclMoveParticlesOperator::hclMoveParticlesOperator_spuSupported(const 
 namespace ns_hclMoveParticlesOperator_getBufferUsage {
 struct ClothBufferUsage;
 
-struct ClothParticleMapping {
+struct VertexParticlePair {
     uint16_t particleIndex;
     uint16_t otherIndex;
 };
 
 struct hclMoveParticlesOperator {
     char unknown0[0x20];
-    const ClothParticleMapping* mappings;
+    const VertexParticlePair* mappings;
     int mappingCount;
     char unknown1[8];
     uint32_t bufferIndex;

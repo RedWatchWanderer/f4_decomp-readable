@@ -69,16 +69,16 @@ hkArrayBase_hkbClipGenerator_Echo_ctor::hkArrayBase_hkbClipGenerator_Echo_ctor()
 
 // @f4 0x141de0cb0
 namespace ns_hkbClipGeneratorInternalState_ctor {
-struct Object;
+struct hkbClipGeneratorInternalState;
 
-struct Object
+struct hkbClipGeneratorInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbClipGeneratorInternalState_vftable[];
 
-Object* hkbClipGeneratorInternalState_ctor(Object* apArg1)
+hkbClipGeneratorInternalState* hkbClipGeneratorInternalState_ctor(hkbClipGeneratorInternalState* apArg1)
 {
     apArg1->m0 = hkbClipGeneratorInternalState_vftable;
     return apArg1;

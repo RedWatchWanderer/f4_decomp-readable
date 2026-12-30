@@ -1192,22 +1192,22 @@ bool BSPathingLOSGridCell::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingL
 // @f4 0x14251cdb0
 namespace ns_BSPathingLOSGridCell_SetLocationSeen {
 // A reference-counted object (count at +8) deleted through its virtual destructor.
-class LocalShared
+class BSNavmesh
 {
 public:
-    virtual ~LocalShared();
+    virtual ~BSNavmesh();
     volatile long refCount;      // 0x08
 };
 
 // Strong pointer to a Shared object.
 struct SharedPtr
 {
-    LocalShared* object;
+    BSNavmesh* object;
 
     SharedPtr() : object(0) {}
     ~SharedPtr()
     {
-        LocalShared* p = object;
+        BSNavmesh* p = object;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             delete p;
     }
@@ -1227,7 +1227,7 @@ struct FlagArray
     BSTArrayBase base;                 // 0x10
 };
 
-struct Key
+struct BSPathingLocation
 {
     char pad00[0x28];
     uint16_t id;                 // 0x28
@@ -1235,34 +1235,34 @@ struct Key
 
 struct Source;
 bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(Source* source, SharedPtr* result);
-IdArray* BSNavmesh_GetTrianglesForGridCell(LocalShared* object, uint32_t id);
+IdArray* BSNavmesh_GetTrianglesForGridCell(BSNavmesh* object, uint32_t id);
 void BSTArray_char_BSTArrayHeapAllocator_SetSize(FlagArray* array, uint32_t count);
 
-struct Owner
+struct BSPathingLOSGridCell
 {
     void* vtable;                // 0x00
-    bool rebuild;                // 0x08
+    bool bAllSeen;                // 0x08
     char pad09[7];
     FlagArray flags;   // 0x10
-    Source* source;    // 0x28
+    Source* pNavMeshInfo;    // 0x28
     uint32_t id;                 // 0x30
 
-    bool BSPathingLOSGridCell_SetLocationSeen(Key* key, bool set);
+    bool BSPathingLOSGridCell_SetLocationSeen(BSPathingLocation* key, bool set);
 };
 
 // Updates the flag of key (-1 = key, 1 = other; set gives 1). When rebuild is pending, the flag array is rebuilt from
 // the source's id list instead, unless set is true. Returns false when the source has no list or key is absent.
-bool Owner::BSPathingLOSGridCell_SetLocationSeen(Key* key, bool set)
+bool BSPathingLOSGridCell::BSPathingLOSGridCell_SetLocationSeen(BSPathingLocation* key, bool set)
 {
     SharedPtr object;
-    if (!BSNavmeshInfo_GetNavMesh_BSTSmartPointer(source, &object))
+    if (!BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pNavMeshInfo, &object))
         return false;
     IdArray* ids = BSNavmesh_GetTrianglesForGridCell(object.object, id);
-    if (rebuild)
+    if (bAllSeen)
     {
         if (set)
             return true;
-        rebuild = false;
+        bAllSeen = false;
         BSTArray_char_BSTArrayHeapAllocator_SetSize(&flags, ids->base.size);
         for (uint32_t i = 0; i < ids->base.size; ++i)
         {

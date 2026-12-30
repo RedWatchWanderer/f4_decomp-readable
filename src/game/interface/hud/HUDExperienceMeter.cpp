@@ -71,7 +71,7 @@ extern "C" void BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink(void* 
 extern "C" void BSGFxShaderFXTarget_dtor(void* self);
 extern "C" void HUDComponentBase_dtor(void* self);
 
-struct Cls {
+struct HUDExperienceMeter {
     uint8_t unk00[0x50];
     uint8_t unk50[0x1a8];
     uint8_t unk1f8[0x60];
@@ -79,10 +79,10 @@ struct Cls {
     uint8_t unk2b8[0x50];
     uint8_t unk308[0xb0];
     uint8_t unk3b8[0x14];
-    uint8_t unk3cc;
+    uint8_t ExperienceDisplayData_EventDataStruct_OptionalValue_hasValue;
 };
 
-extern "C" void HUDExperienceMeter_dtor(Cls* self)
+extern "C" void HUDExperienceMeter_dtor(HUDExperienceMeter* self)
 {
     *reinterpret_cast<void**>(self) = &HUDExperienceMeter_vftable_BSGFxDisplayObject;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x50) = &HUDExperienceMeter_vftable_BSTEventSink;
@@ -91,8 +91,8 @@ extern "C" void HUDExperienceMeter_dtor(Cls* self)
     if (rcx != nullptr) {
         BSTEventSource_ExperienceMeterDisplayEvent_UnregisterSink(reinterpret_cast<uint8_t*>(rcx) + 0x10, reinterpret_cast<uint8_t*>(self) + 0x3b8);
     }
-    if (self->unk3cc != 0) {
-        self->unk3cc = 0;
+    if (self->ExperienceDisplayData_EventDataStruct_OptionalValue_hasValue != 0) {
+        self->ExperienceDisplayData_EventDataStruct_OptionalValue_hasValue = 0;
     }
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x3b8) = &BSTEventSink_ExperienceMeterDisplayEvent_vftable;
     BSGFxShaderFXTarget_dtor(reinterpret_cast<uint8_t*>(self) + 0x308);

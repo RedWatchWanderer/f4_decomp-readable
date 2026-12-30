@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f89c80
-struct Object
+struct hclShadowBufferDefinition
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -21,9 +21,9 @@ struct Object
 	volatile unsigned int u58;
 };
 extern void* hclShadowBufferDefinition_vftable[];
-void hclBufferDefinition_ctor(Object* apThis);
+void hclBufferDefinition_ctor(hclShadowBufferDefinition* apThis);
 
-Object* hclShadowBufferDefinition_ctor(Object* apThis)
+hclShadowBufferDefinition* hclShadowBufferDefinition_ctor(hclShadowBufferDefinition* apThis)
 {
 	hclBufferDefinition_ctor(apThis);
 	apThis->pVtable = hclShadowBufferDefinition_vftable;

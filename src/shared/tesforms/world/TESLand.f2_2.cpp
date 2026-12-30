@@ -62,24 +62,24 @@ struct ObjectMethods {
 struct SceneObject {
   ObjectMethods *methods;
 };
-struct TerrainNode {
+struct NiNode {
   char nodeState[0x128];
-  SceneObject **children;
+  SceneObject **m_kChildren_m_pBase;
   unsigned short capacity, extent;
   SceneObject *childAt(unsigned short index) const {
     if (extent <= index)
       return 0;
-    return children[index];
+    return m_kChildren_m_pBase[index];
   }
 };
-struct LandData {
-  TerrainNode *quadrants[4];
+struct LoadedLandData {
+  NiNode *quadrants[4];
   char surfaceData[0x6540];
   int cellX, cellY;
 };
 struct TESObjectLAND {
   char formState[0x40];
-  LandData *data;
+  LoadedLandData *data;
 };
 struct TerrainBlock {
   char blockState[0x40];
@@ -119,7 +119,7 @@ void TESObjectLAND_InitDistantTextureBlending(TESObjectLAND *land) {
   NiTexture *noise = BGSTerrainChunk_QDetailNormalTexture();
   NiPoint2 offset = NiPoint2_ZERO;
   for (int i = 0; i < 4; ++i) {
-    TerrainNode *node = land->data->quadrants[i];
+    NiNode *node = land->data->quadrants[i];
     if (!node || !manager)
       continue;
     SceneObject *child = node->childAt(0);
@@ -154,7 +154,7 @@ void TESObjectLAND_InitDistantTextureBlending(TESObjectLAND *land) {
       break;
     }
     if (tile) {
-      LandData *data = land->data;
+      LoadedLandData *data = land->data;
       TerrainBlock *block = tile->block;
       float cx = static_cast<float>(data->cellX),
             cy = static_cast<float>(data->cellY);

@@ -339,16 +339,16 @@ static inline Field& RenderField(Object* object, size_t offset)
     return *reinterpret_cast<Field*>(reinterpret_cast<uint8_t*>(object) + offset);
 }
 
-struct TextureBinding {
-    TextureView* view;
+struct Texture {
+    TextureView* pSRView;
 };
 
 // A texture of a material: the renderer's binding sits at +0x38.
 struct MaterialTexture {
-    TextureBinding* GetBinding()
+    Texture* GetBinding()
     {
         const size_t bindingOffset = 0x38;
-        return RenderField<TextureBinding*>(this, bindingOffset);
+        return RenderField<Texture*>(this, bindingOffset);
     }
 };
 
@@ -386,7 +386,7 @@ struct ShaderBufferLayout {
     }
 };
 
-struct ShaderBufferSlot {
+struct ConstantGroup {
     GpuBuffer* buffer;
     float* constants;
 
@@ -433,21 +433,21 @@ struct GraphicsDevice {
 
 extern __declspec(thread) GraphicsDevice* BSGraphics_pContext;
 
-struct Float2 {
+struct NiPoint2 {
     float x;
     float y;
 };
 
 // The material drawn by the utility shader.
-struct UtilityMaterial {
+struct BSShaderMaterial {
     const void* methods;              // 00
-    uint32_t refCount;                // 08
-    Float2 texCoordOffset[2];         // 0c
-    Float2 texCoordScale[2];          // 1c
+    uint32_t uiRefCount;                // 08
+    NiPoint2 texCoordOffset[2];         // 0c
+    NiPoint2 texCoordScale[2];          // 1c
 
     int32_t GetFeature()
     {
-        typedef int32_t (*Method)(UtilityMaterial*);
+        typedef int32_t (*Method)(BSShaderMaterial*);
         return static_cast<const Method*>(methods)[6](this);
     }
     MaterialTexture*& GetTexture(size_t offset) { return RenderField<MaterialTexture*>(this, offset); }
@@ -459,7 +459,7 @@ struct UtilityMaterial {
 
 struct BSUtilityShader {
     uint32_t GetFlags() { return RenderField<uint32_t>(this, 0x118); }
-    void SetupMaterial(UtilityMaterial* material);
+    void SetupMaterial(BSShaderMaterial* material);
 };
 
 struct Renderer;
@@ -471,17 +471,17 @@ extern float BSGraphics_Renderer_GetShaderConstantPointer_tmp_2[4];
 extern uint32_t BSShaderManager_St_uiTextureTransformCurrentBuffer;
 
 void BSGraphics_CheckCurrentThread();
-ShaderBufferSlot* BSGraphics_Context_GetConstantBuffer_VertexShader(RenderContext* context, ShaderBufferLayout* layout, int32_t bank);
-ShaderBufferSlot* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, ShaderBufferLayout* layout, int32_t bank);
-void BSGraphics_Renderer_SetTexture_Interface3DRenderer(Renderer* renderer, uint32_t slot, TextureBinding* binding);
+ConstantGroup* BSGraphics_Context_GetConstantBuffer_VertexShader(RenderContext* context, ShaderBufferLayout* layout, int32_t bank);
+ConstantGroup* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, ShaderBufferLayout* layout, int32_t bank);
+void BSGraphics_Renderer_SetTexture_Interface3DRenderer(Renderer* renderer, uint32_t slot, Texture* binding);
 void BSGraphics_Renderer_SetTextureMode(Renderer* renderer, uint32_t slot, uint32_t addressMode, uint32_t filterMode);
 
-static inline TextureBinding* BindingOf(MaterialTexture* texture)
+static inline Texture* BindingOf(MaterialTexture* texture)
 {
     return texture ? texture->GetBinding() : 0;
 }
 
-static inline void MapSlot(ShaderBufferSlot* slot)
+static inline void MapSlot(ConstantGroup* slot)
 {
     if (slot->buffer) {
         MappedBuffer mapped;
@@ -490,15 +490,15 @@ static inline void MapSlot(ShaderBufferSlot* slot)
     }
 }
 
-void BSUtilityShader::SetupMaterial(UtilityMaterial* material)
+void BSUtilityShader::SetupMaterial(BSShaderMaterial* material)
 {
     ShaderBufferLayout* vertexLayout = BSShader_pCurrentVertexShader;
     BSGraphics_CheckCurrentThread();
-    ShaderBufferSlot* vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, vertexLayout, 1);
+    ConstantGroup* vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, vertexLayout, 1);
     MapSlot(vertex);
     ShaderBufferLayout* pixelLayout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    ShaderBufferSlot* pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, pixelLayout, 1);
+    ConstantGroup* pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, pixelLayout, 1);
     MapSlot(pixel);
 
     uint32_t flags = GetFlags();
@@ -604,15 +604,15 @@ struct Item
     Inner* inner;
 };
 
-struct Owner
+struct BSRenderPass
 {
     char pad[0x30];
-    Item** items;
+    Item** ppSceneLights;
 };
 
-void BSUtilityShader_GeometrySetupShadowMapTexture(Owner* self, unsigned int index)
+void BSUtilityShader_GeometrySetupShadowMapTexture(BSRenderPass* self, unsigned int index)
 {
-    BSGraphics_gRenderTargetManager.SetTextureRenderTarget(3, self->items[index]->inner->target, false);
+    BSGraphics_gRenderTargetManager.SetTextureRenderTarget(3, self->ppSceneLights[index]->inner->target, false);
     Context* ctx = BSGraphics_pCurContext;
     StateBlock* s = ctx ? &ctx->state : &BSGraphics_pDefaultContext->state;
     if (s->a != 0)
@@ -837,48 +837,48 @@ inline RenderPassState& CurrentPassState()
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 
-struct RenderProperty {
+struct BSUtilityShader {
     unsigned char propertyData[0x118];
-    unsigned int flags;
+    unsigned int uiCurrentTechniqueID;
 };
 
-struct PassMaterial {
+struct BSShaderProperty {
     unsigned char materialData[0x30];
-    unsigned __int64 flags;
+    unsigned __int64 ulFlags;
 };
 
-struct RenderPassInfo {
+struct BSRenderPass {
     unsigned char passData[0x10];
-    PassMaterial* material;
+    BSShaderProperty* pShaderProperty;
     unsigned char geometryData[0x34];
-    unsigned char type;
+    unsigned char eAccumulationHint;
 };
 
-void BSUtilityShader_RestoreGeometry(const RenderProperty* property, const RenderPassInfo* pass)
+void BSUtilityShader_RestoreGeometry(const BSUtilityShader* property, const BSRenderPass* pass)
 {
-    bool special = (property->flags & (1u << 9)) && (property->flags & (1u << 12));
-    if (pass->material && (pass->material->flags & (1ULL << 36)) > 0) {
+    bool special = (property->uiCurrentTechniqueID & (1u << 9)) && (property->uiCurrentTechniqueID & (1u << 12));
+    if (pass->pShaderProperty && (pass->pShaderProperty->ulFlags & (1ULL << 36)) > 0) {
         RenderPassState& state = CurrentPassState();
         if (state.cullMode != 1) {
             state.dirty |= 8;
             state.cullMode = 1;
         }
     }
-    if (property->flags & (1u << 9)) {
+    if (property->uiCurrentTechniqueID & (1u << 9)) {
         RenderPassState& state = CurrentPassState();
         if (state.depthMode != 3) {
             state.dirty |= 4;
             state.depthMode = 3;
         }
     }
-    if (property->flags & (1u << 24)) {
+    if (property->uiCurrentTechniqueID & (1u << 24)) {
         RenderPassState& state = CurrentPassState();
         if (state.writeMode != 1) {
             state.dirty |= 16;
             state.writeMode = 1;
         }
     }
-    if (property->flags & (1u << 20)) {
+    if (property->uiCurrentTechniqueID & (1u << 20)) {
         RenderPassState& raster = CurrentPassState();
         if (raster.depthBias != 0) {
             raster.dirty |= 8;
@@ -895,7 +895,7 @@ void BSUtilityShader_RestoreGeometry(const RenderProperty* property, const Rende
             blend.writeMode = 1;
         }
     }
-    if (!special && pass->type == 10) {
+    if (!special && pass->eAccumulationHint == 10) {
         RenderPassState& state = CurrentPassState();
         if (state.stencilMode != 0 || state.stencilReference != 255) {
             state.dirty |= 4;
@@ -903,7 +903,7 @@ void BSUtilityShader_RestoreGeometry(const RenderProperty* property, const Rende
             state.stencilReference = 255;
         }
     }
-    if (property->flags & (1u << 22)) {
+    if (property->uiCurrentTechniqueID & (1u << 22)) {
         RenderPassState& raster = CurrentPassState();
         if (raster.depthBias != 0) {
             raster.dirty |= 8;

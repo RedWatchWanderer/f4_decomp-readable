@@ -2340,7 +2340,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct hkLifoAllocatorState {
+struct hkLifoAllocator {
     void* vtable;
     void* m_impl;
     int m_slabSize;
@@ -2349,13 +2349,13 @@ struct hkLifoAllocatorState {
     void* m_firstNonLifoEnd;
 };
 
-void hkLifoAllocator_slowBlockFree(hkLifoAllocatorState* allocator, void* p, int numBytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, void* p, int numBytes);
 
 // src: PC_PDB_2019 0x1414df8d0
 void hkDeallocateStack_int(int* ptr, int n)
 {
     int numBytes = (n * 4 + 127) & ~127;
-    hkLifoAllocatorState* lifo = static_cast<hkLifoAllocatorState*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int alignedBytes = (numBytes + 15) & ~15;
     if (numBytes <= lifo->m_slabSize && reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(ptr) + alignedBytes) == lifo->m_cur && lifo->m_firstNonLifoEnd != ptr) {
         lifo->m_cur = ptr;
@@ -2553,16 +2553,16 @@ hkBitField::hkBitField(int numBits, hkBitFieldValue::Initialized initialValue)
 
 // @f4 0x1414e0130
 namespace ns_hknpMotionProperties_ctor_hknpMotionPropertiesId {
-struct Object;
+struct hknpMotionProperties;
 
-struct Object
+struct hknpMotionProperties
 {
     int m0; // +0x0
 };
 
-void hknpMotionProperties_setPreset(Object*, void*, float, float);
+void hknpMotionProperties_setPreset(hknpMotionProperties*, void*, float, float);
 
-void* hknpMotionProperties_ctor_hknpMotionPropertiesId(Object* apArg1, void* apArg2)
+void* hknpMotionProperties_ctor_hknpMotionPropertiesId(hknpMotionProperties* apArg1, void* apArg2)
 {
     apArg1->m0 = 0;
     hknpMotionProperties_setPreset(apArg1, apArg2, 9.81f, 1.0f);
@@ -3347,7 +3347,7 @@ void hkArrayBase<hknpMaterialId>::_pushBack(hkMemoryAllocator& alloc, hknpMateri
 namespace ns_hkArrayBase_hknpMotionCinfo_pushBack {
 struct QwordArray;
 
-struct Object
+struct hknpMotionCinfo
 {
     __m128 unk00;
     __m128 unk10;
@@ -3360,18 +3360,18 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    hknpMotionCinfo* data;
     int32_t size;
     uint32_t capacityBits;
 };
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArrayBase_hknpMotionCinfo_pushBack(EntryArray* array, void* lock, const Object* entry)
+void hkArrayBase_hknpMotionCinfo_pushBack(EntryArray* array, void* lock, const hknpMotionCinfo* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (QwordArray*)array, 0x70);
 
-    Object* slot = array->data + array->size;
+    hknpMotionCinfo* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 
@@ -4415,7 +4415,7 @@ template hknpConstraintCinfo& hkArray<hknpConstraintCinfo, hkContainerHeapAlloca
 namespace ns_hkArray_hknpMotionProperties_hkContainerHeapAllocator_expandOne {
 struct QwordArray;
 
-struct Object
+struct hknpMotionProperties
 {
     uint32_t unk00;
     uint32_t unk04;
@@ -4430,7 +4430,7 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    hknpMotionProperties* data;
     int32_t size;
     uint32_t flags;
 };
@@ -4439,14 +4439,14 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 extern float real_3f800000;
 extern float real_411cf5c3;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
-void hknpMotionProperties_setPreset(Object* entry, int flag, float gravity, float scale);
+void hknpMotionProperties_setPreset(hknpMotionProperties* entry, int flag, float gravity, float scale);
 
-Object* hkArray_hknpMotionProperties_hkContainerHeapAllocator_expandOne(EntryArray* array)
+hknpMotionProperties* hkArray_hknpMotionProperties_hkContainerHeapAllocator_expandOne(EntryArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x40);
 
-    Object* entry = array->data + array->size;
+    hknpMotionProperties* entry = array->data + array->size;
     if (entry != 0)
     {
         float scale = real_3f800000;
@@ -4493,7 +4493,7 @@ void hkArray<hknpMaterialId, hkContainerTempAllocator>::pushBack(const hknpMater
 namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_pushBack {
 struct QwordArray;
 
-struct Object
+struct hknpMotionCinfo
 {
     __m128 unk00;
     __m128 unk10;
@@ -4506,7 +4506,7 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    hknpMotionCinfo* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -4514,12 +4514,12 @@ struct EntryArray
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_pushBack(EntryArray* array, const Object* entry)
+void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpMotionCinfo* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 0x70);
 
-    Object* slot = array->data + array->size;
+    hknpMotionCinfo* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 

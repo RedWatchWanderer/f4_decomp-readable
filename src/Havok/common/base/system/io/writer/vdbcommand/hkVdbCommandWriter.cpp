@@ -9,15 +9,15 @@
 
 // @f4 0x141a9e000
 namespace ns_hkVdbCommandWriter_flush {
-struct Object
+struct hkVdbCommandWriter
 {
     char pad00[0x28];
     int unk28;
 };
 
-void hkVdbCommandWriter_writeCommand(Object* self, uint8_t flag);
+void hkVdbCommandWriter_writeCommand(hkVdbCommandWriter* self, uint8_t flag);
 
-void hkVdbCommandWriter_flush(Object* self)
+void hkVdbCommandWriter_flush(hkVdbCommandWriter* self)
 {
     if (self->unk28 != 0)
         hkVdbCommandWriter_writeCommand(self, 1);
@@ -42,7 +42,7 @@ extern const void* const hkVdbCommandWriter_vftable[];
 extern const void* const hkBaseObject_vftable[];
 void hkVdbCommandWriter_flush(Object*);
 
-struct CommandWriter {
+struct hkVdbCommandWriter {
     const void* const* vtable;
     uint64_t unk08;
     void* data;
@@ -50,7 +50,7 @@ struct CommandWriter {
     int32_t count;
 };
 
-void hkVdbCommandWriter_dtor(CommandWriter* writer)
+void hkVdbCommandWriter_dtor(hkVdbCommandWriter* writer)
 {
     writer->vtable = hkVdbCommandWriter_vftable;
     hkVdbCommandWriter_flush(reinterpret_cast<Object*>(writer));

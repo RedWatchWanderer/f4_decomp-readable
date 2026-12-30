@@ -112,9 +112,9 @@ Object2* hkpBallAndSocketConstraintData_isValid(Object* apArg1, Object2* apArg2)
 
 // @f4 0x14192d4c0
 namespace ns_hkpBallAndSocketConstraintData_getConstraintInfo {
-struct Object;
+struct hkpBallAndSocketConstraintData;
 
-struct Object
+struct hkpBallAndSocketConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -122,7 +122,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpBallAndSocketConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpBallAndSocketConstraintData_getConstraintInfo(hkpBallAndSocketConstraintData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x50, apArg2);
 }
@@ -130,46 +130,46 @@ void hkpBallAndSocketConstraintData_getConstraintInfo(Object* apArg1, void* apAr
 
 // @f4 0x14192d4e0
 namespace ns_hkpBallAndSocketConstraintData_setBreachImpulse {
-struct Obj
+struct hkpBallAndSocketConstraintData
 {
     char pad[104];
-    float f;
+    float m_atoms_m_ballSocket_m_breachImpulse;
     void hkpBallAndSocketConstraintData_setBreachImpulse(float v);
 };
 
-void Obj::hkpBallAndSocketConstraintData_setBreachImpulse(float v)
+void hkpBallAndSocketConstraintData::hkpBallAndSocketConstraintData_setBreachImpulse(float v)
 {
-    f = v;
+    m_atoms_m_ballSocket_m_breachImpulse = v;
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_setBreachImpulse
 
 // @f4 0x14192d4f0
 namespace ns_hkpBallAndSocketConstraintData_getBreachImpulse {
-struct Obj
+struct hkpBallAndSocketConstraintData
 {
     char pad[104];
-    float f;
+    float m_atoms_m_ballSocket_m_breachImpulse;
     float hkpBallAndSocketConstraintData_getBreachImpulse();
 };
 
-float Obj::hkpBallAndSocketConstraintData_getBreachImpulse()
+float hkpBallAndSocketConstraintData::hkpBallAndSocketConstraintData_getBreachImpulse()
 {
-    return f;
+    return m_atoms_m_ballSocket_m_breachImpulse;
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_getBreachImpulse
 
 // @f4 0x14192d520
 namespace ns_hkpBallAndSocketConstraintData_getMaximumLinearImpulse {
-struct Obj
+struct hkpBallAndSocketConstraintData
 {
     char pad[84];
-    float f;
+    float m_atoms_m_setupStabilization_m_maxLinImpulse;
     float hkpBallAndSocketConstraintData_getMaximumLinearImpulse();
 };
 
-float Obj::hkpBallAndSocketConstraintData_getMaximumLinearImpulse()
+float hkpBallAndSocketConstraintData::hkpBallAndSocketConstraintData_getMaximumLinearImpulse()
 {
-    return f;
+    return m_atoms_m_setupStabilization_m_maxLinImpulse;
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_getMaximumLinearImpulse
 

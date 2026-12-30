@@ -7,30 +7,30 @@
 
 // @f4 0x140728e90
 namespace ns_PackageSchedule_ctor {
-struct Object
+struct PackageSchedule
 {
 	unsigned int u0;
-	unsigned char u4;
+	unsigned char PSData_cMin;
 	char pad05[0x3];
-	unsigned int u8;
+	unsigned int PSData_iDuration;
 };
 
 
-Object* PackageSchedule_ctor(Object* apThis)
+PackageSchedule* PackageSchedule_ctor(PackageSchedule* apThis)
 {
 	apThis->u0 = 0xff00ff00;
-	apThis->u4 = 0xff;
-	apThis->u8 = 0;
+	apThis->PSData_cMin = 0xff;
+	apThis->PSData_iDuration = 0;
 	return apThis;
 }
 }   // namespace ns_PackageSchedule_ctor
 
 // @f4 0x140728eb0
 namespace ns_PackageSchedule_ctor_PACK_SCHED_DATA {
-struct Arg1;
-struct Object;
+struct PACK_SCHED_DATA;
+struct PackageSchedule;
 
-struct Arg1
+struct PACK_SCHED_DATA
 {
 	unsigned char u0;
 	unsigned char u1;
@@ -41,7 +41,7 @@ struct Arg1
 	unsigned int u8;
 };
 
-struct Object
+struct PackageSchedule
 {
 	unsigned char u0;
 	unsigned char u1;
@@ -52,7 +52,7 @@ struct Object
 	unsigned int u8;
 };
 
-Object* PackageSchedule_ctor_PACK_SCHED_DATA(Object* apThis, Arg1* apArg1)
+PackageSchedule* PackageSchedule_ctor_PACK_SCHED_DATA(PackageSchedule* apThis, PACK_SCHED_DATA* apArg1)
 {
 	apThis->u0 = (unsigned char)apArg1->u0;
 	apThis->u1 = (unsigned char)apArg1->u1;

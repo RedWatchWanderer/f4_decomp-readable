@@ -2251,7 +2251,7 @@ public:
     BSPathingLocation kDestination;                          // +0x058
 };
 
-class CombatActorContext
+class CombatController
 {
 public:
     std::aligned_storage<0x48, 8>::type ContextData;         // +0x000
@@ -2260,15 +2260,15 @@ public:
     ActorHandle hAttacker;                                   // +0x068
     ActorHandle hTarget;                                     // +0x06c
     std::aligned_storage<0x108, 8>::type ContextData070;     // +0x070
-    Actor* pCachedAttacker;                                  // +0x178
-    Actor* pCachedTarget;                                    // +0x180
+    Actor* spCachedAttacker;                                  // +0x178
+    Actor* spCachedTarget;                                    // +0x180
 };
 
-class CombatBehaviorContextData
+class CombatBehaviorController
 {
 public:
     std::aligned_storage<0x68, 8>::type BehaviorData;        // +0x000
-    CombatActorContext* pActorContext;                       // +0x068
+    CombatController* pCombatController;                       // +0x068
 };
 
 // One context on the behaviour thread's context stack: where the context's data sits in the
@@ -2303,7 +2303,7 @@ public:
     CombatBehaviorContextStack* pContextStack;               // +0x128
     unsigned long long uiContextIndex;                       // +0x130
     std::aligned_storage<0x20, 8>::type ThreadData138;       // +0x138
-    CombatBehaviorContextData* pContextData;                 // +0x158
+    CombatBehaviorController* pContextData;                 // +0x158
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -2389,15 +2389,15 @@ class CombatBehaviorAccessors
 public:
     static ActorHandle GetAttackerHandle()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pActorContext->hAttacker;
+        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->hAttacker;
     }
     static Actor* GetCachedAttacker()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pActorContext->pCachedAttacker;
+        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->spCachedAttacker;
     }
     static CombatState* GetCombatState()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pActorContext->pCombatState;
+        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->pCombatState;
     }
 
     __forceinline static Actor* GetAttacker(CombatActorPtr& arAttacker)

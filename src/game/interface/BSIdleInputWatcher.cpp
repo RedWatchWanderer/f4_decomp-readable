@@ -220,10 +220,10 @@ struct Sub
 };
 
 // The caller.  src: reasoned name
-struct Self
+struct BSIdleInputWatcher
 {
     char pad000[0x80];
-    unsigned char m_b80;   // 0x80
+    unsigned char byDisableCount;   // 0x80
 };
 
 // The global state.  src: reasoned name
@@ -237,9 +237,9 @@ extern "C" bool BSInputEnableManager_UserEventEnabled(void* a1, int a2);
 
 // Tests the state.
 // src: reasoned name
-bool BSIdleInputWatcher_ShouldCheckForIdleness(Self* self)
+bool BSIdleInputWatcher_ShouldCheckForIdleness(BSIdleInputWatcher* self)
 {
-    if (self->m_b80 != 0)
+    if (self->byDisableCount != 0)
         goto fail;
 
     {
@@ -449,9 +449,9 @@ void ObjectStub::BSTEventSource_IdleInputEvent_dtor()
 
 // @f4 0x1409e66a0
 namespace ns_BSIdleInputWatcher_dtor {
-struct Object;
+struct BSIdleInputWatcher;
 
-struct Object
+struct BSIdleInputWatcher
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -466,7 +466,7 @@ extern void* BSIdleInputWatcher_vftable_BSTEventSink[];
 extern void* BSTEventSink_MenuOpenCloseEvent_vftable[];
 void BSTEventSource_IdleInputEvent_dtor(void*);
 
-void BSIdleInputWatcher_dtor(Object* apThis)
+void BSIdleInputWatcher_dtor(BSIdleInputWatcher* apThis)
 {
 	apThis->pVtable = BSIdleInputWatcher_vftable_BSInputEventReceiver;
 	apThis->pVtable10 = BSIdleInputWatcher_vftable_BSTEventSink;

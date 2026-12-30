@@ -1400,7 +1400,7 @@ struct ArrayList
     };
 };
 
-struct Owner
+struct UgcEditInfo
 {
     uint8_t unk00[0x1fa8];
     ArrayList list;
@@ -1410,7 +1410,7 @@ struct Owner
 void bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(ArrayList* list, uint64_t count);
 void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(ArrayList* list, uint32_t* value);
 
-void bnet_UgcEditInfo_AddPublicPlatform(Owner* owner, uint32_t value)
+void bnet_UgcEditInfo_AddPublicPlatform(UgcEditInfo* owner, uint32_t value)
 {
     ArrayList* list = &owner->list;
 
@@ -4025,15 +4025,15 @@ void* bnet_Callback_GetOperationId_UgcPagedContentListResult(Unk* obj) {
 namespace ns_bnet_AsyncOperationProxy_GetOperationId {
 // src: reasoned name: accessor returning the pointer stored at offset 0x18.
 
-struct Callback {
-    void* m_vftable;  // 0x00
-    void* m_field08;  // 0x08
-    void* m_field10;  // 0x10
-    void* m_owner;  // 0x18
+struct AsyncOperationProxy {
+    void* m_observer_m_observable;  // 0x00
+    void* m_observer_m_terminationState;  // 0x08
+    void* m_observer_m_mutex;  // 0x10
+    void* m_operationId;  // 0x18
 };
 
-void* bnet_AsyncOperationProxy_GetOperationId(Callback* self) {
-    return self->m_owner;
+void* bnet_AsyncOperationProxy_GetOperationId(AsyncOperationProxy* self) {
+    return self->m_operationId;
 }
 }   // namespace ns_bnet_AsyncOperationProxy_GetOperationId
 
@@ -4045,11 +4045,11 @@ struct Item {
 };
 
 // Two item pointers and inline storage.  src: reasoned name
-struct Slots {
+struct UgcContent {
     char unknown000[0x2f0];
-    Item* first;
+    Item* m_product_m_dynamicBuffer__Myfirst;
     char unknown2f8[0x8];
-    Item* other;
+    Item* m_product_m_dynamicBuffer__Myend;
     char unknown308[0x8];
     Item storage;
 
@@ -4057,9 +4057,9 @@ struct Slots {
 };
 
 // The first item, or the inline storage when both pointers agree.
-Item* Slots::bnet_UgcContent_GetProduct()
+Item* UgcContent::bnet_UgcContent_GetProduct()
 {
-    return other != first ? first : &storage;
+    return m_product_m_dynamicBuffer__Myend != m_product_m_dynamicBuffer__Myfirst ? m_product_m_dynamicBuffer__Myfirst : &storage;
 }
 }   // namespace ns_bnet_UgcContent_GetProduct
 
@@ -5232,7 +5232,7 @@ DeleterPtrStub *bnet_Callback_MoveData_UgcPagedContentListResult(CallbackStub *s
 
 // @f4 0x142596f70
 namespace ns_bnet_impl_Observable_OnObserverDestruction {
-struct Lock
+struct SharedMutex
 {
     char pad00[0x10];
     char lock10[8];
@@ -5246,12 +5246,12 @@ struct Obj
     void bnet_impl_Observable_OnObserverDestruction();
     char pad00[0x10];
     void* field10;
-    Lock* guard;     // 0x18
+    SharedMutex* guard;     // 0x18
 };
 
 void Obj::bnet_impl_Observable_OnObserverDestruction()
 {
-    Lock* g = guard;
+    SharedMutex* g = guard;
     if (g)
         bnet_impl_Mutex_lock(&g->lock10);
     field10 = 0;
@@ -5447,17 +5447,17 @@ void AsyncObserver::Release()
 namespace ns_bnet_impl_RefCount_Release {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct Object
+struct RefCount
 {
     virtual void unknown000(int flag);
-    long refCount;
+    long m_counter;
 };
 
-extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(Object* object);
+extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(RefCount* object);
 
-void bnet_impl_RefCount_Release(Object* object)
+void bnet_impl_RefCount_Release(RefCount* object)
 {
-    if (_InterlockedDecrement(&object->refCount) > 0)
+    if (_InterlockedDecrement(&object->m_counter) > 0)
         return;
     if (object != NULL)
     {
@@ -5870,26 +5870,26 @@ public:
 }
 
 // The object holding the container.  src: reasoned name
-struct Container {
-    void* begin;     // +0x00
-    void* end;       // +0x08
+struct UgcAuthorFilterInfo {
+    void* m_authorName_m_dynamicBuffer__Myfirst;     // +0x00
+    void* m_authorName_m_dynamicBuffer__Mylast;       // +0x08
     char pad10[0x08];
-    void* field18;   // +0x18
+    void* m_authorName_m_length;   // +0x18
     uint8_t field20; // +0x20
 };
 
 void bnet_impl_detail_FixedString_Append_char_64(void* self, void* arg);
 
 // Resets the container and forwards to the assignment helper.  src: reasoned name
-void bnet_detail_UgcAuthorFilterInfo_SetAuthorName(Container* self, void* arg)
+void bnet_detail_UgcAuthorFilterInfo_SetAuthorName(UgcAuthorFilterInfo* self, void* arg)
 {
-    void*& slot = self->field18;
+    void*& slot = self->m_authorName_m_length;
     slot = NULL;
     self->field20 = 0;
 
     ((std::_Container_base0*)self)->_Orphan_all();
 
-    self->end = self->begin;
+    self->m_authorName_m_dynamicBuffer__Mylast = self->m_authorName_m_dynamicBuffer__Myfirst;
     bnet_impl_detail_FixedString_Append_char_64(self, arg);
 }
 }   // namespace ns_bnet_detail_UgcAuthorFilterInfo_SetAuthorName
@@ -5962,7 +5962,7 @@ struct FixedString10 {
     char m_buffer[16];             // 0x20
 };
 
-struct LocalUgcFilterInfo {
+struct UgcFilterInfo {
     void bnet_detail_UgcFilterInfo_SetPlatform(bnet::Platform platform);
 
     uint8_t pad00[0x1180];
@@ -5970,7 +5970,7 @@ struct LocalUgcFilterInfo {
 };
 
 // src: PC_PDB_2019 0x1425973f0 (bnet::_detail::UgcFilterInfo::SetPlatform)
-void LocalUgcFilterInfo::bnet_detail_UgcFilterInfo_SetPlatform(bnet::Platform platform)
+void UgcFilterInfo::bnet_detail_UgcFilterInfo_SetPlatform(bnet::Platform platform)
 {
     const char* text = bnet::PlatformEnumToString(platform);
     FixedString10& s = m_platform;
@@ -6022,19 +6022,19 @@ struct VectorData : std::_Container_base0 {
     uint8_t flag;
 };
 
-struct OwnerData {
+struct UgcCreationInfo {
     uint8_t unk000[0x1368];
-    uint8_t active;
+    uint8_t m_productNameSet;
     uint8_t unk369[7];
-    VectorData vector;
+    VectorData m_productName;
 };
 
 void bnet_impl_detail_FixedString_Append_char_128(VectorData* self, void* arg);
 
-void bnet_UgcCreationInfo_SetProductName(OwnerData* owner, void* arg)
+void bnet_UgcCreationInfo_SetProductName(UgcCreationInfo* owner, void* arg)
 {
-    VectorData* vec = &owner->vector;
-    owner->active = 1;
+    VectorData* vec = &owner->m_productName;
+    owner->m_productNameSet = 1;
     vec->storage = 0;
     (&vec->flag)[0] = 0;
     vec->_Orphan_all();
@@ -6048,20 +6048,20 @@ namespace ns_bnet_detail_UgcFilterInfo_SetSearchText {
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
 extern "C" void bnet_impl_detail_FixedString_Append_char_256(void* self, void* arg);
 
-struct Cls {
-    void* data;
-    void* unk08;
+struct UgcFilterInfo {
+    void* m_searchText_m_dynamicBuffer__Myfirst;
+    void* m_searchText_m_dynamicBuffer__Mylast;
     uint8_t unk10[8];
-    void* unk18;
+    void* m_searchText_m_length;
     uint8_t unk20;
 };
 
-extern "C" void bnet_detail_UgcFilterInfo_SetSearchText(Cls* self, void* arg)
+extern "C" void bnet_detail_UgcFilterInfo_SetSearchText(UgcFilterInfo* self, void* arg)
 {
-    self->unk18 = 0;
+    self->m_searchText_m_length = 0;
     (&self->unk20)[0] = 0;
     reinterpret_cast<void(__fastcall*)(void*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
-    self->unk08 = self->data;
+    self->m_searchText_m_dynamicBuffer__Mylast = self->m_searchText_m_dynamicBuffer__Myfirst;
     bnet_impl_detail_FixedString_Append_char_256(self, arg);
 }
 }   // namespace ns_bnet_detail_UgcFilterInfo_SetSearchText
@@ -6087,9 +6087,9 @@ struct PtrVectorStandIn : std::_Container_base0 {
     }
 };
 
-struct ListStandIn {
-    PtrVectorStandIn items;  // +0x00
-    size_t count;            // +0x18
+struct UgcEditInfo {
+    PtrVectorStandIn m_title;  // +0x00
+    size_t m_title_m_length;            // +0x18
     volatile bool dirty;     // +0x20
     void *unk28;             // +0x28
     void *unk30;             // +0x30
@@ -6106,19 +6106,19 @@ struct ListStandIn {
     void *unk88;             // +0x88
     void *unk90;             // +0x90
     void *unk98;             // +0x98
-    bool ready;              // +0xa0
+    bool m_titleSet;              // +0xa0
 };
 
-void bnet_impl_detail_FixedString_Append_char_128(ListStandIn *self, void *arg);
+void bnet_impl_detail_FixedString_Append_char_128(UgcEditInfo *self, void *arg);
 
 // Empty the list, rebuild it from the argument, then mark it ready.
-void bnet_UgcEditInfo_SetTitle(ListStandIn *self, void *arg)
+void bnet_UgcEditInfo_SetTitle(UgcEditInfo *self, void *arg)
 {
-    self->count = 0;
+    self->m_title_m_length = 0;
     self->dirty = false;
-    self->items.clear();
+    self->m_title.clear();
     bnet_impl_detail_FixedString_Append_char_128(self, arg);
-    self->ready = true;
+    self->m_titleSet = true;
 }
 }   // namespace ns_bnet_UgcEditInfo_SetTitle
 

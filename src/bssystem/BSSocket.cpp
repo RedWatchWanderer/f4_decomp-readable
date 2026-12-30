@@ -44,7 +44,7 @@ namespace ns_BSSocket_Disconnect {
 extern "C" __declspec(dllimport) int __stdcall shutdown(unsigned long long socket, int how);
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
 
-class Socket {
+class BSSocket {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -53,7 +53,7 @@ public:
 };
 
 // src: Windows import (shutdown with SD_BOTH, WSAGetLastError); shuts the socket down, then vtable slot 2. Name unknown.
-void BSSocket_Disconnect(Socket* s)
+void BSSocket_Disconnect(BSSocket* s)
 {
     shutdown(s->socket, 2);
     WSAGetLastError();
@@ -65,7 +65,7 @@ void BSSocket_Disconnect(Socket* s)
 namespace ns_BSSocket_Close {
 extern "C" __declspec(dllimport) int __stdcall closesocket(unsigned long long socket);
 
-class Socket {
+class BSSocket {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -75,7 +75,7 @@ public:
 };
 
 // src: Windows import (closesocket); closes the socket, marks it invalid and runs vtable slot 3. Name unknown.
-void BSSocket_Close(Socket* s)
+void BSSocket_Close(BSSocket* s)
 {
     closesocket(s->socket);
     s->socket = (unsigned long long)-1;
@@ -138,16 +138,16 @@ int BSSocket_Disconnect_uint64(unsigned long long socket)
 
 // @f4 0x141b67230
 namespace ns_BSSocket_ctor {
-struct Object
+struct BSSocket
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 Socket;
 };
 extern void* BSSocket_vftable[];
 
-Object* BSSocket_ctor(Object* apThis)
+BSSocket* BSSocket_ctor(BSSocket* apThis)
 {
-	apThis->u8 = 0xffffffffffffffff;
+	apThis->Socket = 0xffffffffffffffff;
 	apThis->pVtable = BSSocket_vftable;
 	return apThis;
 }

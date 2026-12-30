@@ -9,23 +9,23 @@
 
 // @f4 0x1418eed50
 namespace ns_hknpBodyActivationEvent_printCommand {
-struct LocalBodyActivationEvent {
+struct hknpBodyActivationEvent {
     uint64_t unk00;
-    uint32_t id;
-    uint8_t activated;
+    uint32_t m_bodyId;
+    uint8_t m_activated;
 };
 
 void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 
-void* hknpBodyActivationEvent_printCommand(LocalBodyActivationEvent* event, void* unused, void* stream)
+void* hknpBodyActivationEvent_printCommand(hknpBodyActivationEvent* event, void* unused, void* stream)
 {
     hkOstream_operator_shl_char_2(stream, "BodyActivationEvent ");
-    if (event->activated != 0)
+    if (event->m_activated != 0)
         hkOstream_operator_shl_char_2(stream, " Activated");
     else
         hkOstream_operator_shl_char_2(stream, " Deactivated");
-    uint32_t id = event->id;
+    uint32_t id = event->m_bodyId;
     void* result = hkOstream_operator_shl_char_2(stream, " Id=");
     return hkOstream_operator_shl_uint(result, id);
 }

@@ -9400,69 +9400,69 @@ struct hkMemoryAllocator {
     virtual void bufFree(void* p, int numBytes);
 };
 
-struct hkVector4 {
+struct hkVector4f {
     __m128 m_quad;
 
-    __forceinline void operator=(const hkVector4& v)
+    __forceinline void operator=(const hkVector4f& v)
     {
         m_quad = v.m_quad;
     }
 
     template <int I>
-    __forceinline void setBroadcast(const hkVector4& v)
+    __forceinline void setBroadcast(const hkVector4f& v)
     {
         m_quad = _mm_shuffle_ps(v.m_quad, v.m_quad, _MM_SHUFFLE(I, I, I, I));
     }
-    __forceinline void setMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void setMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_mul_ps(a.m_quad, b.m_quad);
     }
-    __forceinline void setAddMul(const hkVector4& a, const hkVector4& b, const hkVector4& c)
+    __forceinline void setAddMul(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c)
     {
         m_quad = _mm_add_ps(a.m_quad, _mm_mul_ps(b.m_quad, c.m_quad));
     }
-    __forceinline void addMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void addMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a.m_quad, b.m_quad));
     }
 };
 
-struct hkMatrix4 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
-    hkVector4 m_col3;
+struct hkMatrix4f {
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
+    hkVector4f m_col3;
 
-    __forceinline void transformDirection(const hkVector4& directionIn, hkVector4& directionOut) const
+    __forceinline void transformDirection(const hkVector4f& directionIn, hkVector4f& directionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(directionIn);
-        hkVector4 yb; yb.setBroadcast<1>(directionIn);
-        hkVector4 zb; zb.setBroadcast<2>(directionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(directionIn);
+        hkVector4f yb; yb.setBroadcast<1>(directionIn);
+        hkVector4f zb; zb.setBroadcast<2>(directionIn);
+        hkVector4f t0;
         t0.setMul(xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         directionOut = t0;
     }
 
-    __forceinline void transformPosition(const hkVector4& positionIn, hkVector4& positionOut) const
+    __forceinline void transformPosition(const hkVector4f& positionIn, hkVector4f& positionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(positionIn);
-        hkVector4 yb; yb.setBroadcast<1>(positionIn);
-        hkVector4 zb; zb.setBroadcast<2>(positionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(positionIn);
+        hkVector4f yb; yb.setBroadcast<1>(positionIn);
+        hkVector4f zb; zb.setBroadcast<2>(positionIn);
+        hkVector4f t0;
         t0.setAddMul(m_col3, xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         positionOut = t0;
     }
 
-    __forceinline void setMulAffine(const hkMatrix4& a, const hkMatrix4& b)
+    __forceinline void setMulAffine(const hkMatrix4f& a, const hkMatrix4f& b)
     {
-        hkVector4 col0; a.transformDirection(b.m_col0, col0);
-        hkVector4 col1; a.transformDirection(b.m_col1, col1);
-        hkVector4 col2; a.transformDirection(b.m_col2, col2);
-        hkVector4 col3; a.transformPosition(b.m_col3, col3);
+        hkVector4f col0; a.transformDirection(b.m_col0, col0);
+        hkVector4f col1; a.transformDirection(b.m_col1, col1);
+        hkVector4f col2; a.transformDirection(b.m_col2, col2);
+        hkVector4f col3; a.transformPosition(b.m_col3, col3);
         m_col0 = col0;
         m_col1 = col1;
         m_col2 = col2;
@@ -9477,17 +9477,17 @@ struct hkArray {
     int32_t m_capacityAndFlags;
 };
 
-struct MatrixSource {
+struct hclTransformSet {
     uint8_t unk00[0x10];
-    hkArray<hkMatrix4> m_matrices;   // +0x10
+    hkArray<hkMatrix4f> m_matrices;   // +0x10
 };
 
-struct MatrixTransform {
+struct hclBuffer {
     uint8_t unk00[0xc0];
-    hkMatrix4 m_transform;           // +0xc0
+    hkMatrix4f m_meshFromWorld;           // +0xc0
 };
 
-struct MatrixPreparer {
+struct hclBoneSpaceSkinOperator {
     uint8_t unk00[0x20];
     hkArray<uint16_t> m_indices;     // +0x20
     uint8_t unk30[8];
@@ -9501,7 +9501,7 @@ extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container he
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
 extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* lifo, void* p, int32_t numBytes);
-extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(void* consumer, void* context, hkMatrix4* matrices, MatrixTransform* transform);
+extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(void* consumer, void* context, hkMatrix4f* matrices, hclBuffer* transform);
 
 static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name)
 {
@@ -9514,7 +9514,7 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(MatrixPreparer* self, void* context, MatrixSource* source, MatrixTransform* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
@@ -9522,17 +9522,17 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
         numMatrices = source->m_matrices.m_size;
     }
 
-    hkMatrix4* matrices;
+    hkMatrix4f* matrices;
     if (numMatrices != 0) {
         hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
         uint8_t* cur = lifo->m_cur;
         uint8_t* next = cur + numBytes;
         if (numBytes <= lifo->m_slabSize && next <= lifo->m_end) {
             lifo->m_cur = next;
-            matrices = reinterpret_cast<hkMatrix4*>(cur);
+            matrices = reinterpret_cast<hkMatrix4f*>(cur);
         } else {
-            matrices = static_cast<hkMatrix4*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
+            matrices = static_cast<hkMatrix4f*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
         }
     } else {
         matrices = 0;
@@ -9542,22 +9542,22 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = source->m_matrices.m_data;
     if (!useIndices) {
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, *src);
+            dst->setMulAffine(transform->m_meshFromWorld, *src);
             src++;
             dst++;
         }
     } else {
         const uint16_t* indices = self->m_indices.m_data;
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, src[*indices]);
+            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -9567,7 +9567,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(self->m_consumer, context, matrices, transform);
 
-    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int32_t numBytes16 = (numBytes + 15) & ~15;
     if (numBytes <= lifo->m_slabSize && reinterpret_cast<uint8_t*>(matrices) + numBytes16 == lifo->m_cur &&
@@ -9579,7 +9579,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
 
     if (capacityAndFlags >= 0) {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4)));
+        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4f)));
     }
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent
@@ -9614,69 +9614,69 @@ struct hkMemoryAllocator {
     virtual void bufFree(void* p, int numBytes);
 };
 
-struct hkVector4 {
+struct hkVector4f {
     __m128 m_quad;
 
-    __forceinline void operator=(const hkVector4& v)
+    __forceinline void operator=(const hkVector4f& v)
     {
         m_quad = v.m_quad;
     }
 
     template <int I>
-    __forceinline void setBroadcast(const hkVector4& v)
+    __forceinline void setBroadcast(const hkVector4f& v)
     {
         m_quad = _mm_shuffle_ps(v.m_quad, v.m_quad, _MM_SHUFFLE(I, I, I, I));
     }
-    __forceinline void setMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void setMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_mul_ps(a.m_quad, b.m_quad);
     }
-    __forceinline void setAddMul(const hkVector4& a, const hkVector4& b, const hkVector4& c)
+    __forceinline void setAddMul(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c)
     {
         m_quad = _mm_add_ps(a.m_quad, _mm_mul_ps(b.m_quad, c.m_quad));
     }
-    __forceinline void addMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void addMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a.m_quad, b.m_quad));
     }
 };
 
-struct hkMatrix4 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
-    hkVector4 m_col3;
+struct hkMatrix4f {
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
+    hkVector4f m_col3;
 
-    __forceinline void transformDirection(const hkVector4& directionIn, hkVector4& directionOut) const
+    __forceinline void transformDirection(const hkVector4f& directionIn, hkVector4f& directionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(directionIn);
-        hkVector4 yb; yb.setBroadcast<1>(directionIn);
-        hkVector4 zb; zb.setBroadcast<2>(directionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(directionIn);
+        hkVector4f yb; yb.setBroadcast<1>(directionIn);
+        hkVector4f zb; zb.setBroadcast<2>(directionIn);
+        hkVector4f t0;
         t0.setMul(xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         directionOut = t0;
     }
 
-    __forceinline void transformPosition(const hkVector4& positionIn, hkVector4& positionOut) const
+    __forceinline void transformPosition(const hkVector4f& positionIn, hkVector4f& positionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(positionIn);
-        hkVector4 yb; yb.setBroadcast<1>(positionIn);
-        hkVector4 zb; zb.setBroadcast<2>(positionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(positionIn);
+        hkVector4f yb; yb.setBroadcast<1>(positionIn);
+        hkVector4f zb; zb.setBroadcast<2>(positionIn);
+        hkVector4f t0;
         t0.setAddMul(m_col3, xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         positionOut = t0;
     }
 
-    __forceinline void setMulAffine(const hkMatrix4& a, const hkMatrix4& b)
+    __forceinline void setMulAffine(const hkMatrix4f& a, const hkMatrix4f& b)
     {
-        hkVector4 col0; a.transformDirection(b.m_col0, col0);
-        hkVector4 col1; a.transformDirection(b.m_col1, col1);
-        hkVector4 col2; a.transformDirection(b.m_col2, col2);
-        hkVector4 col3; a.transformPosition(b.m_col3, col3);
+        hkVector4f col0; a.transformDirection(b.m_col0, col0);
+        hkVector4f col1; a.transformDirection(b.m_col1, col1);
+        hkVector4f col2; a.transformDirection(b.m_col2, col2);
+        hkVector4f col3; a.transformPosition(b.m_col3, col3);
         m_col0 = col0;
         m_col1 = col1;
         m_col2 = col2;
@@ -9691,17 +9691,17 @@ struct hkArray {
     int32_t m_capacityAndFlags;
 };
 
-struct MatrixSource {
+struct hclTransformSet {
     uint8_t unk00[0x10];
-    hkArray<hkMatrix4> m_matrices;   // +0x10
+    hkArray<hkMatrix4f> m_matrices;   // +0x10
 };
 
-struct MatrixTransform {
+struct hclBuffer {
     uint8_t unk00[0xc0];
-    hkMatrix4 m_transform;           // +0xc0
+    hkMatrix4f m_meshFromWorld;           // +0xc0
 };
 
-struct MatrixPreparer {
+struct hclBoneSpaceSkinOperator {
     uint8_t unk00[0x20];
     hkArray<uint16_t> m_indices;     // +0x20
     uint8_t unk30[8];
@@ -9715,7 +9715,7 @@ extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container he
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
 extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* lifo, void* p, int32_t numBytes);
-extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(void* consumer, void* context, hkMatrix4* matrices, MatrixTransform* transform);
+extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(void* consumer, void* context, hkMatrix4f* matrices, hclBuffer* transform);
 
 static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name)
 {
@@ -9728,7 +9728,7 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(MatrixPreparer* self, void* context, MatrixSource* source, MatrixTransform* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
@@ -9736,17 +9736,17 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
         numMatrices = source->m_matrices.m_size;
     }
 
-    hkMatrix4* matrices;
+    hkMatrix4f* matrices;
     if (numMatrices != 0) {
         hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
         uint8_t* cur = lifo->m_cur;
         uint8_t* next = cur + numBytes;
         if (numBytes <= lifo->m_slabSize && next <= lifo->m_end) {
             lifo->m_cur = next;
-            matrices = reinterpret_cast<hkMatrix4*>(cur);
+            matrices = reinterpret_cast<hkMatrix4f*>(cur);
         } else {
-            matrices = static_cast<hkMatrix4*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
+            matrices = static_cast<hkMatrix4f*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
         }
     } else {
         matrices = 0;
@@ -9756,22 +9756,22 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = source->m_matrices.m_data;
     if (!useIndices) {
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, *src);
+            dst->setMulAffine(transform->m_meshFromWorld, *src);
             src++;
             dst++;
         }
     } else {
         const uint16_t* indices = self->m_indices.m_data;
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, src[*indices]);
+            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -9781,7 +9781,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(self->m_consumer, context, matrices, transform);
 
-    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int32_t numBytes16 = (numBytes + 15) & ~15;
     if (numBytes <= lifo->m_slabSize && reinterpret_cast<uint8_t*>(matrices) + numBytes16 == lifo->m_cur &&
@@ -9793,7 +9793,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
 
     if (capacityAndFlags >= 0) {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4)));
+        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4f)));
     }
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent
@@ -9828,69 +9828,69 @@ struct hkMemoryAllocator {
     virtual void bufFree(void* p, int numBytes);
 };
 
-struct hkVector4 {
+struct hkVector4f {
     __m128 m_quad;
 
-    __forceinline void operator=(const hkVector4& v)
+    __forceinline void operator=(const hkVector4f& v)
     {
         m_quad = v.m_quad;
     }
 
     template <int I>
-    __forceinline void setBroadcast(const hkVector4& v)
+    __forceinline void setBroadcast(const hkVector4f& v)
     {
         m_quad = _mm_shuffle_ps(v.m_quad, v.m_quad, _MM_SHUFFLE(I, I, I, I));
     }
-    __forceinline void setMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void setMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_mul_ps(a.m_quad, b.m_quad);
     }
-    __forceinline void setAddMul(const hkVector4& a, const hkVector4& b, const hkVector4& c)
+    __forceinline void setAddMul(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c)
     {
         m_quad = _mm_add_ps(a.m_quad, _mm_mul_ps(b.m_quad, c.m_quad));
     }
-    __forceinline void addMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void addMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a.m_quad, b.m_quad));
     }
 };
 
-struct hkMatrix4 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
-    hkVector4 m_col3;
+struct hkMatrix4f {
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
+    hkVector4f m_col3;
 
-    __forceinline void transformDirection(const hkVector4& directionIn, hkVector4& directionOut) const
+    __forceinline void transformDirection(const hkVector4f& directionIn, hkVector4f& directionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(directionIn);
-        hkVector4 yb; yb.setBroadcast<1>(directionIn);
-        hkVector4 zb; zb.setBroadcast<2>(directionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(directionIn);
+        hkVector4f yb; yb.setBroadcast<1>(directionIn);
+        hkVector4f zb; zb.setBroadcast<2>(directionIn);
+        hkVector4f t0;
         t0.setMul(xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         directionOut = t0;
     }
 
-    __forceinline void transformPosition(const hkVector4& positionIn, hkVector4& positionOut) const
+    __forceinline void transformPosition(const hkVector4f& positionIn, hkVector4f& positionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(positionIn);
-        hkVector4 yb; yb.setBroadcast<1>(positionIn);
-        hkVector4 zb; zb.setBroadcast<2>(positionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(positionIn);
+        hkVector4f yb; yb.setBroadcast<1>(positionIn);
+        hkVector4f zb; zb.setBroadcast<2>(positionIn);
+        hkVector4f t0;
         t0.setAddMul(m_col3, xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         positionOut = t0;
     }
 
-    __forceinline void setMulAffine(const hkMatrix4& a, const hkMatrix4& b)
+    __forceinline void setMulAffine(const hkMatrix4f& a, const hkMatrix4f& b)
     {
-        hkVector4 col0; a.transformDirection(b.m_col0, col0);
-        hkVector4 col1; a.transformDirection(b.m_col1, col1);
-        hkVector4 col2; a.transformDirection(b.m_col2, col2);
-        hkVector4 col3; a.transformPosition(b.m_col3, col3);
+        hkVector4f col0; a.transformDirection(b.m_col0, col0);
+        hkVector4f col1; a.transformDirection(b.m_col1, col1);
+        hkVector4f col2; a.transformDirection(b.m_col2, col2);
+        hkVector4f col3; a.transformPosition(b.m_col3, col3);
         m_col0 = col0;
         m_col1 = col1;
         m_col2 = col2;
@@ -9905,17 +9905,17 @@ struct hkArray {
     int32_t m_capacityAndFlags;
 };
 
-struct MatrixSource {
+struct hclTransformSet {
     uint8_t unk00[0x10];
-    hkArray<hkMatrix4> m_matrices;   // +0x10
+    hkArray<hkMatrix4f> m_matrices;   // +0x10
 };
 
-struct MatrixTransform {
+struct hclBuffer {
     uint8_t unk00[0xc0];
-    hkMatrix4 m_transform;           // +0xc0
+    hkMatrix4f m_meshFromWorld;           // +0xc0
 };
 
-struct MatrixPreparer {
+struct hclBoneSpaceSkinOperator {
     uint8_t unk00[0x20];
     hkArray<uint16_t> m_indices;     // +0x20
     uint8_t unk30[8];
@@ -9929,7 +9929,7 @@ extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container he
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
 extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* lifo, void* p, int32_t numBytes);
-extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato(void* consumer, void* context, hkMatrix4* matrices, MatrixTransform* transform);
+extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato(void* consumer, void* context, hkMatrix4f* matrices, hclBuffer* transform);
 
 static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name)
 {
@@ -9942,7 +9942,7 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperatorCpu(MatrixPreparer* self, void* context, MatrixSource* source, MatrixTransform* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperatorCpu(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
@@ -9950,17 +9950,17 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
         numMatrices = source->m_matrices.m_size;
     }
 
-    hkMatrix4* matrices;
+    hkMatrix4f* matrices;
     if (numMatrices != 0) {
         hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
         uint8_t* cur = lifo->m_cur;
         uint8_t* next = cur + numBytes;
         if (numBytes <= lifo->m_slabSize && next <= lifo->m_end) {
             lifo->m_cur = next;
-            matrices = reinterpret_cast<hkMatrix4*>(cur);
+            matrices = reinterpret_cast<hkMatrix4f*>(cur);
         } else {
-            matrices = static_cast<hkMatrix4*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
+            matrices = static_cast<hkMatrix4f*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
         }
     } else {
         matrices = 0;
@@ -9970,22 +9970,22 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = source->m_matrices.m_data;
     if (!useIndices) {
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, *src);
+            dst->setMulAffine(transform->m_meshFromWorld, *src);
             src++;
             dst++;
         }
     } else {
         const uint16_t* indices = self->m_indices.m_data;
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, src[*indices]);
+            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -9995,7 +9995,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato(self->m_consumer, context, matrices, transform);
 
-    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int32_t numBytes16 = (numBytes + 15) & ~15;
     if (numBytes <= lifo->m_slabSize && reinterpret_cast<uint8_t*>(matrices) + numBytes16 == lifo->m_cur &&
@@ -10007,7 +10007,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
 
     if (capacityAndFlags >= 0) {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4)));
+        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4f)));
     }
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperatorCpu
@@ -10042,69 +10042,69 @@ struct hkMemoryAllocator {
     virtual void bufFree(void* p, int numBytes);
 };
 
-struct hkVector4 {
+struct hkVector4f {
     __m128 m_quad;
 
-    __forceinline void operator=(const hkVector4& v)
+    __forceinline void operator=(const hkVector4f& v)
     {
         m_quad = v.m_quad;
     }
 
     template <int I>
-    __forceinline void setBroadcast(const hkVector4& v)
+    __forceinline void setBroadcast(const hkVector4f& v)
     {
         m_quad = _mm_shuffle_ps(v.m_quad, v.m_quad, _MM_SHUFFLE(I, I, I, I));
     }
-    __forceinline void setMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void setMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_mul_ps(a.m_quad, b.m_quad);
     }
-    __forceinline void setAddMul(const hkVector4& a, const hkVector4& b, const hkVector4& c)
+    __forceinline void setAddMul(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c)
     {
         m_quad = _mm_add_ps(a.m_quad, _mm_mul_ps(b.m_quad, c.m_quad));
     }
-    __forceinline void addMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void addMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a.m_quad, b.m_quad));
     }
 };
 
-struct hkMatrix4 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
-    hkVector4 m_col3;
+struct hkMatrix4f {
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
+    hkVector4f m_col3;
 
-    __forceinline void transformDirection(const hkVector4& directionIn, hkVector4& directionOut) const
+    __forceinline void transformDirection(const hkVector4f& directionIn, hkVector4f& directionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(directionIn);
-        hkVector4 yb; yb.setBroadcast<1>(directionIn);
-        hkVector4 zb; zb.setBroadcast<2>(directionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(directionIn);
+        hkVector4f yb; yb.setBroadcast<1>(directionIn);
+        hkVector4f zb; zb.setBroadcast<2>(directionIn);
+        hkVector4f t0;
         t0.setMul(xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         directionOut = t0;
     }
 
-    __forceinline void transformPosition(const hkVector4& positionIn, hkVector4& positionOut) const
+    __forceinline void transformPosition(const hkVector4f& positionIn, hkVector4f& positionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(positionIn);
-        hkVector4 yb; yb.setBroadcast<1>(positionIn);
-        hkVector4 zb; zb.setBroadcast<2>(positionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(positionIn);
+        hkVector4f yb; yb.setBroadcast<1>(positionIn);
+        hkVector4f zb; zb.setBroadcast<2>(positionIn);
+        hkVector4f t0;
         t0.setAddMul(m_col3, xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         positionOut = t0;
     }
 
-    __forceinline void setMulAffine(const hkMatrix4& a, const hkMatrix4& b)
+    __forceinline void setMulAffine(const hkMatrix4f& a, const hkMatrix4f& b)
     {
-        hkVector4 col0; a.transformDirection(b.m_col0, col0);
-        hkVector4 col1; a.transformDirection(b.m_col1, col1);
-        hkVector4 col2; a.transformDirection(b.m_col2, col2);
-        hkVector4 col3; a.transformPosition(b.m_col3, col3);
+        hkVector4f col0; a.transformDirection(b.m_col0, col0);
+        hkVector4f col1; a.transformDirection(b.m_col1, col1);
+        hkVector4f col2; a.transformDirection(b.m_col2, col2);
+        hkVector4f col3; a.transformPosition(b.m_col3, col3);
         m_col0 = col0;
         m_col1 = col1;
         m_col2 = col2;
@@ -10119,17 +10119,17 @@ struct hkArray {
     int32_t m_capacityAndFlags;
 };
 
-struct MatrixSource {
+struct hclTransformSet {
     uint8_t unk00[0x10];
-    hkArray<hkMatrix4> m_matrices;   // +0x10
+    hkArray<hkMatrix4f> m_matrices;   // +0x10
 };
 
-struct MatrixTransform {
+struct hclBuffer {
     uint8_t unk00[0xc0];
-    hkMatrix4 m_transform;           // +0xc0
+    hkMatrix4f m_meshFromWorld;           // +0xc0
 };
 
-struct MatrixPreparer {
+struct hclBoneSpaceSkinOperator {
     uint8_t unk00[0x20];
     hkArray<uint16_t> m_indices;     // +0x20
     uint8_t unk30[8];
@@ -10143,7 +10143,7 @@ extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container he
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
 extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* lifo, void* p, int32_t numBytes);
-extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato_2(void* consumer, void* context, hkMatrix4* matrices, MatrixTransform* transform);
+extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato_2(void* consumer, void* context, hkMatrix4f* matrices, hclBuffer* transform);
 
 static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name)
 {
@@ -10156,7 +10156,7 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperatorCpu_2(MatrixPreparer* self, void* context, MatrixSource* source, MatrixTransform* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperatorCpu_2(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
@@ -10164,17 +10164,17 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
         numMatrices = source->m_matrices.m_size;
     }
 
-    hkMatrix4* matrices;
+    hkMatrix4f* matrices;
     if (numMatrices != 0) {
         hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
         uint8_t* cur = lifo->m_cur;
         uint8_t* next = cur + numBytes;
         if (numBytes <= lifo->m_slabSize && next <= lifo->m_end) {
             lifo->m_cur = next;
-            matrices = reinterpret_cast<hkMatrix4*>(cur);
+            matrices = reinterpret_cast<hkMatrix4f*>(cur);
         } else {
-            matrices = static_cast<hkMatrix4*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
+            matrices = static_cast<hkMatrix4f*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
         }
     } else {
         matrices = 0;
@@ -10184,22 +10184,22 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = source->m_matrices.m_data;
     if (!useIndices) {
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, *src);
+            dst->setMulAffine(transform->m_meshFromWorld, *src);
             src++;
             dst++;
         }
     } else {
         const uint16_t* indices = self->m_indices.m_data;
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, src[*indices]);
+            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -10209,7 +10209,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperato_2(self->m_consumer, context, matrices, transform);
 
-    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int32_t numBytes16 = (numBytes + 15) & ~15;
     if (numBytes <= lifo->m_slabSize && reinterpret_cast<uint8_t*>(matrices) + numBytes16 == lifo->m_cur &&
@@ -10221,7 +10221,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockDat
 
     if (capacityAndFlags >= 0) {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4)));
+        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4f)));
     }
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclBoneSpaceSkinPNTOperatorCpu_2
@@ -10256,69 +10256,69 @@ struct hkMemoryAllocator {
     virtual void bufFree(void* p, int numBytes);
 };
 
-struct hkVector4 {
+struct hkVector4f {
     __m128 m_quad;
 
-    __forceinline void operator=(const hkVector4& v)
+    __forceinline void operator=(const hkVector4f& v)
     {
         m_quad = v.m_quad;
     }
 
     template <int I>
-    __forceinline void setBroadcast(const hkVector4& v)
+    __forceinline void setBroadcast(const hkVector4f& v)
     {
         m_quad = _mm_shuffle_ps(v.m_quad, v.m_quad, _MM_SHUFFLE(I, I, I, I));
     }
-    __forceinline void setMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void setMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_mul_ps(a.m_quad, b.m_quad);
     }
-    __forceinline void setAddMul(const hkVector4& a, const hkVector4& b, const hkVector4& c)
+    __forceinline void setAddMul(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c)
     {
         m_quad = _mm_add_ps(a.m_quad, _mm_mul_ps(b.m_quad, c.m_quad));
     }
-    __forceinline void addMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void addMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a.m_quad, b.m_quad));
     }
 };
 
-struct hkMatrix4 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
-    hkVector4 m_col3;
+struct hkMatrix4f {
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
+    hkVector4f m_col3;
 
-    __forceinline void transformDirection(const hkVector4& directionIn, hkVector4& directionOut) const
+    __forceinline void transformDirection(const hkVector4f& directionIn, hkVector4f& directionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(directionIn);
-        hkVector4 yb; yb.setBroadcast<1>(directionIn);
-        hkVector4 zb; zb.setBroadcast<2>(directionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(directionIn);
+        hkVector4f yb; yb.setBroadcast<1>(directionIn);
+        hkVector4f zb; zb.setBroadcast<2>(directionIn);
+        hkVector4f t0;
         t0.setMul(xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         directionOut = t0;
     }
 
-    __forceinline void transformPosition(const hkVector4& positionIn, hkVector4& positionOut) const
+    __forceinline void transformPosition(const hkVector4f& positionIn, hkVector4f& positionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(positionIn);
-        hkVector4 yb; yb.setBroadcast<1>(positionIn);
-        hkVector4 zb; zb.setBroadcast<2>(positionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(positionIn);
+        hkVector4f yb; yb.setBroadcast<1>(positionIn);
+        hkVector4f zb; zb.setBroadcast<2>(positionIn);
+        hkVector4f t0;
         t0.setAddMul(m_col3, xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         positionOut = t0;
     }
 
-    __forceinline void setMulAffine(const hkMatrix4& a, const hkMatrix4& b)
+    __forceinline void setMulAffine(const hkMatrix4f& a, const hkMatrix4f& b)
     {
-        hkVector4 col0; a.transformDirection(b.m_col0, col0);
-        hkVector4 col1; a.transformDirection(b.m_col1, col1);
-        hkVector4 col2; a.transformDirection(b.m_col2, col2);
-        hkVector4 col3; a.transformPosition(b.m_col3, col3);
+        hkVector4f col0; a.transformDirection(b.m_col0, col0);
+        hkVector4f col1; a.transformDirection(b.m_col1, col1);
+        hkVector4f col2; a.transformDirection(b.m_col2, col2);
+        hkVector4f col3; a.transformPosition(b.m_col3, col3);
         m_col0 = col0;
         m_col1 = col1;
         m_col2 = col2;
@@ -10333,17 +10333,17 @@ struct hkArray {
     int32_t m_capacityAndFlags;
 };
 
-struct MatrixSource {
+struct hclTransformSet {
     uint8_t unk00[0x10];
-    hkArray<hkMatrix4> m_matrices;   // +0x10
+    hkArray<hkMatrix4f> m_matrices;   // +0x10
 };
 
-struct MatrixTransform {
+struct hclBuffer {
     uint8_t unk00[0xc0];
-    hkMatrix4 m_transform;           // +0xc0
+    hkMatrix4f m_meshFromWorld;           // +0xc0
 };
 
-struct MatrixPreparer {
+struct hclBoneSpaceSkinOperator {
     uint8_t unk00[0x20];
     hkArray<uint16_t> m_indices;     // +0x20
     uint8_t unk30[8];
@@ -10357,7 +10357,7 @@ extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container he
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
 extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* lifo, void* p, int32_t numBytes);
-extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(void* consumer, void* context, hkMatrix4* matrices, MatrixTransform* transform);
+extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(void* consumer, void* context, hkMatrix4f* matrices, hclBuffer* transform);
 
 static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name)
 {
@@ -10370,7 +10370,7 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(MatrixPreparer* self, void* context, MatrixSource* source, MatrixTransform* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
@@ -10378,17 +10378,17 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
         numMatrices = source->m_matrices.m_size;
     }
 
-    hkMatrix4* matrices;
+    hkMatrix4f* matrices;
     if (numMatrices != 0) {
         hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
         uint8_t* cur = lifo->m_cur;
         uint8_t* next = cur + numBytes;
         if (numBytes <= lifo->m_slabSize && next <= lifo->m_end) {
             lifo->m_cur = next;
-            matrices = reinterpret_cast<hkMatrix4*>(cur);
+            matrices = reinterpret_cast<hkMatrix4f*>(cur);
         } else {
-            matrices = static_cast<hkMatrix4*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
+            matrices = static_cast<hkMatrix4f*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
         }
     } else {
         matrices = 0;
@@ -10398,22 +10398,22 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = source->m_matrices.m_data;
     if (!useIndices) {
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, *src);
+            dst->setMulAffine(transform->m_meshFromWorld, *src);
             src++;
             dst++;
         }
     } else {
         const uint16_t* indices = self->m_indices.m_data;
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, src[*indices]);
+            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -10423,7 +10423,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(self->m_consumer, context, matrices, transform);
 
-    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int32_t numBytes16 = (numBytes + 15) & ~15;
     if (numBytes <= lifo->m_slabSize && reinterpret_cast<uint8_t*>(matrices) + numBytes16 == lifo->m_cur &&
@@ -10435,7 +10435,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
 
     if (capacityAndFlags >= 0) {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4)));
+        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4f)));
     }
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent
@@ -10470,69 +10470,69 @@ struct hkMemoryAllocator {
     virtual void bufFree(void* p, int numBytes);
 };
 
-struct hkVector4 {
+struct hkVector4f {
     __m128 m_quad;
 
-    __forceinline void operator=(const hkVector4& v)
+    __forceinline void operator=(const hkVector4f& v)
     {
         m_quad = v.m_quad;
     }
 
     template <int I>
-    __forceinline void setBroadcast(const hkVector4& v)
+    __forceinline void setBroadcast(const hkVector4f& v)
     {
         m_quad = _mm_shuffle_ps(v.m_quad, v.m_quad, _MM_SHUFFLE(I, I, I, I));
     }
-    __forceinline void setMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void setMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_mul_ps(a.m_quad, b.m_quad);
     }
-    __forceinline void setAddMul(const hkVector4& a, const hkVector4& b, const hkVector4& c)
+    __forceinline void setAddMul(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c)
     {
         m_quad = _mm_add_ps(a.m_quad, _mm_mul_ps(b.m_quad, c.m_quad));
     }
-    __forceinline void addMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void addMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a.m_quad, b.m_quad));
     }
 };
 
-struct hkMatrix4 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
-    hkVector4 m_col3;
+struct hkMatrix4f {
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
+    hkVector4f m_col3;
 
-    __forceinline void transformDirection(const hkVector4& directionIn, hkVector4& directionOut) const
+    __forceinline void transformDirection(const hkVector4f& directionIn, hkVector4f& directionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(directionIn);
-        hkVector4 yb; yb.setBroadcast<1>(directionIn);
-        hkVector4 zb; zb.setBroadcast<2>(directionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(directionIn);
+        hkVector4f yb; yb.setBroadcast<1>(directionIn);
+        hkVector4f zb; zb.setBroadcast<2>(directionIn);
+        hkVector4f t0;
         t0.setMul(xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         directionOut = t0;
     }
 
-    __forceinline void transformPosition(const hkVector4& positionIn, hkVector4& positionOut) const
+    __forceinline void transformPosition(const hkVector4f& positionIn, hkVector4f& positionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(positionIn);
-        hkVector4 yb; yb.setBroadcast<1>(positionIn);
-        hkVector4 zb; zb.setBroadcast<2>(positionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(positionIn);
+        hkVector4f yb; yb.setBroadcast<1>(positionIn);
+        hkVector4f zb; zb.setBroadcast<2>(positionIn);
+        hkVector4f t0;
         t0.setAddMul(m_col3, xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         positionOut = t0;
     }
 
-    __forceinline void setMulAffine(const hkMatrix4& a, const hkMatrix4& b)
+    __forceinline void setMulAffine(const hkMatrix4f& a, const hkMatrix4f& b)
     {
-        hkVector4 col0; a.transformDirection(b.m_col0, col0);
-        hkVector4 col1; a.transformDirection(b.m_col1, col1);
-        hkVector4 col2; a.transformDirection(b.m_col2, col2);
-        hkVector4 col3; a.transformPosition(b.m_col3, col3);
+        hkVector4f col0; a.transformDirection(b.m_col0, col0);
+        hkVector4f col1; a.transformDirection(b.m_col1, col1);
+        hkVector4f col2; a.transformDirection(b.m_col2, col2);
+        hkVector4f col3; a.transformPosition(b.m_col3, col3);
         m_col0 = col0;
         m_col1 = col1;
         m_col2 = col2;
@@ -10547,17 +10547,17 @@ struct hkArray {
     int32_t m_capacityAndFlags;
 };
 
-struct MatrixSource {
+struct hclTransformSet {
     uint8_t unk00[0x10];
-    hkArray<hkMatrix4> m_matrices;   // +0x10
+    hkArray<hkMatrix4f> m_matrices;   // +0x10
 };
 
-struct MatrixTransform {
+struct hclBuffer {
     uint8_t unk00[0xc0];
-    hkMatrix4 m_transform;           // +0xc0
+    hkMatrix4f m_meshFromWorld;           // +0xc0
 };
 
-struct MatrixPreparer {
+struct hclBoneSpaceSkinOperator {
     uint8_t unk00[0x20];
     hkArray<uint16_t> m_indices;     // +0x20
     uint8_t unk30[8];
@@ -10571,7 +10571,7 @@ extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container he
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
 extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* lifo, void* p, int32_t numBytes);
-extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(void* consumer, void* context, hkMatrix4* matrices, MatrixTransform* transform);
+extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(void* consumer, void* context, hkMatrix4f* matrices, hclBuffer* transform);
 
 static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name)
 {
@@ -10584,7 +10584,7 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(MatrixPreparer* self, void* context, MatrixSource* source, MatrixTransform* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
@@ -10592,17 +10592,17 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
         numMatrices = source->m_matrices.m_size;
     }
 
-    hkMatrix4* matrices;
+    hkMatrix4f* matrices;
     if (numMatrices != 0) {
         hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
         uint8_t* cur = lifo->m_cur;
         uint8_t* next = cur + numBytes;
         if (numBytes <= lifo->m_slabSize && next <= lifo->m_end) {
             lifo->m_cur = next;
-            matrices = reinterpret_cast<hkMatrix4*>(cur);
+            matrices = reinterpret_cast<hkMatrix4f*>(cur);
         } else {
-            matrices = static_cast<hkMatrix4*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
+            matrices = static_cast<hkMatrix4f*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
         }
     } else {
         matrices = 0;
@@ -10612,22 +10612,22 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = source->m_matrices.m_data;
     if (!useIndices) {
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, *src);
+            dst->setMulAffine(transform->m_meshFromWorld, *src);
             src++;
             dst++;
         }
     } else {
         const uint16_t* indices = self->m_indices.m_data;
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, src[*indices]);
+            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -10637,7 +10637,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(self->m_consumer, context, matrices, transform);
 
-    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int32_t numBytes16 = (numBytes + 15) & ~15;
     if (numBytes <= lifo->m_slabSize && reinterpret_cast<uint8_t*>(matrices) + numBytes16 == lifo->m_cur &&
@@ -10649,7 +10649,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_Unpack
 
     if (capacityAndFlags >= 0) {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4)));
+        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4f)));
     }
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent
@@ -10684,69 +10684,69 @@ struct hkMemoryAllocator {
     virtual void bufFree(void* p, int numBytes);
 };
 
-struct hkVector4 {
+struct hkVector4f {
     __m128 m_quad;
 
-    __forceinline void operator=(const hkVector4& v)
+    __forceinline void operator=(const hkVector4f& v)
     {
         m_quad = v.m_quad;
     }
 
     template <int I>
-    __forceinline void setBroadcast(const hkVector4& v)
+    __forceinline void setBroadcast(const hkVector4f& v)
     {
         m_quad = _mm_shuffle_ps(v.m_quad, v.m_quad, _MM_SHUFFLE(I, I, I, I));
     }
-    __forceinline void setMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void setMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_mul_ps(a.m_quad, b.m_quad);
     }
-    __forceinline void setAddMul(const hkVector4& a, const hkVector4& b, const hkVector4& c)
+    __forceinline void setAddMul(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c)
     {
         m_quad = _mm_add_ps(a.m_quad, _mm_mul_ps(b.m_quad, c.m_quad));
     }
-    __forceinline void addMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void addMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a.m_quad, b.m_quad));
     }
 };
 
-struct hkMatrix4 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
-    hkVector4 m_col3;
+struct hkMatrix4f {
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
+    hkVector4f m_col3;
 
-    __forceinline void transformDirection(const hkVector4& directionIn, hkVector4& directionOut) const
+    __forceinline void transformDirection(const hkVector4f& directionIn, hkVector4f& directionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(directionIn);
-        hkVector4 yb; yb.setBroadcast<1>(directionIn);
-        hkVector4 zb; zb.setBroadcast<2>(directionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(directionIn);
+        hkVector4f yb; yb.setBroadcast<1>(directionIn);
+        hkVector4f zb; zb.setBroadcast<2>(directionIn);
+        hkVector4f t0;
         t0.setMul(xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         directionOut = t0;
     }
 
-    __forceinline void transformPosition(const hkVector4& positionIn, hkVector4& positionOut) const
+    __forceinline void transformPosition(const hkVector4f& positionIn, hkVector4f& positionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(positionIn);
-        hkVector4 yb; yb.setBroadcast<1>(positionIn);
-        hkVector4 zb; zb.setBroadcast<2>(positionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(positionIn);
+        hkVector4f yb; yb.setBroadcast<1>(positionIn);
+        hkVector4f zb; zb.setBroadcast<2>(positionIn);
+        hkVector4f t0;
         t0.setAddMul(m_col3, xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         positionOut = t0;
     }
 
-    __forceinline void setMulAffine(const hkMatrix4& a, const hkMatrix4& b)
+    __forceinline void setMulAffine(const hkMatrix4f& a, const hkMatrix4f& b)
     {
-        hkVector4 col0; a.transformDirection(b.m_col0, col0);
-        hkVector4 col1; a.transformDirection(b.m_col1, col1);
-        hkVector4 col2; a.transformDirection(b.m_col2, col2);
-        hkVector4 col3; a.transformPosition(b.m_col3, col3);
+        hkVector4f col0; a.transformDirection(b.m_col0, col0);
+        hkVector4f col1; a.transformDirection(b.m_col1, col1);
+        hkVector4f col2; a.transformDirection(b.m_col2, col2);
+        hkVector4f col3; a.transformPosition(b.m_col3, col3);
         m_col0 = col0;
         m_col1 = col1;
         m_col2 = col2;
@@ -10761,17 +10761,17 @@ struct hkArray {
     int32_t m_capacityAndFlags;
 };
 
-struct MatrixSource {
+struct hclTransformSet {
     uint8_t unk00[0x10];
-    hkArray<hkMatrix4> m_matrices;   // +0x10
+    hkArray<hkMatrix4f> m_matrices;   // +0x10
 };
 
-struct MatrixTransform {
+struct hclBuffer {
     uint8_t unk00[0xc0];
-    hkMatrix4 m_transform;           // +0xc0
+    hkMatrix4f m_meshFromWorld;           // +0xc0
 };
 
-struct MatrixPreparer {
+struct hclBoneSpaceSkinOperator {
     uint8_t unk00[0x20];
     hkArray<uint16_t> m_indices;     // +0x20
     uint8_t unk30[8];
@@ -10785,7 +10785,7 @@ extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container he
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
 extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* lifo, void* p, int32_t numBytes);
-extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu(void* consumer, void* context, hkMatrix4* matrices, MatrixTransform* transform);
+extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu(void* consumer, void* context, hkMatrix4f* matrices, hclBuffer* transform);
 
 static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name)
 {
@@ -10798,7 +10798,7 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorCpu(MatrixPreparer* self, void* context, MatrixSource* source, MatrixTransform* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorCpu(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
@@ -10806,17 +10806,17 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
         numMatrices = source->m_matrices.m_size;
     }
 
-    hkMatrix4* matrices;
+    hkMatrix4f* matrices;
     if (numMatrices != 0) {
         hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
         uint8_t* cur = lifo->m_cur;
         uint8_t* next = cur + numBytes;
         if (numBytes <= lifo->m_slabSize && next <= lifo->m_end) {
             lifo->m_cur = next;
-            matrices = reinterpret_cast<hkMatrix4*>(cur);
+            matrices = reinterpret_cast<hkMatrix4f*>(cur);
         } else {
-            matrices = static_cast<hkMatrix4*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
+            matrices = static_cast<hkMatrix4f*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
         }
     } else {
         matrices = 0;
@@ -10826,22 +10826,22 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = source->m_matrices.m_data;
     if (!useIndices) {
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, *src);
+            dst->setMulAffine(transform->m_meshFromWorld, *src);
             src++;
             dst++;
         }
     } else {
         const uint16_t* indices = self->m_indices.m_data;
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, src[*indices]);
+            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -10851,7 +10851,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu(self->m_consumer, context, matrices, transform);
 
-    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int32_t numBytes16 = (numBytes + 15) & ~15;
     if (numBytes <= lifo->m_slabSize && reinterpret_cast<uint8_t*>(matrices) + numBytes16 == lifo->m_cur &&
@@ -10863,7 +10863,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
 
     if (capacityAndFlags >= 0) {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4)));
+        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4f)));
     }
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorCpu
@@ -10898,69 +10898,69 @@ struct hkMemoryAllocator {
     virtual void bufFree(void* p, int numBytes);
 };
 
-struct hkVector4 {
+struct hkVector4f {
     __m128 m_quad;
 
-    __forceinline void operator=(const hkVector4& v)
+    __forceinline void operator=(const hkVector4f& v)
     {
         m_quad = v.m_quad;
     }
 
     template <int I>
-    __forceinline void setBroadcast(const hkVector4& v)
+    __forceinline void setBroadcast(const hkVector4f& v)
     {
         m_quad = _mm_shuffle_ps(v.m_quad, v.m_quad, _MM_SHUFFLE(I, I, I, I));
     }
-    __forceinline void setMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void setMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_mul_ps(a.m_quad, b.m_quad);
     }
-    __forceinline void setAddMul(const hkVector4& a, const hkVector4& b, const hkVector4& c)
+    __forceinline void setAddMul(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c)
     {
         m_quad = _mm_add_ps(a.m_quad, _mm_mul_ps(b.m_quad, c.m_quad));
     }
-    __forceinline void addMul(const hkVector4& a, const hkVector4& b)
+    __forceinline void addMul(const hkVector4f& a, const hkVector4f& b)
     {
         m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a.m_quad, b.m_quad));
     }
 };
 
-struct hkMatrix4 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
-    hkVector4 m_col3;
+struct hkMatrix4f {
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
+    hkVector4f m_col3;
 
-    __forceinline void transformDirection(const hkVector4& directionIn, hkVector4& directionOut) const
+    __forceinline void transformDirection(const hkVector4f& directionIn, hkVector4f& directionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(directionIn);
-        hkVector4 yb; yb.setBroadcast<1>(directionIn);
-        hkVector4 zb; zb.setBroadcast<2>(directionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(directionIn);
+        hkVector4f yb; yb.setBroadcast<1>(directionIn);
+        hkVector4f zb; zb.setBroadcast<2>(directionIn);
+        hkVector4f t0;
         t0.setMul(xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         directionOut = t0;
     }
 
-    __forceinline void transformPosition(const hkVector4& positionIn, hkVector4& positionOut) const
+    __forceinline void transformPosition(const hkVector4f& positionIn, hkVector4f& positionOut) const
     {
-        hkVector4 xb; xb.setBroadcast<0>(positionIn);
-        hkVector4 yb; yb.setBroadcast<1>(positionIn);
-        hkVector4 zb; zb.setBroadcast<2>(positionIn);
-        hkVector4 t0;
+        hkVector4f xb; xb.setBroadcast<0>(positionIn);
+        hkVector4f yb; yb.setBroadcast<1>(positionIn);
+        hkVector4f zb; zb.setBroadcast<2>(positionIn);
+        hkVector4f t0;
         t0.setAddMul(m_col3, xb, m_col0);
         t0.addMul(yb, m_col1);
         t0.addMul(zb, m_col2);
         positionOut = t0;
     }
 
-    __forceinline void setMulAffine(const hkMatrix4& a, const hkMatrix4& b)
+    __forceinline void setMulAffine(const hkMatrix4f& a, const hkMatrix4f& b)
     {
-        hkVector4 col0; a.transformDirection(b.m_col0, col0);
-        hkVector4 col1; a.transformDirection(b.m_col1, col1);
-        hkVector4 col2; a.transformDirection(b.m_col2, col2);
-        hkVector4 col3; a.transformPosition(b.m_col3, col3);
+        hkVector4f col0; a.transformDirection(b.m_col0, col0);
+        hkVector4f col1; a.transformDirection(b.m_col1, col1);
+        hkVector4f col2; a.transformDirection(b.m_col2, col2);
+        hkVector4f col3; a.transformPosition(b.m_col3, col3);
         m_col0 = col0;
         m_col1 = col1;
         m_col2 = col2;
@@ -10975,17 +10975,17 @@ struct hkArray {
     int32_t m_capacityAndFlags;
 };
 
-struct MatrixSource {
+struct hclTransformSet {
     uint8_t unk00[0x10];
-    hkArray<hkMatrix4> m_matrices;   // +0x10
+    hkArray<hkMatrix4f> m_matrices;   // +0x10
 };
 
-struct MatrixTransform {
+struct hclBuffer {
     uint8_t unk00[0xc0];
-    hkMatrix4 m_transform;           // +0xc0
+    hkMatrix4f m_meshFromWorld;           // +0xc0
 };
 
-struct MatrixPreparer {
+struct hclBoneSpaceSkinOperator {
     uint8_t unk00[0x20];
     hkArray<uint16_t> m_indices;     // +0x20
     uint8_t unk30[8];
@@ -10999,7 +10999,7 @@ extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // container he
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* lifo, int32_t numBytes);
 extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* lifo, void* p, int32_t numBytes);
-extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu_2(void* consumer, void* context, hkMatrix4* matrices, MatrixTransform* transform);
+extern "C" void hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu_2(void* consumer, void* context, hkMatrix4f* matrices, hclBuffer* transform);
 
 static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name)
 {
@@ -11012,7 +11012,7 @@ static __forceinline void TimerCommand(hkMonitorStream* stream, const char* name
 }
 
 // src: reasoned name (Havok "TtPrepare Matrices": transform source matrices into a LIFO local array)
-extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorCpu_2(MatrixPreparer* self, void* context, MatrixSource* source, MatrixTransform* transform)
+extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorCpu_2(hclBoneSpaceSkinOperator* self, void* context, hclTransformSet* source, hclBuffer* transform)
 {
     int32_t numMatrices = self->m_indices.m_size;
     bool useIndices = numMatrices > 0;
@@ -11020,17 +11020,17 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
         numMatrices = source->m_matrices.m_size;
     }
 
-    hkMatrix4* matrices;
+    hkMatrix4f* matrices;
     if (numMatrices != 0) {
         hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+        int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
         uint8_t* cur = lifo->m_cur;
         uint8_t* next = cur + numBytes;
         if (numBytes <= lifo->m_slabSize && next <= lifo->m_end) {
             lifo->m_cur = next;
-            matrices = reinterpret_cast<hkMatrix4*>(cur);
+            matrices = reinterpret_cast<hkMatrix4f*>(cur);
         } else {
-            matrices = static_cast<hkMatrix4*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
+            matrices = static_cast<hkMatrix4f*>(hkLifoAllocator_allocateFromNewSlab(lifo, numBytes));
         }
     } else {
         matrices = 0;
@@ -11040,22 +11040,22 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
     hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     TimerCommand(stream, "TtPrepare Matrices");
 
-    const hkMatrix4* src = source->m_matrices.m_data;
+    const hkMatrix4f* src = source->m_matrices.m_data;
     if (!useIndices) {
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(src + 1), _MM_HINT_NTA);
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, *src);
+            dst->setMulAffine(transform->m_meshFromWorld, *src);
             src++;
             dst++;
         }
     } else {
         const uint16_t* indices = self->m_indices.m_data;
-        hkMatrix4* dst = matrices;
+        hkMatrix4f* dst = matrices;
         for (uint32_t i = 0; i < static_cast<uint32_t>(numMatrices); i++) {
             _mm_prefetch(reinterpret_cast<const char*>(dst + 1), _MM_HINT_NTA);
-            dst->setMulAffine(transform->m_transform, src[*indices]);
+            dst->setMulAffine(transform->m_meshFromWorld, src[*indices]);
             indices++;
             dst++;
         }
@@ -11065,7 +11065,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
 
     hclBoneSpaceDeformer_boneSpaceDeformCpu_hclBoneSpaceSkinPNTOperatorCpu_2(self->m_consumer, context, matrices, transform);
 
-    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4)) + 127) & ~127;
+    int32_t numBytes = (numMatrices * static_cast<int32_t>(sizeof(hkMatrix4f)) + 127) & ~127;
     hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int32_t numBytes16 = (numBytes + 15) & ~15;
     if (numBytes <= lifo->m_slabSize && reinterpret_cast<uint8_t*>(matrices) + numBytes16 == lifo->m_cur &&
@@ -11077,7 +11077,7 @@ extern "C" void hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorC
 
     if (capacityAndFlags >= 0) {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4)));
+        heap->bufFree(matrices, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkMatrix4f)));
     }
 }
 }   // namespace ns_hclBoneSpaceSkinOperator_executeCpu_hclBoneSpaceSkinPNTOperatorCpu_2

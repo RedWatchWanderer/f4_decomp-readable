@@ -97,38 +97,38 @@ BSDistantObjectInstanceRenderer::BSDistantObjectInstanceRenderer()
 namespace ns_BSDistantObjectInstanceRenderer_dtor {
 struct Resource;
 
-struct Listener
+struct BSLightingShaderMaterial
 {
     void** dispatch;
 };
 
-struct ResourceOwner
+struct BSDistantObjectInstanceRenderer
 {
-    void* dispatch;
+    void* ObjectTypes_pBuffer;
     void* context;
     void* allocator;
     void* owner;
-    Resource* resource;
-    Listener* listener;
+    Resource* pPass;
+    BSLightingShaderMaterial* pMaterial;
 };
 
 void BSRenderPass_dtor(Resource* resource);
 void BSRenderPass_operator_delete(Resource* resource, size_t size);
-void BSTArray_dtor_InstancedGeom(ResourceOwner* owner);
+void BSTArray_dtor_InstancedGeom(BSDistantObjectInstanceRenderer* owner);
 
-void BSDistantObjectInstanceRenderer_dtor(ResourceOwner* owner)
+void BSDistantObjectInstanceRenderer_dtor(BSDistantObjectInstanceRenderer* owner)
 {
     const size_t resourceAllocationSize = 0x58;
-    Resource* resource = owner->resource;
+    Resource* resource = owner->pPass;
     if (resource)
     {
         BSRenderPass_dtor(resource);
         BSRenderPass_operator_delete(resource, resourceAllocationSize);
     }
-    Listener* listener = owner->listener;
+    BSLightingShaderMaterial* listener = owner->pMaterial;
     if (listener)
     {
-        typedef void (*Destroy)(Listener*, uint32_t);
+        typedef void (*Destroy)(BSLightingShaderMaterial*, uint32_t);
         reinterpret_cast<Destroy>(listener->dispatch[0])(listener, 1);
     }
     BSTArray_dtor_InstancedGeom(owner);
@@ -823,18 +823,18 @@ void BSDistantObjectInstanceRenderer::Render() {
 // @f4 0x142830940
 namespace ns_BSDistantObjectInstanceRenderer_CreateTransformBuffer {
 extern char BSGraphics_gRenderer[];
-struct Item {
+struct BSDistantObjectInstanceDataBlock {
     char pad00[0x10];
-    void* data;     // 10
+    void* pData;     // 10
     char pad18[8];
-    uint32_t size;  // 20
+    uint32_t uiInstanceCount;  // 20
 };
 void BSGraphics_Renderer_CreateStructuredBuffer(void* table, uint32_t kind, uint32_t size, bool a, bool b, void* data, bool c, bool d);
 
 // Registers the item's data (kind 0x20) with the table at 0x1461e0900.
-void BSDistantObjectInstanceRenderer_CreateTransformBuffer(void* self, Item* item)
+void BSDistantObjectInstanceRenderer_CreateTransformBuffer(void* self, BSDistantObjectInstanceDataBlock* item)
 {
-    BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, 0x20, item->size, true, false, item->data, false, false);
+    BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, 0x20, item->uiInstanceCount, true, false, item->pData, false, false);
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_CreateTransformBuffer
 
@@ -903,12 +903,12 @@ extern "C" void* BSRenderPass_ctor(void* ptr);
 extern "C" void* BSShaderManager_St_spClipVolumeGeom_m_pObject;
 extern "C" void* BSDFPrePassShader_pInstance;
 
-struct Cls {
+struct BSDistantObjectInstanceRenderer {
     uint8_t unk00[0x20];
-    void* unk20;
+    void* pPass;
 };
 
-extern "C" void BSDistantObjectInstanceRenderer_CreateRenderPass(Cls* self)
+extern "C" void BSDistantObjectInstanceRenderer_CreateRenderPass(BSDistantObjectInstanceRenderer* self)
 {
     uint32_t edi = 0x91a;
     if (BSShaderManager_St_spClipVolumeGeom_m_pObject != nullptr) {
@@ -921,10 +921,10 @@ extern "C" void BSDistantObjectInstanceRenderer_CreateRenderPass(Cls* self)
     } else {
         rcx = nullptr;
     }
-    self->unk20 = rcx;
+    self->pPass = rcx;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rcx) + 8) = BSDFPrePassShader_pInstance;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self->unk20) + 0x48) = edi;
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self->unk20) + 0x4c) = 0;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self->pPass) + 0x48) = edi;
+    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self->pPass) + 0x4c) = 0;
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_CreateRenderPass
 
@@ -1163,24 +1163,24 @@ void* BSTArray_ctor_InstancedGeom(void* array)
 
 // @f4 0x142830e90
 namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_ctor {
-struct Ref {
+struct BSTriShape {
     char pad00[8];
     volatile long refCount;  // 08
 };
-struct Object {
+struct InstancedGeom {
     uint32_t id;          // 00
     char pad04[4];
-    Ref* ref;   // 08
+    BSTriShape* ref;   // 08
     char member[8];       // 10
 };
 void BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer(void* member, const void* source);
 
 // Copies the object: its id, a new reference to its object, then the member at +0x10 (BSTArray_ctor_BSDistantObjectInstanceRenderer_InstanceBlock_BSDistantObjectInstanceRenderer).
-Object* BSDistantObjectInstanceRenderer_InstancedGeom_ctor(Object* object, const Object* source)
+InstancedGeom* BSDistantObjectInstanceRenderer_InstancedGeom_ctor(InstancedGeom* object, const InstancedGeom* source)
 {
     object->id = source->id;
     object->ref = source->ref;
-    Ref* ref = source->ref;
+    BSTriShape* ref = source->ref;
     if (ref) {
         _InterlockedIncrement(&ref->refCount);
     }
@@ -1304,19 +1304,19 @@ void BSTArray_dtor_InstancedGeom(uint8_t* self)
 
 // @f4 0x142831120
 namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct InstancedGeom;
+struct BSTriShape;
 
-struct Object
+struct InstancedGeom
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    BSTriShape* m8; // +0x8
     void* m10; // +0x10
     uint8_t pad18[0x8];
     int m20; // +0x20
 };
 
-struct Object2
+struct BSTriShape
 {
     virtual void vf0();
     virtual void* vf1();
@@ -1326,13 +1326,13 @@ struct Object2
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, InstancedGeom*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-Object* BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dtor(Object* apArg1, int apArg2)
+InstancedGeom* BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dtor(InstancedGeom* apArg1, int apArg2)
 {
     if (apArg1->m10 != 0)
     {
@@ -1343,7 +1343,7 @@ Object* BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dtor(Objec
     BSTArrayHeapAllocator_dtor(&apArg1->m10);
     if (apArg1->m8 != 0)
     {
-        Object2* value4 = apArg1->m8;
+        BSTriShape* value4 = apArg1->m8;
         long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
         if (count0 == 0)
         {
@@ -1365,28 +1365,28 @@ Object* BSDistantObjectInstanceRenderer_InstancedGeom_scalar_deleting_dtor(Objec
 // @f4 0x1428311c0
 namespace ns_BSTArray_Add_InstanceBlock {
 // BSDistantObjectInstanceRenderer::InstanceBlock
-struct BSDistantObjectInstanceRenderer_InstanceBlock {
+struct InstanceBlock {
     uint64_t value0;
     uint64_t value1;
-    uint64_t value2;
-    uint64_t value3;
-    uint64_t value4;
+    uint64_t pTransforms;
+    uint64_t pVisibility;
+    uint64_t pIDs;
     uint64_t value5;
 };
 
 // BSTArray<BSDistantObjectInstanceRenderer::InstanceBlock, BSTArrayHeapAllocator>
 struct BSDistantObjectInstanceRenderer_InstanceBlockArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSDistantObjectInstanceRenderer_InstanceBlock& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const InstanceBlock& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSDistantObjectInstanceRenderer_InstanceBlockArray::Add(const BSDistantObjectInstanceRenderer_InstanceBlock& item)
+uint32_t BSDistantObjectInstanceRenderer_InstanceBlockArray::Add(const InstanceBlock& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSDistantObjectInstanceRenderer_InstanceBlock));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(InstanceBlock));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSDistantObjectInstanceRenderer_InstanceBlock*>(data)[index]) BSDistantObjectInstanceRenderer_InstanceBlock(item);
+        new (&static_cast<InstanceBlock*>(data)[index]) InstanceBlock(item);
     }
     return index;
 }

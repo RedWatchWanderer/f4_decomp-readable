@@ -19,14 +19,14 @@ struct RAWINPUTDEVICE {
     DWORD dwFlags;
     HWND hwndTarget;
 };
-struct RAWINPUTHEADER {
+struct tagRAWINPUTHEADER {
     DWORD dwType;
     DWORD dwSize;
     void* hDevice;
     unsigned __int64 wParam;
 };
 struct tagRAWINPUT {
-    RAWINPUTHEADER header;
+    tagRAWINPUTHEADER header;
     unsigned char data[0x28];
 };
 typedef tagRAWINPUT RAWINPUT;
@@ -203,12 +203,12 @@ __int64 WinProc(HWND ahWnd, unsigned int aiMsg, unsigned __int64 awParam, __int6
         if (RecordRawInputFlag && BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) {
             UINT dwSize = 0;
             RAWINPUT* pInput = &dataA;
-            GetRawInputData(reinterpret_cast<HRAWINPUT>(alParam), RID_INPUT, 0, &dwSize, sizeof(RAWINPUTHEADER));
+            GetRawInputData(reinterpret_cast<HRAWINPUT>(alParam), RID_INPUT, 0, &dwSize, sizeof(tagRAWINPUTHEADER));
             if (dwSize > 0x100)
                 pInput = reinterpret_cast<RAWINPUT*>(new char[dwSize]);
             else
                 dwSize = 0x100;
-            GetRawInputData(reinterpret_cast<HRAWINPUT>(alParam), RID_INPUT, &dataA, &dwSize, sizeof(RAWINPUTHEADER));
+            GetRawInputData(reinterpret_cast<HRAWINPUT>(alParam), RID_INPUT, &dataA, &dwSize, sizeof(tagRAWINPUTHEADER));
             if (dataA.header.dwType == RIM_TYPEMOUSE)
                 BSInputDeviceManager_QMouse(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->ProcessWinPCRawInput(&dataA);
             else if (dataA.header.dwType == RIM_TYPEKEYBOARD)

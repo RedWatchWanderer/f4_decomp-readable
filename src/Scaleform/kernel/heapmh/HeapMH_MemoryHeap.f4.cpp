@@ -144,43 +144,43 @@ void* MemoryHeapMH::Alloc(UPInt size, UPInt align, const AllocInfo* info)
 
 // @f4 0x142039380
 namespace ns_Scaleform_MemoryHeapMH_Alloc_HeapMH_MemoryHeap_2 {
-struct CRITICAL_SECTION {
+struct Lock {
     void* debugInfo;
     long lockCount, recursionCount;
     void* owningThread;
     void* semaphore;
     unsigned __int64 spinCount;
 };
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(Lock*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(Lock*);
 
-struct Scratch {
+struct PageInfoMH {
     char data[0x20];
 };
 
 struct Table;
-void* Scaleform_HeapMH_AllocEngineMH_Alloc_2(Table* table, void* key, Scratch* tmp, uint64_t zero);
+void* Scaleform_HeapMH_AllocEngineMH_Alloc_2(Table* table, void* key, PageInfoMH* tmp, uint64_t zero);
 
-class Owner {
+class MemoryHeapMH {
 public:
     void* Scaleform_MemoryHeapMH_Alloc(void* key);
 
     char pad00[0x98];
-    CRITICAL_SECTION lock;          // 0x98
+    Lock lock;          // 0x98
     bool useLock;                   // 0xc0
     char padc1[7];
     Table* table;         // 0xc8
 };
 
 struct Guard {
-    explicit Guard(CRITICAL_SECTION* s) throw() : section(s) { EnterCriticalSection(section); }
+    explicit Guard(Lock* s) throw() : section(s) { EnterCriticalSection(section); }
     ~Guard() throw() { LeaveCriticalSection(section); }
-    CRITICAL_SECTION* section;
+    Lock* section;
 };
 
-void* Owner::Scaleform_MemoryHeapMH_Alloc(void* key)
+void* MemoryHeapMH::Scaleform_MemoryHeapMH_Alloc(void* key)
 {
-    Scratch tmp;
+    PageInfoMH tmp;
     if (useLock) {
         Guard guard(&lock);
         return Scaleform_HeapMH_AllocEngineMH_Alloc_2(table, key, &tmp, 0);
@@ -1449,7 +1449,7 @@ unsigned __int64 MemoryHeapMH::GetTotalFootprint() const {
 
 // @f4 0x142039f50
 namespace ns_Scaleform_MemoryHeapMH_GetTotalUsedSpace {
-struct CRITICAL_SECTION {
+struct Lock {
   void *debugInfo;
   long lockCount, recursionCount;
   void *owningThread;
@@ -1457,19 +1457,19 @@ struct CRITICAL_SECTION {
   unsigned __int64 spinCount;
 };
 extern "C" __declspec(dllimport) void __stdcall
-EnterCriticalSection(CRITICAL_SECTION *);
+EnterCriticalSection(Lock *);
 extern "C" __declspec(dllimport) void __stdcall
-LeaveCriticalSection(CRITICAL_SECTION *);
+LeaveCriticalSection(Lock *);
 
 struct Guard {
-  CRITICAL_SECTION *section;
-  explicit Guard(CRITICAL_SECTION &s) throw() : section(&s) {
+  Lock *section;
+  explicit Guard(Lock &s) throw() : section(&s) {
     EnterCriticalSection(section);
   }
   ~Guard() throw() { LeaveCriticalSection(section); }
 };
 
-struct Owner {
+struct AllocEngineMH {
   char pad[0x238];
   unsigned __int64 baseSize;
 };
@@ -1501,36 +1501,36 @@ struct Child {
   virtual unsigned __int64 GetSize();
 };
 
-struct Node : Child {
+struct MemoryHeap : Child {
   void *link;
-  Node *next;
+  MemoryHeap *next;
 };
 
 struct Link {
   void *pad;
-  Node *first;
+  MemoryHeap *first;
 };
 
-struct Container {
+struct MemoryHeapMH {
   char pad00[0x38];
   unsigned flags;
   char pad3c[0x88 - 0x3c];
   Link list;
-  CRITICAL_SECTION lock;
-  char pad_c8[0xc8 - 0x98 - sizeof(CRITICAL_SECTION)];
-  Owner *owner;
+  Lock lock;
+  char pad_c8[0xc8 - 0x98 - sizeof(Lock)];
+  AllocEngineMH *owner;
 
   unsigned __int64 Scaleform_MemoryHeapMH_GetTotalUsedSpace();
 };
 
-unsigned __int64 Container::Scaleform_MemoryHeapMH_GetTotalUsedSpace() {
+unsigned __int64 MemoryHeapMH::Scaleform_MemoryHeapMH_GetTotalUsedSpace() {
   Guard guard(lock);
   unsigned __int64 total = 0;
   if (!(flags & 0x1000))
     total = owner->baseSize;
-  Node *it = list.first;
+  MemoryHeap *it = list.first;
   Link *l = &list;
-  while (it != (l ? (Node *)((char *)l - 8) : 0)) {
+  while (it != (l ? (MemoryHeap *)((char *)l - 8) : 0)) {
     total += it->GetSize();
     it = it->next;
   }

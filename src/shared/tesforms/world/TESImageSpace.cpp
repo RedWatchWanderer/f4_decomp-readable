@@ -54,7 +54,7 @@ struct ImageSpaceDepthOfField
     uint32_t mode;
 };
 
-struct LocalImageSpaceBaseData
+struct ImageSpaceBaseData
 {
     ImageSpaceHDR hdr;
     ImageSpaceCinematic cinematic;
@@ -62,70 +62,70 @@ struct LocalImageSpaceBaseData
     ImageSpaceDepthOfField dof;
 };
 
-struct LocalTESImageSpace
+struct TESImageSpace
 {
     void** vtable;
     uint8_t pad08[0x12];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t pad1b[0x05];
-    LocalImageSpaceBaseData data;   // 20
+    ImageSpaceBaseData Data;   // 20
     uint8_t lutTexture[0x10];            // 78 TESTexture
     void* spLutTexture;                  // 88 NiPointer<NiTexture>
 };
 
-LocalTESImageSpace* TESImageSpace_ctor(LocalTESImageSpace* self)
+TESImageSpace* TESImageSpace_ctor(TESImageSpace* self)
 {
     TESForm_ctor(self);
     self->vtable = TESImageSpace_vftable;
-    ImageSpaceBaseData_ctor(&self->data);
+    ImageSpaceBaseData_ctor(&self->Data);
     TESTexture_ctor(self->lutTexture);
     self->spLutTexture = 0;
-    self->formType = 0x5c;
-    NiColor* tintColor = &self->data.tint.color;
+    self->cFormType = 0x5c;
+    NiColor* tintColor = &self->Data.tint.color;
     tintColor->r = 0.0f;
     tintColor->g = 0.0f;
     tintColor->b = 0.0f;
-    self->data.hdr.eyeAdaptSpeed = 3.0f;
-    self->data.hdr.bloomBlurRadius = 7.0f;
-    self->data.hdr.bloomThreshold = 0.6f;
-    self->data.hdr.bloomScale = 0.5f;
-    self->data.hdr.receiveBloomThreshold = 0.15f;
-    self->data.hdr.white = 0.15f;
-    self->data.hdr.skyScale = 1.5f;
-    self->data.hdr.sunlightScale = 1.8f;
-    self->data.hdr.eyeAdaptStrength = 3.0f;
-    self->data.cinematic.saturation = 0.9f;
-    self->data.cinematic.brightness = 1.5f;
-    self->data.cinematic.contrast = 1.1f;
-    self->data.tint.amount = 0.0f;
-    self->data.dof.strength = 0.0f;
-    self->data.dof.distance = 0.0f;
-    self->data.dof.range = 0.0f;
-    self->data.dof.vignetteStrength = 0.0f;
-    self->data.dof.mode = 0;
+    self->Data.hdr.eyeAdaptSpeed = 3.0f;
+    self->Data.hdr.bloomBlurRadius = 7.0f;
+    self->Data.hdr.bloomThreshold = 0.6f;
+    self->Data.hdr.bloomScale = 0.5f;
+    self->Data.hdr.receiveBloomThreshold = 0.15f;
+    self->Data.hdr.white = 0.15f;
+    self->Data.hdr.skyScale = 1.5f;
+    self->Data.hdr.sunlightScale = 1.8f;
+    self->Data.hdr.eyeAdaptStrength = 3.0f;
+    self->Data.cinematic.saturation = 0.9f;
+    self->Data.cinematic.brightness = 1.5f;
+    self->Data.cinematic.contrast = 1.1f;
+    self->Data.tint.amount = 0.0f;
+    self->Data.dof.strength = 0.0f;
+    self->Data.dof.distance = 0.0f;
+    self->Data.dof.range = 0.0f;
+    self->Data.dof.vignetteStrength = 0.0f;
+    self->Data.dof.mode = 0;
     return self;
 }
 }   // namespace ns_TESImageSpace_ctor
 
 // @f4 0x1403996a0
 namespace ns_TESImageSpace_dtor {
-struct Object;
-struct Object2;
+struct TESImageSpace;
+struct NiTexture;
 
-struct Object
+struct TESImageSpace
 {
     void* m0; // +0x0
     uint8_t pad8[0x70];
     unsigned char m78; // +0x78
     uint8_t pad79[0xf];
-    Object2* m88; // +0x88
+    NiTexture* spLutTexture; // +0x88
 };
 
-struct Object2
+struct NiTexture
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -134,24 +134,24 @@ void TESForm_dtor(void*);
 void TESForm_ClearData(void*);
 void TESTexture_dtor(void*);
 
-void TESImageSpace_dtor(Object* apArg1)
+void TESImageSpace_dtor(TESImageSpace* apArg1)
 {
     apArg1->m0 = TESImageSpace_vftable;
-    if (apArg1->m88 != 0)
+    if (apArg1->spLutTexture != 0)
     {
-        Object2* value = apArg1->m88;
-        apArg1->m88 = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        NiTexture* value = apArg1->spLutTexture;
+        apArg1->spLutTexture = 0;
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
     TESForm_ClearData(apArg1);
-    if (apArg1->m88 != 0)
+    if (apArg1->spLutTexture != 0)
     {
-        Object2* value4 = apArg1->m88;
-        if (_InterlockedDecrement((long*)&apArg1->m88->m8) == 0)
+        NiTexture* value4 = apArg1->spLutTexture;
+        if (_InterlockedDecrement((long*)&apArg1->spLutTexture->m_uiRefCount) == 0)
         {
             value4->vf1();
         }
@@ -164,7 +164,7 @@ void TESImageSpace_dtor(Object* apArg1)
 // @f4 0x140399b20
 namespace ns_TESImageSpace_InitializeData {
 #pragma pack(push, 1)
-struct Object
+struct TESImageSpace
 {
 	char pad00[0x20];
 	unsigned int u20;
@@ -187,7 +187,7 @@ struct Object
 };
 #pragma pack(pop)
 
-void TESImageSpace_InitializeData(Object* apThis)
+void TESImageSpace_InitializeData(TESImageSpace* apThis)
 {
 	apThis->u20 = 0x40400000;
 	apThis->u24 = 0x40e00000;
@@ -211,7 +211,7 @@ void TESImageSpace_InitializeData(Object* apThis)
 // @f4 0x140399b90
 namespace ns_TESImageSpace_MakeDefaultInterior {
 #pragma pack(push, 1)
-struct Object
+struct TESImageSpace
 {
 	char pad00[0x20];
 	unsigned int u20;
@@ -234,7 +234,7 @@ struct Object
 };
 #pragma pack(pop)
 
-void TESImageSpace_MakeDefaultInterior(Object* apThis)
+void TESImageSpace_MakeDefaultInterior(TESImageSpace* apThis)
 {
 	apThis->u20 = 0x40400000;
 	apThis->u24 = 0x40e00000;
@@ -258,7 +258,7 @@ void TESImageSpace_MakeDefaultInterior(Object* apThis)
 // @f4 0x140399c00
 namespace ns_TESImageSpace_MakeDefaultExterior {
 #pragma pack(push, 1)
-struct Object
+struct TESImageSpace
 {
 	char pad00[0x20];
 	unsigned int u20;
@@ -281,7 +281,7 @@ struct Object
 };
 #pragma pack(pop)
 
-void TESImageSpace_MakeDefaultExterior(Object* apThis)
+void TESImageSpace_MakeDefaultExterior(TESImageSpace* apThis)
 {
 	apThis->u20 = 0x40400000;
 	apThis->u24 = 0x40e00000;

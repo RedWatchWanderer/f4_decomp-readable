@@ -419,7 +419,7 @@ extern const void* const HUDExplosiveAmmoCounter_vftable_BSTEventSink[];
 extern const void* const HUDExplosiveAmmoCounter_vftable[];
 extern const void* const BSTEventSink_HUDExplosiveAmmoCounterData_vftable[];
 
-struct HudFlashValue
+struct BSGFxDisplayObject
 {
     uint8_t valueState[0x50];
 };
@@ -433,14 +433,14 @@ struct HUDExplosiveAmmoCounter
     HudEventSink dataEvents;
     void* dataModel;
     void* hudBinding;
-    HudFlashValue countDisplay;
-    HudFlashValue ammoDisplay;
+    BSGFxDisplayObject countDisplay;
+    BSGFxDisplayObject ammoDisplay;
 
     void HUDExplosiveAmmoCounter_dtor();
 };
 
 void BSTEventSource_HUDExplosiveAmmoCounterData_UnregisterSink(HudEventSource* source, HudEventSink* sink);
-void BSGFxDisplayObject_dtor(HudFlashValue* value);
+void BSGFxDisplayObject_dtor(BSGFxDisplayObject* value);
 void HUDComponentBase_dtor(HUDExplosiveAmmoCounter* counter);
 
 void HUDExplosiveAmmoCounter::HUDExplosiveAmmoCounter_dtor()
@@ -485,29 +485,29 @@ struct Counter;
 void BSGFxDisplayObject_SetText(LabelText* text, const char* value);
 void BSGFxDisplayObject_GotoAndStopI(Counter* counter, uint32_t value);
 
-struct CountWidget {
+struct HUDExplosiveAmmoCounter {
     void HUDExplosiveAmmoCounter_UpdateDisplayObject();
     void HUDComponentBase_EnableWidgetDisplayMS(uint32_t color);
     void HUDComponentBase_UpdateDisplayObject();
 
     uint8_t unk000[0x100];
-    uint32_t count;
-    uint32_t total;
-    bool dirty;
+    uint32_t ExplosiveCount;
+    uint32_t ExplosiveType;
+    bool ShowCount;
     uint8_t unk109[7];
     uint8_t label[0x50];
     uint8_t counter[0x10];
 };
 
 // Refreshes the count label when it changed, then redraws.
-void CountWidget::HUDExplosiveAmmoCounter_UpdateDisplayObject() {
-    if (dirty) {
+void HUDExplosiveAmmoCounter::HUDExplosiveAmmoCounter_UpdateDisplayObject() {
+    if (ShowCount) {
         LocalString text;
-        BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&text, str_u, count > 99 ? 99 : count);
+        BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&text, str_u, ExplosiveCount > 99 ? 99 : ExplosiveCount);
         BSGFxDisplayObject_SetText(reinterpret_cast<LabelText*>(label), text.c_str());
-        BSGFxDisplayObject_GotoAndStopI(reinterpret_cast<Counter*>(counter), total);
+        BSGFxDisplayObject_GotoAndStopI(reinterpret_cast<Counter*>(counter), ExplosiveType);
         HUDComponentBase_EnableWidgetDisplayMS(uAmmoCounterFadeTimeMS_uValue_str);
-        dirty = false;
+        ShowCount = false;
     }
     HUDComponentBase_UpdateDisplayObject();
 }
@@ -515,16 +515,16 @@ void CountWidget::HUDExplosiveAmmoCounter_UpdateDisplayObject() {
 
 // @f4 0x140a0ed60
 namespace ns_HUDExplosiveAmmoCounter_ProcessEvent {
-struct Arg1;
-struct Object;
+struct HUDExplosiveAmmoCounterData;
+struct HUDExplosiveAmmoCounter;
 
-struct Arg1
+struct HUDExplosiveAmmoCounterData
 {
-	unsigned int u0;
-	unsigned int u4;
+	unsigned int Type;
+	unsigned int Count;
 };
 
-struct Object
+struct HUDExplosiveAmmoCounter
 {
 	char pad00[0x8];
 	unsigned int u8;
@@ -532,10 +532,10 @@ struct Object
 	unsigned char u10;
 };
 
-unsigned int HUDExplosiveAmmoCounter_ProcessEvent(Object* apThis, Arg1* apArg1)
+unsigned int HUDExplosiveAmmoCounter_ProcessEvent(HUDExplosiveAmmoCounter* apThis, HUDExplosiveAmmoCounterData* apArg1)
 {
-	apThis->u8 = apArg1->u4;
-	unsigned int v0 = apArg1->u0;
+	apThis->u8 = apArg1->Count;
+	unsigned int v0 = apArg1->Type;
 	apThis->u10 = 1;
 	apThis->uc = v0;
 	return 0;
@@ -3763,17 +3763,17 @@ struct WorkArray
     ArraySize size;
 };
 
-struct QueueLock
+struct BSSpinLock
 {
     uint32_t owner;
     volatile uint32_t depth;
 
-    QueueLock() : owner(0), depth(0) {}
+    BSSpinLock() : owner(0), depth(0) {}
 };
 
 struct WorkQueues
 {
-    QueueLock lock;
+    BSSpinLock lock;
     WorkArray pending;
     WorkArray running;
     WorkArray completed;
@@ -6820,7 +6820,7 @@ void MemoryManager_Deallocate(void* buffer, const void* memory, bool aligned);
 void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);
 
 // BSTEventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent>>  src: PDB 1.10.155
-struct BSTValueRequestSource
+struct BSSpinLock
 {
     char state[8];
 };
@@ -6830,7 +6830,7 @@ struct BSTGlobalEventSource
 {
     void** __vftable;
     __int64 unk08;
-    BSTValueRequestSource source;
+    BSSpinLock source;
 };
 
 void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerWeaponReloadEvent(BSTGlobalEventSource* self, int flags)

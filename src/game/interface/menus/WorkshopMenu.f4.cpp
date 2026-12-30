@@ -2873,7 +2873,7 @@ public:
 class Component;
 class Keyword;
 class ValueInfo;
-class Inventory;
+class ExtraDataList;
 class Recipe;
 class TESObjectREFR;
 
@@ -3147,7 +3147,7 @@ public:
 
     ActorValueOwner kActorValues;     // 0x58
     uint64_t uiState[20];             // 0x60
-    Inventory* pExtra;                // 0x100
+    ExtraDataList* pExtra;                // 0x100
 };
 
 template <class T>
@@ -3428,7 +3428,7 @@ bool ItemCanBePowered(const TESObjectREFR& arRef);
 bool ItemInterruptsPower(TESObjectREFR& arRef);
 }
 int PowerUtils_GetLogicOperation(TESObjectREFR* apRef);
-void* ExtraDataList_GetOwnerAsRef(const Inventory* apExtra);
+void* ExtraDataList_GetOwnerAsRef(const ExtraDataList* apExtra);
 
 class BSGFxShaderFXTarget
 {
@@ -3626,7 +3626,7 @@ public:
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;    // the null handle
 
 // The extra data of a reference.
-class Inventory
+class ExtraDataList
 {
 public:
     template <class TVisitor>
@@ -3825,7 +3825,7 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandleM
 // src: PC_PDB_2019 0x140bf3d80
 inline bool HasAssignedWorker(const TESObjectREFR& arRef)
 {
-    const Inventory* const pextra = arRef.pExtra;
+    const ExtraDataList* const pextra = arRef.pExtra;
     return ExtraDataList_GetOwnerAsRef(pextra) != 0;
 }
 
@@ -5019,7 +5019,7 @@ public:
     uint32_t handle;
 };
 
-struct ItemList
+struct BaseExtraList
 {
     uint8_t unknown000[0x18];
 };
@@ -5046,25 +5046,25 @@ struct Item
     FormEntryArray entries;
 };
 
-struct Owner
+struct ExtraDataList
 {
     uint8_t unknown000[0x8];
-    ItemList items;
+    BaseExtraList ExtraData;
     BSReadWriteLock lock;
 };
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;   // the null handle
-Item* BaseExtraList_GetExtraData(ItemList* items, uint8_t kind);
+Item* BaseExtraList_GetExtraData(BaseExtraList* items, uint8_t kind);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);               // the form with an id
 Handle* TESObjectREFR_GetHandle(TESForm* form, Handle* handle);  // the form's handle
 uint32_t WorkshopMenu_lambda_94233652_operator_call(Visitor* visitor, Handle* handle, uint32_t value);
 
-void ExtraDataList_ForEachPowerLink_lambda_94233652(Owner* owner, Visitor* visitor)
+void ExtraDataList_ForEachPowerLink_lambda_94233652(ExtraDataList* owner, Visitor* visitor)
 {
     Item* item;
     {
         ReadLock guard(&owner->lock);
-        item = BaseExtraList_GetExtraData(&owner->items, 0xD0);
+        item = BaseExtraList_GetExtraData(&owner->ExtraData, 0xD0);
     }
     if (item)
     {
@@ -5114,7 +5114,7 @@ public:
     uint32_t handle;
 };
 
-struct ItemList
+struct BaseExtraList
 {
     uint8_t unknown000[0x18];
 };
@@ -5141,25 +5141,25 @@ struct Item
     FormEntryArray entries;
 };
 
-struct Owner
+struct ExtraDataList
 {
     uint8_t unknown000[0x8];
-    ItemList items;
+    BaseExtraList ExtraData;
     BSReadWriteLock lock;
 };
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;   // the null handle
-Item* BaseExtraList_GetExtraData(ItemList* items, uint8_t kind);
+Item* BaseExtraList_GetExtraData(BaseExtraList* items, uint8_t kind);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);               // the form with an id
 Handle* TESObjectREFR_GetHandle(TESForm* form, Handle* handle);  // the form's handle
 uint32_t WorkshopMenu_lambda_9946887a_operator_call(Visitor* visitor, Handle* handle, uint32_t value);
 
-void ExtraDataList_ForEachPowerLink_lambda_9946887a(Owner* owner, Visitor* visitor)
+void ExtraDataList_ForEachPowerLink_lambda_9946887a(ExtraDataList* owner, Visitor* visitor)
 {
     Item* item;
     {
         ReadLock guard(&owner->lock);
-        item = BaseExtraList_GetExtraData(&owner->items, 0xD0);
+        item = BaseExtraList_GetExtraData(&owner->ExtraData, 0xD0);
     }
     if (item)
     {

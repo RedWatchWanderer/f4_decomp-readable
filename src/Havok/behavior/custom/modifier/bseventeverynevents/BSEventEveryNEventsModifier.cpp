@@ -141,29 +141,29 @@ void BSEventEveryNEventsModifier_activate(BSEventEveryNEventsModifier* object)
 
 // @f4 0x141f66a50
 namespace ns_BSEventEveryNEventsModifier_handleEvent {
-struct Owner {
+struct hkbSymbolIdMap {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual int MapEventId(int id);     // 0x20
 };
 
-struct Holder {
+struct hkbBehaviorGraph {
     uint8_t pad00[0xf0];
-    Owner* owner;     // 0xf0
+    hkbSymbolIdMap* m_eventIdMap;     // 0xf0
 };
 
 struct Message;
 
-struct Target {
+struct hkbCharacter {
     uint8_t pad00[0xb8];
-    void* defaultTarget;        // 0xb8
+    void* m_eventQueue;        // 0xb8
 };
 
-struct Context {
-    Target* source;           // 0x00
+struct hkbContext {
+    hkbCharacter* m_character;           // 0x00
     uint8_t pad08[8];
-    Holder* holder;           // 0x10
+    hkbBehaviorGraph* m_behavior;           // 0x10
     uint8_t pad18[8];
-    void* target;                       // 0x20
+    void* m_eventQueue;                       // 0x20
 };
 
 struct Message {
@@ -173,39 +173,39 @@ struct Message {
     void* sequence;             // 0x10
 };
 
-struct Modifier {
+struct BSEventEveryNEventsModifier {
     uint8_t pad00[0x58];
-    int eventId;                // 0x58
+    int m_eventToCheckFor_m_id;                // 0x58
     uint8_t pad5c[0xc];
-    int value;                  // 0x68
+    int m_eventToSend_m_id;                  // 0x68
     uint8_t pad6c[4];
     uint64_t data;              // 0x70
     uint8_t pad78[2];
-    uint8_t notify;             // 0x7a
+    uint8_t m_randomizeNumberOfEvents;             // 0x7a
     uint8_t pad7b;
-    int counter;                // 0x7c
-    int8_t interval;            // 0x80
+    int m_numberOfEventsSeen;                // 0x7c
+    int8_t m_calculatedNumberOfEventsBeforeSend;            // 0x80
 
-    void BSEventEveryNEventsModifier_handleEvent(Context* ctx, const int* event);
+    void BSEventEveryNEventsModifier_handleEvent(hkbContext* ctx, const int* event);
 };
 
 void hkQueue_hkbEvent_enqueue(void* target, void* message);
-void BSEventEveryNEventsModifier_ChooseNewRandomNumber(Modifier* self, Context* ctx);
+void BSEventEveryNEventsModifier_ChooseNewRandomNumber(BSEventEveryNEventsModifier* self, hkbContext* ctx);
 
-void Modifier::BSEventEveryNEventsModifier_handleEvent(Context* ctx, const int* event)
+void BSEventEveryNEventsModifier::BSEventEveryNEventsModifier_handleEvent(hkbContext* ctx, const int* event)
 {
-    if (*event != eventId)
+    if (*event != m_eventToCheckFor_m_id)
         return;
-    counter = (counter + 1) % interval;
-    if (counter != 0)
+    m_numberOfEventsSeen = (m_numberOfEventsSeen + 1) % m_calculatedNumberOfEventsBeforeSend;
+    if (m_numberOfEventsSeen != 0)
         return;
-    void* target = ctx->target;
-    void* resolved = target ? target : ctx->source->defaultTarget;
+    void* target = ctx->m_eventQueue;
+    void* resolved = target ? target : ctx->m_character->m_eventQueue;
     if (resolved) {
-        Owner* owner = ctx->holder->owner;
+        hkbSymbolIdMap* owner = ctx->m_behavior->m_eventIdMap;
         if (!target)
-            target = ctx->source->defaultTarget;
-        int v = value;
+            target = ctx->m_character->m_eventQueue;
+        int v = m_eventToSend_m_id;
         Message msg;
         msg.sequence = this;
         msg.value = v;
@@ -214,7 +214,7 @@ void Modifier::BSEventEveryNEventsModifier_handleEvent(Context* ctx, const int* 
             msg.value = owner->MapEventId(v);
         hkQueue_hkbEvent_enqueue(target, &msg);
     }
-    if (notify)
+    if (m_randomizeNumberOfEvents)
         BSEventEveryNEventsModifier_ChooseNewRandomNumber(this, ctx);
 }
 }   // namespace ns_BSEventEveryNEventsModifier_handleEvent
@@ -333,11 +333,11 @@ void BSEventEveryNEventsModifier_ChooseNewRandomNumber(uint64_t self, uint64_t *
 namespace ns_BSEventEveryNEventsModifier_dtor {
 extern "C" void hkbNode_dtor(void* self);
 
-struct Cls {
+struct BSEventEveryNEventsModifier {
     uint8_t unk00[0x60];
-    void* unk60;
+    void* m_eventToCheckFor_m_payload;
     uint8_t unk68[8];
-    void* unk70;
+    void* m_eventToSend_m_payload;
 };
 
 static inline void DecRef(void* ptr)
@@ -362,15 +362,15 @@ static inline void DecRef(void* ptr)
     }
 }
 
-extern "C" void BSEventEveryNEventsModifier_dtor(Cls* self)
+extern "C" void BSEventEveryNEventsModifier_dtor(BSEventEveryNEventsModifier* self)
 {
-    void* p70 = self->unk70;
+    void* p70 = self->m_eventToSend_m_payload;
     DecRef(p70);
-    self->unk70 = nullptr;
-    void* p60 = self->unk60;
+    self->m_eventToSend_m_payload = nullptr;
+    void* p60 = self->m_eventToCheckFor_m_payload;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     DecRef(p60);
-    self->unk60 = nullptr;
+    self->m_eventToCheckFor_m_payload = nullptr;
     hkbNode_dtor(self);
 }
 }   // namespace ns_BSEventEveryNEventsModifier_dtor

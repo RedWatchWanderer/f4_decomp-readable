@@ -143,7 +143,7 @@ template <>
 const BSTSmartPointer<BSPathingSolution>& BSTSmartPointer<BSPathingSolution>::operator=(const BSTSmartPointer<BSPathingSolution>& arPtr);
 
 // src: reasoned (the controller a movement agent belongs to, reduced)
-class IMovementControllerAgentInterface
+class IMovementState
 {
 public:
     virtual void Unk00();
@@ -174,7 +174,7 @@ public:
     virtual ~MovementAgent();
 
     void* pName;                                        // 08
-    IMovementControllerAgentInterface* pController;     // 10
+    IMovementState* pController;     // 10
 };
 
 class IMovementPathManagerAgent

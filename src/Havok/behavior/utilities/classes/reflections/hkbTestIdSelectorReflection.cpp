@@ -96,14 +96,14 @@ extern const void* const hkbTestIdSelector_vftable[];
 
 extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* self, hkFinishLoadedObjectFlag flag);
 
-struct LocalHkxVertexAnimation
+struct hkbTestIdSelector
 {
     const void* m_vtable;
     uint8_t m_pad[0x10];
     uint8_t m_vertData[0x88];
 };
 
-void* hkbTestIdSelector_ctor(LocalHkxVertexAnimation* self, hkFinishLoadedObjectFlag flag)
+void* hkbTestIdSelector_ctor(hkbTestIdSelector* self, hkFinishLoadedObjectFlag flag)
 {
     self->m_vtable = hkbTestIdSelector_vftable;
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&self->m_vertData, flag);
@@ -113,9 +113,9 @@ void* hkbTestIdSelector_ctor(LocalHkxVertexAnimation* self, hkFinishLoadedObject
 
 // @f4 0x141def5b0
 namespace ns_hkbTestIdSelector_dtor {
-struct Object;
+struct hkbTestIdSelector;
 
-struct Object
+struct hkbTestIdSelector
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -125,7 +125,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkbTestIdSelector_dtor(Object* apArg1)
+void* hkbTestIdSelector_dtor(hkbTestIdSelector* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m18);
     apArg1->m0 = hkBaseObject_vftable;

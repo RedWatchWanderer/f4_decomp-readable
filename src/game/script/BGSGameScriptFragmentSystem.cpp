@@ -671,7 +671,7 @@ struct ScriptTable {};
 
 bool BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount(ScriptTable* table, uint32_t* id, ScriptRecord** out) throw();
 
-struct Holder
+struct FragmentSystem
 {
     bool GameScript_FragmentSystem_GetFragmentBoundInfo(uint32_t id, ScriptRecord** out);
 
@@ -681,7 +681,7 @@ struct Holder
     BSSpinLock lock;                // 0x180
 };
 
-bool Holder::GameScript_FragmentSystem_GetFragmentBoundInfo(uint32_t id, ScriptRecord** out)
+bool FragmentSystem::GameScript_FragmentSystem_GetFragmentBoundInfo(uint32_t id, ScriptRecord** out)
 {
     BSAutoLock guard(&lock);
     bool result;
@@ -943,11 +943,11 @@ struct MemoryContextTracker {
     }
 };
 
-struct FragObj {
+struct BeginEndFragments {
     volatile long refCount;
     uint32_t pad04;
-    uint64_t f08;
-    uint64_t f10;
+    uint64_t pBeginFragment;
+    uint64_t pEndFragment;
 
     __forceinline void Destroy() {
         GameScript_FragmentSystem_BeginEndFragments_dtor(this);
@@ -959,8 +959,8 @@ struct FragObj {
 };
 
 struct SmartPtr {
-    FragObj* ptr;
-    __forceinline SmartPtr(FragObj* p) : ptr(p) {
+    BeginEndFragments* ptr;
+    __forceinline SmartPtr(BeginEndFragments* p) : ptr(p) {
         if (ptr) {
             _InterlockedIncrement(&ptr->refCount);
         }
@@ -972,7 +972,7 @@ struct SmartPtr {
     }
     __forceinline void Swap(SmartPtr& other) {
         if (ptr != other.ptr) {
-            FragObj* t = ptr;
+            BeginEndFragments* t = ptr;
             ptr = other.ptr;
             other.ptr = t;
         }
@@ -1010,12 +1010,12 @@ void FragmentSystem::GetOrCreateTopicInfoFragments(uint32_t formId, SmartPtr& ou
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
-        FragObj* p;
+        BeginEndFragments* p;
         if (mem) {
-            p = static_cast<FragObj*>(mem);
+            p = static_cast<BeginEndFragments*>(mem);
             p->refCount = 0;
-            p->f08 = 0;
-            p->f10 = 0;
+            p->pBeginFragment = 0;
+            p->pEndFragment = 0;
         } else {
             p = 0;
         }
@@ -1181,12 +1181,12 @@ struct MemoryContextTracker {
     }
 };
 
-struct FragObj {
+struct PackageFragments {
     volatile long refCount;
     uint32_t pad04;
-    uint64_t f08;
-    uint64_t f10;
-    uint64_t f18;
+    uint64_t pBeginFragment;
+    uint64_t pEndFragment;
+    uint64_t pChangeFragment;
 
     __forceinline void Destroy() {
         GameScript_FragmentSystem_PackageFragments_dtor(this);
@@ -1198,8 +1198,8 @@ struct FragObj {
 };
 
 struct SmartPtr {
-    FragObj* ptr;
-    __forceinline SmartPtr(FragObj* p) : ptr(p) {
+    PackageFragments* ptr;
+    __forceinline SmartPtr(PackageFragments* p) : ptr(p) {
         if (ptr) {
             _InterlockedIncrement(&ptr->refCount);
         }
@@ -1211,7 +1211,7 @@ struct SmartPtr {
     }
     __forceinline void Swap(SmartPtr& other) {
         if (ptr != other.ptr) {
-            FragObj* t = ptr;
+            PackageFragments* t = ptr;
             ptr = other.ptr;
             other.ptr = t;
         }
@@ -1249,13 +1249,13 @@ void FragmentSystem::GetOrCreatePackageFragments(uint32_t formId, SmartPtr& out)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
-        FragObj* p;
+        PackageFragments* p;
         if (mem) {
-            p = static_cast<FragObj*>(mem);
+            p = static_cast<PackageFragments*>(mem);
             p->refCount = 0;
-            p->f08 = 0;
-            p->f10 = 0;
-            p->f18 = 0;
+            p->pBeginFragment = 0;
+            p->pEndFragment = 0;
+            p->pChangeFragment = 0;
         } else {
             p = 0;
         }
@@ -2020,21 +2020,21 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct SharedHolder
+struct BeginEndFragments
 {
-    long refCount;
+    long uiRefCount;
 };
 
-void GameScript_FragmentSystem_BeginEndFragments_dtor(SharedHolder* holder);
+void GameScript_FragmentSystem_BeginEndFragments_dtor(BeginEndFragments* holder);
 
 struct Entry
 {
     uint64_t field_00;
-    SharedHolder* holder;
+    BeginEndFragments* holder;
     void* payload;
 };
 
-typedef void (*EntryCallback)(Entry* entry, SharedHolder** holderSlot);
+typedef void (*EntryCallback)(Entry* entry, BeginEndFragments** holderSlot);
 
 struct EntryList
 {
@@ -2062,9 +2062,9 @@ void BSTScatterTableBase_KillTable_BeginEndFragments(EntryList* list, EntryCallb
                 if (entry->payload != 0)
                 {
                     callback(entry, &entry->holder);
-                    SharedHolder* holder = entry->holder;
+                    BeginEndFragments* holder = entry->holder;
                     entry->payload = 0;
-                    if (holder != 0 && _InterlockedDecrement(&holder->refCount) == 0)
+                    if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                     {
                         GameScript_FragmentSystem_BeginEndFragments_dtor(holder);
                         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2178,8 +2178,8 @@ void BSTScatterTableBase_KillTable_Fragment(void* object, void* table, bool flag
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
-struct SharedBlock {
-    long refCount;
+struct QuestStageFragments {
+    long uiRefCount;
     long field_04;
     void* field_08;
     char payload;
@@ -2187,11 +2187,11 @@ struct SharedBlock {
 
 struct Entry {
     void* field_00;
-    SharedBlock* shared;
+    QuestStageFragments* shared;
     void* active;
 };
 
-typedef void (*EntryCallback)(Entry* entry, SharedBlock** shared);
+typedef void (*EntryCallback)(Entry* entry, QuestStageFragments** shared);
 
 struct EntryTable {
     uint32_t field_00;
@@ -2219,10 +2219,10 @@ void BSTScatterTableBase_KillTable_QuestStageFragments(EntryTable* table, EntryC
                 --remaining;
                 if (entry->active) {
                     callback(entry, &entry->shared);
-                    SharedBlock* shared = entry->shared;
+                    QuestStageFragments* shared = entry->shared;
                     entry->active = 0;
                     if (shared) {
-                        if (_InterlockedDecrement(&shared->refCount) == 0) {
+                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
                             BSTScatterTableBase_KillTable_Fragment(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
                             HeapFree(shared);
                         }
@@ -3342,18 +3342,18 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BG
 namespace ns_GameScript_FragmentSystem_Fragment_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, void* src);
 
-struct Cls {
-    uint32_t unk00;
+struct Fragment {
+    uint32_t uiRefCount;
     uint32_t unk04;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t sObjectName;
+    uint64_t sFunctionName;
 };
 
-extern "C" Cls* GameScript_FragmentSystem_Fragment_ctor(Cls* self, void* src, void* src2)
+extern "C" Fragment* GameScript_FragmentSystem_Fragment_ctor(Fragment* self, void* src, void* src2)
 {
-    self->unk00 = 0;
-    BSFixedString_ctor_2(&self->unk08, src);
-    BSFixedString_ctor_2(&self->unk10, src2);
+    self->uiRefCount = 0;
+    BSFixedString_ctor_2(&self->sObjectName, src);
+    BSFixedString_ctor_2(&self->sFunctionName, src2);
     return self;
 }
 }   // namespace ns_GameScript_FragmentSystem_Fragment_ctor
@@ -3363,30 +3363,30 @@ namespace ns_BSTScatterTableDefaultKVStorage_dtor_BeginEndFragments {
 struct MemoryManager;
 
 // Reference-counted shared block; the count is its first field.
-struct SharedBlock
+struct BeginEndFragments
 {
-    long refCount;
+    long uiRefCount;
 };
 
 // Holder of one shared block reference.
 struct SharedBlockHolder
 {
     void* vtable;
-    SharedBlock* block;  // 0x08
+    BeginEndFragments* block;  // 0x08
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void GameScript_FragmentSystem_BeginEndFragments_dtor(SharedBlock* block);
+void GameScript_FragmentSystem_BeginEndFragments_dtor(BeginEndFragments* block);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 // Drops the holder's reference; the last one destroys the block and returns its memory to the heap.
 void BSTScatterTableDefaultKVStorage_dtor_BeginEndFragments(SharedBlockHolder* holder)
 {
-    SharedBlock* block = holder->block;
-    if (block && _InterlockedDecrement(&block->refCount) == 0)
+    BeginEndFragments* block = holder->block;
+    if (block && _InterlockedDecrement(&block->uiRefCount) == 0)
     {
         GameScript_FragmentSystem_BeginEndFragments_dtor(block);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3434,21 +3434,21 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct Fragment {
     volatile long refCount;
     uint32_t pad04;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t sObjectName;
+    uint64_t sFunctionName;
 };
 
 struct Holder {
     uint64_t unk00;
-    RefCounted* ptr;
+    Fragment* ptr;
 };
 
 extern "C" void BSTScatterTableDefaultKVStorage_dtor_Fragment(Holder* self)
 {
-    RefCounted* obj = self->ptr;
+    Fragment* obj = self->ptr;
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             BSFixedString_dtor(reinterpret_cast<uint8_t*>(obj) + 0x10);
@@ -3494,8 +3494,8 @@ void BSTScatterTableDefaultKVStorage_dtor_PackageFragments(char* self)
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_PerkFragments {
 // Stand-in for the reference-counted control block held by the smart pointer.
 // src: reasoned from the release path and the neighbouring scatter-table helpers.
-struct RefCountedObject {
-    long refCount;      // +0x00 interlocked decrement target
+struct PerkFragments {
+    long uiRefCount;      // +0x00 interlocked decrement target
     uint32_t unk04;     // +0x04
     uint32_t unk08;     // +0x08
     uint32_t unk0C;     // +0x0c
@@ -3506,7 +3506,7 @@ struct RefCountedObject {
 // src: reasoned from the release path.
 struct SmartPtr {
     void* unk00;              // +0x00
-    RefCountedObject* object; // +0x08
+    PerkFragments* object; // +0x08
 };
 
 extern "C" char BSTScatterTableKernel_NoOpFunctor_Fragment;
@@ -3519,8 +3519,8 @@ extern "C" void MemoryManager_Deallocate(void* allocator, void* block, bool alig
 
 extern "C" void BSTScatterTableDefaultKVStorage_dtor_PerkFragments(SmartPtr* self)
 {
-    RefCountedObject* object = self->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    PerkFragments* object = self->object;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
     {
         BSTScatterTableBase_KillTable_Fragment(&object->table, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3547,7 +3547,7 @@ void BSTScatterTableKernel_NoOpFunctor_QuestStageFragments(SharedMapEntry* entry
 typedef void (*SharedMapVisitor)(SharedMapEntry* entry, void* value);
 void BSTScatterTableBase_KillTable_QuestStageFragments(SharedMap* map, SharedMapVisitor visitor, bool freeEntries);
 
-struct SharedMapBlock {
+struct QuestFragments {
     volatile long refCount;
     uint32_t unk04;
     uint64_t unk08;
@@ -3556,12 +3556,12 @@ struct SharedMapBlock {
 
 struct SharedMapHandle {
     uint64_t unk00;
-    SharedMapBlock* block;
+    QuestFragments* block;
 };
 
 void BSTScatterTableDefaultKVStorage_dtor_QuestFragments(SharedMapHandle* handle)
 {
-    SharedMapBlock* block = handle->block;
+    QuestFragments* block = handle->block;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
         BSTScatterTableBase_KillTable_QuestStageFragments(&block->map, BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3591,9 +3591,9 @@ struct NameIndex
     NameIndexEntry* entries;
 };
 
-struct SharedNameIndex
+struct QuestStageFragments
 {
-    long referenceCount;
+    long uiRefCount;
     Registry* owner;
     NameIndex index;
 };
@@ -3601,7 +3601,7 @@ struct SharedNameIndex
 struct NameIndexReference
 {
     Registry* registry;
-    SharedNameIndex* sharedIndex;
+    QuestStageFragments* sharedIndex;
 
     void BSTScatterTableDefaultKVStorage_dtor_QuestStageFragments();
 };
@@ -3617,8 +3617,8 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligne
 
 void NameIndexReference::BSTScatterTableDefaultKVStorage_dtor_QuestStageFragments()
 {
-    SharedNameIndex* held = sharedIndex;
-    if (held && !_InterlockedDecrement(&held->referenceCount))
+    QuestStageFragments* held = sharedIndex;
+    if (held && !_InterlockedDecrement(&held->uiRefCount))
     {
         BSTScatterTableBase_KillTable_Fragment(&held->index, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3630,7 +3630,7 @@ void NameIndexReference::BSTScatterTableDefaultKVStorage_dtor_QuestStageFragment
 
 // @f4 0x1412dc010
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_SceneFragments {
-struct SharedState
+struct SceneFragments
 {
     volatile long referenceCount;
 };
@@ -3638,20 +3638,20 @@ struct SharedState
 struct SharedReference
 {
     void* dispatch;
-    SharedState* state;
+    SceneFragments* state;
 };
 
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void GameScript_FragmentSystem_SceneFragments_dtor(SharedState* state);
+void GameScript_FragmentSystem_SceneFragments_dtor(SceneFragments* state);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void BSTScatterTableDefaultKVStorage_dtor_SceneFragments(SharedReference* reference)
 {
-    SharedState* state = reference->state;
+    SceneFragments* state = reference->state;
     if (state && !_InterlockedDecrement(&state->referenceCount))
     {
         GameScript_FragmentSystem_SceneFragments_dtor(state);
@@ -3701,15 +3701,15 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_TerminalFragments(Cls* self
 
 // @f4 0x1412dc0d0
 namespace ns_BSTScatterTableEntry_dtor_BeginEndFragments {
-struct RefCounted
+struct BeginEndFragments
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct Reference
 {
     uint8_t unknown000[8];
-    RefCounted* object;
+    BeginEndFragments* object;
     uint64_t unknown010;
 };
 
@@ -3718,17 +3718,17 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 
 extern "C" long _InterlockedDecrement(long* addend);
 
-void GameScript_FragmentSystem_BeginEndFragments_dtor(RefCounted* object);
+void GameScript_FragmentSystem_BeginEndFragments_dtor(BeginEndFragments* object);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
 void BSTScatterTableEntry_dtor_BeginEndFragments(Reference* reference)
 {
-    RefCounted* object = reference->object;
+    BeginEndFragments* object = reference->object;
     reference->unknown010 = 0;
     if (object != NULL)
     {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
         {
             GameScript_FragmentSystem_BeginEndFragments_dtor(object);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -3778,22 +3778,22 @@ extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct Fragment {
     volatile long refCount;
     uint32_t unk04;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t sObjectName;
+    uint64_t sFunctionName;
 };
 
 struct Holder {
     uint64_t unk00;
-    RefCounted* ptr;
+    Fragment* ptr;
     uint64_t unk10;
 };
 
 extern "C" void BSTScatterTableEntry_dtor_Fragment(Holder* self)
 {
-    RefCounted* p = self->ptr;
+    Fragment* p = self->ptr;
     self->unk10 = 0;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
@@ -3810,15 +3810,15 @@ extern "C" void BSTScatterTableEntry_dtor_Fragment(Holder* self)
 
 // @f4 0x1412dc210
 namespace ns_BSTScatterTableEntry_dtor_PackageFragments {
-struct RefCounted
+struct PackageFragments
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct Reference
 {
     uint8_t unknown000[8];
-    RefCounted* object;
+    PackageFragments* object;
     uint64_t unknown010;
 };
 
@@ -3827,17 +3827,17 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 
 extern "C" long _InterlockedDecrement(long* addend);
 
-void GameScript_FragmentSystem_PackageFragments_dtor(RefCounted* object);
+void GameScript_FragmentSystem_PackageFragments_dtor(PackageFragments* object);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
 void BSTScatterTableEntry_dtor_PackageFragments(Reference* reference)
 {
-    RefCounted* object = reference->object;
+    PackageFragments* object = reference->object;
     reference->unknown010 = 0;
     if (object != NULL)
     {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
         {
             GameScript_FragmentSystem_PackageFragments_dtor(object);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -3850,9 +3850,9 @@ void BSTScatterTableEntry_dtor_PackageFragments(Reference* reference)
 
 // @f4 0x1412dc270
 namespace ns_BSTScatterTableEntry_dtor_PerkFragments {
-struct RefCounted
+struct PerkFragments
 {
-    long refCount;
+    long uiRefCount;
     uint8_t unknown004[0xC];
     uint8_t unknown010;
 };
@@ -3860,7 +3860,7 @@ struct RefCounted
 struct Reference
 {
     uint8_t unknown000[8];
-    RefCounted* object;
+    PerkFragments* object;
     uint64_t unknown010;
 };
 
@@ -3876,11 +3876,11 @@ void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
 void BSTScatterTableEntry_dtor_PerkFragments(Reference* reference)
 {
-    RefCounted* object = reference->object;
+    PerkFragments* object = reference->object;
     reference->unknown010 = 0;
     if (object != NULL)
     {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
         {
             BSTScatterTableBase_KillTable_Fragment(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -3900,7 +3900,7 @@ extern "C" void* BSTScatterTableKernel_NoOpFunctor_QuestStageFragments;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct BSTScatterTableEntry_dtor_QuestFragments_RefCounted
+struct QuestFragments
 {
     volatile long refCount;
 };
@@ -3908,13 +3908,13 @@ struct BSTScatterTableEntry_dtor_QuestFragments_RefCounted
 struct BSTScatterTableEntry_dtor_QuestFragments_Struct
 {
     uint64_t unk00;
-    BSTScatterTableEntry_dtor_QuestFragments_RefCounted* ptr08;
+    QuestFragments* ptr08;
     uint64_t unk10;
 };
 
 extern "C" void BSTScatterTableEntry_dtor_QuestFragments(BSTScatterTableEntry_dtor_QuestFragments_Struct* self)
 {
-    BSTScatterTableEntry_dtor_QuestFragments_RefCounted* ptr = self->ptr08;
+    QuestFragments* ptr = self->ptr08;
     self->unk10 = 0;
     if (ptr == nullptr) {
         return;
@@ -3939,7 +3939,7 @@ extern "C" void* BSTScatterTableKernel_NoOpFunctor_Fragment;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct BSTScatterTableEntry_dtor_QuestFragments_RefCounted
+struct QuestStageFragments
 {
     volatile long refCount;
 };
@@ -3947,13 +3947,13 @@ struct BSTScatterTableEntry_dtor_QuestFragments_RefCounted
 struct BSTScatterTableEntry_dtor_QuestFragments_Struct
 {
     uint64_t unk00;
-    BSTScatterTableEntry_dtor_QuestFragments_RefCounted* ptr08;
+    QuestStageFragments* ptr08;
     uint64_t unk10;
 };
 
 extern "C" void BSTScatterTableEntry_dtor_QuestStageFragments(BSTScatterTableEntry_dtor_QuestFragments_Struct* self)
 {
-    BSTScatterTableEntry_dtor_QuestFragments_RefCounted* ptr = self->ptr08;
+    QuestStageFragments* ptr = self->ptr08;
     self->unk10 = 0;
     if (ptr == nullptr) {
         return;
@@ -3978,10 +3978,10 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // Stand-in for the shared object; its destructor is GameScript_FragmentSystem_SceneFragments_dtor.
-class Shared_GameScript_FragmentSystem_SceneFragments_dtor
+class SceneFragments
 {
 public:
-    ~Shared_GameScript_FragmentSystem_SceneFragments_dtor() throw();
+    ~SceneFragments() throw();
 
     static void operator delete(void* memory) throw()
     {
@@ -3999,13 +3999,13 @@ public:
     void BSTScatterTableEntry_dtor_SceneFragments();
 
     void* unknown00;
-    Shared_GameScript_FragmentSystem_SceneFragments_dtor* shared;   // 0x08
+    SceneFragments* shared;   // 0x08
     uint64_t value;                 // 0x10
 };
 
 void Holder::BSTScatterTableEntry_dtor_SceneFragments()
 {
-    Shared_GameScript_FragmentSystem_SceneFragments_dtor* p = shared;
+    SceneFragments* p = shared;
     value = 0;
     if (p && _InterlockedDecrement((long*)&p->refCount) == 0)
         delete p;
@@ -4022,7 +4022,7 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void BSTScatterTableBase_KillTable_Fragment(void* p, void* arg, bool flag);
 
-struct SharedBlock_BSTScatterTableEntry_dtor_TerminalFragments
+struct TerminalFragments
 {
     volatile long refCount;
     long pad;
@@ -4032,7 +4032,7 @@ struct SharedBlock_BSTScatterTableEntry_dtor_TerminalFragments
 struct Holder_BSTScatterTableEntry_dtor_TerminalFragments
 {
     void* pad0;
-    SharedBlock_BSTScatterTableEntry_dtor_TerminalFragments* block;
+    TerminalFragments* block;
     void* second;
 
     void BSTScatterTableEntry_dtor_TerminalFragments();
@@ -4040,7 +4040,7 @@ struct Holder_BSTScatterTableEntry_dtor_TerminalFragments
 
 void Holder_BSTScatterTableEntry_dtor_TerminalFragments::BSTScatterTableEntry_dtor_TerminalFragments()
 {
-    SharedBlock_BSTScatterTableEntry_dtor_TerminalFragments* b = block;
+    TerminalFragments* b = block;
     second = 0;
     if (b && _InterlockedDecrement(&b->refCount) == 0)
     {
@@ -4148,16 +4148,16 @@ void BSTSmartPointer_dtor_PackageFragments(P1_196* self)
 // @f4 0x1412dc610
 namespace ns_BSTSmartPointer_dtor_PerkFragments {
 
-struct RefCounted
+struct PerkFragments
 {
-    long refCount;
+    long uiRefCount;
     uint8_t unknown004[0xC];
     uint8_t unknown010;
 };
 
 struct Reference
 {
-    RefCounted* object;
+    PerkFragments* object;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4172,10 +4172,10 @@ void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
 void BSTSmartPointer_dtor_PerkFragments(Reference* reference)
 {
-    RefCounted* object = reference->object;
+    PerkFragments* object = reference->object;
     if (object == NULL)
         return;
-    if (_InterlockedDecrement(&object->refCount) != 0)
+    if (_InterlockedDecrement(&object->uiRefCount) != 0)
         return;
     BSTScatterTableBase_KillTable_Fragment(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -4187,16 +4187,16 @@ void BSTSmartPointer_dtor_PerkFragments(Reference* reference)
 // @f4 0x1412dc670
 namespace ns_BSTSmartPointer_dtor_QuestFragments {
 
-struct RefCounted
+struct QuestFragments
 {
-    long refCount;
+    long uiRefCount;
     uint8_t unknown004[0xC];
     uint8_t unknown010;
 };
 
 struct Reference
 {
-    RefCounted* object;
+    QuestFragments* object;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4211,10 +4211,10 @@ void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
 void BSTSmartPointer_dtor_QuestFragments(Reference* reference)
 {
-    RefCounted* object = reference->object;
+    QuestFragments* object = reference->object;
     if (object == NULL)
         return;
-    if (_InterlockedDecrement(&object->refCount) != 0)
+    if (_InterlockedDecrement(&object->uiRefCount) != 0)
         return;
     BSTScatterTableBase_KillTable_QuestStageFragments(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -4226,16 +4226,16 @@ void BSTSmartPointer_dtor_QuestFragments(Reference* reference)
 // @f4 0x1412dc6d0
 namespace ns_BSTSmartPointer_dtor_QuestStageFragments {
 
-struct RefCounted
+struct QuestStageFragments
 {
-    long refCount;
+    long uiRefCount;
     uint8_t unknown004[0xC];
     uint8_t unknown010;
 };
 
 struct Reference
 {
-    RefCounted* object;
+    QuestStageFragments* object;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4250,10 +4250,10 @@ void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
 void BSTSmartPointer_dtor_QuestStageFragments(Reference* reference)
 {
-    RefCounted* object = reference->object;
+    QuestStageFragments* object = reference->object;
     if (object == NULL)
         return;
-    if (_InterlockedDecrement(&object->refCount) != 0)
+    if (_InterlockedDecrement(&object->uiRefCount) != 0)
         return;
     BSTScatterTableBase_KillTable_Fragment(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -4293,16 +4293,16 @@ void BSTSmartPointer_dtor_SceneFragments(RefCountedBuffer* const* reference)
 // @f4 0x1412dc790
 namespace ns_BSTSmartPointer_dtor_TerminalFragments {
 
-struct RefCounted
+struct TerminalFragments
 {
-    long refCount;
+    long uiRefCount;
     uint8_t unknown004[0xC];
     uint8_t unknown010;
 };
 
 struct Reference
 {
-    RefCounted* object;
+    TerminalFragments* object;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4317,10 +4317,10 @@ void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
 void BSTSmartPointer_dtor_TerminalFragments(Reference* reference)
 {
-    RefCounted* object = reference->object;
+    TerminalFragments* object = reference->object;
     if (object == NULL)
         return;
-    if (_InterlockedDecrement(&object->refCount) != 0)
+    if (_InterlockedDecrement(&object->uiRefCount) != 0)
         return;
     BSTScatterTableBase_KillTable_Fragment(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -4337,10 +4337,10 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BeginEndFragments {
     uint8_t unk00[8];
-    void* ptr08;
-    void* ptr10;
+    void* pBeginFragment;
+    void* pEndFragment;
 };
 
 struct Ref {
@@ -4366,42 +4366,42 @@ static inline void Release(Ref* ref)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, false);
 }
 
-extern "C" void GameScript_FragmentSystem_BeginEndFragments_dtor(Cls* self)
+extern "C" void GameScript_FragmentSystem_BeginEndFragments_dtor(BeginEndFragments* self)
 {
-    Release(static_cast<Ref*>(self->ptr10));
-    Release(static_cast<Ref*>(self->ptr08));
+    Release(static_cast<Ref*>(self->pEndFragment));
+    Release(static_cast<Ref*>(self->pBeginFragment));
 }
 }   // namespace ns_GameScript_FragmentSystem_BeginEndFragments_dtor
 
 // @f4 0x1412dc8b0
 namespace ns_GameScript_FragmentSystem_Fragment_dtor {
 // Reference slot released by the shared ref-counted release routine.
-struct RefSlot
+struct BSFixedString
 {
-    void* pointer;   // +0x00
+    void* pData;   // +0x00
 };
 
 // Object holding two released slots at +0x08 and +0x10.
-struct RefSlotHolder
+struct Fragment
 {
     void*   unk00;    // +0x00
-    RefSlot first;    // +0x08
-    RefSlot second;   // +0x10
+    BSFixedString sObjectName;    // +0x08
+    BSFixedString sFunctionName;   // +0x10
 };
 void BSFixedString_dtor(void**);
 
 // Releases both held references, the second one in tail position.
-void GameScript_FragmentSystem_Fragment_dtor(RefSlotHolder* self)
+void GameScript_FragmentSystem_Fragment_dtor(Fragment* self)
 {
-    BSFixedString_dtor((void**)&self->second);
-    return BSFixedString_dtor((void**)&self->first);
+    BSFixedString_dtor((void**)&self->sFunctionName);
+    return BSFixedString_dtor((void**)&self->sObjectName);
 }
 }   // namespace ns_GameScript_FragmentSystem_Fragment_dtor
 
 // @f4 0x1412dc8d0
 namespace ns_GameScript_FragmentSystem_PackageFragments_dtor {
-struct Object;
-struct Type1_18;
+struct PackageFragments;
+struct Fragment;
 struct Type2_10;
 struct Type3_8;
 
@@ -4413,20 +4413,20 @@ public:
 	void* data;
 };
 
-struct Object
+struct PackageFragments
 {
 	char pad00[0x8];
-	Type3_8* p8;
-	Type2_10* p10;
-	Type1_18* p18;
+	Type3_8* pBeginFragment;
+	Type2_10* pEndFragment;
+	Fragment* pChangeFragment;
 };
 
-struct Type1_18
+struct Fragment
 {
 	volatile long u0;
 	char pad04[0x4];
-	BSFixedString k8;
-	BSFixedString k10;
+	BSFixedString sObjectName;
+	BSFixedString sFunctionName;
 };
 
 struct Type2_10
@@ -4449,15 +4449,15 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void GameScript_FragmentSystem_PackageFragments_dtor(Object* apThis)
+void GameScript_FragmentSystem_PackageFragments_dtor(PackageFragments* apThis)
 {
-	Type1_18* p182 = apThis->p18;
+	Fragment* p182 = apThis->pChangeFragment;
 	if (p182)
 	{
 	if (!_InterlockedDecrement(&p182->u0))
 	{
-	p182->k10.~BSFixedString();
-	p182->k8.~BSFixedString();
+	p182->sFunctionName.~BSFixedString();
+	p182->sObjectName.~BSFixedString();
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4465,7 +4465,7 @@ void GameScript_FragmentSystem_PackageFragments_dtor(Object* apThis)
 	MemoryManager_Instance_cbuffer.Deallocate(p182, false);
 	}
 	}
-	Type2_10* p102 = apThis->p10;
+	Type2_10* p102 = apThis->pEndFragment;
 	if (p102)
 	{
 	if (!_InterlockedDecrement(&p102->u0))
@@ -4479,7 +4479,7 @@ void GameScript_FragmentSystem_PackageFragments_dtor(Object* apThis)
 	MemoryManager_Instance_cbuffer.Deallocate(p102, false);
 	}
 	}
-	Type3_8* v2 = apThis->p8;
+	Type3_8* v2 = apThis->pBeginFragment;
 	if (v2)
 	{
 	if (!_InterlockedDecrement(&v2->u0))
@@ -4498,8 +4498,8 @@ void GameScript_FragmentSystem_PackageFragments_dtor(Object* apThis)
 
 // @f4 0x1412dca40
 namespace ns_GameScript_FragmentSystem_SceneFragments_dtor {
-struct Object;
-struct Type1_10;
+struct SceneFragments;
+struct Fragment;
 struct Type2_8;
 
 class BSFixedString
@@ -4520,22 +4520,22 @@ struct Member50_Object
 	char data[0x8];
 };
 
-struct Object
+struct SceneFragments
 {
 	char pad00[0x8];
 	Type2_8* p8;
-	Type1_10* p10;
+	Fragment* p10;
 	char pad18[0x8];
 	Member20_Object k20;
 	Member50_Object k50;
 };
 
-struct Type1_10
+struct Fragment
 {
 	volatile long u0;
 	char pad04[0x4];
-	BSFixedString k8;
-	BSFixedString k10;
+	BSFixedString sObjectName;
+	BSFixedString sFunctionName;
 };
 
 struct Type2_8
@@ -4554,17 +4554,17 @@ void BSTScatterTableBase_KillTable_BeginEndFragments(void*, void*, unsigned char
 void BSTScatterTableBase_KillTable_Fragment(void*, void*, unsigned char);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void GameScript_FragmentSystem_SceneFragments_dtor(Object* apThis)
+void GameScript_FragmentSystem_SceneFragments_dtor(SceneFragments* apThis)
 {
 	BSTScatterTableBase_KillTable_BeginEndFragments(&apThis->k50, BSTScatterTableKernel_NoOpFunctor_BeginEndFragments, 1);
 	BSTScatterTableBase_KillTable_Fragment(&apThis->k20, BSTScatterTableKernel_NoOpFunctor_Fragment, 1);
-	Type1_10* p102 = apThis->p10;
+	Fragment* p102 = apThis->p10;
 	if (p102)
 	{
 	if (!_InterlockedDecrement(&p102->u0))
 	{
-	p102->k10.~BSFixedString();
-	p102->k8.~BSFixedString();
+	p102->sFunctionName.~BSFixedString();
+	p102->sObjectName.~BSFixedString();
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4982,23 +4982,23 @@ inline void GameHeapFree(void* memory)
 }
 
 // Shared state with an intrusive count in its first field; torn down by GameScript_FragmentSystem_BeginEndFragments_dtor.
-struct SharedState
+struct BeginEndFragments
 {
     volatile long refCount;
 };
 
-void GameScript_FragmentSystem_BeginEndFragments_dtor(SharedState* state);
+void GameScript_FragmentSystem_BeginEndFragments_dtor(BeginEndFragments* state);
 
 // Handle onto a shared state plus a cached pointer into it.
 struct StateHandle
 {
     uint64_t unk00;
-    SharedState* state;  // 0x08
+    BeginEndFragments* state;  // 0x08
     void* cached;        // 0x10
 
     ~StateHandle()
     {
-        SharedState* shared = state;
+        BeginEndFragments* shared = state;
         cached = 0;
         if (shared && _InterlockedDecrement(&shared->refCount) == 0)
         {
@@ -5347,7 +5347,7 @@ void* GameScript_FragmentSystem_PackageFragments_scalar_deleting_dtor(void* apAr
 
 // @f4 0x1412dd9f0
 namespace ns_GameScript_FragmentSystem_PerkFragments_scalar_deleting_dtor {
-struct ManagedObject {
+struct PerkFragments {
     uint8_t header[0x10];
     uint8_t members[0x10];
 };
@@ -5360,7 +5360,7 @@ void BSTScatterTableBase_KillTable_Fragment(void* members, void (*destroy)(void*
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
-void* GameScript_FragmentSystem_PerkFragments_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
+void* GameScript_FragmentSystem_PerkFragments_scalar_deleting_dtor(PerkFragments* object, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_Fragment(object->members, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
     if (flags & 1) {
@@ -5374,7 +5374,7 @@ void* GameScript_FragmentSystem_PerkFragments_scalar_deleting_dtor(ManagedObject
 
 // @f4 0x1412dda60
 namespace ns_GameScript_FragmentSystem_QuestFragments_scalar_deleting_dtor {
-struct ManagedObject {
+struct QuestFragments {
     uint8_t header[0x10];
     uint8_t members[0x10];
 };
@@ -5387,7 +5387,7 @@ void BSTScatterTableBase_KillTable_QuestStageFragments(void* members, void (*des
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
-void* GameScript_FragmentSystem_QuestFragments_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
+void* GameScript_FragmentSystem_QuestFragments_scalar_deleting_dtor(QuestFragments* object, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_QuestStageFragments(object->members, BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
     if (flags & 1) {
@@ -5401,7 +5401,7 @@ void* GameScript_FragmentSystem_QuestFragments_scalar_deleting_dtor(ManagedObjec
 
 // @f4 0x1412ddad0
 namespace ns_GameScript_FragmentSystem_QuestStageFragments_scalar_deleting_dtor {
-struct ManagedObject {
+struct QuestStageFragments {
     uint8_t header[0x10];
     uint8_t members[0x10];
 };
@@ -5414,7 +5414,7 @@ void BSTScatterTableBase_KillTable_Fragment(void* members, void (*destroy)(void*
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
-void* GameScript_FragmentSystem_QuestStageFragments_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
+void* GameScript_FragmentSystem_QuestStageFragments_scalar_deleting_dtor(QuestStageFragments* object, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_Fragment(object->members, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
     if (flags & 1) {
@@ -5451,7 +5451,7 @@ void* GameScript_FragmentSystem_SceneFragments_scalar_deleting_dtor(void* apArg1
 
 // @f4 0x1412ddba0
 namespace ns_GameScript_FragmentSystem_TerminalFragments_scalar_deleting_dtor {
-struct ManagedObject {
+struct TerminalFragments {
     uint8_t header[0x10];
     uint8_t members[0x10];
 };
@@ -5464,7 +5464,7 @@ void BSTScatterTableBase_KillTable_Fragment(void* members, void (*destroy)(void*
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
-void* GameScript_FragmentSystem_TerminalFragments_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
+void* GameScript_FragmentSystem_TerminalFragments_scalar_deleting_dtor(TerminalFragments* object, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_Fragment(object->members, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
     if (flags & 1) {
@@ -7899,9 +7899,9 @@ namespace ns_BSTSmartPointerIntrusiveRefCount_Release_PerkFragments {
 struct VMValue;
 struct MemoryManager;
 
-struct ValueStorage
+struct PerkFragments
 {
-    long references;
+    long uiRefCount;
     uint32_t capacity;
     uint64_t type;
     VMValue* values;
@@ -7921,9 +7921,9 @@ inline void ReleaseStorage(void* allocation)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
 }
 
-void BSTSmartPointerIntrusiveRefCount_Release_PerkFragments(ValueStorage* storage)
+void BSTSmartPointerIntrusiveRefCount_Release_PerkFragments(PerkFragments* storage)
 {
-    if (storage && !_InterlockedDecrement(&storage->references))
+    if (storage && !_InterlockedDecrement(&storage->uiRefCount))
     {
         BSTScatterTableBase_KillTable_Fragment(&storage->values, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         ReleaseStorage(storage);
@@ -7945,16 +7945,16 @@ void BSTScatterTableBase_KillTable_QuestStageFragments(void* contents, void (*de
 void BSTScatterTableKernel_NoOpFunctor_QuestStageFragments(void* item);
 
 // A BSIntrusiveRefCounted container.
-struct Shared {
-    long refCount;      // 00
+struct QuestFragments {
+    long uiRefCount;      // 00
     char pad04[0xc];
     char contents[8];   // 10
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_Release_QuestFragments(Shared* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_QuestFragments(QuestFragments* shared)
 {
-    if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
+    if (shared != NULL && _InterlockedDecrement(&shared->uiRefCount) == 0)
     {
         BSTScatterTableBase_KillTable_QuestStageFragments(shared->contents, BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -7980,16 +7980,16 @@ void BSTScatterTableBase_KillTable_Fragment(void* contents, void (*destroy)(void
 void BSTScatterTableKernel_NoOpFunctor_Fragment(void* item);
 
 // A BSIntrusiveRefCounted container.
-struct Shared {
-    long refCount;      // 00
+struct QuestStageFragments {
+    long uiRefCount;      // 00
     char pad04[0xc];
     char contents[8];   // 10
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_Release_QuestStageFragments(Shared* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_QuestStageFragments(QuestStageFragments* shared)
 {
-    if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
+    if (shared != NULL && _InterlockedDecrement(&shared->uiRefCount) == 0)
     {
         BSTScatterTableBase_KillTable_Fragment(shared->contents, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -8043,16 +8043,16 @@ void BSTScatterTableBase_KillTable_Fragment(void* contents, void (*destroy)(void
 void BSTScatterTableKernel_NoOpFunctor_Fragment(void* item);
 
 // A BSIntrusiveRefCounted container.
-struct Shared {
-    long refCount;      // 00
+struct TerminalFragments {
+    long uiRefCount;      // 00
     char pad04[0xc];
     char contents[8];   // 10
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_Release_TerminalFragments(Shared* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_TerminalFragments(TerminalFragments* shared)
 {
-    if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
+    if (shared != NULL && _InterlockedDecrement(&shared->uiRefCount) == 0)
     {
         BSTScatterTableBase_KillTable_Fragment(shared->contents, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         if (MemoryManager_Instance_uiinitFence != 2)

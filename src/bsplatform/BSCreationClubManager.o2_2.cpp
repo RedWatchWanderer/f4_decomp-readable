@@ -15,12 +15,12 @@
 namespace ns_BSPlatform_BSCreationClubManager_IsLoggedIn {
 extern "C" bool BSPlatform_BSBNetAccountManager_IsLoggedIn(void* self, uint8_t flag);
 
-struct BSPlatform_BSModsManager_IsLoggedIn_Struct {
+struct BSCreationClubManager {
     uint8_t* unk00;
     void* unk08;
 };
 
-extern "C" bool BSPlatform_BSCreationClubManager_IsLoggedIn(BSPlatform_BSModsManager_IsLoggedIn_Struct* self)
+extern "C" bool BSPlatform_BSCreationClubManager_IsLoggedIn(BSCreationClubManager* self)
 {
     uint8_t* p = self->unk00;
     if (p != nullptr && p[0xA] != 0) {
@@ -1241,13 +1241,13 @@ extern "C" __declspec(dllimport) void BSPlatform_BSCreationClubManager_RefreshPS
 extern uint8_t std_Func_impl_vftable_lambda_7f629fda[];
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
 
-struct Parent {
+struct BSBethesdaPlatform {
     uint8_t pad[0xa];
     uint8_t flag; // +0xa
 };
 
-struct Manager {
-    Parent* pParent;       // +0x0
+struct BSCreationClubManager {
+    BSBethesdaPlatform* pParent;       // +0x0
     void* pAccountManager; // +0x8
     uint8_t pad[0x20];     // +0x10
 };
@@ -1259,7 +1259,7 @@ struct Callback {
     void* self;        // +0x18
 };
 
-int BSPlatform_BSCreationClubManager_RefreshPS4Entitlements(Manager* self)
+int BSPlatform_BSCreationClubManager_RefreshPS4Entitlements(BSCreationClubManager* self)
 {
     int eresult = 4;
     try {
@@ -1319,13 +1319,13 @@ extern "C" __declspec(dllimport) void BSPlatform_BSCreationClubManager_RefreshXb
 extern uint8_t std_Func_impl_vftable_lambda_07bd1a2a[];
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
 
-struct Parent {
+struct BSBethesdaPlatform {
     uint8_t pad[0xa];
     uint8_t flag; // +0xa
 };
 
-struct Manager {
-    Parent* pParent;       // +0x0
+struct BSCreationClubManager {
+    BSBethesdaPlatform* pParent;       // +0x0
     void* pAccountManager; // +0x8
     uint8_t pad[0x20];     // +0x10
 };
@@ -1337,7 +1337,7 @@ struct Callback {
     void* self;        // +0x18
 };
 
-int BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements(Manager* self)
+int BSPlatform_BSCreationClubManager_RefreshXboxOneEntitlements(BSCreationClubManager* self)
 {
     int eresult = 4;
     try {
@@ -2339,11 +2339,11 @@ unsigned int BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_CreationCl
 
 static __forceinline bool IterNotEqual(BSPlatform::BSCreation* apItem, const CreationIter* apEnd) { return apItem != apEnd->p; }
 
-struct ParentPlatform { char unk00[0xa]; bool bReady; };
+struct BSBethesdaPlatform { char unk00[0xa]; bool bReady; };
 
 class BSCreationClubManager {
 public:
-    ParentPlatform* pParent;
+    BSBethesdaPlatform* pParent;
     void* pAccountManager;
     char unk10[0x18];
 
@@ -3075,18 +3075,18 @@ extern "C" LocalBSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(voi
 extern "C" BSPlatform::BNetResult BSPlatform_GetBNetResult(void* response);
 extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsigned long long id);
 
-struct RequestOwner
+struct BSCreationClubManager
 {
-    void* manager;
+    void* pParent;
 };
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSPlatform_BSCreationClubManager_OnPurchaseCreation(RequestOwner* a_self, unsigned long long a_id, void* a_unused,
+void BSPlatform_BSCreationClubManager_OnPurchaseCreation(BSCreationClubManager* a_self, unsigned long long a_id, void* a_unused,
                  void* a_response, void* a_extra)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -3096,7 +3096,7 @@ void BSPlatform_BSCreationClubManager_OnPurchaseCreation(RequestOwner* a_self, u
                 request->callback(result, a_id);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->manager, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, a_id);
     }
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnPurchaseCreation
@@ -3152,14 +3152,14 @@ void BSPlatform_BSBethesdaPlatform_DeleteRequest(Manager* m, uint64_t id);
 
 typedef std::function<void(BSPlatform::BNetResult, unsigned __int64, int)> NetCallback;
 
-struct Owner {
-    Manager* manager;
+struct BSCreationClubManager {
+    Manager* pParent;
 };
 
-void BSPlatform_BSCreationClubManager_OnGetWalletBalance(Owner* self, uint64_t id, Pending** pending, void* a, void* b)
+void BSPlatform_BSCreationClubManager_OnGetWalletBalance(BSCreationClubManager* self, uint64_t id, Pending** pending, void* a, void* b)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(id, a, b);
-    BSPlatform::BSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(self->manager, id);
+    BSPlatform::BSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(self->pParent, id);
     if (base) {
         BSPlatform::BSAsyncRequest<NetCallback>* req = dynamic_cast<BSPlatform::BSAsyncRequest<NetCallback>*>(base);
         if (req) {
@@ -3170,7 +3170,7 @@ void BSPlatform_BSCreationClubManager_OnGetWalletBalance(Owner* self, uint64_t i
             if (req->callback)
                 req->callback((BSPlatform::BNetResult)result, id, code);
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(self->manager, id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(self->pParent, id);
     }
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnGetWalletBalance
@@ -3210,18 +3210,18 @@ extern "C" LocalBSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(voi
 extern "C" BSPlatform::BNetResult BSPlatform_GetBNetResult(void* response);
 extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsigned long long id);
 
-struct RequestOwner
+struct BSCreationClubManager
 {
-    void* manager;
+    void* pParent;
 };
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSPlatform_BSCreationClubManager_OnRefreshBNetEntitlements(RequestOwner* a_self, unsigned long long a_id, void* a_unused,
+void BSPlatform_BSCreationClubManager_OnRefreshBNetEntitlements(BSCreationClubManager* a_self, unsigned long long a_id, void* a_unused,
                  void* a_response, void* a_extra)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -3231,7 +3231,7 @@ void BSPlatform_BSCreationClubManager_OnRefreshBNetEntitlements(RequestOwner* a_
                 request->callback(result, a_id);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->manager, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, a_id);
     }
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnRefreshBNetEntitlements
@@ -3271,18 +3271,18 @@ extern "C" LocalBSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(voi
 extern "C" BSPlatform::BNetResult BSPlatform_GetBNetResult(void* response);
 extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsigned long long id);
 
-struct RequestOwner
+struct BSCreationClubManager
 {
-    void* manager;
+    void* pParent;
 };
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSPlatform_BSCreationClubManager_OnRefreshFirstPartyEntitlements(RequestOwner* a_self, unsigned long long a_id, void* a_unused,
+void BSPlatform_BSCreationClubManager_OnRefreshFirstPartyEntitlements(BSCreationClubManager* a_self, unsigned long long a_id, void* a_unused,
                  void* a_response, void* a_extra)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -3292,7 +3292,7 @@ void BSPlatform_BSCreationClubManager_OnRefreshFirstPartyEntitlements(RequestOwn
                 request->callback(result, a_id);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->manager, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, a_id);
     }
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnRefreshFirstPartyEntitlements

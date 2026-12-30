@@ -146,14 +146,14 @@ LogState::LogState(Log* log)
 
 // @f4 0x142129c30
 namespace ns_Scaleform_GFx_LogState_dtor {
-struct Object;
+struct LogState;
 
-struct Object
+struct LogState
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
-    void* m20; // +0x20
+    void* pLog; // +0x20
 };
 
 extern unsigned char Scaleform_GFx_State_vftable[];
@@ -163,13 +163,13 @@ extern unsigned char Scaleform_GFx_LogState_vftable_LogBase[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_GFx_LogState_dtor(Object* apArg1)
+void Scaleform_GFx_LogState_dtor(LogState* apArg1)
 {
     apArg1->m0 = Scaleform_GFx_LogState_vftable_State;
     apArg1->m18 = Scaleform_GFx_LogState_vftable_LogBase;
-    if (apArg1->m20 != 0)
+    if (apArg1->pLog != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m20);
+        Scaleform_RefCountImpl_Release(apArg1->pLog);
     }
     apArg1->m18 = Scaleform_GFx_LogBase_Scaleform_GFx_LogState_vftable;
     apArg1->m0 = Scaleform_GFx_State_vftable;
@@ -199,10 +199,10 @@ UnkObject *Scaleform_GFx_LogBase_Scaleform_GFx_LogState_scalar_deleting_dtor(Unk
 
 // @f4 0x142129cc0
 namespace ns_Scaleform_GFx_LogState_scalar_deleting_dtor {
-struct Object;
+struct LogState;
 struct Object2;
 
-struct Object
+struct LogState
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -235,7 +235,7 @@ extern unsigned char Scaleform_GFx_LogState_vftable_LogBase[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 
-void* Scaleform_GFx_LogState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_GFx_LogState_scalar_deleting_dtor(LogState* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_LogState_vftable_State;
     apArg1->m18 = Scaleform_GFx_LogState_vftable_LogBase;
@@ -412,29 +412,29 @@ void LogState::LogMessageByType(LogMessageId messageType, const char* pfmt, ...)
 
 // @f4 0x14212a080
 namespace ns_Scaleform_GFx_LogState_LogMessageVarg {
-struct CommandTarget
+struct Log
 {
     virtual void unk00();
     virtual void unk08(uint32_t* value, void* arg3, void* arg4);
 };
 
-struct DispatchSource
+struct LogState
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    CommandTarget* target;
+    Log* pLog;
 };
 
-extern "C" CommandTarget* Scaleform_Log_GetGlobalLog(CommandTarget* current);
+extern "C" Log* Scaleform_Log_GetGlobalLog(Log* current);
 
-void Scaleform_GFx_LogState_LogMessageVarg(DispatchSource* source, const uint32_t& value, void* fmt, void* argList)
+void Scaleform_GFx_LogState_LogMessageVarg(LogState* source, const uint32_t& value, void* fmt, void* argList)
 {
-    CommandTarget* target = source->target;
+    Log* target = source->pLog;
     if (target == 0)
     {
-        CommandTarget* result = Scaleform_Log_GetGlobalLog(target);
+        Log* result = Scaleform_Log_GetGlobalLog(target);
         target = result;
         if (result == 0)
             return;

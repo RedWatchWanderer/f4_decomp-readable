@@ -75,8 +75,8 @@ uint8_t TESRegionGrassObjectList_Add(int64_t self,int64_t apObject)
 namespace ns_TESRegionGrassObjectList_AddTailSimple {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct Node {void* object;Node* next;Node(void* value):object(value),next(0){}};
-struct List {void* field0;Node head;int field18;unsigned int count;void TESRegionGrassObjectList_AddTailSimple(void*);};
-void List::TESRegionGrassObjectList_AddTailSimple(void* value){if(value){Node* tail=&head;while(tail->next)tail=tail->next;if(tail->object){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* storage=MemoryManager_Instance_cbuffer.Allocate(sizeof(Node),0,false);Node* node=storage?new(storage)Node(value):0;tail->next=node;}else tail->object=value;}++count;}
+struct TESRegionGrassObjectList {void* field0;Node head;int field18;unsigned int count;void TESRegionGrassObjectList_AddTailSimple(void*);};
+void TESRegionGrassObjectList::TESRegionGrassObjectList_AddTailSimple(void* value){if(value){Node* tail=&head;while(tail->next)tail=tail->next;if(tail->object){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* storage=MemoryManager_Instance_cbuffer.Allocate(sizeof(Node),0,false);Node* node=storage?new(storage)Node(value):0;tail->next=node;}else tail->object=value;}++count;}
 }   // namespace ns_TESRegionGrassObjectList_AddTailSimple
 
 // @f4 0x1402916c0
@@ -208,20 +208,20 @@ inline void FreeMemory(void* pointer)
     MemoryManager_Instance_cbuffer.Deallocate(pointer, false);
 }
 
-struct QueueItem
+struct TESRegionGrassObject
 {
-    virtual ~QueueItem();
+    virtual ~TESRegionGrassObject();
 };
 
 struct QueueNode
 {
     void BSSimpleList_TESRegionGrassObject_RemoveAll(void* first, void* second);
 
-    QueueItem* item;
+    TESRegionGrassObject* item;
     QueueNode* next;
 };
 
-struct ItemQueue
+struct TESRegionGrassObjectList
 {
     void TESRegionGrassObjectList_Clear();
 
@@ -232,36 +232,36 @@ struct ItemQueue
         if (node)
         {
             nodes = node->next;
-            front = node->item;
+            m_item = node->item;
             node->next = 0;
             node->BSSimpleList_TESRegionGrassObject_RemoveAll(0, 0);
             FreeMemory(node);
         }
         else
         {
-            front = 0;
+            m_item = 0;
         }
     }
 
     uint8_t unknown00[0x8];
-    QueueItem* front;
+    TESRegionGrassObject* m_item;
     QueueNode* nodes;
-    bool ownsItems;
+    bool bOwnsTESRegionGrassObjectMemory;
     uint8_t unknown19[0x3];
-    uint32_t count;
+    uint32_t iCount;
 };
 
-void ItemQueue::TESRegionGrassObjectList_Clear()
+void TESRegionGrassObjectList::TESRegionGrassObjectList_Clear()
 {
-    QueueItem* item = front;
+    TESRegionGrassObject* item = m_item;
     while (item)
     {
         PopFront();
-        if (ownsItems)
+        if (bOwnsTESRegionGrassObjectMemory)
             delete item;
-        item = front;
+        item = m_item;
     }
-    count = 0;
+    iCount = 0;
 }
 }   // namespace ns_TESRegionGrassObjectList_Clear
 
@@ -269,10 +269,10 @@ void ItemQueue::TESRegionGrassObjectList_Clear()
 namespace ns_TESRegionGrassObjectList_Find {
 // Reference: saved FNV tesregiongrassobjectlist.cpp required/optional ID lookup. Target node/object class identities unknown; x64 layouts inferred from saved assembly.
 struct Identified {void* field0;void* field8;unsigned field10;int id;};
-struct Object {virtual void slot0();virtual void slot1();virtual Identified* First();virtual Identified* Second();};
-struct Node {Object* object;Node* next;Object*& Get(){return object;}Node* Next(){return next;}};
-struct List {void* field0;Node head;Object* TESRegionGrassObjectList_Find(int,int);};
-Object* List::TESRegionGrassObjectList_Find(int required,int optional){Node* it=this!=0?&head:0;Object* result=0;while(it!=0 && it->Get()!=0){Object* object=it->Get();if(object->First()->id==required && ((optional>=0 && object->Second()!=0 && object->Second()->id==optional)||(optional<0 && object->Second()==0))){result=object;break;}it=it->Next();}return result;}
+struct TESRegionGrassObject {virtual void slot0();virtual void slot1();virtual Identified* First();virtual Identified* Second();};
+struct Node {TESRegionGrassObject* object;Node* next;TESRegionGrassObject*& Get(){return object;}Node* Next(){return next;}};
+struct TESRegionGrassObjectList {void* field0;Node head;TESRegionGrassObject* TESRegionGrassObjectList_Find(int,int);};
+TESRegionGrassObject* TESRegionGrassObjectList::TESRegionGrassObjectList_Find(int required,int optional){Node* it=this!=0?&head:0;TESRegionGrassObject* result=0;while(it!=0 && it->Get()!=0){TESRegionGrassObject* object=it->Get();if(object->First()->id==required && ((optional>=0 && object->Second()!=0 && object->Second()->id==optional)||(optional<0 && object->Second()==0))){result=object;break;}it=it->Next();}return result;}
 }   // namespace ns_TESRegionGrassObjectList_Find
 
 // @f4 0x140291a40
@@ -380,7 +380,7 @@ struct SampleSources
     ListNode<SampleProvider> providers;
 };
 
-struct SampleSet
+struct TESRegionGrassObjectList
 {
     uint64_t listState;
     ListNode<Sample> samples;
@@ -388,7 +388,7 @@ struct SampleSet
     void TESRegionGrassObjectList_MergeLists(float lower, SampleSources* source, float upper);
 };
 
-void TESRegionGrassObjectList_AddTailSimple(SampleSet* set, Sample* sample);
+void TESRegionGrassObjectList_AddTailSimple(TESRegionGrassObjectList* set, Sample* sample);
 
 template <class T>
 bool Contains(const ListNode<T>* node, T* value)
@@ -402,7 +402,7 @@ bool Contains(const ListNode<T>* node, T* value)
     return false;
 }
 
-void SampleSet::TESRegionGrassObjectList_MergeLists(float lower, SampleSources* source, float upper)
+void TESRegionGrassObjectList::TESRegionGrassObjectList_MergeLists(float lower, SampleSources* source, float upper)
 {
     if (lower > 1.0f)
         lower *= 0.01f;
@@ -493,16 +493,16 @@ struct Member8
 	char data[0x8];
 };
 
-struct Object
+struct TESRegionGrassObjectList
 {
 	void** pVtable;
 	Member8 k8;
 };
 extern void* TESRegionGrassObjectList_vftable[];
-void TESRegionGrassObjectList_Clear(Object* apThis);
+void TESRegionGrassObjectList_Clear(TESRegionGrassObjectList* apThis);
 void BSSimpleList_TESRegionGrassObject_dtor(void* apThis);
 
-Object* TESRegionGrassObjectList_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+TESRegionGrassObjectList* TESRegionGrassObjectList_scalar_deleting_dtor(TESRegionGrassObjectList* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = TESRegionGrassObjectList_vftable;
 	TESRegionGrassObjectList_Clear(apThis);

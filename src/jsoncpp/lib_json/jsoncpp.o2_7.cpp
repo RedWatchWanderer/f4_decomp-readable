@@ -53,7 +53,7 @@ void* Json_Exception_what(StandInStruct* obj)
 
 // @f4 0x1414a27b0
 namespace ns_Json_BuiltStyledStreamWriter_write {
-struct Object;
+struct BuiltStyledStreamWriter;
 
 struct Member28_Object
 {
@@ -65,46 +65,46 @@ struct Memberb8_Object
 	char data[0x20];
 };
 
-struct Object
+struct BuiltStyledStreamWriter
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 sout_;
 	char pad10[0x18];
-	Member28_Object k28;
-	unsigned __int64 u60;
+	Member28_Object indentString_;
+	unsigned __int64 indentation___Mysize;
 	char pad68[0x50];
-	Memberb8_Object kb8;
+	Memberb8_Object endingLineFeedSymbol_;
 	unsigned char ud8;
 };
 
 extern char str_empty[];
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void*, void*, unsigned int);
-void Json_BuiltStyledStreamWriter_writeCommentBeforeValue(Object*, unsigned __int64);
+void Json_BuiltStyledStreamWriter_writeCommentBeforeValue(BuiltStyledStreamWriter*, unsigned __int64);
 unsigned __int64 std_operator_cast_std_char_traits_char_jsoncpp(unsigned __int64, unsigned char);
 void std_operator_cast_char_std_char_traits_char_std_allocator_char(unsigned __int64, void*);
-void Json_BuiltStyledStreamWriter_writeValue(Object*, unsigned __int64);
-void Json_BuiltStyledStreamWriter_writeCommentAfterValueOnSameLine(Object*, unsigned __int64);
+void Json_BuiltStyledStreamWriter_writeValue(BuiltStyledStreamWriter*, unsigned __int64);
+void Json_BuiltStyledStreamWriter_writeCommentAfterValueOnSameLine(BuiltStyledStreamWriter*, unsigned __int64);
 
-unsigned int Json_BuiltStyledStreamWriter_write(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+unsigned int Json_BuiltStyledStreamWriter_write(BuiltStyledStreamWriter* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	apThis->ud8 = apThis->ud8 & 0xfe;
 	apThis->ud8 = apThis->ud8 | 2;
-	apThis->u8 = auiArg2;
-	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&apThis->k28, str_empty, 0);
+	apThis->sout_ = auiArg2;
+	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&apThis->indentString_, str_empty, 0);
 	Json_BuiltStyledStreamWriter_writeCommentBeforeValue(apThis, auiArg1);
 	if (!(apThis->ud8 & 2))
 	{
-	if (apThis->u60)
+	if (apThis->indentation___Mysize)
 	{
-	unsigned __int64 jsoncpp = std_operator_cast_std_char_traits_char_jsoncpp(apThis->u8, 0xa);
-	std_operator_cast_char_std_char_traits_char_std_allocator_char(jsoncpp, &apThis->k28);
+	unsigned __int64 jsoncpp = std_operator_cast_std_char_traits_char_jsoncpp(apThis->sout_, 0xa);
+	std_operator_cast_char_std_char_traits_char_std_allocator_char(jsoncpp, &apThis->indentString_);
 	}
 	}
 	apThis->ud8 = apThis->ud8 | 2;
 	Json_BuiltStyledStreamWriter_writeValue(apThis, auiArg1);
 	Json_BuiltStyledStreamWriter_writeCommentAfterValueOnSameLine(apThis, auiArg1);
-	std_operator_cast_char_std_char_traits_char_std_allocator_char(apThis->u8, &apThis->kb8);
-	apThis->u8 = 0;
+	std_operator_cast_char_std_char_traits_char_std_allocator_char(apThis->sout_, &apThis->endingLineFeedSymbol_);
+	apThis->sout_ = 0;
 	return 0;
 }
 }   // namespace ns_Json_BuiltStyledStreamWriter_write
@@ -122,7 +122,7 @@ void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(String_1414a2870* self, const String_1414a2870* src, uint64_t pos, uint64_t n);
 void std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(String_1414a2870* self, const char* s, int flag);
 
-class FastWriter_1414a2870
+class FastWriter
 {
 public:
     virtual void v00();
@@ -130,73 +130,73 @@ public:
 
     void Json_FastWriter_writeValue(void* root);
 
-    String_1414a2870 document;      // 0x08
+    String_1414a2870 document_;      // 0x08
     char pad28[2];
-    bool omitEndingLineFeed;        // 0x2a
+    bool omitEndingLineFeed_;        // 0x2a
 };
 
 extern const char str_empty[];
 extern const char str_empty_12[];
 
-String_1414a2870* FastWriter_1414a2870::Json_FastWriter_write(String_1414a2870* result, void* root, uint64_t extra)
+String_1414a2870* FastWriter::Json_FastWriter_write(String_1414a2870* result, void* root, uint64_t extra)
 {
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&document, str_empty, 0, extra, 0);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&document_, str_empty, 0, extra, 0);
     Json_FastWriter_writeValue(root);
-    if (!omitEndingLineFeed)
-        std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(&document, str_empty_12, 1);
+    if (!omitEndingLineFeed_)
+        std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(&document_, str_empty_12, 1);
     result->cap = 15;
     result->size = 0;
     result->buf[0] = 0;
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(result, &document, 0, (uint64_t)-1);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(result, &document_, 0, (uint64_t)-1);
     return result;
 }
 }   // namespace ns_Json_FastWriter_write
 
 // @f4 0x1414a2910
 namespace ns_Json_StyledStreamWriter_write {
-struct Object;
+struct StyledStreamWriter;
 
 struct Member20_Object
 {
 	char data[0x48];
 };
 
-struct Object
+struct StyledStreamWriter
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
-	Member20_Object k20;
+	unsigned __int64 document_;
+	Member20_Object indentString_;
 	unsigned char u68;
 };
 
 extern char str_empty[];
 extern char str_empty_12[];
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void*, void*, unsigned int);
-void Json_StyledStreamWriter_writeCommentBeforeValue(Object*, unsigned __int64);
+void Json_StyledStreamWriter_writeCommentBeforeValue(StyledStreamWriter*, unsigned __int64);
 unsigned __int64 std_operator_cast_std_char_traits_char_jsoncpp(unsigned __int64, unsigned char);
 void std_operator_cast_char_std_char_traits_char_std_allocator_char(unsigned __int64, void*);
-void Json_StyledStreamWriter_writeValue(Object*, unsigned __int64);
-void Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(Object*, unsigned __int64);
+void Json_StyledStreamWriter_writeValue(StyledStreamWriter*, unsigned __int64);
+void Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(StyledStreamWriter*, unsigned __int64);
 unsigned __int64 std_operator_cast_std_char_traits_char_Debris(unsigned __int64, void*);
 
-void Json_StyledStreamWriter_write(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void Json_StyledStreamWriter_write(StyledStreamWriter* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	apThis->u68 = apThis->u68 & 0xfe;
-	apThis->u18 = auiArg1;
-	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&apThis->k20, str_empty, 0);
+	apThis->document_ = auiArg1;
+	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&apThis->indentString_, str_empty, 0);
 	apThis->u68 = apThis->u68 | 2;
 	Json_StyledStreamWriter_writeCommentBeforeValue(apThis, auiArg2);
 	if (!(apThis->u68 & 2))
 	{
-	unsigned __int64 jsoncpp = std_operator_cast_std_char_traits_char_jsoncpp(apThis->u18, 0xa);
-	std_operator_cast_char_std_char_traits_char_std_allocator_char(jsoncpp, &apThis->k20);
+	unsigned __int64 jsoncpp = std_operator_cast_std_char_traits_char_jsoncpp(apThis->document_, 0xa);
+	std_operator_cast_char_std_char_traits_char_std_allocator_char(jsoncpp, &apThis->indentString_);
 	}
 	apThis->u68 = apThis->u68 | 2;
 	Json_StyledStreamWriter_writeValue(apThis, auiArg2);
 	Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(apThis, auiArg2);
-	unsigned __int64 debris = std_operator_cast_std_char_traits_char_Debris(apThis->u18, str_empty_12);
+	unsigned __int64 debris = std_operator_cast_std_char_traits_char_Debris(apThis->document_, str_empty_12);
 	unsigned __int64 v0 = debris;
-	apThis->u18 = 0;
+	apThis->document_ = 0;
 }
 }   // namespace ns_Json_StyledStreamWriter_write
 

@@ -623,17 +623,17 @@ public:
 };
 
 // Message built from two strings and three flag bytes; the strings are live only when it was filled in.
-struct LocalMessage {
-    LocalMessage() : valid(false) {}
-    ~LocalMessage()
+struct HUDMessageDisplayDataEvent {
+    HUDMessageDisplayDataEvent() : valid(false) {}
+    ~HUDMessageDisplayDataEvent()
     {
         if (valid) {
             reinterpret_cast<BSFixedString*>(&second)->~BSFixedString();
-            reinterpret_cast<BSFixedString*>(&first)->~BSFixedString();
+            reinterpret_cast<BSFixedString*>(&OptionalValue_AlignedBuffer__Val)->~BSFixedString();
         }
     }
 
-    const char* first;
+    const char* OptionalValue_AlignedBuffer__Val;
     const char* second;
     uint8_t flag0;
     uint8_t flag1;
@@ -663,7 +663,7 @@ struct Owner {
     BSSpinLock lock;
 };
 
-void BSTEventSource_HUDMessageDisplayDataEvent_Notify(void* sink, LocalMessage* message);
+void BSTEventSource_HUDMessageDisplayDataEvent_Notify(void* sink, HUDMessageDisplayDataEvent* message);
 Object* BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_ctor(void* storage, void* context);
 
 extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDMessageDisplayDataEvent;
@@ -676,8 +676,8 @@ void BSTValueEventSource_HUDMessageDisplayDataEvent_BroadcastEvent(Owner* self)
     held->Lock(0);
 
     if (self->enabled) {
-        LocalMessage message;
-        new (&message.first) BSFixedString(self->first);
+        HUDMessageDisplayDataEvent message;
+        new (&message.OptionalValue_AlignedBuffer__Val) BSFixedString(self->first);
         new (&message.second) BSFixedString(self->second);
         message.flag0 = self->flag0;
         message.valid = true;
@@ -690,7 +690,7 @@ void BSTValueEventSource_HUDMessageDisplayDataEvent_BroadcastEvent(Owner* self)
         }
         BSTEventSource_HUDMessageDisplayDataEvent_Notify(source->sink, &message);
     } else {
-        LocalMessage message;
+        HUDMessageDisplayDataEvent message;
         Object* source = BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent;
         if (source == 0) {
             source = BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDMessageDisplayDataEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);

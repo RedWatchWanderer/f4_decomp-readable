@@ -231,8 +231,8 @@ extern __declspec(align(16)) const float NiMatrix3_IDENTITY[4];
 extern __declspec(align(16)) const float NiMatrix3_IDENTITY_m_pEntry_1_v_x[4];
 extern __declspec(align(16)) const float NiMatrix3_IDENTITY_m_pEntry_2_v_x[4];
 
-struct Matrix_140685420 {
-    Matrix_140685420()
+struct NiMatrix3 {
+    NiMatrix3()
     {
         _mm_store_ps(entry[0], _mm_load_ps(NiMatrix3_IDENTITY));
         _mm_store_ps(entry[1], _mm_load_ps(NiMatrix3_IDENTITY_m_pEntry_1_v_x));
@@ -270,7 +270,7 @@ class BSFaceGenNiNode : public NiNode {
 public:
     BSFaceGenNiNode();
 
-    Matrix_140685420 BaseRotation;
+    NiMatrix3 BaseRotation;
     AnimationPointer_140685420 spAnimationData;
     float fLastTime;
     uint16_t usFlags;
@@ -690,14 +690,14 @@ struct BoneArray_140685980
     NiAVObject_140685980** range(NiAVObject_140685980**& e) { uint32_t n = size; NiAVObject_140685980** b = 0; if (n) b = data; e = 0; if (n) e = data + n; return b; }
 };
 
-class BSFaceGenNiNode_140685980;
+class BSFaceGenNiNode;
 
-struct BSSkinInstance_140685980
+struct Instance
 {
     char pad00[0x10];
-    BoneArray_140685980 kBones;             // 0x10
+    BoneArray_140685980 BoneA;             // 0x10
     char pad28[0x20];
-    BSFaceGenNiNode_140685980* pRootParent; // 0x48
+    BSFaceGenNiNode* pRootParent; // 0x48
 };
 
 // captures of the per-bone functor
@@ -707,31 +707,31 @@ struct FixSkinLambda_140685980
     int* piIndex;
     BoneMap_140685980* pBoneMap;
     NiNode_140685980** ppRoot;
-    BSSkinInstance_140685980** ppSkin;
+    Instance** ppSkin;
 };
 
 ForEachResult_140685980 BSFaceGenNiNode_lambda_2e2ed5c7_operator_call(FixSkinLambda_140685980* apThis, NiAVObject_140685980*& arBone);
 
-class BSTriShape_140685980
+class BSTriShape
 {
 public:
     // NiObjectNET::GetExtraData
     NiExtraData_140685980* NiObjectNET_GetExtraData(const BSFixedString_140685980& arName) const;
     char pad00[0x140];
-    BSSkinInstance_140685980* pSkin;        // 0x140
+    Instance* spSkinInstance;        // 0x140
 };
 
-class BSFaceGenNiNode_140685980
+class BSFaceGenNiNode
 {
 public:
-    void BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap(NiNode_140685980* apRoot, BSTriShape_140685980* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail);
+    void BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap(NiNode_140685980* apRoot, BSTriShape* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail);
 };
 
-void BSFaceGenNiNode_140685980::BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap(NiNode_140685980* apRoot, BSTriShape_140685980* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail)
+void BSFaceGenNiNode::BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap(NiNode_140685980* apRoot, BSTriShape* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail)
 {
     if (apTri)
     {
-        BSSkinInstance_140685980* pskin = apTri->pSkin;
+        Instance* pskin = apTri->spSkinInstance;
         if (pskin)
         {
             int I = 0;
@@ -743,7 +743,7 @@ void BSFaceGenNiNode_140685980::BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap
             kFunctor.ppRoot = &apRoot;
             kFunctor.ppSkin = &pskin;
             NiAVObject_140685980** pEnd;
-            NiAVObject_140685980** it = pskin->kBones.range(pEnd);
+            NiAVObject_140685980** it = pskin->BoneA.range(pEnd);
             for (; it != pEnd; ++it)
             {
                 if (BSFaceGenNiNode_lambda_2e2ed5c7_operator_call(&kFunctor, *it) != kContinue_140685980)
@@ -868,21 +868,21 @@ namespace ns_BSFaceGenNiNode_QMorphLoaded {
 extern "C" void* BSFaceGenUtils_GetFaceGenMorphDataHead(void* self);
 extern "C" bool BSFaceGenMorphDataHead_MorphExists(void* self, uint8_t a);
 
-struct Cls_140685ed0 {
+struct BSFaceGenNiNode {
     uint8_t unk00[0x128];
-    void** unk128;
+    void** m_kChildren_m_pBase;
     uint8_t unk130[2];
-    uint16_t unk132;
+    uint16_t m_kChildren_m_usSize;
 };
 
-extern "C" bool BSFaceGenNiNode_QMorphLoaded(Cls_140685ed0* self, uint8_t a)
+extern "C" bool BSFaceGenNiNode_QMorphLoaded(BSFaceGenNiNode* self, uint8_t a)
 {
-    uint32_t count = self->unk132;
+    uint32_t count = self->m_kChildren_m_usSize;
     bool found = false;
     uint32_t i = 0;
     if (count != 0) {
         do {
-            void* ptr = self->unk128[i];
+            void* ptr = self->m_kChildren_m_pBase[i];
             if (ptr != nullptr) {
                 void** vtbl = *reinterpret_cast<void***>(ptr);
                 void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0xa])(ptr);
@@ -919,11 +919,11 @@ struct Object_140685f80 {
     virtual void* unk50();
 };
 
-struct Table_140685f80 {
+struct BSFaceGenNiNode {
     uint8_t unk000[0x128];
-    Object_140685f80** entries;
+    Object_140685f80** m_kChildren_m_pBase;
     uint8_t unk130[0x2];
-    uint16_t count;
+    uint16_t m_kChildren_m_usSize;
 };
 
 extern uint8_t BSFaceGenBaseMorphExtraData_sTag;
@@ -932,12 +932,12 @@ void* BSFaceGenUtils_GetFaceGenMorphDataHead(void* object);
 void* NiObjectNET_GetExtraData(void* object, void* type);
 void BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(void* target, void* source);
 
-void BSFaceGenNiNode_ResetFaceBaseMorphData(Table_140685f80* table)
+void BSFaceGenNiNode_ResetFaceBaseMorphData(BSFaceGenNiNode* table)
 {
-    uint16_t count = table->count;
+    uint16_t count = table->m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
-        Object_140685f80* entry = table->entries[i];
+        Object_140685f80* entry = table->m_kChildren_m_pBase[i];
         if (entry == 0)
             continue;
 

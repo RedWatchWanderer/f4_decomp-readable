@@ -280,7 +280,7 @@ public:
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
-class hknpCdCacheRangeWriter : public hkReferencedObject
+class hkBlockStreamCommandWriter : public hkReferencedObject
 {
 public:
     hkBlockStreamBase::Writer m_writer;
@@ -334,7 +334,7 @@ public:
     hkThreadLocalBlockStreamAllocator* m_heapAllocator;
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
     hkUint8 m_threadData2[0x3a0 - 0x288];
-    hknpCdCacheRangeWriter* m_cacheRangeWriter;
+    hkBlockStreamCommandWriter* m_cacheRangeWriter;
     hknpGrid<hkBlockStreamBase::LinkedRange>* m_cacheRangeGrid;
     hkBlockStreamBase::LinkedRange m_cacheRange;
 };
@@ -897,7 +897,7 @@ public:
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
-class hknpCdCacheRangeWriter : public hkReferencedObject
+class hkBlockStreamCommandWriter : public hkReferencedObject
 {
 public:
     hkBlockStreamBase::Writer m_writer;
@@ -953,7 +953,7 @@ public:
     hkThreadLocalBlockStreamAllocator* m_heapAllocator;
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
     hkUint8 m_threadData2[0x3a0 - 0x288];
-    hknpCdCacheRangeWriter* m_cacheRangeWriter;
+    hkBlockStreamCommandWriter* m_cacheRangeWriter;
     hknpGrid<hkBlockStreamBase::LinkedRange>* m_cacheRangeGrid;
     hkBlockStreamBase::LinkedRange m_cacheRange;
 };
@@ -1390,10 +1390,10 @@ public:
     hknpCsContactJacWriter::SolveStateInfo m_solveStateInfo;
 };
 
-class hknpContactSolver
+class hknpConstraintSolver
 {
 public:
-    virtual ~hknpContactSolver();
+    virtual ~hknpConstraintSolver();
     virtual void virtualFunction1();
     virtual void virtualFunction2();
     virtual void virtualFunction3();
@@ -1410,7 +1410,7 @@ class hknpModifierManager
 {
 public:
     hkUint8 m_modifierData[0x568];
-    hknpContactSolver* m_contactSolver;
+    hknpConstraintSolver* m_contactSolver;
 };
 
 class hknpSimulationThreadContext

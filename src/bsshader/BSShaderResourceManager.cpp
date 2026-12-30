@@ -158,8 +158,8 @@ void* BSShaderResourceManager_DecRefDynamicTriShape(void) {
 
 // @f4 0x1428e0b70
 namespace ns_BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape {
-struct Node;
-struct Leaf;
+struct NiNode;
+struct BSTriShape;
 
 class Object {
 public:
@@ -167,28 +167,28 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual NiNode* unk20();
     virtual void unk28();
     virtual void unk30();
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual Leaf* unk50();
+    virtual BSTriShape* unk50();
 };
 
-struct Node {
+struct NiNode {
     uint8_t unk00[0x128];
-    Object** children;
-    uint16_t capacity;
-    uint16_t count;
+    Object** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
-struct Leaf {
+struct BSTriShape {
     uint8_t unk00[0x140];
-    void* unk140;
+    void* spSkinInstance;
 };
 
-class Visitor {
+class BSShaderResourceManager {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -202,27 +202,27 @@ public:
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(Node* node, void* arg);
+    virtual void unk60(NiNode* node, void* arg);
 };
 
-void* BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(Leaf* leaf, void* arg);
+void* BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(BSTriShape* leaf, void* arg);
 
-void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(Visitor* visitor, Node* node, void* arg)
+void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(BSShaderResourceManager* visitor, NiNode* node, void* arg)
 {
-    for (uint32_t i = 0; i < node->count; ++i) {
-        Object* child = node->children[i];
+    for (uint32_t i = 0; i < node->m_kChildren_m_usSize; ++i) {
+        Object* child = node->m_kChildren_m_pBase[i];
         if (!child)
             continue;
 
-        Node* childNode = child->unk20();
-        Leaf* childLeaf = child->unk50();
+        NiNode* childNode = child->unk20();
+        BSTriShape* childLeaf = child->unk50();
 
         if (childNode) {
             visitor->unk60(childNode, arg);
-        } else if (childLeaf && childLeaf->unk140 != 0) {
+        } else if (childLeaf && childLeaf->spSkinInstance != 0) {
             void** vtable = *(void***)node;
             void* result = BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(childLeaf, arg);
-            ((void (*)(Node*, uint32_t, void*))vtable[0x208 / 8])(node, i, result);
+            ((void (*)(NiNode*, uint32_t, void*))vtable[0x208 / 8])(node, i, result);
         }
     }
 }
@@ -373,24 +373,24 @@ void* BSShaderResourceManager_DecRefDynamicLines(void) {
 
 // @f4 0x1428e0f70
 namespace ns_BSShaderResourceManager_LoadTexture {
-struct Resource
+struct Texture
 {
     char pad00[0x3d];
     uint8_t value;              // 0x3d
 };
 
-struct Request
+struct NiTexture
 {
     char pad00[0x18];
-    uint32_t flags;             // 0x18
+    uint32_t uiFlags;             // 0x18
     char pad1c[0x30 - 0x1c];
     char name[8];               // 0x30
-    Resource* resource; // 0x38
-    uint8_t priority;           // 0x40
-    uint8_t pad41;
+    Texture* pRendererTexture; // 0x38
+    uint8_t DesiredDegradeLevel;           // 0x40
+    uint8_t SavedDegradeLevel;
     uint8_t options;            // 0x42
 
-    bool IsPinned() const { return (flags >> 6) & 1; }
+    bool IsPinned() const { return (uiFlags >> 6) & 1; }
 };
 
 struct Temp_BSResourceNiBinaryStream_dtor;
@@ -406,8 +406,8 @@ struct Temp_BSResourceNiBinaryStream_dtor
 
 extern char BSGraphics_gRenderer;
 void BSGraphics_Renderer_SetTextureLoadLevel(void* manager, uint8_t value) throw();
-Resource* BSGraphics_Renderer_CreateTextureFromStream(void* manager, Temp_BSResourceNiBinaryStream_dtor* temp, bool a, bool b, bool c) throw();
-bool BSGraphics_Renderer_CanTextureDegrade(void* manager, Resource* resource) throw();
+Texture* BSGraphics_Renderer_CreateTextureFromStream(void* manager, Temp_BSResourceNiBinaryStream_dtor* temp, bool a, bool b, bool c) throw();
+bool BSGraphics_Renderer_CanTextureDegrade(void* manager, Texture* resource) throw();
 
 class BSShaderResourceManager
 {
@@ -418,24 +418,24 @@ public:
     virtual void CreateParticleShape(); virtual void IncRefParticleShape(); virtual void DecRefParticleShape(); virtual void CreateLineShape(); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void IncRefLines(); virtual void DecRefLines(); virtual void IncRefDynamicLines();
     virtual void DecRefDynamicLines();
-    virtual void LoadTexture(Request* request);     // slot 26
+    virtual void LoadTexture(NiTexture* request);     // slot 26
 };
 
-void BSShaderResourceManager::LoadTexture(Request* request)
+void BSShaderResourceManager::LoadTexture(NiTexture* request)
 {
     Temp_BSResourceNiBinaryStream_dtor temp;
     BSResourceNiBinaryStream_ctor_BSTSmartPointer(&temp, request->name, true, 0);
-    BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, request->priority);
+    BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, request->DesiredDegradeLevel);
     bool pinned = request->IsPinned();
-    Resource* resource = BSGraphics_Renderer_CreateTextureFromStream(&BSGraphics_gRenderer, &temp, request->options & 1, (request->options >> 1) & 1, pinned);
-    request->resource = resource;
+    Texture* resource = BSGraphics_Renderer_CreateTextureFromStream(&BSGraphics_gRenderer, &temp, request->options & 1, (request->options >> 1) & 1, pinned);
+    request->pRendererTexture = resource;
     if (resource)
     {
         if (request->IsPinned() && BSGraphics_Renderer_CanTextureDegrade(&BSGraphics_gRenderer, resource))
-            request->flags |= 0x40;
+            request->uiFlags |= 0x40;
         else
-            request->flags &= ~0x40;
-        request->priority = resource->value;
+            request->uiFlags &= ~0x40;
+        request->DesiredDegradeLevel = resource->value;
         BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, 0);
     }
 }
@@ -448,20 +448,20 @@ class BSShaderResourceManager;
 extern char BSGraphics_gRenderer;  // the renderer the data is registered with
 
 // src: reasoned layout from this function: a BSGeometry (its flags at +0x18, renderer data at +0x38, the bytes at +0x40/+0x42)
-struct ShaderResourceCreateGeometry {
+struct NiTexture {
     uint8_t unk00[0x18];
-    uint32_t flags;          // 18
+    uint32_t uiFlags;          // 18
     uint8_t unk1C[0x38 - 0x1c];
-    void* rendererData;      // 38
-    uint8_t unk40;           // 40
-    uint8_t unk41;
+    void* pRendererTexture;      // 38
+    uint8_t DesiredDegradeLevel;           // 40
+    uint8_t SavedDegradeLevel;
     uint8_t option0 : 1;     // 42 bit 0
     uint8_t option1 : 1;     // 42 bit 1
     uint8_t unk42 : 6;
 
     bool HasFlag40() const
     {
-        return ((flags >> 6) & 1) != 0;
+        return ((uiFlags >> 6) & 1) != 0;
     }
 };
 
@@ -470,29 +470,29 @@ void* BSGraphics_Renderer_CreateStreamingTexture(void* renderer, void* vertices,
 
 // src: RTTI (slot 27 of BSShaderResourceManager's vtable); the function's name is not known. Creates the geometry's
 // renderer data from the two buffers it is given, under the geometry's resource state.
-void BSShaderResourceManager_CreateStreamingTexture(BSShaderResourceManager* manager, ShaderResourceCreateGeometry* geometry, void* vertices, void* indices)
+void BSShaderResourceManager_CreateStreamingTexture(BSShaderResourceManager* manager, NiTexture* geometry, void* vertices, void* indices)
 {
-    BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, geometry->unk40);
-    geometry->rendererData = BSGraphics_Renderer_CreateStreamingTexture(&BSGraphics_gRenderer, vertices, geometry->option0, geometry->option1, indices, geometry->HasFlag40());
+    BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, geometry->DesiredDegradeLevel);
+    geometry->pRendererTexture = BSGraphics_Renderer_CreateStreamingTexture(&BSGraphics_gRenderer, vertices, geometry->option0, geometry->option1, indices, geometry->HasFlag40());
     BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, 0);
 }
 }   // namespace ns_BSShaderResourceManager_CreateStreamingTexture
 
 // @f4 0x1428e10d0
 namespace ns_BSShaderResourceManager_ReadStreamingTextureData {
-struct Object
+struct NiTexture
 {
     uint8_t unknown000[0x38];
-    void* item;
+    void* pRendererTexture;
 };
 
 extern unsigned char BSGraphics_gRenderer[];
 
 extern "C" bool BSGraphics_Renderer_ReadStreamingTextureData(void* data, void* item);
 
-bool BSShaderResourceManager_ReadStreamingTextureData(void* context, Object* object)
+bool BSShaderResourceManager_ReadStreamingTextureData(void* context, NiTexture* object)
 {
-    void* item = object->item;
+    void* item = object->pRendererTexture;
     if (item != nullptr)
         return BSGraphics_Renderer_ReadStreamingTextureData(BSGraphics_gRenderer, item);
     return false;
@@ -505,10 +505,10 @@ class BSShaderResourceManager;
 class BSRenderState;
 
 // src: reasoned layout from this function: the geometry (its render data at +0x38, a mode byte at +0x40)
-struct ShaderResourceGeometryView {
+struct NiTexture {
     uint8_t unk00[0x38];
-    void* renderData;   // 38
-    uint8_t mode;       // 40
+    void* pRendererTexture;   // 38
+    uint8_t DesiredDegradeLevel;       // 40
 };
 
 extern BSRenderState BSGraphics_gRenderer;   // the shared render state
@@ -517,11 +517,11 @@ bool BSGraphics_Renderer_CreateStreamingTextureArraySlice(BSRenderState* state, 
 
 // src: RTTI (slot 29 of BSShaderResourceManager's vtable); the function's name is not known. With render data, runs
 // the work under the geometry's mode on the shared render state, then resets the mode; false without render data.
-bool BSShaderResourceManager_CreateStreamingTextureArraySlice(BSShaderResourceManager* manager, ShaderResourceGeometryView* geometry, void* a, void* b, uint32_t c)
+bool BSShaderResourceManager_CreateStreamingTextureArraySlice(BSShaderResourceManager* manager, NiTexture* geometry, void* a, void* b, uint32_t c)
 {
-    void* renderData = geometry->renderData;
+    void* renderData = geometry->pRendererTexture;
     if (renderData) {
-        BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, geometry->mode);
+        BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, geometry->DesiredDegradeLevel);
         bool result = BSGraphics_Renderer_CreateStreamingTextureArraySlice(&BSGraphics_gRenderer, renderData, a, b, c);
         BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, 0);
         return result;
@@ -536,21 +536,21 @@ extern uint8_t BSGraphics_gRenderer[]; // the shared registry
 
 bool BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(void* registry, void* key);
 
-struct BSShaderResourceManager_ReadStreamingTextureDataToArraySlice_Item
+struct NiTexture
 {
     uint8_t unk00[0x38];
-    void*   key; // 0x38
+    void*   pRendererTexture; // 0x38
 };
 
 // Reasoned: looks the item's key up in the shared registry (the owner is not used).
-struct BSShaderResourceManager_ReadStreamingTextureDataToArraySlice_Owner
+struct BSShaderResourceManager
 {
-    bool BSShaderResourceManager_ReadStreamingTextureDataToArraySlice(const BSShaderResourceManager_ReadStreamingTextureDataToArraySlice_Item* item) const;
+    bool BSShaderResourceManager_ReadStreamingTextureDataToArraySlice(const NiTexture* item) const;
 };
 
-bool BSShaderResourceManager_ReadStreamingTextureDataToArraySlice_Owner::BSShaderResourceManager_ReadStreamingTextureDataToArraySlice(const BSShaderResourceManager_ReadStreamingTextureDataToArraySlice_Item* item) const
+bool BSShaderResourceManager::BSShaderResourceManager_ReadStreamingTextureDataToArraySlice(const NiTexture* item) const
 {
-    void* key = item->key;
+    void* key = item->pRendererTexture;
     if (key)
         return BSGraphics_Renderer_ReadStreamingTextureDataToArraySlice(BSGraphics_gRenderer, key);
     return false;
@@ -562,45 +562,45 @@ namespace ns_BSShaderResourceManager_FinishStreamingTexture {
 class BSShaderResourceManager;
 
 // src: reasoned layout from this function: the geometry's renderer data (a byte at +0x3D)
-struct ShaderResourceRendererData {
+struct Texture {
     uint8_t unk00[0x3d];
     uint8_t unk3D;  // 3D
 };
 
 extern char BSGraphics_gRenderer;  // the renderer the data is registered with
 
-void BSGraphics_Renderer_FinishStreamingTexture(void* renderer, ShaderResourceRendererData* data);  // refreshes the renderer data
-bool BSGraphics_Renderer_CanTextureDegrade(void* renderer, ShaderResourceRendererData* data);  // whether the data keeps the bit-6 state
+void BSGraphics_Renderer_FinishStreamingTexture(void* renderer, Texture* data);  // refreshes the renderer data
+bool BSGraphics_Renderer_CanTextureDegrade(void* renderer, Texture* data);  // whether the data keeps the bit-6 state
 
 // src: reasoned layout from this function: a BSGeometry (its flags at +0x18, renderer data at +0x38)
-struct ShaderResourceGeometry {
+struct NiTexture {
     uint8_t unk00[0x18];
-    uint32_t flags;                     // 18
+    uint32_t uiFlags;                     // 18
     uint8_t unk1C[0x38 - 0x1c];
-    ShaderResourceRendererData* data;   // 38
-    uint8_t unk40;                      // 40
+    Texture* pRendererTexture;   // 38
+    uint8_t DesiredDegradeLevel;                      // 40
 
     bool HasFlag40() const
     {
-        return ((flags >> 6) & 1) != 0;
+        return ((uiFlags >> 6) & 1) != 0;
     }
 };
 
 // src: RTTI (slot 31 of BSShaderResourceManager's vtable); the function's name is not known. Refreshes the geometry's
 // renderer data and recomputes the geometry flags that follow from it.
-void BSShaderResourceManager_FinishStreamingTexture(BSShaderResourceManager* manager, ShaderResourceGeometry* geometry)
+void BSShaderResourceManager_FinishStreamingTexture(BSShaderResourceManager* manager, NiTexture* geometry)
 {
-    ShaderResourceRendererData* data = geometry->data;
+    Texture* data = geometry->pRendererTexture;
     if (data) {
         BSGraphics_Renderer_FinishStreamingTexture(&BSGraphics_gRenderer, data);
         if (geometry->HasFlag40() && BSGraphics_Renderer_CanTextureDegrade(&BSGraphics_gRenderer, data)) {
-            geometry->flags |= 0x40;
+            geometry->uiFlags |= 0x40;
         } else {
-            geometry->flags &= ~0x40u;
+            geometry->uiFlags &= ~0x40u;
         }
         uint8_t value = data->unk3D;
-        geometry->flags &= ~0x400u;
-        geometry->unk40 = value;
+        geometry->uiFlags &= ~0x400u;
+        geometry->DesiredDegradeLevel = value;
     }
 }
 }   // namespace ns_BSShaderResourceManager_FinishStreamingTexture
@@ -652,21 +652,21 @@ extern uint8_t BSGraphics_gRenderer[]; // the shared registry
 
 uint32_t BSGraphics_Renderer_GetTextureFormat(void* registry, void* key);
 
-struct BSShaderResourceManager_GetTextureFormat_Item
+struct NiTexture
 {
     uint8_t unk00[0x38];
-    void*   key; // 0x38
+    void*   pRendererTexture; // 0x38
 };
 
 // Reasoned: looks the item's key up in the shared registry (the owner is not used).
-struct BSShaderResourceManager_GetTextureFormat_Owner
+struct BSShaderResourceManager
 {
-    uint32_t BSShaderResourceManager_GetTextureFormat(const BSShaderResourceManager_GetTextureFormat_Item* item) const;
+    uint32_t BSShaderResourceManager_GetTextureFormat(const NiTexture* item) const;
 };
 
-uint32_t BSShaderResourceManager_GetTextureFormat_Owner::BSShaderResourceManager_GetTextureFormat(const BSShaderResourceManager_GetTextureFormat_Item* item) const
+uint32_t BSShaderResourceManager::BSShaderResourceManager_GetTextureFormat(const NiTexture* item) const
 {
-    void* key = item->key;
+    void* key = item->pRendererTexture;
     if (key)
         return BSGraphics_Renderer_GetTextureFormat(BSGraphics_gRenderer, key);
     return 0;
@@ -680,7 +680,7 @@ struct BSShaderResourceManager;
 
 // Holder object referenced by a resource entry. Only the level byte is named; the other fields are unnamed
 // scalars that keep the members in place.
-struct ShaderResourceHolder {
+struct Texture {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -694,52 +694,52 @@ struct ShaderResourceHolder {
 };
 
 // Resource entry passed by the caller. Its flags word carries a one-shot marker that is consumed here.
-struct ShaderResourceEntry {
+struct NiTexture {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t flags;
+    uint64_t m_kName;
+    uint32_t uiFlags;
     uint32_t unk1c;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    ShaderResourceHolder* holder;
-    uint8_t requestedLevel;
+    uint64_t m_pkPrev;
+    uint64_t m_pkNext;
+    uint64_t spStream;
+    Texture* pRendererTexture;
+    uint8_t DesiredDegradeLevel;
 };
 
 // Global spin lock that guards the holder switch.
 extern BSSpinLock BSGraphics_gRenderer;
 
 // Placeholder callees (names not known yet); their parameter types are inferred from the uses below.
-bool BSGraphics_Renderer_TextureUpgrade(BSSpinLock* lock, ShaderResourceHolder* holder, uint32_t wanted, bool keep,
-                   ShaderResourceHolder** replacement);
-void BSGraphics_Renderer_DecRef_Texture(BSSpinLock* lock, ShaderResourceHolder* holder);
-ShaderResourceHolder* BSGraphics_Renderer_TextureDegrade(BSSpinLock* lock, ShaderResourceHolder* holder, uint32_t wanted, bool keep);
+bool BSGraphics_Renderer_TextureUpgrade(BSSpinLock* lock, Texture* holder, uint32_t wanted, bool keep,
+                   Texture** replacement);
+void BSGraphics_Renderer_DecRef_Texture(BSSpinLock* lock, Texture* holder);
+Texture* BSGraphics_Renderer_TextureDegrade(BSSpinLock* lock, Texture* holder, uint32_t wanted, bool keep);
 
-bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceManager* self, ShaderResourceEntry* entry, uint32_t* outLevel) {
+bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceManager* self, NiTexture* entry, uint32_t* outLevel) {
     uint32_t* out = outLevel;
-    ShaderResourceHolder* holder = entry->holder;
-    uint8_t wanted = entry->requestedLevel;
+    Texture* holder = entry->pRendererTexture;
+    uint8_t wanted = entry->DesiredDegradeLevel;
     uint32_t level = holder->level;
     bool result;
     if (level > wanted) {
-        ShaderResourceHolder* replacement = nullptr;
-        result = BSGraphics_Renderer_TextureUpgrade(&BSGraphics_gRenderer, holder, wanted, (entry->flags >> 7) & 1, &replacement);
-        entry->flags &= ~0x80u;
+        Texture* replacement = nullptr;
+        result = BSGraphics_Renderer_TextureUpgrade(&BSGraphics_gRenderer, holder, wanted, (entry->uiFlags >> 7) & 1, &replacement);
+        entry->uiFlags &= ~0x80u;
         if (replacement != holder) {
-            entry->holder = replacement;
+            entry->pRendererTexture = replacement;
             BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, holder);
         }
         if (!result) {
-            entry->flags &= ~0x10u;
+            entry->uiFlags &= ~0x10u;
         }
     } else if (level < wanted) {
-        ShaderResourceHolder* replacement = BSGraphics_Renderer_TextureDegrade(&BSGraphics_gRenderer, holder, wanted, false);
+        Texture* replacement = BSGraphics_Renderer_TextureDegrade(&BSGraphics_gRenderer, holder, wanted, false);
         if (replacement != holder) {
-            entry->holder = replacement;
+            entry->pRendererTexture = replacement;
             BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, holder);
         }
-        entry->flags &= ~0x10u;
+        entry->uiFlags &= ~0x10u;
         result = true;
     } else {
         result = false;
@@ -769,16 +769,16 @@ struct ShaderResource
     ShaderEntry* registryEntry;
 };
 
-struct ResourceBinaryStream
+struct BSResourceNiBinaryStream
 {
     std::aligned_storage<0x30, 8>::type streamState;
 };
 
 extern ShaderRegistry BSGraphics_gRenderer;
 
-void BSResourceNiBinaryStream_ctor_BSTSmartPointer(ResourceBinaryStream* stream, const StreamRef& source, bool read, bool buffered);
-void BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(ShaderRegistry* registry, ShaderEntry* entry, ResourceBinaryStream* stream);
-void BSResourceNiBinaryStream_dtor(ResourceBinaryStream* stream);
+void BSResourceNiBinaryStream_ctor_BSTSmartPointer(BSResourceNiBinaryStream* stream, const StreamRef& source, bool read, bool buffered);
+void BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(ShaderRegistry* registry, ShaderEntry* entry, BSResourceNiBinaryStream* stream);
+void BSResourceNiBinaryStream_dtor(BSResourceNiBinaryStream* stream);
 
 struct ShaderResourceManager;
 
@@ -787,7 +787,7 @@ void BSShaderResourceManager_LoadUpgradeTextureData(ShaderResourceManager*, Shad
     const StreamRef& source = resource->backingStream;
     if (source.stream)
     {
-        ResourceBinaryStream stream;
+        BSResourceNiBinaryStream stream;
         BSResourceNiBinaryStream_ctor_BSTSmartPointer(&stream, source, true, false);
         BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(&BSGraphics_gRenderer, resource->registryEntry, &stream);
         BSResourceNiBinaryStream_dtor(&stream);

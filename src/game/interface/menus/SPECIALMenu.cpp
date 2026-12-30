@@ -141,19 +141,19 @@ BSTEventSource_140bb86e0* GetEventSource_140bb86e0()
 namespace ns_SPECIALMenu_OnButtonEventRelease {
 struct BSStringPoolEntry_140bb8c10;
 
-struct BSFixedString_140bb8c10 {
+struct BSFixedString {
     BSStringPoolEntry_140bb8c10* pData;
 };
 
-struct SPECIALMenu_140bb8c10 {
+struct SPECIALMenu {
     uint64_t pad00[4];
-    void* objectInterface;
-    uint32_t flags;
+    void* MenuObj_pObjectInterface;
+    uint32_t MenuObj_Type;
     uint32_t pad2C;
-    void* movieRoot;
+    void* MenuObj_mValue;
 };
 
-struct GFxValue_140bb8c10 {
+struct Value {
     void* object;
     uint32_t type;
     uint32_t pad0C;
@@ -163,9 +163,9 @@ struct GFxValue_140bb8c10 {
     } data;
 };
 
-extern BSFixedString_140bb8c10 UserEvents_QYButton_YButtonStr;
+extern BSFixedString UserEvents_QYButton_YButtonStr;
 extern uint32_t UserEvents_QYButton_local_static_guard;
-extern BSFixedString_140bb8c10 UserEvents_QXButton_XButtonStr;
+extern BSFixedString UserEvents_QXButton_XButtonStr;
 extern uint32_t UserEvents_QXButton_local_static_guard;
 extern uint8_t atexit_UserEvents_QYButton_YButtonStr;
 extern uint8_t atexit_UserEvents_QXButton_XButtonStr;
@@ -174,23 +174,23 @@ extern const char str_YButton[];
 extern const char str_XButton[];
 extern const char str_IncrementPoints[];
 
-extern "C" BSFixedString_140bb8c10* BSFixedString_ctor_char(BSFixedString_140bb8c10* str, const char* text);
+extern "C" BSFixedString* BSFixedString_ctor_char(BSFixedString* str, const char* text);
 extern "C" void atexit_atonexit(void* obj);
-extern "C" bool Scaleform_GFx_Value_ObjectInterface_GetMember(void* objectInterface, void* movieRoot, const char* name, GFxValue_140bb8c10* value, bool isDisplay);
-extern "C" void SPECIALMenu_ConfirmReset(SPECIALMenu_140bb8c10* menu);
-extern "C" void SPECIALMenu_TryAccept(SPECIALMenu_140bb8c10* menu);
-extern "C" const BSFixedString_140bb8c10* UserEvents_QAccept();
-extern "C" const BSFixedString_140bb8c10* UserEvents_QCancel();
-extern "C" bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* objectInterface, void* movieRoot, GFxValue_140bb8c10* result, const char* name, const GFxValue_140bb8c10* args, uint64_t count, bool isDisplay);
-extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* object, GFxValue_140bb8c10* value, void* data);
+extern "C" bool Scaleform_GFx_Value_ObjectInterface_GetMember(void* objectInterface, void* movieRoot, const char* name, Value* value, bool isDisplay);
+extern "C" void SPECIALMenu_ConfirmReset(SPECIALMenu* menu);
+extern "C" void SPECIALMenu_TryAccept(SPECIALMenu* menu);
+extern "C" const BSFixedString* UserEvents_QAccept();
+extern "C" const BSFixedString* UserEvents_QCancel();
+extern "C" bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* objectInterface, void* movieRoot, Value* result, const char* name, const Value* args, uint64_t count, bool isDisplay);
+extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* object, Value* value, void* data);
 
-bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu_140bb8c10* menu, const BSFixedString_140bb8c10* button)
+bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString* button)
 {
     bool handled = true;
-    GFxValue_140bb8c10 value;
+    Value value;
     value.object = 0;
     value.type = 0;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(menu->objectInterface, menu->movieRoot, str_editingName, &value, (menu->flags & 0x8F) == 0xA);
+    Scaleform_GFx_Value_ObjectInterface_GetMember(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, str_editingName, &value, (menu->MenuObj_Type & 0x8F) == 0xA);
 
     if (!(UserEvents_QYButton_local_static_guard & 1)) {
         UserEvents_QYButton_local_static_guard |= 1;
@@ -211,10 +211,10 @@ bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu_140bb8c10* menu, const BSFixed
                 SPECIALMenu_TryAccept(menu);
         } else if (button->pData == UserEvents_QAccept()->pData) {
             if (!value.data.boolean)
-                Scaleform_GFx_Value_ObjectInterface_Invoke(menu->objectInterface, menu->movieRoot, 0, str_IncrementPoints, 0, 0, (menu->flags & 0x8F) == 0xA);
+                Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, str_IncrementPoints, 0, 0, (menu->MenuObj_Type & 0x8F) == 0xA);
         } else if (button->pData == UserEvents_QCancel()->pData) {
             if (!value.data.boolean)
-                Scaleform_GFx_Value_ObjectInterface_Invoke(menu->objectInterface, menu->movieRoot, 0, "DecrementPoints", 0, 0, (menu->flags & 0x8F) == 0xA);
+                Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, "DecrementPoints", 0, 0, (menu->MenuObj_Type & 0x8F) == 0xA);
         } else {
             handled = false;
         }
@@ -851,9 +851,9 @@ struct FullName { FullNameMethods* methods; };
 struct ActorBase { unsigned char actorBaseData[0x120]; FullName name; };
 ActorBase* Actor_GetNPC(Player*);
 ActorValues* BSTSingletonImplicit_ActorValue_QInstance();
-struct SpecialMenu { unsigned char menuBase[0xe8]; MovieValue entries; };
+struct SPECIALMenu { unsigned char menuBase[0xe8]; MovieValue entries; };
 
-void SPECIALMenu_UpdateMenu(SpecialMenu* menu) {
+void SPECIALMenu_UpdateMenu(SPECIALMenu* menu) {
     if (menu->entries.Type() != MovieValue::Array) return;
     MovieValue entry, value;
     menu->entries.At(0, entry);
@@ -916,10 +916,10 @@ void SPECIALMenu_UpdateMenu(SpecialMenu* menu) {
 
 // @f4 0x140bba170
 namespace ns_SPECIALMenu_PlayPerkSound {
-struct Object;
+struct SPECIALMenu;
 struct Object2;
 
-struct Object
+struct SPECIALMenu
 {
     uint8_t pad0[0x108];
     unsigned char m108; // +0x108
@@ -937,7 +937,7 @@ void BSSoundHandle_Stop(void*);
 void* BSAudioManager_QInstance();
 void BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 
-void SPECIALMenu_PlayPerkSound(Object* __restrict apArg1, void* apArg2)
+void SPECIALMenu_PlayPerkSound(SPECIALMenu* __restrict apArg1, void* apArg2)
 {
     Object2* result = (Object2*)(BGSAudio_GetSoundDescriptor_char(apArg2, apArg2));
     BSSoundHandle_Stop(&apArg1->m108);

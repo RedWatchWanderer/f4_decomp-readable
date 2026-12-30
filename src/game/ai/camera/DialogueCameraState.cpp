@@ -446,7 +446,7 @@ void DialogueCameraState::End()
 
 // @f4 0x14083a700
 namespace ns_DialogueCameraState_ShouldHandleEvent {
-struct Object;
+struct InputEvent;
 struct Object2;
 struct Object3;
 struct Object4;
@@ -454,7 +454,7 @@ struct Object5;
 struct Object6;
 struct Object7;
 
-struct Object
+struct InputEvent
 {
     virtual void vf0();
     virtual void vf1();
@@ -505,7 +505,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QBack_BackStr();
 void atexit_UserEvents_QForward_ForwardStr();
 
-bool DialogueCameraState_ShouldHandleEvent(void* apArg1, Object* apArg2)
+bool DialogueCameraState_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
 {
     if ((UserEvents_QForward_local_static_guard & 1) == 0)
     {
@@ -567,10 +567,10 @@ bool DialogueCameraState_ShouldHandleEvent(void* apArg1, Object* apArg2)
 
 // @f4 0x14083abc0
 namespace ns_DialogueCameraState_HandleEvent_MouseMoveEvent {
-struct DialogueCameraInput {
+struct MouseMoveEvent {
     char unknown[0x38];
-    int horizontal;
-    int vertical;
+    int iMouseInputX;
+    int iMouseInputY;
 };
 
 struct DialogueCameraManager;
@@ -583,16 +583,16 @@ struct DialogueCameraState {
     char unknown[0x218];
     bool acceptInput;
 
-    void HandleEvent(const DialogueCameraInput* input);
+    void HandleEvent(const MouseMoveEvent* input);
     void UpdatePlayerInput();
 };
 
-void DialogueCameraState::HandleEvent(const DialogueCameraInput* input)
+void DialogueCameraState::HandleEvent(const MouseMoveEvent* input)
 {
     if (input && acceptInput) {
         const float threshold = fDialogueCameraMouseMoveExit_uValue_str;
-        if (static_cast<float>(abs(input->horizontal)) > threshold ||
-            static_cast<float>(abs(input->vertical)) > threshold) {
+        if (static_cast<float>(abs(input->iMouseInputX)) > threshold ||
+            static_cast<float>(abs(input->iMouseInputY)) > threshold) {
             PlayerCharacter_StopDialogueCamera(pPlayer_2, true, false);
         } else {
             UpdatePlayerInput();
@@ -620,19 +620,19 @@ void PositionedObject::DialogueCameraState_GetTranslation(NiPoint3* out) const
 // @f4 0x14083b070
 namespace ns_DialogueCameraState_SetCameraRotation {
 // src: reasoned name. The fields this function touches.
-struct Record {
+struct DialogueCameraState {
     char unk0[0x1f4];
-    float x;  // 1f4
-    float y;  // 1f8
-    float z;  // 1fc
+    float CamRotation_x;  // 1f4
+    float CamRotation_y;  // 1f8
+    float CamRotation_z;  // 1fc
 };
 
 // src: reasoned name. Stores the three floats at +0x1f4.
-void DialogueCameraState_SetCameraRotation(Record* record, float x, float y, float z)
+void DialogueCameraState_SetCameraRotation(DialogueCameraState* record, float x, float y, float z)
 {
-    record->x = x;
-    record->y = y;
-    record->z = z;
+    record->CamRotation_x = x;
+    record->CamRotation_y = y;
+    record->CamRotation_z = z;
 }
 }   // namespace ns_DialogueCameraState_SetCameraRotation
 
@@ -697,18 +697,18 @@ void DialogueCameraState_SetCameraTarget(ReferenceHolder180* holder, HandleTarge
 // @f4 0x14083b110
 namespace ns_DialogueCameraState_SetPlayOpening {
 // src: reasoned name. The fields this function touches.
-struct Record {
+struct DialogueCameraState {
     char unk0[0x219];
-    bool flag;  // 219
+    bool bPlayOpening;  // 219
 };
 
 extern bool bDialgoueCameraPlayShootCameras_uValue_str;  // whether the flag may change
 
 // src: reasoned name. Stores the flag at +0x219 while bDialgoueCameraPlayShootCameras_uValue_str allows it.
-void DialogueCameraState_SetPlayOpening(Record* record, bool flag)
+void DialogueCameraState_SetPlayOpening(DialogueCameraState* record, bool flag)
 {
     if (bDialgoueCameraPlayShootCameras_uValue_str) {
-        record->flag = flag;
+        record->bPlayOpening = flag;
     }
 }
 }   // namespace ns_DialogueCameraState_SetPlayOpening
@@ -1353,7 +1353,7 @@ void DialogueCameraState::SetCameraLocationAndTarget(
 namespace ns_DialogueCameraState_UseNextCamera {
 
 
-enum CameraAction : int32_t {};
+enum CAMERA_SHOT_DATA : int32_t {};
 
 class BGSCameraShot {
 public:
@@ -1365,7 +1365,7 @@ public:
     };
 
     uint8_t formFields[0x60];
-    CameraAction action;
+    CAMERA_SHOT_DATA action;
     uint8_t shotFields[0x8];
     uint32_t flags;
     uint8_t timingFields[0x10];
@@ -1417,8 +1417,8 @@ private:
     TESObjectREFR* conditionSubject;
     uint8_t dialogueFields[0x28];
     BGSCameraPath* cameraPath;
-    CameraAction previousAction;
-    CameraAction action;
+    CAMERA_SHOT_DATA previousAction;
+    CAMERA_SHOT_DATA action;
 };
 
 // src: shared symbol map
@@ -1430,7 +1430,7 @@ bool DialogueCameraState::UseNextCamera()
     }
 
     CameraShotList* head = cameraList;
-    const CameraAction shotAction = action;
+    const CAMERA_SHOT_DATA shotAction = action;
     BGSCameraShot* lastShot = previousShots[shotAction];
     CameraShotList* entry = head;
     BGSCameraShot* nextShot = nullptr;
@@ -1815,28 +1815,28 @@ namespace ns_DialogueCameraState_ClearCurrentCamera {
 class ReleasedTarget;
 
 // src: reasoned name. An object with a target at +0x148 and the fields cleared with it.
-struct TargetCarrier {
+struct DialogueCameraState {
     char unk000[0x138];
     void* targetData;          // 138
-    void* targetExtra;         // 140
-    ReleasedTarget* target;    // 148
+    void* pCameraList;         // 140
+    ReleasedTarget* pCamera;    // 148
     char unk150[0x78];
-    void* cachedTarget;        // 1C8
+    void* pCameraPath;        // 1C8
 };
 
 void BGSCameraShot_FreeCamera(ReleasedTarget* target);  // lets the target go
 
 // src: reasoned name. Lets the target go and clears it with its data; a full reset also clears the extra fields.
-void DialogueCameraState_ClearCurrentCamera(TargetCarrier* carrier, bool full)
+void DialogueCameraState_ClearCurrentCamera(DialogueCameraState* carrier, bool full)
 {
-    if (carrier->target) {
-        BGSCameraShot_FreeCamera(carrier->target);
+    if (carrier->pCamera) {
+        BGSCameraShot_FreeCamera(carrier->pCamera);
     }
-    carrier->target = 0;
+    carrier->pCamera = 0;
     carrier->targetData = 0;
     if (full) {
-        carrier->cachedTarget = 0;
-        carrier->targetExtra = 0;
+        carrier->pCameraPath = 0;
+        carrier->pCameraList = 0;
     }
 }
 }   // namespace ns_DialogueCameraState_ClearCurrentCamera
@@ -2008,7 +2008,7 @@ void Owner::DialogueCameraState_StartCameraImagespaceMod(void* arg)
 // @f4 0x14083c380
 namespace ns_DialogueCameraState_UpdatePlayerInput {
 // src: reasoned name
-struct Vec3 {
+struct NiPoint3 {
     float x;   // 0x00
     float y;   // 0x04
     float z;   // 0x08
@@ -2025,7 +2025,7 @@ struct Actor {
     float z;          // 0x214
 };
 
-extern "C" Vec3* Actor_GetLocationOnActor(void* apObject);
+extern "C" NiPoint3* Actor_GetLocationOnActor(void* apObject);
 extern "C" void PlayerCharacter_StopDialogueCamera(void* apObject, bool aFirst, bool aSecond);
 extern "C" void* pPlayer_2;
 extern "C" unsigned char bPlayerInputThisFrame;
@@ -2042,7 +2042,7 @@ inline float Abs(float value)
 // src: reasoned name
 void DialogueCameraState_UpdatePlayerInput(Actor* self)
 {
-    Vec3* pTarget = Actor_GetLocationOnActor(pPlayer_2);
+    NiPoint3* pTarget = Actor_GetLocationOnActor(pPlayer_2);
     float dx = self->x - pTarget->x;
     float dy = self->y - pTarget->y;
     float dz = self->z - pTarget->z;
@@ -2117,7 +2117,7 @@ uint32_t SlotSixVisitor::DialogueCameraState_lambda_d4b35411_operator_call(SlotS
 // @f4 0x14083cef0
 namespace ns_DialogueCameraState_lambda_d4b35411_helper_func_cdecl {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class SlotSixObject {
+class BGSBaseAlias {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -2130,7 +2130,7 @@ public:
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t DialogueCameraState_lambda_d4b35411_helper_func_cdecl(SlotSixObject* object)
+uint32_t DialogueCameraState_lambda_d4b35411_helper_func_cdecl(BGSBaseAlias* object)
 {
     if (object) {
         object->Slot06();
@@ -2328,7 +2328,7 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void* ThirdPersonState_vftable;
 extern "C" void* BSInputEventUser_vftable;
 
-struct RefCounted {
+struct NiAVObject {
     void** vtable;
     volatile long refCount;
 };
@@ -2338,16 +2338,16 @@ struct ThirdPersonState {
     uint8_t unk08[0xC0];
     void* AnimatedBoneName_pData;
     uint8_t unkD0[0x10];
-    RefCounted* spAnimatedBone_m_pObject;
+    NiAVObject* spAnimatedBone_m_pObject;
 };
 
 extern "C" void ThirdPersonState_dtor(ThirdPersonState* self)
 {
     self->vtable = &ThirdPersonState_vftable;
-    RefCounted* ref = self->spAnimatedBone_m_pObject;
+    NiAVObject* ref = self->spAnimatedBone_m_pObject;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            reinterpret_cast<void(*)(RefCounted*)>(ref->vtable[1])(ref);
+            reinterpret_cast<void(*)(NiAVObject*)>(ref->vtable[1])(ref);
         }
     }
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0xC8);
@@ -2423,23 +2423,23 @@ void* DialogueCameraState_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14083d3a0
 namespace ns_ThirdPersonState_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct ThirdPersonState;
+struct NiAVObject;
 
-struct Object
+struct ThirdPersonState
 {
     void* m0; // +0x0
     uint8_t pad8[0xc0];
     unsigned char mc8; // +0xc8
     uint8_t padc9[0x17];
-    Object2* me0; // +0xe0
+    NiAVObject* spAnimatedBone; // +0xe0
 };
 
-struct Object2
+struct NiAVObject
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -2451,13 +2451,13 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-void* ThirdPersonState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ThirdPersonState_scalar_deleting_dtor(ThirdPersonState* apArg1, int apArg2)
 {
     apArg1->m0 = ThirdPersonState_vftable;
-    if (apArg1->me0 != 0)
+    if (apArg1->spAnimatedBone != 0)
     {
-        Object2* value = apArg1->me0;
-        if (_InterlockedDecrement((long*)&apArg1->me0->m8) == 0)
+        NiAVObject* value = apArg1->spAnimatedBone;
+        if (_InterlockedDecrement((long*)&apArg1->spAnimatedBone->m_uiRefCount) == 0)
         {
             value->vf1(apArg2);
         }

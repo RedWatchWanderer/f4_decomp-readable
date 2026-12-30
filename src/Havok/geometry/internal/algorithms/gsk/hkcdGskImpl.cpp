@@ -402,7 +402,7 @@ struct hkVector4f
 
 struct hkcdConvexPenetrationUtil;
 
-struct Solver
+struct ShapeInterface
 {
     virtual void unknown000();
     virtual void unknown008(uint64_t second, const hkVector4f& point,
@@ -414,7 +414,7 @@ struct Solver
 struct hkcdConvexPenetrationUtil
 {
     uint8_t unknown000[0x50];
-    Solver* m_shapeInterface_m_storage;
+    ShapeInterface* m_shapeInterface_m_storage;
     uint8_t unknown058[0x18];
     uint64_t m_shapeA_m_storage;
     uint64_t m_shapeB_m_storage;
@@ -1616,15 +1616,15 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::patchInBoundaryToPointOfViewExp
 
 // @f4 0x141801c80
 namespace ns_hkcdCvxCvxDistByHeuristicSamplingSample_performSample {
-class Quad
+class hkVector4f
 {
 public:
-    void operator=(const Quad& v) { m_quad = v.m_quad; }
+    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
     __m128 m_quad;
 };
 
-class SupportPoint : public Quad
+class hkcdVertex : public hkVector4f
 {
 };
 
@@ -1634,27 +1634,27 @@ class ShapeInterface
 {
 public:
     virtual void unk00() const = 0;
-    virtual void unk08(const void* shapeA, const Quad& directionA, const void* shapeB,
-                                       const Transform& aTb, SupportPoint& vertexAinA,
-                                       SupportPoint& vertexBinB, Quad& vertexBinA) const = 0;
+    virtual void unk08(const void* shapeA, const hkVector4f& directionA, const void* shapeB,
+                                       const Transform& aTb, hkcdVertex& vertexAinA,
+                                       hkcdVertex& vertexBinB, hkVector4f& vertexBinA) const = 0;
 };
 
-struct Sample
+struct hkcdCvxCvxDistByHeuristicSamplingSample
 {
-    SupportPoint m_vertexAinA;
-    SupportPoint m_vertexBinB;
-    Quad m_separatingNormalA;
+    hkcdVertex m_vertexAinA;
+    hkcdVertex m_vertexBinB;
+    hkVector4f m_separatingNormalA;
 };
 
 // src: PC_PDB_2019 0x141801c80
-void hkcdCvxCvxDistByHeuristicSamplingSample_performSample(Sample* self, const ShapeInterface* shapeInterface, const void* shapeA,
-                   const void* shapeB, const Transform& aTb, const Quad& direction)
+void hkcdCvxCvxDistByHeuristicSamplingSample_performSample(hkcdCvxCvxDistByHeuristicSamplingSample* self, const ShapeInterface* shapeInterface, const void* shapeA,
+                   const void* shapeB, const Transform& aTb, const hkVector4f& direction)
 {
-    Quad negDir;
+    hkVector4f negDir;
     negDir.m_quad = _mm_xor_ps(direction.m_quad, _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0)));
-    SupportPoint vertexAinA;
-    SupportPoint vertexBinB;
-    Quad vertexBinA;
+    hkcdVertex vertexAinA;
+    hkcdVertex vertexBinB;
+    hkVector4f vertexBinA;
     shapeInterface->unk08(shapeA, negDir, shapeB, aTb, vertexAinA, vertexBinB, vertexBinA);
     __m128 diffInA = _mm_sub_ps(vertexAinA.m_quad, vertexBinA.m_quad);
     __m128 x2 = _mm_mul_ps(diffInA, direction.m_quad);

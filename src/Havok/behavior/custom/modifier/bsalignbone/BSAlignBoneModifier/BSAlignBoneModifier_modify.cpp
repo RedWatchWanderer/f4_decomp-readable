@@ -89,10 +89,10 @@ public:
     hkArray<float, hkContainerHeapAllocator> m_floatSlots;    // 0x58
 };
 
-struct HkbCharacterRig
+struct hkbCharacterSetup
 {
     uint8_t unknown000[0x20];
-    const hkaSkeleton* unknown020; // 0x20
+    const hkaSkeleton* m_animationSkeleton; // 0x20
 };
 
 // src: PDB 1.10.155 (hkbCharacter member at 0x78; the rest of its layout is unproven here)
@@ -100,7 +100,7 @@ class hkbCharacter
 {
 public:
     uint8_t unknown000[0x78];
-    HkbCharacterRig* m_setup_m_pntr; // 0x78
+    hkbCharacterSetup* m_setup_m_pntr; // 0x78
 };
 
 // src: PDB 1.10.155 (hkaPose layout and method signatures); constructor and model-space
@@ -343,7 +343,7 @@ void BSAlignBoneModifier::modify(const hkbContext& context, hkbGeneratorOutput& 
     }
     hkTimeFunctionHelper timerHelper;
 
-    const hkaSkeleton* skeleton = context.m_character->m_setup_m_pntr->unknown020;
+    const hkaSkeleton* skeleton = context.m_character->m_setup_m_pntr->m_animationSkeleton;
     if (!skeleton)
     {
         return;

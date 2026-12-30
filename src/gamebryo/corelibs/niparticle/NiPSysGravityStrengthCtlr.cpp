@@ -272,29 +272,29 @@ const NiRTTI* NiPSysGravityStrengthCtlr::GetRTTI() const
 
 // @f4 0x141c738a0
 namespace ns_NiPSysGravityModifier_GetStrength {
-struct Self {
+struct NiPSysGravityModifier {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
-    float value;
+    float m_fStrength;
 };
 
 // src: reasoned - float accessor at offset 0x48
-float NiPSysGravityModifier_GetStrength(Self* self)
+float NiPSysGravityModifier_GetStrength(NiPSysGravityModifier* self)
 {
-    return self->value;
+    return self->m_fStrength;
 }
 }   // namespace ns_NiPSysGravityModifier_GetStrength
 
 // @f4 0x141c738b0
 namespace ns_NiPSysGravityModifier_SetStrength {
-struct Self {
+struct NiPSysGravityModifier {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
-    float value;
+    float m_fStrength;
 };
 
 // src: reasoned - float accessor at offset 0x48
-void NiPSysGravityModifier_SetStrength(Self* self, float value)
+void NiPSysGravityModifier_SetStrength(NiPSysGravityModifier* self, float value)
 {
-    self->value = value;
+    self->m_fStrength = value;
 }
 }   // namespace ns_NiPSysGravityModifier_SetStrength
 

@@ -122,15 +122,15 @@ hkbAttachmentModifier::hkbAttachmentModifier()
 
 // @f4 0x141ecaff0
 namespace ns_hkbAttachmentModifier_activate {
-struct Object;
+struct hkbAttachmentModifier;
 
-struct Object
+struct hkbAttachmentModifier
 {
     uint8_t pad0[0xb8];
-    void* mb8; // +0xb8
+    void* m_attacheeRB; // +0xb8
     uint8_t padc0[0x4];
-    int mc4; // +0xc4
-    void* mc8; // +0xc8
+    int m_oldFilterInfo; // +0xc4
+    void* m_attachment; // +0xc8
 };
 
 static inline void HkRemoveReference(void* p)
@@ -152,15 +152,15 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-int hkbAttachmentModifier_activate(Object* apArg1)
+int hkbAttachmentModifier_activate(hkbAttachmentModifier* apArg1)
 {
-    if (apArg1->mb8 != 0)
+    if (apArg1->m_attacheeRB != 0)
     {
-        HkRemoveReference(apArg1->mb8);
+        HkRemoveReference(apArg1->m_attacheeRB);
     }
-    apArg1->mb8 = 0;
-    apArg1->mc4 = 0;
-    apArg1->mc8 = 0;
+    apArg1->m_attacheeRB = 0;
+    apArg1->m_oldFilterInfo = 0;
+    apArg1->m_attachment = 0;
     return 0;
 }
 }   // namespace ns_hkbAttachmentModifier_activate
@@ -744,13 +744,13 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ecbc50
 namespace ns_hkbAttachmentModifier_sendEventToCharacter {
-struct Object;
+struct hkbEventProperty;
 
-struct Object
+struct hkbEventProperty
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
+    void* m_payload; // +0x8
 };
 
 struct StackObj20
@@ -763,12 +763,12 @@ struct StackObj20
 
 void hkbContext_sendEventToCharacter(void*, void*, void*, void*);
 
-void hkbAttachmentModifier_sendEventToCharacter(void* apArg1, void* apArg2, Object* apArg3, void* apArg4, void* apArg5)
+void hkbAttachmentModifier_sendEventToCharacter(void* apArg1, void* apArg2, hkbEventProperty* apArg3, void* apArg4, void* apArg5)
 {
     StackObj20 tmp;
     if (apArg3->m0 != -1 && apArg5 != 0)
     {
-        void* value = apArg3->m8;
+        void* value = apArg3->m_payload;
         tmp.m0 = apArg3->m0;
         tmp.m10 = 0;
         tmp.m8 = value;

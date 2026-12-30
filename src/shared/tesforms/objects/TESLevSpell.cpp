@@ -83,7 +83,7 @@ extern "C" TESLevSpell* TESLevSpell_ctor(TESLevSpell* self)
 
 // @f4 0x14031e2b0
 namespace ns_TESLevSpell_dtor {
-struct Object
+struct TESLevSpell
 {
 	void** pVtable;
 	char pad08[0x60];
@@ -91,11 +91,11 @@ struct Object
 };
 extern void* TESLevSpell_vftable_TESBoundObject[];
 extern void* TESLevSpell_vftable_TESLeveledList[];
-void TESForm_ClearData(Object* apThis);
+void TESForm_ClearData(TESLevSpell* apThis);
 void TESLeveledList_dtor(void* apThis);
-void TESBoundObject_dtor(Object* apThis);
+void TESBoundObject_dtor(TESLevSpell* apThis);
 
-void TESLevSpell_dtor(Object* apThis)
+void TESLevSpell_dtor(TESLevSpell* apThis)
 {
 	apThis->pVtable = TESLevSpell_vftable_TESBoundObject;
 	apThis->pVtable68 = TESLevSpell_vftable_TESLeveledList;

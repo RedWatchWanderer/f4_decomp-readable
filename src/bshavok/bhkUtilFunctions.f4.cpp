@@ -436,14 +436,14 @@ public:
 void NiTransform_MakeIdentity(NiTransform* transform);
 
 // The scene object; its world transform sits at 0x70.  src: modding community (NiAVObject::world)
-class Unknown_Node {
+class NiNode {
 public:
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -452,17 +452,17 @@ public:
     void* unk58;
     void* unk60;
     void* unk68;
-    NiTransform world;
+    NiTransform m_kWorld;
 };
 
-class Unknown {
+class NiAVObject {
 public:
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    Unknown_Node* node;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    NiNode* m_pkParent;
 };
 
 class Unknown_Data;
@@ -470,9 +470,9 @@ void hknpBSWorld_unmarkForRead(Unknown_Data* data);
 void hknpBSWorld_unmarkForWrite(Unknown_Data* data);
 
 // Owns a data block until it is released; the state picks how it is released (2: nothing held).
-class Unknown_Holder {
+class bhkAutoWorldMark {
 public:
-    Unknown_Holder(Unknown_Holder* other) : data(nullptr), state(2)
+    bhkAutoWorldMark(bhkAutoWorldMark* other) : data(nullptr), state(2)
     {
         if (other && other->data) {
             data = other->data;
@@ -481,7 +481,7 @@ public:
             other->state = 2;
         }
     }
-    ~Unknown_Holder()
+    ~bhkAutoWorldMark()
     {
         if (data) {
             if (state == 0) {
@@ -496,15 +496,15 @@ public:
     int state;
 };
 
-void TraverseScenegraphUpdateBodyVelocities(Unknown* object, NiTransform* transform, Unknown_Holder* holder);
+void TraverseScenegraphUpdateBodyVelocities(NiAVObject* object, NiTransform* transform, bhkAutoWorldMark* holder);
 
 // Hands the object, its node's world transform (identity without a node) and the held data on.
-void bhkUtilFunctions_UpdateBodyVelocities(Unknown* object, Unknown_Holder* source)
+void bhkUtilFunctions_UpdateBodyVelocities(NiAVObject* object, bhkAutoWorldMark* source)
 {
-    Unknown_Holder holder(source);
+    bhkAutoWorldMark holder(source);
     NiTransform transform;
-    if (object && object->node) {
-        transform = object->node->world;
+    if (object && object->m_pkParent) {
+        transform = object->m_pkParent->m_kWorld;
     } else {
         NiTransform_MakeIdentity(&transform);
     }

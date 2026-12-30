@@ -106,7 +106,7 @@ public:
     void Set(const CombatBlackboardKey<T>& key, const T& value) throw();
 };
 
-struct ActorCombat
+struct CombatController
 {
     char pad[0x58];
     CombatBlackboard* pCombatBlackboard;
@@ -118,7 +118,7 @@ public:
     ActorHandle GetActorHandle() throw();
 
     char pad[0x328];
-    ActorCombat* combat;        // 0x328
+    CombatController* combat;        // 0x328
 };
 
 extern CombatBlackboardKey<CombatSuppressiveFireBehavior*> CombatSuppressiveFireBehaviorKey;
@@ -144,7 +144,7 @@ public:
 CombatSuppressiveFireBehavior::CombatSuppressiveFireBehavior(Actor* apSuppressor, Actor* apRequester, const NiPoint3& arThreatLocation, TYPE aeType, CombatFlagsT<int> aFlags)
     : tx(arThreatLocation.x), ty(arThreatLocation.y), tz(arThreatLocation.z), hSuppressor(apSuppressor->GetActorHandle()), hRequester(apRequester->GetActorHandle()), eType(aeType), Flags(aFlags)
 {
-    ActorCombat* combat = apSuppressor->combat;
+    CombatController* combat = apSuppressor->combat;
     if (combat)
         combat->pCombatBlackboard->Set<CombatSuppressiveFireBehavior*>(CombatSuppressiveFireBehaviorKey, this);
     if (apSuppressor == apRequester)
@@ -178,16 +178,16 @@ struct HandleRef {
 };
 
 struct Blackboard;
-struct Controller {
+struct CombatController {
     char pad00[0x58];
-    Blackboard* blackboard;
+    Blackboard* pCombatBlackboard;
 };
 
 struct Actor {
     char pad00[0x20];
     HandleRef handleRef;
     char pad01[0x328 - 0x20 - sizeof(HandleRef)];
-    Controller* controller;
+    CombatController* controller;
 };
 
 struct LocalNiPointer {
@@ -198,9 +198,9 @@ struct Pair {
     void* extra;
 };
 
-struct LocalCombatSuppressiveFireBehavior {
+struct CombatSuppressiveFireBehavior {
     char pad00[0x1c];
-    uint32_t handle;
+    uint32_t hSuppressor;
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -209,19 +209,19 @@ extern char CombatSuppressiveFireBehaviorKey[];
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, LocalNiPointer& out) throw();
 void CombatBlackboard_Remove_CombatSuppressiveFireBehavior(Blackboard* bb, const void* key) throw();
 
-void CombatSuppressiveFireBehavior_ClearSuppressor(LocalCombatSuppressiveFireBehavior* self) {
-    if (self->handle) {
+void CombatSuppressiveFireBehavior_ClearSuppressor(CombatSuppressiveFireBehavior* self) {
+    if (self->hSuppressor) {
         Pair pr;
-        uint32_t h = self->handle;
+        uint32_t h = self->hSuppressor;
         pr.sp.m_pObject = 0;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(h, pr.sp);
         Actor* actor = pr.sp.m_pObject;
         if (actor) {
             if (actor->controller) {
-                CombatBlackboard_Remove_CombatSuppressiveFireBehavior(actor->controller->blackboard, CombatSuppressiveFireBehaviorKey);
+                CombatBlackboard_Remove_CombatSuppressiveFireBehavior(actor->controller->pCombatBlackboard, CombatSuppressiveFireBehaviorKey);
             }
         }
-        self->handle = BSUntypedPointerHandle_21_5_hNull;
+        self->hSuppressor = BSUntypedPointerHandle_21_5_hNull;
         if (actor) {
             HandleRef* ref = &actor->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {

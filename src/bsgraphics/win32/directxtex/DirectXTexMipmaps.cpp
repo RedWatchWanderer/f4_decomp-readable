@@ -1841,13 +1841,13 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
 extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
 void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
 
-struct Item {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct Image {
+    uint64_t width;  // 00
+    uint64_t height;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t rowPitch;  // 18
+    uint64_t slicePitch;  // 20
+    uint64_t pixels;  // 28
 };
 
 // The engine's allocation: start the heap if needed, then take the block from it.
@@ -1859,15 +1859,15 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_DirectX_Image(size_t a_count)
+Image* std_Allocate_DirectX_Image(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Image) < a_count ||
+               (block = HeapAllocate(a_count * sizeof(Image))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Image*>(block);
 }
 }   // namespace ns_std_Allocate_DirectX_Image
 
@@ -1943,11 +1943,11 @@ extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_dtor(Contai
 
 // @f4 0x141d53e20
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to {
-struct Elem { uint64_t a, b, c, d, e, f; };
+struct Image { uint64_t a, b, c, d, e, f; };
 struct Vec {
-    Elem* first;
-    Elem* last;
-    Elem* endCap;
+    Image* first;
+    Image* last;
+    Image* endCap;
     size_t std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(size_t count) const;
 };
 size_t Vec::std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(size_t count) const {
@@ -1997,39 +1997,39 @@ void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t flags, bool aligned);
 void MemoryManager_Deallocate(uint64_t* heap, void* memory, int flags);
 
-struct Element {
-    uint64_t unk00;
-    uint64_t unk08;
+struct Image {
+    uint64_t width;
+    uint64_t height;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t rowPitch;
+    uint64_t slicePitch;
+    uint64_t pixels;
 };
 
 struct Vector : std::_Container_base0 {
-    Element* begin;
-    Element* end;
-    Element* capacity;
+    Image* begin;
+    Image* end;
+    Image* capacity;
 };
 
 void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(Vector* vector, size_t requested)
 {
-    Element* buffer = 0;
+    Image* buffer = 0;
     if (requested != 0) {
         void* raw = 0;
         if (requested <= 0x555555555555555ULL) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            raw = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, requested * sizeof(Element), 0, false);
-            buffer = static_cast<Element*>(raw);
+            raw = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, requested * sizeof(Image), 0, false);
+            buffer = static_cast<Image*>(raw);
         }
         if (!raw)
             std::_Xbad_alloc();
     }
 
-    Element* last = vector->end;
-    Element* current = vector->begin;
-    Element* destination = buffer;
+    Image* last = vector->end;
+    Image* current = vector->begin;
+    Image* destination = buffer;
     while (current != last) {
         if (destination)
             *destination = *current;
@@ -2037,7 +2037,7 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(Vector* vec
         ++destination;
     }
 
-    Element* oldBegin = vector->begin;
+    Image* oldBegin = vector->begin;
     ptrdiff_t oldCount = vector->end - oldBegin;
 
     if (oldBegin) {
@@ -2141,13 +2141,13 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
 extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
 void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
 
-struct Item {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct Image {
+    uint64_t width;  // 00
+    uint64_t height;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t rowPitch;  // 18
+    uint64_t slicePitch;  // 20
+    uint64_t pixels;  // 28
 };
 
 // The engine's allocation: start the heap if needed, then take the block from it.
@@ -2161,18 +2161,18 @@ inline void* HeapAllocate(size_t a_size)
 
 // The allocator object; this function does not use it.
 struct Allocator {
-    Item* std_Wrap_alloc_std_allocator_DirectX_Image_allocate(size_t a_count);
+    Image* std_Wrap_alloc_std_allocator_DirectX_Image_allocate(size_t a_count);
 };
 
-Item* Allocator::std_Wrap_alloc_std_allocator_DirectX_Image_allocate(size_t a_count)
+Image* Allocator::std_Wrap_alloc_std_allocator_DirectX_Image_allocate(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Image) < a_count ||
+               (block = HeapAllocate(a_count * sizeof(Image))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Image*>(block);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_DirectX_Image_allocate
 
@@ -2186,13 +2186,13 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
 extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
 void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
 
-struct Item {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct Image {
+    uint64_t width;  // 00
+    uint64_t height;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t rowPitch;  // 18
+    uint64_t slicePitch;  // 20
+    uint64_t pixels;  // 28
 };
 
 // The engine's allocation: start the heap if needed, then take the block from it.
@@ -2206,18 +2206,18 @@ inline void* HeapAllocate(size_t a_size)
 
 // The allocator object; this function does not use it.
 struct Allocator {
-    Item* std_allocator_DirectX_Image_allocate(size_t a_count);
+    Image* std_allocator_DirectX_Image_allocate(size_t a_count);
 };
 
-Item* Allocator::std_allocator_DirectX_Image_allocate(size_t a_count)
+Image* Allocator::std_allocator_DirectX_Image_allocate(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Image) < a_count ||
+               (block = HeapAllocate(a_count * sizeof(Image))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Image*>(block);
 }
 }   // namespace ns_std_allocator_DirectX_Image_allocate
 
@@ -2259,63 +2259,63 @@ void std_allocator_DirectX_Image_deallocate(void*, void* block)
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back {
 extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve(void* self, uint32_t count);
 
-struct Elem {
-    uint64_t f00;
-    uint64_t f08;
+struct Image {
+    uint64_t width;
+    uint64_t height;
     uint64_t f10;
-    uint64_t f18;
-    uint64_t f20;
-    uint64_t f28;
+    uint64_t rowPitch;
+    uint64_t slicePitch;
+    uint64_t pixels;
 };
 
 struct Cls {
-    Elem* begin;
-    Elem* end;
-    Elem* capacityEnd;
+    Image* begin;
+    Image* end;
+    Image* capacityEnd;
 };
 
-extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back(Cls* self, Elem* pos)
+extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back(Cls* self, Image* pos)
 {
-    Elem* end = self->end;
+    Image* end = self->end;
     if (pos < end && self->begin <= pos) {
         int64_t diff = reinterpret_cast<int64_t>(pos) - reinterpret_cast<int64_t>(self->begin);
         int64_t idx = diff / 0x30;
         if (end == self->capacityEnd) {
             std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve(self, 1);
         }
-        Elem* dst = self->end;
-        Elem* src = self->begin + idx;
+        Image* dst = self->end;
+        Image* src = self->begin + idx;
         if (dst != nullptr) {
-            dst->f00 = src->f00;
-            dst->f08 = src->f08;
+            dst->width = src->width;
+            dst->height = src->height;
             dst->f10 = src->f10;
-            dst->f18 = src->f18;
-            dst->f20 = src->f20;
-            dst->f28 = src->f28;
+            dst->rowPitch = src->rowPitch;
+            dst->slicePitch = src->slicePitch;
+            dst->pixels = src->pixels;
         }
-        self->end = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(self->end) + 0x30);
+        self->end = reinterpret_cast<Image*>(reinterpret_cast<uint8_t*>(self->end) + 0x30);
         return;
     }
     if (end == self->capacityEnd) {
         std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve(self, 1);
     }
-    Elem* dst = self->end;
+    Image* dst = self->end;
     if (dst != nullptr) {
-        dst->f00 = pos->f00;
-        dst->f08 = pos->f08;
+        dst->width = pos->width;
+        dst->height = pos->height;
         dst->f10 = pos->f10;
-        dst->f18 = pos->f18;
-        dst->f20 = pos->f20;
-        dst->f28 = pos->f28;
+        dst->rowPitch = pos->rowPitch;
+        dst->slicePitch = pos->slicePitch;
+        dst->pixels = pos->pixels;
     }
-    self->end = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(self->end) + 0x30);
+    self->end = reinterpret_cast<Image*>(reinterpret_cast<uint8_t*>(self->end) + 0x30);
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back
 
 // @f4 0x141d54460
 namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_reserve {
 // src: reasoned (a 48-byte element)
-struct Element
+struct Image
 {
     uint64_t q[6];
 };
@@ -2326,9 +2326,9 @@ struct Vector
     void std_vector_DirectX_Image_std_allocator_DirectX_Image_reserve(size_t count);
     void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(size_t count); // _Reallocate
 
-    Element* first; // 0x00
-    Element* last;  // 0x08
-    Element* end;   // 0x10
+    Image* first; // 0x00
+    Image* last;  // 0x08
+    Image* end;   // 0x10
 };
 
 // reserve(count).
@@ -2336,7 +2336,7 @@ void Vector::std_vector_DirectX_Image_std_allocator_DirectX_Image_reserve(size_t
 {
     if ((size_t)(end - first) < count)
     {
-        if (count > (size_t)-1 / sizeof(Element))
+        if (count > (size_t)-1 / sizeof(Image))
             std::_Xlength_error("vector<T> too long");
         std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(count);
     }

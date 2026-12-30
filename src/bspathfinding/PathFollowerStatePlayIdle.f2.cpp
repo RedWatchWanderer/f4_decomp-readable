@@ -84,7 +84,7 @@ public:
   virtual void StartIdle();
 };
 
-class IMovementInterfaceProvider {
+class IMovementControllerRegisterInterface {
 public:
   virtual void vf0();
   virtual void vf1();
@@ -94,17 +94,17 @@ public:
 
 extern const char IMovementSelectIdle_TypeString[];
 
-struct MovementRequest {
+struct BSPathingRequest {
   char pad[0x83];
-  unsigned char ucFlags;
+  unsigned char Goal_Location_uiClientData;
 };
 
 struct PathFollowerStateUpdateData {
   char pad[0x20];
-  MovementRequest *pRequest;
+  BSPathingRequest *pRequest;
   BSPathingSolution* pPath;
   IMovementState *pState;
-  IMovementInterfaceProvider *pContext;
+  IMovementControllerRegisterInterface *pContext;
 };
 
 class PathFollowerStatePlayIdle : public IPathFollowerState {
@@ -125,7 +125,7 @@ void PathFollowerStatePlayIdle::Init(const PathFollowerStateUpdateData &arData,
   spIdleData = aspIdleData;
   IMovementPlayIdle *pPlayIdle = arData.pContext ? arData.pContext->QueryInterface(IMovementSelectIdle_TypeString) : 0;
   if (pPlayIdle && spIdleData.pPtr) {
-    if ((arData.pRequest->ucFlags & 3) == 1 && afGoalRadius > 0.0f) {
+    if ((arData.pRequest->Goal_Location_uiClientData & 3) == 1 && afGoalRadius > 0.0f) {
       NiTransform actorXForm;
       arData.pState->GetCCTransform(actorXForm);
       __m128 point = _mm_load_ps(spIdleData.pPtr->animEndPoint);

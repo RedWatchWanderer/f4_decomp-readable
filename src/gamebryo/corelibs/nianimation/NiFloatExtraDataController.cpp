@@ -173,7 +173,7 @@ namespace ns_NiFloatExtraDataController_Update {
 class NiObjectNET;
 
 // src: Gamebryo (NiInterpolator: slot 44 Update for a float, slot 57 IsFloatValueSupported)
-class NiFloatExtraInterpolator {
+class NiInterpolator {
 public:
     virtual void v00();
     virtual void v01();
@@ -242,39 +242,39 @@ struct NiFloatExtraDataView {
 };
 
 // src: RTTI (.?AVNiFloatExtraDataController@@, an NiTimeController); the fields this function uses
-struct NiFloatExtraDataControllerView {
+struct NiFloatExtraDataController {
     uint8_t unk00[0x10];
-    uint16_t flags;                         // 10 (bit 5: use the fixed time)
+    uint16_t m_uFlags;                         // 10 (bit 5: use the fixed time)
     uint8_t unk12[0x1e];
-    float lastTime;                         // 30
+    float m_fScaledTime;                         // 30
     uint8_t unk34[4];
-    NiObjectNET* target;                    // 38
+    NiObjectNET* m_pkTarget;                    // 38
     uint8_t unk40[8];
-    NiFloatExtraInterpolator* interpolator; // 48
+    NiInterpolator* m_spInterpolator; // 48
     uint8_t unk50[8];
-    NiFloatExtraDataView* data;             // 58
+    NiFloatExtraDataView* m_spExtraData;             // 58
 
-    bool TestFlag(uint32_t bit) const throw() { return (flags >> bit) & 1; }
+    bool TestFlag(uint32_t bit) const throw() { return (m_uFlags >> bit) & 1; }
 };
 
 extern float NiInterpController_INVALID_TIME;   // the fixed time
-bool NiTimeController_DontDoUpdate(NiFloatExtraDataControllerView* controller, float time);   // NiTimeController::DontDoUpdate
+bool NiTimeController_DontDoUpdate(NiFloatExtraDataController* controller, float time);   // NiTimeController::DontDoUpdate
 
 // src: RTTI (slot 42 of NiFloatExtraDataController's vtable) and Gamebryo (Update): updates the extra data's float
 // from the interpolator at the controller's time.
-void Update(NiFloatExtraDataControllerView* controller, const float& time)
+void Update(NiFloatExtraDataController* controller, const float& time)
 {
     if (controller->TestFlag(5)) {
-        controller->lastTime = NiInterpController_INVALID_TIME;
+        controller->m_fScaledTime = NiInterpController_INVALID_TIME;
     } else if (NiTimeController_DontDoUpdate(controller, time)) {
-        if (!controller->interpolator || !controller->interpolator->v57()) {
+        if (!controller->m_spInterpolator || !controller->m_spInterpolator->v57()) {
             return;
         }
     }
-    if (controller->interpolator) {
+    if (controller->m_spInterpolator) {
         float value;
-        if (controller->interpolator->v44(controller->lastTime, controller->target, &value) && controller->data) {
-            controller->data->value = value;
+        if (controller->m_spInterpolator->v44(controller->m_fScaledTime, controller->m_pkTarget, &value) && controller->m_spExtraData) {
+            controller->m_spExtraData->value = value;
         }
     }
 }
@@ -282,13 +282,13 @@ void Update(NiFloatExtraDataControllerView* controller, const float& time)
 
 // @f4 0x141c25a50
 namespace ns_NiFloatExtraDataController_CreatePoseInterpolator {
-struct Object;
+struct NiFloatExtraDataController;
 struct Type1_58;
 
-struct Object
+struct NiFloatExtraDataController
 {
 	char pad00[0x58];
-	Type1_58* p58;
+	Type1_58* m_spExtraData;
 };
 
 struct Type1_58
@@ -302,7 +302,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 void NiFloatInterpolator_ctor_float(unsigned __int64, float);
 
-void NiFloatExtraDataController_CreatePoseInterpolator(Object* apThis)
+void NiFloatExtraDataController_CreatePoseInterpolator(NiFloatExtraDataController* apThis)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -311,7 +311,7 @@ void NiFloatExtraDataController_CreatePoseInterpolator(Object* apThis)
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
 	if (r1)
 	{
-	NiFloatInterpolator_ctor_float(r1, apThis->p58->f18);
+	NiFloatInterpolator_ctor_float(r1, apThis->m_spExtraData->f18);
 	return;
 	}
 }
@@ -357,7 +357,7 @@ struct FloatInterpolatorData {
     float value;
 };
 
-struct FloatExtraDataController {
+struct NiFloatExtraDataController {
     void NiFloatExtraDataController_SynchronizePoseInterpolator(NiObject* target);
 
     uint8_t unk00[0x58];
@@ -365,7 +365,7 @@ struct FloatExtraDataController {
 };
 
 // Applies the controller's value to the target's float extra data.
-void FloatExtraDataController::NiFloatExtraDataController_SynchronizePoseInterpolator(NiObject* target) {
+void NiFloatExtraDataController::NiFloatExtraDataController_SynchronizePoseInterpolator(NiObject* target) {
     NiFloatInterpolator_SetPoseValue(DynamicCast(target), data->value);
 }
 }   // namespace ns_NiFloatExtraDataController_SynchronizePoseInterpolator
@@ -416,7 +416,7 @@ CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor()
 namespace ns_NiFloatExtraDataController_InterpolatorIsCorrectType {
 // NiFloatExtraDataController_InterpolatorIsCorrectType: calls virtual function 47 of the given object (this object is not used).
 // src: reasoned (name unknown)
-class Inner {
+class NiInterpolator {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -468,13 +468,13 @@ public:
     virtual void Unk2F();  // 178
 };
 
-struct Object {
+struct NiFloatExtraDataController {
     uint64_t unk00;  // 00
 
-    void NiFloatExtraDataController_InterpolatorIsCorrectType(Inner* a_object);
+    void NiFloatExtraDataController_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void Object::NiFloatExtraDataController_InterpolatorIsCorrectType(Inner* a_object)
+void NiFloatExtraDataController::NiFloatExtraDataController_InterpolatorIsCorrectType(NiInterpolator* a_object)
 {
     a_object->Unk2F();
 }
@@ -540,29 +540,29 @@ const NiRTTI* NiFloatExtraDataController::GetRTTI() const
 
 // @f4 0x141c25d10
 namespace ns_NiFloatExtraData_GetValue {
-struct Self {
+struct NiFloatExtraData {
     void* f000; void* f008; void* f010;
-    float value;
+    float m_fValue;
 };
 
 // src: reasoned - float accessor at offset 0x18
-float NiFloatExtraData_GetValue(Self* self)
+float NiFloatExtraData_GetValue(NiFloatExtraData* self)
 {
-    return self->value;
+    return self->m_fValue;
 }
 }   // namespace ns_NiFloatExtraData_GetValue
 
 // @f4 0x141c25d20
 namespace ns_NiFloatExtraData_SetValue {
-struct Self {
+struct NiFloatExtraData {
     void* f000; void* f008; void* f010;
-    float value;
+    float m_fValue;
 };
 
 // src: reasoned - float accessor at offset 0x18
-void NiFloatExtraData_SetValue(Self* self, float value)
+void NiFloatExtraData_SetValue(NiFloatExtraData* self, float value)
 {
-    self->value = value;
+    self->m_fValue = value;
 }
 }   // namespace ns_NiFloatExtraData_SetValue
 

@@ -12,61 +12,61 @@
 
 // @f4 0x141ee9be0
 namespace ns_hkbLayer_ctor {
-struct Object;
+struct hkbLayer;
 
-struct Object
+struct hkbLayer
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
-    unsigned int m24; // +0x24
+    void* m_variableBindingSet; // +0x10
+    void* m_cachedBindables_m_data; // +0x18
+    int m_cachedBindables_m_size; // +0x20
+    unsigned int m_cachedBindables_m_capacityAndFlags; // +0x24
     unsigned short m28; // +0x28
     uint8_t pad2a[0x6];
     void* __restrict m30; // +0x30
-    int m38; // +0x38
+    int m_weight; // +0x38
     uint8_t pad3c[0x4];
-    void* m40; // +0x40
+    void* m_boneWeights; // +0x40
     void* m48; // +0x48
     __int64 m50; // +0x50
-    uint8_t m58;
-    uint8_t m58_hi; // +0x58
-    unsigned char m5a; // +0x5a
+    uint8_t m_onByDefault;
+    uint8_t m_useMotion; // +0x58
+    unsigned char m_forceFullFadeDurations; // +0x5a
 };
 
 extern unsigned char hkbLayer_vftable[];
 
-Object* hkbLayer_ctor(Object* apArg1)
+hkbLayer* hkbLayer_ctor(hkbLayer* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 0;
-    (&apArg1->m18)[0] = 0;
-    (&apArg1->m20)[0] = 0;
-    apArg1->m24 = 0x80000000;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_variableBindingSet = 0;
+    (&apArg1->m_cachedBindables_m_data)[0] = 0;
+    (&apArg1->m_cachedBindables_m_size)[0] = 0;
+    apArg1->m_cachedBindables_m_capacityAndFlags = 0x80000000;
     apArg1->m28 = 0;
     (&apArg1->m0)[0] = hkbLayer_vftable;
     apArg1->m30 = 0;
-    apArg1->m38 = 0x3f800000;
-    apArg1->m40 = 0;
+    apArg1->m_weight = 0x3f800000;
+    apArg1->m_boneWeights = 0;
     apArg1->m48 = 0;
     apArg1->m50 = -0x1;
-    apArg1->m58 = 0x0; apArg1->m58_hi = 0x1;
-    (&apArg1->m5a)[0] = 0;
+    apArg1->m_onByDefault = 0x0; apArg1->m_useMotion = 0x1;
+    (&apArg1->m_forceFullFadeDurations)[0] = 0;
     return apArg1;
 }
 }   // namespace ns_hkbLayer_ctor
 
 // @f4 0x141ee9e60
 namespace ns_hkbLayer_dtor {
-struct Object;
+struct hkbLayer;
 
-struct Object
+struct hkbLayer
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
-    void* m40; // +0x40
+    void* m_boneWeights; // +0x40
 };
 
 extern unsigned char hkbLayer_vftable[];
@@ -91,38 +91,38 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbLayer_dtor(Object* apArg1)
+void hkbLayer_dtor(hkbLayer* apArg1)
 {
     apArg1->m0 = hkbLayer_vftable;
-    if (apArg1->m40 != 0)
+    if (apArg1->m_boneWeights != 0)
     {
-        HkRemoveReference(apArg1->m40);
+        HkRemoveReference(apArg1->m_boneWeights);
     }
-    apArg1->m40 = 0;
+    apArg1->m_boneWeights = 0;
     hkbBindable_dtor(apArg1);
 }
 }   // namespace ns_hkbLayer_dtor
 
 // @f4 0x141ee9ed0
 namespace ns_hkbLayer_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbLayer;
 
-struct Object
+struct hkbLayer
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
-    int m20; // +0x20
-    unsigned int m24; // +0x24
+    void* m_cachedBindables_m_data; // +0x18
+    int m_cachedBindables_m_size; // +0x20
+    unsigned int m_cachedBindables_m_capacityAndFlags; // +0x24
 };
 
 extern unsigned char hkbLayer_vftable[];
 
-Object* hkbLayer_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbLayer* hkbLayer_ctor_hkFinishLoadedObjectFlag(hkbLayer* apArg1)
 {
-    apArg1->m24 = 0x80000000;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
+    apArg1->m_cachedBindables_m_capacityAndFlags = 0x80000000;
+    apArg1->m_cachedBindables_m_data = 0;
+    apArg1->m_cachedBindables_m_size = 0;
     apArg1->m0 = hkbLayer_vftable;
     return apArg1;
 }

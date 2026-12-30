@@ -178,7 +178,7 @@ namespace ns_hkpHingeLimitsData_setInBodySpace {
 extern const __m128 hkMath_hkSse_floatThree;
 extern const __m128 hkMath_hkSse_floatHalf;
 
-struct Vector4
+struct hkVector4f
 {
     __m128 data;
 };
@@ -201,31 +201,31 @@ static inline __m128 normalize(__m128 value, __m128 zero)
     return _mm_mul_ps(mask, value);
 }
 
-struct HingeLimits
+struct hkpHingeLimitsData
 {
     uint8_t unk00[0x30];
-    Vector4 axisA;
-    Vector4 axisB;
-    Vector4 crossAB;
-    Vector4 axisC;
-    Vector4 axisD;
-    Vector4 crossCD;
+    hkVector4f m_atoms_m_rotations_m_rotationA;
+    hkVector4f m_atoms_m_rotations_m_rotationA_m_col1;
+    hkVector4f m_atoms_m_rotations_m_rotationA_m_col2;
+    hkVector4f m_atoms_m_rotations_m_rotationB;
+    hkVector4f m_atoms_m_rotations_m_rotationB_m_col1;
+    hkVector4f m_atoms_m_rotations_m_rotationB_m_col2;
 };
 
-void hkpHingeLimitsData_setInBodySpace(HingeLimits* limits, const Vector4& axisAValue,
-                   const Vector4& axisCValue, const Vector4& axisBValue,
-                   const Vector4& axisDValue)
+void hkpHingeLimitsData_setInBodySpace(hkpHingeLimitsData* limits, const hkVector4f& axisAValue,
+                   const hkVector4f& axisCValue, const hkVector4f& axisBValue,
+                   const hkVector4f& axisDValue)
 {
     __m128 a = axisAValue.data;
     __m128 zero = _mm_setzero_ps();
-    limits->axisA.data = a;
+    limits->m_atoms_m_rotations_m_rotationA.data = a;
     a = normalize(a, zero);
-    limits->axisA.data = a;
+    limits->m_atoms_m_rotations_m_rotationA.data = a;
 
     __m128 b = axisBValue.data;
-    limits->axisB.data = b;
+    limits->m_atoms_m_rotations_m_rotationA_m_col1.data = b;
     b = normalize(b, zero);
-    limits->axisB.data = b;
+    limits->m_atoms_m_rotations_m_rotationA_m_col1.data = b;
 
     __m128 bv = axisBValue.data;
     __m128 av = axisAValue.data;
@@ -234,17 +234,17 @@ void hkpHingeLimitsData_setInBodySpace(HingeLimits* limits, const Vector4& axisA
     __m128 shufB = _mm_shuffle_ps(bv, bv, 0xc9);
     __m128 termB = _mm_mul_ps(shufB, av);
     __m128 crossAB = _mm_sub_ps(termB, termA);
-    limits->crossAB.data = _mm_shuffle_ps(crossAB, crossAB, 0xc9);
+    limits->m_atoms_m_rotations_m_rotationA_m_col2.data = _mm_shuffle_ps(crossAB, crossAB, 0xc9);
 
     __m128 c = axisCValue.data;
-    limits->axisC.data = c;
+    limits->m_atoms_m_rotations_m_rotationB.data = c;
     c = normalize(c, zero);
-    limits->axisC.data = c;
+    limits->m_atoms_m_rotations_m_rotationB.data = c;
 
     __m128 d = axisDValue.data;
-    limits->axisD.data = d;
+    limits->m_atoms_m_rotations_m_rotationB_m_col1.data = d;
     d = normalize(d, zero);
-    limits->axisD.data = d;
+    limits->m_atoms_m_rotations_m_rotationB_m_col1.data = d;
 
     __m128 cv = axisCValue.data;
     __m128 dv = axisDValue.data;
@@ -253,7 +253,7 @@ void hkpHingeLimitsData_setInBodySpace(HingeLimits* limits, const Vector4& axisA
     __m128 shufC = _mm_shuffle_ps(cv, cv, 0xc9);
     __m128 termC = _mm_mul_ps(shufC, dv);
     __m128 crossCD = _mm_sub_ps(termD, termC);
-    limits->crossCD.data = _mm_shuffle_ps(crossCD, crossCD, 0xc9);
+    limits->m_atoms_m_rotations_m_rotationB_m_col2.data = _mm_shuffle_ps(crossCD, crossCD, 0xc9);
 }
 }   // namespace ns_hkpHingeLimitsData_setInBodySpace
 
@@ -363,9 +363,9 @@ void* hkpHingeLimitsData_isValid(Object* apArg1, Object2* apArg2)
 
 // @f4 0x14192d030
 namespace ns_hkpHingeLimitsData_getConstraintInfo {
-struct Object;
+struct hkpHingeLimitsData;
 
-struct Object
+struct hkpHingeLimitsData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -373,7 +373,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpHingeLimitsData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpHingeLimitsData_getConstraintInfo(hkpHingeLimitsData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x90, apArg2);
 }
@@ -381,19 +381,19 @@ void hkpHingeLimitsData_getConstraintInfo(Object* apArg1, void* apArg2)
 
 // @f4 0x14192d050
 namespace ns_hkpHingeLimitsData_getRuntimeInfo {
-struct Object;
+struct RuntimeInfo;
 
-struct Object
+struct RuntimeInfo
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int m_sizeOfExternalRuntime; // +0x0
+    int m_numSolverResults; // +0x4
 };
 
 
-void hkpHingeLimitsData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
+void hkpHingeLimitsData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
-    apArg3->m4 = 3;
-    apArg3->m0 = 0x1c;
+    apArg3->m_numSolverResults = 3;
+    apArg3->m_sizeOfExternalRuntime = 0x1c;
 }
 }   // namespace ns_hkpHingeLimitsData_getRuntimeInfo
 
@@ -409,16 +409,16 @@ uint16_t * hkpHingeLimitsData_Atoms_ctor(uint16_t *self)
 
 // @f4 0x14192d090
 namespace ns_hkpHingeLimitsData_dtor {
-struct Object;
+struct hkpHingeLimitsData;
 
-struct Object
+struct hkpHingeLimitsData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkpHingeLimitsData_dtor(Object* apArg1)
+void* hkpHingeLimitsData_dtor(hkpHingeLimitsData* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

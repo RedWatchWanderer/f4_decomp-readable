@@ -94,9 +94,9 @@ hkaPose::hkaPose(PoseSpace space, const hkaSkeleton* skeleton, const hkQsTransfo
 
 // @f4 0x1418bc8f0
 namespace ns_hkaPose_getSyncedPoseLocalSpace {
-struct Object;
+struct hkaPose;
 
-struct Object
+struct hkaPose
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -104,7 +104,7 @@ struct Object
 
 void hkaPose_syncLocalSpace(void*);
 
-void* hkaPose_getSyncedPoseLocalSpace(Object* apArg1)
+void* hkaPose_getSyncedPoseLocalSpace(hkaPose* apArg1)
 {
     hkaPose_syncLocalSpace(apArg1);
     return &apArg1->m8;
@@ -113,9 +113,9 @@ void* hkaPose_getSyncedPoseLocalSpace(Object* apArg1)
 
 // @f4 0x1418bc910
 namespace ns_hkaPose_getSyncedPoseModelSpace {
-struct Object;
+struct hkaPose;
 
-struct Object
+struct hkaPose
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -123,7 +123,7 @@ struct Object
 
 void hkaPose_syncModelSpace(void*);
 
-void* hkaPose_getSyncedPoseModelSpace(Object* apArg1)
+void* hkaPose_getSyncedPoseModelSpace(hkaPose* apArg1)
 {
     hkaPose_syncModelSpace(apArg1);
     return &apArg1->m18;
@@ -696,15 +696,15 @@ void hkaPose_accessSyncedPoseModelSpace(void* apArg1)
 
 // @f4 0x1418bd7b0
 namespace ns_hkaPose_accessUnsyncedPoseLocalSpace {
-struct Inner
+struct hkaSkeleton
 {
     char unk00[0x30];
     int count;
 };
 
-struct Owner
+struct hkaPose
 {
-    Inner* inner;
+    hkaSkeleton* inner;
     char unk08[0x20];
     int* items;
     char unk30[0x08];
@@ -712,14 +712,14 @@ struct Owner
     uint8_t flag39;
 };
 
-Owner* hkaPose_accessUnsyncedPoseLocalSpace(Owner* owner)
+hkaPose* hkaPose_accessUnsyncedPoseLocalSpace(hkaPose* owner)
 {
     int count = owner->inner->count;
     for (int i = 0; i < count; ++i)
         owner->items[i] = 2;
     owner->flag38 = 0;
     owner->flag39 = 1;
-    return (Owner*)((char*)owner + 8);
+    return (hkaPose*)((char*)owner + 8);
 }
 }   // namespace ns_hkaPose_accessUnsyncedPoseLocalSpace
 

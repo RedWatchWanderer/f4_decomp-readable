@@ -36,25 +36,25 @@ struct Sub
 };
 
 // The object being constructed.  src: reasoned name
-struct Self
+struct BGSRegisteredStoryEvent
 {
-    unsigned int m_u0;    // 0x00
+    unsigned int uiUniqueID;    // 0x00
     char pad004[0x04];
-    void* m_p8;           // 0x08
-    Sub m_sub;            // 0x10
-    unsigned char m_b20;  // 0x20
+    void* pMemberArray;           // 0x08
+    Sub Name;            // 0x10
+    unsigned char bImmediate;  // 0x20
 };
 
 // Initialises the object and its sub-record.
 // src: reasoned name
-Self* BGSRegisteredStoryEvent_ctor(Self* self, void* apName, unsigned int auiUniqueID, void* apMemberArray, unsigned char abImmediate)
+BGSRegisteredStoryEvent* BGSRegisteredStoryEvent_ctor(BGSRegisteredStoryEvent* self, void* apName, unsigned int auiUniqueID, void* apMemberArray, unsigned char abImmediate)
 {
-    self->m_u0 = auiUniqueID;
-    self->m_p8 = apMemberArray;
-    Sub* sub = &self->m_sub;
+    self->uiUniqueID = auiUniqueID;
+    self->pMemberArray = apMemberArray;
+    Sub* sub = &self->Name;
     sub->m_p0 = NULL;
     sub->m_u8 = 0;
-    self->m_b20 = abImmediate;
+    self->bImmediate = abImmediate;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(sub, apName, 0);
     return self;
 }
@@ -65,55 +65,55 @@ namespace ns_BGSRegisteredStoryEvent_QName {
 extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x10, or "".
-struct BGSRegisteredStoryEvent_QName_Object
+struct BGSRegisteredStoryEvent
 {
     const char* BGSRegisteredStoryEvent_QName() const;
 
     uint8_t     unk00[0x10];
-    const char* name; // 0x10
+    const char* Name_pString; // 0x10
 };
 
-const char* BGSRegisteredStoryEvent_QName_Object::BGSRegisteredStoryEvent_QName() const
+const char* BGSRegisteredStoryEvent::BGSRegisteredStoryEvent_QName() const
 {
-    return name ? name : str_empty;
+    return Name_pString ? Name_pString : str_empty;
 }
 }   // namespace ns_BGSRegisteredStoryEvent_QName
 
 // @f4 0x1407ecf70
 namespace ns_BGSRegisteredStoryEvent_GetMemberByID {
-struct Entry
+struct BGSStoryEventMember
 {
     uint8_t unknown000[0x4];
-    uint32_t value;
+    uint32_t uiUniqueID;
     uint8_t unknown008[0x10];
 };
 
 struct EntryArray
 {
-    Entry* entries;
+    BGSStoryEventMember* entries;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-struct Object
+struct BGSRegisteredStoryEvent
 {
     uint8_t unknown000[0x8];
-    EntryArray* array;
+    EntryArray* pMemberArray;
 };
 
-Entry* BGSRegisteredStoryEvent_GetMemberByID(Object* object, uint32_t value)
+BGSStoryEventMember* BGSRegisteredStoryEvent_GetMemberByID(BGSRegisteredStoryEvent* object, uint32_t value)
 {
-    EntryArray* array = object->array;
+    EntryArray* array = object->pMemberArray;
     if (array)
     {
         uint32_t count = array->count;
         uint32_t index = 0;
         if (count != 0)
         {
-            Entry* entry = array->entries;
+            BGSStoryEventMember* entry = array->entries;
             do
             {
-                if (entry->value == value)
+                if (entry->uiUniqueID == value)
                     return entry;
                 ++index;
                 ++entry;
@@ -319,22 +319,22 @@ unsigned int BGSStoryEventManager::RegisterEvent(const char* apName, const char*
 // @f4 0x1407ed250
 namespace ns_BGSStoryEventManager_GetEventData {
 // A 40-byte record.
-struct Record {
+struct BGSRegisteredStoryEvent {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMemberArray;
+    uint64_t Name_pString;
     uint64_t unk18;
     uint64_t unk20;
 };
 
-struct RecordArray {
-    Record* records;
+struct BGSStoryEventManager {
+    BGSRegisteredStoryEvent* RegisteredEventArray_pBuffer;
 };
 
 // BGSStoryEventManager_GetEventData: returns the address of the record at an index.  src: reasoned name (placeholder kept)
-Record* BGSStoryEventManager_GetEventData(RecordArray* array, uint32_t index)
+BGSRegisteredStoryEvent* BGSStoryEventManager_GetEventData(BGSStoryEventManager* array, uint32_t index)
 {
-    return &array->records[index];
+    return &array->RegisteredEventArray_pBuffer[index];
 }
 }   // namespace ns_BGSStoryEventManager_GetEventData
 
@@ -516,11 +516,11 @@ struct Slot {
     ElemArray *array;
     uint64_t rest[3];
 };
-struct Table {
+struct BGSStoryEventManager {
     Slot *slots;
     int BGSStoryEventManager_GetEventMemberIndex(uint32_t index, uint32_t key);
 };
-int Table::BGSStoryEventManager_GetEventMemberIndex(uint32_t index, uint32_t key) {
+int BGSStoryEventManager::BGSStoryEventManager_GetEventMemberIndex(uint32_t index, uint32_t key) {
     int result = -1;
     ElemArray *arr = slots[index].array;
     for (uint32_t i = 0; i < arr->size; ++i) {
@@ -639,11 +639,11 @@ void BGSStoryEventManager::ProcessEvents() throw() {
 
 // @f4 0x1407ed6e0
 namespace ns_BGSStoryEventManager_SaveGame {
-struct Stream
+struct BGSSaveGameBuffer
 {
     char pad00[8];
     char* data;                 // 0x08
-    uint32_t capacity;          // 0x10
+    uint32_t iBufferSize;          // 0x10
     uint32_t size;              // 0x14
 
     void BGSSaveGameBuffer_ExpandBuffer(uint32_t newSize) throw();   // grow
@@ -651,7 +651,7 @@ struct Stream
     void Write32(const uint32_t& v)
     {
         uint32_t newSize = size + 4;
-        if (newSize > capacity)
+        if (newSize > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(newSize);
         *(uint32_t*)(data + size) = v;
         size = newSize;
@@ -660,14 +660,14 @@ struct Stream
 
 extern uint32_t BGSStoryEvent_uiNextID;
 
-void BGSSaveGameBuffer_SaveVariableSizedValue(Stream* stream, uint32_t count) throw();
+void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* stream, uint32_t count) throw();
 
 struct Elem
 {
     char pad[0x38];
 };
 
-void BGSStoryEvent_SaveGame(Elem* elem, Stream* stream) throw();
+void BGSStoryEvent_SaveGame(Elem* elem, BGSSaveGameBuffer* stream) throw();
 
 struct Array
 {
@@ -677,16 +677,16 @@ struct Array
     uint32_t size;              // 0x10
 };
 
-class Owner
+class BGSStoryEventManager
 {
 public:
-    void BGSStoryEventManager_SaveGame(Stream* stream);
+    void BGSStoryEventManager_SaveGame(BGSSaveGameBuffer* stream);
 
     char pad00[0x48];
     Array items;      // 0x48
 };
 
-void Owner::BGSStoryEventManager_SaveGame(Stream* stream)
+void BGSStoryEventManager::BGSStoryEventManager_SaveGame(BGSSaveGameBuffer* stream)
 {
     uint32_t tag = BGSStoryEvent_uiNextID;
     stream->Write32(tag);
@@ -703,7 +703,7 @@ void Owner::BGSStoryEventManager_SaveGame(Stream* stream)
 namespace ns_BGSStoryEventManager_LoadGame {
 extern char BGSStoryEvent_uiNextID[];
 
-struct StoryEventEntry {
+struct BGSStoryEvent {
     void* field00;
     void* field08;
     void* field10;
@@ -717,40 +717,40 @@ class BGSStoryEventArray {
 public:
     bool SetSize(uint32_t size);
 
-    StoryEventEntry* data;
+    BGSStoryEvent* data;
     uint32_t capacity;
     uint32_t size;
 };
 
-struct StoryEventOwner {
-    void* field00;
+struct BGSStoryEventManager {
+    void* RegisteredEventArray_pBuffer;
     void* field08;
     void* field10;
     void* field18;
     void* field20;
     void* field28;
-    void* field30;
+    void* RegisteredEventIDMap_pTerminator;
     void* field38;
-    void* field40;
-    BGSStoryEventArray events;
+    void* RegisteredEventIDMap_pTable;
+    BGSStoryEventArray EventArray;
 };
 
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, const char* tag, uint32_t a, uint32_t b);
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
-void BGSStoryEvent_LoadGame(StoryEventEntry* entry, void* stream);
+void BGSStoryEvent_LoadGame(BGSStoryEvent* entry, void* stream);
 
 // BGSStoryEventManager_LoadGame: reads the event count and then each event entry from the stream.
-void BGSStoryEventManager_LoadGame(StoryEventOwner* self, void* stream)
+void BGSStoryEventManager_LoadGame(BGSStoryEventManager* self, void* stream)
 {
     BGSLoadGameBuffer_LoadDataEndian(stream, BGSStoryEvent_uiNextID, 4, 4);
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
-    self->events.SetSize(count);
+    self->EventArray.SetSize(count);
     if (count) {
         size_t n = count;
         size_t offset = 0;
         do {
-            BGSStoryEvent_LoadGame((StoryEventEntry*)((uint8_t*)self->events.data + offset), stream);
-            offset += sizeof(StoryEventEntry);
+            BGSStoryEvent_LoadGame((BGSStoryEvent*)((uint8_t*)self->EventArray.data + offset), stream);
+            offset += sizeof(BGSStoryEvent);
             --n;
         } while (n);
     }
@@ -762,21 +762,21 @@ namespace ns_BGSStoryEventManager_Revert {
 extern uint32_t BGSStoryEvent_uiNextID;
 
 // Reasoned: clears the global count, and this object's count (0x58) when it has a target (0x48).
-struct BGSStoryEventManager_Revert_Object
+struct BGSStoryEventManager
 {
     void BGSStoryEventManager_Revert();
 
     uint8_t  unk00[0x48];
-    void*    target; // 0x48
+    void*    EventArray_pBuffer; // 0x48
     uint8_t  unk50[8];
-    uint32_t count;  // 0x58
+    uint32_t EventArray_iSize;  // 0x58
 };
 
-void BGSStoryEventManager_Revert_Object::BGSStoryEventManager_Revert()
+void BGSStoryEventManager::BGSStoryEventManager_Revert()
 {
     BGSStoryEvent_uiNextID = 0;
-    if (target)
-        count = 0;
+    if (EventArray_pBuffer)
+        EventArray_iSize = 0;
 }
 }   // namespace ns_BGSStoryEventManager_Revert
 
@@ -796,7 +796,7 @@ struct RecordArray
     uint32_t capacity;
 };
 
-struct RecordTable
+struct BGSStoryEventManager
 {
     uint8_t unk00[0x48];
     RecordArray array;
@@ -840,7 +840,7 @@ inline void ReleaseLock(BSSpinLock* lock)
 }
 
 // Finds or creates the record for the key under the table lock and returns its value.
-uint32_t RecordTable::BGSStoryEventManager_AddEvent(uint32_t key, void* extra)
+uint32_t BGSStoryEventManager::BGSStoryEventManager_AddEvent(uint32_t key, void* extra)
 {
     AllocationContextScope scope;
     scope.Enter(0x6c);
@@ -1104,10 +1104,10 @@ void BGSStoryEventArray::BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x1407eddb0
 namespace ns_BGSRegisteredStoryEvent_dtor {
-struct Object
+struct BGSRegisteredStoryEvent
 {
     uint8_t unknown000[0x10];
-    void* allocation;
+    void* Name_pString;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1115,27 +1115,27 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* counter);
 
-void BGSRegisteredStoryEvent_dtor(Object* object)
+void BGSRegisteredStoryEvent_dtor(BGSRegisteredStoryEvent* object)
 {
-    void* allocation = object->allocation;
+    void* allocation = object->Name_pString;
     if (allocation != NULL)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(allocation, false);
-        object->allocation = NULL;
+        object->Name_pString = NULL;
     }
 }
 }   // namespace ns_BGSRegisteredStoryEvent_dtor
 
 // @f4 0x1407ede50
 namespace ns_BGSRegisteredStoryEvent_scalar_deleting_dtor {
-struct Object;
+struct BGSRegisteredStoryEvent;
 
-struct Object
+struct BGSRegisteredStoryEvent
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* Name_pString; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1143,20 +1143,20 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-Object* BGSRegisteredStoryEvent_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BGSRegisteredStoryEvent* BGSRegisteredStoryEvent_scalar_deleting_dtor(BGSRegisteredStoryEvent* apArg1, int apArg2)
 {
-    void* value3 = apArg1->m10;
-    if (apArg1->m10 != 0)
+    void* value3 = apArg1->Name_pString;
+    if (apArg1->Name_pString != 0)
     {
-        void* value2 = apArg1->m10;
+        void* value2 = apArg1->Name_pString;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value = apArg1->m10;
+            void* value = apArg1->Name_pString;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             value2 = value;
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-        apArg1->m10 = 0;
+        apArg1->Name_pString = 0;
         value3 = value2;
     }
     if ((apArg2 & 1) != 0)

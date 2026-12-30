@@ -13071,17 +13071,17 @@ struct WorkArray
     ArraySize size;
 };
 
-struct QueueLock
+struct BSSpinLock
 {
     uint32_t owner;
     volatile uint32_t depth;
 
-    QueueLock() : owner(0), depth(0) {}
+    BSSpinLock() : owner(0), depth(0) {}
 };
 
 struct WorkQueues
 {
-    QueueLock lock;
+    BSSpinLock lock;
     WorkArray pending;
     WorkArray running;
     WorkArray completed;
@@ -13133,17 +13133,17 @@ struct WorkArray
     ArraySize size;
 };
 
-struct QueueLock
+struct BSSpinLock
 {
     uint32_t owner;
     volatile uint32_t depth;
 
-    QueueLock() : owner(0), depth(0) {}
+    BSSpinLock() : owner(0), depth(0) {}
 };
 
 struct WorkQueues
 {
-    QueueLock lock;
+    BSSpinLock lock;
     WorkArray pending;
     WorkArray running;
     WorkArray completed;
@@ -13376,7 +13376,7 @@ struct WorkArray {
     }
 };
 
-union QueueLock {
+union BSSpinLock {
     struct {
         volatile uint32_t owner;
         volatile uint32_t depth;
@@ -13394,7 +13394,7 @@ union QueueLock {
 };
 
 struct WorkQueues {
-    QueueLock lock;
+    BSSpinLock lock;
     WorkArray pending;
     WorkArray active;
     WorkArray completed;

@@ -133,24 +133,24 @@ Object* BSXFlags_CreateObject()
 
 // @f4 0x141cade40
 namespace ns_BSXFlags_ctor {
-struct Object;
+struct BSXFlags;
 
-struct Object
+struct BSXFlags
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
+	unsigned int m_iValue;
 };
 
 extern char BSXFlags_TagS[];
 extern void* BSXFlags_vftable[];
 void NiExtraData_ctor();
-void NiExtraData_SetName(Object*, void*);
+void NiExtraData_SetName(BSXFlags*, void*);
 
-Object* BSXFlags_ctor(Object* apThis)
+BSXFlags* BSXFlags_ctor(BSXFlags* apThis)
 {
 	NiExtraData_ctor();
-	apThis->u18 = 0;
+	apThis->m_iValue = 0;
 	apThis->pVtable = BSXFlags_vftable;
 	NiExtraData_SetName(apThis, BSXFlags_TagS);
 	return apThis;
@@ -159,25 +159,25 @@ Object* BSXFlags_ctor(Object* apThis)
 
 // @f4 0x141cade80
 namespace ns_BSXFlags_ctor_int {
-struct Object;
+struct BSXFlags;
 
-struct Object
+struct BSXFlags
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
+	unsigned int m_iValue;
 };
 
 extern char BSXFlags_TagS[];
 extern void* BSXFlags_vftable[];
 void NiExtraData_ctor();
-void NiExtraData_SetName(Object*, void*);
+void NiExtraData_SetName(BSXFlags*, void*);
 
-Object* BSXFlags_ctor_int(Object* apThis, unsigned int auiArg1)
+BSXFlags* BSXFlags_ctor_int(BSXFlags* apThis, unsigned int auiArg1)
 {
 	NiExtraData_ctor();
 	apThis->pVtable = BSXFlags_vftable;
-	apThis->u18 = (unsigned int)auiArg1;
+	apThis->m_iValue = (unsigned int)auiArg1;
 	NiExtraData_SetName(apThis, BSXFlags_TagS);
 	return apThis;
 }
@@ -221,22 +221,22 @@ void CreateNS_BSXFlags_Create(void)
 
 // @f4 0x141cadf40
 namespace ns_NiIntegerExtraData_ctor_int {
-struct Object;
+struct NiIntegerExtraData;
 
-struct Object
+struct NiIntegerExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
+	unsigned int m_iValue;
 };
 
 extern void* NiIntegerExtraData_vftable[];
 void NiExtraData_ctor();
 
-Object* NiIntegerExtraData_ctor(Object* apThis, unsigned int auiArg1)
+NiIntegerExtraData* NiIntegerExtraData_ctor(NiIntegerExtraData* apThis, unsigned int auiArg1)
 {
 	NiExtraData_ctor();
-	apThis->u18 = (unsigned int)auiArg1;
+	apThis->m_iValue = (unsigned int)auiArg1;
 	apThis->pVtable = NiIntegerExtraData_vftable;
 	return apThis;
 }

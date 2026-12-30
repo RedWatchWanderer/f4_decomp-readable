@@ -10,7 +10,7 @@
 
 // @f4 0x14250ff60
 namespace ns_BSNavmeshTriangleEdgePortal_Write {
-struct Stream {
+struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -26,7 +26,7 @@ struct Stream {
 };
 
 // Writes the record's 32-bit id, 16-bit index and byte (offsets 0, 4 and 6) to the stream.
-void BSNavmeshTriangleEdgePortal_Write(const char* record, Stream* stream)
+void BSNavmeshTriangleEdgePortal_Write(const char* record, BSPathingStreamWrite* stream)
 {
     stream->WriteUInt32(*reinterpret_cast<const uint32_t*>(record));
     stream->WriteUInt16(*reinterpret_cast<const uint16_t*>(record + 4));
@@ -181,7 +181,7 @@ extern "C" void BSNavmeshTriangleDoorPortal_Write(Cls* self, Vtbl** obj)
 
 // @f4 0x1425100e0
 namespace ns_BSNavmeshTriangleDoorPortal_Read {
-struct Stream {
+struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -191,10 +191,10 @@ struct Stream {
     virtual void Write(void* value);
 };
 
-void BSTPathingFactoryManager_Read_BSPathingDoor(Stream* stream, void* object);
+void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead* stream, void* object);
 
 // Writes the object's member at +0x8 to the stream (its seventh virtual function), then the rest with BSTPathingFactoryManager_Read_BSPathingDoor.
-void BSNavmeshTriangleDoorPortal_Read(char* object, Stream* stream)
+void BSNavmeshTriangleDoorPortal_Read(char* object, BSPathingStreamRead* stream)
 {
     stream->Write(object + 8);
     BSTPathingFactoryManager_Read_BSPathingDoor(stream, object);
@@ -203,7 +203,7 @@ void BSNavmeshTriangleDoorPortal_Read(char* object, Stream* stream)
 
 // @f4 0x142510120
 namespace ns_BSNavmeshTriangleDoorPortal_FixupNumericID {
-struct Target
+struct BSPathingDoor
 {
     virtual void unk00();
     virtual void unk01();
@@ -213,15 +213,15 @@ struct Target
     virtual void Call(); // slot 5
 };
 
-struct Object
+struct BSNavmeshTriangleDoorPortal
 {
     void BSNavmeshTriangleDoorPortal_FixupNumericID();
 
-    Target* target; // 0x00
+    BSPathingDoor* target; // 0x00
 };
 
 // Forwards to the target.
-void Object::BSNavmeshTriangleDoorPortal_FixupNumericID()
+void BSNavmeshTriangleDoorPortal::BSNavmeshTriangleDoorPortal_FixupNumericID()
 {
     target->Call();
 }
@@ -229,18 +229,18 @@ void Object::BSNavmeshTriangleDoorPortal_FixupNumericID()
 
 // @f4 0x142510130
 namespace ns_BSNavmeshTriangleDoorPortal_IsValid {
-struct Object
+struct BSNavmeshTriangleDoorPortal
 {
-    uint64_t unknown000;
-    uint16_t unknown008;
+    uint64_t spDoor;
+    uint16_t iOwningTriangleIndex;
 };
 
-bool BSNavmeshTriangleDoorPortal_IsValid(Object* object)
+bool BSNavmeshTriangleDoorPortal_IsValid(BSNavmeshTriangleDoorPortal* object)
 {
     bool result = true;
-    if (object->unknown000 == 0)
+    if (object->spDoor == 0)
         return false;
-    if (object->unknown008 == 0xffff)
+    if (object->iOwningTriangleIndex == 0xffff)
         result = false;
     return result;
 }

@@ -62,7 +62,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t hash, uint
     return result;
 }
 
-struct Owner
+struct BSInputDevice
 {
     char pad00[0x18];
     HashTable table;        // 0x18
@@ -70,7 +70,7 @@ struct Owner
     bool BSInputDevice_GetButtonNameFromID(uint32_t id, void* out);
 };
 
-bool Owner::BSInputDevice_GetButtonNameFromID(uint32_t id, void* out)
+bool BSInputDevice::BSInputDevice_GetButtonNameFromID(uint32_t id, void* out)
 {
     uint32_t key = id;
     uint32_t hash;
@@ -169,16 +169,16 @@ unsigned int BSInputDevice::GetButtonIDFromName(const BSFixedStringCS& arButtonN
 
 // @f4 0x141b2fae0
 namespace ns_BSInputDevice_GetKeyCodeFromID {
-struct Object;
+struct BSInputDevice;
 struct Arg2;
-struct Value2;
+struct InputButton;
 
 void BSCRC32_GenerateCRC_2(unsigned int*, unsigned int, unsigned int);
 
 struct HashEntry0
 {
 	unsigned int key;
-	Value2* value;
+	InputButton* value;
 	HashEntry0* next;
 };
 
@@ -224,7 +224,7 @@ inline HashIter0 Find(HashTable0& aTable, const unsigned int& arKey)
 	return it;
 }
 
-inline bool Get(HashTable0& aTable, unsigned int arKey, Value2*& arValue)
+inline bool Get(HashTable0& aTable, unsigned int arKey, InputButton*& arValue)
 {
 	HashIter0 it = Find(aTable, arKey);
 	HashIter0 end = { 0 };
@@ -235,10 +235,10 @@ inline bool Get(HashTable0& aTable, unsigned int arKey, Value2*& arValue)
 }
 
 #pragma pack(push, 1)
-struct Object
+struct BSInputDevice
 {
 	char pad00[0x10];
-	HashTable0 k10;
+	HashTable0 DeviceButtons;
 };
 #pragma pack(pop)
 
@@ -247,16 +247,16 @@ struct Arg2
 	unsigned int u0;
 };
 
-struct Value2
+struct InputButton
 {
 	char pad00[0xc];
 	unsigned int uc;
 };
 
-unsigned char BSInputDevice_GetKeyCodeFromID(Object* apThis, unsigned int auiArg1, Arg2* apArg2)
+unsigned char BSInputDevice_GetKeyCodeFromID(BSInputDevice* apThis, unsigned int auiArg1, Arg2* apArg2)
 {
-	Value2* hv0;
-	bool r0 = Get(apThis->k10, (unsigned int)auiArg1, hv0);
+	InputButton* hv0;
+	bool r0 = Get(apThis->DeviceButtons, (unsigned int)auiArg1, hv0);
 	if (r0)
 	{
 	apArg2->u0 = hv0->uc;

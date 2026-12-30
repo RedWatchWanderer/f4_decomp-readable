@@ -495,7 +495,7 @@ void* hkcdStaticTree_DynamicStorage_scalar_deleting_dtor_Codec3Axis4(DynStorage*
 namespace ns_hkcdStaticTree_DynamicStorage_scalar_deleting_dtor_Codec3Axis5 {
 // hkArray-style header: data pointer at +0, count at +8, capacity at +0xc.
 // The high bit of the capacity marks an inline (fixed-capacity) buffer.
-struct Element5
+struct Codec3Axis5
 {
 	unsigned char m_data[5];
 };
@@ -511,7 +511,7 @@ extern void* hkContainerHeapAllocator_s_alloc;
 
 struct Storage
 {
-	Element5* m_data;
+	Codec3Axis5* m_data;
 	unsigned int m_count;
 	unsigned int m_capacityAndFlags;
 };
@@ -523,7 +523,7 @@ void* hkcdStaticTree_DynamicStorage_scalar_deleting_dtor_Codec3Axis5(Storage* se
 	self->m_count = 0;
 	if (static_cast<int>(cap) >= 0)
 	{
-		Element5* data = self->m_data;
+		Codec3Axis5* data = self->m_data;
 		unsigned int size = cap & 0x3fffffffU;
 		size += size * 4;
 		AllocVtable* vtable = *(AllocVtable**)&hkContainerHeapAllocator_s_alloc;
@@ -716,16 +716,16 @@ hkArr* target(hkArr* self, uint32_t flags) {
 
 // @f4 0x141a84310
 namespace ns_hkcdStaticTree_DynamicStorage5_scalar_deleting_dtor {
-struct Object;
+struct DynamicStorage5;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct DynamicStorage5
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_nodes_m_data; // +0x0
+    int m_nodes_m_size; // +0x8
+    int m_nodes_m_capacityAndFlags; // +0xc
 };
 
 struct Object2
@@ -747,23 +747,23 @@ struct Object4
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void* vf2(Object*, int);
+    virtual void* vf2(DynamicStorage5*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
-Object* hkcdStaticTree_DynamicStorage5_scalar_deleting_dtor(Object* apArg1, int apArg2)
+DynamicStorage5* hkcdStaticTree_DynamicStorage5_scalar_deleting_dtor(DynamicStorage5* apArg1, int apArg2)
 {
-    int value = apArg1->mc;
-    apArg1->m8 = 0;
+    int value = apArg1->m_nodes_m_capacityAndFlags;
+    apArg1->m_nodes_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m0, (value & 0x3fffffff) + (value & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_nodes_m_data, (value & 0x3fffffff) + (value & 0x3fffffff) * 4);
     }
-    apArg1->m0 = 0;
-    apArg1->mc = 0x80000000;
+    apArg1->m_nodes_m_data = 0;
+    apArg1->m_nodes_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -798,24 +798,24 @@ struct TlsBlock {
     FreeNode* freeNode;
 };
 
-struct Object {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+struct DynamicStorage6 {
+    void* m_nodes_m_data;
+    uint32_t m_nodes_m_size;
+    int32_t m_nodes_m_capacityAndFlags;
 };
 
-Object* hkcdStaticTree_DynamicStorage6_scalar_deleting_dtor(Object* buffer, int flags)
+DynamicStorage6* hkcdStaticTree_DynamicStorage6_scalar_deleting_dtor(DynamicStorage6* buffer, int flags)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_nodes_m_capacityAndFlags;
+    buffer->m_nodes_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 6;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_nodes_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_nodes_m_data = 0;
+    buffer->m_nodes_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 
     if (flags & 1)
     {

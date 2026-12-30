@@ -431,7 +431,7 @@ namespace ns_Scaleform_Render_ViewMatrix3DEffect_ctor {
 // src: reasoned name unknown; kept as the placeholder.
 // Sets up an object holding two entries (kinds 10 and 11), each keeping a counted reference made by Scaleform_Render_SortKey_ctor_Matrix3x4Ref.
 
-class Manager
+class SortKeyInterface
 {
 public:
     virtual void v00();
@@ -440,40 +440,40 @@ public:
 };
 
 // A counted reference: the manager that owns the handle, and the handle.
-struct Ref
+struct SortKey
 {
-    Ref(const Ref& other) : manager(other.manager), handle(other.handle)
+    SortKey(const SortKey& other) : manager(other.manager), handle(other.handle)
     {
         manager->AddRef(handle);
     }
-    ~Ref() { manager->Release(handle); }
+    ~SortKey() { manager->Release(handle); }
 
-    Manager* manager;
+    SortKeyInterface* manager;
     void* handle;
 };
 
-struct Source
+struct ViewMatrix3DState
 {
     void* unk00;
     void* unk08;
 };
 
-Ref Scaleform_Render_SortKey_ctor_Matrix3x4Ref(uint32_t kind, void* source);
+SortKey Scaleform_Render_SortKey_ctor_Matrix3x4Ref(uint32_t kind, void* source);
 
-struct Entry
+struct BundleEntry
 {
     void* unk00;
     void* unk08;
     uint32_t unk10;
     uint32_t unk14;
-    Ref ref;
+    SortKey ref;
     void* unk28;
     uint8_t unk30;
     uint8_t unk31[7];
     void* owner;
 };
 
-inline void InitEntry(Entry* entry, const Ref& ref, void* owner)
+inline void InitEntry(BundleEntry* entry, const SortKey& ref, void* owner)
 {
     entry->unk00 = 0;
     entry->unk08 = 0;
@@ -488,21 +488,21 @@ inline void InitEntry(Entry* entry, const Ref& ref, void* owner)
 
 extern const uint8_t Scaleform_Render_ViewMatrix3DEffect_vftable[];   // the object's vtable
 
-struct Object
+struct ViewMatrix3DEffect
 {
     const void* vtbl;
-    void* unk08;
+    void* pNext;
     uint32_t unk10;
     uint32_t unk14;
-    Entry first;
-    Entry second;
+    BundleEntry first;
+    BundleEntry second;
 
-    Object* Scaleform_Render_ViewMatrix3DEffect_ctor(void* owner, Source* source, void* context);
+    ViewMatrix3DEffect* Scaleform_Render_ViewMatrix3DEffect_ctor(void* owner, ViewMatrix3DState* source, void* context);
 };
 
-Object* Object::Scaleform_Render_ViewMatrix3DEffect_ctor(void* owner, Source* source, void* context)
+ViewMatrix3DEffect* ViewMatrix3DEffect::Scaleform_Render_ViewMatrix3DEffect_ctor(void* owner, ViewMatrix3DState* source, void* context)
 {
-    unk08 = context;
+    pNext = context;
     vtbl = Scaleform_Render_ViewMatrix3DEffect_vftable;
     unk10 = 0;
     InitEntry(&first, Scaleform_Render_SortKey_ctor_Matrix3x4Ref(10, source->unk08), owner);
@@ -1048,18 +1048,18 @@ namespace Scaleform
 
 // @f4 0x14244f280
 namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_dtor {
-struct Counted {
+struct Bundle {
     uint8_t unk00[8];
     int32_t refCount;
 };
 
-void Scaleform_RefCountNTSImpl_Release(Counted* object);
-void Scaleform_Render_Bundle_RemoveEntry(Counted* object, void* target);
+void Scaleform_RefCountNTSImpl_Release(Bundle* object);
+void Scaleform_Render_Bundle_RemoveEntry(Bundle* object, void* target);
 
 struct Ref {
-    Counted* object;
+    Bundle* object;
 
-    Ref(Counted* const& source)
+    Ref(Bundle* const& source)
     {
         if (source != 0)
             ++source->refCount;
@@ -1072,17 +1072,17 @@ struct Ref {
     }
 };
 
-struct Releaser {
+struct SortKeyInterface {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10(void* handle);
 };
 
-struct Slot {
+struct BundleEntry {
     uint8_t unk00[0x18];
-    Releaser* releaser;     // 0x18
+    SortKeyInterface* releaser;     // 0x18
     void* handle;                     // 0x20
-    Counted* held;          // 0x28
+    Bundle* held;          // 0x28
     uint8_t unk30[0x10];
 
     void Destroy()
@@ -1097,16 +1097,16 @@ struct Slot {
     }
 };
 
-struct Object {
+struct ProjectionMatrix3DEffect {
     const void* vtable;               // 0x00
     uint8_t unk08[0x10];
-    Slot slotA;             // 0x18
-    Slot slotB;             // 0x58
+    BundleEntry slotA;             // 0x18
+    BundleEntry slotB;             // 0x58
 };
 
 extern const void* Scaleform_Render_CacheEffect_vftable;
 
-void Scaleform_Render_ProjectionMatrix3DEffect_dtor(Object* self)
+void Scaleform_Render_ProjectionMatrix3DEffect_dtor(ProjectionMatrix3DEffect* self)
 {
     self->slotB.Destroy();
     self->slotA.Destroy();
@@ -1118,7 +1118,7 @@ void Scaleform_Render_ProjectionMatrix3DEffect_dtor(Object* self)
 namespace ns_Scaleform_Render_UserDataEffect_dtor {
 struct Counted;
 
-struct LocalCounted {
+struct Bundle {
     uint8_t unk00[8];
     int32_t refCount;
 };
@@ -1126,9 +1126,9 @@ void Scaleform_RefCountNTSImpl_Release(Counted*);
 void Scaleform_Render_Bundle_RemoveEntry(Counted*,void*);
 
 struct Ref {
-    LocalCounted* object;
+    Bundle* object;
 
-    Ref(LocalCounted* const& source)
+    Ref(Bundle* const& source)
     {
         if (source != 0)
             ++source->refCount;
@@ -1141,17 +1141,17 @@ struct Ref {
     }
 };
 
-struct Releaser {
+struct SortKeyInterface {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10(void* handle);
 };
 
-struct Slot {
+struct BundleEntry {
     uint8_t unk00[0x18];
-    Releaser* releaser;     // 0x18
+    SortKeyInterface* releaser;     // 0x18
     void* handle;                     // 0x20
-    LocalCounted* held;          // 0x28
+    Bundle* held;          // 0x28
     uint8_t unk30[0x10];
 
     void Destroy()
@@ -1166,16 +1166,16 @@ struct Slot {
     }
 };
 
-struct Object {
+struct UserDataEffect {
     const void* vtable;               // 0x00
     uint8_t unk08[0x10];
-    Slot slotA;             // 0x18
-    Slot slotB;             // 0x58
+    BundleEntry slotA;             // 0x18
+    BundleEntry slotB;             // 0x58
 };
 
 extern const void* Scaleform_Render_CacheEffect_vftable;
 
-void Scaleform_Render_UserDataEffect_dtor(Object* self)
+void Scaleform_Render_UserDataEffect_dtor(UserDataEffect* self)
 {
     self->slotB.Destroy();
     self->slotA.Destroy();
@@ -1187,7 +1187,7 @@ void Scaleform_Render_UserDataEffect_dtor(Object* self)
 namespace ns_Scaleform_Render_ViewMatrix3DEffect_dtor {
 struct Counted;
 
-struct LocalCounted {
+struct Bundle {
     uint8_t unk00[8];
     int32_t refCount;
 };
@@ -1195,9 +1195,9 @@ void Scaleform_RefCountNTSImpl_Release(Counted*);
 void Scaleform_Render_Bundle_RemoveEntry(Counted*,void*);
 
 struct Ref {
-    LocalCounted* object;
+    Bundle* object;
 
-    Ref(LocalCounted* const& source)
+    Ref(Bundle* const& source)
     {
         if (source != 0)
             ++source->refCount;
@@ -1210,17 +1210,17 @@ struct Ref {
     }
 };
 
-struct Releaser {
+struct SortKeyInterface {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10(void* handle);
 };
 
-struct Slot {
+struct BundleEntry {
     uint8_t unk00[0x18];
-    Releaser* releaser;     // 0x18
+    SortKeyInterface* releaser;     // 0x18
     void* handle;                     // 0x20
-    LocalCounted* held;          // 0x28
+    Bundle* held;          // 0x28
     uint8_t unk30[0x10];
 
     void Destroy()
@@ -1235,16 +1235,16 @@ struct Slot {
     }
 };
 
-struct Object {
+struct ViewMatrix3DEffect {
     const void* vtable;               // 0x00
     uint8_t unk08[0x10];
-    Slot slotA;             // 0x18
-    Slot slotB;             // 0x58
+    BundleEntry slotA;             // 0x18
+    BundleEntry slotB;             // 0x58
 };
 
 extern const void* Scaleform_Render_CacheEffect_vftable;
 
-void Scaleform_Render_ViewMatrix3DEffect_dtor(Object* self)
+void Scaleform_Render_ViewMatrix3DEffect_dtor(ViewMatrix3DEffect* self)
 {
     self->slotB.Destroy();
     self->slotA.Destroy();

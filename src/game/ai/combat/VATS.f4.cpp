@@ -2066,7 +2066,7 @@ struct Object;
 
 void BSTArray_ForEach_lambda_bbf9dfaf(void* table, Object*** out);
 
-struct Owner
+struct VATS
 {
     bool VATS_GetConditionFunctionAction(Object** out);
 
@@ -2075,7 +2075,7 @@ struct Owner
     BSSpinLock lock;                // 0xd0
 };
 
-bool Owner::VATS_GetConditionFunctionAction(Object** out)
+bool VATS::VATS_GetConditionFunctionAction(Object** out)
 {
     bool found;
     {
@@ -2107,9 +2107,9 @@ struct BGSCameraShot {
     bool IsInitialized() const;
 };
 
-struct Unk48 {
+struct VATSCameraContext {
     unsigned char unk0[0x18];
-    BGSCameraShot* shot;
+    BGSCameraShot* pCamera;
 };
 
 struct Counted {
@@ -2134,7 +2134,7 @@ struct VATS {
     unsigned char unk0[0x40];
     int mode40;
     unsigned int unk44;
-    Unk48* rCameraContext;
+    VATSCameraContext* rCameraContext;
     unsigned char unk50[0x34];
     float fMagicTimeSlowdown;
     float fPlayerMagicTimeSlowdown;
@@ -2149,8 +2149,8 @@ float VATS::GetPlayerUpdateMult() {
     float mult = real_3f800000;
     if (mode40 == 1) {
         BSAutoLock<BSSpinLock> guard(lock);
-        if (rCameraContext->shot && rCameraContext->shot->IsInitialized()) {
-            float v = rCameraContext->shot->Data_fPlayerTimeMult;
+        if (rCameraContext->pCamera && rCameraContext->pCamera->IsInitialized()) {
+            float v = rCameraContext->pCamera->Data_fPlayerTimeMult;
             if (v > 0.0f) {
                 mult = v;
             }
@@ -2647,7 +2647,7 @@ void IncreaseCriticalCharge_VATS();
 void SpendCriticalCharge();
 
 // Three 16-byte vectors; only the layout matters here.
-struct __declspec(align(16)) ImpactVector   // name is a guess
+struct __declspec(align(16)) NiPoint3A   // name is a guess
 {
     float x;
     float y;
@@ -2659,9 +2659,9 @@ class bhkNPCollisionObject;
 
 struct DamageImpactData
 {
-    ImpactVector unknown00;   // meaning unknown
-    ImpactVector unknown10;   // meaning unknown
-    ImpactVector unknown20;   // meaning unknown
+    NiPoint3A unknown00;   // meaning unknown
+    NiPoint3A unknown10;   // meaning unknown
+    NiPoint3A unknown20;   // meaning unknown
     NiPointer<bhkNPCollisionObject> spCollisionObject;   // +0x30, name is a guess
 };
 

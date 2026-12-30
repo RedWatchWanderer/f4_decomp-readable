@@ -68,31 +68,31 @@ uint32_t Callback::BGSFootstep_lambda_8070c6ed_operator_call(void* a_key, Item* 
 
 // @f4 0x1404aa020
 namespace ns_BGSFootstep_ctor {
-struct Member20
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSFootstep
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x5];
-	Member20 k20;
-	unsigned __int64 u28;
+	BSFixedString TagString;
+	unsigned __int64 pImpactSet;
 };
-void TESForm_ctor(Object* apThis);
+void TESForm_ctor(BGSFootstep* apThis);
 extern void* BGSFootstep_vftable[];
 void BSFixedString_ctor(void* apThis);
 
-Object* BGSFootstep_ctor(Object* apThis)
+BGSFootstep* BGSFootstep_ctor(BGSFootstep* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSFootstep_vftable;
-	BSFixedString_ctor(&apThis->k20);
-	apThis->u28 = 0;
-	apThis->u1a = 0x72;
+	BSFixedString_ctor(&apThis->TagString);
+	apThis->pImpactSet = 0;
+	apThis->cFormType = 0x72;
 	return apThis;
 }
 }   // namespace ns_BGSFootstep_ctor
@@ -236,17 +236,17 @@ ConcreteFormFactory<BGSFootstep, 114>::~ConcreteFormFactory()
 
 // @f4 0x1404aa470
 namespace ns_BGSFootstep_dtor {
-struct Object {
+struct BGSFootstep {
     uint8_t pad0[0x20];
     uintptr_t vtable;
 };
 
-void BSFixedString_dtor(Object* obj);
-void TESForm_dtor(Object* obj);
+void BSFixedString_dtor(BGSFootstep* obj);
+void TESForm_dtor(BGSFootstep* obj);
 
-void BGSFootstep_dtor(Object* obj)
+void BGSFootstep_dtor(BGSFootstep* obj)
 {
-    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 0x20));
+    BSFixedString_dtor(reinterpret_cast<BGSFootstep*>(reinterpret_cast<uintptr_t>(obj) + 0x20));
     TESForm_dtor(obj);
 }
 }   // namespace ns_BGSFootstep_dtor
@@ -477,25 +477,25 @@ OBJECT_TYPE GetBGSFootstepFactoryObjectType(const IFormFactory*)
 
 // @f4 0x1404aa6b0
 namespace ns_BGSFootstep_SetImpactSet {
-struct UnkObject {
+struct BGSFootstep {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+    uint64_t TagString;
+    void* pImpactSet;
 };
 
-void BGSFootstep_SetImpactSet(UnkObject* self, void* value) {
-    self->unk28 = value;
+void BGSFootstep_SetImpactSet(BGSFootstep* self, void* value) {
+    self->pImpactSet = value;
 }
 }   // namespace ns_BGSFootstep_SetImpactSet
 
 // @f4 0x1404aa6c0
 namespace ns_BGSFootstep_SetTag {
-struct Object;
+struct BGSFootstep;
 
-struct Object
+struct BGSFootstep
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -503,7 +503,7 @@ struct Object
 
 void BSFixedString_operator_assign(void*);
 
-void BGSFootstep_SetTag(Object* apArg1)
+void BGSFootstep_SetTag(BGSFootstep* apArg1)
 {
     BSFixedString_operator_assign(&apArg1->m20);
 }

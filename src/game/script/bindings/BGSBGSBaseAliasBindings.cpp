@@ -643,7 +643,7 @@ extern __declspec(thread) int32_t etMemContextS;
 NativeAliasFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeAliasFunction* function, const char* name,
                                    const char* scriptClass, bool isStatic, uint32_t parameterCount);
 
-struct ScriptType
+struct TypeInfo
 {
     enum PrimitiveKind { kNone = 0 };
 
@@ -659,7 +659,7 @@ struct ScriptType
         Primitive primitive;
     };
 
-    explicit ScriptType(PrimitiveKind kind)
+    explicit TypeInfo(PrimitiveKind kind)
         : encoding(0)
     {
         primitive.kind = kind;
@@ -681,7 +681,7 @@ struct NativeAliasFunction
     const char* name;
     const char* scriptClass;
     const char* stateName;
-    ScriptType returnType;
+    TypeInfo returnType;
     void* parameters;
     uint32_t parameterCount;
     uint32_t parameterCapacity;
@@ -702,7 +702,7 @@ NativeAliasFunction* NativeAliasFunction::BSScript_NativeFunction0_BGSBaseAlias_
 
     AllocationContextScope scope;
     scope.Enter();
-    returnType = ScriptType(ScriptType::kNone);
+    returnType = TypeInfo(TypeInfo::kNone);
     scope.Leave();
     return this;
 }
@@ -809,9 +809,9 @@ void* BSScript_TypeTraits_TESQuest_CreateVarFromValue(void* apThis)
 // @f4 0x1413a6250
 namespace ns_BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable {
 // BSScript::TypeTraits<BGSBaseAlias *>::ExtractFromVariable  // src: PDB 1.10.155
-struct BSScriptVariable
+struct Variable
 {
-    unsigned __int64 typeInfo;
+    unsigned __int64 VarType;
 };
 
 struct BSScriptObject
@@ -829,7 +829,7 @@ extern unsigned __int64 BSScript_Object_pHandlePolicy;
 extern int BSScript_TypeInfo_GetRawType(const void* aTypeInfo);
 
 // BSScript::Variable::AsObjectReference  // src: PDB 1.10.155
-extern ObjectReference* BSScript_Variable_AsObjectReference(BSScriptVariable* aVar);
+extern ObjectReference* BSScript_Variable_AsObjectReference(Variable* aVar);
 
 // BSScript::Object::GetHandle  // src: PDB 1.10.155
 extern unsigned __int64 BSScript_Object_GetHandle(BSScriptObject* aObject);
@@ -852,10 +852,10 @@ struct IObjectHandlePolicyVtbl
     const void* (*GetObjectForHandle)(void* aPolicy, unsigned int aType, unsigned __int64 aHandle);  // +0x60
 };
 
-const void* BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(BSScriptVariable* akVar, void* arVM)
+const void* BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(Variable* akVar, void* arVM)
 {
     const void* result = nullptr;
-    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->typeInfo) == 1;
+    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->VarType) == 1;
     if (isObject & isObject)
     {
         BSScriptObject* object = BSScript_Variable_AsObjectReference(akVar)->pPtr;

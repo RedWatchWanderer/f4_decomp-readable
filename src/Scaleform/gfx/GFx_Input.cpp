@@ -7,9 +7,9 @@
 
 // @f4 0x14220ac20
 namespace ns_Scaleform_GFx_InputEventsQueue_ctor {
-struct Object;
+struct InputEventsQueue;
 
-struct Object
+struct InputEventsQueue
 {
     uint8_t pad0[0x1f40];
     void* m1f40; // +0x1f40
@@ -19,7 +19,7 @@ struct Object
 };
 
 
-Object* Scaleform_GFx_InputEventsQueue_ctor(Object* apArg1)
+InputEventsQueue* Scaleform_GFx_InputEventsQueue_ctor(InputEventsQueue* apArg1)
 {
     apArg1->m1f40 = 0;
     apArg1->m1f48 = 0;
@@ -30,7 +30,7 @@ Object* Scaleform_GFx_InputEventsQueue_ctor(Object* apArg1)
 
 // @f4 0x14220ac40
 namespace ns_Scaleform_GFx_MouseState_ctor {
-struct Object
+struct MouseState
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -46,7 +46,7 @@ struct Object
     uint8_t unk4c;
 };
 
-Object* Scaleform_GFx_MouseState_ctor(Object* object)
+MouseState* Scaleform_GFx_MouseState_ctor(MouseState* object)
 {
     memset(object, 0, 0x30);
     object->unk4c &= 0xe0;
@@ -137,14 +137,14 @@ void Scaleform_GFx_InputEventsQueue_AddAccelerometerEvent(Scaleform::GFx::InputE
 
 // @f4 0x14220acf0
 namespace ns_Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry {
-struct RingBuffer
+struct InputEventsQueue
 {
     uint8_t unk00[0x1f40];
     uint64_t head;
     uint64_t tail;
 };
 
-uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer* buffer)
+uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(InputEventsQueue* buffer)
 {
     if (buffer->tail == 0x64)
     {
@@ -291,7 +291,7 @@ struct Object {
     uint8_t unk14;
 };
 
-struct Owner {
+struct InputEventsQueue {
     uint8_t unk00[0x1f58];
     uint32_t mask;
 };
@@ -299,7 +299,7 @@ struct Owner {
 extern float real_00800000;
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Object* Scaleform_GFx_InputEventsQueue_AddMouseButtonEvent(Owner* owner, int index, float* pos, int buttonsSt, uint8_t flags)
+Object* Scaleform_GFx_InputEventsQueue_AddMouseButtonEvent(InputEventsQueue* owner, int index, float* pos, int buttonsSt, uint8_t flags)
 {
     float x = pos[0];
     if (x != real_00800000)
@@ -357,13 +357,13 @@ struct Object {
     uint8_t  unk14;
 };
 
-struct Owner {
+struct InputEventsQueue {
     uint8_t unk00[0x1f58];
     uint32_t mask;
 };
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Object* Scaleform_GFx_InputEventsQueue_AddMouseWheel(Owner* owner, int index, const float* value, int flags)
+Object* Scaleform_GFx_InputEventsQueue_AddMouseWheel(InputEventsQueue* owner, int index, const float* value, int flags)
 {
     float v = value[0];
     if (v != real_00800000)
@@ -528,7 +528,7 @@ namespace ns_Scaleform_ConstructorMov_Destruct_WeakPtr {
 // src: REASONED: the weak-pointer slot destructor — drops the last strong reference through
 // the global reference manager; the map's own name is a template instantiation.
 
-class WeakTarget
+class WeakPtrProxy
 {
 public:
     int m_refCount;   // +0x00
@@ -549,19 +549,19 @@ public:
     virtual void Slot9();
     virtual void Slot10();
     virtual void Slot11();
-    virtual void Release(WeakTarget* pTarget);   // +0x60
+    virtual void Release(WeakPtrProxy* pTarget);   // +0x60
 };
 
 extern RefCountManager* Scaleform_Memory_pGlobalHeap;
 
 struct WeakPtrTo
 {
-    WeakTarget* pObject;   // +0x00
+    WeakPtrProxy* pObject;   // +0x00
 };
 
 void Scaleform_ConstructorMov_Destruct_WeakPtr(WeakPtrTo* self)
 {
-    WeakTarget* pTarget = self->pObject;
+    WeakPtrProxy* pTarget = self->pObject;
     if (!pTarget)
         return;
     if (--pTarget->m_refCount != 0)
@@ -573,16 +573,16 @@ void Scaleform_ConstructorMov_Destruct_WeakPtr(WeakPtrTo* self)
 // @f4 0x14220b240
 namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry {
 // An object whose second word is handed out by address.
-struct Object
+struct InputEventsQueueEntry
 {
     uint64_t unk00; // 000
-    uint64_t unk08; // 008
+    uint64_t u_statusEntry_Code; // 008
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry(Object* object)
+uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry(InputEventsQueueEntry* object)
 {
-    return &object->unk08;
+    return &object->u_statusEntry_Code;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetAccelerometerEntry
 
@@ -690,30 +690,30 @@ namespace Scaleform
 // @f4 0x14220b310
 namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry {
 // An object whose second word is handed out by address.
-struct Object
+struct InputEventsQueueEntry
 {
     uint64_t unk00; // 000
-    uint64_t unk08; // 008
+    uint64_t u_statusEntry_Code; // 008
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry(Object* object)
+uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry(InputEventsQueueEntry* object)
 {
-    return &object->unk08;
+    return &object->u_statusEntry_Code;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGamePadAnalogEntry
 
 // @f4 0x14220b320
 namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry {
 // An object whose second word is handed out by address.
-struct Object
+struct InputEventsQueueEntry
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry(Object* object)
+uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry(InputEventsQueueEntry* object)
 {
     return &object->unk08;
 }
@@ -722,14 +722,14 @@ uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetGeolocationEntry(Object* object
 // @f4 0x14220b330
 namespace ns_Scaleform_GFx_InputEventsQueueEntry_GetKeyEntry {
 // An object whose second word is handed out by address.
-struct Object
+struct InputEventsQueueEntry
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
 };
 
 // Returns the address of the object's field at 0x08.
-uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetKeyEntry(Object* object)
+uint64_t* Scaleform_GFx_InputEventsQueueEntry_GetKeyEntry(InputEventsQueueEntry* object)
 {
     return &object->unk08;
 }

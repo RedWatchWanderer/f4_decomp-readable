@@ -908,15 +908,15 @@ public:
 static_assert(sizeof(SpectatorThreatInfo) == 64, "SpectatorThreatInfo layout");
 
 // src: modding community, package flags and schedule settings
-struct PackageData
+struct PACKAGE_DATA
 {
-    unsigned int flags;
-    unsigned char type;
-    unsigned char interruptOverride;
-    unsigned char maxSpeed;
+    unsigned int iPackFlags;
+    unsigned char cPackType;
+    unsigned char cInterruptOverrideType;
+    unsigned char ucMaxSpeed;
     unsigned char procedureType;
-    unsigned short behaviorFlags;
-    unsigned short specificFlags;
+    unsigned short iFOBehaviorFlags;
+    unsigned short iPackageSpecificFlags;
 };
 
 struct TESPackageSchedule
@@ -934,7 +934,7 @@ struct TESPackageSchedule
 // src: RTTI and TESPackage accessors
 class TESPackage : public TESForm
 {
-    PackageData packageData;
+    PACKAGE_DATA packageData;
     TESPackageSchedule schedule;
     class TESConditionItem* conditions;
     class PackageLocation* location;

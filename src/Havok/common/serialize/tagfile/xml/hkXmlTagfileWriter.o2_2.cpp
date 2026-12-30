@@ -59,16 +59,16 @@ void* hkMapBase_hkDataObject_Handle_int_HandleOps_ctor(void* apArg1)
 
 // @f4 0x1417f1d90
 namespace ns_Indenter_ctor_int {
-struct Object;
+struct Indenter;
 struct Object2;
 
-struct Object
+struct Indenter
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
-    unsigned char m14; // +0x14
+    void* m_indent_m_data; // +0x0
+    int m_indent_m_size; // +0x8
+    int m_indent_m_capacityAndFlags; // +0xc
+    int m_indentStep; // +0x10
+    unsigned char m_value; // +0x14
 };
 
 struct Object2
@@ -77,21 +77,21 @@ struct Object2
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void* hkArrayUtil_reserveMore(void*, Object*, int);
+void* hkArrayUtil_reserveMore(void*, Indenter*, int);
 
-Object* Indenter_ctor_int(Object* apArg1, int apArg2, unsigned char apArg3)
+Indenter* Indenter_ctor_int(Indenter* apArg1, int apArg2, unsigned char apArg3)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    (&apArg1->m10)[0] = apArg2;
-    (&apArg1->m8)[0] = 0;
-    apArg1->m14 = apArg3;
-    if (apArg1->m8 == ((&apArg1->mc)[0] & 0x3fffffff))
+    apArg1->m_indent_m_capacityAndFlags = 0x80000000;
+    apArg1->m_indent_m_data = 0;
+    (&apArg1->m_indentStep)[0] = apArg2;
+    (&apArg1->m_indent_m_size)[0] = 0;
+    apArg1->m_value = apArg3;
+    if (apArg1->m_indent_m_size == ((&apArg1->m_indent_m_capacityAndFlags)[0] & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg1, 1);
     }
-    auto t1 = apArg1->m8;
-    Object2* __restrict sub = (Object2*)((uint8_t*)apArg1->m0 + (__int64)t1);
+    auto t1 = apArg1->m_indent_m_size;
+    Object2* __restrict sub = (Object2*)((uint8_t*)apArg1->m_indent_m_data + (__int64)t1);
     sub->m0 = 0;
     return apArg1;
 }
@@ -127,28 +127,28 @@ extern "C" Object hkContainerHeapAllocator_s_alloc;
 
 void SeenObjects_dtor(uint64_t* object);
 
-struct ValueBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
+struct Context {
+    void* m_indenter_m_indent_m_data;
+    uint32_t m_indenter_m_indent_m_size;
+    int32_t m_indenter_m_indent_m_capacityAndFlags;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_seenObjects_m_objectIndexFromHandle_m_elem;
 };
 
-void Context_dtor(ValueBuffer* buffer)
+void Context_dtor(Context* buffer)
 {
-    SeenObjects_dtor(&buffer->unk18);
+    SeenObjects_dtor(&buffer->m_seenObjects_m_objectIndexFromHandle_m_elem);
 
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_indenter_m_indent_m_capacityAndFlags;
+    buffer->m_indenter_m_indent_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         Object* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_indenter_m_indent_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_indenter_m_indent_m_data = 0;
+    buffer->m_indenter_m_indent_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_Context_dtor
 

@@ -551,36 +551,36 @@ void BarrierProjectile::BarrierProjectile_UpdateImpl(float delta)
 // @f4 0x140fa3430
 namespace ns_BarrierProjectile_SaveGame {
 // Growable byte buffer used when saving.
-struct SaveBuffer
+struct BGSSaveFormBuffer
 {
     void* unk00;
-    uint8_t* data;      // 0x08
-    uint32_t capacity;  // 0x10
-    uint32_t size;      // 0x14
+    uint8_t* Buffer;      // 0x08
+    uint32_t iBufferSize;  // 0x10
+    uint32_t iBufferPosition;      // 0x14
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(SaveBuffer* buffer, uint32_t newCapacity);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t newCapacity);
 
 struct BarrierProjectile
 {
     uint8_t unk000[0x270];
     float barrierValue;  // 0x270
 
-    void BarrierProjectile_SaveGame(SaveBuffer* buffer);
+    void BarrierProjectile_SaveGame(BGSSaveFormBuffer* buffer);
 };
 
-void Projectile_SaveGame(BarrierProjectile* projectile, SaveBuffer* buffer);
+void Projectile_SaveGame(BarrierProjectile* projectile, BGSSaveFormBuffer* buffer);
 
 // Saves the base projectile data, then appends the barrier value.
-void BarrierProjectile::BarrierProjectile_SaveGame(SaveBuffer* buffer)
+void BarrierProjectile::BarrierProjectile_SaveGame(BGSSaveFormBuffer* buffer)
 {
     Projectile_SaveGame(this, buffer);
     float value = barrierValue;
-    uint32_t newSize = buffer->size + sizeof(float);
-    if (newSize > buffer->capacity)
+    uint32_t newSize = buffer->iBufferPosition + sizeof(float);
+    if (newSize > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
-    *reinterpret_cast<float*>(buffer->data + buffer->size) = value;
-    buffer->size = newSize;
+    *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = newSize;
 }
 }   // namespace ns_BarrierProjectile_SaveGame
 

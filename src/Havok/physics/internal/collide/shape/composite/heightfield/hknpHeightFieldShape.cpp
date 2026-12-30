@@ -29,33 +29,33 @@
 namespace ns_hknpHeightFieldShapeCinfo_ctor {
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 
-struct ConfigState
+struct hknpHeightFieldShapeCinfo
 {
-    uint32_t kind;
+    uint32_t m_dispatchType;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
     __m128 data;
-    uint32_t first;
-    uint32_t second;
-    uint32_t third;
-    uint32_t fourth;
-    float factor;
+    uint32_t m_xRes;
+    uint32_t m_zRes;
+    uint32_t m_minMaxTreeCoarseness;
+    uint32_t m_minHeight;
+    float m_maxHeight;
 
     void initTail(__m128 values)
     {
-        first = 2;
-        second = 2;
-        fourth = 0;
+        m_xRes = 2;
+        m_zRes = 2;
+        m_minHeight = 0;
         data = values;
-        factor = -1.0f;
-        third = 2;
+        m_maxHeight = -1.0f;
+        m_minMaxTreeCoarseness = 2;
     }
 };
 
-ConfigState* hknpHeightFieldShapeCinfo_ctor(ConfigState* object)
+hknpHeightFieldShapeCinfo* hknpHeightFieldShapeCinfo_ctor(hknpHeightFieldShapeCinfo* object)
 {
-    object->kind = 3;
+    object->m_dispatchType = 3;
     object->initTail(g_vectorfConstants_3_m128_f32_0);
     return object;
 }
@@ -862,38 +862,38 @@ struct hkVector4Comparison {
     }
 };
 
-struct Vec4f {
+struct hkVector4f {
     __m128 m_quad;
 
-    void setMin(const Vec4f& a, const Vec4f& b) {
+    void setMin(const hkVector4f& a, const hkVector4f& b) {
         m_quad = _mm_min_ps(a.m_quad, b.m_quad);
     }
-    void setMax(const Vec4f& a, const Vec4f& b) {
+    void setMax(const hkVector4f& a, const hkVector4f& b) {
         m_quad = _mm_max_ps(a.m_quad, b.m_quad);
     }
-    void setMul(const Vec4f& a, const Vec4f& b) {
+    void setMul(const hkVector4f& a, const hkVector4f& b) {
         m_quad = _mm_mul_ps(a.m_quad, b.m_quad);
     }
-    hkVector4Comparison less(const Vec4f& a) const {
+    hkVector4Comparison less(const hkVector4f& a) const {
         hkVector4Comparison cmp;
         cmp.m_mask = _mm_cmplt_ps(m_quad, a.m_quad);
         return cmp;
     }
-    hkVector4Comparison lessEqual(const Vec4f& a) const {
+    hkVector4Comparison lessEqual(const hkVector4f& a) const {
         hkVector4Comparison cmp;
         cmp.m_mask = _mm_cmple_ps(m_quad, a.m_quad);
         return cmp;
     }
-    void setSelect(const hkVector4Comparison& cmp, const Vec4f& a, const Vec4f& b) {
+    void setSelect(const hkVector4Comparison& cmp, const hkVector4f& a, const hkVector4f& b) {
         m_quad = _mm_or_ps(_mm_and_ps(cmp.m_mask, a.m_quad), _mm_andnot_ps(cmp.m_mask, b.m_quad));
     }
 };
 
-struct Aabb {
-    Vec4f m_min;
-    Vec4f m_max;
+struct hkAabb {
+    hkVector4f m_min;
+    hkVector4f m_max;
 
-    void setIntersection(const Aabb& aabb0, const Aabb& aabb1) {
+    void setIntersection(const hkAabb& aabb0, const hkAabb& aabb1) {
         m_min.setMax(aabb0.m_min, aabb1.m_min);
         m_max.setMin(aabb0.m_max, aabb1.m_max);
     }
@@ -901,13 +901,13 @@ struct Aabb {
         hkVector4Comparison cmp = m_max.less(m_min);
         return cmp.anySetXYZ();
     }
-    hkBool32 overlapsUpdateSmallestNonExtraHitAabb(const Aabb& other, Aabb& smallestNonHitAabbInOut) const {
+    hkBool32 overlapsUpdateSmallestNonExtraHitAabb(const hkAabb& other, hkAabb& smallestNonHitAabbInOut) const {
         hkVector4Comparison mincomp = m_min.lessEqual(other.m_max);
         hkVector4Comparison maxcomp = other.m_min.lessEqual(m_max);
 
-        Vec4f newMax;
+        hkVector4f newMax;
         newMax.setMin(smallestNonHitAabbInOut.m_max, other.m_min);
-        Vec4f newMin;
+        hkVector4f newMin;
         newMin.setMax(smallestNonHitAabbInOut.m_min, other.m_max);
 
         smallestNonHitAabbInOut.m_min.setSelect(mincomp, smallestNonHitAabbInOut.m_min, newMin);
@@ -945,7 +945,7 @@ struct hknpCollisionQuery {
 };
 
 struct hknpAabbQuery : hknpCollisionQuery {
-    Aabb m_aabb;
+    hkAabb m_aabb;
 };
 
 class hknpBody;
@@ -966,16 +966,16 @@ struct hknpQueryFilterData {
     unsigned __int64 m_userData;
 };
 
-struct Shape {
+struct hknpHeightFieldShape {
     unsigned char m_compositeShape[0x60];
-    Aabb m_aabb;                   // +0x60
-    Vec4f m_floatToIntScale;    // +0x80
-    Vec4f m_intToFloatScale;    // +0x90
+    hkAabb m_aabb;                   // +0x60
+    hkVector4f m_floatToIntScale;    // +0x80
+    hkVector4f m_intToFloatScale;    // +0x90
 
     void queryAabbImpl(hknpCollisionQueryContext* queryContext, const hknpAabbQuery* query,
                        const hknpShapeQueryInfo* queryShapeInfo, const hknpQueryFilterData* targetShapeFilterData,
                        const hknpShapeQueryInfo* targetShapeInfo,
-                       Array<unsigned int, HeapAlloc>* hits, Aabb* nmpInOut) const;
+                       Array<unsigned int, HeapAlloc>* hits, hkAabb* nmpInOut) const;
 };
 
 typedef Array<unsigned int, HeapAlloc> hknpShapeKeyArray;
@@ -983,26 +983,26 @@ typedef Array<unsigned int, HeapAlloc> hknpShapeKeyArray;
 // Ascends the height-field quad tree for one integer AABB; the templated
 // variant that maintains a smallest-non-hit AABB takes it as the last argument.
 void hknpHeightFieldShape_queryAabb_1(hknpCollisionQueryContext* queryContext, const hknpAabbQuery* query,
-                   const hknpShapeQueryInfo* queryShapeInfo, const Aabb* intAabb,
-                   const Shape* heightField, const hknpShapeQueryInfo* targetShapeInfo,
+                   const hknpShapeQueryInfo* queryShapeInfo, const hkAabb* intAabb,
+                   const hknpHeightFieldShape* heightField, const hknpShapeQueryInfo* targetShapeInfo,
                    const hknpQueryFilterData* targetShapeFilterData, hknpShapeKeyArray* hits,
-                   Aabb* smallestNonHitAabb);
+                   hkAabb* smallestNonHitAabb);
 void hknpHeightFieldShape_queryAabb_0(hknpCollisionQueryContext* queryContext, const hknpAabbQuery* query,
-                   const hknpShapeQueryInfo* queryShapeInfo, const Aabb* intAabb,
-                   const Shape* heightField, const hknpShapeQueryInfo* targetShapeInfo,
+                   const hknpShapeQueryInfo* queryShapeInfo, const hkAabb* intAabb,
+                   const hknpHeightFieldShape* heightField, const hknpShapeQueryInfo* targetShapeInfo,
                    const hknpQueryFilterData* targetShapeFilterData, hknpShapeKeyArray* hits,
-                   Aabb* smallestNonHitAabb);
+                   hkAabb* smallestNonHitAabb);
 
 // Height-field AABB query: rejects a query box that misses the shape, otherwise
 // converts the overlap box to the shape's integer grid and descends the tree.
 // Real name: Shape::queryAabbImpl  // src: PC_PDB_2019 0x1414e5ed0
-void hknpHeightFieldShape_queryAabbImpl_hkArray(Shape* heightFieldThis,hknpCollisionQueryContext* queryContext,
+void hknpHeightFieldShape_queryAabbImpl_hkArray(hknpHeightFieldShape* heightFieldThis,hknpCollisionQueryContext* queryContext,
                                          const hknpAabbQuery* query, const hknpShapeQueryInfo* queryShapeInfo,
                                          const hknpQueryFilterData* targetShapeFilterData,
                                          const hknpShapeQueryInfo* targetShapeInfo,
-                                         hknpShapeKeyArray* hits, Aabb* nmpInOut) {
-    const Shape* heightField = heightFieldThis;
-    Aabb intersectAabb;
+                                         hknpShapeKeyArray* hits, hkAabb* nmpInOut) {
+    const hknpHeightFieldShape* heightField = heightFieldThis;
+    hkAabb intersectAabb;
     intersectAabb.setIntersection(heightField->m_aabb, query->m_aabb);
     if (intersectAabb.isEmpty()) {
         if (nmpInOut != nullptr) {
@@ -1013,11 +1013,11 @@ void hknpHeightFieldShape_queryAabbImpl_hkArray(Shape* heightFieldThis,hknpColli
         return;
     }
 
-    Aabb intAabb;
+    hkAabb intAabb;
     intAabb.m_min.setMul(heightField->m_floatToIntScale, intersectAabb.m_min);
     intAabb.m_max.setMul(heightField->m_floatToIntScale, intersectAabb.m_max);
     if (nmpInOut != nullptr) {
-        Aabb nmp;
+        hkAabb nmp;
         nmp.m_min.setMul(heightField->m_floatToIntScale, nmpInOut->m_min);
         nmp.m_max.setMul(heightField->m_floatToIntScale, nmpInOut->m_max);
         hknpHeightFieldShape_queryAabb_1(queryContext, query, queryShapeInfo, &intAabb, heightField, targetShapeInfo,
@@ -1053,38 +1053,38 @@ struct hkVector4Comparison {
     }
 };
 
-struct Vec4f {
+struct hkVector4f {
     __m128 m_quad;
 
-    void setMin(const Vec4f& a, const Vec4f& b) {
+    void setMin(const hkVector4f& a, const hkVector4f& b) {
         m_quad = _mm_min_ps(a.m_quad, b.m_quad);
     }
-    void setMax(const Vec4f& a, const Vec4f& b) {
+    void setMax(const hkVector4f& a, const hkVector4f& b) {
         m_quad = _mm_max_ps(a.m_quad, b.m_quad);
     }
-    void setMul(const Vec4f& a, const Vec4f& b) {
+    void setMul(const hkVector4f& a, const hkVector4f& b) {
         m_quad = _mm_mul_ps(a.m_quad, b.m_quad);
     }
-    hkVector4Comparison less(const Vec4f& a) const {
+    hkVector4Comparison less(const hkVector4f& a) const {
         hkVector4Comparison cmp;
         cmp.m_mask = _mm_cmplt_ps(m_quad, a.m_quad);
         return cmp;
     }
-    hkVector4Comparison lessEqual(const Vec4f& a) const {
+    hkVector4Comparison lessEqual(const hkVector4f& a) const {
         hkVector4Comparison cmp;
         cmp.m_mask = _mm_cmple_ps(m_quad, a.m_quad);
         return cmp;
     }
-    void setSelect(const hkVector4Comparison& cmp, const Vec4f& a, const Vec4f& b) {
+    void setSelect(const hkVector4Comparison& cmp, const hkVector4f& a, const hkVector4f& b) {
         m_quad = _mm_or_ps(_mm_and_ps(cmp.m_mask, a.m_quad), _mm_andnot_ps(cmp.m_mask, b.m_quad));
     }
 };
 
-struct Aabb {
-    Vec4f m_min;
-    Vec4f m_max;
+struct hkAabb {
+    hkVector4f m_min;
+    hkVector4f m_max;
 
-    void setIntersection(const Aabb& aabb0, const Aabb& aabb1) {
+    void setIntersection(const hkAabb& aabb0, const hkAabb& aabb1) {
         m_min.setMax(aabb0.m_min, aabb1.m_min);
         m_max.setMin(aabb0.m_max, aabb1.m_max);
     }
@@ -1092,13 +1092,13 @@ struct Aabb {
         hkVector4Comparison cmp = m_max.less(m_min);
         return cmp.anySetXYZ();
     }
-    hkBool32 overlapsUpdateSmallestNonExtraHitAabb(const Aabb& other, Aabb& smallestNonHitAabbInOut) const {
+    hkBool32 overlapsUpdateSmallestNonExtraHitAabb(const hkAabb& other, hkAabb& smallestNonHitAabbInOut) const {
         hkVector4Comparison mincomp = m_min.lessEqual(other.m_max);
         hkVector4Comparison maxcomp = other.m_min.lessEqual(m_max);
 
-        Vec4f newMax;
+        hkVector4f newMax;
         newMax.setMin(smallestNonHitAabbInOut.m_max, other.m_min);
-        Vec4f newMin;
+        hkVector4f newMin;
         newMin.setMax(smallestNonHitAabbInOut.m_min, other.m_max);
 
         smallestNonHitAabbInOut.m_min.setSelect(mincomp, smallestNonHitAabbInOut.m_min, newMin);
@@ -1136,7 +1136,7 @@ struct hknpCollisionQuery {
 };
 
 struct hknpAabbQuery : hknpCollisionQuery {
-    Aabb m_aabb;
+    hkAabb m_aabb;
 };
 
 class hknpBody;
@@ -1157,16 +1157,16 @@ struct hknpQueryFilterData {
     unsigned __int64 m_userData;
 };
 
-struct Shape {
+struct hknpHeightFieldShape {
     unsigned char m_compositeShape[0x60];
-    Aabb m_aabb;                   // +0x60
-    Vec4f m_floatToIntScale;    // +0x80
-    Vec4f m_intToFloatScale;    // +0x90
+    hkAabb m_aabb;                   // +0x60
+    hkVector4f m_floatToIntScale;    // +0x80
+    hkVector4f m_intToFloatScale;    // +0x90
 
     void queryAabbImpl(hknpCollisionQueryContext* queryContext, const hknpAabbQuery* query,
                        const hknpShapeQueryInfo* queryShapeInfo, const hknpQueryFilterData* targetShapeFilterData,
                        const hknpShapeQueryInfo* targetShapeInfo,
-                       Array<unsigned int, HeapAlloc>* hits, Aabb* nmpInOut) const;
+                       Array<unsigned int, HeapAlloc>* hits, hkAabb* nmpInOut) const;
 };
 
 typedef Array<unsigned int, HeapAlloc> hknpShapeKeyArray;
@@ -1174,26 +1174,26 @@ typedef Array<unsigned int, HeapAlloc> hknpShapeKeyArray;
 // Ascends the height-field quad tree for one integer AABB; the templated
 // variant that maintains a smallest-non-hit AABB takes it as the last argument.
 void hknpHeightFieldShape_queryAabb_hknpCollisionQueryCollector_1(hknpCollisionQueryContext* queryContext, const hknpAabbQuery* query,
-                   const hknpShapeQueryInfo* queryShapeInfo, const Aabb* intAabb,
-                   const Shape* heightField, const hknpShapeQueryInfo* targetShapeInfo,
+                   const hknpShapeQueryInfo* queryShapeInfo, const hkAabb* intAabb,
+                   const hknpHeightFieldShape* heightField, const hknpShapeQueryInfo* targetShapeInfo,
                    const hknpQueryFilterData* targetShapeFilterData, hknpShapeKeyArray* hits,
-                   Aabb* smallestNonHitAabb);
+                   hkAabb* smallestNonHitAabb);
 void hknpHeightFieldShape_queryAabb_hknpCollisionQueryCollector_0(hknpCollisionQueryContext* queryContext, const hknpAabbQuery* query,
-                   const hknpShapeQueryInfo* queryShapeInfo, const Aabb* intAabb,
-                   const Shape* heightField, const hknpShapeQueryInfo* targetShapeInfo,
+                   const hknpShapeQueryInfo* queryShapeInfo, const hkAabb* intAabb,
+                   const hknpHeightFieldShape* heightField, const hknpShapeQueryInfo* targetShapeInfo,
                    const hknpQueryFilterData* targetShapeFilterData, hknpShapeKeyArray* hits,
-                   Aabb* smallestNonHitAabb);
+                   hkAabb* smallestNonHitAabb);
 
 // Height-field AABB query: rejects a query box that misses the shape, otherwise
 // converts the overlap box to the shape's integer grid and descends the tree.
 // Real name: Shape::queryAabbImpl  // src: PC_PDB_2019 0x1414e6090
-void hknpHeightFieldShape_queryAabbImpl_hknpCollisionQueryCollector(Shape* heightFieldThis,hknpCollisionQueryContext* queryContext,
+void hknpHeightFieldShape_queryAabbImpl_hknpCollisionQueryCollector(hknpHeightFieldShape* heightFieldThis,hknpCollisionQueryContext* queryContext,
                                          const hknpAabbQuery* query, const hknpShapeQueryInfo* queryShapeInfo,
                                          const hknpQueryFilterData* targetShapeFilterData,
                                          const hknpShapeQueryInfo* targetShapeInfo,
-                                         hknpShapeKeyArray* hits, Aabb* nmpInOut) {
-    const Shape* heightField = heightFieldThis;
-    Aabb intersectAabb;
+                                         hknpShapeKeyArray* hits, hkAabb* nmpInOut) {
+    const hknpHeightFieldShape* heightField = heightFieldThis;
+    hkAabb intersectAabb;
     intersectAabb.setIntersection(heightField->m_aabb, query->m_aabb);
     if (intersectAabb.isEmpty()) {
         if (nmpInOut != nullptr) {
@@ -1204,11 +1204,11 @@ void hknpHeightFieldShape_queryAabbImpl_hknpCollisionQueryCollector(Shape* heigh
         return;
     }
 
-    Aabb intAabb;
+    hkAabb intAabb;
     intAabb.m_min.setMul(heightField->m_floatToIntScale, intersectAabb.m_min);
     intAabb.m_max.setMul(heightField->m_floatToIntScale, intersectAabb.m_max);
     if (nmpInOut != nullptr) {
-        Aabb nmp;
+        hkAabb nmp;
         nmp.m_min.setMul(heightField->m_floatToIntScale, nmpInOut->m_min);
         nmp.m_max.setMul(heightField->m_floatToIntScale, nmpInOut->m_max);
         hknpHeightFieldShape_queryAabb_hknpCollisionQueryCollector_1(queryContext, query, queryShapeInfo, &intAabb, heightField, targetShapeInfo,
@@ -2556,7 +2556,7 @@ namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape {
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 // A sub-shape key and the number of bits it uses so far.
-struct KeyPath
+struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
     void Append(int index, int numBits)
@@ -2571,7 +2571,7 @@ struct KeyPath
 };
 
 // The query being run (0x38 bytes).
-struct Query
+struct hknpClosestPointsQuery
 {
     void* unk00;                // 0x00
     void* unk08;                // 0x08
@@ -2583,9 +2583,9 @@ struct Query
 };
 
 // The per-shape context of the query (0x60 bytes).
-struct Context
+struct hknpShapeQueryInfo
 {
-    Context(const Context& other)
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
         : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
           unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
     {
@@ -2596,7 +2596,7 @@ struct Context
     void* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
-    KeyPath path;     // 0x18
+    hknpShapeKeyPath path;     // 0x18
     void* unk20;                // 0x20
     void* unk28;                // 0x28
     int unk30;                  // 0x30
@@ -2608,10 +2608,10 @@ struct Context
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
                    ChildData* out1);
-void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
+void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape(Walker* walker, const Query* query, const Context* context,
+void hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
                    const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
@@ -2625,10 +2625,10 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape(Walker* walker
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        Context childContext(*context);
+        hknpShapeQueryInfo childContext(*context);
         childContext.path.Append(i, shape->keyBits);
 
-        Query childQuery = *query;
+        hknpClosestPointsQuery childQuery = *query;
         childQuery.shape = child;
 
         if (walker->listener)
@@ -3092,7 +3092,7 @@ QuadTreeWalker<0, 1>::QuadTreeWalker(
 
 // @f4 0x1414f8ea0
 namespace ns_hknpHeightFieldShape_scalar_deleting_dtor {
-struct Object
+struct hknpHeightFieldShape
 {
     void* vtable;
     uint8_t unk08;
@@ -3114,9 +3114,9 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hknpMinMaxQuadTree_dtor(void* member);
 void hknpSparseCompactMap_unsigned_short_dtor(void* member);
-void hknpShape_dtor(Object* object);
+void hknpShape_dtor(hknpHeightFieldShape* object);
 
-Object* hknpHeightFieldShape_scalar_deleting_dtor(Object* object, unsigned int deleteFlags)
+hknpHeightFieldShape* hknpHeightFieldShape_scalar_deleting_dtor(hknpHeightFieldShape* object, unsigned int deleteFlags)
 {
     hknpMinMaxQuadTree_dtor(&object->unkB0);
     hknpSparseCompactMap_unsigned_short_dtor(&object->unk30);
@@ -3758,7 +3758,7 @@ class hknpShape : public hkReferencedObject
 };
 
 // A bit per element: words, then the number of bits.
-class hkBitFieldStandIn
+class hkBitField
 {
 	public:
 
@@ -3774,7 +3774,7 @@ class hknpCompressedMeshShape : public hknpShape
 	public:
 
 		hkUint8 m_compositeData[0x40];
-		hkBitFieldStandIn m_quadIsFlat;
+		hkBitField m_quadIsFlat;
 };
 
 template <typename T>
@@ -4768,7 +4768,7 @@ void hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo(uint64_t *
 
 // @f4 0x1414fac40
 namespace ns_hknpHeightFieldShapeUtils_HeightCacheT_3_get {
-struct __declspec(align(16)) Vec4
+struct __declspec(align(16)) hkVector4f
 {
     __m128 m_quad;
 };
@@ -4782,13 +4782,13 @@ struct __declspec(align(16)) HeightCache
     };
 
     Key m_keys[8][8];               // 0x000
-    Vec4 m_values[8][8];            // 0x200
+    hkVector4f m_values[8][8];            // 0x200
     unsigned short m_words[8][8];   // 0x600
     unsigned char m_flags[8][8];    // 0x680
 };
 
 // src: PC_PDB_2019 0x1414fac40
-bool hknpHeightFieldShapeUtils_HeightCacheT_3_get(HeightCache* apCache, int aiKey0, int aiKey1, Vec4& arValue,
+bool hknpHeightFieldShapeUtils_HeightCacheT_3_get(HeightCache* apCache, int aiKey0, int aiKey1, hkVector4f& arValue,
                    unsigned short& arusWord, int& aiFlag)
 {
     int iRow = aiKey0 & 7;

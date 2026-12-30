@@ -74,7 +74,7 @@ void *BSCacheDriveSystemUtility_QPartitionPrefix(const void *object, uint32_t in
 
 // @f4 0x14292d3d0
 namespace ns_BSCacheDriveSystemUtility_ctor {
-struct Object
+struct BSCacheDriveSystemUtility
 {
 	void** pVtable;
 	volatile unsigned __int64 u8;
@@ -84,7 +84,7 @@ struct Object
 };
 extern void* BSCacheDriveSystemUtility_vftable[];
 
-Object* BSCacheDriveSystemUtility_ctor(Object* apThis)
+BSCacheDriveSystemUtility* BSCacheDriveSystemUtility_ctor(BSCacheDriveSystemUtility* apThis)
 {
 	apThis->pVtable = BSCacheDriveSystemUtility_vftable;
 	apThis->u8 = 0;

@@ -41,9 +41,9 @@ BSiStateTaggingListenerSingleton* BSiStateTaggingListenerSingleton_ctor(BSiState
 
 // @f4 0x1416fd550
 namespace ns_BSiStateTaggingListenerSingleton_dtor {
-struct Object;
+struct BSiStateTaggingListenerSingleton;
 
-struct Object
+struct BSiStateTaggingListenerSingleton
 {
 	void** pVtable;
 };
@@ -52,7 +52,7 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSi
 extern void* BSiStateTaggingListenerSingleton_vftable[];
 unsigned __int64 IiStateTaggingListenerSingleton_dtor();
 
-void BSiStateTaggingListenerSingleton_dtor(Object* apThis)
+void BSiStateTaggingListenerSingleton_dtor(BSiStateTaggingListenerSingleton* apThis)
 {
 	apThis->pVtable = BSiStateTaggingListenerSingleton_vftable;
 	unsigned __int64 r0 = IiStateTaggingListenerSingleton_dtor();
@@ -63,37 +63,37 @@ void BSiStateTaggingListenerSingleton_dtor(Object* apThis)
 
 // @f4 0x1416fd580
 namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl {
-struct Node
+struct BShkbAnimationGraph
 {
     uint8_t unknown000[0x30];
-    Node* next;
+    BShkbAnimationGraph* pPendingRegistersA_pBuffer;
 };
 
-struct Manager
+struct hkbCharacter
 {
     uint8_t unknown000[0x80];
-    Node* target;
+    BShkbAnimationGraph* m_behaviorGraph;
 };
 
-struct Holder
+struct hkbContext
 {
-    Manager* manager;
-    Node* node;
+    hkbCharacter* m_character;
+    BShkbAnimationGraph* m_rootBehavior;
 };
 
-void BShkbAnimationGraph_PushiState(Node* node, uint32_t value, uint32_t index, void* data);
+void BShkbAnimationGraph_PushiState(BShkbAnimationGraph* node, uint32_t value, uint32_t index, void* data);
 
-void BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl(void* object, Holder* holder, void* data, uint32_t value, uint32_t index)
+void BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl(void* object, hkbContext* holder, void* data, uint32_t value, uint32_t index)
 {
-    Node* node = holder->node;
+    BShkbAnimationGraph* node = holder->m_rootBehavior;
     uint32_t saved = value;
     if (node == 0)
     {
-        node = holder->manager->target;
+        node = holder->m_character->m_behaviorGraph;
         if (node == 0)
             return;
     }
-    Node* current = node->next;
+    BShkbAnimationGraph* current = node->pPendingRegistersA_pBuffer;
     if (current == 0)
         return;
     BShkbAnimationGraph_PushiState(current, saved, index, data);
@@ -102,37 +102,37 @@ void BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl(void* object, Hol
 
 // @f4 0x1416fd5c0
 namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerExitImpl {
-struct Node
+struct BShkbAnimationGraph
 {
     uint8_t unknown000[0x30];
-    Node* next;
+    BShkbAnimationGraph* pPendingRegistersA_pBuffer;
 };
 
-struct Manager
+struct hkbCharacter
 {
     uint8_t unknown000[0x80];
-    Node* target;
+    BShkbAnimationGraph* m_behaviorGraph;
 };
 
-struct Holder
+struct hkbContext
 {
-    Manager* manager;
-    Node* node;
+    hkbCharacter* m_character;
+    BShkbAnimationGraph* m_rootBehavior;
 };
 
-void BShkbAnimationGraph_PopiState(Node* node, uint32_t value, uint32_t index, void* data);
+void BShkbAnimationGraph_PopiState(BShkbAnimationGraph* node, uint32_t value, uint32_t index, void* data);
 
-void BSiStateTaggingListenerSingleton_OnStateListenerExitImpl(void* object, Holder* holder, void* data, uint32_t value, uint32_t index)
+void BSiStateTaggingListenerSingleton_OnStateListenerExitImpl(void* object, hkbContext* holder, void* data, uint32_t value, uint32_t index)
 {
-    Node* node = holder->node;
+    BShkbAnimationGraph* node = holder->m_rootBehavior;
     uint32_t saved = value;
     if (node == 0)
     {
-        node = holder->manager->target;
+        node = holder->m_character->m_behaviorGraph;
         if (node == 0)
             return;
     }
-    Node* current = node->next;
+    BShkbAnimationGraph* current = node->pPendingRegistersA_pBuffer;
     if (current == 0)
         return;
     BShkbAnimationGraph_PopiState(current, saved, index, data);

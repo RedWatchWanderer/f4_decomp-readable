@@ -97,13 +97,13 @@ extern float fCombatRangedBowAttackChanceLastAttackBonusTime_uValue_str;
 extern float fCombatRangedBowAttackChanceLastAttackBonus_uValue_str;
 extern float AITimer_fTimer;
 
-struct TimeStamp {
-    float seconds;
+struct AITimeStamp {
+    float fTimeStamp;
 };
 
 struct CombatState {
     uint8_t unk00[0x58];
-    TimeStamp lastHit;
+    AITimeStamp lastHit;
 };
 
 struct CombatProcess {
@@ -122,8 +122,8 @@ struct CombatActor {
 float CombatActor::CombatAIFormulas_CalcRangedBowAttackChance() {
     float base = LerpByFactor(CombatAIFormulas_CalcRangedModifiedOffensiveMult(this), fCombatRangedBowAttackChanceMin_uValue_str, fCombatRangedBowAttackChanceMax_uValue_str);
     if (process) {
-        TimeStamp hit = process->state->lastHit;
-        float elapsed = AITimer_fTimer - hit.seconds;
+        AITimeStamp hit = process->state->lastHit;
+        float elapsed = AITimer_fTimer - hit.fTimeStamp;
         float limit = fCombatRangedBowAttackChanceLastAttackBonusTime_uValue_str;
         if (elapsed >= limit) {
             elapsed = limit;

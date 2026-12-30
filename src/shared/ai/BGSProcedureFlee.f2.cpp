@@ -321,26 +321,26 @@ extern void TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(void *, void
                           const NiPoint3 &, float, void (*)(), Reference *);
 extern void Pathing_FindPointOnNavMesh(void *, void *, void *, const NiPoint3 &, float,
                           NiPoint3 &);
-struct PositionSource {
+struct IAIWorldLocation {
   struct Methods {
     void *other[7];
-    const NiPoint3 &(*getPosition)(PositionSource *);
+    const NiPoint3 &(*getPosition)(IAIWorldLocation *);
   } *methods;
 };
-struct PositionQuery {
+struct BGSProcedureFleeExecState {
   void *methods;
-  PositionSource *source;
+  IAIWorldLocation *source;
   char queryState[0x10];
-  NiPoint3 lastPosition;
+  NiPoint3 pFleePoint;
   char handleState[0x58 - 0x2c];
-  unsigned handle;
+  unsigned hTeleportDoor;
   char options[5];
-  bool dynamic;
+  bool bUseDynamicGoalLocation;
   NiPoint3 &BGSProcedureFleeExecState_CalculateFleePointExterior(NiPoint3 &, Reference *, Reference *, bool);
 };
-NiPoint3 &PositionQuery::BGSProcedureFleeExecState_CalculateFleePointExterior(NiPoint3 &result, Reference *origin,
+NiPoint3 &BGSProcedureFleeExecState::BGSProcedureFleeExecState_CalculateFleePointExterior(NiPoint3 &result, Reference *origin,
                                        Reference *other, bool search) {
-  if (dynamic) {
+  if (bUseDynamicGoalLocation) {
     pcombatActor_BGSProcedureFlee = other;
     if (search && origin->TESObjectREFR_GetRefPersists())
       TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, origin->cell, origin->position, 4000.0f,
@@ -352,7 +352,7 @@ NiPoint3 &PositionQuery::BGSProcedureFleeExecState_CalculateFleePointExterior(Ni
         id = BSUntypedPointerHandle_21_5_hNull;
       else
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&id, spstaticTeleportDoor_BGSProcedureFlee);
-      handle = id;
+      hTeleportDoor = id;
       result = spstaticTeleportDoor_BGSProcedureFlee->TESObjectREFR_GetLinkedDoorTeleportPosition();
       Reference *ref = spstaticTeleportDoor_BGSProcedureFlee;
       if (ref) {
@@ -384,7 +384,7 @@ NiPoint3 &PositionQuery::BGSProcedureFleeExecState_CalculateFleePointExterior(Ni
   } else {
     result = source->methods->getPosition(source);
   }
-  lastPosition = result;
+  pFleePoint = result;
   return result;
 }
 }   // namespace ns_BGSProcedureFleeExecState_CalculateFleePointExterior

@@ -78,16 +78,16 @@ uint32_t * WorkbenchMenuBase_InitParams_ctor(uint32_t *self)
 // @f4 0x140bea2d0
 namespace ns_WorkbenchMenuBase_dtor {
 struct WorkbenchMenuBase;
-struct Object2;
+struct ExtraDataList;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct NiNode;
 struct Object7;
 struct Object8;
 struct Object9;
 struct Object10;
-struct Object11;
+struct TESObjectREFR;
 struct Object12;
 
 struct WorkbenchMenuBase
@@ -98,7 +98,7 @@ struct WorkbenchMenuBase
     uint8_t pad18[0x38];
     unsigned char m50; // +0x50
     uint8_t pad51[0x8f];
-    Object11* spSharedContainerRef_m_pObject; // +0xe0
+    TESObjectREFR* spSharedContainerRef_m_pObject; // +0xe0
     Object9* spWorkbenchContainerRef_m_pObject; // +0xe8
     unsigned char mf0; // +0xf0
     uint8_t padf1[0x1f];
@@ -111,8 +111,8 @@ struct WorkbenchMenuBase
     unsigned char VATSWasEnabled; // +0x2f3
     uint8_t pad2f4[0x4];
     Object7* spWorkbenchRef_m_pObject; // +0x2f8
-    Object2* spRecipeExtraDataList_pPtr; // +0x300
-    Object6* spdbItem3DGeometry_m_pObject; // +0x308
+    ExtraDataList* spRecipeExtraDataList_pPtr; // +0x300
+    NiNode* spdbItem3DGeometry_m_pObject; // +0x308
     void* QueuedCraftingComponentsA_pBuffer; // +0x310
     uint8_t pad318[0x8];
     int QueuedCraftingComponentsA_iSize; // +0x320
@@ -120,9 +120,9 @@ struct WorkbenchMenuBase
     unsigned char AutoRumblePause; // +0x334
 };
 
-struct Object2
+struct ExtraDataList
 {
-    int m0; // +0x0
+    int uiRefCount; // +0x0
 };
 
 struct Object3
@@ -145,11 +145,11 @@ struct Object5
     unsigned char m8; // +0x8
 };
 
-struct Object6
+struct NiNode
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object7
@@ -178,7 +178,7 @@ struct Object10
     int m8; // +0x8
 };
 
-struct Object11
+struct TESObjectREFR
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -235,9 +235,9 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     void* value6 = apThis->spRecipeExtraDataList_pPtr;
     if (apThis->spRecipeExtraDataList_pPtr != 0)
     {
-        Object2* value2 = apThis->spRecipeExtraDataList_pPtr;
+        ExtraDataList* value2 = apThis->spRecipeExtraDataList_pPtr;
         apThis->spRecipeExtraDataList_pPtr = 0;
-        long count0 = _InterlockedDecrement((long*)&value2->m0);
+        long count0 = _InterlockedDecrement((long*)&value2->uiRefCount);
         if (count0 == 0)
         {
             ExtraDataList_dtor(value2);
@@ -286,8 +286,8 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     BSTArrayHeapAllocator_dtor(&apThis->QueuedCraftingComponentsA_pBuffer);
     if (apThis->spdbItem3DGeometry_m_pObject != 0)
     {
-        Object6* value28 = apThis->spdbItem3DGeometry_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spdbItem3DGeometry_m_pObject->m8) == 0)
+        NiNode* value28 = apThis->spdbItem3DGeometry_m_pObject;
+        if (_InterlockedDecrement((long*)&apThis->spdbItem3DGeometry_m_pObject->m_uiRefCount) == 0)
         {
             value28->vf1();
         }
@@ -296,7 +296,7 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     if (apThis->spRecipeExtraDataList_pPtr != 0)
     {
         void* value30 = apThis->spRecipeExtraDataList_pPtr;
-        if (_InterlockedDecrement((long*)&apThis->spRecipeExtraDataList_pPtr->m0) == 0)
+        if (_InterlockedDecrement((long*)&apThis->spRecipeExtraDataList_pPtr->uiRefCount) == 0)
         {
             ExtraDataList_dtor(value30);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -455,9 +455,9 @@ void WorkbenchMenuBase_MapCodeObjectFunctions(void* apArg1)
 
 // @f4 0x140beaaf0
 namespace ns_WorkbenchMenuBase_PreDisplay {
-struct Object;
+struct WorkbenchMenuBase;
 
-struct Object
+struct WorkbenchMenuBase
 {
     uint8_t pad0[0x110];
     unsigned char m110; // +0x110
@@ -465,7 +465,7 @@ struct Object
 
 void Inventory3DManager_Display(void*);
 
-void WorkbenchMenuBase_PreDisplay(Object* apArg1)
+void WorkbenchMenuBase_PreDisplay(WorkbenchMenuBase* apArg1)
 {
     Inventory3DManager_Display(&apArg1->m110);
 }
@@ -543,20 +543,20 @@ void WorkbenchMenuBase_QueueCraftingComponent(WorkbenchMenuBase_QueueCraftingCom
 
 // @f4 0x140beb0d0
 namespace ns_WorkbenchMenuBase_StartCraftingSoundLoop {
-struct Object;
-struct Object2;
+struct WorkbenchMenuBase;
+struct BGSSoundDescriptorForm;
 
-struct Object
+struct WorkbenchMenuBase
 {
     uint8_t pad0[0x320];
-    int m320; // +0x320
+    int QueuedCraftingComponentsA_iSize; // +0x320
     uint8_t pad324[0x4];
-    void* m328; // +0x328
+    void* uiSoundTimer; // +0x328
     uint8_t pad330[0x6];
-    unsigned char m336; // +0x336
+    unsigned char bSoundsQueued; // +0x336
 };
 
-struct Object2
+struct BGSSoundDescriptorForm
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -570,17 +570,17 @@ unsigned char BSSoundHandle_IsValid(void*, void*);
 void* BSAudioManager_QInstance();
 void* BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 
-void WorkbenchMenuBase_StartCraftingSoundLoop(Object* apArg1, Object2* apArg2)
+void WorkbenchMenuBase_StartCraftingSoundLoop(WorkbenchMenuBase* apArg1, BGSSoundDescriptorForm* apArg2)
 {
     unsigned char result = BSSoundHandle_IsValid(hCraftingSoundLoop, apArg2);
     if (result != 0)
     {
         BSSoundHandle_Stop(hCraftingSoundLoop);
     }
-    if (apArg1->m320 != 0)
+    if (apArg1->QueuedCraftingComponentsA_iSize != 0)
     {
-        apArg1->m336 = 1;
-        apArg1->m328 = appTimer_uiLastTime;
+        apArg1->bSoundsQueued = 1;
+        apArg1->uiSoundTimer = appTimer_uiLastTime;
         if (0 != apArg2)
         {
             BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), hCraftingSoundLoop, &apArg2->m20, 0.0f, 0x10, 0);
@@ -665,29 +665,29 @@ void BSTArray_CopyTo_BGSPerk(const ItemArray* source, ItemArray* destination);
 struct SharedObject;
 void BGSTypedFormValuePair_Copy(SharedObject** reference, SharedObject* object); // assigns a counted reference
 
-struct Record
+struct ModChoiceData
 {
-    Record* WorkbenchMenuBase_ModChoiceData_ctor(const Record& source);
+    ModChoiceData* WorkbenchMenuBase_ModChoiceData_ctor(const ModChoiceData& source);
 
-    uint64_t      unk00;
-    uint64_t      unk08;
-    SharedObject* shared; // 0x10
+    uint64_t      pMod;
+    uint64_t      pRecipe;
+    SharedObject* pRequiredItems; // 0x10
     ItemArray     items;  // 0x18
-    bool          unk30;
-    bool          unk31;
+    bool          cRank;
+    bool          Index;
 };
 
 // Copy constructor, written out by hand.
-Record* Record::WorkbenchMenuBase_ModChoiceData_ctor(const Record& source)
+ModChoiceData* ModChoiceData::WorkbenchMenuBase_ModChoiceData_ctor(const ModChoiceData& source)
 {
-    unk00 = source.unk00;
-    unk08 = source.unk08;
-    shared = NULL;
+    pMod = source.pMod;
+    pRecipe = source.pRecipe;
+    pRequiredItems = NULL;
     BSTArrayHeapAllocator_ctor(&items.allocator);
     BSTArrayBase_ctor(&items.base);
-    unk30 = source.unk30;
-    unk31 = source.unk31;
-    BGSTypedFormValuePair_Copy(&shared, source.shared);
+    cRank = source.cRank;
+    Index = source.Index;
+    BGSTypedFormValuePair_Copy(&pRequiredItems, source.pRequiredItems);
     BSTArray_CopyTo_BGSPerk(&source.items, &items);
     return this;
 }
@@ -727,9 +727,9 @@ struct WorkbenchData {
 };
 
 // A placed workbench.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct WorkbenchReference {
+struct TESObjectREFR {
     uint8_t pad000[0xE0];
-    WorkbenchData* baseObject;  // src: reasoned
+    WorkbenchData* data_pObjectReference;  // src: reasoned
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -738,7 +738,7 @@ public:
     uint32_t GetInventoryFilterFlag();
 
     uint8_t pad000[0x2F8];
-    WorkbenchReference* workbench;  // src: reasoned
+    TESObjectREFR* workbench;  // src: reasoned
 };
 
 // The inventory filter for the workbench type (2: 2, 7: 4, else 0).  src: modding community (Buffout 4 PDB, name);
@@ -746,7 +746,7 @@ public:
 uint32_t WorkbenchMenuBase::GetInventoryFilterFlag()
 {
     if (workbench) {
-        int type = workbench->baseObject->workbenchType;
+        int type = workbench->data_pObjectReference->workbenchType;
         switch (type) {
         case 2:
             return 2;
@@ -1075,26 +1075,26 @@ void* Interface3D_Renderer_GetByName(void* registry);
 void Interface3D_Renderer_Offscreen_SetPostEffect(void* target, uint32_t state);
 
 // An object that tracks a mode and reports it to a shared target.
-struct ModeOwner {
+struct WorkbenchMenuBase {
     uint8_t unknown000[0x2f8];
-    void* active;
+    void* spWorkbenchRef;
     uint8_t unknown300[0x30];
-    int32_t mode;
+    int32_t eHighlightMode;
 
     void WorkbenchMenuBase_SetHighlightMode(int32_t newMode);
 };
 
 // Stores the new mode and passes the matching state to the target when it exists.
-void ModeOwner::WorkbenchMenuBase_SetHighlightMode(int32_t newMode)
+void WorkbenchMenuBase::WorkbenchMenuBase_SetHighlightMode(int32_t newMode)
 {
-    mode = newMode;
+    eHighlightMode = newMode;
     void* target = Interface3D_Renderer_GetByName(&strWorkbenchItem3D);
     if (target) {
         uint32_t state = 0;
-        if (active) {
-            if (mode == 0) {
+        if (spWorkbenchRef) {
+            if (eHighlightMode == 0) {
                 state = 4;
-            } else if (mode == 1) {
+            } else if (eHighlightMode == 1) {
                 state = 5;
             }
         }
@@ -1105,29 +1105,29 @@ void ModeOwner::WorkbenchMenuBase_SetHighlightMode(int32_t newMode)
 
 // @f4 0x140bec230
 namespace ns_WorkbenchMenuBase_UpdateOptimizedAutoBuildInv {
-struct Object
+struct WorkbenchMenuBase
 {
     uint8_t unk000[0xe0];
-    void* unk0e0;
+    void* spSharedContainerRef;
     uint8_t unk0e8[0x250 - 0xe8];
     uint8_t unk250[0x2a8 - 0x250];
     uint8_t unk2a8[0x10];
-    uint32_t unk2b8;
+    uint32_t OptimizedAutoBuildInv_DataA_iSize;
 };
 
 extern char ItemPriorityFunc;
 
-void WorkbenchMenuBase_BuildSharedContainer(Object* self);
+void WorkbenchMenuBase_BuildSharedContainer(WorkbenchMenuBase* self);
 void BGSInventoryList_Clear(void* arg);
 void TESObjectREFR_CopyInventoryList_BGSInventoryList(void* a, void* b, uint8_t c);
 uint32_t ArrayPartitionRecursive_lambda_1285365f(void* self, const char* str, uint32_t a, uint32_t b);
 void ArrayQuickSortRecursive_lambda_1285365f(void* self, const char* str, uint32_t a, uint32_t b);
 
-void WorkbenchMenuBase_UpdateOptimizedAutoBuildInv(Object* self)
+void WorkbenchMenuBase_UpdateOptimizedAutoBuildInv(WorkbenchMenuBase* self)
 {
     WorkbenchMenuBase_BuildSharedContainer(self);
     BGSInventoryList_Clear(self->unk250);
-    TESObjectREFR_CopyInventoryList_BGSInventoryList(self->unk0e0, self->unk250, 1);
+    TESObjectREFR_CopyInventoryList_BGSInventoryList(self->spSharedContainerRef, self->unk250, 1);
 
     uint8_t* list = self->unk2a8;
     uint32_t count = *(uint32_t*)(list + 0x10);
@@ -2049,14 +2049,14 @@ struct Array {
     inline Tuple* end() { return size == 0 ? 0 : data + size; }
 };
 
-struct ExtraListProvider {
+struct WorkbenchMenuBase {
     char pad[0x300];
-    void* extraList;
+    void* spRecipeExtraDataList;
 };
 
 struct Ctx {
     void* a;
-    ExtraListProvider* b;
+    WorkbenchMenuBase* b;
 };
 
 void BGSInventoryList_AddItem_ExtraDataList(void* a, void* first, uint32_t second, void* extraList, uint16_t flag);
@@ -2068,7 +2068,7 @@ int BSTArray_ForEach_lambda_7a9d09f8(Array* arr, Ctx* ctx)
     for (; it != last; ++it) {
         void* first = it->first;
         uint32_t second = it->second;
-        BGSInventoryList_AddItem_ExtraDataList(ctx->a, first, second, ctx->b->extraList, 0);
+        BGSInventoryList_AddItem_ExtraDataList(ctx->a, first, second, ctx->b->spRecipeExtraDataList, 0);
     }
     return 1;
 }
@@ -2163,13 +2163,13 @@ extern "C" void WorkbenchMenuBase_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct WorkbenchMenuBase
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *WorkbenchMenuBase_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::WorkbenchMenuBase_scalar_deleting_dtor(unsigned int flag)
+void *WorkbenchMenuBase::WorkbenchMenuBase_scalar_deleting_dtor(unsigned int flag)
 {
     WorkbenchMenuBase_dtor(this);
 

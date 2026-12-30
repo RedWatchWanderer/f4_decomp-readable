@@ -78,9 +78,9 @@ const void* getVtablehkpPointToPlaneConstraintData()
 
 // @f4 0x141df2b40
 namespace ns_hkpPointToPlaneConstraintData_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkpPointToPlaneConstraintData;
 
-struct Object
+struct hkpPointToPlaneConstraintData
 {
     void* m0; // +0x0
 };
@@ -88,7 +88,7 @@ struct Object
 extern unsigned char hkpPointToPlaneConstraintData_vftable[];
 void hkpConstraintData_ctor(void*);
 
-void* hkpPointToPlaneConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkpPointToPlaneConstraintData_ctor_hkFinishLoadedObjectFlag(hkpPointToPlaneConstraintData* apArg1)
 {
     hkpConstraintData_ctor(apArg1);
     apArg1->m0 = hkpPointToPlaneConstraintData_vftable;

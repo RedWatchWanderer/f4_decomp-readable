@@ -102,12 +102,12 @@ namespace ns_hclConvexHeightFieldShape_createTransformedShape {
 extern "C" void hkString_memCpy(void* dst, void* src, uint32_t size);
 extern "C" void hkTransformf_setMulMulInverse(void* dst, void* src, void* arg);
 
-struct Cls {
+struct hclShapeBufferStorage {
     uint8_t unk00[0x60];
     uint8_t unk60[0x40];
 };
 
-extern "C" Cls* hclConvexHeightFieldShape_createTransformedShape(void* src, void* arg, Cls* self)
+extern "C" hclShapeBufferStorage* hclConvexHeightFieldShape_createTransformedShape(void* src, void* arg, hclShapeBufferStorage* self)
 {
     hkString_memCpy(self, src, 0xb0);
     uint8_t tmp[0x40];

@@ -11,10 +11,10 @@
 
 // @f4 0x141c36ba0
 namespace ns_NiBSplineCompColorInterpolator_CopyMembers {
-struct Object;
+struct NiBSplineCompColorInterpolator;
 struct Arg1;
 
-struct Object
+struct NiBSplineCompColorInterpolator
 {
 	char pad00[0x48];
 	unsigned int u48;
@@ -30,7 +30,7 @@ struct Arg1
 
 void NiBSplineColorInterpolator_CopyMembers();
 
-void NiBSplineCompColorInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiBSplineCompColorInterpolator_CopyMembers(NiBSplineCompColorInterpolator* apThis, Arg1* apArg1)
 {
 	NiBSplineColorInterpolator_CopyMembers();
 	apArg1->u48 = apThis->u48;
@@ -42,38 +42,38 @@ void NiBSplineCompColorInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x141c36be0
 namespace ns_NiBSplineCompColorInterpolator_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 8-byte field at +0x48.  src: reasoned name
-struct Record {
+struct NiBSplineCompColorInterpolator {
     char unknown000[0x48];
-    uint64_t value;
+    uint64_t m_afCompScalars;
 
-    void NiBSplineCompColorInterpolator_LoadBinary(File* file);
+    void NiBSplineCompColorInterpolator_LoadBinary(NiStream* file);
 };
 
-void NiBSplineColorInterpolator_LoadBinary(Record* record, File* file);
+void NiBSplineColorInterpolator_LoadBinary(NiBSplineCompColorInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiBSplineCompColorInterpolator_LoadBinary(File* file)
+void NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_LoadBinary(NiStream* file)
 {
     NiBSplineColorInterpolator_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 8);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_afCompScalars, 8);
 }
 }   // namespace ns_NiBSplineCompColorInterpolator_LoadBinary
 
@@ -98,7 +98,7 @@ bool NiBSplineCompColorInterpolator_RegisterStreamables()
 // @f4 0x141c36c60
 namespace ns_NiBSplineCompColorInterpolator_SaveBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -106,31 +106,31 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 // A record with a 8-byte field at +0x48.  src: reasoned name
-struct Record {
+struct NiBSplineCompColorInterpolator {
     char unknown000[0x48];
-    uint64_t value;
+    uint64_t m_afCompScalars;
 
-    void NiBSplineCompColorInterpolator_SaveBinary(File* file);
+    void NiBSplineCompColorInterpolator_SaveBinary(NiStream* file);
 };
 
-void NiBSplineColorInterpolator_SaveBinary(Record* record, File* file);
+void NiBSplineColorInterpolator_SaveBinary(NiBSplineCompColorInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiBSplineCompColorInterpolator_SaveBinary(File* file)
+void NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_SaveBinary(NiStream* file)
 {
     NiBSplineColorInterpolator_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 8);
+    NiBinaryStream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_afCompScalars, 8);
 }
 }   // namespace ns_NiBSplineCompColorInterpolator_SaveBinary
 
@@ -241,20 +241,20 @@ NiObject* NiBSplineCompColorInterpolator::CreateObject()
 
 // @f4 0x141c36dd0
 namespace ns_NiBSplineCompColorInterpolator_ctor_NiBSplineData {
-struct Object
+struct NiBSplineCompColorInterpolator
 {
 	void** pVtable;
 	char pad08[0x40];
-	unsigned __int64 u48;
+	unsigned __int64 m_afCompScalars;
 };
-void NiBSplineColorInterpolator_ctor_NiBSplineData(Object* apThis);
+void NiBSplineColorInterpolator_ctor_NiBSplineData(NiBSplineCompColorInterpolator* apThis);
 extern void* NiBSplineCompColorInterpolator_vftable[];
 
-Object* NiBSplineCompColorInterpolator_ctor_NiBSplineData(Object* apThis)
+NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator_ctor_NiBSplineData(NiBSplineCompColorInterpolator* apThis)
 {
 	NiBSplineColorInterpolator_ctor_NiBSplineData(apThis);
 	apThis->pVtable = NiBSplineCompColorInterpolator_vftable;
-	apThis->u48 = 0x7f7fffff7f7fffff;
+	apThis->m_afCompScalars = 0x7f7fffff7f7fffff;
 	return apThis;
 }
 }   // namespace ns_NiBSplineCompColorInterpolator_ctor_NiBSplineData

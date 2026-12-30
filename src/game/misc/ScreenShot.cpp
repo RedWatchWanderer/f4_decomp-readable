@@ -92,11 +92,11 @@ void TakeScreenShot(const char* apFilename, unsigned int aeFormat, unsigned int 
 namespace ns_ScreenShot_BufferScreenShot {
 struct Object;
 struct Object2;
-struct Object3;
+struct NiTexture;
 
 struct Object
 {
-    Object3* m0; // +0x0
+    NiTexture* m0; // +0x0
 };
 
 struct Object2
@@ -105,13 +105,13 @@ struct Object2
     int m8; // +0x8
 };
 
-struct Object3
+struct NiTexture
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x2c];
-    void* m38; // +0x38
+    void* pRendererTexture; // +0x38
 };
 
 
@@ -138,17 +138,17 @@ void ScreenShot_BufferScreenShot(Object* apArg1, int apArg2, int apArg3, int apA
         Object2* result5 = (Object2*)(NiTexture_CreateEmpty(result4, 0, 0));
         if ((void*)apArg1->m0 != (void*)result5)
         {
-            Object3* value7 = apArg1->m0;
+            NiTexture* value7 = apArg1->m0;
             if (result5 != 0)
             {
                 void* value6 = apArg1->m0;
                 _InterlockedIncrement((long*)&result5->m8);
-                value7 = (Object3*)value6;
+                value7 = (NiTexture*)value6;
             }
-            apArg1->m0 = (Object3*)result5;
+            apArg1->m0 = (NiTexture*)result5;
             if (value7 != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&value7->m8);
+                long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
                 if (count0 == 0)
                 {
                     value7->vf1();
@@ -157,9 +157,9 @@ void ScreenShot_BufferScreenShot(Object* apArg1, int apArg2, int apArg3, int apA
         }
         BSFixedString_dtor(tmp);
     }
-    Object3* value10 = apArg1->m0;
+    NiTexture* value10 = apArg1->m0;
     void* result8 = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(BSGraphics_gRenderTargetManager, apArg3, 0, 0, apArg4);
-    value10->m38 = result8;
+    value10->pRendererTexture = result8;
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
     BSGraphics_RenderTargetManager_ReleaseRenderTarget(BSGraphics_gRenderTargetManager, apArg3);
 }

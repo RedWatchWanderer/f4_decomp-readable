@@ -456,15 +456,15 @@ int NiCollisionUtils::TriTriFindIntersect(float fTime, NiAVObject* pkGeom1, NiAV
 
 // @f4 0x141be18d0
 namespace ns_NiCollisionUtils_TriToBndVolTestIntersect {
-struct CollisionPoint {
+struct NiPoint3 {
   float x, y, z;
-  void set(const CollisionPoint &p) {
+  void set(const NiPoint3 &p) {
     x = p.x;
     y = p.y;
     z = p.z;
   }
 };
-struct CollisionTransform {
+struct NiTransform {
   struct Row {
     float x, y, z, w;
     void set(const Row &v) {
@@ -475,10 +475,10 @@ struct CollisionTransform {
     }
   };
   Row rotation[3];
-  CollisionPoint translate;
+  NiPoint3 translate;
   float scale;
-  CollisionTransform() : scale(1.0f) {}
-  void set(const CollisionTransform &other) {
+  NiTransform() : scale(1.0f) {}
+  void set(const NiTransform &other) {
     rotation[0].set(other.rotation[0]);
     rotation[1].set(other.rotation[1]);
     rotation[2].set(other.rotation[2]);
@@ -490,14 +490,14 @@ struct CollisionVolume;
 struct VolumeMethods {
   void (*precedingMethods[5])();
   void (*update)(CollisionVolume *, CollisionVolume *,
-                 const CollisionTransform &);
+                 const NiTransform &);
 };
 struct CollisionVolume {
   const VolumeMethods *methods;
 };
 struct CollisionData {
   char baseFields[0x24];
-  CollisionPoint velocity;
+  NiPoint3 velocity;
   int propagation;
   unsigned mode;
   CollisionVolume *modelVolume, *worldVolume;
@@ -506,40 +506,40 @@ struct CollisionData {
   char vertexInfo[0xc];
   unsigned short triangleCount;
 };
-struct SceneObject {
+struct NiAVObject {
   char baseFields[0x70];
-  CollisionTransform world;
+  NiTransform m_kWorld;
   char properties[0x50];
-  CollisionData *collision;
+  CollisionData *m_spCollisionObject;
 };
 struct TriangleView {
-  const CollisionPoint *a, *b, *c;
+  const NiPoint3 *a, *b, *c;
 };
 extern void NiCollisionData_CreateWorldVertices(CollisionData *);
 extern void NiCollisionData_UpdateWorldVertices(CollisionData *);
 extern bool NiCollisionData_GetWorldTriangle(CollisionData *, unsigned short,
-                          const CollisionPoint *&, const CollisionPoint *&,
-                          const CollisionPoint *&);
-extern bool NiBoundingVolume_TestTriIntersect(float, CollisionVolume *, const CollisionPoint &,
-                          const CollisionPoint *, const CollisionPoint *,
-                          const CollisionPoint *, const CollisionPoint &);
+                          const NiPoint3 *&, const NiPoint3 *&,
+                          const NiPoint3 *&);
+extern bool NiBoundingVolume_TestTriIntersect(float, CollisionVolume *, const NiPoint3 &,
+                          const NiPoint3 *, const NiPoint3 *,
+                          const NiPoint3 *, const NiPoint3 &);
 extern int NiCollisionData_TestCollisionProcessing(CollisionData *, int, int);
 
-bool NiCollisionUtils_TriToBndVolTestIntersect(float step, SceneObject *first, SceneObject *second,
+bool NiCollisionUtils_TriToBndVolTestIntersect(float step, NiAVObject *first, NiAVObject *second,
                   bool &hit) {
-  CollisionData *firstData = first->collision;
-  CollisionData *secondData = second->collision;
+  CollisionData *firstData = first->m_spCollisionObject;
+  CollisionData *secondData = second->m_spCollisionObject;
   CollisionData *mesh;
   CollisionData *solid;
-  CollisionTransform world;
+  NiTransform world;
   if (firstData->mode > 1) {
     mesh = secondData;
     solid = firstData;
-    world.set(first->world);
+    world.set(first->m_kWorld);
   } else {
     mesh = firstData;
     solid = secondData;
-    world.set(second->world);
+    world.set(second->m_kWorld);
   }
   if (!solid->modelVolume)
     return false;
@@ -567,15 +567,15 @@ bool NiCollisionUtils_TriToBndVolTestIntersect(float step, SceneObject *first, S
 
 // @f4 0x141be1be0
 namespace ns_NiCollisionUtils_TriToBndVolFindIntersect {
-struct CollisionPoint {
+struct NiPoint3 {
   float x, y, z;
-  void set(const CollisionPoint &p) {
+  void set(const NiPoint3 &p) {
     x = p.x;
     y = p.y;
     z = p.z;
   }
 };
-struct CollisionTransform {
+struct NiTransform {
   struct Row {
     float x, y, z, w;
     void set(const Row &v) {
@@ -586,10 +586,10 @@ struct CollisionTransform {
     }
   };
   Row rotation[3];
-  CollisionPoint translate;
+  NiPoint3 translate;
   float scale;
-  CollisionTransform() : scale(1.0f) {}
-  void set(const CollisionTransform &other) {
+  NiTransform() : scale(1.0f) {}
+  void set(const NiTransform &other) {
     rotation[0].set(other.rotation[0]);
     rotation[1].set(other.rotation[1]);
     rotation[2].set(other.rotation[2]);
@@ -601,14 +601,14 @@ struct CollisionVolume;
 struct VolumeMethods {
   void (*precedingMethods[5])();
   void (*update)(CollisionVolume *, CollisionVolume *,
-                 const CollisionTransform &);
+                 const NiTransform &);
 };
 struct CollisionVolume {
   const VolumeMethods *methods;
 };
 struct CollisionData {
   char baseFields[0x24];
-  CollisionPoint velocity;
+  NiPoint3 velocity;
   int propagation;
   unsigned mode;
   CollisionVolume *modelVolume, *worldVolume;
@@ -617,48 +617,48 @@ struct CollisionData {
   char vertexInfo[0xc];
   unsigned short triangleCount;
 };
-struct SceneObject {
+struct NiAVObject {
   char baseFields[0x70];
-  CollisionTransform world;
+  NiTransform m_kWorld;
   char properties[0x50];
-  CollisionData *collision;
+  CollisionData *m_spCollisionObject;
 };
 struct TriangleView {
-  const CollisionPoint *a, *b, *c;
+  const NiPoint3 *a, *b, *c;
 };
-struct CollisionResult {
+struct Intersect {
   char objects[0x20];
-  float time;
-  CollisionPoint point, normalA, normalB;
-  TriangleView *triangleA, *triangleB;
+  float fTime;
+  NiPoint3 point, normalA, normalB;
+  TriangleView *triangleA, *appkTri2;
 };
 extern void NiCollisionData_CreateWorldVertices(CollisionData *);
 extern void NiCollisionData_UpdateWorldVertices(CollisionData *);
 extern bool NiCollisionData_GetWorldTriangle(CollisionData *, unsigned short,
-                          const CollisionPoint *&, const CollisionPoint *&,
-                          const CollisionPoint *&);
-extern bool NiBoundingVolume_FindTriIntersect(float, CollisionVolume *, const CollisionPoint &,
-                          const CollisionPoint *, const CollisionPoint *,
-                          const CollisionPoint *, const CollisionPoint &,
-                          float &, CollisionPoint &, bool, CollisionPoint &,
-                          CollisionPoint &);
-extern int NiCollisionData_FindCollisionProcessing(CollisionData *, CollisionResult &, int, int);
+                          const NiPoint3 *&, const NiPoint3 *&,
+                          const NiPoint3 *&);
+extern bool NiBoundingVolume_FindTriIntersect(float, CollisionVolume *, const NiPoint3 &,
+                          const NiPoint3 *, const NiPoint3 *,
+                          const NiPoint3 *, const NiPoint3 &,
+                          float &, NiPoint3 &, bool, NiPoint3 &,
+                          NiPoint3 &);
+extern int NiCollisionData_FindCollisionProcessing(CollisionData *, Intersect &, int, int);
 
-int NiCollisionUtils_TriToBndVolFindIntersect(float step, SceneObject *first, SceneObject *second,
-                  bool normals, CollisionResult &result, bool &hit) {
-  CollisionData *firstData = first->collision;
-  CollisionData *secondData = second->collision;
+int NiCollisionUtils_TriToBndVolFindIntersect(float step, NiAVObject *first, NiAVObject *second,
+                  bool normals, Intersect &result, bool &hit) {
+  CollisionData *firstData = first->m_spCollisionObject;
+  CollisionData *secondData = second->m_spCollisionObject;
   CollisionData *mesh;
   CollisionData *solid;
-  CollisionTransform world;
+  NiTransform world;
   if (firstData->mode > 1) {
     mesh = secondData;
     solid = firstData;
-    world.set(first->world);
+    world.set(first->m_kWorld);
   } else {
     mesh = firstData;
     solid = secondData;
-    world.set(second->world);
+    world.set(second->m_kWorld);
   }
   if (!solid->modelVolume)
     return 0;
@@ -672,12 +672,12 @@ int NiCollisionUtils_TriToBndVolFindIntersect(float step, SceneObject *first, Sc
     TriangleView triangle;
     if (NiCollisionData_GetWorldTriangle(mesh, index, triangle.a, triangle.b, triangle.c) &&
         NiBoundingVolume_FindTriIntersect(step, volume, solid->velocity, triangle.a, triangle.b,
-                      triangle.c, mesh->velocity, result.time, result.point,
+                      triangle.c, mesh->velocity, result.fTime, result.point,
                       normals, result.normalA, result.normalB)) {
       if (mesh == firstData)
         result.triangleA = &triangle;
       else
-        result.triangleB = &triangle;
+        result.appkTri2 = &triangle;
       hit = true;
       int action =
           NiCollisionData_FindCollisionProcessing(mesh, result, mesh->propagation, solid->propagation);

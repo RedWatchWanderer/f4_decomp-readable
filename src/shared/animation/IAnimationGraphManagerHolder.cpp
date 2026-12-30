@@ -86,7 +86,7 @@ public:
 };
 
 // src: reasoned name. The object asked (virtual slot 4 fills a counted pointer).
-class AskedForObject {
+class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -96,7 +96,7 @@ public:
 };
 
 // src: reasoned name. Whether virtual slot 4 hands an object back; the object itself is released at once.
-bool IAnimationGraphManagerHolder_HasAnimationGraphManager(AskedForObject* object)
+bool IAnimationGraphManagerHolder_HasAnimationGraphManager(IAnimationGraphManagerHolder* object)
 {
     HandedBackObject* result = 0;
     bool found = object->Get(&result);
@@ -110,23 +110,23 @@ bool IAnimationGraphManagerHolder_HasAnimationGraphManager(AskedForObject* objec
 
 // @f4 0x14081d000
 namespace ns_IAnimationGraphManagerHolder_SaveAnimationGraphManager {
-struct RefCounted
+struct BSAnimationGraphManager
 {
     virtual void unk00(int flags) = 0;
 
-    long refCount;
+    long uiRefCount;
 };
 
-struct Source
+struct IAnimationGraphManagerHolder
 {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20(RefCounted** out);
+    virtual void unk20(BSAnimationGraphManager** out);
 };
 
-struct Target
+struct IAnimationStreamWrite
 {
     virtual void unk00();
     virtual void unk08();
@@ -138,11 +138,11 @@ struct Target
     virtual void unk38(bool* flag);
 };
 
-void BSAnimationGraphManager_Save(RefCounted* object, Target* target, uint8_t flag);
+void BSAnimationGraphManager_Save(BSAnimationGraphManager* object, IAnimationStreamWrite* target, uint8_t flag);
 
-bool IAnimationGraphManagerHolder_SaveAnimationGraphManager(Source* source, Target* target, uint8_t flag)
+bool IAnimationGraphManagerHolder_SaveAnimationGraphManager(IAnimationGraphManagerHolder* source, IAnimationStreamWrite* target, uint8_t flag)
 {
-    RefCounted* object = 0;
+    BSAnimationGraphManager* object = 0;
     source->unk20(&object);
 
     bool result = false;
@@ -159,8 +159,8 @@ bool IAnimationGraphManagerHolder_SaveAnimationGraphManager(Source* source, Targ
         target->unk38(&setFlag);
     }
 
-    RefCounted* ref = object;
-    if (ref != 0 && _InterlockedDecrement(&ref->refCount) == 0)
+    BSAnimationGraphManager* ref = object;
+    if (ref != 0 && _InterlockedDecrement(&ref->uiRefCount) == 0)
         ref->unk00(1);
 
     return result;
@@ -385,7 +385,7 @@ bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRea
 
 // @f4 0x14081d260
 namespace ns_IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer {
-struct Object {
+struct IAnimationStreamRead {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual void unk10() = 0;
@@ -397,30 +397,30 @@ struct Object {
     virtual void unk40(bool* flag) = 0;
 };
 
-struct Target {
+struct BSAnimationGraphManager {
     uint8_t unk00[0xE0];
 };
 
 struct Holder {
-    Target* target;
+    BSAnimationGraphManager* target;
 };
 
-void BSAnimationGraphManager_Load(Target* target, Object* object);
-void BSAnimationGraphManager_ctor(Target* target);
-void BSAnimationGraphManager_dtor(Target* target);
+void BSAnimationGraphManager_Load(BSAnimationGraphManager* target, IAnimationStreamRead* object);
+void BSAnimationGraphManager_ctor(BSAnimationGraphManager* target);
+void BSAnimationGraphManager_dtor(BSAnimationGraphManager* target);
 
-bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(Object* object, Holder* holder)
+bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(IAnimationStreamRead* object, Holder* holder)
 {
     bool flag = true;
     object->unk40(&flag);
     if (flag)
     {
-        Target* target = holder->target;
+        BSAnimationGraphManager* target = holder->target;
         if (target)
             BSAnimationGraphManager_Load(target, object);
         else
         {
-            Target temp;
+            BSAnimationGraphManager temp;
             BSAnimationGraphManager_ctor(&temp);
             BSAnimationGraphManager_Load(&temp, object);
             BSAnimationGraphManager_dtor(&temp);
@@ -632,7 +632,7 @@ namespace ns_IAnimationGraphManagerHolder_InitializeGraph {
 class UpdateArgument;
 
 // src: reasoned name. An object updated through its virtuals at slots 8 and 9.
-class TwoSlotObject {
+class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -649,7 +649,7 @@ public:
 };
 
 // Prepares the object (slot 8), then applies the argument (slot 9).
-void TwoSlotObject::IAnimationGraphManagerHolder_InitializeGraph(UpdateArgument* argument)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_InitializeGraph(UpdateArgument* argument)
 {
     Prepare();
     Apply(argument);
@@ -685,7 +685,7 @@ struct Target
     void* object;
 };
 
-class Owner
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -704,7 +704,7 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 void BSAnimationGraphManager_RegisterChannels(void* object, ScrapArray* a);
 void BSAnimationGraphManager_Activate(void* object);
 
-void Owner::IAnimationGraphManagerHolder_InitializeGraphManager(Target* target)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_InitializeGraphManager(Target* target)
 {
     if (target->object)
     {
@@ -947,7 +947,7 @@ public:
     bool BSAnimationGraphManager_SetTargets(const LocalBSScrapArray<NiAVObject*>& aTargets, bool abMapBonesC);
 };
 
-class LocalIAnimationGraphManagerHolder
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk_00();
@@ -962,7 +962,7 @@ public:
     bool IAnimationGraphManagerHolder_SetAnimationGraphTargets(bool abMapBonesC);
 };
 
-bool LocalIAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetAnimationGraphTargets(bool abMapBonesC)
+bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetAnimationGraphTargets(bool abMapBonesC)
 {
     bool result = false;
     LocalBSScrapArray<NiAVObject*> nodeToAnimateA;
@@ -1011,7 +1011,7 @@ struct FlagSave
 };
 
 // The object that produces the result.  src: reasoned name
-class ResultSource
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void Slot0();                       // 0x00
@@ -1032,7 +1032,7 @@ inline void ReleaseResult(RefObject* pResult)
 }
 
 // Collects the result and runs the handler under the thread flag.  src: reasoned name
-bool IAnimationGraphManagerHolder_SetAnimationGraphTargets_BSScrapArray(ResultSource* pThis, void* pArg, bool bFlag)
+bool IAnimationGraphManagerHolder_SetAnimationGraphTargets_BSScrapArray(IAnimationGraphManagerHolder* pThis, void* pArg, bool bFlag)
 {
     bool bHandled = false;
     FlagSave kSave;
@@ -1108,7 +1108,7 @@ struct BSAnimationGraphManager
     volatile long refCount;
 };
 
-class LocalIAnimationGraphManagerHolder
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void V00();
@@ -1129,7 +1129,7 @@ public:
     bool IAnimationGraphManagerHolder_SetAnimationGraphManager(BSAnimationGraphManager*& aspAnimGraphMgr);
 };
 
-bool LocalIAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetAnimationGraphManager(BSAnimationGraphManager*& aspAnimGraphMgr)
+bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetAnimationGraphManager(BSAnimationGraphManager*& aspAnimGraphMgr)
 {
     BSAnimationGraphManager* spoldManager = 0;
     GetAnimationGraphManagerImpl(spoldManager);
@@ -1412,12 +1412,12 @@ namespace ns_IAnimationGraphManagerHolder_RevertAnimationGraphManager_BSTSmartPo
 // addr: 0x14081e240
 // src: reasoned from disassembly; PC_PDB_2019 0x14081e240 (IAnimationGraphManagerHolder::RevertAnimationGraphManager)
 
-class LocalIAnimationGraphManagerHolder;
+class IAnimationGraphManagerHolder;
 
 // ResetVariableFunctor
 struct LocalResetVariableFunctor
 {
-    LocalIAnimationGraphManagerHolder* pHolder;
+    IAnimationGraphManagerHolder* pHolder;
     bool bSuccess;
 };
 
@@ -1440,10 +1440,10 @@ public:
     operator bool() const { return pPtr != 0; }
 };
 
-class LocalIAnimationGraphManagerHolder
+class IAnimationGraphManagerHolder
 {
 public:
-    virtual ~LocalIAnimationGraphManagerHolder();
+    virtual ~IAnimationGraphManagerHolder();
     virtual void Unk_01();
     virtual void Unk_02();
     virtual void SetAnimationGraphManagerActive(bool abActive);
@@ -1457,7 +1457,7 @@ public:
     bool IAnimationGraphManagerHolder_RevertAnimationGraphManager_BSTSmartPointer(BSTSmartPointer<LocalBSAnimationGraphManager>& aspAnimGraphMgr, bool abPerformModifyInitialAnimationStateC);
 };
 
-bool LocalIAnimationGraphManagerHolder::IAnimationGraphManagerHolder_RevertAnimationGraphManager_BSTSmartPointer(BSTSmartPointer<LocalBSAnimationGraphManager>& aspAnimGraphMgr, bool abPerformModifyInitialAnimationStateC)
+bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_RevertAnimationGraphManager_BSTSmartPointer(BSTSmartPointer<LocalBSAnimationGraphManager>& aspAnimGraphMgr, bool abPerformModifyInitialAnimationStateC)
 {
     bool bResult = aspAnimGraphMgr && aspAnimGraphMgr->BSAnimationGraphManager_RevertManager();
     if (bResult)
@@ -1604,27 +1604,27 @@ struct Sub
     uint32_t unk22c;
 };
 
-struct Task
+struct IAnimationGraphManagerLoadingTask
 {
     void* unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
+    uint64_t spParent;
+    uint64_t pChildren;
     uint64_t unk058;
     void* unk060;
     uint64_t unk068;
-    uint64_t unk070;
+    uint64_t pNext;
     uint64_t unk078;
     uint64_t unk080;
     uint64_t unk088;
-    uint64_t unk090;
+    uint64_t HandlesA_ExtendedBuffer_Core_Buffer;
     uint64_t unk098;
     uint64_t unk0a0;
     uint64_t unk0a8;
@@ -1632,13 +1632,13 @@ struct Task
     uint64_t unk0b8;
     uint64_t unk0c0;
     uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
+    uint64_t pArg;
+    uint64_t pCallback;
     Sub sub;
-    uint32_t unk310;
+    uint32_t uiState;
 };
 
-Task* IAnimationGraphManagerLoadingTask_ctor_char(Task* task, void* context, uint32_t value)
+IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask_ctor_char(IAnimationGraphManagerLoadingTask* task, void* context, uint32_t value)
 {
     BShkbHkxDB_QueuedHandles_ctor(task, value, 0);
     Sub* sub = &task->sub;
@@ -1648,7 +1648,7 @@ Task* IAnimationGraphManagerLoadingTask_ctor_char(Task* task, void* context, uin
     sub->unk110 = 0;
     sub->unk220 = 0;
     sub->unk228 = 0;
-    task->unk310 = 0;
+    task->uiState = 0;
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(sub, context, 0);
     return task;
 }
@@ -1741,23 +1741,23 @@ struct GraphSlot {
     uint32_t count;        // 0x110
 };
 
-struct GraphLoadingTask {
+struct IAnimationGraphManagerLoadingTask {
     void* vtable;                  // 0x00
     uint8_t unk08[0x58];
     void* flushVtable;             // 0x60
     uint8_t unk68[0x78];
     GraphSlot slots[2];  // 0xe0
-    uint32_t unk310;               // 0x310
+    uint32_t uiState;               // 0x310
 };
 
 extern void* IAnimationGraphManagerLoadingTask_vftable_QueuedFile[];
 extern void* IAnimationGraphManagerLoadingTask_vftable_BSResource[];
 
-void BShkbHkxDB_QueuedHandles_ctor(GraphLoadingTask* task, uint32_t arg, uint32_t zero);
+void BShkbHkxDB_QueuedHandles_ctor(IAnimationGraphManagerLoadingTask* task, uint32_t arg, uint32_t zero);
 void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(GraphSlot* slot, const char* name, uint32_t zero);
 
 // IAnimationGraphManagerLoadingTask constructor.  src: RTTI
-GraphLoadingTask* IAnimationGraphManagerLoadingTask_ctor_uint(GraphLoadingTask* task, GraphSlot* source,
+IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask_ctor_uint(IAnimationGraphManagerLoadingTask* task, GraphSlot* source,
                                          uint32_t count, uint32_t arg)
 {
     BShkbHkxDB_QueuedHandles_ctor(task, arg, 0);
@@ -1768,7 +1768,7 @@ GraphLoadingTask* IAnimationGraphManagerLoadingTask_ctor_uint(GraphLoadingTask* 
     slot[0].count = 0;
     slot[1].name = 0;
     slot[1].count = 0;
-    task->unk310 = 0;
+    task->uiState = 0;
     uint32_t n = count < 2 ? count : 2;
     for (uint32_t i = 0; i < n; ++i) {
         const char* name = source->name;
@@ -1785,7 +1785,7 @@ namespace ns_IAnimationGraphManagerLoadingTask_SetDefaultTargets {
 void IAnimationGraphManagerHolder_SetAnimationGraphTargets(void* object, bool flag);  // the follow-up
 
 // src: reasoned name. Gives virtual slot 22's answer.
-class Slot22Source {
+class IAnimationGraphManagerLoadingTask {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1813,7 +1813,7 @@ public:
 };
 
 // src: reasoned name. Passes what virtual slot 22 gives to 0x14081daa0 with true.
-void IAnimationGraphManagerLoadingTask_SetDefaultTargets(Slot22Source* source)
+void IAnimationGraphManagerLoadingTask_SetDefaultTargets(IAnimationGraphManagerLoadingTask* source)
 {
     IAnimationGraphManagerHolder_SetAnimationGraphTargets(source->Get(), true);
 }
@@ -1961,13 +1961,13 @@ struct Element;
 // Tests one element against the query at the point.
 bool BShkbAnimationGraph_SetVariableImpl_NiPoint3(Element* element, ElementQuery* query, Point3* point);
 
-struct ElementOwner {
+struct BSAnimationGraphManager {
     void* unk00;       // 00
     void* unk08;       // 08
-    void* unk10;       // 10
+    void* spBoundChannelA_pBuffer;       // 10
     void* unk18;       // 18
     void* unk20;       // 20
-    void* unk28;       // 28
+    void* spBumpedChannelA_pBuffer;       // 28
     void* unk30;       // 30
     void* unk38;       // 38
     uint32_t elementCapacity;  // 40: the top bit is set while the elements are stored inline
@@ -1975,22 +1975,22 @@ struct ElementOwner {
         Element** heapElements;
         Element* localElements[1];
     } elementStorage;          // 48
-    uint32_t elementCount;     // 50
+    uint32_t spGraphA_iSize;     // 50
     uint32_t unk54;            // 54
-    void* unk58;       // 58
+    void* spSubManagersA_pBuffer;       // 58
     void* unk60;       // 60
     void* unk68;       // 68
-    void* unk70;       // 70
+    void* EventQueueA_pBuffer;       // 70
     void* unk78;       // 78
     void* unk80;       // 80
-    void* unk88;       // 88
+    void* VariableCache_VariableCacheA_pBuffer;       // 88
     void* unk90;       // 90
     void* unk98;       // 98
-    void* unkA0;       // A0
+    void* VariableCache_VariableQuickLookupA_pBuffer;       // A0
     void* unkA8;       // A8
     void* unkB0;       // B0
-    void* unkB8;       // B8
-    void* unkC0;       // C0
+    void* VariableCache_rLock;       // B8
+    void* VariableCache_spGraphToCacheFor;       // C0
     BSSpinLock elementLock;    // C8
 
     void BSAnimationGraphManager_ForEachAnimationGraph_NiPoint3(ElementQuery* query);
@@ -2007,13 +2007,13 @@ struct SpinLockScope {
 };
 
 // Tests every element against the query under the owner's lock; query->found becomes true if any element passes.
-void ElementOwner::BSAnimationGraphManager_ForEachAnimationGraph_NiPoint3(ElementQuery* query)
+void BSAnimationGraphManager::BSAnimationGraphManager_ForEachAnimationGraph_NiPoint3(ElementQuery* query)
 {
     MemoryContextScope contextScope = { etMemContextS };
     etMemContextS = 0x73;
     SpinLockScope locker = { &elementLock };
     BSSpinLock_Lock(locker.lock, NULL);
-    for (uint32_t i = 0; i < elementCount; ++i) {
+    for (uint32_t i = 0; i < spGraphA_iSize; ++i) {
         Element** elements =
             (elementCapacity & 0x80000000) ? elementStorage.localElements : elementStorage.heapElements;
         Element* element = elements[i];
@@ -2472,7 +2472,7 @@ struct VisitArgs
 
 void BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_int(void* object, VisitArgs* args);
 
-class Getter
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk_00();
@@ -2482,7 +2482,7 @@ public:
     virtual bool Get(NiRefObject** out);
 };
 
-bool IAnimationGraphManagerHolder_GetGraphVariableHelper_int(Getter* self, void* target, void* data)
+bool IAnimationGraphManagerHolder_GetGraphVariableHelper_int(IAnimationGraphManagerHolder* self, void* target, void* data)
 {
     bool result = false;
     NiRefObject* object = 0;
@@ -2589,7 +2589,7 @@ struct VisitArgs
 
 void BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor(void* object, VisitArgs* args);
 
-class Getter
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk_00();
@@ -2599,7 +2599,7 @@ public:
     virtual bool Get(NiRefObject** out);
 };
 
-bool IAnimationGraphManagerHolder_GetGraphVariableHelper_NiPoint3(Getter* self, void* target, void* data)
+bool IAnimationGraphManagerHolder_GetGraphVariableHelper_NiPoint3(IAnimationGraphManagerHolder* self, void* target, void* data)
 {
     bool result = false;
     NiRefObject* object = 0;
@@ -2644,7 +2644,7 @@ struct VisitArgs
 
 void BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_bool(void* object, VisitArgs* args);
 
-class Getter
+class IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk_00();
@@ -2654,7 +2654,7 @@ public:
     virtual bool Get(NiRefObject** out);
 };
 
-bool IAnimationGraphManagerHolder_GetGraphVariableHelper_bool(Getter* self, void* target, void* data)
+bool IAnimationGraphManagerHolder_GetGraphVariableHelper_bool(IAnimationGraphManagerHolder* self, void* target, void* data)
 {
     bool result = false;
     NiRefObject* object = 0;
@@ -2831,9 +2831,9 @@ void BSFixedString_ctor_2(const void** name, const char* text);
 void BSFixedString_dtor(const void** name);
 void BSAnimationGraphManager_ForEachAnimationGraph_int(DataStore* store, NameLookup* lookup);
 
-struct StoreProvider
+struct IAnimationGraphManagerHolder
 {
-    virtual ~StoreProvider();
+    virtual ~IAnimationGraphManagerHolder();
     virtual void Read();
     virtual void Write();
     virtual void Flush();
@@ -2842,7 +2842,7 @@ struct StoreProvider
     bool IAnimationGraphManagerHolder_SetGraphVariableHelper_int(const char* name, const uint32_t& key);
 };
 
-bool StoreProvider::IAnimationGraphManagerHolder_SetGraphVariableHelper_int(const char* name, const uint32_t& key)
+bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetGraphVariableHelper_int(const char* name, const uint32_t& key)
 {
     bool found = false;
     StoreHandle handle;
@@ -2873,9 +2873,9 @@ struct QueryState
     bool found;
 };
 
-struct QueryLock
+struct BSSpinLock
 {
-    uint32_t owner;
+    uint32_t OwningThread;
     volatile long depth;
 };
 
@@ -2898,19 +2898,19 @@ struct ObjectArray
     }
 };
 
-struct Scene
+struct BSAnimationGraphManager
 {
     uint8_t sceneHeader[0x40];
-    ObjectArray objects;
+    ObjectArray spGraphA;
     uint8_t sceneState[0x70];
-    QueryLock lock;
-    uint64_t queryGeneration;
-    uint32_t currentIndex;
+    BSSpinLock slUpdateLock;
+    uint64_t slDependentManagerLock;
+    uint32_t uiActiveGraph;
 };
 
 extern __declspec(thread) int32_t etMemContextS;
 
-void BSSpinLock_Lock(QueryLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 bool BShkbAnimationGraph_GetVariableImpl_int(SceneObject* object, ObjectQuery* query, void* arguments);
 
 struct AllocationScope
@@ -2931,9 +2931,9 @@ struct AllocationScope
 
 struct QueryLockScope
 {
-    QueryLock* lock;
+    BSSpinLock* lock;
 
-    void Enter(QueryLock* target)
+    void Enter(BSSpinLock* target)
     {
         lock = target;
         BSSpinLock_Lock(lock, 0);
@@ -2947,7 +2947,7 @@ struct QueryLockScope
             long remaining = depth - 1;
             if (remaining == 0)
             {
-                lock->owner = remaining;
+                lock->OwningThread = remaining;
                 _mm_mfence();
                 _InterlockedCompareExchange(&lock->depth, remaining, depth);
             }
@@ -2957,13 +2957,13 @@ struct QueryLockScope
     }
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_int(Scene* scene, QueryState* state)
+void BSAnimationGraphManager_VisitActiveGraph_GetGraphVariableFunctor_int(BSAnimationGraphManager* scene, QueryState* state)
 {
     AllocationScope allocation;
     allocation.Enter(0x73);
     QueryLockScope scope;
-    scope.Enter(&scene->lock);
-    SceneObject* object = scene->objects.Get(scene->currentIndex);
+    scope.Enter(&scene->slUpdateLock);
+    SceneObject* object = scene->spGraphA.Get(scene->uiActiveGraph);
     if (object)
         state->found = BShkbAnimationGraph_GetVariableImpl_int(object, state->query, state->arguments);
     scope.Leave();
@@ -3146,12 +3146,12 @@ NamedOptionalValue_8* AnimationSystemUtils_SetGraphVariableFunctor_float_ctor(Na
 namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_NiPoint3_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct LocalBSFixedString {
-    void* data;
+struct BSFixedString {
+    void* pData;
 };
 
 struct Result {
-    LocalBSFixedString str;
+    BSFixedString str;
     uint32_t unk08;
     uint32_t unk0c;
     uint32_t unk10;
@@ -3585,16 +3585,16 @@ uint32_t ResetVariableFunctor_operator_call(AllAnswersVisitor* visitor)
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphChannel {
 // src: modding community (BSIntrusiveRefCounted: a reference count at +8 of an object deleted through its virtual
 // destructor when the count reaches zero)
-class IntrusiveCountedObject {
+class BSAnimationGraphChannel {
 public:
-    virtual ~IntrusiveCountedObject();
+    virtual ~BSAnimationGraphChannel();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // src: modding community (BSTSmartPointer with the intrusive reference count: one counted reference)
 struct IntrusiveCountedPointer {
-    IntrusiveCountedObject* object;
+    BSAnimationGraphChannel* object;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -3607,8 +3607,8 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // memory to the engine heap when bit 0 of flags is set.
 IntrusiveCountedPointer* BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphChannel(IntrusiveCountedPointer* holder, uint32_t flags)
 {
-    IntrusiveCountedObject* object = holder->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    BSAnimationGraphChannel* object = holder->object;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         delete object;
     }
     if (flags & 1) {
@@ -3625,16 +3625,16 @@ IntrusiveCountedPointer* BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphCh
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_BShkbAnimationGraph {
 // src: modding community (BSIntrusiveRefCounted: a reference count at +8 of an object deleted through its virtual
 // destructor when the count reaches zero)
-class IntrusiveCountedObject {
+class BShkbAnimationGraph {
 public:
-    virtual ~IntrusiveCountedObject();
+    virtual ~BShkbAnimationGraph();
 
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // src: modding community (BSTSmartPointer with the intrusive reference count: one counted reference)
 struct IntrusiveCountedPointer {
-    IntrusiveCountedObject* object;
+    BShkbAnimationGraph* object;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -3647,8 +3647,8 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // memory to the engine heap when bit 0 of flags is set.
 IntrusiveCountedPointer* BSTSmartPointer_scalar_deleting_dtor_BShkbAnimationGraph(IntrusiveCountedPointer* holder, uint32_t flags)
 {
-    IntrusiveCountedObject* object = holder->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    BShkbAnimationGraph* object = holder->object;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         delete object;
     }
     if (flags & 1) {

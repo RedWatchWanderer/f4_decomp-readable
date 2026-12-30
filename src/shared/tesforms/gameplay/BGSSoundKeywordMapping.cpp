@@ -135,7 +135,7 @@ struct Member58
 	char data[0x8];
 };
 
-struct Object
+struct BGSSoundKeywordMapping
 {
 	void** pVtable;
 	char pad08[0x20];
@@ -145,9 +145,9 @@ struct Object
 extern void* BGSSoundKeywordMapping_vftable[];
 void BSTScatterTableBase_dtor_uint_BGSSoundDescriptorForm(void* apThis);
 void BSTScatterTableBase_dtor_BGSSoundKeywordMapping(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSSoundKeywordMapping* apThis);
 
-void BGSSoundKeywordMapping_dtor(Object* apThis)
+void BGSSoundKeywordMapping_dtor(BGSSoundKeywordMapping* apThis)
 {
 	apThis->pVtable = BGSSoundKeywordMapping_vftable;
 	BSTScatterTableBase_dtor_uint_BGSSoundDescriptorForm(&apThis->k58);
@@ -2465,7 +2465,7 @@ struct Member58
 	char data[0x8];
 };
 
-struct Object
+struct BGSSoundKeywordMapping
 {
 	void** pVtable;
 	char pad08[0x20];
@@ -2475,9 +2475,9 @@ struct Object
 extern void* BGSSoundKeywordMapping_vftable[];
 void BSTScatterTableBase_dtor_uint_BGSSoundDescriptorForm(void* apThis);
 void BSTScatterTableBase_dtor_BGSSoundKeywordMapping(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSSoundKeywordMapping* apThis);
 
-Object* BGSSoundKeywordMapping_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BGSSoundKeywordMapping* BGSSoundKeywordMapping_scalar_deleting_dtor(BGSSoundKeywordMapping* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = BGSSoundKeywordMapping_vftable;
 	BSTScatterTableBase_dtor_uint_BGSSoundDescriptorForm(&apThis->k58);

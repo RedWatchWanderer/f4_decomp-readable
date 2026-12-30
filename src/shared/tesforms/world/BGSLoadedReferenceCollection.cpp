@@ -78,16 +78,16 @@ namespace ns_LoadedReferenceMap_ctor {
 extern const char BSTScatterTableKernel_deadbeef_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR[];
 
 // BSReadWriteLock::BSReadWriteLock  // src: PC_PDB_2019 0x141b10910
-struct BSReadWriteLock_ctor_ : BSSpinLock
+struct BSReadWriteLock : BSSpinLock
 {
-    BSReadWriteLock_ctor_() throw();
+    BSReadWriteLock() throw();
 };
 
 struct LoadedReferenceMap
 {
     LoadedReferenceMap() throw();
 
-    BSReadWriteLock_ctor_ Lock;
+    BSReadWriteLock Lock;
     uint32_t pad08;
     uint32_t pad0c;
     uint32_t pad10;
@@ -115,19 +115,19 @@ namespace ns_LoadedReferenceMap_dtor {
 extern "C" void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR(void* self, void* a);
 extern "C" void BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR(void* self);
 
-struct Cls {
+struct LoadedReferenceMap {
     uint8_t unk00[0x10];
     uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
+    uint32_t ReferenceMap_uiSize;
+    uint32_t ReferenceMap_uiFree;
+    uint32_t ReferenceMap_uiLastFree;
     uint8_t unk20[0x10];
-    void* unk30;
+    void* ReferenceMap_pTable;
 };
 
-extern "C" void LoadedReferenceMap_dtor(Cls* self)
+extern "C" void LoadedReferenceMap_dtor(LoadedReferenceMap* self)
 {
-    void* rbx = self->unk30;
+    void* rbx = self->ReferenceMap_pTable;
     uint8_t* rsi = reinterpret_cast<uint8_t*>(self) + 0x10;
     if (rbx != nullptr) {
         uint32_t edi = *reinterpret_cast<uint32_t*>(rsi + 4);
@@ -158,41 +158,41 @@ extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* out, void* obj);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct Cls {
-    uint32_t unk00;
+struct FindObjectIterator {
+    uint32_t eFormType;
     uint32_t unk04;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
+    uint64_t pObject;
+    uint32_t hActivatingRef;
+    uint32_t hCurrentRef;
+    uint32_t fCurrentDistanceSquared;
     uint32_t unk1c;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
+    uint64_t ObjectArray_pScrapHeap;
+    uint64_t ObjectArray_pBuffer;
+    uint32_t ObjectArray_uiAllocSize;
     uint8_t unk34[4];
     uint8_t unk38[8];
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
-    float unk4c;
+    uint32_t SearchCenter_x;
+    uint32_t SearchCenter_y;
+    uint32_t SearchCenter_z;
+    float fSearchRadius;
 };
 
-extern "C" Cls* FindObjectIterator_ctor_ENUM_FORM_ID(Cls* self, uint32_t a, void* r8, void* r9, float f)
+extern "C" FindObjectIterator* FindObjectIterator_ctor_ENUM_FORM_ID(FindObjectIterator* self, uint32_t a, void* r8, void* r9, float f)
 {
-    self->unk00 = a;
+    self->eFormType = a;
     uint64_t zero = 0;
-    self->unk08 = zero;
-    (&self->unk10)[0] = 0;
-    self->unk14 = 0;
-    self->unk18 = 0xff7fffff;
-    self->unk20 = zero;
-    self->unk28 = zero;
-    self->unk30 = 0;
+    self->pObject = zero;
+    (&self->hActivatingRef)[0] = 0;
+    self->hCurrentRef = 0;
+    self->fCurrentDistanceSquared = 0xff7fffff;
+    self->ObjectArray_pScrapHeap = zero;
+    self->ObjectArray_pBuffer = zero;
+    self->ObjectArray_uiAllocSize = 0;
     BSTArrayBase_ctor(&self->unk38[0]);
-    self->unk40 = *reinterpret_cast<uint32_t*>(r9);
-    self->unk44 = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(r9) + 4);
-    (&self->unk48)[0] = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(r9) + 8);
-    self->unk4c = f;
+    self->SearchCenter_x = *reinterpret_cast<uint32_t*>(r9);
+    self->SearchCenter_y = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(r9) + 4);
+    (&self->SearchCenter_z)[0] = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(r9) + 8);
+    self->fSearchRadius = f;
     uint32_t eax;
     if (r8 != nullptr && (*reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(r8) + 0x28) & 0x3ffU) == 0) {
         eax = BSUntypedPointerHandle_21_5_hNull;
@@ -201,7 +201,7 @@ extern "C" Cls* FindObjectIterator_ctor_ENUM_FORM_ID(Cls* self, uint32_t a, void
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&out, r8);
         eax = out;
     }
-    (&self->unk10)[0] = eax;
+    (&self->hActivatingRef)[0] = eax;
     return self;
 }
 }   // namespace ns_FindObjectIterator_ctor_ENUM_FORM_ID
@@ -425,7 +425,7 @@ struct Membere0
 	char data[0x38];
 };
 
-struct Member118
+struct LoadedReferenceMap
 {
 	char data[0x38];
 };
@@ -465,38 +465,38 @@ struct Member2a0
 	char data[0x8];
 };
 
-struct Object
+struct BGSLoadedReferenceCollection
 {
 	char pad00[0x38];
-	Member38 k38;
-	Member70 k70;
-	Membera8 ka8;
-	Membere0 ke0;
-	Member118 k118;
-	Member150 k150;
-	Member188 k188;
-	Member1c0 k1c0;
-	Member1f8 k1f8;
-	Member230 k230;
-	Member268 k268;
-	Member2a0 k2a0;
+	Member38 WeaponsMap;
+	Member70 AmmoMap;
+	Membera8 ContainersMap;
+	Membere0 ActorsMap;
+	LoadedReferenceMap AttractionMap;
+	Member150 TeleportDoorMap;
+	Member188 FurnitureMap;
+	Member1c0 IdleMarkerMap;
+	Member1f8 MovableStaticsMap;
+	Member230 HeadtrackTargetsMap;
+	Member268 PoweredItemsMap;
+	Member2a0 DestructibleObjectsMap;
 };
 void LoadedReferenceMap_dtor(void* apThis);
 
-void BGSLoadedReferenceCollection_dtor(Object* apThis)
+void BGSLoadedReferenceCollection_dtor(BGSLoadedReferenceCollection* apThis)
 {
-	LoadedReferenceMap_dtor(&apThis->k2a0);
-	LoadedReferenceMap_dtor(&apThis->k268);
-	LoadedReferenceMap_dtor(&apThis->k230);
-	LoadedReferenceMap_dtor(&apThis->k1f8);
-	LoadedReferenceMap_dtor(&apThis->k1c0);
-	LoadedReferenceMap_dtor(&apThis->k188);
-	LoadedReferenceMap_dtor(&apThis->k150);
-	LoadedReferenceMap_dtor(&apThis->k118);
-	LoadedReferenceMap_dtor(&apThis->ke0);
-	LoadedReferenceMap_dtor(&apThis->ka8);
-	LoadedReferenceMap_dtor(&apThis->k70);
-	LoadedReferenceMap_dtor(&apThis->k38);
+	LoadedReferenceMap_dtor(&apThis->DestructibleObjectsMap);
+	LoadedReferenceMap_dtor(&apThis->PoweredItemsMap);
+	LoadedReferenceMap_dtor(&apThis->HeadtrackTargetsMap);
+	LoadedReferenceMap_dtor(&apThis->MovableStaticsMap);
+	LoadedReferenceMap_dtor(&apThis->IdleMarkerMap);
+	LoadedReferenceMap_dtor(&apThis->FurnitureMap);
+	LoadedReferenceMap_dtor(&apThis->TeleportDoorMap);
+	LoadedReferenceMap_dtor(&apThis->AttractionMap);
+	LoadedReferenceMap_dtor(&apThis->ActorsMap);
+	LoadedReferenceMap_dtor(&apThis->ContainersMap);
+	LoadedReferenceMap_dtor(&apThis->AmmoMap);
+	LoadedReferenceMap_dtor(&apThis->WeaponsMap);
 	LoadedReferenceMap_dtor(apThis);
 }
 }   // namespace ns_BGSLoadedReferenceCollection_dtor
@@ -1156,9 +1156,9 @@ int BGSLoadedReferenceCollection_lambda_abbeec9d_operator_call(Context* context,
 // @f4 0x14037ab10
 namespace ns_CheckCanAccess {
 struct Record { void* f00; void* f08; void* f10; uint16_t f18; uint8_t type; };
-struct Owner {
+struct TESObjectREFR {
     void* field00;
-    void* field08;
+    void* SourceFiles;
     void* field10;
     void* field18;
     void* field20;
@@ -1169,35 +1169,35 @@ struct Owner {
     void* field48;
     void* field50;
     void* field58;
-    void* field60;
-    void* field68;
+    void* mLock;
+    void* pSinksA_pBuffer;
     void* field70;
     void* field78;
-    void* field80;
+    void* pPendingRegistersA_pBuffer;
     void* field88;
     void* field90;
-    void* field98;
+    void* pPendingUnregistersA_pBuffer;
     void* fieldA0;
     void* fieldA8;
     void* fieldB0;
-    void* fieldB8;
+    void* pParentCell;
     void* fieldC0;
     void* fieldC8;
     void* fieldD0;
     void* fieldD8;
-    void* fieldE0;
+    void* data_pObjectReference;
     void* fieldE8;
-    void* fieldF0;
-    void* fieldF8;
-    void* object;
+    void* pLoadedData;
+    void* pInventoryList;
+    void* spExtraList;
 };
 bool ExtraDataList_GetOwnedNoCrime(void*);
-bool TESObjectREFR_IsAnOwner(Owner*, Record*, bool, bool);
-bool CheckCanAccess(Owner* owner, Record* record)
+bool TESObjectREFR_IsAnOwner(TESObjectREFR*, Record*, bool, bool);
+bool CheckCanAccess(TESObjectREFR* owner, Record* record)
 {
     if (record) {
         Record* selected = record->type == 0x41 ? record : 0;
-        if (selected && !ExtraDataList_GetOwnedNoCrime(owner->object)) {
+        if (selected && !ExtraDataList_GetOwnedNoCrime(owner->spExtraList)) {
             if (!TESObjectREFR_IsAnOwner(owner, selected, true, false))
                 return false;
         }
@@ -1626,7 +1626,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -1637,7 +1637,7 @@ struct Collection {
 void BSTArray_ForEach_FindObjectIterator(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_FindObjectIterator on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_FindObjectIterator(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_FindObjectIterator(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_FindObjectIterator(items, argument);
@@ -1649,17 +1649,17 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_c66ea436 {
 extern "C" bool BGSInventoryItem_CanBePickedUp(void*);
 extern "C" void BGSInventoryItem_ForEachStack_lambda_abbeec9d(void*, void*);
 
-struct Item
+struct ContainerObject
 {
-    int value;
-    void* ptr;
+    int i_count;
+    void* pObj;
 };
 
-struct ItemList
+struct TESContainer
 {
     char pad00[0x08];
-    Item** items;
-    unsigned int count;
+    ContainerObject** pContainerObjectsA;
+    unsigned int uiNumContainerObjects;
 };
 
 struct Out
@@ -1675,21 +1675,21 @@ struct CallArg
     void* item;
 };
 
-extern "C" unsigned int TESContainer_ForEachContainerObject_lambda_c66ea436(ItemList* list, Out* out)
+extern "C" unsigned int TESContainer_ForEachContainerObject_lambda_c66ea436(TESContainer* list, Out* out)
 {
     unsigned int i = 0;
-    ItemList* p = list;
+    TESContainer* p = list;
     unsigned int next = i + 1;
-    if (p->count > i)
+    if (p->uiNumContainerObjects > i)
     {
     do
     {
-        Item* item = p->items[i];
+        ContainerObject* item = p->pContainerObjectsA[i];
         if (!item)
             continue;
-        int value = item->value;
+        int value = item->i_count;
         void** slot = out->slot;
-        *slot = item->ptr;
+        *slot = item->pObj;
         void* second = slot[1];
         if (second)
         {
@@ -1709,7 +1709,7 @@ extern "C" unsigned int TESContainer_ForEachContainerObject_lambda_c66ea436(Item
         char flag = 0;
         CallArg arg = { &flag, other, inv };
         BGSInventoryItem_ForEachStack_lambda_abbeec9d(inv, &arg);
-    } while (++i < p->count);
+    } while (++i < p->uiNumContainerObjects);
     return next;
     }
     return 1;
@@ -1932,21 +1932,21 @@ void* ExtraDataList_GetInstanceData(void* field) throw();
 Holder* BGSObjectInstance_ctor_TESForm(Holder* out, void* target, void* arg) throw();
 void BSTArray_Add_FindObjectIterator(void* self, const Param& p, Holder* h, float f) throw();
 
-struct Source {
+struct FindObjectIterator {
     char pad[0x14];
-    uint32_t value14;
-    float value18;
+    uint32_t hCurrentRef;
+    float fCurrentDistanceSquared;
     char pad2[0x20 - 0x1c];
     char sub20[1];
 };
 
 struct Context {
     char* flag;
-    Source* source;
+    FindObjectIterator* source;
     void** target;
 };
 
-struct List {
+struct BGSInventoryItem {
     char pad[8];
     struct Entry {
         char pad[0x10];
@@ -1956,8 +1956,8 @@ struct List {
 };
 
 
-int BGSInventoryItem_ForEachStack_lambda_abbeec9d(List* list, Context* ctx) {
-    List::Entry* e = list->head;
+int BGSInventoryItem_ForEachStack_lambda_abbeec9d(BGSInventoryItem* list, Context* ctx) {
+    BGSInventoryItem::Entry* e = list->head;
     bool done = false;
     while (!done) {
         if (!e) {
@@ -1965,13 +1965,13 @@ int BGSInventoryItem_ForEachStack_lambda_abbeec9d(List* list, Context* ctx) {
         } else {
             void* found = ExtraDataList_GetInstanceData(e->field18);
             if (found || !*ctx->flag) {
-                Source* src = ctx->source;
+                FindObjectIterator* src = ctx->source;
                 void* tv = *ctx->target;
                 Holder holder;
                 Param p;
-                p.value = src->value14;
+                p.value = src->hCurrentRef;
                 Holder* h = BGSObjectInstance_ctor_TESForm(&holder, tv, found);
-                BSTArray_Add_FindObjectIterator(ctx->source->sub20, p, h, src->value18);
+                BSTArray_Add_FindObjectIterator(ctx->source->sub20, p, h, src->fCurrentDistanceSquared);
             }
             char* flag = ctx->flag;
             *flag = (!*flag && found) ? 0 : 1;
@@ -2199,33 +2199,33 @@ Cls* Cls::BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator_ctor()
 // @f4 0x14037c220
 namespace ns_FindObjectIterator_ObjectData_ctor {
 struct Arg1;
-struct Object;
+struct ObjectData;
 
 struct Arg1
 {
 	unsigned int u0;
 };
 
-struct Member8_Object
+struct BGSObjectInstance
 {
 	char data[0x10];
 };
 
-struct Object
+struct ObjectData
 {
-	unsigned int u0;
+	unsigned int hRef;
 	char pad04[0x4];
-	Member8_Object k8;
-	float f18;
+	BGSObjectInstance Object;
+	float fDistanceSquared;
 };
 
 void BGSObjectInstance_ctor(void*, unsigned __int64);
 
-Object* FindObjectIterator_ObjectData_ctor(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, float afArg3)
+ObjectData* FindObjectIterator_ObjectData_ctor(ObjectData* apThis, Arg1* apArg1, unsigned __int64 auiArg2, float afArg3)
 {
-	apThis->u0 = apArg1->u0;
-	BGSObjectInstance_ctor(&apThis->k8, auiArg2);
-	apThis->f18 = afArg3;
+	apThis->hRef = apArg1->u0;
+	BGSObjectInstance_ctor(&apThis->Object, auiArg2);
+	apThis->fDistanceSquared = afArg3;
 	return apThis;
 }
 }   // namespace ns_FindObjectIterator_ObjectData_ctor
@@ -2446,23 +2446,23 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct TBO_InstanceData {
     void** vtable;
     volatile long refCount;
 };
 
-struct Cls {
+struct ObjectData {
     uint8_t unk00[0x10];
-    RefCounted* ref;
+    TBO_InstanceData* Object_spInstanceData;
 };
 
-extern "C" Cls* FindObjectIterator_ObjectData_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" ObjectData* FindObjectIterator_ObjectData_scalar_deleting_dtor(ObjectData* self, uint32_t flags)
 {
-    RefCounted* ref = self->ref;
+    TBO_InstanceData* ref = self->Object_spInstanceData;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             ref->vtable[0];
-            reinterpret_cast<void(*)(RefCounted*, int)>(ref->vtable[0])(ref, 1);
+            reinterpret_cast<void(*)(TBO_InstanceData*, int)>(ref->vtable[0])(ref, 1);
         }
     }
     if (flags & 1) {
@@ -2750,15 +2750,15 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointe
 
 // @f4 0x14037cd00
 namespace ns_TESForm_GetNoAIAcquire {
-struct Record
+struct TESForm
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned __int64 SourceFiles;
+    unsigned int iFormFlags;
 };
-unsigned char TESForm_GetNoAIAcquire(const Record* record)
+unsigned char TESForm_GetNoAIAcquire(const TESForm* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 25);
+    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 25);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESForm_GetNoAIAcquire

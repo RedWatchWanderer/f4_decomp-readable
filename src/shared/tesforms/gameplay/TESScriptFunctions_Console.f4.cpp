@@ -1457,9 +1457,9 @@ public:
     return *this;
   }
 };
-struct GraphicsTexture {
+struct Texture {
   char pad[0x3d];
-  unsigned char levels;
+  unsigned char uiDegradeLevel;
 };
 class NiTexture : public NiObject {
 public:
@@ -1467,7 +1467,7 @@ public:
   char pad[0x10];
   NiTexture *next;
   char pad2[0x8];
-  GraphicsTexture *rendererData;
+  Texture *rendererData;
 };
 extern const char *NiTexture_GetFormatString(const NiTexture *);
 extern NiTexture *NiTexture_ms_pkHead;
@@ -1659,7 +1659,7 @@ bool Script::DumpTexturePalette(const SCRIPT_PARAMETER *apParameters,
           category = !strstr(name, "\\water\\") ? "MISCREF" : "WATER";
       }
       const char *format = NiTexture_GetFormatString(tex);
-      unsigned levels = tex->rendererData->levels;
+      unsigned levels = tex->rendererData->uiDegradeLevel;
       unsigned ulscratch = 0;
       unsigned uiw, uih;
       BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(&BSGraphics_gRenderer, tex->rendererData, uiw, uih);
@@ -2074,9 +2074,9 @@ struct BSAutoReadLock {
     }
 };
 
-class VirtualMachine {
+class IVirtualMachine {
 public:
-    virtual ~VirtualMachine();
+    virtual ~IVirtualMachine();
     long uiRefCount;
 };
 
@@ -2108,7 +2108,7 @@ public:
 class GameVM {
 public:
     char pad00[0xb0];
-    VirtualMachine *pVM;
+    IVirtualMachine *pVM;
     char padb8[0x1e0 - 0xb8];
     HandlePolicy handlePolicy;
     static GameVM *GetSingleton();
@@ -2121,13 +2121,13 @@ class TESBoundObject;
 
 struct InventoryVarsFunctor {
     HandlePolicy &rPolicy;
-    BSTSmartPointer<VirtualMachine> &rspVM;
+    BSTSmartPointer<IVirtualMachine> &rspVM;
     char (&rBuffer)[0x200];
 };
 struct StackVarsFunctor {
     TESBoundObject *&rpObject;
     HandlePolicy &rPolicy;
-    BSTSmartPointer<VirtualMachine> &rspVM;
+    BSTSmartPointer<IVirtualMachine> &rspVM;
     char (&rBuffer)[0x200];
 };
 
@@ -2192,7 +2192,7 @@ bool Script::ShowInventoryVarsFunction(const SCRIPT_PARAMETER *apParameters, con
     if (apRefObject &&
         Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
                       papyrusVarAndScriptName)) {
-        BSTSmartPointer<VirtualMachine> spvm;
+        BSTSmartPointer<IVirtualMachine> spvm;
         spvm = GameVM::GetSingleton()->pVM;
         InventoryVarsFunctor visit = {GameVM::GetSingleton()->handlePolicy, spvm, papyrusVarAndScriptName};
         BGSInventoryList *list = apRefObject->pInventoryList;
@@ -4404,29 +4404,29 @@ void AIProcess::ForEachActorKnowledge<ClearDetectionStateFunctor>(ClearDetection
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_309542c3 {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_309542c3(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -4434,8 +4434,8 @@ void TESContainer_ForEachContainerObject_lambda_4015a807(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -4445,11 +4445,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_309542c3(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_309542c3(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_309542c3(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_309542c3(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -4474,12 +4474,12 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Item {
+struct TESObjectREFR {
     void** vt;
     uint8_t unk8[0x1a - 8];
-    uint8_t b1a;
+    uint8_t cFormType;
     uint8_t unk1b[0xb8 - 0x1b];
-    void* pB8;
+    void* pParentCell;
 
     void Call588(uint32_t a) {
         typedef void (__fastcall* Fn)(void*, uint32_t);
@@ -4487,11 +4487,11 @@ struct Item {
     }
 };
 
-struct Self {
+struct TESObjectCELL {
     uint8_t unk0[0x70];
-    Item** arr;
+    TESObjectREFR** ReferencesA_pBuffer;
     uint64_t unk78;
-    uint32_t count;
+    uint32_t ReferencesA_iSize;
     uint8_t unk84[0xc0 - 0x84];
     BSSpinLock lock;
 };
@@ -4499,16 +4499,16 @@ struct Self {
 extern void* tes_2;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern bool TES_IsCellLoaded(void* a, void* b, uint32_t c);
-extern void ModelLoader_QueueReference(void* a, Item* item, uint32_t b, uint32_t c);
+extern void ModelLoader_QueueReference(void* a, TESObjectREFR* item, uint32_t b, uint32_t c);
 
-int TESObjectCELL_ForEachReference_lambda_573b1479(Self* self) {
+int TESObjectCELL_ForEachReference_lambda_573b1479(TESObjectCELL* self) {
     LockGuard guard(&self->lock);
-    for (int64_t i = static_cast<int32_t>(self->count) - 1; i >= 0; --i) {
-        Item* item = self->arr[i];
+    for (int64_t i = static_cast<int32_t>(self->ReferencesA_iSize) - 1; i >= 0; --i) {
+        TESObjectREFR* item = self->ReferencesA_pBuffer[i];
         if (item) {
             item->Call588(0);
-            Item* checked = (item->b1a == 0x41) ? item : 0;
-            if (checked && TES_IsCellLoaded(tes_2, item->pB8, 0)) {
+            TESObjectREFR* checked = (item->cFormType == 0x41) ? item : 0;
+            if (checked && TES_IsCellLoaded(tes_2, item->pParentCell, 0)) {
                 ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, item, 2, 0);
             }
         }
@@ -4734,24 +4734,24 @@ public:
     uint8_t type;               // 0x1a
 };
 
-struct Owner
+struct TESObjectCELL
 {
     char pad00[0x70];
-    Entry** data;     // 0x70
+    Entry** ReferencesA_pBuffer;     // 0x70
     char pad78[8];
-    int32_t size;               // 0x80
+    int32_t ReferencesA_iSize;               // 0x80
     char pad84[0xc0 - 0x84];
     BSSpinLock lock;            // 0xc0
 
     int TESObjectCELL_ForEachReference_lambda_a5f6bec2(const uint8_t* flag);
 };
 
-int Owner::TESObjectCELL_ForEachReference_lambda_a5f6bec2(const uint8_t* flag)
+int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_a5f6bec2(const uint8_t* flag)
 {
     BSAutoLock guard(&lock);
-    for (int i = size - 1; i >= 0; --i)
+    for (int i = ReferencesA_iSize - 1; i >= 0; --i)
     {
-        Entry* e = data[i];
+        Entry* e = ReferencesA_pBuffer[i];
         if (e)
         {
             if (e->AsType41() && e->GetSub())

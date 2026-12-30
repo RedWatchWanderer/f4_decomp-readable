@@ -51,16 +51,16 @@ void* getVtablehkbCameraShakeEventPayload()
 
 // @f4 0x141dedcf0
 namespace ns_hkbCameraShakeEventPayload_ctor {
-struct Object;
+struct hkbCameraShakeEventPayload;
 
-struct Object
+struct hkbCameraShakeEventPayload
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbCameraShakeEventPayload_vftable[];
 
-Object* hkbCameraShakeEventPayload_ctor(Object* apArg1)
+hkbCameraShakeEventPayload* hkbCameraShakeEventPayload_ctor(hkbCameraShakeEventPayload* apArg1)
 {
     apArg1->m0 = hkbCameraShakeEventPayload_vftable;
     return apArg1;
@@ -69,16 +69,16 @@ Object* hkbCameraShakeEventPayload_ctor(Object* apArg1)
 
 // @f4 0x141dedd00
 namespace ns_hkbCameraShakeEventPayload_dtor {
-struct Object;
+struct hkbCameraShakeEventPayload;
 
-struct Object
+struct hkbCameraShakeEventPayload
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbCameraShakeEventPayload_dtor(Object* apArg1)
+void* hkbCameraShakeEventPayload_dtor(hkbCameraShakeEventPayload* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

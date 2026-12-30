@@ -128,54 +128,54 @@ void CombatArea_Update(CombatArea* object)
 // @f4 0x140ffb3d0
 namespace ns_CombatArea_SaveGame {
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
-struct CombatAreaBaseSaveBuffer {
+struct BGSSaveGameBuffer {
     void* vtable;
-    char* data;         // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;  // 10
+    uint32_t iBufferPosition;      // 14
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(CombatAreaBaseSaveBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
 
 // src: reasoned name: appends one value to the buffer, growing it first when needed
 template <class T>
-inline void CombatAreaBaseWrite(CombatAreaBaseSaveBuffer* buffer, T value)
+inline void CombatAreaBaseWrite(BGSSaveGameBuffer* buffer, T value)
 {
-    uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
+    uint32_t size = buffer->iBufferPosition + sizeof(T);
+    if (size > buffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, size);
     }
-    *(buffer->data + buffer->size) = value;
-    buffer->size = size;
+    *(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = size;
 }
 
-void BGSSaveGameBuffer_SaveFormID_TESForm(CombatAreaBaseSaveBuffer* buffer, void* form, int unk);  // writes a form reference
-void BGSSaveGameBuffer_SaveDataEndian(CombatAreaBaseSaveBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize, int unk);  // writes raw bytes
-void AITimer_SaveGame(void* value, CombatAreaBaseSaveBuffer* buffer);  // saves the member at +0x20
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, void* form, int unk);  // writes a form reference
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize, int unk);  // writes raw bytes
+void AITimer_SaveGame(void* value, BGSSaveGameBuffer* buffer);  // saves the member at +0x20
 
 // src: RTTI (.?AVCombatArea@@, a CombatObject); fields from this function
-struct CombatAreaSaveView {
+struct CombatArea {
     void* vtable;
     void* unk08;
-    void* unk10;
-    void* unk18;        // 18
+    void* pCombatController;
+    void* pOwner;        // 18
     uint8_t unk20[8];   // 20
-    uint32_t unk28;     // 28
-    uint8_t unk2C;      // 2C
-    uint8_t unk2D;      // 2D
+    uint32_t ePriority;     // 28
+    uint8_t bEnabled;      // 2C
+    uint8_t bActive;      // 2D
 };
 
-void CombatObjectT_SaveGame_CombatObject(CombatAreaSaveView* area, CombatAreaBaseSaveBuffer* buffer);  // the base object's save
+void CombatObjectT_SaveGame_CombatObject(CombatArea* area, BGSSaveGameBuffer* buffer);  // the base object's save
 
 // src: RTTI (slot 3 of CombatArea's vtable); the function's name is not known. Saves the base object, the form at
 // +0x18, the 4 bytes at +0x28, the bytes at +0x2C and +0x2D, then the member at +0x20.
-void CombatArea_SaveGame(CombatAreaSaveView* area, CombatAreaBaseSaveBuffer* buffer)
+void CombatArea_SaveGame(CombatArea* area, BGSSaveGameBuffer* buffer)
 {
     CombatObjectT_SaveGame_CombatObject(area, buffer);
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, area->unk18, 0);
-    BGSSaveGameBuffer_SaveDataEndian(buffer, &area->unk28, 4, 4, 0);
-    CombatAreaBaseWrite(buffer, area->unk2C);
-    CombatAreaBaseWrite(buffer, area->unk2D);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, area->pOwner, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buffer, &area->ePriority, 4, 4, 0);
+    CombatAreaBaseWrite(buffer, area->bEnabled);
+    CombatAreaBaseWrite(buffer, area->bActive);
     AITimer_SaveGame(area->unk20, buffer);
 }
 }   // namespace ns_CombatArea_SaveGame
@@ -189,33 +189,33 @@ void AITimer_LoadGame(void* value, AreaBaseLoadBuffer* buffer);                 
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                          // TESForm::GetFormByID
 
 // src: RTTI (.?AVCombatArea@@, a CombatObject); fields from this function
-struct CombatAreaLoadView {
+struct CombatArea {
     void* vtable;
     void* unk08;
-    void* unk10;        // 10 (cleared on load)
-    void* unk18;        // 18 (a form)
+    void* pCombatController;        // 10 (cleared on load)
+    void* pOwner;        // 18 (a form)
     uint8_t unk20[8];   // 20
-    uint32_t unk28;     // 28
-    uint8_t unk2C;      // 2C
-    uint8_t unk2D;      // 2D
+    uint32_t ePriority;     // 28
+    uint8_t bEnabled;      // 2C
+    uint8_t bActive;      // 2D
 };
 
-void CombatObjectT_LoadGame_CombatObject(CombatAreaLoadView* area, AreaBaseLoadBuffer* buffer);  // the base object's load
+void CombatObjectT_LoadGame_CombatObject(CombatArea* area, AreaBaseLoadBuffer* buffer);  // the base object's load
 
 // src: RTTI (slot 4 of CombatArea's vtable); the function's name is not known. Loads the base object, clears +0x10,
 // then reads the form at +0x18 (as an ID), the value at +0x28, the bytes at +0x2C and +0x2D and the member at +0x20.
-void CombatArea_LoadGame(CombatAreaLoadView* area, AreaBaseLoadBuffer* buffer)
+void CombatArea_LoadGame(CombatArea* area, AreaBaseLoadBuffer* buffer)
 {
     CombatObjectT_LoadGame_CombatObject(area, buffer);
-    area->unk10 = 0;
+    area->pCombatController = 0;
     {
         uint32_t formID = 0;
         BGSLoadGameBuffer_LoadFormID(buffer, &formID);
-        area->unk18 = TESForm_GetFormByNumericID(formID);
+        area->pOwner = TESForm_GetFormByNumericID(formID);
     }
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &area->unk28, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &area->unk2C, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &area->unk2D, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &area->ePriority, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &area->bEnabled, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &area->bActive, 1, 1);
     AITimer_LoadGame(area->unk20, buffer);
 }
 }   // namespace ns_CombatArea_LoadGame
@@ -608,26 +608,26 @@ struct MessageData
     float z;
 };
 
-struct DispatchSubobject
+struct GenericShape
 {
     uint8_t unknown000[2];
     uint8_t unknown002;
 };
 
-struct DispatchEntry
+struct CombatAreaShape
 {
     uint8_t unknown000[0x30];
-    DispatchSubobject unknown030;
+    GenericShape Shape;
 };
 
-typedef void (*Handler)(DispatchSubobject* self, MessageData* data);
+typedef void (*Handler)(GenericShape* self, MessageData* data);
 
 extern uint32_t CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
 extern Handler** CombatMathUtilities_pCalculateDistanceFunctionArray;
 
-void CombatAreaShape_CalculateDistance(DispatchEntry* object, const Vector3* position)
+void CombatAreaShape_CalculateDistance(CombatAreaShape* object, const Vector3* position)
 {
-    DispatchSubobject* sub = &object->unknown030;
+    GenericShape* sub = &object->Shape;
     uint8_t index = sub->unknown002;
 
     MessageData message;
@@ -647,29 +647,29 @@ void CombatAreaShape_CalculateDistance(DispatchEntry* object, const Vector3* pos
 
 // @f4 0x140ffb9d0
 namespace ns_CombatAreaShape_SaveGame {
-struct Object;
+struct CombatAreaShape;
 
-struct Member30_Object
+struct GenericShape
 {
 	char data[0xa0];
 };
 
-struct Object
+struct CombatAreaShape
 {
 	char pad00[0x30];
-	Member30_Object k30;
-	unsigned __int64 ud0;
+	GenericShape Shape;
+	unsigned __int64 pSpace;
 };
 
 void CombatArea_SaveGame();
 void CombatMathUtilities_Save_Shape(unsigned __int64, void*);
 void BGSSaveGameBuffer_SaveFormID_TESForm(unsigned __int64, unsigned __int64, unsigned int);
 
-void CombatAreaShape_SaveGame(Object* apThis, unsigned __int64 auiArg1)
+void CombatAreaShape_SaveGame(CombatAreaShape* apThis, unsigned __int64 auiArg1)
 {
 	CombatArea_SaveGame();
-	CombatMathUtilities_Save_Shape(auiArg1, &apThis->k30);
-	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->ud0, 0);
+	CombatMathUtilities_Save_Shape(auiArg1, &apThis->Shape);
+	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->pSpace, 0);
 }
 }   // namespace ns_CombatAreaShape_SaveGame
 
@@ -680,19 +680,19 @@ extern "C" void CombatMathUtilities_Load_Shape(void* self, void* src);
 extern "C" void BGSLoadGameBuffer_LoadFormID(void* self, uint32_t* out);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 
-struct Cls {
+struct CombatAreaShape {
     uint8_t unk00[0x30];
     uint8_t field30[0xa0];
-    void* fieldD0;
+    void* pSpace;
 };
 
-extern "C" void CombatAreaShape_LoadGame(Cls* self, void* arg)
+extern "C" void CombatAreaShape_LoadGame(CombatAreaShape* self, void* arg)
 {
     CombatArea_LoadGame(self);
     CombatMathUtilities_Load_Shape(arg, self->field30);
     uint32_t local = 0;
     BGSLoadGameBuffer_LoadFormID(arg, &local);
-    self->fieldD0 = TESForm_GetFormByNumericID(local);
+    self->pSpace = TESForm_GetFormByNumericID(local);
 }
 }   // namespace ns_CombatAreaShape_LoadGame
 
@@ -797,28 +797,28 @@ void AITimer_LoadGame(void* value, AreaReferenceLoadBuffer* buffer);       // lo
 void* TESForm_GetFormByNumericID(uint32_t formID);                                   // TESForm::GetFormByID
 
 // src: RTTI (.?AVCombatAreaReference@@, a CombatArea); fields from this function
-struct CombatAreaReferenceLoadView {
+struct CombatAreaReference {
     uint8_t unk00[0x30];
     uint8_t unk30[0xa0];  // 30
-    void* unkD0;          // D0 (a form)
-    uint32_t unkD8;       // D8 (a reference handle)
+    void* pSpace;          // D0 (a form)
+    uint32_t hRef;       // D8 (a reference handle)
     uint8_t unkDC[8];     // DC
 };
 
-void CombatArea_LoadGame(CombatAreaReferenceLoadView* area, AreaReferenceLoadBuffer* buffer);  // CombatArea's load
+void CombatArea_LoadGame(CombatAreaReference* area, AreaReferenceLoadBuffer* buffer);  // CombatArea's load
 
 // src: RTTI (slot 4 of CombatAreaReference's vtable); the function's name is not known. Loads the base area, the value
 // at +0x30, the form at +0xD0 (as an ID), the handle at +0xD8 and the member at +0xDC.
-void CombatAreaReference_LoadGame(CombatAreaReferenceLoadView* area, AreaReferenceLoadBuffer* buffer)
+void CombatAreaReference_LoadGame(CombatAreaReference* area, AreaReferenceLoadBuffer* buffer)
 {
     CombatArea_LoadGame(area, buffer);
     CombatMathUtilities_Load_Shape(buffer, area->unk30);
     {
         uint32_t formID = 0;
         BGSLoadGameBuffer_LoadFormID(buffer, &formID);
-        area->unkD0 = TESForm_GetFormByNumericID(formID);
+        area->pSpace = TESForm_GetFormByNumericID(formID);
     }
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &area->unkD8);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &area->hRef);
     AITimer_LoadGame(area->unkDC, buffer);
 }
 }   // namespace ns_CombatAreaReference_LoadGame
@@ -912,48 +912,48 @@ CombatAreaStandard::CombatAreaStandard(CombatController* apCombatController, con
 // @f4 0x140ffc5c0
 namespace ns_CombatAreaStandard_SaveGame {
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
-struct CombatAreaSaveBuffer {
+struct BGSSaveGameBuffer {
     void* vtable;
-    char* data;         // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;  // 10
+    uint32_t iBufferPosition;      // 14
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(CombatAreaSaveBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
 
 // src: reasoned name: appends one value to the buffer, growing it first when needed
 template <class T>
-inline void CombatAreaWrite(CombatAreaSaveBuffer* buffer, T value)
+inline void CombatAreaWrite(BGSSaveGameBuffer* buffer, T value)
 {
-    uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
+    uint32_t size = buffer->iBufferPosition + sizeof(T);
+    if (size > buffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, size);
     }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
-    buffer->size = size;
+    *reinterpret_cast<T*>(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = size;
 }
 
-void CombatMathUtilities_Save_Shape(CombatAreaSaveBuffer* buffer, void* value);       // writes the area's shape
-void BGSSaveGameBuffer_SaveFormID_TESForm(CombatAreaSaveBuffer* buffer, void* form, int unk);  // writes a form reference
+void CombatMathUtilities_Save_Shape(BGSSaveGameBuffer* buffer, void* value);       // writes the area's shape
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, void* form, int unk);  // writes a form reference
 
 // src: RTTI (.?AVCombatAreaStandard@@, a CombatArea); fields from this function
-struct CombatAreaStandardSaveView {
+struct CombatAreaStandard {
     uint8_t unk00[0x30];
     uint8_t unk30[0xa0];  // 30
-    void* unkD0;          // D0
-    float unkD8;          // D8
+    void* pSpace;          // D0
+    float fBaseRadius;          // D8
 };
 
-void CombatArea_SaveGame(CombatAreaStandardSaveView* area, CombatAreaSaveBuffer* buffer);  // CombatArea's save
+void CombatArea_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* buffer);  // CombatArea's save
 
 // src: RTTI (slot 3 of CombatAreaStandard's vtable); the function's name is not known. Saves the base area, the value
 // at +0x30, the form at +0xD0 and the float at +0xD8.
-void CombatAreaStandard_SaveGame(CombatAreaStandardSaveView* area, CombatAreaSaveBuffer* buffer)
+void CombatAreaStandard_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* buffer)
 {
     CombatArea_SaveGame(area, buffer);
     CombatMathUtilities_Save_Shape(buffer, area->unk30);
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, area->unkD0, 0);
-    CombatAreaWrite(buffer, area->unkD8);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, area->pSpace, 0);
+    CombatAreaWrite(buffer, area->fBaseRadius);
 }
 }   // namespace ns_CombatAreaStandard_SaveGame
 
@@ -966,27 +966,27 @@ void BGSLoadGameBuffer_LoadDataEndian(AreaLoadBuffer* buffer, void* data, uint32
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                       // TESForm::GetFormByID
 
 // src: RTTI (.?AVCombatAreaStandard@@, a CombatArea); fields from this function
-struct CombatAreaStandardLoadView {
+struct CombatAreaStandard {
     uint8_t unk00[0x30];
     uint8_t unk30[0xa0];  // 30
-    void* unkD0;          // D0
-    float unkD8;          // D8
+    void* pSpace;          // D0
+    float fBaseRadius;          // D8
 };
 
-void CombatArea_LoadGame(CombatAreaStandardLoadView* area, AreaLoadBuffer* buffer);  // CombatArea's load
+void CombatArea_LoadGame(CombatAreaStandard* area, AreaLoadBuffer* buffer);  // CombatArea's load
 
 // src: RTTI (slot 4 of CombatAreaStandard's vtable); the function's name is not known. Loads the base area, the value
 // at +0x30, the form at +0xD0 (read as an ID and looked up) and the float at +0xD8.
-void CombatAreaStandard_LoadGame(CombatAreaStandardLoadView* area, AreaLoadBuffer* buffer)
+void CombatAreaStandard_LoadGame(CombatAreaStandard* area, AreaLoadBuffer* buffer)
 {
     CombatArea_LoadGame(area, buffer);
     CombatMathUtilities_Load_Shape(buffer, area->unk30);
     {
         uint32_t formID = 0;
         BGSLoadGameBuffer_LoadFormID(buffer, &formID);
-        area->unkD0 = TESForm_GetFormByNumericID(formID);
+        area->pSpace = TESForm_GetFormByNumericID(formID);
     }
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &area->unkD8, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &area->fBaseRadius, 4, 4);
 }
 }   // namespace ns_CombatAreaStandard_LoadGame
 
@@ -1078,7 +1078,7 @@ struct CombatAreaKey
     unsigned char data[0x10];
 };
 
-struct CombatAreaOwner
+struct CombatController
 {
     void CombatEventSource_Unregister(unsigned int a_list, CombatAreaKey* a_key);
 };
@@ -1093,7 +1093,7 @@ public:
     void ClearCombatController();
 
     unsigned char pad00[0x10];
-    CombatAreaOwner* owner;
+    CombatController* owner;
 };
 
 void CombatAreaHoldPosition::ClearCombatController()
@@ -1160,27 +1160,27 @@ extern "C" void* CombatAreaInvalidatedAreaSetKey;
 extern "C" bool CombatBlackboard_HasData(void* self, void* a, void* b);
 extern "C" void CombatAreaHoldPosition_SetActiveArea(void* self, int index);
 
-struct Cls {
+struct CombatAreaHoldPosition {
     uint8_t unk00[0x2c];
-    uint8_t unk2c;
+    uint8_t bEnabled;
     uint8_t unk2d[0xbb];
-    void* unkE8;
+    void* HoldAreaArray_pBuffer;
     uint8_t unkF0[0x18];
-    int unk108;
+    int iActiveAreaIndex;
 };
 
-extern "C" void CombatAreaHoldPosition_ProcessEvent_CombatGroupMergedEvent(Cls* self, void** arg)
+extern "C" void CombatAreaHoldPosition_ProcessEvent_CombatGroupMergedEvent(CombatAreaHoldPosition* self, void** arg)
 {
-    if (self->unk2c != 0) {
-        int idx = self->unk108;
+    if (self->bEnabled != 0) {
+        int idx = self->iActiveAreaIndex;
         if (idx >= 0) {
             uint64_t off = static_cast<uint64_t>(static_cast<uint32_t>(idx)) * 0xb8;
-            uint8_t* r8 = static_cast<uint8_t*>(self->unkE8) + off;
+            uint8_t* r8 = static_cast<uint8_t*>(self->HoldAreaArray_pBuffer) + off;
             if (*reinterpret_cast<int*>(r8) == 2) {
                 void* rax = *arg;
                 void* rcx = *reinterpret_cast<void**>(static_cast<uint8_t*>(rax) + 0x78);
                 if (CombatBlackboard_HasData(rcx, &CombatAreaInvalidatedAreaSetKey, r8 + 0xb0)) {
-                    CombatAreaHoldPosition_SetActiveArea(self, self->unk108 - 1);
+                    CombatAreaHoldPosition_SetActiveArea(self, self->iActiveAreaIndex - 1);
                 }
             }
         }
@@ -1190,25 +1190,25 @@ extern "C" void CombatAreaHoldPosition_ProcessEvent_CombatGroupMergedEvent(Cls* 
 
 // @f4 0x140ffd190
 namespace ns_CombatAreaHoldPosition_SaveGame {
-struct Object;
+struct CombatAreaHoldPosition;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
-struct Object6;
+struct BGSSaveGameBuffer;
 
-struct Object
+struct CombatAreaHoldPosition
 {
     uint8_t pad0[0xe8];
     unsigned char me8; // +0xe8
     int8_t pade9[0xf];
-    int mf8; // +0xf8
+    int HoldAreaArray_iSize; // +0xf8
     uint8_t padfc[0x4];
     unsigned char m100; // +0x100
     uint8_t pad101[0x7];
-    int m108; // +0x108
-    __forceinline Object(const Object& rhs_) { me8 = rhs_.me8; mf8 = rhs_.mf8; m100 = rhs_.m100; m108 = rhs_.m108; memcpy(pad0, rhs_.pad0, sizeof(pad0)); memcpy(pade9, rhs_.pade9, sizeof(pade9)); memcpy(padfc, rhs_.padfc, sizeof(padfc)); memcpy(pad101, rhs_.pad101, sizeof(pad101)); }
-    Object() {}
+    int iActiveAreaIndex; // +0x108
+    __forceinline CombatAreaHoldPosition(const CombatAreaHoldPosition& rhs_) { me8 = rhs_.me8; HoldAreaArray_iSize = rhs_.HoldAreaArray_iSize; m100 = rhs_.m100; iActiveAreaIndex = rhs_.iActiveAreaIndex; memcpy(pad0, rhs_.pad0, sizeof(pad0)); memcpy(pade9, rhs_.pade9, sizeof(pade9)); memcpy(padfc, rhs_.padfc, sizeof(padfc)); memcpy(pad101, rhs_.pad101, sizeof(pad101)); }
+    CombatAreaHoldPosition() {}
 };
 
 struct Object2
@@ -1238,12 +1238,12 @@ struct Object5
     int m8; // +0x8
 };
 
-struct Object6
+struct BGSSaveGameBuffer
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    unsigned int m10; // +0x10
-    int m14; // +0x14
+    void* Buffer; // +0x8
+    unsigned int iBufferSize; // +0x10
+    int iBufferPosition; // +0x14
 };
 
 struct StackObj70
@@ -1261,14 +1261,14 @@ void* BGSSaveGameBuffer_ExpandBuffer(void*, int);
 void* AITimer_SaveGame(void*, void*);
 void* CombatAreaReference_SaveGame(void*, void*);
 
-static __forceinline void Help_1(Object6*& apArg2, int& value22, int& value19, int& value23, int& value20)
+static __forceinline void Help_1(BGSSaveGameBuffer*& apArg2, int& value22, int& value19, int& value23, int& value20)
 {
-    BGSSaveGameBuffer_ExpandBuffer(apArg2, apArg2->m14 + 4);
+    BGSSaveGameBuffer_ExpandBuffer(apArg2, apArg2->iBufferPosition + 4);
     value22 = value19;
     value23 = value20;
 }
 
-void* CombatAreaHoldPosition_SaveGame(Object* apArg1, Object6* apArg2)
+void* CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGameBuffer* apArg2)
 {
     __declspec(align(16)) StackObj70 tmp;
 
@@ -1276,7 +1276,7 @@ void* CombatAreaHoldPosition_SaveGame(Object* apArg1, Object6* apArg2)
     int value2;
     if (&apArg1->me8 != 0)
     {
-        value2 = apArg1->mf8;
+        value2 = apArg1->HoldAreaArray_iSize;
     }
     else
     {
@@ -1319,19 +1319,19 @@ void* CombatAreaHoldPosition_SaveGame(Object* apArg1, Object6* apArg2)
         } while ((cur) != 0);
     }
     AITimer_SaveGame(&apArg1->m100, apArg2);
-    auto t1 = apArg2->m14;
+    auto t1 = apArg2->iBufferPosition;
     int value22 = t1 + 4;
-    int value23 = apArg1->m108;
-    if (((unsigned int)(apArg2->m14 + 4)) > apArg2->m10)
+    int value23 = apArg1->iActiveAreaIndex;
+    if (((unsigned int)(apArg2->iBufferPosition + 4)) > apArg2->iBufferSize)
     {
         int value19;
-        value19 = apArg2->m14 + 4;
-        int value20 = apArg1->m108;
+        value19 = apArg2->iBufferPosition + 4;
+        int value20 = apArg1->iActiveAreaIndex;
         Help_1(apArg2, value22, value19, value23, value20);
     }
-    void* __restrict value24 = apArg2->m8;
-    (*(int*)((uint8_t*)apArg2->m8 + ((unsigned int)apArg2->m14))) = value23;
-    apArg2->m14 = value22;
+    void* __restrict value24 = apArg2->Buffer;
+    (*(int*)((uint8_t*)apArg2->Buffer + ((unsigned int)apArg2->iBufferPosition))) = value23;
+    apArg2->iBufferPosition = value22;
     return value24;
 }
 }   // namespace ns_CombatAreaHoldPosition_SaveGame
@@ -1340,10 +1340,10 @@ void* CombatAreaHoldPosition_SaveGame(Object* apArg1, Object6* apArg2)
 namespace ns_CombatAreaHoldPosition_LoadGame {
 struct NiObject;
 
-struct Object
+struct CombatAreaHoldPosition
 {
     uint8_t pad0[0xe8];
-    void* me8;
+    void* HoldAreaArray_pBuffer;
     uint8_t padf0[0x10];
     unsigned char m100;
     uint8_t pad101[0x7];
@@ -1369,18 +1369,18 @@ void AITimer_LoadGame(NiObject*, void*);
 void CombatAreaReference_LoadGame(void*, void*);
 bool BSTArray_SetSize_CombatAreaHoldPosition(void*, uint32_t);
 
-void CombatAreaHoldPosition_LoadGame(Object* apThis, void* buffer)
+void CombatAreaHoldPosition_LoadGame(CombatAreaHoldPosition* apThis, void* buffer)
 {
     CombatAreaReference_LoadGame(apThis, buffer);
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(buffer);
-    BSTArray_SetSize_CombatAreaHoldPosition(&apThis->me8, count);
+    BSTArray_SetSize_CombatAreaHoldPosition(&apThis->HoldAreaArray_pBuffer, count);
     if (count != 0)
     {
         uint64_t index = 0;
         uint64_t remaining = count;
         do
         {
-            Object2* entry = (Object2*)((uint8_t*)(&apThis->me8)[0] + index);
+            Object2* entry = (Object2*)((uint8_t*)(&apThis->HoldAreaArray_pBuffer)[0] + index);
             BGSLoadGameBuffer_LoadDataEndian(buffer, entry, 4, 4);
             CombatMathUtilities_Load_Shape(buffer, &entry->m8);
             uint32_t formID = 0;
@@ -1399,26 +1399,26 @@ void CombatAreaHoldPosition_LoadGame(Object* apThis, void* buffer)
 // @f4 0x140ffd3f0
 namespace ns_CombatAreaHoldPosition_FinishLoadGame {
 struct WorkQueue;
-struct WorkContext;
-struct WorkRange
+struct CombatAreaHoldPosition;
+struct CombatPtr
 {
-    WorkContext* context;
-    uint32_t index;
+    CombatAreaHoldPosition* pPointer;
+    uint32_t uiOffset;
 };
 
 struct WorkResult;
-typedef void (*WorkCallback)(WorkRange* range, WorkResult* result);
+typedef void (*WorkCallback)(CombatPtr* range, WorkResult* result);
 
-struct WorkRequest
+struct CombatDelegateBase
 {
-    WorkRange range;
+    CombatPtr pObjectPtr;
     WorkCallback callback;
 };
 
-struct WorkContext
+struct CombatAreaHoldPosition
 {
     unsigned char schedulerState[0x10];
-    WorkQueue* queue;
+    WorkQueue* pCombatController;
 
     void CombatAreaHoldPosition_FinishLoadGame();
 };
@@ -1427,23 +1427,23 @@ extern uint32_t CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiEventID;
 extern uint32_t CombatEventT_CombatActorKilledEvent_uiEventID;
 extern uint32_t CombatEventT_CombatGroupMergedEvent_uiEventID;
 
-WorkRange* CombatPtr_ctor(WorkRange* range, WorkContext* context);
-void CombatEventSource_Register(WorkQueue* queue, uint32_t category, WorkRequest* request);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatHoldPositionAreaInvalidatedEvent(WorkRange* range, WorkResult* result);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatActorKilledEvent(WorkRange* range, WorkResult* result);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatGroupMergedEvent(WorkRange* range, WorkResult* result);
+CombatPtr* CombatPtr_ctor(CombatPtr* range, CombatAreaHoldPosition* context);
+void CombatEventSource_Register(WorkQueue* queue, uint32_t category, CombatDelegateBase* request);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatHoldPositionAreaInvalidatedEvent(CombatPtr* range, WorkResult* result);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatActorKilledEvent(CombatPtr* range, WorkResult* result);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatGroupMergedEvent(CombatPtr* range, WorkResult* result);
 
-inline void SubmitWork(WorkContext* context, const uint32_t& category, WorkCallback callback)
+inline void SubmitWork(CombatAreaHoldPosition* context, const uint32_t& category, WorkCallback callback)
 {
-    WorkRequest request;
-    CombatPtr_ctor(&request.range, context);
+    CombatDelegateBase request;
+    CombatPtr_ctor(&request.pObjectPtr, context);
     request.callback = callback;
-    CombatEventSource_Register(context->queue, category, &request);
+    CombatEventSource_Register(context->pCombatController, category, &request);
 }
 
-void WorkContext::CombatAreaHoldPosition_FinishLoadGame()
+void CombatAreaHoldPosition::CombatAreaHoldPosition_FinishLoadGame()
 {
-    if (queue)
+    if (pCombatController)
     {
         SubmitWork(this, CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiEventID, CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatHoldPositionAreaInvalidatedEvent);
         SubmitWork(this, CombatEventT_CombatActorKilledEvent_uiEventID, CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatActorKilledEvent);
@@ -1747,20 +1747,20 @@ void* CombatMathUtilities_GenericShape_operator_assign_Sphere(void* destination,
 
 // @f4 0x140ffe300
 namespace ns_CombatBlackboard_Add_TESObjectREFR {
-struct RecursiveLock
+struct BSReadWriteLock
 {
-    uint32_t owner;
-    long depth;
+    uint32_t uiWriterThread;
+    long uiLock;
 };
 
-void BSReadWriteLock_LockForWrite(RecursiveLock* lock);
-void BSReadWriteLock_UnlockWrite(RecursiveLock* lock);
+void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
 
 struct LockScope
 {
-    RecursiveLock* lock;
+    BSReadWriteLock* lock;
 
-    void Enter(RecursiveLock* target)
+    void Enter(BSReadWriteLock* target)
     {
         lock = target;
         BSReadWriteLock_LockForWrite(lock);
@@ -1791,10 +1791,10 @@ struct BindingGroup
     BindingTable bindings;
 };
 
-struct BindingRegistry
+struct CombatBlackboard
 {
     uint8_t registryData[0x40];
-    RecursiveLock lock;
+    BSReadWriteLock Lock;
 
     BindingGroup* CombatBlackboard_GetData_TESObjectREFR(const GroupKey& key);
     void CombatBlackboard_Add_TESObjectREFR(const GroupKey& key, const Binding& binding);
@@ -1802,10 +1802,10 @@ struct BindingRegistry
 
 void BSTScatterTableBase_SetAtImpl_PipboyMapData_4(BindingTable* table, const uint32_t& id, const Binding& binding);
 
-void BindingRegistry::CombatBlackboard_Add_TESObjectREFR(const GroupKey& key, const Binding& binding)
+void CombatBlackboard::CombatBlackboard_Add_TESObjectREFR(const GroupKey& key, const Binding& binding)
 {
     LockScope scope;
-    scope.Enter(&lock);
+    scope.Enter(&Lock);
     BindingGroup* group = CombatBlackboard_GetData_TESObjectREFR(key);
     BSTScatterTableBase_SetAtImpl_PipboyMapData_4(&group->bindings, binding.id, binding);
     scope.Leave();
@@ -2036,17 +2036,17 @@ struct LocalCombatAreaHoldPosition
     int activeAreaIndex;                  // +0x108
 };
 
-struct LocalCombatGroup
+struct CombatGroup
 {
     unsigned char pad[0x78];
-    void* blackboard;    // +0x78
+    void* pCombatBlackboard;    // +0x78
 };
 
 // src: PDB 1.10.155  CombatGroupMergedEvent
-struct LocalCombatGroupMergedEvent
+struct CombatGroupMergedEvent
 {
-    LocalCombatGroup* newGroup;      // +0x00  (CombatGroup& rNewGroup)
-    LocalCombatGroup* mergingGroup;  // +0x08
+    CombatGroup* rNewGroup;      // +0x00  (CombatGroup& rNewGroup)
+    CombatGroup* rMergingGroup;  // +0x08
 };
 
 extern "C" {
@@ -2058,7 +2058,7 @@ void CombatAreaHoldPosition_SetActiveArea(void* object, int index);  // CombatAr
 // CombatDelegateUtilities::CombatDelegateFactory1<CombatAreaHoldPosition, void,
 // CombatGroupMergedEvent const&>::EvaluateFunction<&CombatAreaHoldPosition::ProcessEvent>
 // src: PC_PDB_2019 0x140ffe510
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatGroupMergedEvent(void* arObjectPtr, LocalCombatGroupMergedEvent* aArgument1)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatGroupMergedEvent(void* arObjectPtr, CombatGroupMergedEvent* aArgument1)
 {
     LocalCombatAreaHoldPosition* objectA =
         (LocalCombatAreaHoldPosition*)CombatPtr_GetObjectA(arObjectPtr);
@@ -2071,7 +2071,7 @@ void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatGroup
             HoldAreaEntry* entries = objectA->holdAreas;
             if (entries[slot].areaType == 2)
             {
-                void* blackboard = aArgument1->newGroup->blackboard;
+                void* blackboard = aArgument1->rNewGroup->pCombatBlackboard;
                 if (CombatBlackboard_HasData(blackboard, CombatAreaInvalidatedAreaSetKey,
                                   &entries[slot].invalidatedHandle))
                 {
@@ -2092,7 +2092,7 @@ struct Entry {
     int pad2;
 };
 
-struct Info {
+struct CombatHoldPositionAreaInvalidatedEvent {
     int pad[2];
     int id;
     int kind;
@@ -2118,7 +2118,7 @@ extern const float real_ff7fffff;
 State* CombatPtr_GetObjectA(void* self) throw();
 void CombatAreaHoldPosition_SetActiveArea(State* state, int index) throw();
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatHoldPositionAreaInvalidatedEvent(void* self, Info* info) {
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatHoldPositionAreaInvalidatedEvent(void* self, CombatHoldPositionAreaInvalidatedEvent* info) {
     State* s = CombatPtr_GetObjectA(self);
     if (s->active) {
         int idx = s->index;
@@ -2363,17 +2363,17 @@ public:
     }
 };
 
-class Owner {
+class CombatBlackboard {
 public:
     uint64_t CombatBlackboard_Get_TESObjectREFR(uint64_t key);
 
     HashTable table;
-    uint64_t base;
+    uint64_t Stack_pBuffer;
     uint64_t unk38;
-    uint64_t lock;
+    uint64_t Lock;
 };
 
-uint64_t Owner::CombatBlackboard_Get_TESObjectREFR(uint64_t key)
+uint64_t CombatBlackboard::CombatBlackboard_Get_TESObjectREFR(uint64_t key)
 {
     LockGuard guard((uint8_t*)this + 0x40);
     uint64_t result = 0;
@@ -2381,7 +2381,7 @@ uint64_t Owner::CombatBlackboard_Get_TESObjectREFR(uint64_t key)
     if (table.Find(key, &found)) {
         uint32_t val = found->value;
         if (!(val & 0xf0000000)) {
-            result = base + val;
+            result = Stack_pBuffer + val;
         }
     }
     return result;
@@ -2678,7 +2678,7 @@ RefHandleSet& CombatBlackboard::GetData<RefHandleSet>(const CombatBlackboardKey<
 namespace ns_CombatBlackboard_HasData_TESObjectREFR {
 // The holder owns a lock at +0x40 and a table of entries searched by key.
 // src: reasoned from the lock and lookup helpers the holder calls.
-struct EntryHolder {
+struct CombatBlackboard {
     char pad00[0x40];
     BSSpinLock lock;  // +0x40
 };
@@ -2686,7 +2686,7 @@ struct EntryHolder {
 extern "C" {
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
-void* CombatBlackboard_Get_TESObjectREFR(EntryHolder* holder, const void* key);
+void* CombatBlackboard_Get_TESObjectREFR(CombatBlackboard* holder, const void* key);
 bool BSTSetBase_GetIsElement_TESObjectREFR(const void* entry, const void* key);
 }
 
@@ -2701,7 +2701,7 @@ struct SpinLockGuard {
     }
 };
 
-bool CombatBlackboard_HasData(EntryHolder* holder, const void* key, const void* value)
+bool CombatBlackboard_HasData(CombatBlackboard* holder, const void* key, const void* value)
 {
     SpinLockGuard guard(&holder->lock);
     const void* entry = CombatBlackboard_Get_TESObjectREFR(holder, key);
@@ -2891,18 +2891,18 @@ struct UnlockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct CombatController {
     uint8_t unk00[0x30];
     BSSpinLock lock;
     uint8_t unk38[8];
-    void* ptr40;
+    void* pCombatGroup;
 };
 
 extern "C" void CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent(void* p, void* a, void* b);
 
-void CombatController_NotifyGroupMembers(Obj* self, void* a, void* b) {
+void CombatController_NotifyGroupMembers(CombatController* self, void* a, void* b) {
     UnlockGuard guard(&self->lock);
-    CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent(self->ptr40, a, b);
+    CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent(self->pCombatGroup, a, b);
 }
 }   // namespace ns_CombatController_NotifyGroupMembers
 
@@ -2990,13 +2990,13 @@ struct RefPointer {
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, RefPointer& out);
 
-struct RefTarget {
+struct BGSSaveGameBuffer {
     void BGSSaveGameBuffer_SaveFormID_TESForm(TESObjectREFR* ref, bool flag);
     void CombatBlackboardUtilities_SaveObject_TESObjectREFR(const uint32_t& handle);
 };
 
 // Resolves the handle and passes the reference on.
-void RefTarget::CombatBlackboardUtilities_SaveObject_TESObjectREFR(const uint32_t& handle)
+void BGSSaveGameBuffer::CombatBlackboardUtilities_SaveObject_TESObjectREFR(const uint32_t& handle)
 {
     uint32_t id = handle;
     RefPointer ref = { 0 };
@@ -3909,19 +3909,19 @@ TargetObject* CombatDelegate_void_cdecl_CombatHoldPositionAreaInvalidatedEvent_c
 
 // @f4 0x140fffeb0
 namespace ns_CombatAreaHoldPosition_Area_ctor {
-struct AlignedPayload
+struct GenericShape
 {
     __m128 vectors[10];
 };
 
-struct VectorRecord
+struct Area
 {
-    AlignedPayload payload;
+    GenericShape payload;
     const void* metadata;
     uint32_t flags;
 };
 
-VectorRecord* CombatAreaHoldPosition_Area_ctor(VectorRecord* destination, const VectorRecord* source)
+Area* CombatAreaHoldPosition_Area_ctor(Area* destination, const Area* source)
 {
     destination->payload = source->payload;
     destination->metadata = source->metadata;
@@ -5465,8 +5465,8 @@ struct Timestamp {
 };
 
 // A pair of floats that start at the lowest float.  src: reasoned
-struct FloatRange {
-    FloatRange() : low(-3.402823466e+38f), high(-3.402823466e+38f) {}
+struct AITimer {
+    AITimer() : low(-3.402823466e+38f), high(-3.402823466e+38f) {}
 
     float low;
     float high;
@@ -5502,7 +5502,7 @@ public:
 
     uint8_t unknown38[0xa0];
     Counter flags;
-    FloatRange distance;
+    AITimer distance;
 };
 
 // Allocates and constructs a new CombatAreaReference.  src: modding community (Buffout 4 PDB)
@@ -5839,17 +5839,17 @@ extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
-struct Cls {
+struct Shape {
     uint8_t unk00[2];
-    uint8_t unk02;
+    uint8_t ucType;
 };
 
-extern "C" bool CombatMathUtilities_GetShapeLocation_CombatArea(Cls* self, float* out)
+extern "C" bool CombatMathUtilities_GetShapeLocation_CombatArea(Shape* self, float* out)
 {
-    uint8_t idx = self->unk02;
+    uint8_t idx = self->ucType;
     if (idx < 0xFF) {
         uint64_t offset = static_cast<uint64_t>(idx) << 6;
-        void (*fn)(Cls*, float*) = *reinterpret_cast<void (**)(Cls*, float*)>(
+        void (*fn)(Shape*, float*) = *reinterpret_cast<void (**)(Shape*, float*)>(
             reinterpret_cast<uint8_t*>(CombatMathUtilities_pShapeDataArray) + offset + 8);
         fn(self, out);
     } else {
@@ -5857,7 +5857,7 @@ extern "C" bool CombatMathUtilities_GetShapeLocation_CombatArea(Cls* self, float
         out[1] = NiPoint3_ZERO_y;
         out[2] = NiPoint3_ZERO_z;
     }
-    return self->unk02 < 0xFF;
+    return self->ucType < 0xFF;
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatArea
 

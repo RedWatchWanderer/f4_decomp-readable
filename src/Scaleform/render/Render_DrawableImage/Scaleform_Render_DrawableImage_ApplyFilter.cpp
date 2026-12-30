@@ -42,9 +42,9 @@ struct ContextNotify {
     uint8_t flag93;
 };
 
-struct Context {
+struct DrawableImageContext {
     uint8_t pad00[0x148];
-    ContextNotify* notify;
+    ContextNotify* pControlContext;
 };
 
 struct DrawableImage : public RefCounted {
@@ -54,12 +54,12 @@ struct DrawableImage : public RefCounted {
     uint8_t pad44[0x0c];
     uint8_t* pCmdQueue;
     uint8_t pad58[0x58];
-    Context* pContext;
+    DrawableImageContext* pContext;
 
     template <class C>
     __forceinline void addCommand(const C& cmd) {
-        if (pContext && pContext->notify) {
-            pContext->notify->flag93 = 1;
+        if (pContext && pContext->pControlContext) {
+            pContext->pControlContext->flag93 = 1;
         }
         if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, this)) {
             void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pCmdQueue, sizeof(C), pCmdQueue + 0x70);

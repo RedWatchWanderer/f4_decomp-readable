@@ -27,40 +27,40 @@ void BSFixedString_ctor(void* subobject);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* count);
 
-struct CollisionLayer
+struct BGSCollisionLayer
 {
     void** formVtable;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
-    uint16_t unk18;
-    uint8_t flags;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     uint8_t unk1b;
     uint32_t unk1c;
     void** descriptionVtable;
     uint64_t unk28;
     uint64_t unk30;
-    uint32_t field38;
-    uint32_t field3c;
-    uint32_t unk40;
+    uint32_t uiCollisionIdx;
+    uint32_t uiDebugColor;
+    uint32_t uiFlags;
     uint32_t unk44;
-    uint64_t unk48;
+    uint64_t Name;
     BSTArrayHeapAllocator storage;
     BSTArrayBase count;
 };
 
-CollisionLayer* BGSCollisionLayer_ctor(CollisionLayer* object)
+BGSCollisionLayer* BGSCollisionLayer_ctor(BGSCollisionLayer* object)
 {
     TESForm_ctor(object);
     TESDescription_ctor(&object->descriptionVtable);
     object->formVtable = &BGSCollisionLayer_vftable_TESForm;
     object->descriptionVtable = &BGSCollisionLayer_vftable_TESDescription;
-    object->field38 = -1;
-    object->field3c = 0;
-    object->unk40 = 0;
-    BSFixedString_ctor(&object->unk48);
+    object->uiCollisionIdx = -1;
+    object->uiDebugColor = 0;
+    object->uiFlags = 0;
+    BSFixedString_ctor(&object->Name);
     BSTArrayHeapAllocator_ctor(&object->storage);
     BSTArrayBase_ctor(&object->count);
-    object->flags = 0x88;
+    object->cFormType = 0x88;
     return object;
 }
 }   // namespace ns_BGSCollisionLayer_ctor

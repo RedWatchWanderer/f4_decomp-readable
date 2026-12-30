@@ -191,13 +191,13 @@ void* hkbComputeRotationToTargetModifier_ctor(hkbComputeRotationToTargetModifier
 namespace ns_hkbComputeRotationToTargetModifier_activate {
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 
-struct Object
+struct hkbComputeRotationToTargetModifier
 {
     uint8_t unk00[0x60];
     __m128 field60;
 };
 
-void hkbComputeRotationToTargetModifier_activate(Object* object)
+void hkbComputeRotationToTargetModifier_activate(hkbComputeRotationToTargetModifier* object)
 {
     object->field60 = g_vectorfConstants_32_m128_f32_0;
 }

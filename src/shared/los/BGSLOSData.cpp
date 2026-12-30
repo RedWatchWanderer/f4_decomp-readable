@@ -151,32 +151,32 @@ void BGSLOSData::GetFullLOSData(unsigned int auiOffset, unsigned char* apFullLOS
 
 // @f4 0x1407fd8a0
 namespace ns_BGSLOSData_SetLOSData {
-struct Object;
+struct BGSLOSData;
 
-struct Object
+struct BGSLOSData
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pLOSData;
 	char pad18[0x8];
-	unsigned int u20;
-	unsigned short u24;
+	unsigned int uiLOSDataSize;
+	unsigned short usIndexCount;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BGSLOSData_SetLOSData(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned short auiArg3)
+void BGSLOSData_SetLOSData(BGSLOSData* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned short auiArg3)
 {
-	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 u102 = apThis->pLOSData;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u102, false);
-	apThis->u10 = auiArg1;
-	apThis->u20 = (unsigned int)auiArg2;
-	apThis->u24 = (unsigned short)((unsigned short)auiArg3);
+	apThis->pLOSData = auiArg1;
+	apThis->uiLOSDataSize = (unsigned int)auiArg2;
+	apThis->usIndexCount = (unsigned short)((unsigned short)auiArg3);
 }
 }   // namespace ns_BGSLOSData_SetLOSData
 

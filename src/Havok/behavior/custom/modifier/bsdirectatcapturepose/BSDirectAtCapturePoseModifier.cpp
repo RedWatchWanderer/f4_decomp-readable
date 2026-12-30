@@ -9,29 +9,29 @@
 
 // @f4 0x141f65200
 namespace ns_BSDirectAtCapturePoseModifier_ctor {
-struct Object;
+struct BSDirectAtCapturePoseModifier;
 
-struct Object
+struct BSDirectAtCapturePoseModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    unsigned int m58; // +0x58
-    uint8_t m5c;
-    uint8_t m5c_hi; // +0x5c
+    unsigned int m_capturePoseEventId; // +0x58
+    uint8_t m_capturePoseOnActivate;
+    uint8_t m_capturePose; // +0x5c
 };
 
 extern unsigned char BSDirectAtCapturePoseModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* BSDirectAtCapturePoseModifier_ctor(Object* apArg1)
+void* BSDirectAtCapturePoseModifier_ctor(BSDirectAtCapturePoseModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x81);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     (&apArg1->m0)[0] = BSDirectAtCapturePoseModifier_vftable;
-    (&apArg1->m58)[0] = 0xffffffff;
-    (&apArg1->m5c)[0] = 0x0; apArg1->m5c_hi = 0x0;
+    (&apArg1->m_capturePoseEventId)[0] = 0xffffffff;
+    (&apArg1->m_capturePoseOnActivate)[0] = 0x0; apArg1->m_capturePose = 0x0;
     return apArg1;
 }
 }   // namespace ns_BSDirectAtCapturePoseModifier_ctor

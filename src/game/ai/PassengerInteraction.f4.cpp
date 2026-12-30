@@ -685,13 +685,13 @@ struct BSHandleEntry
 
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-struct LoadedData { uint8_t unk[0x20]; uint8_t flags; };
+struct LOADED_REF_DATA { uint8_t unk[0x20]; uint8_t flags; };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     uint64_t unk30[0x18];
-    LoadedData* pLoaded;
+    LOADED_REF_DATA* pLoaded;
     uint64_t unkF8[3];
 };
 
@@ -860,7 +860,7 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction_SyncWithMount(PassengerInteractio
     CFilter filter = PassengerInteraction_SyncWithMount_gcf(arspMount.m_pObject);
     if (filter.group != 0)
     {
-        LoadedData* pLoaded = arspActor.m_pObject->pLoaded;
+        LOADED_REF_DATA* pLoaded = arspActor.m_pObject->pLoaded;
         if (pLoaded && (pLoaded->flags & 1))
         {
             PassengerInteraction_SyncWithMount_qhc(TaskQueueInterface_pInstance, pActor3D, 0x21, filter.group);
@@ -1538,35 +1538,35 @@ struct Entry
     EntryPart unknown018;
 };
 
-struct EntryTable
+struct BaseExtraList
 {
     Entry* BaseExtraList_GetExtraData(uint8_t key);
 };
 
-struct Container
+struct ExtraDataList
 {
     uint8_t unknown000[0x8];
-    EntryTable unknown008;
+    BaseExtraList ExtraData;
     uint8_t unknown009[0x17];
     BSReadWriteLock unknown020;
 };
 
-class Owner
+class TESObjectREFR
 {
 public:
     void PassengerInteraction_ForEachPassengerInteraction_lambda_e11a9f20(const Visitor& visitor);
 
     uint8_t unknown000[0x100];
-    Container* unknown100;
+    ExtraDataList* spExtraList;
 };
 
-void Owner::PassengerInteraction_ForEachPassengerInteraction_lambda_e11a9f20(const Visitor& visitor)
+void TESObjectREFR::PassengerInteraction_ForEachPassengerInteraction_lambda_e11a9f20(const Visitor& visitor)
 {
-    Container* container = unknown100;
+    ExtraDataList* container = spExtraList;
     Entry* entry;
     {
         BSAutoReadLock lock(&container->unknown020);
-        entry = container->unknown008.BaseExtraList_GetExtraData(0xa9);
+        entry = container->ExtraData.BaseExtraList_GetExtraData(0xa9);
     }
     if (entry)
     {

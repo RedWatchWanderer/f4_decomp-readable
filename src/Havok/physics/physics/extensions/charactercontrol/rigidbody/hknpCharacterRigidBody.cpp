@@ -300,11 +300,11 @@ public:
 
 
 // src: reasoned (only the members used here)
-struct hknpManifoldCache
+struct hknpManifoldCollisionCache
 {
     unsigned char unk00[0x24];
     hkUint32 m_flags;             // 0x24
-    hkUint8* m_jacobianBase;      // 0x28
+    hkUint8* m_contactJacobianBlock;      // 0x28
     hkUint16 m_jacobianOffset;    // 0x30
 };
 
@@ -325,7 +325,7 @@ struct hknpManifoldProcessedEvent : public hknpBinaryBodyEvent
 {
     hkUint32 m_shapeKeys[2];               // 0x10
     unsigned char unk18[8];
-    hknpManifoldCache* m_manifoldCache;    // 0x20
+    hknpManifoldCollisionCache* m_manifoldCache;    // 0x20
     unsigned char unk28[8];
     int m_numContactPoints;                // 0x30
 
@@ -333,7 +333,7 @@ struct hknpManifoldProcessedEvent : public hknpBinaryBodyEvent
     void getManifold(const hknpWorld& world, hkcdManifold4& manifold) const;
     hknpContactJacobian* getJacobian() const
     {
-        return reinterpret_cast<hknpContactJacobian*>(m_manifoldCache->m_jacobianBase + m_manifoldCache->m_jacobianOffset);
+        return reinterpret_cast<hknpContactJacobian*>(m_manifoldCache->m_contactJacobianBlock + m_manifoldCache->m_jacobianOffset);
     }
 };
 
@@ -416,8 +416,8 @@ public:
 void hknpCharacterRigidBody::onCollisionDetected(const hknpEventHandlerInput& input, const hknpEvent& eventBase)
 {
     const hknpManifoldProcessedEvent& event = static_cast<const hknpManifoldProcessedEvent&>(eventBase);
-    const hknpManifoldCache* cache = event.m_manifoldCache;
-    if (!(cache->m_jacobianOffset + cache->m_jacobianBase))
+    const hknpManifoldCollisionCache* cache = event.m_manifoldCache;
+    if (!(cache->m_jacobianOffset + cache->m_contactJacobianBlock))
         return;
     int numContacts = event.m_numContactPoints;
     if (numContacts == -1)
@@ -527,17 +527,17 @@ void hknpCharacterRigidBody::setListener(hknpCharacterRigidBodyListener* listene
 
 // @f4 0x141a721c0
 namespace ns_hknpCharacterRigidBody_findSupportingContacts {
-struct Object;
+struct hknpCharacterRigidBody;
 
-struct Object
+struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x68];
     unsigned char m68; // +0x68
 };
 
-void hknpCharacterRigidBody_findSupportingContacts_ContactPointInfo(Object*, void*, void*, void*);
+void hknpCharacterRigidBody_findSupportingContacts_ContactPointInfo(hknpCharacterRigidBody*, void*, void*, void*);
 
-void hknpCharacterRigidBody_findSupportingContacts(Object* apArg1, void* apArg2, void* apArg3)
+void hknpCharacterRigidBody_findSupportingContacts(hknpCharacterRigidBody* apArg1, void* apArg2, void* apArg3)
 {
     hknpCharacterRigidBody_findSupportingContacts_ContactPointInfo(apArg1, apArg2, apArg3, &apArg1->m68);
 }
@@ -545,17 +545,17 @@ void hknpCharacterRigidBody_findSupportingContacts(Object* apArg1, void* apArg2,
 
 // @f4 0x141a721d0
 namespace ns_hknpCharacterRigidBody_getGround {
-struct Object;
+struct hknpCharacterRigidBody;
 
-struct Object
+struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x68];
     unsigned char m68; // +0x68
 };
 
-void hknpCharacterRigidBody_getGround_ContactPointInfo(Object*, void*, void*, void*);
+void hknpCharacterRigidBody_getGround_ContactPointInfo(hknpCharacterRigidBody*, void*, void*, void*);
 
-void hknpCharacterRigidBody_getGround(Object* apArg1, void* apArg2, void* apArg3)
+void hknpCharacterRigidBody_getGround(hknpCharacterRigidBody* apArg1, void* apArg2, void* apArg3)
 {
     hknpCharacterRigidBody_getGround_ContactPointInfo(apArg1, apArg2, apArg3, &apArg1->m68);
 }
@@ -1746,11 +1746,11 @@ extern "C" void hknpThreadSafetyCheck_acquireReadAccess(void* self);
 extern "C" void hknpThreadSafetyCheck_releaseReadAccess(void* self);
 extern "C" void hknpWorld_setBodyTransform(void* self, uint32_t a, void* b, uint32_t c);
 
-struct Cls {
+struct hknpCharacterRigidBody {
     uint8_t unk00[0x10];
-    int32_t unk10;
+    int32_t m_bodyId;
     uint8_t unk14[0xc];
-    void* unk20;
+    void* m_world;
 };
 
 struct Sub {
@@ -1758,10 +1758,10 @@ struct Sub {
     void* unk20;
 };
 
-extern "C" void hknpCharacterRigidBody_setPosition(Cls* self, void* src)
+extern "C" void hknpCharacterRigidBody_setPosition(hknpCharacterRigidBody* self, void* src)
 {
-    Sub* sub = static_cast<Sub*>(self->unk20);
-    int64_t idx = self->unk10;
+    Sub* sub = static_cast<Sub*>(self->m_world);
+    int64_t idx = self->m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess(reinterpret_cast<uint8_t*>(sub) + 0x690);
     uint8_t* base = static_cast<uint8_t*>(sub->unk20);
     uint8_t* elem = base + (idx + idx * 8) * 0x10;
@@ -1777,7 +1777,7 @@ extern "C" void hknpCharacterRigidBody_setPosition(Cls* self, void* src)
     _mm_store_ps(reinterpret_cast<float*>(buf + 0x30), v3);
     __m128 v4 = _mm_load_ps(reinterpret_cast<const float*>(src));
     _mm_store_ps(reinterpret_cast<float*>(buf + 0x30), v4);
-    hknpWorld_setBodyTransform(self->unk20, static_cast<uint32_t>(self->unk10), buf, 1);
+    hknpWorld_setBodyTransform(self->m_world, static_cast<uint32_t>(self->m_bodyId), buf, 1);
 }
 }   // namespace ns_hknpCharacterRigidBody_setPosition
 
@@ -1794,16 +1794,16 @@ void hknpCharacterRigidBody_onPreCollideSignal(Obj* self) { self->m_value = 0; }
 namespace ns_hknpCharacterRigidBody_onPostSolveSignal {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
-struct Object;
-struct Object2;
+struct hknpCharacterRigidBody;
+struct hknpCharacterRigidBodyListener;
 
-struct Object
+struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x28];
-    Object2* m28; // +0x28
+    hknpCharacterRigidBodyListener* m_listener; // +0x28
 };
 
-struct Object2
+struct hknpCharacterRigidBodyListener
 {
     virtual void vf0();
     virtual void vf1();
@@ -1815,11 +1815,11 @@ struct Object2
 };
 
 
-void hknpCharacterRigidBody_onPostSolveSignal(Object* apArg1)
+void hknpCharacterRigidBody_onPostSolveSignal(hknpCharacterRigidBody* apArg1)
 {
-    if (apArg1->m28 != 0)
+    if (apArg1->m_listener != 0)
     {
-        apArg1->m28->vf6(apArg1);
+        apArg1->m_listener->vf6(apArg1);
         return;
     }
 }
@@ -3231,9 +3231,9 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141a74020
 namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clearAndDeallocate {
-struct Element { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
+struct ContactPointInfo { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -3243,17 +3243,17 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
+    ContactPointInfo* data;
     int count;
     int capacity;
-    void hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(ContactPointInfo));
     data = 0;
     capacity = 0x80000000;
 }
@@ -3261,23 +3261,23 @@ void Array::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clearAndDealloca
 
 // @f4 0x141a74080
 namespace ns_hkArrayBase_hkSurfaceConstraintInfo_expandOne {
-struct Element { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
+struct hkSurfaceConstraintInfo { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 struct Allocator;
 struct Array;
 void hkArrayUtil_reserveMore(Allocator& allocator, Array* array, int elementSize);
 struct Array
 {
-    Element* data;
+    hkSurfaceConstraintInfo* data;
     int count;
     int capacity;
-    Element& hkArrayBase_hkSurfaceConstraintInfo_expandOne(Allocator& allocator);
+    hkSurfaceConstraintInfo& hkArrayBase_hkSurfaceConstraintInfo_expandOne(Allocator& allocator);
 };
 
 // src: New Vegas Havok array expansion reference.
-Element& Array::hkArrayBase_hkSurfaceConstraintInfo_expandOne(Allocator& allocator)
+hkSurfaceConstraintInfo& Array::hkArrayBase_hkSurfaceConstraintInfo_expandOne(Allocator& allocator)
 {
     if (count == (capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, this, sizeof(Element));
+        hkArrayUtil_reserveMore(allocator, this, sizeof(hkSurfaceConstraintInfo));
     return data[count++];
 }
 }   // namespace ns_hkArrayBase_hkSurfaceConstraintInfo_expandOne
@@ -3291,7 +3291,7 @@ struct hkMemoryAllocator;
 void hkArrayUtil_reserveMore(hkMemoryAllocator* a_allocator, void* a_array, int a_elementSize);
 
 // A 64-byte item of four SIMD vectors (a 4x4 matrix or transform).
-struct Matrix4 {
+struct ContactPointInfo {
     __m128 m_col0;
     __m128 m_col1;
     __m128 m_col2;
@@ -3304,19 +3304,19 @@ struct Matrix4Array {
 
     int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
 
-    void hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_pushBack(hkMemoryAllocator& a_allocator, const Matrix4& a_item);
+    void hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_pushBack(hkMemoryAllocator& a_allocator, const ContactPointInfo& a_item);
 
-    Matrix4* m_data;  // 00
+    ContactPointInfo* m_data;  // 00
     int m_size;                 // 08
     int m_capacityAndFlags;     // 0C
 };
 
 // Appends a copy of a_item, growing the storage through the allocator first when the array is full.
-void Matrix4Array::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_pushBack(hkMemoryAllocator& a_allocator, const Matrix4& a_item)
+void Matrix4Array::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_pushBack(hkMemoryAllocator& a_allocator, const ContactPointInfo& a_item)
 {
     if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(&a_allocator, this, sizeof(Matrix4));
-    new (m_data + m_size) Matrix4(a_item);
+        hkArrayUtil_reserveMore(&a_allocator, this, sizeof(ContactPointInfo));
+    new (m_data + m_size) ContactPointInfo(a_item);
     m_size++;
 }
 }   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_pushBack
@@ -3476,11 +3476,11 @@ void LocalArray::hkArray_clearAndDeallocate_hknpCharacterRigidBody()
 namespace ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_expandOne {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserveMore(const void** alloc, void* arr, int elemSize);
-struct Elem16 { uint64_t d[8]; };
-struct hkArray16 { Elem16* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-Elem16* hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_expandOne(hkArray16* self) {
+struct hkSurfaceConstraintInfo { uint64_t d[8]; };
+struct hkArray16 { hkSurfaceConstraintInfo* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+hkSurfaceConstraintInfo* hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_expandOne(hkArray16* self) {
     if (self->m_size == (self->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, self, (int)sizeof(Elem16));
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, self, (int)sizeof(hkSurfaceConstraintInfo));
     }
     return &self->m_data[self->m_size++];
 }
@@ -3744,14 +3744,14 @@ int hkSignal2_MemberSlot_matchMethod_hknpSolverData_hknpCharacterRigidBody(void*
 
 // @f4 0x141a744f0
 namespace ns_hkArray_pushBack_hknpCharacterRigidBody {
-struct Matrix
+struct ContactPointInfo
 {
     __m128 columns[4];
 };
 
 struct MatrixArray
 {
-    Matrix* entries;
+    ContactPointInfo* entries;
     int32_t count;
     int32_t capacityAndFlags;
 };
@@ -3759,13 +3759,13 @@ struct MatrixArray
 extern HeapAllocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(HeapAllocator* allocator, MatrixArray* array, uint32_t elementSize);
 
-void hkArray_pushBack_hknpCharacterRigidBody(MatrixArray* array, const Matrix& value)
+void hkArray_pushBack_hknpCharacterRigidBody(MatrixArray* array, const ContactPointInfo& value)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
     {
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, sizeof(Matrix));
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, sizeof(ContactPointInfo));
     }
-    new (array->entries + array->count) Matrix(value);
+    new (array->entries + array->count) ContactPointInfo(value);
     ++array->count;
 }
 }   // namespace ns_hkArray_pushBack_hknpCharacterRigidBody

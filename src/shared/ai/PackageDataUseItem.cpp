@@ -173,7 +173,7 @@ void TESUseItemPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 // @f4 0x140723e50
 namespace ns_TESUseItemPackageData_LoadGame {
 struct Local18;
-struct Object;
+struct TESUseItemPackageData;
 
 struct Local18
 {
@@ -181,10 +181,10 @@ struct Local18
 	char pad01[0x7];
 };
 
-struct Object
+struct TESUseItemPackageData
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pSearchLocation;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -194,7 +194,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 PackageLocation_ctor(unsigned __int64);
 unsigned __int64 PackageLocation_LoadGame(unsigned __int64, unsigned __int64);
 
-void TESUseItemPackageData_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void TESUseItemPackageData_LoadGame(TESUseItemPackageData* apThis, unsigned __int64 auiArg1)
 {
 	Local18 kLocal18;
 	kLocal18.u0 = 0;
@@ -215,7 +215,7 @@ void TESUseItemPackageData_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 	unsigned __int64 r3 = PackageLocation_ctor(r2);
 	v0 = r3;
 	}
-	apThis->u8 = v0;
+	apThis->pSearchLocation = v0;
 	unsigned __int64 loadGame = PackageLocation_LoadGame(v0, auiArg1);
 	v1 = loadGame;
 	}
@@ -224,16 +224,16 @@ void TESUseItemPackageData_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x140723ee0
 namespace ns_TESUseItemPackageData_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct TESUseItemPackageData;
+struct PackageLocation;
 
-struct Object
+struct TESUseItemPackageData
 {
     void* m0; // +0x0
-    Object2* m8; // +0x8
+    PackageLocation* pSearchLocation; // +0x8
 };
 
-struct Object2
+struct PackageLocation
 {
     virtual void* vf0(int);
 };
@@ -245,12 +245,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* TESUseItemPackageData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* TESUseItemPackageData_scalar_deleting_dtor(TESUseItemPackageData* apArg1, int apArg2)
 {
     apArg1->m0 = TESUseItemPackageData_vftable;
-    if (apArg1->m8 != 0)
+    if (apArg1->pSearchLocation != 0)
     {
-        apArg1->m8->vf0(1);
+        apArg1->pSearchLocation->vf0(1);
     }
     apArg1->m0 = TESPackageData_vftable;
     if ((apArg2 & 1) != 0)

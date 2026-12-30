@@ -912,7 +912,7 @@ bool BSSkin_Instance_RegisterStreamables(Instance* self, void* context)
 
 // @f4 0x141bb2d00
 namespace ns_BSSkin_Instance_SaveBinary {
-class SaveStream {
+class NiBinaryStream {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -922,12 +922,12 @@ public:
     virtual void Unk28();
     virtual uint64_t Write(const void* buffer, uint64_t size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 class SaveObject;
 
-class Saver {
+class NiStream {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1000,7 +1000,7 @@ public:
     uint64_t unk1c0;
     uint64_t unk1c8;
     uint64_t unk1d0;
-    uint64_t unk1d8;
+    uint64_t m_kGroups_ExtendedBuffer_Core_Buffer;
     uint64_t unk1e0;
     uint64_t unk1e8;
     uint64_t unk1f0;
@@ -1039,25 +1039,25 @@ public:
     uint64_t unk2f8;
     uint64_t unk300;
     uint64_t unk308;
-    uint64_t unk310;
+    uint64_t m_pkSearchPath;
     uint64_t unk318;
-    uint64_t unk320;
+    uint64_t m_kObjects_m_pBase;
     uint64_t unk328;
     uint64_t unk330;
     uint64_t unk338;
-    uint64_t unk340;
+    uint64_t m_kObjectSizes_m_pBase;
     uint64_t unk348;
     uint64_t unk350;
     uint64_t unk358;
-    uint64_t unk360;
+    uint64_t m_kTopObjects_m_pBase;
     uint64_t unk368;
     uint64_t unk370;
     uint64_t unk378;
-    uint64_t unk380;
+    uint64_t m_kFixedStrings_m_pBase;
     uint64_t unk388;
     uint64_t unk390;
-    uint64_t unk398;
-    SaveStream* stream;  // 3A0
+    uint64_t m_pkIstr;
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 struct Entry {
@@ -1065,8 +1065,8 @@ struct Entry {
     uint64_t unk08;
 };
 
-void NiObject_SaveBinary(void* object, Saver* saver);
-void NiPoint3_SaveBinary(Entry* entry, Saver* saver);
+void NiObject_SaveBinary(void* object, NiStream* saver);
+void NiPoint3_SaveBinary(Entry* entry, NiStream* saver);
 
 struct ObjectIterator {
     SaveObject** ptr;
@@ -1085,7 +1085,7 @@ struct ObjectArray {
     ObjectIterator end() { return base.size == 0 ? 0 : (SaveObject**)allocator.data + base.size; }
 };
 
-struct SaveNode {
+struct Instance {
     uint64_t unk00;
     uint64_t unk08;
     ObjectArray children;
@@ -1100,23 +1100,23 @@ struct SaveNode {
 };
 
 // Writes the base data, the two linked objects, the child objects and the entries.
-void BSSkin_Instance_SaveBinary(SaveNode* node, Saver* saver)
+void BSSkin_Instance_SaveBinary(Instance* node, NiStream* saver)
 {
     NiObject_SaveBinary(node, saver);
     saver->WriteObject(node->second);
     saver->WriteObject(node->first);
 
     uint32_t count = node->entryCount;
-    SaveStream* stream = saver->stream;
-    stream->position += stream->Write(&count, 4);
+    NiBinaryStream* stream = saver->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Write(&count, 4);
 
     for (SaveObject* object : node->children)
         saver->WriteObject(object);
 
     Entry* list = node->entries;
     uint32_t written = list ? count : 0;
-    stream = saver->stream;
-    stream->position += stream->Write(&written, 4);
+    stream = saver->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Write(&written, 4);
     if (written) {
         for (uint32_t i = 0; i < written; ++i)
             NiPoint3_SaveBinary(&list[i], saver);
@@ -1647,7 +1647,7 @@ void Instance::GetWorldToSkinTransform(NiTransform& arWorldToSkin) const
 
 // @f4 0x141bb3860
 namespace ns_BSSkin_Instance_SetNumBones {
-struct Object;
+struct Instance;
 
 struct Member10_Object
 {
@@ -1659,7 +1659,7 @@ struct Member28_Object
 	char data[0x18];
 };
 
-struct Object
+struct Instance
 {
 	char pad00[0x10];
 	Member10_Object k10;
@@ -1671,7 +1671,7 @@ void BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(void*);
 unsigned __int64 BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(void*, unsigned int);
 void BSTArray_SetSize_BSSkin(unsigned __int64, unsigned int);
 
-void BSSkin_Instance_SetNumBones(Object* apThis, unsigned int auiArg1)
+void BSSkin_Instance_SetNumBones(Instance* apThis, unsigned int auiArg1)
 {
 	BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(&apThis->k10);
 	unsigned __int64 setSize = BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&apThis->k28, (unsigned int)auiArg1);
@@ -1702,10 +1702,10 @@ struct NiAVObject : NiObject {
   signed char multType, meshLODFadingLevel, previousMeshLODFadingLevel,
       meshLODLevel;
 };
-struct BoneRecord {
+struct FlattenedBone {
   NiTransform local, world;
   unsigned short hierarchy[4];
-  NiAVObject *node;
+  NiAVObject *spGBNode;
   void *recordMetadata[2];
 };
 struct BSFlattenedBoneTree : NiAVObject {
@@ -1715,7 +1715,7 @@ struct BSFlattenedBoneTree : NiAVObject {
   unsigned dirtyState;
   float meshLODFadeAmount;
   int boneCount;
-  BoneRecord *bones;
+  FlattenedBone *bones;
   int indexOf(NiTransform *transform) const {
     size_t address = reinterpret_cast<size_t>(transform);
     size_t begin = reinterpret_cast<size_t>(bones);
@@ -1723,7 +1723,7 @@ struct BSFlattenedBoneTree : NiAVObject {
         address < reinterpret_cast<size_t>(bones + boneCount)) {
       size_t index = (reinterpret_cast<unsigned char *>(transform) -
                       reinterpret_cast<unsigned char *>(bones)) /
-                     sizeof(BoneRecord);
+                     sizeof(FlattenedBone);
       if (transform == &bones[index].world)
         return static_cast<int>(index);
     }
@@ -1815,8 +1815,8 @@ void RemapClonedSkinBones(SkinInstance *source, SkinInstance *copy,
         copy->nodes[i] = map.lookup(node, cloned) ? cloned : node;
         copy->transforms[i] = &copy->nodes[i]->world;
       } else if (newTree) {
-        BoneRecord &bone = newTree->bones[index];
-        copy->transforms[i] = bone.node ? &bone.node->world : &bone.world;
+        FlattenedBone &bone = newTree->bones[index];
+        copy->transforms[i] = bone.spGBNode ? &bone.spGBNode->world : &bone.world;
       }
     }
   }
@@ -2000,20 +2000,20 @@ struct LightDataPointer {
     NiRefObject* object;
 };
 
-struct LightingProperty {
+struct Instance {
     void BSSkin_Instance_AllocBoneData();
 
     uint8_t unk00[0x38];
-    uint32_t lightCount;
+    uint32_t BoneTransA_iSize;
     uint32_t pad3c;
     LightDataPointer lightData;
 };
 
 // Creates the light data on first use.
-void LightingProperty::BSSkin_Instance_AllocBoneData() {
+void Instance::BSSkin_Instance_AllocBoneData() {
     if (!lightData.object) {
         void* memory = GetMemoryManager()->Allocate(0x28, 0, false);
-        BSShaderPropertyLightData* data = memory ? static_cast<BSShaderPropertyLightData*>(memory)->BSSkin_BoneData_ctor(lightCount) : 0;
+        BSShaderPropertyLightData* data = memory ? static_cast<BSShaderPropertyLightData*>(memory)->BSSkin_BoneData_ctor(BoneTransA_iSize) : 0;
         lightData = data;
     }
 }
@@ -2347,25 +2347,25 @@ struct Element
     uint8_t unknown011[0x3f];
 };
 
-struct Array
+struct BoneData
 {
     uint8_t unknown000[0x10];
-    Element* begin;
+    Element* DataA_pBuffer;
     uint8_t unknown018[0x8];
-    uint32_t count;
+    uint32_t DataA_iSize;
 };
 
 void NiBound_SaveBinary(Element* element, void* source);
 void NiTransform_SaveBinary(uint8_t* field, void* source);
 
-void BSSkin_BoneData_ForEach_lambda_03bbe8c9(Array* array, void* const& source)
+void BSSkin_BoneData_ForEach_lambda_03bbe8c9(BoneData* array, void* const& source)
 {
-    uint32_t count = array->count;
+    uint32_t count = array->DataA_iSize;
     Element* last = 0;
     Element* first = 0;
     if (count != 0)
     {
-        first = array->begin;
+        first = array->DataA_pBuffer;
         last = first + count;
     }
     for (Element* element = first; element != last; ++element)
@@ -2462,7 +2462,7 @@ struct Element
     uint8_t unknown011[0x3f];
 };
 
-struct Array
+struct BoneData
 {
     uint8_t unknown000[0x10];
     Element* begin;
@@ -2473,7 +2473,7 @@ struct Array
 void NiBound_LoadBinary(Element* element, void* source);
 void NiTransform_LoadBinary(uint8_t* field, void* source);
 
-void BSSkin_BoneData_ForEach_lambda_733ccdf0(Array* array, void* const& source)
+void BSSkin_BoneData_ForEach_lambda_733ccdf0(BoneData* array, void* const& source)
 {
     uint32_t count = array->count;
     Element* last = 0;
@@ -2706,14 +2706,14 @@ void* BSTArray_ctor_BSSkinInstance(void* array)
 
 // @f4 0x141bb4920
 namespace ns_BSSkin_BoneData_ctor_uint {
-struct Object;
+struct BoneData;
 
 struct Member10_Object
 {
 	char data[0x10];
 };
 
-struct Object
+struct BoneData
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -2727,7 +2727,7 @@ void BSTAlignedHeapArrayAllocatorBase_ctor(void*);
 void BSTArrayBase_ctor(void*);
 void BSTArray_InitialSetup_BSSkin(void*, unsigned int, unsigned int);
 
-Object* BSSkin_BoneData_ctor(Object* apThis, unsigned int auiArg1)
+BoneData* BSSkin_BoneData_ctor(BoneData* apThis, unsigned int auiArg1)
 {
 	NiObject_ctor();
 	apThis->pVtable = BSSkin_BoneData_vftable;

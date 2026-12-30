@@ -1664,7 +1664,7 @@ public:
     bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* path, const char* name, const GFxValue& value, bool immediate);
 };
 
-struct MessageMenu {
+struct ContainerMenuBase {
     void ContainerMenuBase_SetMessageBoxMode(bool active);
 
     uint8_t unk00[0x20];
@@ -1675,7 +1675,7 @@ struct MessageMenu {
 };
 
 // Publishes whether the message box is active to the movie.
-void MessageMenu::ContainerMenuBase_SetMessageBoxMode(bool active) {
+void ContainerMenuBase::ContainerMenuBase_SetMessageBoxMode(bool active) {
     GFxValue value(active);
     movie->Scaleform_GFx_Value_ObjectInterface_SetMember(root, "messageBoxIsActive", value, (flags & 0x8f) == 0xa);
 }
@@ -2988,9 +2988,9 @@ namespace ns_ContainerMenuBase_lambda_45b371ad_operator_call {
 struct TESForm0600;
 struct BGSInventoryItemStack0600;
 
-struct TBO_InstanceData0600 {
+struct TBO_InstanceData {
     virtual void Release(uint32_t flags) = 0;
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct BGSInventoryItem0600 {
@@ -2998,21 +2998,21 @@ struct BGSInventoryItem0600 {
 };
 
 extern "C" float TESWeightForm_GetFormWeight(const void* form, const void* data);
-extern "C" TBO_InstanceData0600* BGSInventoryItem_GetInstanceData(const void* self, uint32_t index);
+extern "C" TBO_InstanceData* BGSInventoryItem_GetInstanceData(const void* self, uint32_t index);
 extern "C" const void* BGSInventoryItem_GetStackAt(const void* self, uint32_t index);
 extern "C" void BGSObjectInstance_ctor_TESForm(void* obj, const void* form, const void* data);
 
 struct BGSObjectInstance0600 {
-    BGSObjectInstance0600(const TESForm0600* form, const TBO_InstanceData0600* data) {
+    BGSObjectInstance0600(const TESForm0600* form, const TBO_InstanceData* data) {
         BGSObjectInstance_ctor_TESForm(this, form, data);
     }
     ~BGSObjectInstance0600() {
-        TBO_InstanceData0600* released = data;
-        if (released && _InterlockedDecrement(reinterpret_cast<long*>(&released->refCount)) == 0)
+        TBO_InstanceData* released = data;
+        if (released && _InterlockedDecrement(reinterpret_cast<long*>(&released->uiRefCount)) == 0)
             released->Release(1);
     }
     TESForm0600* form;
-    TBO_InstanceData0600* data;
+    TBO_InstanceData* data;
 };
 
 struct WeightHandler {
@@ -3089,11 +3089,11 @@ int32_t ContainerMenuBase_lambda_45b371ad_operator_call(void* context, BGSInvent
     int32_t result = 0;
     {
         TESForm0600* form = item1->form;
-        TBO_InstanceData0600* data1 = BGSInventoryItem_GetInstanceData(item1, index1);
+        TBO_InstanceData* data1 = BGSInventoryItem_GetInstanceData(item1, index1);
         BGSObjectInstance0600 itemInstance1(form, data1);
 
         form = item2->form;
-        TBO_InstanceData0600* data2 = BGSInventoryItem_GetInstanceData(item2, index2);
+        TBO_InstanceData* data2 = BGSInventoryItem_GetInstanceData(item2, index2);
         BGSObjectInstance0600 itemInstance2(form, data2);
 
         float weight1 = TESWeightForm_GetFormWeight(item1->form, itemInstance1.data);
@@ -4395,29 +4395,29 @@ template void BSTArray<InventoryUserUIInterfaceEntry>::ConditionalRemove<lambda_
 // @f4 0x140b0f180
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_3a6dacf1 {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3a6dacf1(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -4425,8 +4425,8 @@ void TESContainer_ForEachContainerObject_lambda_3e64961e(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -4436,11 +4436,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_3a6dacf1(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_3a6dacf1(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3a6dacf1(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3a6dacf1(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -4456,29 +4456,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_3a6dacf1(Holder* holder, void* va
 // @f4 0x140b0f210
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_3dafc956 {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3dafc956(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -4486,8 +4486,8 @@ void TESContainer_ForEachContainerObject_lambda_d8c9897b(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -4497,11 +4497,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_3dafc956(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_3dafc956(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3dafc956(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3dafc956(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -4517,29 +4517,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_3dafc956(Holder* holder, void* va
 // @f4 0x140b0f2a0
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_dfe16f1f {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dfe16f1f(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -4547,8 +4547,8 @@ void TESContainer_ForEachContainerObject_lambda_26f6d9d0(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -4558,11 +4558,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_dfe16f1f(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_dfe16f1f(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dfe16f1f(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dfe16f1f(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {

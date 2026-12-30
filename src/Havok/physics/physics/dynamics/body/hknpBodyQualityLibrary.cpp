@@ -55,14 +55,14 @@ hknpBodyQualityLibraryCinfo::hknpBodyQualityLibraryCinfo()
 
 // @f4 0x14176f460
 namespace ns_hknpBodyQualityLibrary_ctor {
-struct Object;
+struct hknpBodyQualityLibrary;
 
-struct Object
+struct hknpBodyQualityLibrary
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* m_qualityModifiedSignal; // +0x10
     uint8_t pad18[0x8];
     unsigned char m20; // +0x20
 };
@@ -70,11 +70,11 @@ struct Object
 extern unsigned char hknpBodyQualityLibrary_vftable[];
 void hknpBodyQuality_ctor(void*);
 
-Object* hknpBodyQualityLibrary_ctor(Object* apArg1)
+hknpBodyQualityLibrary* hknpBodyQualityLibrary_ctor(hknpBodyQualityLibrary* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hknpBodyQualityLibrary_vftable;
-    apArg1->m10 = 0;
+    apArg1->m_qualityModifiedSignal = 0;
     void* cur = &apArg1->m20;
     int cur2 = 0x1f;
     do
@@ -202,9 +202,9 @@ void hknpBodyQualityLibrary::initialize(const hknpBodyQualityLibraryCinfo& cinfo
 
 // @f4 0x14176f710
 namespace ns_hknpBodyQualityLibrary_dtor {
-struct Object;
+struct hknpBodyQualityLibrary;
 
-struct Object
+struct hknpBodyQualityLibrary
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -214,7 +214,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkSignal_destroy(void*);
 
-void* hknpBodyQualityLibrary_dtor(Object* apArg1)
+void* hknpBodyQualityLibrary_dtor(hknpBodyQualityLibrary* apArg1)
 {
     hkSignal_destroy(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;
@@ -257,14 +257,14 @@ struct TlsBlock
     Allocator* allocator;
 };
 
-struct Object
+struct hknpBodyQualityLibrary
 {
     void* vtable;
     uint16_t unk08;
     uint16_t memSize;
 };
 
-Object* hknpBodyQualityLibrary_scalar_deleting_dtor(Object* self, int flags)
+hknpBodyQualityLibrary* hknpBodyQualityLibrary_scalar_deleting_dtor(hknpBodyQualityLibrary* self, int flags)
 {
     hkSignal_destroy((char*)self + 0x10);
     self->vtable = &hkBaseObject_vftable;

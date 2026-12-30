@@ -6,20 +6,20 @@
 
 // @f4 0x1423ffac0
 namespace ns_Scaleform_Render_ShapeDataFloatMP_dtor {
-struct Object;
+struct ShapeDataFloatMP;
 
-struct Object
+struct ShapeDataFloatMP
 {
 	char pad00[0x88];
-	unsigned __int64 u88;
+	unsigned __int64 pData;
 };
 
 void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Scaleform_Render_ShapeMeshProvider_dtor(Object*);
+void Scaleform_Render_ShapeMeshProvider_dtor(ShapeDataFloatMP*);
 
-void Scaleform_Render_ShapeDataFloatMP_dtor(Object* apThis)
+void Scaleform_Render_ShapeDataFloatMP_dtor(ShapeDataFloatMP* apThis)
 {
-	unsigned __int64 u882 = apThis->u88;
+	unsigned __int64 u882 = apThis->pData;
 	if (u882)
 	{
 	Scaleform_RefCountImpl_Release(u882);
@@ -91,21 +91,21 @@ Target* Scaleform_Render_ShapeDataFloatMP_scalar_deleting_dtor(Target* self, int
 
 // @f4 0x1423ffb90
 namespace ns_Scaleform_Render_ShapeDataFloatMP_CountLayers {
-struct Object;
+struct ShapeDataFloatMP;
 
-struct Object
+struct ShapeDataFloatMP
 {
 	char pad00[0x88];
-	unsigned __int64 u88;
+	unsigned __int64 pData;
 };
 
 void Scaleform_Render_ShapeDataFloatTempl_EndShape_Array(unsigned __int64);
-void Scaleform_Render_ShapeMeshProvider_AttachShape(Object*, unsigned __int64, unsigned int);
+void Scaleform_Render_ShapeMeshProvider_AttachShape(ShapeDataFloatMP*, unsigned __int64, unsigned int);
 
-void Scaleform_Render_ShapeDataFloatMP_CountLayers(Object* apThis)
+void Scaleform_Render_ShapeDataFloatMP_CountLayers(ShapeDataFloatMP* apThis)
 {
-	Scaleform_Render_ShapeDataFloatTempl_EndShape_Array(apThis->u88);
-	Scaleform_Render_ShapeMeshProvider_AttachShape(apThis, apThis->u88, 0);
+	Scaleform_Render_ShapeDataFloatTempl_EndShape_Array(apThis->pData);
+	Scaleform_Render_ShapeMeshProvider_AttachShape(apThis, apThis->pData, 0);
 }
 }   // namespace ns_Scaleform_Render_ShapeDataFloatMP_CountLayers
 

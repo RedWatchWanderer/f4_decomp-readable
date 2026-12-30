@@ -1731,8 +1731,8 @@ public:
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 // One queued equip or unequip request.
-struct QueuedEquipment {
-    ~QueuedEquipment()
+struct QueuedItem {
+    ~QueuedItem()
     {
         QueuedFile* loadingFile = file;
         if (loadingFile && loadingFile->DecRef() == 0) {
@@ -1742,19 +1742,19 @@ struct QueuedEquipment {
 
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
-    QueuedEquipment* next;
-    TESForm* object;
-    uint32_t stackID;
-    uint32_t number;
-    const BGSEquipSlot* slot;
-    const BGSEquipSlot* slotBeingReplaced;
-    uint8_t unk28;
-    bool forceEquip;
-    bool playSounds;
-    bool applyNow;
-    bool locked;
+    QueuedItem* pNext;
+    TESForm* pObject;
+    uint32_t EquipParams_uiStackID;
+    uint32_t EquipParams_uiNumber;
+    const BGSEquipSlot* EquipParams_pEquipSlot;
+    const BGSEquipSlot* EquipParams_pSlotBeingReplaced;
+    uint8_t EquipParams_bQueueEquip;
+    bool EquipParams_bForceEquip;
+    bool EquipParams_bPlayEquipSounds;
+    bool EquipParams_bApplyNow;
+    bool EquipParams_bLocked;
     QueuedFile* file;
-    bool equip;
+    bool bEquip;
 };
 
 struct MiddleHighProcessData {
@@ -1826,7 +1826,7 @@ struct MiddleHighProcessData {
     uint64_t pFaceTargetSourceNode;
     uint64_t pFaceNodeSkinned;
     uint64_t pLightingProperty_m_pObject;
-    QueuedEquipment* equipmentQueue;
+    QueuedItem* equipmentQueue;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -1844,19 +1844,19 @@ void AIProcess::ResolveEquipmentQueue(Actor* actor)
     if (!middleHigh || !middleHigh->equipmentQueue) {
         return;
     }
-    QueuedEquipment** link = &middleHigh->equipmentQueue;
-    for (QueuedEquipment* entry = *link; entry; entry = *link) {
+    QueuedItem** link = &middleHigh->equipmentQueue;
+    for (QueuedItem* entry = *link; entry; entry = *link) {
         if (entry->file && !entry->file->GetAllChildrenFinished()) {
-            link = &entry->next;
+            link = &entry->pNext;
             continue;
         }
-        *link = entry->next;
-        if (entry->equip) {
-            BGSObjectInstance instance(entry->object, 0);
-            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(actor, instance, entry->stackID, entry->number, entry->slot, false, entry->forceEquip, entry->playSounds, entry->applyNow, entry->locked);
+        *link = entry->pNext;
+        if (entry->bEquip) {
+            BGSObjectInstance instance(entry->pObject, 0);
+            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(actor, instance, entry->EquipParams_uiStackID, entry->EquipParams_uiNumber, entry->EquipParams_pEquipSlot, false, entry->EquipParams_bForceEquip, entry->EquipParams_bPlayEquipSounds, entry->EquipParams_bApplyNow, entry->EquipParams_bLocked);
         } else {
-            BGSObjectInstance instance(entry->object, 0);
-            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(actor, instance, entry->number, entry->slot, 0xFFFFFFFF, false, entry->forceEquip, entry->playSounds, entry->applyNow, entry->slotBeingReplaced);
+            BGSObjectInstance instance(entry->pObject, 0);
+            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(actor, instance, entry->EquipParams_uiNumber, entry->EquipParams_pEquipSlot, 0xFFFFFFFF, false, entry->EquipParams_bForceEquip, entry->EquipParams_bPlayEquipSounds, entry->EquipParams_bApplyNow, entry->EquipParams_pSlotBeingReplaced);
         }
         delete entry;
     }
@@ -5648,15 +5648,15 @@ struct Pointer
     RefCounted* object;
 };
 
-struct Object;
-bool AIProcess_GetEquippedWeaponData(Object* object, void* key, Pointer* result);
+struct AIProcess;
+bool AIProcess_GetEquippedWeaponData(AIProcess* object, void* key, Pointer* result);
 
-struct Object
+struct AIProcess
 {
     void* AIProcess_GetCurrentMuzzleFlash(void* key, void* unused);
 };
 
-void* Object::AIProcess_GetCurrentMuzzleFlash(void* key, void* unused)
+void* AIProcess::AIProcess_GetCurrentMuzzleFlash(void* key, void* unused)
 {
     void* value = NULL;
     Pointer result;
@@ -5696,15 +5696,15 @@ struct Pointer
     RefCounted* object;
 };
 
-struct Object;
-bool AIProcess_GetEquippedWeaponData(Object* object, void* key, Pointer* result);
+struct AIProcess;
+bool AIProcess_GetEquippedWeaponData(AIProcess* object, void* key, Pointer* result);
 
-struct Object
+struct AIProcess
 {
     void* AIProcess_GetAimModel(void* key, void* unused);
 };
 
-void* Object::AIProcess_GetAimModel(void* key, void* unused)
+void* AIProcess::AIProcess_GetAimModel(void* key, void* unused)
 {
     void* value = NULL;
     Pointer result;
@@ -9944,9 +9944,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -9975,14 +9975,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_ResetRagdollFunctor_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_ResetRagdollFunctor_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor
@@ -9999,9 +9999,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -10030,14 +10030,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_RestoreOriginalMassInRagdollFunctor_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor
@@ -10440,10 +10440,10 @@ namespace BSContainer
 }
 
 // The base object of an equipped item; only the form type byte is read here.
-struct EquippedObject
+struct TESForm
 {
     uint8_t pad00[0x1a];
-    uint8_t formType;               // 1a
+    uint8_t cFormType;               // 1a
 };
 
 // The per-item equip data; only the muzzle flash is touched here.
@@ -10456,7 +10456,7 @@ struct EquippedItemData
 // One entry of the equipped item list (40 bytes).
 struct EquippedItem
 {
-    EquippedObject* pObject;        // 00
+    TESForm* pObject;        // 00
     uint8_t pad08[0x18];
     EquippedItemData* pData;        // 20
 };
@@ -10534,7 +10534,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<ReleaseMuzzleFlashFunc
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (BSTArray<EquippedItem, BSTArrayHeapAllocator>::const_iterator it = pItems->begin(), end = pItems->end(); it != end; ++it)
     {
-        if ((*it).pObject->formType == aeFormType)
+        if ((*it).pObject->cFormType == aeFormType)
         {
             eResult = arFunctor(*it);
             if (eResult != BSContainer::kContinue)
@@ -10680,29 +10680,29 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<EquippedItemFormTypeFi
 // @f4 0x140e8ac30
 namespace ns_TESObjectREFR_ForEachInventoryItem_BGSInventoryList {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_CanUnequipObjectFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -10710,8 +10710,8 @@ void TESContainer_ForEachContainerObject_lambda_07aa5aec(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -10721,11 +10721,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_BGSInventoryList(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_BGSInventoryList(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_CanUnequipObjectFunctor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_CanUnequipObjectFunctor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -10741,29 +10741,29 @@ void TESObjectREFR_ForEachInventoryItem_BGSInventoryList(Holder* holder, void* v
 // @f4 0x140e8acc0
 namespace ns_TESObjectREFR_ForEachInventoryItem_SetAmmoItemInfoFunctor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_SetAmmoItemInfoFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -10771,8 +10771,8 @@ void TESContainer_ForEachContainerObject_lambda_b0ccfa3f(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -10782,11 +10782,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_SetAmmoItemInfoFunctor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_SetAmmoItemInfoFunctor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_SetAmmoItemInfoFunctor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_SetAmmoItemInfoFunctor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {

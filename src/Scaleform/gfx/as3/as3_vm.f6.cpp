@@ -137,19 +137,19 @@ template <> String AsString<double>(const double& v)
 // @f4 0x1420520c0
 namespace ns_Scaleform_Format_int {
 struct Sink;
-struct Formatter;
+struct MsgFormat;
 
-void Scaleform_MsgFormat_ctor(Formatter* self, const Sink& sink);
-void Scaleform_MsgFormat_dtor(Formatter* self);
-void Scaleform_MsgFormat_Parse(Formatter* self, const char* format);
-void Scaleform_MsgFormat_FormatD1_int(Formatter* self, const int& value);
-void Scaleform_MsgFormat_FinishFormatD(Formatter* self);
+void Scaleform_MsgFormat_ctor(MsgFormat* self, const Sink& sink);
+void Scaleform_MsgFormat_dtor(MsgFormat* self);
+void Scaleform_MsgFormat_Parse(MsgFormat* self, const char* format);
+void Scaleform_MsgFormat_FormatD1_int(MsgFormat* self, const int& value);
+void Scaleform_MsgFormat_FinishFormatD(MsgFormat* self);
 
 // Message formatter working in its own on-stack storage.
-struct Formatter
+struct MsgFormat
 {
-    Formatter(const Sink& sink) { Scaleform_MsgFormat_ctor(this, sink); }
-    ~Formatter() { Scaleform_MsgFormat_dtor(this); }
+    MsgFormat(const Sink& sink) { Scaleform_MsgFormat_ctor(this, sink); }
+    ~MsgFormat() { Scaleform_MsgFormat_dtor(this); }
 
     void* vtable;
     uint64_t unk08;
@@ -160,7 +160,7 @@ struct Formatter
 // Formats one integer argument into the sink and returns the length of the text produced.
 uint64_t Scaleform_Format_int(const Sink& sink, const char* format, const int& value)
 {
-    Formatter formatter(sink);
+    MsgFormat formatter(sink);
     Scaleform_MsgFormat_Parse(&formatter, format);
     Scaleform_MsgFormat_FormatD1_int(&formatter, value);
     Scaleform_MsgFormat_FinishFormatD(&formatter);

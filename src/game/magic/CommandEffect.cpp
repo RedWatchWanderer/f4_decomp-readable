@@ -51,16 +51,16 @@ bool CommandEffect_lambda_4b841932_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140c57fe0
 namespace ns_CommandEffect_ctor {
-struct Object
+struct CommandEffect
 {
 	void** pVtable;
 	char pad08[0x90];
 	volatile unsigned int uiValue;
 };
 extern void* CommandEffect_vftable[];
-void ActiveEffect_ctor(Object* apThis);
+void ActiveEffect_ctor(CommandEffect* apThis);
 
-Object* CommandEffect_ctor(Object* apThis)
+CommandEffect* CommandEffect_ctor(CommandEffect* apThis)
 {
 	ActiveEffect_ctor(apThis);
 	apThis->pVtable = CommandEffect_vftable;
@@ -160,10 +160,10 @@ struct Object
     uint8_t unknown000[8];
 };
 
-struct Container
+struct CommandEffect
 {
     uint8_t unknown000[0x98];
-    Object unknown098;
+    Object hCommandedActor;
 };
 
 struct Counted
@@ -173,18 +173,18 @@ struct Counted
     long refCount;
 };
 
-struct RefCounted
+struct TESObjectREFR
 {
     uint8_t unknown000[0x20];
     Counted counted;
 };
 
-void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(Object* object, RefCounted** result);
+void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(Object* object, TESObjectREFR** result);
 
-RefCounted* CommandEffect_GetVisualsTarget(Container* container)
+TESObjectREFR* CommandEffect_GetVisualsTarget(CommandEffect* container)
 {
-    RefCounted* reference = NULL;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&container->unknown098, &reference);
+    TESObjectREFR* reference = NULL;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&container->hCommandedActor, &reference);
     if (reference != NULL)
     {
         Counted* counted = &reference->counted;
@@ -230,21 +230,21 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 void BGSSaveGameBuffer_SaveFormID_TESForm(CommandSaveBuffer* buffer, CommandedReference* reference, int unk) throw();      // writes a reference
 
 // src: RTTI (.?AVCommandEffect@@, an ActiveEffect); the commanded reference's handle at +0x98
-struct CommandEffectSaveView {
+struct CommandEffect {
     uint8_t unk00[0x98];
-    CommandRefHandle commanded;  // 98
+    CommandRefHandle hCommandedActor;  // 98
 };
 
-void ActiveEffect_SaveGame(CommandEffectSaveView* effect, CommandSaveBuffer* buffer);  // ActiveEffect's save
+void ActiveEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* buffer);  // ActiveEffect's save
 
 // src: RTTI (slot 11 of CommandEffect's vtable); the function's name is not known. Writes the commanded reference
 // (looked up from its handle), then saves the base effect.
-void CommandEffect_SaveGame(CommandEffectSaveView* effect, CommandSaveBuffer* buffer)
+void CommandEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* buffer)
 {
     {
         CommandedReferencePointer commanded;
         commanded.object = 0;
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(CommandRefHandle(effect->commanded), commanded);
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(CommandRefHandle(effect->hCommandedActor), commanded);
         CommandedReference* reference = commanded.object;
         BGSSaveGameBuffer_SaveFormID_TESForm(buffer, reference, 0);
         // the NiPointer's release
@@ -459,15 +459,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Object
+struct CommandEffect
 {
 	void** pVtable;
 };
 extern void* CommandEffect_vftable[];
-void ActiveEffect_ClearTarget(Object* apThis);
-void ActiveEffect_dtor(Object* apThis);
+void ActiveEffect_ClearTarget(CommandEffect* apThis);
+void ActiveEffect_dtor(CommandEffect* apThis);
 
-Object* CommandEffect_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+CommandEffect* CommandEffect_scalar_deleting_dtor(CommandEffect* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = CommandEffect_vftable;
 	ActiveEffect_ClearTarget(apThis);

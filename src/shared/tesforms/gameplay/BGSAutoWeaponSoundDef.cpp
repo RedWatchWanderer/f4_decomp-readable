@@ -143,18 +143,18 @@ struct WeaponInstanceView
 
 struct SoundDescriptorDispatch;
 
-struct SoundDescriptor
+struct BSISoundDescriptor
 {
     const SoundDescriptorDispatch* dispatch;
 };
 
-struct SoundDefinition
+struct BGSSoundDescriptorForm
 {
     uint8_t formData[0x20];
-    SoundDescriptor descriptor;
+    BSISoundDescriptor descriptor;
 };
 
-struct SoundParameter
+struct ExtraResolutionData
 {
     uint32_t nameId;
     const uint32_t* value;
@@ -165,10 +165,10 @@ extern uint32_t uiAutoWeaponSoundDefKey;
 float TESObjectWEAP_GetShotsPerSecond(const Weapon* weapon, const WeaponInstance* instance);
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, uint32_t encoding, uint32_t seed);
 SoundManager* BSAudioManager_QInstance();
-bool BSAudioManager_GetSoundHandle(SoundManager* manager, SoundHandle* handle, SoundDescriptor* descriptor,
-    float volume, uint32_t flags, const SoundParameter* parameter);
+bool BSAudioManager_GetSoundHandle(SoundManager* manager, SoundHandle* handle, BSISoundDescriptor* descriptor,
+    float volume, uint32_t flags, const ExtraResolutionData* parameter);
 
-bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* handle, SoundDefinition* definition, float volume,
+bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* handle, BGSSoundDescriptorForm* definition, float volume,
     uint32_t flags, const WeaponInstanceView& weapon)
 {
     const WeaponInstance* instance = weapon.instance;
@@ -177,8 +177,8 @@ bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* handle, SoundDe
     if (!uiAutoWeaponSoundDefKey)
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", 0, 0);
 
-    const SoundParameter parameter = { uiAutoWeaponSoundDefKey, &rate };
-    SoundDescriptor* descriptor = definition ? &definition->descriptor : 0;
+    const ExtraResolutionData parameter = { uiAutoWeaponSoundDefKey, &rate };
+    BSISoundDescriptor* descriptor = definition ? &definition->descriptor : 0;
     return BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), handle, descriptor, volume, flags, &parameter);
 }
 }   // namespace ns_BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle
@@ -229,14 +229,14 @@ extern "C" float BGSSoundDescriptorForm_GetMaxAudibleDistance(void* rcx);
 
 extern "C" float real_7f7fffff;
 
-struct Obj {
+struct BGSAutoWeaponSoundDef {
     uint8_t unk00[0x18];
-    void* unk18;
+    void* pBaseDescriptor;
 };
 
-extern "C" float BGSAutoWeaponSoundDef_DoGetMaxAudibleDistance(Obj* self)
+extern "C" float BGSAutoWeaponSoundDef_DoGetMaxAudibleDistance(BGSAutoWeaponSoundDef* self)
 {
-    void* ptr = self->unk18;
+    void* ptr = self->pBaseDescriptor;
     if (ptr != nullptr)
     {
         return BGSSoundDescriptorForm_GetMaxAudibleDistance(ptr);
@@ -247,19 +247,19 @@ extern "C" float BGSAutoWeaponSoundDef_DoGetMaxAudibleDistance(Obj* self)
 
 // @f4 0x1402cb870
 namespace ns_BGSAutoWeaponSoundDef_DoGetIsLoop {
-struct Object;
+struct BGSAutoWeaponSoundDef;
 
-struct Object
+struct BGSAutoWeaponSoundDef
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
+	unsigned __int64 pBaseDescriptor;
 };
 
 unsigned char BGSSoundDescriptorForm_GetIsLoop(unsigned __int64);
 
-unsigned char BGSAutoWeaponSoundDef_DoGetIsLoop(Object* apThis)
+unsigned char BGSAutoWeaponSoundDef_DoGetIsLoop(BGSAutoWeaponSoundDef* apThis)
 {
-	unsigned __int64 u182 = apThis->u18;
+	unsigned __int64 u182 = apThis->pBaseDescriptor;
 	if (u182)
 	{
 	unsigned char isLoop = BGSSoundDescriptorForm_GetIsLoop(u182);
@@ -433,12 +433,12 @@ struct SoundDefVTable {
 };
 
 // The sound definition.  src: RTTI (BGSStandardSoundDef)
-struct SoundDef {
+struct BGSAutoWeaponSoundDef {
     SoundDefVTable* m_pVTable;   // +0x00
 };
 
 // Resets the argument and starts the sound.  src: reasoned name
-bool BGSStandardSoundDef_DoMultiResolve(SoundDef* self, SoundArg* arg, void* apData)
+bool BGSStandardSoundDef_DoMultiResolve(BGSAutoWeaponSoundDef* self, SoundArg* arg, void* apData)
 {
     BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arg, 1);
 
@@ -457,21 +457,21 @@ struct Interface
     virtual bool unknown018();
 };
 
-struct ContainingObject
+struct BGSSoundDescriptorForm
 {
     uint8_t unknown000[0x20];
     Interface unknown020;
 };
 
-struct Object
+struct BGSAutoWeaponSoundDef
 {
     uint8_t unknown000[0x18];
-    ContainingObject* unknown018;
+    BGSSoundDescriptorForm* unknown018;
 };
 
-bool BGSAutoWeaponSoundDef_DoAudibilityTest(Object* object)
+bool BGSAutoWeaponSoundDef_DoAudibilityTest(BGSAutoWeaponSoundDef* object)
 {
-    ContainingObject* container = object->unknown018;
+    BGSSoundDescriptorForm* container = object->unknown018;
     if (container != NULL && container->unknown020.unknown018())
         return true;
     return false;
@@ -868,7 +868,7 @@ struct Pair
     uint32_t high;
 };
 
-struct InitializedObject
+struct Resolution
 {
     uint64_t unk00;
     uint32_t unk08;
@@ -885,10 +885,10 @@ struct InitializedObject
     BSTArrayBase array;
 };
 
-extern "C" void BSResource_ID_ctor_char_BSResourceID(InitializedObject* object, void* value);
+extern "C" void BSResource_ID_ctor_char_BSResourceID(Resolution* object, void* value);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* array);
 
-InitializedObject* BSISoundDescriptor_Resolution_ctor(InitializedObject* object)
+Resolution* BSISoundDescriptor_Resolution_ctor(Resolution* object)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -1066,12 +1066,12 @@ struct SmallArray {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArray* array);   // frees the storage
 void BSTArrayBase_dtor(BSTArrayBase* base);           // BSTArrayBase's destructor
 
-struct Owner {
+struct Resolution {
     uint8_t unk00[0x30];
     SmallArray array;
 };
 
-void BSISoundDescriptor_Resolution_dtor(Owner* owner)
+void BSISoundDescriptor_Resolution_dtor(Resolution* owner)
 {
     SmallArray* array = &owner->array;
     void* data = (array->flags & 0x80000000) ? static_cast<void*>(array->storage.local) : array->storage.heap;
@@ -1284,18 +1284,18 @@ struct AutoWeaponSoundArray : BSTArrayHeapAllocator {
     }
 };
 
-struct AutoWeaponSoundDef {
+struct BGSAutoWeaponSoundDef {
     const void* const* vtable;
-    uint64_t unk08;
+    uint64_t pCategory;
     uint64_t unk10;
-    uint64_t unk18;
-    AutoWeaponSoundArray array;
+    uint64_t pBaseDescriptor;
+    AutoWeaponSoundArray RateDataA;
 };
 
-AutoWeaponSoundDef* BGSAutoWeaponSoundDef_scalar_deleting_dtor(AutoWeaponSoundDef* object, uint32_t flags)
+BGSAutoWeaponSoundDef* BGSAutoWeaponSoundDef_scalar_deleting_dtor(BGSAutoWeaponSoundDef* object, uint32_t flags)
 {
     object->vtable = BGSAutoWeaponSoundDef_vftable;
-    object->array.Destroy();
+    object->RateDataA.Destroy();
     BGSSoundDescriptor_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1402,15 +1402,15 @@ struct EntryValues
     }
 };
 
-struct TableEntry
+struct Resolution
 {
     uint64_t payload[6];
     EntryValues values;
 
-    TableEntry* BSISoundDescriptor_Resolution_scalar_deleting_dtor(uint32_t flags);
+    Resolution* BSISoundDescriptor_Resolution_scalar_deleting_dtor(uint32_t flags);
 };
 
-TableEntry* TableEntry::BSISoundDescriptor_Resolution_scalar_deleting_dtor(uint32_t flags)
+Resolution* Resolution::BSISoundDescriptor_Resolution_scalar_deleting_dtor(uint32_t flags)
 {
     values.EntryValues::~EntryValues();
     if (flags & 1)
@@ -1427,26 +1427,26 @@ TableEntry* TableEntry::BSISoundDescriptor_Resolution_scalar_deleting_dtor(uint3
 // @f4 0x1402cc800
 namespace ns_BSTArray_BGSAutoWeaponSoundDef_RateOfFireData_BSTArrayHeapAllocator_Add {
 // BGSAutoWeaponSoundDef::RateOfFireData
-struct BGSAutoWeaponSoundDef_RateOfFireData {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-    uint32_t value3;
+struct RateOfFireData {
+    uint32_t uiFireRate;
+    uint32_t FileID_uiFile;
+    uint32_t FileID_uiExt;
+    uint32_t FileID_uiDir;
 };
 
 // BSTArray<BGSAutoWeaponSoundDef::RateOfFireData, BSTArrayHeapAllocator>
 struct BGSAutoWeaponSoundDef_RateOfFireDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BGSAutoWeaponSoundDef_RateOfFireData& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const RateOfFireData& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BGSAutoWeaponSoundDef_RateOfFireDataArray::Add(const BGSAutoWeaponSoundDef_RateOfFireData& item)
+uint32_t BGSAutoWeaponSoundDef_RateOfFireDataArray::Add(const RateOfFireData& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSAutoWeaponSoundDef_RateOfFireData));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(RateOfFireData));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BGSAutoWeaponSoundDef_RateOfFireData*>(data)[index]) BGSAutoWeaponSoundDef_RateOfFireData(item);
+        new (&static_cast<RateOfFireData*>(data)[index]) RateOfFireData(item);
     }
     return index;
 }

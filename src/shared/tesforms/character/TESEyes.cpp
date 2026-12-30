@@ -41,17 +41,17 @@ uint64_t TESEyes_ctor(uint64_t self)
 
 // @f4 0x1405a3c70
 namespace ns_TESEyes_dtor {
-struct Member28
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct TESEyes
 {
 	void** pVtable;
 	char pad08[0x18];
 	void** pVtable20;
-	Member28 k28;
+	BGSLocalizedString strFullName;
 	void** pVtable30;
 };
 extern void* TESEyes_vftable_TESForm[];
@@ -60,15 +60,15 @@ extern void* TESEyes_vftable_TESTexture[];
 void TESTexture_dtor(void* apThis);
 void BSFixedStringCS_dtor(void* apThis);
 extern void* BaseFormComponent_vftable[];
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(TESEyes* apThis);
 
-void TESEyes_dtor(Object* apThis)
+void TESEyes_dtor(TESEyes* apThis)
 {
 	apThis->pVtable = TESEyes_vftable_TESForm;
 	apThis->pVtable20 = TESEyes_vftable_TESFullName;
 	apThis->pVtable30 = TESEyes_vftable_TESTexture;
 	TESTexture_dtor(&apThis->pVtable30);
-	BSFixedStringCS_dtor(&apThis->k28);
+	BSFixedStringCS_dtor(&apThis->strFullName);
 	apThis->pVtable20 = BaseFormComponent_vftable;
 	TESForm_dtor(apThis);
 }
@@ -76,20 +76,20 @@ void TESEyes_dtor(Object* apThis)
 
 // @f4 0x1405a3cd0
 namespace ns_TESEyes_InitializeData {
-struct UnkObject {
+struct TESEyes {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
-    uint64_t unk38;
-    uint8_t unk40;
+    uint64_t TextureName;
+    uint8_t cFlags;
 };
 
-void TESEyes_InitializeData(UnkObject* self) {
-    self->unk40 = 0;
+void TESEyes_InitializeData(TESEyes* self) {
+    self->cFlags = 0;
 }
 }   // namespace ns_TESEyes_InitializeData
 

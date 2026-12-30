@@ -14,61 +14,61 @@
 
 // @f4 0x141ee8e70
 namespace ns_hkbKeyframeBonesModifier_collectBindables {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbBindableCollector;
+struct hkbKeyframeBonesModifier;
+struct hkbBoneIndexArray;
 
-struct Object
+struct hkbBindableCollector
 {
     virtual void vf0(void*);
 };
 
-struct Object2
+struct hkbKeyframeBonesModifier
 {
     uint8_t pad0[0x68];
-    Object3* m68; // +0x68
+    hkbBoneIndexArray* m_keyframedBonesList; // +0x68
 };
 
-struct Object3
+struct hkbBoneIndexArray
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(Object*);
+    virtual void vf4(hkbBindableCollector*);
 };
 
 
-void hkbKeyframeBonesModifier_collectBindables(Object2* apArg1, Object* apArg2)
+void hkbKeyframeBonesModifier_collectBindables(hkbKeyframeBonesModifier* apArg1, hkbBindableCollector* apArg2)
 {
     apArg2->vf0(apArg1);
-    if (apArg1->m68 != 0)
+    if (apArg1->m_keyframedBonesList != 0)
     {
-        apArg1->m68->vf4(apArg2);
+        apArg1->m_keyframedBonesList->vf4(apArg2);
     }
 }
 }   // namespace ns_hkbKeyframeBonesModifier_collectBindables
 
 // @f4 0x141ee8eb0
 namespace ns_hkbKeyframeBonesModifier_activate {
-struct Object
+struct KeyframeInfo
 {
     uint8_t unk00[0x22];
     uint8_t flag;
     uint8_t unk23[0x30 - 0x23];
 };
 
-struct Owner
+struct hkbKeyframeBonesModifier
 {
     uint8_t unk00[0x58];
-    Object* items;
-    int count;
+    KeyframeInfo* m_keyframeInfo_m_data;
+    int m_keyframeInfo_m_size;
 };
 
-void hkbKeyframeBonesModifier_activate(Owner* owner)
+void hkbKeyframeBonesModifier_activate(hkbKeyframeBonesModifier* owner)
 {
-    for (int i = 0; i < owner->count; ++i)
-        owner->items[i].flag = 0;
+    for (int i = 0; i < owner->m_keyframeInfo_m_size; ++i)
+        owner->m_keyframeInfo_m_data[i].flag = 0;
 }
 }   // namespace ns_hkbKeyframeBonesModifier_activate
 
@@ -185,22 +185,22 @@ extern "C" {
     extern const void* const hkbKeyframeBonesModifier_vftable[];
 }
 
-struct KeyframeBonesModifier
+struct hkbKeyframeBonesModifier
 {
     const void* vtable;
     char unk08[0x28];
-    uint64_t unk30;
+    uint64_t m_userData;
     char unk38[0x0b];
-    uint8_t flags43;
+    uint8_t m_type;
 };
 
-KeyframeBonesModifier* hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag(KeyframeBonesModifier* self, hkFinishLoadedObjectFlag flag)
+hkbKeyframeBonesModifier* hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag(hkbKeyframeBonesModifier* self, hkFinishLoadedObjectFlag flag)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag);
     self->vtable = hkbKeyframeBonesModifier_vftable;
     if (flag.flag != 0)
-        self->flags43 = 0x4f;
-    self->unk30 |= 1;
+        self->m_type = 0x4f;
+    self->m_userData |= 1;
     return self;
 }
 }   // namespace ns_hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag

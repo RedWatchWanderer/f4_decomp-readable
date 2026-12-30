@@ -54,16 +54,16 @@ void* getVtablehkbStateChooserWrapper()
 
 // @f4 0x141ddf8f0
 namespace ns_hkbCustomIdSelector_ctor {
-struct Object;
+struct hkbCustomIdSelector;
 
-struct Object
+struct hkbCustomIdSelector
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbCustomIdSelector_vftable[];
 
-Object* hkbCustomIdSelector_ctor(Object* apArg1)
+hkbCustomIdSelector* hkbCustomIdSelector_ctor(hkbCustomIdSelector* apArg1)
 {
     apArg1->m0 = hkbCustomIdSelector_vftable;
     return apArg1;
@@ -72,16 +72,16 @@ Object* hkbCustomIdSelector_ctor(Object* apArg1)
 
 // @f4 0x141ddf900
 namespace ns_hkbStateChooserWrapper_ctor {
-struct Object;
+struct hkbStateChooserWrapper;
 
-struct Object
+struct hkbStateChooserWrapper
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbStateChooserWrapper_vftable[];
 
-Object* hkbStateChooserWrapper_ctor(Object* apArg1)
+hkbStateChooserWrapper* hkbStateChooserWrapper_ctor(hkbStateChooserWrapper* apArg1)
 {
     apArg1->m0 = hkbStateChooserWrapper_vftable;
     return apArg1;
@@ -90,16 +90,16 @@ Object* hkbStateChooserWrapper_ctor(Object* apArg1)
 
 // @f4 0x141ddf910
 namespace ns_hkbCustomIdSelector_dtor {
-struct Object;
+struct hkbCustomIdSelector;
 
-struct Object
+struct hkbCustomIdSelector
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbCustomIdSelector_dtor(Object* apArg1)
+void* hkbCustomIdSelector_dtor(hkbCustomIdSelector* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -108,13 +108,13 @@ void* hkbCustomIdSelector_dtor(Object* apArg1)
 
 // @f4 0x141ddf920
 namespace ns_hkbStateChooserWrapper_dtor {
-struct Object;
+struct hkbStateChooserWrapper;
 
-struct Object
+struct hkbStateChooserWrapper
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_wrappedChooser; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -139,10 +139,10 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbStateChooserWrapper_dtor(Object* apArg1)
+void* hkbStateChooserWrapper_dtor(hkbStateChooserWrapper* apArg1)
 {
     apArg1->m0 = hkbStateChooserWrapper_vftable;
-    HkRemoveReference(apArg1->m10);
+    HkRemoveReference(apArg1->m_wrappedChooser);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -259,16 +259,16 @@ bool hkbStateChooserWrapper::canSelect(hkbNodeType nodeType) { return nodeType =
 
 // @f4 0x141ddfb10
 namespace ns_hkbStateChooserWrapper_selectCustomId {
-struct Object;
-struct Object2;
+struct hkbStateChooserWrapper;
+struct hkbStateChooser;
 
-struct Object
+struct hkbStateChooserWrapper
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkbStateChooser* m_wrappedChooser; // +0x10
 };
 
-struct Object2
+struct hkbStateChooser
 {
     virtual void vf0();
     virtual void vf1();
@@ -278,9 +278,9 @@ struct Object2
 };
 
 
-void hkbStateChooserWrapper_selectCustomId(Object* apArg1)
+void hkbStateChooserWrapper_selectCustomId(hkbStateChooserWrapper* apArg1)
 {
-    apArg1->m10->vf4();
+    apArg1->m_wrappedChooser->vf4();
 }
 }   // namespace ns_hkbStateChooserWrapper_selectCustomId
 

@@ -52,17 +52,17 @@ namespace ns_BSXAudio2AudioListener_SetPosition {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 extern const float fSecondsPerMillisecondC_BSXAudio2AudioListener; // fSecondsPerMillisecondC
 
-struct X3DAUDIO_VECTOR {
+struct _D3DVECTOR {
     float x;
     float y;
     float z;
 };
 
 struct X3DAUDIO_LISTENER {
-    X3DAUDIO_VECTOR OrientFront;
-    X3DAUDIO_VECTOR OrientTop;
-    X3DAUDIO_VECTOR Position;
-    X3DAUDIO_VECTOR Velocity;
+    _D3DVECTOR OrientFront;
+    _D3DVECTOR OrientTop;
+    _D3DVECTOR Position;
+    _D3DVECTOR Velocity;
     X3DAUDIO_CONE* pCone;
 };
 
@@ -87,7 +87,7 @@ public:
 };
 
 // Q14: passing X3DAUDIO_VECTOR& keeps the trailing uiLastUpdateTime store after the branch.
-static inline void SetX3DVector(X3DAUDIO_VECTOR& arDst, float fX, float fY, float fZ) {
+static inline void SetX3DVector(_D3DVECTOR& arDst, float fX, float fY, float fZ) {
     arDst.x = fX;
     arDst.y = fZ;
     arDst.z = fY;

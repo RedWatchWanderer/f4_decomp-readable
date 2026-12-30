@@ -51,10 +51,10 @@ namespace ns_MemoryManager_dtor {
 void BSThreadEvent_KillSDM();
 
 // A heap or store owned by the memory manager.  src: reasoned name
-class UnkMemoryHeap
+class Store
 {
 public:
-    virtual ~UnkMemoryHeap();
+    virtual ~Store();
 };
 
 // src: PC_PDB_2019 (class name)
@@ -69,15 +69,15 @@ public:
     bool initialized;               // src: reasoned name
     uint16_t heapCount;             // src: reasoned name
     uint16_t blockHeapCount;        // src: reasoned name
-    UnkMemoryHeap** heaps;          // src: reasoned name
+    Store** heaps;          // src: reasoned name
     void* pAllowOtherContextAllocs;
     void* heapMap[127];             // src: reasoned name
     uint64_t pThreadScrapHeap;
-    UnkMemoryHeap** blockHeaps;     // src: reasoned name
+    Store** blockHeaps;     // src: reasoned name
     uint64_t pBigAllocHeap;
     uint64_t pEmergencyHeap;
-    UnkMemoryHeap* pSmallBlockAllocator;
-    UnkMemoryHeap* pCompactingStore;
+    Store* pSmallBlockAllocator;
+    Store* pCompactingStore;
 };
 
 // src: PC_PDB_2019 0x140003ec0
@@ -88,21 +88,21 @@ MemoryManager::~MemoryManager()
 {
     BSThreadEvent_KillSDM();
     if (pCompactingStore) {
-        pCompactingStore->~UnkMemoryHeap();
+        pCompactingStore->~Store();
         pCompactingStore = 0;
     }
     if (pSmallBlockAllocator) {
-        pSmallBlockAllocator->~UnkMemoryHeap();
+        pSmallBlockAllocator->~Store();
         pSmallBlockAllocator = 0;
     }
     if (heaps) {
         while (heapCount > 0) {
-            UnkMemoryHeap* heap = heaps[heapCount - 1];
+            Store* heap = heaps[heapCount - 1];
             heaps[heapCount - 1] = 0;
             --heapCount;
             delete heap;
         }
-        UnkMemoryHeap** heapTable = heaps;
+        Store** heapTable = heaps;
         FreeUnalignedMemory(&MemoryManager::Instance(), heapTable);
     }
     memset(heapMap, 0, sizeof(heapMap));
@@ -115,7 +115,7 @@ MemoryManager::~MemoryManager()
             delete blockHeaps[i];
             blockHeaps[i] = 0;
         }
-        UnkMemoryHeap** blockHeapTable = blockHeaps;
+        Store** blockHeapTable = blockHeaps;
         FreeUnalignedMemory(&MemoryManager::Instance(), blockHeapTable);
     }
 }
@@ -130,7 +130,7 @@ void CompactingStore_Store_FlushBatchDeallocates(void* stream);
 void CompactingStore_Store_RequestCompactForSize(void* stream, uint64_t end);
 void BSSmallBlockAllocator_RequestDecommit(void* owner);
 
-struct UnkStreamHost
+struct MemoryManager
 {
     uint64_t unk000;
     uint64_t unk008;
@@ -273,7 +273,7 @@ struct UnkStreamHost
     bool MemoryManager_AllocateCompactable(void* target, uint64_t offset, uint64_t size, void* context, bool retry, bool force);
 };
 
-bool UnkStreamHost::MemoryManager_AllocateCompactable(void* target, uint64_t offset, uint64_t size, void* context, bool retry, bool force)
+bool MemoryManager::MemoryManager_AllocateCompactable(void* target, uint64_t offset, uint64_t size, void* context, bool retry, bool force)
 {
     bool ok = false;
     if (unk438)
@@ -308,7 +308,7 @@ bool UnkStreamHost::MemoryManager_AllocateCompactable(void* target, uint64_t off
 // @f4 0x141b0e1e0
 namespace ns_MemoryManager_BeginBatchDeallocateCompactable {
 // src: reasoned layout: a handler at +0x438
-struct Owner {
+struct MemoryManager {
     char unk000[0x438];
     void* handler;  // 438
 };
@@ -316,7 +316,7 @@ struct Owner {
 void CompactingStore_Store_BeginBatchDeallocate(void* handler, void* a, void* b, void* value);
 
 // src: reasoned; CompactingStore_Store_BeginBatchDeallocate on the handler (two null arguments, then the value) when there is one. Name unknown.
-void MemoryManager_BeginBatchDeallocateCompactable(const Owner* owner, void* value)
+void MemoryManager_BeginBatchDeallocateCompactable(const MemoryManager* owner, void* value)
 {
     void* handler = owner->handler;
     if (handler) {
@@ -368,17 +368,17 @@ void* MemoryManager::AllocateCompactablePinned(unsigned __int64 auiSize, unsigne
 
 // @f4 0x141b0e2f0
 namespace ns_MemoryManager_SetExternalHavokAllocator {
-struct Obj {
+struct MemoryManager {
     char m_pad_0x0[0x440];
     void* m_value;
 };
 
-void MemoryManager_SetExternalHavokAllocator(Obj* self, void* v) { self->m_value = v; }
+void MemoryManager_SetExternalHavokAllocator(MemoryManager* self, void* v) { self->m_value = v; }
 }   // namespace ns_MemoryManager_SetExternalHavokAllocator
 
 // @f4 0x141b0e300
 namespace ns_MemoryManager_GetExternalHavokAllocatorStats {
-class Provider {
+class IMemoryHeap {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -386,15 +386,15 @@ public:
 };
 
 // src: reasoned layout: a provider at +0x440
-struct Owner {
+struct MemoryManager {
     char unk000[0x440];
-    Provider* provider;  // 440
+    IMemoryHeap* provider;  // 440
 };
 
 // src: reasoned; asks the provider (slot 2) for *result, or stores null without one. Name unknown.
-void MemoryManager_GetExternalHavokAllocatorStats(const Owner* owner, void** result)
+void MemoryManager_GetExternalHavokAllocatorStats(const MemoryManager* owner, void** result)
 {
-    Provider* provider = owner->provider;
+    IMemoryHeap* provider = owner->provider;
     if (provider) {
         provider->Slot02(result);
         return;
@@ -405,12 +405,12 @@ void MemoryManager_GetExternalHavokAllocatorStats(const Owner* owner, void** res
 
 // @f4 0x141b0e330
 namespace ns_MemoryManager_QExternalHavokAllocator {
-struct Obj {
+struct MemoryManager {
     char m_pad_0x0[0x440];
     void* m_value;
 };
 
-void* MemoryManager_QExternalHavokAllocator(Obj* self) { return self->m_value; }
+void* MemoryManager_QExternalHavokAllocator(MemoryManager* self) { return self->m_value; }
 }   // namespace ns_MemoryManager_QExternalHavokAllocator
 
 // @f4 0x141b0e340
@@ -419,7 +419,7 @@ struct Part;
 void BSSmallBlockAllocator_RequestDecommit(Part* part);
 
 // An object with an optional part at +0x430.  src: reasoned name
-struct Owner {
+struct MemoryManager {
     char unknown000[0x430];
     Part* part;
 
@@ -427,7 +427,7 @@ struct Owner {
 };
 
 // Hands the part on when there is one.
-void Owner::MemoryManager_CleanPools()
+void MemoryManager::MemoryManager_CleanPools()
 {
     if (part)
         BSSmallBlockAllocator_RequestDecommit(part);
@@ -438,22 +438,22 @@ void Owner::MemoryManager_CleanPools()
 namespace ns_MemoryManager_CleanCompactingStore {
 extern __declspec(thread) bool ThreadLocalSettings_bAllowCleanCompactingStoreST;  // per-thread flag
 
-struct HeapImpl
+struct Store
 {
 	void CompactingStore_Store_FlushBatchDeallocates();
 	void CompactingStore_Store_RequestDecommit(bool a_flag);
 };
 
 // src: reasoned - forwards to the implementation at +0x438; the second step only on threads with the flag set.
-struct HeapWrapper
+struct MemoryManager
 {
 	void MemoryManager_CleanCompactingStore(bool a_flag);
 
 	uint8_t   unk000[0x438];
-	HeapImpl* impl;  // 438
+	Store* impl;  // 438
 };
 
-void HeapWrapper::MemoryManager_CleanCompactingStore(bool a_flag)
+void MemoryManager::MemoryManager_CleanCompactingStore(bool a_flag)
 {
 	if (impl) {
 		impl->CompactingStore_Store_FlushBatchDeallocates();
@@ -468,17 +468,17 @@ namespace ns_MemoryManager_CompactCompactingStore {
 void CompactingStore_Store_FlushBatchDeallocates(void* session);
 void CompactingStore_Store_RequestFullCompact(void* session);
 
-struct Owner {
+struct MemoryManager {
     char unk000[0x438];
-    void* session;  // 438
+    void* pCompactingStore;  // 438
 };
 
 // src: reasoned; CompactingStore_Store_FlushBatchDeallocates then CompactingStore_Store_RequestFullCompact on the session when there is one. Name unknown.
-void MemoryManager_CompactCompactingStore(const Owner* owner)
+void MemoryManager_CompactCompactingStore(const MemoryManager* owner)
 {
-    if (owner->session) {
-        CompactingStore_Store_FlushBatchDeallocates(owner->session);
-        CompactingStore_Store_RequestFullCompact(owner->session);
+    if (owner->pCompactingStore) {
+        CompactingStore_Store_FlushBatchDeallocates(owner->pCompactingStore);
+        CompactingStore_Store_RequestFullCompact(owner->pCompactingStore);
     }
 }
 }   // namespace ns_MemoryManager_CompactCompactingStore
@@ -488,13 +488,13 @@ namespace ns_MemoryManager_StepCompactingStoreMerge {
 void CompactingStore_Store_FlushBatchDeallocates(void* session);
 void CompactingStore_Store_RequestStepMerge(void* session);
 
-struct Owner {
+struct MemoryManager {
     char unk000[0x438];
     void* session;  // 438
 };
 
 // src: reasoned; CompactingStore_Store_FlushBatchDeallocates then CompactingStore_Store_RequestStepMerge on the session when there is one. Name unknown.
-void MemoryManager_StepCompactingStoreMerge(const Owner* owner)
+void MemoryManager_StepCompactingStoreMerge(const MemoryManager* owner)
 {
     if (owner->session) {
         CompactingStore_Store_FlushBatchDeallocates(owner->session);
@@ -552,7 +552,7 @@ uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t ab
 
 // @f4 0x141b0e5c0
 namespace ns_MemoryManager_GetPhysicalHeapStats {
-class Handler {
+class IMemoryHeap {
 public:
     virtual void s0();
     virtual void s1();
@@ -569,23 +569,23 @@ public:
     virtual void Handle(void* data, void* extra);
 };
 
-struct HandlerStack {
+struct MemoryManager {
     bool MemoryManager_GetPhysicalHeapStats(uint32_t index, void* extra, void* data);
 
     uint16_t unk00;
     uint16_t localCount;
     uint16_t globalCount;
     uint16_t pad06;
-    Handler** local;
+    IMemoryHeap** local;
     uint8_t unk10[0x408];
-    Handler** global;
+    IMemoryHeap** global;
 };
 
 // Dispatches data to the handler at index.
-bool HandlerStack::MemoryManager_GetPhysicalHeapStats(uint32_t index, void* extra, void* data) {
+bool MemoryManager::MemoryManager_GetPhysicalHeapStats(uint32_t index, void* extra, void* data) {
     uint32_t base = localCount;
     uint32_t slot = base + index;
-    Handler* handler;
+    IMemoryHeap* handler;
     if (slot < base) {
         handler = local[slot];
     } else {
@@ -654,15 +654,15 @@ uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeap
 namespace ns_MemoryManager_GetCompactingStoreHeapStats {
 void CompactingStore_Store_GetHeapStats(void* session, void* value, bool flag);
 
-struct Owner {
+struct MemoryManager {
     char unk000[0x438];
-    void* session;  // 438
+    void* pCompactingStore;  // 438
 };
 
 // src: reasoned; CompactingStore_Store_GetHeapStats on the session with the value and flag; true when there is a session. Name unknown.
-bool MemoryManager_GetCompactingStoreHeapStats(const Owner* owner, bool flag, void* value)
+bool MemoryManager_GetCompactingStoreHeapStats(const MemoryManager* owner, bool flag, void* value)
 {
-    void* session = owner->session;
+    void* session = owner->pCompactingStore;
     bool ok = session != 0;
     if (ok) {
         CompactingStore_Store_GetHeapStats(session, value, flag);
@@ -673,22 +673,22 @@ bool MemoryManager_GetCompactingStoreHeapStats(const Owner* owner, bool flag, vo
 
 // @f4 0x141b0e6a0
 namespace ns_MemoryManager_GetCompactingStoreMemoryStats {
-class Session {
+class Store {
 public:
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02(void** result);
 };
 
-struct Owner {
+struct MemoryManager {
     char unk000[0x438];
-    Session* session;  // 438
+    Store* session;  // 438
 };
 
 // src: reasoned; asks the session (slot 2) for *result, or stores null; true when there is a session. Name unknown.
-bool MemoryManager_GetCompactingStoreMemoryStats(const Owner* owner, void** result)
+bool MemoryManager_GetCompactingStoreMemoryStats(const MemoryManager* owner, void** result)
 {
-    Session* session = owner->session;
+    Store* session = owner->session;
     bool ok = session != 0;
     if (ok) {
         session->Slot02(result);
@@ -848,7 +848,7 @@ bool MemoryManager_EnableFailedAlloc(bool value)
 
 // @f4 0x141b0e960
 namespace ns_MemoryManager_GetHeapByIndex {
-struct Table {
+struct MemoryManager {
     unsigned short unk00;     // 00
     unsigned short local;     // 02
     unsigned short remote;    // 04
@@ -859,7 +859,7 @@ struct Table {
 };
 
 // src: reasoned; item i from the first list, then from the second, or null past both. Name unknown.
-void* MemoryManager_GetHeapByIndex(const Table* table, unsigned int i)
+void* MemoryManager_GetHeapByIndex(const MemoryManager* table, unsigned int i)
 {
     if (i < table->local) {
         return table->localItems[i];
@@ -920,7 +920,7 @@ IMemoryHeap* MemoryManager::GetHeapForPointer(const void* apMem) const
 
 // @f4 0x141b0ea30
 namespace ns_MemoryManager_GetHeapForPhysicalPointer {
-class Item
+class IMemoryHeap
 {
 public:
     virtual void Slot0();
@@ -936,17 +936,17 @@ public:
     virtual bool Matches(void* key);    // 0x50
 };
 
-struct Container
+struct MemoryManager
 {
     char pad00[4];
     uint16_t count;                     // 0x04
     char pad06[0x412];
-    Item** items;             // 0x418
+    IMemoryHeap** items;             // 0x418
 };
 
-Item* MemoryManager_GetHeapForPhysicalPointer(Container* self, void* key)
+IMemoryHeap* MemoryManager_GetHeapForPhysicalPointer(MemoryManager* self, void* key)
 {
-    Item* result = 0;
+    IMemoryHeap* result = 0;
     for (uint16_t i = 0; i < self->count; ++i)
     {
         if (result)
@@ -1029,9 +1029,9 @@ void MemoryManager_AutoScrapBuffer_dtor(uintptr_t* entry)
 
 // @f4 0x141b0edb0
 namespace ns_MemoryManager_CreatePoolStore {
-struct Object;
+struct MemoryManager;
 
-struct Object
+struct MemoryManager
 {
 	char pad00[0x430];
 	unsigned __int64 u430;
@@ -1040,7 +1040,7 @@ struct Object
 extern char cpoolStoreBuffer[];
 unsigned __int64 BSSmallBlockAllocator_ctor(void*);
 
-void MemoryManager_CreatePoolStore(Object* apThis)
+void MemoryManager_CreatePoolStore(MemoryManager* apThis)
 {
 	unsigned __int64 r0 = BSSmallBlockAllocator_ctor(cpoolStoreBuffer);
 	unsigned __int64 v0 = r0;
@@ -1054,13 +1054,13 @@ extern char ccompactingStoreBuffer;
 
 void* CompactingStore_Store_ctor(void* manager, unsigned long long a, unsigned long long b);
 
-struct Owner {
+struct MemoryManager {
     char unk000[0x438];
     void* session;  // 438
 };
 
 // src: reasoned; creates the session through the global manager (CompactingStore_Store_ctor with the two widened values). Name unknown.
-void MemoryManager_CreateCompactingStore(Owner* owner, unsigned int a, unsigned int b)
+void MemoryManager_CreateCompactingStore(MemoryManager* owner, unsigned int a, unsigned int b)
 {
     owner->session = CompactingStore_Store_ctor(&ccompactingStoreBuffer, a, b);
 }
@@ -1268,9 +1268,9 @@ IMemoryManagerFile::~IMemoryManagerFile()
 
 // @f4 0x141b0f520
 namespace ns_IMemoryManagerFileFactory_dtor {
-struct Object;
+struct IMemoryManagerFileFactory;
 
-struct Object
+struct IMemoryManagerFileFactory
 {
 	void** pVtable;
 };
@@ -1278,7 +1278,7 @@ struct Object
 extern unsigned __int64 BSTSingletonExplicit_IMemoryManagerFileFactory_QinstancePtr_pInstanceS;
 extern void* IMemoryManagerFileFactory_vftable[];
 
-void IMemoryManagerFileFactory_dtor(Object* apThis)
+void IMemoryManagerFileFactory_dtor(IMemoryManagerFileFactory* apThis)
 {
 	apThis->pVtable = IMemoryManagerFileFactory_vftable;
 	BSTSingletonExplicit_IMemoryManagerFileFactory_QinstancePtr_pInstanceS = 0;
@@ -1550,7 +1550,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -1560,17 +1560,17 @@ struct Lock {
     };
 };
 
-struct Object {
-    Object* MemoryManagement_PMPEventSource_ctor();
+struct PMPEventSource {
+    PMPEventSource* MemoryManagement_PMPEventSource_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
     bool            flag;    // 50
 };
 
-Object* Object::MemoryManagement_PMPEventSource_ctor()
+PMPEventSource* PMPEventSource::MemoryManagement_PMPEventSource_ctor()
 {
     lock.owningThread = 0;
     lock.lockCount = 0;
@@ -1589,18 +1589,18 @@ extern "C" uint32_t ScrapHeap_QMaxMemory();
 extern "C" void ScrapHeap_ctor(void* self, uint32_t id, uint32_t flags);
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 
-struct Cls {
+struct ThreadScrapHeap {
     uint8_t unk00[0x90];
-    uint64_t unk90;
-    uint32_t unk98;
+    uint64_t pNext;
+    uint32_t OwningThread;
 };
 
-extern "C" Cls* MemoryManager_ThreadScrapHeap_ctor(Cls* self)
+extern "C" ThreadScrapHeap* MemoryManager_ThreadScrapHeap_ctor(ThreadScrapHeap* self)
 {
     uint32_t id = ScrapHeap_QMaxMemory();
     ScrapHeap_ctor(self, id, 0x20000);
-    self->unk90 = 0;
-    self->unk98 = GetCurrentThreadId();
+    self->pNext = 0;
+    self->OwningThread = GetCurrentThreadId();
     return self;
 }
 }   // namespace ns_MemoryManager_ThreadScrapHeap_ctor

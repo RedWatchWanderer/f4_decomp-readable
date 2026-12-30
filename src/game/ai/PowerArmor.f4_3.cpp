@@ -673,9 +673,9 @@ struct NiMatrix3 {
 };
 
 // The transform's translation: three floats that are assigned member by member.
-struct NiTransformPoint {
+struct NiPoint3 {
     float x, y, z;
-    NiTransformPoint& operator=(const NiTransformPoint& rhs) {
+    NiPoint3& operator=(const NiPoint3& rhs) {
         x = rhs.x;
         y = rhs.y;
         z = rhs.z;
@@ -686,7 +686,7 @@ struct NiTransformPoint {
 struct NiTransform {
     NiTransform() : fScale(1.0f) {}
     NiMatrix3 rotate;
-    NiTransformPoint translate;
+    NiPoint3 translate;
     float fScale;
 };
 

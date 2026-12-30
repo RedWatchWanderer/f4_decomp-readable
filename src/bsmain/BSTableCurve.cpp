@@ -72,7 +72,7 @@ void BSTableCurve_dtor(uint64_t *self)
 
 // @f4 0x141d09600
 namespace ns_BSTableCurve_LoadBinary {
-class StreamReader
+class NiBinaryStream
 {
 public:
     virtual void unk00();
@@ -82,21 +82,21 @@ public:
     virtual void unk20();
     virtual uint64_t unk28(void* buffer, uint64_t size);
 
-    uint64_t field08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-class Stream
+class NiStream
 {
 public:
     uint64_t unk000[115];
-    StreamReader* reader;   // 398
+    NiBinaryStream* m_pkIstr;   // 398
 };
 
-struct Table
+struct BSTableCurve
 {
     uint8_t field00[0x10];
-    uint32_t* values;   // 10
-    uint32_t count;     // 18
+    uint32_t* pfTableA;   // 10
+    uint32_t uiTableSize;     // 18
 };
 
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -116,17 +116,17 @@ struct ArrayItem
     }
 };
 
-static inline void ReadBytes(Stream* stream, void* buffer, uint64_t size)
+static inline void ReadBytes(NiStream* stream, void* buffer, uint64_t size)
 {
-    StreamReader* r = stream->reader;
-    r->field08 += r->unk28(buffer, size);
+    NiBinaryStream* r = stream->m_pkIstr;
+    r->m_uiAbsoluteCurrentPos += r->unk28(buffer, size);
 }
 
-void BSTableCurve_LoadBinary(Table* self, Stream* stream)
+void BSTableCurve_LoadBinary(BSTableCurve* self, NiStream* stream)
 {
-    ReadBytes(stream, &self->count, 4);
-    self->values = (uint32_t*)new ArrayItem[self->count];
-    ReadBytes(stream, self->values, (uint64_t)self->count * 4);
+    ReadBytes(stream, &self->uiTableSize, 4);
+    self->pfTableA = (uint32_t*)new ArrayItem[self->uiTableSize];
+    ReadBytes(stream, self->pfTableA, (uint64_t)self->uiTableSize * 4);
 }
 }   // namespace ns_BSTableCurve_LoadBinary
 

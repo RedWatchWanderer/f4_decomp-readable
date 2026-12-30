@@ -1434,15 +1434,15 @@ extern void Interface3D_Renderer_Offscreen_SetPostEffect(void *self, int aeEffec
 extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *self, void * pdata, void * presult, char const * name, void * pargs, unsigned __int64 nargs, bool isdobj);
 extern void Interface3D_Renderer_MainScreen_AddPointLight(void *self, NiPoint3 aTranslation, NiColor aDiffuse, float aRadius, float afDimmerVal);
 extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void *self, void * val, void * pobj);
-struct GFxValue {
+struct Value {
     void *iface;
     unsigned type;
     union { double number; void *object; };
-    void *aux;
-    GFxValue(double n) : iface(0),type(5),number(n) {}
-    bool Invoke(const char *method, GFxValue *values, unsigned count) const { return Scaleform_GFx_Value_ObjectInterface_Invoke(iface,object,0,method,values,count,(type & 0x8f)==10); }
+    void *DataAux;
+    Value(double n) : iface(0),type(5),number(n) {}
+    bool Invoke(const char *method, Value *values, unsigned count) const { return Scaleform_GFx_Value_ObjectInterface_Invoke(iface,object,0,method,values,count,(type & 0x8f)==10); }
     bool IsManaged(unsigned bit) const { return ((type >> bit) & 1) != 0; }
-    ~GFxValue() {
+    ~Value() {
         if (IsManaged(6)) { Scaleform_GFx_Value_ObjectInterface_ObjectRelease(iface,this,object); iface=0; }
         type=0;
     }
@@ -1452,7 +1452,7 @@ struct MenuTable { void *slots[18]; void (*SetRenderArea)(void *,Rect &); };
 class BookMenu {
     MenuTable *vt;
     char baseMenu[0x18];
-    GFxValue menuObj;
+    Value menuObj;
     void *movie;
     BSFixedString name;
     char gameMenu[0xe0-0x50];
@@ -1502,7 +1502,7 @@ void BookMenu::LoadBook() {
         }
         uiOffsetX=uiBookOffsetX;
         uiOffsetY=uiBookOffsetY;
-        GFxValue args[2] = {double(uiOffsetX),double(uiOffsetY)};
+        Value args[2] = {double(uiOffsetX),double(uiOffsetY)};
         menuObj.Invoke("SetTextOffset",args,2);
         vt->SetRenderArea(this,renderArea);
         NiPoint3 location(fBookMenuLightPosX_uValue_str,fBookMenuLightPosY_uValue_str,fBookMenuLightPosZ_uValue_str);

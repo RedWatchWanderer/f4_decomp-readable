@@ -2101,10 +2101,10 @@ private:
     BSSpinLock* lock;
 };
 
-struct OptionalByte
+struct CanDisplayNextHUDMessage
 {
-    OptionalByte() : hasValue(false) {}
-    OptionalByte(uint8_t value) : value(value), hasValue(true) {}
+    CanDisplayNextHUDMessage() : hasValue(false) {}
+    CanDisplayNextHUDMessage(uint8_t value) : value(value), hasValue(true) {}
 
     uint8_t value;
     bool hasValue;
@@ -2132,7 +2132,7 @@ extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CanDisplayNe
 extern ManagerOwner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 EventManager* BSTGlobalEvent_EventSource_CanDisplayNextHUDMessage_ctor(void* storage, uint8_t* managerData);
-void BSTEventSource_CanDisplayNextHUDMessage_Notify(EventSource* source, const OptionalByte& event);
+void BSTEventSource_CanDisplayNextHUDMessage_Notify(EventSource* source, const CanDisplayNextHUDMessage& event);
 
 static inline EventManager* GetEventManager()
 {
@@ -2146,7 +2146,7 @@ struct LockedSetting
     void BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent();
 
     uint8_t unknown000[8];
-    OptionalByte value;
+    CanDisplayNextHUDMessage value;
     bool changed;
     uint8_t unknown00b[1];
     BSSpinLock lock;
@@ -2156,9 +2156,9 @@ void LockedSetting::BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent(
 {
     AutoLock guard(lock);
     if (value.hasValue)
-        BSTEventSource_CanDisplayNextHUDMessage_Notify(&GetEventManager()->source, OptionalByte(value.value));
+        BSTEventSource_CanDisplayNextHUDMessage_Notify(&GetEventManager()->source, CanDisplayNextHUDMessage(value.value));
     else
-        BSTEventSource_CanDisplayNextHUDMessage_Notify(&GetEventManager()->source, OptionalByte());
+        BSTEventSource_CanDisplayNextHUDMessage_Notify(&GetEventManager()->source, CanDisplayNextHUDMessage());
 }
 }   // namespace ns_BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent
 

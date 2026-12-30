@@ -78,15 +78,15 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 void hkStringPtr_dtor(void* p) throw();
 
-struct hkStringPtr_dtor_
+struct hkStringPtr
 {
-    ~hkStringPtr_dtor_() throw();
-    void* data;
+    ~hkStringPtr() throw();
+    void* m_stringAndFlag;
 };
 
-struct Member_hclBoneSpaceDeformer_dtor
+struct hclBoneSpaceDeformer
 {
-    ~Member_hclBoneSpaceDeformer_dtor() throw();
+    ~hclBoneSpaceDeformer() throw();
     char pad[0x10];
 };
 
@@ -116,7 +116,7 @@ public:
     virtual ~hclOperator() throw() {}
 
     char pad08[8];
-    hkStringPtr_dtor_ name;     // 0x10
+    hkStringPtr name;     // 0x10
     char pad18[8];
 };
 
@@ -127,7 +127,7 @@ public:
 
     ByteArray array;          // 0x20
     char pad30[8];
-    Member_hclBoneSpaceDeformer_dtor member;        // 0x38
+    hclBoneSpaceDeformer member;        // 0x38
 };
 
 // src: RTTI (class name)
@@ -158,7 +158,7 @@ struct LocalHkArray
     int m_capacityAndFlags;
 };
 
-struct Skinning
+struct hclBoneSpaceDeformer
 {
     void hclBoneSpaceDeformer_flagTransformsRead(hclTransformSetUsage* usage, uint32_t transformSetIndex);
 };
@@ -181,7 +181,7 @@ public:
     LocalHkArray<uint16_t> m_transformSubset;   // 20
     uint32_t m_outputBufferIndex;                                // 30
     uint32_t m_transformSetIndex;                  // 34
-    Skinning m_skinning;                  // 38
+    hclBoneSpaceDeformer m_skinning;                  // 38
 };
 
 void hclBoneSpaceSkinOperator::UpdateTransformUsage(hclTransformSetUsage* usage)

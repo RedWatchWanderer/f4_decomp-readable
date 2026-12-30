@@ -349,7 +349,7 @@ bool BGSReverbParameters::Load(TESFile* file)
 
 // @f4 0x1404bcab0
 namespace ns_BGSReverbParameters_InitItemImpl {
-struct Object {
+struct BGSReverbParameters {
     uint8_t unk00[0x10];
     uint32_t flags;
     uint8_t unk14[0x24];
@@ -361,10 +361,10 @@ struct Object {
 
 extern uint32_t uiReverbClassCount_uValue_str;
 
-void TESForm_SetInitialized(Object* object, bool value);
+void TESForm_SetInitialized(BGSReverbParameters* object, bool value);
 
 // Unless flag bit 3 is set, wraps the counter at the global limit and updates the object.
-void BGSReverbParameters_InitItemImpl(Object* object)
+void BGSReverbParameters_InitItemImpl(BGSReverbParameters* object)
 {
     if (object->HasFlag3())
         return;
@@ -463,14 +463,14 @@ int BGSReverbParameters_QReverbClassCount(void)
 
 // @f4 0x1404bcb70
 namespace ns_BGSReverbParameters_DoGetRoomLevel {
-struct Record
+struct BGSReverbParameters
 {
     unsigned __int64 unk00;
     unsigned int unk08;
     signed char value;
 };
 
-int BGSReverbParameters_DoGetRoomLevel(const Record* record)
+int BGSReverbParameters_DoGetRoomLevel(const BGSReverbParameters* record)
 {
     return record->value * 100;
 }
@@ -478,14 +478,14 @@ int BGSReverbParameters_DoGetRoomLevel(const Record* record)
 
 // @f4 0x1404bcb80
 namespace ns_BGSReverbParameters_DoGetRoomHFLevel {
-struct Record
+struct BGSReverbParameters
 {
     unsigned __int64 unk00;
     unsigned int unk08;
     unsigned char unk0c;
     signed char value;
 };
-int BGSReverbParameters_DoGetRoomHFLevel(const Record* record)
+int BGSReverbParameters_DoGetRoomHFLevel(const BGSReverbParameters* record)
 {
     return record->value * 100;
 }
@@ -553,14 +553,14 @@ float BGSReverbParameters::DoGetDecayHFRatio() const
 
 // @f4 0x1404bcbd0
 namespace ns_BGSReverbParameters_DoGetReflectionLevel {
-struct Record
+struct BGSReverbParameters
 {
     unsigned __int64 unk00;
     unsigned int unk08;
     unsigned short unk0c;
     signed char value;
 };
-int BGSReverbParameters_DoGetReflectionLevel(const Record* record)
+int BGSReverbParameters_DoGetReflectionLevel(const BGSReverbParameters* record)
 {
     return record->value * 100;
 }
@@ -614,7 +614,7 @@ float BGSReverbParameters::DoGetReflectionDelay() const
 
 // @f4 0x1404bcc00
 namespace ns_BGSReverbParameters_DoGetReverbLevel {
-struct Record
+struct BGSReverbParameters
 {
     unsigned __int64 unk00;
     unsigned int unk08;
@@ -622,7 +622,7 @@ struct Record
     unsigned char unk0e;
     signed char value;
 };
-int BGSReverbParameters_DoGetReverbLevel(const Record* record)
+int BGSReverbParameters_DoGetReverbLevel(const BGSReverbParameters* record)
 {
     return record->value * 100;
 }

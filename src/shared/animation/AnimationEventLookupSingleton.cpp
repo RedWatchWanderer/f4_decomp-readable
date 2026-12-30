@@ -367,7 +367,7 @@ void ConstructIAnimationEventDataForEachFunctor(IAnimationEventDataForEachFuncto
 
 // @f4 0x14002b030
 namespace ns_BehaviorGraphSpecificDataLookupSingleton_ctor {
-struct Singleton
+struct BehaviorGraphSpecificDataLookupSingleton
 {
     const void* unk00;
     const void* unk08;
@@ -405,7 +405,7 @@ struct EventList
 extern const void* const BehaviorGraphSpecificDataLookupSingleton_vftable_AnimationDataSetupEvent[];
 extern const void* const BehaviorGraphSpecificDataLookupSingleton_vftable_AnimationDataCleanupEvent[];
 extern uint64_t BSTScatterTableKernel_deadbeef_BehaviorGraphSpecificData;
-extern Singleton* BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton;
+extern BehaviorGraphSpecificDataLookupSingleton* BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton;
 extern EventManager* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern EventList* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
 extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataSetupEvent;
@@ -414,13 +414,13 @@ extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationDataCleanupEvent;
 
 EventList* BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ctor(uint64_t* eventId, uint64_t* eventSource);
 EventList* BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor(uint64_t* eventId, uint64_t* eventSource);
-void BSTEventSource_AnimationDataSetupEvent_RegisterSink(uint64_t* eventSource, Singleton* sink);
+void BSTEventSource_AnimationDataSetupEvent_RegisterSink(uint64_t* eventSource, BehaviorGraphSpecificDataLookupSingleton* sink);
 void BSTEventSource_AnimationDataCleanupEvent_RegisterSink(uint64_t* eventSource, const void* sink);
 
-Singleton* BehaviorGraphSpecificDataLookupSingleton_ctor(Singleton* singleton)
+BehaviorGraphSpecificDataLookupSingleton* BehaviorGraphSpecificDataLookupSingleton_ctor(BehaviorGraphSpecificDataLookupSingleton* singleton)
 {
     Probe* probe = reinterpret_cast<Probe*>(&singleton->unk10);
-    BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton = probe ? reinterpret_cast<Singleton*>(probe - 1) : nullptr;
+    BSTSingletonSDMBase_pinstanceS_BehaviorGraphSpecificDataLookupSingleton = probe ? reinterpret_cast<BehaviorGraphSpecificDataLookupSingleton*>(probe - 1) : nullptr;
 
     singleton->unk00 = BehaviorGraphSpecificDataLookupSingleton_vftable_AnimationDataSetupEvent;
     (&singleton->unk08)[0] = BehaviorGraphSpecificDataLookupSingleton_vftable_AnimationDataCleanupEvent;
@@ -591,11 +591,11 @@ BSEventNotifyControl BehaviorGraphSpecificDataLookupSingleton::ProcessEvent(
 // @f4 0x14002b3f0
 namespace ns_BehaviorGraphSpecificDataLookupSingleton_GetClipGeneratorForEvent {
 // Pooled string handle: BehaviorDataUtils_SetEventDataFindEventFunctorFunction compares two handles, BSFixedString_operator_assign assigns one.
-struct FixedString {
-    const void* data;
+struct BSFixedString {
+    const void* pData;
 
-    bool BehaviorDataUtils_SetEventDataFindEventFunctorFunction(const FixedString& other) const;
-    FixedString& BSFixedString_operator_assign(const FixedString& other);
+    bool BehaviorDataUtils_SetEventDataFindEventFunctorFunction(const BSFixedString& other) const;
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, const void* key, uint32_t seed);
@@ -605,33 +605,33 @@ struct StringSmallArray {
     uint32_t capacity;
     uint32_t unk04;
     union {
-        FixedString* heap;
-        FixedString local[1];
+        BSFixedString* heap;
+        BSFixedString local[1];
     };
     uint32_t size;
     uint32_t unk14;
 
-    const FixedString* GetData() const { return (capacity & 0x80000000) ? local : heap; }
+    const BSFixedString* GetData() const { return (capacity & 0x80000000) ? local : heap; }
 };
 
 // A name and the strings stored under it.
 struct NamedStrings {
-    FixedString name;
+    BSFixedString name;
     StringSmallArray values;
     uint64_t unk20;
 };
 
-struct NamedStringsArray {
-    NamedStrings* data;
-    uint32_t capacity;
+struct BehaviorGraphSpecificData {
+    NamedStrings* EventDataA_pBuffer;
+    uint32_t EventDataA_iAllocSize;
     uint32_t unk0C;
-    uint32_t size;
+    uint32_t EventDataA_iSize;
 };
 
 // Scatter-table slot: key, value and the next slot of the chain.
 struct Entry {
-    FixedString key;
-    NamedStringsArray* value;
+    BSFixedString key;
+    BehaviorGraphSpecificData* value;
     Entry* next;
 };
 
@@ -649,14 +649,14 @@ struct StringScatterTable {
     Entry* GetEntry(uint32_t hash) const { return entries ? &entries[hash & (capacity - 1)] : 0; }
 
     // Looks key up; on success stores its value.
-    bool Find(const FixedString& key, NamedStringsArray*& value) const {
+    bool Find(const BSFixedString& key, BehaviorGraphSpecificData*& value) const {
         uint32_t crc;
-        BSCRC32_GenerateCRC_uint64(crc, key.data, 0);
+        BSCRC32_GenerateCRC_uint64(crc, key.pData, 0);
         Entry* found = 0;
         Entry* entry = GetEntry(crc);
         if (entry && entry->next) {
             do {
-                if (entry->key.data == key.data) {
+                if (entry->key.pData == key.pData) {
                     found = entry;
                     break;
                 }
@@ -669,27 +669,27 @@ struct StringScatterTable {
     }
 };
 
-struct StringTableOwner {
+struct BehaviorGraphSpecificDataLookupSingleton {
     void* unk00;
     void* unk08;
     void* unk10;
     StringScatterTable table;
 
-    bool BehaviorGraphSpecificDataLookupSingleton_GetClipGeneratorForEvent(const FixedString& key, const FixedString& name, FixedString& out);
+    bool BehaviorGraphSpecificDataLookupSingleton_GetClipGeneratorForEvent(const BSFixedString& key, const BSFixedString& name, BSFixedString& out);
 };
 
 // Finds the list stored under key, then the entry called name in it, and copies that entry's first string to out.
-bool StringTableOwner::BehaviorGraphSpecificDataLookupSingleton_GetClipGeneratorForEvent(const FixedString& key, const FixedString& name, FixedString& out) {
-    NamedStringsArray* list;
+bool BehaviorGraphSpecificDataLookupSingleton::BehaviorGraphSpecificDataLookupSingleton_GetClipGeneratorForEvent(const BSFixedString& key, const BSFixedString& name, BSFixedString& out) {
+    BehaviorGraphSpecificData* list;
     if (!table.Find(key, list) || !list) return false;
-    uint32_t count = list->size;
+    uint32_t count = list->EventDataA_iSize;
     uint32_t index = 0xFFFFFFFF;
     for (uint32_t i = 0; i < count && index == 0xFFFFFFFF; ++i) {
-        NamedStrings* items = list->data;
+        NamedStrings* items = list->EventDataA_pBuffer;
         if (items[i].name.BehaviorDataUtils_SetEventDataFindEventFunctorFunction(name)) index = i;
     }
     if (index != 0xFFFFFFFF) {
-        NamedStrings& named = list->data[index];
+        NamedStrings& named = list->EventDataA_pBuffer[index];
         if (named.values.size != 0) {
             out.BSFixedString_operator_assign(*named.values.GetData());
             return true;
@@ -1636,9 +1636,9 @@ enum ProcedureVisitResult : uint32_t
     ContinueTraversal = 1
 };
 
-struct ProcedureVisitor
+struct IAnimationEventDataForEachFunctor
 {
-    virtual ~ProcedureVisitor();
+    virtual ~IAnimationEventDataForEachFunctor();
     virtual ProcedureVisitResult Visit(ProcedureEntry* entry) = 0;
 };
 
@@ -1660,7 +1660,7 @@ struct ProcedureEntries
     }
 };
 
-ProcedureVisitResult BSTArray_ForEach_ImportantEventData(const ProcedureEntries* procedures, ProcedureVisitor* visitor)
+ProcedureVisitResult BSTArray_ForEach_ImportantEventData(const ProcedureEntries* procedures, IAnimationEventDataForEachFunctor* visitor)
 {
     unsigned char* current = procedures->At(0);
     unsigned char* end = procedures->At(procedures->count);
@@ -2502,7 +2502,7 @@ S* BSTSmallArray_BSFixedString_1_ctor_AnimationEventLookupSingleton_2(S* self) {
 // @f4 0x14002d5c0
 namespace ns_BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton {
 
-struct SwapArray
+struct BehaviorGraphSpecificData
 {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase count;
@@ -2527,7 +2527,7 @@ static inline void swapPointer(void*& a, void*& b)
     b = t;
 }
 
-SwapArray* BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton(SwapArray* first, SwapArray* second)
+BehaviorGraphSpecificData* BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton(BehaviorGraphSpecificData* first, BehaviorGraphSpecificData* second)
 {
     BSTArrayHeapAllocator_ctor(&first->allocator);
     BSTArrayBase_ctor(&first->count);
@@ -2543,11 +2543,11 @@ SwapArray* BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton(SwapArra
 
 // @f4 0x14002d630
 namespace ns_BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton_2 {
-struct S { char pad[0x10]; void* f10; void* f18; };
+struct BehaviorGraphSpecificData { char pad[0x10]; void* f10; void* f18; };
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
 extern "C" void BSTArrayBase_ctor(void*);
 extern "C" void BSFixedString_ctor(void*);
-S* BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton_2(S* self) { BSTArrayHeapAllocator_ctor(self); BSTArrayBase_ctor(&self->f10); BSFixedString_ctor(&self->f18); return self; }
+BehaviorGraphSpecificData* BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton_2(BehaviorGraphSpecificData* self) { BSTArrayHeapAllocator_ctor(self); BSTArrayBase_ctor(&self->f10); BSFixedString_ctor(&self->f18); return self; }
 }   // namespace ns_BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton_2
 
 // @f4 0x14002d670
@@ -2896,19 +2896,19 @@ void BSTArray_ImportantEventData_BSTArrayHeapAllocator_DestructItems(void*, uint
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 
-struct S : BSTArrayHeapAllocator {
-    uint32_t size;
+struct BehaviorGraphSpecificData : BSTArrayHeapAllocator {
+    uint32_t EventDataA_iSize;
 };
 
-void BehaviorGraphSpecificData_dtor(S* self)
+void BehaviorGraphSpecificData_dtor(BehaviorGraphSpecificData* self)
 {
     BSFixedString_dtor((char*)self + 0x18);
     if (self->data) {
-        BSTArray_ImportantEventData_BSTArrayHeapAllocator_DestructItems(self, 0, self->size);
+        BSTArray_ImportantEventData_BSTArrayHeapAllocator_DestructItems(self, 0, self->EventDataA_iSize);
         self->Deallocate();
-        self->size = 0;
+        self->EventDataA_iSize = 0;
     }
-    BSTArrayBase_dtor(&self->size);
+    BSTArrayBase_dtor(&self->EventDataA_iSize);
     BSTArrayHeapAllocator_dtor(self);
 }
 }   // namespace ns_BehaviorGraphSpecificData_dtor
@@ -3618,7 +3618,7 @@ void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Clear(S* self, bool fre
 // @f4 0x14002e780
 namespace ns_BSResource_StreamBase_Close {
 // Reasoned: atomically clears flags 1-3 (0x0c) and notifies (virtual at 0x10).
-class BSResource_StreamBase_Close_Object
+class StreamBase
 {
 public:
     virtual void Unk000();
@@ -3627,11 +3627,11 @@ public:
 
     void BSResource_StreamBase_Close();
 
-    uint32_t      unk08;
+    uint32_t      uiTotalSize;
     volatile long flags; // 0x0c
 };
 
-void BSResource_StreamBase_Close_Object::BSResource_StreamBase_Close()
+void StreamBase::BSResource_StreamBase_Close()
 {
     long old;
     do
@@ -3647,27 +3647,27 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_BehaviorGraphSpecificData {
 struct ReferenceObject;
 struct TaskContext;
 
-struct ReferencePtr
+struct BSFixedString
 {
-    ReferenceObject* object;
+    ReferenceObject* pData;
 };
 
 struct ReferenceTask
 {
-    ReferencePtr target;
+    BSFixedString target;
     ReferenceObject* source;
     TaskContext* context;
 };
 
-ReferencePtr* BSFixedString_ctor_2(ReferencePtr* destination, const ReferencePtr* source);
+BSFixedString* BSFixedString_ctor_2(BSFixedString* destination, const BSFixedString* source);
 
 void BSTScatterTableKernel_ConstructEntry_BehaviorGraphSpecificData(ReferenceTask* task, TaskContext* context,
-                   const ReferencePtr& target, const ReferencePtr& source)
+                   const BSFixedString& target, const BSFixedString& source)
 {
     if (task)
     {
         BSFixedString_ctor_2(&task->target, &target);
-        task->source = source.object;
+        task->source = source.pData;
         task->context = context;
     }
 }

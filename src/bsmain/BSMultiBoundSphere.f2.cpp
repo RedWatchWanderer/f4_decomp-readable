@@ -51,7 +51,7 @@ struct Sphere
     float radius; // 0x0C
 };
 
-struct Bound
+struct BSMultiBoundSphere
 {
     uint32_t BSMultiBoundSphere_CheckBound_NiBound(const Sphere& sphere) const;
 
@@ -60,7 +60,7 @@ struct Bound
 };
 
 // Classifies the sphere against this bound: 0 outside, 1 intersecting, 2 inside.
-uint32_t Bound::BSMultiBoundSphere_CheckBound_NiBound(const Sphere& other) const
+uint32_t BSMultiBoundSphere::BSMultiBoundSphere_CheckBound_NiBound(const Sphere& other) const
 {
     float dx = sphere.x - other.x;
     float dy = sphere.y - other.y;
@@ -122,9 +122,9 @@ virtual void slot39();
 virtual int GetShapeType();unsigned int field8,fieldc,field10,field14;};
 struct OBB:Shape {void BSMultiBoundOBB_GetVertices(BoundPoint*);};
 struct AABB:Shape {void BSMultiBoundAABB_GetVertices(BoundPoint*);};
-struct Bound {virtual void slot0();unsigned int field8,fieldc,field10,field14;Shape* shape;Shape* GetShape()const{return shape;}};
-struct Sphere:Shape {BoundPoint center;float radius;int BSMultiBoundSphere_CheckBound_BSMultiBound(Bound*);};
-int Sphere::BSMultiBoundSphere_CheckBound_BSMultiBound(Bound* other){
+struct BSMultiBound {virtual void slot0();unsigned int field8,fieldc,field10,field14;Shape* shape;Shape* GetShape()const{return shape;}};
+struct Sphere:Shape {BoundPoint center;float radius;int BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound*);};
+int Sphere::BSMultiBoundSphere_CheckBound_BSMultiBound(BSMultiBound* other){
  int type=other->GetShape()->GetShapeType();
  if(type==2){OBB* box=static_cast<OBB*>(other->GetShape());BoundPoint vertices[8];box->BSMultiBoundOBB_GetVertices(vertices);float squared=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(vertices[i]);if(diff.SquaredLength()>squared)return 0;}return 2;}
  else if(type==1){AABB* box=static_cast<AABB*>(other->GetShape());BoundPoint vertices[8];box->BSMultiBoundAABB_GetVertices(vertices);float squared=radius*radius;for(int i=0;i<8;++i){BoundPoint diff=center.Subtract(vertices[i]);if(diff.SquaredLength()>squared)return 0;}return 2;}
@@ -225,7 +225,7 @@ bool CompletelyWithinFrustum(BSMultiBoundSphere* sphere, const NiFrustumPlanes& 
 
 // @f4 0x141cc7910
 namespace ns_BSMultiBoundSphere_GetPointWithin {
-struct Point {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -239,7 +239,7 @@ struct Sphere {
     float radius;
 };
 
-bool BSMultiBoundSphere_GetPointWithin(Sphere* sphere, Point* point)
+bool BSMultiBoundSphere_GetPointWithin(Sphere* sphere, NiPoint3* point)
 {
     float dx = point->x - sphere->center_x;
     float dy = point->y - sphere->center_y;

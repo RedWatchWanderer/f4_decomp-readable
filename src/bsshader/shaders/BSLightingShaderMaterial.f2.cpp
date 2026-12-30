@@ -4,18 +4,18 @@
 #include <math.h>
 
 // @f4 0x142826a20
-struct BinaryInput {
+struct NiBinaryStream {
     struct Methods {
         void* unknown[5];
-        size_t (*read)(BinaryInput*, void*, size_t);
+        size_t (*read)(NiBinaryStream*, void*, size_t);
     };
 
     const Methods* methods;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     template<class T>
     void Read(T& value) {
-        position += methods->read(this, &value, sizeof(value));
+        m_uiAbsoluteCurrentPos += methods->read(this, &value, sizeof(value));
     }
 };
 
@@ -23,7 +23,7 @@ struct NiStream {
     uint8_t unknown00[8];
     uint32_t version;
     uint8_t unknown0C[0x38c];
-    BinaryInput* input;
+    NiBinaryStream* input;
 };
 
 void NiColor_LoadBinary(float components[3], NiStream& stream);
@@ -82,7 +82,7 @@ void BSLightingShaderMaterial::LoadBinary(NiStream* stream) {
 
 // @f4 0x142827000
 struct BSTextureSet;
-struct MaterialColor {
+struct NiColor {
   float red, green, blue;
 };
 class NiTexture;
@@ -92,7 +92,7 @@ struct BSLightingShaderMaterialBase {
   float textureOffset[2][2], textureScale[2][2];
   int materialIndex;
   unsigned int hashKey, uniqueCode;
-  MaterialColor specular;
+  NiColor specular;
   NiTexture* diffuseTexture;
   NiTexture* normalTexture;
   NiTexture* rimTexture;

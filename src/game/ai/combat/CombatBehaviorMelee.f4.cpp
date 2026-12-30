@@ -2999,7 +2999,7 @@ struct CombatBehaviorStack
     template <class T> T* GetData(uint32_t uiFrame) { return (T*)(pDataBuffer + GetFrames()[uiFrame].uiDataOffset); }
 };
 
-struct CombatBehaviorStackObjectPtr
+struct ObjectPtr
 {
     CombatBehaviorStack* pStack;
     uint32_t uiIndex;
@@ -3010,10 +3010,10 @@ struct CombatBehaviorStackObjectPtr
 class CombatBehaviorThread
 {
 public:
-    CombatBehaviorStackObjectPtr GetCurrentObject() const { return kCurrentObject; }
+    ObjectPtr GetCurrentObject() const { return kCurrentObject; }
 
     uint8_t pad00[0x128];
-    CombatBehaviorStackObjectPtr kCurrentObject;
+    ObjectPtr kCurrentObject;
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;

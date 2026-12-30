@@ -74,7 +74,7 @@ extern "C" void* Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify
 
 // An object whose vtable is dispatched through here. The invoked slot is the
 // seventh entry (byte offset 0x30).  src: vtable layout at the call site
-struct SubObject {
+struct HAL {
     virtual void slot0() {}
     virtual void slot1() {}
     virtual void slot2() {}
@@ -85,14 +85,14 @@ struct SubObject {
 };
 
 // Owner object: the two interesting members sit at 0x58 and 0x60.
-struct Owner {
+struct BSScaleformRenderer {
     char pad[0x58];
     void* helperArg;
-    SubObject* sub;
+    HAL* sub;
 };
 
 // Runs the two helpers in sequence, then dispatches the sub-object's vtable slot.
-void BSScaleformRenderer_EndFrame(Owner* self) {
+void BSScaleformRenderer_EndFrame(BSScaleformRenderer* self) {
     Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify(Scaleform_Render_Renderer2D_GetContextNotify(self->helperArg));
     self->sub->slot6();
 }
@@ -108,7 +108,7 @@ namespace BSGraphics {
 
 extern char* BSGraphics_pDefaultContext;
 
-class ScaleformRenderTarget {};
+class RenderTarget {};
 class SFRendererInitializedEvent {};
 
 class ScaleformHAL {
@@ -134,10 +134,10 @@ public:
 
 class BSScaleformRenderer : public BSTEventSource<SFRendererInitializedEvent> {
 public:
-    ScaleformPtr<ScaleformRenderTarget> spRenderer;       // 0x58
+    ScaleformPtr<RenderTarget> spRenderer;       // 0x58
     ScaleformPtr<ScaleformHAL> spRenderConfig;            // 0x60
-    ScaleformPtr<ScaleformRenderTarget> spTextureManager; // 0x68
-    ScaleformRenderTarget* pRenderTargets[100];           // 0x70
+    ScaleformPtr<RenderTarget> spTextureManager; // 0x68
+    RenderTarget* pRenderTargets[100];           // 0x70
     bool bInitialized;                                    // 0x390
 
     void BeginScene();
@@ -173,16 +173,16 @@ void BSScaleformRenderer::BeginScene()
 
 // @f4 0x14204d990
 namespace ns_BSScaleformRenderer_EndScene {
-struct Object;
-class Type1_60;
+struct BSScaleformRenderer;
+class HAL;
 
-struct Object
+struct BSScaleformRenderer
 {
 	char pad00[0x60];
-	Type1_60* p60;
+	HAL* p60;
 };
 
-class Type1_60
+class HAL
 {
 
 public:
@@ -203,7 +203,7 @@ extern char BSGraphics_gRenderer[];
 void BSGraphics_CheckCurrentThread();
 void BSGraphics_Renderer_ResetState(void*);
 
-void BSScaleformRenderer_EndScene(Object* apThis)
+void BSScaleformRenderer_EndScene(BSScaleformRenderer* apThis)
 {
 	BSGraphics_CheckCurrentThread();
 	apThis->p60->V10();
@@ -508,7 +508,7 @@ void BSScaleformRenderer::ClearRenderTargets()
 namespace ns_BSScaleformRenderer_LostDevice {
 // The polymorphic object referenced by Owner::target has a virtual table whose
 // entry at byte offset 0x308 (index 97) is the routine invoked here.
-struct VTableTarget {
+struct HAL {
     virtual void slot00() = 0;
     virtual void slot01() = 0;
     virtual void slot02() = 0;
@@ -609,16 +609,16 @@ struct VTableTarget {
     virtual void slot97() = 0;
 };
 
-struct Owner {
+struct BSScaleformRenderer {
     char         pad0[0x60];
-    VTableTarget* target;                 // +0x60
+    HAL* spRenderConfig;                 // +0x60
     char         pad1[0x390 - 0x68];
-    bool         completed;               // +0x390
+    bool         bInitialized;               // +0x390
 };
 
-void BSScaleformRenderer_LostDevice(Owner* self) {
-    self->target->slot97();
-    self->completed = false;
+void BSScaleformRenderer_LostDevice(BSScaleformRenderer* self) {
+    self->spRenderConfig->slot97();
+    self->bInitialized = false;
 }
 }   // namespace ns_BSScaleformRenderer_LostDevice
 
@@ -768,14 +768,14 @@ LockedLists14204DE80::LockedLists14204DE80() : flag(false)
 
 // @f4 0x14204df30
 namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_ctor {
-struct Object
+struct DepthStencilBuffer
 {
     virtual void unknown000();
     virtual void unknown008();
 };
 
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_ctor(ObjectSlot* slot, Object* object)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_ctor(ObjectSlot* slot, DepthStencilBuffer* object)
 {
     if (object)
         object->unknown008();
@@ -830,9 +830,9 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_ctor(Object*
 
 // @f4 0x14204e030
 namespace ns_BSScaleformTextureManager_ctor {
-struct Object;
+struct BSScaleformTextureManager;
 
-struct Object
+struct BSScaleformTextureManager
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -841,9 +841,9 @@ struct Object
 
 extern void* BSScaleformTextureManager_vftable_RefCountBase[];
 extern void* BSScaleformTextureManager_vftable_ImageUpdateSync[];
-void Scaleform_Render_D3D1x_TextureManager_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+void Scaleform_Render_D3D1x_TextureManager_ctor(BSScaleformTextureManager*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-Object* BSScaleformTextureManager_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+BSScaleformTextureManager* BSScaleformTextureManager_ctor(BSScaleformTextureManager* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
 	Scaleform_Render_D3D1x_TextureManager_ctor(apThis, auiArg1, auiArg2, auiArg3, auiArg4, 0);
 	apThis->pVtable = BSScaleformTextureManager_vftable_RefCountBase;
@@ -854,10 +854,10 @@ Object* BSScaleformTextureManager_ctor(Object* apThis, unsigned __int64 auiArg1,
 
 // @f4 0x14204e110
 namespace ns_Scaleform_Render_D3D1x_MappedTexture_ctor {
-struct Object;
+struct MappedTexture;
 struct Object2;
 
-struct Object
+struct MappedTexture
 {
     void* m0; // +0x0
     void* m8; // +0x8
@@ -897,7 +897,7 @@ struct Object2
 
 extern unsigned char Scaleform_Render_D3D1x_MappedTexture_vftable[];
 
-Object* Scaleform_Render_D3D1x_MappedTexture_ctor(Object* apArg1)
+MappedTexture* Scaleform_Render_D3D1x_MappedTexture_ctor(MappedTexture* apArg1)
 {
     apArg1->m8 = 0;
     apArg1->m10 = 0;
@@ -1007,35 +1007,35 @@ MappedTextureBase::MappedTextureBase()
 
 // @f4 0x14204e250
 namespace ns_Scaleform_Render_MeshCacheParams_ctor {
-struct Object
+struct MeshCacheParams
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
+	unsigned __int64 MemReserve;
+	unsigned __int64 MemLimit;
+	unsigned __int64 MemGranularity;
+	unsigned __int64 LRUTailSize;
+	unsigned __int64 StagingBufferSize;
+	unsigned __int64 VBLockEvictSizeLimit;
+	unsigned int MaxBatchInstances;
+	unsigned int InstancingThreshold;
+	unsigned int NoBatchVerticesSizeThreshold;
+	unsigned int MaxVerticesSizeInBatch;
+	unsigned int MaxIndicesInBatch;
 };
 
 
-Object* Scaleform_Render_MeshCacheParams_ctor(Object* apThis)
+MeshCacheParams* Scaleform_Render_MeshCacheParams_ctor(MeshCacheParams* apThis)
 {
-	apThis->u0 = 0x300000;
-	apThis->u8 = 0x1000000;
-	apThis->u10 = 0x300000;
-	apThis->u18 = 0xa00000;
-	apThis->u20 = 0x200000;
-	apThis->u28 = 0x40000;
-	apThis->u30 = 0x18;
-	apThis->u34 = 5;
-	apThis->u38 = 0x2000;
-	apThis->u3c = 0x4000;
-	apThis->u40 = 0x1800;
+	apThis->MemReserve = 0x300000;
+	apThis->MemLimit = 0x1000000;
+	apThis->MemGranularity = 0x300000;
+	apThis->LRUTailSize = 0xa00000;
+	apThis->StagingBufferSize = 0x200000;
+	apThis->VBLockEvictSizeLimit = 0x40000;
+	apThis->MaxBatchInstances = 0x18;
+	apThis->InstancingThreshold = 5;
+	apThis->NoBatchVerticesSizeThreshold = 0x2000;
+	apThis->MaxVerticesSizeInBatch = 0x4000;
+	apThis->MaxIndicesInBatch = 0x1800;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_MeshCacheParams_ctor
@@ -1253,17 +1253,17 @@ void Scaleform_Render_D3D1x_HALInitParams_dtor(void* self) {
 namespace ns_Scaleform_Render_HALInitParams_dtor {
 void Scaleform_RefCountImpl_Release(void* p) throw();
 
-struct Obj {
+struct HALInitParams {
     char pad[0x18];
-    void* a;
-    void* b;
+    void* pTextureManager;
+    void* pRenderBufferManager;
 };
 
-void Scaleform_Render_HALInitParams_dtor(Obj* self) {
-    if (self->b)
-        Scaleform_RefCountImpl_Release(self->b);
-    if (self->a)
-        Scaleform_RefCountImpl_Release(self->a);
+void Scaleform_Render_HALInitParams_dtor(HALInitParams* self) {
+    if (self->pRenderBufferManager)
+        Scaleform_RefCountImpl_Release(self->pRenderBufferManager);
+    if (self->pTextureManager)
+        Scaleform_RefCountImpl_Release(self->pTextureManager);
 }
 }   // namespace ns_Scaleform_Render_HALInitParams_dtor
 
@@ -1329,7 +1329,7 @@ struct Allocator
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // A block with its reference count first.
-struct Shared
+struct Palette
 {
     volatile long refCount; // 0x00
 };
@@ -1337,28 +1337,28 @@ struct Shared
 void Scaleform_Render_ImageData_freePlanes(void* member); // member destructor
 
 // The mapped data member: its shared block at 0x18.
-struct Mapping
+struct ImageData
 {
     uint8_t      unk00[0x18];
-    Shared*   shared; // 0x18
+    Palette*   shared; // 0x18
 };
 
 // src: RTTI (Scaleform::Render::MappedTextureBase)
-struct LocalMappedTextureBase
+struct MappedTexture
 {
     void Scaleform_Render_D3D1x_MappedTexture_dtor(); // destructor
 
     void**       vtable;  // 0x00
     uint8_t      unk08[0x10];
-    Mapping   mapping; // 0x18
+    ImageData   mapping; // 0x18
 };
 
-void LocalMappedTextureBase::Scaleform_Render_D3D1x_MappedTexture_dtor()
+void MappedTexture::Scaleform_Render_D3D1x_MappedTexture_dtor()
 {
     vtable = Scaleform_Render_MappedTextureBase_vftable;
-    Mapping* m = &mapping;
+    ImageData* m = &mapping;
     Scaleform_Render_ImageData_freePlanes(m);
-    Shared* s = m->shared;
+    Palette* s = m->shared;
     if (s && _InterlockedDecrement(&s->refCount) == 0)
     {
         Scaleform_Memory_pGlobalHeap->Free(s);
@@ -1390,7 +1390,7 @@ struct Allocator
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
 // A block with its reference count first.
-struct Shared
+struct Palette
 {
     volatile long refCount; // 0x00
 };
@@ -1398,28 +1398,28 @@ struct Shared
 void Scaleform_Render_ImageData_freePlanes(void* member); // member destructor
 
 // The mapped data member: its shared block at 0x18.
-struct Mapping
+struct ImageData
 {
     uint8_t      unk00[0x18];
-    Shared*   shared; // 0x18
+    Palette*   shared; // 0x18
 };
 
 // src: RTTI (Scaleform::Render::MappedTextureBase)
-struct LocalMappedTextureBase
+struct MappedTextureBase
 {
     void Scaleform_Render_MappedTextureBase_dtor(); // destructor
 
     void**       vtable;  // 0x00
     uint8_t      unk08[0x10];
-    Mapping   mapping; // 0x18
+    ImageData   mapping; // 0x18
 };
 
-void LocalMappedTextureBase::Scaleform_Render_MappedTextureBase_dtor()
+void MappedTextureBase::Scaleform_Render_MappedTextureBase_dtor()
 {
     vtable = Scaleform_Render_MappedTextureBase_vftable;
-    Mapping* m = &mapping;
+    ImageData* m = &mapping;
     Scaleform_Render_ImageData_freePlanes(m);
-    Shared* s = m->shared;
+    Palette* s = m->shared;
     if (s && _InterlockedDecrement(&s->refCount) == 0)
     {
         Scaleform_Memory_pGlobalHeap->Free(s);
@@ -1897,18 +1897,18 @@ void* Scaleform_Render_D3D1x_RenderTargetData_scalar_deleting_dtor(RenderTargetD
 
 // @f4 0x14204eba0
 namespace ns_Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct RenderTargetData;
+struct DepthStencilBuffer;
 struct Object3;
 
-struct Object
+struct RenderTargetData
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    DepthStencilBuffer* pDepthStencilBuffer; // +0x10
 };
 
-struct Object2
+struct DepthStencilBuffer
 {
     virtual void vf0();
     virtual void vf1();
@@ -1935,12 +1935,12 @@ struct Object3
 extern Object3* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderBuffer_RenderTargetData_vftable[];
 
-void* Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor(RenderTargetData* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_Render_RenderBuffer_RenderTargetData_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->pDepthStencilBuffer != 0)
     {
-        apArg1->m10->vf2(apArg2);
+        apArg1->pDepthStencilBuffer->vf2(apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -2464,28 +2464,28 @@ void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>:
 
 // @f4 0x14204f2c0
 namespace ns_Scaleform_Render_D3D1x_HALInitParams_SetTextureManager {
-struct Object;
+struct HALInitParams;
 
-struct Object
+struct HALInitParams
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* pTextureManager; // +0x18
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_Render_D3D1x_HALInitParams_SetTextureManager(Object* apArg1, void* apArg2)
+void Scaleform_Render_D3D1x_HALInitParams_SetTextureManager(HALInitParams* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
         Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
     }
-    if (apArg1->m18 != 0)
+    if (apArg1->pTextureManager != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m18);
+        Scaleform_RefCountImpl_Release(apArg1->pTextureManager);
     }
-    apArg1->m18 = apArg2;
+    apArg1->pTextureManager = apArg2;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HALInitParams_SetTextureManager
 
@@ -2564,10 +2564,10 @@ uint64_t BSScaleformTextureManager_mapTexture(uint64_t self,uint64_t p,uint32_t 
 
 // @f4 0x14204f520
 namespace ns_Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32 {
-struct Object;
-struct Object2;
+struct TextureManager;
+struct Texture;
 
-struct Object
+struct TextureManager
 {
     virtual void vf0();
     virtual void vf1();
@@ -2590,19 +2590,19 @@ struct Object
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
-    virtual void vf21(Object2*, int, int);
+    virtual void vf21(Texture*, int, int);
 };
 
-struct Object2
+struct Texture
 {
     uint8_t pad0[0x3c];
-    unsigned char m3c; // +0x3c
+    unsigned char MipLevels; // +0x3c
 };
 
 
-void Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32(Object* apArg1, Object2* apArg2)
+void Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32(TextureManager* apArg1, Texture* apArg2)
 {
-    apArg1->vf21(apArg2, 0, apArg2->m3c);
+    apArg1->vf21(apArg2, 0, apArg2->MipLevels);
 }
 }   // namespace ns_Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32
 

@@ -10,9 +10,9 @@
 
 // @f4 0x141a94e40
 namespace ns_hkDisplaySerializeIStream_ctor {
-struct Object;
+struct hkDisplaySerializeIStream;
 
-struct Object
+struct hkDisplaySerializeIStream
 {
     void* m0; // +0x0
 };
@@ -20,7 +20,7 @@ struct Object
 extern unsigned char hkDisplaySerializeIStream_vftable[];
 void hkIArchive_ctor_hkStreamReader(void*, void*, int);
 
-void* hkDisplaySerializeIStream_ctor(Object* apArg1, void* apArg2)
+void* hkDisplaySerializeIStream_ctor(hkDisplaySerializeIStream* apArg1, void* apArg2)
 {
     hkIArchive_ctor_hkStreamReader(apArg1, apArg2, 0);
     apArg1->m0 = hkDisplaySerializeIStream_vftable;
@@ -89,7 +89,7 @@ void hkDisplaySerializeIStream::readTransform(hkTransformf& t)
 
 // @f4 0x141a94f10
 namespace ns_hkDisplaySerializeIStream_readTriangle {
-struct IntTriple
+struct Triangle
 {
     int x;
     int y;
@@ -97,7 +97,7 @@ struct IntTriple
 };
 void hkIArchive_readArrayGeneric(void*,void**,int,int);
 
-void hkDisplaySerializeIStream_readTriangle(void* stream, IntTriple* out)
+void hkDisplaySerializeIStream_readTriangle(void* stream, Triangle* out)
 {
     int value;
 
@@ -219,9 +219,9 @@ void hkDisplaySerializeIStream_readHash(void* self, void* dest)
 
 // @f4 0x141a95a30
 namespace ns_hkDisplaySerializeIStream_readAabb {
-struct Object;
+struct hkAabb;
 
-struct Object
+struct hkAabb
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -229,7 +229,7 @@ struct Object
 
 void hkDisplaySerializeIStream_readQuadVector4(void*, void*);
 
-void hkDisplaySerializeIStream_readAabb(void* apArg1, Object* apArg2)
+void hkDisplaySerializeIStream_readAabb(void* apArg1, hkAabb* apArg2)
 {
     hkDisplaySerializeIStream_readQuadVector4(apArg1, apArg2);
     hkDisplaySerializeIStream_readQuadVector4(apArg1, &apArg2->m10);

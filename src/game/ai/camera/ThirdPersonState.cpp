@@ -285,14 +285,14 @@ void CopyDword48To0And4CTo4And50To8(const uint32_t* src, uint32_t* dest) {
 
 // @f4 0x141251d00
 namespace ns_ThirdPersonState_Init3D {
-struct Owner
+struct ThirdPersonState
 {
     uint8_t unk000[0xd0];
-    void* unkD0;
-    void* unkD8;
+    void* p3rdPersonCameraObj;
+    void* p3rdPersonFOVControl;
 };
 
-struct VTableObj
+struct NiAVObject
 {
     virtual void* unk00() = 0;
     virtual void* unk08() = 0;
@@ -305,20 +305,20 @@ extern void* pPlayer_2;
 extern uint8_t FixedStrings_strCameraControlNode;
 
 void* ActorUtils_GetBodyPart3D_Actor_NiAVObject(void* allocator, void* arg, uint32_t* local, uint32_t zero);
-VTableObj* BSUtilities_GetObjectByName(void* arg, void* data, bool flag1, bool flag2);
+NiAVObject* BSUtilities_GetObjectByName(void* arg, void* data, bool flag1, bool flag2);
 
-void ThirdPersonState_Init3D(Owner* owner, void* arg)
+void ThirdPersonState_Init3D(ThirdPersonState* owner, void* arg)
 {
     uint32_t local = 0x15;
     void* created = ActorUtils_GetBodyPart3D_Actor_NiAVObject(pPlayer_2, arg, &local, 0);
-    owner->unkD0 = created;
+    owner->p3rdPersonCameraObj = created;
 
     bool enabled = true;
-    VTableObj* found = BSUtilities_GetObjectByName(arg, &FixedStrings_strCameraControlNode, enabled, enabled);
+    NiAVObject* found = BSUtilities_GetObjectByName(arg, &FixedStrings_strCameraControlNode, enabled, enabled);
     if (found != 0)
-        owner->unkD8 = found->unk20();
+        owner->p3rdPersonFOVControl = found->unk20();
     else
-        owner->unkD8 = 0;
+        owner->p3rdPersonFOVControl = 0;
 }
 }   // namespace ns_ThirdPersonState_Init3D
 
@@ -406,10 +406,10 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-class RotationController
+class ThirdPersonState
 {
 public:
-    virtual ~RotationController();
+    virtual ~ThirdPersonState();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -428,7 +428,7 @@ public:
 
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t rCamera;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -437,7 +437,7 @@ public:
     NiPoint3 angularVelocity;
 };
 
-void RotationController::ThirdPersonState_UpdateTranslation()
+void ThirdPersonState::ThirdPersonState_UpdateTranslation()
 {
     NiQuaternion rotation;
     GetRotation(rotation);
@@ -898,12 +898,12 @@ public:
 };
 
 
-struct CamSub { char pad[0x20]; unsigned int uiState; };
+struct TESCameraState { char pad[0x20]; unsigned int uiState; };
 
 class TESCamera {
 public:
     char pad[0x28];
-    CamSub* pSub;   // +0x28
+    TESCameraState* pSub;   // +0x28
     __forceinline bool InVanity() const throw() { return pSub ? pSub->uiState >= 8 : false; }
     bool PlayerCamera_GetCameraTarget(NiPointer<Actor>& rTarget) throw();   // PlayerCamera_GetCameraTarget
 };
@@ -967,11 +967,11 @@ void ThirdPersonState::SetFreeRotationMode(bool abCameraEnable, bool abModifyRot
 
 // @f4 0x141252300
 namespace ns_ThirdPersonState_ShouldHandleEvent {
-struct Object;
+struct InputEvent;
 struct Object2;
 struct Object3;
 
-struct Object
+struct InputEvent
 {
     virtual void vf0();
     virtual void vf1();
@@ -999,7 +999,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QTogglePOV_TogglePOVStr();
 void atexit_UserEvents_QZoomIn_ZoomInStr();
 
-bool ThirdPersonState_ShouldHandleEvent(void* apArg1, Object* apArg2)
+bool ThirdPersonState_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
 {
     int tmp;
     if ((UserEvents_QTogglePOV_local_static_guard & 1) == 0)
@@ -1045,21 +1045,21 @@ struct Object {
     uint64_t unk08;
 };
 
-struct RefObject {
+struct NiAVObject {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    long refCount;
-    Object name;
+    long m_uiRefCount;
+    Object m_kName;
 };
 
-struct Host {
+struct ThirdPersonState {
     uint8_t unk00[0xc8];
-    void* unkc8;
+    void* AnimatedBoneName;
     uint8_t unkd0[0x10];
-    RefObject* object;
+    NiAVObject* spAnimatedBone;
     uint8_t unke8[0x30];
-    float value118;
-    float value11C;
+    float fAnimationBlend;
+    float fAnimationBlendDirection;
 };
 
 extern Object BSFixedString_QEmptyString_empty;
@@ -1073,23 +1073,23 @@ void BSFixedString_ctor_char(Object* name, const char* text);
 void atexit_atonexit(void* arg);
 void BSFixedString_operator_assign(void* target, const Object* name);
 
-void ThirdPersonState_SetAnimatedBone(Host* self, RefObject* incoming, bool flag)
+void ThirdPersonState_SetAnimatedBone(ThirdPersonState* self, NiAVObject* incoming, bool flag)
 {
-    RefObject* previous = self->object;
+    NiAVObject* previous = self->spAnimatedBone;
     if (previous != incoming)
     {
         if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
-        self->object = incoming;
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+            _InterlockedIncrement(&incoming->m_uiRefCount);
+        self->spAnimatedBone = incoming;
+        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->unk08();
     }
 
-    RefObject* current = self->object;
+    NiAVObject* current = self->spAnimatedBone;
     const Object* name;
     if (current != 0)
     {
-        name = &current->name;
+        name = &current->m_kName;
     }
     else
     {
@@ -1102,18 +1102,18 @@ void ThirdPersonState_SetAnimatedBone(Host* self, RefObject* incoming, bool flag
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
     }
-    BSFixedString_operator_assign(&self->unkc8, name);
+    BSFixedString_operator_assign(&self->AnimatedBoneName, name);
 
-    current = self->object;
+    current = self->spAnimatedBone;
     float one = real_3f800000;
-    self->value11C = (current != 0) ? one : real_bf800000;
+    self->fAnimationBlendDirection = (current != 0) ? one : real_bf800000;
     if (!flag)
     {
-        self->value118 = (current != 0) ? one : 0.0f;
+        self->fAnimationBlend = (current != 0) ? one : 0.0f;
     }
     else if (current != 0)
     {
-        self->value118 = 0.0f;
+        self->fAnimationBlend = 0.0f;
     }
 }
 }   // namespace ns_ThirdPersonState_SetAnimatedBone
@@ -1487,7 +1487,7 @@ void ThirdPersonState::HandleLookInput(const NiPoint2 &input) {
 namespace ns_ThirdPersonState_HandleFreeRotationInput {
 // ThirdPersonState_HandleFreeRotationInput: applies a look/zoom input to a camera state.
 
-struct Input
+struct NiPoint2
 {
     float x;
     float y;
@@ -1499,17 +1499,17 @@ struct Settings
     bool enabled;           // 0x8a
 };
 
-struct State
+struct ThirdPersonState
 {
     char pad00[0xc0];
-    float yaw;              // 0xc0
+    float FreeRotation_x;              // 0xc0
     char pad0c4[0xe8 - 0xc4];
-    float zoom;             // 0xe8
-    float lastZoom;         // 0xec
+    float fTargetZoomOffset;             // 0xe8
+    float fCurrentZoomOffset;         // 0xec
     char pad0f0[0x104 - 0xf0];
-    float zoomTravel;       // 0x104
+    float fZoomChange;       // 0x104
 
-    void ThirdPersonState_HandleFreeRotationInput(const Input* input);
+    void ThirdPersonState_HandleFreeRotationInput(const NiPoint2* input);
 };
 
 extern Settings* BSTSingletonSDMBase_pinstanceS_PlayerControls;
@@ -1519,22 +1519,22 @@ extern float fMinCurrentZoom_G_uValue_str;
 extern float fFreeRotationSpeed_G_uValue_str;
 extern float appTimer_fRealTimeDelta;
 
-void State::ThirdPersonState_HandleFreeRotationInput(const Input* input)
+void ThirdPersonState::ThirdPersonState_HandleFreeRotationInput(const NiPoint2* input)
 {
     if (BSTSingletonSDMBase_pinstanceS_PlayerControls->enabled) {
         float delta = fThumbstickZoomSpeed_G_uValue_str * input->y;
         if (bInvertYValues_G_uValue_str)
             delta *= -1.0f;
-        zoom -= delta;
-        if (zoom > 1.0f)
-            zoom = 1.0f;
-        else if (!(zoom >= fMinCurrentZoom_G_uValue_str))
-            zoom = fMinCurrentZoom_G_uValue_str;
-        float change = zoom - lastZoom;
-        zoomTravel += change < 0.0f ? -change : change;
-        lastZoom = zoom;
+        fTargetZoomOffset -= delta;
+        if (fTargetZoomOffset > 1.0f)
+            fTargetZoomOffset = 1.0f;
+        else if (!(fTargetZoomOffset >= fMinCurrentZoom_G_uValue_str))
+            fTargetZoomOffset = fMinCurrentZoom_G_uValue_str;
+        float change = fTargetZoomOffset - fCurrentZoomOffset;
+        fZoomChange += change < 0.0f ? -change : change;
+        fCurrentZoomOffset = fTargetZoomOffset;
     }
-    yaw += fFreeRotationSpeed_G_uValue_str * input->x * appTimer_fRealTimeDelta;
+    FreeRotation_x += fFreeRotationSpeed_G_uValue_str * input->x * appTimer_fRealTimeDelta;
 }
 }   // namespace ns_ThirdPersonState_HandleFreeRotationInput
 
@@ -1579,12 +1579,12 @@ void ApplyWrappedPlayerCameraAngle(const unsigned char* state) {
 namespace ns_ThirdPersonState_CameraParentUpdate {
 extern "C" void* pPlayer_2;
 
-struct Cls_a {
+struct ThirdPersonState {
     uint8_t unk00[0x28];
     void* ptr28;
 };
 
-struct Cls_b {
+struct NiAVObject {
     uint8_t unk00[0x1a0];
 };
 
@@ -1596,18 +1596,18 @@ struct Cls_c {
     uint32_t unk18;
 };
 
-extern "C" bool ThirdPersonState_CameraParentUpdate(Cls_a* self, Cls_b* obj);
+extern "C" bool ThirdPersonState_CameraParentUpdate(ThirdPersonState* self, NiAVObject* obj);
 
-bool ThirdPersonState_CameraParentUpdate(Cls_a* self, Cls_b* obj)
+bool ThirdPersonState_CameraParentUpdate(ThirdPersonState* self, NiAVObject* obj)
 {
-    void* v = reinterpret_cast<Cls_a*>(obj)->ptr28;
+    void* v = reinterpret_cast<ThirdPersonState*>(obj)->ptr28;
     if (v != nullptr) {
         void* p = pPlayer_2;
         void* r = reinterpret_cast<void* (*)(void*)>(
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(
                 *reinterpret_cast<void**>(p)) + 0x460))(p);
         if (obj != r) {
-            ThirdPersonState_CameraParentUpdate(self, reinterpret_cast<Cls_b*>(v));
+            ThirdPersonState_CameraParentUpdate(self, reinterpret_cast<NiAVObject*>(v));
         }
         Cls_c local;
         local.f00 = 0.0f;
@@ -1615,7 +1615,7 @@ bool ThirdPersonState_CameraParentUpdate(Cls_a* self, Cls_b* obj)
         local.unk10 = nullptr;
         local.unk18 = 0;
         void** vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void (*)(Cls_b*, Cls_c*)>(
+        reinterpret_cast<void (*)(NiAVObject*, Cls_c*)>(
             vtbl[0x1a0 / 8])(obj, &local);
     }
     return true;
@@ -1671,11 +1671,11 @@ void ThirdPersonState::GetSideCastPosition(NiPoint3& arSideOffset, NiPoint3& arC
 namespace ns_ThirdPersonState_GetTargetYawHelper {
 extern "C" bool Actor_UseScreenSpaceMovement(void* self);
 
-struct Cls {
+struct ThirdPersonState {
     uint8_t unk00[0x20];
-    uint32_t unk20;
+    uint32_t uiID;
     uint8_t unk24[0xd0];
-    float unk_f4;
+    float fCurrentYaw;
 };
 
 struct Vtbl {
@@ -1685,14 +1685,14 @@ struct Vtbl {
     bool (*unk8a8)(void* self);
 };
 
-extern "C" float ThirdPersonState_GetTargetYawHelper(Cls* self, void** param)
+extern "C" float ThirdPersonState_GetTargetYawHelper(ThirdPersonState* self, void** param)
 {
     void* obj = *param;
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj);
     if (vtbl->unk8a8(obj)) {
-        return self->unk_f4;
+        return self->fCurrentYaw;
     }
-    if (Actor_UseScreenSpaceMovement(*param) && self->unk20 != 5) {
+    if (Actor_UseScreenSpaceMovement(*param) && self->uiID != 5) {
         return 0.0f;
     }
     void* obj2 = *param;

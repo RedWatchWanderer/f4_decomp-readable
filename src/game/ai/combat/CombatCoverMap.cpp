@@ -176,18 +176,18 @@ int ShapeFilter::CombatCoverMap_lambda_e34e79dd_operator_call(ShapeKey* other)
 
 // @f4 0x141003c00
 namespace ns_CombatCoverSegment_CheckOverlap {
-struct TargetStruct
+struct CombatCoverSegment
 {
     uint8_t unk00[0x08];
-    float field_08;
-    float field_0c;
+    float fStart;
+    float fEnd;
 };
 
-extern "C" bool CombatCoverSegment_CheckOverlap(const TargetStruct* self, const TargetStruct* other)
+extern "C" bool CombatCoverSegment_CheckOverlap(const CombatCoverSegment* self, const CombatCoverSegment* other)
 {
-    if (self->field_0c >= other->field_08)
+    if (self->fEnd >= other->fStart)
     {
-        if (other->field_0c >= self->field_08)
+        if (other->fEnd >= self->fStart)
         {
             return true;
         }
@@ -217,20 +217,20 @@ float CombatCoverSegment_CalculateDistance(FloatRange* self, float value)
 
 // @f4 0x141003c60
 namespace ns_CombatCoverSegment_SetData {
-struct Object;
+struct CombatCoverSegment;
 
-struct Object
+struct CombatCoverSegment
 {
-	unsigned __int64 u0;
-	float f8;
-	float fc;
+	unsigned __int64 pCoverLocation;
+	float fStart;
+	float fEnd;
 };
 
-void CombatCoverSegment_SetData(Object* apThis, float afArg1, float afArg2, unsigned __int64 auiArg3)
+void CombatCoverSegment_SetData(CombatCoverSegment* apThis, float afArg1, float afArg2, unsigned __int64 auiArg3)
 {
-	apThis->f8 = afArg1;
-	apThis->fc = afArg2;
-	apThis->u0 = auiArg3;
+	apThis->fStart = afArg1;
+	apThis->fEnd = afArg2;
+	apThis->pCoverLocation = auiArg3;
 }
 }   // namespace ns_CombatCoverSegment_SetData
 
@@ -501,7 +501,7 @@ struct CombatCoverEdge {
     uint8_t pad4C[12];
 };
 
-class LocalCombatCoverReservation {
+class CombatCoverReservation {
     CombatCoverEdge CoverEdge;
     SegArray<CombatCoverSegment> SegmentArray;
 
@@ -510,7 +510,7 @@ public:
     void CombatCoverReservation_FindUnreservedSegment(float afOffset, CombatCoverSegment& arSegment) const;
 };
 
-void LocalCombatCoverReservation::CombatCoverReservation_FindUnreservedSegment(float afOffset, CombatCoverSegment& arSegment) const
+void CombatCoverReservation::CombatCoverReservation_FindUnreservedSegment(float afOffset, CombatCoverSegment& arSegment) const
 {
     uint32_t count = SegmentArray.size();
     int before = count - 1;
@@ -605,25 +605,25 @@ public:
     uint16_t usRightType;
 };
 
-class CombatCoverObject {
+class CombatCoverLocation {
 public:
     void* vtable;
     uint64_t uiRefCount;
-    CombatCoverEdge kCoverEdge;
-    uint32_t pad5c;
-    uint64_t unk60;
-    uint64_t unk68;
+    CombatCoverEdge CoverEdge;
+    uint32_t CoverEdgeSegment_eCoverType;
+    uint64_t CoverEdgeSegment_fOffsetArray;
+    uint64_t CoverEdgeSegment_fLOSOffsetArray;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    uint32_t unka8;
-    uint32_t uiFlags;
+    uint32_t eActorStance;
+    uint32_t Flags;
 };
 
 struct CombatCoverSegment {
-    CombatCoverObject* pCoverObject;
+    CombatCoverLocation* pCoverObject;
     uint64_t uiData;
 };
 
@@ -679,14 +679,14 @@ bool CombatCoverReservation::ValidateCoverEdge()
     if (CombatCoverUtilities::FixCoverEdge(CoverEdge)) {
         for (CombatCoverSegment& segment : SegmentArray) {
             if (segment.pCoverObject) {
-                segment.pCoverObject->kCoverEdge = CoverEdge;
+                segment.pCoverObject->CoverEdge = CoverEdge;
             }
         }
         return true;
     }
     for (CombatCoverSegment& segment : SegmentArray) {
         if (segment.pCoverObject) {
-            segment.pCoverObject->uiFlags |= 0x8000;
+            segment.pCoverObject->Flags |= 0x8000;
         }
     }
     return false;
@@ -816,7 +816,7 @@ CombatCoverMap::CombatCoverMap()
 // @f4 0x141004eb0
 namespace ns_CombatCoverMap_dtor {
 // src: reasoned layout from this function: the owner (the list at +0x10)
-struct ClearedListOwner {
+struct CombatCoverMap {
     uint8_t unk00[0x10];
     uint8_t list[8];   // 10
 };
@@ -827,7 +827,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_CombatCoverMap;                     
 
 // src: the function's name is not known. Runs BSTScatterTableBase_KillTable_CombatCoverReservation_BSContainer (into a local) and BSTScatterTableBase_dtor_CombatCoverReservation on the +0x10 list, then clears
 // BSTSingletonSDMBase_pinstanceS_CombatCoverMap.
-void CombatCoverMap_dtor(ClearedListOwner* owner)
+void CombatCoverMap_dtor(CombatCoverMap* owner)
 {
     void* list = owner->list;
     void* removed;
@@ -855,21 +855,21 @@ struct NiPoint3
 };
 
 // A moving body: where it started, two working vectors and the direction it travels in.
-struct MovingBody
+struct CombatCoverSearchData
 {
     void* vtable;
-    void* owner;
-    void* data;
+    void* OptimalRange;
+    void* MaximumRange;
     NiPoint3 origin;
     NiPoint3 velocity;
-    NiPoint3 extent;
+    NiPoint3 ActorLocation;
     NiPoint3 direction;
 
-    uint32_t CalculateCoverDirection(const MovingBody* other, float t) const;
+    uint32_t CalculateCoverDirection(const CombatCoverSearchData* other, float t) const;
 };
 
 // Returns 1 when other's direction point lies ahead of (or level with) this body at time t, measured along its direction. (0 otherwise)
-uint32_t MovingBody::CalculateCoverDirection(const MovingBody* other, float t) const
+uint32_t CombatCoverSearchData::CalculateCoverDirection(const CombatCoverSearchData* other, float t) const
 {
     NiPoint3 position = direction * t + origin;
     return direction.Dot(other->direction - position) >= 0.0f;
@@ -1694,8 +1694,8 @@ struct HeapArray {
     }
 };
 
-struct ArrayOwner {
-    void* unk00;
+struct CombatCoverReservation {
+    void* CoverEdge_hEdge_pNavMeshInfo;
     void* unk08;
     void* unk10;
     void* unk18;
@@ -1712,7 +1712,7 @@ struct ArrayOwner {
 };
 
 // Destroys the array member at +0x58.
-void ArrayOwner::CombatCoverReservation_dtor()
+void CombatCoverReservation::CombatCoverReservation_dtor()
 {
     array.Destroy();
 }
@@ -1838,8 +1838,8 @@ struct ItemArray : BSTArrayHeapAllocator {
     }
 };
 
-struct ReleasedObject {
-    uint64_t unk00;
+struct CombatCoverReservation {
+    uint64_t CoverEdge_hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
@@ -1850,12 +1850,12 @@ struct ReleasedObject {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    ItemArray array;
+    ItemArray SegmentArray;
 };
 
-ReleasedObject* CombatCoverReservation_scalar_deleting_dtor(ReleasedObject* object, int flags)
+CombatCoverReservation* CombatCoverReservation_scalar_deleting_dtor(CombatCoverReservation* object, int flags)
 {
-    object->array.Destroy();
+    object->SegmentArray.Destroy();
 
     if ((flags & 1) != 0)
     {
@@ -2266,8 +2266,8 @@ namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert {
 // BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert: inserts a 16-byte element at a given index of an engine array.
 // src: RTTI (?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@)
 
-struct ArrayElement {
-    void* first;
+struct CombatCoverSegment {
+    void* pCoverLocation;
     void* second;
 };
 
@@ -2280,14 +2280,14 @@ public:
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
                    void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-bool BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert(ElementArray* array, uint32_t index, const ArrayElement& value)
+bool BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert(ElementArray* array, uint32_t index, const CombatCoverSegment& value)
 {
     void* data = array->allocator.data;
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, index, sizeof(ArrayElement));
+    bool inserted = BSTArrayBase_InsertUninitialized(&array->base, &functor, data, capacity, index, sizeof(CombatCoverSegment));
     if (inserted) {
-        ArrayElement* slot = static_cast<ArrayElement*>(array->allocator.data) + index;
+        CombatCoverSegment* slot = static_cast<CombatCoverSegment*>(array->allocator.data) + index;
         if (slot)
             *slot = value;
     }
@@ -2349,10 +2349,10 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct CombatCoverLocation {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t CoverEdge_hEdge_pNavMeshInfo;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
@@ -2364,21 +2364,21 @@ struct Object {
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t CoverEdgeSegment_fOffsetArray;  // 70
+    uint64_t CoverEdgeSegment_fLOSOffsetArray;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
-    uint32_t unkA0;  // A0
-    uint32_t handle;  // A4
+    uint32_t ThreatLocation_z;  // A0
+    uint32_t hActor;  // A4
 
     Handle CombatCoverLocation_QActor();
 };
 
-Handle Object::CombatCoverLocation_QActor()
+Handle CombatCoverLocation::CombatCoverLocation_QActor()
 {
-    return Handle(handle);
+    return Handle(hActor);
 }
 }   // namespace ns_CombatCoverLocation_QActor
 
@@ -2408,10 +2408,10 @@ void* CombatCoverReservation_QCoverEdge(void* value)
 
 // @f4 0x1410076a0
 namespace ns_CombatCoverLocation_QCoverEdgeSegment {
-struct UnkObject {
+struct CombatCoverLocation {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t CoverEdge_hEdge_pNavMeshInfo;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -2425,7 +2425,7 @@ struct UnkObject {
     uint8_t unk68;
 };
 
-void* CombatCoverLocation_QCoverEdgeSegment(UnkObject* self) {
+void* CombatCoverLocation_QCoverEdgeSegment(CombatCoverLocation* self) {
     return &self->unk68;
 }
 }   // namespace ns_CombatCoverLocation_QCoverEdgeSegment
@@ -2471,47 +2471,47 @@ __int64 CombatCoverSegment_QCoverLocation(const __int64* value)
 
 // @f4 0x1410076d0
 namespace ns_CombatCoverLocation_QCoverOffset {
-struct Self {
+struct CombatCoverLocation {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8;
-    float value;
+    float fCoverOffset;
 };
 
 // src: reasoned - field accessor at offset 0xb0
-float CombatCoverLocation_QCoverOffset(Self* self)
+float CombatCoverLocation_QCoverOffset(CombatCoverLocation* self)
 {
-    return self->value;
+    return self->fCoverOffset;
 }
 }   // namespace ns_CombatCoverLocation_QCoverOffset
 
 // @f4 0x1410076e0
 namespace ns_CombatCoverSearch_QCurrentCoverOffset {
-struct Self {
+struct CombatCoverSearch {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160;
-    float value;
+    float fCurrentCoverOffset;
 };
 
 // src: reasoned - field accessor at offset 0x168
-float CombatCoverSearch_QCurrentCoverOffset(Self* self)
+float CombatCoverSearch_QCurrentCoverOffset(CombatCoverSearch* self)
 {
-    return self->value;
+    return self->fCurrentCoverOffset;
 }
 }   // namespace ns_CombatCoverSearch_QCurrentCoverOffset
 
 // @f4 0x1410076f0
 namespace ns_CombatCoverEdge_QEdgeVector {
-struct UnkObject {
-    uint64_t unk00;
+struct CombatCoverEdge {
+    uint64_t hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint32_t unk38;
+    uint32_t Normal_z;
     uint8_t unk3C;
 };
 
-void* CombatCoverEdge_QEdgeVector(UnkObject* self) {
+void* CombatCoverEdge_QEdgeVector(CombatCoverEdge* self) {
     return &self->unk3C;
 }
 }   // namespace ns_CombatCoverEdge_QEdgeVector
@@ -2540,14 +2540,14 @@ bool CombatCoverData_QFlag(void* self, unsigned short mask) {
 
 // @f4 0x141007720
 namespace ns_CombatCoverSegment_QFree {
-struct Self {
-    void* value;
+struct CombatCoverSegment {
+    void* pCoverLocation;
 };
 
 // src: reasoned — true when the pointer field is null
-bool CombatCoverSegment_QFree(Self* self)
+bool CombatCoverSegment_QFree(CombatCoverSegment* self)
 {
-    return !self->value;
+    return !self->pCoverLocation;
 }
 }   // namespace ns_CombatCoverSegment_QFree
 
@@ -2643,13 +2643,13 @@ unsigned int ShortFlagObject::CombatCoverData_QNarrowCover() const
 
 // @f4 0x1410077a0
 namespace ns_CombatCoverEdgeSegment_QOffset {
-struct Self {
+struct CombatCoverEdgeSegment {
     void* f00;
     float value;
 };
 
 // src: reasoned — indexed float array read
-float CombatCoverEdgeSegment_QOffset(Self* self, unsigned int index)
+float CombatCoverEdgeSegment_QOffset(CombatCoverEdgeSegment* self, unsigned int index)
 {
     return (&self->value)[index];
 }

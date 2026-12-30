@@ -518,13 +518,13 @@ extern "C" void PipboyMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct PipboyMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *PipboyMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::PipboyMenu_scalar_deleting_dtor(unsigned int flag)
+void *PipboyMenu::PipboyMenu_scalar_deleting_dtor(unsigned int flag)
 {
     PipboyMenu_dtor(this);
 

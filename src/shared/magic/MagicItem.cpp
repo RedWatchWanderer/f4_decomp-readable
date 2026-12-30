@@ -149,11 +149,11 @@ public:
     virtual BSContainer::ForEachResult operator()(EffectItem* item);
 };
 extern const char FindNonExcludedDeliveryFunctor_vftable[];
-struct FindSlot { union { unsigned int uiIndex; unsigned __int64 q; }; };
+struct SETTING_VALUE { union { unsigned int uiIndex; unsigned __int64 q; }; };
 class __declspec(novtable) MagicItemFindFunctor : public MagicItemTraversalFunctor {
 public:
-    MagicItemFindFunctor() : r(FindSlot()) { r.uiIndex = 0xFFFFFFFF; uiIndexCount = 0; }
-    FindSlot r;
+    MagicItemFindFunctor() : r(SETTING_VALUE()) { r.uiIndex = 0xFFFFFFFF; uiIndexCount = 0; }
+    SETTING_VALUE r;
     unsigned int uiIndexCount;
 };
 class __declspec(novtable) FindNonExcludedDeliveryFunctor : public MagicItemFindFunctor {
@@ -728,7 +728,7 @@ struct Source {
     uint32_t count;
 };
 
-struct Owner {
+struct MagicItem {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -862,14 +862,14 @@ extern "C" {
     extern uint8_t MemoryManager_Instance_cbuffer[];
     void MemoryManager_UpdateInitState(void* heap, int* state);
     void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-    void TESForm_CopyAllComponents(Owner* owner, Source* source);
-    void MagicItem_RemoveAllEffects(Owner* owner);
+    void TESForm_CopyAllComponents(MagicItem* owner, Source* source);
+    void MagicItem_RemoveAllEffects(MagicItem* owner);
     void* EffectItem_ctor(void* memory, void* element);
-    void MagicItem_AddEffect(Owner* owner, void* item);
+    void MagicItem_AddEffect(MagicItem* owner, void* item);
 }
 
 // src: PC_PDB_2019 0x140077cb0
-void MagicItem_Copy(Owner* owner, Source* source)
+void MagicItem_Copy(MagicItem* owner, Source* source)
 {
     if (source == 0)
         return;
@@ -1057,11 +1057,11 @@ done:
 
 // @f4 0x140078040
 namespace ns_MagicItem_GetAVEffect {
-struct Part { char pad0[0x73]; uint8_t flags; char pad1[0x6c]; void* extra; };
-struct Entry { char pad[0x10]; Part* part; };
+struct EffectSetting { char pad0[0x73]; uint8_t flags; char pad1[0x6c]; void* extra; };
+struct Entry { char pad[0x10]; EffectSetting* part; };
 float EffectItem_GetCost(const void* entry, void* context);   // GetAdjustedNonnegativeAmount
 
-class Owner {
+class MagicItem {
 public:
     virtual void d0();
     virtual void d1();
@@ -1174,34 +1174,34 @@ public:
     char pad[0x98 - 8];
     Entry** entries;
     char pad2[0x8];
-    uint32_t count;
+    uint32_t listOfEffects_iSize;
     char pad3[0xb8 - 0xac];
-    Part* cached;          // 0xb8
-    Part* MagicItem_GetAVEffect();
+    EffectSetting* pAVEffectSetting;          // 0xb8
+    EffectSetting* MagicItem_GetAVEffect();
 };
 
 // Returns the cached part, first picking the entry with the largest adjusted amount (skipping flagged parts and,
 // in mode 2, parts without extra data).
-Part* Owner::MagicItem_GetAVEffect()
+EffectSetting* MagicItem::MagicItem_GetAVEffect()
 {
-    if (!cached)
+    if (!pAVEffectSetting)
     {
         Entry* best = 0;
         int bestAmount = 0x80000000;
         bool mode2 = Mode() == 2;
-        for (uint32_t i = 0; i < count; ++i)
+        for (uint32_t i = 0; i < listOfEffects_iSize; ++i)
         {
             int amount = (int)EffectItem_GetCost(entries[i], 0);
-            Part* p = entries[i]->part;
+            EffectSetting* p = entries[i]->part;
             if (!(p->flags & 1) && amount > bestAmount && (!mode2 || p->extra != 0))
             {
                 best = entries[i];
                 bestAmount = amount;
             }
         }
-        cached = best ? best->part : 0;
+        pAVEffectSetting = best ? best->part : 0;
     }
-    return cached;
+    return pAVEffectSetting;
 }
 }   // namespace ns_MagicItem_GetAVEffect
 
@@ -1407,12 +1407,12 @@ void MagicItem_Unload(ObservedLayout1* typed1)
 
 // @f4 0x1400783c0
 namespace ns_MagicItem_ForAllPreloadables {
-struct ModelName {
-  const char *text;
+struct BSFixedString {
+  const char *pData;
 };
 struct TESModel {
   void *methods;
-  ModelName path;
+  BSFixedString path;
 };
 struct ArtBase {
   char formAndKeywords[0x88];
@@ -1426,17 +1426,17 @@ struct AssociatedForm {
   char header[0x1a];
   unsigned char type;
   char boundState[0x65];
-  ModelName path;
+  BSFixedString path;
 };
 struct ReferenceEffect {
   char form[0x20];
   BGSArtObject *art;
 };
-struct DualCastData {
+struct BGSDualCastData {
   char form[0x68];
-  BoundModel *projectile;
+  BoundModel *Data_pProjectile;
   BoundModel *explosion;
-  void *effectShader;
+  void *Data_pEffectShader;
   BGSArtObject *hitArt;
 };
 class ActorValueInfo;
@@ -1457,7 +1457,7 @@ struct EffectSetting {
   BGSArtObject *hitArt;
   BGSImpactDataSet* impact;
   float skillMultiplier;
-  DualCastData *dualCast;
+  BGSDualCastData *dualCast;
   float dualScale;
   BGSArtObject *enchantArt;
   ReferenceEffect *hitVisuals;
@@ -1483,15 +1483,15 @@ struct MagicItem {
   size_t capacity;
   unsigned count;
 };
-struct ModelVisitor {
+struct PreloadableVisitor {
   virtual void visit(TESModel *) = 0;
   virtual void visitForm(AssociatedForm *) = 0;
 };
 extern EffectSetting *MagicItem_GetAVEffect(MagicItem *);
 extern bool MagicItem_HasAreaEffect(MagicItem *);
-extern unsigned BSFixedString_QLength(const ModelName *);
+extern unsigned BSFixedString_QLength(const BSFixedString *);
 extern int EffectArchetypes_GetAssociatedFormType(int);
-void MagicItem_ForAllPreloadables(MagicItem *magic, ModelVisitor *visitor) {
+void MagicItem_ForAllPreloadables(MagicItem *magic, PreloadableVisitor *visitor) {
   EffectSetting *main = MagicItem_GetAVEffect(magic);
   unsigned type = magic->methods->getSpellType(magic);
   bool restricted = type == 1 || type == 4 || type == 10;
@@ -1508,8 +1508,8 @@ void MagicItem_ForAllPreloadables(MagicItem *magic, ModelVisitor *visitor) {
       if (explosion && main->explosion)
         visitor->visit(main->explosion);
       if (main->dualCast) {
-        if (aimed && main->dualCast->projectile)
-          visitor->visit(main->dualCast->projectile);
+        if (aimed && main->dualCast->Data_pProjectile)
+          visitor->visit(main->dualCast->Data_pProjectile);
         if (explosion && main->dualCast->explosion)
           visitor->visit(main->dualCast->explosion);
         if (main->dualCast->hitArt &&
@@ -1579,21 +1579,21 @@ struct Block64 {  // src: reasoned
     uint64_t u0, u1, u2, u3, u4, u5, u6, u7;
 };
 
-struct OwnerObj {  // src: reasoned
+struct MagicItem {  // src: reasoned
     Block64 blk00;
     Block64 blk40;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t pKeywordsA;
     uint64_t unk90;
     ItemArray items;
-    uint32_t unkB0;
+    uint32_t iHostileCount;
     uint32_t unkB4;
-    uint64_t unkB8;
+    uint64_t pAVEffectSetting;
 
     void MagicItem_AddEffect(void* item);  // src: reasoned
 };
 
-void OwnerObj::MagicItem_AddEffect(void* item) {
+void MagicItem::MagicItem_AddEffect(void* item) {
     if (!item) {
         return;
     }
@@ -1613,9 +1613,9 @@ void OwnerObj::MagicItem_AddEffect(void* item) {
         }
     }
     if (EffectItem_IsHostile(item)) {
-        ++unkB0;
+        ++iHostileCount;
     }
-    unkB8 = 0;
+    pAVEffectSetting = 0;
 }
 }   // namespace ns_MagicItem_AddEffect
 
@@ -1732,34 +1732,34 @@ bool MagicItem::HasEffectItem(EffectItem* effect)
 
 // @f4 0x140078970
 namespace ns_MagicItem_HasEffect_EffectSetting {
-struct Obj {
+struct EffectSetting {
     char unk00[0x73];
     uint8_t flags;
 };
 
 struct Entry {
     char unk00[0x10];
-    Obj* obj;
+    EffectSetting* obj;
 };
 
-class Owner {
+class MagicItem {
 public:
     char unk00[0x98];
-    Entry** entries;
+    Entry** listOfEffects_pBuffer;
     char unkA0[8];
-    uint32_t count;
+    uint32_t listOfEffects_iSize;
 
     // src: named from layout; searches the array for the given object
-    bool MagicItem_HasEffect_EffectSetting(Obj* a2);
+    bool MagicItem_HasEffect_EffectSetting(EffectSetting* a2);
 };
 
-bool Owner::MagicItem_HasEffect_EffectSetting(Obj* self) {
+bool MagicItem::MagicItem_HasEffect_EffectSetting(EffectSetting* self) {
     bool found = false;
-    uint32_t n = count;
+    uint32_t n = listOfEffects_iSize;
     for (uint32_t i = 0; i < n && !found; ++i) {
-        Entry* e = entries[i];
+        Entry* e = listOfEffects_pBuffer[i];
         if (e) {
-            Obj* o = e->obj;
+            EffectSetting* o = e->obj;
             if (o == self && !(o->flags & 1))
                 found = true;
         }
@@ -1894,11 +1894,11 @@ bool MagicItem::HasAreaEffect()
 namespace ns_MagicItem_HasActorValueEffect {
 extern "C" bool EffectArchetypes_IsFlagSet(uint32_t a, int b);
 
-struct Cls {
+struct MagicItem {
     uint8_t unk00[0x98];
-    void** unk98;
+    void** listOfEffects_pBuffer;
     uint8_t unk_a0[8];
-    uint32_t unk_a8;
+    uint32_t listOfEffects_iSize;
 };
 
 struct Sub {
@@ -1915,17 +1915,17 @@ struct Inner {
     void* unk_f8;
 };
 
-extern "C" bool MagicItem_HasActorValueEffect(Cls* self, void* target)
+extern "C" bool MagicItem_HasActorValueEffect(MagicItem* self, void* target)
 {
     uint32_t i = 0;
-    if (self->unk_a8 > 0) {
+    if (self->listOfEffects_iSize > 0) {
         do {
-            void** arr = self->unk98;
+            void** arr = self->listOfEffects_pBuffer;
             Sub* sub = static_cast<Sub*>(arr[i]);
             if (sub != nullptr) {
                 Inner* inner = reinterpret_cast<Inner*>(sub->unk10);
                 if (EffectArchetypes_IsFlagSet(*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(inner) + 0xd0), 2)) {
-                    void** arr2 = self->unk98;
+                    void** arr2 = self->listOfEffects_pBuffer;
                     Sub* sub2 = static_cast<Sub*>(arr2[i]);
                     Inner* inner2 = reinterpret_cast<Inner*>(sub2->unk10);
                     if ((inner2->unk73 & 1) == 0) {
@@ -1936,7 +1936,7 @@ extern "C" bool MagicItem_HasActorValueEffect(Cls* self, void* target)
                 }
             }
             ++i;
-        } while (i < self->unk_a8);
+        } while (i < self->listOfEffects_iSize);
     }
     return false;
 }
@@ -2051,7 +2051,7 @@ namespace ns_MagicItem_GetCost {
 class TESForm;
 
 // The per-effect mist flags that live in the setting's flag dword.
-struct EffectSettingFlags
+struct EffectSettingData
 {
     unsigned int b0 : 1;
     unsigned int b1 : 1;
@@ -2104,7 +2104,7 @@ public:
     uint64_t unk58;
     uint64_t pFilterValidationFunction;
     uint64_t pFilterValidationItem;
-    EffectSettingFlags flags;  // 0x70
+    EffectSettingData flags;  // 0x70
 };
 
 
@@ -2403,9 +2403,9 @@ bool MagicItem_IsTwoHanded()
 
 // @f4 0x1400793b0
 namespace ns_MagicItem_Traverse {
-struct Object;
+struct MagicItem;
 
-struct Object
+struct MagicItem
 {
     uint8_t pad0[0x98];
     unsigned char m98; // +0x98
@@ -2413,7 +2413,7 @@ struct Object
 
 void BSTArray_ForEach_EffectItem(void*);
 
-void MagicItem_Traverse(Object* apArg1)
+void MagicItem_Traverse(MagicItem* apArg1)
 {
     BSTArray_ForEach_EffectItem(&apArg1->m98);
 }
@@ -3046,7 +3046,7 @@ extern const void* const BSModelDB_QueuedHandles_vftable_QueuedFile[];
 extern const void* const BSModelDB_QueuedHandles_vftable_BSResource[];
 
 // Stand-in for BSModelDB::QueuedHandles.
-struct LocalQueuedHandles {
+struct QueuedHandles {
     const void* const* vftable;        // 00
     char pad08[0x58];
     const void* const* secondVftable;  // 60
@@ -3055,24 +3055,24 @@ struct LocalQueuedHandles {
     char pad8c[0x34];
     BSTArrayBase handles;              // C0
     char padC4[4];
-    int32_t current;                   // C8
+    int32_t BusyList;                   // C8
 
-    LocalQueuedHandles* BSModelDB_QueuedHandles_ctor();
+    QueuedHandles* BSModelDB_QueuedHandles_ctor();
 };
 // Base class constructor.
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(LocalQueuedHandles* object);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(QueuedHandles* object);
 // BSTArrayBase constructor.
 void BSTArrayBase_ctor(BSTArrayBase* array);
 
 // src: RTTI - BSModelDB::QueuedHandles constructor.
-LocalQueuedHandles* LocalQueuedHandles::BSModelDB_QueuedHandles_ctor()
+QueuedHandles* QueuedHandles::BSModelDB_QueuedHandles_ctor()
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(this);
     vftable = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
     secondVftable = BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
     queueCapacity = 0x80000000;
     BSTArrayBase_ctor(&handles);
-    current = -1;
+    BusyList = -1;
     vftable = BSModelDB_QueuedHandles_vftable_QueuedFile;
     secondVftable = BSModelDB_QueuedHandles_vftable_BSResource;
     return this;
@@ -3083,7 +3083,7 @@ LocalQueuedHandles* LocalQueuedHandles::BSModelDB_QueuedHandles_ctor()
 namespace ns_QueuedMagicItem_ctor {
 struct QueuedMagicItem;
 struct EffectSetting;
-struct Object3;
+struct BGSProjectile;
 
 struct QueuedMagicItem
 {
@@ -3106,10 +3106,10 @@ struct QueuedMagicItem
 struct EffectSetting
 {
     uint8_t pad0[0xe0];
-    Object3* data_pProjectileBase; // +0xe0
+    BGSProjectile* data_pProjectileBase; // +0xe0
 };
 
-struct Object3
+struct BGSProjectile
 {
     uint8_t pad0[0x78];
     unsigned char m78; // +0x78
@@ -3167,16 +3167,16 @@ void* QueuedMagicItem_ctor(QueuedMagicItem* apThis, void* apMagicItem, EffectSet
 namespace ns_TESModelDB_TESQueuedHandles_ctor {
 // TESModelDB::TESQueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2> (primary vtable at +0,
 // BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
-struct TESModelDB_TESQueuedHandles {
+struct TESQueuedHandles {
     const void* const* vtable;
     uint8_t unk08[0x58];
     const void* const* postFlushNotifyVtable;
     uint8_t unk68[0x20];
     volatile uint32_t queueState;  // shared with the loader threads
     uint8_t unk8c[0x34];
-    uint32_t queueSize;
+    uint32_t HandlesA_iSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    int32_t BusyList;
 };
 
 // vtables of the collection base and of TESModelDB::TESQueuedHandles (primary, PostFlushNotify) (src: RTTI)
@@ -3185,19 +3185,19 @@ extern const void* const BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB[]
 extern const void* const TESModelDB_TESQueuedHandles_vftable_QueuedFile[];
 extern const void* const TESModelDB_TESQueuedHandles_vftable_BSResource[];
 // base-class constructor
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(TESModelDB_TESQueuedHandles* collection, void* arg1, void* arg2, bool arg3);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(TESQueuedHandles* collection, void* arg1, void* arg2, bool arg3);
 // BSTArrayBase constructor
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of TESModelDB::TESQueuedHandles (BSQueuedResourceCollection constructor inlined)
-TESModelDB_TESQueuedHandles* ConstructTESModelDB_TESQueuedHandles(TESModelDB_TESQueuedHandles* handles, void* aePriority, void* apParent)
+TESQueuedHandles* ConstructTESModelDB_TESQueuedHandles(TESQueuedHandles* handles, void* aePriority, void* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, true);
     handles->vtable = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
     handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
     handles->queueState = 0x80000000;
-    BSTArrayBase_ctor(&handles->queueSize);
-    handles->unkc8 = -1;
+    BSTArrayBase_ctor(&handles->HandlesA_iSize);
+    handles->BusyList = -1;
     handles->vtable = TESModelDB_TESQueuedHandles_vftable_QueuedFile;
     handles->postFlushNotifyVtable = TESModelDB_TESQueuedHandles_vftable_BSResource;
     return handles;
@@ -4064,13 +4064,13 @@ extern "C" void* TESModelDB_TESQueuedHandles_vftable_BSResource;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct TESQueuedHandles {
+struct TESModelAndAnimationHandles {
     void* vtable;
     uint64_t unk08[11];
     void* vtable60;
 };
 
-extern "C" TESQueuedHandles* AnimationSystemUtils_TESModelAndAnimationHandles_scalar_deleting_dtor(TESQueuedHandles* self, uint32_t flags)
+extern "C" TESModelAndAnimationHandles* AnimationSystemUtils_TESModelAndAnimationHandles_scalar_deleting_dtor(TESModelAndAnimationHandles* self, uint32_t flags)
 {
     self->vtable = &TESModelDB_TESQueuedHandles_vftable_QueuedFile;
     self->vtable60 = &TESModelDB_TESQueuedHandles_vftable_BSResource;
@@ -4386,8 +4386,8 @@ uint32_t MagicItem_GetCostOverride(VirtualObject* object)
 // @f4 0x14007b3e0
 namespace ns_EffectSetting_IsSummonCreatureEffect {
 extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t id);
-struct S { char pad[0xd0]; uint32_t f0d0; };
-bool EffectSetting_IsSummonCreatureEffect(S* self) { return EffectArchetypes_GetAssociatedFormType(self->f0d0) == 0x2d; }
+struct EffectSetting { char pad[0xd0]; uint32_t f0d0; };
+bool EffectSetting_IsSummonCreatureEffect(EffectSetting* self) { return EffectArchetypes_GetAssociatedFormType(self->f0d0) == 0x2d; }
 }   // namespace ns_EffectSetting_IsSummonCreatureEffect
 
 // @f4 0x14007b400
@@ -4521,25 +4521,25 @@ void* Cls::BSTSmallArrayHeapAllocator_48_QBuffer()
 
 // @f4 0x14007b4f0
 namespace ns_EffectSetting_QCastingArt {
-struct Obj {
+struct EffectSetting {
     char m_pad_0x0[0x100];
-    void* m_value;
+    void* data_pCastingArt;
 };
 
-void* EffectSetting_QCastingArt(Obj* self) { return self->m_value; }
+void* EffectSetting_QCastingArt(EffectSetting* self) { return self->data_pCastingArt; }
 }   // namespace ns_EffectSetting_QCastingArt
 
 // @f4 0x14007b500
 namespace ns_MagicItem_Data_QCostOverride {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
-    int value;
+struct Data {
+    int iCostOverride;
 };
 
 // Returns the object's leading value field.
-int MagicItem_Data_QCostOverride(Owner* self)
+int MagicItem_Data_QCostOverride(Data* self)
 {
-    return self->value;
+    return self->iCostOverride;
 }
 }   // namespace ns_MagicItem_Data_QCostOverride
 
@@ -4564,47 +4564,47 @@ int PreloadCountVisitor_QCount(int* object)
 // @f4 0x14007b530
 namespace ns_LongestDurationFunctor_QDuration {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct LongestDurationFunctor {
     uint8_t unknown0[8];
-    int value;
+    int result_i;
 };
 
 // Reads the value through argument 1.
-int LongestDurationFunctor_QDuration(Owner* p) { return p->value; }
+int LongestDurationFunctor_QDuration(LongestDurationFunctor* p) { return p->result_i; }
 }   // namespace ns_LongestDurationFunctor_QDuration
 
 // @f4 0x14007b540
 namespace ns_MagicItem_QEffect {
 // MagicItem_QEffect: returns entry a_index of the pointer array whose data is at +0x98.
 // src: reasoned (name unknown)
-struct Object {
+struct MagicItem {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t ObjectTemplate_ItemA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t PreviewTransform_pTransform;  // 58
+    uint64_t SoundTagComponent;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t strFullName;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
+    uint64_t pKeywordsA;  // 88
     uint64_t unk90;  // 90
-    void**   data;  // 98
+    void**   listOfEffects_pBuffer;  // 98
 
     void* MagicItem_QEffect(uint32_t a_index);
 };
 
-void* Object::MagicItem_QEffect(uint32_t a_index)
+void* MagicItem::MagicItem_QEffect(uint32_t a_index)
 {
-    return data[a_index];
+    return listOfEffects_pBuffer[a_index];
 }
 }   // namespace ns_MagicItem_QEffect
 
@@ -4617,56 +4617,56 @@ bool DwordAt8BelowWithFFFFFFFF(const uint32_t* fields) {
 // @f4 0x14007b560
 namespace ns_MagicItemFindFunctor_QFoundIndex {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct MagicItemFindFunctor {
     uint8_t unknown0[8];
-    int value;
+    int result_i;
 };
 
 // Reads the value through argument 1.
-int MagicItemFindFunctor_QFoundIndex(Owner* p) { return p->value; }
+int MagicItemFindFunctor_QFoundIndex(MagicItemFindFunctor* p) { return p->result_i; }
 }   // namespace ns_MagicItemFindFunctor_QFoundIndex
 
 // @f4 0x14007b570
 namespace ns_MagicItemTraversalFunctor_QIntResult {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct MagicItemTraversalFunctor {
     uint8_t unknown0[8];
-    int value;
+    int result_i;
 };
 
 // Reads the value through argument 1.
-int MagicItemTraversalFunctor_QIntResult(Owner* p) { return p->value; }
+int MagicItemTraversalFunctor_QIntResult(MagicItemTraversalFunctor* p) { return p->result_i; }
 }   // namespace ns_MagicItemTraversalFunctor_QIntResult
 
 // @f4 0x14007b580
 namespace ns_MagicItemTraversalFunctor_QUIntResult {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct MagicItemTraversalFunctor {
     uint8_t unknown0[8];
-    int value;
+    int result_i;
 };
 
 // Reads the value through argument 1.
-int MagicItemTraversalFunctor_QUIntResult(Owner* p) { return p->value; }
+int MagicItemTraversalFunctor_QUIntResult(MagicItemTraversalFunctor* p) { return p->result_i; }
 }   // namespace ns_MagicItemTraversalFunctor_QUIntResult
 
 // @f4 0x14007b590
 namespace ns_BSTSmartPointerGamebryoRefCount_QueuedFile_Release {
 // A reference-counted object with a virtual destructor; the count is at +0x30.
-struct CountedObject
+struct QueuedFile
 {
-	virtual ~CountedObject();
+	virtual ~QueuedFile();
 
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
+	void* iKey;
+	void* pLeft;
+	void* pRight;
+	void* ppRoot;
+	void* uiParentAndBlack;
 	volatile long m_refCount;
 };
 
 // Drops one reference to the object and destroys it when that was the last one.
-void BSTSmartPointerGamebryoRefCount_QueuedFile_Release(CountedObject* a_object)
+void BSTSmartPointerGamebryoRefCount_QueuedFile_Release(QueuedFile* a_object)
 {
 	if (a_object && _InterlockedDecrement(&a_object->m_refCount) == 0)
 		delete a_object;
@@ -4708,15 +4708,15 @@ void EffectItemPtrArray::BSTArray_EffectItem_BSTArrayHeapAllocator_RemoveFast(ui
 // @f4 0x14007b680
 namespace ns_PreloadCountVisitor_VisitModel {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct PreloadCountVisitor {
     uint8_t unknown0[8];
-    int count;
+    int uiCount;
 };
 
 // Advances the object's counter.
-void PreloadCountVisitor_VisitModel(Owner* p)
+void PreloadCountVisitor_VisitModel(PreloadCountVisitor* p)
 {
-    p->count++;
+    p->uiCount++;
 }
 }   // namespace ns_PreloadCountVisitor_VisitModel
 
@@ -4745,15 +4745,15 @@ Manager** BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(Man
 void TESModelDB_TESQueuedHandles_AddRequest(Manager* a_manager, HandledObject* a_object, RequestOptions* a_options);
 
 // Hands an object to the manager reached through the owner's source, with fixed options.
-struct RequestOwner
+struct PreloadModelsVisitor
 {
 	void* unk00;
-	ManagerSource* m_source;
+	ManagerSource* pQueued;
 
 	void PreloadModelsVisitor_VisitModel(HandledObject* a_object);
 };
 
-void RequestOwner::PreloadModelsVisitor_VisitModel(HandledObject* a_object)
+void PreloadModelsVisitor::PreloadModelsVisitor_VisitModel(HandledObject* a_object)
 {
 	if (a_object)
 	{
@@ -4766,7 +4766,7 @@ void RequestOwner::PreloadModelsVisitor_VisitModel(HandledObject* a_object)
 		options.m_switch3 = 1;
 		options.m_switch4 = 0;
 		options.m_switch5 = 1;
-		TESModelDB_TESQueuedHandles_AddRequest(*BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(m_source), a_object, &options);
+		TESModelDB_TESQueuedHandles_AddRequest(*BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(pQueued), a_object, &options);
 	}
 }
 }   // namespace ns_PreloadModelsVisitor_VisitModel

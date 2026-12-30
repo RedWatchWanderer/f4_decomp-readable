@@ -400,34 +400,34 @@ struct hkLifoAllocator {
     }
 };
 
-struct Element {
+struct hkbGeneratorOutput {
     char bytes[0x10];
 };
 
 // src: PC_PDB_2019 0x141743c70 (hkDeallocateStack<hkbGeneratorOutput>)
 // Frees a stack (LIFO) allocation of n elements: pops it when it is the top block, otherwise the slow path.
-void hkDeallocateStack_hkbGeneratorOutput_hkbBehaviorGraph_3(Element* ptr, int n)
+void hkDeallocateStack_hkbGeneratorOutput_hkbBehaviorGraph_3(hkbGeneratorOutput* ptr, int n)
 {
-    int numBytes = (n * (int)sizeof(Element) + 127) & ~127;
+    int numBytes = (n * (int)sizeof(hkbGeneratorOutput) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hkbGeneratorOutput_hkbBehaviorGraph_3
 
 // @f4 0x141743ce0
 namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_1 {
-struct Object;
+struct hkbBehaviorGraph;
 struct Object2;
 struct Object3;
-struct Object4;
+struct hkbContext;
 struct Object5;
 struct Object6;
 struct Object7;
 struct Object8;
 
-struct Object
+struct hkbBehaviorGraph
 {
     uint8_t pad0[0xe0];
-    Object2* me0;
+    Object2* m_activeNodes;
 };
 
 struct Object2
@@ -445,11 +445,11 @@ struct Object3
     int8_t m3c;
 };
 
-struct Object4
+struct hkbContext
 {
-    void* m0;
+    void* m_character;
     uint8_t pad8[0x8];
-    void* m10;
+    void* m_behavior;
 };
 
 struct Object5
@@ -513,23 +513,23 @@ void hkStringPtr_ctor(void*);
 void hkStringPtr_dtor(void*);
 void* hkbGeneratorSyncInfo_ctor(void*);
 
-void hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_1(Object* apArg1, Object4* apArg2)
+void hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_1(hkbBehaviorGraph* apArg1, hkbContext* apArg2)
 {
     __int64 errorString;
     hkStringPtr_ctor(&errorString);
-    int count = apArg1->me0->m8;
+    int count = apArg1->m_activeNodes->m8;
     int index = 0;
     if (count > 0)
     {
         do
         {
-            Object3* node = (Object3*)((void**)apArg1->me0->m0)[index];
+            Object3* node = (Object3*)((void**)apArg1->m_activeNodes->m0)[index];
             if (((uint8_t)(((uint32_t)node->m3c) >> 1) & 1) != 0)
             {
                 Object5* clone = node->m8;
-                if (clone->vf13(apArg2->m0, &errorString) != 0)
+                if (clone->vf13(apArg2->m_character, &errorString) != 0)
                 {
-                    apArg2->m10 = node->m10;
+                    apArg2->m_behavior = node->m10;
                     clone->vf25(apArg2);
                 }
                 else

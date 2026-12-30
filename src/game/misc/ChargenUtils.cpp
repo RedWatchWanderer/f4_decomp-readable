@@ -374,39 +374,39 @@ extern "C" float BSRandom_FloatNeg1To1();
 extern "C" void TESNPC_SetBodyMorphRegionValue(void* self, uint32_t a, float b);
 extern "C" void BGSChargenUtils_RandomizeFacialBoneRegions(void* self);
 
-struct Cls {
+struct BGSChargenUtils {
     uint8_t unk00[0x60];
-    void* unk60;
+    void* pTargetNPC;
     uint8_t unk68[0x516 - 0x68];
-    uint8_t unk516;
+    uint8_t bNeedsBodyUpdate;
 };
 
-extern "C" void BGSChargenUtils_RandomizeAll(Cls* self)
+extern "C" void BGSChargenUtils_RandomizeAll(BGSChargenUtils* self)
 {
     BGSChargenUtils_RandomizeHead(self);
     uint32_t i = 0;
     do {
         float f = BSRandom_FloatNeg1To1();
-        void* p = self->unk60;
+        void* p = self->pTargetNPC;
         TESNPC_SetBodyMorphRegionValue(p, i, f);
-        void* p2 = self->unk60;
+        void* p2 = self->pTargetNPC;
         void** vtbl = *reinterpret_cast<void***>(p2);
         reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x0d])(p2, 0x4000);
         ++i;
-        self->unk516 = 1;
+        self->bNeedsBodyUpdate = 1;
     } while (i < 5);
 
-    void* p3 = self->unk60;
+    void* p3 = self->pTargetNPC;
     void** vtbl3 = *reinterpret_cast<void***>(p3);
     reinterpret_cast<void(*)(void*, uint32_t)>(vtbl3[0x0d])(p3, 0x4000);
 
     BGSChargenUtils_RandomizeFacialBoneRegions(self);
 
-    void* p4 = self->unk60;
+    void* p4 = self->pTargetNPC;
     void** vtbl4 = *reinterpret_cast<void***>(p4);
     reinterpret_cast<void(*)(void*, uint32_t)>(vtbl4[0x0d])(p4, 0x800);
 
-    void* p5 = self->unk60;
+    void* p5 = self->pTargetNPC;
     void** vtbl5 = *reinterpret_cast<void***>(p5);
     reinterpret_cast<void(*)(void*, uint32_t)>(vtbl5[0x0d])(p5, 0x4000);
 }
@@ -418,31 +418,31 @@ extern "C" void BGSChargenUtils_ResetHead(void* self);
 extern "C" void TESNPC_SetBodyMorphRegionValue(void* self, uint32_t index, float value);
 extern "C" void BGSChargenUtils_ResetFacialBoneRegions(void* self);
 
-struct Cls {
+struct BGSChargenUtils {
     uint8_t unk00[0x60];
-    void* unk60;
+    void* pTargetNPC;
     uint8_t unk68[0x516 - 0x68];
-    uint8_t unk516;
+    uint8_t bNeedsBodyUpdate;
 };
 
-extern "C" void BGSChargenUtils_ResetAll(Cls* self)
+extern "C" void BGSChargenUtils_ResetAll(BGSChargenUtils* self)
 {
     BGSChargenUtils_ResetHead(self);
     uint32_t i = 0;
     do {
-        void* p = self->unk60;
+        void* p = self->pTargetNPC;
         TESNPC_SetBodyMorphRegionValue(p, i, 0.0f);
-        void* q = self->unk60;
+        void* q = self->pTargetNPC;
         void** vtbl = *reinterpret_cast<void***>(q);
         reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x0d])(q, 0x4000);
         ++i;
-        self->unk516 = 1;
+        self->bNeedsBodyUpdate = 1;
     } while (i < 5);
     BGSChargenUtils_ResetFacialBoneRegions(self);
-    void* r = self->unk60;
+    void* r = self->pTargetNPC;
     void** vtbl2 = *reinterpret_cast<void***>(r);
     reinterpret_cast<void(*)(void*, uint32_t)>(vtbl2[0x0d])(r, 0x800);
-    void* s = self->unk60;
+    void* s = self->pTargetNPC;
     void** vtbl3 = *reinterpret_cast<void***>(s);
     reinterpret_cast<void(*)(void*, uint32_t)>(vtbl3[0x0d])(s, 0x4000);
 }
@@ -459,16 +459,16 @@ struct List
     uint32_t count;
 };
 
-struct Object
+struct BGSChargenUtils
 {
     uint8_t unknown000[0x58];
-    void* field058;
+    void* rTargetActor;
     uint8_t unknown060[0x10];
-    List* list070;
+    List* pCharacterPresetsA;
     uint8_t unknown078[0x498];
-    uint32_t field510;
+    uint32_t uiLastCharacterPreset;
     uint8_t unknown514[4];
-    uint8_t field518;
+    uint8_t bNeedsFullUpdate;
 };
 
 struct Global
@@ -479,14 +479,14 @@ struct Global
 
 extern "C" Global* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
-void BGSChargenUtils_CopyFromCharacterPreset(Object* object, uint32_t index)
+void BGSChargenUtils_CopyFromCharacterPreset(BGSChargenUtils* object, uint32_t index)
 {
-    List* list = object->list070;
+    List* list = object->pCharacterPresetsA;
     int result;
     if (list != NULL && index < list->count)
     {
         void* entry = list->entries[index];
-        if (entry != NULL && CopyNPCFaceDataToActor(object->field058, entry))
+        if (entry != NULL && CopyNPCFaceDataToActor(object->rTargetActor, entry))
             result = 1;
         else
             result = 0;
@@ -494,21 +494,21 @@ void BGSChargenUtils_CopyFromCharacterPreset(Object* object, uint32_t index)
     else
         result = 0;
 
-    object->field510 = index;
-    object->field518 = (uint8_t)result;
+    object->uiLastCharacterPreset = index;
+    object->bNeedsFullUpdate = (uint8_t)result;
     BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->field349c = index;
 }
 }   // namespace ns_BGSChargenUtils_CopyFromCharacterPreset
 
 // @f4 0x140cacdb0
 namespace ns_BGSChargenUtils_CopyToActor {
-struct Obj {
+struct BGSChargenUtils {
     char m_pad_0[0x60];
-    void* m_v;
+    void* pTargetNPC;
 };
 
 extern "C" void CopyNPCFaceDataToActor(unsigned __int64, void*);
-void BGSChargenUtils_CopyToActor(Obj* self, unsigned __int64 a) { CopyNPCFaceDataToActor(a, self->m_v); }
+void BGSChargenUtils_CopyToActor(BGSChargenUtils* self, unsigned __int64 a) { CopyNPCFaceDataToActor(a, self->pTargetNPC); }
 }   // namespace ns_BGSChargenUtils_CopyToActor
 
 // @f4 0x140cacdd0
@@ -547,108 +547,108 @@ void BGSChargenUtils_CopyToNPC(uint64_t self, uint64_t arCopyTo)
 // @f4 0x140cace40
 namespace ns_BGSChargenUtils_GetWeight {
 
-struct Inner {
+struct TESNPC {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t ObjectTemplate_ItemA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t PreviewTransform_pTransform;  // 58
+    uint64_t SoundTagComponent;  // 60
     uint64_t unk68;  // 68
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pDeathItem;  // 88
+    uint64_t pVoiceType;  // 90
+    uint64_t pBaseTemplateForm;  // 98
+    uint64_t ppTemplateFormA;  // A0
+    uint64_t pLegendChance;  // A8
+    uint64_t pLegendTemplate;  // B0
+    uint64_t FactionsA_pBuffer;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
+    uint64_t pContainerObjectsA;  // D8
     uint64_t unkE0;  // E0
     uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
+    uint64_t pSpellData;  // F0
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t AIPackList_listPackages_m_item;  // 110
+    uint64_t AIPackList_listPackages_m_pkNext;  // 118
     uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
+    uint64_t strFullName;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
+    uint64_t pData;  // 140
     uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
+    uint64_t pFormSkin;  // 150
     uint64_t unk158;  // 158
     uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
+    uint64_t pKeywordsA;  // 168
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
+    uint64_t spAttackDataMap;  // 180
     uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
+    uint64_t pPerksA;  // 190
     uint64_t unk198;  // 198
     uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
+    uint64_t pProperties;  // 1A8
     uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
+    uint64_t pFormRace;  // 1B8
     uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
+    uint64_t pSpectatorOverRidePackList;  // 1C8
+    uint64_t pObserveCorpseOverRidePackList;  // 1D0
+    uint64_t pGuardWarnOverRidePackList;  // 1D8
+    uint64_t pEnterCombatOverRidePackList;  // 1E0
+    uint64_t pFollowerCommandPackList;  // 1E8
+    uint64_t pElevatorOverRidePackList;  // 1F0
     uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
+    uint64_t pForcedType;  // 200
     uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
+    uint64_t pTerminal;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t AttachParents_pArray;  // 228
     uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
+    uint64_t data;  // 238
+    uint64_t pCl;  // 240
+    uint64_t pHeadRelatedData;  // 248
+    uint64_t pGiftFilter;  // 250
+    uint64_t pCombatStyle;  // 258
     uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
+    uint64_t pOriginalRace;  // 268
+    uint64_t pFaceNPC;  // 270
     Part part;  // 278
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct BGSChargenUtils {
+    uint64_t mLock;  // 00
+    uint64_t pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    Inner* inner;  // 60
+    uint64_t rTargetActor;  // 58
+    TESNPC* inner;  // 60
 
     Part* BGSChargenUtils_GetWeight();
 };
 
-Part* Object::BGSChargenUtils_GetWeight()
+Part* BGSChargenUtils::BGSChargenUtils_GetWeight()
 {
     return &inner->part;
 }
@@ -674,31 +674,31 @@ void BGSChargenUtils_SetWeight(char* self)
 namespace ns_BGSChargenUtils_GetBodyMorphRegionValue {
 // BGSChargenUtils_GetBodyMorphRegionValue: passes the call on to the object held at +0x60.
 // src: reasoned (name unknown)
-struct Inner {
+struct TESNPC {
     uint64_t unk00;  // 00
 
     void TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph();
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct BGSChargenUtils {
+    uint64_t mLock;  // 00
+    uint64_t pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    Inner* inner;  // 60
+    uint64_t rTargetActor;  // 58
+    TESNPC* inner;  // 60
 
     void BGSChargenUtils_GetBodyMorphRegionValue();
 };
 
-void Object::BGSChargenUtils_GetBodyMorphRegionValue()
+void BGSChargenUtils::BGSChargenUtils_GetBodyMorphRegionValue()
 {
     inner->TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph();
 }
@@ -906,18 +906,18 @@ void ControlOwner::BGSChargenUtils_SetBodyMorphRegionValue()
 
 // @f4 0x140cad3b0
 namespace ns_BGSChargenUtils_ResetBodyMorphRegions {
-struct Object;
-class Type1_60;
+struct BGSChargenUtils;
+class TESNPC;
 
-struct Object
+struct BGSChargenUtils
 {
 	char pad00[0x60];
-	Type1_60* p60;
+	TESNPC* pTargetNPC;
 	char pad68[0x4ae];
-	unsigned char u516;
+	unsigned char bNeedsBodyUpdate;
 };
 
-class Type1_60
+class TESNPC
 {
 
 public:
@@ -937,17 +937,17 @@ public:
 	virtual void V13(unsigned int);
 };
 
-void TESNPC_SetBodyMorphRegionValue(Type1_60*, unsigned int, float);
+void TESNPC_SetBodyMorphRegionValue(TESNPC*, unsigned int, float);
 
-void BGSChargenUtils_ResetBodyMorphRegions(Object* apThis)
+void BGSChargenUtils_ResetBodyMorphRegions(BGSChargenUtils* apThis)
 {
 	unsigned int index;
 	index = 0;
 	do
 	{
-	TESNPC_SetBodyMorphRegionValue(apThis->p60, index, 0.0f);
-	apThis->p60->V13(0x4000);
-	apThis->u516 = 1;
+	TESNPC_SetBodyMorphRegionValue(apThis->pTargetNPC, index, 0.0f);
+	apThis->pTargetNPC->V13(0x4000);
+	apThis->bNeedsBodyUpdate = 1;
 	index = index + 1;
 	} while ((index) < 5);
 }
@@ -958,29 +958,29 @@ namespace ns_BGSChargenUtils_RandomizeBodyMorphRegions {
 extern "C" float BSRandom_FloatNeg1To1();
 extern "C" void TESNPC_SetBodyMorphRegionValue(void* self, uint32_t index, float value);
 
-struct Cls {
+struct BGSChargenUtils {
     uint8_t unk00[0x60];
-    void* ptr60;
+    void* pTargetNPC;
     uint8_t unk68[0x516 - 0x68];
-    uint8_t flag516;
+    uint8_t bNeedsBodyUpdate;
 };
 
-extern "C" void BGSChargenUtils_RandomizeBodyMorphRegions(Cls* self)
+extern "C" void BGSChargenUtils_RandomizeBodyMorphRegions(BGSChargenUtils* self)
 {
     uint32_t i = 0;
     do {
         float value = BSRandom_FloatNeg1To1();
-        void* p = self->ptr60;
+        void* p = self->pTargetNPC;
         TESNPC_SetBodyMorphRegionValue(p, i, value);
-        void* p2 = self->ptr60;
+        void* p2 = self->pTargetNPC;
         void** vtbl = *reinterpret_cast<void***>(p2);
         typedef void (*Fn)(void*, uint32_t);
         Fn fn = reinterpret_cast<Fn>(vtbl[0x68 / 8]);
         fn(p2, 0x4000);
         ++i;
-        self->flag516 = 1;
+        self->bNeedsBodyUpdate = 1;
     } while (i < 5);
-    void* p3 = self->ptr60;
+    void* p3 = self->pTargetNPC;
     void** vtbl2 = *reinterpret_cast<void***>(p3);
     typedef void (*Fn2)(void*, uint32_t);
     Fn2 fn2 = reinterpret_cast<Fn2>(vtbl2[0x68 / 8]);
@@ -992,18 +992,18 @@ extern "C" void BGSChargenUtils_RandomizeBodyMorphRegions(Cls* self)
 namespace ns_BGSChargenUtils_GetHairColorDefaultIndex {
 extern "C" int TESActorBase_GetSex(void* self);
 
-struct Cls {
+struct BGSChargenUtils {
     uint8_t unk00[0x60];
-    void* unk60;
+    void* pTargetNPC;
     uint8_t unk68[0x10];
-    void** unk78;
+    void** HairColorsA_pBuffer;
     uint8_t unk80[8];
-    uint32_t unk88;
+    uint32_t HairColorsA_iSize;
 };
 
-extern "C" uint32_t BGSChargenUtils_GetHairColorDefaultIndex(Cls* self)
+extern "C" uint32_t BGSChargenUtils_GetHairColorDefaultIndex(BGSChargenUtils* self)
 {
-    void* npc = self->unk60;
+    void* npc = self->pTargetNPC;
     void* rbx = *reinterpret_cast<void**>(static_cast<uint8_t*>(npc) + 0x1b8);
     int sex = TESActorBase_GetSex(npc);
     void* r9 = *reinterpret_cast<void**>(static_cast<uint8_t*>(rbx) + static_cast<int64_t>(sex) * 8 + 0x698);
@@ -1012,7 +1012,7 @@ extern "C" uint32_t BGSChargenUtils_GetHairColorDefaultIndex(Cls* self)
     } else {
         r9 = nullptr;
     }
-    uint32_t r10d = self->unk88;
+    uint32_t r10d = self->HairColorsA_iSize;
     uint32_t eax = 0xFFFFFFFF;
     if (r10d != 0) {
         uint32_t edx = 0;
@@ -1021,7 +1021,7 @@ extern "C" uint32_t BGSChargenUtils_GetHairColorDefaultIndex(Cls* self)
             if (eax != 0xFFFFFFFF) {
                 break;
             }
-            void** rcx = self->unk78;
+            void** rcx = self->HairColorsA_pBuffer;
             if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rcx) + index) == r9) {
                 eax = edx;
             }
@@ -1148,7 +1148,7 @@ namespace ns_BGSChargenUtils_GetComplexionDefaultIndex {
 enum LocalSEX { SEX_MALE, SEX_FEMALE };
 
 // TESNPC
-class LocalTESNPC {
+class TESNPC {
 public:
     // TESNPC::GetSex
     LocalSEX TESActorBase_GetSex();
@@ -1176,23 +1176,23 @@ struct ChargenFormArray {
 };
 
 // BGSChargenUtils
-struct LocalBGSChargenUtils {
+struct BGSChargenUtils {
     uint8_t pad00[0x60];
-    LocalTESNPC* npc;
+    TESNPC* pTargetNPC;
     uint8_t pad68[0x28];
-    ChargenFormArray* complexions;
+    ChargenFormArray* pComplexionsA;
 };
 
 // BGSChargenUtils::GetComplexionDefaultIndex
-int BGSChargenUtils_GetComplexionDefaultIndex(LocalBGSChargenUtils* self)
+int BGSChargenUtils_GetComplexionDefaultIndex(BGSChargenUtils* self)
 {
-    if (self->complexions) {
-        LocalTESNPC* npc = self->npc;
+    if (self->pComplexionsA) {
+        TESNPC* npc = self->pTargetNPC;
         ChargenRaceData* race = ((ChargenNPCView*)npc)->race;
         ChargenFormRef* ref = (ChargenFormRef*)race->defaultComplexion[npc->TESActorBase_GetSex()];
         void* def = ref ? ref->form : 0;
         int result = -1;
-        ChargenFormArray* arr = self->complexions;
+        ChargenFormArray* arr = self->pComplexionsA;
         for (uint32_t i = 0; i < arr->size; ++i) {
             if (result != -1)
                 break;
@@ -1323,16 +1323,16 @@ struct ContainerEntry {
     uint32_t count;
 };
 
-struct ContainerOwner {
+struct BGSChargenUtils {
     uint8_t unk00[0x60];
-    void* unk60;
+    void* pTargetNPC;
 };
 
 void* TESNPC_GetHeadPart_2(void* owner, int index);
 
-uint32_t BGSChargenUtils_GetHeadPartIndex(ContainerOwner* owner, int index)
+uint32_t BGSChargenUtils_GetHeadPartIndex(BGSChargenUtils* owner, int index)
 {
-    void* target = TESNPC_GetHeadPart_2(owner->unk60, index);
+    void* target = TESNPC_GetHeadPart_2(owner->pTargetNPC, index);
     ContainerEntry* entry = (ContainerEntry*)((char*)owner + (int64_t)index * 24);
     uint32_t found = UINT32_MAX;
     for (uint32_t i = 0; i < entry->count && found == UINT32_MAX; ++i) {
@@ -1395,20 +1395,20 @@ struct ItemList {
     uint32_t size;          // 10
 };
 
-struct Editor {
+struct BGSChargenUtils {
     uint8_t pad000[0x58];
-    void* owner;                     // 058
+    void* rTargetActor;                     // 058
     TESNPC* npc;                     // 060
     uint8_t pad068[0x30];
     ItemList choices[3];    // 098
     uint8_t pad0e0[0x438];
-    bool dirty;                      // 518
+    bool bNeedsFullUpdate;                      // 518
 
     void BGSChargenUtils_SetHeadPart(int slot, uint32_t index);
 };
 
 // Put choice `index` of the slot's list on the NPC (or the race default), and record the change.
-void Editor::BGSChargenUtils_SetHeadPart(int slot, uint32_t index)
+void BGSChargenUtils::BGSChargenUtils_SetHeadPart(int slot, uint32_t index)
 {
     LocalItem* oldItem = TESNPC_GetHeadPart_2(npc, slot);
     if (oldItem != NULL)
@@ -1436,11 +1436,11 @@ void Editor::BGSChargenUtils_SetHeadPart(int slot, uint32_t index)
         {
             void* manager = TaskQueueInterface_pInstance;
             Handle handle;
-            TaskQueueInterface_QueueReplaceHeadPart(manager, Actor_GetActorHandle(owner, &handle), oldItem, newItem);
+            TaskQueueInterface_QueueReplaceHeadPart(manager, Actor_GetActorHandle(rTargetActor, &handle), oldItem, newItem);
         }
         else
         {
-            dirty = true;
+            bNeedsFullUpdate = true;
         }
     }
 }
@@ -1503,7 +1503,7 @@ struct RegionMap
     }
 };
 
-class LocalBGSChargenUtils
+class BGSChargenUtils
 {
 public:
     char pad0[0x280];
@@ -1512,7 +1512,7 @@ public:
     int32_t BGSChargenUtils_GetFacialRegionFromHeadPartType(int32_t aeType) const;
 };
 
-int32_t LocalBGSChargenUtils::BGSChargenUtils_GetFacialRegionFromHeadPartType(int32_t aeType) const
+int32_t BGSChargenUtils::BGSChargenUtils_GetFacialRegionFromHeadPartType(int32_t aeType) const
 {
     int32_t result = -1;
     RegionPair* found = map.Find(aeType);
@@ -1675,30 +1675,30 @@ unsigned int BGSChargenUtils::GetFacialRegionFromTextureValue(unsigned int auiTe
 
 // @f4 0x140cadc00
 namespace ns_BGSChargenUtils_RandomizeHead {
-struct Object;
-struct Object2;
+struct BGSChargenUtils;
+struct TESNPC;
 struct Object3;
 struct Object4;
 
-struct Object
+struct BGSChargenUtils
 {
     uint8_t pad0[0x60];
-    Object2* m60; // +0x60
+    TESNPC* pTargetNPC; // +0x60
     uint8_t pad68[0x10];
-    void* m78; // +0x78
+    void* HairColorsA_pBuffer; // +0x78
     uint8_t pad80[0x8];
-    unsigned int m88; // +0x88
+    unsigned int HairColorsA_iSize; // +0x88
     uint8_t pad8c[0x4];
-    Object3* m90; // +0x90
+    Object3* pComplexionsA; // +0x90
     uint8_t pad98[0x10];
     unsigned char ma8; // +0xa8
     uint8_t pada9[0x46c];
-    unsigned char m515; // +0x515
+    unsigned char bNeedsFaceUpdate; // +0x515
     uint8_t pad516[0x2];
-    unsigned char m518; // +0x518
+    unsigned char bNeedsFullUpdate; // +0x518
 };
 
-struct Object2
+struct TESNPC
 {
     virtual void vf0();
     virtual void vf1();
@@ -1731,42 +1731,42 @@ struct Object4
 unsigned char BGSHeadPart_GetMustHeadPartBeUnique(int);
 void* TESNPC_SetHairColor(void*, void*);
 void* TESNPC_SetFaceDetails(void*, void*);
-void* BGSChargenUtils_SetHeadPart(Object*, int, int);
+void* BGSChargenUtils_SetHeadPart(BGSChargenUtils*, int, int);
 int BSRandom_UnsignedInt_uint_2(int, int);
 
-void BGSChargenUtils_RandomizeHead(Object* apArg1)
+void BGSChargenUtils_RandomizeHead(BGSChargenUtils* apArg1)
 {
     int value2;
-    if (apArg1->m88 != 0)
+    if (apArg1->HairColorsA_iSize != 0)
     {
-        int result = BSRandom_UnsignedInt_uint_2(0, apArg1->m88);
+        int result = BSRandom_UnsignedInt_uint_2(0, apArg1->HairColorsA_iSize);
         value2 = result;
     }
     else
     {
         value2 = -1;
     }
-    if ((unsigned int)value2 < apArg1->m88 && (((void**)apArg1->m78)[(unsigned int)value2]) != 0)
+    if ((unsigned int)value2 < apArg1->HairColorsA_iSize && (((void**)apArg1->HairColorsA_pBuffer)[(unsigned int)value2]) != 0)
     {
-        TESNPC_SetHairColor(apArg1->m60, ((void**)apArg1->m78)[(unsigned int)value2]);
-        apArg1->m60->vf13(0x800);
-        apArg1->m518 = 1;
+        TESNPC_SetHairColor(apArg1->pTargetNPC, ((void**)apArg1->HairColorsA_pBuffer)[(unsigned int)value2]);
+        apArg1->pTargetNPC->vf13(0x800);
+        apArg1->bNeedsFullUpdate = 1;
     }
     int value6;
-    if (apArg1->m90->m10 != 0)
+    if (apArg1->pComplexionsA->m10 != 0)
     {
-        int result4 = BSRandom_UnsignedInt_uint_2(0, apArg1->m90->m10);
+        int result4 = BSRandom_UnsignedInt_uint_2(0, apArg1->pComplexionsA->m10);
         value6 = result4;
     }
     else
     {
         value6 = -1;
     }
-    if ((unsigned int)value6 < apArg1->m90->m10 && (((void**)apArg1->m90->m0)[(unsigned int)value6]) != 0)
+    if ((unsigned int)value6 < apArg1->pComplexionsA->m10 && (((void**)apArg1->pComplexionsA->m0)[(unsigned int)value6]) != 0)
     {
-        TESNPC_SetFaceDetails(apArg1->m60, ((void**)apArg1->m90->m0)[(unsigned int)value6]);
-        apArg1->m60->vf13(0x800);
-        apArg1->m515 = 1;
+        TESNPC_SetFaceDetails(apArg1->pTargetNPC, ((void**)apArg1->pComplexionsA->m0)[(unsigned int)value6]);
+        apArg1->pTargetNPC->vf13(0x800);
+        apArg1->bNeedsFaceUpdate = 1;
     }
     int cur = 0;
     Object4* cur2 = (Object4*)&apArg1->ma8;
@@ -1790,7 +1790,7 @@ void BGSChargenUtils_RandomizeHead(Object* apArg1)
         cur = cur + 1;
         cur2 = (Object4*)((uint8_t*)cur2 + 0x18);
     } while (((unsigned int)(cur)) < 0xa);
-    apArg1->m60->vf13(0x800);
+    apArg1->pTargetNPC->vf13(0x800);
 }
 }   // namespace ns_BGSChargenUtils_RandomizeHead
 
@@ -1938,7 +1938,7 @@ struct AnimationGraph
     }
 };
 
-struct AnimationState
+struct BGSChargenUtils
 {
     float BGSChargenUtils_GetFacialBoneRegionValue(uint32_t key, int32_t channel);
 
@@ -1961,7 +1961,7 @@ void* TESRace_GetFacialBoneRegion_uint(ChannelCatalog* catalog, uint32_t key);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void TESNPC_GetFacialBoneRegionTransform(AnimationGraph* graph, uint32_t key, ChannelValues* values);
 
-float AnimationState::BGSChargenUtils_GetFacialBoneRegionValue(uint32_t key, int32_t channel)
+float BGSChargenUtils::BGSChargenUtils_GetFacialBoneRegionValue(uint32_t key, int32_t channel)
 {
     float result = 0.0f;
     if (TESRace_GetFacialBoneRegion_uint(this->Graph()->Catalog(), key))
@@ -3264,7 +3264,7 @@ struct MorphPresetMap
     }
 };
 
-class LocalBGSChargenUtils
+class BGSChargenUtils
 {
 public:
     const char* BGSChargenUtils_GetFacialMorphPresetName(unsigned int auiRegionID, unsigned int auiPresetIndex) const;
@@ -3275,7 +3275,7 @@ public:
 
 // addr: 0x140caeb10
 // src: reasoned from PC_PDB_2019 0x140caeb10 (BGSChargenUtils::GetFacialMorphPresetName)
-const char* LocalBGSChargenUtils::BGSChargenUtils_GetFacialMorphPresetName(unsigned int auiRegionID, unsigned int auiPresetIndex) const
+const char* BGSChargenUtils::BGSChargenUtils_GetFacialMorphPresetName(unsigned int auiRegionID, unsigned int auiPresetIndex) const
 {
     const char* result = 0;
     void* pGroup = ScatterTableFindValue((Owner*)this, auiRegionID);
@@ -3992,12 +3992,12 @@ void BGSChargenUtils::RandomizeFacialMorphSliders()
 
 // @f4 0x140caf880
 namespace ns_BGSChargenUtils_GetSkinToneColorCount {
-struct Obj {
+struct BGSChargenUtils {
     char m_pad_0x0[0x350];
-    char* m_value;
+    char* pSkinToneCustomizationPalette;
 };
 
-int BGSChargenUtils_GetSkinToneColorCount(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x40) : 0; }
+int BGSChargenUtils_GetSkinToneColorCount(BGSChargenUtils* self) { return self->pSkinToneCustomizationPalette ? *(int*)(self->pSkinToneCustomizationPalette + 0x40) : 0; }
 }   // namespace ns_BGSChargenUtils_GetSkinToneColorCount
 
 // @f4 0x140caf8a0
@@ -4419,17 +4419,17 @@ struct TextRow {
 };
 
 // The table: the row array at +0x338, the row count at +0x348.
-struct TextTable {
+struct BGSChargenUtils {
     uint8_t unk000[0x338];
-    TextRow** rows;
+    TextRow** FacePartCustomizationGroupEntriesA_pBuffer;
     uint8_t unk340[8];
-    uint32_t rowCount;
+    uint32_t FacePartCustomizationGroupEntriesA_iSize;
 };
 const char* BGSLocalizedString_QString(const void* id);
 
-const char* BGSChargenUtils_GetFacePartCustomizationEntryName(TextTable* table, uint32_t rowIndex, uint32_t entryIndex) {
-    if (rowIndex < table->rowCount) {
-        TextRow* row = table->rows[rowIndex];
+const char* BGSChargenUtils_GetFacePartCustomizationEntryName(BGSChargenUtils* table, uint32_t rowIndex, uint32_t entryIndex) {
+    if (rowIndex < table->FacePartCustomizationGroupEntriesA_iSize) {
+        TextRow* row = table->FacePartCustomizationGroupEntriesA_pBuffer[rowIndex];
         if (entryIndex < row->count) {
             TextEntry* entry = row->entries[entryIndex];
             if (entry != nullptr) {
@@ -4708,21 +4708,21 @@ struct ElementLevel
 };
 
 // The inner object with the lookup table at 0x300.  src: reasoned name
-struct InnerObject
+struct TESNPC
 {
     uint8_t m_auUnk000[0x300];
-    void* m_pTable;                // 0x300
+    void* pTintingData;                // 0x300
 };
 
 // The outer object with the levels and the inner pointer.  src: reasoned name
-struct OuterObject
+struct BGSChargenUtils
 {
     uint8_t m_auUnk000[0x60];
-    InnerObject* m_pInner;         // 0x60
+    TESNPC* pTargetNPC;         // 0x60
     uint8_t m_auUnk068[0x2d0];
-    ElementLevel** m_apLevels;     // 0x338
+    ElementLevel** FacePartCustomizationGroupEntriesA_pBuffer;     // 0x338
     uint8_t m_auUnk340[8];         // 0x340
-    uint32_t m_uiLevelCount;       // 0x348
+    uint32_t FacePartCustomizationGroupEntriesA_iSize;       // 0x348
 };
 
 // Looks up a record by the element's word key.  src: reasoned name
@@ -4732,17 +4732,17 @@ extern "C" void* BGSCharacterTint_Entries_GetEntryByID(void* pTable, uint16_t ui
 extern "C" float real_3c23d70a;
 
 // Returns the element's scaled value or its virtual fallback.  src: reasoned name
-float BGSChargenUtils_GetFacePartCustomizationEntryValue(OuterObject* pOuter, uint32_t iLevel, uint32_t iIndex)
+float BGSChargenUtils_GetFacePartCustomizationEntryValue(BGSChargenUtils* pOuter, uint32_t iLevel, uint32_t iIndex)
 {
-    if (iLevel >= pOuter->m_uiLevelCount ||
-        iIndex >= pOuter->m_apLevels[iLevel]->m_uiCount)
+    if (iLevel >= pOuter->FacePartCustomizationGroupEntriesA_iSize ||
+        iIndex >= pOuter->FacePartCustomizationGroupEntriesA_pBuffer[iLevel]->m_uiCount)
         return 0.0f;
 
-    ElementLevel* pLevel = pOuter->m_apLevels[iLevel];
+    ElementLevel* pLevel = pOuter->FacePartCustomizationGroupEntriesA_pBuffer[iLevel];
     Element* pElement = pLevel->m_apElements[iIndex];
     if (pElement != NULL)
     {
-        void* pTable = pOuter->m_pInner->m_pTable;
+        void* pTable = pOuter->pTargetNPC->pTintingData;
         if (pTable != NULL)
         {
             void* pRecord = BGSCharacterTint_Entries_GetEntryByID(pTable, pElement->m_uiAt1C);
@@ -5235,23 +5235,23 @@ unsigned int BGSChargenUtils_GetFaceExtraGroupCount(C* self)
 
 // @f4 0x140cb0070
 namespace ns_BGSChargenUtils_GetFaceExtraGroupName {
-struct TargetStruct
+struct BGSChargenUtils
 {
     uint8_t unk00[0x358];
-    uint64_t* data;
+    uint64_t* FaceExtraGroupsA_pBuffer;
     uint8_t unk358[8];
-    uint32_t size;
+    uint32_t FaceExtraGroupsA_iSize;
 };
 
 extern "C" {
     extern const char* BGSLocalizedString_QString(const void* str);
 }
 
-extern "C" const char* BGSChargenUtils_GetFaceExtraGroupName(TargetStruct* self, uint32_t index)
+extern "C" const char* BGSChargenUtils_GetFaceExtraGroupName(BGSChargenUtils* self, uint32_t index)
 {
-    if (index < self->size)
+    if (index < self->FaceExtraGroupsA_iSize)
     {
-        void* item = (void*)self->data[index];
+        void* item = (void*)self->FaceExtraGroupsA_pBuffer[index];
         return BGSLocalizedString_QString(item);
     }
 
@@ -5261,12 +5261,12 @@ extern "C" const char* BGSChargenUtils_GetFaceExtraGroupName(TargetStruct* self,
 
 // @f4 0x140cb00a0
 namespace ns_BGSChargenUtils_GetFaceExtraCount {
-struct TargetStruct
+struct BGSChargenUtils
 {
     uint8_t unk00[0x368];
-    uint32_t size;
+    uint32_t FaceExtraGroupsA_iSize;
     uint8_t unk36c[4];
-    uint64_t* data;
+    uint64_t* FaceExtraEntriesA_pBuffer;
 };
 
 struct DataItem
@@ -5275,11 +5275,11 @@ struct DataItem
     uint32_t value;
 };
 
-extern "C" uint32_t BGSChargenUtils_GetFaceExtraCount(TargetStruct* self, uint32_t index)
+extern "C" uint32_t BGSChargenUtils_GetFaceExtraCount(BGSChargenUtils* self, uint32_t index)
 {
-    if (index < self->size)
+    if (index < self->FaceExtraGroupsA_iSize)
     {
-        DataItem* item = (DataItem*)self->data[index];
+        DataItem* item = (DataItem*)self->FaceExtraEntriesA_pBuffer[index];
         return item->value;
     }
 
@@ -5289,7 +5289,7 @@ extern "C" uint32_t BGSChargenUtils_GetFaceExtraCount(TargetStruct* self, uint32
 
 // @f4 0x140cb00d0
 namespace ns_BGSChargenUtils_GetFaceExtraIntensity {
-struct NPC;
+struct TESNPC;
 struct Object;
 struct Race;
 struct TintEntries;
@@ -5302,7 +5302,7 @@ struct TintEntry
     uint8_t intensity;
 };
 
-struct RaceTintEntry
+struct Entry
 {
     virtual float unk00();
     virtual float unk08();
@@ -5391,7 +5391,7 @@ struct Object
     TintEntries* unkD00;
 };
 
-struct NPC
+struct TESNPC
 {
     uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
     uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
@@ -5400,20 +5400,20 @@ struct NPC
     uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
     uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
     uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0;
-    Race* unk1B8;
+    Race* pFormRace;
     uint64_t unk1C0, unk1C8, unk1D0, unk1D8, unk1E0, unk1E8, unk1F0, unk1F8;
     uint64_t unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
     uint64_t unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278;
     uint64_t unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8;
     uint64_t unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8;
-    TintEntries* unk300;
+    TintEntries* pTintingData;
 };
 
-struct ChargenState
+struct BGSChargenUtils
 {
     uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
     uint64_t unk040, unk048, unk050, unk058;
-    NPC* unk060;
+    TESNPC* pTargetNPC;
     uint64_t unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0;
     uint64_t unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0;
     uint64_t unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120;
@@ -5427,27 +5427,27 @@ struct ChargenState
     uint64_t unk2e8, unk2f0, unk2f8, unk300, unk308, unk310, unk318, unk320;
     uint64_t unk328, unk330, unk338, unk340, unk348, unk350, unk358, unk360;
     uint64_t unk368;
-    FaceExtraEntries unk370;
-    uint32_t unk388;
+    FaceExtraEntries FaceExtraEntriesA;
+    uint32_t uiTempFaceExtra;
 };
 
 extern Object* pPlayer_2;
 extern float real_bf800000;
 extern float real_3c23d70a;
 
-NPC* Actor_GetNPC(Object* actor);
+TESNPC* Actor_GetNPC(Object* actor);
 TintEntry* BGSCharacterTint_Entries_GetEntryByID(TintEntries* entries, uint16_t id);
-RaceTintEntry* TESRace_GetTintingTemplateEntryByID(Race* race, uint16_t id);
+Entry* TESRace_GetTintingTemplateEntryByID(Race* race, uint16_t id);
 
 // src: PC_PDB_2019 0x140cb00d0
-float BGSChargenUtils_GetFaceExtraIntensity(ChargenState* state, uint32_t groupIndex, uint32_t entryIndex, bool includeTemp)
+float BGSChargenUtils_GetFaceExtraIntensity(BGSChargenUtils* state, uint32_t groupIndex, uint32_t entryIndex, bool includeTemp)
 {
     float intensity = 0.0f;
 
-    if (groupIndex < state->unk370.count &&
-        (includeTemp || entryIndex != state->unk388))
+    if (groupIndex < state->FaceExtraEntriesA.count &&
+        (includeTemp || entryIndex != state->uiTempFaceExtra))
     {
-        FaceExtraGroup* group = state->unk370.entries[groupIndex];
+        FaceExtraGroup* group = state->FaceExtraEntriesA.entries[groupIndex];
         if (group != 0 && entryIndex < group->count)
         {
             TemplateEntry* entry = group->entries[entryIndex];
@@ -5455,11 +5455,11 @@ float BGSChargenUtils_GetFaceExtraIntensity(ChargenState* state, uint32_t groupI
             {
                 TintEntries* extraEntries;
                 {
-                    NPC* target = state->unk060;
+                    TESNPC* target = state->pTargetNPC;
                     if (Actor_GetNPC(pPlayer_2) == target)
                         extraEntries = pPlayer_2->unkD00;
                     else
-                        extraEntries = target->unk300;
+                        extraEntries = target->pTintingData;
                 }
 
                 TintEntry* tintEntry = 0;
@@ -5475,10 +5475,10 @@ float BGSChargenUtils_GetFaceExtraIntensity(ChargenState* state, uint32_t groupI
                 }
                 else
                 {
-                    Race* race = state->unk060->unk1B8;
+                    Race* race = state->pTargetNPC->pFormRace;
                     if (race != 0)
                     {
-                        RaceTintEntry* raceEntry = TESRace_GetTintingTemplateEntryByID(race, entry->id);
+                        Entry* raceEntry = TESRace_GetTintingTemplateEntryByID(race, entry->id);
                         if (raceEntry != 0)
                             intensity = raceEntry->unk08();
                     }
@@ -5510,20 +5510,20 @@ struct Row
 };
 
 struct Entry;
-struct Table
+struct BGSChargenUtils
 {
     char pad[0x370];
-    Row** rows;        // 0x370
+    Row** FaceExtraEntriesA_pBuffer;        // 0x370
     char pad378[8];
-    uint32_t rowCount;           // 0x380
+    uint32_t FaceExtraEntriesA_iSize;           // 0x380
 };
 
-uint32_t BGSChargenUtils_GetFaceExtraColorCount(Table* table, uint32_t row, uint32_t column)
+uint32_t BGSChargenUtils_GetFaceExtraColorCount(BGSChargenUtils* table, uint32_t row, uint32_t column)
 {
     uint32_t result = 0;
-    if (row < table->rowCount)
+    if (row < table->FaceExtraEntriesA_iSize)
     {
-        Row* r = table->rows[row];
+        Row* r = table->FaceExtraEntriesA_pBuffer[row];
         if (r)
         {
             Entry* e = r->Get(column);
@@ -5563,22 +5563,22 @@ template <class T> struct Array
     uint32_t count; // 0x10
 };
 
-struct Object
+struct BGSChargenUtils
 {
     const char* BGSChargenUtils_GetFaceExtraName(uint32_t group, uint32_t index) const;
 
     uint8_t                              unk000[0x370];
-    Array<char*>**             groups;     // 0x370
+    Array<char*>**             FaceExtraEntriesA_pBuffer;     // 0x370
     void*                                unk378;
-    uint32_t                             groupCount; // 0x380
+    uint32_t                             FaceExtraEntriesA_iSize; // 0x380
 };
 
 // The localised text of entry [group][index], or null.
-const char* Object::BGSChargenUtils_GetFaceExtraName(uint32_t group, uint32_t index) const
+const char* BGSChargenUtils::BGSChargenUtils_GetFaceExtraName(uint32_t group, uint32_t index) const
 {
-    if (group < groupCount)
+    if (group < FaceExtraEntriesA_iSize)
     {
-        Array<char*>* entries = groups[group];
+        Array<char*>* entries = FaceExtraEntriesA_pBuffer[group];
         if (entries && index < entries->count)
         {
             char* entry = entries->data[index];
@@ -5893,23 +5893,23 @@ void BGSChargenUtils::BGSChargenUtils_ClearFaceExtras() {
 
 // @f4 0x140cb08b0
 namespace ns_BGSChargenUtils_RemoveTemporaryFaceExtra {
-struct Object;
+struct BGSChargenUtils;
 struct Object2;
 struct Object3;
-struct Object4;
+struct TESNPC;
 
-struct Object
+struct BGSChargenUtils
 {
     uint8_t pad0[0x60];
-    Object4* m60; // +0x60
+    TESNPC* pTargetNPC; // +0x60
     uint8_t pad68[0x308];
-    void* m370; // +0x370
+    void* FaceExtraEntriesA_pBuffer; // +0x370
     uint8_t pad378[0x8];
-    unsigned int m380; // +0x380
+    unsigned int FaceExtraEntriesA_iSize; // +0x380
     uint8_t pad384[0x4];
-    unsigned int m388; // +0x388
+    unsigned int uiTempFaceExtra; // +0x388
     uint8_t pad38c[0x188];
-    unsigned char m514; // +0x514
+    unsigned char bNeedsCustomizationUpdate; // +0x514
 };
 
 struct Object2
@@ -5925,7 +5925,7 @@ struct Object3
     unsigned short m1c; // +0x1c
 };
 
-struct Object4
+struct TESNPC
 {
     virtual void vf0();
     virtual void vf1();
@@ -5948,28 +5948,28 @@ void TESNPC_SetTintingData(void*, int, float, int);
 void* Actor_GetNPC(void*);
 void PlayerCharacter_SetTintingData(void*, int, float, int);
 
-void BGSChargenUtils_RemoveTemporaryFaceExtra(Object* apArg1, int apArg2)
+void BGSChargenUtils_RemoveTemporaryFaceExtra(BGSChargenUtils* apArg1, int apArg2)
 {
-    if ((unsigned int)apArg2 < apArg1->m380 && (((void**)apArg1->m370)[(unsigned int)apArg2]) != 0)
+    if ((unsigned int)apArg2 < apArg1->FaceExtraEntriesA_iSize && (((void**)apArg1->FaceExtraEntriesA_pBuffer)[(unsigned int)apArg2]) != 0)
     {
-        Object2* sub = (Object2*)(((void**)apArg1->m370)[(unsigned int)apArg2]);
-        if (apArg1->m388 < sub->m10)
+        Object2* sub = (Object2*)(((void**)apArg1->FaceExtraEntriesA_pBuffer)[(unsigned int)apArg2]);
+        if (apArg1->uiTempFaceExtra < sub->m10)
         {
-            Object3* sub2 = (Object3*)(((void**)sub->m0)[(unsigned int)apArg1->m388]);
-            TESNPC_SetTintingData(apArg1->m60, sub2->m1c, 0.0f, -1);
-            if ((void*)Actor_GetNPC(pPlayer_2) == (void*)apArg1->m60)
+            Object3* sub2 = (Object3*)(((void**)sub->m0)[(unsigned int)apArg1->uiTempFaceExtra]);
+            TESNPC_SetTintingData(apArg1->pTargetNPC, sub2->m1c, 0.0f, -1);
+            if ((void*)Actor_GetNPC(pPlayer_2) == (void*)apArg1->pTargetNPC)
             {
                 PlayerCharacter_SetTintingData(pPlayer_2, sub2->m1c, 0.0f, -1);
             }
-            apArg1->m60->vf13(0x800);
-            apArg1->m514 = 1;
-            apArg1->m388 = 0xffffffff;
+            apArg1->pTargetNPC->vf13(0x800);
+            apArg1->bNeedsCustomizationUpdate = 1;
+            apArg1->uiTempFaceExtra = 0xffffffff;
             return;
         }
-        apArg1->m388 = 0xffffffff;
+        apArg1->uiTempFaceExtra = 0xffffffff;
         return;
     }
-    apArg1->m388 = 0xffffffff;
+    apArg1->uiTempFaceExtra = 0xffffffff;
 }
 }   // namespace ns_BGSChargenUtils_RemoveTemporaryFaceExtra
 
@@ -7650,7 +7650,7 @@ namespace ns_BSResource_REntryCache_Acquire_NiTexture_BSTextureDB {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-struct ResourceID {
+struct ID {
     uint32_t uiFile;
     uint32_t uiExt;
     uint32_t uiDir;
@@ -7667,20 +7667,20 @@ void MemoryManager_UpdateInitState(void* manager, uint32_t* initFence);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 void* BSResource_DAP_Allocate(uint32_t size);
 void BSResource_DAP_Deallocate(void* memory);
-void BSResource_EntryBase_ctor_BSResourceEntryDB(TextureEntry* entry, const ResourceID& id);
-TextureEntry** BSResource_REntryCache_Search_NiTexture(const TextureEntryCache* cache, const ResourceID& id, const TextureEntry* tombstone);
-TextureEntry* BSResource_REntryCache_Create_NiPointer_NiTexture_BSTextureDB(TextureEntryCache* cache, const ResourceID& id);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(TextureEntry* entry, const ID& id);
+TextureEntry** BSResource_REntryCache_Search_NiTexture(const TextureEntryCache* cache, const ID& id, const TextureEntry* tombstone);
+TextureEntry* BSResource_REntryCache_Create_NiPointer_NiTexture_BSTextureDB(TextureEntryCache* cache, const ID& id);
 void BSResource_REntryCache_RemoveTombstones_NiTexture(TextureEntryCache* cache);
 
 struct TextureEntry {
-    ResourceID id;
+    ID id;
     volatile long refCount;
     uint64_t cacheLink;
     uint64_t texture;
     uint64_t loadState;
     uint32_t flags;
 
-    TextureEntry* Construct(const ResourceID& arID)
+    TextureEntry* Construct(const ID& arID)
     {
         BSResource_EntryBase_ctor_BSResourceEntryDB(this, arID);
         texture = 0;
@@ -7786,10 +7786,10 @@ struct TextureEntryCache {
     }
     void UnlockWrite() { Ctrl.Exchange(0); }
 
-    TextureEntry* BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(const ResourceID& arID, void (&arFunctor)(const TextureEntry&));
+    TextureEntry* BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(const ID& arID, void (&arFunctor)(const TextureEntry&));
 };
 
-TextureEntry* TextureEntryCache::BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(const ResourceID& arID, void (&arFunctor)(const TextureEntry&))
+TextureEntry* TextureEntryCache::BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(const ID& arID, void (&arFunctor)(const TextureEntry&))
 {
     TextureEntry* pEntry = 0;
     SpinWait kWait = { 0 };
@@ -9029,15 +9029,15 @@ struct BoneRegion
     uint32_t unknown088;
 };
 
-struct Holder
+struct BGSChargenUtils
 {
     uint8_t unknown000[0x60];
-    TESNPC* npc;
+    TESNPC* pTargetNPC;
 };
 
 struct FacialData
 {
-    Holder* holder;
+    BGSChargenUtils* holder;
     BGSCharacterMorph::Transform* transform;
 };
 
@@ -9054,7 +9054,7 @@ uint32_t BSTArray_ForEach_lambda_c78a9c10(BoneRegionArray* regionArray, FacialDa
     BoneRegion** end = regionArray->count == 0 ? 0 : regionArray->items + regionArray->count;
     for (; current != end; ++current)
     {
-        source->holder->npc->SetFacialBoneRegionTransform((*current)->unknown088, *source->transform);
+        source->holder->pTargetNPC->SetFacialBoneRegionTransform((*current)->unknown088, *source->transform);
     }
     return 1;
 }
@@ -9068,14 +9068,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int ChargenUtils_lambda_ba2194f8_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_ba2194f8(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_ba2194f8(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && ChargenUtils_lambda_ba2194f8_operator_call(context, item) == 0) {
@@ -9382,10 +9382,10 @@ public:
 extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
 // src: reasoned layout (only the NPC at +0x60 is used here)
-struct ChargenMorphTarget
+struct BGSChargenUtils
 {
     char cData[0x60];
-    const TESNPC* pNPC;
+    const TESNPC* pTargetNPC;
 };
 
 // The lambda passed to ForEach (captures the face node and the target by reference): apply every morph.
@@ -9393,11 +9393,11 @@ struct ApplyMorphFunctor
 {
     BSContainer::ForEachResult operator()(const BSFixedString& arMorph, const float& afValue) const
     {
-        BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->ApplyCharGenMorphToHead(rpFaceNode, rTarget.pNPC, arMorph, afValue);
+        BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->ApplyCharGenMorphToHead(rpFaceNode, rTarget.pTargetNPC, arMorph, afValue);
         return BSContainer::kContinue;
     }
     BSFaceGenNiNode*& rpFaceNode;
-    const ChargenMorphTarget& rTarget;
+    const BGSChargenUtils& rTarget;
 };
 
 typedef BSTScatterTableBase<BSTScatterTableTraits<const BSFixedString&, float, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<const BSFixedString&>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<const BSFixedString&, float, BSTScatterTableDefaultKVStorage> >, 8> > TargetTable;
@@ -11975,27 +11975,27 @@ void Lock::WithReadLock(void* arg) {
 
 // @f4 0x140cb7f00
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_NiTexture {
-struct Key
+struct ID
 {
-    uint32_t lo;    // 00
-    uint32_t hi;    // 04
-    uint32_t extra; // 08
+    uint32_t uiFile;    // 00
+    uint32_t uiExt;    // 04
+    uint32_t uiDir; // 08
 
-    uint64_t Wide() const { return ((uint64_t)hi << 32) | lo; }
-    bool operator==(const Key& a_rhs) const { return (Wide() == a_rhs.Wide()) & (extra == a_rhs.extra); }
+    uint64_t Wide() const { return ((uint64_t)uiExt << 32) | uiFile; }
+    bool operator==(const ID& a_rhs) const { return (Wide() == a_rhs.Wide()) & (uiDir == a_rhs.uiDir); }
 };
 
 struct Entry
 {
-    Key key;                // 00
+    ID key;                // 00
     volatile long refCount; // 0C
 };
 
 extern Entry BSResource_REntryCache_deadbeef_NiTexture;
 
-Entry** BSResource_REntryCache_Search_NiTexture(void* a_map, const Key* a_key, Entry* a_sentinel);
+Entry** BSResource_REntryCache_Search_NiTexture(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_NiTexture(void* a_map, const Key* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_NiTexture(void* a_map, const ID* a_key)
 {
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_NiTexture(a_map, a_key, &BSResource_REntryCache_deadbeef_NiTexture);
@@ -12693,109 +12693,109 @@ struct SlotArray {
     SlotEntry* entries;
 };
 
-struct SlotOwner {
+struct TESNPC {
     void* unk000;
-    void* unk008;
+    void* SourceFiles;
     void* unk010;
     void* unk018;
     void* unk020;
     void* unk028;
     void* unk030;
-    void* unk038;
+    void* ObjectTemplate_ItemA_pBuffer;
     void* unk040;
     void* unk048;
     void* unk050;
-    void* unk058;
-    void* unk060;
+    void* PreviewTransform_pTransform;
+    void* SoundTagComponent;
     void* unk068;
     void* unk070;
     void* unk078;
     void* unk080;
-    void* unk088;
-    void* unk090;
-    void* unk098;
-    void* unk0A0;
-    void* unk0A8;
-    void* unk0B0;
-    void* unk0B8;
+    void* pDeathItem;
+    void* pVoiceType;
+    void* pBaseTemplateForm;
+    void* ppTemplateFormA;
+    void* pLegendChance;
+    void* pLegendTemplate;
+    void* FactionsA_pBuffer;
     void* unk0C0;
     void* unk0C8;
     void* unk0D0;
-    void* unk0D8;
+    void* pContainerObjectsA;
     void* unk0E0;
     void* unk0E8;
-    void* unk0F0;
+    void* pSpellData;
     void* unk0F8;
     void* unk100;
     void* unk108;
-    void* unk110;
-    void* unk118;
+    void* AIPackList_listPackages_m_item;
+    void* AIPackList_listPackages_m_pkNext;
     void* unk120;
-    void* unk128;
+    void* strFullName;
     void* unk130;
     void* unk138;
-    void* unk140;
+    void* pData;
     void* unk148;
-    void* unk150;
+    void* pFormSkin;
     void* unk158;
     void* unk160;
-    void* unk168;
+    void* pKeywordsA;
     void* unk170;
     void* unk178;
-    void* unk180;
+    void* spAttackDataMap;
     void* unk188;
-    void* unk190;
+    void* pPerksA;
     void* unk198;
     void* unk1A0;
-    void* unk1A8;
+    void* pProperties;
     void* unk1B0;
-    void* unk1B8;
+    void* pFormRace;
     void* unk1C0;
-    void* unk1C8;
-    void* unk1D0;
-    void* unk1D8;
-    void* unk1E0;
-    void* unk1E8;
-    void* unk1F0;
+    void* pSpectatorOverRidePackList;
+    void* pObserveCorpseOverRidePackList;
+    void* pGuardWarnOverRidePackList;
+    void* pEnterCombatOverRidePackList;
+    void* pFollowerCommandPackList;
+    void* pElevatorOverRidePackList;
     void* unk1F8;
-    void* unk200;
+    void* pForcedType;
     void* unk208;
-    void* unk210;
+    void* pTerminal;
     void* unk218;
     void* unk220;
-    void* unk228;
+    void* AttachParents_pArray;
     void* unk230;
-    void* unk238;
-    void* unk240;
-    void* unk248;
-    void* unk250;
-    void* unk258;
+    void* data;
+    void* pCl;
+    void* pHeadRelatedData;
+    void* pGiftFilter;
+    void* pCombatStyle;
     void* unk260;
-    void* unk268;
-    void* unk270;
+    void* pOriginalRace;
+    void* pFaceNPC;
     void* unk278;
     void* unk280;
     void* unk288;
-    void* unk290;
-    void* unk298;
-    void* unk2A0;
-    void* unk2A8;
-    void* unk2B0;
-    void* unk2B8;
-    void* unk2C0;
-    void* unk2C8;
-    void* unk2D0;
-    void* unk2D8;
-    void* unk2E0;
+    void* pSoundCreature;
+    void* ShortName;
+    void* pFarSkin;
+    void* pPowerArmorFurn;
+    void* pDefOutfit;
+    void* pSleepOutfit;
+    void* pDefaultPackList;
+    void* pCrimeFaction;
+    void* pHeadPartsA;
+    void* pMorphRegionSliderValuesA;
+    void* pFacialBoneRegionSliderValues;
     void* unk2E8;
-    void* unk2F0;
-    void* tracker2f8;
+    void* pRelationshipA;
+    void* pMorphSliderValues;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_uint_float(SlotEntry* entry, uint32_t* key);
 void BSTHashMapBase_CopyTo_float(void* tracker, SlotArray* array);
 
-void TESNPC_CopyMorphSlidersTo(SlotOwner* self, SlotArray* array)
+void TESNPC_CopyMorphSlidersTo(TESNPC* self, SlotArray* array)
 {
     SlotEntry* e = array->entries;
     if (e) {
@@ -12815,8 +12815,8 @@ void TESNPC_CopyMorphSlidersTo(SlotOwner* self, SlotArray* array)
     }
     array->used = array->count;
     array->peak = array->count;
-    if (self->tracker2f8) {
-        BSTHashMapBase_CopyTo_float(self->tracker2f8, array);
+    if (self->pMorphSliderValues) {
+        BSTHashMapBase_CopyTo_float(self->pMorphSliderValues, array);
     }
 }
 }   // namespace ns_TESNPC_CopyMorphSlidersTo
@@ -14078,43 +14078,43 @@ uint64_t* Stand::BGSCharacterMorph_FacialBoneRegion_QAssociatedMorphGroupName()
 
 // @f4 0x140cb9e50
 namespace ns_BGSCharacterMorph_FacialBoneRegion_QAssociatedMorphSliders {
-struct UnkObject {
+struct FacialBoneRegion {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Name;
+    uint64_t cAssociatedMorphGroupName;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t BoneMinMaxMap_pTerminator;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t BoneMinMaxMap_pTable;
     uint8_t unk70;
 };
 
-void* BGSCharacterMorph_FacialBoneRegion_QAssociatedMorphSliders(UnkObject* self) {
+void* BGSCharacterMorph_FacialBoneRegion_QAssociatedMorphSliders(FacialBoneRegion* self) {
     return &self->unk70;
 }
 }   // namespace ns_BGSCharacterMorph_FacialBoneRegion_QAssociatedMorphSliders
 
 // @f4 0x140cb9e60
 namespace ns_BGSCharacterMorph_FacialBoneRegion_QAssociatedTintSlot {
-struct UnkObject {
+struct FacialBoneRegion {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Name;
+    uint64_t cAssociatedMorphGroupName;
     uint8_t unk38;
 };
 
-void* BGSCharacterMorph_FacialBoneRegion_QAssociatedTintSlot(UnkObject* self) {
+void* BGSCharacterMorph_FacialBoneRegion_QAssociatedTintSlot(FacialBoneRegion* self) {
     return &self->unk38;
 }
 }   // namespace ns_BGSCharacterMorph_FacialBoneRegion_QAssociatedTintSlot
@@ -14173,23 +14173,23 @@ FaceRelatedData* __fastcall TESRace_QAvailableHeadPresets(TESRace* thisPtr, int 
 
 // @f4 0x140cb9eb0
 namespace ns_BGSHeadPart_QChargenConditions {
-struct Obj { char m_pad[1]; };
-Obj* BGSHeadPart_QChargenConditions(Obj* self) { return (Obj*)((char*)self + 0x168); }
+struct BGSHeadPart { char m_pad[1]; };
+BGSHeadPart* BGSHeadPart_QChargenConditions(BGSHeadPart* self) { return (BGSHeadPart*)((char*)self + 0x168); }
 }   // namespace ns_BGSHeadPart_QChargenConditions
 
 // @f4 0x140cb9ec0
 namespace ns_BGSCharacterTint_Template_Group_QChargenIndex {
 // The object this getter reads.
-struct UnkObject {
+struct Group {
     int32_t unk00;  // +0x00
     int32_t unk04;  // +0x04
-    int32_t unk08;  // +0x08
-    int32_t unk0c;  // +0x0c
+    int32_t ID;  // +0x08
+    int32_t ChargenIndex;  // +0x0c
 };
 
-int32_t BGSCharacterTint_Template_Group_QChargenIndex(UnkObject *object)
+int32_t BGSCharacterTint_Template_Group_QChargenIndex(Group *object)
 {
-    return object->unk0c;
+    return object->ChargenIndex;
 }
 }   // namespace ns_BGSCharacterTint_Template_Group_QChargenIndex
 
@@ -14236,18 +14236,18 @@ unsigned int RecordHolder::BGSChargenUtils_QComplexionCount() const
 
 // @f4 0x140cb9ee0
 namespace ns_BGSColorForm_QConditions {
-struct UnkObject {
+struct BGSColorForm {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
     uint8_t unk38;
 };
 
-void* BGSColorForm_QConditions(UnkObject* self) {
+void* BGSColorForm_QConditions(BGSColorForm* self) {
     return &self->unk38;
 }
 }   // namespace ns_BGSColorForm_QConditions
@@ -14445,9 +14445,9 @@ void* BSTScatterTableEntry_QKey_BGSCharacterTint_Template_Entry_Group(void* obje
 
 // @f4 0x140cba030
 namespace ns_BGSCharacterTint_Template_Entry_QName {
-struct Object;
+struct Entry;
 
-struct Object
+struct Entry
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -14455,7 +14455,7 @@ struct Object
 
 void BGSLocalizedString_QString(void*);
 
-void BGSCharacterTint_Template_Entry_QName(Object* apArg1)
+void BGSCharacterTint_Template_Entry_QName(Entry* apArg1)
 {
     BGSLocalizedString_QString(&apArg1->m8);
 }
@@ -14476,23 +14476,23 @@ void BGSCharacterTint_Template_Group_QName(void)
 namespace ns_BGSColorForm_QPlayable {
 // BGSColorForm_QPlayable: the lowest bit of the flags at +0x40.
 // src: reasoned (name unknown)
-struct Object {
+struct BGSColorForm {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t strFullName;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint32_t flags;  // 40
+    uint64_t Conditions;  // 38
+    uint32_t uiFlags;  // 40
 
     uint32_t BGSColorForm_QPlayable();
 };
 
-uint32_t Object::BGSColorForm_QPlayable()
+uint32_t BGSColorForm::BGSColorForm_QPlayable()
 {
-    return flags & 1;
+    return uiFlags & 1;
 }
 }   // namespace ns_BGSColorForm_QPlayable
 

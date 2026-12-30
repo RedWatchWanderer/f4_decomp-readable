@@ -22,7 +22,7 @@ char* MovementActorAvoidanceParameters_ctor(char* object)
 // @f4 0x142562540
 namespace ns_MovementActorAvoidanceParameters_dtor {
 // An array that keeps a few items inline: the top bit of the first word says which storage is live.  src: modding community (BSTSmallArray)
-struct SmallArray {
+struct MovementActorAvoidanceParameters {
     uint32_t capacity;
     uint32_t unknown004;
     union {
@@ -34,12 +34,12 @@ struct SmallArray {
     void MovementActorAvoidanceParameters_dtor();
 };
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArray* array);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(MovementActorAvoidanceParameters* array);
 // The count's destructor.  src: BSTArray.h note
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // Frees the storage if there is any, empties the array and destroys the count.
-void SmallArray::MovementActorAvoidanceParameters_dtor()
+void MovementActorAvoidanceParameters::MovementActorAvoidanceParameters_dtor()
 {
     void* data = (capacity & 0x80000000) ? storage.local : storage.heap;
     if (data) {
@@ -347,25 +347,25 @@ void MovementActorAvoidanceParameters::AddActor(unsigned int aiActorID) {
 
 // @f4 0x1425628e0
 namespace ns_MovementActorAvoidanceParameters_RemoveActor {
-struct Uint32Array
+struct MovementActorAvoidanceParameters
 {
     uint32_t capacityAndStorage;
     union
     {
         uint32_t inlineEntries[2];
-        uint32_t* heapEntries;
+        uint32_t* Actors_ExtendedBuffer_Core_Buffer;
     };
     BSTArrayBase base;
 };
 
 void BSTArrayBase_MoveItems(BSTArrayBase* array, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
 
-__forceinline uint32_t* Entries(Uint32Array* array)
+__forceinline uint32_t* Entries(MovementActorAvoidanceParameters* array)
 {
-    return array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
+    return array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->Actors_ExtendedBuffer_Core_Buffer;
 }
 
-void MovementActorAvoidanceParameters_RemoveActor(Uint32Array* array, uint32_t value)
+void MovementActorAvoidanceParameters_RemoveActor(MovementActorAvoidanceParameters* array, uint32_t value)
 {
     uint32_t count = array->base.size;
     uint32_t found = ~0u;
@@ -390,7 +390,7 @@ void MovementActorAvoidanceParameters_RemoveActor(Uint32Array* array, uint32_t v
 
 // @f4 0x142562980
 namespace ns_MovementActorAvoidanceParameters_Write {
-struct Stream {
+struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -398,10 +398,10 @@ struct Stream {
     virtual void Write(uint32_t value);
 };
 
-void BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(Stream* stream, void* object);
+void BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamWrite* stream, void* object);
 
 // Writes the object's common part with BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4, then its 32-bit value at +0x18 (the stream's fifth virtual function).
-void MovementActorAvoidanceParameters_Write(char* object, Stream* stream)
+void MovementActorAvoidanceParameters_Write(char* object, BSPathingStreamWrite* stream)
 {
     BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(stream, object);
     stream->Write(*reinterpret_cast<uint32_t*>(object + 0x18));
@@ -410,7 +410,7 @@ void MovementActorAvoidanceParameters_Write(char* object, Stream* stream)
 
 // @f4 0x1425629c0
 namespace ns_MovementActorAvoidanceParameters_Read {
-struct Stream {
+struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -418,10 +418,10 @@ struct Stream {
     virtual void Write(void* value);
 };
 
-void BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(Stream* stream, void* object);
+void BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamRead* stream, void* object);
 
 // Writes the object's common part with BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4, then its member at +0x18 (the stream's fifth virtual function).
-void MovementActorAvoidanceParameters_Read(char* object, Stream* stream)
+void MovementActorAvoidanceParameters_Read(char* object, BSPathingStreamRead* stream)
 {
     BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(stream, object);
     stream->Write(object + 0x18);
@@ -515,7 +515,7 @@ struct SmallIdArray
     void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_SetSize(uint32_t count);
 };
 
-class LoadStream
+class BSPathingStreamRead
 {
 public:
     virtual void Unk00();
@@ -536,7 +536,7 @@ public:
 };
 
 // Reads the element count, resizes the array, then reads each element.
-bool LoadStream::BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(SmallIdArray* array)
+bool BSPathingStreamRead::BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(SmallIdArray* array)
 {
     uint32_t count;
     ReadCount(&count);
@@ -552,7 +552,7 @@ bool LoadStream::BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocat
 
 // @f4 0x142562d20
 namespace ns_BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4 {
-struct Writer
+struct BSPathingStreamWrite
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -580,7 +580,7 @@ struct ValueArray
     uint32_t count;
 };
 
-bool BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(Writer* writer, ValueArray* array)
+bool BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamWrite* writer, ValueArray* array)
 {
     uint32_t count = array->count;
     writer->unk20(count);

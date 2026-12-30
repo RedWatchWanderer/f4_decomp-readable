@@ -259,12 +259,12 @@ void Actor::InitLightingPropertyPtr(NiAVObject* object) {
 namespace ns_Actor_BreathesUnderwater {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x58];
     void* vtable58;
 };
 
-extern "C" bool Actor_BreathesUnderwater(Cls* self)
+extern "C" bool Actor_BreathesUnderwater(Actor* self)
 {
     void* obj = BSTSingletonImplicit_ActorValue_QInstance(self);
     void* vtable = self->vtable58;
@@ -837,7 +837,7 @@ struct Scale
     virtual float Get(); // slot 2
 };
 
-struct Object
+struct Actor
 {
     float Actor_GetActorValuePercentage_float(void* unused, float value);
 
@@ -846,7 +846,7 @@ struct Object
 };
 
 // The value divided by the scale, or 1 when the scale is zero.
-float Object::Actor_GetActorValuePercentage_float(void* unused, float value)
+float Actor::Actor_GetActorValuePercentage_float(void* unused, float value)
 {
     float d = scale.Get();
     if (d != 0.0f)
@@ -1040,10 +1040,10 @@ struct Evaluator
     virtual float Evaluate(void* key); // slot 1
 };
 
-struct Object;
-Data* BSTSingletonImplicit_ActorValue_QInstance(Object* object);
+struct Actor;
+Data* BSTSingletonImplicit_ActorValue_QInstance(Actor* object);
 
-struct Object
+struct Actor
 {
     float Actor_GetSpeedMult();
 
@@ -1052,7 +1052,7 @@ struct Object
 };
 
 // The scaled magnitude of the evaluated value, or 1 when it is zero.
-float Object::Actor_GetSpeedMult()
+float Actor::Actor_GetSpeedMult()
 {
     Data* data = BSTSingletonImplicit_ActorValue_QInstance(this);
     float v = fabsf(evaluator.Evaluate(data->key)) * real_3c23d70a;
@@ -1085,7 +1085,7 @@ public:
     virtual float GetValue(void* key);
 };
 
-class PercentOwner {
+class Actor {
 public:
     float Actor_GetAnimationMult();
 
@@ -1104,7 +1104,7 @@ public:
 };
 
 // Returns the provider's value for the singleton's key as a fraction (percent / 100), or 1 when it is zero.
-float PercentOwner::Actor_GetAnimationMult()
+float Actor::Actor_GetAnimationMult()
 {
     void* key = BSTSingletonImplicit_ActorValue_QInstance()->key;
     float result = fabsf(provider.GetValue(key)) * 0.01f;
@@ -2647,12 +2647,12 @@ extern "C" float AIProcess_GetStanceHeight(void* holder, void* key);
 extern "C" float Actor_GetHeight(void* self);
 extern "C" float fActorLookingHeightMult_uValue_str;
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x300];
     void* unk300;
 };
 
-extern "C" float Actor_GetStanceLookingHeight(Cls* self, void* key)
+extern "C" float Actor_GetStanceLookingHeight(Actor* self, void* key)
 {
     float result = Actor_GetStanceLocationHeight(self, 2, key);
     if (!(result > 0.0f)) {
@@ -2673,16 +2673,16 @@ extern "C" float Actor_GetStanceLookingHeight(Cls* self, void* key)
 
 // @f4 0x140d86f30
 namespace ns_Actor_IsPointDeepUnderWater {
-struct Range {
+struct NiPoint3 {
     uint8_t pad0[0x8];
-    float threshold;
+    float z;
 };
 
 extern "C" float TESObjectREFR_GetRelevantWaterHeight();
 extern "C" void TESObjectCELL_GetWaterHeight(void*, void*, float*);
 extern "C" float Actor_GetHeight(void*);
 
-extern "C" float Actor_IsPointDeepUnderWater(void* self, Range* range, void* actor)
+extern "C" float Actor_IsPointDeepUnderWater(void* self, NiPoint3* range, void* actor)
 {
     float value = 0.0f;
     if (actor != nullptr)
@@ -2693,14 +2693,14 @@ extern "C" float Actor_IsPointDeepUnderWater(void* self, Range* range, void* act
     {
         value = TESObjectREFR_GetRelevantWaterHeight();
     }
-    if (value > range->threshold)
+    if (value > range->z)
     {
         float span = Actor_GetHeight(self);
         if (span == 0.0f)
         {
             return 0.0f;
         }
-        return (value - range->threshold) / span;
+        return (value - range->z) / span;
     }
     return 0.0f;
 }
@@ -2878,27 +2878,27 @@ float Actor::GetNormalizedSpeedFromMoveMode(bool abForceFast, bool abForceSlow) 
 namespace ns_Actor_GetNormalizedAcceleration {
 extern float real_3f800000;
 
-struct Target
+struct TESRace
 {
     uint8_t unknown000[0x1a4];
-    float unknown1a4;
+    float Data_fAccelerate;
 };
 
-struct Object
+struct Actor
 {
     uint8_t unknown000[0x418];
-    Target* unknown418;
+    TESRace* pRace;
 };
 
-float Actor_GetNormalizedAcceleration(Object* object)
+float Actor_GetNormalizedAcceleration(Actor* object)
 {
     float result = real_3f800000;
-    Target* target = object->unknown418;
+    TESRace* target = object->pRace;
     if (target != nullptr)
     {
-        if (target->unknown1a4 != 0.0f)
+        if (target->Data_fAccelerate != 0.0f)
         {
-            result = result / target->unknown1a4;
+            result = result / target->Data_fAccelerate;
         }
     }
     return result;
@@ -2907,27 +2907,27 @@ float Actor_GetNormalizedAcceleration(Object* object)
 
 // @f4 0x140d875a0
 namespace ns_Actor_GetNormalizedDeceleration {
-struct Child
+struct TESRace
 {
     uint8_t unknown000[0x1a8];
-    float unknown1a8;
+    float Data_fDecelerate;
 };
 
-struct Object
+struct Actor
 {
     uint8_t unknown000[0x418];
-    Child* unknown418;
+    TESRace* pRace;
 };
 
 extern float real_3f800000;
 
-float Actor_GetNormalizedDeceleration(Object* object)
+float Actor_GetNormalizedDeceleration(Actor* object)
 {
     float result = real_3f800000;
-    Child* child = object->unknown418;
-    if (child != nullptr && child->unknown1a8 != 0.0f)
+    TESRace* child = object->pRace;
+    if (child != nullptr && child->Data_fDecelerate != 0.0f)
     {
-        result /= child->unknown1a8;
+        result /= child->Data_fDecelerate;
     }
     return result;
 }
@@ -2935,27 +2935,27 @@ float Actor_GetNormalizedDeceleration(Object* object)
 
 // @f4 0x140d875d0
 namespace ns_Actor_GetNormalizedAngleAcceleration {
-struct Value
+struct TESRace
 {
     uint8_t unknown000[0x1d0];
-    float unknown1d0;
+    float Data_fAngleAccelerate;
 };
 
-struct Object
+struct Actor
 {
     uint8_t unknown000[0x418];
-    Value* unknown418;
+    TESRace* unknown418;
 };
 
 extern float real_3f800000;
 
-float Actor_GetNormalizedAngleAcceleration(Object* object)
+float Actor_GetNormalizedAngleAcceleration(Actor* object)
 {
     float result = real_3f800000;
-    Value* value = object->unknown418;
+    TESRace* value = object->unknown418;
     if (value != NULL)
     {
-        float divisor = value->unknown1d0;
+        float divisor = value->Data_fAngleAccelerate;
         if (divisor != 0.0f)
         {
             result = result / divisor;
@@ -3157,13 +3157,13 @@ extern "C" float Actor_CalcEquippedWeight(void* self);
 extern "C" float GamePlayFormulas_GetActorFlyWalkSpeed(void* self, float a, int b);
 extern "C" float TESObjectREFR_GetScale(void* self);
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x58];
     uint8_t unk58[0x354];
     float unk3ac;
 };
 
-extern "C" float Actor_GetFlyWalkSpeed(Cls* self)
+extern "C" float Actor_GetFlyWalkSpeed(Actor* self)
 {
     float xmm1;
     if (Actor_IsOnMount(self)) {
@@ -3193,14 +3193,14 @@ extern "C" float Actor_CalcEquippedWeight(void* self);
 extern "C" float GamePlayFormulas_GetActorFlyRunSpeed(void* self, float a, uint32_t b, uint8_t c);
 extern "C" float TESObjectREFR_GetScale(void* self);
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x58];
     uint8_t unk58[0x354];
     float unk_3ac;
     uint8_t unk_3b0[0x128];
 };
 
-extern "C" float Actor_GetFlyRunSpeed(Cls* self)
+extern "C" float Actor_GetFlyRunSpeed(Actor* self)
 {
     float xmm6;
     if (Actor_IsOnMount(self)) {
@@ -3234,11 +3234,11 @@ extern "C" bool Actor_CanRun(void* self);
 extern "C" bool Actor_IsSneaking(void* self);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x128];
 };
 
-extern "C" uint32_t Actor_ModifyMoveModeForFollow(Cls* self, Cls* other, uint32_t flags, float a, float b)
+extern "C" uint32_t Actor_ModifyMoveModeForFollow(Actor* self, Actor* other, uint32_t flags, float a, float b)
 {
     float s = AiFormulas_GetFollowRadiusWalk(a);
     float c = AiFormulas_GetFollowRadiusMatchSpeed(a);
@@ -3276,29 +3276,29 @@ extern "C" float DEG_TO_RAD_Actor;
 extern "C" unsigned int xmm_80000000800000008000000080000000[4];
 
 // The sub-object.  src: reasoned name
-struct Sub
+struct TESRace
 {
     char pad000[0x274];
-    float m_f274;   // 0x274
+    float Data_fMaxRoll;   // 0x274
 };
 
 // The owner.  src: reasoned name
-struct Self
+struct Actor
 {
     char pad000[0x418];
-    Sub* m_p418;   // 0x418
+    TESRace* m_p418;   // 0x418
 };
 
 // Applies the value.  src: reasoned name
-extern "C" float TESObjectREFR_SetAngleOnReferenceY(Self* self, float a2);
+extern "C" float TESObjectREFR_SetAngleOnReferenceY(Actor* self, float a2);
 
 // Clamps the input to the scaled range and applies it.
 // src: reasoned name
-float Actor_SetBanking(Self* self, float x)
+float Actor_SetBanking(Actor* self, float x)
 {
     float v;
     if (self->m_p418 != NULL)
-        v = self->m_p418->m_f274;
+        v = self->m_p418->Data_fMaxRoll;
     else
         v = real_42b40000;
     v *= DEG_TO_RAD_Actor;
@@ -3922,21 +3922,21 @@ void Actor::UpdateVoiceTimer(bool force)
 // @f4 0x140dab4d0
 namespace ns_Actor_CalculateViewDelta {
 // src: reasoned name; three coordinates passed to the direction calculation.
-struct DirectionVector {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct PositionedObject;
+struct Actor;
 
 // src: reasoned name; the object's table of virtual operations.
 struct PositionedObjectVTable {
-    float (*operations[230])(PositionedObject*);
+    float (*operations[230])(Actor*);
 };
 
 // src: reasoned name; only the position and virtual orientation are understood.
-struct PositionedObject {
+struct Actor {
     PositionedObjectVTable* vtable;
     uint64_t unknown08;
     uint64_t unknown10;
@@ -3963,16 +3963,16 @@ struct PositionedObject {
     uint64_t unknownB8;
     uint64_t unknownC0;
     uint64_t unknownC8;
-    DirectionVector position;
+    NiPoint3 position;
 };
 
-extern float NiPoint3_GetZAngleFromVector(const DirectionVector* direction);
+extern float NiPoint3_GetZAngleFromVector(const NiPoint3* direction);
 extern float GetAngleDelta_BGSProcedureActivate(float orientation, float direction);
 
 // src: reasoned name; absolute horizontal heading difference to a position.
-float Actor_CalculateViewDelta(PositionedObject* object, const DirectionVector* target)
+float Actor_CalculateViewDelta(Actor* object, const NiPoint3* target)
 {
-    DirectionVector direction;
+    NiPoint3 direction;
     direction.x = target->x - object->position.x;
     direction.y = target->y - object->position.y;
     direction.z = target->z - object->position.z;
@@ -4411,12 +4411,12 @@ bool Actor::CanAimAtPoint(const NiPoint3& arPoint, float afMaxRotation) const
 
 // @f4 0x140dab9f0
 namespace ns_Actor_IsPointInHeadingCone_2 {
-struct Vec3
+struct NiPoint3
 {
     float x, y, z;
 };
 
-float NiPoint3_GetZAngleFromVector(Vec3* v);
+float NiPoint3_GetZAngleFromVector(NiPoint3* v);
 float GetAngleDelta_BGSProcedureActivate(float a, float b);
 
 class Actor
@@ -4623,7 +4623,7 @@ public:
     virtual void PlayPickUpSound();
     virtual float GetHeading();
 
-    bool Actor_IsPointInHeadingCone_2(const Vec3* target, float minAngle, float maxAngle);
+    bool Actor_IsPointInHeadingCone_2(const NiPoint3* target, float minAngle, float maxAngle);
 
     char pad08[0xd0 - 8];
     float x;                           // 0xd0
@@ -4631,9 +4631,9 @@ public:
     float z;                           // 0xd8
 };
 
-bool Actor::Actor_IsPointInHeadingCone_2(const Vec3* target, float minAngle, float maxAngle)
+bool Actor::Actor_IsPointInHeadingCone_2(const NiPoint3* target, float minAngle, float maxAngle)
 {
-    Vec3 delta;
+    NiPoint3 delta;
     delta.x = target->x - x;
     delta.y = target->y - y;
     delta.z = target->z - z;
@@ -4649,12 +4649,12 @@ bool Actor::Actor_IsPointInHeadingCone_2(const Vec3* target, float minAngle, flo
 
 // @f4 0x140dabac0
 namespace ns_Actor_CalculateHeadingDelta {
-struct Vec3
+struct NiPoint3
 {
     float x, y, z;
 };
 
-float NiPoint3_GetZAngleFromVector(Vec3* v);
+float NiPoint3_GetZAngleFromVector(NiPoint3* v);
 float GetAngleDelta_BGSProcedureActivate(float a, float b);
 
 class Actor
@@ -4861,7 +4861,7 @@ public:
     virtual void v198();
     virtual float V199();
 
-    float Actor_CalculateHeadingDelta(const Vec3* target);
+    float Actor_CalculateHeadingDelta(const NiPoint3* target);
 
     char pad08[0xd0 - 8];
     float x;                           // 0xd0
@@ -4869,9 +4869,9 @@ public:
     float z;                           // 0xd8
 };
 
-float Actor::Actor_CalculateHeadingDelta(const Vec3* target)
+float Actor::Actor_CalculateHeadingDelta(const NiPoint3* target)
 {
-    Vec3 delta;
+    NiPoint3 delta;
     delta.x = target->x - x;
     delta.y = target->y - y;
     delta.z = target->z - z;
@@ -5294,12 +5294,12 @@ float Actor::CalculateCachedEyeLevel() const
 
 // @f4 0x140db4cf0
 namespace ns_Actor_DoTriggerPain {
-struct Object;
-struct Object2;
+struct Actor;
+struct AIProcess;
 struct Object3;
 struct Object4;
 
-struct Object
+struct Actor
 {
     virtual void vf0();
     virtual void vf1();
@@ -5497,15 +5497,15 @@ struct Object
     uint8_t pad8[0x128];
     int m130; // +0x130
     uint8_t pad134[0x1cc];
-    Object2* m300; // +0x300
+    AIProcess* m300; // +0x300
     uint8_t pad308[0x16c];
     float m474; // +0x474
 };
 
-struct Object2
+struct AIProcess
 {
     uint8_t pad0[0xdf];
-    unsigned char mdf; // +0xdf
+    unsigned char ucProcessLevel; // +0xdf
 };
 
 struct Object3
@@ -5532,17 +5532,17 @@ void* ImageSpaceModifierInstanceForm_Trigger(void*, float, int);
 void* TESImageSpaceModifier_GetGetHit();
 void* AIProcess_SetVoiceTimer(void*, float, float);
 float AIProcess_GetVoiceTimer(void*);
-void* CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void*, Object*, int, int, int, unsigned char, float);
+void* CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void*, Actor*, int, int, int, unsigned char, float);
 void* Rumble_AddDiscreteRumble(int, float, float);
 
-void Actor_DoTriggerPain(Object* apArg1, unsigned char apArg2, unsigned char apArg3)
+void Actor_DoTriggerPain(Actor* apArg1, unsigned char apArg2, unsigned char apArg3)
 {
     unsigned char result = apArg1->vf192(0, apArg3);
     if (result == 0)
     {
         if ((((unsigned int)apArg1->m130 >> 0x15) & 0xf) == 0 || (((unsigned int)apArg1->m130 >> 0x15) & 0xf) == 7)
         {
-            if (((apArg1->m130 & 0x1e0000) != 0x80000 && apArg1->m300 != 0) && apArg1->m300->mdf == 0)
+            if (((apArg1->m130 & 0x1e0000) != 0x80000 && apArg1->m300 != 0) && apArg1->m300->ucProcessLevel == 0)
             {
                 float result2 = AIProcess_GetVoiceTimer(apArg1->m300);
                 if (apArg1->m474 < result2)
@@ -7424,7 +7424,7 @@ public:
     } Data;
 };
 
-class ActorMovementView : public TESObjectREFR
+class Actor : public TESObjectREFR
 {
 public:
     unsigned char pad_0110[0x308];
@@ -7440,31 +7440,31 @@ extern "C"
     extern const float real_42c80000;
     extern unsigned uiNumLegsToConsiderFullyCrippledSC;
     extern float fRotSpeedCondScaleMinSC_uValue_str;
-    extern ActorMovementView* TESObjectREFR_pPlayerRefr;
+    extern Actor* TESObjectREFR_pPlayerRefr;
 }
 
 extern "C"
 {
     ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
-    float TESObjectREFR_GetScale(ActorMovementView const* actor);
-    void BGSEntryPoint_HandleEntryPoint(int entryPoint, ActorMovementView* actor, float* value);
+    float TESObjectREFR_GetScale(Actor const* actor);
+    void BGSEntryPoint_HandleEntryPoint(int entryPoint, Actor* actor, float* value);
     float GamePlayFormulas_GetHavokMovementMult(float drawnWeaponWeight);
-    float ActorUtils_GetDrawnWeaponWeight(ActorMovementView const* actor);
-    bool Actor_CanRun(ActorMovementView const* actor);
-    void Actor_ModifyMovementTypeBasedOnAnimationState(ActorMovementView const* actor, Movement::TypeData& movementTypeData);
+    float ActorUtils_GetDrawnWeaponWeight(Actor const* actor);
+    bool Actor_CanRun(Actor const* actor);
+    void Actor_ModifyMovementTypeBasedOnAnimationState(Actor const* actor, Movement::TypeData& movementTypeData);
     void Movement_MaxSpeeds_ModifyRotationSpeeds(Movement::MaxSpeeds* speeds, float factor);
     void Movement_MaxSpeeds_ModifyRunTranslationSpeeds(Movement::MaxSpeeds* speeds, float factor);
     void Movement_MaxSpeeds_ModifyTranslationSpeeds(Movement::MaxSpeeds* speeds, float factor);
-    unsigned char Actor_GetMobilityCrippled(ActorMovementView const* actor);
+    unsigned char Actor_GetMobilityCrippled(Actor const* actor);
 }
 
 // src: PC_PDB_2019 0x140dc3cd0
-void ActorMovementView::Actor_ModifyMovementTypeBasedOnCurrentState(Movement::TypeData& arInOutMovementTypeData) const
+void Actor::Actor_ModifyMovementTypeBasedOnCurrentState(Movement::TypeData& arInOutMovementTypeData) const
 {
     Actor_ModifyMovementTypeBasedOnAnimationState(this, arInOutMovementTypeData);
 
     float fweightFactor = real_42c80000;
-    BGSEntryPoint_HandleEntryPoint(97, const_cast<ActorMovementView*>(this), &fweightFactor);
+    BGSEntryPoint_HandleEntryPoint(97, const_cast<Actor*>(this), &fweightFactor);
     fweightFactor = fweightFactor * real_3c23d70a;
 
     const float drawnWeaponWeight = ActorUtils_GetDrawnWeaponWeight(this);
@@ -7803,10 +7803,10 @@ public:
 };
 
 // bssystem/bstsmartpointer.h: ActionInput  // src: PDB 1.10.155
-struct ActionInputData
+struct Data
 {
-    ActionInputData() {}
-    ActionInputData(float value) : fData(value) {}
+    Data() {}
+    Data(float value) : fData(value) {}
     union
     {
         float fData;
@@ -7823,7 +7823,7 @@ struct ActionInput
     TESObjectREFR* spTargetRef;        // 0x10
     BGSAction* pAction;                // 0x18
     int ePriority;                     // 0x20
-    ActionInputData ActionData;        // 0x24
+    Data ActionData;        // 0x24
 };
 
 // shared/ai/action.h: ActionOutput  // src: PDB 1.10.155
@@ -7880,7 +7880,7 @@ void ActorMover_GetCurrentRequest(ActorMover* apMover, BSTSmartPointer<BSPathing
 unsigned int PathingRequestFlyAction_GetClassType();                            // PathingRequestFlyAction::GetClassType  // src: PDB 1.10.155
 void Actor_SetFlyState(Actor* apActor, int aeFlyState);      // Actor::SetFlyState  // src: PDB 1.10.155
 BGSDefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();                // BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance  // src: PDB 1.10.155
-void ActionInput_ctor(ActionInput* pInput, int ePriority, Actor* arRef, BGSAction* pAction, TESObjectREFR* pTargetRef, ActionInputData actionData); // ActionInput::ActionInput  // src: PDB 1.10.155
+void ActionInput_ctor(ActionInput* pInput, int ePriority, Actor* arRef, BGSAction* pAction, TESObjectREFR* pTargetRef, Data actionData); // ActionInput::ActionInput  // src: PDB 1.10.155
 void BSFixedString_ctor(BSFixedString* pString);              // BSFixedString::BSFixedString  // src: PDB 1.10.155
 void BSFixedString_operator_assign(BSFixedString* pString, const BSFixedString* apOther); // BSFixedString::operator=  // src: PDB 1.10.155
 void BSFixedString_dtor(BSFixedString* pString);              // BSFixedString::~BSFixedString  // src: PDB 1.10.155
@@ -8423,11 +8423,11 @@ float CalcFallingDamage(__int64 arActor, float afFallDistance, float afMinFallHe
 namespace ns_ValidateVendorFaction {
 
 
-struct VENDOR_DATA
+struct FACTION_VENDOR_DATA
 {
-	unsigned short usStartHour;
-	unsigned short usEndHour;
-	unsigned int uiLocationRadius;
+	unsigned short VendorValues_iStartHour;
+	unsigned short VendorValues_iEndHour;
+	unsigned int VendorValues_iLocationRadius;
 	unsigned char pad08[8];
 	PackageLocation* pVendorLocation;
 };
@@ -8440,7 +8440,7 @@ public:
 	unsigned char pad00[0x58];
 	unsigned int uiFlags;
 	unsigned char pad5c[0xa8 - 0x5c];
-	VENDOR_DATA VendorData;
+	FACTION_VENDOR_DATA VendorData;
 	TESCondition* pVendorConditions;
 };
 
@@ -8456,8 +8456,8 @@ namespace
 		{
 			return false;
 		}
-		const VENDOR_DATA* vendorData = &apFaction->VendorData;
-		if (!vendorData || AIProcess_fCurrentGameHour <= vendorData->usStartHour || AIProcess_fCurrentGameHour >= apFaction->VendorData.usEndHour)
+		const FACTION_VENDOR_DATA* vendorData = &apFaction->VendorData;
+		if (!vendorData || AIProcess_fCurrentGameHour <= vendorData->VendorValues_iStartHour || AIProcess_fCurrentGameHour >= apFaction->VendorData.VendorValues_iEndHour)
 		{
 			return false;
 		}
@@ -8468,7 +8468,7 @@ namespace
 		PackageLocation* location = vendorData->pVendorLocation;
 		if (location)
 		{
-			return location->IsAtLocation(&arActor, apFaction->VendorData.uiLocationRadius);
+			return location->IsAtLocation(&arActor, apFaction->VendorData.VendorValues_iLocationRadius);
 		}
 		return true;
 	}
@@ -8812,7 +8812,7 @@ int GetClothingValueVisitor_operator_call(GetClothingValueVisitor* self, const B
 
 // @f4 0x140dec130
 namespace ns_Movement_MaxSpeeds_ModifyRunTranslationSpeeds {
-struct ScaledRange {
+struct MaxSpeeds {
     float unk00;
     float unk04;
     float unk08;
@@ -8830,7 +8830,7 @@ struct ScaledRange {
     float unk38;
 };
 
-void Movement_MaxSpeeds_ModifyRunTranslationSpeeds(ScaledRange* range, float scale)
+void Movement_MaxSpeeds_ModifyRunTranslationSpeeds(MaxSpeeds* range, float scale)
 {
     if (scale < 0.0f)
         return;

@@ -132,7 +132,7 @@ extern "C" MovementHandlerAgentSprintActionTrigger* MovementHandlerAgentSprintAc
 
 // @f4 0x140f39660
 namespace ns_MovementHandlerAgentSprintActionTrigger_dtor {
-struct Object
+struct MovementHandlerAgentSprintActionTrigger
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -143,9 +143,9 @@ extern void* MovementHandlerAgentSprintActionTrigger_vftable_MovementAgent[];
 extern void* MovementHandlerAgentSprintActionTrigger_vftable_IMovementHandlerAgent[];
 extern void* IMovementSetSprinting_vftable[];
 void IMovementInterface_dtor(void* apThis);
-void MovementHandlerAgent_dtor(Object* apThis);
+void MovementHandlerAgent_dtor(MovementHandlerAgentSprintActionTrigger* apThis);
 
-void MovementHandlerAgentSprintActionTrigger_dtor(Object* apThis)
+void MovementHandlerAgentSprintActionTrigger_dtor(MovementHandlerAgentSprintActionTrigger* apThis)
 {
 	apThis->pVtable = MovementHandlerAgentSprintActionTrigger_vftable_MovementAgent;
 	apThis->pVtable18 = MovementHandlerAgentSprintActionTrigger_vftable_IMovementHandlerAgent;
@@ -218,7 +218,7 @@ public:
     virtual void Register(BSFixedString* apName, void* apData);
 };
 
-struct MovementSetSprinting
+struct MovementHandlerAgentSprintActionTrigger
 {
     uint8_t unk00[0x20];
     void* pData;       // +0x20
@@ -235,7 +235,7 @@ void BSFixedString_ctor_char(BSFixedString* apString, const char* apText);
 void atexit_atonexit(void (*apFunction)());
 
 // src: PC_PDB_2019 0x140f39790
-void MovementHandlerAgentSprintActionTrigger_RegisterWithController(MovementSetSprinting* self, IMovementControllerRegisterInterface* pRegisterInterface)
+void MovementHandlerAgentSprintActionTrigger_RegisterWithController(MovementHandlerAgentSprintActionTrigger* self, IMovementControllerRegisterInterface* pRegisterInterface)
 {
     self->pRegisterInterface = pRegisterInterface;
     void* outParam = &self->pData;
@@ -252,16 +252,16 @@ void MovementHandlerAgentSprintActionTrigger_RegisterWithController(MovementSetS
 
 // @f4 0x140f39800
 namespace ns_MovementHandlerAgentSprintActionTrigger_UnregisterWithController {
-struct Object;
-struct Object2;
+struct MovementHandlerAgentSprintActionTrigger;
+struct IMovementControllerRegisterInterface;
 
-struct Object
+struct MovementHandlerAgentSprintActionTrigger
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    IMovementControllerRegisterInterface* pRegisterInterface; // +0x30
 };
 
-struct Object2
+struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
     virtual void vf1();
@@ -276,9 +276,9 @@ void* BSFixedString_ctor_char(void*, const char*);
 void* atexit_atonexit(void (*)());
 void atexit_IMovementSetSprinting_QClassType_typeString();
 
-void MovementHandlerAgentSprintActionTrigger_UnregisterWithController(Object* apArg1)
+void MovementHandlerAgentSprintActionTrigger_UnregisterWithController(MovementHandlerAgentSprintActionTrigger* apArg1)
 {
-    if (apArg1->m30 != 0)
+    if (apArg1->pRegisterInterface != 0)
     {
         if ((IMovementSetSprinting_QClassType_local_static_guard & 1) == 0)
         {
@@ -286,15 +286,15 @@ void MovementHandlerAgentSprintActionTrigger_UnregisterWithController(Object* ap
             BSFixedString_ctor_char(IMovementSetSprinting_QClassType_typeString, "IMovementSetSprinting");
             atexit_atonexit(atexit_IMovementSetSprinting_QClassType_typeString);
         }
-        apArg1->m30->vf4(IMovementSetSprinting_QClassType_typeString);
-        apArg1->m30 = 0;
+        apArg1->pRegisterInterface->vf4(IMovementSetSprinting_QClassType_typeString);
+        apArg1->pRegisterInterface = 0;
     }
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_UnregisterWithController
 
 // @f4 0x140f39870
 namespace ns_MovementHandlerAgentSprintActionTrigger_Init {
-struct Source {
+struct BSPathingStreamRead {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
@@ -302,37 +302,37 @@ struct Source {
     virtual void unknown020(uint32_t& result);
 };
 
-struct Destination {
+struct MovementHandlerAgentSprintActionTrigger {
     uint8_t unknown000[0x38];
-    uint32_t unknown038;
+    uint32_t eState;
 };
 
-void MovementHandlerAgentSprintActionTrigger_Init(Destination* object, Source* source)
+void MovementHandlerAgentSprintActionTrigger_Init(MovementHandlerAgentSprintActionTrigger* object, BSPathingStreamRead* source)
 {
     uint32_t result;
     source->unknown020(result);
-    object->unknown038 = result;
+    object->eState = result;
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_Init
 
 // @f4 0x140f398a0
 namespace ns_MovementHandlerAgentSprintActionTrigger_Activate {
-struct Object;
-class Type1_10;
+struct MovementHandlerAgentSprintActionTrigger;
+class IMovementState;
 struct Result1;
 struct Local8;
 struct Result2;
 
-struct Object
+struct MovementHandlerAgentSprintActionTrigger
 {
 	char pad00[0x10];
-	Type1_10* p10;
+	IMovementState* pMovementState;
 	char pad18[0x10];
-	unsigned int u28;
-	unsigned int u2c;
+	unsigned int MyID;
+	unsigned int hActor;
 };
 
-class Type1_10
+class IMovementState
 {
 
 public:
@@ -359,19 +359,19 @@ struct Result2
 Result1* TESForm_GetFormByNumericID(unsigned int);
 Result2* Actor_GetActorHandle(Result1*, void*);
 
-void MovementHandlerAgentSprintActionTrigger_Activate(Object* apThis)
+void MovementHandlerAgentSprintActionTrigger_Activate(MovementHandlerAgentSprintActionTrigger* apThis)
 {
 	Local8 kLocal8;
-	unsigned int r0 = apThis->p10->V1();
+	unsigned int r0 = apThis->pMovementState->V1();
 	unsigned int v0 = (unsigned int)r0;
-	apThis->u28 = (unsigned int)r0;
+	apThis->MyID = (unsigned int)r0;
 	Result1* formByNumericID = TESForm_GetFormByNumericID(v0);
 	if (formByNumericID)
 	{
 	if (formByNumericID->u1a == 0x41)
 	{
 	Result2* actorHandle = Actor_GetActorHandle(formByNumericID, &kLocal8);
-	apThis->u2c = actorHandle->u0;
+	apThis->hActor = actorHandle->u0;
 	}
 	}
 }
@@ -389,18 +389,18 @@ void MovementHandlerAgentSprintActionTrigger_UpdateLargeDelta(MovementHandlerAge
 
 // @f4 0x140f39db0
 namespace ns_MovementHandlerAgentSprintActionTrigger_SetSprinting {
-struct UnknownRecord
+struct MovementHandlerAgentSprintActionTrigger
 {
     int unk00;
     int unk04;
-    int unk08;
+    int uiRefCount;
     int unk0c;
     int unk10;
     int unk14;
     int unk18;
     unsigned char unk1c;
 };
-void MovementHandlerAgentSprintActionTrigger_SetSprinting(UnknownRecord* record, unsigned char value)
+void MovementHandlerAgentSprintActionTrigger_SetSprinting(MovementHandlerAgentSprintActionTrigger* record, unsigned char value)
 {
     record->unk1c = value;
 }
@@ -408,11 +408,11 @@ void MovementHandlerAgentSprintActionTrigger_SetSprinting(UnknownRecord* record,
 
 // @f4 0x140f39dc0
 namespace ns_MovementHandlerAgentSprintActionTrigger_SetCrippled {
-struct UnknownRecord
+struct MovementHandlerAgentSprintActionTrigger
 {
     int unk00;
     int unk04;
-    int unk08;
+    int uiRefCount;
     int unk0c;
     int unk10;
     int unk14;
@@ -420,7 +420,7 @@ struct UnknownRecord
     unsigned char unk1c;
     unsigned char unk1d;
 };
-void MovementHandlerAgentSprintActionTrigger_SetCrippled(UnknownRecord* record, unsigned char value)
+void MovementHandlerAgentSprintActionTrigger_SetCrippled(MovementHandlerAgentSprintActionTrigger* record, unsigned char value)
 {
     record->unk1d = value;
 }
@@ -430,7 +430,7 @@ void MovementHandlerAgentSprintActionTrigger_SetCrippled(UnknownRecord* record, 
 namespace ns_MovementHandlerAgentSprintActionTrigger_GetIsSprinting {
 // MovementHandlerAgentSprintActionTrigger_GetIsSprinting: calls virtual function 31 of the object held at +0x10.
 // src: reasoned (name unknown)
-class Inner {
+class IMovementState {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -466,15 +466,15 @@ public:
     virtual void Unk1F();  // F8
 };
 
-struct Object {
+struct MovementHandlerAgentSprintActionTrigger {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Inner* inner;  // 10
+    IMovementState* inner;  // 10
 
     void MovementHandlerAgentSprintActionTrigger_GetIsSprinting();
 };
 
-void Object::MovementHandlerAgentSprintActionTrigger_GetIsSprinting()
+void MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger_GetIsSprinting()
 {
     inner->Unk1F();
 }
@@ -632,8 +632,8 @@ void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 bool Actor_GetMobilityCrippled(ResultObject* object);
 void BSFixedString_ctor(FixedString* str);
 void BSFixedString_dtor(FixedString* str);
-struct ActionInputData { float value; };
-void ActionInput_ctor(ActionData* action, int kind, ResultObject* object, void* selected, void* unused, ActionInputData input);
+struct Data { float value; };
+void ActionInput_ctor(ActionData* action, int kind, ResultObject* object, void* selected, void* unused, Data input);
 void TESActionData_DoIt(ActionData* action);
 void ActionInput_dtor(ActionData* action);
 
@@ -652,7 +652,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
     {
         if (!abSprint || !Actor_GetMobilityCrippled(result))
         {
-            ActionInputData input = {0.0f};
+            Data input = {0.0f};
             ActionData action;
 
             ActionInput_ctor(&action, 2, result, selected, 0, input);
@@ -774,7 +774,7 @@ bool MovementHandlerAgentSprintActionTrigger_lambda_dd64c516_helper_func_cdecl(M
 // @f4 0x140f3a260
 namespace ns_BSPathingStreamRead_ReadEnum_MovementHandlerAgentSprintActionTrigger {
 // An object; slot 4 writes a 32-bit value and returns a status.
-struct Source {
+struct BSPathingStreamRead {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -783,7 +783,7 @@ struct Source {
 };
 
 // Read the source's value into `*value` (through a local) and pass its status back.
-void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentSprintActionTrigger(Source* source, uint32_t* value)
+void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentSprintActionTrigger(BSPathingStreamRead* source, uint32_t* value)
 {
     uint32_t result;
     void* status = source->GetValue(&result);
@@ -1287,14 +1287,14 @@ void IMovementQueryPathFollowing_FindClosestPointOnPath_MovementHandlerAgentSpri
 
 // @f4 0x140f3a740
 namespace ns_MovementHandlerAgentSprintActionTrigger_GetWantSprinting {
-struct TargetStruct
+struct MovementHandlerAgentSprintActionTrigger
 {
     uint8_t unk00[0x1c];
     uint8_t unk1c;
     uint8_t unk1d;
 };
 
-extern "C" bool MovementHandlerAgentSprintActionTrigger_GetWantSprinting(TargetStruct* self)
+extern "C" bool MovementHandlerAgentSprintActionTrigger_GetWantSprinting(MovementHandlerAgentSprintActionTrigger* self)
 {
     if (self->unk1c != 0)
     {
@@ -1310,18 +1310,18 @@ extern "C" bool MovementHandlerAgentSprintActionTrigger_GetWantSprinting(TargetS
 
 // @f4 0x140f3a760
 namespace ns_MovementHandlerAgentSprintActionTrigger_GetWantSprintingInternal {
-struct TargetStruct
+struct MovementHandlerAgentSprintActionTrigger
 {
     uint8_t unk00[0x3c];
-    uint8_t unk3c;
-    uint8_t unk3d;
+    uint8_t bWantSprinting;
+    uint8_t bCrippled;
 };
 
-extern "C" bool MovementHandlerAgentSprintActionTrigger_GetWantSprintingInternal(TargetStruct* self)
+extern "C" bool MovementHandlerAgentSprintActionTrigger_GetWantSprintingInternal(MovementHandlerAgentSprintActionTrigger* self)
 {
-    if (self->unk3c != 0)
+    if (self->bWantSprinting != 0)
     {
-        if (self->unk3d == 0)
+        if (self->bCrippled == 0)
         {
             return true;
         }

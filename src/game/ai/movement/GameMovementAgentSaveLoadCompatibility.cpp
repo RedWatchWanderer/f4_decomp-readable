@@ -117,8 +117,8 @@ namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentKeepOffsetLoadScrapper
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper[];
 
-struct Key {
-    const void* data;
+struct BSFixedString {
+    const void* pData;
 };
 
 struct FactoryManager {
@@ -128,17 +128,17 @@ struct FactoryManager {
 // The factory manager singleton.
 FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const Key& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const BSFixedString& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
 struct LocalAutoRegisterFactory {
     const void* const* vftable;
 
-    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_MovementPlannerAgentKeepOffsetLoadScrapper(const Key& key);
+    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_MovementPlannerAgentKeepOffsetLoadScrapper(const BSFixedString& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_MovementPlannerAgentKeepOffsetLoadScrapper(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_MovementPlannerAgentKeepOffsetLoadScrapper(const BSFixedString& key)
 {
     vftable = AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;
     void* self = this;
@@ -532,7 +532,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
-struct MovementPlannerAgentScrapper
+struct MovementAgent
 {
     const void* vtable;
     void* owner;
@@ -540,17 +540,17 @@ struct MovementPlannerAgentScrapper
 };
 
 // Base scrapper constructor.
-void MovementAgent_ctor(MovementPlannerAgentScrapper* scrapper) throw();
+void MovementAgent_ctor(MovementAgent* scrapper) throw();
 
 // MovementPlannerAgentHorseControlsLoadScrapper vtable.
 extern const void* MovementPlannerAgentHorseControlsLoadScrapper_vftable[];
 
-MovementPlannerAgentScrapper* BSTDerivedCreator_Create_MovementPlannerAgentHorseControlsLoadScrapper()
+MovementAgent* BSTDerivedCreator_Create_MovementPlannerAgentHorseControlsLoadScrapper()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MovementPlannerAgentScrapper* scrapper = static_cast<MovementPlannerAgentScrapper*>(
-        MemoryManager_Instance_cbuffer.Allocate(sizeof(MovementPlannerAgentScrapper), 0, false));
+    MovementAgent* scrapper = static_cast<MovementAgent*>(
+        MemoryManager_Instance_cbuffer.Allocate(sizeof(MovementAgent), 0, false));
     if (scrapper)
     {
         MovementAgent_ctor(scrapper);
@@ -570,17 +570,17 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* MovementPlannerAgentKeepOffsetLoadScrapper_vftable;
 
-struct MovementPlannerAgentKeepOffsetLoadScrapper {
+struct MovementAgent {
     void* vtable;
 };
 
-extern "C" MovementPlannerAgentKeepOffsetLoadScrapper* BSTDerivedCreator_Create_MovementPlannerAgentKeepOffsetLoadScrapper()
+extern "C" MovementAgent* BSTDerivedCreator_Create_MovementPlannerAgentKeepOffsetLoadScrapper()
 {
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MovementPlannerAgentKeepOffsetLoadScrapper* obj =
-        static_cast<MovementPlannerAgentKeepOffsetLoadScrapper*>(
+    MovementAgent* obj =
+        static_cast<MovementAgent*>(
             MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0));
     if (obj != nullptr) {
         MovementAgent_ctor(obj);
@@ -783,19 +783,19 @@ void* MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType()
 
 // @f4 0x1409c3ae0
 namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType {
-struct NodeName
+struct BSFixedString
 {
-    uint64_t storage;
+    uint64_t pData;
 };
 
-extern NodeName anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString;
+extern BSFixedString anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString;
 extern uint32_t anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_local_static_guard; // initialisation flags of the function-local name object
 
-void BSFixedString_ctor_char(NodeName* name, const char* text);
+void BSFixedString_ctor_char(BSFixedString* name, const char* text);
 int atexit_atonexit(void (*function)());
 void atexit_anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString_address();
 
-NodeName* MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType()
+BSFixedString* MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType()
 {
     if (!(anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_local_static_guard & 1))
     {

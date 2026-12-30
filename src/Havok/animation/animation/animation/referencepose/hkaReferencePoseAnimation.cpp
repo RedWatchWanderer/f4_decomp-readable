@@ -186,16 +186,16 @@ int hkaReferencePoseAnimation_getNumDataChunks()
 
 // @f4 0x1419ae7f0
 namespace ns_hkaReferencePoseAnimation_getDataChunks {
-struct Object;
+struct DataChunk;
 
-struct Object
+struct DataChunk
 {
     void* m0; // +0x0
     int m8; // +0x8
 };
 
 
-void hkaReferencePoseAnimation_getDataChunks(void* apArg1, void* apArg2, void* apArg3, Object* apArg4)
+void hkaReferencePoseAnimation_getDataChunks(void* apArg1, void* apArg2, void* apArg3, DataChunk* apArg4)
 {
     apArg4->m0 = apArg1;
     apArg4->m8 = 0x40;
@@ -336,16 +336,16 @@ void hkaReferencePoseAnimation::samplePartialWithDataChunks(
 namespace ns_hkArrayUtil_destruct_hkaAnnotationTrack_Annotation {
 void hkStringPtr_dtor(void* entry);
 
-struct Entry_1419ae940 {
+struct hkStringPtr {
     char unk00[0x10];
 };
 
-struct Table_1419ae940 {
+struct Annotation {
     uint64_t unk00;
-    Entry_1419ae940 entries[1];
+    hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkaAnnotationTrack_Annotation(Table_1419ae940* table, int count)
+void hkArrayUtil_destruct_hkaAnnotationTrack_Annotation(Annotation* table, int count)
 {
     for (int index = count - 1; index >= 0; --index)
     {
@@ -358,15 +358,15 @@ void hkArrayUtil_destruct_hkaAnnotationTrack_Annotation(Table_1419ae940* table, 
 namespace ns_hkArrayUtil_destruct_hkaAnnotationTrack {
 void hkaAnnotationTrack_dtor(void* entry);
 
-struct Entry_1419ae980 {
+struct hkStringPtr {
     char unk00[0x18];
 };
 
-struct Table_1419ae980 {
-    Entry_1419ae980 entries[1];
+struct hkaAnnotationTrack {
+    hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkaAnnotationTrack(Table_1419ae980* table, int count)
+void hkArrayUtil_destruct_hkaAnnotationTrack(hkaAnnotationTrack* table, int count)
 {
     for (int index = count - 1; index >= 0; --index)
     {
@@ -616,16 +616,16 @@ hkRefPtr_1419aec10::~hkRefPtr_1419aec10() {
 
 // @f4 0x1419aed50
 namespace ns_hkaAnnotationTrack_dtor {
-struct Item_1419aed50 {
+struct Annotation {
     uint64_t unk00;
     uint64_t unk08;
 };
 
-struct Object_1419aed50 {
-    uint64_t unk00;
-    Item_1419aed50* data;
-    uint32_t size;
-    uint32_t capacity;
+struct hkaAnnotationTrack {
+    uint64_t m_trackName;
+    Annotation* m_annotations_m_data;
+    uint32_t m_annotations_m_size;
+    uint32_t m_annotations_m_capacityAndFlags;
 };
 
 class Allocator_1419aed50 {
@@ -646,18 +646,18 @@ static inline Allocator_1419aed50* GlobalAllocator_1419aed50()
 
 void hkStringPtr_dtor(void* arg);
 
-void hkaAnnotationTrack_dtor(Object_1419aed50* array)
+void hkaAnnotationTrack_dtor(hkaAnnotationTrack* array)
 {
-    Item_1419aed50* items = array->data;
-    for (int index = (int)array->size - 1; index >= 0; --index)
+    Annotation* items = array->m_annotations_m_data;
+    for (int index = (int)array->m_annotations_m_size - 1; index >= 0; --index)
         hkStringPtr_dtor(&items[index].unk08);
 
-    uint32_t capacity = array->capacity;
-    array->size = 0;
+    uint32_t capacity = array->m_annotations_m_capacityAndFlags;
+    array->m_annotations_m_size = 0;
     if ((int)capacity >= 0)
-        GlobalAllocator_1419aed50()->unk20(array->data, (capacity & 0x3fffffff) * 16);
-    array->data = 0;
-    array->capacity = 0x80000000;
+        GlobalAllocator_1419aed50()->unk20(array->m_annotations_m_data, (capacity & 0x3fffffff) * 16);
+    array->m_annotations_m_data = 0;
+    array->m_annotations_m_capacityAndFlags = 0x80000000;
 
     hkStringPtr_dtor(array);
 }
@@ -665,9 +665,9 @@ void hkaAnnotationTrack_dtor(Object_1419aed50* array)
 
 // @f4 0x1419aede0
 namespace ns_hkaReferencePoseAnimation_dtor {
-struct Object;
+struct hkaReferencePoseAnimation;
 
-struct Object
+struct hkaReferencePoseAnimation
 {
     uint8_t pad0[0x38];
     void* m38; // +0x38
@@ -694,7 +694,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkaReferencePoseAnimation_dtor(Object* apArg1)
+void hkaReferencePoseAnimation_dtor(hkaReferencePoseAnimation* apArg1)
 {
     if (apArg1->m38 != 0)
     {
@@ -811,11 +811,11 @@ void hkRefPtr<Obj_1419aef70>::operator=(Obj_1419aef70* e) {
 
 // @f4 0x1419af010
 namespace ns_hkaAnnotationTrack_Annotation_scalar_deleting_dtor {
-struct Object;
+struct Annotation;
 struct Object2;
 struct Object3;
 
-struct Object
+struct Annotation
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -838,7 +838,7 @@ extern int hkMemoryRouter_s_memoryRouter;
 void hkStringPtr_dtor(void*, int);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkaAnnotationTrack_Annotation_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* hkaAnnotationTrack_Annotation_scalar_deleting_dtor(Annotation* apArg1, int apArg2)
 {
     hkStringPtr_dtor(&apArg1->m8, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1462,16 +1462,16 @@ void hkaAnimation::getExtractedMotionDeltaReferenceFrame(hkReal time, hkReal nex
 
 // @f4 0x1419af4d0
 namespace ns_hkaAnimation_getExtractedMotionReferenceFrame {
-struct Object;
-struct Object2;
+struct hkaAnimation;
+struct hkaAnimatedReferenceFrame;
 
-struct Object
+struct hkaAnimation
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    hkaAnimatedReferenceFrame* m_extractedMotion; // +0x20
 };
 
-struct Object2
+struct hkaAnimatedReferenceFrame
 {
     virtual void vf0();
     virtual void vf1();
@@ -1481,9 +1481,9 @@ struct Object2
 };
 
 
-void hkaAnimation_getExtractedMotionReferenceFrame(Object* apArg1)
+void hkaAnimation_getExtractedMotionReferenceFrame(hkaAnimation* apArg1)
 {
-    apArg1->m20->vf4();
+    apArg1->m_extractedMotion->vf4();
 }
 }   // namespace ns_hkaAnimation_getExtractedMotionReferenceFrame
 
@@ -1551,12 +1551,12 @@ bool Obj::hkaReferencePoseAnimation_requiresSkeleton()
 
 // @f4 0x1419af520
 namespace ns_hkaReferencePoseAnimation_setSkeleton {
-struct Object;
+struct hkaReferencePoseAnimation;
 
-struct Object
+struct hkaReferencePoseAnimation
 {
     uint8_t pad0[0x38];
-    void* m38; // +0x38
+    void* m_skeleton; // +0x38
 };
 
 struct HkReferencedObject
@@ -1603,16 +1603,16 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkaReferencePoseAnimation_setSkeleton(Object* apArg1, void* apArg2)
+void hkaReferencePoseAnimation_setSkeleton(hkaReferencePoseAnimation* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if ((&apArg1->m38)[0])
+    if ((&apArg1->m_skeleton)[0])
     {
-        HkRemoveReference((&apArg1->m38)[0]);
+        HkRemoveReference((&apArg1->m_skeleton)[0]);
     }
-    (&apArg1->m38)[0] = apArg2;
+    (&apArg1->m_skeleton)[0] = apArg2;
 }
 }   // namespace ns_hkaReferencePoseAnimation_setSkeleton

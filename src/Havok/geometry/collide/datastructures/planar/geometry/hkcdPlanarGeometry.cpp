@@ -26,7 +26,7 @@
 
 // @f4 0x141f064b0
 namespace ns_hkcdPlanarGeometry_ctor_hkcdPlanarGeometryPolygonCollection {
-struct Object
+struct hkcdPlanarGeometry
 {
     void* m0;
     unsigned int m8;
@@ -55,7 +55,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkcdPlanarGeometry_ctor_hkcdPlanarGeometryPolygonCollection(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void* hkcdPlanarGeometry_ctor_hkcdPlanarGeometryPolygonCollection(hkcdPlanarGeometry* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkcdPlanarEntity_vftable;
@@ -86,7 +86,7 @@ void hkcdPlanarGeometry_recomputeVerticesCache(void* object, int flags);
 
 extern const char hkcdPlanarGeometry_vftable;
 
-struct GeometryObject {
+struct hkcdPlanarGeometry {
     const void* vtable;
     uint8_t unk08[8];
     uint64_t* slot10;
@@ -94,7 +94,7 @@ struct GeometryObject {
     uint64_t* slot28;
 };
 
-GeometryObject* hkcdPlanarGeometry_ctor_hkFinishLoadedObjectFlag(GeometryObject* object, int flags)
+hkcdPlanarGeometry* hkcdPlanarGeometry_ctor_hkFinishLoadedObjectFlag(hkcdPlanarGeometry* object, int flags)
 {
     const void** vtableSlot = &object->vtable;
     object->slot10 = 0;
@@ -758,7 +758,7 @@ struct Object2;
 struct Object3;
 struct hkcdPlanarGeometry;
 struct Object5;
-struct Object6;
+struct VertexStorage;
 struct Object7;
 
 struct Object
@@ -793,10 +793,10 @@ struct hkcdPlanarGeometry
 struct Object5
 {
     uint8_t pad0[0x28];
-    Object6* m28; // +0x28
+    VertexStorage* m28; // +0x28
 };
 
-struct Object6
+struct VertexStorage
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -868,14 +868,14 @@ void hkcdPlanarGeometry::copyVerticesCacheFrom(Object5* other)
 
 // @f4 0x141f133d0
 namespace ns_hkMemoryAllocator_bufAlloc_hkcdPlanarGeometryPrimitives {
-struct Object {
+struct hkMemoryAllocator {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
     virtual void* unknown018(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkcdPlanarGeometryPrimitives(Object* object, int& value)
+void* hkMemoryAllocator_bufAlloc_hkcdPlanarGeometryPrimitives(hkMemoryAllocator* object, int& value)
 {
     int scaled = value * 4;
     void* result = object->unknown018(&scaled);
@@ -1084,23 +1084,23 @@ namespace ns_hkDeallocateStack_VertexIdDiscriminant {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_VertexIdDiscriminant(void* ptr, int n) {
     int sz = (n * 4 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -1114,23 +1114,23 @@ namespace ns_hkDeallocateStack_hkcdPlanarGeometryPrimitives {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hkcdPlanarGeometryPrimitives(void* ptr, int n) {
     int sz = (n * 4 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -1144,23 +1144,23 @@ namespace ns_hkDeallocateStack_hkcdPlanarGeometryPredicates_Orientation {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hkcdPlanarGeometryPredicates_Orientation(void* ptr, int n) {
     int sz = (n * 4 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -1169,17 +1169,17 @@ void hkDeallocateStack_hkcdPlanarGeometryPredicates_Orientation(void* ptr, int n
 
 // @f4 0x141f15880
 namespace ns_hkInt128Vector4_setMul_3_hkSimdInt {
-struct Object;
-struct Object2;
+struct hkInt64Vector4;
+struct hkInt128Vector4;
 
-struct Object
+struct hkInt64Vector4
 {
     void* m0; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
 };
 
-struct Object2
+struct hkInt128Vector4
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -1189,7 +1189,7 @@ struct Object2
 
 void hkSimdInt_128_setMul(void*, void*, void*);
 
-void hkInt128Vector4_setMul_3(Object2* apArg1, void* apArg2, Object* apArg3)
+void hkInt128Vector4_setMul_3(hkInt128Vector4* apArg1, void* apArg2, hkInt64Vector4* apArg3)
 {
     hkSimdInt_128_setMul(apArg1, apArg2, apArg3->m0);
     hkSimdInt_128_setMul(&apArg1->m10, apArg2, apArg3->m8);
@@ -1199,11 +1199,11 @@ void hkInt128Vector4_setMul_3(Object2* apArg1, void* apArg2, Object* apArg3)
 
 // @f4 0x141f16430
 namespace ns_hkInt128Vector4_setSub_3 {
-struct Object;
+struct hkInt128Vector4;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkInt128Vector4
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -1229,7 +1229,7 @@ struct Object3
 
 void hkSimdInt_128_setSub(void*, void*, void*);
 
-void hkInt128Vector4_setSub_3(Object3* apArg1, Object2* apArg2, Object* apArg3)
+void hkInt128Vector4_setSub_3(Object3* apArg1, Object2* apArg2, hkInt128Vector4* apArg3)
 {
     hkSimdInt_128_setSub(apArg1, apArg2, apArg3);
     hkSimdInt_128_setSub(&apArg1->m10, &apArg2->m10, &apArg3->m10);
@@ -1974,16 +1974,16 @@ hkRefPtr<hkcdPlanarGeometryPlanesCollection>::~hkRefPtr() {
 
 // @f4 0x141f17480
 namespace ns_hkcdPlanarGeometry_VertexStorage_dtor {
-struct Object;
+struct VertexStorage;
 struct Object2;
 
-struct Object
+struct VertexStorage
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
+    void* m_data; // +0x10
+    int m_size; // +0x18
+    int m_capacityAndFlags; // +0x1c
 };
 
 struct Object2
@@ -1999,17 +1999,17 @@ extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkcdPlanarGeometry_VertexStorage_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hkcdPlanarGeometry_VertexStorage_dtor(Object* apArg1)
+void* hkcdPlanarGeometry_VertexStorage_dtor(VertexStorage* apArg1)
 {
     apArg1->m0 = hkcdPlanarGeometry_VertexStorage_vftable;
-    int value = (&apArg1->m1c)[0];
-    apArg1->m18 = 0;
+    int value = (&apArg1->m_capacityAndFlags)[0];
+    apArg1->m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m10, (value & 0x3fffffff) * 0x20);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_data, (value & 0x3fffffff) * 0x20);
     }
-    apArg1->m10 = 0;
-    apArg1->m1c = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -2017,19 +2017,19 @@ void* hkcdPlanarGeometry_VertexStorage_dtor(Object* apArg1)
 
 // @f4 0x141f174f0
 namespace ns_hkFindUniquePositionsUtil_dtor {
-struct Object;
+struct hkFindUniquePositionsUtil;
 struct Object2;
 
-struct Object
+struct hkFindUniquePositionsUtil
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_positions_m_data; // +0x0
+    int m_positions_m_size; // +0x8
+    int m_positions_m_capacityAndFlags; // +0xc
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
-    void* m20; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
+    void* m_entries_m_data; // +0x20
+    int m_entries_m_size; // +0x28
+    int m_entries_m_capacityAndFlags; // +0x2c
 };
 
 struct Object2
@@ -2045,26 +2045,26 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
-void hkFindUniquePositionsUtil_dtor(Object* apArg1)
+void hkFindUniquePositionsUtil_dtor(hkFindUniquePositionsUtil* apArg1)
 {
-    int value = apArg1->m2c;
-    apArg1->m28 = 0;
+    int value = apArg1->m_entries_m_capacityAndFlags;
+    apArg1->m_entries_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m20, (value & 0x3fffffff) * 8);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_entries_m_data, (value & 0x3fffffff) * 8);
     }
-    apArg1->m20 = 0;
-    apArg1->m2c = 0x80000000;
+    apArg1->m_entries_m_data = 0;
+    apArg1->m_entries_m_capacityAndFlags = 0x80000000;
     hkMapBase_clearAndDeallocate_uint64(&apArg1->m10, &hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(&apArg1->m10);
-    int value5 = apArg1->mc;
-    apArg1->m8 = 0;
+    int value5 = apArg1->m_positions_m_capacityAndFlags;
+    apArg1->m_positions_m_size = 0;
     if (value5 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m0, (value5 & 0x3fffffff) * 0x10);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_positions_m_data, (value5 & 0x3fffffff) * 0x10);
     }
-    apArg1->m0 = 0;
-    apArg1->mc = 0x80000000;
+    apArg1->m_positions_m_data = 0;
+    apArg1->m_positions_m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkFindUniquePositionsUtil_dtor
 
@@ -2209,12 +2209,12 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 
 // @f4 0x141f17990
 namespace ns_hkcdPlanarGeometry_VertexStorage_scalar_deleting_dtor {
-struct Object;
+struct VertexStorage;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct VertexStorage
 {
     void* m0; // +0x0
     uint8_t pad8[0x2];
@@ -2253,7 +2253,7 @@ extern unsigned char hkcdPlanarGeometry_VertexStorage_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
-void* hkcdPlanarGeometry_VertexStorage_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* hkcdPlanarGeometry_VertexStorage_scalar_deleting_dtor(VertexStorage* apArg1, int apArg2)
 {
     apArg1->m0 = hkcdPlanarGeometry_VertexStorage_vftable;
     int value = (&apArg1->m1c)[0];
@@ -2409,7 +2409,7 @@ namespace ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -2418,7 +2418,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkFindUniquePositionsUtil_Entry_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkFindUniquePositionsUtil_Entry_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -2629,7 +2629,7 @@ template PlaneId* hkArrayBase<PlaneId>::_expandBy(hkMemoryAllocator& alloc, int 
 namespace ns_hkArrayBase_hkVector4d_expandOne {
 struct LocalEntryArray;
 
-struct Object
+struct hkVector4d
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -2639,13 +2639,13 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    hkVector4d* data;
     int32_t size;
     uint32_t flags;
 };
 void hkArrayUtil_reserveMore(void*, LocalEntryArray*, uint32_t);
 
-Object* hkArrayBase_hkVector4d_expandOne(EntryArray* array, void* lock)
+hkVector4d* hkArrayBase_hkVector4d_expandOne(EntryArray* array, void* lock)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, reinterpret_cast<LocalEntryArray*>(array), 0x20);
@@ -3469,7 +3469,7 @@ hkElemStub *hkArrayStub::hkArray_expandBy_hkHandle(int n)
 
 // @f4 0x141f1d1c0
 namespace ns_hkArray_hkVector4d_hkContainerHeapAllocator_expandOne {
-struct Entry
+struct hkVector4d
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -3479,7 +3479,7 @@ struct Entry
 
 struct EntryArray
 {
-    Entry* data;
+    hkVector4d* data;
     int32_t size;
     uint32_t flags;
 };
@@ -3488,7 +3488,7 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, EntryArray* array, uint32_t count);
 
-Entry* hkArray_hkVector4d_hkContainerHeapAllocator_expandOne(EntryArray* array)
+hkVector4d* hkArray_hkVector4d_hkContainerHeapAllocator_expandOne(EntryArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
@@ -3795,20 +3795,20 @@ struct hkVector4d
     __m128d zw;
 };
 
-struct LocalHkVector4dComparison
+struct hkVector4dComparison
 {
     __m128d xy;
     __m128d zw;
 };
 
-struct LocalVector
+struct Vector
 {
     hkVector4d m_val;
     hkVector4d m_err;
-    void hkcdMathErrorBoundsCalculator_Vector_setFlipSign(const LocalVector& v, const LocalHkVector4dComparison& m);
+    void hkcdMathErrorBoundsCalculator_Vector_setFlipSign(const Vector& v, const hkVector4dComparison& m);
 };
 
-void LocalVector::hkcdMathErrorBoundsCalculator_Vector_setFlipSign(const LocalVector& v, const LocalHkVector4dComparison& m)
+void Vector::hkcdMathErrorBoundsCalculator_Vector_setFlipSign(const Vector& v, const hkVector4dComparison& m)
 {
     const __m128i s0 = _mm_slli_epi64(_mm_srli_epi64(_mm_castpd_si128(m.xy), 63), 63);
     const __m128i s1 = _mm_slli_epi64(_mm_srli_epi64(_mm_castpd_si128(m.zw), 63), 63);

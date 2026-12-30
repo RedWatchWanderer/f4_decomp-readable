@@ -1007,22 +1007,22 @@ struct __declspec(align(16)) RotationRow {
         return *this;
     }
 };
-struct __declspec(align(16)) ProjectileRotation {
+struct __declspec(align(16)) NiTransform {
     RotationRow first, second, third;
-    ProjectileRotation() {}
-    ProjectileRotation(const ProjectileRotation& v) : first(v.first), second(v.second), third(v.third) {}
+    NiTransform() {}
+    NiTransform(const NiTransform& v) : first(v.first), second(v.second), third(v.third) {}
     void NiMatrix3_FromEulerAnglesZXY(float yaw, float pitch, float roll);
     bool NiMatrix3_ToEulerAnglesZXY(float& yaw, float& pitch, float& roll) const;
 };
-struct ProjectileNode {
+struct NiAVObject {
     char objectState[0x30];
-    ProjectileRotation rotation;
-    ProjectilePoint position;
+    NiTransform m_kLocal;
+    ProjectilePoint m_kLocal_m_Translate;
 };
 struct Projectile;
 struct ProjectileMethods {
     void (*other[140])();
-    ProjectileNode* (*getNode)(Projectile*);
+    NiAVObject* (*getNode)(Projectile*);
 };
 struct Projectile {
     ProjectileMethods* methods;
@@ -1037,23 +1037,23 @@ struct Projectile {
     bool adjustsElevation() const { return ((flags >> 6) & 1) != 0; }
 };
 extern const float NI_HALF_PI_Projectile;
-void Projectile_Sync3DWithReference(Projectile* projectile, bool rotate, bool elevate, ProjectileNode* node) {
+void Projectile_Sync3DWithReference(Projectile* projectile, bool rotate, bool elevate, NiAVObject* node) {
     if (!node) node = projectile->methods->getNode(projectile);
     if (node) {
-        node->position = projectile->position;
+        node->m_kLocal_m_Translate = projectile->position;
         if (rotate) {
-            ProjectileRotation rotation;
+            NiTransform rotation;
             rotation.NiMatrix3_FromEulerAnglesZXY(projectile->angles.z, projectile->angles.x, projectile->angles.y);
-            node->rotation = rotation;
+            node->m_kLocal = rotation;
         }
         if (elevate && projectile->adjustsElevation()) {
-            ProjectileRotation rotation = node->rotation;
+            NiTransform rotation = node->m_kLocal;
             float yaw, pitch, roll;
             rotation.NiMatrix3_ToEulerAnglesZXY(yaw, pitch, roll);
             float sine = projectile->movementDirection.z;
             pitch = -(sine > -1.0f ? (sine < 1.0f ? asinf(sine) : NI_HALF_PI_Projectile) : -NI_HALF_PI_Projectile);
             rotation.NiMatrix3_FromEulerAnglesZXY(yaw, pitch, roll);
-            node->rotation = rotation;
+            node->m_kLocal = rotation;
         }
     }
 }

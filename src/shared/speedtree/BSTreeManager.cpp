@@ -117,13 +117,13 @@ LocalBSTreeManager::LocalBSTreeManager() : pICamera(0)
 
 // @f4 0x140694ff0
 namespace ns_BSTreeManager_SetCullingCamera {
-struct UnkObject {
+struct BSTreeManager {
     uint64_t unk00;
-    void* unk08;
+    void* pICamera;
 };
 
-void BSTreeManager_SetCullingCamera(UnkObject* self, void* value) {
-    self->unk08 = value;
+void BSTreeManager_SetCullingCamera(BSTreeManager* self, void* value) {
+    self->pICamera = value;
 }
 }   // namespace ns_BSTreeManager_SetCullingCamera
 
@@ -273,13 +273,13 @@ int CompareHeight(const NiAVObject* left, const NiAVObject* right)
 // @f4 0x140696110
 namespace ns_BSTreeManager_SetTreesEnabled {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct BSTreeManager {
     uint8_t unknown0[1];
-    bool value;
+    bool bTreesEnabled;
 };
 
 // Stores the incoming value into the object's field.
-void BSTreeManager_SetTreesEnabled(Owner* p, bool value) { p->value = value; }
+void BSTreeManager_SetTreesEnabled(BSTreeManager* p, bool value) { p->bTreesEnabled = value; }
 }   // namespace ns_BSTreeManager_SetTreesEnabled
 
 // @f4 0x140696120
@@ -481,19 +481,19 @@ bool BSTreeManager_lambda_50590b6e_helper_func_cdecl(void* const& item)
 
 // @f4 0x140697200
 namespace ns_BSTArray_Add_BSLeafAnimNode {
-struct RefCounted {
+struct BSLeafAnimNode {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(BSLeafAnimNode* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
-    RefCounted* object;
+    BSLeafAnimNode* object;
 };
 
 struct RefArray {
@@ -502,7 +502,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_BSLeafAnimNode(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_BSLeafAnimNode(RefArray* array, BSLeafAnimNode* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -515,19 +515,19 @@ unsigned int BSTArray_Add_BSLeafAnimNode(RefArray* array, RefCounted* item)
 
 // @f4 0x140697270
 namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Add_BSTreeNode {
-struct RefCounted {
+struct BSTreeNode {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(BSTreeNode* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
-    RefCounted* object;
+    BSTreeNode* object;
 };
 
 struct RefArray {
@@ -536,7 +536,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Add_BSTreeNode(RefArray* array, RefCounted* item)
+unsigned int BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Add_BSTreeNode(RefArray* array, BSTreeNode* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -710,29 +710,29 @@ struct ItemArray
 	uint32_t size;      // 10
 };
 
-struct UpdateContext
+struct UpdateTreeAnimationsFunctor
 {
 	__m128    origin;   // 00
-	float     delta;    // 10
+	float     fUpdateTime;    // 10
 	uint32_t  pad14;    // 14
-	uint32_t* counter;  // 18
+	uint32_t* uiNumTreesUpdated;  // 18
 };
 
-void BSTreeNodeUtils_Iterate(ItemArray& a_items, UpdateContext& a_context)
+void BSTreeNodeUtils_Iterate(ItemArray& a_items, UpdateTreeAnimationsFunctor& a_context)
 {
 	for (uint32_t i = 0; i < a_items.size; ++i) {
 		if ((i & 3) == 0 && BSPrecisionTimer_GetTimer() - BSTreeNodeUtils_kTreeAnimationTimer > BSTreeNodeUtils_kTreeAnimationTimer_iTargetTime)
 			return;
 		Item* item = a_items.data[i];
 		if (item && item->data && item->data->unkE0 && item->IsActive()) {
-			item->elapsed += a_context.delta;
+			item->elapsed += a_context.fUpdateTime;
 			__m128 diff = _mm_sub_ps(_mm_loadu_ps(item->position), a_context.origin);
 			__m128 sq = _mm_mul_ps(diff, diff);
 			__m128 yz = _mm_shuffle_ps(sq, sq, _MM_SHUFFLE(2, 1, 2, 1));
 			sq = _mm_add_ss(sq, yz);
 			yz = _mm_shuffle_ps(yz, yz, _MM_SHUFFLE(1, 1, 1, 1));
 			_mm_store_ss(&item->distanceSq, _mm_add_ss(sq, yz));
-			++*a_context.counter;
+			++*a_context.uiNumTreesUpdated;
 		}
 	}
 }
@@ -1416,20 +1416,20 @@ void BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_DestructItems(RefCounte
 
 // @f4 0x140698620
 namespace ns_BSPrecisionTimer_ElapsedTime {
-struct Object;
+struct BSPrecisionTimer;
 
-struct Object
+struct BSPrecisionTimer
 {
-	unsigned __int64 u0;
+	unsigned __int64 iStartTime;
 };
 
 extern float BSPrecisionTimer_fFrequencyMSRecip;
 unsigned __int64 BSPrecisionTimer_GetTimer();
 
-float BSPrecisionTimer_ElapsedTime(Object* apThis)
+float BSPrecisionTimer_ElapsedTime(BSPrecisionTimer* apThis)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	return (float)((__int64)(timer - apThis->u0)) * BSPrecisionTimer_fFrequencyMSRecip;
+	return (float)((__int64)(timer - apThis->iStartTime)) * BSPrecisionTimer_fFrequencyMSRecip;
 }
 }   // namespace ns_BSPrecisionTimer_ElapsedTime
 
@@ -1446,12 +1446,12 @@ void* BSFadeNodeCuller_GetRTTI()
 
 // @f4 0x1406986a0
 namespace ns_TESObjectTREE_GetTreeType {
-struct Obj {
+struct TESObjectTREE {
     char m_pad[0x110];
-    int m_value;
+    int eType;
 };
 
-int TESObjectTREE_GetTreeType(Obj* self) { return self->m_value; }
+int TESObjectTREE_GetTreeType(TESObjectTREE* self) { return self->eType; }
 }   // namespace ns_TESObjectTREE_GetTreeType
 
 // @f4 0x1406986b0

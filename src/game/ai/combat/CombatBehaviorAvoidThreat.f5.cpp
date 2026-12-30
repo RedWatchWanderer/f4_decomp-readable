@@ -265,9 +265,9 @@ struct BehaviorFrames {
     BehaviorFrame local[1];
   };
 };
-struct BehaviorCursor {
-  BehaviorFrames *frames;
-  unsigned index;
+struct ObjectPtr {
+  BehaviorFrames *pThread;
+  unsigned uiStackIndex;
   unsigned depth;
 };
 struct CombatBehaviorContextAvoidThreat {
@@ -276,16 +276,16 @@ struct CombatBehaviorContextAvoidThreat {
 class CombatBehaviorThread {
 public:
   char stackAndExecutionState[0x128];
-  BehaviorCursor current;
-  char pad[0x158 - 0x128 - sizeof(BehaviorCursor)];
+  ObjectPtr current;
+  char pad[0x158 - 0x128 - sizeof(ObjectPtr)];
   CombatBehaviorController *pController;
-  BehaviorCursor GetCurrent() const { return current; }
+  ObjectPtr GetCurrent() const { return current; }
   CombatBehaviorContextAvoidThreat *GetContext() const {
-    BehaviorCursor cur = GetCurrent();
-    BehaviorFrames *frames = cur.frames;
+    ObjectPtr cur = GetCurrent();
+    BehaviorFrames *frames = cur.pThread;
     BehaviorFrame *entries = (frames->capacity & 0x80000000u) ? frames->local : frames->heap;
     return reinterpret_cast<CombatBehaviorContextAvoidThreat *>(frames->stack.pBuffer +
-                                                                entries[cur.index].stackOffset);
+                                                                entries[cur.uiStackIndex].stackOffset);
   }
   void SetFailed(bool abFailed);
   void Ascend();

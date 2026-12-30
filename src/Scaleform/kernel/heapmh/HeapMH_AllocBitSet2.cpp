@@ -567,7 +567,7 @@ struct Local {
     uint8_t unk20[0x20];
 };
 
-struct Source {
+struct PageMH {
     uint8_t unk00[0x18];
     void* container;
 };
@@ -575,7 +575,7 @@ struct Source {
 void Scaleform_HeapMH_GetMagicHeaders(void* container, Local* out);
 int64_t Scaleform_Heap_BitSet2_GetBlockSize(void* base, int64_t count);
 
-int64_t Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(void* unused, Source* source, uint8_t* ptr)
+int64_t Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(void* unused, PageMH* source, uint8_t* ptr)
 {
     Local local;
     Scaleform_HeapMH_GetMagicHeaders(source->container, &local);

@@ -40,35 +40,35 @@ struct BSFixedString { void* data; ~BSFixedString(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);
-struct Stream { unsigned int state; void* data; void BSSystemFile_dtor(); };
+struct BSSystemFile { unsigned int state; void* data; void BSSystemFile_dtor(); };
 struct Registry { void LogWriteThread_RemoveLog(void*); };
 Registry* BSTSingletonImplicit_LogWriteThread_QInstance();
 extern char str_Log_closed;
-struct ScriptObj {
-    BSFixedString name;
-    BSFixedString type;
+struct BSLog {
+    BSFixedString sLogName;
+    BSFixedString sLogPath;
     char pad[0x10];
-    void* buffer;
+    void* pBuffer;
     char pad2[8];
-    void* a;
-    void* b;
+    void* pWritePos;
+    void* pReadPos;
     char pad3[8];
-    Stream stream;
+    BSSystemFile stream;
     void BSLog_WriteEntry(const char*, bool);
     void BSLog_dtor();
 };
-void ScriptObj::BSLog_dtor() {
-    if (buffer) BSTSingletonImplicit_LogWriteThread_QInstance()->LogWriteThread_RemoveLog(this);
+void BSLog::BSLog_dtor() {
+    if (pBuffer) BSTSingletonImplicit_LogWriteThread_QInstance()->LogWriteThread_RemoveLog(this);
     BSLog_WriteEntry(&str_Log_closed, true);
-    void* p = buffer;
+    void* p = pBuffer;
     if (MemoryManager_Instance_uiinitFence.state != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(p, false);
-    buffer = 0;
-    a = 0;
-    b = 0;
+    pBuffer = 0;
+    pWritePos = 0;
+    pReadPos = 0;
     stream.BSSystemFile_dtor();
-    type.~BSFixedString();
-    name.~BSFixedString();
+    sLogPath.~BSFixedString();
+    sLogName.~BSFixedString();
 }
 }   // namespace ns_BSLog_dtor
 

@@ -181,36 +181,36 @@ struct BSEffectShader {
     unsigned int flags;
 };
 
-struct PassMaterial {
+struct BSShaderProperty {
     unsigned char materialData[0x30];
-    unsigned __int64 flags;
+    unsigned __int64 ulFlags;
 };
 
-struct RenderPassInfo {
+struct BSRenderPass {
     unsigned char passData[0x10];
-    PassMaterial* material;
+    BSShaderProperty* pShaderProperty;
     unsigned char geometryData[0x34];
-    unsigned char type;
+    unsigned char eAccumulationHint;
 };
 
-void BSEffectShader_RestoreGeometry(const BSEffectShader* shader, const RenderPassInfo* pass)
+void BSEffectShader_RestoreGeometry(const BSEffectShader* shader, const BSRenderPass* pass)
 {
-    const PassMaterial* material = pass->material;
-    if (((material->flags & (1ULL << 32)) <= 0) && pass->type != 3) {
+    const BSShaderProperty* material = pass->pShaderProperty;
+    if (((material->ulFlags & (1ULL << 32)) <= 0) && pass->eAccumulationHint != 3) {
         RenderPassState& depth = CurrentPassState();
         if (depth.depthMode != 3) {
             depth.dirty |= 4;
             depth.depthMode = 3;
         }
     }
-    if (((material->flags & (1ULL << 31)) <= 0)) {
+    if (((material->ulFlags & (1ULL << 31)) <= 0)) {
         RenderPassState& depth = CurrentPassState();
         if (depth.depthMode != 3) {
             depth.dirty |= 4;
             depth.depthMode = 3;
         }
     }
-    if ((material->flags & (1ULL << 48)) > 0) {
+    if ((material->ulFlags & (1ULL << 48)) > 0) {
         RenderPassState& raster = CurrentPassState();
         if (raster.rasterState != 0) {
             raster.dirty |= 8;
@@ -234,7 +234,7 @@ void BSEffectShader_RestoreGeometry(const BSEffectShader* shader, const RenderPa
             depth.depthMode = 3;
         }
     }
-    if ((pass->material->flags & (1ULL << 45)) > 0) {
+    if ((pass->pShaderProperty->ulFlags & (1ULL << 45)) > 0) {
         RenderPassState& raster = CurrentPassState();
         if (raster.depthBias != 0) {
             raster.dirty |= 8;
@@ -290,17 +290,17 @@ struct VertexConstantIndices
 extern PixelConstantIndices* BSShader_pCurrentPixelShader;
 extern VertexConstantIndices* BSShader_pCurrentVertexShader;
 
-struct RendererTexture
+struct Texture
 {
-    void* pResource;
+    void* pSRView;
     uint8_t pad08[0x34];
-    uint8_t ucMinLod;
+    uint8_t uiMinLOD;
 };
 
-struct FormHolder
+struct NiTexture
 {
     uint8_t pad00[0x38];
-    RendererTexture* pRendererTexture;
+    Texture* pRendererTexture;
 };
 
 struct RenderState
@@ -343,15 +343,15 @@ static RenderState* QRenderState()
 }
 
 // Stand-in for the renderer's pixel shader texture setter.
-static void SetPSTexture(unsigned int auiSlot, RendererTexture* apTexture)
+static void SetPSTexture(unsigned int auiSlot, Texture* apTexture)
 {
-    void* resource = apTexture ? apTexture->pResource : 0;
+    void* resource = apTexture ? apTexture->pSRView : 0;
     RenderState* state = QRenderState();
     if (state->pPSTexture[auiSlot] != resource) {
         state->uiPSTextureDirtyBits |= 1 << auiSlot;
         state->pPSTexture[auiSlot] = resource;
         if (apTexture) {
-            uint32_t minLod = apTexture->ucMinLod;
+            uint32_t minLod = apTexture->uiMinLOD;
             if (state->uiPSTextureMinLodMode[auiSlot] != minLod) {
                 state->uiPSTextureMinLodMode[auiSlot] = minLod;
                 state->uiPSSamplerDirtyBits |= 1 << auiSlot;
@@ -424,9 +424,9 @@ struct BSEffectShaderData
 {
     void* pNodeFilterFunction;
     uint64_t unk08;
-    FormHolder* spBaseTexture;
-    FormHolder* spPaletteTexture;
-    FormHolder* spBlockOutTexture;
+    NiTexture* spBaseTexture;
+    NiTexture* spPaletteTexture;
+    NiTexture* spBlockOutTexture;
     uint32_t eTextureClampMode;
     NiColorA FillColor;
     NiColorA RimColor;
@@ -811,10 +811,10 @@ BSEffectShader* BSEffectShader_ScalarDeletingDestructor(BSEffectShader* object, 
 
 // @f4 0x142888e20
 namespace ns_BSGraphics_Renderer_SetTexture_BSEffectShader {
-struct Source {
-    void* handle;               // 0x0
+struct Texture {
+    void* pSRView;               // 0x0
     char pad08[0x3c - 0x8];
-    uint8_t slot;               // 0x3c
+    uint8_t uiMinLOD;               // 0x3c
 };
 
 struct RenderState {
@@ -834,16 +834,16 @@ struct Context {
 extern __declspec(thread) Context* BSGraphics_pCurContext;
 extern Context* BSGraphics_pDefaultContext;
 
-void BSGraphics_Renderer_SetTexture_BSEffectShader(void* unused, uint32_t index, Source* source, uint32_t minSlot)
+void BSGraphics_Renderer_SetTexture_BSEffectShader(void* unused, uint32_t index, Texture* source, uint32_t minSlot)
 {
-    void* pointer = source ? source->handle : 0;
+    void* pointer = source ? source->pSRView : 0;
     RenderState& s = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
     if (s.pointers[index] != pointer)
     {
         s.pointers[index] = pointer;
         s.dirtyA |= 1 << index;
     }
-    uint32_t slot = source->slot;
+    uint32_t slot = source->uiMinLOD;
     if (slot > minSlot)
         minSlot = slot;
     if (s.slots[index] != minSlot)

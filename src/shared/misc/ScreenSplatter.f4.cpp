@@ -66,13 +66,13 @@ public:
   NiPointer(T *p) : m_pObject(p) { Acquire(p); }
   ~NiPointer() { Release(m_pObject); }
 };
-struct SplatterData {
+struct BSSplatterData {
   float elapsed, duration, alpha;
-  unsigned count;
+  unsigned uiCount;
 };
 class BSSplatterExtraData : public NiExtraData {
 public:
-  SplatterData data;
+  BSSplatterData data;
 };
 class NiObjectNET : public NiRefObject {
 public:
@@ -139,7 +139,7 @@ void ScreenSplatter::Update() {
             static_cast<BSSplatterExtraData *>(child->GetExtraData(BSSplatterExtraData_sTag));
         extra->data.elapsed += delta;
         if (extra->data.elapsed >= extra->data.duration) {
-          ScreenSplatter_uiCount -= extra->data.count;
+          ScreenSplatter_uiCount -= extra->data.uiCount;
           NiPointer<NiRefObject> sp(ScreenSplatter_spRoot->children.GetAt(i).get());
           ScreenSplatter_spRoot->DetachChildAt(i);
           NiObjectGarbage::Add(sp);
@@ -187,15 +187,15 @@ public:
     const char* name;
     NiExtraData(const BSFixedString&);
 };
-struct SplatterData {
+struct BSSplatterData {
     float elapsed, duration, alpha;
-    unsigned count;
+    unsigned uiCount;
 };
 class BSSplatterExtraData : public NiExtraData {
 public:
-    SplatterData data;
+    BSSplatterData data;
     virtual ~BSSplatterExtraData();
-    BSSplatterExtraData(const SplatterData& value) : NiExtraData(BSSplatterExtraData_sTag), data(value) {}
+    BSSplatterExtraData(const BSSplatterData& value) : NiExtraData(BSSplatterExtraData_sTag), data(value) {}
     static void* operator new(size_t size) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -242,11 +242,11 @@ void ScreenSplatter::Activate(unsigned auiCount, float afDuration, ScreenSplatte
         if (count) {
             NiNode* node = ScreenSplatter_CreateGeometry(count);
             ScreenSplatter_uiCount += count;
-            SplatterData splatterData;
+            BSSplatterData splatterData;
             splatterData.alpha = 1.0f;
             splatterData.elapsed = 0.0f;
             splatterData.duration = afDuration > 0.0f ? afDuration : fBloodSplatterDuration_uValue_str;
-            splatterData.count = count;
+            splatterData.uiCount = count;
             BSSplatterExtraData* extra = new BSSplatterExtraData(splatterData);
             NiObjectNET_AddExtraData(node, extra);
             NiObjectNET_SetName_2(node, BSFixedString("ScreenSplatterRoot"));

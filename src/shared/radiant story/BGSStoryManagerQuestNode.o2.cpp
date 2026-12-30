@@ -34,7 +34,7 @@ struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase
     void BSTArray_TESQuest_BSTArrayHeapAllocator_Insert(uint32_t index, Entry* const& item);
 };
 
-struct EntryOwner
+struct BGSStoryManagerQuestNode
 {
     uint8_t unk00[0x48];
     EntryArray entries;
@@ -43,7 +43,7 @@ struct EntryOwner
 };
 
 // Adds the entry once: appended when no position is given, otherwise inserted there.
-void EntryOwner::BGSStoryManagerQuestNode_AddChild(Entry* entry, int position)
+void BGSStoryManagerQuestNode::BGSStoryManagerQuestNode_AddChild(Entry* entry, int position)
 {
     if (entry)
     {

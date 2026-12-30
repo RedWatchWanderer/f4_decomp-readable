@@ -694,36 +694,36 @@ public:
     virtual void Release(void* block);
 };
 
-class NiParticles_dtor_RefObject {
+class NiParticlesData {
 public:
     virtual void Unknown00();
     virtual void Destroy();
     volatile long refCount;
 };
 
-struct NiParticles_dtor_Object {
+struct NiParticles {
     void** vtable;
     uint8_t base[0x140];
-    void* particles;
+    void* pRendererData;
     uint8_t reserved[0x10];
-    NiParticles_dtor_RefObject* shared;
+    NiParticlesData* m_spModelData;
 };
 
-void BSGeometry_SetRendererData(NiParticles_dtor_Object* object, int flag);
-void BSGeometry_dtor(NiParticles_dtor_Object* object);
+void BSGeometry_SetRendererData(NiParticles* object, int flag);
+void BSGeometry_dtor(NiParticles* object);
 
 extern void* NiParticles_vftable[];
 extern NiParticles_dtor_Manager* IRendererResourceManager_pInstance;
 
 // Destructor: releases the particle block and the shared reference, then runs the base destructor.
-void NiParticles_dtor(NiParticles_dtor_Object* object)
+void NiParticles_dtor(NiParticles* object)
 {
     object->vtable = NiParticles_vftable;
-    if (object->particles) {
-        IRendererResourceManager_pInstance->Release(object->particles);
+    if (object->pRendererData) {
+        IRendererResourceManager_pInstance->Release(object->pRendererData);
         BSGeometry_SetRendererData(object, 0);
     }
-    NiParticles_dtor_RefObject* shared = object->shared;
+    NiParticlesData* shared = object->m_spModelData;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0) {
         shared->Destroy();
     }
@@ -816,7 +816,7 @@ struct ParticleGeometryState
     ParticleBuffer* buffer;
 };
 
-struct ParticleGeometry
+struct NiParticles
 {
     const void* dispatch;
 
@@ -832,14 +832,14 @@ struct ParticleGeometry
         return *reinterpret_cast<ParticleGeometryState*>(reinterpret_cast<char*>(this) + stateOffset);
     }
 
-    ParticleGeometry* NiParticles_ctor();
+    NiParticles* NiParticles_ctor();
 };
 
 extern const void* const NiParticles_vftable[];
-void BSGeometry_ctor(ParticleGeometry* geometry);
-void BSGeometry_SetVertexDesc(ParticleGeometry* geometry, uint64_t vertexDescription);
+void BSGeometry_ctor(NiParticles* geometry);
+void BSGeometry_SetVertexDesc(NiParticles* geometry, uint64_t vertexDescription);
 
-ParticleGeometry* ParticleGeometry::NiParticles_ctor()
+NiParticles* NiParticles::NiParticles_ctor()
 {
     const uint64_t particleSceneFlag = uint64_t(1) << 34;
     const uint64_t particleVertexDescription = 0x0840200002000031ull;
@@ -910,9 +910,9 @@ struct RenderDevice
     }
 };
 
-struct ParticleBuffer
+struct NiParticlesData
 {
-    virtual ~ParticleBuffer();
+    virtual ~NiParticlesData();
     virtual void DeleteThis();
     volatile long references;
 
@@ -930,7 +930,7 @@ struct NiParticles
     RenderGeometry* geometry;
     uint64_t geometryDescriptor;
     void* particleData;
-    ParticleBuffer* buffer;
+    NiParticlesData* buffer;
 };
 
 extern const char NiParticles_vftable;
@@ -982,12 +982,12 @@ const NiRTTI* NiParticles::GetRTTI() const
 
 // @f4 0x141bb73e0
 namespace ns_NiAVObject_QFlags {
-struct Obj {
+struct NiAVObject {
     char m_pad_0x0[0x108];
-    void* m_value;
+    void* m_uFlags;
 };
 
-void* NiAVObject_QFlags(Obj* self) { return self->m_value; }
+void* NiAVObject_QFlags(NiAVObject* self) { return self->m_uFlags; }
 }   // namespace ns_NiAVObject_QFlags
 
 // @f4 0x141bb73f0
@@ -1017,12 +1017,12 @@ void Object_141bb73f0::NiPointer_NiParticlesData_Release(Inner_141bb73f0* a_obje
 
 // @f4 0x141bb7410
 namespace ns_NiAVObject_SetFlags {
-struct Obj {
+struct NiAVObject {
     char m_pad_0x0[0x108];
-    void* m_value;
+    void* m_uFlags;
 };
 
-void NiAVObject_SetFlags(Obj* self, void* v) { self->m_value = v; }
+void NiAVObject_SetFlags(NiAVObject* self, void* v) { self->m_uFlags = v; }
 }   // namespace ns_NiAVObject_SetFlags
 
 // @f4 0x141bb7420

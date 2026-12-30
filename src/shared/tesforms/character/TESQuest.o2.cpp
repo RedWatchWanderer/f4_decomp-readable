@@ -146,15 +146,15 @@ namespace ns_BGSLocationReferenceIDArray_ctor_TESQuest {
 // Assigns the reference-counted pointer member at offset 8 from another object.
 void BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB(RefPtr* self, const RefPtr* rhs);
 
-struct RefCountedHolder {
-    int64_t unk00;
+struct BGSLocationReferenceIDArray {
+    int64_t pLocation;
     RefPtr unk08;
 };
 
 // Copy assignment: copies the first member and assigns the counted pointer.
-RefCountedHolder* BGSLocationReferenceIDArray_ctor(RefCountedHolder* self, const RefCountedHolder* rhs)
+BGSLocationReferenceIDArray* BGSLocationReferenceIDArray_ctor(BGSLocationReferenceIDArray* self, const BGSLocationReferenceIDArray* rhs)
 {
-    self->unk00 = rhs->unk00;
+    self->pLocation = rhs->pLocation;
     BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB(&self->unk08, &rhs->unk08);
     return self;
 }
@@ -302,12 +302,12 @@ struct RefHolder
     volatile long refCount;
 };
 
-struct Held
+struct TESObjectREFR
 {
     uint8_t pad[0x20];
     RefHolder holder;     // 0x20
     uint8_t pad2[0xd0];
-    void* field100;
+    void* spExtraList;
 };
 
 struct Held2
@@ -316,31 +316,31 @@ struct Held2
     void* field100;
 };
 
-Held* TESQuest_GetAliasTestCharacter() throw();
+TESObjectREFR* TESQuest_GetAliasTestCharacter() throw();
 void ExtraDataList_SetLocation(void* a, void* b) throw();
 void ConditionCheckParams_InitFromForm(void* a, void* b) throw();
 
-struct Obj
+struct FindUnloadedUniqueNPCRefsForAliasVisitor
 {
     void* a;                        // 0x00
     void* b;                        // 0x08
     void* d;                        // 0x10
     void* c;                        // 0x18
-    Held* held;           // 0x20
+    TESObjectREFR* held;           // 0x20
     uint8_t fields[0x40];           // 0x28
 };
 
-Obj* FindUnloadedUniqueNPCRefsForAliasVisitor_ctor(Obj* self, void* a, void* b, void* c, void* d)
+FindUnloadedUniqueNPCRefsForAliasVisitor* FindUnloadedUniqueNPCRefsForAliasVisitor_ctor(FindUnloadedUniqueNPCRefsForAliasVisitor* self, void* a, void* b, void* c, void* d)
 {
-    Held** h = &self->held;
+    TESObjectREFR** h = &self->held;
     self->a = a;
     self->b = b;
     self->c = c;
     self->d = d;
     *h = 0;
     InitializeFields0And8And10And18And20And28And30And64And38And40And48And50And58And60(self->fields);
-    Held* n = TESQuest_GetAliasTestCharacter();
-    Held* old = self->held;
+    TESObjectREFR* n = TESQuest_GetAliasTestCharacter();
+    TESObjectREFR* old = self->held;
     if (old != n)
     {
         if (n)
@@ -353,7 +353,7 @@ Obj* FindUnloadedUniqueNPCRefsForAliasVisitor_ctor(Obj* self, void* a, void* b, 
                 h->Destroy();
         }
     }
-    ExtraDataList_SetLocation(self->held->field100, self->c);
+    ExtraDataList_SetLocation(self->held->spExtraList, self->c);
     *(void**)self->fields = self->held;
     ConditionCheckParams_InitFromForm(self->fields, self->d);
     return self;
@@ -1408,19 +1408,19 @@ struct TESObjectREFRDef
     };
 };
 
-class Functor : public TESObjectREFRDef::ILinkedReferenceFunctor
+class FindRefConditionalStateData : public TESObjectREFRDef::ILinkedReferenceFunctor
 {
 public:
     void FindRefConditionalStateData_dtor();
 
-    StoredArray first;        // 0xa0
-    StoredArray second;       // 0xb8
+    StoredArray GoodLoadedRefs;        // 0xa0
+    StoredArray GoodUnloadedRefs;       // 0xb8
 };
 
-void Functor::FindRefConditionalStateData_dtor()
+void FindRefConditionalStateData::FindRefConditionalStateData_dtor()
 {
-    second.~StoredArray();
-    first.~StoredArray();
+    GoodUnloadedRefs.~StoredArray();
+    GoodLoadedRefs.~StoredArray();
     this->TESObjectREFRDef::ILinkedReferenceFunctor::~ILinkedReferenceFunctor();
 }
 }   // namespace ns_FindRefConditionalStateData_dtor
@@ -1430,13 +1430,13 @@ namespace ns_QueuedPromoteQuestTask_dtor {
 void BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_dtor(uint8_t* object);
 void QueuedPromoteReferencesTask_dtor(void* object);
 
-struct Object
+struct QueuedPromoteQuestTask
 {
     uint8_t unknown000[0x80];
     uint8_t unknown080;
 };
 
-void QueuedPromoteQuestTask_dtor(Object* object)
+void QueuedPromoteQuestTask_dtor(QueuedPromoteQuestTask* object)
 {
     BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_dtor(&object->unknown080);
     QueuedPromoteReferencesTask_dtor(object);
@@ -1937,11 +1937,11 @@ struct NiPointer {
 };
 
 // src: reasoned layout of the process record consulted by the scene check
-struct ProcessSceneState {
+struct DialogueItem {
     uint64_t : 64, : 64, : 64;
-    const void* activePackage;
+    const void* pInfo;
     uint64_t : 64;
-    const BGSScene* scene;
+    const BGSScene* pQuest;
 };
 
 // src: reasoned name for the expected scene and cached check result
@@ -1953,7 +1953,7 @@ struct SceneActorCheck {
 };
 
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t* handle, Actor** actor);
-extern "C" ProcessSceneState* AIProcess_GetGreetingInfo(AIProcess* process);
+extern "C" DialogueItem* AIProcess_GetGreetingInfo(AIProcess* process);
 
 // src: reasoned identity check against the actor's current scene
 int SceneActorCheck::ActorDialogueChecker_operator_call(const uint32_t* handle)
@@ -1964,9 +1964,9 @@ int SceneActorCheck::ActorDialogueChecker_operator_call(const uint32_t* handle)
     Actor* const actor = reference.pointer;
     if (actor) {
         AIProcess* process = actor->currentProcess;
-        ProcessSceneState* state;
-        result = process && (state = AIProcess_GetGreetingInfo(process)) && state->activePackage
-                && state->scene == scene
+        DialogueItem* state;
+        result = process && (state = AIProcess_GetGreetingInfo(process)) && state->pInfo
+                && state->pQuest == scene
             ? 0
             : 1;
     }
@@ -1978,21 +1978,21 @@ int SceneActorCheck::ActorDialogueChecker_operator_call(const uint32_t* handle)
 // @f4 0x1405f02a0
 namespace ns_CheckRefAgainstConditionsFunc_operator_call_TESQuest {
 // A reference as this visitor reads it: flags at +0x10 and its id at +0x14.
-struct F02A0Ref {
+struct TESObjectREFR {
     char unk00[0x10];    // 00
-    uint32_t flags;      // 10 (bit 5: deleted)
-    uint32_t id;         // 14
+    uint32_t iFormFlags;      // 10 (bit 5: deleted)
+    uint32_t iFormID;         // 14
 };
 
 // The visitor's state.
 struct F02A0Visitor {
     void* unk00;                 // 00
-    F02A0Ref* current;           // 08
+    TESObjectREFR* current;           // 08
     char unk10[0x60];            // 10
     void* collector;             // 70
     void* stopCondition;         // 78
     void* filter;                // 80
-    F02A0Ref* awaited;           // 88
+    TESObjectREFR* awaited;           // 88
     uint32_t foundId;            // 90
     bool option1;                // 94
     bool option2;                // 95
@@ -2001,11 +2001,11 @@ struct F02A0Visitor {
     bool awaitedSeen;            // 98
 };
 
-extern F02A0Ref* pPlayer_2;  // the player
+extern TESObjectREFR* pPlayer_2;  // the player
 
-bool TESCondition_IsTrue_ConditionCheckParams(void* filter, F02A0Ref** ref);                                       // whether the filter accepts
-bool TESQuest_CanRefBeAlias_TESObjectREFR(F02A0Ref* ref, bool option1, bool option2, bool option3, bool option4);  // whether the ref qualifies
-void* TESObjectREFR_GetHandle(F02A0Ref* ref, void* handle);                                       // the ref's handle
+bool TESCondition_IsTrue_ConditionCheckParams(void* filter, TESObjectREFR** ref);                                       // whether the filter accepts
+bool TESQuest_CanRefBeAlias_TESObjectREFR(TESObjectREFR* ref, bool option1, bool option2, bool option3, bool option4);  // whether the ref qualifies
+void* TESObjectREFR_GetHandle(TESObjectREFR* ref, void* handle);                                       // the ref's handle
 void BSTArray_Add_ExtraDataObjects(void* collector, void* handle);                                      // collects a handle
 bool PeriodicUpdateTimer_CheckStop(void* condition, uint32_t unk);                                      // whether to stop
 
@@ -2018,7 +2018,7 @@ inline bool F02A0Bit(uint32_t flags, int bit)
 // While waiting for a reference, only notes when it comes by. Otherwise collects every qualifying reference (not
 // the player, not deleted, accepted by the filter) and stops at the first one that meets the stop condition,
 // keeping its id. Returns 1 to continue, 0 to stop.
-uint32_t CheckRefAgainstConditionsFunc_operator_call_TESQuest(F02A0Visitor* visitor, F02A0Ref* ref)
+uint32_t CheckRefAgainstConditionsFunc_operator_call_TESQuest(F02A0Visitor* visitor, TESObjectREFR* ref)
 {
     uint32_t result = 1;
     if (visitor->awaited) {
@@ -2027,7 +2027,7 @@ uint32_t CheckRefAgainstConditionsFunc_operator_call_TESQuest(F02A0Visitor* visi
             visitor->awaited = NULL;
             visitor->awaitedSeen = true;
         }
-    } else if (ref && ref != pPlayer_2 && !F02A0Bit(ref->flags, 5)) {
+    } else if (ref && ref != pPlayer_2 && !F02A0Bit(ref->iFormFlags, 5)) {
         visitor->current = ref;
         if (!visitor->filter || TESCondition_IsTrue_ConditionCheckParams(visitor->filter, &visitor->current)) {
             if (TESQuest_CanRefBeAlias_TESObjectREFR(ref, visitor->option1, visitor->option2, visitor->option3, visitor->option4)) {
@@ -2036,7 +2036,7 @@ uint32_t CheckRefAgainstConditionsFunc_operator_call_TESQuest(F02A0Visitor* visi
             }
         }
         if (visitor->stopCondition && PeriodicUpdateTimer_CheckStop(visitor->stopCondition, 5)) {
-            visitor->foundId = ref->id;
+            visitor->foundId = ref->iFormID;
             result = 0;
         }
     }
@@ -3631,26 +3631,26 @@ uint32_t BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Add(uint8_t 
 // @f4 0x1405f18c0
 namespace ns_BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_Add {
 // `anonymous_namespace'::UNLOADED_NPC_DATA
-struct Anonymous_namespace_UNLOADED_NPC_DATA {
+struct UNLOADED_NPC_DATA {
     uint64_t value0;
-    uint64_t value1;
-    uint64_t value2;
-    uint64_t value3;
+    uint64_t pNPC;
+    uint64_t pLocation;
+    uint64_t pEditorLoc;
 };
 
 // BSTArray<`anonymous_namespace'::UNLOADED_NPC_DATA, BSTArrayHeapAllocator>
 struct Anonymous_namespace_UNLOADED_NPC_DATAArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const Anonymous_namespace_UNLOADED_NPC_DATA& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const UNLOADED_NPC_DATA& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t Anonymous_namespace_UNLOADED_NPC_DATAArray::Add(const Anonymous_namespace_UNLOADED_NPC_DATA& item)
+uint32_t Anonymous_namespace_UNLOADED_NPC_DATAArray::Add(const UNLOADED_NPC_DATA& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Anonymous_namespace_UNLOADED_NPC_DATA));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(UNLOADED_NPC_DATA));
     if (index != (uint32_t)-1) {
-        new (&static_cast<Anonymous_namespace_UNLOADED_NPC_DATA*>(data)[index]) Anonymous_namespace_UNLOADED_NPC_DATA(item);
+        new (&static_cast<UNLOADED_NPC_DATA*>(data)[index]) UNLOADED_NPC_DATA(item);
     }
     return index;
 }
@@ -3723,22 +3723,22 @@ uint32_t BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_Add(PointerBloc
 
 // @f4 0x1405f1a20
 namespace ns_TESQuest_AddAliasedRefAt {
-struct Object;
+struct TESQuest;
 
-struct Object
+struct TESQuest
 {
 	char pad00[0xb8];
-	unsigned __int64 ub8;
+	unsigned __int64 hAliasedHandlesA_pBuffer;
 	char padc0[0x1f0];
-	unsigned int u2b0;
+	unsigned int uiTotalRefsAliased;
 };
 
 void BSTArray_Add_BSPointerHandle_4(unsigned __int64, unsigned __int64);
 
-void TESQuest_AddAliasedRefAt(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+void TESQuest_AddAliasedRefAt(TESQuest* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
-	BSTArray_Add_BSPointerHandle_4(apThis->ub8 + (((unsigned __int64)((unsigned int)auiArg1) * 3) * 8), auiArg2);
-	++apThis->u2b0;
+	BSTArray_Add_BSPointerHandle_4(apThis->hAliasedHandlesA_pBuffer + (((unsigned __int64)((unsigned int)auiArg1) * 3) * 8), auiArg2);
+	++apThis->uiTotalRefsAliased;
 }
 }   // namespace ns_TESQuest_AddAliasedRefAt
 
@@ -4110,60 +4110,60 @@ struct Record
     uint32_t unk14;
 };
 
-struct Object
+struct TESQuest
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t strFullName;
+    uint64_t InstanceDataA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t FileOffsetA_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pAliasesA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t pAliasedLocMap_pTerminator;
     uint64_t unkA8;
-    uint64_t unkB0;
-    Record* records;
+    uint64_t pAliasedLocMap_pTable;
+    Record* hAliasedHandlesA_pBuffer;
     uint64_t unkC0;
     uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
+    uint64_t AliasAccessLock;
+    uint64_t pNonDormantLocation;
+    uint64_t pQuestCompleteXPGlobal;
+    uint64_t cSWFFile;
+    uint64_t data;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t m_listStages_pBuffer;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t m_listObjectives_pBuffer;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t StageTable_pTableA;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t ObjectiveTable_pTableA;
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t AliasesTable_pTableA;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
+    uint64_t objConditions;
+    uint64_t StoryManagerConditions;
     uint64_t unk1A0;
     uint64_t unk1A8;
     uint64_t unk1B0;
@@ -4194,19 +4194,19 @@ struct Object
     uint64_t unk278;
     uint64_t unk280;
     uint64_t unk288;
-    uint64_t unk290;
+    uint64_t ScenesA_pBuffer;
     uint64_t unk298;
     uint64_t unk2A0;
-    uint64_t unk2A8;
-    uint32_t counter;
+    uint64_t pTextGlobalA;
+    uint32_t uiTotalRefsAliased;
     uint32_t unk2B4;
 };
 
 void BSTArray_Add_BSPointerHandle_4(Record* record, uint32_t* value);
 
-bool TESQuest_AddUniqueAliasedRefAt(Object* object, uint32_t index, uint32_t* value)
+bool TESQuest_AddUniqueAliasedRefAt(TESQuest* object, uint32_t index, uint32_t* value)
 {
-    Record* record = &object->records[index];
+    Record* record = &object->hAliasedHandlesA_pBuffer[index];
     uint32_t count = record->count;
     uint32_t found = UINT32_MAX;
 
@@ -4223,7 +4223,7 @@ bool TESQuest_AddUniqueAliasedRefAt(Object* object, uint32_t index, uint32_t* va
     if (notFound)
     {
         BSTArray_Add_BSPointerHandle_4(record, value);
-        ++object->counter;
+        ++object->uiTotalRefsAliased;
     }
     return notFound;
 }
@@ -4680,29 +4680,29 @@ Cursor* BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_Begin(Container*
 namespace ns_PeriodicUpdateTimer_CheckStop {
 int64_t BSPrecisionTimer_GetTimer();
 
-struct CheckInterval
+struct PeriodicUpdateTimer
 {
-    int64_t startTime;
-    int64_t timeLimit;
-    uint32_t checks;
-    bool expired;
+    int64_t iStartTime;
+    int64_t iTargetTime;
+    uint32_t uiUpdateCount;
+    bool bStopped;
 
     bool PeriodicUpdateTimer_CheckStop(uint32_t checkEvery);
 };
 
-bool CheckInterval::PeriodicUpdateTimer_CheckStop(uint32_t checkEvery)
+bool PeriodicUpdateTimer::PeriodicUpdateTimer_CheckStop(uint32_t checkEvery)
 {
-    if (!expired)
+    if (!bStopped)
     {
-        ++checks;
-        if (checks >= checkEvery)
+        ++uiUpdateCount;
+        if (uiUpdateCount >= checkEvery)
         {
-            checks = 0;
-            const int64_t elapsed = BSPrecisionTimer_GetTimer() - startTime;
-            expired = elapsed > timeLimit;
+            uiUpdateCount = 0;
+            const int64_t elapsed = BSPrecisionTimer_GetTimer() - iStartTime;
+            bStopped = elapsed > iTargetTime;
         }
     }
-    return expired;
+    return bStopped;
 }
 }   // namespace ns_PeriodicUpdateTimer_CheckStop
 
@@ -5325,71 +5325,71 @@ void HashTable::BSTSmallIndexScatterTable_Clear_TESQuestStage(bool releaseStorag
 
 // @f4 0x1405f2fd0
 namespace ns_CheckRefAgainstConditionsFunc_Clear {
-struct Member8
+struct ConditionCheckParams
 {
 	char data[0x70];
 };
 
-struct Object
+struct CheckRefAgainstConditionsFunc
 {
 	char pad00[0x8];
-	Member8 k8;
-	unsigned __int64 u78;
-	unsigned __int64 u80;
-	unsigned __int64 u88;
+	ConditionCheckParams ParamData;
+	unsigned __int64 pTimer;
+	unsigned __int64 pConditions;
+	unsigned __int64 pTimeOutRef;
 	unsigned __int64 u90;
-	unsigned char u98;
+	unsigned char bContinued;
 };
 void ConditionCheckParams_Clear(void* apThis);
 
-void CheckRefAgainstConditionsFunc_Clear(Object* apThis)
+void CheckRefAgainstConditionsFunc_Clear(CheckRefAgainstConditionsFunc* apThis)
 {
-	ConditionCheckParams_Clear(&apThis->k8);
-	apThis->u80 = 0;
-	apThis->u78 = 0;
+	ConditionCheckParams_Clear(&apThis->ParamData);
+	apThis->pConditions = 0;
+	apThis->pTimer = 0;
 	apThis->u90 = 0;
-	apThis->u88 = 0;
-	apThis->u98 = 0;
+	apThis->pTimeOutRef = 0;
+	apThis->bContinued = 0;
 }
 }   // namespace ns_CheckRefAgainstConditionsFunc_Clear
 
 // @f4 0x1405f3010
 namespace ns_FindRefConditionalStateData_Clear {
-struct Object;
+struct FindRefConditionalStateData;
 
-struct Member8_Object
+struct ConditionCheckParams
 {
 	char data[0x70];
 };
 
-struct Object
+struct FindRefConditionalStateData
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	unsigned __int64 u78;
-	unsigned __int64 u80;
-	unsigned __int64 u88;
+	ConditionCheckParams ConditionChecker_ParamData;
+	unsigned __int64 ConditionChecker_pTimer;
+	unsigned __int64 ConditionChecker_pConditions;
+	unsigned __int64 ConditionChecker_pTimeOutRef;
 	unsigned __int64 u90;
-	unsigned char u98;
+	unsigned char ConditionChecker_bContinued;
 	char pad99[0x37];
-	unsigned __int64 ud0;
+	unsigned __int64 pTimeOutLoc;
 };
 
 unsigned __int64 ConditionCheckParams_Clear(void*);
-unsigned __int64 FindRefConditionalStateData_Reset(Object*);
+unsigned __int64 FindRefConditionalStateData_Reset(FindRefConditionalStateData*);
 
-void FindRefConditionalStateData_Clear(Object* apThis)
+void FindRefConditionalStateData_Clear(FindRefConditionalStateData* apThis)
 {
-	unsigned __int64 r0 = ConditionCheckParams_Clear(&apThis->k8);
-	apThis->u80 = 0;
-	apThis->u78 = 0;
+	unsigned __int64 r0 = ConditionCheckParams_Clear(&apThis->ConditionChecker_ParamData);
+	apThis->ConditionChecker_pConditions = 0;
+	apThis->ConditionChecker_pTimer = 0;
 	apThis->u90 = 0;
-	apThis->u88 = 0;
-	apThis->u98 = 0;
+	apThis->ConditionChecker_pTimeOutRef = 0;
+	apThis->ConditionChecker_bContinued = 0;
 	unsigned __int64 v0 = r0;
 	unsigned __int64 reset = FindRefConditionalStateData_Reset(apThis);
 	unsigned __int64 v1 = reset;
-	apThis->ud0 = 0;
+	apThis->pTimeOutLoc = 0;
 }
 }   // namespace ns_FindRefConditionalStateData_Clear
 
@@ -6332,14 +6332,14 @@ namespace ns_QueuedPromoteQuestTask_GetDescription {
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" char str_QueuedPromoteQuestTask_for_s_08X;
 
-struct Cls {
+struct QueuedPromoteQuestTask {
     uint8_t unk00[0x78];
-    void* ptr78;
+    void* pQuest;
 };
 
-extern "C" bool QueuedPromoteQuestTask_GetDescription(Cls* self, char* buffer, uint32_t size, uint32_t id)
+extern "C" bool QueuedPromoteQuestTask_GetDescription(QueuedPromoteQuestTask* self, char* buffer, uint32_t size, uint32_t id)
 {
-    void* obj = self->ptr78;
+    void* obj = self->pQuest;
     void** vtable = *reinterpret_cast<void***>(obj);
     uint32_t value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x14);
     typedef const char* (__fastcall *GetNameFn)(void*);
@@ -6372,18 +6372,18 @@ uint64_t TESQuest_GetFormEditorID(TargetStruct* self) {
 
 // @f4 0x1405f3ec0
 namespace ns_TESQuest_GetFormEditorIDLength {
-struct Object
+struct TESQuest
 {
     uint8_t unknown000[0x2b8];
-    const char* text;
-    uint16_t wideChar;
+    const char* cFormEditorID_pString;
+    uint16_t cFormEditorID_sLen;
 };
 
-uint64_t TESQuest_GetFormEditorIDLength(Object* object)
+uint64_t TESQuest_GetFormEditorIDLength(TESQuest* object)
 {
-    uint16_t character = object->wideChar;
+    uint16_t character = object->cFormEditorID_sLen;
     if (character == 0xffff)
-        return strlen(object->text);
+        return strlen(object->cFormEditorID_pString);
     return character;
 }
 }   // namespace ns_TESQuest_GetFormEditorIDLength
@@ -6428,22 +6428,22 @@ int64_t BSTArray_BGSScene_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_
 
 // @f4 0x1405f3f20
 namespace ns_TESQuestStageItem_GetIndex {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint8_t unk14;
-    uint8_t unk15;
+struct TESQuestStageItem {
+    uint64_t objConditions;
+    uint64_t m_pNextQuest;
+    uint32_t LogEntry;
+    uint8_t m_Data;
+    uint8_t ucIndex;
 };
 
-unsigned int TESQuestStageItem_GetIndex(UnkObject* self) {
-    return self->unk15;
+unsigned int TESQuestStageItem_GetIndex(TESQuestStageItem* self) {
+    return self->ucIndex;
 }
 }   // namespace ns_TESQuestStageItem_GetIndex
 
 // @f4 0x1405f3f30
 namespace ns_TESQuestStage_GetKeepInstance {
-struct Object
+struct TESQuestStage
 {
     uint32_t TESQuestStage_GetKeepInstance() const;
 
@@ -6453,7 +6453,7 @@ struct Object
 };
 
 // Returns flag bit 3.
-uint32_t Object::TESQuestStage_GetKeepInstance() const
+uint32_t TESQuestStage::TESQuestStage_GetKeepInstance() const
 {
     return flag;
 }
@@ -6671,8 +6671,8 @@ Node* BSTScatterTableKernel_GetOccupied_BGSDialogueBranch(Node* cur, Node* end)
 
 // @f4 0x1405f4100
 namespace ns_PlayerCharacter_GetQuestLog {
-struct Obj { char m_pad[1]; };
-Obj* PlayerCharacter_GetQuestLog(Obj* self) { return (Obj*)((char*)self + 0x7c8); }
+struct PlayerCharacter { char m_pad[1]; };
+PlayerCharacter* PlayerCharacter_GetQuestLog(PlayerCharacter* self) { return (PlayerCharacter*)((char*)self + 0x7c8); }
 }   // namespace ns_PlayerCharacter_GetQuestLog
 
 // @f4 0x1405f4110
@@ -7141,11 +7141,11 @@ struct VTable {
     void* (*getType)(void*);
 };
 
-struct Object {
+struct BGSBaseAlias {
     VTable* vtable;
 };
 
-extern "C" void* BGSLocAlias_IsLocAlias_TESQuest(Object* obj)
+extern "C" void* BGSLocAlias_IsLocAlias_TESQuest(BGSBaseAlias* obj)
 {
     void* result = nullptr;
     if (obj != nullptr) {
@@ -7169,11 +7169,11 @@ struct VTable {
     void* (*getType)(void*);
 };
 
-struct Object {
+struct BGSBaseAlias {
     VTable* vtable;
 };
 
-extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias_TESQuest(Object* obj)
+extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias_TESQuest(BGSBaseAlias* obj)
 {
     void* result = nullptr;
     if (obj != nullptr) {
@@ -7899,7 +7899,7 @@ void QueuedPromoteQuestTask::QueuedPromoteQuestTask_PostProcess()
 
 // @f4 0x1405f5650
 namespace ns_BGSBaseAlias_QActorsOnly {
-struct Object_1405f5650
+struct BGSBaseAlias
 {
     uint32_t BGSBaseAlias_QActorsOnly() const;
 
@@ -7909,7 +7909,7 @@ struct Object_1405f5650
 };
 
 // Returns flag bit 18.
-uint32_t Object_1405f5650::BGSBaseAlias_QActorsOnly() const
+uint32_t BGSBaseAlias::BGSBaseAlias_QActorsOnly() const
 {
     return flag;
 }
@@ -7918,36 +7918,36 @@ uint32_t Object_1405f5650::BGSBaseAlias_QActorsOnly() const
 // @f4 0x1405f5660
 namespace ns_TESQuest_QAddIdleToHello {
 // An object with packed flags at +0xf4.  src: reasoned name
-struct Flags {
+struct TESQuest {
     char unknown000[0xf4];
-    uint16_t bits;
+    uint16_t data_usFlags;
 
     uint32_t TESQuest_QAddIdleToHello() const;
 };
 
 // The 1-bit field at bit 2.
-uint32_t Flags::TESQuest_QAddIdleToHello() const
+uint32_t TESQuest::TESQuest_QAddIdleToHello() const
 {
-    return (bits >> 2) & 1;
+    return (data_usFlags >> 2) & 1;
 }
 }   // namespace ns_TESQuest_QAddIdleToHello
 
 // @f4 0x1405f5670
 namespace ns_BGSRefAlias_QAliasConditions {
-struct UnkObject {
+struct BGSRefAlias {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t AliasName;
+    uint64_t pOwningQuest;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+    uint64_t FillData_iData1;
+    uint64_t FillData_iData2;
+    uint64_t FillData_iData3;
+    void* pConditions;
 };
 
-void* BGSRefAlias_QAliasConditions(UnkObject* self) {
-    return self->unk40;
+void* BGSRefAlias_QAliasConditions(BGSRefAlias* self) {
+    return self->pConditions;
 }
 }   // namespace ns_BGSRefAlias_QAliasConditions
 
@@ -7983,7 +7983,7 @@ uint32_t MaskWordAt1EBy1(const uint16_t* fields) {
 
 // @f4 0x1405f56c0
 namespace ns_BGSBaseAlias_QAllowDead {
-struct Object_1405f56c0
+struct BGSBaseAlias
 {
     uint32_t BGSBaseAlias_QAllowDead() const;
 
@@ -7993,7 +7993,7 @@ struct Object_1405f56c0
 };
 
 // Returns flag bit 4.
-uint32_t Object_1405f56c0::BGSBaseAlias_QAllowDead() const
+uint32_t BGSBaseAlias::BGSBaseAlias_QAllowDead() const
 {
     return flag;
 }
@@ -8017,7 +8017,7 @@ uint32_t Object_1405f56d0::BGSBaseAlias_QAllowDestroyed() const
 
 // @f4 0x1405f56e0
 namespace ns_BGSBaseAlias_QAllowDisabled {
-struct Object_1405f56e0
+struct BGSBaseAlias
 {
     uint32_t BGSBaseAlias_QAllowDisabled() const;
 
@@ -8027,7 +8027,7 @@ struct Object_1405f56e0
 };
 
 // Returns flag bit 7.
-uint32_t Object_1405f56e0::BGSBaseAlias_QAllowDisabled() const
+uint32_t BGSBaseAlias::BGSBaseAlias_QAllowDisabled() const
 {
     return flag;
 }
@@ -8049,7 +8049,7 @@ uint32_t FlagHolder::BGSBaseAlias_QAllowReserved() const
 
 // @f4 0x1405f5700
 namespace ns_BGSBaseAlias_QAllowReuse {
-struct Object_1405f5700
+struct BGSBaseAlias
 {
     uint32_t BGSBaseAlias_QAllowReuse() const;
 
@@ -8059,7 +8059,7 @@ struct Object_1405f5700
 };
 
 // Returns flag bit 3.
-uint32_t Object_1405f5700::BGSBaseAlias_QAllowReuse() const
+uint32_t BGSBaseAlias::BGSBaseAlias_QAllowReuse() const
 {
     return flag;
 }
@@ -8086,16 +8086,16 @@ void* Cls1405f5710::BSTSmallArrayHeapAllocator_4_QBuffer()
 
 // @f4 0x1405f5730
 namespace ns_BGSLocAlias_QClosestToAlias {
-struct Object_1405f5730
+struct BGSLocAlias
 {
     uint8_t unk00[0x58];
-    uint32_t value; // 0x58
+    uint32_t uiClosestToAlias; // 0x58
 };
 
 // Returns the 32-bit field at offset 0x58.
-uint32_t BGSLocAlias_QClosestToAlias(const Object_1405f5730* object)
+uint32_t BGSLocAlias_QClosestToAlias(const BGSLocAlias* object)
 {
-    return object->value;
+    return object->uiClosestToAlias;
 }
 }   // namespace ns_BGSLocAlias_QClosestToAlias
 
@@ -8129,27 +8129,27 @@ uint16_t* GetOffset28IfWordAt20Equals0_1405f5750(uint16_t* fields) {
 
 // @f4 0x1405f5760
 namespace ns_BGSLocAlias_QConditions {
-struct UnkObject {
+struct BGSLocAlias {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t AliasName;
+    uint64_t pOwningQuest;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+    uint64_t pForcedLoc;
+    uint64_t pForcedFromAliasFilter;
+    uint64_t pExternalQuest;
+    void* pConditions;
 };
 
-void* BGSLocAlias_QConditions(UnkObject* self) {
-    return self->unk40;
+void* BGSLocAlias_QConditions(BGSLocAlias* self) {
+    return self->pConditions;
 }
 }   // namespace ns_BGSLocAlias_QConditions
 
 // @f4 0x1405f5770
 namespace ns_TESQuest_QConditions {
-struct Obj { char m_pad[1]; };
-Obj* TESQuest_QConditions(Obj* self) { return (Obj*)((char*)self + 0x190); }
+struct TESQuest { char m_pad[1]; };
+TESQuest* TESQuest_QConditions(TESQuest* self) { return (TESQuest*)((char*)self + 0x190); }
 }   // namespace ns_TESQuest_QConditions
 
 // @f4 0x1405f5780
@@ -8236,13 +8236,13 @@ bool BSTScatterTableKernel_QContainsKey_TESQuest(HashTableHeader_1405f57e0* tabl
 
 // @f4 0x1405f58c0
 namespace ns_BGSRefAlias_QCreateAtAlias {
-struct TargetStruct_1405f58c0
+struct BGSRefAlias
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t AliasName;
+    uint64_t pOwningQuest;
     uint64_t unk18;
-    uint16_t unk20;
+    uint16_t eFillType;
     uint16_t unk22;
     uint32_t unk24;
     uint32_t unk28;
@@ -8250,9 +8250,9 @@ struct TargetStruct_1405f58c0
     uint32_t unk30;
 };
 
-extern "C" int32_t BGSRefAlias_QCreateAtAlias(TargetStruct_1405f58c0* self)
+extern "C" int32_t BGSRefAlias_QCreateAtAlias(BGSRefAlias* self)
 {
-    if (self->unk20 == 4)
+    if (self->eFillType == 4)
     {
         int32_t val = (int32_t)self->unk30;
         return val & 0x7FFFFFFF;
@@ -8264,14 +8264,14 @@ extern "C" int32_t BGSRefAlias_QCreateAtAlias(TargetStruct_1405f58c0* self)
 
 // @f4 0x1405f58e0
 namespace ns_BGSRefAlias_QCreateLevelMod {
-struct Obj {
+struct BGSRefAlias {
     char m_pad_0x0[0x20];
-    unsigned short m_type;
+    unsigned short eFillType;
     char m_pad_0x22[0x16];
     int m_value;
 };
 
-int BGSRefAlias_QCreateLevelMod(Obj* self) { return self->m_type == 4 ? self->m_value : 0; }
+int BGSRefAlias_QCreateLevelMod(BGSRefAlias* self) { return self->eFillType == 4 ? self->m_value : 0; }
 }   // namespace ns_BGSRefAlias_QCreateLevelMod
 
 // @f4 0x1405f58f0
@@ -8294,7 +8294,7 @@ struct TESTopic_QDialogueType_Info
 extern const TESTopic_QDialogueType_Info pTopicSubtypeData_0_eType[]; // per-type information (40 bytes each)
 
 // Reasoned: the value from the information of this object's type (0x32).
-struct TESTopic_QDialogueType_Object
+struct TESTopic
 {
     uint32_t TESTopic_QDialogueType() const;
 
@@ -8302,7 +8302,7 @@ struct TESTopic_QDialogueType_Object
     uint16_t type; // 0x32
 };
 
-uint32_t TESTopic_QDialogueType_Object::TESTopic_QDialogueType() const
+uint32_t TESTopic::TESTopic_QDialogueType() const
 {
     return pTopicSubtypeData_0_eType[type].value;
 }
@@ -8337,7 +8337,7 @@ int BGSStoryEvent_QEventIndex(Owner_1405f5930* p) { return p->value; }
 
 // @f4 0x1405f5940
 namespace ns_BGSBaseAlias_QExternallyLinked {
-struct Object_1405f5940
+struct BGSBaseAlias
 {
     uint32_t BGSBaseAlias_QExternallyLinked() const;
 
@@ -8347,7 +8347,7 @@ struct Object_1405f5940
 };
 
 // Returns flag bit 20.
-uint32_t Object_1405f5940::BGSBaseAlias_QExternallyLinked() const
+uint32_t BGSBaseAlias::BGSBaseAlias_QExternallyLinked() const
 {
     return flag;
 }
@@ -8457,25 +8457,25 @@ struct HandleObject {
     }
 };
 
-struct Form;
-struct ObjectReference;
+struct TESForm;
+struct TESObjectREFR;
 struct FormMethods {
     void* baseMethods[51];
-    ObjectReference* (*AsReference)(Form*);
+    TESObjectREFR* (*AsReference)(TESForm*);
 };
-struct Form {
+struct TESForm {
     const FormMethods* methods;
 };
-struct ObjectReference : Form {
+struct TESObjectREFR : TESForm {
     unsigned char formState[0x18];
     HandleObject handle;
 };
 struct ReferencePointer {
-    ObjectReference* reference;
+    TESObjectREFR* reference;
 
-    void Reset(ObjectReference* resolved)
+    void Reset(TESObjectREFR* resolved)
     {
-        ObjectReference* previous = reference;
+        TESObjectREFR* previous = reference;
         if (previous != resolved) {
             if (resolved)
                 _InterlockedIncrement(&resolved->handle.references);
@@ -8485,22 +8485,22 @@ struct ReferencePointer {
         }
     }
 };
-struct ReferenceResolver {
+struct CheckRefAgainstConditionsFunc {
     unsigned char resolverState[0x88];
-    ObjectReference* cached;
-    uint32_t formId;
+    TESObjectREFR* pTimeOutRef;
+    uint32_t uiTimeOutID;
 
     void CheckRefAgainstConditionsFunc_ReGetTimedOutRef(ReferencePointer& result);
 };
 
-Form* TESForm_GetFormByNumericID(uint32_t formId);
+TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 
-void ReferenceResolver::CheckRefAgainstConditionsFunc_ReGetTimedOutRef(ReferencePointer& result)
+void CheckRefAgainstConditionsFunc::CheckRefAgainstConditionsFunc_ReGetTimedOutRef(ReferencePointer& result)
 {
-    Form* form = TESForm_GetFormByNumericID(formId);
-    ObjectReference* resolved = form ? form->methods->AsReference(form) : 0;
+    TESForm* form = TESForm_GetFormByNumericID(uiTimeOutID);
+    TESObjectREFR* resolved = form ? form->methods->AsReference(form) : 0;
     result.Reset(resolved);
-    cached = result.reference;
+    pTimeOutRef = result.reference;
 }
 }   // namespace ns_CheckRefAgainstConditionsFunc_ReGetTimedOutRef
 
@@ -9127,19 +9127,19 @@ struct Entry {
     uint64_t unk10;
 };
 
-struct Owner {
+struct TESQuest {
     uint8_t unk00[0xb8];
-    Entry* entries;
+    Entry* hAliasedHandlesA_pBuffer;
     uint8_t unkC0[0x2b0 - 0xc0];
-    int32_t pendingCount;
+    int32_t uiTotalRefsAliased;
 };
 
 void BSTArray_Remove_BSPointerHandle_4(Entry* entry, uint32_t value, int flag);
 
-void TESQuest_RemoveAliasedRefAt(Owner* owner, uint32_t index, uint32_t value)
+void TESQuest_RemoveAliasedRefAt(TESQuest* owner, uint32_t index, uint32_t value)
 {
-    BSTArray_Remove_BSPointerHandle_4(&owner->entries[index], value, 1);
-    owner->pendingCount--;
+    BSTArray_Remove_BSPointerHandle_4(&owner->hAliasedHandlesA_pBuffer[index], value, 1);
+    owner->uiTotalRefsAliased--;
 }
 }   // namespace ns_TESQuest_RemoveAliasedRefAt
 
@@ -9157,20 +9157,20 @@ struct SmallArray
     BSTArrayBase base;          // 0x10
 };
 
-class Owner
+class TESQuest
 {
 public:
     void TESQuest_RemoveAliasedRefAtFast(uint32_t listIndex, uint32_t index);
 
     char pad000[0xb8];
-    SmallArray* lists;    // 0xb8
+    SmallArray* hAliasedHandlesA_pBuffer;    // 0xb8
     char padc0[0x2b0 - 0xc0];
-    uint32_t total;                 // 0x2b0
+    uint32_t uiTotalRefsAliased;                 // 0x2b0
 };
 
-void Owner::TESQuest_RemoveAliasedRefAtFast(uint32_t listIndex, uint32_t index)
+void TESQuest::TESQuest_RemoveAliasedRefAtFast(uint32_t listIndex, uint32_t index)
 {
-    SmallArray& list = lists[listIndex];
+    SmallArray& list = hAliasedHandlesA_pBuffer[listIndex];
     uint32_t count = 1;
     uint32_t tail = list.base.size - index - 1;
     if (tail < count) count = tail;
@@ -9178,7 +9178,7 @@ void Owner::TESQuest_RemoveAliasedRefAtFast(uint32_t listIndex, uint32_t index)
     void* data = (list.flags & 0x80000000) ? list.inlineData : list.heapData;
     list.base.MoveItems(data, index, newEnd, count, 4);
     --list.base.size;
-    --total;
+    --uiTotalRefsAliased;
 }
 }   // namespace ns_TESQuest_RemoveAliasedRefAtFast
 
@@ -9193,11 +9193,11 @@ struct Element {
 };
 
 // The object holding the element array and the counter.  src: reasoned name
-struct Self {
+struct TESQuest {
     uint8_t m_pad000[0xb8];
-    Element* m_pArrayB8;    // +0xb8
+    Element* hAliasedHandlesA_pBuffer;    // +0xb8
     uint8_t m_pad0c0[0x1f0];
-    int32_t m_iCounter2b0;  // +0x2b0
+    int32_t uiTotalRefsAliased;  // +0x2b0
 };
 
 // Checks one element and decrements the counter by the result.
@@ -9205,12 +9205,12 @@ struct Self {
 //
 // Returning the same bool that is subtracted keeps the result in eax for the
 // return and makes cl zero-extend it into edx for the subtraction.
-bool TESQuest_RemoveAliasedRefAtIfExist(Self* self, uint32_t uIndex, void* pArgument)
+bool TESQuest_RemoveAliasedRefAtIfExist(TESQuest* self, uint32_t uIndex, void* pArgument)
 {
-    Element* pArray = self->m_pArrayB8;
+    Element* pArray = self->hAliasedHandlesA_pBuffer;
 
     bool bResult = RemoveFirstEqual_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSmallArrayHeapAllocator(pArray + uIndex, pArgument);
-    self->m_iCounter2b0 -= bResult;
+    self->uiTotalRefsAliased -= bResult;
 
     return bResult;
 }
@@ -10161,40 +10161,40 @@ void BSTScatterTableBase_SetAtImpl_TESQuest_TESFile_BSTScatterTableHeapAllocator
 
 // @f4 0x1405f7c10
 namespace ns_CheckRefAgainstConditionsFunc_SetEvalData {
-struct Object;
+struct CheckRefAgainstConditionsFunc;
 
-struct Member8_Object
+struct ConditionCheckParams
 {
 	char data[0x78];
 };
 
-struct Object
+struct CheckRefAgainstConditionsFunc
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	unsigned __int64 u80;
-	unsigned __int64 u88;
-	unsigned int u90;
-	unsigned char u94;
-	unsigned char u95;
-	unsigned char u96;
-	unsigned char u97;
-	unsigned char u98;
+	ConditionCheckParams ParamData;
+	unsigned __int64 pConditions;
+	unsigned __int64 pTimeOutRef;
+	unsigned int uiTimeOutID;
+	unsigned char bAllowDead;
+	unsigned char bAllowDisabled;
+	unsigned char bAllowReserved;
+	unsigned char bAllowDestroyed;
+	unsigned char bContinued;
 };
 
 void ConditionCheckParams_InitFromForm(void*, unsigned __int64);
 
-void CheckRefAgainstConditionsFunc_SetEvalData(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned char auiArg4, unsigned char auiArg5, unsigned char auiArg6)
+void CheckRefAgainstConditionsFunc_SetEvalData(CheckRefAgainstConditionsFunc* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned char auiArg4, unsigned char auiArg5, unsigned char auiArg6)
 {
-	apThis->u80 = auiArg1;
-	apThis->u94 = (unsigned char)auiArg3;
-	apThis->u95 = (unsigned char)((unsigned char)auiArg4);
-	apThis->u96 = (unsigned char)((unsigned char)auiArg5);
-	apThis->u97 = (unsigned char)((unsigned char)auiArg6);
-	apThis->u90 = 0;
-	apThis->u88 = 0;
-	apThis->u98 = 0;
-	ConditionCheckParams_InitFromForm(&apThis->k8, auiArg2);
+	apThis->pConditions = auiArg1;
+	apThis->bAllowDead = (unsigned char)auiArg3;
+	apThis->bAllowDisabled = (unsigned char)((unsigned char)auiArg4);
+	apThis->bAllowReserved = (unsigned char)((unsigned char)auiArg5);
+	apThis->bAllowDestroyed = (unsigned char)((unsigned char)auiArg6);
+	apThis->uiTimeOutID = 0;
+	apThis->pTimeOutRef = 0;
+	apThis->bContinued = 0;
+	ConditionCheckParams_InitFromForm(&apThis->ParamData, auiArg2);
 }
 }   // namespace ns_CheckRefAgainstConditionsFunc_SetEvalData
 
@@ -10247,25 +10247,25 @@ void BSTBTreePolicy_Node_SetFromAccum_TESQuest(Container* container, uint32_t in
 // @f4 0x1405f7c90
 namespace ns_TESQuestStageItem_SetHasLogEntry {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct TESQuestStageItem {
     uint8_t unknown0[22];
-    bool value;
+    bool m_bHasLogEntry;
 };
 
 // Stores the incoming value into the object's field.
-void TESQuestStageItem_SetHasLogEntry(Owner* p, bool value) { p->value = value; }
+void TESQuestStageItem_SetHasLogEntry(TESQuestStageItem* p, bool value) { p->m_bHasLogEntry = value; }
 }   // namespace ns_TESQuestStageItem_SetHasLogEntry
 
 // @f4 0x1405f7ca0
 namespace ns_TESQuestStageItem_SetIndex {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct TESQuestStageItem {
     uint8_t unknown0[21];
-    bool value;
+    bool ucIndex;
 };
 
 // Stores the incoming value into the object's field.
-void TESQuestStageItem_SetIndex(Owner* p, bool value) { p->value = value; }
+void TESQuestStageItem_SetIndex(TESQuestStageItem* p, bool value) { p->ucIndex = value; }
 }   // namespace ns_TESQuestStageItem_SetIndex
 
 // @f4 0x1405f7cb0
@@ -10326,9 +10326,9 @@ void TESObjectREFR_SetLocationOnReferenceSimple(bhkCharRigidBodyControllerCinfo*
 
 // @f4 0x1405f7d10
 namespace ns_BGSBaseAlias_SetName {
-struct Object;
+struct BGSBaseAlias;
 
-struct Object
+struct BGSBaseAlias
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -10336,7 +10336,7 @@ struct Object
 
 void BSFixedString_operator_assign(void*);
 
-void BGSBaseAlias_SetName(Object* apArg1)
+void BGSBaseAlias_SetName(BGSBaseAlias* apArg1)
 {
     BSFixedString_operator_assign(&apArg1->m8);
 }
@@ -10344,38 +10344,38 @@ void BGSBaseAlias_SetName(Object* apArg1)
 
 // @f4 0x1405f7d20
 namespace ns_CheckRefAgainstConditionsFunc_SetOutputArray {
-struct UnkObject {
+struct CheckRefAgainstConditionsFunc {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ParamData_pActionRef;
+    uint64_t ParamData_pTargetRef;
+    uint64_t ParamData_pScopeQuest;
+    uint64_t ParamData_pScopeEvent;
+    uint64_t ParamData_pScopeActor;
+    uint64_t ParamData_pRunningPackageData;
+    uint64_t ParamData_pObjectTemplateItem;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    void* unk70;
+    void* pGoodDataArray;
 };
 
-void CheckRefAgainstConditionsFunc_SetOutputArray(UnkObject* self, void* value) {
-    self->unk70 = value;
+void CheckRefAgainstConditionsFunc_SetOutputArray(CheckRefAgainstConditionsFunc* self, void* value) {
+    self->pGoodDataArray = value;
 }
 }   // namespace ns_CheckRefAgainstConditionsFunc_SetOutputArray
 
 // @f4 0x1405f7d30
 namespace ns_BGSQuestObjective_SetOwner {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+struct BGSQuestObjective {
+    uint64_t strDisplayText;
+    void* pOwnerQuest;
 };
 
-void BGSQuestObjective_SetOwner(UnkObject* self, void* value) {
-    self->unk08 = value;
+void BGSQuestObjective_SetOwner(BGSQuestObjective* self, void* value) {
+    self->pOwnerQuest = value;
 }
 }   // namespace ns_BGSQuestObjective_SetOwner
 
@@ -10383,49 +10383,49 @@ void BGSQuestObjective_SetOwner(UnkObject* self, void* value) {
 namespace ns_TESQuest_SetRepeatsConditions {
 // TESQuest_SetRepeatsConditions: sets or clears flag 0x1000 of the 16-bit flags at +0xF4.
 // src: reasoned (name unknown)
-struct Object {
+struct TESQuest {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t strFullName;  // 30
+    uint64_t InstanceDataA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
+    uint64_t FileOffsetA_pBuffer;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t pAliasesA_pBuffer;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
+    uint64_t pAliasedLocMap_pTerminator;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pAliasedLocMap_pTable;  // B0
+    uint64_t hAliasedHandlesA_pBuffer;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint32_t unkF0;  // F0
-    uint16_t flags;  // F4
+    uint64_t AliasAccessLock;  // D0
+    uint64_t pNonDormantLocation;  // D8
+    uint64_t pQuestCompleteXPGlobal;  // E0
+    uint64_t cSWFFile;  // E8
+    uint32_t data_fQuestDelayTime;  // F0
+    uint16_t data_usFlags;  // F4
 
     void TESQuest_SetRepeatsConditions(bool a_set);
 };
 
-void Object::TESQuest_SetRepeatsConditions(bool a_set)
+void TESQuest::TESQuest_SetRepeatsConditions(bool a_set)
 {
     if (a_set) {
-        flags |= 0x1000;
+        data_usFlags |= 0x1000;
     } else {
-        flags &= ~0x1000;
+        data_usFlags &= ~0x1000;
     }
 }
 }   // namespace ns_TESQuest_SetRepeatsConditions
@@ -10442,49 +10442,49 @@ void BSTBTreePolicy_Node_SetRightEntryNode_TESQuest(unsigned __int64* values, un
 namespace ns_TESQuest_SetRunOnce {
 // TESQuest_SetRunOnce: sets or clears flag 0x100 of the 16-bit flags at +0xF4.
 // src: reasoned (name unknown)
-struct Object {
+struct TESQuest {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t strFullName;  // 30
+    uint64_t InstanceDataA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
+    uint64_t FileOffsetA_pBuffer;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t pAliasesA_pBuffer;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
+    uint64_t pAliasedLocMap_pTerminator;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pAliasedLocMap_pTable;  // B0
+    uint64_t hAliasedHandlesA_pBuffer;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint32_t unkF0;  // F0
-    uint16_t flags;  // F4
+    uint64_t AliasAccessLock;  // D0
+    uint64_t pNonDormantLocation;  // D8
+    uint64_t pQuestCompleteXPGlobal;  // E0
+    uint64_t cSWFFile;  // E8
+    uint32_t data_fQuestDelayTime;  // F0
+    uint16_t data_usFlags;  // F4
 
     void TESQuest_SetRunOnce(bool a_set);
 };
 
-void Object::TESQuest_SetRunOnce(bool a_set)
+void TESQuest::TESQuest_SetRunOnce(bool a_set)
 {
     if (a_set) {
-        flags |= 0x100;
+        data_usFlags |= 0x100;
     } else {
-        flags &= ~0x100;
+        data_usFlags &= ~0x100;
     }
 }
 }   // namespace ns_TESQuest_SetRunOnce

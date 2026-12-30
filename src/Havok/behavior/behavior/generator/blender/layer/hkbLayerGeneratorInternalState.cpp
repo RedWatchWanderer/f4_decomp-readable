@@ -90,31 +90,31 @@ struct Item {
     uint32_t d;
 };
 
-struct Source {
+struct hkbLayerGenerator {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_variableBindingSet;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t m_layers_m_data;
     uint64_t unk90;
     uint32_t unk98;
-    uint32_t unk9c;
-    void* data;
+    uint32_t m_numActiveLayers;
+    void* m_layerInternalStates_m_data;
     int32_t count;
-    uint32_t unkac;
+    uint32_t m_layerInternalStates_m_capacityAndFlags;
     uint8_t flag;
 };
 
@@ -136,9 +136,9 @@ static inline LocalAllocator* GlobalAllocator()
     return reinterpret_cast<LocalAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
-void hkbLayerGenerator_getInternalState(Source* source, Dest* dest)
+void hkbLayerGenerator_getInternalState(hkbLayerGenerator* source, Dest* dest)
 {
-    dest->unk10 = source->unk9c;
+    dest->unk10 = source->m_numActiveLayers;
 
     int32_t capacity = dest->capacity;
     int32_t masked = capacity & 0x3fffffff;
@@ -154,7 +154,7 @@ void hkbLayerGenerator_getInternalState(Source* source, Dest* dest)
     int32_t count = source->count;
     dest->count = count;
     Item* dst = (Item*)dest->data;
-    Item* src = (Item*)source->data;
+    Item* src = (Item*)source->m_layerInternalStates_m_data;
     for (int32_t i = 0; i < count; ++i)
         dst[i] = src[i];
     dest->flag = source->flag;

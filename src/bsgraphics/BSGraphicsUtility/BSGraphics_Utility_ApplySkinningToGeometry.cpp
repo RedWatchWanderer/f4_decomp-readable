@@ -20,7 +20,7 @@ struct XMMATRIX {
     return *this;
   }
 };
-struct XMFLOAT3 {
+struct NiPoint3 {
   float x, y, z;
 };
 struct XMHALF4 {
@@ -114,7 +114,7 @@ inline XMMATRIX XMMatrixTranslationFromVector(XMVECTOR position) {
                           _mm_andnot_ps(DirectX_g_XMSelect1110, DirectX_g_XMIdentityR3));
   return offset;
 }
-inline XMVECTOR XMLoadFloat3(const XMFLOAT3 *pSource) {
+inline XMVECTOR XMLoadFloat3(const NiPoint3 *pSource) {
   XMVECTOR x = _mm_load_ss(&pSource->x);
   XMVECTOR y = _mm_load_ss(&pSource->y);
   XMVECTOR z = _mm_load_ss(&pSource->z);
@@ -216,20 +216,20 @@ void CalculateBoneMatrices(const BSGeometry &arGeometry);
 }
 } // namespace BSGraphics
 
-struct SkinInstance {
+struct Instance {
   unsigned __int64 unk00;
   unsigned __int64 unk08;
-  unsigned __int64 unk10;
+  unsigned __int64 BoneA_pBuffer;
   unsigned __int64 unk18;
   unsigned __int64 unk20;
-  unsigned __int64 unk28;
+  unsigned __int64 BoneTransA_pBuffer;
   unsigned __int64 unk30;
-  unsigned boneCount;
+  unsigned BoneTransA_iSize;
   unsigned unk3c;
-  unsigned __int64 unk0x40;
-  unsigned __int64 unk48;
-  unsigned __int64 unk50;
-  unsigned __int64 unk58;
+  unsigned __int64 spBoneData;
+  unsigned __int64 pRootParent;
+  unsigned __int64 pScaleA;
+  unsigned __int64 ProcessingBonesLock;
   unsigned __int64 unk60;
   unsigned __int64 unk68;
   unsigned __int64 unk70;
@@ -238,7 +238,7 @@ struct SkinInstance {
   unsigned __int64 unk88;
   unsigned __int64 unk90;
   unsigned __int64 unk98;
-  float *boneMatrices;
+  float *pvBoneMatrices;
 };
 class BSGeometry {
 public:
@@ -273,7 +273,7 @@ public:
   unsigned __int64 unk88;
   unsigned __int64 unk90;
   unsigned __int64 unk98;
-  XMFLOAT3 worldTranslate;
+  NiPoint3 worldTranslate;
   float worldScale;
   unsigned __int64 unk0xb0;
   unsigned __int64 unkb8;
@@ -293,7 +293,7 @@ public:
   unsigned __int64 unk128;
   unsigned __int64 unk130;
   unsigned __int64 unk138;
-  SkinInstance *skin;
+  Instance *skin;
   void *rendererData;
   unsigned __int64 vertexDesc;
   unsigned char type;
@@ -337,7 +337,7 @@ namespace Utility {
 void ApplySkinningToGeometry(BSTriShape *apTriShape, XMVECTOR *apVerticesOut,
                              XMVECTOR *apNormalsOut,
                              TriShapeDataAccess *apTriShapeDataAccess) {
-  SkinInstance *skin = apTriShape->skin;
+  Instance *skin = apTriShape->skin;
   if (!skin || !apVerticesOut)
     return;
   const unsigned __int64 &desc = apTriShape->vertexDesc;
@@ -363,8 +363,8 @@ void ApplySkinningToGeometry(BSTriShape *apTriShape, XMVECTOR *apVerticesOut,
   const unsigned char *weights = static_cast<const unsigned char *>(access->pData) + weightOffset;
   const unsigned char *normals = positions + normalOffset;
   CalculateBoneMatrices(*apTriShape);
-  const float *matrices = skin->boneMatrices;
-  unsigned numBones = skin->boneCount;
+  const float *matrices = skin->pvBoneMatrices;
+  unsigned numBones = skin->BoneTransA_iSize;
   ScrapHeap *heap = MemoryManager::Instance().GetThreadScrapHeap();
   XMMATRIX *boneTransforms = static_cast<XMMATRIX *>(
       heap->Allocate(sizeof(XMMATRIX) * numBones, 8));

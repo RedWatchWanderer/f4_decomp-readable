@@ -34,7 +34,7 @@ class HitData;
 class MagicItem;
 class SpellItem;
 class TESAmmo;
-class TESAttackData;
+class BGSAttackData;
 class TESObjectWEAP;
 class bhkCharacterController;
 class NiAVObject;
@@ -184,7 +184,7 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstance) const;   // slot 1 (+0x8)
 };
 
-struct LoadedReferenceData {
+struct LOADED_REF_DATA {
     unsigned char state[0x20];
     unsigned char ucFlags;
     bool GetFlag(unsigned char aucFlag) const { return (ucFlags & aucFlag) != 0; }
@@ -323,7 +323,7 @@ public:
     NiPoint3A position;
     TESForm* baseObject;
     unsigned char referenceData[8];
-    LoadedReferenceData* pLoadedData;
+    LOADED_REF_DATA* pLoadedData;
     unsigned char referenceTailData[8];
     ExtraDataList* extraData;
     unsigned char referenceTail[8];
@@ -353,10 +353,10 @@ public:
     TESForm* object;
     TBO_InstanceData* instanceData;
 };
-class TESAttackData {
+class BGSAttackData {
 public:
     unsigned char attackState[0x40];
-    float knockback;
+    float Data_fKnockdown;
 };
 
 
@@ -392,7 +392,7 @@ public:
     ActorHandle hAggressor;
     ActorHandle hTarget;
     ReferenceHandle hSourceRef;
-    TESAttackData* spAttackData;
+    BGSAttackData* spAttackData;
     BGSObjectInstanceT<TESObjectWEAP> Weapon;
     SpellItem* pCriticalEffect;
     SpellItem* pHitEffect;
@@ -562,14 +562,14 @@ public:
     unsigned char metadata[0x170];
     int type;
 };
-struct HitReactionChain {
+struct HitReactionData {
     BSFixedString startBone, endBone, lateral, vertical, twist;
 };
 class BGSBodyPart {
 public:
     BSFixedString node;
     unsigned char nodeData[0x10];
-    HitReactionChain reaction;
+    HitReactionData reaction;
     unsigned char limbData[0xc0];
     ActorValueInfo* condition;
     unsigned char damageData[0xc];
@@ -581,7 +581,7 @@ class BGSBodyPartData {
 public:
     BGSBodyPart* GetBodyPart(BGSBodyPartDefs::LIMB_ENUM) const;
     unsigned char limbData[0x128];
-    HitReactionChain reaction;
+    HitReactionData reaction;
 };
 class BGSExplosion {
 public:
@@ -1094,7 +1094,7 @@ void Actor::DoHitMe(const HitData& arData)
                             pbodyPart = pbodyPartData->GetBodyPart(static_cast<BGSBodyPartDefs::LIMB_ENUM>(uilimb));
                             if (!pbodyPart)
                                 continue;
-                            const HitReactionChain& chain = pbodyPart->GetFlag(BGSBodyPart::HitReaction) ? pbodyPart->reaction : pbodyPartData->reaction;
+                            const HitReactionData& chain = pbodyPart->GetFlag(BGSBodyPart::HitReaction) ? pbodyPart->reaction : pbodyPartData->reaction;
                             if (!chain.startBone.QLength() || !chain.endBone.QLength())
                                 continue;
                             NiAVObject* pstart = BSUtilities::GetObjectByName(proot, chain.startBone, true, true);
@@ -1181,8 +1181,8 @@ void Actor::DoHitMe(const HitData& arData)
 
         if (arData.pHitEffect && spaggressor && fpercentBlocked < 1.0f)
             spaggressor->DoCombatSpellApply(*arData.pHitEffect, this);
-        if (!bsuppressReactions && spaggressor && arData.spAttackData && arData.spAttackData->knockback > 0.0f && !IsOnFlyingMount())
-            pCurrentProcess->KnockExplosion(this, spaggressor->GetLocation(), arData.spAttackData->knockback);
+        if (!bsuppressReactions && spaggressor && arData.spAttackData && arData.spAttackData->Data_fKnockdown > 0.0f && !IsOnFlyingMount())
+            pCurrentProcess->KnockExplosion(this, spaggressor->GetLocation(), arData.spAttackData->Data_fKnockdown);
     }
 
     if (!spaggressor && spactorCause)

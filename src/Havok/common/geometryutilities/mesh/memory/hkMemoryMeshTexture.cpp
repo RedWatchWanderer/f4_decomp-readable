@@ -176,8 +176,8 @@ void hkMemoryMeshTexture::setData(unsigned char* data, int size, Format format)
 
 // @f4 0x141f5d570
 namespace ns_hkMemoryMeshTexture_getFormat {
-struct Obj { char pad[40]; signed char f; int hkMemoryMeshTexture_getFormat(); };
-int Obj::hkMemoryMeshTexture_getFormat() { return f; }
+struct hkMemoryMeshTexture { char pad[40]; signed char f; int hkMemoryMeshTexture_getFormat(); };
+int hkMemoryMeshTexture::hkMemoryMeshTexture_getFormat() { return f; }
 }   // namespace ns_hkMemoryMeshTexture_getFormat
 
 // @f4 0x141f5d580
@@ -194,9 +194,9 @@ uint64_t hkMemoryMeshTexture_getFilename(UnkObject* obj)
 
 // @f4 0x141f5d590
 namespace ns_hkMemoryMeshTexture_setFilename {
-struct Object;
+struct hkMemoryMeshTexture;
 
-struct Object
+struct hkMemoryMeshTexture
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -204,7 +204,7 @@ struct Object
 
 void hkStringPtr_operator_assign_char(void*);
 
-void hkMemoryMeshTexture_setFilename(Object* apArg1)
+void hkMemoryMeshTexture_setFilename(hkMemoryMeshTexture* apArg1)
 {
     hkStringPtr_operator_assign_char(&apArg1->m10);
 }
@@ -212,16 +212,16 @@ void hkMemoryMeshTexture_setFilename(Object* apArg1)
 
 // @f4 0x141f5d5a0
 namespace ns_hkMemoryMeshTexture_getHasMipMaps {
-struct Object;
+struct hkMemoryMeshTexture;
 
-struct Object
+struct hkMemoryMeshTexture
 {
     uint8_t pad0[0x29];
     unsigned char m29; // +0x29
 };
 
 
-bool hkMemoryMeshTexture_getHasMipMaps(Object* apArg1)
+bool hkMemoryMeshTexture_getHasMipMaps(hkMemoryMeshTexture* apArg1)
 {
     return (apArg1->m29 != 0);
 }
@@ -229,35 +229,35 @@ bool hkMemoryMeshTexture_getHasMipMaps(Object* apArg1)
 
 // @f4 0x141f5d5b0
 namespace ns_hkMemoryMeshTexture_setHasMipMaps {
-struct Obj
+struct hkMemoryMeshTexture
 {
     char pad[41];
-    char f;
+    char m_filterMode;
 };
 
-void hkMemoryMeshTexture_setHasMipMaps(Obj* p, char v)
+void hkMemoryMeshTexture_setHasMipMaps(hkMemoryMeshTexture* p, char v)
 {
-    p->f = v;
+    p->m_filterMode = v;
 }
 }   // namespace ns_hkMemoryMeshTexture_setHasMipMaps
 
 // @f4 0x141f5d5c0
 namespace ns_hkMemoryMeshTexture_getFilterMode {
-struct Obj { char pad[42]; signed char f; int hkMemoryMeshTexture_getFilterMode(); };
-int Obj::hkMemoryMeshTexture_getFilterMode() { return f; }
+struct hkMemoryMeshTexture { char pad[42]; signed char f; int hkMemoryMeshTexture_getFilterMode(); };
+int hkMemoryMeshTexture::hkMemoryMeshTexture_getFilterMode() { return f; }
 }   // namespace ns_hkMemoryMeshTexture_getFilterMode
 
 // @f4 0x141f5d5d0
 namespace ns_hkMemoryMeshTexture_setFilterMode {
-struct Obj
+struct hkMemoryMeshTexture
 {
     char pad[42];
-    char f;
+    char m_usageHint;
 };
 
-void hkMemoryMeshTexture_setFilterMode(Obj* p, char v)
+void hkMemoryMeshTexture_setFilterMode(hkMemoryMeshTexture* p, char v)
 {
-    p->f = v;
+    p->m_usageHint = v;
 }
 }   // namespace ns_hkMemoryMeshTexture_setFilterMode
 
@@ -280,13 +280,13 @@ int hkMemoryMeshTexture_getUsageHint(const Record* record)
 
 // @f4 0x141f5d5f0
 namespace ns_hkMemoryMeshTexture_setUsageHint {
-struct Obj
+struct hkMemoryMeshTexture
 {
     char pad[43];
     char f;
 };
 
-void hkMemoryMeshTexture_setUsageHint(Obj* p, char v)
+void hkMemoryMeshTexture_setUsageHint(hkMemoryMeshTexture* p, char v)
 {
     p->f = v;
 }
@@ -469,19 +469,19 @@ unsigned char* hkEnum_hkMeshTexture_TextureUsageType_signed_char_ctor(unsigned c
 
 // @f4 0x141f5d7e0
 namespace ns_hkMeshTexture_ctor {
-struct Object;
+struct hkMeshTexture;
 
-struct Object
+struct hkMeshTexture
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkMeshTexture_vftable[];
 
-Object* hkMeshTexture_ctor(Object* apArg1)
+hkMeshTexture* hkMeshTexture_ctor(hkMeshTexture* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkMeshTexture_vftable;
     return apArg1;
 }
@@ -489,9 +489,9 @@ Object* hkMeshTexture_ctor(Object* apArg1)
 
 // @f4 0x141f5d800
 namespace ns_hkMemoryMeshTexture_Sampler_dtor {
-struct Object;
+struct Sampler;
 
-struct Object
+struct Sampler
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -501,7 +501,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkMemoryMeshTexture_Sampler_dtor(Object* apArg1)
+void* hkMemoryMeshTexture_Sampler_dtor(Sampler* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;

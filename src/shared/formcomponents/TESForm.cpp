@@ -292,12 +292,12 @@ namespace ns_RegisterComponentAccessFunction_ctor {
 extern void* pComponentAccessFuncA[]; // a global table indexed by a byte
 
 // Reasoned: registers an entry in the global table; returns the registrar.
-struct RegisterComponentAccessFunction_ctor_Registrar
+struct RegisterComponentAccessFunction
 {
-    RegisterComponentAccessFunction_ctor_Registrar* RegisterComponentAccessFunction_ctor(uint8_t index, void* entry);
+    RegisterComponentAccessFunction* RegisterComponentAccessFunction_ctor(uint8_t index, void* entry);
 };
 
-RegisterComponentAccessFunction_ctor_Registrar* RegisterComponentAccessFunction_ctor_Registrar::RegisterComponentAccessFunction_ctor(uint8_t index, void* entry)
+RegisterComponentAccessFunction* RegisterComponentAccessFunction::RegisterComponentAccessFunction_ctor(uint8_t index, void* entry)
 {
     pComponentAccessFuncA[index] = entry;
     return this;
@@ -392,9 +392,9 @@ void TESForm_ClearData()
 
 // @f4 0x140152230
 namespace ns_TESForm_ClearDataComponent {
-class Object;
+class TESForm;
 
-class Object
+class TESForm
 {
 
 public:
@@ -462,7 +462,7 @@ public:
 
 extern char str_empty[];
 
-void TESForm_ClearDataComponent(Object* apThis)
+void TESForm_ClearDataComponent(TESForm* apThis)
 {
 	apThis->V59(str_empty);
 }
@@ -814,29 +814,29 @@ bool TESForm_CheckSaveGame()
 
 // @f4 0x140152a00
 namespace ns_TESForm_SaveGame {
-struct FormSaveBuffer;
-void BGSSaveGameBuffer_ExpandBuffer(FormSaveBuffer* buffer, uint32_t capacity);
+struct BGSSaveFormBuffer;
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t capacity);
 
-struct FormSaveBuffer
+struct BGSSaveFormBuffer
 {
     void* saveContext;
-    char* data;
-    uint32_t capacity;
-    uint32_t cursor;
+    char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
     uint16_t recordChangeFlags;
-    uint8_t componentChangeFlags;
+    uint8_t Header_FormIDIndex_cData3;
     uint8_t formChangeFlags;
 
     template<class Value>
     void Write(Value value)
     {
-        uint32_t end = cursor + sizeof(Value);
-        if (end > capacity)
+        uint32_t end = iBufferPosition + sizeof(Value);
+        if (end > iBufferSize)
         {
             BGSSaveGameBuffer_ExpandBuffer(this, end);
         }
-        *reinterpret_cast<Value*>(data + cursor) = value;
-        cursor = end;
+        *reinterpret_cast<Value*>(Buffer + iBufferPosition) = value;
+        iBufferPosition = end;
     }
 };
 
@@ -849,10 +849,10 @@ struct AlchemyItem
     uint32_t formId;
     uint16_t loadState;
 
-    void TESForm_SaveGame(FormSaveBuffer* buffer) const;
+    void TESForm_SaveGame(BGSSaveFormBuffer* buffer) const;
 };
 
-void AlchemyItem::TESForm_SaveGame(FormSaveBuffer* buffer) const
+void AlchemyItem::TESForm_SaveGame(BGSSaveFormBuffer* buffer) const
 {
     if (buffer->formChangeFlags & 1)
     {
@@ -864,15 +864,15 @@ void AlchemyItem::TESForm_SaveGame(FormSaveBuffer* buffer) const
 
 // @f4 0x140152a90
 namespace ns_TESForm_LoadGame {
-struct LoadBuffer
+struct BGSLoadFormBuffer
 {
 	void BGSLoadGameBuffer_LoadDataEndian(void* a_data, uint32_t a_size, uint32_t a_elementSize);  // read data
 
 	uint8_t  unk00[0x40];
-	uint32_t changeFlags;  // 40
+	uint32_t iChangeFlags;  // 40
 };
 
-class Form
+class TESForm
 {
 public:
 	virtual void Unk00();
@@ -928,34 +928,34 @@ public:
 	virtual void Unk32();
 	virtual void* Get3D() const;  // 198
 
-	void TESForm_LoadGame(LoadBuffer* a_buffer);
+	void TESForm_LoadGame(BGSLoadFormBuffer* a_buffer);
 
-	bool IsInitiallyDisabled() const { return ((formFlags >> 22) & 1) != 0; }
+	bool IsInitiallyDisabled() const { return ((iFormFlags >> 22) & 1) != 0; }
 
-	uint64_t unk08;      // 08
-	uint32_t formFlags;  // 10
-	uint32_t formID;     // 14
-	uint16_t unk18;      // 18
+	uint64_t SourceFiles;      // 08
+	uint32_t iFormFlags;  // 10
+	uint32_t iFormID;     // 14
+	uint16_t sInGameFormFlags;      // 18
 };
 
-void Form::TESForm_LoadGame(LoadBuffer* a_buffer)
+void TESForm::TESForm_LoadGame(BGSLoadFormBuffer* a_buffer)
 {
-	if (a_buffer->changeFlags & 1) {
+	if (a_buffer->iChangeFlags & 1) {
 		uint32_t flags = 0;
 		a_buffer->BGSLoadGameBuffer_LoadDataEndian(&flags, 4, 4);
 		uint16_t lowFlags = 0;
 		a_buffer->BGSLoadGameBuffer_LoadDataEndian(&lowFlags, 2, 2);
-		unk18 = (unk18 & 0xFFC0) | (lowFlags & 0x3F);
+		sInGameFormFlags = (sInGameFormFlags & 0xFFC0) | (lowFlags & 0x3F);
 		if (Get3D()) {
 			bool wasDisabled = IsInitiallyDisabled();
-			formFlags = (formFlags & ~0xD12860) | (flags & 0xD12860);
+			iFormFlags = (iFormFlags & ~0xD12860) | (flags & 0xD12860);
 			if (wasDisabled && !IsInitiallyDisabled()) {
-				formFlags |= 0x400000;
+				iFormFlags |= 0x400000;
 				if (Get3D())
 					SetDelete(1);
 			}
 		} else {
-			formFlags = (formFlags & ~0x10860) | (flags & 0x10860);
+			iFormFlags = (iFormFlags & ~0x10860) | (flags & 0x10860);
 		}
 	}
 }
@@ -991,19 +991,19 @@ struct AllocContext
 	int32_t saved;
 };
 
-class Form;
+class TESForm;
 
 struct FormLoader
 {
 	FormLoader* FormComponentCollection_ctor();  // construct
 	void FormComponentCollection_dtor();  // destroy
-	void FormComponentCollection_InitFormComponentArray(Form* a_form);
-	void FormComponentCollection_InitAllComponents(Form* a_form);
+	void FormComponentCollection_InitFormComponentArray(TESForm* a_form);
+	void FormComponentCollection_InitAllComponents(TESForm* a_form);
 
 	uint64_t raw[0x2E];
 };
 
-class Form
+class TESForm
 {
 public:
 	virtual void Unk00();
@@ -1032,13 +1032,13 @@ public:
 
 	void TESForm_InitItem();
 
-	bool IsInitialized() const { return ((flags >> 3) & 1) != 0; }
+	bool IsInitialized() const { return ((iFormFlags >> 3) & 1) != 0; }
 
-	uint64_t unk08;  // 08
-	uint32_t flags;  // 10
+	uint64_t SourceFiles;  // 08
+	uint32_t iFormFlags;  // 10
 };
 
-void Form::TESForm_InitItem()
+void TESForm::TESForm_InitItem()
 {
 	AllocContext context(0x62);
 	if (!IsInitialized()) {
@@ -1049,7 +1049,7 @@ void Form::TESForm_InitItem()
 		loader.FormComponentCollection_dtor();
 	}
 	InitItemImpl();
-	flags |= 8;
+	iFormFlags |= 8;
 	context.Restore();
 }
 }   // namespace ns_TESForm_InitItem
@@ -2208,7 +2208,7 @@ void TESForm_SetNeedToChangeProcess(TESForm* form, bool enabled)
 
 // @f4 0x140153b00
 namespace ns_TESForm_SetHasSpokenFlag {
-struct Object
+struct TESForm
 {
     virtual void unk00();
     virtual void unk01();
@@ -2228,21 +2228,21 @@ struct Object
     void TESForm_SetHasSpokenFlag(bool value); // set flag bit 6
 
     uint8_t  pad08[8];
-    uint32_t flags; // 0x10
+    uint32_t iFormFlags; // 0x10
 };
 
-void Object::TESForm_SetHasSpokenFlag(bool value)
+void TESForm::TESForm_SetHasSpokenFlag(bool value)
 {
-    uint32_t f = flags;
+    uint32_t f = iFormFlags;
     if (((uint8_t)(f >> 6) & 1) != value)
     {
         if (value)
         {
-            flags = f | 0x40;
+            iFormFlags = f | 0x40;
         }
         else
         {
-            flags = f & ~0x40;
+            iFormFlags = f & ~0x40;
         }
         Update(1);
     }
@@ -2304,7 +2304,7 @@ void TESForm_SetHavokDeath(TESForm* form, bool enabled)
 
 // @f4 0x140153ba0
 namespace ns_TESForm_SetInPlaceableWater {
-struct Object
+struct TESForm
 {
     virtual void unk00();
     virtual void unk01();
@@ -2324,21 +2324,21 @@ struct Object
     void TESForm_SetInPlaceableWater(bool value); // set flag bit 6
 
     uint8_t  pad08[8];
-    uint32_t flags; // 0x10
+    uint32_t iFormFlags; // 0x10
 };
 
-void Object::TESForm_SetInPlaceableWater(bool value)
+void TESForm::TESForm_SetInPlaceableWater(bool value)
 {
-    uint32_t f = flags;
+    uint32_t f = iFormFlags;
     if (((uint8_t)(f >> 6) & 1) != value)
     {
         if (value)
         {
-            flags = f | 0x40;
+            iFormFlags = f | 0x40;
         }
         else
         {
-            flags = f & ~0x40;
+            iFormFlags = f & ~0x40;
         }
         Update(1);
     }
@@ -2411,7 +2411,7 @@ bool TESForm_CanBeOnLocalMap(int32_t type)
 
 // @f4 0x140153c60
 namespace ns_TESForm_SetFormRetainsID {
-struct Form
+struct TESForm
 {
     virtual void unk00();
     virtual void unk01();
@@ -2469,13 +2469,13 @@ struct Form
     void TESForm_SetFormRetainsID(bool value);
 
     uint8_t  pad08[8];
-    uint32_t flags; // 0x10, bit 22
+    uint32_t iFormFlags; // 0x10, bit 22
 };
 
 // Sets or clears flag bit 22 and, when it changes and the form has data, reports the change.
-void Form::TESForm_SetFormRetainsID(bool value)
+void TESForm::TESForm_SetFormRetainsID(bool value)
 {
-    uint32_t f = flags;
+    uint32_t f = iFormFlags;
     if (static_cast<bool>((f >> 22) & 1) != value)
     {
         if (value)
@@ -2486,7 +2486,7 @@ void Form::TESForm_SetFormRetainsID(bool value)
         {
             f &= ~(1u << 22);
         }
-        flags = f;
+        iFormFlags = f;
         if (GetData())
         {
             Changed(1);
@@ -2497,17 +2497,17 @@ void Form::TESForm_SetFormRetainsID(bool value)
 
 // @f4 0x140153cc0
 namespace ns_TESForm_IsCreated {
-struct Object
+struct TESForm
 {
 	char pad00[0x14];
-	unsigned int uiID;
+	unsigned int iFormID;
 };
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESDataHandler_IsFormIDCreated(void* apThis, unsigned int auiID);
 
-void TESForm_IsCreated(Object* apThis)
+void TESForm_IsCreated(TESForm* apThis)
 {
-	TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->uiID);
+	TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->iFormID);
 }
 }   // namespace ns_TESForm_IsCreated
 
@@ -2694,16 +2694,16 @@ void FlaggedObject::TESForm_SetKnownFlag(bool enable)
 // @f4 0x140153e50
 namespace ns_TESForm_SetUnlockedFlag {
 // src: reasoned name. Sets or clears a bit flag and notifies through a virtual method.
-struct Obj
+struct TESForm
 {
     void** vtbl;          // 0x00
     uint8_t pad[0x8];     // 0x08
-    uint32_t flags;       // 0x10
+    uint32_t iFormFlags;       // 0x10
 };
 
-void TESForm_SetUnlockedFlag(Obj* self, bool enable)
+void TESForm_SetUnlockedFlag(TESForm* self, bool enable)
 {
-    uint32_t f = self->flags;
+    uint32_t f = self->iFormFlags;
     bool current = (f >> 16) & 1;
     if (current == enable)
         return;
@@ -2711,8 +2711,8 @@ void TESForm_SetUnlockedFlag(Obj* self, bool enable)
         f |= (1u << 16);
     else
         f &= ~(1u << 16);
-    self->flags = f;
-    ((void(*)(Obj*, int))self->vtbl[13])(self, 1);
+    self->iFormFlags = f;
+    ((void(*)(TESForm*, int))self->vtbl[13])(self, 1);
 }
 }   // namespace ns_TESForm_SetUnlockedFlag
 
@@ -3234,9 +3234,9 @@ bool TESForm_IsDefaultForm_Object::TESForm_IsDefaultForm() const
 
 // @f4 0x1401544d0
 namespace ns_TESForm_LoadSoundTagComponent {
-class Object;
+class TESForm;
 
-class Object
+class TESForm
 {
 
 public:
@@ -3315,7 +3315,7 @@ public:
 
 void BGSSoundTagComponent_Load(unsigned __int64, unsigned __int64);
 
-void TESForm_LoadSoundTagComponent(Object* apThis, unsigned __int64 auiArg1)
+void TESForm_LoadSoundTagComponent(TESForm* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 r0 = apThis->V70();
 	unsigned __int64 v0 = r0;
@@ -3386,11 +3386,11 @@ extern "C" void TESForm_InitAllComponents(void* arg)
 
 // @f4 0x1401546f0
 namespace ns_TESForm_BelongsInGroup {
-struct EffectShaderFilter {
-    unsigned int category;
-    unsigned int reserved;
-    unsigned int identifier;
-    unsigned int options;
+struct FORM {
+    unsigned int form;
+    unsigned int length;
+    unsigned int flags;
+    unsigned int iFormID;
 };
 
 struct ShaderLookupEntry {
@@ -3406,10 +3406,10 @@ struct TESEffectShader {
 extern unsigned int formEnumString_2_iFormString;
 extern ShaderLookupEntry formEnumString_0_iFormString[];
 
-bool TESForm_BelongsInGroup(const TESEffectShader* shader, const EffectShaderFilter* filter) {
+bool TESForm_BelongsInGroup(const TESEffectShader* shader, const FORM* filter) {
     bool result = false;
-    if (filter && filter->category == formEnumString_2_iFormString && filter->options == 0) {
-        if (filter->identifier == formEnumString_0_iFormString[shader->lookupIndex].identifier) {
+    if (filter && filter->form == formEnumString_2_iFormString && filter->iFormID == 0) {
+        if (filter->flags == formEnumString_0_iFormString[shader->lookupIndex].identifier) {
             result = true;
         }
     }
@@ -3503,26 +3503,26 @@ namespace ns_TESForm_SetInGameFormFlags {
 
 // The object, as far as this function sees it: the table it dispatches through, and the word at
 // +0x18 whose bits are written here.
-struct BitsOwner
+struct TESForm
 {
     void**        table;   // 0x00 its own table; the slot at +0x68 is what this hands the object to
     unsigned char gap_08[0x10];
-    uint16_t      bits;    // 0x18
+    uint16_t      sInGameFormFlags;    // 0x18
 };
 
 // What that slot is called with: the object, and a flag this function passes as 1.  Whatever it
 // answers becomes this function's answer unchanged.
-typedef bool (*Handoff)(BitsOwner* self, uint32_t flag);
+typedef bool (*Handoff)(TESForm* self, uint32_t flag);
 
-bool TESForm_SetInGameFormFlags(BitsOwner* self, uint16_t mask, bool setNotClear)
+bool TESForm_SetInGameFormFlags(TESForm* self, uint16_t mask, bool setNotClear)
 {
     if (setNotClear)
     {
-        self->bits |= mask;
+        self->sInGameFormFlags |= mask;
     }
     else
     {
-        self->bits &= (uint16_t)~mask;
+        self->sInGameFormFlags &= (uint16_t)~mask;
     }
 
     return ((Handoff)self->table[0x68 / sizeof(void*)])(self, 1);
@@ -3666,9 +3666,9 @@ namespace ns_TESForm_GetFormComponent_2 {
 // addr: 0x140154b60
 // src: reasoned name
 
-struct LocalD {
+struct TESForm {
     char pad[0x1a];
-    uint8_t index;
+    uint8_t cFormType;
 };
 
 #ifdef __clang__
@@ -3676,19 +3676,19 @@ struct LocalD {
 typedef void* (*LocalFn)(void*, int, int);
 extern LocalFn pComponentAccessFuncA[]
     __asm__("?pComponentAccessFuncA@ns_TESForm_GetFormComponent_2@@3PAP6AHPEAXHH@ZA");
-void* TESForm_GetFormComponent_2(LocalD*, int, int)
+void* TESForm_GetFormComponent_2(TESForm*, int, int)
     __asm__("?TESForm_GetFormComponent_2@ns_TESForm_GetFormComponent_2@@YAHPEAULocalD@1@HH@Z");
-void* TESForm_GetFormComponent_2(LocalD* self, int a, int b)
+void* TESForm_GetFormComponent_2(TESForm* self, int a, int b)
 #else
 typedef int (*LocalFn)(void*, int, int);
 extern LocalFn pComponentAccessFuncA[];
 
-int TESForm_GetFormComponent_2(LocalD* self, int a, int b)
+int TESForm_GetFormComponent_2(TESForm* self, int a, int b)
 #endif
 {
-    auto callAt = [](uint8_t i, LocalD* s, int x, int y) { return pComponentAccessFuncA[i](s, x, y); };
-    if (pComponentAccessFuncA[self->index])
-        return callAt(self->index, self, a, b);
+    auto callAt = [](uint8_t i, TESForm* s, int x, int y) { return pComponentAccessFuncA[i](s, x, y); };
+    if (pComponentAccessFuncA[self->cFormType])
+        return callAt(self->cFormType, self, a, b);
     return 0;
 }
 }   // namespace ns_TESForm_GetFormComponent_2
@@ -3869,17 +3869,17 @@ float TESForm_GetDesirability()
 
 // @f4 0x140154ea0
 namespace ns_GetAsActor_TESForm {
-struct TargetStruct
+struct TESForm
 {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
 };
 
-extern "C" TargetStruct* GetAsActor_TESForm(TargetStruct* self)
+extern "C" TESForm* GetAsActor_TESForm(TESForm* self)
 {
     if (self != nullptr)
     {
-        if (self->unk1a == 0x41)
+        if (self->cFormType == 0x41)
         {
             return self;
         }
@@ -3890,17 +3890,17 @@ extern "C" TargetStruct* GetAsActor_TESForm(TargetStruct* self)
 
 // @f4 0x140154ec0
 namespace ns_GetAsActor_TESForm_2 {
-struct TargetStruct
+struct TESForm
 {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
 };
 
-extern "C" TargetStruct* GetAsActor_TESForm_2(TargetStruct* self)
+extern "C" TESForm* GetAsActor_TESForm_2(TESForm* self)
 {
     if (self != nullptr)
     {
-        if (self->unk1a == 0x41)
+        if (self->cFormType == 0x41)
         {
             return self;
         }
@@ -3911,17 +3911,17 @@ extern "C" TargetStruct* GetAsActor_TESForm_2(TargetStruct* self)
 
 // @f4 0x140154ee0
 namespace ns_TESFormUtils_IsSpellForm {
-struct Form {
+struct TESForm {
     uint8_t unk00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 // True for forms of type 0x19 or 0x1A.
-bool TESFormUtils_IsSpellForm(Form* form)
+bool TESFormUtils_IsSpellForm(TESForm* form)
 {
     bool result = false;
     if (form) {
-        int type = form->formType;
+        int type = form->cFormType;
         if (type >= 0x19 && type <= 0x1A)
             result = true;
     }
@@ -4338,12 +4338,12 @@ struct ValueTable
     ValueEntries* entries;
 };
 
-struct ScaledValue
+struct Mod
 {
-    uint32_t formId;
-    float value;
+    uint32_t Data_mm_Min;
+    float Data_mm_Max;
     uint32_t flags;
-    int16_t rankStepPercent;
+    int16_t sStep;
 
     enum Mode
     {
@@ -4358,25 +4358,25 @@ struct ScaledValue
     }
 };
 
-Form* BGSMod_Property_Mod_GetPairForm(const ScaledValue* value);
+Form* BGSMod_Property_Mod_GetPairForm(const Mod* value);
 uint32_t BGSTypedFormValuePair_GetFormValue(const ValueEntries* entries, const Form* form);
 void BGSTypedFormValuePair_SetFormValue(ValueTable* values, const Form* form, uint32_t value);
 
-void BGSTypedFormValuePair_ModValues(ValueTable* values, const ScaledValue* modifier, const ModifierContext* context,
+void BGSTypedFormValuePair_ModValues(ValueTable* values, const Mod* modifier, const ModifierContext* context,
     const ValueEntries* source, uint8_t rank)
 {
     Form* form = BGSMod_Property_Mod_GetPairForm(modifier);
     if (form)
     {
         const int additionalRanks = rank ? rank - 1 : 0;
-        const float amount = (modifier->rankStepPercent * 0.01f) * additionalRanks + modifier->value;
+        const float amount = (modifier->sStep * 0.01f) * additionalRanks + modifier->Data_mm_Max;
         switch (modifier->GetMode())
         {
-        case ScaledValue::SetValue:
+        case Mod::SetValue:
             BGSTypedFormValuePair_SetFormValue(values, form, static_cast<uint32_t>(amount));
             break;
 
-        case ScaledValue::AddScaledSource:
+        case Mod::AddScaledSource:
         {
             float sourceAmount = static_cast<float>(BGSTypedFormValuePair_GetFormValue(source, form)) * amount;
             sourceAmount += static_cast<float>(BGSTypedFormValuePair_GetFormValue(values->entries, form));
@@ -4384,7 +4384,7 @@ void BGSTypedFormValuePair_ModValues(ValueTable* values, const ScaledValue* modi
             break;
         }
 
-        case ScaledValue::AddValue:
+        case Mod::AddValue:
         {
             const float current = static_cast<float>(BGSTypedFormValuePair_GetFormValue(values->entries, form));
             BGSTypedFormValuePair_SetFormValue(values, form, static_cast<uint32_t>(current + amount));
@@ -6035,23 +6035,23 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-struct OwnedState;
+struct StreamBuffer;
 
 void MemoryManager_AutoScrapBuffer_dtor(void* member) throw();
 
 // Heap block whose member at 0x08 is torn down by its own routine.
-struct OwnedState
+struct StreamBuffer
 {
-    ~OwnedState() { MemoryManager_AutoScrapBuffer_dtor(&member); }
+    ~StreamBuffer() { MemoryManager_AutoScrapBuffer_dtor(&member); }
 
-    void* unk00;
+    void* Capacity;
     uint8_t member[0x10];  // 0x08
 };
 
 // Owning pointer to a heap-allocated state block.
 struct OwnedStatePointer
 {
-    OwnedState* state;
+    StreamBuffer* state;
 
     void std_unique_ptr_dtor_BSStorageDefs();
 };
@@ -6059,10 +6059,10 @@ struct OwnedStatePointer
 // Destroys and frees the owned state block, if any.
 void OwnedStatePointer::std_unique_ptr_dtor_BSStorageDefs()
 {
-    OwnedState* current = state;
+    StreamBuffer* current = state;
     if (current)
     {
-        current->~OwnedState();
+        current->~StreamBuffer();
         GameHeapFree(current);
     }
 }
@@ -6467,12 +6467,12 @@ extern char IFormFactory_IFactoryVisitor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
+struct ObjectFactoryVisitor {
     void* vtable;
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* ObjectFactoryVisitor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
+void* ObjectFactoryVisitor_scalar_deleting_dtor(ObjectFactoryVisitor* object, uint32_t flags)
 {
     object->vtable = &IFormFactory_IFactoryVisitor_vftable;
 
@@ -6770,12 +6770,12 @@ void BSVMLoadTask_Finish(void *task)
 
 // @f4 0x1401581c0
 namespace ns_TESDataHandler_GetActiveFile {
-struct Obj {
+struct TESDataHandler {
     char m_pad_0x0[0xfa8];
-    void* m_value;
+    void* pActiveFile;
 };
 
-void* TESDataHandler_GetActiveFile(Obj* self) { return self->m_value; }
+void* TESDataHandler_GetActiveFile(TESDataHandler* self) { return self->pActiveFile; }
 }   // namespace ns_TESDataHandler_GetActiveFile
 
 // @f4 0x1401581d0
@@ -7710,10 +7710,10 @@ void TESFileContainer_RemoveLast(uint64_t self)
 
 // @f4 0x140158f50
 namespace ns_TESFileContainer_RemoveNonMasters {
-struct Obj { void* p0; };
+struct TESFileContainer { void* p0; };
 void* TESFileArray_RemoveNonMasters(void* p);
 // Refreshes the held pointer in place when present.
-void TESFileContainer_RemoveNonMasters(Obj* self)
+void TESFileContainer_RemoveNonMasters(TESFileContainer* self)
 {
     if (self->p0)
         self->p0 = TESFileArray_RemoveNonMasters(self->p0);
@@ -8057,7 +8057,7 @@ uint32_t ObjectTypeFinder_VisitFactory(uint64_t self, uint64_t arFactory)
 
 // @f4 0x140159640
 namespace ns_std_unique_ptr_Delete_BSStorageDefs {
-struct Object
+struct StreamBuffer
 {
     uint8_t unknown000[8];
     uint8_t unknown008;
@@ -8065,7 +8065,7 @@ struct Object
 
 struct Reference
 {
-    Object* object;
+    StreamBuffer* object;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -8076,7 +8076,7 @@ void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 
 void std_unique_ptr_Delete_BSStorageDefs(Reference* reference)
 {
-    Object* object = reference->object;
+    StreamBuffer* object = reference->object;
     if (object == NULL)
         return;
     MemoryManager_AutoScrapBuffer_dtor(&object->unknown008);

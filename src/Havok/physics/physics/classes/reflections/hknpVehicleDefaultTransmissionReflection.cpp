@@ -51,16 +51,16 @@ void* getVtablehknpVehicleDefaultTransmission()
 
 // @f4 0x141e09440
 namespace ns_hknpVehicleDefaultTransmission_ctor {
-struct Object;
+struct hknpVehicleDefaultTransmission;
 
-struct Object
+struct hknpVehicleDefaultTransmission
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleDefaultTransmission_vftable[];
 
-Object* hknpVehicleDefaultTransmission_ctor(Object* apArg1)
+hknpVehicleDefaultTransmission* hknpVehicleDefaultTransmission_ctor(hknpVehicleDefaultTransmission* apArg1)
 {
     apArg1->m0 = hknpVehicleDefaultTransmission_vftable;
     return apArg1;
@@ -69,16 +69,16 @@ Object* hknpVehicleDefaultTransmission_ctor(Object* apArg1)
 
 // @f4 0x141e09450
 namespace ns_hknpVehicleTransmission_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpVehicleTransmission;
 
-struct Object
+struct hknpVehicleTransmission
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleTransmission_vftable[];
 
-Object* hknpVehicleTransmission_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hknpVehicleTransmission* hknpVehicleTransmission_ctor_hkFinishLoadedObjectFlag(hknpVehicleTransmission* apArg1)
 {
     apArg1->m0 = hknpVehicleTransmission_vftable;
     return apArg1;
@@ -96,10 +96,10 @@ public:
     hkBaseObject() {}
 };
 struct hkArrayRaw { void* data; int size; int capAndFlags; };
-struct hkbBlenderGeneratorInternalState_x {
+struct hknpVehicleDefaultTransmission {
     void* vt; int ref; int pad; char pad2[0x18];
-    hkArrayRaw children;
-    hkArrayRaw weights;
+    hkArrayRaw m_gearsRatio;
+    hkArrayRaw m_wheelsTorqueRatio;
 };
 static void hkArrayClear(hkArrayRaw& a, int elemSize)
 {
@@ -109,10 +109,10 @@ static void hkArrayClear(hkArrayRaw& a, int elemSize)
     a.data = 0;
     a.capAndFlags = 0x80000000;
 }
-void hknpVehicleDefaultTransmission_dtor(hkbBlenderGeneratorInternalState_x* self)
+void hknpVehicleDefaultTransmission_dtor(hknpVehicleDefaultTransmission* self)
 {
-    hkArrayClear(self->weights, 4);
-    hkArrayClear(self->children, 4);
+    hkArrayClear(self->m_wheelsTorqueRatio, 4);
+    hkArrayClear(self->m_gearsRatio, 4);
     new (self) hkBaseObject();
 }
 }   // namespace ns_hknpVehicleDefaultTransmission_dtor

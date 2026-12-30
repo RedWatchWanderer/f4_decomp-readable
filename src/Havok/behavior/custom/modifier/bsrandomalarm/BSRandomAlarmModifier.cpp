@@ -13,41 +13,41 @@
 
 // @f4 0x141f72670
 namespace ns_BSRandomAlarmModifier_ctor {
-struct Object;
+struct BSRandomAlarmModifier;
 
-struct Object
+struct BSRandomAlarmModifier
 {
     void* m0;
     uint8_t pad8[0x28];
-    __int64 m30;
+    __int64 m_userData;
     uint8_t pad38[0x18];
-    unsigned char m50;
+    unsigned char m_enable;
     uint8_t pad51[0x7];
-    int m58;
-    int m5c;
-    unsigned int m60;
+    int m_alarmTimeSecondsMin;
+    int m_alarmTimeSecondsMax;
+    unsigned int m_alarmEvent_m_id;
     uint8_t pad64[0x4];
-    void* m68;
-    unsigned char m70;
+    void* m_alarmEvent_m_payload;
+    unsigned char m_resetAlarm;
     uint8_t pad71[0x3];
-    int m74;
+    int m_secondsRemaining;
 };
 
 extern unsigned char BSRandomAlarmModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* BSRandomAlarmModifier_ctor(Object* apArg1)
+void* BSRandomAlarmModifier_ctor(BSRandomAlarmModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x7b);
-    apArg1->m50 = 1;
-    (&apArg1->m5c)[0] = 0x3f800000;
+    apArg1->m_enable = 1;
+    (&apArg1->m_alarmTimeSecondsMax)[0] = 0x3f800000;
     apArg1->m0 = BSRandomAlarmModifier_vftable;
-    (&apArg1->m58)[0] = 0;
-    apArg1->m68 = 0;
-    apArg1->m60 = 0xffffffff;
-    (&apArg1->m70)[0] = 0;
-    apArg1->m30 |= 2;
-    apArg1->m74 = 0;
+    (&apArg1->m_alarmTimeSecondsMin)[0] = 0;
+    apArg1->m_alarmEvent_m_payload = 0;
+    apArg1->m_alarmEvent_m_id = 0xffffffff;
+    (&apArg1->m_resetAlarm)[0] = 0;
+    apArg1->m_userData |= 2;
+    apArg1->m_secondsRemaining = 0;
     return apArg1;
 }
 }   // namespace ns_BSRandomAlarmModifier_ctor
@@ -61,8 +61,8 @@ extern "C" char BSRandomAlarmModifier_vftable[];
 extern "C" void hkbNode_ctor_hkFinishLoadedObjectFlag(void* self, int nArg);
 
 // The constructor argument record.  src: reasoned name
-struct ModifierInit {
-    int m_nValue;   // +0x00
+struct hkFinishLoadedObjectFlag {
+    int m_finishing;   // +0x00
 };
 
 // The random alarm modifier.  src: RTTI (BSRandomAlarmModifier)
@@ -78,15 +78,15 @@ struct BSRandomAlarmModifier {
 
 // Initialises the random alarm modifier.  src: RTTI (BSRandomAlarmModifier)
 BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(BSRandomAlarmModifier* self,
-                                     ModifierInit arg)
+                                     hkFinishLoadedObjectFlag arg)
 {
-    hkbNode_ctor_hkFinishLoadedObjectFlag(self, arg.m_nValue);
+    hkbNode_ctor_hkFinishLoadedObjectFlag(self, arg.m_finishing);
 
     self->m_uFlags30 |= 2;
     self->m_pVTable = BSRandomAlarmModifier_vftable;
     self->m_uField74 = 0;
 
-    if (arg.m_nValue)
+    if (arg.m_finishing)
         self->m_ucField43 = 0x82;
 
     return self;
@@ -153,14 +153,14 @@ union RefCount
 };
 
 // A reference-counted object.  src: reasoned name
-struct RefObject
+struct hkbEventPayload
 {
     void** m_pVtable;  // +0x00
     RefCount m_count;  // +0x08
 };
 
 // Adds one smart reference.  src: reasoned name
-static __forceinline void AddRef(RefObject* aObject)
+static __forceinline void AddRef(hkbEventPayload* aObject)
 {
     if (aObject->m_count.m_parts.m_usHandles != 0)
     {
@@ -175,7 +175,7 @@ static __forceinline void AddRef(RefObject* aObject)
 }
 
 // Drops one smart reference.  src: reasoned name
-static __forceinline void ReleaseRef(RefObject* aObject)
+static __forceinline void ReleaseRef(hkbEventPayload* aObject)
 {
     if (aObject->m_count.m_parts.m_usHandles != 0)
     {
@@ -188,16 +188,16 @@ static __forceinline void ReleaseRef(RefObject* aObject)
                 break;
         }
         if ((next & 0xFFFFu) == 0)
-            ((void (__fastcall**)(RefObject*))aObject->m_pVtable)[3](aObject);
+            ((void (__fastcall**)(hkbEventPayload*))aObject->m_pVtable)[3](aObject);
     }
 }
 
 // Assigns the smart pointer.  src: reasoned name
-static __forceinline void AssignPtr(RefObject** aSlot, RefObject* aValue)
+static __forceinline void AssignPtr(hkbEventPayload** aSlot, hkbEventPayload* aValue)
 {
     if (aValue != NULL)
         AddRef(aValue);
-    RefObject* old = *aSlot;
+    hkbEventPayload* old = *aSlot;
     if (old != NULL)
         ReleaseRef(old);
     *aSlot = aValue;
@@ -215,7 +215,7 @@ struct BSRandomAlarmModifier
     int m_i58;                       // +0x58
     int m_i5C;                       // +0x5C
     int m_i60;                       // +0x60
-    RefObject* m_p68;                // +0x68
+    hkbEventPayload* m_p68;                // +0x68
     unsigned char m_uc70;            // +0x70
     char pad71[0x74 - 0x71];
     int m_i74;                       // +0x74
@@ -354,7 +354,7 @@ namespace ns_BSRandomAlarmModifier_dtor {
 // A reference-counted object: a virtual table, then one 32-bit word that packs the
 // reference count in its low half and the allocation flags in its high half.
 // src: reasoned name (Havok-style reference count word)
-class RefCountedObject {
+class hkbEventPayload {
 public:
     virtual void Unknown00();   // +0x00
     virtual void Unknown08();   // +0x08
@@ -372,20 +372,20 @@ public:
 };
 
 // The owner keeps its reference-counted child at offset 0x68.
-class Owner {
+class BSRandomAlarmModifier {
 public:
     uint8_t unk00[0x68];
-    RefCountedObject* child;   // +0x68
+    hkbEventPayload* m_alarmEvent_m_payload;   // +0x68
 };
 
 // Releases the owner after the child reference is dropped.  src: reasoned name
-void hkbNode_dtor(Owner* owner);
+void hkbNode_dtor(BSRandomAlarmModifier* owner);
 
 extern "C" long _InterlockedCompareExchange(long volatile* value, long exchange, long comparand);
 
-void BSRandomAlarmModifier_dtor(Owner* owner)
+void BSRandomAlarmModifier_dtor(BSRandomAlarmModifier* owner)
 {
-    RefCountedObject* child = owner->child;
+    hkbEventPayload* child = owner->m_alarmEvent_m_payload;
     if (child != 0) {
         if (child->refCount.memSizeAndFlags != 0) {
             uint32_t oldValue;
@@ -399,7 +399,7 @@ void BSRandomAlarmModifier_dtor(Owner* owner)
                 child->Destroy();
         }
     }
-    owner->child = nullptr;
+    owner->m_alarmEvent_m_payload = nullptr;
     hkbNode_dtor(owner);
 }
 }   // namespace ns_BSRandomAlarmModifier_dtor
@@ -468,7 +468,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_mem
 
 
 
-class Shared
+class hkbEventPayload
 {
 public:
 	virtual void v0();
@@ -509,7 +509,7 @@ public:
 	void* BSRandomAlarmModifier_scalar_deleting_dtor(uint32_t flags);
 
 	char pad10[0x58];
-	Shared* shared;       // 0x68
+	hkbEventPayload* shared;       // 0x68
 	char pad70[8];
 };
 
@@ -517,7 +517,7 @@ void hkbNode_dtor(BSRandomAlarmModifier* self) throw();
 
 void* BSRandomAlarmModifier::BSRandomAlarmModifier_scalar_deleting_dtor(uint32_t flags)
 {
-	Shared* s = shared;
+	hkbEventPayload* s = shared;
 	if (s)
 		s->Release();
 	shared = 0;

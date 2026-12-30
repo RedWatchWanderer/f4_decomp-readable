@@ -11,7 +11,7 @@
 namespace ns_TESObjectREFR_GetCurrentCharge {
 // The host holds the object that supplies a displayed numeric value and the
 // source from which the current value is read.
-struct ValueHost {
+struct TESObjectREFR {
     char pad0[0xe0];
     void* valueSource;   // +0xe0
     char pad1[0x18];
@@ -23,7 +23,7 @@ extern "C" float real_bf800000;
 extern "C" float ExtraDataList_GetCurrentCharge(void* source);
 extern "C" uint16_t TESEnchantableForm_GetFormBaseCharge(void* valueSource, void* readSource);
 
-float TESObjectREFR_GetCurrentCharge(ValueHost* self)
+float TESObjectREFR_GetCurrentCharge(TESObjectREFR* self)
 {
     float value = ExtraDataList_GetCurrentCharge(self->readSource);
     if (value == real_bf800000)
@@ -413,7 +413,7 @@ struct BaseObject {
     int32_t defaultValue;  // 148
 };
 
-struct ObjectReference {
+struct TESObjectREFR {
     char pad00[0xe0];
     BaseObject* baseObject;  // E0
     char padE8[0x18];
@@ -423,7 +423,7 @@ struct ObjectReference {
 };
 
 // Store `value` in the reference's type-0x27 extra data; drop the entry when it equals the base object's default.
-void ObjectReference::TESObjectREFR_SetTimeLeft(float value)
+void TESObjectREFR::TESObjectREFR_SetTimeLeft(float value)
 {
     BaseObject* base = baseObject->formType == 0x22 ? baseObject : NULL;
     if (base == NULL)

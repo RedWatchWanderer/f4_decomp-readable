@@ -75,14 +75,14 @@ public:
     virtual FadeGeometry* GetGeometry();
 };
 
-struct FadeOwner {
+struct NiNode {
     uint8_t unk00[0x28];
     struct FadeList* list;
 };
 struct FadeList;
-void BGSDecalNode_RemoveFromDecalList(FadeList* list, class FadeController* controller);
+void BGSDecalNode_RemoveFromDecalList(FadeList* list, class BSTempEffectGeometryDecal* controller);
 
-class FadeController {
+class BSTempEffectGeometryDecal {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -135,27 +135,27 @@ public:
     void BSTempEffectGeometryDecal_DetachFromWorld();
 
     uint64_t unk08;
-    float duration;
+    float fLifetime;
     uint32_t unk14;
-    uint64_t unk18;
-    float elapsed;
+    uint64_t pCell;
+    float fAge;
     uint8_t unk24[0x3c];
-    FadeOwner* owner;
+    NiNode* spDecalParent;
     uint8_t unk68[0x62];
-    bool fading;
+    bool bFading;
 };
 
 // Advances the fade; true when it just started.
-bool FadeController::BSTempEffectGeometryDecal_Update() {
+bool BSTempEffectGeometryDecal::BSTempEffectGeometryDecal_Update() {
     bool started = BSTempEffect_Update();
-    if (!owner) {
+    if (!spDecalParent) {
         return false;
     }
-    if (fading) {
+    if (bFading) {
         if (GetNode()) {
             FadeGeometry* geometry = GetNode()->GetGeometry();
             if (geometry && geometry->target) {
-                float alpha = real_3f800000 - elapsed / duration;
+                float alpha = real_3f800000 - fAge / fLifetime;
                 float clamped = 0.0f;
                 if (alpha >= 0.0f) {
                     clamped = alpha;
@@ -163,14 +163,14 @@ bool FadeController::BSTempEffectGeometryDecal_Update() {
                 geometry->target->SetAlpha(clamped);
             }
         }
-    } else if (!(duration >= elapsed)) {
-        elapsed = 0.0f;
-        duration = 1.0f;
-        fading = true;
+    } else if (!(fLifetime >= fAge)) {
+        fAge = 0.0f;
+        fLifetime = 1.0f;
+        bFading = true;
         started = true;
     }
-    if (fading && !started) {
-        if (FadeList* list = owner->list) {
+    if (bFading && !started) {
+        if (FadeList* list = spDecalParent->list) {
             BGSDecalNode_RemoveFromDecalList(list, this);
         }
         BSTempEffectGeometryDecal_DetachFromWorld();

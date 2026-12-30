@@ -515,13 +515,13 @@ namespace ns_BSPCOrbisGamepadDevice_Shutdown {
 void scePadClose(int count);
 
 // src: reasoned layout: a count at +0xc
-struct Object {
+struct BSPCOrbisGamepadDevice {
     char unk00[0xc];
     int count;  // 0c
 };
 
 // src: reasoned; scePadClose with the count when it is positive. Name unknown.
-void BSPCOrbisGamepadDevice_Shutdown(const Object* object)
+void BSPCOrbisGamepadDevice_Shutdown(const BSPCOrbisGamepadDevice* object)
 {
     int count = object->count;
     if (count > 0) {
@@ -603,19 +603,19 @@ namespace ns_BSPCOrbisGamepadDevice_ResetDeviceLight {
 int scePadResetLightBar(unsigned int a_handle);
 
 // An object whose 32-bit handle at +0xC is passed to a library call that returns a status code.
-struct HandleOwner
+struct BSPCOrbisGamepadDevice
 {
 	void* unk00;
-	int unk08;
-	unsigned int m_handle;  // 0C
+	int eDeviceType;
+	unsigned int _DeviceID;  // 0C
 
 	int BSPCOrbisGamepadDevice_ResetDeviceLight();
 };
 
 // Runs the call on the object's handle and returns its status.
-int HandleOwner::BSPCOrbisGamepadDevice_ResetDeviceLight()
+int BSPCOrbisGamepadDevice::BSPCOrbisGamepadDevice_ResetDeviceLight()
 {
-	return scePadResetLightBar(m_handle);
+	return scePadResetLightBar(_DeviceID);
 }
 }   // namespace ns_BSPCOrbisGamepadDevice_ResetDeviceLight
 

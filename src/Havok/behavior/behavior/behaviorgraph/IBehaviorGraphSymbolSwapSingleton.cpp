@@ -7,7 +7,7 @@
 #include "havok_base.h"
 
 // @f4 0x1418a4d80
-struct Object;
+struct hkbBehaviorGraph;
 
 struct Manager
 {
@@ -15,10 +15,10 @@ struct Manager
     virtual void unk01();
     virtual void unk02();
     virtual void unk03();
-    virtual uint32_t Adjust(Object* source, Object* target, uint32_t value); // slot 4
+    virtual uint32_t Adjust(hkbBehaviorGraph* source, hkbBehaviorGraph* target, uint32_t value); // slot 4
 };
 
-struct Modifier
+struct hkbSymbolIdMap
 {
     virtual void unk00();
     virtual void unk01();
@@ -29,27 +29,27 @@ struct Modifier
 
 extern Manager* IBehaviorGraphSymbolSwapSingleton_pInstance;
 
-struct Object
+struct hkbBehaviorGraph
 {
-    uint32_t IBehaviorGraphSymbolSwapSingleton_GetExternalEventID(Object* target, uint32_t value);
+    uint32_t IBehaviorGraphSymbolSwapSingleton_GetExternalEventID(hkbBehaviorGraph* target, uint32_t value);
 
     uint8_t             unk000[0x30];
-    void*               unk030;   // 0x30
+    void*               m_userData;   // 0x30
     uint8_t             unk038[0xB8];
-    Modifier* modifier; // 0xF0
+    hkbSymbolIdMap* m_eventIdMap; // 0xF0
     uint8_t             unk0F8[0xB2];
-    bool                managed;  // 0x1AA
+    bool                m_isActive;  // 0x1AA
 };
 
 // Adjusts the value through the manager when both objects take part, otherwise through the target's modifier.
-uint32_t Object::IBehaviorGraphSymbolSwapSingleton_GetExternalEventID(Object* target, uint32_t value)
+uint32_t hkbBehaviorGraph::IBehaviorGraphSymbolSwapSingleton_GetExternalEventID(hkbBehaviorGraph* target, uint32_t value)
 {
     Manager* manager = IBehaviorGraphSymbolSwapSingleton_pInstance;
-    if (manager && managed && this != target && target->unk030)
+    if (manager && m_isActive && this != target && target->m_userData)
     {
         return manager->Adjust(this, target, value);
     }
-    Modifier* modifier = target->modifier;
+    hkbSymbolIdMap* modifier = target->m_eventIdMap;
     if (!modifier)
     {
         return value;

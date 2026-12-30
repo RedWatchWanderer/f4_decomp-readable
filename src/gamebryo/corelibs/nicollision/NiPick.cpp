@@ -16,7 +16,7 @@ extern const unsigned char NiPick_Results_vftable[];
 
 extern "C" void* NiBSScrapAdapter_AllocateFromBSScrap(unsigned int byteCount);
 
-class NiAVObject_bdb810
+class NiAVObject
 {
 public:
     virtual void Release() = 0;
@@ -27,14 +27,14 @@ public:
 
 class NiPointerRoot
 {
-    NiAVObject_bdb810* m_pObject;
+    NiAVObject* m_pObject;
 
 public:
     NiPointerRoot() : m_pObject(nullptr) {}
 
     NiPointerRoot& operator=(decltype(nullptr))
     {
-        NiAVObject_bdb810* previous = m_pObject;
+        NiAVObject* previous = m_pObject;
         if (previous != nullptr)
         {
             m_pObject = nullptr;
@@ -45,7 +45,7 @@ public:
     }
 };
 
-struct NiPickResults
+struct Results
 {
     const void* m_vftable;
     void* m_pBase;
@@ -55,10 +55,10 @@ struct NiPickResults
     unsigned short m_usGrowBy;
     unsigned int m_uiValidResults;
 
-    NiPickResults(unsigned int initialSize, unsigned int growBy);
+    Results(unsigned int initialSize, unsigned int growBy);
 };
 
-inline NiPickResults::NiPickResults(unsigned int initialSize, unsigned int growBy)
+inline Results::Results(unsigned int initialSize, unsigned int growBy)
 {
     unsigned int count = (unsigned short)initialSize;
     m_vftable = &NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_vftable;
@@ -87,7 +87,7 @@ class NiPick
     bool m_bObserveAppCullFlag;
     unsigned char m_pad0[6];
     NiPointerRoot m_spRoot;
-    NiPickResults m_pickResults;
+    Results m_pickResults;
     void* m_pLastAddedRecord;
     bool m_bReturnTexture;
     bool m_bReturnNormal;
@@ -124,23 +124,23 @@ NiPick::NiPick(unsigned int uiResultsInitialSize, unsigned int uiResultsGrowBy)
 namespace ns_NiPick_dtor {
 extern "C" void NiPick_Results_dtor(void* self);
 
-struct RefCounted {
+struct NiAVObject {
     void** vtable;
     volatile long refCount;
 };
 
-struct Cls {
+struct NiPick {
     uint8_t unk00[0x18];
-    RefCounted* refObj;
+    NiAVObject* m_spRoot;
 };
 
-extern "C" void NiPick_dtor(Cls* self)
+extern "C" void NiPick_dtor(NiPick* self)
 {
     NiPick_Results_dtor(reinterpret_cast<uint8_t*>(self) + 0x20);
-    RefCounted* p = self->refObj;
+    NiAVObject* p = self->m_spRoot;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
-            typedef void (*ReleaseFn)(RefCounted*);
+            typedef void (*ReleaseFn)(NiAVObject*);
             ReleaseFn fn = reinterpret_cast<ReleaseFn>(p->vtable[1]);
             fn(p);
         }
@@ -468,7 +468,7 @@ public:
 };
 
 // Two reference-counted pointers, at +0 and +0x30; NiPick_Record_dtor releases both, the one at +0x30 first.
-struct PointerPair
+struct Record
 {
 	NiPointer<NiRefObject> m_first;   // 00
 	void* m_unk08;                    // 08
@@ -481,7 +481,7 @@ struct PointerPair
 	void NiPick_Record_dtor();
 };
 
-void PointerPair::NiPick_Record_dtor()
+void Record::NiPick_Record_dtor()
 {
 	m_second.Release();
 	m_first.Release();
@@ -591,29 +591,29 @@ void* NiTScrapArray_NiPick_Record_scalar_deleting_dtor(void** self, uint32_t fla
 
 // @f4 0x141bdbed0
 namespace ns_NiPick_Record_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct Record;
+struct NiNode;
+struct NiAVObject;
 
-struct Object
+struct Record
 {
-    Object3* m0; // +0x0
+    NiAVObject* m_spObject; // +0x0
     uint8_t pad8[0x28];
-    Object2* m30; // +0x30
+    NiNode* m_spProxyParent; // +0x30
 };
 
-struct Object2
+struct NiNode
 {
     virtual void vf0();
     virtual void vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiAVObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -622,21 +622,21 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* NiPick_Record_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiPick_Record_scalar_deleting_dtor(Record* apArg1, int apArg2)
 {
-    if (apArg1->m30 != 0)
+    if (apArg1->m_spProxyParent != 0)
     {
-        Object2* value = apArg1->m30;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m30->m8);
+        NiNode* value = apArg1->m_spProxyParent;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m_spProxyParent->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->m_spObject != 0)
     {
-        Object3* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        NiAVObject* value2 = apArg1->m_spObject;
+        if (_InterlockedDecrement((long*)&apArg1->m_spObject->m_uiRefCount) == 0)
         {
             value2->vf1();
         }

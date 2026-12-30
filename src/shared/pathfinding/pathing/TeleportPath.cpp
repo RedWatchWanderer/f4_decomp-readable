@@ -54,21 +54,21 @@ extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSTArray_CopyTo_ParentSpaceNode(void* self, void* src);
 extern "C" void BSTArray_CopyTo_TeleportLink(void* self, void* src);
 
-struct Cls {
+struct TeleportPath {
     uint8_t unk00[0x10];
     uint8_t unk10[8];
     uint8_t unk18[0x10];
     uint8_t unk28[8];
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3c;
-    uint32_t unk40;
-    uint32_t unk44;
-    uint8_t unk48;
+    uint32_t Start_x;
+    uint32_t Start_y;
+    uint32_t Start_z;
+    uint32_t End_x;
+    uint32_t End_y;
+    uint32_t End_z;
+    uint8_t bWorldMapOnly;
 };
 
-extern "C" Cls* TeleportPath_ctor_2(Cls* self, Cls* src)
+extern "C" TeleportPath* TeleportPath_ctor_2(TeleportPath* self, TeleportPath* src)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->unk10);
@@ -76,13 +76,13 @@ extern "C" Cls* TeleportPath_ctor_2(Cls* self, Cls* src)
     BSTArrayBase_ctor(&self->unk28);
     BSTArray_CopyTo_ParentSpaceNode(src, self);
     BSTArray_CopyTo_TeleportLink(&src->unk18, &self->unk18);
-    self->unk30 = src->unk30;
-    self->unk34 = src->unk34;
-    self->unk38 = src->unk38;
-    self->unk3c = src->unk3c;
-    self->unk40 = src->unk40;
-    self->unk44 = src->unk44;
-    self->unk48 = src->unk48;
+    self->Start_x = src->Start_x;
+    self->Start_y = src->Start_y;
+    self->Start_z = src->Start_z;
+    self->End_x = src->End_x;
+    self->End_y = src->End_y;
+    self->End_z = src->End_z;
+    self->bWorldMapOnly = src->bWorldMapOnly;
     return self;
 }
 }   // namespace ns_TeleportPath_ctor_2
@@ -109,15 +109,15 @@ struct TeleportPath_dtor_Array {
 };
 
 // Two BSTArrays side by side.
-struct TeleportPath_dtor_ArrayPair {
-    TeleportPath_dtor_Array first;
-    TeleportPath_dtor_Array second;
+struct TeleportPath {
+    TeleportPath_dtor_Array Spaces;
+    TeleportPath_dtor_Array Doors;
 };
 
-void TeleportPath_dtor(TeleportPath_dtor_ArrayPair* pair)
+void TeleportPath_dtor(TeleportPath* pair)
 {
-    pair->second.~TeleportPath_dtor_Array();
-    pair->first.~TeleportPath_dtor_Array();
+    pair->Doors.~TeleportPath_dtor_Array();
+    pair->Spaces.~TeleportPath_dtor_Array();
 }
 }   // namespace ns_TeleportPath_dtor
 

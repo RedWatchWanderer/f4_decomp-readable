@@ -10704,21 +10704,21 @@ void BSStorage_dtor(uint64_t *self)
 
 // @f4 0x141b58f10
 namespace ns_BSMemStorage_dtor {
-struct Object;
-struct Object2;
+struct BSMemStorage;
+struct StreamBuffer;
 
-struct Object
+struct BSMemStorage
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    StreamBuffer* upStreamBuffer; // +0x10
     uint8_t pad18[0x8];
-    void* m20; // +0x20
+    void* uiBufferSize; // +0x20
     uint8_t pad28[0x8];
-    void* m30; // +0x30
+    void* pBuffer; // +0x30
 };
 
-struct Object2
+struct StreamBuffer
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -10731,15 +10731,15 @@ void MemoryManager_AutoScrapBuffer_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSMemStorage_dtor(Object* apArg1)
+void* BSMemStorage_dtor(BSMemStorage* apArg1)
 {
-    apArg1->m20 = 0;
-    apArg1->m30 = 0;
+    apArg1->uiBufferSize = 0;
+    apArg1->pBuffer = 0;
     (&apArg1->m0)[0] = BSStorage_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->upStreamBuffer != 0)
     {
-        void* value = apArg1->m10;
-        MemoryManager_AutoScrapBuffer_dtor(&apArg1->m10->m8);
+        void* value = apArg1->upStreamBuffer;
+        MemoryManager_AutoScrapBuffer_dtor(&apArg1->upStreamBuffer->m8);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -10752,32 +10752,32 @@ void* BSMemStorage_dtor(Object* apArg1)
 
 // @f4 0x141b58f80
 namespace ns_BSMemStorage_GetSize {
-struct UnkObject {
+struct BSMemStorage {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t upStreamBuffer;
     uint64_t unk18;
-    void* unk20;
+    void* uiBufferSize;
 };
 
-void* BSMemStorage_GetSize(UnkObject* self) {
-    return self->unk20;
+void* BSMemStorage_GetSize(BSMemStorage* self) {
+    return self->uiBufferSize;
 }
 }   // namespace ns_BSMemStorage_GetSize
 
 // @f4 0x141b58f90
 namespace ns_BSMemStorage_GetPosition {
-struct UnkObject {
+struct BSMemStorage {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t upStreamBuffer;
     uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+    uint64_t uiBufferSize;
+    void* uiCurrentPos;
 };
 
-void* BSMemStorage_GetPosition(UnkObject* self) {
-    return self->unk28;
+void* BSMemStorage_GetPosition(BSMemStorage* self) {
+    return self->uiCurrentPos;
 }
 }   // namespace ns_BSMemStorage_GetPosition
 
@@ -10883,59 +10883,59 @@ BSStorageDefs::ErrorCode BSMemStorage::Read(unsigned __int64 auiNumBytes, unsign
 
 // @f4 0x141b59080
 namespace ns_BSMemStorage_Write {
-struct Object;
+struct BSMemStorage;
 
-struct Object
+struct BSMemStorage
 {
     uint8_t pad0[0x20];
-    void* m20;
-    void* m28;
+    void* uiBufferSize;
+    void* uiCurrentPos;
     void* volatile m30;
 };
 
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void*, rsize_t, const void*, rsize_t);
 
-int BSMemStorage_Write(Object* apArg1, unsigned __int64 apArg2, const unsigned char* apArg3)
+int BSMemStorage_Write(BSMemStorage* apArg1, unsigned __int64 apArg2, const unsigned char* apArg3)
 {
-    uintptr_t pos = (uintptr_t)apArg1->m28;
-    if (pos + apArg2 > (uintptr_t)apArg1->m20)
+    uintptr_t pos = (uintptr_t)apArg1->uiCurrentPos;
+    if (pos + apArg2 > (uintptr_t)apArg1->uiBufferSize)
     {
         return 1;
     }
     memcpy_s((uint8_t*)apArg1->m30 + pos, apArg2, apArg3, apArg2);
-    (*(uintptr_t*)&apArg1->m28) += apArg2;
+    (*(uintptr_t*)&apArg1->uiCurrentPos) += apArg2;
     return 0;
 }
 }   // namespace ns_BSMemStorage_Write
 
 // @f4 0x141b590e0
 namespace ns_BSCounterStorage_GetSize {
-struct UnkObject {
+struct BSCounterStorage {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t upStreamBuffer;
     uint64_t unk18;
-    void* unk20;
+    void* uiBufferSize;
 };
 
-void* BSCounterStorage_GetSize(UnkObject* self) {
-    return self->unk20;
+void* BSCounterStorage_GetSize(BSCounterStorage* self) {
+    return self->uiBufferSize;
 }
 }   // namespace ns_BSCounterStorage_GetSize
 
 // @f4 0x141b590f0
 namespace ns_BSCounterStorage_GetPosition {
-struct UnkObject {
+struct BSCounterStorage {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t upStreamBuffer;
     uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+    uint64_t uiBufferSize;
+    void* uiCurrentPos;
 };
 
-void* BSCounterStorage_GetPosition(UnkObject* self) {
-    return self->unk28;
+void* BSCounterStorage_GetPosition(BSCounterStorage* self) {
+    return self->uiCurrentPos;
 }
 }   // namespace ns_BSCounterStorage_GetPosition
 

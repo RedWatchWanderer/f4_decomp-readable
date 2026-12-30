@@ -419,9 +419,9 @@ PathingRequest* PathingRequest_scalar_deleting_dtor(PathingRequest* request, uin
 
 // @f4 0x14077b9f0
 namespace ns_BSTDerivedCreator_PathingRequest_BSPathingRequest_Create {
-struct Result1;
+struct BSPathingRequest;
 
-struct Result1
+struct BSPathingRequest
 {
 	void** pVtable;
 };
@@ -430,15 +430,15 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PathingRequest_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void BSPathingRequest_ctor(Result1*);
+void BSPathingRequest_ctor(BSPathingRequest*);
 
-Result1* BSTDerivedCreator_PathingRequest_BSPathingRequest_Create()
+BSPathingRequest* BSTDerivedCreator_PathingRequest_BSPathingRequest_Create()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x140, 0, false));
+	BSPathingRequest* r1 = static_cast<BSPathingRequest*>(MemoryManager_Instance_cbuffer.Allocate(0x140, 0, false));
 	if (r1)
 	{
 	BSPathingRequest_ctor(r1);

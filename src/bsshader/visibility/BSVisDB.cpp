@@ -1974,7 +1974,7 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
 // @f4 0x1427b7a70
 namespace ns_BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility {
 // Hands out a value.  src: reasoned name
-struct Part {
+struct Stream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -1984,7 +1984,7 @@ struct Part {
 // An object with an optional part at +0x10.  src: reasoned name
 struct Owner {
     char unknown000[0x10];
-    Part* part;
+    Stream* part;
 
     void* BSResource_StreamRequestGetStreamKey_BSPrecomputedVisibility();
 };
@@ -2810,27 +2810,27 @@ void Lock::WithReadLock(void* arg) {
 
 // @f4 0x1427b8890
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSPrecomputedVisibility {
-struct Key
+struct ID
 {
-    uint32_t lo;    // 00
-    uint32_t hi;    // 04
-    uint32_t extra; // 08
+    uint32_t uiFile;    // 00
+    uint32_t uiExt;    // 04
+    uint32_t uiDir; // 08
 
-    uint64_t Wide() const { return ((uint64_t)hi << 32) | lo; }
-    bool operator==(const Key& a_rhs) const { return (Wide() == a_rhs.Wide()) & (extra == a_rhs.extra); }
+    uint64_t Wide() const { return ((uint64_t)uiExt << 32) | uiFile; }
+    bool operator==(const ID& a_rhs) const { return (Wide() == a_rhs.Wide()) & (uiDir == a_rhs.uiDir); }
 };
 
 struct Entry
 {
-    Key key;                // 00
+    ID key;                // 00
     volatile long refCount; // 0C
 };
 
 extern Entry BSResource_REntryCache_deadbeef_BSPrecomputedVisibility;
 
-Entry** BSResource_REntryCache_Search_BSPrecomputedVisibility(void* a_map, const Key* a_key, Entry* a_sentinel);
+Entry** BSResource_REntryCache_Search_BSPrecomputedVisibility(void* a_map, const ID* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_BSPrecomputedVisibility(void* a_map, const Key* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_BSPrecomputedVisibility(void* a_map, const ID* a_key)
 {
     Entry* result = 0;
     Entry** slot = BSResource_REntryCache_Search_BSPrecomputedVisibility(a_map, a_key, &BSResource_REntryCache_deadbeef_BSPrecomputedVisibility);
@@ -3351,7 +3351,7 @@ struct Triple
     uint32_t third;
 };
 
-struct RecordHeader
+struct ID
 {
     std::aligned_storage<0x18, 8>::type state;
 };
@@ -3366,7 +3366,7 @@ struct EntryStorage
 
 struct ExtendedRecord
 {
-    RecordHeader header;
+    ID header;
     EntryStorage entries;
 };
 
@@ -3374,7 +3374,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-RecordHeader* BSResource_EntryBase_ctor_BSResourceEntryDB(RecordHeader* header, const Triple& coordinates);
+ID* BSResource_EntryBase_ctor_BSResourceEntryDB(ID* header, const Triple& coordinates);
 
 ExtendedRecord* BSResource_REntryCache_Create_BSPrecomputedVisibility(const void*, const Triple& coordinates)
 {
@@ -4598,7 +4598,7 @@ void BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_ID(unsigned 
 // @f4 0x1427bab30
 namespace ns_BSResource_Streamer_Request_BSPrecomputedVisibility {
 // Provider with a virtual query in slot 3.
-struct Provider {
+struct Stream {
     virtual void slot_0();
     virtual void slot_1();
     virtual void slot_2();
@@ -4609,7 +4609,7 @@ struct Provider {
 struct Binding {
     uint64_t field_00;
     uint64_t field_08;
-    Provider* provider;
+    Stream* provider;
 };
 
 struct NameSource {

@@ -18,7 +18,7 @@ class hknpCollisionCacheWriter;
 struct hknpJacobianConsumer;
 struct hknpCsContactJacInjector;
 
-class hkBlockStreamBase
+class hknpCollisionCacheRange
 {
 public:
     class Block;
@@ -137,18 +137,18 @@ public:
     virtual void getSignedDistances();
     // src: reasoned (vtable slot 18 of the signed distance field shape)
     virtual int getSignedDistanceContacts(const hknpCdBody& queryBody, hkReal maxDistance, int vertexIdOffset,
-                                          hkBlockStreamBase::Writer* contactWriter) const;
+                                          hknpCollisionCacheRange::Writer* contactWriter) const;
 };
 
-class hknpCollisionCacheStream : public hkBlockStreamBase::Stream {};
+class hknpCollisionCacheStream : public hknpCollisionCacheRange::Stream {};
 
 struct hknpCompositeCollisionCache
 {
     hkUint8 m_pad00[0x20];
-    hkBlockStreamBase::Range m_childCacheRange;     // 20
+    hknpCollisionCacheRange::Range m_childCacheRange;     // 20
 };
 
-class hknpModifierManagerListener
+class hknpConstraintSolver
 {
 public:
     // src: reasoned
@@ -175,7 +175,7 @@ class hknpModifierManager
 {
 public:
     hkUint8 m_pad000[0x568];
-    hknpModifierManagerListener* m_listener;   // 568
+    hknpConstraintSolver* m_listener;   // 568
 };
 
 class hknpSimulationThreadContext
@@ -265,8 +265,8 @@ extern "C" hkSimdFloat32 g_vectorfConstants_28_m128_f32_0;
 
 // buildSdfJacobians
 void buildSdfJacobians(const hknpSimulationThreadContext& tl, const hknpInternalCollideSharedData& sharedData,
-                       const hknpCdBody& cdBodyA, const hknpCdBody& cdBodyB, hkBlockStreamBase::Reader* contactReader,
-                       hkBlockStreamBase::Consumer* cvxCachesReader, hknpCollisionCacheWriter* childCdCacheWriter,
+                       const hknpCdBody& cdBodyA, const hknpCdBody& cdBodyB, hknpCollisionCacheRange::Reader* contactReader,
+                       hknpCollisionCacheRange::Consumer* cvxCachesReader, hknpCollisionCacheWriter* childCdCacheWriter,
                        hknpCsContactJacInjector* jacInjector);
 
 void hknpSignedDistanceFieldCollisionDetector::collideWithChildren(const hknpSimulationThreadContext& tl,
@@ -281,9 +281,9 @@ void hknpSignedDistanceFieldCollisionDetector::collideWithChildren(const hknpSim
     cdBodyA->m_leafShape = shapeA;
     cdBodyB->m_leafShape = shapeB;
 
-    hkBlockStreamBase::Stream contactStream(tl.m_tempAllocator);
+    hknpCollisionCacheRange::Stream contactStream(tl.m_tempAllocator);
     {
-        hkBlockStreamBase::Writer contactWriter;
+        hknpCollisionCacheRange::Writer contactWriter;
         contactWriter.setToStartOfStream(tl.m_tempAllocator, &contactStream);
 
         const hkSimdFloat32 linearTimToDistance = sharedData.m_solverInfo->m_linearTimToDistance;
@@ -308,10 +308,10 @@ void hknpSignedDistanceFieldCollisionDetector::collideWithChildren(const hknpSim
     }
 
     {
-        hkBlockStreamBase::Reader contactReader;
+        hknpCollisionCacheRange::Reader contactReader;
         contactReader.setToStartOfStream(&contactStream);
 
-        hkBlockStreamBase::Consumer cvxCachesReader;
+        hknpCollisionCacheRange::Consumer cvxCachesReader;
         cvxCachesReader.setToRange(tl.m_heapAllocator, childCdCacheStream, childCdCacheStreamPpu,
                                    &cdCache->m_childCacheRange);
 

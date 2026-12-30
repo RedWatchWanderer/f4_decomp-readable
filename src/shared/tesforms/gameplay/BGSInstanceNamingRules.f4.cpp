@@ -48,12 +48,12 @@ enum CHUNK_ID {
 
 
 // A record header of a plugin file.  src: PC_PDB_2019 (FORM, 24 bytes)
-struct Unknown_Form {
+struct FORM {
     uint32_t form;
     uint32_t length;
     uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
+    uint32_t iFormID;
+    uint32_t iVersionControl;
     uint32_t formVersion;
 };
 
@@ -95,7 +95,7 @@ public:
     uint32_t m_currCellOffset;
     TESObjectCELL* m_pCurrCell;
     uint32_t m_currRefOffset;
-    Unknown_Form m_currentform;
+    FORM m_currentform;
     uint32_t m_currentchunkID;
     uint32_t m_actualChunkSize;
 };

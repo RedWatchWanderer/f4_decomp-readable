@@ -5,19 +5,19 @@
 namespace ns_Scaleform_DestructArray_Scaleform_GFx_ResourceBindData {
 void Scaleform_GFx_Resource_Release(void* object);
 
-struct Entry16
+struct ResourceBindData
 {
-    void* unk00;
-    void* unk08;
+    void* pResource;
+    void* pBinding;
 };
 
-void Scaleform_DestructArray_Scaleform_GFx_ResourceBindData(Entry16* items, uint64_t count)
+void Scaleform_DestructArray_Scaleform_GFx_ResourceBindData(ResourceBindData* items, uint64_t count)
 {
     if (count == 0)
         return;
-    Entry16* cursor = items;
+    ResourceBindData* cursor = items;
     do {
-        void* item = cursor->unk00;
+        void* item = cursor->pResource;
         if (item != 0)
             Scaleform_GFx_Resource_Release(item);
         cursor += 1;
@@ -28,13 +28,13 @@ void Scaleform_DestructArray_Scaleform_GFx_ResourceBindData(Entry16* items, uint
 
 // @f4 0x1421ecdc0
 namespace ns_Scaleform_GFx_ResourceBindData_ctor {
-struct Object;
+struct ResourceBindData;
 struct Object2;
 
-struct Object
+struct ResourceBindData
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pResource; // +0x0
+    void* pBinding; // +0x8
 };
 
 struct Object2
@@ -46,59 +46,59 @@ struct Object2
 void Scaleform_GFx_Resource_AddRef(void*, Object2*);
 void Scaleform_GFx_Resource_Release(void*);
 
-void* Scaleform_GFx_ResourceBindData_ctor(Object* apArg1, Object2* apArg2)
+void* Scaleform_GFx_ResourceBindData_ctor(ResourceBindData* apArg1, Object2* apArg2)
 {
-    apArg1->m0 = 0;
+    apArg1->pResource = 0;
     if (apArg2->m0 != 0)
     {
         Scaleform_GFx_Resource_AddRef(apArg2->m0, apArg2);
     }
-    if (0 != apArg1->m0)
+    if (0 != apArg1->pResource)
     {
-        Scaleform_GFx_Resource_Release(apArg1->m0);
+        Scaleform_GFx_Resource_Release(apArg1->pResource);
     }
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
+    apArg1->pResource = apArg2->m0;
+    apArg1->pBinding = apArg2->m8;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ResourceBindData_ctor
 
 // @f4 0x1421ece10
 namespace ns_Scaleform_GFx_ResourceBinding_ctor {
-struct Object;
+struct ResourceBinding;
 
-struct Object
+struct ResourceBinding
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* pHeap; // +0x0
+    int ResourceCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* pResources; // +0x10
     unsigned char m18; // +0x18
     uint8_t pad19[0x27];
-    unsigned char m40; // +0x40
+    unsigned char Frozen; // +0x40
     uint8_t pad41[0x7];
-    void* m48; // +0x48
+    void* pOwnerDefRes; // +0x48
 };
 
 void Scaleform_Lock_ctor(void*, int);
 
-Object* Scaleform_GFx_ResourceBinding_ctor(Object* apArg1, void* apArg2)
+ResourceBinding* Scaleform_GFx_ResourceBinding_ctor(ResourceBinding* apArg1, void* apArg2)
 {
-    apArg1->m0 = apArg2;
+    apArg1->pHeap = apArg2;
     Scaleform_Lock_ctor(&apArg1->m18, 0);
-    apArg1->m10 = 0;
-    apArg1->m8 = 0;
-    apArg1->m40 = 0;
-    apArg1->m48 = 0;
+    apArg1->pResources = 0;
+    apArg1->ResourceCount = 0;
+    apArg1->Frozen = 0;
+    apArg1->pOwnerDefRes = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ResourceBinding_ctor
 
 // @f4 0x1421ece40
 namespace ns_Scaleform_GFx_ResourceBinding_dtor {
-struct Object;
+struct ResourceBinding;
 
-struct Object
+struct ResourceBinding
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -107,7 +107,7 @@ struct Object
 void Scaleform_Lock_dtor(void*);
 void Scaleform_GFx_ResourceBinding_Destroy(void*);
 
-void Scaleform_GFx_ResourceBinding_dtor(Object* apArg1)
+void Scaleform_GFx_ResourceBinding_dtor(ResourceBinding* apArg1)
 {
     Scaleform_GFx_ResourceBinding_Destroy(apArg1);
     Scaleform_Lock_dtor(&apArg1->m18);
@@ -116,21 +116,21 @@ void Scaleform_GFx_ResourceBinding_dtor(Object* apArg1)
 
 // @f4 0x1421ece60
 namespace ns_Scaleform_GFx_ResourceBindData_scalar_deleting_dtor {
-struct Object;
+struct ResourceBindData;
 
-struct Object
+struct ResourceBindData
 {
-    void* m0; // +0x0
+    void* pResource; // +0x0
 };
 
 void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_GFx_Resource_Release(void*, int);
 
-void* Scaleform_GFx_ResourceBindData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_GFx_ResourceBindData_scalar_deleting_dtor(ResourceBindData* apArg1, int apArg2)
 {
-    if (apArg1->m0 != 0)
+    if (apArg1->pResource != 0)
     {
-        Scaleform_GFx_Resource_Release(apArg1->m0, apArg2);
+        Scaleform_GFx_Resource_Release(apArg1->pResource, apArg2);
     }
     if ((apArg2 & 1) != 0)
     {

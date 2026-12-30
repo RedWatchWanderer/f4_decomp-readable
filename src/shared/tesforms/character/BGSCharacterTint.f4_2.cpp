@@ -33,10 +33,10 @@ struct EntryBase {
     void* header;
 };
 
-struct Entry : EntryBase {
+struct Group : EntryBase {
     static void* operator new(size_t size) { return GetMemoryManager().Allocate(size, 0, false); }
 
-    Entry() : index(-1), count(0) {}
+    Group() : index(-1), count(0) {}
 
     int32_t index;
     uint32_t count;
@@ -52,23 +52,23 @@ struct Entry : EntryBase {
 };
 
 // An array of entry pointers.
-struct EntryList {
+struct Groups {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    Entry* BGSCharacterTint_Template_Groups_AddGroup(void* source);
+    Group* BGSCharacterTint_Template_Groups_AddGroup(void* source);
 };
 
 // Creates an entry, copies it from source when one is given, and appends it.
-Entry* EntryList::BGSCharacterTint_Template_Groups_AddGroup(void* source)
+Group* Groups::BGSCharacterTint_Template_Groups_AddGroup(void* source)
 {
-    Entry* entry = new Entry;
+    Group* entry = new Group;
     if (source) {
         BGSLocalizedString_SetString(entry, source);
     }
-    uint32_t index = base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&allocator), allocator.capacity, sizeof(Entry*));
+    uint32_t index = base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&allocator), allocator.capacity, sizeof(Group*));
     if (index != 0xFFFFFFFF) {
-        new (&static_cast<Entry**>(allocator.data)[index]) Entry*(entry);
+        new (&static_cast<Group**>(allocator.data)[index]) Group*(entry);
     }
     return entry;
 }

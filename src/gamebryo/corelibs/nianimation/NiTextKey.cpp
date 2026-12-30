@@ -9,11 +9,11 @@
 
 // @f4 0x141c56aa0
 namespace ns_NiTextKey_ctor_float {
-struct Object;
+struct NiTextKey;
 
-struct Object
+struct NiTextKey
 {
-	float f0;
+	float m_fTime;
 	char pad04[0x4];
 	Member8_Object k8;
 };
@@ -21,10 +21,10 @@ struct Object
 void BSFixedString_ctor(void*);
 void BSFixedString_operator_assign(void*, unsigned __int64);
 
-Object* NiTextKey_ctor_float(Object* apThis, float afArg1, unsigned __int64 auiArg2)
+NiTextKey* NiTextKey_ctor_float(NiTextKey* apThis, float afArg1, unsigned __int64 auiArg2)
 {
 	BSFixedString_ctor(&apThis->k8);
-	apThis->f0 = afArg1;
+	apThis->m_fTime = afArg1;
 	BSFixedString_operator_assign(&apThis->k8, auiArg2);
 	return apThis;
 }
@@ -32,9 +32,9 @@ Object* NiTextKey_ctor_float(Object* apThis, float afArg1, unsigned __int64 auiA
 
 // @f4 0x141c56b00
 namespace ns_NiTextKey_dtor {
-struct Object;
+struct NiTextKey;
 
-struct Object
+struct NiTextKey
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -42,7 +42,7 @@ struct Object
 
 void BSFixedString_dtor(void*);
 
-void NiTextKey_dtor(Object* apArg1)
+void NiTextKey_dtor(NiTextKey* apArg1)
 {
     BSFixedString_dtor(&apArg1->m8);
 }
@@ -50,9 +50,9 @@ void NiTextKey_dtor(Object* apArg1)
 
 // @f4 0x141c56b10
 namespace ns_NiTextKey_SetText {
-struct Object;
+struct NiTextKey;
 
-struct Object
+struct NiTextKey
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -60,7 +60,7 @@ struct Object
 
 void BSFixedString_operator_assign(void*);
 
-void NiTextKey_SetText(Object* apArg1)
+void NiTextKey_SetText(NiTextKey* apArg1)
 {
     BSFixedString_operator_assign(&apArg1->m8);
 }
@@ -112,7 +112,7 @@ NiTextKey* NiTextKey::Copy()
 namespace ns_NiTextKey_LoadBinary {
 class Object;
 
-class Interface
+class NiBinaryStream
 {
 public:
     virtual void unknown000();
@@ -122,7 +122,7 @@ public:
     virtual void unknown020();
     virtual uint64_t unknown028(Object* object, uint32_t count);
 
-    uint64_t counter;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream
@@ -131,7 +131,7 @@ public:
     void LoadFixedString(BSFixedString& string);
 
     uint8_t unknown000[0x398];
-    Interface* interface398;
+    NiBinaryStream* interface398;
 };
 
 class Object
@@ -142,27 +142,27 @@ public:
     uint8_t unknown000[0x8];
     BSFixedString string008;
     uint8_t unknown010[0x388];
-    Interface* interface398;
+    NiBinaryStream* interface398;
 };
 
 void Object::NiTextKey_LoadBinary(NiStream* stream)
 {
-    Interface* reader = stream->interface398;
+    NiBinaryStream* reader = stream->interface398;
     uint64_t result = reader->unknown028(this, 4);
-    reader->counter += result;
+    reader->m_uiAbsoluteCurrentPos += result;
     stream->LoadFixedString(string008);
 }
 }   // namespace ns_NiTextKey_LoadBinary
 
 // @f4 0x141c56c00
 namespace ns_NiTextKey_SaveBinary {
-struct Result
+struct NiTextKey
 {
     uint8_t unknown000[0x8];
     uint8_t unknown008;
 };
 
-struct Accumulator
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -170,31 +170,31 @@ struct Accumulator
     virtual void unknown018();
     virtual void unknown020();
     virtual void unknown028();
-    virtual uint64_t unknown030(Result* result, int count);
+    virtual uint64_t unknown030(NiTextKey* result, int count);
 
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Source
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    Accumulator* unknown3a0;
+    NiBinaryStream* m_pkOstr;
 };
 
-void NiStream_SaveFixedString(Source* source, uint8_t* data);
+void NiStream_SaveFixedString(NiStream* source, uint8_t* data);
 
-void NiTextKey_SaveBinary(Result* result, Source* source)
+void NiTextKey_SaveBinary(NiTextKey* result, NiStream* source)
 {
-    Accumulator* accumulator = source->unknown3a0;
+    NiBinaryStream* accumulator = source->m_pkOstr;
     uint64_t added = accumulator->unknown030(result, 4);
-    accumulator->total += added;
+    accumulator->m_uiAbsoluteCurrentPos += added;
     NiStream_SaveFixedString(source, &result->unknown008);
 }
 }   // namespace ns_NiTextKey_SaveBinary
 
 // @f4 0x141c56c60
 namespace ns_NiTextKey_RegisterStreamables {
-class Object
+class NiStream
 {
 public:
     virtual void unknown000();
@@ -207,13 +207,13 @@ public:
     virtual void unknown038(uint8_t* value);
 };
 
-struct Source
+struct NiTextKey
 {
     uint8_t unknown000[0x8];
     uint8_t unknown008;
 };
 
-void NiTextKey_RegisterStreamables(Source* source, Object* object)
+void NiTextKey_RegisterStreamables(NiTextKey* source, NiStream* object)
 {
     object->unknown038(&source->unknown008);
 }

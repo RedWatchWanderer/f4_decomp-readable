@@ -87,16 +87,16 @@ bool CombatPathingRequest_lambda_4b841932_operator_call(void* context, ManagedOb
 // @f4 0x1411ed4b0
 namespace ns_CombatPathingSearchArea_SaveGame {
 struct Target;
-struct Source {
+struct CombatPathingSearchArea {
     uint8_t unk00[0x10];
     uint8_t data[8];
 };
 
-void CombatObjectT_SaveGame_CombatObject(Source* source, Target* target);
+void CombatObjectT_SaveGame_CombatObject(CombatPathingSearchArea* source, Target* target);
 void CombatMathUtilities_Save_ShapeCollection(Target* target, void* data);
 
 // Applies source's data to target.
-void CombatPathingSearchArea_SaveGame(Source* source, Target* target) {
+void CombatPathingSearchArea_SaveGame(CombatPathingSearchArea* source, Target* target) {
     CombatObjectT_SaveGame_CombatObject(source, target);
     CombatMathUtilities_Save_ShapeCollection(target, source ? source->data : 0);
 }
@@ -235,7 +235,7 @@ int Holder::CombatPathingRequest_lambda_1856b3b6_operator_call(Node* other)
 
 // @f4 0x1411ed6e0
 namespace ns_CombatPathingRequest_ctor {
-struct Object
+struct CombatPathingRequest
 {
 	void** pVtable;
 	char pad08[0x138];
@@ -248,9 +248,9 @@ struct Object
 	volatile unsigned __int64 u160;
 };
 extern void* CombatPathingRequest_vftable[];
-void BSPathingRequest_ctor(Object* apThis);
+void BSPathingRequest_ctor(CombatPathingRequest* apThis);
 
-Object* CombatPathingRequest_ctor(Object* apThis)
+CombatPathingRequest* CombatPathingRequest_ctor(CombatPathingRequest* apThis)
 {
 	BSPathingRequest_ctor(apThis);
 	apThis->pVtable = CombatPathingRequest_vftable;
@@ -266,28 +266,28 @@ Object* CombatPathingRequest_ctor(Object* apThis)
 
 // @f4 0x1411ed740
 namespace ns_CombatPathingRequest_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct CombatPathingRequest;
+struct BSPathingSolution;
+struct CombatPathingSearchArea;
 
-struct Object
+struct CombatPathingRequest
 {
     void* m0; // +0x0
     uint8_t pad8[0x150];
-    Object3* m158; // +0x158
-    Object2* m160; // +0x160
+    CombatPathingSearchArea* spSearchArea; // +0x158
+    BSPathingSolution* spUpdatingPath; // +0x160
 };
 
-struct Object2
+struct BSPathingSolution
 {
-    int m0; // +0x0
+    int uiRefCount; // +0x0
 };
 
-struct Object3
+struct CombatPathingSearchArea
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -297,15 +297,15 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingSolution_dtor(void*);
-void BSPathingRequest_dtor(Object*);
+void BSPathingRequest_dtor(CombatPathingRequest*);
 
-void CombatPathingRequest_dtor(Object* apArg1)
+void CombatPathingRequest_dtor(CombatPathingRequest* apArg1)
 {
-    Object2* value = apArg1->m160;
+    BSPathingSolution* value = apArg1->spUpdatingPath;
     apArg1->m0 = CombatPathingRequest_vftable;
     if (value != 0)
     {
-        long count0 = _InterlockedDecrement((long*)&value->m0);
+        long count0 = _InterlockedDecrement((long*)&value->uiRefCount);
         if (count0 == 0)
         {
             BSPathingSolution_dtor(value);
@@ -316,10 +316,10 @@ void CombatPathingRequest_dtor(Object* apArg1)
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
         }
     }
-    if (apArg1->m158 != 0)
+    if (apArg1->spSearchArea != 0)
     {
-        Object3* value5 = apArg1->m158;
-        if (_InterlockedDecrement((long*)&apArg1->m158->m8) == 0)
+        CombatPathingSearchArea* value5 = apArg1->spSearchArea;
+        if (_InterlockedDecrement((long*)&apArg1->spSearchArea->m_uiRefCount) == 0)
         {
             value5->vf1();
         }
@@ -378,21 +378,21 @@ struct Entry {
     uint64_t unk40;
 };
 
-struct Owner {
+struct CombatPathingRequest {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Start_Location_pNavMesh;
+    uint64_t Start_Location_pNavMeshes;
+    uint64_t Start_Location_spCell;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
     uint8_t unk58[0x2a];
-    uint8_t flags82;
-    uint8_t flags83;
+    uint8_t Goal_Location_uiFlags;
+    uint8_t Goal_Location_uiClientData;
     uint8_t unk84;
 };
 
@@ -407,9 +407,9 @@ struct Source {
 
 void BSPathingLocation_operator_assign(void* target, Entry* entry);
 
-void CombatPathingRequest_FinishedPath(Owner* owner, Source** source)
+void CombatPathingRequest_FinishedPath(CombatPathingRequest* owner, Source** source)
 {
-    if ((owner->flags82 & 2) <= 0)
+    if ((owner->Goal_Location_uiFlags & 2) <= 0)
     {
         return;
     }
@@ -423,9 +423,9 @@ void CombatPathingRequest_FinishedPath(Owner* owner, Source** source)
     {
         entry = &src->entries[src->count - 1];
     }
-    uint8_t saved = owner->flags83;
+    uint8_t saved = owner->Goal_Location_uiClientData;
     BSPathingLocation_operator_assign(&owner->unk58, entry);
-    owner->flags83 = saved;
+    owner->Goal_Location_uiClientData = saved;
 }
 }   // namespace ns_CombatPathingRequest_FinishedPath
 
@@ -446,26 +446,26 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct CombatPathingRequest {
     uint8_t unk00[0x144];
-    uint32_t flags;
+    uint32_t Flags;
     uint8_t unk148[0x18];
-    void* unk160;
+    void* spUpdatingPath;
 };
 
 struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void CombatPathingRequest_FinishedBuilding(Cls* self, void* other)
+extern "C" void CombatPathingRequest_FinishedBuilding(CombatPathingRequest* self, void* other)
 {
-    self->flags |= 1U;
+    self->Flags |= 1U;
     if (other == nullptr || *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(other) + 0x48) != 5) {
-        self->flags |= 2U;
+        self->Flags |= 2U;
     }
-    void* rbx = self->unk160;
+    void* rbx = self->spUpdatingPath;
     if (rbx != nullptr) {
-        self->unk160 = nullptr;
+        self->spUpdatingPath = nullptr;
         RefCounted* rc = static_cast<RefCounted*>(rbx);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             BSPathingSolution_dtor(rbx);
@@ -483,7 +483,7 @@ namespace ns_CombatPathingRequest_AddAvoidNode {
 extern "C" long _InterlockedIncrement(long volatile* value);
 
 struct MemoryManager;
-struct SoundDefArray;
+struct BSPathingAvoidNodeArray;
 struct SoundDefArrayBase;
 
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -493,8 +493,8 @@ extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* 
 extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t flags, uint32_t align);
 extern "C" void* BSTArrayHeapAllocator_ctor(void* array);
 extern "C" void* BSTArrayBase_ctor(void* array);
-extern "C" void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(SoundDefArray* object);
-extern "C" void* BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_BGSProcedureStayAway(SoundDefArray* array, void* item);
+extern "C" void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(BSPathingAvoidNodeArray* object);
+extern "C" void* BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_BGSProcedureStayAway(BSPathingAvoidNodeArray* array, void* item);
 
 // The base of the reference-counted array; its zero-initializer is a shared helper.
 struct SoundDefArrayBase {
@@ -502,49 +502,49 @@ struct SoundDefArrayBase {
 };
 
 // The reference-counted array of automatic weapon sound definitions.  src: reasoned name
-struct SoundDefArray {
-    void* data;              // +0x00
-    uint32_t capacity;       // +0x08
+struct BSPathingAvoidNodeArray {
+    void* pBuffer;              // +0x00
+    uint32_t iAllocSize;       // +0x08
     uint32_t unk0c;          // +0x0c
     SoundDefArrayBase base;  // +0x10
     uint32_t unk14;          // +0x14
-    long refCount;           // +0x18
+    long m_uiRefCount;           // +0x18
     uint32_t unk1c;          // +0x1c
 };
 
 // The owner keeps the array behind a reference-counted slot.  src: reasoned name
-struct Owner {
+struct CombatPathingRequest {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90;
-    SoundDefArray* array;    // +0x98
+    BSPathingAvoidNodeArray* Restrictions_spAvoidNodeArray;    // +0x98
 };
 
-void* CombatPathingRequest_AddAvoidNode(Owner* owner, void* item)
+void* CombatPathingRequest_AddAvoidNode(CombatPathingRequest* owner, void* item)
 {
-    SoundDefArray* array = owner->array;
+    BSPathingAvoidNodeArray* array = owner->Restrictions_spAvoidNodeArray;
     if (!array) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(SoundDefArray), 0, 0);
-        SoundDefArray* fresh;
+        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSPathingAvoidNodeArray), 0, 0);
+        BSPathingAvoidNodeArray* fresh;
         if (memory) {
-            fresh = (SoundDefArray*)memory;
+            fresh = (BSPathingAvoidNodeArray*)memory;
             BSTArrayHeapAllocator_ctor(fresh);
             BSTArrayBase_ctor(&fresh->base);
-            fresh->refCount = 0;
-            _InterlockedIncrement(&fresh->refCount);
+            fresh->m_uiRefCount = 0;
+            _InterlockedIncrement(&fresh->m_uiRefCount);
         } else {
             fresh = 0;
         }
         array = fresh;
 
-        SoundDefArray* previous = owner->array;
+        BSPathingAvoidNodeArray* previous = owner->Restrictions_spAvoidNodeArray;
         if (previous != array) {
             if (array)
-                _InterlockedIncrement(&array->refCount);
-            owner->array = array;
+                _InterlockedIncrement(&array->m_uiRefCount);
+            owner->Restrictions_spAvoidNodeArray = array;
             if (previous)
                 BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(previous);
         }
@@ -644,9 +644,9 @@ int CombatPathingRequest_CreateBuilder(const CombatPathingRequest*)
 
 // @f4 0x1411edd40
 namespace ns_CombatPathingRequest_SetUpdatingPath {
-struct Object;
+struct CombatPathingRequest;
 
-struct Object
+struct CombatPathingRequest
 {
     uint8_t pad0[0x160];
     unsigned char m160; // +0x160
@@ -654,7 +654,7 @@ struct Object
 
 void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void*);
 
-void CombatPathingRequest_SetUpdatingPath(Object* apArg1)
+void CombatPathingRequest_SetUpdatingPath(CombatPathingRequest* apArg1)
 {
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&apArg1->m160);
 }
@@ -726,22 +726,22 @@ bool CombatPathingRequest::CheckLocationBlocked(const NiPoint3& arLocation, floa
 namespace ns_CombatPathingRequest_AddAlternatePathStart {
 struct EntryCollection;
 
-struct CollectionEntry
+struct BSPathingStart
 {
     std::aligned_storage<0x2b, 1>::type entryState;
     unsigned char mode : 2;
     unsigned char reservedFlag : 1;
     unsigned char optionEnabled : 1;
     uint32_t optionData;
-    float parameter;
+    float Tangent;
 };
 
-void BSPathingRequest_AddOptionalStart(EntryCollection* collection, const CollectionEntry& entry,
+void BSPathingRequest_AddOptionalStart(EntryCollection* collection, const BSPathingStart& entry,
                    bool useParameter, float parameter, bool optionEnabled);
 
-void CombatPathingRequest_AddAlternatePathStart(EntryCollection* collection, const CollectionEntry& entry)
+void CombatPathingRequest_AddAlternatePathStart(EntryCollection* collection, const BSPathingStart& entry)
 {
-    BSPathingRequest_AddOptionalStart(collection, entry, entry.mode == 1, entry.parameter, entry.optionEnabled != 0);
+    BSPathingRequest_AddOptionalStart(collection, entry, entry.mode == 1, entry.Tangent, entry.optionEnabled != 0);
 }
 }   // namespace ns_CombatPathingRequest_AddAlternatePathStart
 
@@ -823,87 +823,87 @@ struct ItemArray {
     Item* Data() { return IsInline() ? (Item*)&heapItems : heapItems; }
 };
 
-struct Holder {
+struct CombatPathingSearchArea {
     virtual void Unk00();
     virtual void Destroy();
-    uint32_t refCount;  // 08
+    uint32_t m_uiRefCount;  // 08
     uint32_t unk0c;
-    ItemArray array;    // 10
+    ItemArray ShapeArray;    // 10
 };
 
-struct Owner {
+struct CombatPathingRequest {
     void* unk000;
     void* unk008;
     void* unk010;
     void* unk018;
-    void* unk020;
-    void* unk028;
-    void* unk030;
+    void* Start_Location_pNavMesh;
+    void* Start_Location_pNavMeshes;
+    void* Start_Location_spCell;
     void* unk038;
     void* unk040;
     void* unk048;
     void* unk050;
     void* unk058;
     void* unk060;
-    void* unk068;
-    void* unk070;
-    void* unk078;
+    void* Goal_Location_pNavMesh;
+    void* Goal_Location_pNavMeshes;
+    void* Goal_Location_spCell;
     void* unk080;
     void* unk088;
     void* unk090;
-    void* unk098;
+    void* Restrictions_spAvoidNodeArray;
     void* unk0a0;
     void* unk0a8;
     void* unk0b0;
     void* unk0b8;
     void* unk0c0;
     void* unk0c8;
-    void* unk0d0;
+    void* ActorAttributes_spLockData;
     void* unk0d8;
     void* unk0e0;
-    void* unk0e8;
+    void* ActorAvoidanceParameters_Actors_ExtendedBuffer_Core_Buffer;
     void* unk0f0;
     void* unk0f8;
-    void* unk100;
+    void* spDefaultParameters;
     void* unk108;
     void* unk110;
     void* unk118;
-    void* unk120;
+    void* OptionalStartArray_pBuffer;
     void* unk128;
     void* unk130;
     void* unk138;
     void* unk140;
     void* unk148;
     void* unk150;
-    Holder* holder;     // 158
+    CombatPathingSearchArea* spSearchArea;     // 158
 };
 
-Holder* CombatPathingSearchArea_ctor(void* memory) throw();
+CombatPathingSearchArea* CombatPathingSearchArea_ctor(void* memory) throw();
 void CombatMathUtilities_ShapeCollection_RemoveShapes(ItemArray* array, uint16_t type) throw();
 uint32_t BSTArray_Add_CombatMathUtilities_GenericShape(ItemArray* array, void* key) throw();
 
-void CombatPathingRequest_AddSearchArea(Owner* self, void* key, uint16_t type, bool reset)
+void CombatPathingRequest_AddSearchArea(CombatPathingRequest* self, void* key, uint16_t type, bool reset)
 {
-    if (!self->holder) {
-        Holder* created = (Holder*)HeapAllocate(0x160);
+    if (!self->spSearchArea) {
+        CombatPathingSearchArea* created = (CombatPathingSearchArea*)HeapAllocate(0x160);
         if (created)
             created = CombatPathingSearchArea_ctor(created);
-        Holder* old = self->holder;
+        CombatPathingSearchArea* old = self->spSearchArea;
         if (old != created) {
             if (created)
-                _InterlockedIncrement((long*)&created->refCount);
-            self->holder = created;
+                _InterlockedIncrement((long*)&created->m_uiRefCount);
+            self->spSearchArea = created;
             if (old) {
-                if (_InterlockedDecrement((long*)&old->refCount) == 0)
+                if (_InterlockedDecrement((long*)&old->m_uiRefCount) == 0)
                     old->Destroy();
             }
         }
     } else if (reset) {
-        CombatMathUtilities_ShapeCollection_RemoveShapes(&self->holder->array, type);
+        CombatMathUtilities_ShapeCollection_RemoveShapes(&self->spSearchArea->ShapeArray, type);
     }
-    Holder* h = self->holder;
-    uint32_t index = BSTArray_Add_CombatMathUtilities_GenericShape(&h->array, key);
-    Item* items = h->array.Data();
+    CombatPathingSearchArea* h = self->spSearchArea;
+    uint32_t index = BSTArray_Add_CombatMathUtilities_GenericShape(&h->ShapeArray, key);
+    Item* items = h->ShapeArray.Data();
     items[index].type = type;
 }
 }   // namespace ns_CombatPathingRequest_AddSearchArea_CombatMathUtilities
@@ -938,7 +938,7 @@ void CombatPathingRequest_RemoveSearchAreas_Owner::CombatPathingRequest_RemoveSe
 // @f4 0x1411ee280
 namespace ns_CombatPathingRequest_Write {
 class Arg1;
-class Object;
+class CombatPathingRequest;
 
 class Arg1
 {
@@ -964,7 +964,7 @@ public:
 	unsigned __int64 u8;
 };
 
-class Object
+class CombatPathingRequest
 {
 
 public:
@@ -988,9 +988,9 @@ public:
 };
 
 unsigned int PathingStreamSaveGame_GetClassType();
-void BSPathingRequest_Write(Object*, Arg1*);
+void BSPathingRequest_Write(CombatPathingRequest*, Arg1*);
 
-void CombatPathingRequest_Write(Object* apThis, Arg1* apArg1)
+void CombatPathingRequest_Write(CombatPathingRequest* apThis, Arg1* apArg1)
 {
 	unsigned int r0 = apArg1->V16();
 	unsigned int v0 = (unsigned int)r0;
@@ -1007,7 +1007,7 @@ void CombatPathingRequest_Write(Object* apThis, Arg1* apArg1)
 // @f4 0x1411ee2f0
 namespace ns_CombatPathingRequest_Read {
 class Arg1;
-class Object;
+class CombatPathingRequest;
 
 class Arg1
 {
@@ -1034,7 +1034,7 @@ public:
 	unsigned __int64 u8;
 };
 
-class Object
+class CombatPathingRequest
 {
 
 public:
@@ -1059,9 +1059,9 @@ public:
 };
 
 unsigned int PathingStreamLoadGame_GetClassType();
-void BSPathingRequest_Read(Object*, Arg1*);
+void BSPathingRequest_Read(CombatPathingRequest*, Arg1*);
 
-void CombatPathingRequest_Read(Object* apThis, Arg1* apArg1)
+void CombatPathingRequest_Read(CombatPathingRequest* apThis, Arg1* apArg1)
 {
 	unsigned int r0 = apArg1->V17();
 	unsigned int v0 = (unsigned int)r0;
@@ -1796,17 +1796,17 @@ struct StoredArray {
     }
 };
 
-class VirtualRefCounted {
+class CombatPathingRequest {
 public:
     virtual void* DeleteThis(unsigned flags) throw();
     volatile long refCount;
 };
 
 struct StoredRef {
-    VirtualRefCounted* value;
+    CombatPathingRequest* value;
     ~StoredRef() throw()
     {
-        VirtualRefCounted* p = value;
+        CombatPathingRequest* p = value;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             p->DeleteThis(1);
     }
@@ -2194,20 +2194,20 @@ int CombatPathingRequest_lambda_e605f7e8_operator_call(Object* object, void* sou
 namespace ns_CombatMathUtilities_ShapeCollection_AddShape_CombatPathingRequest {
 extern "C" uint32_t BSTArray_Add_CombatMathUtilities_GenericShape(void* self);
 
-struct CombatMathUtilities_ShapeCollection_AddShape_CombatPathingRequest_Struct {
+struct ShapeCollection {
     uint32_t flags;
     uint32_t pad04;
-    void* data;
+    void* ShapeArray_ExtendedBuffer_Core_Buffer;
 };
 
-extern "C" void CombatMathUtilities_ShapeCollection_AddShape_CombatPathingRequest(CombatMathUtilities_ShapeCollection_AddShape_CombatPathingRequest_Struct* self, uint16_t value, uint16_t value2)
+extern "C" void CombatMathUtilities_ShapeCollection_AddShape_CombatPathingRequest(ShapeCollection* self, uint16_t value, uint16_t value2)
 {
     uint32_t index = BSTArray_Add_CombatMathUtilities_GenericShape(self);
     uint8_t* base;
     if ((self->flags & 0x80000000U) != 0) {
         base = reinterpret_cast<uint8_t*>(self) + 8;
     } else {
-        base = static_cast<uint8_t*>(self->data);
+        base = static_cast<uint8_t*>(self->ShapeArray_ExtendedBuffer_Core_Buffer);
     }
     uint64_t offset = static_cast<uint64_t>(index) * 0xA0;
     *reinterpret_cast<uint16_t*>(base + offset) = value2;
@@ -2387,30 +2387,30 @@ void ClearArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator(ElementLis
 namespace ns_BSTArray_ConstructItems_CombatPathingLocationWeightedGoal {
 void BSPathingLocation_ctor_2(void* dest, void* src);
 
-struct Entry64
+struct CombatPathingLocationWeightedGoal
 {
     uint8_t unk00[0x30];
-    uint32_t unk30;
+    uint32_t fRadius;
     uint32_t unk34;
-    uint32_t unk38;
+    uint32_t fCost;
     uint32_t unk3c;
 };
 
 struct Owner64
 {
-    Entry64* entries;
+    CombatPathingLocationWeightedGoal* entries;
 };
 
-void BSTArray_ConstructItems_CombatPathingLocationWeightedGoal(Owner64* owner, uint32_t index, uint32_t count, Entry64* source)
+void BSTArray_ConstructItems_CombatPathingLocationWeightedGoal(Owner64* owner, uint32_t index, uint32_t count, CombatPathingLocationWeightedGoal* source)
 {
-    Entry64* entry = &owner->entries[index];
+    CombatPathingLocationWeightedGoal* entry = &owner->entries[index];
     for (uint32_t i = 0; i < count; ++i)
     {
         if (entry != 0)
         {
             BSPathingLocation_ctor_2(entry, source);
-            entry->unk30 = source->unk30;
-            entry->unk38 = source->unk38;
+            entry->fRadius = source->fRadius;
+            entry->fCost = source->fCost;
         }
         ++entry;
     }
@@ -2931,9 +2931,9 @@ namespace CombatPathBuilderUtilities
 
 // @f4 0x1411f1300
 namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestStandard {
-struct CombatPathBuilderHost {
+struct CombatPathingRequestStandard {
     unsigned char unk000[0x144];
-    unsigned int flags144;
+    unsigned int Flags;
     int CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestStandard();
 };
 
@@ -2958,8 +2958,8 @@ static inline int GetCombatPathKey() {
     return CombatPathBuilderStandard_GetClassType_uiclassType;
 }
 
-int CombatPathBuilderHost::CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestStandard() {
-    bool flagged = (flags144 >> 1) & 1;
+int CombatPathingRequestStandard::CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestStandard() {
+    bool flagged = (Flags >> 1) & 1;
     int value = flagged ? GetCombatPathKey() : GetCombatPathKey();
     return flagged ? value : value;
 }
@@ -3021,23 +3021,23 @@ void WriteCombatPathingGoalPolicyLocationType(CombatPathingTypeSink* sink)
 
 // @f4 0x1411f1430
 namespace ns_BSPathingStreamWrite_Write_BSNavmeshTriLocation {
-struct BSPathingStreamWrite_Write_BSNavmeshTriLocation_Self {
+struct BSPathingStreamWrite {
     void** vtable;
 };
 
-struct BSPathingStreamWrite_Write_BSNavmeshTriLocation_Arg {
-    uint32_t* unk00;
-    uint16_t unk08;
+struct BSNavmeshTriLocation {
+    uint32_t* pNavMeshInfo;
+    uint16_t usTriangle;
     uint16_t pad0a;
     uint32_t pad0c;
-    float unk10;
-    float unk14;
-    float unk18;
+    float Location_x;
+    float Location_y;
+    float Location_z;
 };
 
-extern "C" bool BSPathingStreamWrite_Write_BSNavmeshTriLocation(BSPathingStreamWrite_Write_BSNavmeshTriLocation_Self* self, BSPathingStreamWrite_Write_BSNavmeshTriLocation_Arg* arg)
+extern "C" bool BSPathingStreamWrite_Write_BSNavmeshTriLocation(BSPathingStreamWrite* self, BSNavmeshTriLocation* arg)
 {
-    uint32_t* p = arg->unk00;
+    uint32_t* p = arg->pNavMeshInfo;
     uint32_t value = 0;
     if (p != nullptr) {
         value = *p;
@@ -3048,13 +3048,13 @@ extern "C" bool BSPathingStreamWrite_Write_BSNavmeshTriLocation(BSPathingStreamW
     void** vtable = self->vtable;
     reinterpret_cast<VFunc58>(vtable[0x58 / 8])(self, value);
     vtable = self->vtable;
-    reinterpret_cast<VFunc30>(vtable[0x30 / 8])(self, arg->unk08);
+    reinterpret_cast<VFunc30>(vtable[0x30 / 8])(self, arg->usTriangle);
     vtable = self->vtable;
-    reinterpret_cast<VFunc08>(vtable[8 / 8])(self, arg->unk10);
+    reinterpret_cast<VFunc08>(vtable[8 / 8])(self, arg->Location_x);
     vtable = self->vtable;
-    reinterpret_cast<VFunc08>(vtable[8 / 8])(self, arg->unk14);
+    reinterpret_cast<VFunc08>(vtable[8 / 8])(self, arg->Location_y);
     vtable = self->vtable;
-    reinterpret_cast<VFunc08>(vtable[8 / 8])(self, arg->unk18);
+    reinterpret_cast<VFunc08>(vtable[8 / 8])(self, arg->Location_z);
     return true;
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSNavmeshTriLocation
@@ -4039,14 +4039,14 @@ void* BSTArray_CombatPathingLocationWeightedGoal_BSTArrayHeapAllocator_ctor(void
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel {
 struct Object;
 struct Object2;
-struct Object3;
+struct CombatPathingRequest;
 struct Object4;
 
 struct Object
 {
     void* m0; // +0x0
     uint8_t pad8[0x168];
-    Object3* m170; // +0x170
+    CombatPathingRequest* m170; // +0x170
     uint8_t pad178[0x50];
     int m1c8; // +0x1c8
     uint8_t pad1cc[0x4];
@@ -4072,7 +4072,7 @@ struct Object2
     unsigned char m1c; // +0x1c
 };
 
-struct Object3
+struct CombatPathingRequest
 {
     virtual void vf0();
     virtual void vf1();
@@ -4084,11 +4084,11 @@ struct Object3
     virtual void vf7();
     virtual unsigned char vf8(void*);
     uint8_t pad8[0x8];
-    float m10; // +0x10
-    float m14; // +0x14
-    float m18; // +0x18
+    float Start_Location_Location_x; // +0x10
+    float Start_Location_Location_y; // +0x14
+    float Start_Location_Location_z; // +0x18
     uint8_t pad1c[0x128];
-    unsigned int m144; // +0x144
+    unsigned int Flags; // +0x144
 };
 
 struct Object4
@@ -4113,7 +4113,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSe
     sub->m14 = 0;
     sub->m18 = 0;
     sub->m1c = 0;
-    Object3* value3 = apArg1->m170;
+    CombatPathingRequest* value3 = apArg1->m170;
     apArg1->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyMultiGoal;
     unsigned char result2 = value3->vf8(apArg1);
     if (result2 == 0)
@@ -4121,12 +4121,12 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSe
         apArg1->m1c8 = 2;
     }
     (&apArg1->m1d0)[0] = apArg1;
-    if ((((uint8_t)(apArg1->m170->m144 >> 1) & 1)) == 0)
+    if ((((uint8_t)(apArg1->m170->Flags >> 1) & 1)) == 0)
     {
-        float value6 = apArg1->m170->m10;
+        float value6 = apArg1->m170->Start_Location_Location_x;
         float value7;
-        value7 = apArg1->m170->m14;
-        float value8 = apArg1->m170->m18;
+        value7 = apArg1->m170->Start_Location_Location_y;
+        float value8 = apArg1->m170->Start_Location_Location_z;
         (&apArg1->m1d8)[0] = 0;
         apArg1->m1e0 = 0xffff;
         apArg1->m1e8 = value6;
@@ -4328,56 +4328,56 @@ TargetObject* CombatPathingLocationGoal_ctor_CombatPathingRequest(TargetObject* 
 
 // @f4 0x1411f21b0
 namespace ns_CombatPathingLocationGoal_ctor_CombatPathingRequest_2 {
-struct Object
+struct CombatPathingLocationGoal
 {
 	char pad00[0x30];
-	unsigned int u30;
+	unsigned int fRadius;
 };
-void BSPathingLocation_ctor(Object* apThis);
+void BSPathingLocation_ctor(CombatPathingLocationGoal* apThis);
 
-Object* CombatPathingLocationGoal_ctor_CombatPathingRequest_2(Object* apThis)
+CombatPathingLocationGoal* CombatPathingLocationGoal_ctor_CombatPathingRequest_2(CombatPathingLocationGoal* apThis)
 {
 	BSPathingLocation_ctor(apThis);
-	apThis->u30 = 0;
+	apThis->fRadius = 0;
 	return apThis;
 }
 }   // namespace ns_CombatPathingLocationGoal_ctor_CombatPathingRequest_2
 
 // @f4 0x1411f21d0
 namespace ns_CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest {
-struct Obj {
+struct CombatPathingLocationWeightedGoal {
     char base[0x30];
-    uint32_t a;
+    uint32_t fRadius;
     uint32_t pad34;
-    uint32_t b;
+    uint32_t fCost;
 };
 
-void BSPathingLocation_ctor_2(Obj* self, const Obj* other) throw();
+void BSPathingLocation_ctor_2(CombatPathingLocationWeightedGoal* self, const CombatPathingLocationWeightedGoal* other) throw();
 
-Obj* CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest(Obj* self, const Obj* other) {
+CombatPathingLocationWeightedGoal* CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest(CombatPathingLocationWeightedGoal* self, const CombatPathingLocationWeightedGoal* other) {
     BSPathingLocation_ctor_2(self, other);
-    self->a = other->a;
-    self->b = other->b;
+    self->fRadius = other->fRadius;
+    self->fCost = other->fCost;
     return self;
 }
 }   // namespace ns_CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest
 
 // @f4 0x1411f2200
 namespace ns_CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest_2 {
-struct Object
+struct CombatPathingLocationWeightedGoal
 {
 	char pad00[0x30];
-	unsigned int u30;
+	unsigned int fRadius;
 	char pad34[0x4];
-	unsigned int u38;
+	unsigned int fCost;
 };
-void BSPathingLocation_ctor(Object* apThis);
+void BSPathingLocation_ctor(CombatPathingLocationWeightedGoal* apThis);
 
-Object* CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest_2(Object* apThis)
+CombatPathingLocationWeightedGoal* CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest_2(CombatPathingLocationWeightedGoal* apThis)
 {
 	BSPathingLocation_ctor(apThis);
-	apThis->u30 = 0;
-	apThis->u38 = 0;
+	apThis->fRadius = 0;
+	apThis->fCost = 0;
 	return apThis;
 }
 }   // namespace ns_CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest_2
@@ -4690,19 +4690,19 @@ void CombatPathBuilderT_dtor_CombatPathingGoalPolicyMultiGoal(void* apArg1)
 // @f4 0x1411f27d0
 namespace ns_CombatPathingRequestAdapter_dtor {
 // An object holding a counted pointer at +0x168.  src: reasoned name
-struct Holder {
+struct CombatPathingRequestAdapter {
     char unknown000[0x168];
-    RefObject* object;
+    RefObject* spRequest;
 
     void CombatPathingRequestAdapter_dtor();
 };
 
-void CombatPathingRequest_dtor(Holder* holder);
+void CombatPathingRequest_dtor(CombatPathingRequestAdapter* holder);
 
 // Drops the held reference, then finishes the teardown.
-void Holder::CombatPathingRequestAdapter_dtor()
+void CombatPathingRequestAdapter::CombatPathingRequestAdapter_dtor()
 {
-    if (RefObject* held = object) {
+    if (RefObject* held = spRequest) {
         if (_InterlockedDecrement(&held->refCount) == 0)
             delete held;
     }
@@ -4712,17 +4712,17 @@ void Holder::CombatPathingRequestAdapter_dtor()
 
 // @f4 0x1411f2810
 namespace ns_CombatPathingRequestMultiGoal_dtor {
-struct Object;
+struct CombatPathingRequestMultiGoal;
 struct Object2;
 
-struct Object
+struct CombatPathingRequestMultiGoal
 {
     uint8_t pad0[0x168];
     unsigned char m168; // +0x168
     uint8_t pad169[0x17];
-    void* m180; // +0x180
+    void* GoalLocationArray_pBuffer; // +0x180
     uint8_t pad188[0x8];
-    int m190; // +0x190
+    int GoalLocationArray_iSize; // +0x190
 };
 
 struct Object2
@@ -4732,21 +4732,21 @@ struct Object2
     int m10; // +0x10
 };
 
-void CombatPathingRequest_dtor(Object*);
+void CombatPathingRequest_dtor(CombatPathingRequestMultiGoal*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 void* BSPathingLocation_dtor(void*);
 
-void CombatPathingRequestMultiGoal_dtor(Object* apArg1)
+void CombatPathingRequestMultiGoal_dtor(CombatPathingRequestMultiGoal* apArg1)
 {
-    if (apArg1->m180 != 0)
+    if (apArg1->GoalLocationArray_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m180);
-        apArg1->m190 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->GoalLocationArray_pBuffer);
+        apArg1->GoalLocationArray_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m190);
-    BSTArrayHeapAllocator_dtor(&apArg1->m180);
+    BSTArrayBase_dtor(&apArg1->GoalLocationArray_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->GoalLocationArray_pBuffer);
     Object2* sub = (Object2*)&apArg1->m168;
     void* value12 = sub->m0;
     if (sub->m0 != 0)
@@ -5700,7 +5700,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member80
+struct CombatRayCastPath
 {
 	char data[0x8];
 };
@@ -5708,7 +5708,7 @@ struct Member80
 struct Object
 {
 	char pad00[0x80];
-	Member80 k80;
+	CombatRayCastPath k80;
 };
 void CombatRayCastPath_dtor(void* apThis);
 void CombatPathBuilder_dtor(Object* apThis);
@@ -5798,19 +5798,19 @@ void* CombatPathingRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1411f3570
 namespace ns_CombatPathingRequestAdapter_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct CombatPathingRequestAdapter;
+struct BSPathingRequest;
 
-struct Object
+struct CombatPathingRequestAdapter
 {
     uint8_t pad0[0x168];
-    Object2* m168; // +0x168
+    BSPathingRequest* spRequest; // +0x168
 };
 
-struct Object2
+struct BSPathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -5820,12 +5820,12 @@ void* CombatPathingRequest_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* CombatPathingRequestAdapter_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* CombatPathingRequestAdapter_scalar_deleting_dtor(CombatPathingRequestAdapter* apArg1, int apArg2)
 {
-    if (apArg1->m168 != 0)
+    if (apArg1->spRequest != 0)
     {
-        Object2* value = apArg1->m168;
-        if (_InterlockedDecrement((long*)&apArg1->m168->m8) == 0)
+        BSPathingRequest* value = apArg1->spRequest;
+        if (_InterlockedDecrement((long*)&apArg1->spRequest->uiRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -5852,13 +5852,13 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct PathRequest
+struct CombatPathingRequestMultiGoal
 {
     void CombatPathingRequestMultiGoal_dtor();
-    PathRequest* CombatPathingRequestMultiGoal_scalar_deleting_dtor(uint32_t flags);
+    CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal_scalar_deleting_dtor(uint32_t flags);
 };
 
-PathRequest* PathRequest::CombatPathingRequestMultiGoal_scalar_deleting_dtor(uint32_t flags)
+CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::CombatPathingRequestMultiGoal_scalar_deleting_dtor(uint32_t flags)
 {
     CombatPathingRequestMultiGoal_dtor();
     if (flags & 1)
@@ -5945,39 +5945,39 @@ struct EntryCore
 EntryCore* BSPathingLocation_ctor_2(EntryCore* destination, const EntryCore* source);
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, AllocatorFunctor* allocator, uint32_t capacity, uint32_t stride);
 
-struct Entry : EntryCore
+struct CombatPathingLocationWeightedGoal : EntryCore
 {
-    uint32_t index;
+    uint32_t fRadius;
     uint32_t slot;
-    uint32_t frame;
+    uint32_t fCost;
     uint32_t sequence;
 
-    Entry(const Entry& other) throw()
+    CombatPathingLocationWeightedGoal(const CombatPathingLocationWeightedGoal& other) throw()
     {
         BSPathingLocation_ctor_2(this, &other);
-        index = other.index;
-        frame = other.frame;
+        fRadius = other.fRadius;
+        fCost = other.fCost;
     }
 };
 
 struct EntryArray
 {
-    Entry* entries;
+    CombatPathingLocationWeightedGoal* entries;
     uint32_t capacity;
     uint32_t growth;
     uint32_t count;
 
-    uint32_t BSTArray_CombatPathingLocationWeightedGoal_BSTArrayHeapAllocator_Add(const Entry& entry);
+    uint32_t BSTArray_CombatPathingLocationWeightedGoal_BSTArrayHeapAllocator_Add(const CombatPathingLocationWeightedGoal& entry);
 };
 
-uint32_t EntryArray::BSTArray_CombatPathingLocationWeightedGoal_BSTArrayHeapAllocator_Add(const Entry& entry)
+uint32_t EntryArray::BSTArray_CombatPathingLocationWeightedGoal_BSTArrayHeapAllocator_Add(const CombatPathingLocationWeightedGoal& entry)
 {
     AllocatorFunctor allocator = { &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this };
-    uint32_t index = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(Entry));
+    uint32_t index = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(CombatPathingLocationWeightedGoal));
     allocator.dispatch = &BSTArrayBase_IAllocatorFunctor_vftable;
 
     if (index != UINT32_MAX)
-        new (entries + index) Entry(entry);
+        new (entries + index) CombatPathingLocationWeightedGoal(entry);
     return index;
 }
 }   // namespace ns_BSTArray_CombatPathingLocationWeightedGoal_BSTArrayHeapAllocator_Add
@@ -6491,29 +6491,29 @@ extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyMultiGoal;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
-struct Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal
+struct CombatPathingRequest
 {
     char pad[0x144];
-    int flags;
+    int Flags;
 };
 
 struct PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal
 {
     void* vtbl;
-    Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal* owner;
+    CombatPathingRequest* owner;
 };
 
-struct Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal
+struct CombatNavmeshSearch
 {
     void* vtbl;
 };
 
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal* builder, Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal** owner);
-Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal* builder, Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal** owner);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal* builder, CombatPathingRequest** owner);
+CombatNavmeshSearch* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal* builder, CombatPathingRequest** owner);
 
-Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal(PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal* self)
+CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal(PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal* self)
 {
-    switch ((self->owner->flags >> 30) & 3)
+    switch ((self->owner->Flags >> 30) & 3)
     {
     case 0:
         {
@@ -6530,7 +6530,7 @@ Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal* 
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal* search = (Search_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyMultiGoal*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x218, 0, false);
+            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x218, 0, false);
             if (search)
             {
                 CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel(search, self, &self->owner);
@@ -6707,7 +6707,7 @@ void ElementArray::BSTArray_DestructItems_CombatPathingLocationWeightedGoal(uint
 
 // @f4 0x1411f5500
 namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel {
-struct Handler
+struct CombatPathingRequest
 {
     virtual bool unk00();
     virtual bool unk08();
@@ -6725,7 +6725,7 @@ struct Handler
 struct State
 {
     char unk00[0x170];
-    Handler* handler;
+    CombatPathingRequest* handler;
     char unk178[0x50];
     int status;
 };
@@ -7961,7 +7961,7 @@ bool ElementArray64::Resize(uint32_t newSize)
 
 // @f4 0x1411f74b0
 namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel {
-struct Sub {
+struct CombatPathingRequest {
     virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
     virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
     virtual void U8();
@@ -7971,7 +7971,7 @@ struct Obj {
     uint64_t pad0[0x118 / 8];
     void* unk118;
     uint64_t pad1[(0x170 - 0x120) / 8];
-    Sub* unk170;
+    CombatPathingRequest* unk170;
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel(Obj* self) {
     bool ok = (self->unk118 != 0);
@@ -7984,7 +7984,7 @@ bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyMultiGoal_CombatPat
 
 // @f4 0x1411f7500
 namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard {
-struct Sub {
+struct CombatPathingRequest {
     virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
     virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
     virtual void U8();
@@ -7994,7 +7994,7 @@ struct Obj {
     uint64_t pad0[0x118 / 8];
     void* unk118;
     uint64_t pad1[(0x170 - 0x120) / 8];
-    Sub* unk170;
+    CombatPathingRequest* unk170;
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard(Obj* self) {
     bool ok = (self->unk118 != 0);
@@ -8007,23 +8007,23 @@ bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyMultiGoal_CombatPat
 
 // @f4 0x1411f7550
 namespace ns_BSPathingStream_Trait_BSNavmeshTriLocation_Write {
-struct BSPathingStreamWrite_Write_BSNavmeshTriLocation_Self {
+struct BSPathingStreamWrite {
     void** vtable;
 };
 
-struct BSPathingStreamWrite_Write_BSNavmeshTriLocation_Arg {
-    uint32_t* unk00;
-    uint16_t unk08;
+struct BSNavmeshTriLocation {
+    uint32_t* pNavMeshInfo;
+    uint16_t usTriangle;
     uint16_t pad0a;
     uint32_t pad0c;
-    float unk10;
-    float unk14;
-    float unk18;
+    float Location_x;
+    float Location_y;
+    float Location_z;
 };
 
-extern "C" bool BSPathingStream_Trait_BSNavmeshTriLocation_Write(BSPathingStreamWrite_Write_BSNavmeshTriLocation_Self* self, BSPathingStreamWrite_Write_BSNavmeshTriLocation_Arg* arg)
+extern "C" bool BSPathingStream_Trait_BSNavmeshTriLocation_Write(BSPathingStreamWrite* self, BSNavmeshTriLocation* arg)
 {
-    uint32_t* p = arg->unk00;
+    uint32_t* p = arg->pNavMeshInfo;
     uint32_t value = 0;
     if (p != nullptr) {
         value = *p;
@@ -8034,13 +8034,13 @@ extern "C" bool BSPathingStream_Trait_BSNavmeshTriLocation_Write(BSPathingStream
     void** vtable = self->vtable;
     reinterpret_cast<VFunc58>(vtable[0x58 / 8])(self, value);
     vtable = self->vtable;
-    reinterpret_cast<VFunc30>(vtable[0x30 / 8])(self, arg->unk08);
+    reinterpret_cast<VFunc30>(vtable[0x30 / 8])(self, arg->usTriangle);
     vtable = self->vtable;
-    reinterpret_cast<VFunc08>(vtable[8 / 8])(self, arg->unk10);
+    reinterpret_cast<VFunc08>(vtable[8 / 8])(self, arg->Location_x);
     vtable = self->vtable;
-    reinterpret_cast<VFunc08>(vtable[8 / 8])(self, arg->unk14);
+    reinterpret_cast<VFunc08>(vtable[8 / 8])(self, arg->Location_y);
     vtable = self->vtable;
-    reinterpret_cast<VFunc08>(vtable[8 / 8])(self, arg->unk18);
+    reinterpret_cast<VFunc08>(vtable[8 / 8])(self, arg->Location_z);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriLocation_Write

@@ -1674,15 +1674,15 @@ struct AutoLock {
 };
 
 // A reference-counted object.  src: reasoned name
-struct Counted {
+struct BSCloneReserver {
     char unknown000[8];
     volatile long refCount;
 };
 
 // A counted pointer.  src: reasoned name
 struct CountedPtr {
-    Counted* object;
-    static Counted* Acquire(Counted* o)
+    BSCloneReserver* object;
+    static BSCloneReserver* Acquire(BSCloneReserver* o)
     {
         if (o)
             _InterlockedIncrement(&o->refCount);
@@ -1723,7 +1723,7 @@ void QueueWithOverflow_NiPointer_BSCloneReserver_64_Push(PointerQueue* queue, co
 
 // @f4 0x140d33e20
 namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_16_Push {
-struct Observer
+struct BSTempEffect
 {
     const void* dispatch;
     volatile long references;
@@ -1731,11 +1731,11 @@ struct Observer
 
 struct ObserverPointer
 {
-    Observer* observer;
+    BSTempEffect* observer;
 
     ObserverPointer(const ObserverPointer& source) : observer(source.observer)
     {
-        Observer* retained = source.observer;
+        BSTempEffect* retained = source.observer;
         if (retained)
             _InterlockedIncrement(&retained->references);
         observer = retained;
@@ -1806,15 +1806,15 @@ struct AutoLock {
 };
 
 // A reference-counted object.  src: reasoned name
-struct Counted {
+struct BSTempEffect {
     char unknown000[0x8];
     volatile long refCount;
 };
 
 // A counted pointer.  src: reasoned name
 struct CountedPtr {
-    Counted* object;
-    static Counted* Acquire(Counted* o)
+    BSTempEffect* object;
+    static BSTempEffect* Acquire(BSTempEffect* o)
     {
         if (o)
             _InterlockedIncrement(&o->refCount);
@@ -1872,15 +1872,15 @@ struct AutoLock {
 };
 
 // A reference-counted object.  src: reasoned name
-struct Counted {
+struct NiAVObject {
     char unknown000[0x8];
     volatile long refCount;
 };
 
 // A counted pointer.  src: reasoned name
 struct CountedPtr {
-    Counted* object;
-    static Counted* Acquire(Counted* o)
+    NiAVObject* object;
+    static NiAVObject* Acquire(NiAVObject* o)
     {
         if (o)
             _InterlockedIncrement(&o->refCount);
@@ -1938,15 +1938,15 @@ struct AutoLock {
 };
 
 // A reference-counted object.  src: reasoned name
-struct Counted {
+struct QueuedFile {
     char unknown000[0x30];
     volatile long refCount;
 };
 
 // A counted pointer.  src: reasoned name
 struct CountedPtr {
-    Counted* object;
-    static Counted* Acquire(Counted* o)
+    QueuedFile* object;
+    static QueuedFile* Acquire(QueuedFile* o)
     {
         if (o)
             _InterlockedIncrement(&o->refCount);

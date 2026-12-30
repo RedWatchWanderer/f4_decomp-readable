@@ -1457,17 +1457,17 @@ void cleanupLoadedObjecthkbToolNodeType() {
 namespace ns_hkArrayUtil_destruct_hkbBehaviorInfo_IdToNamePair {
 void hkStringPtr_dtor(void* entry);
 
-struct Object {
+struct IdToNamePair {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-void hkArrayUtil_destruct_hkbBehaviorInfo_IdToNamePair(Object* entries, int count)
+void hkArrayUtil_destruct_hkbBehaviorInfo_IdToNamePair(IdToNamePair* entries, int count)
 {
     for (int index = count - 1; index >= 0; --index)
     {
-        Object* entry = &entries[index];
+        IdToNamePair* entry = &entries[index];
         hkStringPtr_dtor(&entry->unk08);
         hkStringPtr_dtor(entry);
     }
@@ -1538,14 +1538,14 @@ extern const void* const hkbAuxiliaryNodeInfo_vftable[];
 
 extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* self, hkFinishLoadedObjectFlag flag);
 
-struct LocalHkxVertexAnimation
+struct hkbAuxiliaryNodeInfo
 {
     const void* m_vtable;
     uint8_t m_pad[0x10];
     uint8_t m_vertData[0x88];
 };
 
-void* hkbAuxiliaryNodeInfo_ctor(LocalHkxVertexAnimation* self, hkFinishLoadedObjectFlag flag)
+void* hkbAuxiliaryNodeInfo_ctor(hkbAuxiliaryNodeInfo* self, hkFinishLoadedObjectFlag flag)
 {
     self->m_vtable = hkbAuxiliaryNodeInfo_vftable;
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&self->m_vertData, flag);
@@ -1825,9 +1825,9 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x141deb600
 namespace ns_hkbBehaviorInfo_IdToNamePair_dtor {
-struct Object;
+struct IdToNamePair;
 
-struct Object
+struct IdToNamePair
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -1835,7 +1835,7 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void hkbBehaviorInfo_IdToNamePair_dtor(Object* apArg1)
+void hkbBehaviorInfo_IdToNamePair_dtor(IdToNamePair* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m8);
     hkStringPtr_dtor(apArg1);
@@ -1863,32 +1863,32 @@ static inline MemoryAllocator* Allocator()
     return reinterpret_cast<MemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
-struct LocalObject
+struct hkbAuxiliaryNodeInfo
 {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    void** data;
-    uint32_t size;
-    uint32_t capacity;
+    uint64_t m_referenceBehaviorName;
+    void** m_selfTransitionNames_m_data;
+    uint32_t m_selfTransitionNames_m_size;
+    uint32_t m_selfTransitionNames_m_capacityAndFlags;
 };
 
 extern char hkBaseObject_vftable;
 
-void hkbAuxiliaryNodeInfo_dtor(LocalObject* object)
+void hkbAuxiliaryNodeInfo_dtor(hkbAuxiliaryNodeInfo* object)
 {
-    void** data = object->data;
-    for (int index = (int)object->size - 1; index >= 0; --index)
+    void** data = object->m_selfTransitionNames_m_data;
+    for (int index = (int)object->m_selfTransitionNames_m_size - 1; index >= 0; --index)
         hkStringPtr_dtor(&data[index]);
 
-    uint32_t capacity = object->capacity;
-    object->size = 0;
+    uint32_t capacity = object->m_selfTransitionNames_m_capacityAndFlags;
+    object->m_selfTransitionNames_m_size = 0;
     if ((int)capacity >= 0)
-        Allocator()->unk20(object->data, (capacity & 0x3fffffff) * 8);
-    object->data = 0;
-    object->capacity = 0x80000000;
-    hkStringPtr_dtor(&object->unk18);
+        Allocator()->unk20(object->m_selfTransitionNames_m_data, (capacity & 0x3fffffff) * 8);
+    object->m_selfTransitionNames_m_data = 0;
+    object->m_selfTransitionNames_m_capacityAndFlags = 0x80000000;
+    hkStringPtr_dtor(&object->m_referenceBehaviorName);
     object->vtable = &hkBaseObject_vftable;
 }
 }   // namespace ns_hkbAuxiliaryNodeInfo_dtor
@@ -1976,10 +1976,10 @@ public:
     hkBaseObject() {}
 };
 struct hkArrayRaw { void* data; int size; int capAndFlags; };
-struct hkbBlenderGeneratorInternalState_x {
+struct hkbCharacterSkinInfo {
     void* vt; int ref; int pad; char pad2[8];
-    hkArrayRaw children;
-    hkArrayRaw weights;
+    hkArrayRaw m_deformableSkins;
+    hkArrayRaw m_rigidSkins;
 };
 static void hkArrayClear(hkArrayRaw& a, int elemSize)
 {
@@ -1989,10 +1989,10 @@ static void hkArrayClear(hkArrayRaw& a, int elemSize)
     a.data = 0;
     a.capAndFlags = 0x80000000;
 }
-void hkbCharacterSkinInfo_dtor(hkbBlenderGeneratorInternalState_x* self)
+void hkbCharacterSkinInfo_dtor(hkbCharacterSkinInfo* self)
 {
-    hkArrayClear(self->weights, 8);
-    hkArrayClear(self->children, 8);
+    hkArrayClear(self->m_rigidSkins, 8);
+    hkArrayClear(self->m_deformableSkins, 8);
     new (self) hkBaseObject();
 }
 }   // namespace ns_hkbCharacterSkinInfo_dtor
@@ -2019,11 +2019,11 @@ struct DynArray {
     int32_t count;
 };
 
-struct LocalObject {
+struct hkbCharacterSteppedInfo {
     const void* const* vtable;
     uint8_t unk08[0x48];
-    DynArray array50;
-    DynArray array60;
+    DynArray m_poseModelSpace;
+    DynArray m_rigidAttachmentTransforms;
 };
 
 static void FreeArray(DynArray* array)
@@ -2039,19 +2039,19 @@ static void FreeArray(DynArray* array)
     array->count = static_cast<int32_t>(0x80000000u);
 }
 
-void hkbCharacterSteppedInfo_dtor(LocalObject* object)
+void hkbCharacterSteppedInfo_dtor(hkbCharacterSteppedInfo* object)
 {
-    FreeArray(&object->array60);
-    FreeArray(&object->array50);
+    FreeArray(&object->m_rigidAttachmentTransforms);
+    FreeArray(&object->m_poseModelSpace);
     object->vtable = reinterpret_cast<const void* const*>(&hkBaseObject_vftable);
 }
 }   // namespace ns_hkbCharacterSteppedInfo_dtor
 
 // @f4 0x141debd50
 namespace ns_hkbEventRaisedInfo_dtor {
-struct Object;
+struct hkbEventRaisedInfo;
 
-struct Object
+struct hkbEventRaisedInfo
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -2061,7 +2061,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkbEventRaisedInfo_dtor(Object* apArg1)
+void* hkbEventRaisedInfo_dtor(hkbEventRaisedInfo* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m18);
     apArg1->m0 = hkBaseObject_vftable;
@@ -2087,9 +2087,9 @@ hkbLinkedSymbolInfo::~hkbLinkedSymbolInfo() throw()
 
 // @f4 0x141dec010
 namespace ns_hkbSetNodePropertyCommand_dtor {
-struct Object;
+struct hkbSetNodePropertyCommand;
 
-struct Object
+struct hkbSetNodePropertyCommand
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -2101,7 +2101,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkbSetNodePropertyCommand_dtor(Object* apArg1)
+void* hkbSetNodePropertyCommand_dtor(hkbSetNodePropertyCommand* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m20);
     hkStringPtr_dtor(&apArg1->m18);
@@ -2112,9 +2112,9 @@ void* hkbSetNodePropertyCommand_dtor(Object* apArg1)
 
 // @f4 0x141dec050
 namespace ns_hkbSetWordVariableCommand_dtor {
-struct Object;
+struct hkbSetWordVariableCommand;
 
-struct Object
+struct hkbSetWordVariableCommand
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -2124,7 +2124,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkbSetWordVariableCommand_dtor(Object* apArg1)
+void* hkbSetWordVariableCommand_dtor(hkbSetWordVariableCommand* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m18);
     apArg1->m0 = hkBaseObject_vftable;
@@ -3136,14 +3136,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ded240
 namespace ns_hkbSetNodePropertyCommand_scalar_deleting_dtor {
-struct Object
+struct hkbSetNodePropertyCommand
 {
     void* vtable;
     uint8_t unk08[2];
     uint16_t sizeField;
     uint8_t unk0c[0xc];
-    uint64_t member18;
-    uint64_t member20;
+    uint64_t m_nodeName;
+    uint64_t m_propertyName;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -3152,10 +3152,10 @@ extern void* imp_TlsGetValue;
 
 void hkStringPtr_dtor(void* member);
 
-Object* hkbSetNodePropertyCommand_scalar_deleting_dtor(Object* object, unsigned int deleteFlags)
+hkbSetNodePropertyCommand* hkbSetNodePropertyCommand_scalar_deleting_dtor(hkbSetNodePropertyCommand* object, unsigned int deleteFlags)
 {
-    hkStringPtr_dtor(&object->member20);
-    hkStringPtr_dtor(&object->member18);
+    hkStringPtr_dtor(&object->m_propertyName);
+    hkStringPtr_dtor(&object->m_nodeName);
     object->vtable = &hkBaseObject_vftable;
     if (deleteFlags & 1)
     {
@@ -3166,7 +3166,7 @@ Object* hkbSetNodePropertyCommand_scalar_deleting_dtor(Object* object, unsigned 
         void* tls = ((void*(__stdcall*)(uint32_t))imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
         void* manager = *(void**)((uint8_t*)tls + 0x58);
         void** vtbl = *(void***)manager;
-        ((void(__fastcall*)(void*, Object*, uint32_t))vtbl[2])(manager, object, allocSize);
+        ((void(__fastcall*)(void*, hkbSetNodePropertyCommand*, uint32_t))vtbl[2])(manager, object, allocSize);
     }
     return object;
 }
@@ -3221,14 +3221,14 @@ struct TlsData
     Allocator* allocator;
 };
 
-struct Object
+struct hkbSetWordVariableCommand
 {
     void* vtable;
     uint16_t unk08;
     uint16_t size0a;
 };
 
-Object* hkbSetWordVariableCommand_scalar_deleting_dtor(Object* self, int flags)
+hkbSetWordVariableCommand* hkbSetWordVariableCommand_scalar_deleting_dtor(hkbSetWordVariableCommand* self, int flags)
 {
     hkStringPtr_dtor((char*)self + 0x18);
     self->vtable = &hkBaseObject_vftable;

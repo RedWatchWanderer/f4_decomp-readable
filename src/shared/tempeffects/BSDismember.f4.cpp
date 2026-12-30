@@ -2193,7 +2193,7 @@ struct RegistryEntry
 RegistryEntry* BSDismember_BSShaderDismembermentExtraData_ctor_bool(void* a_memory, void* a_arg);
 
 // A sorted BSTArray of entries guarded by a read-write lock.
-struct EntryRegistry
+struct NiExtraDataContainer
 {
 	BSTArrayHeapAllocator allocator;  // 00
 	BSTArrayBase base;                // 10
@@ -2203,13 +2203,13 @@ struct EntryRegistry
 	RegistryEntry* NiExtraDataContainer_GetOrCreate_lambda_fef31736(void* a_key);
 };
 
-int NiExtraDataContainer_FindIndex(EntryRegistry* a_registry, void* a_key);
-void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(EntryRegistry* a_registry, RegistryEntry* a_entry);
-void NiExtraDataContainer_CheckLargeSize(EntryRegistry* a_registry);
+int NiExtraDataContainer_FindIndex(NiExtraDataContainer* a_registry, void* a_key);
+void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(NiExtraDataContainer* a_registry, RegistryEntry* a_entry);
+void NiExtraDataContainer_CheckLargeSize(NiExtraDataContainer* a_registry);
 
 // Under the write lock: returns the entry found for the key or, when there is none, a new one from the game's memory
 // manager, added to the array, which is then put back in order.
-RegistryEntry* EntryRegistry::NiExtraDataContainer_GetOrCreate_lambda_fef31736(void* a_key)
+RegistryEntry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_fef31736(void* a_key)
 {
 	WriteLockGuard guard(&lock);
 	int index = NiExtraDataContainer_FindIndex(this, a_key);

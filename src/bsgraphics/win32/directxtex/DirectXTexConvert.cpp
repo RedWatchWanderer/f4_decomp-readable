@@ -794,7 +794,7 @@ extern "C" void* DirectX_ScratchImage_GetImage(void* self, uint32_t a, uint32_t 
 extern "C" void DirectX_ScratchImage_Release(void* self);
 extern "C" bool DirectX_LoadScanline(void* a, void* b, void* c, void* d, uint32_t e);
 
-struct Cls {
+struct Image {
     void* unk00;
     uint64_t unk08;
     uint32_t unk10;
@@ -811,7 +811,7 @@ struct Src {
     void* unk28;
 };
 
-extern "C" int DirectX_ConvertToR32G32B32A32(Cls* self, void* arg)
+extern "C" int DirectX_ConvertToR32G32B32A32(Image* self, void* arg)
 {
     if (self->unk28 == nullptr) {
         return static_cast<int>(0x80004003);

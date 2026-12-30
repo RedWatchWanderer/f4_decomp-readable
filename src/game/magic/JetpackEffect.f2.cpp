@@ -373,32 +373,32 @@ class JetpackTargetActor;
 class JetpackSinkSource;
 
 // src: reasoned layout from this function: the character controller (its state at +0x2A0)
-struct JetpackControllerView {
+struct bhkCharacterController {
     uint8_t unk000[0x2a0];
     uint8_t state[8];   // 2A0
 };
 
 // src: RTTI (.?AVJetpackEffect@@, an ActiveEffect); fields from this function
-struct JetpackEffectUpdateView {
+struct JetpackEffect {
     uint8_t unk00[0xa8];
     uint8_t sinkA8[0x2c];   // A8 (its event-sink base)
-    float unkD4;            // D4 (time left)
-    bool unkD8;             // D8
+    float fJetpackActiveTime;            // D4 (time left)
+    bool bJetpackThrustActive;             // D8
 };
 
 extern JetpackSinkSource* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;                              // the event source
-JetpackTargetActor* ValueModifierEffect_GetTarget(JetpackEffectUpdateView* effect);   // the effect's target actor
-JetpackControllerView* Actor_GetCharController(JetpackTargetActor* actor);      // the actor's character controller
+JetpackTargetActor* ValueModifierEffect_GetTarget(JetpackEffect* effect);   // the effect's target actor
+bhkCharacterController* Actor_GetCharController(JetpackTargetActor* actor);      // the actor's character controller
 void BSInputEventQueue_StartInputProcessing(JetpackSinkSource* source, void* sink);            // registers the effect's sink
 int32_t hknpCharacterContext_getState(void* state);                                   // the controller's state
-void JetpackEffect_UpdateJetpack(JetpackEffectUpdateView* effect, float* time);     // the in-flight update
-void JetpackEffect_JetpackStop(JetpackEffectUpdateView* effect);                  // the step when +0xD8 is set
+void JetpackEffect_UpdateJetpack(JetpackEffect* effect, float* time);     // the in-flight update
+void JetpackEffect_JetpackStop(JetpackEffect* effect);                  // the step when +0xD8 is set
 
 // src: RTTI (slot 5 of JetpackEffect's vtable); the function's name is not known. Registers the effect's sink, then
 // runs the in-flight update in controller state 6, or (on the ground, state 0, with time left) ends the boost.
-void JetpackEffect_Update(JetpackEffectUpdateView* effect, float time)
+void JetpackEffect_Update(JetpackEffect* effect, float time)
 {
-    JetpackControllerView* controller = ValueModifierEffect_GetTarget(effect) ? Actor_GetCharController(ValueModifierEffect_GetTarget(effect)) : 0;
+    bhkCharacterController* controller = ValueModifierEffect_GetTarget(effect) ? Actor_GetCharController(ValueModifierEffect_GetTarget(effect)) : 0;
     BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, effect ? effect->sinkA8 : 0);
     if (!controller) {
         return;
@@ -407,11 +407,11 @@ void JetpackEffect_Update(JetpackEffectUpdateView* effect, float time)
         JetpackEffect_UpdateJetpack(effect, &time);
         return;
     }
-    if (hknpCharacterContext_getState(controller->state) == 0 && 0.0f < effect->unkD4) {
-        if (effect->unkD8) {
+    if (hknpCharacterContext_getState(controller->state) == 0 && 0.0f < effect->fJetpackActiveTime) {
+        if (effect->bJetpackThrustActive) {
             JetpackEffect_JetpackStop(effect);
         }
-        effect->unkD4 = 0.0f;
+        effect->fJetpackActiveTime = 0.0f;
     }
 }
 }   // namespace ns_JetpackEffect_Update

@@ -287,12 +287,12 @@ namespace ns_BGSSaveLoadManager_BuildSaveGameList {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 typedef unsigned __int64 PlayerIDType;
 typedef void *HANDLE;
-struct FILETIME {
+struct _FILETIME {
   unsigned long low, high;
 };
 struct WIN32_FIND_DATAA {
   unsigned long dwFileAttributes;
-  FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime;
+  _FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime;
   unsigned long nFileSizeHigh, nFileSizeLow, dwReserved0, dwReserved1;
   char cFileName[260], cAlternateFileName[14];
 };
@@ -319,7 +319,7 @@ struct SaveString {
 class SavefileMetadata {
 public:
   char FileNameA[260];
-  FILETIME CreationTimestamp;
+  _FILETIME CreationTimestamp;
   unsigned __int64 PlayerLevel;
   unsigned FilenameVersion, SaveGameNumber;
   PlayerIDType PlayerID;
@@ -964,7 +964,7 @@ public:
     void* hFile;
 };
 
-struct FindData
+struct _WIN32_FIND_DATAA
 {
     unsigned int dwFileAttributes;
     unsigned int unk04[10];
@@ -980,7 +980,7 @@ public:
     BSSystemFile::ErrorCode NextEntry(bool& abComplete);
 
     uint8_t unk000[0x110];
-    FindData kFindData;
+    _WIN32_FIND_DATAA kFindData;
     uint8_t unk250[0x10];
 };
 

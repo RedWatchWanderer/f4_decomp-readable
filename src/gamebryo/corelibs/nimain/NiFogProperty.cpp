@@ -21,34 +21,34 @@
 namespace ns_NiFogProperty_CreateClone {
 struct MemoryManager;
 struct CloningProcess;
-struct FogProperty;
+struct NiFogProperty;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-FogProperty* NiFogProperty_ctor(void* storage);
-void NiProperty_CopyMembers(FogProperty* source, FogProperty* copy, CloningProcess* process);
-void NiObject_CopyMembers(FogProperty* source, FogProperty* copy, CloningProcess* process);
+NiFogProperty* NiFogProperty_ctor(void* storage);
+void NiProperty_CopyMembers(NiFogProperty* source, NiFogProperty* copy, CloningProcess* process);
+void NiObject_CopyMembers(NiFogProperty* source, NiFogProperty* copy, CloningProcess* process);
 
-struct FogProperty
+struct NiFogProperty
 {
     void* dispatch;
     uint64_t referenceState;
-    const char* name;
-    void* controller;
-    void* extraData;
-    uint16_t flags;
-    float depth;
-    float nearRed;
-    float nearGreen;
-    float nearBlue;
-    float farRed;
-    float farGreen;
-    float farBlue;
+    const char* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    uint16_t m_uFlags;
+    float m_fDepth;
+    float m_kNearColor_r;
+    float m_kNearColor_g;
+    float m_kNearColor_b;
+    float m_kFarColor_r;
+    float m_kFarColor_g;
+    float m_kFarColor_b;
 
-    FogProperty* NiFogProperty_CreateClone(CloningProcess* process);
+    NiFogProperty* NiFogProperty_CreateClone(CloningProcess* process);
 };
 
 inline void* AllocateFogProperty()
@@ -57,24 +57,24 @@ inline void* AllocateFogProperty()
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(FogProperty), 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiFogProperty), 0, false);
 }
 
-FogProperty* FogProperty::NiFogProperty_CreateClone(CloningProcess* process)
+NiFogProperty* NiFogProperty::NiFogProperty_CreateClone(CloningProcess* process)
 {
-    if (controller)
+    if (m_spControllers)
     {
         void* storage = AllocateFogProperty();
-        FogProperty* copy = storage ? NiFogProperty_ctor(storage) : 0;
+        NiFogProperty* copy = storage ? NiFogProperty_ctor(storage) : 0;
         NiProperty_CopyMembers(this, copy, process);
-        copy->flags = flags;
-        copy->depth = depth;
-        copy->nearRed = nearRed;
-        copy->nearGreen = nearGreen;
-        copy->nearBlue = nearBlue;
-        copy->farRed = farRed;
-        copy->farGreen = farGreen;
-        copy->farBlue = farBlue;
+        copy->m_uFlags = m_uFlags;
+        copy->m_fDepth = m_fDepth;
+        copy->m_kNearColor_r = m_kNearColor_r;
+        copy->m_kNearColor_g = m_kNearColor_g;
+        copy->m_kNearColor_b = m_kNearColor_b;
+        copy->m_kFarColor_r = m_kFarColor_r;
+        copy->m_kFarColor_g = m_kFarColor_g;
+        copy->m_kFarColor_b = m_kFarColor_b;
         return copy;
     }
     NiObject_CopyMembers(this, this, process);
@@ -84,10 +84,10 @@ FogProperty* FogProperty::NiFogProperty_CreateClone(CloningProcess* process)
 
 // @f4 0x141bd1d80
 namespace ns_NiFogProperty_CopyMembers {
-struct Object;
+struct NiFogProperty;
 struct Arg1;
 
-struct Object
+struct NiFogProperty
 {
 	char pad00[0x28];
 	unsigned short u28;
@@ -98,7 +98,7 @@ struct Object
 	unsigned int u38;
 	unsigned int u3c;
 	unsigned int u40;
-	unsigned int u44;
+	unsigned int m_kFarColor_b;
 };
 
 struct Arg1
@@ -117,7 +117,7 @@ struct Arg1
 
 void NiProperty_CopyMembers();
 
-void NiFogProperty_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiFogProperty_CopyMembers(NiFogProperty* apThis, Arg1* apArg1)
 {
 	NiProperty_CopyMembers();
 	apArg1->u28 = (unsigned short)apThis->u28;
@@ -127,7 +127,7 @@ void NiFogProperty_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u38 = apThis->u38;
 	apArg1->u3c = apThis->u3c;
 	apArg1->u40 = apThis->u40;
-	unsigned int u442 = apThis->u44;
+	unsigned int u442 = apThis->m_kFarColor_b;
 	apArg1->u44 = u442;
 }
 }   // namespace ns_NiFogProperty_CopyMembers
@@ -136,7 +136,7 @@ void NiFogProperty_CopyMembers(Object* apThis, Arg1* apArg1)
 namespace ns_NiFogProperty_LoadBinary {
 // A binary read stream: the virtual read() at vtable slot 5 copies size bytes into dst
 // and returns the number of bytes consumed, which is added to the stream position.
-class FogStream {
+class NiBinaryStream {
 public:
     virtual uint64_t unused0() = 0;
     virtual uint64_t unused1() = 0;
@@ -145,13 +145,13 @@ public:
     virtual uint64_t unused4() = 0;
     virtual uint64_t read(void* dst, uint32_t size) = 0;  // src: vtable slot 5
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // An object that owns the stream used while loading a fog property.
-struct FogLoadSource {
+struct NiStream {
     unsigned char inherited[0x398];
-    FogStream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // NiFogProperty layout: the fields the loader touches.
@@ -163,16 +163,16 @@ struct NiFogProperty {
 };
 
 // src: NiFogProperty_LoadBinary (name unknown; owner NiFogProperty virtual slot 27).
-void NiProperty_LoadBinary(NiFogProperty* self, FogLoadSource* source);
-void NiColor_LoadBinary(void* dst, FogLoadSource* source);
+void NiProperty_LoadBinary(NiFogProperty* self, NiStream* source);
+void NiColor_LoadBinary(void* dst, NiStream* source);
 
-void NiFogProperty_LoadBinary(NiFogProperty* self, FogLoadSource* source)
+void NiFogProperty_LoadBinary(NiFogProperty* self, NiStream* source)
 {
     NiProperty_LoadBinary(self, source);
-    FogStream* stream = source->stream;
-    stream->position += stream->read(&self->fogMode, 2);
-    stream = source->stream;
-    stream->position += stream->read(&self->fogDensity, 4);
+    NiBinaryStream* stream = source->m_pkIstr;
+    stream->m_uiAbsoluteCurrentPos += stream->read(&self->fogMode, 2);
+    stream = source->m_pkIstr;
+    stream->m_uiAbsoluteCurrentPos += stream->read(&self->fogDensity, 4);
     NiColor_LoadBinary(&self->color, source);
 }
 }   // namespace ns_NiFogProperty_LoadBinary
@@ -289,7 +289,7 @@ void CreateNS_NiFogProperty_Create(void)
 
 // @f4 0x141bd20f0
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -297,12 +297,12 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty
 
@@ -552,7 +552,7 @@ namespace ns_NiPointer_NiFogProperty_Release {
 // NiPointer_NiFogProperty_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiFogProperty {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -563,10 +563,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiFogProperty_Release(Inner* a_object);
+    void NiPointer_NiFogProperty_Release(NiFogProperty* a_object);
 };
 
-void Object::NiPointer_NiFogProperty_Release(Inner* a_object)
+void Object::NiPointer_NiFogProperty_Release(NiFogProperty* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();
@@ -596,15 +596,15 @@ BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, 
 
 // @f4 0x141bd23d0
 namespace ns_NiFogProperty_SetField {
-struct Object {
+struct NiFogProperty {
     char unk00[0x28];
-    unsigned short flags;  // 28
+    unsigned short m_uFlags;  // 28
 };
 
 // src: reasoned; replaces the masked bits of the +0x28 flags with value << shift, returning the object. Name unknown.
-Object* NiFogProperty_SetField(Object* object, unsigned short value, unsigned short mask, unsigned char shift)
+NiFogProperty* NiFogProperty_SetField(NiFogProperty* object, unsigned short value, unsigned short mask, unsigned char shift)
 {
-    object->flags = (value << shift) | (object->flags & ~mask);
+    object->m_uFlags = (value << shift) | (object->m_uFlags & ~mask);
     return object;
 }
 }   // namespace ns_NiFogProperty_SetField
@@ -612,16 +612,16 @@ Object* NiFogProperty_SetField(Object* object, unsigned short value, unsigned sh
 // @f4 0x141bd23f0
 namespace ns_NiFogProperty_SetFogFunction {
 // src: reasoned layout: 16-bit flags at +0x28
-struct Object {
+struct NiFogProperty {
     char unk00[0x28];
-    unsigned short flags;  // 28
+    unsigned short m_uFlags;  // 28
 };
 
 // src: reasoned; stores the two-bit value in bits 1-2 of the flags. Name unknown.
-void NiFogProperty_SetFogFunction(Object* object, unsigned short value)
+void NiFogProperty_SetFogFunction(NiFogProperty* object, unsigned short value)
 {
-    object->flags &= 0xfff9;
-    object->flags |= value << 1;
+    object->m_uFlags &= 0xfff9;
+    object->m_uFlags |= value << 1;
 }
 }   // namespace ns_NiFogProperty_SetFogFunction
 

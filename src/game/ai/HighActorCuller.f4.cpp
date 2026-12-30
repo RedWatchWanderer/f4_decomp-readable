@@ -73,16 +73,16 @@ struct MobIterOperator {
 };
 
 // The embedded culler; its destructor lives in another unit.  // src: PDB 1.10.155
-struct CullerGuard {
+struct BSFadeNodeCuller {
     char mData[0x120];  // +0
 
-    ~CullerGuard() {
+    ~BSFadeNodeCuller() {
         NiCullingProcess_dtor(this);
     }
 };
 
 struct HighActorCuller : MobIterOperator {
-    CullerGuard mCuller;  // +0x10
+    BSFadeNodeCuller mCuller;  // +0x10
     NiPointer spMBNode;   // +0x130
     NiPointer spMB;       // +0x138
     NiPointer spMBSphere; // +0x140

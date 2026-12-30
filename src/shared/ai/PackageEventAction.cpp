@@ -12,52 +12,52 @@
 
 // @f4 0x140725120
 namespace ns_PackageEventAction_ctor {
-struct Memberc
+struct BGSTopicSubtypeUnion
 {
 	char data[0x8];
 };
 
-struct Object
+struct PackageEventAction
 {
-	unsigned __int64 u0;
-	unsigned int u8;
-	Memberc kc;
+	unsigned __int64 pIdle;
+	unsigned int eType;
+	BGSTopicSubtypeUnion TopicSubtypeUnion;
 };
 void BGSTopicSubtypeUnion_ctor(void* apThis);
 
-Object* PackageEventAction_ctor(Object* apThis)
+PackageEventAction* PackageEventAction_ctor(PackageEventAction* apThis)
 {
-	BGSTopicSubtypeUnion_ctor(&apThis->kc);
-	apThis->u0 = 0;
-	apThis->u8 = 0;
+	BGSTopicSubtypeUnion_ctor(&apThis->TopicSubtypeUnion);
+	apThis->pIdle = 0;
+	apThis->eType = 0;
 	return apThis;
 }
 }   // namespace ns_PackageEventAction_ctor
 
 // @f4 0x140725150
 namespace ns_PackageEventAction_dtor {
-struct Object;
+struct PackageEventAction;
 
-struct Memberc_Object
+struct BGSTopicSubtypeUnion
 {
 	char data[0x8];
 };
 
-struct Object
+struct PackageEventAction
 {
-	unsigned __int64 u0;
+	unsigned __int64 pIdle;
 	char pad08[0x4];
-	Memberc_Object kc;
+	BGSTopicSubtypeUnion TopicSubtypeUnion;
 };
 
 void BGSTopicSubtypeUnion_SetTopic(void*, unsigned int);
 void BGSTopicSubtypeUnion_dtor(void*);
 
-void PackageEventAction_dtor(Object* apThis)
+void PackageEventAction_dtor(PackageEventAction* apThis)
 {
-	apThis->u0 = 0;
-	BGSTopicSubtypeUnion_SetTopic(&apThis->kc, 0);
-	BGSTopicSubtypeUnion_dtor(&apThis->kc);
+	apThis->pIdle = 0;
+	BGSTopicSubtypeUnion_SetTopic(&apThis->TopicSubtypeUnion, 0);
+	BGSTopicSubtypeUnion_dtor(&apThis->TopicSubtypeUnion);
 }
 }   // namespace ns_PackageEventAction_dtor
 
@@ -174,9 +174,9 @@ bool PackageEventAction_Compare(uint64_t self, uint64_t apCompare)
 // @f4 0x140725340
 namespace ns_PackageEventAction_Copy {
 struct Arg1;
-struct Object;
+struct PackageEventAction;
 
-struct Memberc_Arg1
+struct BGSTopicSubtypeUnion
 {
 	char data[0x8];
 };
@@ -185,7 +185,7 @@ struct Arg1
 {
 	unsigned __int64 u0;
 	unsigned int u8;
-	Memberc_Arg1 kc;
+	BGSTopicSubtypeUnion kc;
 };
 
 struct Memberc_Object
@@ -193,20 +193,20 @@ struct Memberc_Object
 	char data[0x8];
 };
 
-struct Object
+struct PackageEventAction
 {
-	unsigned __int64 u0;
-	unsigned int u8;
-	Memberc_Object kc;
+	unsigned __int64 pIdle;
+	unsigned int eType;
+	Memberc_Object TopicSubtypeUnion;
 };
 
 void BGSTopicSubtypeUnion_Copy(void*, void*);
 
-void PackageEventAction_Copy(Object* apThis, Arg1* apArg1)
+void PackageEventAction_Copy(PackageEventAction* apThis, Arg1* apArg1)
 {
-	apThis->u0 = apArg1->u0;
-	BGSTopicSubtypeUnion_Copy(&apThis->kc, &apArg1->kc);
+	apThis->pIdle = apArg1->u0;
+	BGSTopicSubtypeUnion_Copy(&apThis->TopicSubtypeUnion, &apArg1->kc);
 	unsigned int v0 = apArg1->u8;
-	apThis->u8 = v0;
+	apThis->eType = v0;
 }
 }   // namespace ns_PackageEventAction_Copy

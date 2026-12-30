@@ -688,25 +688,25 @@ void BSD3DResourceCreator::AddTextureToCreate(const TextureCreationRequest& arRe
 
 // @f4 0x141d495a0
 namespace ns_BSD3DResourceCreator_AddDeferredTextureCopy {
-struct Object;
+struct BSD3DResourceCreator;
 struct Object2;
 struct Object3;
-struct Object4;
+struct Texture;
 
-struct Object
+struct BSD3DResourceCreator
 {
     uint8_t m38100;
     char pad0[0x38100];
     int8_t pad38101[0x101ff];
     char m48300;
     bool pad48301[0x50e17];
-    void* m99118;
+    void* DeferredTextureCopyCache_pAlloc;
     uint8_t pad99120[0x8];
-    void** m99128;
+    void** pEventFlagsA;
     uint8_t pad99130[0x18];
-    void* m99148;
-    void* m99150;
-    int64_t m99158;
+    void* RequestAvailable;
+    void* RequestAdded;
+    int64_t CurrentEventFlagIndex;
 };
 
 struct Object2
@@ -727,7 +727,7 @@ struct Object3
     int m20;
 };
 
-struct Object4
+struct Texture
 {
     uint8_t pad0[0x20u];
     void* __restrict m20;
@@ -744,15 +744,15 @@ void BSGraphics_Renderer_IncRef_Texture(void*, void*);
 Object3* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics(void*);
 void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void*, Object2*);
 Object2* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void*) throw();
-void BSD3DResourceCreator_AddDeferredTextureCopy(Object* apArg1, Object4* apArg2, int32_t apArg3, void* apArg4)
+void BSD3DResourceCreator_AddDeferredTextureCopy(BSD3DResourceCreator* apArg1, Texture* apArg2, int32_t apArg3, void* apArg4)
 {
     Object2* result2;
-    auto t2 = apArg1->m99148;
+    auto t2 = apArg1->RequestAvailable;
     WaitForSingleObject((((t2))), 0xffffffffu);
     auto t4 = (int8_t*)apArg1;
     result2 = BSTLocklessQueue_PtrMultiProdCons_Next_Request((t4) + 0x48300);
     (&result2->m0)[0] = 4;
-    auto t1 = apArg1->m99118;
+    auto t1 = apArg1->DeferredTextureCopyCache_pAlloc;
     Object3* __restrict result3 = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics(((t1)));
     BSGraphics_Renderer_IncRef_Texture(BSGraphics_gRenderer, apArg2);
     result3->m0 = apArg2;
@@ -762,9 +762,9 @@ void BSD3DResourceCreator_AddDeferredTextureCopy(Object* apArg1, Object4* apArg2
     result3->m10 = 0;
     (&result2->m18)[0] = result3;
     int64_t exchangeResult;
-    exchangeResult = _InterlockedExchangeAdd64(&apArg1->m99158, (int)1);
+    exchangeResult = _InterlockedExchangeAdd64(&apArg1->CurrentEventFlagIndex, (int)1);
     void** eventArray;
-    eventArray = apArg1->m99128;
+    eventArray = apArg1->pEventFlagsA;
     void** eventSlot = &eventArray[0xfff & (1 + exchangeResult)];
     ResetEvent(*eventSlot);
     (&apArg2->m20)[0] = (void*)eventSlot;
@@ -772,7 +772,7 @@ void BSD3DResourceCreator_AddDeferredTextureCopy(Object* apArg1, Object4* apArg2
     (&result2->m8)[0] = apArg2->m20;
     auto t5 = (uint8_t*)apArg1;
     BSTLocklessQueue_PtrMultiProdCons_Add_Request((t5) + 0x38100, result2);
-    auto t3 = apArg1->m99150;
+    auto t3 = apArg1->RequestAdded;
     SetEvent((((t3))));
 }
 }   // namespace ns_BSD3DResourceCreator_AddDeferredTextureCopy
@@ -784,7 +784,7 @@ extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* event);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
 
 // What a request is made about.
-struct RequestSubject {
+struct Buffer {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -805,7 +805,7 @@ struct Request {
     uint32_t unk04;
     void** doneEvent;
     uint64_t unk10;
-    RequestSubject* subject;
+    Buffer* subject;
 };
 
 // The requests waiting for the worker.  Only its size is known: 0x10200 bytes of storage.
@@ -828,46 +828,46 @@ struct ServiceFirstPart {
 };
 
 // A service that hands requests to a worker thread.
-struct RequestService : ServiceFirstPart {
+struct BSD3DResourceCreator : ServiceFirstPart {
     enum { DoneEventCount = 0x1000, Forever = 0xFFFFFFFF };
 
-    void BSD3DResourceCreator_AddSRVToCreate_Buffer(RequestSubject* subject);
+    void BSD3DResourceCreator_AddSRVToCreate_Buffer(Buffer* subject);
 
     RequestQueue queue;
     RequestPool pool;
-    void** doneEvents;
-    uint64_t unk99130;
-    uint64_t unk99138;
-    uint64_t unk99140;
-    void* freeRequestSignal;
-    void* wakeEvent;
+    void** pEventFlagsA;
+    uint64_t pIssueCopyHead;
+    uint64_t ppIssueCopyTail;
+    uint64_t pCopyBuffer;
+    void* RequestAvailable;
+    void* RequestAdded;
     volatile int64_t requestCounter;
 };
 
 // Queues a request of kind 5 about the subject: waits for a free request, gives it and the subject the next
 // done-event in turn (reset first), counts the request on the subject, queues it and wakes the worker.
-void RequestService::BSD3DResourceCreator_AddSRVToCreate_Buffer(RequestSubject* subject)
+void BSD3DResourceCreator::BSD3DResourceCreator_AddSRVToCreate_Buffer(Buffer* subject)
 {
-    WaitForSingleObject(freeRequestSignal, Forever);
+    WaitForSingleObject(RequestAvailable, Forever);
     Request* request = pool.BSTLocklessQueue_PtrMultiProdCons_Next_Request();
     request->kind = Request::Kind5;
     request->subject = subject;
 
-    void** doneEvent = &doneEvents[_InterlockedIncrement64(&requestCounter) & (DoneEventCount - 1)];
+    void** doneEvent = &pEventFlagsA[_InterlockedIncrement64(&requestCounter) & (DoneEventCount - 1)];
     ResetEvent(*doneEvent);
     subject->doneEvent = doneEvent;
     _InterlockedIncrement(&subject->pendingRequests);
     request->doneEvent = doneEvent;
     queue.BSTLocklessQueue_PtrMultiProdCons_Add_Request(request);
-    SetEvent(wakeEvent);
+    SetEvent(RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddSRVToCreate_Buffer
 
 // @f4 0x141d49760
 namespace ns_BSD3DResourceCreator_AddUAVToCreate_Buffer {
-struct Object;
+struct BSD3DResourceCreator;
 struct Object2;
-struct Object3;
+struct Buffer;
 
 extern "C" uint32_t (__stdcall *imp_WaitForSingleObject)(void*, int);
 extern "C" int (__stdcall *imp_ResetEvent)(void*);
@@ -876,17 +876,17 @@ extern "C" int (__stdcall *imp_SetEvent)(void*);
 void* BSTLocklessQueue_PtrMultiProdCons_Add_Request(void*, Object2*);
 Object2* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void*);
 
-struct Object
+struct BSD3DResourceCreator
 {
     uint8_t pad0[0x38100];
     unsigned char m38100;
     uint8_t pad38101[0x101ff];
     unsigned char m48300;
     uint8_t pad48301[0x50e27];
-    void* m99128;
+    void* pEventFlagsA;
     uint8_t pad99130[0x18];
-    void* m99148;
-    void* m99150;
+    void* RequestAvailable;
+    void* RequestAdded;
     volatile __int64 m99158;
 };
 
@@ -899,7 +899,7 @@ struct Object2
     void* m18;
 };
 
-struct Object3
+struct Buffer
 {
     uint8_t pad0[0x28];
     void* m28;
@@ -907,22 +907,22 @@ struct Object3
     volatile long m44;
 };
 
-void BSD3DResourceCreator_AddUAVToCreate_Buffer(Object* apArg1, Object3* apArg2)
+void BSD3DResourceCreator_AddUAVToCreate_Buffer(BSD3DResourceCreator* apArg1, Buffer* apArg2)
 {
-    imp_WaitForSingleObject(apArg1->m99148, -1);
+    imp_WaitForSingleObject(apArg1->RequestAvailable, -1);
     Object2* result2 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apArg1->m48300);
     result2->m0 = 6;
     result2->m18 = apArg2;
     uint64_t ticket = (uint64_t)_InterlockedExchangeAdd64(&apArg1->m99158, 1);
     uint64_t nextIndex = ticket + 1;
     nextIndex &= 0xfff;
-    void** eventSlot = (void**)apArg1->m99128 + nextIndex;
+    void** eventSlot = (void**)apArg1->pEventFlagsA + nextIndex;
     imp_ResetEvent(*eventSlot);
     apArg2->m28 = eventSlot;
     _InterlockedIncrement(&apArg2->m44);
     result2->m8 = eventSlot;
     BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apArg1->m38100, result2);
-    imp_SetEvent(apArg1->m99150);
+    imp_SetEvent(apArg1->RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToCreate_Buffer
 
@@ -1016,22 +1016,22 @@ void BSD3DResourceCreator::AddSRVToCreate(BSGraphics::Texture* apTexture)
 
 // @f4 0x141d498e0
 namespace ns_BSD3DResourceCreator_AddUAVToCreate_Texture {
-struct Object;
+struct BSD3DResourceCreator;
 struct Object2;
-struct Object3;
+struct Texture;
 
-struct Object
+struct BSD3DResourceCreator
 {
     uint8_t pad0[0x38100];
     unsigned char m38100;
     uint8_t pad38101[0x101ff];
     unsigned char m48300;
     uint8_t pad48301[0x50e27];
-    void* m99128;
+    void* pEventFlagsA;
     uint8_t pad99130[0x18];
-    void* m99148;
-    void* m99150;
-    uint64_t m99158;
+    void* RequestAvailable;
+    void* RequestAdded;
+    uint64_t CurrentEventFlagIndex;
 };
 
 struct Object2
@@ -1043,12 +1043,12 @@ struct Object2
     void* m18;
 };
 
-struct Object3
+struct Texture
 {
     uint8_t pad0[0x20];
     void* m20;
     uint8_t pad28[0x8];
-    int m30;
+    int PendingRequests;
 };
 
 extern unsigned char BSGraphics_gRenderer[];
@@ -1059,23 +1059,23 @@ extern "C" __declspec(dllimport) void* __stdcall WaitForSingleObject(void*, int)
 extern "C" __declspec(dllimport) void* __stdcall ResetEvent(void*);
 extern "C" __declspec(dllimport) void __stdcall SetEvent(void*);
 
-void BSD3DResourceCreator_AddUAVToCreate_Texture(Object* apArg1, Object3* apArg2)
+void BSD3DResourceCreator_AddUAVToCreate_Texture(BSD3DResourceCreator* apArg1, Texture* apArg2)
 {
     BSGraphics_Renderer_IncRef_Texture(BSGraphics_gRenderer, apArg2);
-    WaitForSingleObject(apArg1->m99148, -1);
+    WaitForSingleObject(apArg1->RequestAvailable, -1);
     Object2* request = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apArg1->m48300);
     request->m0 = 8;
     request->m18 = apArg2;
-    uint64_t index = _InterlockedExchangeAdd64((__int64*)&apArg1->m99158, 1);
+    uint64_t index = _InterlockedExchangeAdd64((__int64*)&apArg1->CurrentEventFlagIndex, 1);
     uint64_t slotIndex = (index + 1) & 0xfff;
-    void** slots = (void**)apArg1->m99128;
+    void** slots = (void**)apArg1->pEventFlagsA;
     void* event = slots[slotIndex];
     ResetEvent(event);
     apArg2->m20 = &slots[slotIndex];
-    _InterlockedIncrement((long*)&apArg2->m30);
+    _InterlockedIncrement((long*)&apArg2->PendingRequests);
     request->m8 = &slots[slotIndex];
     BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apArg1->m38100, request);
-    SetEvent(apArg1->m99150);
+    SetEvent(apArg1->RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToCreate_Texture
 
@@ -1230,10 +1230,10 @@ struct QueueEntry
     void* payload;
 };
 
-struct Queue
+struct BSD3DResourceCreator
 {
     uint8_t unk000[0x40];
-    uint32_t ownerThreadId;
+    uint32_t m_ThreadID;
     uint8_t unk044[0x380bc];
     uint8_t queue38100[0x10200];
     uint8_t unk48300[0x50e48];
@@ -1244,11 +1244,11 @@ struct Queue
 
 QueueEntry* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void* queue);
 void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void* queue, QueueEntry* entry);
-void BSD3DResourceCreator_ReleaseTextureRequested(Queue* queue, void* payload);
+void BSD3DResourceCreator_ReleaseTextureRequested(BSD3DResourceCreator* queue, void* payload);
 
-void BSD3DResourceCreator_AddTextureToRelease(Queue* queue, void* payload)
+void BSD3DResourceCreator_AddTextureToRelease(BSD3DResourceCreator* queue, void* payload)
 {
-    if (GetCurrentThreadId() != queue->ownerThreadId)
+    if (GetCurrentThreadId() != queue->m_ThreadID)
     {
         WaitForSingleObject(queue->waitHandle, 0xFFFFFFFF);
         QueueEntry* entry = BSTLocklessQueue_PtrMultiProdCons_Next_Request(queue->unk48300);
@@ -1295,7 +1295,7 @@ extern "C" void BSD3DResourceCreator_AddDeferredTextureCopyToRelease(uint8_t* se
 
 // @f4 0x141d49c90
 namespace ns_BSD3DResourceCreator_AddSRVToRelease_Buffer {
-struct Object;
+struct BSD3DResourceCreator;
 struct Result1;
 
 struct Member38100_Object
@@ -1308,13 +1308,13 @@ struct Member48300_Object
 	char data[0x50e48];
 };
 
-struct Object
+struct BSD3DResourceCreator
 {
 	char pad00[0x38100];
-	Member38100_Object k38100;
-	Member48300_Object k48300;
-	unsigned __int64 u99148;
-	unsigned __int64 u99150;
+	Member38100_Object ResourceRequestQueue_Queued;
+	Member48300_Object ResourceRequestQueue_Free;
+	unsigned __int64 RequestAvailable;
+	unsigned __int64 RequestAdded;
 };
 
 struct Result1
@@ -1331,15 +1331,15 @@ Result1* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void*);
 void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void*, Result1*);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 
-void BSD3DResourceCreator_AddSRVToRelease_Buffer(Object* apThis, unsigned __int64 auiArg1)
+void BSD3DResourceCreator_AddSRVToRelease_Buffer(BSD3DResourceCreator* apThis, unsigned __int64 auiArg1)
 {
-	WaitForSingleObject((void*)apThis->u99148, (unsigned int)auiArg1 | 0xffffffff);
-	Result1* k483002 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apThis->k48300);
+	WaitForSingleObject((void*)apThis->RequestAvailable, (unsigned int)auiArg1 | 0xffffffff);
+	Result1* k483002 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apThis->ResourceRequestQueue_Free);
 	k483002->u0 = 0xe;
 	k483002->u8 = 0;
 	k483002->u18 = auiArg1;
-	BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apThis->k38100, k483002);
-	SetEvent((void*)apThis->u99150);
+	BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apThis->ResourceRequestQueue_Queued, k483002);
+	SetEvent((void*)apThis->RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddSRVToRelease_Buffer
 
@@ -1350,7 +1350,7 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
 
 struct JobTarget;
 
-struct GeometryJob
+struct Request
 {
     uint32_t operation;
     void* completion;
@@ -1365,37 +1365,37 @@ struct __declspec(align(128)) QueueCursor
 
 struct GeometryJobQueue
 {
-    GeometryJob* slots[8192];
+    Request* slots[8192];
     QueueCursor read;
     QueueCursor released;
     QueueCursor committed;
     QueueCursor write;
 };
 
-struct GeometryWorker
+struct BSD3DResourceCreator
 {
     uint8_t jobPool[0x38100];
-    GeometryJobQueue pendingJobs;
-    GeometryJobQueue freeJobs;
+    GeometryJobQueue ResourceRequestQueue_Queued;
+    GeometryJobQueue ResourceRequestQueue_Free;
     uint8_t workerState[0x40c48];
-    void* availableJobs;
-    void* readyEvent;
+    void* RequestAvailable;
+    void* RequestAdded;
 
     int BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget* target);
 };
 
-GeometryJob* BSTLocklessQueue_PtrMultiProdCons_Next_Request(GeometryJobQueue* queue);
-void BSTLocklessQueue_PtrMultiProdCons_Add_Request(GeometryJobQueue* queue, GeometryJob* job);
+Request* BSTLocklessQueue_PtrMultiProdCons_Next_Request(GeometryJobQueue* queue);
+void BSTLocklessQueue_PtrMultiProdCons_Add_Request(GeometryJobQueue* queue, Request* job);
 
-int GeometryWorker::BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget* target)
+int BSD3DResourceCreator::BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget* target)
 {
-    WaitForSingleObject(availableJobs, 0xffffffffUL);
-    GeometryJob* job = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&freeJobs);
+    WaitForSingleObject(RequestAvailable, 0xffffffffUL);
+    Request* job = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&ResourceRequestQueue_Free);
     job->operation = 15;
     job->completion = 0;
     job->target = target;
-    BSTLocklessQueue_PtrMultiProdCons_Add_Request(&pendingJobs, job);
-    return SetEvent(readyEvent);
+    BSTLocklessQueue_PtrMultiProdCons_Add_Request(&ResourceRequestQueue_Queued, job);
+    return SetEvent(RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToRelease_Buffer
 
@@ -1408,30 +1408,30 @@ extern "C" void BSGraphics_Renderer_IncRef_Texture(void* self, void* param);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void* self, void* param);
 extern "C" void* BSGraphics_gRenderer;
 
-struct BSD3DResourceCreator_AddSRVToRelease_Texture_Struct {
+struct BSD3DResourceCreator {
     uint8_t unk00000[0x38100];
     uint8_t unk38100[0x10200];
     uint8_t unk48300[0x50E48];
-    void* unk99148;
-    void* unk99150;
+    void* RequestAvailable;
+    void* RequestAdded;
 };
 
-extern "C" void BSD3DResourceCreator_AddSRVToRelease_Texture(BSD3DResourceCreator_AddSRVToRelease_Texture_Struct* self, void* param)
+extern "C" void BSD3DResourceCreator_AddSRVToRelease_Texture(BSD3DResourceCreator* self, void* param)
 {
-    WaitForSingleObject(self->unk99148, 0xFFFFFFFF);
+    WaitForSingleObject(self->RequestAvailable, 0xFFFFFFFF);
     uint8_t* p = reinterpret_cast<uint8_t*>(BSTLocklessQueue_PtrMultiProdCons_Next_Request(reinterpret_cast<uint8_t*>(self) + 0x48300));
     *reinterpret_cast<uint32_t*>(p) = 0x10;
     *reinterpret_cast<uint64_t*>(p + 8) = 0;
     *reinterpret_cast<uint64_t*>(p + 0x18) = reinterpret_cast<uint64_t>(param);
     BSGraphics_Renderer_IncRef_Texture(&BSGraphics_gRenderer, param);
     BSTLocklessQueue_PtrMultiProdCons_Add_Request(reinterpret_cast<uint8_t*>(self) + 0x38100, p);
-    SetEvent(self->unk99150);
+    SetEvent(self->RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddSRVToRelease_Texture
 
 // @f4 0x141d49e00
 namespace ns_BSD3DResourceCreator_AddUAVToRelease_Texture {
-struct Object;
+struct BSD3DResourceCreator;
 struct Result1;
 
 struct Member38100_Object
@@ -1444,13 +1444,13 @@ struct Member48300_Object
 	char data[0x50e48];
 };
 
-struct Object
+struct BSD3DResourceCreator
 {
 	char pad00[0x38100];
-	Member38100_Object k38100;
-	Member48300_Object k48300;
-	unsigned __int64 u99148;
-	unsigned __int64 u99150;
+	Member38100_Object ResourceRequestQueue_Queued;
+	Member48300_Object ResourceRequestQueue_Free;
+	unsigned __int64 RequestAvailable;
+	unsigned __int64 RequestAdded;
 };
 
 struct Result1
@@ -1469,16 +1469,16 @@ void BSGraphics_Renderer_IncRef_Texture(void*, unsigned __int64);
 void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void*, Result1*);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 
-void BSD3DResourceCreator_AddUAVToRelease_Texture(Object* apThis, unsigned __int64 auiArg1)
+void BSD3DResourceCreator_AddUAVToRelease_Texture(BSD3DResourceCreator* apThis, unsigned __int64 auiArg1)
 {
-	WaitForSingleObject((void*)apThis->u99148, (unsigned int)auiArg1 | 0xffffffff);
-	Result1* k483002 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apThis->k48300);
+	WaitForSingleObject((void*)apThis->RequestAvailable, (unsigned int)auiArg1 | 0xffffffff);
+	Result1* k483002 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apThis->ResourceRequestQueue_Free);
 	k483002->u0 = 0x11;
 	k483002->u8 = 0;
 	k483002->u18 = auiArg1;
 	BSGraphics_Renderer_IncRef_Texture(BSGraphics_gRenderer, auiArg1);
-	BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apThis->k38100, k483002);
-	SetEvent((void*)apThis->u99150);
+	BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apThis->ResourceRequestQueue_Queued, k483002);
+	SetEvent((void*)apThis->RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToRelease_Texture
 
@@ -1493,7 +1493,7 @@ namespace BSGraphics
     class Buffer;
 }
 
-struct SpinLockField
+struct BSNonReentrantSpinLock
 {
     volatile long value;
 };
@@ -1505,7 +1505,7 @@ public:
     BSGraphics::Buffer* pIssueCopyHead;
     BSGraphics::Buffer** ppIssueCopyTail;
     uint8_t pad99140[0x20];
-    SpinLockField IssueCopyLock;
+    BSNonReentrantSpinLock IssueCopyLock;
 
     void FrameUpdate(ID3D11DeviceContext* apContext);
 
@@ -1517,7 +1517,7 @@ private:
 // src: PC_PDB_2019 0x141d49e90
 void BSD3DResourceCreator::FrameUpdate(ID3D11DeviceContext* apContext)
 {
-    SpinLockField* lock = &IssueCopyLock;
+    BSNonReentrantSpinLock* lock = &IssueCopyLock;
     uint32_t spins = 0;
     while (_InterlockedCompareExchange(&lock->value, 1, 0) != 0)
     {
@@ -1551,22 +1551,22 @@ void BSD3DResourceCreator::FrameUpdate(ID3D11DeviceContext* apContext)
 
 // @f4 0x141d49f40
 namespace ns_BSD3DResourceCreator_Flush {
-struct Queue
+struct BSD3DResourceCreator
 {
     uint8_t pad00[0x99130];
-    void* head;                 // 0x99130
-    void** owner;               // 0x99138
+    void* pIssueCopyHead;                 // 0x99130
+    void** ppIssueCopyTail;               // 0x99138
     uint8_t pad99140[0x99160 - 0x99140];
     volatile long lock;         // 0x99160
 
     void BSD3DResourceCreator_Flush(void* arg);
 };
 
-void BSD3DResourceCreator_FlushCommands(Queue* queue, void* item, void* arg);
+void BSD3DResourceCreator_FlushCommands(BSD3DResourceCreator* queue, void* item, void* arg);
 
-void Queue::BSD3DResourceCreator_Flush(void* arg)
+void BSD3DResourceCreator::BSD3DResourceCreator_Flush(void* arg)
 {
-    void** slot = &head;
+    void** slot = &pIssueCopyHead;
     if (*slot)
     {
         bool locked = _InterlockedCompareExchange(&lock, 1, 0) == 0;
@@ -1574,7 +1574,7 @@ void Queue::BSD3DResourceCreator_Flush(void* arg)
         {
             _mm_mfence();
             void* item = *slot;
-            owner = slot;
+            ppIssueCopyTail = slot;
             *slot = 0;
             _mm_mfence();
             _InterlockedExchange(&lock, 0);
@@ -2652,7 +2652,7 @@ struct ID3D11Device {
     virtual long CreateUnorderedAccessView(ID3D11Buffer* pResource, const D3D11_UNORDERED_ACCESS_VIEW_DESC* pDesc, ID3D11UnorderedAccessView** ppUAView) = 0;
 };
 
-struct ComputeBuffer {
+struct StructuredBuffer {
     ID3D11Buffer* d3dBuffer;
     ID3D11ShaderResourceView* srv;
     ID3D11UnorderedAccessView* uav;
@@ -2664,7 +2664,7 @@ struct ComputeBuffer {
 };
 
 struct CreateComputeBufferData {
-    ComputeBuffer* buffer;
+    StructuredBuffer* buffer;
     void* initialData;
     uint32_t elementSize;
     uint32_t elementCount;
@@ -2680,7 +2680,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint8_t BSGraphics_gRenderer;
 
 extern void MemoryManager_UpdateInitState(MemoryManager* mgr, uint32_t* state);
-extern void BSGraphics_Renderer_DecRef_StructuredBuffer(void* mgr, ComputeBuffer* buffer);
+extern void BSGraphics_Renderer_DecRef_StructuredBuffer(void* mgr, StructuredBuffer* buffer);
 
 static ID3D11Device* GetD3DDevice() {
     while (BSGraphics_PresentBarrier != 0) {
@@ -2701,7 +2701,7 @@ namespace BSGraphics {
 // Creates a D3D11 structured buffer, optional UAV, SRV, and optional staging buffer, then frees initial data and
 // releases the creation reference.  // src: reasoned name
 void CreateStructuredBuffer(void*, CreateComputeBufferData* request) {
-    ComputeBuffer* buffer = request->buffer;
+    StructuredBuffer* buffer = request->buffer;
     if (buffer->refCount > 1) {
         D3D11_BUFFER_DESC desc;
         desc.ByteWidth = request->elementCount * request->elementSize;
@@ -2883,7 +2883,7 @@ void BSD3DResourceCreator::CreateDeferredTextureCopyRequested(BSGraphics::Deferr
 // @f4 0x141d4ac20
 namespace ns_BSD3DResourceCreator_CreateSRVRequested_Buffer {
 // The argument object is a reference-counted task descriptor.
-struct ArgDesc {
+struct Buffer {
     void* ptr00;
     void* ptr08;
     void* ptr10;
@@ -2927,7 +2927,7 @@ extern "C" volatile uint32_t BSGraphics_PresentBarrier;
 extern "C" TaskSink* pDeviceProxy;
 extern "C" __declspec(dllimport) void Sleep(uint32_t milliseconds);
 
-void BSD3DResourceCreator_CreateSRVRequested(void* unused, ArgDesc* arg)
+void BSD3DResourceCreator_CreateSRVRequested(void* unused, Buffer* arg)
 {
     (void)unused;
     _InterlockedIncrement(&arg->refs3c);
@@ -3115,10 +3115,10 @@ void BSD3DResourceCreator::CreateSRVRequested(BSGraphics::Texture* apTexture)
 
 // @f4 0x141d4ae50
 namespace ns_BSD3DResourceCreator_CreateUAVRequested_Texture {
-struct Object;
+struct Texture;
 struct Object2;
 
-struct Object
+struct Texture
 {
     uint8_t pad0[0x8];
     void* m8;
@@ -3144,10 +3144,10 @@ struct Object2
 extern Object2* pDeviceProxy;
 extern volatile int BSGraphics_PresentBarrier;
 extern unsigned char BSGraphics_gRenderer[];
-void BSGraphics_Renderer_DecRef_Texture(void*, Object*);
+void BSGraphics_Renderer_DecRef_Texture(void*, Texture*);
 extern "C" __declspec(dllimport) void __stdcall Sleep(int);
 
-void BSD3DResourceCreator_CreateUAVRequested(void* apArg1, Object* apArg2)
+void BSD3DResourceCreator_CreateUAVRequested(void* apArg1, Texture* apArg2)
 {
     if (apArg2->m10 == 0 && apArg2->m34 > 1)
     {
@@ -3290,16 +3290,16 @@ struct Queue;
 
 void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(Queue* queue, Resource** resource); // queues the slot
 
-struct Owner
+struct BSD3DResourceCreator
 {
     void BSD3DResourceCreator_ReleaseImmutableConstantBufferRequested(Resource** resource);
 
     uint8_t          unk00000[0x99088];
-    Queue* queue; // 0x99088
+    Queue* ImmutableConstantBufferCache_pAlloc; // 0x99088
 };
 
 // Releases the resource once it is no longer busy, then hands the empty slot to the queue.
-void Owner::BSD3DResourceCreator_ReleaseImmutableConstantBufferRequested(Resource** resource)
+void BSD3DResourceCreator::BSD3DResourceCreator_ReleaseImmutableConstantBufferRequested(Resource** resource)
 {
     if (*resource)
     {
@@ -3310,7 +3310,7 @@ void Owner::BSD3DResourceCreator_ReleaseImmutableConstantBufferRequested(Resourc
         (*resource)->Release();
         *resource = NULL;
     }
-    BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(queue, resource);
+    BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(ImmutableConstantBufferCache_pAlloc, resource);
 }
 }   // namespace ns_BSD3DResourceCreator_ReleaseImmutableConstantBufferRequested
 
@@ -3386,25 +3386,25 @@ struct BSThreadBase
     uint64_t fields[10];
 };
 
-struct ResourceRequestItem
+struct Request
 {
     uint64_t words[11];
 };
 
 struct ResourceRequestQueueStorage
 {
-    ResourceRequestItem items[4096];
+    Request items[4096];
     uint64_t metadata[128];
 };
 
-struct EscalatedResourceItem
+struct ResourceToEscalatePriority
 {
     uint64_t words[10];
 };
 
 struct EscalatedResourceQueueStorage
 {
-    EscalatedResourceItem items[32];
+    ResourceToEscalatePriority items[32];
 };
 
 struct DeferredTextureCopyQueueStorage
@@ -3577,18 +3577,18 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern "C" volatile uint32_t BSGraphics_PresentBarrier;
 extern "C" uint8_t BSGraphics_gRenderer;
 
-struct Cls {
+struct DeferredTextureCopyInfo {
     void* unk00;
     void* unk08;
     void* unk10;
 };
 
-struct Cls_owner {
+struct BSD3DResourceCreator {
     uint8_t unk00[0x99118];
-    void* unk_99118;
+    void* DeferredTextureCopyCache_pAlloc;
 };
 
-extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(Cls_owner* self, Cls* obj)
+extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(BSD3DResourceCreator* self, DeferredTextureCopyInfo* obj)
 {
     if (obj->unk10 != nullptr) {
         while (BSGraphics_PresentBarrier != 0) {
@@ -3608,7 +3608,7 @@ extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(Cls_owner* self,
         obj->unk08 = nullptr;
     }
     BSGraphics_Renderer_DecRef_Texture(&BSGraphics_gRenderer, obj->unk00);
-    BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_40_BSGraphics(self->unk_99118, obj);
+    BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_40_BSGraphics(self->DeferredTextureCopyCache_pAlloc, obj);
 }
 }   // namespace ns_BSD3DResourceCreator_ReleaseDeferredTextureCopy
 
@@ -3730,14 +3730,14 @@ void BSD3DResourceCreator::FlushCommands(BSGraphics::Buffer* apHead, ID3D11Devic
 // @f4 0x141d4b580
 namespace ns_BSD3DResourceCreator_ProcessDeferredTextureCopies {
 struct D3DResource;
-struct Context;
+struct ID3D11DeviceContext;
 struct ContextMethods {
   void *beforeCopy[46];
-  void (*copySubresourceRegion)(Context *, D3DResource *, unsigned, unsigned,
+  void (*copySubresourceRegion)(ID3D11DeviceContext *, D3DResource *, unsigned, unsigned,
                                 unsigned, unsigned, D3DResource *, unsigned,
                                 const void *);
 };
-struct Context {
+struct ID3D11DeviceContext {
   ContextMethods *methods;
 };
 struct TextureHeader {
@@ -3772,7 +3772,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall
 WaitForSingleObject(void *, unsigned long);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
 extern unsigned iMaxNumberOfCopiesPerFrame_uValue_str;
-struct Creator {
+struct BSD3DResourceCreator {
   char initialization[0x38100];
   char queue[0x10200];
   char requestPool[0x10c00];
@@ -3791,10 +3791,10 @@ struct Creator {
     }
   } copyQueue;
   char producerState[0x1c0];
-  void *available, *signal;
+  void *available, *RequestAdded;
 };
 // src: REASONED, copy queued mip ranges before replacing a streamed texture.
-void BSD3DResourceCreator_ProcessDeferredTextureCopies(Creator *creator, Context *context) {
+void BSD3DResourceCreator_ProcessDeferredTextureCopies(BSD3DResourceCreator *creator, ID3D11DeviceContext *context) {
   CopyJob *job = creator->copyQueue.pop();
   if (!job)
     return;
@@ -3845,7 +3845,7 @@ void BSD3DResourceCreator_ProcessDeferredTextureCopies(Creator *creator, Context
     request->owner = 0;
     request->job = job;
     BSTLocklessQueue_PtrMultiProdCons_Add_Request(reinterpret_cast<JobQueue *>(creator->queue), request);
-    SetEvent(creator->signal);
+    SetEvent(creator->RequestAdded);
   } while (++done < iMaxNumberOfCopiesPerFrame_uValue_str && (job = creator->copyQueue.pop()) != 0);
 }
 }   // namespace ns_BSD3DResourceCreator_ProcessDeferredTextureCopies
@@ -3854,10 +3854,10 @@ void BSD3DResourceCreator_ProcessDeferredTextureCopies(Creator *creator, Context
 namespace ns_BSD3DResourceCreator_ReleaseSRVRequested_Buffer {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t ms);
 
-struct StandInSRV { virtual void V0(); virtual void V1(); virtual uint32_t Release(); };   // vtable +0x10
-struct StandInBuffer {
+struct ID3D11ShaderResourceView { virtual void V0(); virtual void V1(); virtual uint32_t Release(); };   // vtable +0x10
+struct Buffer {
     char pad[0x18];
-    StandInSRV* pShaderResource;
+    ID3D11ShaderResourceView* pShaderResource;
     char pad2[0x3c - 0x20];
     volatile long SRAcquire;
 };
@@ -3865,7 +3865,7 @@ struct StandInBuffer {
 extern volatile int32_t BSGraphics_PresentBarrier;
 
 // src: PC_PDB_2019 0x141d4b7e0
-void BSD3DResourceCreator_ReleaseSRVRequested_Buffer(StandInBuffer* apBuffer) {
+void BSD3DResourceCreator_ReleaseSRVRequested_Buffer(Buffer* apBuffer) {
     if (_InterlockedDecrement(&apBuffer->SRAcquire) == 0) {
         while (BSGraphics_PresentBarrier) {
             Sleep(1);
@@ -3882,7 +3882,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
 extern volatile int BSGraphics_PresentBarrier;   // set while another thread is still using the object
 
-class Object
+class ID3D11UnorderedAccessView
 {
 public:
     virtual void v00();
@@ -3890,17 +3890,17 @@ public:
     virtual void Release();
 };
 
-struct Holder
+struct Buffer
 {
     char pad00[0x20];
-    Object* object;   // 0x20
+    ID3D11UnorderedAccessView* object;   // 0x20
     char pad28[0x18];
     long refCount;              // 0x40
 
     void BSD3DResourceCreator_ReleaseUAVRequested_Buffer();
 };
 
-void Holder::BSD3DResourceCreator_ReleaseUAVRequested_Buffer()
+void Buffer::BSD3DResourceCreator_ReleaseUAVRequested_Buffer()
 {
     if (_InterlockedDecrement(&refCount) == 0)
     {
@@ -3917,11 +3917,11 @@ namespace ns_BSD3DResourceCreator_ReleaseSRVRequested_Texture {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t ms);
 extern "C" volatile int BSGraphics_PresentBarrier;
 
-struct Cls {
-    void* ptr;
+struct Texture {
+    void* pSRView;
 };
 
-extern "C" void BSD3DResourceCreator_ReleaseSRVRequested_Texture(Cls* self)
+extern "C" void BSD3DResourceCreator_ReleaseSRVRequested_Texture(Texture* self)
 {
     int val = BSGraphics_PresentBarrier;
     if (val != 0) {
@@ -3930,10 +3930,10 @@ extern "C" void BSD3DResourceCreator_ReleaseSRVRequested_Texture(Cls* self)
             val = BSGraphics_PresentBarrier;
         } while (val != 0);
     }
-    void* p = self->ptr;
+    void* p = self->pSRView;
     void** vtbl = *reinterpret_cast<void***>(p);
     reinterpret_cast<void(*)(void*)>(vtbl[2])(p);
-    self->ptr = nullptr;
+    self->pSRView = nullptr;
 }
 }   // namespace ns_BSD3DResourceCreator_ReleaseSRVRequested_Texture
 
@@ -3943,23 +3943,23 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 
 extern volatile int32_t BSGraphics_PresentBarrier; // busy flag
 
-struct Job
+struct ID3D11UnorderedAccessView
 {
     virtual void unk00();
     virtual void unk01();
     virtual void Release(); // slot 2
 };
 
-struct Object
+struct Texture
 {
     void BSD3DResourceCreator_ReleaseUAVRequested_Texture();
 
     uint8_t        unk00[0x10];
-    Job* job; // 0x10
+    ID3D11UnorderedAccessView* job; // 0x10
 };
 
 // Waits until the system is idle, then releases the job.
-void Object::BSD3DResourceCreator_ReleaseUAVRequested_Texture()
+void Texture::BSD3DResourceCreator_ReleaseUAVRequested_Texture()
 {
     while (BSGraphics_PresentBarrier)
     {
@@ -4070,15 +4070,15 @@ namespace ns_BSD3DResourceCreator_AddRequestToObject {
 typedef void* EventHandle;
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(EventHandle event);
 
-struct EventPool
+struct BSD3DResourceCreator
 {
     unsigned char poolStorage[0x99128];
-    EventHandle* events;
+    EventHandle* pEventFlagsA;
     uintptr_t queueState[5];
-    __int64 reservation;
+    __int64 CurrentEventFlagIndex;
 };
 
-struct EventRequest
+struct ImmutableConstantBuffer
 {
     void* requestOwner;
     void* completionContext;
@@ -4086,10 +4086,10 @@ struct EventRequest
     long pendingCount;
 };
 
-void BSD3DResourceCreator_AddRequestToObject(EventPool* pool, EventRequest* request)
+void BSD3DResourceCreator_AddRequestToObject(BSD3DResourceCreator* pool, ImmutableConstantBuffer* request)
 {
-    const __int64 reservation = _InterlockedIncrement64(&pool->reservation);
-    EventHandle* event = pool->events + (static_cast<uint32_t>(reservation) & 0xfff);
+    const __int64 reservation = _InterlockedIncrement64(&pool->CurrentEventFlagIndex);
+    EventHandle* event = pool->pEventFlagsA + (static_cast<uint32_t>(reservation) & 0xfff);
     ResetEvent(*event);
     request->event = event;
     _InterlockedIncrement(&request->pendingCount);
@@ -4127,23 +4127,23 @@ void BSD3DResourceCreator_AddRequestToObject_BSGraphics_Buffer(EventSource* obje
 namespace ns_BSD3DResourceCreator_AddRequestToObject_BSGraphics_StructuredBuffer {
 extern "C" void* imp_ResetEvent;
 
-struct Cls {
+struct BSD3DResourceCreator {
     uint8_t unk00[0x99128];
-    void** array99128;
+    void** pEventFlagsA;
     uint8_t unk99130[0x28];
     volatile long long counter99158;
 };
 
-struct Obj {
+struct StructuredBuffer {
     uint8_t unk00[0x28];
     void** ptr28;
     volatile long refCount30;
 };
 
-extern "C" void BSD3DResourceCreator_AddRequestToObject_BSGraphics_StructuredBuffer(Cls* self, Obj* obj)
+extern "C" void BSD3DResourceCreator_AddRequestToObject_BSGraphics_StructuredBuffer(BSD3DResourceCreator* self, StructuredBuffer* obj)
 {
     uint64_t idx = _InterlockedExchangeAdd64(&self->counter99158, 1);
-    void** array = self->array99128;
+    void** array = self->pEventFlagsA;
     idx = (idx + 1) & 0xFFF;
     void** slot = array + idx;
     void* handle = *slot;
@@ -4619,41 +4619,41 @@ bool FixupTaggedRBDeleteRight(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNod
 
 // @f4 0x141d4c350
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_LeftRight {
-struct Node
+struct StoreBlock
 {
-    Node* unk00;
-    Node* unk08;
+    StoreBlock* unk00;
+    StoreBlock* unk08;
     uint64_t unk10;
     uintptr_t link;
 };
 
-static inline bool invertedBit(Node* node)
+static inline bool invertedBit(StoreBlock* node)
 {
     uint8_t bits = (uint8_t)node->link;
     uint8_t inverted = (uint8_t)~bits;
     return (inverted & 1) != 0;
 }
 
-static inline Node* parentOf(Node* node)
+static inline StoreBlock* parentOf(StoreBlock* node)
 {
-    return (Node*)(node->link & ~(uintptr_t)1);
+    return (StoreBlock*)(node->link & ~(uintptr_t)1);
 }
 
-static inline void setParent(Node* node, Node* parent)
+static inline void setParent(StoreBlock* node, StoreBlock* parent)
 {
     node->link = (node->link & 1) | (uintptr_t)parent;
 }
 
 // src: PC_PDB_2019 0x141d4c350
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_LeftRight(Node** root, Node** a, Node** b, Node* node)
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_LeftRight(StoreBlock** root, StoreBlock** a, StoreBlock** b, StoreBlock* node)
 {
-    Node* right = node->unk08;
+    StoreBlock* right = node->unk08;
     if (right != 0 && invertedBit(right))
     {
-        Node* first = *b;
+        StoreBlock* first = *b;
         first->link |= 1;
         right->link |= 1;
-        Node* p = parentOf(node);
+        StoreBlock* p = parentOf(node);
         *b = p;
         if (p == 0)
             return true;
@@ -4662,15 +4662,15 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_LeftRigh
         return (*b)->link & 1;
     }
 
-    Node* cur = *b;
-    Node* next = cur->unk08;
+    StoreBlock* cur = *b;
+    StoreBlock* next = cur->unk08;
     if (*a == next)
     {
-        Node* carry = next->unk00;
+        StoreBlock* carry = next->unk00;
         uintptr_t bits = cur->link;
         next->unk00 = cur;
         setParent(cur, next);
-        Node* p = (Node*)(bits & ~(uintptr_t)1);
+        StoreBlock* p = (StoreBlock*)(bits & ~(uintptr_t)1);
         cur->unk08 = carry;
         if (carry != 0)
             setParent(carry, cur);
@@ -4681,20 +4681,20 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_LeftRigh
         else
             p->unk08 = next;
         setParent(next, p);
-        Node* oldA = *a;
-        Node* oldB = *b;
+        StoreBlock* oldA = *a;
+        StoreBlock* oldB = *b;
         *b = oldA;
         *a = oldB;
     }
 
-    Node* last = *b;
+    StoreBlock* last = *b;
     last->link |= 1;
     uintptr_t pv = node->link & ~(uintptr_t)1;
     (&node->link)[0] = pv;
-    Node* left = (&node->unk00)[0];
-    Node* p = (Node*)(pv & ~(uintptr_t)1);
-    Node* pAgain = (Node*)((&node->link)[0] & ~(uintptr_t)1);
-    Node* inner = left->unk08;
+    StoreBlock* left = (&node->unk00)[0];
+    StoreBlock* p = (StoreBlock*)(pv & ~(uintptr_t)1);
+    StoreBlock* pAgain = (StoreBlock*)((&node->link)[0] & ~(uintptr_t)1);
+    StoreBlock* inner = left->unk08;
     left->unk08 = node;
     setParent(node, left);
     node->unk00 = inner;
@@ -4720,17 +4720,17 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_LeftRigh
 
 // @f4 0x141d4c490
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_LeftRight {
-struct RbNode {
+struct StoreBlock {
     void* m_f00;            // 0x00
     void* m_f08;            // 0x08
     void* m_f10;            // 0x10
     void* m_f18;            // 0x18
-    RbNode* m_left;         // 0x20
-    RbNode* m_right;         // 0x28
+    StoreBlock* m_left;         // 0x20
+    StoreBlock* m_right;         // 0x28
     void* m_f30;            // 0x30
     union {
         unsigned __int64 m_parentColor;  // 0x38, parent pointer | colour
-        RbNode* m_parent;
+        StoreBlock* m_parent;
         unsigned char m_colorByte;
         struct {
             unsigned char m_color : 1;
@@ -4739,15 +4739,15 @@ struct RbNode {
 };
 
 struct RbTree {
-    RbNode* m_root;         // 0x00
+    StoreBlock* m_root;         // 0x00
 };
 
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* uncle = node->m_right;
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_LeftRight(RbTree* self, StoreBlock** a, StoreBlock** b, StoreBlock* node) {
+    StoreBlock* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
         (*b)->m_parentColor |= 1;
         uncle->m_parentColor |= 1;
-        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
+        StoreBlock* grand = (StoreBlock*)(node->m_parentColor & ~(unsigned __int64)1);
         *b = grand;
         if (grand == 0)
             return true;
@@ -4756,10 +4756,10 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_LeftRigh
         return (*b)->m_color;
     }
 
-    RbNode* n = *b;
+    StoreBlock* n = *b;
     if (*a == n->m_right) {
-        RbNode* y = n->m_right;
-        RbNode* middle = y->m_left;
+        StoreBlock* y = n->m_right;
+        StoreBlock* middle = y->m_left;
         unsigned __int64 parent = n->m_parentColor;
         y->m_left = n;
         n->m_parentColor &= 1;
@@ -4772,23 +4772,23 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_LeftRigh
         }
         if (parent == 0)
             self->m_root = y;
-        else if (((RbNode*)parent)->m_left == n)
-            ((RbNode*)parent)->m_left = y;
+        else if (((StoreBlock*)parent)->m_left == n)
+            ((StoreBlock*)parent)->m_left = y;
         else
-            ((RbNode*)parent)->m_right = y;
+            ((StoreBlock*)parent)->m_right = y;
         y->m_parentColor &= 1;
         y->m_parentColor |= parent;
-        RbNode* oldA = *a;
-        RbNode* oldB = *b;
+        StoreBlock* oldA = *a;
+        StoreBlock* oldB = *b;
         *b = oldA;
         *a = oldB;
     }
 
-    RbNode* top = *b;
+    StoreBlock* top = *b;
     top->m_parentColor |= 1;
     node->m_parentColor &= ~(unsigned __int64)1;
-    RbNode* l = node->m_left;
-    RbNode* lr = l->m_right;
+    StoreBlock* l = node->m_left;
+    StoreBlock* lr = l->m_right;
     unsigned __int64 parent2 = node->m_parentColor;
     l->m_right = node;
     node->m_parentColor &= 1;
@@ -4801,23 +4801,23 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_LeftRigh
     }
     if (parent2 == 0)
         self->m_root = l;
-    else if (((RbNode*)parent2)->m_right == node)
-        ((RbNode*)parent2)->m_right = l;
+    else if (((StoreBlock*)parent2)->m_right == node)
+        ((StoreBlock*)parent2)->m_right = l;
     else
-        ((RbNode*)parent2)->m_left = l;
+        ((StoreBlock*)parent2)->m_left = l;
     l->m_parentColor &= 1;
-    l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
+    l->m_parentColor |= (unsigned __int64)(StoreBlock*)parent2;
     return true;
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_LeftRight
 
 // @f4 0x141d4c5d0
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_RightLeft {
-struct Node
+struct StoreBlock
 {
-    Node* left;
-    Node* right;
-    uint64_t unk10;
+    StoreBlock* Addr_pLeft;
+    StoreBlock* Addr_pRight;
+    uint64_t Addr_ppRoot;
     union
     {
         uintptr_t parent;
@@ -4825,22 +4825,22 @@ struct Node
     };
 };
 
-static inline void SetParent(Node* node, Node* parent)
+static inline void SetParent(StoreBlock* node, StoreBlock* parent)
 {
     node->parent &= 1;
     node->parent |= (uintptr_t)parent;
 }
 
 // src: PC_PDB_2019 0x141d4c5d0
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_RightLeft(Node** result, Node** second, Node** root, Node* node)
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_RightLeft(StoreBlock** result, StoreBlock** second, StoreBlock** root, StoreBlock* node)
 {
-    Node* left = node->left;
+    StoreBlock* left = node->Addr_pLeft;
     if (left != 0 && ((uint8_t)~left->flag & 1))
     {
         (*root)->parent |= 1;
         left->parent |= 1;
         uintptr_t parentBits = node->parent & ~(uintptr_t)1;
-        *root = (Node*)parentBits;
+        *root = (StoreBlock*)parentBits;
         if (parentBits == 0)
             return true;
         *second = node;
@@ -4848,29 +4848,29 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_RightLef
         return (*root)->parent & 1;
     }
 
-    Node* currentRoot = *root;
-    Node* rootLeft = currentRoot->left;
+    StoreBlock* currentRoot = *root;
+    StoreBlock* rootLeft = currentRoot->Addr_pLeft;
     if (*second == rootLeft)
     {
-        Node* pivot = rootLeft;
-        Node* pivotNext = pivot->right;
+        StoreBlock* pivot = rootLeft;
+        StoreBlock* pivotNext = pivot->Addr_pRight;
         uintptr_t oldParent = currentRoot->parent;
-        pivot->right = currentRoot;
+        pivot->Addr_pRight = currentRoot;
         SetParent(currentRoot, pivot);
         oldParent &= ~(uintptr_t)1;
-        currentRoot->left = pivotNext;
+        currentRoot->Addr_pLeft = pivotNext;
         if (pivotNext != 0)
             SetParent(pivotNext, currentRoot);
         if (oldParent == 0)
             *result = pivot;
-        else if (((Node*)oldParent)->right == currentRoot)
-            ((Node*)oldParent)->right = pivot;
+        else if (((StoreBlock*)oldParent)->Addr_pRight == currentRoot)
+            ((StoreBlock*)oldParent)->Addr_pRight = pivot;
         else
-            ((Node*)oldParent)->left = pivot;
-        SetParent(pivot, (Node*)oldParent);
+            ((StoreBlock*)oldParent)->Addr_pLeft = pivot;
+        SetParent(pivot, (StoreBlock*)oldParent);
 
-        Node* savedSecond = *second;
-        Node* savedRoot = *root;
+        StoreBlock* savedSecond = *second;
+        StoreBlock* savedRoot = *root;
         *root = savedSecond;
         *second = savedRoot;
     }
@@ -4878,13 +4878,13 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_RightLef
     (*root)->parent |= 1;
     uintptr_t pv = node->parent & ~(uintptr_t)1;
     (&node->parent)[0] = pv;
-    Node* child = (&node->right)[0];
+    StoreBlock* child = (&node->Addr_pRight)[0];
     uintptr_t parentBits = pv & ~(uintptr_t)1;
-    Node* parentAgain = (Node*)((&node->parent)[0] & ~(uintptr_t)1);
-    Node* childLeft = child->left;
-    child->left = node;
+    StoreBlock* parentAgain = (StoreBlock*)((&node->parent)[0] & ~(uintptr_t)1);
+    StoreBlock* childLeft = child->Addr_pLeft;
+    child->Addr_pLeft = node;
     SetParent(node, child);
-    node->right = childLeft;
+    node->Addr_pRight = childLeft;
     if (childLeft != 0)
         SetParent(childLeft, node);
 
@@ -4894,31 +4894,31 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_RightLef
         SetParent(child, parentAgain);
         return true;
     }
-    if (((Node*)parentBits)->left == node)
+    if (((StoreBlock*)parentBits)->Addr_pLeft == node)
     {
-        ((Node*)parentBits)->left = child;
-        SetParent(child, (Node*)parentBits);
+        ((StoreBlock*)parentBits)->Addr_pLeft = child;
+        SetParent(child, (StoreBlock*)parentBits);
         return true;
     }
-    ((Node*)parentBits)->right = child;
-    SetParent(child, (Node*)parentBits);
+    ((StoreBlock*)parentBits)->Addr_pRight = child;
+    SetParent(child, (StoreBlock*)parentBits);
     return true;
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_AddrAccess_RightLeft
 
 // @f4 0x141d4c710
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLeft {
-struct RbNode {
+struct StoreBlock {
     void* m_f00;            // 0x00
     void* m_f08;            // 0x08
     void* m_f10;            // 0x10
     void* m_f18;            // 0x18
-    RbNode* m_left;         // 0x20
-    RbNode* m_right;         // 0x28
+    StoreBlock* m_left;         // 0x20
+    StoreBlock* m_right;         // 0x28
     void* m_f30;            // 0x30
     union {
         unsigned __int64 m_parentColor;  // 0x38, parent pointer | colour
-        RbNode* m_parent;
+        StoreBlock* m_parent;
         unsigned char m_colorByte;
         struct {
             unsigned char m_color : 1;
@@ -4927,15 +4927,15 @@ struct RbNode {
 };
 
 struct RbTree {
-    RbNode* m_root;         // 0x00
+    StoreBlock* m_root;         // 0x00
 };
 
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLeft(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* uncle = node->m_left;
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLeft(RbTree* self, StoreBlock** a, StoreBlock** b, StoreBlock* node) {
+    StoreBlock* uncle = node->m_left;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
         (*b)->m_parentColor |= 1;
         uncle->m_parentColor |= 1;
-        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
+        StoreBlock* grand = (StoreBlock*)(node->m_parentColor & ~(unsigned __int64)1);
         *b = grand;
         if (grand == 0)
             return true;
@@ -4944,10 +4944,10 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLef
         return (*b)->m_color;
     }
 
-    RbNode* n = *b;
+    StoreBlock* n = *b;
     if (*a == n->m_left) {
-        RbNode* y = n->m_left;
-        RbNode* middle = y->m_right;
+        StoreBlock* y = n->m_left;
+        StoreBlock* middle = y->m_right;
         unsigned __int64 parent = n->m_parentColor;
         y->m_right = n;
         n->m_parentColor &= 1;
@@ -4960,23 +4960,23 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLef
         }
         if (parent == 0)
             self->m_root = y;
-        else if (((RbNode*)parent)->m_right == n)
-            ((RbNode*)parent)->m_right = y;
+        else if (((StoreBlock*)parent)->m_right == n)
+            ((StoreBlock*)parent)->m_right = y;
         else
-            ((RbNode*)parent)->m_left = y;
+            ((StoreBlock*)parent)->m_left = y;
         y->m_parentColor &= 1;
         y->m_parentColor |= parent;
-        RbNode* oldA = *a;
-        RbNode* oldB = *b;
+        StoreBlock* oldA = *a;
+        StoreBlock* oldB = *b;
         *b = oldA;
         *a = oldB;
     }
 
-    RbNode* top = *b;
+    StoreBlock* top = *b;
     top->m_parentColor |= 1;
     node->m_parentColor &= ~(unsigned __int64)1;
-    RbNode* l = node->m_right;
-    RbNode* lr = l->m_left;
+    StoreBlock* l = node->m_right;
+    StoreBlock* lr = l->m_left;
     unsigned __int64 parent2 = node->m_parentColor;
     l->m_left = node;
     node->m_parentColor &= 1;
@@ -4989,12 +4989,12 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLef
     }
     if (parent2 == 0)
         self->m_root = l;
-    else if (((RbNode*)parent2)->m_left == node)
-        ((RbNode*)parent2)->m_left = l;
+    else if (((StoreBlock*)parent2)->m_left == node)
+        ((StoreBlock*)parent2)->m_left = l;
     else
-        ((RbNode*)parent2)->m_right = l;
+        ((StoreBlock*)parent2)->m_right = l;
     l->m_parentColor &= 1;
-    l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
+    l->m_parentColor |= (unsigned __int64)(StoreBlock*)parent2;
     return true;
 }
 }   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_StoreBlock_uint_FreeAccess_RightLeft
@@ -5364,11 +5364,11 @@ struct SmallBlockUserPoolBase
 };
 
 // BSNonReentrantSpinLock: one 32-bit lock word.
-struct NonReentrantSpinLockWord
+struct BSNonReentrantSpinLock
 {
-	uint32_t m_lock;              // 00
+	uint32_t uiLock;              // 00
 
-	NonReentrantSpinLockWord& operator=(uint32_t a_value) { m_lock = a_value; return *this; }
+	BSNonReentrantSpinLock& operator=(uint32_t a_value) { uiLock = a_value; return *this; }
 };
 
 void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(SmallBlockUserPoolBase* a_pool, void* a_owner, uint32_t a_elementSize, uint32_t a_flags);
@@ -5376,7 +5376,7 @@ void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(SmallBlockUserPoolBase* a_pool,
 // TLockingUserPool<0x40, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>: the pool with its lock.
 struct LockingUserPool : SmallBlockUserPoolBase
 {
-	NonReentrantSpinLockWord m_lock;  // 38
+	BSNonReentrantSpinLock m_lock;  // 38
 
 	LockingUserPool* BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_64_BSGraphics(void* a_owner, uint32_t a_flags);
 };
@@ -5411,11 +5411,11 @@ struct SmallBlockUserPoolBase
 };
 
 // BSNonReentrantSpinLock: one 32-bit lock word.
-struct NonReentrantSpinLockWord
+struct BSNonReentrantSpinLock
 {
-	uint32_t m_lock;              // 00
+	uint32_t uiLock;              // 00
 
-	NonReentrantSpinLockWord& operator=(uint32_t a_value) { m_lock = a_value; return *this; }
+	BSNonReentrantSpinLock& operator=(uint32_t a_value) { uiLock = a_value; return *this; }
 };
 
 void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(SmallBlockUserPoolBase* a_pool, void* a_owner, uint32_t a_elementSize, uint32_t a_flags);
@@ -5423,7 +5423,7 @@ void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(SmallBlockUserPoolBase* a_pool,
 // TLockingUserPool<0x50, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>: the pool with its lock.
 struct LockingUserPool : SmallBlockUserPoolBase
 {
-	NonReentrantSpinLockWord m_lock;  // 38
+	BSNonReentrantSpinLock m_lock;  // 38
 
 	LockingUserPool* BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_80_BSGraphics(void* a_owner, uint32_t a_flags);
 };
@@ -5458,11 +5458,11 @@ struct SmallBlockUserPoolBase
 };
 
 // BSNonReentrantSpinLock: one 32-bit lock word.
-struct NonReentrantSpinLockWord
+struct BSNonReentrantSpinLock
 {
-	uint32_t m_lock;              // 00
+	uint32_t uiLock;              // 00
 
-	NonReentrantSpinLockWord& operator=(uint32_t a_value) { m_lock = a_value; return *this; }
+	BSNonReentrantSpinLock& operator=(uint32_t a_value) { uiLock = a_value; return *this; }
 };
 
 void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(SmallBlockUserPoolBase* a_pool, void* a_owner, uint32_t a_elementSize, uint32_t a_flags);
@@ -5470,7 +5470,7 @@ void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(SmallBlockUserPoolBase* a_pool,
 // TLockingUserPool<0x58, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>: the pool with its lock.
 struct LockingUserPool : SmallBlockUserPoolBase
 {
-	NonReentrantSpinLockWord m_lock;  // 38
+	BSNonReentrantSpinLock m_lock;  // 38
 
 	LockingUserPool* BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_88_BSGraphics(void* a_owner, uint32_t a_flags);
 };
@@ -5708,7 +5708,7 @@ void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* initFence); // M
 void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(void* self, void* allocator, unsigned int blockSize, unsigned int totalBlocks); // BSSmallBlockAllocatorUtil::UserPoolBase::UserPoolBase // src: PDB 1.10.155
 
 
-struct BSSmallBlockAllocatorUtil_Pool {
+struct Pool {
     void* pPageList;
     void* pCurrAlloc;
     unsigned int TotalFreeBlocks;
@@ -5719,7 +5719,7 @@ struct BSSmallBlockAllocatorUtil_Pool {
 
 struct BSSmallBlockAllocatorUtil_UserPoolBase {
     const void* __vftable;
-    BSSmallBlockAllocatorUtil_Pool MyPool;
+    Pool MyPool;
     void* pOwner;
     unsigned int InitialReserve;
     unsigned int BatchModeEnableCount;
@@ -5784,14 +5784,14 @@ void BSD3DResourceCreator_BufferAllocator_dtor(BSD3DResourceCreator::BufferAlloc
 
 // @f4 0x141d4d360
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_dtor {
-struct TreeNode {
-    TreeNode* left;
-    TreeNode* right;
+struct StoreBlock {
+    StoreBlock* Addr_pLeft;
+    StoreBlock* Addr_pRight;
     uint64_t unk10;
     uint64_t parent;
 };
 
-struct Container {
+struct D3DBufferHeap {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -5827,34 +5827,34 @@ struct Container {
     uint64_t unk100;
     uint64_t unk108;
     uint64_t unk110;
-    TreeNode* root;
+    StoreBlock* root;
     uint64_t unk120;
 };
 
-void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_RemoveFreeBlock(Container*, TreeNode*);
-void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Remove(TreeNode*);
-void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics(uint64_t, TreeNode*);
+void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_RemoveFreeBlock(D3DBufferHeap*, StoreBlock*);
+void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Remove(StoreBlock*);
+void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics(uint64_t, StoreBlock*);
 
-void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_dtor(Container* self)
+void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_dtor(D3DBufferHeap* self)
 {
-    TreeNode* node = self->root;
+    StoreBlock* node = self->root;
     if (node != nullptr)
     {
         do
         {
-            TreeNode* next = nullptr;
-            TreeNode* cur = node;
+            StoreBlock* next = nullptr;
+            StoreBlock* cur = node;
             if (cur != nullptr)
             {
-                TreeNode* left = cur->left;
+                StoreBlock* left = cur->Addr_pLeft;
                 if (left != nullptr)
                 {
                     next = left;
-                    TreeNode* r = left->right;
+                    StoreBlock* r = left->Addr_pRight;
                     while (r != nullptr)
                     {
                         next = r;
-                        r = r->right;
+                        r = r->Addr_pRight;
                     }
                 }
                 else
@@ -5862,13 +5862,13 @@ void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_dtor(Container* self)
                     uint64_t p = cur->parent & ~(uint64_t)1;
                     while (p != 0 && next == nullptr)
                     {
-                        if (*(TreeNode**)(p + 8) == cur)
+                        if (*(StoreBlock**)(p + 8) == cur)
                         {
-                            next = (TreeNode*)p;
+                            next = (StoreBlock*)p;
                         }
                         else
                         {
-                            cur = (TreeNode*)p;
+                            cur = (StoreBlock*)p;
                             p = *(uint64_t*)(p + 0x18) & ~(uint64_t)1;
                         }
                     }
@@ -5880,17 +5880,17 @@ void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_dtor(Container* self)
 
             if (node == self->root)
             {
-                TreeNode* replacement = nullptr;
-                TreeNode* cur2 = node;
-                TreeNode* left = cur2->left;
+                StoreBlock* replacement = nullptr;
+                StoreBlock* cur2 = node;
+                StoreBlock* left = cur2->Addr_pLeft;
                 if (left != nullptr)
                 {
                     replacement = left;
-                    TreeNode* r = left->right;
+                    StoreBlock* r = left->Addr_pRight;
                     while (r != nullptr)
                     {
                         replacement = r;
-                        r = r->right;
+                        r = r->Addr_pRight;
                     }
                 }
                 else
@@ -5898,13 +5898,13 @@ void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_dtor(Container* self)
                     uint64_t p = cur2->parent & ~(uint64_t)1;
                     while (p != 0 && replacement == nullptr)
                     {
-                        if (*(TreeNode**)(p + 8) == cur2)
+                        if (*(StoreBlock**)(p + 8) == cur2)
                         {
-                            replacement = (TreeNode*)p;
+                            replacement = (StoreBlock*)p;
                         }
                         else
                         {
-                            cur2 = (TreeNode*)p;
+                            cur2 = (StoreBlock*)p;
                             p = *(uint64_t*)(p + 0x18) & ~(uint64_t)1;
                         }
                     }
@@ -6058,13 +6058,13 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* handle;
+struct BSEventFlag {
+    void* hEvent;
 };
 
-extern "C" Cls* BSEventFlag_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" BSEventFlag* BSEventFlag_scalar_deleting_dtor(BSEventFlag* self, uint32_t flags)
 {
-    CloseHandle(self->handle);
+    CloseHandle(self->hEvent);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7264,14 +7264,14 @@ extern "C" void* BSTIntrusiveRBTree_Iterate_AddrAccess(void* self);
 extern "C" void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Remove(void* self);
 extern "C" void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_88_BSGraphics(void* self, void* ptr);
 
-struct Cls {
+struct D3DBufferHeap {
     uint8_t unk00[0x100];
     void* ptr100;
     uint8_t unk108[0x10];
     void* ptr118;
 };
 
-extern "C" void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_DeleteActiveStoreBlock(Cls* self, void* ptr)
+extern "C" void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_DeleteActiveStoreBlock(D3DBufferHeap* self, void* ptr)
 {
     if (ptr == self->ptr118) {
         self->ptr118 = BSTIntrusiveRBTree_Iterate_AddrAccess(ptr);
@@ -8268,27 +8268,27 @@ extern "C" void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertActiveS
 namespace ns_BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertFreeBlock {
 // A scatter-table entry: the tree links at 0x20, the bucket-list links at 0x40
 // and the key in bits 8..28 of the word at 0x54.  src: reasoned name
-struct ScatterNode {
+struct StoreBlock {
     char pad00[0x20];
-    ScatterNode* left;      // +0x20
-    ScatterNode* right;     // +0x28
-    ScatterNode* parent;    // +0x30
+    StoreBlock* left;      // +0x20
+    StoreBlock* right;     // +0x28
+    StoreBlock* parent;    // +0x30
     uint64_t color;         // +0x38
-    ScatterNode* prev;      // +0x40
-    ScatterNode* next;      // +0x48
+    StoreBlock* prev;      // +0x40
+    StoreBlock* next;      // +0x48
     char pad50[4];
     uint32_t keyAndFlags;   // +0x54
 };
 
 // The overflow tree.  src: reasoned name
 struct ScatterTree {
-    ScatterNode* root;      // +0x00
+    StoreBlock* root;      // +0x00
 };
 
 // The table: sixteen direct buckets at 0x00, their counts at 0x80, and the
 // overflow tree at 0x108.  src: reasoned name
-struct ScatterTable {
-    ScatterNode* buckets[16];  // +0x000
+struct D3DBufferHeap {
+    StoreBlock* buckets[16];  // +0x000
     uint32_t counts[16];       // +0x080
     char padC0[0x48];
     ScatterTree tree;          // +0x108
@@ -8296,11 +8296,11 @@ struct ScatterTable {
 
 // Inserts the entry into the overflow tree and reports the entry it found.
 // src: reasoned name
-extern "C" void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(ScatterTree* tree, ScatterNode* node, ScatterNode** found);
+extern "C" void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(ScatterTree* tree, StoreBlock* node, StoreBlock** found);
 
 // Adds an entry to its bucket, or to the overflow tree when its key has no
 // direct bucket.  src: reasoned name
-void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertFreeBlock(ScatterTable* self, ScatterNode* node)
+void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertFreeBlock(D3DBufferHeap* self, StoreBlock* node)
 {
     uint32_t index = ((node->keyAndFlags >> 8) & 0x1FFFFF) - 1;
 
@@ -8324,10 +8324,10 @@ void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertFreeBlock(ScatterT
     }
     else
     {
-        ScatterNode* found = 0;
+        StoreBlock* found = 0;
         BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(&self->tree, node, &found);
 
-        ScatterNode* link = found;
+        StoreBlock* link = found;
         if (link == node)
         {
             node->keyAndFlags |= 0x40000000;
@@ -8520,14 +8520,14 @@ void BSTLocklessQueue_ObjQueueBase_Produce_ResourceToEscalatePriority(Object* ap
 
 // @f4 0x141d4f2a0
 namespace ns_AddrAccess_QKey {
-struct Object
+struct StoreBlock
 {
     uint8_t unk00[0x50];
     uint32_t value; // 0x50
 };
 
 // Returns the 32-bit field at offset 0x50.
-uint32_t AddrAccess_QKey(const Object* object)
+uint32_t AddrAccess_QKey(const StoreBlock* object)
 {
     return object->value;
 }
@@ -8535,7 +8535,7 @@ uint32_t AddrAccess_QKey(const Object* object)
 
 // @f4 0x141d4f2b0
 namespace ns_FreeAccess_QKey {
-struct Object {
+struct StoreBlock {
     char pad00[0x54];
     uint32_t packed;  // 54 (low 29 bits: value, top 3 bits: flags)
 
@@ -8543,7 +8543,7 @@ struct Object {
 };
 
 // The low 29 bits of the packed word at +0x54.
-uint32_t Object::FreeAccess_QKey() const
+uint32_t StoreBlock::FreeAccess_QKey() const
 {
     return packed & 0x1fffffff;
 }
@@ -8709,13 +8709,13 @@ void* RBTNode_QRootPtr(void* self, void* a2)
 
 // @f4 0x141d4f420
 namespace ns_BSTIntrusiveRBTree_LeftRight_QThisSide_AddrAccess {
-struct Object
+struct StoreBlock
 {
     uint64_t value; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
-uint64_t BSTIntrusiveRBTree_LeftRight_QThisSide_AddrAccess(const Object* object)
+uint64_t BSTIntrusiveRBTree_LeftRight_QThisSide_AddrAccess(const StoreBlock* object)
 {
     return object->value;
 }
@@ -9209,7 +9209,7 @@ struct Block
     uint32_t sizeAndFlags;      // 0x54
 };
 
-struct Request
+struct Buffer
 {
     void* owner;                // 0x00
     char pad08[0x28];
@@ -9220,7 +9220,7 @@ struct Request
     bool flag4d;                // 0x4d
 };
 
-struct Pool
+struct D3DBufferHeap
 {
     char pad00[0x120];
     void* current;              // 0x120
@@ -9228,10 +9228,10 @@ struct Pool
 
     void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateD3DBuffer();
     Block* BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_AllocateBlock(uint32_t size, uint32_t alignment);
-    bool BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_TryAlloc(Request* req);
+    bool BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_TryAlloc(Buffer* req);
 };
 
-bool Pool::BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_TryAlloc(Request* req)
+bool D3DBufferHeap::BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_TryAlloc(Buffer* req)
 {
     bool result = false;
     if (req->size < 0x8000000 && limit >= req->size)

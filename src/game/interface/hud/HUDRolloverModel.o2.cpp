@@ -36,12 +36,12 @@ struct LazyObjectTest {
 CachedObject** BSTCachedCalculation_lambda_074410dc_operator_call(CacheSource* source);  // finds the slot for the source
 CachedObject* GetAsActor_TESForm(CachedObject* object);  // resolves what the slot holds
 
-struct FlagsView_70 {
+struct TESNPC {
     char unk[0x70];
-    uint32_t flags;  // 70
+    uint32_t actorData_iActorBaseFlags;  // 70
 };
 
-FlagsView_70* Actor_GetNPC(CachedObject* object);  // the record for the object
+TESNPC* Actor_GetNPC(CachedObject* object);  // the record for the object
 
 // Stores the value into the cache, constructing it when it was empty (an optional-style assignment).
 inline void AssignCached(HeldLazyCache* cache, CachedObject* const& value)
@@ -80,7 +80,7 @@ LazyObjectTest* BSTCachedCalculation_lambda_8d2ff190_operator_call(LazyObjectTes
 {
     if (!test->present) {
         HeldLazyCache* cache = test->inner;
-        AssignCached(test, ((Actor_GetNPC(GetCached(cache))->flags >> 23) & 1) != 0);
+        AssignCached(test, ((Actor_GetNPC(GetCached(cache))->actorData_iActorBaseFlags >> 23) & 1) != 0);
     }
     return test;
 }
@@ -4804,9 +4804,9 @@ uint32_t BSTEventSinkPlayerCommandTypeEventPtrArray::AddUninitialized()
 
 // @f4 0x140acada0
 namespace ns_BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent {
-struct Request {
-    uint8_t value;
-    uint8_t hasValue;
+struct HUDCommmandModeEvent {
+    uint8_t OptionalValue_AlignedBuffer;
+    uint8_t OptionalValue_hasValue;
 };
 
 struct Registry {
@@ -4832,7 +4832,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStat
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 Manager* BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(void* table, char* name);
-void BSTEventSource_HUDCommmandModeEvent_Notify(Registry* registry, Request* request);
+void BSTEventSource_HUDCommmandModeEvent_Notify(Registry* registry, HUDCommmandModeEvent* request);
 
 inline void Release(BSSpinLock* lock)
 {
@@ -4847,15 +4847,15 @@ void BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent(LockedObject* objec
     BSSpinLock* lock = &object->lock;
     BSSpinLock_Lock(lock, 0);
     if (object->hasValue) {
-        Request request;
-        request.value = object->value;
-        request.hasValue = 1;
+        HUDCommmandModeEvent request;
+        request.OptionalValue_AlignedBuffer = object->value;
+        request.OptionalValue_hasValue = 1;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCommmandModeEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTEventSource_HUDCommmandModeEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent->registry, &request);
     } else {
-        Request request;
-        request.hasValue = 0;
+        HUDCommmandModeEvent request;
+        request.OptionalValue_hasValue = 0;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCommmandModeEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTEventSource_HUDCommmandModeEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent->registry, &request);
@@ -4972,13 +4972,13 @@ struct EventSource {
     char unk10;
 };
 
-struct StateEvent {
-    uint32_t value;
-    bool active;
+struct PlayerCrosshairModeEvent {
+    uint32_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
 };
 
 EventSource* BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(void* slot, char* name);
-void BSTEventSource_PlayerCrosshairModeEvent_Notify(char* dispatcher, StateEvent* evt);
+void BSTEventSource_PlayerCrosshairModeEvent_Notify(char* dispatcher, PlayerCrosshairModeEvent* evt);
 
 extern void* BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent;
 extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
@@ -5008,13 +5008,13 @@ void StateHolder::BSTValueEventSource_PlayerCrosshairModeEvent_BroadcastEvent()
     BSSpinLock* guard = &lock;
     BSSpinLock_Lock(guard, 0);
     if (active) {
-        StateEvent evt;
-        evt.active = true;
-        evt.value = value;
+        PlayerCrosshairModeEvent evt;
+        evt.OptionalValue_hasValue = true;
+        evt.OptionalValue_AlignedBuffer = value;
         BSTEventSource_PlayerCrosshairModeEvent_Notify(&GetEventSource()->unk10, &evt);
     } else {
-        StateEvent evt;
-        evt.active = false;
+        PlayerCrosshairModeEvent evt;
+        evt.OptionalValue_hasValue = false;
         BSTEventSource_PlayerCrosshairModeEvent_Notify(&GetEventSource()->unk10, &evt);
     }
     if (guard) {
@@ -9872,19 +9872,19 @@ void BSTValueEventSink_InventoryUpdateEvent_OnEventReceived(ValueEventSinkFields
 
 // @f4 0x140ad00a0
 namespace ns_BSTValueEventSink_PlayerCommandTypeEvent_OnEventReceived {
-struct SpinLock
+struct BSSpinLock
 {
-    long owner;
+    long OwningThread;
     volatile long count;
 };
 
-void BSSpinLock_Lock(SpinLock* lock, uint32_t spinLimit);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinLimit);
 
 struct ScopedLock
 {
-    SpinLock* lock;
+    BSSpinLock* lock;
 
-    void Enter(SpinLock* source)
+    void Enter(BSSpinLock* source)
     {
         lock = source;
         BSSpinLock_Lock(lock, 0);
@@ -9898,7 +9898,7 @@ struct ScopedLock
             const long remaining = previous - 1;
             if (!remaining)
             {
-                lock->owner = remaining;
+                lock->OwningThread = remaining;
                 _mm_mfence();
                 _InterlockedCompareExchange(&lock->count, remaining, previous);
             }
@@ -9941,7 +9941,7 @@ struct SelectionState
     const void* dispatch;
     OptionalSelection selection;
     bool updated;
-    SpinLock lock;
+    BSSpinLock lock;
 
     void BSTValueEventSink_PlayerCommandTypeEvent_OnEventReceived(const OptionalSelection& source);
 };

@@ -1664,24 +1664,24 @@ struct SharedRef {
 };
 
 // The 0xB0-byte request object, reference counted at 0x00.
-struct Request {
-    uint32_t unk00;                 // 0x00  reference count
+struct BSPathingSolution {
+    uint32_t uiRefCount;                 // 0x00  reference count
 };
 
-Request* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
-void BSPathingSolution_dtor(Request* request);         // destroys the request
+BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
+void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
 
 // Owning reference to a request; the last one destroys and frees it.
 struct RequestRef {
-    RequestRef(Request* target) : request(target)
+    RequestRef(BSPathingSolution* target) : request(target)
     {
         if (request)
-            _InterlockedIncrement(reinterpret_cast<long*>(&request->unk00));
+            _InterlockedIncrement(reinterpret_cast<long*>(&request->uiRefCount));
     }
     ~RequestRef()
     {
-        Request* held = request;
-        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->unk00)) == 0) {
+        BSPathingSolution* held = request;
+        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1689,7 +1689,7 @@ struct RequestRef {
         }
     }
 
-    Request* request;
+    BSPathingSolution* request;
 };
 
 // The object whose first field the request is made for.
@@ -1727,19 +1727,19 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
 
-struct SharedObject {
-    int refCount;
+struct BSPathingSolution {
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             Destroy();
         }
     }
     void Destroy();
 };
 
-void BSPathingSolution_dtor(SharedObject* object);
+void BSPathingSolution_dtor(BSPathingSolution* object);
 
-inline void SharedObject::Destroy()
+inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1749,7 +1749,7 @@ inline void SharedObject::Destroy()
 }
 
 struct SharedPointer {
-    SharedObject* object;
+    BSPathingSolution* object;
     void Release() {
         if (object) {
             object->Release();
@@ -1757,23 +1757,23 @@ struct SharedPointer {
     }
 };
 
-struct CountedBase {
+struct BSPathingRequest {
     virtual void* DeleteThis(uint32_t flags);
     virtual int GetType();
-    int field_08;
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&field_08)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             DeleteThis(1);
         }
     }
 };
 
 struct CountedPointer {
-    CountedBase* object;
+    BSPathingRequest* object;
     CountedPointer(const CountedPointer& other) {
         object = other.object;
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->field_08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     ~CountedPointer() {
@@ -2443,35 +2443,35 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindHoldPositionAttackLocati
 
 // @f4 0x141114b40
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindAttackLocation {
-struct RefCounted;
+struct CombatPathingRequest;
 
 struct RefCountedVtable
 {
-    void* (*destroy)(RefCounted* object, uint32_t flags);
+    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
 };
 
-struct RefCounted
+struct CombatPathingRequest
 {
     const RefCountedVtable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
 };
 
 struct RefPtr
 {
-    RefCounted* object;
+    CombatPathingRequest* object;
 
     RefPtr() : object(0) {}
     RefPtr(const RefPtr& other) : object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     RefPtr& operator=(const RefPtr& other)
     {
         RefPtr copy(other);
-        RefCounted* previous = object;
+        CombatPathingRequest* previous = object;
         if (previous != copy.object) {
             object = copy.object;
             copy.object = previous;
@@ -2480,9 +2480,9 @@ struct RefPtr
     }
     ~RefPtr() { Release(object); }
 
-    static void Release(RefCounted* target)
+    static void Release(CombatPathingRequest* target)
     {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->refCount)) == 0) {
+        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
             target->vtable->destroy(target, 1);
         }
     }
@@ -2562,13 +2562,13 @@ class SavedObject : public RefCountedBase
 {
 };
 
-struct SaveBuffer;
+struct BGSSaveGameBuffer;
 
 // Stream that writes pathing objects into a save.  src: RTTI (PathingStreamSaveGame)
 class PathingStreamSaveGame
 {
 public:
-	void PathingStreamSaveGame_ctor(SaveBuffer* a_buffer) throw();  // construct
+	void PathingStreamSaveGame_ctor(BGSSaveGameBuffer* a_buffer) throw();  // construct
 	void PathingStreamSaveGame_dtor() throw();  // destruct
 
 	virtual void Unk00();
@@ -2585,7 +2585,7 @@ public:
 	virtual void DoWriteNumericID();
 	virtual void Visit(const BSTSmartPointer<RefCountedBase>& a_object);  // 60
 
-	SaveBuffer* buffer;  // 08
+	BGSSaveGameBuffer* buffer;  // 08
 };
 
 // Raw stack space the stream is constructed in: its constructor (0x140f3fe10) and destructor (0x140f3fe30) are not
@@ -2595,25 +2595,25 @@ struct PathingStreamStorage
 	uint64_t raw[2];
 };
 
-struct SaveBuffer
+struct BGSSaveGameBuffer
 {
 	void CombatObjectT_Save_CombatObject(void* a_value);
 };
 
-struct SavedField
+struct CombatRange
 {
-	void CombatRange_SaveGame(SaveBuffer* a_buffer);
+	void CombatRange_SaveGame(BGSSaveGameBuffer* a_buffer);
 };
 
-struct SavedBlock
+struct CombatPathingSearchPolicyStandard
 {
-	void CombatPathingSearchPolicyStandard_SaveGame(SaveBuffer* a_buffer);
+	void CombatPathingSearchPolicyStandard_SaveGame(BGSSaveGameBuffer* a_buffer);
 };
 
 // src: reasoned - saves the record: its object through a visitor, then its fields.
 struct SavedRecord
 {
-	void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation(SaveBuffer* a_buffer);
+	void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation(BGSSaveGameBuffer* a_buffer);
 
 	BSTSmartPointer<SavedObject> object;  // 00
 	uint64_t                     unk08;   // 08
@@ -2622,14 +2622,14 @@ struct SavedRecord
 	uint64_t                     unk20;   // 20
 	uint64_t                     unk28;   // 28
 	void*                        value;   // 30
-	SavedField                   fieldA;  // 38
+	CombatRange                   fieldA;  // 38
 	uint8_t                      pad39[7];
-	SavedField                   fieldB;  // 40
+	CombatRange                   fieldB;  // 40
 	uint8_t                      pad41[0x5F];
-	SavedBlock                   block;   // A0
+	CombatPathingSearchPolicyStandard                   block;   // A0
 };
 
-void SavedRecord::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation(SaveBuffer* a_buffer)
+void SavedRecord::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFindAttackLocation(BGSSaveGameBuffer* a_buffer)
 {
 	{
 		PathingStreamStorage storage;

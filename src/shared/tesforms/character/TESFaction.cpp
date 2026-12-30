@@ -191,28 +191,28 @@ int TESFaction_lambda_8070c6ed_operator_call(Owner* self, void* unused, Arg* arg
 
 // @f4 0x1405a44b0
 namespace ns_FACTION_RANK_LoadFrom {
-struct ByteStream
+struct ScrapStreamer
 {
     char pad00[0x10];
-    const uint8_t* cursor;      // 0x10
+    const uint8_t* pLoc;      // 0x10
 };
 
-struct Value
+struct FACTION_RANK
 {
-    uint64_t value;             // 0x00
-    uint8_t flag;               // 0x08
+    uint64_t pFaction;             // 0x00
+    uint8_t cRank;               // 0x08
 };
 
-void FACTION_RANK_LoadFrom(Value* out, ByteStream* stream)
+void FACTION_RANK_LoadFrom(FACTION_RANK* out, ScrapStreamer* stream)
 {
     union { uint32_t whole; uint8_t b[4]; } u;
     u.whole = 0;
-    u.b[0] = *stream->cursor++;
-    u.b[1] = *stream->cursor++;
-    u.b[2] = *stream->cursor++;
-    u.b[3] = *stream->cursor++;
-    out->flag = *stream->cursor++;
-    out->value = u.whole;
+    u.b[0] = *stream->pLoc++;
+    u.b[1] = *stream->pLoc++;
+    u.b[2] = *stream->pLoc++;
+    u.b[3] = *stream->pLoc++;
+    out->cRank = *stream->pLoc++;
+    out->pFaction = u.whole;
 }
 }   // namespace ns_FACTION_RANK_LoadFrom
 
@@ -343,20 +343,20 @@ void TESFaction::InitializeData()
 
 // @f4 0x1405a4700
 namespace ns_TESFaction_ClearData {
-struct Object;
-class Type1_b8;
+struct TESFaction;
+class PackageLocation;
 struct Type2_50;
 
-struct Object
+struct TESFaction
 {
 	char pad00[0x50];
 	Type2_50* p50;
 	char pad58[0x60];
-	Type1_b8* pb8;
+	PackageLocation* pb8;
 	unsigned __int64 uc0;
 };
 
-class Type1_b8
+class PackageLocation
 {
 
 public:
@@ -381,10 +381,10 @@ void TESCondition_dtor(unsigned __int64);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableBase_dtor_TESNPC_uint(void*);
 
-void TESFaction_ClearData(Object* apThis)
+void TESFaction_ClearData(TESFaction* apThis)
 {
 	TESFaction_ClearRankDataList();
-	Type1_b8* pb82 = apThis->pb8;
+	PackageLocation* pb82 = apThis->pb8;
 	if (pb82)
 	{
 	pb82->V0(1);
@@ -459,7 +459,7 @@ struct FactionRank
     uint64_t unk18;
 };
 
-struct VendorLocation
+struct PACK_LOC_FILE
 {
     uint64_t data[2];
 };
@@ -485,11 +485,11 @@ public:
     uint64_t unk08[3];
 };
 
-class FactionFullName
+class TESFullName
 {
 public:
     virtual void Unk00();
-    uint64_t name;
+    uint64_t strFullName;
 };
 
 class FactionReactions
@@ -500,7 +500,7 @@ public:
     uint64_t unk48[2];
 };
 
-class TESFaction : public FactionFormPart, public FactionFullName, public FactionReactions
+class TESFaction : public FactionFormPart, public TESFullName, public FactionReactions
 {
 public:
     bool Load(TESFile* file);
@@ -536,8 +536,8 @@ void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t 
 void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void    TESForm_LoadVMData(TESFaction* form, TESFile* file);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
-void*   PackageLocation_ctor_PACK_LOC_FILE(void* location, VendorLocation* data);
-void    TESFullName_LoadFullNameChunk(FactionFullName* fullName, TESFile* file);
+void*   PackageLocation_ctor_PACK_LOC_FILE(void* location, PACK_LOC_FILE* data);
+void    TESFullName_LoadFullNameChunk(TESFullName* fullName, TESFile* file);
 void    BGSLocalizedString_LoadChunk(void* text, TESFile* file);
 void    TESFile_GetChunkData_char(TESFile* file, char* buffer);
 void    TESTexture_SetTextureName(void* insignia, const char* text);
@@ -613,7 +613,7 @@ bool TESFaction::Load(TESFile* file)
             break;
         case 'DVLP':
             {
-                VendorLocation location;
+                PACK_LOC_FILE location;
                 memset(&location, 0, 0x10);
                 TESFile_GetChunkData_uint(file, &location, 0x10);
                 void* p = AllocateDefaultAlignedBytes(0x20);
@@ -776,9 +776,9 @@ namespace ns_TESFaction_InitItemImpl {
 class TESForm{public:virtual ~TESForm();unsigned p8,pc,flags,p14;void* GetFile(int);void SetInitialized(bool);bool IsDeleted()const{return (flags>>3)&1;}};
 TESForm* TESForm_GetFormByNumericID(unsigned);void TESForm_AddCompileIndex(unsigned&,void*);
 extern unsigned short iCrimeGoldMurder_uValue_str,iCrimeGoldAttack_uValue_str,iCrimeGoldTrespass_uValue_str,iCrimeGoldPickpocket_uValue_str,iCrimeGoldEscape_uValue_str;extern float fCrimeGoldSteal_uValue_str;
-struct Object;struct Location{void PackageLocation_InitItem(Object*);};struct Condition{void TESCondition_InitItem(Object*);};
-struct Object:TESForm{char fields18[0x40];unsigned factionFlags;TESObjectREFR* jail;TESObjectREFR* wait;TESObjectREFR* stolen;TESObjectREFR* inventory;BGSListForm* group;BGSOutfit* outfit;char arrest,attack;unsigned short murder,assault,trespass,pickpocket;float steal;unsigned short escape,pada2;char fieldsa4[0x14];Location* location;Condition* condition;BGSListForm* vendor;TESObjectREFR* merchant;bool DefaultCrime()const{return (factionFlags>>12)&1;}void TESFaction_InitItemImpl();};
-void Object::TESFaction_InitItemImpl(){if(IsDeleted())return;unsigned id;
+struct TESFaction;struct Location{void PackageLocation_InitItem(TESFaction*);};struct Condition{void TESCondition_InitItem(TESFaction*);};
+struct TESFaction:TESForm{char fields18[0x40];unsigned factionFlags;TESObjectREFR* jail;TESObjectREFR* wait;TESObjectREFR* stolen;TESObjectREFR* inventory;BGSListForm* group;BGSOutfit* outfit;char arrest,attack;unsigned short murder,assault,trespass,pickpocket;float steal;unsigned short escape,pada2;char fieldsa4[0x14];Location* location;Condition* condition;BGSListForm* vendor;TESObjectREFR* merchant;bool DefaultCrime()const{return (factionFlags>>12)&1;}void TESFaction_InitItemImpl();};
+void TESFaction::TESFaction_InitItemImpl(){if(IsDeleted())return;unsigned id;
 id=(unsigned)(size_t)jail;if(id){TESForm_AddCompileIndex(id,GetFile(-1));jail=dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(id));}
 id=(unsigned)(size_t)wait;if(id){TESForm_AddCompileIndex(id,GetFile(-1));wait=dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(id));}
 id=(unsigned)(size_t)stolen;if(id){TESForm_AddCompileIndex(id,GetFile(-1));stolen=dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(id));}
@@ -800,14 +800,14 @@ extern "C" uint32_t iDaysToRespawnVendor_uValue_str;
 extern "C" uint32_t Calendar_GetDaysPassed(void* self);
 extern "C" bool TESObjectREFR_GetRefRespawns(void* self);
 
-struct Cls {
+struct TESFaction {
     void* vtable;
     uint8_t unk08[0xc8];
     void* unk_d0;
     uint32_t unk_d8;
 };
 
-extern "C" bool TESFaction_TryResetVendorContainer(Cls* self)
+extern "C" bool TESFaction_TryResetVendorContainer(TESFaction* self)
 {
     uint32_t eax = Calendar_GetDaysPassed(BSTSingletonSDMBase_pinstanceS_Calendar);
     uint32_t ecx = self->unk_d8;
@@ -984,9 +984,9 @@ void TESFaction::SetRankInsignia(int aiRank, const char* apImageFile)
 
 // @f4 0x1405a55c0
 namespace ns_TESFaction_SetPCAnEnemy {
-class Object;
+class TESFaction;
 
-class Object
+class TESFaction
 {
 
 public:
@@ -1014,10 +1014,10 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned __int64 pPlayer_2;
 float Calendar_GetDaysPassedExact(unsigned __int64);
-void ProcessLists_RemoveCrimeFactionCrime(unsigned __int64, Object*);
+void ProcessLists_RemoveCrimeFactionCrime(unsigned __int64, TESFaction*);
 void Actor_ClearCachedFactionFightReaction_bool(unsigned __int64, unsigned char);
 
-void TESFaction_SetPCAnEnemy(Object* apThis, unsigned char auiArg1, unsigned char auiArg2)
+void TESFaction_SetPCAnEnemy(TESFaction* apThis, unsigned char auiArg1, unsigned char auiArg2)
 {
 	if ((unsigned char)auiArg1)
 	{
@@ -1082,22 +1082,22 @@ bool TESFaction::GetIgnoringCrimeType(PackageNS::CRIME_TYPE type) const
 // @f4 0x1405a56e0
 namespace ns_TESFaction_IsFactionInCrimeGroup {
 // The object reached through the owner's +0x80 slot.  src: reasoned name
-struct SubObject {
+struct BGSListForm {
     char pad00[0x10];
 };
 
 // The owner holding the sub-object pointer.  src: reasoned name
-struct Owner {
+struct TESFaction {
     char pad00[0x80];
-    SubObject* object;    // +0x80
+    BGSListForm* object;    // +0x80
 };
 
-extern "C" int32_t BGSListForm_GetItemIndex(SubObject* object);
+extern "C" int32_t BGSListForm_GetItemIndex(BGSListForm* object);
 
 // Tells whether the owner's object accepts the current request.  src: reasoned name
-bool TESFaction_IsFactionInCrimeGroup(Owner* self)
+bool TESFaction_IsFactionInCrimeGroup(TESFaction* self)
 {
-    SubObject* object = self->object;
+    BGSListForm* object = self->object;
     if (object != NULL && BGSListForm_GetItemIndex(object) >= 0)
         return true;
 
@@ -1107,9 +1107,9 @@ bool TESFaction_IsFactionInCrimeGroup(Owner* self)
 
 // @f4 0x1405a5710
 namespace ns_TESFaction_AddMinorCrime {
-class Object;
+class TESFaction;
 
-class Object
+class TESFaction
 {
 
 public:
@@ -1128,21 +1128,21 @@ public:
 	virtual void V12();
 	virtual void V13(unsigned int);
 	char pad08[0xec];
-	unsigned int uf4;
+	unsigned int iMinorCrime;
 };
 
-void TESFaction_AddMinorCrime(Object* apThis, unsigned int auiArg1)
+void TESFaction_AddMinorCrime(TESFaction* apThis, unsigned int auiArg1)
 {
-	apThis->uf4 = apThis->uf4 + (unsigned int)auiArg1;
+	apThis->iMinorCrime = apThis->iMinorCrime + (unsigned int)auiArg1;
 	apThis->V13(0x80000000);
 }
 }   // namespace ns_TESFaction_AddMinorCrime
 
 // @f4 0x1405a5730
 namespace ns_TESFaction_SetMinorCrime {
-class Object;
+class TESFaction;
 
-class Object
+class TESFaction
 {
 
 public:
@@ -1164,7 +1164,7 @@ public:
 	unsigned int uf4;
 };
 
-void TESFaction_SetMinorCrime(Object* apThis, unsigned int auiArg1)
+void TESFaction_SetMinorCrime(TESFaction* apThis, unsigned int auiArg1)
 {
 	apThis->uf4 = (unsigned int)auiArg1;
 	apThis->V13(0x80000000);
@@ -1173,9 +1173,9 @@ void TESFaction_SetMinorCrime(Object* apThis, unsigned int auiArg1)
 
 // @f4 0x1405a5750
 namespace ns_TESFaction_AddMajorCrime {
-class Object;
+class TESFaction;
 
-class Object
+class TESFaction
 {
 
 public:
@@ -1194,21 +1194,21 @@ public:
 	virtual void V12();
 	virtual void V13(unsigned int);
 	char pad08[0xe8];
-	unsigned int uf0;
+	unsigned int iMajorCrime;
 };
 
-void TESFaction_AddMajorCrime(Object* apThis, unsigned int auiArg1)
+void TESFaction_AddMajorCrime(TESFaction* apThis, unsigned int auiArg1)
 {
-	apThis->uf0 = apThis->uf0 + (unsigned int)auiArg1;
+	apThis->iMajorCrime = apThis->iMajorCrime + (unsigned int)auiArg1;
 	apThis->V13(0x80000000);
 }
 }   // namespace ns_TESFaction_AddMajorCrime
 
 // @f4 0x1405a5770
 namespace ns_TESFaction_SetMajorCrime {
-class Object;
+class TESFaction;
 
-class Object
+class TESFaction
 {
 
 public:
@@ -1230,7 +1230,7 @@ public:
 	unsigned int uf0;
 };
 
-void TESFaction_SetMajorCrime(Object* apThis, unsigned int auiArg1)
+void TESFaction_SetMajorCrime(TESFaction* apThis, unsigned int auiArg1)
 {
 	apThis->uf0 = (unsigned int)auiArg1;
 	apThis->V13(0x80000000);
@@ -1243,7 +1243,7 @@ extern "C" {
     void TESReactionForm_SetReaction(void* param);
 }
 
-struct TargetObject {
+struct TESFaction {
     void* vtable;
     uint64_t unk_field_0x08;
     uint64_t unk_field_0x10;
@@ -1253,13 +1253,13 @@ struct TargetObject {
     uint64_t unk_field_0x30;
 };
 
-void TESFaction_SetFactionReaction(TargetObject* self) {
+void TESFaction_SetFactionReaction(TESFaction* self) {
     TESReactionForm_SetReaction((uint8_t*)self + 0x30);
 
     void* vtable = self->vtable;
     int32_t arg_edx = 4;
 
-    typedef void (*VirtualFuncPtr)(TargetObject*, int32_t);
+    typedef void (*VirtualFuncPtr)(TESFaction*, int32_t);
     const void** vtable_ptr = static_cast<const void**>(vtable);
     VirtualFuncPtr func = reinterpret_cast<VirtualFuncPtr>(vtable_ptr[0x68 / sizeof(void*)]);
     func(self, arg_edx);
@@ -1268,9 +1268,9 @@ void TESFaction_SetFactionReaction(TargetObject* self) {
 
 // @f4 0x1405a5970
 namespace ns_TESFaction_GetFactionReaction {
-struct Object;
+struct TESFaction;
 
-struct Object
+struct TESFaction
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -1278,7 +1278,7 @@ struct Object
 
 void TESReactionForm_GetReaction(void*);
 
-void TESFaction_GetFactionReaction(Object* apArg1)
+void TESFaction_GetFactionReaction(TESFaction* apArg1)
 {
     TESReactionForm_GetReaction(&apArg1->m30);
 }
@@ -1290,23 +1290,23 @@ extern "C" {
     void TESReactionForm_ModReaction(void* param);
 }
 
-struct TargetObject {
+struct TESFaction {
     void* vtable;
-    uint64_t unk_field_0x08;
+    uint64_t SourceFiles;
     uint64_t unk_field_0x10;
     uint64_t unk_field_0x18;
     uint64_t unk_field_0x20;
-    uint64_t unk_field_0x28;
+    uint64_t strFullName;
     uint64_t unk_field_0x30;
 };
 
-void TESFaction_ModFactionReaction(TargetObject* self) {
+void TESFaction_ModFactionReaction(TESFaction* self) {
     TESReactionForm_ModReaction((uint8_t*)self + 0x30);
 
     void* vtable = self->vtable;
     int32_t arg_edx = 4;
 
-    typedef void (*VirtualFuncPtr)(TargetObject*, int32_t);
+    typedef void (*VirtualFuncPtr)(TESFaction*, int32_t);
     const void** vtable_ptr = static_cast<const void**>(vtable);
     VirtualFuncPtr func = reinterpret_cast<VirtualFuncPtr>(vtable_ptr[0x68 / sizeof(void*)]);
     func(self, arg_edx);
@@ -1319,7 +1319,7 @@ extern "C" {
     void TESReactionForm_SetFightReaction(void* param);
 }
 
-struct TargetObject {
+struct TESFaction {
     void* vtable;
     uint64_t unk_field_0x08;
     uint64_t unk_field_0x10;
@@ -1329,13 +1329,13 @@ struct TargetObject {
     uint64_t unk_field_0x30;
 };
 
-void TESFaction_SetFactionFightReaction(TargetObject* self) {
+void TESFaction_SetFactionFightReaction(TESFaction* self) {
     TESReactionForm_SetFightReaction((uint8_t*)self + 0x30);
 
     void* vtable = self->vtable;
     int32_t arg_edx = 4;
 
-    typedef void (*VirtualFuncPtr)(TargetObject*, int32_t);
+    typedef void (*VirtualFuncPtr)(TESFaction*, int32_t);
     const void** vtable_ptr = static_cast<const void**>(vtable);
     VirtualFuncPtr func = reinterpret_cast<VirtualFuncPtr>(vtable_ptr[0x68 / sizeof(void*)]);
     func(self, arg_edx);
@@ -1347,46 +1347,46 @@ namespace ns_TESFaction_SaveGame {
 class TESFaction;
 
 // A save-game buffer: its bytes at +0x08, capacity at +0x10, used size at +0x14 and change flags at +0x1B.
-struct FactionSaveBuffer {
+struct BGSSaveFormBuffer {
     void* unk00;        // 00
-    uint8_t* data;      // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
+    uint8_t* Buffer;      // 08
+    uint32_t iBufferSize;  // 10
+    uint32_t iBufferPosition;      // 14
 };
 
-void TESForm_SaveGame(TESFaction* faction, FactionSaveBuffer* buffer);  // saves the form part
-void TESReactionForm_SaveGame(void* reactions, FactionSaveBuffer* buffer);      // saves the reactions
-void AITimeStamp_SaveGame(void* crimeData, FactionSaveBuffer* buffer);      // saves the crime gold
-void BGSSaveGameBuffer_ExpandBuffer(FactionSaveBuffer* buffer, uint32_t size);        // grows the buffer
+void TESForm_SaveGame(TESFaction* faction, BGSSaveFormBuffer* buffer);  // saves the form part
+void TESReactionForm_SaveGame(void* reactions, BGSSaveFormBuffer* buffer);      // saves the reactions
+void AITimeStamp_SaveGame(void* crimeData, BGSSaveFormBuffer* buffer);      // saves the crime gold
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t size);        // grows the buffer
 
 // The buffer's change flags (+0x1B).
-inline uint32_t FactionChangeFlags(const FactionSaveBuffer* buffer)
+inline uint32_t FactionChangeFlags(const BGSSaveFormBuffer* buffer)
 {
     return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(buffer) + 0x1B);
 }
 
 // Whether a change flag bit is set.
-inline bool FactionChanged(const FactionSaveBuffer* buffer, uint32_t bit)
+inline bool FactionChanged(const BGSSaveFormBuffer* buffer, uint32_t bit)
 {
     return (FactionChangeFlags(buffer) >> bit) & 1;
 }
 
 // Appends a value to a save buffer.
 template <class T>
-inline void FactionSaveWrite(FactionSaveBuffer* buffer, T value)
+inline void FactionSaveWrite(BGSSaveFormBuffer* buffer, T value)
 {
-    const uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
+    const uint32_t size = buffer->iBufferPosition + sizeof(T);
+    if (size > buffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, size);
     }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
-    buffer->size = size;
+    *reinterpret_cast<T*>(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = size;
 }
 
 // src: RTTI .?AVTESFaction@@, virtual function slot 17 (the form's save-game slot); the real name is not known yet.
 // Saves the faction's changed state: the form and its reactions, then, by change flag, its flags (bit 1), its crime
 // values and gold (bit 31) and its other value (bit 30).
-void TESFaction_SaveGame(TESFaction* faction, FactionSaveBuffer* buffer)
+void TESFaction_SaveGame(TESFaction* faction, BGSSaveFormBuffer* buffer)
 {
     char* self = reinterpret_cast<char*>(faction);
     TESForm_SaveGame(faction, buffer);
@@ -1408,15 +1408,15 @@ void TESFaction_SaveGame(TESFaction* faction, FactionSaveBuffer* buffer)
 
 // @f4 0x1405a5b40
 namespace ns_TESFaction_LoadGame {
-struct Object;
-struct Arg1;
+struct TESFaction;
+struct BGSLoadFormBuffer;
 
 struct Member30_Object
 {
 	char data[0x28];
 };
 
-struct Member58_Object
+struct FACTION_DATA
 {
 	char data[0x80];
 };
@@ -1436,7 +1436,7 @@ struct Memberf4_Object
 	char data[0x4];
 };
 
-struct Memberf8_Object
+struct AITimeStamp
 {
 	char data[0x4];
 };
@@ -1446,45 +1446,45 @@ struct Memberfc_Object
 	char data[0x8];
 };
 
-struct Object
+struct TESFaction
 {
 	char pad00[0x30];
 	Member30_Object k30;
-	Member58_Object k58;
+	FACTION_DATA k58;
 	Memberd8_Object kd8;
 	Memberf0_Object kf0;
 	Memberf4_Object kf4;
-	Memberf8_Object kf8;
+	AITimeStamp kf8;
 	Memberfc_Object kfc;
 };
 
-struct Arg1
+struct BGSLoadFormBuffer
 {
 	char pad00[0x40];
-	unsigned int u40;
+	unsigned int iChangeFlags;
 };
 
 void TESForm_LoadGame();
-void TESReactionForm_LoadGame(void*, Arg1*);
-void BGSLoadGameBuffer_LoadDataEndian(Arg1*, void*, unsigned int, unsigned int);
-void AITimeStamp_LoadGame(void*, Arg1*);
+void TESReactionForm_LoadGame(void*, BGSLoadFormBuffer*);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer*, void*, unsigned int, unsigned int);
+void AITimeStamp_LoadGame(void*, BGSLoadFormBuffer*);
 
-void TESFaction_LoadGame(Object* apThis, Arg1* apArg1)
+void TESFaction_LoadGame(TESFaction* apThis, BGSLoadFormBuffer* apArg1)
 {
 	TESForm_LoadGame();
 	TESReactionForm_LoadGame(&apThis->k30, apArg1);
-	if (((unsigned char)(apArg1->u40 >> 1) & 1))
+	if (((unsigned char)(apArg1->iChangeFlags >> 1) & 1))
 	{
 	BGSLoadGameBuffer_LoadDataEndian(apArg1, &apThis->k58, 4, 4);
 	}
-	if ((apArg1->u40 & 0x80000000))
+	if ((apArg1->iChangeFlags & 0x80000000))
 	{
 	BGSLoadGameBuffer_LoadDataEndian(apArg1, &apThis->kf0, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(apArg1, &apThis->kf4, 4, 4);
 	AITimeStamp_LoadGame(&apThis->kf8, apArg1);
 	BGSLoadGameBuffer_LoadDataEndian(apArg1, &apThis->kfc, 4, 4);
 	}
-	if (((unsigned char)(apArg1->u40 >> 0x1e) & 1))
+	if (((unsigned char)(apArg1->iChangeFlags >> 0x1e) & 1))
 	{
 	BGSLoadGameBuffer_LoadDataEndian(apArg1, &apThis->kd8, 4, 4);
 	}
@@ -1875,13 +1875,13 @@ struct A5EB0Map {
 };
 
 // The owner of the count map (made on first use, at +0x50).
-struct A5EB0Owner {
+struct TESFaction {
     char unk00[0x50];          // 00
     A5EB0Map* counts;          // 50
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);   // hashes a key
-void TESFaction_SetCrimeGoldValue(A5EB0Owner* owner, const void* key, uint32_t count);  // sets a key's count
+void TESFaction_SetCrimeGoldValue(TESFaction* owner, const void* key, uint32_t count);  // sets a key's count
 
 // The entry filed under a key, or NULL.
 __forceinline A5EB0Entry* A5EB0Find(A5EB0Map* map, const void* key)
@@ -1907,7 +1907,7 @@ __forceinline A5EB0Entry* A5EB0Find(A5EB0Map* map, const void* key)
 
 // src: reasoned name (changes a key's count; the real name is not known yet).
 // Makes the count map on first use, then sets the key's count to its current count plus the change (never below 0).
-void TESFaction_ModCrimeGoldValue(A5EB0Owner* owner, const void* key, int32_t change)
+void TESFaction_ModCrimeGoldValue(TESFaction* owner, const void* key, int32_t change)
 {
     if (!key) {
         return;
@@ -2018,7 +2018,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 void ProcessLists_AlertGuardsToPlayerResistingArrest(void* manager, void* object);
 
-struct ObjectWithVtable
+struct TESFaction
 {
     virtual void unk00();
     virtual void unk08();
@@ -2039,7 +2039,7 @@ struct ObjectWithVtable
     uint32_t valueBits;
 };
 
-void TESFaction_SetUpResistArrestTimeStamp(ObjectWithVtable* self)
+void TESFaction_SetUpResistArrestTimeStamp(TESFaction* self)
 {
     float value = AITimer_fTimer;
     uint32_t bits = *(uint32_t*)&value;
@@ -2054,23 +2054,23 @@ namespace ns_TESFaction_RemoveResistArrestTimeStamp {
 extern float real_ff7fffff; // the default value
 
 // A float kept as a one-member struct.
-struct TESFaction_RemoveResistArrestTimeStamp_Value
+struct AITimeStamp
 {
-    float value;
+    float fTimeStamp;
 };
 
 // Reasoned: resets the value at 0xf8 to the default.
-struct TESFaction_RemoveResistArrestTimeStamp_Object
+struct TESFaction
 {
     void TESFaction_RemoveResistArrestTimeStamp();
 
     uint8_t             unk00[0xf8];
-    TESFaction_RemoveResistArrestTimeStamp_Value value; // 0xf8
+    AITimeStamp value; // 0xf8
 };
 
-void TESFaction_RemoveResistArrestTimeStamp_Object::TESFaction_RemoveResistArrestTimeStamp()
+void TESFaction::TESFaction_RemoveResistArrestTimeStamp()
 {
-    TESFaction_RemoveResistArrestTimeStamp_Value v = { real_ff7fffff };
+    AITimeStamp v = { real_ff7fffff };
     value = v;
 }
 }   // namespace ns_TESFaction_RemoveResistArrestTimeStamp
@@ -2173,14 +2173,14 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-struct BSStringT
+struct BGSLocalizedString
 {
     void BSFixedStringCS_dtor(); // destructor
 
-    uint64_t data;
+    uint64_t StringData;
 };
 
-struct Member
+struct TESTexture
 {
     void TESTexture_dtor(); // destructor
 
@@ -2188,11 +2188,11 @@ struct Member
 };
 
 // One queued request.
-struct Request
+struct RANK_DATA
 {
-    BSStringT name;   // 0x00
-    BSStringT text;   // 0x08
-    Member    member; // 0x10
+    BGSLocalizedString MaleRankTitle;   // 0x00
+    BGSLocalizedString FemaleRankTitle;   // 0x08
+    TESTexture    TextureInsignia; // 0x10
 };
 
 // A link of the pending list.
@@ -2200,30 +2200,30 @@ struct Node
 {
     void BSSimpleList_RANK_DATA_RemoveAll(uint64_t unk2, uint64_t unk3); // destructor
 
-    Request* request; // 0x00
+    RANK_DATA* request; // 0x00
     Node*    next;    // 0x08
 };
 
-struct Queue
+struct TESFaction
 {
     void TESFaction_ClearRankDataList();
 
     uint8_t            unk00[0xE0];
-    Request* current; // 0xE0
+    RANK_DATA* current; // 0xE0
     Node*    pending; // 0xE8
 };
 
 // Deletes the current request and every pending one.
-void Queue::TESFaction_ClearRankDataList()
+void TESFaction::TESFaction_ClearRankDataList()
 {
     while (pending || current)
     {
-        Request* request = current;
+        RANK_DATA* request = current;
         if (request)
         {
-            request->member.TESTexture_dtor();
-            request->text.BSFixedStringCS_dtor();
-            request->name.BSFixedStringCS_dtor();
+            request->TextureInsignia.TESTexture_dtor();
+            request->FemaleRankTitle.BSFixedStringCS_dtor();
+            request->MaleRankTitle.BSFixedStringCS_dtor();
             MemoryManager_Deallocate(&MemoryManager::GetSingleton(), request, false);
         }
         Node* node = pending;
@@ -2654,7 +2654,7 @@ namespace ns_TESReactionForm_ForEachReaction_ReactionsFunctor {
 struct ListItem;
 
 // The visitor handed each item of the list; returns 1 to go on.
-struct ItemVisitor
+struct ReactionsFunctor
 {
 	int ReactionsFunctor_operator_call(ListItem* a_item);
 };
@@ -2667,18 +2667,18 @@ struct ListNode
 };
 
 // An object holding a list of items after its first field.
-struct ItemListOwner
+struct TESReactionForm
 {
 	void* m_unk00;
-	ListNode m_head;
+	ListNode m_reactionList;
 
-	void TESReactionForm_ForEachReaction_ReactionsFunctor(ItemVisitor* a_visitor);
+	void TESReactionForm_ForEachReaction_ReactionsFunctor(ReactionsFunctor* a_visitor);
 };
 
 // Visits every item of the list in order until the visitor asks to stop.
-void ItemListOwner::TESReactionForm_ForEachReaction_ReactionsFunctor(ItemVisitor* a_visitor)
+void TESReactionForm::TESReactionForm_ForEachReaction_ReactionsFunctor(ReactionsFunctor* a_visitor)
 {
-	ListNode* node = &m_head;
+	ListNode* node = &m_reactionList;
 	if (node->m_next == 0 && node->m_item == 0)
 		return;
 	do
@@ -2928,7 +2928,7 @@ ConcreteFormFactory<TESFaction, 14>::ConcreteFormFactory(const char* name)
 // @f4 0x1405a7090
 namespace ns_RANK_DATA_ctor {
 // The object with two 8-byte members and a trailing 8-byte member.  src: reasoned name
-struct Object
+struct RANK_DATA
 {
     uint8_t pad000[8];
     uint8_t field08[8];   // +0x08
@@ -2941,7 +2941,7 @@ extern "C" void BGSLocalizedString_ctor(void* member);
 extern "C" void TESTexture_ctor(void* member);
 
 // Constructs the object's three members.  src: reasoned name
-Object* RANK_DATA_ctor(Object* self)
+RANK_DATA* RANK_DATA_ctor(RANK_DATA* self)
 {
     BGSLocalizedString_ctor(self);
     BGSLocalizedString_ctor(self->field08);
@@ -3056,29 +3056,29 @@ ConcreteFormFactory<TESFaction, 14>::~ConcreteFormFactory()
 
 // @f4 0x1405a7310
 namespace ns_RANK_DATA_dtor {
-struct Member8
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
 
-struct Member10
+struct TESTexture
 {
 	char data[0x8];
 };
 
-struct Object
+struct RANK_DATA
 {
 	char pad00[0x8];
-	Member8 k8;
-	Member10 k10;
+	BGSLocalizedString FemaleRankTitle;
+	TESTexture TextureInsignia;
 };
 void TESTexture_dtor(void* apThis);
 void BSFixedStringCS_dtor(void* apThis);
 
-void RANK_DATA_dtor(Object* apThis)
+void RANK_DATA_dtor(RANK_DATA* apThis)
 {
-	TESTexture_dtor(&apThis->k10);
-	BSFixedStringCS_dtor(&apThis->k8);
+	TESTexture_dtor(&apThis->TextureInsignia);
+	BSFixedStringCS_dtor(&apThis->FemaleRankTitle);
 	BSFixedStringCS_dtor(apThis);
 }
 }   // namespace ns_RANK_DATA_dtor
@@ -3798,7 +3798,7 @@ void BSTScatterTableKernel_NoOpFunctor_TESNPC_uint()
 
 // @f4 0x1405a7c40
 namespace ns_TESFaction_QCrimeGoldUseDefaults {
-struct Object
+struct TESFaction
 {
     uint32_t TESFaction_QCrimeGoldUseDefaults() const;
 
@@ -3808,7 +3808,7 @@ struct Object
 };
 
 // Returns flag bit 12.
-uint32_t Object::TESFaction_QCrimeGoldUseDefaults() const
+uint32_t TESFaction::TESFaction_QCrimeGoldUseDefaults() const
 {
     return flag;
 }
@@ -3816,85 +3816,85 @@ uint32_t Object::TESFaction_QCrimeGoldUseDefaults() const
 
 // @f4 0x1405a7c50
 namespace ns_TESFaction_QCrimeGroup {
-struct Object {
+struct TESFaction {
     uint8_t pad0[0x80];
-    void* field;
+    void* CrimeData_pCrimeGroup;
 };
 
-void* TESFaction_QCrimeGroup(Object* obj)
+void* TESFaction_QCrimeGroup(TESFaction* obj)
 {
-    return obj->field;
+    return obj->CrimeData_pCrimeGroup;
 }
 }   // namespace ns_TESFaction_QCrimeGroup
 
 // @f4 0x1405a7c60
 namespace ns_TESFaction_QIgnoreAssault {
-struct Record
+struct TESFaction
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
-    unsigned __int64 unk28;
+    unsigned __int64 strFullName;
     unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
+    unsigned __int64 m_reactionList_m_item;
+    unsigned __int64 m_reactionList_m_pkNext;
     unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned int flags;
+    unsigned __int64 pCrimeGoldMap;
+    unsigned int data;
 };
-unsigned char TESFaction_QIgnoreAssault(const Record* record)
+unsigned char TESFaction_QIgnoreAssault(const TESFaction* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 8);
+    unsigned char bits = static_cast<unsigned char>(record->data >> 8);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESFaction_QIgnoreAssault
 
 // @f4 0x1405a7c70
 namespace ns_TESFaction_QIgnoreMurder {
-struct Record
+struct TESFaction
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
-    unsigned __int64 unk28;
+    unsigned __int64 strFullName;
     unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
+    unsigned __int64 m_reactionList_m_item;
+    unsigned __int64 m_reactionList_m_pkNext;
     unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned int flags;
+    unsigned __int64 pCrimeGoldMap;
+    unsigned int data;
 };
-unsigned char TESFaction_QIgnoreMurder(const Record* record)
+unsigned char TESFaction_QIgnoreMurder(const TESFaction* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 7);
+    unsigned char bits = static_cast<unsigned char>(record->data >> 7);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESFaction_QIgnoreMurder
 
 // @f4 0x1405a7c80
 namespace ns_TESFaction_QIgnorePickpocket {
-struct Record
+struct TESFaction
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
-    unsigned __int64 unk28;
+    unsigned __int64 strFullName;
     unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
+    unsigned __int64 m_reactionList_m_item;
+    unsigned __int64 m_reactionList_m_pkNext;
     unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned int flags;
+    unsigned __int64 pCrimeGoldMap;
+    unsigned int data;
 };
-unsigned char TESFaction_QIgnorePickpocket(const Record* record)
+unsigned char TESFaction_QIgnorePickpocket(const TESFaction* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 13);
+    unsigned char bits = static_cast<unsigned char>(record->data >> 13);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESFaction_QIgnorePickpocket
@@ -3923,24 +3923,24 @@ bool TESFaction_QIgnoreStealing(const FlagsHolder* self)
 
 // @f4 0x1405a7ca0
 namespace ns_TESFaction_QIgnoreTrespass {
-struct Record
+struct TESFaction
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
-    unsigned __int64 unk28;
+    unsigned __int64 strFullName;
     unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
+    unsigned __int64 m_reactionList_m_item;
+    unsigned __int64 m_reactionList_m_pkNext;
     unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned int flags;
+    unsigned __int64 pCrimeGoldMap;
+    unsigned int data;
 };
-unsigned char TESFaction_QIgnoreTrespass(const Record* record)
+unsigned char TESFaction_QIgnoreTrespass(const TESFaction* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 10);
+    unsigned char bits = static_cast<unsigned char>(record->data >> 10);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESFaction_QIgnoreTrespass

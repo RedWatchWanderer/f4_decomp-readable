@@ -592,10 +592,10 @@ public:
 
 class hknpNarrowPhaseTask;
 
-class hknpCrossGridJacobianBuilder
+class hknpConstraintSolver
 {
 public:
-    virtual ~hknpCrossGridJacobianBuilder();
+    virtual ~hknpConstraintSolver();
     virtual void virtualFunction01();
     virtual void virtualFunction02();
     virtual void virtualFunction03();
@@ -622,7 +622,7 @@ class hknpModifierManager
 {
 public:
     hkUint8 m_modifierData[0x568];
-    hknpCrossGridJacobianBuilder* m_crossGridJacobianBuilder;
+    hknpConstraintSolver* m_crossGridJacobianBuilder;
 };
 
 class hknpSimulationThreadContext
@@ -1096,10 +1096,10 @@ public:
 
 class hknpNarrowPhaseTask;
 
-class hknpCrossGridJacobianBuilder
+class hknpConstraintSolver
 {
 public:
-    virtual ~hknpCrossGridJacobianBuilder();
+    virtual ~hknpConstraintSolver();
     virtual void virtualFunction01();
     virtual void virtualFunction02();
     virtual void virtualFunction03();
@@ -1128,10 +1128,10 @@ class hknpModifierManager
 {
 public:
     hkUint8 m_modifierData[0x568];
-    hknpCrossGridJacobianBuilder* m_crossGridJacobianBuilder;
+    hknpConstraintSolver* m_crossGridJacobianBuilder;
 };
 
-class hknpCdCacheRangeWriter : public hkReferencedObject
+class hkBlockStreamCommandWriter : public hkReferencedObject
 {
 public:
     hkBlockStreamBase::Writer m_writer;
@@ -1176,7 +1176,7 @@ public:
     hkThreadLocalBlockStreamAllocator* m_heapAllocator;
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
     hkUint8 m_threadData2[0x3a0 - 0x288];
-    hknpCdCacheRangeWriter* m_cacheRangeWriter;
+    hkBlockStreamCommandWriter* m_cacheRangeWriter;
     hknpGrid<hkBlockStreamBase::LinkedRange>* m_cacheRangeGrid;
 };
 
@@ -1862,7 +1862,7 @@ public:
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
-class hknpCdCacheRangeWriter : public hkReferencedObject
+class hkBlockStreamCommandWriter : public hkReferencedObject
 {
 public:
     hkBlockStreamBase::Writer m_writer;
@@ -1918,7 +1918,7 @@ public:
     hkThreadLocalBlockStreamAllocator* m_heapAllocator;
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
     hkUint8 m_threadData2[0x3a0 - 0x288];
-    hknpCdCacheRangeWriter* m_cacheRangeWriter;
+    hkBlockStreamCommandWriter* m_cacheRangeWriter;
     hknpGrid<hkBlockStreamBase::LinkedRange>* m_cacheRangeGrid;
     hkBlockStreamBase::LinkedRange m_cacheRange;
 };

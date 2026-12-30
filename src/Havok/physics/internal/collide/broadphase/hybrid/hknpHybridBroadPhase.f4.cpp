@@ -592,9 +592,9 @@ public:
   char materialAndMotion[32];
 };
 struct Tree;
-class BroadPhaseConfig {
+class hknpBroadPhaseConfig {
 public:
-    virtual ~BroadPhaseConfig();
+    virtual ~hknpBroadPhaseConfig();
     virtual void slot1();
     virtual void slot2();
     virtual void slot3();
@@ -605,7 +605,7 @@ public:
 extern void hknpHybridBroadPhaseUtils_addBody(Tree*, hknpBodyId, hknpBody*);
 extern void hknpHybridBroadPhaseUtils_addBodyBatch(Tree*, unsigned char, const hknpBodyId*, int, hknpBody*);
 class hknpHybridBroadPhase {
-    BroadPhaseConfig* m_broadPhaseConfig;
+    hknpBroadPhaseConfig* m_broadPhaseConfig;
     Tree* m_trees[8];
     hkBool m_isTreeVolatile[8], m_isTreeDirty[8];
     int m_numLayers;

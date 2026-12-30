@@ -52,10 +52,10 @@ BGSRetargetOnDeleteExtraData* NiObject_CreateClone(BGSRetargetOnDeleteExtraData*
 
 // @f4 0x141b949a0
 namespace ns_NiObject_CopyMembers {
-struct Object;
+struct NiCloningProcess;
 struct Object2;
 
-struct Object
+struct NiCloningProcess
 {
     uint8_t pad0[0x8];
     unsigned char m8;
@@ -71,7 +71,7 @@ void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 unsigned char BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValueFunctor(Object2*, void*, unsigned int, void*, void*, void*);
 void BSTScatterTableBase_Rehash_NiObject_BSTScatterTableHeapAllocator_256(Object2*);
 
-void NiObject_CopyMembers(void* apArg1, void* apArg2, Object* apArg3)
+void NiObject_CopyMembers(void* apArg1, void* apArg2, NiCloningProcess* apArg3)
 {
     void* tmp;
     uint32_t tmp2;
@@ -441,24 +441,24 @@ struct NiObject
     void CreateDeepCopy(NiPointer<NiObject>& aspObject); // src: PC_PDB_2019 0x141b94d80
 };
 
-struct DeepCopyStream_141b94d80
+struct NiStream
 {
     const void* vtable;
     unsigned char unk08[0x358];
-    NiObject** topObject;
+    NiObject** m_kTopObjects_m_pBase;
     unsigned char unk368[0x398];
 };
 
-void NiStream_ctor(DeepCopyStream_141b94d80* stream);
-void NiStream_InsertObject(DeepCopyStream_141b94d80* stream, NiObject* source);
-void NiStream_Save_uint64(DeepCopyStream_141b94d80* stream, void** buffer, unsigned __int64* size);
-void NiStream_Load_uint64(DeepCopyStream_141b94d80* stream, void* buffer, unsigned __int64 size);
-void NiStream_dtor(DeepCopyStream_141b94d80* stream);
+void NiStream_ctor(NiStream* stream);
+void NiStream_InsertObject(NiStream* stream, NiObject* source);
+void NiStream_Save_uint64(NiStream* stream, void** buffer, unsigned __int64* size);
+void NiStream_Load_uint64(NiStream* stream, void* buffer, unsigned __int64 size);
+void NiStream_dtor(NiStream* stream);
 void NiFree_NiMemoryDefines(void* ptr);
 
 void NiObject::CreateDeepCopy(NiPointer<NiObject>& aspObject)
 {
-    DeepCopyStream_141b94d80 stream;
+    NiStream stream;
     NiStream_ctor(&stream);
     stream.vtable = DeepCopyStream_vftable;
     NiStream_InsertObject(&stream, this);
@@ -468,7 +468,7 @@ void NiObject::CreateDeepCopy(NiPointer<NiObject>& aspObject)
     NiStream_Save_uint64(&stream, &buffer, &uiBufferSize);
     NiStream_Load_uint64(&stream, buffer, uiBufferSize);
 
-    NiObject* copy = *stream.topObject;
+    NiObject* copy = *stream.m_kTopObjects_m_pBase;
     if (copy)
         _InterlockedIncrement(&copy->m_uiRefCount);
 
@@ -1030,14 +1030,14 @@ extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
 extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class NiObject {
 public:
     void* vtbl;         // +0x00
 
-    Cls* NiObject_scalar_deleting_dtor(int flags);
+    NiObject* NiObject_scalar_deleting_dtor(int flags);
 };
 
-Cls* Cls::NiObject_scalar_deleting_dtor(int flags)
+NiObject* NiObject::NiObject_scalar_deleting_dtor(int flags)
 {
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -1318,15 +1318,15 @@ uint32_t BSTScatterTableDefaultHashPolicy_NiObject_Hash(Context* context, Key** 
 namespace ns_DeepCopyStream_LoadHeader {
 extern "C" void NiTLargeArray_SetSize(void* self, uint32_t value);
 
-struct Cls {
+struct DeepCopyStream {
     uint8_t unk00[0x318];
     uint8_t field318[0x80];
-    void* field398;
+    void* m_pkIstr;
 };
 
-extern "C" bool DeepCopyStream_LoadHeader(Cls* self)
+extern "C" bool DeepCopyStream_LoadHeader(DeepCopyStream* self)
 {
-    void* obj = self->field398;
+    void* obj = self->m_pkIstr;
     uint32_t value;
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef uint64_t(__fastcall* LocalFn)(void*, uint32_t*, uint32_t);
@@ -1746,14 +1746,14 @@ void BSTScatterTableBase_SetAtImpl_NiObject_bool_BSTScatterTableHeapAllocator_25
 
 // @f4 0x141b96230
 namespace ns_NiTLargeArray_SetSize {
-struct Object_141b96230 {
+struct NiObject {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct Pointer_141b96230 {
-    Object_141b96230* ptr;
+    NiObject* ptr;
     bool operator!=(const Pointer_141b96230& other) const { return ptr != other.ptr; }
 };
 
@@ -1771,10 +1771,10 @@ void NiTNewInterface_NiPointer_NiObject_Deallocate(Pointer_141b96230* block);
 
 static inline void clear_141b96230(Pointer_141b96230* slot)
 {
-    Object_141b96230* object = slot->ptr;
+    NiObject* object = slot->ptr;
     if (object != 0) {
         slot->ptr = 0;
-        long remaining = _InterlockedDecrement(&object->refCount);
+        long remaining = _InterlockedDecrement(&object->m_uiRefCount);
         if (remaining == 0)
             object->unk08();
     }
@@ -1782,14 +1782,14 @@ static inline void clear_141b96230(Pointer_141b96230* slot)
 
 static inline void assign_141b96230(Pointer_141b96230* dest, const Pointer_141b96230* src)
 {
-    Object_141b96230* oldObject = dest->ptr;
-    Object_141b96230* newObject = src->ptr;
+    NiObject* oldObject = dest->ptr;
+    NiObject* newObject = src->ptr;
     if (oldObject != newObject) {
         if (newObject != 0)
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->m_uiRefCount);
         dest->ptr = newObject;
         if (oldObject != 0) {
-            long remaining = _InterlockedDecrement(&oldObject->refCount);
+            long remaining = _InterlockedDecrement(&oldObject->m_uiRefCount);
             if (remaining == 0)
                 oldObject->unk08();
         }

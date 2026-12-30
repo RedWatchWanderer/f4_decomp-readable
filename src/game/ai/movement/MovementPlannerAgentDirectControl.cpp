@@ -56,15 +56,15 @@ uint64_t MovementPlannerAgentDirectControl_dtor(uint64_t self)
 
 // @f4 0x140f3be90
 namespace ns_MovementPlannerAgentDirectControl_RegisterWithController {
-struct Holder
+struct MovementPlannerAgentDirectControl
 {
     uint8_t unknown000[0x20];
     uint8_t unknown020;
     uint8_t unknown021[0x7];
-    void* unknown028;
+    void* pRegisterInterface;
 };
 
-class Listener
+class IMovementControllerRegisterInterface
 {
 public:
     virtual void unknown000();
@@ -73,9 +73,9 @@ public:
 
 extern unsigned char IMovementQueryState_TypeString[];
 
-void MovementPlannerAgentDirectControl_RegisterWithController(Holder* holder, Listener* listener)
+void MovementPlannerAgentDirectControl_RegisterWithController(MovementPlannerAgentDirectControl* holder, IMovementControllerRegisterInterface* listener)
 {
-    holder->unknown028 = listener;
+    holder->pRegisterInterface = listener;
     listener->unknown008(IMovementQueryState_TypeString, &holder->unknown020);
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_RegisterWithController
@@ -83,7 +83,7 @@ void MovementPlannerAgentDirectControl_RegisterWithController(Holder* holder, Li
 // @f4 0x140f3bec0
 namespace ns_MovementPlannerAgentDirectControl_UnregisterWithController {
 // src: reasoned layout from this function: the held object (slot 4 takes a key)
-class KeyedReleaseTarget {
+class IMovementControllerRegisterInterface {
 public:
     virtual void v00();
     virtual void v01();
@@ -93,19 +93,19 @@ public:
 };
 
 // src: reasoned layout from this function: the owner (the held object at +0x28)
-struct KeyedReleaseOwner {
+struct MovementPlannerAgentDirectControl {
     uint8_t unk00[0x28];
-    KeyedReleaseTarget* target;   // 28
+    IMovementControllerRegisterInterface* pRegisterInterface;   // 28
 };
 
 extern uint8_t IMovementQueryState_TypeString;   // the key
 
 // src: the function's name is not known. Passes IMovementQueryState_TypeString to the held object's slot 4 and forgets the object.
-void MovementPlannerAgentDirectControl_UnregisterWithController(KeyedReleaseOwner* owner)
+void MovementPlannerAgentDirectControl_UnregisterWithController(MovementPlannerAgentDirectControl* owner)
 {
-    if (owner->target) {
-        owner->target->v04(&IMovementQueryState_TypeString);
-        owner->target = 0;
+    if (owner->pRegisterInterface) {
+        owner->pRegisterInterface->v04(&IMovementQueryState_TypeString);
+        owner->pRegisterInterface = 0;
     }
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_UnregisterWithController
@@ -194,7 +194,7 @@ public:
 };
 
 // The object holding the lock at +0x30.  src: reasoned name
-struct Object
+struct MovementPlannerAgentDirectControl
 {
     uint8_t    pad000[0x30];
     BSSpinLock lock30;   // +0x30
@@ -203,7 +203,7 @@ struct Object
 };
 
 // Locks the object and returns the field at +0x40.  src: reasoned name
-uint8_t* MovementPlannerAgentDirectControl_GetTargetDirection(Object* self)
+uint8_t* MovementPlannerAgentDirectControl_GetTargetDirection(MovementPlannerAgentDirectControl* self)
 {
     LockGuard guard(self->lock30);
     return &self->field40;
@@ -231,19 +231,19 @@ struct ScopedLock
     void* held;
 };
 
-struct Owner
+struct MovementPlannerAgentDirectControl
 {
     char pad00[0x30];
-    void* lock30;
+    void* Lock;
     char pad38[0x50 - 0x38];
-    float value50;
+    float TargetVector_fSpeed;
 };
 
-float MovementPlannerAgentDirectControl_GetTargetSpeed(Owner* self)
+float MovementPlannerAgentDirectControl_GetTargetSpeed(MovementPlannerAgentDirectControl* self)
 {
-    ScopedLock lock((void*)&self->lock30);
+    ScopedLock lock((void*)&self->Lock);
 
-    return self->value50;
+    return self->TargetVector_fSpeed;
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_GetTargetSpeed
 
@@ -294,19 +294,19 @@ struct ScopedWriteLock
     void* held;
 };
 
-struct Owner
+struct MovementPlannerAgentDirectControl
 {
     char pad00[0x30];
-    void* unk30;
+    void* Lock;
     char pad38[0x18];
-    float unk50;
+    float TargetVector_fSpeed;
 };
 
-void MovementPlannerAgentDirectControl_SetTargetSpeed(Owner* self, float value)
+void MovementPlannerAgentDirectControl_SetTargetSpeed(MovementPlannerAgentDirectControl* self, float value)
 {
-    ScopedWriteLock lock((void*)&self->unk30);
+    ScopedWriteLock lock((void*)&self->Lock);
 
-    self->unk50 = value;
+    self->TargetVector_fSpeed = value;
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_SetTargetSpeed
 
@@ -468,7 +468,7 @@ public:
 };
 
 // The object holding the lock at +0x10.  src: reasoned name
-struct Object
+struct MovementPlannerAgentDirectControl
 {
     uint8_t    pad000[0x10];
     BSSpinLock lock10;   // +0x10
@@ -477,7 +477,7 @@ struct Object
 };
 
 // Locks the object and returns the field at +0x40.  src: reasoned name
-uint8_t* MovementPlannerAgentDirectControl_QFaceTarget(Object* self)
+uint8_t* MovementPlannerAgentDirectControl_QFaceTarget(MovementPlannerAgentDirectControl* self)
 {
     LockGuard guard(self->lock10);
     return &self->field40;
@@ -995,32 +995,32 @@ void Destroy(BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent>
 
 // @f4 0x140f3c9b0
 namespace ns_MovementVector_SetEulerAnglesAndSpeed {
-struct Arg1;
-struct Object;
+struct NiPoint3;
+struct MovementVector;
 
-struct Arg1
+struct NiPoint3
 {
 	unsigned int u0;
 	unsigned int u4;
-	unsigned int u8;
+	unsigned int z;
 };
 
-struct Object
+struct MovementVector
 {
 	unsigned int u0;
 	unsigned int u4;
-	unsigned int u8;
+	unsigned int EulerAngles_z;
 	char pad0c[0x4];
-	float f10;
+	float fSpeed;
 };
 
-void MovementVector_SetEulerAnglesAndSpeed(Object* apThis, Arg1* apArg1, float afArg2)
+void MovementVector_SetEulerAnglesAndSpeed(MovementVector* apThis, NiPoint3* apArg1, float afArg2)
 {
 	apThis->u0 = apArg1->u0;
 	apThis->u4 = apArg1->u4;
-	unsigned int v0 = apArg1->u8;
-	apThis->u8 = v0;
-	apThis->f10 = afArg2;
+	unsigned int v0 = apArg1->z;
+	apThis->EulerAngles_z = v0;
+	apThis->fSpeed = afArg2;
 }
 }   // namespace ns_MovementVector_SetEulerAnglesAndSpeed
 

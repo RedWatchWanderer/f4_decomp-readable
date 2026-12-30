@@ -15,7 +15,7 @@ namespace ns_BSScript_Variable_FromString {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct ScriptTypeInfo
+struct SCRIPT_LOCAL
 {
     uint32_t BSScript_TypeInfo_GetRawType() const;
 
@@ -27,7 +27,7 @@ struct ScriptVariable
     void BSScript_Variable_Cleanup();
     void BSScript_Variable_FromString(const BSFixedString& text);
 
-    ScriptTypeInfo type;
+    SCRIPT_LOCAL type;
     void* value;
 };
 

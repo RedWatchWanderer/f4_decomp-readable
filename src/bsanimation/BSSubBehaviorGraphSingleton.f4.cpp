@@ -1107,15 +1107,15 @@ __forceinline void BSFree(void* p) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
 }
 
-struct FixedStr {
-    uint64_t data;
-    __forceinline ~FixedStr() {
+struct BSFixedString {
+    uint64_t pData;
+    __forceinline ~BSFixedString() {
         BSFixedString_dtor(this);
     }
 };
 
-struct HkObj {
-    virtual ~HkObj();
+struct hkbAnimationBindingWithTriggers {
+    virtual ~hkbAnimationBindingWithTriggers();
     virtual void vf1();
     virtual void vf2();
     virtual void OnZeroRef();
@@ -1129,10 +1129,10 @@ struct HkObj {
 };
 
 struct HkPtr {
-    HkObj* ptr;
+    hkbAnimationBindingWithTriggers* ptr;
 
     __forceinline ~HkPtr() {
-        HkObj* p = ptr;
+        hkbAnimationBindingWithTriggers* p = ptr;
         if (p && p->memSizeAndFlags != 0) {
             long prev;
             long nextVal;
@@ -1148,7 +1148,7 @@ struct HkPtr {
 };
 
 struct ScatterEntry {
-    FixedStr key;
+    BSFixedString key;
     HkPtr value;
     ScatterEntry* next;
 
@@ -1157,7 +1157,7 @@ struct ScatterEntry {
     }
 };
 
-typedef void (*Callback)(const FixedStr&, const HkPtr&);
+typedef void (*Callback)(const BSFixedString&, const HkPtr&);
 
 struct ScatterTableBase {
     uint32_t flagsOrReserved;

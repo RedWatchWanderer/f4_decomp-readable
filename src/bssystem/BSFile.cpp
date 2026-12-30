@@ -47,7 +47,7 @@ public:
 };
 }
 
-struct PageSource {
+struct PageCache {
     uint64_t unk00;
     BSFile::PageCache::PhysReadType readType;
     uint64_t unk10, unk18, unk20, unk28, unk30, unk38;
@@ -67,7 +67,7 @@ static inline void ReleaseBlock(void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-void BSFile_PageCache_dtor(PageSource* self)
+void BSFile_PageCache_dtor(PageCache* self)
 {
     VirtualFree(self->pages, 0, 0x8000);
     ReleaseBlock(self->flags);
@@ -81,21 +81,21 @@ void BSFile_PageCache_dtor(PageSource* self)
 
 // @f4 0x141b54590
 namespace ns_BSFile_PageCache_ReadAt {
-struct FileCriticalSection {
-  void *debugInfo;
+struct BSCriticalSection {
+  void *CriticalSection_DebugInfo;
   int32_t lockCount, recursionCount;
-  void *owningThread, *semaphore;
+  void *owningThread, *CriticalSection_LockSemaphore;
   uintptr_t spinCount;
 };
 extern "C" __declspec(dllimport) void
-EnterCriticalSection(FileCriticalSection *);
+EnterCriticalSection(BSCriticalSection *);
 extern "C" __declspec(dllimport) void
-LeaveCriticalSection(FileCriticalSection *);
+LeaveCriticalSection(BSCriticalSection *);
 extern "C" __declspec(dllimport) unsigned long
 WaitForSingleObjectEx(void *, unsigned long, int);
 struct FilePageLock {
-  FileCriticalSection *section;
-  FilePageLock(FileCriticalSection &s) : section(&s) {
+  BSCriticalSection *section;
+  FilePageLock(BSCriticalSection &s) : section(&s) {
     EnterCriticalSection(section);
   }
   void release() {
@@ -103,51 +103,51 @@ struct FilePageLock {
       LeaveCriticalSection(section);
   }
 };
-struct FilePageSlot {
-  FilePageSlot *next, *prev;
+struct PageInfo {
+  PageInfo *next, *pRight;
   unsigned state, key;
 };
 struct FilePageIndex {
-  FilePageSlot *unused, *active, **buckets, *entries;
+  PageInfo *unused, *active, **buckets, *entries;
   unsigned bucketCount;
   size_t allocationSize;
   char *buffer;
 };
-struct FilePageRead {
+struct ReadState {
   size_t transferred, key;
   volatile unsigned completed;
-  unsigned requested;
+  unsigned TagValue;
 };
-struct FilePageCache {
+struct PageCache {
   char state[8];
   char operation[0x30];
   size_t bytesRead;
-  FileCriticalSection lock;
+  BSCriticalSection lock;
   void *event;
   unsigned pages;
   void *pageStorage;
   void *indexStorage;
   FilePageIndex index;
   unsigned indexPageCount;
-  FilePageRead *reads;
+  ReadState *reads;
 };
-bool BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(FilePageIndex *, FilePageSlot **, size_t, size_t *, size_t *,
+bool BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(FilePageIndex *, PageInfo **, size_t, size_t *, size_t *,
                    size_t);
-void BSBTreeFile_PageInfoTable_ReleaseInfo(FilePageIndex *, FilePageSlot **);
+void BSBTreeFile_PageInfoTable_ReleaseInfo(FilePageIndex *, PageInfo **);
 
-struct PageSource {
-  unsigned flags;
+struct BSSystemFile {
+  unsigned uiFlags;
   unsigned setStatus(unsigned status) {
-    flags = (flags & 0x80000000u) | status;
+    uiFlags = (uiFlags & 0x80000000u) | status;
     return status;
   }
 };
-unsigned BSSystemFile_DoReadAsync(PageSource *, char *, size_t, size_t, void *);
+unsigned BSSystemFile_DoReadAsync(BSSystemFile *, char *, size_t, size_t, void *);
 bool BSSystemFileAsyncFunctor_Test(void *);
-unsigned BSSystemFile_DoReadAt(PageSource *, char *, size_t, size_t, FilePageRead *);
+unsigned BSSystemFile_DoReadAt(BSSystemFile *, char *, size_t, size_t, ReadState *);
 extern "C" __declspec(dllimport) int memcpy_s(void *, size_t, const void *,
                                               size_t);
-unsigned BSFile_PageCache_ReadAt(FilePageCache *cache, PageSource *source,
+unsigned BSFile_PageCache_ReadAt(PageCache *cache, BSSystemFile *source,
                        unsigned char stream, void *output, size_t bytes,
                        size_t offset, size_t &transferred) {
   unsigned error = 0;
@@ -162,19 +162,19 @@ unsigned BSFile_PageCache_ReadAt(FilePageCache *cache, PageSource *source,
       chunk = bytes;
     FilePageLock lock(cache->lock);
     FilePageIndex *index = &cache->index;
-    FilePageSlot *entry = 0;
+    PageInfo *entry = 0;
     char *buffer =
         BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(index, &entry, (prefix | page) + 1, &oldKey, &existing, 1)
             ? index->buffer + ((entry - index->entries) << 16)
             : 0;
     size_t slot = (size_t(buffer) - size_t(index->buffer)) >> 16;
-    FilePageSlot *record = index->entries + slot;
+    PageInfo *record = index->entries + slot;
     ptrdiff_t i = record - cache->index.entries;
-    FilePageRead *const &reads = cache->reads;
-    while (reads[i].completed != reads[i].requested)
+    ReadState *const &reads = cache->reads;
+    while (reads[i].completed != reads[i].TagValue)
       WaitForSingleObjectEx(cache->event, ~0UL, 0);
     if (!existing) {
-      if (static_cast<unsigned char>(source->flags >> 31) & 1) {
+      if (static_cast<unsigned char>(source->uiFlags >> 31) & 1) {
         unsigned status =
             BSSystemFile_DoReadAsync(source, buffer, 65536, page << 16, cache->operation);
         source->setStatus(status);
@@ -192,7 +192,7 @@ unsigned BSFile_PageCache_ReadAt(FilePageCache *cache, PageSource *source,
     total += copy;
     destination += copy;
     offset = 0;
-    FilePageSlot *release =
+    PageInfo *release =
         index->entries + ((size_t(buffer) - size_t(index->buffer)) >> 16);
     BSBTreeFile_PageInfoTable_ReleaseInfo(index, &release);
     lock.release();
@@ -205,21 +205,21 @@ unsigned BSFile_PageCache_ReadAt(FilePageCache *cache, PageSource *source,
 
 // @f4 0x141b54900
 namespace ns_BSFile_PageCache_PrefetchAt {
-struct FileCriticalSection {
-  void *debugInfo;
+struct BSCriticalSection {
+  void *CriticalSection_DebugInfo;
   int32_t lockCount, recursionCount;
-  void *owningThread, *semaphore;
+  void *owningThread, *CriticalSection_LockSemaphore;
   uintptr_t spinCount;
 };
 extern "C" __declspec(dllimport) void
-EnterCriticalSection(FileCriticalSection *);
+EnterCriticalSection(BSCriticalSection *);
 extern "C" __declspec(dllimport) void
-LeaveCriticalSection(FileCriticalSection *);
+LeaveCriticalSection(BSCriticalSection *);
 extern "C" __declspec(dllimport) unsigned long
 WaitForSingleObjectEx(void *, unsigned long, int);
 struct FilePageLock {
-  FileCriticalSection *section;
-  FilePageLock(FileCriticalSection &s) : section(&s) {
+  BSCriticalSection *section;
+  FilePageLock(BSCriticalSection &s) : section(&s) {
     EnterCriticalSection(section);
   }
   void release() {
@@ -227,42 +227,42 @@ struct FilePageLock {
       LeaveCriticalSection(section);
   }
 };
-struct FilePageSlot {
-  FilePageSlot *next, *prev;
+struct PageInfo {
+  PageInfo *next, *pRight;
   unsigned state, key;
 };
 struct FilePageIndex {
-  FilePageSlot *unused, *active, **buckets, *entries;
+  PageInfo *unused, *active, **buckets, *entries;
   unsigned bucketCount;
   size_t allocationSize;
   char *buffer;
 };
-struct FilePageRead {
+struct ReadState {
   size_t transferred, key;
   volatile unsigned completed;
-  unsigned requested;
+  unsigned TagValue;
 };
-struct FilePageCache {
+struct PageCache {
   char cacheState[0x40];
-  FileCriticalSection lock;
+  BSCriticalSection lock;
   void *event;
   unsigned pages;
   void *pageStorage;
   void *indexStorage;
   FilePageIndex index;
   unsigned indexPageCount;
-  FilePageRead *reads;
+  ReadState *reads;
 };
 struct FileReadService;
 struct FileRequest;
-bool BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(FilePageIndex *, FilePageSlot **, size_t, size_t *, size_t *,
+bool BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(FilePageIndex *, PageInfo **, size_t, size_t *, size_t *,
                    size_t);
-void BSBTreeFile_PageInfoTable_ReleaseInfo(FilePageIndex *, FilePageSlot **);
+void BSBTreeFile_PageInfoTable_ReleaseInfo(FilePageIndex *, PageInfo **);
 unsigned BSSystemFileStreamer_ReadAtAsync(FileReadService *, FileRequest *, char *, size_t, size_t,
                        unsigned, volatile unsigned *, volatile unsigned *,
-                       void **, bool, FilePageRead *);
+                       void **, bool, ReadState *);
 // src: BSFile::PageCache physical-read functor RTTI and the prefetch caller
-void BSFile_PageCache_PrefetchAt(FilePageCache *cache, FileReadService *file,
+void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *file,
                    unsigned char stream, FileRequest *request, size_t bytes,
                    size_t offset, unsigned priority) {
   size_t prefix = size_t(stream) << 24;
@@ -276,27 +276,27 @@ void BSFile_PageCache_PrefetchAt(FilePageCache *cache, FileReadService *file,
     FilePageLock lock(cache->lock);
     size_t key = (prefix | page) + 1;
     FilePageIndex *index = &cache->index;
-    FilePageSlot *entry = 0;
+    PageInfo *entry = 0;
     char *buffer = BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(index, &entry, key, &oldKey, &existing, 1)
                        ? index->buffer + ((entry - index->entries) << 16)
                        : 0;
     if (!existing) {
       size_t slot = (size_t(buffer) - size_t(index->buffer)) >> 16;
-      FilePageSlot *record = index->entries + slot;
+      PageInfo *record = index->entries + slot;
       ptrdiff_t i = record - cache->index.entries;
-      FilePageRead *const &reads = cache->reads;
-      while (reads[i].completed != reads[i].requested)
+      ReadState *const &reads = cache->reads;
+      while (reads[i].completed != reads[i].TagValue)
         WaitForSingleObjectEx(cache->event, ~0UL, 0);
       reads[i].key = key;
-      reads[i].requested = 0;
+      reads[i].TagValue = 0;
       reads[i].completed = 0;
       reads[i].transferred = 0;
-      FilePageRead *read = &reads[i];
+      ReadState *read = &reads[i];
       error = BSSystemFileStreamer_ReadAtAsync(file, request, buffer, 65536, page << 16, priority,
-                            &read->completed, &read->requested, &cache->event,
+                            &read->completed, &read->TagValue, &cache->event,
                             false, read);
     }
-    FilePageSlot *release =
+    PageInfo *release =
         index->entries + ((size_t(buffer) - size_t(index->buffer)) >> 16);
     BSBTreeFile_PageInfoTable_ReleaseInfo(index, &release);
     lock.release();
@@ -346,23 +346,23 @@ extern "C" void* BSFile_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" int MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct PageCache {
     volatile long refCount;
 };
 
-struct Cls {
+struct BSFile {
     void* vtable;
     uint8_t unk08[0x190];
-    RefCounted* unk_198;
+    PageCache* spPageCache;
     uint8_t unk_1a0[0x10];
 };
 
-extern "C" void BSFile_dtor(Cls* self)
+extern "C" void BSFile_dtor(BSFile* self)
 {
     self->vtable = &BSFile_vftable;
     BSFile_Close(self);
     BSSystemFileStreamer_ID_dtor(&self->unk_1a0);
-    RefCounted* rbx = self->unk_198;
+    PageCache* rbx = self->spPageCache;
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->refCount) == 0) {
             BSFile_PageCache_dtor(rbx);
@@ -378,19 +378,19 @@ extern "C" void BSFile_dtor(Cls* self)
 
 // @f4 0x141b54e30
 namespace ns_BSFile_EnableReadThroughStreamer {
-class Object;
+class BSFile;
 
 struct Member6c_Object
 {
 	char data[0x134];
 };
 
-struct Member1a0_Object
+struct ID
 {
 	char data[0x4];
 };
 
-class Object
+class BSFile
 {
 
 public:
@@ -403,39 +403,39 @@ public:
 	virtual void V6();
 	virtual void V7(unsigned __int64, unsigned int);
 	char pad08[0x20];
-	unsigned __int64 u28;
+	unsigned __int64 m_uiCurrentFilePos;
 	char pad30[0x18];
-	unsigned int u48;
+	unsigned int m_eMode;
 	char pad4c[0x20];
 	Member6c_Object k6c;
-	Member1a0_Object k1a0;
-	unsigned int u1a4;
+	ID PathID;
+	unsigned int uiStreamerPriority;
 	char pad1a8[0x1];
-	unsigned char u1a9;
+	unsigned char bReadThroughStreamer;
 };
 
 extern unsigned int NiFile_ms_iSeekSet;
 unsigned char BSSystemFileStreamer_QEnabled();
 void BSSystemFileStreamer_GetIDForPath_char(void*, void*);
 
-void BSFile_EnableReadThroughStreamer(Object* apThis, unsigned char auiArg1, unsigned int auiArg2)
+void BSFile_EnableReadThroughStreamer(BSFile* apThis, unsigned char auiArg1, unsigned int auiArg2)
 {
-	apThis->u1a4 = (unsigned int)auiArg2;
-	if ((unsigned char)auiArg1 != apThis->u1a9)
+	apThis->uiStreamerPriority = (unsigned int)auiArg2;
+	if ((unsigned char)auiArg1 != apThis->bReadThroughStreamer)
 	{
 	if (!(unsigned char)auiArg1)
 	{
-	apThis->V7(apThis->u28, NiFile_ms_iSeekSet);
-	apThis->u1a9 = (unsigned char)((unsigned char)auiArg1);
+	apThis->V7(apThis->m_uiCurrentFilePos, NiFile_ms_iSeekSet);
+	apThis->bReadThroughStreamer = (unsigned char)((unsigned char)auiArg1);
 	return;
 	}
-	if (!apThis->u48)
+	if (!apThis->m_eMode)
 	{
 	unsigned char enabled = BSSystemFileStreamer_QEnabled();
 	if ((unsigned char)enabled)
 	{
-	BSSystemFileStreamer_GetIDForPath_char(&apThis->k1a0, &apThis->k6c);
-	apThis->u1a9 = (unsigned char)((unsigned char)auiArg1);
+	BSSystemFileStreamer_GetIDForPath_char(&apThis->PathID, &apThis->k6c);
+	apThis->bReadThroughStreamer = (unsigned char)((unsigned char)auiArg1);
 	}
 	}
 	}
@@ -500,38 +500,38 @@ struct StateGuard {
     uint64_t unk00;
     uint64_t unk08;
 };
-struct ScratchBuffer;
-void NiFile_Flush(ScratchBuffer* buffer);
+struct BSFile;
+void NiFile_Flush(BSFile* buffer);
 void BSSystemFile_ctor_BSSystemFile_Win32_2(StateGuard* guard, uint32_t* state);
 void BSSystemFile_dtor(StateGuard* guard);
 
-struct ScratchBuffer {
+struct BSFile {
     void BSFile_Close();
 
     uint8_t unk00[0x30];
-    void* memory;
-    uint32_t state;
+    void* m_pBuffer;
+    uint32_t m_kSystemFile_uiFlags;
     uint8_t unk3c[0x10];
-    bool active;
+    bool m_bGood;
 };
 
 // Releases the buffer.
-void ScratchBuffer::BSFile_Close() {
-    if (active) {
-        uint32_t current = state & 0x3fffffff;
+void BSFile::BSFile_Close() {
+    if (m_bGood) {
+        uint32_t current = m_kSystemFile_uiFlags & 0x3fffffff;
         if (current == 0 || current == 3) {
             NiFile_Flush(this);
         }
     }
     StateGuard guard;
-    BSSystemFile_ctor_BSSystemFile_Win32_2(&guard, &state);
+    BSSystemFile_ctor_BSSystemFile_Win32_2(&guard, &m_kSystemFile_uiFlags);
     BSSystemFile_dtor(&guard);
-    void* block = memory;
+    void* block = m_pBuffer;
     if (block) {
         GetMemoryManager()->Deallocate(block, false);
-        memory = 0;
+        m_pBuffer = 0;
     }
-    active = false;
+    m_bGood = false;
 }
 }   // namespace ns_BSFile_Close
 
@@ -879,13 +879,13 @@ unsigned __int64 BSFile::ReadString(BSStringT<char, -1, DynamicMemoryManagementP
 
 // @f4 0x141b55620
 namespace ns_BSFile_GetLine {
-struct Cls {
+struct BSFile {
     virtual uint64_t Read(void* out, uint32_t count);
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t m_uiBufferAllocSize;
 };
 
-extern "C" uint64_t BSFile_GetLine(Cls* self, char* buf, uint64_t size, uint16_t terminator)
+extern "C" uint64_t BSFile_GetLine(BSFile* self, char* buf, uint64_t size, uint16_t terminator)
 {
     uint64_t total = 0;
     uint64_t written = 0;
@@ -894,8 +894,8 @@ extern "C" uint64_t BSFile_GetLine(Cls* self, char* buf, uint64_t size, uint16_t
         do {
             void** vtbl = *reinterpret_cast<void***>(self);
             char ch;
-            uint64_t n = reinterpret_cast<uint64_t(*)(Cls*, char*, uint32_t)>(vtbl[5])(self, &ch, 1);
-            self->unk08 += n;
+            uint64_t n = reinterpret_cast<uint64_t(*)(BSFile*, char*, uint32_t)>(vtbl[5])(self, &ch, 1);
+            self->m_uiAbsoluteCurrentPos += n;
             total += n;
             if (n != 1) {
                 break;
@@ -917,11 +917,11 @@ extern "C" uint64_t BSFile_GetLine(Cls* self, char* buf, uint64_t size, uint16_t
 namespace ns_BSFile_WriteString_wchar_t {
 extern "C" char str_empty_69;
 
-struct Cls {
+struct BSFile {
     uint8_t unk00[8];
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
     uint8_t unk10[0x170];
-    uint64_t unk180;
+    uint64_t uiTrueFilePos;
 };
 
 struct Arg {
@@ -929,7 +929,7 @@ struct Arg {
     uint16_t unk08;
 };
 
-extern "C" uint64_t BSFile_WriteString(Cls* self, Arg* arg, uint8_t flag)
+extern "C" uint64_t BSFile_WriteString(BSFile* self, Arg* arg, uint8_t flag)
 {
     uint16_t ax = arg->unk08;
     uint32_t count;
@@ -952,10 +952,10 @@ extern "C" uint64_t BSFile_WriteString(Cls* self, Arg* arg, uint8_t flag)
     uint64_t r8 = (flag != 0) ? 1ULL : 0ULL;
     r8 += count;
     r8 += r8;
-    typedef uint64_t (*Fn)(Cls*, void*, uint64_t);
+    typedef uint64_t (*Fn)(BSFile*, void*, uint64_t);
     uint64_t rax = reinterpret_cast<Fn>(r9[6])(self, rdx, r8);
-    self->unk08 += rax;
-    self->unk180 += rax;
+    self->m_uiAbsoluteCurrentPos += rax;
+    self->uiTrueFilePos += rax;
     return rax >> 1;
 }
 }   // namespace ns_BSFile_WriteString_wchar_t
@@ -1097,16 +1097,16 @@ unsigned __int64 BSFile::WriteString(const BSFixedStringCS& arString, bool abBin
 namespace ns_BSFile_Exist {
 extern "C" int (*imp_access)(const char*, int);
 
-struct BSFile_Exist_Struct {
+struct BSFile {
     uint8_t unk00[0x38];
-    uint32_t unk38;
+    uint32_t m_kSystemFile_uiFlags;
     uint8_t unk3c[0x30];
     char path[0x100];
 };
 
-extern "C" bool BSFile_Exist(BSFile_Exist_Struct* self)
+extern "C" bool BSFile_Exist(BSFile* self)
 {
-    uint32_t state = self->unk38 & 0x3FFFFFFF;
+    uint32_t state = self->m_kSystemFile_uiFlags & 0x3FFFFFFF;
     if (state == 0 || state == 3) {
         return true;
     }
@@ -1278,13 +1278,13 @@ namespace ns_BSFile_DoWrite {
 unsigned long long NiFile_DoWrite(void* object);
 
 // src: reasoned layout: a running total at +0x180
-struct Object {
+struct BSFile {
     char unk000[0x180];
     unsigned long long total;  // 180
 };
 
 // src: reasoned; adds NiFile_DoWrite's result to the running total. Name unknown.
-void BSFile_DoWrite(Object* object)
+void BSFile_DoWrite(BSFile* object)
 {
     object->total += NiFile_DoWrite(object);
 }
@@ -1292,26 +1292,26 @@ void BSFile_DoWrite(Object* object)
 
 // @f4 0x141b55b10
 namespace ns_BSFile_Prefetch {
-struct Object;
+struct BSFile;
 
-struct Member38_Object
+struct BSSystemFile
 {
 	char data[0x160];
 };
 
-struct Member1a0_Object
+struct ID
 {
 	char data[0x8];
 };
 
-struct Object
+struct BSFile
 {
 	char pad00[0x38];
-	Member38_Object k38;
-	unsigned __int64 u198;
-	Member1a0_Object k1a0;
-	unsigned char u1a8;
-	unsigned char u1a9;
+	BSSystemFile m_kSystemFile;
+	unsigned __int64 spPageCache;
+	ID PathID;
+	unsigned char BasePageOffset;
+	unsigned char bReadThroughStreamer;
 };
 
 unsigned char BSSystemFileStreamer_QEnabled();
@@ -1319,20 +1319,20 @@ void BSFile_PageCache_PrefetchAt(unsigned __int64, void*, unsigned int, void*, u
 unsigned char BSSystemFileStreamer_RequestAt(void*, void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 void BSSystemFileStreamer_Signal();
 
-unsigned char BSFile_Prefetch(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+unsigned char BSFile_Prefetch(BSFile* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
 {
 	unsigned char enabled = BSSystemFileStreamer_QEnabled();
 	if ((unsigned char)enabled)
 	{
-	if (apThis->u1a9)
+	if (apThis->bReadThroughStreamer)
 	{
-	unsigned __int64 u1982 = apThis->u198;
+	unsigned __int64 u1982 = apThis->spPageCache;
 	if (u1982)
 	{
-	BSFile_PageCache_PrefetchAt(u1982, &apThis->k38, apThis->u1a8, &apThis->k1a0, auiArg2, auiArg1, (unsigned int)auiArg3);
+	BSFile_PageCache_PrefetchAt(u1982, &apThis->m_kSystemFile, apThis->BasePageOffset, &apThis->PathID, auiArg2, auiArg1, (unsigned int)auiArg3);
 	return 1;
 	}
-	unsigned char requestAt = BSSystemFileStreamer_RequestAt(&apThis->k38, &apThis->k1a0, auiArg2, auiArg1, (unsigned int)auiArg3, 0);
+	unsigned char requestAt = BSSystemFileStreamer_RequestAt(&apThis->m_kSystemFile, &apThis->PathID, auiArg2, auiArg1, (unsigned int)auiArg3, 0);
 	unsigned int v1 = (unsigned char)requestAt;
 	if ((unsigned char)requestAt)
 	{
@@ -1449,10 +1449,10 @@ unsigned __int64 BSFile::ReadUsingExtraFeatures(void* pBuffer, unsigned __int64 
 
 // @f4 0x141b55d50
 namespace ns_BSFile_ctor {
-struct FileHandle
+struct BSSystemFile
 {
-    uint32_t state;
-    void* resource;
+    uint32_t uiFlags;
+    void* hFile;
 };
 
 struct NiFile
@@ -1464,7 +1464,7 @@ struct NiFile
     size_t bufferLength;
     size_t bufferCapacity;
     void* file;
-    FileHandle handle;
+    BSSystemFile handle;
     uint32_t errorCode;
     bool swapBytes;
 };
@@ -1490,8 +1490,8 @@ struct BSFile : NiFile
 
 extern const void* BSFile_vftable[];
 NiFile* NiFile_ctor_NiFile_Win32(NiFile* file);
-FileHandle* BSSystemFile_ctor_BSSystemFile_Win32_2(FileHandle* temporary, FileHandle* source);
-void BSSystemFile_dtor(FileHandle* handle);
+BSSystemFile* BSSystemFile_ctor_BSSystemFile_Win32_2(BSSystemFile* temporary, BSSystemFile* source);
+void BSSystemFile_dtor(BSSystemFile* handle);
 
 BSFile* BSFile_ctor(BSFile* file)
 {
@@ -1509,7 +1509,7 @@ BSFile* BSFile_ctor(BSFile* file)
     file->bufferLength = 0;
     file->file = 0;
 
-    FileHandle previousHandle;
+    BSSystemFile previousHandle;
     BSSystemFile_ctor_BSSystemFile_Win32_2(&previousHandle, &file->handle);
     BSSystemFile_dtor(&previousHandle);
 
@@ -1529,23 +1529,23 @@ BSFile* BSFile_ctor(BSFile* file)
 
 // @f4 0x141b55ef0
 namespace ns_BSFile_AllocateBuffer {
-struct Object;
+struct BSFile;
 
-struct Object
+struct BSFile
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 m_uiBufferAllocSize;
 	char pad18[0x18];
-	unsigned __int64 u30;
+	unsigned __int64 m_pBuffer;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSFile_AllocateBuffer(Object* apThis, unsigned __int64 auiArg1)
+void BSFile_AllocateBuffer(BSFile* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 u302 = apThis->u30;
+	unsigned __int64 u302 = apThis->m_pBuffer;
 	if (u302)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -1553,9 +1553,9 @@ void BSFile_AllocateBuffer(Object* apThis, unsigned __int64 auiArg1)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
-	apThis->u30 = 0;
+	apThis->m_pBuffer = 0;
 	}
-	apThis->u10 = auiArg1;
+	apThis->m_uiBufferAllocSize = auiArg1;
 	if (auiArg1)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -1563,7 +1563,7 @@ void BSFile_AllocateBuffer(Object* apThis, unsigned __int64 auiArg1)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r3 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(auiArg1, 0, false);
-	apThis->u30 = r3;
+	apThis->m_pBuffer = r3;
 	}
 }
 }   // namespace ns_BSFile_AllocateBuffer
@@ -1973,26 +1973,26 @@ struct BSFile_InvalidateFilePointer_Temp
 {
     uint8_t data[0x10];
 };
-struct BSFile_InvalidateFilePointer_Source
+struct BSSystemFile
 {
     uint8_t data[8];
 };
-void BSSystemFile_ctor_BSSystemFile_Win32_2(BSFile_InvalidateFilePointer_Temp* temp, BSFile_InvalidateFilePointer_Source* source);
+void BSSystemFile_ctor_BSSystemFile_Win32_2(BSFile_InvalidateFilePointer_Temp* temp, BSSystemFile* source);
 void BSSystemFile_dtor(BSFile_InvalidateFilePointer_Temp* temp);
 
 // Reasoned: builds a temporary from the source (0x38) and processes it.
-struct BSFile_InvalidateFilePointer_Object
+struct BSFile
 {
     void BSFile_InvalidateFilePointer();
 
     uint8_t               unk00[0x38];
-    BSFile_InvalidateFilePointer_Source  source; // 0x38
+    BSSystemFile  m_kSystemFile; // 0x38
 };
 
-void BSFile_InvalidateFilePointer_Object::BSFile_InvalidateFilePointer()
+void BSFile::BSFile_InvalidateFilePointer()
 {
     BSFile_InvalidateFilePointer_Temp temp;
-    BSSystemFile_ctor_BSSystemFile_Win32_2(&temp, &source);
+    BSSystemFile_ctor_BSSystemFile_Win32_2(&temp, &m_kSystemFile);
     BSSystemFile_dtor(&temp);
 }
 }   // namespace ns_BSFile_InvalidateFilePointer

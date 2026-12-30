@@ -523,9 +523,9 @@ int hknpPairCollisionFilter::enableCollisionsBetween(hknpWorld* world, hknpBodyI
 
 // @f4 0x1418ebe40
 namespace ns_hknpPairCollisionFilter_clearAll {
-struct Object;
+struct hknpPairCollisionFilter;
 
-struct Object
+struct hknpPairCollisionFilter
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -533,7 +533,7 @@ struct Object
 
 void hkMapBase_clear_hknpPairCollisionFilter(void*);
 
-void hknpPairCollisionFilter_clearAll(Object* apArg1)
+void hknpPairCollisionFilter_clearAll(hknpPairCollisionFilter* apArg1)
 {
     hkMapBase_clear_hknpPairCollisionFilter(&apArg1->m18);
 }
@@ -943,7 +943,7 @@ void hkMapBase_clear_hknpPairCollisionFilter(Object* array)
 
 // @f4 0x1418ec360
 namespace ns_hkMapBase_clearAndDeallocate_hknpPairCollisionFilter {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10(void* data, uint32_t size);
@@ -955,9 +955,9 @@ struct Buffer {
     uint32_t count;
 };
 
-void hkMapBase_clear_hknpPairCollisionFilter(Buffer* buffer, Allocator* allocator);
+void hkMapBase_clear_hknpPairCollisionFilter(Buffer* buffer, hkMemoryAllocator* allocator);
 
-void hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(Buffer* buffer, Allocator* allocator)
+void hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(Buffer* buffer, hkMemoryAllocator* allocator)
 {
     hkMapBase_clear_hknpPairCollisionFilter(buffer, allocator);
     if ((buffer->flags & 0x80000000u) == 0) {

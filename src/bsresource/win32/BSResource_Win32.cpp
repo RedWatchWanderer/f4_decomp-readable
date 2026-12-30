@@ -286,7 +286,7 @@ namespace ns_BSResource_DefaultLocationData_dtor {
 extern "C" void* BSResource_DefaultLocationData_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 
-struct Cls {
+struct DefaultLocationData {
     void* vtable;
     uint64_t unk08;
     void* ptr10;
@@ -294,7 +294,7 @@ struct Cls {
     void* ptr20;
 };
 
-extern "C" void BSResource_DefaultLocationData_dtor(Cls* self)
+extern "C" void BSResource_DefaultLocationData_dtor(DefaultLocationData* self)
 {
     self->vtable = &BSResource_DefaultLocationData_vftable;
     if (self->ptr10 != nullptr) {

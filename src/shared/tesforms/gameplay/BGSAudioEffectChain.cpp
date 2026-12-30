@@ -81,13 +81,13 @@ BGSAudioEffectChain::BGSAudioEffectChain()
 // @f4 0x1402c9c00
 namespace ns_BGSAudioEffectChain_QEffectCount {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct BGSAudioEffectChain {
     uint8_t unknown0[24];
     int value;
 };
 
 // Reads the value through argument 1.
-int BGSAudioEffectChain_QEffectCount(Owner* p) { return p->value; }
+int BGSAudioEffectChain_QEffectCount(BGSAudioEffectChain* p) { return p->value; }
 }   // namespace ns_BGSAudioEffectChain_QEffectCount
 
 // @f4 0x1402c9c10
@@ -302,9 +302,9 @@ void BGSAudioEffectChain::BGSAudioEffectChain_ClearData()
 
 // @f4 0x1402ca1a0
 namespace ns_BGSAudioEffectChain_ForEachEffectImpl {
-struct Object;
+struct BGSAudioEffectChain;
 
-struct Object
+struct BGSAudioEffectChain
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -312,7 +312,7 @@ struct Object
 
 void BSTArray_ForEach_BSIAudioEffectVisitorBase(void*);
 
-void BGSAudioEffectChain_ForEachEffectImpl(Object* apArg1)
+void BGSAudioEffectChain_ForEachEffectImpl(BGSAudioEffectChain* apArg1)
 {
     BSTArray_ForEach_BSIAudioEffectVisitorBase(&apArg1->m8);
 }
@@ -439,7 +439,7 @@ uint32_t BSTArray_ForEach_lambda_9ca40b5c(ItemArray* items, Context* context)
 namespace ns_BSTArray_ForEach_BSIAudioEffectVisitorBase {
 class Item;
 
-class Visitor
+class BSIAudioEffectVisitorBase
 {
 public:
     virtual uint32_t unknown000(Item* item);
@@ -448,14 +448,14 @@ public:
 class ItemArray
 {
 public:
-    uint32_t BSTArray_ForEach_BSIAudioEffectVisitorBase(Visitor* visitor);
+    uint32_t BSTArray_ForEach_BSIAudioEffectVisitorBase(BSIAudioEffectVisitorBase* visitor);
 
     Item** data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_BSIAudioEffectVisitorBase(Visitor* visitor)
+uint32_t ItemArray::BSTArray_ForEach_BSIAudioEffectVisitorBase(BSIAudioEffectVisitorBase* visitor)
 {
     uint32_t result = 1;
     Item** begin = count == 0 ? 0 : data;
@@ -1400,16 +1400,16 @@ void BSTScatterTableKernel_NoOpFunctor_BSIAudioEffectParameters()
 
 // @f4 0x1402cb110
 namespace ns_BSMemStorage_QBuffer {
-struct Object
+struct BSMemStorage
 {
     uint8_t unk00[0x30];
-    uint64_t value; // 0x30
+    uint64_t pBuffer; // 0x30
 };
 
 // Returns the 64-bit field at offset 0x30.
-uint64_t BSMemStorage_QBuffer(const Object* object)
+uint64_t BSMemStorage_QBuffer(const BSMemStorage* object)
 {
-    return object->value;
+    return object->pBuffer;
 }
 }   // namespace ns_BSMemStorage_QBuffer
 

@@ -20,35 +20,35 @@ struct ResetTarget {
 };
 
 // The controller being updated.  src: reasoned name
-struct Controller {
+struct NiPSysResetOnLoopCtlr {
     uint8_t pad00[0x10];  // 0x010
-    uint16_t flags;       // 0x010
+    uint16_t m_uFlags;       // 0x010
     uint8_t pad12[0x1e];  // 0x012
-    float current;        // 0x030
+    float m_fScaledTime;        // 0x030
     uint8_t pad34[0x04];  // 0x034
-    ResetTarget* target;  // 0x038
+    ResetTarget* m_pkTarget;  // 0x038
     uint8_t pad40[0x08];  // 0x040
-    float previous;       // 0x048
+    float m_fLastScaledTime;       // 0x048
 };
 
 // Resets the loop controller when the time wraps.  src: reasoned name
-void NiPSysResetOnLoopCtlr_Update(Controller* self, float* time)
+void NiPSysResetOnLoopCtlr_Update(NiPSysResetOnLoopCtlr* self, float* time)
 {
-    self->flags &= 0xfff9;
+    self->m_uFlags &= 0xfff9;
 
-    if (self->target == NULL)
+    if (self->m_pkTarget == NULL)
         return;
 
     if (NiTimeController_DontDoUpdate(self, *time))
         return;
 
-    if (real_ff7fffff == self->previous)
-        self->previous = self->current;
+    if (real_ff7fffff == self->m_fLastScaledTime)
+        self->m_fLastScaledTime = self->m_fScaledTime;
 
-    if (self->previous > self->current)
-        self->target->reset = 1;
+    if (self->m_fLastScaledTime > self->m_fScaledTime)
+        self->m_pkTarget->reset = 1;
 
-    self->previous = self->current;
+    self->m_fLastScaledTime = self->m_fScaledTime;
 }
 
 // @f4 0x142af3c00

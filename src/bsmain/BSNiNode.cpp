@@ -126,17 +126,17 @@ void BSNiNode_CopyMembers(void)
 
 // @f4 0x141cd4710
 namespace ns_BSNiNode_ctor {
-struct Object;
+struct BSNiNode;
 
-struct Object
+struct BSNiNode
 {
 	void** pVtable;
 };
 
 extern void* BSNiNode_vftable[];
-void NiNode_ctor(Object*, unsigned int);
+void NiNode_ctor(BSNiNode*, unsigned int);
 
-Object* BSNiNode_ctor(Object* apThis)
+BSNiNode* BSNiNode_ctor(BSNiNode* apThis)
 {
 	NiNode_ctor(apThis, 0);
 	apThis->pVtable = BSNiNode_vftable;

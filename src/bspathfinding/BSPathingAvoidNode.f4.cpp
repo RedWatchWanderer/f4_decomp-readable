@@ -16,34 +16,34 @@ inline MemoryManager& GetMemoryManager() {
     return MemoryManager_Instance_cbuffer;
 }
 
-struct ChildList;
-void BSTArrayHeapAllocator_ctor(ChildList* list);
+struct BSPathingAvoidNodeArray;
+void BSTArrayHeapAllocator_ctor(BSPathingAvoidNodeArray* list);
 void BSTArrayBase_ctor(void* base);
 
 // A heap-allocated BSTArray with a trailing counter.  src: modding community (BSTArray)
-struct ChildList {
-    ChildList() {
+struct BSPathingAvoidNodeArray {
+    BSPathingAvoidNodeArray() {
         BSTArrayHeapAllocator_ctor(this);
-        BSTArrayBase_ctor(&size);
-        count = 0;
+        BSTArrayBase_ctor(&iSize);
+        m_uiRefCount = 0;
     }
 
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0c;
-    uint32_t size;
+    uint32_t iSize;
     uint32_t unk14;
-    uint32_t count;
+    uint32_t m_uiRefCount;
     uint32_t unk1c;
 };
 
 struct ChildOwner;
-void BSTArray_CopyTo_BSPathingAvoidNode(ChildOwner* owner, ChildList* list);
+void BSTArray_CopyTo_BSPathingAvoidNode(ChildOwner* owner, BSPathingAvoidNodeArray* list);
 
 // Creates a child list and registers it with owner.
-ChildList* BSPathingAvoidNodeArray_Clone(ChildOwner* owner) {
-    void* memory = GetMemoryManager().Allocate(sizeof(ChildList), 0, false);
-    ChildList* list = memory ? new (memory) ChildList() : 0;
+BSPathingAvoidNodeArray* BSPathingAvoidNodeArray_Clone(ChildOwner* owner) {
+    void* memory = GetMemoryManager().Allocate(sizeof(BSPathingAvoidNodeArray), 0, false);
+    BSPathingAvoidNodeArray* list = memory ? new (memory) BSPathingAvoidNodeArray() : 0;
     BSTArray_CopyTo_BSPathingAvoidNode(owner, list);
     return list;
 }

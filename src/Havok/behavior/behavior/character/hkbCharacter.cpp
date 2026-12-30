@@ -147,7 +147,7 @@ namespace ns_hkbCharacter_getNearbyCharacters {
 extern const __declspec(align(16)) int hkMath_hkSse_floatThree[4];
 extern const __declspec(align(16)) int hkMath_hkSse_floatHalf[4];
 
-struct hkbTrackHeader
+struct TrackHeader
 {
     short m_capacity;
     short m_numData;
@@ -158,19 +158,19 @@ struct hkbTrackHeader
     char m_pad2[3];
 };
 
-class hkbGeneratorOutputTracks
+class Tracks
 {
 public:
     int m_masterHeader;
-    int m_numTracks;
+    int m_masterHeader_m_numTracks;
     char m_pad[8];
-    hkbTrackHeader m_headers[1];
+    TrackHeader m_headers[1];
 };
 
 class hkbGeneratorOutput
 {
 public:
-    hkbGeneratorOutputTracks* m_tracks;
+    Tracks* m_tracks;
     bool m_deleteTracks;
 
     const hkQsTransformf& getWorldFromModel() const
@@ -255,12 +255,12 @@ private:
 
 extern void hkStringPtr_ctor_char(void* self, const char* str) throw();
 
-class NameRef
+class hkStringPtr
 {
 public:
-    __forceinline NameRef() throw() { hkStringPtr_ctor_char(this, 0); }
+    __forceinline hkStringPtr() throw() { hkStringPtr_ctor_char(this, 0); }
 private:
-    const char* m_string;
+    const char* m_stringAndFlag;
 };
 
 class hkaBoneAttachment : public hkReferencedObject
@@ -268,11 +268,11 @@ class hkaBoneAttachment : public hkReferencedObject
 public:
     hkaBoneAttachment() throw() : m_attachment(0), m_boneIndex(-1) {}
 
-    NameRef m_originalSkeletonName;
+    hkStringPtr m_originalSkeletonName;
     char m_pad[8];
     hkMatrix4f m_boneFromAttachment;
     hkReferencedObject* m_attachment;
-    NameRef m_name;
+    hkStringPtr m_name;
     hkInt16 m_boneIndex;
 };
 
@@ -512,25 +512,25 @@ void hkbCharacter_allocateOutput(uint8_t* self)
 
 // @f4 0x14187ecf0
 namespace ns_hkbCharacter_setCapabilities {
-struct Object;
+struct hkbCharacter;
 
-struct Object
+struct hkbCharacter
 {
     uint8_t pad0[0xd0];
-    int md0; // +0xd0
-    int md4; // +0xd4
+    int m_capabilities; // +0xd0
+    int m_effectiveCapabilities; // +0xd4
 };
 
-void hkbCharacter_ensureDriversSupportCapabilities(Object*, int);
-void hkbCharacter_refreshOutput(Object*);
+void hkbCharacter_ensureDriversSupportCapabilities(hkbCharacter*, int);
+void hkbCharacter_refreshOutput(hkbCharacter*);
 
-void hkbCharacter_setCapabilities(Object* apArg1, int apArg2)
+void hkbCharacter_setCapabilities(hkbCharacter* apArg1, int apArg2)
 {
-    int value = apArg1->md4;
-    apArg1->md0 = apArg2;
-    apArg1->md4 = apArg2;
+    int value = apArg1->m_effectiveCapabilities;
+    apArg1->m_capabilities = apArg2;
+    apArg1->m_effectiveCapabilities = apArg2;
     hkbCharacter_ensureDriversSupportCapabilities(apArg1, apArg2);
-    if (value != apArg1->md4)
+    if (value != apArg1->m_effectiveCapabilities)
     {
         hkbCharacter_refreshOutput(apArg1);
     }
@@ -558,12 +558,12 @@ void hkbCharacter_optimizeCapabilities(int64_t self)
 
 // @f4 0x14187eda0
 namespace ns_hkbCharacter_setAssetManager {
-struct Object;
+struct hkbCharacter;
 
-struct Object
+struct hkbCharacter
 {
     uint8_t pad0[0xc8];
-    void* mc8; // +0xc8
+    void* m_assetManager; // +0xc8
 };
 
 void hkbProjectAssetManager_unloadCharacterInstanceInternal(void*, void*);
@@ -602,20 +602,20 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbCharacter_setAssetManager(Object* apArg1, void* apArg2)
+void hkbCharacter_setAssetManager(hkbCharacter* apArg1, void* apArg2)
 {
-    if (apArg1->mc8 != apArg2)
+    if (apArg1->m_assetManager != apArg2)
     {
         if (apArg2 != 0)
         {
             HkAddReference(apArg2);
         }
-        if (apArg1->mc8 != 0)
+        if (apArg1->m_assetManager != 0)
         {
-            hkbProjectAssetManager_unloadCharacterInstanceInternal(apArg1->mc8, apArg1);
-            HkRemoveReference(apArg1->mc8);
+            hkbProjectAssetManager_unloadCharacterInstanceInternal(apArg1->m_assetManager, apArg1);
+            HkRemoveReference(apArg1->m_assetManager);
         }
-        apArg1->mc8 = apArg2;
+        apArg1->m_assetManager = apArg2;
     }
 }
 }   // namespace ns_hkbCharacter_setAssetManager
@@ -741,13 +741,13 @@ void hkbCharacter::setAnimationBindingSet(hkbAnimationBindingSet* animationBindi
 
 // @f4 0x14187efe0
 namespace ns_hkbCharacter_setRagdollInterface {
-struct Object;
+struct hkbCharacter;
 
-struct Object
+struct hkbCharacter
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
-    void* m48; // +0x48
+    void* m_ragdollDriver; // +0x40
+    void* m_ragdollInterface; // +0x48
 };
 
 
@@ -798,20 +798,20 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbCharacter_setRagdollInterface(Object* apArg1, void* apArg2)
+void hkbCharacter_setRagdollInterface(hkbCharacter* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m48 != 0)
+    if (apArg1->m_ragdollInterface != 0)
     {
-        HkRemoveReference(apArg1->m48);
+        HkRemoveReference(apArg1->m_ragdollInterface);
     }
-    (&apArg1->m48)[0] = apArg2;
-    if (apArg1->m40 != 0)
+    (&apArg1->m_ragdollInterface)[0] = apArg2;
+    if (apArg1->m_ragdollDriver != 0)
     {
-        hkbRagdollDriver_setRagdollInterface(apArg1->m40, apArg2);
+        hkbRagdollDriver_setRagdollInterface(apArg1->m_ragdollDriver, apArg2);
     }
     hkbCharacter_refreshOutput(apArg1);
 }
@@ -819,18 +819,18 @@ void hkbCharacter_setRagdollInterface(Object* apArg1, void* apArg2)
 
 // @f4 0x14187f090
 namespace ns_hkbCharacter_getLuaState {
-struct Object;
+struct hkbCharacter;
 
-struct Object
+struct hkbCharacter
 {
     uint8_t pad0[0xc0];
-    void* mc0; // +0xc0
+    void* m_characterLuaState; // +0xc0
 };
 
 
-void* hkbCharacter_getLuaState(Object* apArg1)
+void* hkbCharacter_getLuaState(hkbCharacter* apArg1)
 {
-    return apArg1->mc0;
+    return apArg1->m_characterLuaState;
 }
 }   // namespace ns_hkbCharacter_getLuaState
 
@@ -1182,16 +1182,16 @@ void hkbCharacter::getOutputSetupInternal(hkbGeneratorOutput::OutputSetup& setup
 
 // @f4 0x14187f6e0
 namespace ns_hkbCharacter_refreshOutput {
-struct Object {
+struct hkbCharacter {
     char pad00[0x30];
-    void* pTarget;
+    void* m_generatorOutput;
 };
 
-void hkbCharacter_allocateOutput(Object* object);
+void hkbCharacter_allocateOutput(hkbCharacter* object);
 
-void hkbCharacter_refreshOutput(Object* object)
+void hkbCharacter_refreshOutput(hkbCharacter* object)
 {
-    if (object->pTarget != 0)
+    if (object->m_generatorOutput != 0)
         hkbCharacter_allocateOutput(object);
 }
 }   // namespace ns_hkbCharacter_refreshOutput
@@ -1256,12 +1256,12 @@ void hkbCharacter::filterRigidBodyResults(hkbPhysicsInterface* physicsInterface,
 namespace ns_hkbCharacter_computeOutputTracks {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
-struct Object;
+struct OutputSetup;
 struct hkbCharacter;
 struct Object3;
 struct Object4;
 
-struct Object
+struct OutputSetup
 {
     uint8_t pad0[0x14];
     int m14; // +0x14
@@ -1270,7 +1270,7 @@ struct Object
 
 struct hkbCharacter
 {
-    void computeOutputTracks(Object* setup) const;
+    void computeOutputTracks(OutputSetup* setup) const;
     uint8_t pad0[0xd4];
     unsigned char md4; // +0xd4
 };
@@ -1293,7 +1293,7 @@ void* hkBitFieldBase_setSizeAndFill(void*, int, int, int);
 void* hkArrayUtil_reserve(void*, void*, Object3*, int, int);
 
 // src: PC_PDB_2019 0x14187f800
-void hkbCharacter::computeOutputTracks(Object* setup) const
+void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
 {
     __int64 tmp;
     setup->m14 = 0;
@@ -1417,14 +1417,14 @@ public:
 extern void hkbGeneratorOutputUtils_zeroTracks(hkbGeneratorOutput &output) throw();
 
 struct hkaSkeletonX { char pad[0x30]; int m_numBones; char pad2[4]; hkQsTransformf *m_referencePose; };
-struct hkbCharacterSetupX { char pad[0x20]; hkaSkeletonX *m_skeleton; };
+struct hkbCharacterSetup { char pad[0x20]; hkaSkeletonX *m_skeleton; };
 
 class hkbCharacter {
 public:
   char pad0[0x30];
   hkbGeneratorOutput *m_generatorOutput;
   char pad1[0x40];
-  hkbCharacterSetupX *m_setup;
+  hkbCharacterSetup *m_setup;
   void allocateOutputInternal(hkbGeneratorOutput::OutputSetup &setup);
 };
 
@@ -1462,25 +1462,25 @@ void hkStringPtr_ctor_char(void* object, int flags);
 
 extern const char hkaBoneAttachment_vftable;
 
-struct BoneAttachment {
+struct hkaBoneAttachment {
     const void* vtable;
-    uint32_t flags;
+    uint32_t m_memSizeAndRefCount;
     uint8_t unk0c[4];
     uint8_t unk10[0x50];
-    uint64_t slot60;
+    uint64_t m_attachment;
     uint8_t unk68[8];
-    int16_t unk70;
+    int16_t m_boneIndex;
 };
 
-BoneAttachment* hkaBoneAttachment_ctor(BoneAttachment* object)
+hkaBoneAttachment* hkaBoneAttachment_ctor(hkaBoneAttachment* object)
 {
     const void* vtable = &hkaBoneAttachment_vftable;
-    object->flags = 0xffff0001u;
+    object->m_memSizeAndRefCount = 0xffff0001u;
     object->vtable = vtable;
     hkStringPtr_ctor_char(&object->unk10, 0);
-    object->slot60 = 0;
+    object->m_attachment = 0;
     hkStringPtr_ctor_char(&object->unk68, 0);
-    object->unk70 = -1;
+    object->m_boneIndex = -1;
     return object;
 }
 }   // namespace ns_hkaBoneAttachment_ctor_hkbCharacter
@@ -1921,13 +1921,13 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x141880400
 namespace ns_hkbDockingDriver_dtor {
-struct Object;
+struct hkbDockingDriver;
 
-struct Object
+struct hkbDockingDriver
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_dockingTarget; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -1951,13 +1951,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbDockingDriver_dtor(Object* apArg1)
+void* hkbDockingDriver_dtor(hkbDockingDriver* apArg1)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->m_dockingTarget != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_dockingTarget);
     }
-    apArg1->m10 = 0;
+    apArg1->m_dockingTarget = 0;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -2614,7 +2614,7 @@ void* hkbEventQueue_scalar_deleting_dtor(void* p, uint32_t flags) {
 // @f4 0x141880d10
 namespace ns_hkArrayBase_hkaBoneAttachment_clearAndDeallocate {
 typedef void* Element;
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -2625,10 +2625,10 @@ struct Array {
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hkaBoneAttachment_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hkaBoneAttachment_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkaBoneAttachment_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hkaBoneAttachment_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
         allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
@@ -2640,7 +2640,7 @@ void Array::hkArrayBase_hkaBoneAttachment_clearAndDeallocate(Allocator& allocato
 // @f4 0x141880d70
 namespace ns_hkArrayBase_hkbCharacter_clearAndDeallocate {
 typedef void* Element;
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -2651,10 +2651,10 @@ struct Array {
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_hkbCharacter_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hkbCharacter_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkbCharacter_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hkbCharacter_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
         allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
@@ -3010,17 +3010,17 @@ void AssignRefCountedPtr(RefHolder* self, RefCountedObject* value)
 namespace ns_hkRefPtr_hkbDockingDriver_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkbDockingDriver
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkbDockingDriver();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -3029,18 +3029,18 @@ public:
     };
 };
 
-void hkRefPtr_hkbDockingDriver_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkbDockingDriver_setAndDontIncrementRefCount(hkbDockingDriver** slot, hkbDockingDriver* object)
 {
-    RefCountedObject* old = *slot;
+    hkbDockingDriver* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -3052,17 +3052,17 @@ void hkRefPtr_hkbDockingDriver_setAndDontIncrementRefCount(RefCountedObject** sl
 namespace ns_hkRefPtr_hkbFootIkDriver_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkbFootIkDriver
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkbFootIkDriver();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -3071,18 +3071,18 @@ public:
     };
 };
 
-void hkRefPtr_hkbFootIkDriver_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkbFootIkDriver_setAndDontIncrementRefCount(hkbFootIkDriver** slot, hkbFootIkDriver* object)
 {
-    RefCountedObject* old = *slot;
+    hkbFootIkDriver* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }
@@ -3125,17 +3125,17 @@ void hkRefPtr_hkbHandIkDriver_setAndDontIncrementRefCount(SmartPointer* self, Re
 namespace ns_hkRefPtr_hkbRagdollDriver_setAndDontIncrementRefCount {
 // Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
 // while the object is counted.
-class RefCountedObject
+class hkbRagdollDriver
 {
 public:
-    virtual ~RefCountedObject();
+    virtual ~hkbRagdollDriver();
     virtual void Unk_08();
     virtual void Unk_10();
     virtual void DeleteThis();
 
     union
     {
-        long refCountAndFlags;  // 08
+        long m_memSizeAndRefCount;  // 08
         struct
         {
             uint16_t refCount;  // 08
@@ -3144,18 +3144,18 @@ public:
     };
 };
 
-void hkRefPtr_hkbRagdollDriver_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+void hkRefPtr_hkbRagdollDriver_setAndDontIncrementRefCount(hkbRagdollDriver** slot, hkbRagdollDriver* object)
 {
-    RefCountedObject* old = *slot;
+    hkbRagdollDriver* old = *slot;
     if (old && old != object && old->flags != 0)
     {
         long expected;
         long desired;
         do
         {
-            expected = old->refCountAndFlags;
+            expected = old->m_memSizeAndRefCount;
             desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
-        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        } while (_InterlockedCompareExchange(&old->m_memSizeAndRefCount, desired, expected) != expected);
         if ((uint16_t)desired == 0)
             old->DeleteThis();
     }

@@ -209,13 +209,13 @@ public:
     uint32_t size;      // 0x08
 };
 
-class StreamBuffer
+class BufferType
 {
 public:
     uint32_t BSResource_StreamBuffer_LockAtRead(void*& arpBuffer, uint64_t& auiReadSize, uint64_t auiPos) throw();
 
     char pad[0x30];
-    uint32_t flags;     // 0x30
+    uint32_t uiFlags;     // 0x30
 };
 
 struct BufferInfo
@@ -239,7 +239,7 @@ public:
 
     char pad08[8];
     Stream* spStream;         // 0x10
-    StreamBuffer* pBuffer;    // 0x18
+    BufferType* pBuffer;    // 0x18
     uint64_t uiStreamPos;               // 0x20
     uint32_t eLastError;                // 0x28
 };
@@ -252,7 +252,7 @@ void BSResourceNiBinaryStream::BSResourceNiBinaryStream_GetBufferInfo(BufferInfo
     {
         eLastError = pBuffer->BSResource_StreamBuffer_LockAtRead(aInfo.pvBuffer, aInfo.uiBufferReadSize, uiStreamPos);
         aInfo.uiBufferAllocSize = aInfo.uiBufferReadSize;
-        pBuffer->flags &= ~1u;
+        pBuffer->uiFlags &= ~1u;
     }
     else
     {
@@ -300,17 +300,17 @@ extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* dest, uint
 
 // @f4 0x141b93ce0
 namespace ns_BSResourceNiBinaryStream_GetSize {
-struct Obj {
+struct BSResourceNiBinaryStream {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* spStream;
 };
 
-int BSResourceNiBinaryStream_GetSize(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x8) : 0; }
+int BSResourceNiBinaryStream_GetSize(BSResourceNiBinaryStream* self) { return self->spStream ? *(int*)(self->spStream + 0x8) : 0; }
 }   // namespace ns_BSResourceNiBinaryStream_GetSize
 
 // @f4 0x141b93d00
 namespace ns_BSResourceNiBinaryStream_DoRead {
-class Source
+class Stream
 {
 public:
     virtual void v0();
@@ -328,7 +328,7 @@ public:
 uint32_t BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_ReadAt(void* stream, void* buffer, uint64_t position, uint64_t size, uint64_t* bytesRead) throw();
 
 // src: RTTI (BSResourceNiBinaryStream), virtual slot 5
-class LocalBSResourceNiBinaryStream
+class BSResourceNiBinaryStream
 {
 public:
     virtual void v0();
@@ -346,10 +346,10 @@ public:
 #endif
 
     char pad08[8];
-    Source* source;   // 0x10
-    void* stream;               // 0x18
-    uint64_t position;          // 0x20
-    uint32_t status;            // 0x28
+    Stream* source;   // 0x10
+    void* pBuffer;               // 0x18
+    uint64_t uiStreamPos;          // 0x20
+    uint32_t eLastError;            // 0x28
 };
 
 #ifdef __clang__
@@ -357,13 +357,13 @@ uint64_t
 #else
 void
 #endif
-LocalBSResourceNiBinaryStream::BSResourceNiBinaryStream_DoRead(void* buffer, uint64_t size)
+BSResourceNiBinaryStream::BSResourceNiBinaryStream_DoRead(void* buffer, uint64_t size)
 {
     uint64_t bytesRead = 0;
-    if (stream)
+    if (pBuffer)
     {
-        status = BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_ReadAt(stream, buffer, position, size, &bytesRead);
-        position += bytesRead;
+        eLastError = BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_ReadAt(pBuffer, buffer, uiStreamPos, size, &bytesRead);
+        uiStreamPos += bytesRead;
     }
     else
     {
@@ -372,8 +372,8 @@ LocalBSResourceNiBinaryStream::BSResourceNiBinaryStream_DoRead(void* buffer, uin
             result = 8;
         else
             result = source->Read(buffer, size, &bytesRead);
-        position += bytesRead;
-        status = result;
+        uiStreamPos += bytesRead;
+        eLastError = result;
     }
 #ifdef __clang__
     return bytesRead;
@@ -446,7 +446,7 @@ unsigned __int64 BSResourceNiBinaryStream::DoWrite(const void* apBuffer, unsigne
 
 // @f4 0x141b93e70
 namespace ns_BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_dtor {
-struct Sink
+struct Stream
 {
     virtual void v00();
     virtual void v01();
@@ -464,7 +464,7 @@ struct Sink
 
 struct Buffer
 {
-    Sink* sink;       // 0x00
+    Stream* sink;       // 0x00
     uint64_t begin;             // 0x08
     uint64_t limit;             // 0x10
     uint64_t end;               // 0x18
@@ -481,7 +481,7 @@ void Buffer::BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_dt
     {
         if (begin < end && end <= limit)
         {
-            Sink* s = sink;
+            Stream* s = sink;
             uint64_t written = 0;
             if (s->pad0c & 1)
                 s->Write(context, end - begin, &written);
@@ -492,13 +492,13 @@ void Buffer::BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_dt
 
 // @f4 0x141b93ec0
 namespace ns_BSResourceNiBinaryStream_BufferType_dtor {
-struct Sub {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+struct BufferType {
+    uint64_t rStream;
+    uint64_t uiStartPosInStream;
+    uint64_t uiEndPosInStream;
+    uint64_t uiPosInStream;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pBuffer;
     uint8_t unk30;
 };
 
@@ -511,23 +511,23 @@ struct Obj {
     uint8_t unk0c;
 };
 
-extern "C" void BSResourceNiBinaryStream_BufferType_dtor(Sub* self)
+extern "C" void BSResourceNiBinaryStream_BufferType_dtor(BufferType* self)
 {
     if ((self->unk30 & 2) == 0)
         return;
-    uint64_t rdx = self->unk08;
-    uint64_t r8 = self->unk18;
+    uint64_t rdx = self->uiStartPosInStream;
+    uint64_t r8 = self->uiPosInStream;
     if (rdx >= r8)
         return;
-    if (r8 > self->unk10)
+    if (r8 > self->uiEndPosInStream)
         return;
-    Obj* r10 = reinterpret_cast<Obj*>(self->unk00);
+    Obj* r10 = reinterpret_cast<Obj*>(self->rStream);
     uint64_t local = 0;
     if ((r10->unk0c & 1) == 0)
         return;
     void** vtbl = *reinterpret_cast<void***>(r10);
     r8 -= rdx;
-    uint64_t rdx2 = self->unk28;
+    uint64_t rdx2 = self->pBuffer;
     typedef void (*Fn)(Obj*, uint64_t, uint64_t, uint64_t*);
     Fn fn = reinterpret_cast<Fn>(vtbl[8]);
     fn(r10, rdx2, r8, &local);
@@ -566,7 +566,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-class Device
+class Stream
 {
 public:
     virtual void Unknown00();
@@ -580,7 +580,7 @@ public:
     virtual void Write(void* handle, uint64_t size, void* result);   // slot 8
 
     uint8_t pad08[4];
-    uint32_t flags;             // 0x0c
+    uint32_t uiFlags;             // 0x0c
 };
 
 class Buffer
@@ -595,7 +595,7 @@ public:
             if (begin < end && end <= capacity)
             {
                 void* result = 0;
-                if (device->flags & 1)
+                if (device->uiFlags & 1)
                     device->Write(handle, end - begin, &result);
             }
         }
@@ -610,7 +610,7 @@ public:
 
     void* BSResourceNiBinaryStream_BufferType_scalar_deleting_dtor(uint32_t deleteFlags);
 
-    Device* device;   // 0x00
+    Stream* device;   // 0x00
     uint64_t cursor;            // 0x08
     uint64_t capacity;          // 0x10
     uint64_t limit;             // 0x18

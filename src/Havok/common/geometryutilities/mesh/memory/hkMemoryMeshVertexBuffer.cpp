@@ -50,16 +50,16 @@ hkMemoryMeshVertexBuffer::hkMemoryMeshVertexBuffer()
 
 // @f4 0x141f5dbb0
 namespace ns_hkMemoryMeshVertexBuffer_dtor {
-struct Object;
+struct hkMemoryMeshVertexBuffer;
 struct Object2;
 
-struct Object
+struct hkMemoryMeshVertexBuffer
 {
     void* m0; // +0x0
     uint8_t pad8[0x190];
-    void* m198; // +0x198
-    int m1a0; // +0x1a0
-    int m1a4; // +0x1a4
+    void* m_memory_m_data; // +0x198
+    int m_memory_m_size; // +0x1a0
+    int m_memory_m_capacityAndFlags; // +0x1a4
 };
 
 struct Object2
@@ -75,17 +75,17 @@ extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkMemoryMeshVertexBuffer_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hkMemoryMeshVertexBuffer_dtor(Object* apArg1)
+void* hkMemoryMeshVertexBuffer_dtor(hkMemoryMeshVertexBuffer* apArg1)
 {
     apArg1->m0 = hkMemoryMeshVertexBuffer_vftable;
-    int value = (&apArg1->m1a4)[0];
-    apArg1->m1a0 = 0;
+    int value = (&apArg1->m_memory_m_capacityAndFlags)[0];
+    apArg1->m_memory_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m198, value & 0x3fffffff);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_memory_m_data, value & 0x3fffffff);
     }
-    apArg1->m198 = 0;
-    apArg1->m1a4 = 0x80000000;
+    apArg1->m_memory_m_data = 0;
+    apArg1->m_memory_m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -93,31 +93,31 @@ void* hkMemoryMeshVertexBuffer_dtor(Object* apArg1)
 
 // @f4 0x141f5dc30
 namespace ns_hkMemoryMeshVertexBuffer_lock {
-struct Object;
-struct Object2;
+struct hkMemoryMeshVertexBuffer;
+struct LockInput;
 
-struct Object
+struct hkMemoryMeshVertexBuffer
 {
     uint8_t pad0[0x1ac];
-    unsigned char m1ac; // +0x1ac
+    unsigned char m_locked; // +0x1ac
 };
 
-struct Object2
+struct LockInput
 {
     int m0; // +0x0
     int m4; // +0x4
 };
 
-void hkMemoryMeshVertexBuffer_getLockedVertices(Object*, int, int, void*);
+void hkMemoryMeshVertexBuffer_getLockedVertices(hkMemoryMeshVertexBuffer*, int, int, void*);
 
-int hkMemoryMeshVertexBuffer_lock(Object* apArg1, Object2* apArg2, void* apArg3)
+int hkMemoryMeshVertexBuffer_lock(hkMemoryMeshVertexBuffer* apArg1, LockInput* apArg2, void* apArg3)
 {
-    if (apArg1->m1ac != 0)
+    if (apArg1->m_locked != 0)
     {
         return 0;
     }
     hkMemoryMeshVertexBuffer_getLockedVertices(apArg1, apArg2->m0, apArg2->m4, apArg3);
-    apArg1->m1ac = 1;
+    apArg1->m_locked = 1;
     return 1;
 }
 }   // namespace ns_hkMemoryMeshVertexBuffer_lock
@@ -369,18 +369,18 @@ void hkMemoryMeshVertexBuffer::setElementIntArray(const hkMeshVertexBuffer::Lock
 
 // @f4 0x141f5ddb0
 namespace ns_hkMemoryMeshVertexBuffer_unlock {
-struct Object;
+struct hkMemoryMeshVertexBuffer;
 
-struct Object
+struct hkMemoryMeshVertexBuffer
 {
     uint8_t pad0[0x1ac];
-    unsigned char m1ac; // +0x1ac
+    unsigned char m_locked; // +0x1ac
 };
 
 
-void hkMemoryMeshVertexBuffer_unlock(Object* apArg1)
+void hkMemoryMeshVertexBuffer_unlock(hkMemoryMeshVertexBuffer* apArg1)
 {
-    apArg1->m1ac = 0;
+    apArg1->m_locked = 0;
 }
 }   // namespace ns_hkMemoryMeshVertexBuffer_unlock
 
@@ -710,24 +710,24 @@ int hkMemoryMeshVertexBuffer::calculateElementOffset(const hkVertexFormat& forma
 
 // @f4 0x141f5e250
 namespace ns_hkMemoryMeshVertexBuffer_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkMemoryMeshVertexBuffer;
 
-struct Object
+struct hkMemoryMeshVertexBuffer
 {
     void* m0; // +0x0
     uint8_t pad8[0x1ac];
-    unsigned char m1b4; // +0x1b4
+    unsigned char m_isBigEndian; // +0x1b4
 };
 
 extern unsigned char hkMemoryMeshVertexBuffer_vftable[];
-void hkMemoryMeshVertexBuffer_handleEndian(Object*, int);
+void hkMemoryMeshVertexBuffer_handleEndian(hkMemoryMeshVertexBuffer*, int);
 
-void* hkMemoryMeshVertexBuffer_ctor(Object* apArg1, int apArg2)
+void* hkMemoryMeshVertexBuffer_ctor(hkMemoryMeshVertexBuffer* apArg1, int apArg2)
 {
     apArg1->m0 = hkMemoryMeshVertexBuffer_vftable;
     if (apArg2 != 0)
     {
-        if (apArg1->m1b4 != 0)
+        if (apArg1->m_isBigEndian != 0)
         {
             hkMemoryMeshVertexBuffer_handleEndian(apArg1, apArg2);
         }
@@ -1053,9 +1053,9 @@ int hkMemoryMeshVertexBuffer_getNumVertices(const Record* record)
 
 // @f4 0x141f5e620
 namespace ns_hkMemoryMeshVertexBuffer_getVertexFormat {
-struct Object;
+struct hkMemoryMeshVertexBuffer;
 
-struct Object
+struct hkMemoryMeshVertexBuffer
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -1063,7 +1063,7 @@ struct Object
 
 void hkVertexFormat_operator_assign(void*, void*);
 
-void hkMemoryMeshVertexBuffer_getVertexFormat(Object* apArg1, void* apArg2)
+void hkMemoryMeshVertexBuffer_getVertexFormat(hkMemoryMeshVertexBuffer* apArg1, void* apArg2)
 {
     hkVertexFormat_operator_assign(apArg2, &apArg1->m10);
 }
@@ -1071,17 +1071,17 @@ void hkMemoryMeshVertexBuffer_getVertexFormat(Object* apArg1, void* apArg2)
 
 // @f4 0x141f5e630
 namespace ns_hkMemoryMeshVertexBuffer_isSharable {
-struct Object;
+struct hkMemoryMeshVertexBuffer;
 
-struct Object
+struct hkMemoryMeshVertexBuffer
 {
     uint8_t pad0[0x1b5];
-    unsigned char m1b5; // +0x1b5
+    unsigned char m_isSharable; // +0x1b5
 };
 
 
-bool hkMemoryMeshVertexBuffer_isSharable(Object* apArg1)
+bool hkMemoryMeshVertexBuffer_isSharable(hkMemoryMeshVertexBuffer* apArg1)
 {
-    return (apArg1->m1b5 != 0);
+    return (apArg1->m_isSharable != 0);
 }
 }   // namespace ns_hkMemoryMeshVertexBuffer_isSharable

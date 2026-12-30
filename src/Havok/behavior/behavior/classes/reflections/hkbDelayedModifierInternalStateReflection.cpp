@@ -48,16 +48,16 @@ void* getVtablehkbDelayedModifierInternalState()
 
 // @f4 0x141de1900
 namespace ns_hkbDelayedModifierInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbDelayedModifierInternalState;
 
-struct Object
+struct hkbDelayedModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbDelayedModifierInternalState_vftable[];
 
-Object* hkbDelayedModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbDelayedModifierInternalState* hkbDelayedModifierInternalState_ctor_hkFinishLoadedObjectFlag(hkbDelayedModifierInternalState* apArg1)
 {
     apArg1->m0 = hkbDelayedModifierInternalState_vftable;
     return apArg1;
@@ -66,16 +66,16 @@ Object* hkbDelayedModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* ap
 
 // @f4 0x141de1910
 namespace ns_hkbDelayedModifierInternalState_dtor {
-struct Object;
+struct hkbDelayedModifierInternalState;
 
-struct Object
+struct hkbDelayedModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbDelayedModifierInternalState_dtor(Object* apArg1)
+void* hkbDelayedModifierInternalState_dtor(hkbDelayedModifierInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

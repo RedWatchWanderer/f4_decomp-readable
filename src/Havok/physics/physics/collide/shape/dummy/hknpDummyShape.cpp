@@ -51,7 +51,7 @@ public:
     uint64_t properties;
 };
 
-struct Bounds
+struct hkAabb
 {
     __m128 m_min;
     __m128 m_max;
@@ -71,7 +71,7 @@ class hknpDummyShape : public hknpShape
 public:
     hknpDummyShape();
 
-    Bounds m_aabb;
+    hkAabb m_aabb;
     hknpShapeSignals m_signals;
 };
 
@@ -86,22 +86,22 @@ hknpDummyShape::hknpDummyShape()
 
 // @f4 0x141e250e0
 namespace ns_hknpDummyShape_ctor_hkFinishLoadedObjectFlag {
-struct Object
+struct hknpDummyShape
 {
 	void** pVtable;
 	char pad08[0x48];
-	unsigned __int64 u50;
-	unsigned __int64 u58;
+	unsigned __int64 m_signals_m_shapeMutated;
+	unsigned __int64 m_signals_m_shapeDestroyed;
 };
 extern void* hknpDummyShape_vftable[];
-void hknpShape_ctor(Object* apThis);
+void hknpShape_ctor(hknpDummyShape* apThis);
 
-Object* hknpDummyShape_ctor(Object* apThis)
+hknpDummyShape* hknpDummyShape_ctor(hknpDummyShape* apThis)
 {
 	hknpShape_ctor(apThis);
 	apThis->pVtable = hknpDummyShape_vftable;
-	apThis->u50 = 0;
-	apThis->u58 = 0;
+	apThis->m_signals_m_shapeMutated = 0;
+	apThis->m_signals_m_shapeDestroyed = 0;
 	return apThis;
 }
 }   // namespace ns_hknpDummyShape_ctor_hkFinishLoadedObjectFlag
@@ -115,23 +115,23 @@ void hkSignal_destroy(void* member);
 void hknpShape_dtor(void* self);
 
 // The two-pointer tail of the shape, destroyed with the shape.
-struct hknpDummyShapeTail {
-    void* first;   // 0x50
-    void* second;  // 0x58
+struct hknpShapeSignals {
+    void* m_shapeMutated;   // 0x50
+    void* m_shapeDestroyed;  // 0x58
 };
 
 struct hknpDummyShape {
     uint8_t unknown00[0x50];
-    hknpDummyShapeTail tail;   // 0x50
+    hknpShapeSignals tail;   // 0x50
 };
 
 // Destroys the shape's tail and then its base.  src: reasoned name (RTTI: hknpDummyShape)
 void hknpDummyShape_dtor(hknpDummyShape* self)
 {
     *(void**)self = hknpDummyShape_vftable;
-    hkSignal0_fire_hknpCompoundShape_2(&self->tail.second);
-    hkSignal_destroy(&self->tail.second);
-    hkSignal_destroy(&self->tail.first);
+    hkSignal0_fire_hknpCompoundShape_2(&self->tail.m_shapeDestroyed);
+    hkSignal_destroy(&self->tail.m_shapeDestroyed);
+    hkSignal_destroy(&self->tail.m_shapeMutated);
     hknpShape_dtor(self);
 }
 }   // namespace ns_hknpDummyShape_dtor

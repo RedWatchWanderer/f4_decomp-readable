@@ -191,8 +191,8 @@ namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper[];
 extern const void* const AutoRegisterCreator_vftable_MovementHandlerAgentLargeDeltaLoadScrapper[];
 
-struct FixedString14252fba0 {
-    const char* data;
+struct BSFixedString {
+    const char* pData;
 };
 
 struct FactoryManager14252fba0 {
@@ -202,17 +202,17 @@ struct FactoryManager14252fba0 {
 // BSTCreateFactoryManager singleton.
 FactoryManager14252fba0* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const FixedString14252fba0& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const BSFixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
 struct AutoRegisterCreator14252fba0 {
     const void* const* vftable;
 
-    AutoRegisterCreator14252fba0* AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const FixedString14252fba0& name);
+    AutoRegisterCreator14252fba0* AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const BSFixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator14252fba0* AutoRegisterCreator14252fba0::AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const FixedString14252fba0& name)
+AutoRegisterCreator14252fba0* AutoRegisterCreator14252fba0::AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const BSFixedString& name)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper;
     void* self = this;
@@ -229,8 +229,8 @@ namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerL
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper[];
 extern const void* const AutoRegisterCreator_vftable_MovementHandlerAgentTranslationControllerLoadScrapper[];
 
-struct FixedString14252fbf0 {
-    const char* data;
+struct BSFixedString {
+    const char* pData;
 };
 
 struct FactoryManager14252fbf0 {
@@ -240,17 +240,17 @@ struct FactoryManager14252fbf0 {
 // BSTCreateFactoryManager singleton.
 FactoryManager14252fbf0* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const FixedString14252fbf0& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const BSFixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
 struct AutoRegisterCreator14252fbf0 {
     const void* const* vftable;
 
-    AutoRegisterCreator14252fbf0* AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const FixedString14252fbf0& name);
+    AutoRegisterCreator14252fbf0* AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const BSFixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator14252fbf0* AutoRegisterCreator14252fbf0::AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const FixedString14252fbf0& name)
+AutoRegisterCreator14252fbf0* AutoRegisterCreator14252fbf0::AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const BSFixedString& name)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper;
     void* self = this;
@@ -265,8 +265,8 @@ namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAngleControllerLoadScr
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentAngleControllerLoadScrapper[];
 
-struct Key14252fc40 {
-    const void* data;
+struct BSFixedString {
+    const void* pData;
 };
 
 struct FactoryManager14252fc40 {
@@ -276,17 +276,17 @@ struct FactoryManager14252fc40 {
 // The factory manager singleton.
 FactoryManager14252fc40* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const Key14252fc40& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const BSFixedString& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
 struct AutoRegisterFactory14252fc40 {
     const void* const* vftable;
 
-    AutoRegisterFactory14252fc40* AutoRegisterFactory_ctor_MovementHandlerAgentAngleControllerLoadScrapper(const Key14252fc40& key);
+    AutoRegisterFactory14252fc40* AutoRegisterFactory_ctor_MovementHandlerAgentAngleControllerLoadScrapper(const BSFixedString& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory14252fc40* AutoRegisterFactory14252fc40::AutoRegisterFactory_ctor_MovementHandlerAgentAngleControllerLoadScrapper(const Key14252fc40& key)
+AutoRegisterFactory14252fc40* AutoRegisterFactory14252fc40::AutoRegisterFactory_ctor_MovementHandlerAgentAngleControllerLoadScrapper(const BSFixedString& key)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentAngleControllerLoadScrapper;
     void* self = this;
@@ -300,8 +300,8 @@ namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentLargeDeltaLoadScrapper
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper[];
 
-struct Key14252fc90 {
-    const void* data;
+struct BSFixedString {
+    const void* pData;
 };
 
 struct FactoryManager14252fc90 {
@@ -311,17 +311,17 @@ struct FactoryManager14252fc90 {
 // The factory manager singleton.
 FactoryManager14252fc90* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const Key14252fc90& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const BSFixedString& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
 struct AutoRegisterFactory14252fc90 {
     const void* const* vftable;
 
-    AutoRegisterFactory14252fc90* AutoRegisterFactory_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const Key14252fc90& key);
+    AutoRegisterFactory14252fc90* AutoRegisterFactory_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const BSFixedString& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory14252fc90* AutoRegisterFactory14252fc90::AutoRegisterFactory_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const Key14252fc90& key)
+AutoRegisterFactory14252fc90* AutoRegisterFactory14252fc90::AutoRegisterFactory_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const BSFixedString& key)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper;
     void* self = this;
@@ -335,8 +335,8 @@ namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentTranslationControllerL
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper[];
 
-struct Key14252fce0 {
-    const void* data;
+struct BSFixedString {
+    const void* pData;
 };
 
 struct FactoryManager14252fce0 {
@@ -346,17 +346,17 @@ struct FactoryManager14252fce0 {
 // The factory manager singleton.
 FactoryManager14252fce0* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const Key14252fce0& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const BSFixedString& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
 struct AutoRegisterFactory14252fce0 {
     const void* const* vftable;
 
-    AutoRegisterFactory14252fce0* AutoRegisterFactory_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const Key14252fce0& key);
+    AutoRegisterFactory14252fce0* AutoRegisterFactory_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const BSFixedString& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory14252fce0* AutoRegisterFactory14252fce0::AutoRegisterFactory_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const Key14252fce0& key)
+AutoRegisterFactory14252fce0* AutoRegisterFactory14252fce0::AutoRegisterFactory_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const BSFixedString& key)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper;
     void* self = this;
@@ -942,9 +942,9 @@ void* DeleteMovementHandlerAgentTranslationControllerLoadScrapper(void* object, 
 
 // @f4 0x142530510
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAngleControllerLoadScrapper {
-struct Result1;
+struct MovementAgent;
 
-struct Result1
+struct MovementAgent
 {
 	void** pVtable;
 };
@@ -953,15 +953,15 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* MovementHandlerAgentAngleControllerLoadScrapper_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void MovementAgent_ctor(Result1*);
+void MovementAgent_ctor(MovementAgent*);
 
-Result1* BSTDerivedCreator_Create_MovementHandlerAgentAngleControllerLoadScrapper()
+MovementAgent* BSTDerivedCreator_Create_MovementHandlerAgentAngleControllerLoadScrapper()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false));
+	MovementAgent* r1 = static_cast<MovementAgent*>(MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false));
 	if (r1)
 	{
 	MovementAgent_ctor(r1);
@@ -974,9 +974,9 @@ Result1* BSTDerivedCreator_Create_MovementHandlerAgentAngleControllerLoadScrappe
 
 // @f4 0x142530580
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentLargeDeltaLoadScrapper {
-struct Result1;
+struct MovementAgent;
 
-struct Result1
+struct MovementAgent
 {
 	void** pVtable;
 };
@@ -985,15 +985,15 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* MovementHandlerAgentLargeDeltaLoadScrapper_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void MovementAgent_ctor(Result1*);
+void MovementAgent_ctor(MovementAgent*);
 
-Result1* BSTDerivedCreator_Create_MovementHandlerAgentLargeDeltaLoadScrapper()
+MovementAgent* BSTDerivedCreator_Create_MovementHandlerAgentLargeDeltaLoadScrapper()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false));
+	MovementAgent* r1 = static_cast<MovementAgent*>(MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false));
 	if (r1)
 	{
 	MovementAgent_ctor(r1);
@@ -1006,9 +1006,9 @@ Result1* BSTDerivedCreator_Create_MovementHandlerAgentLargeDeltaLoadScrapper()
 
 // @f4 0x1425305f0
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentTranslationControllerLoadScrapper {
-struct Result1;
+struct MovementAgent;
 
-struct Result1
+struct MovementAgent
 {
 	void** pVtable;
 };
@@ -1017,15 +1017,15 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* MovementHandlerAgentTranslationControllerLoadScrapper_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void MovementAgent_ctor(Result1*);
+void MovementAgent_ctor(MovementAgent*);
 
-Result1* BSTDerivedCreator_Create_MovementHandlerAgentTranslationControllerLoadScrapper()
+MovementAgent* BSTDerivedCreator_Create_MovementHandlerAgentTranslationControllerLoadScrapper()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false));
+	MovementAgent* r1 = static_cast<MovementAgent*>(MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false));
 	if (r1)
 	{
 	MovementAgent_ctor(r1);
@@ -1190,7 +1190,7 @@ void MovementHandlerAgentAngleControllerLoadScrapper_LoadGame()
 namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame {
 class MovementHandlerAgentLargeDeltaLoadScrapper;
 
-struct Source {
+struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1200,7 +1200,7 @@ struct Source {
 
 // src: RTTI (slot 12 of the anonymous-namespace MovementHandlerAgentLargeDeltaLoadScrapper's vtable); the function's
 // name is not known. Reads one value from the source it is given into a local and discards it.
-void MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame(MovementHandlerAgentLargeDeltaLoadScrapper* object, Source* source)
+void MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame(MovementHandlerAgentLargeDeltaLoadScrapper* object, BSPathingStreamRead* source)
 {
     uint32_t value;
     source->Read(&value);
@@ -1211,7 +1211,7 @@ void MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame(MovementHandlerAgentLar
 namespace ns_MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame {
 class MovementHandlerAgentTranslationControllerLoadScrapper;
 
-struct Source {
+struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1227,7 +1227,7 @@ struct Source {
 
 // src: RTTI (slot 12 of the anonymous-namespace MovementHandlerAgentTranslationControllerLoadScrapper's vtable); the
 // function's name is not known. Reads a flag and a 32-bit value from the source and discards both.
-void MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame(MovementHandlerAgentTranslationControllerLoadScrapper* object, Source* source)
+void MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame(MovementHandlerAgentTranslationControllerLoadScrapper* object, BSPathingStreamRead* source)
 {
     bool flag = false;
     source->ReadFlag(&flag);

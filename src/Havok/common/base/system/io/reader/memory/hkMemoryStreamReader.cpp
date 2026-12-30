@@ -16,24 +16,24 @@ extern const void* const hkBaseObject_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern void* (__stdcall* imp_TlsGetValue)(uint32_t);
 
-struct Object
+struct hkMemoryStreamReader
 {
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_buf;
     uint64_t unk18;
-    uint32_t unk20;
+    uint32_t m_memType;
 };
 
 void hkMemoryRouter_easyFree(void* threadData, void* buffer);
 
-void hkMemoryStreamReader_dtor(Object* reader)
+void hkMemoryStreamReader_dtor(hkMemoryStreamReader* reader)
 {
     reader->vtable = hkMemoryStreamReader_vftable;
 
-    if (reader->unk20 <= 1)
+    if (reader->m_memType <= 1)
     {
-        void* buffer = (void*)reader->unk10;
+        void* buffer = (void*)reader->m_buf;
         void* tls = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryRouter_easyFree(*(void**)((char*)tls + 0x58), buffer);
     }

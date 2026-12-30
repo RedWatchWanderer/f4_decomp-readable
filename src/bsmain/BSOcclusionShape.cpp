@@ -260,24 +260,24 @@ void BSOcclusionShape_SetCullResult(UnknownRecord* record, int value)
 
 // @f4 0x142af47f0
 namespace ns_init_BSOcclusionShape_kAdjustedViewPlanes {
-struct Plane
+struct NiPlane
 {
-    float normalX;
-    float normalY;
-    float normalZ;
-    float distance;
+    float m_kNormal_x;
+    float m_kNormal_y;
+    float m_kNormal_z;
+    float m_fConstant;
 };
 
 enum { FrustumPlaneCount = 6 };
 
-extern Plane BSOcclusionShape_kAdjustedViewPlanes[FrustumPlaneCount];
+extern NiPlane BSOcclusionShape_kAdjustedViewPlanes[FrustumPlaneCount];
 extern uint32_t BSOcclusionShape_kAdjustedViewPlanes_m_uiActivePlanes;
 extern uint32_t BSOcclusionShape_kAdjustedViewPlanes_m_uiBasePlaneStates;
-Plane* NiPlane_ctor(Plane* plane);
+NiPlane* NiPlane_ctor(NiPlane* plane);
 
 void init_BSOcclusionShape_kAdjustedViewPlanes()
 {
-    Plane* plane = BSOcclusionShape_kAdjustedViewPlanes;
+    NiPlane* plane = BSOcclusionShape_kAdjustedViewPlanes;
     for (int32_t remaining = FrustumPlaneCount - 1; remaining >= 0; --remaining)
     {
         NiPlane_ctor(plane);

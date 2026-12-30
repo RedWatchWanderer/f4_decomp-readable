@@ -2998,8 +2998,8 @@ namespace ns_AutoRegisterFactory_ctor_WeaponDrawHandler {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_WeaponDrawHandler[];
 
-struct Key {
-    const void* data;
+struct BSFixedString {
+    const void* pData;
 };
 
 struct FactoryManager {
@@ -3009,17 +3009,17 @@ struct FactoryManager {
 // The factory manager singleton.
 FactoryManager* BSTSingletonImplicit_QInstance_IHandlerFunctor();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const Key& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const BSFixedString& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
 struct LocalAutoRegisterFactory {
     const void* const* vftable;
 
-    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_WeaponDrawHandler(const Key& key);
+    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_WeaponDrawHandler(const BSFixedString& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_WeaponDrawHandler(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_WeaponDrawHandler(const BSFixedString& key)
 {
     vftable = AutoRegisterFactory_vftable_WeaponDrawHandler;
     void* self = this;

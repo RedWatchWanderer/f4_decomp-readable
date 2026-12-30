@@ -628,23 +628,23 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct RefCounted
+struct IVirtualMachine
 {
     virtual void unknown000(int value);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Object
 {
-    RefCounted* refCounted;
+    IVirtualMachine* refCounted;
     BSFixedString fixedString;
 };
 
 void std_Callable_base_SetPapyrusVarFunctor_0_dtor(Object* object)
 {
     object->fixedString.~BSFixedString();
-    RefCounted* refCounted = object->refCounted;
-    if (refCounted != NULL && _InterlockedDecrement(&refCounted->refCount) == 0)
+    IVirtualMachine* refCounted = object->refCounted;
+    if (refCounted != NULL && _InterlockedDecrement(&refCounted->uiRefCount) == 0)
         refCounted->unknown000(1);
 }
 }   // namespace ns_std_Callable_base_SetPapyrusVarFunctor_0_dtor
@@ -658,23 +658,23 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct RefCounted
+struct IVirtualMachine
 {
     virtual void unknown000(int value);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Object
 {
-    RefCounted* refCounted;
+    IVirtualMachine* refCounted;
     BSFixedString fixedString;
 };
 
 void std_Callable_obj_SetPapyrusVarFunctor_0_dtor(Object* object)
 {
     object->fixedString.~BSFixedString();
-    RefCounted* refCounted = object->refCounted;
-    if (refCounted != NULL && _InterlockedDecrement(&refCounted->refCount) == 0)
+    IVirtualMachine* refCounted = object->refCounted;
+    if (refCounted != NULL && _InterlockedDecrement(&refCounted->uiRefCount) == 0)
         refCounted->unknown000(1);
 }
 }   // namespace ns_std_Callable_obj_SetPapyrusVarFunctor_0_dtor
@@ -850,14 +850,14 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void* std_Func_impl_vftable_SetPapyrusVarFunctor;
 extern "C" void* std_Func_base_vftable_BSContainer_ForEachResult;
 
-struct std_Func_impl_dtor_SetPapyrusVarFunctor_RefCounted {
+struct IVirtualMachine {
     void** vtable;
     volatile long refCount;
 };
 
 struct std_Func_impl_dtor_SetPapyrusVarFunctor_Struct {
     void* vtable;
-    std_Func_impl_dtor_SetPapyrusVarFunctor_RefCounted* unk08;
+    IVirtualMachine* unk08;
     uint64_t unk10;
 };
 
@@ -865,10 +865,10 @@ extern "C" void std_Func_impl_dtor_SetPapyrusVarFunctor(std_Func_impl_dtor_SetPa
 {
     self->vtable = &std_Func_impl_vftable_SetPapyrusVarFunctor;
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
-    std_Func_impl_dtor_SetPapyrusVarFunctor_RefCounted* ref = self->unk08;
+    IVirtualMachine* ref = self->unk08;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            typedef void (*ReleaseFunc)(std_Func_impl_dtor_SetPapyrusVarFunctor_RefCounted*, int);
+            typedef void (*ReleaseFunc)(IVirtualMachine*, int);
             ReleaseFunc func = reinterpret_cast<ReleaseFunc>(ref->vtable[0]);
             func(ref, 1);
         }
@@ -1073,21 +1073,21 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct BSStream
 {
 	void** pVtable;
 	char pad08[0x6f8];
-	NiRefObject* p700;
+	NiRefObject* spNodeReferences;
 };
 extern void* BSStream_vftable[];
-void BSStream_KillObjectRefMap(Object* apThis);
-void NiStream_dtor(Object* apThis);
+void BSStream_KillObjectRefMap(BSStream* apThis);
+void NiStream_dtor(BSStream* apThis);
 
-void BSStream_dtor(Object* apThis)
+void BSStream_dtor(BSStream* apThis)
 {
 	apThis->pVtable = BSStream_vftable;
 	BSStream_KillObjectRefMap(apThis);
-	if (NiRefObject* p700 = apThis->p700)
+	if (NiRefObject* p700 = apThis->spNodeReferences)
 	{
 		if (_InterlockedDecrement(&p700->m_uiRefCount) == 0)
 			p700->DeleteThis();
@@ -1098,10 +1098,10 @@ void BSStream_dtor(Object* apThis)
 
 // @f4 0x14054aeb0
 namespace ns_OutputInfoStream_dtor {
-struct OutputFile
+struct BSSystemFile
 {
-    uint32_t status;
-    void* handle;
+    uint32_t uiFlags;
+    void* hFile;
 };
 
 struct OutputInfoStream
@@ -1109,15 +1109,15 @@ struct OutputInfoStream
     const void* dispatch;
     size_t position;
     char buffer[512];
-    OutputFile file;
+    BSSystemFile file;
     uint32_t pendingBytes;
 
     void OutputInfoStream_dtor();
 };
 
 extern const void* const OutputInfoStream_vftable[];
-uint32_t BSSystemFile_DoWrite(OutputFile* file, const void* data, size_t size, size_t& written);
-void BSSystemFile_dtor(OutputFile* file);
+uint32_t BSSystemFile_DoWrite(BSSystemFile* file, const void* data, size_t size, size_t& written);
+void BSSystemFile_dtor(BSSystemFile* file);
 void NiBinaryStream_dtor(OutputInfoStream* stream);
 
 void OutputInfoStream::OutputInfoStream_dtor()
@@ -1128,7 +1128,7 @@ void OutputInfoStream::OutputInfoStream_dtor()
         size_t written = 0;
         const uint32_t result = BSSystemFile_DoWrite(&file, buffer, pendingBytes, written);
         const uint32_t fileMode = 0x80000000;
-        file.status = (file.status & fileMode) | result;
+        file.uiFlags = (file.uiFlags & fileMode) | result;
         pendingBytes = 0;
     }
 
@@ -1194,19 +1194,19 @@ Functor::~Functor()
 namespace ns_BSScript_PropertyTypeInfo_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 
-struct Cls {
+struct PropertyTypeInfo {
     uint8_t unk00[8];
     uint8_t unk08[0x18];
-    void* unk20;
-    void* unk28;
+    void* kGetFunction;
+    void* kSetFunction;
     uint8_t unk30[8];
     uint8_t unk38[8];
 };
 
-extern "C" void BSScript_PropertyTypeInfo_dtor(Cls* self)
+extern "C" void BSScript_PropertyTypeInfo_dtor(PropertyTypeInfo* self)
 {
     BSFixedString_dtor(&self->unk38);
-    void* p28 = self->unk28;
+    void* p28 = self->kSetFunction;
     if (p28 != nullptr) {
         RefCounted* rc = static_cast<RefCounted*>(p28);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
@@ -1214,7 +1214,7 @@ extern "C" void BSScript_PropertyTypeInfo_dtor(Cls* self)
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
         }
     }
-    void* p20 = self->unk20;
+    void* p20 = self->kGetFunction;
     if (p20 != nullptr) {
         RefCounted* rc = static_cast<RefCounted*>(p20);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
@@ -1236,23 +1236,23 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct RefCounted
+struct IVirtualMachine
 {
     virtual void unknown000(int value);
-    long refCount;
+    long uiRefCount;
 };
 
-struct Object
+struct SetPapyrusVarFunctor
 {
-    RefCounted* refCounted;
-    BSFixedString fixedString;
+    IVirtualMachine* pvm;
+    BSFixedString strVar;
 };
 
-void SetPapyrusVarFunctor_dtor(Object* object)
+void SetPapyrusVarFunctor_dtor(SetPapyrusVarFunctor* object)
 {
-    object->fixedString.~BSFixedString();
-    RefCounted* refCounted = object->refCounted;
-    if (refCounted != NULL && _InterlockedDecrement(&refCounted->refCount) == 0)
+    object->strVar.~BSFixedString();
+    IVirtualMachine* refCounted = object->pvm;
+    if (refCounted != NULL && _InterlockedDecrement(&refCounted->uiRefCount) == 0)
         refCounted->unknown000(1);
 }
 }   // namespace ns_SetPapyrusVarFunctor_dtor
@@ -2048,10 +2048,10 @@ void std_Func_class_operator_call_TESScriptFunctions_Console(char* apThis)
 
 // @f4 0x14054ba70
 namespace ns_AddSpellFunctor_operator_call {
-struct VisitedObject;
+struct SpellItem;
 struct ObjectRegistry;
 
-typedef uint32_t (*ObjectKindQuery)(VisitedObject* object);
+typedef uint32_t (*ObjectKindQuery)(SpellItem* object);
 
 struct ObjectDispatch
 {
@@ -2062,7 +2062,7 @@ struct ObjectDispatch
     }
 };
 
-struct VisitedObject
+struct SpellItem
 {
     const ObjectDispatch* dispatch;
 };
@@ -2073,9 +2073,9 @@ struct CountingVisitor
 };
 
 extern ObjectRegistry* pPlayer_2;
-bool Actor_AddSpell(ObjectRegistry* registry, VisitedObject* object);
+bool Actor_AddSpell(ObjectRegistry* registry, SpellItem* object);
 
-uint32_t AddSpellFunctor_operator_call(CountingVisitor* visitor, VisitedObject* object)
+uint32_t AddSpellFunctor_operator_call(CountingVisitor* visitor, SpellItem* object)
 {
     uint32_t kind = object->dispatch->GetKind()(object);
     if ((kind & ~3u) == 0 && kind != 1)
@@ -2630,20 +2630,20 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
-struct RefCounted {
+struct Actor {
     void** vtable;
     volatile long refCount;
 };
 
 struct NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct {
-    RefCounted* ptr;
+    Actor* ptr;
 };
 
 extern "C" NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* BSPointerHandleSmartPointer_scalar_deleting_dtor_Actor(NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* self, int flags)
 {
-    RefCounted* obj = self->ptr;
+    Actor* obj = self->ptr;
     if (obj != nullptr) {
-        RefCounted* base = reinterpret_cast<RefCounted*>(
+        Actor* base = reinterpret_cast<Actor*>(
             reinterpret_cast<uint8_t*>(obj) + 0x20);
         long prev = _InterlockedExchangeAdd(&base->refCount, -1);
         if (((prev - 1) & 0x3ff) == 0) {
@@ -2787,20 +2787,20 @@ extern char MemoryManager_Instance_cbuffer;
 
 extern "C" long _InterlockedDecrement(volatile long* value);
 
-struct RefCounted {
-    long refCount;
+struct PropertyGroupInfo {
+    long uiRefCount;
 };
 
 struct ManagedPointer {
-    RefCounted* object;
+    PropertyGroupInfo* object;
 
     ManagedPointer* BSTSmartPointer_scalar_deleting_dtor_PropertyGroupInfo(unsigned int flags);
 };
 
 ManagedPointer* ManagedPointer::BSTSmartPointer_scalar_deleting_dtor_PropertyGroupInfo(unsigned int flags) {
-    RefCounted* object = this->object;
+    PropertyGroupInfo* object = this->object;
     if (object) {
-        if (_InterlockedDecrement(&object->refCount) == 0) {
+        if (_InterlockedDecrement(&object->uiRefCount) == 0) {
             BSScript_PropertyGroupInfo_dtor(object);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3624,16 +3624,16 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_eea0087e(PolymorphicObject* obje
 // @f4 0x14054d170
 namespace ns_std_Func_impl_scalar_deleting_dtor_SetPapyrusVarFunctor {
 struct Object;
-struct Object2;
+struct IVirtualMachine;
 
 struct Object
 {
     void* m0; // +0x0
-    Object2* m8; // +0x8
+    IVirtualMachine* m8; // +0x8
     unsigned char m10; // +0x10
 };
 
-struct Object2
+struct IVirtualMachine
 {
     virtual void* vf0(int);
     int m8; // +0x8
@@ -3654,7 +3654,7 @@ void* std_Func_impl_scalar_deleting_dtor_SetPapyrusVarFunctor(Object* apArg1, in
     BSFixedString_dtor(&apArg1->m10, apArg2);
     if (apArg1->m8 != 0)
     {
-        Object2* value2 = apArg1->m8;
+        IVirtualMachine* value2 = apArg1->m8;
         if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
         {
             value2->vf0(1);
@@ -3775,21 +3775,21 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct BSStream
 {
 	void** pVtable;
 	char pad08[0x6f8];
-	NiRefObject* p700;
+	NiRefObject* spNodeReferences;
 };
 extern void* BSStream_vftable[];
-void BSStream_KillObjectRefMap(Object* apThis);
-void NiStream_dtor(Object* apThis);
+void BSStream_KillObjectRefMap(BSStream* apThis);
+void NiStream_dtor(BSStream* apThis);
 
-Object* BSStream_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BSStream* BSStream_scalar_deleting_dtor(BSStream* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = BSStream_vftable;
 	BSStream_KillObjectRefMap(apThis);
-	if (NiRefObject* p700 = apThis->p700)
+	if (NiRefObject* p700 = apThis->spNodeReferences)
 	{
 		if (_InterlockedDecrement(&p700->m_uiRefCount) == 0)
 			p700->DeleteThis();
@@ -4318,10 +4318,10 @@ uint32_t BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap::Add(const BSPo
 
 // @f4 0x14054da10
 namespace ns_BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager {
-struct SceneObject
+struct Actor
 {
     void* dispatch;
-    void* owner;
+    void* SourceFiles;
     void* parent;
     void* properties;
     void* controller;
@@ -4330,11 +4330,11 @@ struct SceneObject
 
 struct ObjectPointer
 {
-    SceneObject* object;
+    Actor* object;
 
     ObjectPointer(const ObjectPointer& source) : object(source.object)
     {
-        SceneObject* retained = source.object;
+        Actor* retained = source.object;
         if (retained)
             _InterlockedIncrement(&retained->referenceCount);
         object = retained;
@@ -5603,17 +5603,17 @@ void BSQueuedResourceCollection_DoRegisterPostFlush_BShkbHkxDB(Object* object)
 
 // @f4 0x14054eb80
 namespace ns_OutputInfoStream_DoWrite {
-struct Writer {
+struct OutputInfoStream {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
     uint8_t buffer[0x200];
-    uint32_t unk210;
+    uint32_t File_uiFlags;
     uint32_t unk214;
     uint32_t unk218;
     uint32_t unk21c;
-    uint32_t length;
+    uint32_t uiPos;
 };
 
 uint32_t BSSystemFile_DoWrite(uint32_t* state, uint8_t* buffer, uint32_t size, uint64_t* out);
@@ -5625,21 +5625,21 @@ static inline void applyFlushResult(uint32_t* state, uint32_t* length, uint32_t 
     *length = 0;
 }
 
-uint64_t OutputInfoStream_DoWrite(Writer* writer, const uint8_t* data, uint64_t count)
+uint64_t OutputInfoStream_DoWrite(OutputInfoStream* writer, const uint8_t* data, uint64_t count)
 {
     uint64_t index = 0;
-    uint8_t* dest = writer->buffer + writer->length;
+    uint8_t* dest = writer->buffer + writer->uiPos;
 
     while (count != 0) {
         --count;
-        if (writer->length == 0x200) {
+        if (writer->uiPos == 0x200) {
             uint64_t out = 0;
-            uint32_t result = BSSystemFile_DoWrite(&writer->unk210, writer->buffer, 0x200, &out);
-            applyFlushResult(&writer->unk210, &writer->length, result);
+            uint32_t result = BSSystemFile_DoWrite(&writer->File_uiFlags, writer->buffer, 0x200, &out);
+            applyFlushResult(&writer->File_uiFlags, &writer->uiPos, result);
         }
         *dest++ = data[index];
         ++index;
-        ++writer->length;
+        ++writer->uiPos;
     }
 
     return index;
@@ -5723,12 +5723,12 @@ void BSQueuedResourceCollection_ForceLoad_BShkbHkxDB(char* apThis)
 namespace ns_BSScript_Variable_FromBool {
 extern "C" int BSScript_TypeInfo_GetRawType(void* self);
 
-struct BSScript_Variable_FromBool_Struct {
-    uint64_t unk00;
+struct Variable {
+    uint64_t VarType;
     uint64_t unk08;
 };
 
-extern "C" void BSScript_Variable_FromBool(BSScript_Variable_FromBool_Struct* self, uint8_t flag)
+extern "C" void BSScript_Variable_FromBool(Variable* self, uint8_t flag)
 {
     int result = BSScript_TypeInfo_GetRawType(self);
     if (result == 5) {
@@ -5739,22 +5739,22 @@ extern "C" void BSScript_Variable_FromBool(BSScript_Variable_FromBool_Struct* se
 
 // @f4 0x14054eea0
 namespace ns_BSScript_Variable_FromFloat {
-struct BSScript_Variable_FromFloat_Object;
-int32_t BSScript_TypeInfo_GetRawType(BSScript_Variable_FromFloat_Object* object);
+struct Variable;
+int32_t BSScript_TypeInfo_GetRawType(Variable* object);
 
 // Reasoned: stores the float's bits as the value (0x08) when the kind is 4.
-struct BSScript_Variable_FromFloat_Object
+struct Variable
 {
     void BSScript_Variable_FromFloat(float value);
 
     uint64_t unk00;
-    uint64_t value; // 0x08
+    uint64_t VarType; // 0x08
 };
 
-void BSScript_Variable_FromFloat_Object::BSScript_Variable_FromFloat(float v)
+void Variable::BSScript_Variable_FromFloat(float v)
 {
     if (BSScript_TypeInfo_GetRawType(this) == 4)
-        value = *(uint32_t*)&v;
+        VarType = *(uint32_t*)&v;
 }
 }   // namespace ns_BSScript_Variable_FromFloat
 
@@ -5822,15 +5822,15 @@ void BSTScatterTableBase_GetAtImpl_TESForm_ConstIterator(void* object, HandleDat
 
 // @f4 0x14054f000
 namespace ns_ForceReloadLoadingTask_GetGraphManagerToLoad {
-struct TargetObject
+struct ForceReloadLoadingTask
 {
     uint8_t unk00[0x318];
-    void* unk318;
+    void* rActor;
 };
 
-extern "C" void* ForceReloadLoadingTask_GetGraphManagerToLoad(TargetObject* self)
+extern "C" void* ForceReloadLoadingTask_GetGraphManagerToLoad(ForceReloadLoadingTask* self)
 {
-    void* ptr = self->unk318;
+    void* ptr = self->rActor;
 
     if (ptr != nullptr)
     {
@@ -5872,17 +5872,17 @@ uint64_t NiTexture_GetListHead()
 
 // @f4 0x14054f060
 namespace ns_NiTexture_GetListNext {
-struct UnkObject {
+struct NiTexture {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName;
     uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+    uint64_t m_pkPrev;
+    void* m_pkNext;
 };
 
-void* NiTexture_GetListNext(UnkObject* self) {
-    return self->unk28;
+void* NiTexture_GetListNext(NiTexture* self) {
+    return self->m_pkNext;
 }
 }   // namespace ns_NiTexture_GetListNext
 
@@ -5897,9 +5897,9 @@ uint8_t BSShaderManager_GetLiteBrite()
 
 // @f4 0x14054f080
 namespace ns_IMovementState_GetLookingHeight {
-struct Object;
+struct IMovementState;
 
-struct Object
+struct IMovementState
 {
     virtual void vf0();
     virtual void vf1();
@@ -5921,7 +5921,7 @@ struct Object
 };
 
 
-void IMovementState_GetLookingHeight(Object* apArg1)
+void IMovementState_GetLookingHeight(IMovementState* apArg1)
 {
     apArg1->vf16();
 }
@@ -5930,23 +5930,23 @@ void IMovementState_GetLookingHeight(Object* apArg1)
 // @f4 0x14054f090
 namespace ns_NiRTTI_GetName {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
-    uint64_t value;
+struct NiRTTI {
+    uint64_t m_pcName;
 };
 
 // Reads the value through argument 1.
-uint64_t NiRTTI_GetName(Owner* p) { return p->value; }
+uint64_t NiRTTI_GetName(NiRTTI* p) { return p->m_pcName; }
 }   // namespace ns_NiRTTI_GetName
 
 // @f4 0x14054f0a0
 namespace ns_NiTexture_GetName {
-struct UnkObject {
+struct NiTexture {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* NiTexture_GetName(UnkObject* self) {
+void* NiTexture_GetName(NiTexture* self) {
     return &self->unk10;
 }
 }   // namespace ns_NiTexture_GetName
@@ -6080,15 +6080,15 @@ Node* BSTScatterTableKernel_GetOccupied_uint64_BSFixedString(Node* cur, Node* en
 
 // @f4 0x14054f190
 namespace ns_TESQuestStageItem_GetOwner {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
+struct TESQuestStageItem {
+    uint64_t objConditions;
+    uint64_t m_pNextQuest;
     uint64_t unk10;
-    void* unk18;
+    void* m_pOwner;
 };
 
-void* TESQuestStageItem_GetOwner(UnkObject* self) {
-    return self->unk18;
+void* TESQuestStageItem_GetOwner(TESQuestStageItem* self) {
+    return self->m_pOwner;
 }
 }   // namespace ns_TESQuestStageItem_GetOwner
 
@@ -6116,22 +6116,22 @@ uint64_t BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_GetPtr(Ow
 namespace ns_TESQuestTarget_GetRefData {
 // TESQuestTarget_GetRefData: entry a_index of the pointer array at +0x20, or null when a_index is not below the count at +0x30.
 // src: reasoned (name unknown)
-struct Object {
+struct TESQuestTarget {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t objConditions;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    void**   data;  // 20
-    uint32_t capacity;  // 28
+    uint64_t pKeyword;  // 18
+    void**   TargetA_pBuffer;  // 20
+    uint32_t TargetA_iAllocSize;  // 28
     uint32_t unk2C;  // 2C
-    uint32_t count;  // 30
+    uint32_t TargetA_iSize;  // 30
 
     void* TESQuestTarget_GetRefData(uint32_t a_index);
 };
 
-void* Object::TESQuestTarget_GetRefData(uint32_t a_index)
+void* TESQuestTarget::TESQuestTarget_GetRefData(uint32_t a_index)
 {
-    return a_index < count ? data[a_index] : 0;
+    return a_index < TargetA_iSize ? TargetA_pBuffer[a_index] : 0;
 }
 }   // namespace ns_TESQuestTarget_GetRefData
 
@@ -6155,8 +6155,8 @@ uint8_t TESTopic_GetShowConversationStats()
 
 // @f4 0x14054f200
 namespace ns_NiLight_GetSpecularColor {
-struct Obj { char m_pad[1]; };
-Obj* NiLight_GetSpecularColor(Obj* self) { return (Obj*)(self + 0x138); }
+struct NiLight { char m_pad[1]; };
+NiLight* NiLight_GetSpecularColor(NiLight* self) { return (NiLight*)(self + 0x138); }
 }   // namespace ns_NiLight_GetSpecularColor
 
 // @f4 0x14054f210
@@ -6442,18 +6442,18 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy()
 
 // @f4 0x14054f740
 namespace ns_BGSActionData_OnlyRun {
-struct Object
+struct BGSActionData
 {
     void BGSActionData_OnlyRun();
 
     uint8_t unk00[0x58];
-    uint32_t value; // 0x58
+    uint32_t uiFlags; // 0x58
 };
 
 // Sets the field at 0x58 to 2.
-void Object::BGSActionData_OnlyRun()
+void BGSActionData::BGSActionData_OnlyRun()
 {
-    value = 2;
+    uiFlags = 2;
 }
 }   // namespace ns_BGSActionData_OnlyRun
 
@@ -6607,58 +6607,58 @@ void* BSScript_ObjectTypeInfo_QEmptyStateMemberFunctions(CellGrid* grid)
 
 // @f4 0x14054f9d0
 namespace ns_Interface3D_Renderer_QEnabled {
-struct UnkObject {
-    uint64_t unk00;
+struct Renderer {
+    uint64_t ColorFXInfosA_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t BackgroundFXInfosA_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t CachedQuadsLock;
     uint64_t unk38;
     uint64_t unk40;
-    uint32_t unk48;
-    uint8_t unk4C;
+    uint32_t OpacityAlpha;
+    uint8_t bEnabled;
 };
 
-unsigned int Interface3D_Renderer_QEnabled(UnkObject* self) {
-    return self->unk4C;
+unsigned int Interface3D_Renderer_QEnabled(Renderer* self) {
+    return self->bEnabled;
 }
 }   // namespace ns_Interface3D_Renderer_QEnabled
 
 // @f4 0x14054f9e0
 namespace ns_TESCamera_QEnabled {
-struct UnkObject {
+struct TESCamera {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t RotationInput;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
+    uint64_t spCameraRoot;
+    uint64_t spCurrentState;
+    uint8_t bEnabled;
 };
 
-unsigned int TESCamera_QEnabled(UnkObject* self) {
-    return self->unk30;
+unsigned int TESCamera_QEnabled(TESCamera* self) {
+    return self->bEnabled;
 }
 }   // namespace ns_TESCamera_QEnabled
 
 // @f4 0x14054f9f0
 namespace ns_BGSStoryEventManager_QEventCount {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct BGSStoryEventManager {
     uint8_t unknown0[16];
-    int value;
+    int RegisteredEventArray_iSize;
 };
 
 // Reads the value through argument 1.
-int BGSStoryEventManager_QEventCount(Owner* p) { return p->value; }
+int BGSStoryEventManager_QEventCount(BGSStoryEventManager* p) { return p->RegisteredEventArray_iSize; }
 }   // namespace ns_BGSStoryEventManager_QEventCount
 
 // @f4 0x14054fa00
 namespace ns_ShadowSceneNode_QEyePosition {
-struct Obj { char m_pad[1]; };
-Obj* ShadowSceneNode_QEyePosition(Obj* self) { return (Obj*)((char*)self + 0x30c); }
+struct ShadowSceneNode { char m_pad[1]; };
+ShadowSceneNode* ShadowSceneNode_QEyePosition(ShadowSceneNode* self) { return (ShadowSceneNode*)((char*)self + 0x30c); }
 }   // namespace ns_ShadowSceneNode_QEyePosition
 
 // @f4 0x14054fa10
@@ -6705,22 +6705,22 @@ bool BSScript_PropertyGroupInfo_QHasProperties(BSScript_PropertyGroupInfo_QHasPr
 
 // @f4 0x14054fa60
 namespace ns_ForceReloadLoadingTask_QHeldActor {
-struct Obj {
+struct ForceReloadLoadingTask {
     char m_pad_0x0[0x318];
-    void* m_value;
+    void* rActor;
 };
 
-void* ForceReloadLoadingTask_QHeldActor(Obj* self) { return self->m_value; }
+void* ForceReloadLoadingTask_QHeldActor(ForceReloadLoadingTask* self) { return self->rActor; }
 }   // namespace ns_ForceReloadLoadingTask_QHeldActor
 
 // @f4 0x14054fa70
 namespace ns_BGSCharacterMorph_FacialBoneRegion_QID {
-struct Obj {
+struct FacialBoneRegion {
     char m_pad[0x88];
-    int m_value;
+    int uiID;
 };
 
-int BGSCharacterMorph_FacialBoneRegion_QID(Obj* self) { return self->m_value; }
+int BGSCharacterMorph_FacialBoneRegion_QID(FacialBoneRegion* self) { return self->uiID; }
 }   // namespace ns_BGSCharacterMorph_FacialBoneRegion_QID
 
 // @f4 0x14054fa80
@@ -7141,13 +7141,13 @@ uint64_t BSStreamObjectRefMap_KVSPol_char_NiObjectNET_QKey(Owner* p) { return p-
 // @f4 0x14054fd70
 namespace ns_BSResourceNiBinaryStream_QLastError {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct BSResourceNiBinaryStream {
     uint8_t unknown0[40];
-    int value;
+    int eLastError;
 };
 
 // Reads the value through argument 1.
-int BSResourceNiBinaryStream_QLastError(Owner* p) { return p->value; }
+int BSResourceNiBinaryStream_QLastError(BSResourceNiBinaryStream* p) { return p->eLastError; }
 }   // namespace ns_BSResourceNiBinaryStream_QLastError
 
 // @f4 0x14054fd80
@@ -7211,40 +7211,40 @@ uint8_t UI_QMenuSystemVisible(void* object)
 
 // @f4 0x14054fe30
 namespace ns_BSScript_PropertyGroupInfo_QName {
-struct UnkObject {
+struct PropertyGroupInfo {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSScript_PropertyGroupInfo_QName(UnkObject* self) {
+void* BSScript_PropertyGroupInfo_QName(PropertyGroupInfo* self) {
     return &self->unk08;
 }
 }   // namespace ns_BSScript_PropertyGroupInfo_QName
 
 // @f4 0x14054fe40
 namespace ns_Interface3D_Renderer_QName {
-struct Obj { char m_pad[1]; };
-Obj* Interface3D_Renderer_QName(Obj* self) { return (Obj*)((char*)self + 0x208); }
+struct Renderer { char m_pad[1]; };
+Renderer* Interface3D_Renderer_QName(Renderer* self) { return (Renderer*)((char*)self + 0x208); }
 }   // namespace ns_Interface3D_Renderer_QName
 
 // @f4 0x14054fe50
 namespace ns_BSScript_ObjectTypeInfo_QNamedStates {
-struct Object;
+struct ObjectTypeInfo;
 
-struct Object
+struct ObjectTypeInfo
 {
 	char pad00[0x40];
 	unsigned int u40;
 	unsigned int u44;
 	unsigned int u48;
 	char pad4c[0x4];
-	unsigned __int64 u50;
+	unsigned __int64 pData;
 };
 
-unsigned __int64 BSScript_ObjectTypeInfo_QNamedStates(Object* apThis)
+unsigned __int64 BSScript_ObjectTypeInfo_QNamedStates(ObjectTypeInfo* apThis)
 {
 
-	return apThis->u50 + (((((((((unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0xa) & 0x3ff) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 8) & 0x3ff)) + (unsigned __int64)(apThis->u44 & 0x3ff)) * 3) + (unsigned __int64)(apThis->u48 & 0x7ff)) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0x14) & 0x1ff)) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 3) & 0x1f)) * 8);
+	return apThis->pData + (((((((((unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0xa) & 0x3ff) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 8) & 0x3ff)) + (unsigned __int64)(apThis->u44 & 0x3ff)) * 3) + (unsigned __int64)(apThis->u48 & 0x7ff)) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0x14) & 0x1ff)) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 3) & 0x1f)) * 8);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_QNamedStates
 
@@ -7271,13 +7271,13 @@ uint8_t ShadowSceneNode_QOpaqueWireframe(void* object)
 // @f4 0x14054fef0
 namespace ns_BSScript_PropertyTypeInfo_QPermissions {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct PropertyTypeInfo {
     uint8_t unknown0[24];
-    int value;
+    int ePermissions;
 };
 
 // Reads the value through argument 1.
-int BSScript_PropertyTypeInfo_QPermissions(Owner* p) { return p->value; }
+int BSScript_PropertyTypeInfo_QPermissions(PropertyTypeInfo* p) { return p->ePermissions; }
 }   // namespace ns_BSScript_PropertyTypeInfo_QPermissions
 
 // @f4 0x14054ff00
@@ -7411,34 +7411,34 @@ void* FixedStrings_QSpecialIdle_AreaEffect()
 
 // @f4 0x140550000
 namespace ns_BSScript_Object_QState {
-struct UnkObject {
+struct Object {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pType;
     uint8_t unk10;
 };
 
-void* BSScript_Object_QState(UnkObject* self) {
+void* BSScript_Object_QState(Object* self) {
     return &self->unk10;
 }
 }   // namespace ns_BSScript_Object_QState
 
 // @f4 0x140550010
 namespace ns_BSScript_ObjectTypeInfo_QStaticFunctions {
-struct Object;
+struct ObjectTypeInfo;
 
-struct Object
+struct ObjectTypeInfo
 {
 	char pad00[0x40];
 	unsigned int u40;
 	unsigned int u44;
 	char pad48[0x8];
-	unsigned __int64 u50;
+	unsigned __int64 pData;
 };
 
-unsigned __int64 BSScript_ObjectTypeInfo_QStaticFunctions(Object* apThis)
+unsigned __int64 BSScript_ObjectTypeInfo_QStaticFunctions(ObjectTypeInfo* apThis)
 {
 
-	return apThis->u50 + (((((((unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0xa) & 0x3ff) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 8) & 0x3ff)) + (unsigned __int64)(apThis->u44 & 0x3ff)) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 3) & 0x1f)) * 8);
+	return apThis->pData + (((((((unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0xa) & 0x3ff) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 8) & 0x3ff)) + (unsigned __int64)(apThis->u44 & 0x3ff)) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 3) & 0x1f)) * 8);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_QStaticFunctions
 
@@ -7466,12 +7466,12 @@ uint64_t BSStringT_char_1024_FixedLengthMemoryManagementPol_QString(uint64_t sel
 
 // @f4 0x1405500a0
 namespace ns_ActionOutput_QTargetAnimEvent {
-struct UnkObject {
-    uint64_t unk00;
+struct ActionOutput {
+    uint64_t AnimEvent;
     uint8_t unk08;
 };
 
-void* ActionOutput_QTargetAnimEvent(UnkObject* self) {
+void* ActionOutput_QTargetAnimEvent(ActionOutput* self) {
     return &self->unk08;
 }
 }   // namespace ns_ActionOutput_QTargetAnimEvent
@@ -7507,13 +7507,13 @@ void* BSResource_REntryCache_QTombstone()
 
 // @f4 0x1405500e0
 namespace ns_BSTreeManager_QTreesEnabled {
-struct UnkObject {
+struct BSTreeManager {
     uint8_t unk00;
-    uint8_t unk01;
+    uint8_t bTreesEnabled;
 };
 
-unsigned int BSTreeManager_QTreesEnabled(UnkObject* self) {
-    return self->unk01;
+unsigned int BSTreeManager_QTreesEnabled(BSTreeManager* self) {
+    return self->bTreesEnabled;
 }
 }   // namespace ns_BSTreeManager_QTreesEnabled
 
@@ -7537,14 +7537,14 @@ Value* BSScript_PropertyTypeInfo_QType(const Source* source, Value* destination)
 
 // @f4 0x140550100
 namespace ns_BSScript_TypeTraits_BSFixedString_QTypeInfo_TESScriptFunctions_Console {
-struct LockState {
+struct IVirtualMachine {
     uint64_t state;
 };
 
-LockState* BSScript_TypeTraits_BSFixedString_QTypeInfo_TESScriptFunctions_Console(LockState* self)
+IVirtualMachine* BSScript_TypeTraits_BSFixedString_QTypeInfo_TESScriptFunctions_Console(IVirtualMachine* self)
 {
     self->state = 0;
-    LockState* result = self;
+    IVirtualMachine* result = self;
     *(uint32_t*)&self->state = 2;
     return result;
 }
@@ -7568,14 +7568,14 @@ uint64_t BSScript_TypeTraits_float_QTypeInfo(uint64_t arg1)
 
 // @f4 0x140550160
 namespace ns_BSScript_TypeTraits_BSFixedString_QTypeInfo_TESScriptFunctions_Console_2 {
-struct LockState {
+struct IVirtualMachine {
     uint64_t state;
 };
 
-LockState* BSScript_TypeTraits_BSFixedString_QTypeInfo_TESScriptFunctions_Console_2(LockState* self)
+IVirtualMachine* BSScript_TypeTraits_BSFixedString_QTypeInfo_TESScriptFunctions_Console_2(IVirtualMachine* self)
 {
     self->state = 0;
-    LockState* result = self;
+    IVirtualMachine* result = self;
     *(uint32_t*)&self->state = 2;
     return result;
 }
@@ -7591,31 +7591,31 @@ uint64_t BSScript_TypeTraits_bool_QTypeInfo(uint64_t arg1)
 
 // @f4 0x1405501a0
 namespace ns_ActiveEffect_QUniqueID {
-struct Record
+struct ActiveEffect
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
     unsigned __int64 unk10;
-    unsigned __int64 unk18;
+    unsigned __int64 HitEffectController_pEffect;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
-    unsigned __int64 unk30;
+    unsigned __int64 PersistentSound;
     unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
+    unsigned __int64 spSourceNode;
+    unsigned __int64 pSpell;
+    unsigned __int64 pEffect;
+    unsigned __int64 pTarget;
+    unsigned __int64 pSource;
+    unsigned __int64 pHitEffects;
+    unsigned __int64 pDisplacementSpell;
     unsigned __int64 unk78;
     unsigned __int64 unk80;
-    unsigned int unk88;
-    unsigned short value;
+    unsigned int eConditionStatus;
+    unsigned short usUniqueID;
 };
-unsigned short ActiveEffect_QUniqueID(const Record* record)
+unsigned short ActiveEffect_QUniqueID(const ActiveEffect* record)
 {
-    return record->value;
+    return record->usUniqueID;
 }
 }   // namespace ns_ActiveEffect_QUniqueID
 
@@ -7638,22 +7638,22 @@ unsigned char BSFaceGenManager_QUseEmotions(const void* record)
 
 // @f4 0x1405501d0
 namespace ns_BSScript_ObjectTypeInfo_QUserFlags {
-struct UnkObject {
+struct ObjectTypeInfo {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t sName;
+    uint64_t pParentTypeInfo;
+    uint64_t sDocString;
+    uint64_t kPropertyGroups_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    void* unk50;
+    void* pData;
 };
 
-void* BSScript_ObjectTypeInfo_QUserFlags(UnkObject* self) {
-    return self->unk50;
+void* BSScript_ObjectTypeInfo_QUserFlags(ObjectTypeInfo* self) {
+    return self->pData;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_QUserFlags
 
@@ -7763,47 +7763,47 @@ void* BSStreamObjectRefMap_KVSPol_char_NiObjectNET_QValue(UnkObject* self) {
 
 // @f4 0x140550280
 namespace ns_BSScript_ObjectTypeInfo_QVariableUserFlags {
-struct Object;
+struct ObjectTypeInfo;
 
-struct Object
+struct ObjectTypeInfo
 {
 	char pad00[0x40];
 	unsigned int u40;
 	unsigned int u44;
 	unsigned int u48;
 	char pad4c[0x4];
-	unsigned __int64 u50;
+	unsigned __int64 pData;
 };
 
-unsigned __int64 BSScript_ObjectTypeInfo_QVariableUserFlags(Object* apThis)
+unsigned __int64 BSScript_ObjectTypeInfo_QVariableUserFlags(ObjectTypeInfo* apThis)
 {
 
-	return apThis->u50 + ((((((((((unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0xa) & 0x3ff) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 8) & 0x3ff)) + (unsigned __int64)(apThis->u44 & 0x3ff)) * 3) + ((unsigned __int64)((unsigned int)((unsigned __int64)apThis->u48 >> 0xb) & 0x7f) * 2)) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0x14) & 0x1ff)) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 3) & 0x1f)) + (unsigned __int64)(apThis->u48 & 0x7ff)) * 8);
+	return apThis->pData + ((((((((((unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0xa) & 0x3ff) * 3) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 8) & 0x3ff)) + (unsigned __int64)(apThis->u44 & 0x3ff)) * 3) + ((unsigned __int64)((unsigned int)((unsigned __int64)apThis->u48 >> 0xb) & 0x7f) * 2)) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u44 >> 0x14) & 0x1ff)) + (unsigned __int64)((unsigned int)((unsigned __int64)apThis->u40 >> 3) & 0x1f)) + (unsigned __int64)(apThis->u48 & 0x7ff)) * 8);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_QVariableUserFlags
 
 // @f4 0x140550300
 namespace ns_BSScript_ObjectTypeInfo_QVariables {
-struct Entry
+struct VariableInfo
 {
     uint8_t unknown000[8];
 };
 
-class Table
+class ObjectTypeInfo
 {
 public:
-    Entry* BSScript_ObjectTypeInfo_QVariables();
+    VariableInfo* BSScript_ObjectTypeInfo_QVariables();
 
     uint8_t unknown000[0x40];
     uint32_t index;
     uint8_t unknown044[0xc];
-    Entry* entries;
+    VariableInfo* pData;
 };
 
-Entry* Table::BSScript_ObjectTypeInfo_QVariables()
+VariableInfo* ObjectTypeInfo::BSScript_ObjectTypeInfo_QVariables()
 {
     uint64_t slot = index;
-    Entry* entryArray = entries;
+    VariableInfo* entryArray = pData;
     slot >>= 3;
     return &entryArray[(uint32_t)slot & 0x1f];
 }
@@ -7811,31 +7811,31 @@ Entry* Table::BSScript_ObjectTypeInfo_QVariables()
 
 // @f4 0x140550320
 namespace ns_TESQuest_QWantDormant {
-struct Object;
+struct TESQuest;
 
-struct Object
+struct TESQuest
 {
 	char pad00[0xf4];
-	unsigned short uf4;
+	unsigned short data_usFlags;
 };
 
-unsigned int TESQuest_QWantDormant(Object* apThis)
+unsigned int TESQuest_QWantDormant(TESQuest* apThis)
 {
 
-	return (apThis->uf4 >> 0xe) & 1;
+	return (apThis->data_usFlags >> 0xe) & 1;
 }
 }   // namespace ns_TESQuest_QWantDormant
 
 // @f4 0x140550330
 namespace ns_ShadowSceneNode_QWireframe {
-struct Record
+struct ShadowSceneNode
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
+    unsigned __int64 m_kName;
+    unsigned __int64 m_spControllers;
+    unsigned __int64 pExtra;
+    unsigned __int64 m_pkParent;
     unsigned __int64 unk30;
     unsigned __int64 unk38;
     unsigned __int64 unk40;
@@ -7862,65 +7862,65 @@ struct Record
     unsigned __int64 unke8;
     unsigned __int64 unkf0;
     unsigned __int64 unkf8;
-    unsigned __int64 unk100;
-    unsigned __int64 unk108;
-    unsigned __int64 unk110;
+    unsigned __int64 m_spCollisionObject;
+    unsigned __int64 m_uFlags;
+    unsigned __int64 uiUserData;
     unsigned __int64 unk118;
     unsigned __int64 unk120;
-    unsigned __int64 unk128;
+    unsigned __int64 m_kChildren_m_pBase;
     unsigned __int64 unk130;
     unsigned __int64 unk138;
     unsigned __int64 unk140;
     unsigned __int64 unk148;
     unsigned __int64 unk150;
-    unsigned __int64 unk158;
+    unsigned __int64 lLightList_pBuffer;
     unsigned __int64 unk160;
     unsigned __int64 unk168;
-    unsigned __int64 unk170;
+    unsigned __int64 lShadowLightList_pBuffer;
     unsigned __int64 unk178;
     unsigned __int64 unk180;
-    unsigned __int64 unk188;
+    unsigned __int64 lAmbientLightList_pBuffer;
     unsigned __int64 unk190;
     unsigned __int64 unk198;
-    unsigned __int64 unk1a0;
+    unsigned __int64 lLightQueueAdd_pBuffer;
     unsigned __int64 unk1a8;
     unsigned __int64 unk1b0;
-    unsigned __int64 unk1b8;
+    unsigned __int64 lLightQueueRemove_pBuffer;
     unsigned __int64 unk1c0;
     unsigned __int64 unk1c8;
-    unsigned __int64 unk1d0;
-    unsigned __int64 unk1d8;
+    unsigned __int64 SSNLightQueueCrit;
+    unsigned __int64 DecalList_pBuffer;
     unsigned __int64 unk1e0;
     unsigned __int64 unk1e8;
     unsigned __int64 unk1f0;
-    unsigned __int64 unk1f8;
-    unsigned __int64 unk200;
-    unsigned __int64 unk208;
-    unsigned __int64 unk210;
+    unsigned __int64 pSunLight;
+    unsigned __int64 pCloudSunLight;
+    unsigned __int64 pSunShadowLight;
+    unsigned __int64 pLocalSunLight;
     unsigned __int64 unk218;
-    unsigned int unk220;
+    unsigned int AverageLightPos_z;
     unsigned short unk224;
-    unsigned char value;
+    unsigned char bWireframe;
 };
-unsigned char ShadowSceneNode_QWireframe(const Record* record)
+unsigned char ShadowSceneNode_QWireframe(const ShadowSceneNode* record)
 {
-    return record->value;
+    return record->bWireframe;
 }
 }   // namespace ns_ShadowSceneNode_QWireframe
 
 // @f4 0x140550340
 namespace ns_Main_QuitGame {
-struct UnkObject {
+struct Main {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t sortedVisibleHighActorsA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+    uint32_t uiLocalMapRenderDelay;
+    uint8_t bQuitGame;
 };
 
-void Main_QuitGame(UnkObject* self) {
-    self->unk24 = 1;
+void Main_QuitGame(Main* self) {
+    self->bQuitGame = 1;
 }
 }   // namespace ns_Main_QuitGame
 
@@ -8059,19 +8059,19 @@ void BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy(Table_BSTScat
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_PropertyGroupInfo_Release {
 class MemoryManager;
 
-struct ReferencedResourceStorage {
+struct PropertyGroupInfo {
     volatile long referenceCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void BSScript_PropertyGroupInfo_dtor(ReferencedResourceStorage* resource);
+void BSScript_PropertyGroupInfo_dtor(PropertyGroupInfo* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ReferencedResourceStorage* resource)
+void ReleaseReferencedResourceStorage(PropertyGroupInfo* resource)
 {
     if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
         BSScript_PropertyGroupInfo_dtor(resource);
@@ -8362,29 +8362,29 @@ struct ListNode
     uint64_t unknown010;
 };
 
-struct Object
+struct BSPortalGraph
 {
     uint8_t unknown000[0x10];
-    ListNode* first;
-    uint64_t unknown018;
-    uint32_t unknown020;
+    ListNode* lOccluderList_m_pkHead;
+    uint64_t lOccluderList_m_pkTail;
+    uint32_t lOccluderList_m_kAllocator;
 };
 
 extern "C" void BSPointerAllocator_Deallocate(uint32_t* value, ListNode* node);
 
-void BSPortalGraph_RemoveAllOccluders(Object* object)
+void BSPortalGraph_RemoveAllOccluders(BSPortalGraph* object)
 {
-    ListNode* node = object->first;
+    ListNode* node = object->lOccluderList_m_pkHead;
     while (node)
     {
         ListNode* current = node;
         node = current->next;
         current->unknown010 = 0;
-        BSPointerAllocator_Deallocate(&object->unknown020, current);
+        BSPointerAllocator_Deallocate(&object->lOccluderList_m_kAllocator, current);
     }
-    object->unknown020 = 0;
-    object->first = nullptr;
-    object->unknown018 = 0;
+    object->lOccluderList_m_kAllocator = 0;
+    object->lOccluderList_m_pkHead = nullptr;
+    object->lOccluderList_m_pkTail = 0;
 }
 }   // namespace ns_BSPortalGraph_RemoveAllOccluders
 
@@ -8450,19 +8450,19 @@ void ForceReloadLoadingTask_ReportTaskFinished(void)
 
 // @f4 0x140550a80
 namespace ns_BSInputEnableLayer_Reset {
-struct Object;
+struct BSInputEnableLayer;
 
-struct Object
+struct BSInputEnableLayer
 {
-	unsigned int u0;
+	unsigned int uiLayerID;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_ResetLayer(unsigned __int64, unsigned int);
 
-void BSInputEnableLayer_Reset(Object* apThis)
+void BSInputEnableLayer_Reset(BSInputEnableLayer* apThis)
 {
-	BSInputEnableManager_ResetLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apThis->u0);
+	BSInputEnableManager_ResetLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apThis->uiLayerID);
 }
 }   // namespace ns_BSInputEnableLayer_Reset
 
@@ -8569,19 +8569,19 @@ namespace ns_OutputInfoStream_Seek {
 extern "C" int BSSystemFile_DoSeek(void* aField, int64_t aOffset, uint32_t aMode, void* aOut);
 
 // The stream object.  src: reasoned name
-struct Self
+struct OutputInfoStream
 {
     char pad000[0x210];
-    unsigned int m_uFlags;  // 0x210
+    unsigned int File_uiFlags;  // 0x210
 };
 
 // Seeks and keeps the high flag bit.
 // src: reasoned name
-void OutputInfoStream_Seek(Self* self, int64_t aOffset)
+void OutputInfoStream_Seek(OutputInfoStream* self, int64_t aOffset)
 {
     int64_t newPosition;
-    int result = BSSystemFile_DoSeek(&self->m_uFlags, aOffset, 1, &newPosition);
-    self->m_uFlags = (self->m_uFlags & 0x80000000) | result;
+    int result = BSSystemFile_DoSeek(&self->File_uiFlags, aOffset, 1, &newPosition);
+    self->File_uiFlags = (self->File_uiFlags & 0x80000000) | result;
 }
 }   // namespace ns_OutputInfoStream_Seek
 
@@ -8952,28 +8952,28 @@ bool BSScript_VariableArrayScrap::BSTArray_BSScript_Variable_BSScrapArrayAllocat
 
 // @f4 0x1405515b0
 namespace ns_Console_SetTargetNonRef3D {
-struct RefObject
+struct NiAVObject
 {
     virtual void Unk00();
     virtual void Release();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-extern RefObject* Console_spNonRefPick3D;
+extern NiAVObject* Console_spNonRefPick3D;
 
-void Console_SetTargetNonRef3D(RefObject* object)
+void Console_SetTargetNonRef3D(NiAVObject* object)
 {
-    RefObject* previous = Console_spNonRefPick3D;
+    NiAVObject* previous = Console_spNonRefPick3D;
     if (previous == object)
         return;
 
     if (object != 0)
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(&object->m_uiRefCount);
 
     Console_spNonRefPick3D = object;
 
-    if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+    if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
         previous->Release();
 }
 }   // namespace ns_Console_SetTargetNonRef3D
@@ -8996,22 +8996,22 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_SetUseAsync(unsigned char value
 
 // @f4 0x140551610
 namespace ns_BSFaceGenManager_SetUseEmotions {
-struct Obj {
+struct BSFaceGenManager {
     char m_pad[0x34a4];
-    unsigned char m_value;
+    unsigned char bEmotions;
 };
 
-void BSFaceGenManager_SetUseEmotions(Obj* self, unsigned char v) { self->m_value = v; }
+void BSFaceGenManager_SetUseEmotions(BSFaceGenManager* self, unsigned char v) { self->bEmotions = v; }
 }   // namespace ns_BSFaceGenManager_SetUseEmotions
 
 // @f4 0x140551620
 namespace ns_BSFaceGenManager_SetUseProceduralEyeBlinking {
-struct Obj {
+struct BSFaceGenManager {
     char m_pad[0x34f0];
-    unsigned char m_value;
+    unsigned char bUseProceduralEyeBlinking;
 };
 
-void BSFaceGenManager_SetUseProceduralEyeBlinking(Obj* self, unsigned char v) { self->m_value = v; }
+void BSFaceGenManager_SetUseProceduralEyeBlinking(BSFaceGenManager* self, unsigned char v) { self->bUseProceduralEyeBlinking = v; }
 }   // namespace ns_BSFaceGenManager_SetUseProceduralEyeBlinking
 
 // @f4 0x140551630
@@ -9042,39 +9042,39 @@ void ShadowSceneNode_SetWetnessLevel(uint64_t self, float afWetnessLevel)
 
 // @f4 0x140551670
 namespace ns_BSTreeManager_SetWindDirection {
-struct Record
+struct BSTreeManager
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
+    unsigned __int64 pICamera;
+    unsigned __int64 kSkinnedLock;
+    unsigned __int64 kTreeLock;
+    unsigned __int64 kSkinnedTreeList_pBuffer;
     unsigned __int64 unk28;
     unsigned __int64 unk30;
-    unsigned __int64 unk38;
+    unsigned __int64 kSortedVisibleTreeA_pBuffer;
     unsigned __int64 unk40;
     unsigned __int64 unk48;
-    unsigned __int64 unk50;
+    unsigned __int64 kTreeList_pBuffer;
     unsigned __int64 unk58;
     unsigned __int64 unk60;
     unsigned __int64 unk68;
-    unsigned __int64 value;
+    unsigned __int64 kWindDir;
 };
 
-void BSTreeManager_SetWindDirection(Record* destination, const unsigned __int64* source)
+void BSTreeManager_SetWindDirection(BSTreeManager* destination, const unsigned __int64* source)
 {
-    destination->value = *source;
+    destination->kWindDir = *source;
 }
 }   // namespace ns_BSTreeManager_SetWindDirection
 
 // @f4 0x140551680
 namespace ns_ShadowSceneNode_SetWireframe {
-struct Obj {
+struct ShadowSceneNode {
     char m_pad[0x226];
-    unsigned char m_value;
+    unsigned char bWireframe;
 };
 
-void ShadowSceneNode_SetWireframe(Obj* self, unsigned char v) { self->m_value = v; }
+void ShadowSceneNode_SetWireframe(ShadowSceneNode* self, unsigned char v) { self->bWireframe = v; }
 }   // namespace ns_ShadowSceneNode_SetWireframe
 
 // @f4 0x140551690

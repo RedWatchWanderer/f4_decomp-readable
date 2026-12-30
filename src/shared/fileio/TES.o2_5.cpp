@@ -524,18 +524,18 @@ template class SettingT<INISettingCollection>;
 
 // @f4 0x140105c60
 namespace ns_GridCellArray_AutoDisableQueuedCellAttachDetach_ctor {
-struct Object;
+struct AutoDisableQueuedCellAttachDetach;
 
-struct Object
+struct AutoDisableQueuedCellAttachDetach
 {
-	unsigned __int64 u0;
+	unsigned __int64 rGrid;
 };
 
 void GridCellArray_EnableQueuedCellAttachDetach(unsigned __int64, unsigned int);
 
-Object* GridCellArray_AutoDisableQueuedCellAttachDetach_ctor(Object* apThis, unsigned __int64 auiArg1)
+AutoDisableQueuedCellAttachDetach* GridCellArray_AutoDisableQueuedCellAttachDetach_ctor(AutoDisableQueuedCellAttachDetach* apThis, unsigned __int64 auiArg1)
 {
-	apThis->u0 = auiArg1;
+	apThis->rGrid = auiArg1;
 	GridCellArray_EnableQueuedCellAttachDetach(auiArg1, 0);
 	return apThis;
 }
@@ -585,12 +585,12 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
+struct CellAttachDetachEventSourceSingleton {
     EventLockState lock;
     EventSinkList sinks;
     EventSinkList pendingRegistrations;
     EventSinkList pendingRemovals;
-    int8_t notifying;
+    int8_t Source_cNotifying;
 
     void Initialize()
     {
@@ -598,13 +598,13 @@ struct EventSourceState {
         sinks.Initialize();
         pendingRegistrations.Initialize();
         pendingRemovals.Initialize();
-        notifying = 0;
+        Source_cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* CellAttachDetachEventSource_CellAttachDetachEventSourceSingleton_ctor(EventSourceState* source)
+CellAttachDetachEventSourceSingleton* CellAttachDetachEventSource_CellAttachDetachEventSourceSingleton_ctor(CellAttachDetachEventSourceSingleton* source)
 {
     source->Initialize();
     return source;
@@ -616,9 +616,9 @@ EventSourceState* CellAttachDetachEventSource_CellAttachDetachEventSourceSinglet
 namespace ns_GatherQueuedRefFunctor_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+struct GatherQueuedRefFunctor { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* GatherQueuedRefFunctor_ctor(Obj* self)
+GatherQueuedRefFunctor* GatherQueuedRefFunctor_ctor(GatherQueuedRefFunctor* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);

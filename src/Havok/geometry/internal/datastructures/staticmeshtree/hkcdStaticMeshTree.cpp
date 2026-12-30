@@ -37,7 +37,7 @@ struct hkArray {
     }
 };
 
-struct Object {
+struct Connectivity {
     hkArray<uint64_t> a;
     hkArray<uint8_t> b;
     hkArray<uint32_t> c;
@@ -45,7 +45,7 @@ struct Object {
     void hkcdStaticMeshTreeBase_Connectivity_reset();
 };
 
-void Object::hkcdStaticMeshTreeBase_Connectivity_reset()
+void Connectivity::hkcdStaticMeshTreeBase_Connectivity_reset()
 {
     a.clear();
     b.clear();

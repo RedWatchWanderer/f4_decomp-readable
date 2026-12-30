@@ -323,24 +323,24 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 
-struct Pool {
+struct BSAnimNoteListener {
     char pad0[8];
-    void** slots;       // 0x08
-    uint16_t pad10;
-    uint16_t count;     // 0x12
-    uint16_t used;      // 0x14
+    void** ReceiverA_m_pBase;       // 0x08
+    uint16_t ReceiverA_m_usMaxSize;
+    uint16_t ReceiverA_m_usSize;     // 0x12
+    uint16_t ReceiverA_m_usESize;      // 0x14
 
     void* Pop() throw()
     {
         void* item;
-        if (count == 0) {
+        if (ReceiverA_m_usSize == 0) {
             item = 0;
         } else {
-            --count;
-            item = slots[count];
-            slots[count] = 0;
+            --ReceiverA_m_usSize;
+            item = ReceiverA_m_pBase[ReceiverA_m_usSize];
+            ReceiverA_m_pBase[ReceiverA_m_usSize] = 0;
             if (item)
-                --used;
+                --ReceiverA_m_usESize;
         }
         return item;
     }
@@ -348,9 +348,9 @@ struct Pool {
     bool BSAnimNoteListener_UnregisterAll();
 };
 
-bool Pool::BSAnimNoteListener_UnregisterAll()
+bool BSAnimNoteListener::BSAnimNoteListener_UnregisterAll()
 {
-    uint32_t c = count;
+    uint32_t c = ReceiverA_m_usSize;
     if (c) {
         size_t n = c;
         do {

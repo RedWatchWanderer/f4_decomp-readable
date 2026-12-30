@@ -585,7 +585,7 @@ public:
     virtual BSGameSound* Create(const BSResource::ID& arFile);
 };
 
-class RenderCommandList {
+class SoundMessageList {
 public:
     void PushBack(RenderCommand* msg);
 };
@@ -594,7 +594,7 @@ class BSAudioManager {
 public:
     int32_t iMessageListIndex;
     int32_t iMessageProcessingListIndex;
-    RenderCommandList* pMessages[2];
+    SoundMessageList* pMessages[2];
     uint8_t unk18[0x40];
     uint8_t SoundStateMap[0x30];
     uint8_t unk88[0x184];
@@ -685,7 +685,7 @@ public:
     virtual BSGameSound* Create(const BSResource::ID& arFile);
 };
 
-class RenderCommandList {
+class SoundMessageList {
 public:
     void PushBack(RenderCommand* msg);
 };
@@ -694,7 +694,7 @@ class BSAudioManager {
 public:
     int32_t iMessageListIndex;
     int32_t iMessageProcessingListIndex;
-    RenderCommandList* pMessages[2];
+    SoundMessageList* pMessages[2];
     uint8_t unk18[0x40];
     uint8_t SoundStateMap[0x30];
     uint8_t unk88[0x184];
@@ -1268,22 +1268,22 @@ void BSAudioManager::FadeVolume(unsigned int soundID, float volume, unsigned sho
 
 // @f4 0x141acbf50
 namespace ns_BSAudioManager_VolumeChanged {
-struct RenderCommand {
+struct BSSoundMessage {
     float x;
     float y;
     float z;
     uint32_t pad0c;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
+    uint64_t iData;
+    uint64_t pData;
+    uint64_t spData;
+    uint64_t pNext;
+    uint64_t pPrev;
+    uint32_t uiID;
     uint32_t type;
 };
 
 struct RenderCommandList {
-    void PushBack(RenderCommand* cmd);
+    void PushBack(BSSoundMessage* cmd);
 };
 
 struct Target {
@@ -1302,7 +1302,7 @@ extern "C" BSSpinLock MessageSpinLock;
 extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
-extern "C" RenderCommand* SoundMessageStack_Pop(void* a);
+extern "C" BSSoundMessage* SoundMessageStack_Pop(void* a);
 
 struct AutoMemContext {
     explicit AutoMemContext(uint32_t id) : prev(etMemContextS) {
@@ -1317,7 +1317,7 @@ struct AutoMemContext {
 void Target::Fn() {
     if (flags & 1) {
         MessageSpinLock.Lock();
-        RenderCommand* cmd;
+        BSSoundMessage* cmd;
         {
             AutoMemContext ctx(0x2e);
             MessageSpinLock.Lock();
@@ -1325,12 +1325,12 @@ void Target::Fn() {
             MessageSpinLock.Unlock();
         }
         if (cmd) {
-            cmd->unk10 = 0;
-            cmd->unk18 = 0;
-            cmd->unk20 = 0;
-            cmd->unk28 = 0;
-            cmd->unk30 = 0;
-            cmd->unk38 = 0;
+            cmd->iData = 0;
+            cmd->pData = 0;
+            cmd->spData = 0;
+            cmd->pNext = 0;
+            cmd->pPrev = 0;
+            cmd->uiID = 0;
             cmd->type = 0x11;
             cmd->x = NiPoint3_ZERO;
             cmd->y = NiPoint3_ZERO_y;
@@ -1421,23 +1421,23 @@ extern uint8_t NiPoint3_ZERO[];
 struct MessageQueue;
 void SoundMessageList_AddTail(MessageQueue* queue, void* message);
 
-struct AudioSystem {
+struct BSAudioManager {
     void* BSAudioManager_AcquireMessage(uint32_t type, uint32_t id, uint32_t flag, void* a, void* b, void* context);
     void BSAudioManager_SetAtListener(uint32_t id, bool flag);
 
-    int32_t current;
-    uint32_t pad04;
+    int32_t iMessageListIndex;
+    uint32_t iMessageProcessingListIndex;
     MessageQueue* queues[0x40];
-    uint32_t unk208;
-    uint32_t flags;
+    uint32_t uiMaxSizeForCachedSound;
+    uint32_t uiStateFlags;
 };
 
 // Posts message 0x26 for the id when the system is running.
-void AudioSystem::BSAudioManager_SetAtListener(uint32_t id, bool flag) {
-    if (flags & 1) {
+void BSAudioManager::BSAudioManager_SetAtListener(uint32_t id, bool flag) {
+    if (uiStateFlags & 1) {
         LockGuard guard(&MessageSpinLock);
         void* message = BSAudioManager_AcquireMessage(0x26, id, flag, 0, 0, NiPoint3_ZERO);
-        SoundMessageList_AddTail(queues[current], message);
+        SoundMessageList_AddTail(queues[iMessageListIndex], message);
     }
 }
 }   // namespace ns_BSAudioManager_SetAtListener
@@ -1448,7 +1448,7 @@ enum SOUND_MSG {};
 struct RenderCommand {};
 class BSSoundMessage : public RenderCommand {};
 
-class RenderCommandList {
+class SoundMessageList {
 public:
     void PushBack(RenderCommand* a_command);
 };
@@ -1466,7 +1466,7 @@ protected:
 public:
     int32_t current;                    // +0x00
     uint32_t iMessageProcessingListIndex;
-    RenderCommandList* lists[0x40];     // +0x08
+    SoundMessageList* lists[0x40];     // +0x08
     uint32_t uiMaxSizeForCachedSound;
     uint32_t flags;                     // +0x20c
 };
@@ -3661,10 +3661,10 @@ public:
 
 
 // src: PC_PDB_2019 (BSAudio stream the sound streams from; only what this function touches)
-class BSAudioStreamSource
+class BSAudioDataSrcBase
 {
 public:
-    virtual ~BSAudioStreamSource();
+    virtual ~BSAudioDataSrcBase();
     virtual void Open() throw();
 
     uint32_t uiRefCount;                    // 08
@@ -3687,7 +3687,7 @@ public:
     uint32_t uiPad4C;
     uint32_t uiDirID;                       // 50
     uint8_t aMiddleData[0x68 - 0x54];
-    BSAudioStreamSource* pStream;           // 68
+    BSAudioDataSrcBase* pStream;           // 68
 };
 
 class BSSoundMessage;
@@ -3754,7 +3754,7 @@ void AudioLoadToCacheTask::Run()
     {
         if (!tManagerInstanceS->IsInCache(((unsigned __int64)pSound->uiDirID << 32) | pSound->uiFileID) && pSound->CanCache())
         {
-            BSAudioStreamSource* pStream = pSound->pStream;
+            BSAudioDataSrcBase* pStream = pSound->pStream;
             if (pStream && (pStream->uiFlags & 0x3000000))
                 pStream->Open();
             tManagerInstanceS->AddToCache(pSound);
@@ -4767,12 +4767,12 @@ template void BSTScatterTableBase<SeekTraits>::KillTable<SeekFunction>(SeekFunct
 
 // @f4 0x141adaaa0
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_NiPoint3_NoOpPreviousValueFunctor {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
-    Vec3& operator=(const Vec3& o) {
+    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
+    NiPoint3& operator=(const NiPoint3& o) {
         x = o.x;
         y = o.y;
         z = o.z;
@@ -4782,11 +4782,11 @@ struct Vec3 {
 
 struct ScatterEntry {
     const void* key;
-    Vec3 value;
+    NiPoint3 value;
     uint32_t unk14;
     ScatterEntry* next;
 
-    ScatterEntry(const void* newKey, const Vec3& newVal, ScatterEntry* nextEntry)
+    ScatterEntry(const void* newKey, const NiPoint3& newVal, ScatterEntry* nextEntry)
         : key(newKey), value(newVal), next(nextEntry) {}
 };
 
@@ -4801,11 +4801,11 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const void* const* key, const Vec3* val);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const void* const* key, const NiPoint3* val);
 };
 
 // src: PC_PDB_2019 0x141adaaa0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const void* const* key, const Vec3* val) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const void* const* key, const NiPoint3* val) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];

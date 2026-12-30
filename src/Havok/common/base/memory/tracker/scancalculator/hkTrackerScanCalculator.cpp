@@ -219,28 +219,28 @@ struct ThreadState {
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct ValueBuffer {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+struct hkTrackerLayoutBlock {
+    void* m_type;
+    void* m_start;
+    void* m_size;
     void* unk18;
-    void* data;
-    uint32_t unk28;
-    int32_t count;
+    void* m_references_m_data;
+    uint32_t m_references_m_size;
+    int32_t m_references_m_capacityAndFlags;
 };
 
-ValueBuffer* hkTrackerLayoutBlock_scalar_deleting_dtor(ValueBuffer* buffer, uint32_t flags)
+hkTrackerLayoutBlock* hkTrackerLayoutBlock_scalar_deleting_dtor(hkTrackerLayoutBlock* buffer, uint32_t flags)
 {
-    int32_t count = buffer->count;
-    buffer->unk28 = 0;
+    int32_t count = buffer->m_references_m_capacityAndFlags;
+    buffer->m_references_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_references_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_references_m_data = 0;
+    buffer->m_references_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 
     if (flags & 1)
     {
@@ -258,7 +258,7 @@ namespace ns_hkArrayBase_void_clearAndDeallocate_hkTrackerScanCalculator {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -267,7 +267,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_void_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_void_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

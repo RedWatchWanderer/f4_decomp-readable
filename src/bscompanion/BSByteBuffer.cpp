@@ -114,19 +114,19 @@ uint32_t BSByteBuffer_CopyDataTo(uint64_t self, uint64_t aBuffer, uint64_t aSize
 
 // @f4 0x141b0a880
 namespace ns_BSByteBuffer_ExpandBy {
-struct Object;
+struct BSByteBuffer;
 
-struct Member8_Object
+struct BSFixedString
 {
 	char data[0x10];
 };
 
-struct Object
+struct BSByteBuffer
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	BSFixedString Name;
+	unsigned __int64 pData;
+	unsigned __int64 Capacity;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -137,24 +137,24 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*
 unsigned __int64 BSFixedString_QString(void*);
 void BSCoreMessage_Warning(void*, unsigned __int64);
 
-void BSByteBuffer_ExpandBy(Object* apThis, unsigned __int64 auiArg1)
+void BSByteBuffer_ExpandBy(BSByteBuffer* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u20 + auiArg1;
+	unsigned __int64 v0 = apThis->Capacity + auiArg1;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(v0, 0, false);
-	memcpy_s((void*)r1, v0, (const void*)apThis->u18, apThis->u20);
-	unsigned __int64 u182 = apThis->u18;
+	memcpy_s((void*)r1, v0, (const void*)apThis->pData, apThis->Capacity);
+	unsigned __int64 u182 = apThis->pData;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
-	apThis->u18 = r1;
-	apThis->u20 = v0;
-	unsigned __int64 r5 = BSFixedString_QString(&apThis->k8);
+	apThis->pData = r1;
+	apThis->Capacity = v0;
+	unsigned __int64 r5 = BSFixedString_QString(&apThis->Name);
 	BSCoreMessage_Warning(str_ByteBuffer_s_was_expanded_consider_incre, r5);
 }
 }   // namespace ns_BSByteBuffer_ExpandBy
@@ -230,14 +230,14 @@ void std_Func_class_operator_call_uchar_uint64(std::function<void(void* const&, 
 
 // @f4 0x141b0aa30
 namespace ns_BSByteBuffer_scalar_deleting_dtor {
-struct Object;
+struct BSByteBuffer;
 
-struct Object
+struct BSByteBuffer
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0xf];
-    void* m18; // +0x18
+    void* pData; // +0x18
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -247,9 +247,9 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-Object* BSByteBuffer_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BSByteBuffer* BSByteBuffer_scalar_deleting_dtor(BSByteBuffer* apArg1, int apArg2)
 {
-    void* value = apArg1->m18;
+    void* value = apArg1->pData;
     apArg1->m0 = BSByteBuffer_vftable;
     if (MemoryManager_Instance_uiinitFence != 2)
     {

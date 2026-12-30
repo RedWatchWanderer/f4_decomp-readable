@@ -52,24 +52,24 @@ bool BGSAutoWater_lambda_3763db3e_operator_call(Finder_BGSAutoWater_lambda_3763d
 
 // @f4 0x1407d1250
 namespace ns_BGSAutoWater_dtor {
-struct Object;
-struct Object2;
+struct BGSAutoWater;
+struct NiAVObject;
 struct Object3;
 
-struct Object
+struct BGSAutoWater
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0x17];
-    Object2* m20; // +0x20
-    Object3* m28; // +0x28
+    NiAVObject* spDefaultCellWaterObject; // +0x20
+    Object3* spDefaultCellWaterRipplesObject; // +0x28
 };
 
-struct Object2
+struct NiAVObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
@@ -83,39 +83,39 @@ struct Object3
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAutoWater;
 void BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor(void*);
 
-void BGSAutoWater_dtor(Object* apArg1)
+void BGSAutoWater_dtor(BGSAutoWater* apArg1)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->spDefaultCellWaterObject != 0)
     {
-        Object2* value = apArg1->m20;
-        apArg1->m20 = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        NiAVObject* value = apArg1->spDefaultCellWaterObject;
+        apArg1->spDefaultCellWaterObject = 0;
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apArg1->m28 != 0)
+    if (apArg1->spDefaultCellWaterRipplesObject != 0)
     {
-        Object3* value2 = apArg1->m28;
-        apArg1->m28 = 0;
+        Object3* value2 = apArg1->spDefaultCellWaterRipplesObject;
+        apArg1->spDefaultCellWaterRipplesObject = 0;
         if (_InterlockedDecrement((long*)&value2->m8) == 0)
         {
             value2->vf1();
         }
     }
-    if (apArg1->m28 != 0)
+    if (apArg1->spDefaultCellWaterRipplesObject != 0)
     {
-        Object3* value3 = apArg1->m28;
-        if (_InterlockedDecrement((long*)&apArg1->m28->m8) == 0)
+        Object3* value3 = apArg1->spDefaultCellWaterRipplesObject;
+        if (_InterlockedDecrement((long*)&apArg1->spDefaultCellWaterRipplesObject->m8) == 0)
         {
             value3->vf1();
         }
     }
-    if (apArg1->m20 != 0)
+    if (apArg1->spDefaultCellWaterObject != 0)
     {
-        Object2* value4 = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->m8) == 0)
+        NiAVObject* value4 = apArg1->spDefaultCellWaterObject;
+        if (_InterlockedDecrement((long*)&apArg1->spDefaultCellWaterObject->m_uiRefCount) == 0)
         {
             value4->vf1();
         }
@@ -326,19 +326,19 @@ bool BGSAutoWater_lambda_dc76ac0c_helper_func_cdecl(void* const& item)
 
 // @f4 0x1407d2050
 namespace ns_BSTArray_Add_BSMultiBoundAABB {
-struct RefCounted {
+struct BSMultiBoundAABB {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(BSMultiBoundAABB* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
-    RefCounted* object;
+    BSMultiBoundAABB* object;
 };
 
 struct RefArray {
@@ -347,7 +347,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_BSMultiBoundAABB(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_BSMultiBoundAABB(RefArray* array, BSMultiBoundAABB* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -519,11 +519,11 @@ void ScrapArr::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor() 
 
 // @f4 0x1407d2440
 namespace ns_BoundBuilder_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct BoundBuilder : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(BoundBuilder* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void BoundBuilder_dtor(Arr* self)
+void BoundBuilder_dtor(BoundBuilder* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -563,7 +563,7 @@ void* NiPointer_BSMultiBoundAABB_scalar_deleting_dtor(void** self, uint32_t flag
 
 // @f4 0x1407d2580
 namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Add {
-struct Item16 {
+struct SubBound {
     uint32_t a;
     uint32_t b;
     uint32_t c;
@@ -573,11 +573,11 @@ struct Item16 {
 struct Item16Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
-uint32_t BSTArray_SubBound_BSTArrayHeapAllocator_Add(Item16Array* array, const Item16* item)
+uint32_t BSTArray_SubBound_BSTArrayHeapAllocator_Add(Item16Array* array, const SubBound* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(Item16));
-    Item16* slot = &static_cast<Item16*>(array->data)[index];
+    uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(SubBound));
+    SubBound* slot = &static_cast<SubBound*>(array->data)[index];
     if (slot)
         *slot = *item;
     return index;
@@ -597,19 +597,19 @@ struct AreaRect {
 };
 
 // A list of area rectangles.
-struct AreaRectList {
+struct BoundBuilder {
     BSTArrayHeapAllocator allocator;   // 00
     BSTArrayBase base;                 // 10
 };
 
 extern float fInclusiveSpanC;  // the margin around a point
 
-void BoundBuilder_Coalesce(AreaRectList* list, AreaRect** grown);  // merges the rectangles overlapping a grown one
+void BoundBuilder_Coalesce(BoundBuilder* list, AreaRect** grown);  // merges the rectangles overlapping a grown one
 
 // src: reasoned name (adds a point to a set of areas; the real name is not known yet).
 // When a rectangle contains the point, grows it to keep the margin around the point and, if it grew and there are
 // others, merges the ones it now overlaps. Otherwise adds a new rectangle of the margin around the point.
-void BoundBuilder_AddPoint(AreaRectList* list, const float* point)
+void BoundBuilder_AddPoint(BoundBuilder* list, const float* point)
 {
     AreaRect* rect = !list->base.size ? NULL : static_cast<AreaRect*>(list->allocator.data);
     for (; rect != (!list->base.size ? NULL : static_cast<AreaRect*>(list->allocator.data) + list->base.size); ++rect) {
@@ -839,7 +839,7 @@ void BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_DestructItems(Ref
 
 // @f4 0x1407d2c90
 namespace ns_BoundBuilder_GetMultiBounds {
-struct ShapeParameters
+struct SubBound
 {
     float centerX;
     float centerY;
@@ -847,10 +847,10 @@ struct ShapeParameters
     float radius;
 };
 
-struct Shape
+struct BSMultiBoundAABB
 {
     const void* vtable;
-    long referenceCount;
+    long m_uiRefCount;
 };
 
 template <class Entry>
@@ -879,32 +879,32 @@ extern const AllocatorDispatch BSTArrayBase_IAllocatorFunctor_vftable;
 struct ShapeAllocation
 {
     const AllocatorDispatch* dispatch;
-    Array<Shape*>* array;
+    Array<BSMultiBoundAABB*>* array;
 };
 
-Shape* SubBound_CreateMultiBound(const ShapeParameters* parameters, float scale);
+BSMultiBoundAABB* SubBound_CreateMultiBound(const SubBound* parameters, float scale);
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, ShapeAllocation* allocator, uint32_t capacity, uint32_t entrySize);
 
-void BoundBuilder_GetMultiBounds(const Array<ShapeParameters>* source, Array<Shape*>* shapes, float scale)
+void BoundBuilder_GetMultiBounds(const Array<SubBound>* source, Array<BSMultiBoundAABB*>* shapes, float scale)
 {
-    const ShapeParameters* current = source->GetIterator(0);
-    const ShapeParameters* end = source->GetIterator(source->count);
+    const SubBound* current = source->GetIterator(0);
+    const SubBound* end = source->GetIterator(source->count);
     for (; current != end; ++current)
     {
-        Shape* shape = SubBound_CreateMultiBound(current, scale);
+        BSMultiBoundAABB* shape = SubBound_CreateMultiBound(current, scale);
         const uint32_t capacity = shapes->capacity;
         ShapeAllocation allocator = {&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, shapes};
-        const uint32_t index = BSTArrayBase_AddUninitialized(&shapes->count, &allocator, capacity, sizeof(Shape*));
+        const uint32_t index = BSTArrayBase_AddUninitialized(&shapes->count, &allocator, capacity, sizeof(BSMultiBoundAABB*));
         allocator.dispatch = &BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != uint32_t(-1))
         {
-            Shape** slot = shapes->entries + index;
+            BSMultiBoundAABB** slot = shapes->entries + index;
             if (slot)
             {
                 *slot = shape;
                 if (shape)
                 {
-                    _InterlockedIncrement(&shape->referenceCount);
+                    _InterlockedIncrement(&shape->m_uiRefCount);
                 }
             }
         }

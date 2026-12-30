@@ -3,21 +3,21 @@
 
 // @f4 0x1424210b0
 namespace ns_Scaleform_Render_PNG_LibPNGInput_ctor {
-struct Object;
-struct Object2;
+struct LibPNGInput;
+struct File;
 
-struct Object
+struct LibPNGInput
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x8b];
     unsigned char m94; // +0x94
     uint8_t pad95[0x103];
-    void* m198; // +0x198
-    unsigned char m1a0; // +0x1a0
+    void* pFile; // +0x198
+    unsigned char IsInitialized; // +0x1a0
 };
 
-struct Object2
+struct File
 {
     virtual void vf0();
     virtual void* vf1();
@@ -39,7 +39,7 @@ int png_sig_cmp(void*, int, int);
 void* strcpy_s_2(void*, int, void*);
 void* memset_2(void*, int, int);
 
-void* Scaleform_Render_PNG_LibPNGInput_ctor(Object* apArg1, Object2* apArg2)
+void* Scaleform_Render_PNG_LibPNGInput_ctor(LibPNGInput* apArg1, File* apArg2)
 {
     // /GS: the game's function checks a stack cookie at [rsp + 0x28]: a local array sits below it
     unsigned char tmp[8];
@@ -48,8 +48,8 @@ void* Scaleform_Render_PNG_LibPNGInput_ctor(Object* apArg1, Object2* apArg2)
     {
         Scaleform_RefCountImpl_AddRef(apArg2);
     }
-    apArg1->m198 = apArg2;
-    apArg1->m1a0 = 0;
+    apArg1->pFile = apArg2;
+    apArg1->IsInitialized = 0;
     if (apArg2 != 0)
     {
         unsigned char result2 = apArg2->vf2();

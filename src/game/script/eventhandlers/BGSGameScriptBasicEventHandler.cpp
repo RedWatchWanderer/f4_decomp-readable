@@ -1254,7 +1254,7 @@ struct ScopedAllocatorContext {
 
 struct NotifiedItem;
 
-struct NotifyingContainer {
+struct TESObjectCELL {
     char pad0[0x70];
     BSTArrayHeapAllocator items;
     BSTArrayBase itemCount;
@@ -1262,8 +1262,8 @@ struct NotifyingContainer {
     BSSpinLock lock;
 };
 
-struct NotifyEvent {
-    NotifyingContainer* container;
+struct TESCellFullyLoadedEvent {
+    TESObjectCELL* pCell;
 };
 
 struct HandlerPrimary {
@@ -1272,25 +1272,25 @@ struct HandlerPrimary {
 };
 
 struct HandlerSink {
-    virtual int GameScript_BasicEventHandler_ProcessEvent_TESCellFullyLoadedEvent(const NotifyEvent& event) = 0;
+    virtual int GameScript_BasicEventHandler_ProcessEvent_TESCellFullyLoadedEvent(const TESCellFullyLoadedEvent& event) = 0;
 };
 
-struct EventHandler : HandlerPrimary, HandlerSink {
-    int GameScript_BasicEventHandler_ProcessEvent_TESCellFullyLoadedEvent(const NotifyEvent& event);
+struct BasicEventHandler : HandlerPrimary, HandlerSink {
+    int GameScript_BasicEventHandler_ProcessEvent_TESCellFullyLoadedEvent(const TESCellFullyLoadedEvent& event);
 };
 
 struct HandlerVisitor {
-    EventHandler* handler;
+    BasicEventHandler* handler;
 };
 
 int BGSGameScriptBasicEventHandler_lambda_cf63525a_operator_call(HandlerVisitor* visitor, NotifiedItem* item) throw();
 
 // Visits the container's items from last to first while the visitor asks to continue
 // src: placeholder name (an event sink override of an unidentified class)
-int EventHandler::GameScript_BasicEventHandler_ProcessEvent_TESCellFullyLoadedEvent(const NotifyEvent& event)
+int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESCellFullyLoadedEvent(const TESCellFullyLoadedEvent& event)
 {
     ScopedAllocatorContext context(0x12);
-    NotifyingContainer* container = event.container;
+    TESObjectCELL* container = event.pCell;
     if (container) {
         HandlerVisitor visitor = {this};
         BSAutoLock guard(&container->lock);
@@ -1474,7 +1474,7 @@ void GameVM_SendEventToObjectAndRelated(VirtualMachine* vm, uint64_t handle, con
                    const ArgumentFunction& filter, const CallbackPointer& callback);
 
 // BSTEventSink<TESCommandModeGiveCommandEvent>, the base at +0xC0 of GameScript::BasicEventHandler.
-struct CommandModeGiveCommandSink
+struct BasicEventHandler
 {
     const void* const* vtable;
     uint32_t GameScript_BasicEventHandler_ProcessEvent_TESCommandModeGiveCommandEvent(const TESCommandModeGiveCommandEvent& event, void* source);
@@ -1482,7 +1482,7 @@ struct CommandModeGiveCommandSink
 
 // Sends the event to the scripts of the event's reference: the handler's virtual machine (+0x1F8 of the handler)
 // and handle policy (+0x208) sit 0x138 and 0x148 bytes past this sink.
-uint32_t CommandModeGiveCommandSink::GameScript_BasicEventHandler_ProcessEvent_TESCommandModeGiveCommandEvent(const TESCommandModeGiveCommandEvent& event, void* source)
+uint32_t BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESCommandModeGiveCommandEvent(const TESCommandModeGiveCommandEvent& event, void* source)
 {
     SavedContext saved = {etMemContextS};
     etMemContextS = 0x12;
@@ -1722,30 +1722,30 @@ struct Updater
     void GameScript_HandlePolicy_UpdatePersistence();
 };
 
-struct ChangeEvent
+struct TESObjectLoadedEvent
 {
-    uint32_t formId;
-    bool started;
+    uint32_t uiFormID;
+    bool bLoaded;
 };
 
-struct EventHandler
+struct BasicEventHandler
 {
     uint8_t pad00[0xb8];
     ScriptDispatcher* dispatcher;
     void* unkc0;
     Updater* updater;
 
-    int GameScript_BasicEventHandler_ProcessEvent_TESObjectLoadedEvent(const ChangeEvent& event, EventSource* source);
+    int GameScript_BasicEventHandler_ProcessEvent_TESObjectLoadedEvent(const TESObjectLoadedEvent& event, EventSource* source);
 };
 
 // Sends one of two script events for the form under the script memory context; the second one also
 // triggers an update.
-int EventHandler::GameScript_BasicEventHandler_ProcessEvent_TESObjectLoadedEvent(const ChangeEvent& event, EventSource* source)
+int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESObjectLoadedEvent(const TESObjectLoadedEvent& event, EventSource* source)
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x12;
-    uint64_t handle = GameScript_HandlePolicy_GetHandleForFormID(event.formId);
-    if (event.started) {
+    uint64_t handle = GameScript_HandlePolicy_GetHandleForFormID(event.uiFormID);
+    if (event.bLoaded) {
         ArgumentFunction arguments;
         ::new (&arguments) FillerImpl(BSScript_ZeroFunctionArguments);
         arguments.impl = reinterpret_cast<FunctionImpl*>(&arguments);
@@ -4175,7 +4175,7 @@ struct Factory {
     virtual void* slot_07(uint32_t code, void* name);
 };
 
-struct Context {
+struct IVirtualMachine {
     virtual void slot_00();
     virtual void slot_01();
     virtual void slot_02();
@@ -4236,7 +4236,7 @@ extern char MemoryManager_Instance_cbuffer;
 TypeDesc* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeDesc* result, RefCounted** object, int flag);
 Info* BSScript_TypeInfo_GetObjectTypeInfo(TypeDesc* type);
 void* BSFixedString_QString(void* key);
-void BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptBasicEventHandler(RefCounted** object, void* name, Factory* factory, Context* context);
+void BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptBasicEventHandler(RefCounted** object, void* name, Factory* factory, IVirtualMachine* context);
 TypeDesc* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeDesc* result, Info* info, int flag);
 void BSScript_Variable_Cleanup(VariableValue* variable);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, RefCounted** object);
@@ -4258,7 +4258,7 @@ inline void ReleaseObject(RefCounted* object)
     }
 }
 // Finds or builds an object for a name and stores it in a variable.
-Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(void* name, Context* context)
+Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(void* name, IVirtualMachine* context)
 {
     Variable result;
     if (name != 0) {
@@ -4409,42 +4409,42 @@ bool BGSGameScriptBasicEventHandler_lambda_d6da2aba_helper_func_cdecl(ManagedObj
 
 // @f4 0x1414619c0
 namespace ns_BSScript_Internal_BindCObject_Actor_BGSGameScriptBasicEventHandler {
-struct SharedCounted;
+struct ObjectTypeInfo;
 struct SharedCountedVTable {
-    void (*destroy)(SharedCounted* self, uint32_t flags);
+    void (*destroy)(ObjectTypeInfo* self, uint32_t flags);
 };
-struct SharedCounted {
+struct ObjectTypeInfo {
     SharedCountedVTable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
     void* payload;
 };
 
-struct Pair {
+struct Object {
     void* field_00;
-    SharedCounted* shared;
+    ObjectTypeInfo* shared;
 };
 
 struct Holder {
-    Pair* pair;
+    Object* pair;
 };
 
-struct Sink;
+struct IObjectHandlePolicy;
 struct SinkVTable {
     void* slot_00;
-    bool (*accept)(Sink* self, uint32_t value, void* item);
+    bool (*accept)(IObjectHandlePolicy* self, uint32_t value, void* item);
     void* slot_10;
     void* slot_18;
     void* slot_20;
     void* slot_28;
-    void* (*current)(Sink* self);
-    void* (*open)(Sink* self, uint32_t kind, void* context);
+    void* (*current)(IObjectHandlePolicy* self);
+    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
-struct Sink {
+struct IObjectHandlePolicy {
     SinkVTable* vtable;
 };
 
-struct Source;
+struct IVirtualMachine;
 struct SourceVTable {
     void* slot_00;
     void* slot_08;
@@ -4458,7 +4458,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(Source* self, void* payload, uint32_t* result);
+    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -4499,22 +4499,22 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(Source* self);
+    void* (*target)(IVirtualMachine* self);
 };
-struct Source {
+struct IVirtualMachine {
     SourceVTable* vtable;
 };
 
 void BSScript_ObjectBindPolicy_BindObject(void* object, Holder* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSGameScriptBasicEventHandler(Holder* holder, void* context, Sink* sink, Source* source)
+void BSScript_Internal_BindCObject_Actor_BGSGameScriptBasicEventHandler(Holder* holder, void* context, IObjectHandlePolicy* sink, IVirtualMachine* source)
 {
-    SharedCounted* held = 0;
+    ObjectTypeInfo* held = 0;
     uint32_t value = 0;
     if (holder->pair->shared) {
         held = holder->pair->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&held->refCount));
+        _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
     if (source->vtable->probe(source, &held->payload, &value)) {
         void* item = sink->vtable->open(sink, 0x41, context);
@@ -4523,7 +4523,7 @@ void BSScript_Internal_BindCObject_Actor_BGSGameScriptBasicEventHandler(Holder* 
         }
     }
     if (held) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             held->vtable->destroy(held, 1);
         }
     }
@@ -4542,16 +4542,16 @@ struct NiObjectNET : NiRefObject {
     BSFixedString name;  // 10
 };
 
-struct OwnerData {
+struct Object {
     void* unk00;          // 00
     NiObjectNET* object;  // 08
 };
 
 struct Owner {
-    OwnerData* data;  // 00
+    Object* data;  // 00
 };
 
-struct Container {
+struct IObjectHandlePolicy {
     virtual void Unk00();
     virtual bool IsValidIndex(uint32_t index, void* item);  // 08
     virtual void Unk10();
@@ -4578,7 +4578,7 @@ struct Registry {
     virtual bool Lookup(BSFixedString* name, uint32_t* index);  // 60
 };
 
-struct RegistryEx : Registry {
+struct IVirtualMachine : Registry {
     virtual void Unk68(); virtual void Unk70(); virtual void Unk78(); virtual void Unk80();
     virtual void Unk88(); virtual void Unk90(); virtual void Unk98(); virtual void UnkA0();
     virtual void UnkA8(); virtual void UnkB0(); virtual void UnkB8(); virtual void UnkC0();
@@ -4594,7 +4594,7 @@ struct RegistryEx : Registry {
 
 void BSScript_ObjectBindPolicy_BindObject(void* manager, Owner* owner, void* item);
 
-void BSScript_Internal_BindCObject_TESForm_BGSGameScriptBasicEventHandler(Owner* owner, void* key, Container* container, RegistryEx* registry)
+void BSScript_Internal_BindCObject_TESForm_BGSGameScriptBasicEventHandler(Owner* owner, void* key, IObjectHandlePolicy* container, IVirtualMachine* registry)
 {
     uint32_t index = 0;
     NiObjectNET* object = 0;
@@ -4635,7 +4635,7 @@ struct PayloadLink {
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
-struct PayloadResolver {
+struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool vm01(int id, void* payload);   // +0x08
     virtual void vm02();
@@ -4648,7 +4648,7 @@ struct PayloadResolver {
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
 // slot 53 returns the service the dispatch is forwarded to.
-struct PayloadSource {
+struct IVirtualMachine {
     virtual void vm00();
     virtual void vm01();
     virtual void vm02();
@@ -4709,8 +4709,8 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_BGSMod_Attachment_Mod(PayloadLink** self, void* key, PayloadResolver* resolver,
-                   PayloadSource* source)
+void BSScript_Internal_BindCObject_BGSMod_Attachment_Mod(PayloadLink** self, void* key, IObjectHandlePolicy* resolver,
+                   IVirtualMachine* source)
 {
     int id = 0;
     Payload* held = 0;
@@ -4850,26 +4850,26 @@ void BindScriptObjectToNative(BSScript::Object** object, const void* native, BSS
 
 // @f4 0x141461d00
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler {
-struct Shared
+struct ObjectTypeInfo
 {
     virtual void* destroy(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
     uint8_t field_10;
 };
 
-struct Node
+struct Object
 {
     void* field_00;
-    Shared* shared;
+    ObjectTypeInfo* pType;
 };
 
 struct Wrapper
 {
-    Node* node;
+    Object* node;
 };
 
-struct Allocator
+struct IObjectHandlePolicy
 {
     virtual void slot_00();
     virtual bool slot_08(uint32_t value, void* item);
@@ -4884,7 +4884,7 @@ struct Allocator
 struct Registry;
 extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner, void* item);
 
-struct Query
+struct IVirtualMachine
 {
     virtual void slot_00();
     virtual void slot_08();
@@ -4943,13 +4943,13 @@ struct Query
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler(Wrapper* wrapper, void* owner, Allocator* allocator, Query* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
 {
-    Shared* shared = 0;
+    ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->shared) {
-        shared = wrapper->node->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
+    if (wrapper->node->pType) {
+        shared = wrapper->node->pType;
+        _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (query->slot_60(&shared->field_10, &value)) {
         void* item = allocator->slot_38(0x40, owner);
@@ -4958,7 +4958,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler(
         }
     }
     if (shared) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->uiRefCount)) == 0) {
             shared->destroy(1);
         }
     }
@@ -4984,7 +4984,7 @@ struct PayloadLink {
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
-struct PayloadResolver {
+struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool vm01(int id, void* payload);   // +0x08
     virtual void vm02();
@@ -4997,7 +4997,7 @@ struct PayloadResolver {
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
 // slot 53 returns the service the dispatch is forwarded to.
-struct PayloadSource {
+struct IVirtualMachine {
     virtual void vm00();
     virtual void vm01();
     virtual void vm02();
@@ -5058,8 +5058,8 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_ActorValueInfo_BGSGameScriptBasicEventHandler(PayloadLink** self, void* key, PayloadResolver* resolver,
-                   PayloadSource* source)
+void BSScript_Internal_BindCObject_ActorValueInfo_BGSGameScriptBasicEventHandler(PayloadLink** self, void* key, IObjectHandlePolicy* resolver,
+                   IVirtualMachine* source)
 {
     int id = 0;
     Payload* held = 0;
@@ -5100,7 +5100,7 @@ struct PayloadLink {
 
 // src: reasoned from the code. Resolver: slot 1 accepts an id plus a payload handle,
 // slot 6 returns the default handle, slot 7 resolves a payload id (0x2B here).
-struct PayloadResolver {
+struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool vm01(int id, void* payload);   // +0x08
     virtual void vm02();
@@ -5113,7 +5113,7 @@ struct PayloadResolver {
 
 // src: reasoned from the code. Source: slot 12 reads the payload value into an id,
 // slot 53 returns the service the dispatch is forwarded to.
-struct PayloadSource {
+struct IVirtualMachine {
     virtual void vm00();
     virtual void vm01();
     virtual void vm02();
@@ -5174,8 +5174,8 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptBasicEventHandler(PayloadLink** self, void* key, PayloadResolver* resolver,
-                   PayloadSource* source)
+void BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptBasicEventHandler(PayloadLink** self, void* key, IObjectHandlePolicy* resolver,
+                   IVirtualMachine* source)
 {
     int id = 0;
     Payload* held = 0;
@@ -5411,35 +5411,35 @@ namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_lambda_f84effd3
 struct Item;
 struct Record;
 
-struct RecordFactory
+struct HandlePolicy
 {
-    typedef Record* (*CreateRecord)(RecordFactory*, uint32_t, Item*);
+    typedef Record* (*CreateRecord)(HandlePolicy*, uint32_t, Item*);
     CreateRecord* dispatch;
 };
 
-struct RecordSink
+struct IVirtualMachine
 {
-    typedef void (*StoreRecord)(RecordSink*, Record*);
+    typedef void (*StoreRecord)(IVirtualMachine*, Record*);
     StoreRecord* dispatch;
 };
 
-struct VisitorServices
+struct BasicEventHandler
 {
     unsigned char state[0x208];
-    RecordFactory* factory;
-    void* registry;
-    RecordSink* sink;
+    HandlePolicy* rHandlePolicy;
+    void* rObjectBindPolicy;
+    IVirtualMachine* pVM;
 };
 
 struct RecordVisitor
 {
-    VisitorServices* services;
+    BasicEventHandler* services;
 
     void Visit(Item* item)
     {
-        RecordFactory* factory = services->factory;
+        HandlePolicy* factory = services->rHandlePolicy;
         Record* record = factory->dispatch[7](factory, 0xa0, item);
-        RecordSink* sink = services->sink;
+        IVirtualMachine* sink = services->pVM;
         sink->dispatch[33](sink, record);
     }
 };

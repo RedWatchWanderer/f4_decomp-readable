@@ -602,7 +602,7 @@ extern "C" TargetStruct* hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkbTrans
 
 // @f4 0x1419be570
 namespace ns_BindingInfo_ctor {
-extern void* BindingInfo_vftable[];extern void* hkbVariableBindingSet_vftable[];struct Array{void* data;unsigned count,capacity;void Init(){data=0;count=0;capacity=0x80000000u;}};struct BasePart{void* vtable;unsigned flags,field0c;void Init(){flags=0xffff0001;vtable=hkbVariableBindingSet_vftable;}};struct Object{void* vtable;unsigned flags08,field0c;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;BasePart part;Array first;int field80;unsigned short field84,field86;Array second,third,fourth,fifth;Object* BindingInfo_ctor();};Object* Object::BindingInfo_ctor(){flags08=0xffff0001;vtable=BindingInfo_vftable;part.Init();first.Init();field80=-1;field84=0;second.Init();third.Init();fourth.Init();fifth.Init();return this;}
+extern void* BindingInfo_vftable[];extern void* hkbVariableBindingSet_vftable[];struct Array{void* data;unsigned count,capacity;void Init(){data=0;count=0;capacity=0x80000000u;}};struct BasePart{void* vtable;unsigned flags,field0c;void Init(){flags=0xffff0001;vtable=hkbVariableBindingSet_vftable;}};struct BindingInfo{void* vtable;unsigned flags08,field0c;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;BasePart part;Array first;int field80;unsigned short field84,field86;Array second,third,fourth,fifth;BindingInfo* BindingInfo_ctor();};BindingInfo* BindingInfo::BindingInfo_ctor(){flags08=0xffff0001;vtable=BindingInfo_vftable;part.Init();first.Init();field80=-1;field84=0;second.Init();third.Init();fourth.Init();fifth.Init();return this;}
 }   // namespace ns_BindingInfo_ctor
 
 // @f4 0x1419be610
@@ -645,8 +645,8 @@ extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 extern void* hkBaseObject_vftable[];
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
 struct BaseStorage {unsigned char storage[0x28];void hkbVariableBindingSet_dtor();};
-struct ArrayOwner {void** vtable;unsigned char prefix[0x58];BaseStorage base;ArrayStorage d,c,b,a;void BindingInfo_dtor();};
-void ArrayOwner::BindingInfo_dtor(){a.release(6);b.release(6);c.release(4);d.release(4);base.hkbVariableBindingSet_dtor();vtable=hkBaseObject_vftable;}
+struct BindingInfo {void** vtable;unsigned char prefix[0x58];BaseStorage base;ArrayStorage d,c,b,a;void BindingInfo_dtor();};
+void BindingInfo::BindingInfo_dtor(){a.release(6);b.release(6);c.release(4);d.release(4);base.hkbVariableBindingSet_dtor();vtable=hkBaseObject_vftable;}
 }   // namespace ns_BindingInfo_dtor
 
 // @f4 0x1419be790

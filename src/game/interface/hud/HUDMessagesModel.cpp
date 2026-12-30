@@ -1435,18 +1435,18 @@ namespace ns_ThrottleMessageData_ctor_HUDMessagesModel {
 
 extern "C" void BSFixedString_ctor_2(void* destination, const void* source);
 
-struct Payload {
-    void* object;   // +0x00: reference-counted pointer
-    int valueA;     // +0x08
-    int valueB;     // +0x0c
+struct ThrottleMessageData {
+    void* MessageText;   // +0x00: reference-counted pointer
+    int ThrottleTimer_TimeRemaining;     // +0x08
+    int ThrottleTimer_CountdownDuration;     // +0x0c
     int valueC;     // +0x10
 };
 
-extern "C" Payload* ThrottleMessageData_ctor_HUDMessagesModel(Payload* self, const Payload* other)
+extern "C" ThrottleMessageData* ThrottleMessageData_ctor_HUDMessagesModel(ThrottleMessageData* self, const ThrottleMessageData* other)
 {
     BSFixedString_ctor_2(self, other);
-    self->valueA = other->valueA;
-    self->valueB = other->valueB;
+    self->ThrottleTimer_TimeRemaining = other->ThrottleTimer_TimeRemaining;
+    self->ThrottleTimer_CountdownDuration = other->ThrottleTimer_CountdownDuration;
     self->valueC = other->valueC;
     return self;
 }
@@ -1779,21 +1779,21 @@ namespace ns_HUDMessageDisplayDataEvent_dtor {
 void BSFixedString_dtor(void* string);  // BSFixedString's destructor (releases the handle)
 
 // src: reasoned name. An optional pair of BSFixedStrings: the strings, then the flag at +0x18.
-struct OptionalStringPairF18 {
-    void* first;           // 00 (a BSFixedString)
+struct HUDMessageDisplayDataEvent {
+    void* OptionalValue_AlignedBuffer__Val;           // 00 (a BSFixedString)
     void* second;          // 08 (a BSFixedString)
     char unk10[0x8];
-    bool present;          // 18
+    bool OptionalValue_hasValue;          // 18
 };
 
 // src: reasoned name (one instance of an optional reset template). Releases both strings (second first) and
 // clears the flag.
-void HUDMessageDisplayDataEvent_dtor(OptionalStringPairF18* optional)
+void HUDMessageDisplayDataEvent_dtor(HUDMessageDisplayDataEvent* optional)
 {
-    if (optional->present) {
+    if (optional->OptionalValue_hasValue) {
         BSFixedString_dtor(&optional->second);
-        BSFixedString_dtor(&optional->first);
-        optional->present = false;
+        BSFixedString_dtor(&optional->OptionalValue_AlignedBuffer__Val);
+        optional->OptionalValue_hasValue = false;
     }
 }
 }   // namespace ns_HUDMessageDisplayDataEvent_dtor
@@ -2280,23 +2280,23 @@ struct Cls {
     uint32_t unk30;
 };
 
-struct Elem {
+struct ShowHUDMessageEvent {
     uint8_t unk00[8];
     uint8_t unk08[8];
-    uint8_t unk10;
-    uint8_t unk11;
-    uint8_t unk12;
+    uint8_t CanBeThrottled;
+    uint8_t IsWarningMessage;
+    uint8_t IsRadioMessage;
 };
 
-extern "C" uint32_t BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Add(Cls* self, const Elem* src)
+extern "C" uint32_t BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Add(Cls* self, const ShowHUDMessageEvent* src)
 {
-    Elem* dst = static_cast<Elem*>(BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Reserve(self));
+    ShowHUDMessageEvent* dst = static_cast<ShowHUDMessageEvent*>(BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Reserve(self));
     if (dst != nullptr) {
         BSFixedString_ctor_2(dst, src);
         BSFixedString_ctor_2(dst->unk08, src->unk08);
-        dst->unk10 = src->unk10;
-        dst->unk11 = src->unk11;
-        dst->unk12 = src->unk12;
+        dst->CanBeThrottled = src->CanBeThrottled;
+        dst->IsWarningMessage = src->IsWarningMessage;
+        dst->IsRadioMessage = src->IsRadioMessage;
     }
     return self->unk30 - 1;
 }

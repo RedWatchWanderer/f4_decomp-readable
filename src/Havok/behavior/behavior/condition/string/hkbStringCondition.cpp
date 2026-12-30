@@ -7,17 +7,17 @@
 extern void* hkbStringCondition_m_evaluationFunction;
 extern uint8_t hkbStringCondition_m_defaultReturnValue;
 
-struct Object {
+struct hkbStringCondition {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t field10;
+    uint64_t m_conditionString;
 };
 
-uint8_t hkbStringCondition_isTrue(Object* object)
+uint8_t hkbStringCondition_isTrue(hkbStringCondition* object)
 {
     void* fn = hkbStringCondition_m_evaluationFunction;
     if (fn == 0)
         return hkbStringCondition_m_defaultReturnValue;
-    uint64_t arg = object->field10 & ~(uint64_t)1;
+    uint64_t arg = object->m_conditionString & ~(uint64_t)1;
     return ((uint8_t (*)(uint64_t))fn)(arg);
 }

@@ -103,13 +103,13 @@ struct PhysicsAllocator
 extern PhysicsAllocator hkContainerHeapAllocator_s_alloc;
 
 struct OperatorName;
-struct DeformBuffer
+struct hclObjectSpaceDeformer
 {
-    uint64_t unk00;
+    uint64_t m_fourBlendEntries_m_data;
     uint64_t unk08;
 };
 void hkStringPtr_dtor(OperatorName* name) throw();
-void hclObjectSpaceDeformer_dtor(DeformBuffer* buffer) throw();
+void hclObjectSpaceDeformer_dtor(hclObjectSpaceDeformer* buffer) throw();
 
 template <class T>
 struct hkArray
@@ -158,7 +158,7 @@ class hclObjectSpaceMeshMeshDeformOperator : public hclOperator
 public:
     hkArray<uint16_t> triangleIndices;
     hkArray<DeformVertex> vertices;
-    DeformBuffer buffer;
+    hclObjectSpaceDeformer buffer;
 
     __forceinline virtual ~hclObjectSpaceMeshMeshDeformOperator() throw()
     {
@@ -177,18 +177,18 @@ void hclObjectSpaceMeshMeshDeformOperator_dtor(hclObjectSpaceMeshMeshDeformOpera
 // @f4 0x141f884f0
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_spuSupported {
 
-struct Item
+struct hclBuffer
 {
     char pad00[0x18];
-    uint32_t a;                 // 0x18
+    uint32_t m_positions_m_numElements;                 // 0x18
     char pad1c[0x30 - 0x1c];
-    uint32_t b;                 // 0x30
+    uint32_t m_triangles_m_numElements;                 // 0x30
 };
 
-struct ItemTable
+struct hclClothInstance
 {
     char pad00[0x30];
-    Item** items;     // 0x30
+    hclBuffer** m_buffers_m_data;     // 0x30
 };
 
 class hclObjectSpaceMeshMeshDeformOperator
@@ -200,7 +200,7 @@ public:
     virtual void deleteThisReferencedObject();
     virtual void v4();
 
-    hkBool spuSupported(const ItemTable& table);
+    hkBool spuSupported(const hclClothInstance& table);
 
     char pad08[0x20 - 0x8];
     int index;                  // 0x20
@@ -208,15 +208,15 @@ public:
     int count;                  // 0x38
 };
 
-hkBool hclObjectSpaceMeshMeshDeformOperator::spuSupported(const ItemTable& table)
+hkBool hclObjectSpaceMeshMeshDeformOperator::spuSupported(const hclClothInstance& table)
 {
     if (count > 0x400)
         return false;
-    const Item* item = table.items[index];
-    if (item->a > 0x400)
+    const hclBuffer* item = table.m_buffers_m_data[index];
+    if (item->m_positions_m_numElements > 0x400)
         return false;
     if (count == 0)
-        return item->b <= 0x400;
+        return item->m_triangles_m_numElements <= 0x400;
     return true;
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_spuSupported

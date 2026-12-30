@@ -55,16 +55,16 @@ void* getVtablehkaAnimationPreviewColorContainer()
 
 // @f4 0x141e12750
 namespace ns_hkaAnimationPreviewColorContainer_ctor {
-struct Object;
+struct hkaAnimationPreviewColorContainer;
 
-struct Object
+struct hkaAnimationPreviewColorContainer
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkaAnimationPreviewColorContainer_vftable[];
 
-Object* hkaAnimationPreviewColorContainer_ctor(Object* apArg1)
+hkaAnimationPreviewColorContainer* hkaAnimationPreviewColorContainer_ctor(hkaAnimationPreviewColorContainer* apArg1)
 {
     apArg1->m0 = hkaAnimationPreviewColorContainer_vftable;
     return apArg1;

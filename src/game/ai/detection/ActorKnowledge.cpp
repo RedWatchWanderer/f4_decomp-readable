@@ -83,7 +83,7 @@ int ActorKnowledge_lambda_76f81561_operator_call(Target** slot)
 // @f4 0x140f5d560
 namespace ns_ActorKnowledge_RemoveDetectionListener {
 // The refcounted object stored in the array.  src: reasoned name
-class RefObject
+class DetectionListener
 {
 public:
     virtual void Slot0();                          // 0x00
@@ -96,17 +96,17 @@ public:
 // The pointer array (BSTArray layout).  src: reasoned name
 struct RefArray
 {
-    RefObject** m_ppData;  // 0x00
+    DetectionListener** m_ppData;  // 0x00
     uint32_t m_uiCapacity; // 0x08
     uint32_t m_auUnk00C;   // 0x0c
     uint32_t m_uiSize;     // 0x10
 };
 
 // The owner of the array and its lock.  src: reasoned name
-struct Owner
+struct ActorKnowledge
 {
     uint8_t m_auUnk000[0x30];
-    RefArray m_kArray;     // 0x30
+    RefArray ListenerArray;     // 0x30
     uint8_t m_auUnk048[0x08];
     BSSpinLock m_kLock;    // 0x50
 };
@@ -135,12 +135,12 @@ struct LockRef
     BSSpinLock* m_pLock;
 };
 
-void ActorKnowledge_RemoveDetectionListener(Owner* pOwner, RefObject* pObject)
+void ActorKnowledge_RemoveDetectionListener(ActorKnowledge* pOwner, DetectionListener* pObject)
 {
     {
         LockRef kLock = { &pOwner->m_kLock };
         BSSpinLock_Lock(kLock.m_pLock, 0);
-        RefArray* pArray = &pOwner->m_kArray;
+        RefArray* pArray = &pOwner->ListenerArray;
         uint32_t uiIndex = 0xFFFFFFFF;
         for (uint32_t i = 0; i < pArray->m_uiSize && uiIndex == 0xFFFFFFFF; ++i)
         {
@@ -196,37 +196,37 @@ namespace ns_ActorKnowledge_UpdateDetectionState {
 extern "C" void ActorKnowledge_QueueDetectionListenerUpdate(void* self);
 extern "C" float real_ff7fffff;
 
-struct RefCounted {
+struct DetectionState {
     void** vtable;
     volatile long refCount;
 };
 
-struct Cls {
+struct ActorKnowledge {
     uint8_t unk00[0x28];
-    RefCounted* ptr28;
+    DetectionState* spDetectionState;
     uint8_t unk30[0x10];
-    uint32_t field40;
+    uint32_t ListenerArray_iSize;
     uint8_t unk44[8];
-    uint32_t field4c;
+    uint32_t fDetectionQueuedTimeStamp;
 };
 
-extern "C" void ActorKnowledge_UpdateDetectionState(Cls* self, RefCounted* ptr)
+extern "C" void ActorKnowledge_UpdateDetectionState(ActorKnowledge* self, DetectionState* ptr)
 {
-    RefCounted* old = self->ptr28;
+    DetectionState* old = self->spDetectionState;
     if (old != ptr) {
         if (ptr != nullptr) {
             _InterlockedIncrement(&ptr->refCount);
         }
-        self->ptr28 = ptr;
+        self->spDetectionState = ptr;
         if (old != nullptr) {
             if (_InterlockedDecrement(&old->refCount) == 0) {
-                reinterpret_cast<void(*)(RefCounted*)>(old->vtable[1])(old);
+                reinterpret_cast<void(*)(DetectionState*)>(old->vtable[1])(old);
             }
         }
     }
     float f = real_ff7fffff;
-    self->field4c = *reinterpret_cast<uint32_t*>(&f);
-    if (self->field40 != 0) {
+    self->fDetectionQueuedTimeStamp = *reinterpret_cast<uint32_t*>(&f);
+    if (self->ListenerArray_iSize != 0) {
         ActorKnowledge_QueueDetectionListenerUpdate(self);
     }
 }
@@ -236,7 +236,7 @@ extern "C" void ActorKnowledge_UpdateDetectionState(Cls* self, RefCounted* ptr)
 namespace ns_ActorKnowledge_SetDetectionState {
 // An intrusively reference-counted object: the vtable sits at offset zero and
 // the reference count follows it. Releasing the last reference disposes it.
-struct RefCountedObject {
+struct DetectionState {
     virtual void Unk0() = 0;
     virtual void Dispose() = 0;
 
@@ -244,33 +244,33 @@ struct RefCountedObject {
 };
 
 // Owner of a counted pointer. The pointer lives at 0x28; 0x40 gates a refresh.
-struct CountedPointerOwner {
+struct ActorKnowledge {
     char pad00[0x28];
-    RefCountedObject* pointer;
-    char pad30[0x40 - 0x28 - sizeof(RefCountedObject*)];
-    int refresh;
+    DetectionState* spDetectionState;
+    char pad30[0x40 - 0x28 - sizeof(DetectionState*)];
+    int ListenerArray_iSize;
     char pad44[0x48 - 0x40 - sizeof(int)];
 };
 
-void ActorKnowledge_QueueDetectionListenerUpdate(CountedPointerOwner* owner);
+void ActorKnowledge_QueueDetectionListenerUpdate(ActorKnowledge* owner);
 
 // Replaces the owned reference, disposing the old object when its last
 // reference goes away, and refreshes the owner when requested.
-void ActorKnowledge_SetDetectionState(CountedPointerOwner* owner, RefCountedObject* newValue)
+void ActorKnowledge_SetDetectionState(ActorKnowledge* owner, DetectionState* newValue)
 {
-    RefCountedObject* oldValue = owner->pointer;
+    DetectionState* oldValue = owner->spDetectionState;
     if (oldValue != newValue) {
         if (newValue) {
             _InterlockedIncrement(&newValue->refCount);
         }
-        owner->pointer = newValue;
+        owner->spDetectionState = newValue;
         if (oldValue) {
             if (_InterlockedDecrement(&oldValue->refCount) == 0) {
                 oldValue->Dispose();
             }
         }
     }
-    if (owner->refresh) {
+    if (owner->ListenerArray_iSize) {
         ActorKnowledge_QueueDetectionListenerUpdate(owner);
     }
 }
@@ -308,7 +308,7 @@ void ActorKnowledge_ClearDetectionState(HolderAt18* holder)
 namespace ns_ActorKnowledge_LoadGame {
 struct SaveStream;
 // Small state block restored by AITimeStamp_LoadGame.
-struct LoadedState
+struct AITimeStamp
 {
     uint8_t data[4];
 };
@@ -321,7 +321,7 @@ void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t align
 
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(SaveStream* stream, uint32_t* formID);
 void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* data, uint32_t size, uint32_t elementSize);
-void AITimeStamp_LoadGame(LoadedState* state, SaveStream* stream);
+void AITimeStamp_LoadGame(AITimeStamp* state, SaveStream* stream);
 
 // Allocates memory from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocate(size_t size)
@@ -341,13 +341,13 @@ struct NiRefObject
 };
 
 // Optional sub-record (0x58 bytes, game heap).
-struct SubRecord : NiRefObject
+struct DetectionState : NiRefObject
 {
     uint8_t pad10[0x58 - 0x10];
 };
 
-SubRecord* DetectionState_ctor(SubRecord* memory);
-void DetectionState_LoadGame(SubRecord* record, SaveStream* stream);
+DetectionState* DetectionState_ctor(DetectionState* memory);
+void DetectionState_LoadGame(DetectionState* record, SaveStream* stream);
 
 // Counted pointer (NiPointer).
 template <class T>
@@ -371,32 +371,32 @@ struct NiPointer
 };
 
 // A record restored from a save game.
-struct SavedRecord
+struct ActorKnowledge
 {
     uint8_t pad00[0x10];
-    uint32_t firstID;              // 0x10
-    uint32_t secondID;             // 0x14
+    uint32_t hOwner;              // 0x10
+    uint32_t hTarget;             // 0x14
     uint8_t pad18[0x28 - 0x18];
-    NiPointer<SubRecord> sub;      // 0x28
+    NiPointer<DetectionState> sub;      // 0x28
     uint8_t pad30[0x48 - 0x30];
-    uint32_t value;                // 0x48
-    LoadedState state;             // 0x4c
+    uint32_t iFlags;                // 0x48
+    AITimeStamp fDetectionQueuedTimeStamp;             // 0x4c
 
     void ActorKnowledge_LoadGame(SaveStream* stream);
 };
 
 // Loads the record's ids, value and state, then the optional sub-record.
-void SavedRecord::ActorKnowledge_LoadGame(SaveStream* stream)
+void ActorKnowledge::ActorKnowledge_LoadGame(SaveStream* stream)
 {
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(stream, &firstID);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(stream, &secondID);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &value, 4, 4);
-    AITimeStamp_LoadGame(&state, stream);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(stream, &hOwner);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(stream, &hTarget);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &iFlags, 4, 4);
+    AITimeStamp_LoadGame(&fDetectionQueuedTimeStamp, stream);
     bool hasSub = false;
     BGSLoadGameBuffer_LoadDataEndian(stream, &hasSub, 1, 1);
     if (hasSub)
     {
-        SubRecord* memory = (SubRecord*)GameHeapAllocate(sizeof(SubRecord));
+        DetectionState* memory = (DetectionState*)GameHeapAllocate(sizeof(DetectionState));
         sub = memory ? DetectionState_ctor(memory) : 0;
         DetectionState_LoadGame(sub.object, stream);
     }
@@ -662,19 +662,19 @@ uint32_t ActorKnowledge_lambda_d55cf89d_operator_call(Functor* self, Form** form
 
 // @f4 0x140f5e4e0
 namespace ns_BSTArray_Add_ActorKnowledge {
-struct RefCounted {
+struct ActorKnowledge {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(ActorKnowledge* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
-    RefCounted* object;
+    ActorKnowledge* object;
 };
 
 struct RefArray {
@@ -683,7 +683,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_ActorKnowledge(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_ActorKnowledge(RefArray* array, ActorKnowledge* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -1026,17 +1026,17 @@ struct NiRefObject {
     volatile long refCount;
 };
 
-struct Cls {
+struct ActorKnowledge {
     void* vtable;
     uint8_t unk08[0x20];
-    NiRefObject* refObj;
+    NiRefObject* spDetectionState;
     uint8_t unk30[0x30];
 };
 
-extern "C" void ActorKnowledge_dtor(Cls* self)
+extern "C" void ActorKnowledge_dtor(ActorKnowledge* self)
 {
     BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(self) + 0x30);
-    NiRefObject* ref = self->refObj;
+    NiRefObject* ref = self->spDetectionState;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(ref);
@@ -1143,22 +1143,22 @@ void* NiPointer_DetectionListener_scalar_deleting_dtor(void** self, uint32_t fla
 
 // @f4 0x140f5ee10
 namespace ns_ActorKnowledge_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct ActorKnowledge;
+struct DetectionState;
 
-struct Object
+struct ActorKnowledge
 {
     void* m0; // +0x0
     uint8_t pad8[0x20];
-    Object2* m28; // +0x28
+    DetectionState* spDetectionState; // +0x28
     unsigned char m30; // +0x30
 };
 
-struct Object2
+struct DetectionState
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -1170,13 +1170,13 @@ void* BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_dtor(void*, int
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* ActorKnowledge_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ActorKnowledge_scalar_deleting_dtor(ActorKnowledge* apArg1, int apArg2)
 {
     BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_dtor(&apArg1->m30, apArg2);
-    if (apArg1->m28 != 0)
+    if (apArg1->spDetectionState != 0)
     {
-        Object2* value2 = apArg1->m28;
-        if (_InterlockedDecrement((long*)&apArg1->m28->m8) == 0)
+        DetectionState* value2 = apArg1->spDetectionState;
+        if (_InterlockedDecrement((long*)&apArg1->spDetectionState->m_uiRefCount) == 0)
         {
             value2->vf1();
         }

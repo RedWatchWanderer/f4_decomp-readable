@@ -111,7 +111,7 @@ struct BoxAxis {
   }
 };
 
-struct OrientedBox {
+struct Box {
   BoxAttributes attributes;
   __declspec(align(16)) BoxAxis axes[3];
   NiPoint3 center, extent;
@@ -127,7 +127,7 @@ struct OrientedBox {
 };
 
 void CombatMathUtilities_CreateBoundingBox(const ScrapPoints &points, float angle,
-                   const NiPoint3 &padding, OrientedBox &result) {
+                   const NiPoint3 &padding, Box &result) {
   NiPoint3 center = NiPoint3_ZERO;
   for (const NiPoint3 &point : points)
     center += point;
@@ -152,7 +152,7 @@ void CombatMathUtilities_CreateBoundingBox(const ScrapPoints &points, float angl
   const NiPoint3 hi = maximum + padding;
   NiPoint3 lo = minimum;
   lo -= padding;
-  OrientedBox box;
+  Box box;
   const NiPoint3 span = hi - lo;
   box.extent.x = span.x * 0.5f;
   box.extent.y = span.y * 0.5f;

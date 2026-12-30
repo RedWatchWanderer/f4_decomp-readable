@@ -77,13 +77,13 @@ public:
     void* field1a0;
 };
 
-struct CullingBounds_NiPlane_ctor {
-    CullingBounds_NiPlane_ctor();
+struct NiPlane {
+    NiPlane();
     uint64_t data[2];
 };
 
-struct ScaleSet {
-    ScaleSet() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
+struct NiBound {
+    NiBound() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
     float x;
     float y;
     float z;
@@ -105,8 +105,8 @@ public:
     BSParabolicCullingProcess();
     virtual void GetRTTI();
     ZeroPtr field1a8;
-    CullingBounds_NiPlane_ctor bounds;
-    ScaleSet scale;
+    NiPlane bounds;
+    NiBound scale;
     ZeroPair zeroA;
     uint32_t field1d4;
     ZeroPair zeroB;
@@ -521,9 +521,9 @@ namespace ns_BSParabolicCullingProcess_AppendVirtual {
 class NiAVObject;
 
 // src: reasoned. One of the two hemisphere cullers; vtable slot 45 processes an object.
-class ParabolicHemisphereCuller {
+class NiAccumulator {
 public:
-    virtual ~ParabolicHemisphereCuller();
+    virtual ~NiAccumulator();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -629,10 +629,10 @@ public:
     void* unk178;
     void* unk180;
     BSCompoundFrustum* pCompoundFrustum;
-    ParabolicHemisphereCuller* frontCuller;   // 190
+    NiAccumulator* frontCuller;   // 190
     void* unk198;
     void* unk1A0;
-    ParabolicHemisphereCuller* backCuller;    // 1A8
+    NiAccumulator* backCuller;    // 1A8
     void* unk1B0;
     void* unk1B8;
     void* unk1C0;
@@ -661,29 +661,29 @@ void Process(BSParabolicCullingProcess* process, NiAVObject* object)
 namespace ns_BSParabolicCullingProcess_DoParabolicCulling {
 extern "C" int BSParabolicCullingProcess_TestParabolicCulling(void* self, void* arg);
 
-struct Cls {
+struct BSParabolicCullingProcess {
     uint8_t unk00[0x11d];
-    uint8_t f11d;
+    uint8_t bUpdateAccumulateFlag;
     uint8_t unk11e[0xb2];
-    int f1d0;
+    int uiAppendState;
 };
 
-struct Cls_arg {
+struct NiAVObject {
     uint8_t unk00[0x108];
-    uint64_t f108;
+    uint64_t m_uFlags;
 };
 
-extern "C" void BSParabolicCullingProcess_DoParabolicCulling(Cls* self, Cls_arg* arg)
+extern "C" void BSParabolicCullingProcess_DoParabolicCulling(BSParabolicCullingProcess* self, NiAVObject* arg)
 {
     int result = BSParabolicCullingProcess_TestParabolicCulling(self, reinterpret_cast<uint8_t*>(arg) + 0xb0);
-    self->f1d0 = result;
+    self->uiAppendState = result;
     if (result != 0) {
         void** vtable = *reinterpret_cast<void***>(arg);
         typedef void (*Fn)(void*, void*);
         Fn fn = reinterpret_cast<Fn>(vtable[0x1c8 / 8]);
         fn(arg, self);
-        if (self->f11d != 0) {
-            arg->f108 |= 0x40000000000ULL;
+        if (self->bUpdateAccumulateFlag != 0) {
+            arg->m_uFlags |= 0x40000000000ULL;
         }
     }
 }
@@ -756,7 +756,7 @@ struct ParabolicQuery {
 extern ParabolicPoint3 NiPoint3_ZERO;  // the point every query starts from
 
 // src: modding community (NiAVObject: slot 46 fills the query block)
-class ParabolicCulledObject {
+class BSMultiBoundShape {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -808,13 +808,13 @@ public:
 };
 
 // src: reasoned layout from this function: the argument, its object at +0x18
-struct ParabolicCullArgument {
+struct BSMultiBound {
     uint8_t unk00[0x18];
-    ParabolicCulledObject* object;  // 18
+    BSMultiBoundShape* spShape;  // 18
 };
 
 // src: RTTI (.?AVBSParabolicCullingProcess@@, a BSCullingProcess); slot 31 takes the query
-class ParabolicCullingProcessView {
+class BSParabolicCullingProcess {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -852,14 +852,14 @@ public:
 
 // src: RTTI (slot 29 of BSParabolicCullingProcess's vtable); the function's name is not known. Builds the argument
 // object's query block from the start point (slot 46) and hands it to the process's slot 31.
-void BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound(ParabolicCullingProcessView* process, ParabolicCullArgument* argument)
+void BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound(BSParabolicCullingProcess* process, BSMultiBound* argument)
 {
     ParabolicQuery query;
     query.unk0C = 0;
     query.center.x = NiPoint3_ZERO.x;
     query.center.y = NiPoint3_ZERO.y;
     query.center.z = NiPoint3_ZERO.z;
-    argument->object->Slot46(query);
+    argument->spShape->Slot46(query);
     process->Slot31(query);
 }
 }   // namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound

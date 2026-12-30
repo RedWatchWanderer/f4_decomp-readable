@@ -153,9 +153,9 @@ public:
     };
 };
 
-struct StringPtr_hkStringPtr_dtor {
-    const char* text;
-    ~StringPtr_hkStringPtr_dtor();
+struct hkStringPtr {
+    const char* m_stringAndFlag;
+    ~hkStringPtr();
 };
 
 struct Vector16 {
@@ -185,7 +185,7 @@ public:
     virtual ~hclSimClothData();
 
     uint8_t unk10[0x20];
-    StringPtr_hkStringPtr_dtor name;                 // +0x30
+    hkStringPtr name;                 // +0x30
     HkArray<Vector16> array38;                    // +0x38
     HkArray<uint16_t> array48;                    // +0x48
     HkArray<uint16_t> array58;                    // +0x58

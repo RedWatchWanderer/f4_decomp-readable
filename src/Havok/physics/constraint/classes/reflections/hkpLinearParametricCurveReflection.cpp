@@ -55,16 +55,16 @@ void* getVtablehkpLinearParametricCurve()
 
 // @f4 0x141df2760
 namespace ns_hkpLinearParametricCurve_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkpLinearParametricCurve;
 
-struct Object
+struct hkpLinearParametricCurve
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkpLinearParametricCurve_vftable[];
 
-Object* hkpLinearParametricCurve_ctor(Object* apArg1)
+hkpLinearParametricCurve* hkpLinearParametricCurve_ctor(hkpLinearParametricCurve* apArg1)
 {
     apArg1->m0 = hkpLinearParametricCurve_vftable;
     return apArg1;
@@ -73,16 +73,16 @@ Object* hkpLinearParametricCurve_ctor(Object* apArg1)
 
 // @f4 0x141df2770
 namespace ns_hkpParametricCurve_ctor {
-struct Object;
+struct hkpParametricCurve;
 
-struct Object
+struct hkpParametricCurve
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkpParametricCurve_vftable[];
 
-Object* hkpParametricCurve_ctor(Object* apArg1)
+hkpParametricCurve* hkpParametricCurve_ctor(hkpParametricCurve* apArg1)
 {
     apArg1->m0 = hkpParametricCurve_vftable;
     return apArg1;
@@ -100,10 +100,10 @@ public:
     hkBaseObject() {}
 };
 struct hkArrayRaw { void* data; int size; int capAndFlags; };
-struct hkbBlenderGeneratorInternalState_x {
+struct hkpLinearParametricCurve {
     void* vt; int ref; int pad; char pad2[0x20];
-    hkArrayRaw children;
-    hkArrayRaw weights;
+    hkArrayRaw m_points;
+    hkArrayRaw m_distance;
 };
 static void hkArrayClear(hkArrayRaw& a, int elemSize)
 {
@@ -113,10 +113,10 @@ static void hkArrayClear(hkArrayRaw& a, int elemSize)
     a.data = 0;
     a.capAndFlags = 0x80000000;
 }
-void hkpLinearParametricCurve_dtor(hkbBlenderGeneratorInternalState_x* self)
+void hkpLinearParametricCurve_dtor(hkpLinearParametricCurve* self)
 {
-    hkArrayClear(self->weights, 4);
-    hkArrayClear(self->children, 16);
+    hkArrayClear(self->m_distance, 4);
+    hkArrayClear(self->m_points, 16);
     new (self) hkBaseObject();
 }
 }   // namespace ns_hkpLinearParametricCurve_dtor

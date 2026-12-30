@@ -205,55 +205,55 @@ void* hkVersionPatchManager_applyPatchesDebug(Object* apArg1, void* apArg2, void
 
 // @f4 0x1417f5f90
 namespace ns_hkVersionPatchManager_getUid {
-struct Object;
+struct hkVersionPatchManager;
 
-struct Object
+struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_uidFromClassVersion; // +0x10
 };
 
 void hkVersionPatchManager_UidFromClassVersion_get(void*);
 
-void hkVersionPatchManager_getUid(Object* apArg1)
+void hkVersionPatchManager_getUid(hkVersionPatchManager* apArg1)
 {
-    hkVersionPatchManager_UidFromClassVersion_get(apArg1->m10);
+    hkVersionPatchManager_UidFromClassVersion_get(apArg1->m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getUid
 
 // @f4 0x1417f5fa0
 namespace ns_hkVersionPatchManager_getClassName {
-struct Object;
+struct hkVersionPatchManager;
 
-struct Object
+struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_uidFromClassVersion; // +0x10
 };
 
 void hkVersionPatchManager_UidFromClassVersion_getName(void*);
 
-void hkVersionPatchManager_getClassName(Object* apArg1)
+void hkVersionPatchManager_getClassName(hkVersionPatchManager* apArg1)
 {
-    hkVersionPatchManager_UidFromClassVersion_getName(apArg1->m10);
+    hkVersionPatchManager_UidFromClassVersion_getName(apArg1->m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getClassName
 
 // @f4 0x1417f5fb0
 namespace ns_hkVersionPatchManager_getClassVersion {
-struct Object;
+struct hkVersionPatchManager;
 
-struct Object
+struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_uidFromClassVersion; // +0x10
 };
 
 void hkVersionPatchManager_UidFromClassVersion_getVersion(void*);
 
-void hkVersionPatchManager_getClassVersion(Object* apArg1)
+void hkVersionPatchManager_getClassVersion(hkVersionPatchManager* apArg1)
 {
-    hkVersionPatchManager_UidFromClassVersion_getVersion(apArg1->m10);
+    hkVersionPatchManager_UidFromClassVersion_getVersion(apArg1->m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getClassVersion
 
@@ -414,7 +414,7 @@ hkUint64 hkVersionPatchManager::UidFromClassVersion::get(const char* name, int v
 
 // @f4 0x1417f6430
 namespace ns_hkVersionPatchManager_UidFromClassVersion_getName {
-struct TableHolder
+struct UidFromClassVersion
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -422,7 +422,7 @@ struct TableHolder
     void** items;
 };
 
-void* hkVersionPatchManager_UidFromClassVersion_getName(TableHolder* holder, int index)
+void* hkVersionPatchManager_UidFromClassVersion_getName(UidFromClassVersion* holder, int index)
 {
     return holder->items[index];
 }
@@ -437,9 +437,9 @@ int hkVersionPatchManager::UidFromClassVersion::getVersion(unsigned __int64 uid)
 
 // @f4 0x1417f6460
 namespace ns_hkVersionPatchManager_UidFromClassVersion_cache {
-struct Object;
+struct UidFromClassVersion;
 
-struct Object
+struct UidFromClassVersion
 {
     uint8_t pad0[0x28];
     unsigned char m28; // +0x28
@@ -449,7 +449,7 @@ void* hkString_strDup(void*);
 void* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, void*, void*);
 
-void* hkVersionPatchManager_UidFromClassVersion_cache(Object* apArg1, void* apArg2)
+void* hkVersionPatchManager_UidFromClassVersion_cache(UidFromClassVersion* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -660,14 +660,14 @@ int walkDependencies(int curIndex, hkArray<int>& order, const DependencyMap& inc
 
 // @f4 0x1417f72f0
 namespace ns_isValidPatch {
-struct TwoArrays {
+struct PatchInfo {
     void* firstData;
     void* secondData;
     int32_t firstCount;
     int32_t secondCount;
 };
 
-int isValidPatch(TwoArrays* arrays)
+int isValidPatch(PatchInfo* arrays)
 {
     if (arrays->firstCount == -1) {
         if (arrays->firstData != nullptr) return 0;
@@ -1617,7 +1617,7 @@ namespace ns_hkArrayBase_hkVersionPatchManager_PatchInfo_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1626,7 +1626,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkVersionPatchManager_PatchInfo_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkVersionPatchManager_PatchInfo_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1715,7 +1715,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkVersionPatchManager {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1724,7 +1724,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hkVersionPatchManager(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkVersionPatchManager(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1743,7 +1743,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_char {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1752,7 +1752,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_char(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_char(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1771,7 +1771,7 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkSerializeMultiMap_uint64_hkPointer
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1780,7 +1780,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_clearAndDeallocate_hkSerializeMultiMap_uint64(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hkSerializeMultiMap_uint64(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -2042,27 +2042,27 @@ namespace ns_hkArrayBase_UidItem_pushBack {
 // addr: 0x1417f8d90
 // src: reasoned (hkArray push_back of a 16-byte element)
 
-struct TwoQwordEntry
+struct UidItem
 {
-    uint64_t unk00;
+    uint64_t uid;
     uint64_t unk08;
 };
 
 struct TwoQwordEntryArray
 {
-    TwoQwordEntry* data;
+    UidItem* data;
     int32_t size;
     uint32_t capacityBits;
 };
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArrayBase_UidItem_pushBack(TwoQwordEntryArray* array, void* lock, const TwoQwordEntry* entry)
+void hkArrayBase_UidItem_pushBack(TwoQwordEntryArray* array, void* lock, const UidItem* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0x10);
 
-    TwoQwordEntry* slot = array->data + array->size;
+    UidItem* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 
@@ -3425,15 +3425,15 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 
 // @f4 0x1417f9af0
 namespace ns_hkArray_UidItem_hkContainerHeapAllocator_pushBack {
-struct Entry
+struct UidItem
 {
-    uint64_t unknown000;
+    uint64_t uid;
     uint64_t unknown008;
 };
 
 struct Array
 {
-    Entry* entries;
+    UidItem* entries;
     int32_t count;
     int32_t capacityAndFlags;
 };
@@ -3442,14 +3442,14 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 void hkArrayUtil_reserveMore(unsigned char* allocator, Array* array, int entrySize);
 
-void hkArray_UidItem_hkContainerHeapAllocator_pushBack(Array* array, const Entry* source)
+void hkArray_UidItem_hkContainerHeapAllocator_pushBack(Array* array, const UidItem* source)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Entry));
-    Entry* entry = array->entries + array->count;
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(UidItem));
+    UidItem* entry = array->entries + array->count;
     if (entry != nullptr)
     {
-        entry->unknown000 = source->unknown000;
+        entry->uid = source->uid;
         entry->unknown008 = source->unknown008;
     }
     array->count++;

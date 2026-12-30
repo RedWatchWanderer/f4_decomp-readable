@@ -72,14 +72,14 @@ bool BGSTextureSet_lambda_4b841932_operator_call(void* unused, Record** recordSl
 
 // @f4 0x1404c2ea0
 namespace ns_BGSTextureSet_dtor {
-struct Object;
+struct BGSTextureSet;
 
-struct Object
+struct BGSTextureSet
 {
     void* __restrict m0; // +0x0
     uint8_t pad8[0x60];
     void* __restrict m68; // +0x68
-    int m70; // +0x70
+    int m_uiRefCount; // +0x70
     uint8_t pad74[0x4];
     unsigned char m78; // +0x78
     uint8_t pad79[0x87];
@@ -96,15 +96,15 @@ extern unsigned char BGSTextureSet_vftable_BSTextureSet[];
 void TESTexture_dtor(void*);
 void TESBoundObject_dtor(void*);
 void BSShaderData_dtor(void*);
-void BGSTextureSet_ClearData(Object*);
+void BGSTextureSet_ClearData(BGSTextureSet*);
 void BSFixedString_dtor(void*);
 
-void BGSTextureSet_dtor(Object* apArg1)
+void BGSTextureSet_dtor(BGSTextureSet* apArg1)
 {
     (&apArg1->m0)[0] = BGSTextureSet_vftable_TESBoundObject;
     (&apArg1->m68)[0] = BGSTextureSet_vftable_BSTextureSet;
     BGSTextureSet_ClearData(apArg1);
-    apArg1->m70 = 0;
+    apArg1->m_uiRefCount = 0;
     BSShaderData_dtor(&apArg1->m170);
     void* __restrict cur = &apArg1->m100;
     int cur2;
@@ -370,14 +370,14 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // A resource ID (directory, file and extension hashes).  src: modding community (BSResource::ID)
-struct ResourceID
+struct ID
 {
-    uint32_t m_file;
-    uint32_t m_extension;
-    uint32_t m_directory;
+    uint32_t uiFile;
+    uint32_t uiExt;
+    uint32_t uiDir;
 };
 
-void BSTextureDB_GetDBID(const char* path, ResourceID* id);             // hashes a path into an ID
+void BSTextureDB_GetDBID(const char* path, ID* id);             // hashes a path into an ID
 
 class TESBoundObject : public TESForm
 {
@@ -403,7 +403,7 @@ public:
     TESTexture m_textures[8];       // 80
     DecalData* m_decalData;         // 100
     uint16_t m_flags;               // 108
-    ResourceID m_textureIDs[8];     // 10c
+    ID m_textureIDs[8];     // 10c
 };
 
 // src: RTTI (BGSTextureSet vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -561,14 +561,14 @@ struct SlotEntry {
     uint8_t unk01[15];
 };
 
-struct SlotOwner {
+struct BGSTextureSet {
     uint8_t unk00[0x88];
     SlotEntry entries[8];
 };
 
 void* BSFixedString_QString(void* entry);
 
-SlotEntry* BGSTextureSet_GetBGSTextureFilename(SlotOwner* owner, int index)
+SlotEntry* BGSTextureSet_GetBGSTextureFilename(BGSTextureSet* owner, int index)
 {
     SlotEntry* result = 0;
     if (index < 8)
@@ -607,9 +607,9 @@ public:
     void* pData;
 };
 
-struct TextureEntry {
+struct BGSTextureSet {
     BSFixedString name;
-    uint64_t unk08;
+    uint64_t SourceFiles;
 };
 
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
@@ -618,7 +618,7 @@ extern const char str_empty[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty(void);
 
 // src: PC_PDB_2019 0x1404c3800
-BSFixedString const& BGSTextureSet_GetTextureFilenameFS(TextureEntry const* self, int aiType)
+BSFixedString const& BGSTextureSet_GetTextureFilenameFS(BGSTextureSet const* self, int aiType)
 {
     unsigned int idx;
     switch (aiType)
@@ -652,17 +652,17 @@ struct TexturePath
     uint64_t pathState;
 };
 
-struct TextureSet
+struct BGSTextureSet
 {
     void* dispatch;
-    void* formState;
+    void* SourceFiles;
     void* editorState;
     void* textureState;
-    TexturePath diffuse;
-    TexturePath normal;
+    TexturePath BoundData;
+    TexturePath ObjectTemplate;
     TexturePath specular;
-    TexturePath glow;
-    TexturePath height;
+    TexturePath PreviewTransform;
+    TexturePath SoundTagComponent;
     TexturePath environment;
     TexturePath environmentMask;
     TexturePath auxiliary;
@@ -672,16 +672,16 @@ struct TextureSet
 
 const char* BSFixedString_QString(const TexturePath* path);
 
-const char* TextureSet::BGSTextureSet_GetTextureFilename(int32_t slot) const
+const char* BGSTextureSet::BGSTextureSet_GetTextureFilename(int32_t slot) const
 {
     const char* path = 0;
     switch (slot)
     {
-    case 0: path = BSFixedString_QString(&diffuse); break;
-    case 1: path = BSFixedString_QString(&normal); break;
+    case 0: path = BSFixedString_QString(&BoundData); break;
+    case 1: path = BSFixedString_QString(&ObjectTemplate); break;
     case 2: path = BSFixedString_QString(&specular); break;
-    case 3: path = BSFixedString_QString(&glow); break;
-    case 4: path = BSFixedString_QString(&height); break;
+    case 3: path = BSFixedString_QString(&PreviewTransform); break;
+    case 4: path = BSFixedString_QString(&SoundTagComponent); break;
     case 6: path = BSFixedString_QString(&environmentMask); break;
     case 7: path = BSFixedString_QString(&auxiliary); break;
     case 5: path = BSFixedString_QString(&environment); break;
@@ -816,7 +816,7 @@ public:
     const char* QString() const;
 };
 
-struct NameProvider
+struct BSShaderTextureSet
 {
     virtual void unk00();
     virtual void unk08();
@@ -883,7 +883,7 @@ struct BGSTextureSet
     uint8_t unk1d0[0x30];
     uint8_t flag200;
     uint8_t unk201[0x13f];
-    NameProvider* provider;
+    BSShaderTextureSet* provider;
     void GetTexturesFromMaterial();
 };
 
@@ -1190,7 +1190,7 @@ void BSFixedString_dtor(FixedStringHandle* str);
 extern void* NiRefObject_vftable;
 extern long NiRefObject_ms_uiObjects;
 
-struct Derived {
+struct BSShaderTextureSet {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
@@ -1205,7 +1205,7 @@ struct Derived {
     uint64_t unk58;
 };
 
-void BSShaderTextureSet_dtor(Derived* self)
+void BSShaderTextureSet_dtor(BSShaderTextureSet* self)
 {
     char* cursor = (char*)self + 0x60;
     int i = 9;
@@ -1321,9 +1321,9 @@ void* BGSTextureSet_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1404c4690
 namespace ns_BSShaderTextureSet_scalar_deleting_dtor {
-struct BSShaderTextureSet_scalar_deleting_dtor_Object {
+struct BSShaderTextureSet {
     void** vtable;
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     void* textures[10];
 };
 
@@ -1337,7 +1337,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Scalar deleting destructor of the texture set: releases the ten texture path strings, then the base object.
-BSShaderTextureSet_scalar_deleting_dtor_Object* BSShaderTextureSet_scalar_deleting_dtor(BSShaderTextureSet_scalar_deleting_dtor_Object* object, uint32_t flags)
+BSShaderTextureSet* BSShaderTextureSet_scalar_deleting_dtor(BSShaderTextureSet* object, uint32_t flags)
 {
     void** texture = object->textures + 10;
     for (int i = 9; i >= 0; --i) {
@@ -1366,14 +1366,14 @@ extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
 extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTextureSet {
 public:
     void* vtbl;         // +0x00
 
-    Cls* BSTextureSet_scalar_deleting_dtor(int flags);
+    BSTextureSet* BSTextureSet_scalar_deleting_dtor(int flags);
 };
 
-Cls* Cls::BSTextureSet_scalar_deleting_dtor(int flags)
+BSTextureSet* BSTextureSet::BSTextureSet_scalar_deleting_dtor(int flags)
 {
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -1525,23 +1525,23 @@ void* BSTextureSet_GetRTTI()
 namespace ns_BGSTextureSet_SetHasModelSpaceNormalMap {
 // BGSTextureSet_SetHasModelSpaceNormalMap: sets or clears flag 0x4 of the 16-bit flags at +0x108.
 // src: reasoned (name unknown)
-struct Object {
+struct BGSTextureSet {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t ObjectTemplate_ItemA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t PreviewTransform_pTransform;  // 58
+    uint64_t SoundTagComponent;  // 60
     uint64_t unk68;  // 68
     uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t cMaterialName;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
@@ -1558,18 +1558,18 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint16_t flags;  // 108
+    uint64_t pDecalData;  // 100
+    uint16_t iFlags;  // 108
 
     void BGSTextureSet_SetHasModelSpaceNormalMap(bool a_set);
 };
 
-void Object::BGSTextureSet_SetHasModelSpaceNormalMap(bool a_set)
+void BGSTextureSet::BGSTextureSet_SetHasModelSpaceNormalMap(bool a_set)
 {
     if (a_set) {
-        flags |= 0x4;
+        iFlags |= 0x4;
     } else {
-        flags &= ~0x4;
+        iFlags &= ~0x4;
     }
 }
 }   // namespace ns_BGSTextureSet_SetHasModelSpaceNormalMap

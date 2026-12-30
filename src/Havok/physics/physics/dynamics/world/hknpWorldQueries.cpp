@@ -192,8 +192,8 @@ void hknpWorld::queryAabb(const hknpAabbQuery &query,
 namespace ns_hknpWorld_castShape {
 struct Object;
 struct Object2;
-struct Object3;
-struct Object4;
+struct hknpWorld;
+struct hknpBroadPhase;
 
 struct Object
 {
@@ -211,18 +211,18 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-struct Object3
+struct hknpWorld
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_bodyManager_m_bodies_m_data; // +0x20
     uint8_t pad28[0x150];
-    Object4* m178; // +0x178
+    hknpBroadPhase* m_broadPhase; // +0x178
     unsigned char m180; // +0x180
     uint8_t pad181[0x50f];
     unsigned char m690; // +0x690
 };
 
-struct Object4
+struct hknpBroadPhase
 {
     virtual void vf0();
     virtual void vf1();
@@ -237,7 +237,7 @@ struct Object4
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void* vf13(void*, void*, void*, Object3*, void*, void*, void*);
+    virtual void* vf13(void*, void*, void*, hknpWorld*, void*, void*, void*);
 };
 
 
@@ -246,7 +246,7 @@ void* hknpThreadSafetyCheck_acquireReadAccess(void*);
 void* hknpThreadSafetyCheck_releaseReadAccess(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hknpWorld_castShape(Object3* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
+void hknpWorld_castShape(hknpWorld* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -257,7 +257,7 @@ void hknpWorld_castShape(Object3* apArg1, void* apArg2, void* apArg3, void* apAr
         result->m8 = (Object2*)&value2->m10;
     }
     hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m690);
-    apArg1->m178->vf13(apArg2, apArg3, apArg1->m20, apArg1, &apArg1->m180, apArg4, apArg5);
+    apArg1->m_broadPhase->vf13(apArg2, apArg3, apArg1->m_bodyManager_m_bodies_m_data, apArg1, &apArg1->m180, apArg4, apArg5);
     hknpThreadSafetyCheck_releaseReadAccess(&apArg1->m690);
     if (result->m8 < result->m18)
     {
@@ -273,8 +273,8 @@ void hknpWorld_castShape(Object3* apArg1, void* apArg2, void* apArg3, void* apAr
 namespace ns_hknpWorld_queryPoint {
 struct Object;
 struct Object2;
-struct Object3;
-struct Object4;
+struct hknpWorld;
+struct hknpBroadPhase;
 
 struct Object
 {
@@ -292,18 +292,18 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-struct Object3
+struct hknpWorld
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_bodyManager_m_bodies_m_data; // +0x20
     uint8_t pad28[0x150];
-    Object4* m178; // +0x178
+    hknpBroadPhase* m_broadPhase; // +0x178
     unsigned char m180; // +0x180
     uint8_t pad181[0x50f];
     unsigned char m690; // +0x690
 };
 
-struct Object4
+struct hknpBroadPhase
 {
     virtual void vf0();
     virtual void vf1();
@@ -328,7 +328,7 @@ void* hknpThreadSafetyCheck_acquireReadAccess(void*);
 void* hknpThreadSafetyCheck_releaseReadAccess(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hknpWorld_queryPoint(Object3* apArg1, void* apArg2, void* apArg3)
+void hknpWorld_queryPoint(hknpWorld* apArg1, void* apArg2, void* apArg3)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -339,7 +339,7 @@ void hknpWorld_queryPoint(Object3* apArg1, void* apArg2, void* apArg3)
         result->m8 = (Object2*)&value2->m10;
     }
     hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m690);
-    apArg1->m178->vf14(apArg2, apArg1->m20, apArg1, &apArg1->m180, apArg3);
+    apArg1->m_broadPhase->vf14(apArg2, apArg1->m_bodyManager_m_bodies_m_data, apArg1, &apArg1->m180, apArg3);
     hknpThreadSafetyCheck_releaseReadAccess(&apArg1->m690);
     if (result->m8 < result->m18)
     {
@@ -355,8 +355,8 @@ void hknpWorld_queryPoint(Object3* apArg1, void* apArg2, void* apArg3)
 namespace ns_hknpWorld_getClosestPoints {
 struct Object;
 struct Object2;
-struct Object3;
-struct Object4;
+struct hknpWorld;
+struct hknpBroadPhase;
 
 struct Object
 {
@@ -374,18 +374,18 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-struct Object3
+struct hknpWorld
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_bodyManager_m_bodies_m_data; // +0x20
     uint8_t pad28[0x150];
-    Object4* m178; // +0x178
+    hknpBroadPhase* m_broadPhase; // +0x178
     unsigned char m180; // +0x180
     uint8_t pad181[0x50f];
     unsigned char m690; // +0x690
 };
 
-struct Object4
+struct hknpBroadPhase
 {
     virtual void vf0();
     virtual void vf1();
@@ -402,7 +402,7 @@ struct Object4
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual void* vf15(void*, void*, void*, Object3*, void*, void*);
+    virtual void* vf15(void*, void*, void*, hknpWorld*, void*, void*);
 };
 
 
@@ -411,7 +411,7 @@ void* hknpThreadSafetyCheck_acquireReadAccess(void*);
 void* hknpThreadSafetyCheck_releaseReadAccess(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hknpWorld_getClosestPoints(Object3* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void hknpWorld_getClosestPoints(hknpWorld* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -422,7 +422,7 @@ void hknpWorld_getClosestPoints(Object3* apArg1, void* apArg2, void* apArg3, voi
         result->m8 = (Object2*)&value2->m10;
     }
     hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m690);
-    apArg1->m178->vf15(apArg2, apArg3, apArg1->m20, apArg1, &apArg1->m180, apArg4);
+    apArg1->m_broadPhase->vf15(apArg2, apArg3, apArg1->m_bodyManager_m_bodies_m_data, apArg1, &apArg1->m180, apArg4);
     hknpThreadSafetyCheck_releaseReadAccess(&apArg1->m690);
     if (result->m8 < result->m18)
     {
@@ -838,7 +838,7 @@ struct LocalWalker;
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 // A sub-shape key and the number of bits it uses so far.
-struct KeyPath
+struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
     void Append(int index, int numBits)
@@ -853,7 +853,7 @@ struct KeyPath
 };
 
 // The query being run (0x38 bytes).
-struct Query
+struct hknpClosestPointsQuery
 {
     void* unk00;                // 0x00
     void* unk08;                // 0x08
@@ -865,9 +865,9 @@ struct Query
 };
 
 // The per-shape context of the query (0x60 bytes).
-struct Context
+struct hknpShapeQueryInfo
 {
-    Context(const Context& other)
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
         : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
           unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
     {
@@ -878,7 +878,7 @@ struct Context
     void* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
-    KeyPath path;     // 0x18
+    hknpShapeKeyPath path;     // 0x18
     void* unk20;                // 0x20
     void* unk28;                // 0x28
     int unk30;                  // 0x30
@@ -891,7 +891,7 @@ struct Context
 void hknpTriangleShape_setVertices(LocalChildShape*,LocalChildData*,LocalChildData*,LocalChildData*);
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void*,LocalWalker*,LocalQuery*,LocalContext*,const LocalFilter*,void*,void*,void*,bool,void*);
 
-void hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries(Walker* walker, const Query* query, const Context* context,
+void hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
                    const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
@@ -905,10 +905,10 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries(Walker* walker, co
         hknpTriangleShape_setVertices((LocalChildShape*)child, (LocalChildData*)&data, (LocalChildData*)&bounds.lower, (LocalChildData*)&bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        Context childContext(*context);
+        hknpShapeQueryInfo childContext(*context);
         childContext.path.Append(i, shape->keyBits);
 
-        Query childQuery = *query;
+        hknpClosestPointsQuery childQuery = *query;
         childQuery.shape = child;
 
         if (walker->listener)
@@ -925,15 +925,15 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries(Walker* walker, co
 // @f4 0x141520d00
 namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpWorldQueries {
 // stand-in: QueryTransform (rotation columns, then the translation)
-struct QueryTransform {
+struct hkTransformf {
     // sets this to the transform from the query space into the instance space (not bound yet)
-    void hkTransformf_setMul(const QueryTransform& a, const QueryTransform& b);
+    void hkTransformf_setMul(const hkTransformf& a, const hkTransformf& b);
 
     hkVector4f m_col[4];
 };
 
 // aTc = aTb * bTc
-inline void SetMul(QueryTransform& out, const QueryTransform& aTb, const QueryTransform& bTc)
+inline void SetMul(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const __m128 c0 = aTb.m_col[0].m_quad;
     const __m128 c1 = aTb.m_col[1].m_quad;
@@ -962,7 +962,7 @@ struct hknpShape {
 
 // stand-in: hknpShapeInstance (0x80 bytes)
 struct hknpShapeInstance {
-    QueryTransform m_transform;            // 00 (w of the first column holds flags)
+    hkTransformf m_transform;            // 00 (w of the first column holds flags)
     hkVector4f m_scale;                  // 40
     const hknpShape* m_shape;           // 50
     uint16_t m_shapeTag;                // 58
@@ -1031,7 +1031,7 @@ struct hknpShapeQueryInfo {
     hkPadSpu<const hknpShape*> m_rootShape;       // 08
     hkPadSpu<const hknpShape*> m_parentShape;     // 10
     hknpShapeKeyPath m_shapeKeyPath;    // 18
-    hkPadSpu<const QueryTransform*> m_shapeToWorld;  // 20
+    hkPadSpu<const hkTransformf*> m_shapeToWorld;  // 20
     hkPadSpu<const void*> m_shapeAabb;            // 28
     hkPadSpu<float> m_shapeConvexRadius;          // 30
     hkPadSpu<int> m_shapeIsScaled;                // 34
@@ -1072,7 +1072,7 @@ struct hknpCollisionQueryContext;
 struct hknpCollisionQueryDispatcher {
     // runs the query against a shape (not bound yet)
     void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-        const void* query, const void* queryInfo, const void* queryFilterData, const QueryTransform& queryToTarget,
+        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget,
         bool swapped, void* collector);
 };
 
@@ -1083,17 +1083,17 @@ struct hknpCollisionQueryContext {
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
 void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const QueryTransform& queryToTarget, bool swapped,
+    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
     void* collector)
 {
     const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
     for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
         const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
 
-        QueryTransform queryToInstance;
+        hkTransformf queryToInstance;
         queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
 
-        QueryTransform instanceToWorld;
+        hkTransformf instanceToWorld;
         SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
 
         const hknpShape* childShape = instance.m_shape;

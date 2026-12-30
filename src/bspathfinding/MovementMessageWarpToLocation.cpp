@@ -56,10 +56,10 @@ struct Header
     uint32_t pad0c;
 };
 
-class Member_BSPathingLocation_ctor_2
+class BSPathingLocation
 {
 public:
-    Member_BSPathingLocation_ctor_2() throw();
+    BSPathingLocation() throw();
     char pad[0x30];
 };
 
@@ -72,7 +72,7 @@ public:
     MovementMessageWarpToLocation(void* unused, const Vec3* pos) throw();
     virtual void v0();
 
-    Member_BSPathingLocation_ctor_2 member;    // 0x10
+    BSPathingLocation member;    // 0x10
     float x;                        // 0x40
     float y;
     float z;
@@ -88,25 +88,25 @@ MovementMessageWarpToLocation::MovementMessageWarpToLocation(void* unused, const
 
 // @f4 0x1425357d0
 namespace ns_MovementMessageWarpToLocation_dtor {
-struct Member10
+struct BSPathingLocation
 {
 	char data[0x8];
 };
 
-struct Object
+struct MovementMessageWarpToLocation
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
+	BSPathingLocation Location;
 };
 extern void* MovementMessageWarpToLocation_vftable[];
 void BSPathingLocation_dtor(void* apThis);
-void MovementMessage_dtor(Object* apThis);
+void MovementMessage_dtor(MovementMessageWarpToLocation* apThis);
 
-void MovementMessageWarpToLocation_dtor(Object* apThis)
+void MovementMessageWarpToLocation_dtor(MovementMessageWarpToLocation* apThis)
 {
 	apThis->pVtable = MovementMessageWarpToLocation_vftable;
-	BSPathingLocation_dtor(&apThis->k10);
+	BSPathingLocation_dtor(&apThis->Location);
 	MovementMessage_dtor(apThis);
 }
 }   // namespace ns_MovementMessageWarpToLocation_dtor

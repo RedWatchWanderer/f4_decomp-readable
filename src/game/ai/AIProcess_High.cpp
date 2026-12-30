@@ -107,28 +107,28 @@ void AIProcessUtils_UpdateGreetingIdleChatterTickets()
 
 // @f4 0x140e34b00
 namespace ns_AIProcess_dtor {
-struct Object;
-struct Object2;
+struct AIProcess;
+struct HighProcessData;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct AIProcess
 {
-    void* m0;
-    void* m8;
-    Object2* m10;
+    void* pMiddleLow;
+    void* pMiddleHigh;
+    HighProcessData* pHigh;
     unsigned char m18;
     uint8_t pad19[0x3f];
-    void* m58;
+    void* pCachedValues;
     uint8_t pad60[0x8];
     unsigned char m68;
     uint8_t pad69[0xf];
-    void* m78;
-    Object3* m80;
+    void* GenericLocationsList_m_item;
+    Object3* GenericLocationsList_m_pkNext;
 };
 
-struct Object2
+struct HighProcessData
 {
     uint8_t pad0[0x308];
     unsigned char m308;
@@ -147,10 +147,10 @@ void ActorPackage_dtor(void*);
 void ActorPackage_NullOut(void*);
 void BSSimpleList_ObjectstoAcquire_dtor(void*);
 void AIProcess_ClearData(void*);
-void MiddleHighUtil_ClearReservation(Object*, void*);
+void MiddleHighUtil_ClearReservation(AIProcess*, void*);
 void ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(void*, bool);
 void HighProcessData_dtor(void*);
-void AIProcess_RemoveAllQueuedItems(Object*);
+void AIProcess_RemoveAllQueuedItems(AIProcess*);
 void MiddleHighProcessData_dtor(void*);
 void CachedValues_dtor(void*);
 void MemoryManager_Deallocate(void*, void*, int);
@@ -165,61 +165,61 @@ static inline void free_memory(void* ptr)
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void AIProcess_dtor(Object* apArg1)
+void AIProcess_dtor(AIProcess* apArg1)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->pHigh != 0)
     {
-        ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(&apArg1->m10->m308, true);
-        void* highData = apArg1->m10;
+        ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(&apArg1->pHigh->m308, true);
+        void* highData = apArg1->pHigh;
         if (highData != 0)
         {
             HighProcessData_dtor(highData);
             free_memory(highData);
         }
     }
-    if (apArg1->m8 != 0)
+    if (apArg1->pMiddleHigh != 0)
     {
-        MiddleHighUtil_ClearReservation(apArg1, apArg1->m8);
+        MiddleHighUtil_ClearReservation(apArg1, apArg1->pMiddleHigh);
         AIProcess_RemoveAllQueuedItems(apArg1);
-        void* middleData = apArg1->m8;
+        void* middleData = apArg1->pMiddleHigh;
         if (middleData != 0)
         {
             MiddleHighProcessData_dtor(middleData);
             free_memory(middleData);
         }
     }
-    void* baseData = apArg1->m0;
+    void* baseData = apArg1->pMiddleLow;
     if (baseData != 0)
     {
         free_memory(baseData);
     }
     ActorPackage_NullOut(&apArg1->m18);
     AIProcess_ClearData(apArg1);
-    void* cached = apArg1->m58;
+    void* cached = apArg1->pCachedValues;
     if (cached != 0)
     {
         CachedValues_dtor(cached);
         free_memory(cached);
-        (&apArg1->m58)[0] = 0;
+        (&apArg1->pCachedValues)[0] = 0;
     }
-    if (apArg1->m80 != 0)
+    if (apArg1->GenericLocationsList_m_pkNext != 0)
     {
         void* next;
         do
         {
-            Object3* node = apArg1->m80;
+            Object3* node = apArg1->GenericLocationsList_m_pkNext;
             next = node->m8;
             (&node->m8)[0] = 0;
-            void* listNode = apArg1->m80;
+            void* listNode = apArg1->GenericLocationsList_m_pkNext;
             if (listNode != 0)
             {
                 BSSimpleList_TESObjectREFR_dtor(listNode);
                 free_memory(listNode);
             }
-            (&apArg1->m80)[0] = (Object3*)next;
+            (&apArg1->GenericLocationsList_m_pkNext)[0] = (Object3*)next;
         } while (next != 0);
     }
-    (&apArg1->m78)[0] = 0;
+    (&apArg1->GenericLocationsList_m_item)[0] = 0;
     BSSimpleList_ObjectstoAcquire_dtor(&apArg1->m68);
     ActorPackage_dtor(&apArg1->m18);
 }
@@ -233,65 +233,65 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct Counter {
-    Counter() : value(0) {}
+struct MiddleLowProcessData {
+    MiddleLowProcessData() : value(0) {}
 
     uint32_t value;
 };
 
-struct Part1 {
+struct MiddleHighProcessData {
     uint8_t unk00[0x4c0];
 };
 
-struct Part2 {
+struct HighProcessData {
     uint8_t unk00[0x5a0];
 };
 
-struct Part3 {
+struct CachedValues {
     uint8_t unk00[0x60];
 };
 
 // Lazily created sub-objects.
-struct Holder {
-    Counter* counter;     // 0x00
-    Part1* part1;         // 0x08
-    Part2* part2;         // 0x10
+struct AIProcess {
+    MiddleLowProcessData* pMiddleLow;     // 0x00
+    MiddleHighProcessData* pMiddleHigh;         // 0x08
+    HighProcessData* pHigh;         // 0x10
     uint8_t unk18[0x40];
-    Part3* part3;         // 0x58
+    CachedValues* pCachedValues;         // 0x58
     uint8_t unk60[0x7f];
-    uint8_t ready;                  // 0xdf
+    uint8_t ucProcessLevel;                  // 0xdf
 };
 
-Part1* MiddleHighProcessData_ctor(void* memory);
-Part2* HighProcessData_ctor(void* memory);
-Part3* CachedValues_ctor(void* memory);
+MiddleHighProcessData* MiddleHighProcessData_ctor(void* memory);
+HighProcessData* HighProcessData_ctor(void* memory);
+CachedValues* CachedValues_ctor(void* memory);
 
-void AIProcess_MoveToHigh(Holder* holder)
+void AIProcess_MoveToHigh(AIProcess* holder)
 {
-    holder->ready = 0;
-    if (holder->counter == 0) {
+    holder->ucProcessLevel = 0;
+    if (holder->pMiddleLow == 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 4, 0, false);
-        holder->counter = memory ? new (memory) Counter : 0;
+        holder->pMiddleLow = memory ? new (memory) MiddleLowProcessData : 0;
     }
-    if (holder->part1 == 0) {
+    if (holder->pMiddleHigh == 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x4c0, 0, false);
-        holder->part1 = memory ? MiddleHighProcessData_ctor(memory) : 0;
+        holder->pMiddleHigh = memory ? MiddleHighProcessData_ctor(memory) : 0;
     }
-    if (holder->part2 == 0) {
+    if (holder->pHigh == 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x5a0, 0, false);
-        holder->part2 = memory ? HighProcessData_ctor(memory) : 0;
+        holder->pHigh = memory ? HighProcessData_ctor(memory) : 0;
     }
-    if (holder->part3 == 0) {
+    if (holder->pCachedValues == 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
-        holder->part3 = memory ? CachedValues_ctor(memory) : 0;
+        holder->pCachedValues = memory ? CachedValues_ctor(memory) : 0;
     }
 }
 }   // namespace ns_AIProcess_MoveToHigh
@@ -304,72 +304,72 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct Counter {
-    Counter() : value(0) {}
+struct MiddleLowProcessData {
+    MiddleLowProcessData() : value(0) {}
 
     uint32_t value;
 };
 
-struct Part1 {
+struct MiddleHighProcessData {
     uint8_t unk00[0x4c0];
 };
 
-struct Part2 {
+struct HighProcessData {
     uint8_t unk00[0x5a0];
 };
 
-struct Part3 {
+struct CachedValues {
     uint8_t unk00[0x60];
 };
 
 // Lazily created sub-objects.
-struct Holder {
-    Counter* counter;     // 0x00
-    Part1* part1;         // 0x08
-    Part2* part2;         // 0x10
+struct AIProcess {
+    MiddleLowProcessData* pMiddleLow;     // 0x00
+    MiddleHighProcessData* pMiddleHigh;         // 0x08
+    HighProcessData* pHigh;         // 0x10
     uint8_t unk18[0x40];
-    Part3* part3;         // 0x58
+    CachedValues* pCachedValues;         // 0x58
     uint8_t unk60[0x7f];
-    uint8_t ready;                  // 0xdf
+    uint8_t ucProcessLevel;                  // 0xdf
 };
 
-void HighProcessData_dtor(Part2* part);
-void MiddleHighProcessData_dtor(Part1* part);
-void CachedValues_dtor(Part3* part);
+void HighProcessData_dtor(HighProcessData* part);
+void MiddleHighProcessData_dtor(MiddleHighProcessData* part);
+void CachedValues_dtor(CachedValues* part);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void AIProcess_MoveToMiddleLow(Holder* holder)
+void AIProcess_MoveToMiddleLow(AIProcess* holder)
 {
-    Part2* part2 = holder->part2;
-    holder->ready = 2;
+    HighProcessData* part2 = holder->pHigh;
+    holder->ucProcessLevel = 2;
     if (part2) {
         HighProcessData_dtor(part2);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, part2, false);
-        holder->part2 = 0;
+        holder->pHigh = 0;
     }
-    Part1* part1 = holder->part1;
+    MiddleHighProcessData* part1 = holder->pMiddleHigh;
     if (part1) {
         MiddleHighProcessData_dtor(part1);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, part1, false);
-        Part3* part3 = holder->part3;
-        holder->part1 = 0;
+        CachedValues* part3 = holder->pCachedValues;
+        holder->pMiddleHigh = 0;
         if (part3) {
             CachedValues_dtor(part3);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, part3, false);
         }
-        holder->part3 = 0;
+        holder->pCachedValues = 0;
     }
-    if (holder->counter == 0) {
+    if (holder->pMiddleLow == 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 4, 0, false);
-        holder->counter = memory ? new (memory) Counter : 0;
+        holder->pMiddleLow = memory ? new (memory) MiddleLowProcessData : 0;
     }
 }
 }   // namespace ns_AIProcess_MoveToMiddleLow
@@ -462,12 +462,12 @@ void AIProcess_MoveToLow(AIProcess *process)
 
 // @f4 0x140e35270
 namespace ns_AIProcess_SetActivateReady {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetActivateReady(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x57c] = v; }
+void AIProcess_SetActivateReady(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x57c] = v; }
 }   // namespace ns_AIProcess_SetActivateReady
 
 // @f4 0x140e35290
@@ -488,21 +488,21 @@ struct Member {
 };
 
 // The part's member at +0x20.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x20];
     Member member;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     Member* AIProcess_GetReplayDelayArray() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_GetReplayDelayArray() const
+Member* AIProcess::AIProcess_GetReplayDelayArray() const
 {
     return part ? &part->member : 0;
 }
@@ -535,21 +535,21 @@ struct Member {
 };
 
 // The part's value at +0x571.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x571];
     bool flag;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     bool AIProcess_GetPickNewIdle() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_GetPickNewIdle() const
+bool AIProcess::AIProcess_GetPickNewIdle() const
 {
     return part ? part->flag : false;
 }
@@ -585,21 +585,21 @@ struct Member {
 };
 
 // The part's value at +0x59c.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x59c];
     bool flag;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     bool AIProcess_GetDonotInterruptAnimation() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_GetDonotInterruptAnimation() const
+bool AIProcess::AIProcess_GetDonotInterruptAnimation() const
 {
     return part ? part->flag : false;
 }
@@ -613,21 +613,21 @@ struct Member {
 };
 
 // The part's value at +0x59d.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x59d];
     bool flag;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     bool AIProcess_IsQueueDialogueInterrupt() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_IsQueueDialogueInterrupt() const
+bool AIProcess::AIProcess_IsQueueDialogueInterrupt() const
 {
     return part ? part->flag : false;
 }
@@ -635,22 +635,22 @@ bool Owner::AIProcess_IsQueueDialogueInterrupt() const
 
 // @f4 0x140e35e10
 namespace ns_AIProcess_QueueDialogueInterrupt {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_QueueDialogueInterrupt(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x59d] = v; }
+void AIProcess_QueueDialogueInterrupt(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x59d] = v; }
 }   // namespace ns_AIProcess_QueueDialogueInterrupt
 
 // @f4 0x140e35e30
 namespace ns_AIProcess_SetSkipVoiceEndIdleStop {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetSkipVoiceEndIdleStop(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x572] = v; }
+void AIProcess_SetSkipVoiceEndIdleStop(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x572] = v; }
 }   // namespace ns_AIProcess_SetSkipVoiceEndIdleStop
 
 // @f4 0x140e35e50
@@ -661,21 +661,21 @@ struct Member {
 };
 
 // The part's value at +0x572.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x572];
     bool flag;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     bool AIProcess_GetSkipVoiceEndIdleStop() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_GetSkipVoiceEndIdleStop() const
+bool AIProcess::AIProcess_GetSkipVoiceEndIdleStop() const
 {
     return part ? part->flag : false;
 }
@@ -684,45 +684,45 @@ bool Owner::AIProcess_GetSkipVoiceEndIdleStop() const
 // @f4 0x140e35e70
 namespace ns_AIProcess_SetLastCrippledValue {
 // The part's setting at +0x458.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x458];
     void* setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_SetLastCrippledValue(void* value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetLastCrippledValue(void* value)
+void AIProcess::AIProcess_SetLastCrippledValue(void* value)
 {
-    if (part)
-        part->setting = value;
+    if (pHigh)
+        pHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetLastCrippledValue
 
 // @f4 0x140e35e90
 namespace ns_AIProcess_GetLastCrippledValue {
 // The part's value at +0x458.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x458];
     void* value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     void* AIProcess_GetLastCrippledValue() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetLastCrippledValue() const
+void* AIProcess::AIProcess_GetLastCrippledValue() const
 {
     return part ? part->value : 0;
 }
@@ -732,32 +732,32 @@ void* Owner::AIProcess_GetLastCrippledValue() const
 namespace ns_AIProcess_SetReturnFaceTimer {
 // AIProcess_SetReturnFaceTimer: sets the float at +0x544 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -767,8 +767,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -782,10 +782,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -802,7 +802,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -814,29 +814,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -847,7 +847,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -861,62 +861,62 @@ struct Inner {
     uint64_t unk3E8;  // 3E8
     uint64_t unk3F0;  // 3F0
     uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
+    uint64_t pLastGreeting;  // 400
+    uint64_t pNextGreeting;  // 408
+    uint64_t pIdleToPlay;  // 410
+    uint64_t pTalkIdle;  // 418
+    uint64_t LoadingDynamicIdleFilename;  // 420
     uint64_t unk428;  // 428
-    uint64_t unk430;  // 430
-    uint64_t unk438;  // 438
+    uint64_t pCommandPackage;  // 430
+    uint64_t pGreetTopic;  // 438
     uint64_t unk440;  // 440
-    uint64_t unk448;  // 448
+    uint64_t hFaceGenGeomHandle;  // 448
     uint64_t unk450;  // 450
-    uint64_t unk458;  // 458
+    uint64_t pLastCrippleValue;  // 458
     uint64_t unk460;  // 460
-    uint64_t unk468;  // 468
+    uint64_t spHealthBarNode;  // 468
     uint64_t unk470;  // 470
     uint64_t unk478;  // 478
-    uint64_t unk480;  // 480
+    uint64_t pLeveledSpellList;  // 480
     uint64_t unk488;  // 488
     uint64_t unk490;  // 490
     uint64_t unk498;  // 498
-    uint64_t unk4A0;  // 4A0
+    uint64_t hLipSynchAnim;  // 4A0
     uint64_t unk4A8;  // 4A8
     uint64_t unk4B0;  // 4B0
-    uint64_t unk4B8;  // 4B8
-    uint64_t unk4C0;  // 4C0
-    uint64_t unk4C8;  // 4C8
-    uint64_t unk4D0;  // 4D0
+    uint64_t pActorsGeneratedDetectionEvent;  // 4B8
+    uint64_t spDetectionListener;  // 4C0
+    uint64_t UpdateDetectionTimer;  // 4C8
+    uint64_t spRequest;  // 4D0
     uint64_t unk4D8;  // 4D8
-    uint64_t unk4E0;  // 4E0
+    uint64_t QueuedActionA_ExtendedBuffer_Core_Buffer;  // 4E0
     uint64_t unk4E8;  // 4E8
-    uint64_t unk4F0;  // 4F0
+    uint64_t QueuedAdjustmentA_pBuffer;  // 4F0
     uint64_t unk4F8;  // 4F8
     uint64_t unk500;  // 500
-    uint64_t unk508;  // 508
+    uint64_t LastQueuedAdjustmentA_pBuffer;  // 508
     uint64_t unk510;  // 510
     uint64_t unk518;  // 518
     uint64_t unk520;  // 520
     uint64_t unk528;  // 528
     uint64_t unk530;  // 530
     uint64_t unk538;  // 538
-    uint32_t unk540;  // 540
+    uint32_t fHitReactionTimer;  // 540
     float    value;  // 544
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetReturnFaceTimer(float a_value);
 };
 
-void Object::AIProcess_SetReturnFaceTimer(float a_value)
+void AIProcess::AIProcess_SetReturnFaceTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetReturnFaceTimer
@@ -933,34 +933,34 @@ float ReadOptionalFloatAt10Offset544(const float* const* pointers) {
 
 // @f4 0x140e35ef0
 namespace ns_AIProcess_UpdateHoldFaceTimer {
-struct TimerOwner;
+struct AIProcess;
 
-struct TimedActor {
+struct HighProcessData {
     uint8_t unk000[0x544];
-    float remainingTime;
+    float fHoldFaceTimer;
 };
 
-struct TimerOwner {
+struct AIProcess {
     uint8_t unk00[0x10];
-    TimedActor* actor;
+    HighProcessData* pHigh;
 };
 
 extern float appTimer_fDelta;
 
 void Actor_SetFaceToArchetypeExpression(void* target);
 
-void AIProcess_UpdateHoldFaceTimer(TimerOwner* owner, void* target)
+void AIProcess_UpdateHoldFaceTimer(AIProcess* owner, void* target)
 {
     if (target == 0)
         return;
 
-    if (owner->actor != 0 && owner->actor->remainingTime > 0.0f)
+    if (owner->pHigh != 0 && owner->pHigh->fHoldFaceTimer > 0.0f)
     {
-        owner->actor->remainingTime -= appTimer_fDelta;
-        if (0.0f >= owner->actor->remainingTime)
+        owner->pHigh->fHoldFaceTimer -= appTimer_fDelta;
+        if (0.0f >= owner->pHigh->fHoldFaceTimer)
         {
             Actor_SetFaceToArchetypeExpression(target);
-            owner->actor->remainingTime = 0.0f;
+            owner->pHigh->fHoldFaceTimer = 0.0f;
         }
     }
 }
@@ -970,33 +970,33 @@ void AIProcess_UpdateHoldFaceTimer(TimerOwner* owner, void* target)
 namespace ns_AIProcess_SetTryTalkTimer {
 // Sets the float at +0x548 of the object at +0x10, when there is one.
 
-struct Target
+struct HighProcessData
 {
-	uint64_t unk000;  // 000
-	uint64_t unk008;  // 008
-	uint64_t unk010;  // 010
+	uint64_t NonMorphChannelsInstance;  // 000
+	uint64_t GunState_CollisionRequest;  // 008
+	uint64_t GunState_UpdateTimer;  // 010
 	uint64_t unk018;  // 018
 	uint64_t unk020;  // 020
-	uint64_t unk028;  // 028
+	uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 028
 	uint64_t unk030;  // 030
 	uint64_t unk038;  // 038
 	uint64_t unk040;  // 040
-	uint64_t unk048;  // 048
+	uint64_t pCurrentShout;  // 048
 	uint64_t unk050;  // 050
 	uint64_t unk058;  // 058
 	uint64_t unk060;  // 060
 	uint64_t unk068;  // 068
-	uint64_t unk070;  // 070
-	uint64_t unk078;  // 078
+	uint64_t pSandBoxLocation;  // 070
+	uint64_t LastSpokenToArray_pBuffer;  // 078
 	uint64_t unk080;  // 080
 	uint64_t unk088;  // 088
 	uint64_t unk090;  // 090
 	uint64_t unk098;  // 098
 	uint64_t unk0A0;  // 0A0
 	uint64_t unk0A8;  // 0A8
-	uint64_t unk0B0;  // 0B0
+	uint64_t AnimSequencer_ActionsM_pTerminator;  // 0B0
 	uint64_t unk0B8;  // 0B8
-	uint64_t unk0C0;  // 0C0
+	uint64_t AnimSequencer_ActionsM_pTable;  // 0C0
 	uint64_t unk0C8;  // 0C8
 	uint64_t unk0D0;  // 0D0
 	uint64_t unk0D8;  // 0D8
@@ -1006,8 +1006,8 @@ struct Target
 	uint64_t unk0F8;  // 0F8
 	uint64_t unk100;  // 100
 	uint64_t unk108;  // 108
-	uint64_t unk110;  // 110
-	uint64_t unk118;  // 118
+	uint64_t PathingIdleSelectionEnums_FromState;  // 110
+	uint64_t PathingIdleSelectionEnums_ToState;  // 118
 	uint64_t unk120;  // 120
 	uint64_t unk128;  // 128
 	uint64_t unk130;  // 130
@@ -1021,10 +1021,10 @@ struct Target
 	uint64_t unk170;  // 170
 	uint64_t unk178;  // 178
 	uint64_t unk180;  // 180
-	uint64_t unk188;  // 188
+	uint64_t MyReanimateData_pReanimateSpell;  // 188
 	uint64_t unk190;  // 190
 	uint64_t unk198;  // 198
-	uint64_t unk1A0;  // 1A0
+	uint64_t CurrentMovementType_TypeName;  // 1A0
 	uint64_t unk1A8;  // 1A8
 	uint64_t unk1B0;  // 1B0
 	uint64_t unk1B8;  // 1B8
@@ -1041,7 +1041,7 @@ struct Target
 	uint64_t unk210;  // 210
 	uint64_t unk218;  // 218
 	uint64_t unk220;  // 220
-	uint64_t unk228;  // 228
+	uint64_t pTeleportFadeRef;  // 228
 	uint64_t unk230;  // 230
 	uint64_t unk238;  // 238
 	uint64_t unk240;  // 240
@@ -1053,29 +1053,29 @@ struct Target
 	uint64_t unk270;  // 270
 	uint64_t unk278;  // 278
 	uint64_t unk280;  // 280
-	uint64_t unk288;  // 288
-	uint64_t unk290;  // 290
-	uint64_t unk298;  // 298
+	uint64_t CachedPathingLocation_pNavMesh;  // 288
+	uint64_t CachedPathingLocation_pNavMeshes;  // 290
+	uint64_t CachedPathingLocation_spCell;  // 298
 	uint64_t unk2A0;  // 2A0
-	uint64_t unk2A8;  // 2A8
-	uint64_t unk2B0;  // 2B0
+	uint64_t pCachedPathingLocationNavmesh;  // 2A8
+	uint64_t CachedPathingLocationLock;  // 2B0
 	uint64_t unk2B8;  // 2B8
 	uint64_t unk2C0;  // 2C0
 	uint64_t unk2C8;  // 2C8
-	uint64_t unk2D0;  // 2D0
+	uint64_t pAvoidAreas;  // 2D0
 	uint64_t unk2D8;  // 2D8
-	uint64_t unk2E0;  // 2E0
-	uint64_t unk2E8;  // 2E8
+	uint64_t strVoiceSubtitle;  // 2E0
+	uint64_t KnowledgeArray_pBuffer;  // 2E8
 	uint64_t unk2F0;  // 2F0
 	uint64_t unk2F8;  // 2F8
-	uint64_t unk300;  // 300
-	uint64_t unk308;  // 308
+	uint64_t KnowledgeLock;  // 300
+	uint64_t QueueofGreetingsArray_pBuffer;  // 308
 	uint64_t unk310;  // 310
 	uint64_t unk318;  // 318
-	uint64_t unk320;  // 320
+	uint64_t spAttackData;  // 320
 	uint64_t unk328;  // 328
 	uint64_t unk330;  // 330
-	uint64_t unk338;  // 338
+	uint64_t pOutputModel;  // 338
 	uint64_t unk340;  // 340
 	uint64_t unk348;  // 348
 	uint64_t unk350;  // 350
@@ -1086,7 +1086,7 @@ struct Target
 	uint64_t unk378;  // 378
 	uint64_t unk380;  // 380
 	uint64_t unk388;  // 388
-	uint64_t unk390;  // 390
+	uint64_t pNode;  // 390
 	uint64_t unk398;  // 398
 	uint64_t unk3A0;  // 3A0
 	uint64_t unk3A8;  // 3A8
@@ -1100,40 +1100,40 @@ struct Target
 	uint64_t unk3E8;  // 3E8
 	uint64_t unk3F0;  // 3F0
 	uint64_t unk3F8;  // 3F8
-	uint64_t unk400;  // 400
-	uint64_t unk408;  // 408
-	uint64_t unk410;  // 410
-	uint64_t unk418;  // 418
-	uint64_t unk420;  // 420
+	uint64_t pLastGreeting;  // 400
+	uint64_t pNextGreeting;  // 408
+	uint64_t pIdleToPlay;  // 410
+	uint64_t pTalkIdle;  // 418
+	uint64_t LoadingDynamicIdleFilename;  // 420
 	uint64_t unk428;  // 428
-	uint64_t unk430;  // 430
-	uint64_t unk438;  // 438
+	uint64_t pCommandPackage;  // 430
+	uint64_t pGreetTopic;  // 438
 	uint64_t unk440;  // 440
-	uint64_t unk448;  // 448
+	uint64_t hFaceGenGeomHandle;  // 448
 	uint64_t unk450;  // 450
-	uint64_t unk458;  // 458
+	uint64_t pLastCrippleValue;  // 458
 	uint64_t unk460;  // 460
-	uint64_t unk468;  // 468
+	uint64_t spHealthBarNode;  // 468
 	uint64_t unk470;  // 470
 	uint64_t unk478;  // 478
-	uint64_t unk480;  // 480
+	uint64_t pLeveledSpellList;  // 480
 	uint64_t unk488;  // 488
 	uint64_t unk490;  // 490
 	uint64_t unk498;  // 498
-	uint64_t unk4A0;  // 4A0
+	uint64_t hLipSynchAnim;  // 4A0
 	uint64_t unk4A8;  // 4A8
 	uint64_t unk4B0;  // 4B0
-	uint64_t unk4B8;  // 4B8
-	uint64_t unk4C0;  // 4C0
-	uint64_t unk4C8;  // 4C8
-	uint64_t unk4D0;  // 4D0
+	uint64_t pActorsGeneratedDetectionEvent;  // 4B8
+	uint64_t spDetectionListener;  // 4C0
+	uint64_t UpdateDetectionTimer;  // 4C8
+	uint64_t spRequest;  // 4D0
 	uint64_t unk4D8;  // 4D8
-	uint64_t unk4E0;  // 4E0
+	uint64_t QueuedActionA_ExtendedBuffer_Core_Buffer;  // 4E0
 	uint64_t unk4E8;  // 4E8
-	uint64_t unk4F0;  // 4F0
+	uint64_t QueuedAdjustmentA_pBuffer;  // 4F0
 	uint64_t unk4F8;  // 4F8
 	uint64_t unk500;  // 500
-	uint64_t unk508;  // 508
+	uint64_t LastQueuedAdjustmentA_pBuffer;  // 508
 	uint64_t unk510;  // 510
 	uint64_t unk518;  // 518
 	uint64_t unk520;  // 520
@@ -1144,19 +1144,19 @@ struct Target
 	float value;  // 548
 };
 
-struct Holder
+struct AIProcess
 {
 	void AIProcess_SetTryTalkTimer(float a_value);
 
-	uint64_t unk00;   // 00
-	uint64_t unk08;   // 08
-	Target* target;   // 10
+	uint64_t pMiddleLow;   // 00
+	uint64_t pMiddleHigh;   // 08
+	HighProcessData* pHigh;   // 10
 };
 
-void Holder::AIProcess_SetTryTalkTimer(float a_value)
+void AIProcess::AIProcess_SetTryTalkTimer(float a_value)
 {
-	if (target)
-		target->value = a_value;
+	if (pHigh)
+		pHigh->value = a_value;
 }
 }   // namespace ns_AIProcess_SetTryTalkTimer
 
@@ -1168,21 +1168,21 @@ struct Member {
 };
 
 // The part's value at +0x548.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x548];
     float value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     float AIProcess_GetTryTalkTimer() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::AIProcess_GetTryTalkTimer() const
+float AIProcess::AIProcess_GetTryTalkTimer() const
 {
     return part ? part->value : -1.0f;
 }
@@ -1263,22 +1263,22 @@ extern "C" uint64_t AIProcess_GetLastSeenLocation(TargetStruct* self)
 
 // @f4 0x140e368f0
 namespace ns_AIProcess_SetDoingSayTo {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetDoingSayTo(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x584] = v; }
+void AIProcess_SetDoingSayTo(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x584] = v; }
 }   // namespace ns_AIProcess_SetDoingSayTo
 
 // @f4 0x140e374c0
 namespace ns_AIProcess_CallVampireFeedAttack {
-struct Object;
+struct AIProcess;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0xbc];
     unsigned char mbc; // +0xbc
@@ -1309,7 +1309,7 @@ void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitiv
 void* Actor_Kill(void*, void*, float, unsigned char, unsigned char);
 void* SandmanKill_NotifyOfSandmanKill();
 
-void AIProcess_CallVampireFeedAttack(Object* apArg1, void* apArg2)
+void AIProcess_CallVampireFeedAttack(AIProcess* apArg1, void* apArg2)
 {
     Object2* tmp;
     tmp = 0;
@@ -1608,24 +1608,24 @@ void* LinkHolder::AIProcess_GetSandboxLocation() const
 // @f4 0x140e37870
 namespace ns_AIProcess_SetSandboxLocation {
 // The part's setting at +0x70.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x70];
     void* setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_SetSandboxLocation(void* value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetSandboxLocation(void* value)
+void AIProcess::AIProcess_SetSandboxLocation(void* value)
 {
-    if (part)
-        part->setting = value;
+    if (pHigh)
+        pHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetSandboxLocation
 
@@ -1643,32 +1643,32 @@ float ReadOptionalFloatAt10Offset384(const float* const* pointers) {
 namespace ns_AIProcess_SetSocialTalkTimer {
 // AIProcess_SetSocialTalkTimer: sets the float at +0x384 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -1678,8 +1678,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -1693,10 +1693,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -1713,7 +1713,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -1725,29 +1725,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -1756,22 +1756,22 @@ struct Inner {
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
     uint64_t unk378;  // 378
-    uint32_t unk380;  // 380
+    uint32_t fProcedureEvalTimer;  // 380
     float    value;  // 384
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetSocialTalkTimer(float a_value);
 };
 
-void Object::AIProcess_SetSocialTalkTimer(float a_value)
+void AIProcess::AIProcess_SetSocialTalkTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetSocialTalkTimer
@@ -1788,68 +1788,68 @@ bool HasOptionalByteAt10Offset573(const uint8_t* const* fields) {
 
 // @f4 0x140e378f0
 namespace ns_AIProcess_SetDetectAlert {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetDetectAlert(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x573] = v; }
+void AIProcess_SetDetectAlert(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x573] = v; }
 }   // namespace ns_AIProcess_SetDetectAlert
 
 // @f4 0x140e37910
 namespace ns_AIProcess_SetFistsDrawn {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetFistsDrawn(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x58b] = v; }
+void AIProcess_SetFistsDrawn(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x58b] = v; }
 }   // namespace ns_AIProcess_SetFistsDrawn
 
 // @f4 0x140e37e80
 namespace ns_AIProcess_ResetSearchChatterTimer {
 // The part's setting at +0x36c.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x36c];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_ResetSearchChatterTimer();
 };
 
 // Sets the part's setting to 2139095039, if there is a part.
-void Owner::AIProcess_ResetSearchChatterTimer()
+void AIProcess::AIProcess_ResetSearchChatterTimer()
 {
-    if (part)
-        part->setting = 2139095039;
+    if (pHigh)
+        pHigh->setting = 2139095039;
 }
 }   // namespace ns_AIProcess_ResetSearchChatterTimer
 
 // @f4 0x140e37ea0
 namespace ns_AIProcess_GetActorsDetectionEvent {
-struct LinkedData
+struct HighProcessData
 {
     uint8_t unk000[0x4b8];
-    void* target;  // 0x4b8
+    void* pActorsGeneratedDetectionEvent;  // 0x4b8
 };
 
-struct DataHolder
+struct AIProcess
 {
-    void* unk00;
-    void* unk08;
-    LinkedData* data;  // 0x10
+    void* pMiddleLow;
+    void* pMiddleHigh;
+    HighProcessData* pHigh;  // 0x10
 };
 
 // Returns the target of the holder's data, or null when there is no data.
-void* AIProcess_GetActorsDetectionEvent(const DataHolder* holder)
+void* AIProcess_GetActorsDetectionEvent(const AIProcess* holder)
 {
-    LinkedData* data = holder->data;
-    return data ? data->target : 0;
+    HighProcessData* data = holder->pHigh;
+    return data ? data->pActorsGeneratedDetectionEvent : 0;
 }
 }   // namespace ns_AIProcess_GetActorsDetectionEvent
 
@@ -1860,14 +1860,14 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[0x10];
-    uint8_t* unk10;
+    uint8_t* pHigh;
 };
 
-extern "C" void AIProcess_RemoveDetectionEvent(Cls* self)
+extern "C" void AIProcess_RemoveDetectionEvent(AIProcess* self)
 {
-    uint8_t* rax = self->unk10;
+    uint8_t* rax = self->pHigh;
     if (rax == nullptr) {
         return;
     }
@@ -1894,10 +1894,10 @@ struct FadeNode
     float fadeValue;
 };
 
-struct ActorOwner
+struct AIProcess
 {
     char pad00[0x10];
-    void* unk10;
+    void* pHigh;
 };
 
 // src: RTTI
@@ -1907,11 +1907,11 @@ struct Actor
     FadeNode* fadeNode;
 };
 
-void AIProcess_RemoveDetectionEvent(ActorOwner* owner);
+void AIProcess_RemoveDetectionEvent(AIProcess* owner);
 
-void AIProcess_CheckForExpiredDetectionEvent(ActorOwner* owner)
+void AIProcess_CheckForExpiredDetectionEvent(AIProcess* owner)
 {
-    Actor* actor = (Actor*)owner->unk10;
+    Actor* actor = (Actor*)owner->pHigh;
     if (actor == NULL)
         return;
     FadeNode* fadeNode = actor->fadeNode;
@@ -1926,24 +1926,24 @@ void AIProcess_CheckForExpiredDetectionEvent(ActorOwner* owner)
 // @f4 0x140e380b0
 namespace ns_AIProcess_ResetDelayTimer {
 // The part's setting at +0x398.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x398];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_ResetDelayTimer();
 };
 
 // Sets the part's setting to 0, if there is a part.
-void Owner::AIProcess_ResetDelayTimer()
+void AIProcess::AIProcess_ResetDelayTimer()
 {
-    if (part)
-        part->setting = 0;
+    if (pHigh)
+        pHigh->setting = 0;
 }
 }   // namespace ns_AIProcess_ResetDelayTimer
 
@@ -2090,20 +2090,20 @@ void AIProcess_SetPreloadedInitialSubgraphs(int64_t self,uint64_t arActorC,int64
 
 // @f4 0x140e384c0
 namespace ns_AIProcess_LoadInitialSubGraphs {
-struct Object;
-struct Arg1;
+struct AIProcess;
+struct Actor;
 struct Local8;
 
-struct Object
+struct AIProcess
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pMiddleHigh;
 };
 
-struct Arg1
+struct Actor
 {
 	char pad00[0xb8];
-	unsigned __int64 ub8;
+	unsigned __int64 pParentCell;
 };
 
 struct Local8
@@ -2114,15 +2114,15 @@ struct Local8
 
 extern unsigned __int64 tes_2;
 unsigned int TES_GetCellPriority(unsigned __int64, unsigned __int64, unsigned int);
-unsigned char LoadInitialSubgraphsHelper(Arg1*, unsigned __int64, void*, unsigned __int64);
+unsigned char LoadInitialSubgraphsHelper(Actor*, unsigned __int64, void*, unsigned __int64);
 
-unsigned char AIProcess_LoadInitialSubGraphs(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+unsigned char AIProcess_LoadInitialSubGraphs(AIProcess* apThis, Actor* apArg1, unsigned __int64 auiArg2)
 {
 	Local8 kLocal8;
-	if (apThis->u8)
+	if (apThis->pMiddleHigh)
 	{
-	unsigned int cellPriority = TES_GetCellPriority(tes_2, apArg1->ub8, 0);
-	unsigned __int64 v0 = apThis->u8;
+	unsigned int cellPriority = TES_GetCellPriority(tes_2, apArg1->pParentCell, 0);
+	unsigned __int64 v0 = apThis->pMiddleHigh;
 	kLocal8.u0 = (unsigned int)cellPriority;
 	unsigned char r1 = LoadInitialSubgraphsHelper(apArg1, auiArg2, &kLocal8, v0);
 	return (unsigned char)r1;
@@ -2133,20 +2133,20 @@ unsigned char AIProcess_LoadInitialSubGraphs(Object* apThis, Arg1* apArg1, unsig
 
 // @f4 0x140e386a0
 namespace ns_AIProcess_AreInitialSubGraphsLoaded {
-struct Object;
-struct Object2;
+struct AIProcess;
+struct MiddleHighProcessData;
 struct Object3;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    MiddleHighProcessData* pMiddleHigh; // +0x8
 };
 
-struct Object2
+struct MiddleHighProcessData
 {
     uint8_t pad0[0x2b8];
-    Object3* m2b8; // +0x2b8
+    Object3* SubGraphHandleA_pBuffer; // +0x2b8
 };
 
 struct Object3
@@ -2159,16 +2159,16 @@ struct Object3
 
 unsigned char BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(void*, void*, void*);
 
-bool AIProcess_AreInitialSubGraphsLoaded(Object* apArg1, void* apArg2, int apArg3)
+bool AIProcess_AreInitialSubGraphsLoaded(AIProcess* apArg1, void* apArg2, int apArg3)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->pMiddleHigh != 0)
     {
-        Object3* hoist0 = apArg1->m8->m2b8;
+        Object3* hoist0 = apArg1->pMiddleHigh->SubGraphHandleA_pBuffer;
         if ((BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(apArg2, hoist0, &apArg3)) != 0)
         {
-            if ((BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(apArg2, &apArg1->m8->m2b8->m40, &apArg3)) != 0)
+            if ((BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(apArg2, &apArg1->pMiddleHigh->SubGraphHandleA_pBuffer->m40, &apArg3)) != 0)
             {
-                if ((BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(apArg2, &apArg1->m8->m2b8->ma0, &apArg3)) != 0)
+                if ((BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(apArg2, &apArg1->pMiddleHigh->SubGraphHandleA_pBuffer->ma0, &apArg3)) != 0)
                 {
                     return true;
                 }
@@ -2206,7 +2206,7 @@ public:
     unsigned int uiFormFlags;                 // 0x134
 };
 
-class LocalActor : public TESObjectREFR {
+class Actor : public TESObjectREFR {
 public:
 };
 
@@ -2240,11 +2240,11 @@ public:
 extern TES* tes_2;
 
 // RequestAnimationSubGraph
-bool BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_Role(const LocalActor& arActor, const Role& arRole,
+bool BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_Role(const Actor& arActor, const Role& arRole,
                    const IKeywordFormBase& arKeyword, const IO_TASK_PRIORITY& arPriority,
                    SubgraphHandleArray& arHandles) throw();
 // InitializeActorInstant
-bool BGSAnimationSystemUtils_InitializeActorInstant(LocalActor& arActor, bool abInstant) throw();
+bool BGSAnimationSystemUtils_InitializeActorInstant(Actor& arActor, bool abInstant) throw();
 
 struct HighProcessData {
     char pad000[0xa0];
@@ -2260,14 +2260,14 @@ struct MiddleHighProcessData {
     bool bInstantInteractionLoaded;           // 0x4b8
 };
 
-class LocalAIProcess {
+class AIProcess {
 public:
-    bool AIProcess_LoadInstantInteractionAnimations(LocalActor& arActor);
+    bool AIProcess_LoadInstantInteractionAnimations(Actor& arActor);
     void* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh; // 0x08
 };
 
-bool LocalAIProcess::AIProcess_LoadInstantInteractionAnimations(LocalActor& arActor)
+bool AIProcess::AIProcess_LoadInstantInteractionAnimations(Actor& arActor)
 {
     bool bloaded = false;
     if (pMiddleHigh) {
@@ -2422,19 +2422,19 @@ bool AIProcess::IsDefaultSubgraphFinishedLoading(const Actor& actor) const
 
 // @f4 0x140e38ba0
 namespace ns_AIProcess_RequestLoadAnimationsForDefaultChange {
-struct Object;
-struct Object2;
+struct AIProcess;
+struct MiddleHighProcessData;
 struct Object3;
 struct Object4;
-struct Object5;
+struct Actor;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x8];
-    Object2* m8;
+    MiddleHighProcessData* m8;
 };
 
-struct Object2
+struct MiddleHighProcessData
 {
     uint8_t pad0[0x2b8];
     Object3* __restrict m2b8;
@@ -2461,7 +2461,7 @@ struct Object4
     int m18;
 };
 
-struct Object5
+struct Actor
 {
     uint8_t pad0[184];
     void* __restrict mb8;
@@ -2474,7 +2474,7 @@ extern "C" bool RequestDefaultSubGraph_AIProcess_High(void*, void*, void*, void*
 extern "C" unsigned char IsDefaultAnimationChangeNecessary(void*, void*);
 extern "C" void BGSAnimationSystemUtils_ReleaseSubGraph(void*, void*, unsigned char);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void*) throw();
-char AIProcess_RequestLoadAnimationsForDefaultChange(Object* apArg1, Object5* __restrict apArg2)
+char AIProcess_RequestLoadAnimationsForDefaultChange(AIProcess* apArg1, Actor* __restrict apArg2)
 {
     bool ret_p2;
 
@@ -2554,20 +2554,20 @@ void AIProcess_ClearUnusedDefaultAnimationSet(uint64_t self, uint64_t arActor)
 
 // @f4 0x140e38cf0
 namespace ns_AIProcess_HasDefaultAnimationSet {
-struct Object;
-struct Type1_8;
+struct AIProcess;
+struct MiddleHighProcessData;
 struct Type2_2b8;
 
-struct Object
+struct AIProcess
 {
 	char pad00[0x8];
-	Type1_8* p8;
+	MiddleHighProcessData* pMiddleHigh;
 };
 
-struct Type1_8
+struct MiddleHighProcessData
 {
 	char pad00[0x2b8];
-	Type2_2b8* p2b8;
+	Type2_2b8* SubGraphHandleA_pBuffer;
 };
 
 struct Type2_2b8
@@ -2578,12 +2578,12 @@ struct Type2_2b8
 	unsigned int u38;
 };
 
-unsigned char AIProcess_HasDefaultAnimationSet(Object* apThis)
+unsigned char AIProcess_HasDefaultAnimationSet(AIProcess* apThis)
 {
-	Type1_8* v0 = apThis->p8;
+	MiddleHighProcessData* v0 = apThis->pMiddleHigh;
 	if (v0)
 	{
-	Type2_2b8* p2b82 = v0->p2b8;
+	Type2_2b8* p2b82 = v0->SubGraphHandleA_pBuffer;
 	if (p2b82->u18 || p2b82->u38)
 	{
 	return 1;
@@ -2838,14 +2838,14 @@ struct MiddleHighProcessData {
     unsigned int size;
 };
 
-class LocalAIProcess {
+class AIProcess {
 public:
     void* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
     SubgraphIdentifier AIProcess_GetWeaponSubgraphID();
 };
 
-SubgraphIdentifier LocalAIProcess::AIProcess_GetWeaponSubgraphID()
+SubgraphIdentifier AIProcess::AIProcess_GetWeaponSubgraphID()
 {
     SubgraphIdentifier tmp;
     SubgraphIdentifier* p;
@@ -2862,24 +2862,24 @@ SubgraphIdentifier LocalAIProcess::AIProcess_GetWeaponSubgraphID()
 
 // @f4 0x140e38fd0
 namespace ns_AIProcess_QueueItemEquip {
-struct Sub {
+struct HighProcessData {
     uint8_t unk000[0x594];
-    uint8_t unk594;
+    uint8_t bItemEquipQueued;
 };
 
-struct Obj {
-    uint64_t unk00;
-    uint64_t unk08;
-    Sub* unk10;
+struct AIProcess {
+    uint64_t pMiddleLow;
+    uint64_t pMiddleHigh;
+    HighProcessData* pHigh;
 };
 
-extern "C" bool AIProcess_QueueItemEquip(Obj* self)
+extern "C" bool AIProcess_QueueItemEquip(AIProcess* self)
 {
-    Sub* sub = self->unk10;
+    HighProcessData* sub = self->pHigh;
     bool result = sub != nullptr;
     if (result)
     {
-        sub->unk594 = 1;
+        sub->bItemEquipQueued = 1;
     }
     return result;
 }
@@ -2898,35 +2898,35 @@ bool HasOptionalByteAt10Offset594(const uint8_t* const* fields) {
 // @f4 0x140e39010
 namespace ns_AIProcess_ClearItemEquipQueued {
 // The part's setting at +0x594.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x594];
     uint8_t setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_ClearItemEquipQueued();
 };
 
 // Sets the part's setting to 0, if there is a part.
-void Owner::AIProcess_ClearItemEquipQueued()
+void AIProcess::AIProcess_ClearItemEquipQueued()
 {
-    if (part)
-        part->setting = 0;
+    if (pHigh)
+        pHigh->setting = 0;
 }
 }   // namespace ns_AIProcess_ClearItemEquipQueued
 
 // @f4 0x140e39030
 namespace ns_AIProcess_SetProcessingForceEquip {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetProcessingForceEquip(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x599] = v; }
+void AIProcess_SetProcessingForceEquip(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x599] = v; }
 }   // namespace ns_AIProcess_SetProcessingForceEquip
 
 // @f4 0x140e39050
@@ -2951,12 +2951,12 @@ bool HasOptionalByteAt10Offset595(const uint8_t* const* fields) {
 
 // @f4 0x140e39090
 namespace ns_AIProcess_SetDoingCommand {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetDoingCommand(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x595] = v; }
+void AIProcess_SetDoingCommand(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x595] = v; }
 }   // namespace ns_AIProcess_SetDoingCommand
 
 // @f4 0x140e390b0
@@ -2967,21 +2967,21 @@ struct Member {
 };
 
 // The part's value at +0x596.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x596];
     bool flag;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     bool AIProcess_IsPCapLineFired() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_IsPCapLineFired() const
+bool AIProcess::AIProcess_IsPCapLineFired() const
 {
     return part ? part->flag : false;
 }
@@ -2989,12 +2989,12 @@ bool Owner::AIProcess_IsPCapLineFired() const
 
 // @f4 0x140e390d0
 namespace ns_AIProcess_SetPCapLineFired {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetPCapLineFired(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x596] = v; }
+void AIProcess_SetPCapLineFired(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x596] = v; }
 }   // namespace ns_AIProcess_SetPCapLineFired
 
 // @f4 0x140e390f0
@@ -3005,21 +3005,21 @@ struct Member {
 };
 
 // The part's value at +0x59a.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x59a];
     bool flag;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     bool AIProcess_IsPlayingPCap() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_IsPlayingPCap() const
+bool AIProcess::AIProcess_IsPlayingPCap() const
 {
     return part ? part->flag : false;
 }
@@ -3027,12 +3027,12 @@ bool Owner::AIProcess_IsPlayingPCap() const
 
 // @f4 0x140e39110
 namespace ns_AIProcess_SetPlayingPCap {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetPlayingPCap(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x59a] = v; }
+void AIProcess_SetPlayingPCap(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x59a] = v; }
 }   // namespace ns_AIProcess_SetPlayingPCap
 
 // @f4 0x140e39130
@@ -3043,21 +3043,21 @@ struct Member {
 };
 
 // The part's value at +0x59e.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x59e];
     bool flag;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     bool AIProcess_IsPCapLineFailed() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_IsPCapLineFailed() const
+bool AIProcess::AIProcess_IsPCapLineFailed() const
 {
     return part ? part->flag : false;
 }
@@ -3065,12 +3065,12 @@ bool Owner::AIProcess_IsPCapLineFailed() const
 
 // @f4 0x140e39150
 namespace ns_AIProcess_SetPCapLineFailed {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetPCapLineFailed(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x59e] = v; }
+void AIProcess_SetPCapLineFailed(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x59e] = v; }
 }   // namespace ns_AIProcess_SetPCapLineFailed
 
 // @f4 0x140e39170
@@ -3129,16 +3129,16 @@ struct MiddleHighProcessData {
     bool bFurnitureAnimPlayed; // 0x4b7
 };
 
-class LocalAIProcess {
+class AIProcess {
 public:
     void AIProcess_LoadFurnitureSubGraph(const Actor& arActor, TESObjectREFR* arFurniture, bool abResetFurnitureAnimPlayed);
-    void* pad00;
+    void* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh; // 0x08
 };
 
 // addr: 0x140e39170
 // src: reasoned from PC_PDB_2019 0x140e39170 (AIProcess::LoadFurnitureSubGraph)
-void LocalAIProcess::AIProcess_LoadFurnitureSubGraph(const Actor& arActor, TESObjectREFR* arFurniture, bool abResetFurnitureAnimPlayed)
+void AIProcess::AIProcess_LoadFurnitureSubGraph(const Actor& arActor, TESObjectREFR* arFurniture, bool abResetFurnitureAnimPlayed)
 {
     if (pMiddleHigh) {
         BGSAnimationSystemUtils_ReleaseSubGraph(arActor, *(SubgraphHandleArray*)pMiddleHigh->pHighData->furnitureSubGraphs, true);
@@ -3166,17 +3166,17 @@ void AIProcess_SwapFurnitureSubGraphs(uint64_t self)
 // @f4 0x140e39280
 namespace ns_AIProcess_ReleaseFurnitureSubGraphs {
 // The part of the owner this function uses.  src: reasoned name
-struct AttachTarget
+struct MiddleHighProcessData
 {
     char pad0[0x2B8];
-    void* m_pField2B8;  // +0x2B8
+    void* SubGraphHandleA_pBuffer;  // +0x2B8
 };
 
 // The owner of the attachment target.  src: reasoned name
-struct AttachOwner
+struct AIProcess
 {
     char pad0[8];
-    AttachTarget* m_pTarget;  // +0x08
+    MiddleHighProcessData* pMiddleHigh;  // +0x08
 };
 
 // Applies one attachment point to the object.  src: reasoned name
@@ -3184,19 +3184,19 @@ extern "C" void BGSAnimationSystemUtils_ReleaseSubGraph(void* aObject, void* aPo
 
 // Applies the two requested attachment points.
 // src: reasoned name
-void AIProcess_ReleaseFurnitureSubGraphs(AttachOwner* self, void* aObject, bool aFirst, bool aSecond)
+void AIProcess_ReleaseFurnitureSubGraphs(AIProcess* self, void* aObject, bool aFirst, bool aSecond)
 {
-    AttachTarget* target = self->m_pTarget;
+    MiddleHighProcessData* target = self->pMiddleHigh;
     if (!target)
         return;
 
     if (aFirst)
-        BGSAnimationSystemUtils_ReleaseSubGraph(aObject, (char*)target->m_pField2B8 + 0xC0, true);
+        BGSAnimationSystemUtils_ReleaseSubGraph(aObject, (char*)target->SubGraphHandleA_pBuffer + 0xC0, true);
 
     if (aSecond)
     {
-        AttachTarget* again = self->m_pTarget;
-        BGSAnimationSystemUtils_ReleaseSubGraph(aObject, (char*)again->m_pField2B8 + 0xA0, true);
+        MiddleHighProcessData* again = self->pMiddleHigh;
+        BGSAnimationSystemUtils_ReleaseSubGraph(aObject, (char*)again->SubGraphHandleA_pBuffer + 0xA0, true);
     }
 }
 }   // namespace ns_AIProcess_ReleaseFurnitureSubGraphs
@@ -3223,20 +3223,20 @@ namespace ns_AIProcess_QueueAnimationGraphAdjustments {
 struct Record4F0;
 void BSTObjectArena_AppendTo_AnimationSpeedInformationTypes(void* a_out, Record4F0* a_record);
 
-struct Holder
+struct AIProcess
 {
-	void* m_unk00;
-	void* m_unk08;
-	char* m_object;
+	void* pMiddleLow;
+	void* pMiddleHigh;
+	char* pHigh;
 
 	void AIProcess_QueueAnimationGraphAdjustments(void* a_out);
 };
 
 // Fills a_out from the record at +0x4f0 of the object at +0x10, when there is an object.
-void Holder::AIProcess_QueueAnimationGraphAdjustments(void* a_out)
+void AIProcess::AIProcess_QueueAnimationGraphAdjustments(void* a_out)
 {
-	if (m_object)
-		BSTObjectArena_AppendTo_AnimationSpeedInformationTypes(a_out, reinterpret_cast<Record4F0*>(m_object + 0x4f0));
+	if (pHigh)
+		BSTObjectArena_AppendTo_AnimationSpeedInformationTypes(a_out, reinterpret_cast<Record4F0*>(pHigh + 0x4f0));
 }
 }   // namespace ns_AIProcess_QueueAnimationGraphAdjustments
 
@@ -3440,32 +3440,32 @@ void AIProcess_ModAwarePlayerTimer(uint64_t self, float afTimer)
 namespace ns_AIProcess_SetAwarePlayerTimer {
 // AIProcess_SetAwarePlayerTimer: sets the float at +0x3F8 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -3475,8 +3475,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -3490,10 +3490,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -3510,7 +3510,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -3522,29 +3522,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -3555,7 +3555,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -3571,18 +3571,18 @@ struct Inner {
     float    value;  // 3F8
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetAwarePlayerTimer(float a_value);
 };
 
-void Object::AIProcess_SetAwarePlayerTimer(float a_value)
+void AIProcess::AIProcess_SetAwarePlayerTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetAwarePlayerTimer
@@ -3618,32 +3618,32 @@ extern "C" void AIProcess_ModHelloTimer(AIProcess_ModHelloTimer_Target* self, fl
 namespace ns_AIProcess_SetHelloTimer {
 // AIProcess_SetHelloTimer: sets the float at +0x3FC of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -3653,8 +3653,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -3668,10 +3668,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -3688,7 +3688,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -3700,29 +3700,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -3733,7 +3733,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -3746,47 +3746,47 @@ struct Inner {
     uint64_t unk3E0;  // 3E0
     uint64_t unk3E8;  // 3E8
     uint64_t unk3F0;  // 3F0
-    uint32_t unk3F8;  // 3F8
+    uint32_t fAwarePlayerTimer;  // 3F8
     float    value;  // 3FC
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetHelloTimer(float a_value);
 };
 
-void Object::AIProcess_SetHelloTimer(float a_value)
+void AIProcess::AIProcess_SetHelloTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetHelloTimer
 
 // @f4 0x140e399a0
 namespace ns_AIProcess_ComputeCanInitiateDialogueWithNPC {
-struct Object;
-struct Object2;
+struct AIProcess;
+struct Actor;
 struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* pHigh;
 };
 
-struct Object2
+struct Actor
 {
     uint8_t pad0[0x128];
     unsigned char m128;
     uint8_t pad129[0x313];
-    unsigned int m43c;
+    unsigned int uiFlags;
 };
 
 struct Object3
@@ -4000,12 +4000,12 @@ unsigned char Actor_IsInActiveCombat(void*);
 unsigned char AIProcess_ComputeCanRespondToDialogueFromNPC(void*, void*, void*);
 unsigned char PlayerCharacter_IsImportantConversationRunning(void*);
 
-bool AIProcess_ComputeCanInitiateDialogueWithNPC(Object* apArg1, Object2* apArg2, Object3* apArg3, unsigned char apArg4)
+bool AIProcess_ComputeCanInitiateDialogueWithNPC(AIProcess* apArg1, Actor* apArg2, Object3* apArg3, unsigned char apArg4)
 {
     bool result = 0;
-    if (apArg1->m10 != 0 && apArg3 != (Object3*)apArg2 && apArg3 != (Object3*)pPlayer_2)
+    if (apArg1->pHigh != 0 && apArg3 != (Object3*)apArg2 && apArg3 != (Object3*)pPlayer_2)
     {
-        if (((uint8_t)(apArg2->m43c >> 0xd) & 1) != 0)
+        if (((uint8_t)(apArg2->uiFlags >> 0xd) & 1) != 0)
         {
             if (((uint8_t)(apArg3->m43c >> 0xd) & 1) != 0)
             {
@@ -4065,11 +4065,11 @@ extern "C" void* AIProcess_GetCommandingActor(void* self, void* out);
 extern "C" bool Actor_ShouldSkipFallOutBehavior(void* self, int flag);
 extern "C" bool TESPackage_IsInterruptPackage(void* self);
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* pHigh;
     uint8_t unk18[8];
-    void* unk20;
+    void* CurrentPackage_pPackage;
 };
 
 struct Cls_570 {
@@ -4077,13 +4077,13 @@ struct Cls_570 {
     uint8_t unk570;
 };
 
-extern "C" bool AIProcess_ComputeCanRespondToDialogueFromNPC(Cls* self, void* arg)
+extern "C" bool AIProcess_ComputeCanRespondToDialogueFromNPC(AIProcess* self, void* arg)
 {
-    if (self->unk10 != nullptr) {
+    if (self->pHigh != nullptr) {
         void* out;
         void* rax = AIProcess_GetCommandingActor(self, &out);
         if (*reinterpret_cast<int*>(rax) == 0) {
-            void* p = self->unk10;
+            void* p = self->pHigh;
             if (p != nullptr) {
                 if (reinterpret_cast<Cls_570*>(p)->unk570 != 0) {
                     return false;
@@ -4092,7 +4092,7 @@ extern "C" bool AIProcess_ComputeCanRespondToDialogueFromNPC(Cls* self, void* ar
             if (Actor_ShouldSkipFallOutBehavior(arg, 1)) {
                 return false;
             }
-            void* q = self->unk20;
+            void* q = self->CurrentPackage_pPackage;
             if (q != nullptr) {
                 if (TESPackage_IsInterruptPackage(q)) {
                     return false;
@@ -4250,14 +4250,14 @@ void AIProcess_ClearSpokenList(AIProcess* process)
 
 // @f4 0x140e39d10
 namespace ns_AIProcess_IsActorInSpokenList {
-struct Object;
+struct AIProcess;
 struct Local8;
-struct Type2_10;
+struct HighProcessData;
 
-struct Object
+struct AIProcess
 {
 	char pad00[0x10];
-	Type2_10* p10;
+	HighProcessData* pHigh;
 };
 
 struct Local8
@@ -4270,24 +4270,24 @@ struct Member78_Type2_10
 	char data[0x8];
 };
 
-struct Type2_10
+struct HighProcessData
 {
 	char pad00[0x78];
-	Member78_Type2_10 k78;
+	Member78_Type2_10 LastSpokenToArray;
 };
 
 unsigned __int64 TESObjectREFR_GetHandle(unsigned __int64, void*);
 unsigned char IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR(void*, unsigned __int64);
 
-unsigned char AIProcess_IsActorInSpokenList(Object* apThis, unsigned __int64 auiArg1)
+unsigned char AIProcess_IsActorInSpokenList(AIProcess* apThis, unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
-	if (apThis->p10)
+	if (apThis->pHigh)
 	{
 	if (auiArg1)
 	{
 	unsigned __int64 handle = TESObjectREFR_GetHandle(auiArg1, &kLocal8);
-	unsigned char tESObjectREFR = IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR(&apThis->p10->k78, handle);
+	unsigned char tESObjectREFR = IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR(&apThis->pHigh->LastSpokenToArray, handle);
 	if ((unsigned char)tESObjectREFR)
 	{
 	return 1;
@@ -4386,17 +4386,17 @@ struct AmbushArea {
 	virtual bool IsInside(Actor* apTarget, Actor* apActor, void* apUnk, float afDistance, bool abFlag);
 };
 
-struct LocalAIProcess {
-	__int64 pad0;
+struct AIProcess {
+	__int64 pMiddleLow;
 	__int64 pad8;
-	void* pMiddleHigh;
+	void* pHigh;
 };
 
-AmbushArea* __fastcall AIProcess_GetPackageThatIsRunning_2(LocalAIProcess* thisPtr);
+AmbushArea* __fastcall AIProcess_GetPackageThatIsRunning_2(AIProcess* thisPtr);
 
-bool __fastcall AIProcess_IsActorInsideAmbushArea(LocalAIProcess* thisPtr, Actor* apActor, Actor* apTarget)
+bool __fastcall AIProcess_IsActorInsideAmbushArea(AIProcess* thisPtr, Actor* apActor, Actor* apTarget)
 {
-	if (thisPtr->pMiddleHigh) {
+	if (thisPtr->pHigh) {
 		AmbushArea* area = AIProcess_GetPackageThatIsRunning_2(thisPtr);
 		if (!area)
 			return false;
@@ -4668,7 +4668,7 @@ struct Actor
     virtual bool IsBusy();                    // 0x7f0
 };
 
-struct Data
+struct HighProcessData
 {
     uint8_t pad000[0x384];
     float timer;            // 0x384
@@ -4692,17 +4692,17 @@ bool Actor_ShouldSkipFallOutBehavior(Actor* actor, uint32_t flag);
 uint32_t* Actor_GetActorHandle(Actor* actor, uint32_t* handle);
 float CombatFormulas_GetRandomBetween(float low, float high);
 
-struct Handler
+struct AIProcess
 {
-    void* vtable;
-    uint64_t unk08;
-    Data* data;   // 0x10
+    void* pMiddleLow;
+    uint64_t pMiddleHigh;
+    HighProcessData* data;   // 0x10
 
     Object* AIProcess_GetPackageThatIsRunning_2();
     bool AIProcess_CheckIfThereSomeoneTalkWith(Actor* actor);
 };
 
-bool Handler::AIProcess_CheckIfThereSomeoneTalkWith(Actor* actor)
+bool AIProcess::AIProcess_CheckIfThereSomeoneTalkWith(Actor* actor)
 {
     if (data)
     {
@@ -4844,14 +4844,14 @@ extern "C" char BSFixedStringCS_QEmptyString_empty;
 extern "C" char str_empty;
 extern "C" char atexit_BSFixedStringCS_QEmptyString_empty_address;
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[0x10];
-    uint8_t* ptr10;
+    uint8_t* pHigh;
 };
 
-extern "C" void* AIProcess_GetSubtitleItem(Cls* self)
+extern "C" void* AIProcess_GetSubtitleItem(AIProcess* self)
 {
-    uint8_t* p = self->ptr10;
+    uint8_t* p = self->pHigh;
     if (p != nullptr) {
         return p + 0x2E0;
     }
@@ -4866,16 +4866,16 @@ extern "C" void* AIProcess_GetSubtitleItem(Cls* self)
 
 // @f4 0x140e3a170
 namespace ns_AIProcess_ClearSubtitleItem {
-struct Object;
-struct Object2;
+struct AIProcess;
+struct HighProcessData;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    HighProcessData* pHigh; // +0x10
 };
 
-struct Object2
+struct HighProcessData
 {
     uint8_t pad0[0x2e0];
     unsigned char m2e0; // +0x2e0
@@ -4889,9 +4889,9 @@ void BSFixedStringCS_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedStringCS_QEmptyString_empty();
 
-void AIProcess_ClearSubtitleItem(Object* apArg1)
+void AIProcess_ClearSubtitleItem(AIProcess* apArg1)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->pHigh != 0)
     {
         if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0)
         {
@@ -4899,7 +4899,7 @@ void AIProcess_ClearSubtitleItem(Object* apArg1)
             BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, str_empty);
             atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
         }
-        BSFixedStringCS_operator_assign(&apArg1->m10->m2e0, BSFixedStringCS_QEmptyString_empty);
+        BSFixedStringCS_operator_assign(&apArg1->pHigh->m2e0, BSFixedStringCS_QEmptyString_empty);
         return;
     }
 }
@@ -4909,32 +4909,32 @@ void AIProcess_ClearSubtitleItem(Object* apArg1)
 namespace ns_AIProcess_SetAvoidWaitTimer {
 // AIProcess_SetAvoidWaitTimer: sets the float at +0x2D8 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -4944,8 +4944,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -4959,10 +4959,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -4979,7 +4979,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -4991,31 +4991,31 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     float    value;  // 2D8
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetAvoidWaitTimer(float a_value);
 };
 
-void Object::AIProcess_SetAvoidWaitTimer(float a_value)
+void AIProcess::AIProcess_SetAvoidWaitTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetAvoidWaitTimer
@@ -5055,21 +5055,21 @@ struct Member {
 };
 
 // The part's value at +0x254.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x254];
     float value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     float AIProcess_GetHeadTrackChangeTimer() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::AIProcess_GetHeadTrackChangeTimer() const
+float AIProcess::AIProcess_GetHeadTrackChangeTimer() const
 {
     return part ? part->value : 1.0f;
 }
@@ -5108,32 +5108,32 @@ float ReadOptionalFloatAt10Offset17C(const float* const* pointers) {
 namespace ns_AIProcess_SetActivationHeight {
 // AIProcess_SetActivationHeight: sets the float at +0x17C of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -5143,8 +5143,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -5156,22 +5156,22 @@ struct Inner {
     uint64_t unk160;  // 160
     uint64_t unk168;  // 168
     uint64_t unk170;  // 170
-    uint32_t unk178;  // 178
+    uint32_t hLastExtDoorActivated;  // 178
     float    value;  // 17C
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetActivationHeight(float a_value);
 };
 
-void Object::AIProcess_SetActivationHeight(float a_value)
+void AIProcess::AIProcess_SetActivationHeight(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetActivationHeight
@@ -5237,18 +5237,18 @@ namespace ns_AIProcess_QueueDeathDialogue {
 extern "C" void* pPlayer_2;
 extern "C" void AIProcess_QueueDialogueToSay(void* self, void* a, uint32_t b, uint32_t c, void* d, void* e);
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[0x10];
-    uint8_t* ptr10;
+    uint8_t* pHigh;
 };
 
-extern "C" void AIProcess_QueueDeathDialogue(Cls* self, void* arg)
+extern "C" void AIProcess_QueueDeathDialogue(AIProcess* self, void* arg)
 {
-    uint8_t* p = self->ptr10;
+    uint8_t* p = self->pHigh;
     if (p != nullptr && arg != nullptr && p[0x58a] == 0) {
         void* v = pPlayer_2;
         AIProcess_QueueDialogueToSay(self, arg, 3, 0x20, nullptr, v);
-        self->ptr10[0x58a] = 1;
+        self->pHigh[0x58a] = 1;
     }
 }
 }   // namespace ns_AIProcess_QueueDeathDialogue
@@ -5256,43 +5256,43 @@ extern "C" void AIProcess_QueueDeathDialogue(Cls* self, void* arg)
 // @f4 0x140e3a7b0
 namespace ns_AIProcess_ClearDeathDialogue {
 // The part's setting at +0x58a.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x58a];
     uint8_t setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_ClearDeathDialogue();
 };
 
 // Sets the part's setting to 0, if there is a part.
-void Owner::AIProcess_ClearDeathDialogue()
+void AIProcess::AIProcess_ClearDeathDialogue()
 {
-    if (part)
-        part->setting = 0;
+    if (pHigh)
+        pHigh->setting = 0;
 }
 }   // namespace ns_AIProcess_ClearDeathDialogue
 
 // @f4 0x140e3a9c0
 namespace ns_AIProcess_PlayQueuedGreeting {
-struct Object;
-struct Object2;
-struct Object3;
+struct AIProcess;
+struct Actor;
+struct HighProcessData;
 struct Object4;
 struct Object5;
 struct Object6;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x10];
-    Object3* m10;
+    HighProcessData* pHigh;
 };
 
-struct Object2
+struct Actor
 {
     virtual void vf0();
     virtual void vf1();
@@ -5375,7 +5375,7 @@ struct Object2
     virtual unsigned char vf78();
 };
 
-struct Object3
+struct HighProcessData
 {
     uint8_t pad0[0x308];
     unsigned char m308;
@@ -5403,18 +5403,18 @@ struct Object6
 
 extern void* pPlayer_2;
 void operator_delete_BGSAIWorldLocation(void*);
-void* AIProcess_ProcessGreet_TESTopic(Object*, void*, void*, void*, unsigned char, unsigned char, unsigned char, unsigned char);
-void* AIProcess_ProcessGreet_DIALOGUE_TYPE(Object*, void*, int, int, void*, __int64, unsigned char, unsigned char, unsigned char, unsigned char);
+void* AIProcess_ProcessGreet_TESTopic(AIProcess*, void*, void*, void*, unsigned char, unsigned char, unsigned char, unsigned char);
+void* AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess*, void*, int, int, void*, __int64, unsigned char, unsigned char, unsigned char, unsigned char);
 void* BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove(Object4*, int, int);
 
-void AIProcess_PlayQueuedGreeting(Object* apArg1, Object2* apArg2)
+void AIProcess_PlayQueuedGreeting(AIProcess* apArg1, Actor* apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->pHigh != 0)
     {
         unsigned char result = apArg2->vf78();
-        if (result == 0 && apArg1->m10->m318 > 0)
+        if (result == 0 && apArg1->pHigh->m318 > 0)
         {
-            Object4* sub = (Object4*)&apArg1->m10->m308;
+            Object4* sub = (Object4*)&apArg1->pHigh->m308;
             Object6* value3 = sub->m0->m0;
             BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove(sub, 0, 0 + 1);
             if (value3 != 0)
@@ -5473,35 +5473,35 @@ namespace ns_AIProcess_GetGreetingInfo {
 extern "C" void AIProcess_CleanUpGreetingInfo(void* self);
 
 // src: reasoned name
-struct Object
+struct DialogueItem
 {
     uint8_t m_auGap000[0x20];
-    void*   m_pField20;   // 0x20
+    void*   pTopic;   // 0x20
 };
 
 // src: reasoned name
-struct Node
+struct HighProcessData
 {
     uint8_t m_auGap000[0x438];
-    Object* m_pField438;  // 0x438
+    DialogueItem* pGreetTopic;  // 0x438
 };
 
 // src: reasoned name
-struct Self
+struct AIProcess
 {
     uint8_t m_auGap00[0x10];
-    Node*   m_pField10;   // 0x10
+    HighProcessData*   pHigh;   // 0x10
 };
 
 // src: reasoned name
-Object* AIProcess_GetGreetingInfo(Self* self)
+DialogueItem* AIProcess_GetGreetingInfo(AIProcess* self)
 {
-    Node* node = self->m_pField10;
+    HighProcessData* node = self->pHigh;
     if (!node)
         return NULL;
 
-    Object* object = node->m_pField438;
-    if (!object || object->m_pField20)
+    DialogueItem* object = node->pGreetTopic;
+    if (!object || object->pTopic)
         return object;
 
     AIProcess_CleanUpGreetingInfo(self);
@@ -5539,31 +5539,31 @@ extern "C" void AIProcess_SkipRestofGreeting(AIProcess_SkipRestofGreeting_Input*
 
 // @f4 0x140e3aba0
 namespace ns_AIProcess_GetSkippingRestofGreeting {
-struct SubData
+struct DialogueItem
 {
     uint8_t unk00[0x3c];
-    uint8_t flag;
+    uint8_t bEndResponse;
 };
 
-struct IntermediateData
+struct HighProcessData
 {
     uint8_t unk00[0x438];
-    SubData* subData;
+    DialogueItem* pGreetTopic;
 };
 
-struct TargetStruct
+struct AIProcess
 {
     uint8_t unk00[0x10];
-    IntermediateData* intermediate;
+    HighProcessData* pHigh;
 };
 
-extern "C" uint8_t AIProcess_GetSkippingRestofGreeting(TargetStruct* self)
+extern "C" uint8_t AIProcess_GetSkippingRestofGreeting(AIProcess* self)
 {
-    if (self->intermediate != nullptr)
+    if (self->pHigh != nullptr)
     {
-        if (self->intermediate->subData != nullptr)
+        if (self->pHigh->pGreetTopic != nullptr)
         {
-            return self->intermediate->subData->flag;
+            return self->pHigh->pGreetTopic->bEndResponse;
         }
     }
 
@@ -5793,52 +5793,52 @@ void AIProcess::ProcessObserveCombat(Actor *apActor) throw() {
 
 // @f4 0x140e3af60
 namespace ns_AIProcess_SetCommandState {
-struct Inner {
+struct HighProcessData {
     uint8_t unk0[0x430];
-    uint64_t f430;
+    uint64_t pCommandPackage;
     uint8_t unk438[0x55c - 0x438];
-    uint32_t f55c;
+    uint32_t eCommandType;
     uint8_t unk560[0x575 - 0x560];
-    uint8_t f575;
-    uint8_t f576;
+    uint8_t bInCommandState;
+    uint8_t bInWorkShopCommandState;
     uint8_t unk577[0x595 - 0x577];
-    uint8_t f595;
+    uint8_t bDoingCommand;
 };
 
-struct Self {
+struct AIProcess {
     uint64_t unk0[2];
-    Inner* inner;
+    HighProcessData* pHigh;
 };
 
 void Actor_EvaluatePackage(void* r9, bool a2, uint32_t a3);
 
-void AIProcess_SetCommandState(Self* self, uint8_t dl, uint8_t r8b, void* r9) {
-    if (!self->inner) {
+void AIProcess_SetCommandState(AIProcess* self, uint8_t dl, uint8_t r8b, void* r9) {
+    if (!self->pHigh) {
         return;
     }
-    self->inner->f575 = dl;
+    self->pHigh->bInCommandState = dl;
     if (!dl) {
         r8b = 0;
-        if (self->inner->f576 != 0) {
-            if (self->inner) {
-                self->inner->f430 = 0;
-                if (self->inner) {
-                    self->inner->f595 = 0;
+        if (self->pHigh->bInWorkShopCommandState != 0) {
+            if (self->pHigh) {
+                self->pHigh->pCommandPackage = 0;
+                if (self->pHigh) {
+                    self->pHigh->bDoingCommand = 0;
                 }
             }
-            if (self->inner) {
-                self->inner->f55c = 0;
+            if (self->pHigh) {
+                self->pHigh->eCommandType = 0;
             }
-            if (self->inner) {
-                self->inner->f430 = 0;
-                if (self->inner) {
-                    self->inner->f595 = 0;
+            if (self->pHigh) {
+                self->pHigh->pCommandPackage = 0;
+                if (self->pHigh) {
+                    self->pHigh->bDoingCommand = 0;
                 }
             }
             Actor_EvaluatePackage(r9, true, 0);
         }
     }
-    self->inner->f576 = r8b;
+    self->pHigh->bInWorkShopCommandState = r8b;
 }
 }   // namespace ns_AIProcess_SetCommandState
 
@@ -5866,33 +5866,33 @@ bool HasOptionalByteAt10Offset576(const uint8_t* const* fields) {
 namespace ns_AIProcess_GetCommandPackage {
 // The object referenced through the owner's state pointer. Its layout is only
 // known as far as the slot this accessor reads.  src: reasoned name
-struct Target
+struct HighProcessData
 {
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
+    uint64_t NonMorphChannelsInstance;
+    uint64_t GunState_CollisionRequest;
+    uint64_t GunState_UpdateTimer;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t pCurrentShout;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
+    uint64_t pSandBoxLocation;
+    uint64_t LastSpokenToArray_pBuffer;
     uint64_t unk080;
     uint64_t unk088;
     uint64_t unk090;
     uint64_t unk098;
     uint64_t unk0A0;
     uint64_t unk0A8;
-    uint64_t unk0B0;
+    uint64_t AnimSequencer_ActionsM_pTerminator;
     uint64_t unk0B8;
-    uint64_t unk0C0;
+    uint64_t AnimSequencer_ActionsM_pTable;
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
@@ -5902,8 +5902,8 @@ struct Target
     uint64_t unk0F8;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
+    uint64_t PathingIdleSelectionEnums_FromState;
+    uint64_t PathingIdleSelectionEnums_ToState;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -5917,10 +5917,10 @@ struct Target
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
-    uint64_t unk188;
+    uint64_t MyReanimateData_pReanimateSpell;
     uint64_t unk190;
     uint64_t unk198;
-    uint64_t unk1A0;
+    uint64_t CurrentMovementType_TypeName;
     uint64_t unk1A8;
     uint64_t unk1B0;
     uint64_t unk1B8;
@@ -5937,7 +5937,7 @@ struct Target
     uint64_t unk210;
     uint64_t unk218;
     uint64_t unk220;
-    uint64_t unk228;
+    uint64_t pTeleportFadeRef;
     uint64_t unk230;
     uint64_t unk238;
     uint64_t unk240;
@@ -5949,29 +5949,29 @@ struct Target
     uint64_t unk270;
     uint64_t unk278;
     uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
+    uint64_t CachedPathingLocation_pNavMesh;
+    uint64_t CachedPathingLocation_pNavMeshes;
+    uint64_t CachedPathingLocation_spCell;
     uint64_t unk2A0;
-    uint64_t unk2A8;
-    uint64_t unk2B0;
+    uint64_t pCachedPathingLocationNavmesh;
+    uint64_t CachedPathingLocationLock;
     uint64_t unk2B8;
     uint64_t unk2C0;
     uint64_t unk2C8;
-    uint64_t unk2D0;
+    uint64_t pAvoidAreas;
     uint64_t unk2D8;
-    uint64_t unk2E0;
-    uint64_t unk2E8;
+    uint64_t strVoiceSubtitle;
+    uint64_t KnowledgeArray_pBuffer;
     uint64_t unk2F0;
     uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t unk308;
+    uint64_t KnowledgeLock;
+    uint64_t QueueofGreetingsArray_pBuffer;
     uint64_t unk310;
     uint64_t unk318;
-    uint64_t unk320;
+    uint64_t spAttackData;
     uint64_t unk328;
     uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pOutputModel;
     uint64_t unk340;
     uint64_t unk348;
     uint64_t unk350;
@@ -5982,7 +5982,7 @@ struct Target
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
-    uint64_t unk390;
+    uint64_t pNode;
     uint64_t unk398;
     uint64_t unk3A0;
     uint64_t unk3A8;
@@ -5996,38 +5996,38 @@ struct Target
     uint64_t unk3E8;
     uint64_t unk3F0;
     uint64_t unk3F8;
-    uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
+    uint64_t pLastGreeting;
+    uint64_t pNextGreeting;
+    uint64_t pIdleToPlay;
+    uint64_t pTalkIdle;
+    uint64_t LoadingDynamicIdleFilename;
     uint64_t unk428;
-    void* slot430;                 // +0x430
+    void* pCommandPackage;                 // +0x430
 };
 
 // The owner of the state pointer.  src: reasoned name
-struct Owner
+struct AIProcess
 {
-    uint64_t unk000;                 // +0x00
-    uint64_t unk008;                 // +0x08
-    Target* target;                  // +0x10
+    uint64_t pMiddleLow;                 // +0x00
+    uint64_t pMiddleHigh;                 // +0x08
+    HighProcessData* pHigh;                  // +0x10
 };
 
 // Returns the state slot of the target, or null when no target is set.
-void* AIProcess_GetCommandPackage(Owner* self)
+void* AIProcess_GetCommandPackage(AIProcess* self)
 {
-    Target* target = self->target;
-    return target ? target->slot430 : nullptr;
+    HighProcessData* target = self->pHigh;
+    return target ? target->pCommandPackage : nullptr;
 }
 }   // namespace ns_AIProcess_GetCommandPackage
 
 // @f4 0x140e3b070
 namespace ns_AIProcess_SetCommandPackage {
-struct ActorOwner
+struct AIProcess
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t pMiddleLow;
+    uint64_t pMiddleHigh;
+    void* pHigh;
 };
 
 struct ActorProcess
@@ -6038,15 +6038,15 @@ struct ActorProcess
     bool unk595;
 };
 
-void AIProcess_SetCommandPackage(ActorOwner* owner, void* value)
+void AIProcess_SetCommandPackage(AIProcess* owner, void* value)
 {
-    ActorProcess* process = (ActorProcess*)owner->unk10;
+    ActorProcess* process = (ActorProcess*)owner->pHigh;
     if (process == NULL)
         return;
 
     process->unk430 = value;
 
-    process = (ActorProcess*)owner->unk10;
+    process = (ActorProcess*)owner->pHigh;
     if (value == NULL)
     {
         if (process != NULL)
@@ -6062,35 +6062,35 @@ void AIProcess_SetCommandPackage(ActorOwner* owner, void* value)
 
 // @f4 0x140e3b0b0
 namespace ns_AIProcess_QCommandType {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-int AIProcess_QCommandType(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x55c) : 0; }
+int AIProcess_QCommandType(AIProcess* self) { return self->pHigh ? *(int*)(self->pHigh + 0x55c) : 0; }
 }   // namespace ns_AIProcess_QCommandType
 
 // @f4 0x140e3b0d0
 namespace ns_AIProcess_SetCommandType {
 // The part's setting at +0x55c.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x55c];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_SetCommandType(uint32_t value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetCommandType(uint32_t value)
+void AIProcess::AIProcess_SetCommandType(uint32_t value)
 {
-    if (part)
-        part->setting = value;
+    if (pHigh)
+        pHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetCommandType
 
@@ -6123,21 +6123,21 @@ unsigned char AIProcess_QBlockPackageEvalForCompanionCommand(__int64 obj, __int6
 // @f4 0x140e3b150
 namespace ns_AIProcess_GetCurrentRetrieveTarget {
 // The part's value at +0x560.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x560];
     void* value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     void* AIProcess_GetCurrentRetrieveTarget() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetCurrentRetrieveTarget() const
+void* AIProcess::AIProcess_GetCurrentRetrieveTarget() const
 {
     return part ? part->value : 0;
 }
@@ -6398,44 +6398,44 @@ bool HasOptionalByteAt10Offset574(const uint8_t* const* fields) {
 
 // @f4 0x140e3b290
 namespace ns_AIProcess_SetTalkingtoPC {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetTalkingtoPC(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x574] = v; }
+void AIProcess_SetTalkingtoPC(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x574] = v; }
 }   // namespace ns_AIProcess_SetTalkingtoPC
 
 // @f4 0x140e3b2b0
 namespace ns_AIProcess_SetBreathTimer {
 // AIProcess_SetBreathTimer: sets the float at +0x3EC of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -6445,8 +6445,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -6460,10 +6460,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -6480,7 +6480,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -6492,29 +6492,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -6525,7 +6525,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -6536,22 +6536,22 @@ struct Inner {
     uint64_t unk3D0;  // 3D0
     uint64_t unk3D8;  // 3D8
     uint64_t unk3E0;  // 3E0
-    uint32_t unk3E8;  // 3E8
+    uint32_t fDetectGreetTimer;  // 3E8
     float    value;  // 3EC
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetBreathTimer(float a_value);
 };
 
-void Object::AIProcess_SetBreathTimer(float a_value)
+void AIProcess::AIProcess_SetBreathTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetBreathTimer
@@ -6564,21 +6564,21 @@ struct Member {
 };
 
 // The part's value at +0x3ec.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x3ec];
     float value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     float AIProcess_GetBreathTimer() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::AIProcess_GetBreathTimer() const
+float AIProcess::AIProcess_GetBreathTimer() const
 {
     return part ? part->value : 20.0f;
 }
@@ -6596,12 +6596,12 @@ bool HasOptionalByteAt10Offset570(const uint8_t* const* fields) {
 
 // @f4 0x140e3b320
 namespace ns_AIProcess_SetGreetingFlag {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetGreetingFlag(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x570] = v; }
+void AIProcess_SetGreetingFlag(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x570] = v; }
 }   // namespace ns_AIProcess_SetGreetingFlag
 
 // @f4 0x140e3b340
@@ -6618,32 +6618,32 @@ float ReadOptionalFloatAt10Offset3C8(const float* const* pointers) {
 namespace ns_AIProcess_SetSoundDelay {
 // AIProcess_SetSoundDelay: sets the float at +0x3C8 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -6653,8 +6653,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -6668,10 +6668,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -6688,7 +6688,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -6700,29 +6700,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -6733,7 +6733,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -6743,18 +6743,18 @@ struct Inner {
     float    value;  // 3C8
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetSoundDelay(float a_value);
 };
 
-void Object::AIProcess_SetSoundDelay(float a_value)
+void AIProcess::AIProcess_SetSoundDelay(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetSoundDelay
@@ -6812,32 +6812,32 @@ void AIProcess::GetPreviousDynamicIdleCRCSImpl(unsigned int* CRCA, unsigned int 
 namespace ns_AIProcess_SetIdleTimer {
 // AIProcess_SetIdleTimer: sets the float at +0x3E4 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -6847,8 +6847,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -6862,10 +6862,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -6882,7 +6882,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -6894,29 +6894,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -6927,7 +6927,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -6937,19 +6937,19 @@ struct Inner {
     uint64_t unk3C8;  // 3C8
     uint64_t unk3D0;  // 3D0
     uint64_t unk3D8;  // 3D8
-    uint32_t unk3E0;  // 3E0
+    uint32_t fExclusiveTimer;  // 3E0
     float    value;  // 3E4
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* inner;  // 10
 
     void AIProcess_SetIdleTimer(float a_value);
 };
 
-void Object::AIProcess_SetIdleTimer(float a_value)
+void AIProcess::AIProcess_SetIdleTimer(float a_value)
 {
     if (inner) {
         inner->value = a_value;
@@ -7097,32 +7097,32 @@ void AIProcess_CallforHelp(void*, void*, void* value3)
 namespace ns_AIProcess_SetStaggerDirection {
 // AIProcess_SetStaggerDirection: sets the float at +0x358 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -7132,8 +7132,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -7147,10 +7147,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -7167,7 +7167,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -7179,47 +7179,47 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
     float    value;  // 358
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetStaggerDirection(float a_value);
 };
 
-void Object::AIProcess_SetStaggerDirection(float a_value)
+void AIProcess::AIProcess_SetStaggerDirection(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetStaggerDirection
@@ -7238,32 +7238,32 @@ float ReadOptionalFloatAt10Offset358(const float* const* pointers) {
 namespace ns_AIProcess_SetStaggerMagnitude {
 // AIProcess_SetStaggerMagnitude: sets the float at +0x35C of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -7273,8 +7273,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -7288,10 +7288,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -7308,7 +7308,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -7320,48 +7320,48 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
-    uint32_t unk358;  // 358
+    uint32_t fStaggerDirection;  // 358
     float    value;  // 35C
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetStaggerMagnitude(float a_value);
 };
 
-void Object::AIProcess_SetStaggerMagnitude(float a_value)
+void AIProcess::AIProcess_SetStaggerMagnitude(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetStaggerMagnitude
@@ -7573,32 +7573,32 @@ float ReadOptionalFloatAt10Offset380(const float* const* pointers) {
 namespace ns_AIProcess_SetProcedureEvalTimer {
 // AIProcess_SetProcedureEvalTimer: sets the float at +0x380 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -7608,8 +7608,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -7623,10 +7623,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -7643,7 +7643,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -7655,29 +7655,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -7689,18 +7689,18 @@ struct Inner {
     float    value;  // 380
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetProcedureEvalTimer(float a_value);
 };
 
-void Object::AIProcess_SetProcedureEvalTimer(float a_value)
+void AIProcess::AIProcess_SetProcedureEvalTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetProcedureEvalTimer
@@ -7796,22 +7796,22 @@ struct Inner {
     uint32_t flags;         // 0x0c
 };
 
-struct Middle {
+struct HighProcessData {
     char pad00[0x4a0];
     Inner* inner; // 0x4a0
 };
 
-struct Owner {
+struct AIProcess {
     char pad00[0x10];
-    Middle* middle;   // 0x10
+    HighProcessData* pHigh;   // 0x10
 
     bool AIProcess_GetWaitingforLipFile();
 };
 
-bool Owner::AIProcess_GetWaitingforLipFile()
+bool AIProcess::AIProcess_GetWaitingforLipFile()
 {
-    if (middle) {
-        Inner* inner = middle->inner;
+    if (pHigh) {
+        Inner* inner = pHigh->inner;
         if (inner) {
             uint32_t state = inner->flags & 0x70000000;
             if (state == 0x10000000 || state == 0x20000000)
@@ -7950,7 +7950,7 @@ struct Actor
     }
 };
 
-struct Object
+struct AIProcess
 {
     void* AIProcess_GetLipAnim() const;
 
@@ -7958,7 +7958,7 @@ struct Object
     Actor* actor; // 0x10
 };
 
-void* Object::AIProcess_GetLipAnim() const
+void* AIProcess::AIProcess_GetLipAnim() const
 {
     if (actor)
     {
@@ -7981,21 +7981,21 @@ struct Member {
 extern Member hNullLipHandleC;
 
 // The part's member at +0x4a0.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x4a0];
     Member member;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     Member* AIProcess_GetLipAnimHandle() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_GetLipAnimHandle() const
+Member* AIProcess::AIProcess_GetLipAnimHandle() const
 {
     return part ? &part->member : &hNullLipHandleC;
 }
@@ -8216,12 +8216,12 @@ void AIProcess::ClearLipAnim(Actor* apActor)
 
 // @f4 0x140e3c400
 namespace ns_AIProcess_SetPlantedExplosive {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetPlantedExplosive(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x57e] = v; }
+void AIProcess_SetPlantedExplosive(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x57e] = v; }
 }   // namespace ns_AIProcess_SetPlantedExplosive
 
 // @f4 0x140e3c420
@@ -8242,21 +8242,21 @@ struct Member {
 };
 
 // The part's value at +0x592.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x592];
     bool flag;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     bool AIProcess_QAggroRadiusStarted() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_QAggroRadiusStarted() const
+bool AIProcess::AIProcess_QAggroRadiusStarted() const
 {
     return part ? part->flag : false;
 }
@@ -8264,32 +8264,32 @@ bool Owner::AIProcess_QAggroRadiusStarted() const
 
 // @f4 0x140e3c460
 namespace ns_AIProcess_SetAggroRadiusStarted {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetAggroRadiusStarted(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x592] = v; }
+void AIProcess_SetAggroRadiusStarted(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x592] = v; }
 }   // namespace ns_AIProcess_SetAggroRadiusStarted
 
 // @f4 0x140e3c480
 namespace ns_AIProcess_GetSoundOutPutModel {
 // The part's value at +0x338.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x338];
     void* value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     void* AIProcess_GetSoundOutPutModel() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetSoundOutPutModel() const
+void* AIProcess::AIProcess_GetSoundOutPutModel() const
 {
     return part ? part->value : 0;
 }
@@ -8298,24 +8298,24 @@ void* Owner::AIProcess_GetSoundOutPutModel() const
 // @f4 0x140e3c4a0
 namespace ns_AIProcess_SetSoundOutPutModel {
 // The part's setting at +0x338.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x338];
     void* setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_SetSoundOutPutModel(void* value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetSoundOutPutModel(void* value)
+void AIProcess::AIProcess_SetSoundOutPutModel(void* value)
 {
-    if (part)
-        part->setting = value;
+    if (pHigh)
+        pHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetSoundOutPutModel
 
@@ -8331,29 +8331,29 @@ bool HasOptionalByteAt10Offset57D(const uint8_t* const* fields) {
 
 // @f4 0x140e3c4e0
 namespace ns_AIProcess_SetDualCasting {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetDualCasting(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x57d] = v; }
+void AIProcess_SetDualCasting(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x57d] = v; }
 }   // namespace ns_AIProcess_SetDualCasting
 
 // @f4 0x140e3c500
 namespace ns_AIProcess_GetLocationOffsetByWaterLevel {
 extern "C" void Actor_OffsetLocationByWaterLevel(void* self, void* other);
 
-struct Obj {
+struct AIProcess {
     uint8_t unk00[0x10];
-    uint8_t* ptr10;
+    uint8_t* pHigh;
 };
 
-extern "C" void* AIProcess_GetLocationOffsetByWaterLevel(Obj* self, void* arg)
+extern "C" void* AIProcess_GetLocationOffsetByWaterLevel(AIProcess* self, void* arg)
 {
-    uint8_t* p = self->ptr10;
+    uint8_t* p = self->pHigh;
     if (p != nullptr) {
         Actor_OffsetLocationByWaterLevel(arg, p + 0x328);
-        return self->ptr10 + 0x328;
+        return self->pHigh + 0x328;
     }
     return static_cast<uint8_t*>(arg) + 0xD0;
 }
@@ -8364,9 +8364,9 @@ namespace ns_AIProcess_SetLookAt {
 extern "C" bool PendingHeadTrackQueue_CheckPendingAndUpdateTarget(void* self, void* arg);
 extern "C" void PendingHeadTrackQueue_DoLookAt(void* self, void* a, void* b);
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[8];
-    uint8_t* ptr08;
+    uint8_t* pMiddleHigh;
 };
 
 struct Cls_target {
@@ -8374,13 +8374,13 @@ struct Cls_target {
     uint8_t flag4aa;
 };
 
-extern "C" void AIProcess_SetLookAt(Cls* self, void* a, void* b)
+extern "C" void AIProcess_SetLookAt(AIProcess* self, void* a, void* b)
 {
-    uint8_t* p = self->ptr08;
+    uint8_t* p = self->pMiddleHigh;
     if (p != nullptr) {
         if (!PendingHeadTrackQueue_CheckPendingAndUpdateTarget(p, b)) {
-            reinterpret_cast<Cls_target*>(self->ptr08)->flag4aa = 1;
-            PendingHeadTrackQueue_DoLookAt(self->ptr08, a, b);
+            reinterpret_cast<Cls_target*>(self->pMiddleHigh)->flag4aa = 1;
+            PendingHeadTrackQueue_DoLookAt(self->pMiddleHigh, a, b);
         }
     }
 }
@@ -8399,27 +8399,27 @@ bool HasOptionalByteAt8Offset4AA(const uint8_t* const* fields) {
 // @f4 0x140e3c5d0
 namespace ns_AIProcess_GetLookAtLocation {
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
-extern Member NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 // The part's member at +0x408.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x408];
-    Member member;
+    NiPoint3 member;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
-    Member* AIProcess_GetLookAtLocation() const;
+    NiPoint3* AIProcess_GetLookAtLocation() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_GetLookAtLocation() const
+NiPoint3* AIProcess::AIProcess_GetLookAtLocation() const
 {
     return part ? &part->member : &NiPoint3_ZERO;
 }
@@ -8524,18 +8524,18 @@ uint64_t AIProcess_SetHeadTrackPathingFaceTarget(uint64_t self, uint64_t arActor
 namespace ns_AIProcess_ClearHeadTrackFaceTarget {
 extern "C" void Actor_ClearLookAtTarget(void* self);
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[8];
-    uint8_t* ptr08;
+    uint8_t* pMiddleHigh;
 };
 
-struct Cls_arg {
+struct Actor {
     void** vtable;
 };
 
-extern "C" void AIProcess_ClearHeadTrackFaceTarget(Cls* self, Cls_arg* arg)
+extern "C" void AIProcess_ClearHeadTrackFaceTarget(AIProcess* self, Actor* arg)
 {
-    uint8_t* p = self->ptr08;
+    uint8_t* p = self->pMiddleHigh;
     if (p != nullptr) {
         if (p[0x4bb] != 0) {
             void** vtbl = arg->vtable;
@@ -8545,7 +8545,7 @@ extern "C" void AIProcess_ClearHeadTrackFaceTarget(Cls* self, Cls_arg* arg)
                 Actor_ClearLookAtTarget(arg);
             }
         }
-        self->ptr08[0x4bb] = 0;
+        self->pMiddleHigh[0x4bb] = 0;
     }
 }
 }   // namespace ns_AIProcess_ClearHeadTrackFaceTarget
@@ -8572,12 +8572,12 @@ bool HasOptionalByteAt10Offset56F(const uint8_t* const* fields) {
 
 // @f4 0x140e3c750
 namespace ns_AIProcess_SetAutomaticFireAtLeastOnce {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetAutomaticFireAtLeastOnce(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x56f] = v; }
+void AIProcess_SetAutomaticFireAtLeastOnce(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x56f] = v; }
 }   // namespace ns_AIProcess_SetAutomaticFireAtLeastOnce
 
 // @f4 0x140e3c770
@@ -8793,21 +8793,21 @@ struct Member {
 };
 
 // The part's value at +0x55a.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x55a];
     bool flag;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     bool AIProcess_GetTracerCounter() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_GetTracerCounter() const
+bool AIProcess::AIProcess_GetTracerCounter() const
 {
     return part ? part->flag : false;
 }
@@ -8815,30 +8815,30 @@ bool Owner::AIProcess_GetTracerCounter() const
 
 // @f4 0x140e3c910
 namespace ns_AIProcess_SetTracerCounter {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetTracerCounter(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x55a] = v; }
+void AIProcess_SetTracerCounter(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x55a] = v; }
 }   // namespace ns_AIProcess_SetTracerCounter
 
 // @f4 0x140e3c930
 namespace ns_AIProcess_SaveWeaponLastPos {
-struct Cls {
+struct AIProcess {
     uint8_t unk00[0x10];
-    uint8_t* ptr10;
+    uint8_t* pHigh;
 };
 
-struct Vec3 {
+struct NiPoint3 {
     uint32_t x;
     uint32_t y;
     uint32_t z;
 };
 
-extern "C" void AIProcess_SaveWeaponLastPos(Cls* self, uint32_t flag, Vec3* src)
+extern "C" void AIProcess_SaveWeaponLastPos(AIProcess* self, uint32_t flag, NiPoint3* src)
 {
-    uint8_t* p = self->ptr10;
+    uint8_t* p = self->pHigh;
     if (p == nullptr) {
         return;
     }
@@ -8917,29 +8917,29 @@ void AIProcess::SetLastGreeted(BSPointerHandle<TESObjectREFR> handle)
 
 // @f4 0x140e3cb10
 namespace ns_AIProcess_GetSoundHandle {
-struct AIProcess_GetSoundHandle_Entry
+struct BSSoundHandle
 {
     uint8_t data[8];
 };
 
-struct AIProcess_GetSoundHandle_Data
+struct HighProcessData
 {
     uint8_t             unk00[0x3cc];
-    AIProcess_GetSoundHandle_Entry entries[1]; // 0x3cc
+    BSSoundHandle entries[1]; // 0x3cc
 };
 
-extern AIProcess_GetSoundHandle_Entry BSSoundHandle_NullHandle;
+extern BSSoundHandle BSSoundHandle_NullHandle;
 
 // Reasoned: the indexed entry of the data (0x10), or the shared default.
-struct AIProcess_GetSoundHandle_Object
+struct AIProcess
 {
-    AIProcess_GetSoundHandle_Entry* AIProcess_GetSoundHandle(int32_t index) const;
+    BSSoundHandle* AIProcess_GetSoundHandle(int32_t index) const;
 
     uint8_t             unk00[0x10];
-    AIProcess_GetSoundHandle_Data* data; // 0x10
+    HighProcessData* data; // 0x10
 };
 
-AIProcess_GetSoundHandle_Entry* AIProcess_GetSoundHandle_Object::AIProcess_GetSoundHandle(int32_t index) const
+BSSoundHandle* AIProcess::AIProcess_GetSoundHandle(int32_t index) const
 {
     if (data)
         return &data->entries[index];
@@ -8973,16 +8973,16 @@ extern "C" void AIProcess_SetSoundHandle(void* rcx_ptr, int32_t edx_val, void* r
 
 // @f4 0x140e3cb60
 namespace ns_AIProcess_StopSoundHandle {
-struct Object;
-struct Object2;
+struct AIProcess;
+struct HighProcessData;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    HighProcessData* pHigh; // +0x10
 };
 
-struct Object2
+struct HighProcessData
 {
     uint8_t pad0[0x3cc];
     unsigned char m3cc; // +0x3cc
@@ -8994,18 +8994,18 @@ unsigned char BSSoundHandle_IsPlaying(void*);
 unsigned char BSSoundHandle_IsValid(void*, int);
 void BSSoundHandle_Release(void*, unsigned char);
 
-void AIProcess_StopSoundHandle(Object* apArg1, int apArg2)
+void AIProcess_StopSoundHandle(AIProcess* apArg1, int apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->pHigh != 0)
     {
-        if ((BSSoundHandle_IsValid((uint8_t*)&apArg1->m10->m3cc + ((__int64)apArg2 * 8), apArg2)) != 0)
+        if ((BSSoundHandle_IsValid((uint8_t*)&apArg1->pHigh->m3cc + ((__int64)apArg2 * 8), apArg2)) != 0)
         {
-            if ((BSSoundHandle_IsPlaying((uint8_t*)&apArg1->m10->m3cc + ((__int64)apArg2 * 8))) != 0)
+            if ((BSSoundHandle_IsPlaying((uint8_t*)&apArg1->pHigh->m3cc + ((__int64)apArg2 * 8))) != 0)
             {
-                BSSoundHandle_Stop((uint8_t*)&apArg1->m10->m3cc + ((__int64)apArg2 * 8));
+                BSSoundHandle_Stop((uint8_t*)&apArg1->pHigh->m3cc + ((__int64)apArg2 * 8));
             }
-            BSSoundHandle_Release((uint8_t*)&apArg1->m10->m3cc + ((__int64)apArg2 * 8), 1);
-            (*(void**)((uint8_t*)apArg1->m10 + ((__int64)apArg2 * 8) + 0x3cc)) = BSSoundHandle_NullHandle;
+            BSSoundHandle_Release((uint8_t*)&apArg1->pHigh->m3cc + ((__int64)apArg2 * 8), 1);
+            (*(void**)((uint8_t*)apArg1->pHigh + ((__int64)apArg2 * 8) + 0x3cc)) = BSSoundHandle_NullHandle;
         }
     }
 }
@@ -9016,14 +9016,14 @@ namespace ns_AIProcess_StartTorchSound {
 extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" void AIProcess_ForEachEquippedItem_lambda_c5a9f73b(void* self, uint8_t flag, void* args);
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[0x10];
-    void* ptr10;
+    void* pHigh;
 };
 
-extern "C" void AIProcess_StartTorchSound(Cls* self, void* arg)
+extern "C" void AIProcess_StartTorchSound(AIProcess* self, void* arg)
 {
-    void* p = self->ptr10;
+    void* p = self->pHigh;
     if (p != nullptr) {
         if (!BSSoundHandle_IsValid(static_cast<uint8_t*>(p) + 0x3D4)) {
             struct {
@@ -9051,24 +9051,24 @@ bool HasOptionalByteAt10Offset579(const uint8_t* const* fields) {
 // @f4 0x140e3cc70
 namespace ns_AIProcess_ClearMovementStopped {
 // The part's setting at +0x579.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x579];
     uint8_t setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_ClearMovementStopped();
 };
 
 // Sets the part's setting to 0, if there is a part.
-void Owner::AIProcess_ClearMovementStopped()
+void AIProcess::AIProcess_ClearMovementStopped()
 {
-    if (part)
-        part->setting = 0;
+    if (pHigh)
+        pHigh->setting = 0;
 }
 }   // namespace ns_AIProcess_ClearMovementStopped
 
@@ -9137,24 +9137,24 @@ float ReadOptionalFloatAt10Offset488(const float* const* pointers) {
 // @f4 0x140e3ce50
 namespace ns_AIProcess_ForceDetectionUpdate {
 // The part's setting at +0x4cc.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x4cc];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_ForceDetectionUpdate();
 };
 
 // Sets the part's setting to 3212836864, if there is a part.
-void Owner::AIProcess_ForceDetectionUpdate()
+void AIProcess::AIProcess_ForceDetectionUpdate()
 {
-    if (part)
-        part->setting = 3212836864;
+    if (pHigh)
+        pHigh->setting = 3212836864;
 }
 }   // namespace ns_AIProcess_ForceDetectionUpdate
 
@@ -9172,32 +9172,32 @@ float ReadOptionalFloatAt10Offset3DC(const float* const* pointers) {
 namespace ns_AIProcess_SetGreetingTimer {
 // AIProcess_SetGreetingTimer: sets the float at +0x3DC of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -9207,8 +9207,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -9222,10 +9222,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -9242,7 +9242,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -9254,29 +9254,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -9287,7 +9287,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -9300,18 +9300,18 @@ struct Inner {
     float    value;  // 3DC
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetGreetingTimer(float a_value);
 };
 
-void Object::AIProcess_SetGreetingTimer(float a_value)
+void AIProcess::AIProcess_SetGreetingTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetGreetingTimer
@@ -9319,21 +9319,21 @@ void Object::AIProcess_SetGreetingTimer(float a_value)
 // @f4 0x140e3ceb0
 namespace ns_AIProcess_GetLastGreeting {
 // The part's value at +0x400.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x400];
     void* value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     void* AIProcess_GetLastGreeting() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetLastGreeting() const
+void* AIProcess::AIProcess_GetLastGreeting() const
 {
     return part ? part->value : 0;
 }
@@ -9342,45 +9342,45 @@ void* Owner::AIProcess_GetLastGreeting() const
 // @f4 0x140e3ced0
 namespace ns_AIProcess_SetLastGreeting {
 // The part's setting at +0x400.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x400];
     void* setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_SetLastGreeting(void* value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetLastGreeting(void* value)
+void AIProcess::AIProcess_SetLastGreeting(void* value)
 {
-    if (part)
-        part->setting = value;
+    if (pHigh)
+        pHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetLastGreeting
 
 // @f4 0x140e3cef0
 namespace ns_AIProcess_GetNextGreeting {
 // The part's value at +0x408.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x408];
     void* value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     void* AIProcess_GetNextGreeting() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetNextGreeting() const
+void* AIProcess::AIProcess_GetNextGreeting() const
 {
     return part ? part->value : 0;
 }
@@ -9389,24 +9389,24 @@ void* Owner::AIProcess_GetNextGreeting() const
 // @f4 0x140e3cf10
 namespace ns_AIProcess_SetNextGreeting {
 // The part's setting at +0x408.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x408];
     void* setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_SetNextGreeting(void* value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetNextGreeting(void* value)
+void AIProcess::AIProcess_SetNextGreeting(void* value)
 {
-    if (part)
-        part->setting = value;
+    if (pHigh)
+        pHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetNextGreeting
 
@@ -9424,32 +9424,32 @@ float ReadOptionalFloatAt10Offset3E0(const float* const* pointers) {
 namespace ns_AIProcess_SetExclusiveTimer {
 // AIProcess_SetExclusiveTimer: sets the float at +0x3E0 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -9459,8 +9459,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -9474,10 +9474,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -9494,7 +9494,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -9506,29 +9506,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -9539,7 +9539,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -9552,18 +9552,18 @@ struct Inner {
     float    value;  // 3E0
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetExclusiveTimer(float a_value);
 };
 
-void Object::AIProcess_SetExclusiveTimer(float a_value)
+void AIProcess::AIProcess_SetExclusiveTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetExclusiveTimer
@@ -9582,32 +9582,32 @@ float ReadOptionalFloatAt10Offset3F4(const float* const* pointers) {
 namespace ns_AIProcess_SetDyingTimer {
 // AIProcess_SetDyingTimer: sets the float at +0x3F4 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -9617,8 +9617,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -9632,10 +9632,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -9652,7 +9652,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -9664,29 +9664,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -9697,7 +9697,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -9709,22 +9709,22 @@ struct Inner {
     uint64_t unk3D8;  // 3D8
     uint64_t unk3E0;  // 3E0
     uint64_t unk3E8;  // 3E8
-    uint32_t unk3F0;  // 3F0
+    uint32_t fVoiceTimer;  // 3F0
     float    value;  // 3F4
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetDyingTimer(float a_value);
 };
 
-void Object::AIProcess_SetDyingTimer(float a_value)
+void AIProcess::AIProcess_SetDyingTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetDyingTimer
@@ -9741,12 +9741,12 @@ bool HasOptionalByteAt10Offset577(const uint8_t* const* fields) {
 
 // @f4 0x140e3d0c0
 namespace ns_AIProcess_SetContinuingPackage {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetContinuingPackage(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x577] = v; }
+void AIProcess_SetContinuingPackage(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x577] = v; }
 }   // namespace ns_AIProcess_SetContinuingPackage
 
 // @f4 0x140e3d0e0
@@ -9775,24 +9775,24 @@ AITimeStamp AIProcess::GetLightLevelTimeStamp() const {
 // @f4 0x140e3d120
 namespace ns_AIProcess_SetLightLevelTimeStamp {
 // The part's setting at +0x49c.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x49c];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_SetLightLevelTimeStamp(uint32_t value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetLightLevelTimeStamp(uint32_t value)
+void AIProcess::AIProcess_SetLightLevelTimeStamp(uint32_t value)
 {
-    if (part)
-        part->setting = value;
+    if (pHigh)
+        pHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetLightLevelTimeStamp
 
@@ -9800,32 +9800,32 @@ void Owner::AIProcess_SetLightLevelTimeStamp(uint32_t value)
 namespace ns_AIProcess_SetPackageEndTimerValue {
 // AIProcess_SetPackageEndTimerValue: sets the float at +0x450 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -9835,8 +9835,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -9850,10 +9850,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -9870,7 +9870,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -9882,29 +9882,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -9915,7 +9915,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -9929,31 +9929,31 @@ struct Inner {
     uint64_t unk3E8;  // 3E8
     uint64_t unk3F0;  // 3F0
     uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
+    uint64_t pLastGreeting;  // 400
+    uint64_t pNextGreeting;  // 408
+    uint64_t pIdleToPlay;  // 410
+    uint64_t pTalkIdle;  // 418
+    uint64_t LoadingDynamicIdleFilename;  // 420
     uint64_t unk428;  // 428
-    uint64_t unk430;  // 430
-    uint64_t unk438;  // 438
+    uint64_t pCommandPackage;  // 430
+    uint64_t pGreetTopic;  // 438
     uint64_t unk440;  // 440
-    uint64_t unk448;  // 448
+    uint64_t hFaceGenGeomHandle;  // 448
     float    value;  // 450
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetPackageEndTimerValue(float a_value);
 };
 
-void Object::AIProcess_SetPackageEndTimerValue(float a_value)
+void AIProcess::AIProcess_SetPackageEndTimerValue(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetPackageEndTimerValue
@@ -9973,16 +9973,16 @@ namespace ns_AIProcess_GetStartedConversation {
 // The linked object; only its flag byte at +0x591 is read here (its layout is not known yet).
 struct LinkedData;
 
-struct Holder {
-    void* unk00;
-    void* unk08;
+struct AIProcess {
+    void* pMiddleLow;
+    void* pMiddleHigh;
     LinkedData* linked;
 
     bool AIProcess_GetStartedConversation() const;
 };
 
 // Returns the linked object's flag byte at +0x591, or false when nothing is linked.
-bool Holder::AIProcess_GetStartedConversation() const {
+bool AIProcess::AIProcess_GetStartedConversation() const {
     if (linked) {
         return *reinterpret_cast<bool*>((uint8_t*)linked + 0x591);
     }
@@ -9992,12 +9992,12 @@ bool Holder::AIProcess_GetStartedConversation() const {
 
 // @f4 0x140e3d1a0
 namespace ns_AIProcess_SetStartedConversation {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetStartedConversation(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x591] = v; }
+void AIProcess_SetStartedConversation(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x591] = v; }
 }   // namespace ns_AIProcess_SetStartedConversation
 
 // @f4 0x140e3d1c0
@@ -10006,30 +10006,30 @@ struct AIProcess;
 struct MiddleLowProcessData;
 struct MiddleHighProcessData;
 struct HighProcessData;
-struct SaveBuffer;
-struct Point3 {
+struct BGSSaveFormBuffer;
+struct NiPoint3 {
     float x, y, z;
-    Point3(const Point3& point) : x(point.x), y(point.y), z(point.z) {}
-    Point3& operator=(const Point3& point) {
+    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
+    NiPoint3& operator=(const NiPoint3& point) {
         x = point.x;
         y = point.y;
         z = point.z;
         return *this;
     }
 };
-struct __declspec(align(16)) AlignedPoint { float x, y, z, w; };
-struct MovementOutput {
-    AlignedPoint movementRotation, rotationSpeed;
-    float movementSpeed;
+struct __declspec(align(16)) NiPoint3A { float x, y, z, w; };
+struct ActorMovementData {
+    NiPoint3A movementRotation, rotationSpeed;
+    float HandlerData_fMovementSpeed;
     float alignment[3];
-    Point3 velocity, angularVelocity;
+    NiPoint3 velocity, angularVelocity;
 };
-struct Timer { float start, target; };
-struct GunState { uintptr_t collisionRequest; Timer updateTimer; float changedTime; };
+struct AITimer { float start, target; };
+struct GunStateData { uintptr_t collisionRequest; AITimer updateTimer; float changedTime; };
 struct AttackData { uintptr_t referenceState[2]; FixedString event; };
 struct EquippedItem { void* object; void* instance; void* slot; uint32_t index; void* data; };
 struct KnowledgeEntry { uint32_t formID; void* knowledge; };
-struct AvoidArea { Point3 avoidanceBounds[3]; float expiration; void* reference; AvoidArea* next; };
+struct AvoidAreaStruct { NiPoint3 avoidanceBounds[3]; float expiration; void* reference; AvoidAreaStruct* next; };
 struct ReferenceList { void* value; ReferenceList* next; };
 template<class T> struct ProcessArray : BSTArrayHeapAllocator, BSTArrayBase {
     T* Items() const { return static_cast<T*>(data); }
@@ -10046,27 +10046,27 @@ struct OwnedReference {
     } handle;
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(SaveBuffer*, uint32_t);
-void BGSSaveGameBuffer_SaveData_NiPoint3A(SaveBuffer*, const void*, uint32_t, bool);
-struct SaveBuffer {
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer*, uint32_t);
+void BGSSaveGameBuffer_SaveData_NiPoint3A(BGSSaveFormBuffer*, const void*, uint32_t, bool);
+struct BGSSaveFormBuffer {
     virtual void Reserved0();
     virtual void Reserved1();
     virtual void Reserved2();
     virtual void* GetActor();
-    unsigned char* data;
-    uint32_t capacity;
-    uint32_t position;
+    unsigned char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
     uintptr_t formContext;
-    uint8_t version;
+    uint8_t Header_cVersion;
 
     static bool SwapsBytes() { return false; }
     template<class T> void Write(T value) {
         if (!SwapsBytes()) {
-            const uint32_t end = position + sizeof(T);
-            if (end > capacity)
+            const uint32_t end = iBufferPosition + sizeof(T);
+            if (end > iBufferSize)
                 BGSSaveGameBuffer_ExpandBuffer(this, end);
-            *reinterpret_cast<T*>(data + position) = value;
-            position = end;
+            *reinterpret_cast<T*>(Buffer + iBufferPosition) = value;
+            iBufferPosition = end;
         }
     }
     template<class T> void SaveData(const T& value) {
@@ -10076,29 +10076,29 @@ struct SaveBuffer {
         }
         if (!SwapsBytes()) {
             const T copy = value;
-            const uint32_t end = position + sizeof(T);
-            if (end > capacity)
+            const uint32_t end = iBufferPosition + sizeof(T);
+            if (end > iBufferSize)
                 BGSSaveGameBuffer_ExpandBuffer(this, end);
-            *reinterpret_cast<T*>(data + position) = copy;
-            position = end;
+            *reinterpret_cast<T*>(Buffer + iBufferPosition) = copy;
+            iBufferPosition = end;
         }
     }
 };
-void BGSSaveGameBuffer_SaveFormID(SaveBuffer*, uint32_t, bool);
-void BGSSaveGameBuffer_SaveFormID_TESForm(SaveBuffer*, const void*, bool);
-void BGSSaveGameBuffer_SaveString(SaveBuffer*, const char*, bool);
-uint32_t BGSSaveGameBuffer_StartVariableSizedValue(SaveBuffer*);
-void BGSSaveGameBuffer_SaveVariableSizedValue(SaveBuffer*, uint32_t);
-void BGSSaveGameBuffer_SaveVariableSizedValue_2(SaveBuffer*, uint32_t, uint32_t);
-void BGSSaveGameBuffer_SaveDataEndian(SaveBuffer*, const void*, uint32_t, uint32_t, uint32_t);
-void BGSSaveGameBuffer_SaveData_NiPoint3A(SaveBuffer*, const void*, uint32_t, bool);
-void BGSSaveGameBuffer_SaveFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(SaveBuffer*, const uint32_t*, bool);
-void BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(SaveBuffer*, const uint32_t*, bool);
+void BGSSaveGameBuffer_SaveFormID(BGSSaveFormBuffer*, uint32_t, bool);
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer*, const void*, bool);
+void BGSSaveGameBuffer_SaveString(BGSSaveFormBuffer*, const char*, bool);
+uint32_t BGSSaveGameBuffer_StartVariableSizedValue(BGSSaveFormBuffer*);
+void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveFormBuffer*, uint32_t);
+void BGSSaveGameBuffer_SaveVariableSizedValue_2(BGSSaveFormBuffer*, uint32_t, uint32_t);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveFormBuffer*, const void*, uint32_t, uint32_t, uint32_t);
+void BGSSaveGameBuffer_SaveData_NiPoint3A(BGSSaveFormBuffer*, const void*, uint32_t, bool);
+void BGSSaveGameBuffer_SaveFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSSaveFormBuffer*, const uint32_t*, bool);
+void BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(BGSSaveFormBuffer*, const uint32_t*, bool);
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t*, OwnedReference**);
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t*, OwnedReference**);
-uint32_t MiddleHighUtil_SaveQueuedItems(void*, SaveBuffer*);
+uint32_t MiddleHighUtil_SaveQueuedItems(void*, BGSSaveFormBuffer*);
 bool Actor_ShouldSaveAnimationData(void*);
-void AIProcess_SaveCharController(AIProcess*, SaveBuffer*);
+void AIProcess_SaveCharController(AIProcess*, BGSSaveFormBuffer*);
 void BSFixedString_ctor_char(FixedString*, const char*);
 const char* BSFixedString_QString(FixedString*);
 extern FixedString BSFixedString_QEmptyString_empty;
@@ -10106,20 +10106,20 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern void atexit_BSFixedString_QEmptyString_empty();
 void atexit_atonexit(void (*)());
 
-void CachedValues_SaveGame(void*, SaveBuffer*);
-void ActorPackage_SaveGame(void*, SaveBuffer*);
-void AITimer_SaveGame(void*, SaveBuffer*);
-void ActiveEffectList_Save(void*, SaveBuffer*);
-void EquippedItem_SaveGame(void*, SaveBuffer*);
-void AITimeStamp_SaveGame(void*, SaveBuffer*);
-void DialogueItem_SaveGame(void*, SaveBuffer*);
-void SaveGame_AvoidArea(void*, SaveBuffer*);
-void SaveGame_DetectionEvent(void*, SaveBuffer*);
-void SaveGame_QueuedDialogType(void*, SaveBuffer*);
-void ActorKnowledge_SaveGame(void*, SaveBuffer*);
-void BGSAnimationSystemUtils_SaveActiveDynamicIdlesForActor(void*, SaveBuffer*);
-void BGSAnimationSystemUtils_SaveUnrecoverableSubgraphsForActor(void*, SaveBuffer*);
-void SaveGame_ReanimateData(void*, SaveBuffer*);
+void CachedValues_SaveGame(void*, BGSSaveFormBuffer*);
+void ActorPackage_SaveGame(void*, BGSSaveFormBuffer*);
+void AITimer_SaveGame(void*, BGSSaveFormBuffer*);
+void ActiveEffectList_Save(void*, BGSSaveFormBuffer*);
+void EquippedItem_SaveGame(void*, BGSSaveFormBuffer*);
+void AITimeStamp_SaveGame(void*, BGSSaveFormBuffer*);
+void DialogueItem_SaveGame(void*, BGSSaveFormBuffer*);
+void SaveGame_AvoidArea(void*, BGSSaveFormBuffer*);
+void SaveGame_DetectionEvent(void*, BGSSaveFormBuffer*);
+void SaveGame_QueuedDialogType(void*, BGSSaveFormBuffer*);
+void ActorKnowledge_SaveGame(void*, BGSSaveFormBuffer*);
+void BGSAnimationSystemUtils_SaveActiveDynamicIdlesForActor(void*, BGSSaveFormBuffer*);
+void BGSAnimationSystemUtils_SaveUnrecoverableSubgraphsForActor(void*, BGSSaveFormBuffer*);
+void SaveGame_ReanimateData(void*, BGSSaveFormBuffer*);
 
 struct MiddleLowProcessData {
     int32_t hourPackageEvaluated;
@@ -10150,11 +10150,11 @@ struct MiddleHighProcessData {
     ProcessComponent<0x30> runOncePackage;
     ProcessArray<uint32_t> deadDetectList;
     ReferenceList refListChairBed;
-    Point3 rotation;
-    Point3 rotationSpeed;
-    Point3 actorMountPosition;
-    Point3 furniturePathPoint;
-    Point3 lastSeenPosition;
+    NiPoint3 rotation;
+    NiPoint3 rotationSpeed;
+    NiPoint3 actorMountPosition;
+    NiPoint3 furniturePathPoint;
+    NiPoint3 lastSeenPosition;
     uint32_t bleedoutAttacker;
     uint32_t wardState;
     void* animResponse;
@@ -10198,7 +10198,7 @@ struct MiddleHighProcessData {
     QueuedFile* bodyPartPreload;
     TESIdleForm* lastIdlePlayed;
     AIPerkData* perkData;
-    Point3 lookAtLocation;
+    NiPoint3 lookAtLocation;
     float pursueTimer;
     float furnitureAngle;
     float furnitureEntryFootstepDeltaTarget;
@@ -10285,7 +10285,7 @@ class Crime;
 class TESForm;
 struct HighProcessData {
     ProcessComponent<0x8> nonMorphChannelsInstance;
-    GunState gunState;
+    GunStateData gunState;
     ProcessComponent<0x20> replayDelay;
     uint32_t voiceState;
     TESShout* currentShout;
@@ -10300,14 +10300,14 @@ struct HighProcessData {
     IAIWorldLocation* sandBoxLocation;
     ProcessComponent<0x18> lastSpokenToArray;
     ProcessComponent<0x38> animSequencer;
-    Point3 pathingCurrentMovementSpeed;
-    Point3 pathingCurrentRotationSpeed;
-    Point3 pathingDesiredPosition;
-    Point3 pathingDesiredOrientation;
-    Point3 pathingDesiredMovementSpeed;
-    Point3 pathingDesiredRotationSpeed;
+    NiPoint3 pathingCurrentMovementSpeed;
+    NiPoint3 pathingCurrentRotationSpeed;
+    NiPoint3 pathingDesiredPosition;
+    NiPoint3 pathingDesiredOrientation;
+    NiPoint3 pathingDesiredMovementSpeed;
+    NiPoint3 pathingDesiredRotationSpeed;
     ProcessComponent<0x10> pathingIdleSelectionEnums;
-    MovementOutput movementOutput;
+    ActorMovementData movementOutput;
     float motionFeedbackTimer;
     float lastBumpDirection;
     uint32_t lastExtDoorActivated;
@@ -10323,7 +10323,7 @@ struct HighProcessData {
     uint32_t headTrackingTargets[6];
     bool headTrackingTargetFlags[6];
     float headTrackTargetTimer;
-    Point3 headTrackTargetOffset;
+    NiPoint3 headTrackTargetOffset;
     float headTrackHoldOffsetHoldTimer;
     float headTrackTargetOffsetTimer;
     uint32_t eyeTrackHandle;
@@ -10338,7 +10338,7 @@ struct HighProcessData {
     float bumpReactionTimer;
     uint32_t bumped;
     float takeBackTimer;
-    AvoidArea* avoidAreas;
+    AvoidAreaStruct* avoidAreas;
     float avoidWaitTimer;
     uint32_t playerActionReactionType;
     FixedString strVoiceSubtitle;
@@ -10346,11 +10346,11 @@ struct HighProcessData {
     ProcessComponent<0x8> knowledgeLock;
     ProcessArray<void*> queueofGreetingsArray;
     AttackData* attackData;
-    Point3 locationOffsetByWaterPoint;
+    NiPoint3 locationOffsetByWaterPoint;
     BGSSoundOutput* outputModel;
     uint32_t activateTopicID;
     float distanceSqFromPlayer;
-    Point3 deathForceDirection;
+    NiPoint3 deathForceDirection;
     float deathForce;
     float staggerDirection;
     float staggerMagnitude;
@@ -10371,8 +10371,8 @@ struct HighProcessData {
     float turnTime;
     float evaluateAcquireTimer;
     int16_t lastDetection;
-    Point3 leftWeaponLastPos;
-    Point3 rightWeaponLastPos;
+    NiPoint3 leftWeaponLastPos;
+    NiPoint3 rightWeaponLastPos;
     uint32_t greetActor;
     float soundDelay;
     ProcessComponent<0x8> soundHandle[2];
@@ -10416,13 +10416,13 @@ struct HighProcessData {
     uint32_t detectionCounter;
     DetectionEvent* actorsGeneratedDetectionEvent;
     void* detectionListener;
-    Timer updateDetectionTimer;
+    AITimer updateDetectionTimer;
     PathingRequest* pathingRequest;
     ProcessComponent<0x18> queuedActions;
     ProcessComponent<0x18> queuedAdjustments;
     ProcessComponent<0x18> lastQueuedAdjustments;
-    Point3 animationDelta;
-    Point3 animationAngleMod;
+    NiPoint3 animationDelta;
+    NiPoint3 animationAngleMod;
     float animationUpdateDeltaTime;
     float absorbVisualTimer;
     float hitReactionTimer;
@@ -10512,7 +10512,7 @@ struct AIProcess {
     float deathTime;
     float trackedDamage;
     TESBoundObject* itemBeingUsed;
-    Timer combatDelayTimer;
+    AITimer combatDelayTimer;
     uint32_t followTarget;
     uint32_t target;
     uint32_t genericLocation;
@@ -10546,7 +10546,7 @@ static inline OwnedReference* ResolveActor(const uint32_t& arHandle)
     return reference;
 }
 
-void AIProcess_SaveGame(AIProcess* process, SaveBuffer* writer)
+void AIProcess_SaveGame(AIProcess* process, BGSSaveFormBuffer* writer)
 {
     writer->Write(process->hourLastProcessed);
     writer->Write(process->dateLastProcessed);
@@ -10766,19 +10766,19 @@ void AIProcess_SaveGame(AIProcess* process, SaveBuffer* writer)
         if (hasGreeting)
             DialogueItem_SaveGame(process->high->greetTopic, writer);
         const uint32_t areaOffset = BGSSaveGameBuffer_StartVariableSizedValue(writer);
-        for (AvoidArea* area = process->high->avoidAreas; area; area = area->next)
+        for (AvoidAreaStruct* area = process->high->avoidAreas; area; area = area->next)
             SaveGame_AvoidArea(area, writer);
         BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, 0, areaOffset);
         bool hasDetectionEvent = process->high->actorsGeneratedDetectionEvent != 0;
         writer->SaveData(hasDetectionEvent);
         if (hasDetectionEvent)
             SaveGame_DetectionEvent(process->high->actorsGeneratedDetectionEvent, writer);
-        uint8_t ucversion = writer->version;
+        uint8_t ucversion = writer->Header_cVersion;
         writer->SaveData(ucversion);
         const uint32_t dataOffset = BGSSaveGameBuffer_StartVariableSizedValue(writer);
-        const uint32_t dataStart = writer->position;
+        const uint32_t dataStart = writer->iBufferPosition;
         AIProcess_SaveCharController(process, writer);
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, writer->position - dataStart, dataOffset);
+        BGSSaveGameBuffer_SaveVariableSizedValue_2(writer, writer->iBufferPosition - dataStart, dataOffset);
         writer->Write(process->high->dualCasting);
         const uint32_t greetings = (&process->high->queueofGreetingsArray) ? process->high->queueofGreetingsArray.size : 0;
         BGSSaveGameBuffer_SaveVariableSizedValue(writer, greetings);
@@ -10854,7 +10854,7 @@ void AIProcess_SaveGame(AIProcess* process, SaveBuffer* writer)
         AITimer_SaveGame(&process->high->gunState.updateTimer, writer);
         AITimeStamp_SaveGame(&process->high->gunState.changedTime, writer);
         writer->Write(process->high->tracerCounter);
-        writer->Write(process->high->movementOutput.movementSpeed);
+        writer->Write(process->high->movementOutput.HandlerData_fMovementSpeed);
         BGSSaveGameBuffer_SaveData_NiPoint3A(writer, &process->high->movementOutput.movementRotation, 16, false);
         BGSSaveGameBuffer_SaveData_NiPoint3A(writer, &process->high->movementOutput.rotationSpeed, 16, false);
         writer->Write(process->high->movementOutput.velocity);
@@ -10901,15 +10901,15 @@ public:
     ReaderFormContext formContext;
 };
 typedef BGSLoadFormBuffer SaveReader;
-struct __declspec(align(16)) AlignedPoint { float x, y, z, w; };
-struct MovementOutput {
-    AlignedPoint movementRotation, rotationSpeed;
-    float movementSpeed;
+struct __declspec(align(16)) NiPoint3A { float x, y, z, w; };
+struct ActorMovementData {
+    NiPoint3A movementRotation, rotationSpeed;
+    float HandlerData_fMovementSpeed;
     float alignment[3];
     Point3 velocity, angularVelocity;
 };
-struct Timer { float start, target; };
-struct GunState { uintptr_t collisionRequest; Timer updateTimer; float changedTime; };
+struct AITimer { float start, target; };
+struct GunStateData { uintptr_t collisionRequest; AITimer updateTimer; float changedTime; };
 struct RefObject {
     virtual ~RefObject();
     virtual void DeleteThis();
@@ -10926,17 +10926,17 @@ struct PointerHandle {
     PointerHandle& operator=(uint32_t v) { handle = v; return *this; }
     operator uint32_t() const { return handle; }
 };
-struct TimeStamp {
+struct AITimeStamp {
     float value;
-    TimeStamp() : value(-FLT_MAX) {}
-    TimeStamp& operator=(float v) { value = v; return *this; }
+    AITimeStamp() : value(-FLT_MAX) {}
+    AITimeStamp& operator=(float v) { value = v; return *this; }
 };
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
 struct DetectionEvent {
     uint32_t level;
     Point3 position;
-    TimeStamp time;
+    AITimeStamp time;
     PointerHandle actor;
     DetectionEvent() {
         level = 0;
@@ -10951,12 +10951,12 @@ struct ReanimateData { uint32_t actor; void* spell; };
 struct AttackData { uintptr_t referenceState[2]; FixedString event; };
 struct EquippedItem { void* object; void* instance; void* slot; uint32_t index; void* data; };
 struct KnowledgeEntry { uint32_t formID; void* knowledge; };
-struct AvoidArea {
+struct AvoidAreaStruct {
     Point3 avoidanceBounds[3];
     float expiration;
     void* reference;
-    AvoidArea* next;
-    AvoidArea() : expiration(FLT_MAX), reference(nullptr), next(nullptr) {}
+    AvoidAreaStruct* next;
+    AvoidAreaStruct() : expiration(FLT_MAX), reference(nullptr), next(nullptr) {}
 };
 struct ReferenceList { void* value; ReferenceList* next; explicit ReferenceList(void* item) : value(item), next(0) {} };
 template<class T> struct ProcessArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -11096,7 +11096,7 @@ struct MiddleHighProcessData {
 
 struct HighProcessData {
     void* nonMorphChannelsInstance;
-    GunState gunState;
+    GunStateData gunState;
     ProcessComponent<0x20> replayDelay;
     uint32_t voiceState;
     void* currentShout;
@@ -11118,7 +11118,7 @@ struct HighProcessData {
     Point3 pathingDesiredMovementSpeed;
     Point3 pathingDesiredRotationSpeed;
     ProcessComponent<0x10> pathingIdleSelectionEnums;
-    MovementOutput movementOutput;
+    ActorMovementData movementOutput;
     float motionFeedbackTimer;
     float lastBumpDirection;
     uint32_t lastExtDoorActivated;
@@ -11149,7 +11149,7 @@ struct HighProcessData {
     float bumpReactionTimer;
     uint32_t bumped;
     float takeBackTimer;
-    AvoidArea* avoidAreas;
+    AvoidAreaStruct* avoidAreas;
     float avoidWaitTimer;
     uint32_t playerActionReactionType;
     FixedString strVoiceSubtitle;
@@ -11227,7 +11227,7 @@ struct HighProcessData {
     uint32_t detectionCounter;
     DetectionEvent* actorsGeneratedDetectionEvent;
     void* detectionListener;
-    Timer updateDetectionTimer;
+    AITimer updateDetectionTimer;
     void* pathingRequest;
     ProcessComponent<0x18> queuedActions;
     ProcessComponent<0x18> queuedAdjustments;
@@ -11325,7 +11325,7 @@ public:
     float deathTime;
     float trackedDamage;
     void* itemBeingUsed;
-    Timer combatDelayTimer;
+    AITimer combatDelayTimer;
     uint32_t followTarget;
     uint32_t target;
     uint32_t genericLocation;
@@ -11476,7 +11476,7 @@ public:
 void DialogueItem_LoadGame(void*, SaveReader*);
 struct PathingStreamLoadGame { void* dispatch; SaveReader* reader; };
 void PathingStreamLoadGame_ctor(PathingStreamLoadGame*, SaveReader*);
-void BSPathingAvoidNode_Read(AvoidArea*, PathingStreamLoadGame*);
+void BSPathingAvoidNode_Read(AvoidAreaStruct*, PathingStreamLoadGame*);
 void PathingStreamLoadGame_dtor(PathingStreamLoadGame*);
 extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
 extern void* pSaveLoadGame;
@@ -11831,8 +11831,8 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
         uint32_t areas = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
         process->high->avoidAreas = nullptr;
         while (areas > 0) {
-            void* storage = Allocate(sizeof(AvoidArea));
-            AvoidArea* area = storage ? new (storage) AvoidArea() : nullptr;
+            void* storage = Allocate(sizeof(AvoidAreaStruct));
+            AvoidAreaStruct* area = storage ? new (storage) AvoidAreaStruct() : nullptr;
             PathingStreamLoadGame bounds;
             PathingStreamLoadGame_ctor(&bounds, apLoadGameBuffer);
             BSPathingAvoidNode_Read(area, &bounds);
@@ -11996,7 +11996,7 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
         AITimer_LoadGame(&process->high->gunState.updateTimer, apLoadGameBuffer);
         AITimeStamp_LoadGame(&process->high->gunState.changedTime, apLoadGameBuffer);
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->high->tracerCounter, 1, 1);
-        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->high->movementOutput.movementSpeed, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->high->movementOutput.HandlerData_fMovementSpeed, 4, 4);
         BGSLoadGameBuffer_LoadData_NiPoint3A(apLoadGameBuffer, &process->high->movementOutput.movementRotation, 16);
         BGSLoadGameBuffer_LoadData_NiPoint3A(apLoadGameBuffer, &process->high->movementOutput.rotationSpeed, 16);
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->high->movementOutput.velocity, 12, 4);
@@ -12206,7 +12206,7 @@ struct PackageEventAction
     TESTopicInfo* pTopicInfo;
 };
 
-class Package : public Form
+class TESPackage : public Form
 {
 public:
     uint8_t pad_20[0x88];
@@ -12223,27 +12223,27 @@ public:
 extern "C" void TESObjectREFR_Events_SendPackage(unsigned int auiFormID,
                               const Pointer<TESObjectREFR>& arRef,
                               int aeType);
-extern "C" TESTopicInfo* TESPackage_GetOnChangeTopicInfo(Package* apPack,
+extern "C" TESTopicInfo* TESPackage_GetOnChangeTopicInfo(TESPackage* apPack,
                                                  Actor* apActor);
 
-class Process
+class AIProcess
 {
 public:
     void* pMiddleLow;
     void* pMiddleHigh;
     void* pHigh;
 
-    void AIProcess_ChangePackage(Actor* apActor, Package* apPack);
+    void AIProcess_ChangePackage(Actor* apActor, TESPackage* apPack);
 };
 
-extern "C" bool AIProcess_SetupSpecialIdle(Process* apThis, Actor& arActor, int aeObject,
+extern "C" bool AIProcess_SetupSpecialIdle(AIProcess* apThis, Actor& arActor, int aeObject,
                               TESIdleForm* apIdle, bool abUnk,
                               TESObjectREFR* apTarget);
-extern "C" bool AIProcess_ProcessGreet_TESTopic(Process* apThis, Actor* apActor,
+extern "C" bool AIProcess_ProcessGreet_TESTopic(AIProcess* apThis, Actor* apActor,
                               TESTopic* apTopic, TESTopicInfo* apInfo,
                               bool abUnk1, bool abUnk2, bool abUnk3, bool abUnk4);
 
-void Process::AIProcess_ChangePackage(Actor* apActor, Package* apPack)
+void AIProcess::AIProcess_ChangePackage(Actor* apActor, TESPackage* apPack)
 {
     if (!apPack)
         return;
@@ -12301,32 +12301,32 @@ float ReadOptionalFloatAt10Offset498(const float* const* pointers) {
 namespace ns_AIProcess_SetPCapVoiceFailsafeTimer {
 // AIProcess_SetPCapVoiceFailsafeTimer: sets the float at +0x498 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -12336,8 +12336,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -12351,10 +12351,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -12371,7 +12371,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -12383,29 +12383,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -12416,7 +12416,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -12430,52 +12430,52 @@ struct Inner {
     uint64_t unk3E8;  // 3E8
     uint64_t unk3F0;  // 3F0
     uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
+    uint64_t pLastGreeting;  // 400
+    uint64_t pNextGreeting;  // 408
+    uint64_t pIdleToPlay;  // 410
+    uint64_t pTalkIdle;  // 418
+    uint64_t LoadingDynamicIdleFilename;  // 420
     uint64_t unk428;  // 428
-    uint64_t unk430;  // 430
-    uint64_t unk438;  // 438
+    uint64_t pCommandPackage;  // 430
+    uint64_t pGreetTopic;  // 438
     uint64_t unk440;  // 440
-    uint64_t unk448;  // 448
+    uint64_t hFaceGenGeomHandle;  // 448
     uint64_t unk450;  // 450
-    uint64_t unk458;  // 458
+    uint64_t pLastCrippleValue;  // 458
     uint64_t unk460;  // 460
-    uint64_t unk468;  // 468
+    uint64_t spHealthBarNode;  // 468
     uint64_t unk470;  // 470
     uint64_t unk478;  // 478
-    uint64_t unk480;  // 480
+    uint64_t pLeveledSpellList;  // 480
     uint64_t unk488;  // 488
     uint64_t unk490;  // 490
     float    value;  // 498
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetPCapVoiceFailsafeTimer(float a_value);
 };
 
-void Object::AIProcess_SetPCapVoiceFailsafeTimer(float a_value)
+void AIProcess::AIProcess_SetPCapVoiceFailsafeTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetPCapVoiceFailsafeTimer
 
 // @f4 0x140e43f30
 namespace ns_AIProcess_GetNumberGuardsArresting {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-int AIProcess_GetNumberGuardsArresting(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x478) : 0; }
+int AIProcess_GetNumberGuardsArresting(AIProcess* self) { return self->pHigh ? *(int*)(self->pHigh + 0x478) : 0; }
 }   // namespace ns_AIProcess_GetNumberGuardsArresting
 
 // @f4 0x140e43f50
@@ -12503,35 +12503,35 @@ void AIProcess_ModNumberGuardsArresting_Owner::AIProcess_ModNumberGuardsArrestin
 // @f4 0x140e43f70
 namespace ns_AIProcess_SetNumberGuardsArresting {
 // The part's setting at +0x478.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x478];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_SetNumberGuardsArresting(uint32_t value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetNumberGuardsArresting(uint32_t value)
+void AIProcess::AIProcess_SetNumberGuardsArresting(uint32_t value)
 {
-    if (part)
-        part->setting = value;
+    if (pHigh)
+        pHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetNumberGuardsArresting
 
 // @f4 0x140e447d0
 namespace ns_AIProcess_SetArrested {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetArrested(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x581] = v; }
+void AIProcess_SetArrested(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x581] = v; }
 }   // namespace ns_AIProcess_SetArrested
 
 // @f4 0x140e447f0
@@ -12547,33 +12547,33 @@ bool HasOptionalByteAt10Offset581(const uint8_t* const* fields) {
 // @f4 0x140e44890
 namespace ns_AIProcess_SetBumped {
 // The part's setting at +0x2c8.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x2c8];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_SetBumped(uint32_t value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetBumped(uint32_t value)
+void AIProcess::AIProcess_SetBumped(uint32_t value)
 {
-    if (part)
-        part->setting = value;
+    if (pHigh)
+        pHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetBumped
 
 // @f4 0x140e448b0
 namespace ns_AIProcess_GetBumped {
-struct TargetStruct
+struct AIProcess
 {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* pHigh;
 };
 
 struct DataStruct
@@ -12582,9 +12582,9 @@ struct DataStruct
     uint32_t unk2c8;
 };
 
-extern "C" uint32_t AIProcess_GetBumped(TargetStruct* self)
+extern "C" uint32_t AIProcess_GetBumped(AIProcess* self)
 {
-    void* data_ptr = self->unk10;
+    void* data_ptr = self->pHigh;
 
     if (data_ptr != nullptr)
     {
@@ -12603,25 +12603,25 @@ namespace ns_AIProcess_FillBumpTimer {
 extern float fBumpReactionSmallWaitTimer_uValue_str;
 extern float AITimer_fTimer;
 
-struct AIProcess_FillBumpTimer_Target
+struct HighProcessData
 {
     uint8_t unk00[0x2c4];
     float   value; // 0x2c4
 };
 
 // Reasoned: sets the target's value to the base value plus the global offset.
-struct AIProcess_FillBumpTimer_Object
+struct AIProcess
 {
     void AIProcess_FillBumpTimer();
 
     uint8_t           unk00[0x10];
-    AIProcess_FillBumpTimer_Target*    target; // 0x10
+    HighProcessData*    pHigh; // 0x10
 };
 
-void AIProcess_FillBumpTimer_Object::AIProcess_FillBumpTimer()
+void AIProcess::AIProcess_FillBumpTimer()
 {
-    if (target)
-        target->value = AITimer_fTimer + fBumpReactionSmallWaitTimer_uValue_str;
+    if (pHigh)
+        pHigh->value = AITimer_fTimer + fBumpReactionSmallWaitTimer_uValue_str;
 }
 }   // namespace ns_AIProcess_FillBumpTimer
 
@@ -12648,12 +12648,12 @@ extern "C" void AIProcess_ClearBumpTimer(AIProcess_ClearBumpTimer_Object* self) 
 
 // @f4 0x140e44ad0
 namespace ns_AIProcess_GetFadeState {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-int AIProcess_GetFadeState(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x220) : 0; }
+int AIProcess_GetFadeState(AIProcess* self) { return self->pHigh ? *(int*)(self->pHigh + 0x220) : 0; }
 }   // namespace ns_AIProcess_GetFadeState
 
 // @f4 0x140e44af0
@@ -12727,21 +12727,21 @@ struct Member {
 };
 
 // The part's value at +0x224.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x224];
     float value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     float AIProcess_GetFadeAlpha() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::AIProcess_GetFadeAlpha() const
+float AIProcess::AIProcess_GetFadeAlpha() const
 {
     return part ? part->value : 1.0f;
 }
@@ -12776,20 +12776,20 @@ extern "C" void AIProcess_SkipFadeIn(AIProcess_SkipFadeIn_Struct* self, void* ob
 
 // @f4 0x140e45170
 namespace ns_AIProcess_ForceFadeToNormal {
-struct State
+struct HighProcessData
 {
     uint8_t unknown000[0x220];
-    uint32_t unknown220;
-    uint32_t unknown224;
+    uint32_t eFadeState;
+    uint32_t fFadeAlpha;
 };
 
-struct Target
+struct AIProcess
 {
     uint8_t unknown000[0x10];
-    State* state;
+    HighProcessData* pHigh;
 };
 
-struct Source
+struct Actor
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -13045,12 +13045,12 @@ struct Source
     virtual void unknown7d8();
 };
 
-void AIProcess_ForceFadeToNormal(Target* object, Source* source)
+void AIProcess_ForceFadeToNormal(AIProcess* object, Actor* source)
 {
-    if (object->state != NULL)
+    if (object->pHigh != NULL)
     {
-        object->state->unknown224 = 0x3f800000;
-        object->state->unknown220 = 0;
+        object->pHigh->fFadeAlpha = 0x3f800000;
+        object->pHigh->eFadeState = 0;
         source->unknown7d8();
     }
 }
@@ -13070,32 +13070,32 @@ float ReadOptionalFloatAt10Offset230(const float* const* pointers) {
 namespace ns_AIProcess_SetElevatorFadeTimer {
 // AIProcess_SetElevatorFadeTimer: sets the float at +0x230 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -13105,8 +13105,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -13120,10 +13120,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -13140,22 +13140,22 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     float    value;  // 230
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetElevatorFadeTimer(float a_value);
 };
 
-void Object::AIProcess_SetElevatorFadeTimer(float a_value)
+void AIProcess::AIProcess_SetElevatorFadeTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetElevatorFadeTimer
@@ -13235,24 +13235,24 @@ void AIProcess_SetScriptHeadTrackTarget(uint64_t self, uint64_t apForActor, uint
 namespace ns_AIProcess_SetCombatHeadTrackTarget {
 struct Target;
 
-struct Owner
+struct AIProcess
 {
     void AIProcess_SetCombatHeadTrackTarget(void* a, void* b);
 
     char pad00[8];
-    void* first;                // 0x08
-    Target* target;   // 0x10
+    void* pMiddleHigh;                // 0x08
+    Target* pHigh;   // 0x10
 };
 
-void* AIProcess_GetFaceAnimationData(Owner* owner, void* a);
+void* AIProcess_GetFaceAnimationData(AIProcess* owner, void* a);
 void SetHeadTrackTargetUtil(Target* target, void* first, void* a, uint32_t mode, void* b, void* extra);
 
-void Owner::AIProcess_SetCombatHeadTrackTarget(void* a, void* b)
+void AIProcess::AIProcess_SetCombatHeadTrackTarget(void* a, void* b)
 {
-    if (target)
+    if (pHigh)
     {
         void* extra = AIProcess_GetFaceAnimationData(this, a);
-        SetHeadTrackTargetUtil(target, first, a, 2, b, extra);
+        SetHeadTrackTargetUtil(pHigh, pMiddleHigh, a, 2, b, extra);
     }
 }
 }   // namespace ns_AIProcess_SetCombatHeadTrackTarget
@@ -13321,19 +13321,19 @@ extern "C" void* AIProcess_GetFaceAnimationData(void* self);
 extern "C" void OnNewHeadTrackTarget(void* a, void* b, void* c, void* d);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* pMiddleHigh;
+    void* pHigh;
 };
 
-extern "C" void AIProcess_ClearDefaultHeadTrackTarget(Cls* self, void* arg)
+extern "C" void AIProcess_ClearDefaultHeadTrackTarget(AIProcess* self, void* arg)
 {
-    if (self->unk10 != nullptr) {
+    if (self->pHigh != nullptr) {
         void* rax = AIProcess_GetFaceAnimationData(self);
         uint32_t r8d = BSUntypedPointerHandle_21_5_hNull;
-        uint8_t* rcx = static_cast<uint8_t*>(self->unk10);
-        void* rdx = self->unk08;
+        uint8_t* rcx = static_cast<uint8_t*>(self->pHigh);
+        void* rdx = self->pMiddleHigh;
         *reinterpret_cast<uint32_t*>(rcx + 0x234) = r8d;
         rcx[0x24c] = 0;
         OnNewHeadTrackTarget(rcx, rdx, arg, rax);
@@ -13470,19 +13470,19 @@ extern "C" void ClearHeadTrackTarget_OptionalDefaultHold(void* a, void* b, void*
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" float fAIHoldDefaultHeadTrackTimer_uValue_str;
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* pMiddleHigh;
+    void* pHigh;
 };
 
-extern "C" void AIProcess_ClearProcedureHeadTrackTarget(Cls* self, void* apForActor, uint8_t abHoldDefault)
+extern "C" void AIProcess_ClearProcedureHeadTrackTarget(AIProcess* self, void* apForActor, uint8_t abHoldDefault)
 {
-    if (self->unk10 != nullptr) {
+    if (self->pHigh != nullptr) {
         void* rax = AIProcess_GetFaceAnimationData(self);
-        ClearHeadTrackTarget_OptionalDefaultHold(self->unk10, self->unk08, apForActor, 5, abHoldDefault, rax);
+        ClearHeadTrackTarget_OptionalDefaultHold(self->pHigh, self->pMiddleHigh, apForActor, 5, abHoldDefault, rax);
         if (abHoldDefault != 0) {
-            void* p = self->unk10;
+            void* p = self->pHigh;
             uint32_t* rcx;
             if (p != nullptr) {
                 rcx = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x234);
@@ -13501,31 +13501,31 @@ extern "C" void AIProcess_ClearProcedureHeadTrackTarget(Cls* self, void* apForAc
 namespace ns_AIProcess_ResetEyeTracking {
 extern uint32_t EyeTrackingService_uiInvalidEyeHandleC;
 
-struct Target
+struct HighProcessData
 {
 	char pad[0x26c];
 	uint32_t id;    // 0x26c
 };
 
-struct Owner
+struct AIProcess
 {
 	char pad[0x10];
-	Target* target;   // 0x10
+	HighProcessData* pHigh;   // 0x10
 	void AIProcess_ResetEyeTracking(void* arg);
 };
 
 void EyeTrackingService_RemoveEyeTarget(uint32_t* id, uint32_t value);
-void* AIProcess_GetFaceAnimationData(Owner* self, void* arg);
-void SetupEyeTrackingTarget(Target* target, void* arg, void* b, void* c);
+void* AIProcess_GetFaceAnimationData(AIProcess* self, void* arg);
+void SetupEyeTrackingTarget(HighProcessData* target, void* arg, void* b, void* c);
 
-void Owner::AIProcess_ResetEyeTracking(void* arg)
+void AIProcess::AIProcess_ResetEyeTracking(void* arg)
 {
-	if (target) {
-		uint32_t* id = &target->id;
+	if (pHigh) {
+		uint32_t* id = &pHigh->id;
 		if (*id != EyeTrackingService_uiInvalidEyeHandleC)
 			EyeTrackingService_RemoveEyeTarget(id, 0);
 		void* result = AIProcess_GetFaceAnimationData(this, arg);
-		SetupEyeTrackingTarget(target, arg, 0, result);
+		SetupEyeTrackingTarget(pHigh, arg, 0, result);
 	}
 }
 }   // namespace ns_AIProcess_ResetEyeTracking
@@ -13534,32 +13534,32 @@ void Owner::AIProcess_ResetEyeTracking(void* arg)
 namespace ns_AIProcess_SetHeadTrackOffsetTimer {
 // AIProcess_SetHeadTrackOffsetTimer: sets the float at +0x268 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -13569,8 +13569,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -13584,10 +13584,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -13604,7 +13604,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -13615,18 +13615,18 @@ struct Inner {
     float    value;  // 268
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetHeadTrackOffsetTimer(float a_value);
 };
 
-void Object::AIProcess_SetHeadTrackOffsetTimer(float a_value)
+void AIProcess::AIProcess_SetHeadTrackOffsetTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetHeadTrackOffsetTimer
@@ -13831,10 +13831,10 @@ bool AIProcess::CanSetActionHeadTrackTarget() const
 
 // @f4 0x140e45d40
 namespace ns_AIProcess_CanSetCombatHeadTrackTarget {
-struct TargetStruct
+struct AIProcess
 {
     uint8_t unk00[0x10];
-    void* ptr;
+    void* pHigh;
 };
 
 struct DataStruct
@@ -13843,9 +13843,9 @@ struct DataStruct
     uint8_t flag;
 };
 
-extern "C" bool AIProcess_CanSetCombatHeadTrackTarget(TargetStruct* self)
+extern "C" bool AIProcess_CanSetCombatHeadTrackTarget(AIProcess* self)
 {
-    DataStruct* data = (DataStruct*)self->ptr;
+    DataStruct* data = (DataStruct*)self->pHigh;
     if (data != nullptr)
     {
         if (data->flag == 0)
@@ -13956,19 +13956,19 @@ ObjectHandle AIProcess::GetCurrentHeadTrackTarget(HEAD_TRACK_TYPE aType) const
 
 // @f4 0x140e45df0
 namespace ns_AIProcess_GetCurrentHeadTrackType {
-struct Data {
+struct HighProcessData {
 	char pad[0x24d];
 	uint8_t flags[5];
 };
 
-struct Owner {
+struct AIProcess {
 	char pad[0x10];
-	Data* data;
+	HighProcessData* data;
 
 	int AIProcess_GetCurrentHeadTrackType();
 };
 
-int Owner::AIProcess_GetCurrentHeadTrackType()
+int AIProcess::AIProcess_GetCurrentHeadTrackType()
 {
 	int result = 0;
 	if (data) {
@@ -14062,21 +14062,21 @@ struct Member {
 };
 
 // The part's value at +0x354.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x354];
     float value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     float AIProcess_GetDeathForce() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::AIProcess_GetDeathForce() const
+float AIProcess::AIProcess_GetDeathForce() const
 {
     return part ? part->value : 1.0f;
 }
@@ -14086,32 +14086,32 @@ float Owner::AIProcess_GetDeathForce() const
 namespace ns_AIProcess_SetDeathForce {
 // AIProcess_SetDeathForce: sets the float at +0x354 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -14121,8 +14121,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -14136,10 +14136,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -14156,7 +14156,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -14168,47 +14168,47 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint32_t unk350;  // 350
+    uint32_t DeathForceDirection_z;  // 350
     float    value;  // 354
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetDeathForce(float a_value);
 };
 
-void Object::AIProcess_SetDeathForce(float a_value)
+void AIProcess::AIProcess_SetDeathForce(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetDeathForce
@@ -14235,27 +14235,27 @@ extern "C" void AIProcess_ClearDeathForce(AIProcess_ClearDeathForce_Object* self
 // @f4 0x140e45f90
 namespace ns_AIProcess_GetDeathForceDirection {
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
-extern Member NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 // The part's member at +0x348.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x348];
-    Member member;
+    NiPoint3 member;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
-    Member* AIProcess_GetDeathForceDirection() const;
+    NiPoint3* AIProcess_GetDeathForceDirection() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_GetDeathForceDirection() const
+NiPoint3* AIProcess::AIProcess_GetDeathForceDirection() const
 {
     return part ? &part->member : &NiPoint3_ZERO;
 }
@@ -14265,36 +14265,36 @@ Member* Owner::AIProcess_GetDeathForceDirection() const
 namespace ns_AIProcess_SetDeathForceDirection {
 extern "C" void NiPoint3_Unitize(void* self);
 
-struct Vec3 {
+struct NiPoint3 {
     uint32_t x;
     uint32_t y;
     uint32_t z;
 };
 
-struct Obj {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t* unk10;
+struct AIProcess {
+    uint64_t pMiddleLow;
+    uint64_t pMiddleHigh;
+    uint8_t* pHigh;
 };
 
-extern "C" void AIProcess_SetDeathForceDirection(Obj* self, Vec3* value)
+extern "C" void AIProcess_SetDeathForceDirection(AIProcess* self, NiPoint3* value)
 {
-    uint8_t* target = self->unk10;
+    uint8_t* target = self->pHigh;
     if (target != nullptr) {
         *reinterpret_cast<uint32_t*>(target + 0x348) = value->x;
         *reinterpret_cast<uint32_t*>(target + 0x34C) = value->y;
         *reinterpret_cast<uint32_t*>(target + 0x350) = value->z;
-        NiPoint3_Unitize(self->unk10 + 0x348);
+        NiPoint3_Unitize(self->pHigh + 0x348);
     }
 }
 }   // namespace ns_AIProcess_SetDeathForceDirection
 
 // @f4 0x140e45ff0
 namespace ns_AIProcess_GetAllowDeathForce {
-struct ContainerStruct
+struct AIProcess
 {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* pHigh;
 };
 
 struct DataStruct
@@ -14303,9 +14303,9 @@ struct DataStruct
     uint8_t unk580;
 };
 
-extern "C" uint8_t AIProcess_GetAllowDeathForce(ContainerStruct* self)
+extern "C" uint8_t AIProcess_GetAllowDeathForce(AIProcess* self)
 {
-    void* data_ptr = self->unk10;
+    void* data_ptr = self->pHigh;
 
     if (data_ptr != nullptr)
     {
@@ -14319,32 +14319,32 @@ extern "C" uint8_t AIProcess_GetAllowDeathForce(ContainerStruct* self)
 
 // @f4 0x140e46010
 namespace ns_AIProcess_SetAllowDeathForce {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetAllowDeathForce(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x580] = v; }
+void AIProcess_SetAllowDeathForce(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x580] = v; }
 }   // namespace ns_AIProcess_SetAllowDeathForce
 
 // @f4 0x140e46030
 namespace ns_AIProcess_GetCurrentProcessIdle {
 // The part's value at +0x410.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x410];
     void* value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     void* AIProcess_GetCurrentProcessIdle() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetCurrentProcessIdle() const
+void* AIProcess::AIProcess_GetCurrentProcessIdle() const
 {
     return part ? part->value : 0;
 }
@@ -14381,18 +14381,18 @@ struct Handle {
 
 extern const Handle BSUntypedPointerHandle_21_5_hNull;  // the empty handle
 
-struct Owner {
-    uint64_t unk00;
-    uint64_t unk08;
-    char* linked;
+struct AIProcess {
+    uint64_t pMiddleLow;
+    uint64_t pMiddleHigh;
+    char* pHigh;
 
     Handle AIProcess_GetCurrentProcessIdleTarget() const;
 };
 
 // AIProcess_GetCurrentProcessIdleTarget: the handle at +0x428 of the linked object, or the empty handle when nothing is linked.  src: reasoned name (placeholder kept)
-Handle Owner::AIProcess_GetCurrentProcessIdleTarget() const
+Handle AIProcess::AIProcess_GetCurrentProcessIdleTarget() const
 {
-    const Handle* source = linked ? (const Handle*)(linked + 0x428) : &BSUntypedPointerHandle_21_5_hNull;
+    const Handle* source = pHigh ? (const Handle*)(pHigh + 0x428) : &BSUntypedPointerHandle_21_5_hNull;
     return *source;
 }
 }   // namespace ns_AIProcess_GetCurrentProcessIdleTarget
@@ -14431,32 +14431,32 @@ float ReadOptionalFloatAt10Offset490(const float* const* pointers) {
 namespace ns_AIProcess_SetActorLightLevel {
 // AIProcess_SetActorLightLevel: sets the float at +0x490 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -14466,8 +14466,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -14481,10 +14481,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -14501,7 +14501,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -14513,29 +14513,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -14546,7 +14546,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -14560,39 +14560,39 @@ struct Inner {
     uint64_t unk3E8;  // 3E8
     uint64_t unk3F0;  // 3F0
     uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
+    uint64_t pLastGreeting;  // 400
+    uint64_t pNextGreeting;  // 408
+    uint64_t pIdleToPlay;  // 410
+    uint64_t pTalkIdle;  // 418
+    uint64_t LoadingDynamicIdleFilename;  // 420
     uint64_t unk428;  // 428
-    uint64_t unk430;  // 430
-    uint64_t unk438;  // 438
+    uint64_t pCommandPackage;  // 430
+    uint64_t pGreetTopic;  // 438
     uint64_t unk440;  // 440
-    uint64_t unk448;  // 448
+    uint64_t hFaceGenGeomHandle;  // 448
     uint64_t unk450;  // 450
-    uint64_t unk458;  // 458
+    uint64_t pLastCrippleValue;  // 458
     uint64_t unk460;  // 460
-    uint64_t unk468;  // 468
+    uint64_t spHealthBarNode;  // 468
     uint64_t unk470;  // 470
     uint64_t unk478;  // 478
-    uint64_t unk480;  // 480
+    uint64_t pLeveledSpellList;  // 480
     uint64_t unk488;  // 488
     float    value;  // 490
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetActorLightLevel(float a_value);
 };
 
-void Object::AIProcess_SetActorLightLevel(float a_value)
+void AIProcess::AIProcess_SetActorLightLevel(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetActorLightLevel
@@ -14605,21 +14605,21 @@ struct Member {
 };
 
 // The part's value at +0x59b.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x59b];
     bool flag;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     bool AIProcess_QFaceGenLoadPending() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_QFaceGenLoadPending() const
+bool AIProcess::AIProcess_QFaceGenLoadPending() const
 {
     return part ? part->flag : false;
 }
@@ -14805,9 +14805,9 @@ int GetActorKnowledge_Util(Part* part);
 #endif
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    Part* pHigh;
 
 #ifdef __clang__
     void* AIProcess_GetActorKnowledge(void* target)
@@ -14819,15 +14819,15 @@ struct Owner {
 
 // Hands the part on when there is one.
 #ifdef __clang__
-void* Owner::AIProcess_GetActorKnowledge(void* target)
+void* AIProcess::AIProcess_GetActorKnowledge(void* target)
 {
     return part ? GetActorKnowledge_Util(part, target) : nullptr;
 }
 #else
-int Owner::AIProcess_GetActorKnowledge()
+int AIProcess::AIProcess_GetActorKnowledge()
 {
-    if (part)
-        return GetActorKnowledge_Util(part);
+    if (pHigh)
+        return GetActorKnowledge_Util(pHigh);
     return 0;
 }
 #endif
@@ -14943,29 +14943,29 @@ struct List
     Item* end() { return size == 0 ? 0 : data + size; }
 };
 
-struct Inner
+struct HighProcessData
 {
     char pad[0x2e8];
-    List list;        // 0x2e8
+    List KnowledgeArray;        // 0x2e8
 };
 
 void ActorKnowledge_ClearDetectionState(void* value);
 
-struct Owner
+struct AIProcess
 {
     char pad[0x10];
-    Inner* inner;     // 0x10
+    HighProcessData* pHigh;     // 0x10
 
     void AIProcess_ClearDetection();
 };
 
-void Owner::AIProcess_ClearDetection()
+void AIProcess::AIProcess_ClearDetection()
 {
-    Inner* p = inner;
+    HighProcessData* p = pHigh;
     if (p)
     {
-        Item* it = p->list.begin();
-        Item* last = p->list.end();
+        Item* it = p->KnowledgeArray.begin();
+        Item* last = p->KnowledgeArray.end();
         for (; it != last; ++it)
             ActorKnowledge_ClearDetectionState(it->value);
     }
@@ -14974,7 +14974,7 @@ void Owner::AIProcess_ClearDetection()
 
 // @f4 0x140e46d90
 namespace ns_AIProcess_FinishCurrentShout {
-struct Timer {
+struct BSSoundHandle {
     uint8_t unk00;
 };
 
@@ -14982,104 +14982,104 @@ struct Effect {
     uint8_t unk00;
 };
 
-struct State {
+struct HighProcessData {
     uint32_t unk00[0x10];
-    uint32_t mode40;              // 0x40
+    uint32_t eVoiceState;              // 0x40
     uint8_t unk44[4];
-    uint64_t target48;            // 0x48
-    int32_t unk50;                // 0x50
-    uint32_t unk54;               // 0x54
+    uint64_t pCurrentShout;            // 0x48
+    int32_t eCurrentShoutVariation;                // 0x50
+    uint32_t fVoiceTimeElapsed;               // 0x54
     uint8_t unk58[0x2b0];
-    Effect effect308;   // 0x308
+    Effect QueueofGreetingsArray;   // 0x308
     uint8_t unk309[0xc3];
-    Timer timer3cc;     // 0x3cc
+    BSSoundHandle timer3cc;     // 0x3cc
     uint8_t unk3cd[0x1b9];
-    uint8_t active586;            // 0x586
+    uint8_t bStopShoutAudioManually;            // 0x586
 };
 
-struct Owner {
+struct AIProcess {
     uint8_t unk00[0x10];
-    State* state;       // 0x10
+    HighProcessData* pHigh;       // 0x10
 };
 
-void BSSoundHandle_Stop(Timer* timer);
+void BSSoundHandle_Stop(BSSoundHandle* timer);
 void ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(Effect* effect, bool flag);
 
-void AIProcess_FinishCurrentShout(Owner* owner, bool reset)
+void AIProcess_FinishCurrentShout(AIProcess* owner, bool reset)
 {
-    State* state = owner->state;
+    HighProcessData* state = owner->pHigh;
     if (!state)
         return;
     if (reset) {
-        state->target48 = 0;
-        owner->state->unk50 = -1;
-        owner->state->unk54 = 0;
-        owner->state->mode40 = 0;
-        if (!owner->state->active586)
+        state->pCurrentShout = 0;
+        owner->pHigh->eCurrentShoutVariation = -1;
+        owner->pHigh->fVoiceTimeElapsed = 0;
+        owner->pHigh->eVoiceState = 0;
+        if (!owner->pHigh->bStopShoutAudioManually)
             return;
-        BSSoundHandle_Stop(&owner->state->timer3cc);
-        if (owner->state)
-            ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(&owner->state->effect308, true);
-        owner->state->active586 = 0;
+        BSSoundHandle_Stop(&owner->pHigh->timer3cc);
+        if (owner->pHigh)
+            ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(&owner->pHigh->QueueofGreetingsArray, true);
+        owner->pHigh->bStopShoutAudioManually = 0;
     } else {
-        state->mode40 = state->target48 ? 6 : 0;
-        BSSoundHandle_Stop(&owner->state->timer3cc);
-        if (owner->state)
-            ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(&owner->state->effect308, true);
+        state->eVoiceState = state->pCurrentShout ? 6 : 0;
+        BSSoundHandle_Stop(&owner->pHigh->timer3cc);
+        if (owner->pHigh)
+            ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(&owner->pHigh->QueueofGreetingsArray, true);
     }
 }
 }   // namespace ns_AIProcess_FinishCurrentShout
 
 // @f4 0x140e46e60
 namespace ns_AIProcess_GetCurrentVoiceState {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-int AIProcess_GetCurrentVoiceState(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x40) : 0; }
+int AIProcess_GetCurrentVoiceState(AIProcess* self) { return self->pHigh ? *(int*)(self->pHigh + 0x40) : 0; }
 }   // namespace ns_AIProcess_GetCurrentVoiceState
 
 // @f4 0x140e46e80
 namespace ns_AIProcess_SetCurrentVoiceState {
 // The part's setting at +0x40.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x40];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_SetCurrentVoiceState(uint32_t value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetCurrentVoiceState(uint32_t value)
+void AIProcess::AIProcess_SetCurrentVoiceState(uint32_t value)
 {
-    if (part)
-        part->setting = value;
+    if (pHigh)
+        pHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetCurrentVoiceState
 
 // @f4 0x140e46ea0
 namespace ns_AIProcess_GetCurrentShout {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void* AIProcess_GetCurrentShout(Obj* self) { return self->m_value ? *(void**)(self->m_value + 0x48) : 0; }
+void* AIProcess_GetCurrentShout(AIProcess* self) { return self->pHigh ? *(void**)(self->pHigh + 0x48) : 0; }
 }   // namespace ns_AIProcess_GetCurrentShout
 
 // @f4 0x140e46ec0
 namespace ns_AIProcess_GetCurrentShoutVariation {
-struct BaseStruct
+struct AIProcess
 {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* pHigh;
 };
 
 struct DataStruct
@@ -15088,9 +15088,9 @@ struct DataStruct
     uint32_t unk50;
 };
 
-extern "C" uint32_t AIProcess_GetCurrentShoutVariation(BaseStruct* self)
+extern "C" uint32_t AIProcess_GetCurrentShoutVariation(AIProcess* self)
 {
-    void* data_ptr = self->unk10;
+    void* data_ptr = self->pHigh;
 
     if (data_ptr != nullptr)
     {
@@ -15107,24 +15107,24 @@ extern "C" uint32_t AIProcess_GetCurrentShoutVariation(BaseStruct* self)
 // @f4 0x140e46ee0
 namespace ns_AIProcess_SetCurrentShoutVariation {
 // The part's setting at +0x50.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x50];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_SetCurrentShoutVariation(uint32_t value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetCurrentShoutVariation(uint32_t value)
+void AIProcess::AIProcess_SetCurrentShoutVariation(uint32_t value)
 {
-    if (part)
-        part->setting = value;
+    if (pHigh)
+        pHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetCurrentShoutVariation
 
@@ -15142,33 +15142,33 @@ float ReadOptionalFloatAt10Offset54(const float* const* pointers) {
 namespace ns_AIProcess_SetVoiceTimeElapsed {
 // AIProcess_SetVoiceTimeElapsed: sets the float at +0x54 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint32_t unk50;  // 50
+    uint64_t pCurrentShout;  // 48
+    uint32_t eCurrentShoutVariation;  // 50
     float    value;  // 54
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetVoiceTimeElapsed(float a_value);
 };
 
-void Object::AIProcess_SetVoiceTimeElapsed(float a_value)
+void AIProcess::AIProcess_SetVoiceTimeElapsed(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetVoiceTimeElapsed
@@ -15185,26 +15185,26 @@ float ReadOptionalFloatAt10Offset58(const float* const* pointers) {
 
 // @f4 0x140e46f60
 namespace ns_AIProcess_SetVoiceRecoveryTime {
-struct Target
+struct HighProcessData
 {
     uint8_t unk00[0x58];
     float   value; // 0x58
 };
 
-struct Owner
+struct AIProcess
 {
     void AIProcess_SetVoiceRecoveryTime(float value);
 
     uint8_t           unk00[0x10];
-    Target* target; // 0x10
+    HighProcessData* pHigh; // 0x10
 };
 
 // Passes the value on to the target, when there is one.
-void Owner::AIProcess_SetVoiceRecoveryTime(float value)
+void AIProcess::AIProcess_SetVoiceRecoveryTime(float value)
 {
-    if (target)
+    if (pHigh)
     {
-        target->value = value;
+        pHigh->value = value;
     }
 }
 }   // namespace ns_AIProcess_SetVoiceRecoveryTime
@@ -15213,40 +15213,40 @@ void Owner::AIProcess_SetVoiceRecoveryTime(float value)
 namespace ns_AIProcess_GetRegenDelay {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[0x10];
-    uint8_t* unk10;
+    uint8_t* pHigh;
 };
 
-struct Cls_arg {
+struct ActorValueInfo {
     uint8_t unk00[0x170];
-    uint32_t unk170;
+    uint32_t eAVType;
 };
 
-extern "C" float AIProcess_GetRegenDelay(Cls* self, Cls_arg* arg)
+extern "C" float AIProcess_GetRegenDelay(AIProcess* self, ActorValueInfo* arg)
 {
-    uint8_t* p = self->unk10;
+    uint8_t* p = self->pHigh;
     if (p == nullptr) {
         return 0.0f;
     }
-    if (arg->unk170 == 5U) {
+    if (arg->eAVType == 5U) {
         return *reinterpret_cast<float*>(p + 0x60);
     }
     void* r = BSTSingletonImplicit_ActorValue_QInstance();
     if (arg == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0xd8)) {
-        return *reinterpret_cast<float*>(self->unk10 + 0x5c);
+        return *reinterpret_cast<float*>(self->pHigh + 0x5c);
     }
     r = BSTSingletonImplicit_ActorValue_QInstance();
     if (arg == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x240)) {
-        return *reinterpret_cast<float*>(self->unk10 + 0x64);
+        return *reinterpret_cast<float*>(self->pHigh + 0x64);
     }
     r = BSTSingletonImplicit_ActorValue_QInstance();
     if (arg == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 8)) {
-        return *reinterpret_cast<float*>(self->unk10 + 0x68);
+        return *reinterpret_cast<float*>(self->pHigh + 0x68);
     }
     r = BSTSingletonImplicit_ActorValue_QInstance();
     if (arg == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x1d0)) {
-        return *reinterpret_cast<float*>(self->unk10 + 0x6c);
+        return *reinterpret_cast<float*>(self->pHigh + 0x6c);
     }
     return 0.0f;
 }
@@ -15256,44 +15256,44 @@ extern "C" float AIProcess_GetRegenDelay(Cls* self, Cls_arg* arg)
 namespace ns_AIProcess_UpdateRegenDelay {
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[0x10];
-    uint8_t* unk10;
+    uint8_t* pHigh;
 };
 
-struct Cls_arg {
+struct ActorValueInfo {
     uint8_t unk00[0x170];
-    uint32_t unk170;
+    uint32_t eAVType;
 };
 
-extern "C" void AIProcess_UpdateRegenDelay(Cls* self, Cls_arg* arg, float value)
+extern "C" void AIProcess_UpdateRegenDelay(AIProcess* self, ActorValueInfo* arg, float value)
 {
-    uint8_t* p = self->unk10;
+    uint8_t* p = self->pHigh;
     if (p == nullptr) {
         return;
     }
-    if (arg->unk170 == 5U) {
+    if (arg->eAVType == 5U) {
         *reinterpret_cast<float*>(p + 0x60) = value;
         return;
     }
     void* r = BSTSingletonImplicit_ActorValue_QInstance();
     if (arg == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0xd8)) {
-        *reinterpret_cast<float*>(self->unk10 + 0x5c) = value;
+        *reinterpret_cast<float*>(self->pHigh + 0x5c) = value;
         return;
     }
     r = BSTSingletonImplicit_ActorValue_QInstance();
     if (arg == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x240)) {
-        *reinterpret_cast<float*>(self->unk10 + 0x64) = value;
+        *reinterpret_cast<float*>(self->pHigh + 0x64) = value;
         return;
     }
     r = BSTSingletonImplicit_ActorValue_QInstance();
     if (arg == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 8)) {
-        *reinterpret_cast<float*>(self->unk10 + 0x68) = value;
+        *reinterpret_cast<float*>(self->pHigh + 0x68) = value;
         return;
     }
     r = BSTSingletonImplicit_ActorValue_QInstance();
     if (arg == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x1d0)) {
-        *reinterpret_cast<float*>(self->unk10 + 0x6c) = value;
+        *reinterpret_cast<float*>(self->pHigh + 0x6c) = value;
     }
 }
 }   // namespace ns_AIProcess_UpdateRegenDelay
@@ -15307,21 +15307,21 @@ struct Member {
 extern Member BGSAttackData_spNull;
 
 // The part's member at +0x320.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x320];
     Member member;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     Member* AIProcess_GetAttackData() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_GetAttackData() const
+Member* AIProcess::AIProcess_GetAttackData() const
 {
     return part ? &part->member : &BGSAttackData_spNull;
 }
@@ -15356,7 +15356,7 @@ public:
     T* m_pObject;
 };
 
-struct LocalBSFixedString {
+struct BSFixedString {
     const char* pData;
 };
 
@@ -15366,10 +15366,10 @@ class LocalBGSAttackData : public NiRefObject {
 class LocalBGSAttackDataMap : public NiRefObject {
 public:
     // BGSAttackDataMap::FindAttackData
-    bool BGSAttackDataMap_FindAttackData(const LocalBSFixedString& arAttackEvent, LocalNiPointer<LocalBGSAttackData>& arspAttackData) const;
+    bool BGSAttackDataMap_FindAttackData(const BSFixedString& arAttackEvent, LocalNiPointer<LocalBGSAttackData>& arspAttackData) const;
 };
 
-struct LocalActor {
+struct Actor {
     // Actor::GetAttackDataMap
     const LocalNiPointer<LocalBGSAttackDataMap>& Actor_GetAttackDataMap() const;
 };
@@ -15379,15 +15379,15 @@ struct HighProcessData {
     LocalNiPointer<LocalBGSAttackData> spAttackData;
 };
 
-struct LocalAIProcess {
-    bool AIProcess_FindAttackData(LocalActor* apActor, const LocalBSFixedString& arAttackEvent, LocalNiPointer<LocalBGSAttackData>& arspAttackData);
+struct AIProcess {
+    bool AIProcess_FindAttackData(Actor* apActor, const BSFixedString& arAttackEvent, LocalNiPointer<LocalBGSAttackData>& arspAttackData);
 
     void* pMiddleLow;
     void* pMiddleHigh;
     HighProcessData* pHigh;
 };
 
-bool LocalAIProcess::AIProcess_FindAttackData(LocalActor* apActor, const LocalBSFixedString& arAttackEvent, LocalNiPointer<LocalBGSAttackData>& arspAttackData)
+bool AIProcess::AIProcess_FindAttackData(Actor* apActor, const BSFixedString& arAttackEvent, LocalNiPointer<LocalBGSAttackData>& arspAttackData)
 {
     bool bResult = false;
     if (pHigh) {
@@ -15400,7 +15400,7 @@ bool LocalAIProcess::AIProcess_FindAttackData(LocalActor* apActor, const LocalBS
 
 // @f4 0x140e473f0
 namespace ns_AIProcess_ClearAttackData {
-class RefObject
+class BGSAttackData
 {
 public:
     virtual void v0();
@@ -15408,27 +15408,27 @@ public:
     volatile long refCount;         // 0x08
 };
 
-struct Target
+struct HighProcessData
 {
     char pad000[0x320];
-    RefObject* held;      // 0x320
+    BGSAttackData* spAttackData;      // 0x320
 };
 
-struct Owner
+struct AIProcess
 {
     char pad00[0x10];
-    Target* target;       // 0x10
+    HighProcessData* pHigh;       // 0x10
 };
 
-void AIProcess_ClearAttackData(Owner* owner)
+void AIProcess_ClearAttackData(AIProcess* owner)
 {
-    Target* target = owner->target;
+    HighProcessData* target = owner->pHigh;
     if (target)
     {
-        RefObject* object = target->held;
+        BGSAttackData* object = target->spAttackData;
         if (object)
         {
-            target->held = 0;
+            target->spAttackData = 0;
             if (_InterlockedDecrement(&object->refCount) == 0)
                 object->DeleteThis();
         }
@@ -15448,12 +15448,12 @@ bool HasOptionalByteAt10Offset57B(const uint8_t* const* fields) {
 
 // @f4 0x140e47450
 namespace ns_AIProcess_SetAllowForceReadyWeapon {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetAllowForceReadyWeapon(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x57b] = v; }
+void AIProcess_SetAllowForceReadyWeapon(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x57b] = v; }
 }   // namespace ns_AIProcess_SetAllowForceReadyWeapon
 
 // @f4 0x140e47470
@@ -15468,12 +15468,12 @@ bool HasOptionalByteAt10Offset588(const uint8_t* const* fields) {
 
 // @f4 0x140e47490
 namespace ns_AIProcess_SetProcedureDoesEquip {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetProcedureDoesEquip(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x588] = v; }
+void AIProcess_SetProcedureDoesEquip(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x588] = v; }
 }   // namespace ns_AIProcess_SetProcedureDoesEquip
 
 // @f4 0x140e474b0
@@ -15524,35 +15524,35 @@ void UpdateReferenceMotionPoint(const void *capture, void *reference) {
 
 // @f4 0x140e47530
 namespace ns_AIProcess_GetPlayerActionReactionType {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-int AIProcess_GetPlayerActionReactionType(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x2dc) : 0; }
+int AIProcess_GetPlayerActionReactionType(AIProcess* self) { return self->pHigh ? *(int*)(self->pHigh + 0x2dc) : 0; }
 }   // namespace ns_AIProcess_GetPlayerActionReactionType
 
 // @f4 0x140e47550
 namespace ns_AIProcess_SetPlayerActionReactionType {
 // The part's setting at +0x2dc.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x2dc];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* pHigh;
 
     void AIProcess_SetPlayerActionReactionType(uint32_t value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetPlayerActionReactionType(uint32_t value)
+void AIProcess::AIProcess_SetPlayerActionReactionType(uint32_t value)
 {
-    if (part)
-        part->setting = value;
+    if (pHigh)
+        pHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetPlayerActionReactionType
 
@@ -15560,32 +15560,32 @@ void Owner::AIProcess_SetPlayerActionReactionType(uint32_t value)
 namespace ns_AIProcess_SetLastBumpDirection {
 // AIProcess_SetLastBumpDirection: sets the float at +0x174 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -15595,8 +15595,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -15607,22 +15607,22 @@ struct Inner {
     uint64_t unk158;  // 158
     uint64_t unk160;  // 160
     uint64_t unk168;  // 168
-    uint32_t unk170;  // 170
+    uint32_t fMotionFeedbackTimer;  // 170
     float    value;  // 174
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetLastBumpDirection(float a_value);
 };
 
-void Object::AIProcess_SetLastBumpDirection(float a_value)
+void AIProcess::AIProcess_SetLastBumpDirection(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetLastBumpDirection
@@ -15639,12 +15639,12 @@ float ReadOptionalFloatAt10Offset174(const float* const* pointers) {
 
 // @f4 0x140e47940
 namespace ns_AIProcess_QueueUpdateMovmentTypeCache {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_QueueUpdateMovmentTypeCache(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x597] = v; }
+void AIProcess_QueueUpdateMovmentTypeCache(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x597] = v; }
 }   // namespace ns_AIProcess_QueueUpdateMovmentTypeCache
 
 // @f4 0x140e47960
@@ -15662,17 +15662,17 @@ namespace ns_AIProcess_GetCachedMovementType {
 extern "C" int BSFixedString_QLength(void* self);
 extern "C" void Movement_TypeData_operator_assign(void* self, void* other);
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[0x10];
-    void* ptr10;
+    void* pHigh;
 };
 
-extern "C" bool AIProcess_GetCachedMovementType(Cls* self, void* arg)
+extern "C" bool AIProcess_GetCachedMovementType(AIProcess* self, void* arg)
 {
-    void* p = self->ptr10;
+    void* p = self->pHigh;
     if (p != nullptr) {
         if (BSFixedString_QLength(static_cast<uint8_t*>(p) + 0x1A0) != 0) {
-            Movement_TypeData_operator_assign(arg, static_cast<uint8_t*>(self->ptr10) + 0x1A0);
+            Movement_TypeData_operator_assign(arg, static_cast<uint8_t*>(self->pHigh) + 0x1A0);
             return true;
         }
     }
@@ -15814,21 +15814,21 @@ void AIProcess::SetCrimeReaction(Crime* apCrime)
 // @f4 0x140e47a90
 namespace ns_AIProcess_GetCrimeReaction {
 // The part's value at +0x550.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x550];
     void* value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     void* AIProcess_GetCrimeReaction() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetCrimeReaction() const
+void* AIProcess::AIProcess_GetCrimeReaction() const
 {
     return part ? part->value : 0;
 }
@@ -15846,12 +15846,12 @@ bool HasOptionalByteAt10Offset58C(const uint8_t* const* fields) {
 
 // @f4 0x140e47ad0
 namespace ns_AIProcess_FreezeGraphLocomotionChannel {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_FreezeGraphLocomotionChannel(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x58c] = v; }
+void AIProcess_FreezeGraphLocomotionChannel(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x58c] = v; }
 }   // namespace ns_AIProcess_FreezeGraphLocomotionChannel
 
 // @f4 0x140e47af0
@@ -15866,12 +15866,12 @@ bool HasOptionalByteAt10Offset58D(const uint8_t* const* fields) {
 
 // @f4 0x140e47b10
 namespace ns_AIProcess_FreezeGraphLocomotionEvents {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_FreezeGraphLocomotionEvents(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x58d] = v; }
+void AIProcess_FreezeGraphLocomotionEvents(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x58d] = v; }
 }   // namespace ns_AIProcess_FreezeGraphLocomotionEvents
 
 // @f4 0x140e47b30
@@ -15955,33 +15955,33 @@ struct OwnerComponent
 	uint64_t unk00;  // 00
 };
 
-struct Owner
+struct HighProcessData
 {
-	uint64_t unk000;  // 000
-	uint64_t unk008;  // 008
-	uint64_t unk010;  // 010
+	uint64_t NonMorphChannelsInstance;  // 000
+	uint64_t GunState_CollisionRequest;  // 008
+	uint64_t GunState_UpdateTimer;  // 010
 	uint64_t unk018;  // 018
 	uint64_t unk020;  // 020
-	uint64_t unk028;  // 028
+	uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 028
 	uint64_t unk030;  // 030
 	uint64_t unk038;  // 038
 	uint64_t unk040;  // 040
-	uint64_t unk048;  // 048
+	uint64_t pCurrentShout;  // 048
 	uint64_t unk050;  // 050
 	uint64_t unk058;  // 058
 	uint64_t unk060;  // 060
 	uint64_t unk068;  // 068
-	uint64_t unk070;  // 070
-	uint64_t unk078;  // 078
+	uint64_t pSandBoxLocation;  // 070
+	uint64_t LastSpokenToArray_pBuffer;  // 078
 	uint64_t unk080;  // 080
 	uint64_t unk088;  // 088
 	uint64_t unk090;  // 090
 	uint64_t unk098;  // 098
 	uint64_t unk0A0;  // 0A0
 	uint64_t unk0A8;  // 0A8
-	uint64_t unk0B0;  // 0B0
+	uint64_t AnimSequencer_ActionsM_pTerminator;  // 0B0
 	uint64_t unk0B8;  // 0B8
-	uint64_t unk0C0;  // 0C0
+	uint64_t AnimSequencer_ActionsM_pTable;  // 0C0
 	uint64_t unk0C8;  // 0C8
 	uint64_t unk0D0;  // 0D0
 	uint64_t unk0D8;  // 0D8
@@ -15991,8 +15991,8 @@ struct Owner
 	uint64_t unk0F8;  // 0F8
 	uint64_t unk100;  // 100
 	uint64_t unk108;  // 108
-	uint64_t unk110;  // 110
-	uint64_t unk118;  // 118
+	uint64_t PathingIdleSelectionEnums_FromState;  // 110
+	uint64_t PathingIdleSelectionEnums_ToState;  // 118
 	uint64_t unk120;  // 120
 	uint64_t unk128;  // 128
 	uint64_t unk130;  // 130
@@ -16006,10 +16006,10 @@ struct Owner
 	uint64_t unk170;  // 170
 	uint64_t unk178;  // 178
 	uint64_t unk180;  // 180
-	uint64_t unk188;  // 188
+	uint64_t MyReanimateData_pReanimateSpell;  // 188
 	uint64_t unk190;  // 190
 	uint64_t unk198;  // 198
-	uint64_t unk1A0;  // 1A0
+	uint64_t CurrentMovementType_TypeName;  // 1A0
 	uint64_t unk1A8;  // 1A8
 	uint64_t unk1B0;  // 1B0
 	uint64_t unk1B8;  // 1B8
@@ -16026,7 +16026,7 @@ struct Owner
 	uint64_t unk210;  // 210
 	uint64_t unk218;  // 218
 	uint64_t unk220;  // 220
-	uint64_t unk228;  // 228
+	uint64_t pTeleportFadeRef;  // 228
 	uint64_t unk230;  // 230
 	uint64_t unk238;  // 238
 	uint64_t unk240;  // 240
@@ -16038,29 +16038,29 @@ struct Owner
 	uint64_t unk270;  // 270
 	uint64_t unk278;  // 278
 	uint64_t unk280;  // 280
-	uint64_t unk288;  // 288
-	uint64_t unk290;  // 290
-	uint64_t unk298;  // 298
+	uint64_t CachedPathingLocation_pNavMesh;  // 288
+	uint64_t CachedPathingLocation_pNavMeshes;  // 290
+	uint64_t CachedPathingLocation_spCell;  // 298
 	uint64_t unk2A0;  // 2A0
-	uint64_t unk2A8;  // 2A8
-	uint64_t unk2B0;  // 2B0
+	uint64_t pCachedPathingLocationNavmesh;  // 2A8
+	uint64_t CachedPathingLocationLock;  // 2B0
 	uint64_t unk2B8;  // 2B8
 	uint64_t unk2C0;  // 2C0
 	uint64_t unk2C8;  // 2C8
-	uint64_t unk2D0;  // 2D0
+	uint64_t pAvoidAreas;  // 2D0
 	uint64_t unk2D8;  // 2D8
-	uint64_t unk2E0;  // 2E0
-	uint64_t unk2E8;  // 2E8
+	uint64_t strVoiceSubtitle;  // 2E0
+	uint64_t KnowledgeArray_pBuffer;  // 2E8
 	uint64_t unk2F0;  // 2F0
 	uint64_t unk2F8;  // 2F8
-	uint64_t unk300;  // 300
-	uint64_t unk308;  // 308
+	uint64_t KnowledgeLock;  // 300
+	uint64_t QueueofGreetingsArray_pBuffer;  // 308
 	uint64_t unk310;  // 310
 	uint64_t unk318;  // 318
-	uint64_t unk320;  // 320
+	uint64_t spAttackData;  // 320
 	uint64_t unk328;  // 328
 	uint64_t unk330;  // 330
-	uint64_t unk338;  // 338
+	uint64_t pOutputModel;  // 338
 	uint64_t unk340;  // 340
 	uint64_t unk348;  // 348
 	uint64_t unk350;  // 350
@@ -16071,7 +16071,7 @@ struct Owner
 	uint64_t unk378;  // 378
 	uint64_t unk380;  // 380
 	uint64_t unk388;  // 388
-	uint64_t unk390;  // 390
+	uint64_t pNode;  // 390
 	uint64_t unk398;  // 398
 	uint64_t unk3A0;  // 3A0
 	uint64_t unk3A8;  // 3A8
@@ -16085,42 +16085,42 @@ struct Owner
 	uint64_t unk3E8;  // 3E8
 	uint64_t unk3F0;  // 3F0
 	uint64_t unk3F8;  // 3F8
-	uint64_t unk400;  // 400
-	uint64_t unk408;  // 408
-	uint64_t unk410;  // 410
-	uint64_t unk418;  // 418
-	uint64_t unk420;  // 420
+	uint64_t pLastGreeting;  // 400
+	uint64_t pNextGreeting;  // 408
+	uint64_t pIdleToPlay;  // 410
+	uint64_t pTalkIdle;  // 418
+	uint64_t LoadingDynamicIdleFilename;  // 420
 	uint64_t unk428;  // 428
-	uint64_t unk430;  // 430
-	uint64_t unk438;  // 438
+	uint64_t pCommandPackage;  // 430
+	uint64_t pGreetTopic;  // 438
 	uint64_t unk440;  // 440
 	OwnerComponent component;  // 448
 };
 
-struct Holder
+struct AIProcess
 {
 	void AIProcess_SetFaceGenGeomHandle();
 
-	uint64_t unk00;          // 00
-	uint64_t unk08;          // 08
-	Owner* owner;  // 10
+	uint64_t pMiddleLow;          // 00
+	uint64_t pMiddleHigh;          // 08
+	HighProcessData* pHigh;  // 10
 };
 
-void Holder::AIProcess_SetFaceGenGeomHandle()
+void AIProcess::AIProcess_SetFaceGenGeomHandle()
 {
-	if (owner)
-		owner->component.BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager();
+	if (pHigh)
+		pHigh->component.BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager();
 }
 }   // namespace ns_AIProcess_SetFaceGenGeomHandle
 
 // @f4 0x140e47c10
 namespace ns_AIProcess_QEventID {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-int AIProcess_QEventID(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x388) : -1; }
+int AIProcess_QEventID(AIProcess* self) { return self->pHigh ? *(int*)(self->pHigh + 0x388) : -1; }
 }   // namespace ns_AIProcess_QEventID
 
 // @f4 0x140e47c30
@@ -16223,33 +16223,33 @@ extern "C" void AIProcess_InvalidateReanimateData(AIProcess_InvalidateReanimateD
 // @f4 0x140e47ca0
 namespace ns_AIProcess_GetReanimateCaster {
 
-struct Object
+struct Actor
 {
 	char pad00[0x20];
 	RefBase ref;      // 0x20
 };
 
-struct Registry
+struct HighProcessData
 {
 	char pad00[0x180];
 	char table[1];              // 0x180
 };
 
-struct Owner
+struct AIProcess
 {
 	char pad00[0x10];
-	Registry* registry;   // 0x10
+	HighProcessData* pHigh;   // 0x10
 };
 
-void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* table, Object** result) throw();
+void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* table, Actor** result) throw();
 
-Object* AIProcess_GetReanimateCaster(Owner* self)
+Actor* AIProcess_GetReanimateCaster(AIProcess* self)
 {
-	Object* result = 0;
-	Registry* registry = self->registry;
+	Actor* result = 0;
+	HighProcessData* registry = self->pHigh;
 	if (registry)
 	{
-		Object* object = 0;
+		Actor* object = 0;
 		BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(registry->table, &object);
 		result = object;
 		if (object)
@@ -16266,21 +16266,21 @@ Object* AIProcess_GetReanimateCaster(Owner* self)
 // @f4 0x140e47d10
 namespace ns_AIProcess_GetReanimateSpell {
 // The part's value at +0x188.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x188];
     void* value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     void* AIProcess_GetReanimateSpell() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetReanimateSpell() const
+void* AIProcess::AIProcess_GetReanimateSpell() const
 {
     return part ? part->value : 0;
 }
@@ -16288,16 +16288,16 @@ void* Owner::AIProcess_GetReanimateSpell() const
 
 // @f4 0x140e47d30
 namespace ns_AIProcess_SetReanimateData {
-struct SettingsInner {
+struct HighProcessData {
     uint8_t unk00[0x180];
-    uint32_t value180;
+    uint32_t MyReanimateData_hCaster;
     uint32_t pad184;
-    void* ptr188;
+    void* MyReanimateData_pReanimateSpell;
 };
 
-struct SettingsOwner {
+struct AIProcess {
     uint8_t unk00[0x10];
-    SettingsInner* inner;
+    HighProcessData* pHigh;
 };
 
 struct SettingsKey {
@@ -16306,25 +16306,25 @@ struct SettingsKey {
 
 SettingsKey* BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(SettingsKey** out, void* source);
 
-void AIProcess_SetReanimateData(SettingsOwner* owner, uint32_t* keyValue, void* ptr)
+void AIProcess_SetReanimateData(AIProcess* owner, uint32_t* keyValue, void* ptr)
 {
-    if (owner->inner != 0) {
+    if (owner->pHigh != 0) {
         SettingsKey* key;
         SettingsKey* result = BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&key, keyValue);
-        owner->inner->value180 = result->value;
-        owner->inner->ptr188 = ptr;
+        owner->pHigh->MyReanimateData_hCaster = result->value;
+        owner->pHigh->MyReanimateData_pReanimateSpell = ptr;
     }
 }
 }   // namespace ns_AIProcess_SetReanimateData
 
 // @f4 0x140e48310
 namespace ns_AIProcess_SetFarGeometry {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetFarGeometry(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x587] = v; }
+void AIProcess_SetFarGeometry(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x587] = v; }
 }   // namespace ns_AIProcess_SetFarGeometry
 
 // @f4 0x140e48330
@@ -16345,21 +16345,21 @@ struct Member {
 };
 
 // The part's value at +0x2bc.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x2bc];
     float value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     float AIProcess_GetActorHeight() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::AIProcess_GetActorHeight() const
+float AIProcess::AIProcess_GetActorHeight() const
 {
     return part ? part->value : -1.0f;
 }
@@ -16369,32 +16369,32 @@ float Owner::AIProcess_GetActorHeight() const
 namespace ns_AIProcess_SetActorHeight {
 // AIProcess_SetActorHeight: sets the float at +0x2BC of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -16404,8 +16404,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -16419,10 +16419,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -16439,7 +16439,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -16451,87 +16451,87 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint32_t unk2B8;  // 2B8
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
+    uint32_t fPrevTailPitchChange;  // 2B8
     float    value;  // 2BC
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetActorHeight(float a_value);
 };
 
-void Object::AIProcess_SetActorHeight(float a_value)
+void AIProcess::AIProcess_SetActorHeight(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetActorHeight
 
 // @f4 0x140e483a0
 namespace ns_AIProcess_GetAnimationGraphDelta {
-struct Target
+struct HighProcessData
 {
     uint8_t unknown000[0x520];
-    uint32_t unknown520;
-    uint32_t unknown524;
-    uint32_t unknown528;
+    uint32_t nipAnimationDelta_x;
+    uint32_t nipAnimationDelta_y;
+    uint32_t nipAnimationDelta_z;
     uint8_t unknown52c[0xc];
-    uint32_t unknown538;
+    uint32_t fAnimationUpdateDeltaTime;
 };
 
-struct Source
+struct AIProcess
 {
     uint8_t unknown000[0x10];
-    Target* target;
+    HighProcessData* pHigh;
 };
 
-bool AIProcess_GetAnimationGraphDelta(Source* source, uint32_t* valuesOut, uint32_t* extraOut)
+bool AIProcess_GetAnimationGraphDelta(AIProcess* source, uint32_t* valuesOut, uint32_t* extraOut)
 {
-    if (source->target != nullptr)
+    if (source->pHigh != nullptr)
     {
-        Target* target = source->target;
-        valuesOut[0] = target->unknown520;
-        valuesOut[1] = target->unknown524;
-        valuesOut[2] = target->unknown528;
-        *extraOut = source->target->unknown538;
+        HighProcessData* target = source->pHigh;
+        valuesOut[0] = target->nipAnimationDelta_x;
+        valuesOut[1] = target->nipAnimationDelta_y;
+        valuesOut[2] = target->nipAnimationDelta_z;
+        *extraOut = source->pHigh->fAnimationUpdateDeltaTime;
     }
-    return source->target != nullptr;
+    return source->pHigh != nullptr;
 }
 }   // namespace ns_AIProcess_GetAnimationGraphDelta
 
 // @f4 0x140e483f0
 namespace ns_AIProcess_SetAnimationGraphDelta {
-struct TargetData
+struct HighProcessData
 {
     char pad00[0x520];
     Point3 position;
     char pad2c[0x538 - 0x52c];
-    float value;
+    float fAnimationUpdateDeltaTime;
 };
 
-struct Owner
+struct AIProcess
 {
     char pad00[0x10];
-    TargetData* target;
+    HighProcessData* pHigh;
 };
 
-void AIProcess_SetAnimationGraphDelta(Owner* owner, const Point3* point, float value)
+void AIProcess_SetAnimationGraphDelta(AIProcess* owner, const Point3* point, float value)
 {
-    TargetData* target = owner->target;
+    HighProcessData* target = owner->pHigh;
     if (target != 0)
     {
         target->position = *point;
-        owner->target->value = value;
+        owner->pHigh->fAnimationUpdateDeltaTime = value;
     }
 }
 }   // namespace ns_AIProcess_SetAnimationGraphDelta
@@ -16550,32 +16550,32 @@ float ReadOptionalFloatAt10Offset534(const float* const* pointers) {
 namespace ns_AIProcess_SetAnimationHeadingMod {
 // AIProcess_SetAnimationHeadingMod: sets the float at +0x534 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -16585,8 +16585,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -16600,10 +16600,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -16620,7 +16620,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -16632,29 +16632,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -16665,7 +16665,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -16679,60 +16679,60 @@ struct Inner {
     uint64_t unk3E8;  // 3E8
     uint64_t unk3F0;  // 3F0
     uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
+    uint64_t pLastGreeting;  // 400
+    uint64_t pNextGreeting;  // 408
+    uint64_t pIdleToPlay;  // 410
+    uint64_t pTalkIdle;  // 418
+    uint64_t LoadingDynamicIdleFilename;  // 420
     uint64_t unk428;  // 428
-    uint64_t unk430;  // 430
-    uint64_t unk438;  // 438
+    uint64_t pCommandPackage;  // 430
+    uint64_t pGreetTopic;  // 438
     uint64_t unk440;  // 440
-    uint64_t unk448;  // 448
+    uint64_t hFaceGenGeomHandle;  // 448
     uint64_t unk450;  // 450
-    uint64_t unk458;  // 458
+    uint64_t pLastCrippleValue;  // 458
     uint64_t unk460;  // 460
-    uint64_t unk468;  // 468
+    uint64_t spHealthBarNode;  // 468
     uint64_t unk470;  // 470
     uint64_t unk478;  // 478
-    uint64_t unk480;  // 480
+    uint64_t pLeveledSpellList;  // 480
     uint64_t unk488;  // 488
     uint64_t unk490;  // 490
     uint64_t unk498;  // 498
-    uint64_t unk4A0;  // 4A0
+    uint64_t hLipSynchAnim;  // 4A0
     uint64_t unk4A8;  // 4A8
     uint64_t unk4B0;  // 4B0
-    uint64_t unk4B8;  // 4B8
-    uint64_t unk4C0;  // 4C0
-    uint64_t unk4C8;  // 4C8
-    uint64_t unk4D0;  // 4D0
+    uint64_t pActorsGeneratedDetectionEvent;  // 4B8
+    uint64_t spDetectionListener;  // 4C0
+    uint64_t UpdateDetectionTimer;  // 4C8
+    uint64_t spRequest;  // 4D0
     uint64_t unk4D8;  // 4D8
-    uint64_t unk4E0;  // 4E0
+    uint64_t QueuedActionA_ExtendedBuffer_Core_Buffer;  // 4E0
     uint64_t unk4E8;  // 4E8
-    uint64_t unk4F0;  // 4F0
+    uint64_t QueuedAdjustmentA_pBuffer;  // 4F0
     uint64_t unk4F8;  // 4F8
     uint64_t unk500;  // 500
-    uint64_t unk508;  // 508
+    uint64_t LastQueuedAdjustmentA_pBuffer;  // 508
     uint64_t unk510;  // 510
     uint64_t unk518;  // 518
     uint64_t unk520;  // 520
     uint64_t unk528;  // 528
-    uint32_t unk530;  // 530
+    uint32_t AnimationAngleMod_y;  // 530
     float    value;  // 534
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetAnimationHeadingMod(float a_value);
 };
 
-void Object::AIProcess_SetAnimationHeadingMod(float a_value)
+void AIProcess::AIProcess_SetAnimationHeadingMod(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetAnimationHeadingMod
@@ -16751,32 +16751,32 @@ float ReadOptionalFloatAt10Offset52C(const float* const* pointers) {
 namespace ns_AIProcess_SetAnimationPitchMod {
 // AIProcess_SetAnimationPitchMod: sets the float at +0x52C of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -16786,8 +16786,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -16801,10 +16801,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -16821,7 +16821,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -16833,29 +16833,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -16866,7 +16866,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -16880,59 +16880,59 @@ struct Inner {
     uint64_t unk3E8;  // 3E8
     uint64_t unk3F0;  // 3F0
     uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
+    uint64_t pLastGreeting;  // 400
+    uint64_t pNextGreeting;  // 408
+    uint64_t pIdleToPlay;  // 410
+    uint64_t pTalkIdle;  // 418
+    uint64_t LoadingDynamicIdleFilename;  // 420
     uint64_t unk428;  // 428
-    uint64_t unk430;  // 430
-    uint64_t unk438;  // 438
+    uint64_t pCommandPackage;  // 430
+    uint64_t pGreetTopic;  // 438
     uint64_t unk440;  // 440
-    uint64_t unk448;  // 448
+    uint64_t hFaceGenGeomHandle;  // 448
     uint64_t unk450;  // 450
-    uint64_t unk458;  // 458
+    uint64_t pLastCrippleValue;  // 458
     uint64_t unk460;  // 460
-    uint64_t unk468;  // 468
+    uint64_t spHealthBarNode;  // 468
     uint64_t unk470;  // 470
     uint64_t unk478;  // 478
-    uint64_t unk480;  // 480
+    uint64_t pLeveledSpellList;  // 480
     uint64_t unk488;  // 488
     uint64_t unk490;  // 490
     uint64_t unk498;  // 498
-    uint64_t unk4A0;  // 4A0
+    uint64_t hLipSynchAnim;  // 4A0
     uint64_t unk4A8;  // 4A8
     uint64_t unk4B0;  // 4B0
-    uint64_t unk4B8;  // 4B8
-    uint64_t unk4C0;  // 4C0
-    uint64_t unk4C8;  // 4C8
-    uint64_t unk4D0;  // 4D0
+    uint64_t pActorsGeneratedDetectionEvent;  // 4B8
+    uint64_t spDetectionListener;  // 4C0
+    uint64_t UpdateDetectionTimer;  // 4C8
+    uint64_t spRequest;  // 4D0
     uint64_t unk4D8;  // 4D8
-    uint64_t unk4E0;  // 4E0
+    uint64_t QueuedActionA_ExtendedBuffer_Core_Buffer;  // 4E0
     uint64_t unk4E8;  // 4E8
-    uint64_t unk4F0;  // 4F0
+    uint64_t QueuedAdjustmentA_pBuffer;  // 4F0
     uint64_t unk4F8;  // 4F8
     uint64_t unk500;  // 500
-    uint64_t unk508;  // 508
+    uint64_t LastQueuedAdjustmentA_pBuffer;  // 508
     uint64_t unk510;  // 510
     uint64_t unk518;  // 518
     uint64_t unk520;  // 520
-    uint32_t unk528;  // 528
+    uint32_t nipAnimationDelta_z;  // 528
     float    value;  // 52C
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetAnimationPitchMod(float a_value);
 };
 
-void Object::AIProcess_SetAnimationPitchMod(float a_value)
+void AIProcess::AIProcess_SetAnimationPitchMod(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetAnimationPitchMod
@@ -16951,32 +16951,32 @@ float ReadOptionalFloatAt10Offset530(const float* const* pointers) {
 namespace ns_AIProcess_SetAnimationRollMod {
 // AIProcess_SetAnimationRollMod: sets the float at +0x530 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -16986,8 +16986,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -17001,10 +17001,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -17021,7 +17021,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -17033,29 +17033,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -17066,7 +17066,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -17080,40 +17080,40 @@ struct Inner {
     uint64_t unk3E8;  // 3E8
     uint64_t unk3F0;  // 3F0
     uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
+    uint64_t pLastGreeting;  // 400
+    uint64_t pNextGreeting;  // 408
+    uint64_t pIdleToPlay;  // 410
+    uint64_t pTalkIdle;  // 418
+    uint64_t LoadingDynamicIdleFilename;  // 420
     uint64_t unk428;  // 428
-    uint64_t unk430;  // 430
-    uint64_t unk438;  // 438
+    uint64_t pCommandPackage;  // 430
+    uint64_t pGreetTopic;  // 438
     uint64_t unk440;  // 440
-    uint64_t unk448;  // 448
+    uint64_t hFaceGenGeomHandle;  // 448
     uint64_t unk450;  // 450
-    uint64_t unk458;  // 458
+    uint64_t pLastCrippleValue;  // 458
     uint64_t unk460;  // 460
-    uint64_t unk468;  // 468
+    uint64_t spHealthBarNode;  // 468
     uint64_t unk470;  // 470
     uint64_t unk478;  // 478
-    uint64_t unk480;  // 480
+    uint64_t pLeveledSpellList;  // 480
     uint64_t unk488;  // 488
     uint64_t unk490;  // 490
     uint64_t unk498;  // 498
-    uint64_t unk4A0;  // 4A0
+    uint64_t hLipSynchAnim;  // 4A0
     uint64_t unk4A8;  // 4A8
     uint64_t unk4B0;  // 4B0
-    uint64_t unk4B8;  // 4B8
-    uint64_t unk4C0;  // 4C0
-    uint64_t unk4C8;  // 4C8
-    uint64_t unk4D0;  // 4D0
+    uint64_t pActorsGeneratedDetectionEvent;  // 4B8
+    uint64_t spDetectionListener;  // 4C0
+    uint64_t UpdateDetectionTimer;  // 4C8
+    uint64_t spRequest;  // 4D0
     uint64_t unk4D8;  // 4D8
-    uint64_t unk4E0;  // 4E0
+    uint64_t QueuedActionA_ExtendedBuffer_Core_Buffer;  // 4E0
     uint64_t unk4E8;  // 4E8
-    uint64_t unk4F0;  // 4F0
+    uint64_t QueuedAdjustmentA_pBuffer;  // 4F0
     uint64_t unk4F8;  // 4F8
     uint64_t unk500;  // 500
-    uint64_t unk508;  // 508
+    uint64_t LastQueuedAdjustmentA_pBuffer;  // 508
     uint64_t unk510;  // 510
     uint64_t unk518;  // 518
     uint64_t unk520;  // 520
@@ -17121,18 +17121,18 @@ struct Inner {
     float    value;  // 530
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetAnimationRollMod(float a_value);
 };
 
-void Object::AIProcess_SetAnimationRollMod(float a_value)
+void AIProcess::AIProcess_SetAnimationRollMod(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetAnimationRollMod
@@ -17140,27 +17140,27 @@ void Object::AIProcess_SetAnimationRollMod(float a_value)
 // @f4 0x140e484f0
 namespace ns_AIProcess_QAnimationGraphAngleMod {
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
-extern Member NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 // The part's member at +0x52c.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x52c];
-    Member member;
+    NiPoint3 member;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
-    Member* AIProcess_QAnimationGraphAngleMod() const;
+    NiPoint3* AIProcess_QAnimationGraphAngleMod() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_QAnimationGraphAngleMod() const
+NiPoint3* AIProcess::AIProcess_QAnimationGraphAngleMod() const
 {
     return part ? &part->member : &NiPoint3_ZERO;
 }
@@ -17168,32 +17168,32 @@ Member* Owner::AIProcess_QAnimationGraphAngleMod() const
 
 // @f4 0x140e48510
 namespace ns_AIProcess_SetAnimationGraphAngleMod {
-struct Target {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;
+    uint64_t GunState_CollisionRequest;
+    uint64_t GunState_UpdateTimer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t pCurrentShout;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t pSandBoxLocation;
+    uint64_t LastSpokenToArray_pBuffer;
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t AnimSequencer_ActionsM_pTerminator;
     uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t AnimSequencer_ActionsM_pTable;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
@@ -17203,8 +17203,8 @@ struct Target {
     uint64_t unkF8;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
+    uint64_t PathingIdleSelectionEnums_FromState;
+    uint64_t PathingIdleSelectionEnums_ToState;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -17218,10 +17218,10 @@ struct Target {
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
-    uint64_t unk188;
+    uint64_t MyReanimateData_pReanimateSpell;
     uint64_t unk190;
     uint64_t unk198;
-    uint64_t unk1A0;
+    uint64_t CurrentMovementType_TypeName;
     uint64_t unk1A8;
     uint64_t unk1B0;
     uint64_t unk1B8;
@@ -17238,7 +17238,7 @@ struct Target {
     uint64_t unk210;
     uint64_t unk218;
     uint64_t unk220;
-    uint64_t unk228;
+    uint64_t pTeleportFadeRef;
     uint64_t unk230;
     uint64_t unk238;
     uint64_t unk240;
@@ -17250,29 +17250,29 @@ struct Target {
     uint64_t unk270;
     uint64_t unk278;
     uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
+    uint64_t CachedPathingLocation_pNavMesh;
+    uint64_t CachedPathingLocation_pNavMeshes;
+    uint64_t CachedPathingLocation_spCell;
     uint64_t unk2A0;
-    uint64_t unk2A8;
-    uint64_t unk2B0;
+    uint64_t pCachedPathingLocationNavmesh;
+    uint64_t CachedPathingLocationLock;
     uint64_t unk2B8;
     uint64_t unk2C0;
     uint64_t unk2C8;
-    uint64_t unk2D0;
+    uint64_t pAvoidAreas;
     uint64_t unk2D8;
-    uint64_t unk2E0;
-    uint64_t unk2E8;
+    uint64_t strVoiceSubtitle;
+    uint64_t KnowledgeArray_pBuffer;
     uint64_t unk2F0;
     uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t unk308;
+    uint64_t KnowledgeLock;
+    uint64_t QueueofGreetingsArray_pBuffer;
     uint64_t unk310;
     uint64_t unk318;
-    uint64_t unk320;
+    uint64_t spAttackData;
     uint64_t unk328;
     uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pOutputModel;
     uint64_t unk340;
     uint64_t unk348;
     uint64_t unk350;
@@ -17283,7 +17283,7 @@ struct Target {
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
-    uint64_t unk390;
+    uint64_t pNode;
     uint64_t unk398;
     uint64_t unk3A0;
     uint64_t unk3A8;
@@ -17297,57 +17297,57 @@ struct Target {
     uint64_t unk3E8;
     uint64_t unk3F0;
     uint64_t unk3F8;
-    uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
+    uint64_t pLastGreeting;
+    uint64_t pNextGreeting;
+    uint64_t pIdleToPlay;
+    uint64_t pTalkIdle;
+    uint64_t LoadingDynamicIdleFilename;
     uint64_t unk428;
-    uint64_t unk430;
-    uint64_t unk438;
+    uint64_t pCommandPackage;
+    uint64_t pGreetTopic;
     uint64_t unk440;
-    uint64_t unk448;
+    uint64_t hFaceGenGeomHandle;
     uint64_t unk450;
-    uint64_t unk458;
+    uint64_t pLastCrippleValue;
     uint64_t unk460;
-    uint64_t unk468;
+    uint64_t spHealthBarNode;
     uint64_t unk470;
     uint64_t unk478;
-    uint64_t unk480;
+    uint64_t pLeveledSpellList;
     uint64_t unk488;
     uint64_t unk490;
     uint64_t unk498;
-    uint64_t unk4A0;
+    uint64_t hLipSynchAnim;
     uint64_t unk4A8;
     uint64_t unk4B0;
-    uint64_t unk4B8;
-    uint64_t unk4C0;
-    uint64_t unk4C8;
-    uint64_t unk4D0;
+    uint64_t pActorsGeneratedDetectionEvent;
+    uint64_t spDetectionListener;
+    uint64_t UpdateDetectionTimer;
+    uint64_t spRequest;
     uint64_t unk4D8;
-    uint64_t unk4E0;
+    uint64_t QueuedActionA_ExtendedBuffer_Core_Buffer;
     uint64_t unk4E8;
-    uint64_t unk4F0;
+    uint64_t QueuedAdjustmentA_pBuffer;
     uint64_t unk4F8;
     uint64_t unk500;
-    uint64_t unk508;
+    uint64_t LastQueuedAdjustmentA_pBuffer;
     uint64_t unk510;
     uint64_t unk518;
     uint64_t unk520;
-    uint32_t unk528;
+    uint32_t nipAnimationDelta_z;
     Point3 point;
 };
 
-struct Owner {
+struct AIProcess {
     void AIProcess_SetAnimationGraphAngleMod(const Point3& point);
 
-    uint64_t unk00;
-    uint64_t unk08;
-    Target* target;
+    uint64_t pMiddleLow;
+    uint64_t pMiddleHigh;
+    HighProcessData* target;
 };
 
 // Copies the point into the target at 0x52C, when there is a target.
-void Owner::AIProcess_SetAnimationGraphAngleMod(const Point3& point)
+void AIProcess::AIProcess_SetAnimationGraphAngleMod(const Point3& point)
 {
     if (target) {
         target->point = point;
@@ -17359,27 +17359,27 @@ void Owner::AIProcess_SetAnimationGraphAngleMod(const Point3& point)
 namespace ns_AIProcess_EndBumpTimer {
 extern float real_ff7fffff;
 
-struct AIProcess_EndBumpTimer_Target
+struct HighProcessData
 {
     uint8_t  unk00[0x2c0];
     uint32_t bits; // 0x2c0
 };
 
 // Reasoned: stores the default value's bits into the target (0x10).
-struct AIProcess_EndBumpTimer_Object
+struct AIProcess
 {
     void AIProcess_EndBumpTimer();
 
     uint8_t               unk00[0x10];
-    AIProcess_EndBumpTimer_Target* target; // 0x10
+    HighProcessData* pHigh; // 0x10
 };
 
-void AIProcess_EndBumpTimer_Object::AIProcess_EndBumpTimer()
+void AIProcess::AIProcess_EndBumpTimer()
 {
-    if (target)
+    if (pHigh)
     {
         float value = real_ff7fffff;
-        target->bits = *(uint32_t*)&value;
+        pHigh->bits = *(uint32_t*)&value;
     }
 }
 }   // namespace ns_AIProcess_EndBumpTimer
@@ -17389,10 +17389,10 @@ namespace ns_AIProcess_ResetBumpTimer {
 extern "C" float AITimer_fTimer;
 
 // The object the value is written through.  src: reasoned name
-struct ValueOwner
+struct AIProcess
 {
     uint8_t m_auGap00[0x10];
-    void* m_pTarget;  // 0x10
+    void* pHigh;  // 0x10
 };
 
 // The target whose 0x2c0 word receives the bit pattern.  src: reasoned name
@@ -17403,9 +17403,9 @@ struct ValueTarget
 };
 
 // src: reasoned name — copies the global float's bit pattern into the target word.
-void AIProcess_ResetBumpTimer(ValueOwner* self)
+void AIProcess_ResetBumpTimer(AIProcess* self)
 {
-    ValueTarget* target = (ValueTarget*)self->m_pTarget;
+    ValueTarget* target = (ValueTarget*)self->pHigh;
     if (target != NULL)
     {
         union
@@ -17439,32 +17439,32 @@ extern "C" void AIProcess_SetCachedMovementType(void* rcx)
 namespace ns_AIProcess_SetVoiceTimer {
 // AIProcess_SetVoiceTimer: sets the float at +0x3F0 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -17474,8 +17474,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -17489,10 +17489,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -17509,7 +17509,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -17521,29 +17521,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -17554,7 +17554,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -17569,18 +17569,18 @@ struct Inner {
     float    value;  // 3F0
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetVoiceTimer(float a_value);
 };
 
-void Object::AIProcess_SetVoiceTimer(float a_value)
+void AIProcess::AIProcess_SetVoiceTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetVoiceTimer
@@ -17599,32 +17599,32 @@ float ReadOptionalFloatAt10Offset3F0(const float* const* pointers) {
 namespace ns_AIProcess_SetHitReactionTimer {
 // AIProcess_SetHitReactionTimer: sets the float at +0x540 of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -17634,8 +17634,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -17649,10 +17649,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -17669,7 +17669,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -17681,29 +17681,29 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
@@ -17714,7 +17714,7 @@ struct Inner {
     uint64_t unk378;  // 378
     uint64_t unk380;  // 380
     uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
+    uint64_t pNode;  // 390
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
@@ -17728,40 +17728,40 @@ struct Inner {
     uint64_t unk3E8;  // 3E8
     uint64_t unk3F0;  // 3F0
     uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
+    uint64_t pLastGreeting;  // 400
+    uint64_t pNextGreeting;  // 408
+    uint64_t pIdleToPlay;  // 410
+    uint64_t pTalkIdle;  // 418
+    uint64_t LoadingDynamicIdleFilename;  // 420
     uint64_t unk428;  // 428
-    uint64_t unk430;  // 430
-    uint64_t unk438;  // 438
+    uint64_t pCommandPackage;  // 430
+    uint64_t pGreetTopic;  // 438
     uint64_t unk440;  // 440
-    uint64_t unk448;  // 448
+    uint64_t hFaceGenGeomHandle;  // 448
     uint64_t unk450;  // 450
-    uint64_t unk458;  // 458
+    uint64_t pLastCrippleValue;  // 458
     uint64_t unk460;  // 460
-    uint64_t unk468;  // 468
+    uint64_t spHealthBarNode;  // 468
     uint64_t unk470;  // 470
     uint64_t unk478;  // 478
-    uint64_t unk480;  // 480
+    uint64_t pLeveledSpellList;  // 480
     uint64_t unk488;  // 488
     uint64_t unk490;  // 490
     uint64_t unk498;  // 498
-    uint64_t unk4A0;  // 4A0
+    uint64_t hLipSynchAnim;  // 4A0
     uint64_t unk4A8;  // 4A8
     uint64_t unk4B0;  // 4B0
-    uint64_t unk4B8;  // 4B8
-    uint64_t unk4C0;  // 4C0
-    uint64_t unk4C8;  // 4C8
-    uint64_t unk4D0;  // 4D0
+    uint64_t pActorsGeneratedDetectionEvent;  // 4B8
+    uint64_t spDetectionListener;  // 4C0
+    uint64_t UpdateDetectionTimer;  // 4C8
+    uint64_t spRequest;  // 4D0
     uint64_t unk4D8;  // 4D8
-    uint64_t unk4E0;  // 4E0
+    uint64_t QueuedActionA_ExtendedBuffer_Core_Buffer;  // 4E0
     uint64_t unk4E8;  // 4E8
-    uint64_t unk4F0;  // 4F0
+    uint64_t QueuedAdjustmentA_pBuffer;  // 4F0
     uint64_t unk4F8;  // 4F8
     uint64_t unk500;  // 500
-    uint64_t unk508;  // 508
+    uint64_t LastQueuedAdjustmentA_pBuffer;  // 508
     uint64_t unk510;  // 510
     uint64_t unk518;  // 518
     uint64_t unk520;  // 520
@@ -17771,18 +17771,18 @@ struct Inner {
     float    value;  // 540
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetHitReactionTimer(float a_value);
 };
 
-void Object::AIProcess_SetHitReactionTimer(float a_value)
+void AIProcess::AIProcess_SetHitReactionTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetHitReactionTimer
@@ -17809,12 +17809,12 @@ bool HasOptionalByteAt10Offset56E(const uint8_t* const* fields) {
 
 // @f4 0x140e48660
 namespace ns_AIProcess_SetSkippedLastUpdate {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetSkippedLastUpdate(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x56e] = v; }
+void AIProcess_SetSkippedLastUpdate(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x56e] = v; }
 }   // namespace ns_AIProcess_SetSkippedLastUpdate
 
 // @f4 0x140e48680
@@ -17845,21 +17845,21 @@ struct Member {
 };
 
 // The part's value at +0x583.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x583];
     bool flag;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     bool AIProcess_QPlayerActivationQueued() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_QPlayerActivationQueued() const
+bool AIProcess::AIProcess_QPlayerActivationQueued() const
 {
     return part ? part->flag : false;
 }
@@ -17868,26 +17868,26 @@ bool Owner::AIProcess_QPlayerActivationQueued() const
 // @f4 0x140e486e0
 namespace ns_AIProcess_GetAnimationSequencer {
 // src: reasoned name
-struct Member {
+struct BGSAnimationSequencer {
     char unknown000[1];
 };
 
 // The part's member at +0x90.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x90];
-    Member member;
+    BGSAnimationSequencer member;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
-    Member* AIProcess_GetAnimationSequencer() const;
+    BGSAnimationSequencer* AIProcess_GetAnimationSequencer() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_GetAnimationSequencer() const
+BGSAnimationSequencer* AIProcess::AIProcess_GetAnimationSequencer() const
 {
     return part ? &part->member : 0;
 }
@@ -17932,21 +17932,21 @@ struct Member {
 };
 
 // The part's value at +0x374.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x374];
     float value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     float AIProcess_QMaxAlpha() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::AIProcess_QMaxAlpha() const
+float AIProcess::AIProcess_QMaxAlpha() const
 {
     return part ? part->value : 1.0f;
 }
@@ -17960,21 +17960,21 @@ struct Member {
 };
 
 // The part's value at +0x593.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x593];
     bool flag;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     bool AIProcess_GetPlayerActivated() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_GetPlayerActivated() const
+bool AIProcess::AIProcess_GetPlayerActivated() const
 {
     return part ? part->flag : false;
 }
@@ -17991,18 +17991,18 @@ struct HighProcessData
     }
 };
 
-struct ActorProcess
+struct AIProcess
 {
-    void* processDispatch;
-    void* middleProcess;
-    HighProcessData* highProcess;
+    void* pMiddleLow;
+    void* pMiddleHigh;
+    HighProcessData* pHigh;
 
     void AIProcess_SetPlayerActivated(uint8_t status);
 };
 
-void ActorProcess::AIProcess_SetPlayerActivated(uint8_t status)
+void AIProcess::AIProcess_SetPlayerActivated(uint8_t status)
 {
-    HighProcessData* process = highProcess;
+    HighProcessData* process = pHigh;
     if (process)
         process->StatusFlag() = status;
 }
@@ -18010,9 +18010,9 @@ void ActorProcess::AIProcess_SetPlayerActivated(uint8_t status)
 
 // @f4 0x140e48940
 namespace ns_AIProcess_SetDesiredPathingData {
-struct Source
+struct IdleSelectionMovementData
 {
-    int32_t mode;
+    int32_t eType;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
@@ -18056,18 +18056,18 @@ struct Source
     uint32_t unkd4;
     uint32_t unkd8;
     uint32_t unkdc;
-    uint8_t flag;
+    uint8_t bRequestQuickTurn;
 };
 
-struct Target
+struct HighProcessData
 {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
+    uint32_t GunState_UpdateTimer_fStartTime;
+    uint32_t GunState_UpdateTimer_fTargetTime;
+    uint32_t GunState_fGunStateChangedTimeStamp;
     uint32_t unk1c;
     uint32_t unk20;
     uint32_t unk24;
@@ -18075,36 +18075,36 @@ struct Target
     uint32_t unk2c;
     uint32_t unk30;
     uint32_t unk34;
-    uint32_t unk38;
+    uint32_t replayDelayA_iSize;
     uint32_t unk3c;
-    uint32_t unk40;
+    uint32_t eVoiceState;
     uint32_t unk44;
     uint32_t unk48;
     uint32_t unk4c;
-    uint32_t unk50;
-    uint32_t unk54;
-    uint32_t unk58;
-    uint32_t unk5c;
-    uint32_t unk60;
-    uint32_t unk64;
-    uint32_t unk68;
-    uint32_t unk6c;
+    uint32_t eCurrentShoutVariation;
+    uint32_t fVoiceTimeElapsed;
+    uint32_t fVoiceRecoveryTime;
+    uint32_t fHealthRegenDelay;
+    uint32_t fConditionRegenDelay;
+    uint32_t fStaminaRegenDelay;
+    uint32_t fAPRegenDelay;
+    uint32_t fRadsRegenDelay;
     uint32_t unk70;
     uint32_t unk74;
     uint32_t unk78;
     uint32_t unk7c;
-    uint32_t unk80;
+    uint32_t LastSpokenToArray_iAllocSize;
     uint32_t unk84;
-    uint32_t unk88;
+    uint32_t LastSpokenToArray_iSize;
     uint32_t unk8c;
-    uint32_t unk90;
+    uint32_t AnimSequencer_uiNumSequences;
     uint32_t unk94;
     uint32_t unk98;
     uint32_t unk9c;
     uint32_t unka0;
-    uint32_t unka4;
-    uint32_t unka8;
-    uint32_t unkac;
+    uint32_t AnimSequencer_ActionsM_uiSize;
+    uint32_t AnimSequencer_ActionsM_uiFree;
+    uint32_t AnimSequencer_ActionsM_uiLastFree;
     uint32_t unkb0;
     uint32_t unkb4;
     uint32_t unkb8;
@@ -18117,35 +18117,35 @@ struct Target
     Point3 p3;
     Point3 p4;
     Point3 p5;
-    uint32_t unk110;
-    uint32_t unk114;
-    uint32_t unk118;
-    uint32_t unk11c;
-    uint32_t unk120;
-    uint32_t unk124;
-    uint32_t unk128;
+    uint32_t PathingIdleSelectionEnums_FromState_eFromSpeed;
+    uint32_t PathingIdleSelectionEnums_FromState_eFromDirection;
+    uint32_t PathingIdleSelectionEnums_ToState_eToSpeed;
+    uint32_t PathingIdleSelectionEnums_ToState_eToDirection;
+    uint32_t MovementOutput_HandlerData_MovementRotation_x;
+    uint32_t MovementOutput_HandlerData_MovementRotation_y;
+    uint32_t MovementOutput_HandlerData_MovementRotation_z;
     uint32_t unk12c;
-    uint32_t unk130;
-    uint32_t unk134;
-    uint32_t unk138;
+    uint32_t MovementOutput_HandlerData_RotationSpeed_x;
+    uint32_t MovementOutput_HandlerData_RotationSpeed_y;
+    uint32_t MovementOutput_HandlerData_RotationSpeed_z;
     uint32_t unk13c;
-    uint32_t unk140;
+    uint32_t MovementOutput_HandlerData_fMovementSpeed;
     uint32_t unk144;
     uint32_t unk148;
     uint32_t unk14c;
-    uint32_t unk150;
-    uint32_t unk154;
-    uint32_t unk158;
-    uint32_t unk15c;
-    uint32_t unk160;
-    uint32_t unk164;
+    uint32_t MovementOutput_TweenerData_Velocity_x;
+    uint32_t MovementOutput_TweenerData_Velocity_y;
+    uint32_t MovementOutput_TweenerData_Velocity_z;
+    uint32_t MovementOutput_TweenerData_RotationSpeed_x;
+    uint32_t MovementOutput_TweenerData_RotationSpeed_y;
+    uint32_t MovementOutput_TweenerData_RotationSpeed_z;
     uint32_t unk168;
     uint32_t unk16c;
-    uint32_t unk170;
-    uint32_t unk174;
-    uint32_t unk178;
-    uint32_t unk17c;
-    uint32_t unk180;
+    uint32_t fMotionFeedbackTimer;
+    uint32_t fLastBumpDirection;
+    uint32_t hLastExtDoorActivated;
+    uint32_t fActivationHeight;
+    uint32_t MyReanimateData_hCaster;
     uint32_t unk184;
     uint32_t unk188;
     uint32_t unk18c;
@@ -18183,13 +18183,13 @@ struct Target
     uint32_t unk20c;
     uint32_t unk210;
     uint32_t unk214;
-    uint32_t unk218;
-    uint32_t unk21c;
-    uint32_t unk220;
-    uint32_t unk224;
+    uint32_t CurrentMovementType_fFloatHeight;
+    uint32_t CurrentMovementType_fFlightAngleGain;
+    uint32_t eFadeState;
+    uint32_t fFadeAlpha;
     uint32_t unk228;
     uint32_t unk22c;
-    uint32_t unk230;
+    uint32_t fElevatorFadeTimer;
     uint32_t unk234;
     uint32_t unk238;
     uint32_t unk23c;
@@ -18198,18 +18198,18 @@ struct Target
     uint32_t unk248;
     uint32_t unk24c;
     uint32_t unk250;
-    uint32_t unk254;
-    uint32_t unk258;
-    uint32_t unk25c;
-    uint32_t unk260;
-    uint32_t unk264;
-    uint32_t unk268;
-    uint32_t unk26c;
-    uint32_t unk270;
-    uint32_t unk274;
-    uint32_t unk278;
-    uint32_t unk27c;
-    uint32_t unk280;
+    uint32_t fHeadTrackTargetTimer;
+    uint32_t HeadTrackTargetOffset_x;
+    uint32_t HeadTrackTargetOffset_y;
+    uint32_t HeadTrackTargetOffset_z;
+    uint32_t fHeadTrackHoldOffsetHoldTimer;
+    uint32_t fHeadTrackTargetOffsetTimer;
+    uint32_t uiEyeTrackHandle;
+    uint32_t hLastTarget;
+    uint32_t hPathLookAtTarget;
+    uint32_t CachedPathingLocation_Location_x;
+    uint32_t CachedPathingLocation_Location_y;
+    uint32_t CachedPathingLocation_Location_z;
     uint32_t unk284;
     uint32_t unk288;
     uint32_t unk28c;
@@ -18221,90 +18221,90 @@ struct Target
     uint32_t unk2a4;
     uint32_t unk2a8;
     uint32_t unk2ac;
-    uint32_t unk2b0;
-    uint32_t unk2b4;
-    uint32_t unk2b8;
-    uint32_t unk2bc;
-    uint32_t unk2c0;
-    uint32_t unk2c4;
-    uint32_t unk2c8;
-    uint32_t unk2cc;
+    uint32_t CachedPathingLocationLock_OwningThread;
+    uint32_t CachedPathingLocationLock_uiLockCount;
+    uint32_t fPrevTailPitchChange;
+    uint32_t fCachedActorHeight;
+    uint32_t fBumpTimer;
+    uint32_t fBumpReactionTimer;
+    uint32_t eBumped;
+    uint32_t fTakeBackTimer;
     uint32_t unk2d0;
     uint32_t unk2d4;
-    uint32_t unk2d8;
-    uint32_t unk2dc;
+    uint32_t fAvoidWaitTimer;
+    uint32_t ePlayerActionReactionType;
     uint32_t unk2e0;
     uint32_t unk2e4;
     uint32_t unk2e8;
     uint32_t unk2ec;
-    uint32_t unk2f0;
+    uint32_t KnowledgeArray_iAllocSize;
     uint32_t unk2f4;
-    uint32_t unk2f8;
+    uint32_t KnowledgeArray_iSize;
     uint32_t unk2fc;
-    uint32_t unk300;
-    uint32_t unk304;
+    uint32_t KnowledgeLock_uiWriterThread;
+    uint32_t KnowledgeLock_uiLock;
     uint32_t unk308;
     uint32_t unk30c;
-    uint32_t unk310;
+    uint32_t QueueofGreetingsArray_iAllocSize;
     uint32_t unk314;
-    uint32_t unk318;
+    uint32_t QueueofGreetingsArray_iSize;
     uint32_t unk31c;
     uint32_t unk320;
     uint32_t unk324;
-    uint32_t unk328;
-    uint32_t unk32c;
-    uint32_t unk330;
+    uint32_t LocationOffsetByWaterPoint_x;
+    uint32_t LocationOffsetByWaterPoint_y;
+    uint32_t LocationOffsetByWaterPoint_z;
     uint32_t unk334;
     uint32_t unk338;
     uint32_t unk33c;
-    uint32_t unk340;
-    uint32_t unk344;
-    uint32_t unk348;
-    uint32_t unk34c;
-    uint32_t unk350;
-    uint32_t unk354;
-    uint32_t unk358;
-    uint32_t unk35c;
-    uint32_t unk360;
-    uint32_t unk364;
-    uint32_t unk368;
-    uint32_t unk36c;
-    uint32_t unk370;
-    uint32_t unk374;
-    uint32_t unk378;
-    uint32_t unk37c;
-    uint32_t unk380;
-    uint32_t unk384;
-    uint32_t unk388;
+    uint32_t uiActivateTopicID;
+    uint32_t fDistanceSqFromPlayer;
+    uint32_t DeathForceDirection_x;
+    uint32_t DeathForceDirection_y;
+    uint32_t DeathForceDirection_z;
+    uint32_t fDeathForce;
+    uint32_t fStaggerDirection;
+    uint32_t fStaggerMagnitude;
+    uint32_t fLastAngleToCamera;
+    uint32_t fTalkTimer;
+    uint32_t fDetectListTimer;
+    uint32_t fIdleChatterTimer;
+    uint32_t fClearTalkToListTimer;
+    uint32_t fMaxAlpha;
+    uint32_t fPackageEvalTimer;
+    uint32_t fUseItemTimer;
+    uint32_t fProcedureEvalTimer;
+    uint32_t fCheckToTalkTimer;
+    uint32_t uiRandomEventID;
     uint32_t unk38c;
     uint32_t unk390;
     uint32_t unk394;
-    uint32_t unk398;
-    uint32_t unk39c;
-    uint32_t unk3a0;
-    uint32_t unk3a4;
+    uint32_t fDelayTimer;
+    uint32_t fDistanceMoved;
+    uint32_t fTurnTime;
+    uint32_t fEvaluateAcquireTimer;
     uint32_t unk3a8;
-    uint32_t unk3ac;
-    uint32_t unk3b0;
-    uint32_t unk3b4;
-    uint32_t unk3b8;
-    uint32_t unk3bc;
-    uint32_t unk3c0;
-    uint32_t unk3c4;
-    uint32_t unk3c8;
+    uint32_t LeftWeaponLastPos_x;
+    uint32_t LeftWeaponLastPos_y;
+    uint32_t LeftWeaponLastPos_z;
+    uint32_t RightWeaponLastPos_x;
+    uint32_t RightWeaponLastPos_y;
+    uint32_t RightWeaponLastPos_z;
+    uint32_t hGreetActor;
+    uint32_t fSoundDelay;
     uint32_t unk3cc;
     uint32_t unk3d0;
     uint32_t unk3d4;
     uint32_t unk3d8;
-    uint32_t unk3dc;
-    uint32_t unk3e0;
-    uint32_t unk3e4;
-    uint32_t unk3e8;
-    uint32_t unk3ec;
-    uint32_t unk3f0;
-    uint32_t unk3f4;
-    uint32_t unk3f8;
-    uint32_t unk3fc;
+    uint32_t fGreetingTimer;
+    uint32_t fExclusiveTimer;
+    uint32_t fIdleTimer;
+    uint32_t fDetectGreetTimer;
+    uint32_t fBreathTimer;
+    uint32_t fVoiceTimer;
+    uint32_t fDyingTimer;
+    uint32_t fAwarePlayerTimer;
+    uint32_t fHelloTimer;
     uint32_t unk400;
     uint32_t unk404;
     uint32_t unk408;
@@ -18315,87 +18315,87 @@ struct Target
     uint32_t unk41c;
     uint32_t unk420;
     uint32_t unk424;
-    uint32_t unk428;
+    uint32_t hIdleTarget;
     uint32_t unk42c;
     uint32_t unk430;
     uint32_t unk434;
     uint32_t unk438;
     uint32_t unk43c;
-    uint32_t unk440;
+    uint32_t hDialogTarget;
     uint32_t unk444;
     uint32_t unk448;
     uint32_t unk44c;
-    uint32_t unk450;
+    uint32_t fScriptPackageEndTime;
     uint32_t unk454;
     uint32_t unk458;
     uint32_t unk45c;
-    uint32_t unk460;
+    uint32_t fHealthBarAlphaValue;
     uint32_t unk464;
     uint32_t unk468;
     uint32_t unk46c;
-    uint32_t unk470;
-    uint32_t unk474;
-    uint32_t unk478;
-    uint32_t unk47c;
+    uint32_t fActorHealthPercentage;
+    uint32_t fHealthBarEmittanceValue;
+    uint32_t iNumberGuardsPursuing;
+    uint32_t fReEquipArmorTimer;
     uint32_t unk480;
     uint32_t unk484;
-    uint32_t unk488;
-    uint32_t unk48c;
-    uint32_t unk490;
-    uint32_t unk494;
-    uint32_t unk498;
-    uint32_t unk49c;
+    uint32_t fDetectionModifier;
+    uint32_t fDetectionModifierTimer;
+    uint32_t fLightLevel;
+    uint32_t fSceneHeadTrackTimer;
+    uint32_t fPCapVoiceFailsafeTimer;
+    uint32_t fLightLevelTimeStamp;
     uint32_t unk4a0;
     uint32_t unk4a4;
-    uint32_t unk4a8;
-    uint32_t unk4ac;
-    uint32_t unk4b0;
+    uint32_t fLipTime;
+    uint32_t fActivateDoorFailedTimer;
+    uint32_t iDetectionCounter;
     uint32_t unk4b4;
     uint32_t unk4b8;
     uint32_t unk4bc;
     uint32_t unk4c0;
     uint32_t unk4c4;
-    uint32_t unk4c8;
-    uint32_t unk4cc;
+    uint32_t UpdateDetectionTimer_fStartTime;
+    uint32_t UpdateDetectionTimer_fTargetTime;
     uint32_t unk4d0;
     uint32_t unk4d4;
     uint32_t unk4d8;
     uint32_t unk4dc;
     uint32_t unk4e0;
     uint32_t unk4e4;
-    uint32_t unk4e8;
+    uint32_t QueuedActionA_iSize;
     uint32_t unk4ec;
     uint32_t unk4f0;
     uint32_t unk4f4;
-    uint32_t unk4f8;
+    uint32_t QueuedAdjustmentA_iAllocSize;
     uint32_t unk4fc;
-    uint32_t unk500;
+    uint32_t QueuedAdjustmentA_iSize;
     uint32_t unk504;
     uint32_t unk508;
     uint32_t unk50c;
-    uint32_t unk510;
+    uint32_t LastQueuedAdjustmentA_iAllocSize;
     uint32_t unk514;
-    uint32_t unk518;
+    uint32_t LastQueuedAdjustmentA_iSize;
     uint32_t unk51c;
-    uint32_t unk520;
-    uint32_t unk524;
-    uint32_t unk528;
-    uint32_t unk52c;
-    uint32_t unk530;
-    uint32_t unk534;
-    uint32_t unk538;
-    uint32_t unk53c;
-    uint32_t unk540;
-    uint32_t unk544;
-    uint32_t unk548;
+    uint32_t nipAnimationDelta_x;
+    uint32_t nipAnimationDelta_y;
+    uint32_t nipAnimationDelta_z;
+    uint32_t AnimationAngleMod_x;
+    uint32_t AnimationAngleMod_y;
+    uint32_t AnimationAngleMod_z;
+    uint32_t fAnimationUpdateDeltaTime;
+    uint32_t fAbsorbVisualTimer;
+    uint32_t fHitReactionTimer;
+    uint32_t fHoldFaceTimer;
+    uint32_t fTryTalkIdleTimer;
     uint32_t unk54c;
     uint32_t unk550;
     uint32_t unk554;
     uint32_t unk558;
-    uint32_t unk55c;
+    uint32_t eCommandType;
     uint32_t unk560;
     uint32_t unk564;
-    uint32_t unk568;
+    uint32_t hQueuedDialogueTarget;
     uint32_t unk56c;
     uint32_t unk570;
     uint32_t unk574;
@@ -18408,25 +18408,25 @@ struct Target
     uint32_t unk590;
     uint32_t unk594;
     uint32_t unk598;
-    uint8_t unk59c;
-    uint8_t unk59d;
-    uint8_t unk59e;
-    uint8_t flag;
+    uint8_t bDonotInterruptAnimation;
+    uint8_t bDialogueInterruptQueued;
+    uint8_t bpCapLineFailed;
+    uint8_t bPathingRequestQuickTurn;
 };
 
-struct Owner
+struct AIProcess
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    Target* target;
+    uint64_t pMiddleLow;
+    uint64_t pMiddleHigh;
+    HighProcessData* target;
 };
 
-void MovementLargeDelta_GenerateIdleSelectionEnums(Source*, void*);
+void MovementLargeDelta_GenerateIdleSelectionEnums(IdleSelectionMovementData*, void*);
 void MovementLargeDelta_IdleSelectionData_Clear(void*);
 
-void AIProcess_SetDesiredPathingData(Owner* owner, Source* source)
+void AIProcess_SetDesiredPathingData(AIProcess* owner, IdleSelectionMovementData* source)
 {
-    Target* target = owner->target;
+    HighProcessData* target = owner->target;
     if (target != nullptr)
     {
         owner->target->p0 = source->p0;
@@ -18435,8 +18435,8 @@ void AIProcess_SetDesiredPathingData(Owner* owner, Source* source)
         owner->target->p3 = source->p3;
         owner->target->p4 = source->p4;
         owner->target->p5 = source->p5;
-        owner->target->flag = source->flag;
-        if (source->mode != -1)
+        owner->target->bPathingRequestQuickTurn = source->bRequestQuickTurn;
+        if (source->eType != -1)
             MovementLargeDelta_GenerateIdleSelectionEnums(source, (uint8_t*)owner->target + 0x110);
         else
             MovementLargeDelta_IdleSelectionData_Clear((uint8_t*)owner->target + 0x110);
@@ -18645,27 +18645,27 @@ const NiPoint3* AIProcess_QPathingCurrentMovementSpeed(AIProcess* apThis)
 // @f4 0x140e48db0
 namespace ns_AIProcess_QPathingCurrentRotationSpeed {
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
-extern Member NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 // The part's member at +0xd4.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0xd4];
-    Member member;
+    NiPoint3 member;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
-    Member* AIProcess_QPathingCurrentRotationSpeed() const;
+    NiPoint3* AIProcess_QPathingCurrentRotationSpeed() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_QPathingCurrentRotationSpeed() const
+NiPoint3* AIProcess::AIProcess_QPathingCurrentRotationSpeed() const
 {
     return part ? &part->member : &NiPoint3_ZERO;
 }
@@ -18674,27 +18674,27 @@ Member* Owner::AIProcess_QPathingCurrentRotationSpeed() const
 // @f4 0x140e48dd0
 namespace ns_AIProcess_QPathingDesiredPosition {
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
-extern Member NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 // The part's member at +0xe0.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0xe0];
-    Member member;
+    NiPoint3 member;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
-    Member* AIProcess_QPathingDesiredPosition() const;
+    NiPoint3* AIProcess_QPathingDesiredPosition() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_QPathingDesiredPosition() const
+NiPoint3* AIProcess::AIProcess_QPathingDesiredPosition() const
 {
     return part ? &part->member : &NiPoint3_ZERO;
 }
@@ -18703,27 +18703,27 @@ Member* Owner::AIProcess_QPathingDesiredPosition() const
 // @f4 0x140e48df0
 namespace ns_AIProcess_QPathingDesiredOrientation {
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
-extern Member NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 // The part's member at +0xec.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0xec];
-    Member member;
+    NiPoint3 member;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
-    Member* AIProcess_QPathingDesiredOrientation() const;
+    NiPoint3* AIProcess_QPathingDesiredOrientation() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_QPathingDesiredOrientation() const
+NiPoint3* AIProcess::AIProcess_QPathingDesiredOrientation() const
 {
     return part ? &part->member : &NiPoint3_ZERO;
 }
@@ -18732,27 +18732,27 @@ Member* Owner::AIProcess_QPathingDesiredOrientation() const
 // @f4 0x140e48e10
 namespace ns_AIProcess_QPathingDesiredMovementSpeed {
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
-extern Member NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 // The part's member at +0xf8.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0xf8];
-    Member member;
+    NiPoint3 member;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
-    Member* AIProcess_QPathingDesiredMovementSpeed() const;
+    NiPoint3* AIProcess_QPathingDesiredMovementSpeed() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_QPathingDesiredMovementSpeed() const
+NiPoint3* AIProcess::AIProcess_QPathingDesiredMovementSpeed() const
 {
     return part ? &part->member : &NiPoint3_ZERO;
 }
@@ -18761,27 +18761,27 @@ Member* Owner::AIProcess_QPathingDesiredMovementSpeed() const
 // @f4 0x140e48e30
 namespace ns_AIProcess_QPathingDesiredRotationSpeed {
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
-extern Member NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 // The part's member at +0x104.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x104];
-    Member member;
+    NiPoint3 member;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
-    Member* AIProcess_QPathingDesiredRotationSpeed() const;
+    NiPoint3* AIProcess_QPathingDesiredRotationSpeed() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_QPathingDesiredRotationSpeed() const
+NiPoint3* AIProcess::AIProcess_QPathingDesiredRotationSpeed() const
 {
     return part ? &part->member : &NiPoint3_ZERO;
 }
@@ -18789,29 +18789,29 @@ Member* Owner::AIProcess_QPathingDesiredRotationSpeed() const
 
 // @f4 0x140e48e50
 namespace ns_AIProcess_QPathingIdleSelectionEnums {
-struct Sub {
+struct HighProcessData {
     uint8_t unk000[0x110];
-    uint32_t unk110;
-    uint32_t unk114;
-    uint32_t unk118;
-    uint32_t unk11c;
+    uint32_t PathingIdleSelectionEnums_FromState_eFromSpeed;
+    uint32_t PathingIdleSelectionEnums_FromState_eFromDirection;
+    uint32_t PathingIdleSelectionEnums_ToState_eToSpeed;
+    uint32_t PathingIdleSelectionEnums_ToState_eToDirection;
 };
 
-struct Obj {
-    uint64_t unk00;
-    uint64_t unk08;
-    Sub* unk10;
+struct AIProcess {
+    uint64_t pMiddleLow;
+    uint64_t pMiddleHigh;
+    HighProcessData* pHigh;
 };
 
-extern "C" bool AIProcess_QPathingIdleSelectionEnums(Obj* self, uint32_t* out)
+extern "C" bool AIProcess_QPathingIdleSelectionEnums(AIProcess* self, uint32_t* out)
 {
-    Sub* sub = self->unk10;
+    HighProcessData* sub = self->pHigh;
     bool result = sub != nullptr;
     if (sub != nullptr) {
-        out[0] = sub->unk110;
-        out[1] = sub->unk114;
-        out[2] = sub->unk118;
-        out[3] = sub->unk11c;
+        out[0] = sub->PathingIdleSelectionEnums_FromState_eFromSpeed;
+        out[1] = sub->PathingIdleSelectionEnums_FromState_eFromDirection;
+        out[2] = sub->PathingIdleSelectionEnums_ToState_eToSpeed;
+        out[3] = sub->PathingIdleSelectionEnums_ToState_eToDirection;
     }
     return result;
 }
@@ -18887,12 +18887,12 @@ bool HasOptionalByteAt10Offset57F(const uint8_t* const* fields) {
 
 // @f4 0x140e492f0
 namespace ns_AIProcess_SetApproachingAutoTeleportDoor {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetApproachingAutoTeleportDoor(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x57f] = v; }
+void AIProcess_SetApproachingAutoTeleportDoor(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x57f] = v; }
 }   // namespace ns_AIProcess_SetApproachingAutoTeleportDoor
 
 // @f4 0x140e49310
@@ -18960,19 +18960,19 @@ void AIProcess_SetMovementOutputData(uint64_t self, uint64_t arOutputData)
 
 // @f4 0x140e49400
 namespace ns_AIProcess_NotifyGunStateChanged {
-struct AIProcess_NotifyGunStateChanged_Object
+struct AIProcess
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t pMiddleLow;
+    uint64_t pMiddleHigh;
+    uint64_t pHigh;
+    uint32_t CurrentPackage_PackageLock_OwningThread;
 };
 
 extern "C" float AITimer_fTimer;
 
-extern "C" void AIProcess_NotifyGunStateChanged(AIProcess_NotifyGunStateChanged_Object* self)
+extern "C" void AIProcess_NotifyGunStateChanged(AIProcess* self)
 {
-    uint64_t rdx_val = self->unk10;
+    uint64_t rdx_val = self->pHigh;
 
     if (rdx_val != 0)
     {
@@ -18986,21 +18986,21 @@ extern "C" void AIProcess_NotifyGunStateChanged(AIProcess_NotifyGunStateChanged_
 // @f4 0x140e49430
 namespace ns_AIProcess_GetTalkIdle {
 // The part's value at +0x418.  src: reasoned name
-struct Part {
+struct HighProcessData {
     char unknown000[0x418];
     void* value;
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x10];
-    Part* part;
+    HighProcessData* part;
 
     void* AIProcess_GetTalkIdle() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetTalkIdle() const
+void* AIProcess::AIProcess_GetTalkIdle() const
 {
     return part ? part->value : 0;
 }
@@ -19035,18 +19035,18 @@ extern "C" void EyeTrackingService_RemoveEyeTarget(void* a, void* b);
 extern "C" uint32_t EyeTrackingService_uiInvalidEyeHandleC;
 extern "C" uint8_t PlayerEyeSwapUV[];
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[0x10];
-    uint8_t* unk10;
+    uint8_t* pHigh;
 };
 
-extern "C" void AIProcess_SetEyeTrackingState(Cls* self, bool flag, void* arg)
+extern "C" void AIProcess_SetEyeTrackingState(AIProcess* self, bool flag, void* arg)
 {
     if (flag) {
         if (arg == nullptr) {
             return;
         }
-        uint8_t* p = self->unk10;
+        uint8_t* p = self->pHigh;
         if (p == nullptr) {
             return;
         }
@@ -19054,10 +19054,10 @@ extern "C" void AIProcess_SetEyeTrackingState(Cls* self, bool flag, void* arg)
             return;
         }
         void* r = AIProcess_GetFaceAnimationData(self, arg);
-        SetupEyeTrackingTarget(self->unk10, arg, 0, r);
+        SetupEyeTrackingTarget(self->pHigh, arg, 0, r);
         return;
     }
-    uint8_t* p = self->unk10;
+    uint8_t* p = self->pHigh;
     if (p == nullptr) {
         return;
     }
@@ -19066,7 +19066,7 @@ extern "C" void AIProcess_SetEyeTrackingState(Cls* self, bool flag, void* arg)
         return;
     }
     EyeTrackingService_RemoveEyeTarget(slot, PlayerEyeSwapUV);
-    *reinterpret_cast<uint32_t*>(self->unk10 + 0x26c) = EyeTrackingService_uiInvalidEyeHandleC;
+    *reinterpret_cast<uint32_t*>(self->pHigh + 0x26c) = EyeTrackingService_uiInvalidEyeHandleC;
 }
 }   // namespace ns_AIProcess_SetEyeTrackingState
 
@@ -19274,32 +19274,32 @@ bool AIProcess::ForceMountToLand(Actor& arActor)
 namespace ns_AIProcess_SetIdleChatterTimer {
 // AIProcess_SetIdleChatterTimer: sets the float at +0x36C of the object held at +0x10, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -19309,8 +19309,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -19324,10 +19324,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -19344,7 +19344,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -19356,50 +19356,50 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
+    uint64_t KnowledgeLock;  // 300
+    uint64_t QueueofGreetingsArray_pBuffer;  // 308
     uint64_t unk310;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t spAttackData;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t pOutputModel;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
     uint64_t unk358;  // 358
     uint64_t unk360;  // 360
-    uint32_t unk368;  // 368
+    uint32_t fDetectListTimer;  // 368
     float    value;  // 36C
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* pHigh;  // 10
 
     void AIProcess_SetIdleChatterTimer(float a_value);
 };
 
-void Object::AIProcess_SetIdleChatterTimer(float a_value)
+void AIProcess::AIProcess_SetIdleChatterTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pHigh) {
+        pHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetIdleChatterTimer
@@ -19416,12 +19416,12 @@ float ReadOptionalFloatAt10Offset36C(const float* const* pointers) {
 
 // @f4 0x140e4a000
 namespace ns_AIProcess_SetAnimationActiveFlag {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x10];
-    char* m_value;
+    char* pHigh;
 };
 
-void AIProcess_SetAnimationActiveFlag(Obj* self, unsigned char v) { if (self->m_value) self->m_value[0x578] = v; }
+void AIProcess_SetAnimationActiveFlag(AIProcess* self, unsigned char v) { if (self->pHigh) self->pHigh[0x578] = v; }
 }   // namespace ns_AIProcess_SetAnimationActiveFlag
 
 // @f4 0x140e4b2b0
@@ -19505,32 +19505,32 @@ uint64_t AIProcess_SetWeaponSubgraph(uint64_t self, uint64_t arActorC, uint64_t 
 // @f4 0x140e4ba40
 namespace ns_AIProcess_QKnowledgeLock {
 
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -19540,8 +19540,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -19555,10 +19555,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -19575,7 +19575,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -19587,33 +19587,33 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
+    uint64_t strVoiceSubtitle;  // 2E0
+    uint64_t KnowledgeArray_pBuffer;  // 2E8
     uint64_t unk2F0;  // 2F0
     uint64_t unk2F8;  // 2F8
     Part part;  // 300
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* inner;  // 10
 
     Part* AIProcess_QKnowledgeLock();
 };
 
-Part* Object::AIProcess_QKnowledgeLock()
+Part* AIProcess::AIProcess_QKnowledgeLock()
 {
     return &inner->part;
 }
@@ -19622,32 +19622,32 @@ Part* Object::AIProcess_QKnowledgeLock()
 // @f4 0x140e4ba60
 namespace ns_AIProcess_QKnowledgeArray {
 
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+struct HighProcessData {
+    uint64_t NonMorphChannelsInstance;  // 00
+    uint64_t GunState_CollisionRequest;  // 08
+    uint64_t GunState_UpdateTimer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t replayDelayA_ExtendedBuffer_Core_Buffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pCurrentShout;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pSandBoxLocation;  // 70
+    uint64_t LastSpokenToArray_pBuffer;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t AnimSequencer_ActionsM_pTerminator;  // B0
     uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
+    uint64_t AnimSequencer_ActionsM_pTable;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
@@ -19657,8 +19657,8 @@ struct Inner {
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
     uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
+    uint64_t PathingIdleSelectionEnums_FromState;  // 110
+    uint64_t PathingIdleSelectionEnums_ToState;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
@@ -19672,10 +19672,10 @@ struct Inner {
     uint64_t unk170;  // 170
     uint64_t unk178;  // 178
     uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
+    uint64_t MyReanimateData_pReanimateSpell;  // 188
     uint64_t unk190;  // 190
     uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
+    uint64_t CurrentMovementType_TypeName;  // 1A0
     uint64_t unk1A8;  // 1A8
     uint64_t unk1B0;  // 1B0
     uint64_t unk1B8;  // 1B8
@@ -19692,7 +19692,7 @@ struct Inner {
     uint64_t unk210;  // 210
     uint64_t unk218;  // 218
     uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
+    uint64_t pTeleportFadeRef;  // 228
     uint64_t unk230;  // 230
     uint64_t unk238;  // 238
     uint64_t unk240;  // 240
@@ -19704,30 +19704,30 @@ struct Inner {
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
     uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
+    uint64_t CachedPathingLocation_pNavMesh;  // 288
+    uint64_t CachedPathingLocation_pNavMeshes;  // 290
+    uint64_t CachedPathingLocation_spCell;  // 298
     uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
+    uint64_t pCachedPathingLocationNavmesh;  // 2A8
+    uint64_t CachedPathingLocationLock;  // 2B0
     uint64_t unk2B8;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
+    uint64_t pAvoidAreas;  // 2D0
     uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
+    uint64_t strVoiceSubtitle;  // 2E0
     Part part;  // 2E8
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner* inner;  // 10
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    uint64_t pMiddleHigh;  // 08
+    HighProcessData* inner;  // 10
 
     Part* AIProcess_QKnowledgeArray();
 };
 
-Part* Object::AIProcess_QKnowledgeArray()
+Part* AIProcess::AIProcess_QKnowledgeArray()
 {
     return &inner->part;
 }

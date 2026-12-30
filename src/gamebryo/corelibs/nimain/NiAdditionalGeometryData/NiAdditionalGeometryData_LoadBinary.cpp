@@ -8,7 +8,7 @@
 
 // The stream's underlying byte source. Read fills the buffer and returns how many
 // bytes it took; written counts the bytes consumed so far.
-class Reader {
+class NiBinaryStream {
 public:
     virtual void slot0();
     virtual void slot1();
@@ -16,20 +16,20 @@ public:
     virtual void slot3();
     virtual void slot4();
     virtual size_t Read(void*, unsigned);
-    size_t written;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream {
 public:
     char pad0[0x398];
-    Reader* reader;     // +0x398: the byte source the loader reads through
+    NiBinaryStream* reader;     // +0x398: the byte source the loader reads through
 };
 
 
 // Reads n bytes into data and accounts for them on the stream.
 inline void ReadBytes(NiStream& stream, void* data, unsigned n) {
-    Reader* reader = stream.reader;
-    reader->written += reader->Read(data, n);
+    NiBinaryStream* reader = stream.reader;
+    reader->m_uiAbsoluteCurrentPos += reader->Read(data, n);
 }
 
 class NiAdditionalGeometryData : public NiObject {

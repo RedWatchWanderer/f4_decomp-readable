@@ -615,17 +615,17 @@ struct HeapArray {
 };
 
 // An object whose array sits at +0xb0.  src: reasoned name
-struct ArrayOwner {
+struct GuideEffect {
     char unknown000[0xb0];
     HeapArray array;
 
     void GuideEffect_dtor();
 };
 
-void ActiveEffect_dtor(ArrayOwner* owner);
+void ActiveEffect_dtor(GuideEffect* owner);
 
 // Tears the array down, then runs the base teardown.
-void ArrayOwner::GuideEffect_dtor()
+void GuideEffect::GuideEffect_dtor()
 {
     array.Destroy();
     ActiveEffect_dtor(this);
@@ -790,19 +790,19 @@ uint32_t BSPointerHandleHazardBSUntypedPointerHandle215Array::AddUninitialized()
 
 // @f4 0x140c5e880
 namespace ns_GuideEffect_CheckTarget {
-struct Object;
+struct CheckTargetArgs;
 
-struct Object
+struct CheckTargetArgs
 {
-	unsigned __int64 u0;
+	unsigned __int64 pTarget;
 };
 
 extern unsigned __int64 TESObjectREFR_pPlayerRefr;
 unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
-unsigned char GuideEffect_CheckTarget(Object* apThis)
+unsigned char GuideEffect_CheckTarget(CheckTargetArgs* apThis)
 {
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->pTarget;
 	if (v0)
 	{
 	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
@@ -877,7 +877,7 @@ struct BSHandleRefObject {
     }
 };
 
-struct Object {
+struct Hazard {
     uint8_t pad00[0x20];
     BSHandleRefObject kRefObj;
 };
@@ -901,7 +901,7 @@ void __fastcall BSReadWriteLock_UnlockWrite(void* lock);
 void __fastcall NiPointer_BSHandleRefObject_operator_assign(void** dst, BSHandleRefObject* obj);
 }
 
-__forceinline BSPointerHandle GetHandle(Object* apObject) {
+__forceinline BSPointerHandle GetHandle(Hazard* apObject) {
     BSPointerHandle h;
     if (apObject->kRefObj.IsHandleValid()) {
         uint32_t idx = apObject->kRefObj.GetHandleEntryIndex();
@@ -912,7 +912,7 @@ __forceinline BSPointerHandle GetHandle(Object* apObject) {
 
 // Acquires or allocates a managed pointer handle for the target handle-ref object.
 // src: PC_PDB_2019 0x140c5ee30
-BSPointerHandle __fastcall CreateHandle(Object* apObject) {
+BSPointerHandle __fastcall CreateHandle(Hazard* apObject) {
     BSPointerHandle outHandle;
     if (apObject) {
         outHandle = GetHandle(apObject);

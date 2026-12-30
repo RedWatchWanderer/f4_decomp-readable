@@ -949,10 +949,10 @@ namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorParallel {
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();  // BSTArrayHeapAllocator ctor
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base) throw();                         // BSTArrayBase ctor
 
-struct OffsetBuffer;
+struct CombatBehaviorStack;
 
 struct OffsetBufferRef {
-    OffsetBuffer* buffer;  // 00
+    CombatBehaviorStack* buffer;  // 00
     uint32_t offset;       // 08
 };
 
@@ -975,28 +975,28 @@ struct OffsetBufferArrayEntry {
 };
 
 // A growable byte buffer that hands out entries by offset (offsets stay valid when the block moves).
-struct OffsetBuffer {
+struct CombatBehaviorStack {
     OffsetBufferRef CombatBehaviorStack_Allocate_CombatBehaviorParallel();
 
-    char* data;         // 00
-    uint32_t capacity;  // 08
-    uint32_t size;      // 0C
+    char* pBuffer;         // 00
+    uint32_t uiBufferSize;  // 08
+    uint32_t uiSize;      // 0C
 };
 
-void CombatBehaviorStack_CheckBuffer(OffsetBuffer* buffer, uint32_t minCapacity) throw();  // grows the block to hold minCapacity bytes
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* buffer, uint32_t minCapacity) throw();  // grows the block to hold minCapacity bytes
 
 // src: reasoned; no name is known, so the placeholder stays.
 // Appends a default-constructed entry to the buffer and returns its reference.
-OffsetBufferRef OffsetBuffer::CombatBehaviorStack_Allocate_CombatBehaviorParallel()
+OffsetBufferRef CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorParallel()
 {
-    uint32_t newSize = size + sizeof(OffsetBufferArrayEntry);
+    uint32_t newSize = uiSize + sizeof(OffsetBufferArrayEntry);
     CombatBehaviorStack_CheckBuffer(this, newSize);
-    uint32_t offset = size;
-    size = newSize;
+    uint32_t offset = uiSize;
+    uiSize = newSize;
     OffsetBufferRef ref;
     ref.buffer = this;
     ref.offset = offset;
-    new (data + offset) OffsetBufferArrayEntry;
+    new (pBuffer + offset) OffsetBufferArrayEntry;
     return ref;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorParallel
@@ -1058,19 +1058,19 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorPara
 
 // @f4 0x1410ca820
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorParallel {
-struct Object
+struct CombatBehaviorStack
 {
-    uint8_t* data;
+    uint8_t* pBuffer;
     uint8_t unknown008[0x4];
-    uint32_t count;
+    uint32_t uiSize;
 };
 
 void CombatBehaviorParallel_dtor(uint8_t* data);
 
-void CombatBehaviorStack_Deallocate_CombatBehaviorParallel(Object* object)
+void CombatBehaviorStack_Deallocate_CombatBehaviorParallel(CombatBehaviorStack* object)
 {
-    CombatBehaviorParallel_dtor(object->data + (object->count - 0x20));
-    object->count += -0x20;
+    CombatBehaviorParallel_dtor(object->pBuffer + (object->uiSize - 0x20));
+    object->uiSize += -0x20;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorParallel
 
@@ -1301,18 +1301,18 @@ struct TagValue {
 };
 
 // An owning array: heap storage, the element count, and a tag supplied at construction.
-struct TaggedArray {
+struct CombatBehaviorParallel {
     BSTArrayHeapAllocator allocator; // 0x00 (12 bytes plus tail padding)
     BSTArrayBase base;               // 0x10
     uint32_t reserved;               // 0x14
-    uint32_t tag;                    // 0x18
+    uint32_t Flags;                    // 0x18
 };
 
-extern "C" TaggedArray* CombatBehaviorParallel_ctor(TaggedArray* self, TagValue value)
+extern "C" CombatBehaviorParallel* CombatBehaviorParallel_ctor(CombatBehaviorParallel* self, TagValue value)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
-    self->tag = value.value;
+    self->Flags = value.value;
     return self;
 }
 }   // namespace ns_CombatBehaviorParallel_ctor

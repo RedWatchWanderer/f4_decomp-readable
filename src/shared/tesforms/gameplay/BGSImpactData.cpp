@@ -112,30 +112,30 @@ uint64_t * BGSImpactData_ctor(uint64_t *self)
 
 // @f4 0x1404ab970
 namespace ns_BGSImpactData_dtor {
-struct Member98
+struct DecalData
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSImpactData
 {
 	void** pVtable;
 	char pad08[0x18];
 	void** pVtable20;
 	char pad28[0x70];
-	Member98 k98;
+	DecalData DData;
 };
 extern void* BGSImpactData_vftable_TESForm[];
 extern void* BGSImpactData_vftable_TESModel[];
 void DecalData_dtor(void* apThis);
 void TESModel_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSImpactData* apThis);
 
-void BGSImpactData_dtor(Object* apThis)
+void BGSImpactData_dtor(BGSImpactData* apThis)
 {
 	apThis->pVtable = BGSImpactData_vftable_TESForm;
 	apThis->pVtable20 = BGSImpactData_vftable_TESModel;
-	DecalData_dtor(&apThis->k98);
+	DecalData_dtor(&apThis->DData);
 	TESModel_dtor(&apThis->pVtable20);
 	TESForm_dtor(apThis);
 }
@@ -268,7 +268,7 @@ public:
     unsigned char passes, flags;
     unsigned color;
 };
-struct ImpactData
+struct IMPACT_DATA_DATA
 {
     float duration;
     unsigned orientation;
@@ -282,27 +282,27 @@ struct OldImpact {
     float maxWidth, depth, minHeight, maxHeight, shininess, threshold, placementRadius;
     unsigned color, soundLevel;
 };
-struct Impact : ObjectForm, ImpactModel {
-    ImpactData impact;
+struct BGSImpactData : ObjectForm, ImpactModel {
+    IMPACT_DATA_DATA impact;
     uint64_t primaryTexture, secondaryTexture, sound, firstSound, weaponSound, secondSound;
     DecalData decal;
-    unsigned footstep;
+    unsigned MaxFootstepParticleDist;
     bool BGSImpactData_Load(TESFile*);
 };
 bool LoadDecalData(DecalData&, TESFile*);
 int TESFile_GetTESForm(TESFile*);
-void TESForm_LoadData(Impact*, TESFile*, void*, unsigned);
+void TESForm_LoadData(BGSImpactData*, TESFile*, void*, unsigned);
 extern __declspec(thread) int32_t etMemContextS;
-void TESForm_LoadForm(Impact*, TESFile*);
+void TESForm_LoadForm(BGSImpactData*, TESFile*);
 int32_t TESFile_GetTESChunk(TESFile*);
 bool TESFile_NextChunk(TESFile*);
 bool TESFile_GetChunkData_uint(TESFile*, void*, uint32_t);
-void TESForm_LoadVMData(Impact*, TESFile*);
+void TESForm_LoadVMData(BGSImpactData*, TESFile*);
 void TESModel_LoadModelChunk(ImpactModel*, TESFile*);
 void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*, uint64_t, uint64_t);
 void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
 void BGSMod_Template_Items_Load(void*, TESFile*);
-void TESForm_LoadSoundTagComponent(Impact*, TESFile*);
+void TESForm_LoadSoundTagComponent(BGSImpactData*, TESFile*);
 enum SubrecordType {
     kVMAD = 0x44414d56,
     kOBND = 0x444e424f,
@@ -335,7 +335,7 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-bool Impact::BGSImpactData_Load(TESFile* file) {
+bool BGSImpactData::BGSImpactData_Load(TESFile* file) {
     AllocationContext allocation;
     uint32_t id = 0;
     allocation.Enter(98);
@@ -345,9 +345,9 @@ bool Impact::BGSImpactData_Load(TESFile* file) {
     }
     TESForm_LoadForm(this, file);
     int32_t chunk = TESFile_GetTESChunk(file);
-    typedef void (*ReadComponent)(Impact*, TESFile*);
-    typedef void (*SetEditorID)(Impact*, const char*);
-    typedef void* (*GetObjectTemplate)(Impact*);
+    typedef void (*ReadComponent)(BGSImpactData*, TESFile*);
+    typedef void (*SetEditorID)(BGSImpactData*, const char*);
+    typedef void* (*GetObjectTemplate)(BGSImpactData*);
     while (chunk) {
         switch (chunk) {
         case kVMAD:
@@ -418,7 +418,7 @@ bool Impact::BGSImpactData_Load(TESFile* file) {
             LoadDecalData(decal, file);
             break;
         case kFNAM:
-            TESFile_GetChunkData_uint(file, &footstep, 4);
+            TESFile_GetChunkData_uint(file, &MaxFootstepParticleDist, 4);
             break;
         case kDNAM:
             if (TESFile_GetChunkData_uint(file, &id, 4))
@@ -1242,107 +1242,107 @@ bool BGSImpactData_GetUseTextureSetDecalData(const Record* record)
 
 // @f4 0x1404ac6a0
 namespace ns_BGSImpactData_SetDecalTextureSet {
-struct UnkObject {
+struct BGSImpactData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    void* unk68;
+    void* pDecalTextureSet;
 };
 
-void BGSImpactData_SetDecalTextureSet(UnkObject* self, void* value) {
-    self->unk68 = value;
+void BGSImpactData_SetDecalTextureSet(BGSImpactData* self, void* value) {
+    self->pDecalTextureSet = value;
 }
 }   // namespace ns_BGSImpactData_SetDecalTextureSet
 
 // @f4 0x1404ac6b0
 namespace ns_BGSImpactData_SetExplosion {
-struct Obj {
+struct BGSImpactData {
     char m_pad_0x0[0x88];
-    void* m_value;
+    void* pExplosion;
 };
 
-void BGSImpactData_SetExplosion(Obj* self, void* v) { self->m_value = v; }
+void BGSImpactData_SetExplosion(BGSImpactData* self, void* v) { self->pExplosion = v; }
 }   // namespace ns_BGSImpactData_SetExplosion
 
 // @f4 0x1404ac6c0
 namespace ns_BGSImpactData_SetHazard {
-struct Obj {
+struct BGSImpactData {
     char m_pad_0x0[0x90];
-    void* m_value;
+    void* pHazard;
 };
 
-void BGSImpactData_SetHazard(Obj* self, void* v) { self->m_value = v; }
+void BGSImpactData_SetHazard(BGSImpactData* self, void* v) { self->pHazard = v; }
 }   // namespace ns_BGSImpactData_SetHazard
 
 // @f4 0x1404ac6d0
 namespace ns_BGSImpactData_SetSecondaryDecalTextureSet {
-struct UnkObject {
+struct BGSImpactData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+    uint64_t pDecalTextureSet;
+    void* pDecalTextureSet2;
 };
 
-void BGSImpactData_SetSecondaryDecalTextureSet(UnkObject* self, void* value) {
-    self->unk70 = value;
+void BGSImpactData_SetSecondaryDecalTextureSet(BGSImpactData* self, void* value) {
+    self->pDecalTextureSet2 = value;
 }
 }   // namespace ns_BGSImpactData_SetSecondaryDecalTextureSet
 
 // @f4 0x1404ac6e0
 namespace ns_BGSImpactData_SetSound1 {
-struct UnkObject {
+struct BGSImpactData {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t cModel;
+    uint64_t pTexturesA;
+    uint64_t pMaterialsA;
+    uint64_t pAddonsA;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
+    uint64_t pDecalTextureSet;
+    uint64_t pDecalTextureSet2;
+    void* pSound1;
 };
 
-void BGSImpactData_SetSound1(UnkObject* self, void* value) {
-    self->unk78 = value;
+void BGSImpactData_SetSound1(BGSImpactData* self, void* value) {
+    self->pSound1 = value;
 }
 }   // namespace ns_BGSImpactData_SetSound1
 
 // @f4 0x1404ac6f0
 namespace ns_BGSImpactData_SetSound2 {
-struct Obj {
+struct BGSImpactData {
     char m_pad_0x0[0x80];
-    void* m_value;
+    void* pSound2;
 };
 
-void BGSImpactData_SetSound2(Obj* self, void* v) { self->m_value = v; }
+void BGSImpactData_SetSound2(BGSImpactData* self, void* v) { self->pSound2 = v; }
 }   // namespace ns_BGSImpactData_SetSound2
 
 // @f4 0x1429cfd70

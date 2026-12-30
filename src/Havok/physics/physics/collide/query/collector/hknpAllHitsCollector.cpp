@@ -27,16 +27,16 @@ namespace hkAlgorithm
     }
 }
 
-struct CollisionList
+struct hknpAllHitsCollector
 {
     char pad[0x20];
-    hknpCollisionResult* results;
-    int32_t count;
+    hknpCollisionResult* m_hits_m_data;
+    int32_t m_hits_m_size;
 };
 
-void hknpAllHitsCollector_sortHits(CollisionList* list)
+void hknpAllHitsCollector_sortHits(hknpAllHitsCollector* list)
 {
-    hkAlgorithm::sort<hknpCollisionResult>(list->results, list->count);
+    hkAlgorithm::sort<hknpCollisionResult>(list->m_hits_m_data, list->m_hits_m_size);
 }
 }   // namespace ns_hknpAllHitsCollector_sortHits
 
@@ -44,7 +44,7 @@ void hknpAllHitsCollector_sortHits(CollisionList* list)
 namespace ns_hknpAllHitsCollector_addHit {
 class Object;
 
-struct LocalObject
+struct hknpCollisionResult
 {
     __m128 unk00;
     __m128 unk10;
@@ -56,29 +56,29 @@ struct LocalObject
 
 struct EntryArray
 {
-    LocalObject* data;
+    hknpCollisionResult* data;
     int32_t size;
     uint32_t capacityBits;
 };
 
-struct Owner
+struct hknpAllHitsCollector
 {
     uint8_t unk00[0x20];
-    EntryArray array;
+    EntryArray m_hits;
 };
 
 extern Object hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hknpAllHitsCollector_addHit(Owner* owner, const LocalObject* entry)
+void hknpAllHitsCollector_addHit(hknpAllHitsCollector* owner, const hknpCollisionResult* entry)
 {
-    EntryArray* array = &owner->array;
+    EntryArray* array = &owner->m_hits;
 
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x60);
 
-    LocalObject* slot = array->data + array->size;
+    hknpCollisionResult* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 
@@ -112,7 +112,7 @@ void hkAlgorithm_quickSort_hknpCollisionResult(hknpCollisionResult* elements, in
 
 // @f4 0x14151f1c0
 namespace ns_hkArrayBase_hknpCollisionResult_pushBack {
-struct Object
+struct hknpCollisionResult
 {
     __m128 unk00;
     __m128 unk10;
@@ -124,19 +124,19 @@ struct Object
 
 struct EntryArray
 {
-    Object* data;
+    hknpCollisionResult* data;
     int32_t size;
     uint32_t capacityBits;
 };
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArrayBase_hknpCollisionResult_pushBack(EntryArray* array, void* lock, const Object* entry)
+void hkArrayBase_hknpCollisionResult_pushBack(EntryArray* array, void* lock, const hknpCollisionResult* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0x60);
 
-    Object* slot = array->data + array->size;
+    hknpCollisionResult* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 
@@ -148,7 +148,7 @@ void hkArrayBase_hknpCollisionResult_pushBack(EntryArray* array, void* lock, con
 namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack {
 class Object;
 
-struct LocalObject
+struct hknpCollisionResult
 {
     __m128 unk00;
     __m128 unk10;
@@ -160,7 +160,7 @@ struct LocalObject
 
 struct EntryArray
 {
-    LocalObject* data;
+    hknpCollisionResult* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -169,12 +169,12 @@ extern Object hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack(EntryArray* array, const LocalObject* entry)
+void hkArray_hknpCollisionResult_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpCollisionResult* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x60);
 
-    LocalObject* slot = array->data + array->size;
+    hknpCollisionResult* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 

@@ -29,22 +29,22 @@ void NiPSysAirFieldAirFrictionCtlr_SetTargetFloatValue(void* self, float fValue)
 namespace ns_NiPSysAirFieldModifier_SetAirFriction {
 extern float real_3f800000;
 
-struct Object
+struct NiPSysAirFieldModifier
 {
     char pad00[0x78];
-    float value;                // 0x78
+    float m_fAirFriction;                // 0x78
 
     void NiPSysAirFieldModifier_SetAirFriction(float v);
 };
 
-void Object::NiPSysAirFieldModifier_SetAirFriction(float v)
+void NiPSysAirFieldModifier::NiPSysAirFieldModifier_SetAirFriction(float v)
 {
     float lo = 0.0f;
     if (v < lo)
         v = lo;
     else if (v > real_3f800000)
         v = real_3f800000;
-    value = v;
+    m_fAirFriction = v;
 }
 }   // namespace ns_NiPSysAirFieldModifier_SetAirFriction
 

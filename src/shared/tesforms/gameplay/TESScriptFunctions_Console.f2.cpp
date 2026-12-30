@@ -1357,11 +1357,11 @@ struct GFSDK_SSAO_BlendState_D3D11 {
   void *pBlendState;
   const float *pBlendFactor;
 };
-struct GFSDK_SSAO_Output_D3D11 {
+struct GFSDK_SSAO_OutputParameters_D3D11 {
   GFSDK_SSAO_BlendState_D3D11 Blend;
 };
 struct GFSDK_SSAO_Parameters_D3D11 : GFSDK_SSAO_Parameters {
-  GFSDK_SSAO_Output_D3D11 Output;
+  GFSDK_SSAO_OutputParameters_D3D11 Output;
 };
 
 extern GFSDK_SSAO_Parameters_D3D11 NVHBAO_Params;

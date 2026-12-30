@@ -12,9 +12,9 @@
 
 // @f4 0x1419c8a50
 namespace ns_hkpWrappedConstraintData_ctor_hkpConstraintData {
-struct Object;
+struct hkpWrappedConstraintData;
 
-struct Object
+struct hkpWrappedConstraintData
 {
     void* m0; // +0x0
     unsigned int m8; // +0x8
@@ -40,7 +40,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkpWrappedConstraintData_ctor_hkpConstraintData(Object* apArg1, void* apArg2)
+void* hkpWrappedConstraintData_ctor_hkpConstraintData(hkpWrappedConstraintData* apArg1, void* apArg2)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m10 = 0;
@@ -72,17 +72,17 @@ ConstructedObject* hkpWrappedConstraintData_ctor_hkFinishLoadedObjectFlag(Constr
 namespace ns_hkpWrappedConstraintData_getWrappedConstraintData {
 // Accessor for the callback object (RTTI: bnet::Callback<bnet_std::void_t,
 // bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
-class Unk {
+class hkpWrappedConstraintData {
 public:
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_userData;
+    void* m_constraintData;
     void* hkpWrappedConstraintData_getWrappedConstraintData();
 };
 
-void* Unk::hkpWrappedConstraintData_getWrappedConstraintData() {
-    return unk18;
+void* hkpWrappedConstraintData::hkpWrappedConstraintData_getWrappedConstraintData() {
+    return m_constraintData;
 }
 }   // namespace ns_hkpWrappedConstraintData_getWrappedConstraintData
 
@@ -90,7 +90,7 @@ void* Unk::hkpWrappedConstraintData_getWrappedConstraintData() {
 namespace ns_hkpWrappedConstraintData_accessWrappedConstraintData {
 // Accessor for the callback object (RTTI: bnet::Callback<bnet_std::void_t,
 // bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
-class Unk {
+class hkpWrappedConstraintData {
 public:
     void* unk00;
     void* unk08;
@@ -99,23 +99,23 @@ public:
     void* hkpWrappedConstraintData_accessWrappedConstraintData();
 };
 
-void* Unk::hkpWrappedConstraintData_accessWrappedConstraintData() {
+void* hkpWrappedConstraintData::hkpWrappedConstraintData_accessWrappedConstraintData() {
     return unk18;
 }
 }   // namespace ns_hkpWrappedConstraintData_accessWrappedConstraintData
 
 // @f4 0x1419c8b00
 namespace ns_hkpWrappedConstraintData_getConstraintInfo {
-struct Object;
-struct Object2;
+struct hkpWrappedConstraintData;
+struct hkpConstraintData;
 
-struct Object
+struct hkpWrappedConstraintData
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    hkpConstraintData* m18; // +0x18
 };
 
-struct Object2
+struct hkpConstraintData
 {
     virtual void vf0();
     virtual void vf1();
@@ -126,7 +126,7 @@ struct Object2
 };
 
 
-void hkpWrappedConstraintData_getConstraintInfo(Object* apArg1)
+void hkpWrappedConstraintData_getConstraintInfo(hkpWrappedConstraintData* apArg1)
 {
     apArg1->m18->vf5();
 }
@@ -227,16 +227,16 @@ void hkpWrappedConstraintData::getRuntimeInfo(hkBool wantRuntime, RuntimeInfo& i
 
 // @f4 0x1419c8b70
 namespace ns_hkpWrappedConstraintData_getSolverResults {
-struct Object;
-struct Object2;
+struct hkpWrappedConstraintData;
+struct hkpConstraintData;
 
-struct Object
+struct hkpWrappedConstraintData
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    hkpConstraintData* m18; // +0x18
 };
 
-struct Object2
+struct hkpConstraintData
 {
     virtual void vf0();
     virtual void vf1();
@@ -261,7 +261,7 @@ struct Object2
 };
 
 
-void hkpWrappedConstraintData_getSolverResults(Object* apArg1)
+void hkpWrappedConstraintData_getSolverResults(hkpWrappedConstraintData* apArg1)
 {
     apArg1->m18->vf19();
 }

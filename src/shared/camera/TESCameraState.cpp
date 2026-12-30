@@ -6,16 +6,16 @@
 #include "shared/NiQuaternion.h"
 
 // @f4 0x14082eba0
-struct TransformSource;
+struct TESCameraState;
 struct TransformSourceDispatch
 {
-    void (*destroy)(TransformSource* source, uint32_t flags);
+    void (*destroy)(TESCameraState* source, uint32_t flags);
     void (*operations[11])();
-    void (*GetOrientation)(TransformSource* source, float* orientation);
-    void (*GetPosition)(TransformSource* source, float* position);
+    void (*GetOrientation)(TESCameraState* source, float* orientation);
+    void (*GetPosition)(TESCameraState* source, float* position);
 };
 
-struct TransformSource
+struct TESCameraState
 {
     const TransformSourceDispatch* dispatch;
     uint64_t objectState;
@@ -24,11 +24,11 @@ struct TransformSource
 
 struct TransformSourcePtr
 {
-    TransformSource* source;
+    TESCameraState* source;
 
-    void Assign(TransformSource* replacement)
+    void Assign(TESCameraState* replacement)
     {
-        TransformSource* previous = source;
+        TESCameraState* previous = source;
         if (replacement != previous)
         {
             if (replacement)

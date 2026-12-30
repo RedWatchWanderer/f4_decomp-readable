@@ -151,7 +151,7 @@ struct Record {
 };
 
 // A sink with a fixed vtable; slot 6 appends a block of bytes.
-struct Stream {
+struct NiBinaryStream {
     virtual void unused0() {}
     virtual void unused1() {}
     virtual void unused2() {}
@@ -159,15 +159,15 @@ struct Stream {
     virtual void unused4() {}
     virtual void unused5() {}
     virtual uint64_t append(const void* data, uint64_t size) { return size; }
-    uint64_t written;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Owner {
+struct NiStream {
     uint8_t precedingFields[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
-void NiTCBFloatKey_SaveToStream(Owner* owner, Record* records, uint32_t count)
+void NiTCBFloatKey_SaveToStream(NiStream* owner, Record* records, uint32_t count)
 {
     if (count == 0)
         return;
@@ -177,14 +177,14 @@ void NiTCBFloatKey_SaveToStream(Owner* owner, Record* records, uint32_t count)
     do {
         NiFloatKey_SaveBinary(owner, record);
 
-        Stream* stream = owner->stream;
-        stream->written += stream->append(&record->word08, 4);
+        NiBinaryStream* stream = owner->m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->append(&record->word08, 4);
 
-        stream = owner->stream;
-        stream->written += stream->append(&record->word0C, 4);
+        stream = owner->m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->append(&record->word0C, 4);
 
-        stream = owner->stream;
-        stream->written += stream->append(&record->word10, 4);
+        stream = owner->m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->append(&record->word10, 4);
 
         ++record;
         --remaining;
@@ -428,13 +428,13 @@ namespace ns_NiTCBFloatKeyautoloader_ctor {
 
 extern unsigned int NiTCBFloatKeyautoloaderresult;
 
-struct CachedSource
+struct NiTCBFloatKeyautoloader
 {
-    CachedSource* NiTCBFloatKeyautoloader_ctor();
+    NiTCBFloatKeyautoloader* NiTCBFloatKeyautoloader_ctor();
     unsigned int NiTCBFloatKey_RegisterLoader();
 };
 
-CachedSource* CachedSource::NiTCBFloatKeyautoloader_ctor()
+NiTCBFloatKeyautoloader* NiTCBFloatKeyautoloader::NiTCBFloatKeyautoloader_ctor()
 {
     NiTCBFloatKeyautoloaderresult = NiTCBFloatKey_RegisterLoader();
     return this;

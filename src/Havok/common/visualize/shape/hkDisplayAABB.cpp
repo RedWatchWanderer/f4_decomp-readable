@@ -77,8 +77,8 @@ namespace ns_hkDisplayAABB_buildGeometry {
 extern unsigned char hkGeometry_vftable[], hkContainerHeapAllocator_s_alloc[];
 extern int hkMemoryRouter_s_memoryRouter;
 struct Triangle { int a,b,c,material; };
-struct Geometry {
-    Geometry() : reference(0xffff0001), vtable(hkGeometry_vftable) {}
+struct hkGeometry {
+    hkGeometry() : reference(0xffff0001), vtable(hkGeometry_vftable) {}
     void* vtable; // +0x00
     unsigned reference; // +0x08
     hkArray<hkVector4f> vertices; // +0x10
@@ -91,7 +91,7 @@ struct Router {
 struct hkDisplayAABB {
     void* vtable; // +0x00
     uint64_t reference; // +0x08
-    Geometry* m_geometry; // +0x10
+    hkGeometry* m_geometry; // +0x10
     void* m_parent; // +0x18
     hkTransformf m_transform; // +0x20
     void* m_displayType; // +0x60
@@ -105,7 +105,7 @@ void hkArrayUtil_reserve(void*,void*,Object*,int,int);
 template<class T> static __forceinline T& append(hkArray<T>& a) { return *a._expandBy(*reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc),1); }
 void hkDisplayAABB::buildGeometry() {
     Router* router=static_cast<Router*>(TlsGetValue(static_cast<unsigned long>(hkMemoryRouter_s_memoryRouter)));
-    Geometry* geometry=new (router->heap->blockAlloc(sizeof(Geometry))) Geometry;
+    hkGeometry* geometry=new (router->heap->blockAlloc(sizeof(hkGeometry))) hkGeometry;
     m_geometry=geometry;
     append(geometry->vertices).set(m_minExtent(0),m_minExtent(1),m_minExtent(2),0.0f);
     append(m_geometry->vertices).set(m_minExtent(0),m_minExtent(1),m_maxExtent(2),0.0f);
@@ -252,16 +252,16 @@ class hkVector4f const & hkDisplayAABB::getMinExtent()
 
 // @f4 0x14192a3e0
 namespace ns_hkDisplayAABB_getMaxExtent {
-struct Object;
+struct hkDisplayAABB;
 
-struct Object
+struct hkDisplayAABB
 {
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
 };
 
 
-void* hkDisplayAABB_getMaxExtent(Object* apArg1)
+void* hkDisplayAABB_getMaxExtent(hkDisplayAABB* apArg1)
 {
     return &apArg1->m80;
 }

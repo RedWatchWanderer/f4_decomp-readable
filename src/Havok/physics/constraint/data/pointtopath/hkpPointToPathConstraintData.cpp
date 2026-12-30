@@ -79,12 +79,12 @@ namespace ns_hkpPointToPathConstraintData_setInBodySpace {
 
 typedef unsigned short hkUint16;
 
-class PointPathVector {
+class hkVector4f {
 public:
     __m128 m_quad;
 };
 
-class PointPathTransform {
+class hkTransformf {
 public:
     __m128 m_rotation[3];
     __m128 m_translation;
@@ -144,19 +144,19 @@ public:
     float m_maxFrictionForce;
     signed char m_angularConstrainedDOF;
     char m_reserved[3];
-    PointPathTransform m_transform_OS_KS[2];
+    hkTransformf m_transform_OS_KS[2];
 
-    void setInBodySpace(const PointPathVector& pivotA, const PointPathVector& pivotB, hkpParametricCurve* path);
+    void setInBodySpace(const hkVector4f& pivotA, const hkVector4f& pivotB, hkpParametricCurve* path);
 };
 
 
-__forceinline void putTranslations(PointPathTransform* transforms, const __m128& first, const __m128& second)
+__forceinline void putTranslations(hkTransformf* transforms, const __m128& first, const __m128& second)
 {
     transforms[0].m_translation = first;
     transforms[1].m_translation = second;
 }
 
-void hkpPointToPathConstraintData::setInBodySpace(const PointPathVector& pivotA, const PointPathVector& pivotB, hkpParametricCurve* path)
+void hkpPointToPathConstraintData::setInBodySpace(const hkVector4f& pivotA, const hkVector4f& pivotB, hkpParametricCurve* path)
 {
     if (path) path->addReference();
 
@@ -180,12 +180,12 @@ void hkpPointToPathConstraintData::setInBodySpace(const PointPathVector& pivotA,
 
 // @f4 0x141931440
 namespace ns_hkpPointToPathConstraintData_setPath {
-struct Object;
+struct hkpPointToPathConstraintData;
 
-struct Object
+struct hkpPointToPathConstraintData
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* m_path; // +0x40
 };
 
 static inline void HkAddReference(void* p)
@@ -222,17 +222,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpPointToPathConstraintData_setPath(Object* apArg1, void* apArg2)
+void hkpPointToPathConstraintData_setPath(hkpPointToPathConstraintData* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m40 != 0)
+    if (apArg1->m_path != 0)
     {
-        HkRemoveReference(apArg1->m40);
+        HkRemoveReference(apArg1->m_path);
     }
-    apArg1->m40 = apArg2;
+    apArg1->m_path = apArg2;
 }
 }   // namespace ns_hkpPointToPathConstraintData_setPath
 
@@ -279,53 +279,53 @@ Object2* hkpPointToPathConstraintData_isValid(Object* apArg1, Object2* apArg2)
 
 // @f4 0x141931530
 namespace ns_hkpPointToPathConstraintData_getConstraintInfo {
-struct Object;
-struct Object2;
+struct hkpPointToPathConstraintData;
+struct ConstraintInfo;
 
-struct Object
+struct hkpPointToPathConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
 };
 
-struct Object2
+struct ConstraintInfo
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
-    void* m10; // +0x10
-    int m18; // +0x18
+    int m_maxSizeOfSchema; // +0x0
+    int m_sizeOfSchemas; // +0x4
+    int m_numSolverResults; // +0x8
+    int m_numSolverElemTemps; // +0xc
+    void* m_atoms; // +0x10
+    int m_sizeOfAllAtoms; // +0x18
 };
 
 
-void* hkpPointToPathConstraintData_getConstraintInfo(Object* apArg1, Object2* apArg2)
+void* hkpPointToPathConstraintData_getConstraintInfo(hkpPointToPathConstraintData* apArg1, ConstraintInfo* apArg2)
 {
-    apArg2->m18 = 0x20;
-    apArg2->m0 = 0;
-    apArg2->m4 = 0x190;
-    apArg2->m8 = 8;
-    apArg2->mc = 8;
-    apArg2->m10 = &apArg1->m20;
+    apArg2->m_sizeOfAllAtoms = 0x20;
+    apArg2->m_maxSizeOfSchema = 0;
+    apArg2->m_sizeOfSchemas = 0x190;
+    apArg2->m_numSolverResults = 8;
+    apArg2->m_numSolverElemTemps = 8;
+    apArg2->m_atoms = &apArg1->m20;
     return &apArg1->m20;
 }
 }   // namespace ns_hkpPointToPathConstraintData_getConstraintInfo
 
 // @f4 0x141931570
 namespace ns_hkpPointToPathConstraintData_getRuntimeInfo {
-struct Object;
+struct RuntimeInfo;
 
-struct Object
+struct RuntimeInfo
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int m_sizeOfExternalRuntime; // +0x0
+    int m_numSolverResults; // +0x4
 };
 
 
-void hkpPointToPathConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
+void hkpPointToPathConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
-    apArg3->m4 = 8;
-    apArg3->m0 = 0x44;
+    apArg3->m_numSolverResults = 8;
+    apArg3->m_sizeOfExternalRuntime = 0x44;
 }
 }   // namespace ns_hkpPointToPathConstraintData_getRuntimeInfo
 

@@ -63,19 +63,19 @@ public:
   }
 };
 
-struct BSFastNavmesh {
+struct BSNavmesh {
   char pad00[0x10];
-  NiPoint3 *pVertices;
+  NiPoint3 *Vertices_pBuffer;
 };
 
 struct BSFastNavmeshVertHandle {
-  BSFastNavmesh *pNavmesh;
+  BSNavmesh *pNavmesh;
   unsigned short usVertex;
-  const NiPoint3 &Location() const { return pNavmesh->pVertices[usVertex]; }
+  const NiPoint3 &Location() const { return pNavmesh->Vertices_pBuffer[usVertex]; }
 };
 
 struct BSFastNavmeshTriangleHandle {
-  BSFastNavmesh *pNavmesh;
+  BSNavmesh *pNavmesh;
   unsigned short usTriangle;
   BSFastNavmeshTriangleHandle() {}
   BSFastNavmeshTriangleHandle(const BSFastNavmeshTriangleHandle &rhs)

@@ -21,7 +21,7 @@ union LockState {
     volatile uint64_t combined;
 };
 
-struct TrackedObject {
+struct UIMessageQueue {
     int32_t unused00;                                // +0x00
     int32_t unused04;                                // +0x04
     int32_t state;                                   // +0x08
@@ -34,7 +34,7 @@ struct TrackedObject {
     __declspec(align(8)) LockState lockState;        // +0x218
 };
 
-TrackedObject* UIMessageQueue_ctor(TrackedObject* self)
+UIMessageQueue* UIMessageQueue_ctor(UIMessageQueue* self)
 {
     BSTSingletonSDMBase_pinstanceS_UIMessageQueue = self;
     self->state = 0x80000000;
@@ -102,7 +102,7 @@ struct Queue
     void BSTArray_ForEach_UIMessage(Request* request) throw();
 };
 
-struct Owner
+struct UIMessageQueue
 {
     char pad00[8];
     Queue queue;      // 0x08
@@ -112,7 +112,7 @@ struct Owner
     bool UIMessageQueue_HasMessage(void* source, uint32_t value);
 };
 
-bool Owner::UIMessageQueue_HasMessage(void* source, uint32_t value)
+bool UIMessageQueue::UIMessageQueue_HasMessage(void* source, uint32_t value)
 {
     Request request;
     {
@@ -210,7 +210,7 @@ struct QueuedMessage
 
 // The queue's list of message pointers. The high bit of the capacity word says the items are
 // held in the object itself at +0x10 instead of in a heap block; the count follows that block.
-struct MessageStore
+struct UIMessageQueue
 {
     unsigned int pad00;               // +0x000
     unsigned int pad04;               // +0x004
@@ -221,11 +221,11 @@ struct MessageStore
         QueuedMessage** heapData;     // +0x010
         char inlineBlock[0x200];      // +0x010
     } u;
-    unsigned int count;               // +0x210
+    unsigned int MessagesA_iSize;               // +0x210
 
     bool empty() const
     {
-        return count == 0;
+        return MessagesA_iSize == 0;
     }
     QueuedMessage** data() const
     {
@@ -237,7 +237,7 @@ struct MessageStore
     }
     QueuedMessage** end() const
     {
-        return empty() ? 0 : data() + count;
+        return empty() ? 0 : data() + MessagesA_iSize;
     }
 };
 
@@ -247,7 +247,7 @@ struct MatchMessage
     bool* pResult;                    // +0x00
     void* pArray;                     // +0x08
     unsigned int* pType;              // +0x10
-    MessageStore* pQueue;             // +0x18
+    UIMessageQueue* pQueue;             // +0x18
 };
 
 struct ArrayLayout : BSTArrayHeapAllocator, BSTArrayBase
@@ -276,7 +276,7 @@ extern "C" int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a
         unsigned int type = *functor.pType;
         bool found = false;
 
-        MessageStore const* store = functor.pQueue;
+        UIMessageQueue const* store = functor.pQueue;
         QueuedMessage** cur = store->begin();
         QueuedMessage** curEnd = store->end();
         for (; cur != curEnd; ++cur)

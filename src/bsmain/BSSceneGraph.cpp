@@ -31,28 +31,28 @@
 
 // @f4 0x141cde650
 namespace ns_BSSceneGraph_dtor {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct BSSceneGraph;
+struct NiCamera;
+struct BSCullingProcess;
+struct NiVisibleArray;
 
-struct Object
+struct BSSceneGraph
 {
     void* m0; // +0x0
     uint8_t pad8[0x138];
-    Object2* m140; // +0x140
-    Object4* m148; // +0x148
-    Object3* m150; // +0x150
+    NiCamera* spCamera; // +0x140
+    NiVisibleArray* pVisArray; // +0x148
+    BSCullingProcess* pCuller; // +0x150
 };
 
-struct Object2
+struct NiCamera
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct BSCullingProcess
 {
     virtual void vf0();
     virtual void vf1();
@@ -81,9 +81,9 @@ struct Object3
     virtual void* vf24(int);
 };
 
-struct Object4
+struct NiVisibleArray
 {
-    void* m0; // +0x0
+    void* m_ppkArray; // +0x0
 };
 
 
@@ -95,28 +95,28 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*);
 void NiNode_dtor(void*);
 
-void BSSceneGraph_dtor(Object* apArg1)
+void BSSceneGraph_dtor(BSSceneGraph* apArg1)
 {
     apArg1->m0 = BSSceneGraph_vftable;
-    if (apArg1->m140 != 0)
+    if (apArg1->spCamera != 0)
     {
-        Object2* value = apArg1->m140;
-        apArg1->m140 = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        NiCamera* value = apArg1->spCamera;
+        apArg1->spCamera = 0;
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apArg1->m150 != 0)
+    if (apArg1->pCuller != 0)
     {
-        apArg1->m150->vf24(1);
+        apArg1->pCuller->vf24(1);
     }
-    void* value8 = apArg1->m148;
-    if (apArg1->m148 != 0)
+    void* value8 = apArg1->pVisArray;
+    if (apArg1->pVisArray != 0)
     {
-        void* value4 = apArg1->m148;
-        NiFree_NiMemoryDefines(apArg1->m148->m0);
+        void* value4 = apArg1->pVisArray;
+        NiFree_NiMemoryDefines(apArg1->pVisArray->m_ppkArray);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -124,10 +124,10 @@ void BSSceneGraph_dtor(Object* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value4, 0);
         value8 = value4;
     }
-    if (apArg1->m140 != 0)
+    if (apArg1->spCamera != 0)
     {
-        Object2* value9 = apArg1->m140;
-        if (_InterlockedDecrement((long*)&apArg1->m140->m8) == 0)
+        NiCamera* value9 = apArg1->spCamera;
+        if (_InterlockedDecrement((long*)&apArg1->spCamera->m_uiRefCount) == 0)
         {
             value9->vf1();
         }
@@ -221,15 +221,15 @@ extern float BSSceneGraph_fNoLODFarDistanceMax_uValue_str;
 extern float BSSceneGraph_fNoLODFarDistanceMin_uValue_str;
 extern float BSSceneGraph_fNoLODFarDistancePct_uValue_str;
 
-struct Object
+struct BSSceneGraph
 {
     char pad00[0x158];
-    uint8_t flag;
+    uint8_t bMenuSceneGraph;
 };
 
-float BSSceneGraph_GetFarDistance(Object* object)
+float BSSceneGraph_GetFarDistance(BSSceneGraph* object)
 {
-    if (object->flag != 0)
+    if (object->bMenuSceneGraph != 0)
         return real_46a00000;
 
     return (BSSceneGraph_fNoLODFarDistanceMax_uValue_str - BSSceneGraph_fNoLODFarDistanceMin_uValue_str) * BSSceneGraph_fNoLODFarDistancePct_uValue_str + BSSceneGraph_fNoLODFarDistanceMin_uValue_str;
@@ -269,9 +269,9 @@ void* BSSceneGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_NiVisibleArray_scalar_deleting_dtor {
 struct MemoryManager;
 
-struct StorageOwner
+struct NiVisibleArray
 {
-    void* storage;
+    void* m_ppkArray;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -288,9 +288,9 @@ inline void ReleaseMemory(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
 }
 
-StorageOwner* NiVisibleArray_scalar_deleting_dtor(StorageOwner* owner, uint32_t deleteFlags)
+NiVisibleArray* NiVisibleArray_scalar_deleting_dtor(NiVisibleArray* owner, uint32_t deleteFlags)
 {
-    NiFree_NiMemoryDefines(owner->storage);
+    NiFree_NiMemoryDefines(owner->m_ppkArray);
     if (deleteFlags & 1)
         ReleaseMemory(owner);
     return owner;

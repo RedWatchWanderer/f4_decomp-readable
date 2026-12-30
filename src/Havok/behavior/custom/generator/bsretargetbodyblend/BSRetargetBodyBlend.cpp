@@ -91,31 +91,31 @@ void hkbNode_ctor_hkFinishLoadedObjectFlag(void* self);
 void hkbGeneratorPartitionInfo_ctor(void* data);
 
 // Options passed to the constructor.  src: reasoned name
-struct BlendOptions {
-    uint32_t value;
+struct hkFinishLoadedObjectFlag {
+    uint32_t m_finishing;
 };
 
 // Body-blend behaviour attached to a character.  src: reasoned name
-struct RetargetBodyBlend {
+struct BSRetargetBodyBlend {
     void** vtable;      // +0
     char pad008[0x28];
-    uint64_t flags30;   // +0x30
+    uint64_t m_userData;   // +0x30
     char pad038[0xb];
-    uint8_t mode43;     // +0x43
+    uint8_t m_type;     // +0x43
     char pad044[0xc];
     char generator50[1];// +0x50
 };
 
 // Constructs the retarget body blend; the mode byte is set for non-zero flags.  src: reasoned name
-RetargetBodyBlend* BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(RetargetBodyBlend* self, BlendOptions flags)
+BSRetargetBodyBlend* BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(BSRetargetBodyBlend* self, hkFinishLoadedObjectFlag flags)
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(self);
     self->vtable = (void**)hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(self->generator50);
-    self->flags30 |= 1;
+    self->m_userData |= 1;
     self->vtable = (void**)BSRetargetBodyBlend_vftable;
-    if (flags.value)
-        self->mode43 = 0x17;
+    if (flags.m_finishing)
+        self->m_type = 0x17;
     return self;
 }
 }   // namespace ns_BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag
@@ -143,11 +143,11 @@ struct HashTable {
     uint32_t count;
 };
 
-struct Container {
-    HashTable* table;
+struct ChildrenInfo {
+    HashTable* m_childInfos;
 };
 
-struct State {
+struct BSRetargetBodyBlend {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -161,34 +161,34 @@ struct State {
     virtual void unk50();
     virtual int unk58();
     uint64_t unk08_;
-    uint64_t unk10_;
-    uint64_t unk18_;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20_;
     uint64_t unk28_;
-    uint64_t unk30_;
-    uint64_t unk38_;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40_;
-    uint64_t unk48_;
+    uint64_t m_nodeInfo;
     uint64_t unk50_;
     uint64_t unk58_;
     uint64_t unk60_;
     uint64_t unk68_;
     uint64_t unk70_;
-    uint64_t unk78_;
+    uint64_t m_syncInfo;
     uint64_t unk80_;
     uint64_t unk88_;
-    void* unk90;
+    void* m_pDefaultGenerator;
     void* unk98;
-    void* unkA0;
+    void* m_pTargetGenerator;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
-void* AddChildInfo(Container* container, void* value);
+void* AddChildInfo(ChildrenInfo* container, void* value);
 
-void* BSRetargetBodyBlend_getChildren(State* state, void* unused, Container* container)
+void* BSRetargetBodyBlend_getChildren(BSRetargetBodyBlend* state, void* unused, ChildrenInfo* container)
 {
     int capacity = state->unk58();
-    HashTable* table = container->table;
+    HashTable* table = container->m_childInfos;
     int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
     {
@@ -197,8 +197,8 @@ void* BSRetargetBodyBlend_getChildren(State* state, void* unused, Container* con
         HashSlot slot;
         hkArrayUtil_reserve(&slot, &hkContainerHeapAllocator_s_alloc, table, adjusted, 24);
     }
-    AddChildInfo(container, state->unk90);
-    return AddChildInfo(container, state->unkA0);
+    AddChildInfo(container, state->m_pDefaultGenerator);
+    return AddChildInfo(container, state->m_pTargetGenerator);
 }
 }   // namespace ns_BSRetargetBodyBlend_getChildren
 
@@ -262,26 +262,26 @@ void BSRetargetBodyBlend_generate(unsigned __int64 auiArg0, unsigned __int64 aui
 
 // @f4 0x141f72e50
 namespace ns_BSRetargetBodyBlend_ctor_2 {
-struct Object;
+struct BSRetargetBodyBlend;
 struct Arg1;
 
-struct Member50_Object
+struct hkbGeneratorPartitionInfo
 {
 	char data[0x28];
 };
 
-struct Object
+struct BSRetargetBodyBlend
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned __int64 u30;
+	unsigned __int64 m_userData;
 	char pad38[0x18];
-	Member50_Object k50;
-	unsigned __int64 u78;
+	hkbGeneratorPartitionInfo m_partitionInfo;
+	unsigned __int64 m_syncInfo;
 	char pad80[0x10];
-	unsigned __int64 u90;
+	unsigned __int64 m_pDefaultGenerator;
 	char pad98[0x8];
-	unsigned __int64 ua0;
+	unsigned __int64 m_pTargetGenerator;
 };
 
 struct Arg1
@@ -297,17 +297,17 @@ extern void* BSRetargetBodyBlend_vftable[];
 void hkbNode_ctor();
 void hkbGeneratorPartitionInfo_ctor(void*);
 
-Object* BSRetargetBodyBlend_ctor(Object* apThis, Arg1* apArg1)
+BSRetargetBodyBlend* BSRetargetBodyBlend_ctor(BSRetargetBodyBlend* apThis, Arg1* apArg1)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbGenerator_vftable;
-	hkbGeneratorPartitionInfo_ctor(&apThis->k50);
+	hkbGeneratorPartitionInfo_ctor(&apThis->m_partitionInfo);
 	apThis->pVtable = BSRetargetBodyBlend_vftable;
-	apThis->u78 = 0;
-	apThis->u90 = apArg1->u90;
+	apThis->m_syncInfo = 0;
+	apThis->m_pDefaultGenerator = apArg1->u90;
 	unsigned __int64 ua02 = apArg1->ua0;
-	apThis->u30 = apThis->u30 | 1;
-	apThis->ua0 = ua02;
+	apThis->m_userData = apThis->m_userData | 1;
+	apThis->m_pTargetGenerator = ua02;
 	return apThis;
 }
 }   // namespace ns_BSRetargetBodyBlend_ctor_2

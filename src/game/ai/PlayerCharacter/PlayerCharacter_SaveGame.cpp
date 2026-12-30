@@ -289,7 +289,7 @@ template<class T> struct ScatterTable {
             result = visitor(it.current);
     }
 };
-struct PlayerAction { float time; BSPointerHandle<TESObjectREFR> target; int32_t previous; };
+struct PlayerActionObject { float time; BSPointerHandle<TESObjectREFR> target; int32_t previous; };
 struct MapHeader { void* allocator; };
 template<class T> struct PlayerMap : public MapHeader, public ScatterTable<T> {};
 class DialoguePackage;
@@ -347,7 +347,7 @@ public:
     uint8_t mapMarkerIteratorData[0x8];
     BSPointerHandle<TESObjectREFR> loopingActivateRef;
     uint8_t dialogueCameraLastSceneIDData[0x4];
-    PlayerAction playerActionObjects[15];
+    PlayerActionObject playerActionObjects[15];
     int32_t mostRecentAction;
     BSPointerHandle<Actor> actorDoingPlayerCommand;
     uint8_t playerCurrentCommandTypeData[0x3c];

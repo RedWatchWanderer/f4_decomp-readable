@@ -276,18 +276,18 @@ void NiCamera_RegisterStreamables(void)
 
 // @f4 0x141bac030
 namespace ns_NiCamera_SaveBinary {
-struct BinaryOutput {
+struct NiBinaryStream {
     struct Methods {
         void* unknown[6];
-        size_t (*write)(BinaryOutput*, const void*, size_t);
+        size_t (*write)(NiBinaryStream*, const void*, size_t);
     };
 
     const Methods* methods;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     template<class T>
     void Write(const T& value) {
-        position += methods->write(this, &value, sizeof(value));
+        m_uiAbsoluteCurrentPos += methods->write(this, &value, sizeof(value));
     }
 };
 
@@ -299,7 +299,7 @@ struct NiStream {
 
     const Methods* methods;
     uint8_t unknown08[0x398];
-    BinaryOutput* output;
+    NiBinaryStream* output;
 };
 
 struct NiCamera {
@@ -494,29 +494,29 @@ uint32_t NiCamera_SetViewFrustum(uint64_t self, uint64_t kFrustum)
 
 // @f4 0x141bac5a0
 namespace ns_NiCamera_AdjustAspectRatio {
-struct Object;
+struct NiCamera;
 
-struct Object
+struct NiCamera
 {
 	char pad00[0x160];
-	float f160;
-	float f164;
-	float f168;
-	float f16c;
+	float m_kViewFrustum_m_fLeft;
+	float m_kViewFrustum_m_fRight;
+	float m_kViewFrustum_m_fTop;
+	float m_kViewFrustum_m_fBottom;
 };
 
-void NiCamera_AdjustAspectRatio(Object* apThis, float afArg1, unsigned char auiArg2)
+void NiCamera_AdjustAspectRatio(NiCamera* apThis, float afArg1, unsigned char auiArg2)
 {
 	if ((unsigned char)auiArg2)
 	{
-	float v0 = ((apThis->f168 + apThis->f16c) * 0.5f) + (((apThis->f164 - apThis->f160) / afArg1) * 0.5f);
-	apThis->f16c = ((apThis->f168 + apThis->f16c) * 0.5f) - (((apThis->f164 - apThis->f160) / afArg1) * 0.5f);
-	apThis->f168 = v0;
+	float v0 = ((apThis->m_kViewFrustum_m_fTop + apThis->m_kViewFrustum_m_fBottom) * 0.5f) + (((apThis->m_kViewFrustum_m_fRight - apThis->m_kViewFrustum_m_fLeft) / afArg1) * 0.5f);
+	apThis->m_kViewFrustum_m_fBottom = ((apThis->m_kViewFrustum_m_fTop + apThis->m_kViewFrustum_m_fBottom) * 0.5f) - (((apThis->m_kViewFrustum_m_fRight - apThis->m_kViewFrustum_m_fLeft) / afArg1) * 0.5f);
+	apThis->m_kViewFrustum_m_fTop = v0;
 	return;
 	}
-	float v1 = ((apThis->f160 + apThis->f164) * 0.5f) + (((apThis->f168 - apThis->f16c) * afArg1) * 0.5f);
-	apThis->f160 = ((apThis->f160 + apThis->f164) * 0.5f) - (((apThis->f168 - apThis->f16c) * afArg1) * 0.5f);
-	apThis->f164 = v1;
+	float v1 = ((apThis->m_kViewFrustum_m_fLeft + apThis->m_kViewFrustum_m_fRight) * 0.5f) + (((apThis->m_kViewFrustum_m_fTop - apThis->m_kViewFrustum_m_fBottom) * afArg1) * 0.5f);
+	apThis->m_kViewFrustum_m_fLeft = ((apThis->m_kViewFrustum_m_fLeft + apThis->m_kViewFrustum_m_fRight) * 0.5f) - (((apThis->m_kViewFrustum_m_fTop - apThis->m_kViewFrustum_m_fBottom) * afArg1) * 0.5f);
+	apThis->m_kViewFrustum_m_fRight = v1;
 }
 }   // namespace ns_NiCamera_AdjustAspectRatio
 

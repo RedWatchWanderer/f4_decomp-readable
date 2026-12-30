@@ -186,17 +186,17 @@ extern "C" AddCellGrassTask* AddCellGrassTask_ctor(AddCellGrassTask* self, void*
 
 // @f4 0x1400f45a0
 namespace ns_AddCellGrassTask_Run {
-struct Object;
+struct AddCellGrassTask;
 
 struct Member70_Object
 {
 	char data[0x8];
 };
 
-struct Object
+struct AddCellGrassTask
 {
 	char pad00[0x60];
-	unsigned __int64 u60;
+	unsigned __int64 rCell;
 	char pad68[0x8];
 	Member70_Object k70;
 };
@@ -204,9 +204,9 @@ struct Object
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 void BGSGrassManager_AddCellGrass(unsigned __int64, unsigned __int64, void*);
 
-void AddCellGrassTask_Run(Object* apThis)
+void AddCellGrassTask_Run(AddCellGrassTask* apThis)
 {
-	BGSGrassManager_AddCellGrass(BSTSingletonSDMBase_pinstanceS_BGSGrassManager, apThis->u60, &apThis->k70);
+	BGSGrassManager_AddCellGrass(BSTSingletonSDMBase_pinstanceS_BGSGrassManager, apThis->rCell, &apThis->k70);
 }
 }   // namespace ns_AddCellGrassTask_Run
 
@@ -883,20 +883,20 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
-struct RefCounted {
+struct TESObjectREFR {
     void** vtable;
     volatile long refCount;
 };
 
 struct NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct {
-    RefCounted* ptr;
+    TESObjectREFR* ptr;
 };
 
 extern "C" NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* NiPointer_TESObjectREFR_scalar_deleting_dtor(NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* self, int flags)
 {
-    RefCounted* obj = self->ptr;
+    TESObjectREFR* obj = self->ptr;
     if (obj != nullptr) {
-        RefCounted* base = reinterpret_cast<RefCounted*>(
+        TESObjectREFR* base = reinterpret_cast<TESObjectREFR*>(
             reinterpret_cast<uint8_t*>(obj) + 0x20);
         long prev = _InterlockedExchangeAdd(&base->refCount, -1);
         if (((prev - 1) & 0x3ff) == 0) {

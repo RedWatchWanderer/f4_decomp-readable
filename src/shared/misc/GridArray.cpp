@@ -8,10 +8,10 @@
 
 // @f4 0x1401d2710
 namespace ns_GridArray_ctor {
-struct DispatchObject1401d2710 { const void* dispatch; };
+struct GridArray { const void* dispatch; };
 extern const char GridArray_vftable[];
 
-DispatchObject1401d2710* GridArray_ctor(DispatchObject1401d2710* self)
+GridArray* GridArray_ctor(GridArray* self)
 {
     self->dispatch = GridArray_vftable;
     return self;

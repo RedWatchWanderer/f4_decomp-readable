@@ -1272,26 +1272,26 @@ void CombatManager_NotifyCombatGroupRemovedTarget(void* apArg1, void* apArg2, vo
 namespace ns_CombatManager_NotifyCombatGroupAddedMember {
 extern void CombatManager_AddLocalActor(void* object, void* value);
 
-struct CountedDispatcher {
+struct CombatManager {
     uint64_t field_0x00;
     uint64_t field_0x08;
-    uint64_t field_0x10;
+    uint64_t CombatGroups_m_pBase;
     uint64_t field_0x18;
-    uint64_t field_0x20;
-    uint64_t field_0x28;
-    uint64_t field_0x30;
-    uint64_t field_0x38;
+    uint64_t pLocalActorTargetingMap;
+    uint64_t pCombatBlackboard;
+    uint64_t CombatGroupLock;
+    uint64_t LocalActorLock;
     uint64_t field_0x40;
     uint64_t field_0x48;
-    uint32_t field_0x50;
-    uint32_t callCount;
+    uint32_t CombatMusicUpdateTimer_fTargetTime;
+    uint32_t uiCombatantCount;
 };
 
 // Forwards the value to the dispatch helper, then counts the call on the object.
-void CombatManager_NotifyCombatGroupAddedMember(CountedDispatcher* dispatcher, void* context, void* value)
+void CombatManager_NotifyCombatGroupAddedMember(CombatManager* dispatcher, void* context, void* value)
 {
     CombatManager_AddLocalActor(dispatcher, value);
-    ++dispatcher->callCount;
+    ++dispatcher->uiCombatantCount;
 }
 }   // namespace ns_CombatManager_NotifyCombatGroupAddedMember
 
@@ -2754,9 +2754,9 @@ void BSTScatterTableBase_dtor_int64(EntryTable* table)
 
 // @f4 0x1410889b0
 namespace ns_CombatMagicEffectDataManager_dtor {
-struct Object;
+struct CombatMagicEffectDataManager;
 
-struct Object
+struct CombatMagicEffectDataManager
 {
 	char pad00[0x10];
 	Member10_Object k10;
@@ -2765,7 +2765,7 @@ struct Object
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager;
 unsigned __int64 BSTScatterTableBase_dtor_CombatMagicEffectData(void*);
 
-void CombatMagicEffectDataManager_dtor(Object* apThis)
+void CombatMagicEffectDataManager_dtor(CombatMagicEffectDataManager* apThis)
 {
 	unsigned __int64 k102 = BSTScatterTableBase_dtor_CombatMagicEffectData(&apThis->k10);
 	unsigned __int64 v0 = k102;
@@ -3022,18 +3022,18 @@ void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 // The singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager;
 
-struct Singleton {
+struct CombatMagicEffectDataManager {
     void* vftable;       // 00
     char pad08[8];
     char source[0x50];   // 10
 
-    Singleton* CombatMagicEffectDataManager_scalar_deleting_dtor(uint32_t flags);
+    CombatMagicEffectDataManager* CombatMagicEffectDataManager_scalar_deleting_dtor(uint32_t flags);
 };
 // Destructor of the member at +0x10.
 void BSTScatterTableBase_dtor_CombatMagicEffectData(void* source);
 
 // Scalar deleting destructor of a singleton: destroy the member, clear the singleton pointer, free when asked.
-Singleton* Singleton::CombatMagicEffectDataManager_scalar_deleting_dtor(uint32_t flags)
+CombatMagicEffectDataManager* CombatMagicEffectDataManager::CombatMagicEffectDataManager_scalar_deleting_dtor(uint32_t flags)
 {
     BSTScatterTableBase_dtor_CombatMagicEffectData(source);
     BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager = NULL;
@@ -3435,9 +3435,9 @@ void BSTScatterTableHeapAllocator_Deallocate_int64(void*, void* block)
 
 // @f4 0x141089490
 namespace ns_BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_Destroy {
-struct Object;
+struct CombatMagicEffectDataManager;
 
-struct Object
+struct CombatMagicEffectDataManager
 {
 	char pad00[0x10];
 	Member10_Object k10;
@@ -3446,7 +3446,7 @@ struct Object
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager;
 unsigned __int64 BSTScatterTableBase_dtor_CombatMagicEffectData(void*);
 
-void BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_Destroy(Object* apThis)
+void BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_Destroy(CombatMagicEffectDataManager* apThis)
 {
 	unsigned __int64 k102 = BSTScatterTableBase_dtor_CombatMagicEffectData(&apThis->k10);
 	unsigned __int64 v0 = k102;

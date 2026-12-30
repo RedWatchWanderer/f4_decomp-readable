@@ -73,13 +73,13 @@ void NiKeyBasedInterpolator_IsEqual(void)
 
 // @f4 0x141c2c9d0
 namespace ns_NiKeyBasedInterpolator_dtor {
-struct Obj {
+struct NiKeyBasedInterpolator {
     void* m_value;
 };
 
 extern "C" char NiKeyBasedInterpolator_vftable;
-extern "C" void NiInterpolator_dtor(Obj*);
-void NiKeyBasedInterpolator_dtor(Obj* self) { self->m_value = &NiKeyBasedInterpolator_vftable; NiInterpolator_dtor(self); }
+extern "C" void NiInterpolator_dtor(NiKeyBasedInterpolator*);
+void NiKeyBasedInterpolator_dtor(NiKeyBasedInterpolator* self) { self->m_value = &NiKeyBasedInterpolator_vftable; NiInterpolator_dtor(self); }
 }   // namespace ns_NiKeyBasedInterpolator_dtor
 
 // @f4 0x141c2c9f0
@@ -279,7 +279,7 @@ uint8_t* KeyOwner::NiKeyBasedInterpolator_GetKeyAt(uint32_t index, uint16_t chan
 
 // @f4 0x141c2cb00
 namespace ns_NiKeyBasedInterpolator_FillDerivedValues {
-class Obj
+class NiKeyBasedInterpolator
 {
 public:
     virtual void Slot0();
@@ -354,7 +354,7 @@ public:
 
 extern int (*NiAnimationKey_ms_fillderived[])(void* p, int a, uint8_t flag);
 
-int Obj::NiKeyBasedInterpolator_FillDerivedValues(uint16_t k)
+int NiKeyBasedInterpolator::NiKeyBasedInterpolator_FillDerivedValues(uint16_t k)
 {
     int a = GetA(k);
     int b = GetB(k);

@@ -95,35 +95,35 @@ extern "C" TESLoadScreen* TESLoadScreen_ctor(TESLoadScreen* self)
 
 // @f4 0x1404df830
 namespace ns_TESLoadScreen_dtor {
-struct Member20
+struct TESCondition
 {
 	char data[0x10];
 };
 
-struct Member30
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct TESLoadScreen
 {
 	void** pVtable;
 	char pad08[0x18];
-	Member20 k20;
-	Member30 k30;
+	TESCondition Conditions;
+	BGSLocalizedString LoadingText;
 };
 extern void* TESLoadScreen_vftable[];
-void TESLoadScreen_ClearData(Object* apThis);
+void TESLoadScreen_ClearData(TESLoadScreen* apThis);
 void BSFixedStringCS_dtor(void* apThis);
 void TESCondition_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(TESLoadScreen* apThis);
 
-void TESLoadScreen_dtor(Object* apThis)
+void TESLoadScreen_dtor(TESLoadScreen* apThis)
 {
 	apThis->pVtable = TESLoadScreen_vftable;
 	TESLoadScreen_ClearData(apThis);
-	BSFixedStringCS_dtor(&apThis->k30);
-	TESCondition_dtor(&apThis->k20);
+	BSFixedStringCS_dtor(&apThis->LoadingText);
+	TESCondition_dtor(&apThis->Conditions);
 	TESForm_dtor(apThis);
 }
 }   // namespace ns_TESLoadScreen_dtor
@@ -145,41 +145,41 @@ extern int32_t MemoryManager_Instance_uiinitFence;     // its initialisation sta
 void MemoryManager_UpdateInitState(void* heap, int32_t* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
-struct Inner {
+struct TESModel {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void Shutdown();
 };
 
-struct Owned {
+struct LoadNIFData {
     uint8_t unk00[0x10];
-    Inner inner;
+    TESModel inner;
 };
 
-struct Owner {
+struct TESLoadScreen {
     uint8_t unk00[0x20];
     uint8_t member20[8];
-    Owned* owned;
+    LoadNIFData* pLoadNIFData;
 };
 
 void TESCondition_ClearAllConditionItems(void* member);
-void TESModel_dtor(Inner* inner);   // the inner object's destructor
-void TESForm_ClearData(Owner* owner);   // base teardown
+void TESModel_dtor(TESModel* inner);   // the inner object's destructor
+void TESForm_ClearData(TESLoadScreen* owner);   // base teardown
 
-void TESLoadScreen_ClearData(Owner* owner)
+void TESLoadScreen_ClearData(TESLoadScreen* owner)
 {
     TESCondition_ClearAllConditionItems(owner->member20);
-    if (owner->owned) {
-        owner->owned->inner.Shutdown();
-        Owned* owned = owner->owned;
+    if (owner->pLoadNIFData) {
+        owner->pLoadNIFData->inner.Shutdown();
+        LoadNIFData* owned = owner->pLoadNIFData;
         if (owned) {
             TESModel_dtor(&owned->inner);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, owned, false);
         }
-        owner->owned = 0;
+        owner->pLoadNIFData = 0;
     }
     TESForm_ClearData(owner);
 }
@@ -210,7 +210,7 @@ struct ScrapBuffer
     char* data;
 };
 
-struct ExtraModel
+struct TESModel
 {
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
     virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
@@ -224,18 +224,18 @@ struct ExtraRange
     int16_t maxValue;
 };
 
-struct FormExtra
+struct LoadNIFData
 {
     uint64_t   linkedID;         // +0x00
     ExtraRange range;            // +0x08
     uint32_t   unk0c;
-    ExtraModel model;            // +0x10
+    TESModel model;            // +0x10
     uint64_t   targetID;         // +0x40
     float      lower;            // +0x48
     float      upper;            // +0x4c
 };
 
-void TESModel_ctor(ExtraModel* model);
+void TESModel_ctor(TESModel* model);
 
 class AVFormPart
 {
@@ -259,18 +259,18 @@ public:
 };
 
 
-class ExtraForm : public AVFormPart
+class TESLoadScreen : public AVFormPart
 {
 public:
     bool TESLoadScreen_Load(TESFile* file);
 
     uint8_t    conditions[8];    // +0x20
-    FormExtra* extra;            // +0x28
+    LoadNIFData* extra;            // +0x28
     uint8_t    keywords[0x10];   // +0x30
 };
 
-void       TESForm_LoadForm(ExtraForm* form, TESFile* file);
-void       TESForm_SetInitialized(ExtraForm* form, uint32_t value);
+void       TESForm_LoadForm(TESLoadScreen* form, TESFile* file);
+void       TESForm_SetInitialized(TESLoadScreen* form, uint32_t value);
 int32_t    TESFile_GetTESChunk(TESFile* file);
 bool       TESFile_NextChunk(TESFile* file);
 bool       TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
@@ -279,17 +279,17 @@ void       MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void       BGSLocalizedString_LoadChunk(void* list, TESFile* file);
 void       TESCondition_Load(void* conditions, TESFile* file);
 void*      AllocateDefaultAlignedBytes(uint64_t size);
-FormExtra* TESLoadScreen_LoadNIFData_ctor(void* mem);
+LoadNIFData* TESLoadScreen_LoadNIFData_ctor(void* mem);
 void       TESFile_GetChunkData_char(TESFile* file, void* model);
-void       TESForm_LoadVMData(ExtraForm* form, TESFile* file);
+void       TESForm_LoadVMData(TESLoadScreen* form, TESFile* file);
 void       BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
-void       TESForm_LoadSoundTagComponent(ExtraForm* form, TESFile* file);
+void       TESForm_LoadSoundTagComponent(TESLoadScreen* form, TESFile* file);
 void       MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t  pfilename;
 
-bool ExtraForm::TESLoadScreen_Load(TESFile* file)
+bool TESLoadScreen::TESLoadScreen_Load(TESFile* file)
 {
     TESForm_LoadForm(this, file);
     TESForm_SetInitialized(this, 0);
@@ -378,7 +378,7 @@ bool ExtraForm::TESLoadScreen_Load(TESFile* file)
             if (!extra) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                FormExtra* created = (FormExtra*)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+                LoadNIFData* created = (LoadNIFData*)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
                 if (created) {
                     created->linkedID = 0;
                     TESModel_ctor(&created->model);
@@ -542,18 +542,18 @@ void TESLoadScreen_CanDisplay(unsigned __int64 auiArg0)
 
 // @f4 0x1404dff60
 namespace ns_TESLoadScreen_IsDefaultLoadScreen {
-struct Object
+struct TESLoadScreen
 {
     bool TESLoadScreen_IsDefaultLoadScreen() const;
 
     uint8_t unk00[0x20];
-    void* value; // 0x20
+    void* Conditions; // 0x20
 };
 
 // Compares the field with zero.
-bool Object::TESLoadScreen_IsDefaultLoadScreen() const
+bool TESLoadScreen::TESLoadScreen_IsDefaultLoadScreen() const
 {
-    return value == NULL;
+    return Conditions == NULL;
 }
 }   // namespace ns_TESLoadScreen_IsDefaultLoadScreen
 
@@ -574,9 +574,9 @@ void *GetSupportedNestedFormComponent(const void *object) {
 
 // @f4 0x1404dffa0
 namespace ns_TESLoadScreen_GetLoadingText {
-struct Object;
+struct TESLoadScreen;
 
-struct Object
+struct TESLoadScreen
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -584,7 +584,7 @@ struct Object
 
 void BGSLocalizedString_QString(void*);
 
-void TESLoadScreen_GetLoadingText(Object* apArg1)
+void TESLoadScreen_GetLoadingText(TESLoadScreen* apArg1)
 {
     BGSLocalizedString_QString(&apArg1->m30);
 }
@@ -725,29 +725,29 @@ ConcreteFormFactory<TESLoadScreen, 84>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1404e0290
 namespace ns_TESLoadScreen_LoadNIFData_ctor {
-struct Member10
+struct TESModel
 {
 	char data[0x30];
 };
 
-struct Object
+struct LoadNIFData
 {
-	unsigned __int64 u0;
-	unsigned int u8;
+	unsigned __int64 pLoadNIF;
+	unsigned int pRotationConstraintsA;
 	char pad0c[0x4];
-	Member10 k10;
-	unsigned __int64 u40;
+	TESModel CameraPath;
+	unsigned __int64 pTransform;
 	unsigned int u48;
 	unsigned int u4c;
 };
 void TESModel_ctor(void* apThis);
 
-Object* TESLoadScreen_LoadNIFData_ctor(Object* apThis)
+LoadNIFData* TESLoadScreen_LoadNIFData_ctor(LoadNIFData* apThis)
 {
-	apThis->u0 = 0;
-	TESModel_ctor(&apThis->k10);
-	apThis->u40 = 0;
-	apThis->u8 = 0xb4ff4c;
+	apThis->pLoadNIF = 0;
+	TESModel_ctor(&apThis->CameraPath);
+	apThis->pTransform = 0;
+	apThis->pRotationConstraintsA = 0xb4ff4c;
 	apThis->u48 = 0xbf800000;
 	apThis->u4c = 0x3f800000;
 	return apThis;
@@ -863,25 +863,25 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct OwnedState
+struct TESModel
 {
     void* storage;
 };
 
-void TESModel_dtor(OwnedState* state);
+void TESModel_dtor(TESModel* state);
 
-struct StateOwner
+struct LoadNIFData
 {
-    void* vtable;
+    void* pLoadNIF;
     void* owner;
-    OwnedState state;
+    TESModel CameraPath;
 
-    StateOwner* TESLoadScreen_LoadNIFData_scalar_deleting_dtor(unsigned deletionFlags);
+    LoadNIFData* TESLoadScreen_LoadNIFData_scalar_deleting_dtor(unsigned deletionFlags);
 };
 
-StateOwner* StateOwner::TESLoadScreen_LoadNIFData_scalar_deleting_dtor(unsigned deletionFlags)
+LoadNIFData* LoadNIFData::TESLoadScreen_LoadNIFData_scalar_deleting_dtor(unsigned deletionFlags)
 {
-    TESModel_dtor(&state);
+    TESModel_dtor(&CameraPath);
     if (deletionFlags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -898,35 +898,35 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member20
+struct TESCondition
 {
 	char data[0x10];
 };
 
-struct Member30
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct TESLoadScreen
 {
 	void** pVtable;
 	char pad08[0x18];
-	Member20 k20;
-	Member30 k30;
+	TESCondition Conditions;
+	BGSLocalizedString LoadingText;
 };
 extern void* TESLoadScreen_vftable[];
-void TESLoadScreen_ClearData(Object* apThis);
+void TESLoadScreen_ClearData(TESLoadScreen* apThis);
 void BSFixedStringCS_dtor(void* apThis);
 void TESCondition_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(TESLoadScreen* apThis);
 
-Object* TESLoadScreen_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+TESLoadScreen* TESLoadScreen_scalar_deleting_dtor(TESLoadScreen* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = TESLoadScreen_vftable;
 	TESLoadScreen_ClearData(apThis);
-	BSFixedStringCS_dtor(&apThis->k30);
-	TESCondition_dtor(&apThis->k20);
+	BSFixedStringCS_dtor(&apThis->LoadingText);
+	TESCondition_dtor(&apThis->Conditions);
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{

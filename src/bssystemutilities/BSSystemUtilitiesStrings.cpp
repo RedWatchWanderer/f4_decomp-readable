@@ -69,13 +69,13 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, int*);
 void MemoryManager_Deallocate(void*, void*, bool);
 
-struct SlotArray
+struct BSSystemUtilitiesStrings
 {
     uint64_t unk00;
     void* slots[16];
 };
 
-void BSSystemUtilitiesStrings_Destroy(SlotArray* array)
+void BSSystemUtilitiesStrings_Destroy(BSSystemUtilitiesStrings* array)
 {
     for (uint32_t i = 0; i < 16; ++i)
     {
@@ -99,7 +99,7 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
 
-struct StringTable {
+struct BSSystemUtilitiesStrings {
     void* header;
     char* strings[1];
 
@@ -107,7 +107,7 @@ struct StringTable {
 };
 
 // src: reasoned name (frees the slot's old copy and stores a heap copy of the new string)
-void StringTable::SetString(int index, const char* text)
+void BSSystemUtilitiesStrings::SetString(int index, const char* text)
 {
     char*& slot = strings[index];
     char* old = slot;

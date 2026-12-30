@@ -85,22 +85,22 @@ struct AttackData {
     float actionPointsMultiplier;
 };
 
-struct AttackRecordReader {
-    const unsigned char* begin;
-    unsigned length;
-    const unsigned char* cursor;
-    unsigned short version;
+struct ScrapStreamer {
+    const unsigned char* BufferA;
+    unsigned uiSize;
+    const unsigned char* pLoc;
+    unsigned short usVersion;
 
     template<class T> void read(T& value) {
         unsigned char* bytes = reinterpret_cast<unsigned char*>(&value);
         for (unsigned i = 0; i < sizeof(value); ++i) {
-            bytes[i] = *cursor;
-            ++cursor;
+            bytes[i] = *pLoc;
+            ++pLoc;
         }
     }
 };
 
-void AttackData_LoadFrom(AttackData& attack, AttackRecordReader& reader) {
+void AttackData_LoadFrom(AttackData& attack, ScrapStreamer& reader) {
     unsigned spell = 0;
     unsigned type = 0;
     reader.read(attack.damageMultiplier);
@@ -109,8 +109,8 @@ void AttackData_LoadFrom(AttackData& attack, AttackRecordReader& reader) {
     reader.read(attack.flags);
     reader.read(attack.attackAngle);
     reader.read(attack.strikeAngle);
-    if (reader.version < 87)
-        reader.cursor += 4;
+    if (reader.usVersion < 87)
+        reader.pLoc += 4;
     reader.read(type);
     reader.read(attack.knockdown);
     reader.read(attack.recoveryTime);
@@ -118,7 +118,7 @@ void AttackData_LoadFrom(AttackData& attack, AttackRecordReader& reader) {
     attack.attackSpell = spell;
     attack.attackType = type;
     attack.staggerOffset = 0;
-    if (reader.version >= 87)
+    if (reader.usVersion >= 87)
         reader.read(attack.staggerOffset);
 }
 }   // namespace ns_AttackData_LoadFrom
@@ -136,10 +136,10 @@ public:
     unsigned refCount;
 };
 
-struct Member_BSFixedString_ctor
+struct BSFixedString
 {
-    Member_BSFixedString_ctor() throw();
-    void* data;
+    BSFixedString() throw();
+    void* pData;
 };
 
 struct Pair2 { Pair2() throw() : a(0), b(0) {} void* a; void* b; };
@@ -150,7 +150,7 @@ class BGSAttackData : public NiRefObject
 public:
     BGSAttackData() throw();
     virtual ~BGSAttackData() throw() {}
-    Member_BSFixedString_ctor member;
+    BSFixedString member;
     float Data_fDamageMult;
     float Data_fAttackChance;
     SpellItem* p20;
@@ -174,24 +174,24 @@ namespace ns_BGSAttackData_Copy {
 
 void BSFixedString_operator_assign(FixedString* destination, const FixedString* source);
 
-struct Record
+struct BGSAttackData
 {
     const void* dispatch;
     uint64_t recordHeader;
     FixedString name;
     uint8_t properties[0x38];
-    void* parent;
-    void* metadata;
+    void* pWeaponEquipSlot;
+    void* pRequiredEquipSlot;
 
-    void BGSAttackData_Copy(const Record& source);
+    void BGSAttackData_Copy(const BGSAttackData& source);
 };
 
-void Record::BGSAttackData_Copy(const Record& source)
+void BGSAttackData::BGSAttackData_Copy(const BGSAttackData& source)
 {
     BSFixedString_operator_assign(&name, &source.name);
     memcpy_s(properties, sizeof(properties), source.properties, sizeof(source.properties));
-    parent = source.parent;
-    metadata = source.metadata;
+    pWeaponEquipSlot = source.pWeaponEquipSlot;
+    pRequiredEquipSlot = source.pRequiredEquipSlot;
 }
 }   // namespace ns_BGSAttackData_Copy
 
@@ -397,25 +397,25 @@ struct Map_1406a3dd0
 #pragma pack(pop)
 
 // src: RTTI (BGSAttackDataMap : NiRefObject)
-struct BGSAttackDataMap_1406a3dd0
+struct BGSAttackDataMap
 {
-    BGSAttackDataMap_1406a3dd0* BGSAttackDataMap_ctor(); // constructor
+    BGSAttackDataMap* BGSAttackDataMap_ctor(); // constructor
 
     void**        vtable;   // 0x00
     volatile long refCount; // 0x08
     uint32_t      unk0C;
     Map_1406a3dd0 map;      // 0x10
-    void*         unk40;    // 0x40
+    void*         pDefaultDataRace;    // 0x40
 };
 
-BGSAttackDataMap_1406a3dd0* BGSAttackDataMap_1406a3dd0::BGSAttackDataMap_ctor()
+BGSAttackDataMap* BGSAttackDataMap::BGSAttackDataMap_ctor()
 {
     vtable = NiRefObject_vftable;
     refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     vtable = BGSAttackDataMap_vftable;
     map.Init();
-    unk40 = NULL;
+    pDefaultDataRace = NULL;
     return this;
 }
 }   // namespace ns_BGSAttackDataMap_ctor
@@ -428,14 +428,14 @@ extern "C" void BGSAttackDataMap_Clear(void* self);
 extern "C" void BSTScatterTableBase_dtor_BGSAttackData(void* self);
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-struct BGSAttackDataMap_1406a3e20 {
+struct BGSAttackDataMap {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
 };
 
-extern "C" void BGSAttackDataMap_dtor(BGSAttackDataMap_1406a3e20* self)
+extern "C" void BGSAttackDataMap_dtor(BGSAttackDataMap* self)
 {
     self->vtable = &BGSAttackDataMap_vftable;
     BGSAttackDataMap_Clear(self);
@@ -692,13 +692,13 @@ namespace ns_BGSAttackDataMap_FindAttackData {
 extern "C" void BSCRC32_GenerateCRC_uint64(void* out, void* data, uint32_t seed);
 extern "C" void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData(void* self, void* a, uint32_t hash, void* b, void* c);
 
-struct Cls {
+struct BGSAttackDataMap {
     uint8_t unk00[0x18];
     uint8_t unk18[0x20];
-    void* unk38;
+    void* AttackDataMap_pTable;
 };
 
-extern "C" void BGSAttackDataMap_FindAttackData(Cls* self, void** key, void* value)
+extern "C" void BGSAttackDataMap_FindAttackData(BGSAttackDataMap* self, void** key, void* value)
 {
     uint32_t hash;
     void* p = reinterpret_cast<uint8_t*>(self) + 0x18;
@@ -916,7 +916,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a5e123ce(PointerL
 
 // @f4 0x1406a5190
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_631a9d5b_lambda_3f56885d {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -924,27 +924,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_631a9d5b_lambda_3f56885d(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_631a9d5b_lambda_3f56885d(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_631a9d5b_lambda_3f56885d(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -953,7 +953,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_631a9d5b_lambda_3f56885d(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_631a9d5b_lambda_3f56885d
 
@@ -1049,7 +1049,7 @@ struct SaveReadBuffer
     }
 };
 
-struct SaveRecord
+struct TESFile
 {
     bool TESFile_GetChunkDataStructStream_AttackData(void* destination);
 
@@ -1066,10 +1066,10 @@ struct SaveRecord
     }
 };
 
-bool TESFile_GetChunkData_uint(SaveRecord* record, uint8_t* data, uint32_t size);
+bool TESFile_GetChunkData_uint(TESFile* record, uint8_t* data, uint32_t size);
 void AttackData_LoadFrom(void* destination, SaveReadBuffer* buffer);
 
-bool SaveRecord::TESFile_GetChunkDataStructStream_AttackData(void* destination)
+bool TESFile::TESFile_GetChunkDataStructStream_AttackData(void* destination)
 {
     SaveReadBuffer buffer;
     buffer.Allocate(DataSize());
@@ -1121,26 +1121,26 @@ bool TESForm_InitItemTT_BGSEquipSlot(uint64_t apData, uint64_t auiID, uint64_t a
 
 // @f4 0x1406a54f0
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_NoOpPreviousValueFunctor {
-struct FixedStr;
-extern "C" void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
+struct BSFixedString;
+extern "C" void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
 
-struct FixedStr {
+struct BSFixedString {
     void* pData;
-    __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_2(this, &o); }
+    __forceinline BSFixedString(const BSFixedString& o) { BSFixedString_ctor_2(this, &o); }
 };
 
-struct NiObj {
-    virtual ~NiObj();
+struct BGSAttackData {
+    virtual ~BGSAttackData();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct NiPtr {
-    NiObj* ptr;
+    BGSAttackData* ptr;
 
     __forceinline NiPtr& operator=(const NiPtr& other) {
-        NiObj* old = ptr;
-        NiObj* p = other.ptr;
+        BGSAttackData* old = ptr;
+        BGSAttackData* p = other.ptr;
         if (old != p) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
@@ -1154,7 +1154,7 @@ struct NiPtr {
     }
 
     __forceinline NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        NiObj* p = other.ptr;
+        BGSAttackData* p = other.ptr;
         if (p) {
             _InterlockedIncrement(&p->refCount);
         }
@@ -1163,14 +1163,14 @@ struct NiPtr {
 };
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_BGSAttackData(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const NiPtr* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_BGSAttackData(ScatterEntry* dst, ScatterEntry* next, const BSFixedString* key, const NiPtr* value);
 
 struct ScatterEntry {
-    FixedStr key;
+    BSFixedString key;
     NiPtr value;
     ScatterEntry* next;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const NiPtr& newValue)
+    __forceinline ScatterEntry(ScatterEntry* nextEntry, const BSFixedString& newKey, const NiPtr& newValue)
         : key(newKey), value(newValue), next(nextEntry) {}
 };
 
@@ -1184,11 +1184,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const NiPtr* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, const NiPtr* value);
 };
 
 // src: PC_PDB_2019 0x1406a54f0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const NiPtr* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, const NiPtr* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
@@ -1296,21 +1296,21 @@ public:
     const char* data;
 };
 
-struct SharedObject {
+struct Entry {
     uint64_t unk00;
     volatile long refCount;
 };
 
 struct SharedPtr {
     SharedPtr(const SharedPtr& other) : object(other.object) {
-        SharedObject* held = other.object;
+        Entry* held = other.object;
         if (held) {
             _InterlockedIncrement(&held->refCount);
         }
         object = held;
     }
 
-    SharedObject* object;
+    Entry* object;
 };
 
 struct NamedLink {
@@ -1337,23 +1337,23 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct RefCounted
+struct BGSAttackData
 {
     virtual void unknown000();
     virtual void unknown008();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct Object
 {
     BSFixedString text;
-    RefCounted* refCounted;
+    BGSAttackData* refCounted;
 };
 
 void BSTScatterTableDefaultKVStorage_dtor_BGSAttackData(Object* object)
 {
-    RefCounted* refCounted = object->refCounted;
-    if (refCounted != NULL && _InterlockedDecrement(&refCounted->refCount) == 0)
+    BGSAttackData* refCounted = object->refCounted;
+    if (refCounted != NULL && _InterlockedDecrement(&refCounted->m_uiRefCount) == 0)
         refCounted->unknown008();
     object->text.~BSFixedString();
 }
@@ -1539,16 +1539,16 @@ BGSEquipSlot* TESForm_DefaultFormIDResolver_BGSEquipSlot_operator_call(Context* 
 // @f4 0x1406a5c40
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSAttackData {
 struct Object;
-struct Object2;
+struct BGSAttackData;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    BGSAttackData* m8; // +0x8
     void* m10; // +0x10
 };
 
-struct Object2
+struct BGSAttackData
 {
     virtual void vf0();
     virtual void* vf1(int);
@@ -1567,7 +1567,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSAttackData(Object* apArg1, in
     apArg1->m10 = 0;
     if (apArg1->m8 != 0)
     {
-        Object2* value = apArg1->m8;
+        BGSAttackData* value = apArg1->m8;
         if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
         {
             value->vf1(apArg2);
@@ -1588,9 +1588,9 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSAttackData(Object* apArg1, in
 
 // @f4 0x1406a5cc0
 namespace ns_BGSAttackData_scalar_deleting_dtor {
-struct Object;
+struct BGSAttackData;
 
-struct Object
+struct BGSAttackData
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -1606,7 +1606,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 
-void* BGSAttackData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSAttackData_scalar_deleting_dtor(BGSAttackData* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->m10, apArg2);
     apArg1->m0 = NiRefObject_vftable;
@@ -1625,9 +1625,9 @@ void* BGSAttackData_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x1406a5d30
 namespace ns_BGSAttackDataMap_scalar_deleting_dtor {
-struct Object;
+struct BGSAttackDataMap;
 
-struct Object
+struct BGSAttackDataMap
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -1640,12 +1640,12 @@ extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char BGSAttackDataMap_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* BGSAttackDataMap_Clear(Object*, int);
+void* BGSAttackDataMap_Clear(BGSAttackDataMap*, int);
 void* BSTScatterTableBase_dtor_BGSAttackData(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSAttackDataMap_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSAttackDataMap_scalar_deleting_dtor(BGSAttackDataMap* apArg1, int apArg2)
 {
     apArg1->m0 = BGSAttackDataMap_vftable;
     BGSAttackDataMap_Clear(apArg1, apArg2);
@@ -1908,22 +1908,22 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSAttackData(ScatterTable24* 
 
 // @f4 0x1406a6310
 namespace ns_BGSAttackDataMap_GetNextAttackData {
-struct RefObject
+struct BGSAttackData
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct RefSlot
 {
-    RefObject* value;
+    BGSAttackData* value;
 };
 
 struct Entry
 {
     uint8_t unknown000[8];
-    RefObject* value;
+    BGSAttackData* value;
     uint64_t unknown010;
 };
 
@@ -1938,14 +1938,14 @@ void BGSAttackDataMap_GetNextAttackData(void* object, Iterator* iterator, RefSlo
     Entry* entry = iterator->current;
     if (entry != NULL)
     {
-        RefObject* oldValue = slot->value;
-        RefObject* newValue = entry->value;
+        BGSAttackData* oldValue = slot->value;
+        BGSAttackData* newValue = entry->value;
         if (oldValue != newValue)
         {
             if (newValue != NULL)
-                _InterlockedIncrement(&newValue->refCount);
+                _InterlockedIncrement(&newValue->m_uiRefCount);
             slot->value = newValue;
-            if (oldValue != NULL && _InterlockedDecrement(&oldValue->refCount) == 0)
+            if (oldValue != NULL && _InterlockedDecrement(&oldValue->m_uiRefCount) == 0)
                 oldValue->unknown008();
         }
     }
@@ -1967,26 +1967,26 @@ void BSTScatterTableKernel_NoOpFunctor_BGSAttackData()
 
 // @f4 0x1406a64b0
 namespace ns_BGSAttackDataMap_QAttackDataCount {
-struct Obj {
+struct BGSAttackDataMap {
     char m_pad_0x0[0x1c];
-    int m_a;
-    int m_b;
+    int AttackDataMap_uiSize;
+    int AttackDataMap_uiFree;
 };
-int BGSAttackDataMap_QAttackDataCount(Obj* self) { return self->m_a - self->m_b; }
+int BGSAttackDataMap_QAttackDataCount(BGSAttackDataMap* self) { return self->AttackDataMap_uiSize - self->AttackDataMap_uiFree; }
 }   // namespace ns_BGSAttackDataMap_QAttackDataCount
 
 // @f4 0x1406a64c0
 namespace ns_BGSAttackData_QAttackSpell {
-struct UnkObject {
+struct BGSAttackData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Event;
     uint64_t unk18;
-    void* unk20;
+    void* Data_pAttackSpell;
 };
 
-void* BGSAttackData_QAttackSpell(UnkObject* self) {
-    return self->unk20;
+void* BGSAttackData_QAttackSpell(BGSAttackData* self) {
+    return self->Data_pAttackSpell;
 }
 }   // namespace ns_BGSAttackData_QAttackSpell
 
@@ -2035,13 +2035,13 @@ float BGSAttackData_QDamageMult(FloatSource* self)
 
 // @f4 0x1406a6500
 namespace ns_BGSAttackData_QEvent {
-struct UnkObject {
+struct BGSAttackData {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* BGSAttackData_QEvent(UnkObject* self) {
+void* BGSAttackData_QEvent(BGSAttackData* self) {
     return &self->unk10;
 }
 }   // namespace ns_BGSAttackData_QEvent
@@ -2067,15 +2067,15 @@ void* BSTScatterTableEntry_QKey_BGSAttackData(void* self) { return self; }
 
 // @f4 0x1406a6540
 namespace ns_ClipGeneratorData_QMirrored {
-struct UnkObject {
-    uint64_t unk00;
+struct ClipGeneratorData {
+    uint64_t BoundAnimationName;
     uint64_t unk08;
-    uint8_t unk10;
-    uint8_t unk11;
+    uint8_t EventCount;
+    uint8_t Mirrored;
 };
 
-unsigned int ClipGeneratorData_QMirrored(UnkObject* self) {
-    return self->unk11;
+unsigned int ClipGeneratorData_QMirrored(ClipGeneratorData* self) {
+    return self->Mirrored;
 }
 }   // namespace ns_ClipGeneratorData_QMirrored
 
@@ -2087,23 +2087,23 @@ uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
 
 // @f4 0x1406a6560
 namespace ns_BGSAttackData_QRequiredEquipSlot {
-struct UnkObject {
+struct BGSAttackData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Event;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Data_pAttackSpell;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t Data_pAttackType;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
+    uint64_t pWeaponEquipSlot;
+    void* pRequiredEquipSlot;
 };
 
-void* BGSAttackData_QRequiredEquipSlot(UnkObject* self) {
-    return self->unk58;
+void* BGSAttackData_QRequiredEquipSlot(BGSAttackData* self) {
+    return self->pRequiredEquipSlot;
 }
 }   // namespace ns_BGSAttackData_QRequiredEquipSlot
 
@@ -2153,12 +2153,12 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSAttackData()
 
 // @f4 0x1406a65b0
 namespace ns_BoundAnimationData_QTranslation {
-struct UnkObject {
+struct BoundAnimationData {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BoundAnimationData_QTranslation(UnkObject* self) {
+void* BoundAnimationData_QTranslation(BoundAnimationData* self) {
     return &self->unk08;
 }
 }   // namespace ns_BoundAnimationData_QTranslation
@@ -2189,22 +2189,22 @@ void* BSTScatterTableEntry_QValue_BGSAttackData(UnkObject* self) {
 
 // @f4 0x1406a65e0
 namespace ns_BGSAttackData_QWeaponEquipSlot {
-struct UnkObject {
+struct BGSAttackData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Event;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Data_pAttackSpell;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t Data_pAttackType;
     uint64_t unk40;
     uint64_t unk48;
-    void* unk50;
+    void* pWeaponEquipSlot;
 };
 
-void* BGSAttackData_QWeaponEquipSlot(UnkObject* self) {
-    return self->unk50;
+void* BGSAttackData_QWeaponEquipSlot(BGSAttackData* self) {
+    return self->pWeaponEquipSlot;
 }
 }   // namespace ns_BGSAttackData_QWeaponEquipSlot
 
@@ -2503,25 +2503,25 @@ public:
 	T* m_object;
 };
 // The base part (one pointer-sized field); BSFixedString_operator_assign copies it from another.
-struct CopiedBasea6870
+struct BSFixedString
 {
-	void* unk00;  // 00
+	void* pData;  // 00
 
-	void BSFixedString_operator_assign(const CopiedBasea6870& a_source);
+	void BSFixedString_operator_assign(const BSFixedString& a_source);
 };
 
 // A record over that base with a reference-counted pointer at +8. BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData_2 copies the base part from one source
 // and takes the pointer from another (a counted assignment written out).
-struct PointerRecorda6870 : CopiedBasea6870
+struct PointerRecorda6870 : BSFixedString
 {
 	NiPointer<NiRefObject> m_object;  // 08
 
-	void BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData_2(const CopiedBasea6870& a_base, const NiPointer<NiRefObject>& a_object);
+	void BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData_2(const BSFixedString& a_base, const NiPointer<NiRefObject>& a_object);
 };
 
-void PointerRecorda6870::BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData_2(const CopiedBasea6870& a_base, const NiPointer<NiRefObject>& a_object)
+void PointerRecorda6870::BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData_2(const BSFixedString& a_base, const NiPointer<NiRefObject>& a_object)
 {
-	CopiedBasea6870::BSFixedString_operator_assign(a_base);
+	BSFixedString::BSFixedString_operator_assign(a_base);
 	NiRefObject* old = m_object.m_object;
 	NiRefObject* object = a_object.m_object;
 	if (old != object) {

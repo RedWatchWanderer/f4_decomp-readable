@@ -9,13 +9,13 @@
 
 // @f4 0x141f5ce30
 namespace ns_BSAssignVariablesModifier_ctor {
-struct Object;
+struct BSAssignVariablesModifier;
 
-struct Object
+struct BSAssignVariablesModifier
 {
 	void** pVtable;
 	char pad08[0x48];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
 	unsigned __int64 u58;
 	unsigned __int64 u60;
@@ -44,12 +44,12 @@ struct Object
 };
 
 extern void* BSAssignVariablesModifier_vftable[];
-void hkbNode_ctor_hkbNodeType(Object*, unsigned int);
+void hkbNode_ctor_hkbNodeType(BSAssignVariablesModifier*, unsigned int);
 
-Object* BSAssignVariablesModifier_ctor(Object* apThis)
+BSAssignVariablesModifier* BSAssignVariablesModifier_ctor(BSAssignVariablesModifier* apThis)
 {
 	hkbNode_ctor_hkbNodeType(apThis, 0x7d);
-	apThis->u50 = 1;
+	apThis->m_enable = 1;
 	apThis->pVtable = BSAssignVariablesModifier_vftable;
 	apThis->u58 = 0;
 	apThis->u60 = 0;

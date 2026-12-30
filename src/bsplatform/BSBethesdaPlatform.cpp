@@ -81,7 +81,7 @@ struct CriticalSectionGuard
 
 struct Entry;
 
-struct Registry
+struct BSBethesdaPlatform
 {
     char pad00[0x148];
     std::map<uint64_t, Entry*> entries;   // 0x148
@@ -90,7 +90,7 @@ struct Registry
     Entry* BSPlatform_BSBethesdaPlatform_GetRequest(uint64_t key);
 };
 
-Entry* Registry::BSPlatform_BSBethesdaPlatform_GetRequest(uint64_t key)
+Entry* BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_GetRequest(uint64_t key)
 {
     CriticalSectionGuard guard(lock);
     Entry* result = 0;
@@ -624,14 +624,14 @@ void bnet_impl_Memory_Delete_BNetErrorResult_EmptyStatus_BNetError(PolymorphicOb
 
 // @f4 0x142577760
 namespace ns_bnet_impl_Memory_Delete_BSPlatform_BSTerminatedCallback {
-class RuntimeObjectForRelease {
+class BSTerminatedCallback {
 public:
     virtual void Destroy(bool releaseStorage);
 };
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_BSPlatform_BSTerminatedCallback(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_BSPlatform_BSTerminatedCallback(BSTerminatedCallback* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
@@ -952,16 +952,16 @@ Wrapper* Memory::New<Wrapper, Wrapper>(Wrapper&& arg1)
 
 // @f4 0x142577980
 namespace ns_bnet_impl_Memory_New_BSTerminatedCallback {
-struct Object;
-struct Object2;
+struct BSBethesdaPlatform;
+struct BSTerminatedCallback;
 
-struct Object
+struct BSBethesdaPlatform
 {
     void* __restrict m0; // +0x0
-    Object2* bnet_impl_Memory_New_BSTerminatedCallback() throw();
+    BSTerminatedCallback* bnet_impl_Memory_New_BSTerminatedCallback() throw();
 };
 
-struct Object2
+struct BSTerminatedCallback
 {
     void* volatile m0; // +0x0
     volatile __int64 m8; // +0x8
@@ -977,21 +977,21 @@ struct Object2
     volatile unsigned char m250; // +0x250
     uint8_t pad251[0x1ff];
     void* m450; // +0x450
-    ~Object2() throw() {}
-    __forceinline Object2& operator=(const Object2& rhs_) { m8 = rhs_.m8; m10 = (&rhs_.m10)[0]; m20 = (&rhs_.m20)[0]; m28 = (&rhs_.m28)[0]; m38 = (&rhs_.m38)[0]; m40 = rhs_.m40; m250 = (&rhs_.m250)[0]; m450 = (&rhs_.m450)[0]; memcpy(pad11, (&rhs_.pad11)[0], sizeof(pad11)); memcpy(pad30, (&rhs_.pad30)[0], sizeof(pad30)); memcpy(pad41, rhs_.pad41, sizeof(pad41)); memcpy(pad251, (&rhs_.pad251)[0], sizeof(pad251)); return *this; }
+    ~BSTerminatedCallback() throw() {}
+    __forceinline BSTerminatedCallback& operator=(const BSTerminatedCallback& rhs_) { m8 = rhs_.m8; m10 = (&rhs_.m10)[0]; m20 = (&rhs_.m20)[0]; m28 = (&rhs_.m28)[0]; m38 = (&rhs_.m38)[0]; m40 = rhs_.m40; m250 = (&rhs_.m250)[0]; m450 = (&rhs_.m450)[0]; memcpy(pad11, (&rhs_.pad11)[0], sizeof(pad11)); memcpy(pad30, (&rhs_.pad30)[0], sizeof(pad30)); memcpy(pad41, rhs_.pad41, sizeof(pad41)); memcpy(pad251, (&rhs_.pad251)[0], sizeof(pad251)); return *this; }
 };
 
 extern unsigned char BSPlatform_BSTerminatedCallback_vftable[];
-extern Object2* (*bnet_impl_Memory_s_allocator)(uint32_t);
+extern BSTerminatedCallback* (*bnet_impl_Memory_s_allocator)(uint32_t);
 
-Object2* Object::bnet_impl_Memory_New_BSTerminatedCallback()
+BSTerminatedCallback* BSBethesdaPlatform::bnet_impl_Memory_New_BSTerminatedCallback()
 {
-    union { Object2* result; unsigned char pad_1[12]; };
-    Object& self = *this;
+    union { BSTerminatedCallback* result; unsigned char pad_1[12]; };
+    BSBethesdaPlatform& self = *this;
 
 
     result = bnet_impl_Memory_s_allocator(0x458);
-    Object2* ret_p2;
+    BSTerminatedCallback* ret_p2;
 
     if (0 != result)
       {
@@ -1008,7 +1008,7 @@ Object2* Object::bnet_impl_Memory_New_BSTerminatedCallback()
           (&result->m450)[0] = value2;
           { ret_p2 = result; goto exit_p2; }
       }
-      ret_p2 = (Object2*)(0);
+      ret_p2 = (BSTerminatedCallback*)(0);
     exit_p2:
     return ret_p2;
 }
@@ -2222,13 +2222,13 @@ inline void Buffer::MoveFrom(Buffer* other)
 }
 
 // src: reasoned name
-struct Object {
+struct BNetErrorResult {
     Owner* owner;
     Buffer buffer;
 };
 
 // Moves the other object's owner and buffer into this one, leaving the other empty.
-Object* bnet_BNetErrorResult_ctor_BSBethesdaPlatform(Object* object, Object* other)
+BNetErrorResult* bnet_BNetErrorResult_ctor_BSBethesdaPlatform(BNetErrorResult* object, BNetErrorResult* other)
 {
     object->owner = other->owner;
     object->buffer.MoveFrom(&other->buffer);
@@ -3420,12 +3420,12 @@ void bnet_ServerInfo_dtor(void* apArg1)
 
 // @f4 0x1425799e0
 namespace ns_bnet_ServerInfo_UrlPort_dtor {
-struct Obj {
+struct UrlPort {
     char m_pad_0x0[0x228];
-    unsigned char m_value;
+    unsigned char protocol_m_hasData;
 };
 
-void bnet_ServerInfo_UrlPort_dtor(Obj* self) { if (self->m_value) self->m_value = 0; }
+void bnet_ServerInfo_UrlPort_dtor(UrlPort* self) { if (self->protocol_m_hasData) self->protocol_m_hasData = 0; }
 }   // namespace ns_bnet_ServerInfo_UrlPort_dtor
 
 // @f4 0x142579a00
@@ -3878,12 +3878,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct StorageOwner
+struct BSCoreServicesManager
 {
     void BSPlatform_BSCoreServicesManager_dtor();
 };
 
-StorageOwner* BSPlatform_BSCoreServicesManager_scalar_deleting_dtor(StorageOwner* object, uint32_t deletionFlags)
+BSCoreServicesManager* BSPlatform_BSCoreServicesManager_scalar_deleting_dtor(BSCoreServicesManager* object, uint32_t deletionFlags)
 {
     object->BSPlatform_BSCoreServicesManager_dtor();
     if (deletionFlags & 1)
@@ -4262,13 +4262,13 @@ struct ResultText
     }
 };
 
-struct OperationResult
+struct BNetErrorResult
 {
     uint64_t status;
     ResultText message;
 };
 
-typedef void (*OperationCallback)(uint64_t operationId, const OperationResult& result,
+typedef void (*OperationCallback)(uint64_t operationId, const BNetErrorResult& result,
     void* userData, const uint64_t& requestToken);
 
 struct OnlineOperation
@@ -4276,14 +4276,14 @@ struct OnlineOperation
     const void* dispatch;
     uint64_t operationId;
     bool hasResult;
-    OperationResult result;
+    BNetErrorResult result;
     void* userData;
     struct Request
     {
         uint64_t token;
         OperationCallback callback;
 
-        void Notify(uint64_t id, const OperationResult& result, void* context) const
+        void Notify(uint64_t id, const BNetErrorResult& result, void* context) const
         {
             return callback(id, result, context, token);
         }
@@ -4308,7 +4308,7 @@ void OnlineOperation::bnet_CallbackWrapper_Call_BNetErrorResult()
     void* context = userData;
     if (!hasResult)
     {
-        OperationResult empty;
+        BNetErrorResult empty;
         result.status = 0;
         result.message.Clear();
         empty.status = 0;
@@ -4322,21 +4322,21 @@ void OnlineOperation::bnet_CallbackWrapper_Call_BNetErrorResult()
 // @f4 0x14257a9c0
 namespace ns_BSPlatform_BSTerminatedCallback_Call {
 // The part's setting at +0xa.  src: reasoned name
-struct Part {
+struct BSBethesdaPlatform {
     char unknown000[0xa];
     uint8_t setting;
 };
 
 // An object with an optional part at +0x450.  src: reasoned name
-struct Owner {
+struct BSTerminatedCallback {
     char unknown000[0x450];
-    Part* part;
+    BSBethesdaPlatform* part;
 
     void BSPlatform_BSTerminatedCallback_Call();
 };
 
 // Sets the part's setting to 0, if there is a part.
-void Owner::BSPlatform_BSTerminatedCallback_Call()
+void BSTerminatedCallback::BSPlatform_BSTerminatedCallback_Call()
 {
     if (part)
         part->setting = 0;
@@ -4345,9 +4345,9 @@ void Owner::BSPlatform_BSTerminatedCallback_Call()
 
 // @f4 0x14257a9e0
 namespace ns_BSPlatform_BSAsyncRequestBase_CancelRequest {
-struct Object;
+struct BSAsyncRequestBase;
 
-struct Object
+struct BSAsyncRequestBase
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -4355,7 +4355,7 @@ struct Object
 
 void bnet_AsyncOperationProxy_Cancel(void*);
 
-void BSPlatform_BSAsyncRequestBase_CancelRequest(Object* apArg1)
+void BSPlatform_BSAsyncRequestBase_CancelRequest(BSAsyncRequestBase* apArg1)
 {
     bnet_AsyncOperationProxy_Cancel(&apArg1->m8);
 }
@@ -4636,12 +4636,12 @@ extern "C" {
     extern void* str_empty;
 }
 
-struct BSPlatform_BSBethesdaPlatform_GetLanguageCode_Struct {
+struct BSBethesdaPlatform {
     uint8_t unk00[0x90];
     void* unk90;
 };
 
-extern "C" void* BSPlatform_BSBethesdaPlatform_GetLanguageCode(BSPlatform_BSBethesdaPlatform_GetLanguageCode_Struct* self)
+extern "C" void* BSPlatform_BSBethesdaPlatform_GetLanguageCode(BSBethesdaPlatform* self)
 {
     void* p = self->unk90;
     void* fallback = (void*)&str_empty;

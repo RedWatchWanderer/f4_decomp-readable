@@ -1010,8 +1010,8 @@ struct BSReadWriteLock {
 };
 
 // A value that is -1 until set.  src: reasoned (the first parameter is built by its own constructor)
-struct DefaultFloat {
-    DefaultFloat() : value(-1.0f) {}
+struct NiPoint3 {
+    NiPoint3() : value(-1.0f) {}
     float value;
 };
 // The speeds and rotation rates an actor moves with (-1: the default).  src: PC_PDB_2019 (class name); layout src:
@@ -1024,7 +1024,7 @@ public:
     static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
     static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
     uint32_t padC;
-    DefaultFloat speedWalk;
+    NiPoint3 speedWalk;
     float speedRun, speedSprint, speedSneak, rotateWalk, rotateRun, rotateSprint;
 };
 // An actor's queue of pathing messages, with its lock.  src: PC_PDB_2019 (class name); layout src: reasoned
@@ -3230,17 +3230,17 @@ struct SandBoxTarget {
   int iCachedScore;
 };
 
-struct PathRequest {
-  virtual ~PathRequest();
-  long refs;
+struct BSPathingRequest {
+  virtual ~BSPathingRequest();
+  long uiRefCount;
 };
 struct SandboxFurnitureInfo {
   unsigned handle;
-  PathRequest *request;
+  BSPathingRequest *request;
   char info[0x40];
   ~SandboxFurnitureInfo() {
-    PathRequest *p = request;
-    if (p && !_InterlockedDecrement(&p->refs))
+    BSPathingRequest *p = request;
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
 };
@@ -3432,12 +3432,12 @@ struct UnkArray
     BSTArrayBase base;
 };
 
-struct UnkList
+struct ParameterArray
 {
-    UnkList() { unk18 = false; }
+    ParameterArray() { bPointerMode = false; }
 
-    UnkArray unk00;
-    bool unk18;
+    UnkArray ParametersA;
+    bool bPointerMode;
 };
 
 class BGSProcedureBase
@@ -3454,7 +3454,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList unk08;
+    ParameterArray unk08;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

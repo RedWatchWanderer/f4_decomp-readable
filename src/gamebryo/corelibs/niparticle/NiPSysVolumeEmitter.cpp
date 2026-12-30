@@ -38,24 +38,24 @@ void NiPSysVolumeEmitter_LoadBinary(NiPSysVolumeEmitter* self, NiStream* stream)
 
 // @f4 0x141c7f640
 namespace ns_NiPSysVolumeEmitter_LinkObject {
-struct Object;
+struct NiPSysVolumeEmitter;
 
-struct Object
+struct NiPSysVolumeEmitter
 {
 	char pad00[0x70];
-	unsigned __int64 u70;
+	unsigned __int64 m_pkEmitterObj;
 };
 
 unsigned __int64 NiPSysEmitter_LinkObject();
 unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 
-void NiPSysVolumeEmitter_LinkObject(Object* apThis, unsigned __int64 auiArg1)
+void NiPSysVolumeEmitter_LinkObject(NiPSysVolumeEmitter* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 linkObject = NiPSysEmitter_LinkObject();
 	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(auiArg1);
 	unsigned __int64 v1 = objectFromLinkID;
-	apThis->u70 = v1;
+	apThis->m_pkEmitterObj = v1;
 }
 }   // namespace ns_NiPSysVolumeEmitter_LinkObject
 
@@ -70,10 +70,10 @@ void NiPSysVolumeEmitter_RegisterStreamables(void)
 
 // @f4 0x141c7f690
 namespace ns_NiPSysVolumeEmitter_SaveBinary {
-class Arg1;
-struct Object;
+class NiStream;
+struct NiPSysVolumeEmitter;
 
-class Arg1
+class NiStream
 {
 
 public:
@@ -91,18 +91,18 @@ public:
 	virtual void V11(unsigned __int64);
 };
 
-struct Object
+struct NiPSysVolumeEmitter
 {
 	char pad00[0x70];
-	unsigned __int64 u70;
+	unsigned __int64 m_pkEmitterObj;
 };
 
 void NiPSysEmitter_SaveBinary();
 
-void NiPSysVolumeEmitter_SaveBinary(Object* apThis, Arg1* apArg1)
+void NiPSysVolumeEmitter_SaveBinary(NiPSysVolumeEmitter* apThis, NiStream* apArg1)
 {
 	NiPSysEmitter_SaveBinary();
-	apArg1->V11(apThis->u70);
+	apArg1->V11(apThis->m_pkEmitterObj);
 }
 }   // namespace ns_NiPSysVolumeEmitter_SaveBinary
 
@@ -238,20 +238,20 @@ NiPSysVolumeEmitter::NiPSysVolumeEmitter(const char* name, NiAVObject* object, f
 
 // @f4 0x141c7f930
 namespace ns_NiPSysVolumeEmitter_ctor {
-struct Object
+struct NiPSysVolumeEmitter
 {
 	void** pVtable;
 	char pad08[0x68];
-	unsigned __int64 uiValue;
+	unsigned __int64 m_pkEmitterObj;
 };
 extern void* NiPSysVolumeEmitter_vftable[];
-void NiPSysEmitter_ctor(Object* apThis);
+void NiPSysEmitter_ctor(NiPSysVolumeEmitter* apThis);
 
-Object* NiPSysVolumeEmitter_ctor(Object* apThis)
+NiPSysVolumeEmitter* NiPSysVolumeEmitter_ctor(NiPSysVolumeEmitter* apThis)
 {
 	NiPSysEmitter_ctor(apThis);
 	apThis->pVtable = NiPSysVolumeEmitter_vftable;
-	apThis->uiValue = 0;
+	apThis->m_pkEmitterObj = 0;
 	return apThis;
 }
 }   // namespace ns_NiPSysVolumeEmitter_ctor

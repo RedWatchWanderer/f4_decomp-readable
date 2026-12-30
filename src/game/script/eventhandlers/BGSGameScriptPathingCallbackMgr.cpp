@@ -141,14 +141,14 @@ struct GlobalHolder
 extern GlobalHolder* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // Holder: stored int at +0x00, raw counted pointer at +0x08.
-struct LocalHolder
+struct LatentPathingCallback
 {
-    int value;                    // 0x00
+    int uiStackID;                    // 0x00
     RefObject* ptr;     // 0x08
 };
 
 // Interface passed as arg2; only slot 4 (byte offset 0x20) is reached.
-struct LocalInterface
+struct BSStorage
 {
     virtual void v00();
     virtual void v01();
@@ -158,7 +158,7 @@ struct LocalInterface
 };
 
 // Assigns the global's counted object into self, then asks arg2 for a value.
-bool GameScript_Internal_LatentPathingCallback_Load(LocalHolder* self, LocalInterface* akStorage)
+bool GameScript_Internal_LatentPathingCallback_Load(LatentPathingCallback* self, BSStorage* akStorage)
 {
     RefObject* old = self->ptr;
     RefObject* np = BSTSingletonSDMBase_pinstanceS_GameVM->fieldB0;
@@ -175,7 +175,7 @@ bool GameScript_Internal_LatentPathingCallback_Load(LocalHolder* self, LocalInte
     int out;
     int r = akStorage->v04(4, &out);
     if (r == 0)
-        self->value = out;
+        self->uiStackID = out;
     return r == 0;
 }
 }   // namespace ns_GameScript_Internal_LatentPathingCallback_Load
@@ -628,11 +628,11 @@ void PathingTable::BSTScatterTableBase_ForEachImpl_LatentPathingCallback<GameScr
 
 // @f4 0x1413409e0
 namespace ns_BSTScatterTableKernel_GetAt_LatentPathingCallback {
-struct RefObject
+struct IVirtualMachine
 {
     virtual void Release(int flags) = 0;
 
-    long refCount;
+    long uiRefCount;
 };
 
 struct Node
@@ -641,7 +641,7 @@ struct Node
     uint32_t unk04;
     uint32_t value;
     uint32_t unk0c;
-    RefObject* object;
+    IVirtualMachine* object;
     Node* next;
 };
 
@@ -653,14 +653,14 @@ struct Table
     Node* end;
 };
 
-struct Output
+struct LatentPathingCallback
 {
     uint32_t value;
     uint32_t unk04;
-    RefObject* object;
+    IVirtualMachine* object;
 };
 
-bool BSTScatterTableKernel_GetAt_LatentPathingCallback(Table* table, Node* buckets, uint32_t hash, const uint32_t* key, Output* output)
+bool BSTScatterTableKernel_GetAt_LatentPathingCallback(Table* table, Node* buckets, uint32_t hash, const uint32_t* key, LatentPathingCallback* output)
 {
     Node* found = nullptr;
     if (buckets != nullptr)
@@ -687,14 +687,14 @@ bool BSTScatterTableKernel_GetAt_LatentPathingCallback(Table* table, Node* bucke
     if (result)
     {
         output->value = found->value;
-        RefObject* incoming = found->object;
-        RefObject* previous = (&output->object)[0];
+        IVirtualMachine* incoming = found->object;
+        IVirtualMachine* previous = (&output->object)[0];
         if (incoming != previous)
         {
             if (incoming != nullptr)
-                _InterlockedIncrement(&incoming->refCount);
+                _InterlockedIncrement(&incoming->uiRefCount);
             output->object = incoming;
-            if (previous != nullptr && _InterlockedDecrement(&previous->refCount) == 0)
+            if (previous != nullptr && _InterlockedDecrement(&previous->uiRefCount) == 0)
                 previous->Release(1);
         }
     }
@@ -759,10 +759,10 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
-class RefTarget
+class IVirtualMachine
 {
 public:
-	virtual ~RefTarget() throw();
+	virtual ~IVirtualMachine() throw();
 	volatile long refCount;        // 0x08
 };
 
@@ -770,7 +770,7 @@ struct Entry
 {
 	void* key;                     // 0x00
 	void* data;                    // 0x08
-	RefTarget* value;    // 0x10
+	IVirtualMachine* value;    // 0x10
 	void* next;                    // 0x18: null when the slot is empty
 };
 
@@ -800,7 +800,7 @@ void Table::BSTScatterTableBase_KillTable_LatentPathingCallback(void (*destroyKe
 				if (entry->next)
 				{
 					destroyKey(entry, &entry->data);
-					RefTarget* v = entry->value;
+					IVirtualMachine* v = entry->value;
 					entry->next = 0;
 					if (v && _InterlockedDecrement(&v->refCount) == 0)
 						delete v;
@@ -829,12 +829,12 @@ void Table::BSTScatterTableBase_KillTable_LatentPathingCallback(void (*destroyKe
 
 // @f4 0x141340c20
 namespace ns_BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor {
-struct RefTarget {
-    virtual ~RefTarget() = 0;
+struct IVirtualMachine {
+    virtual ~IVirtualMachine() = 0;
     volatile long refCount;
 };
 struct SmartPtr {
-    RefTarget* ptr;
+    IVirtualMachine* ptr;
     __forceinline SmartPtr(const SmartPtr& o) {
         ptr = o.ptr;
         if (o.ptr) {
@@ -842,8 +842,8 @@ struct SmartPtr {
         }
     }
     __forceinline SmartPtr& operator=(const SmartPtr& o) {
-        RefTarget* np = o.ptr;
-        RefTarget* op = ptr;
+        IVirtualMachine* np = o.ptr;
+        IVirtualMachine* op = ptr;
         if (np != op) {
             if (np) {
                 _InterlockedIncrement(&np->refCount);
@@ -858,12 +858,12 @@ struct SmartPtr {
         return *this;
     }
 };
-struct ScatterVal {
+struct LatentPathingCallback {
     uint32_t id;
     uint32_t pad04;
     SmartPtr cb;
-    __forceinline ScatterVal(const ScatterVal& o) : id(o.id), cb(o.cb) {}
-    __forceinline ScatterVal& operator=(const ScatterVal& o) {
+    __forceinline LatentPathingCallback(const LatentPathingCallback& o) : id(o.id), cb(o.cb) {}
+    __forceinline LatentPathingCallback& operator=(const LatentPathingCallback& o) {
         id = o.id;
         cb = o.cb;
         return *this;
@@ -873,9 +873,9 @@ typedef uint32_t ScatterKey;
 struct ScatterEntry {
     ScatterKey key;
     uint32_t pad04;
-    ScatterVal val;
+    LatentPathingCallback val;
     ScatterEntry* next;
-    __forceinline ScatterEntry(ScatterKey k, const ScatterVal& v, ScatterEntry* n)
+    __forceinline ScatterEntry(ScatterKey k, const LatentPathingCallback& v, ScatterEntry* n)
         : key(k), val(v), next(n) {}
 };
 
@@ -892,10 +892,10 @@ struct ScatterTable {
     ScatterEntry* sentinel;
 
     // src: PC_PDB_2019 0x141340c20
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const LatentPathingCallback& val, void* functor);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key, const LatentPathingCallback& val, void* functor) {
     (void)functor;
     bool inserted = false;
     if (entries) {
@@ -1113,19 +1113,19 @@ void* BSTEventSink<BSPathEvent>::BSTEventSink_BSPathEvent_scalar_deleting_dtor(u
 // @f4 0x141341490
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_LatentPathingCallback {
 struct Object;
-struct Object2;
+struct IVirtualMachine;
 
 struct Object
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    IVirtualMachine* m10; // +0x10
     void* m18; // +0x18
 };
 
-struct Object2
+struct IVirtualMachine
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -1139,8 +1139,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_LatentPathingCallback(Object* ap
     apArg1->m18 = 0;
     if (apArg1->m10 != 0)
     {
-        Object2* value = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
+        IVirtualMachine* value = apArg1->m10;
+        if (_InterlockedDecrement((long*)&apArg1->m10->uiRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -1159,10 +1159,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_LatentPathingCallback(Object* ap
 
 // @f4 0x141341510
 namespace ns_GameScript_PathingCallbackMgr_scalar_deleting_dtor {
-struct Object;
+struct PathingCallbackMgr;
 struct Object2;
 
-struct Object
+struct PathingCallbackMgr
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -1186,7 +1186,7 @@ void* BSTEventSource_BSPathEvent_UnregisterSink(void*, void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* GameScript_PathingCallbackMgr_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* GameScript_PathingCallbackMgr_scalar_deleting_dtor(PathingCallbackMgr* apArg1, int apArg2)
 {
     apArg1->m0 = GameScript_PathingCallbackMgr_vftable;
     if (BSTSingletonSDMBase_pinstanceS_BSPathEventManager != 0)

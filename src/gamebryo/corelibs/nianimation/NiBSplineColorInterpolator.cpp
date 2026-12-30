@@ -12,17 +12,17 @@
 
 // @f4 0x141c36410
 namespace ns_NiBSplineColorInterpolator_CopyMembers {
-struct Object;
+struct NiBSplineColorInterpolator;
 struct Arg1;
 
-struct Object
+struct NiBSplineColorInterpolator
 {
 	char pad00[0x30];
 	unsigned int u30;
 	unsigned int u34;
 	unsigned int u38;
 	unsigned int u3c;
-	unsigned int u40;
+	unsigned int m_kColorACPHandle;
 };
 
 struct Arg1
@@ -37,14 +37,14 @@ struct Arg1
 
 void NiBSplineInterpolator_CopyMembers();
 
-void NiBSplineColorInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiBSplineColorInterpolator_CopyMembers(NiBSplineColorInterpolator* apThis, Arg1* apArg1)
 {
 	NiBSplineInterpolator_CopyMembers();
 	apArg1->u30 = apThis->u30;
 	apArg1->u34 = apThis->u34;
 	apArg1->u38 = apThis->u38;
 	apArg1->u3c = apThis->u3c;
-	unsigned int u402 = apThis->u40;
+	unsigned int u402 = apThis->m_kColorACPHandle;
 	apArg1->u40 = u402;
 }
 }   // namespace ns_NiBSplineColorInterpolator_CopyMembers
@@ -285,7 +285,7 @@ public:
 };
 
 // Four 32-bit values copied as a block.
-struct Rect {
+struct NiColorA {
     float left;
     float right;
     float top;
@@ -293,29 +293,29 @@ struct Rect {
 };
 
 // Stand-in: a cached object at +0x20, a rectangle at +0x30 and an index at +0x40.
-struct LocalStand {
+struct NiBSplineColorInterpolator {
     void* unk00;
     void* unk08;
     void* unk10;
     void* unk18;
-    NiRefObject* object;
-    void* unk28;
-    Rect rect;
-    uint32_t index;
+    NiRefObject* m_spData;
+    void* m_spBasisData;
+    NiColorA m_kColorAValue;
+    uint32_t m_kColorACPHandle;
 
-    void NiBSplineColorInterpolator_SetPoseValue(const Rect& value);
+    void NiBSplineColorInterpolator_SetPoseValue(const NiColorA& value);
 };
 
-void LocalStand::NiBSplineColorInterpolator_SetPoseValue(const Rect& value)
+void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SetPoseValue(const NiColorA& value)
 {
-    rect.left = value.left;
-    rect.right = value.right;
-    rect.top = value.top;
-    rect.bottom = value.bottom;
-    NiRefObject* current = object;
+    m_kColorAValue.left = value.left;
+    m_kColorAValue.right = value.right;
+    m_kColorAValue.top = value.top;
+    m_kColorAValue.bottom = value.bottom;
+    NiRefObject* current = m_spData;
     if (current) {
-        index = 0xFFFF;
-        object = 0;
+        m_kColorACPHandle = 0xFFFF;
+        m_spData = 0;
         if (_InterlockedDecrement(&current->refCount) == 0)
             current->DeleteThis();
     }
@@ -549,7 +549,7 @@ namespace ns_NiPointer_NiBSplineData_Release {
 // NiPointer_NiBSplineData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiBSplineData {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -560,10 +560,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiBSplineData_Release(Inner* a_object);
+    void NiPointer_NiBSplineData_Release(NiBSplineData* a_object);
 };
 
-void Object::NiPointer_NiBSplineData_Release(Inner* a_object)
+void Object::NiPointer_NiBSplineData_Release(NiBSplineData* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();

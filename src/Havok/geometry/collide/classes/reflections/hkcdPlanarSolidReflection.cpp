@@ -193,16 +193,16 @@ hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::~hkArray()
 
 // @f4 0x141de9cc0
 namespace ns_hkcdPlanarSolid_NodeStorage_dtor {
-struct Object;
+struct NodeStorage;
 struct Object2;
 
-struct Object
+struct NodeStorage
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
+    void* m_storage_m_data; // +0x10
+    int m_storage_m_size; // +0x18
+    int m_storage_m_capacityAndFlags; // +0x1c
 };
 
 struct Object2
@@ -218,17 +218,17 @@ extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkcdPlanarSolid_NodeStorage_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hkcdPlanarSolid_NodeStorage_dtor(Object* apArg1)
+void* hkcdPlanarSolid_NodeStorage_dtor(NodeStorage* apArg1)
 {
     apArg1->m0 = hkcdPlanarSolid_NodeStorage_vftable;
-    int value = (&apArg1->m1c)[0];
-    apArg1->m18 = 0;
+    int value = (&apArg1->m_storage_m_capacityAndFlags)[0];
+    apArg1->m_storage_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m10, (value & 0x3fffffff) * 0x1c);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_storage_m_data, (value & 0x3fffffff) * 0x1c);
     }
-    apArg1->m10 = 0;
-    apArg1->m1c = 0x80000000;
+    apArg1->m_storage_m_data = 0;
+    apArg1->m_storage_m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -253,20 +253,20 @@ void hkcdPlanarSolid_NodeStorage_operator_delete(GameObject* object, uint64_t in
 
 // @f4 0x141de9db0
 namespace ns_hkcdPlanarSolid_NodeStorage_scalar_deleting_dtor {
-struct Object;
+struct NodeStorage;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct NodeStorage
 {
     void* m0; // +0x0
     uint8_t pad8[0x2];
     unsigned short ma; // +0xa
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
+    void* m_storage_m_data; // +0x10
+    int m_storage_m_size; // +0x18
+    int m_storage_m_capacityAndFlags; // +0x1c
 };
 
 struct Object2
@@ -297,17 +297,17 @@ extern unsigned char hkcdPlanarSolid_NodeStorage_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
-void* hkcdPlanarSolid_NodeStorage_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* hkcdPlanarSolid_NodeStorage_scalar_deleting_dtor(NodeStorage* apArg1, int apArg2)
 {
     apArg1->m0 = hkcdPlanarSolid_NodeStorage_vftable;
-    int value = (&apArg1->m1c)[0];
-    apArg1->m18 = 0;
+    int value = (&apArg1->m_storage_m_capacityAndFlags)[0];
+    apArg1->m_storage_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m10, (value & 0x3fffffff) * 0x1c);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_storage_m_data, (value & 0x3fffffff) * 0x1c);
     }
-    apArg1->m10 = 0;
-    apArg1->m1c = 0x80000000;
+    apArg1->m_storage_m_data = 0;
+    apArg1->m_storage_m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     if ((apArg2 & 1) != 0)
     {

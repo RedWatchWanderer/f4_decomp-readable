@@ -113,9 +113,9 @@ uint64_t GameScript_TeleportEventHandler_dtor(uint64_t self)
 
 // @f4 0x14146c110
 namespace ns_GameScript_TeleportEventHandler_DropAllRunningData {
-struct Object;
+struct TeleportEventHandler;
 
-struct Object
+struct TeleportEventHandler
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -123,7 +123,7 @@ struct Object
 
 void GameScript_Internal_BroadcastEventManager_DropAllRunningData(void*);
 
-void GameScript_TeleportEventHandler_DropAllRunningData(Object* apArg1)
+void GameScript_TeleportEventHandler_DropAllRunningData(TeleportEventHandler* apArg1)
 {
     GameScript_Internal_BroadcastEventManager_DropAllRunningData(&apArg1->m18);
 }
@@ -131,9 +131,9 @@ void GameScript_TeleportEventHandler_DropAllRunningData(Object* apArg1)
 
 // @f4 0x14146c120
 namespace ns_GameScript_TeleportEventHandler_SaveGame {
-struct Object;
+struct TeleportEventHandler;
 
-struct Object
+struct TeleportEventHandler
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -141,7 +141,7 @@ struct Object
 
 void GameScript_Internal_BroadcastEventManager_SaveGame(void*);
 
-void GameScript_TeleportEventHandler_SaveGame(Object* apArg1)
+void GameScript_TeleportEventHandler_SaveGame(TeleportEventHandler* apArg1)
 {
     GameScript_Internal_BroadcastEventManager_SaveGame(&apArg1->m18);
 }
@@ -149,9 +149,9 @@ void GameScript_TeleportEventHandler_SaveGame(Object* apArg1)
 
 // @f4 0x14146c130
 namespace ns_GameScript_TeleportEventHandler_LoadGame {
-struct Object;
+struct TeleportEventHandler;
 
-struct Object
+struct TeleportEventHandler
 {
 	char pad00[0x10];
 	unsigned __int64 u10;
@@ -161,7 +161,7 @@ struct Object
 extern char str_wait[];
 void GameScript_Internal_BroadcastEventManager_LoadGame(void*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-void GameScript_TeleportEventHandler_LoadGame(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void GameScript_TeleportEventHandler_LoadGame(TeleportEventHandler* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
 	GameScript_Internal_BroadcastEventManager_LoadGame(&apThis->k18, auiArg1, auiArg2, auiArg3, str_wait, apThis->u10);
 }
@@ -169,9 +169,9 @@ void GameScript_TeleportEventHandler_LoadGame(Object* apThis, unsigned __int64 a
 
 // @f4 0x14146c160
 namespace ns_GameScript_TeleportEventHandler_RegisterObjForEvents {
-struct Object;
+struct TeleportEventHandler;
 
-struct Object
+struct TeleportEventHandler
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -179,7 +179,7 @@ struct Object
 
 void GameScript_Internal_BroadcastEventManager_Register(void*);
 
-void GameScript_TeleportEventHandler_RegisterObjForEvents(Object* apArg1)
+void GameScript_TeleportEventHandler_RegisterObjForEvents(TeleportEventHandler* apArg1)
 {
     GameScript_Internal_BroadcastEventManager_Register(&apArg1->m18);
 }
@@ -187,9 +187,9 @@ void GameScript_TeleportEventHandler_RegisterObjForEvents(Object* apArg1)
 
 // @f4 0x14146c170
 namespace ns_GameScript_TeleportEventHandler_UnregisterObjForEvents {
-struct Object;
+struct TeleportEventHandler;
 
-struct Object
+struct TeleportEventHandler
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
@@ -197,7 +197,7 @@ struct Object
 
 void GameScript_Internal_BroadcastEventManager_Unregister(void*);
 
-void GameScript_TeleportEventHandler_UnregisterObjForEvents(Object* apArg1)
+void GameScript_TeleportEventHandler_UnregisterObjForEvents(TeleportEventHandler* apArg1)
 {
     GameScript_Internal_BroadcastEventManager_Unregister(&apArg1->m18);
 }
@@ -444,18 +444,18 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_ctor(CachedErrorM
 // @f4 0x14146c4f0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -503,24 +503,24 @@ CachedErrorMessageImpl_4a19ab8e* CachedErrorMessageImpl_4a19ab8e::ScalarDeleting
 
 // @f4 0x14146c580
 namespace ns_GameScript_TeleportEventHandler_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct TeleportEventHandler;
+struct IVirtualMachine;
 
-struct Object
+struct TeleportEventHandler
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    IVirtualMachine* spVM; // +0x10
     uint8_t pad18[0x8];
     unsigned char m20; // +0x20
     uint8_t pad21[0xf];
     unsigned char m30; // +0x30
 };
 
-struct Object2
+struct IVirtualMachine
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -534,16 +534,16 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-void* GameScript_TeleportEventHandler_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* GameScript_TeleportEventHandler_scalar_deleting_dtor(TeleportEventHandler* apArg1, int apArg2)
 {
     apArg1->m0 = GameScript_TeleportEventHandler_vftable;
     BSTArray_Clear_BSScript_Object(&apArg1->m20, 1);
     BSTArrayBase_dtor(&apArg1->m30);
     BSTArrayHeapAllocator_dtor(&apArg1->m20);
-    if (apArg1->m10 != 0)
+    if (apArg1->spVM != 0)
     {
-        Object2* value4 = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
+        IVirtualMachine* value4 = apArg1->spVM;
+        if (_InterlockedDecrement((long*)&apArg1->spVM->uiRefCount) == 0)
         {
             value4->vf0(1);
         }

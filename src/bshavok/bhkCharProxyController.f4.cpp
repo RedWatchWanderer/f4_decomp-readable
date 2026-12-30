@@ -1154,10 +1154,10 @@ public:
 };
 
 // src: Havok SDK (hknpCharacterProxy contact, 0x40 bytes)
-struct hknpCharacterProxyContact
+struct Contact
 {
     char cData00[0x28];
-    hknpBodyId m_bodyId;   // 0x28
+    hknpBodyId m_bodyB;   // 0x28
     char cData2C[0x40 - 0x2c];
 };
 
@@ -1166,7 +1166,7 @@ class hknpCharacterProxy
 {
 public:
     char cData00[0x10];
-    hknpCharacterProxyContact* m_manifold;   // 0x10
+    Contact* m_manifold;   // 0x10
     int m_manifoldSize;                      // 0x18
 };
 
@@ -1290,7 +1290,7 @@ bool bhkCharProxyController::GetCurrentCollisionsImpl(BSScrapArray<const hknpBod
     {
         for (int i = 0; i < pProxy->m_manifoldSize; ++i)
         {
-            hknpBodyId kBodyId = pProxy->m_manifold[i].m_bodyId;
+            hknpBodyId kBodyId = pProxy->m_manifold[i].m_bodyB;
             const hknpBody* pBody;
             {
                 hknpReadLock kLock(pHavokWorld->m_threadSafetyCheck);

@@ -3883,34 +3883,34 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-class RefCountedObject
+class QueuedReference
 {
 public:
     virtual void Destroy(uint32_t a_flags);
 
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    long refCount;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
+    long iRefCount;
 };
 
 struct ObjectPtr
 {
-    ObjectPtr(RefCountedObject* a_ptr) : ptr(a_ptr)
+    ObjectPtr(QueuedReference* a_ptr) : ptr(a_ptr)
     {
         if (ptr)
-            _InterlockedIncrement(&ptr->refCount);
+            _InterlockedIncrement(&ptr->iRefCount);
     }
     ~ObjectPtr()
     {
-        RefCountedObject* old = ptr;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+        QueuedReference* old = ptr;
+        if (old && _InterlockedDecrement(&old->iRefCount) == 0)
             old->Destroy(1);
     }
 
-    RefCountedObject* ptr;
+    QueuedReference* ptr;
 };
 
 struct StoreFunctor
@@ -3949,7 +3949,7 @@ struct ObjectMap
     void* entries;
 };
 
-struct Handler
+struct ModelLoader
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -3959,10 +3959,10 @@ struct Handler
     BSReadWriteLock lock;
 };
 
-struct Requester
+struct TESObjectREFR
 {
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
@@ -3973,36 +3973,36 @@ struct Requester
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
-    uint64_t unk080;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t unk098;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t pParentCell;
     uint64_t unk0C0;
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
-    uint64_t unk0E0;
+    uint64_t data_pObjectReference;
     uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
-    uint16_t unk108;
-    uint8_t state;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList;
+    uint16_t usRefScale;
+    uint8_t eModelState;
 };
 
 extern void* pIOManager_2;
 
-void IOManager_CancelTask(void* a_manager, RefCountedObject* a_object, uint32_t a_flags);
+void IOManager_CancelTask(void* a_manager, QueuedReference* a_object, uint32_t a_flags);
 
-void ModelLoader_CancelReferenceHelper(Handler* a_this, Requester* a_requester, const uint32_t* a_key, RefCountedObject* a_object)
+void ModelLoader_CancelReferenceHelper(ModelLoader* a_this, TESObjectREFR* a_requester, const uint32_t* a_key, QueuedReference* a_object)
 {
     ObjectPtr object(a_object);
     bool moved = false;
@@ -4018,7 +4018,7 @@ void ModelLoader_CancelReferenceHelper(Handler* a_this, Requester* a_requester, 
     if (moved) {
         IOManager_CancelTask(pIOManager_2, object.ptr, 0);
         if (a_requester)
-            a_requester->state = 3;
+            a_requester->eModelState = 3;
     }
 }
 }   // namespace ns_ModelLoader_CancelReferenceHelper
@@ -5008,17 +5008,17 @@ struct ActorRuntimeData {
 };
 
 
-struct RaceData {
+struct TESRace {
     char pad00[0x1a0];
-    uint32_t uiFlags;
-    bool QHeadFlag() const { return (uiFlags >> 1) & 1; }
+    uint32_t Data_iFlags;
+    bool QHeadFlag() const { return (Data_iFlags >> 1) & 1; }
 };
 
 class TESNPC {
 public:
     void InitParts(TESObjectREFR* apRef, const BSTSmartPointer<BipedAnim>& arBiped, bool abUpdate);
     char pad00[0x1b8];
-    RaceData* pRace;
+    TESRace* pRace;
 };
 
 class ModelLoader {
@@ -6280,18 +6280,18 @@ struct LockScope {
     void* held;
 };
 
-struct Node {
+struct ExtraDataList {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t lock;
+    uint64_t ExtraData_pHead;
+    uint64_t ExtraData_ppTail;
+    uint64_t ExtraData_pFlags;
+    uint64_t ExtraRWLock;
 };
 
-void ExtraDataList_ClearFurnitureEntryData(Node* self)
+void ExtraDataList_ClearFurnitureEntryData(ExtraDataList* self)
 {
-    LockScope scope(&self->lock);
-    BaseExtraList_RemoveExtra_uchar(&self->unk08, 0xd4);
+    LockScope scope(&self->ExtraRWLock);
+    BaseExtraList_RemoveExtra_uchar(&self->ExtraData_pHead, 0xd4);
 }
 }   // namespace ns_ExtraDataList_ClearFurnitureEntryData
 
@@ -6319,7 +6319,7 @@ struct SpinWait
     }
 };
 
-struct SimpleLock
+struct BSNonReentrantSpinLock
 {
     uint32_t value;
 
@@ -6341,9 +6341,9 @@ struct SimpleLock
 
 struct SimpleLocker
 {
-    SimpleLock* lock;
+    BSNonReentrantSpinLock* lock;
 
-    SimpleLocker(SimpleLock* target) : lock(target) { lock->Lock(); }
+    SimpleLocker(BSNonReentrantSpinLock* target) : lock(target) { lock->Lock(); }
     ~SimpleLocker()
     {
         if (lock) {
@@ -6400,7 +6400,7 @@ struct Manager
     Task* pending[4][kTableSize]; // 10000
     RingQueue queue;              // 50000
     Task* unk60180[0x6050];       // 60180
-    SimpleLock lock;                        // 90400
+    BSNonReentrantSpinLock lock;                        // 90400
     uint32_t unk90404;                      // 90404
     void* unk90408[0x12];                   // 90408
     Task* removed;                // 90498

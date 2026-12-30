@@ -26,50 +26,50 @@ struct MovementArbitrator {
 struct MovementArbitrationAverageFloat : MovementArbitrator { virtual ~MovementArbitrationAverageFloat(); };
 struct MovementArbitrationMaxWeightPoint : MovementArbitrator { virtual ~MovementArbitrationMaxWeightPoint(); };
 struct MovementArbitrationMaxWeightParameters : MovementArbitrator { virtual ~MovementArbitrationMaxWeightParameters(); };
-struct IdleResult {
-    virtual ~IdleResult();
+struct IMovementPlayIdleResult {
+    virtual ~IMovementPlayIdleResult();
     virtual void release() = 0;
     virtual void retain() = 0;
 };
-struct NullMovementSelectIdleResult : IdleResult {
+struct NullMovementSelectIdleResult : IMovementPlayIdleResult {
     virtual ~NullMovementSelectIdleResult();
     virtual void release();
     virtual void retain();
 };
-struct MovementState { long references; };
-struct MovementDefaults {
-    MovementArbitrator* primary;
-    MovementArbitrator* average;
-    MovementArbitrator* point;
-    MovementArbitrator* parameters;
-    MovementArbitrator* secondary;
-    IdleResult* idle;
-    MovementState* state;
+struct BSPathingSolution { long references; };
+struct MovementManager {
+    MovementArbitrator* spVectorAdd;
+    MovementArbitrator* spFloatAverage;
+    MovementArbitrator* spVectorMaxWeight;
+    MovementArbitrator* spParametersMaxWeight;
+    MovementArbitrator* spMovementBlockedMessage;
+    IMovementPlayIdleResult* spNullPlayIdleResult;
+    BSPathingSolution* spEmptySolution;
 };
-extern MovementDefaults* BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS;
+extern MovementManager* BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS;
 extern MovementArbitrator* MovementArbitrationVectorAdd_ctor(void*);
 extern MovementArbitrator* MovementMessageBlocked_ctor(void*);
-extern MovementState* BSPathingSolution_ctor(void*);
+extern BSPathingSolution* BSPathingSolution_ctor(void*);
 inline void retainArbitrator(MovementArbitrator*& slot,MovementArbitrator* value) {
     slot=value;
     if(value) _InterlockedIncrement(&value->references);
 }
 
-MovementDefaults* MovementManager_ctor(MovementDefaults* defaults) {
+MovementManager* MovementManager_ctor(MovementManager* defaults) {
     BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS=defaults;
     void* block=movementStorage(16);
-    retainArbitrator(defaults->primary,block ? MovementArbitrationVectorAdd_ctor(block) : 0);
-    retainArbitrator(defaults->average,new(movementStorage(sizeof(MovementArbitrationAverageFloat))) MovementArbitrationAverageFloat);
-    retainArbitrator(defaults->point,new(movementStorage(sizeof(MovementArbitrationMaxWeightPoint))) MovementArbitrationMaxWeightPoint);
-    retainArbitrator(defaults->parameters,new(movementStorage(sizeof(MovementArbitrationMaxWeightParameters))) MovementArbitrationMaxWeightParameters);
+    retainArbitrator(defaults->spVectorAdd,block ? MovementArbitrationVectorAdd_ctor(block) : 0);
+    retainArbitrator(defaults->spFloatAverage,new(movementStorage(sizeof(MovementArbitrationAverageFloat))) MovementArbitrationAverageFloat);
+    retainArbitrator(defaults->spVectorMaxWeight,new(movementStorage(sizeof(MovementArbitrationMaxWeightPoint))) MovementArbitrationMaxWeightPoint);
+    retainArbitrator(defaults->spParametersMaxWeight,new(movementStorage(sizeof(MovementArbitrationMaxWeightParameters))) MovementArbitrationMaxWeightParameters);
     block=movementStorage(16);
-    retainArbitrator(defaults->secondary,block ? MovementMessageBlocked_ctor(block) : 0);
-    IdleResult* result=new(movementStorage(sizeof(NullMovementSelectIdleResult))) NullMovementSelectIdleResult;
-    defaults->idle=result;
+    retainArbitrator(defaults->spMovementBlockedMessage,block ? MovementMessageBlocked_ctor(block) : 0);
+    IMovementPlayIdleResult* result=new(movementStorage(sizeof(NullMovementSelectIdleResult))) NullMovementSelectIdleResult;
+    defaults->spNullPlayIdleResult=result;
     if(result) result->retain();
     block=movementStorage(176);
-    MovementState* state=block ? BSPathingSolution_ctor(block) : 0;
-    defaults->state=state;
+    BSPathingSolution* state=block ? BSPathingSolution_ctor(block) : 0;
+    defaults->spEmptySolution=state;
     if(state) _InterlockedIncrement(&state->references);
     return defaults;
 }
@@ -77,32 +77,32 @@ MovementDefaults* MovementManager_ctor(MovementDefaults* defaults) {
 
 // @f4 0x1425187d0
 namespace ns_MovementManager_dtor {
-struct Object;
-struct Type1_30;
-class Type2_28;
-class Type3_20;
-class Type4_18;
-class Type5_10;
-class Type6_8;
-class Type7_0;
+struct MovementManager;
+struct BSPathingSolution;
+class IMovementPlayIdleResult;
+class MovementMessageBlocked;
+class MovementArbitrationMaxWeightParameters;
+class MovementArbitrationMaxWeightPoint;
+class MovementArbitrationAverageFloat;
+class MovementArbitrationVectorAdd;
 
-struct Object
+struct MovementManager
 {
-	Type7_0* p0;
-	Type6_8* p8;
-	Type5_10* p10;
-	Type4_18* p18;
-	Type3_20* p20;
-	Type2_28* p28;
-	Type1_30* p30;
+	MovementArbitrationVectorAdd* spVectorAdd;
+	MovementArbitrationAverageFloat* spFloatAverage;
+	MovementArbitrationMaxWeightPoint* spVectorMaxWeight;
+	MovementArbitrationMaxWeightParameters* spParametersMaxWeight;
+	MovementMessageBlocked* spMovementBlockedMessage;
+	IMovementPlayIdleResult* spNullPlayIdleResult;
+	BSPathingSolution* spEmptySolution;
 };
 
-struct Type1_30
+struct BSPathingSolution
 {
 	volatile long u0;
 };
 
-class Type2_28
+class IMovementPlayIdleResult
 {
 
 public:
@@ -112,7 +112,7 @@ public:
 	virtual unsigned int V3();
 };
 
-class Type3_20
+class MovementMessageBlocked
 {
 
 public:
@@ -120,7 +120,7 @@ public:
 	volatile long u8;
 };
 
-class Type4_18
+class MovementArbitrationMaxWeightParameters
 {
 
 public:
@@ -128,7 +128,7 @@ public:
 	volatile long u8;
 };
 
-class Type5_10
+class MovementArbitrationMaxWeightPoint
 {
 
 public:
@@ -136,7 +136,7 @@ public:
 	volatile long u8;
 };
 
-class Type6_8
+class MovementArbitrationAverageFloat
 {
 
 public:
@@ -144,7 +144,7 @@ public:
 	volatile long u8;
 };
 
-class Type7_0
+class MovementArbitrationVectorAdd
 {
 
 public:
@@ -155,12 +155,12 @@ public:
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS;
-void BSPathingSolution_dtor(Type1_30*);
+void BSPathingSolution_dtor(BSPathingSolution*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void MovementManager_dtor(Object* apThis)
+void MovementManager_dtor(MovementManager* apThis)
 {
-	Type1_30* p302 = apThis->p30;
+	BSPathingSolution* p302 = apThis->spEmptySolution;
 	if (p302)
 	{
 	if (!_InterlockedDecrement(&p302->u0))
@@ -173,7 +173,7 @@ void MovementManager_dtor(Object* apThis)
 	MemoryManager_Instance_cbuffer.Deallocate(p302, false);
 	}
 	}
-	Type2_28* p282 = apThis->p28;
+	IMovementPlayIdleResult* p282 = apThis->spNullPlayIdleResult;
 	if (p282)
 	{
 	unsigned int r3 = p282->V3();
@@ -182,7 +182,7 @@ void MovementManager_dtor(Object* apThis)
 	p282->V0(1);
 	}
 	}
-	Type3_20* p202 = apThis->p20;
+	MovementMessageBlocked* p202 = apThis->spMovementBlockedMessage;
 	if (p202)
 	{
 	if (!_InterlockedDecrement(&p202->u8))
@@ -190,7 +190,7 @@ void MovementManager_dtor(Object* apThis)
 	p202->V0(1);
 	}
 	}
-	Type4_18* p182 = apThis->p18;
+	MovementArbitrationMaxWeightParameters* p182 = apThis->spParametersMaxWeight;
 	if (p182)
 	{
 	if (!_InterlockedDecrement(&p182->u8))
@@ -198,7 +198,7 @@ void MovementManager_dtor(Object* apThis)
 	p182->V0(1);
 	}
 	}
-	Type5_10* p102 = apThis->p10;
+	MovementArbitrationMaxWeightPoint* p102 = apThis->spVectorMaxWeight;
 	if (p102)
 	{
 	if (!_InterlockedDecrement(&p102->u8))
@@ -206,7 +206,7 @@ void MovementManager_dtor(Object* apThis)
 	p102->V0(1);
 	}
 	}
-	Type6_8* v5 = apThis->p8;
+	MovementArbitrationAverageFloat* v5 = apThis->spFloatAverage;
 	if (v5)
 	{
 	if (!_InterlockedDecrement(&v5->u8))
@@ -214,7 +214,7 @@ void MovementManager_dtor(Object* apThis)
 	v5->V0(1);
 	}
 	}
-	Type7_0* v6 = apThis->p0;
+	MovementArbitrationVectorAdd* v6 = apThis->spVectorAdd;
 	if (v6)
 	{
 	if (!_InterlockedDecrement(&v6->u8))
@@ -454,7 +454,7 @@ void* MovementArbitrationAverageFloat_scalar_deleting_dtor(void** self, uint32_t
 
 // @f4 0x142518ea0
 namespace ns_MovementArbitrationMaxWeightParameters_scalar_deleting_dtor {
-struct MovementArbitrationMaxWeightParameters_scalar_deleting_dtor_Object {
+struct MovementArbitrationMaxWeightParameters {
     void** vtable;
 };
 
@@ -466,7 +466,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Scalar deleting destructor: resets the vtable to the base scheme and releases the object on request.
-MovementArbitrationMaxWeightParameters_scalar_deleting_dtor_Object* MovementArbitrationMaxWeightParameters_scalar_deleting_dtor(MovementArbitrationMaxWeightParameters_scalar_deleting_dtor_Object* object, uint32_t flags)
+MovementArbitrationMaxWeightParameters* MovementArbitrationMaxWeightParameters_scalar_deleting_dtor(MovementArbitrationMaxWeightParameters* object, uint32_t flags)
 {
     object->vtable = MovementArbitrationScheme_vftable;
     if (flags & 1) {
@@ -579,7 +579,7 @@ struct Sample
     float z;
 };
 
-struct Vec3
+struct NiPoint3
 {
     float x;
     float y;
@@ -593,11 +593,11 @@ public:
     virtual bool First(Sample* out);
     virtual bool Next(Sample* out);
 
-    bool MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(Vec3* best);
+    bool MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(NiPoint3* best);
 };
 
 // Finds the sample with the largest weight; returns whether that weight is positive.
-bool Iter::MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(Vec3* best)
+bool Iter::MovementArbitrationMaxWeight_NiPoint3_DoArbitrate(NiPoint3* best)
 {
     Sample s;
     s.weight = 0.0f;
@@ -630,80 +630,80 @@ void NullMovementSelectIdleResult_OnPlayIdleResult(NullMovementSelectIdleResult*
 
 // @f4 0x142519350
 namespace ns_BSTSmartPointerIntrusiveRefCount_MovementArbitrationAverageFloat_Release {
-struct RefCounted
+struct MovementArbitrationAverageFloat
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_MovementArbitrationAverageFloat_Release(RefCounted* apObject)
+void BSTSmartPointerIntrusiveRefCount_MovementArbitrationAverageFloat_Release(MovementArbitrationAverageFloat* apObject)
 {
-	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_MovementArbitrationAverageFloat_Release
 
 // @f4 0x142519370
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightParameters {
-struct RefCounted
+struct MovementArbitrationMaxWeightParameters
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightParameters(RefCounted* apObject)
+void BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightParameters(MovementArbitrationMaxWeightParameters* apObject)
 {
-	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightParameters
 
 // @f4 0x142519390
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightPoint {
-struct RefCounted
+struct MovementArbitrationMaxWeightPoint
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightPoint(RefCounted* apObject)
+void BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightPoint(MovementArbitrationMaxWeightPoint* apObject)
 {
-	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_MovementArbitrationMaxWeightPoint
 
 // @f4 0x1425193b0
 namespace ns_BSTSmartPointerIntrusiveRefCount_MovementArbitrationVectorAdd_Release {
-struct RefCounted
+struct MovementArbitrationVectorAdd
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_MovementArbitrationVectorAdd_Release(RefCounted* apObject)
+void BSTSmartPointerIntrusiveRefCount_MovementArbitrationVectorAdd_Release(MovementArbitrationVectorAdd* apObject)
 {
-	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_MovementArbitrationVectorAdd_Release
 
 // @f4 0x1425193d0
 namespace ns_BSTSmartPointerIntrusiveRefCount_MovementMessageBlocked_Release {
-struct RefCounted
+struct MovementMessageBlocked
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_MovementMessageBlocked_Release(RefCounted* apObject)
+void BSTSmartPointerIntrusiveRefCount_MovementMessageBlocked_Release(MovementMessageBlocked* apObject)
 {
-	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_MovementMessageBlocked_Release

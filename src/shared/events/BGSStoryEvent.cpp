@@ -50,11 +50,11 @@ struct Base {
   uint32_t second;
 };
 
-struct Record : Base {
+struct BGSStoryEvent : Base {
   uint8_t data[0x30];
 };
 
-Record *BGSStoryEvent_ctor_2(Record *output, const Record *input) {
+BGSStoryEvent *BGSStoryEvent_ctor_2(BGSStoryEvent *output, const BGSStoryEvent *input) {
   output->first = input->first;
   output->second =
       input->second;
@@ -88,13 +88,13 @@ uint64_t BGSStoryEvent_QRef(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 // @f4 0x1407ec6f0
 namespace ns_BGSStoryEvent_QForm {
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
-struct PointerTable
+struct BGSStoryEvent
 {
     uint64_t header;     // +0x00
     void*    entries[1]; // +0x08
 };
 
-void* BGSStoryEvent_QForm(PointerTable* table, uint32_t index)
+void* BGSStoryEvent_QForm(BGSStoryEvent* table, uint32_t index)
 {
     return table->entries[index];
 }
@@ -103,13 +103,13 @@ void* BGSStoryEvent_QForm(PointerTable* table, uint32_t index)
 // @f4 0x1407ec700
 namespace ns_BGSStoryEvent_QLocation {
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
-struct PointerTable
+struct BGSStoryEvent
 {
     uint64_t header;     // +0x00
     void*    entries[1]; // +0x08
 };
 
-void* BGSStoryEvent_QLocation(PointerTable* table, uint32_t index)
+void* BGSStoryEvent_QLocation(BGSStoryEvent* table, uint32_t index)
 {
     return table->entries[index];
 }
@@ -117,27 +117,27 @@ void* BGSStoryEvent_QLocation(PointerTable* table, uint32_t index)
 
 // @f4 0x1407ec710
 namespace ns_BGSStoryEvent_QValue {
-struct Record
+struct BGSStoryEvent
 {
-    unsigned int value;
-    unsigned int unk04;
+    unsigned int uiID;
+    unsigned int uiIndex;
 };
-unsigned int BGSStoryEvent_QValue(const Record* values, unsigned int index)
+unsigned int BGSStoryEvent_QValue(const BGSStoryEvent* values, unsigned int index)
 {
-    return values[static_cast<unsigned __int64>(index) + 1].value;
+    return values[static_cast<unsigned __int64>(index) + 1].uiID;
 }
 }   // namespace ns_BGSStoryEvent_QValue
 
 // @f4 0x1407ec720
 namespace ns_BGSStoryEvent_QKeyword {
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
-struct PointerTable
+struct BGSStoryEvent
 {
     uint64_t header;     // +0x00
     void*    entries[1]; // +0x08
 };
 
-void* BGSStoryEvent_QKeyword(PointerTable* table, uint32_t index)
+void* BGSStoryEvent_QKeyword(BGSStoryEvent* table, uint32_t index)
 {
     return table->entries[index];
 }
@@ -146,13 +146,13 @@ void* BGSStoryEvent_QKeyword(PointerTable* table, uint32_t index)
 // @f4 0x1407ec730
 namespace ns_BGSStoryEvent_QBaseForm {
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
-struct PointerTable
+struct BGSStoryEvent
 {
     uint64_t header;     // +0x00
     void*    entries[1]; // +0x08
 };
 
-void* BGSStoryEvent_QBaseForm(PointerTable* table, uint32_t index)
+void* BGSStoryEvent_QBaseForm(BGSStoryEvent* table, uint32_t index)
 {
     return table->entries[index];
 }
@@ -567,9 +567,9 @@ namespace ns_BGSStoryEvent_CheckMemberType {
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(void* self);
 extern "C" void* BGSStoryEventManager_GetEventMemberArray(void* self, uint32_t index);
 
-struct Cls {
-    uint32_t unk00;
-    uint32_t unk04;
+struct BGSStoryEvent {
+    uint32_t uiID;
+    uint32_t uiIndex;
 };
 
 struct Entry {
@@ -584,10 +584,10 @@ struct Table {
     uint32_t unk14;
 };
 
-extern "C" bool BGSStoryEvent_CheckMemberType(Cls* self, uint32_t index, uint32_t value)
+extern "C" bool BGSStoryEvent_CheckMemberType(BGSStoryEvent* self, uint32_t index, uint32_t value)
 {
     void* rax = BSTSingletonImplicit_BGSStoryEventManager_QInstance(self);
-    Table* table = static_cast<Table*>(BGSStoryEventManager_GetEventMemberArray(rax, self->unk04));
+    Table* table = static_cast<Table*>(BGSStoryEventManager_GetEventMemberArray(rax, self->uiIndex));
     if (table == nullptr || table->count < index) {
         return false;
     }

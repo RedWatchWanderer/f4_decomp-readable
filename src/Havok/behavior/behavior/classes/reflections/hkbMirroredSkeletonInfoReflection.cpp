@@ -51,16 +51,16 @@ void* getVtablehkbMirroredSkeletonInfo()
 
 // @f4 0x1419b5dd0
 namespace ns_hkbMirroredSkeletonInfo_ctor {
-struct Object;
+struct hkbMirroredSkeletonInfo;
 
-struct Object
+struct hkbMirroredSkeletonInfo
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbMirroredSkeletonInfo_vftable[];
 
-Object* hkbMirroredSkeletonInfo_ctor(Object* apArg1)
+hkbMirroredSkeletonInfo* hkbMirroredSkeletonInfo_ctor(hkbMirroredSkeletonInfo* apArg1)
 {
     apArg1->m0 = hkbMirroredSkeletonInfo_vftable;
     return apArg1;
@@ -69,19 +69,19 @@ Object* hkbMirroredSkeletonInfo_ctor(Object* apArg1)
 
 // @f4 0x1419b5de0
 namespace ns_hkbMirroredSkeletonInfo_dtor {
-struct Object;
+struct hkbMirroredSkeletonInfo;
 struct Object2;
 
-struct Object
+struct hkbMirroredSkeletonInfo
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
-    int m28; // +0x28
-    int m2c; // +0x2c
-    void* m30; // +0x30
-    int m38; // +0x38
-    int m3c; // +0x3c
+    void* m_bonePairMap_m_data; // +0x20
+    int m_bonePairMap_m_size; // +0x28
+    int m_bonePairMap_m_capacityAndFlags; // +0x2c
+    void* m_partitionPairMap_m_data; // +0x30
+    int m_partitionPairMap_m_size; // +0x38
+    int m_partitionPairMap_m_capacityAndFlags; // +0x3c
 };
 
 struct Object2
@@ -96,24 +96,24 @@ struct Object2
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hkbMirroredSkeletonInfo_dtor(Object* apArg1)
+void* hkbMirroredSkeletonInfo_dtor(hkbMirroredSkeletonInfo* apArg1)
 {
-    int value = apArg1->m3c;
-    apArg1->m38 = 0;
+    int value = apArg1->m_partitionPairMap_m_capacityAndFlags;
+    apArg1->m_partitionPairMap_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m30, (value & 0x3fffffff) + (value & 0x3fffffff));
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_partitionPairMap_m_data, (value & 0x3fffffff) + (value & 0x3fffffff));
     }
-    apArg1->m30 = 0;
-    apArg1->m3c = 0x80000000;
-    int value2 = (&apArg1->m2c)[0];
-    apArg1->m28 = 0;
+    apArg1->m_partitionPairMap_m_data = 0;
+    apArg1->m_partitionPairMap_m_capacityAndFlags = 0x80000000;
+    int value2 = (&apArg1->m_bonePairMap_m_capacityAndFlags)[0];
+    apArg1->m_bonePairMap_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m20, (value2 & 0x3fffffff) + (value2 & 0x3fffffff));
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_bonePairMap_m_data, (value2 & 0x3fffffff) + (value2 & 0x3fffffff));
     }
-    apArg1->m20 = 0;
-    (&apArg1->m2c)[0] = 0x80000000;
+    apArg1->m_bonePairMap_m_data = 0;
+    (&apArg1->m_bonePairMap_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

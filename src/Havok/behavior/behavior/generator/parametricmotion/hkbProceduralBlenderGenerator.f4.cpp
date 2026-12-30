@@ -9,40 +9,40 @@ extern hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
 
 class hkbNode;
-class StringBuf;
-extern StringBuf &hkStringBuf_appendJoin(StringBuf *self, const char *s0, const char *s1, const char *s2, const char *s3,
+class hkStringBuf;
+extern hkStringBuf &hkStringBuf_appendJoin(hkStringBuf *self, const char *s0, const char *s1, const char *s2, const char *s3,
                                 const char *s4, const char *s5);
 extern void *hkStringPtr_operator_assign_char(void *self, const char *string);
 
-class StringBuf {
+class hkStringBuf {
 public:
-  StringBuf() {
+  hkStringBuf() {
     m_data = m_inplace;
-    m_capacityAndFlags = 0x80000080;
-    m_size = 1;
+    m_string_m_capacityAndFlags = 0x80000080;
+    m_string_m_size = 1;
     m_inplace[0] = 0;
   }
-  ~StringBuf() {
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-      getTempAllocator().bufFree(m_data, m_capacityAndFlags & 0x3fffffff);
+  ~hkStringBuf() {
+    m_string_m_size = 0;
+    if (m_string_m_capacityAndFlags >= 0) {
+      getTempAllocator().bufFree(m_data, m_string_m_capacityAndFlags & 0x3fffffff);
     }
   }
-  StringBuf &appendJoin(const char *s0, const char *s1 = 0, const char *s2 = 0, const char *s3 = 0,
+  hkStringBuf &appendJoin(const char *s0, const char *s1 = 0, const char *s2 = 0, const char *s3 = 0,
                         const char *s4 = 0, const char *s5 = 0) {
     return hkStringBuf_appendJoin(this, s0, s1, s2, s3, s4, s5);
   }
   const char *cString() const { return m_data; }
   char *m_data;
-  int m_size;
-  int m_capacityAndFlags;
+  int m_string_m_size;
+  int m_string_m_capacityAndFlags;
   char m_inplace[128];
 };
 
-struct StrPtr {
+struct hkStringPtr {
   hkUlong m_stringAndFlag;
   const char *cString() const { return reinterpret_cast<const char *>(m_stringAndFlag & ~1ull); }
-  StrPtr &operator=(const char *string) {
+  hkStringPtr &operator=(const char *string) {
     hkStringPtr_operator_assign_char(this, string);
     return *this;
   }
@@ -97,7 +97,7 @@ public:
   virtual void v28();
   virtual void v29();
   char m_pad[0x28];
-  StrPtr m_name;
+  hkStringPtr m_name;
   hkUint16 m_id;
   char m_pad2[0x88 - 0x42];
 };
@@ -155,7 +155,7 @@ void hkbProceduralBlenderGenerator::createBlender(const hkbContext &context) {
   m_blender->m_id = context.getRootBehavior()->getDynamicChildNodeId(this);
   m_blender->m_flags |= hkbBlenderGenerator::FLAG_SYNC;
   m_blender->m_flags |= hkbBlenderGenerator::FLAG_BLEND_MOTION_OF_ADDITIVE_ANIMATIONS;
-  StringBuf blenderName;
+  hkStringBuf blenderName;
   blenderName.appendJoin(m_name.cString(), " Blender");
   m_blender->m_name = blenderName.cString();
   const int numGenerators = getNumGenerators();

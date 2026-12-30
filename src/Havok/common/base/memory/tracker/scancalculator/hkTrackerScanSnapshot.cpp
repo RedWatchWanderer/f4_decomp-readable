@@ -151,7 +151,7 @@ struct hkArray
     }
 };
 
-struct Object
+struct hkTrackerScanSnapshot
 {
     uint8_t pad0[0x10];
     hkArray m10;
@@ -165,7 +165,7 @@ struct Object
     void hkTrackerScanSnapshot_clear();
 };
 
-void Object::hkTrackerScanSnapshot_clear()
+void hkTrackerScanSnapshot::hkTrackerScanSnapshot_clear()
 {
     hkFreeList_freeAll(&ma0);
     m90.clearAndDeallocate();
@@ -245,7 +245,7 @@ void hkTrackerScanSnapshot::findBlocksByType(const char* name, hkArray<Block*>& 
 
 // @f4 0x141aba380
 namespace ns_hkTrackerScanSnapshot_getTraceText {
-struct LookupTable {
+struct hkTrackerScanSnapshot {
     char unk00[0x118];
     void* table;
     char unk120[0x8];
@@ -254,7 +254,7 @@ struct LookupTable {
 
 int hkMapBase_getWithDefault_uint64(void* container, const char* key, uint64_t length);
 
-uint8_t* hkTrackerScanSnapshot_getTraceText(LookupTable* table, const char* key)
+uint8_t* hkTrackerScanSnapshot_getTraceText(hkTrackerScanSnapshot* table, const char* key)
 {
     int index = hkMapBase_getWithDefault_uint64(&table->table, key, (uint64_t)-1);
     if (index >= 0)
@@ -305,23 +305,23 @@ void hkTrackerScanSnapshot::setTraceText( hkUlong addr, const char* text )
 
 // @f4 0x141aba4a0
 namespace ns_hkTrackerScanSnapshot_getMemorySystemStatistics {
-struct Object;
+struct hkTrackerScanSnapshot;
 
-struct Object
+struct hkTrackerScanSnapshot
 {
     uint8_t pad0[0x148];
-    void* m148; // +0x148
-    int m150; // +0x150
+    void* m_memSysStatistics_m_data; // +0x148
+    int m_memSysStatistics_m_size; // +0x150
 };
 
 
-void* hkTrackerScanSnapshot_getMemorySystemStatistics(Object* apArg1)
+void* hkTrackerScanSnapshot_getMemorySystemStatistics(hkTrackerScanSnapshot* apArg1)
 {
-    if (apArg1->m150 == 0)
+    if (apArg1->m_memSysStatistics_m_size == 0)
     {
         return 0;
     }
-    return apArg1->m148;
+    return apArg1->m_memSysStatistics_m_data;
 }
 }   // namespace ns_hkTrackerScanSnapshot_getMemorySystemStatistics
 
@@ -351,12 +351,12 @@ static inline void HkAddReference(void* p)
     }
 }
 
-struct MemorySnapshot
+struct hkMemorySnapshot
 {
     uint64_t data[12];
 };
 
-struct FreeList
+struct hkFreeList
 {
     uint64_t data[14];
 };
@@ -368,25 +368,25 @@ struct PointerMap
     int m_hashMod;
 };
 
-struct TrackerSnapshot
+struct hkTrackerSnapshot
 {
     uint64_t m0[3];
-    MemorySnapshot m_rawSnapshot;
-    const char* m_memSysStatistics;
-    int m_numPasses;
+    hkMemorySnapshot m_rawSnapshot;
+    const char* m_memSysStatistics_m_data;
+    int m_memSysStatistics_m_size;
 };
 
-struct TrackerLayoutCalculator : public hkReferencedObject
+struct hkTrackerLayoutCalculator : public hkReferencedObject
 {
 };
 
-struct TrackerScanSnapshot : public hkReferencedObject
+struct hkTrackerScanSnapshot : public hkReferencedObject
 {
     hkArray<void*, hkContainerHeapAllocator> m_blocks;
     PointerMap m_blockMap;
-    MemorySnapshot m_rawSnapshot;
+    hkMemorySnapshot m_rawSnapshot;
     hkArray<void*, hkContainerHeapAllocator> m_references;
-    FreeList m_blockFreeList;
+    hkFreeList m_blockFreeList;
     void* m_layoutCalc;
     PointerMap m_traceMap;
     hkArray<char, hkContainerHeapAllocator> m_traceText;
@@ -394,7 +394,7 @@ struct TrackerScanSnapshot : public hkReferencedObject
     hkArray<char, hkContainerHeapAllocator> m_memSysStatistics;
 };
 
-TrackerScanSnapshot* hkTrackerScanSnapshot_ctor(TrackerScanSnapshot* self, const TrackerSnapshot* snapshot, TrackerLayoutCalculator* layoutCalc)
+hkTrackerScanSnapshot* hkTrackerScanSnapshot_ctor(hkTrackerScanSnapshot* self, const hkTrackerSnapshot* snapshot, hkTrackerLayoutCalculator* layoutCalc)
 {
     ((fields::hkTrackerScanSnapshot *)self)->m_memSizeAndRefCount = 0xffff0001;
     ((void**)self)[0] = hkTrackerScanSnapshot_vftable;
@@ -417,9 +417,9 @@ TrackerScanSnapshot* hkTrackerScanSnapshot_ctor(TrackerScanSnapshot* self, const
     self->m_typeText._setDataUnchecked(0, 0, 0x80000000);
     self->m_memSysStatistics._setDataUnchecked(0, 0, 0x80000000);
     hkMemorySnapshot_swap(&self->m_rawSnapshot, (void*)&snapshot->m_rawSnapshot);
-    if (snapshot->m_numPasses != 0)
+    if (snapshot->m_memSysStatistics_m_size != 0)
     {
-        const char* p = snapshot->m_memSysStatistics;
+        const char* p = snapshot->m_memSysStatistics_m_data;
         if (p != 0)
         {
             int len = hkString_strLen(p);
@@ -449,26 +449,26 @@ hkTrackerScanSnapshot::~hkTrackerScanSnapshot(){vt=&hkTrackerScanSnapshot_vftabl
 
 // @f4 0x141abaa40
 namespace ns_hkTrackerScanSnapshot_calcOrderedTotalUsed {
-struct Node
+struct Block
 {
-    uint64_t unk00;
+    uint64_t m_type;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-uint64_t hkTrackerScanSnapshot_calcOrderedTotalUsed(Node** nodes, int count)
+uint64_t hkTrackerScanSnapshot_calcOrderedTotalUsed(Block** nodes, int count)
 {
     if (count == 0)
         return 0;
 
-    Node* current = nodes[0];
+    Block* current = nodes[0];
     uint64_t total = current->unk10;
     int i = 1;
     int n = count;
 
     while (i < n)
     {
-        Node* node = nodes[i];
+        Block* node = nodes[i];
         uint64_t nodeStart = node->unk08;
         uint64_t currentStart = current->unk08;
         if (nodeStart >= currentStart && nodeStart < currentStart + current->unk10)
@@ -963,7 +963,7 @@ namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -972,7 +972,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -991,7 +991,7 @@ namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate_2 {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1000,7 +1000,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate_2(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate_2(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

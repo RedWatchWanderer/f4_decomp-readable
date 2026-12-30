@@ -323,37 +323,37 @@ struct PathString
 	uint64_t reserved;  // 18
 };
 
-struct PathStep
+struct PathArgument
 {
 	PathString key;    // 00
 	uint32_t   index;  // 20
 	uint32_t   kind;   // 24 (1 = array index, 2 = member name)
 };
 
-struct JsonValue
+struct Value
 {
 	void Json_Value_size();                                             // convert to an array
-	JsonValue* Json_Value_operator_index_uint_jsoncpp_2(uint32_t a_index);                       // element (created on demand)
-	JsonValue* Json_Value_find(const char* a_begin, const char* a_end);  // member by name
+	Value* Json_Value_operator_index_uint_jsoncpp_2(uint32_t a_index);                       // element (created on demand)
+	Value* Json_Value_find(const char* a_begin, const char* a_end);  // member by name
 
 	uint64_t unk00;  // 00
 	uint8_t  type;   // 08
 };
 
-extern JsonValue* Json_Value_nullRef;  // the shared null value
+extern Value* Json_Value_nullRef;  // the shared null value
 
 // src: reasoned - follows the path from a_value, returning the null value when a member is missing.
-struct JsonPath
+struct Path
 {
-	JsonValue* Json_Path_resolve(JsonValue* a_value) const;
+	Value* Json_Path_resolve(Value* a_value) const;
 
-	PathStep* first;  // 00
-	PathStep* last;   // 08
+	PathArgument* first;  // 00
+	PathArgument* last;   // 08
 };
 
-JsonValue* JsonPath::Json_Path_resolve(JsonValue* a_value) const
+Value* Path::Json_Path_resolve(Value* a_value) const
 {
-	for (PathStep* step = first; step != last; ++step) {
+	for (PathArgument* step = first; step != last; ++step) {
 		if (step->kind == 1) {
 			if (a_value->type == 6)
 				a_value->Json_Value_size();

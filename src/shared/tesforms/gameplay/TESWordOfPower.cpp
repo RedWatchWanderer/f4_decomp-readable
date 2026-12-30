@@ -8,7 +8,7 @@
 
 // @f4 0x14055a6c0
 namespace ns_TESWordOfPower_ctor {
-struct Member28
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
@@ -18,38 +18,38 @@ struct Member30
 	char data[0x8];
 };
 
-struct Object
+struct TESWordOfPower
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x5];
 	void** pVtable20;
-	Member28 k28;
-	Member30 k30;
+	BGSLocalizedString strFullName;
+	Member30 Translation;
 };
-void TESForm_ctor(Object* apThis);
+void TESForm_ctor(TESWordOfPower* apThis);
 extern void* TESFullName_vftable[];
 void BGSLocalizedString_ctor(void* apThis);
 extern void* TESWordOfPower_vftable_TESForm[];
 extern void* TESWordOfPower_vftable_TESFullName[];
 
-Object* TESWordOfPower_ctor(Object* apThis)
+TESWordOfPower* TESWordOfPower_ctor(TESWordOfPower* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable20 = TESFullName_vftable;
-	BGSLocalizedString_ctor(&apThis->k28);
+	BGSLocalizedString_ctor(&apThis->strFullName);
 	apThis->pVtable = TESWordOfPower_vftable_TESForm;
 	apThis->pVtable20 = TESWordOfPower_vftable_TESFullName;
-	BGSLocalizedString_ctor(&apThis->k30);
-	apThis->u1a = 0x7a;
+	BGSLocalizedString_ctor(&apThis->Translation);
+	apThis->cFormType = 0x7a;
 	return apThis;
 }
 }   // namespace ns_TESWordOfPower_ctor
 
 // @f4 0x14055a720
 namespace ns_TESWordOfPower_dtor {
-struct Member28
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
@@ -59,26 +59,26 @@ struct Member30
 	char data[0x8];
 };
 
-struct Object
+struct TESWordOfPower
 {
 	void** pVtable;
 	char pad08[0x18];
 	void** pVtable20;
-	Member28 k28;
-	Member30 k30;
+	BGSLocalizedString strFullName;
+	Member30 Translation;
 };
 extern void* TESWordOfPower_vftable_TESForm[];
 extern void* TESWordOfPower_vftable_TESFullName[];
 void BSFixedStringCS_dtor(void* apThis);
 extern void* BaseFormComponent_vftable[];
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(TESWordOfPower* apThis);
 
-void TESWordOfPower_dtor(Object* apThis)
+void TESWordOfPower_dtor(TESWordOfPower* apThis)
 {
 	apThis->pVtable = TESWordOfPower_vftable_TESForm;
 	apThis->pVtable20 = TESWordOfPower_vftable_TESFullName;
-	BSFixedStringCS_dtor(&apThis->k30);
-	BSFixedStringCS_dtor(&apThis->k28);
+	BSFixedStringCS_dtor(&apThis->Translation);
+	BSFixedStringCS_dtor(&apThis->strFullName);
 	apThis->pVtable20 = BaseFormComponent_vftable;
 	TESForm_dtor(apThis);
 }

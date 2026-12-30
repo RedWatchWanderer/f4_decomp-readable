@@ -370,16 +370,16 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const Lambda& arFunc
 
 // @f4 0x140c84c10
 namespace ns_StimpakEffect_ctor {
-struct Object;
+struct StimpakEffect;
 struct Result1;
 
-struct Object
+struct StimpakEffect
 {
 	void** pVtable;
 	char pad08[0x90];
-	unsigned __int64 u98;
+	unsigned __int64 pWhichActorValue;
 	char pada0[0x18];
-	unsigned char ub8;
+	unsigned char EssentialTeammate;
 };
 
 struct Result1
@@ -392,13 +392,13 @@ extern void* StimpakEffect_vftable[];
 void DualValueModifierEffect_ctor();
 Result1* BSTSingletonImplicit_ActorValue_QInstance();
 
-Object* StimpakEffect_ctor(Object* apThis)
+StimpakEffect* StimpakEffect_ctor(StimpakEffect* apThis)
 {
 	DualValueModifierEffect_ctor();
 	apThis->pVtable = StimpakEffect_vftable;
-	apThis->ub8 = 0;
+	apThis->EssentialTeammate = 0;
 	Result1* instance = BSTSingletonImplicit_ActorValue_QInstance();
-	apThis->u98 = instance->ud8;
+	apThis->pWhichActorValue = instance->ud8;
 	return apThis;
 }
 }   // namespace ns_StimpakEffect_ctor
@@ -600,7 +600,7 @@ protected:
     virtual void ModifyActorValue(Actor* apActor, float afModifier, const ActorValueInfo* apOverrideActorValue);
 };
 
-class LocalStimpakEffect : public DualValueModifierEffect
+class StimpakEffect : public DualValueModifierEffect
 {
 public:
     bool EssentialTeammate;                     // 0xb8
@@ -611,10 +611,10 @@ public:
 // Applies the secondary magnitude to one value through the base effect.
 struct ApplySecondary
 {
-    LocalStimpakEffect* pEffect;
+    StimpakEffect* pEffect;
     Actor*& rActor;
     float& rMagnitude;
-    ApplySecondary(LocalStimpakEffect* e, Actor*& a, float& m) : pEffect(e), rActor(a), rMagnitude(m) {}
+    ApplySecondary(StimpakEffect* e, Actor*& a, float& m) : pEffect(e), rActor(a), rMagnitude(m) {}
     void operator()(const ActorValueInfo* av) const { pEffect->ValueModifierEffect::ModifyActorValue(rActor, rMagnitude, av); }
 };
 
@@ -631,7 +631,7 @@ inline void ForEachValue(ActorValueInfoArray& values, F f)
 }
 
 // StimpakEffect::ModifyActorValue
-void LocalStimpakEffect::StimpakEffect_ModifyActorValue(Actor* apActor, float afModifier, const ActorValueInfo* apOverrideActorValue)
+void StimpakEffect::StimpakEffect_ModifyActorValue(Actor* apActor, float afModifier, const ActorValueInfo* apOverrideActorValue)
 {
     if (!apActor)
         return;

@@ -75,9 +75,9 @@ CharacterCollisionHandler* CharacterCollisionHandler_ctor(CharacterCollisionHand
 
 // @f4 0x140f24560
 namespace ns_CharacterCollisionHandler_dtor {
-struct Object;
+struct CharacterCollisionHandler;
 
-struct Object
+struct CharacterCollisionHandler
 {
 	void** pVtable;
 };
@@ -86,7 +86,7 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler
 extern unsigned __int64 BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
 extern void* bhkCharacterCollisionHandler_vftable[];
 
-void CharacterCollisionHandler_dtor(Object* apThis)
+void CharacterCollisionHandler_dtor(CharacterCollisionHandler* apThis)
 {
 	BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler = 0;
 	apThis->pVtable = bhkCharacterCollisionHandler_vftable;
@@ -185,9 +185,9 @@ bool CharacterCollisionHandler_lambda_96ac7c3f_helper_func_cdecl(ManagedObject* 
 
 // @f4 0x140f24b00
 namespace ns_CharacterCollisionHandler_scalar_deleting_dtor {
-struct Object;
+struct CharacterCollisionHandler;
 
-struct Object
+struct CharacterCollisionHandler
 {
     void* m0; // +0x0
 };
@@ -200,7 +200,7 @@ extern void* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* CharacterCollisionHandler_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* CharacterCollisionHandler_scalar_deleting_dtor(CharacterCollisionHandler* apArg1, unsigned char apArg2)
 {
     BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler = 0;
     apArg1->m0 = bhkCharacterCollisionHandler_vftable;

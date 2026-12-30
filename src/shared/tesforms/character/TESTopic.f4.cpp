@@ -764,7 +764,7 @@ public:
 
 void BSFixedString_operator_assign(BSFixedString* target, const BSFixedString& value); // assign
 
-struct Object
+struct TESTopic
 {
     bool TESTopic_SetFormEditorID(const char* name);
 
@@ -773,7 +773,7 @@ struct Object
 };
 
 // Sets the name; true when it was already that name.
-bool Object::TESTopic_SetFormEditorID(const char* text)
+bool TESTopic::TESTopic_SetFormEditorID(const char* text)
 {
     BSFixedString value(text);
     bool same = name.data == value.data;

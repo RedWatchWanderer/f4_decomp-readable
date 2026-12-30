@@ -146,9 +146,9 @@ hkMemorySnapshot::hkMemorySnapshot(const hkMemorySnapshot& rhs)
 
 // @f4 0x141a7c7c0
 namespace ns_hkMemorySnapshot_setAllocator {
-struct Object;
+struct hkMemorySnapshot;
 
-struct Object
+struct hkMemorySnapshot
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
@@ -156,7 +156,7 @@ struct Object
 };
 
 
-void hkMemorySnapshot_setAllocator(Object* apArg1, void* apArg2)
+void hkMemorySnapshot_setAllocator(hkMemorySnapshot* apArg1, void* apArg2)
 {
     apArg1->m0 = apArg2;
     apArg1->m50 = apArg2;
@@ -326,9 +326,9 @@ void hkMemorySnapshot_clear(__int64 self)
 
 // @f4 0x141a7c970
 namespace ns_hkMemorySnapshot_dtor {
-struct Object;
+struct hkMemorySnapshot;
 
-struct Object
+struct hkMemorySnapshot
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
@@ -337,7 +337,7 @@ struct Object
 void hkStackTracer_CallTree_dtor(void*);
 void hkMemorySnapshot_clear(void*);
 
-void hkMemorySnapshot_dtor(Object* apArg1)
+void hkMemorySnapshot_dtor(hkMemorySnapshot* apArg1)
 {
     hkMemorySnapshot_clear(apArg1);
     hkStackTracer_CallTree_dtor(&apArg1->m40);
@@ -494,24 +494,24 @@ void hkMemorySnapshot::setCallStack(int id, const unsigned long long* addresses,
 
 // @f4 0x141a7cbf0
 namespace ns_hkMemorySnapshot_sort {
-struct Container
+struct hkMemorySnapshot
 {
-    uint64_t unk00;
-    void* items;
-    int32_t count;
+    uint64_t m_mem;
+    void* m_allocations_m_data;
+    int32_t m_allocations_m_size;
 };
 
 extern uint8_t compareAllocations;
 
 void hkAlgorithm_quickSortRecursive_hkMemorySnapshot(void* items, int index, int count, void* callback);
 
-void hkMemorySnapshot_sort(Container* container)
+void hkMemorySnapshot_sort(hkMemorySnapshot* container)
 {
-    int count = container->count;
+    int count = container->m_allocations_m_size;
     if (count <= 1)
         return;
 
-    hkAlgorithm_quickSortRecursive_hkMemorySnapshot(container->items, 0, count - 1, &compareAllocations);
+    hkAlgorithm_quickSortRecursive_hkMemorySnapshot(container->m_allocations_m_data, 0, count - 1, &compareAllocations);
 }
 }   // namespace ns_hkMemorySnapshot_sort
 
@@ -860,36 +860,36 @@ template class hkArrayBase<hkMemorySnapshot::Allocation>;
 namespace ns_hkArrayBase_hkMemorySnapshot_Provider_expandOne {
 struct LocalEntryArray;
 
-struct Object
+struct Provider
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
-    uint32_t unk2c;
+    uint64_t m_parentIndices_m_data;
+    uint32_t m_parentIndices_m_size;
+    uint32_t m_parentIndices_m_capacityAndFlags;
 };
 
 struct EntryArray
 {
-    Object* data;
+    Provider* data;
     int32_t size;
     uint32_t flags;
 };
 void hkArrayUtil_reserveMore(void*,LocalEntryArray*,int32_t);
 
-Object* hkArrayBase_hkMemorySnapshot_Provider_expandOne(EntryArray* array, void* lock)
+Provider* hkArrayBase_hkMemorySnapshot_Provider_expandOne(EntryArray* array, void* lock)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (LocalEntryArray*)array, 0x30);
 
-    Object* entry = array->data + array->size;
+    Provider* entry = array->data + array->size;
     if (entry != 0)
     {
-        entry->unk2c = 0x80000000;
-        entry->unk20 = 0;
-        entry->unk28 = 0;
+        entry->m_parentIndices_m_capacityAndFlags = 0x80000000;
+        entry->m_parentIndices_m_data = 0;
+        entry->m_parentIndices_m_size = 0;
     }
 
     return array->data + array->size++;
@@ -899,7 +899,7 @@ Object* hkArrayBase_hkMemorySnapshot_Provider_expandOne(EntryArray* array, void*
 // @f4 0x141a7d710
 namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_pushBack {
 struct Object;
-struct Object2;
+struct Allocation;
 struct Object3;
 
 struct Object
@@ -909,7 +909,7 @@ struct Object
     int mc; // +0xc
 };
 
-struct Object2
+struct Allocation
 {
     void* m0; // +0x0
     void* m8; // +0x8
@@ -925,7 +925,7 @@ struct Object3
 
 void* hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_hkMemorySnapshot_Allocation_pushBack(Object* apArg1, void* apArg2, Object2* apArg3)
+void hkArrayBase_hkMemorySnapshot_Allocation_pushBack(Object* apArg1, void* apArg2, Allocation* apArg3)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {

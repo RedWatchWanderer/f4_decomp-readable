@@ -338,7 +338,7 @@ struct Panel
     uint64_t unk280;
 };
 
-struct Context
+struct VATSMenu
 {
     void* unk00;
     Panel* panel;
@@ -362,7 +362,7 @@ struct GlobalState
     uint32_t mode;
 };
 
-struct ButtonElement
+struct Movie
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -384,13 +384,13 @@ Singleton* InterfaceStrings_QPauseMenu();
 void* HUDMode_QVATS();
 void SendHUDMessage_PopHudMode(void* object);
 void SendHUDMessage_PushHudMode(void* object);
-ButtonElement* BSGFxObject_GetParentMovie(void* area);
+Movie* BSGFxObject_GetParentMovie(void* area);
 void BSGFxObject_Invoke(void* area, const char* name, int flags);
 void BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(void* area, float value);
 void ControlMap_PopInputContext(void* object, uint32_t index);
 void ControlMap_PushInputContext(void* object, uint32_t index);
 
-int VATSMenu_ProcessEvent(Context* context, Target* target)
+int VATSMenu_ProcessEvent(VATSMenu* context, Target* target)
 {
     if (target->unk00 != InterfaceStrings_QPauseMenu()->unk00)
         return 0;
@@ -398,7 +398,7 @@ int VATSMenu_ProcessEvent(Context* context, Target* target)
     if (target->unk08)
     {
         SendHUDMessage_PopHudMode(HUDMode_QVATS());
-        ButtonElement* element = BSGFxObject_GetParentMovie(&context->panel->unk08);
+        Movie* element = BSGFxObject_GetParentMovie(&context->panel->unk08);
         element->unk48(false);
         BSGFxObject_Invoke(&context->panel->unk08, "HideButtonHelp", 0);
         BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(&context->panel->unk280, 0.0f);
@@ -408,7 +408,7 @@ int VATSMenu_ProcessEvent(Context* context, Target* target)
     {
         bool active = BSTSingletonSDMBase_pinstanceS_VATS->mode == 1;
         SendHUDMessage_PushHudMode(HUDMode_QVATS());
-        ButtonElement* element = BSGFxObject_GetParentMovie(&context->panel->unk08);
+        Movie* element = BSGFxObject_GetParentMovie(&context->panel->unk08);
         element->unk48(true);
         BSGFxObject_Invoke(&context->panel->unk08, "ShowButtonHelp", 0);
         Panel* panel = context->panel;
@@ -445,48 +445,48 @@ void VATSMenu_AdvanceMovie(VATSMenu* menu, float elapsed, unsigned int time) {
 namespace ns_VATSMenu_PreDisplay {
 // VATSMenu_PreDisplay: passes the call on to the object held at +0xE8.
 // src: reasoned (name unknown)
-struct Inner {
+struct VatsMenuObj {
     uint64_t unk00;  // 00
 
     void VATSMenuPrivate_VatsMenuObj_PreDisplay();
 };
 
-struct Object {
+struct VATSMenu {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t MenuObj_pObjectInterface;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
+    uint64_t MenuObj_mValue;  // 30
+    uint64_t MenuObj_DataAux;  // 38
+    uint64_t pUIMovie;  // 40
+    uint64_t CustomRendererName;  // 48
+    uint64_t MenuName;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t ShaderFXObjectsA_pBuffer;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t pFilterHolder;  // 88
+    uint64_t pButtonHintBar_mc;  // 90
+    uint64_t CachedColorFXInfosA_pBuffer;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t CachedBackgroundFXInfosA_pBuffer;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
+    uint64_t CachedQuadsLock;  // C8
+    uint64_t MenuHUDMode_AlignedBuffer;  // D0
     uint64_t unkD8;  // D8
     uint64_t unkE0;  // E0
-    Inner* inner;  // E8
+    VatsMenuObj* inner;  // E8
 
     void VATSMenu_PreDisplay();
 };
 
-void Object::VATSMenu_PreDisplay()
+void VATSMenu::VATSMenu_PreDisplay()
 {
     inner->VATSMenuPrivate_VatsMenuObj_PreDisplay();
 }
@@ -1831,15 +1831,15 @@ extern "C" float VatsEffectControl_ScreenEffects_fBurstState;
 extern "C" float VatsEffectControl_ScreenEffects_fBurstFadeRate;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 
-struct Cls {
+struct ASFunctionHandler {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* refVatsMenuObj;
 };
 
-struct Arg {
+struct Params {
     uint8_t unk00[0x20];
-    void* unk20;
-    uint32_t unk28;
+    void* pArgs;
+    uint32_t ArgCount;
     uint32_t unk2c;
     int32_t unk30;
 };
@@ -1851,28 +1851,28 @@ struct Node {
     uint32_t unk10;
 };
 
-extern "C" void VATSMenuPrivate_ASFunctionHandler_Call(Cls* self, Arg* arg)
+extern "C" void VATSMenuPrivate_ASFunctionHandler_Call(ASFunctionHandler* self, Params* arg)
 {
     switch (arg->unk30) {
     case 0:
-        if (arg->unk28 == 1) {
-            Node* node = static_cast<Node*>(arg->unk20);
+        if (arg->ArgCount == 1) {
+            Node* node = static_cast<Node*>(arg->pArgs);
             if ((node->unk08 & 0x8fU) == 4U) {
-                VATSMenuPrivate_VatsMenuObj_SelectPart(self->unk10, node->unk10);
+                VATSMenuPrivate_VatsMenuObj_SelectPart(self->refVatsMenuObj, node->unk10);
             }
         }
         break;
     case 1:
-        VATSMenuPrivate_VatsMenuObj_CancelTargetSelect(self->unk10);
+        VATSMenuPrivate_VatsMenuObj_CancelTargetSelect(self->refVatsMenuObj);
         break;
     case 2:
-        VATSMenuPrivate_VatsMenuObj_QueueAction(self->unk10);
+        VATSMenuPrivate_VatsMenuObj_QueueAction(self->refVatsMenuObj);
         break;
     case 3:
-        VATSMenuPrivate_VatsMenuObj_StartPlayback(self->unk10);
+        VATSMenuPrivate_VatsMenuObj_StartPlayback(self->refVatsMenuObj);
         break;
     case 4: {
-        void* p = self->unk10;
+        void* p = self->refVatsMenuObj;
         int r = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(p, 0);
         if (r != -1) {
             VATSMenuPrivate_VatsMenuObj_SelectPart(p, static_cast<uint32_t>(r));
@@ -1883,13 +1883,13 @@ extern "C" void VATSMenuPrivate_ASFunctionHandler_Call(Cls* self, Arg* arg)
         break;
     }
     case 5:
-        VATSMenuPrivate_VatsMenuObj_CycleTarget(self->unk10, true);
+        VATSMenuPrivate_VatsMenuObj_CycleTarget(self->refVatsMenuObj, true);
         break;
     case 6:
-        VATSMenuPrivate_VatsMenuObj_ExecuteCritical(self->unk10);
+        VATSMenuPrivate_VatsMenuObj_ExecuteCritical(self->refVatsMenuObj);
         break;
     case 7: {
-        void* p = self->unk10;
+        void* p = self->refVatsMenuObj;
         if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x1238) == 5U) {
             VATS_QuitVATSPlayback(BSTSingletonSDMBase_pinstanceS_VATS, true, 0, 0);
         }
@@ -1997,7 +1997,7 @@ extern float fVatsEffectBurstFadeRate_uValue_str;
 extern float VatsEffectControl_ScreenEffects_fBurstState;
 extern float VatsEffectControl_ScreenEffects_fBurstFadeRate;
 
-struct SelectionMenu {
+struct VatsMenuObj {
     int VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(int forward);
     void VATSMenuPrivate_VatsMenuObj_SelectPart(int index);
     void VATSMenuPrivate_VatsMenuObj_SetMenuState(int mode);
@@ -2007,7 +2007,7 @@ struct SelectionMenu {
 };
 
 // Moves the selection when an arrow key press arrives while the menu is in state 3 or 4.
-void SelectionMenu::VATSMenuPrivate_VatsMenuObj_HandleMessage(UIMessage* message)
+void VatsMenuObj::VATSMenuPrivate_VatsMenuObj_HandleMessage(UIMessage* message)
 {
     if (message->QDataConst() && message->type == 5) {
         const UIMessageData* data = message->QDataConst();
@@ -2042,10 +2042,10 @@ void SelectionMenu::VATSMenuPrivate_VatsMenuObj_HandleMessage(UIMessage* message
 
 // @f4 0x140bd9670
 namespace ns_VATSMenuPrivate_VatsMenuObj_StartPlayback {
-struct Object;
+struct VatsMenuObj;
 struct RefCounted;
 
-struct Object
+struct VatsMenuObj
 {
     uint8_t pad0[0x1228];
     int field_1228;
@@ -2058,10 +2058,10 @@ struct RefCounted
 };
 
 
-extern "C" __declspec(noalias) bool VATSMenuPrivate_VatsMenuObj_GetCurrentTarget(Object* a1, SmartPtr** a2);
-extern "C" void VATSMenuPrivate_VatsMenuObj_SetMenuState(Object* a1, int state);
+extern "C" __declspec(noalias) bool VATSMenuPrivate_VatsMenuObj_GetCurrentTarget(VatsMenuObj* a1, SmartPtr** a2);
+extern "C" void VATSMenuPrivate_VatsMenuObj_SetMenuState(VatsMenuObj* a1, int state);
 
-void VATSMenuPrivate_VatsMenuObj_StartPlayback(Object* __restrict self)
+void VATSMenuPrivate_VatsMenuObj_StartPlayback(VatsMenuObj* __restrict self)
 {
     RefCounted* target = 0;
     {
@@ -2671,17 +2671,17 @@ BSEventNotifyControl VatsMenuObj::ProcessEvent(const TESContainerChangedEvent& a
 
 // @f4 0x140bd9b60
 namespace ns_VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent {
-struct Object;
+struct InputEvent;
 struct Object2;
 struct Object3;
 
-struct Object
+struct InputEvent
 {
     virtual void vf0();
     virtual void vf1();
     virtual Object2* vf2();
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int eEventType; // +0x10
 };
 
 struct Object2
@@ -2704,7 +2704,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QLook_LookStr();
 void atexit_UserEvents_QChangePart_ChangePartStr();
 
-bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, Object* apArg2)
+bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
 {
     if ((UserEvents_QLook_local_static_guard & 1) == 0)
     {
@@ -2726,7 +2726,7 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, Object* apArg2)
         {
             Object3* result7 = (Object3*)UserEvents_QCursor(UserEvents_QChangePart_ChangePartStr);
             Object2* result8 = (Object2*)apArg2->vf2();
-            if ((void*)result8->m0 != (void*)result7->m0 && apArg2->m10 != 0)
+            if ((void*)result8->m0 != (void*)result7->m0 && apArg2->eEventType != 0)
             {
                 return false;
             }
@@ -2757,7 +2757,7 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_CursorMoveEvent(char* self, char* a
 namespace ns_VATSMenuPrivate_VatsMenuObj_AppendShaderFXInfos {
 extern "C" void BSGFxShaderFXTarget_AppendShaderFXInfos(void* self, void* a, void* b);
 
-struct Cls {
+struct VatsMenuObj {
     uint8_t unk00[0x280];
     uint32_t unk280;
     uint8_t unk284[4];
@@ -2766,7 +2766,7 @@ struct Cls {
     uint32_t unk308;
 };
 
-extern "C" void VATSMenuPrivate_VatsMenuObj_AppendShaderFXInfos(Cls* self, void* a, void* b)
+extern "C" void VATSMenuPrivate_VatsMenuObj_AppendShaderFXInfos(VatsMenuObj* self, void* a, void* b)
 {
     BSGFxShaderFXTarget_AppendShaderFXInfos(self, a, b);
     uint32_t eax = self->unk308;
@@ -2821,14 +2821,14 @@ struct Sub {
     BSSpinLock lock;
 };
 
-struct Obj {
+struct VatsMenuObj {
     uint8_t unk00[0x1578];
     Sub sub;
 };
 
 extern "C" void BSTValueEventSource_ShowingVATSCritAnim_BroadcastEvent(Sub* sub);
 
-void VATSMenuPrivate_VatsMenuObj_OnCritAnimationComplete(Obj* self) {
+void VATSMenuPrivate_VatsMenuObj_OnCritAnimationComplete(VatsMenuObj* self) {
     Sub* sub = &self->sub;
     LockGuard guard(&sub->lock);
     if (sub->flag9) {
@@ -2997,19 +2997,19 @@ void VATSMenuPrivate_VatsMenuObj_UpdateOcclusionQueries(VatsMenuObj* self, float
 
 // @f4 0x140bde410
 namespace ns_VATSMenuPrivate_VatsMenuObj_InitializeVATSPredictionCommand {
-struct Object;
-struct Object2;
+struct ActionInfo;
+struct VATSCommand;
 struct Object3;
 
-struct Object
+struct ActionInfo
 {
     uint8_t pad0[0x18];
     int m18; // +0x18
 };
 
-struct Object2
+struct VATSCommand
 {
-    int m0; // +0x0
+    int uiRefCount; // +0x0
     uint8_t pad4[0x1c];
     unsigned char m20; // +0x20
     uint8_t pad21[0x100];
@@ -3028,7 +3028,7 @@ unsigned char ActionPoints_IsAttackAction(int);
 void VATSMenuPrivate_SetVATSCommandValues(void*, void*, void*, unsigned char);
 void HitData_InitializeHitData_BSTSmartPointer(Object3*, void*);
 
-void VATSMenuPrivate_VatsMenuObj_InitializeVATSPredictionCommand(void* apArg1, Object2* apArg2, Object* apArg3, unsigned char apArg4)
+void VATSMenuPrivate_VatsMenuObj_InitializeVATSPredictionCommand(void* apArg1, VATSCommand* apArg2, ActionInfo* apArg3, unsigned char apArg4)
 {
     void* tmp;
     VATSMenuPrivate_SetVATSCommandValues(apArg2, apArg3, apArg3, apArg4);
@@ -3043,7 +3043,7 @@ void VATSMenuPrivate_VatsMenuObj_InitializeVATSPredictionCommand(void* apArg1, O
         sub->mc4 |= 0x3000;
         if (apArg2 != 0)
         {
-            _InterlockedIncrement((long*)&apArg2->m0);
+            _InterlockedIncrement((long*)&apArg2->uiRefCount);
         }
         HitData_InitializeHitData_BSTSmartPointer(sub, &tmp);
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(tmp);
@@ -4993,16 +4993,16 @@ int VATSMenu_lambda_05d49c43_operator_call(TypeMatcher* matcher, Form** slot)
 
 // @f4 0x140bdff30
 namespace ns_VATSCamera_Camera_ActivateState_ActorLookCameraState {
-struct Object;
-class Type1_80;
+struct Camera;
+class BaseState;
 
-struct Object
+struct Camera
 {
 	char pad00[0x80];
-	Type1_80* p80;
+	BaseState* pCurrentState;
 };
 
-class Type1_80
+class BaseState
 {
 
 public:
@@ -5012,13 +5012,13 @@ public:
 	virtual void V3();
 };
 
-unsigned __int64 VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState(Object*);
+unsigned __int64 VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState(Camera*);
 void VATSCamera_ActorLookCameraState_Activate(unsigned __int64, unsigned __int64);
-void VATSCamera_BaseCamera_SetCurrentState(Object*, unsigned __int64, float);
+void VATSCamera_BaseCamera_SetCurrentState(Camera*, unsigned __int64, float);
 
-void VATSCamera_Camera_ActivateState_ActorLookCameraState(Object* apThis, unsigned __int64 auiArg1, float afArg2)
+void VATSCamera_Camera_ActivateState_ActorLookCameraState(Camera* apThis, unsigned __int64 auiArg1, float afArg2)
 {
-	Type1_80* p802 = apThis->p80;
+	BaseState* p802 = apThis->pCurrentState;
 	if (p802)
 	{
 	p802->V3();
@@ -5032,16 +5032,16 @@ void VATSCamera_Camera_ActivateState_ActorLookCameraState(Object* apThis, unsign
 
 // @f4 0x140bdffa0
 namespace ns_VATSCamera_Camera_ActivateState_LookAtCameraState {
-struct Object;
-class Type1_80;
+struct Camera;
+class BaseState;
 
-struct Object
+struct Camera
 {
 	char pad00[0x80];
-	Type1_80* p80;
+	BaseState* pCurrentState;
 };
 
-class Type1_80
+class BaseState
 {
 
 public:
@@ -5051,13 +5051,13 @@ public:
 	virtual void V3();
 };
 
-unsigned __int64 VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(Object*);
+unsigned __int64 VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(Camera*);
 void VATSCamera_LookAtCameraState_Activate(unsigned __int64, unsigned __int64);
-void VATSCamera_BaseCamera_SetCurrentState(Object*, unsigned __int64, float);
+void VATSCamera_BaseCamera_SetCurrentState(Camera*, unsigned __int64, float);
 
-void VATSCamera_Camera_ActivateState_LookAtCameraState(Object* apThis, unsigned __int64 auiArg1, float afArg2)
+void VATSCamera_Camera_ActivateState_LookAtCameraState(Camera* apThis, unsigned __int64 auiArg1, float afArg2)
 {
-	Type1_80* p802 = apThis->p80;
+	BaseState* p802 = apThis->pCurrentState;
 	if (p802)
 	{
 	p802->V3();
@@ -5661,7 +5661,7 @@ inline VatsFunction* ConstructVatsFunction(void* memory, VatsMenuObj* hint, Vats
 }
 
 // Array of the VATS menu object's bound callbacks.
-struct VatsFunctionArray : BSTArrayHeapAllocator, BSTArrayBase {
+struct UsesBSGFXFunctionHandler : BSTArrayHeapAllocator, BSTArrayBase {
     // Appends one callback pointer.
     void PushBack(VatsFunction* function)
     {
@@ -5675,7 +5675,7 @@ struct VatsFunctionArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Binds a method of the VATS menu object into a new callback and appends it to the array (a null entry when allocation fails).
-void VatsFunctionArray::UsesBSGFXFunctionHandler_AddFunction_VATSMenuPrivate_VatsMenuObj(VatsMenuObj* hint, VatsFunction::Method method, void* pMemberFunc, void* arFuncName)
+void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_VATSMenuPrivate_VatsMenuObj(VatsMenuObj* hint, VatsFunction::Method method, void* pMemberFunc, void* arFuncName)
 {
     void* memory = MemoryManager_Allocate(GetMemoryManager(), sizeof(VatsFunction), 0, false);
     VatsFunction* function = memory ? ConstructVatsFunction(memory, hint, method, pMemberFunc, arFuncName) : 0;
@@ -7461,9 +7461,9 @@ extern unsigned BSTArray_Add_BGSBodyPart(PartInfoArray* self, const BGSBodyPart*
 extern unsigned Find_BGSLocalizedString(PartInfoArray* self, const void* aKey, unsigned aStart, unsigned char* apOut) throw();
 
 
-struct BodyPartData {
+struct ActorValueInfo {
     char pad0[0x170];
-    int type;
+    int eAVType;
 };
 
 class BGSBodyPart {
@@ -7472,7 +7472,7 @@ public:
     BSFixedString name;
     char pad1[0x40 - 0x10];
     char key[0x100 - 0x40];
-    BodyPartData* pData;
+    ActorValueInfo* pData;
     char pad2[0x115 - 0x108];
     unsigned char eLimb;
     char pad3[0x120 - 0x116];
@@ -7534,7 +7534,7 @@ struct lambda_eef387d645cbda73c6cac67e00eaf5b4 {
             return;
         if (!arPart.name.QLength())
             return;
-        if ((!arPart.pData || arPart.pData->type != 5) && !*pbFlag)
+        if ((!arPart.pData || arPart.pData->eAVType != 5) && !*pbFlag)
             return;
         if ((*ppActor)->GetDismembered((BGSBodyPartDefs::LIMB_ENUM)arPart.eLimb))
             return;
@@ -7614,7 +7614,7 @@ struct ResistanceBuffer {
 };
 
 // src: PDB 1.10.155 - resistance lookup entry
-struct ResistanceLookup {
+struct ResistancePositionMap {
     void* pResistance;           // +0x00
     BGSDefaultObject* pImmunityPerk; // +0x08
     uint32_t uiPosition;         // +0x10
@@ -7628,7 +7628,7 @@ struct ResistanceFunctor {
 };
 
 extern "C" uint32_t InventoryUserUIUtils_GetNumResistances();
-extern "C" ResistanceLookup* InventoryUserUIUtils_GetResistance(uint32_t index);
+extern "C" ResistancePositionMap* InventoryUserUIUtils_GetResistance(uint32_t index);
 extern "C" void AddUnique_unsigned_int_BSScrapArrayAllocator(void* array, uint32_t* value);
 extern "C" uint8_t Actor_GetPerkRank(Actor* actor, void* perk);
 
@@ -7636,7 +7636,7 @@ extern "C" uint8_t Actor_GetPerkRank(Actor* actor, void* perk);
 void InventoryUserUIUtils_ForEachResistance_lambda_dee02a39(ResistanceFunctor* functor)
 {
     for (uint32_t index = 0; index < InventoryUserUIUtils_GetNumResistances(); ++index) {
-        ResistanceLookup* resistance = InventoryUserUIUtils_GetResistance(index);
+        ResistancePositionMap* resistance = InventoryUserUIUtils_GetResistance(index);
         if (resistance == nullptr || resistance->pResistance == nullptr)
             continue;
 
@@ -7658,22 +7658,22 @@ void InventoryUserUIUtils_ForEachResistance_lambda_dee02a39(ResistanceFunctor* f
 
 // @f4 0x140be23e0
 namespace ns_ProcessLists_ForHighProcessArray_lambda_7290c9d2 {
-struct Object
+struct ProcessLists
 {
     uint8_t unknown000[0x40];
-    uint32_t* items;
+    uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unknown048[0x8];
-    uint32_t count;
+    uint32_t HighActorHandleArray_iSize;
 };
 
 bool VATSMenuPrivate_IsValidVATSTarget_Actor(const uint32_t* item, bool flag);
 
-void ProcessLists_ForHighProcessArray_lambda_7290c9d2(Object* object, uint8_t** result)
+void ProcessLists_ForHighProcessArray_lambda_7290c9d2(ProcessLists* object, uint8_t** result)
 {
     bool keepGoing = true;
-    for (uint32_t index = 0; index < object->count && keepGoing; ++index)
+    for (uint32_t index = 0; index < object->HighActorHandleArray_iSize && keepGoing; ++index)
     {
-        uint32_t item = object->items[index];
+        uint32_t item = object->HighActorHandleArray_pBuffer[index];
         **result = VATSMenuPrivate_IsValidVATSTarget_Actor(&item, true);
         keepGoing = **result == 0;
     }
@@ -8558,15 +8558,15 @@ char* VATSMenuPrivate_ActionInfo_ctor(char* self, char* arg1)
 
 // @f4 0x140be3c20
 namespace ns_HUDActionPointData_ctor {
-struct Object;
+struct HUDActionPointData;
 
-struct Object
+struct HUDActionPointData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
-    int m20; // +0x20
+    int eClassType; // +0x20
     uint8_t pad24[0x4];
     unsigned int m28; // +0x28
     uint8_t pad2c[0x44];
@@ -8579,12 +8579,12 @@ void BSTArrayBase_ctor(void*);
 void BSFixedString_ctor_char(void*, int);
 void UIMessage_ctor(void*);
 
-void* HUDActionPointData_ctor(Object* apArg1)
+void* HUDActionPointData_ctor(HUDActionPointData* apArg1)
 {
     UIMessage_ctor(apArg1);
     apArg1->m0 = HUDDataBase_vftable;
     BSFixedString_ctor_char(&apArg1->m18, 0);
-    apArg1->m20 = 2;
+    apArg1->eClassType = 2;
     (&apArg1->m0)[0] = HUDActionPointData_vftable;
     apArg1->m28 = 0x80000000;
     BSTArrayBase_ctor(&apArg1->m70);
@@ -9190,26 +9190,26 @@ EventSource::~EventSource()
 
 // @f4 0x140be4560
 namespace ns_VATSMenuPrivate_ActionInfo_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct ActionInfo;
+struct NiAVObject;
+struct TESObjectREFR;
 struct Object4;
 
-struct Object
+struct ActionInfo
 {
-    Object3* m0; // +0x0
+    TESObjectREFR* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    NiAVObject* m10; // +0x10
 };
 
-struct Object2
+struct NiAVObject
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct TESObjectREFR
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -9222,12 +9222,12 @@ struct Object4
     int m8; // +0x8
 };
 
-void VATSMenuPrivate_ActionInfo_dtor(Object* apArg1)
+void VATSMenuPrivate_ActionInfo_dtor(ActionInfo* apArg1)
 {
     if (apArg1->m10 != 0)
     {
-        Object2* value = apArg1->m10;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m10->m8);
+        NiAVObject* value = apArg1->m10;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m10->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
@@ -9258,14 +9258,14 @@ struct RecordPart
     unsigned char pad00[0xb0];
 };
 
-struct ThreePartRecord
+struct FXPartInfo
 {
     void VATSMenuPrivate_VatsMenuObj_FXPartInfo_dtor();
 
     RecordPart parts[3];
 };
 
-void ThreePartRecord::VATSMenuPrivate_VatsMenuObj_FXPartInfo_dtor()
+void FXPartInfo::VATSMenuPrivate_VatsMenuObj_FXPartInfo_dtor()
 {
     parts[2].BSGFxShaderFXTarget_dtor();
     parts[1].BSGFxShaderFXTarget_dtor();
@@ -9310,18 +9310,18 @@ void VATSMenuPrivate_PartInfo_dtor(char* self)
 
 // @f4 0x140be46f0
 namespace ns_VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_dtor {
-struct Object;
+struct PartInfoInit;
 struct Object2;
 
-struct Object
+struct PartInfoInit
 {
     uint8_t pad0[0xe0];
     unsigned char me0; // +0xe0
     uint8_t pade1[0x7];
     unsigned char me8; // +0xe8
     uint8_t pade9[0xf];
-    void* mf8; // +0xf8
-    void* m100; // +0x100
+    void* initArgs_Data_Data; // +0xf8
+    void* initArgs_Data_Size; // +0x100
     uint8_t pad108[0x8];
     unsigned char m110; // +0x110
 };
@@ -9348,13 +9348,13 @@ void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(void*, voi
 void BSFixedString_dtor(void*);
 void BSFixedStringCS_dtor(void*);
 
-void VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_dtor(Object* apArg1)
+void VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_dtor(PartInfoInit* apArg1)
 {
     BSFixedString_dtor(&apArg1->m110);
-    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(apArg1->mf8, apArg1->m100);
-    if (apArg1->mf8 != 0)
+    Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(apArg1->initArgs_Data_Data, apArg1->initArgs_Data_Size);
+    if (apArg1->initArgs_Data_Data != 0)
     {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1->mf8);
+        Scaleform_Memory_pGlobalHeap->vf12(apArg1->initArgs_Data_Data);
     }
     BSFixedStringCS_dtor(&apArg1->me8);
     BSFixedStringCS_dtor(&apArg1->me0);
@@ -9523,9 +9523,9 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 // src: reasoned - vector deleting destructor of a 16-byte element type (count stored 8 bytes before the array).
-struct PooledElement
+struct RefCountImplCore
 {
-	~PooledElement() { Scaleform_RefCountImplCore_dtor(); }
+	~RefCountImplCore() { Scaleform_RefCountImplCore_dtor(); }
 
 	void Scaleform_RefCountImplCore_dtor() throw();  // destructor body
 	void* Scaleform_RefCountImplCore_vector_deleting_dtor(uint32_t a_flags);
@@ -9534,19 +9534,19 @@ struct PooledElement
 	uint64_t unk08;  // 08
 };
 
-void* PooledElement::Scaleform_RefCountImplCore_vector_deleting_dtor(uint32_t a_flags)
+void* RefCountImplCore::Scaleform_RefCountImplCore_vector_deleting_dtor(uint32_t a_flags)
 {
 	if (a_flags & 2) {
 		int32_t* header = reinterpret_cast<int32_t*>(this) - 2;
 		int32_t count = *header;
-		PooledElement* element = this + count;
+		RefCountImplCore* element = this + count;
 		while (--count >= 0)
-			(--element)->~PooledElement();
+			(--element)->~RefCountImplCore();
 		if (a_flags & 1)
 			MemoryManager::GetSingleton().Deallocate(header, false);
 		return header;
 	}
-	this->~PooledElement();
+	this->~RefCountImplCore();
 	if (a_flags & 1)
 		MemoryManager::GetSingleton().Deallocate(this, false);
 	return this;
@@ -9831,14 +9831,14 @@ extern "C" void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImp
 // @f4 0x140be52b0
 namespace ns_std_unique_ptr_scalar_deleting_dtor_VATSMenuPrivate {
 // src: reasoned name. An object owned outright and deleted through its virtual destructor.
-class OwnedPolymorphicObject {
+class FXPartInfo {
 public:
-    virtual ~OwnedPolymorphicObject();
+    virtual ~FXPartInfo();
 };
 
 // src: reasoned name (a unique-pointer holder: one owned object).
 struct OwnedObjectHolder {
-    OwnedPolymorphicObject* object;
+    FXPartInfo* object;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -9869,13 +9869,13 @@ extern "C" void SWFToCodeFunctionHandler_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct ASFunctionHandler
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *VATSMenuPrivate_ASFunctionHandler_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::VATSMenuPrivate_ASFunctionHandler_scalar_deleting_dtor(unsigned int flag)
+void *ASFunctionHandler::VATSMenuPrivate_ASFunctionHandler_scalar_deleting_dtor(unsigned int flag)
 {
     SWFToCodeFunctionHandler_dtor(this);
 
@@ -9888,26 +9888,26 @@ void *ObjectStub::VATSMenuPrivate_ASFunctionHandler_scalar_deleting_dtor(unsigne
 
 // @f4 0x140be5360
 namespace ns_VATSMenuPrivate_ActionInfo_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct ActionInfo;
+struct NiAVObject;
+struct TESObjectREFR;
 struct Object4;
 
-struct Object
+struct ActionInfo
 {
-    Object3* m0; // +0x0
+    TESObjectREFR* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    NiAVObject* m10; // +0x10
 };
 
-struct Object2
+struct NiAVObject
 {
     virtual void vf0();
     virtual void vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct TESObjectREFR
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -9926,12 +9926,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* VATSMenuPrivate_ActionInfo_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* VATSMenuPrivate_ActionInfo_scalar_deleting_dtor(ActionInfo* apArg1, int apArg2)
 {
     if (apArg1->m10 != 0)
     {
-        Object2* value = apArg1->m10;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m10->m8);
+        NiAVObject* value = apArg1->m10;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m10->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1(apArg2);
@@ -9971,20 +9971,20 @@ struct Memberb0
 	char data[0xb0];
 };
 
-struct Member160
+struct BSGFxShaderFXTarget
 {
 	char data[0x8];
 };
 
-struct Object
+struct FXPartInfo
 {
 	char pad00[0xb0];
 	Memberb0 kb0;
-	Member160 k160;
+	BSGFxShaderFXTarget k160;
 };
 void BSGFxShaderFXTarget_dtor(void* apThis);
 
-Object* VATSMenuPrivate_VatsMenuObj_FXPartInfo_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+FXPartInfo* VATSMenuPrivate_VatsMenuObj_FXPartInfo_scalar_deleting_dtor(FXPartInfo* apThis, unsigned int auiFlags)
 {
 	BSGFxShaderFXTarget_dtor(&apThis->k160);
 	BSGFxShaderFXTarget_dtor(&apThis->kb0);
@@ -10001,10 +10001,10 @@ Object* VATSMenuPrivate_VatsMenuObj_FXPartInfo_scalar_deleting_dtor(Object* apTh
 
 // @f4 0x140be5470
 namespace ns_Scaleform_GFx_FunctionHandler_scalar_deleting_dtor {
-struct Object;
+struct FunctionHandler;
 struct Object2;
 
-struct Object
+struct FunctionHandler
 {
     void* m0; // +0x0
 };
@@ -10028,9 +10028,9 @@ struct Object2
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_FunctionHandler_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*, int);
+void Scaleform_RefCountImplCore_dtor(FunctionHandler*, int);
 
-void* Scaleform_GFx_FunctionHandler_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_GFx_FunctionHandler_scalar_deleting_dtor(FunctionHandler* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_FunctionHandler_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
@@ -10075,16 +10075,16 @@ struct SmallAlloc
     unsigned int m_uiCount;   // +0x48 within the allocator = +0x70 on the object
 };
 
-struct Obj
+struct HUDActionPointData
 {
     void* m_vptr;                 // +0x00
     char  m_pad08[0x10];          // +0x08
-    void* m_name;                 // +0x18
+    void* MessageType;                 // +0x18
     char  m_pad20[0x08];          // +0x20
     SmallAlloc SegmentWidths;     // +0x28
 };
 
-void* HUDActionPointData_scalar_deleting_dtor(Obj* p, unsigned int flags)
+void* HUDActionPointData_scalar_deleting_dtor(HUDActionPointData* p, unsigned int flags)
 {
     SmallAlloc* a = &p->SegmentWidths;
     void* data = (a->m_uiCapacity & 0x80000000u) ? a->m_pInline : a->m_pHeap;
@@ -10093,7 +10093,7 @@ void* HUDActionPointData_scalar_deleting_dtor(Obj* p, unsigned int flags)
         a->m_uiCount = 0;
     }
     BSTArrayBase_dtor(&a->m_uiCount);
-    BSFixedString_dtor(&p->m_name);
+    BSFixedString_dtor(&p->MessageType);
     p->m_vptr = IUIMessageData_vftable;
     UIMessage_dtor(p);
     if (flags & 1)
@@ -10125,31 +10125,31 @@ void* VATSMenuPrivate_PartInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140be55d0
 namespace ns_VATSMenuPrivate_PotentialVATSTarget_scalar_deleting_dtor {
-struct RefCounted
+struct VatsEffectTarget
 {
-    long refCount;
+    long uiRefCount;
 };
 
-struct ManagedObject
+struct PotentialVATSTarget
 {
     uint64_t unk00;
     uint64_t unk08;
-    RefCounted* member;
+    VatsEffectTarget* member;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void VatsEffectTarget_dtor(RefCounted* object);
+void VatsEffectTarget_dtor(VatsEffectTarget* object);
 void MemoryManager_UpdateInitState(void* allocator, int* state);
 void MemoryManager_Deallocate(void* allocator, void* object, bool releaseMemory);
 
-ManagedObject* VATSMenuPrivate_PotentialVATSTarget_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
+PotentialVATSTarget* VATSMenuPrivate_PotentialVATSTarget_scalar_deleting_dtor(PotentialVATSTarget* object, uint32_t flags)
 {
-    RefCounted* member = object->member;
+    VatsEffectTarget* member = object->member;
     if (member != 0)
     {
-        if (_InterlockedDecrement(&member->refCount) == 0)
+        if (_InterlockedDecrement(&member->uiRefCount) == 0)
         {
             VatsEffectTarget_dtor(member);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -10196,13 +10196,13 @@ extern "C" void SWFToCodeFunctionHandler_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct SWFToCodeFunctionHandler
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *SWFToCodeFunctionHandler_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::SWFToCodeFunctionHandler_scalar_deleting_dtor(unsigned int flag)
+void *SWFToCodeFunctionHandler::SWFToCodeFunctionHandler_scalar_deleting_dtor(unsigned int flag)
 {
     SWFToCodeFunctionHandler_dtor(this);
 
@@ -10219,13 +10219,13 @@ extern "C" void VATSMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct VATSMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *VATSMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::VATSMenu_scalar_deleting_dtor(unsigned int flag)
+void *VATSMenu::VATSMenu_scalar_deleting_dtor(unsigned int flag)
 {
     VATSMenu_dtor(this);
 
@@ -12553,11 +12553,11 @@ extern float fDirectionalDeadzone_uValue_str;
 extern float appTimer_fRealTimeDelta;
 extern uint64_t NiPoint2_ZERO;
 
-struct Vector
+struct ThumbstickInputHandler
 {
-    uint64_t unknown000;
-    float unknown008;
-    bool unknown00c;
+    uint64_t Input;
+    float fHeldTimeSec;
+    bool bInputAllowed;
 };
 
 struct Components
@@ -12566,7 +12566,7 @@ struct Components
     float y;
 };
 
-void VATSMenuPrivate_ThumbstickInputHandler_Process(Vector* object, float x, float y)
+void VATSMenuPrivate_ThumbstickInputHandler_Process(ThumbstickInputHandler* object, float x, float y)
 {
     Components components;
     components.x = x;
@@ -12575,17 +12575,17 @@ void VATSMenuPrivate_ThumbstickInputHandler_Process(Vector* object, float x, flo
     float limit = fDirectionalDeadzone_uValue_str * fDirectionalDeadzone_uValue_str;
     if (lengthSquared >= limit)
     {
-        float distance = appTimer_fRealTimeDelta + object->unknown008;
-        uint64_t* source = object->unknown00c == 0 ? &NiPoint2_ZERO : (uint64_t*)&components;
-        object->unknown008 = distance;
-        object->unknown000 = *source;
+        float distance = appTimer_fRealTimeDelta + object->fHeldTimeSec;
+        uint64_t* source = object->bInputAllowed == 0 ? &NiPoint2_ZERO : (uint64_t*)&components;
+        object->fHeldTimeSec = distance;
+        object->Input = *source;
     }
     else
     {
-        object->unknown008 = 0.0f;
+        object->fHeldTimeSec = 0.0f;
         uint64_t initial = NiPoint2_ZERO;
-        object->unknown00c = true;
-        object->unknown000 = initial;
+        object->bInputAllowed = true;
+        object->Input = initial;
     }
 }
 }   // namespace ns_VATSMenuPrivate_ThumbstickInputHandler_Process
@@ -12597,7 +12597,7 @@ struct bhkCollisionQueryRequest;
 
 class hknpCollisionResult;
 
-struct EffectTarget
+struct VatsEffectTarget
 {
     uint8_t pad[0x98];
     uint32_t m98; // +0x98
@@ -12608,7 +12608,7 @@ struct PartInfo
 {
     const void* pPart;
     void* spPartObj;
-    EffectTarget* spVatsEffectTarget;
+    VatsEffectTarget* spVatsEffectTarget;
     uint32_t OcclusionResults[2];
     bhkCollisionQueryResultHandle hPartRaycast;
     float fPercentVisible;

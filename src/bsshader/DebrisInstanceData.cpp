@@ -17,10 +17,10 @@
 
 // @f4 0x1428dc1a0
 namespace ns_NVFlex_DebrisInstanceData_ctor {
-struct Object;
+struct DebrisInstanceData;
 struct Object2;
 
-struct Object
+struct DebrisInstanceData
 {
     void* m0; // +0x0
     int m8; // +0x8
@@ -51,7 +51,7 @@ void BSTArrayBase_ctor(void*);
 void BSTArrayBase_InitialReserve(void*, void*, int, int);
 void BSTAlignedHeapArrayAllocatorBase_ctor(void*);
 
-void* NVFlex_DebrisInstanceData_ctor(Object* apArg1)
+void* NVFlex_DebrisInstanceData_ctor(DebrisInstanceData* apArg1)
 {
     StackObj20 tmp;
     apArg1->m8 = 0;
@@ -73,7 +73,7 @@ void* NVFlex_DebrisInstanceData_ctor(Object* apArg1)
 namespace ns_NVFlex_DebrisInstanceData_QEmpty {
 // NVFlex_DebrisInstanceData_QEmpty: whether the 32-bit value at +0x20 is zero.
 // src: reasoned (name unknown)
-struct Object {
+struct DebrisInstanceData {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -83,7 +83,7 @@ struct Object {
     bool NVFlex_DebrisInstanceData_QEmpty();
 };
 
-bool Object::NVFlex_DebrisInstanceData_QEmpty()
+bool DebrisInstanceData::NVFlex_DebrisInstanceData_QEmpty()
 {
     return value == 0;
 }
@@ -280,7 +280,7 @@ struct Member160
 	char data[0x8];
 };
 
-struct Object
+struct DebrisInstanceDataOwner
 {
 	void** pVtable;
 	char pad08[0x158];
@@ -288,9 +288,9 @@ struct Object
 };
 extern void* NVFlex_DebrisInstanceDataOwner_vftable[];
 void BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor(void* apThis);
-void BSGeometry_dtor(Object* apThis);
+void BSGeometry_dtor(DebrisInstanceDataOwner* apThis);
 
-void NVFlex_DebrisInstanceDataOwner_dtor(Object* apThis)
+void NVFlex_DebrisInstanceDataOwner_dtor(DebrisInstanceDataOwner* apThis)
 {
 	apThis->pVtable = NVFlex_DebrisInstanceDataOwner_vftable;
 	BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor(&apThis->k160);
@@ -326,15 +326,15 @@ public:
     T* operator->() const { return object; }
 };
 
-struct Transform {
+struct NiTransform {
     float rotation[3][4];
     float translation[3];
-    float scale;
+    float m_fScale;
 };
 
-struct Bound {
+struct NiBound {
     float center[3];
-    float radius;
+    float m_fRadius;
 };
 
 class NiTimeController;
@@ -343,16 +343,16 @@ struct BSGeometry : NiRefObject { // src: RTTI
     NiTimeController* controller;
     NiExtraDataContainer* extraData;
     NiNode* parent;
-    Transform local;
-    Transform world;
-    Bound worldBound;
-    Transform previousWorld;
+    NiTransform local;
+    NiTransform world;
+    NiBound worldBound;
+    NiTransform previousWorld;
     NiCollisionObject* collision;
     uint64_t flags;
     uint64_t userData;
     float fFadeAmount;
     uint32_t updateState;
-    Bound modelBound;
+    NiBound modelBound;
     void* properties[2];
     void* skin;
     void* renderData;
@@ -429,18 +429,18 @@ namespace ns_NVFlex_DebrisInstanceDataOwner_RecycleInstanceData {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
-struct DebrisData
+struct DebrisInstanceData
 {
     uint8_t pad0[0x8];
-    int refCount;
+    int m_uiRefCount;
     uint8_t padc[0x1c];
-    void* field28;
+    void* m_owner;
 };
 
 struct RefCounted
 {
     virtual void vf0();
-    virtual void vf1(DebrisData*);
+    virtual void vf1(DebrisInstanceData*);
     int refCount;
 };
 
@@ -459,14 +459,14 @@ struct AllocatorFunctor
     DebrisInstanceDataOwner* owner;
 };
 
-void NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(DebrisInstanceDataOwner* owner, DebrisData* data)
+void NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(DebrisInstanceDataOwner* owner, DebrisInstanceData* data)
 {
     if (data != 0)
     {
-        RefCounted* old = (RefCounted*)data->field28;
+        RefCounted* old = (RefCounted*)data->m_owner;
         if (old != 0)
         {
-            data->field28 = 0;
+            data->m_owner = 0;
             if (_InterlockedDecrement((long*)&old->refCount) == 0)
             {
                 old->vf1(data);
@@ -484,7 +484,7 @@ void NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(DebrisInstanceDataOwner*
             if (slot != 0)
             {
                 *slot = data;
-                _InterlockedIncrement((long*)&data->refCount);
+                _InterlockedIncrement((long*)&data->m_uiRefCount);
             }
         }
     }
@@ -493,19 +493,19 @@ void NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(DebrisInstanceDataOwner*
 
 // @f4 0x1428dc670
 namespace ns_BSTArray_Add_DebrisInstanceData {
-struct RefCounted {
+struct DebrisInstanceData {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(DebrisInstanceData* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
-    RefCounted* object;
+    DebrisInstanceData* object;
 };
 
 struct RefArray {
@@ -514,7 +514,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_DebrisInstanceData(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_DebrisInstanceData(RefArray* array, DebrisInstanceData* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -738,22 +738,22 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct RefCounted {
+struct DebrisInstanceData {
     virtual void Destroy();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct Holder {
-    RefCounted* object;
+    DebrisInstanceData* object;
 };
 
 // Releases the held object, then frees the holder when the low flag bit is set.
 Holder* NiPointer_NVFlex_DebrisInstanceData_scalar_deleting_dtor(Holder* holder, uint32_t flags)
 {
-    RefCounted* object = holder->object;
+    DebrisInstanceData* object = holder->object;
     if (object) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
             object->DeleteThis();
     }
 
@@ -790,9 +790,9 @@ void* NVFlex_DebrisInstanceData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1428dca20
 namespace ns_NVFlex_DebrisInstanceDataOwner_scalar_deleting_dtor {
-struct Object;
+struct DebrisInstanceDataOwner;
 
-struct Object
+struct DebrisInstanceDataOwner
 {
     void* m0; // +0x0
     uint8_t pad8[0x158];
@@ -807,7 +807,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSGeometry_dtor(void*);
 void* BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor(void*, int);
 
-void* NVFlex_DebrisInstanceDataOwner_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NVFlex_DebrisInstanceDataOwner_scalar_deleting_dtor(DebrisInstanceDataOwner* apArg1, int apArg2)
 {
     apArg1->m0 = NVFlex_DebrisInstanceDataOwner_vftable;
     BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor(&apArg1->m160, apArg2);

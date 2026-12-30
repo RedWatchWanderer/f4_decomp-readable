@@ -11358,14 +11358,14 @@ extern "C" {
     float CombatMathUtilities_CalculateDistanceSquared_Box(void* param1, void* param2);
 }
 
-struct TargetObject {
+struct Sphere {
     uint8_t unk_0[16];
-    float unk_10;
+    float fRadius;
 };
 
-bool CombatMathUtilities_CheckIntersection_Sphere_Box(TargetObject* self, void* arBox) {
+bool CombatMathUtilities_CheckIntersection_Sphere_Box(Sphere* self, void* arBox) {
     float result_val = CombatMathUtilities_CalculateDistanceSquared_Box(arBox, (uint8_t*)self + 4);
-    float self_val = self->unk_10;
+    float self_val = self->fRadius;
     return (self_val * self_val) >= result_val;
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Sphere_Box
@@ -11388,14 +11388,14 @@ extern "C" {
     float CombatMathUtilities_CalculateDistanceSquared_Cone(void* param1, void* param2);
 }
 
-struct TargetObject {
+struct Sphere {
     uint8_t unk_0[16];
-    float unk_10;
+    float fRadius;
 };
 
-bool CombatMathUtilities_CheckIntersection_Sphere_Cone(TargetObject* self, void* arCone) {
+bool CombatMathUtilities_CheckIntersection_Sphere_Cone(Sphere* self, void* arCone) {
     float result_val = CombatMathUtilities_CalculateDistanceSquared_Cone(arCone, (uint8_t*)self + 4);
-    float self_val = self->unk_10;
+    float self_val = self->fRadius;
     return (self_val * self_val) >= result_val;
 }
 }   // namespace ns_CombatMathUtilities_CheckIntersection_Sphere_Cone
@@ -11440,25 +11440,25 @@ void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Clear(SmallArray30* array, 
 namespace ns_CombatMathUtilities_ShapeCollection_Clear {
 // src: reasoned name. A small array of items kept inline when the top bit of its capacity word is set, with its count
 // at +0x148.
-struct ClearedInlineArray148 {
+struct ShapeCollection {
     uint32_t capacityAndFlag;  // 000
     uint32_t pad004;           // 004
     union {
-        void* heapItems;         // 008
+        void* ShapeArray_ExtendedBuffer_Core_Buffer;         // 008
         char inlineItems[0x140]; // 008
     };
-    uint32_t count;            // 148
+    uint32_t ShapeArray_iSize;            // 148
 };
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(ClearedInlineArray148* array);  // frees the items
+void BSTSmallArrayHeapAllocatorCore_Deallocate(ShapeCollection* array);  // frees the items
 
 // src: reasoned name (one instance of a clear template). Frees the items, when there are any, and empties the array.
-void CombatMathUtilities_ShapeCollection_Clear(ClearedInlineArray148* array)
+void CombatMathUtilities_ShapeCollection_Clear(ShapeCollection* array)
 {
-    void* items = (array->capacityAndFlag & 0x80000000) ? array->inlineItems : array->heapItems;
+    void* items = (array->capacityAndFlag & 0x80000000) ? array->inlineItems : array->ShapeArray_ExtendedBuffer_Core_Buffer;
     if (items) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-        array->count = 0;
+        array->ShapeArray_iSize = 0;
     }
 }
 }   // namespace ns_CombatMathUtilities_ShapeCollection_Clear
@@ -11620,23 +11620,23 @@ Vector Transform::CombatMathUtilities_Box_TransformPoint(const Vector& input)con
 
 // @f4 0x1409b3980
 namespace ns_CombatMathUtilities_Box_TransformVector {
-struct Vec3
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
-struct Mat3
+struct NiMatrix3
 {
     float m[3][4];
 
-    Vec3 operator*(const Vec3& v) const
+    NiPoint3 operator*(const NiPoint3& v) const
     {
-        return Vec3(*(m + 0)[0] * v.x + m[0][1] * v.y + m[0][0x2] * v.z,
+        return NiPoint3(*(m + 0)[0] * v.x + m[0][1] * v.y + m[0][0x2] * v.z,
                              *(1 + m)[0] * v.x + m[1][1u] * v.y + m[1][2u] * v.z,
                              m[2][0] * v.x + m[2][1] * v.y + m[0x2][2] * v.z);
     }
@@ -11645,12 +11645,12 @@ struct Mat3
 struct Box
 {
     uint8_t pad0[0x10]; // +0x0
-    Mat3 Rotation; // +0x10
+    NiMatrix3 Rotation; // +0x10
 
-    Vec3 CombatMathUtilities_Box_TransformVector(const Vec3& arVector) const;
+    NiPoint3 CombatMathUtilities_Box_TransformVector(const NiPoint3& arVector) const;
 };
 
-Vec3 Box::CombatMathUtilities_Box_TransformVector(const Vec3& arVector) const
+NiPoint3 Box::CombatMathUtilities_Box_TransformVector(const NiPoint3& arVector) const
 {
     return Rotation * arVector;
 }

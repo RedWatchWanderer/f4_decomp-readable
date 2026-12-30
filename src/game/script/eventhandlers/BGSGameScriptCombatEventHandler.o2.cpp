@@ -726,16 +726,16 @@ void BSTScatterTableBase_KillTable_HitFilterSet(void* contents, void (*destroy)(
 void BSTScatterTableKernel_NoOpFunctor_HitFilterSet_address(void* item);
 
 // A BSIntrusiveRefCounted container.
-struct Shared {
-    long refCount;      // 00
+struct HitRegistrationList {
+    long uiRefCount;      // 00
     char pad04[0xc];
     char contents[8];   // 10
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_Release_HitRegistrationList(Shared* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_HitRegistrationList(HitRegistrationList* shared)
 {
-    if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
+    if (shared != NULL && _InterlockedDecrement(&shared->uiRefCount) == 0)
     {
         BSTScatterTableBase_KillTable_HitFilterSet(shared->contents, BSTScatterTableKernel_NoOpFunctor_HitFilterSet_address, true);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -761,16 +761,16 @@ void BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(void* contents, voi
 void BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet_address(void* item);
 
 // A BSIntrusiveRefCounted container.
-struct Shared {
-    long refCount;      // 00
+struct MagicEffectApplyRegistrationList {
+    long uiRefCount;      // 00
     char pad04[0xc];
     char contents[8];   // 10
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_Release_MagicEffectApplyRegistrationList(Shared* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_MagicEffectApplyRegistrationList(MagicEffectApplyRegistrationList* shared)
 {
-    if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
+    if (shared != NULL && _InterlockedDecrement(&shared->uiRefCount) == 0)
     {
         BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(shared->contents, BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet_address, true);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -792,7 +792,7 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(void* entry);
 void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* table, void (*visit)(void* entry), bool clear);
 
-struct Shared
+struct RadiationDamageRegistrationList
 {
     volatile long refCount;     // 0x00
     char pad04[0xc];
@@ -800,7 +800,7 @@ struct Shared
 };
 
 // Drops a reference; the last one clears the table with BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy and frees the object.
-void BSTSmartPointerIntrusiveRefCount_Release_RadiationDamageRegistrationList(Shared* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_RadiationDamageRegistrationList(RadiationDamageRegistrationList* shared)
 {
     if (shared && _InterlockedDecrement(&shared->refCount) == 0)
     {
@@ -1099,7 +1099,7 @@ struct Table
 };
 
 // Owns the table at 0x10.
-struct TableOwner
+struct HitRegistrationList
 {
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
@@ -1113,7 +1113,7 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_HitFilterSet(Table* table, TableE
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool GameScript_Internal_HitRegistrationList_RemoveAllRegistrations(TableOwner* owner, const uint64_t* key)
+bool GameScript_Internal_HitRegistrationList_RemoveAllRegistrations(HitRegistrationList* owner, const uint64_t* key)
 {
     Table* table = &owner->table;
     uint8_t removed;
@@ -1138,7 +1138,7 @@ struct Table
 };
 
 // Owns the table at 0x10.
-struct TableOwner
+struct MagicEffectApplyRegistrationList
 {
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
@@ -1152,7 +1152,7 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_MagicEffectApplyFilterSet(Table* 
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool GameScript_Internal_MagicEffectApplyRegistrationList_RemoveAllRegistrations(TableOwner* owner, const uint64_t* key)
+bool GameScript_Internal_MagicEffectApplyRegistrationList_RemoveAllRegistrations(MagicEffectApplyRegistrationList* owner, const uint64_t* key)
 {
     Table* table = &owner->table;
     uint8_t removed;
@@ -1177,7 +1177,7 @@ struct Table
 };
 
 // Owns the table at 0x10.
-struct TableOwner
+struct RadiationDamageRegistrationList
 {
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
@@ -1191,7 +1191,7 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(Table
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool GameScript_Internal_RadiationDamageRegistrationList_RemoveAllRegistrations(TableOwner* owner, const uint64_t* key)
+bool GameScript_Internal_RadiationDamageRegistrationList_RemoveAllRegistrations(RadiationDamageRegistrationList* owner, const uint64_t* key)
 {
     Table* table = &owner->table;
     uint8_t removed;
@@ -1753,7 +1753,7 @@ namespace ns_BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveFast_BSTA
 // returned (an empty iterator when the array became empty). The array uses include/BSTArray.h; the record and the
 // iterator are private stand-ins in own words.
 
-struct Record
+struct HitFilter
 {
     uint8_t unknown000[0x28];
 };
@@ -1762,17 +1762,17 @@ struct Record
 class RecordIterator
 {
 public:
-    RecordIterator(Record* record) : record(record) {}
+    RecordIterator(HitFilter* record) : record(record) {}
     RecordIterator(const RecordIterator& other) : record(other.record) {}
 
-    Record* record;
+    HitFilter* record;
 };
 
 struct RecordArray
 {
     RecordIterator BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(RecordIterator position);
 
-    Record* data() { return static_cast<Record*>(allocator.data); }
+    HitFilter* data() { return static_cast<HitFilter*>(allocator.data); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1783,7 +1783,7 @@ RecordIterator RecordArray::BSTArray_GameScript_HitFilter_BSTArrayHeapAllocator_
     uint32_t index = static_cast<uint32_t>(position.record - data());
     uint32_t tail = base.size - index - 1;
     uint32_t moveCount = tail < 1 ? tail : 1;
-    base.MoveItems(allocator.data, index, base.size - moveCount, moveCount, sizeof(Record));
+    base.MoveItems(allocator.data, index, base.size - moveCount, moveCount, sizeof(HitFilter));
     if (--base.size == 0)
         return RecordIterator(0);
     return RecordIterator(data() + index);
@@ -2269,25 +2269,25 @@ extern "C" void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Obj
 // @f4 0x1413053a0
 namespace ns_BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCombatEventHandler_2 {
 // A reference-counted object: the count lives at offset 0.
-struct RefCountedObject {
+struct HitFilterSet {
     volatile long refCount;
 };
 
 // A holder whose tracked pointer lives at offset 8.
 struct RefCountHolder {
     void* unk00;
-    RefCountedObject* tracked;
+    HitFilterSet* tracked;
 };
 
 extern "C" void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(void* a, void* b, void* c, void* d);
 extern "C" void GameScript_HitFilterSet_scalar_deleting_dtor(void* object, int reason);
 
-void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCombatEventHandler_2(RefCountHolder* holder, void* aKey, RefCountedObject** newSlot, void* arg4)
+void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCombatEventHandler_2(RefCountHolder* holder, void* aKey, HitFilterSet** newSlot, void* arg4)
 {
     BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(holder, aKey, newSlot, arg4);
 
-    RefCountedObject* newObject = *newSlot;
-    RefCountedObject* oldObject = holder->tracked;
+    HitFilterSet* newObject = *newSlot;
+    HitFilterSet* oldObject = holder->tracked;
     if (newObject != oldObject) {
         if (newObject)
             _InterlockedIncrement(&newObject->refCount);

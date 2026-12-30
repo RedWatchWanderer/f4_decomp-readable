@@ -792,11 +792,11 @@ public:
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, NiPointer<TESObjectREFR>& reference);
 
-struct LocationShape {
+struct BGSPrimitive {
     uint64_t unk00;
-    uint32_t unk08;
-    float width;
-    float length;
+    uint32_t eType;
+    float Radii_x;
+    float Radii_y;
 };
 
 // An AI world location given by a reference and a shape.  src: RTTI
@@ -807,7 +807,7 @@ public:
     void* vtable;
     uint32_t reference;
     uint32_t unk0C;
-    LocationShape* shape;
+    BGSPrimitive* shape;
 };
 
 // Returns the smaller extent of the shape while the reference exists, else 0.
@@ -815,8 +815,8 @@ float BGSAIWorldLocationPrimitive::GetRadius() {
     NiPointer<TESObjectREFR> ref;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&reference, ref);
     if (ref.object) {
-        float length = shape->length;
-        float extent = shape->width;
+        float length = shape->Radii_y;
+        float extent = shape->Radii_x;
         if (extent >= length) {
             extent = length;
         }

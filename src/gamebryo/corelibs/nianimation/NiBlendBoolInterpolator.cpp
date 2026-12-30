@@ -8,13 +8,13 @@
 
 // @f4 0x141c31370
 namespace ns_NiBlendBoolInterpolator_CopyMembers {
-struct Object;
+struct NiBlendBoolInterpolator;
 struct Arg1;
 
-struct Object
+struct NiBlendBoolInterpolator
 {
 	char pad00[0x48];
-	unsigned char u48;
+	unsigned char m_bBoolValue;
 };
 
 struct Arg1
@@ -25,10 +25,10 @@ struct Arg1
 
 void NiBlendInterpolator_CopyMembers();
 
-void NiBlendBoolInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiBlendBoolInterpolator_CopyMembers(NiBlendBoolInterpolator* apThis, Arg1* apArg1)
 {
 	NiBlendInterpolator_CopyMembers();
-	unsigned char u482 = apThis->u48;
+	unsigned char u482 = apThis->m_bBoolValue;
 	apArg1->u48 = (unsigned char)u482;
 }
 }   // namespace ns_NiBlendBoolInterpolator_CopyMembers
@@ -36,38 +36,38 @@ void NiBlendBoolInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x141c313a0
 namespace ns_NiBlendBoolInterpolator_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 1-byte field at +0x48.  src: reasoned name
-struct Record {
+struct NiBlendBoolInterpolator {
     char unknown000[0x48];
-    uint8_t value;
+    uint8_t m_bBoolValue;
 
-    void NiBlendBoolInterpolator_LoadBinary(File* file);
+    void NiBlendBoolInterpolator_LoadBinary(NiStream* file);
 };
 
-void NiBlendInterpolator_LoadBinary(Record* record, File* file);
+void NiBlendInterpolator_LoadBinary(NiBlendBoolInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiBlendBoolInterpolator_LoadBinary(File* file)
+void NiBlendBoolInterpolator::NiBlendBoolInterpolator_LoadBinary(NiStream* file)
 {
     NiBlendInterpolator_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 1);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_bBoolValue, 1);
 }
 }   // namespace ns_NiBlendBoolInterpolator_LoadBinary
 
@@ -92,7 +92,7 @@ void NiBlendBoolInterpolator_RegisterStreamables(void)
 // @f4 0x141c31410
 namespace ns_NiBlendBoolInterpolator_SaveBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -100,31 +100,31 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 // A record with a 1-byte field at +0x48.  src: reasoned name
-struct Record {
+struct NiBlendBoolInterpolator {
     char unknown000[0x48];
-    uint8_t value;
+    uint8_t m_bBoolValue;
 
-    void NiBlendBoolInterpolator_SaveBinary(File* file);
+    void NiBlendBoolInterpolator_SaveBinary(NiStream* file);
 };
 
-void NiBlendInterpolator_SaveBinary(Record* record, File* file);
+void NiBlendInterpolator_SaveBinary(NiBlendBoolInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiBlendBoolInterpolator_SaveBinary(File* file)
+void NiBlendBoolInterpolator::NiBlendBoolInterpolator_SaveBinary(NiStream* file)
 {
     NiBlendInterpolator_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 1);
+    NiBinaryStream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_bBoolValue, 1);
 }
 }   // namespace ns_NiBlendBoolInterpolator_SaveBinary
 
@@ -283,24 +283,24 @@ NiObject* NiBlendBoolInterpolator::CreateObject()
 
 // @f4 0x141c31560
 namespace ns_NiBlendBoolInterpolator_ctor_bool {
-struct Object;
+struct NiBlendBoolInterpolator;
 
-struct Object
+struct NiBlendBoolInterpolator
 {
 	void** pVtable;
 	char pad08[0x40];
-	unsigned char u48;
+	unsigned char m_bBoolValue;
 };
 
 extern unsigned char NiInterpolator_INVALID_BOOL;
 extern void* NiBlendBoolInterpolator_vftable[];
 void NiBlendInterpolator_ctor_bool();
 
-Object* NiBlendBoolInterpolator_ctor_bool(Object* apThis)
+NiBlendBoolInterpolator* NiBlendBoolInterpolator_ctor_bool(NiBlendBoolInterpolator* apThis)
 {
 	NiBlendInterpolator_ctor_bool();
 	apThis->pVtable = NiBlendBoolInterpolator_vftable;
-	apThis->u48 = (unsigned char)NiInterpolator_INVALID_BOOL;
+	apThis->m_bBoolValue = (unsigned char)NiInterpolator_INVALID_BOOL;
 	return apThis;
 }
 }   // namespace ns_NiBlendBoolInterpolator_ctor_bool
@@ -315,24 +315,24 @@ bool NiBlendBoolInterpolator_IsBoolValueSupported(const NiBlendBoolInterpolator*
 
 // @f4 0x141c31660
 namespace ns_NiBlendBoolInterpolator_ctor {
-struct Object;
+struct NiBlendBoolInterpolator;
 
-struct Object
+struct NiBlendBoolInterpolator
 {
 	void** pVtable;
 	char pad08[0x40];
-	unsigned char u48;
+	unsigned char m_bBoolValue;
 };
 
 extern unsigned char NiInterpolator_INVALID_BOOL;
 extern void* NiBlendBoolInterpolator_vftable[];
 void NiBlendInterpolator_ctor();
 
-Object* NiBlendBoolInterpolator_ctor(Object* apThis)
+NiBlendBoolInterpolator* NiBlendBoolInterpolator_ctor(NiBlendBoolInterpolator* apThis)
 {
 	NiBlendInterpolator_ctor();
 	apThis->pVtable = NiBlendBoolInterpolator_vftable;
-	apThis->u48 = (unsigned char)NiInterpolator_INVALID_BOOL;
+	apThis->m_bBoolValue = (unsigned char)NiInterpolator_INVALID_BOOL;
 	return apThis;
 }
 }   // namespace ns_NiBlendBoolInterpolator_ctor

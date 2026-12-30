@@ -7,7 +7,7 @@
 namespace ns_Scaleform_Render_VertexPath_AddVertex {
 extern "C" void Scaleform_Render_ArrayPaged_Scaleform_Render_VertexBasic_4_16_allocPage(void* self, uint64_t count);
 
-struct Cls {
+struct VertexPath {
     uint8_t unk00[8];
     uint64_t unk08;
     uint64_t unk10;
@@ -15,10 +15,10 @@ struct Cls {
     void** unk20;
 };
 
-extern "C" void Scaleform_Render_VertexPath_AddVertex(Cls* self, float a, float b)
+extern "C" void Scaleform_Render_VertexPath_AddVertex(VertexPath* self, float a, float b)
 {
     uint64_t rdi = self->unk10 >> 4;
-    Cls* rbx = reinterpret_cast<Cls*>(reinterpret_cast<uint8_t*>(self) + 8);
+    VertexPath* rbx = reinterpret_cast<VertexPath*>(reinterpret_cast<uint8_t*>(self) + 8);
     float pair[2];
     pair[0] = a;
     pair[1] = b;
@@ -432,7 +432,7 @@ void InsertArenaPointerTableBlockOfSize80(uintptr_t* fields, size_t index) {
 
 // @f4 0x14242fde0
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_dataPtr {
-struct Element
+struct PathBasic
 {
     uint64_t unknown000;
 };
@@ -443,12 +443,12 @@ struct Object
     uint64_t count;
     uint64_t capacity;
     uint8_t unknown018[0x8];
-    Element** blocks;
+    PathBasic** blocks;
 };
 
 void Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_allocPage(Object* object, uint64_t blockIndex);
 
-Element* Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_dataPtr(Object* object)
+PathBasic* Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_dataPtr(Object* object)
 {
     uint64_t blockIndex = object->count >> 2;
     if (blockIndex >= object->capacity)
@@ -456,7 +456,7 @@ Element* Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_dataPtr(Obje
         Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_allocPage(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->count & 3;
-    Element* block = object->blocks[blockIndex];
+    PathBasic* block = object->blocks[blockIndex];
     return &block[slot];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_PathBasic_2_4_dataPtr

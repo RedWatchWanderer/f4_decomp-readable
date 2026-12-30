@@ -78,16 +78,16 @@ struct HullSettings {
 };
 
 // Descriptor with two embedded vertex lists read by the second build step.
-struct HullMeshDesc {
+struct hkGeometry {
     unsigned char pad00[0x10];
-    HullPointList list10;
-    HullPointList list20;
+    HullPointList m_vertices;
+    HullPointList m_triangles;
 };
 
 void hkgpConvexHull_ctor(hkgpConvexHull* hull);
 void hkgpConvexHull_BuildConfig_ctor(HullSettings* settings);
 int hkgpConvexHull_build_hkStridedVertices(hkgpConvexHull* hull, HullPointList* points, HullSettings* settings);
-void hkgpConvexHull_generateGeometry(hkgpConvexHull* hull, int mode, HullMeshDesc* desc, int arg4, bool flag);
+void hkgpConvexHull_generateGeometry(hkgpConvexHull* hull, int mode, hkGeometry* desc, int arg4, bool flag);
 void hkgpConvexHull_buildIndices(hkgpConvexHull* hull, float tolerance, bool flag);
 void hkgpConvexHull_fetchPlanes(hkgpConvexHull* hull, HullPointList* out);
 void hkgpConvexHull_dtor(hkgpConvexHull* hull);
@@ -95,7 +95,7 @@ void hkgpConvexHull_dtor(hkgpConvexHull* hull);
 // Builds a convex hull over a vertex list: constructs the hull and its settings block, runs the build
 // step (result -1 means the build failed and the post-processing and copy are skipped), then copies
 // the hull's result into the caller's output list. The hull object is released on both paths.
-void hkGeometryUtility_createConvexGeometry_hkArray(HullPointList* points, HullMeshDesc* desc, HullPointList* out) {
+void hkGeometryUtility_createConvexGeometry_hkArray(HullPointList* points, hkGeometry* desc, HullPointList* out) {
     hkgpConvexHull hull;
     HullSettings settings;
     hkgpConvexHull_ctor(&hull);
@@ -137,15 +137,15 @@ struct StackObj20
     unsigned int mc;
 };
 
-struct Object;
+struct hkGeometry;
 struct Object2;
 
-struct Object
+struct hkGeometry
 {
     uint8_t pad0[0x18];
-    int m18;
+    int m_vertices_m_size;
     uint8_t pad1c[0xc];
-    int m28;
+    int m_triangles_m_size;
 };
 
 struct Object2
@@ -161,7 +161,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkGeometryUtility_createConvexGeometry(void*, void*);
 void hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations(void*, void*, void*);
 
-void hkGeometryUtility_createGeometryFromPlaneEquations(void* apArg1, Object* apArg2)
+void hkGeometryUtility_createGeometryFromPlaneEquations(void* apArg1, hkGeometry* apArg2)
 {
     __int64 tmp;
     StackObj20 verts;
@@ -180,8 +180,8 @@ void hkGeometryUtility_createGeometryFromPlaneEquations(void* apArg1, Object* ap
     }
     else
     {
-        apArg2->m28 = 0;
-        apArg2->m18 = 0;
+        apArg2->m_triangles_m_size = 0;
+        apArg2->m_vertices_m_size = 0;
     }
     unsigned int capacity = verts.mc;
     verts.m8 = 0;
@@ -767,18 +767,18 @@ struct hkMemoryRouter {
     hkLifoAllocator m_stack;
 };
 
-struct Elem { uint64_t d[2]; };
+struct hkVector4f { uint64_t d[2]; };
 
-Elem* hkAllocateStack_hkVector4f(int numElems) {
+hkVector4f* hkAllocateStack_hkVector4f(int numElems) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((numElems * (int)sizeof(hkVector4f)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
-        return (Elem*)cur;
+        return (hkVector4f*)cur;
     }
-    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (hkVector4f*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hkVector4f
 
@@ -802,14 +802,14 @@ struct ScrapHeap {
 void hkLifoAllocator_slowBlockFree(ScrapHeap* heap, void* block, int size);
 
 // src: reasoned name
-struct Entry16 {
+struct hkVector4f {
     char data[0x10];
 };
 
 // Frees a block of count entries: pops it off the scrap heap when it is the last block, else hands it back.
-void hkDeallocateStack_hkVector4f(Entry16* block, int count)
+void hkDeallocateStack_hkVector4f(hkVector4f* block, int count)
 {
-    int size = (count * (int)sizeof(Entry16) + 0x7f) & ~0x7f;
+    int size = (count * (int)sizeof(hkVector4f) + 0x7f) & ~0x7f;
     ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (size + 0xf) & ~0xf;
     if (size <= heap->limit && (char*)block + aligned == heap->top && heap->base != (char*)block)
@@ -843,7 +843,7 @@ struct StackAllocator
 
 void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* allocator, int32_t bytes);
 
-struct ScratchEntry
+struct hkVector4f
 {
     uint64_t first;
     uint64_t second;
@@ -852,7 +852,7 @@ struct ScratchEntry
 inline void* AllocateStackEntries(int32_t count)
 {
     StackAllocator* allocator = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    const int32_t bytes = (count * static_cast<int32_t>(sizeof(ScratchEntry)) + 127) & ~127;
+    const int32_t bytes = (count * static_cast<int32_t>(sizeof(hkVector4f)) + 127) & ~127;
     char* start = allocator->cursor;
     char* end = start + bytes;
     if (bytes > allocator->slabSize || end > allocator->end)
@@ -863,10 +863,10 @@ inline void* AllocateStackEntries(int32_t count)
 
 struct ScratchArray
 {
-    ScratchEntry* entries;
+    hkVector4f* entries;
     int32_t count;
     int32_t capacityAndFlags;
-    ScratchEntry* localStorage;
+    hkVector4f* localStorage;
     int32_t localCapacity;
 
     ScratchArray* hkLocalArray_hkVector4f_ctor(int32_t capacity);
@@ -879,7 +879,7 @@ ScratchArray* ScratchArray::hkLocalArray_hkVector4f_ctor(int32_t capacity)
     localCapacity = capacity;
     entries = 0;
     count = 0;
-    ScratchEntry* storage = capacity ? static_cast<ScratchEntry*>(AllocateStackEntries(capacity)) : 0;
+    hkVector4f* storage = capacity ? static_cast<hkVector4f*>(AllocateStackEntries(capacity)) : 0;
     entries = storage;
     localStorage = storage;
     capacityAndFlags = capacity | kExternalStorage;
@@ -952,7 +952,7 @@ struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,u
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
-struct Object{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;ArrayStorage first;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;ArrayStorage second;void MinBoundingSphereFinder_SimplexBoundingSphere_dtor();};void Object::MinBoundingSphereFinder_SimplexBoundingSphere_dtor(){second.release(16);first.release(16);}
+struct SimplexBoundingSphere{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;ArrayStorage first;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;ArrayStorage second;void MinBoundingSphereFinder_SimplexBoundingSphere_dtor();};void SimplexBoundingSphere::MinBoundingSphereFinder_SimplexBoundingSphere_dtor(){second.release(16);first.release(16);}
 }   // namespace ns_MinBoundingSphereFinder_SimplexBoundingSphere_dtor
 
 // @f4 0x1416a22e0
@@ -1026,17 +1026,17 @@ struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* (*Allocate)(Heap*
 // @f4 0x1416a2720
 namespace ns_hkArrayBase_hkVector4f_expandBy {
 // src: reasoned name
-struct Element10 {
+struct hkVector4f {
     char unknown00[0x10];
 };
 
 // A growable array: data, size, then capacity with two flag bits on top.  src: modding community (Scaleform ArrayData)
 struct ArrayData10 {
-    Element10* data;
+    hkVector4f* data;
     int size;
     int capacity;
 
-    Element10* hkArrayBase_hkVector4f_expandBy(void* heap, int count);
+    hkVector4f* hkArrayBase_hkVector4f_expandBy(void* heap, int count);
 };
 
 // The array's allocation policy (stateless).  src: reasoned name
@@ -1045,7 +1045,7 @@ struct ArrayAllocator {
 };
 
 // Appends `count` uninitialised elements and returns the first of them.
-Element10* ArrayData10::hkArrayBase_hkVector4f_expandBy(void* heap, int count)
+hkVector4f* ArrayData10::hkArrayBase_hkVector4f_expandBy(void* heap, int count)
 {
     int oldSize = size;
     int needed = oldSize + count;
@@ -1055,7 +1055,7 @@ Element10* ArrayData10::hkArrayBase_hkVector4f_expandBy(void* heap, int count)
         if (needed < grown)
             needed = grown;
         ArrayAllocator allocator;
-        allocator.hkArrayUtil_reserve(heap, this, needed, sizeof(Element10));
+        allocator.hkArrayUtil_reserve(heap, this, needed, sizeof(hkVector4f));
     }
     size += count;
     return data + oldSize;
@@ -1064,9 +1064,9 @@ Element10* ArrayData10::hkArrayBase_hkVector4f_expandBy(void* heap, int count)
 
 // @f4 0x1416a27c0
 namespace ns_hkArrayBase_hkVector4f_copyFromArray {
-struct Allocator;struct Vtable {void* slots[3];void* (*Allocate)(Allocator*,int&);void (*Free)(Allocator*,void*,int);};struct Allocator{Vtable* vtable;void* Allocate(int& n){return vtable->Allocate(this,n);}void Free(void* p,int n){vtable->Free(this,p,n);}};
-struct Array{__m128* data;int count,capacity;Array& hkArrayBase_hkVector4f_copyFromArray(Allocator&,const Array&);};
-Array& Array::hkArrayBase_hkVector4f_copyFromArray(Allocator& allocator,const Array& other){
+struct hkMemoryAllocator;struct Vtable {void* slots[3];void* (*Allocate)(hkMemoryAllocator*,int&);void (*Free)(hkMemoryAllocator*,void*,int);};struct hkMemoryAllocator{Vtable* vtable;void* Allocate(int& n){return vtable->Allocate(this,n);}void Free(void* p,int n){vtable->Free(this,p,n);}};
+struct Array{__m128* data;int count,capacity;Array& hkArrayBase_hkVector4f_copyFromArray(hkMemoryAllocator&,const Array&);};
+Array& Array::hkArrayBase_hkVector4f_copyFromArray(hkMemoryAllocator& allocator,const Array& other){
  int cap=capacity&0x3fffffff;
  if(cap<other.count){if(capacity>=0)allocator.Free(data,cap*16);int bytes=other.count*16;data=(__m128*)allocator.Allocate(bytes);capacity=bytes/16;}
  int n=other.count;count=n;

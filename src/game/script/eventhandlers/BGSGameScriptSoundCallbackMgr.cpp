@@ -316,7 +316,7 @@ void GameScript_SoundCallbackMgr_SoundCompletionCallback(void* soundId, bool com
 
 // @f4 0x1413565e0
 namespace ns_GameScript_SoundMgrInternal_WaitingOnSoundScripts_ResumeAllScripts {
-struct Object;
+struct WaitingOnSoundScripts;
 struct Object2;
 struct Object3;
 struct Object4;
@@ -324,7 +324,7 @@ struct Object5;
 struct Object6;
 struct Object7;
 
-struct Object
+struct WaitingOnSoundScripts
 {
     uint8_t pad0[0x8];
     Object5* m8;
@@ -419,7 +419,7 @@ struct Object7
 
 void BSTArrayHeapAllocator_Deallocate(Object4*);
 
-void GameScript_SoundMgrInternal_WaitingOnSoundScripts_ResumeAllScripts(Object* apArg1, void* apArg2)
+void GameScript_SoundMgrInternal_WaitingOnSoundScripts_ResumeAllScripts(WaitingOnSoundScripts* apArg1, void* apArg2)
 {
     for (unsigned int index = 0; index < apArg1->m18; ++index)
     {
@@ -668,7 +668,7 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_SoundMgrInternal(Cls* self, vo
 
 // @f4 0x1413569e0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr {
-struct RefObj {
+struct WaitingOnSoundScripts {
     volatile long refCount;
     uint32_t unk04;
     uint64_t member08;
@@ -682,11 +682,11 @@ void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(uint64_t* m)
 }
 
 struct SmartPtr {
-    RefObj* ptr;
+    WaitingOnSoundScripts* ptr;
 
     __forceinline SmartPtr& operator=(const SmartPtr& other) {
-        RefObj* old = ptr;
-        RefObj* p = other.ptr;
+        WaitingOnSoundScripts* old = ptr;
+        WaitingOnSoundScripts* p = other.ptr;
         if (p != old) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
@@ -885,7 +885,7 @@ struct SharedPayload
     void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor();
 };
 
-struct SharedBlock
+struct WaitingOnSoundScripts
 {
     long refCount;
     unsigned char pad04[0x4];
@@ -897,13 +897,13 @@ struct SharedHandle
     void BSTScatterTableEntry_dtor_SoundMgrInternal();
 
     void* unk00;
-    SharedBlock* block;
+    WaitingOnSoundScripts* block;
     void* cached;
 };
 
 void SharedHandle::BSTScatterTableEntry_dtor_SoundMgrInternal()
 {
-    SharedBlock* shared = block;
+    WaitingOnSoundScripts* shared = block;
     cached = 0;
     if (shared && _InterlockedDecrement(&shared->refCount) == 0) {
         shared->payload.BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor();
@@ -1179,9 +1179,9 @@ SharedValueArrayOwner* DestroySharedValueArrayOwner(SharedValueArrayOwner* owner
 
 // @f4 0x141357330
 namespace ns_GameScript_SoundCallbackMgr_scalar_deleting_dtor {
-struct Object;
+struct SoundCallbackMgr;
 
-struct Object
+struct SoundCallbackMgr
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -1197,7 +1197,7 @@ void BSTScatterTableKernel_NoOpFunctor_SoundMgrInternal();
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* GameScript_SoundCallbackMgr_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* GameScript_SoundCallbackMgr_scalar_deleting_dtor(SoundCallbackMgr* apArg1, int apArg2)
 {
     apArg1->m0 = GameScript_SoundCallbackMgr_vftable;
     BSTScatterTableBase_KillTable_SoundMgrInternal(&apArg1->m20, BSTScatterTableKernel_NoOpFunctor_SoundMgrInternal, 1);
@@ -1691,7 +1691,7 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(void* member);
 
-class SharedData
+class WaitingOnSoundScripts
 {
 public:
     static void operator delete(void* memory)
@@ -1706,7 +1706,7 @@ public:
     char member08[0x10];        // 0x08
 };
 
-void BSTSmartPointerIntrusiveRefCount_Release_SoundMgrInternal(SharedData* data)
+void BSTSmartPointerIntrusiveRefCount_Release_SoundMgrInternal(WaitingOnSoundScripts* data)
 {
     if (data && _InterlockedDecrement(&data->refCount) == 0)
     {

@@ -15,7 +15,7 @@
 
 // @f4 0x14038d6c0
 namespace ns_BGSReferenceEffect_ctor {
-struct Object
+struct BGSReferenceEffect
 {
 	void** pVtable;
 	char pad08[0x12];
@@ -25,10 +25,10 @@ struct Object
 	volatile unsigned __int64 u28;
 	volatile unsigned int u30;
 };
-void TESForm_ctor(Object* apThis);
+void TESForm_ctor(BGSReferenceEffect* apThis);
 extern void* BGSReferenceEffect_vftable[];
 
-Object* BGSReferenceEffect_ctor(Object* apThis)
+BGSReferenceEffect* BGSReferenceEffect_ctor(BGSReferenceEffect* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->u1a = 0x3c;
@@ -636,11 +636,11 @@ namespace ns_BGSReferenceEffect_ClearData {
 class BGSArtObject;
 class TESEffectShader;
 
-struct BGSReferenceEffectData
+struct Data
 {
-    BGSArtObject* artObject;
-    TESEffectShader* effectShader;
-    uint32_t flags;
+    BGSArtObject* pArtObject;
+    TESEffectShader* pEffectShader;
+    uint32_t uiFlags;
 };
 
 // src: RTTI (BGSReferenceEffect)
@@ -650,14 +650,14 @@ public:
     void ClearData();
 
     unsigned char unknown000[0x20];
-    BGSReferenceEffectData data;
+    Data data;
 };
 
 void BGSReferenceEffect::ClearData()
 {
-    data.artObject = 0;
-    data.effectShader = 0;
-    data.flags = 0;
+    data.pArtObject = 0;
+    data.pEffectShader = 0;
+    data.uiFlags = 0;
 }
 }   // namespace ns_BGSReferenceEffect_ClearData
 

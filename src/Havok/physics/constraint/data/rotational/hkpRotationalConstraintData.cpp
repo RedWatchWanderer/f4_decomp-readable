@@ -61,9 +61,9 @@ void* hkpRotationalConstraintData_isValid(Object* apArg1, Object2* apArg2)
 
 // @f4 0x141f77730
 namespace ns_hkpRotationalConstraintData_getConstraintInfo {
-struct Object;
+struct hkpRotationalConstraintData;
 
-struct Object
+struct hkpRotationalConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -71,7 +71,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpRotationalConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpRotationalConstraintData_getConstraintInfo(hkpRotationalConstraintData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x80, apArg2);
 }
@@ -111,20 +111,20 @@ void hkpRotationalConstraintData::getRuntimeInfo(hkBool wantRuntime, hkpConstrai
 
 // @f4 0x141f77770
 namespace ns_hkpRotationalConstraintData_Atoms_ctor {
-struct Object;
+struct Atoms;
 
-struct Object
+struct Atoms
 {
-    unsigned short m0; // +0x0
+    unsigned short m_rotations_m_type; // +0x0
     uint8_t pad2[0x6e];
-    unsigned short m70; // +0x70
+    unsigned short m_ang_m_type; // +0x70
 };
 
 
-Object* hkpRotationalConstraintData_Atoms_ctor(Object* apArg1)
+Atoms* hkpRotationalConstraintData_Atoms_ctor(Atoms* apArg1)
 {
-    apArg1->m0 = 4;
-    apArg1->m70 = 0xd;
+    apArg1->m_rotations_m_type = 4;
+    apArg1->m_ang_m_type = 0xd;
     return apArg1;
 }
 }   // namespace ns_hkpRotationalConstraintData_Atoms_ctor

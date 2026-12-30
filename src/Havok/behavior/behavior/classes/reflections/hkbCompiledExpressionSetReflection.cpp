@@ -108,16 +108,16 @@ hkbCompiledExpressionSet_Token_ctor::hkbCompiledExpressionSet_Token_ctor()
 
 // @f4 0x141de1080
 namespace ns_hkbCompiledExpressionSet_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbCompiledExpressionSet;
 
-struct Object
+struct hkbCompiledExpressionSet
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbCompiledExpressionSet_vftable[];
 
-Object* hkbCompiledExpressionSet_ctor(Object* apArg1)
+hkbCompiledExpressionSet* hkbCompiledExpressionSet_ctor(hkbCompiledExpressionSet* apArg1)
 {
     apArg1->m0 = hkbCompiledExpressionSet_vftable;
     return apArg1;

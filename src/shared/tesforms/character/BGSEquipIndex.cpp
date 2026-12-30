@@ -5,24 +5,24 @@
 // @f4 0x1402abb20
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity);
 
-struct Buffer {
+struct BGSSaveGameBuffer {
     uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void BGSEquipIndex_SaveGame(uint32_t* value, Buffer* buffer)
+extern "C" void BGSEquipIndex_SaveGame(uint32_t* value, BGSSaveGameBuffer* buffer)
 {
-    uint32_t newSize = buffer->size + 4;
+    uint32_t newSize = buffer->iBufferPosition + 4;
     uint32_t val = *value;
-    if (newSize > buffer->capacity) {
+    if (newSize > buffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
     }
-    uint32_t size = buffer->size;
-    uint8_t* data = buffer->data;
+    uint32_t size = buffer->iBufferPosition;
+    uint8_t* data = buffer->Buffer;
     *reinterpret_cast<uint32_t*>(data + size) = val;
-    buffer->size = newSize;
+    buffer->iBufferPosition = newSize;
 }
 
 // @f4 0x1402abb70

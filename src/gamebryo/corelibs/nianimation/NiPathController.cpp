@@ -115,7 +115,7 @@ private:
 
 static_assert(sizeof(NiTimeController) == 72, "layout");
 
-class NiPathData : public NiObject
+class NiPosData : public NiObject
 {
 };
 
@@ -170,7 +170,7 @@ private:
     NiTFlags m_uFlags;
     unsigned int m_uiLastPathIdx;
     unsigned int m_uiLastPctIdx;
-    NiPathData* m_spPathData;
+    NiPosData* m_spPathData;
     NiFloatData* m_spPctData;
     float* m_pfPartialLength;
     float m_fTotalLength;
@@ -371,17 +371,17 @@ struct NiPosData_141c40680
 
 struct NiStream_141c40680;
 
-struct NiPathController_141c40680
+struct NiPathController
 {
     uint8_t pad0[0x48];
-    uint16_t flags;
+    uint16_t m_uFlags;
     uint8_t pad4a[0xe];
-    NiObject_141c40680* pathData;
-    NiObject_141c40680* pctData;
+    NiObject_141c40680* m_spPathData;
+    NiObject_141c40680* m_spPctData;
     uint8_t pad68[0x8];
-    float totalLength;
+    float m_fTotalLength;
     uint8_t pad74[0xc];
-    float maxCurvature;
+    float m_fMaxCurvature;
 };
 
 typedef float (*GetterFunc_141c40680)(void*, uint32_t);
@@ -390,19 +390,19 @@ extern GetterFunc_141c40680 NiAnimationKey_ms_curves_6[];
 
 void NiTimeController_LinkObject(void*);
 NiObject_141c40680* NiStream_GetObjectFromLinkID(void*);
-float NiPathController_GetTotalPathLength(const NiPathController_141c40680*);
+float NiPathController_GetTotalPathLength(const NiPathController*);
 
-void NiPathController_LinkObject(NiPathController_141c40680* object, NiStream_141c40680* stream)
+void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* stream)
 {
     NiTimeController_LinkObject(object);
 
     NiObject_141c40680* pathData = NiStream_GetObjectFromLinkID(stream);
-    NiObject_141c40680* oldPathData = object->pathData;
+    NiObject_141c40680* oldPathData = object->m_spPathData;
     if (oldPathData != pathData)
     {
         if (pathData)
             _InterlockedIncrement(&pathData->refCount);
-        object->pathData = pathData;
+        object->m_spPathData = pathData;
         if (oldPathData)
         {
             long count0 = _InterlockedDecrement(&oldPathData->refCount);
@@ -414,12 +414,12 @@ void NiPathController_LinkObject(NiPathController_141c40680* object, NiStream_14
     }
 
     NiObject_141c40680* pctData = NiStream_GetObjectFromLinkID(stream);
-    NiObject_141c40680* oldPctData = object->pctData;
+    NiObject_141c40680* oldPctData = object->m_spPctData;
     if (oldPctData != pctData)
     {
         if (pctData)
             _InterlockedIncrement(&pctData->refCount);
-        object->pctData = pctData;
+        object->m_spPctData = pctData;
         if (oldPctData)
         {
             long count1 = _InterlockedDecrement(&oldPctData->refCount);
@@ -430,14 +430,14 @@ void NiPathController_LinkObject(NiPathController_141c40680* object, NiStream_14
         }
     }
 
-    object->flags |= 1;
-    if (((((uint8_t)(object->flags >> 4)) & 1) != 0) && ((((uint8_t)object->flags) & 1) != 0))
+    object->m_uFlags |= 1;
+    if (((((uint8_t)(object->m_uFlags >> 4)) & 1) != 0) && ((((uint8_t)object->m_uFlags) & 1) != 0))
     {
-        object->totalLength = NiPathController_GetTotalPathLength(object);
-        (&object->flags)[0] &= 0xfffe;
+        object->m_fTotalLength = NiPathController_GetTotalPathLength(object);
+        (&object->m_uFlags)[0] &= 0xfffe;
     }
 
-    NiObject_141c40680* data = object->pathData;
+    NiObject_141c40680* data = object->m_spPathData;
     if (data)
     {
         NiPosData_141c40680* posData = (NiPosData_141c40680*)data;
@@ -447,7 +447,7 @@ void NiPathController_LinkObject(NiPathController_141c40680* object, NiStream_14
         {
             int32_t index = posData->index;
             GetterFunc_141c40680 getter = NiAnimationKey_ms_curves_6[index];
-            object->maxCurvature = getter(context, count);
+            object->m_fMaxCurvature = getter(context, count);
         }
     }
 }
@@ -609,31 +609,31 @@ uint64_t NiPathController_SaveBinary(uint64_t self, uint64_t kStream)
 
 // @f4 0x141c40b60
 namespace ns_NiPathController_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct NiPathController;
+struct NiPosData;
+struct NiFloatData;
 
-struct Object
+struct NiPathController
 {
     void* m0; // +0x0
     uint8_t pad8[0x50];
-    Object2* m58; // +0x58
-    Object3* m60; // +0x60
-    void* m68; // +0x68
+    NiPosData* m_spPathData; // +0x58
+    NiFloatData* m_spPctData; // +0x60
+    void* m_pfPartialLength; // +0x68
 };
 
-struct Object2
+struct NiPosData
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct NiFloatData
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -641,41 +641,41 @@ extern unsigned char NiPathController_vftable[];
 void NiFree_NiMemoryDefines(void*);
 void NiTimeController_dtor(void*);
 
-void NiPathController_dtor(Object* apArg1)
+void NiPathController_dtor(NiPathController* apArg1)
 {
     apArg1->m0 = NiPathController_vftable;
-    if (apArg1->m58 != 0)
+    if (apArg1->m_spPathData != 0)
     {
-        Object2* value = apArg1->m58;
-        apArg1->m58 = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        NiPosData* value = apArg1->m_spPathData;
+        apArg1->m_spPathData = 0;
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apArg1->m60 != 0)
+    if (apArg1->m_spPctData != 0)
     {
-        Object3* value3 = apArg1->m60;
-        apArg1->m60 = 0;
-        if (_InterlockedDecrement((long*)&value3->m8) == 0)
+        NiFloatData* value3 = apArg1->m_spPctData;
+        apArg1->m_spPctData = 0;
+        if (_InterlockedDecrement((long*)&value3->m_uiRefCount) == 0)
         {
             value3->vf1();
         }
     }
-    NiFree_NiMemoryDefines(apArg1->m68);
-    if (apArg1->m60 != 0)
+    NiFree_NiMemoryDefines(apArg1->m_pfPartialLength);
+    if (apArg1->m_spPctData != 0)
     {
-        Object3* value6 = apArg1->m60;
-        if (_InterlockedDecrement((long*)&apArg1->m60->m8) == 0)
+        NiFloatData* value6 = apArg1->m_spPctData;
+        if (_InterlockedDecrement((long*)&apArg1->m_spPctData->m_uiRefCount) == 0)
         {
             value6->vf1();
         }
     }
-    if (apArg1->m58 != 0)
+    if (apArg1->m_spPathData != 0)
     {
-        Object2* value8 = apArg1->m58;
-        if (_InterlockedDecrement((long*)&apArg1->m58->m8) == 0)
+        NiPosData* value8 = apArg1->m_spPathData;
+        if (_InterlockedDecrement((long*)&apArg1->m_spPathData->m_uiRefCount) == 0)
         {
             value8->vf1();
         }
@@ -1410,23 +1410,23 @@ namespace ns_NiPathController_SetConstantVelocityData {
 extern "C" float NiPathController_GetTotalPathLength(void* aSelf);
 
 // The object.  src: reasoned name
-struct Self
+struct NiPathController
 {
     char pad000[0x48];
-    unsigned short m_uFlags48;  // 0x48
+    unsigned short m_uFlags;  // 0x48
     char pad04A[0x26];
-    float m_f70;                // 0x70
+    float m_fTotalLength;                // 0x70
 };
 
 // Refreshes the value when the object is dirty.
 // src: reasoned name
-void NiPathController_SetConstantVelocityData(Self* self)
+void NiPathController_SetConstantVelocityData(NiPathController* self)
 {
-    if (self->m_uFlags48 & 1)
+    if (self->m_uFlags & 1)
     {
-        float* pValue = &self->m_f70;
+        float* pValue = &self->m_fTotalLength;
         *pValue = NiPathController_GetTotalPathLength(self);
-        self->m_uFlags48 &= 0xFFFE;
+        self->m_uFlags &= 0xFFFE;
     }
 }
 }   // namespace ns_NiPathController_SetConstantVelocityData
@@ -1443,7 +1443,7 @@ void CreateNS_NiPathController_Create(void)
 
 // @f4 0x141c42420
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathController {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -1451,18 +1451,18 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathController(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathController(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiPathController
 
 // @f4 0x141c42440
 namespace ns_NiBinaryStreamLoadEnum_NiPathController_BankDir {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -1471,12 +1471,12 @@ struct Stream
 	virtual void F4();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoadEnum_NiPathController_BankDir(Stream* apThis, void* apValue)
+void NiBinaryStreamLoadEnum_NiPathController_BankDir(NiBinaryStream* apThis, void* apValue)
 {
-	apThis->iPos += apThis->Read(apValue, 4);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
 }
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPathController_BankDir
 
@@ -1551,7 +1551,7 @@ void TransferStreamWord(PositionTrackingStream* stream, void* buffer)
 
 // @f4 0x141c424a0
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController {
-struct SubObject
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -1559,20 +1559,20 @@ struct SubObject
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t unknown028(uint64_t value, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x398];
-    SubObject* unknown398;
+    NiBinaryStream* m_pkIstr;
 };
 
-void NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController(Object* object, uint64_t value)
+void NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController(NiStream* object, uint64_t value)
 {
-    SubObject* subObject = object->unknown398;
+    NiBinaryStream* subObject = object->m_pkIstr;
     uint64_t result = subObject->unknown028(value, 2);
-    subObject->total += result;
+    subObject->m_uiAbsoluteCurrentPos += result;
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController
 
@@ -1599,15 +1599,15 @@ void NiStreamLoadEnum_NiPathController_BankDir(char* apThis, void* apValue)
 
 // @f4 0x141c42500
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController(Object* object, void* context)
+void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 2);
     vo->total += value;
 }
@@ -1615,15 +1615,15 @@ void NiStreamSaveBinary_NiTFlags_unsigned_short_NiPathController(Object* object,
 
 // @f4 0x141c42530
 namespace ns_NiStreamSaveEnum_NiPathController_BankDir {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveEnum_NiPathController_BankDir(Object* object, void* context)
+void NiStreamSaveEnum_NiPathController_BankDir(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -1679,7 +1679,7 @@ bool NiPathController_IsTransformController(const NiPathController*)
 namespace ns_NiPathController_SetAllowFlip {
 // NiPathController_SetAllowFlip: sets or clears flag 0x4 of the 16-bit flags at +0x48.
 // src: reasoned (name unknown)
-struct Object {
+struct NiPathController {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -1687,19 +1687,19 @@ struct Object {
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint16_t flags;  // 48
+    uint64_t m_pkTarget;  // 38
+    uint64_t m_spNext;  // 40
+    uint16_t m_uFlags;  // 48
 
     void NiPathController_SetAllowFlip(bool a_set);
 };
 
-void Object::NiPathController_SetAllowFlip(bool a_set)
+void NiPathController::NiPathController_SetAllowFlip(bool a_set)
 {
     if (a_set) {
-        flags |= 0x4;
+        m_uFlags |= 0x4;
     } else {
-        flags &= ~0x4;
+        m_uFlags &= ~0x4;
     }
 }
 }   // namespace ns_NiPathController_SetAllowFlip
@@ -1708,7 +1708,7 @@ void Object::NiPathController_SetAllowFlip(bool a_set)
 namespace ns_NiPathController_SetBank {
 // NiPathController_SetBank: sets or clears flag 0x8 of the 16-bit flags at +0x48.
 // src: reasoned (name unknown)
-struct Object {
+struct NiPathController {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -1716,31 +1716,31 @@ struct Object {
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint16_t flags;  // 48
+    uint64_t m_pkTarget;  // 38
+    uint64_t m_spNext;  // 40
+    uint16_t m_uFlags;  // 48
 
     void NiPathController_SetBank(bool a_set);
 };
 
-void Object::NiPathController_SetBank(bool a_set)
+void NiPathController::NiPathController_SetBank(bool a_set)
 {
     if (a_set) {
-        flags |= 0x8;
+        m_uFlags |= 0x8;
     } else {
-        flags &= ~0x8;
+        m_uFlags &= ~0x8;
     }
 }
 }   // namespace ns_NiPathController_SetBank
 
 // @f4 0x141c426d0
 namespace ns_NiPathController_SetBankDir {
-struct Obj {
+struct NiPathController {
     char m_pad[0x84];
-    int m_value;
+    int m_eBankDir;
 };
 
-void NiPathController_SetBankDir(Obj* self, int v) { self->m_value = v; }
+void NiPathController_SetBankDir(NiPathController* self, int v) { self->m_eBankDir = v; }
 }   // namespace ns_NiPathController_SetBankDir
 
 // @f4 0x141c426e0
@@ -1755,11 +1755,11 @@ void NiTFlags_unsigned_short_NiPathController_SetBit(uint16_t* flags, bool set, 
 
 // @f4 0x141c42700
 namespace ns_NiPathController_SetBit {
-struct Obj {
+struct NiPathController {
     char pad[0x48]; unsigned short flags;
     void NiPathController_SetBit(bool set, unsigned short mask);
 };
-void Obj::NiPathController_SetBit(bool set, unsigned short mask) {
+void NiPathController::NiPathController_SetBit(bool set, unsigned short mask) {
     if (set) flags |= mask;
     else flags &= ~mask;
 }
@@ -1769,7 +1769,7 @@ void Obj::NiPathController_SetBit(bool set, unsigned short mask) {
 namespace ns_NiPathController_SetCVDataNeedsUpdate {
 // NiPathController_SetCVDataNeedsUpdate: sets or clears flag 0x1 of the 16-bit flags at +0x48.
 // src: reasoned (name unknown)
-struct Object {
+struct NiPathController {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -1777,19 +1777,19 @@ struct Object {
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint16_t flags;  // 48
+    uint64_t m_pkTarget;  // 38
+    uint64_t m_spNext;  // 40
+    uint16_t m_uFlags;  // 48
 
     void NiPathController_SetCVDataNeedsUpdate(bool a_set);
 };
 
-void Object::NiPathController_SetCVDataNeedsUpdate(bool a_set)
+void NiPathController::NiPathController_SetCVDataNeedsUpdate(bool a_set)
 {
     if (a_set) {
-        flags |= 0x1;
+        m_uFlags |= 0x1;
     } else {
-        flags &= ~0x1;
+        m_uFlags &= ~0x1;
     }
 }
 }   // namespace ns_NiPathController_SetCVDataNeedsUpdate
@@ -1797,27 +1797,27 @@ void Object::NiPathController_SetCVDataNeedsUpdate(bool a_set)
 // @f4 0x141c42740
 namespace ns_NiPathController_SetConstVelocity {
 // Minimal stand-in for the path-controller object; only the fields used here are modelled.
-struct PathController {
+struct NiPathController {
     uint8_t  pad0[0x48];
-    uint16_t flags;            // 0x48
+    uint16_t m_uFlags;            // 0x48
     uint8_t  pad4A[0x70 - 0x4A];
-    float    totalPathLength;  // 0x70
+    float    m_fTotalLength;  // 0x70
 };
 
 // 0x141c41100: returns the controller's total path length.
-float NiPathController_GetTotalPathLength(const PathController* controller);
+float NiPathController_GetTotalPathLength(const NiPathController* controller);
 
-void NiPathController_SetConstVelocity(PathController* controller, bool enable) {
+void NiPathController_SetConstVelocity(NiPathController* controller, bool enable) {
     if (enable) {
-        controller->flags |= 0x10;
-        if (controller->flags & 1) {
-            float* length = &controller->totalPathLength;
-            uint16_t* flags = &controller->flags;
+        controller->m_uFlags |= 0x10;
+        if (controller->m_uFlags & 1) {
+            float* length = &controller->m_fTotalLength;
+            uint16_t* flags = &controller->m_uFlags;
             *length = NiPathController_GetTotalPathLength(controller);
             *flags &= 0xfffe;
         }
     } else {
-        controller->flags &= 0xffef;
+        controller->m_uFlags &= 0xffef;
     }
 }
 }   // namespace ns_NiPathController_SetConstVelocity
@@ -1826,17 +1826,17 @@ void NiPathController_SetConstVelocity(PathController* controller, bool enable) 
 namespace ns_NiPathController_TargetIsRequiredType {
 struct Node;
 
-struct Child
+struct NiObjectNET
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual Node* unknown010();
 };
 
-struct Object
+struct NiPathController
 {
     uint8_t unknown000[0x38];
-    Child* unknown038;
+    NiObjectNET* m_pkTarget;
 };
 
 struct Node
@@ -1847,9 +1847,9 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool NiPathController_TargetIsRequiredType(Object* object)
+bool NiPathController_TargetIsRequiredType(NiPathController* object)
 {
-    Child* child = object->unknown038;
+    NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
     Node* node = child->unknown010();

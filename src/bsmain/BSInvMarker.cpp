@@ -92,7 +92,7 @@ void InvMarkerData_SetScale(float* dst, float value)
 
 // @f4 0x141cfc760
 namespace ns_InvMarkerData_LoadBinary {
-class Stream
+class NiBinaryStream
 {
 public:
     virtual void Slot0();
@@ -102,40 +102,40 @@ public:
     virtual void Slot4();
     virtual uint64_t Write(const void* data, uint32_t size);
 
-    uint64_t position;      // 0x08
+    uint64_t m_uiAbsoluteCurrentPos;      // 0x08
 };
 
-struct Context
+struct NiStream
 {
     char pad[0x398];
-    Stream* stream;   // 0x398
+    NiBinaryStream* m_pkIstr;   // 0x398
 };
 
-struct Record
+struct InvMarkerData
 {
-    uint32_t a;     // 0x00
-    uint16_t b;     // 0x04
-    uint16_t c;     // 0x06
-    uint16_t d;     // 0x08
+    uint32_t fScale;     // 0x00
+    uint16_t usXRot;     // 0x04
+    uint16_t usYRot;     // 0x06
+    uint16_t usZRot;     // 0x08
 };
 
-void InvMarkerData_LoadBinary(Record* record, Context* context)
+void InvMarkerData_LoadBinary(InvMarkerData* record, NiStream* context)
 {
-    Stream* s = context->stream;
-    s->position += s->Write(&record->b, 2);
-    s = context->stream;
-    s->position += s->Write(&record->c, 2);
-    s = context->stream;
-    s->position += s->Write(&record->d, 2);
-    s = context->stream;
-    s->position += s->Write(&record->a, 4);
+    NiBinaryStream* s = context->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Write(&record->usXRot, 2);
+    s = context->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Write(&record->usYRot, 2);
+    s = context->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Write(&record->usZRot, 2);
+    s = context->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Write(&record->fScale, 4);
 }
 }   // namespace ns_InvMarkerData_LoadBinary
 
 // @f4 0x141cfc810
 namespace ns_InvMarkerData_SaveBinary {
 // Binary input stream; Read returns the number of bytes read.
-class InputStream
+class NiBinaryStream
 {
 public:
     virtual void Unk00();
@@ -146,37 +146,37 @@ public:
     virtual void Unk05();
     virtual size_t Read(void* buffer, size_t size);   // 0x30
 
-    uint64_t position;                                // 0x08
+    uint64_t m_uiAbsoluteCurrentPos;                                // 0x08
 };
 
-struct LoadStream
+struct NiStream
 {
     char pad000[0x3A0];
-    InputStream* input;                     // 0x3A0
+    NiBinaryStream* m_pkOstr;                     // 0x3A0
 
     template <class T>
     void LoadBinary(T& value)
     {
-        InputStream* stream = input;
-        stream->position += stream->Read(&value, sizeof(T));
+        NiBinaryStream* stream = m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->Read(&value, sizeof(T));
     }
 };
 
-struct Record
+struct InvMarkerData
 {
-    uint32_t value;      // 0x00
-    uint16_t first;      // 0x04
-    uint16_t second;     // 0x06
-    uint16_t third;      // 0x08
+    uint32_t fScale;      // 0x00
+    uint16_t usXRot;      // 0x04
+    uint16_t usYRot;     // 0x06
+    uint16_t usZRot;      // 0x08
 };
 
 // Loads the record's fields from the stream (the three shorts first, then the value).
-void InvMarkerData_SaveBinary(Record* record, LoadStream* stream)
+void InvMarkerData_SaveBinary(InvMarkerData* record, NiStream* stream)
 {
-    stream->LoadBinary(record->first);
-    stream->LoadBinary(record->second);
-    stream->LoadBinary(record->third);
-    stream->LoadBinary(record->value);
+    stream->LoadBinary(record->usXRot);
+    stream->LoadBinary(record->usYRot);
+    stream->LoadBinary(record->usZRot);
+    stream->LoadBinary(record->fScale);
 }
 }   // namespace ns_InvMarkerData_SaveBinary
 
@@ -227,7 +227,7 @@ void BSInvMarker_CopyMembers(int64_t self, int64_t pDest)
 // @f4 0x141cfc920
 namespace ns_BSInvMarker_LoadBinary {
 // Byte source the stream reads from: slot 5 reads a block, position at 0x08.
-class StreamReader {
+class NiBinaryStream {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -236,27 +236,27 @@ public:
     virtual void unk20();
     virtual uint64_t unk28(void* buffer, uint64_t size);
 
-    uint64_t field08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-class Stream {
+class NiStream {
 public:
     uint64_t unk000[115];
-    StreamReader* reader;     // 0x398
+    NiBinaryStream* m_pkIstr;     // 0x398
 };
 
-static inline void ReadBytes(Stream* stream, void* buffer, uint64_t size)
+static inline void ReadBytes(NiStream* stream, void* buffer, uint64_t size)
 {
-    StreamReader* r = stream->reader;
-    r->field08 += r->unk28(buffer, size);
+    NiBinaryStream* r = stream->m_pkIstr;
+    r->m_uiAbsoluteCurrentPos += r->unk28(buffer, size);
 }
 
-struct Object {
+struct BSInvMarker {
     uint8_t unk00[0x18];
-    float unk18;
-    uint16_t unk1c;
-    uint16_t unk1e;
-    uint16_t unk20;
+    float Mark_fScale;
+    uint16_t Mark_usXRot;
+    uint16_t Mark_usYRot;
+    uint16_t Mark_usZRot;
 };
 
 extern float real_3f800000;
@@ -270,9 +270,9 @@ struct Payload {
     Payload() : value(real_3f800000), first(0), second(0), third(0) {}
 };
 
-void NiExtraData_LoadBinary(Object* self, Stream* stream);
+void NiExtraData_LoadBinary(BSInvMarker* self, NiStream* stream);
 
-void BSInvMarker_LoadBinary(Object* self, Stream* stream)
+void BSInvMarker_LoadBinary(BSInvMarker* self, NiStream* stream)
 {
     NiExtraData_LoadBinary(self, stream);
     Payload payload;
@@ -280,10 +280,10 @@ void BSInvMarker_LoadBinary(Object* self, Stream* stream)
     ReadBytes(stream, &payload.second, 2);
     ReadBytes(stream, &payload.third, 2);
     ReadBytes(stream, &payload.value, 4);
-    self->unk18 = payload.value;
-    self->unk1c = payload.first;
-    self->unk1e = payload.second;
-    self->unk20 = payload.third;
+    self->Mark_fScale = payload.value;
+    self->Mark_usXRot = payload.first;
+    self->Mark_usYRot = payload.second;
+    self->Mark_usZRot = payload.third;
 }
 }   // namespace ns_BSInvMarker_LoadBinary
 
@@ -310,26 +310,26 @@ namespace ns_BSInvMarker_SaveBinary {
 struct Arg;
 
 // src: reasoned name
-struct Member {
+struct InvMarkerData {
     char unknown000[1];
 };
 
 // An object with a member at +0x18.  src: reasoned name
-struct Owner {
+struct BSInvMarker {
     char unknown000[0x18];
-    Member member;
+    InvMarkerData Mark;
 
     void BSInvMarker_SaveBinary(Arg* arg);
 };
 
-void NiExtraData_SaveBinary(Owner* owner, Arg* arg);
-void InvMarkerData_SaveBinary(Member* member, Arg* arg);
+void NiExtraData_SaveBinary(BSInvMarker* owner, Arg* arg);
+void InvMarkerData_SaveBinary(InvMarkerData* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::BSInvMarker_SaveBinary(Arg* arg)
+void BSInvMarker::BSInvMarker_SaveBinary(Arg* arg)
 {
     NiExtraData_SaveBinary(this, arg);
-    InvMarkerData_SaveBinary(&member, arg);
+    InvMarkerData_SaveBinary(&Mark, arg);
 }
 }   // namespace ns_BSInvMarker_SaveBinary
 
@@ -409,27 +409,27 @@ Marker* BSInvMarker_CreateObject()
 
 // @f4 0x141cfcb50
 namespace ns_BSInvMarker_ctor {
-struct Object;
+struct BSInvMarker;
 
-struct Object
+struct BSInvMarker
 {
 	void** pVtable;
 	char pad08[0x10];
 	unsigned __int64 u18;
-	unsigned short u20;
+	unsigned short Mark_usZRot;
 };
 
 extern char BSInvMarker_TagS[];
 extern void* BSInvMarker_vftable[];
 void NiExtraData_ctor();
-void NiExtraData_SetName(Object*, void*);
+void NiExtraData_SetName(BSInvMarker*, void*);
 
-Object* BSInvMarker_ctor(Object* apThis)
+BSInvMarker* BSInvMarker_ctor(BSInvMarker* apThis)
 {
 	NiExtraData_ctor();
 	apThis->pVtable = BSInvMarker_vftable;
 	apThis->u18 = 0x3f800000;
-	apThis->u20 = 0;
+	apThis->Mark_usZRot = 0;
 	NiExtraData_SetName(apThis, BSInvMarker_TagS);
 	return apThis;
 }
@@ -495,33 +495,33 @@ const NiRTTI* BSInvMarker_GetRTTI(const BSInvMarker*)
 
 // @f4 0x141cfccd0
 namespace ns_BSInvMarker_SetMark {
-struct Arg1;
-struct Object;
+struct InvMarkerData;
+struct BSInvMarker;
 
-struct Arg1
+struct InvMarkerData
 {
-	unsigned int u0;
-	unsigned short u4;
-	unsigned short u6;
-	unsigned short u8;
+	unsigned int fScale;
+	unsigned short usXRot;
+	unsigned short usYRot;
+	unsigned short usZRot;
 };
 
-struct Object
+struct BSInvMarker
 {
 	char pad00[0x18];
-	unsigned int u18;
-	unsigned short u1c;
-	unsigned short u1e;
-	unsigned short u20;
+	unsigned int Mark_fScale;
+	unsigned short Mark_usXRot;
+	unsigned short Mark_usYRot;
+	unsigned short Mark_usZRot;
 };
 
-void BSInvMarker_SetMark(Object* apThis, Arg1* apArg1)
+void BSInvMarker_SetMark(BSInvMarker* apThis, InvMarkerData* apArg1)
 {
-	apThis->u1c = (unsigned short)apArg1->u4;
-	apThis->u1e = (unsigned short)apArg1->u6;
-	apThis->u20 = (unsigned short)apArg1->u8;
-	unsigned int v0 = apArg1->u0;
-	apThis->u18 = v0;
+	apThis->Mark_usXRot = (unsigned short)apArg1->usXRot;
+	apThis->Mark_usYRot = (unsigned short)apArg1->usYRot;
+	apThis->Mark_usZRot = (unsigned short)apArg1->usZRot;
+	unsigned int v0 = apArg1->fScale;
+	apThis->Mark_fScale = v0;
 }
 }   // namespace ns_BSInvMarker_SetMark
 

@@ -38,17 +38,17 @@ public:
 };
 
 // src: Havok (hkVector4)
-struct LocalHkVector4
+struct hkVector4f
 {
-    LocalHkVector4() { m_quad = _mm_setzero_ps(); }
+    hkVector4f() { m_quad = _mm_setzero_ps(); }
 
     __m128 m_quad;
 };
 
 // src: Havok (hkbEventProperty)
-struct LocalHkbEventProperty
+struct hkbEventProperty
 {
-    LocalHkbEventProperty() : m_id(-1), m_payload(0) {}
+    hkbEventProperty() : m_id(-1), m_payload(0) {}
 
     int32_t m_id;        // 00
     void* m_payload;     // 08
@@ -61,9 +61,9 @@ public:
     BSDistTriggerModifier();
     virtual ~BSDistTriggerModifier();
 
-    LocalHkVector4 targetPosition;            // 60
+    hkVector4f targetPosition;            // 60
     uint64_t distances;                           // 70
-    LocalHkbEventProperty triggerEvent;       // 78
+    hkbEventProperty triggerEvent;       // 78
 };
 
 BSDistTriggerModifier::BSDistTriggerModifier() : hkbModifier(0x6b), distances(0)
@@ -152,7 +152,7 @@ void* AllocAndConstruct(void* arg) {
 
 // @f4 0x141f667e0
 namespace ns_BSDistTriggerModifier_dtor {
-class Shared
+class hkbEventPayload
 {
 public:
     virtual void v0();
@@ -186,20 +186,20 @@ public:
     }
 };
 
-struct Object
+struct BSDistTriggerModifier
 {
     char pad00[0x80];
-    Shared* shared;       // 0x80
+    hkbEventPayload* m_triggerEvent_m_payload;       // 0x80
 };
 
-void hkbNode_dtor(Object* self);
+void hkbNode_dtor(BSDistTriggerModifier* self);
 
-void BSDistTriggerModifier_dtor(Object* self)
+void BSDistTriggerModifier_dtor(BSDistTriggerModifier* self)
 {
-    Shared* p = self->shared;
+    hkbEventPayload* p = self->m_triggerEvent_m_payload;
     if (p)
         p->Release();
-    self->shared = 0;
+    self->m_triggerEvent_m_payload = 0;
     hkbNode_dtor(self);
 }
 }   // namespace ns_BSDistTriggerModifier_dtor
@@ -262,23 +262,23 @@ void BSDistTriggerModifier_operator_delete(void* p, hk_size_t nbytes)
 
 // @f4 0x141f668c0
 namespace ns_BSDistTriggerModifier_scalar_deleting_dtor {
-struct Object : public hkReferencedObject
+struct BSDistTriggerModifier : public hkReferencedObject
 {
     uint8_t pad00[0x70];
-    hkReferencedObject* refObject;
+    hkReferencedObject* m_triggerEvent_m_payload;
 };
 
-extern "C" void hkbNode_dtor(Object* object);
+extern "C" void hkbNode_dtor(BSDistTriggerModifier* object);
 
-Object* BSDistTriggerModifier_scalar_deleting_dtor(Object* object, uint32_t flags)
+BSDistTriggerModifier* BSDistTriggerModifier_scalar_deleting_dtor(BSDistTriggerModifier* object, uint32_t flags)
 {
-    hkReferencedObject* ref = object->refObject;
+    hkReferencedObject* ref = object->m_triggerEvent_m_payload;
 
     if (ref != 0) {
         ref->removeReference();
     }
 
-    object->refObject = 0;
+    object->m_triggerEvent_m_payload = 0;
     hkbNode_dtor(object);
 
     if (flags & 1) {

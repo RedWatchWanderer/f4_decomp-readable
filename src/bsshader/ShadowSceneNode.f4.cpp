@@ -90,9 +90,9 @@ struct Point {
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
   Point(const Point &p) : x(p.x), y(p.y), z(p.z) {}
 };
-struct Matrix {
+struct NiMatrix3 {
   __m128 row[3];
-  Matrix(const Matrix &other) {
+  NiMatrix3(const NiMatrix3 &other) {
     _mm_store_ps((float *)&row[0], _mm_load_ps((const float *)&other.row[0]));
     _mm_store_ps((float *)&row[1], _mm_load_ps((const float *)&other.row[1]));
     _mm_store_ps((float *)&row[2], _mm_load_ps((const float *)&other.row[2]));
@@ -117,8 +117,8 @@ struct BSMultiBoundAABB : BSMultiBoundShape {
 };
 struct BSMultiBoundOBB : BSMultiBoundAABB {
   virtual ~BSMultiBoundOBB();
-  Matrix rotation;
-  BSMultiBoundOBB(const Point &p, const Point &half, const Matrix &m)
+  NiMatrix3 rotation;
+  BSMultiBoundOBB(const Point &p, const Point &half, const NiMatrix3 &m)
       : BSMultiBoundAABB(p, half), rotation(m) {}
 };
 struct Bound {
@@ -168,7 +168,7 @@ struct BSDFDecal : NiRefObject {
   TextureRef textures[10];
   NiPointer<NiRefObject> parent;
   Bound *bound;
-  Matrix rotation;
+  NiMatrix3 rotation;
   Point position;
   __declspec(align(16)) Point dimensions;
   float falloff, opacity;
@@ -176,7 +176,7 @@ struct BSDFDecal : NiRefObject {
   unsigned char flags, mode, age, fade;
   unsigned short state;
   unsigned char channel;
-  BSDFDecal(const Point &, const Matrix &, float, float, float, TextureRef *,
+  BSDFDecal(const Point &, const NiMatrix3 &, float, float, float, TextureRef *,
             unsigned char, unsigned short, NiRefObject *, float, unsigned char,
             unsigned char);
 };
@@ -184,7 +184,7 @@ struct BSDFDecal : NiRefObject {
 // Constructs a deferred decal and its bounding box.
 // src: PC_PDB_2019 0x14280ddc0
 BSDeferredDecal::BSDFDecal::BSDFDecal(
-    const Point &p, const Matrix &m, float width, float height, float depth,
+    const Point &p, const NiMatrix3 &m, float width, float height, float depth,
     TextureRef *source, unsigned char decalFlags, unsigned short decalLayer,
     NiRefObject *owner, float attenuation, unsigned char decalChannel,
     unsigned char decalMode)
@@ -272,9 +272,9 @@ struct Point {
   Point(float a, float b, float c) : x(a), y(b), z(c) {}
   Point(const Point &p) : x(p.x), y(p.y), z(p.z) {}
 };
-struct Matrix {
+struct NiMatrix3 {
   __m128 row[3];
-  Matrix(const Matrix &other) {
+  NiMatrix3(const NiMatrix3 &other) {
     _mm_store_ps((float *)&row[0], _mm_load_ps((const float *)&other.row[0]));
     _mm_store_ps((float *)&row[1], _mm_load_ps((const float *)&other.row[1]));
     _mm_store_ps((float *)&row[2], _mm_load_ps((const float *)&other.row[2]));
@@ -299,8 +299,8 @@ struct BSMultiBoundAABB : BSMultiBoundShape {
 };
 struct BSMultiBoundOBB : BSMultiBoundAABB {
   virtual ~BSMultiBoundOBB();
-  Matrix rotation;
-  BSMultiBoundOBB(const Point &p, const Point &half, const Matrix &m)
+  NiMatrix3 rotation;
+  BSMultiBoundOBB(const Point &p, const Point &half, const NiMatrix3 &m)
       : BSMultiBoundAABB(p, half), rotation(m) {}
 };
 struct Bound {
@@ -362,7 +362,7 @@ struct BSDFDecal : NiRefObject {
   TextureRef textures[10];
   NiPointer<NiRefObject> parent;
   Bound *bound;
-  Matrix rotation;
+  NiMatrix3 rotation;
   Point position;
   __declspec(align(16)) Point dimensions;
   float falloff, opacity;
@@ -370,13 +370,13 @@ struct BSDFDecal : NiRefObject {
   unsigned char flags, mode, age, fade;
   unsigned short state;
   unsigned char channel;
-  BSDFDecal(const Point &, const Matrix &, const DecalData &, TextureRef *,
+  BSDFDecal(const Point &, const NiMatrix3 &, const DecalData &, TextureRef *,
             unsigned short);
 };
 } // namespace BSDeferredDecal
 // Constructs a deferred decal and its bounds from the creation data.
 // src: PC_PDB_2019 0x14280e140
-BSDeferredDecal::BSDFDecal::BSDFDecal(const Point &p, const Matrix &m,
+BSDeferredDecal::BSDFDecal::BSDFDecal(const Point &p, const NiMatrix3 &m,
                                      const DecalData &data, TextureRef *source,
                                      unsigned short decalLayer)
     : parent(data.parent), rotation(m), position(p),
@@ -1716,7 +1716,7 @@ struct ScopedMemoryContext {
 extern const float real_3f000000;
 
 
-struct FogColor {
+struct NiColor {
   float r, g, b;
 };
 
@@ -1726,14 +1726,14 @@ public:
   static void *operator new(size_t aSize) throw() { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
   unsigned char pad10[0x20];
-  FogColor kNearColor;     // 0x30
-  FogColor kFarColor;      // 0x3c
+  NiColor kNearColor;     // 0x30
+  NiColor kFarColor;      // 0x3c
   float fNearDistance;     // 0x48
   float fNearFarDistance;  // 0x4c
   float fFarNearDistance;  // 0x50
   float fFarDistance;      // 0x54
   unsigned char pad58[0x18];
-  FogColor kAmbient;       // 0x70
+  NiColor kAmbient;       // 0x70
   float fNearScale;        // 0x7c
   float fFarScale;         // 0x80
   unsigned char pad84[4];
@@ -1763,7 +1763,7 @@ void ShadowSceneNode::SetFogProperty(BSFogProperty *apFog) {
   if (!apFog) {
     spFog = new BSFogProperty;
     float fColor = real_3f000000;
-    FogColor kColor = { fColor, fColor, fColor };
+    NiColor kColor = { fColor, fColor, fColor };
     spFog->SetDistances(500000.0f, 500000.0f, 1.0f, 1.0f, 500000.0f, 500000.0f);
     spFog->kNearColor = kColor;
     spFog->kFarColor = kColor;

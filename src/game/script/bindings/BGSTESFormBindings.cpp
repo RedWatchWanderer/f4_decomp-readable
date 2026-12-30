@@ -341,7 +341,7 @@ struct ScriptVirtualMachine {
     void** vtable;
 };
 
-struct ScriptObjectHandle {
+struct Profiler {
     void** vtable;
 };
 
@@ -367,8 +367,8 @@ extern ScriptVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern char str_Script_profiling_is_disabled_profiling_r;
 
-ScriptObjectHandle* GameVM_GetProfiler(ScriptVirtualMachine* machine);
-void GameScript_Profiler_RegisterObjectForProfile(ScriptObjectHandle* handle, void* value);
+Profiler* GameVM_GetProfiler(ScriptVirtualMachine* machine);
+void GameScript_Profiler_RegisterObjectForProfile(Profiler* handle, void* value);
 void BSScript_ICachedErrorMessage_ctor(ErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(ErrorMessage* message);
 void BSFixedString_ctor(FixedString* name);
@@ -377,7 +377,7 @@ void BSFixedString_dtor(FixedString* name);
 // Papyrus native: forwards the call to the handler registered for this object's form type.
 void GameScript_mem_Form_StartObjectProfiling(ScriptVirtualMachine* machine, uint32_t stackId, FormObject* form)
 {
-    ScriptObjectHandle* handle = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+    Profiler* handle = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
     if (handle != 0) {
         void** machineTable = machine->vtable;
         void* target = reinterpret_cast<void* (*)(ScriptVirtualMachine*)>(machineTable[51])(machine);
@@ -407,7 +407,7 @@ struct ScriptVirtualMachine {
     void** vtable;
 };
 
-struct ScriptObjectHandle {
+struct Profiler {
     void** vtable;
 };
 
@@ -433,8 +433,8 @@ extern ScriptVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 extern char str_Script_profiling_is_disabled_profiling_r;
 
-ScriptObjectHandle* GameVM_GetProfiler(ScriptVirtualMachine* machine);
-void GameScript_Profiler_UnregisterObjectForProfile(ScriptObjectHandle* handle, void* value);
+Profiler* GameVM_GetProfiler(ScriptVirtualMachine* machine);
+void GameScript_Profiler_UnregisterObjectForProfile(Profiler* handle, void* value);
 void BSScript_ICachedErrorMessage_ctor(ErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(ErrorMessage* message);
 void BSFixedString_ctor(FixedString* name);
@@ -443,7 +443,7 @@ void BSFixedString_dtor(FixedString* name);
 // Papyrus native: forwards the call to the handler registered for this object's form type.
 void GameScript_mem_Form_StopObjectProfiling(ScriptVirtualMachine* machine, uint32_t stackId, FormObject* form)
 {
-    ScriptObjectHandle* handle = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+    Profiler* handle = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
     if (handle != 0) {
         void** machineTable = machine->vtable;
         void* target = reinterpret_cast<void* (*)(ScriptVirtualMachine*)>(machineTable[51])(machine);
@@ -470,14 +470,14 @@ void GameScript_mem_Form_StopObjectProfiling(ScriptVirtualMachine* machine, uint
 // @f4 0x1413ee3f0
 namespace ns_GameScript_BindTESFormTypeToScript {
 struct Object;
-class Type1_0;
+class IVirtualMachine;
 
 struct Object
 {
-	Type1_0* p0;
+	IVirtualMachine* p0;
 };
 
-class Type1_0
+class IVirtualMachine
 {
 
 public:
@@ -826,13 +826,13 @@ namespace ns_BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a {
 extern "C" void* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(void* self);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 
-struct Cls {
+struct BGSListForm {
     uint8_t unk00[0x20];
-    void** unk20;
+    void** ArrayOfForms_pBuffer;
     uint8_t unk28[8];
-    uint32_t unk30;
+    uint32_t ArrayOfForms_iSize;
     uint8_t unk34[4];
-    void* unk38;
+    void* pScriptAddedTempFormA;
 };
 
 struct Sub {
@@ -847,12 +847,12 @@ struct List {
     uint32_t unk10;
 };
 
-extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(Cls* self, void** out)
+extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* self, void** out)
 {
     uint32_t i = 0;
-    if (self->unk30 > 0) {
+    if (self->ArrayOfForms_iSize > 0) {
         do {
-            void** arr = self->unk20;
+            void** arr = self->ArrayOfForms_pBuffer;
             Sub* sub = static_cast<Sub*>(arr[i]);
             if (sub != nullptr && sub->unk1a == 4) {
                 void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(*out);
@@ -861,13 +861,13 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(Cls* self, vo
                 }
             }
             ++i;
-        } while (i < self->unk30);
+        } while (i < self->ArrayOfForms_iSize);
     }
-    List* list = static_cast<List*>(self->unk38);
+    List* list = static_cast<List*>(self->pScriptAddedTempFormA);
     if (list != nullptr && list->unk10 > 0) {
         uint32_t j = 0;
         do {
-            List* l = static_cast<List*>(self->unk38);
+            List* l = static_cast<List*>(self->pScriptAddedTempFormA);
             uint32_t id = l->unk00[j];
             Sub* sub = static_cast<Sub*>(TESForm_GetFormByNumericID(id));
             if (sub != nullptr && sub->unk1a == 4) {
@@ -877,7 +877,7 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(Cls* self, vo
                 }
             }
             ++j;
-            list = static_cast<List*>(self->unk38);
+            list = static_cast<List*>(self->pScriptAddedTempFormA);
         } while (j < list->unk10);
     }
 }
@@ -1000,17 +1000,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1049,17 +1049,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1083,14 +1083,14 @@ extern char BSScript_NativeFunction0_TESForm_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
 
-struct TypeCode {
+struct TypeInfo {
     struct Fields {
         uint32_t type;
         uint32_t field_04;
     };
-    TypeCode() { raw = 0; }
+    TypeInfo() { uData = 0; }
     union {
-        uint64_t raw;
+        uint64_t uData;
         Fields fields;
     };
 };
@@ -1107,7 +1107,7 @@ struct ScopedTag {
 struct Function {
     void* vtable;
     char field_08[0x20];
-    TypeCode returnType;
+    TypeInfo returnType;
     char field_30[0x20];
     void* callback;
 };
@@ -1117,7 +1117,7 @@ Function* BSScript_NativeFunction0_TESForm_bool_ctor(Function* object, void* fir
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_TESForm_bool_vftable;
-    TypeCode code;
+    TypeInfo code;
     code.fields.type = 5;
     ScopedTag scope(5);
     object->returnType = code;

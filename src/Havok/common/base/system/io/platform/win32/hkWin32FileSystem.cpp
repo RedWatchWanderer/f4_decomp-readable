@@ -414,14 +414,14 @@ hkUtf8::WideFromUtf8::~WideFromUtf8()
 
 // @f4 0x1416dd9a0
 namespace ns_Win32Impl_dtor {
-struct Object
+struct Win32Impl
 {
     const void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* handle;
+    uint64_t m_fs;
+    uint64_t m_top;
+    uint64_t m_wildcard;
+    void* m_handle;
 };
 
 extern const char Win32Impl_vftable;
@@ -430,16 +430,16 @@ extern void (*imp_FindClose)(void* handle);
 
 void hkStringPtr_dtor(void* object);
 
-void Win32Impl_dtor(Object* object)
+void Win32Impl_dtor(Win32Impl* object)
 {
     object->vtable = &Win32Impl_vftable;
 
-    void* handle = object->handle;
+    void* handle = object->m_handle;
     if (handle != 0 && handle != INVALID_HANDLE_VALUE)
         imp_FindClose(handle);
 
-    hkStringPtr_dtor(&object->unk20);
-    hkStringPtr_dtor(&object->unk18);
+    hkStringPtr_dtor(&object->m_wildcard);
+    hkStringPtr_dtor(&object->m_top);
 
     object->vtable = &hkBaseObject_vftable;
 }
@@ -523,14 +523,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_Win32Impl_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) int __stdcall FindClose(void*);extern void* Win32Impl_vftable[];struct Part{void* field0;void hkStringPtr_dtor();};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};extern void* hkBaseObject_vftable[];struct Owner{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;Part a;Part b;void* handle;Owner* Win32Impl_scalar_deleting_dtor(unsigned);};Owner* Owner::Win32Impl_scalar_deleting_dtor(unsigned flags){vtable=Win32Impl_vftable;if((size_t)handle-1<=(size_t)-3)FindClose(handle);b.hkStringPtr_dtor();a.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
+struct Callback{virtual void v0();virtual void v1();virtual void Notify(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Callback* callback;};extern void* hkBaseObject_vftable[];struct Win32Impl{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;Part a;Part b;void* handle;Win32Impl* Win32Impl_scalar_deleting_dtor(unsigned);};Win32Impl* Win32Impl::Win32Impl_scalar_deleting_dtor(unsigned flags){vtable=Win32Impl_vftable;if((size_t)handle-1<=(size_t)-3)FindClose(handle);b.hkStringPtr_dtor();a.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->Notify(this,bytes);}return this;}
 }   // namespace ns_Win32Impl_scalar_deleting_dtor
 
 // @f4 0x1416ddb90
 namespace ns_hkArrayBase_wchar_t_clearAndDeallocate {
 typedef unsigned short Element;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -543,10 +543,10 @@ struct Array
     Element* data;
     int count;
     unsigned capacity;
-    void hkArrayBase_wchar_t_clearAndDeallocate(Allocator* allocator);
+    void hkArrayBase_wchar_t_clearAndDeallocate(hkMemoryAllocator* allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_wchar_t_clearAndDeallocate(Allocator* allocator)
+void Array::hkArrayBase_wchar_t_clearAndDeallocate(hkMemoryAllocator* allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)

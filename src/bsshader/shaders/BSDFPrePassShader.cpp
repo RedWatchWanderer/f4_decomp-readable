@@ -1122,14 +1122,14 @@ void BSGraphics_Renderer_ApplyConstantGroupHS(void*, unsigned __int64 auiArg1, u
 
 // @f4 0x142868320
 namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_DomainShader {
-struct Result1;
+struct ConstantGroup;
 class Type;
 struct Localm18;
 
-struct Result1
+struct ConstantGroup
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 pBuffer;
+	unsigned __int64 pData;
 };
 
 class Type
@@ -1202,7 +1202,7 @@ public:
 	virtual void V63();
 	virtual void V64();
 	virtual void V65();
-	virtual void V66(unsigned int, unsigned int, Result1*);
+	virtual void V66(unsigned int, unsigned int, ConstantGroup*);
 };
 
 struct Localm18
@@ -1214,18 +1214,18 @@ struct Localm18
 extern __declspec(thread) unsigned __int64 BSGraphics_pCurContext;
 extern __declspec(thread) Type* BSGraphics_pContext;
 void BSGraphics_CheckCurrentThread();
-Result1* BSGraphics_Context_GetConstantBuffer_DomainShader(unsigned __int64, unsigned __int64, unsigned int);
+ConstantGroup* BSGraphics_Context_GetConstantBuffer_DomainShader(unsigned __int64, unsigned __int64, unsigned int);
 
-Result1* BSGraphics_Renderer_GetShaderConstantGroup_DomainShader(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
+ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_DomainShader(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
 	Localm18 kLocalm18;
 	BSGraphics_CheckCurrentThread();
-	Result1* domainShader = BSGraphics_Context_GetConstantBuffer_DomainShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
-	if (domainShader->u0)
+	ConstantGroup* domainShader = BSGraphics_Context_GetConstantBuffer_DomainShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
+	if (domainShader->pBuffer)
 	{
 	BSGraphics_pContext->V66((unsigned int)auiArg2, 1, domainShader);
-	BSGraphics_pContext->V14(domainShader->u0, 0, 4, 0, &kLocalm18);
-	domainShader->u8 = kLocalm18.u0;
+	BSGraphics_pContext->V14(domainShader->pBuffer, 0, 4, 0, &kLocalm18);
+	domainShader->pData = kLocalm18.u0;
 	}
 	return domainShader;
 }
@@ -1233,14 +1233,14 @@ Result1* BSGraphics_Renderer_GetShaderConstantGroup_DomainShader(void*, unsigned
 
 // @f4 0x1428683e0
 namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_HullShader {
-struct Result1;
+struct ConstantGroup;
 class Type;
 struct Localm18;
 
-struct Result1
+struct ConstantGroup
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 pBuffer;
+	unsigned __int64 pData;
 };
 
 class Type
@@ -1309,7 +1309,7 @@ public:
 	virtual void V59();
 	virtual void V60();
 	virtual void V61();
-	virtual void V62(unsigned int, unsigned int, Result1*);
+	virtual void V62(unsigned int, unsigned int, ConstantGroup*);
 };
 
 struct Localm18
@@ -1321,18 +1321,18 @@ struct Localm18
 extern __declspec(thread) unsigned __int64 BSGraphics_pCurContext;
 extern __declspec(thread) Type* BSGraphics_pContext;
 void BSGraphics_CheckCurrentThread();
-Result1* BSGraphics_Context_GetConstantBuffer_HullShader(unsigned __int64, unsigned __int64, unsigned int);
+ConstantGroup* BSGraphics_Context_GetConstantBuffer_HullShader(unsigned __int64, unsigned __int64, unsigned int);
 
-Result1* BSGraphics_Renderer_GetShaderConstantGroup_HullShader(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
+ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_HullShader(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
 	Localm18 kLocalm18;
 	BSGraphics_CheckCurrentThread();
-	Result1* hullShader = BSGraphics_Context_GetConstantBuffer_HullShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
-	if (hullShader->u0)
+	ConstantGroup* hullShader = BSGraphics_Context_GetConstantBuffer_HullShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
+	if (hullShader->pBuffer)
 	{
 	BSGraphics_pContext->V62((unsigned int)auiArg2, 1, hullShader);
-	BSGraphics_pContext->V14(hullShader->u0, 0, 4, 0, &kLocalm18);
-	hullShader->u8 = kLocalm18.u0;
+	BSGraphics_pContext->V14(hullShader->pBuffer, 0, 4, 0, &kLocalm18);
+	hullShader->pData = kLocalm18.u0;
 	}
 	return hullShader;
 }

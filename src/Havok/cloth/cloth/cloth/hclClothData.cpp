@@ -60,8 +60,8 @@ struct Pool {virtual void v0();virtual void v1();virtual void Free(void*,unsigne
 inline void PoolFree(void* p,unsigned bytes){((TLS*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->pool->Free(p,bytes);}
 struct RefArray {Ref** data;int count,capacity;void Clear(){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*8);data=0;capacity=0x80000000u;}};
 struct Part{void* data;void hkStringPtr_dtor();};
-struct Object{void** vtable;void* p8;Part part;RefArray a,b,c,d,e,f;void hclClothData_dtor();};
-void Object::hclClothData_dtor(){vtable=hclClothData_vftable;
+struct hclClothData{void** vtable;void* p8;Part part;RefArray a,b,c,d,e,f;void hclClothData_dtor();};
+void hclClothData::hclClothData_dtor(){vtable=hclClothData_vftable;
 for(int i=0;i<a.count;++i)a.data[i]->Drop();
 for(int i=0;i<d.count;++i)d.data[i]->Drop();
 for(int i=0;i<e.count;++i)e.data[i]->Drop();
@@ -75,10 +75,10 @@ f.Clear();e.Clear();d.Clear();c.Clear();b.Clear();a.Clear();part.hkStringPtr_dto
 namespace ns_hclClothData_findMeshBufferIndex {
 extern "C" int hkString_strCasecmp(void* a, uint64_t b);
 
-struct Cls {
+struct hclClothData {
     uint8_t unk00[0x28];
-    void** unk28;
-    int count;
+    void** m_bufferDefinitions_m_data;
+    int m_bufferDefinitions_m_size;
 };
 
 struct Elem {
@@ -88,13 +88,13 @@ struct Elem {
     int unk1c;
 };
 
-extern "C" int hclClothData_findMeshBufferIndex(Cls* self, void* rdx, int r8d, int r9d)
+extern "C" int hclClothData_findMeshBufferIndex(hclClothData* self, void* rdx, int r8d, int r9d)
 {
     int ebx = 0;
-    if (self->count > 0) {
+    if (self->m_bufferDefinitions_m_size > 0) {
         int esi = 0;
         do {
-            Elem* rdi = reinterpret_cast<Elem*>(self->unk28[esi]);
+            Elem* rdi = reinterpret_cast<Elem*>(self->m_bufferDefinitions_m_data[esi]);
             uint64_t rdxv = rdi->unk10 & 0xfffffffffffffffeULL;
             if (hkString_strCasecmp(rdx, rdxv) == 0 &&
                 rdi->unk18 == r8d &&
@@ -103,7 +103,7 @@ extern "C" int hclClothData_findMeshBufferIndex(Cls* self, void* rdx, int r8d, i
             }
             ++ebx;
             ++esi;
-        } while (ebx < self->count);
+        } while (ebx < self->m_bufferDefinitions_m_size);
     }
     return -1;
 }
@@ -111,25 +111,25 @@ extern "C" int hclClothData_findMeshBufferIndex(Cls* self, void* rdx, int r8d, i
 
 // @f4 0x141e18570
 namespace ns_hclClothData_findClothState {
-struct Entry
+struct hclClothState
 {
     char pad[0x10];
-    uint64_t tagged;       // 0x10
+    uint64_t m_name;       // 0x10
 };
 
-struct Owner
+struct hclClothData
 {
     char pad[0x58];
-    Entry** entries;   // 0x58
-    int count;                   // 0x60
+    hclClothState** m_clothStateDatas_m_data;   // 0x58
+    int m_clothStateDatas_m_size;                   // 0x60
 };
 
 int hkString_strCasecmp(void* ctx, uint64_t value);
 
-int hclClothData_findClothState(Owner* self, void* ctx)
+int hclClothData_findClothState(hclClothData* self, void* ctx)
 {
-    for (int i = 0; i < self->count; ++i) {
-        if (!hkString_strCasecmp(ctx, self->entries[i]->tagged & ~1ull))
+    for (int i = 0; i < self->m_clothStateDatas_m_size; ++i) {
+        if (!hkString_strCasecmp(ctx, self->m_clothStateDatas_m_data[i]->m_name & ~1ull))
             return i;
     }
     return -1;
@@ -151,7 +151,7 @@ union CountWord
 };
 
 // The per-object counters.  src: reasoned name
-struct RefObject
+struct hclAction
 {
     uint8_t   m_auGap00[0x08];
     CountWord m_count;        // +0x08
@@ -167,10 +167,10 @@ struct ObjectList
 };
 
 // The owning object.  src: reasoned name
-struct Owner
+struct hclClothData
 {
     uint8_t    m_auGap00[0x68];
-    ObjectList m_list;        // +0x68
+    ObjectList m_actions;        // +0x68
 };
 
 // The shared allocator the list grows through.  src: reasoned name
@@ -193,12 +193,12 @@ static __forceinline void IncrementRef16(volatile long* pCounter)
 
 // Keeps a reference on the object and appends it to the owner's list.
 // src: reasoned name
-void hclClothData_addAction(Owner* self, RefObject* pObject)
+void hclClothData_addAction(hclClothData* self, hclAction* pObject)
 {
     if (pObject->m_count.m_parts.m_sFlags != 0)
         IncrementRef16(&pObject->m_count.m_iWord);
 
-    ObjectList* pList = &self->m_list;
+    ObjectList* pList = &self->m_actions;
     if (pList->m_iSize == (int32_t)(pList->m_uiCapacity & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, pList, 8);
 

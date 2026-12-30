@@ -68,22 +68,22 @@ void* getVtablehkbExtrapolatingTransitionEffectInternalState()
 
 // @f4 0x141de3980
 namespace ns_hkbExtrapolatingTransitionEffectInternalState_dtor {
-struct Object;
+struct hkbExtrapolatingTransitionEffectInternalState;
 struct Object2;
 
-struct Object
+struct hkbExtrapolatingTransitionEffectInternalState
 {
     void* m0; // +0x0
     uint8_t pad8[0x138];
-    void* m140; // +0x140
-    int m148; // +0x148
-    int m14c; // +0x14c
-    void* m150; // +0x150
-    int m158; // +0x158
-    int m15c; // +0x15c
-    void* m160; // +0x160
-    int m168; // +0x168
-    int m16c; // +0x16c
+    void* m_pose_m_data; // +0x140
+    int m_pose_m_size; // +0x148
+    int m_pose_m_capacityAndFlags; // +0x14c
+    void* m_additivePose_m_data; // +0x150
+    int m_additivePose_m_size; // +0x158
+    int m_additivePose_m_capacityAndFlags; // +0x15c
+    void* m_boneWeights_m_data; // +0x160
+    int m_boneWeights_m_size; // +0x168
+    int m_boneWeights_m_capacityAndFlags; // +0x16c
 };
 
 struct Object2
@@ -98,32 +98,32 @@ struct Object2
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hkbExtrapolatingTransitionEffectInternalState_dtor(Object* apArg1)
+void* hkbExtrapolatingTransitionEffectInternalState_dtor(hkbExtrapolatingTransitionEffectInternalState* apArg1)
 {
-    int value = apArg1->m16c;
-    apArg1->m168 = 0;
+    int value = apArg1->m_boneWeights_m_capacityAndFlags;
+    apArg1->m_boneWeights_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m160, (value & 0x3fffffff) * 4);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_boneWeights_m_data, (value & 0x3fffffff) * 4);
     }
-    apArg1->m160 = 0;
-    apArg1->m16c = 0x80000000;
-    int value3 = (&apArg1->m15c)[0];
-    apArg1->m158 = 0;
+    apArg1->m_boneWeights_m_data = 0;
+    apArg1->m_boneWeights_m_capacityAndFlags = 0x80000000;
+    int value3 = (&apArg1->m_additivePose_m_capacityAndFlags)[0];
+    apArg1->m_additivePose_m_size = 0;
     if (value3 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m150, ((value3 & 0x3fffffff) + (value3 & 0x3fffffff) * 2) * 0x10);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_additivePose_m_data, ((value3 & 0x3fffffff) + (value3 & 0x3fffffff) * 2) * 0x10);
     }
-    apArg1->m150 = 0;
-    (&apArg1->m15c)[0] = 0x80000000;
-    int value5 = apArg1->m14c;
-    apArg1->m148 = 0;
+    apArg1->m_additivePose_m_data = 0;
+    (&apArg1->m_additivePose_m_capacityAndFlags)[0] = 0x80000000;
+    int value5 = apArg1->m_pose_m_capacityAndFlags;
+    apArg1->m_pose_m_size = 0;
     if (value5 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m140, ((value5 & 0x3fffffff) + (value5 & 0x3fffffff) * 2) * 0x10);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_pose_m_data, ((value5 & 0x3fffffff) + (value5 & 0x3fffffff) * 2) * 0x10);
     }
-    apArg1->m140 = 0;
-    (&apArg1->m14c)[0] = 0x80000000;
+    apArg1->m_pose_m_data = 0;
+    (&apArg1->m_pose_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

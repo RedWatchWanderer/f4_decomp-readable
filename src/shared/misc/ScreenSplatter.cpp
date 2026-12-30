@@ -144,10 +144,10 @@ ShortArray* ShortArray::BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_uint(
 
 // @f4 0x1401e6250
 namespace ns_BSSplatterExtraData_ctor {
-struct Object;
-struct Arg1;
+struct BSSplatterExtraData;
+struct BSSplatterData;
 
-struct Object
+struct BSSplatterExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -157,26 +157,26 @@ struct Object
 	unsigned int u24;
 };
 
-struct Arg1
+struct BSSplatterData
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
+	unsigned int fAge;
+	unsigned int fDuration;
+	unsigned int fAlpha;
+	unsigned int uiCount;
 };
 
 extern char BSSplatterExtraData_sTag[];
 extern void* BSSplatterExtraData_vftable[];
-void NiExtraData_ctor_BSFixedString(Object*, void*);
+void NiExtraData_ctor_BSFixedString(BSSplatterExtraData*, void*);
 
-Object* BSSplatterExtraData_ctor(Object* apThis, Arg1* apArg1)
+BSSplatterExtraData* BSSplatterExtraData_ctor(BSSplatterExtraData* apThis, BSSplatterData* apArg1)
 {
 	NiExtraData_ctor_BSFixedString(apThis, BSSplatterExtraData_sTag);
 	apThis->pVtable = BSSplatterExtraData_vftable;
-	apThis->u18 = apArg1->u0;
-	apThis->u1c = apArg1->u4;
-	apThis->u20 = apArg1->u8;
-	apThis->u24 = apArg1->uc;
+	apThis->u18 = apArg1->fAge;
+	apThis->u1c = apArg1->fDuration;
+	apThis->u20 = apArg1->fAlpha;
+	apThis->u24 = apArg1->uiCount;
 	return apThis;
 }
 }   // namespace ns_BSSplatterExtraData_ctor
@@ -411,14 +411,14 @@ const NiRTTI* BSSplatterExtraData::GetRTTI() const
 
 // @f4 0x1401e66b0
 namespace ns_BSSplatterExtraData_GetValue {
-struct UnkObject {
+struct BSSplatterExtraData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName;
     uint8_t unk18;
 };
 
-void* BSSplatterExtraData_GetValue(UnkObject* self) {
+void* BSSplatterExtraData_GetValue(BSSplatterExtraData* self) {
     return &self->unk18;
 }
 }   // namespace ns_BSSplatterExtraData_GetValue
@@ -594,7 +594,7 @@ extern void* ScreenSplatter_spTextures[3]; // the loaded resources
 void BSTextureDB_GetTextureFromHandle(void** resource, void* const* name); // loads a resource by name
 
 // src: reasoned
-struct Loader
+struct ScreenSplatterTextureManager
 {
     void ScreenSplatterTextureManager_Update();
 
@@ -603,7 +603,7 @@ struct Loader
 };
 
 // Loads each of the three resources not loaded yet, noting which succeeded.
-void Loader::ScreenSplatterTextureManager_Update()
+void ScreenSplatterTextureManager::ScreenSplatterTextureManager_Update()
 {
     for (uint32_t i = 0; i < 3; ++i)
     {

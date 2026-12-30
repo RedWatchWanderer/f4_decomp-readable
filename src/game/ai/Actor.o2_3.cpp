@@ -4300,38 +4300,38 @@ extern "C" CombatQueuedEventT* CombatQueuedEventT_CombatAnimationEvent_ctor(Comb
 
 // @f4 0x140de1a80
 namespace ns_AnimationSystemUtils_ActiveSyncInfo_ctor {
-struct Object;
+struct ActiveSyncInfo;
 
-struct Object
+struct ActiveSyncInfo
 {
     bool pad0[8];
     void* __restrict m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* SyncPointA_ppTail; // +0x10
+    void* SyncPointA_pCurr; // +0x18
+    void* SyncPointA_pAvail; // +0x20
     void* __restrict m28; // +0x28
-    void* m30; // +0x30
-    int m38; // +0x38
+    void* SyncPointA_pCurrHeadPos; // +0x30
+    int SyncPointA_Size; // +0x38
     int8_t pad3c[0x4];
-    int m40; // +0x40
-    uint32_t m44; // +0x44
-    uint32_t m48; // +0x48
+    int fCurrentTime; // +0x40
+    uint32_t fTimeMultiplier; // +0x44
+    uint32_t fDuration; // +0x48
 };
 
 void BSTObjectArenaScrapAllocBase_ctor(void*) throw();
-void* AnimationSystemUtils_ActiveSyncInfo_ctor(Object* apArg1)
+void* AnimationSystemUtils_ActiveSyncInfo_ctor(ActiveSyncInfo* apArg1)
 {
     BSTObjectArenaScrapAllocBase_ctor(apArg1);
     apArg1->m8 = 0;
-    (&apArg1->m18)[0] = 0;
-    (&apArg1->m10)[0] = &apArg1->m8;
-    (&apArg1->m20)[0] = 0;
+    (&apArg1->SyncPointA_pCurr)[0] = 0;
+    (&apArg1->SyncPointA_ppTail)[0] = &apArg1->m8;
+    (&apArg1->SyncPointA_pAvail)[0] = 0;
     (&apArg1->m28)[0] = 0;
-    (&apArg1->m30)[0] = 0;
-    apArg1->m38 = 0;
-    (&apArg1->m40)[0] = 0;
-    (&apArg1->m44)[0] = 0x3f800000u;
-    (&apArg1->m48)[0] = 3212836864;
+    (&apArg1->SyncPointA_pCurrHeadPos)[0] = 0;
+    apArg1->SyncPointA_Size = 0;
+    (&apArg1->fCurrentTime)[0] = 0;
+    (&apArg1->fTimeMultiplier)[0] = 0x3f800000u;
+    (&apArg1->fDuration)[0] = 3212836864;
     return apArg1;
 }
 }   // namespace ns_AnimationSystemUtils_ActiveSyncInfo_ctor
@@ -4351,33 +4351,33 @@ struct Vec3 {
 
 // An initialisation record holding four padded vectors and a disabled flag.
 // src: reasoned name
-struct InitRecord {
-    Vec3 first;              // +0x00
+struct ActorMovementData {
+    Vec3 HandlerData;              // +0x00
     char pad0c[4];           // +0x0c
-    Vec3 second;             // +0x10
+    Vec3 HandlerData_RotationSpeed;             // +0x10
     char pad1c[4];           // +0x1c
     volatile int32_t disabled;  // +0x20
     char pad24[12];          // +0x24
-    Vec3 third;              // +0x30
-    Vec3 fourth;             // +0x3c
+    Vec3 TweenerData;              // +0x30
+    Vec3 TweenerData_RotationSpeed;             // +0x3c
 };
 
 // src: reasoned name
-InitRecord* ActorMovementData_ctor(InitRecord* self)
+ActorMovementData* ActorMovementData_ctor(ActorMovementData* self)
 {
-    self->first.x = NiPoint3_ZERO;
-    self->first.y = NiPoint3_ZERO_y;
-    self->first.z = NiPoint3_ZERO_z;
-    self->second.x = NiPoint3_ZERO;
-    self->second.y = NiPoint3_ZERO_y;
-    self->second.z = NiPoint3_ZERO_z;
+    self->HandlerData.x = NiPoint3_ZERO;
+    self->HandlerData.y = NiPoint3_ZERO_y;
+    self->HandlerData.z = NiPoint3_ZERO_z;
+    self->HandlerData_RotationSpeed.x = NiPoint3_ZERO;
+    self->HandlerData_RotationSpeed.y = NiPoint3_ZERO_y;
+    self->HandlerData_RotationSpeed.z = NiPoint3_ZERO_z;
     self->disabled = 0;
-    self->third.x = NiPoint3_ZERO;
-    self->third.y = NiPoint3_ZERO_y;
-    self->third.z = NiPoint3_ZERO_z;
-    self->fourth.x = NiPoint3_ZERO;
-    self->fourth.y = NiPoint3_ZERO_y;
-    self->fourth.z = NiPoint3_ZERO_z;
+    self->TweenerData.x = NiPoint3_ZERO;
+    self->TweenerData.y = NiPoint3_ZERO_y;
+    self->TweenerData.z = NiPoint3_ZERO_z;
+    self->TweenerData_RotationSpeed.x = NiPoint3_ZERO;
+    self->TweenerData_RotationSpeed.y = NiPoint3_ZERO_y;
+    self->TweenerData_RotationSpeed.z = NiPoint3_ZERO_z;
     return self;
 }
 }   // namespace ns_ActorMovementData_ctor
@@ -4396,13 +4396,13 @@ char* ActorStance_ctor(char* self, uint8_t aeStance, uint8_t aeStanceModifier, u
 
 // @f4 0x140de1bc0
 namespace ns_AddPackagesToListFunc_ctor {
-struct Obj {
+struct AddPackagesToListFunc {
     void* m_vt;
-    void* m_arg;
+    void* rListA;
 };
 
 extern "C" char AddPackagesToListFunc_vftable;
-Obj* AddPackagesToListFunc_ctor(Obj* self, void* v) { self->m_arg = v; self->m_vt = &AddPackagesToListFunc_vftable; return self; }
+AddPackagesToListFunc* AddPackagesToListFunc_ctor(AddPackagesToListFunc* self, void* v) { self->rListA = v; self->m_vt = &AddPackagesToListFunc_vftable; return self; }
 }   // namespace ns_AddPackagesToListFunc_ctor
 
 // @f4 0x140de1be0
@@ -4504,17 +4504,17 @@ char* BGSFootstepEvent_ctor(char* self, void* arTag, char* arActor)
 namespace ns_CombatAnimationEvent_ctor_Actor {
 extern "C" void BSFixedString_ctor_2(void* self, void* ptr);
 
-struct Cls {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+struct CombatAnimationEvent {
+    void* rActor;
+    void* Event;
+    void* Payload;
 };
 
-extern "C" Cls* CombatAnimationEvent_ctor_Actor(Cls* self, void* a, void* b, void* c)
+extern "C" CombatAnimationEvent* CombatAnimationEvent_ctor_Actor(CombatAnimationEvent* self, void* a, void* b, void* c)
 {
-    self->unk00 = a;
-    BSFixedString_ctor_2(&self->unk08, b);
-    BSFixedString_ctor_2(&self->unk10, c);
+    self->rActor = a;
+    BSFixedString_ctor_2(&self->Event, b);
+    BSFixedString_ctor_2(&self->Payload, c);
     return self;
 }
 }   // namespace ns_CombatAnimationEvent_ctor_Actor
@@ -4529,19 +4529,19 @@ typedef void RefAssignFn(RefPtr* self, const RefPtr* rhs);
 extern RefAssignFn BSFixedString_ctor_2;
 
 // A record with two counted pointers.
-struct RefPair {
-    int64_t unk00;
-    void* unk08;
-    void* unk10;
+struct CombatAnimationEvent {
+    int64_t rActor;
+    void* Event;
+    void* Payload;
 };
 
 // Copy assignment: the leading word is copied and both counted pointers are
 // assigned one after the other.
-RefPair* CombatAnimationEvent_ctor_Actor_2(RefPair* self, const RefPair* rhs)
+CombatAnimationEvent* CombatAnimationEvent_ctor_Actor_2(CombatAnimationEvent* self, const CombatAnimationEvent* rhs)
 {
-    self->unk00 = rhs->unk00;
-    BSFixedString_ctor_2((RefPtr*)&self->unk08, (const RefPtr*)&rhs->unk08);
-    BSFixedString_ctor_2((RefPtr*)&self->unk10, (const RefPtr*)&rhs->unk10);
+    self->rActor = rhs->rActor;
+    BSFixedString_ctor_2((RefPtr*)&self->Event, (const RefPtr*)&rhs->Event);
+    BSFixedString_ctor_2((RefPtr*)&self->Payload, (const RefPtr*)&rhs->Payload);
     return self;
 }
 }   // namespace ns_CombatAnimationEvent_ctor_Actor_2
@@ -5011,9 +5011,9 @@ char* IdleResultMovementData_ctor_Actor(char* self)
 namespace ns_MovementHandlerOutputDataLargeDelta_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+struct MovementHandlerOutputDataLargeDelta { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* MovementHandlerOutputDataLargeDelta_ctor(Obj* self)
+MovementHandlerOutputDataLargeDelta* MovementHandlerOutputDataLargeDelta_ctor(MovementHandlerOutputDataLargeDelta* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
@@ -6954,15 +6954,15 @@ void BSTSmartPointer_dtor_IMovementPlayIdleResult(char* self)
 // @f4 0x140de4720
 namespace ns_BSTTuple_dtor_BSPathingSolution {
 
-struct RefCounted
+struct BSPathingSolution
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct Reference
 {
     uint8_t unknown000[8];
-    RefCounted* object;
+    BSPathingSolution* object;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -6970,16 +6970,16 @@ extern int MemoryManager_Instance_uiinitFence;
 
 extern "C" long _InterlockedDecrement(long* addend);
 
-void BSPathingSolution_dtor(RefCounted* object);
+void BSPathingSolution_dtor(BSPathingSolution* object);
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
 void BSTTuple_dtor_BSPathingSolution(Reference* reference)
 {
-    RefCounted* object = reference->object;
+    BSPathingSolution* object = reference->object;
     if (object != NULL)
     {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(object);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -7037,16 +7037,16 @@ struct Sub
 };
 
 // src: reasoned name
-struct Self
+struct ArmorRatingVisitor
 {
     uint8_t m_auGap00[0x20];
-    Sub     m_kSub;  // 0x20
+    Sub     FoundArmorA;  // 0x20
 };
 
 // src: reasoned name
-void ActorUtils_ArmorRatingVisitor_dtor(Self* self)
+void ActorUtils_ArmorRatingVisitor_dtor(ArmorRatingVisitor* self)
 {
-    Sub* sub = &self->m_kSub;
+    Sub* sub = &self->FoundArmorA;
     if (sub->m_pField8)
     {
         BSScrapArrayAllocator_Deallocate(sub);
@@ -7059,26 +7059,26 @@ void ActorUtils_ArmorRatingVisitor_dtor(Self* self)
 // @f4 0x140de49a0
 namespace ns_CombatAnimationEvent_dtor {
 // Reference slot released by the shared ref-counted release routine.
-struct RefSlot
+struct BSFixedString
 {
-    void* pointer;   // +0x00
+    void* pData;   // +0x00
 };
 
 // Object holding two released slots at +0x08 and +0x10.
-struct RefSlotHolder
+struct CombatAnimationEvent
 {
-    void*   unk00;    // +0x00
-    RefSlot first;    // +0x08
-    RefSlot second;   // +0x10
+    void*   rActor;    // +0x00
+    BSFixedString Event;    // +0x08
+    BSFixedString Payload;   // +0x10
 };
 
-void BSFixedString_dtor(RefSlot* slot);
+void BSFixedString_dtor(BSFixedString* slot);
 
 // Releases both held references, the second one in tail position.
-void CombatAnimationEvent_dtor(RefSlotHolder* self)
+void CombatAnimationEvent_dtor(CombatAnimationEvent* self)
 {
-    BSFixedString_dtor(&self->second);
-    return BSFixedString_dtor(&self->first);
+    BSFixedString_dtor(&self->Payload);
+    return BSFixedString_dtor(&self->Event);
 }
 }   // namespace ns_CombatAnimationEvent_dtor
 
@@ -7166,7 +7166,7 @@ struct CountedHolder
     Counted counted;
 };
 
-struct Object
+struct FindActorsToRespondToCrimeinHighListVisitor
 {
     uint8_t unknown000[8];
     CountedHolder* second;
@@ -7179,7 +7179,7 @@ static inline void DecRefCount(Counted* counted)
         counted->unknown008();
 }
 
-void FindActorsToRespondToCrimeinHighListVisitor_dtor(Object* object)
+void FindActorsToRespondToCrimeinHighListVisitor_dtor(FindActorsToRespondToCrimeinHighListVisitor* object)
 {
     CountedHolder* first = object->first;
     if (first != NULL)
@@ -7953,18 +7953,18 @@ struct Context;
 struct Arg;
 
 // src: reasoned name
-struct Object {
+struct ActorKnowledge {
     char unknown000[0x18];
-    uint32_t kind;
+    uint32_t eFactionFightReaction;
 };
 
-void ActorKnowledge_CalculateFightReaction(Object* object);
+void ActorKnowledge_CalculateFightReaction(ActorKnowledge* object);
 
 // Handles objects of kind 4; always continues.
-int CalculateFactionFightReactionFunctor_operator_call(Context* context, Arg* arg, Object** slot)
+int CalculateFactionFightReactionFunctor_operator_call(Context* context, Arg* arg, ActorKnowledge** slot)
 {
-    Object* object = *slot;
-    if (object->kind == 4)
+    ActorKnowledge* object = *slot;
+    if (object->eFactionFightReaction == 4)
         ActorKnowledge_CalculateFightReaction(object);
     return 1;
 }
@@ -7973,23 +7973,23 @@ int CalculateFactionFightReactionFunctor_operator_call(Context* context, Arg* ar
 // @f4 0x140de5d70
 namespace ns_ClearActorCachedFightReactionFunctor_operator_call {
 
-struct Entry {
+struct ActorKnowledge {
     uint8_t pad00[0x18];
-    uint32_t type;              // 0x18
-    uint32_t bits;              // 0x1c
+    uint32_t eFactionFightReaction;              // 0x18
+    uint32_t fShouldAttackTargetTimeStamp;              // 0x1c
 };
 
 struct Manager;
 
-struct Form {
+struct Actor {
     uint8_t pad00[0x20];
     RefCounted refObj;
     uint8_t pad30[0x300 - 0x30];
-    Manager* manager; // 0x300
+    Manager* pCurrentProcess; // 0x300
 };
 
 struct SmartRef {
-    Form* ptr;
+    Actor* ptr;
 };
 
 struct Handle {
@@ -7997,7 +7997,7 @@ struct Handle {
 };
 
 extern "C" void __fastcall BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(Handle* handle, SmartRef* out);
-Entry* AIProcess_GetActorKnowledge(Manager* manager, uint64_t key);
+ActorKnowledge* AIProcess_GetActorKnowledge(Manager* manager, uint64_t key);
 void AIProcess_ForceDetectionUpdate(Manager* manager);
 extern const float real_ff7fffff;
 
@@ -8017,16 +8017,16 @@ bool Source::ClearActorCachedFightReactionFunctor_operator_call(Handle* handle)
     SmartRef ref;
     ref.ptr = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, &ref);
-    Form* form = ref.ptr;
+    Actor* form = ref.ptr;
     if (form) {
-        if (form->manager) {
-            Entry* entry = AIProcess_GetActorKnowledge(form->manager, key);
+        if (form->pCurrentProcess) {
+            ActorKnowledge* entry = AIProcess_GetActorKnowledge(form->pCurrentProcess, key);
             if (entry) {
                 FloatBits v;
                 v.f = real_ff7fffff;
-                entry->type = 4;
-                entry->bits = v.u;
-                AIProcess_ForceDetectionUpdate(form->manager);
+                entry->eFactionFightReaction = 4;
+                entry->fShouldAttackTargetTimeStamp = v.u;
+                AIProcess_ForceDetectionUpdate(form->pCurrentProcess);
             }
         }
         RefCounted* rc = &form->refObj;
@@ -10012,16 +10012,16 @@ namespace ns_BSTTuple_scalar_deleting_dtor_BSPathingRequest {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
-struct RefCountedObject
+struct BSPathingRequest
 {
     virtual void DeleteThis(unsigned int a_flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefHolder
 {
     void* owner;
-    RefCountedObject* object;
+    BSPathingRequest* object;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -10029,8 +10029,8 @@ void MemoryManager_UpdateInitState(MemoryManager* a_manager, unsigned int* a_sta
 
 RefHolder* BSTTuple_scalar_deleting_dtor_BSPathingRequest(RefHolder* a_this, unsigned int a_flags)
 {
-    RefCountedObject* object = a_this->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    BSPathingRequest* object = a_this->object;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         object->DeleteThis(1);
     if (a_flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -10047,18 +10047,18 @@ namespace ns_BSTTuple_scalar_deleting_dtor_BSPathingSolution {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct RefCounted
+struct BSPathingSolution
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct Object
 {
     uint64_t unk00;
-    RefCounted* child;
+    BSPathingSolution* child;
 };
 
-void BSPathingSolution_dtor(RefCounted* child);
+void BSPathingSolution_dtor(BSPathingSolution* child);
 void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
@@ -10071,10 +10071,10 @@ static inline void freeObject(void* object)
 
 Object* BSTTuple_scalar_deleting_dtor_BSPathingSolution(Object* object, uint32_t flags)
 {
-    RefCounted* child = object->child;
+    BSPathingSolution* child = object->child;
     if (child != 0)
     {
-        if (_InterlockedDecrement(&child->refCount) == 0)
+        if (_InterlockedDecrement(&child->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(child);
             freeObject(child);
@@ -10089,15 +10089,15 @@ Object* BSTTuple_scalar_deleting_dtor_BSPathingSolution(Object* object, uint32_t
 // @f4 0x140de7750
 namespace ns_BSTTuple_scalar_deleting_dtor_IMovementPlayIdleResult {
 struct Object;
-struct Object2;
+struct IMovementPlayIdleResult;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    IMovementPlayIdleResult* m8; // +0x8
 };
 
-struct Object2
+struct IMovementPlayIdleResult
 {
     virtual void vf0(int);
     virtual void vf1();
@@ -10115,7 +10115,7 @@ Object* BSTTuple_scalar_deleting_dtor_IMovementPlayIdleResult(Object* apArg1, in
     void* value2 = apArg1->m8;
     if (apArg1->m8 != 0)
     {
-        Object2* value = apArg1->m8;
+        IMovementPlayIdleResult* value = apArg1->m8;
         if (apArg1->m8->vf3(apArg2) == 0)
         {
             value->vf0(1);
@@ -10757,9 +10757,9 @@ void* ScalarDeletingDestructor(DeathItemAdder* object, unsigned int flags)
 
 // @f4 0x140de7f00
 namespace ns_DefaultMessageMap_scalar_deleting_dtor {
-struct Object;
+struct DefaultMessageMap;
 
-struct Object
+struct DefaultMessageMap
 {
     void* m0; // +0x0
     uint8_t pad8[0x218];
@@ -10774,7 +10774,7 @@ void* BSTScatterTableBase_dtor_BSTFreeListElem(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* DefaultMessageMap_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* DefaultMessageMap_scalar_deleting_dtor(DefaultMessageMap* apArg1, int apArg2)
 {
     BSTSingletonSDMBase_pinstanceS_DefaultMessageMap = 0;
     BSTScatterTableBase_dtor_BSTFreeListElem(&apArg1->m220, apArg2);
@@ -10852,26 +10852,26 @@ void* ScalarDeletingDestructor(EnsureAliasCanBePickpocketedFunc* object, unsigne
 
 // @f4 0x140de8030
 namespace ns_EquippedWeapon_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct EquippedWeapon;
+struct EquippedItemData;
+struct TBO_InstanceData;
 
-struct Object
+struct EquippedWeapon
 {
     uint8_t pad0[0x8];
-    Object3* m8; // +0x8
+    TBO_InstanceData* m8; // +0x8
     uint8_t pad10[0x10];
-    Object2* m20; // +0x20
+    EquippedItemData* m20; // +0x20
 };
 
-struct Object2
+struct EquippedItemData
 {
     virtual void vf0();
     virtual void vf1(int);
     int m8; // +0x8
 };
 
-struct Object3
+struct TBO_InstanceData
 {
     virtual void vf0(int);
     int m8; // +0x8
@@ -10883,11 +10883,11 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* EquippedWeapon_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* EquippedWeapon_scalar_deleting_dtor(EquippedWeapon* apArg1, int apArg2)
 {
     if (apArg1->m20 != 0)
     {
-        Object2* value = apArg1->m20;
+        EquippedItemData* value = apArg1->m20;
         long count0 = _InterlockedDecrement((long*)&apArg1->m20->m8);
         if (count0 == 0)
         {
@@ -10896,7 +10896,7 @@ void* EquippedWeapon_scalar_deleting_dtor(Object* apArg1, int apArg2)
     }
     if (apArg1->m8 != 0)
     {
-        Object3* value2 = apArg1->m8;
+        TBO_InstanceData* value2 = apArg1->m8;
         if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
         {
             value2->vf0(1);
@@ -13751,29 +13751,29 @@ void Array::BSTArray_EquippedWeapon_BSScrapArrayAllocator_DestructItems(uint32_t
 
 // @f4 0x140dea870
 namespace ns_NiQuaternion_FromAngleAxisZ {
-struct Object;
+struct NiQuaternion;
 
-struct Object
+struct NiQuaternion
 {
-    float unknown000;
-    float unknown004;
-    float unknown008;
-    float unknown00c;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
 float cosf_2(float);
 float sinf_2(float);
 
-void NiQuaternion_FromAngleAxisZ(Object* object, float amount)
+void NiQuaternion_FromAngleAxisZ(NiQuaternion* object, float amount)
 {
     float scale;
 
     scale = sinf_2(amount * 0.5f);
-    object->unknown00c = scale;
+    object->m_fZ = scale;
     scale = cosf_2(amount * 0.5f);
-    object->unknown004 = 0.0f;
-    object->unknown008 = 0.0f;
-    object->unknown000 = scale;
+    object->m_fX = 0.0f;
+    object->m_fY = 0.0f;
+    object->m_fW = scale;
 }
 }   // namespace ns_NiQuaternion_FromAngleAxisZ
 
@@ -13932,7 +13932,7 @@ void Actor_GetActorLevel(void* rcx) {
 
 // @f4 0x140dea900
 namespace ns_ActorState_GetAllowedToFly {
-struct Object
+struct ActorState
 {
     uint32_t ActorState_GetAllowedToFly() const;
 
@@ -13942,7 +13942,7 @@ struct Object
 };
 
 // Returns flag bit 8.
-uint32_t Object::ActorState_GetAllowedToFly() const
+uint32_t ActorState::ActorState_GetAllowedToFly() const
 {
     return flag;
 }
@@ -13968,13 +13968,13 @@ uint8_t ActorPackage_GetAlwaysSneak(const void* object)
 
 // @f4 0x140dea930
 namespace ns_DialogueResponse_GetAnimArchTypeKeyword {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+struct DialogueResponse {
+    uint64_t cText;
+    void* pAnimFaceArchType;
 };
 
-void* DialogueResponse_GetAnimArchTypeKeyword(UnkObject* self) {
-    return self->unk08;
+void* DialogueResponse_GetAnimArchTypeKeyword(DialogueResponse* self) {
+    return self->pAnimFaceArchType;
 }
 }   // namespace ns_DialogueResponse_GetAnimArchTypeKeyword
 

@@ -25,27 +25,27 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BSNavmeshBounds {
     uint8_t unk00[0x18];
-    void* unk18;
-    void* unk20;
+    void* pTriangles;
+    void* pVertices;
 };
 
-extern "C" void BSNavmeshBounds_dtor(Cls* self)
+extern "C" void BSNavmeshBounds_dtor(BSNavmeshBounds* self)
 {
-    if (self->unk18 != nullptr) {
+    if (self->pTriangles != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-        ScrapHeap_Deallocate(heap, self->unk18);
+        ScrapHeap_Deallocate(heap, self->pTriangles);
     }
-    if (self->unk20 != nullptr) {
+    if (self->pVertices != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-        ScrapHeap_Deallocate(heap, self->unk20);
+        ScrapHeap_Deallocate(heap, self->pVertices);
     }
 }
 }   // namespace ns_BSNavmeshBounds_dtor
@@ -137,34 +137,34 @@ void BSNavmeshBounds::Read(BSPathingStreamRead &arStream) {
 
 // @f4 0x142510490
 namespace ns_BSNavmeshBounds_Write {
-struct UInt16Triple {
+struct NavMeshBoundsTriangle {
     uint16_t unk00;
     uint16_t unk02;
     uint16_t unk04;
 };
 
-struct FloatTriple {
-    float unk00;
-    float unk04;
-    float unk08;
+struct NiPoint3 {
+    float x;
+    float y;
+    float z;
 };
 
-struct Source {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0c;
-    float unk10;
-    float unk14;
-    UInt16Triple* entries16;
-    FloatTriple* entriesFloat;
-    uint16_t count16;
-    uint16_t countFloat;
+struct BSNavmeshBounds {
+    float BoundingBoxMin_x;
+    float BoundingBoxMin_y;
+    float BoundingBoxMin_z;
+    float BoundingBoxMax_x;
+    float BoundingBoxMax_y;
+    float BoundingBoxMax_z;
+    NavMeshBoundsTriangle* pTriangles;
+    NiPoint3* pVertices;
+    uint16_t uiNumTriangles;
+    uint16_t uiNumVertices;
 };
 
 template <class T> struct Ref { T* p; };
 
-struct Writer {
+struct BSPathingStreamWrite {
     virtual void unk00();
     virtual void WriteFloat(float value);
     virtual void unk10();
@@ -174,49 +174,49 @@ struct Writer {
     virtual void WriteUInt16(uint16_t value);
 };
 
-void BSNavmeshBounds_Write(const Source* source, Writer* writer)
+void BSNavmeshBounds_Write(const BSNavmeshBounds* source, BSPathingStreamWrite* writer)
 {
-    writer->WriteFloat(source->unk00);
-    writer->WriteFloat(source->unk04);
-    writer->WriteFloat(source->unk08);
-    writer->WriteFloat(source->unk0c);
-    writer->WriteFloat(source->unk10);
-    writer->WriteFloat(source->unk14);
+    writer->WriteFloat(source->BoundingBoxMin_x);
+    writer->WriteFloat(source->BoundingBoxMin_y);
+    writer->WriteFloat(source->BoundingBoxMin_z);
+    writer->WriteFloat(source->BoundingBoxMax_x);
+    writer->WriteFloat(source->BoundingBoxMax_y);
+    writer->WriteFloat(source->BoundingBoxMax_z);
 
-    writer->WriteCount(source->count16);
-    for (uint16_t index = 0; index < source->count16; ++index) {
-        Ref<const UInt16Triple> triples = { source->entries16 };
+    writer->WriteCount(source->uiNumTriangles);
+    for (uint16_t index = 0; index < source->uiNumTriangles; ++index) {
+        Ref<const NavMeshBoundsTriangle> triples = { source->pTriangles };
         writer->WriteUInt16(triples.p[index].unk00);
         writer->WriteUInt16(triples.p[index].unk02);
         writer->WriteUInt16(triples.p[index].unk04);
     }
 
-    writer->WriteCount(source->countFloat);
-    for (uint16_t index = 0; index < source->countFloat; ++index) {
-        Ref<const FloatTriple> triples = { source->entriesFloat };
-        writer->WriteFloat(triples.p[index].unk00);
-        writer->WriteFloat(triples.p[index].unk04);
-        writer->WriteFloat(triples.p[index].unk08);
+    writer->WriteCount(source->uiNumVertices);
+    for (uint16_t index = 0; index < source->uiNumVertices; ++index) {
+        Ref<const NiPoint3> triples = { source->pVertices };
+        writer->WriteFloat(triples.p[index].x);
+        writer->WriteFloat(triples.p[index].y);
+        writer->WriteFloat(triples.p[index].z);
     }
 }
 }   // namespace ns_BSNavmeshBounds_Write
 
 // @f4 0x1425105e0
 namespace ns_BSNavmeshBounds_Clear {
-struct Object;
+struct BSNavmeshBounds;
 
-struct Object
+struct BSNavmeshBounds
 {
-    unsigned int m0; // +0x0
-    unsigned int m4; // +0x4
-    unsigned int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
-    int m14; // +0x14
-    void* m18; // +0x18
-    void* m20; // +0x20
-    unsigned short m28; // +0x28
-    unsigned short m2a; // +0x2a
+    unsigned int BoundingBoxMin_x; // +0x0
+    unsigned int BoundingBoxMin_y; // +0x4
+    unsigned int BoundingBoxMin_z; // +0x8
+    int BoundingBoxMax_x; // +0xc
+    int BoundingBoxMax_y; // +0x10
+    int BoundingBoxMax_z; // +0x14
+    void* pTriangles; // +0x18
+    void* pVertices; // +0x20
+    unsigned short uiNumTriangles; // +0x28
+    unsigned short uiNumVertices; // +0x2a
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -225,36 +225,36 @@ void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 void ScrapHeap_Deallocate(void*, void*);
 
-void BSNavmeshBounds_Clear(Object* apArg1)
+void BSNavmeshBounds_Clear(BSNavmeshBounds* apArg1)
 {
-    apArg1->m0 = 0xff7fffff;
-    apArg1->m4 = 0xff7fffff;
-    (&apArg1->m8)[0] = 0xff7fffff;
-    apArg1->mc = 0x7f7fffff;
-    apArg1->m10 = 0x7f7fffff;
-    (&apArg1->m14)[0] = 0x7f7fffff;
-    if (apArg1->m18 != 0)
+    apArg1->BoundingBoxMin_x = 0xff7fffff;
+    apArg1->BoundingBoxMin_y = 0xff7fffff;
+    (&apArg1->BoundingBoxMin_z)[0] = 0xff7fffff;
+    apArg1->BoundingBoxMax_x = 0x7f7fffff;
+    apArg1->BoundingBoxMax_y = 0x7f7fffff;
+    (&apArg1->BoundingBoxMax_z)[0] = 0x7f7fffff;
+    if (apArg1->pTriangles != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* result2 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-        ScrapHeap_Deallocate(result2, apArg1->m18);
-        apArg1->m18 = 0;
+        ScrapHeap_Deallocate(result2, apArg1->pTriangles);
+        apArg1->pTriangles = 0;
     }
-    apArg1->m28 = 0;
-    if (apArg1->m20 != 0)
+    apArg1->uiNumTriangles = 0;
+    if (apArg1->pVertices != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* result5 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-        ScrapHeap_Deallocate(result5, apArg1->m20);
-        apArg1->m20 = 0;
+        ScrapHeap_Deallocate(result5, apArg1->pVertices);
+        apArg1->pVertices = 0;
     }
-    apArg1->m2a = 0;
+    apArg1->uiNumVertices = 0;
 }
 }   // namespace ns_BSNavmeshBounds_Clear
 
@@ -274,18 +274,18 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initState);
 void* ScrapHeap_Allocate(ScrapHeap* heap, uint64_t size, uint32_t alignment);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-struct ScrapBuffers
+struct BSNavmeshBounds
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
-    void* firstData;
-    void* secondData;
-    uint16_t count;
-    uint16_t secondCount;
+    uint32_t BoundingBoxMin_x;
+    uint32_t BoundingBoxMin_y;
+    uint32_t BoundingBoxMin_z;
+    uint32_t BoundingBoxMax_x;
+    uint32_t BoundingBoxMax_y;
+    uint32_t BoundingBoxMax_z;
+    void* pTriangles;
+    void* pVertices;
+    uint16_t uiNumTriangles;
+    uint16_t uiNumVertices;
 };
 
 static inline ScrapHeap* GetScrapHeap()
@@ -296,43 +296,43 @@ static inline ScrapHeap* GetScrapHeap()
     return MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
 }
 
-void BSNavmeshBounds_CopyTo(const ScrapBuffers* source, ScrapBuffers* dest)
+void BSNavmeshBounds_CopyTo(const BSNavmeshBounds* source, BSNavmeshBounds* dest)
 {
-    dest->unk00 = source->unk00;
-    dest->unk04 = source->unk04;
-    dest->unk08 = source->unk08;
-    dest->unk0C = source->unk0C;
-    dest->unk10 = source->unk10;
-    dest->unk14 = source->unk14;
+    dest->BoundingBoxMin_x = source->BoundingBoxMin_x;
+    dest->BoundingBoxMin_y = source->BoundingBoxMin_y;
+    dest->BoundingBoxMin_z = source->BoundingBoxMin_z;
+    dest->BoundingBoxMax_x = source->BoundingBoxMax_x;
+    dest->BoundingBoxMax_y = source->BoundingBoxMax_y;
+    dest->BoundingBoxMax_z = source->BoundingBoxMax_z;
 
-    if (dest->secondData) {
-        ScrapHeap_Deallocate(GetScrapHeap(), dest->secondData);
-        dest->secondData = 0;
+    if (dest->pVertices) {
+        ScrapHeap_Deallocate(GetScrapHeap(), dest->pVertices);
+        dest->pVertices = 0;
     }
-    if (dest->firstData) {
-        ScrapHeap_Deallocate(GetScrapHeap(), dest->firstData);
-        dest->firstData = 0;
-    }
-
-    dest->count = source->count;
-    if (source->count) {
-        uint32_t size = source->count * 6;
-        dest->firstData = ScrapHeap_Allocate(GetScrapHeap(), size, 8);
-        memcpy_s(dest->firstData, size, source->firstData, size);
+    if (dest->pTriangles) {
+        ScrapHeap_Deallocate(GetScrapHeap(), dest->pTriangles);
+        dest->pTriangles = 0;
     }
 
-    dest->secondCount = source->secondCount;
-    if (source->secondCount) {
-        uint32_t size = source->count * 12;
-        dest->secondData = ScrapHeap_Allocate(GetScrapHeap(), size, 8);
-        memcpy_s(dest->secondData, size, source->secondData, size);
+    dest->uiNumTriangles = source->uiNumTriangles;
+    if (source->uiNumTriangles) {
+        uint32_t size = source->uiNumTriangles * 6;
+        dest->pTriangles = ScrapHeap_Allocate(GetScrapHeap(), size, 8);
+        memcpy_s(dest->pTriangles, size, source->pTriangles, size);
+    }
+
+    dest->uiNumVertices = source->uiNumVertices;
+    if (source->uiNumVertices) {
+        uint32_t size = source->uiNumTriangles * 12;
+        dest->pVertices = ScrapHeap_Allocate(GetScrapHeap(), size, 8);
+        memcpy_s(dest->pVertices, size, source->pVertices, size);
     }
 }
 }   // namespace ns_BSNavmeshBounds_CopyTo
 
 // @f4 0x142510d90
 namespace ns_BSNavmeshBounds_NavMeshBoundsTriangle_Read {
-struct Stream {
+struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -343,7 +343,7 @@ struct Stream {
 };
 
 // Passes the record's three 16-bit values through the stream's seventh virtual function, one after the other.
-void BSNavmeshBounds_NavMeshBoundsTriangle_Read(uint16_t* values, Stream* stream)
+void BSNavmeshBounds_NavMeshBoundsTriangle_Read(uint16_t* values, BSPathingStreamRead* stream)
 {
     stream->Transfer(values);
     stream->Transfer(values + 1);
@@ -358,17 +358,17 @@ struct VTable {
     void (*func30)(void* self, uint16_t value);
 };
 
-struct Object {
+struct BSPathingStreamWrite {
     VTable* vtable;
 };
 
-struct Source {
+struct NavMeshBoundsTriangle {
     uint16_t unk00;
     uint16_t unk02;
     uint16_t unk04;
 };
 
-extern "C" void BSNavmeshBounds_NavMeshBoundsTriangle_Write(Source* src, Object* obj)
+extern "C" void BSNavmeshBounds_NavMeshBoundsTriangle_Write(NavMeshBoundsTriangle* src, BSPathingStreamWrite* obj)
 {
     VTable* vt = obj->vtable;
     vt->func30(obj, src->unk00);
@@ -385,7 +385,7 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-struct Vec3
+struct NiPoint3
 {
     float x, y, z;
 
@@ -397,26 +397,26 @@ struct Vec3
     }
 };
 
-struct Bounds
+struct BSCompressedNavmeshBounds
 {
-    Vec3 min;     // 0x00
-    Vec3 max;     // 0x0c
-    uint64_t a;             // 0x18
-    uint64_t b;             // 0x20
+    NiPoint3 min;     // 0x00
+    NiPoint3 max;     // 0x0c
+    uint64_t pTriangles;             // 0x18
+    uint64_t pVertices;             // 0x20
     uint16_t flags;         // 0x28
 
-    Bounds* Init()
+    BSCompressedNavmeshBounds* Init()
     {
         min.Reset();
         max.Reset();
-        a = 0;
-        b = 0;
+        pTriangles = 0;
+        pVertices = 0;
         flags = 0;
         return this;
     }
 };
 
-Bounds* BSCompressedNavmeshBounds_ctor(Bounds* self)
+BSCompressedNavmeshBounds* BSCompressedNavmeshBounds_ctor(BSCompressedNavmeshBounds* self)
 {
     return self->Init();
 }
@@ -429,24 +429,24 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name
-struct Self
+struct BSCompressedNavmeshBounds
 {
     uint8_t m_auGap00[0x18];
-    void* m_pField18;  // 0x18
-    void* m_pField20;  // 0x20
+    void* pTriangles;  // 0x18
+    void* pVertices;  // 0x20
 };
 
 // src: reasoned name — frees the two owned blocks.
-void BSCompressedNavmeshBounds_dtor(Self* self)
+void BSCompressedNavmeshBounds_dtor(BSCompressedNavmeshBounds* self)
 {
     MemoryManager* manager = (MemoryManager*)MemoryManager_Instance_cbuffer;
 
-    void* block = self->m_pField18;
+    void* block = self->pTriangles;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     manager->Deallocate(block, false);
 
-    void* second = self->m_pField20;
+    void* second = self->pVertices;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     manager->Deallocate(second, false);
@@ -455,30 +455,30 @@ void BSCompressedNavmeshBounds_dtor(Self* self)
 
 // @f4 0x142511180
 namespace ns_BSCompressedNavmeshBounds_ToBSNavmeshBounds {
-struct Point3 {
+struct NiPoint3 {
   float x, y, z;
-  Point3 &operator=(const Point3 &rhs) {
+  NiPoint3 &operator=(const NiPoint3 &rhs) {
     x = rhs.x;
     y = rhs.y;
     z = rhs.z;
     return *this;
   }
 };
-struct ByteTriple {
+struct NavMeshBoundsVertex {
   unsigned char x, y, z;
 };
-struct Triangle {
+struct NavMeshBoundsTriangle {
   unsigned short a, b, c;
 };
-struct PackedMesh {
-  Point3 minimum, maximum;
-  const ByteTriple *triangles, *vertices;
+struct BSCompressedNavmeshBounds {
+  NiPoint3 minimum, maximum;
+  const NavMeshBoundsVertex *triangles, *pVertices;
   unsigned char triangleCount, vertexCount;
 };
-struct Mesh {
-  Point3 minimum, maximum;
-  Triangle *triangles;
-  Point3 *vertices;
+struct BSNavmeshBounds {
+  NiPoint3 minimum, maximum;
+  NavMeshBoundsTriangle *triangles;
+  NiPoint3 *pVertices;
   unsigned short triangleCount, vertexCount;
 };
 struct Heap;
@@ -490,16 +490,16 @@ extern void MemoryManager_UpdateInitState(HeapManager *, unsigned *);
 extern Heap *MemoryManager_GetThreadScrapHeap(HeapManager *);
 extern void *ScrapHeap_Allocate(Heap *, unsigned __int64, unsigned);
 
-void BSCompressedNavmeshBounds_ToBSNavmeshBounds(const PackedMesh *packed, Mesh *mesh) {
+void BSCompressedNavmeshBounds_ToBSNavmeshBounds(const BSCompressedNavmeshBounds *packed, BSNavmeshBounds *mesh) {
   mesh->minimum = packed->minimum;
   mesh->maximum = packed->maximum;
   mesh->triangleCount = packed->triangleCount;
   if (packed->triangleCount > 0) {
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    mesh->triangles = static_cast<Triangle *>(
+    mesh->triangles = static_cast<NavMeshBoundsTriangle *>(
         ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer),
-                      packed->triangleCount * sizeof(Triangle), 8));
+                      packed->triangleCount * sizeof(NavMeshBoundsTriangle), 8));
     for (unsigned short i = 0; i < packed->triangleCount; ++i) {
       mesh->triangles[i].a = packed->triangles[i].x;
       mesh->triangles[i].b = packed->triangles[i].y;
@@ -510,9 +510,9 @@ void BSCompressedNavmeshBounds_ToBSNavmeshBounds(const PackedMesh *packed, Mesh 
   if (packed->vertexCount > 0) {
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    mesh->vertices = static_cast<Point3 *>(
+    mesh->pVertices = static_cast<NiPoint3 *>(
         ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer),
-                      packed->vertexCount * sizeof(Point3), 8));
+                      packed->vertexCount * sizeof(NiPoint3), 8));
     float width = packed->maximum.x - packed->minimum.x;
     float height = packed->maximum.y - packed->minimum.y;
     float depth = packed->maximum.z - packed->minimum.z;
@@ -520,8 +520,8 @@ void BSCompressedNavmeshBounds_ToBSNavmeshBounds(const PackedMesh *packed, Mesh 
     float yScale = height >= 1.f ? height * BSCompressedNavmeshBounds_fInvMaxCoordSC : BSCompressedNavmeshBounds_fInvMaxCoordSC;
     float zScale = depth >= 1.f ? depth * BSCompressedNavmeshBounds_fInvMaxCoordSC : BSCompressedNavmeshBounds_fInvMaxCoordSC;
     for (unsigned short i = 0; i < packed->vertexCount; ++i) {
-      const ByteTriple &source = packed->vertices[i];
-      Point3 &dest = mesh->vertices[i];
+      const NavMeshBoundsVertex &source = packed->pVertices[i];
+      NiPoint3 &dest = mesh->pVertices[i];
       dest.x = source.x * xScale + packed->minimum.x;
       dest.y = source.y * yScale + packed->minimum.y;
       dest.z = source.z * zScale + packed->minimum.z;
@@ -551,40 +551,40 @@ struct Element {
     static void* operator new[](size_t size) { return AllocateArray(size); }
 };
 
-struct CopyData {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    void* firstData;
-    void* secondData;
-    uint8_t firstCount;
-    uint8_t secondCount;
+struct BSCompressedNavmeshBounds {
+    uint32_t BoundingBoxMin_x;
+    uint32_t BoundingBoxMin_y;
+    uint32_t BoundingBoxMin_z;
+    uint32_t BoundingBoxMax_x;
+    uint32_t BoundingBoxMax_y;
+    uint32_t BoundingBoxMax_z;
+    void* pTriangles;
+    void* pVertices;
+    uint8_t uiNumTriangles;
+    uint8_t uiNumVertices;
 };
 
-void BSCompressedNavmeshBounds_CopyTo(CopyData* source, CopyData* dest)
+void BSCompressedNavmeshBounds_CopyTo(BSCompressedNavmeshBounds* source, BSCompressedNavmeshBounds* dest)
 {
-    dest->unk00 = source->unk00;
-    dest->unk04 = source->unk04;
-    dest->unk08 = source->unk08;
-    dest->unk0c = source->unk0c;
-    dest->unk10 = source->unk10;
-    dest->unk14 = source->unk14;
+    dest->BoundingBoxMin_x = source->BoundingBoxMin_x;
+    dest->BoundingBoxMin_y = source->BoundingBoxMin_y;
+    dest->BoundingBoxMin_z = source->BoundingBoxMin_z;
+    dest->BoundingBoxMax_x = source->BoundingBoxMax_x;
+    dest->BoundingBoxMax_y = source->BoundingBoxMax_y;
+    dest->BoundingBoxMax_z = source->BoundingBoxMax_z;
 
-    dest->firstCount = source->firstCount;
-    if (source->firstCount != 0) {
-        Element* first = new Element[source->firstCount];
-        dest->firstData = first;
-        memcpy_s(first, source->firstCount * sizeof(Element), source->firstData, source->firstCount * sizeof(Element));
+    dest->uiNumTriangles = source->uiNumTriangles;
+    if (source->uiNumTriangles != 0) {
+        Element* first = new Element[source->uiNumTriangles];
+        dest->pTriangles = first;
+        memcpy_s(first, source->uiNumTriangles * sizeof(Element), source->pTriangles, source->uiNumTriangles * sizeof(Element));
     }
 
-    dest->secondCount = source->secondCount;
-    if (source->secondCount != 0) {
-        Element* second = new Element[source->secondCount];
-        dest->secondData = second;
-        memcpy_s(second, source->secondCount * sizeof(Element), source->secondData, source->secondCount * sizeof(Element));
+    dest->uiNumVertices = source->uiNumVertices;
+    if (source->uiNumVertices != 0) {
+        Element* second = new Element[source->uiNumVertices];
+        dest->pVertices = second;
+        memcpy_s(second, source->uiNumVertices * sizeof(Element), source->pVertices, source->uiNumVertices * sizeof(Element));
     }
 }
 }   // namespace ns_BSCompressedNavmeshBounds_CopyTo
@@ -1271,25 +1271,25 @@ public:
     }
 };
 
-struct GraphNode;
+struct EditorNavMeshBoundsVertex;
 
 // Up to three neighbours of a node.
 struct NodeLinks {
-    GraphNode* nodes[3];
+    EditorNavMeshBoundsVertex* nodes[3];
 };
 
-struct GraphNode {
+struct EditorNavMeshBoundsVertex {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Triangles_pScrapHeap;
     BSTArrayHeapAllocator links;
     BSTArrayBase linkCount;
     uint32_t unk2C;
     uint32_t unk30;
-    uint32_t mark;
+    uint32_t iEdgeCounter;
 };
 
-void EditorNavMeshBounds_GetAdjacentVerts(void* owner, GraphNode* node, ScrapArray<GraphNode*>* result)
+void EditorNavMeshBounds_GetAdjacentVerts(void* owner, EditorNavMeshBoundsVertex* node, ScrapArray<EditorNavMeshBoundsVertex*>* result)
 {
     if (!node || !result) {
         return;
@@ -1303,7 +1303,7 @@ void EditorNavMeshBounds_GetAdjacentVerts(void* owner, GraphNode* node, ScrapArr
         if (entry) {
             for (uint32_t j = 0; j < 3; ++j) {
                 if (entry->nodes[j]) {
-                    entry->nodes[j]->mark = 0;
+                    entry->nodes[j]->iEdgeCounter = 0;
                 }
             }
         }
@@ -1314,7 +1314,7 @@ void EditorNavMeshBounds_GetAdjacentVerts(void* owner, GraphNode* node, ScrapArr
         if (entry) {
             for (uint32_t j = 0; j < 3; ++j) {
                 if (entry->nodes[j]) {
-                    ++entry->nodes[j]->mark;
+                    ++entry->nodes[j]->iEdgeCounter;
                 }
             }
         }
@@ -1324,8 +1324,8 @@ void EditorNavMeshBounds_GetAdjacentVerts(void* owner, GraphNode* node, ScrapArr
         NodeLinks* entry = links[i];
         if (entry) {
             for (uint32_t j = 0; j < 3; ++j) {
-                GraphNode* other = entry->nodes[j];
-                if (other && other->mark == 1 && other != node) {
+                EditorNavMeshBoundsVertex* other = entry->nodes[j];
+                if (other && other->iEdgeCounter == 1 && other != node) {
                     result->push_back(other);
                 }
             }
@@ -1573,16 +1573,16 @@ void EditorNavMeshBounds::RemoveTriangle(EditorNavMeshBoundsTriangle* apTriangle
 
 // @f4 0x1425131b0
 namespace ns_EditorNavMeshBounds_RemoveVertex {
-struct PointerSet {
+struct EditorNavMeshBounds {
     void EditorNavMeshBounds_RemoveVertex(void* value);
 
-    void* vtable;
+    void* Vertices_pScrapHeap;
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
 // Removes the value by moving the last element into its slot.
-void PointerSet::EditorNavMeshBounds_RemoveVertex(void* value) {
+void EditorNavMeshBounds::EditorNavMeshBounds_RemoveVertex(void* value) {
     uint32_t size = base.size;
     uint32_t index = 0xffffffff;
     for (uint32_t i = 0; i < size; ++i) {
@@ -1924,7 +1924,7 @@ int Find_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_BSTArray(PointerArray* 
 
 // @f4 0x142513730
 namespace ns_BSPathingStreamRead_Read_BSNavmeshBounds_NavMeshBoundsTriangle {
-class Stream
+class BSPathingStreamRead
 {
 public:
     virtual void Unknown00();
@@ -1938,7 +1938,7 @@ public:
     bool BSPathingStreamRead_Read_BSNavmeshBounds_NavMeshBoundsTriangle(uint16_t* values);
 };
 
-bool Stream::BSPathingStreamRead_Read_BSNavmeshBounds_NavMeshBoundsTriangle(uint16_t* values)
+bool BSPathingStreamRead::BSPathingStreamRead_Read_BSNavmeshBounds_NavMeshBoundsTriangle(uint16_t* values)
 {
     Read(values);
     Read(values + 1);
@@ -1949,7 +1949,7 @@ bool Stream::BSPathingStreamRead_Read_BSNavmeshBounds_NavMeshBoundsTriangle(uint
 
 // @f4 0x142513770
 namespace ns_BSPathingStreamWrite_Write_BSNavmeshBounds_NavMeshBoundsTriangle {
-struct Stream {
+struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -1960,7 +1960,7 @@ struct Stream {
 };
 
 // Writes the three 16-bit values to the stream (its seventh virtual function); answers true.
-bool BSPathingStreamWrite_Write_BSNavmeshBounds_NavMeshBoundsTriangle(Stream* stream, const uint16_t* values)
+bool BSPathingStreamWrite_Write_BSNavmeshBounds_NavMeshBoundsTriangle(BSPathingStreamWrite* stream, const uint16_t* values)
 {
     stream->WriteUInt16(values[0]);
     stream->WriteUInt16(values[1]);
@@ -2161,9 +2161,9 @@ struct ScrapArrayParts {
 };
 
 // src: reasoned name. An object with a scrap-heap array at +0x10.
-struct ScrapArrayOwner10 {
+struct EditorNavMeshBoundsVertex {
     char unk00[0x10];
-    ScrapArrayParts array;  // 10
+    ScrapArrayParts Triangles;  // 10
 };
 
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);  // frees the scrap block
@@ -2171,9 +2171,9 @@ void BSTArrayBase_dtor(BSTArrayBase* base);                // BSTArrayBase's des
 
 // src: reasoned name (the array member's destructor, written out). Frees the block, empties the array and destroys
 // the base part.
-void EditorNavMeshBoundsVertex_dtor(ScrapArrayOwner10* owner)
+void EditorNavMeshBoundsVertex_dtor(EditorNavMeshBoundsVertex* owner)
 {
-    ScrapArrayParts* array = &owner->array;
+    ScrapArrayParts* array = &owner->Triangles;
     if (array->allocator.data) {
         BSScrapArrayAllocator_Deallocate(&array->allocator);
         array->base.size = 0;
@@ -2443,7 +2443,7 @@ void BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_MoveItems(BSTArray
 
 // @f4 0x142513d50
 namespace ns_BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Read {
-struct Stream {
+struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2454,7 +2454,7 @@ struct Stream {
 };
 
 // Passes the three 16-bit values through the stream's seventh virtual function; answers true.
-bool BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Read(Stream* stream, uint16_t* values)
+bool BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Read(BSPathingStreamRead* stream, uint16_t* values)
 {
     stream->Transfer(values);
     stream->Transfer(values + 1);
@@ -2607,7 +2607,7 @@ bool BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_SetSize(PointerArr
 
 // @f4 0x142513fb0
 namespace ns_BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Write {
-struct Stream {
+struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -2618,7 +2618,7 @@ struct Stream {
 };
 
 // Sends each of the three 16-bit values through the stream's seventh virtual function; answers true.
-bool BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Write(Stream* stream, const uint16_t* values)
+bool BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Write(BSPathingStreamWrite* stream, const uint16_t* values)
 {
     stream->WriteUInt16(values[0]);
     stream->WriteUInt16(values[1]);

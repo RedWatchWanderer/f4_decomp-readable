@@ -1182,11 +1182,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1195,7 +1195,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1233,17 +1233,17 @@ struct SpinLock
 ConditionList* BSTArrayHeapAllocator_ctor(ConditionList* conditions);
 SpinLock* BSTArrayBase_ctor(SpinLock* lock);
 
-struct ProcedureConditions
+struct ParameterArray
 {
-    ConditionList list;
+    ConditionList ParametersA;
     SpinLock lock;
-    bool active;
+    bool bPointerMode;
 
-    ProcedureConditions()
+    ParameterArray()
     {
-        BSTArrayHeapAllocator_ctor(&list);
+        BSTArrayHeapAllocator_ctor(&ParametersA);
         BSTArrayBase_ctor(&lock);
-        active = false;
+        bPointerMode = false;
     }
 };
 
@@ -1255,7 +1255,7 @@ public:
     virtual void Execute();
 
 private:
-    ProcedureConditions conditions;
+    ParameterArray conditions;
     uint32_t elapsed;
     BGSPackageFlagOverrides* target;
 };

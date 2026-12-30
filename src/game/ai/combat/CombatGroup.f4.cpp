@@ -1366,7 +1366,7 @@ bool CombatGroup::CopyTarget(const CombatTarget& arCombatTarget)
 
 // @f4 0x141025f90
 namespace ns_CombatGroup_IsTarget {
-struct Owner {
+struct CombatGroup {
     uint8_t unk000[0x120];
     uint8_t lock[8];
 };
@@ -1382,7 +1382,7 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool CombatGroup_IsTarget(Owner* owner, void* object)
+bool CombatGroup_IsTarget(CombatGroup* owner, void* object)
 {
     ReadGuard guard(owner->lock);
     void* result = 0;
@@ -1873,12 +1873,12 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-struct LockedMap {
+struct CombatGroup {
     uint8_t unk00[0x120];
     uint8_t lock[8];
 };
 
-bool CombatGroup_IsMember(LockedMap* self, void* key)
+bool CombatGroup_IsMember(CombatGroup* self, void* key)
 {
     ReadGuard guard(self->lock);
     return CombatGroup_GetCombatMemberForActor_2(self, key) != 0;
@@ -4844,15 +4844,15 @@ struct HashEntry {
 };
 
 // A hash table keyed by a 32-bit value, guarded by a spin lock.
-struct LockedHashTable {
+struct CombatEventSource {
     uint64_t header;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    HashEntry* endOfChain;
+    uint32_t Map_uiSize;
+    uint32_t Map_uiFree;
+    uint32_t Map_uiLastFree;
+    HashEntry* Map_pTerminator;
     uint64_t unk20;
-    HashEntry* entries;
+    HashEntry* Map_pTable;
     BSSpinLock lock;
 
     bool GetAt(uint32_t key, void*& value)
@@ -4860,8 +4860,8 @@ struct LockedHashTable {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
         HashEntry* result = 0;
-        if (entries) {
-            HashEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            HashEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -4869,7 +4869,7 @@ struct LockedHashTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != endOfChain);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         bool found = result != 0;
@@ -4880,7 +4880,7 @@ struct LockedHashTable {
     }
 };
 
-bool CombatEventSource_IsRegistered_CombatActorKilledEvent(LockedHashTable* table, void* argument)
+bool CombatEventSource_IsRegistered_CombatActorKilledEvent(CombatEventSource* table, void* argument)
 {
     ScopedSpinLock guard(&table->lock);
     uint32_t key = CombatEventT_CombatActorKilledEvent_uiEventID;
@@ -4928,15 +4928,15 @@ struct HashEntry {
 };
 
 // A hash table keyed by a 32-bit value, guarded by a spin lock.
-struct LockedHashTable {
+struct CombatEventSource {
     uint64_t header;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    HashEntry* endOfChain;
+    uint32_t Map_uiSize;
+    uint32_t Map_uiFree;
+    uint32_t Map_uiLastFree;
+    HashEntry* Map_pTerminator;
     uint64_t unk20;
-    HashEntry* entries;
+    HashEntry* Map_pTable;
     BSSpinLock lock;
 
     bool GetAt(uint32_t key, void*& value)
@@ -4944,8 +4944,8 @@ struct LockedHashTable {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
         HashEntry* result = 0;
-        if (entries) {
-            HashEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            HashEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -4953,7 +4953,7 @@ struct LockedHashTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != endOfChain);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         bool found = result != 0;
@@ -4964,7 +4964,7 @@ struct LockedHashTable {
     }
 };
 
-bool CombatEventSource_IsRegistered_CombatGroupMergedEvent(LockedHashTable* table, void* argument)
+bool CombatEventSource_IsRegistered_CombatGroupMergedEvent(CombatEventSource* table, void* argument)
 {
     ScopedSpinLock guard(&table->lock);
     uint32_t key = CombatEventT_CombatGroupMergedEvent_uiEventID;

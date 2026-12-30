@@ -41,17 +41,17 @@
 
 // @f4 0x141ba72e0
 namespace ns_NiSwitchNode_CopyMembers {
-struct Object;
+struct NiSwitchNode;
 struct Arg1;
 
-struct Object
+struct NiSwitchNode
 {
 	char pad00[0x140];
 	unsigned short u140;
 	char pad142[0x2];
-	unsigned int u144;
+	unsigned int m_iIndex;
 	char pad148[0x1a];
-	unsigned short u162;
+	unsigned short m_kChildRevID_m_usSize;
 };
 
 struct Member150_Arg1
@@ -70,14 +70,14 @@ struct Arg1
 };
 
 void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(void*, unsigned int);
-void NiNode_CopyMembers(Object*, Arg1*, unsigned __int64);
+void NiNode_CopyMembers(NiSwitchNode*, Arg1*, unsigned __int64);
 
-void NiSwitchNode_CopyMembers(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+void NiSwitchNode_CopyMembers(NiSwitchNode* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
 {
-	NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(&apArg1->k150, apThis->u162);
+	NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(&apArg1->k150, apThis->m_kChildRevID_m_usSize);
 	NiNode_CopyMembers(apThis, apArg1, auiArg2);
 	apArg1->u140 = (unsigned short)apThis->u140;
-	unsigned int u1442 = apThis->u144;
+	unsigned int u1442 = apThis->m_iIndex;
 	apArg1->u144 = u1442;
 }
 }   // namespace ns_NiSwitchNode_CopyMembers
@@ -555,32 +555,32 @@ struct NiPointer {
     }
 };
 
-struct SwitchNode {
+struct NiSwitchNode {
     char pad0[0x128];
-    NiAVObject** children;
+    NiAVObject** m_kChildren_m_pBase;
     char pad130[2];
-    unsigned short childCount;
+    unsigned short m_kChildren_m_usSize;
     char pad134[0x10];
-    int index;
+    int m_iIndex;
     char pad148[4];
-    int revID;
+    int m_uiRevID;
     char pad150[8];
-    unsigned int* revData;
+    unsigned int* m_kChildRevID_m_pBase;
     char pad160[2];
-    unsigned short revCount;
-    unsigned short revCapacity;
+    unsigned short m_kChildRevID_m_usSize;
+    unsigned short m_kChildRevID_m_usESize;
 };
 
-extern "C" void NiNode_DetachChildAt_NiPointer(SwitchNode* self, unsigned int i, NiPointer& spObject);
+extern "C" void NiNode_DetachChildAt_NiPointer(NiSwitchNode* self, unsigned int i, NiPointer& spObject);
 
-extern "C" void NiSwitchNode_DetachChildAt_NiPointer(SwitchNode* self, unsigned int i, NiPointer& out)
+extern "C" void NiSwitchNode_DetachChildAt_NiPointer(NiSwitchNode* self, unsigned int i, NiPointer& out)
 {
-    unsigned short* pCap = &self->revCapacity;
-    unsigned short* pCnt = &self->revCount;
-    self->revID = 1;
-    if (i < self->childCount && i < self->revCount) {
-        unsigned int id = self->revData[i];
-        self->revData[i] = 0;
+    unsigned short* pCap = &self->m_kChildRevID_m_usESize;
+    unsigned short* pCnt = &self->m_kChildRevID_m_usSize;
+    self->m_uiRevID = 1;
+    if (i < self->m_kChildren_m_usSize && i < self->m_kChildRevID_m_usSize) {
+        unsigned int id = self->m_kChildRevID_m_pBase[i];
+        self->m_kChildRevID_m_pBase[i] = 0;
         if (id != 0)
             *pCap = (unsigned short)(*pCap - 1);
         unsigned short last = (unsigned short)(*pCnt - 1);
@@ -591,9 +591,9 @@ extern "C" void NiSwitchNode_DetachChildAt_NiPointer(SwitchNode* self, unsigned 
     NiPointer spObject;
     NiNode_DetachChildAt_NiPointer(self, i, spObject);
 
-    if (self->index > -1) {
-        if (self->index >= (int)self->childCount || self->children[(unsigned int)self->index] == 0)
-            self->index = -1;
+    if (self->m_iIndex > -1) {
+        if (self->m_iIndex >= (int)self->m_kChildren_m_usSize || self->m_kChildren_m_pBase[(unsigned int)self->m_iIndex] == 0)
+            self->m_iIndex = -1;
     }
     NiAVObject* oldOut = out.p;
     if (oldOut != spObject.p) {
@@ -1402,14 +1402,14 @@ struct UpdateOptions
     uint32_t endOffset;
 };
 
-struct Animation;
+struct NiAVObject;
 struct AnimationDispatch
 {
     void (*baseMethods[48])();
-    void (*update)(Animation*, const UpdateOptions*, bool);
+    void (*update)(NiAVObject*, const UpdateOptions*, bool);
 };
 
-struct Animation
+struct NiAVObject
 {
     AnimationDispatch* dispatch;
 };
@@ -1420,39 +1420,39 @@ struct VersionArray
     uint32_t* values;
 };
 
-struct AnimationController
+struct NiSwitchNode
 {
     unsigned char inheritedState[0x128];
-    Animation** animations;
+    NiAVObject** m_kChildren_m_pBase;
     uint64_t animationCapacity;
     uint64_t animationCount;
-    uint16_t flags;
-    int32_t activeIndex;
+    uint16_t m_uFlags;
+    int32_t m_iIndex;
     float weight;
-    uint32_t version;
-    VersionArray versions;
+    uint32_t m_uiRevID;
+    VersionArray m_kChildRevID;
 };
 
 void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(VersionArray* versions, uint32_t index, const uint32_t& version);
-void NiAVObject_Cull(Animation* animation, UpdateTarget* target);
+void NiAVObject_Cull(NiAVObject* animation, UpdateTarget* target);
 
-void NiSwitchNode_OnVisible(AnimationController* controller, UpdateTarget* target)
+void NiSwitchNode_OnVisible(NiSwitchNode* controller, UpdateTarget* target)
 {
-    uint32_t index = controller->activeIndex;
+    uint32_t index = controller->m_iIndex;
     if (static_cast<int32_t>(index) < 0)
         return;
 
-    Animation* animation = controller->animations[index];
+    NiAVObject* animation = controller->m_kChildren_m_pBase[index];
     if (!animation)
         return;
 
-    if (controller->versions.values[index] != controller->version)
+    if (controller->m_kChildRevID.values[index] != controller->m_uiRevID)
     {
-        NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(&controller->versions, index, controller->version);
+        NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(&controller->m_kChildRevID, index, controller->m_uiRevID);
         UpdateOptions options;
         options.weight = controller->weight;
         options.context = 0;
-        options.enabled = (controller->flags & 2) ? true : false;
+        options.enabled = (controller->m_uFlags & 2) ? true : false;
         options.startOffset = 0;
         options.endOffset = 0;
         animation->dispatch->update(animation, &options, false);
@@ -1463,7 +1463,7 @@ void NiSwitchNode_OnVisible(AnimationController* controller, UpdateTarget* targe
 
 // @f4 0x141ba8080
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiSwitchNode {
-class Stream
+class NiBinaryStream
 {
 public:
     virtual void Close();
@@ -1473,12 +1473,12 @@ public:
     virtual size_t Read(void* destination, size_t byteCount);
     virtual size_t Write(const void* source, size_t byteCount);
 
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiSwitchNode(Stream* stream, const wchar_t* text, uint32_t length)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiSwitchNode(NiBinaryStream* stream, const wchar_t* text, uint32_t length)
 {
-    stream->position += stream->Write(text, size_t(length) * sizeof(wchar_t));
+    stream->m_uiAbsoluteCurrentPos += stream->Write(text, size_t(length) * sizeof(wchar_t));
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiSwitchNode
 
@@ -1720,13 +1720,13 @@ uint64_t NiSwitchNode_dtor(uint64_t self)
 
 // @f4 0x141ba81f0
 namespace ns_NiSwitchNode_scalar_deleting_dtor {
-struct Object;
+struct NiSwitchNode;
 
-struct Object
+struct NiSwitchNode
 {
     uint8_t pad0[0x150];
     void* m150; // +0x150
-    void* m158; // +0x158
+    void* m_kChildRevID_m_pBase; // +0x158
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1737,10 +1737,10 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 void* NiNode_dtor(void*);
 
-void* NiSwitchNode_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiSwitchNode_scalar_deleting_dtor(NiSwitchNode* apArg1, int apArg2)
 {
     apArg1->m150 = NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable;
-    NiFree_NiMemoryDefines(apArg1->m158, apArg2);
+    NiFree_NiMemoryDefines(apArg1->m_kChildRevID_m_pBase, apArg2);
     NiNode_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -1786,17 +1786,17 @@ unsigned int NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_GetSize(UnkOb
 // @f4 0x141ba82c0
 namespace ns_NiSwitchNode_GetUpdateControllers {
 // An object with packed flags at +0x140.  src: reasoned name
-struct Flags {
+struct NiSwitchNode {
     char unknown000[0x140];
-    uint16_t bits;
+    uint16_t m_uFlags;
 
     uint32_t NiSwitchNode_GetUpdateControllers() const;
 };
 
 // The 1-bit field at bit 1.
-uint32_t Flags::NiSwitchNode_GetUpdateControllers() const
+uint32_t NiSwitchNode::NiSwitchNode_GetUpdateControllers() const
 {
-    return (bits >> 1) & 1;
+    return (m_uFlags >> 1) & 1;
 }
 }   // namespace ns_NiSwitchNode_GetUpdateControllers
 
@@ -1876,40 +1876,40 @@ void UpdateWordBitsAt140(uint16_t* fields, bool enabled, uint16_t mask) {
 // @f4 0x141ba8380
 namespace ns_NiSwitchNode_SetUpdateControllers {
 // An object with 16-bit flags at +0x140.  src: reasoned name
-struct Flags {
+struct NiSwitchNode {
     char unknown000[0x140];
-    uint16_t bits;
+    uint16_t m_uFlags;
 
     void NiSwitchNode_SetUpdateControllers(bool on);
 };
 
 // Turns flag 0x2 on or off.
-void Flags::NiSwitchNode_SetUpdateControllers(bool on)
+void NiSwitchNode::NiSwitchNode_SetUpdateControllers(bool on)
 {
     if (on)
-        bits |= 0x2;
+        m_uFlags |= 0x2;
     else
-        bits &= ~0x2;
+        m_uFlags &= ~0x2;
 }
 }   // namespace ns_NiSwitchNode_SetUpdateControllers
 
 // @f4 0x141ba83a0
 namespace ns_NiSwitchNode_UpdateOnlyActiveChild {
 // An object with 16-bit flags at +0x140.  src: reasoned name
-struct Flags {
+struct NiSwitchNode {
     char unknown000[0x140];
-    uint16_t bits;
+    uint16_t m_uFlags;
 
     void NiSwitchNode_UpdateOnlyActiveChild(bool on);
 };
 
 // Turns flag 0x1 on or off.
-void Flags::NiSwitchNode_UpdateOnlyActiveChild(bool on)
+void NiSwitchNode::NiSwitchNode_UpdateOnlyActiveChild(bool on)
 {
     if (on)
-        bits |= 0x1;
+        m_uFlags |= 0x1;
     else
-        bits &= ~0x1;
+        m_uFlags &= ~0x1;
 }
 }   // namespace ns_NiSwitchNode_UpdateOnlyActiveChild
 

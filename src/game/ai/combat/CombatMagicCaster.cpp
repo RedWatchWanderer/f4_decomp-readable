@@ -328,20 +328,20 @@ struct HandleReference {
     volatile long referenceState;
 };
 
-struct ObjectReference {
+struct Actor {
     void* dispatch;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     void* baseObject;
     HandleReference handleReference;
 };
 
-struct TargetSource {
+struct CombatController {
     uint8_t sourceState[0x68];
-    uint32_t targetHandle;
+    uint32_t hAttacker;
     uint8_t targetingState[0x10c];
-    ObjectReference* target;
+    Actor* spCachedAttacker;
 };
 
 struct DamageScale {
@@ -349,41 +349,41 @@ struct DamageScale {
     float multiplier;
 };
 
-struct DamageSettings {
+struct CombatMagicEffectData {
     void* dispatch;
     void* owner;
     DamageScale* scale;
 };
 
-struct AttackInfo {
+struct CombatMagicItemData {
     void* attacker;
-    void* combatState;
-    Weapon* weapon;
-    TargetSource* targetSource;
-    void* animation;
-    void* attackData;
-    ContextGate* activeAttack;
+    void* result;
+    Weapon* pMagic;
+    CombatController* pCombatController;
+    void* spAttacker;
+    void* spTarget;
+    ContextGate* pBestEffect;
     void* effect;
-    DamageSettings* settings;
+    CombatMagicEffectData* pBestEffectData;
 
     float CombatMagicItemData_CalculateCost();
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t* handle, ObjectReference** target);
+extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t* handle, Actor** target);
 extern void* MagicUtilities_GetAssociatedResource(Weapon* weapon, int32_t slot);
-extern float MagicItem_GetCost(Weapon* weapon, ObjectReference* target);
+extern float MagicItem_GetCost(Weapon* weapon, Actor* target);
 extern bool MagicUtilities_UsesResourceWhileCasting(Weapon* weapon, int32_t slot);
 
 struct AttackTarget {
-    ObjectReference* retained;
-    ObjectReference* selected;
-    ObjectReference* direct;
+    Actor* retained;
+    Actor* selected;
+    Actor* direct;
     uint32_t handle;
 
-    void Resolve(const TargetSource& source) {
-        uint32_t sourceHandle = source.targetHandle;
-        ObjectReference* directTarget = source.target;
+    void Resolve(const CombatController& source) {
+        uint32_t sourceHandle = source.hAttacker;
+        Actor* directTarget = source.spCachedAttacker;
         const uint32_t& lookupHandle = directTarget ? BSUntypedPointerHandle_21_5_hNull : sourceHandle;
         direct = directTarget;
         handle = lookupHandle;
@@ -396,7 +396,7 @@ struct AttackTarget {
         }
     }
 
-    static void Release(ObjectReference* object) {
+    static void Release(Actor* object) {
         if (object) {
             HandleReference* reference = &object->handleReference;
             const long remaining = _InterlockedExchangeAdd(&reference->referenceState, -1) - 1;
@@ -406,17 +406,17 @@ struct AttackTarget {
     }
 };
 
-float AttackInfo::CombatMagicItemData_CalculateCost() {
-    void* projectile = MagicUtilities_GetAssociatedResource(weapon, 0);
-    if (!activeAttack || !projectile)
+float CombatMagicItemData::CombatMagicItemData_CalculateCost() {
+    void* projectile = MagicUtilities_GetAssociatedResource(pMagic, 0);
+    if (!pBestEffect || !projectile)
         return 0.0f;
 
     AttackTarget target;
-    target.Resolve(*targetSource);
-    ObjectReference* retained = target.retained;
-    float damage = MagicItem_GetCost(weapon, target.selected);
-    if (MagicUtilities_UsesResourceWhileCasting(weapon, 0))
-        damage *= settings->scale->multiplier;
+    target.Resolve(*pCombatController);
+    Actor* retained = target.retained;
+    float damage = MagicItem_GetCost(pMagic, target.selected);
+    if (MagicUtilities_UsesResourceWhileCasting(pMagic, 0))
+        damage *= pBestEffectData->scale->multiplier;
     target.Release(retained);
     return damage;
 }
@@ -953,21 +953,21 @@ BSContainer::ForEachResult CombatMagicItemSkillChecker::operator()(EffectItem* a
 
 // @f4 0x1410544c0
 namespace ns_CombatMagicItemSkillChecker_CheckValid {
-struct Object;
+struct CombatMagicItemSkillChecker;
 
-struct Object
+struct CombatMagicItemSkillChecker
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
-	unsigned char u20;
+	unsigned __int64 pMagic;
+	unsigned char bValid;
 };
 
-void MagicItem_Traverse(unsigned __int64, Object*);
+void MagicItem_Traverse(unsigned __int64, CombatMagicItemSkillChecker*);
 
-unsigned int CombatMagicItemSkillChecker_CheckValid(Object* apThis)
+unsigned int CombatMagicItemSkillChecker_CheckValid(CombatMagicItemSkillChecker* apThis)
 {
-	MagicItem_Traverse(apThis->u18, apThis);
-	return apThis->u20;
+	MagicItem_Traverse(apThis->pMagic, apThis);
+	return apThis->bValid;
 }
 }   // namespace ns_CombatMagicItemSkillChecker_CheckValid
 
@@ -1029,7 +1029,7 @@ CombatMagicCaster* CombatMagicCaster::CombatMagicCaster_ctor(MagicItem* item)
 // @f4 0x141054550
 namespace ns_CombatMagicCaster_dtor {
 // reference-counted object a CombatMagicCaster holds (count after the vtable; vtable slot 1 deletes it)
-class CombatMagicCasterRefObject {
+class CombatInventoryItemMagic {
 public:
     virtual void Unk00();
     virtual void DeleteThis();
@@ -1040,7 +1040,7 @@ public:
 struct CombatMagicCaster {
     const void* const* vtable;
     void* unk08;
-    CombatMagicCasterRefObject* refObject;
+    CombatInventoryItemMagic* refObject;
 };
 
 // vtable of CombatMagicCaster (src: RTTI)
@@ -1052,7 +1052,7 @@ void CombatObjectBase_dtor(CombatMagicCaster* caster);
 void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 {
     caster->vtable = CombatMagicCaster_vftable;
-    CombatMagicCasterRefObject* object = caster->refObject;
+    CombatInventoryItemMagic* object = caster->refObject;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
         object->DeleteThis();
     }
@@ -1140,21 +1140,21 @@ void CombatMagicCaster_SetupAimController(CombatMagicCaster* object)
 
 // @f4 0x141054630
 namespace ns_CombatMagicCaster_SaveGame {
-struct Object;
+struct CombatMagicCaster;
 
-struct Object
+struct CombatMagicCaster
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 spMagicItem;
 };
 
 void CombatObjectT_SaveGame_CombatFormObject();
 void CombatObjectT_Save_CombatFormObject(unsigned __int64, unsigned __int64);
 
-void CombatMagicCaster_SaveGame(Object* apThis, unsigned __int64 auiArg1)
+void CombatMagicCaster_SaveGame(CombatMagicCaster* apThis, unsigned __int64 auiArg1)
 {
 	CombatObjectT_SaveGame_CombatFormObject();
-	CombatObjectT_Save_CombatFormObject(auiArg1, apThis->u10);
+	CombatObjectT_Save_CombatFormObject(auiArg1, apThis->spMagicItem);
 }
 }   // namespace ns_CombatMagicCaster_SaveGame
 
@@ -1540,13 +1540,13 @@ CombatHandlePtrProxy<Actor> CombatMagicCaster::GetMagicTarget(
 
 // @f4 0x141054de0
 namespace ns_CombatMagicCaster_CheckTargetValid {
-struct Object;
+struct CombatMagicCaster;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct CombatMagicCaster
 {
     virtual void vf0();
     virtual void vf1();
@@ -1560,7 +1560,7 @@ struct Object
     virtual void vf9();
     virtual Object2* vf10(void*, void*);
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* spMagicItem; // +0x10
 };
 
 struct Object2
@@ -1597,7 +1597,7 @@ struct StackObj20
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(Object3*, void*);
 unsigned char CombatMagicCaster_CheckTargetValid_Actor(void*, void*, void*);
 
-int CombatMagicCaster_CheckTargetValid(Object* apArg1, void* apArg2)
+int CombatMagicCaster_CheckTargetValid(CombatMagicCaster* apArg1, void* apArg2)
 {
     unsigned char tmp[16];
     StackObj20 tmp2;
@@ -1617,7 +1617,7 @@ int CombatMagicCaster_CheckTargetValid(Object* apArg1, void* apArg2)
         value5 = 0;
         value6 = result->m0;
     }
-    void* value7 = apArg1->m10;
+    void* value7 = apArg1->spMagicItem;
     tmp2.m8 = value6;
     unsigned char result3 = CombatMagicCaster_CheckTargetValid_Actor(apArg2, value6, value7);
     if (value5 != 0)
@@ -1775,33 +1775,33 @@ bool CombatMagicCasterOffensive::CheckStopCast(CombatController*)
 
 // @f4 0x141055180
 namespace ns_CombatMagicCasterOffensive_NotifyStartCast {
-struct Object2;
+struct MagicItem;
 
 struct Object2Vtbl
 {
     void* pad0[105];
-    int (*vf105)(Object2*, void*);
+    int (*vf105)(MagicItem*, void*);
 };
 
-struct Object2
+struct MagicItem
 {
     Object2Vtbl* vtbl;
 };
 
-struct Object
+struct CombatMagicCasterOffensive
 {
     uint8_t pad0[0x18];
-    Object2* m18;
-    float m20;
-    float m24;
+    MagicItem* pMagic;
+    float CastTimer_fStartTime;
+    float CastTimer_fTargetTime;
 };
 
-struct Object3
+struct CombatController
 {
     uint8_t pad0[0x68];
-    int m68;
+    int hAttacker;
     uint8_t pad6c[0x10c];
-    void* m178;
+    void* spCachedAttacker;
 };
 
 struct Object5
@@ -1830,16 +1830,16 @@ extern float AITimer_fTimer;
 extern "C" void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*, void*);
 extern "C" float CombatAIFormulas_CalcCastOffensiveConcentrationMagicCastTime(void*, void*);
 
-void CombatMagicCasterOffensive_NotifyStartCast(Object* apArg1, Object3* apArg2)
+void CombatMagicCasterOffensive_NotifyStartCast(CombatMagicCasterOffensive* apArg1, CombatController* apArg2)
 {
     int tmp;
     StackObj20 tmp2;
-    Object2* obj = apArg1->m18;
+    MagicItem* obj = apArg1->pMagic;
     int result = obj->vtbl->vf105(obj, apArg2);
     if (result == 2)
     {
-        void* value2 = apArg2->m178;
-        tmp = apArg2->m68;
+        void* value2 = apArg2->spCachedAttacker;
+        tmp = apArg2->hAttacker;
         tmp2.m10 = value2;
         int* sub = value2 != 0 ? &BSUntypedPointerHandle_21_5_hNull : &tmp;
         int value4 = *sub;
@@ -1860,9 +1860,9 @@ void CombatMagicCasterOffensive_NotifyStartCast(Object* apArg1, Object3* apArg2)
             value8 = 0;
             tmp2.m8 = value2;
         }
-        float result3 = CombatAIFormulas_CalcCastOffensiveConcentrationMagicCastTime(value6, apArg1->m18);
-        apArg1->m20 = AITimer_fTimer;
-        apArg1->m24 = result3;
+        float result3 = CombatAIFormulas_CalcCastOffensiveConcentrationMagicCastTime(value6, apArg1->pMagic);
+        apArg1->CastTimer_fStartTime = AITimer_fTimer;
+        apArg1->CastTimer_fTargetTime = result3;
         if (value8 != 0)
         {
             Object6* sub2 = (Object6*)&value8->m20;
@@ -1878,12 +1878,12 @@ void CombatMagicCasterOffensive_NotifyStartCast(Object* apArg1, Object3* apArg2)
 
 // @f4 0x141055330
 namespace ns_CombatMagicCasterOffensive_SaveGame {
-struct Object;
+struct CombatMagicCasterOffensive;
 
-struct Object
+struct CombatMagicCasterOffensive
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 spMagicItem;
 	char pad18[0x8];
 	Member20_Object k20;
 	Member28_Object k28;
@@ -1893,10 +1893,10 @@ void CombatObjectT_SaveGame_CombatFormObject();
 void CombatObjectT_Save_CombatFormObject(unsigned __int64, unsigned __int64);
 void AITimer_SaveGame(void*, unsigned __int64);
 
-void CombatMagicCasterOffensive_SaveGame(Object* apThis, unsigned __int64 auiArg1)
+void CombatMagicCasterOffensive_SaveGame(CombatMagicCasterOffensive* apThis, unsigned __int64 auiArg1)
 {
 	CombatObjectT_SaveGame_CombatFormObject();
-	CombatObjectT_Save_CombatFormObject(auiArg1, apThis->u10);
+	CombatObjectT_Save_CombatFormObject(auiArg1, apThis->spMagicItem);
 	AITimer_SaveGame(&apThis->k20, auiArg1);
 	AITimer_SaveGame(&apThis->k28, auiArg1);
 }
@@ -2224,52 +2224,52 @@ bool CombatMagicCasterWard::CheckShouldEquip(
 // @f4 0x1410556a0
 namespace ns_CombatMagicCasterWard_CheckStartCast {
 // src: reasoned layout from this function: the caster's spell data (a float at +0x40)
-struct WardCasterData {
+struct CombatInventoryItemMagic {
     uint8_t unk00[0x40];
-    float unk40;   // 40
+    float fDuration;   // 40
 };
 
 // src: reasoned layout from this function: the target's data (a flag at +0x20)
-struct WardTargetData {
+struct CombatState {
     uint8_t unk00[0x20];
-    bool unk20;    // 20
+    bool bTargetDetected;    // 20
 };
 
 // src: reasoned layout from this function: the combat context (the target's data at +0x48)
-struct WardContext {
+struct CombatController {
     uint8_t unk00[0x48];
-    WardTargetData* target;   // 48
+    CombatState* pCombatState;   // 48
 };
 
 // src: RTTI (.?AVCombatMagicCasterWard@@, a CombatMagicCaster); fields from this function
-struct CombatMagicCasterWardView {
+struct CombatMagicCasterWard {
     uint8_t unk00[0x10];
-    WardCasterData* data;   // 10
+    CombatInventoryItemMagic* spMagicItem;   // 10
 };
 
 extern float fCombatMagicDefaultLongDuration_uValue_str;   // the upper threshold
 extern float fCombatMagicDefaultShortDuration_uValue_str;   // the lower threshold
-bool CombatMagicCaster_CheckCost(CombatMagicCasterWardView* caster, WardContext* context);                 // first base check
-bool CombatMagicCaster_CheckAlreadyCast_CombatController(CombatMagicCasterWardView* caster, WardContext* context);                 // the blocking check
-bool CombatMagicCaster_CheckTargetValid(CombatMagicCasterWardView* caster, WardContext* context);                 // second base check
-bool CombatState_CheckTargetEngaged(WardTargetData* target);                                                  // the target test
-bool CombatMagicCasterWard_CheckForHostileTarget(CombatMagicCasterWardView* caster, WardContext* context, uint32_t flags);  // a further check
-bool CombatMagicCasterWard_CheckForIncomingProjectile(CombatMagicCasterWardView* caster, WardContext* context);                 // the last check
+bool CombatMagicCaster_CheckCost(CombatMagicCasterWard* caster, CombatController* context);                 // first base check
+bool CombatMagicCaster_CheckAlreadyCast_CombatController(CombatMagicCasterWard* caster, CombatController* context);                 // the blocking check
+bool CombatMagicCaster_CheckTargetValid(CombatMagicCasterWard* caster, CombatController* context);                 // second base check
+bool CombatState_CheckTargetEngaged(CombatState* target);                                                  // the target test
+bool CombatMagicCasterWard_CheckForHostileTarget(CombatMagicCasterWard* caster, CombatController* context, uint32_t flags);  // a further check
+bool CombatMagicCasterWard_CheckForIncomingProjectile(CombatMagicCasterWard* caster, CombatController* context);                 // the last check
 
 // src: RTTI (slot 6 of CombatMagicCasterWard's vtable); the function's name is not known. After the three base
 // checks, answers by the caster's +0x40 value: above the upper threshold the target's flag, above the lower one the
 // target test, otherwise either of the two further checks.
-bool CombatMagicCasterWard_CheckStartCast(CombatMagicCasterWardView* caster, WardContext* context)
+bool CombatMagicCasterWard_CheckStartCast(CombatMagicCasterWard* caster, CombatController* context)
 {
     if (!CombatMagicCaster_CheckCost(caster, context) || CombatMagicCaster_CheckAlreadyCast_CombatController(caster, context) || !CombatMagicCaster_CheckTargetValid(caster, context)) {
         return false;
     }
-    float value = caster->data->unk40;
+    float value = caster->spMagicItem->fDuration;
     if (value > fCombatMagicDefaultLongDuration_uValue_str) {
-        return context->target->unk20;
+        return context->pCombatState->bTargetDetected;
     }
     if (value > fCombatMagicDefaultShortDuration_uValue_str) {
-        return CombatState_CheckTargetEngaged(context->target);
+        return CombatState_CheckTargetEngaged(context->pCombatState);
     }
     if (CombatMagicCasterWard_CheckForHostileTarget(caster, context, 0) || CombatMagicCasterWard_CheckForIncomingProjectile(caster, context)) {
         return true;
@@ -2280,12 +2280,12 @@ bool CombatMagicCasterWard_CheckStartCast(CombatMagicCasterWardView* caster, War
 
 // @f4 0x1410558c0
 namespace ns_CombatMagicCasterWard_SaveGame {
-struct Object;
+struct CombatMagicCasterWard;
 
-struct Object
+struct CombatMagicCasterWard
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 spMagicItem;
 	char pad18[0x8];
 	Member20_Object k20;
 };
@@ -2294,10 +2294,10 @@ void CombatObjectT_SaveGame_CombatFormObject();
 void CombatObjectT_Save_CombatFormObject(unsigned __int64, unsigned __int64);
 void AITimer_SaveGame(void*, unsigned __int64);
 
-void CombatMagicCasterWard_SaveGame(Object* apThis, unsigned __int64 auiArg1)
+void CombatMagicCasterWard_SaveGame(CombatMagicCasterWard* apThis, unsigned __int64 auiArg1)
 {
 	CombatObjectT_SaveGame_CombatFormObject();
-	CombatObjectT_Save_CombatFormObject(auiArg1, apThis->u10);
+	CombatObjectT_Save_CombatFormObject(auiArg1, apThis->spMagicItem);
 	AITimer_SaveGame(&apThis->k20, auiArg1);
 }
 }   // namespace ns_CombatMagicCasterWard_SaveGame
@@ -2812,17 +2812,17 @@ struct Actor
     virtual int GetState();
 };
 
-struct Config
+struct CombatInventoryItemMagic
 {
     char pad[0x44];
-    float delay;            // 0x44
+    float fMagnitude;            // 0x44
 };
 
 struct CombatMagicCasterRestore
 {
     virtual void Pad0();
     char pad08[8];
-    Config* config;       // 0x10
+    CombatInventoryItemMagic* config;       // 0x10
     Actor* actor;         // 0x18
     uint32_t timer;                 // 0x20
     float elapsed;                  // 0x24
@@ -2839,7 +2839,7 @@ void CombatMagicCasterRestore::CombatMagicCasterRestore_NotifyStartCast(void* co
     timer = start.u;
     if (actor->GetState() != 2)
     {
-        elapsed = config->delay + elapsed;
+        elapsed = config->fMagnitude + elapsed;
         CombatMagicCasterRestore_CheckTotalMagnitude(this, context, 0.0f);
     }
 }
@@ -2852,79 +2852,79 @@ extern "C" void CombatBlackboard_Set_AITimer(void* self, void* a, void* b);
 extern "C" float AITimer_fTimer;
 extern "C" char MagicRestoreRestrictionTimerKey;
 
-struct Cls {
+struct CombatController {
     uint8_t unk00[0x58];
-    void* field58;
+    void* pCombatBlackboard;
 };
 
-struct Cls_arg {
+struct CombatInventoryItemMagic {
     uint8_t unk00[0x38];
-    void* field38;
+    void* pEffect;
 };
 
-extern "C" void CombatMagicCasterRestore_Unequip(Cls* self, Cls_arg* arg)
+extern "C" void CombatMagicCasterRestore_Unequip(CombatController* self, CombatInventoryItemMagic* arg)
 {
-    void* rax = arg->field38;
+    void* rax = arg->pEffect;
     void* rdx = *reinterpret_cast<void**>(static_cast<uint8_t*>(rax) + 0x10);
     void* rcx = *reinterpret_cast<void**>(static_cast<uint8_t*>(rdx) + 0xd8);
     float xmm0 = CombatAIFormulas_CalcRestoreRestrictTime(rcx);
     float buf[2];
     buf[0] = AITimer_fTimer;
     buf[1] = xmm0;
-    CombatBlackboard_Set_AITimer(self->field58, &MagicRestoreRestrictionTimerKey, buf);
+    CombatBlackboard_Set_AITimer(self->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, buf);
 }
 }   // namespace ns_CombatMagicCasterRestore_Unequip
 
 // @f4 0x141056580
 namespace ns_CombatMagicCasterRestore_SaveGame {
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
-struct CasterRestoreSaveBuffer {
+struct BGSSaveFormBuffer {
     void* vtable;
-    char* data;         // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;  // 10
+    uint32_t iBufferPosition;      // 14
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(CasterRestoreSaveBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
 
 // src: reasoned name: appends one value to the buffer, growing it first when needed
 template <class T>
-inline void CasterRestoreWrite(CasterRestoreSaveBuffer* buffer, T value)
+inline void CasterRestoreWrite(BGSSaveFormBuffer* buffer, T value)
 {
-    uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
+    uint32_t size = buffer->iBufferPosition + sizeof(T);
+    if (size > buffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, size);
     }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
-    buffer->size = size;
+    *reinterpret_cast<T*>(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = size;
 }
 
-void CombatObjectT_Save_CombatFormObject(CasterRestoreSaveBuffer* buffer, void* object);       // writes a combat object reference
-void AITimeStamp_SaveGame(void* value, CasterRestoreSaveBuffer* buffer);         // saves the member at +0x20
-void BGSSaveGameBuffer_SaveFormID_TESForm(CasterRestoreSaveBuffer* buffer, void* form, int unk);  // writes a form reference
+void CombatObjectT_Save_CombatFormObject(BGSSaveFormBuffer* buffer, void* object);       // writes a combat object reference
+void AITimeStamp_SaveGame(void* value, BGSSaveFormBuffer* buffer);         // saves the member at +0x20
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer* buffer, void* form, int unk);  // writes a form reference
 
 // src: RTTI (.?AVCombatMagicCasterRestore@@, a CombatMagicCaster); fields from this function
-struct CombatMagicCasterRestoreSaveView {
+struct CombatMagicCasterRestore {
     void* vtable;
     void* unk08;
-    void* unk10;         // 10
-    void* unk18;
-    uint32_t unk20;      // 20
-    float unk24;         // 24
-    void* unk28;         // 28
+    void* spMagicItem;         // 10
+    void* pMagic;
+    uint32_t fCastStartTimeStamp;      // 20
+    float fTotalMagnitude;         // 24
+    void* pActorValue;         // 28
 };
 
-void CombatObjectT_SaveGame_CombatFormObject(CombatMagicCasterRestoreSaveView* caster, CasterRestoreSaveBuffer* buffer);  // CombatObject's save
+void CombatObjectT_SaveGame_CombatFormObject(CombatMagicCasterRestore* caster, BGSSaveFormBuffer* buffer);  // CombatObject's save
 
 // src: RTTI (slot 3 of CombatMagicCasterRestore's vtable); the function's name is not known. Saves the base object,
 // the object at +0x10, the member at +0x20, the float at +0x24 and the form at +0x28.
-void CombatMagicCasterRestore_SaveGame(CombatMagicCasterRestoreSaveView* caster, CasterRestoreSaveBuffer* buffer)
+void CombatMagicCasterRestore_SaveGame(CombatMagicCasterRestore* caster, BGSSaveFormBuffer* buffer)
 {
     CombatObjectT_SaveGame_CombatFormObject(caster, buffer);
-    CombatObjectT_Save_CombatFormObject(buffer, caster->unk10);
-    AITimeStamp_SaveGame(&caster->unk20, buffer);
-    CasterRestoreWrite(buffer, caster->unk24);
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, caster->unk28, 0);
+    CombatObjectT_Save_CombatFormObject(buffer, caster->spMagicItem);
+    AITimeStamp_SaveGame(&caster->fCastStartTimeStamp, buffer);
+    CasterRestoreWrite(buffer, caster->fTotalMagnitude);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, caster->pActorValue, 0);
 }
 }   // namespace ns_CombatMagicCasterRestore_SaveGame
 
@@ -2936,7 +2936,7 @@ class ActorValueInfo : public TESForm {
 };
 
 // src: modding community (NiRefObject: vtable, then the reference count at +8; slot 1 deletes the object)
-class CasterRestoreCaster {
+class CombatInventoryItemMagic {
 public:
     virtual void v00();
     virtual void DeleteThis();
@@ -2950,10 +2950,10 @@ public:
 
 // src: modding community (NiPointer: holds one reference)
 struct CasterRestorePointer {
-    CasterRestoreCaster* object;
-    CasterRestorePointer& operator=(CasterRestoreCaster* other) throw()
+    CombatInventoryItemMagic* object;
+    CasterRestorePointer& operator=(CombatInventoryItemMagic* other) throw()
     {
-        CasterRestoreCaster* old = object;
+        CombatInventoryItemMagic* old = object;
         if (old != other) {
             if (other) {
                 _InterlockedIncrement(&other->refCount);
@@ -2967,37 +2967,37 @@ struct CasterRestorePointer {
     }
 };
 
-CasterRestoreCaster* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(CasterRestoreLoadBuffer* buffer);                                     // reads a caster
+CombatInventoryItemMagic* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(CasterRestoreLoadBuffer* buffer);                                     // reads a caster
 void BGSLoadGameBuffer_LoadFormID(CasterRestoreLoadBuffer* buffer, uint32_t* formID);                                   // reads a form ID
 void BGSLoadGameBuffer_LoadDataEndian(CasterRestoreLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);    // reads raw bytes
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                                                                 // TESForm::GetFormByID (modding-community name)
 
 // src: RTTI (.?AVCombatMagicCasterRestore@@, a CombatMagicCaster); fields from this function
-struct CasterRestoreLoadView {
+struct CombatMagicCasterRestore {
     uint8_t unk00[0x10];
-    CasterRestorePointer unk10;   // 10
-    void* unk18;                  // 18
+    CasterRestorePointer spMagicItem;   // 10
+    void* pMagic;                  // 18
     uint8_t unk20[4];             // 20
-    uint32_t unk24;               // 24
-    ActorValueInfo* unk28;        // 28
+    uint32_t fTotalMagnitude;               // 24
+    ActorValueInfo* pActorValue;        // 28
 };
 
-void CombatObjectT_LoadGame_CombatFormObject(CasterRestoreLoadView* caster, CasterRestoreLoadBuffer* buffer);  // the base class's load
+void CombatObjectT_LoadGame_CombatFormObject(CombatMagicCasterRestore* caster, CasterRestoreLoadBuffer* buffer);  // the base class's load
 void AITimeStamp_LoadGame(void* value, CasterRestoreLoadBuffer* buffer);                    // loads the member at +0x20
 
 // src: RTTI (slot 4 of CombatMagicCasterRestore's vtable); the function's name is not known. Loads the base, the
 // caster at +0x10 (and the value its slot 22 gives, at +0x18), the member at +0x20, the field at +0x24 and the
 // actor value at +0x28 (read as a form ID).
-void CombatMagicCasterRestore_LoadGame(CasterRestoreLoadView* restore, CasterRestoreLoadBuffer* buffer)
+void CombatMagicCasterRestore_LoadGame(CombatMagicCasterRestore* restore, CasterRestoreLoadBuffer* buffer)
 {
     CombatObjectT_LoadGame_CombatFormObject(restore, buffer);
-    restore->unk10 = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(buffer);
-    restore->unk18 = restore->unk10.object->v22();
+    restore->spMagicItem = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(buffer);
+    restore->pMagic = restore->spMagicItem.object->v22();
     AITimeStamp_LoadGame(restore->unk20, buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &restore->unk24, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &restore->fTotalMagnitude, 4, 4);
     uint32_t formID = 0;
     BGSLoadGameBuffer_LoadFormID(buffer, &formID);
-    restore->unk28 = dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(formID));
+    restore->pActorValue = dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(formID));
 }
 }   // namespace ns_CombatMagicCasterRestore_LoadGame
 
@@ -3019,10 +3019,10 @@ uint32_t CombatMagicCasterRestore_GetObjectType() {
 namespace ns_CombatMagicCasterSummon_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
-struct Object
+struct CombatMagicCasterSummon
 {
     uint8_t pad0[0x10];
-    void* field;
+    void* spMagicItem;
 };
 
 struct NestedObject
@@ -3031,9 +3031,9 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterSummon_GetCategory(Object* apObject)
+int CombatMagicCasterSummon_GetCategory(CombatMagicCasterSummon* apObject)
 {
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
+    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
         return 5;
@@ -3092,10 +3092,10 @@ uint32_t CombatMagicCasterSummon_GetObjectType() {
 namespace ns_CombatMagicCasterStagger_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
-struct Object
+struct CombatMagicCasterStagger
 {
     uint8_t pad0[0x10];
-    void* field;
+    void* spMagicItem;
 };
 
 struct NestedObject
@@ -3104,9 +3104,9 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterStagger_GetCategory(Object* apObject)
+int CombatMagicCasterStagger_GetCategory(CombatMagicCasterStagger* apObject)
 {
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
+    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
         return 5;
@@ -3126,20 +3126,20 @@ struct TimerKey;
 extern TimerKey MagicStaggerRestrictionTimerKey;
 extern float AITimer_fTimer;
 
-struct TimerList {
+struct CombatBlackboard {
     TimeRange* CombatBlackboard_GetValue_AITimer(TimeRange* out, const TimerKey& key);
 };
 
-struct Timed {
+struct CombatController {
     bool CombatController_IsFleeing();
     bool CombatMagicCasterStagger_CheckShouldEquip(void* unused);
 
     uint8_t unk00[0x58];
-    TimerList* timers;
+    CombatBlackboard* timers;
 };
 
 // Returns whether the timer has expired.
-bool Timed::CombatMagicCasterStagger_CheckShouldEquip(void* unused) {
+bool CombatController::CombatMagicCasterStagger_CheckShouldEquip(void* unused) {
     if (!CombatController_IsFleeing()) {
         TimeRange range;
         const TimeRange* current = timers->CombatBlackboard_GetValue_AITimer(&range, MagicStaggerRestrictionTimerKey);
@@ -3340,32 +3340,32 @@ extern float fCombatMagicStaggerRestrictTimeMax_uValue_str;
 extern float AITimer_fTimer;
 extern char MagicStaggerRestrictionTimerKey;
 
-struct CombatActorState {
+struct CombatController {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Map_pTerminator;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Map_pTable;
+    uint64_t Lock;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* graph;
+    uint64_t pCombatGroup;
+    uint64_t pCombatState;
+    uint64_t pCombatInventory;
+    void* pCombatBlackboard;
 };
 
 // The stagger reaction of a combat magic caster.  src: RTTI
 class CombatMagicCasterStagger {
 public:
-    void NotifyStopCast(CombatActorState* state);
+    void NotifyStopCast(CombatController* state);
 };
 
 // Picks a random stagger strength and sends it with the fixed direction to the actor's graph.
-void CombatMagicCasterStagger::NotifyStopCast(CombatActorState* state) {
+void CombatMagicCasterStagger::NotifyStopCast(CombatController* state) {
     float strength = BSRandom_Float(fCombatMagicStaggerRestrictTimeMin_uValue_str, fCombatMagicStaggerRestrictTimeMax_uValue_str);
     float values[2] = { AITimer_fTimer, strength };
-    CombatBlackboard_Set_AITimer(state->graph, &MagicStaggerRestrictionTimerKey, values);
+    CombatBlackboard_Set_AITimer(state->pCombatBlackboard, &MagicStaggerRestrictionTimerKey, values);
 }
 }   // namespace ns_CombatMagicCasterStagger_NotifyStopCast
 
@@ -3628,10 +3628,10 @@ uint32_t CombatMagicCasterDisarm_GetObjectType()
 namespace ns_CombatMagicCasterCloak_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
-struct Object
+struct CombatMagicCasterCloak
 {
     uint8_t pad0[0x10];
-    void* field;
+    void* spMagicItem;
 };
 
 struct NestedObject
@@ -3640,9 +3640,9 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterCloak_GetCategory(Object* apObject)
+int CombatMagicCasterCloak_GetCategory(CombatMagicCasterCloak* apObject)
 {
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
+    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
         return 5;
@@ -3657,7 +3657,7 @@ extern float fCombatMagicCloakDistanceMax_uValue_str;
 extern float fMagicUnitsPerFoot_uValue_str;
 
 
-struct MagicItemObject
+struct CombatInventoryItemMagic
 {
     char pad[0x38];
     EffectItem* pEffect;
@@ -3667,8 +3667,8 @@ struct MagicItemObject
 
 struct MagicItemHandle
 {
-    MagicItemObject* m_pObject;
-    MagicItemObject* operator->() const { return m_pObject; }
+    CombatInventoryItemMagic* m_pObject;
+    CombatInventoryItemMagic* operator->() const { return m_pObject; }
 };
 
 struct CombatMagicCasterCloak
@@ -3935,7 +3935,7 @@ bool CombatMagicCasterLight::CheckShouldEquip(const CombatController *apCombatCo
 // @f4 0x141057af0
 namespace ns_CombatMagicCasterLight_CheckStartCast {
 // The object these tests run on (nothing of its layout is read here).
-struct CheckedObject
+struct CombatMagicCasterLight
 {
 	bool CombatMagicCaster_CheckCost(void* a_target);
 	bool CombatMagicCaster_CheckAlreadyCast_CombatController(void* a_target);
@@ -3944,7 +3944,7 @@ struct CheckedObject
 };
 
 // True when CombatMagicCaster_CheckCost passes for the target and CombatMagicCaster_CheckAlreadyCast_CombatController fails for the target.
-bool CheckedObject::CombatMagicCasterLight_CheckStartCast(void* a_target)
+bool CombatMagicCasterLight::CombatMagicCasterLight_CheckStartCast(void* a_target)
 {
 	bool result = false;
 	if (CombatMagicCaster_CheckCost(a_target)) {
@@ -3982,10 +3982,10 @@ uint32_t CombatMagicCasterLight_GetObjectType() {
 namespace ns_CombatMagicCasterInvisibility_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
-struct Object
+struct CombatMagicCasterInvisibility
 {
     uint8_t pad0[0x10];
-    void* field;
+    void* spMagicItem;
 };
 
 struct NestedObject
@@ -3994,9 +3994,9 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterInvisibility_GetCategory(Object* apObject)
+int CombatMagicCasterInvisibility_GetCategory(CombatMagicCasterInvisibility* apObject)
 {
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
+    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
         return 5;
@@ -4008,7 +4008,7 @@ int CombatMagicCasterInvisibility_GetCategory(Object* apObject)
 // @f4 0x141057d30
 namespace ns_CombatMagicCasterInvisibility_CheckStartCast {
 // The object these tests run on (nothing of its layout is read here).
-struct CheckedObject
+struct CombatMagicCasterInvisibility
 {
 	bool CombatMagicCaster_CheckCost(void* a_target);
 	bool CombatMagicCaster_CheckAlreadyCast_CombatController(void* a_target);
@@ -4017,7 +4017,7 @@ struct CheckedObject
 };
 
 // True when CombatMagicCaster_CheckCost passes for the target and CombatMagicCaster_CheckAlreadyCast_CombatController fails for the target.
-bool CheckedObject::CombatMagicCasterInvisibility_CheckStartCast(void* a_target)
+bool CombatMagicCasterInvisibility::CombatMagicCasterInvisibility_CheckStartCast(void* a_target)
 {
 	bool result = false;
 	if (CombatMagicCaster_CheckCost(a_target)) {
@@ -4047,10 +4047,10 @@ uint32_t CombatMagicCasterInvisibility_GetObjectType() {
 namespace ns_CombatMagicCasterChameleon_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
-struct Object
+struct CombatMagicCasterChameleon
 {
     uint8_t pad0[0x10];
-    void* field;
+    void* spMagicItem;
 };
 
 struct NestedObject
@@ -4059,9 +4059,9 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterChameleon_GetCategory(Object* apObject)
+int CombatMagicCasterChameleon_GetCategory(CombatMagicCasterChameleon* apObject)
 {
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
+    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
         return 5;
@@ -4073,7 +4073,7 @@ int CombatMagicCasterChameleon_GetCategory(Object* apObject)
 // @f4 0x141057f10
 namespace ns_CombatMagicCasterChameleon_CheckStartCast {
 // The object these tests run on (nothing of its layout is read here).
-struct CheckedObject
+struct CombatMagicCasterChameleon
 {
 	bool CombatMagicCaster_CheckCost(void* a_target);
 	bool CombatMagicCaster_CheckAlreadyCast_CombatController(void* a_target);
@@ -4082,7 +4082,7 @@ struct CheckedObject
 };
 
 // True when CombatMagicCaster_CheckCost passes for the target and CombatMagicCaster_CheckAlreadyCast_CombatController fails for the target.
-bool CheckedObject::CombatMagicCasterChameleon_CheckStartCast(void* a_target)
+bool CombatMagicCasterChameleon::CombatMagicCasterChameleon_CheckStartCast(void* a_target)
 {
 	bool result = false;
 	if (CombatMagicCaster_CheckCost(a_target)) {
@@ -4112,10 +4112,10 @@ uint32_t CombatMagicCasterChameleon_GetObjectType() {
 namespace ns_CombatMagicCasterBoundItem_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
-struct Object
+struct CombatMagicCasterBoundItem
 {
     uint8_t pad0[0x10];
-    void* field;
+    void* spMagicItem;
 };
 
 struct NestedObject
@@ -4124,9 +4124,9 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterBoundItem_GetCategory(Object* apObject)
+int CombatMagicCasterBoundItem_GetCategory(CombatMagicCasterBoundItem* apObject)
 {
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
+    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
         return 5;
@@ -4457,10 +4457,10 @@ uint32_t CombatMagicCasterBoundItem_GetObjectType() {
 namespace ns_CombatMagicCasterArmor_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
-struct Object
+struct CombatMagicCasterArmor
 {
     uint8_t pad0[0x10];
-    void* field;
+    void* spMagicItem;
 };
 
 struct NestedObject
@@ -4469,9 +4469,9 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterArmor_GetCategory(Object* apObject)
+int CombatMagicCasterArmor_GetCategory(CombatMagicCasterArmor* apObject)
 {
-    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->field);
+    NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
         return 5;
@@ -4665,7 +4665,7 @@ bool CombatMagicCasterArmor::CheckShouldEquip(
 // @f4 0x1410585d0
 namespace ns_CombatMagicCasterArmor_CheckStartCast {
 // The object these tests run on (nothing of its layout is read here).
-struct CheckedObject
+struct CombatMagicCasterArmor
 {
 	bool CombatMagicCaster_CheckCost(void* a_target);
 	bool CombatMagicCaster_CheckAlreadyCast_CombatController(void* a_target);
@@ -4674,7 +4674,7 @@ struct CheckedObject
 };
 
 // True when CombatMagicCaster_CheckCost passes for the target and CombatMagicCaster_CheckAlreadyCast_CombatController fails for the target.
-bool CheckedObject::CombatMagicCasterArmor_CheckStartCast(void* a_target)
+bool CombatMagicCasterArmor::CombatMagicCasterArmor_CheckStartCast(void* a_target)
 {
 	bool result = false;
 	if (CombatMagicCaster_CheckCost(a_target)) {
@@ -4962,25 +4962,25 @@ uint32_t CombatMagicCasterTargetEffect_GetObjectType() {
 
 // @f4 0x141058b00
 namespace ns_CombatMagicCasterReanimate_ctor {
-struct Object;
-struct Object2;
+struct CombatMagicCasterReanimate;
+struct CombatInventoryItemMagic;
 struct Object3;
 
-struct Object
+struct CombatMagicCasterReanimate
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
-    Object3* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    int m28; // +0x28
+    Object3* spMagicItem; // +0x10
+    void* pMagic; // +0x18
+    void* spAimController; // +0x20
+    int hTarget; // +0x28
 };
 
-struct Object2
+struct CombatInventoryItemMagic
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
@@ -5007,7 +5007,7 @@ struct Object3
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
-    virtual void* vf22(Object2*);
+    virtual void* vf22(CombatInventoryItemMagic*);
 };
 
 
@@ -5016,52 +5016,52 @@ extern unsigned char NiRefObject_vftable[];
 extern unsigned char CombatMagicCaster_vftable[];
 extern unsigned char CombatMagicCasterReanimate_vftable[];
 
-void* CombatMagicCasterReanimate_ctor(Object* apArg1, Object2* apArg2)
+void* CombatMagicCasterReanimate_ctor(CombatMagicCasterReanimate* apArg1, CombatInventoryItemMagic* apArg2)
 {
-    apArg1->m8 = 0;
+    apArg1->m_uiRefCount = 0;
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = CombatMagicCaster_vftable;
-    (&apArg1->m10)[0] = (Object3*)apArg2;
+    (&apArg1->spMagicItem)[0] = (Object3*)apArg2;
     if (apArg2 != 0)
     {
-        _InterlockedIncrement((long*)&apArg2->m8);
+        _InterlockedIncrement((long*)&apArg2->m_uiRefCount);
     }
-    apArg1->m18 = apArg1->m10->vf22(apArg2);
+    apArg1->pMagic = apArg1->spMagicItem->vf22(apArg2);
     apArg1->m0 = CombatMagicCasterReanimate_vftable;
-    (&apArg1->m20)[0] = 0;
-    apArg1->m28 = 0;
+    (&apArg1->spAimController)[0] = 0;
+    apArg1->hTarget = 0;
     return apArg1;
 }
 }   // namespace ns_CombatMagicCasterReanimate_ctor
 
 // @f4 0x141058b80
 namespace ns_CombatMagicCasterReanimate_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct CombatMagicCasterReanimate;
+struct CombatProjectileAimController;
+struct CombatInventoryItemMagic;
 
-struct Object
+struct CombatMagicCasterReanimate
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object3* m10; // +0x10
+    CombatInventoryItemMagic* spMagicItem; // +0x10
     uint8_t pad18[0x8];
-    Object2* m20; // +0x20
+    CombatProjectileAimController* spAimController; // +0x20
 };
 
-struct Object2
+struct CombatProjectileAimController
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct CombatInventoryItemMagic
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -5069,22 +5069,22 @@ extern unsigned char CombatMagicCaster_vftable[];
 extern unsigned char CombatMagicCasterReanimate_vftable[];
 void CombatObjectBase_dtor(void*);
 
-void CombatMagicCasterReanimate_dtor(Object* apArg1)
+void CombatMagicCasterReanimate_dtor(CombatMagicCasterReanimate* apArg1)
 {
     apArg1->m0 = CombatMagicCasterReanimate_vftable;
-    if (apArg1->m20 != 0)
+    if (apArg1->spAimController != 0)
     {
-        Object2* value = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->m8) == 0)
+        CombatProjectileAimController* value = apArg1->spAimController;
+        if (_InterlockedDecrement((long*)&apArg1->spAimController->m_uiRefCount) == 0)
         {
             value->vf1();
         }
     }
-    Object3* value3 = apArg1->m10;
+    CombatInventoryItemMagic* value3 = apArg1->spMagicItem;
     apArg1->m0 = CombatMagicCaster_vftable;
     if (value3 != 0)
     {
-        long count1 = _InterlockedDecrement((long*)&value3->m8);
+        long count1 = _InterlockedDecrement((long*)&value3->m_uiRefCount);
         if (count1 == 0)
         {
             value3->vf1();
@@ -5151,24 +5151,24 @@ CombatInventoryItem::CATEGORY CombatMagicCasterReanimate::GetCategory() const {
 
 // @f4 0x141058c90
 namespace ns_CombatMagicCasterReanimate_GetMagicTarget {
-struct Object;
-struct Arg1;
+struct CombatMagicCasterReanimate;
+struct CombatController;
 
-struct Object
+struct CombatMagicCasterReanimate
 {
 	char pad00[0x28];
-	unsigned int u28;
+	unsigned int hTarget;
 };
 
-struct Arg1
+struct CombatController
 {
 	unsigned __int64 u0;
 	unsigned int u8;
 };
 
-Arg1* CombatMagicCasterReanimate_GetMagicTarget(Object* apThis, Arg1* apArg1)
+CombatController* CombatMagicCasterReanimate_GetMagicTarget(CombatMagicCasterReanimate* apThis, CombatController* apArg1)
 {
-	unsigned int u282 = apThis->u28;
+	unsigned int u282 = apThis->hTarget;
 	apArg1->u0 = 0;
 	apArg1->u8 = u282;
 	return apArg1;

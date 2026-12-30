@@ -9,8 +9,8 @@
 namespace ns_BGSInstanceNamingRulesForm_ctor {
 extern "C" char BGSInstanceNamingRulesForm_vftable[];
 extern "C" void (*BGSInstanceNamingRulesForm_ctor_data)(void* self);
-struct S { void* vtbl; };
-S* BGSInstanceNamingRulesForm_ctor(S* self) {
+struct BGSInstanceNamingRulesForm { void* vtbl; };
+BGSInstanceNamingRulesForm* BGSInstanceNamingRulesForm_ctor(BGSInstanceNamingRulesForm* self) {
     self->vtbl = BGSInstanceNamingRulesForm_vftable;
     BGSInstanceNamingRulesForm_ctor_data(self);
     return self;
@@ -45,42 +45,42 @@ void BGSInstanceNamingRulesForm_ClearDataComponent(void* rcx)
 namespace ns_BGSInstanceNamingRulesForm_InitComponent {
 struct FormFile;
 struct PluginFile;
-struct ResolvedForm
+struct BGSInstanceNamingRules
 {
     void* vtable;
-    void* loadState;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t runtimeFlags;
-    uint8_t type;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
-struct NamingRuleLink
+struct BGSInstanceNamingRulesForm
 {
     void* vtable;
     union
     {
         uintptr_t unresolvedForm;
         uint32_t formId;
-        ResolvedForm* rules;
+        BGSInstanceNamingRules* pInstanceNamingRules;
     };
 };
 
 PluginFile* TESForm_GetFile(FormFile* file, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* formId, PluginFile* plugin);
-ResolvedForm* TESForm_GetFormByNumericID(uint32_t formId);
+BGSInstanceNamingRules* TESForm_GetFormByNumericID(uint32_t formId);
 
-void BGSInstanceNamingRulesForm_InitComponent(NamingRuleLink* link, FormFile* file)
+void BGSInstanceNamingRulesForm_InitComponent(BGSInstanceNamingRulesForm* link, FormFile* file)
 {
     if (link->unresolvedForm && file)
     {
         uint32_t formId = link->formId;
         TESForm_AddCompileIndex(&formId, TESForm_GetFile(file, -1));
-        ResolvedForm* form = TESForm_GetFormByNumericID(formId);
-        if (form && form->type == 0x93)
-            link->rules = form;
+        BGSInstanceNamingRules* form = TESForm_GetFormByNumericID(formId);
+        if (form && form->cFormType == 0x93)
+            link->pInstanceNamingRules = form;
         else
-            link->rules = 0;
+            link->pInstanceNamingRules = 0;
     }
 }
 }   // namespace ns_BGSInstanceNamingRulesForm_InitComponent
@@ -89,8 +89,8 @@ void BGSInstanceNamingRulesForm_InitComponent(NamingRuleLink* link, FormFile* fi
 namespace ns_BGSInstanceNamingRulesForm_CopyComponent {
 extern "C" char BaseFormComponent_RTTI_Type_Descriptor[];
 extern "C" char BGSInstanceNamingRulesForm_RTTI_Type_Descriptor[];
-struct S { void* f0; void* f8; };
-void BGSInstanceNamingRulesForm_CopyComponent(S* self, void* p) {
+struct BGSInstanceNamingRulesForm { void* f0; void* f8; };
+void BGSInstanceNamingRulesForm_CopyComponent(BGSInstanceNamingRulesForm* self, void* p) {
     void* r = __RTDynamicCast(p, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSInstanceNamingRulesForm_RTTI_Type_Descriptor, 0);
     if (r) self->f8 = *(void**)((char*)r + 8);
 }

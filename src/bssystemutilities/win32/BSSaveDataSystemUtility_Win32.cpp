@@ -8,14 +8,14 @@
 
 // @f4 0x14292c110
 namespace ns_BSSaveDataSystemUtility_QInstance {
-struct Obj { uint8_t unknown0[8]; };
+struct BSSaveDataSystemUtility { uint8_t unknown0[8]; };
 extern int S1_BSSaveDataSystemUtility_Win32;
-extern Obj stsaveDataSystemUtility;
+extern BSSaveDataSystemUtility stsaveDataSystemUtility;
 extern void* atexit_BSSaveDataSystemUtility_QInstance_stsaveDataSystemUtility;
-void BSSaveDataSystemUtility_ctor(Obj* obj);
+void BSSaveDataSystemUtility_ctor(BSSaveDataSystemUtility* obj);
 void atexit_atonexit(void* reg);
 // Returns the singleton, constructing it on first use.
-Obj* BSSaveDataSystemUtility_QInstance()
+BSSaveDataSystemUtility* BSSaveDataSystemUtility_QInstance()
 {
     if (!(S1_BSSaveDataSystemUtility_Win32 & 1)) {
         S1_BSSaveDataSystemUtility_Win32 |= 1;

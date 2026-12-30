@@ -121,7 +121,7 @@ struct CachedErrorMessageImpl : ICachedErrorMessage {
 } // namespace BSScript
 
 // The reporting interface; reportError is virtual slot 0x1e0 / 8 = 60.
-class ScriptErrorReporter {
+class IVirtualMachine {
 public:
     virtual void diagnostic00() = 0;
     virtual void diagnostic01() = 0;
@@ -188,7 +188,7 @@ public:
     void BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint(const char* text, int code, int subcode);
 };
 
-void ScriptErrorReporter::BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint(const char* text, int code, int subcode) {
+void IVirtualMachine::BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint(const char* text, int code, int subcode) {
     BSScript::Internal::CachedErrorMessageImpl<const char*> error(text);
     reportError(&error, code, subcode);
     BSFixedString_dtor(&error.storage);
@@ -222,18 +222,18 @@ void* BSScript_Internal_CachedErrorMessageImpl_char_ctor_BGSBGSInstanceNamingRul
 // @f4 0x1412c7bd0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_dtor_BGSBGSInstanceNamingRulesBindings {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_char_dtor_BGSBGSInstanceNamingRulesBindings();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -543,7 +543,7 @@ struct IndexedElement;
 IndexedElement* BSScript_Stack_GetStackFrameVariable(ElementStore* a_store, void* a_owner, uint32_t a_index, uint32_t a_flags);
 void* BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(IndexedElement* a_element, void* a_arg);
 
-struct IndexedOwner
+struct StackFrame
 {
     void* BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame(uint32_t a_index, uint32_t a_flags, void* a_arg);
 
@@ -552,7 +552,7 @@ struct IndexedOwner
     uint32_t count;
 };
 
-void* IndexedOwner::BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame(uint32_t a_index, uint32_t a_flags, void* a_arg)
+void* StackFrame::BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame(uint32_t a_index, uint32_t a_flags, void* a_arg)
 {
     if (a_index < count) {
         return BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(BSScript_Stack_GetStackFrameVariable(store, this, a_index, a_flags), a_arg);

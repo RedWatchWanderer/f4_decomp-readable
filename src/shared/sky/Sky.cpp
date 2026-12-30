@@ -70,13 +70,13 @@ struct SkyRef {
     }
   }
 };
-struct SkyColor {
+struct NiColor {
   float red, green, blue;
-  SkyColor() : red(0), green(0), blue(0) {}
+  NiColor() : red(0), green(0), blue(0) {}
 };
-struct SkyColorA {
+struct NiColorA {
   float r, g, b, a;
-  SkyColorA() : r(0), g(0), b(0), a(0) {}
+  NiColorA() : r(0), g(0), b(0), a(0) {}
 };
 struct RoomHandle {
   RoomHandle &operator=(unsigned id) {
@@ -108,7 +108,7 @@ struct SkySoundList {
 struct SkyMemoryManager;
 extern SkyMemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence, BSUntypedPointerHandle_21_5_hNull;
-extern SkyColor NiColor_WHITE;
+extern NiColor NiColor_WHITE;
 extern float fSecondsBetweenWindowUpdate_uValue_str, fAuroraFadeInStart_uValue_str, fAuroraFadeIn_uValue_str, fAuroraFadeOutStart_uValue_str,
     fAuroraFadeOut_uValue_str;
 extern void MemoryManager_UpdateInitState(SkyMemoryManager *, unsigned *) throw();
@@ -130,13 +130,13 @@ public:
   void *climate, *weather, *lastWeather, *defaultWeather, *overrideWeather,
       *region;
   void *atmosphere, *stars, *sun, *clouds, *masser, *secunda, *precipitation;
-  SkyColor colors[19], previousColors[19], previousAmbient[3][2];
-  SkyColorA previousSpecular;
+  NiColor colors[19], previousColors[19], previousAmbient[3][2];
+  NiColorA previousSpecular;
   TESImageSpace* previousImageSpace;
   float previousFogDistances[8], previousFogHeight, previousFogPower,
       previousFogClamp;
   float previousFogDensity, lastWetness;
-  SkyColor waterFog, sunSpecular;
+  NiColor waterFog, sunSpecular;
   float windSpeed, windAngle, windTurbulence, fogDistances[8], fogHeight,
       fogPower, fogClamp, fogDensity;
   float gameHour, lastWeatherUpdate, weatherPct, windDirection,
@@ -149,7 +149,7 @@ public:
   float reflectionTimer, accelBegin;
   unsigned flags;
   void *currentMod, *currentMod2, *lastMod, *lastMod2;
-  SkyColor ambient[3][2], specular;
+  NiColor ambient[3][2], specular;
   float fresnel, auroraInStart, auroraIn, auroraOutStart, auroraOut;
   SkyRef currentEffect, lastEffect;
   SkyEffectController effects;
@@ -495,8 +495,8 @@ void Sky::UpdateInterior(float afSecondsPassed)
 // @f4 0x140651870
 namespace ns_Sky_InitMoons {
 struct Sky;
-struct Object2;
-struct Object3;
+struct TESClimate;
+struct Moon;
 struct Object4;
 
 class NiNode;
@@ -505,19 +505,19 @@ struct Sky
     uint8_t pad0[0x10];
     NiNode* spMoonsRoot_m_pObject; // +0x10
     uint8_t pad18[0x28];
-    Object2* pCurrentClimate; // +0x40
+    TESClimate* pCurrentClimate; // +0x40
     uint8_t pad48[0x48];
-    Object3* pMasser; // +0x90
+    Moon* pMasser; // +0x90
     Object4* pSecunda; // +0x98
 };
 
-struct Object2
+struct TESClimate
 {
     uint8_t pad0[0x85];
     unsigned char m85; // +0x85
 };
 
-struct Object3
+struct Moon
 {
     virtual void* vf0(int);
 };
@@ -584,7 +584,7 @@ void Sky_InitMoons(Sky* apThis)
                 value4 = 0;
             }
             value5 = apThis->spMoonsRoot_m_pObject;
-            apThis->pMasser = (Object3*)value4;
+            apThis->pMasser = (Moon*)value4;
             result4 = Moon_Init(value4, value5);
         }
         else
@@ -637,54 +637,54 @@ struct GlobalObject {
 };
 
 // The object being attached / detached.  src: reasoned name
-struct Attachment {
+struct Sky {
     uint8_t  pad000[0x48];
-    void*    field48;   // +0x48  current attachment
-    void*    field50;   // +0x50
-    void*    field58;   // +0x58
-    void*    field60;   // +0x60
-    void*    field68;   // +0x68
+    void*    pCurrentWeather;   // +0x48  current attachment
+    void*    pLastWeather;   // +0x50
+    void*    pDefaultWeather;   // +0x58
+    void*    pOverrideWeather;   // +0x60
+    void*    pCurrentRegion;   // +0x68
     uint8_t  pad070[0x2f0];
-    uint32_t field360;  // +0x360
+    uint32_t fCurrentWeatherPct;  // +0x360
     uint8_t  pad364[0x2c];
-    uint32_t field390;  // +0x390
-    uint32_t field394;  // +0x394
+    uint32_t fAccelBeginPct;  // +0x390
+    uint32_t uiFlags;  // +0x394
 };
 
 extern "C" GlobalObject* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
-extern "C" void Sky_ForceWeather(Attachment* self, void* a2, bool a3, bool a4);
+extern "C" void Sky_ForceWeather(Sky* self, void* a2, bool a3, bool a4);
 
 // Attaches or clears the attachment flags.  src: reasoned name
-void Sky_SetWeatherExternal(Attachment* self, void* apWeather, bool abOverride, bool abAccelerate)
+void Sky_SetWeatherExternal(Sky* self, void* apWeather, bool abOverride, bool abAccelerate)
 {
-    if (self->field48 != NULL)
+    if (self->pCurrentWeather != NULL)
     {
         if (abOverride)
         {
-            self->field60 = apWeather;
+            self->pOverrideWeather = apWeather;
         }
         else
         {
-            self->field58 = apWeather;
+            self->pDefaultWeather = apWeather;
             BSTSingletonSDMBase_pinstanceS_PlayerRegionState->field48 = NULL;
-            self->field68 = NULL;
+            self->pCurrentRegion = NULL;
         }
 
         if (!abAccelerate)
             return;
 
-        if (self->field50 != NULL && (self->field394 & 8) == 0)
+        if (self->pLastWeather != NULL && (self->uiFlags & 8) == 0)
         {
-            self->field394 |= 8;
-            self->field390 = self->field360;
+            self->uiFlags |= 8;
+            self->fAccelBeginPct = self->fCurrentWeatherPct;
             return;
         }
 
-        if (self->field50 != NULL)
+        if (self->pLastWeather != NULL)
             return;
 
-        self->field394 &= ~8;
-        self->field390 = 0;
+        self->uiFlags &= ~8;
+        self->fAccelBeginPct = 0;
         return;
     }
 
@@ -694,30 +694,30 @@ void Sky_SetWeatherExternal(Attachment* self, void* apWeather, bool abOverride, 
 
 // @f4 0x140651ae0
 namespace ns_Sky_ResetWeather {
-struct Object;
-struct Type1_50;
+struct Sky;
+struct TESWeather;
 struct Type;
 struct Local8;
 struct LocalType;
 
-struct Object
+struct Sky
 {
 	char pad00[0x48];
-	unsigned __int64 u48;
-	Type1_50* p50;
-	unsigned __int64 u58;
-	unsigned __int64 u60;
-	unsigned __int64 u68;
+	unsigned __int64 pCurrentWeather;
+	TESWeather* pLastWeather;
+	unsigned __int64 pDefaultWeather;
+	unsigned __int64 pOverrideWeather;
+	unsigned __int64 pCurrentRegion;
 	char pad70[0x18];
-	unsigned __int64 u88;
+	unsigned __int64 pClouds;
 	char pad90[0x10];
-	unsigned __int64 ua0;
+	unsigned __int64 pPrecip;
 	char pada8[0x2e8];
-	unsigned int u390;
-	unsigned int u394;
+	unsigned int fAccelBeginPct;
+	unsigned int uiFlags;
 };
 
-struct Type1_50
+struct TESWeather
 {
 	char pad00[0xdb8];
 	unsigned __int64 udb8;
@@ -754,14 +754,14 @@ void MagicTarget_Dispel_BSPointerHandle(void*, unsigned __int64, void*, unsigned
 void Clouds_RemoveTextures(unsigned __int64);
 void Clouds_ClearTransTextures(unsigned __int64);
 void Precipitation_FlushAll(unsigned __int64);
-void Sky_UpdateHDRValues(Object*);
-void Sky_ClearReferenceEffects(Object*);
-void Sky_ClearSounds(Object*, unsigned int);
+void Sky_UpdateHDRValues(Sky*);
+void Sky_ClearReferenceEffects(Sky*);
+void Sky_ClearSounds(Sky*, unsigned int);
 
-void Sky_ResetWeather(Object* apThis)
+void Sky_ResetWeather(Sky* apThis)
 {
 	Local8 kLocal8;
-	Type1_50* p502 = apThis->p50;
+	TESWeather* p502 = apThis->pLastWeather;
 	if (p502)
 	{
 	unsigned __int64 udb82 = p502->udb8;
@@ -775,20 +775,20 @@ void Sky_ResetWeather(Object* apThis)
 	}
 	}
 	}
-	unsigned __int64 u882 = apThis->u88;
-	apThis->u394 = apThis->u394 & 0xfffffff7;
-	apThis->u60 = 0;
-	apThis->u58 = 0;
-	apThis->p50 = 0;
-	apThis->u48 = 0;
-	apThis->u68 = 0;
-	apThis->u390 = 0;
+	unsigned __int64 u882 = apThis->pClouds;
+	apThis->uiFlags = apThis->uiFlags & 0xfffffff7;
+	apThis->pOverrideWeather = 0;
+	apThis->pDefaultWeather = 0;
+	apThis->pLastWeather = 0;
+	apThis->pCurrentWeather = 0;
+	apThis->pCurrentRegion = 0;
+	apThis->fAccelBeginPct = 0;
 	if (u882)
 	{
 	Clouds_RemoveTextures(u882);
-	Clouds_ClearTransTextures(apThis->u88);
+	Clouds_ClearTransTextures(apThis->pClouds);
 	}
-	unsigned __int64 ua02 = apThis->ua0;
+	unsigned __int64 ua02 = apThis->pPrecip;
 	if (ua02)
 	{
 	Precipitation_FlushAll(ua02);
@@ -801,28 +801,28 @@ void Sky_ResetWeather(Object* apThis)
 	Sky_UpdateHDRValues(apThis);
 	Sky_ClearReferenceEffects(apThis);
 	Sky_ClearSounds(apThis, 0);
-	apThis->u394 = apThis->u394 & 0xffbfffff;
+	apThis->uiFlags = apThis->uiFlags & 0xffbfffff;
 }
 }   // namespace ns_Sky_ResetWeather
 
 // @f4 0x140651be0
 namespace ns_Sky_ForceWeather {
-struct Object;
+struct Sky;
 struct Type;
 
-struct Object
+struct Sky
 {
 	char pad00[0x48];
-	unsigned __int64 u48;
-	unsigned __int64 u50;
-	unsigned __int64 u58;
-	unsigned __int64 u60;
+	unsigned __int64 pCurrentWeather;
+	unsigned __int64 pLastWeather;
+	unsigned __int64 pDefaultWeather;
+	unsigned __int64 pOverrideWeather;
 	char pad68[0x2f0];
-	float f358;
-	float f35c;
-	unsigned int u360;
+	float fCurrentGameHour;
+	float fLastWeatherUpdate;
+	unsigned int fCurrentWeatherPct;
 	char pad364[0x30];
-	unsigned int u394;
+	unsigned int uiFlags;
 };
 
 struct Type
@@ -836,28 +836,28 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 void Sky_ResetWeather();
 float Calendar_GetHour(unsigned __int64);
 
-unsigned int Sky_ForceWeather(Object* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
+unsigned int Sky_ForceWeather(Sky* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
 {
 	Sky_ResetWeather();
-	apThis->u48 = auiArg1;
+	apThis->pCurrentWeather = auiArg1;
 	if ((unsigned char)((unsigned char)auiArg2))
 	{
-	apThis->u60 = auiArg1;
-	apThis->u58 = 0;
+	apThis->pOverrideWeather = auiArg1;
+	apThis->pDefaultWeather = 0;
 	}
 	else
 	{
-	apThis->u58 = auiArg1;
-	apThis->u60 = 0;
+	apThis->pDefaultWeather = auiArg1;
+	apThis->pOverrideWeather = 0;
 	}
-	apThis->u50 = 0;
-	apThis->u360 = 0x3f800000;
+	apThis->pLastWeather = 0;
+	apThis->fCurrentWeatherPct = 0x3f800000;
 	BSTSingletonSDMBase_pinstanceS_PlayerRegionState->u48 = 0;
 	float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-	unsigned int u3942 = apThis->u394;
-	apThis->f358 = hour;
-	apThis->f35c = hour;
-	apThis->u394 = (u3942 & 0xfffffffe) | 2;
+	unsigned int u3942 = apThis->uiFlags;
+	apThis->fCurrentGameHour = hour;
+	apThis->fLastWeatherUpdate = hour;
+	apThis->uiFlags = (u3942 & 0xfffffffe) | 2;
 	return (u3942 & 0xfffffffe) | 2;
 }
 }   // namespace ns_Sky_ForceWeather
@@ -904,10 +904,10 @@ extern "C" void* Sky_DetermineDefaultWeather(void* self, uint8_t force)
 // @f4 0x140652b00
 namespace ns_Sky_UpdateFogFromTemplate {
 // Object whose nine output values are blended between two sampled sets.
-struct BlendOwner
+struct Sky
 {
     char pad00[0x38];
-    float blendFactor;          // 0x38
+    float fLightingTransition;          // 0x38
     char pad3C[0x2D0 - 0x3C];
     float fixed0;               // 0x2D0
     float fixed1;               // 0x2D4
@@ -917,31 +917,31 @@ struct BlendOwner
     float fixed4;               // 0x2E8
     float fixed5;               // 0x2EC
     char pad2F0[0x2F4 - 0x2F0];
-    float fixed6;               // 0x2F4
-    float fixed7;               // 0x2F8
-    float fixed8;               // 0x2FC
+    float fPrevFogPower;               // 0x2F4
+    float fPrevFogClamp;               // 0x2F8
+    float fPrevFogHighDensityScale;               // 0x2FC
     char pad300[0x328 - 0x300];
     float outPair[2];           // 0x328
     char pad330[0x338 - 0x330];
     float outQuad[4];           // 0x338
     char pad348[0x34C - 0x348];
-    float out6;                 // 0x34C
-    float out7;                 // 0x350
-    float out8;                 // 0x354
+    float fFogPower;                 // 0x34C
+    float fFogClamp;                 // 0x350
+    float fFogHighDensityScale;                 // 0x354
     char pad358[0x394 - 0x358];
-    unsigned int flags;         // 0x394
+    unsigned int uiFlags;         // 0x394
 
-    bool UsesFixedSource() const { return ((flags >> 23) & 1) != 0; }
+    bool UsesFixedSource() const { return ((uiFlags >> 23) & 1) != 0; }
 };
 
-void* Sky_GetCurrentRoomLightingTemplate(BlendOwner* owner);
-void* Sky_GetPreviousRoomLightingTemplate(BlendOwner* owner);
-void Sky_GetFogValuesFromTemplate(BlendOwner* owner, void* source, float* v0, float* v1, float* v2, float* v3,
+void* Sky_GetCurrentRoomLightingTemplate(Sky* owner);
+void* Sky_GetPreviousRoomLightingTemplate(Sky* owner);
+void Sky_GetFogValuesFromTemplate(Sky* owner, void* source, float* v0, float* v1, float* v2, float* v3,
                    float* v4, float* v5, float* v6, float* v7, float* v8);
 
-void Sky_UpdateFogFromTemplate(BlendOwner* owner)
+void Sky_UpdateFogFromTemplate(Sky* owner)
 {
-    if (!(owner->blendFactor <= 0.0f))
+    if (!(owner->fLightingTransition <= 0.0f))
     {
         float from0 = 0.0f, to0 = 0.0f;
         float from1 = 0.0f, to1 = 0.0f;
@@ -963,9 +963,9 @@ void Sky_UpdateFogFromTemplate(BlendOwner* owner)
             from3 = owner->fixed3;
             from4 = owner->fixed4;
             from5 = owner->fixed5;
-            from6 = owner->fixed6;
-            from7 = owner->fixed7;
-            from8 = owner->fixed8;
+            from6 = owner->fPrevFogPower;
+            from7 = owner->fPrevFogClamp;
+            from8 = owner->fPrevFogHighDensityScale;
         }
         else
         {
@@ -973,20 +973,20 @@ void Sky_UpdateFogFromTemplate(BlendOwner* owner)
                           &from7, &from8);
         }
 
-        owner->outPair[0] = (to0 - from0) * owner->blendFactor + from0;
-        owner->outPair[1] = (to1 - from1) * owner->blendFactor + from1;
-        owner->outQuad[0] = (to2 - from2) * owner->blendFactor + from2;
-        owner->outQuad[1] = (to3 - from3) * owner->blendFactor + from3;
-        owner->outQuad[2] = (to4 - from4) * owner->blendFactor + from4;
-        owner->outQuad[3] = (to5 - from5) * owner->blendFactor + from5;
-        owner->out6 = (to6 - from6) * owner->blendFactor + from6;
-        owner->out7 = (to7 - from7) * owner->blendFactor + from7;
-        owner->out8 = (to8 - from8) * owner->blendFactor + from8;
+        owner->outPair[0] = (to0 - from0) * owner->fLightingTransition + from0;
+        owner->outPair[1] = (to1 - from1) * owner->fLightingTransition + from1;
+        owner->outQuad[0] = (to2 - from2) * owner->fLightingTransition + from2;
+        owner->outQuad[1] = (to3 - from3) * owner->fLightingTransition + from3;
+        owner->outQuad[2] = (to4 - from4) * owner->fLightingTransition + from4;
+        owner->outQuad[3] = (to5 - from5) * owner->fLightingTransition + from5;
+        owner->fFogPower = (to6 - from6) * owner->fLightingTransition + from6;
+        owner->fFogClamp = (to7 - from7) * owner->fLightingTransition + from7;
+        owner->fFogHighDensityScale = (to8 - from8) * owner->fLightingTransition + from8;
     }
     else
     {
         Sky_GetFogValuesFromTemplate(owner, Sky_GetCurrentRoomLightingTemplate(owner), &owner->outPair[0], &owner->outPair[1], &owner->outQuad[0], &owner->outQuad[1],
-                      &owner->outQuad[2], &owner->outQuad[3], &owner->out6, &owner->out7, &owner->out8);
+                      &owner->outQuad[2], &owner->outQuad[3], &owner->fFogPower, &owner->fFogClamp, &owner->fFogHighDensityScale);
     }
 }
 }   // namespace ns_Sky_UpdateFogFromTemplate
@@ -1242,18 +1242,18 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
 
 // @f4 0x1406535b0
 namespace ns_Sky_FillColorBlendColors {
-struct Grid
+struct TESWeather
 {
     uint8_t unknown000[0xac8];
     uint32_t unknownac8[1];
 };
 
-struct Output
+struct COLOR_BLEND
 {
     uint32_t values[4];
 };
 
-void Sky_FillColorBlendColors(void* object, Output* result, Grid* first, Grid* second, int column, int* firstIndex, int* secondIndex)
+void Sky_FillColorBlendColors(void* object, COLOR_BLEND* result, TESWeather* first, TESWeather* second, int column, int* firstIndex, int* secondIndex)
 {
     if (first != nullptr)
     {
@@ -1332,34 +1332,34 @@ void Sky_FillCloudColorBlendColors(uint8_t *self,uint8_t *aColorBlend,float *afA
 
 // @f4 0x140653760
 namespace ns_Sky_FindWeatherOfType {
-struct SubTarget {
-    uint64_t unk00;
+struct TESWeatherList {
+    uint64_t m_item;
 };
 
-struct Component {
+struct TESClimate {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t mNightSky_cModel;
+    uint64_t mNightSky_pTexturesA;
+    uint64_t mNightSky_pMaterialsA;
+    uint64_t mNightSky_pAddonsA;
     uint64_t unk48;
-    SubTarget sub;
+    TESWeatherList weatherList;
 };
 
-struct Owner {
+struct Sky {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t spRoot;
+    uint64_t spMoonsRoot;
+    uint64_t spAuroraRoot;
+    uint64_t hAurora3d;
+    uint64_t pExtLightingOverride;
     uint64_t unk30;
     uint64_t unk38;
-    Component* component;
+    TESClimate* pCurrentClimate;
 };
 
 struct Player {
@@ -1394,9 +1394,9 @@ extern Player* tes_2;
 extern Holder* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 void* TESObjectCELL_GetSkyRegion(void* source);
 int32_t TESRegion_GetWeatherOfType(void* target, uint32_t value);
-int32_t TESWeatherList_GetWeatherOfType(SubTarget* target, uint32_t value);
+int32_t TESWeatherList_GetWeatherOfType(TESWeatherList* target, uint32_t value);
 
-int32_t Sky_FindWeatherOfType(Owner* self, uint32_t value)
+int32_t Sky_FindWeatherOfType(Sky* self, uint32_t value)
 {
     void* found = 0;
     void* source = tes_2->source;
@@ -1406,9 +1406,9 @@ int32_t Sky_FindWeatherOfType(Owner* self, uint32_t value)
         found = BSTSingletonSDMBase_pinstanceS_PlayerRegionState->fallback;
     if (found)
         return TESRegion_GetWeatherOfType(found, value);
-    Component* component = self->component;
+    TESClimate* component = self->pCurrentClimate;
     if (component)
-        return TESWeatherList_GetWeatherOfType(&component->sub, value);
+        return TESWeatherList_GetWeatherOfType(&component->weatherList, value);
     return 0;
 }
 }   // namespace ns_Sky_FindWeatherOfType
@@ -1813,14 +1813,14 @@ struct Mixer;
 struct Output;
 
 // Object owning a set of sub-systems that are each shut down when present.
-struct SubsystemOwner
+struct Sky
 {
     uint8_t header[0x78];
-    Output* output;      // 0x78
-    Mixer* mixer;        // 0x80
-    Controller* controller;  // 0x88
-    Channel* primary;    // 0x90
-    Channel* secondary;  // 0x98
+    Output* pStars;      // 0x78
+    Mixer* pSun;        // 0x80
+    Controller* pClouds;  // 0x88
+    Channel* pMasser;    // 0x90
+    Channel* pSecunda;  // 0x98
 
     void Sky_UnloadAllTextures();
 };
@@ -1832,21 +1832,21 @@ void Sun_RemoveTextures(Mixer* mixer);
 void Stars_UnloadGeometry(Output* output);
 
 // Shuts down each present sub-system in turn.
-void SubsystemOwner::Sky_UnloadAllTextures()
+void Sky::Sky_UnloadAllTextures()
 {
-    if (controller)
+    if (pClouds)
     {
-        Clouds_RemoveTextures(controller);
-        Clouds_ClearTransTextures(controller);
+        Clouds_RemoveTextures(pClouds);
+        Clouds_ClearTransTextures(pClouds);
     }
-    if (primary)
-        Moon_RemoveTextures(primary);
-    if (secondary)
-        Moon_RemoveTextures(secondary);
-    if (mixer)
-        Sun_RemoveTextures(mixer);
-    if (output)
-        Stars_UnloadGeometry(output);
+    if (pMasser)
+        Moon_RemoveTextures(pMasser);
+    if (pSecunda)
+        Moon_RemoveTextures(pSecunda);
+    if (pSun)
+        Sun_RemoveTextures(pSun);
+    if (pStars)
+        Stars_UnloadGeometry(pStars);
 }
 }   // namespace ns_Sky_UnloadAllTextures
 
@@ -2039,17 +2039,17 @@ struct Node
 };
 
 // The object holding the list.  src: reasoned name
-struct Self
+struct Sky
 {
     char pad000[0x370];
-    Node* m_pList;  // 0x370
+    Node* pSkySoundList;  // 0x370
 };
 
 // Applies every record in the list, stopping at the first empty node.
 // src: reasoned name
-void Sky_StopPlayingAllWeatherSounds(Self* self)
+void Sky_StopPlayingAllWeatherSounds(Sky* self)
 {
-    Node* node = self->m_pList;
+    Node* node = self->pSkySoundList;
     while (node != NULL)
     {
         if (node->m_pFirst == NULL)
@@ -2262,7 +2262,7 @@ struct BGSSaveLoadGame
 };
 
 
-struct EffectTarget
+struct SkyEffectController
 {
     char data[0x10];
 };
@@ -2276,7 +2276,7 @@ void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, uin
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-ReferenceEffect* ModelReferenceEffect_ctor_ReferenceEffectController(void* memory, EffectTarget* owner);
+ReferenceEffect* ModelReferenceEffect_ctor_ReferenceEffectController(void* memory, SkyEffectController* owner);
 
 inline void AssignEffect(ReferenceEffect*& slot, ReferenceEffect* effect)
 {
@@ -2323,7 +2323,7 @@ struct Sky
     char body6[0x420 - 0x398];
     ReferenceEffect* firstEffect;
     ReferenceEffect* secondEffect;
-    EffectTarget effectOwner;
+    SkyEffectController effectOwner;
 
     void LoadGame(BGSLoadGameBuffer* buffer);
 };
@@ -2397,28 +2397,28 @@ void Sky::LoadGame(BGSLoadGameBuffer* buffer)
 
 // @f4 0x140655180
 namespace ns_Sky_FinishLoadGame {
-struct Object;
-struct Object2;
+struct Sky;
+struct ReferenceEffect;
 struct Object3;
-struct Object4;
+struct Clouds;
 
-struct Object
+struct Sky
 {
     uint8_t pad0[0x48];
-    void* m48;
-    void* m50;
+    void* pCurrentWeather;
+    void* pLastWeather;
     uint8_t pad58[0x30];
-    Object4* m88;
+    Clouds* pClouds;
     uint8_t pad90[0x2dc];
-    int m36c;
+    int eMode;
     uint8_t pad370[0x24];
-    int m394;
+    int uiFlags;
     uint8_t pad398[0x88];
-    Object2* m420;
-    Object3* m428;
+    ReferenceEffect* spCurrentReferenceEffect;
+    Object3* spLastReferenceEffect;
 };
 
-struct Object2
+struct ReferenceEffect
 {
     virtual void vf0();
     virtual void vf1();
@@ -2528,10 +2528,10 @@ struct Object3
     virtual void* vf50(void*);
 };
 
-struct Object4
+struct Clouds
 {
     uint8_t pad0[0x512];
-    unsigned char m512;
+    unsigned char bForceUpdate;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -2539,31 +2539,31 @@ void* Clouds_SetBaseTexturesFromWeather(void*, void*);
 void Sky_Update(void*, float);
 void* ProcessLists_AddTempEffect(void*, void*);
 
-void Sky_FinishLoadGame(Object* apArg1, void* apArg2)
+void Sky_FinishLoadGame(Sky* apArg1, void* apArg2)
 {
-    if (apArg1->m420 != 0)
+    if (apArg1->spCurrentReferenceEffect != 0)
     {
-        apArg1->m420->vf50(apArg2);
-        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apArg1->m420);
+        apArg1->spCurrentReferenceEffect->vf50(apArg2);
+        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apArg1->spCurrentReferenceEffect);
     }
-    if (apArg1->m428 != 0)
+    if (apArg1->spLastReferenceEffect != 0)
     {
-        apArg1->m428->vf50(apArg2);
-        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apArg1->m428);
+        apArg1->spLastReferenceEffect->vf50(apArg2);
+        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apArg1->spLastReferenceEffect);
     }
-    if (apArg1->m88 != 0)
+    if (apArg1->pClouds != 0)
     {
-        if (((unsigned int)(apArg1->m36c - 2)) <= 1)
+        if (((unsigned int)(apArg1->eMode - 2)) <= 1)
         {
-            apArg1->m88->m512 = 1;
-            void* weather = apArg1->m50;
-            if (weather != 0 || (weather = apArg1->m48) != 0)
+            apArg1->pClouds->bForceUpdate = 1;
+            void* weather = apArg1->pLastWeather;
+            if (weather != 0 || (weather = apArg1->pCurrentWeather) != 0)
             {
-                Clouds_SetBaseTexturesFromWeather(apArg1->m88, weather);
+                Clouds_SetBaseTexturesFromWeather(apArg1->pClouds, weather);
             }
         }
     }
-    apArg1->m394 &= -0x400001;
+    apArg1->uiFlags &= -0x400001;
     Sky_Update(apArg1, 0.0f);
 }
 }   // namespace ns_Sky_FinishLoadGame
@@ -3252,9 +3252,9 @@ struct Unknown_Entry {
 };
 
 // The owner of the entries: up to 160 entry pointers and their count.
-struct Unknown_Owner {
+struct Clouds {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t spRoot;
     Unknown_Entry* entries[160];
     uint16_t count;
 };
@@ -3514,7 +3514,7 @@ float Calendar_GetHour(void* object);
 extern Unknown_Singleton* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 
-class Unknown {
+class Sky {
 public:
     void Sky_PerformWeatherStateOp(uint32_t flag);
     void Sky_SetMode(uint32_t state);
@@ -3523,26 +3523,26 @@ public:
     void Sky_PreloadWorldMapSkyTextures();
 
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t spRoot;
+    uint64_t spMoonsRoot;
+    uint64_t spAuroraRoot;
+    uint64_t hAurora3d;
+    uint64_t pExtLightingOverride;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    Unknown_Owner* owner;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
+    uint64_t pCurrentClimate;
+    void* pCurrentWeather;
+    void* pLastWeather;
+    void* pDefaultWeather;
+    void* pOverrideWeather;
+    uint64_t pCurrentRegion;
+    uint64_t pAtmosphere;
+    uint64_t pStars;
+    uint64_t pSun;
+    Clouds* owner;
+    uint64_t pMasser;
+    uint64_t pSecunda;
+    uint64_t pPrecip;
     uint64_t unka8;
     uint64_t unkb0;
     uint64_t unkb8;
@@ -3611,7 +3611,7 @@ public:
     uint64_t unk2b0;
     uint64_t unk2b8;
     uint64_t unk2c0;
-    uint64_t unk2c8;
+    uint64_t pPrevImageSpace;
     uint64_t unk2d0;
     uint64_t unk2d8;
     uint64_t unk2e0;
@@ -3629,23 +3629,23 @@ public:
     uint64_t unk340;
     uint64_t unk348;
     uint64_t unk350;
-    float unk358;
-    float unk35c;
-    float unk360;
-    uint32_t unk364;
+    float fCurrentGameHour;
+    float fLastWeatherUpdate;
+    float fCurrentWeatherPct;
+    uint32_t fLastWindDirection;
     uint64_t unk368;
-    uint64_t unk370;
+    uint64_t pSkySoundList;
     uint64_t unk378;
-    uint64_t unk380;
+    uint64_t uiFlashTime;
     uint64_t unk388;
-    uint32_t unk390;
+    uint32_t fAccelBeginPct;
     uint32_t flag0 : 1;
     uint32_t flag1 : 1;
     uint32_t flags : 30;
-    uint64_t unk398;
-    uint64_t unk3a0;
-    uint64_t unk3a8;
-    uint64_t unk3b0;
+    uint64_t pCurrentWeatherImageSpaceMod;
+    uint64_t pCurrentWeatherImageSpaceMod2;
+    uint64_t pLastWeatherImageSpaceMod;
+    uint64_t pLastWeatherImageSpaceMod2;
     uint64_t unk3b8;
     uint64_t unk3c0;
     uint64_t unk3c8;
@@ -3659,31 +3659,31 @@ public:
     uint64_t unk408;
     uint64_t unk410;
     uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
-    uint64_t unk430;
-    uint64_t unk438;
+    uint64_t spCurrentReferenceEffect;
+    uint64_t spLastReferenceEffect;
+    uint64_t EffectController;
+    uint64_t StoredCloudTexturesA_pBuffer;
     uint64_t unk440;
     uint64_t unk448;
     Unknown_Array objects;
 };
 
 // Resets the state, then collects the two objects of every entry of the owner into the array at 0x450.
-void Unknown::Sky_PreloadWorldMapSkyTextures()
+void Sky::Sky_PreloadWorldMapSkyTextures()
 {
     void* value = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->unk738;
     Sky_PerformWeatherStateOp(0);
     Sky_SetMode(3);
     Sky_ResetWeather();
-    unk58 = value;
-    unk48 = value;
-    unk360 = 1.0f;
-    unk60 = nullptr;
-    unk50 = nullptr;
+    pDefaultWeather = value;
+    pCurrentWeather = value;
+    fCurrentWeatherPct = 1.0f;
+    pOverrideWeather = nullptr;
+    pLastWeather = nullptr;
     BSTSingletonSDMBase_pinstanceS_PlayerRegionState->unk48 = nullptr;
     float scale = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-    unk358 = scale;
-    unk35c = scale;
+    fCurrentGameHour = scale;
+    fLastWeatherUpdate = scale;
     flag1 = 1;
     flag0 = 0;
     Sky_Update(0.0f);
@@ -3729,9 +3729,9 @@ public:
     }
 };
 
-class LocalSky {
+class Sky {
 public:
-    virtual ~LocalSky();
+    virtual ~Sky();
 
     void Sky_ClearWorldMapSkyTextures();
 
@@ -3740,7 +3740,7 @@ public:
     LocalBSTArray<NiPointer<NiTexture>, BSTArrayHeapAllocator> StoredWorldMapCloudTexturesA;
 };
 
-void LocalSky::Sky_ClearWorldMapSkyTextures() {
+void Sky::Sky_ClearWorldMapSkyTextures() {
     for (uint32_t i = 0; i < StoredCloudTexturesA.size; ++i) {
         StoredWorldMapCloudTexturesA[i] = nullptr;
     }
@@ -3826,7 +3826,7 @@ struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
 
-class EntryOwner
+class Sky
 {
 public:
     void Sky_RemoveSkyStaticReference(const uint32_t* key);
@@ -3835,7 +3835,7 @@ public:
     EntryArray entries;             // 0x468
 };
 
-void EntryOwner::Sky_RemoveSkyStaticReference(const uint32_t* key)
+void Sky::Sky_RemoveSkyStaticReference(const uint32_t* key)
 {
     EntryArray* arr = &entries;
     uint32_t size = arr->size;
@@ -4028,19 +4028,19 @@ bool Sky_lambda_d68f508c_helper_func_cdecl(void* const& item)
 
 // @f4 0x1406567c0
 namespace ns_BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_Add_NiTexture {
-struct RefCounted {
+struct NiTexture {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(NiTexture* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
-    RefCounted* object;
+    NiTexture* object;
 };
 
 struct RefArray {
@@ -4049,7 +4049,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_Add_NiTexture(RefArray* array, RefCounted* item)
+unsigned int BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_Add_NiTexture(RefArray* array, NiTexture* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -4556,15 +4556,15 @@ struct PlayerRegionState_Data_dtor_Array {
 };
 
 // Two BSTArrays side by side.
-struct PlayerRegionState_Data_dtor_ArrayPair {
-    PlayerRegionState_Data_dtor_Array first;
-    PlayerRegionState_Data_dtor_Array second;
+struct Data {
+    PlayerRegionState_Data_dtor_Array RegionSoundsA;
+    PlayerRegionState_Data_dtor_Array BorderRegions;
 };
 
-void PlayerRegionState_Data_dtor(PlayerRegionState_Data_dtor_ArrayPair* pair)
+void PlayerRegionState_Data_dtor(Data* pair)
 {
-    pair->second.~PlayerRegionState_Data_dtor_Array();
-    pair->first.~PlayerRegionState_Data_dtor_Array();
+    pair->BorderRegions.~PlayerRegionState_Data_dtor_Array();
+    pair->RegionSoundsA.~PlayerRegionState_Data_dtor_Array();
 }
 }   // namespace ns_PlayerRegionState_Data_dtor
 
@@ -4906,11 +4906,11 @@ public:
 };
 
 // The container being allocated.
-struct Self
+struct BGSSaveLoadScrapBuffer
 {
-    void* data;               // 0x00
-    ScrapHeap* heap;          // 0x08
-    uint32_t size;            // 0x10
+    void* pBuffer;               // 0x00
+    ScrapHeap* pScrapHeap;          // 0x08
+    uint32_t uiSize;            // 0x10
 };
 
 extern "C" void* MemoryManager_Instance_cbuffer;
@@ -4928,16 +4928,16 @@ struct ScrapGuard
     void End() { etMemContextS = old; }
 };
 
-extern "C" void BGSSaveLoadScrapBuffer_AllocateBuffer(Self* self, uint32_t size)
+extern "C" void BGSSaveLoadScrapBuffer_AllocateBuffer(BGSSaveLoadScrapBuffer* self, uint32_t size)
 {
-    self->size = size;
+    self->uiSize = size;
     ScrapGuard guard;
     guard.Begin();
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ScrapHeap* heap = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->GetThreadScrapHeap();
-    self->heap = heap;
-    self->data = ScrapHeap_Allocate(heap, size, 8);
+    self->pScrapHeap = heap;
+    self->pBuffer = ScrapHeap_Allocate(heap, size, 8);
     guard.End();
 }
 }   // namespace ns_BGSSaveLoadScrapBuffer_AllocateBuffer
@@ -5062,7 +5062,7 @@ struct Heap;
 
 void ScrapHeap_Deallocate(Heap* heap, void* block);
 
-struct Block
+struct BGSSaveLoadScrapBuffer
 {
     void BGSSaveLoadScrapBuffer_AllocateBuffer(uint32_t size); // allocates
     void Free()
@@ -5072,12 +5072,12 @@ struct Block
             ScrapHeap_Deallocate(heap, data);
             data = NULL;
             heap = NULL;
-            capacity = 0;
+            uiSize = 0;
         }
     }
     void Reserve(uint32_t size)
     {
-        if (capacity < size)
+        if (uiSize < size)
         {
             Free();
             BGSSaveLoadScrapBuffer_AllocateBuffer(size);
@@ -5086,26 +5086,26 @@ struct Block
 
     void*           data;     // 0x00
     Heap* heap;     // 0x08
-    uint32_t        capacity; // 0x10
+    uint32_t        uiSize; // 0x10
 };
 
-struct Buffer
+struct BGSLoadGameBuffer
 {
     void BGSLoadGameBuffer_CopyBuffer(const void* source, uint32_t size);
 
     uint64_t        unk00;
-    Block block;    // 0x08
+    BGSSaveLoadScrapBuffer block;    // 0x08
     uint32_t        size;     // 0x20
-    uint32_t        position; // 0x24
+    uint32_t        iBufferPosition; // 0x24
 };
 
 // Replaces the contents with a copy of the source bytes, reallocating when they do not fit, and rewinds.
-void Buffer::BGSLoadGameBuffer_CopyBuffer(const void* source, uint32_t size)
+void BGSLoadGameBuffer::BGSLoadGameBuffer_CopyBuffer(const void* source, uint32_t size)
 {
     block.Reserve(size);
     memcpy_s(block.data, size, source, size);
     this->size = size;
-    position = 0;
+    iBufferPosition = 0;
 }
 }   // namespace ns_BGSLoadGameBuffer_CopyBuffer
 
@@ -5126,33 +5126,33 @@ namespace ns_BGSSaveLoadScrapBuffer_CopyBuffer {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t destinationSize, const void* source, size_t count);
 
 // A heap-backed byte buffer: data, owning heap, capacity.
-struct Buffer {
-    void* data;         // 00
-    void* heap;         // 08
-    uint32_t capacity;  // 10
+struct BGSSaveLoadScrapBuffer {
+    void* pBuffer;         // 00
+    void* pScrapHeap;         // 08
+    uint32_t uiSize;  // 10
 
     void BGSSaveLoadScrapBuffer_CopyBuffer(const void* source, uint32_t size);
 };
 // Free a block from a heap.
 void ScrapHeap_Deallocate(void* heap, void* block);
 // Allocate a block of at least `size` bytes.
-void BGSSaveLoadScrapBuffer_AllocateBuffer(Buffer* buffer, uint32_t size);
+void BGSSaveLoadScrapBuffer_AllocateBuffer(BGSSaveLoadScrapBuffer* buffer, uint32_t size);
 
 // Copy `size` bytes from `source` into the buffer, reallocating when it is too small.
-void Buffer::BGSSaveLoadScrapBuffer_CopyBuffer(const void* source, uint32_t size)
+void BGSSaveLoadScrapBuffer::BGSSaveLoadScrapBuffer_CopyBuffer(const void* source, uint32_t size)
 {
-    if (capacity < size)
+    if (uiSize < size)
     {
-        if (data != NULL)
+        if (pBuffer != NULL)
         {
-            ScrapHeap_Deallocate(heap, data);
-            data = NULL;
-            heap = NULL;
-            capacity = 0;
+            ScrapHeap_Deallocate(pScrapHeap, pBuffer);
+            pBuffer = NULL;
+            pScrapHeap = NULL;
+            uiSize = 0;
         }
         BGSSaveLoadScrapBuffer_AllocateBuffer(this, size);
     }
-    memcpy_s(data, size, source, size);
+    memcpy_s(pBuffer, size, source, size);
 }
 }   // namespace ns_BGSSaveLoadScrapBuffer_CopyBuffer
 
@@ -5262,17 +5262,17 @@ void* BGSSaveGameBuffer_GetBuffer(UnkObject* self) {
 
 // @f4 0x140658140
 namespace ns_Sky_GetClouds {
-struct Obj {
+struct Sky {
     char m_pad_0x0[0x88];
-    void* m_value;
+    void* pClouds;
 };
 
-void* Sky_GetClouds(Obj* self) { return self->m_value; }
+void* Sky_GetClouds(Sky* self) { return self->pClouds; }
 }   // namespace ns_Sky_GetClouds
 
 // @f4 0x140658150
 namespace ns_Clouds_GetCloudsGeo {
-struct Object
+struct Clouds
 {
     void* Clouds_GetCloudsGeo(int32_t index) const;
 
@@ -5281,7 +5281,7 @@ struct Object
 };
 
 // Returns the item at the index.
-void* Object::Clouds_GetCloudsGeo(int32_t index) const
+void* Clouds::Clouds_GetCloudsGeo(int32_t index) const
 {
     return items[index];
 }
@@ -5336,19 +5336,19 @@ struct RefGuard
     }
 };
 
-struct Owner
+struct Sky
 {
     char pad00[0x30];
-    uint32_t handle;                       // 0x30
+    uint32_t hCurrentRoom;                       // 0x30
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(uint32_t* handle, Reference** reference) throw();
 void* ExtraDataList_GetRoomLightingTemplate(void* parent) throw();
 
-void* Sky_GetCurrentRoomLightingTemplate(Owner* owner)
+void* Sky_GetCurrentRoomLightingTemplate(Sky* owner)
 {
     Reference* found = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&owner->handle, &found);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&owner->hCurrentRoom, &found);
     RefGuard reference(found);
     if (reference.ptr)
         return ExtraDataList_GetRoomLightingTemplate(reference.ptr->parent);
@@ -5358,12 +5358,12 @@ void* Sky_GetCurrentRoomLightingTemplate(Owner* owner)
 
 // @f4 0x140658210
 namespace ns_Sky_GetEndSunsetColors {
-struct Object
+struct Sky
 {
     uint8_t unk00[0x40];
-    uint8_t* unk40;
+    uint8_t* pCurrentClimate;
     uint8_t unk48[0x394 - 0x48];
-    uint32_t flags;
+    uint32_t uiFlags;
 };
 
 extern float real_3e2aaaab;
@@ -5372,29 +5372,29 @@ extern float real_41bfeb85;
 extern float Sky_GetSunsetEnd_fcache;
 extern float Sky_GetEndSunsetColors_fcache;
 
-float Sky_GetEndSunsetColors(Object* state)
+float Sky_GetEndSunsetColors(Sky* state)
 {
-    uint32_t flags = state->flags;
+    uint32_t flags = state->uiFlags;
     if ((flags & 0x4000) == 0)
         return Sky_GetEndSunsetColors_fcache;
 
-    if ((flags & 0x1000) != 0 && state->unk40 != 0)
+    if ((flags & 0x1000) != 0 && state->pCurrentClimate != 0)
     {
-        uint8_t value = state->unk40[0x83];
+        uint8_t value = state->pCurrentClimate[0x83];
         Sky_GetSunsetEnd_fcache = (float)(int)value * real_3e2aaaab;
-        state->flags &= 0xffffefff;
+        state->uiFlags &= 0xffffefff;
     }
 
     float total = Sky_fDaytimeColorExtension_uValue_str + Sky_GetSunsetEnd_fcache;
     if (total > real_41bfeb85)
     {
         *(uint32_t*)&Sky_GetEndSunsetColors_fcache = 0x41bfeb85u;
-        state->flags &= 0xffffbfff;
+        state->uiFlags &= 0xffffbfff;
         return Sky_GetEndSunsetColors_fcache;
     }
 
     Sky_GetEndSunsetColors_fcache = total;
-    state->flags &= 0xffffbfff;
+    state->uiFlags &= 0xffffbfff;
     return Sky_GetEndSunsetColors_fcache;
 }
 }   // namespace ns_Sky_GetEndSunsetColors
@@ -5510,9 +5510,9 @@ uint8_t TESClimate_GetVolatilityIndex(void* object)
 
 // @f4 0x140658560
 namespace ns_TESClimate_GetWeatherOfType {
-struct Object;
+struct TESClimate;
 
-struct Object
+struct TESClimate
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
@@ -5520,7 +5520,7 @@ struct Object
 
 void TESWeatherList_GetWeatherOfType(void*);
 
-void TESClimate_GetWeatherOfType(Object* apArg1)
+void TESClimate_GetWeatherOfType(TESClimate* apArg1)
 {
     TESWeatherList_GetWeatherOfType(&apArg1->m50);
 }
@@ -5555,24 +5555,24 @@ bool SkySound_IsFlaggedToBeKilled_Object::SkySound_IsFlaggedToBeKilled() const
 
 // @f4 0x1406585a0
 namespace ns_Sky_SkyStaticRefData_IsValidForCurrentWeather {
-struct Object
+struct SkyStaticRefData
 {
     bool Sky_SkyStaticRefData_IsValidForCurrentWeather() const;
 
     uint8_t unk00[0x4];
-    uint8_t flags; // 0x04
+    uint8_t Data_Second; // 0x04
 };
 
 // Whether flag bit 0 is set.
-bool Object::Sky_SkyStaticRefData_IsValidForCurrentWeather() const
+bool SkyStaticRefData::Sky_SkyStaticRefData_IsValidForCurrentWeather() const
 {
-    return (flags & 1) != 0;
+    return (Data_Second & 1) != 0;
 }
 }   // namespace ns_Sky_SkyStaticRefData_IsValidForCurrentWeather
 
 // @f4 0x1406585b0
 namespace ns_Sky_SkyStaticRefData_IsValidForLastWeather {
-struct Object
+struct SkyStaticRefData
 {
     uint32_t Sky_SkyStaticRefData_IsValidForLastWeather() const;
 
@@ -5582,7 +5582,7 @@ struct Object
 };
 
 // Returns flag bit 1.
-uint32_t Object::Sky_SkyStaticRefData_IsValidForLastWeather() const
+uint32_t SkyStaticRefData::Sky_SkyStaticRefData_IsValidForLastWeather() const
 {
     return flag;
 }
@@ -5706,21 +5706,21 @@ namespace ns_BGSSaveLoadScrapBuffer_SetBufferSize {
 extern "C" void ScrapHeap_Deallocate(void* allocator, void* data);
 extern "C" void BGSSaveLoadScrapBuffer_AllocateBuffer(void* self, uint32_t count);
 
-struct Container {
-    void* data;
-    void* allocator;
-    uint32_t capacity;
+struct BGSSaveLoadScrapBuffer {
+    void* pBuffer;
+    void* pScrapHeap;
+    uint32_t uiSize;
 };
 
-extern "C" void BGSSaveLoadScrapBuffer_SetBufferSize(Container* self, uint32_t count)
+extern "C" void BGSSaveLoadScrapBuffer_SetBufferSize(BGSSaveLoadScrapBuffer* self, uint32_t count)
 {
-    if (self->capacity < count) {
-        void* data = self->data;
+    if (self->uiSize < count) {
+        void* data = self->pBuffer;
         if (data != nullptr) {
-            ScrapHeap_Deallocate(self->allocator, data);
-            self->data = nullptr;
-            self->allocator = nullptr;
-            self->capacity = 0;
+            ScrapHeap_Deallocate(self->pScrapHeap, data);
+            self->pBuffer = nullptr;
+            self->pScrapHeap = nullptr;
+            self->uiSize = 0;
         }
         BGSSaveLoadScrapBuffer_AllocateBuffer(self, count);
     }

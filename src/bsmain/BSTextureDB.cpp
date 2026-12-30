@@ -1243,16 +1243,16 @@ void BSTextureDB_GetTextureFromHandle(uint8_t* arspTexture, uint8_t* arHandle)
 namespace ns_BSTextureDB_QueuedHandles_ctor {
 // BSTextureDB::QueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2> (primary vtable at +0,
 // BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
-struct BSTextureDB_QueuedHandles {
+struct QueuedHandles {
     const void* const* vtable;
     uint8_t unk08[0x58];
     const void* const* postFlushNotifyVtable;
     uint8_t unk68[0x20];
     volatile uint32_t queueState;  // shared with the loader threads
     uint8_t unk8c[0x34];
-    uint32_t queueSize;
+    uint32_t HandlesA_iSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    int32_t BusyList;
 };
 
 // vtables of the collection base and of BSTextureDB::QueuedHandles (primary, PostFlushNotify) (src: RTTI)
@@ -1261,19 +1261,19 @@ extern const void* const BSQueuedResourceCollection_vftable_BSTextureDB_IEntryDB
 extern const void* const BSTextureDB_QueuedHandles_vftable_QueuedFile[];
 extern const void* const BSTextureDB_QueuedHandles_vftable_BSResource[];
 // base-class constructor
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSTextureDB_QueuedHandles* collection, void* arg1, void* arg2, bool arg3);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(QueuedHandles* collection, void* arg1, void* arg2, bool arg3);
 // BSTArrayBase constructor
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSTextureDB::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-BSTextureDB_QueuedHandles* ConstructBSTextureDB_QueuedHandles(BSTextureDB_QueuedHandles* handles, void* aePriority, void* apParent)
+QueuedHandles* ConstructBSTextureDB_QueuedHandles(QueuedHandles* handles, void* aePriority, void* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, false);
     handles->vtable = BSQueuedResourceCollection_vftable_BSTextureDB_QueuedFile;
     handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSTextureDB_IEntryDB;
     handles->queueState = 0x80000000;
-    BSTArrayBase_ctor(&handles->queueSize);
-    handles->unkc8 = -1;
+    BSTArrayBase_ctor(&handles->HandlesA_iSize);
+    handles->BusyList = -1;
     handles->vtable = BSTextureDB_QueuedHandles_vftable_QueuedFile;
     handles->postFlushNotifyVtable = BSTextureDB_QueuedHandles_vftable_BSResource;
     return handles;
@@ -1390,12 +1390,12 @@ void BSTextureDB_QueuedHandles_TryCompleteTask(void)
 
 // @f4 0x141c981e0
 namespace ns_BSTextureDB_InitNullTextures {
-struct BSFixedString_141c981e0
+struct BSFixedString
 {
     const char* data;
 };
 
-struct BSResourceID_141c981e0
+struct ID
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1405,18 +1405,18 @@ extern const char str_NullStream[];
 extern const char str_empty[];
 extern const char str_textures_sky[];
 
-BSFixedString_141c981e0* BSFixedString_ctor_char(BSFixedString_141c981e0* result, const char* text);
-BSResourceID_141c981e0* BSResource_ID_ctor_char_BSResourceID(BSResourceID_141c981e0* result, const char* text);
-void BSResource_ReplicateAt(BSFixedString_141c981e0* stream, BSResourceID_141c981e0* id, bool recursive, int flags);
-void BSFixedString_dtor(BSFixedString_141c981e0* value);
+BSFixedString* BSFixedString_ctor_char(BSFixedString* result, const char* text);
+ID* BSResource_ID_ctor_char_BSResourceID(ID* result, const char* text);
+void BSResource_ReplicateAt(BSFixedString* stream, ID* id, bool recursive, int flags);
+void BSFixedString_dtor(BSFixedString* value);
 
 void BSTextureDB_InitNullTextures()
 {
-    BSFixedString_141c981e0 stream;
+    BSFixedString stream;
     BSFixedString_ctor_char(&stream, str_NullStream);
 
-    BSResourceID_141c981e0 id;
-    BSResourceID_141c981e0* idPtr = BSResource_ID_ctor_char_BSResourceID(&id, str_empty);
+    ID id;
+    ID* idPtr = BSResource_ID_ctor_char_BSResourceID(&id, str_empty);
     BSResource_ReplicateAt(&stream, idPtr, true, 0);
 
     idPtr = BSResource_ID_ctor_char_BSResourceID(&id, str_textures_sky);
@@ -2849,13 +2849,13 @@ EntryDBBase::EntryDBBase()
 // @f4 0x141c99550
 namespace ns_BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_ctor_BSTextureDB {
 // One 0x18-byte slot.
-struct Slot
+struct ChunkDesc
 {
     uint64_t data[3];
 };
 
 void BSTextureStreamer_TextureDescHeader_ctor_ushort(void* base, uint32_t mode);
-void BSTextureStreamer_ChunkDesc_ctor(Slot* slot);
+void BSTextureStreamer_ChunkDesc_ctor(ChunkDesc* slot);
 void BSFixedString_ctor(FixedString* string);
 
 // Four slots and a name on top of the base part.
@@ -2865,7 +2865,7 @@ struct SlotOwner
     uint16_t unknown08[3];
     uint16_t entrySize;  // 0x0e
     void* current;       // 0x10
-    Slot slots[4];       // 0x18
+    ChunkDesc slots[4];       // 0x18
     FixedString name;    // 0x78
 
     SlotOwner* BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_ctor_BSTextureDB();
@@ -2876,7 +2876,7 @@ SlotOwner* SlotOwner::BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_ctor
 {
     BSTextureStreamer_TextureDescHeader_ctor_ushort(this, 0);
     current = 0;
-    Slot* slot = slots;
+    ChunkDesc* slot = slots;
     for (int i = 3; i >= 0; --i)
     {
         BSTextureStreamer_ChunkDesc_ctor(slot);

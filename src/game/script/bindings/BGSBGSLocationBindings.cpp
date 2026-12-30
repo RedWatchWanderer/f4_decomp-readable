@@ -348,7 +348,7 @@ void GameScript_mem_Location_SetKeywordData(VirtualMachine* virtualMachine, uint
 // @f4 0x1413aaf00
 namespace ns_GameScript_BindBGSLocationTypeToScript {
 // Provider whose eighth virtual method reads a value by index and name.  src: vtable
-struct IValueProvider {
+struct IVirtualMachine {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void slot2() = 0;
@@ -360,7 +360,7 @@ struct IValueProvider {
 };
 
 struct ValueHolder {
-    IValueProvider* provider;
+    IVirtualMachine* provider;
 };
 
 int GameScript_BindBGSLocationTypeToScript(ValueHolder* self)
@@ -725,7 +725,7 @@ void SetCleared(BSScript::IVirtualMachine*, unsigned int, BGSLocation* apLocatio
 
 // @f4 0x1413ab840
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocationBindings {
-struct RefCounted {
+struct Object {
     virtual void DeleteThis(uint32_t flag);
 
     long refCount;
@@ -737,7 +737,7 @@ struct RefCounted {
 };
 
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
+union TypeInfo {
     uint64_t raw;
 
     struct {
@@ -745,9 +745,9 @@ union TypeDesc {
         uint32_t reserved;
     } value;
 
-    TypeDesc() {}
+    TypeInfo() {}
 
-    explicit TypeDesc(uint32_t code) { Init(code); }
+    explicit TypeInfo(uint32_t code) { Init(code); }
 
     void Init(uint32_t code) {
         raw = 0;
@@ -757,18 +757,18 @@ union TypeDesc {
 
 // A script variable: type descriptor and an eight byte value.
 struct Variable {
-    TypeDesc type;
+    TypeInfo type;
     uint64_t data;
 
     Variable() : type(0) { data = 0; }
 };
 
 struct VariableValue {
-    TypeDesc type;
+    TypeInfo type;
     uint64_t data;
 };
 
-struct Info {
+struct ObjectTypeInfo {
     uint8_t field_00[0x10];
     uint8_t field_10[8];
 };
@@ -784,7 +784,7 @@ struct Factory {
     virtual void* slot_07(uint32_t code, void* name);
 };
 
-struct Context {
+struct IVirtualMachine {
     virtual void slot_00();
     virtual void slot_01();
     virtual void slot_02();
@@ -794,7 +794,7 @@ struct Context {
     virtual void slot_06();
     virtual void slot_07();
     virtual void slot_08();
-    virtual bool slot_09(uint32_t code, RefCounted** out);
+    virtual bool slot_09(uint32_t code, Object** out);
     virtual void slot_0a();
     virtual void slot_0b();
     virtual void slot_0c();
@@ -808,7 +808,7 @@ struct Context {
     virtual void slot_14();
     virtual void slot_15();
     virtual void slot_16();
-    virtual bool slot_17(void* key, RefCounted** out);
+    virtual bool slot_17(void* key, Object** out);
     virtual void slot_18();
     virtual void slot_19();
     virtual void slot_1a();
@@ -816,7 +816,7 @@ struct Context {
     virtual void slot_1c();
     virtual void slot_1d();
     virtual void slot_1e();
-    virtual bool slot_1f(void* handle, void* key, void* arg, RefCounted** out, bool flag);
+    virtual bool slot_1f(void* handle, void* key, void* arg, Object** out, bool flag);
     virtual void slot_20();
     virtual void slot_21();
     virtual void slot_22();
@@ -842,20 +842,20 @@ struct Context {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
-TypeDesc* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeDesc* result, RefCounted** object, int flag);
-Info* BSScript_TypeInfo_GetObjectTypeInfo(TypeDesc* type);
+TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* result, Object** object, int flag);
+ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(TypeInfo* type);
 void* BSFixedString_QString(void* key);
-void BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocationBindings(RefCounted** object, void* name, Factory* factory, Context* context);
-TypeDesc* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeDesc* result, Info* info, int flag);
+void BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocationBindings(Object** object, void* name, Factory* factory, IVirtualMachine* context);
+TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* result, ObjectTypeInfo* info, int flag);
 void BSScript_Variable_Cleanup(VariableValue* variable);
-void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, RefCounted** object);
-int BSScript_Object_DecRef(RefCounted* object);
-void BSScript_Object_dtor(RefCounted* object);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, Object** object);
+int BSScript_Object_DecRef(Object* object);
+void BSScript_Object_dtor(Object* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Drops one reference and frees the object when it was the last.
-inline void ReleaseObject(RefCounted* object)
+inline void ReleaseObject(Object* object)
 {
     if (object != 0) {
         if (BSScript_Object_DecRef(object) == 0) {
@@ -867,25 +867,25 @@ inline void ReleaseObject(RefCounted* object)
     }
 }
 // Finds or builds an object for a name and stores it in a variable.
-Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocationBindings(void* name, Context* context)
+Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocationBindings(void* name, IVirtualMachine* context)
 {
     Variable result;
     if (name != 0) {
-        RefCounted* owner = 0;
-        TypeDesc buffer;
-        TypeDesc one;
-        TypeDesc* source;
+        Object* owner = 0;
+        TypeInfo buffer;
+        TypeInfo one;
+        TypeInfo* source;
         if (context->slot_09(0x6b, &owner)) {
             source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&buffer, &owner, 0);
         } else {
             one.Init(1);
             source = &one;
         }
-        TypeDesc type = *source;
+        TypeInfo type = *source;
         if (owner != 0)
             owner->DecRef();
-        Info* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        RefCounted* found = 0;
+        ObjectTypeInfo* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
+        Object* found = 0;
         void* handle = context->slot_33()->slot_07(0x6b, name);
         void* key = BSFixedString_QString(&info->field_10);
         if (!context->slot_1f(handle, key, 0, &found, false)) {
@@ -895,8 +895,8 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocationBindings
             }
         }
         if (found != 0) {
-            TypeDesc other;
-            TypeDesc newType = *BSScript_TypeInfo_ctor_ObjectTypeInfo(&other, info, 0);
+            TypeInfo other;
+            TypeInfo newType = *BSScript_TypeInfo_ctor_ObjectTypeInfo(&other, info, 0);
             VariableValue old;
             old.type = result.type;
             result.type = newType;
@@ -1319,17 +1319,17 @@ struct ContextScope
 	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
 	~ContextScope() { etMemContextS = uiSaved; }
 };
-struct ParamArray
+struct VDescTable
 {
-	Param* pData;
-	Param& operator[](unsigned int i) { return pData[i]; }
+	Param* pEntries;
+	Param& operator[](unsigned int i) { return pEntries[i]; }
 };
 struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
 	TypeInfo kReturn;
-	ParamArray kParams;
+	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
 };
@@ -1353,14 +1353,14 @@ extern char BSScript_NativeFunction0_BGSLocation_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
 
-struct TypeCode {
+struct TypeInfo {
     struct Fields {
         uint32_t type;
         uint32_t field_04;
     };
-    TypeCode() { raw = 0; }
+    TypeInfo() { uData = 0; }
     union {
-        uint64_t raw;
+        uint64_t uData;
         Fields fields;
     };
 };
@@ -1377,7 +1377,7 @@ struct ScopedTag {
 struct Function {
     void* vtable;
     char field_08[0x20];
-    TypeCode returnType;
+    TypeInfo returnType;
     char field_30[0x20];
     void* callback;
 };
@@ -1387,7 +1387,7 @@ Function* BSScript_NativeFunction0_BGSLocation_bool_ctor(Function* object, void*
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_BGSLocation_bool_vftable;
-    TypeCode code;
+    TypeInfo code;
     code.fields.type = 5;
     ScopedTag scope(5);
     object->returnType = code;
@@ -1401,32 +1401,32 @@ extern char BSScript_NativeFunction1_BGSLocation_void_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
-    uint64_t raw;
+union TypeInfo {
+    uint64_t uData;
 
     struct {
         uint32_t type;
         uint32_t reserved;
     } value;
 
-    explicit TypeDesc(uint32_t code) {
-        raw = 0;
+    explicit TypeInfo(uint32_t code) {
+        uData = 0;
         value.type = code;
     }
 
-    ~TypeDesc() { raw = 0; }
-    TypeDesc& operator=(const TypeDesc& other) { raw = other.raw; return *this; }
+    ~TypeInfo() { uData = 0; }
+    TypeInfo& operator=(const TypeInfo& other) { uData = other.uData; return *this; }
 };
 
 struct SlotOwner {
     uint64_t field_00;
-    TypeDesc type;
+    TypeInfo type;
 };
 
 struct ScopeObject {
     void* vtable;
     uint8_t field_08[0x20];
-    TypeDesc field_28;
+    TypeInfo field_28;
     SlotOwner* field_30;
     uint8_t field_38[0x18];
     void* field_50;
@@ -1450,9 +1450,9 @@ ScopeObject* BSScript_NativeFunction1_BGSLocation_void_bool_ctor(ScopeObject* ob
     object->vtable = &BSScript_NativeFunction1_BGSLocation_void_bool_vftable;
     object->field_50 = extra;
     AllocationTagScope scope(0x12);
-    object->field_28 = TypeDesc(0);
+    object->field_28 = TypeInfo(0);
     SlotOwner* owner = object->field_30;
-    owner->type = TypeDesc(5);
+    owner->type = TypeInfo(5);
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSLocation_void_bool_ctor
@@ -1883,20 +1883,20 @@ bool CallNativeFunction_1413ad6b0(void* stack, NativeFunction1413ad6b0 function,
 
 // @f4 0x1413ad790
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float {
-union ScriptType
+union TypeInfo
 {
     uint64_t encoding;
     uint32_t tag;
 
-    ScriptType() : encoding(0) { tag = 0; }
+    TypeInfo() : encoding(0) { tag = 0; }
 };
 
-struct ScriptValue
+struct Variable
 {
-    ScriptType type;
+    TypeInfo type;
     uint64_t payload;
 
-    ScriptValue() : type(), payload(0) {}
+    Variable() : type(), payload(0) {}
 };
 
 struct ScriptObject;
@@ -1905,17 +1905,17 @@ struct ScriptArguments;
 typedef void (*NativeCallback)(ScriptVm* vm, uint32_t stackId, ScriptObject* target,
                                ScriptArguments* arguments, float input);
 
-extern ScriptValue BSScript_Variable_QNoneValue_noneVar;
+extern Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 
-ScriptObject* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const ScriptValue* receiver, ScriptVm* vm);
+ScriptObject* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable* receiver, ScriptVm* vm);
 void atexit_BSScript_Variable_QNoneValue_noneVar();
 int atexit_atonexit(void (*cleanup)());
-void BSScript_Variable_Assign(ScriptValue* destination, const ScriptValue* source);
-void BSScript_Variable_Cleanup(ScriptValue* value);
+void BSScript_Variable_Assign(Variable* destination, const Variable* source);
+void BSScript_Variable_Cleanup(Variable* value);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float(const ScriptValue* receiver, NativeCallback callback, ScriptArguments* arguments,
-                   float input, ScriptVm* vm, uint32_t stackId, ScriptValue* result)
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float(const Variable* receiver, NativeCallback callback, ScriptArguments* arguments,
+                   float input, ScriptVm* vm, uint32_t stackId, Variable* result)
 {
     bool invoked = true;
     ScriptObject* target = BSScript_TypeTraits_BGSLocation_ExtractFromVariable(receiver, vm);
@@ -1934,7 +1934,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float(
         atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
 
-    ScriptValue temporary;
+    Variable temporary;
     BSScript_Variable_Assign(&temporary, &BSScript_Variable_QNoneValue_noneVar);
     std::swap(result->type.encoding, temporary.type.encoding);
     std::swap(temporary.payload, result->payload);

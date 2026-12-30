@@ -117,18 +117,18 @@ struct BSAutoLock {
 
 
 struct VisitKey;
-struct RegistryOwner;
+struct UIMessageQueue;
 
 struct VisitContext {
     bool* result;
     VisitKey* key;
     uint32_t* value;
-    RegistryOwner* owner;
+    UIMessageQueue* owner;
 };
 
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a50d(VisitKey* key, VisitContext* context);
 
-struct RegistryOwner {
+struct UIMessageQueue {
     bool UIMessageQueue_HasMessage_BSTArray(VisitKey* key, uint32_t value);
 
     uint8_t unk000[0x218];
@@ -136,7 +136,7 @@ struct RegistryOwner {
 };
 
 // Visits the key under the lock; returns what the visitor reported.
-bool RegistryOwner::UIMessageQueue_HasMessage_BSTArray(VisitKey* key, uint32_t value) {
+bool UIMessageQueue::UIMessageQueue_HasMessage_BSTArray(VisitKey* key, uint32_t value) {
     BSAutoLock guard(&lock);
     bool result = false;
     VisitContext context;

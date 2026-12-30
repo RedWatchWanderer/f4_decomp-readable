@@ -32,7 +32,7 @@
 namespace ns_BGSBttDB_DBTraits_Create {
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct Args {
+struct ArgsType {
     void* p;
     uint32_t v;
 };
@@ -54,7 +54,7 @@ struct ContextGuard {
     ~ContextGuard() throw() { etMemContextS = saved; }
 };
 
-void BGSBttDB_DBTraits_Create(void* a, void* b, Args* args, void** out)
+void BGSBttDB_DBTraits_Create(void* a, void* b, ArgsType* args, void** out)
 {
     char stream[48];
     ContextGuard guard(0x53);

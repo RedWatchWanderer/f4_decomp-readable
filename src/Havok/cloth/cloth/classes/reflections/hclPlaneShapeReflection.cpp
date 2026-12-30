@@ -122,7 +122,7 @@ void hclPlaneShape_operator_delete(void* p, hk_size_t nbytes)
 // @f4 0x141dff4d0
 namespace ns_hclPlaneShape_scalar_deleting_dtor {
 
-struct PhysicsObject : hkBaseObject
+struct hclPlaneShape : hkBaseObject
 {
     uint16_t referenceCount;
     uint16_t allocationSize;
@@ -146,13 +146,13 @@ struct MemoryRouter
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* TlsGetValue(uint32_t index);
 
-PhysicsObject* hclPlaneShape_scalar_deleting_dtor(PhysicsObject* object, uint32_t flags)
+hclPlaneShape* hclPlaneShape_scalar_deleting_dtor(hclPlaneShape* object, uint32_t flags)
 {
     object->hkBaseObject::~hkBaseObject();
     if (flags & 1)
     {
         const uint16_t storedSize = object->allocationSize;
-        const uint32_t size = storedSize == 0xffff ? sizeof(PhysicsObject) : storedSize;
+        const uint32_t size = storedSize == 0xffff ? sizeof(hclPlaneShape) : storedSize;
         MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         router->heap->Free(object, size);
     }
@@ -162,13 +162,13 @@ PhysicsObject* hclPlaneShape_scalar_deleting_dtor(PhysicsObject* object, uint32_
 
 // @f4 0x141dffa90
 namespace ns_hclPlaneShape_getClosestPointVirtual {
-struct Object
+struct hclPlaneShape
 {
     uint8_t unknown000[0x20];
     __m128 unknown020;
 };
 
-void hclPlaneShape_getClosestPointVirtual(Object* object, const __m128* point, void* contextA, void* contextB, float* projected, float* normal, float* distance)
+void hclPlaneShape_getClosestPointVirtual(hclPlaneShape* object, const __m128* point, void* contextA, void* contextB, float* projected, float* normal, float* distance)
 {
     __m128 product = _mm_mul_ps(*point, object->unknown020);
     __m128 unpacked = _mm_unpackhi_ps(product, object->unknown020);

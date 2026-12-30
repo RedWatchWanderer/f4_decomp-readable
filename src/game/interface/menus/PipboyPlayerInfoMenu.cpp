@@ -214,10 +214,10 @@ inline void SetFloat(MovieValue& item, FixedString& name, const PipValue* source
     value.Release();
 }
 
-struct PlayerInfoView { void* dispatch; MovieValue* root; };
+struct PipboyPlayerInfoMenu { void* dispatch; MovieValue* root; };
 
 // Copies player statistics, damage totals and per-slot resistances into the Pip-Boy movie.
-void PipboyPlayerInfoMenu_UpdateData(PlayerInfoView* view)
+void PipboyPlayerInfoMenu_UpdateData(PipboyPlayerInfoMenu* view)
 {
     AllocationContext context;
     context.Enter(0x44);

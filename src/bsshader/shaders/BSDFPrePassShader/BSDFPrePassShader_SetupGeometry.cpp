@@ -318,7 +318,7 @@ struct NiAVObject {
     float fFadeAmount;
     unsigned char multType, meshLOD, currentLOD, previousLOD;
 };
-struct ShaderVector {
+struct NiColorA {
     float x, y, z, w;
 };
 struct Point2 {
@@ -419,7 +419,7 @@ struct BSEffectShaderData {
     void *nodeFilter;
     NiTexture *shaderTexture, *paletteTexture, *blockOutTexture;
     unsigned clampMode;
-    ShaderVector fillColor, rimColor;
+    NiColorA fillColor, rimColor;
     float fillScale, fillAlpha, rimAlpha, uOffset, vOffset, uScale, vScale, edgeExponent, boundDiameter;
     unsigned srcBlend, destBlend, zTestFunc;
     uint8_t alphaTestRef;
@@ -467,7 +467,7 @@ struct BSLightingShaderMaterialEnvmap : BSLightingShaderMaterialBase {
     uint8_t maskControl, specControl;
 };
 struct BSLightingShaderMaterialSkinTint : BSLightingShaderMaterialBase {
-    ShaderVector tint;
+    NiColorA tint;
 };
 struct BSLightingShaderMaterialLandscape : BSLightingShaderMaterialBase {
     bool useScreenSpaceReflections[3];
@@ -532,7 +532,7 @@ public:
     BSNonReentrantSpinLock clearPassLock;
 };
 struct BSLightingShaderProperty : BSShaderProperty {
-    ShaderVector projectedUVParams, projectedUVColor;
+    NiColorA projectedUVParams, projectedUVColor;
     void *depthPasses[3], *depthPass, *forwardPass;
     NiColor *emitColor;
     const char *rootName;
@@ -826,7 +826,7 @@ extern BSFadeNode *BSFadeNode_spNullFadeNode;
 extern NiAVObject *BSShaderManager_spCamera;
 extern NiPointer<NiTexture> spBoneTintingMaskTexture, spBoneTintingScanTexture;
 extern NiTexture* BSGraphics_gState_pDefaultTextureDissolvePattern_m_pObject;
-extern ShaderVector BSShaderManager_actorVegetationCollisionsS[4], BSGrassShaderProperty_fGrassFadeParameters, NiColorA_BLACK;
+extern NiColorA BSShaderManager_actorVegetationCollisionsS[4], BSGrassShaderProperty_fGrassFadeParameters, NiColorA_BLACK;
 extern const NiPoint3 NiPoint3_UNIT_X; // UNIT_X
 extern const NiPoint3 NiPoint3_UNIT_Y; // UNIT_Y
 extern float BSShaderManager_St_fBoneTintingTiming, fCharGenBoneTintScanTime_uValue_str, fTessFactorMinDistanceScale_uValue_str, fTessFactorMaxDistanceScale_uValue_str, BSShaderManager_fWindAngle, BSShaderManager_St_fTimerValues_5;
@@ -910,7 +910,7 @@ inline void CopyRegisterConstants(unsigned* dest, const unsigned* source, unsign
     }
 }
 
-inline void Write4(float* out, const ShaderVector& value) {
+inline void Write4(float* out, const NiColorA& value) {
     out[0] = value.x;
     out[1] = value.y;
     out[2] = value.z;
@@ -1536,11 +1536,11 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
         BSLightingShaderMaterialBase* base = property->material;
         if (base->GetFeature() == 5) {
             BSLightingShaderMaterialSkinTint* material = static_cast<BSLightingShaderMaterialSkinTint*>(base);
-            const ShaderVector tint = {powf(material->tint.x, 2.2f), powf(material->tint.y, 2.2f),
+            const NiColorA tint = {powf(material->tint.x, 2.2f), powf(material->tint.y, 2.2f),
                                        powf(material->tint.z, 2.2f), material->tint.w};
-            *reinterpret_cast<ShaderVector*>(out) = tint;
+            *reinterpret_cast<NiColorA*>(out) = tint;
         } else {
-            *reinterpret_cast<ShaderVector*>(out) = NiColorA_BLACK;
+            *reinterpret_cast<NiColorA*>(out) = NiColorA_BLACK;
         }
     } else if (features & (1u << 26)) {
         *PS(pixel, 4) = property->material->lookupScale;

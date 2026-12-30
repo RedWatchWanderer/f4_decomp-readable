@@ -134,14 +134,14 @@ struct TlsBlock {
     Allocator* allocator;
 };
 
-struct Object {
+struct hknpRefMaterial {
     void* vtable;
     uint16_t unk08;
     uint16_t memSize;
     char pad0c[0x4];
 };
 
-Object* hknpRefMaterial_scalar_deleting_dtor(Object* self, int flags)
+hknpRefMaterial* hknpRefMaterial_scalar_deleting_dtor(hknpRefMaterial* self, int flags)
 {
     char* base = (char*)self;
     hkStringPtr_dtor(base + 0x10);

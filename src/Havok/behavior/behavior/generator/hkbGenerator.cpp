@@ -34,15 +34,15 @@ bool hkbGenerator::canRecycleOutput() const
 
 // @f4 0x1418a4e30
 namespace ns_hkbGenerator_updateSync {
-struct Object;
+struct hkbGenerator;
 struct Object2;
 struct Object3;
-struct Object4;
+struct hkbGeneratorSyncInfo;
 
-struct Object
+struct hkbGenerator
 {
     uint8_t pad0[0x78];
-    Object4* m78; // +0x78
+    hkbGeneratorSyncInfo* m_syncInfo; // +0x78
 };
 
 struct Object2
@@ -57,24 +57,24 @@ struct Object3
     virtual void* vf1(int);
 };
 
-struct Object4
+struct hkbGeneratorSyncInfo
 {
     uint8_t pad0[0x80];
     void* m80; // +0x80
-    int m88; // +0x88
-    unsigned char m8c; // +0x8c
+    int m_playbackSpeed; // +0x88
+    unsigned char m_numSyncPoints; // +0x8c
     uint8_t pad8d[0x13];
-    unsigned int ma0; // +0xa0
-    int ma4; // +0xa4
+    unsigned int m_activeInterval_m_fraction; // +0xa0
+    int m_nativePlaybackSpeed; // +0xa4
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
 void* hkbGeneratorSyncInfo_ctor(void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkbGenerator_updateSync(Object* apArg1)
+void* hkbGenerator_updateSync(hkbGenerator* apArg1)
 {
-    if (apArg1->m78 == 0)
+    if (apArg1->m_syncInfo == 0)
     {
         Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* result2 = result->m58->vf1(0xa8);
@@ -84,14 +84,14 @@ void* hkbGenerator_updateSync(Object* apArg1)
             void* result3 = hkbGeneratorSyncInfo_ctor(result2);
             value4 = result3;
         }
-        apArg1->m78 = (Object4*)value4;
+        apArg1->m_syncInfo = (hkbGeneratorSyncInfo*)value4;
     }
-    Object4* value5 = apArg1->m78;
-    apArg1->m78->m8c = 0;
+    hkbGeneratorSyncInfo* value5 = apArg1->m_syncInfo;
+    apArg1->m_syncInfo->m_numSyncPoints = 0;
     value5->m80 = 0;
-    value5->m88 = 0x3f800000;
-    value5->ma4 = 0x3f800000;
-    value5->ma0 = 0xbf800000;
+    value5->m_playbackSpeed = 0x3f800000;
+    value5->m_nativePlaybackSpeed = 0x3f800000;
+    value5->m_activeInterval_m_fraction = 0xbf800000;
     return value5;
 }
 }   // namespace ns_hkbGenerator_updateSync
@@ -116,15 +116,15 @@ public:
     unsigned m_boneMask[8], m_partitionMask[1];
     short m_numBones, m_numMaxPartitions;
 };
-class hkbSetup {
+class hkbCharacterSetup {
 public:
     char m_pad[0x20];
-    hkaSkeleton *m_skeleton;
+    hkaSkeleton *m_animationSkeleton;
 };
 class hkbCharacter {
 public:
     char m_pad[0x78];
-    hkbSetup *m_setup;
+    hkbCharacterSetup *m_setup;
 };
 class hkbContext {
 public:
@@ -152,7 +152,7 @@ void hkbGenerator::computePartitionInfo(const hkArray<hkbNodeChildInfo> &activeC
     } else {
         m_partitionInfo = activeChildren[0].m_nodeClone->m_partitionInfo;
     }
-    const hkaSkeleton *skeleton = context.m_character->m_setup->m_skeleton;
+    const hkaSkeleton *skeleton = context.m_character->m_setup->m_animationSkeleton;
     for (int i = 1; i < numChildren; ++i) {
         m_partitionInfo.mergePartitionInfos(*skeleton, activeChildren[i].m_nodeClone->m_partitionInfo);
     }
@@ -184,33 +184,33 @@ struct TlsBlock {
     Object* allocator;
 };
 
-struct Owner {
+struct hkbGenerator {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    void* buffer;
+    void* m_syncInfo;
 };
 
-void hkbGenerator_discardSyncInfo(Owner* owner)
+void hkbGenerator_discardSyncInfo(hkbGenerator* owner)
 {
-    void* buffer = owner->buffer;
+    void* buffer = owner->m_syncInfo;
     if (buffer) {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         tls->allocator->unk10(buffer, 0xa8);
     }
-    owner->buffer = 0;
+    owner->m_syncInfo = 0;
 }
 }   // namespace ns_hkbGenerator_discardSyncInfo
 

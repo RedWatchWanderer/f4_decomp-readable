@@ -326,7 +326,7 @@ struct BGSObjectInstance {
     TBO_InstanceData* instanceData;
 };
 
-class BSModelDB {
+class HandleListHead {
 public:
     struct HandleList;
 };
@@ -338,7 +338,7 @@ struct BIPOBJECT {
     TESModel* part;
     BGSTextureSet* skinTexture;
     NiAVObject* partClone;
-    BSModelDB::HandleList* handleList;
+    HandleListHead::HandleList* handleList;
     WeaponAnimationGraphManagerHolder* objectGraphManager;
     ModelReferenceEffect* hitEffect;
     bool skinned;
@@ -2769,14 +2769,14 @@ public:
   virtual void FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
 };
 
-struct CameraState {
+struct TESCameraState {
   char pad[0x20];
-  unsigned id;
+  unsigned uiID;
 };
 class PlayerCamera {
 public:
   char pad[0x28];
-  CameraState *currentState;
+  TESCameraState *currentState;
 };
 class TESPackage;
 class AIProcess {
@@ -2812,7 +2812,7 @@ inline void PlayerCharacter::UpdateFreeCamera(float afDelta,
   lastDropAngleMod = dropAngleMod = 0.0f;
   PlayerCamera_UpdateFreeCamera(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
   if (!abFreezeTime) {
-    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->currentState && BSTSingletonSDMBase_pinstanceS_PlayerCamera->currentState->id >= 8)
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->currentState && BSTSingletonSDMBase_pinstanceS_PlayerCamera->currentState->uiID >= 8)
       AIProcess_RandomlyPlaySpecialIdles(pCurrentProcess, this);
     if (pPlayer_2->pCurrentProcess->high)
       AIProcess_ClearCurrentPackage(pPlayer_2->pCurrentProcess, *pPlayer_2);
@@ -12565,13 +12565,13 @@ extern BSReadWriteLock SpellExpiredFeedback_RWLock;
 extern BSTSmallArrayHeapAllocator<32> SpellExpiredFeedback_DataA;
 extern BSTArrayBase SpellExpiredFeedback_DataA_iSize;
 
-struct SpellExpiredFeedback
+struct MagicItem
 {
     static void Request(MagicItem* apSpell);
 };
 
 // src: PC_PDB_2019 0x140ec8640
-void SpellExpiredFeedback::Request(MagicItem* apSpell)
+void MagicItem::Request(MagicItem* apSpell)
 {
     BSAutoWriteLock guard(&SpellExpiredFeedback_RWLock);
     if (apSpell) {
@@ -14186,29 +14186,29 @@ template void RefHandleTable::ForEachImpl<lambda_e15454ee7c98f4f52d50859e6b3f00c
 // @f4 0x140ed0870
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6dd04e6c {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -14216,8 +14216,8 @@ void TESContainer_ForEachContainerObject_lambda_1a84d0e7(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -14227,11 +14227,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_6dd04e6c(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_6dd04e6c(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -14247,29 +14247,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_6dd04e6c(Holder* holder, void* va
 // @f4 0x140ed0900
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_f1ce30c4 {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -14277,8 +14277,8 @@ void TESContainer_ForEachContainerObject_lambda_1027b657(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -14288,11 +14288,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_f1ce30c4(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_f1ce30c4(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -14308,29 +14308,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_f1ce30c4(Holder* holder, void* va
 // @f4 0x140ed0990
 namespace ns_TESObjectREFR_ForEachInventoryItem_StatInventoryVisitor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_StatInventoryVisitor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -14338,8 +14338,8 @@ void TESContainer_ForEachContainerObject_lambda_b3337e21(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -14349,11 +14349,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_StatInventoryVisitor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_StatInventoryVisitor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_StatInventoryVisitor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_StatInventoryVisitor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -14826,11 +14826,11 @@ public:
     virtual void Lookup(IndexedHandle& out);
 };
 
-class Owner
+class TESObjectREFR
 {
 public:
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -14851,7 +14851,7 @@ inline uint32_t GetIndex(const IndexedHandle& handle)
     return id;
 }
 
-bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_TESObjectREFR(Owner* owner, void* arg, uint32_t index)
+bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_TESObjectREFR(TESObjectREFR* owner, void* arg, uint32_t index)
 {
     IndexedHandle handle;
     owner->source.Lookup(handle);
@@ -14918,11 +14918,11 @@ public:
     virtual void Lookup(IndexedHandle& out);
 };
 
-class Owner
+class TESObjectREFR
 {
 public:
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -14943,7 +14943,7 @@ inline uint32_t GetIndex(const IndexedHandle& handle)
     return id;
 }
 
-bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_TESObjectREFR(Owner* owner, void* arg, uint32_t index)
+bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_TESObjectREFR(TESObjectREFR* owner, void* arg, uint32_t index)
 {
     IndexedHandle handle;
     owner->source.Lookup(handle);
@@ -14953,13 +14953,13 @@ bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEv
 
 // @f4 0x140ed42a0
 namespace ns_BSTScatterTableKernel_SetAt_TESFaction_CrimeGoldStruct_NoOpPreviousValueFunctor {
-struct ValT { uint32_t a, b, c, d; ValT(const ValT& o) : a(o.a), b(o.b), c(o.c), d(o.d) {} ValT& operator=(const ValT& o) { a=o.a; b=o.b; c=o.c; d=o.d; return *this; } };
+struct CrimeGoldStruct { uint32_t a, b, c, d; CrimeGoldStruct(const CrimeGoldStruct& o) : a(o.a), b(o.b), c(o.c), d(o.d) {} CrimeGoldStruct& operator=(const CrimeGoldStruct& o) { a=o.a; b=o.b; c=o.c; d=o.d; return *this; } };
 
 struct ScatterEntry {
     uint64_t key;
-    ValT value;
+    CrimeGoldStruct value;
     ScatterEntry* next;
-    ScatterEntry(const uint64_t& newKey, const ValT& newValue, ScatterEntry* nextEntry)
+    ScatterEntry(const uint64_t& newKey, const CrimeGoldStruct& newValue, ScatterEntry* nextEntry)
         : key(newKey), value(newValue), next(nextEntry) {}
 };
 
@@ -14973,11 +14973,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValT* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const CrimeGoldStruct* value);
 };
 
 // src: PC_PDB_2019 0x140ed42a0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValT* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const CrimeGoldStruct* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
@@ -15023,14 +15023,14 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
 
 // @f4 0x140ed4470
 namespace ns_BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviousValueFunctor {
-struct ScatterValue
+struct FriendshipFactionsStruct
 {
     uint16_t first;
     uint16_t second;
     uint16_t third;
     uint16_t fourth;
 
-    ScatterValue(const ScatterValue& other)
+    FriendshipFactionsStruct(const FriendshipFactionsStruct& other)
         : first(other.first), second(other.second), third(other.third), fourth(other.fourth)
     {
     }
@@ -15039,10 +15039,10 @@ struct ScatterValue
 struct ScatterEntry
 {
     uint64_t key;
-    ScatterValue value;
+    FriendshipFactionsStruct value;
     ScatterEntry* next;
 
-    ScatterEntry(uint64_t entryKey, const ScatterValue& entryValue, ScatterEntry* entryNext)
+    ScatterEntry(uint64_t entryKey, const FriendshipFactionsStruct& entryValue, ScatterEntry* entryNext)
         : key(entryKey), value(entryValue), next(entryNext)
     {
     }
@@ -15061,7 +15061,7 @@ ScatterEntry* BSTScatterTableKernel_GetNewEntry_FriendshipFactionsStruct(Scatter
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviousValueFunctor(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const uint64_t* key,
-                   const ScatterValue* value)
+                   const FriendshipFactionsStruct* value)
 {
     bool inserted = false;
     if (entries)
@@ -15119,13 +15119,13 @@ bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviou
 
 // @f4 0x140ed4630
 namespace ns_BSTScatterTableKernel_SetAt_TESFaction_StolenItemValueStruct_NoOpPreviousValueFunctor {
-struct ValT { uint32_t a; uint32_t b; ValT(const ValT& o) : a(o.a), b(o.b) {} };
+struct StolenItemValueStruct { uint32_t a; uint32_t b; StolenItemValueStruct(const StolenItemValueStruct& o) : a(o.a), b(o.b) {} };
 
 struct ScatterEntry {
     uint64_t key;
-    ValT value;
+    StolenItemValueStruct value;
     ScatterEntry* next;
-    ScatterEntry(const uint64_t& newKey, const ValT& newValue, ScatterEntry* nextEntry)
+    ScatterEntry(const uint64_t& newKey, const StolenItemValueStruct& newValue, ScatterEntry* nextEntry)
         : key(newKey), value(newValue), next(nextEntry) {}
 };
 
@@ -15139,11 +15139,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValT* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const StolenItemValueStruct* value);
 };
 
 // src: PC_PDB_2019 0x140ed4630
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const ValT* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const StolenItemValueStruct* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];

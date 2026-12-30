@@ -397,21 +397,21 @@ int RayNode::NiOBBNode_FindIntersections(void* self, void* origin, void* dir, vo
 // @f4 0x141c03da0
 namespace ns_NiOBBNode_CreateRecursive {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
-struct Vector{float x,y,z;};struct Leaf_NiOBBLeaf_ctor;
-struct Node_NiOBBNode_ctor{
-void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;Node_NiOBBNode_ctor* left;Node_NiOBBNode_ctor* right;void* field98;
-Node_NiOBBNode_ctor() throw();static void* operator new(size_t size) throw(){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.Allocate(size,0,false);}
-void NiOBBNode_ComputeOBB(void*,const unsigned short*,const Vector*,float*,Vector*,int,int,int*);
-void NiOBBNode_DivideTriangles(Vector*,int,int,int*,int*,int*,int*);
-void NiOBBNode_CreateRecursive(void*,const unsigned short*,const Vector*,const Vector*,float*,Vector*,int,int,int*,int*,int);
+struct NiPoint3{float x,y,z;};struct Leaf_NiOBBLeaf_ctor;
+struct NiOBBNode{
+void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;NiOBBNode* left;NiOBBNode* right;void* field98;
+NiOBBNode() throw();static void* operator new(size_t size) throw(){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.Allocate(size,0,false);}
+void NiOBBNode_ComputeOBB(void*,const unsigned short*,const NiPoint3*,float*,NiPoint3*,int,int,int*);
+void NiOBBNode_DivideTriangles(NiPoint3*,int,int,int*,int*,int*,int*);
+void NiOBBNode_CreateRecursive(void*,const unsigned short*,const NiPoint3*,const NiPoint3*,float*,NiPoint3*,int,int,int*,int*,int);
 };
-struct Leaf_NiOBBLeaf_ctor:Node_NiOBBNode_ctor{void* fielda0;void* fielda8;void* fieldb0;Leaf_NiOBBLeaf_ctor(void*,const unsigned short*,const Vector*,const Vector*,unsigned short) throw();};
-void Node_NiOBBNode_ctor::NiOBBNode_CreateRecursive(void* context,const unsigned short* indices,const Vector* vertices,const Vector* extra,float* bounds,Vector* centers,int start,int end,int* scratch,int* order,int minimum){
+struct Leaf_NiOBBLeaf_ctor:NiOBBNode{void* fielda0;void* fielda8;void* fieldb0;Leaf_NiOBBLeaf_ctor(void*,const unsigned short*,const NiPoint3*,const NiPoint3*,unsigned short) throw();};
+void NiOBBNode::NiOBBNode_CreateRecursive(void* context,const unsigned short* indices,const NiPoint3* vertices,const NiPoint3* extra,float* bounds,NiPoint3* centers,int start,int end,int* scratch,int* order,int minimum){
 NiOBBNode_ComputeOBB(context,indices,vertices,bounds,centers,start,end,scratch);
 if(end-start<minimum){left=0;right=0;return;}
 int split,next;{int middle=0,rightStart=0;NiOBBNode_DivideTriangles(centers,start,end,scratch,&middle,&rightStart,order);split=middle;next=rightStart;}
-if(start<split){Node_NiOBBNode_ctor* child=new Node_NiOBBNode_ctor;left=child;child->NiOBBNode_CreateRecursive(context,indices,vertices,extra,bounds,centers,start,split,order,scratch,minimum);}else if(start==split){left=new Leaf_NiOBBLeaf_ctor(context,indices,vertices,extra,(unsigned short)order[start]);}
-if(next<end){Node_NiOBBNode_ctor* child=new Node_NiOBBNode_ctor;right=child;child->NiOBBNode_CreateRecursive(context,indices,vertices,extra,bounds,centers,next,end,order,scratch,minimum);}else if(next==end){right=new Leaf_NiOBBLeaf_ctor(context,indices,vertices,extra,(unsigned short)order[end]);}
+if(start<split){NiOBBNode* child=new NiOBBNode;left=child;child->NiOBBNode_CreateRecursive(context,indices,vertices,extra,bounds,centers,start,split,order,scratch,minimum);}else if(start==split){left=new Leaf_NiOBBLeaf_ctor(context,indices,vertices,extra,(unsigned short)order[start]);}
+if(next<end){NiOBBNode* child=new NiOBBNode;right=child;child->NiOBBNode_CreateRecursive(context,indices,vertices,extra,bounds,centers,next,end,order,scratch,minimum);}else if(next==end){right=new Leaf_NiOBBLeaf_ctor(context,indices,vertices,extra,(unsigned short)order[end]);}
 }
 }   // namespace ns_NiOBBNode_CreateRecursive
 
@@ -528,8 +528,8 @@ NiMatrix3 NiOBBNode::ComputeCovarianceAndMean(
 
 // @f4 0x141c04ee0
 namespace ns_NiOBBNode_CollisionCallback {
-struct ContactEvent;
-typedef uint32_t (*ContactCallback)(ContactEvent* event);
+struct Intersect;
+typedef uint32_t (*ContactCallback)(Intersect* event);
 
 struct ContactData
 {
@@ -541,7 +541,7 @@ struct ContactData
     }
 };
 
-struct ContactObject
+struct NiAVObject
 {
     ContactData* Data() const
     {
@@ -551,13 +551,13 @@ struct ContactObject
     }
 };
 
-struct ContactPoint
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 
-    void CopyFrom(const ContactPoint& other)
+    void CopyFrom(const NiPoint3& other)
     {
         x = other.x;
         y = other.y;
@@ -565,19 +565,19 @@ struct ContactPoint
     }
 };
 
-struct ContactEvent
+struct Intersect
 {
-    ContactObject* first;
-    ContactObject* second;
-    ContactObject* firstFallback;
-    ContactObject* secondFallback;
+    NiAVObject* pkRoot0;
+    NiAVObject* pkRoot1;
+    NiAVObject* pkObj0;
+    NiAVObject* pkObj1;
     void* firstShape;
     void* secondShape;
-    ContactPoint firstPoint;
-    ContactPoint secondPoint;
+    NiPoint3 kNormal0;
+    NiPoint3 kNormal1;
 };
 
-inline ContactData* FindData(ContactObject* object, ContactObject* const& fallback)
+inline ContactData* FindData(NiAVObject* object, NiAVObject* const& fallback)
 {
     ContactData* data = object->Data();
     if (!data)
@@ -585,13 +585,13 @@ inline ContactData* FindData(ContactObject* object, ContactObject* const& fallba
     return data;
 }
 
-uint32_t NiOBBNode_CollisionCallback(void* dispatcher, ContactEvent& event)
+uint32_t NiOBBNode_CollisionCallback(void* dispatcher, Intersect& event)
 {
     uint32_t firstResult = 0;
     uint32_t secondResult = 0;
-    if (event.first)
+    if (event.pkRoot0)
     {
-        ContactData* data = FindData(event.first, event.firstFallback);
+        ContactData* data = FindData(event.pkRoot0, event.pkObj0);
         if (data)
         {
             ContactCallback callback = data->Callback();
@@ -600,23 +600,23 @@ uint32_t NiOBBNode_CollisionCallback(void* dispatcher, ContactEvent& event)
         }
     }
 
-    ContactObject* second = event.second;
+    NiAVObject* second = event.pkRoot1;
     if (second)
     {
-        ContactData* data = FindData(second, event.secondFallback);
+        ContactData* data = FindData(second, event.pkObj1);
         if (data)
         {
             ContactCallback callback = data->Callback();
             if (callback)
             {
-                ContactObject* first = event.first;
-                event.first = second;
-                event.second = first;
+                NiAVObject* first = event.pkRoot0;
+                event.pkRoot0 = second;
+                event.pkRoot1 = first;
 
-                ContactPoint point;
-                point.CopyFrom(event.firstPoint);
-                event.firstPoint.CopyFrom(event.secondPoint);
-                event.secondPoint.CopyFrom(point);
+                NiPoint3 point;
+                point.CopyFrom(event.kNormal0);
+                event.kNormal0.CopyFrom(event.kNormal1);
+                event.kNormal1.CopyFrom(point);
                 secondResult = callback(&event);
             }
         }
@@ -793,9 +793,9 @@ void NiOBBox_SetRoot(void* self, void* pRoot, void* a3, void* a4)
 
 // @f4 0x141c05420
 namespace ns_NiOBBNode_TransformBox {
-struct Object;
+struct NiOBBNode;
 
-struct Object
+struct NiOBBNode
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -803,7 +803,7 @@ struct Object
 
 void NiOBBox_Transform(void*);
 
-void NiOBBNode_TransformBox(Object* apArg1)
+void NiOBBNode_TransformBox(NiOBBNode* apArg1)
 {
     NiOBBox_Transform(&apArg1->m8);
 }

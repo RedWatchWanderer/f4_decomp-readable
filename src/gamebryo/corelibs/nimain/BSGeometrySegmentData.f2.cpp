@@ -20,13 +20,13 @@ struct BSGeometrySegmentSharedData {
     float* pfCutOffsets;           // +0x20
     volatile long refCount;
 };
-struct BSGeometrySegment { unsigned int a0; unsigned int a1; unsigned int a2; unsigned int uiNumSubSegments; unsigned int a4; };
+struct Segment { unsigned int a0; unsigned int a1; unsigned int a2; unsigned int uiNumSubSegments; unsigned int a4; };
 class BSGeometrySegmentData {
 public:
     virtual ~BSGeometrySegmentData();
     char pad[8];
     BSGeometrySegmentSharedData* spSharedData; // +0x10
-    BSGeometrySegment* pSegments;              // +0x18
+    Segment* pSegments;              // +0x18
     void* pSegmentDrawData;                    // +0x20
     unsigned int uiNumDraws;                   // +0x28
     unsigned int uiNumSegments;                // +0x2c

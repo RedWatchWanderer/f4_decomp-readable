@@ -12,13 +12,13 @@ void NiParticleSDM_Shutdown();
 void NiStaticDataManager_AddLibrary(void (*initialize)(), void (*shutdown)());
 
 // One of the objects that share a reference count over a subsystem's start-up and shut-down routines.
-struct SubsystemUser
+struct NiParticleSDM
 {
-    SubsystemUser* NiParticleSDM_ctor();
+    NiParticleSDM* NiParticleSDM_ctor();
 };
 
 // Registers the subsystem's routines for the first user only.
-SubsystemUser* SubsystemUser::NiParticleSDM_ctor()
+NiParticleSDM* NiParticleSDM::NiParticleSDM_ctor()
 {
     if (siCounter_NiParticleSDM++ == 0)
         NiStaticDataManager_AddLibrary(NiParticleSDM_Init, NiParticleSDM_Shutdown);

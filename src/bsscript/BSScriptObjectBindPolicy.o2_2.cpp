@@ -697,25 +697,25 @@ void* BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_PageEndT(void* r
 
 // @f4 0x1426eaa70
 namespace ns_BSScript_ScriptIsDeletedFunctor_QDeleted {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+struct ScriptIsDeletedFunctor {
+    uint64_t sScriptName;
+    uint8_t bDeleted;
 };
 
-unsigned int BSScript_ScriptIsDeletedFunctor_QDeleted(UnkObject* self) {
-    return self->unk08;
+unsigned int BSScript_ScriptIsDeletedFunctor_QDeleted(ScriptIsDeletedFunctor* self) {
+    return self->bDeleted;
 }
 }   // namespace ns_BSScript_ScriptIsDeletedFunctor_QDeleted
 
 // @f4 0x1426eaa80
 namespace ns_BSScript_BoundScript_QDiffType {
-struct Object {
+struct BoundScript {
     char pad00[0x10];
     int32_t mode : 3;  // 10
 };
 
 // Returns the signed 3-bit field at +0x10.
-int32_t BSScript_BoundScript_QDiffType(Object* object)
+int32_t BSScript_BoundScript_QDiffType(BoundScript* object)
 {
     return object->mode;
 }
@@ -738,26 +738,26 @@ bool NiAVObject::BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_QEmpt
 
 // @f4 0x1426eaaa0
 namespace ns_BSScript_ObjBindPolicyInternal_FindBoundObjectOnChildFunctor_QFound {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+struct FindBoundObjectOnChildFunctor {
+    uint64_t kFunctor;
+    uint8_t bFound;
 };
 
-unsigned int BSScript_ObjBindPolicyInternal_FindBoundObjectOnChildFunctor_QFound(UnkObject* self) {
-    return self->unk08;
+unsigned int BSScript_ObjBindPolicyInternal_FindBoundObjectOnChildFunctor_QFound(FindBoundObjectOnChildFunctor* self) {
+    return self->bFound;
 }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_FindBoundObjectOnChildFunctor_QFound
 
 // @f4 0x1426eaab0
 namespace ns_BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_QFound {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+struct FindBoundObjectOnParentFunctor {
+    uint64_t rChildScripts;
+    uint64_t kFunctor;
+    uint8_t bFound;
 };
 
-unsigned int BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_QFound(UnkObject* self) {
-    return self->unk10;
+unsigned int BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_QFound(FindBoundObjectOnParentFunctor* self) {
+    return self->bFound;
 }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_QFound
 
@@ -858,23 +858,23 @@ int BSTSmallSharedArray_QSize(Owner* self) { return self->value; }
 // @f4 0x1426eab70
 namespace ns_BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_QSize {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
-    int value;
+struct CalculateAttachmentSizeFunctor {
+    int uiSize;
 };
 
 // Returns the object's value field.
-int BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_QSize(Owner* self) { return self->value; }
+int BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_QSize(CalculateAttachmentSizeFunctor* self) { return self->uiSize; }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_QSize
 
 // @f4 0x1426eab80
 namespace ns_BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_QSize {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
-    int value;
+struct CalculatePropertySizeFunctor {
+    int uiSize;
 };
 
 // Returns the object's value field.
-int BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_QSize(Owner* self) { return self->value; }
+int BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_QSize(CalculatePropertySizeFunctor* self) { return self->uiSize; }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_QSize
 
 // @f4 0x1426eab90
@@ -913,14 +913,14 @@ uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
 
 // @f4 0x1426eabc0
 namespace ns_BSScript_ObjBindPolicyInternal_WritePropertyFunctor_QSuccess {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+struct WritePropertyFunctor {
+    uint64_t rStorage;
+    uint64_t HandleReaderWriter;
+    uint8_t bSuccess;
 };
 
-unsigned int BSScript_ObjBindPolicyInternal_WritePropertyFunctor_QSuccess(UnkObject* self) {
-    return self->unk10;
+unsigned int BSScript_ObjBindPolicyInternal_WritePropertyFunctor_QSuccess(WritePropertyFunctor* self) {
+    return self->bSuccess;
 }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_WritePropertyFunctor_QSuccess
 

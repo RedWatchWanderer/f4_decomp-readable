@@ -18,7 +18,7 @@ struct ChildHolder {
 
 // A polymorphic element; slot 4 (offset 0x20) returns its child holder.
 // src: reasoned name
-struct Element {
+struct NiAVObject {
     virtual void Unused00();
     virtual void Unused01();
     virtual void Unused02();
@@ -28,10 +28,10 @@ struct Element {
 
 // The owner keeps an array of elements at +0x50 with a word count at +0x58.
 // src: reasoned name
-struct ElementOwner {
+struct BSTransCon {
     char pad00[0x50];
-    Element** elements;  // +0x50
-    uint16_t count;      // +0x58
+    NiAVObject** m_ppkTargets;  // +0x50
+    uint16_t m_usNumInterps;      // +0x58
 };
 
 // The reserved "no slot" index compared against the found index.
@@ -40,18 +40,18 @@ extern "C" uint16_t NiInterpController_INVALID_INDEX;
 
 // Removes the element from the owner's array and walks its children the same
 // way.  src: reasoned name
-extern "C" void BSTransCon_RemoveControlledItems(ElementOwner* self, Element* element)
+extern "C" void BSTransCon_RemoveControlledItems(BSTransCon* self, NiAVObject* element)
 {
     if (element == NULL)
         return;
 
-    uint16_t count = self->count;
-    for (uint16_t i = 0; i < count; ++i)
+    uint16_t m_usNumInterps = self->m_usNumInterps;
+    for (uint16_t i = 0; i < m_usNumInterps; ++i)
     {
-        if (self->elements[i] == element)
+        if (self->m_ppkTargets[i] == element)
         {
             if (i != NiInterpController_INVALID_INDEX)
-                self->elements[i] = NULL;
+                self->m_ppkTargets[i] = NULL;
             break;
         }
     }
@@ -60,7 +60,7 @@ extern "C" void BSTransCon_RemoveControlledItems(ElementOwner* self, Element* el
     if (holder != NULL)
     {
         for (uint32_t j = 0; j < holder->count; ++j)
-            BSTransCon_RemoveControlledItems(self, static_cast<Element*>(holder->children[j]));
+            BSTransCon_RemoveControlledItems(self, static_cast<NiAVObject*>(holder->children[j]));
     }
 }
 }   // namespace ns_BSTransCon_RemoveControlledItems

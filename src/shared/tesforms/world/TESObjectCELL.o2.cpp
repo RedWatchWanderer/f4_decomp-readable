@@ -155,23 +155,23 @@ int32_t NiNode::ForEachChild(const RunAnimationsParams* const& arpParams)
 namespace ns_NiNode_ForEachChild_CELLJobs_TransUpdateFunctor {
 uint32_t CELLJobs_TransUpdateFunctor_operator_call(void* context, void* entry);
 
-struct EntryContainer
+struct NiNode
 {
     uint8_t unk000[0x128];
-    void** entries;
+    void** m_kChildren_m_pBase;
     uint8_t unk130[0x2];
-    uint16_t entryCount;
+    uint16_t m_kChildren_m_usSize;
 };
 
-uint32_t NiNode_ForEachChild_CELLJobs_TransUpdateFunctor(EntryContainer* container, void* context)
+uint32_t NiNode_ForEachChild_CELLJobs_TransUpdateFunctor(NiNode* container, void* context)
 {
     uint32_t index = 0;
     uint32_t result = 1;
     do
     {
-        if (index >= container->entryCount)
+        if (index >= container->m_kChildren_m_usSize)
             break;
-        void* entry = container->entries[index];
+        void* entry = container->m_kChildren_m_pBase[index];
         if (entry != 0)
             result = CELLJobs_TransUpdateFunctor_operator_call(context, entry);
         ++index;
@@ -267,7 +267,7 @@ struct ObjectDataOut
 };
 
 // The collected geometry map: a B-tree from form ID to collected object data.
-struct CollectedGeomEntry
+struct CollectedObjectEntry
 {
     unsigned int uiKey;
     CollectedObjectData* pValue;
@@ -275,7 +275,7 @@ struct CollectedGeomEntry
 
 struct CollectedGeomNode
 {
-    CollectedGeomEntry Entries[10];
+    CollectedObjectEntry Entries[10];
     CollectedGeomNode* pChildren[11];
     unsigned int uiUsedEntries;
 };
@@ -1086,7 +1086,7 @@ class LocalGridCellArray;
 BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_lambda_9d229b4f(LocalGridCellArray* apGrid, const LoadedCellLambda& arFunc);   // GridCellArray::ForEachAttachedCell
 BSContainer::ForEachResult TESObjectCELL_lambda_9d229b4f_operator_call(const LoadedCellLambda& arFunc, TESObjectCELL* apCell);   // lambda operator()
 
-class LocalTES
+class TES
 {
 public:
     BSContainer::ForEachResult TES_ForEachLoadedCell_lambda_9d229b4f(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const;
@@ -1097,11 +1097,11 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern LocalTES* tes_2;
-TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);   // TES::GetSkyCell
+extern TES* tes_2;
+TESObjectCELL* TES_GetSkyCell(const TES* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
-BSContainer::ForEachResult LocalTES::TES_ForEachLoadedCell_lambda_9d229b4f(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
+BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_9d229b4f(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
     TESObjectCELL* cell = tes_2->pInteriorCell;
@@ -1126,7 +1126,7 @@ namespace ns_TESObjectCELL_ForEachReference_BuildTeleportDoorsA {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 int BuildTeleportDoorsA_operator_call(void* context, void* entry);
 
-struct EntryOwner {
+struct TESObjectCELL {
     uint8_t field_00[0x70];
     BSTArrayHeapAllocator entries;
     BSTArrayBase entryCount;
@@ -1134,7 +1134,7 @@ struct EntryOwner {
     BSSpinLock lock;
 };
 
-int TESObjectCELL_ForEachReference_BuildTeleportDoorsA(EntryOwner* owner, void* context)
+int TESObjectCELL_ForEachReference_BuildTeleportDoorsA(TESObjectCELL* owner, void* context)
 {
     BSSpinLock* lock = &owner->lock;
     BSSpinLock_Lock(lock, NULL);
@@ -1174,9 +1174,9 @@ enum VisitResult
     Continue = 1
 };
 
-struct SpinLock
+struct BSSpinLock
 {
-    uint32_t owner;
+    uint32_t OwningThread;
     volatile long depth;
 
     void Release()
@@ -1185,7 +1185,7 @@ struct SpinLock
         const long remaining = previousDepth - 1;
         if (remaining == 0)
         {
-            owner = remaining;
+            OwningThread = remaining;
             _mm_mfence();
             _InterlockedCompareExchange(&depth, remaining, previousDepth);
         }
@@ -1196,7 +1196,7 @@ struct SpinLock
     }
 };
 
-void BSSpinLock_Lock(SpinLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 VisitResult PickRandomTeleportDoorInSpaceFunctor_operator_call(ReferenceVisitor* visitor, const ReferenceHandle& handle);
 
 struct ReferenceArray
@@ -1209,18 +1209,18 @@ struct ReferenceArray
     const ReferenceHandle& At(uint32_t index) const { return entries[index]; }
 };
 
-struct ReferenceCollection
+struct TESObjectCELL
 {
     uint8_t collectionHeader[0x70];
-    ReferenceArray references;
+    ReferenceArray ReferencesA;
     uint8_t collectionMetadata[0x38];
-    SpinLock lock;
+    BSSpinLock kSpinLock;
 };
 
 struct ReferenceLockScope
 {
-    SpinLock* lock;
-    void Enter(SpinLock* target)
+    BSSpinLock* lock;
+    void Enter(BSSpinLock* target)
     {
         lock = target;
         BSSpinLock_Lock(lock, 0);
@@ -1233,13 +1233,13 @@ struct ReferenceLockScope
     }
 };
 
-VisitResult TESObjectCELL_ForEachReference_PickRandomTeleportDoorInSpaceFunctor(ReferenceCollection* collection, ReferenceVisitor* visitor)
+VisitResult TESObjectCELL_ForEachReference_PickRandomTeleportDoorInSpaceFunctor(TESObjectCELL* collection, ReferenceVisitor* visitor)
 {
     ReferenceLockScope scope;
-    scope.Enter(&collection->lock);
+    scope.Enter(&collection->kSpinLock);
     VisitResult result = Continue;
-    for (int32_t index = collection->references.count - 1; index >= 0 && result == Continue; --index)
-        result = PickRandomTeleportDoorInSpaceFunctor_operator_call(visitor, collection->references.At(index));
+    for (int32_t index = collection->ReferencesA.count - 1; index >= 0 && result == Continue; --index)
+        result = PickRandomTeleportDoorInSpaceFunctor_operator_call(visitor, collection->ReferencesA.At(index));
     scope.Leave();
     return result;
 }
@@ -1250,7 +1250,7 @@ namespace ns_TESObjectCELL_ForEachReference_TestRefs {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 int TestRefs_operator_call(void* context, void* entry);
 
-struct EntryOwner {
+struct TESObjectCELL {
     uint8_t field_00[0x70];
     BSTArrayHeapAllocator entries;
     BSTArrayBase entryCount;
@@ -1258,7 +1258,7 @@ struct EntryOwner {
     BSSpinLock lock;
 };
 
-int TESObjectCELL_ForEachReference_TestRefs(EntryOwner* owner, void* context)
+int TESObjectCELL_ForEachReference_TestRefs(TESObjectCELL* owner, void* context)
 {
     BSSpinLock* lock = &owner->lock;
     BSSpinLock_Lock(lock, NULL);
@@ -1353,15 +1353,15 @@ bool BSTScatterTableKernel_GetAt_TESObjectCELL(HashMapCtl* map, BucketNode** tab
 
 // @f4 0x1403d0400
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGeometry_NiPointer_TESObjectCELL {
-struct Reference;
+struct BSFadeNode;
 
 struct ReferenceVtable
 {
-    void (*destroy)(Reference* reference);
-    void (*deleteThis)(Reference* reference);
+    void (*destroy)(BSFadeNode* reference);
+    void (*deleteThis)(BSFadeNode* reference);
 };
 
-struct Reference
+struct BSFadeNode
 {
     const ReferenceVtable* vtable;
     volatile long refCount;
@@ -1369,11 +1369,11 @@ struct Reference
 
 struct ReferencePtr
 {
-    Reference* value;
+    BSFadeNode* value;
 
-    void Assign(Reference* next)
+    void Assign(BSFadeNode* next)
     {
-        Reference* previous = value;
+        BSFadeNode* previous = value;
         if (previous != next)
         {
             if (next)
@@ -1437,17 +1437,17 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGeometry_NiPointer_TESO
 
 // @f4 0x1403d04a0
 namespace ns_BSTScatterTableKernel_GetAt_TESObjectCELL_2 {
-struct Object {
+struct BSMultiBoundNode {
     virtual void unk00();
     virtual void unk08();
 
-    uint32_t field08;
+    uint32_t m_uiRefCount;
 };
 
 struct HashEntry {
     uint32_t key;
     uint32_t unk04;
-    Object* value;
+    BSMultiBoundNode* value;
     HashEntry* next;
 };
 
@@ -1460,7 +1460,7 @@ struct HashTable {
     HashEntry* buckets;
 };
 
-bool BSTScatterTableKernel_GetAt_TESObjectCELL_2(HashTable* table, HashEntry* buckets, uint32_t hash, const uint32_t* key, Object** out)
+bool BSTScatterTableKernel_GetAt_TESObjectCELL_2(HashTable* table, HashEntry* buckets, uint32_t hash, const uint32_t* key, BSMultiBoundNode** out)
 {
     HashEntry* found = 0;
     if (buckets) {
@@ -1480,13 +1480,13 @@ bool BSTScatterTableKernel_GetAt_TESObjectCELL_2(HashTable* table, HashEntry* bu
 
     bool result = found != 0;
     if (result) {
-        Object* incoming = found->value;
-        Object* current = *out;
+        BSMultiBoundNode* incoming = found->value;
+        BSMultiBoundNode* current = *out;
         if (current != incoming) {
             if (incoming)
-                _InterlockedIncrement((long*)&incoming->field08);
+                _InterlockedIncrement((long*)&incoming->m_uiRefCount);
             *out = incoming;
-            if (current && _InterlockedDecrement((long*)&current->field08) == 0)
+            if (current && _InterlockedDecrement((long*)&current->m_uiRefCount) == 0)
                 current->unk08();
         }
     }
@@ -1497,17 +1497,17 @@ bool BSTScatterTableKernel_GetAt_TESObjectCELL_2(HashTable* table, HashEntry* bu
 
 // @f4 0x1403d0540
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiNode_TESObjectCELL {
-struct Object {
+struct NiNode {
     virtual void unk00();
     virtual void unk08();
 
-    uint32_t field08;
+    uint32_t m_uiRefCount;
 };
 
 struct HashEntry {
     uint32_t key;
     uint32_t unk04;
-    Object* value;
+    NiNode* value;
     HashEntry* next;
 };
 
@@ -1520,7 +1520,7 @@ struct HashTable {
     HashEntry* buckets;
 };
 
-bool BSTScatterTableKernel_GetAt_NiPointer_NiNode(HashTable* table, HashEntry* buckets, uint32_t hash, const uint32_t* key, Object** out)
+bool BSTScatterTableKernel_GetAt_NiPointer_NiNode(HashTable* table, HashEntry* buckets, uint32_t hash, const uint32_t* key, NiNode** out)
 {
     HashEntry* found = 0;
     if (buckets) {
@@ -1540,13 +1540,13 @@ bool BSTScatterTableKernel_GetAt_NiPointer_NiNode(HashTable* table, HashEntry* b
 
     bool result = found != 0;
     if (result) {
-        Object* incoming = found->value;
-        Object* current = *out;
+        NiNode* incoming = found->value;
+        NiNode* current = *out;
         if (current != incoming) {
             if (incoming)
-                _InterlockedIncrement((long*)&incoming->field08);
+                _InterlockedIncrement((long*)&incoming->m_uiRefCount);
             *out = incoming;
-            if (current && _InterlockedDecrement((long*)&current->field08) == 0)
+            if (current && _InterlockedDecrement((long*)&current->m_uiRefCount) == 0)
                 current->unk08();
         }
     }
@@ -2505,15 +2505,15 @@ inline MemoryManager* GetMemoryManager() {
     return &MemoryManager_Instance_cbuffer;
 }
 
-class TableValue {
+class BGSWaterUpdateI {
 public:
-    virtual ~TableValue();
+    virtual ~BGSWaterUpdateI();
 
     volatile long refCount;
 };
 
 struct TableEntry {
-    TableValue* value;
+    BGSWaterUpdateI* value;
     TableEntry* next;
 };
 
@@ -2540,7 +2540,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_BGSWaterCollisionManager(EntryC
             --remaining;
             if (entry->next) {
                 callback(entry, entry);
-                TableValue* value = entry->value;
+                BGSWaterUpdateI* value = entry->value;
                 entry->next = 0;
                 if (value && _InterlockedDecrement(&value->refCount) == 0) {
                     delete value;
@@ -2882,12 +2882,12 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiKey, unsigned int auiSeed);
 }
 
-struct WaterUpdate {
+struct BGSWaterUpdateI {
     void* vftable;
     volatile long refCount;
 };
 struct WaterUpdatePtr {
-    WaterUpdate* pPtr;
+    BGSWaterUpdateI* pPtr;
     WaterUpdatePtr(const WaterUpdatePtr& arOther) : pPtr(arOther.pPtr) {
         if (arOther.pPtr)
             _InterlockedIncrement(&arOther.pPtr->refCount);
@@ -3084,7 +3084,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -3099,7 +3099,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -3108,7 +3108,7 @@ struct Node {
 int TESObjectCELL_lambda_27a7d64a_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_27a7d64a(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_27a7d64a(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -3119,7 +3119,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_27a7d64a(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_27a7d64a(child, visitor);
             }
         }
@@ -3134,7 +3134,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -3149,7 +3149,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -3158,7 +3158,7 @@ struct Node {
 int TESObjectCELL_lambda_9ff6a16c_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_9ff6a16c(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_9ff6a16c(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -3169,7 +3169,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_9ff6a16c(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_9ff6a16c(child, visitor);
             }
         }
@@ -3180,46 +3180,46 @@ int BSVisit_TraverseScenegraphGeometries_lambda_9ff6a16c(Object* object, void* v
 
 // @f4 0x1403d1fe0
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c {
-struct Node;
+struct NiAVObject;
 struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    NiAVObject* (*getOwner)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*queryChild)(NiAVObject* self);
 };
 
-struct Node {
+struct NiAVObject {
     NodeVtable* vtable;
     char pad_08[0xf8];
-    Node* child;
+    NiAVObject* m_spCollisionObject;
     char pad_108[0x20];
-    Node** items;
+    NiAVObject** items;
     char pad_130[2];
     unsigned short itemCount;
 };
 
-int TESObjectCELL_lambda_5939b18c_operator_call(Context* context, Node* node);
+int TESObjectCELL_lambda_5939b18c_operator_call(Context* context, NiAVObject* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c(NiAVObject* node, Context* context)
 {
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        Node* child = node->child;
+        NiAVObject* child = node->m_spCollisionObject;
         if (child && child->vtable->queryChild(child)) {
             result = TESObjectCELL_lambda_5939b18c_operator_call(context, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            NiAVObject* owner = node->vtable->getOwner(node);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                    NiAVObject* item = owner->items[index];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c(item, context);
                 }
             }
@@ -3262,7 +3262,7 @@ struct NextObj {
     virtual void* v25();
 };
 
-struct Object {
+struct NiAVObject {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -3274,7 +3274,7 @@ struct Object {
 
 int bhkNPCollisionObject_SetVelocity(void* a, void* b, void* c);
 
-int Object::BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* apAVObject)
+int NiAVObject::BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* apAVObject)
 {
     uint32_t i = 0;
     int result = 0;
@@ -3293,7 +3293,7 @@ int Object::BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* apAVObje
                     if (result == 1) {
                         break;
                     }
-                    Object* child = *(Object**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
+                    NiAVObject* child = *(NiAVObject**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
                     result = child->BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(apAVObject);
                     ++i;
                 } while (i < count);
@@ -3388,46 +3388,46 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_82343323(Node* node, SearchData
 
 // @f4 0x1403d2250
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_afb79482 {
-struct Node;
+struct NiAVObject;
 struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    NiAVObject* (*getOwner)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*queryChild)(NiAVObject* self);
 };
 
-struct Node {
+struct NiAVObject {
     NodeVtable* vtable;
     char pad_08[0xf8];
-    Node* child;
+    NiAVObject* m_spCollisionObject;
     char pad_108[0x20];
-    Node** items;
+    NiAVObject** items;
     char pad_130[2];
     unsigned short itemCount;
 };
 
-int TESObjectCELL_lambda_afb79482_operator_call(Context* context, Node* node);
+int TESObjectCELL_lambda_afb79482_operator_call(Context* context, NiAVObject* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_afb79482(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_afb79482(NiAVObject* node, Context* context)
 {
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        Node* child = node->child;
+        NiAVObject* child = node->m_spCollisionObject;
         if (child && child->vtable->queryChild(child)) {
             result = TESObjectCELL_lambda_afb79482_operator_call(context, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            NiAVObject* owner = node->vtable->getOwner(node);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                    NiAVObject* item = owner->items[index];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_afb79482(item, context);
                 }
             }
@@ -3441,7 +3441,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_afb79482(Node* node, Context* c
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_d5143600 {
 class NiNode;
 
-class NiObjectController {
+class NiCollisionObject {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -3471,7 +3471,7 @@ public:
     virtual void* GetTarget();
 };
 
-void bhkNPCollisionObject_ReleaseSystemInstance(NiObjectController* controller);
+void bhkNPCollisionObject_ReleaseSystemInstance(NiCollisionObject* controller);
 
 class NiAVObject {
 public:
@@ -3482,7 +3482,7 @@ public:
     virtual NiNode* GetAsNiNode();
 
     uint8_t unk008[0xf8];
-    NiObjectController* controller;
+    NiCollisionObject* controller;
 };
 
 class NiNode : public NiAVObject {
@@ -3506,7 +3506,7 @@ uint32_t BSVisit_TraverseScenegraphNPCollision_lambda_d5143600(NiAVObject* objec
     uint32_t i = 0;
     uint32_t result = 0;
     if (object) {
-        NiObjectController* controller = object->controller;
+        NiCollisionObject* controller = object->controller;
         if (controller && controller->GetTarget()) {
             bhkNPCollisionObject_ReleaseSystemInstance(controller);
         }
@@ -3529,11 +3529,11 @@ struct hkVector4
     __m128 m_quad;
 };
 
-struct hkTransform
+struct hkTransformf
 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
+    hkVector4 m_rotation;
+    hkVector4 m_rotation_m_col1;
+    hkVector4 m_rotation_m_col2;
     hkVector4 m_translation;
 };
 
@@ -3568,17 +3568,17 @@ public:
 };
 
 void hknpClosestPointFuncs_compoundVsShape_TESObjectCELL(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
-                   const QueryFilterData* queryFilterData, void* targetShape, hkTransform* queryToTarget, bool flipped,
+                   const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
 void hknpClosestPointFuncs_getClosestPointsFlipped_TESObjectCELL(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransform* queryToTarget,
+                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
                    bool flipped, hknpCollisionQueryCollector* collector)
 {
-    hkTransform targetToQuery;
-    __m128 c0 = queryToTarget->m_col0.m_quad;
-    __m128 c1 = queryToTarget->m_col1.m_quad;
-    __m128 c2 = queryToTarget->m_col2.m_quad;
+    hkTransformf targetToQuery;
+    __m128 c0 = queryToTarget->m_rotation.m_quad;
+    __m128 c1 = queryToTarget->m_rotation_m_col1.m_quad;
+    __m128 c2 = queryToTarget->m_rotation_m_col2.m_quad;
     __m128 lo = _mm_unpacklo_ps(c0, c1);
     __m128 hi = _mm_unpackhi_ps(c0, c1);
     c0 = _mm_movelh_ps(lo, c2);
@@ -3586,9 +3586,9 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_TESObjectCELL(CollisionDetect
     c1 = _mm_movehl_ps(c0, lo);
     c1 = _mm_shuffle_ps(c1, c2, _MM_SHUFFLE(3, 1, 1, 0));
     c2 = hi;
-    targetToQuery.m_col0.m_quad = c0;
-    targetToQuery.m_col1.m_quad = c1;
-    targetToQuery.m_col2.m_quad = c2;
+    targetToQuery.m_rotation.m_quad = c0;
+    targetToQuery.m_rotation_m_col1.m_quad = c1;
+    targetToQuery.m_rotation_m_col2.m_quad = c2;
 
     __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0));
     __m128 t = _mm_xor_ps(queryToTarget->m_translation.m_quad, signMask);
@@ -6197,7 +6197,7 @@ inline void FreeAllocation(void* allocation)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
 }
 
-struct Resource
+struct BSMultiBoundNode
 {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -6206,7 +6206,7 @@ struct Resource
 
 struct EntryValue
 {
-    Resource* resource;
+    BSMultiBoundNode* resource;
 };
 
 struct Entry
@@ -6241,7 +6241,7 @@ void BSTScatterTableBase_dtor_BSPointerHandle_BSMultiBoundNode(ScatterTable* tab
             {
                 const uint32_t key = entry->key;
                 BSTScatterTableKernel_NoOpFunctor_NiPointer_BSMultiBoundNode(&key, &entry->value);
-                Resource* resource = entry->value.resource;
+                BSMultiBoundNode* resource = entry->value.resource;
                 entry->next = 0;
                 if (resource && _InterlockedDecrement(&resource->referenceCount) == 0)
                     resource->DeleteThis();
@@ -6264,15 +6264,15 @@ void BSTScatterTableBase_dtor_BSPointerHandle_BSMultiBoundNode(ScatterTable* tab
 
 // @f4 0x1403d5390
 namespace ns_BSTScatterTableBase_dtor_BGSWaterCollisionManager {
-struct RefObject
+struct BGSWaterUpdateI
 {
     virtual void unk00(int flags) = 0;
-    long refCount;
+    long uiRefCount;
 };
 
 struct Object
 {
-    RefObject* object;
+    BGSWaterUpdateI* object;
     Object* next;
 };
 
@@ -6304,9 +6304,9 @@ void BSTScatterTableBase_dtor_BGSWaterCollisionManager(Table* table)
                 --remaining;
                 if (entry->next != 0) {
                     BSTScatterTableKernel_NoOpFunctor_BGSWaterCollisionManager(entry, entry);
-                    RefObject* object = entry->object;
+                    BGSWaterUpdateI* object = entry->object;
                     entry->next = 0;
-                    if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)
+                    if (object != 0 && _InterlockedDecrement(&object->uiRefCount) == 0)
                         object->unk00(1);
                 }
                 ++entry;
@@ -6383,20 +6383,20 @@ struct Member80
 	char data[0x8];
 };
 
-struct Object
+struct CollectedObjectData
 {
 	char pad00[0x40];
-	Member40 k40;
-	Member80 k80;
+	Member40 HavokArray;
+	Member80 LeafAnimArray;
 };
 void BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32_dtor(void* apThis);
 void BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor(void* apThis);
-void BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(Object* apThis);
+void BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(CollectedObjectData* apThis);
 
-void CollectedObjectData_dtor(Object* apThis)
+void CollectedObjectData_dtor(CollectedObjectData* apThis)
 {
-	BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32_dtor(&apThis->k80);
-	BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor(&apThis->k40);
+	BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32_dtor(&apThis->LeafAnimArray);
+	BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor(&apThis->HavokArray);
 	BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(apThis);
 }
 }   // namespace ns_CollectedObjectData_dtor
@@ -6418,9 +6418,9 @@ void DecalApplier_dtor(void** apThis)
 // @f4 0x1403d5920
 namespace ns_ExteriorCellSingleton_dtor {
 // src: modding community (NiRefObject: reference count at 0x08)
-struct LocalNiRefObject
+struct bhkWorldM
 {
-    virtual ~LocalNiRefObject();
+    virtual ~bhkWorldM();
     virtual void DeleteThis(); // slot 1
 
     volatile long refCount; // 0x08
@@ -6429,17 +6429,17 @@ struct LocalNiRefObject
 extern void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS; // the current instance
 
 // src: reasoned
-struct Holder
+struct ExteriorCellSingleton
 {
     void ExteriorCellSingleton_dtor();
 
-    LocalNiRefObject* object; // 0x00
+    bhkWorldM* spExteriorWorld; // 0x00
 };
 
 // Drops the held reference and clears the current instance.
-void Holder::ExteriorCellSingleton_dtor()
+void ExteriorCellSingleton::ExteriorCellSingleton_dtor()
 {
-    LocalNiRefObject* o = object;
+    bhkWorldM* o = spExteriorWorld;
     if (o && _InterlockedDecrement(&o->refCount) == 0)
     {
         o->DeleteThis();
@@ -6451,14 +6451,14 @@ void Holder::ExteriorCellSingleton_dtor()
 // @f4 0x1403d5980
 namespace ns_LOADED_CELL_DATA_dtor {
 struct LOADED_CELL_DATA;
-struct Object2;
+struct NiNode;
 struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
 struct Object7;
-struct Object8;
-struct Object9;
+struct BSPortalGraph;
+struct QueuedFile;
 struct Object10;
 struct EntryQueue;
 struct Entry;
@@ -6503,25 +6503,25 @@ struct LOADED_CELL_DATA
     int FlightAvoidAreasA_iSize;
     uint8_t pad17c[0xc];
     void* hCombinedGeometry_pEntry;
-    Object9* spCombinedGeometryTask_m_pObject;
+    QueuedFile* spCombinedGeometryTask_m_pObject;
     unsigned char m198;
     uint8_t pad199[0xf];
     unsigned char m1a8;
     uint8_t pad1a9[0xf];
-    Object8* spPortalGraph_m_pObject;
+    BSPortalGraph* spPortalGraph_m_pObject;
     Object7* spCell3D_m_pObject;
     Object6* spLightMarkerNode_m_pObject;
     Object5* spSoundMarkerNode_m_pObject;
     Object4* spMultiBoundNode_m_pObject;
     Object3* spCombinedObjects_m_pObject;
-    Object2* spCombinedStaticCollision_m_pObject;
+    NiNode* spCombinedStaticCollision_m_pObject;
 };
 
-struct Object2
+struct NiNode
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object3
@@ -6559,18 +6559,18 @@ struct Object7
     int m8;
 };
 
-struct Object8
+struct BSPortalGraph
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
-struct Object9
+struct QueuedFile
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30;
+    int iRefCount;
 };
 
 struct Object10
@@ -6598,8 +6598,8 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
 {
     if (apThis->spCombinedStaticCollision_m_pObject != 0)
     {
-        Object2* value = apThis->spCombinedStaticCollision_m_pObject;
-        long c1 = _InterlockedDecrement((long*)&apThis->spCombinedStaticCollision_m_pObject->m8);
+        NiNode* value = apThis->spCombinedStaticCollision_m_pObject;
+        long c1 = _InterlockedDecrement((long*)&apThis->spCombinedStaticCollision_m_pObject->m_uiRefCount);
         if (c1 == 0)
         {
             value->vf1();
@@ -6652,8 +6652,8 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
     }
     if (apThis->spPortalGraph_m_pObject != 0)
     {
-        Object8* value13 = apThis->spPortalGraph_m_pObject;
-        long c7 = _InterlockedDecrement((long*)&apThis->spPortalGraph_m_pObject->m8);
+        BSPortalGraph* value13 = apThis->spPortalGraph_m_pObject;
+        long c7 = _InterlockedDecrement((long*)&apThis->spPortalGraph_m_pObject->m_uiRefCount);
         if (c7 == 0)
         {
             value13->vf1();
@@ -6663,8 +6663,8 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
     BSSimpleList_dtor(&apThis->m198);
     if (apThis->spCombinedGeometryTask_m_pObject != 0)
     {
-        Object9* value17 = apThis->spCombinedGeometryTask_m_pObject;
-        long c8 = _InterlockedDecrement((long*)&apThis->spCombinedGeometryTask_m_pObject->m30);
+        QueuedFile* value17 = apThis->spCombinedGeometryTask_m_pObject;
+        long c8 = _InterlockedDecrement((long*)&apThis->spCombinedGeometryTask_m_pObject->iRefCount);
         if (c8 == 0)
         {
             value17->vf0(1);
@@ -7286,30 +7286,30 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_e6907606_operator_call(uin
 
 // @f4 0x1403d6c50
 namespace ns_PickRandomTeleportDoorInSpaceFunctor_operator_call {
-struct BaseForm {
+struct TESObjectDOOR {
     void* vtable;
-    uint64_t unk08;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t unk18;
-    uint8_t type;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
-struct Object {
+struct TESObjectREFR {
     void* vtable;
-    uint64_t unk08;
-    uint32_t flags;
-    uint32_t formID;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint64_t unk18;
     uint64_t unk20;
     volatile long refCount;
     uint32_t unk2c;
     void* unk30[22];
-    BaseForm* form;
+    TESObjectDOOR* data_pObjectReference;
 
-    bool GetFlag5() const { return ((flags >> 5) & 1) != 0; }
-    bool GetFlag11() const { return ((flags >> 11) & 1) != 0; }
-    bool GetFlag23() const { return ((flags >> 23) & 1) != 0; }
+    bool GetFlag5() const { return ((iFormFlags >> 5) & 1) != 0; }
+    bool GetFlag11() const { return ((iFormFlags >> 11) & 1) != 0; }
+    bool GetFlag23() const { return ((iFormFlags >> 23) & 1) != 0; }
 };
 
 struct Context {
@@ -7317,31 +7317,31 @@ struct Context {
     void* list;
 };
 
-bool TESObjectDOOR_IsRandomDoor(BaseForm* form);
-bool TESObjectDOOR_RandomlyTeleportsTo(BaseForm* form, void* arg);
-void* TESObjectREFR_GetTeleport(Object* obj);
-void BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add_NiPointer_TESObjectREFR(void* list, Object** obj);
+bool TESObjectDOOR_IsRandomDoor(TESObjectDOOR* form);
+bool TESObjectDOOR_RandomlyTeleportsTo(TESObjectDOOR* form, void* arg);
+void* TESObjectREFR_GetTeleport(TESObjectREFR* obj);
+void BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add_NiPointer_TESObjectREFR(void* list, TESObjectREFR** obj);
 
-int PickRandomTeleportDoorInSpaceFunctor_operator_call(Context* ctx, Object** item)
+int PickRandomTeleportDoorInSpaceFunctor_operator_call(Context* ctx, TESObjectREFR** item)
 {
-    Object* obj = *item;
+    TESObjectREFR* obj = *item;
     if (obj) {
-        if (obj->form->type == 0x20 &&
+        if (obj->data_pObjectReference->cFormType == 0x20 &&
             !obj->GetFlag5() &&
             !obj->GetFlag11() &&
             !obj->GetFlag23())
         {
-            BaseForm* form = obj->form;
+            TESObjectDOOR* form = obj->data_pObjectReference;
             if (form &&
                 TESObjectDOOR_IsRandomDoor(form) &&
                 TESObjectDOOR_RandomlyTeleportsTo(form, ctx->arg0) &&
                 !TESObjectREFR_GetTeleport(*item))
             {
-                Object* raw = *item;
+                TESObjectREFR* raw = *item;
                 if (raw) {
                     _InterlockedIncrement(&raw->refCount);
                 }
-                Object* p = raw;
+                TESObjectREFR* p = raw;
                 BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add_NiPointer_TESObjectREFR(ctx->list, &p);
             }
         }
@@ -7827,20 +7827,20 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
-struct RefCounted {
+struct Actor {
     void** vtable;
     volatile long refCount;
 };
 
 struct NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct {
-    RefCounted* ptr;
+    Actor* ptr;
 };
 
 extern "C" NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* NiPointer_Actor_scalar_deleting_dtor(NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* self, int flags)
 {
-    RefCounted* obj = self->ptr;
+    Actor* obj = self->ptr;
     if (obj != nullptr) {
-        RefCounted* base = reinterpret_cast<RefCounted*>(
+        Actor* base = reinterpret_cast<Actor*>(
             reinterpret_cast<uint8_t*>(obj) + 0x20);
         long prev = _InterlockedExchangeAdd(&base->refCount, -1);
         if (((prev - 1) & 0x3ff) == 0) {
@@ -7972,7 +7972,7 @@ inline void GameHeapFree(void* memory)
 }
 
 // Object made of three parts: a base block, a member at 0x40 and a member at 0x80.
-struct CompositeObject
+struct CollectedObjectData
 {
     uint8_t baseData[0x40];
     uint8_t middle[0x40];  // 0x40
@@ -7981,10 +7981,10 @@ struct CompositeObject
 
 void BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32_dtor(void* tail);
 void BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor(void* middle);
-void BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(CompositeObject* object);
+void BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(CollectedObjectData* object);
 
 // Deleting destructor: destroys the members in reverse order, then the base, and frees the object when asked to.
-CompositeObject* CollectedObjectData_scalar_deleting_dtor(CompositeObject* object, uint32_t flags)
+CollectedObjectData* CollectedObjectData_scalar_deleting_dtor(CollectedObjectData* object, uint32_t flags)
 {
     BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32_dtor(object->tail);
     BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor(object->middle);
@@ -8075,19 +8075,19 @@ void* EXTERIOR_DATA_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1403d76c0
 namespace ns_ExteriorCellSingleton_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct ExteriorCellSingleton;
+struct bhkWorldM;
 
-struct Object
+struct ExteriorCellSingleton
 {
-    Object2* m0; // +0x0
+    bhkWorldM* spExteriorWorld; // +0x0
 };
 
-struct Object2
+struct bhkWorldM
 {
     virtual void vf0();
     virtual void vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -8097,12 +8097,12 @@ extern void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* ExteriorCellSingleton_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* ExteriorCellSingleton_scalar_deleting_dtor(ExteriorCellSingleton* apArg1, int apArg2)
 {
-    if (apArg1->m0 != 0)
+    if (apArg1->spExteriorWorld != 0)
     {
-        Object2* value = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        bhkWorldM* value = apArg1->spExteriorWorld;
+        if (_InterlockedDecrement((long*)&apArg1->spExteriorWorld->m_uiRefCount) == 0)
         {
             value->vf1(apArg2);
         }
@@ -8287,37 +8287,37 @@ uint64_t * hkSlot_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 
 // @f4 0x1403d7990
 namespace ns_TESObjectCELL_ActorNode {
-struct Object;
+struct TESObjectCELL;
 
-struct Entry
+struct NiNode
 {
     uint8_t unknown000[0x128];
-    Object** data;
+    TESObjectCELL** m_kChildren_m_pBase;
     uint8_t unknown130[2];
-    uint16_t count;
+    uint16_t m_kChildren_m_usSize;
 };
 
-struct Inner
+struct LOADED_CELL_DATA
 {
     uint8_t unknown000[0x1c0];
-    Entry* entry;
+    NiNode* spCell3D;
 };
 
-struct Object
+struct TESObjectCELL
 {
     uint8_t unknown000[0xd0];
-    Inner* inner;
+    LOADED_CELL_DATA* pLoadedData;
 };
 
-Object* TESObjectCELL_ActorNode(Object* object)
+TESObjectCELL* TESObjectCELL_ActorNode(TESObjectCELL* object)
 {
-    Inner* inner = object->inner;
-    Object* result = nullptr;
-    if (inner != nullptr && inner->entry != nullptr)
+    LOADED_CELL_DATA* inner = object->pLoadedData;
+    TESObjectCELL* result = nullptr;
+    if (inner != nullptr && inner->spCell3D != nullptr)
     {
-        Entry* entry = inner->entry;
-        if (0 < entry->count)
-            result = entry->data[0];
+        NiNode* entry = inner->spCell3D;
+        if (0 < entry->m_kChildren_m_usSize)
+            result = entry->m_kChildren_m_pBase[0];
     }
     return result;
 }
@@ -8364,9 +8364,9 @@ uint32_t BSTArray_Actor_BSScrapArrayAllocator_Add(ScrapArray* array, ArrayItem* 
 // @f4 0x1403d7a30
 namespace ns_BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Add {
 struct Object;
-struct Arg1;
+struct AnimatedRefJobData;
 struct Elem2_0;
-struct Type3_0;
+struct NiAVObject;
 
 struct Object
 {
@@ -8374,9 +8374,9 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct AnimatedRefJobData
 {
-	Type3_0* p0;
+	NiAVObject* p0;
 	unsigned int u8;
 	unsigned int uc;
 	unsigned int u10;
@@ -8385,7 +8385,7 @@ struct Arg1
 
 struct Elem2_0
 {
-	Type3_0* p0;
+	NiAVObject* p0;
 	unsigned int u8;
 	unsigned int uc;
 	unsigned int u10;
@@ -8393,13 +8393,13 @@ struct Elem2_0
 	char pad15[0x3];
 };
 
-struct Type3_0
+struct NiAVObject
 {
 	char pad00[0x8];
 	volatile long u8;
 };
 
-unsigned int BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Add(Object* apThis, AnimatedRefJobData* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -8409,7 +8409,7 @@ unsigned int BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Add(Obje
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	Type3_0* v3 = apArg1->p0;
+	NiAVObject* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u8);
@@ -9363,7 +9363,7 @@ CursorPair CursorRange::BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScr
 namespace ns_bhkWorldM_CheckForMove_NiPoint3 {
 struct PhysicsObject;
 
-struct PhysicsVector
+struct hkVector4f
 {
     float x;
     float y;
@@ -9372,12 +9372,12 @@ struct PhysicsVector
 };
 
 extern float fBS2HkScaleSC_TESObjectCELL;
-void bhkWorldM_CheckForMove_hkVector4f(PhysicsObject* object, const PhysicsVector& value);
+void bhkWorldM_CheckForMove_hkVector4f(PhysicsObject* object, const hkVector4f& value);
 
 void bhkWorldM_CheckForMove_NiPoint3(PhysicsObject* object, const Point3& position)
 {
     const float scale = fBS2HkScaleSC_TESObjectCELL;
-    const PhysicsVector value = { scale * position.x, scale * position.y, scale * position.z, 0.0f };
+    const hkVector4f value = { scale * position.x, scale * position.y, scale * position.z, 0.0f };
     bhkWorldM_CheckForMove_hkVector4f(object, value);
 }
 }   // namespace ns_bhkWorldM_CheckForMove_NiPoint3
@@ -10739,27 +10739,27 @@ extern "C" bool BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_CreateList
 namespace ns_BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_CreateNode {
 struct ScrapListAllocator;
 
-struct SharedObject
+struct TESObjectREFR
 {
     const void* vtable;
-    void* owner;
+    void* SourceFiles;
     void* metadata;
     void* context;
     uint64_t identifier;
-    long references;
+    long m_uiRefCount;
 };
 
 struct SharedObjectPtr
 {
-    SharedObject* object;
+    TESObjectREFR* object;
 
     SharedObjectPtr(const SharedObjectPtr& source)
     {
         object = source.object;
-        SharedObject* retained = source.object;
+        TESObjectREFR* retained = source.object;
         if (retained)
         {
-            _InterlockedIncrement(&retained->references);
+            _InterlockedIncrement(&retained->m_uiRefCount);
         }
         object = retained;
     }
@@ -11373,15 +11373,15 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_TESObjectCELL_4(TableEntry* t
 namespace ns_BSTBTreePolicy_GetAtImpl_uint {
 class CollectedObjectData;
 
-struct Entry
+struct CollectedObjectEntry
 {
-	unsigned int key;
-	CollectedObjectData* value;
+	unsigned int Key;
+	CollectedObjectData* pValue;
 };
 
 struct Node
 {
-	Entry entries[10];
+	CollectedObjectEntry entries[10];
 	Node* children[11];
 	unsigned int count;
 };
@@ -11390,7 +11390,7 @@ struct ExtractValueFunctor
 {
 	CollectedObjectData** pValue;
 
-	void operator()(const Entry& e) { *pValue = e.value; }
+	void operator()(const CollectedObjectEntry& e) { *pValue = e.pValue; }
 };
 
 // src: PC_PDB_2019 0x1403da9e0
@@ -11411,12 +11411,12 @@ public:
 				do
 				{
 					unsigned int mid = (lo + hi) >> 1;
-					if (key <= apNode->entries[mid].key)
+					if (key <= apNode->entries[mid].Key)
 						hi = mid;
 					else
 						lo = mid + 1;
 				} while (lo < hi);
-				if (hi < count && apNode->entries[hi].key == key)
+				if (hi < count && apNode->entries[hi].Key == key)
 				{
 					bFound = true;
 					arFunctor(apNode->entries[hi]);
@@ -11641,7 +11641,7 @@ struct PointerMap
     void* entries;
 };
 
-struct MapOwner
+struct Data
 {
     bool BGSCombinedCellGeometryDB_Data_GetClone(void* a_key, void** a_value);
 
@@ -11649,7 +11649,7 @@ struct MapOwner
     PointerMap map;
 };
 
-bool MapOwner::BGSCombinedCellGeometryDB_Data_GetClone(void* a_key, void** a_value)
+bool Data::BGSCombinedCellGeometryDB_Data_GetClone(void* a_key, void** a_value)
 {
     PointerMap* table = &map;
     HashCode hash;
@@ -11660,26 +11660,26 @@ bool MapOwner::BGSCombinedCellGeometryDB_Data_GetClone(void* a_key, void** a_val
 
 // @f4 0x1403daee0
 namespace ns_BSXFlags_GetFlags {
-struct BSXFlags_GetFlags_Data
+struct BSXFlags
 {
     uint8_t  unk00[0x18];
-    uint32_t flags; // 0x18
+    uint32_t m_iValue; // 0x18
 };
 
-struct BSXFlags_GetFlags_Object;
-BSXFlags_GetFlags_Data* BSXFlags_Find(BSXFlags_GetFlags_Object* object);
+struct NiObjectNET;
+BSXFlags* BSXFlags_Find(NiObjectNET* object);
 
 // Reasoned: the object's data flags under the mask, 0 without data.
-struct BSXFlags_GetFlags_Object
+struct NiObjectNET
 {
     uint32_t BSXFlags_GetFlags(uint32_t mask);
 };
 
-uint32_t BSXFlags_GetFlags_Object::BSXFlags_GetFlags(uint32_t mask)
+uint32_t NiObjectNET::BSXFlags_GetFlags(uint32_t mask)
 {
-    BSXFlags_GetFlags_Data* data = BSXFlags_Find(this);
+    BSXFlags* data = BSXFlags_Find(this);
     if (data)
-        return data->flags & mask;
+        return data->m_iValue & mask;
     return 0;
 }
 }   // namespace ns_BSXFlags_GetFlags
@@ -11724,14 +11724,14 @@ struct FlagBits
 };
 
 // Stand-in for the object whose flag byte at 0x40 is tested.
-struct FlagByte
+struct TESObjectCELL
 {
     uint8_t unk00[0x40];
     FlagBits unk40;       // 0x40
 };
 
 // Reports whether the low flag bit is set.
-uint8_t TESObjectCELL_GetFullySeen(const FlagByte* self)
+uint8_t TESObjectCELL_GetFullySeen(const TESObjectCELL* self)
 {
     return self->unk40.unkbit0;
 }
@@ -11750,15 +11750,15 @@ uint64_t NiTListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_GetHeadPos(Ow
 
 // @f4 0x1403daf60
 namespace ns_TESForm_GetInPlaceableWater {
-struct Record
+struct TESForm
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned __int64 SourceFiles;
+    unsigned int iFormFlags;
 };
-unsigned char TESForm_GetInPlaceableWater(const Record* record)
+unsigned char TESForm_GetInPlaceableWater(const TESForm* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 6);
+    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 6);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 }   // namespace ns_TESForm_GetInPlaceableWater
@@ -11824,22 +11824,22 @@ float NiCamera_GetLODAdjust(const void* self)
 
 // @f4 0x1403dafd0
 namespace ns_TESWaterSystem_GetLastWaterCell {
-struct Obj {
+struct TESWaterSystem {
     char m_pad_0x0[0x110];
-    void* m_value;
+    void* pLastWaterCell;
 };
 
-void* TESWaterSystem_GetLastWaterCell(Obj* self) { return self->m_value; }
+void* TESWaterSystem_GetLastWaterCell(TESWaterSystem* self) { return self->pLastWaterCell; }
 }   // namespace ns_TESWaterSystem_GetLastWaterCell
 
 // @f4 0x1403dafe0
 namespace ns_TESObjectCELL_GetLoadedData {
-struct Obj {
+struct TESObjectCELL {
     char m_pad_0x0[0xd0];
-    void* m_value;
+    void* pLoadedData;
 };
 
-void* TESObjectCELL_GetLoadedData(Obj* self) { return self->m_value; }
+void* TESObjectCELL_GetLoadedData(TESObjectCELL* self) { return self->pLoadedData; }
 }   // namespace ns_TESObjectCELL_GetLoadedData
 
 // @f4 0x1403daff0
@@ -12216,33 +12216,33 @@ Entry* BSTScatterTableKernel_GetOccupied_BGSWaterCollisionManager(Entry* a_begin
 
 // @f4 0x1403db2f0
 namespace ns_BGSCombinedCellGeometryDB_Data_GetPhysicsNode {
-struct RefCounted
+struct NiNode
 {
     virtual void unk00();
     virtual void release();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Holder
+struct Data
 {
     char unk00[0x60];
-    RefCounted* ptr;
+    NiNode* PhysicsNode;
 };
 
-void BGSCombinedCellGeometryDB_Data_GetPhysicsNode(Holder* holder, RefCounted** slot)
+void BGSCombinedCellGeometryDB_Data_GetPhysicsNode(Data* holder, NiNode** slot)
 {
-    RefCounted* previous = *slot;
-    RefCounted* incoming = holder->ptr;
+    NiNode* previous = *slot;
+    NiNode* incoming = holder->PhysicsNode;
 
     if (previous != incoming)
     {
         if (incoming != 0)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->m_uiRefCount);
 
         *slot = incoming;
 
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->release();
     }
 }
@@ -12275,7 +12275,7 @@ uint64_t BSTSmartPointer_GetPtr_BSPrecomputedVisibility(Owner* p) { return p->va
 
 // @f4 0x1403db340
 namespace ns_BGSCombinedCellGeometryDB_Data_GetRootNode {
-struct Object;
+struct Data;
 struct Local8;
 
 struct Member38_Object
@@ -12284,7 +12284,7 @@ struct Member38_Object
 	unsigned __int64 u20;
 };
 
-struct Object
+struct Data
 {
 	char pad00[0x38];
 	Member38_Object k38;
@@ -12299,7 +12299,7 @@ struct Local8
 void BSCRC32_GenerateCRC_2(void*, unsigned int, unsigned int);
 void BSTScatterTableKernel_GetAt_NiPointer_NiNode(void*, unsigned __int64, unsigned int, void*, unsigned __int64);
 
-void BGSCombinedCellGeometryDB_Data_GetRootNode(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+void BGSCombinedCellGeometryDB_Data_GetRootNode(Data* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
 	Member38_Object* t = &apThis->k38;
 	Local8 kLocal8;
@@ -15039,7 +15039,7 @@ template bool BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::SetSize
 // @f4 0x1403de6c0
 namespace ns_BSTBTreePolicy_ShiftRight_CollectedObjectData {
 // src: reasoned (16-byte entry)
-struct Entry
+struct CollectedObjectEntry
 {
     uint64_t q[2];
 };
@@ -15049,7 +15049,7 @@ struct Lists
 {
     void BSTBTreePolicy_ShiftRight_CollectedObjectData(uint32_t index, uint32_t end);
 
-    Entry entries[10];   // 0x00
+    CollectedObjectEntry entries[10];   // 0x00
     uint64_t        unkA0;
     void*           values[10];    // 0xA8
 };
@@ -15060,7 +15060,7 @@ void Lists::BSTBTreePolicy_ShiftRight_CollectedObjectData(uint32_t index, uint32
     uint32_t count = end - index;
     if (count)
     {
-        memmove_s(entries + index + 1, count * sizeof(Entry), entries + index, count * sizeof(Entry));
+        memmove_s(entries + index + 1, count * sizeof(CollectedObjectEntry), entries + index, count * sizeof(CollectedObjectEntry));
         memmove_s(values + index + 1, count * sizeof(void*), values + index, count * sizeof(void*));
     }
 }

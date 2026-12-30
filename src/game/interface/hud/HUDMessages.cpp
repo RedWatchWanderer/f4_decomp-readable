@@ -2903,25 +2903,25 @@ OptionalWithByte_8_10* BSTValueEventSink_BSTEventValueData_ctor_HUDQuestVaultBoy
 // @f4 0x140a41850
 namespace ns_ShowHUDMessageEvent_ctor_HUDMessages {
 // src: reasoned name. Two strings followed by three bytes.
-struct TwoNamesThreeBytes {
-    void* first;     // 00  string
-    void* second;    // 08  string
-    uint8_t flag0;   // 10
-    uint8_t flag1;   // 11
-    uint8_t flag2;   // 12
+struct ShowHUDMessageEvent {
+    void* MessageText;     // 00  string
+    void* SoundName;    // 08  string
+    uint8_t CanBeThrottled;   // 10
+    uint8_t IsWarningMessage;   // 11
+    uint8_t IsRadioMessage;   // 12
 };
 
 void BSFixedString_ctor_2(void* string, const void* other);  // copies one string
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies both strings and
 // the three bytes; returns the copy.
-TwoNamesThreeBytes* ShowHUDMessageEvent_ctor_HUDMessages(TwoNamesThreeBytes* record, const TwoNamesThreeBytes* other)
+ShowHUDMessageEvent* ShowHUDMessageEvent_ctor_HUDMessages(ShowHUDMessageEvent* record, const ShowHUDMessageEvent* other)
 {
-    BSFixedString_ctor_2(&record->first, &other->first);
-    BSFixedString_ctor_2(&record->second, &other->second);
-    record->flag0 = other->flag0;
-    record->flag1 = other->flag1;
-    record->flag2 = other->flag2;
+    BSFixedString_ctor_2(&record->MessageText, &other->MessageText);
+    BSFixedString_ctor_2(&record->SoundName, &other->SoundName);
+    record->CanBeThrottled = other->CanBeThrottled;
+    record->IsWarningMessage = other->IsWarningMessage;
+    record->IsRadioMessage = other->IsRadioMessage;
     return record;
 }
 }   // namespace ns_ShowHUDMessageEvent_ctor_HUDMessages
@@ -4191,16 +4191,16 @@ struct ShutdownListener
     void* registry;
 };
 
-struct EventSource
+struct BSSpinLock
 {
-    uint32_t lockOwner;
-    uint32_t lockDepth;
+    uint32_t OwningThread;
+    uint32_t uiLockCount;
 };
 
 struct EventRegistry
 {
     ShutdownListener listener;
-    EventSource source;
+    BSSpinLock source;
 
     void BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_dtor();
 };
@@ -4208,7 +4208,7 @@ struct EventRegistry
 extern const EventSinkDispatch BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 extern EventRegistry* BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent;
 
-void BSTEventSource_HUDMessageDisplayDataEvent_dtor(EventSource* source);
+void BSTEventSource_HUDMessageDisplayDataEvent_dtor(BSSpinLock* source);
 
 void EventRegistry::BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_dtor()
 {
@@ -4339,16 +4339,16 @@ void BSTValueEventSink_BSTEventValueData_dtor_HUDQuestVaultBoySwfName(NiAVObject
 
 // @f4 0x140a42b70
 namespace ns_ShowHUDMessageEvent_dtor {
-struct Object {
+struct ShowHUDMessageEvent {
     uint8_t pad0[0x8];
     uintptr_t vtable;
 };
 
-void BSFixedString_dtor(Object* obj);
+void BSFixedString_dtor(ShowHUDMessageEvent* obj);
 
-void ShowHUDMessageEvent_dtor(Object* obj)
+void ShowHUDMessageEvent_dtor(ShowHUDMessageEvent* obj)
 {
-    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
+    BSFixedString_dtor(reinterpret_cast<ShowHUDMessageEvent*>(reinterpret_cast<uintptr_t>(obj) + 8));
     BSFixedString_dtor(obj);
 }
 }   // namespace ns_ShowHUDMessageEvent_dtor
@@ -5091,14 +5091,14 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
 // @f4 0x140a43870
 namespace ns_std_unique_ptr_scalar_deleting_dtor_BSGFxFunctionBase {
 // src: reasoned name. An object owned outright and deleted through its virtual destructor.
-class OwnedPolymorphicObject {
+class BSGFxFunctionBase {
 public:
-    virtual ~OwnedPolymorphicObject();
+    virtual ~BSGFxFunctionBase();
 };
 
 // src: reasoned name (a unique-pointer holder: one owned object).
 struct OwnedObjectHolder {
-    OwnedPolymorphicObject* object;
+    BSGFxFunctionBase* object;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -6017,24 +6017,24 @@ void BSTOptional_BSFixedString_ClearValue(NiAVObject* apArg1)
 
 // @f4 0x140a44510
 namespace ns_BSTValueEventSource_CanDisplayNextHUDMessage_ClearValue {
-struct SpinLock
+struct BSSpinLock
 {
-    long ownerThread;
-    long lockCount;
+    long OwningThread;
+    long uiLockCount;
 
     void Unlock()
     {
-        long count = lockCount;
+        long count = uiLockCount;
         long remaining = count - 1;
         if (remaining == 0)
         {
-            ownerThread = remaining;
+            OwningThread = remaining;
             _mm_mfence();
-            _InterlockedCompareExchange(&lockCount, remaining, count);
+            _InterlockedCompareExchange(&uiLockCount, remaining, count);
         }
         else
         {
-            _InterlockedDecrement(&lockCount);
+            _InterlockedDecrement(&uiLockCount);
         }
     }
 };
@@ -6044,17 +6044,17 @@ struct StateEventSource
     void* eventSourceVtable;
     uint8_t eventValue;
     bool hasEventValue;
-    SpinLock eventLock;
+    BSSpinLock eventLock;
 
     void BSTValueEventSource_CanDisplayNextHUDMessage_ClearValue();
 };
 
-void BSSpinLock_Lock(SpinLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 void BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent(StateEventSource* source);
 
 void StateEventSource::BSTValueEventSource_CanDisplayNextHUDMessage_ClearValue()
 {
-    SpinLock* lock = &eventLock;
+    BSSpinLock* lock = &eventLock;
     BSSpinLock_Lock(lock, 0);
     if (hasEventValue)
         hasEventValue = false;
@@ -9425,49 +9425,49 @@ void BSTArray_RemoveFast_BSTEventSink_ShowingFeaturedItemVaultBoyEvent(void* sto
 // @f4 0x140a478c0
 namespace ns_BSTOptional_ShowHUDMessageEvent_SetValue {
 // src: modding community (BSFixedString: one pooled string handle).
-struct PooledFixedString {
-    void* handle;  // 00
+struct BSFixedString {
+    void* pData;  // 00
 };
 
-void BSFixedString_ctor_2(PooledFixedString* string, const PooledFixedString* other);  // BSFixedString's copy constructor
-void BSFixedString_operator_assign(PooledFixedString* string, const PooledFixedString* other);  // BSFixedString's assignment
+void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
+void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* other);  // BSFixedString's assignment
 
 // src: reasoned name. The value kept by the optional, as its members are copied.
-struct SetValue_s0_s8_110_111_112 {
-    PooledFixedString field00;  // 00
-    PooledFixedString field08;  // 08
-    uint8_t field10;  // 10
-    uint8_t field11;  // 11
-    uint8_t field12;  // 12
+struct ShowHUDMessageEvent {
+    BSFixedString MessageText;  // 00
+    BSFixedString SoundName;  // 08
+    uint8_t CanBeThrottled;  // 10
+    uint8_t IsWarningMessage;  // 11
+    uint8_t IsRadioMessage;  // 12
     char unk13[0x5];
 };
 
 // Constructs the value in place from the other one, member by member.
-inline void ConstructCopy(SetValue_s0_s8_110_111_112* self, const SetValue_s0_s8_110_111_112* other)
+inline void ConstructCopy(ShowHUDMessageEvent* self, const ShowHUDMessageEvent* other)
 {
-    BSFixedString_ctor_2(&self->field00, &other->field00);
-    BSFixedString_ctor_2(&self->field08, &other->field08);
-    self->field10 = other->field10;
-    self->field11 = other->field11;
-    self->field12 = other->field12;
+    BSFixedString_ctor_2(&self->MessageText, &other->MessageText);
+    BSFixedString_ctor_2(&self->SoundName, &other->SoundName);
+    self->CanBeThrottled = other->CanBeThrottled;
+    self->IsWarningMessage = other->IsWarningMessage;
+    self->IsRadioMessage = other->IsRadioMessage;
 }
 
 // src: reasoned name. An optional value with its flag at +0x18.
 struct Optional_SetValue_s0_s8_110_111_112 {
-    SetValue_s0_s8_110_111_112 value;  // 00
+    ShowHUDMessageEvent value;  // 00
     bool present;  // 18
 };
 
 // src: reasoned name (one instance of an optional template, written out). Assigns the value member by member when
 // one is held; otherwise constructs it member by member and marks it held.
-void BSTOptional_ShowHUDMessageEvent_SetValue(Optional_SetValue_s0_s8_110_111_112* optional, const SetValue_s0_s8_110_111_112* value)
+void BSTOptional_ShowHUDMessageEvent_SetValue(Optional_SetValue_s0_s8_110_111_112* optional, const ShowHUDMessageEvent* value)
 {
     if (optional->present) {
-        BSFixedString_operator_assign(&optional->value.field00, &value->field00);
-        BSFixedString_operator_assign(&optional->value.field08, &value->field08);
-        optional->value.field10 = value->field10;
-        optional->value.field11 = value->field11;
-        optional->value.field12 = value->field12;
+        BSFixedString_operator_assign(&optional->value.MessageText, &value->MessageText);
+        BSFixedString_operator_assign(&optional->value.SoundName, &value->SoundName);
+        optional->value.CanBeThrottled = value->CanBeThrottled;
+        optional->value.IsWarningMessage = value->IsWarningMessage;
+        optional->value.IsRadioMessage = value->IsRadioMessage;
     } else {
         ConstructCopy(&optional->value, value);
         optional->present = true;

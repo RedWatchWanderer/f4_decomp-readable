@@ -111,9 +111,9 @@ hkbScriptCondition::hkbScriptCondition(hkFinishLoadedObjectFlag flag)
 
 // @f4 0x141de63e0
 namespace ns_hkbScriptCondition_dtor {
-struct Object;
+struct hkbScriptCondition;
 
-struct Object
+struct hkbScriptCondition
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -123,7 +123,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkbScriptCondition_dtor(Object* apArg1)
+void* hkbScriptCondition_dtor(hkbScriptCondition* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;

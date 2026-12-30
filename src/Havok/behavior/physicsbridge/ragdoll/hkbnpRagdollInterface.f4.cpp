@@ -58,9 +58,9 @@ public:
 };
 
 
-class hkbnpBitField {
+class hkBitField {
 public:
-    hkbnpBitField() : m_numBits(0) {}
+    hkBitField() : m_numBits(0) {}
 
     hkArray<hkUint32> m_words;
     int m_numBits;
@@ -77,7 +77,7 @@ protected:
     hkRefPtr<hknpRagdoll> m_ragdoll;
     hkArray<hkReferencedObject*> m_scaledObjects;
     hkArray<hkRefPtr<hkReferencedObject> > m_rigidBodyHandles;
-    hkbnpBitField m_disabledRigidBodies;
+    hkBitField m_disabledRigidBodies;
     hkBool m_addedToWorld;
 };
 

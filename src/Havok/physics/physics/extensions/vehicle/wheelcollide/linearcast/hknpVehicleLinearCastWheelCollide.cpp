@@ -720,7 +720,7 @@ struct hknpQueryFilterData
 };
 
 // src: PC_PDB_2019 0x141f9c600
-struct hknpCollisionResultBodyInfo
+struct BodyInfo
 {
 	hknpBodyId m_bodyId;
 	hknpMaterialId m_shapeMaterialId;
@@ -735,8 +735,8 @@ struct hknpCollisionResult
 	hkVector4f m_position;
 	hkVector4f m_normal;
 	hkPadSpu<float> m_fraction;
-	hknpCollisionResultBodyInfo m_queryBodyInfo;
-	hknpCollisionResultBodyInfo m_hitBodyInfo;
+	BodyInfo m_queryBodyInfo;
+	BodyInfo m_hitBodyInfo;
 	int m_queryType;
 	unsigned int m_hitResult;
 

@@ -431,13 +431,13 @@ public:
 };
 
 // Stand-in: a stack of an inventory item.
-struct BGSInventoryItemStack
+struct Stack
 {
     uint64_t unk00;             // 0x0
     uint64_t unk08;             // 0x8
-    uint64_t unk10;             // 0x10
-    uint64_t unk18;             // 0x18
-    uint32_t iCount;    // 0x20
+    uint64_t spNextStack;             // 0x10
+    uint64_t spExtra;             // 0x18
+    uint32_t uiCount;    // 0x20
 };
 
 // Stand-in: one inventory item (0x10 bytes).
@@ -448,7 +448,7 @@ public:
     template <class F> void ForEachStack(F& arFunctor);
 
     TESBoundObject* pObject;            // 0x0
-    BGSInventoryItemStack* pStackData;  // 0x8
+    Stack* pStackData;  // 0x8
 };
 
 template <> class BSTArrayIterator<BGSInventoryItem>
@@ -555,7 +555,7 @@ protected:
     void UpdateInventory();
     bool AddItem(const BGSObjectInstance& arObjectInstance);
 public:
-    void UpdateItem(BSTSet_BGSObjectInstance& arItemSet, BGSInventoryItem& arItem, BGSInventoryItemStack* apStack);
+    void UpdateItem(BSTSet_BGSObjectInstance& arItemSet, BGSInventoryItem& arItem, Stack* apStack);
     void UpdateSpell(BSTSet_BGSObjectInstance& arItemSet, SpellItem& arSpell);
 
     CombatController* pCombatController;                            // 0x0
@@ -571,7 +571,7 @@ public:
 // item, the item set, and the enclosing lambda's copy of this)
 struct CombatInventoryStackFunctor
 {
-    bool operator()(BGSInventoryItemStack* apStack) const;
+    bool operator()(Stack* apStack) const;
 
     bool* pStop;
     BGSInventoryItem* pItem;
@@ -767,7 +767,7 @@ void CombatInventory::UpdateInventory()
                     uint32_t uiCount = pObject->count;
                     kScratch.pObject = pObject->pObj;
                     if (kScratch.pStackData)
-                        kScratch.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
+                        kScratch.pStackData->uiCount = uiCount < 1 ? 1 : uiCount;
                     updateItemFunctor(kScratch);
                 }
             }

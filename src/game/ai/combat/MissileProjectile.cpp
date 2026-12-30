@@ -132,7 +132,7 @@ public:
     char pade8[0x2b0 - 0xe8];
 };
 
-struct Counted
+struct bhkNPCollisionObject
 {
     virtual void v0();
     virtual void Destroy();
@@ -229,7 +229,7 @@ class MissileProjectile : public Projectile_dtor_
 {
 public:
     virtual ~MissileProjectile() throw();
-    Counted* held;            // 0x2b0
+    bhkNPCollisionObject* held;            // 0x2b0
 };
 
 MissileProjectile::~MissileProjectile() throw()
@@ -246,7 +246,7 @@ MissileProjectile::~MissileProjectile() throw()
         }
     }
     TESObjectREFR_Predestroy(this);
-    Counted* p = held;
+    bhkNPCollisionObject* p = held;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
         p->Destroy();
 }
@@ -584,24 +584,24 @@ void MissileProjectile_InitializeImpl(ArrowProjectile* object)
 
 // @f4 0x140fc43b0
 namespace ns_MissileProjectile_GetKillOnCollision {
-struct Object;
+struct MissileProjectile;
 
-struct Object
+struct MissileProjectile
 {
 	char pad00[0x120];
-	unsigned int u120;
+	unsigned int ImpactsA_iSize;
 	char pad124[0x13c];
-	unsigned __int64 u260;
+	unsigned __int64 uiFlags;
 	char pad268[0x50];
-	unsigned int u2b8;
+	unsigned int eImpactResult;
 };
 
-unsigned char MissileProjectile_GetKillOnCollision(Object* apThis)
+unsigned char MissileProjectile_GetKillOnCollision(MissileProjectile* apThis)
 {
-	if (apThis->u2b8 == 1)
+	if (apThis->eImpactResult == 1)
 	{
-	unsigned __int64 v0 = apThis->u260 >> 0x26;
-	if (!((unsigned char)(v0) & 1) || apThis->u120 >= 3)
+	unsigned __int64 v0 = apThis->uiFlags >> 0x26;
+	if (!((unsigned char)(v0) & 1) || apThis->ImpactsA_iSize >= 3)
 	{
 	return 1;
 	}
@@ -612,22 +612,22 @@ unsigned char MissileProjectile_GetKillOnCollision(Object* apThis)
 
 // @f4 0x140fc43e0
 namespace ns_MissileProjectile_GetAllowMovement {
-struct Object;
+struct MissileProjectile;
 
-struct Object
+struct MissileProjectile
 {
 	char pad00[0x2b8];
-	unsigned int u2b8;
+	unsigned int eImpactResult;
 };
 
 unsigned char Projectile_GetAllowMovement();
 
-unsigned char MissileProjectile_GetAllowMovement(Object* apThis)
+unsigned char MissileProjectile_GetAllowMovement(MissileProjectile* apThis)
 {
 	unsigned char allowMovement = Projectile_GetAllowMovement();
 	if (!(unsigned char)allowMovement)
 	{
-	if (apThis->u2b8 != 3)
+	if (apThis->eImpactResult != 3)
 	{
 	return (unsigned char)allowMovement;
 	}
@@ -646,28 +646,28 @@ uint64_t MissileProjectile_Handle3DLoaded(uint64_t self)
 
 // @f4 0x140fc46f0
 namespace ns_MissileProjectile_SaveGame {
-struct Object;
-struct Object2;
+struct MissileProjectile;
+struct BGSSaveFormBuffer;
 struct Object3;
 
-struct Object
+struct MissileProjectile
 {
     uint8_t pad0[0x270];
     unsigned char m270;
     uint8_t pad271[0x2f];
-    float m2a0;
-    float m2a4;
-    float m2a8;
+    float DismemberedLimbOffset_x;
+    float DismemberedLimbOffset_y;
+    float DismemberedLimbOffset_z;
     uint8_t pad2ac[0xc];
     unsigned char m2b8;
 };
 
-struct Object2
+struct BGSSaveFormBuffer
 {
     uint8_t pad0[0x8];
-    void* m8;
-    unsigned int m10;
-    int m14;
+    void* Buffer;
+    unsigned int iBufferSize;
+    int iBufferPosition;
 };
 
 struct Object3
@@ -682,24 +682,24 @@ extern "C" void BGSSaveGameBuffer_SaveData_NiMatrix3(void*, void*, unsigned int,
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void*, unsigned int);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void*, void*, unsigned int, unsigned int, unsigned int);
 
-void MissileProjectile_SaveGame(Object* apArg1, Object2* apArg2)
+void MissileProjectile_SaveGame(MissileProjectile* apArg1, BGSSaveFormBuffer* apArg2)
 {
     Projectile_SaveGame(apArg1, apArg2);
     BGSSaveGameBuffer_SaveData_NiMatrix3(apArg2, &apArg1->m270, 0x30, 0);
-    unsigned int newSize = apArg2->m14 + 0xc;
-    float x = apArg1->m2a0;
-    float y = apArg1->m2a4;
-    float z = apArg1->m2a8;
-    if (newSize > apArg2->m10)
+    unsigned int newSize = apArg2->iBufferPosition + 0xc;
+    float x = apArg1->DismemberedLimbOffset_x;
+    float y = apArg1->DismemberedLimbOffset_y;
+    float z = apArg1->DismemberedLimbOffset_z;
+    if (newSize > apArg2->iBufferSize)
     {
         BGSSaveGameBuffer_ExpandBuffer(apArg2, newSize);
     }
-    unsigned int oldSize = apArg2->m14;
-    Object3* dst = (Object3*)((uint8_t*)apArg2->m8 + oldSize);
+    unsigned int oldSize = apArg2->iBufferPosition;
+    Object3* dst = (Object3*)((uint8_t*)apArg2->Buffer + oldSize);
     (&dst->m0)[0] = x;
     (&dst->m4)[0] = y;
     (&dst->m8)[0] = z;
-    (&apArg2->m14)[0] = newSize;
+    (&apArg2->iBufferPosition)[0] = newSize;
     BGSSaveGameBuffer_SaveDataEndian(apArg2, &apArg1->m2b8, 4, 4, 0);
 }
 }   // namespace ns_MissileProjectile_SaveGame

@@ -52,21 +52,21 @@ struct ModelHandle
     BSResource::ModelEntry* pEntry;
 };
 
-struct ModelHandleNode
+struct HandleList
 {
-    explicit ModelHandleNode(ModelHandle& arHandle) : hItem(arHandle), pNext(nullptr) {}
+    explicit HandleList(ModelHandle& arHandle) : hItem(arHandle), pNext(nullptr) {}
     ModelHandle hItem;
-    ModelHandleNode* pNext;
+    HandleList* pNext;
 };
 
-struct ModelHandleList
+struct HandleListHead
 {
-    ModelHandleNode* pHead;
+    HandleList* pHead;
 };
 
 struct LOADED_REF_DATA
 {
-    ModelHandleList HandleList;
+    HandleListHead HandleList;
 };
 
 namespace BSResource
@@ -127,10 +127,10 @@ public:
     NiPointer<NiNode> NodeStack[100];
     struct ModelSource
     {
-        ModelHandleList* pHandleList;
+        HandleListHead* pHandleList;
         TESObjectREFR* pReference;
         TESObjectREFR* GetReference() const { return pReference; }
-        ModelHandleList* GetList() const { return pHandleList; }
+        HandleListHead* GetList() const { return pHandleList; }
     } source;
     void* pExtra;
     unsigned int uiNodeCount;
@@ -194,21 +194,21 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(class LoadData& arData, bool abHighRes
             {
                 fScale = TESObjectREFR_GetScale(arData.source.pReference);
 
-                ModelHandleList* pHandleList = arData.source.pHandleList;
+                HandleListHead* pHandleList = arData.source.pHandleList;
                 if (pHandleList == nullptr && source->pReference != nullptr)
                     pHandleList = &source->pReference->pLoadedData->HandleList;
 
                 if (pHandleList != nullptr)
                 {
-                    ModelHandleNode* pHead = pHandleList->pHead;
+                    HandleList* pHead = pHandleList->pHead;
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    void* pMemory = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(sizeof(ModelHandleNode), 0, false);
-                    ModelHandleNode* pNode = pMemory ? new (pMemory) ModelHandleNode(hres) : nullptr;
+                    void* pMemory = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(sizeof(HandleList), 0, false);
+                    HandleList* pNode = pMemory ? new (pMemory) HandleList(hres) : nullptr;
 
                     if (pHead != nullptr)
                     {
-                        ModelHandleNode* pNext = pHead->pNext;
+                        HandleList* pNext = pHead->pNext;
                         pHead->pNext = pNode;
                         pNode->pNext = pNext;
                     }

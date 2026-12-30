@@ -329,16 +329,16 @@ unsigned char getBroadphaseLayerAsActive(const hknpBody& body)
 
 // @f4 0x141dcdd90
 namespace ns_hknpBSBroadPhaseConfig_dtor {
-struct Object;
+struct hknpBSBroadPhaseConfig;
 
-struct Object
+struct hknpBSBroadPhaseConfig
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpBSBroadPhaseConfig_dtor(Object* apArg1)
+void* hknpBSBroadPhaseConfig_dtor(hknpBSBroadPhaseConfig* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

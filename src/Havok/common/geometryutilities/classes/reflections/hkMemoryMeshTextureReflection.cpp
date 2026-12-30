@@ -81,22 +81,22 @@ extern Allocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 extern void hkStringPtr_dtor(void* subObject);
 
-struct SubObject {
-    uint64_t unk00;
+struct hkStringPtr {
+    uint64_t m_stringAndFlag;
 };
 
-struct BufferEntry {
+struct hkMemoryMeshTexture {
     const void* const* vtable;
     uint64_t unk08;
-    SubObject subObject;
+    hkStringPtr m_filename;
     void* data;
     uint32_t unk20;
-    int32_t count;
+    int32_t m_data_m_capacityAndFlags;
 };
 
-void hkMemoryMeshTexture_dtor(BufferEntry* object)
+void hkMemoryMeshTexture_dtor(hkMemoryMeshTexture* object)
 {
-    int32_t count = object->count;
+    int32_t count = object->m_data_m_capacityAndFlags;
     object->unk20 = 0;
     if (count >= 0)
     {
@@ -105,8 +105,8 @@ void hkMemoryMeshTexture_dtor(BufferEntry* object)
         allocator->unk20(object->data, size);
     }
     object->data = 0;
-    object->count = static_cast<int32_t>(0x80000000u);
-    hkStringPtr_dtor(&object->subObject);
+    object->m_data_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    hkStringPtr_dtor(&object->m_filename);
     object->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hkMemoryMeshTexture_dtor

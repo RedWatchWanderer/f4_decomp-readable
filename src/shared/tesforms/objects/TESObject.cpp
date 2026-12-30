@@ -126,13 +126,13 @@ VtableObject* TESObject_ctor(VtableObject* object)
 
 // @f4 0x140323590
 namespace ns_TESObject_dtor {
-struct Obj {
+struct TESObject {
     void* m_value;
 };
 
 extern "C" char TESObject_vftable;
-extern "C" void TESForm_dtor(Obj*);
-void TESObject_dtor(Obj* self) { self->m_value = &TESObject_vftable; TESForm_dtor(self); }
+extern "C" void TESForm_dtor(TESObject*);
+void TESObject_dtor(TESObject* self) { self->m_value = &TESObject_vftable; TESForm_dtor(self); }
 }   // namespace ns_TESObject_dtor
 
 // @f4 0x1403235b0
@@ -316,7 +316,7 @@ struct Request {
 
 void ProcessForwardableRequest(void* target, void* request);
 
-class Forwarder {
+class TESObject {
 public:
     virtual void V00();
     virtual void V01();
@@ -407,7 +407,7 @@ public:
     bool Run();
 };
 
-bool TESObject_ReplaceModel(Forwarder* self)
+bool TESObject_ReplaceModel(TESObject* self)
 {
     ContextSave save(100);
     void* target = self->GetTarget(0);
@@ -423,7 +423,7 @@ namespace ns_TESObject_FindGeometryByName {
 class Node;
 const char* BSFixedString_QString(void* fixedString) throw();
 
-class Object
+class NiAVObject
 {
 public:
     virtual void v0();
@@ -441,18 +441,18 @@ public:
 
 };
 
-class Node : public Object
+class Node : public NiAVObject
 {
 public:
     char pad[0x128 - 0x18];
-    Object** children;              // 0x128
+    NiAVObject** children;              // 0x128
     char pad2[2];
     uint16_t childCount;                      // 0x132
-    Object* GetAt(uint32_t i) { return children[i]; }
+    NiAVObject* GetAt(uint32_t i) { return children[i]; }
 };
 
-Object* TESObject_FindGeometryByName(Object* obj, const char* findName);
-Object* TESObject_FindGeometryByName(Object* obj, const char* findName)
+NiAVObject* TESObject_FindGeometryByName(NiAVObject* obj, const char* findName);
+NiAVObject* TESObject_FindGeometryByName(NiAVObject* obj, const char* findName)
 {
     if (obj)
     {
@@ -463,7 +463,7 @@ Object* TESObject_FindGeometryByName(Object* obj, const char* findName)
             while (i)
             {
                 --i;
-                Object* found = TESObject_FindGeometryByName(node->GetAt(i), findName);
+                NiAVObject* found = TESObject_FindGeometryByName(node->GetAt(i), findName);
                 if (found)
                     return found;
             }
@@ -801,38 +801,38 @@ void TBO_InstanceData_PostApplyMods()
 
 // @f4 0x140324400
 namespace ns_TESBoundObject_dtor {
-struct Member30
+struct Items
 {
 	char data[0x20];
 };
 
-struct Member60
+struct BGSSoundTagComponent
 {
 	char data[0x8];
 };
 
-struct Object
+struct TESBoundObject
 {
 	void** pVtable;
 	char pad08[0x28];
-	Member30 k30;
+	Items ObjectTemplate;
 	void** pVtable50;
 	char pad58[0x8];
-	Member60 k60;
+	BGSSoundTagComponent SoundTagComponent;
 };
 extern void* TESBoundObject_vftable[];
 void BGSSoundTagComponent_dtor(void* apThis);
 extern void* BaseFormComponent_vftable[];
 void BGSMod_Template_Items_dtor(void* apThis);
 extern void* TESObject_vftable[];
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(TESBoundObject* apThis);
 
-void TESBoundObject_dtor(Object* apThis)
+void TESBoundObject_dtor(TESBoundObject* apThis)
 {
 	apThis->pVtable = TESBoundObject_vftable;
-	BGSSoundTagComponent_dtor(&apThis->k60);
+	BGSSoundTagComponent_dtor(&apThis->SoundTagComponent);
 	apThis->pVtable50 = BaseFormComponent_vftable;
-	BGSMod_Template_Items_dtor(&apThis->k30);
+	BGSMod_Template_Items_dtor(&apThis->ObjectTemplate);
 	apThis->pVtable = TESObject_vftable;
 	TESForm_dtor(apThis);
 }
@@ -840,26 +840,26 @@ void TESBoundObject_dtor(Object* apThis)
 
 // @f4 0x140324940
 namespace ns_TESBoundObject_CopyBoundData {
-struct Value
+struct BOUND_DATA
 {
     uint16_t elements[6];
 };
 
-struct Destination
+struct TESBoundObject
 {
     char prefix[32];
-    Value value;
+    BOUND_DATA BoundData;
 };
 
 struct Source
 {
     char prefix[32];
-    Value value;
+    BOUND_DATA value;
 };
 
-void TESBoundObject_CopyBoundData(Destination* destination, const Source* source)
+void TESBoundObject_CopyBoundData(TESBoundObject* destination, const Source* source)
 {
-    destination->value = source->value;
+    destination->BoundData = source->value;
 }
 }   // namespace ns_TESBoundObject_CopyBoundData
 
@@ -1016,22 +1016,22 @@ struct Float3
     float z;
 };
 
-struct Source
+struct TESBoundObject
 {
     uint8_t unknown000[0x20];
-    int16_t unknown020;
-    int16_t unknown022;
-    int16_t unknown024;
+    int16_t BoundData_BoundMin_x;
+    int16_t BoundData_BoundMin_y;
+    int16_t BoundData_BoundMin_z;
 
     Float3 TESBoundObject_GetBoundMin() const;
 };
 
-Float3 Source::TESBoundObject_GetBoundMin() const
+Float3 TESBoundObject::TESBoundObject_GetBoundMin() const
 {
     Float3 result;
-    result.x = static_cast<float>(unknown020);
-    result.y = static_cast<float>(unknown022);
-    result.z = static_cast<float>(unknown024);
+    result.x = static_cast<float>(BoundData_BoundMin_x);
+    result.y = static_cast<float>(BoundData_BoundMin_y);
+    result.z = static_cast<float>(BoundData_BoundMin_z);
     return result;
 }
 }   // namespace ns_TESBoundObject_GetBoundMin
@@ -1045,22 +1045,22 @@ struct Result
     float unknown008;
 };
 
-struct Object
+struct TESBoundObject
 {
     uint8_t unknown000[0x26];
-    int16_t unknown026;
-    int16_t unknown028;
-    int16_t unknown02a;
+    int16_t BoundData_BoundMax_x;
+    int16_t BoundData_BoundMax_y;
+    int16_t BoundData_BoundMax_z;
 
     Result TESBoundObject_GetBoundMax();
 };
 
-Result Object::TESBoundObject_GetBoundMax()
+Result TESBoundObject::TESBoundObject_GetBoundMax()
 {
     Result result;
-    result.unknown000 = static_cast<float>(unknown026);
-    result.unknown004 = static_cast<float>(unknown028);
-    result.unknown008 = static_cast<float>(unknown02a);
+    result.unknown000 = static_cast<float>(BoundData_BoundMax_x);
+    result.unknown004 = static_cast<float>(BoundData_BoundMax_y);
+    result.unknown008 = static_cast<float>(BoundData_BoundMax_z);
     return result;
 }
 }   // namespace ns_TESBoundObject_GetBoundMax
@@ -1133,9 +1133,9 @@ void* TESBoundObject_GetSoundTagComponent(UnkObject* self) {
 
 // @f4 0x1403252a0
 namespace ns_TESBoundObject_GetSoundForTag {
-struct Object;
+struct TESBoundObject;
 
-struct Object
+struct TESBoundObject
 {
     uint8_t pad0[0x60];
     unsigned char m60; // +0x60
@@ -1143,7 +1143,7 @@ struct Object
 
 void BGSSoundTagComponent_LookupTag(void*);
 
-void TESBoundObject_GetSoundForTag(Object* apArg1)
+void TESBoundObject_GetSoundForTag(TESBoundObject* apArg1)
 {
     BGSSoundTagComponent_LookupTag(&apArg1->m60);
 }
@@ -1244,9 +1244,9 @@ void* AlchemyItem::TESBoundObject_Clone3D_TESObject(void* a, void* b)
 
 // @f4 0x140325560
 namespace ns_TESBoundObject_Clone3D_bool {
-class Object;
+class TESBoundObject;
 
-class Object
+class TESBoundObject
 {
 
 public:
@@ -1339,9 +1339,9 @@ public:
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
-void TESBoundObject_CloneLoadedGraphics(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
+void TESBoundObject_CloneLoadedGraphics(TESBoundObject*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
 
-void TESBoundObject_Clone3D_bool(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
+void TESBoundObject_Clone3D_bool(TESBoundObject* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x64;
@@ -1846,10 +1846,10 @@ bool TESBoundObject::GetActivateText(TESObjectREFR* apItemActivated, BSString& a
 
 // @f4 0x1403257b0
 namespace ns_TESBoundObject_CalculateDoFavor {
-struct Source
+struct Actor
 {
     uint8_t unknown000[0x300];
-    void* unknown300;
+    void* pCurrentProcess;
 };
 
 extern float real_40000000;
@@ -1857,13 +1857,13 @@ extern void* pPlayer_2;
 
 void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* object, void* source, uint32_t count, uint32_t flags, void* data, void* context, uint8_t first, uint8_t second, uint8_t third, uint8_t fourth);
 
-uint32_t TESBoundObject_CalculateDoFavor(void* object, Source* source, uint8_t enabled, uint32_t mode, float value)
+uint32_t TESBoundObject_CalculateDoFavor(void* object, Actor* source, uint8_t enabled, uint32_t mode, float value)
 {
     if (enabled != 0)
     {
         if (value > real_40000000)
         {
-            AIProcess_ProcessGreet_DIALOGUE_TYPE(source->unknown300, source, 4, 0x16, pPlayer_2, nullptr, 0, 0, 1, 0);
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(source->pCurrentProcess, source, 4, 0x16, pPlayer_2, nullptr, 0, 0, 1, 0);
             return 3;
         }
     }
@@ -1907,38 +1907,38 @@ VtableObject* TESBoundAnimObject_ctor(VtableObject* object)
 
 // @f4 0x140326ca0
 namespace ns_TESBoundAnimObject_dtor {
-struct Member30
+struct Items
 {
 	char data[0x20];
 };
 
-struct Member60
+struct BGSSoundTagComponent
 {
 	char data[0x8];
 };
 
-struct Object
+struct TESBoundAnimObject
 {
 	void** pVtable;
 	char pad08[0x28];
-	Member30 k30;
+	Items ObjectTemplate;
 	void** pVtable50;
 	char pad58[0x8];
-	Member60 k60;
+	BGSSoundTagComponent SoundTagComponent;
 };
 extern void* TESBoundObject_vftable[];
 void BGSSoundTagComponent_dtor(void* apThis);
 extern void* BaseFormComponent_vftable[];
 void BGSMod_Template_Items_dtor(void* apThis);
 extern void* TESObject_vftable[];
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(TESBoundAnimObject* apThis);
 
-void TESBoundAnimObject_dtor(Object* apThis)
+void TESBoundAnimObject_dtor(TESBoundAnimObject* apThis)
 {
 	apThis->pVtable = TESBoundObject_vftable;
-	BGSSoundTagComponent_dtor(&apThis->k60);
+	BGSSoundTagComponent_dtor(&apThis->SoundTagComponent);
 	apThis->pVtable50 = BaseFormComponent_vftable;
-	BGSMod_Template_Items_dtor(&apThis->k30);
+	BGSMod_Template_Items_dtor(&apThis->ObjectTemplate);
 	apThis->pVtable = TESObject_vftable;
 	TESForm_dtor(apThis);
 }
@@ -2281,38 +2281,38 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member30
+struct Items
 {
 	char data[0x20];
 };
 
-struct Member60
+struct BGSSoundTagComponent
 {
 	char data[0x8];
 };
 
-struct Object
+struct TESBoundAnimObject
 {
 	void** pVtable;
 	char pad08[0x28];
-	Member30 k30;
+	Items ObjectTemplate;
 	void** pVtable50;
 	char pad58[0x8];
-	Member60 k60;
+	BGSSoundTagComponent SoundTagComponent;
 };
 extern void* TESBoundObject_vftable[];
 void BGSSoundTagComponent_dtor(void* apThis);
 extern void* BaseFormComponent_vftable[];
 void BGSMod_Template_Items_dtor(void* apThis);
 extern void* TESObject_vftable[];
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(TESBoundAnimObject* apThis);
 
-Object* TESBoundAnimObject_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+TESBoundAnimObject* TESBoundAnimObject_scalar_deleting_dtor(TESBoundAnimObject* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = TESBoundObject_vftable;
-	BGSSoundTagComponent_dtor(&apThis->k60);
+	BGSSoundTagComponent_dtor(&apThis->SoundTagComponent);
 	apThis->pVtable50 = BaseFormComponent_vftable;
-	BGSMod_Template_Items_dtor(&apThis->k30);
+	BGSMod_Template_Items_dtor(&apThis->ObjectTemplate);
 	apThis->pVtable = TESObject_vftable;
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
@@ -2413,23 +2413,23 @@ struct FormVtbl {
 };
 
 // A form looked up by its type byte.  src: reasoned name
-struct Form {
+struct IFormFactory {
     FormVtbl* m_pVtable;   // +0x00
 };
 
 // The object whose type byte is looked up.  src: reasoned name
-struct FormHolder {
+struct TESBoundObject {
     uint8_t m_pad00[0x1a];
-    uint8_t m_ucType1a;   // +0x1a
+    uint8_t cFormType;   // +0x1a
 };
 
 // Looks the form up by type.  src: traced callee
-extern "C" Form* IFormFactory_GetFormFactory(uint8_t ucType);
+extern "C" IFormFactory* IFormFactory_GetFormFactory(uint8_t ucType);
 
 // Runs the form's handler.  src: reasoned name
-void TESBoundObject_GetPropertyBridge_TESObject(FormHolder* self)
+void TESBoundObject_GetPropertyBridge_TESObject(TESBoundObject* self)
 {
-    Form* pForm = IFormFactory_GetFormFactory(self->m_ucType1a);
+    IFormFactory* pForm = IFormFactory_GetFormFactory(self->cFormType);
     if (pForm != NULL)
         pForm->m_pVtable->handle(pForm);
 }

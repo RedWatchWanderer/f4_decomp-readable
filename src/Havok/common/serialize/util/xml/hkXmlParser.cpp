@@ -62,35 +62,35 @@ void* hkXmlParser_StartElement_getAttribute(SlotArray* array, void* context, voi
 namespace ns_hkXmlParser_ctor {
 extern const char hkXmlParser_vftable;
 
-struct XmlParserSubObject {
+struct hkStringPtr {
     uint8_t unk00;
 };
 
-struct XmlParserObject {
+struct hkXmlParser {
     const void* vtable;
-    uint32_t flags;
+    uint32_t m_memSizeAndRefCount;
     uint8_t unk0c[4];
-    uint64_t* pointer10;
+    uint64_t* m_pendingNodes_m_data;
     uint32_t words[2];
-    XmlParserSubObject subObject;
+    hkStringPtr m_lastError;
 };
 
-void hkStringPtr_ctor(XmlParserSubObject* subObject);
+void hkStringPtr_ctor(hkStringPtr* subObject);
 
 static inline void ClearWord(uint32_t* word, uint32_t value)
 {
     *word = value;
 }
 
-XmlParserObject* hkXmlParser_ctor(XmlParserObject* object)
+hkXmlParser* hkXmlParser_ctor(hkXmlParser* object)
 {
-    object->flags = 0xffff0001u;
+    object->m_memSizeAndRefCount = 0xffff0001u;
     const void** vtableSlot = &object->vtable;
     *vtableSlot = (const void*)&hkXmlParser_vftable;
     ClearWord(&object->words[1], 0x80000000u);
-    object->pointer10 = 0;
+    object->m_pendingNodes_m_data = 0;
     ClearWord(&object->words[0], 0);
-    hkStringPtr_ctor(&object->subObject);
+    hkStringPtr_ctor(&object->m_lastError);
     return object;
 }
 }   // namespace ns_hkXmlParser_ctor
@@ -103,26 +103,26 @@ struct PointerArray {
     uint32_t unk0c;
 };
 
-struct Object {
+struct hkXmlParser {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t unk18;
-    uint32_t capacityBits;
+    uint32_t m_pendingNodes_m_size;
+    uint32_t m_pendingNodes_m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, PointerArray* array, uint32_t allocatorTag);
 
-void hkXmlParser_putBack(Object* owner, void* value)
+void hkXmlParser_putBack(hkXmlParser* owner, void* value)
 {
     PointerArray* array = (PointerArray*)&owner->unk10;
 
-    if (array->unk08 == (owner->capacityBits & 0x3fffffff))
+    if (array->unk08 == (owner->m_pendingNodes_m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
 
     array->data[(int64_t)(int32_t)array->unk08] = value;
@@ -423,17 +423,17 @@ void hkArrayUtil_constructWithCopy_hkXmlParser_Attribute(int64_t t,uint32_t n,in
 namespace ns_hkArrayUtil_destruct_hkXmlParser_Attribute {
 void hkStringPtr_dtor(void* entry);
 
-struct Object {
-    uint64_t unk00;
-    uint64_t unk08;
+struct Attribute {
+    uint64_t name;
+    uint64_t value;
 };
 
-void hkArrayUtil_destruct_hkXmlParser_Attribute(Object* entries, int count)
+void hkArrayUtil_destruct_hkXmlParser_Attribute(Attribute* entries, int count)
 {
     for (int index = count - 1; index >= 0; --index)
     {
-        Object* entry = &entries[index];
-        hkStringPtr_dtor(&entry->unk08);
+        Attribute* entry = &entries[index];
+        hkStringPtr_dtor(&entry->value);
         hkStringPtr_dtor(entry);
     }
 }
@@ -441,10 +441,10 @@ void hkArrayUtil_destruct_hkXmlParser_Attribute(Object* entries, int count)
 
 // @f4 0x141945330
 namespace ns_hkXmlParser_Attribute_ctor {
-struct Object;
+struct Attribute;
 struct Object2;
 
-struct Object
+struct Attribute
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -458,7 +458,7 @@ struct Object2
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkXmlParser_Attribute_ctor(Object2* apArg1, Object* apArg2)
+void* hkXmlParser_Attribute_ctor(Object2* apArg1, Attribute* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
     hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
@@ -468,9 +468,9 @@ void* hkXmlParser_Attribute_ctor(Object2* apArg1, Object* apArg2)
 
 // @f4 0x141945360
 namespace ns_hkXmlParser_Attribute_ctor_2 {
-struct Object;
+struct Attribute;
 
-struct Object
+struct Attribute
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -478,7 +478,7 @@ struct Object
 
 void hkStringPtr_ctor(void*);
 
-void* hkXmlParser_Attribute_ctor_2(Object* apArg1)
+void* hkXmlParser_Attribute_ctor_2(Attribute* apArg1)
 {
     hkStringPtr_ctor(apArg1);
     hkStringPtr_ctor(&apArg1->m8);
@@ -488,14 +488,14 @@ void* hkXmlParser_Attribute_ctor_2(Object* apArg1)
 
 // @f4 0x141945380
 namespace ns_hkXmlParser_Characters_ctor {
-struct Object;
+struct Characters;
 
-struct Object
+struct Characters
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    int m10; // +0x10
+    int type; // +0x10
     uint8_t pad14[0x4];
     unsigned char m18; // +0x18
 };
@@ -503,10 +503,10 @@ struct Object
 extern unsigned char hkXmlParser_Characters_vftable[];
 void hkStringPtr_ctor_char(void*);
 
-void* hkXmlParser_Characters_ctor(Object* apArg1)
+void* hkXmlParser_Characters_ctor(Characters* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 3;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->type = 3;
     apArg1->m0 = hkXmlParser_Characters_vftable;
     hkStringPtr_ctor_char(&apArg1->m18);
     return apArg1;
@@ -515,9 +515,9 @@ void* hkXmlParser_Characters_ctor(Object* apArg1)
 
 // @f4 0x1419453c0
 namespace ns_hkXmlParser_Characters_ctor_int {
-struct Object;
+struct Characters;
 
-struct Object
+struct Characters
 {
     void* m0; // +0x0
     unsigned int m8; // +0x8
@@ -530,7 +530,7 @@ struct Object
 extern unsigned char hkXmlParser_Characters_vftable[];
 void hkStringPtr_ctor_int(void*);
 
-void* hkXmlParser_Characters_ctor_int(Object* apArg1)
+void* hkXmlParser_Characters_ctor_int(Characters* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m10 = 3;
@@ -542,14 +542,14 @@ void* hkXmlParser_Characters_ctor_int(Object* apArg1)
 
 // @f4 0x141945400
 namespace ns_hkXmlParser_EndElement_ctor {
-struct Object;
+struct EndElement;
 
-struct Object
+struct EndElement
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    int m10; // +0x10
+    int type; // +0x10
     uint8_t pad14[0x4];
     unsigned char m18; // +0x18
 };
@@ -557,10 +557,10 @@ struct Object
 extern unsigned char hkXmlParser_EndElement_vftable[];
 void hkStringPtr_ctor_char(void*);
 
-void* hkXmlParser_EndElement_ctor(Object* apArg1)
+void* hkXmlParser_EndElement_ctor(EndElement* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 2;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->type = 2;
     apArg1->m0 = hkXmlParser_EndElement_vftable;
     hkStringPtr_ctor_char(&apArg1->m18);
     return apArg1;
@@ -569,34 +569,34 @@ void* hkXmlParser_EndElement_ctor(Object* apArg1)
 
 // @f4 0x1419454c0
 namespace ns_hkXmlParser_StartElement_ctor {
-struct Object;
+struct StartElement;
 
-struct Object
+struct StartElement
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    int m10; // +0x10
+    int type; // +0x10
     uint8_t pad14[0x4];
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
-    void* m20; // +0x20
-    int m28; // +0x28
-    unsigned int m2c; // +0x2c
+    void* attributes_m_data; // +0x20
+    int attributes_m_size; // +0x28
+    unsigned int attributes_m_capacityAndFlags; // +0x2c
 };
 
 extern unsigned char hkXmlParser_StartElement_vftable[];
 void hkStringPtr_ctor_char(void*);
 
-void* hkXmlParser_StartElement_ctor(Object* apArg1)
+void* hkXmlParser_StartElement_ctor(StartElement* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 1;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->type = 1;
     apArg1->m0 = hkXmlParser_StartElement_vftable;
     hkStringPtr_ctor_char(&apArg1->m18);
-    apArg1->m2c = 0x80000000;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
+    apArg1->attributes_m_capacityAndFlags = 0x80000000;
+    apArg1->attributes_m_data = 0;
+    apArg1->attributes_m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkXmlParser_StartElement_ctor
@@ -672,9 +672,9 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x141945680
 namespace ns_hkXmlParser_Attribute_dtor {
-struct Object;
+struct Attribute;
 
-struct Object
+struct Attribute
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -682,7 +682,7 @@ struct Object
 
 void hkStringPtr_dtor(void*);
 
-void hkXmlParser_Attribute_dtor(Object* apArg1)
+void hkXmlParser_Attribute_dtor(Attribute* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m8);
     hkStringPtr_dtor(apArg1);
@@ -691,9 +691,9 @@ void hkXmlParser_Attribute_dtor(Object* apArg1)
 
 // @f4 0x1419456a0
 namespace ns_hkXmlParser_Characters_dtor {
-struct Object;
+struct Characters;
 
-struct Object
+struct Characters
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -703,7 +703,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkXmlParser_Characters_dtor(Object* apArg1)
+void* hkXmlParser_Characters_dtor(Characters* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m18);
     apArg1->m0 = hkBaseObject_vftable;
@@ -713,9 +713,9 @@ void* hkXmlParser_Characters_dtor(Object* apArg1)
 
 // @f4 0x1419456d0
 namespace ns_hkXmlParser_EndElement_dtor {
-struct Object;
+struct EndElement;
 
-struct Object
+struct EndElement
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -725,7 +725,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkXmlParser_EndElement_dtor(Object* apArg1)
+void* hkXmlParser_EndElement_dtor(EndElement* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m18);
     apArg1->m0 = hkBaseObject_vftable;
@@ -779,7 +779,7 @@ void hkTree_Node_dtor(Node* self) {
 
 // @f4 0x141945780
 namespace ns_hkXmlParser_StartElement_dtor {
-struct Object;
+struct StartElement;
 struct Object2;
 
 void hkStringPtr_dtor(void*);
@@ -796,7 +796,7 @@ struct Attribute
     }
 };
 
-struct Object
+struct StartElement
 {
     void* __restrict m0; // +0x0
     uint8_t pad8[0x10];
@@ -818,7 +818,7 @@ extern unsigned char hkBaseObject_vftable[];
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 void hkStringPtr_dtor(void*);
 
-void* hkXmlParser_StartElement_dtor(Object* apArg1)
+void* hkXmlParser_StartElement_dtor(StartElement* apArg1)
 {
     apArg1->attributes.clearAndDeallocate();
     hkStringPtr_dtor(&apArg1->m18);
@@ -1136,13 +1136,13 @@ struct TlsBlock {
     Allocator* allocator;
 };
 
-struct Object {
+struct Characters {
     void* vtable;
     uint16_t unk08;
     uint16_t memSize;
 };
 
-Object* hkXmlParser_Characters_scalar_deleting_dtor(Object* self, int flags)
+Characters* hkXmlParser_Characters_scalar_deleting_dtor(Characters* self, int flags)
 {
     hkStringPtr_dtor((char*)self + 0x18);
     self->vtable = &hkBaseObject_vftable;
@@ -1365,7 +1365,7 @@ namespace ns_hkArrayBase_hkXmlParser_Node_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1374,7 +1374,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkXmlParser_Node_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkXmlParser_Node_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1439,31 +1439,31 @@ template void hkArrayBase<hkXmlParser::Node*>::_pushBack(hkMemoryAllocator& allo
 namespace ns_hkArrayBase_hkXmlParser_Attribute_pushBack {
 struct PointerArray;
 
-struct PairEntry
+struct Attribute
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t name;
+    uint64_t value;
 };
 
 struct PairEntryArray
 {
-    PairEntry* data;
+    Attribute* data;
     int32_t size;
     uint32_t capacityBits;
 };
 void hkArrayUtil_reserveMore(void*,PointerArray*,uint32_t);
 void hkStringPtr_ctor_2(void* dest, const void* src);
 
-void hkArrayBase_hkXmlParser_Attribute_pushBack(PairEntryArray* array, void* lock, const PairEntry* entry)
+void hkArrayBase_hkXmlParser_Attribute_pushBack(PairEntryArray* array, void* lock, const Attribute* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (PointerArray*)array, 0x10);
 
-    PairEntry* slot = array->data + array->size;
+    Attribute* slot = array->data + array->size;
     if (slot != 0)
     {
-        hkStringPtr_ctor_2(&slot->unk00, &entry->unk00);
-        hkStringPtr_ctor_2(&slot->unk08, &entry->unk08);
+        hkStringPtr_ctor_2(&slot->name, &entry->name);
+        hkStringPtr_ctor_2(&slot->value, &entry->value);
     }
 
     array->size++;

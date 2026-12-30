@@ -113,7 +113,7 @@ extern "C" __declspec(align(16)) const int32_t hkVector4fComparison_maskToCompar
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 // src: RTTI .?AVhkpRagdollConstraintData@@, Havok 2014.1 hkpRagdollConstraintData::setInBodySpace
-struct LocalHkpRagdollConstraintData : public hkReferencedObject
+struct hkpRagdollConstraintData : public hkReferencedObject
 {
     struct Atoms
     {
@@ -143,7 +143,7 @@ struct LocalHkpRagdollConstraintData : public hkReferencedObject
         const hkVector4f& twistAxisB);
 };
 
-void LocalHkpRagdollConstraintData::setInBodySpace(
+void hkpRagdollConstraintData::setInBodySpace(
     const hkVector4f& pivotA,
     const hkVector4f& pivotB,
     const hkVector4f& planeAxisA,
@@ -177,17 +177,17 @@ void LocalHkpRagdollConstraintData::setInBodySpace(
 
 // @f4 0x141930100
 namespace ns_hkpRagdollConstraintData_setConeLimitStabilization {
-struct Object
+struct hkpRagdollConstraintData
 {
     uint8_t unk000[0x156];
-    uint8_t field156;
+    uint8_t m_atoms_m_coneLimit_m_memOffsetToAngleOffset;
 };
 
-void hkpRagdollConstraintData_setConeLimitStabilization(Object* object, bool flag)
+void hkpRagdollConstraintData_setConeLimitStabilization(hkpRagdollConstraintData* object, bool flag)
 {
     uint8_t value = 0x38;
     uint8_t nonzero = flag != 0;
-    object->field156 = (uint8_t)(value * nonzero);
+    object->m_atoms_m_coneLimit_m_memOffsetToAngleOffset = (uint8_t)(value * nonzero);
 }
 }   // namespace ns_hkpRagdollConstraintData_setConeLimitStabilization
 
@@ -426,16 +426,16 @@ void hkpRagdollConstraintData_setTwistMotor(void* apArg1, void* apArg2)
 
 // @f4 0x1419302a0
 namespace ns_hkpRagdollConstraintData_getTwistMotor {
-struct Object;
+struct hkpRagdollConstraintData;
 
-struct Object
+struct hkpRagdollConstraintData
 {
     uint8_t pad0[0x100];
     void* m100; // +0x100
 };
 
 
-void* hkpRagdollConstraintData_getTwistMotor(Object* apArg1)
+void* hkpRagdollConstraintData_getTwistMotor(hkpRagdollConstraintData* apArg1)
 {
     return apArg1->m100;
 }
@@ -451,16 +451,16 @@ void hkpRagdollConstraintData_setPlaneMotor(void* apArg1, void* apArg2)
 
 // @f4 0x1419302d0
 namespace ns_hkpRagdollConstraintData_getPlaneMotor {
-struct Object;
+struct hkpRagdollConstraintData;
 
-struct Object
+struct hkpRagdollConstraintData
 {
     uint8_t pad0[0x108];
     void* m108; // +0x108
 };
 
 
-void* hkpRagdollConstraintData_getPlaneMotor(Object* apArg1)
+void* hkpRagdollConstraintData_getPlaneMotor(hkpRagdollConstraintData* apArg1)
 {
     return apArg1->m108;
 }
@@ -476,16 +476,16 @@ void hkpRagdollConstraintData_setConeMotor(void* apArg1, void* apArg2)
 
 // @f4 0x141930300
 namespace ns_hkpRagdollConstraintData_getConeMotor {
-struct Object;
+struct hkpRagdollConstraintData;
 
-struct Object
+struct hkpRagdollConstraintData
 {
     uint8_t pad0[0x110];
     void* m110; // +0x110
 };
 
 
-void* hkpRagdollConstraintData_getConeMotor(Object* apArg1)
+void* hkpRagdollConstraintData_getConeMotor(hkpRagdollConstraintData* apArg1)
 {
     return apArg1->m110;
 }
@@ -493,12 +493,12 @@ void* hkpRagdollConstraintData_getConeMotor(Object* apArg1)
 
 // @f4 0x141930310
 namespace ns_hkpRagdollConstraintData_setMotorsEnabled {
-struct Owner
+struct hkpRagdollConstraintData
 {
     char pad00[0xc2];
-    uint8_t flagC2;
+    uint8_t m_atoms_m_ragdollMotors_m_isEnabled;
     char padC3[0x5f];
-    uint8_t flag122;
+    uint8_t m_atoms_m_angFriction_m_isEnabled;
 };
 
 struct Object
@@ -517,11 +517,11 @@ struct Object
     uint64_t slot58;
 };
 
-void hkpRagdollConstraintData_setMotorsEnabled(Owner* owner, Object* buffer, uint8_t value)
+void hkpRagdollConstraintData_setMotorsEnabled(hkpRagdollConstraintData* owner, Object* buffer, uint8_t value)
 {
     bool isZero = (value == 0);
-    owner->flagC2 = value;
-    owner->flag122 = isZero;
+    owner->m_atoms_m_ragdollMotors_m_isEnabled = value;
+    owner->m_atoms_m_angFriction_m_isEnabled = isZero;
 
     if (buffer != 0)
     {
@@ -544,9 +544,9 @@ void hkpRagdollConstraintData_setMotorsEnabled(Owner* owner, Object* buffer, uin
 
 // @f4 0x141930370
 namespace ns_hkpRagdollConstraintData_setTarget {
-struct Object;
+struct hkpRagdollConstraintData;
 
-struct Object
+struct hkpRagdollConstraintData
 {
     uint8_t pad0[0x70];
     unsigned char m70; // +0x70
@@ -556,7 +556,7 @@ struct Object
 
 void hkMatrix3f_setMul(void*, void*, void*);
 
-void hkpRagdollConstraintData_setTarget(Object* apArg1, void* apArg2)
+void hkpRagdollConstraintData_setTarget(hkpRagdollConstraintData* apArg1, void* apArg2)
 {
     hkMatrix3f_setMul(&apArg1->md0, &apArg1->m70, apArg2);
 }
@@ -564,9 +564,9 @@ void hkpRagdollConstraintData_setTarget(Object* apArg1, void* apArg2)
 
 // @f4 0x141930390
 namespace ns_hkpRagdollConstraintData_setTargetRelativeOrientationOfBodies {
-struct Object;
+struct hkpRagdollConstraintData;
 
-struct Object
+struct hkpRagdollConstraintData
 {
     uint8_t pad0[0x30];
     unsigned char m30; // +0x30
@@ -576,7 +576,7 @@ struct Object
 
 void hkMatrix3f_setMul(void*, void*, void*);
 
-void hkpRagdollConstraintData_setTargetRelativeOrientationOfBodies(Object* apArg1, void* apArg2)
+void hkpRagdollConstraintData_setTargetRelativeOrientationOfBodies(hkpRagdollConstraintData* apArg1, void* apArg2)
 {
     hkMatrix3f_setMul(&apArg1->md0, apArg2, &apArg1->m30);
 }
@@ -584,9 +584,9 @@ void hkpRagdollConstraintData_setTargetRelativeOrientationOfBodies(Object* apArg
 
 // @f4 0x1419303b0
 namespace ns_hkpRagdollConstraintData_getTarget {
-struct Object;
+struct hkpRagdollConstraintData;
 
-struct Object
+struct hkpRagdollConstraintData
 {
     uint8_t pad0[0x70];
     unsigned char m70; // +0x70
@@ -596,7 +596,7 @@ struct Object
 
 void hkMatrix3f_setMulInverseMul(void*, void*, void*);
 
-void hkpRagdollConstraintData_getTarget(Object* apArg1, void* apArg2)
+void hkpRagdollConstraintData_getTarget(hkpRagdollConstraintData* apArg1, void* apArg2)
 {
     hkMatrix3f_setMulInverseMul(apArg2, &apArg1->m70, &apArg1->md0);
 }
@@ -615,9 +615,9 @@ int Obj::hkpRagdollConstraintData_getType()
 
 // @f4 0x1419304c0
 namespace ns_hkpRagdollConstraintData_getConstraintInfo {
-struct Object;
+struct hkpRagdollConstraintData;
 
-struct Object
+struct hkpRagdollConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -625,7 +625,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpRagdollConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpRagdollConstraintData_getConstraintInfo(hkpRagdollConstraintData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0x180, apArg2);
 }
@@ -651,18 +651,18 @@ void hkpRagdollConstraintData::setBreachImpulse(float value)
 
 // @f4 0x1419304f0
 namespace ns_hkpRagdollConstraintData_getBreachImpulse {
-struct Object;
+struct hkpRagdollConstraintData;
 
-struct Object
+struct hkpRagdollConstraintData
 {
     uint8_t pad0[0x198];
-    float m198; // +0x198
+    float m_atoms_m_ballSocket_m_breachImpulse; // +0x198
 };
 
 
-float hkpRagdollConstraintData_getBreachImpulse(Object* apArg1)
+float hkpRagdollConstraintData_getBreachImpulse(hkpRagdollConstraintData* apArg1)
 {
-    return apArg1->m198;
+    return apArg1->m_atoms_m_ballSocket_m_breachImpulse;
 }
 }   // namespace ns_hkpRagdollConstraintData_getBreachImpulse
 
@@ -738,15 +738,15 @@ void hkpRagdollConstraintData_setBodyToNotify(hkpRagdollConstraintData* object, 
 
 // @f4 0x141930520
 namespace ns_hkpRagdollConstraintData_getNotifiedBodyIndex {
-struct Object
+struct hkpRagdollConstraintData
 {
     uint8_t unk000[0x193];
-    uint8_t flags;
+    uint8_t m_atoms_m_ballSocket_m_bodiesToNotify;
 };
 
-uint32_t hkpRagdollConstraintData_getNotifiedBodyIndex(Object* object)
+uint32_t hkpRagdollConstraintData_getNotifiedBodyIndex(hkpRagdollConstraintData* object)
 {
-    return object->flags >> 1;
+    return object->m_atoms_m_ballSocket_m_bodiesToNotify >> 1;
 }
 }   // namespace ns_hkpRagdollConstraintData_getNotifiedBodyIndex
 
@@ -856,19 +856,19 @@ uint32_t* hkpRagdollConstraintData_setInertiaStabilizationFactor(State* state, u
 
 // @f4 0x1419305d0
 namespace ns_hkpRagdollConstraintData_getRuntimeInfo {
-struct Object;
+struct RuntimeInfo;
 
-struct Object
+struct RuntimeInfo
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int m_sizeOfExternalRuntime; // +0x0
+    int m_numSolverResults; // +0x4
 };
 
 
-void hkpRagdollConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
+void hkpRagdollConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
-    apArg3->m4 = 0x12;
-    apArg3->m0 = 0xb0;
+    apArg3->m_numSolverResults = 0x12;
+    apArg3->m_sizeOfExternalRuntime = 0xb0;
 }
 }   // namespace ns_hkpRagdollConstraintData_getRuntimeInfo
 

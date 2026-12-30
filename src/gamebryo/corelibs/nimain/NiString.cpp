@@ -18,17 +18,17 @@
 
 // @f4 0x142972320
 namespace ns_NiString_ctor_uint64 {
-struct Holder {
-    char* text;
+struct NiString {
+    char* m_kHandle;
 };
 char* NiString_Allocate(void* source);
 
 // Takes an empty text buffer from NiString_Allocate, storing its length in the header 8 bytes before it.
-Holder* NiString_ctor_uint64(Holder* holder, void* source)
+NiString* NiString_ctor_uint64(NiString* holder, void* source)
 {
-    holder->text = NiString_Allocate(source);
-    *holder->text = 0;
-    char* text = holder->text;
+    holder->m_kHandle = NiString_Allocate(source);
+    *holder->m_kHandle = 0;
+    char* text = holder->m_kHandle;
     if (text) {
         *reinterpret_cast<size_t*>(text - 8) = strlen(text);
     }
@@ -38,17 +38,17 @@ Holder* NiString_ctor_uint64(Holder* holder, void* source)
 
 // @f4 0x142972360
 namespace ns_NiString_ctor_int {
-struct Holder {
-    char* text;
+struct NiString {
+    char* m_kHandle;
 };
 char* NiString_Allocate(void* source);
 
 // Takes an empty text buffer of the size (none when negative) from NiString_Allocate, storing its length before it.
-Holder* NiString_ctor_int(Holder* holder, int size)
+NiString* NiString_ctor_int(NiString* holder, int size)
 {
-    holder->text = NiString_Allocate(reinterpret_cast<void*>(static_cast<intptr_t>(size < 0 ? 0 : size)));
-    *holder->text = 0;
-    char* text = holder->text;
+    holder->m_kHandle = NiString_Allocate(reinterpret_cast<void*>(static_cast<intptr_t>(size < 0 ? 0 : size)));
+    *holder->m_kHandle = 0;
+    char* text = holder->m_kHandle;
     if (text) {
         *reinterpret_cast<size_t*>(text - 8) = strlen(text);
     }
@@ -66,11 +66,11 @@ struct CharacterStorage
     char text[8];
 };
 
-struct OwnedText
+struct NiString
 {
     char* text;
 
-    OwnedText* NiString_ctor_char(char character);
+    NiString* NiString_ctor_char(char character);
 
     void RefreshLength()
     {
@@ -85,7 +85,7 @@ struct OwnedText
 
 void* NiMalloc_uint64(size_t allocationSize);
 
-OwnedText* OwnedText::NiString_ctor_char(char character)
+NiString* NiString::NiString_ctor_char(char character)
 {
     CharacterStorage* storage = static_cast<CharacterStorage*>(NiMalloc_uint64(sizeof(CharacterStorage)));
     storage->allocationSize = sizeof(CharacterStorage);
@@ -102,16 +102,16 @@ OwnedText* OwnedText::NiString_ctor_char(char character)
 
 // @f4 0x142972430
 namespace ns_NiString_ctor_char_2 {
-struct Holder {
-    char* text;
+struct NiString {
+    char* m_kHandle;
 };
 char* NiString_AllocateAndCopy(void* source);
 
 // Takes the text from NiString_AllocateAndCopy, storing its length in the header 8 bytes before it.
-Holder* NiString_ctor_char_2(Holder* holder, void* source)
+NiString* NiString_ctor_char_2(NiString* holder, void* source)
 {
     char* text = NiString_AllocateAndCopy(source);
-    holder->text = text;
+    holder->m_kHandle = text;
     if (text) {
         *reinterpret_cast<size_t*>(text - 8) = strlen(text);
     }
@@ -129,14 +129,14 @@ struct StrHead {
 };
 
 // Stand-in for the string owner (Q5 flagged until include/ has the class).
-class Owner {
+class NiString {
 public:
     char* f00;            // +0x00
 
-    Owner* NiString_ctor_BSFixedString(void* a2);
+    NiString* NiString_ctor_BSFixedString(void* a2);
 };
 
-Owner* Owner::NiString_ctor_BSFixedString(void* self)
+NiString* NiString::NiString_ctor_BSFixedString(void* self)
 {
     f00 = NiString_AllocateAndCopy(BSFixedString_QString(self));
     if (f00) {
@@ -152,24 +152,24 @@ Owner* Owner::NiString_ctor_BSFixedString(void* self)
 
 // @f4 0x1429724e0
 namespace ns_NiString_dtor {
-struct Holder {
-    char* text;
+struct NiString {
+    char* m_kHandle;
 };
 void NiFree_NiMemoryDefines(void* block);
 
 // Releases the shared text (reference count 16 bytes before it), freeing its block (24 bytes before) on the last one.
-void NiString_dtor(Holder* holder)
+void NiString_dtor(NiString* holder)
 {
-    char* text = holder->text;
+    char* text = holder->m_kHandle;
     if (text) {
         _InterlockedDecrement64(reinterpret_cast<long long*>(text - 0x10));
         if (*reinterpret_cast<long long*>(text - 0x10) == 0) {
-            if (holder->text) {
-                NiFree_NiMemoryDefines(holder->text - 0x18);
-                holder->text = 0;
+            if (holder->m_kHandle) {
+                NiFree_NiMemoryDefines(holder->m_kHandle - 0x18);
+                holder->m_kHandle = 0;
             }
         }
-        holder->text = 0;
+        holder->m_kHandle = 0;
     }
 }
 }   // namespace ns_NiString_dtor
@@ -199,24 +199,24 @@ bool StringHolder::NiString_IsEmpty() const
 
 // @f4 0x142972580
 namespace ns_NiString_Empty {
-struct Holder {
-    char* text;
+struct NiString {
+    char* m_kHandle;
 };
 void NiFree_NiMemoryDefines(void* block);
 
 // Releases the shared text (reference count 16 bytes before it), freeing its block (24 bytes before) on the last one.
-void NiString_Empty(Holder* holder)
+void NiString_Empty(NiString* holder)
 {
-    char* text = holder->text;
+    char* text = holder->m_kHandle;
     if (text) {
         _InterlockedDecrement64(reinterpret_cast<long long*>(text - 0x10));
         if (*reinterpret_cast<long long*>(text - 0x10) == 0) {
-            if (holder->text) {
-                NiFree_NiMemoryDefines(holder->text - 0x18);
-                holder->text = 0;
+            if (holder->m_kHandle) {
+                NiFree_NiMemoryDefines(holder->m_kHandle - 0x18);
+                holder->m_kHandle = 0;
             }
         }
-        holder->text = 0;
+        holder->m_kHandle = 0;
     }
 }
 }   // namespace ns_NiString_Empty
@@ -422,13 +422,13 @@ uint8_t* NiString_GetSubstring_char(uint8_t* self, uint8_t* a1, uint32_t a2, uin
 namespace ns_NiString_Find {
 // src: PC_PDB_2019 0x142972990
 
-struct NiStringFind
+struct NiString
 {
     char* m_kHandle;
     unsigned int Find(char c, unsigned int uiStart) const;
 };
 
-unsigned int NiStringFind::Find(char c, unsigned int uiStart) const
+unsigned int NiString::Find(char c, unsigned int uiStart) const
 {
     if (!m_kHandle || uiStart >= *(unsigned int*)(m_kHandle - 8))
         return 0xffffffff;
@@ -442,18 +442,18 @@ unsigned int NiStringFind::Find(char c, unsigned int uiStart) const
 
 // @f4 0x1429729e0
 namespace ns_NiString_Find_2 {
-struct String {
-    char* data;
+struct NiString {
+    char* m_kHandle;
 };
 
-int NiString_Find(String* self, const char* sub, uint32_t start)
+int NiString_Find(NiString* self, const char* sub, uint32_t start)
 {
-    if (!self->data || start >= *(uint32_t*)(self->data - 8) || !sub || !*sub)
+    if (!self->m_kHandle || start >= *(uint32_t*)(self->m_kHandle - 8) || !sub || !*sub)
         return -1;
-    char* found = strstr(self->data + start, sub);
+    char* found = strstr(self->m_kHandle + start, sub);
     if (!found)
         return -1;
-    int index = (int)(found - self->data);
+    int index = (int)(found - self->m_kHandle);
     if (index < 0)
         index = -1;
     return index;
@@ -546,22 +546,22 @@ unsigned int NiString::FindReverse(char c) const
 
 // @f4 0x142972bd0
 namespace ns_NiString_FindOneOf {
-struct String
+struct NiString
 {
     int32_t NiString_FindOneOf(const char* characters, uint32_t start) const;
 
-    char* text;
+    char* m_kHandle;
 };
 
 // Returns the index of the first character at or after start that is one of characters, or -1 when there is none.
-int32_t String::NiString_FindOneOf(const char* characters, uint32_t start) const
+int32_t NiString::NiString_FindOneOf(const char* characters, uint32_t start) const
 {
-    if (!characters || !*characters || !text)
+    if (!characters || !*characters || !m_kHandle)
         return -1;
-    const char* found = strpbrk(text + start, characters);
+    const char* found = strpbrk(m_kHandle + start, characters);
     if (!found)
         return -1;
-    int32_t index = (int32_t)(found - text);
+    int32_t index = (int32_t)(found - m_kHandle);
     if (index < 0)
         index = -1;
     return index;
@@ -1857,7 +1857,7 @@ struct RGBColor
 
 char* NiString_Allocate(size_t length);   // a string block for the given length
 
-class TextString
+class NiColor
 {
 public:
     // The header before the characters.
@@ -1866,7 +1866,7 @@ public:
         size_t length;
     };
 
-    TextString(const char* text)
+    NiColor(const char* text)
     {
         handle = MakeHandle(text);
         UpdateLength();
@@ -1894,16 +1894,16 @@ public:
             GetHeader()->length = strlen(handle);
     }
 
-    static TextString NiString_FromRGB(RGBColor& color);
+    static NiColor NiString_FromRGB(RGBColor& color);
 
     char* handle;
 };
 
-TextString TextString::NiString_FromRGB(RGBColor& color)
+NiColor NiColor::NiString_FromRGB(RGBColor& color)
 {
     char text[128];
     FormatTextBuffer(text, 128, "#RGB(%f, %f, %f)", color.r, color.g, color.b);
-    TextString result(text);
+    NiColor result(text);
     return result;
 }
 }   // namespace ns_NiString_FromRGB
@@ -1950,15 +1950,15 @@ NiString NiString::FromRGBA(NiColorA& kColor)
 
 // @f4 0x142974900
 namespace ns_NiString_operator_assign {
-struct Holder {
-    void* value;
+struct NiString {
+    void* m_kHandle;
 };
-void NiString_SetBuffer(Holder* holder, Holder* other);
+void NiString_SetBuffer(NiString* holder, NiString* other);
 
 // Assigns from the other holder unless both already hold the same value.
-Holder* NiString_operator_assign(Holder* holder, Holder* other)
+NiString* NiString_operator_assign(NiString* holder, NiString* other)
 {
-    if (other->value != holder->value) {
+    if (other->m_kHandle != holder->m_kHandle) {
         NiString_SetBuffer(holder, other);
     }
     return holder;

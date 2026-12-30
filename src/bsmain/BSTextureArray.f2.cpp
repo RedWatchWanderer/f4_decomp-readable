@@ -5,22 +5,22 @@
 
 // @f4 0x141ce5c60
 // Reasoned: sets a value (stored as float) and marks the set dirty (0x58) when it changes.
-struct BSTextureArray_Texture_SetLODLevel_Values
+struct Texture
 {
     void BSTextureArray_Texture_SetLODLevel(uint32_t index, uint32_t value);
 
     uint8_t unk00[0x48];
-    float*  values; // 0x48
+    float*  pfLODLevel; // 0x48
     uint8_t unk50[8];
-    bool    dirty;  // 0x58
+    bool    bDirty;  // 0x58
 };
 
-void BSTextureArray_Texture_SetLODLevel_Values::BSTextureArray_Texture_SetLODLevel(uint32_t index, uint32_t value)
+void Texture::BSTextureArray_Texture_SetLODLevel(uint32_t index, uint32_t value)
 {
     float f = (float)value;
-    if (f != values[index])
+    if (f != pfLODLevel[index])
     {
-        values[index] = f;
-        dirty = true;
+        pfLODLevel[index] = f;
+        bDirty = true;
     }
 }

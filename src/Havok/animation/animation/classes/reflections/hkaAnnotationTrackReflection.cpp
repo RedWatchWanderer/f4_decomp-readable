@@ -56,9 +56,9 @@ hkArrayBase_hkaAnnotationTrack_Annotation_ctor::hkArrayBase_hkaAnnotationTrack_A
 
 // @f4 0x141a68dd0
 namespace ns_hkaAnnotationTrack_Annotation_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct Annotation;
 
-struct Object
+struct Annotation
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -66,7 +66,7 @@ struct Object
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkaAnnotationTrack_Annotation_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkaAnnotationTrack_Annotation_ctor_hkFinishLoadedObjectFlag(Annotation* apArg1)
 {
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m8);
     return apArg1;

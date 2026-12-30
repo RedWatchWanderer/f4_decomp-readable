@@ -10,43 +10,43 @@
 // @f4 0x141c1e530
 namespace ns_NiColorData_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, the count so far at +8)
-class ColorDataBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();
     virtual size_t Read(void* buffer, size_t bytes);   // slot 5
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398)
-struct ColorDataStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    ColorDataBinaryStream* input;   // 398
+    NiBinaryStream* m_pkIstr;   // 398
 };
 
 // src: modding community (NiStreamLoadBinary, inlined)
 template <class T>
-inline void ColorDataLoadBinary(ColorDataStream& stream, T& value)
+inline void ColorDataLoadBinary(NiStream& stream, T& value)
 {
-    ColorDataBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
-typedef void* (*ColorKeyLoader)(ColorDataStream& stream, uint32_t count);
+typedef void* (*ColorKeyLoader)(NiStream& stream, uint32_t count);
 extern ColorKeyLoader NiAnimationKey_ms_loaders_18[];   // NiAnimationKey's per-type key loaders
 
-struct NiColorDataView;
-void NiObject_LoadBinary(NiColorDataView* data, ColorDataStream& stream);                       // NiObject::LoadBinary
-void NiColorData_ReplaceAnim(NiColorDataView* data, void* keys, uint32_t count, int32_t type);     // NiColorData::ReplaceAnim
+struct NiColorData;
+void NiObject_LoadBinary(NiColorData* data, NiStream& stream);                       // NiObject::LoadBinary
+void NiColorData_ReplaceAnim(NiColorData* data, void* keys, uint32_t count, int32_t type);     // NiColorData::ReplaceAnim
 
 // src: RTTI (.?AVNiColorData@@)
-struct NiColorDataView {
+struct NiColorData {
     uint8_t unk00[8];
 };
 
 // src: RTTI (slot 27 of NiColorData's vtable) and Gamebryo (NiColorData::LoadBinary): the base object, the key count
 // and, when there are keys, their type and the keys read by that type's loader.
-void LoadBinary(NiColorDataView* data, ColorDataStream& stream)
+void LoadBinary(NiColorData* data, NiStream& stream)
 {
     NiObject_LoadBinary(data, stream);
     uint32_t count;
@@ -254,7 +254,7 @@ void NiColorData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, flo
 // @f4 0x141c1e980
 namespace ns_NiColorData_GetSequenceData {
 struct Object;
-struct Object2;
+struct NiColorData;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -266,13 +266,13 @@ struct Object
     int m8;
 };
 
-struct Object2
+struct NiColorData
 {
     uint8_t pad0[0x10];
-    int m10;
+    int m_uiNumKeys;
     uint8_t pad14[0x4];
-    void* m18;
-    int m20;
+    void* m_pkKeys;
+    int m_eType;
 };
 
 struct Object3
@@ -298,7 +298,7 @@ extern "C" void NiObject_CreateDeepCopy(void*, void*, float, void*);
 extern "C" void NiColorData_ReplaceAnim(void*, void*, int, int);
 extern "C" void NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 
-void NiColorData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Object3* apArg4)
+void NiColorData_GetSequenceData(NiColorData* apArg1, float apArg2, float apArg3, Object3* apArg4)
 {
     Object* tmp;
     int tmp2;
@@ -310,15 +310,15 @@ void NiColorData_GetSequenceData(Object2* apArg1, float apArg2, float apArg3, Ob
     {
         _InterlockedIncrement((long*)&tmp->m8);
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->m_uiNumKeys != 0)
     {
-        int value2 = apArg1->m10;
-        void* value3 = apArg1->m18;
-        int value4 = apArg1->m20;
+        int value2 = apArg1->m_uiNumKeys;
+        void* value3 = apArg1->m_pkKeys;
+        int value4 = apArg1->m_eType;
         tmp3 = 0;
         tmp2 = 0;
         NiAnimationKey_CopySequence(3, value4, value3, value2, apArg2, apArg3, &tmp3, &tmp2);
-        NiColorData_ReplaceAnim(value8, tmp3, tmp2, apArg1->m20);
+        NiColorData_ReplaceAnim(value8, tmp3, tmp2, apArg1->m_eType);
     }
     if ((void*)apArg4->m0 != (void*)value8)
     {

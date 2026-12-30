@@ -15,12 +15,12 @@ static SpellMemory& spellMemory() {
         MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer;
 }
-struct SpellListData {
+struct SpellData {
     SpellItem** spells;
     TESLevSpell** leveled;
     TESShout** shouts;
     unsigned count, leveledCount, shoutCount;
-    SpellListData() : spells(0), leveled(0), shouts(0), count(0), leveledCount(0), shoutCount(0) {}
+    SpellData() : spells(0), leveled(0), shouts(0), count(0), leveledCount(0), shoutCount(0) {}
     static void* operator new(size_t size) {
         return spellMemory().MemoryManager_Allocate(size, 0, false);
     }
@@ -31,7 +31,7 @@ inline void* operator new[](size_t size, SpellAllocation) {
 }
 struct TESSpellList {
     void* vtable;
-    SpellListData* data;
+    SpellData* data;
 };
 bool TESSpellList_AddSpell_SpellItem(TESSpellList* list, SpellItem* spell) {
     if (spell) {
@@ -48,7 +48,7 @@ bool TESSpellList_AddSpell_SpellItem(TESSpellList* list, SpellItem* spell) {
             return false;
         bool append = true;
         if (!list->data)
-            list->data = new SpellListData();
+            list->data = new SpellData();
         else if (list->data->spells) {
             for (unsigned i = 0; i < list->data->count; ++i) {
                 if (!list->data->spells[i]) {

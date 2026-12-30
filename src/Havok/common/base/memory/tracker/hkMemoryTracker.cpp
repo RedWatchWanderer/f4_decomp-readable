@@ -91,16 +91,16 @@ void* hkMemoryTracker_getInstance()
 
 // @f4 0x141ac3560
 namespace ns_hkDummyMemoryTrackerImpl_scalar_deleting_dtor {
-struct Object;
+struct hkDummyMemoryTrackerImpl;
 
-struct Object
+struct hkDummyMemoryTrackerImpl
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkMemoryTracker_vftable[];
 
-Object* hkDummyMemoryTrackerImpl_scalar_deleting_dtor(Object* apArg1)
+hkDummyMemoryTrackerImpl* hkDummyMemoryTrackerImpl_scalar_deleting_dtor(hkDummyMemoryTrackerImpl* apArg1)
 {
     apArg1->m0 = hkMemoryTracker_vftable;
     return apArg1;
@@ -109,16 +109,16 @@ Object* hkDummyMemoryTrackerImpl_scalar_deleting_dtor(Object* apArg1)
 
 // @f4 0x141ac3570
 namespace ns_hkMemoryTracker_scalar_deleting_dtor {
-struct Object;
+struct hkMemoryTracker;
 
-struct Object
+struct hkMemoryTracker
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkMemoryTracker_vftable[];
 
-Object* hkMemoryTracker_scalar_deleting_dtor(Object* apArg1)
+hkMemoryTracker* hkMemoryTracker_scalar_deleting_dtor(hkMemoryTracker* apArg1)
 {
     apArg1->m0 = hkMemoryTracker_vftable;
     return apArg1;

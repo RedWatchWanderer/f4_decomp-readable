@@ -302,7 +302,7 @@ struct DXGI_SWAP_CHAIN_DESC {
   int SwapEffect;
   unsigned Flags;
 };
-struct LUID_ {
+struct _LUID {
   unsigned long LowPart;
   long HighPart;
 };
@@ -315,7 +315,7 @@ struct DXGI_ADAPTER_DESC {
   size_t DedicatedVideoMemory;
   size_t DedicatedSystemMemory;
   size_t SharedSystemMemory;
-  LUID_ AdapterLuid;
+  _LUID AdapterLuid;
 };
 
 struct IUnknown_ {

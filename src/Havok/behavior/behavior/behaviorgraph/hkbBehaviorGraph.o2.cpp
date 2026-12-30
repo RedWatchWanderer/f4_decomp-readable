@@ -735,17 +735,17 @@ void hkbBehaviorGraph::setActiveGeneratorLocalTime(hkbContext const& context, hk
 
 // @f4 0x14173d880
 namespace ns_hkbBehaviorGraph_getNodeClone {
-struct Owner
+struct hkbBehaviorGraph
 {
     uint8_t unk00[0x118];
-    void* unk118;
+    void* m_nodeTemplateToCloneMap;
 };
 
 void* hkMapBase_getWithDefault_uint64(void* target, void* arg, int flags);
 
-void* hkbBehaviorGraph_getNodeClone(Owner* owner, void* arg)
+void* hkbBehaviorGraph_getNodeClone(hkbBehaviorGraph* owner, void* arg)
 {
-    void* target = owner->unk118;
+    void* target = owner->m_nodeTemplateToCloneMap;
     if (target != 0)
         return hkMapBase_getWithDefault_uint64(target, arg, 0);
     return arg;
@@ -907,12 +907,12 @@ int64_t hkbBehaviorGraph_getNodeTemplate(int64_t self,int64_t nodeClone)
 
 // @f4 0x14173de90
 namespace ns_hkbBehaviorGraph_setGlobalTransitionData {
-struct Object;
+struct hkbBehaviorGraph;
 
-struct Object
+struct hkbBehaviorGraph
 {
     uint8_t pad0[0xe8];
-    void* me8; // +0xe8
+    void* m_globalTransitionData; // +0xe8
 };
 
 struct HkReferencedObject
@@ -958,34 +958,34 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbBehaviorGraph_setGlobalTransitionData(Object* apArg1, void* apArg2)
+void hkbBehaviorGraph_setGlobalTransitionData(hkbBehaviorGraph* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->me8 != 0)
+    if (apArg1->m_globalTransitionData != 0)
     {
-        HkRemoveReference(apArg1->me8);
+        HkRemoveReference(apArg1->m_globalTransitionData);
     }
-    apArg1->me8 = apArg2;
+    apArg1->m_globalTransitionData = apArg2;
 }
 }   // namespace ns_hkbBehaviorGraph_setGlobalTransitionData
 
 // @f4 0x14173df20
 namespace ns_hkbBehaviorGraph_getGlobalTransitionData {
-struct Object;
+struct hkbBehaviorGraph;
 
-struct Object
+struct hkbBehaviorGraph
 {
     uint8_t pad0[0xe8];
-    void* me8; // +0xe8
+    void* m_globalTransitionData; // +0xe8
 };
 
 
-void* hkbBehaviorGraph_getGlobalTransitionData(Object* apArg1)
+void* hkbBehaviorGraph_getGlobalTransitionData(hkbBehaviorGraph* apArg1)
 {
-    return apArg1->me8;
+    return apArg1->m_globalTransitionData;
 }
 }   // namespace ns_hkbBehaviorGraph_getGlobalTransitionData
 
@@ -1004,16 +1004,16 @@ public:
 
 extern Object hkContainerHeapAllocator_s_alloc;
 
-struct Owner {
+struct hkbBehaviorGraph {
     uint8_t unk00[0x40];
-    uint16_t flag;
+    uint16_t m_id;
 };
 
-void hkbBehaviorGraph_computeUniqueNodeIdsInternal(Owner* owner, void* tag, ValueBuffer* buffer);
+void hkbBehaviorGraph_computeUniqueNodeIdsInternal(hkbBehaviorGraph* owner, void* tag, ValueBuffer* buffer);
 
-void hkbBehaviorGraph_computeUniqueNodeIds(Owner* owner, void* tag)
+void hkbBehaviorGraph_computeUniqueNodeIds(hkbBehaviorGraph* owner, void* tag)
 {
-    if (owner->flag != 0)
+    if (owner->m_id != 0)
         return;
 
     ValueBuffer buffer;
@@ -1043,22 +1043,22 @@ union Object {
     SharedCount shared;
 };
 
-struct Stack {
+struct hkbBehaviorGraph {
     uint8_t unk00[0x90];
-    uint16_t* freeList;
+    uint16_t* m_uniqueIdPool_m_data;
     Object count;
     uint8_t unk9c[0x10c];
-    uint16_t nextId;
+    uint16_t m_nextUniqueId;
 };
 
-uint16_t hkbBehaviorGraph_getUniqueIdForTransitionEffect(Stack* stack)
+uint16_t hkbBehaviorGraph_getUniqueIdForTransitionEffect(hkbBehaviorGraph* stack)
 {
     if (stack->count.fast == 0) {
-        return stack->nextId++;
+        return stack->m_nextUniqueId++;
     }
 
     int index = stack->count.shared;
-    uint16_t* list = stack->freeList;
+    uint16_t* list = stack->m_uniqueIdPool_m_data;
     uint16_t result = list[index - 1];
     stack->count.shared = index - 1;
     return result;
@@ -1100,9 +1100,9 @@ struct hkReferencedObject {
     };
 };
 
-struct hkRefPtr {
+struct hkRefVariant {
     const hkReferencedObject* m_pntr;
-    ~hkRefPtr() {
+    ~hkRefVariant() {
         const hkReferencedObject* p = m_pntr;
         if (p && p->m_memSizeAndFlags != 0) {
             long oldVal;
@@ -1120,7 +1120,7 @@ struct hkRefPtr {
 };
 
 struct hkArrayBase {
-    hkRefPtr* m_data;
+    hkRefVariant* m_data;
     int m_size;
     int m_capacityAndFlags;
 
@@ -1129,9 +1129,9 @@ struct hkArrayBase {
 
 // src: PC_PDB_2019 0x141747060
 void hkArrayBase::clear() {
-    hkRefPtr* p = m_data;
+    hkRefVariant* p = m_data;
     for (int i = m_size - 1; i >= 0; --i) {
-        p[i].~hkRefPtr();
+        p[i].~hkRefVariant();
     }
     m_size = 0;
 }

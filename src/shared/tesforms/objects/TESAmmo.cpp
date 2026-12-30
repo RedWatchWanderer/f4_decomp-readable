@@ -222,33 +222,33 @@ void TESAmmo_InitializeData(Self* self)
 
 // @f4 0x14030ca60
 namespace ns_TESAmmo_Load {
-struct PluginFile
+struct TESFile
 {
-    int32_t lastError;
-    PluginFile* parent;
+    int32_t m_lastError;
+    TESFile* pThreadSafeParent;
     unsigned char threadFileMap[0x30];
-    void* pageCache;
-    void* lockedFile;
-    void* file;
-    void* formUserDataBits;
-    void* formVersionBits;
-    void* formIDBits;
+    void* spPageCache;
+    void* m_pLockedFile;
+    void* m_pFile;
+    void* pFormUserDataBitArray;
+    void* pFormVersionBitArray;
+    void* pFormIDBitArray;
     char filename[260];
     char directory[260];
-    char* buffer;
-    uint32_t bufferCapacity;
-    uint32_t firstCellOffset;
-    uint32_t currentCellOffset;
-    void* currentCell;
-    uint32_t currentReferenceOffset;
-    uint32_t formType;
-    uint32_t formSize;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t versionControlRevision;
-    uint32_t chunkType;
+    char* m_pBuffer;
+    uint32_t m_uiBufferAllocSize;
+    uint32_t m_firstCellOffset;
+    uint32_t m_currCellOffset;
+    void* m_pCurrCell;
+    uint32_t m_currRefOffset;
+    uint32_t m_currentform_form;
+    uint32_t m_currentform_length;
+    uint32_t m_currentform_flags;
+    uint32_t m_currentform_iFormID;
+    uint32_t m_currentform_iVersionControl;
+    uint16_t m_currentform_sFormVersion;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
     uint32_t chunkSize;
 };
 
@@ -297,38 +297,38 @@ struct Icon { void** dispatch; const char* path; };
 struct MessageIcon { void** dispatch; const char* path; char iconData[0x18]; };
 struct Destructible { void** dispatch; void* data; void* flags; };
 struct EquipSounds { uint64_t pickup, drop; };
-struct AmmoData { uint64_t projectile; unsigned health; unsigned char flags; float damage; };
+struct AMMO_DATA { uint64_t projectile; unsigned health; unsigned char flags; float damage; };
 struct AmmoRecord { unsigned projectile; unsigned char flags; float damage; unsigned health; };
-struct Ammo : BoundAmmo, FullNameComponent, ModelComponent, Icon, MessageIcon, Destructible, EquipSounds, DescriptionComponent {
+struct TESAmmo : BoundAmmo, FullNameComponent, ModelComponent, Icon, MessageIcon, Destructible, EquipSounds, DescriptionComponent {
     char keywordData[0x30];
-    AmmoData ammo;
-    uint64_t shortName;
+    AMMO_DATA ammo;
+    uint64_t ShortDesc;
     ModelComponent casing;
-    bool TESAmmo_Load(PluginFile*);
+    bool TESAmmo_Load(TESFile*);
 };
 extern __declspec(thread) int32_t etMemContextS;
-unsigned char TESFile_GetTESForm(PluginFile*);
-void TESForm_LoadData(Ammo*,PluginFile*,void*,unsigned);
-void TESModel_LoadModelChildDataChunk(ModelComponent*,PluginFile*);
-void TESFile_GetChunkData_char(PluginFile*,void*);
-void BGSLocalizedString_LoadChunk(void*,PluginFile*);
-void TESTexture_LoadTextureChunk(Icon*,PluginFile*);
-void BGSMessageIcon_LoadMessageIcon(MessageIcon*,PluginFile*);
-void BGSKeywordForm_Load(void*,PluginFile*);
-void BGSDestructibleObjectForm_LoadChunk(Destructible*,PluginFile*);
-void TESForm_LoadForm(Ammo*, PluginFile*);
-void TESForm_SetInitialized(Ammo*, bool);
-int32_t TESFile_GetTESChunk(PluginFile*);
-bool TESFile_NextChunk(PluginFile*);
-bool TESFile_GetChunkData_uint(PluginFile*, void*, uint32_t);
-void TESForm_LoadVMData(Ammo*, PluginFile*);
-void TESDescription_LoadDescriptionData(DescriptionComponent*, PluginFile*);
-void TESModel_LoadModelChunk(ModelComponent*, PluginFile*);
+unsigned char TESFile_GetTESForm(TESFile*);
+void TESForm_LoadData(TESAmmo*,TESFile*,void*,unsigned);
+void TESModel_LoadModelChildDataChunk(ModelComponent*,TESFile*);
+void TESFile_GetChunkData_char(TESFile*,void*);
+void BGSLocalizedString_LoadChunk(void*,TESFile*);
+void TESTexture_LoadTextureChunk(Icon*,TESFile*);
+void BGSMessageIcon_LoadMessageIcon(MessageIcon*,TESFile*);
+void BGSKeywordForm_Load(void*,TESFile*);
+void BGSDestructibleObjectForm_LoadChunk(Destructible*,TESFile*);
+void TESForm_LoadForm(TESAmmo*, TESFile*);
+void TESForm_SetInitialized(TESAmmo*, bool);
+int32_t TESFile_GetTESChunk(TESFile*);
+bool TESFile_NextChunk(TESFile*);
+bool TESFile_GetChunkData_uint(TESFile*, void*, uint32_t);
+void TESForm_LoadVMData(TESAmmo*, TESFile*);
+void TESDescription_LoadDescriptionData(DescriptionComponent*, TESFile*);
+void TESModel_LoadModelChunk(ModelComponent*, TESFile*);
 void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*, uint64_t, uint64_t);
 void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
-void TESFullName_LoadFullNameChunk(FullNameComponent*, PluginFile*);
-void BGSMod_Template_Items_Load(void*, PluginFile*);
-void TESForm_LoadSoundTagComponent(Ammo*, PluginFile*);
+void TESFullName_LoadFullNameChunk(FullNameComponent*, TESFile*);
+void BGSMod_Template_Items_Load(void*, TESFile*);
+void TESForm_LoadSoundTagComponent(TESAmmo*, TESFile*);
 enum SubrecordType {
     kVMAD = 0x44414d56,
     kDESC = 0x43534544,
@@ -372,7 +372,7 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-bool Ammo::TESAmmo_Load(PluginFile* file)
+bool TESAmmo::TESAmmo_Load(TESFile* file)
 {
     if(TESFile_GetTESForm(file)!=44) return false;
     TESForm_LoadForm(this, file);
@@ -381,9 +381,9 @@ bool Ammo::TESAmmo_Load(PluginFile* file)
     int32_t chunk = TESFile_GetTESChunk(file);
 
 
-    typedef void (*ReadComponent)(Ammo*, PluginFile*);
-    typedef void (*SetEditorID)(Ammo*, const char*);
-    typedef void* (*GetObjectTemplate)(Ammo*);
+    typedef void (*ReadComponent)(TESAmmo*, TESFile*);
+    typedef void (*SetEditorID)(TESAmmo*, const char*);
+    typedef void* (*GetObjectTemplate)(TESAmmo*);
     while (chunk) {
         switch (chunk) {
         case kVMAD:
@@ -444,7 +444,7 @@ bool Ammo::TESAmmo_Load(PluginFile* file)
             break;
 
         case kDATA:
-            if(file->formVersion<62) TESForm_LoadData(this,file,&ammo,24);
+            if(file->m_currentform_sFormVersion<62) TESForm_LoadData(this,file,&ammo,24);
             else TESForm_LoadData(this,file,0,0);
             break;
         case kNAM2:
@@ -468,7 +468,7 @@ bool Ammo::TESAmmo_Load(PluginFile* file)
         case kKSIZ: BGSKeywordForm_Load(keywordData,file); break;
         case kYNAM: { unsigned id=0; TESFile_GetChunkData_uint(file,&id,4); pickup=id; break; }
         case kZNAM: { unsigned id=0; TESFile_GetChunkData_uint(file,&id,4); drop=id; break; }
-        case kONAM: BGSLocalizedString_LoadChunk(&shortName,file); break;
+        case kONAM: BGSLocalizedString_LoadChunk(&ShortDesc,file); break;
         case kDNAM: {
             AmmoRecord record; record.projectile=0; record.flags=0; record.damage=0.f; record.health=0;
             TESFile_GetChunkData_uint(file,&record,sizeof(record));
@@ -1083,23 +1083,23 @@ namespace ns_TESAmmo_LoadGame {
 struct Arg;
 
 // src: reasoned name
-struct Member {
+struct TESValueForm {
     char unknown000[1];
 };
 
 // An object with a member at +0xe0.  src: reasoned name
-struct Owner {
+struct TESAmmo {
     char unknown000[0xe0];
-    Member member;
+    TESValueForm member;
 
     void TESAmmo_LoadGame(Arg* arg);
 };
 
-void TESForm_LoadGame(Owner* owner, Arg* arg);
-void TESValueForm_LoadGame(Member* member, Arg* arg);
+void TESForm_LoadGame(TESAmmo* owner, Arg* arg);
+void TESValueForm_LoadGame(TESValueForm* member, Arg* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::TESAmmo_LoadGame(Arg* arg)
+void TESAmmo::TESAmmo_LoadGame(Arg* arg)
 {
     TESForm_LoadGame(this, arg);
     TESValueForm_LoadGame(&member, arg);
@@ -1110,9 +1110,9 @@ void Owner::TESAmmo_LoadGame(Arg* arg)
 namespace ns_TESAmmo_HandleRemoveItemFromContainer {
 extern "C" void ExtraDataList_RemoveExtra_uchar(void* self, uint8_t value);
 
-struct Obj {
+struct TESAmmo {
     uint8_t unk000[0x160];
-    void* unk160;
+    void* data_pProjectile;
 };
 
 struct Sub {
@@ -1120,14 +1120,14 @@ struct Sub {
     uint32_t unk0c0;
 };
 
-struct Arg {
+struct TESObjectREFR {
     uint8_t unk000[0x100];
-    void* unk100;
+    void* spExtraList;
 };
 
-extern "C" void TESAmmo_HandleRemoveItemFromContainer(Obj* self, Arg* arg)
+extern "C" void TESAmmo_HandleRemoveItemFromContainer(TESAmmo* self, TESObjectREFR* arg)
 {
-    void* p = self->unk160;
+    void* p = self->data_pProjectile;
     if (p != nullptr) {
         uint32_t ecx = reinterpret_cast<Sub*>(p)->unk0c0;
         uint32_t eax = ecx & 0x7f0000;
@@ -1135,7 +1135,7 @@ extern "C" void TESAmmo_HandleRemoveItemFromContainer(Obj* self, Arg* arg)
             ecx >>= 6;
             uint8_t cl = static_cast<uint8_t>(ecx);
             if ((cl & 1) != 0) {
-                ExtraDataList_RemoveExtra_uchar(arg->unk100, 0x98);
+                ExtraDataList_RemoveExtra_uchar(arg->spExtraList, 0x98);
             }
         }
     }
@@ -1171,18 +1171,18 @@ float TESAmmo_GetDesirability_Object::TESAmmo_GetDesirability() const
 
 // @f4 0x14030d350
 namespace ns_TESAmmo_ClearData {
-struct Base {
+struct TESModel {
     virtual void a0();
     virtual void a1();
     virtual void a2();
     virtual void target();
 };
-struct Obj {
+struct TESAmmo {
     char m_pad_0[0x180];
-    Base m_base;
+    TESModel ShellCasing;
 };
 
-void TESAmmo_ClearData(Obj* self) { self->m_base.target(); }
+void TESAmmo_ClearData(TESAmmo* self) { self->ShellCasing.target(); }
 }   // namespace ns_TESAmmo_ClearData
 
 // @f4 0x14030d370
@@ -1915,7 +1915,7 @@ public:
 };
 
 
-class LocalBGSInventoryItem
+class BGSInventoryItem
 {
 public:
     class Stack
@@ -1944,15 +1944,15 @@ public:
     };
 
     void* pObject;
-    Stack* pStackData;           // +0x08
+    Stack* spStackData;           // +0x08
 
     BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_6d0ff646(const Lambda& arFunctor) const;
 };
 
-BSContainer::ForEachResult LocalBGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_6d0ff646(const Lambda& arFunctor) const
+BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_6d0ff646(const Lambda& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    const Stack* s = pStackData;
+    const Stack* s = spStackData;
     do
     {
         if (!s)
@@ -2176,15 +2176,15 @@ namespace ns_bhkUtilFunctions_SystemIndexData_ctor_TESAmmo {
 // Assigns the reference-counted pointer member at offset 8 from another object.
 void BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSDismemberUtils(RefPtr* self, const RefPtr* rhs);
 
-struct RefCountedHolder {
-    int64_t unk00;
+struct SystemIndexData {
+    int64_t pOldSystem;
     RefPtr unk08;
 };
 
 // Copy assignment: copies the first member and assigns the counted pointer.
-RefCountedHolder* bhkUtilFunctions_SystemIndexData_ctor_TESAmmo(RefCountedHolder* self, const RefCountedHolder* rhs)
+SystemIndexData* bhkUtilFunctions_SystemIndexData_ctor_TESAmmo(SystemIndexData* self, const SystemIndexData* rhs)
 {
-    self->unk00 = rhs->unk00;
+    self->pOldSystem = rhs->pOldSystem;
     BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSDismemberUtils(&self->unk08, &rhs->unk08);
     return self;
 }
@@ -2198,13 +2198,13 @@ extern "C" void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
 struct BSScrapArrayAllocator;
 
-struct Cls {
+struct SystemIndexData {
     void* unk00;
     uint8_t unk08[0x18];
     uint8_t unk20[0x18];
 };
 
-extern "C" Cls* bhkUtilFunctions_SystemIndexData_ctor_TESAmmo_2(Cls* self)
+extern "C" SystemIndexData* bhkUtilFunctions_SystemIndexData_ctor_TESAmmo_2(SystemIndexData* self)
 {
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 8;
     self->unk00 = nullptr;
@@ -2747,21 +2747,21 @@ bool TESAmmo::GetPlayable(const TBO_InstanceData* instance) const
 
 // @f4 0x14030e820
 namespace ns_TESAmmo_GetProjectile {
-struct Obj {
+struct TESAmmo {
     char m_pad_0x0[0x160];
-    void* m_value;
+    void* data_pProjectile;
 };
 
-void* TESAmmo_GetProjectile(Obj* self) { return self->m_value; }
+void* TESAmmo_GetProjectile(TESAmmo* self) { return self->data_pProjectile; }
 }   // namespace ns_TESAmmo_GetProjectile
 
 // @f4 0x14030e830
 namespace ns_TESAmmo_HasCountBased3D {
-struct Obj {
+struct TESAmmo {
     char pad[0x16c];
     uint8_t a:2; uint8_t b:1; uint8_t c:5;
 };
-uint8_t TESAmmo_HasCountBased3D(Obj* self)
+uint8_t TESAmmo_HasCountBased3D(TESAmmo* self)
 {
     return self->b;
 }
@@ -2801,12 +2801,12 @@ extern "C" bool TESAmmo_QSupportsCountPerInstance(const TESAmmo*)
 
 // @f4 0x14030e8c0
 namespace ns_TESAmmo_SetProjectile {
-struct Obj {
+struct TESAmmo {
     char m_pad_0x0[0x160];
-    void* m_value;
+    void* data_pProjectile;
 };
 
-void TESAmmo_SetProjectile(Obj* self, void* v) { self->m_value = v; }
+void TESAmmo_SetProjectile(TESAmmo* self, void* v) { self->data_pProjectile = v; }
 }   // namespace ns_TESAmmo_SetProjectile
 
 // @f4 0x14030e8d0

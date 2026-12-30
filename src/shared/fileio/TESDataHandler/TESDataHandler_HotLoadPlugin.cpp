@@ -1257,7 +1257,7 @@ struct FILE_HEADER
 };
 
 // Our names for the stored timestamp and string layouts.
-struct FileTimeFields { unsigned int dwLowDateTime, dwHighDateTime; };
+struct _FILETIME { unsigned int dwLowDateTime, dwHighDateTime; };
 struct FileStringFields { char* pString; unsigned short sLen, sMaxLen; };
 
 class TESFile
@@ -1297,7 +1297,7 @@ public:
     bool bHasGroups;
     struct Info
     {
-        FileTimeFields AccessTime, ModifyTime, CreateTime;
+        _FILETIME AccessTime, ModifyTime, CreateTime;
         unsigned __int64 uiFileSize;
     } m_FileInfo;
     FILE_HEADER fileHeaderInfo;
@@ -1306,7 +1306,7 @@ public:
     BSSimpleList<union _ULARGE_INTEGER*> listMastersData;
     unsigned int iMasterCount;
     TESFile** m_pMasterPtrs;
-    FileTimeFields DeletedFormTime;
+    _FILETIME DeletedFormTime;
     unsigned char cCompileIndex;
     uint16_t sSmallFileCompileIndex;
     FileStringFields cCreatedBy, cSummary;

@@ -148,13 +148,13 @@ struct BSReadWriteLock {
 };
 
 // Sends events of one type to the sinks registered for them.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTEventSourceData {
-    BSTEventSourceData() : notifying(false) {}
+struct KillSDMEventSource {
+    KillSDMEventSource() : notifying(false) {}
 
     BSReadWriteLock lock;
-    BSTArray sinks;
-    BSTArray pendingRegisters;
-    BSTArray pendingUnregisters;
+    BSTArray pSinksA;
+    BSTArray pPendingRegistersA;
+    BSTArray pPendingUnregistersA;
     bool notifying;
 };
 
@@ -164,7 +164,7 @@ public:
     BSTGlobalEvent();
 
     virtual ~BSTGlobalEvent();
-    BSTEventSourceData sources;
+    KillSDMEventSource sources;
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -338,31 +338,31 @@ struct KillSDMEvent
     uint8_t state;
 };
 
-struct EventSource
+struct KillSDMEventSource
 {
-    uint64_t unk00;
+    uint64_t mLock;
 };
 
-struct GlobalEvent
+struct BSTGlobalEvent
 {
     const void* const* vtable;
     uint64_t unk08;
-    EventSource source;
+    KillSDMEventSource EventSourceSDMKiller;
 };
 
-extern "C" void BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify(EventSource* source, const KillSDMEvent* event);
-extern "C" void BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor(EventSource* source);
+extern "C" void BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify(KillSDMEventSource* source, const KillSDMEvent* event);
+extern "C" void BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor(KillSDMEventSource* source);
 extern "C" void MemoryManager_UpdateInitState(char* heap, int* state);
 extern "C" void MemoryManager_Deallocate(char* heap, void* object, bool aligned);
 
 // src: PC_PDB_2019 0x141b1b410
-GlobalEvent* BSTGlobalEvent_scalar_deleting_dtor(GlobalEvent* event, uint32_t flags)
+BSTGlobalEvent* BSTGlobalEvent_scalar_deleting_dtor(BSTGlobalEvent* event, uint32_t flags)
 {
     event->vtable = BSTGlobalEvent_vftable;
 
     KillSDMEvent killEvent = KillSDMEvent();
-    BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify(&event->source, &killEvent);
-    BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor(&event->source);
+    BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify(&event->EventSourceSDMKiller, &killEvent);
+    BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor(&event->EventSourceSDMKiller);
 
     BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer = 0;
 

@@ -84,21 +84,21 @@ struct Member8
 	char data[0x8];
 };
 
-struct Object
+struct TESReactionForm
 {
 	void** pVtable;
-	Member8 k8;
+	Member8 m_reactionList;
 };
 extern void* TESReactionForm_vftable[];
-void TESReactionForm_FreeReactionList(Object* apThis);
+void TESReactionForm_FreeReactionList(TESReactionForm* apThis);
 void BSSimpleList_GROUP_REACTION_dtor(void* apThis);
 extern void* BaseFormComponent_vftable[];
 
-void TESReactionForm_dtor(Object* apThis)
+void TESReactionForm_dtor(TESReactionForm* apThis)
 {
 	apThis->pVtable = TESReactionForm_vftable;
 	TESReactionForm_FreeReactionList(apThis);
-	BSSimpleList_GROUP_REACTION_dtor(&apThis->k8);
+	BSSimpleList_GROUP_REACTION_dtor(&apThis->m_reactionList);
 	apThis->pVtable = BaseFormComponent_vftable;
 }
 }   // namespace ns_TESReactionForm_dtor
@@ -127,11 +127,11 @@ namespace ns_TESReactionForm_CopyComponent {
 
 class TESFaction;
 
-struct Reaction
+struct GROUP_REACTION
 {
-    TESFaction* faction;
-    int32_t modifier;
-    uint32_t classification;
+    TESFaction* pForm;
+    int32_t iReaction;
+    uint32_t iFightReaction;
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -150,10 +150,10 @@ inline void* AllocateReactionMemory(size_t bytes)
 
 struct ReactionNode
 {
-    Reaction* reaction;
+    GROUP_REACTION* reaction;
     ReactionNode* next;
 
-    explicit ReactionNode(Reaction* value) : reaction(value), next(0) {}
+    explicit ReactionNode(GROUP_REACTION* value) : reaction(value), next(0) {}
 };
 
 class TESReactionForm : public BaseFormComponent
@@ -191,13 +191,13 @@ void TESReactionForm::CopyComponent(BaseFormComponent* component)
         ReactionNode* current = &source->reactions;
         while (current)
         {
-            Reaction* original = current->reaction;
+            GROUP_REACTION* original = current->reaction;
             if (!original)
                 break;
-            Reaction* copied = static_cast<Reaction*>(AllocateReactionMemory(sizeof(Reaction)));
-            copied->faction = original->faction;
-            copied->modifier = original->modifier;
-            copied->classification = original->classification;
+            GROUP_REACTION* copied = static_cast<GROUP_REACTION*>(AllocateReactionMemory(sizeof(GROUP_REACTION)));
+            copied->pForm = original->pForm;
+            copied->iReaction = original->iReaction;
+            copied->iFightReaction = original->iFightReaction;
 
             ReactionNode* tail = destination;
             while (tail->next)
@@ -321,44 +321,44 @@ void TESReactionForm::InitComponent(TESForm* apOwner)
 
 // @f4 0x140165710
 namespace ns_TESReactionForm_GetLowestReaction {
-struct RankedItem
+struct GROUP_REACTION
 {
-    void*   object;
-    int32_t rank;
+    void*   pForm;
+    int32_t iReaction;
 };
 
 // A node of the engine's singly linked list; the head node is stored in the owner.
 struct RankedItemNode
 {
-    RankedItem*     item;
+    GROUP_REACTION*     item;
     RankedItemNode* next;
 };
 
-struct RankedItemOwner
+struct TESReactionForm
 {
     int32_t TESReactionForm_GetLowestReaction(void** bestObject, bool (*filter)(void* object, void* context), void* context);
 
     uint64_t       unk00;
-    RankedItemNode items; // 0x08
+    RankedItemNode m_reactionList; // 0x08
 };
 
 // Finds the lowest rank among the items the filter accepts (all of them without a filter), optionally returning
 // the object that has it. Returns 0 when nothing qualifies.
-int32_t RankedItemOwner::TESReactionForm_GetLowestReaction(void** bestObject, bool (*filter)(void* object, void* context), void* context)
+int32_t TESReactionForm::TESReactionForm_GetLowestReaction(void** bestObject, bool (*filter)(void* object, void* context), void* context)
 {
     int32_t best = 0x7FFFFFFF;
-    for (RankedItemNode* node = &items; node; node = node->next)
+    for (RankedItemNode* node = &m_reactionList; node; node = node->next)
     {
-        RankedItem* item = node->item;
+        GROUP_REACTION* item = node->item;
         if (!item)
             break;
-        if (!filter || filter(item->object, context))
+        if (!filter || filter(item->pForm, context))
         {
-            if (item->rank < best)
+            if (item->iReaction < best)
             {
-                best = item->rank;
+                best = item->iReaction;
                 if (bestObject)
-                    *bestObject = item->object;
+                    *bestObject = item->pForm;
             }
         }
     }
@@ -370,38 +370,38 @@ int32_t RankedItemOwner::TESReactionForm_GetLowestReaction(void** bestObject, bo
 
 // @f4 0x1401657b0
 namespace ns_TESReactionForm_GetHighestReaction {
-struct PriorityEntry {
-    void* object;
-    int32_t priority;
+struct GROUP_REACTION {
+    void* pForm;
+    int32_t iReaction;
 };
 
 struct PriorityNode {
-    PriorityEntry* entry;
+    GROUP_REACTION* entry;
     PriorityNode* next;
 };
 
 typedef bool (*PriorityFilter)(void* object, void* context);
 
-struct PriorityList {
+struct TESReactionForm {
     int32_t TESReactionForm_GetHighestReaction(void** best, PriorityFilter filter, void* context);
 
     uint64_t unk00;
-    PriorityNode head;
+    PriorityNode m_reactionList;
 };
 
 // Returns the highest priority accepted by the filter (0 when none) and its object.
-int32_t PriorityList::TESReactionForm_GetHighestReaction(void** best, PriorityFilter filter, void* context) {
+int32_t TESReactionForm::TESReactionForm_GetHighestReaction(void** best, PriorityFilter filter, void* context) {
     int32_t highest = static_cast<int32_t>(0x80000000);
-    for (PriorityNode* node = &head; node; node = node->next) {
-        PriorityEntry* entry = node->entry;
+    for (PriorityNode* node = &m_reactionList; node; node = node->next) {
+        GROUP_REACTION* entry = node->entry;
         if (!entry) {
             break;
         }
-        if (!filter || filter(entry->object, context)) {
-            if (entry->priority > highest) {
-                highest = entry->priority;
+        if (!filter || filter(entry->pForm, context)) {
+            if (entry->iReaction > highest) {
+                highest = entry->iReaction;
                 if (best) {
-                    *best = entry->object;
+                    *best = entry->pForm;
                 }
             }
         }
@@ -415,36 +415,36 @@ int32_t PriorityList::TESReactionForm_GetHighestReaction(void** best, PriorityFi
 
 // @f4 0x1401659e0
 namespace ns_TESReactionForm_GetReaction {
-struct Node
+struct GROUP_REACTION
 {
-    void* key;
-    uint32_t value;
+    void* pForm;
+    uint32_t iReaction;
 };
 
 struct Link
 {
-    Node* node;
+    GROUP_REACTION* node;
     Link* next;
 };
 
-struct Object
+struct TESReactionForm
 {
     uint8_t unknown000[8];
-    Link link;
+    Link m_reactionList;
 };
 
-uint32_t TESReactionForm_GetReaction(Object* object, void* key)
+uint32_t TESReactionForm_GetReaction(TESReactionForm* object, void* key)
 {
     if (key == nullptr)
         return 0;
-    Link* link = &object->link;
+    Link* link = &object->m_reactionList;
     while (link != nullptr)
     {
-        Node* node = link->node;
+        GROUP_REACTION* node = link->node;
         if (node == nullptr)
             return 0;
-        if (node->key == key)
-            return node->value;
+        if (node->pForm == key)
+            return node->iReaction;
         link = link->next;
     }
     return 0;
@@ -570,37 +570,37 @@ void TESReactionForm::ModReaction(TESForm* apForm, int aiReaction)
 
 // @f4 0x140165ba0
 namespace ns_TESReactionForm_GetFactionCombatRelation {
-struct Entry
+struct GROUP_REACTION
 {
-    void* unknown000;
+    void* pForm;
     uint8_t unknown008[4];
-    uint32_t unknown00c;
+    uint32_t iFightReaction;
 };
 
 struct Node
 {
-    Entry* unknown000;
+    GROUP_REACTION* unknown000;
     Node* unknown008;
 };
 
-struct Object
+struct TESReactionForm
 {
     uint8_t unknown000[8];
-    Node unknown008;
+    Node m_reactionList;
 };
 
-uint32_t TESReactionForm_GetFactionCombatRelation(Object* object, void* key)
+uint32_t TESReactionForm_GetFactionCombatRelation(TESReactionForm* object, void* key)
 {
     if (key == nullptr)
         return 0;
-    Node* node = &object->unknown008;
+    Node* node = &object->m_reactionList;
     while (node != nullptr)
     {
-        Entry* entry = node->unknown000;
+        GROUP_REACTION* entry = node->unknown000;
         if (entry == nullptr)
             return 0;
-        if (entry->unknown000 == key)
-            return entry->unknown00c;
+        if (entry->pForm == key)
+            return entry->iFightReaction;
         node = node->unknown008;
     }
     return 0;
@@ -734,22 +734,22 @@ bool BGSLoadGameBuffer_LoadFormID(TESFile* file, uint32_t* formID) throw();
 void BGSLoadGameBuffer_LoadDataEndian(TESFile* file, void* data, uint32_t size, uint32_t count) throw();
 TESForm* TESForm_GetFormByNumericID(uint32_t formID) throw();
 
-struct Item
+struct GROUP_REACTION
 {
     TESForm* form;              // 0x00
-    uint32_t value08;           // 0x08
-    uint32_t value0C;           // 0x0C
+    uint32_t iReaction;           // 0x08
+    uint32_t iFightReaction;           // 0x0C
 };
 
 struct ListNode
 {
-    ListNode(Item* i) : item(i), next(0) {}
+    ListNode(GROUP_REACTION* i) : item(i), next(0) {}
 
-    Item* item;
+    GROUP_REACTION* item;
     ListNode* next;
 };
 
-struct ItemList
+struct TESReactionForm
 {
     void TESReactionForm_FreeReactionList() throw();
     void TESReactionForm_LoadGame(TESFile* file);
@@ -758,7 +758,7 @@ struct ItemList
     ListNode head;    // 0x08
 };
 
-void ItemList::TESReactionForm_LoadGame(TESFile* file)
+void TESReactionForm::TESReactionForm_LoadGame(TESFile* file)
 {
     ScopedMemoryContext scope(0x62);
     if (file->IsFlag2())
@@ -770,12 +770,12 @@ void ItemList::TESReactionForm_LoadGame(TESFile* file)
             uint64_t i = count;
             do
             {
-                Item* item = (Item*)LocalAllocate(sizeof(Item));
+                GROUP_REACTION* item = (GROUP_REACTION*)LocalAllocate(sizeof(GROUP_REACTION));
                 uint32_t formID = 0;
                 BGSLoadGameBuffer_LoadFormID(file, &formID);
                 item->form = TESForm_GetFormByNumericID(formID);
-                BGSLoadGameBuffer_LoadDataEndian(file, &item->value08, 4, 4);
-                BGSLoadGameBuffer_LoadDataEndian(file, &item->value0C, 4, 4);
+                BGSLoadGameBuffer_LoadDataEndian(file, &item->iReaction, 4, 4);
+                BGSLoadGameBuffer_LoadDataEndian(file, &item->iFightReaction, 4, 4);
                 if (item->form)
                 {
                     if (head.item)
@@ -825,18 +825,18 @@ struct Node
 
 void BSSimpleList_GROUP_REACTION_RemoveAll(Node* node, int a, int b) throw();
 
-struct List
+struct TESReactionForm
 {
     char pad00[8];
-    Node first;       // 0x08
+    Node m_reactionList;       // 0x08
 
     void TESReactionForm_RemoveReactionItem(void* key);
 };
 
-void List::TESReactionForm_RemoveReactionItem(void* key)
+void TESReactionForm::TESReactionForm_RemoveReactionItem(void* key)
 {
     ScopedMemoryContext scope(0x62);
-    for (Node* node = &first; node; node = node->next)
+    for (Node* node = &m_reactionList; node; node = node->next)
     {
         if (node->item == key)
         {

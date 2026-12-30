@@ -1944,14 +1944,14 @@ InventoryEventHandler::ProcessEvent(const TESEquipEvent &arEvt,
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call {
 // Private stand-in types (no shared BSScript header).
 struct ScriptVariable;
-struct TypeInfo {
+struct SCRIPT_LOCAL {
   union {
     unsigned __int64 bits;
-    unsigned raw;
+    unsigned uiID;
   };
-  explicit TypeInfo(unsigned aType) {
+  explicit SCRIPT_LOCAL(unsigned aType) {
     bits = 0;
-    raw = aType;
+    uiID = aType;
   }
 };
 extern void BSScript_Variable_Cleanup(ScriptVariable *self);  // BSScript::Variable::Cleanup
@@ -1959,9 +1959,9 @@ extern void BSScript_Variable_Cleanup(ScriptVariable *self);  // BSScript::Varia
 // listing passes rcx = the variable) because no shared BSScript header exists.
 extern int BSScript_TypeInfo_GetRawType(const void *self);
 struct ScriptVariable {
-  TypeInfo type;
+  SCRIPT_LOCAL type;
   unsigned __int64 value;
-  explicit ScriptVariable(const TypeInfo &aType) : type(aType), value(0) {}
+  explicit ScriptVariable(const SCRIPT_LOCAL &aType) : type(aType), value(0) {}
   ~ScriptVariable() { BSScript_Variable_Cleanup(this); }
 };
 struct ScriptVM;
@@ -2005,7 +2005,7 @@ struct Closure {
 // Variable move assignment: swap both words, the old value is cleaned up by the temporary's destructor.
 // __forceinline: the listing has the swap inline at every site.
 static __forceinline void takeValue(ScriptVariable *output, ScriptVariable &bound) {
-  TypeInfo newType = bound.type;
+  SCRIPT_LOCAL newType = bound.type;
   bound.type = output->type;
   output->type = newType;
   unsigned __int64 newValue = bound.value;
@@ -2026,7 +2026,7 @@ bool BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call(Closure *s
   }
   {
     unsigned count = self->data->count;
-    ScriptVariable bound((TypeInfo(3)));
+    ScriptVariable bound((SCRIPT_LOCAL(3)));
     if (BSScript_TypeInfo_GetRawType(&bound) == 3)
       bound.value = count;
     takeValue(&arArgs.entries[1], bound);
@@ -2268,17 +2268,17 @@ bool InventoryEventFilterFunctor::operator()(const unsigned __int64* apObject) c
 
 // @f4 0x14132a950
 namespace ns_BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryEventHandler {
-struct TypeInfo {
+struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct TypePtr {
-    TypeInfo* ptr;
+    ObjectTypeInfo* ptr;
     TypePtr() : ptr(0) {}
     ~TypePtr() {
-        TypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        ObjectTypeInfo* p = ptr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -2299,7 +2299,7 @@ struct LocalVM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();

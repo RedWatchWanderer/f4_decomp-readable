@@ -54,16 +54,16 @@ void* getVtablehknpLinearSurfaceVelocity()
 
 // @f4 0x141e06400
 namespace ns_hknpLinearSurfaceVelocity_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpLinearSurfaceVelocity;
 
-struct Object
+struct hknpLinearSurfaceVelocity
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpLinearSurfaceVelocity_vftable[];
 
-Object* hknpLinearSurfaceVelocity_ctor(Object* apArg1)
+hknpLinearSurfaceVelocity* hknpLinearSurfaceVelocity_ctor(hknpLinearSurfaceVelocity* apArg1)
 {
     apArg1->m0 = hknpLinearSurfaceVelocity_vftable;
     return apArg1;

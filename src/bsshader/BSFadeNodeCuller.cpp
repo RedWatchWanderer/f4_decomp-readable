@@ -4,15 +4,15 @@
 #include <intrin.h>
 
 // @f4 0x1428844e0
-struct UnkObject {
+struct BSFadeNodeCuller {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+    uint64_t m_pkVisibleSet;
+    void* m_pkCamera;
 };
 
-void BSFadeNodeCuller_Process(UnkObject* self, void* value) {
-    self->unk18 = value;
+void BSFadeNodeCuller_Process(BSFadeNodeCuller* self, void* value) {
+    self->m_pkCamera = value;
 }
 
 // @f4 0x142b4e210

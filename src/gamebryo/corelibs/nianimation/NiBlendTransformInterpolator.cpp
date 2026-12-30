@@ -171,32 +171,32 @@ class NiObjectNET;
 struct NiQuatTransform;
 
 // src: RTTI (.?AVNiBlendTransformInterpolator@@, a NiBlendInterpolator); fields from this function, names from the modding community (Gamebryo)
-struct NiBlendTransformInterpolatorUpdateView {
+struct NiBlendTransformInterpolator {
     void* vtable;
     void* unk08;
-    float lastTime;          // 10
+    float m_fLastTime;          // 10
     uint16_t unk14;
     uint16_t unk16;
     uint16_t unk18;
-    uint8_t interpCount;     // 1A
+    uint8_t m_ucInterpCount;     // 1A
 };
 
-bool NiBlendTransformInterpolator_StoreSingleValue(NiBlendTransformInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuatTransform& value);  // StoreSingleValue
-void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendTransformInterpolatorUpdateView* interpolator);                                                  // NiBlendInterpolator::ComputeNormalizedWeights
-bool NiBlendTransformInterpolator_BlendValues(NiBlendTransformInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuatTransform& value);  // BlendValues
+bool NiBlendTransformInterpolator_StoreSingleValue(NiBlendTransformInterpolator* interpolator, float time, NiObjectNET* target, NiQuatTransform& value);  // StoreSingleValue
+void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendTransformInterpolator* interpolator);                                                  // NiBlendInterpolator::ComputeNormalizedWeights
+bool NiBlendTransformInterpolator_BlendValues(NiBlendTransformInterpolator* interpolator, float time, NiObjectNET* target, NiQuatTransform& value);  // BlendValues
 
 // src: modding community (NiInterpolator::Update, slot 40, overridden by NiBlendTransformInterpolator) and RTTI. One interpolator
 // stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendTransformInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuatTransform& value)
+bool Update(NiBlendTransformInterpolator* interpolator, float time, NiObjectNET* target, NiQuatTransform& value)
 {
     bool result = false;
-    if (interpolator->interpCount == 1) {
+    if (interpolator->m_ucInterpCount == 1) {
         result = NiBlendTransformInterpolator_StoreSingleValue(interpolator, time, target, value);
-    } else if (interpolator->interpCount > 0) {
+    } else if (interpolator->m_ucInterpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
         result = NiBlendTransformInterpolator_BlendValues(interpolator, time, target, value);
     }
-    interpolator->lastTime = time;
+    interpolator->m_fLastTime = time;
     return result;
 }
 }   // namespace ns_NiBlendTransformInterpolator_Update_NiQuatTransform
@@ -360,20 +360,20 @@ const NiRTTI* NiBlendTransformInterpolator::GetRTTI() const
 
 // @f4 0x141c25060
 namespace ns_NiQuaternion_SetValues {
-struct Vector4
+struct NiQuaternion
 {
-    float x;
-    float y;
-    float z;
-    float w;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
-void NiQuaternion_SetValues(Vector4* object, float x, float y, float z, float w)
+void NiQuaternion_SetValues(NiQuaternion* object, float x, float y, float z, float w)
 {
-    object->x = x;
-    object->y = y;
-    object->w = w;
-    object->z = z;
+    object->m_fW = x;
+    object->m_fX = y;
+    object->m_fZ = w;
+    object->m_fY = z;
 }
 }   // namespace ns_NiQuaternion_SetValues
 

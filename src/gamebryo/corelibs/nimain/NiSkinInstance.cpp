@@ -1431,7 +1431,7 @@ void NiSkinInstance::PostCopy(NiSkinInstance* pkSkinInstance, NiCloningProcess& 
 namespace ns_NiSkinInstance_BuildBoneWorldTranformArray {
 void* NiMalloc_uint64(uint64_t size);
 
-struct Part_NiSkinInstance_BuildBoneWorldTranformArray {
+struct NiTransform {
     uint64_t unk00;
 };
 
@@ -1439,28 +1439,28 @@ struct Head_NiSkinInstance_BuildBoneWorldTranformArray {
     uint8_t unk00[0x70];
 };
 
-struct Node_NiSkinInstance_BuildBoneWorldTranformArray : Head_NiSkinInstance_BuildBoneWorldTranformArray, Part_NiSkinInstance_BuildBoneWorldTranformArray {
+struct NiAVObject : Head_NiSkinInstance_BuildBoneWorldTranformArray, NiTransform {
 };
 
-struct Source_NiSkinInstance_BuildBoneWorldTranformArray {
+struct NiSkinData {
     uint8_t unk00[0x58];
-    uint32_t count;  // +0x58
+    uint32_t m_uiBones;  // +0x58
 };
 
-struct Owner_NiSkinInstance_BuildBoneWorldTranformArray {
+struct NiSkinInstance {
     uint8_t unk00[0x10];
-    Source_NiSkinInstance_BuildBoneWorldTranformArray* source;  // +0x10
+    NiSkinData* m_spSkinData;  // +0x10
     uint8_t unk18[0x10];
-    Node_NiSkinInstance_BuildBoneWorldTranformArray** nodes;    // +0x28
-    Part_NiSkinInstance_BuildBoneWorldTranformArray** parts;    // +0x30
+    NiAVObject** m_ppkBones;    // +0x28
+    NiTransform** m_ppkBoneWorldTransforms;    // +0x30
 };
 
-void NiSkinInstance_BuildBoneWorldTranformArray(Owner_NiSkinInstance_BuildBoneWorldTranformArray* owner)
+void NiSkinInstance_BuildBoneWorldTranformArray(NiSkinInstance* owner)
 {
-    uint32_t count = owner->source->count;
-    owner->parts = (Part_NiSkinInstance_BuildBoneWorldTranformArray**)NiMalloc_uint64((uint64_t)count * 8);
+    uint32_t count = owner->m_spSkinData->m_uiBones;
+    owner->m_ppkBoneWorldTransforms = (NiTransform**)NiMalloc_uint64((uint64_t)count * 8);
     for (uint32_t i = 0; i < count; ++i) {
-        owner->parts[i] = owner->nodes[i];
+        owner->m_ppkBoneWorldTransforms[i] = owner->m_ppkBones[i];
     }
 }
 }   // namespace ns_NiSkinInstance_BuildBoneWorldTranformArray
@@ -1993,43 +1993,43 @@ const NiRTTI* NiSkinInstance::GetRTTI() const
 
 // @f4 0x141bcf1e0
 namespace ns_NiSkinInstance_GetRootParent {
-struct UnkObject {
+struct NiSkinInstance {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t m_spSkinData;
+    uint64_t m_spSkinPartition;
+    void* m_pkRootParent;
 };
 
-void* NiSkinInstance_GetRootParent(UnkObject* self) {
-    return self->unk20;
+void* NiSkinInstance_GetRootParent(NiSkinInstance* self) {
+    return self->m_pkRootParent;
 }
 }   // namespace ns_NiSkinInstance_GetRootParent
 
 // @f4 0x141bcf1f0
 namespace ns_NiSkinData_GetRootParentToSkin {
-struct UnkObject {
+struct NiSkinData {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* NiSkinData_GetRootParentToSkin(UnkObject* self) {
+void* NiSkinData_GetRootParentToSkin(NiSkinData* self) {
     return &self->unk10;
 }
 }   // namespace ns_NiSkinData_GetRootParentToSkin
 
 // @f4 0x141bcf200
 namespace ns_NiSkinInstance_GetSkinPartition {
-struct UnkObject {
+struct NiSkinInstance {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+    uint64_t m_spSkinData;
+    void* m_spSkinPartition;
 };
 
-void* NiSkinInstance_GetSkinPartition(UnkObject* self) {
-    return self->unk18;
+void* NiSkinInstance_GetSkinPartition(NiSkinInstance* self) {
+    return self->m_spSkinPartition;
 }
 }   // namespace ns_NiSkinInstance_GetSkinPartition
 
@@ -2038,7 +2038,7 @@ namespace ns_NiPointer_NiSkinData_Release {
 // NiPointer_NiSkinData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiSkinData {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -2049,10 +2049,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiSkinData_Release(Inner* a_object);
+    void NiPointer_NiSkinData_Release(NiSkinData* a_object);
 };
 
-void Object::NiPointer_NiSkinData_Release(Inner* a_object)
+void Object::NiPointer_NiSkinData_Release(NiSkinData* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();
@@ -2065,7 +2065,7 @@ namespace ns_NiPointer_NiSkinPartition_Release {
 // NiPointer_NiSkinPartition_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiSkinPartition {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -2076,10 +2076,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiSkinPartition_Release(Inner* a_object);
+    void NiPointer_NiSkinPartition_Release(NiSkinPartition* a_object);
 };
 
-void Object::NiPointer_NiSkinPartition_Release(Inner* a_object)
+void Object::NiPointer_NiSkinPartition_Release(NiSkinPartition* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();
@@ -2090,12 +2090,12 @@ void Object::NiPointer_NiSkinPartition_Release(Inner* a_object)
 // @f4 0x141bcf250
 namespace ns_NiBound_Update_NiSkinInstance {
 // Reference: FNV nibound.inl, NiBound::Update; adapted to target in-place operation.
-struct Vector {float x,y,z;Vector(){}Vector(float a,float b,float c):x(a),y(b),z(c){}Vector& operator=(__m128 packed){x=packed.m128_f32[0];y=packed.m128_f32[1];z=packed.m128_f32[2];return *this;}Vector& operator+=(const Vector& b){x=b.x+x;y=b.y+y;z=b.z+z;return *this;}};
-struct __declspec(align(16)) PackedVector:Vector {PackedVector(float a,float b,float c):Vector(a,b,c){}__m128 operator*(float f)const{return _mm_mul_ps(_mm_load_ps(&x),_mm_set1_ps(f));}};
-struct Matrix {Vector a;float pa;Vector b;float pb;Vector c;float pc;PackedVector operator*(const Vector& v)const{return PackedVector(a.x*v.x+b.x*v.y+c.x*v.z,a.y*v.x+b.y*v.y+c.y*v.z,a.z*v.x+b.z*v.y+c.z*v.z);}};
-struct Transform {Matrix rotation;Vector translation;float scale;};
-struct Bound {Vector center;float radius;void NiBound_Update_NiSkinInstance(const Transform& t);};
-void Bound::NiBound_Update_NiSkinInstance(const Transform& t){center=(t.rotation*center)*t.scale;center+=t.translation;_mm_store_ss(&radius,_mm_mul_ss(_mm_load_ss(&t.scale),_mm_load_ss(&radius)));}
+struct NiPoint3 {float x,y,z;NiPoint3(){}NiPoint3(float a,float b,float c):x(a),y(b),z(c){}NiPoint3& operator=(__m128 packed){x=packed.m128_f32[0];y=packed.m128_f32[1];z=packed.m128_f32[2];return *this;}NiPoint3& operator+=(const NiPoint3& b){x=b.x+x;y=b.y+y;z=b.z+z;return *this;}};
+struct __declspec(align(16)) PackedVector:NiPoint3 {PackedVector(float a,float b,float c):NiPoint3(a,b,c){}__m128 operator*(float f)const{return _mm_mul_ps(_mm_load_ps(&x),_mm_set1_ps(f));}};
+struct NiMatrix3 {NiPoint3 a;float pa;NiPoint3 b;float pb;NiPoint3 c;float pc;PackedVector operator*(const NiPoint3& v)const{return PackedVector(a.x*v.x+b.x*v.y+c.x*v.z,a.y*v.x+b.y*v.y+c.y*v.z,a.z*v.x+b.z*v.y+c.z*v.z);}};
+struct NiTransform {NiMatrix3 rotation;NiPoint3 translation;float scale;};
+struct NiBound {NiPoint3 center;float radius;void NiBound_Update_NiSkinInstance(const NiTransform& t);};
+void NiBound::NiBound_Update_NiSkinInstance(const NiTransform& t){center=(t.rotation*center)*t.scale;center+=t.translation;_mm_store_ss(&radius,_mm_mul_ss(_mm_load_ss(&t.scale),_mm_load_ss(&radius)));}
 }   // namespace ns_NiBound_Update_NiSkinInstance
 
 // @f4 0x142aefcb0

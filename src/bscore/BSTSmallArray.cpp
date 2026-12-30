@@ -138,24 +138,24 @@ bool BSTSmallArrayHeapAllocatorCore::Reallocate(unsigned int auiMinNewSizeInItem
 
 // @f4 0x141b11be0
 namespace ns_BSTSmallArrayHeapAllocatorCore_Deallocate {
-struct Object;
+struct BSTSmallArrayHeapAllocatorCore;
 
-struct Object
+struct BSTSmallArrayHeapAllocatorCore
 {
 	unsigned int u0;
 	char pad04[0x4];
-	unsigned __int64 u8;
+	unsigned __int64 Buffer;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(Object* apThis)
+void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore* apThis)
 {
 	if (!(apThis->u0 & 0x80000000))
 	{
-	unsigned __int64 v0 = apThis->u8;
+	unsigned __int64 v0 = apThis->Buffer;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -170,14 +170,14 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate(Object* apThis)
 
 // @f4 0x141b11c50
 namespace ns_BSTSmallArrayHeapAllocatorCore_Adopt {
-struct InlineBuffer;
+struct BSTSmallArrayHeapAllocatorCore;
 
 void ourFree_BGSProcedureRange(void* data);
-void BSTSmallArrayHeapAllocatorCore_Reallocate(InlineBuffer* buffer, uint32_t count, size_t size, uint32_t alignment,
+void BSTSmallArrayHeapAllocatorCore_Reallocate(BSTSmallArrayHeapAllocatorCore* buffer, uint32_t count, size_t size, uint32_t alignment,
                    uint32_t options, uint32_t stride, uint32_t inlineCapacity);
-void BSTSmallArrayHeapAllocatorCore_Deallocate(InlineBuffer* buffer);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore* buffer);
 
-struct InlineBuffer
+struct BSTSmallArrayHeapAllocatorCore
 {
     static const uint32_t usingInlineStorage = 0x80000000u;
 
@@ -185,15 +185,15 @@ struct InlineBuffer
     union
     {
         void* allocation;
-        uint64_t inlineStorage;
+        uint64_t Buffer;
     };
 
-    void* Data() { return (capacityAndFlags & usingInlineStorage) ? &inlineStorage : allocation; }
+    void* Data() { return (capacityAndFlags & usingInlineStorage) ? &Buffer : allocation; }
 
-    void BSTSmallArrayHeapAllocatorCore_Adopt(InlineBuffer& source, uint32_t count, uint32_t stride, uint32_t inlineCapacity);
+    void BSTSmallArrayHeapAllocatorCore_Adopt(BSTSmallArrayHeapAllocatorCore& source, uint32_t count, uint32_t stride, uint32_t inlineCapacity);
 };
 
-void InlineBuffer::BSTSmallArrayHeapAllocatorCore_Adopt(InlineBuffer& source, uint32_t count, uint32_t stride, uint32_t inlineCapacity)
+void BSTSmallArrayHeapAllocatorCore::BSTSmallArrayHeapAllocatorCore_Adopt(BSTSmallArrayHeapAllocatorCore& source, uint32_t count, uint32_t stride, uint32_t inlineCapacity)
 {
     if (!(source.capacityAndFlags & usingInlineStorage) && count * stride > inlineCapacity)
     {

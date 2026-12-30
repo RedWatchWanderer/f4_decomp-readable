@@ -76,16 +76,16 @@ void* Obj::hkArrayBase_hkbStateMachine_ActiveTransitionInfo_ctor()
 
 // @f4 0x141de53c0
 namespace ns_hkbManualSelectorGeneratorInternalState_ctor {
-struct Object;
+struct hkbManualSelectorGeneratorInternalState;
 
-struct Object
+struct hkbManualSelectorGeneratorInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbManualSelectorGeneratorInternalState_vftable[];
 
-Object* hkbManualSelectorGeneratorInternalState_ctor(Object* apArg1)
+hkbManualSelectorGeneratorInternalState* hkbManualSelectorGeneratorInternalState_ctor(hkbManualSelectorGeneratorInternalState* apArg1)
 {
     apArg1->m0 = hkbManualSelectorGeneratorInternalState_vftable;
     return apArg1;
@@ -96,21 +96,21 @@ Object* hkbManualSelectorGeneratorInternalState_ctor(Object* apArg1)
 namespace ns_hkbManualSelectorGeneratorInternalState_dtor {
 class Object;
 
-struct Item {
-    uint64_t unk00;
-    uint64_t unk08;
+struct ActiveTransitionInfo {
+    uint64_t m_transitionEffect;
+    uint64_t m_transitionEffectInternalStateInfo;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
 };
 
-struct ItemArray {
+struct hkbManualSelectorGeneratorInternalState {
     void* vptr;
     uint64_t unk08;
     uint64_t unk10;
-    Item* items;
-    uint32_t size;
-    uint32_t capacity;
+    ActiveTransitionInfo* m_activeTransitions_m_data;
+    uint32_t m_activeTransitions_m_size;
+    uint32_t m_activeTransitions_m_capacityAndFlags;
 };
 
 class MemoryAllocator {
@@ -125,25 +125,25 @@ public:
 extern Object hkContainerHeapAllocator_s_alloc;
 extern char hkBaseObject_vftable;
 
-void hkbStateMachine_ActiveTransitionInfo_dtor(Item* item);
+void hkbStateMachine_ActiveTransitionInfo_dtor(ActiveTransitionInfo* item);
 
 static inline MemoryAllocator* Allocator()
 {
     return reinterpret_cast<MemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
-void hkbManualSelectorGeneratorInternalState_dtor(ItemArray* array)
+void hkbManualSelectorGeneratorInternalState_dtor(hkbManualSelectorGeneratorInternalState* array)
 {
-    Item* items = array->items;
-    for (int index = (int)array->size - 1; index >= 0; --index) {
+    ActiveTransitionInfo* items = array->m_activeTransitions_m_data;
+    for (int index = (int)array->m_activeTransitions_m_size - 1; index >= 0; --index) {
         hkbStateMachine_ActiveTransitionInfo_dtor(&items[index]);
     }
-    uint32_t capacity = array->capacity;
-    array->size = 0;
+    uint32_t capacity = array->m_activeTransitions_m_capacityAndFlags;
+    array->m_activeTransitions_m_size = 0;
     if ((int)capacity >= 0)
-        Allocator()->unk20(array->items, (capacity & 0x3fffffff) * 40);
-    array->items = 0;
-    (&array->capacity)[0] = 0x80000000;
+        Allocator()->unk20(array->m_activeTransitions_m_data, (capacity & 0x3fffffff) * 40);
+    array->m_activeTransitions_m_data = 0;
+    (&array->m_activeTransitions_m_capacityAndFlags)[0] = 0x80000000;
     array->vptr = &hkBaseObject_vftable;
 }
 }   // namespace ns_hkbManualSelectorGeneratorInternalState_dtor

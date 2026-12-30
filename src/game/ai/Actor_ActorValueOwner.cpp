@@ -317,7 +317,7 @@ public:
 };
 
 
-class Data {
+class CachedValues {
 public:
     uint8_t unk00[0x2c];
     uint32_t unk2c_0 : 22;      // 2C
@@ -327,10 +327,10 @@ public:
     uint32_t unk2c_25 : 7;
 };
 
-class Process {
+class AIProcess {
 public:
     uint8_t unk00[0x58];
-    Data* data;  // 58
+    CachedValues* data;  // 58
 
     bool GetRegenStamina() const { return data ? data->regenStamina : false; }
 };
@@ -391,7 +391,7 @@ public:
     uint8_t unk000[0x128];
     ActorState actorState;  // 128
     uint8_t unk130[0x300 - 0x130];
-    Process* currentProcess;  // 300
+    AIProcess* currentProcess;  // 300
 };
 
 void Actor::RestoreStamina(float delta)
@@ -420,7 +420,7 @@ public:
 };
 
 
-class Data {
+class CachedValues {
 public:
     uint8_t unk00[0x2c];
     uint32_t unk2c_0 : 22;      // 2C
@@ -430,10 +430,10 @@ public:
     uint32_t unk2c_25 : 7;
 };
 
-class Process {
+class AIProcess {
 public:
     uint8_t unk00[0x58];
-    Data* data;  // 58
+    CachedValues* data;  // 58
 
     bool GetRegenAP() const { return data ? data->regenAP : false; }
 };
@@ -460,7 +460,7 @@ public:
     uint8_t unk000[0x58];
     ActorValueOwner actorValueOwner;  // 58
     uint8_t unk060[0x300 - 0x60];
-    Process* currentProcess;  // 300
+    AIProcess* currentProcess;  // 300
 };
 
 void Actor::RestoreActionPoints(float delta)
@@ -491,7 +491,7 @@ public:
 };
 
 
-class Data {
+class CachedValues {
 public:
     uint8_t unk00[0x2c];
     uint32_t unk2c_0 : 22;      // 2C
@@ -501,10 +501,10 @@ public:
     uint32_t unk2c_25 : 7;
 };
 
-class Process {
+class AIProcess {
 public:
     uint8_t unk00[0x58];
-    Data* data;  // 58
+    CachedValues* data;  // 58
 
     bool GetRegenRads() const { return data ? data->regenRads : false; }
 };
@@ -531,7 +531,7 @@ public:
     uint8_t unk000[0x58];
     ActorValueOwner actorValueOwner;  // 58
     uint8_t unk060[0x300 - 0x60];
-    Process* currentProcess;  // 300
+    AIProcess* currentProcess;  // 300
 };
 
 void Actor::RestoreRads(float delta)
@@ -566,7 +566,7 @@ public:
     virtual void Apply(Target* target, float amount);
 };
 
-struct EffectOwner {
+struct Actor {
     void Actor_HandleRestoreActorValue(Target* target, float scale);
     float Actor_GetRestoreActorValueRate(Target* target, float scale);
 
@@ -575,7 +575,7 @@ struct EffectOwner {
 };
 
 // Applies the scaled strength when positive.
-void EffectOwner::Actor_HandleRestoreActorValue(Target* target, float scale) {
+void Actor::Actor_HandleRestoreActorValue(Target* target, float scale) {
     float strength = Actor_GetRestoreActorValueRate(target, scale);
     if (strength > 0.0f) {
         effect.Apply(target, strength * scale);
@@ -1043,17 +1043,17 @@ void Actor::PreDeleteCachedActorValues()
 
 // @f4 0x140df76a0
 namespace ns_Actor_HandleUpdatePlayerLevel {
-struct Actor_HandleUpdatePlayerLevel_Object;
-extern Actor_HandleUpdatePlayerLevel_Object* TESObjectREFR_pPlayerRefr; // the current object
+struct Actor;
+extern Actor* TESObjectREFR_pPlayerRefr; // the current object
 
 // Reasoned: runs the update unless this is the current object.
-struct Actor_HandleUpdatePlayerLevel_Object
+struct Actor
 {
     void Actor_ClearBaseSkillsAndAttributes();
     void Actor_HandleUpdatePlayerLevel();
 };
 
-void Actor_HandleUpdatePlayerLevel_Object::Actor_HandleUpdatePlayerLevel()
+void Actor::Actor_HandleUpdatePlayerLevel()
 {
     if (this != TESObjectREFR_pPlayerRefr)
         Actor_ClearBaseSkillsAndAttributes();
@@ -1590,18 +1590,18 @@ void Actor_CombatHealthRegenMultModifiedCallback(Object* apThis, void*, void*, f
 // @f4 0x140df8330
 namespace ns_Actor_DragonSoulsModifiedCallback {
 struct WeightEntry;
-struct WeightTable;
+struct Actor;
 
-WeightEntry* DragonSoulGained_QEventSource(WeightTable* table, void* first, void* second, float weight);
+WeightEntry* DragonSoulGained_QEventSource(Actor* table, void* first, void* second, float weight);
 void BSTEventSource_DragonSoulGained_Event_Notify(WeightEntry* entry, float* result);
 
 // A table of weights for pairs of objects.
-struct WeightTable {
+struct Actor {
     void Actor_DragonSoulsModifiedCallback(void* first, void* second, float weight);
 };
 
 // Adds a positive weight to the entry for the pair.
-void WeightTable::Actor_DragonSoulsModifiedCallback(void* first, void* second, float weight)
+void Actor::Actor_DragonSoulsModifiedCallback(void* first, void* second, float weight)
 {
     if (weight > 0.0f) {
         WeightEntry* entry = DragonSoulGained_QEventSource(this, first, second, weight);
@@ -2370,12 +2370,12 @@ float Actor::GetUncachedPermanentActorValue(const ActorValueInfo& arInfo) const 
 namespace ns_Actor_CheckActorValueDamaged_Actor_ActorValueOwner {
 extern "C" void Actor_CheckActorValueDamaged_float(void* self, void* a, float b, float c);
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x58];
     void* vtable58;
 };
 
-extern "C" void Actor_CheckActorValueDamaged_Actor_ActorValueOwner(Cls* self, void* a)
+extern "C" void Actor_CheckActorValueDamaged_Actor_ActorValueOwner(Actor* self, void* a)
 {
     void* vt = self->vtable58;
     float f0 = reinterpret_cast<float(__fastcall*)(void*)>(reinterpret_cast<void**>(vt)[2])(reinterpret_cast<char*>(self) + 0x58);
@@ -2624,33 +2624,33 @@ public:
 };
 
 // The block at 0x418 of the actor; the class is not identified yet.
-class Unknown_Data {
+class TESRace {
 public:
-    bool IsFlag19Set() const { return (unk1d8 >> 19) & 1; }
+    bool IsFlag19Set() const { return (Data_uiFlags2 >> 19) & 1; }
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t pSpellData;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pFormSkin;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t pKeywordsA;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unka0;
+    uint64_t spAttackDataMap;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t pProperties;
     uint64_t unkb8;
     uint64_t unkc0;
     uint64_t unkc8;
@@ -2676,7 +2676,7 @@ public:
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
-    uint64_t unk180;
+    uint64_t Data_fHeight;
     uint64_t unk188;
     uint64_t unk190;
     uint64_t unk198;
@@ -2687,14 +2687,14 @@ public:
     uint64_t unk1c0;
     uint64_t unk1c8;
     uint64_t unk1d0;
-    uint32_t unk1d8;
+    uint32_t Data_uiFlags2;
 };
 
 // The actor; the class is not identified yet.
-class LocalUnknown {
+class Actor {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -2716,19 +2716,19 @@ public:
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t pParentCell;
     uint64_t unkc0;
     uint64_t unkc8;
     uint64_t unkd0;
     uint64_t unkd8;
-    uint64_t unke0;
+    uint64_t data_pObjectReference;
     uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -2772,14 +2772,14 @@ public:
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk288;
     uint64_t unk290;
-    uint64_t unk298;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk2a0;
     uint64_t unk2a8;
-    uint64_t unk2b0;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk2b8;
     uint64_t unk2c0;
     uint64_t unk2c8;
@@ -2787,23 +2787,23 @@ public:
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    uint64_t pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController;
+    uint64_t pInitialPackage;
+    uint64_t pCombatController;
+    uint64_t pVendorFaction;
+    uint64_t AVStorage_BaseValuesA_pBuffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
+    uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
-    uint64_t unk368;
-    uint64_t unk370;
+    uint64_t AVStorage_AVLock;
+    uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
@@ -2812,7 +2812,7 @@ public:
     uint64_t unk3a0;
     uint64_t unk3a8;
     uint64_t unk3b0;
-    uint64_t unk3b8;
+    uint64_t AddedSpellsA_ExtendedBuffer_Core_Buffer;
     uint64_t unk3c0;
     uint64_t unk3c8;
     uint64_t unk3d0;
@@ -2822,9 +2822,9 @@ public:
     uint64_t unk3f0;
     uint64_t unk3f8;
     uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    Unknown_Data* unk418;
+    uint64_t pCastPowerItems;
+    uint64_t pSelectedPower;
+    TESRace* pRace;
 };
 
 // The table of values returned by BSTSingletonImplicit_ActorValue_QInstance; the class is not identified yet.
@@ -2938,15 +2938,15 @@ public:
 class UnknownCopy;
 
 Unknown* BSTSingletonImplicit_ActorValue_QInstance();
-float CombatFormulas_CalculateActorAimStability(LocalUnknown* actor);
-void Actor_DropAddOnObjects(LocalUnknown* actor);
-void ActorUtils_UnequipItems(LocalUnknown* actor, Unknown_Value* value);
-void TESObjectREFR_AddKeyword(LocalUnknown* actor, UnknownCopy* sound);
-void TESObjectREFR_RemoveKeyword(LocalUnknown* actor, UnknownCopy* sound);
-void Actor_HandleDefaultAnimationsSwitch(LocalUnknown* actor);
-void Actor_HandleItemEquip(LocalUnknown* actor, bool flag);
+float CombatFormulas_CalculateActorAimStability(Actor* actor);
+void Actor_DropAddOnObjects(Actor* actor);
+void ActorUtils_UnequipItems(Actor* actor, Unknown_Value* value);
+void TESObjectREFR_AddKeyword(Actor* actor, UnknownCopy* sound);
+void TESObjectREFR_RemoveKeyword(Actor* actor, UnknownCopy* sound);
+void Actor_HandleDefaultAnimationsSwitch(Actor* actor);
+void Actor_HandleItemEquip(Actor* actor, bool flag);
 
-extern LocalUnknown* TESObjectREFR_pPlayerRefr;
+extern Actor* TESObjectREFR_pPlayerRefr;
 extern bool bPlayerUnequipAttackCondition_uValue_str;
 extern UnknownCopy* AttackInjuredRight_pForm;
 extern UnknownCopy* AttackInjuredLeft_pForm;
@@ -2954,7 +2954,7 @@ extern UnknownCopy* AttackInjuredAlt1_pForm;
 extern UnknownCopy* AttackInjuredAlt2_pForm;
 
 // Reacts to a change of one of the actor's values.
-void AttackConditionModified(LocalUnknown* actor, Unknown_Value* value, bool changed)
+void AttackConditionModified(Actor* actor, Unknown_Value* value, bool changed)
 {
     if (changed && actor) {
         bool depleted = !(actor->unk58.Unk08(value) > 0.0f);
@@ -2962,10 +2962,10 @@ void AttackConditionModified(LocalUnknown* actor, Unknown_Value* value, bool cha
             Unknown_Value* current = BSTSingletonImplicit_ActorValue_QInstance()->unk20;
             Unknown_Value* target = BSTSingletonImplicit_ActorValue_QInstance()->unk20;
             actor->unk58.Unk30(1, target, CombatFormulas_CalculateActorAimStability(actor) - actor->unk58.Unk08(current));
-            if (depleted && bPlayerUnequipAttackCondition_uValue_str && !actor->unk418->IsFlag19Set()) {
+            if (depleted && bPlayerUnequipAttackCondition_uValue_str && !actor->pRace->IsFlag19Set()) {
                 ActorUtils_UnequipItems(actor, value);
             }
-        } else if (depleted && !actor->unk418->IsFlag19Set()) {
+        } else if (depleted && !actor->pRace->IsFlag19Set()) {
             if (value == BSTSingletonImplicit_ActorValue_QInstance()->unk1f8) {
                 Actor_DropAddOnObjects(actor);
             }
@@ -3003,7 +3003,7 @@ struct BGSKeyword;
 
 struct ActorValueInfo;
 
-struct ActionInputData { // ActionInput::Data  // src: PDB 1.10.155
+struct Data { // ActionInput::Data  // src: PDB 1.10.155
     union {
         float fData;
         int iData;
@@ -3018,7 +3018,7 @@ struct ActionInput { // src: PDB 1.10.155
     TESObjectREFR* spTargetRef;
     BGSAction* pAction;
     int ePriority;
-    ActionInputData ActionData;
+    Data ActionData;
 };
 
 class TESIdleForm;
@@ -3096,7 +3096,7 @@ extern Actor* pPlayer_2;
 ActorValue* BSTSingletonImplicit_ActorValue_QInstance();                             // ActorValue::QInstance  // src: PDB 1.10.155
 void ActionInput_dtor(ActionInput* pInput);                 // ActionInput::~ActionInput  // src: PDB 1.10.155
 void ActionInput_ctor(ActionInput* pInput, int ePriority, Actor* arRef, BGSAction* pAction, void* pTargetRef,
-                   ActionInputData actionData);          // ActionInput::ActionInput  // src: PDB 1.10.155
+                   Data actionData);          // ActionInput::ActionInput  // src: PDB 1.10.155
 void TESObjectREFR_AddKeyword(Actor* apActor, const BGSKeyword* apKeyword); // TESObjectREFR::AddKeyword  // src: PDB 1.10.155
 void TESObjectREFR_RemoveKeyword(Actor* apActor, const BGSKeyword* apKeyword); // TESObjectREFR::RemoveKeyword  // src: PDB 1.10.155
 void IAnimationGraphManagerHolder_SetGraphVariable_bool(void* pManager, const BSFixedString* apName, bool abValue); // IAnimationGraphManagerHolder::SetGraphVariable  // src: PDB 1.10.155
@@ -3202,7 +3202,7 @@ SetMovementState:
         IAnimationGraphManagerHolder_SetGraphVariable_bool(&apActor->pAnimationGraphManagerHolder,
                       (const BSFixedString*)FixedStrings_ActorMobilityNotFullyCrippled, true);
 
-        ActionInputData actionData;
+        Data actionData;
         actionData.fData = 0.0f;
         TESActionData action;
         ActionInput_ctor(&action, 2, apActor, (BGSAction*)ActionLegsHeal_pForm, nullptr, actionData);
@@ -4130,7 +4130,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -4144,7 +4144,7 @@ struct Source {
 void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_HoldWardSpellsActiveEffectVisitor(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_HoldWardSpellsActiveEffectVisitor(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -4178,15 +4178,15 @@ struct AVArray {
     ArrayIter end() { AVI** last; if (!size) last = 0; else last = data + size; ArrayIter r = { last }; return r; }
 };
 
-struct Bridge { uint8_t unk000[0x58]; void* sink; };
+struct AIProcess { uint8_t unk000[0x58]; void* sink; };
 struct Storage { uint32_t unk; };
-struct OwnerLink {
+struct Actor {
     uint8_t unk000[0x300];
-    Bridge* bridge;
+    AIProcess* pCurrentProcess;
     uint8_t unk308[0x30];
     uint32_t unk338;
 };
-struct Owner { OwnerLink* link; };
+struct Owner { Actor* link; };
 
 struct ActorValue {
     uint8_t unk000[0x438];
@@ -4224,9 +4224,9 @@ void ActorValue_ForEachActorValue_lambda_14b1c3db(Owner* owner, int type)
         if (type == 10 || info->kind == type) {
             uint32_t flags = info->flags;
             if (!((uint8_t)(flags >> 1) & 1) && ((uint8_t)(flags >> 15) & 1)) {
-                if (owner->link->bridge && owner->link->bridge->sink) {
-                    CachedValues_SetActorValueDirty(owner->link->bridge->sink, info);
-                    CachedValues_SetPermanentActorValueDirty(owner->link->bridge->sink, info);
+                if (owner->link->pCurrentProcess && owner->link->pCurrentProcess->sink) {
+                    CachedValues_SetActorValueDirty(owner->link->pCurrentProcess->sink, info);
+                    CachedValues_SetPermanentActorValueDirty(owner->link->pCurrentProcess->sink, info);
                 }
                 ActorValueStorage_RemoveBaseActorValue(&owner->link->unk338, info);
             }
@@ -4666,7 +4666,7 @@ public:
 
 void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440(Result* a_result, void* a_arg);
 
-class Object {
+class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -4677,7 +4677,7 @@ public:
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_c2498440(void* a_arg);
 };
 
-void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_c2498440(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_c2498440(void* a_arg)
 {
     Result* result = 0;
     if (Unk04(&result)) {
@@ -4692,7 +4692,7 @@ void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_c2498440(
 
 // @f4 0x140dfb640
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -4700,27 +4700,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -4729,7 +4729,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_eaa6391d_lambda_ebdcf8e3
 
@@ -4749,20 +4749,20 @@ struct ItemList {
     BSTArrayBase base;
 };
 
-struct Owner {
-    uint64_t field_00;
-    uint64_t field_08;
+struct TESDataHandler {
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t field_10;
     uint64_t field_18;
-    uint64_t field_20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t field_28;
     uint64_t field_30;
-    uint64_t field_38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t field_40;
     uint64_t field_48;
     uint64_t field_50;
     uint64_t field_58;
-    uint64_t field_60;
+    uint64_t pObjectList;
     ItemList lists[1];
 };
 
@@ -4774,7 +4774,7 @@ struct Query {
 int Actor_ActorValueOwner_lambda_2af2606a_operator_call(void* target, Item* item);
 
 // Walks one list and stops at the first matching item the target rejects.
-void TESDataHandler_ForEachFormOfType_lambda_0a1bb529(Owner* owner, int index, Query* query) {
+void TESDataHandler_ForEachFormOfType_lambda_0a1bb529(TESDataHandler* owner, int index, Query* query) {
     for (Item* item : owner->lists[index]) {
         if (item) {
             int kind = *query->wanted;
@@ -4798,14 +4798,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int Actor_ActorValueOwner_lambda_2a9eff19_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_2a9eff19(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_2a9eff19(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && Actor_ActorValueOwner_lambda_2a9eff19_operator_call(context, item) == 0) {
@@ -4823,14 +4823,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int Actor_ActorValueOwner_lambda_3523f550_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_3523f550(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_3523f550(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && Actor_ActorValueOwner_lambda_3523f550_operator_call(context, item) == 0) {
@@ -4850,9 +4850,9 @@ struct Member {
 };
 
 // An object with a member at +0x40.  src: reasoned name
-struct Owner {
+struct ProcessLists {
     char unknown000[0x40];
-    Member member;
+    Member HighActorHandleArray;
 
     void ProcessLists_ForEachHighActor_lambda_41b1ae8c(Arg* arg);
 };
@@ -4860,10 +4860,10 @@ struct Owner {
 void BSTArray_ForEach_lambda_9e2b9b08(Member* member, Arg** arg);
 
 // Hands the member a copy of the argument by address.
-void Owner::ProcessLists_ForEachHighActor_lambda_41b1ae8c(Arg* arg)
+void ProcessLists::ProcessLists_ForEachHighActor_lambda_41b1ae8c(Arg* arg)
 {
     Arg* copy = arg;
-    BSTArray_ForEach_lambda_9e2b9b08(&member, &copy);
+    BSTArray_ForEach_lambda_9e2b9b08(&HighActorHandleArray, &copy);
 }
 }   // namespace ns_ProcessLists_ForEachHighActor_lambda_41b1ae8c
 
@@ -4873,12 +4873,12 @@ extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" bool MagicItem_HasActorValueEffect(void* a, void* b);
 extern "C" void MagicCaster_InterruptCast(void* self, int flag);
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x3c8];
     void* slots[4];
 };
 
-extern "C" void Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor(Cls* self)
+extern "C" void Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor(Actor* self)
 {
     void** slot = self->slots;
     uint64_t count = 4;
@@ -5516,9 +5516,9 @@ void BSTArray_DestructItems_DragonSoulGained()
 
 // @f4 0x140dfbf20
 namespace ns_Actor_GetBaseActorValueDirect {
-struct Object;
+struct Actor;
 
-struct Object
+struct Actor
 {
     uint8_t pad0[0x338];
     unsigned char m8; // +0x8
@@ -5526,7 +5526,7 @@ struct Object
 
 void ActorValueStorage_GetBaseValueAt(void*);
 
-void Actor_GetBaseActorValueDirect(Object* apArg1)
+void Actor_GetBaseActorValueDirect(Actor* apArg1)
 {
     ActorValueStorage_GetBaseValueAt(&apArg1->m8);
 }

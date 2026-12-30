@@ -809,17 +809,17 @@ public:
     LocalStack* m_pStackData;   // 0x08
 };
 
-struct AmmoCount
+struct HUDExplosiveAmmoCounterData
 {
-    uint32_t m_uiUnk00;
-    uint32_t m_uiCount;   // 0x04
+    uint32_t Type;
+    uint32_t Count;   // 0x04
 };
 
 // Captures of the lambda, all by reference.
 struct LocalCaptures
 {
     void** m_ppAmmo;
-    AmmoCount* m_pCount;
+    HUDExplosiveAmmoCounterData* m_pCount;
 };
 
 struct Lambda
@@ -829,7 +829,7 @@ struct Lambda
 
 struct StackCounter
 {
-    AmmoCount* m_pCount;
+    HUDExplosiveAmmoCounterData* m_pCount;
 };
 
 struct ItemArray
@@ -859,7 +859,7 @@ ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69
                 bool bContinue = true;
                 for (LocalStack* pStack = pIter->m_pStackData; bContinue && pStack; pStack = pStack->m_pNextStack)
                 {
-                    kCounter.m_pCount->m_uiCount += pStack->m_uiCount;
+                    kCounter.m_pCount->Count += pStack->m_uiCount;
                     bContinue = true;
                 }
             }
@@ -897,7 +897,7 @@ struct LockedContainer;
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2(LockedContainer* container, LockedVisitor& visitor) throw();
 
 // src: reasoned name. An owner keeping a container at +0x58 behind a reader/writer lock at +0x78.
-struct LockedContainerOwner {
+struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
     BSReadWriteLock lock;  // 78
@@ -905,7 +905,7 @@ struct LockedContainerOwner {
 
 // src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
-void BGSInventoryList_ForEach_lambda_a69386e2(LockedContainerOwner* owner, LockedVisitor& visitor)
+void BGSInventoryList_ForEach_lambda_a69386e2(BGSInventoryList* owner, LockedVisitor& visitor)
 {
     BSAutoReadLock locker(&owner->lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2(reinterpret_cast<LockedContainer*>(owner->container), visitor);
@@ -950,7 +950,7 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_b44a3bb1(void* object, FlagValue f
 // @f4 0x140a1a970
 namespace ns_AIProcess_ForEachEquippedWeapon_lambda_5630a0e0 {
 // Stand-in (Q5 flagged until include/ has the class).
-class Rel {
+class AIProcess {
 public:
     uint32_t f00;       // +0x00
     long refc;          // +0x04
@@ -961,11 +961,11 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2c0bdafe(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_5630a0e0(Rel* self, void* arFunctor)
+int AIProcess_ForEachEquippedWeapon_lambda_5630a0e0(AIProcess* self, void* arFunctor)
 {
     void* q = arFunctor;
     char c = '+';
-    Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
+    AIProcess* obj = (AIProcess*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
         BSSpinLock_Lock(obj, 0);
     }

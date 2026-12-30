@@ -16,9 +16,9 @@
 
 // @f4 0x141cac9c0
 namespace ns_BSMultiBoundOBB_CreateClone {
-struct Result1;
+struct NiObject;
 
-struct Result1
+struct NiObject
 {
 	void** pVtable;
 };
@@ -27,17 +27,17 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSMultiBoundOBB_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void BSMultiBoundAABB_ctor(Result1*);
-void BSMultiBoundOBB_CopyMembers(unsigned __int64, Result1*, unsigned __int64);
+void BSMultiBoundAABB_ctor(NiObject*);
+void BSMultiBoundOBB_CopyMembers(unsigned __int64, NiObject*, unsigned __int64);
 
-Result1* BSMultiBoundOBB_CreateClone(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+NiObject* BSMultiBoundOBB_CreateClone(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x70, 0x10, true));
-	Result1* v0;
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x70, 0x10, true));
+	NiObject* v0;
 	if (r1)
 	{
 	BSMultiBoundAABB_ctor(r1);
@@ -55,7 +55,7 @@ Result1* BSMultiBoundOBB_CreateClone(unsigned __int64 auiArg0, unsigned __int64 
 
 // @f4 0x141caca50
 namespace ns_BSMultiBoundOBB_CopyMembers {
-struct WeightedVector {
+struct NiMatrix3 {
     uint32_t mode;
     float x;
     float y;
@@ -66,13 +66,13 @@ struct ShapeBase {
     uint8_t unk00[0x40];
 };
 
-struct WeightedShape : ShapeBase {
-    WeightedVector first;
-    WeightedVector second;
-    WeightedVector third;
+struct BSMultiBoundOBB : ShapeBase {
+    NiMatrix3 Axis;
+    NiMatrix3 second;
+    NiMatrix3 third;
 };
 
-inline void CopyVector(WeightedVector* destination, const WeightedVector* source) {
+inline void CopyVector(NiMatrix3* destination, const NiMatrix3* source) {
     uint32_t mode = source->mode;
     float x = source->x;
     float y = source->y;
@@ -83,19 +83,19 @@ inline void CopyVector(WeightedVector* destination, const WeightedVector* source
     destination->z = z;
 }
 
-void BSMultiBoundAABB_CopyMembers(const WeightedShape* source, WeightedShape* destination);
+void BSMultiBoundAABB_CopyMembers(const BSMultiBoundOBB* source, BSMultiBoundOBB* destination);
 
 // Copies the shape into destination: the base part first, then the three weighted vectors.
-void BSMultiBoundOBB_CopyMembers(const WeightedShape* source, WeightedShape* destination) {
+void BSMultiBoundOBB_CopyMembers(const BSMultiBoundOBB* source, BSMultiBoundOBB* destination) {
     BSMultiBoundAABB_CopyMembers(source, destination);
-    uint32_t mode = source->first.mode;
-    float z = source->first.z;
-    float y = source->first.y;
-    float x = source->first.x;
-    destination->first.mode = mode;
-    destination->first.x = x;
-    destination->first.y = y;
-    destination->first.z = z;
+    uint32_t mode = source->Axis.mode;
+    float z = source->Axis.z;
+    float y = source->Axis.y;
+    float x = source->Axis.x;
+    destination->Axis.mode = mode;
+    destination->Axis.x = x;
+    destination->Axis.y = y;
+    destination->Axis.z = z;
     CopyVector(&destination->second, &source->second);
     CopyVector(&destination->third, &source->third);
 }
@@ -243,7 +243,7 @@ bool BSMultiBoundOBB::IsEqual(NiObject* object)
 // @f4 0x141cacbe0
 namespace ns_BSMultiBoundOBB_CreateObject {
 struct MemoryManager;
-struct OrientedMultiBound {
+struct NiObject {
     const void* const* dispatch;
 };
 
@@ -253,14 +253,14 @@ extern const void* const BSMultiBoundOBB_vftable[];
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void BSMultiBoundAABB_ctor(OrientedMultiBound* bound);
+void BSMultiBoundAABB_ctor(NiObject* bound);
 
-OrientedMultiBound* BSMultiBoundOBB_CreateObject()
+NiObject* BSMultiBoundOBB_CreateObject()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    auto* bound = static_cast<OrientedMultiBound*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x70, 16, true));
+    auto* bound = static_cast<NiObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x70, 16, true));
     if (bound) {
         BSMultiBoundAABB_ctor(bound);
         bound->dispatch = BSMultiBoundOBB_vftable;
@@ -627,9 +627,9 @@ bool BSMultiBoundOBB::MoveToWorld(const NiTransform& arg)
 
 // @f4 0x141cadbd0
 namespace ns_CreateNS_BSMultiBoundOBB_Create {
-struct Result1;
+struct NiObject;
 
-struct Result1
+struct NiObject
 {
 	void** pVtable;
 };
@@ -638,15 +638,15 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSMultiBoundOBB_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void BSMultiBoundAABB_ctor(Result1*);
+void BSMultiBoundAABB_ctor(NiObject*);
 
-Result1* CreateNS_BSMultiBoundOBB_Create()
+NiObject* CreateNS_BSMultiBoundOBB_Create()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x70, 0x10, true));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x70, 0x10, true));
 	if (r1)
 	{
 	BSMultiBoundAABB_ctor(r1);

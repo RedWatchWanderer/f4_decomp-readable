@@ -259,7 +259,7 @@ class BSAutoWriteLock
     BSReadWriteLock* pLock;
 };
 
-class IMovementControllerInterface
+class IMovementState
 {
   public:
     virtual void unk00();
@@ -327,7 +327,7 @@ class MovementAgent
   public:
     virtual ~MovementAgent();
     unsigned __int64 unk08;
-    IMovementControllerInterface* pMovementController;
+    IMovementState* pMovementController;
 };
 
 class IMovementPathManagerAgent

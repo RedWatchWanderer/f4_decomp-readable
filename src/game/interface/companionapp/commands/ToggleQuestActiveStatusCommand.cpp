@@ -34,7 +34,7 @@ uint32_t SlotSixVisitor::ToggleQuestActiveStatusCommand_lambda_81e2778a_operator
 // @f4 0x1409fb6c0
 namespace ns_ToggleQuestActiveStatusCommand_lambda_81e2778a_helper_func_cdecl {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class SlotSixObject {
+class BGSBaseAlias {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -47,7 +47,7 @@ public:
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t ToggleQuestActiveStatusCommand_lambda_81e2778a_helper_func_cdecl(SlotSixObject* object)
+uint32_t ToggleQuestActiveStatusCommand_lambda_81e2778a_helper_func_cdecl(BGSBaseAlias* object)
 {
     if (object) {
         object->Slot06();
@@ -58,58 +58,58 @@ uint32_t ToggleQuestActiveStatusCommand_lambda_81e2778a_helper_func_cdecl(SlotSi
 
 // @f4 0x1409fb6f0
 namespace ns_ToggleQuestActiveStatusCommand_ctor {
-struct Object
+struct ToggleQuestActiveStatusCommand
 {
 	void** pVtable;
 	char pad08[0x20];
 	unsigned __int64 u28;
-	unsigned int u30;
+	unsigned int eQuestType;
 };
 extern void* ToggleQuestActiveStatusCommand_vftable[];
-void PipboyCommand_ctor(Object* apThis);
+void PipboyCommand_ctor(ToggleQuestActiveStatusCommand* apThis);
 
-Object* ToggleQuestActiveStatusCommand_ctor(Object* apThis)
+ToggleQuestActiveStatusCommand* ToggleQuestActiveStatusCommand_ctor(ToggleQuestActiveStatusCommand* apThis)
 {
 	PipboyCommand_ctor(apThis);
 	apThis->pVtable = ToggleQuestActiveStatusCommand_vftable;
 	apThis->u28 = 0;
-	apThis->u30 = 0;
+	apThis->eQuestType = 0;
 	return apThis;
 }
 }   // namespace ns_ToggleQuestActiveStatusCommand_ctor
 
 // @f4 0x1409fb720
 namespace ns_ToggleQuestActiveStatusCommand_Init {
-struct Object;
+struct ToggleQuestActiveStatusCommand;
 
-struct Object
+struct ToggleQuestActiveStatusCommand
 {
 	char pad00[0x28];
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned int u30;
+	unsigned int uiQuestId;
+	unsigned int uiInstanceId;
+	unsigned int eQuestType;
 };
 
 unsigned __int64 Json_Value_operator_index_uint_jsoncpp(unsigned __int64, unsigned int);
 unsigned int Json_Value_asUInt(unsigned __int64);
 
-void ToggleQuestActiveStatusCommand_Init(Object* apThis, unsigned __int64 auiArg1)
+void ToggleQuestActiveStatusCommand_Init(ToggleQuestActiveStatusCommand* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 jsoncpp = Json_Value_operator_index_uint_jsoncpp(auiArg1, 0);
 	unsigned __int64 v0 = jsoncpp;
 	unsigned int asUInt = Json_Value_asUInt(v0);
-	apThis->u28 = (unsigned int)asUInt;
+	apThis->uiQuestId = (unsigned int)asUInt;
 	unsigned __int64 v1 = asUInt;
 	unsigned __int64 jsoncpp2 = Json_Value_operator_index_uint_jsoncpp(auiArg1, 1);
 	unsigned __int64 v2 = jsoncpp2;
 	unsigned int asUInt2 = Json_Value_asUInt(v2);
-	apThis->u2c = (unsigned int)asUInt2;
+	apThis->uiInstanceId = (unsigned int)asUInt2;
 	unsigned __int64 v3 = asUInt2;
 	unsigned __int64 jsoncpp3 = Json_Value_operator_index_uint_jsoncpp(auiArg1, 2);
 	unsigned __int64 v4 = jsoncpp3;
 	unsigned int asUInt3 = Json_Value_asUInt(v4);
 	unsigned __int64 v5 = asUInt3;
-	apThis->u30 = (unsigned int)v5;
+	apThis->eQuestType = (unsigned int)v5;
 }
 }   // namespace ns_ToggleQuestActiveStatusCommand_Init
 
@@ -181,16 +181,16 @@ PipboyCommandResult* ToggleQuestActiveStatusCommand::DoValidate()
 
 // @f4 0x1409fb850
 namespace ns_ToggleQuestActiveStatusCommand_DoExecute {
-struct Object;
+struct ToggleQuestActiveStatusCommand;
 
-struct Object
+struct ToggleQuestActiveStatusCommand
 {
 	char pad00[0x8];
-	unsigned int u8;
+	unsigned int uiId;
 	char pad0c[0x1c];
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned int u30;
+	unsigned int uiQuestId;
+	unsigned int uiInstanceId;
+	unsigned int eQuestType;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -199,9 +199,9 @@ void QuestMenuUtils_ToggleQuestActiveStatus(unsigned int, unsigned int, unsigned
 void MemoryManager_UpdateInitState(void*, void*);
 void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, unsigned int);
 
-void ToggleQuestActiveStatusCommand_DoExecute(Object* apThis)
+void ToggleQuestActiveStatusCommand_DoExecute(ToggleQuestActiveStatusCommand* apThis)
 {
-	QuestMenuUtils_ToggleQuestActiveStatus(apThis->u28, apThis->u2c, apThis->u30);
+	QuestMenuUtils_ToggleQuestActiveStatus(apThis->uiQuestId, apThis->uiInstanceId, apThis->eQuestType);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -209,7 +209,7 @@ void ToggleQuestActiveStatusCommand_DoExecute(Object* apThis)
 	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
 	if (r2)
 	{
-	PipboyCommandResult_ctor(r2, apThis->u8, 1, 0);
+	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
 	return;
 	}
 }

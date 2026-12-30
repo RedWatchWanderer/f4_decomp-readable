@@ -5,7 +5,7 @@
 
 // @f4 0x14255b060
 namespace ns_BSNavmeshEdgeExtraInfo_Write {
-struct Stream {
+struct BSPathingStreamWrite {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -13,11 +13,11 @@ struct Stream {
     virtual void Write(uint32_t value);
 };
 
-void BSNavmeshTriangleEdgePortal_Write(void* member, Stream* stream);
+void BSNavmeshTriangleEdgePortal_Write(void* member, BSPathingStreamWrite* stream);
 
 // Writes the object's first 32-bit value to the stream (its fifth virtual function), then the member at +0x4 with
 // BSNavmeshTriangleEdgePortal_Write.
-void BSNavmeshEdgeExtraInfo_Write(uint32_t* object, Stream* stream)
+void BSNavmeshEdgeExtraInfo_Write(uint32_t* object, BSPathingStreamWrite* stream)
 {
     stream->Write(object[0]);
     BSNavmeshTriangleEdgePortal_Write(object + 1, stream);
@@ -26,7 +26,7 @@ void BSNavmeshEdgeExtraInfo_Write(uint32_t* object, Stream* stream)
 
 // @f4 0x14255b0a0
 namespace ns_BSNavmeshEdgeExtraInfo_Read {
-struct Stream {
+struct BSPathingStreamRead {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
@@ -34,11 +34,11 @@ struct Stream {
     virtual void Read(uint32_t* value);
 };
 
-void BSNavmeshTriangleEdgePortal_Read(void* member, Stream* stream);
+void BSNavmeshTriangleEdgePortal_Read(void* member, BSPathingStreamRead* stream);
 
 // Reads the object's first 32-bit value from the stream (its fifth virtual function), then the member at +0x4
 // (BSNavmeshTriangleEdgePortal_Read).
-void BSNavmeshEdgeExtraInfo_Read(uint32_t* object, Stream* stream)
+void BSNavmeshEdgeExtraInfo_Read(uint32_t* object, BSPathingStreamRead* stream)
 {
     uint32_t value;
     stream->Read(&value);

@@ -54,9 +54,9 @@
 
 // @f4 0x14065ef90
 namespace ns_CombatFormulas_GetDamageSkillMultiplier {
-struct Object;
+struct ActorValueOwner;
 
-struct Object
+struct ActorValueOwner
 {
     virtual void unk0();
     virtual void unk8();
@@ -76,7 +76,7 @@ extern float fDamageSkillMax_uValue_str;
 extern float fDamagePCSkillMin_uValue_str;
 extern float fDamagePCSkillMax_uValue_str;
 
-float CombatFormulas_GetDamageSkillMultiplier(Object* apArg1, float apArg2)
+float CombatFormulas_GetDamageSkillMultiplier(ActorValueOwner* apArg1, float apArg2)
 {
     if (apArg1 != 0)
     {
@@ -248,30 +248,30 @@ struct BGSAimModel {
   float recoilArc, recoilRotation, ironSightsMultiplier, stability;
 };
 
-struct WeaponData {
+struct Data {
   unsigned char handling[0x88];
   BGSAimModel *aimModel;
   unsigned char properties[0xa6];
-  unsigned char accuracyBonus;
-  signed char type;
+  unsigned char cAccuracyBonus;
+  signed char eType;
 };
 struct TESObjectWEAP {
   unsigned char form[0x198];
-  WeaponData data;
+  Data data;
 };
 struct WeaponInstance {
   TESObjectWEAP *weapon;
-  WeaponData *instance;
+  Data *instance;
   BGSAimModel *aimModel() const {
     return instance ? instance->aimModel : weapon->data.aimModel;
   }
   unsigned char bonus() const {
-    return instance ? instance->accuracyBonus : weapon->data.accuracyBonus;
+    return instance ? instance->cAccuracyBonus : weapon->data.cAccuracyBonus;
   }
 };
 extern void BGSEntryPoint_HandleEntryPoint(unsigned, Actor *, const WeaponInstance *, float &);
-extern float TESObjectWEAP_GetShotsPerSecond(TESObjectWEAP *, WeaponData *);
-extern float TESObjectWEAP_GetIronSightFOV(TESObjectWEAP *, WeaponData *);
+extern float TESObjectWEAP_GetShotsPerSecond(TESObjectWEAP *, Data *);
+extern float TESObjectWEAP_GetIronSightFOV(TESObjectWEAP *, Data *);
 extern float fWeaponAccuracyConeOfFireNormalizationMin_uValue_str, fWeaponAccuracyConeOfFireNormalizationMax_uValue_str, fWeaponAccuracyRecoilNormalizationMin_uValue_str, fWeaponAccuracyRecoilNormalizationMax_uValue_str;
 extern float fWeaponAccuracyFOVNormalizationMin_uValue_str, fWeaponAccuracyFOVNormalizationMax_uValue_str, fWeaponAccuracyConeOfFireWeight_uValue_str, fWeaponAccuracyRecoilWeight_uValue_str,
     fWeaponAccuracyFOVWeight_uValue_str;
@@ -312,7 +312,7 @@ float ComputeWeaponAccuracy(const WeaponInstance *weapon, Actor *actor) {
             fWeaponAccuracyFOVWeight_uValue_str * viewScore;
     score += weapon->bonus() * 0.01f;
   } else {
-    int type = weapon->weapon->data.type;
+    int type = weapon->weapon->data.eType;
     if (static_cast<unsigned>(type + 1) <= 7)
       score = fVATSMeleeChanceToHit_uValue_str;
   }
@@ -323,13 +323,13 @@ float ComputeWeaponAccuracy(const WeaponInstance *weapon, Actor *actor) {
 // @f4 0x14065f920
 namespace ns_CombatFormulas_CalcCombatWeaponDPS {
 // Per-weapon noise data: multipliers at +0x2C, +0x34 and +0x3C.
-struct N_F920Data {
+struct TESCombatStyle {
     char unk00[0x2C];        // 00
-    float moving;            // 2C
+    float GeneralData_fMeleeScoreMult;            // 2C
     char unk30[0x04];        // 30
-    float sneaking;          // 34
+    float GeneralData_fRangedScoreMult;          // 34
     char unk38[0x04];        // 38
-    float still;             // 3C
+    float GeneralData_fUnarmedScoreMult;             // 3C
 };
 
 // The weapon as this code reads it: slot 104 (vtable offset 0x340) gives its noise data, +0x1B8 its mods.
@@ -439,7 +439,7 @@ public:
     virtual void Unk101();
     virtual void Unk102();
     virtual void Unk103();
-    virtual N_F920Data* GetNoiseData();  // 104
+    virtual TESCombatStyle* GetNoiseData();  // 104
 
     char unk008[0x1B0];      // 008
     void* mods;              // 1B8
@@ -452,7 +452,7 @@ struct N_F920Base {
 };
 
 // The item: its type at +0x1A; slot 51 (vtable offset 0x198) gives its base.
-class N_F920Item {
+class TESForm {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -508,7 +508,7 @@ public:
     virtual N_F920Base* GetBase();  // 51
 
     char unk08[0x12];        // 08
-    uint8_t formType;        // 1A
+    uint8_t cFormType;        // 1A
 };
 
 // The actor making the noise: flags at +0x2A8 (bit 6: silent, bit 13: loud) and its stance at +0x2CF.
@@ -527,9 +527,9 @@ struct N_F920Context {
 extern float fDamageUnarmedPenalty_uValue_str;  // the silenced multiplier
 extern float fCombatBoundWeaponDPSBonus_uValue_str;  // the loud bonus
 
-float HitData_PredictBaseDamage(N_F920Item* item);                           // the item's base noise
-float CombatFormulas_CalcWeaponAttacksPerSecond(N_F920Item* item, N_F920Context* context);   // the context's noise factor
-N_F920Data* Actor_GetCombatStyle(N_F920Item* item);                     // a type-0x41 item's noise data
+float HitData_PredictBaseDamage(TESForm* item);                           // the item's base noise
+float CombatFormulas_CalcWeaponAttacksPerSecond(TESForm* item, N_F920Context* context);   // the context's noise factor
+TESCombatStyle* Actor_GetCombatStyle(TESForm* item);                     // a type-0x41 item's noise data
 bool TESRace_QCanUseMeleeWeapons(void* mods);                                  // whether the mods silence the weapon
 
 inline bool N_F920Bit(uint32_t flags, int bit)
@@ -540,7 +540,7 @@ inline bool N_F920Bit(uint32_t flags, int bit)
 // src: reasoned name (the noise an item makes; the real name is not known yet).
 // 0 for a silent actor; otherwise the item's noise times the context factor, silenced by the weapon's mods unless the
 // actor has a stance, scaled by the noise data for the stance and raised for a loud actor.
-float CombatFormulas_CalcCombatWeaponDPS(N_F920Item* item, void* unused1, N_F920Context* context, void* unused2, N_F920Data* data)
+float CombatFormulas_CalcCombatWeaponDPS(TESForm* item, void* unused1, N_F920Context* context, void* unused2, TESCombatStyle* data)
 {
     if (context->actor && N_F920Bit(context->actor->flags, 6)) {
         return 0.0f;
@@ -548,15 +548,15 @@ float CombatFormulas_CalcCombatWeaponDPS(N_F920Item* item, void* unused1, N_F920
     const float base = HitData_PredictBaseDamage(item);
     float noise = CombatFormulas_CalcWeaponAttacksPerSecond(item, context) * base;
     N_F920Weapon* weapon;
-    if (item->formType == 0x2D) {
+    if (item->cFormType == 0x2D) {
         weapon = reinterpret_cast<N_F920Weapon*>(item);
-    } else if (item->formType == 0x41) {
+    } else if (item->cFormType == 0x41) {
         weapon = item->GetBase()->weapon;
     } else {
         weapon = NULL;
     }
     if (!data) {
-        if (item->formType == 0x41) {
+        if (item->cFormType == 0x41) {
             data = Actor_GetCombatStyle(item);
         } else if (weapon) {
             data = weapon->GetNoiseData();
@@ -571,12 +571,12 @@ float CombatFormulas_CalcCombatWeaponDPS(N_F920Item* item, void* unused1, N_F920
         const int32_t stance = context->actor ? context->actor->stance : 0;
         if (stance) {
             if (static_cast<uint32_t>(stance - 7) <= 3) {
-                noise *= data->sneaking;
+                noise *= data->GeneralData_fRangedScoreMult;
             } else {
-                noise *= data->moving;
+                noise *= data->GeneralData_fMeleeScoreMult;
             }
         } else {
-            noise *= data->still;
+            noise *= data->GeneralData_fUnarmedScoreMult;
         }
     }
 done:
@@ -589,9 +589,9 @@ done:
 
 // @f4 0x14065fef0
 namespace ns_CombatFormulas_CalcArmorSkillFactor {
-struct Object;
+struct ActorValueOwner;
 
-struct Object
+struct ActorValueOwner
 {
     virtual void unk0();
     virtual void unk8();
@@ -611,7 +611,7 @@ extern float fArmorRatingBase_uValue_str;
 extern float fArmorRatingPCMax_uValue_str;
 extern float fArmorRatingPCBase_uValue_str;
 
-float CombatFormulas_CalcArmorSkillFactor(Object* apArg1, float apArg2)
+float CombatFormulas_CalcArmorSkillFactor(ActorValueOwner* apArg1, float apArg2)
 {
     if (apArg1 != 0)
     {
@@ -1076,7 +1076,7 @@ struct Value {
 
 Value* BSTSingletonImplicit_ActorValue_QInstance();
 
-struct Object {
+struct ActorValueOwner {
     virtual void unk00();
     virtual float unk08(uint64_t id);
     virtual void unk10();
@@ -1085,7 +1085,7 @@ struct Object {
 
 uint32_t BSRandom_UnsignedInt_uint(uint32_t max);
 
-bool CombatFormulas_CheckKnockdown(Object* owner, int arg)
+bool CombatFormulas_CheckKnockdown(ActorValueOwner* owner, int arg)
 {
     bool result = false;
     uint64_t id = BSTSingletonImplicit_ActorValue_QInstance()->unkd8;
@@ -1321,19 +1321,19 @@ struct ValueHolder {
     float value;
 };
 
-struct FlagData {
+struct CombatState {
     char pad[0x21];
     uint8_t flag;
 };
 
-struct SubObject {
+struct CombatController {
     char pad[0x48];
-    FlagData* flag;
+    CombatState* flag;
 };
 
-struct Owner {
+struct Actor {
     char pad[0x328];
-    SubObject* sub;
+    CombatController* sub;
 };
 
 extern float fCombatAccuracyGroupMultMin_uValue_str;
@@ -1342,16 +1342,16 @@ extern float fCombatAccuracyBlindFireMult_uValue_str;
 extern float fCombatAccuracyTargetLostMult_uValue_str;
 
 extern ValueHolder* Actor_GetCombatStyle();
-extern float CombatAIFormulas_CalcGroupOffensiveMult(Owner* owner);
+extern float CombatAIFormulas_CalcGroupOffensiveMult(Actor* owner);
 extern float CombatAIFormulas_Interpolate(float a, float b, float c);
-extern bool Actor_IsBlindFiring(Owner* owner);
+extern bool Actor_IsBlindFiring(Actor* owner);
 
-float CombatFormulas_CalculateActorAccuracyMult(Owner* owner) {
+float CombatFormulas_CalculateActorAccuracyMult(Actor* owner) {
     float result = Actor_GetCombatStyle()->value;
     result *= CombatAIFormulas_Interpolate(CombatAIFormulas_CalcGroupOffensiveMult(owner), fCombatAccuracyGroupMultMin_uValue_str, fCombatAccuracyGroupMultMax_uValue_str);
     if (Actor_IsBlindFiring(owner))
         result *= fCombatAccuracyBlindFireMult_uValue_str;
-    SubObject* sub = owner->sub;
+    CombatController* sub = owner->sub;
     if (sub && sub->flag->flag != 0)
         result *= fCombatAccuracyTargetLostMult_uValue_str;
     return result;
@@ -1813,7 +1813,7 @@ struct LocalBGSEquipIndex {
 };
 
 // Actor
-struct LocalActor {
+struct Actor {
     char pad00[0x134];
     uint32_t uiStateFlags;
 
@@ -1829,7 +1829,7 @@ struct EmptyFunctor {
 // captured lambda state
 struct Closure {
     uint32_t* pCount;
-    LocalActor* pActor;
+    Actor* pActor;
     EmptyFunctor* pFunctor;
 };
 
@@ -1842,7 +1842,7 @@ extern float fAimCrippleWobbleIronSightMult_uValue_str;
 extern float fAimCrippleWobbleHipMult_uValue_str;
 extern LocalBGSEquipIndex BGSEquipIndex_DEFAULT;
 
-float CombatFormulas_CalculateAimCrippleWobble(LocalActor& arActor) {
+float CombatFormulas_CalculateAimCrippleWobble(Actor& arActor) {
     uint32_t count = 0;
     BGSBodyPartData* data = arActor.Actor_GetBodyPartData();
     if (data) {
@@ -3124,15 +3124,15 @@ void BGSTypedFormValuePair_ForEachPairFloat_lambda_c6672402(Context* context, Pa
 // @f4 0x140663060
 namespace ns_BGSBodyPartData_ForEachPart_lambda_057807cb {
 // An entry in the owner's tracked-reference table.  The interesting handle is kept at +0x100.
-struct TrackedRef {
+struct BGSBodyPart {
     char beforeHandle[0x100];
-    void* handle; // +0x100
+    void* Data_pActorValue; // +0x100
 };
 
 // The owner of the tracked-reference table.
-struct RefOwner {
+struct BGSBodyPartData {
     char beforeRefs[0x58];
-    TrackedRef* refs[26]; // +0x58
+    BGSBodyPart* refs[26]; // +0x58
 };
 
 // The shared reference registry queried by BSTSingletonImplicit_ActorValue_QInstance.
@@ -3156,13 +3156,13 @@ extern RefRegistry* BSTSingletonImplicit_ActorValue_QInstance();
 extern bool Actor_IsCrippled(void* probe, void* handle);
 
 // BGSBodyPartData_ForEachPart_lambda_057807cb
-void BGSBodyPartData_ForEachPart_lambda_057807cb(RefOwner* owner, CountState* state)
+void BGSBodyPartData_ForEachPart_lambda_057807cb(BGSBodyPartData* owner, CountState* state)
 {
     for (int i = 0; i < 26; ++i) {
-        TrackedRef* ref = owner->refs[i];
+        BGSBodyPart* ref = owner->refs[i];
         if (!ref)
             continue;
-        void* handle = ref->handle;
+        void* handle = ref->Data_pActorValue;
         if (!handle)
             continue;
         if (BSTSingletonImplicit_ActorValue_QInstance()->primaryRef == handle ||
@@ -3330,64 +3330,64 @@ namespace ns_TESObjectWEAP_GetFireTime {
 extern "C" float TESObjectWEAP_fDefaultFireSeconds;
 
 // The value holder.  src: reasoned name
-struct Holder
+struct RangedData
 {
     char pad000[8];
-    float m_f8;   // 0x08
+    float fFireSeconds;   // 0x08
 };
 
 // The optional source.  src: reasoned name
-struct Some
+struct InstanceData
 {
     char pad000[0x98];
-    Holder* m_p98;   // 0x98
+    RangedData* pRangedData;   // 0x98
     char pad0a0[0x28];
-    float m_fC8;     // 0xc8
+    float fSpeed;     // 0xc8
 };
 
 // The owner.  src: reasoned name
-struct Self
+struct TESObjectWEAP
 {
     char pad000[0x230];
-    Holder* m_p230;   // 0x230
+    RangedData* WeaponData_pRangedData;   // 0x230
     char pad238[0x28];
-    float m_f260;     // 0x260
+    float WeaponData_fSpeed;     // 0x260
 };
 
 // Picks the value and divides it by the matching scale.
 // src: reasoned name
-float TESObjectWEAP_GetFireTime(Self* self, Some* apData)
+float TESObjectWEAP_GetFireTime(TESObjectWEAP* self, InstanceData* apData)
 {
     float v = TESObjectWEAP_fDefaultFireSeconds;
 
-    if (apData != NULL && apData->m_p98 != NULL)
-        v = apData->m_p98->m_f8;
-    else if (self->m_p230 != NULL)
-        v = self->m_p230->m_f8;
+    if (apData != NULL && apData->pRangedData != NULL)
+        v = apData->pRangedData->fFireSeconds;
+    else if (self->WeaponData_pRangedData != NULL)
+        v = self->WeaponData_pRangedData->fFireSeconds;
 
-    float d = (apData != NULL) ? apData->m_fC8 : self->m_f260;
+    float d = (apData != NULL) ? apData->fSpeed : self->WeaponData_fSpeed;
     return v / d;
 }
 }   // namespace ns_TESObjectWEAP_GetFireTime
 
 // @f4 0x140663450
 namespace ns_TESObjectWEAP_GetFullPowerSeconds {
-struct Obj {
+struct TESObjectWEAP {
     uint8_t unk00[0x290];
-    float value290;
+    float WeaponData_fFullPowerSeconds;
 };
 
-struct Sub {
+struct InstanceData {
     uint8_t unk00[0xf8];
-    float valuef8;
+    float fFullPowerSeconds;
 };
 
-extern "C" float TESObjectWEAP_GetFullPowerSeconds(Obj* self, Sub* sub)
+extern "C" float TESObjectWEAP_GetFullPowerSeconds(TESObjectWEAP* self, InstanceData* sub)
 {
     if (sub != nullptr) {
-        return sub->valuef8;
+        return sub->fFullPowerSeconds;
     }
-    return self->value290;
+    return self->WeaponData_fFullPowerSeconds;
 }
 }   // namespace ns_TESObjectWEAP_GetFullPowerSeconds
 
@@ -3444,22 +3444,22 @@ float ValueHolder::GetEffectiveValue(const ValueSource* source) const {
 
 // @f4 0x1406634c0
 namespace ns_TESObjectWEAP_GetMinRange {
-struct Obj {
+struct TESObjectWEAP {
     uint8_t unk00[0x268];
-    float value268;
+    float WeaponData_fMinRange;
 };
 
-struct Sub {
+struct InstanceData {
     uint8_t unk00[0xd0];
-    float valued0;
+    float fMinRange;
 };
 
-extern "C" float TESObjectWEAP_GetMinRange(Obj* self, Sub* sub)
+extern "C" float TESObjectWEAP_GetMinRange(TESObjectWEAP* self, InstanceData* sub)
 {
     if (sub != nullptr) {
-        return sub->valued0;
+        return sub->fMinRange;
     }
-    return self->value268;
+    return self->WeaponData_fMinRange;
 }
 }   // namespace ns_TESObjectWEAP_GetMinRange
 
@@ -4868,15 +4868,15 @@ void* ActorValue_QRIGHT_ATTACK_CONDITION()
 
 // @f4 0x1406638b0
 namespace ns_CombatState_QTargetLost {
-struct Record
+struct CombatState
 {
     unsigned char unknown[0x21];
-    unsigned char value;
+    unsigned char bTargetLost;
 };
 
-unsigned char CombatState_QTargetLost(const Record* self)
+unsigned char CombatState_QTargetLost(const CombatState* self)
 {
-    return self->value;
+    return self->bTargetLost;
 }
 }   // namespace ns_CombatState_QTargetLost
 

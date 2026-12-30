@@ -59,7 +59,7 @@ public:
     bool useDynamicResolution;
 };
 
-struct ClearColor {
+struct NiColorA {
     float r, g, b, a;
     void Set(float value)
     {
@@ -74,15 +74,15 @@ class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
     uint32_t iFiltermode;
     bool clearTarget;
-    ClearColor clearColor;
+    NiColorA clearColor;
 };
-struct ShaderVector { float x, y, z, w; };
+struct NiPoint4 { float x, y, z, w; };
 class ImageSpaceEffectVLSLight : public ImageSpaceEffect {
 public:
     virtual void Render(BSTriShape* geometry, ImageSpaceEffectParam* param);
     uint8_t unknownB0[0x10];
-    ShaderVector lightConstants[16];
-    ShaderVector compositeConstants;
+    NiPoint4 lightConstants[16];
+    NiPoint4 compositeConstants;
 };
 
 struct RenderState {
@@ -98,7 +98,7 @@ extern RenderTargetManager BSGraphics_gRenderTargetManager;
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
 extern RenderContext* BSGraphics_pDefaultContext;
 extern bool ImageSpaceEffectVLSLight_bNewFrame;
-void ImageSpaceShaderParam_SetPixelConstant(ImageSpaceShaderParam*, int index, const ShaderVector&);
+void ImageSpaceShaderParam_SetPixelConstant(ImageSpaceShaderParam*, int index, const NiPoint4&);
 void ImageSpaceTexture_SetTextureDepthBuffer(ImageSpaceTexture*, int depthBuffer);
 int BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(RenderTargetManager*);
 void ImageSpaceEffect_SetTexture(ImageSpaceEffect*, int slot, ImageSpaceTexture*, int filter);

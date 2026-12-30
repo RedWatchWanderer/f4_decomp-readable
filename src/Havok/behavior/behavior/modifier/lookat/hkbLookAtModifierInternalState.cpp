@@ -28,13 +28,13 @@ hkbLookAtModifierInternalState* hkbLookAtModifier_createInternalState()
 
 // @f4 0x141fd1b30
 namespace ns_hkbLookAtModifier_getInternalState {
-struct Source
+struct hkbLookAtModifier
 {
     uint8_t unk00[0xd6];
-    uint8_t unkD6;
+    uint8_t m_isTargetInsideLimitCone;
     uint8_t unkD7[0xe0 - 0xd7];
     uint8_t unkE0[0x10];
-    uint32_t unkF0;
+    uint32_t m_lookAtWeight;
 };
 
 struct Dest
@@ -45,12 +45,12 @@ struct Dest
     uint8_t unk24;
 };
 
-void hkbLookAtModifier_getInternalState(Source* src, Dest* dest)
+void hkbLookAtModifier_getInternalState(hkbLookAtModifier* src, Dest* dest)
 {
     __m128 v = _mm_load_ps((const float*)&src->unkE0[0]);
     _mm_store_ps((float*)&dest->unk10[0], v);
-    dest->unk20 = src->unkF0;
-    dest->unk24 = src->unkD6;
+    dest->unk20 = src->m_lookAtWeight;
+    dest->unk24 = src->m_isTargetInsideLimitCone;
 }
 }   // namespace ns_hkbLookAtModifier_getInternalState
 
@@ -64,21 +64,21 @@ struct Source
     uint8_t unk24;
 };
 
-struct Dest
+struct hkbLookAtModifier
 {
     uint8_t unk00[0xd6];
-    uint8_t unkD6;
+    uint8_t m_isTargetInsideLimitCone;
     uint8_t unkD7[0x09];
     uint8_t unkE0[0x10];
-    uint32_t unkF0;
+    uint32_t m_lookAtWeight;
 };
 
-void hkbLookAtModifier_setInternalState(Dest* dest, Source* src)
+void hkbLookAtModifier_setInternalState(hkbLookAtModifier* dest, Source* src)
 {
     __m128 v = *(__m128*)&src->unk10[0];
     *(__m128*)&dest->unkE0[0] = v;
-    dest->unkF0 = src->unk20;
-    dest->unkD6 = src->unk24;
+    dest->m_lookAtWeight = src->unk20;
+    dest->m_isTargetInsideLimitCone = src->unk24;
 }
 }   // namespace ns_hkbLookAtModifier_setInternalState
 

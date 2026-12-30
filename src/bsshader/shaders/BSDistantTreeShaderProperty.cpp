@@ -168,19 +168,19 @@ struct CopyBase;
 void BSShaderProperty_CopyMembers(CopyBase* target, const CopyBase* source);
 
 // A copyable object with a counted pointer at 0x78.
-struct CopyTarget {
+struct BSDistantTreeShaderProperty {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList;
+    uint64_t kDebugRenderPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
@@ -188,7 +188,7 @@ struct CopyTarget {
 };
 
 // Copies the base part, then shares other's counted object.
-void BSDistantTreeShaderProperty_CopyMembers(CopyTarget* target, const CopyTarget* source) {
+void BSDistantTreeShaderProperty_CopyMembers(BSDistantTreeShaderProperty* target, const BSDistantTreeShaderProperty* source) {
     BSShaderProperty_CopyMembers(reinterpret_cast<CopyBase*>(target), reinterpret_cast<const CopyBase*>(source));
     target->shared = source->shared;
 }
@@ -265,8 +265,8 @@ bool BSDistantTreeShaderProperty_SetupGeometry(const BSDistantTreeShaderProperty
 // @f4 0x142889140
 namespace ns_BSDistantTreeShaderProperty_GetRenderPasses {
 
-struct RenderPassList {
-    BSRenderPass* head;
+struct RenderPassArray {
+    BSRenderPass* pPassList;
 
     BSRenderPass* BSShaderProperty_RenderPassArray_Add(void* technique, void* property, void* geometry, uint32_t passEnum, bool flag,
                                 void* lightA, void* lightB, void* lightC, void* lightD);
@@ -277,20 +277,20 @@ extern void* BSDistantTreeShader_pInstance;
 struct BSDistantTreeShaderProperty {
     const void* const* vtable;
     uint8_t unk08[0x30];
-    RenderPassList renderPasses;  // 38
+    RenderPassArray renderPasses;  // 38
 
-    RenderPassList* BSShaderProperty_GetSilhouetteRenderPass(void* geometry);
-    RenderPassList* GetRenderPasses(void* geometry, uint32_t renderMode);
+    RenderPassArray* BSShaderProperty_GetSilhouetteRenderPass(void* geometry);
+    RenderPassArray* GetRenderPasses(void* geometry, uint32_t renderMode);
 };
 
 // Builds the render pass list for the given render mode.
-RenderPassList* BSDistantTreeShaderProperty::GetRenderPasses(void* geometry, uint32_t renderMode)
+RenderPassArray* BSDistantTreeShaderProperty::GetRenderPasses(void* geometry, uint32_t renderMode)
 {
     if (renderMode - 13 <= 4)
         return 0;
     if (renderMode - 22 <= 1)
         return BSShaderProperty_GetSilhouetteRenderPass(geometry);
-    if (renderPasses.head == 0)
+    if (renderPasses.pPassList == 0)
         renderPasses.BSShaderProperty_RenderPassArray_Add(BSDistantTreeShader_pInstance, this, geometry, 0, false, 0, 0, 0, 0)->eAccumulationHint = 8;
     return &renderPasses;
 }
@@ -331,7 +331,7 @@ void* BSDistantTreeShaderProperty::GetRenderDepthPass(void* param)
 namespace ns_BSDistantTreeShaderProperty_ForEachTexture {
 struct TextureResource;
 
-class TextureVisitor {
+class ForEachVisitor {
 public:
     virtual void UnusedSlot0();
     virtual int Visit(TextureResource* texture);
@@ -342,7 +342,7 @@ struct BSDistantTreeShaderProperty {
     TextureResource* textures[1];
 };
 
-void BSDistantTreeShaderProperty_ForEachTexture(BSDistantTreeShaderProperty* property, TextureVisitor* visitor) {
+void BSDistantTreeShaderProperty_ForEachTexture(BSDistantTreeShaderProperty* property, ForEachVisitor* visitor) {
     for (int index = 0; index < 1; ++index) {
         if (visitor->Visit(property->textures[index]) <= 0) {
             break;
@@ -370,40 +370,40 @@ struct RefCountedHandle
     long refCount;
 };
 
-struct PropertyObject
+struct BSDistantTreeShaderProperty
 {
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList;
+    uint64_t kDebugRenderPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    RefCountedHandle* handle;
+    RefCountedHandle* spTexture;
 };
 
-void* BSDistantTreeShaderProperty_scalar_deleting_dtor(PropertyObject* object, uint32_t flags)
+void* BSDistantTreeShaderProperty_scalar_deleting_dtor(BSDistantTreeShaderProperty* object, uint32_t flags)
 {
     object->vtable = BSDistantTreeShaderProperty_vftable;
 
-    RefCountedHandle* first = object->handle;
+    RefCountedHandle* first = object->spTexture;
     if (first)
     {
-        object->handle = 0;
+        object->spTexture = 0;
         long count0 = _InterlockedDecrement(&first->refCount);
         if (count0 == 0)
             first->unk08();
     }
 
-    RefCountedHandle* second = object->handle;
+    RefCountedHandle* second = object->spTexture;
     if (second && _InterlockedDecrement(&second->refCount) == 0)
         second->unk08();
 

@@ -10,7 +10,7 @@
 namespace ns_Scaleform_Render_FileHeaderReaderImpl_ctor {
 struct Item;
 
-class Object
+class File
 {
 public:
     virtual void v0();
@@ -31,19 +31,19 @@ public:
     virtual void v15(Item* item, int flag);
 };
 
-struct Result
+struct FileHeaderReaderImpl
 {
-    void* value;
+    void* pHeader;
 };
 
-Result* Scaleform_Render_FileHeaderReaderImpl_ctor(Result* out, Object* object, void* first, uint64_t limit, void* second, uint8_t flag)
+FileHeaderReaderImpl* Scaleform_Render_FileHeaderReaderImpl_ctor(FileHeaderReaderImpl* out, File* object, void* first, uint64_t limit, void* second, uint8_t flag)
 {
-    out->value = 0;
+    out->pHeader = 0;
     if (object && object->v2())
     {
         if (first && limit >= flag)
         {
-            out->value = first;
+            out->pHeader = first;
         }
         else
         {
@@ -51,7 +51,7 @@ Result* Scaleform_Render_FileHeaderReaderImpl_ctor(Result* out, Object* object, 
             int result = object->v10(second, flag);
             object->v15(item, 0);
             if (result >= flag)
-                out->value = second;
+                out->pHeader = second;
         }
     }
     return out;
@@ -60,25 +60,25 @@ Result* Scaleform_Render_FileHeaderReaderImpl_ctor(Result* out, Object* object, 
 
 // @f4 0x1424230c0
 namespace ns_Scaleform_Render_FileImageSource_ctor {
-struct Object;
-struct Object2;
+struct FileImageSource;
+struct File;
 
-struct Object
+struct FileImageSource
 {
     void* __restrict m0; // +0x0
     volatile int m8; // +0x8
     uint8_t padc[0x4];
-    int m10; // +0x10
+    int Format; // +0x10
     uint8_t pad14[0x8];
-    int m1c; // +0x1c
-    void* m20; // +0x20
+    int Use; // +0x1c
+    void* pFile; // +0x20
     void* volatile m28; // +0x28
-    void* m30; // +0x30
-    __forceinline Object(const Object& rhs_) { m8 = rhs_.m8; m10 = rhs_.m10; m1c = rhs_.m1c; m20 = rhs_.m20; m30 = rhs_.m30; memcpy(padc, (&rhs_.padc)[0], sizeof(padc)); memcpy(pad14, rhs_.pad14, sizeof(pad14)); }
-    Object() {}
+    void* FileLen; // +0x30
+    __forceinline FileImageSource(const FileImageSource& rhs_) { m8 = rhs_.m8; Format = rhs_.Format; Use = rhs_.Use; pFile = rhs_.pFile; FileLen = rhs_.FileLen; memcpy(padc, (&rhs_.padc)[0], sizeof(padc)); memcpy(pad14, rhs_.pad14, sizeof(pad14)); }
+    FileImageSource() {}
 };
 
-struct Object2
+struct File
 {
     virtual void vf0();
     virtual void vf2() throw();
@@ -92,19 +92,19 @@ extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_Render_FileImageSource_vftable[];
 void Scaleform_RefCountImpl_AddRef(void*, void*, int, void*);
 
-Object* Scaleform_Render_FileImageSource_ctor(Object* apArg1, Object2* apArg2, int apArg3, void* apArg4)
+FileImageSource* Scaleform_Render_FileImageSource_ctor(FileImageSource* apArg1, File* apArg2, int apArg3, void* apArg4)
 {
     (&apArg1->m0)[0] = Scaleform_RefCountImplCore_vftable;
     (&apArg1->m8)[0] = 1;
-    (&apArg1->m10)[0] = apArg3;
-    (&apArg1->m1c)[0] = 0;
+    (&apArg1->Format)[0] = apArg3;
+    (&apArg1->Use)[0] = 0;
     apArg1->m0 = Scaleform_Render_FileImageSource_vftable;
     if (0 != apArg2)
     {
         Scaleform_RefCountImpl_AddRef(apArg2, apArg2, apArg3, apArg4);
     }
-    (&apArg1->m20)[0] = apArg2;
-    (&apArg1->m30)[0] = apArg4;
+    (&apArg1->pFile)[0] = apArg2;
+    (&apArg1->FileLen)[0] = apArg4;
     (&apArg1->m28)[0] = apArg2->vf5();
     return apArg1;
 }
@@ -226,25 +226,25 @@ namespace ns_Scaleform_Render_FileImageSource_dtor {
 struct ScaleformReference;
 extern const void* const Scaleform_Render_FileImageSource_vftable[];
 
-struct ResourceHolder
+struct FileImageSource
 {
     const void* const* dispatch;
     void* resourceState;
     void* resourceOwner;
     void* resourceData;
-    ScaleformReference* retainedResource;
+    ScaleformReference* pFile;
 
     void Scaleform_Render_FileImageSource_dtor();
 };
 
 void Scaleform_RefCountImpl_Release(ScaleformReference* resource);
-void Scaleform_RefCountImplCore_dtor(ResourceHolder* holder);
+void Scaleform_RefCountImplCore_dtor(FileImageSource* holder);
 
-void ResourceHolder::Scaleform_Render_FileImageSource_dtor()
+void FileImageSource::Scaleform_Render_FileImageSource_dtor()
 {
     dispatch = Scaleform_Render_FileImageSource_vftable;
-    if (retainedResource)
-        Scaleform_RefCountImpl_Release(retainedResource);
+    if (pFile)
+        Scaleform_RefCountImpl_Release(pFile);
     return Scaleform_RefCountImplCore_dtor(this);
 }
 }   // namespace ns_Scaleform_Render_FileImageSource_dtor
@@ -296,17 +296,17 @@ extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Cls {
+struct FileImageSource {
     void* vtable;
     uint8_t unk08[0x18];
-    void* ptr20;
+    void* pFile;
 };
 
-extern "C" Cls* Scaleform_Render_FileImageSource_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" FileImageSource* Scaleform_Render_FileImageSource_scalar_deleting_dtor(FileImageSource* self, uint32_t flags)
 {
     self->vtable = &Scaleform_Render_FileImageSource_vftable;
-    if (self->ptr20 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->ptr20);
+    if (self->pFile != nullptr) {
+        Scaleform_RefCountImpl_Release(self->pFile);
     }
     Scaleform_RefCountImplCore_dtor(self);
     if (flags & 1) {
@@ -346,7 +346,7 @@ struct Block
     volatile long refCount;     // 0x08
 };
 
-struct Object
+struct MemoryBufferImage
 {
     char pad[0x38];
     void* buffer;               // 0x38
@@ -354,9 +354,9 @@ struct Object
     uint64_t tagged;            // 0x50
 };
 
-void Scaleform_Render_Image_dtor(Object* self) throw();
+void Scaleform_Render_Image_dtor(MemoryBufferImage* self) throw();
 
-Object* Scaleform_Render_MemoryBufferImage_scalar_deleting_dtor(Object* self, uint32_t flags)
+MemoryBufferImage* Scaleform_Render_MemoryBufferImage_scalar_deleting_dtor(MemoryBufferImage* self, uint32_t flags)
 {
     Block* block = (Block*)(self->tagged & ~(uint64_t)3);
     if (_InterlockedDecrement(&block->refCount) == 0) {

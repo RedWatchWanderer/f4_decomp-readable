@@ -193,24 +193,24 @@ bool AnimationStanceDataSingleton_lambda_3b9aff89_helper_func_cdecl(ManagedObjec
 
 // @f4 0x1416ab7f0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SubgraphIdentifier {
-struct RefObj {
-    virtual ~RefObj();
+struct IAnimationStanceData {
+    virtual ~IAnimationStanceData();
     volatile long refCount;
 };
 
 struct SmartPtr {
-    RefObj* ptr;
+    IAnimationStanceData* ptr;
 
     __forceinline ~SmartPtr() {
-        RefObj* p = ptr;
+        IAnimationStanceData* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             delete p;
         }
     }
 
     __forceinline SmartPtr& operator=(const SmartPtr& o) {
-        RefObj* np = o.ptr;
-        RefObj* old = ptr;
+        IAnimationStanceData* np = o.ptr;
+        IAnimationStanceData* old = ptr;
         if (np != old) {
             if (np) {
                 _InterlockedIncrement(&np->refCount);
@@ -569,17 +569,17 @@ void BSTScatterTableBase_KillTable_IAnimationStanceData_4(SlotTable* table, Slot
 
 // @f4 0x1416abc60
 namespace ns_BSTScatterTableKernel_SetAt_AnimationStanceDataSingleton {
-struct RefObj {
-    virtual ~RefObj();
+struct IAnimationStanceData {
+    virtual ~IAnimationStanceData();
     volatile long refCount;
 };
 
 struct Ptr {
-    RefObj* ptr;
+    IAnimationStanceData* ptr;
 
     __forceinline Ptr& operator=(const Ptr& other) {
-        RefObj* old = ptr;
-        RefObj* p = other.ptr;
+        IAnimationStanceData* old = ptr;
+        IAnimationStanceData* p = other.ptr;
         if (p != old) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
@@ -1192,20 +1192,20 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-struct ReferencedObject
+struct IAnimationStanceData
 {
-    virtual ~ReferencedObject() throw();
-    long references;
+    virtual ~IAnimationStanceData() throw();
+    long uiRefCount;
 };
 
 struct ObjectHandle
 {
-    ReferencedObject* object;
+    IAnimationStanceData* object;
 
     ~ObjectHandle() throw()
     {
-        ReferencedObject* current = object;
-        if (current && !_InterlockedDecrement(&current->references))
+        IAnimationStanceData* current = object;
+        if (current && !_InterlockedDecrement(&current->uiRefCount))
             delete current;
     }
 };
@@ -1263,9 +1263,9 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_IAnimationStanceData
 
 // @f4 0x1416ac960
 namespace ns_AnimationStanceDataHelperSingleton_scalar_deleting_dtor {
-struct Object;
+struct AnimationStanceDataHelperSingleton;
 
-struct Object
+struct AnimationStanceDataHelperSingleton
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -1279,7 +1279,7 @@ void BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_IAnimationStanceData()
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* AnimationStanceDataHelperSingleton_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* AnimationStanceDataHelperSingleton_scalar_deleting_dtor(AnimationStanceDataHelperSingleton* apArg1, int apArg2)
 {
     BSTScatterTableBase_KillTable_SubgraphIdentifier_IAnimationStanceData(&apArg1->m10, BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_IAnimationStanceData, 1);
     BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton = 0;
@@ -1297,12 +1297,12 @@ void* AnimationStanceDataHelperSingleton_scalar_deleting_dtor(Object* apArg1, in
 
 // @f4 0x1416ac9d0
 namespace ns_AnimationStanceDataSingletonDBData_scalar_deleting_dtor {
-struct Object;
+struct AnimationStanceDataSingletonDBData;
 
-struct Object
+struct AnimationStanceDataSingletonDBData
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* IdentifierForData; // +0x8
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1314,12 +1314,12 @@ void* AnimationStanceDataHelperSingleton_RemoveStanceDataForSubgraph(void*, void
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* AnimationStanceDataSingletonDBData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* AnimationStanceDataSingletonDBData_scalar_deleting_dtor(AnimationStanceDataSingletonDBData* apArg1, int apArg2)
 {
     apArg1->m0 = AnimationStanceDataSingletonDBData_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton != 0 && apArg1->m8 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton != 0 && apArg1->IdentifierForData != 0)
     {
-        AnimationStanceDataHelperSingleton_RemoveStanceDataForSubgraph(BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton, &apArg1->m8);
+        AnimationStanceDataHelperSingleton_RemoveStanceDataForSubgraph(BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton, &apArg1->IdentifierForData);
     }
     BSAnimationDBData_dtor(apArg1);
     if ((apArg2 & 1) != 0)

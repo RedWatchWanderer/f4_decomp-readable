@@ -77,9 +77,9 @@ namespace ns_BSShadowFrustumLight_Accumulate {
 class NiAVObject;
 
 // src: reasoned. The culling accumulator's renderer; vtable slot 45 registers one object.
-class ShadowAccumulator {
+class BSShaderAccumulator {
 public:
-    virtual ~ShadowAccumulator();
+    virtual ~BSShaderAccumulator();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -128,7 +128,7 @@ public:
 };
 
 // src: reasoned layout. The camera/accumulator pair the light renders through (accumulator at +0x48).
-struct ShadowCullingProcess {
+struct ShadowMapData {
     void* unk000;
     void* unk008;
     void* unk010;
@@ -137,8 +137,8 @@ struct ShadowCullingProcess {
     void* unk028;
     void* unk030;
     void* unk038;
-    void* unk040;
-    ShadowAccumulator* accumulator;  // 48
+    void* spCamera;
+    BSShaderAccumulator* spAccumulator;  // 48
 };
 
 // src: reasoned layout. One geometry entry of the light's list (32 bytes).
@@ -153,13 +153,13 @@ struct ShadowGeometryEntry {
 };
 
 // src: reasoned layout. The list of geometry the light casts shadows for.
-struct ShadowGeometryList {
+struct BSFadeNode {
     void* unk000;
     void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -186,22 +186,22 @@ struct ShadowGeometryList {
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject;
+    void* m_uFlags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
-    void* unk128;
+    void* m_kChildren_m_pBase;
     void* unk130;
     void* unk138;
     void* unk140;
     void* unk148;
-    void* unk150;
+    void* kLightData_lLightList_pBuffer;
     void* unk158;
     void* unk160;
-    ShadowGeometryEntry* entries;  // 168
+    ShadowGeometryEntry* kGeomArray_pBuffer;  // 168
     void* unk170;
-    uint32_t entryCount;           // 178
+    uint32_t kGeomArray_iSize;           // 178
 };
 
 // src: RTTI (.?AVBSShadowFrustumLight@@); fields from this function
@@ -266,7 +266,7 @@ public:
     void* unk180;
     BSLensFlareRenderData* pLensFlare;
     void* unk190;
-    ShadowCullingProcess* culling;  // 198
+    ShadowMapData* culling;  // 198
     void* unk1A0;
     void* unk1A8;
     void* unk1B0;
@@ -280,20 +280,20 @@ public:
     void* unk1F0;
     void* unk1F8;
     void* unk200;
-    ShadowGeometryList* geometry;   // 208
+    BSFadeNode* geometry;   // 208
 };
 
-void BSShadowLight_AccumulateShadowMap(BSShadowFrustumLight* light, ShadowCullingProcess* culling, void* argument);  // the base light's pass
+void BSShadowLight_AccumulateShadowMap(BSShadowFrustumLight* light, ShadowMapData* culling, void* argument);  // the base light's pass
 
 // src: RTTI (slot 9 of BSShadowFrustumLight's vtable) and a reasoned name. With a geometry list, hands every entry not
 // flagged as skipped to the accumulator; without one, runs the base light's pass.
 void AccumulateShadowGeometry(BSShadowFrustumLight* light, void* argument)
 {
-    ShadowGeometryList* geometry = light->geometry;
+    BSFadeNode* geometry = light->geometry;
     if (geometry) {
-        ShadowAccumulator* accumulator = light->culling->accumulator;
-        ShadowGeometryEntry* it = geometry->entryCount == 0 ? 0 : geometry->entries;
-        ShadowGeometryEntry* end = geometry->entryCount == 0 ? 0 : geometry->entries + geometry->entryCount;
+        BSShaderAccumulator* accumulator = light->culling->spAccumulator;
+        ShadowGeometryEntry* it = geometry->kGeomArray_iSize == 0 ? 0 : geometry->kGeomArray_pBuffer;
+        ShadowGeometryEntry* end = geometry->kGeomArray_iSize == 0 ? 0 : geometry->kGeomArray_pBuffer + geometry->kGeomArray_iSize;
         for (; it != end; ++it) {
             if (!(it->flags & 1)) {
                 accumulator->RegisterObject(it->object);
@@ -637,13 +637,13 @@ bool BSShadowFrustumLight_GetIsFrustumLight(const BSShadowFrustumLight*)
 namespace ns_BSLight_SetShapeCenterAndScale {
 // Store six floats into the record's value block. src: reasoned name
 
-struct Set {
+struct BSLight {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38, u40, u48;
     uint64_t u50, u58, u60, u68, u70, u78, u80, u88, u90, u98;  // up to 0xa0
     float value[6];                                              // 0xa0
 };
 
-void BSLight_SetShapeCenterAndScale(Set* self, float a, float b, float c,
+void BSLight_SetShapeCenterAndScale(BSLight* self, float a, float b, float c,
                    float d, float e, float f)
 {
     self->value[0] = a;

@@ -63,16 +63,16 @@ hkEnum_hkbAttachmentSetup_AttachmentType_signed_char_ctor::hkEnum_hkbAttachmentS
 
 // @f4 0x141ddfbf0
 namespace ns_hkbAttachmentSetup_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbAttachmentSetup;
 
-struct Object
+struct hkbAttachmentSetup
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbAttachmentSetup_vftable[];
 
-Object* hkbAttachmentSetup_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbAttachmentSetup* hkbAttachmentSetup_ctor_hkFinishLoadedObjectFlag(hkbAttachmentSetup* apArg1)
 {
     apArg1->m0 = hkbAttachmentSetup_vftable;
     return apArg1;
@@ -81,16 +81,16 @@ Object* hkbAttachmentSetup_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 
 // @f4 0x141ddfc00
 namespace ns_hkbAttachmentSetup_dtor {
-struct Object;
+struct hkbAttachmentSetup;
 
-struct Object
+struct hkbAttachmentSetup
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbAttachmentSetup_dtor(Object* apArg1)
+void* hkbAttachmentSetup_dtor(hkbAttachmentSetup* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

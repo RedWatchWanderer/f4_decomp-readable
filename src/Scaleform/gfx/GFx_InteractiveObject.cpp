@@ -106,9 +106,9 @@ namespace Scaleform
 
 // @f4 0x142203e10
 namespace ns_Scaleform_GFx_InteractiveObject_dtor {
-struct Object;
+struct InteractiveObject;
 
-struct Object
+struct InteractiveObject
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -121,9 +121,9 @@ extern unsigned char Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSup
 extern unsigned char Scaleform_GFx_InteractiveObject_vftable_LogBase[];
 void Scaleform_GFx_Resource_Release(void*);
 void Scaleform_GFx_DisplayObject_dtor(void*);
-void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(Object*);
+void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(InteractiveObject*);
 
-void Scaleform_GFx_InteractiveObject_dtor(Object* apArg1)
+void Scaleform_GFx_InteractiveObject_dtor(InteractiveObject* apArg1)
 {
     apArg1->m0 = Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSupport;
     apArg1->m18 = Scaleform_GFx_InteractiveObject_vftable_LogBase;
@@ -195,10 +195,10 @@ const Ptr<GFx::CharacterHandle>& Ptr<GFx::CharacterHandle>::operator=(const Ptr<
 
 // @f4 0x142203ed0
 namespace ns_Scaleform_GFx_InteractiveObject_scalar_deleting_dtor {
-struct Object;
+struct InteractiveObject;
 struct Object2;
 
-struct Object
+struct InteractiveObject
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -229,9 +229,9 @@ extern unsigned char Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSup
 extern unsigned char Scaleform_GFx_InteractiveObject_vftable_LogBase[];
 void Scaleform_GFx_Resource_Release(void*);
 void Scaleform_GFx_DisplayObject_dtor(void*);
-void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(Object*, int);
+void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(InteractiveObject*, int);
 
-void* Scaleform_GFx_InteractiveObject_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_GFx_InteractiveObject_scalar_deleting_dtor(InteractiveObject* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_InteractiveObject_vftable_RefCountBaseWeakSupport;
     apArg1->m18 = Scaleform_GFx_InteractiveObject_vftable_LogBase;
@@ -989,16 +989,16 @@ namespace Scaleform
 
 // @f4 0x142204670
 namespace ns_Scaleform_GFx_InteractiveObject_GetResourceMovieDef {
-struct Object;
+struct InteractiveObject;
 
-struct Object
+struct InteractiveObject
 {
     uint8_t pad0[0xb0];
     void* mb0; // +0xb0
 };
 
 
-void* Scaleform_GFx_InteractiveObject_GetResourceMovieDef(Object* apArg1)
+void* Scaleform_GFx_InteractiveObject_GetResourceMovieDef(InteractiveObject* apArg1)
 {
     return apArg1->mb0;
 }
@@ -1006,24 +1006,24 @@ void* Scaleform_GFx_InteractiveObject_GetResourceMovieDef(Object* apArg1)
 
 // @f4 0x142204680
 namespace ns_Scaleform_GFx_InteractiveObject_GetStringManager {
-struct Object;
-struct Object2;
-struct Object3;
+struct InteractiveObject;
+struct ASMovieRootBase;
+struct MovieImpl;
 struct Object4;
 
-struct Object
+struct InteractiveObject
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    ASMovieRootBase* m20; // +0x20
 };
 
-struct Object2
+struct ASMovieRootBase
 {
     uint8_t pad0[0x10];
-    Object3* m10; // +0x10
+    MovieImpl* m10; // +0x10
 };
 
-struct Object3
+struct MovieImpl
 {
     uint8_t pad0[0x18];
     Object4* m18; // +0x18
@@ -1095,7 +1095,7 @@ struct Object4
 };
 
 
-void Scaleform_GFx_InteractiveObject_GetStringManager(Object* apArg1)
+void Scaleform_GFx_InteractiveObject_GetStringManager(InteractiveObject* apArg1)
 {
     apArg1->m20->m10->m18->vf60();
 }
@@ -1513,21 +1513,21 @@ bool Scaleform_GFx_InteractiveObject_IsValidOptAdvListMember(Source* source, Tar
 
 // @f4 0x142204920
 namespace ns_Scaleform_GFx_InteractiveObject_MoveNameHandle {
-struct Object;
-struct Object2;
+struct InteractiveObject;
+struct CharacterHandle;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct InteractiveObject
 {
     uint8_t pad0[0x70];
-    Object2* m70; // +0x70
+    CharacterHandle* m70; // +0x70
 };
 
-struct Object2
+struct CharacterHandle
 {
-    int m0; // +0x0
+    int RefCount; // +0x0
 };
 
 struct Object3
@@ -1563,11 +1563,11 @@ struct Object5
 extern Object5* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_CharacterHandle_dtor(void*);
 
-void Scaleform_GFx_InteractiveObject_MoveNameHandle(Object3* apArg1, Object* apArg2)
+void Scaleform_GFx_InteractiveObject_MoveNameHandle(Object3* apArg1, InteractiveObject* apArg2)
 {
     if (apArg2->m70 != 0)
     {
-        ++apArg2->m70->m0;
+        ++apArg2->m70->RefCount;
     }
     void* value5 = apArg1->m70;
     if (apArg1->m70 != 0)
@@ -1585,9 +1585,9 @@ void Scaleform_GFx_InteractiveObject_MoveNameHandle(Object3* apArg1, Object* apA
     void* value9 = apArg2->m70;
     if (apArg2->m70 != 0)
     {
-        Object2* value6 = apArg2->m70;
-        --apArg2->m70->m0;
-        if (value6->m0 <= 0)
+        CharacterHandle* value6 = apArg2->m70;
+        --apArg2->m70->RefCount;
+        if (value6->RefCount <= 0)
         {
             Scaleform_GFx_CharacterHandle_dtor(value6);
             Scaleform_Memory_pGlobalHeap->vf12(value6);
@@ -1634,11 +1634,11 @@ void Scaleform_GFx_InteractiveObject_OnEventUnload(int64_t self)
 
 // @f4 0x142204a20
 namespace ns_Scaleform_GFx_InteractiveObject_OnFocus {
-struct Object;
+struct InteractiveObject;
 struct Object2;
 struct Object3;
 
-struct Object
+struct InteractiveObject
 {
     uint8_t pad0[0x6d];
     unsigned char m6d; // +0x6d
@@ -1672,7 +1672,7 @@ struct Object3
 };
 
 
-void Scaleform_GFx_InteractiveObject_OnFocus(Object* apArg1, int apArg2, void* apArg3, int apArg4, int apArg5)
+void Scaleform_GFx_InteractiveObject_OnFocus(InteractiveObject* apArg1, int apArg2, void* apArg3, int apArg4, int apArg5)
 {
     if (apArg1->m6d != 0)
     {
@@ -1922,18 +1922,18 @@ void DisplayObjectBase::SetInteractiveObjectFlag() // src: PC_PDB_2019 0x142204c
 
 // @f4 0x142204cb0
 namespace ns_Scaleform_GFx_InteractiveObject_SetNextUnloaded {
-struct Object
+struct InteractiveObject
 {
     uint8_t unk00[0x6a];
-    uint16_t flags;
+    uint16_t Flags;
     uint8_t unk6c[0x34];
-    uint64_t value;
+    uint64_t pPlayNextOpt;
 };
 
-void Scaleform_GFx_InteractiveObject_SetNextUnloaded(Object* object, uint64_t value)
+void Scaleform_GFx_InteractiveObject_SetNextUnloaded(InteractiveObject* object, uint64_t value)
 {
-    object->flags |= 0x10;
-    object->value = value;
+    object->Flags |= 0x10;
+    object->pPlayNextOpt = value;
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_SetNextUnloaded
 

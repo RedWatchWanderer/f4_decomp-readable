@@ -50,7 +50,7 @@ Pointer* Scaleform_RadixTree_ctor_TreeSeg(Pointer* ptr)
 
 // @f4 0x14241d6e0
 namespace ns_Scaleform_HeapPT_Granulator_Alloc {
-struct Counted
+struct TreeSeg
 {
     char pad00[0x30];
     int64_t count;      // 0x30
@@ -58,16 +58,16 @@ struct Counted
 
 struct Table;
 
-void* Scaleform_HeapPT_AllocLite_Alloc(Table* table, void* a, void* b, Counted** out);
+void* Scaleform_HeapPT_AllocLite_Alloc(Table* table, void* a, void* b, TreeSeg** out);
 
-struct Owner
+struct Granulator
 {
     char pad00[0x98];
     char table[8];      // 0x98
 
     void* Acquire(void* a, void* b)
     {
-        Counted* found;
+        TreeSeg* found;
         void* result = Scaleform_HeapPT_AllocLite_Alloc((Table*)table, a, b, &found);
         if (result)
             ++found->count;
@@ -77,7 +77,7 @@ struct Owner
     void* Scaleform_HeapPT_Granulator_Alloc(void* a, void* b);
 };
 
-void* Owner::Scaleform_HeapPT_Granulator_Alloc(void* a, void* b)
+void* Granulator::Scaleform_HeapPT_Granulator_Alloc(void* a, void* b)
 {
     void* result = Acquire(a, b);
     if (result)
@@ -241,12 +241,12 @@ namespace Scaleform
 
 // @f4 0x14241d890
 namespace ns_Scaleform_HeapPT_Granulator_Free {
-struct Node {
+struct TreeSeg {
     char pad00[0x30];
     int64_t refCount;       // 0x30
 };
 
-struct Owner {
+struct Granulator {
     char pad00[0x88];
     char first[0x10];       // 0x88
     char second[0x10];      // 0x98
@@ -254,13 +254,13 @@ struct Owner {
     bool Scaleform_HeapPT_Granulator_Free(void* a, void* b, void* c);
 };
 
-Node* Scaleform_RadixTree_FindLeEq_HeapPT(void* self);
-void Scaleform_HeapPT_AllocLite_Free(void* self, Node* node, void* a, void* b, void* c);
-bool Scaleform_HeapPT_Granulator_freeSegment(Owner* self, Node* node);
+TreeSeg* Scaleform_RadixTree_FindLeEq_HeapPT(void* self);
+void Scaleform_HeapPT_AllocLite_Free(void* self, TreeSeg* node, void* a, void* b, void* c);
+bool Scaleform_HeapPT_Granulator_freeSegment(Granulator* self, TreeSeg* node);
 
-bool Owner::Scaleform_HeapPT_Granulator_Free(void* a, void* b, void* c)
+bool Granulator::Scaleform_HeapPT_Granulator_Free(void* a, void* b, void* c)
 {
-    Node* node = Scaleform_RadixTree_FindLeEq_HeapPT(first);
+    TreeSeg* node = Scaleform_RadixTree_FindLeEq_HeapPT(first);
     Scaleform_HeapPT_AllocLite_Free(second, node, a, b, c);
     if (--node->refCount == 0)
         return Scaleform_HeapPT_Granulator_freeSegment(this, node);

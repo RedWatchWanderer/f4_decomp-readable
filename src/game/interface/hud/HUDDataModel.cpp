@@ -294,22 +294,22 @@ extern StampClock* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuff
 
 // src: reasoned name. A delayed step: its part at +0x30, a blocked flag at +0x84, a due stamp at +0x90 and a pending
 // flag at +0x98.
-struct DelayedStep {
+struct GameUIModel {
     char unk00[0x30];
     char part[0x54];  // 30
-    bool blocked;     // 84
+    bool eSaveLoadMessageType_hasValue;     // 84
     char unk85[0xb];
-    uint64_t due;     // 90
-    bool pending;     // 98
+    uint64_t SaveLoadMessageDisplayTimer_EndTime;     // 90
+    bool SaveLoadMessageDisplayTimer_IsActive;     // 98
 };
 
 void BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(void* part);  // runs the step on the part
 
 // src: reasoned name. Runs the pending step once it is due and not blocked.
-void GameUIModel_UpdateSaveLoadMessage(DelayedStep* step)
+void GameUIModel_UpdateSaveLoadMessage(GameUIModel* step)
 {
-    if (step->pending && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->now >= step->due && !step->blocked) {
-        step->pending = false;
+    if (step->SaveLoadMessageDisplayTimer_IsActive && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->now >= step->SaveLoadMessageDisplayTimer_EndTime && !step->eSaveLoadMessageType_hasValue) {
+        step->SaveLoadMessageDisplayTimer_IsActive = false;
         BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(step->part);
     }
 }
@@ -327,15 +327,15 @@ struct Mode {
 	uint8_t active; // 28
 };
 
-struct Timer {
+struct GameUIModel {
 	uint8_t unk00[0x30];
 	uint8_t sub30[0x54];
-	uint8_t unk84;     // 84
+	uint8_t eSaveLoadMessageType_hasValue;     // 84
 	uint8_t unk85[0xb];
-	uint64_t deadline; // 90
-	uint8_t unk98;     // 98
+	uint64_t SaveLoadMessageDisplayTimer_EndTime; // 90
+	uint8_t SaveLoadMessageDisplayTimer_IsActive;     // 98
 	uint8_t unk99[7];
-	int32_t counter;   // a0
+	int32_t SurvivalBumpDownMessageDelayCount;   // a0
 };
 
 extern Clock* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -350,16 +350,16 @@ void BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(void* sub);
 void HUDDataModel_UpdateHUDModels(void* target);
 void MessageMenuManager_CreateOKMessage(void* sink, const char* title, const char* text, uint32_t unk, int32_t length, bool flag);
 
-void GameUIModel_UpdateDataModels(Timer* self)
+void GameUIModel_UpdateDataModels(GameUIModel* self)
 {
-	if (self->unk98 && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->now >= self->deadline && !self->unk84) {
-		self->unk98 = 0;
+	if (self->SaveLoadMessageDisplayTimer_IsActive && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->now >= self->SaveLoadMessageDisplayTimer_EndTime && !self->eSaveLoadMessageType_hasValue) {
+		self->SaveLoadMessageDisplayTimer_IsActive = 0;
 		BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue(self->sub30);
 	}
 	if (Main_bGameDataLoaded && appMain->active && BSTSingletonSDMBase_pinstanceS_HUDDataModel) {
-		int32_t counter = self->counter;
+		int32_t counter = self->SurvivalBumpDownMessageDelayCount;
 		if (counter > 0 && !TES_bLoadingMenuOpen) {
-			self->counter = --counter;
+			self->SurvivalBumpDownMessageDelayCount = --counter;
 			if (counter == 0)
 				MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$SurvivalBumpDownMessage", 0, 20, false);
 		}
@@ -556,17 +556,17 @@ uint32_t GameUIModel_ProcessEvent_DoBeforeNewOrLoadCompletedEvent()
 // @f4 0x140a51560
 namespace ns_GameUIModel_ProcessEvent_QueueSurvivalBumpDownMessage {
 // src: reasoned name. The fields this function touches.
-struct Record {
+struct GameUIModel {
     char unk0[0x80];
-    uint32_t value;  // 80
+    uint32_t eSaveLoadMessageType_AlignedBuffer;  // 80
 };
 
 extern uint32_t iSurvivalBumpDownMessageDelayCount_uValue_str;  // the default value
 
 // src: reasoned name. Resets the value at +0x80 to the default and returns 0.
-uint32_t GameUIModel_ProcessEvent_QueueSurvivalBumpDownMessage(Record* record)
+uint32_t GameUIModel_ProcessEvent_QueueSurvivalBumpDownMessage(GameUIModel* record)
 {
-    record->value = iSurvivalBumpDownMessageDelayCount_uValue_str;
+    record->eSaveLoadMessageType_AlignedBuffer = iSurvivalBumpDownMessageDelayCount_uValue_str;
     return 0;
 }
 }   // namespace ns_GameUIModel_ProcessEvent_QueueSurvivalBumpDownMessage
@@ -879,50 +879,50 @@ HUDDataModel::HUDDataModel() : CompassMarkerArrayLock(InitializedSpinLock())
 
 // @f4 0x140a51b60
 namespace ns_HUDDataModel_UpdateHUDModels {
-struct Object;
+struct HUDDataModel;
 struct Local8;
 
-struct Member5c0_Object
+struct HUDTargetHealthModel
 {
 	char data[0xd8];
 };
 
-struct Member698_Object
+struct HUDRadiationModel
 {
 	char data[0x278];
 };
 
-struct Member910_Object
+struct HUDExplosivesDataModel
 {
 	char data[0x58];
 };
 
-struct Member968_Object
+struct HUDDirectionalHitIndicatorDataModel
 {
 	char data[0x78];
 };
 
-struct Member9e0_Object
+struct HUDAmmoCountModel
 {
 	char data[0x28];
 };
 
-struct Membera08_Object
+struct HUDMessagesModel
 {
 	char data[0x160];
 };
 
-struct Memberb68_Object
+struct HUDPerkVaultBoyModel
 {
 	char data[0xd8];
 };
 
-struct Memberc40_Object
+struct HUDNotificationsModel
 {
 	char data[0x280];
 };
 
-struct Memberec0_Object
+struct HUDActiveEffectsModel
 {
 	char data[0x460];
 };
@@ -932,19 +932,19 @@ struct Member1320_Object
 	char data[0x8];
 };
 
-struct Object
+struct HUDDataModel
 {
 	char pad00[0x5c0];
-	Member5c0_Object k5c0;
-	Member698_Object k698;
-	Member910_Object k910;
-	Member968_Object k968;
-	Member9e0_Object k9e0;
-	Membera08_Object ka08;
-	Memberb68_Object kb68;
-	Memberc40_Object kc40;
-	Memberec0_Object kec0;
-	Member1320_Object k1320;
+	HUDTargetHealthModel TargetHealthModel;
+	HUDRadiationModel RadiationModel;
+	HUDExplosivesDataModel ExplosivesDataModel;
+	HUDDirectionalHitIndicatorDataModel DirectionalHitIndicatorDataModel;
+	HUDAmmoCountModel AmmoCountModel;
+	HUDMessagesModel MessagesModel;
+	HUDPerkVaultBoyModel PerkVaultBoyModel;
+	HUDNotificationsModel NotificationsModel;
+	HUDActiveEffectsModel ActiveEffectsModel;
+	Member1320_Object ConditionBoy;
 };
 
 struct Local8
@@ -963,22 +963,22 @@ void HUDNotificationsModel_UpdateHUDModel(void*);
 void HUDActiveEffectsModel_UpdateHUDModel(void*);
 void nsStatsMenuUtils_ConditionBoyFunctor_ctor(void*);
 void BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent(void*, void*);
-void HUDDataModel_UpdateCompassModel(Object*);
+void HUDDataModel_UpdateCompassModel(HUDDataModel*);
 
-void HUDDataModel_UpdateHUDModels(Object* apThis)
+void HUDDataModel_UpdateHUDModels(HUDDataModel* apThis)
 {
 	Local8 kLocal8;
-	HUDTargetHealthModel_UpdateHUDModel(&apThis->k5c0);
-	HUDRadiationModel_UpdateHUDModel(&apThis->k698);
-	HUDExplosivesDataModel_UpdateHUDModel(&apThis->k910);
-	HUDDirectionalHitIndicatorDataModel_UpdateHUDModel(&apThis->k968);
-	HUDAmmoCountModel_UpdateHUDModel(&apThis->k9e0);
-	HUDMessagesModel_UpdateHUDModel(&apThis->ka08);
-	HUDPerkVaultBoyModel_UpdateHUDModel(&apThis->kb68);
-	HUDNotificationsModel_UpdateHUDModel(&apThis->kc40);
-	HUDActiveEffectsModel_UpdateHUDModel(&apThis->kec0);
+	HUDTargetHealthModel_UpdateHUDModel(&apThis->TargetHealthModel);
+	HUDRadiationModel_UpdateHUDModel(&apThis->RadiationModel);
+	HUDExplosivesDataModel_UpdateHUDModel(&apThis->ExplosivesDataModel);
+	HUDDirectionalHitIndicatorDataModel_UpdateHUDModel(&apThis->DirectionalHitIndicatorDataModel);
+	HUDAmmoCountModel_UpdateHUDModel(&apThis->AmmoCountModel);
+	HUDMessagesModel_UpdateHUDModel(&apThis->MessagesModel);
+	HUDPerkVaultBoyModel_UpdateHUDModel(&apThis->PerkVaultBoyModel);
+	HUDNotificationsModel_UpdateHUDModel(&apThis->NotificationsModel);
+	HUDActiveEffectsModel_UpdateHUDModel(&apThis->ActiveEffectsModel);
 	nsStatsMenuUtils_ConditionBoyFunctor_ctor(&kLocal8);
-	BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent(&apThis->k1320, &kLocal8);
+	BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent(&apThis->ConditionBoy, &kLocal8);
 	HUDDataModel_UpdateCompassModel(apThis);
 }
 }   // namespace ns_HUDDataModel_UpdateHUDModels
@@ -986,7 +986,7 @@ void HUDDataModel_UpdateHUDModels(Object* apThis)
 // @f4 0x140a51c10
 namespace ns_HUDDataModel_PerformInputProcessing {
 // src: reasoned name. The fields this function touches.
-struct Record {
+struct HUDDataModel {
     char unk0[0x18];
     void* part;  // 18
 };
@@ -995,7 +995,7 @@ void HUDRolloverModel_ProcessInputEventQueue(void* part);  // first step
 void HUDRolloverModel_UpdateHUDModel(void* part);  // second step
 
 // src: reasoned name. Runs both steps on the part at +0x18.
-void HUDDataModel_PerformInputProcessing(Record* record)
+void HUDDataModel_PerformInputProcessing(HUDDataModel* record)
 {
     HUDRolloverModel_ProcessInputEventQueue(&record->part);
     HUDRolloverModel_UpdateHUDModel(&record->part);
@@ -1976,7 +1976,7 @@ public:
 };
 
 // src: reasoned name. An object with a spin lock at +0x630 and the part worked on under it at +0x7f8.
-struct LockedWorkOwner_630_7f8 {
+struct PlayerCharacter {
     char unk000[0x630];
     BSSpinLock lock;  // 630
     char unk638[0x1c0];
@@ -1987,7 +1987,7 @@ void BSTScatterTableBase_ForEachImpl_CalculateCompassMarkersFunctor(void* part, 
 
 // src: reasoned name (one instance of a template). Runs 0x140a530c0 on the part at +0x7f8 with the argument while
 // holding the object's lock.
-void PlayerCharacter_ForEachQuestTarget_CalculateCompassMarkersFunctor(LockedWorkOwner_630_7f8* owner, void* argument)
+void PlayerCharacter_ForEachQuestTarget_CalculateCompassMarkersFunctor(PlayerCharacter* owner, void* argument)
 {
     BSAutoSpinLock locker(&owner->lock);
     BSTScatterTableBase_ForEachImpl_CalculateCompassMarkersFunctor(owner->part, argument);
@@ -4486,7 +4486,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -4499,7 +4499,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_FaderMenuDisplayState_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -4541,7 +4541,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -4554,7 +4554,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_PlayerActivatePickRefEvent_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -4596,7 +4596,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -4609,7 +4609,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_PlayerAutoAimActorEvent_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -4651,7 +4651,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -4664,7 +4664,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_SaveLoadMessageStringEvent_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -4706,7 +4706,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -4719,7 +4719,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_SaveLoadMessageTypeEvent_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -4761,7 +4761,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -4774,7 +4774,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_VATSCommandTargetEvent_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -4816,7 +4816,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -4829,7 +4829,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_VATSForcedEnemyHealthPercentEvent_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -4852,41 +4852,41 @@ Object* Object::BSTEventSource_VATSForcedEnemyHealthPercentEvent_ctor()
 // @f4 0x140a55c80
 namespace ns_BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDDataModel {
 // src: modding community (BSFixedString: one pooled string handle).
-struct PooledStringHandle {
-    void* handle;  // 00
+struct BSFixedString {
+    void* pData;  // 00
 };
 
-void BSFixedString_ctor_2(PooledStringHandle* string, const PooledStringHandle* other);  // BSFixedString's copy constructor
+void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
 
 
 // src: reasoned name. The value kept by the optional, as its members are copied.
-struct CopiedValue_s0_48_4c_110_111_112 {
-    PooledStringHandle field00;  // 00
-    uint32_t field08;  // 08
-    uint32_t field0C;  // 0C
-    uint8_t field10;  // 10
-    uint8_t field11;  // 11
-    uint8_t field12;  // 12
+struct HUDEnemyHealthDisplayData {
+    BSFixedString TargetName;  // 00
+    uint32_t EnemyHealth;  // 08
+    uint32_t BackgroundHealth;  // 0C
+    uint8_t UseHUDWarningColor;  // 10
+    uint8_t ShowLegendaryIcon;  // 11
+    uint8_t ShowSkullIcon;  // 12
     char unk13[0x5];
 };
 
 // src: reasoned name. An optional value with its flag at +0x18.
 struct Optional_CopiedValue_s0_48_4c_110_111_112 {
-    CopiedValue_s0_48_4c_110_111_112 value;  // 00
+    HUDEnemyHealthDisplayData value;  // 00
     bool present;  // 18
 };
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in member by
 // member and marks the optional held; returns it.
-Optional_CopiedValue_s0_48_4c_110_111_112* BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDDataModel(Optional_CopiedValue_s0_48_4c_110_111_112* optional, const CopiedValue_s0_48_4c_110_111_112* value)
+Optional_CopiedValue_s0_48_4c_110_111_112* BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDDataModel(Optional_CopiedValue_s0_48_4c_110_111_112* optional, const HUDEnemyHealthDisplayData* value)
 {
     optional->present = false;
-    BSFixedString_ctor_2(&optional->value.field00, &value->field00);
-    optional->value.field08 = value->field08;
-    optional->value.field0C = value->field0C;
-    optional->value.field10 = value->field10;
-    optional->value.field11 = value->field11;
-    optional->value.field12 = value->field12;
+    BSFixedString_ctor_2(&optional->value.TargetName, &value->TargetName);
+    optional->value.EnemyHealth = value->EnemyHealth;
+    optional->value.BackgroundHealth = value->BackgroundHealth;
+    optional->value.UseHUDWarningColor = value->UseHUDWarningColor;
+    optional->value.ShowLegendaryIcon = value->ShowLegendaryIcon;
+    optional->value.ShowSkullIcon = value->ShowSkullIcon;
     optional->present = true;
     return optional;
 }
@@ -4918,41 +4918,41 @@ NiObject* BSTOptional_SaveLoadMessageStringData_ctor_HUDDataModel(NiObject* obje
 // @f4 0x140a566f0
 namespace ns_BSTValueEvent_HUDEnemyHealthDisplayData_ctor {
 // src: modding community (BSFixedString: one pooled string handle).
-struct PooledStringHandle {
-    void* handle;  // 00
+struct BSFixedString {
+    void* pData;  // 00
 };
 
-void BSFixedString_ctor_2(PooledStringHandle* string, const PooledStringHandle* other);  // BSFixedString's copy constructor
+void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
 
 
 // src: reasoned name. The value kept by the optional, as its members are copied.
-struct CopiedValue_s0_48_4c_110_111_112 {
-    PooledStringHandle field00;  // 00
-    uint32_t field08;  // 08
-    uint32_t field0C;  // 0C
-    uint8_t field10;  // 10
-    uint8_t field11;  // 11
-    uint8_t field12;  // 12
+struct HUDEnemyHealthDisplayData {
+    BSFixedString TargetName;  // 00
+    uint32_t EnemyHealth;  // 08
+    uint32_t BackgroundHealth;  // 0C
+    uint8_t UseHUDWarningColor;  // 10
+    uint8_t ShowLegendaryIcon;  // 11
+    uint8_t ShowSkullIcon;  // 12
     char unk13[0x5];
 };
 
 // src: reasoned name. An optional value with its flag at +0x18.
 struct Optional_CopiedValue_s0_48_4c_110_111_112 {
-    CopiedValue_s0_48_4c_110_111_112 value;  // 00
+    HUDEnemyHealthDisplayData value;  // 00
     bool present;  // 18
 };
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in member by
 // member and marks the optional held; returns it.
-Optional_CopiedValue_s0_48_4c_110_111_112* BSTValueEvent_HUDEnemyHealthDisplayData_ctor(Optional_CopiedValue_s0_48_4c_110_111_112* optional, const CopiedValue_s0_48_4c_110_111_112* value)
+Optional_CopiedValue_s0_48_4c_110_111_112* BSTValueEvent_HUDEnemyHealthDisplayData_ctor(Optional_CopiedValue_s0_48_4c_110_111_112* optional, const HUDEnemyHealthDisplayData* value)
 {
     optional->present = false;
-    BSFixedString_ctor_2(&optional->value.field00, &value->field00);
-    optional->value.field08 = value->field08;
-    optional->value.field0C = value->field0C;
-    optional->value.field10 = value->field10;
-    optional->value.field11 = value->field11;
-    optional->value.field12 = value->field12;
+    BSFixedString_ctor_2(&optional->value.TargetName, &value->TargetName);
+    optional->value.EnemyHealth = value->EnemyHealth;
+    optional->value.BackgroundHealth = value->BackgroundHealth;
+    optional->value.UseHUDWarningColor = value->UseHUDWarningColor;
+    optional->value.ShowLegendaryIcon = value->ShowLegendaryIcon;
+    optional->value.ShowSkullIcon = value->ShowSkullIcon;
     optional->present = true;
     return optional;
 }
@@ -5582,42 +5582,42 @@ void* HUDAmmoCountModel_ctor(void* apThis)
 // @f4 0x140a57b70
 namespace ns_HUDEnemyHealthDisplayEvent_ctor {
 // src: modding community (BSFixedString: one pooled string handle).
-struct PooledStringHandle {
-    void* handle;  // 00
+struct BSFixedString {
+    void* pData;  // 00
 };
 
-void BSFixedString_ctor_2(PooledStringHandle* string, const PooledStringHandle* other);  // BSFixedString's copy constructor
+void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* other);  // BSFixedString's copy constructor
 
 
 // src: reasoned name. The value kept by the optional, as its members are copied.
-struct CopiedValue_s0_48_4c_110_111_112 {
-    PooledStringHandle field00;  // 00
-    uint32_t field08;  // 08
-    uint32_t field0C;  // 0C
-    uint8_t field10;  // 10
-    uint8_t field11;  // 11
-    uint8_t field12;  // 12
+struct HUDEnemyHealthDisplayData {
+    BSFixedString TargetName;  // 00
+    uint32_t EnemyHealth;  // 08
+    uint32_t BackgroundHealth;  // 0C
+    uint8_t UseHUDWarningColor;  // 10
+    uint8_t ShowLegendaryIcon;  // 11
+    uint8_t ShowSkullIcon;  // 12
     char unk13[0x5];
 };
 
 // src: reasoned name. An optional value with its flag at +0x18.
-struct Optional_CopiedValue_s0_48_4c_110_111_112 {
-    CopiedValue_s0_48_4c_110_111_112 value;  // 00
-    bool present;  // 18
+struct HUDEnemyHealthDisplayEvent {
+    HUDEnemyHealthDisplayData OptionalValue;  // 00
+    bool OptionalValue_hasValue;  // 18
 };
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in member by
 // member and marks the optional held; returns it.
-Optional_CopiedValue_s0_48_4c_110_111_112* HUDEnemyHealthDisplayEvent_ctor(Optional_CopiedValue_s0_48_4c_110_111_112* optional, const CopiedValue_s0_48_4c_110_111_112* value)
+HUDEnemyHealthDisplayEvent* HUDEnemyHealthDisplayEvent_ctor(HUDEnemyHealthDisplayEvent* optional, const HUDEnemyHealthDisplayData* value)
 {
-    optional->present = false;
-    BSFixedString_ctor_2(&optional->value.field00, &value->field00);
-    optional->value.field08 = value->field08;
-    optional->value.field0C = value->field0C;
-    optional->value.field10 = value->field10;
-    optional->value.field11 = value->field11;
-    optional->value.field12 = value->field12;
-    optional->present = true;
+    optional->OptionalValue_hasValue = false;
+    BSFixedString_ctor_2(&optional->OptionalValue.TargetName, &value->TargetName);
+    optional->OptionalValue.EnemyHealth = value->EnemyHealth;
+    optional->OptionalValue.BackgroundHealth = value->BackgroundHealth;
+    optional->OptionalValue.UseHUDWarningColor = value->UseHUDWarningColor;
+    optional->OptionalValue.ShowLegendaryIcon = value->ShowLegendaryIcon;
+    optional->OptionalValue.ShowSkullIcon = value->ShowSkullIcon;
+    optional->OptionalValue_hasValue = true;
     return optional;
 }
 }   // namespace ns_HUDEnemyHealthDisplayEvent_ctor
@@ -5644,40 +5644,40 @@ struct Membera8
 	char data[0x8];
 };
 
-struct Object
+struct HUDTargetHealthModel
 {
 	char pad00[0x20];
-	Member20 k20;
-	Member40 k40;
-	Member60 k60;
-	unsigned __int64 u80;
-	unsigned __int64 u88;
-	unsigned char u90;
+	Member20 PlayerAutoAimActor;
+	Member40 PlayerActivatePickRef;
+	Member60 ForcedEnemyHealthPercent;
+	unsigned __int64 HealthDisplayTimer_StartTime;
+	unsigned __int64 HealthDisplayTimer_EndTime;
+	unsigned char HealthDisplayTimer_IsActive;
 	char pad91[0xb];
-	unsigned char u9c;
+	unsigned char hCurrentHealthTarget_hasValue;
 	char pad9d[0x3];
-	unsigned int ua0;
+	unsigned int eCurrentTargetType;
 	char pada4[0x4];
-	Membera8 ka8;
+	Membera8 CurrentEnemyHealthData;
 };
-void BSTValueEventSink_VATSCommandTargetEvent_ctor(Object* apThis);
+void BSTValueEventSink_VATSCommandTargetEvent_ctor(HUDTargetHealthModel* apThis);
 void BSTValueEventSink_PlayerAutoAimActorEvent_ctor(void* apThis);
 void BSTValueEventSink_PlayerActivatePickRefEvent_ctor(void* apThis);
 void BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_ctor(void* apThis);
 void BSTValueEventSource_HUDEnemyHealthDisplayEvent_ctor(void* apThis);
 
-Object* HUDTargetHealthModel_ctor(Object* apThis)
+HUDTargetHealthModel* HUDTargetHealthModel_ctor(HUDTargetHealthModel* apThis)
 {
 	BSTValueEventSink_VATSCommandTargetEvent_ctor(apThis);
-	BSTValueEventSink_PlayerAutoAimActorEvent_ctor(&apThis->k20);
-	BSTValueEventSink_PlayerActivatePickRefEvent_ctor(&apThis->k40);
-	BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_ctor(&apThis->k60);
-	apThis->u80 = 0;
-	apThis->u88 = 0;
-	apThis->u90 = 0;
-	apThis->u9c = 0;
-	apThis->ua0 = 3;
-	BSTValueEventSource_HUDEnemyHealthDisplayEvent_ctor(&apThis->ka8);
+	BSTValueEventSink_PlayerAutoAimActorEvent_ctor(&apThis->PlayerAutoAimActor);
+	BSTValueEventSink_PlayerActivatePickRefEvent_ctor(&apThis->PlayerActivatePickRef);
+	BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_ctor(&apThis->ForcedEnemyHealthPercent);
+	apThis->HealthDisplayTimer_StartTime = 0;
+	apThis->HealthDisplayTimer_EndTime = 0;
+	apThis->HealthDisplayTimer_IsActive = 0;
+	apThis->hCurrentHealthTarget_hasValue = 0;
+	apThis->eCurrentTargetType = 3;
+	BSTValueEventSource_HUDEnemyHealthDisplayEvent_ctor(&apThis->CurrentEnemyHealthData);
 	return apThis;
 }
 }   // namespace ns_HUDTargetHealthModel_ctor
@@ -5685,9 +5685,9 @@ Object* HUDTargetHealthModel_ctor(Object* apThis)
 // @f4 0x140a57c40
 namespace ns_SaveLoadMessageStringData_ctor_HUDDataModel {
 // src: reasoned name. Two strings side by side (copied by 0x141b42770 and 0x141b41d70).
-struct StringPair {
-    void* first;   // 00
-    void* second;  // 08
+struct SaveLoadMessageStringData {
+    void* MessageString;   // 00
+    void* SoundIDString;  // 08
 };
 
 void BSFixedStringCS_ctor_2(void* string, const void* other);  // copies the first string
@@ -5695,10 +5695,10 @@ void BSFixedString_ctor_2(void* string, const void* other);  // copies the secon
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies both strings and
 // returns the copy.
-StringPair* SaveLoadMessageStringData_ctor_HUDDataModel(StringPair* pair, const StringPair* other)
+SaveLoadMessageStringData* SaveLoadMessageStringData_ctor_HUDDataModel(SaveLoadMessageStringData* pair, const SaveLoadMessageStringData* other)
 {
-    BSFixedStringCS_ctor_2(&pair->first, &other->first);
-    BSFixedString_ctor_2(&pair->second, &other->second);
+    BSFixedStringCS_ctor_2(&pair->MessageString, &other->MessageString);
+    BSFixedString_ctor_2(&pair->SoundIDString, &other->SoundIDString);
     return pair;
 }
 }   // namespace ns_SaveLoadMessageStringData_ctor_HUDDataModel
@@ -5706,19 +5706,19 @@ StringPair* SaveLoadMessageStringData_ctor_HUDDataModel(StringPair* pair, const 
 // @f4 0x140a57c70
 namespace ns_SaveLoadMessageStringData_ctor_char {
 // src: reasoned name. Two strings side by side.
-struct StringPairC70 {
-    void* first;   // 00
-    void* second;  // 08
+struct SaveLoadMessageStringData {
+    void* MessageString;   // 00
+    void* SoundIDString;  // 08
 };
 
 void BSFixedStringCS_ctor_char(void* string, const void* source);  // builds the first string
 void BSFixedString_ctor_char(void* string, const void* source);  // builds the second string
 
 // src: reasoned name (a constructor, written out). Builds both strings from their sources and returns the pair.
-StringPairC70* SaveLoadMessageStringData_ctor_char(StringPairC70* pair, const void* first, const void* second)
+SaveLoadMessageStringData* SaveLoadMessageStringData_ctor_char(SaveLoadMessageStringData* pair, const void* first, const void* second)
 {
-    BSFixedStringCS_ctor_char(&pair->first, first);
-    BSFixedString_ctor_char(&pair->second, second);
+    BSFixedStringCS_ctor_char(&pair->MessageString, first);
+    BSFixedString_ctor_char(&pair->SoundIDString, second);
     return pair;
 }
 }   // namespace ns_SaveLoadMessageStringData_ctor_char
@@ -7910,7 +7910,7 @@ void BSFixedStringCS_dtor(FixedString* string);
 void BSFixedString_dtor(void* member);
 
 // A named entry: the name, then its data.
-struct NamedEntry {
+struct SaveLoadMessageStringData {
     FixedString name;  // 00
     char data[8];               // 08
 
@@ -7918,7 +7918,7 @@ struct NamedEntry {
 };
 
 // Destructor: destroy the data, then the name.
-void NamedEntry::SaveLoadMessageStringData_dtor()
+void SaveLoadMessageStringData::SaveLoadMessageStringData_dtor()
 {
     BSFixedString_dtor(data);
     BSFixedStringCS_dtor(&name);
@@ -9168,10 +9168,10 @@ public:
 };
 
 // Stand-in for the event source member; its destructor is BSTEventSource_dtor_VATSForcedEnemyHealthPercentEvent.
-class EventSourceMember_BSTEventSource_dtor_VATSForcedEnemyHealthPercentEvent
+class BSSpinLock
 {
 public:
-    ~EventSourceMember_BSTEventSource_dtor_VATSForcedEnemyHealthPercentEvent() throw();
+    ~BSSpinLock() throw();
 
     char data[0x58];
 };
@@ -9198,7 +9198,7 @@ public:
     void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_VATSForcedEnemyHealthPercentEvent(uint32_t flags);
 
     void* pad08;
-    EventSourceMember_BSTEventSource_dtor_VATSForcedEnemyHealthPercentEvent source;     // 0x10
+    BSSpinLock source;     // 0x10
 };
 
 // Deleting destructor.
@@ -9521,12 +9521,12 @@ void* HUDDataModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_SaveLoadMessageStringData_scalar_deleting_dtor {
 // Stand-in for an object holding two reference-counted handles.  src: reasoned
 // from the release calls; the class has no shared header yet.
-class RefHolder {
+class SaveLoadMessageStringData {
 public:
     void* SaveLoadMessageStringData_scalar_deleting_dtor(unsigned int flags);
 
-    void* first;
-    void* second;
+    void* MessageString;
+    void* SoundIDString;
 };
 
 void BSFixedString_dtor(void* handle);
@@ -9537,10 +9537,10 @@ void MemoryManager_Deallocate(char* memoryManager, void* block, unsigned int ali
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
-void* RefHolder::SaveLoadMessageStringData_scalar_deleting_dtor(unsigned int flags)
+void* SaveLoadMessageStringData::SaveLoadMessageStringData_scalar_deleting_dtor(unsigned int flags)
 {
-    BSFixedString_dtor(&this->second);
-    BSFixedStringCS_dtor(&this->first);
+    BSFixedString_dtor(&this->SoundIDString);
+    BSFixedStringCS_dtor(&this->MessageString);
 
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)

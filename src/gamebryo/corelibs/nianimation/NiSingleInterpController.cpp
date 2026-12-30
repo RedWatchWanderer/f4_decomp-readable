@@ -175,7 +175,7 @@ bool NiSingleInterpController_RegisterStreamables(SceneObject* object, UpdateCon
 
 // @f4 0x141c1f910
 namespace ns_NiSingleInterpController_SaveBinary {
-class NiStream_141c1f910
+class NiStream
 {
 public:
     virtual void Unknown00();
@@ -200,13 +200,13 @@ public:
     char pad00[0x48];
     NiInterpolator* interpolator;   // 0x48
 
-    bool NiSingleInterpController_SaveBinary(NiStream_141c1f910* stream);
+    bool NiSingleInterpController_SaveBinary(NiStream* stream);
 };
 
-void NiInterpController_SaveBinary(NiSingleInterpController* controller, NiStream_141c1f910* stream);
+void NiInterpController_SaveBinary(NiSingleInterpController* controller, NiStream* stream);
 
 // Runs the base step for the stream, then hands the interpolator to the stream.
-bool NiSingleInterpController::NiSingleInterpController_SaveBinary(NiStream_141c1f910* stream)
+bool NiSingleInterpController::NiSingleInterpController_SaveBinary(NiStream* stream)
 {
     NiInterpController_SaveBinary(this, stream);
     return stream->Process(interpolator);
@@ -646,25 +646,25 @@ bool NiSingleInterpController::NiSingleInterpController_TargetIsRequiredType() c
 namespace ns_NiSingleInterpController_dtor {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct RefCounted
+struct NiInterpolator
 {
     virtual void unknown000();
     virtual void unknown008();
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct Owner
+struct NiSingleInterpController
 {
     uint8_t unknown000[0x48];
-    RefCounted* refCounted;
+    NiInterpolator* m_spInterpolator;
 };
 
-void NiTimeController_dtor(Owner* object);
+void NiTimeController_dtor(NiSingleInterpController* object);
 
-void NiSingleInterpController_dtor(Owner* object)
+void NiSingleInterpController_dtor(NiSingleInterpController* object)
 {
-    RefCounted* refCounted = object->refCounted;
-    if (refCounted != NULL && _InterlockedDecrement(&refCounted->refCount) == 0)
+    NiInterpolator* refCounted = object->m_spInterpolator;
+    if (refCounted != NULL && _InterlockedDecrement(&refCounted->m_uiRefCount) == 0)
         refCounted->unknown008();
     NiTimeController_dtor(object);
 }

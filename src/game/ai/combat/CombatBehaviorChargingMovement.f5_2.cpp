@@ -922,22 +922,22 @@ namespace BSRandom
     float Float(float afMin, float afMax);                                  // 0x141b12e50
 }
 
-class CombatActorContext
+class CombatController
 {
 public:
     std::aligned_storage<0x68, 8>::type ContextData;        // +0x000
     ActorHandle hAttacker;                                  // +0x068
     ActorHandle hTarget;                                    // +0x06c
     std::aligned_storage<0x108, 8>::type ContextData070;    // +0x070
-    Actor* pCachedAttacker;                                 // +0x178
-    Actor* pCachedTarget;                                   // +0x180
+    Actor* spCachedAttacker;                                 // +0x178
+    Actor* spCachedTarget;                                   // +0x180
 };
 
-class CombatBehaviorContextData
+class CombatBehaviorController
 {
 public:
     std::aligned_storage<0x68, 8>::type BehaviorData;       // +0x000
-    CombatActorContext* pActorContext;                      // +0x068
+    CombatController* pCombatController;                      // +0x068
 };
 
 // src: PC_PDB_2019 0x1410c7be0
@@ -948,7 +948,7 @@ public:
     void Ascend();                                          // 0x1410c7be0
 
     std::aligned_storage<0x158, 8>::type ThreadData;        // +0x000
-    CombatBehaviorContextData* pContextData;                // +0x158
+    CombatBehaviorController* pContextData;                // +0x158
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -1101,29 +1101,29 @@ public:
 
     static ActorHandle GetAttackerHandle()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pActorContext->hAttacker;
+        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->hAttacker;
     }
     static Actor* GetCachedAttacker()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pActorContext->pCachedAttacker;
+        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->spCachedAttacker;
     }
     static ActorHandle GetTargetHandle()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pActorContext->hTarget;
+        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->hTarget;
     }
     static Actor* GetCachedTarget()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pActorContext->pCachedTarget;
+        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController->spCachedTarget;
     }
     static CombatHandlePtrProxy<Actor> GetAttacker()
     {
-        CombatActorContext* const pContext = CombatBehaviorController_pCurrentThread->pContextData->pActorContext;
-        return CombatHandlePtrProxy<Actor>(pContext->pCachedAttacker, pContext->hAttacker);
+        CombatController* const pContext = CombatBehaviorController_pCurrentThread->pContextData->pCombatController;
+        return CombatHandlePtrProxy<Actor>(pContext->spCachedAttacker, pContext->hAttacker);
     }
     static CombatHandlePtrProxy<Actor> GetTarget()
     {
-        CombatActorContext* const pContext = CombatBehaviorController_pCurrentThread->pContextData->pActorContext;
-        return CombatHandlePtrProxy<Actor>(pContext->pCachedTarget, pContext->hTarget);
+        CombatController* const pContext = CombatBehaviorController_pCurrentThread->pContextData->pCombatController;
+        return CombatHandlePtrProxy<Actor>(pContext->spCachedTarget, pContext->hTarget);
     }
 
 };

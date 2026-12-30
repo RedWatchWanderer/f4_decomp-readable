@@ -69,30 +69,30 @@ public:
     };                          // 0x08
 };
 
-struct Element
+struct XAudio2Monitor
 {
-    uint64_t a;
-    uint64_t b;
+    uint64_t pDSP;
+    uint64_t pSubmixVoice;
 };
 
 struct ElementArray : public BSTSmallArrayHeapAllocator<0x80>
 {
     BSTArrayBase base;          // 0x88
 
-    uint32_t BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(const Element* source);
+    uint32_t BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(const XAudio2Monitor* source);
 };
 
-uint32_t ElementArray::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(const Element* source)
+uint32_t ElementArray::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(const XAudio2Monitor* source)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x80> > functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(Element));
+    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(XAudio2Monitor));
     if (index != 0xFFFFFFFF)
     {
-        Element* element = &((Element*)GetData())[index];
+        XAudio2Monitor* element = &((XAudio2Monitor*)GetData())[index];
         if (element)
         {
-            element->a = source->a;
-            element->b = source->b;
+            element->pDSP = source->pDSP;
+            element->pSubmixVoice = source->pSubmixVoice;
         }
     }
     return index;

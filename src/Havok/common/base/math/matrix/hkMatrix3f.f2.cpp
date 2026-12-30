@@ -8,7 +8,7 @@ struct hkMatrix3f
     float m_col[3][4];
 };
 
-struct JacobiRotation
+struct SchurMatrix
 {
     float c;
     float s;
@@ -29,7 +29,7 @@ static inline float hkSqrtInverse(float x)
 }
 
 // src: PC_PDB_2019 0x14169dcb0
-void _constructSchurMatrix(const hkMatrix3f& M, int p, int q, JacobiRotation& S)
+void _constructSchurMatrix(const hkMatrix3f& M, int p, int q, SchurMatrix& S)
 {
     S.q = q;
     S.p = p;

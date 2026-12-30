@@ -2753,10 +2753,10 @@ class TESEffectShader;
 class BGSArtObject;
 
 // stand-in: the visuals that override an effect's own hit shader and art
-struct EffectSettingVisuals {
+struct BGSReferenceEffect {
     uint8_t pad00[0x20];
-    TESEffectShader* m_hitShader;       // 20
-    BGSArtObject* m_hitEffectArt;       // 28
+    TESEffectShader* tData_pArtObject;       // 20
+    BGSArtObject* tData_pEffectShader;       // 28
 };
 
 // stand-in: EffectSetting
@@ -2767,7 +2767,7 @@ public:
     uint8_t padb0[0x108 - 0xb0];
     TESEffectShader* m_hitShader;       // 108
     uint8_t pad110[0x138 - 0x110];
-    EffectSettingVisuals* m_visuals;    // 138
+    BGSReferenceEffect* m_visuals;    // 138
 };
 
 // stand-in: TESObjectREFR (virtuals up to the 3D getter)
@@ -2856,8 +2856,8 @@ bool Cmd_PlayMagicEffectVisuals_Execute(const SCRIPT_PARAMETER* paramInfo, const
     if (tes_2->IsCellLoaded(thisObj->m_parentCell, false) && thisObj->GetCurrent3D()) {
         ScopedVisualFormType formType(0x5c);
         if (effect) {
-            TESEffectShader* shader = effect->m_visuals ? effect->m_visuals->m_hitShader : effect->m_hitShader;
-            BGSArtObject* art = effect->m_visuals ? effect->m_visuals->m_hitEffectArt : effect->m_hitEffectArt;
+            TESEffectShader* shader = effect->m_visuals ? effect->m_visuals->tData_pArtObject : effect->m_hitShader;
+            BGSArtObject* art = effect->m_visuals ? effect->m_visuals->tData_pEffectShader : effect->m_hitEffectArt;
             if (shader)
                 ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(thisObj, shader, duration, 0, false, false, 0, false);
             if (art)
@@ -4619,29 +4619,29 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<DisplayInventoryFu
 // @f4 0x140514b90
 namespace ns_TESObjectREFR_ForEachInventoryItem_DisplayInventoryFunctor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_DisplayInventoryFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -4649,8 +4649,8 @@ void TESContainer_ForEachContainerObject_lambda_f9c45120(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -4660,11 +4660,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_DisplayInventoryFunctor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_DisplayInventoryFunctor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_DisplayInventoryFunctor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_DisplayInventoryFunctor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -4680,29 +4680,29 @@ void TESObjectREFR_ForEachInventoryItem_DisplayInventoryFunctor(Holder* holder, 
 // @f4 0x140514c20
 namespace ns_TESObjectREFR_ForEachInventoryItem_GatherDataFunctor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_GatherDataFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -4710,8 +4710,8 @@ void TESContainer_ForEachContainerObject_lambda_79ff84d7(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -4721,11 +4721,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_GatherDataFunctor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_GatherDataFunctor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_GatherDataFunctor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_GatherDataFunctor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -4776,11 +4776,11 @@ struct TBO_InstanceData {
   long references;
 };
 struct StackMethods;
-struct InventoryStack {
+struct Stack {
   StackMethods *methods;
-  unsigned references;
-  InventoryStack *nextStack;
-  ExtraDataList *extra;
+  unsigned uiRefCount;
+  Stack *spNextStack;
+  ExtraDataList *spExtra;
 };
 extern TBO_InstanceData *ExtraDataList_GetInstanceData(ExtraDataList *);
 struct BGSObjectInstance {
@@ -4815,7 +4815,7 @@ extern Console *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern const char *TESFullName_GetFullName_TESForm(TESForm *);
 struct BGSInventoryItem {
   TESForm *object;
-  InventoryStack *stack;
+  Stack *stack;
   void ForEachExtraList(InventoryReport *);
   void ForEachStack(WornLabels &);
   bool IsAnyStackFlagged(unsigned);
@@ -4888,7 +4888,7 @@ int DisplayInventoryFunctor_operator_call(InventoryReport *report, BGSInventoryI
           report, entry, entry->name(),
           report->actor &&
                   !Actor_CanUseWeapon(report->actor,
-                                 BGSObjectInstance(base, entry->stack->extra),
+                                 BGSObjectInstance(base, entry->stack->spExtra),
                                  true)
               ? " [CANNOT EQUIP]"
               : "")

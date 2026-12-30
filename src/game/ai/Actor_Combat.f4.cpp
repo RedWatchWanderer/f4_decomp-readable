@@ -4108,9 +4108,9 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* table);
 EntryList* AIProcess_GetEquippedItemArray(void* table);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_edd8ca52(EntryList* list, EntryVisitor* visitor);
 
-struct Owner {
+struct Actor {
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
@@ -4132,19 +4132,19 @@ struct Owner {
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
-    uint64_t unk0B8;
+    uint64_t pParentCell;
     uint64_t unk0C0;
     uint64_t unk0C8;
     uint64_t unk0D0;
     uint64_t unk0D8;
-    uint64_t unk0E0;
+    uint64_t data_pObjectReference;
     uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk120;
     uint64_t unk128;
     uint32_t flags;
@@ -4189,14 +4189,14 @@ struct Owner {
     uint64_t unk260;
     uint64_t unk268;
     uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk288;
     uint64_t unk290;
-    uint64_t unk298;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk2A0;
     uint64_t unk2A8;
-    uint64_t unk2B0;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk2B8;
     uint64_t unk2C0;
     uint64_t unk2C8;
@@ -4204,14 +4204,14 @@ struct Owner {
     uint64_t unk2D8;
     uint64_t unk2E0;
     uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    void* table;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    void* pCurrentProcess;
 };
 
-uint32_t Actor_ForEachAttackState_lambda_96379718(Owner* self, void* target)
+uint32_t Actor_ForEachAttackState_lambda_96379718(Actor* self, void* target)
 {
-    void* table = self->table;
+    void* table = self->pCurrentProcess;
     bool found = false;
     EntryFilter filter = { &found, target };
     uint8_t kind = 0x2b;

@@ -31,9 +31,9 @@ public:
 };
 
 
-struct hkVector4f_190
+struct hkVector4f
 {
-    hkVector4f_190(__m128 aunk00) : unk00(aunk00) {}
+    hkVector4f(__m128 aunk00) : unk00(aunk00) {}
 
     __m128 unk00;   // 00
 };
@@ -51,7 +51,7 @@ public:
     bhkWorldM(hknpWorldCinfo const&, hkVector4f const&, hkVector4f const&);
 
     hkVector4f WorldTotalSize;   // 180 hkVector4f
-    hkVector4f_190 BorderSize;   // 190 hkVector4f
+    hkVector4f BorderSize;   // 190 hkVector4f
     hkVector4f_1A0 BroadPhaseSize;   // 1A0 hkVector4f
 };
 

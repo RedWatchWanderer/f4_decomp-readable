@@ -47,24 +47,24 @@ void hkMemorySnapshotProcess_registerProcess()
 
 // @f4 0x141a8ee80
 namespace ns_hkMemorySnapshotProcess_ctor {
-struct Object;
+struct hkMemorySnapshotProcess;
 
-struct Object
+struct hkMemorySnapshotProcess
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     void* m10; // +0x10
-    unsigned char m18; // +0x18
+    unsigned char m_selectable; // +0x18
 };
 
 extern unsigned char hkMemorySnapshotProcess_vftable_hkReferencedObject[];
 extern unsigned char hkMemorySnapshotProcess_vftable_hkProcess[];
 
-Object* hkMemorySnapshotProcess_ctor(Object* apArg1)
+hkMemorySnapshotProcess* hkMemorySnapshotProcess_ctor(hkMemorySnapshotProcess* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
-    apArg1->m18 = 1;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
+    apArg1->m_selectable = 1;
     apArg1->m0 = hkMemorySnapshotProcess_vftable_hkReferencedObject;
     apArg1->m10 = hkMemorySnapshotProcess_vftable_hkProcess;
     return apArg1;
@@ -73,9 +73,9 @@ Object* hkMemorySnapshotProcess_ctor(Object* apArg1)
 
 // @f4 0x141a8eeb0
 namespace ns_hkMemorySnapshotProcess_dtor {
-struct Object;
+struct hkMemorySnapshotProcess;
 
-struct Object
+struct hkMemorySnapshotProcess
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -85,7 +85,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkProcess_vftable[];
 
-void* hkMemorySnapshotProcess_dtor(Object* apArg1)
+void* hkMemorySnapshotProcess_dtor(hkMemorySnapshotProcess* apArg1)
 {
     apArg1->m10 = hkProcess_vftable;
     apArg1->m0 = hkBaseObject_vftable;
@@ -157,7 +157,7 @@ struct ThreadData
     Object2* allocator58;
 };
 
-struct Object
+struct hkMemorySnapshotProcess
 {
     void* vtable00;
     uint16_t unk08;
@@ -166,7 +166,7 @@ struct Object
     void* vtable10;
 };
 
-void* hkMemorySnapshotProcess_scalar_deleting_dtor(Object* object, uint8_t shouldFree)
+void* hkMemorySnapshotProcess_scalar_deleting_dtor(hkMemorySnapshotProcess* object, uint8_t shouldFree)
 {
     object->vtable10 = &hkProcess_vftable;
     object->vtable00 = &hkBaseObject_vftable;

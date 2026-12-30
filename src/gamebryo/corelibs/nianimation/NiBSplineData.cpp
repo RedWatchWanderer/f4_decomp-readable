@@ -170,23 +170,23 @@ bool IsEqual(NiBSplineData* object, NiBSplineData* other)
 
 // @f4 0x141c35520
 namespace ns_NiBSplineData_ctor {
-struct Object
+struct NiBSplineData
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 m_pafControlPoints;
+	unsigned __int64 m_pasCompactControlPoints;
 	unsigned __int64 u20;
 };
 extern void* NiBSplineData_vftable[];
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(NiBSplineData* apThis);
 
-Object* NiBSplineData_ctor(Object* apThis)
+NiBSplineData* NiBSplineData_ctor(NiBSplineData* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiBSplineData_vftable;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->m_pafControlPoints = 0;
+	apThis->m_pasCompactControlPoints = 0;
 	apThis->u20 = 0;
 	return apThis;
 }
@@ -222,32 +222,32 @@ extern "C" void* NiMalloc_uint64(uint64_t size);
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" int (__stdcall* imp_memcpy_s)(void* dest, uint64_t destSize, const void* src, uint64_t count);
 
-struct Cls {
+struct NiBSplineData {
     uint8_t unk00[0x10];
-    void* data;
+    void* m_pafControlPoints;
     uint8_t unk18[8];
-    uint32_t count;
+    uint32_t m_uiControlPointCount;
 };
 
-extern "C" uint32_t NiBSplineData_InsertControlPoints(Cls* self, const void* src, uint32_t a, uint32_t b)
+extern "C" uint32_t NiBSplineData_InsertControlPoints(NiBSplineData* self, const void* src, uint32_t a, uint32_t b)
 {
-    uint32_t newCount = a * b + self->count;
+    uint32_t newCount = a * b + self->m_uiControlPointCount;
     void* buf = NiMalloc_uint64(static_cast<uint64_t>(newCount) * 4);
-    uint32_t oldCount = self->count;
-    void* oldData = self->data;
+    uint32_t oldCount = self->m_uiControlPointCount;
+    void* oldData = self->m_pafControlPoints;
     uint32_t newBytes = newCount * 4;
     uint32_t oldBytes = oldCount * 4;
     void* r14 = buf;
     imp_memcpy_s(buf, newBytes, oldData, oldBytes);
-    uint32_t cnt = self->count;
+    uint32_t cnt = self->m_uiControlPointCount;
     uint8_t* rsi = static_cast<uint8_t*>(r14) + static_cast<uint64_t>(cnt) * 4;
     uint32_t remain = newBytes - oldBytes;
     imp_memcpy_s(rsi, remain, src, remain);
-    void* old = self->data;
-    self->count = newCount;
+    void* old = self->m_pafControlPoints;
+    self->m_uiControlPointCount = newCount;
     NiFree_NiMemoryDefines(old);
     uint32_t result = static_cast<uint32_t>((rsi - static_cast<uint8_t*>(r14)) >> 2);
-    self->data = r14;
+    self->m_pafControlPoints = r14;
     return result;
 }
 }   // namespace ns_NiBSplineData_InsertControlPoints
@@ -268,34 +268,34 @@ void NiFree_NiMemoryDefines(void* memory);
 ConvertedBlock NiCompUtility_CompressFloatArray(const void* source, unsigned int count);
 
 // Owner of a growable buffer of 16-bit values.
-struct ShortBufferOwner
+struct NiBSplineData
 {
 	char pad00[0x18];
-	unsigned short* buffer;	// 18
+	unsigned short* m_pasCompactControlPoints;	// 18
 	char pad20[0x4];
-	unsigned int count;		// 24
+	unsigned int m_uiCompactControlPointCount;		// 24
 
 	unsigned int NiBSplineData_InsertAndCompactControlPoints(const void* source, unsigned int rows, unsigned int columns, float* widthOut, float* heightOut);
 };
 
 // Converts rows * columns entries of source, appends them to the buffer and
 // returns the index where the new entries start.
-unsigned int ShortBufferOwner::NiBSplineData_InsertAndCompactControlPoints(const void* source, unsigned int rows, unsigned int columns, float* widthOut, float* heightOut)
+unsigned int NiBSplineData::NiBSplineData_InsertAndCompactControlPoints(const void* source, unsigned int rows, unsigned int columns, float* widthOut, float* heightOut)
 {
-	unsigned int newCount = count + rows * columns;
+	unsigned int newCount = m_uiCompactControlPointCount + rows * columns;
 	unsigned short* newBuffer = (unsigned short*)NiMalloc_uint64((size_t)newCount * sizeof(unsigned short));
 	ConvertedBlock block = NiCompUtility_CompressFloatArray(source, rows * columns);
 	*heightOut = block.height;
 	*widthOut = block.width;
 	unsigned int newBytes = newCount * sizeof(unsigned short);
-	unsigned int oldBytes = count * sizeof(unsigned short);
-	memcpy_s(newBuffer, newBytes, buffer, oldBytes);
-	unsigned short* appended = newBuffer + count;
+	unsigned int oldBytes = m_uiCompactControlPointCount * sizeof(unsigned short);
+	memcpy_s(newBuffer, newBytes, m_pasCompactControlPoints, oldBytes);
+	unsigned short* appended = newBuffer + m_uiCompactControlPointCount;
 	memcpy_s(appended, newBytes - oldBytes, block.data, newBytes - oldBytes);
-	unsigned short* oldBuffer = buffer;
-	count = newCount;
+	unsigned short* oldBuffer = m_pasCompactControlPoints;
+	m_uiCompactControlPointCount = newCount;
 	NiFree_NiMemoryDefines(oldBuffer);
-	buffer = newBuffer;
+	m_pasCompactControlPoints = newBuffer;
 	NiFree_NiMemoryDefines(block.data);
 	return (unsigned int)(appended - newBuffer);
 }

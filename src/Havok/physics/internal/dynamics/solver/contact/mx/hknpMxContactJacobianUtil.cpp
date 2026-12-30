@@ -52,13 +52,13 @@ void hkHalf8Util_unpackFirstInterleaved_hknpMxContactJacobianUtil(const __m128i*
 namespace ns_hkHalf8Util_unpackSecondInterleaved_hknpMxContactJacobianUtil {
 // src: PC_PDB_2019 0x141997c90
 
-struct hkHalf8Util
+struct hkVector4f
 {
     // Moves the second half of every packed half pair to the low half of its slot.
     static void unpackSecondInterleaved(const __m128& packedHalf8, __m128& v1);
 };
 
-void hkHalf8Util::unpackSecondInterleaved(const __m128& packedHalf8, __m128& v1)
+void hkVector4f::unpackSecondInterleaved(const __m128& packedHalf8, __m128& v1)
 {
     v1 = _mm_castsi128_ps(_mm_slli_epi32(_mm_castps_si128(packedHalf8), 16));
 }

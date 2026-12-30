@@ -11,7 +11,7 @@
 namespace ns_NiTriShapeData_LoadBinary {
 class NiStream;
 
-struct NiReader
+struct NiBinaryStream
 {
     virtual void Dummy0();
     virtual void Dummy1();
@@ -20,14 +20,14 @@ struct NiReader
     virtual void Dummy4();
     virtual uint64_t Read(void* buffer, uint64_t size);  // vtable +0x28
 
-    uint64_t position;  // 8
+    uint64_t m_uiAbsoluteCurrentPos;  // 8
 };
 
 class NiStream
 {
 public:
     char pad00[0x398];
-    NiReader* reader;  // 398
+    NiBinaryStream* reader;  // 398
 };
 
 class NiTriBasedGeomData
@@ -54,35 +54,35 @@ void NiTriShapeData::LoadBinary(NiStream& stream)
 {
     NiTriBasedGeomData::LoadBinary(stream);
 
-    NiReader* reader = stream.reader;
-    reader->position += reader->Read(&vertexCount, 4);
+    NiBinaryStream* reader = stream.reader;
+    reader->m_uiAbsoluteCurrentPos += reader->Read(&vertexCount, 4);
 
     uint8_t hasVertices;
     reader = stream.reader;
-    reader->position += reader->Read(&hasVertices, 1);
+    reader->m_uiAbsoluteCurrentPos += reader->Read(&hasVertices, 1);
 
     if (hasVertices && vertexCount)
     {
         void* buffer = NiMalloc_uint64((uint64_t)vertexCount * 2);
         vertices = buffer;
         reader = stream.reader;
-        reader->position += reader->Read(buffer, (uint64_t)vertexCount * 2);
+        reader->m_uiAbsoluteCurrentPos += reader->Read(buffer, (uint64_t)vertexCount * 2);
     }
 
     uint16_t num;
     reader = stream.reader;
-    reader->position += reader->Read(&num, 2);
+    reader->m_uiAbsoluteCurrentPos += reader->Read(&num, 2);
 
     if (num)
     {
         for (uint16_t i = 0; i < num; ++i)
         {
-            NiReader* r = stream.reader;
+            NiBinaryStream* r = stream.reader;
             uint16_t value;
-            r->position += r->Read(&value, 2);
+            r->m_uiAbsoluteCurrentPos += r->Read(&value, 2);
             if (value)
             {
-                NiReader* reader2 = stream.reader;
+                NiBinaryStream* reader2 = stream.reader;
                 uint64_t size = (uint64_t)value * 2;
                 reader2->Advance(size);
             }
@@ -111,7 +111,7 @@ void NiTriShapeData_RegisterStreamables(void)
 
 // @f4 0x141bd5d30
 namespace ns_NiTriShapeData_SaveBinary {
-struct BinaryOutput {
+struct NiBinaryStream {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -119,17 +119,17 @@ struct BinaryOutput {
     virtual void Slot4();
     virtual void Slot5();
     virtual size_t DoWrite(const void* data, size_t size) = 0;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     void Write(const void* data, size_t size) {
-        position += DoWrite(data, size);
+        m_uiAbsoluteCurrentPos += DoWrite(data, size);
     }
 };
 
 class NiStream {
 public:
     uint8_t unknown00[0x3a0];
-    BinaryOutput* output;
+    NiBinaryStream* output;
 };
 
 class NiTriBasedGeomData {
@@ -715,23 +715,23 @@ NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAl
 
 // @f4 0x141bd6350
 namespace ns_NiTriShapeData_ctor {
-struct Object
+struct NiTriShapeData
 {
 	void** pVtable;
 	char pad08[0x78];
-	unsigned int u80;
+	unsigned int m_uiTriListLength;
 	char pad84[0x4];
-	unsigned __int64 u88;
+	unsigned __int64 m_pusTriList;
 };
 extern void* NiTriShapeData_vftable[];
-void NiTriBasedGeomData_ctor(Object* apThis);
+void NiTriBasedGeomData_ctor(NiTriShapeData* apThis);
 
-Object* NiTriShapeData_ctor(Object* apThis)
+NiTriShapeData* NiTriShapeData_ctor(NiTriShapeData* apThis)
 {
 	NiTriBasedGeomData_ctor(apThis);
 	apThis->pVtable = NiTriShapeData_vftable;
-	apThis->u80 = 0;
-	apThis->u88 = 0;
+	apThis->m_uiTriListLength = 0;
+	apThis->m_pusTriList = 0;
 	return apThis;
 }
 }   // namespace ns_NiTriShapeData_ctor
@@ -777,23 +777,23 @@ void NiTriShapeData::GetTriangleIndices(uint16_t index, uint16_t& first, uint16_
 namespace ns_NiTriShapeData_Replace {
 void NiFree(void* pointer);
 
-struct Object
+struct NiTriShapeData
 {
     uint8_t unknown000[0x70];
-    uint16_t unknown070;
+    uint16_t m_usTriangles;
     uint8_t unknown072[0xe];
-    uint32_t unknown080;
+    uint32_t m_uiTriListLength;
     uint8_t unknown084[0x4];
-    void* unknown088;
+    void* m_pusTriList;
 };
 
-void NiTriShapeData_Replace(Object* object, uint32_t value, void* pointer)
+void NiTriShapeData_Replace(NiTriShapeData* object, uint32_t value, void* pointer)
 {
-    void* previous = (void*)_InterlockedExchange64((int64_t*)&object->unknown088, (int64_t)pointer);
+    void* previous = (void*)_InterlockedExchange64((int64_t*)&object->m_pusTriList, (int64_t)pointer);
     if (pointer != previous && previous != NULL)
         NiFree(previous);
-    object->unknown070 = value;
-    object->unknown080 = value * 3;
+    object->m_usTriangles = value;
+    object->m_uiTriListLength = value * 3;
 }
 }   // namespace ns_NiTriShapeData_Replace
 
@@ -851,13 +851,13 @@ void CreateNS_NiTriShapeData_Create(void)
 
 // @f4 0x141bd64e0
 namespace ns_NiTriShapeData_scalar_deleting_dtor {
-struct Object;
+struct NiTriShapeData;
 
-struct Object
+struct NiTriShapeData
 {
     void* m0; // +0x0
     uint8_t pad8[0x80];
-    void* m88; // +0x88
+    void* m_pusTriList; // +0x88
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -868,12 +868,12 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 void* NiTriBasedGeomData_dtor(void*);
 
-void* NiTriShapeData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiTriShapeData_scalar_deleting_dtor(NiTriShapeData* apArg1, int apArg2)
 {
     apArg1->m0 = NiTriShapeData_vftable;
-    if (apArg1->m88 != 0)
+    if (apArg1->m_pusTriList != 0)
     {
-        NiFree_NiMemoryDefines(apArg1->m88, apArg2);
+        NiFree_NiMemoryDefines(apArg1->m_pusTriList, apArg2);
     }
     NiTriBasedGeomData_dtor(apArg1);
     if ((apArg2 & 1) != 0)

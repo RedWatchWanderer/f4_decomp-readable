@@ -35,15 +35,15 @@ struct ArrayPairMember
     }
 };
 
-struct PairedArrays
+struct BSBezierCurve
 {
     ArrayPairMember first;
     ArrayPairMember second;
 
-    PairedArrays* BSBezierCurve_ctor();
+    BSBezierCurve* BSBezierCurve_ctor();
 };
 
-PairedArrays* PairedArrays::BSBezierCurve_ctor()
+BSBezierCurve* BSBezierCurve::BSBezierCurve_ctor()
 {
     first.Init();
     second.Init();
@@ -53,17 +53,17 @@ PairedArrays* PairedArrays::BSBezierCurve_ctor()
 
 // @f4 0x141cf7ab0
 namespace ns_BSBezierCurve_GenerateCurve_BSTArray {
-struct Object;
+struct BSBezierCurve;
 
-struct Object
+struct BSBezierCurve
 {
 	char pad00[0x18];
 	Member18_Object k18;
 };
 
-void GenerateCurveHelper_BSTArrayHeapAllocator(unsigned __int64, unsigned int, Object*, void*, Object*);
+void GenerateCurveHelper_BSTArrayHeapAllocator(unsigned __int64, unsigned int, BSBezierCurve*, void*, BSBezierCurve*);
 
-void BSBezierCurve_GenerateCurve_BSTArray(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+void BSBezierCurve_GenerateCurve_BSTArray(BSBezierCurve* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
 	GenerateCurveHelper_BSTArrayHeapAllocator(auiArg1, (unsigned int)auiArg2, apThis, &apThis->k18, apThis);
 }
@@ -71,17 +71,17 @@ void BSBezierCurve_GenerateCurve_BSTArray(Object* apThis, unsigned __int64 auiAr
 
 // @f4 0x141cf7ae0
 namespace ns_BSBezierCurve_GenerateCurve_BSScrapArray {
-struct Object;
+struct BSBezierCurve;
 
-struct Object
+struct BSBezierCurve
 {
 	char pad00[0x18];
 	Member18_Object k18;
 };
 
-void GenerateCurveHelper_BSScrapArrayAllocator(unsigned __int64, unsigned int, Object*, void*, Object*);
+void GenerateCurveHelper_BSScrapArrayAllocator(unsigned __int64, unsigned int, BSBezierCurve*, void*, BSBezierCurve*);
 
-void BSBezierCurve_GenerateCurve_BSScrapArray(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
+void BSBezierCurve_GenerateCurve_BSScrapArray(BSBezierCurve* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
 	GenerateCurveHelper_BSScrapArrayAllocator(auiArg1, (unsigned int)auiArg2, apThis, &apThis->k18, apThis);
 }
@@ -90,8 +90,8 @@ void BSBezierCurve_GenerateCurve_BSScrapArray(Object* apThis, unsigned __int64 a
 // @f4 0x141cf7b10
 namespace ns_BSBezierCurve_Clear {
 struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase { void Clear() { if (data) { Deallocate(); size = 0; } } };
-struct ArrayPair { HeapArray first; HeapArray second; void Clear(); };
-void ArrayPair::Clear() { first.Clear(); second.Clear(); }
+struct BSBezierCurve { HeapArray first; HeapArray second; void Clear(); };
+void BSBezierCurve::Clear() { first.Clear(); second.Clear(); }
 }   // namespace ns_BSBezierCurve_Clear
 
 // @f4 0x141cf7b50
@@ -144,27 +144,27 @@ struct Object2
     float time;
 };
 
-struct Object
+struct BSBezierCurve
 {
     uint8_t unk00[0x18];
-    Object2* points;
+    Object2* SamplesA_pBuffer;
     uint8_t unk20[0x8];
-    uint32_t count;
+    uint32_t SamplesA_iSize;
 };
 
-struct Delta
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 };
 
-void BSBezierCurve_GetTangentAtDistance(Object* object, float value, Delta* out)
+void BSBezierCurve_GetTangentAtDistance(BSBezierCurve* object, float value, NiPoint3* out)
 {
-    uint32_t count = object->count;
+    uint32_t count = object->SamplesA_iSize;
     float limit = 0.0f;
     if (count != 0)
-        limit = object->points[count - 1].time;
+        limit = object->SamplesA_pBuffer[count - 1].time;
 
     if (value > limit)
         value = limit;
@@ -175,7 +175,7 @@ void BSBezierCurve_GetTangentAtDistance(Object* object, float value, Delta* out)
     if (count <= 1)
         return;
 
-    Object2* point = &object->points[1];
+    Object2* point = &object->SamplesA_pBuffer[1];
     while (index < count)
     {
         if (value > point->time)
@@ -184,10 +184,10 @@ void BSBezierCurve_GetTangentAtDistance(Object* object, float value, Delta* out)
             ++point;
             continue;
         }
-        Delta delta;
-        delta.x = point->x - object->points[index - 1].x;
-        delta.y = point->y - object->points[index - 1].y;
-        delta.z = point->z - object->points[index - 1].z;
+        NiPoint3 delta;
+        delta.x = point->x - object->SamplesA_pBuffer[index - 1].x;
+        delta.y = point->y - object->SamplesA_pBuffer[index - 1].y;
+        delta.z = point->z - object->SamplesA_pBuffer[index - 1].z;
         *out = delta;
         return;
     }

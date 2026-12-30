@@ -914,25 +914,25 @@ extern "C" void EyeTrackingService_MaintainAtExtents(uint32_t id)
 // @f4 0x1409c0c30
 namespace ns_BSSwap_NiPointer_BSFaceGenAnimationData {
 // src: reasoned (refcounted smart-pointer swap at 0x1409c0c30)
-class RefObject {
+class BSFaceGenAnimationData {
 public:
     virtual void Unknown0();
     virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
+        long count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0) DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 class SmartPointer {
 public:
     SmartPointer& operator=(const SmartPointer& rhs) {
-        RefObject* old = object;
-        RefObject* value = rhs.object;
+        BSFaceGenAnimationData* old = object;
+        BSFaceGenAnimationData* value = rhs.object;
         if (old != value) {
             if (value) value->IncRefCount();
             object = value;
@@ -940,9 +940,9 @@ public:
         }
         return *this;
     }
-    SmartPointer& operator=(RefObject* rhs) {
-        RefObject* old = object;
-        RefObject* value = rhs;
+    SmartPointer& operator=(BSFaceGenAnimationData* rhs) {
+        BSFaceGenAnimationData* old = object;
+        BSFaceGenAnimationData* value = rhs;
         if (old != value) {
             if (value) value->IncRefCount();
             object = value;
@@ -951,7 +951,7 @@ public:
         return *this;
     }
 
-    RefObject* object;
+    BSFaceGenAnimationData* object;
 };
 
 class Holder {
@@ -960,7 +960,7 @@ public:
 };
 
 void BSSwap_NiPointer_BSFaceGenAnimationData(Holder* self, SmartPointer* other) {
-    RefObject* temp = other->object;
+    BSFaceGenAnimationData* temp = other->object;
     if (temp) temp->IncRefCount();
 
     *other = self->pointer;
@@ -973,25 +973,25 @@ void BSSwap_NiPointer_BSFaceGenAnimationData(Holder* self, SmartPointer* other) 
 // @f4 0x1409c0cc0
 namespace ns_BSSwap_NiPointer_BSGeometry {
 // src: reasoned (refcounted smart-pointer swap at 0x1409c0c30)
-class RefObject {
+class BSGeometry {
 public:
     virtual void Unknown0();
     virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
+        long count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0) DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 class SmartPointer {
 public:
     SmartPointer& operator=(const SmartPointer& rhs) {
-        RefObject* old = object;
-        RefObject* value = rhs.object;
+        BSGeometry* old = object;
+        BSGeometry* value = rhs.object;
         if (old != value) {
             if (value) value->IncRefCount();
             object = value;
@@ -999,9 +999,9 @@ public:
         }
         return *this;
     }
-    SmartPointer& operator=(RefObject* rhs) {
-        RefObject* old = object;
-        RefObject* value = rhs;
+    SmartPointer& operator=(BSGeometry* rhs) {
+        BSGeometry* old = object;
+        BSGeometry* value = rhs;
         if (old != value) {
             if (value) value->IncRefCount();
             object = value;
@@ -1010,7 +1010,7 @@ public:
         return *this;
     }
 
-    RefObject* object;
+    BSGeometry* object;
 };
 
 class Holder {
@@ -1019,7 +1019,7 @@ public:
 };
 
 void BSSwap_NiPointer_BSGeometry(Holder* self, SmartPointer* other) {
-    RefObject* temp = other->object;
+    BSGeometry* temp = other->object;
     if (temp) temp->IncRefCount();
 
     *other = self->pointer;
@@ -1032,25 +1032,25 @@ void BSSwap_NiPointer_BSGeometry(Holder* self, SmartPointer* other) {
 // @f4 0x1409c0d50
 namespace ns_BSSwap_NiPointer_NiAVObject {
 // src: reasoned (refcounted smart-pointer swap at 0x1409c0c30)
-class RefObject {
+class NiAVObject {
 public:
     virtual void Unknown0();
     virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
+        long count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0) DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 class SmartPointer {
 public:
     SmartPointer& operator=(const SmartPointer& rhs) {
-        RefObject* old = object;
-        RefObject* value = rhs.object;
+        NiAVObject* old = object;
+        NiAVObject* value = rhs.object;
         if (old != value) {
             if (value) value->IncRefCount();
             object = value;
@@ -1058,9 +1058,9 @@ public:
         }
         return *this;
     }
-    SmartPointer& operator=(RefObject* rhs) {
-        RefObject* old = object;
-        RefObject* value = rhs;
+    SmartPointer& operator=(NiAVObject* rhs) {
+        NiAVObject* old = object;
+        NiAVObject* value = rhs;
         if (old != value) {
             if (value) value->IncRefCount();
             object = value;
@@ -1069,7 +1069,7 @@ public:
         return *this;
     }
 
-    RefObject* object;
+    NiAVObject* object;
 };
 
 class Holder {
@@ -1078,7 +1078,7 @@ public:
 };
 
 void BSSwap_NiPointer_NiAVObject(Holder* self, SmartPointer* other) {
-    RefObject* temp = other->object;
+    NiAVObject* temp = other->object;
     if (temp) temp->IncRefCount();
 
     *other = self->pointer;
@@ -1091,25 +1091,25 @@ void BSSwap_NiPointer_NiAVObject(Holder* self, SmartPointer* other) {
 // @f4 0x1409c0de0
 namespace ns_BSSwap_NiPointer_NiNode {
 // src: reasoned (refcounted smart-pointer swap at 0x1409c0c30)
-class RefObject {
+class NiNode {
 public:
     virtual void Unknown0();
     virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
+        long count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0) DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 class SmartPointer {
 public:
     SmartPointer& operator=(const SmartPointer& rhs) {
-        RefObject* old = object;
-        RefObject* value = rhs.object;
+        NiNode* old = object;
+        NiNode* value = rhs.object;
         if (old != value) {
             if (value) value->IncRefCount();
             object = value;
@@ -1117,9 +1117,9 @@ public:
         }
         return *this;
     }
-    SmartPointer& operator=(RefObject* rhs) {
-        RefObject* old = object;
-        RefObject* value = rhs;
+    SmartPointer& operator=(NiNode* rhs) {
+        NiNode* old = object;
+        NiNode* value = rhs;
         if (old != value) {
             if (value) value->IncRefCount();
             object = value;
@@ -1128,7 +1128,7 @@ public:
         return *this;
     }
 
-    RefObject* object;
+    NiNode* object;
 };
 
 class Holder {
@@ -1137,7 +1137,7 @@ public:
 };
 
 void BSSwap_NiPointer_NiNode(Holder* self, SmartPointer* other) {
-    RefObject* temp = other->object;
+    NiNode* temp = other->object;
     if (temp) temp->IncRefCount();
 
     *other = self->pointer;

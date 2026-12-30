@@ -60,9 +60,9 @@ extern "C" bhkICharOrientationController* bhkBipedOrientationController_ctor(bhk
 
 // @f4 0x141dd5d80
 namespace ns_bhkBipedOrientationController_dtor {
-struct Object;
+struct bhkBipedOrientationController;
 
-struct Object
+struct bhkBipedOrientationController
 {
 	void** pVtable;
 };
@@ -71,7 +71,7 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationContro
 extern void* bhkBipedOrientationController_vftable[];
 void bhkICharOrientationController_dtor();
 
-void bhkBipedOrientationController_dtor(Object* apThis)
+void bhkBipedOrientationController_dtor(bhkBipedOrientationController* apThis)
 {
 	apThis->pVtable = bhkBipedOrientationController_vftable;
 	BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController = 0;

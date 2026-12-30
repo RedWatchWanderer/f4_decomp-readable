@@ -750,10 +750,10 @@ struct HashMap
 };
 
 // The object that embeds the table.  src: reasoned name
-struct TableOwner
+struct BGSSoundTagSet
 {
     uint64_t unk00;                 // 0x00
-    uint64_t unk08;                 // 0x08
+    uint64_t SourceFiles;                 // 0x08
     uint64_t unk10;                 // 0x10
     uint64_t unk18;                 // 0x18
     uint64_t unk20;                 // 0x20
@@ -768,7 +768,7 @@ void BSFixedString_dtor(MapEntry* entry);
 void MemoryManager_UpdateInitState(void* global, int* flag);
 void MemoryManager_Deallocate(void* global, void* block, bool mode);
 
-void BGSSoundTagSet_ClearData(TableOwner* owner)
+void BGSSoundTagSet_ClearData(BGSSoundTagSet* owner)
 {
     MapEntry* entry = owner->table.buckets;
     if (entry != 0) {
@@ -809,16 +809,16 @@ struct LocalBSFixedString {
     uint32_t unk08;
 };
 
-struct Source {
+struct BGSSoundDescriptorForm {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
-extern "C" LocalBSFixedString* BGSSoundTagSet_TagMapTESFileHelper_ctor_BSFixedString(LocalBSFixedString* self, const LocalBSFixedString* other, Source* source)
+extern "C" LocalBSFixedString* BGSSoundTagSet_TagMapTESFileHelper_ctor_BSFixedString(LocalBSFixedString* self, const LocalBSFixedString* other, BGSSoundDescriptorForm* source)
 {
     BSFixedString_ctor_2(self, other);
     if (source != nullptr) {
-        self->unk08 = source->unk14;
+        self->unk08 = source->iFormID;
     } else {
         self->unk08 = 0;
     }
@@ -835,33 +835,33 @@ struct ScrapBuffer
     uint8_t* data;
 };
 
-struct Source
+struct TESFile
 {
     uint8_t unk00[0x2b8];
-    uint32_t size;
+    uint32_t m_actualChunkSize;
 };
 
-struct Target
+struct TagMapTESFileHelper
 {
-    void* unk00;
-    uint32_t unk08;
+    void* sTag;
+    uint32_t uiDescriptorFormID;
 };
 
 void MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t alignment);
 void MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
-void TESFile_GetChunkData_uint(Source* source, uint8_t* out, uint32_t size);
-void BSFixedString_operator_shl(Target* target, const uint8_t* data);
+void TESFile_GetChunkData_uint(TESFile* source, uint8_t* out, uint32_t size);
+void BSFixedString_operator_shl(TagMapTESFileHelper* target, const uint8_t* data);
 
 // Serializes the source into a temporary buffer, copies its leading 32-bit
 // header into the target and hands the remaining bytes to the target loader.
-void BGSSoundTagSet_TagMapTESFileHelper_Load(Target* target, Source* source)
+void BGSSoundTagSet_TagMapTESFileHelper_Load(TagMapTESFileHelper* target, TESFile* source)
 {
-    uint32_t size = source->size;
+    uint32_t size = source->m_actualChunkSize;
     ScrapBuffer buffer;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, 8);
     uint8_t* data = buffer.data;
     TESFile_GetChunkData_uint(source, data, size);
-    memcpy_s(&target->unk08, 4, data, 4);
+    memcpy_s(&target->uiDescriptorFormID, 4, data, 4);
     BSFixedString_operator_shl(target, data + 4);
     MemoryManager_AutoScrapBuffer_dtor(&buffer);
 }
@@ -2036,13 +2036,13 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BGSSoundDescriptorForm()
 // @f4 0x1402e04c0
 namespace ns_BGSSoundTagSet_TagMapTESFileHelper_QDescriptorAsForm {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct TagMapTESFileHelper {
     uint8_t unknown0[8];
-    int value;
+    int uiDescriptorFormID;
 };
 
 // Reads the value through argument 1.
-int BGSSoundTagSet_TagMapTESFileHelper_QDescriptorAsForm(Owner* p) { return p->value; }
+int BGSSoundTagSet_TagMapTESFileHelper_QDescriptorAsForm(TagMapTESFileHelper* p) { return p->uiDescriptorFormID; }
 }   // namespace ns_BGSSoundTagSet_TagMapTESFileHelper_QDescriptorAsForm
 
 // @f4 0x1402e04d0

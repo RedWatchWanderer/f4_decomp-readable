@@ -416,7 +416,7 @@ begin:
 namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append {
 // hkArrayBase<hkDefaultMemoryTracker::ClassAlloc>::_append  // src: PC_PDB_2019 0x141abc210
 // The element type and the array header as the game lays them out.  // src: PDB 1.10.155
-struct hkClassAlloc
+struct ClassAlloc
 {
 	const char* m_typeName;
 	unsigned __int64 m_size;
@@ -426,11 +426,11 @@ struct hkClassAlloc
 
 struct hkArrayBaseClassAlloc
 {
-	hkClassAlloc* m_data;
+	ClassAlloc* m_data;
 	int m_size;
 	int m_capacityAndFlags;
 
-	void hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append(void* alloc, const hkClassAlloc* a, int numtoinsert);
+	void hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append(void* alloc, const ClassAlloc* a, int numtoinsert);
 };
 
 typedef int hkResult;
@@ -438,7 +438,7 @@ typedef int hkResult;
 // hkArrayUtil::_reserve  // src: PDB 1.10.155
 extern "C" void hkArrayUtil_reserve(hkResult* result, void* alloc, void** data, int capacity, int itemSize);
 
-void hkArrayBaseClassAlloc::hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append(void* alloc, const hkClassAlloc* a, int numtoinsert)
+void hkArrayBaseClassAlloc::hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append(void* alloc, const ClassAlloc* a, int numtoinsert)
 {
 	const int newSize = m_size + numtoinsert;
 	const int capacity = m_capacityAndFlags & 0x3FFFFFFF;
@@ -455,12 +455,12 @@ void hkArrayBaseClassAlloc::hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append
 			hkArrayUtil_reserve(&result, alloc, (void**)&m_data, newCapacity, 32);
 		}
 	}
-	hkClassAlloc* dest = m_data + m_size;
+	ClassAlloc* dest = m_data + m_size;
 	const __int64 count = numtoinsert;
 	std::atomic_signal_fence(std::memory_order_seq_cst);
 	for (__int64 i = 0; i < count; ++i)
 	{
-		hkClassAlloc* current = dest + i;
+		ClassAlloc* current = dest + i;
 		if (current)
 			*current = a[i];
 	}

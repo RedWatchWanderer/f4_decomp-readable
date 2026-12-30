@@ -115,15 +115,15 @@ struct ConstructionInfo
 };
 
 struct Object;
-struct Object2;
+struct BShkNonTransformController;
 
 struct Object
 {
     virtual void vf0();
-    virtual Object2* vf1();
+    virtual BShkNonTransformController* vf1();
 };
 
-struct Object2
+struct BShkNonTransformController
 {
     virtual void* vf0(uint32_t);
     virtual bool vf1(ConstructionInfo*);
@@ -135,7 +135,7 @@ Object* BSTFactoryManager_GetFactory_BShkNonTransformController(void*, void*) th
 void* BSFixedString_ctor_char(BSFixedString*, const char*) throw();
 void BSFixedString_dtor(BSFixedString*) throw();
 
-Object2* BShkNonTransformController_Create_hkStringPtr(void* apArg1, int apArg2, void* apArg3)
+BShkNonTransformController* BShkNonTransformController_Create_hkStringPtr(void* apArg1, int apArg2, void* apArg3)
 {
     ConstructionInfo tmp;
     tmp.m0 = apArg1;
@@ -144,7 +144,7 @@ Object2* BShkNonTransformController_Create_hkStringPtr(void* apArg1, int apArg2,
     tmp.m8 = apArg3;
     BSFixedString tmp3;
     void* result2 = BSFixedString_ctor_char(&tmp3, tmp.name);
-    Object2* value6 = 0;
+    BShkNonTransformController* value6 = 0;
     void* result3 = BSTSingletonImplicit_QInstance_BShkNonTransformController();
     Object* result4 = BSTFactoryManager_GetFactory_BShkNonTransformController(result3, result2);
     if (result4 != 0)
@@ -166,11 +166,11 @@ Object2* BShkNonTransformController_Create_hkStringPtr(void* apArg1, int apArg2,
 
 // @f4 0x1416e6b30
 namespace ns_BShkNonTransformController_Create_ConstructionInfo {
-struct Context
+struct ConstructionInfo
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t rName;
+    uint64_t pRoot;
+    uint32_t uiSource;
     char name[4];
 };
 
@@ -179,16 +179,16 @@ struct LocalBSFixedString
     const char* data;
 };
 
-struct Handler
+struct BShkNonTransformController
 {
     virtual void release(int flags) = 0;
-    virtual bool accepts(Context* context) = 0;
+    virtual bool accepts(ConstructionInfo* context) = 0;
 };
 
 struct Resolver
 {
     virtual void unk00() = 0;
-    virtual Handler* resolve() = 0;
+    virtual BShkNonTransformController* resolve() = 0;
 };
 
 LocalBSFixedString* BSFixedString_ctor_char(LocalBSFixedString* string, const char* text);
@@ -196,11 +196,11 @@ void BSFixedString_dtor(LocalBSFixedString* string);
 void* BSTSingletonImplicit_QInstance_BShkNonTransformController();
 Resolver* BSTFactoryManager_GetFactory_BShkNonTransformController(void* manager, LocalBSFixedString* name);
 
-Handler* BShkNonTransformController_Create_ConstructionInfo(Context* context)
+BShkNonTransformController* BShkNonTransformController_Create_ConstructionInfo(ConstructionInfo* context)
 {
     LocalBSFixedString name;
     LocalBSFixedString* namePtr = BSFixedString_ctor_char(&name, context->name);
-    Handler* handler = 0;
+    BShkNonTransformController* handler = 0;
     Resolver* resolver = BSTFactoryManager_GetFactory_BShkNonTransformController(BSTSingletonImplicit_QInstance_BShkNonTransformController(), namePtr);
     if (resolver != 0)
         handler = resolver->resolve();
@@ -210,7 +210,7 @@ Handler* BShkNonTransformController_Create_ConstructionInfo(Context* context)
         if (!handler->accepts(context))
         {
             void** vtable = *(void***)handler;
-            ((void(*)(Handler*, int))vtable[0])(handler, 1);
+            ((void(*)(BShkNonTransformController*, int))vtable[0])(handler, 1);
             handler = 0;
         }
     }

@@ -18,14 +18,14 @@ DispatchObject* BSILookAtModifierSingleton_ctor(DispatchObject* self)
 
 // @f4 0x141720f90
 namespace ns_BSILookAtModifierSingleton_dtor {
-struct LocalC {
+struct BSILookAtModifierSingleton {
     char* vptr;               // 0x00
 };
 
 // src: reasoned - constructor/destructor step that installs a vtable
 extern "C" char BSILookAtModifierSingleton_vftable;
 
-void BSILookAtModifierSingleton_dtor(LocalC* self)
+void BSILookAtModifierSingleton_dtor(BSILookAtModifierSingleton* self)
 {
     self->vptr = &BSILookAtModifierSingleton_vftable;
 }

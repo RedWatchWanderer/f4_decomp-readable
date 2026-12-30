@@ -374,34 +374,34 @@ void TESObjectDOOR::InitializeData()
 namespace ns_TESObjectDOOR_Load {
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-struct PluginFile
+struct TESFile
 {
-    int32_t lastError;
-    PluginFile* parent;
+    int32_t m_lastError;
+    TESFile* pThreadSafeParent;
     unsigned char threadFileMap[0x30];
-    void* pageCache;
-    void* lockedFile;
-    void* file;
-    void* formUserDataBits;
-    void* formVersionBits;
-    void* formIDBits;
+    void* spPageCache;
+    void* m_pLockedFile;
+    void* m_pFile;
+    void* pFormUserDataBitArray;
+    void* pFormVersionBitArray;
+    void* pFormIDBitArray;
     char filename[260];
     char directory[260];
-    char* buffer;
-    uint32_t bufferCapacity;
-    uint32_t firstCellOffset;
-    uint32_t currentCellOffset;
-    void* currentCell;
-    uint32_t currentReferenceOffset;
-    uint32_t formType;
-    uint32_t formSize;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t versionControlRevision;
-    uint32_t chunkType;
-    uint32_t chunkSize;
+    char* m_pBuffer;
+    uint32_t m_uiBufferAllocSize;
+    uint32_t m_firstCellOffset;
+    uint32_t m_currCellOffset;
+    void* m_pCurrCell;
+    uint32_t m_currRefOffset;
+    uint32_t m_currentform_form;
+    uint32_t m_currentform_length;
+    uint32_t m_currentform_flags;
+    uint32_t m_currentform_iFormID;
+    uint32_t m_currentform_iVersionControl;
+    uint16_t m_currentform_sFormVersion;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
+    uint32_t m_actualChunkSize;
 };
 
 struct ScratchChunk
@@ -450,35 +450,35 @@ struct DestinationArray : BSTArrayHeapAllocator, BSTArrayBase
 
 };
 
-struct Door : BoundDoor, FullNameComponent, ModelComponent, Destructible
+struct TESObjectDOOR : BoundDoor, FullNameComponent, ModelComponent, Destructible
 {
     char keywordData[0x28];
-    uint64_t terminal;
+    uint64_t pTerminal;
     uint64_t openingState;
-    const char* openText;
-    const char* closeText;
+    const char* AltOpenText;
+    const char* AltCloseText;
     uint64_t openSound, closeSound, loopSound;
     unsigned char flags;
-    DestinationArray destinations;
-    bool TESObjectDOOR_Load(PluginFile*);
+    DestinationArray RandomTeleports;
+    bool TESObjectDOOR_Load(TESFile*);
 };
 extern __declspec(thread) int32_t etMemContextS;
-unsigned char TESFile_GetTESForm(PluginFile*);
-void BGSLocalizedString_LoadChunk(void*,PluginFile*);
-void BGSKeywordForm_Load(void*,PluginFile*);
-void BGSDestructibleObjectForm_LoadChunk(Destructible*,PluginFile*);
-void TESForm_LoadForm(Door*, PluginFile*);
-void TESForm_SetInitialized(Door*, bool);
-int32_t TESFile_GetTESChunk(PluginFile*);
-bool TESFile_NextChunk(PluginFile*);
-bool TESFile_GetChunkData_uint(PluginFile*, void*, uint32_t);
-void TESForm_LoadVMData(Door*, PluginFile*);
-void TESModel_LoadModelChunk(ModelComponent*, PluginFile*);
+unsigned char TESFile_GetTESForm(TESFile*);
+void BGSLocalizedString_LoadChunk(void*,TESFile*);
+void BGSKeywordForm_Load(void*,TESFile*);
+void BGSDestructibleObjectForm_LoadChunk(Destructible*,TESFile*);
+void TESForm_LoadForm(TESObjectDOOR*, TESFile*);
+void TESForm_SetInitialized(TESObjectDOOR*, bool);
+int32_t TESFile_GetTESChunk(TESFile*);
+bool TESFile_NextChunk(TESFile*);
+bool TESFile_GetChunkData_uint(TESFile*, void*, uint32_t);
+void TESForm_LoadVMData(TESObjectDOOR*, TESFile*);
+void TESModel_LoadModelChunk(ModelComponent*, TESFile*);
 void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*, uint64_t, uint64_t);
 void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
-void TESFullName_LoadFullNameChunk(FullNameComponent*, PluginFile*);
-void BGSMod_Template_Items_Load(void*, PluginFile*);
-void TESForm_LoadSoundTagComponent(Door*, PluginFile*);
+void TESFullName_LoadFullNameChunk(FullNameComponent*, TESFile*);
+void BGSMod_Template_Items_Load(void*, TESFile*);
+void TESForm_LoadSoundTagComponent(TESObjectDOOR*, TESFile*);
 enum SubrecordType
 {
     kMODC = 0x43444f4d,
@@ -520,7 +520,7 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-bool Door::TESObjectDOOR_Load(PluginFile* file)
+bool TESObjectDOOR::TESObjectDOOR_Load(TESFile* file)
 {
     AllocationContext allocation;
     allocation.Enter(98);
@@ -533,9 +533,9 @@ bool Door::TESObjectDOOR_Load(PluginFile* file)
 
     int32_t chunk = TESFile_GetTESChunk(file);
 
-    typedef void (*ReadComponent)(Door*, PluginFile*);
-    typedef void (*SetEditorID)(Door*, const char*);
-    typedef void* (*GetObjectTemplate)(Door*);
+    typedef void (*ReadComponent)(TESObjectDOOR*, TESFile*);
+    typedef void (*SetEditorID)(TESObjectDOOR*, const char*);
+    typedef void* (*GetObjectTemplate)(TESObjectDOOR*);
     while (chunk) {
         switch (chunk) {
         case kVMAD:
@@ -560,9 +560,9 @@ bool Door::TESObjectDOOR_Load(PluginFile* file)
             AllocationContext context;
             context.Enter(98);
             ScratchChunk text;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, file->chunkSize, 8);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&text, file->m_actualChunkSize, 8);
             char* name = static_cast<char*>(text.data);
-            TESFile_GetChunkData_uint(file, name, file->chunkSize);
+            TESFile_GetChunkData_uint(file, name, file->m_actualChunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
             MemoryManager_AutoScrapBuffer_dtor(&text);
             context.Leave();
@@ -613,7 +613,7 @@ bool Door::TESObjectDOOR_Load(PluginFile* file)
         case kNTRM: {
             uint32_t id = 0;
             TESFile_GetChunkData_uint(file, &id, sizeof(id));
-            terminal = id;
+            pTerminal = id;
             break;
         }
 
@@ -621,7 +621,7 @@ bool Door::TESObjectDOOR_Load(PluginFile* file)
             uint32_t id = 0;
             TESFile_GetChunkData_uint(file, &id, sizeof(id));
             uint64_t destination = id;
-            DestinationArray& array = destinations;
+            DestinationArray& array = RandomTeleports;
             uint32_t slot;
             {
                 BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array);
@@ -636,10 +636,10 @@ bool Door::TESObjectDOOR_Load(PluginFile* file)
             TESFile_GetChunkData_uint(file, &flags, sizeof(flags));
             break;
         case kONAM:
-            BGSLocalizedString_LoadChunk(&openText, file);
+            BGSLocalizedString_LoadChunk(&AltOpenText, file);
             break;
         case kCNAM:
-            BGSLocalizedString_LoadChunk(&closeText, file);
+            BGSLocalizedString_LoadChunk(&AltCloseText, file);
             break;
         case kDAMC:
         case kDSTD:
@@ -667,44 +667,44 @@ struct BSString {
     uint64_t unk00;
 };
 
-struct Door {
+struct TESObjectDOOR {
     uint8_t unk00[0x108];
     BSFixedString name1;
     BSFixedString name2;
     uint8_t unk118[0x18];
-    uint8_t flags;
+    uint8_t cFlags;
 };
 
-struct Refr {
+struct TESObjectREFR {
     uint8_t unk00[0x100];
-    void* form;
+    void* spExtraList;
 };
 
 struct DoorTeleport {
     uint64_t unk00;
 };
 
-struct LockData {
+struct TESKey {
     uint8_t unk00[0x14];
-    uint32_t flag;
+    uint32_t iFormID;
     uint8_t unk18[0x58];
     BSFixedString localized;
 };
 
-struct Lock {
+struct REFR_LOCK {
     uint64_t unk00;
-    LockData* data;
-    uint8_t flags;
+    TESKey* pKey;
+    uint8_t cFlags;
 };
 
 struct ExtraLock {
     uint8_t unk00[0x18];
-    Lock* lock;
+    REFR_LOCK* lock;
 };
 
 
-struct LocalizedName {
-    uint64_t unk00;
+struct BGSLocalizedString {
+    uint64_t StringData;
 };
 
 
@@ -722,27 +722,27 @@ extern const char str_s_s_3;
 extern const char str_s_s_s_2;
 extern const char str_s_s_2;
 
-bool TESObjectREFR_GetInaccessible(const Refr* refr);
+bool TESObjectREFR_GetInaccessible(const TESObjectREFR* refr);
 bool BGSLocalizedString_QEmpty(const BSFixedString* str);
 const char* BGSLocalizedString_QString(const BSFixedString* str);
-DoorTeleport* TESObjectREFR_GetTeleport(const Refr* refr);
-ExtraLock* TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(Refr* refr);
-Lock* TESObjectREFR_GetLock(const Refr* refr);
-bool TESObjectDOOR_CanActorIgnoreLock(Refr* refr, Actor* actor, bool first, bool second);
-int REFR_LOCK_GetLockLevel(const Lock* lock, const Refr* refr);
+DoorTeleport* TESObjectREFR_GetTeleport(const TESObjectREFR* refr);
+ExtraLock* TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(TESObjectREFR* refr);
+REFR_LOCK* TESObjectREFR_GetLock(const TESObjectREFR* refr);
+bool TESObjectDOOR_CanActorIgnoreLock(TESObjectREFR* refr, Actor* actor, bool first, bool second);
+int REFR_LOCK_GetLockLevel(const REFR_LOCK* lock, const TESObjectREFR* refr);
 char const* const* ExtraDataList_GetTeleportName(void* form);
-void BSFixedStringCS_ctor_2(LocalizedName* name, char const* const* strings);
-uint32_t BGSLocalizedString_QLength(const LocalizedName* name);
+void BSFixedStringCS_ctor_2(BGSLocalizedString* name, char const* const* strings);
+uint32_t BGSLocalizedString_QLength(const BGSLocalizedString* name);
 const BGSLocalizedString& DoorTeleportData_GetTeleportCellMapName(const DoorTeleport* teleport);
-void BSFixedStringCS_operator_assign(LocalizedName* name, const BGSLocalizedString& source);
+void BSFixedStringCS_operator_assign(BGSLocalizedString* name, const BGSLocalizedString& source);
 bool REFR_LOCK_IsInaccessible(int level);
 bool TESObjectREFR_HasObjectId(Actor* actor, uint32_t flag, bool check);
-void BSFixedStringCS_dtor(LocalizedName* name);
-uint32_t BGSOpenCloseForm_GetOpenState(Refr* refr);
-const char* TESObjectREFR_GetDisplayFullName(Refr* refr);
+void BSFixedStringCS_dtor(BGSLocalizedString* name);
+uint32_t BGSOpenCloseForm_GetOpenState(TESObjectREFR* refr);
+const char* TESObjectREFR_GetDisplayFullName(TESObjectREFR* refr);
 int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSString* out, const char* format, ...);
 
-bool TESObjectDOOR_GetActivateText(Door* door, Refr* refr, BSString* result)
+bool TESObjectDOOR_GetActivateText(TESObjectDOOR* door, TESObjectREFR* refr, BSString* result)
 {
     if (!TESObjectREFR_GetInaccessible(refr)) {
         const char* name1 = BGSLocalizedString_QEmpty(&door->name1)
@@ -754,7 +754,7 @@ bool TESObjectDOOR_GetActivateText(Door* door, Refr* refr, BSString* result)
 
         DoorTeleport* teleport = TESObjectREFR_GetTeleport(refr);
         ExtraLock* extraLock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(refr);
-        Lock* lock;
+        REFR_LOCK* lock;
         if (extraLock) {
             extraLock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(refr);
             lock = extraLock->lock;
@@ -762,14 +762,14 @@ bool TESObjectDOOR_GetActivateText(Door* door, Refr* refr, BSString* result)
             lock = TESObjectREFR_GetLock(refr);
         }
 
-        bool showLock = lock != 0 && (lock->flags & 1) != 0
+        bool showLock = lock != 0 && (lock->cFlags & 1) != 0
             && !TESObjectDOOR_CanActorIgnoreLock(refr, pPlayer_2, true, true);
         int lockLevel = lock ? REFR_LOCK_GetLockLevel(lock, refr) : 9;
 
         if (teleport) {
-            if ((door->flags & 0x40) == 0) {
-                LocalizedName localizedName;
-                BSFixedStringCS_ctor_2(&localizedName, ExtraDataList_GetTeleportName(refr->form));
+            if ((door->cFlags & 0x40) == 0) {
+                BGSLocalizedString localizedName;
+                BSFixedStringCS_ctor_2(&localizedName, ExtraDataList_GetTeleportName(refr->spExtraList));
                 if (BGSLocalizedString_QLength(&localizedName) == 0)
                     BSFixedStringCS_operator_assign(&localizedName, DoorTeleportData_GetTeleportCellMapName(teleport));
 
@@ -780,8 +780,8 @@ bool TESObjectDOOR_GetActivateText(Door* door, Refr* refr, BSString* result)
                             BGSLocalizedString_QString((const BSFixedString *)(&localizedName)), label);
                     } else {
                         const char* lockText;
-                        if (lock->data && TESObjectREFR_HasObjectId(pPlayer_2, lock->data->flag, true))
-                            lockText = BGSLocalizedString_QString(&lock->data->localized);
+                        if (lock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, lock->pKey->iFormID, true))
+                            lockText = BGSLocalizedString_QString(&lock->pKey->localized);
                         else
                             lockText = pLockLevelNames[lockLevel]->label;
                         BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(result, &str_s_s_s_2,
@@ -801,8 +801,8 @@ bool TESObjectDOOR_GetActivateText(Door* door, Refr* refr, BSString* result)
                     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(result, &str_s_s_3, TESObjectREFR_GetDisplayFullName(refr), label);
                 } else {
                     const char* lockText;
-                    if (lock->data && TESObjectREFR_HasObjectId(pPlayer_2, lock->data->flag, true))
-                        lockText = BGSLocalizedString_QString(&lock->data->localized);
+                    if (lock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, lock->pKey->iFormID, true))
+                        lockText = BGSLocalizedString_QString(&lock->pKey->localized);
                     else
                         lockText = pLockLevelNames[lockLevel]->label;
                     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(result, &str_s_s_s_2, TESObjectREFR_GetDisplayFullName(refr), sUnlock_uValue_str, lockText);
@@ -1430,20 +1430,20 @@ extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
 extern "C" void TESObjectREFR_PlayOneShotSoundAtRef(void* self, void* arg);
 extern "C" void* pPlayer_2;
 
-struct Cls_14033d4a0 {
+struct TESObjectDOOR {
     uint8_t unk00[0x58];
-    void* ptr58;
+    void* PreviewTransform_pTransform;
 };
 
-extern "C" void TESObjectDOOR_HandleCloseStart(Cls_14033d4a0* self, void* arg, uint8_t flag, uint8_t flag2)
+extern "C" void TESObjectDOOR_HandleCloseStart(TESObjectDOOR* self, void* arg, uint8_t flag, uint8_t flag2)
 {
     if (flag2 != 0) {
         return;
     }
-    if (self->ptr58 != nullptr && arg != nullptr) {
+    if (self->PreviewTransform_pTransform != nullptr && arg != nullptr) {
         if (TESObjectREFR_GetTeleport(arg) == nullptr) {
             if (!PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
-                TESObjectREFR_PlayOneShotSoundAtRef(arg, self->ptr58);
+                TESObjectREFR_PlayOneShotSoundAtRef(arg, self->PreviewTransform_pTransform);
             }
         }
     }
@@ -1452,19 +1452,19 @@ extern "C" void TESObjectDOOR_HandleCloseStart(Cls_14033d4a0* self, void* arg, u
 
 // @f4 0x14033dee0
 namespace ns_TESObjectDOOR_CanActorIgnoreLock {
-struct ObjectReference;
+struct TESObjectREFR;
 struct Actor;
 typedef std::aligned_storage<0x40, 8>::type InteractionContext;
 
-void DoorLock_ctor_TESObjectREFR(InteractionContext* context, ObjectReference* object);
-bool TESObjectDOOR_CanActorIgnoreLock_DoorLock(InteractionContext* context, Actor* actor, ObjectReference* object,
+void DoorLock_ctor_TESObjectREFR(InteractionContext* context, TESObjectREFR* object);
+bool TESObjectDOOR_CanActorIgnoreLock_DoorLock(InteractionContext* context, Actor* actor, TESObjectREFR* object,
                    bool allowInteraction, bool notify);
 
-struct ObjectReference {
+struct TESObjectREFR {
     bool TESObjectDOOR_CanActorIgnoreLock(Actor* actor, bool allowInteraction, bool notify);
 };
 
-bool ObjectReference::TESObjectDOOR_CanActorIgnoreLock(Actor* actor, bool allowInteraction, bool notify)
+bool TESObjectREFR::TESObjectDOOR_CanActorIgnoreLock(Actor* actor, bool allowInteraction, bool notify)
 {
     InteractionContext context;
     DoorLock_ctor_TESObjectREFR(&context, this);
@@ -1515,26 +1515,26 @@ struct GlobalState
 
 extern GlobalState* pSaveLoadGame;
 
-struct QueuedObject;
+struct TESObjectCELL;
 
 struct ObjectProcessor
 {
-    void TES_RemoveCellFromInteriorBuffer(QueuedObject* a_object);
+    void TES_RemoveCellFromInteriorBuffer(TESObjectCELL* a_object);
 };
 
 extern ObjectProcessor* tes_2;
 
-struct QueuedObject
+struct TESObjectCELL
 {
     void TESObjectDOOR_ReleaseTransitionCell();
 
     unsigned char pad00[0x48];
-    HandleOwner* owner;
+    HandleOwner* spExtraList;
 };
 
-void QueuedObject::TESObjectDOOR_ReleaseTransitionCell()
+void TESObjectCELL::TESObjectDOOR_ReleaseTransitionCell()
 {
-    if (ExtraDataList_DecTransCellCount(owner) == 0 && !(static_cast<unsigned char>(pSaveLoadGame->flags >> 1) & 1)) {
+    if (ExtraDataList_DecTransCellCount(spExtraList) == 0 && !(static_cast<unsigned char>(pSaveLoadGame->flags >> 1) & 1)) {
         tes_2->TES_RemoveCellFromInteriorBuffer(this);
     }
 }
@@ -1744,29 +1744,29 @@ struct DoorModel
 struct MagicCasterForm {};
 struct MagicTargetForm {};
 
-struct DoorForm
+struct TESObjectDOOR
 {
     BoundedDoor base;
     const void* nameVtable;
-    const char* fullName;
+    const char* strFullName;
     DoorModel model;
     const void* destructibleVtable;
-    DestructibleData* destructibleData;
+    DestructibleData* pData;
     const void* openCloseVtable;
     const void* keywordComponentVtable;
     const void* keywordInterfaceVtable;
-    Keyword** keywords;
-    uint32_t keywordCount;
+    Keyword** pKeywordsA;
+    uint32_t uiNumKeywords;
     const void* terminalVtable;
-    Terminal* terminal;
+    Terminal* pTerminal;
     MagicCasterForm magicCaster;
     MagicTargetForm magicTarget;
-    const char* alternateOpenText;
-    const char* alternateCloseText;
-    SoundDescriptor* openSound;
-    SoundDescriptor* closeSound;
-    SoundDescriptor* loopSound;
-    uint8_t doorFlags;
+    const char* AltOpenText;
+    const char* AltCloseText;
+    SoundDescriptor* pOpenSound;
+    SoundDescriptor* pCloseSound;
+    SoundDescriptor* pLoopSound;
+    uint8_t cFlags;
     RandomTeleports randomTeleports;
 };
 
@@ -1798,7 +1798,7 @@ struct AllocationContextScope
     }
 };
 
-void TESObjectDOOR_ClearRandomTeleportList(DoorForm* door)
+void TESObjectDOOR_ClearRandomTeleportList(TESObjectDOOR* door)
 {
     AllocationContextScope scope;
     scope.Enter(0x62);
@@ -2826,7 +2826,7 @@ int TESObjectDOOR_lambda_fe9cd563_operator_call(void* context, Object* object)
 
 // @f4 0x140340300
 namespace ns_TESObjectDOOR_lambda_fe9cd563_helper_func_cdecl {
-struct VirtualObject {
+struct BSGeometry {
     virtual void unk00();
     virtual void unk01();
     virtual void unk02();
@@ -2884,7 +2884,7 @@ struct VirtualObject {
     uint64_t data;
 };
 
-int TESObjectDOOR_lambda_fe9cd563_helper_func_cdecl(VirtualObject* object)
+int TESObjectDOOR_lambda_fe9cd563_helper_func_cdecl(BSGeometry* object)
 {
     if (object != 0)
         object->unk52(0);
@@ -2963,7 +2963,7 @@ int TESObjectDOOR_lambda_701ccec3_operator_call(void* context, Object* object)
 
 // @f4 0x140340370
 namespace ns_TESObjectDOOR_lambda_701ccec3_helper_func_cdecl {
-struct VirtualObject {
+struct BSGeometry {
     virtual void unk00();
     virtual void unk01();
     virtual void unk02();
@@ -3021,7 +3021,7 @@ struct VirtualObject {
     uint64_t data;
 };
 
-int TESObjectDOOR_lambda_701ccec3_helper_func_cdecl(VirtualObject* object)
+int TESObjectDOOR_lambda_701ccec3_helper_func_cdecl(BSGeometry* object)
 {
     if (object != 0)
         object->unk52(0);
@@ -4594,9 +4594,9 @@ char* AutoLoadDoorRolloverData_ctor_TESObjectDOOR(char* apThis, char* apOther)
 namespace ns_AutoLoadDoorRolloverData_ctor_BSPointerHandle {
 // The head of a record: a 32-bit value followed by an embedded container
 // starting at offset 8.
-struct RecordHead
+struct AutoLoadDoorRolloverData
 {
-    int value;
+    int hAutoLoadDoor;
     int unk04;
 };
 
@@ -4604,9 +4604,9 @@ void BSFixedStringCS_ctor_2(void* container, void* other);
 
 // src: reasoned name (stores the incoming value, initialises the embedded
 // container and returns the record).
-RecordHead* AutoLoadDoorRolloverData_ctor_BSPointerHandle(RecordHead* self, const int* value, void* other)
+AutoLoadDoorRolloverData* AutoLoadDoorRolloverData_ctor_BSPointerHandle(AutoLoadDoorRolloverData* self, const int* value, void* other)
 {
-    self->value = *value;
+    self->hAutoLoadDoor = *value;
     BSFixedStringCS_ctor_2((unsigned char*)self + 8, other);
     return self;
 }
@@ -4618,7 +4618,7 @@ extern "C" {
     void BSFixedStringCS_ctor_2(void* param1, void* param2);
 }
 
-struct TargetObject {
+struct AutoLoadDoorRolloverEvent {
     uint32_t unk_field_0;
     uint32_t unk_field_1;
     uint8_t unk_field_2;
@@ -4629,7 +4629,7 @@ struct TargetObject {
     uint8_t unk_field_7;
 };
 
-TargetObject* AutoLoadDoorRolloverEvent_ctor(TargetObject* self, uint32_t* unk_arg1) {
+AutoLoadDoorRolloverEvent* AutoLoadDoorRolloverEvent_ctor(AutoLoadDoorRolloverEvent* self, uint32_t* unk_arg1) {
     ((uint8_t*)self)[0x10] = 0;
 
     uint32_t val = *unk_arg1;
@@ -4981,16 +4981,16 @@ extern "C" {
     void BSFixedStringCS_dtor(void* param);
 }
 
-struct TargetObject {
-    uint64_t unk_field_00;
+struct AutoLoadDoorRolloverEvent {
+    uint64_t OptionalValue_AlignedBuffer__Val;
     uint64_t unk_field_08;
-    uint8_t flag_10;
+    uint8_t OptionalValue_hasValue;
 };
 
-void AutoLoadDoorRolloverEvent_dtor(TargetObject* self) {
-    if (self->flag_10 != 0) {
+void AutoLoadDoorRolloverEvent_dtor(AutoLoadDoorRolloverEvent* self) {
+    if (self->OptionalValue_hasValue != 0) {
         BSFixedStringCS_dtor((uint8_t*)self + 8);
-        self->flag_10 = 0;
+        self->OptionalValue_hasValue = 0;
     }
 }
 }   // namespace ns_AutoLoadDoorRolloverEvent_dtor
@@ -5641,14 +5641,14 @@ int64_t BSTArray_TESForm_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t
 
 // @f4 0x140342d60
 namespace ns_DoorTeleportData_GetInstant {
-struct Flags
+struct DoorTeleportData
 {
 	char pad00[0x24];
 	unsigned char ucLow : 1;
 	unsigned char ucField : 1;
 };
 
-bool DoorTeleportData_GetInstant(const Flags* apThis)
+bool DoorTeleportData_GetInstant(const DoorTeleportData* apThis)
 {
 	return apThis->ucField;
 }
@@ -5708,14 +5708,14 @@ OBJECT_TYPE GetTESObjectDOORFactoryObjectType(const IFormFactory*)
 
 // @f4 0x140342db0
 namespace ns_DoorTeleportData_GetRelativePosition {
-struct Flags
+struct DoorTeleportData
 {
 	char pad00[0x24];
 	unsigned char ucLow : 2;
 	unsigned char ucField : 1;
 };
 
-bool DoorTeleportData_GetRelativePosition(const Flags* apThis)
+bool DoorTeleportData_GetRelativePosition(const DoorTeleportData* apThis)
 {
 	return apThis->ucField;
 }
@@ -6742,25 +6742,25 @@ namespace ns_PlayerCharacter_SetForceActivateRef {
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* out);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct Target {
+struct PlayerCharacter {
     uint8_t unk00[0xa58];
-    uint32_t unk0a58;
+    uint32_t hForceActivateRef;
 };
 
-struct Source {
+struct TESObjectREFR {
     uint8_t unk00[0x28];
-    uint32_t unk28;
+    uint32_t m_uiRefCount;
 };
 
-extern "C" void PlayerCharacter_SetForceActivateRef(Target* self, Source* src)
+extern "C" void PlayerCharacter_SetForceActivateRef(PlayerCharacter* self, TESObjectREFR* src)
 {
     uint32_t value;
-    if (src != nullptr && (src->unk28 & 0x3ff) == 0) {
+    if (src != nullptr && (src->m_uiRefCount & 0x3ff) == 0) {
         value = BSUntypedPointerHandle_21_5_hNull;
     } else {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&value);
     }
-    self->unk0a58 = value;
+    self->hForceActivateRef = value;
 }
 }   // namespace ns_PlayerCharacter_SetForceActivateRef
 

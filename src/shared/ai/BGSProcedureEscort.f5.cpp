@@ -259,15 +259,15 @@ struct BGSProcedureEscortExecState {
   bool bEscorterArrived;
   bool bSucceeded;
 };
-struct PackageContext {
-  Actor *actor;
-  TESPackage *package;
+struct BGSProcessParams {
+  Actor *rProcessingActor;
+  TESPackage *pQuest;
   BGSPackageDataList *data;
-  void *extra;
+  void *rActorPackage;
 };
 class BGSProcessContext {
 public:
-  PackageContext *package;
+  BGSProcessParams *package;
   BGSProcedureEscortExecState *state;
   BGSPackageDataList &Data() const { return *package->data; }
   void SetNodeSucceeded();
@@ -313,7 +313,7 @@ protected:
 
 // src: PC_PDB_2019 0x1406ce7c0
 void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
-  Actor *pleader = arContext.package->actor;
+  Actor *pleader = arContext.package->rProcessingActor;
   AIProcess *process = pleader->pCurrentProcess;
   if (!process)
     return;
@@ -412,7 +412,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
       Actor_StopMoving(pleader, 1.0f);
       arContext.SetNodeSucceeded();
       state->bSucceeded = true;
-      CleanUpContext cleanUpContext = {arContext.package->actor, arContext.package->extra};
+      CleanUpContext cleanUpContext = {arContext.package->rProcessingActor, arContext.package->rActorPackage};
       state->CleanUp(cleanUpContext);
     }
   } else if (!bsamePath || Actor_IsPathingComplete(pleader)) {

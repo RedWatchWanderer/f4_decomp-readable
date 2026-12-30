@@ -13,31 +13,31 @@
 
 // @f4 0x140791ee0
 namespace ns_PathingRequestFlee_ctor {
-struct Object
+struct PathingRequestFlee
 {
 	void** pVtable;
 	char pad08[0x138];
-	unsigned int uiValue;
+	unsigned int fMinFleeDistance;
 };
 extern void* PathingRequestFlee_vftable[];
-void PathingRequest_ctor(Object* apThis);
+void PathingRequest_ctor(PathingRequestFlee* apThis);
 
-Object* PathingRequestFlee_ctor(Object* apThis)
+PathingRequestFlee* PathingRequestFlee_ctor(PathingRequestFlee* apThis)
 {
 	PathingRequest_ctor(apThis);
 	apThis->pVtable = PathingRequestFlee_vftable;
-	apThis->uiValue = 0x43000000;
+	apThis->fMinFleeDistance = 0x43000000;
 	return apThis;
 }
 }   // namespace ns_PathingRequestFlee_ctor
 
 // @f4 0x140791f20
 namespace ns_PathingRequestFlee_ctor_2 {
-struct Object
+struct PathingRequestFlee
 {
 	void** pVtable;
 	char pad08[0x138];
-	unsigned int u140;
+	unsigned int fMinFleeDistance;
 };
 
 struct Source
@@ -46,14 +46,14 @@ struct Source
 	unsigned int u140;
 };
 
-void PathingRequest_ctor_2(Object* apThis, Source* apOther);
+void PathingRequest_ctor_2(PathingRequestFlee* apThis, Source* apOther);
 extern void* PathingRequestFlee_vftable[];
 
-Object* PathingRequestFlee_ctor_2(Object* apThis, Source* apOther)
+PathingRequestFlee* PathingRequestFlee_ctor_2(PathingRequestFlee* apThis, Source* apOther)
 {
 	PathingRequest_ctor_2(apThis, apOther);
 	apThis->pVtable = PathingRequestFlee_vftable;
-	apThis->u140 = apOther->u140;
+	apThis->fMinFleeDistance = apOther->u140;
 	return apThis;
 }
 }   // namespace ns_PathingRequestFlee_ctor_2
@@ -136,10 +136,10 @@ int PathingRequestFlee_GetClassType()
 
 // @f4 0x140792050
 namespace ns_PathingRequestFlee_Write {
-class Arg1;
-struct Object;
+class BSPathingStreamWrite;
+struct PathingRequestFlee;
 
-class Arg1
+class BSPathingStreamWrite
 {
 
 public:
@@ -147,27 +147,27 @@ public:
 	virtual void V1(float);
 };
 
-struct Object
+struct PathingRequestFlee
 {
 	char pad00[0x140];
-	float f140;
+	float fMinFleeDistance;
 };
 
 void PathingRequest_Write();
 
-void PathingRequestFlee_Write(Object* apThis, Arg1* apArg1)
+void PathingRequestFlee_Write(PathingRequestFlee* apThis, BSPathingStreamWrite* apArg1)
 {
 	PathingRequest_Write();
-	apArg1->V1(apThis->f140);
+	apArg1->V1(apThis->fMinFleeDistance);
 }
 }   // namespace ns_PathingRequestFlee_Write
 
 // @f4 0x140792090
 namespace ns_PathingRequestFlee_Read {
-class Arg1;
-struct Object;
+class BSPathingStreamRead;
+struct PathingRequestFlee;
 
-class Arg1
+class BSPathingStreamRead
 {
 
 public:
@@ -180,7 +180,7 @@ struct Member140_Object
 	char data[0x8];
 };
 
-struct Object
+struct PathingRequestFlee
 {
 	char pad00[0x140];
 	Member140_Object k140;
@@ -188,7 +188,7 @@ struct Object
 
 void PathingRequest_Read();
 
-void PathingRequestFlee_Read(Object* apThis, Arg1* apArg1)
+void PathingRequestFlee_Read(PathingRequestFlee* apThis, BSPathingStreamRead* apArg1)
 {
 	PathingRequest_Read();
 	apArg1->V1(&apThis->k140);

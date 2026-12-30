@@ -142,13 +142,13 @@ public:
   virtual bool Update(float) throw();
   bool CheckAge() const throw();
 };
-struct ShaderColor {
+struct NiColorA {
   float r, g, b, a;
 };
 class BSEffectShaderData {
 public:
   char textureState[0x2c];
-  ShaderColor FillColor, RimColor;
+  NiColorA FillColor, RimColor;
   float fBaseFillScale, fBaseFillAlpha, fBaseRimAlpha;
 };
 class TESEffectShader {

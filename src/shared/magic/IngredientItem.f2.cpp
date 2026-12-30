@@ -2,13 +2,13 @@
 #include "f4_common.h"
 
 // @f4 0x140075ba0
-struct OutInfo {
-    uint64_t unk00;
-    void* ptr;
-    float val;
+struct SkillUsageData {
+    uint64_t pEffect;
+    void* pSkill;
+    float fMagnitude;
 };
 
-struct Obj {
+struct IngredientItem {
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
     virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
     virtual void V08(); virtual void V09(); virtual void V0A(); virtual void V0B();
@@ -39,7 +39,7 @@ struct Obj {
     virtual void V6C(); virtual void V6D(); virtual void V6E(); virtual void V6F();
     virtual void V70();
     virtual bool IsInvalid();
-    bool IngredientItem_GetSkillUsageData(OutInfo* out);
+    bool IngredientItem_GetSkillUsageData(SkillUsageData* out);
 };
 
 struct SingletonObj {
@@ -52,17 +52,17 @@ extern float IngredientItem_fSkillUseModifier;
 extern float real_bf800000;
 extern float fDefaultIngredientSkillUseModifier_uValue_str;
 SingletonObj* BSTSingletonImplicit_ActorValue_QInstance();
-float MagicItem_GetCost(Obj* self, uint32_t arg);
+float MagicItem_GetCost(IngredientItem* self, uint32_t arg);
 }
 
-bool Obj::IngredientItem_GetSkillUsageData(OutInfo* out) {
+bool IngredientItem::IngredientItem_GetSkillUsageData(SkillUsageData* out) {
     if (!IsInvalid()) {
-        out->ptr = BSTSingletonImplicit_ActorValue_QInstance()->unk28;
+        out->pSkill = BSTSingletonImplicit_ActorValue_QInstance()->unk28;
         float scale = IngredientItem_fSkillUseModifier;
         if (scale == real_bf800000) {
             scale = fDefaultIngredientSkillUseModifier_uValue_str;
         }
-        out->val = MagicItem_GetCost(this, 0) * scale;
+        out->fMagnitude = MagicItem_GetCost(this, 0) * scale;
         return true;
     }
     return false;

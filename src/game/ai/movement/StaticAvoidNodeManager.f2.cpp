@@ -2,25 +2,25 @@
 #include "f4_common.h"
 
 // @f4 0x140f4e4b0
-struct AvoidPoint {
+struct StaticAvoidNode {
     float x, y, z;
-    unsigned nodeData;
-    unsigned group;
+    unsigned fRadius;
+    unsigned uiFlags;
 };
 
 struct AvoidPointList {
-    AvoidPoint* data;
+    StaticAvoidNode* data;
     unsigned capacity;
     unsigned allocationState;
     unsigned size;
 };
 
-int Find_StaticAvoidNode(const AvoidPointList& points, const AvoidPoint& target, unsigned start, const float& distanceSquared) {
+int Find_StaticAvoidNode(const AvoidPointList& points, const StaticAvoidNode& target, unsigned start, const float& distanceSquared) {
     int found = -1;
     unsigned size = points.size;
     for (unsigned i = start; i < size && found == -1; ++i) {
-        const AvoidPoint& point = points.data[i];
-        if (point.group == target.group) {
+        const StaticAvoidNode& point = points.data[i];
+        if (point.uiFlags == target.uiFlags) {
             float dx = target.x - point.x;
             float dy = target.y - point.y;
             float dz = target.z - point.z;

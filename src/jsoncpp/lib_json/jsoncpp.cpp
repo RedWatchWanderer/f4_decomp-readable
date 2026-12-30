@@ -384,14 +384,14 @@ void std_Destroy_range_basic_string_char_char_traits_Nonscalar_ptr_iterator_tag(
 namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_jsoncpp {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct Str {
+struct PathArgument {
     void* data;
     uint64_t unk08;
     uint64_t size;
     uint64_t capacity;
 };
 
-extern "C" void std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_jsoncpp(Str* begin, Str* end)
+extern "C" void std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_jsoncpp(PathArgument* begin, PathArgument* end)
 {
     if (begin == end) {
         return;
@@ -403,7 +403,7 @@ extern "C" void std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument
         begin->capacity = 0xF;
         begin->size = 0;
         *reinterpret_cast<char*>(begin) = 0;
-        begin = reinterpret_cast<Str*>(reinterpret_cast<uint8_t*>(begin) + 0x28);
+        begin = reinterpret_cast<PathArgument*>(reinterpret_cast<uint8_t*>(begin) + 0x28);
     } while (begin != end);
 }
 }   // namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_jsoncpp
@@ -412,14 +412,14 @@ extern "C" void std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument
 namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_Nonscalar_ptr_iterator_tag {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct Str {
+struct PathArgument {
     void* data;
     uint64_t unk08;
     uint64_t size;
     uint64_t capacity;
 };
 
-extern "C" void std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_Nonscalar_ptr_iterator_tag(Str* begin, Str* end)
+extern "C" void std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_Nonscalar_ptr_iterator_tag(PathArgument* begin, PathArgument* end)
 {
     if (begin == end) {
         return;
@@ -431,7 +431,7 @@ extern "C" void std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument
         begin->capacity = 0xF;
         begin->size = 0;
         *reinterpret_cast<char*>(begin) = 0;
-        begin = reinterpret_cast<Str*>(reinterpret_cast<uint8_t*>(begin) + 0x28);
+        begin = reinterpret_cast<PathArgument*>(reinterpret_cast<uint8_t*>(begin) + 0x28);
     } while (begin != end);
 }
 }   // namespace ns_std_Destroy_range_std_Wrap_alloc_std_allocator_Json_PathArgument_Nonscalar_ptr_iterator_tag
@@ -1501,7 +1501,7 @@ namespace std
 
 // @f4 0x141485c60
 namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp {
-struct JsonStructuredError {
+struct StructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
     std::string message;      // 10
@@ -1509,15 +1509,15 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485c60 (std::_Wrap_alloc<allocator<Json::OurReader::StructuredError> >::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) JsonStructuredError(_V0);
+    ::new ((void*)_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp
 
 // @f4 0x141485cc0
 namespace ns_std_allocator_construct_Json_OurReader_StructuredError_jsoncpp {
-struct JsonStructuredError {
+struct StructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
     std::string message;      // 10
@@ -1525,15 +1525,15 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485cc0 (allocator<Json::OurReader::StructuredError>::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_allocator_construct_jsoncpp(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_allocator_construct_jsoncpp(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) JsonStructuredError(_V0);
+    ::new ((void*)_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_allocator_construct_Json_OurReader_StructuredError_jsoncpp
 
 // @f4 0x141485d20
 namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp {
-struct JsonStructuredError {
+struct StructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
     std::string message;      // 10
@@ -1541,15 +1541,15 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485d20 (std::allocator_traits<allocator<Json::OurReader::StructuredError> >::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp(void* _Al, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) JsonStructuredError(_V0);
+    ::new ((void*)_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp
 
 // @f4 0x141485d80
 namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_2 {
-struct JsonStructuredError {
+struct StructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
     std::string message;      // 10
@@ -1557,15 +1557,15 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485d80 (std::_Wrap_alloc<allocator<Json::OurReader::StructuredError> >::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError const & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_2(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_2(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) JsonStructuredError(_V0);
+    ::new ((void*)_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_2
 
 // @f4 0x141485de0
 namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_2 {
-struct JsonStructuredError {
+struct StructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
     std::string message;      // 10
@@ -1573,15 +1573,15 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485de0 (std::allocator_traits<allocator<Json::OurReader::StructuredError> >::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError const & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_2(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_2(void* _Al, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) JsonStructuredError(_V0);
+    ::new ((void*)_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_2
 
 // @f4 0x141485e40
 namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_3 {
-struct JsonStructuredError {
+struct StructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
     std::string message;      // 10
@@ -1589,15 +1589,15 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485e40 (std::_Wrap_alloc<allocator<Json::OurReader::StructuredError> >::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError>)
 // Copy-constructs the error in place (placement new).
-void std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_3(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_3(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) JsonStructuredError(_V0);
+    ::new ((void*)_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Json_OurReader_StructuredError_jsoncpp_3
 
 // @f4 0x141485ea0
 namespace ns_std_allocator_construct_Json_OurReader_StructuredError_jsoncpp_2 {
-struct JsonStructuredError {
+struct StructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
     std::string message;      // 10
@@ -1605,15 +1605,15 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485ea0 (allocator<Json::OurReader::StructuredError>::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError>)
 // Copy-constructs the error in place (placement new).
-void std_allocator_construct_jsoncpp_2(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_allocator_construct_jsoncpp_2(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) JsonStructuredError(_V0);
+    ::new ((void*)_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_allocator_construct_Json_OurReader_StructuredError_jsoncpp_2
 
 // @f4 0x141485f00
 namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_3 {
-struct JsonStructuredError {
+struct StructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
     std::string message;      // 10
@@ -1621,15 +1621,15 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485f00 (std::allocator_traits<allocator<Json::OurReader::StructuredError> >::construct<Json::OurReader::StructuredError,Json::OurReader::StructuredError>)
 // Copy-constructs the error in place (placement new).
-void std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_3(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_3(void* _Al, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) JsonStructuredError(_V0);
+    ::new ((void*)_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_allocator_traits_construct_Json_OurReader_StructuredError_jsoncpp_3
 
 // @f4 0x141485f60
 namespace ns_std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp {
-struct JsonStructuredError {
+struct StructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
     std::string message;      // 10
@@ -1637,15 +1637,15 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141485f60 (std::_Wrap_alloc<allocator<Json::Reader::StructuredError> >::construct<Json::Reader::StructuredError,Json::Reader::StructuredError & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) JsonStructuredError(_V0);
+    ::new ((void*)_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp
 
 // @f4 0x141486020
 namespace ns_std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp {
-struct JsonStructuredError {
+struct StructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
     std::string message;      // 10
@@ -1653,15 +1653,15 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141486020 (std::allocator_traits<allocator<Json::Reader::StructuredError> >::construct<Json::Reader::StructuredError,Json::Reader::StructuredError & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp(void* _Al, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) JsonStructuredError(_V0);
+    ::new ((void*)_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp
 
 // @f4 0x141486080
 namespace ns_std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp_2 {
-struct JsonStructuredError {
+struct StructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
     std::string message;      // 10
@@ -1669,15 +1669,15 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141486080 (std::_Wrap_alloc<allocator<Json::Reader::StructuredError> >::construct<Json::Reader::StructuredError,Json::Reader::StructuredError const & __ptr64>)
 // Copy-constructs the error in place (placement new).
-void std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp_2(void* allocator, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp_2(void* allocator, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) JsonStructuredError(_V0);
+    ::new ((void*)_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Json_Reader_StructuredError_jsoncpp_2
 
 // @f4 0x141486200
 namespace ns_std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp_3 {
-struct JsonStructuredError {
+struct StructuredError {
     long long offset_start;   // 00
     long long offset_limit;   // 08
     std::string message;      // 10
@@ -1685,9 +1685,9 @@ struct JsonStructuredError {
 
 // src: PC_PDB_2019 0x141486200 (std::allocator_traits<allocator<Json::Reader::StructuredError> >::construct<Json::Reader::StructuredError,Json::Reader::StructuredError>)
 // Copy-constructs the error in place (placement new).
-void std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp_2(void* _Al, JsonStructuredError* _Ptr, const JsonStructuredError& _V0)
+void std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp_2(void* _Al, StructuredError* _Ptr, const StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) JsonStructuredError(_V0);
+    ::new ((void*)_Ptr) StructuredError(_V0);
 }
 }   // namespace ns_std_allocator_traits_construct_Json_Reader_StructuredError_jsoncpp_3
 
@@ -2016,7 +2016,7 @@ void std_allocator_traits_destroy_Value(void* al, JP* p)
 namespace ns_std_Wrap_alloc_destroy_OurReader_StructuredError {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct String {
+struct StructuredError {
     uint64_t unk00;
     uint64_t unk08;
     char* data;
@@ -2025,7 +2025,7 @@ struct String {
     uint64_t capacity;
 };
 
-extern "C" void std_Wrap_alloc_destroy_OurReader(void* unused, String* self)
+extern "C" void std_Wrap_alloc_destroy_OurReader(void* unused, StructuredError* self)
 {
     if (self->capacity >= 0x10) {
         operator_delete_BGSAIWorldLocation(self->data);
@@ -2053,7 +2053,7 @@ void ClearInlineStringAt10(void*, uintptr_t* fields) {
 namespace ns_std_allocator_traits_destroy_OurReader_StructuredError {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct String {
+struct StructuredError {
     uint64_t unk00;
     uint64_t unk08;
     char* data;
@@ -2062,7 +2062,7 @@ struct String {
     uint64_t capacity;
 };
 
-extern "C" void std_allocator_traits_destroy_OurReader(void* unused, String* self)
+extern "C" void std_allocator_traits_destroy_OurReader(void* unused, StructuredError* self)
 {
     if (self->capacity >= 0x10) {
         operator_delete_BGSAIWorldLocation(self->data);
@@ -2077,7 +2077,7 @@ extern "C" void std_allocator_traits_destroy_OurReader(void* unused, String* sel
 namespace ns_std_Wrap_alloc_destroy_Reader_StructuredError {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct String {
+struct StructuredError {
     uint64_t unk00;
     uint64_t unk08;
     char* data;
@@ -2086,7 +2086,7 @@ struct String {
     uint64_t capacity;
 };
 
-extern "C" void std_Wrap_alloc_destroy_Reader_StructuredError(void* unused, String* self)
+extern "C" void std_Wrap_alloc_destroy_Reader_StructuredError(void* unused, StructuredError* self)
 {
     if (self->capacity >= 0x10) {
         operator_delete_BGSAIWorldLocation(self->data);
@@ -2101,7 +2101,7 @@ extern "C" void std_Wrap_alloc_destroy_Reader_StructuredError(void* unused, Stri
 namespace ns_std_allocator_destroy_Reader {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct String {
+struct StructuredError {
     uint64_t unk00;
     uint64_t unk08;
     char* data;
@@ -2110,7 +2110,7 @@ struct String {
     uint64_t capacity;
 };
 
-extern "C" void std_allocator_destroy_Reader(void* unused, String* self)
+extern "C" void std_allocator_destroy_Reader(void* unused, StructuredError* self)
 {
     if (self->capacity >= 0x10) {
         operator_delete_BGSAIWorldLocation(self->data);
@@ -2125,7 +2125,7 @@ extern "C" void std_allocator_destroy_Reader(void* unused, String* self)
 namespace ns_std_allocator_traits_destroy_Reader_StructuredError {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct String {
+struct StructuredError {
     uint64_t unk00;
     uint64_t unk08;
     char* data;
@@ -2134,7 +2134,7 @@ struct String {
     uint64_t capacity;
 };
 
-extern "C" void std_allocator_traits_destroy_Reader_StructuredError(void* unused, String* self)
+extern "C" void std_allocator_traits_destroy_Reader_StructuredError(void* unused, StructuredError* self)
 {
     if (self->capacity >= 0x10) {
         operator_delete_BGSAIWorldLocation(self->data);
@@ -2317,7 +2317,7 @@ void ClearInlineStringAt18(void*, uintptr_t* fields) {
 // @f4 0x141487170
 namespace ns_std_Wrap_alloc_std_allocator_Json_PathArgument_destroy_Json_PathArgument {
 void FreeDefaultAlignedAllocation(void* apMemory);
-struct String
+struct PathArgument
 {
 	char* pData;
 	char pad[8];
@@ -2325,7 +2325,7 @@ struct String
 	unsigned __int64 uiReserved;
 };
 
-void std_Wrap_alloc_std_allocator_Json_PathArgument_destroy_Json_PathArgument(void* apThis, String* apString)
+void std_Wrap_alloc_std_allocator_Json_PathArgument_destroy_Json_PathArgument(void* apThis, PathArgument* apString)
 {
 	if (apString->uiReserved >= 0x10)
 		FreeDefaultAlignedAllocation(apString->pData);
@@ -2338,7 +2338,7 @@ void std_Wrap_alloc_std_allocator_Json_PathArgument_destroy_Json_PathArgument(vo
 // @f4 0x1414871b0
 namespace ns_std_allocator_Json_PathArgument_destroy_Json_PathArgument {
 void FreeDefaultAlignedAllocation(void* apMemory);
-struct String
+struct PathArgument
 {
 	char* pData;
 	char pad[8];
@@ -2346,7 +2346,7 @@ struct String
 	unsigned __int64 uiReserved;
 };
 
-void std_allocator_Json_PathArgument_destroy_Json_PathArgument(void* apThis, String* apString)
+void std_allocator_Json_PathArgument_destroy_Json_PathArgument(void* apThis, PathArgument* apString)
 {
 	if (apString->uiReserved >= 0x10)
 		FreeDefaultAlignedAllocation(apString->pData);
@@ -2359,7 +2359,7 @@ void std_allocator_Json_PathArgument_destroy_Json_PathArgument(void* apThis, Str
 // @f4 0x1414871f0
 namespace ns_std_allocator_traits_destroy_PathArgument {
 void FreeDefaultAlignedAllocation(void* apMemory);
-struct String
+struct PathArgument
 {
 	char* pData;
 	char pad[8];
@@ -2367,7 +2367,7 @@ struct String
 	unsigned __int64 uiReserved;
 };
 
-void std_allocator_traits_destroy_PathArgument(void* apThis, String* apString)
+void std_allocator_traits_destroy_PathArgument(void* apThis, PathArgument* apString)
 {
 	if (apString->uiReserved >= 0x10)
 		FreeDefaultAlignedAllocation(apString->pData);
@@ -2578,18 +2578,18 @@ extern "C" {
     extern void* imp_1_Lockit_std_QEAA_XZ;
 }
 
-struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* next;
+struct _Container_proxy {
+    _Container_proxy* next;
 };
 
 struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* head;
+    _Container_proxy* head;
     uint64_t unk08;
     uint64_t unk10;
 };
 
 struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* first;
+    _Container_proxy* first;
     uint64_t unk08;
     uint64_t unk10;
 };
@@ -2599,9 +2599,9 @@ extern "C" std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* std_
     self->first = nullptr;
     self->unk08 = 0;
 
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* node = src->head;
+    _Container_proxy* node = src->head;
     if (node != nullptr) {
-        std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* inner = node->next;
+        _Container_proxy* inner = node->next;
         if (inner == nullptr) {
             char lockit[8];
             reinterpret_cast<void(*)(void*, int)>(imp_0_Lockit_std_QEAA_H_Z)(lockit, 3);
@@ -2630,7 +2630,7 @@ namespace std
     };
 }
 
-struct Container
+struct _Container_base12
 {
     void* proxy;                    // 0x00
 };
@@ -2641,10 +2641,10 @@ struct Iterator
     void* nextIter;                 // 0x08
     void* ptr;                      // 0x10
 
-    Iterator* std_Deque_const_iterator_ctor_Value_uint64(void* node, const Container* container);
+    Iterator* std_Deque_const_iterator_ctor_Value_uint64(void* node, const _Container_base12* container);
 };
 
-Iterator* Iterator::std_Deque_const_iterator_ctor_Value_uint64(void* node, const Container* container)
+Iterator* Iterator::std_Deque_const_iterator_ctor_Value_uint64(void* node, const _Container_base12* container)
 {
     proxy = 0;
     nextIter = 0;
@@ -2668,18 +2668,18 @@ extern "C" {
     extern void* imp_1_Lockit_std_QEAA_XZ;
 }
 
-struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* next;
+struct _Container_proxy {
+    _Container_proxy* next;
 };
 
 struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* head;
+    _Container_proxy* head;
     uint64_t unk08;
     uint64_t unk10;
 };
 
 struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* first;
+    _Container_proxy* first;
     uint64_t unk08;
     uint64_t unk10;
 };
@@ -2689,9 +2689,9 @@ extern "C" std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* std_
     self->first = nullptr;
     self->unk08 = 0;
 
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* node = src->head;
+    _Container_proxy* node = src->head;
     if (node != nullptr) {
-        std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* inner = node->next;
+        _Container_proxy* inner = node->next;
         if (inner == nullptr) {
             char lockit[8];
             reinterpret_cast<void(*)(void*, int)>(imp_0_Lockit_std_QEAA_H_Z)(lockit, 3);
@@ -2712,7 +2712,7 @@ namespace ns_std_Deque_const_iterator_ctor_OurReader_uint64 {
 
 struct ContainerProxy;
 
-struct ContainerBase
+struct _Container_base12
 {
     ContainerProxy* proxy;
 };
@@ -2723,7 +2723,7 @@ struct CheckedIterator
     CheckedIterator* nextIter;
     void* ptr;
 
-    void Adopt(const ContainerBase* parent)
+    void Adopt(const _Container_base12* parent)
     {
         if (parent == 0) {
             std::_Lockit lock(_LOCK_DEBUG);
@@ -2733,7 +2733,7 @@ struct CheckedIterator
     }
 };
 
-CheckedIterator* std_Deque_const_iterator_ctor_OurReader_uint64(CheckedIterator* self, void* ptr, const ContainerBase* parent)
+CheckedIterator* std_Deque_const_iterator_ctor_OurReader_uint64(CheckedIterator* self, void* ptr, const _Container_base12* parent)
 {
     self->proxy = 0;
     self->nextIter = 0;
@@ -2750,18 +2750,18 @@ extern "C" {
     extern void* imp_1_Lockit_std_QEAA_XZ;
 }
 
-struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* next;
+struct _Container_proxy {
+    _Container_proxy* next;
 };
 
 struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* head;
+    _Container_proxy* head;
     uint64_t unk08;
     uint64_t unk10;
 };
 
 struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* first;
+    _Container_proxy* first;
     uint64_t unk08;
     uint64_t unk10;
 };
@@ -2771,9 +2771,9 @@ extern "C" std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* std_
     self->first = nullptr;
     self->unk08 = 0;
 
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* node = src->head;
+    _Container_proxy* node = src->head;
     if (node != nullptr) {
-        std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* inner = node->next;
+        _Container_proxy* inner = node->next;
         if (inner == nullptr) {
             char lockit[8];
             reinterpret_cast<void(*)(void*, int)>(imp_0_Lockit_std_QEAA_H_Z)(lockit, 3);
@@ -2794,7 +2794,7 @@ namespace ns_std_Deque_const_iterator_ctor_Reader_uint64 {
 
 struct ContainerProxy;
 
-struct ContainerBase
+struct _Container_base12
 {
     ContainerProxy* proxy;
 };
@@ -2805,7 +2805,7 @@ struct CheckedIterator
     CheckedIterator* nextIter;
     void* ptr;
 
-    void Adopt(const ContainerBase* parent)
+    void Adopt(const _Container_base12* parent)
     {
         if (parent == 0) {
             std::_Lockit lock(_LOCK_DEBUG);
@@ -2815,7 +2815,7 @@ struct CheckedIterator
     }
 };
 
-CheckedIterator* std_Deque_const_iterator_ctor_Reader_uint64(CheckedIterator* self, void* ptr, const ContainerBase* parent)
+CheckedIterator* std_Deque_const_iterator_ctor_Reader_uint64(CheckedIterator* self, void* ptr, const _Container_base12* parent)
 {
     self->proxy = 0;
     self->nextIter = 0;
@@ -2832,18 +2832,18 @@ extern "C" {
     extern void* imp_1_Lockit_std_QEAA_XZ;
 }
 
-struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* next;
+struct _Container_proxy {
+    _Container_proxy* next;
 };
 
 struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* head;
+    _Container_proxy* head;
     uint64_t unk08;
     uint64_t unk10;
 };
 
 struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* first;
+    _Container_proxy* first;
     uint64_t unk08;
     uint64_t unk10;
 };
@@ -2853,9 +2853,9 @@ extern "C" std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* std_
     self->first = nullptr;
     self->unk08 = 0;
 
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* node = src->head;
+    _Container_proxy* node = src->head;
     if (node != nullptr) {
-        std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* inner = node->next;
+        _Container_proxy* inner = node->next;
         if (inner == nullptr) {
             char lockit[8];
             reinterpret_cast<void(*)(void*, int)>(imp_0_Lockit_std_QEAA_H_Z)(lockit, 3);
@@ -2876,7 +2876,7 @@ namespace ns_std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_
 
 struct ContainerProxy;
 
-struct ContainerBase
+struct _Container_base12
 {
     ContainerProxy* proxy;
 };
@@ -2887,7 +2887,7 @@ struct CheckedIterator
     CheckedIterator* nextIter;
     void* ptr;
 
-    void Adopt(const ContainerBase* parent)
+    void Adopt(const _Container_base12* parent)
     {
         if (parent == 0) {
             std::_Lockit lock(_LOCK_DEBUG);
@@ -2897,7 +2897,7 @@ struct CheckedIterator
     }
 };
 
-CheckedIterator* std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_uint64(CheckedIterator* self, void* ptr, const ContainerBase* parent)
+CheckedIterator* std_Deque_iterator_std_Deque_val_std_Deque_simple_types_Json_Value_ctor_uint64(CheckedIterator* self, void* ptr, const _Container_base12* parent)
 {
     self->proxy = 0;
     self->nextIter = 0;
@@ -2970,18 +2970,18 @@ extern "C" {
     extern void* imp_1_Lockit_std_QEAA_XZ;
 }
 
-struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* next;
+struct _Container_proxy {
+    _Container_proxy* next;
 };
 
 struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Source {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* head;
+    _Container_proxy* head;
     uint64_t unk08;
     uint64_t unk10;
 };
 
 struct std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result {
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* first;
+    _Container_proxy* first;
     uint64_t unk08;
     uint64_t unk10;
 };
@@ -2991,9 +2991,9 @@ extern "C" std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Result* std_
     self->first = nullptr;
     self->unk08 = 0;
 
-    std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* node = src->head;
+    _Container_proxy* node = src->head;
     if (node != nullptr) {
-        std_Deque_const_iterator_ctor_Value_Deque_const_iterator_Node* inner = node->next;
+        _Container_proxy* inner = node->next;
         if (inner == nullptr) {
             char lockit[8];
             reinterpret_cast<void(*)(void*, int)>(imp_0_Lockit_std_QEAA_H_Z)(lockit, 3);
@@ -3014,7 +3014,7 @@ namespace ns_std_Deque_iterator_ctor_Reader_uint64 {
 
 struct ContainerProxy;
 
-struct ContainerBase
+struct _Container_base12
 {
     ContainerProxy* proxy;
 };
@@ -3025,7 +3025,7 @@ struct CheckedIterator
     CheckedIterator* nextIter;
     void* ptr;
 
-    void Adopt(const ContainerBase* parent)
+    void Adopt(const _Container_base12* parent)
     {
         if (parent == 0) {
             std::_Lockit lock(_LOCK_DEBUG);
@@ -3035,7 +3035,7 @@ struct CheckedIterator
     }
 };
 
-CheckedIterator* std_Deque_iterator_ctor_Reader_uint64(CheckedIterator* self, void* ptr, const ContainerBase* parent)
+CheckedIterator* std_Deque_iterator_ctor_Reader_uint64(CheckedIterator* self, void* ptr, const _Container_base12* parent)
 {
     self->proxy = 0;
     self->nextIter = 0;
@@ -4450,8 +4450,8 @@ struct SmallString {
     size_t capacity;
 };
 
-struct NamedRecord {
-    NamedRecord* Json_Reader_ErrorInfo_ctor(const NamedRecord& other);
+struct ErrorInfo {
+    ErrorInfo* Json_Reader_ErrorInfo_ctor(const ErrorInfo& other);
 
     uint64_t key0;
     uint64_t key1;
@@ -4461,7 +4461,7 @@ struct NamedRecord {
 };
 
 // Copy-constructs the record in place.
-NamedRecord* NamedRecord::Json_Reader_ErrorInfo_ctor(const NamedRecord& other) {
+ErrorInfo* ErrorInfo::Json_Reader_ErrorInfo_ctor(const ErrorInfo& other) {
     key0 = other.key0;
     key1 = other.key1;
     key2 = other.key2;
@@ -4494,15 +4494,15 @@ FastWriter::FastWriter() : yamlCompatiblityEnabled_(false), dropNullPlaceholders
 
 // @f4 0x141488c40
 namespace ns_Json_Features_ctor {
-struct Object
+struct Features
 {
-    Object* Json_Features_ctor();
+    Features* Json_Features_ctor();
 
     uint32_t value; // 0x00
 };
 
 // Constructor: sets the field at 0x0 to 1.
-Object* Object::Json_Features_ctor()
+Features* Features::Json_Features_ctor()
 {
     value = 1;
     return this;
@@ -4685,14 +4685,14 @@ struct StrRep {
     const char* c_str() const { return cap < 16 ? buf : ptr; }
 };
 
-struct Entry : StrRep {
+struct PathArgument : StrRep {
     uint32_t a;
     uint32_t b;
 };
 
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* self, const char* s, uint64_t n);
 
-Entry* Json_PathArgument_ctor(Entry* self, const StrRep* src)
+PathArgument* Json_PathArgument_ctor(PathArgument* self, const StrRep* src)
 {
     const char* s = src->c_str();
     self->cap = 15;
@@ -4914,7 +4914,7 @@ StructuredError::StructuredError(const StructuredError& from)
 
 // @f4 0x1414899c0
 namespace ns_Json_StyledWriter_ctor {
-struct Object
+struct StyledWriter
 {
 	void** pVtable;
 	volatile unsigned __int64 u8;
@@ -4934,7 +4934,7 @@ struct Object
 };
 extern void* Json_StyledWriter_vftable[];
 
-Object* Json_StyledWriter_ctor(Object* apThis)
+StyledWriter* Json_StyledWriter_ctor(StyledWriter* apThis)
 {
 	apThis->pVtable = Json_StyledWriter_vftable;
 	apThis->u8 = 0;
@@ -5025,7 +5025,7 @@ struct Str
 };
 
 // The object.  src: reasoned name
-struct Self
+struct Value
 {
     void* m_p0;          // 0x00
     unsigned int m_kind : 8;   // 0x08
@@ -5042,7 +5042,7 @@ extern "C" void* Json_duplicateAndPrefixStringValue(const char* a1, int a2);
 
 // Initializes the object from the string.
 // src: reasoned name
-Self* Json_Value_ctor_basic_string(Self* self, Str* value)
+Value* Json_Value_ctor_basic_string(Value* self, Str* value)
 {
     self->m_kind = 4;
     self->m_flag = 1;
@@ -5060,7 +5060,7 @@ Self* Json_Value_ctor_basic_string(Self* self, Str* value)
 // @f4 0x141489c30
 namespace ns_Json_Value_ctor_StaticString {
 // src: modding community (jsoncpp Json::Value: value union, type byte, allocated bit, comments, start, limit)
-struct LocalValue {
+struct Value {
     void* value;             // 00
     unsigned int type : 8;   // 08
     unsigned int allocated : 1;
@@ -5070,7 +5070,7 @@ struct LocalValue {
 };
 
 // src: modding community (Json::Value constructor taking a const char* string; type 4); returns the value. Name unknown.
-LocalValue* Json_Value_ctor_StaticString(LocalValue* json, void* const* source)
+Value* Json_Value_ctor_StaticString(Value* json, void* const* source)
 {
     json->type = 4;
     json->allocated = 0;
@@ -5085,7 +5085,7 @@ LocalValue* Json_Value_ctor_StaticString(LocalValue* json, void* const* source)
 // @f4 0x141489c60
 namespace ns_Json_Value_ctor_int {
 // src: modding community (jsoncpp Json::Value layout)
-struct LocalValue {
+struct Value {
     long long value;         // 00
     unsigned int type : 8;   // 08
     unsigned int allocated : 1;
@@ -5095,7 +5095,7 @@ struct LocalValue {
 };
 
 // src: modding community (Json::Value constructor taking an int; type 1, intValue); returns the value. Name unknown.
-LocalValue* Json_Value_ctor_int(LocalValue* json, int number)
+Value* Json_Value_ctor_int(Value* json, int number)
 {
     json->type = 1;
     json->allocated = 0;
@@ -5110,7 +5110,7 @@ LocalValue* Json_Value_ctor_int(LocalValue* json, int number)
 // @f4 0x141489c90
 namespace ns_Json_Value_ctor_uint {
 // src: modding community (jsoncpp Json::Value layout)
-struct LocalValue {
+struct Value {
     unsigned long long value;  // 00
     unsigned int type : 8;     // 08
     unsigned int allocated : 1;
@@ -5120,7 +5120,7 @@ struct LocalValue {
 };
 
 // src: modding community (Json::Value constructor taking an unsigned int; type 2, uintValue); returns the value. Name unknown.
-LocalValue* Json_Value_ctor_uint(LocalValue* json, unsigned int number)
+Value* Json_Value_ctor_uint(Value* json, unsigned int number)
 {
     json->type = 2;
     json->allocated = 0;
@@ -5135,7 +5135,7 @@ LocalValue* Json_Value_ctor_uint(LocalValue* json, unsigned int number)
 // @f4 0x141489cc0
 namespace ns_Json_Value_ctor_double {
 // src: modding community (jsoncpp Json::Value layout)
-struct LocalValue {
+struct Value {
     double value;              // 00
     unsigned int type : 8;     // 08
     unsigned int allocated : 1;
@@ -5145,7 +5145,7 @@ struct LocalValue {
 };
 
 // src: modding community (Json::Value constructor taking a double; type 3, realValue); returns the value. Name unknown.
-LocalValue* Json_Value_ctor_double(LocalValue* json, double number)
+Value* Json_Value_ctor_double(Value* json, double number)
 {
     json->type = 3;
     json->allocated = 0;
@@ -5220,7 +5220,7 @@ StringToken* StringToken::InitFromString(const char* str)
 // @f4 0x141489ea0
 namespace ns_Json_Value_ctor_bool {
 // src: reasoned layout from this initializer
-struct Record {
+struct Value {
     char kind;               // 00
     char pad01[7];
     unsigned int type : 8;   // 08
@@ -5231,7 +5231,7 @@ struct Record {
 };
 
 // src: reasoned; initializes the record (kind, type 5, flag clear, three null pointers) and returns it. Name unknown.
-Record* Json_Value_ctor_bool(Record* record, char kind)
+Value* Json_Value_ctor_bool(Value* record, char kind)
 {
     record->type = 5;
     record->flag = 0;
@@ -5261,14 +5261,14 @@ InlineString* Json_ValueConstIterator_ctor_Tree_iterator(InlineString* dest, con
 
 // @f4 0x141489ed0
 namespace ns_Json_ValueConstIterator_ctor_jsoncpp {
-struct Object
+struct ValueConstIterator
 {
 	volatile unsigned __int64 u0;
 	volatile unsigned char u8;
 };
 
 
-Object* Json_ValueConstIterator_ctor_jsoncpp(Object* apThis)
+ValueConstIterator* Json_ValueConstIterator_ctor_jsoncpp(ValueConstIterator* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 1;
@@ -5316,14 +5316,14 @@ extern "C" TargetStruct* Json_ValueIterator_ctor_ValueConstIterator(TargetStruct
 
 // @f4 0x141489f30
 namespace ns_Json_ValueIterator_ctor_jsoncpp_2 {
-struct Object
+struct ValueIterator
 {
 	volatile unsigned __int64 u0;
 	volatile unsigned char u8;
 };
 
 
-Object* Json_ValueIterator_ctor_jsoncpp_2(Object* apThis)
+ValueIterator* Json_ValueIterator_ctor_jsoncpp_2(ValueIterator* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 1;
@@ -5351,14 +5351,14 @@ Slot Json_ValueIteratorBase_ctor_Tree_iterator(void* const& value)
 
 // @f4 0x141489f50
 namespace ns_Json_ValueIteratorBase_ctor_jsoncpp {
-struct Object
+struct ValueIteratorBase
 {
 	volatile unsigned __int64 u0;
 	volatile unsigned char u8;
 };
 
 
-Object* Json_ValueIteratorBase_ctor_jsoncpp(Object* apThis)
+ValueIteratorBase* Json_ValueIteratorBase_ctor_jsoncpp(ValueIteratorBase* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 1;
@@ -5388,12 +5388,12 @@ namespace ns_std_Iterator_base12_ctor {
 extern "C" void* imp_0_Lockit_std_QEAA_H_Z;
 extern "C" void* imp_1_Lockit_std_QEAA_XZ;
 
-struct Cls {
+struct _Iterator_base12 {
     void* first;
     void* second;
 };
 
-extern "C" Cls* std_Iterator_base12_ctor(Cls* self, void** src)
+extern "C" _Iterator_base12* std_Iterator_base12_ctor(_Iterator_base12* self, void** src)
 {
     self->first = nullptr;
     self->second = nullptr;
@@ -5805,13 +5805,13 @@ namespace ns_Json_Value_CZString_dtor {
 extern "C" __declspec(dllimport) void free(void* memory);
 
 // src: reasoned layout: an owned buffer and its mode bits
-struct Buffer {
+struct CZString {
     void* data;           // 00
     unsigned int mode : 2;  // 08
 };
 
 // src: CRT import (free); frees the buffer when it is set and its low two mode bits say 1 (owned). Name unknown.
-void Json_Value_CZString_dtor(Buffer* buffer)
+void Json_Value_CZString_dtor(CZString* buffer)
 {
     if (buffer->data && buffer->mode == 1) {
         free(buffer->data);
@@ -5901,7 +5901,7 @@ namespace ns_Json_OurReader_ErrorInfo_dtor {
 void operator_delete_BGSAIWorldLocation(void* memory);  // operator delete
 
 // src: reasoned (std::string at +0x18 of the object)
-struct Object {
+struct ErrorInfo {
     char unk00[0x18];
     union {
         char buffer[16];
@@ -5912,7 +5912,7 @@ struct Object {
 };
 
 // src: reasoned (std::string _Tidy(true)); frees a heap buffer and leaves the string empty. Name unknown.
-void Json_OurReader_ErrorInfo_dtor(Object* object)
+void Json_OurReader_ErrorInfo_dtor(ErrorInfo* object)
 {
     if (object->reserve >= 16) {
         operator_delete_BGSAIWorldLocation(object->pointer);
@@ -6054,7 +6054,7 @@ struct SmallString {
 };
 
 // The object being torn down.  src: reasoned name
-struct LargeObject {
+struct OurReader {
     void* block00;        // +0x00
     char pad08[0x20];
     void* block28;        // +0x28
@@ -6071,11 +6071,11 @@ extern "C" void operator_delete_BGSAIWorldLocation(void* block);
 extern "C" void std_deque_Tidy(void* member);
 
 // Releases the nested object.  src: reasoned name
-extern "C" void std_deque_Json_Value_std_allocator_Json_Value_Tidy(LargeObject* self);
+extern "C" void std_deque_Json_Value_std_allocator_Json_Value_Tidy(OurReader* self);
 
 // Releases the strings, the +0x28 sub-object and the two blocks.
 // src: reasoned name
-void Json_OurReader_dtor(LargeObject* self)
+void Json_OurReader_dtor(OurReader* self)
 {
     if (self->second.capacity >= 0x10)
         operator_delete_BGSAIWorldLocation(*reinterpret_cast<void**>(self->second.buffer));
@@ -6105,7 +6105,7 @@ namespace ns_Json_PathArgument_dtor {
 void operator_delete_BGSAIWorldLocation(void* memory);  // operator delete
 
 // src: reasoned (std::string layout)
-struct String {
+struct PathArgument {
     union {
         char buffer[16];
         char* pointer;
@@ -6115,7 +6115,7 @@ struct String {
 };
 
 // src: reasoned (std::string _Tidy(true)); frees a heap buffer and leaves the string empty. Name unknown.
-void Json_PathArgument_dtor(String* text)
+void Json_PathArgument_dtor(PathArgument* text)
 {
     if (text->reserve >= 16) {
         operator_delete_BGSAIWorldLocation(text->pointer);
@@ -6178,7 +6178,7 @@ namespace ns_Json_OurReader_StructuredError_dtor {
 void operator_delete_BGSAIWorldLocation(void* memory);  // operator delete
 
 // src: reasoned (std::string at +0x10 of the object)
-struct Object {
+struct StructuredError {
     void* unk00;                 // 00
     void* unk08;                 // 08
     union {
@@ -6190,7 +6190,7 @@ struct Object {
 };
 
 // src: reasoned (std::string _Tidy(true)); frees a heap buffer and leaves the string empty. Name unknown.
-void Json_OurReader_StructuredError_dtor(Object* object)
+void Json_OurReader_StructuredError_dtor(StructuredError* object)
 {
     if (object->reserve >= 16) {
         operator_delete_BGSAIWorldLocation(object->pointer);
@@ -6205,7 +6205,7 @@ void Json_OurReader_StructuredError_dtor(Object* object)
 namespace ns_Json_Reader_StructuredError_dtor {
 // A 32-byte in-place string: a 16-byte buffer that doubles as the heap pointer,
 // the size at 0x20 and the capacity at 0x28.  src: reasoned name
-struct InlineString {
+struct StructuredError {
     uint8_t pad000[0x10];
     union {
         char buffer[0x10];  // 0x10
@@ -6219,7 +6219,7 @@ struct InlineString {
 extern "C" void operator_delete_BGSAIWorldLocation(void* block);
 
 // src: reasoned name
-void Json_Reader_StructuredError_dtor(InlineString* self)
+void Json_Reader_StructuredError_dtor(StructuredError* self)
 {
     if (self->capacity >= 0x10)
         operator_delete_BGSAIWorldLocation(self->heap);
@@ -6293,13 +6293,13 @@ namespace ns_Json_Value_dtor {
 extern "C" __declspec(dllimport) void free(void*);
 extern "C" __declspec(dllimport) void _wassert(const wchar_t* expression, const wchar_t* file, unsigned line);
 
-struct AllocationHeader
+struct CommentInfo
 {
     uint32_t size;
     uint32_t unk04;
 };
 
-struct Variant
+struct Value
 {
     void* data;
     union
@@ -6308,7 +6308,7 @@ struct Variant
         int8_t type;
     };
     uint32_t unk0c;
-    AllocationHeader* owned;
+    CommentInfo* owned;
 };
 
 extern const wchar_t str_false_2[];
@@ -6320,7 +6320,7 @@ extern "C" void operator_delete_BGSAIWorldLocation(void* block);
 void eh_vector_destructor_iterator(void* object, uint32_t alignment, uint32_t count, void (*callback)(void*));
 void operator_delete_array(void* block);
 
-void Json_Value_dtor(Variant* value)
+void Json_Value_dtor(Value* value)
 {
     switch (value->type)
     {
@@ -6359,7 +6359,7 @@ void Json_Value_dtor(Variant* value)
     if (value->owned)
     {
         uint32_t count = value->owned[-1].size;
-        AllocationHeader* block = value->owned - 1;
+        CommentInfo* block = value->owned - 1;
         eh_vector_destructor_iterator(value->owned, 8, count, Json_Value_CommentInfo_dtor);
         operator_delete_array(block);
     }
@@ -8345,8 +8345,8 @@ public:
 typedef std::basic_string<char, std::char_traits<char>, DefaultAlignedAllocator<char> > AlignedString;
 
 // A record holding a string after 0x18 bytes of plain data.
-struct NamedRecord {
-    NamedRecord* Json_OurReader_ErrorInfo_scalar_deleting_dtor(uint32_t flags);
+struct ErrorInfo {
+    ErrorInfo* Json_OurReader_ErrorInfo_scalar_deleting_dtor(uint32_t flags);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -8355,9 +8355,9 @@ struct NamedRecord {
 };
 
 // Destroys the record and, when bit 0 of `flags` is set, frees its memory; returns the record's address.
-NamedRecord* NamedRecord::Json_OurReader_ErrorInfo_scalar_deleting_dtor(uint32_t flags)
+ErrorInfo* ErrorInfo::Json_OurReader_ErrorInfo_scalar_deleting_dtor(uint32_t flags)
 {
-    this->~NamedRecord();
+    this->~ErrorInfo();
     if (flags & 1) {
         FreeDefaultAlignedAllocation(this);
     }
@@ -8440,13 +8440,13 @@ extern "C" void Json_OurReader_dtor(void* self);
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 extern "C" void* Json_CharReader_vftable;
 
-struct Json_CharReader {
+struct OurCharReader {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-extern "C" Json_CharReader* Json_OurCharReader_scalar_deleting_dtor(Json_CharReader* self, uint32_t flags)
+extern "C" OurCharReader* Json_OurCharReader_scalar_deleting_dtor(OurCharReader* self, uint32_t flags)
 {
     Json_OurReader_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
     self->vtable = &Json_CharReader_vftable;
@@ -8462,7 +8462,7 @@ namespace ns_Json_PathArgument_scalar_deleting_dtor {
 void FreeDefaultAlignedAllocation(void* memory);
 
 // Narrow string with a 16-byte small buffer (std::string layout).
-struct SmallString
+struct PathArgument
 {
     union
     {
@@ -8472,7 +8472,7 @@ struct SmallString
     size_t size;      // 0x10
     size_t capacity;  // 0x18
 
-    ~SmallString()
+    ~PathArgument()
     {
         if (capacity >= 16)
             FreeDefaultAlignedAllocation(pointer);
@@ -8481,13 +8481,13 @@ struct SmallString
         buffer[0] = 0;
     }
 
-    SmallString* Json_PathArgument_scalar_deleting_dtor(uint32_t flags);
+    PathArgument* Json_PathArgument_scalar_deleting_dtor(uint32_t flags);
 };
 
 // Deleting destructor: releases the heap buffer, then frees the string when asked to.
-SmallString* SmallString::Json_PathArgument_scalar_deleting_dtor(uint32_t flags)
+PathArgument* PathArgument::Json_PathArgument_scalar_deleting_dtor(uint32_t flags)
 {
-    this->~SmallString();
+    this->~PathArgument();
     if (flags & 1)
         FreeDefaultAlignedAllocation(this);
     return this;
@@ -8556,7 +8556,7 @@ void* DeleteJsonStreamWriter(void* object, uint32_t flags) {
 namespace ns_Json_OurReader_StructuredError_scalar_deleting_dtor {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct Cls {
+struct StructuredError {
     uint8_t unk00[0x10];
     char buf10;
     uint8_t unk11[0xf];
@@ -8564,7 +8564,7 @@ struct Cls {
     uint64_t cap28;
 };
 
-extern "C" Cls* Json_OurReader_StructuredError_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" StructuredError* Json_OurReader_StructuredError_scalar_deleting_dtor(StructuredError* self, uint32_t flags)
 {
     if (self->cap28 >= 0x10) {
         operator_delete_BGSAIWorldLocation(*reinterpret_cast<void**>(&self->buf10));
@@ -8583,7 +8583,7 @@ extern "C" Cls* Json_OurReader_StructuredError_scalar_deleting_dtor(Cls* self, u
 namespace ns_Json_Reader_StructuredError_scalar_deleting_dtor {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct Cls {
+struct StructuredError {
     uint8_t unk00[0x10];
     char buf10;
     uint8_t unk11[0xf];
@@ -8591,7 +8591,7 @@ struct Cls {
     uint64_t cap28;
 };
 
-extern "C" Cls* Json_Reader_StructuredError_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" StructuredError* Json_Reader_StructuredError_scalar_deleting_dtor(StructuredError* self, uint32_t flags)
 {
     if (self->cap28 >= 0x10) {
         operator_delete_BGSAIWorldLocation(*reinterpret_cast<void**>(&self->buf10));
@@ -8842,7 +8842,7 @@ struct GameString {
     size_t reserved;
 };
 
-struct NamedSetting {
+struct StructuredError {
     uint64_t unk00;
     uint64_t unk08;
     GameString name;
@@ -8852,9 +8852,9 @@ struct SettingAllocator {
 };
 
 // Destroys the settings in [first, last).
-void std_vector_Destroy_OurReader(SettingAllocator* allocator, NamedSetting* first, NamedSetting* last) {
+void std_vector_Destroy_OurReader(SettingAllocator* allocator, StructuredError* first, StructuredError* last) {
     for (; first != last; ++first) {
-        first->~NamedSetting();
+        first->~StructuredError();
     }
 }
 }   // namespace ns_std_vector_Destroy_OurReader
@@ -8921,7 +8921,7 @@ void std_vector_Destroy_basic_string(uint64_t self, uint64_t _First, uint64_t _L
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Destroy {
 void FreeDefaultAlignedAllocation(void* p);
 
-struct StrEntry
+struct PathArgument
 {
     union { char buf[16]; char* ptr; };
     uint64_t size;      // 0x10
@@ -8929,7 +8929,7 @@ struct StrEntry
     uint64_t extra;     // 0x20
 };
 
-void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Destroy(void* self, StrEntry* first, StrEntry* last)
+void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Destroy(void* self, PathArgument* first, PathArgument* last)
 {
     for (; first != last; ++first)
     {
@@ -9077,7 +9077,7 @@ size_t std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Grow_to(cons
 
 // @f4 0x14148de90
 namespace ns_std_Tree_Lbound_Tmap_traits {
-struct StringKey
+struct CZString
 {
     const char* data;       // 0x00
     uint32_t lengthAndFlags;    // 0x08
@@ -9091,7 +9091,7 @@ struct TreeNode
     char color;                     // 0x18
     char isNil;                     // 0x19
     char pad1a[6];
-    StringKey key;        // 0x20
+    CZString key;        // 0x20
 };
 
 struct Tree
@@ -9105,7 +9105,7 @@ static const T& Min(const T& a, const T& b)
     return b < a ? b : a;
 }
 
-static bool Less(const StringKey* lhs, const StringKey* rhs)
+static bool Less(const CZString* lhs, const CZString* rhs)
 {
     if (!lhs->data)
         return lhs->lengthAndFlags < rhs->lengthAndFlags;
@@ -9119,7 +9119,7 @@ static bool Less(const StringKey* lhs, const StringKey* rhs)
     return a < b;
 }
 
-TreeNode* std_Tree_Lbound_Tmap_traits(Tree* tree, const StringKey* key)
+TreeNode* std_Tree_Lbound_Tmap_traits(Tree* tree, const CZString* key)
 {
     TreeNode* result = tree->head;
     TreeNode* node = result->parent;
@@ -9718,7 +9718,7 @@ namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Tidy_j
 
 void FreeDefaultAlignedAllocation(void* ptr);
 
-struct StringElement {
+struct PathArgument {
     union {
         void* data;
         char inlineBuffer[8];
@@ -9730,18 +9730,18 @@ struct StringElement {
 };
 
 struct StringArray {
-    StringElement* first;
-    StringElement* last;
+    PathArgument* first;
+    PathArgument* last;
     void* unk10;
 };
 
 void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Tidy_jsoncpp_2(StringArray* array)
 {
-    StringElement* item = array->first;
+    PathArgument* item = array->first;
     if (!item)
         return;
 
-    StringElement* const end = array->last;
+    PathArgument* const end = array->last;
     for (; item != end; ++item) {
         if (item->capacity >= 0x10)
             FreeDefaultAlignedAllocation(item->data);
@@ -9843,12 +9843,12 @@ void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Xlen_jsoncpp_2
 
 // @f4 0x14148f6b0
 namespace ns_Json_Reader_addErrorAndRecover {
-struct Entry {
+struct Token {
     uint32_t id;
     uint8_t rest[0x1c];
 };
 
-struct Queue {
+struct Reader {
     uint8_t pad0[0x28];
     uint8_t list[0x20];     // 0x28
     int32_t cursor;         // 0x48
@@ -9856,15 +9856,15 @@ struct Queue {
     bool Json_Reader_addErrorAndRecover(void* a, void* b, uint32_t target);
 };
 
-void Json_Reader_addError(Queue* q, void* a, void* b, int zero);
-bool Json_Reader_readToken(Queue* q, Entry* out);
+void Json_Reader_addError(Reader* q, void* a, void* b, int zero);
+bool Json_Reader_readToken(Reader* q, Token* out);
 void std_deque_resize_Reader(void* list, int64_t index);
 
-bool Queue::Json_Reader_addErrorAndRecover(void* a, void* b, uint32_t target)
+bool Reader::Json_Reader_addErrorAndRecover(void* a, void* b, uint32_t target)
 {
     Json_Reader_addError(this, a, b, 0);
     int64_t index = cursor;
-    Entry value;
+    Token value;
     do {
         if (!Json_Reader_readToken(this, &value))
             std_deque_resize_Reader(list, index);
@@ -10028,19 +10028,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 48-byte element
-struct Element {
+struct StructuredError {
     char data[48];
 };
 
 // src: reasoned (std::_Allocate<T> for a 48-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Wrap_alloc_std_allocator_Json_OurReader_StructuredError_allocate(void* allocator, unsigned long long count)
+StructuredError* std_Wrap_alloc_std_allocator_Json_OurReader_StructuredError_allocate(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(StructuredError) < count || (p = operator_new(count * sizeof(StructuredError))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<StructuredError*>(p);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_OurReader_StructuredError_allocate
 
@@ -10053,19 +10053,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 48-byte element
-struct Element {
+struct StructuredError {
     char data[48];
 };
 
 // src: reasoned (std::_Allocate<T> for a 48-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Wrap_alloc_std_allocator_Json_Reader_StructuredError_allocate(void* allocator, unsigned long long count)
+StructuredError* std_Wrap_alloc_std_allocator_Json_Reader_StructuredError_allocate(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(StructuredError) < count || (p = operator_new(count * sizeof(StructuredError))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<StructuredError*>(p);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_StructuredError_allocate
 
@@ -10078,19 +10078,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 16-byte element
-struct Element {
+struct _Container_proxy {
     char data[16];
 };
 
 // src: reasoned (std::_Allocate<T> for a 16-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Wrap_alloc_std_allocator_std_Container_proxy_allocate(void* allocator, unsigned long long count)
+_Container_proxy* std_Wrap_alloc_std_allocator_std_Container_proxy_allocate(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(_Container_proxy) < count || (p = operator_new(count * sizeof(_Container_proxy))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<_Container_proxy*>(p);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_std_Container_proxy_allocate
 
@@ -10128,19 +10128,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 64-byte element
-struct Element {
+struct ErrorInfo {
     char data[64];
 };
 
 // src: reasoned (std::_Allocate<T> for a 64-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Wrap_alloc_std_allocator_Json_OurReader_ErrorInfo_allocate_jsoncpp_2(void* allocator, unsigned long long count)
+ErrorInfo* std_Wrap_alloc_std_allocator_Json_OurReader_ErrorInfo_allocate_jsoncpp_2(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(ErrorInfo) < count || (p = operator_new(count * sizeof(ErrorInfo))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<ErrorInfo*>(p);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_OurReader_ErrorInfo_allocate_jsoncpp_2
 
@@ -10153,19 +10153,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 64-byte element
-struct Element {
+struct ErrorInfo {
     char data[64];
 };
 
 // src: reasoned (std::_Allocate<T> for a 64-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_allocate_jsoncpp_2(void* allocator, unsigned long long count)
+ErrorInfo* std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_allocate_jsoncpp_2(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(ErrorInfo) < count || (p = operator_new(count * sizeof(ErrorInfo))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<ErrorInfo*>(p);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_allocate_jsoncpp_2
 
@@ -10178,19 +10178,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 40-byte element
-struct Element {
+struct PathArgument {
     char data[40];
 };
 
 // src: reasoned (std::_Allocate<T> for a 40-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_Wrap_alloc_std_allocator_Json_PathArgument_allocate_jsoncpp_2(void* allocator, unsigned long long count)
+PathArgument* std_Wrap_alloc_std_allocator_Json_PathArgument_allocate_jsoncpp_2(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(PathArgument) < count || (p = operator_new(count * sizeof(PathArgument))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<PathArgument*>(p);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_PathArgument_allocate_jsoncpp_2
 
@@ -10355,19 +10355,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 48-byte element
-struct Element {
+struct StructuredError {
     char data[48];
 };
 
 // src: reasoned (std::_Allocate<T> for a 48-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_allocator_Json_OurReader_StructuredError_allocate(void* allocator, unsigned long long count)
+StructuredError* std_allocator_Json_OurReader_StructuredError_allocate(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(StructuredError) < count || (p = operator_new(count * sizeof(StructuredError))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<StructuredError*>(p);
 }
 }   // namespace ns_std_allocator_Json_OurReader_StructuredError_allocate
 
@@ -10380,19 +10380,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 48-byte element
-struct Element {
+struct StructuredError {
     char data[48];
 };
 
 // src: reasoned (std::_Allocate<T> for a 48-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_allocator_Json_Reader_StructuredError_allocate(void* allocator, unsigned long long count)
+StructuredError* std_allocator_Json_Reader_StructuredError_allocate(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(StructuredError) < count || (p = operator_new(count * sizeof(StructuredError))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<StructuredError*>(p);
 }
 }   // namespace ns_std_allocator_Json_Reader_StructuredError_allocate
 
@@ -10405,19 +10405,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 16-byte element
-struct Element {
+struct _Container_proxy {
     char data[16];
 };
 
 // src: reasoned (std::_Allocate<T> for a 16-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_allocator_std_Container_proxy_allocate(void* allocator, unsigned long long count)
+_Container_proxy* std_allocator_std_Container_proxy_allocate(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(_Container_proxy) < count || (p = operator_new(count * sizeof(_Container_proxy))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<_Container_proxy*>(p);
 }
 }   // namespace ns_std_allocator_std_Container_proxy_allocate
 
@@ -10455,19 +10455,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 64-byte element
-struct Element {
+struct ErrorInfo {
     char data[64];
 };
 
 // src: reasoned (std::_Allocate<T> for a 64-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_allocator_Json_OurReader_ErrorInfo_allocate_jsoncpp_2(void* allocator, unsigned long long count)
+ErrorInfo* std_allocator_Json_OurReader_ErrorInfo_allocate_jsoncpp_2(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(ErrorInfo) < count || (p = operator_new(count * sizeof(ErrorInfo))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<ErrorInfo*>(p);
 }
 }   // namespace ns_std_allocator_Json_OurReader_ErrorInfo_allocate_jsoncpp_2
 
@@ -10480,19 +10480,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 64-byte element
-struct Element {
+struct ErrorInfo {
     char data[64];
 };
 
 // src: reasoned (std::_Allocate<T> for a 64-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_allocator_Json_Reader_ErrorInfo_allocate_jsoncpp_2(void* allocator, unsigned long long count)
+ErrorInfo* std_allocator_Json_Reader_ErrorInfo_allocate_jsoncpp_2(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(ErrorInfo) < count || (p = operator_new(count * sizeof(ErrorInfo))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<ErrorInfo*>(p);
 }
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_allocate_jsoncpp_2
 
@@ -10505,19 +10505,19 @@ __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
 
 // src: reasoned; a 40-byte element
-struct Element {
+struct PathArgument {
     char data[40];
 };
 
 // src: reasoned (std::_Allocate<T> for a 40-byte element: null for zero, bad_alloc on overflow or failure). Name unknown.
-Element* std_allocator_Json_PathArgument_allocate_jsoncpp_2(void* allocator, unsigned long long count)
+PathArgument* std_allocator_Json_PathArgument_allocate_jsoncpp_2(void* allocator, unsigned long long count)
 {
     void* p = 0;
     if (count == 0) {
-    } else if (((unsigned long long)-1) / sizeof(Element) < count || (p = operator_new(count * sizeof(Element))) == 0) {
+    } else if (((unsigned long long)-1) / sizeof(PathArgument) < count || (p = operator_new(count * sizeof(PathArgument))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Element*>(p);
+    return static_cast<PathArgument*>(p);
 }
 }   // namespace ns_std_allocator_Json_PathArgument_allocate_jsoncpp_2
 
@@ -11549,15 +11549,15 @@ long long std_vector_Json_PathArgument_std_allocator_Json_PathArgument_capacity_
 
 // @f4 0x1414915b0
 namespace ns_std_vector_capacity_OurReader {
-struct Element {
+struct StructuredError {
     void* unk[6];
 };
 
 // src: reasoned (std::vector layout: first, last, end of storage) of 48-byte elements
 struct Vector {
-    Element* first;  // 00
-    Element* last;   // 08
-    Element* end;    // 10
+    StructuredError* first;  // 00
+    StructuredError* last;   // 08
+    StructuredError* end;    // 10
 };
 
 // src: reasoned; the capacity in elements (end of storage minus first). Name unknown.
@@ -11569,15 +11569,15 @@ long long std_vector_capacity_OurReader(const Vector* v)
 
 // @f4 0x1414915e0
 namespace ns_std_vector_capacity_Reader {
-struct Element {
+struct StructuredError {
     void* unk[6];
 };
 
 // src: reasoned (std::vector layout: first, last, end of storage) of 48-byte elements
 struct Vector {
-    Element* first;  // 00
-    Element* last;   // 08
-    Element* end;    // 10
+    StructuredError* first;  // 00
+    StructuredError* last;   // 08
+    StructuredError* end;    // 10
 };
 
 // src: reasoned; the capacity in elements (end of storage minus first), a second instantiation. Name unknown.
@@ -11610,15 +11610,15 @@ long long std_vector_capacity_basic_string(const Vector* v)
 
 // @f4 0x141491620
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_capacity_jsoncpp_2 {
-struct Element {
+struct PathArgument {
     void* unk[5];
 };
 
 // src: reasoned (std::vector layout: first, last, end of storage) of 40-byte elements
 struct Vector {
-    Element* first;  // 00
-    Element* last;   // 08
-    Element* end;    // 10
+    PathArgument* first;  // 00
+    PathArgument* last;   // 08
+    PathArgument* end;    // 10
 };
 
 // src: reasoned; the capacity in elements (end of storage minus first). Name unknown.

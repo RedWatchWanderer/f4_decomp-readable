@@ -24,9 +24,9 @@
 
 // @f4 0x1418a99e0
 namespace ns_hkbBehaviorReferenceGenerator_ctor {
-struct Object;
+struct hkbBehaviorReferenceGenerator;
 
-struct Object
+struct hkbBehaviorReferenceGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
@@ -43,7 +43,7 @@ void hkStringPtr_ctor(void*);
 void hkbGeneratorPartitionInfo_ctor(void*);
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbBehaviorReferenceGenerator_ctor(Object* apArg1)
+void* hkbBehaviorReferenceGenerator_ctor(hkbBehaviorReferenceGenerator* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 2);
     apArg1->m0 = hkbGenerator_vftable;
@@ -112,9 +112,9 @@ hkbBehaviorReferenceGenerator::hkbBehaviorReferenceGenerator(const hkbBehaviorRe
 
 // @f4 0x1418a9af0
 namespace ns_hkbBehaviorReferenceGenerator_dtor {
-struct Object;
+struct hkbBehaviorReferenceGenerator;
 
-struct Object
+struct hkbBehaviorReferenceGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
@@ -148,7 +148,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbBehaviorReferenceGenerator_dtor(Object* apArg1)
+void hkbBehaviorReferenceGenerator_dtor(hkbBehaviorReferenceGenerator* apArg1)
 {
     apArg1->m0 = hkbBehaviorReferenceGenerator_vftable;
     if (apArg1->m90 != 0 && apArg1->m30 == 0)
@@ -370,30 +370,30 @@ bool Obj::hkbBehaviorReferenceGenerator_canRecycleOutput()
 
 // @f4 0x1418a9d30
 namespace ns_hkbBehaviorReferenceGenerator_updateSync {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbContext;
+struct hkbCharacter;
+struct hkbBehaviorReferenceGenerator;
 struct Object4;
 struct Object5;
 struct Object6;
-struct Object7;
+struct hkbGeneratorSyncInfo;
 
-struct Object
+struct hkbContext
 {
-    Object2* m0; // +0x0
-    void* m8; // +0x8
+    hkbCharacter* m_character; // +0x0
+    void* m_rootBehavior; // +0x8
 };
 
-struct Object2
+struct hkbCharacter
 {
     uint8_t pad0[0x80];
-    void* m80; // +0x80
+    void* m_behaviorGraph; // +0x80
 };
 
-struct Object3
+struct hkbBehaviorReferenceGenerator
 {
     uint8_t pad0[0x78];
-    Object7* m78; // +0x78
+    hkbGeneratorSyncInfo* m78; // +0x78
     uint8_t pad80[0x10];
     void* m90; // +0x90
 };
@@ -416,10 +416,10 @@ struct Object6
     virtual void* vf1(int);
 };
 
-struct Object7
+struct hkbGeneratorSyncInfo
 {
     uint8_t pad0[0x8e];
-    unsigned char m8e; // +0x8e
+    unsigned char m_isMirrored; // +0x8e
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -428,12 +428,12 @@ Object4* hkbBehaviorGraph_getNodeClone(void*, void*);
 void* hkbGeneratorSyncInfo_ctor(void*);
 extern "C" __declspec(dllimport) Object5* __stdcall TlsGetValue(int);
 
-void hkbBehaviorReferenceGenerator_updateSync(Object3* apArg1, Object* apArg2)
+void hkbBehaviorReferenceGenerator_updateSync(hkbBehaviorReferenceGenerator* apArg1, hkbContext* apArg2)
 {
-    void* value = apArg2->m8;
-    if (apArg2->m8 == 0)
+    void* value = apArg2->m_rootBehavior;
+    if (apArg2->m_rootBehavior == 0)
     {
-        value = apArg2->m0->m80;
+        value = apArg2->m_character->m_behaviorGraph;
     }
     Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m90));
     void* value8 = result->m78;
@@ -448,12 +448,12 @@ void hkbBehaviorReferenceGenerator_updateSync(Object3* apArg1, Object* apArg2)
             void* result4 = hkbGeneratorSyncInfo_ctor(result3);
             value7 = result4;
         }
-        apArg1->m78 = (Object7*)value7;
+        apArg1->m78 = (hkbGeneratorSyncInfo*)value7;
         value8 = value3;
     }
-    Object7* value9 = apArg1->m78;
+    hkbGeneratorSyncInfo* value9 = apArg1->m78;
     hkString_memCpy(apArg1->m78, value8, 0xa8);
-    value9->m8e = 0;
+    value9->m_isMirrored = 0;
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_updateSync
 

@@ -10,32 +10,32 @@
 
 // @f4 0x140c783d0
 namespace ns_NonActorMagicTarget_GetTargetStatsObject {
-struct UnkObject {
+struct NonActorMagicTarget {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
     void* unk18;
 };
 
-void* NonActorMagicTarget_GetTargetStatsObject(UnkObject* self) {
+void* NonActorMagicTarget_GetTargetStatsObject(NonActorMagicTarget* self) {
     return self->unk18;
 }
 }   // namespace ns_NonActorMagicTarget_GetTargetStatsObject
 
 // @f4 0x140c783e0
 namespace ns_NonActorMagicTarget_SetTargetStatsObject {
-struct UnkObject {
+struct NonActorMagicTarget {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pPostUpdateDispelList;
     uint64_t unk28;
-    void* unk30;
+    void* pTargetObject;
 };
 
-void NonActorMagicTarget_SetTargetStatsObject(UnkObject* self, void* value) {
-    self->unk30 = value;
+void NonActorMagicTarget_SetTargetStatsObject(NonActorMagicTarget* self, void* value) {
+    self->pTargetObject = value;
 }
 }   // namespace ns_NonActorMagicTarget_SetTargetStatsObject
 
@@ -64,15 +64,15 @@ bool NonActorMagicTarget_CanAddActiveEffect(const NonActorMagicTarget*)
 
 // @f4 0x140c78440
 namespace ns_NonActorMagicTarget_GetActiveEffectList {
-struct UnkObject {
+struct NonActorMagicTarget {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pNext;
     uint64_t unk10;
     uint64_t unk18;
     uint8_t unk20;
 };
 
-void* NonActorMagicTarget_GetActiveEffectList(UnkObject* self) {
+void* NonActorMagicTarget_GetActiveEffectList(NonActorMagicTarget* self) {
     return &self->unk20;
 }
 }   // namespace ns_NonActorMagicTarget_GetActiveEffectList
@@ -207,14 +207,14 @@ void ActiveEffectList_dtor(void* apArg1)
 
 // @f4 0x140c78700
 namespace ns_NonActorMagicTarget_dtor {
-struct Object;
+struct NonActorMagicTarget;
 
 struct Member18_Object
 {
 	char data[0x20];
 };
 
-struct Object
+struct NonActorMagicTarget
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -227,7 +227,7 @@ void ActiveEffectList_Revert(void*, unsigned int);
 void BSTArray_dtor_ActiveEffect(void*);
 void MagicTarget_dtor(void*);
 
-void NonActorMagicTarget_dtor(Object* apThis)
+void NonActorMagicTarget_dtor(NonActorMagicTarget* apThis)
 {
 	ActiveEffectList_Revert(&apThis->k38, 0);
 	BSTArray_dtor_ActiveEffect(&apThis->k38);
@@ -261,10 +261,10 @@ public:
 
 void ActiveEffectList_Revert(void* member, int flag) throw();
 
-struct Holder
+struct ActiveEffectList
 {
-    ~Holder() throw() { ActiveEffectList_Revert(this, 0); }
-    MemberB_BSTArray_dtor_ActiveEffect inner;
+    ~ActiveEffectList() throw() { ActiveEffectList_Revert(this, 0); }
+    MemberB_BSTArray_dtor_ActiveEffect DataA;
 };
 
 // src: RTTI (vtable ??_7BSExtraData@@6B@)
@@ -291,7 +291,7 @@ public:
     void* NonActorMagicTarget_scalar_deleting_dtor(uint32_t flags);
 
     MemberA_MagicTarget_dtor a;    // 0x18
-    Holder b;    // 0x38
+    ActiveEffectList b;    // 0x38
 };
 
 void* NonActorMagicTarget::NonActorMagicTarget_scalar_deleting_dtor(uint32_t flags)

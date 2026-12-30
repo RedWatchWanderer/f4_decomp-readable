@@ -20,7 +20,7 @@ extern unsigned hkMemoryRouter_s_memoryRouter;extern void* (__stdcall* imp_TlsGe
 struct Transform {__m128 translation,rotation,scale;};
 struct Skeleton:Ref {unsigned long long unk10,unk18,unk20,unk28;int boneCount;unsigned unk34;unsigned long long unk38,unk40,unk48,unk50,unk58;int floatCount;};
 struct Setup{unsigned long long unk00,unk08,unk10,unk18;RefPtr skeleton;RefPtr GetSkeleton(){return skeleton;}};
-struct Character{unsigned long long unk00;unsigned long long unk08;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70; Setup* setup;};struct hkbContext{Character* character;};
+struct hkbCharacter{unsigned long long unk00;unsigned long long unk08;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70; Setup* setup;};struct hkbContext{hkbCharacter* character;};
 struct Tracks{unsigned unk00;int type;unsigned long long unk08,unk10,unk18,unk20,unk28;short unk30,count,offset,unk36;unsigned unk38;unsigned char flags;unsigned char unk3d,unk3e,unk3f;unsigned long long unk40,unk48;unsigned unk50;short modelOffset,unk56;float weight;
  int size()const{return type>2&&!(flags&0x10)?count:0;}
  bool valid()const{return type>2&&!(flags&0x10);}

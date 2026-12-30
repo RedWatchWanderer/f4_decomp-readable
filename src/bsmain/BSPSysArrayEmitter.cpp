@@ -41,9 +41,9 @@ void PArrayPoint_CopyMembers(void)
 
 // @f4 0x141cc1640
 namespace ns_PArrayPoint_CreateObject {
-struct Object;
+struct NiObject;
 
-struct Object
+struct NiObject
 {
     void* m0; // +0x0
 };
@@ -55,22 +55,22 @@ extern unsigned char PArrayPoint_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned char PArrayPoint_TagS[];
-Object* MemoryManager_Allocate(void*, int, int, int);
+NiObject* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_ctor_char(void*, void*);
-void* NiExtraData_ctor_BSFixedString(Object*, void*);
-void* NiExtraData_SetName(Object*, void*);
+void* NiExtraData_ctor_BSFixedString(NiObject*, void*);
+void* NiExtraData_SetName(NiObject*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-Object* PArrayPoint_CreateObject()
+NiObject* PArrayPoint_CreateObject()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object* result2 = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
-    Object* value5;
+    NiObject* result2 = (NiObject*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
+    NiObject* value5;
     if (result2 != 0)
     {
         NiExtraData_ctor_BSFixedString(result2, PArrayPoint_TagS);
@@ -326,23 +326,23 @@ NiObject* BSPSysArrayEmitter::CreateObject()
 
 // @f4 0x141cc1a40
 namespace ns_BSPSysArrayEmitter_SetEmitterObj {
-struct Record
+struct BSPSysArrayEmitter
 {
     unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68;
-    void* object;
+    void* m_pkEmitterObj;
 };
-extern void BSPSysArrayEmitter_SetupArray(Record* record);
+extern void BSPSysArrayEmitter_SetupArray(BSPSysArrayEmitter* record);
 
-void BSPSysArrayEmitter_SetEmitterObj(Record* record, void* object)
+void BSPSysArrayEmitter_SetEmitterObj(BSPSysArrayEmitter* record, void* object)
 {
-    record->object = object;
+    record->m_pkEmitterObj = object;
     BSPSysArrayEmitter_SetupArray(record);
 }
 }   // namespace ns_BSPSysArrayEmitter_SetEmitterObj
 
 // @f4 0x141cc1c20
 namespace ns_BSPSysArrayEmitter_SetupArray {
-struct Item
+struct NiAVObject
 {
     uint64_t unk00;
 };
@@ -358,7 +358,7 @@ struct Ref
 struct Node
 {
     char unk00[0x128];
-    Item** items;
+    NiAVObject** items;
     char unk130[2];
     uint16_t count;
 };
@@ -372,35 +372,35 @@ struct Source
     virtual Node* GetCollection() = 0;
 };
 
-struct Context
+struct NiUpdateData
 {
-    float unk00;
+    float fTime;
     char unk04[4];
-    uint64_t unk08;
+    uint64_t pCamera;
     uint64_t unk10;
-    uint32_t unk18;
+    uint32_t FadeNodeDepth;
 };
 
-struct Owner
+struct BSPSysArrayEmitter
 {
     char unk00[0x70];
-    Source* source;
+    Source* m_pkEmitterObj;
     char unk78[0x10];
     Ref** refs;
     char unk90[2];
-    uint16_t count;
-    uint16_t unk94;
+    uint16_t aObjects_m_usSize;
+    uint16_t aObjects_m_usESize;
 };
 
-extern "C" void NiAVObject_Update(Node* node, Context* context);
-extern "C" Node* BSPSysArrayEmitter_Add(Owner* owner, Item* item);
-extern "C" void BSPSysArrayEmitter_SetObjectPointers(Owner* owner, Item* item);
+extern "C" void NiAVObject_Update(Node* node, NiUpdateData* context);
+extern "C" Node* BSPSysArrayEmitter_Add(BSPSysArrayEmitter* owner, NiAVObject* item);
+extern "C" void BSPSysArrayEmitter_SetObjectPointers(BSPSysArrayEmitter* owner, NiAVObject* item);
 
 // src: PC_PDB_2019 0x141cc1c20
-void BSPSysArrayEmitter_SetupArray(Owner* owner)
+void BSPSysArrayEmitter_SetupArray(BSPSysArrayEmitter* owner)
 {
     uint16_t i = 0;
-    while (i < owner->count) {
+    while (i < owner->aObjects_m_usSize) {
         Ref* ref = owner->refs[i];
         if (ref != 0) {
             owner->refs[i] = 0;
@@ -410,10 +410,10 @@ void BSPSysArrayEmitter_SetupArray(Owner* owner)
         }
         ++i;
     }
-    (&owner->count)[0] = 0;
-    owner->unk94 = 0;
+    (&owner->aObjects_m_usSize)[0] = 0;
+    owner->aObjects_m_usESize = 0;
 
-    Source* source = owner->source;
+    Source* source = owner->m_pkEmitterObj;
     if (source == 0)
         return;
 
@@ -421,17 +421,17 @@ void BSPSysArrayEmitter_SetupArray(Owner* owner)
     if (node == 0)
         return;
 
-    Context context;
-    context.unk00 = 0.0f;
-    context.unk08 = 0;
+    NiUpdateData context;
+    context.fTime = 0.0f;
+    context.pCamera = 0;
     context.unk10 = 0;
-    context.unk18 = 0;
+    context.FadeNodeDepth = 0;
     NiAVObject_Update(node, &context);
 
     unsigned int outer = node->count;
     while (outer != 0) {
         --outer;
-        Item* item = node->items[outer];
+        NiAVObject* item = node->items[outer];
         Node* child = BSPSysArrayEmitter_Add(owner, item);
         if (child != 0) {
             unsigned int inner = child->count;
@@ -597,7 +597,7 @@ void BSPSysArrayEmitter_ClearAll(ItemArray* array)
 
 // @f4 0x141cc1eb0
 namespace ns_BSPSysArrayEmitter_ctor {
-struct Object
+struct BSPSysArrayEmitter
 {
 	void** pVtable;
 	char pad08[0x70];
@@ -608,11 +608,11 @@ struct Object
 	volatile unsigned int u90;
 	volatile unsigned int u94;
 };
-void NiPSysVolumeEmitter_ctor(Object* apThis);
+void NiPSysVolumeEmitter_ctor(BSPSysArrayEmitter* apThis);
 extern void* BSPSysArrayEmitter_vftable[];
 extern void* NiTPrimitiveArray_NiPointer_NiAVObject_vftable[];
 
-Object* BSPSysArrayEmitter_ctor(Object* apThis)
+BSPSysArrayEmitter* BSPSysArrayEmitter_ctor(BSPSysArrayEmitter* apThis)
 {
 	NiPSysVolumeEmitter_ctor(apThis);
 	apThis->u78 = 2;
@@ -683,34 +683,34 @@ extern float NiPoint3_ZERO_z;
 }
 
 // src: RTTI vtable ??_7?$CombatPathT@... at 0x142d7e468 (cover-path request object)
-struct CoverPath {
+struct BSPSysArrayEmitter {
     uint64_t unk00, unk08, unk10, unk18;
     uint64_t unk20, unk28, unk30, unk38;
     uint64_t unk40, unk48, unk50, unk58;
     uint64_t unk60, unk68, unk70;
-    uint32_t unk78;
+    uint32_t eType;
     uint32_t unk7C;
     uint64_t unk80;
-    void** entries88;
-    uint16_t unk90;
-    uint16_t count92;
+    void** aObjects_m_pBase;
+    uint16_t aObjects_m_usMaxSize;
+    uint16_t aObjects_m_usSize;
 };
 
-void BSPSysArrayEmitter_GetAPoint(CoverPath* self, float* out, void* arVel)
+void BSPSysArrayEmitter_GetAPoint(BSPSysArrayEmitter* self, float* out, void* arVel)
 {
-    uint32_t count = self->count92;
+    uint32_t count = self->aObjects_m_usSize;
     void* item;
     if (count != 0) {
         float fraction = BSRandom_Float0To1();
         uint32_t index = (uint32_t)(fraction * (float)count);
         if (index == count)
             --index;
-        item = self->entries88[index];
+        item = self->aObjects_m_pBase[index];
     } else {
         item = nullptr;
     }
 
-    if (self->unk78 != 0) {
+    if (self->eType != 0) {
         BSPSysArrayEmitter_GetPointFromObject(self, item, out, arVel);
     } else {
         out[0] = NiPoint3_ZERO;
@@ -803,18 +803,18 @@ NiTPrimitiveArray_NiPointer_NiAVObject* ConstructNiTPrimitiveArray_NiPointer_NiA
 
 // @f4 0x141cc2380
 namespace ns_PArrayPoint_ctor {
-struct Object;
+struct PArrayPoint;
 
-struct Object
+struct PArrayPoint
 {
 	void** pVtable;
 };
 
 extern char PArrayPoint_TagS[];
 extern void* PArrayPoint_vftable[];
-void NiExtraData_ctor_BSFixedString(Object*, void*);
+void NiExtraData_ctor_BSFixedString(PArrayPoint*, void*);
 
-Object* PArrayPoint_ctor(Object* apThis)
+PArrayPoint* PArrayPoint_ctor(PArrayPoint* apThis)
 {
 	NiExtraData_ctor_BSFixedString(apThis, PArrayPoint_TagS);
 	apThis->pVtable = PArrayPoint_vftable;

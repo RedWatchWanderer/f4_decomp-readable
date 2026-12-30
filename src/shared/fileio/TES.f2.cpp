@@ -735,13 +735,13 @@ extern Cell **GridCellArray_Get(CellGrid *, int, int);
 extern Cell *TESDataHandler_GetCellFromCellCoord(DataHandler *, int, int, WorldSpace *, bool);
 extern TerrainLand *TESObjectCELL_GetLand(Cell *);
 extern bool TESObjectLAND_GetLandHeight_NiPoint3(TerrainLand *, const NiPoint3 &, float &);
-struct World {
+struct TES {
   char worldState[0x18];
-  CellGrid *grid;
+  CellGrid *pGridCellA;
   char gridState[0x28];
   int centerX, centerY;
   char locationState[0x88];
-  WorldSpace *worldSpace;
+  WorldSpace *pWorldSpace;
   static int coordinate(float value) {
     float n = float(int(value));
     return int(value - n < 0.0f ? n - 1.0f : n) >> 12;
@@ -752,14 +752,14 @@ struct World {
     int iy = y + int(size / 2) - centerY;
     Cell *cell = 0;
     if (ix < int(size) && iy < int(size) && ix >= 0 && iy >= 0)
-      cell = *GridCellArray_Get(grid, ix, iy);
-    if (!cell && worldSpace)
+      cell = *GridCellArray_Get(pGridCellA, ix, iy);
+    if (!cell && pWorldSpace)
       cell =
-          TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, short(x), short(y), worldSpace, false);
+          TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, short(x), short(y), pWorldSpace, false);
     return cell;
   }
 };
-bool TES_LineVsLand(const World &world, const NiPoint3 &start,
+bool TES_LineVsLand(const TES &world, const NiPoint3 &start,
                    const NiPoint3 &end, NiPoint3 &point, float stepSize) {
   NiPoint3 step = end - start;
   float length = step.normalize();
@@ -770,8 +770,8 @@ bool TES_LineVsLand(const World &world, const NiPoint3 &start,
   step *= stepSize;
   float elevation;
   for (int i = 0; i < count; ++i) {
-    int x = World::coordinate(point.x);
-    int y = World::coordinate(point.y);
+    int x = TES::coordinate(point.x);
+    int y = TES::coordinate(point.y);
     elevation = real_c5000000;
     Cell *cell = world.cellAtGrid(x, y);
     if (!cell)
@@ -796,8 +796,8 @@ bool TES_LineVsLand(const World &world, const NiPoint3 &start,
     point += step;
   }
   point -= step;
-  int x = World::coordinate(end.x);
-  int y = World::coordinate(end.y);
+  int x = TES::coordinate(end.x);
+  int y = TES::coordinate(end.y);
   elevation = real_c5000000;
   Cell *cell = world.cellAtGrid(x, y);
   bool found = false;

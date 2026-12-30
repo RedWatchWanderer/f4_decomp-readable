@@ -141,13 +141,13 @@ void hkRefPtr::hkRefPtr_hkGeometry_dtor()
 
 // @f4 0x141e05ba0
 namespace ns_hknpDefaultExternMeshShapeGeometry_dtor {
-struct Object;
+struct hknpDefaultExternMeshShapeGeometry;
 
-struct Object
+struct hknpDefaultExternMeshShapeGeometry
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_geometry; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -171,13 +171,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hknpDefaultExternMeshShapeGeometry_dtor(Object* apArg1)
+void* hknpDefaultExternMeshShapeGeometry_dtor(hknpDefaultExternMeshShapeGeometry* apArg1)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->m_geometry != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_geometry);
     }
-    apArg1->m10 = 0;
+    apArg1->m_geometry = 0;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -362,25 +362,25 @@ hknpExternMeshShapeGeometry* hknpExternMeshShapeGeometry_scalar_deleting_dtor(hk
 
 // @f4 0x141e05de0
 namespace ns_hknpDefaultExternMeshShapeGeometry_getNumTriangles {
-struct Object;
-struct Object2;
+struct hknpDefaultExternMeshShapeGeometry;
+struct hkGeometry;
 
-struct Object
+struct hknpDefaultExternMeshShapeGeometry
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkGeometry* m_geometry; // +0x10
 };
 
-struct Object2
+struct hkGeometry
 {
     uint8_t pad0[0x28];
-    int m28; // +0x28
+    int m_triangles_m_size; // +0x28
 };
 
 
-int hknpDefaultExternMeshShapeGeometry_getNumTriangles(Object* apArg1)
+int hknpDefaultExternMeshShapeGeometry_getNumTriangles(hknpDefaultExternMeshShapeGeometry* apArg1)
 {
-    return apArg1->m10->m28;
+    return apArg1->m_geometry->m_triangles_m_size;
 }
 }   // namespace ns_hknpDefaultExternMeshShapeGeometry_getNumTriangles
 

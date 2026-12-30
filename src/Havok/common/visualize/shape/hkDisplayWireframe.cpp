@@ -58,9 +58,9 @@ DisplayWireframe* hkDisplayWireframe_ctor(DisplayWireframe* self)
 
 // @f4 0x14192a510
 namespace ns_hkDisplayWireframe_getWireframeGeometry {
-struct Object;
+struct hkDisplayWireframe;
 
-struct Object
+struct hkDisplayWireframe
 {
     uint8_t pad0[0x70];
     void* m70; // +0x70
@@ -69,7 +69,7 @@ struct Object
 
 void hkArrayBase_hkVector4f_append(void*, void*, void*, int);
 
-void hkDisplayWireframe_getWireframeGeometry(Object* apArg1, void* apArg2, void* apArg3)
+void hkDisplayWireframe_getWireframeGeometry(hkDisplayWireframe* apArg1, void* apArg2, void* apArg3)
 {
     hkArrayBase_hkVector4f_append(apArg2, apArg3, apArg1->m70, apArg1->m78);
 }
@@ -90,7 +90,7 @@ extern Object hkContainerHeapAllocator_s_alloc;
 
 void hkDisplayGeometry_dtor(void* object);
 
-struct BufferOwner {
+struct hkDisplayWireframe {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -110,7 +110,7 @@ struct BufferOwner {
     int32_t count;
 };
 
-void hkDisplayWireframe_dtor(BufferOwner* buffer)
+void hkDisplayWireframe_dtor(hkDisplayWireframe* buffer)
 {
     int32_t count = buffer->count;
     buffer->unk74 = 0;
@@ -143,12 +143,12 @@ void hkDisplayWireframe_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x14192a5e0
 namespace ns_hkDisplayWireframe_scalar_deleting_dtor {
-struct Object;
+struct hkDisplayWireframe;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct hkDisplayWireframe
 {
     uint8_t pad0[0xa];
     unsigned short ma; // +0xa
@@ -177,15 +177,15 @@ struct Object4
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(Object*, int);
+    virtual void vf2(hkDisplayWireframe*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkDisplayGeometry_dtor(Object*);
+void hkDisplayGeometry_dtor(hkDisplayWireframe*);
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
-Object* hkDisplayWireframe_scalar_deleting_dtor(Object* apArg1, int apArg2)
+hkDisplayWireframe* hkDisplayWireframe_scalar_deleting_dtor(hkDisplayWireframe* apArg1, int apArg2)
 {
     int value = apArg1->m7c;
     apArg1->m78 = 0;

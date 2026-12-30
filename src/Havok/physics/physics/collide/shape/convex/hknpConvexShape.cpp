@@ -459,7 +459,7 @@ struct ConvexVertexArray {
         return reinterpret_cast<const __m128*>(reinterpret_cast<const uint8_t*>(this) + offset);
     }
 };
-struct ConvexShape {
+struct hknpConvexShape {
     uint8_t unk00[0x30];
     ConvexVertexArray vertices;
     void hknpConvexShape_getSupportingVertexRef(const __m128& direction, __m128* vertexOut) const;
@@ -479,7 +479,7 @@ static inline __m128 DotFour(const __m128* block, __m128 direction) {
     return _mm_add_ps(z, _mm_add_ps(y, x));
 }
 // src: PC_PDB_2019 0x14164e7a0
-void ConvexShape::hknpConvexShape_getSupportingVertexRef(const __m128& direction, __m128* vertexOut) const {
+void hknpConvexShape::hknpConvexShape_getSupportingVertexRef(const __m128& direction, __m128* vertexOut) const {
     const uint16_t vc = vertices.count;
     const __m128* data = vertices.GetData();
     int remaining = (int)vc - 4;

@@ -71,7 +71,7 @@ bool NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_IsEqual(NiObject* 
 
 // @f4 0x141c38fa0
 struct Point {float x,y,z;Point& operator=(const Point& p){x=p.x;y=p.y;z=p.z;return *this;}};
-struct Spline {
+struct NiBSplineData {
     void NiBSplineData_GetValueDegree3(float time,Point* output,int dimension,void* data,unsigned int start);
 };
 struct Interpolator {
@@ -80,7 +80,7 @@ struct Interpolator {
     float lastTime;
     int field14;
     float startTime,endTime;
-    Spline* spline;
+    NiBSplineData* spline;
     void* controlData;
     Point cached;
     unsigned int startIndex;

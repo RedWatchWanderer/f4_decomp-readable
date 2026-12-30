@@ -21,9 +21,9 @@ protected:
     unsigned char nodeTail[0x18];
 };
 
-class GeneratorState_hkbGeneratorPartitionInfo_ctor {
+class hkbGeneratorPartitionInfo {
 public:
-    GeneratorState_hkbGeneratorPartitionInfo_ctor() throw();
+    hkbGeneratorPartitionInfo() throw();
 private:
     unsigned char state[0x28];
 };
@@ -34,7 +34,7 @@ class hkbGenerator : public hkbNode_ctor_hkbNodeType_ {
 protected:
     explicit hkbGenerator(int nodeType) throw() : hkbNode_ctor_hkbNodeType_(nodeType), output(0) {}
 private:
-    GeneratorState_hkbGeneratorPartitionInfo_ctor generatorState;
+    hkbGeneratorPartitionInfo generatorState;
     hkbGeneratorSyncInfo* output;
     unsigned char generatorPadding[0x10];
 };
@@ -118,9 +118,9 @@ public:
 };
 
 // src: reasoned. A child generator; vtable slot 4 passes a visitor through it.
-class ChildGenerator {
+class BSBoneSwitchGeneratorBoneData {
 public:
-    virtual ~ChildGenerator();
+    virtual ~BSBoneSwitchGeneratorBoneData();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -154,7 +154,7 @@ public:
     void* unk80;
     void* unk88;
     hkbGenerator* m_pDefaultGenerator;
-    ChildGenerator** children;  // 98 (array storage)
+    BSBoneSwitchGeneratorBoneData** children;  // 98 (array storage)
     int32_t childCount;         // A0
 };
 
@@ -571,7 +571,7 @@ BSBoneSwitchGenerator* BSBoneSwitchGenerator::BSBoneSwitchGenerator_scalar_delet
 namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate {
 typedef void* Element;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -584,10 +584,10 @@ struct Array
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)

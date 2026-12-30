@@ -47,13 +47,13 @@ void FastTravelCommandResult_Serialize(int64_t self,uint64_t serializedResult)
 
 // @f4 0x1409f8e60
 namespace ns_FastTravelCommandResult_dtor {
-struct Object;
+struct FastTravelCommandResult;
 
-struct Object
+struct FastTravelCommandResult
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned __int64 u18;
+	unsigned __int64 FailureMessage_pString;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -61,9 +61,9 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PipboyCommandResult_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
 
-void FastTravelCommandResult_dtor(Object* apThis)
+void FastTravelCommandResult_dtor(FastTravelCommandResult* apThis)
 {
-	unsigned __int64 u182 = apThis->u18;
+	unsigned __int64 u182 = apThis->FailureMessage_pString;
 	if (u182)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -71,7 +71,7 @@ void FastTravelCommandResult_dtor(Object* apThis)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
-	apThis->u18 = 0;
+	apThis->FailureMessage_pString = 0;
 	apThis->pVtable = PipboyCommandResult_vftable;
 	return;
 	}

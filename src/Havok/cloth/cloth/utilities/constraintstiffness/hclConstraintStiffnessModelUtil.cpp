@@ -4,22 +4,22 @@
 
 // @f4 0x141dd9c90
 namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance {
-struct EffectParams {
+struct hclSimClothInstance {
     uint8_t unk000[0x1cc];
-    int mode;
-    float valueA;
-    float valueB;
+    int m_constraintStiffnessModelType;
+    float m_slowMotionFactor;
+    float m_worldSteppingFactor;
 };
 
-void hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance(EffectParams* params, int mode, float valueA, float valueB)
+void hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance(hclSimClothInstance* params, int mode, float valueA, float valueB)
 {
-    params->mode = mode;
+    params->m_constraintStiffnessModelType = mode;
     if (mode == 1) {
-        params->valueA = 1.0f;
-        params->valueB = 1.0f;
+        params->m_slowMotionFactor = 1.0f;
+        params->m_worldSteppingFactor = 1.0f;
     } else {
-        params->valueA = valueA;
-        params->valueB = valueB;
+        params->m_slowMotionFactor = valueA;
+        params->m_worldSteppingFactor = valueB;
     }
 }
 }   // namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance
@@ -30,18 +30,18 @@ struct EffectParams;
 
 void hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance(EffectParams* params, int a, float b, float c);
 
-struct Group
+struct hclClothInstance
 {
     char pad00[0x20];
-    EffectParams** items;     // 0x20
-    int count;                          // 0x28
+    EffectParams** m_simClothInstances_m_data;     // 0x20
+    int m_simClothInstances_m_size;                          // 0x28
 
     void hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance(int a, float b, float c);
 };
 
-void Group::hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance(int a, float b, float c)
+void hclClothInstance::hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance(int a, float b, float c)
 {
-    for (int i = 0; i < count; ++i)
-        hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance(items[i], a, b, c);
+    for (int i = 0; i < m_simClothInstances_m_size; ++i)
+        hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance(m_simClothInstances_m_data[i], a, b, c);
 }
 }   // namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance

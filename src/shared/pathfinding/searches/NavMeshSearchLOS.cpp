@@ -118,17 +118,17 @@ extern "C" void* NavMeshSearchLOS_vftable;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct BSPathingLOSMap {
     uint8_t unk00[0x70];
     volatile long refCount;
 };
 
-struct Cls {
+struct NavMeshSearchLOS {
     void* vtable;
     uint8_t unk08[0x160];
-    void* unk168;
+    void* spCurrentRequest;
     uint8_t unk170[0x20];
-    RefCounted* unk190;
+    BSPathingLOSMap* spLOSMap;
 };
 
 struct RefCounted2 {
@@ -136,9 +136,9 @@ struct RefCounted2 {
     volatile long refCount;
 };
 
-extern "C" void NavMeshSearchLOS_dtor(Cls* self)
+extern "C" void NavMeshSearchLOS_dtor(NavMeshSearchLOS* self)
 {
-    RefCounted* rdi = self->unk190;
+    BSPathingLOSMap* rdi = self->spLOSMap;
     self->vtable = &NavMeshSearchLOS_vftable;
     if (rdi != nullptr) {
         if (_InterlockedDecrement(&rdi->refCount) == 0) {
@@ -149,7 +149,7 @@ extern "C" void NavMeshSearchLOS_dtor(Cls* self)
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
         }
     }
-    void* rcx = self->unk168;
+    void* rcx = self->spCurrentRequest;
     if (rcx != nullptr) {
         RefCounted2* rc = reinterpret_cast<RefCounted2*>(rcx);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
@@ -881,12 +881,12 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BSPathingLOSMap {
     uint8_t unk00[0x70];
     volatile long refCount;
 };
 
-extern "C" void BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release(Cls* self)
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release(BSPathingLOSMap* self)
 {
     if (self == nullptr) {
         return;

@@ -545,16 +545,16 @@ Setup::Setup()
 
 // @f4 0x141720240
 namespace ns_hkaFootPlacementIkSolver_dtor {
-struct Object;
+struct hkaFootPlacementIkSolver;
 
-struct Object
+struct hkaFootPlacementIkSolver
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkaFootPlacementIkSolver_dtor(Object* apArg1)
+void* hkaFootPlacementIkSolver_dtor(hkaFootPlacementIkSolver* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -614,7 +614,7 @@ struct Local
 };
 
 // The forwarded interface reached through the object at +0x68.  src: reasoned name
-struct Impl
+struct hkaRaycastInterface
 {
     virtual void slot0();
     virtual bool* withLimit(Local* out, uint64_t a3, uint64_t a4, uint32_t limit,
@@ -624,22 +624,22 @@ struct Impl
 
 // The object carrying the interface, the limit and the selector byte.
 // src: reasoned name
-struct Object
+struct Input
 {
     uint8_t  pad000[0x68];
-    Impl*    impl;      // +0x68
+    hkaRaycastInterface*    m_raycastInterface;      // +0x68
     uint8_t  pad070[0x1c];
-    uint32_t limit;     // +0x8c
-    uint8_t  selector;  // +0x90
+    uint32_t m_collisionFilterInfo;     // +0x8c
+    uint8_t  m_useCollisionFilterInfo;  // +0x90
 };
 
 // Forwards the arguments to one of two interface methods.  src: reasoned name
-bool hkaFootPlacementIkSolver_castRay(void* context, Object* object, uint64_t fromWS, uint64_t toWS,
+bool hkaFootPlacementIkSolver_castRay(void* context, Input* object, uint64_t fromWS, uint64_t toWS,
                    uint64_t hitFractionOut, uint64_t normalWSOut)
 {
     Local local;
-    if (object->selector)
-        return *object->impl->withLimit(&local, fromWS, toWS, object->limit, hitFractionOut, normalWSOut) != 0;
-    return *object->impl->plain(&local, fromWS, toWS, hitFractionOut, normalWSOut) != 0;
+    if (object->m_useCollisionFilterInfo)
+        return *object->m_raycastInterface->withLimit(&local, fromWS, toWS, object->m_collisionFilterInfo, hitFractionOut, normalWSOut) != 0;
+    return *object->m_raycastInterface->plain(&local, fromWS, toWS, hitFractionOut, normalWSOut) != 0;
 }
 }   // namespace ns_hkaFootPlacementIkSolver_castRay

@@ -689,7 +689,7 @@ ConcreteFormFactory<BGSComponent, 8>::~ConcreteFormFactory()
 
 // @f4 0x1402cdd30
 namespace ns_BGSComponent_dtor {
-struct Member70
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
@@ -704,11 +704,11 @@ struct Member88
 	char data[0x8];
 };
 
-struct Object
+struct BGSComponent
 {
 	char pad00[0x68];
 	void** pVtable68;
-	Member70 k70;
+	BGSLocalizedString strFullName;
 	Member78 k78;
 	Member88 k88;
 };
@@ -716,13 +716,13 @@ void BGSCraftingUseSound_dtor(void* apThis);
 void TESValueForm_dtor(void* apThis);
 void BSFixedStringCS_dtor(void* apThis);
 extern void* BaseFormComponent_vftable[];
-void TESBoundObject_dtor(Object* apThis);
+void TESBoundObject_dtor(BGSComponent* apThis);
 
-void BGSComponent_dtor(Object* apThis)
+void BGSComponent_dtor(BGSComponent* apThis)
 {
 	BGSCraftingUseSound_dtor(&apThis->k88);
 	TESValueForm_dtor(&apThis->k78);
-	BSFixedStringCS_dtor(&apThis->k70);
+	BSFixedStringCS_dtor(&apThis->strFullName);
 	apThis->pVtable68 = BaseFormComponent_vftable;
 	TESBoundObject_dtor(apThis);
 }
@@ -947,13 +947,13 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectT
 
 // @f4 0x1402cdfe0
 namespace ns_BGSCraftingUseSound_SetCraftingUseSound {
-struct UnkObject {
+struct BGSCraftingUseSound {
     uint64_t unk00;
-    void* unk08;
+    void* pCraftingUseSound;
 };
 
-void BGSCraftingUseSound_SetCraftingUseSound(UnkObject* self, void* value) {
-    self->unk08 = value;
+void BGSCraftingUseSound_SetCraftingUseSound(BGSCraftingUseSound* self, void* value) {
+    self->pCraftingUseSound = value;
 }
 }   // namespace ns_BGSCraftingUseSound_SetCraftingUseSound
 

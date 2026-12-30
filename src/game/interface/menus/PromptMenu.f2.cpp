@@ -79,12 +79,12 @@ public:
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;  // the UI message queue (modding community: UIMessageQueue::GetSingleton)
 
 // src: modding community (ButtonEvent: the value at +0x38, the held time at +0x3C; +0x24 marks it handled)
-struct PromptButtonEvent {
+struct ButtonEvent {
     uint8_t unk00[0x24];
-    uint32_t handled;   // 24
+    uint32_t eHandled;   // 24
     uint8_t unk28[0x10];
-    float value;        // 38
-    float heldDown;     // 3C
+    float fValue;        // 38
+    float fHeldDownSecs;     // 3C
 };
 
 // src: reasoned layout from this function: the prompt's callback (slot 1 answers it; +0x24 waits for a release)
@@ -98,7 +98,7 @@ public:
 };
 
 // src: RTTI (.?AVPromptMenu@@); fields from this function
-struct PromptMenuView {
+struct PromptMenu {
     uint8_t unk00[0x51];
     bool active;               // 51
     uint8_t unk52[0x9e];
@@ -111,22 +111,22 @@ const BSFixedString& InterfaceStrings_QPromptMenu();  // the prompt menu's name
 // src: RTTI (slot 8 of PromptMenu's vtable); the function's name is not known. When active, answers the prompt on a
 // long enough press (or on the release, by the callback's +0x24), hides the menu (message 3) and marks the event
 // handled.
-void PromptMenu_HandleEvent(PromptMenuView* menu, PromptButtonEvent* event)
+void PromptMenu_HandleEvent(PromptMenu* menu, ButtonEvent* event)
 {
     if (!menu->active) {
         return;
     }
     PromptCallback* callback = menu->callback;
     if (callback->onRelease) {
-        if (event->value == 0.0f || fPrompt_HoldDownSecs_uValue_str > event->heldDown) {
+        if (event->fValue == 0.0f || fPrompt_HoldDownSecs_uValue_str > event->fHeldDownSecs) {
             return;
         }
-    } else if (event->value != 0.0f || 0.0f > event->heldDown) {
+    } else if (event->fValue != 0.0f || 0.0f > event->fHeldDownSecs) {
         return;
     }
     callback->v01();
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->UIMessageQueue_AddMessage(InterfaceStrings_QPromptMenu(), 3);
-    event->handled = 2;
+    event->eHandled = 2;
 }
 }   // namespace ns_PromptMenu_HandleEvent

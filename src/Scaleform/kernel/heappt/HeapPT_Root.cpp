@@ -3,10 +3,10 @@
 
 // @f4 0x1422f36e0
 namespace ns_Scaleform_HeapPT_HeapRoot_ctor {
-struct Object;
+struct HeapRoot;
 struct Object2;
 
-struct Object
+struct HeapRoot
 {
     uint8_t pad0[0x168];
     unsigned char m168; // +0x168
@@ -15,8 +15,8 @@ struct Object
     uint8_t pad231[0x657];
     unsigned char m888; // +0x888
     uint8_t pad889[0x27];
-    void* m8b0; // +0x8b0
-    void* m8b8; // +0x8b8
+    void* pArenas; // +0x8b0
+    void* NumArenas; // +0x8b8
 };
 
 struct Object2
@@ -31,14 +31,14 @@ void Scaleform_HeapPT_SysAllocWrapper_ctor(void*);
 void Scaleform_HeapPT_Starter_ctor(void*, void*, int, int);
 void Scaleform_HeapPT_Bookkeeper_ctor(void*, void*, int);
 
-void* Scaleform_HeapPT_HeapRoot_ctor(Object* apArg1)
+void* Scaleform_HeapPT_HeapRoot_ctor(HeapRoot* apArg1)
 {
     Scaleform_HeapPT_SysAllocWrapper_ctor(apArg1);
     Scaleform_HeapPT_Starter_ctor(&apArg1->m168, apArg1, 0x8000, 0x2000);
     Scaleform_HeapPT_Bookkeeper_ctor(&apArg1->m230, apArg1, 0x8000);
     Scaleform_Lock_ctor(&apArg1->m888, 0);
-    apArg1->m8b0 = 0;
-    apArg1->m8b8 = 0;
+    apArg1->pArenas = 0;
+    apArg1->NumArenas = 0;
     Scaleform_HeapPT_GlobalPageTable->m0 = &apArg1->m168;
     Scaleform_HeapPT_GlobalRoot = apArg1;
     return apArg1;
@@ -47,31 +47,31 @@ void* Scaleform_HeapPT_HeapRoot_ctor(Object* apArg1)
 
 // @f4 0x1422f3770
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_ctor {
-struct Object;
+struct SysAllocGranulator;
 
-struct Object
+struct SysAllocGranulator
 {
     void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    void* m28; // +0x28
-    void* m30; // +0x30
+    void* pGranulator; // +0x8
+    void* SysDirectThreshold; // +0x10
+    void* MaxHeapGranularity; // +0x18
+    void* MinAlign; // +0x20
+    void* MaxAlign; // +0x28
+    void* SysDirectFootprint; // +0x30
 };
 
 extern unsigned char Scaleform_HeapPT_SysAllocGranulator_vftable[];
-void Scaleform_HeapPT_SysAllocGranulator_Init(Object*);
+void Scaleform_HeapPT_SysAllocGranulator_Init(SysAllocGranulator*);
 
-void* Scaleform_HeapPT_SysAllocGranulator_ctor(Object* apArg1)
+void* Scaleform_HeapPT_SysAllocGranulator_ctor(SysAllocGranulator* apArg1)
 {
     apArg1->m0 = Scaleform_HeapPT_SysAllocGranulator_vftable;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
-    apArg1->m30 = 0;
+    apArg1->pGranulator = 0;
+    apArg1->SysDirectThreshold = 0;
+    apArg1->MaxHeapGranularity = 0;
+    apArg1->MinAlign = 0;
+    apArg1->MaxAlign = 0;
+    apArg1->SysDirectFootprint = 0;
     Scaleform_HeapPT_SysAllocGranulator_Init(apArg1);
     return apArg1;
 }
@@ -79,9 +79,9 @@ void* Scaleform_HeapPT_SysAllocGranulator_ctor(Object* apArg1)
 
 // @f4 0x1422f38e0
 namespace ns_Scaleform_HeapPT_HeapRoot_dtor {
-struct Object;
+struct HeapRoot;
 
-struct Object
+struct HeapRoot
 {
     void* m0; // +0x0
     void* m8; // +0x8
@@ -92,7 +92,7 @@ struct Object
 extern unsigned char Scaleform_SysAllocBase_vftable[];
 void Scaleform_Lock_dtor(void*);
 
-void* Scaleform_HeapPT_HeapRoot_dtor(Object* apArg1)
+void* Scaleform_HeapPT_HeapRoot_dtor(HeapRoot* apArg1)
 {
     Scaleform_Lock_dtor(&apArg1->m888);
     apArg1->m8 = Scaleform_SysAllocBase_vftable;
@@ -107,12 +107,12 @@ void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_SysAllocBase_vftable;
 
-struct UnkObject {
+struct SysAllocGranulator {
     void *vftable;   // 00
 };
 
 // Releases the object when the delete flag is set.
-UnkObject *Scaleform_HeapPT_SysAllocGranulator_scalar_deleting_dtor(UnkObject *object, unsigned char flags)
+SysAllocGranulator *Scaleform_HeapPT_SysAllocGranulator_scalar_deleting_dtor(SysAllocGranulator *object, unsigned char flags)
 {
     object->vftable = &Scaleform_SysAllocBase_vftable;
     if (flags & 1)
@@ -123,18 +123,18 @@ UnkObject *Scaleform_HeapPT_SysAllocGranulator_scalar_deleting_dtor(UnkObject *o
 
 // @f4 0x1422f3960
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_scalar_deleting_dtor {
-struct Object;
+struct SysAllocWrapper;
 
-struct Object
+struct SysAllocWrapper
 {
     void* m0; // +0x0
     void* m8; // +0x8
 };
 
 extern unsigned char Scaleform_SysAllocBase_vftable[];
-void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(SysAllocWrapper*, unsigned char);
 
-void* Scaleform_HeapPT_SysAllocWrapper_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_HeapPT_SysAllocWrapper_scalar_deleting_dtor(SysAllocWrapper* apArg1, unsigned char apArg2)
 {
     apArg1->m8 = Scaleform_SysAllocBase_vftable;
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
@@ -148,19 +148,19 @@ void* Scaleform_HeapPT_SysAllocWrapper_scalar_deleting_dtor(Object* apArg1, unsi
 
 // @f4 0x1422f3990
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_Alloc {
-struct Object;
+struct SysAllocGranulator;
 
-struct Object
+struct SysAllocGranulator
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* pGranulator; // +0x8
 };
 
 void Scaleform_HeapPT_Granulator_Alloc(void*);
 
-void Scaleform_HeapPT_SysAllocGranulator_Alloc(Object* apArg1)
+void Scaleform_HeapPT_SysAllocGranulator_Alloc(SysAllocGranulator* apArg1)
 {
-    Scaleform_HeapPT_Granulator_Alloc(apArg1->m8);
+    Scaleform_HeapPT_Granulator_Alloc(apArg1->pGranulator);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_Alloc
 
@@ -191,15 +191,15 @@ void Scaleform_HeapPT_SysAllocWrapper_Alloc(Counter* self, uint64_t amount)
 
 // @f4 0x1422f3a40
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect {
-struct Object
+struct SysAllocGranulator
 {
     uint64_t unk00;
-    void** unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t minSize;
-    uint64_t maxSize;
-    uint64_t totalAllocated;
+    void** pGranulator;
+    uint64_t SysDirectThreshold;
+    uint64_t MaxHeapGranularity;
+    uint64_t MinAlign;
+    uint64_t MaxAlign;
+    uint64_t SysDirectFootprint;
 };
 
 struct Inner
@@ -211,7 +211,7 @@ struct Inner
     virtual void unk20(void* ptr, uint64_t size);
 };
 
-void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(Object* allocator, uint64_t offset, uint64_t size,
+void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(SysAllocGranulator* allocator, uint64_t offset, uint64_t size,
                    uint64_t* outPtr, uint64_t* outSize)
 {
     uint64_t minSize = size;
@@ -220,10 +220,10 @@ void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(Object* allocator, uint6
         minSize = threshold;
 
     uint64_t clamped = size;
-    if (clamped < allocator->minSize)
-        clamped = allocator->minSize;
-    if (clamped > allocator->maxSize)
-        clamped = allocator->maxSize;
+    if (clamped < allocator->MinAlign)
+        clamped = allocator->MinAlign;
+    if (clamped > allocator->MaxAlign)
+        clamped = allocator->MaxAlign;
 
     if (clamped < minSize)
         offset += minSize;
@@ -231,8 +231,8 @@ void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(Object* allocator, uint6
     *outPtr = offset;
     *outSize = clamped;
 
-    void** innerPtr = allocator->unk08;
-    allocator->totalAllocated += offset;
+    void** innerPtr = allocator->pGranulator;
+    allocator->SysDirectFootprint += offset;
     Inner* inner = (Inner*)*innerPtr;
     inner->unk20((void*)offset, clamped);
 }
@@ -295,50 +295,50 @@ void* Scaleform::HeapPT::SysAllocWrapper::AllocSysDirect(unsigned long long size
 
 // @f4 0x1422f4090
 namespace ns_Scaleform_HeapPT_HeapRoot_DestroyHeap {
-struct Object;
-struct Object2;
+struct MemoryHeapPT;
+struct HeapRoot;
 
-struct Object
+struct MemoryHeapPT
 {
     virtual void vf0(int);
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* SelfSize; // +0x18
     uint8_t pad20[0xa8];
-    void* mc8; // +0xc8
+    void* pEngine; // +0xc8
 };
 
-struct Object2
+struct HeapRoot
 {
     uint8_t pad0[0x230];
     unsigned char m230; // +0x230
 };
 
-void Scaleform_HeapPT_AllocEngine_FreeAll(void*, Object*);
-void Scaleform_HeapPT_Bookkeeper_Free(void*, Object*, void*);
+void Scaleform_HeapPT_AllocEngine_FreeAll(void*, MemoryHeapPT*);
+void Scaleform_HeapPT_Bookkeeper_Free(void*, MemoryHeapPT*, void*);
 
-void Scaleform_HeapPT_HeapRoot_DestroyHeap(Object2* apArg1, Object* apArg2)
+void Scaleform_HeapPT_HeapRoot_DestroyHeap(HeapRoot* apArg1, MemoryHeapPT* apArg2)
 {
-    Scaleform_HeapPT_AllocEngine_FreeAll(apArg2->mc8, apArg2);
+    Scaleform_HeapPT_AllocEngine_FreeAll(apArg2->pEngine, apArg2);
     apArg2->vf0(0);
-    Scaleform_HeapPT_Bookkeeper_Free(&apArg1->m230, apArg2, apArg2->m18);
+    Scaleform_HeapPT_Bookkeeper_Free(&apArg1->m230, apArg2, apArg2->SelfSize);
 }
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_DestroyHeap
 
 // @f4 0x1422f40e0
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_Free {
-struct Object;
+struct SysAllocGranulator;
 
-struct Object
+struct SysAllocGranulator
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* pGranulator; // +0x8
 };
 
 void Scaleform_HeapPT_Granulator_Free(void*);
 
-void Scaleform_HeapPT_SysAllocGranulator_Free(Object* apArg1)
+void Scaleform_HeapPT_SysAllocGranulator_Free(SysAllocGranulator* apArg1)
 {
-    Scaleform_HeapPT_Granulator_Free(apArg1->m8);
+    Scaleform_HeapPT_Granulator_Free(apArg1->pGranulator);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_Free
 
@@ -492,15 +492,15 @@ bool Scaleform::HeapPT::SysAllocWrapper::FreeSysDirect(void* ptr, size_t size, s
 
 // @f4 0x1422f4220
 namespace ns_Scaleform_HeapPT_Granulator_GetBase {
-struct Object;
-struct Object2;
+struct Granulator;
+struct SysAllocPaged;
 
-struct Object
+struct Granulator
 {
-    Object2* m0; // +0x0
+    SysAllocPaged* pSysAlloc; // +0x0
 };
 
-struct Object2
+struct SysAllocPaged
 {
     virtual void vf0();
     virtual void vf1();
@@ -515,30 +515,30 @@ struct Object2
 };
 
 
-void Scaleform_HeapPT_Granulator_GetBase(Object* apArg1)
+void Scaleform_HeapPT_Granulator_GetBase(Granulator* apArg1)
 {
-    apArg1->m0->vf9();
+    apArg1->pSysAlloc->vf9();
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_GetBase
 
 // @f4 0x1422f4230
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetBase {
-struct Object;
-struct Object2;
-struct Object3;
+struct SysAllocGranulator;
+struct Granulator;
+struct SysAllocPaged;
 
-struct Object
+struct SysAllocGranulator
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    Granulator* pGranulator; // +0x8
 };
 
-struct Object2
+struct Granulator
 {
-    Object3* m0; // +0x0
+    SysAllocPaged* pSysAlloc; // +0x0
 };
 
-struct Object3
+struct SysAllocPaged
 {
     virtual void vf0();
     virtual void vf1();
@@ -553,97 +553,97 @@ struct Object3
 };
 
 
-void Scaleform_HeapPT_SysAllocGranulator_GetBase(Object* apArg1)
+void Scaleform_HeapPT_SysAllocGranulator_GetBase(SysAllocGranulator* apArg1)
 {
-    apArg1->m8->m0->vf9();
+    apArg1->pGranulator->pSysAlloc->vf9();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetBase
 
 // @f4 0x1422f4240
 namespace ns_Scaleform_HeapPT_Bookkeeper_GetFootprint {
-struct Object;
+struct Bookkeeper;
 
-struct Object
+struct Bookkeeper
 {
     uint8_t pad0[0x650];
-    void* m650; // +0x650
+    void* Footprint; // +0x650
 };
 
 
-void* Scaleform_HeapPT_Bookkeeper_GetFootprint(Object* apArg1)
+void* Scaleform_HeapPT_Bookkeeper_GetFootprint(Bookkeeper* apArg1)
 {
-    return apArg1->m650;
+    return apArg1->Footprint;
 }
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_GetFootprint
 
 // @f4 0x1422f4250
 namespace ns_Scaleform_HeapPT_Granulator_GetFootprint {
-struct Object;
+struct Granulator;
 
-struct Object
+struct Granulator
 {
     uint8_t pad0[0x90];
-    void* m90; // +0x90
+    void* Footprint; // +0x90
 };
 
 
-void* Scaleform_HeapPT_Granulator_GetFootprint(Object* apArg1)
+void* Scaleform_HeapPT_Granulator_GetFootprint(Granulator* apArg1)
 {
-    return apArg1->m90;
+    return apArg1->Footprint;
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_GetFootprint
 
 // @f4 0x1422f4260
 namespace ns_Scaleform_HeapPT_Starter_GetFootprint {
-struct Object;
+struct Starter;
 
-struct Object
+struct Starter
 {
     uint8_t pad0[0x90];
-    void* m90; // +0x90
+    void* Allocator_Footprint; // +0x90
 };
 
 
-void* Scaleform_HeapPT_Starter_GetFootprint(Object* apArg1)
+void* Scaleform_HeapPT_Starter_GetFootprint(Starter* apArg1)
 {
-    return apArg1->m90;
+    return apArg1->Allocator_Footprint;
 }
 }   // namespace ns_Scaleform_HeapPT_Starter_GetFootprint
 
 // @f4 0x1422f4270
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetFootprint {
-struct Inner
+struct Granulator
 {
     uint8_t unk00[0x90];
-    uint64_t value;
+    uint64_t Footprint;
 };
 
-struct Outer
+struct SysAllocGranulator
 {
     uint64_t unk00;
-    Inner* inner;
+    Granulator* pGranulator;
     uint8_t unk10[0x20];
-    uint64_t offset;
+    uint64_t SysDirectFootprint;
 };
 
-uint64_t Scaleform_HeapPT_SysAllocGranulator_GetFootprint(Outer* self)
+uint64_t Scaleform_HeapPT_SysAllocGranulator_GetFootprint(SysAllocGranulator* self)
 {
-    return self->inner->value + self->offset;
+    return self->pGranulator->Footprint + self->SysDirectFootprint;
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetFootprint
 
 // @f4 0x1422f4280
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetFootprint {
-struct Object;
-struct Object2;
+struct SysAllocWrapper;
+struct SysAllocPaged;
 
-struct Object
+struct SysAllocWrapper
 {
     uint8_t pad0[0x148];
-    Object2* m148; // +0x148
+    SysAllocPaged* pSysAlloc; // +0x148
 };
 
-struct Object2
+struct SysAllocPaged
 {
     virtual void vf0();
     virtual void vf1();
@@ -660,86 +660,86 @@ struct Object2
 };
 
 
-void Scaleform_HeapPT_SysAllocWrapper_GetFootprint(Object* apArg1)
+void Scaleform_HeapPT_SysAllocWrapper_GetFootprint(SysAllocWrapper* apArg1)
 {
-    apArg1->m148->vf11();
+    apArg1->pSysAlloc->vf11();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetFootprint
 
 // @f4 0x1422f4290
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetInfo {
-struct Object;
-struct Object2;
+struct Info;
+struct SysAllocGranulator;
 
-struct Object
+struct Info
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    unsigned char m28; // +0x28
+    void* MinAlign; // +0x0
+    void* MaxAlign; // +0x8
+    void* Granularity; // +0x10
+    void* SysDirectThreshold; // +0x18
+    void* MaxHeapGranularity; // +0x20
+    unsigned char HasRealloc; // +0x28
 };
 
-struct Object2
+struct SysAllocGranulator
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* SysDirectThreshold; // +0x10
+    void* MaxHeapGranularity; // +0x18
 };
 
 
-void* Scaleform_HeapPT_SysAllocGranulator_GetInfo(Object2* apArg1, Object* apArg2)
+void* Scaleform_HeapPT_SysAllocGranulator_GetInfo(SysAllocGranulator* apArg1, Info* apArg2)
 {
-    apArg2->m0 = 0;
-    apArg2->m8 = 0;
-    apArg2->m10 = 0;
-    apArg2->m18 = apArg1->m10;
-    void* value = apArg1->m18;
-    apArg2->m28 = 1;
-    apArg2->m20 = value;
+    apArg2->MinAlign = 0;
+    apArg2->MaxAlign = 0;
+    apArg2->Granularity = 0;
+    apArg2->SysDirectThreshold = apArg1->SysDirectThreshold;
+    void* value = apArg1->MaxHeapGranularity;
+    apArg2->HasRealloc = 1;
+    apArg2->MaxHeapGranularity = value;
     return value;
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetInfo
 
 // @f4 0x1422f42c0
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetInfo {
-struct Object;
-struct Object2;
-struct Object3;
+struct Info;
+struct SysAllocWrapper;
+struct SysAllocPaged;
 
-struct Object
+struct Info
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* MinAlign; // +0x0
+    void* MaxAlign; // +0x8
+    void* Granularity; // +0x10
+    void* SysDirectThreshold; // +0x18
+    void* MaxHeapGranularity; // +0x20
     void* m28; // +0x28
 };
 
-struct Object2
+struct SysAllocWrapper
 {
     uint8_t pad0[0x148];
-    Object3* m148; // +0x148
+    SysAllocPaged* m148; // +0x148
 };
 
-struct Object3
+struct SysAllocPaged
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3(Object*);
+    virtual void vf3(Info*);
 };
 
 
-void Scaleform_HeapPT_SysAllocWrapper_GetInfo(Object2* apArg1, Object* apArg2)
+void Scaleform_HeapPT_SysAllocWrapper_GetInfo(SysAllocWrapper* apArg1, Info* apArg2)
 {
-    apArg2->m0 = 0;
-    apArg2->m8 = 0;
-    apArg2->m10 = 0;
-    apArg2->m18 = 0;
-    apArg2->m20 = 0;
+    apArg2->MinAlign = 0;
+    apArg2->MaxAlign = 0;
+    apArg2->Granularity = 0;
+    apArg2->SysDirectThreshold = 0;
+    apArg2->MaxHeapGranularity = 0;
     apArg2->m28 = 0;
     apArg1->m148->vf3(apArg2);
 }
@@ -747,15 +747,15 @@ void Scaleform_HeapPT_SysAllocWrapper_GetInfo(Object2* apArg1, Object* apArg2)
 
 // @f4 0x1422f42f0
 namespace ns_Scaleform_HeapPT_Granulator_GetSize {
-struct Object;
-struct Object2;
+struct Granulator;
+struct SysAllocPaged;
 
-struct Object
+struct Granulator
 {
-    Object2* m0; // +0x0
+    SysAllocPaged* pSysAlloc; // +0x0
 };
 
-struct Object2
+struct SysAllocPaged
 {
     virtual void vf0();
     virtual void vf1();
@@ -771,30 +771,30 @@ struct Object2
 };
 
 
-void Scaleform_HeapPT_Granulator_GetSize(Object* apArg1)
+void Scaleform_HeapPT_Granulator_GetSize(Granulator* apArg1)
 {
-    apArg1->m0->vf10();
+    apArg1->pSysAlloc->vf10();
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_GetSize
 
 // @f4 0x1422f4300
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetSize {
-struct Object;
-struct Object2;
-struct Object3;
+struct SysAllocGranulator;
+struct Granulator;
+struct SysAllocPaged;
 
-struct Object
+struct SysAllocGranulator
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    Granulator* pGranulator; // +0x8
 };
 
-struct Object2
+struct Granulator
 {
-    Object3* m0; // +0x0
+    SysAllocPaged* pSysAlloc; // +0x0
 };
 
-struct Object3
+struct SysAllocPaged
 {
     virtual void vf0();
     virtual void vf1();
@@ -810,9 +810,9 @@ struct Object3
 };
 
 
-void Scaleform_HeapPT_SysAllocGranulator_GetSize(Object* apArg1)
+void Scaleform_HeapPT_SysAllocGranulator_GetSize(SysAllocGranulator* apArg1)
 {
-    apArg1->m8->m0->vf10();
+    apArg1->pGranulator->pSysAlloc->vf10();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetSize
 
@@ -835,42 +835,42 @@ uint8_t * Scaleform_HeapPT_HeapRoot_GetSysAlloc(uint8_t *self,uint64_t arena)
 
 // @f4 0x1422f44c0
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetUsedSpace {
-struct Inner {
+struct Granulator {
     uint8_t unk00[0x90];
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t Footprint;
+    uint64_t Allocator_MinShift;
     uint8_t unkA0[0x20];
-    uint64_t unkC0;
+    uint64_t Allocator_FreeBlocks;
 };
 
-struct Outer {
+struct SysAllocGranulator {
     uint64_t unk00;
-    Inner* inner;
+    Granulator* pGranulator;
     uint8_t unk10[0x20];
-    uint64_t unk30;
+    uint64_t SysDirectFootprint;
 };
 
-uint64_t Scaleform_HeapPT_SysAllocGranulator_GetUsedSpace(Outer* obj)
+uint64_t Scaleform_HeapPT_SysAllocGranulator_GetUsedSpace(SysAllocGranulator* obj)
 {
-    Inner* inner = obj->inner;
-    uint64_t shift = inner->unk98;
-    uint64_t scaled = inner->unkC0 << shift;
-    return inner->unk90 - scaled + obj->unk30;
+    Granulator* inner = obj->pGranulator;
+    uint64_t shift = inner->Allocator_MinShift;
+    uint64_t scaled = inner->Allocator_FreeBlocks << shift;
+    return inner->Footprint - scaled + obj->SysDirectFootprint;
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetUsedSpace
 
 // @f4 0x1422f44f0
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetUsedSpace {
-struct Object;
+struct SysAllocWrapper;
 
-struct Object
+struct SysAllocWrapper
 {
     uint8_t pad0[0x160];
     void* m160; // +0x160
 };
 
 
-void* Scaleform_HeapPT_SysAllocWrapper_GetUsedSpace(Object* apArg1)
+void* Scaleform_HeapPT_SysAllocWrapper_GetUsedSpace(SysAllocWrapper* apArg1)
 {
     return apArg1->m160;
 }
@@ -878,19 +878,19 @@ void* Scaleform_HeapPT_SysAllocWrapper_GetUsedSpace(Object* apArg1)
 
 // @f4 0x1422f45e0
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_ReallocInPlace {
-struct Object;
+struct SysAllocGranulator;
 
-struct Object
+struct SysAllocGranulator
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* pGranulator; // +0x8
 };
 
 void Scaleform_HeapPT_Granulator_ReallocInPlace(void*);
 
-void Scaleform_HeapPT_SysAllocGranulator_ReallocInPlace(Object* apArg1)
+void Scaleform_HeapPT_SysAllocGranulator_ReallocInPlace(SysAllocGranulator* apArg1)
 {
-    Scaleform_HeapPT_Granulator_ReallocInPlace(apArg1->m8);
+    Scaleform_HeapPT_Granulator_ReallocInPlace(apArg1->pGranulator);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_ReallocInPlace
 
@@ -956,34 +956,34 @@ void Scaleform::HeapPT::PageTable::SetStarter(class Scaleform::HeapPT::Starter *
 
 // @f4 0x1422f4620
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_VisitMem {
-struct Object;
+struct SysAllocGranulator;
 
-struct Object
+struct SysAllocGranulator
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* pGranulator; // +0x8
 };
 
 void Scaleform_HeapPT_Granulator_VisitMem(void*, void*, int, int);
 
-void Scaleform_HeapPT_SysAllocGranulator_VisitMem(Object* apArg1, void* apArg2)
+void Scaleform_HeapPT_SysAllocGranulator_VisitMem(SysAllocGranulator* apArg1, void* apArg2)
 {
-    Scaleform_HeapPT_Granulator_VisitMem(apArg1->m8, apArg2, 0, 1);
+    Scaleform_HeapPT_Granulator_VisitMem(apArg1->pGranulator, apArg2, 0, 1);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_VisitMem
 
 // @f4 0x1422f4640
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_VisitMem {
-struct Object;
-struct Object2;
+struct SysAllocWrapper;
+struct SysAllocPaged;
 
-struct Object
+struct SysAllocWrapper
 {
     uint8_t pad0[0x148];
-    Object2* m148; // +0x148
+    SysAllocPaged* pSysAlloc; // +0x148
 };
 
-struct Object2
+struct SysAllocPaged
 {
     virtual void vf0();
     virtual void vf1();
@@ -1002,42 +1002,42 @@ struct Object2
 };
 
 
-void Scaleform_HeapPT_SysAllocWrapper_VisitMem(Object* apArg1)
+void Scaleform_HeapPT_SysAllocWrapper_VisitMem(SysAllocWrapper* apArg1)
 {
-    apArg1->m148->vf13();
+    apArg1->pSysAlloc->vf13();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_VisitMem
 
 // @f4 0x1422f46d0
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_VisitSegments {
-struct Object;
+struct SysAllocGranulator;
 
-struct Object
+struct SysAllocGranulator
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* pGranulator; // +0x8
 };
 
 void Scaleform_HeapPT_Granulator_VisitSegments(void*);
 
-void Scaleform_HeapPT_SysAllocGranulator_VisitSegments(Object* apArg1)
+void Scaleform_HeapPT_SysAllocGranulator_VisitSegments(SysAllocGranulator* apArg1)
 {
-    Scaleform_HeapPT_Granulator_VisitSegments(apArg1->m8);
+    Scaleform_HeapPT_Granulator_VisitSegments(apArg1->pGranulator);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_VisitSegments
 
 // @f4 0x1422f46e0
 namespace ns_Scaleform_HeapPT_SysAllocWrapper_VisitSegments {
-struct Object;
-struct Object2;
+struct SysAllocWrapper;
+struct SysAllocPaged;
 
-struct Object
+struct SysAllocWrapper
 {
     uint8_t pad0[0x148];
-    Object2* m148; // +0x148
+    SysAllocPaged* pSysAlloc; // +0x148
 };
 
-struct Object2
+struct SysAllocPaged
 {
     virtual void vf0();
     virtual void vf1();
@@ -1057,8 +1057,8 @@ struct Object2
 };
 
 
-void Scaleform_HeapPT_SysAllocWrapper_VisitSegments(Object* apArg1)
+void Scaleform_HeapPT_SysAllocWrapper_VisitSegments(SysAllocWrapper* apArg1)
 {
-    apArg1->m148->vf14();
+    apArg1->pSysAlloc->vf14();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_VisitSegments

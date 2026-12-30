@@ -66,7 +66,7 @@ union RefWord {
 
 // The reference-counted object the slot points at.  src: reasoned name
 // (vtable at +0, reference word at +8)
-struct RefObject {
+struct hkbBoneWeightArray {
     virtual void v0();        // 0x00
     virtual void v1();        // 0x08
     virtual void v2();        // 0x10
@@ -75,19 +75,19 @@ struct RefObject {
 };
 
 // The owning object: the released slot lives at +0x38.  src: reasoned name
-struct SlotOwner {
+struct BSBoneSwitchGeneratorBoneData {
     uint8_t pad000[0x38];  // 0x00
-    RefObject* slot;       // 0x38
+    hkbBoneWeightArray* m_spBoneWeight;       // 0x38
 };
 
 // The base destructor the function chains to.  src: traced callee
-extern "C" void hkbBindable_dtor(SlotOwner* self);
+extern "C" void hkbBindable_dtor(BSBoneSwitchGeneratorBoneData* self);
 
 // Drops the reference held in the slot, clears the slot and continues with the
 // base destructor.  src: reasoned name (destructor body)
-void BSBoneSwitchGeneratorBoneData_dtor(SlotOwner* self)
+void BSBoneSwitchGeneratorBoneData_dtor(BSBoneSwitchGeneratorBoneData* self)
 {
-    RefObject* object = self->slot;
+    hkbBoneWeightArray* object = self->m_spBoneWeight;
     if (object != 0 && object->refs.halves[1] != 0) {
         uint32_t oldCount;
         uint32_t newCount;
@@ -102,7 +102,7 @@ void BSBoneSwitchGeneratorBoneData_dtor(SlotOwner* self)
             object->Destroy();
     }
 
-    self->slot = 0;
+    self->m_spBoneWeight = 0;
     hkbBindable_dtor(self);
 }
 }   // namespace ns_BSBoneSwitchGeneratorBoneData_dtor
@@ -143,7 +143,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_mem
 
 
 
-struct SharedObject {
+struct hkbBoneWeightArray {
     void** methods;
     union {
         volatile long count;
@@ -160,7 +160,7 @@ struct SharedObject {
             updated = expected ^ (((expected - 1) ^ expected) & 0xffff);
         } while (_InterlockedCompareExchange(&count, updated, expected) != expected);
         if ((updated & 0xffff) == 0) {
-            typedef void (*Destroy)(SharedObject*);
+            typedef void (*Destroy)(hkbBoneWeightArray*);
             reinterpret_cast<Destroy>(methods[3])(this);
         }
     }
@@ -187,7 +187,7 @@ public:
     void* BSBoneSwitchGeneratorBoneData_scalar_deleting_dtor(uint32_t flags);
 
     char pad10[0x38 - 0x10];
-    SharedObject* member;     // 0x38
+    hkbBoneWeightArray* member;     // 0x38
 };
 
 void* BSBoneSwitchGeneratorBoneData::BSBoneSwitchGeneratorBoneData_scalar_deleting_dtor(uint32_t flags)

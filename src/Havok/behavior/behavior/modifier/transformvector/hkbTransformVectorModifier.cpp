@@ -12,9 +12,9 @@
 
 // @f4 0x141ef63f0
 namespace ns_hkbTransformVectorModifier_ctor {
-struct Object;
+struct hkbTransformVectorModifier;
 
-struct Object
+struct hkbTransformVectorModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
@@ -33,7 +33,7 @@ extern __m128 g_vectorfConstants_32_m128_f32_0;
 extern unsigned char hkbTransformVectorModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbTransformVectorModifier_ctor(Object* apArg1)
+void* hkbTransformVectorModifier_ctor(hkbTransformVectorModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x5a);
     apArg1->m50 = 1;
@@ -72,7 +72,7 @@ struct Data {
     uint32_t unk40;
 };
 
-struct Object {
+struct hkbTransformVectorModifier {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
@@ -91,7 +91,7 @@ struct Object {
     Data data;
 };
 
-void* hkbTransformVectorModifier_ctor_2(Object* dest, const Object* source)
+void* hkbTransformVectorModifier_ctor_2(hkbTransformVectorModifier* dest, const hkbTransformVectorModifier* source)
 {
     hkbNode_ctor(dest, source);
     dest->vtable = &hkbModifier_vftable;
@@ -107,7 +107,7 @@ void* hkbTransformVectorModifier_ctor_2(Object* dest, const Object* source)
 namespace ns_hkbTransformVectorModifier_activate {
 struct LocalObject;
 
-struct Object
+struct hkbTransformVectorModifier
 {
     uint8_t unk00[0x90];
     float unk90;
@@ -119,7 +119,7 @@ struct Object
 };
 void hkbTransformVectorModifierUtils_modifyInternal(LocalObject*);
 
-void hkbTransformVectorModifier_activate(Object* object)
+void hkbTransformVectorModifier_activate(hkbTransformVectorModifier* object)
 {
     if (object->flagA2 != 0)
     {
@@ -154,14 +154,14 @@ void hkbTransformVectorModifier_cloneNode(uint64_t self)
 
 // @f4 0x141ef6540
 namespace ns_hkbTransformVectorModifier_modify {
-struct LocalObject {
+struct hkbTransformVectorModifier {
     char pad00[0xa3];
     uint8_t flag;
 };
 
-void hkbTransformVectorModifierUtils_modifyInternal(LocalObject* object);
+void hkbTransformVectorModifierUtils_modifyInternal(hkbTransformVectorModifier* object);
 
-void hkbTransformVectorModifier_modify(LocalObject* object)
+void hkbTransformVectorModifier_modify(hkbTransformVectorModifier* object)
 {
     if (object->flag != 0)
         hkbTransformVectorModifierUtils_modifyInternal(object);

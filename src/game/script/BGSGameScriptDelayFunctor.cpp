@@ -34,14 +34,14 @@ bool GameScript_DelayFunctor_WantsRequeue()
 
 // @f4 0x1412d4610
 namespace ns_GameScript_DelayFunctor_Save {
-struct Cursor
+struct StreamBuffer
 {
     uint8_t  unk00[0x10];
-    uint8_t* position; // 0x10
+    uint8_t* pHead; // 0x10
 };
 
 // A save buffer: writes go straight into memory when it has a cursor, otherwise through the virtual writer.
-struct Buffer
+struct BSStorage
 {
     virtual void     unk00();
     virtual void     unk01();
@@ -55,43 +55,43 @@ struct Buffer
     template <class T>
     __forceinline uint32_t Write(T value)
     {
-        if (direct && cursor)
+        if (UseStreamBuffer && cursor)
         {
             uint32_t error = BSStorage_PrepareStreamBuffer(sizeof(T));
             if (error)
             {
                 return error;
             }
-            Cursor* target = cursor;
-            *reinterpret_cast<T*>(target->position) = value;
-            target->position += sizeof(T);
+            StreamBuffer* target = cursor;
+            *reinterpret_cast<T*>(target->pHead) = value;
+            target->pHead += sizeof(T);
             return 0;
         }
         return WriteBytes(sizeof(T), &value);
     }
 
     uint64_t          unk08;
-    Cursor* cursor; // 0x10
-    bool              direct; // 0x18
+    StreamBuffer* cursor; // 0x10
+    bool              UseStreamBuffer; // 0x18
 };
 
-struct Object
+struct DelayFunctor
 {
     virtual void    unk00();
     virtual void    unk01();
     virtual void    unk02();
     virtual void    unk03();
     virtual uint8_t GetType();                        // slot 4
-    virtual bool    SaveData(Buffer* buffer); // slot 5
+    virtual bool    SaveData(BSStorage* buffer); // slot 5
 
-    bool GameScript_DelayFunctor_Save(Buffer* buffer);
+    bool GameScript_DelayFunctor_Save(BSStorage* buffer);
 
     uint32_t unk08;
     uint32_t id; // 0x0C
 };
 
 // Writes the object's type byte and id, then its own data.
-bool Object::GameScript_DelayFunctor_Save(Buffer* buffer)
+bool DelayFunctor::GameScript_DelayFunctor_Save(BSStorage* buffer)
 {
     uint8_t type = GetType();
     if (type < 0x1F && !buffer->Write(type) && !buffer->Write(id) && SaveData(buffer))
@@ -204,26 +204,26 @@ namespace GameScript
 
 // @f4 0x1412d4820
 namespace ns_GameScript_DelayFunctor_Load {
-class Stream
+class BSStorage
 {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual int Read(uint32_t size, void* out);
 };
 
-class Object
+class DelayFunctor
 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual bool Load(Stream* stream, uint32_t arg, void* extra);
+    virtual bool Load(BSStorage* stream, uint32_t arg, void* extra);
 
-    bool GameScript_DelayFunctor_Load(Stream* stream, uint32_t arg, void* extra);
+    bool GameScript_DelayFunctor_Load(BSStorage* stream, uint32_t arg, void* extra);
 
     char pad08[4];
     uint32_t value;     // 0x0c
 };
 
-bool Object::GameScript_DelayFunctor_Load(Stream* stream, uint32_t arg, void* extra)
+bool DelayFunctor::GameScript_DelayFunctor_Load(BSStorage* stream, uint32_t arg, void* extra)
 {
     uint32_t v;
     if (stream->Read(4, &v) == 0)

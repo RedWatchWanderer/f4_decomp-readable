@@ -7,7 +7,7 @@
 #include "havok_base.h"
 
 // @f4 0x141fd3530
-struct hkbGeneratorOutputTracks
+struct Tracks
 {
     uint8_t pad0[0x14];
     int16_t m14;
@@ -16,7 +16,7 @@ struct hkbGeneratorOutputTracks
 
 struct hkbGeneratorOutput
 {
-    hkbGeneratorOutputTracks* m_tracks;
+    Tracks* m_tracks;
     bool m_deleteTracks;
 };
 
@@ -47,11 +47,11 @@ void hkbMoveCharacterModifierUtils::modifyInternal(hkbMoveCharacterModifier& mod
     elapsed += timeOffset;
     __m128 wide = _mm_set1_ps(elapsed);
     __m128 offsetMS = _mm_mul_ps(wide, mod.m_offsetPerSecondMS);
-    hkbGeneratorOutputTracks* tracks = inOut.m_tracks;
+    Tracks* tracks = inOut.m_tracks;
     hkQuaternionf* rot = (hkQuaternionf*)((uint8_t*)tracks + 0x10 + tracks->m14);
     hkVector4f offsetWS;
     hkVector4f_setRotatedDir_hkQuaternionf(&offsetWS, rot, (const hkVector4f*)&offsetMS);
-    hkbGeneratorOutputTracks* outTracks = inOut.m_tracks;
+    Tracks* outTracks = inOut.m_tracks;
     __m128* dst = (__m128*)((uint8_t*)outTracks + outTracks->m14);
     _mm_store_ps((float*)dst, _mm_add_ps(_mm_load_ps((const float*)dst), *(__m128*)&offsetWS));
 }

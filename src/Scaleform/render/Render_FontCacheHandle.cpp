@@ -12,14 +12,14 @@ struct ListHead {
 	ListHead* prev;
 };
 
-struct Node {
-	Node* next;
-	Node* prev;
+struct FontCacheHandle {
+	FontCacheHandle* next;
+	FontCacheHandle* prev;
 	void* unk10;
 	void* unk18;
 };
 
-struct Owner {
+struct FontCacheHandleManager {
 	uint8_t unk00[0x38];
 	ListHead lists[1];
 	uint8_t unk48[0x18];
@@ -29,19 +29,19 @@ struct Owner {
 extern void* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImpl_Release(void*);
-void Scaleform_Render_GlyphCache_CleanUpFont(void* owner, Node* node);
+void Scaleform_Render_GlyphCache_CleanUpFont(void* owner, FontCacheHandle* node);
 void Scaleform_Render_GlyphCache_MergeCacheSlots(void* owner);
 
-void Scaleform_Render_FontCacheHandleManager_destroyFontList_NTS(Owner* owner, int index)
+void Scaleform_Render_FontCacheHandleManager_destroyFontList_NTS(FontCacheHandleManager* owner, int index)
 {
 	ListHead* head = &owner->lists[index];
-	Node* node = (Node*)head->prev;
+	FontCacheHandle* node = (FontCacheHandle*)head->prev;
 	if ((ListHead*)node == head)
 		return;
 
 	bool notified = false;
 	while (true) {
-		Node* nextNode = node->prev;
+		FontCacheHandle* nextNode = node->prev;
 		if (index != 1) {
 			void* unk = node->unk18;
 			*(void**)((uint8_t*)unk + 0x30) = 0;
@@ -57,9 +57,9 @@ void Scaleform_Render_FontCacheHandleManager_destroyFontList_NTS(Owner* owner, i
 			}
 		}
 		void* mgr = Scaleform_Memory_pGlobalHeap;
-		(*(void(**)(void*, Node*))(*(uint8_t**)mgr + 0x60))(mgr, node);
+		(*(void(**)(void*, FontCacheHandle*))(*(uint8_t**)mgr + 0x60))(mgr, node);
 		node = nextNode;
-		if (nextNode == (Node*)head)
+		if (nextNode == (FontCacheHandle*)head)
 			break;
 	}
 

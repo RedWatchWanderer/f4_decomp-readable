@@ -304,7 +304,7 @@ static inline void Swap(T& x, T& y)
     x = tmp;
 }
 
-struct Owner
+struct ScriptFoundCallback
 {
     uint64_t pad00;
     BSSpinLock lock;            // 0x08
@@ -314,7 +314,7 @@ struct Owner
     void ScriptFoundCallback_SwapScriptSet(Other* other);
 };
 
-void Owner::ScriptFoundCallback_SwapScriptSet(Other* other)
+void ScriptFoundCallback::ScriptFoundCallback_SwapScriptSet(Other* other)
 {
     BSAutoLock guard(&lock);
     Data* o = other ? &other->data : 0;

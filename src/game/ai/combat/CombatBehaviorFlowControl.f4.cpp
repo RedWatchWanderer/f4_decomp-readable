@@ -143,7 +143,7 @@ uint32_t UnsignedInt(uint32_t max);
 }
 
 // The engine's pooled string handle.  src: PC_PDB_2019 (BSFixedString)
-struct Unknown_String {
+struct BSFixedString {
     const char* data;
 };
 
@@ -162,7 +162,7 @@ public:
     virtual void GetType();
     virtual float Unk50();
 
-    Unknown_String Name;
+    BSFixedString Name;
     CombatBehaviorTreeNode* pParent;
     CombatBehaviorTreeNode** pChildArray;
     uint32_t uiChildCount;

@@ -63,17 +63,17 @@ void* getVtablehclConvexGeometryShape()
 
 // @f4 0x141dface0
 namespace ns_hclConvexGeometryShape_ctor_hkFinishLoadedObjectFlag {
-struct Object
+struct hclConvexGeometryShape
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int m_type;
 };
 extern void* hclConvexGeometryShape_vftable[];
 
-Object* hclConvexGeometryShape_ctor(Object* apThis)
+hclConvexGeometryShape* hclConvexGeometryShape_ctor(hclConvexGeometryShape* apThis)
 {
-	apThis->u10 = 9;
+	apThis->m_type = 9;
 	apThis->pVtable = hclConvexGeometryShape_vftable;
 	return apThis;
 }
@@ -146,13 +146,13 @@ void hclConvexGeometryShape_createTransformedShapeVirtual(void)
 
 // @f4 0x141dfadd0
 namespace ns_hclConvexGeometryShape_getClosestPoint4 {
-struct Context {};
+struct hclConvexGeometryShape {};
 
-void hclConvexGeometryShape_getClosestPoint(Context* context, const __m128* input, const __m128* lane, uint16_t index,
+void hclConvexGeometryShape_getClosestPoint(hclConvexGeometryShape* context, const __m128* input, const __m128* lane, uint16_t index,
                    const __m128* first, const __m128* second, __m128* output);
 
 // Runs the helper once per lane of a four-wide vector and gathers the first component of each output.
-void hclConvexGeometryShape_getClosestPoint4(Context* context, const __m128* input, const __m128* values, const uint16_t* indices,
+void hclConvexGeometryShape_getClosestPoint4(hclConvexGeometryShape* context, const __m128* input, const __m128* values, const uint16_t* indices,
                    const __m128* first, const __m128* second, __m128* result)
 {
     __m128 lane;
@@ -172,13 +172,13 @@ void hclConvexGeometryShape_getClosestPoint4(Context* context, const __m128* inp
 
 // @f4 0x141dfaf40
 namespace ns_hclConvexGeometryShape_getClosestPoint4Virtual {
-struct Context {};
+struct hclConvexGeometryShape {};
 
-void hclConvexGeometryShape_getClosestPoint(Context* context, const __m128* input, const __m128* lane, uint16_t index,
+void hclConvexGeometryShape_getClosestPoint(hclConvexGeometryShape* context, const __m128* input, const __m128* lane, uint16_t index,
                    const __m128* first, const __m128* second, __m128* output);
 
 // Runs the helper once per lane of a four-wide vector and gathers the first component of each output.
-void hclConvexGeometryShape_getClosestPoint4Virtual(Context* context, const __m128* input, const __m128* values, const uint16_t* indices,
+void hclConvexGeometryShape_getClosestPoint4Virtual(hclConvexGeometryShape* context, const __m128* input, const __m128* values, const uint16_t* indices,
                    const __m128* first, const __m128* second, __m128* result)
 {
     __m128 lane;

@@ -170,7 +170,7 @@ void GameMenuBase::AdvanceMovie(float timeDelta, uint32_t currentTime)
 
 // @f4 0x14210ef10
 namespace ns_IMenu_DoAdvanceMovie {
-class Interface
+class Movie
 {
 public:
     virtual void unknown000();
@@ -200,18 +200,18 @@ public:
     virtual void unknown0c0(uint32_t context, uint32_t value, bool flag);
 };
 
-struct Object
+struct IMenu
 {
     uint8_t unknown000[0x40];
-    Interface* owner;
+    Movie* pUIMovie;
     uint8_t unknown048[0x14];
-    uint32_t count;
+    uint32_t AdvanceWithoutRenderCount;
 };
 
-void IMenu_DoAdvanceMovie(Object* object, uint32_t context)
+void IMenu_DoAdvanceMovie(IMenu* object, uint32_t context)
 {
-    _InterlockedIncrement((long*)&object->count);
-    object->owner->unknown0c0(context, 2, true);
+    _InterlockedIncrement((long*)&object->AdvanceWithoutRenderCount);
+    object->pUIMovie->unknown0c0(context, 2, true);
 }
 }   // namespace ns_IMenu_DoAdvanceMovie
 
@@ -228,7 +228,7 @@ struct SafeRect
 };
 
 // Layout mirrored from the value type used by the Scaleform code (src: PDB 1.10.155).
-struct GFxValue
+struct Value
 {
     void* pObjectInterface; // +0x00
     union
@@ -270,13 +270,13 @@ struct GFxMovie
 struct IMenu
 {
     char pad0[0x20];
-    GFxValue MenuObj;       // +0x20
+    Value MenuObj;       // +0x20
     void* pUIMovieObject;   // +0x40
 };
 
 extern "C" bool Scaleform_GFx_Value_ObjectInterface_HasMember(void* pObjectInterface, void* pStringManaged, const char* name, bool isString);
-extern "C" void Scaleform_GFx_Value_ObjectInterface_Invoke(void* pObjectInterface, void* pStringManaged, void* pUnused, const char* name, GFxValue* args, unsigned __int64 count, bool isString);
-extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* pObjectInterface, GFxValue* value, void* pObject);
+extern "C" void Scaleform_GFx_Value_ObjectInterface_Invoke(void* pObjectInterface, void* pStringManaged, void* pUnused, const char* name, Value* args, unsigned __int64 count, bool isString);
+extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* pObjectInterface, Value* value, void* pObject);
 
 // IMenu::OnSetSafeRect (src: PDB 1.10.155)
 void IMenu_OnSetSafeRect(IMenu* self)
@@ -296,14 +296,14 @@ void IMenu_OnSetSafeRect(IMenu* self)
     if (!Scaleform_GFx_Value_ObjectInterface_HasMember(self->MenuObj.pObjectInterface, self->MenuObj.mValue.pObject, str_SetSafeRect, menuType == 10))
         return;
 
-    GFxValue paramsA[2];
+    Value paramsA[2];
     paramsA[0].SetNumber(safeRect.x1);
     menuType = self->MenuObj.Type & 0x8f;
     paramsA[1].SetNumber(safeRect.y1);
 
     Scaleform_GFx_Value_ObjectInterface_Invoke(self->MenuObj.pObjectInterface, self->MenuObj.mValue.pObject, nullptr, str_SetSafeRect, paramsA, 2, menuType == 10);
 
-    GFxValue* cursor = paramsA + 2;
+    Value* cursor = paramsA + 2;
     for (int i = 1; i >= 0; --i)
     {
         unsigned int releaseFlags = (cursor - 1)->typeBits.flags;
@@ -320,18 +320,18 @@ void IMenu_OnSetSafeRect(IMenu* self)
 
 // @f4 0x14210f210
 namespace ns_IMenu_SetMenuCodeObject {
-struct Object;
+struct IMenu;
 
-struct Object
+struct IMenu
 {
 	char pad00[0x20];
 	Member20_Object k20;
 };
 
 void Scaleform_GFx_Movie_GetVariable(unsigned __int64, void*);
-void SWFToCodeFunctionHandler_RegisterCodeObject(Object*, unsigned __int64, void*);
+void SWFToCodeFunctionHandler_RegisterCodeObject(IMenu*, unsigned __int64, void*);
 
-void IMenu_SetMenuCodeObject(Object* apThis, unsigned __int64 auiArg1)
+void IMenu_SetMenuCodeObject(IMenu* apThis, unsigned __int64 auiArg1)
 {
 	Scaleform_GFx_Movie_GetVariable(auiArg1, &apThis->k20);
 	SWFToCodeFunctionHandler_RegisterCodeObject(apThis, auiArg1, &apThis->k20);
@@ -343,33 +343,33 @@ namespace ns_IMenu_ReleaseMenuCodeObject {
 void SWFToCodeFunctionHandler_UnregisterCodeObject(void* first, void* second);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* first, void* second, void* third);
 
-struct Handle
+struct Value
 {
-    void* unk00;
-    uint32_t flags;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0C;
-    void* unk10;
+    void* mValue;
 };
 
-struct Holder
+struct IMenu
 {
     char pad00[0x20];
-    Handle handle;
+    Value MenuObj;
 };
 
-void IMenu_ReleaseMenuCodeObject(Holder* self)
+void IMenu_ReleaseMenuCodeObject(IMenu* self)
 {
-    Handle* handle = &self->handle;
+    Value* handle = &self->MenuObj;
     SWFToCodeFunctionHandler_UnregisterCodeObject(self, handle);
-    if ((uint8_t)(handle->flags >> 6) & 1)
+    if ((uint8_t)(handle->Type >> 6) & 1)
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(handle->unk00, handle, handle->unk10);
-        handle->unk00 = 0;
-        handle->flags = 0;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(handle->pObjectInterface, handle, handle->mValue);
+        handle->pObjectInterface = 0;
+        handle->Type = 0;
     }
     else
     {
-        handle->flags = 0;
+        handle->Type = 0;
     }
 }
 }   // namespace ns_IMenu_ReleaseMenuCodeObject
@@ -379,19 +379,19 @@ namespace ns_IMenu_SetCaptureThreadID {
 extern "C" void* Scaleform_GetCurrentThreadId();
 extern "C" void Scaleform_MemoryHeap_AssignToCurrentThread(void* self);
 
-struct Cls {
+struct IMenu {
     uint8_t unk00[0x40];
-    void* ptr40;
+    void* pUIMovie;
 };
 
-extern "C" void IMenu_SetCaptureThreadID(Cls* self)
+extern "C" void IMenu_SetCaptureThreadID(IMenu* self)
 {
-    void* p = self->ptr40;
+    void* p = self->pUIMovie;
     if (p != nullptr) {
         void** vtable = *reinterpret_cast<void***>(p);
         void* r = Scaleform_GetCurrentThreadId();
         reinterpret_cast<void(*)(void*, void*)>(vtable[0x1b])(p, r);
-        void* q = self->ptr40;
+        void* q = self->pUIMovie;
         void** vt2 = *reinterpret_cast<void***>(q);
         void* r2 = reinterpret_cast<void*(*)(void*)>(vt2[0x30])(q);
         Scaleform_MemoryHeap_AssignToCurrentThread(r2);
@@ -611,20 +611,20 @@ bool IMenu_IsShutdownRenderingComplete_Owner::IMenu_IsShutdownRenderingComplete(
 // @f4 0x14210f530
 namespace ns_IMenu_UpdateFlag {
 // An object with 32-bit flags at +0x58.  src: reasoned name
-struct Flags {
+struct IMenu {
     char unknown000[0x58];
-    uint32_t bits;
+    uint32_t uiMenuFlags;
 
     void IMenu_UpdateFlag(uint32_t mask, bool on);
 };
 
 // Sets or clears the masked flags.
-void Flags::IMenu_UpdateFlag(uint32_t mask, bool on)
+void IMenu::IMenu_UpdateFlag(uint32_t mask, bool on)
 {
     if (on)
-        bits |= mask;
+        uiMenuFlags |= mask;
     else
-        bits &= ~mask;
+        uiMenuFlags &= ~mask;
 }
 }   // namespace ns_IMenu_UpdateFlag
 
@@ -677,9 +677,9 @@ void GameMenuBase::OnMenuStackChanged(const BSFixedString& menuName, bool onStac
 
 // @f4 0x14210f5b0
 namespace ns_IMenu_OnAddedToMenuStack {
-class Object;
+class IMenu;
 
-class Object
+class IMenu
 {
 
 public:
@@ -695,21 +695,21 @@ public:
 	virtual void V9();
 	virtual void V10();
 	char pad08[0x50];
-	unsigned int u58;
+	unsigned int uiMenuFlags;
 };
 
-void IMenu_OnAddedToMenuStack(Object* apThis)
+void IMenu_OnAddedToMenuStack(IMenu* apThis)
 {
-	apThis->u58 = apThis->u58 | 0x40;
+	apThis->uiMenuFlags = apThis->uiMenuFlags | 0x40;
 	apThis->V10();
 }
 }   // namespace ns_IMenu_OnAddedToMenuStack
 
 // @f4 0x14210f5d0
 namespace ns_IMenu_OnRemovedFromMenuStack {
-class Object;
+class IMenu;
 
-class Object
+class IMenu
 {
 
 public:
@@ -725,12 +725,12 @@ public:
 	virtual void V9();
 	virtual void V10();
 	char pad08[0x50];
-	unsigned int u58;
+	unsigned int uiMenuFlags;
 };
 
-void IMenu_OnRemovedFromMenuStack(Object* apThis)
+void IMenu_OnRemovedFromMenuStack(IMenu* apThis)
 {
-	apThis->u58 = apThis->u58 & 0xffffffbf;
+	apThis->uiMenuFlags = apThis->uiMenuFlags & 0xffffffbf;
 	apThis->V10();
 }
 }   // namespace ns_IMenu_OnRemovedFromMenuStack
@@ -1052,18 +1052,18 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct RTHandle {
+    Object* pData;
 
-    ObjectPtr* Scaleform_Render_ContextImpl_RTHandle_ctor_IMenu(const ObjectPtr& other);
+    RTHandle* Scaleform_Render_ContextImpl_RTHandle_ctor_IMenu(const RTHandle& other);
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Render_ContextImpl_RTHandle_ctor_IMenu(const ObjectPtr& other)
+RTHandle* RTHandle::Scaleform_Render_ContextImpl_RTHandle_ctor_IMenu(const RTHandle& other)
 {
-    if (other.object)
-        Scaleform_RefCountImpl_AddRef(other.object);
-    object = other.object;
+    if (other.pData)
+        Scaleform_RefCountImpl_AddRef(other.pData);
+    pData = other.pData;
     return this;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_RTHandle_ctor_IMenu
@@ -1074,13 +1074,13 @@ extern "C" void IMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct IMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *IMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::IMenu_scalar_deleting_dtor(unsigned int flag)
+void *IMenu::IMenu_scalar_deleting_dtor(unsigned int flag)
 {
     IMenu_dtor(this);
 

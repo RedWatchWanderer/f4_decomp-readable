@@ -271,7 +271,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
 extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
 void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
 
-struct Item {
+struct FanFgResidualS {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -300,15 +300,15 @@ inline void* HeapAllocate(size_t a_size)
     return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
 }
 
-Item* std_Allocate_FanFgResidualS(size_t a_count)
+FanFgResidualS* std_Allocate_FanFgResidualS(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(FanFgResidualS) < a_count ||
+               (block = HeapAllocate(a_count * sizeof(FanFgResidualS))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<FanFgResidualS*>(block);
 }
 }   // namespace ns_std_Allocate_FanFgResidualS
 
@@ -742,9 +742,9 @@ struct Element {
     uint8_t unk00[0x20];
 };
 
-struct Record {
-    uint32_t a;
-    uint32_t b;
+struct FanFgResidualS {
+    uint32_t resOffset;
+    uint32_t resScale;
     Element items[4];
 };
 
@@ -753,10 +753,10 @@ void FR2MatrixVTC_float_dtor(Element* element);                                 
 void eh_vector_copy_constructor_iterator(void* destination, const void* source, uint64_t size, int32_t count,
                    void (*copy)(Element*, const Element*), void (*destroy)(Element*));
 
-Record* FanFgResidualS_ctor_FanFgFile(Record* record, const Record* other)
+FanFgResidualS* FanFgResidualS_ctor_FanFgFile(FanFgResidualS* record, const FanFgResidualS* other)
 {
-    record->a = other->a;
-    record->b = other->b;
+    record->resOffset = other->resOffset;
+    record->resScale = other->resScale;
     eh_vector_copy_constructor_iterator(record->items, other->items, sizeof(Element), 4, FR2MatrixVTC_float_ctor_BSFaceGenUtils, FR2MatrixVTC_float_dtor);
     return record;
 }
@@ -764,7 +764,7 @@ Record* FanFgResidualS_ctor_FanFgFile(Record* record, const Record* other)
 
 // @f4 0x142932d20
 namespace ns_FanFgResidualS_ctor_FanFgFile_2 {
-struct Object {
+struct FanFgResidualS {
     char pad00[8];
     char items[4][0x20];  // 08
 };
@@ -773,7 +773,7 @@ void FR2MatrixVTC_float_dtor(void* item);
 void eh_vector_constructor_iterator(void* items, size_t size, int count, void (*construct)(void*), void (*destroy)(void*));
 
 // Constructs the four 0x20-byte items at +8.
-Object* FanFgResidualS_ctor_FanFgFile_2(Object* object)
+FanFgResidualS* FanFgResidualS_ctor_FanFgFile_2(FanFgResidualS* object)
 {
     eh_vector_constructor_iterator(object->items, 0x20, 4, FR2MatrixVTC_float_ctor_BSFaceGenDB, FR2MatrixVTC_float_dtor);
     return object;
@@ -1062,13 +1062,13 @@ namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
-struct Element {
+struct FanFgResidualS {
     char data[0x88];
 };
 struct Vector {
-    Element* first;
-    Element* last;
-    Element* end;
+    FanFgResidualS* first;
+    FanFgResidualS* last;
+    FanFgResidualS* end;
 };
 size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(Vector* vector, size_t count);
 void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reallocate(Vector* vector, size_t capacity);
@@ -1222,7 +1222,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
 extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
 void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
 
-struct Item {
+struct FanFgResidualS {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -1253,18 +1253,18 @@ inline void* HeapAllocate(size_t a_size)
 
 // The allocator object; this function does not use it.
 struct Allocator {
-    Item* std_Wrap_alloc_std_allocator_FanFgResidualS_allocate(size_t a_count);
+    FanFgResidualS* std_Wrap_alloc_std_allocator_FanFgResidualS_allocate(size_t a_count);
 };
 
-Item* Allocator::std_Wrap_alloc_std_allocator_FanFgResidualS_allocate(size_t a_count)
+FanFgResidualS* Allocator::std_Wrap_alloc_std_allocator_FanFgResidualS_allocate(size_t a_count)
 {
     void* block = 0;
     if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
-               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(FanFgResidualS) < a_count ||
+               (block = HeapAllocate(a_count * sizeof(FanFgResidualS))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<FanFgResidualS*>(block);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_FanFgResidualS_allocate
 
@@ -1403,7 +1403,7 @@ fail:
 
 // @f4 0x142933cb0
 namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear {
-struct Object
+struct FanFgResidualS
 {
     uint64_t unk00;
     uint8_t body[0x80];
@@ -1411,8 +1411,8 @@ struct Object
 
 struct EntryList
 {
-    Object* begin;
-    Object* end;
+    FanFgResidualS* begin;
+    FanFgResidualS* end;
 };
 
 void eh_vector_destructor_iterator(void* item, uint32_t count, uint32_t stride, void* destructor);
@@ -1420,15 +1420,15 @@ void FR2MatrixVTC_float_dtor();
 
 void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear(EntryList* list)
 {
-    Object* end = list->end;
-    Object* current = list->begin;
+    FanFgResidualS* end = list->end;
+    FanFgResidualS* current = list->begin;
 
     if (current != end)
     {
         do
         {
             eh_vector_destructor_iterator(&current->body, 0x20, 0x20 - 0x1c, (void*)&FR2MatrixVTC_float_dtor);
-            current = (Object*)((char*)current + 0x88);
+            current = (FanFgResidualS*)((char*)current + 0x88);
         } while (current != end);
         list->begin = list->begin;
     }
@@ -1512,7 +1512,7 @@ void std_allocator_short_deallocate(void*, void* block)
 
 // @f4 0x142933fa0
 namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_erase {
-struct Entry {
+struct FanFgResidualS {
     void* object;
     void (*release)(void*);
 };
@@ -1520,19 +1520,19 @@ struct Entry {
 struct IteratorTag {};
 
 struct Iterator : IteratorTag {
-    Entry* position;
+    FanFgResidualS* position;
     Iterator() : position(0) {}
-    Iterator(Entry* start) : position(start) {}
+    Iterator(FanFgResidualS* start) : position(start) {}
 };
 
 struct EntryArray {
-    Entry* first;
-    Entry* last;
+    FanFgResidualS* first;
+    FanFgResidualS* last;
     Iterator std_vector_FanFgResidualS_std_allocator_FanFgResidualS_erase(Iterator from, Iterator to);
 };
 
-Entry* std_Move_FanFgResidualS_FanFgResidualS(Entry* from, Entry* to, Entry* dest, IteratorTag tag);
-void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(EntryArray* array, Entry* from, Entry* to);
+FanFgResidualS* std_Move_FanFgResidualS_FanFgResidualS(FanFgResidualS* from, FanFgResidualS* to, FanFgResidualS* dest, IteratorTag tag);
+void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(EntryArray* array, FanFgResidualS* from, FanFgResidualS* to);
 void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear(EntryArray* array);
 
 // Removes the entries in [from, to) and returns an iterator to the entry now at 'from'.
@@ -1543,7 +1543,7 @@ Iterator EntryArray::std_vector_FanFgResidualS_std_allocator_FanFgResidualS_eras
         return from;
     }
     if (from.position != to.position) {
-        Entry* newLast = std_Move_FanFgResidualS_FanFgResidualS(to.position, last, from.position, from);
+        FanFgResidualS* newLast = std_Move_FanFgResidualS_FanFgResidualS(to.position, last, from.position, from);
         std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(this, newLast, last);
         last = newLast;
         return from;

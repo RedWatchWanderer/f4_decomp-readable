@@ -72,18 +72,18 @@ hkRemoteObjectProcess* hkRemoteObjectProcess::hkRemoteObjectProcess_ctor()
 
 // @f4 0x141a8f050
 namespace ns_hkRemoteObjectProcess_dtor {
-struct Object;
+struct hkRemoteObjectProcess;
 struct Object2;
 
-struct Object
+struct hkRemoteObjectProcess
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
     void* m10; // +0x10
     uint8_t pad18[0x28];
-    void* m40; // +0x40
-    int m48; // +0x48
-    int m4c; // +0x4c
+    void* m_listeners_m_data; // +0x40
+    int m_listeners_m_size; // +0x48
+    int m_listeners_m_capacityAndFlags; // +0x4c
 };
 
 struct Object2
@@ -101,18 +101,18 @@ extern unsigned char hkRemoteObjectProcess_vftable_hkReferencedObject[];
 extern unsigned char hkRemoteObjectProcess_vftable_hkProcess[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hkRemoteObjectProcess_dtor(Object* apArg1)
+void* hkRemoteObjectProcess_dtor(hkRemoteObjectProcess* apArg1)
 {
     apArg1->m0 = hkRemoteObjectProcess_vftable_hkReferencedObject;
     apArg1->m10 = hkRemoteObjectProcess_vftable_hkProcess;
-    int value = (&apArg1->m4c)[0];
-    apArg1->m48 = 0;
+    int value = (&apArg1->m_listeners_m_capacityAndFlags)[0];
+    apArg1->m_listeners_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m40, (value & 0x3fffffff) * 8);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_listeners_m_data, (value & 0x3fffffff) * 8);
     }
-    apArg1->m40 = 0;
-    apArg1->m4c = 0x80000000;
+    apArg1->m_listeners_m_data = 0;
+    apArg1->m_listeners_m_capacityAndFlags = 0x80000000;
     apArg1->m10 = hkProcess_vftable;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -135,21 +135,21 @@ struct Array
 };
 
 // The listener owner: its listener array at +0x40.
-struct Owner
+struct hkRemoteObjectProcess
 {
     void* unk00;
     void* unk08;
     void* unk10;
     void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
+    void* m_inStream;
+    void* m_outStream;
+    void* m_displayHandler;
+    void* m_processHandler;
     Array m_listeners;  // 40
 };
 
 // Appends a listener pointer to the owner's array, growing it by one step first when it is full.
-void hkRemoteObjectProcess_addListener(Owner* self, void* listener)
+void hkRemoteObjectProcess_addListener(hkRemoteObjectProcess* self, void* listener)
 {
     Array& a = self->m_listeners;
     int n = a.m_capacity & 0x3fffffff;

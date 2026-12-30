@@ -2684,17 +2684,17 @@ struct __declspec(align(16)) Future
     Vec4 v1;
 };
 
-struct Node
+struct hknpStableAngularSchema3d
 {
-    Vec4 unk00;
+    Vec4 m_data;
     void* unk10;
     void* unk18;
     void* unk20;
     void* unk28;
-    Vec4 unk30;
-    Vec4 unk40;
-    Vec4 unk50;
-    Vec4 unk60;
+    Vec4 m_worldComA;
+    Vec4 m_worldComB;
+    Vec4 m_coreFromWorldA;
+    Vec4 m_coreFromWorldB;
 };
 
 void hknpAtomSolverFunctions_getFuturePositions(void* context, void* argument, Vec4* first, Vec4* second, void* fifth, Vec4* sixth, Vec4* seventh, Future* out1, Future* out2);
@@ -2702,19 +2702,19 @@ void hknpAtomSolverFunctions_solveQuatAngular3D_hknpVelocityAccumulator(Vec4* fi
 
 // Solve the stable angular 3D constraint atom.
 // src: PC_PDB_2019 0x1417a73b0
-void hknpAtomSolverFunctions_solveStableAngularConstraint3d(void* context, void* temp, Node* node, void* mA, void* mB, void* temps)
+void hknpAtomSolverFunctions_solveStableAngularConstraint3d(void* context, void* temp, hknpStableAngularSchema3d* node, void* mA, void* mB, void* temps)
 {
     Future out1;
     Future out2;
-    hknpAtomSolverFunctions_getFuturePositions(context, mA, &node->unk30, &node->unk50, mB, &node->unk40, &node->unk60, &out1, &out2);
+    hknpAtomSolverFunctions_getFuturePositions(context, mA, &node->m_worldComA, &node->m_coreFromWorldA, mB, &node->m_worldComB, &node->m_coreFromWorldB, &out1, &out2);
 
     Vec4 saved1 = out1.v0;
     Vec4 saved2 = out2.v0;
 
     Vec4 packed;
-    __m128 source = _mm_load_ps(&node->unk30.x);
+    __m128 source = _mm_load_ps(&node->m_worldComA.x);
     __m128 wide = _mm_shuffle_ps(source, source, 0xff);
-    __m128 other = _mm_load_ps(&node->unk00.x);
+    __m128 other = _mm_load_ps(&node->m_data.x);
     _mm_store_ps(&packed.x, wide);
     __m128 mixed = _mm_shuffle_ps(other, other, 0xaa);
     __m128 yBroadcast = _mm_shuffle_ps(other, other, 0x55);

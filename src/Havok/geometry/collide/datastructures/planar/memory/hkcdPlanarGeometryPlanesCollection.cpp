@@ -125,18 +125,18 @@ void hkcdPlanarGeometryPlanesCollection_append(hkcdPlanarGeometryPlanesCollectio
 
 // @f4 0x141f24170
 namespace ns_hkcdPlanarGeometryPlanesCollection_weldPlanes {
-struct Object;
+struct hkcdPlanarGeometryPlanesCollection;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct hkcdPlanarGeometryPlanesCollection
 {
     uint8_t pad0[0x20];
     unsigned char m20;
     uint8_t pad21[0xf];
-    Object2* m30;
+    Object2* m_cache;
 };
 
 struct Object2
@@ -188,7 +188,7 @@ void* hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(v
 void* hkcdPlanarGeometryWeldUtil_weldPlanes(void*, void*, void*);
 extern "C" __declspec(dllimport) Object4* __stdcall TlsGetValue(int);
 
-void hkcdPlanarGeometryPlanesCollection_weldPlanes(Object* apArg1, void* apArg2)
+void hkcdPlanarGeometryPlanesCollection_weldPlanes(hkcdPlanarGeometryPlanesCollection* apArg1, void* apArg2)
 {
     StackObj20 tmp;
     StackObj30 tmp2;
@@ -200,7 +200,7 @@ void hkcdPlanarGeometryPlanesCollection_weldPlanes(Object* apArg1, void* apArg2)
     tmp.mc = 0x80000000;
     hkcdPlanarGeometryWeldUtil_weldPlanes(&apArg1->m20, &tmp2, (apArg2 != 0 ? (void*)(apArg2) : (void*)(&tmp)));
     hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(&apArg1->m20, &tmp2);
-    Object2* value8 = apArg1->m30;
+    Object2* value8 = apArg1->m_cache;
     if (value8 != 0)
     {
         int value4 = value8->mc;
@@ -216,7 +216,7 @@ void hkcdPlanarGeometryPlanesCollection_weldPlanes(Object* apArg1, void* apArg2)
         (&value8->mc)[0] = 0x80000000;
         Object4* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result4->m58->vf2(value8, 0x30);
-        (&apArg1->m30)[0] = 0;
+        (&apArg1->m_cache)[0] = 0;
     }
     int remapCount = tmp.mc;
     (&tmp.m8)[0] = 0;
@@ -243,10 +243,10 @@ void hkcdPlanarGeometryPlanesCollection_weldPlanes(Object* apArg1, void* apArg2)
 
 // @f4 0x141f248c0
 namespace ns_hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets {
-struct Object;
+struct hkcdPlanarGeometryPlanesCollection;
 struct Object2;
 
-struct Object
+struct hkcdPlanarGeometryPlanesCollection
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -260,7 +260,7 @@ struct Object2
 
 void hkcdPlanarGeometryWeldUtil_computeMappingBetweenPlaneSets(void*, void*, void*, int);
 
-void hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(Object2* apArg1, Object* apArg2, void* apArg3)
+void hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(Object2* apArg1, hkcdPlanarGeometryPlanesCollection* apArg2, void* apArg3)
 {
     hkcdPlanarGeometryWeldUtil_computeMappingBetweenPlaneSets(&apArg1->m20, &apArg2->m20, apArg3, 0xfffffff);
 }
@@ -1342,16 +1342,16 @@ template struct hkArray<Elem>;
 
 // @f4 0x141f289c0
 namespace ns_hkcdPlanarGeometryPlanesCollection_clearCaches {
-struct Object;
+struct hkcdPlanarGeometryPlanesCollection;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct hkcdPlanarGeometryPlanesCollection
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    Object2* m_cache; // +0x30
 };
 
 struct Object2
@@ -1387,14 +1387,14 @@ extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) Object4* __stdcall TlsGetValue(int);
 
-void hkcdPlanarGeometryPlanesCollection_clearCaches(Object* apArg1)
+void hkcdPlanarGeometryPlanesCollection_clearCaches(hkcdPlanarGeometryPlanesCollection* apArg1)
 {
-    void* value3 = apArg1->m30;
-    if (apArg1->m30 != 0)
+    void* value3 = apArg1->m_cache;
+    if (apArg1->m_cache != 0)
     {
-        Object2* value = apArg1->m30;
-        int value2 = apArg1->m30->mc;
-        apArg1->m30->m8 = 0;
+        Object2* value = apArg1->m_cache;
+        int value2 = apArg1->m_cache->mc;
+        apArg1->m_cache->m8 = 0;
         if (value2 >= 0)
         {
             ((Object3*)hkContainerHeapAllocator_s_alloc)->vf4(value->m0, (value2 & 0x3fffffff) * 0x10);
@@ -1402,7 +1402,7 @@ void hkcdPlanarGeometryPlanesCollection_clearCaches(Object* apArg1)
         value->m0 = 0;
         value->mc = 0x80000000;
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(value, 0x30);
-        apArg1->m30 = 0;
+        apArg1->m_cache = 0;
         value3 = value;
     }
 }

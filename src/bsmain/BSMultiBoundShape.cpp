@@ -29,14 +29,14 @@ void BSMultiBoundShape_LinkObject(void)
 
 // @f4 0x141cc2bd0
 namespace ns_BSMultiBoundShape_RegisterStreamables {
-struct Object
+struct BSMultiBoundShape
 {
     bool BSMultiBoundShape_RegisterStreamables();
     bool NiObject_RegisterStreamables(); // the base class test
 };
 
 // Forwards to the base class test.
-bool Object::BSMultiBoundShape_RegisterStreamables()
+bool BSMultiBoundShape::BSMultiBoundShape_RegisterStreamables()
 {
     return NiObject_RegisterStreamables() != false;
 }
@@ -70,13 +70,13 @@ BSMultiBoundShape* BSMultiBoundShape_CreateClone(BSMultiBoundShape* self)
 
 // @f4 0x141cc2c20
 namespace ns_BSMultiBoundShape_CopyMembers {
-struct Object;
+struct BSMultiBoundShape;
 struct Arg1;
 
-struct Object
+struct BSMultiBoundShape
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int kCullResult;
 };
 
 struct Arg1
@@ -87,10 +87,10 @@ struct Arg1
 
 void NiObject_CopyMembers();
 
-void BSMultiBoundShape_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSMultiBoundShape_CopyMembers(BSMultiBoundShape* apThis, Arg1* apArg1)
 {
 	NiObject_CopyMembers();
-	unsigned int u102 = apThis->u10;
+	unsigned int u102 = apThis->kCullResult;
 	apArg1->u10 = u102;
 }
 }   // namespace ns_BSMultiBoundShape_CopyMembers

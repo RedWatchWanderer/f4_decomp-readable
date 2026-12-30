@@ -25,23 +25,23 @@ uint64_t Scaleform_ConstructAlt_TreeText(uint64_t p, uint64_t source)
 
 // @f4 0x1423f1790
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeText_NonlocalCloneArg {
-struct Factory;
+struct MemoryHeap;
 
 // The factory's virtual interface; the allocation entry point is at +0x50.
 // src: reasoned name
 struct FactoryVtable {
     void* unused00[10];
-    void* (*allocate)(Factory* self, uint32_t size, uint32_t flags);  // +0x50
+    void* (*allocate)(MemoryHeap* self, uint32_t size, uint32_t flags);  // +0x50
 };
 
 // A factory object.  src: reasoned name
-struct Factory {
+struct MemoryHeap {
     FactoryVtable* vtable;  // +0x00
 };
 
 // An owner whose first member is the factory.  src: reasoned name
-struct FactoryOwner {
-    Factory* factory;  // +0x00
+struct Context {
+    MemoryHeap* pHeap;  // +0x00
 };
 
 // The argument record the new object is initialised from.  src: reasoned name
@@ -53,12 +53,12 @@ struct CreationArg {
 extern "C" void Scaleform_Render_TreeText_NodeData_ctor_ContextImpl(void* created, void** value);
 
 // Finishes the creation through the owner.  src: reasoned name
-extern "C" void Scaleform_Render_ContextImpl_Context_createEntryHelper(FactoryOwner* self, void* created);
+extern "C" void Scaleform_Render_ContextImpl_Context_createEntryHelper(Context* self, void* created);
 
 // Allocates a 0xb0-byte object and initialises it.  src: reasoned name
-void CreateObject(FactoryOwner* self, CreationArg* arg)
+void CreateObject(Context* self, CreationArg* arg)
 {
-    Factory* factory = self->factory;
+    MemoryHeap* factory = self->pHeap;
     void* created = factory->vtable->allocate(factory, 0xB0, 0);
 
     if (created != NULL) {
@@ -168,7 +168,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextLayout_ctor(const Objec
 namespace ns_Scaleform_Render_TreeText_NodeData_ctor {
 // A reference-counted object: the base subobject, two smart pointers and a flag.
 // src: reasoned name
-struct RefCountedThing {
+struct NodeData {
     void** m_pVtable;           // 0x00
     uint8_t m_pad08[0x88];      // 0x08
     void* m_pRef90;             // 0x90
@@ -187,7 +187,7 @@ extern "C" char Scaleform_Render_TreeText_NodeData_vftable[];
 
 // Copies the object, keeping references on the two smart pointers.
 // src: reasoned name
-RefCountedThing* Scaleform_Render_TreeText_NodeData_ctor(RefCountedThing* self, const RefCountedThing* other)
+NodeData* Scaleform_Render_TreeText_NodeData_ctor(NodeData* self, const NodeData* other)
 {
     Scaleform_Render_TreeNode_NodeData_ctor_AS3_All(self, other);
     self->m_pVtable = (void**)Scaleform_Render_TreeText_NodeData_vftable;
@@ -242,9 +242,9 @@ uint64_t Scaleform_Render_TreeText_NodeData_ctor_ContextImpl(uint64_t self, uint
 
 // @f4 0x1423f1a60
 namespace ns_Scaleform_Render_TreeText_NodeData_ctor_2 {
-struct Object;
+struct NodeData;
 
-struct Object
+struct NodeData
 {
 	char* p0;
 	char pad08[0x88];
@@ -254,9 +254,9 @@ struct Object
 };
 
 extern char Scaleform_Render_TreeText_NodeData_vftable[];
-void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(Object*, unsigned int);
+void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(NodeData*, unsigned int);
 
-Object* Scaleform_Render_TreeText_NodeData_ctor_2(Object* apThis)
+NodeData* Scaleform_Render_TreeText_NodeData_ctor_2(NodeData* apThis)
 {
 	Scaleform_Render_TreeNode_NodeData_ctor_EntryData(apThis, 5);
 	apThis->p0 = Scaleform_Render_TreeText_NodeData_vftable;
@@ -288,7 +288,7 @@ extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void Scaleform_Render_StateData_destroyBag_NotEmpty(void* self);
 extern "C" void Scaleform_Render_ContextImpl_EntryData_dtor(void* self);
 
-struct Cls {
+struct NodeData {
     void* vtable;
     uint8_t unk08[0x38];
     void* ptr40;
@@ -297,7 +297,7 @@ struct Cls {
     void* ptr98;
 };
 
-extern "C" void Scaleform_Render_TreeText_NodeData_dtor(Cls* self)
+extern "C" void Scaleform_Render_TreeText_NodeData_dtor(NodeData* self)
 {
     self->vtable = &Scaleform_Render_TreeText_NodeData_vftable;
     if (self->ptr98 != nullptr) {
@@ -484,33 +484,33 @@ extern "C" Cls* Scaleform_Render_ContextImpl_ContextData_ImplMixin_scalar_deleti
 // @f4 0x1423f1d70
 namespace ns_Scaleform_Render_TreeText_NodeData_scalar_deleting_dtor {
 struct ReferenceCounted;
-struct ObjectContainer;
+struct NodeData;
 
-struct ManagedValue
+struct StateBag
 {
     uintptr_t payload;
-    void* owner;
+    void* pData;
 };
 
 extern const void* const Scaleform_Render_TreeText_NodeData_vftable[];
 void Scaleform_RefCountImpl_Release(ReferenceCounted* value);
-void Scaleform_Render_StateData_destroyBag_NotEmpty(ManagedValue* value);
-void Scaleform_Render_ContextImpl_EntryData_dtor(ObjectContainer* object);
+void Scaleform_Render_StateData_destroyBag_NotEmpty(StateBag* value);
+void Scaleform_Render_ContextImpl_EntryData_dtor(NodeData* object);
 void operator_delete_BGSAIWorldLocation(void* memory);
 
-struct ObjectContainer
+struct NodeData
 {
     const void* const* vtable;
     uintptr_t baseState[7];
-    ManagedValue managedValue;
+    StateBag managedValue;
     uintptr_t containerState[8];
     ReferenceCounted* source;
     ReferenceCounted* destination;
 
-    ObjectContainer* Scaleform_Render_TreeText_NodeData_scalar_deleting_dtor(unsigned int destructionFlags);
+    NodeData* Scaleform_Render_TreeText_NodeData_scalar_deleting_dtor(unsigned int destructionFlags);
 };
 
-ObjectContainer* ObjectContainer::Scaleform_Render_TreeText_NodeData_scalar_deleting_dtor(unsigned int destructionFlags)
+NodeData* NodeData::Scaleform_Render_TreeText_NodeData_scalar_deleting_dtor(unsigned int destructionFlags)
 {
     vtable = Scaleform_Render_TreeText_NodeData_vftable;
     if (destination)
@@ -1055,14 +1055,14 @@ struct HeapPageLookup {
     void* slots[1];
 };
 
-struct HeapSlotInfo {
+struct DocView {
     uint8_t unk00[0x138];
     uint32_t value;
 };
 
 struct HeapSlotOwner {
     uint8_t unk00[0x90];
-    HeapSlotInfo* info;
+    DocView* info;
 };
 
 struct Result {
@@ -1070,8 +1070,8 @@ struct Result {
     float unk04;
 };
 
-float Scaleform_Render_Text_DocView_GetTextHeight(HeapSlotInfo* info);
-float Scaleform_Render_Text_DocView_GetTextWidth(HeapSlotInfo* info);
+float Scaleform_Render_Text_DocView_GetTextHeight(DocView* info);
+float Scaleform_Render_Text_DocView_GetTextWidth(DocView* info);
 
 Result* Scaleform_Render_TreeText_GetTextSize(void* block, Result* result)
 {
@@ -1080,7 +1080,7 @@ Result* Scaleform_Render_TreeText_GetTextSize(void* block, Result* result)
     int64_t offset = (int64_t)(address - (uintptr_t)region - 0x38);
     int64_t index = offset / 56;
     HeapSlotOwner* owner = (HeapSlotOwner*)region->lookup->slots[(uint32_t)index];
-    HeapSlotInfo* info = owner->info;
+    DocView* info = owner->info;
     if (info != 0) {
         float first = Scaleform_Render_Text_DocView_GetTextHeight(info);
         float second = Scaleform_Render_Text_DocView_GetTextWidth(info);
@@ -1115,14 +1115,14 @@ struct PageHeader {
     uint8_t unk28[0x10];
 };
 
-struct Slot38 {
+struct TreeText {
     uint8_t unk00[0x38];
 };
 
 // src: reasoned from disassembly
-uint32_t Scaleform_Render_TreeText_GetVAlignment(Slot38* slot) {
+uint32_t Scaleform_Render_TreeText_GetVAlignment(TreeText* slot) {
     PageHeader* hdr = (PageHeader*)((uintptr_t)slot & ~0xFFFULL);
-    ptrdiff_t idx = slot - (Slot38*)((uint8_t*)hdr + sizeof(PageHeader));
+    ptrdiff_t idx = slot - (TreeText*)((uint8_t*)hdr + sizeof(PageHeader));
     Elem* e = hdr->table->arr[(uint32_t)idx];
     Sub90* s = e->sub;
     if (s) {
@@ -1180,7 +1180,7 @@ struct EntryData
     uint8_t flagA0;
 };
 
-struct Entry
+struct TreeText
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -1254,7 +1254,7 @@ extern GlobalAllocator* Scaleform_Memory_pGlobalHeap;
 DocView* Scaleform_Render_Text_DocView_ctor(void* memory, Allocator* allocator,
                                  FontManager* fontManager, Log* log);
 
-void Scaleform_Render_TreeText_Init_Allocator(Entry* entry, Allocator* allocator,
+void Scaleform_Render_TreeText_Init_Allocator(TreeText* entry, Allocator* allocator,
                    FontManager* fontManager, Log* log)
 {
     EntryData* data = entry->Scaleform_Render_ContextImpl_Entry_getWritableData(0x400);
@@ -1458,7 +1458,7 @@ struct PoolSlot {
     uint32_t* counter;
 };
 
-struct Node {
+struct TreeText {
     uint8_t unk00[0x28];
     void* payload;
 };
@@ -1468,7 +1468,7 @@ extern "C" {
     void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(void* object);
 }
 
-void Scaleform_Render_TreeText_SetBackgroundColor_ulong(Node* node, uint32_t index)
+void Scaleform_Render_TreeText_SetBackgroundColor_ulong(TreeText* node, uint32_t index)
 {
     int64_t address = (int64_t)node;
     PageHeader* page = (PageHeader*)(address & 0xFFFFFFFFFFFFF000LL);
@@ -1527,12 +1527,12 @@ extern "C" void Scaleform_Render_Text_DocView_SetViewRect(void* self, void* a, u
 extern "C" void* Scaleform_Render_ContextImpl_Entry_getWritableData(void* self, uint32_t flags);
 extern "C" void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(void* self);
 
-struct Cls {
+struct TreeText {
     uint8_t unk00[0x28];
-    void* unk28;
+    void* PNode_pPrev;
 };
 
-extern "C" void Scaleform_Render_TreeText_SetBounds(Cls* self, void* a)
+extern "C" void Scaleform_Render_TreeText_SetBounds(TreeText* self, void* a)
 {
     uint64_t r9 = reinterpret_cast<uint64_t>(self) & 0xfffffffffffff000ULL;
     uint64_t r8 = reinterpret_cast<uint64_t>(self) - r9 - 0x38;
@@ -1546,7 +1546,7 @@ extern "C" void Scaleform_Render_TreeText_SetBounds(Cls* self, void* a)
     }
     uint8_t* obj = static_cast<uint8_t*>(Scaleform_Render_ContextImpl_Entry_getWritableData(self, 0x400));
     obj[0xa0] |= 1;
-    if (self->unk28 == nullptr) {
+    if (self->PNode_pPrev == nullptr) {
         Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(self);
     }
 }
@@ -1578,27 +1578,27 @@ struct PageHeader
     Owner* owner;             // 0x20
 };
 
-struct Text
+struct String
 {
-    uint64_t bits;                      // 0x00, low 2 bits are flags
+    uint64_t pData;                      // 0x00, low 2 bits are flags
 };
 
-class Object
+class TreeText
 {
 public:
-    void Scaleform_Render_TreeText_SetHtmlText_String(Text* text, void* arg);
+    void Scaleform_Render_TreeText_SetHtmlText_String(String* text, void* arg);
 
     char pad00[0x28];
     void* field28;                      // 0x28
     char pad30[8];
 };
 
-void* Scaleform_String_GetLength(Text* text);
+void* Scaleform_String_GetLength(String* text);
 void Scaleform_Render_Text_DocView_ParseHtml_char(void* handler, void* text, void* a, void* b, void* c, void* d, void* e, void* f);
-Target* Scaleform_Render_ContextImpl_Entry_getWritableData(Object* self, uint32_t value);
-void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(Object* self);
+Target* Scaleform_Render_ContextImpl_Entry_getWritableData(TreeText* self, uint32_t value);
+void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(TreeText* self);
 
-void Object::Scaleform_Render_TreeText_SetHtmlText_String(Text* text, void* arg)
+void TreeText::Scaleform_Render_TreeText_SetHtmlText_String(String* text, void* arg)
 {
     PageHeader* page = (PageHeader*)((uintptr_t)this & ~(uintptr_t)0xfff);
     int64_t offset = (char*)this - (char*)page - 0x38;
@@ -1606,7 +1606,7 @@ void Object::Scaleform_Render_TreeText_SetHtmlText_String(Text* text, void* arg)
     void* handler = page->owner->slots[index]->handler;
     if (handler)
     {
-        char* data = (char*)(text->bits & ~(uint64_t)3);
+        char* data = (char*)(text->pData & ~(uint64_t)3);
         Scaleform_Render_Text_DocView_ParseHtml_char(handler, data + 0xc, Scaleform_String_GetLength(text), 0, arg, 0, 0, 0);
     }
     Scaleform_Render_ContextImpl_Entry_getWritableData(this, 0x400)->flags |= 1;
@@ -1674,7 +1674,7 @@ namespace ns_Scaleform_Render_TreeText_SetLayout {
 struct Local8;
 class Type;
 struct Result0;
-struct Object;
+struct TreeText;
 
 struct Local8
 {
@@ -1700,7 +1700,7 @@ public:
 	virtual void V11();
 	virtual void V12();
 	virtual void V13();
-	virtual unsigned __int64 V14(Object*, unsigned int, void*);
+	virtual unsigned __int64 V14(TreeText*, unsigned int, void*);
 };
 
 struct Result0
@@ -1709,19 +1709,19 @@ struct Result0
 	unsigned __int64 u98;
 };
 
-struct Object
+struct TreeText
 {
 	char pad00[0x28];
 	unsigned __int64 u28;
 };
 
 extern Type* Scaleform_Memory_pGlobalHeap;
-Result0* Scaleform_Render_ContextImpl_Entry_getWritableData(Object*, unsigned int);
+Result0* Scaleform_Render_ContextImpl_Entry_getWritableData(TreeText*, unsigned int);
 unsigned __int64 Scaleform_Render_TextLayout_ctor(unsigned __int64, unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(Object*);
+void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(TreeText*);
 
-void Scaleform_Render_TreeText_SetLayout(Object* apThis, unsigned __int64 auiArg1)
+void Scaleform_Render_TreeText_SetLayout(TreeText* apThis, unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
 	Result0* writableData = Scaleform_Render_ContextImpl_Entry_getWritableData(apThis, 0x400);
@@ -1998,8 +1998,8 @@ void Scaleform_Render_TreeText_SetMultiline(void* self, bool multiline)
 
 // @f4 0x1423f4070
 namespace ns_Scaleform_Render_TreeText_SetText_String {
-struct Source {
-    uint64_t value;
+struct String {
+    uint64_t pData;
 };
 
 struct Block {
@@ -2017,7 +2017,7 @@ struct PageHeader {
     BlockTable* table;
 };
 
-struct Object {
+struct TreeText {
     uint8_t unk00[0x28];
     uint64_t unk28;
 };
@@ -2027,19 +2027,19 @@ struct Result {
     uint8_t unkA0;
 };
 
-void* Scaleform_String_GetLength(Source* source);
+void* Scaleform_String_GetLength(String* source);
 void Scaleform_Render_Text_DocView_SetText_char(void* target, uint8_t* data, void* value);
-Result* Scaleform_Render_ContextImpl_Entry_getWritableData(Object* object, uint32_t flags);
-Result* Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(Object* object);
+Result* Scaleform_Render_ContextImpl_Entry_getWritableData(TreeText* object, uint32_t flags);
+Result* Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(TreeText* object);
 
-Result* Scaleform_Render_TreeText_SetText_String(Object* object, Source* source)
+Result* Scaleform_Render_TreeText_SetText_String(TreeText* object, String* source)
 {
     PageHeader* page = (PageHeader*)((uintptr_t)object & ~(uintptr_t)0xfff);
     uint32_t index = (uint32_t)(((char*)object - (char*)page - 0x38) / 0x38);
     void* allocator = page->table->blocks[index]->unk90;
 
     if (allocator != 0) {
-        uint8_t* aligned = (uint8_t*)(source->value & ~(uint64_t)3);
+        uint8_t* aligned = (uint8_t*)(source->pData & ~(uint64_t)3);
         void* extra = Scaleform_String_GetLength(source);
         Scaleform_Render_Text_DocView_SetText_char(allocator, aligned + 0xc, extra);
     }
@@ -2221,7 +2221,7 @@ struct PageHeader
     Owner* owner;             // 0x20
 };
 
-class Object
+class TreeText
 {
 public:
     void Scaleform_Render_TreeText_SetText_wchar_t(void* arg, void* arg2);
@@ -2232,10 +2232,10 @@ public:
 };
 
 void Scaleform_Render_Text_DocView_SetText_wchar_t(void* handler, void* arg, void* arg2);
-Target* Scaleform_Render_ContextImpl_Entry_getWritableData(Object* self, uint32_t value);
-void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(Object* self);
+Target* Scaleform_Render_ContextImpl_Entry_getWritableData(TreeText* self, uint32_t value);
+void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(TreeText* self);
 
-void Object::Scaleform_Render_TreeText_SetText_wchar_t(void* arg, void* pstr)
+void TreeText::Scaleform_Render_TreeText_SetText_wchar_t(void* arg, void* pstr)
 {
     PageHeader* page = (PageHeader*)((uintptr_t)this & ~(uintptr_t)0xfff);
     int64_t offset = (char*)this - (char*)page - 0x38;
@@ -2406,18 +2406,18 @@ extern "C" void* Scaleform_Render_Text_ParagraphFormat_Merge(void* self, void* o
 extern "C" void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(void* self, void* in);
 extern "C" void Scaleform_Render_Text_ParagraphFormat_dtor(void* self);
 
-struct Cls {
+struct DocView {
     uint8_t unk00[0x10];
-    void* ptr10;
+    void* pDocument;
 };
 
-extern "C" void Scaleform_Render_TreeText_UpdateDefaultParagraphFormat(void* self, Cls* arg)
+extern "C" void Scaleform_Render_TreeText_UpdateDefaultParagraphFormat(void* self, DocView* arg)
 {
     uint8_t buf[0x30];
-    void* p = arg->ptr10;
+    void* p = arg->pDocument;
     void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x30);
     void* r = Scaleform_Render_Text_ParagraphFormat_Merge(q, buf);
-    Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(arg->ptr10, r);
+    Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(arg->pDocument, r);
     Scaleform_Render_Text_ParagraphFormat_dtor(buf);
 }
 }   // namespace ns_Scaleform_Render_TreeText_UpdateDefaultParagraphFormat
@@ -2428,18 +2428,18 @@ extern "C" void* Scaleform_Render_Text_TextFormat_Merge(void* self, void* out);
 extern "C" void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(void* self, void* in);
 extern "C" void Scaleform_Render_Text_TextFormat_dtor(void* self);
 
-struct Cls {
+struct DocView {
     uint8_t unk00[0x10];
-    void* ptr10;
+    void* pDocument;
 };
 
-extern "C" void Scaleform_Render_TreeText_UpdateDefaultTextFormat(void* self, Cls* arg)
+extern "C" void Scaleform_Render_TreeText_UpdateDefaultTextFormat(void* self, DocView* arg)
 {
     uint8_t buf[0x50];
-    void* p = arg->ptr10;
+    void* p = arg->pDocument;
     void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x38);
     void* r = Scaleform_Render_Text_TextFormat_Merge(q, buf);
-    Scaleform_Render_Text_StyledText_SetDefaultTextFormat(arg->ptr10, r);
+    Scaleform_Render_Text_StyledText_SetDefaultTextFormat(arg->pDocument, r);
     Scaleform_Render_Text_TextFormat_dtor(buf);
 }
 }   // namespace ns_Scaleform_Render_TreeText_UpdateDefaultTextFormat

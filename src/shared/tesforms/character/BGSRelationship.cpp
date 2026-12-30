@@ -72,38 +72,38 @@ bool BGSRelationship_lambda_4b841932_operator_call(void* unused, Record** record
 
 // @f4 0x1405881c0
 namespace ns_BGSRelationship_ctor {
-struct Object
+struct BGSRelationship
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x5];
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned int u38;
+	unsigned __int64 pNPC1;
+	unsigned __int64 pNPC2;
+	unsigned __int64 pAssocType;
+	unsigned int uiPackedData;
 };
 extern void* BGSRelationship_vftable[];
-void TESForm_ctor(Object* apThis);
+void TESForm_ctor(BGSRelationship* apThis);
 
-Object* BGSRelationship_ctor(Object* apThis)
+BGSRelationship* BGSRelationship_ctor(BGSRelationship* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSRelationship_vftable;
-	apThis->u1a = 0x7d;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 3;
+	apThis->cFormType = 0x7d;
+	apThis->pNPC1 = 0;
+	apThis->pNPC2 = 0;
+	apThis->pAssocType = 0;
+	apThis->uiPackedData = 3;
 	return apThis;
 }
 }   // namespace ns_BGSRelationship_ctor
 
 // @f4 0x140588200
 namespace ns_BGSRelationship_ctor_TESNPC {
-struct Object;
+struct BGSRelationship;
 
-struct Object
+struct BGSRelationship
 {
 	void** pVtable;
 	char pad08[0x12];
@@ -118,7 +118,7 @@ struct Object
 extern void* BGSRelationship_vftable[];
 void TESForm_ctor();
 
-Object* BGSRelationship_ctor_TESNPC(Object* apThis, unsigned __int64 auiArg1)
+BGSRelationship* BGSRelationship_ctor_TESNPC(BGSRelationship* apThis, unsigned __int64 auiArg1)
 {
 	TESForm_ctor();
 	apThis->u20 = auiArg1;
@@ -630,28 +630,28 @@ void BGSRelationship::InitItemImpl()
 
 // @f4 0x1405887b0
 namespace ns_BGSRelationship_GetRelationshipLevel {
-struct Record
+struct BGSRelationship
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 SourceFiles;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned int value;
+    unsigned __int64 pNPC1;
+    unsigned __int64 pNPC2;
+    unsigned __int64 pAssocType;
+    unsigned int uiPackedData;
 };
-unsigned int BGSRelationship_GetRelationshipLevel(const Record* record)
+unsigned int BGSRelationship_GetRelationshipLevel(const BGSRelationship* record)
 {
-    return record->value & 0x7fffffffu;
+    return record->uiPackedData & 0x7fffffffu;
 }
 }   // namespace ns_BGSRelationship_GetRelationshipLevel
 
 // @f4 0x1405887c0
 namespace ns_BGSRelationship_SetRelationshipLevel {
-class Object;
+class BGSRelationship;
 
-class Object
+class BGSRelationship
 {
 
 public:
@@ -670,27 +670,27 @@ public:
 	virtual void V12();
 	virtual void V13(unsigned int);
 	char pad08[0x30];
-	unsigned int u38;
+	unsigned int uiPackedData;
 };
 
-void BGSRelationship_SetRelationshipLevel(Object* apThis, unsigned int auiArg1)
+void BGSRelationship_SetRelationshipLevel(BGSRelationship* apThis, unsigned int auiArg1)
 {
-	apThis->u38 = apThis->u38 & 0x80000000;
-	apThis->u38 = apThis->u38 | (unsigned int)auiArg1;
+	apThis->uiPackedData = apThis->uiPackedData & 0x80000000;
+	apThis->uiPackedData = apThis->uiPackedData | (unsigned int)auiArg1;
 	apThis->V13(2);
 }
 }   // namespace ns_BGSRelationship_SetRelationshipLevel
 
 // @f4 0x1405887e0
 namespace ns_BGSRelationship_GetSecret {
-struct Record
+struct BGSRelationship
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
     unsigned int unk18;
     unsigned int unk1c;
     unsigned int unk20;
@@ -699,31 +699,31 @@ struct Record
     unsigned int unk2c;
     unsigned int unk30;
     unsigned int unk34;
-    unsigned int unk38;
+    unsigned int uiPackedData;
 };
-unsigned int BGSRelationship_GetSecret(const Record* record)
+unsigned int BGSRelationship_GetSecret(const BGSRelationship* record)
 {
-    return record->unk38 >> 0x1fu;
+    return record->uiPackedData >> 0x1fu;
 }
 }   // namespace ns_BGSRelationship_GetSecret
 
 // @f4 0x1405887f0
 namespace ns_BGSRelationship_SetSecret {
-struct BGSRelationship_SetSecret_Obj {
+struct BGSRelationship {
     void* vtable;
     uint8_t unk08[0x30];
-    uint32_t flags;
+    uint32_t uiPackedData;
 };
 
-extern "C" void BGSRelationship_SetSecret(BGSRelationship_SetSecret_Obj* self, uint8_t dl)
+extern "C" void BGSRelationship_SetSecret(BGSRelationship* self, uint8_t dl)
 {
     if (dl != 0)
     {
-        self->flags |= 0x80000000U;
+        self->uiPackedData |= 0x80000000U;
     }
     else
     {
-        self->flags &= 0x7FFFFFFFU;
+        self->uiPackedData &= 0x7FFFFFFFU;
     }
 
     void* vtable = self->vtable;
@@ -759,29 +759,29 @@ namespace ns_BGSRelationship_GetChildAssociationLabel {
 extern "C" int TESActorBase_GetSex(void* self);
 extern "C" int BGSAssociationType_GetAssociationLabel(void* self, int a, int b);
 
-struct BGSRelationship_GetChildAssociationLabel_Struct {
+struct BGSRelationship {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
-    void* unk30;
+    uint64_t pNPC1;
+    void* pNPC2;
+    void* pAssocType;
 };
 
-extern "C" int BGSRelationship_GetChildAssociationLabel(BGSRelationship_GetChildAssociationLabel_Struct* self)
+extern "C" int BGSRelationship_GetChildAssociationLabel(BGSRelationship* self)
 {
-    if (self->unk28 == nullptr || self->unk30 == nullptr) {
+    if (self->pNPC2 == nullptr || self->pAssocType == nullptr) {
         return 0;
     }
-    int sex = TESActorBase_GetSex(self->unk28);
-    return BGSAssociationType_GetAssociationLabel(self->unk30, 1, sex);
+    int sex = TESActorBase_GetSex(self->pNPC2);
+    return BGSAssociationType_GetAssociationLabel(self->pAssocType, 1, sex);
 }
 }   // namespace ns_BGSRelationship_GetChildAssociationLabel
 
 // @f4 0x1405888b0
 namespace ns_BGSRelationship_GetFamilyRelationship {
-struct BGSRelationship_GetFamilyRelationship_Data
+struct BGSAssociationType
 {
     uint8_t unk00[0x40];
     uint8_t flag : 1; // 0x40
@@ -789,15 +789,15 @@ struct BGSRelationship_GetFamilyRelationship_Data
 };
 
 // Reasoned: flag bit 0 of the data at 0x30 (false without data).
-struct BGSRelationship_GetFamilyRelationship_Object
+struct BGSRelationship
 {
     bool BGSRelationship_GetFamilyRelationship() const;
 
     uint8_t             unk00[0x30];
-    BGSRelationship_GetFamilyRelationship_Data* data; // 0x30
+    BGSAssociationType* data; // 0x30
 };
 
-bool BGSRelationship_GetFamilyRelationship_Object::BGSRelationship_GetFamilyRelationship() const
+bool BGSRelationship::BGSRelationship_GetFamilyRelationship() const
 {
     if (data)
         return data->flag ? true : false;
@@ -962,49 +962,49 @@ extern "C" int32_t BGSRelationship_GetFavorPointsValue(int32_t index)
 
 // @f4 0x140588d50
 namespace ns_BGSRelationship_SaveGame {
-struct Source {
+struct BGSRelationship {
     uint8_t unk00[0x20];
-    uint64_t value1;
-    uint64_t value2;
-    uint64_t value3;
-    uint32_t value4;
+    uint64_t pNPC1;
+    uint64_t pNPC2;
+    uint64_t pAssocType;
+    uint32_t uiPackedData;
 };
 
-struct Object {
+struct BGSSaveFormBuffer {
     void* unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
     uint8_t unk18[3];
     uint8_t flagBytes[4];
 };
 
-void TESForm_SaveGame(Source* source, Object* array);
-bool TESForm_IsCreated(Source* source);
-void BGSSaveGameBuffer_SaveFormID_TESForm(Object* array, uint64_t value, int options);
-void BGSSaveGameBuffer_ExpandBuffer(Object* array, uint32_t capacity);
+void TESForm_SaveGame(BGSRelationship* source, BGSSaveFormBuffer* array);
+bool TESForm_IsCreated(BGSRelationship* source);
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer* array, uint64_t value, int options);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* array, uint32_t capacity);
 
-void BGSRelationship_SaveGame(Source* source, Object* array)
+void BGSRelationship_SaveGame(BGSRelationship* source, BGSSaveFormBuffer* array)
 {
     TESForm_SaveGame(source, array);
 
     if (TESForm_IsCreated(source))
     {
-        BGSSaveGameBuffer_SaveFormID_TESForm(array, source->value1, 0);
-        BGSSaveGameBuffer_SaveFormID_TESForm(array, source->value2, 0);
-        BGSSaveGameBuffer_SaveFormID_TESForm(array, source->value3, 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(array, source->pNPC1, 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(array, source->pNPC2, 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(array, source->pAssocType, 0);
     }
 
     uint32_t flags = *(uint32_t*)array->flagBytes;
     if (((uint8_t)(flags >> 1) & 1) != 0)
     {
-        uint32_t value = source->value4;
-        uint32_t newSize = array->size + 4;
-        if (newSize > array->capacity)
+        uint32_t value = source->uiPackedData;
+        uint32_t newSize = array->iBufferPosition + 4;
+        if (newSize > array->iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(array, newSize);
-        uint32_t index = array->size;
-        *(uint32_t*)(index + array->data) = value;
-        array->size = newSize;
+        uint32_t index = array->iBufferPosition;
+        *(uint32_t*)(index + array->Buffer) = value;
+        array->iBufferPosition = newSize;
     }
 }
 }   // namespace ns_BGSRelationship_SaveGame
@@ -1122,10 +1122,10 @@ struct Entry
     Entry* next;            // 0x10: null when the slot is empty
 };
 
-struct Object
+struct TESNPC
 {
     char pad00[0x14];
-    uint32_t id;                      // 0x14
+    uint32_t iFormID;                      // 0x14
 };
 
 extern Entry* BGSRelationship_RelationshipMap_pTable;
@@ -1157,13 +1157,13 @@ static Entry* Find(uint32_t hash, uint64_t key)
     return result;
 }
 
-void* BGSRelationship_GetRelationship(Object* a, Object* b)
+void* BGSRelationship_GetRelationship(TESNPC* a, TESNPC* b)
 {
     void* result = 0;
     if (a && b)
     {
-        uint32_t lo = b->id;
-        uint32_t hi = a->id;
+        uint32_t lo = b->iFormID;
+        uint32_t hi = a->iFormID;
         if (hi < lo)
         {
             uint32_t t = lo;
@@ -2007,14 +2007,14 @@ void BSTScatterTableKernel_InitializeTable_BGSRelationship(ArrayObject* obj, voi
 
 // @f4 0x14058a020
 namespace ns_BGSAssociationType_QFamilyAssociation {
-struct Record
+struct BGSAssociationType
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
     unsigned int unk18;
     unsigned int unk1c;
     unsigned int unk20;
@@ -2025,11 +2025,11 @@ struct Record
     unsigned int unk34;
     unsigned int unk38;
     unsigned int unk3c;
-    unsigned int unk40;
+    unsigned int uiFlags;
 };
-unsigned int BGSAssociationType_QFamilyAssociation(const Record* record)
+unsigned int BGSAssociationType_QFamilyAssociation(const BGSAssociationType* record)
 {
-    return record->unk40 & 0x1u;
+    return record->uiFlags & 0x1u;
 }
 }   // namespace ns_BGSAssociationType_QFamilyAssociation
 

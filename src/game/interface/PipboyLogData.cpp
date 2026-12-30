@@ -667,9 +667,9 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_PipboyObject(uint64_t a, const voi
 
 // @f4 0x140c1e5d0
 namespace ns_PipboyLogData_scalar_deleting_dtor {
-struct Object;
+struct PipboyLogData;
 
-struct Object
+struct PipboyLogData
 {
     void* m0; // +0x0
     unsigned char m8; // +0x8
@@ -691,7 +691,7 @@ void* BSTScatterTableBase_dtor_BSFixedString_PipboyObject(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* PipboyLogData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* PipboyLogData_scalar_deleting_dtor(PipboyLogData* apArg1, int apArg2)
 {
     BSTScatterTableBase_dtor_BSFixedString_PipboyObject(&apArg1->mb0, apArg2);
     apArg1->m98 = BSTEventSink_TESTrackedStatsEvent_vftable;

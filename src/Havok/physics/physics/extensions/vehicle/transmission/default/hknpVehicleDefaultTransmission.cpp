@@ -112,30 +112,30 @@ float hknpVehicleDefaultTransmission::calculatePrimaryTransmissionRatioKPH(
 
 // @f4 0x141f96bd0
 namespace ns_hknpVehicleDefaultTransmission_calcMainTransmittedTorque {
-struct FlagHolder
+struct TransmissionOutput
 {
     uint8_t unk00[0x13];
     uint8_t flag;
 };
 
-struct ScaleSource
+struct hknpVehicleInstance
 {
     uint8_t unk00[0xf8];
-    float scale;
+    float m_torque;
 };
 
-struct ScaledObject
+struct hknpVehicleDefaultTransmission
 {
     void** vtable;
 };
 
-float hknpVehicleDefaultTransmission_calcMainTransmittedTorque(ScaledObject* object, ScaleSource* source, FlagHolder* holder)
+float hknpVehicleDefaultTransmission_calcMainTransmittedTorque(hknpVehicleDefaultTransmission* object, hknpVehicleInstance* source, TransmissionOutput* holder)
 {
     if (holder->flag)
         return 0.0f;
 
-    float scale = source->scale;
-    typedef float (*GetBaseScaleFn)(ScaledObject*);
+    float scale = source->m_torque;
+    typedef float (*GetBaseScaleFn)(hknpVehicleDefaultTransmission*);
     float baseScale = ((GetBaseScaleFn)object->vtable[0x48 / sizeof(void*)])(object);
     return baseScale * scale;
 }

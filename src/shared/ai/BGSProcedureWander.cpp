@@ -135,9 +135,9 @@ uint32_t BGSProcedureWander::GetNumParamsExpected()
 
 // @f4 0x140714d30
 namespace ns_BGSProcedureWander_Process {
-struct Holder;
+struct BGSProcessContext;
 
-struct Source
+struct BGSProcedureWander
 {
 	virtual void unk00() = 0;
 	virtual void unk08() = 0;
@@ -148,8 +148,8 @@ struct Source
 	virtual void unk30() = 0;
 	virtual void unk38() = 0;
 	virtual void unk40() = 0;
-	virtual void unk48(Holder* holder) = 0;
-	void* context;
+	virtual void unk48(BGSProcessContext* holder) = 0;
+	void* Parameters_ParametersA_pBuffer;
 };
 
 struct Checker
@@ -182,21 +182,21 @@ struct Sub
 	Checker* checker;
 };
 
-struct Inner
+struct BGSProcessParams
 {
-	uint64_t* object;
-	uint64_t unk08;
-	void* unk10;
-	uint64_t unk18;
-	uint64_t unk20;
-	uint32_t unk28;
-	uint32_t unk2c;
+	uint64_t* rProcessingActor;
+	uint64_t pQuest;
+	void* PackageData;
+	uint64_t rActorPackage;
+	uint64_t rVisitor;
+	uint32_t fSeconds;
+	uint32_t eProcessLevel;
 };
 
-struct Holder
+struct BGSProcessContext
 {
-	Inner* inner;
-	Sub* sub;
+	BGSProcessParams* rParams;
+	Sub* rExecState;
 };
 
 struct Result
@@ -206,16 +206,16 @@ struct Result
 };
 
 Result* BGSProcedureBase_ParameterArray_GetParam_2(void* context, int mode, void* extra);
-void BGSProcedureWanderExecState_ProcessLow(Sub* sub, Holder* holder, uint8_t bit);
-void BGSProcedureWanderExecState_ProcessHigh(Sub* sub, Holder* holder, uint8_t bit);
+void BGSProcedureWanderExecState_ProcessLow(Sub* sub, BGSProcessContext* holder, uint8_t bit);
+void BGSProcedureWanderExecState_ProcessHigh(Sub* sub, BGSProcessContext* holder, uint8_t bit);
 
-void BGSProcedureWander_Process(Source* source, Holder* holder)
+void BGSProcedureWander_Process(BGSProcedureWander* source, BGSProcessContext* holder)
 {
-	Inner* inner = holder->inner;
-	Sub* sub = holder->sub;
-	void* extra = inner->unk10;
+	BGSProcessParams* inner = holder->rParams;
+	Sub* sub = holder->rExecState;
+	void* extra = inner->PackageData;
 
-	Result* result = BGSProcedureBase_ParameterArray_GetParam_2(&source->context, 2, extra);
+	Result* result = BGSProcedureBase_ParameterArray_GetParam_2(&source->Parameters_ParametersA_pBuffer, 2, extra);
 	uint8_t bit;
 	if (result != 0)
 		bit = (uint8_t)(result->flags >> 1) & 1;
@@ -231,11 +231,11 @@ void BGSProcedureWander_Process(Source* source, Holder* holder)
 			return;
 	}
 
-	Inner* current = holder->inner;
-	if (current->object[96] == 0)
+	BGSProcessParams* current = holder->rParams;
+	if (current->rProcessingActor[96] == 0)
 		return;
 
-	uint32_t state = current->unk2c;
+	uint32_t state = current->eProcessLevel;
 	if (state != 0)
 	{
 		--state;
@@ -313,7 +313,7 @@ namespace ns_BGSProcedureWander_InitExecState {
 // src: public symbol name, PC_PDB_2019 0x140714e90
 // BGSProcedureWander::InitExecState(arContext)
 
-struct Location
+struct IAIWorldLocation
 {
     virtual void v00();
     virtual void v01();
@@ -340,24 +340,24 @@ struct Location
 struct ExecState
 {
     void* m_00;
-    Location* m_location;
+    IAIWorldLocation* m_location;
     char m_gap10[4];
     float m_wanderDistance;
     char m_gap18[0x10];
     unsigned char m_flag;
 };
 
-struct Owner
+struct BGSProcessParams
 {
-    void* m_00;
-    void* m_08;
-    void* m_package;
+    void* rProcessingActor;
+    void* pQuest;
+    void* PackageData;
 };
 
-struct Context
+struct BGSProcessContext
 {
-    Owner* m_owner;
-    ExecState* m_state;
+    BGSProcessParams* rParams;
+    ExecState* rExecState;
 };
 
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* array, unsigned int index, void* data);
@@ -394,21 +394,21 @@ struct Procedure
     void* m_vtbl;
     char m_data[0x30];
 
-    void BGSProcedureWander_InitExecState(Context* arContext);
+    void BGSProcedureWander_InitExecState(BGSProcessContext* arContext);
 };
 
-extern "C" void* BGSProcedureBase_AllocateLocation(Procedure* self, Context* context, unsigned int index, Location** location);
+extern "C" void* BGSProcedureBase_AllocateLocation(Procedure* self, BGSProcessContext* context, unsigned int index, IAIWorldLocation** location);
 
-void Procedure::BGSProcedureWander_InitExecState(Context* arContext)
+void Procedure::BGSProcedureWander_InitExecState(BGSProcessContext* arContext)
 {
-    ExecState* state = arContext->m_state;
+    ExecState* state = arContext->rExecState;
     if (!state->m_location || !state->m_location->IsValid())
     {
         BGSProcedureBase_AllocateLocation(this, arContext, 0, &state->m_location);
-        state->m_flag = GetBoolData((DataBool*)GetPackageData(m_data, 1, arContext->m_owner->m_package));
+        state->m_flag = GetBoolData((DataBool*)GetPackageData(m_data, 1, arContext->rParams->PackageData));
     }
     float fallback = fAIWanderDefaultMinDist_uValue_str;
-    DataFloat* dist = (DataFloat*)GetPackageData(m_data, 3, arContext->m_owner->m_package);
+    DataFloat* dist = (DataFloat*)GetPackageData(m_data, 3, arContext->rParams->PackageData);
     state->m_wanderDistance = dist ? dist->m_value : fallback;
 }
 }   // namespace ns_BGSProcedureWander_InitExecState
@@ -554,17 +554,17 @@ BGSProcedureWanderExecState::BGSProcedureWanderExecState()
 namespace ns_BGSProcedureWanderExecState_SetTimeRemaining {
 extern float AITimer_fTimer;
 
-struct Gauge {
+struct BGSProcedureWanderExecState {
     uint8_t pad0[0x10];
-    float value;
+    float fDelayTimer;
 
     void BGSProcedureWanderExecState_SetTimeRemaining(float delta);
 };
 
-void Gauge::BGSProcedureWanderExecState_SetTimeRemaining(float delta)
+void BGSProcedureWanderExecState::BGSProcedureWanderExecState_SetTimeRemaining(float delta)
 {
-    if (value - AITimer_fTimer > 0.0f) {
-        value = AITimer_fTimer + delta;
+    if (fDelayTimer - AITimer_fTimer > 0.0f) {
+        fDelayTimer = AITimer_fTimer + delta;
     }
 }
 }   // namespace ns_BGSProcedureWanderExecState_SetTimeRemaining
@@ -595,7 +595,7 @@ uint64_t BGSProcedureWanderExecState_Process(uint64_t self, uint64_t arContext, 
 
 // @f4 0x140715130
 namespace ns_BGSProcedureWanderExecState_dtor {
-struct RefObj {
+struct PathingRequest {
     virtual void* Destroy(uint32_t flags) throw();
     volatile long refCount;
     int pad;
@@ -607,7 +607,7 @@ struct IProcedureTreeExecState {
 
 struct BGSProcedureWanderExecState : IProcedureTreeExecState {
     char pad[0x18];
-    RefObj* ref;
+    PathingRequest* ref;
 
     void RecycleChildren() throw();
     virtual ~BGSProcedureWanderExecState() throw();
@@ -615,7 +615,7 @@ struct BGSProcedureWanderExecState : IProcedureTreeExecState {
 
 BGSProcedureWanderExecState::~BGSProcedureWanderExecState() throw() {
     RecycleChildren();
-    RefObj* r = ref;
+    PathingRequest* r = ref;
     if (r && _InterlockedDecrement((long*)&r->refCount) == 0)
         r->Destroy(1);
 }
@@ -634,7 +634,7 @@ struct BSIntrusiveRefCounted {
 };
 
 // The wander procedure held by the exec state.  src: RTTI
-struct BGSProcedure {
+struct IAIWorldLocation {
     virtual void unk00() = 0;
     virtual void unk01() = 0;
     virtual void unk02() = 0;
@@ -674,7 +674,7 @@ struct BGSProcedureWanderExecState {
     virtual void unkSlot1() = 0;
     void clear();
 
-    BGSProcedure* volatile m_pProcedure;   // +0x08
+    IAIWorldLocation* volatile m_pProcedure;   // +0x08
     uint64_t m_unk10;              // +0x10
     uint64_t m_unk18;              // +0x18
     BSIntrusiveRefCounted* volatile m_pRef; // +0x20
@@ -682,7 +682,7 @@ struct BGSProcedureWanderExecState {
 
 // clear: reasoned name from the body (drops the procedure and releases the held reference).  src: RTTI
 void BGSProcedureWanderExecState::clear() {
-    BGSProcedure* p = m_pProcedure;
+    IAIWorldLocation* p = m_pProcedure;
     if (p) {
         void* a = p->getTarget();
         void* b = BSTSingletonImplicit_QInstance_IAIWorldLocation();
@@ -704,35 +704,35 @@ void BGSProcedureWanderExecState::clear() {
 
 // @f4 0x140715210
 namespace ns_BGSProcedureWanderExecState_Init_IAIWorldLocation {
-struct Source
+struct IAIWorldLocation
 {
-    virtual ~Source();
+    virtual ~IAIWorldLocation();
     virtual void* GetTarget();
 };
 
 extern float AITimer_fTimer;
 
-struct Entry
+struct BGSProcedureWanderExecState
 {
     void* unk00;
-    void* target;
-    float unk10;
-    float unk14;
-    uint32_t unk18;
+    void* pLocation;
+    float fDelayTimer;
+    float fMinDist;
+    uint32_t FramesWaitedForSuccess;
     uint32_t unk1C;
-    uint64_t unk20;
-    bool unk28;
+    uint64_t spPathRequest;
+    bool bPreferredOnly;
 
-    void BGSProcedureWanderExecState_Init(Source* source, bool flag, float value);
+    void BGSProcedureWanderExecState_Init(IAIWorldLocation* source, bool flag, float value);
 };
 
-void Entry::BGSProcedureWanderExecState_Init(Source* source, bool flag, float value)
+void BGSProcedureWanderExecState::BGSProcedureWanderExecState_Init(IAIWorldLocation* source, bool flag, float value)
 {
-    target = source->GetTarget();
-    unk10 = AITimer_fTimer;
-    unk14 = value;
-    unk28 = flag;
-    unk18 = 0;
+    pLocation = source->GetTarget();
+    fDelayTimer = AITimer_fTimer;
+    fMinDist = value;
+    bPreferredOnly = flag;
+    FramesWaitedForSuccess = 0;
 }
 }   // namespace ns_BGSProcedureWanderExecState_Init_IAIWorldLocation
 
@@ -1729,18 +1729,18 @@ struct HeapArrayStorage
 void BSTArrayHeapAllocator_ctor(HeapArrayStorage* storage) throw();
 void BSTArrayBase_ctor(uint32_t* count) throw();
 
-struct ConditionArray
+struct ParameterArray
 {
-    HeapArrayStorage storage;
-    uint32_t count;
+    HeapArrayStorage ParametersA;
+    uint32_t ParametersA_iSize;
     uint32_t flags;
-    bool active;
+    bool bPointerMode;
 
-    __forceinline ConditionArray() throw()
+    __forceinline ParameterArray() throw()
     {
-        BSTArrayHeapAllocator_ctor(&storage);
-        BSTArrayBase_ctor(&count);
-        active = false;
+        BSTArrayHeapAllocator_ctor(&ParametersA);
+        BSTArrayBase_ctor(&ParametersA_iSize);
+        bPointerMode = false;
     }
 };
 
@@ -1748,7 +1748,7 @@ class BGSProcedureBase
 {
 public:
     virtual void Evaluate();
-    ConditionArray conditions;
+    ParameterArray conditions;
 
     struct Target
     {
@@ -1798,9 +1798,9 @@ struct BGSProcedureParamInfo
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1826,7 +1826,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -2021,20 +2021,20 @@ void* BGSProcedureWander::BGSProcedureWander_scalar_deleting_dtor(unsigned int f
 
 // @f4 0x1407169e0
 namespace ns_BGSProcedureWanderExecState_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct BGSProcedureWanderExecState;
+struct PathingRequest;
 
-struct Object
+struct BGSProcedureWanderExecState
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    Object2* m20; // +0x20
+    PathingRequest* spPathRequest; // +0x20
 };
 
-struct Object2
+struct PathingRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -2042,18 +2042,18 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IProcedureTreeExecState_vftable[];
 extern unsigned char BGSProcedureWanderExecState_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* BGSProcedureWanderExecState_RecycleChildren(Object*, int);
+void* BGSProcedureWanderExecState_RecycleChildren(BGSProcedureWanderExecState*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSProcedureWanderExecState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSProcedureWanderExecState_scalar_deleting_dtor(BGSProcedureWanderExecState* apArg1, int apArg2)
 {
     apArg1->m0 = BGSProcedureWanderExecState_vftable;
     BGSProcedureWanderExecState_RecycleChildren(apArg1, apArg2);
-    if (apArg1->m20 != 0)
+    if (apArg1->spPathRequest != 0)
     {
-        Object2* value2 = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->m8) == 0)
+        PathingRequest* value2 = apArg1->spPathRequest;
+        if (_InterlockedDecrement((long*)&apArg1->spPathRequest->uiRefCount) == 0)
         {
             value2->vf0(1);
         }
@@ -2200,16 +2200,16 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_QTypeS()
 
 // @f4 0x140716c00
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestClosePoint_Release {
-struct RefCounted
+struct PathingRequestClosePoint
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequestClosePoint_Release(RefCounted* apObject)
+void BSTSmartPointerIntrusiveRefCount_PathingRequestClosePoint_Release(PathingRequestClosePoint* apObject)
 {
-	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestClosePoint_Release
@@ -2218,63 +2218,63 @@ void BSTSmartPointerIntrusiveRefCount_PathingRequestClosePoint_Release(RefCounte
 namespace ns_PathingRequestClosePoint_SetMaxDistance {
 // PathingRequestClosePoint_SetMaxDistance: sets the float at +0x17C.
 // src: reasoned (name unknown)
-struct Object {
+struct PathingRequestClosePoint {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t Start_Location_pNavMesh;  // 20
+    uint64_t Start_Location_pNavMeshes;  // 28
+    uint64_t Start_Location_spCell;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t Goal_Location_pNavMesh;  // 68
+    uint64_t Goal_Location_pNavMeshes;  // 70
+    uint64_t Goal_Location_spCell;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t Restrictions_spAvoidNodeArray;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
+    uint64_t ActorAttributes_spLockData;  // D0
     uint64_t unkD8;  // D8
     uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
+    uint64_t ActorAvoidanceParameters_Actors_ExtendedBuffer_Core_Buffer;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
+    uint64_t spDefaultParameters;  // 100
     uint64_t unk108;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
+    uint64_t OptionalStartArray_pBuffer;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
+    uint64_t spValidGoalFunc;  // 140
     uint64_t unk148;  // 148
     uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
+    uint64_t MinDistLoc_pNavMesh;  // 158
+    uint64_t MinDistLoc_pNavMeshes;  // 160
+    uint64_t MinDistLoc_spCell;  // 168
     uint64_t unk170;  // 170
-    uint32_t unk178;  // 178
-    float    value;  // 17C
+    uint32_t fMinDistance;  // 178
+    float    fMaxDistance;  // 17C
 
     void PathingRequestClosePoint_SetMaxDistance(float a_value);
 };
 
-void Object::PathingRequestClosePoint_SetMaxDistance(float a_value)
+void PathingRequestClosePoint::PathingRequestClosePoint_SetMaxDistance(float a_value)
 {
-    value = a_value;
+    fMaxDistance = a_value;
 }
 }   // namespace ns_PathingRequestClosePoint_SetMaxDistance
 
@@ -2282,70 +2282,70 @@ void Object::PathingRequestClosePoint_SetMaxDistance(float a_value)
 namespace ns_PathingRequestClosePoint_SetMinDistance {
 // PathingRequestClosePoint_SetMinDistance: sets the float at +0x178.
 // src: reasoned (name unknown)
-struct Object {
+struct PathingRequestClosePoint {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t Start_Location_pNavMesh;  // 20
+    uint64_t Start_Location_pNavMeshes;  // 28
+    uint64_t Start_Location_spCell;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t Goal_Location_pNavMesh;  // 68
+    uint64_t Goal_Location_pNavMeshes;  // 70
+    uint64_t Goal_Location_spCell;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t Restrictions_spAvoidNodeArray;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
+    uint64_t ActorAttributes_spLockData;  // D0
     uint64_t unkD8;  // D8
     uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
+    uint64_t ActorAvoidanceParameters_Actors_ExtendedBuffer_Core_Buffer;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
+    uint64_t spDefaultParameters;  // 100
     uint64_t unk108;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
+    uint64_t OptionalStartArray_pBuffer;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
+    uint64_t spValidGoalFunc;  // 140
     uint64_t unk148;  // 148
     uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
+    uint64_t MinDistLoc_pNavMesh;  // 158
+    uint64_t MinDistLoc_pNavMeshes;  // 160
+    uint64_t MinDistLoc_spCell;  // 168
     uint64_t unk170;  // 170
-    float    value;  // 178
+    float    fMinDistance;  // 178
 
     void PathingRequestClosePoint_SetMinDistance(float a_value);
 };
 
-void Object::PathingRequestClosePoint_SetMinDistance(float a_value)
+void PathingRequestClosePoint::PathingRequestClosePoint_SetMinDistance(float a_value)
 {
-    value = a_value;
+    fMinDistance = a_value;
 }
 }   // namespace ns_PathingRequestClosePoint_SetMinDistance
 
 // @f4 0x140716c40
 namespace ns_PathingRequestClosePoint_SetMinDistanceLocation {
-struct Object;
+struct PathingRequestClosePoint;
 
-struct Object
+struct PathingRequestClosePoint
 {
     uint8_t pad0[0x148];
     unsigned char m8; // +0x8
@@ -2353,7 +2353,7 @@ struct Object
 
 void BSPathingLocation_operator_assign(void*);
 
-void PathingRequestClosePoint_SetMinDistanceLocation(Object* apArg1)
+void PathingRequestClosePoint_SetMinDistanceLocation(PathingRequestClosePoint* apArg1)
 {
     BSPathingLocation_operator_assign(&apArg1->m8);
 }
@@ -2361,48 +2361,48 @@ void PathingRequestClosePoint_SetMinDistanceLocation(Object* apArg1)
 
 // @f4 0x140716c50
 namespace ns_PathingRequestClosePoint_SetNonPreferredTrisOnly {
-struct Object
+struct PathingRequestClosePoint
 {
     uint8_t unknown000[0x180];
-    uint8_t unknown180;
-    uint8_t unknown181;
+    uint8_t bPreferredTrisOnly;
+    uint8_t NonPreferredTrisOnly;
 };
 
-void PathingRequestClosePoint_SetNonPreferredTrisOnly(Object* object, uint8_t value)
+void PathingRequestClosePoint_SetNonPreferredTrisOnly(PathingRequestClosePoint* object, uint8_t value)
 {
-    object->unknown181 = value;
+    object->NonPreferredTrisOnly = value;
     if (value != 0)
     {
-        object->unknown180 = 0;
+        object->bPreferredTrisOnly = 0;
     }
 }
 }   // namespace ns_PathingRequestClosePoint_SetNonPreferredTrisOnly
 
 // @f4 0x140716c70
 namespace ns_PathingRequestClosePoint_SetPreferredTrisOnly {
-struct Object
+struct PathingRequestClosePoint
 {
     uint8_t unknown000[0x180];
-    uint8_t unknown180;
-    uint8_t unknown181;
+    uint8_t bPreferredTrisOnly;
+    uint8_t NonPreferredTrisOnly;
 };
 
-void PathingRequestClosePoint_SetPreferredTrisOnly(Object* object, uint8_t value)
+void PathingRequestClosePoint_SetPreferredTrisOnly(PathingRequestClosePoint* object, uint8_t value)
 {
-    object->unknown180 = value;
+    object->bPreferredTrisOnly = value;
     if (value != 0)
-        object->unknown181 = 0;
+        object->NonPreferredTrisOnly = 0;
 }
 }   // namespace ns_PathingRequestClosePoint_SetPreferredTrisOnly
 
 // @f4 0x140716c90
 namespace ns_PathingRequestClosePoint_SetStochasticGoalSearch {
-struct Obj {
+struct PathingRequestClosePoint {
     char m_pad[0x182];
-    unsigned char m_value;
+    unsigned char bStochastic;
 };
 
-void PathingRequestClosePoint_SetStochasticGoalSearch(Obj* self, unsigned char v) { self->m_value = v; }
+void PathingRequestClosePoint_SetStochasticGoalSearch(PathingRequestClosePoint* self, unsigned char v) { self->bStochastic = v; }
 }   // namespace ns_PathingRequestClosePoint_SetStochasticGoalSearch
 
 // @f4 0x142a61fc0

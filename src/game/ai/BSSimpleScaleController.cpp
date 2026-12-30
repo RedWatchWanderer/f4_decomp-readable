@@ -116,17 +116,17 @@ uint64_t BSSimpleScaleController_ctor(uint64_t self)
 namespace ns_BSSimpleScaleController_TargetIsRequiredType {
 struct Node;
 
-struct Child
+struct NiObjectNET
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual Node* unknown010();
 };
 
-struct Object
+struct BSSimpleScaleController
 {
     uint8_t unknown000[0x38];
-    Child* unknown038;
+    NiObjectNET* m_pkTarget;
 };
 
 struct Node
@@ -137,9 +137,9 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool BSSimpleScaleController_TargetIsRequiredType(Object* object)
+bool BSSimpleScaleController_TargetIsRequiredType(BSSimpleScaleController* object)
 {
-    Child* child = object->unknown038;
+    NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
     Node* node = child->unknown010();
@@ -258,15 +258,15 @@ BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, 
 
 // @f4 0x140e91c90
 namespace ns_NiTimeController_SetField {
-struct Object {
+struct NiTimeController {
     char unk00[0x10];
-    unsigned short flags;  // 10
+    unsigned short m_uFlags;  // 10
 };
 
 // src: reasoned; replaces the masked bits of the +0x10 flags with value << shift, returning the object. Name unknown.
-Object* NiTimeController_SetField(Object* object, unsigned short value, unsigned short mask, unsigned char shift)
+NiTimeController* NiTimeController_SetField(NiTimeController* object, unsigned short value, unsigned short mask, unsigned char shift)
 {
-    object->flags = (value << shift) | (object->flags & ~mask);
+    object->m_uFlags = (value << shift) | (object->m_uFlags & ~mask);
     return object;
 }
 }   // namespace ns_NiTimeController_SetField

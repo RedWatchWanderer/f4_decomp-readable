@@ -68,11 +68,11 @@ void MiscStatManager_Revert()
 
 // @f4 0x140d55870
 namespace ns_MiscStatManager_SaveGame {
-struct Object;
+struct BGSSaveGameBuffer;
 struct Visitor;
 struct Num;
 
-struct Object
+struct BGSSaveGameBuffer
 {
     uint8_t pad0[0x8];
     void* m8; // +0x8
@@ -96,7 +96,7 @@ void* MiscStatManager_VisitStats(void*);
 unsigned int MiscStatManager_GetNumberOfStats(void*);
 void* BGSSaveGameBuffer_ExpandBuffer(void*, int);
 
-void MiscStatManager_SaveGame(Object* apArg1)
+void MiscStatManager_SaveGame(BGSSaveGameBuffer* apArg1)
 {
     Visitor visit;
     Num uiNum;

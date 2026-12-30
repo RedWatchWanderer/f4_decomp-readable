@@ -29,10 +29,10 @@ inline void* operator new(size_t size, HeapArg heap)
     return MemoryManager_Allocate(heap, size, 0, false);
 }
 
-struct LocalOutput {
+struct TESContainer {
     uint64_t unk00;
-    void** items;
-    uint32_t count;
+    void** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct LocalSource {
@@ -48,7 +48,7 @@ struct LocalItem {
     uint64_t unk10;
 };
 
-void TESContainer_CopyComponent(LocalOutput* output, void* source)
+void TESContainer_CopyComponent(TESContainer* output, void* source)
 {
     LocalSource* container = (LocalSource*)RTDynamicCast(
         source, 0, &BaseFormComponent_RTTI_Type_Descriptor, &TESContainer_RTTI_Type_Descriptor, 0);
@@ -86,6 +86,6 @@ void TESContainer_CopyComponent(LocalOutput* output, void* source)
         --destIndex;
     }
 
-    output->items = items;
-    output->count = count;
+    output->pContainerObjectsA = items;
+    output->uiNumContainerObjects = count;
 }

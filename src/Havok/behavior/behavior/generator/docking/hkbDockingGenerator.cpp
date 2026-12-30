@@ -95,7 +95,7 @@ struct ChildrenInfo {
     ChildInfoArray* m_childInfos;
 };
 
-struct Node {
+struct hkbDockingGenerator {
     uint8_t pad00[0xb8];
     void* m_child;
 
@@ -104,7 +104,7 @@ struct Node {
 
 // Populates the child info list with the node's single child generator.
 // src: PC_PDB_2019 0x141ecfad0
-void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
+void hkbDockingGenerator::getChildren(int flags, ChildrenInfo& childrenInfo) {
     if (m_child != 0) {
         childrenInfo.m_childInfos->setSize(1);
         childrenInfo.m_childInfos->m_data[0].m_node = m_child;
@@ -301,10 +301,10 @@ protected:
     unsigned char nodeState[0x50 - 8];
 };
 
-class hkbGeneratorPartitionInfo_ctor_
+class hkbGeneratorPartitionInfo
 {
 public:
-    hkbGeneratorPartitionInfo_ctor_() throw();
+    hkbGeneratorPartitionInfo() throw();
     unsigned char info[0x38];
 };
 
@@ -315,7 +315,7 @@ public:
     hkbGenerator(hkFinishLoadedObjectFlag flag) throw() : hkbNode_ctor_hkFinishLoadedObjectFlag_(flag) {}
     virtual void Update();
 protected:
-    hkbGeneratorPartitionInfo_ctor_ m_partitionInfo;    // 0x50
+    hkbGeneratorPartitionInfo m_partitionInfo;    // 0x50
 };
 
 // src: RTTI.

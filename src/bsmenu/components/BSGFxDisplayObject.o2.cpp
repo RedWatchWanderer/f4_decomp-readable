@@ -49,7 +49,7 @@ public:
 }
 }
 
-struct Child
+struct BSGFxDisplayObject
 {
     char pad0[8];
     char inner[1];
@@ -62,10 +62,10 @@ struct Display
     char pad0[8];
     Scaleform::GFx::Value root;
 
-    void BSGFxDisplayObject_RemoveChild(Child* child);
+    void BSGFxDisplayObject_RemoveChild(BSGFxDisplayObject* child);
 };
 
-void Display::BSGFxDisplayObject_RemoveChild(Child* child)
+void Display::BSGFxDisplayObject_RemoveChild(BSGFxDisplayObject* child)
 {
     Scaleform::GFx::Value result;
     Scaleform::GFx::Value arg;

@@ -1033,19 +1033,19 @@ CellAttachDetachEventSourceSingleton& BSTSingletonImplicit<CellAttachDetachEvent
 
 // @f4 0x14010bd70
 namespace ns_BSSystemUtility_QUserDisengaged {
-struct Object;
+struct BSSystemUtility;
 
-struct Object
+struct BSSystemUtility
 {
 	char pad00[0xe4];
-	unsigned char ue4;
+	unsigned char UserEngaged;
 };
 
 unsigned char BSSystemUtility_GetUserSignedIn();
 
-unsigned char BSSystemUtility_QUserDisengaged(Object* apThis)
+unsigned char BSSystemUtility_QUserDisengaged(BSSystemUtility* apThis)
 {
-	if (apThis->ue4)
+	if (apThis->UserEngaged)
 	{
 	unsigned char userSignedIn = BSSystemUtility_GetUserSignedIn();
 	unsigned __int64 v0 = userSignedIn;
@@ -2520,15 +2520,15 @@ void MainMenu_SetNewGameSelected(char value)
 
 // @f4 0x14010d5d0
 namespace ns_TES_ParticleObjectCache_SetNext {
-struct SetterTarget {
-    void* unk00;   // 0x00
-    void* unk08;   // 0x08
-    void* value;   // 0x10
+struct ParticleObjectCache {
+    void* spModel;   // 0x00
+    void* pspClones;   // 0x08
+    void* pNext;   // 0x10
 };
 
-void TES_ParticleObjectCache_SetNext(SetterTarget* self, void* value)
+void TES_ParticleObjectCache_SetNext(ParticleObjectCache* self, void* value)
 {
-    self->value = value;
+    self->pNext = value;
 }
 }   // namespace ns_TES_ParticleObjectCache_SetNext
 
@@ -2913,13 +2913,13 @@ void ItemPool::BSResource_Streamer_TableRemove_BSShaderData(PooledItem* a_item)
 
 // @f4 0x14010d950
 namespace ns_Setting_UIntR {
-struct UnkObject {
+struct Setting {
     uint64_t unk00;
-    uint8_t unk08;
+    uint8_t uValue_b;
 };
 
-void* Setting_UIntR(UnkObject* self) {
-    return &self->unk08;
+void* Setting_UIntR(Setting* self) {
+    return &self->uValue_b;
 }
 }   // namespace ns_Setting_UIntR
 

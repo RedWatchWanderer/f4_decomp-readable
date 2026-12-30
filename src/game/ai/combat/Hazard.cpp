@@ -68,42 +68,42 @@ struct Info {
     uint32_t flags;
 };
 
-struct Self {
-    void* entry;
+struct SpawnData {
+    void* pHazard;
     uint8_t unk08[0x38];
-    float field40;
-    float field44;
-    float field48;
+    float fDuration;
+    float fRadius;
+    float fMagnitude;
 };
 
-struct Object {
+struct EffectSetting {
     uint8_t unk00[0x70];
-    uint32_t flags;
+    uint32_t data_iFlags;
 };
 
 Info* BGSHazard_GetData(void* entry);
 int MagicItem_GetLongestDuration(void* arg);
 int MagicItem_GetLargestArea(void* arg);
 
-void SpawnData_InheritAndScale(Self* self, void* arg, Object* mod, bool flag, float multiplier)
+void SpawnData_InheritAndScale(SpawnData* self, void* arg, EffectSetting* mod, bool flag, float multiplier)
 {
-    if (self->entry != 0 && arg != 0)
+    if (self->pHazard != 0 && arg != 0)
     {
-        void* entry = self->entry;
+        void* entry = self->pHazard;
         Info* info = BGSHazard_GetData(entry);
         if (((uint8_t)(info->flags >> 1) & 1) != 0)
-            self->field40 = (float)MagicItem_GetLongestDuration(arg);
+            self->fDuration = (float)MagicItem_GetLongestDuration(arg);
 
-        info = BGSHazard_GetData(self->entry);
+        info = BGSHazard_GetData(self->pHazard);
         if (((uint8_t)(info->flags >> 3) & 1) != 0)
-            self->field44 = (float)MagicItem_GetLargestArea(arg);
+            self->fRadius = (float)MagicItem_GetLargestArea(arg);
 
         if (flag && mod != 0)
         {
-            if (((uint8_t)(mod->flags >> 0x16) & 1) != 0)
-                self->field40 = multiplier * self->field40;
-            if (((uint8_t)(mod->flags >> 0x15) & 1) != 0)
-                self->field48 = multiplier * self->field48;
+            if (((uint8_t)(mod->data_iFlags >> 0x16) & 1) != 0)
+                self->fDuration = multiplier * self->fDuration;
+            if (((uint8_t)(mod->data_iFlags >> 0x15) & 1) != 0)
+                self->fMagnitude = multiplier * self->fMagnitude;
         }
     }
 }
@@ -167,20 +167,20 @@ public:
 
 // A hazard reference: the form part, then the handle-counted part.
 // src: PC_PDB_2019 (Hazard)
-class LocalHazard
+class Hazard
 {
 public:
     unsigned char formData[0x20];    // 0x00
     void* pRefObjectVtable;          // 0x20
-    unsigned int uiRefCount;         // 0x28
+    unsigned int m_uiRefCount;         // 0x28
 };
 
 // The hazard manager.
 // src: PC_PDB_2019 (Hazard::Manager)
-class HazardManager
+class Manager
 {
 public:
-    void Hazard_Manager_Add(LocalHazard* apHazard);
+    void Hazard_Manager_Add(Hazard* apHazard);
 
     void* pUnk00;                                // 0x00
     HazardHandleArray listData;        // 0x08
@@ -188,7 +188,7 @@ public:
 
 // Creates a handle for a hazard through its handle manager.
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Hazard>::CreateHandle)
-HazardHandle BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(LocalHazard* apHazard);
+HazardHandle BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(Hazard* apHazard);
 
 // Sets the thread's memory context until it is put back.
 // src: reasoned name
@@ -205,10 +205,10 @@ private:
 
 // Registers a hazard with the manager: it takes a handle for the hazard and puts it in the list, once.
 // src: PC_PDB_2019 0x140fbab40
-void HazardManager::Hazard_Manager_Add(LocalHazard* apHazard)
+void Manager::Hazard_Manager_Add(Hazard* apHazard)
 {
     ThreadMemoryContextScope contextScope(0x5B);
-    if (apHazard && (apHazard->uiRefCount & 0x3FF) != 0)
+    if (apHazard && (apHazard->m_uiRefCount & 0x3FF) != 0)
     {
         HazardHandle hHandle = BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(apHazard);
         const HazardHandle hCopy = hHandle;
@@ -402,7 +402,7 @@ struct Element {
 
 // The array: data at +0x08, capacity at +0x10, size at +0x18.
 // src: reasoned name
-struct ElementArray {
+struct Manager {
     uint8_t m_pad00[0x08];
     BSTArrayHeapAllocator m_kAllocator;   // +0x08
     BSTArrayBase m_kBase;                 // +0x18
@@ -416,7 +416,7 @@ struct TagScope {
 
 // Erases the element at the given index, compacting the tail.
 // src: reasoned name
-void Hazard_Manager_RemoveAtChecked(ElementArray* self, uint32_t index)
+void Hazard_Manager_RemoveAtChecked(Manager* self, uint32_t index)
 {
     TagScope scope;
     scope.savedTag = etMemContextS;
@@ -615,7 +615,7 @@ struct RHandle
 };
 
 // NiRefObject
-struct LocalNiRefObject
+struct NiLight
 {
     virtual void V00() throw();
     virtual void DeleteThis() throw();
@@ -625,11 +625,11 @@ struct LocalNiRefObject
 // NiPointer
 struct LocalNiPointer
 {
-    LocalNiRefObject* m_pObject;
+    NiLight* m_pObject;
 
     ~LocalNiPointer()
     {
-        LocalNiRefObject* pObject = m_pObject;
+        NiLight* pObject = m_pObject;
         if (pObject != 0)
         {
             long lNewCount = _InterlockedDecrement(&pObject->m_uiRefCount);
@@ -659,10 +659,10 @@ struct LocalTESObjectREFR
 };
 
 // Hazard
-struct LocalHazard : LocalTESObjectREFR
+struct Hazard : LocalTESObjectREFR
 {
-    RHandle spArt;            // 0x110
-    uint32_t hOwner;                    // 0x118
+    RHandle hHazardDBHandle;            // 0x110
+    uint32_t hOwnerActor;                    // 0x118
     float fAge;                         // 0x11c
     float fLifetime;                    // 0x120
     float fTargetTimer;                 // 0x124
@@ -674,7 +674,7 @@ struct LocalHazard : LocalTESObjectREFR
     void Hazard_dtor();
 };
 
-void LocalHazard::Hazard_dtor()
+void Hazard::Hazard_dtor()
 {
     vftable = Hazard_vftable_TESForm;
     vftable20 = Hazard_vftable_BSHandleRefObject;
@@ -685,7 +685,7 @@ void LocalHazard::Hazard_dtor()
     vftable50 = Hazard_vftable_IKeywordFormBase;
     vftable58 = Hazard_vftable_ActorValueOwner;
     spLight.~LocalNiPointer();
-    spArt.~RHandle();
+    hHazardDBHandle.~RHandle();
     TESObjectREFR_dtor();
 }
 }   // namespace ns_Hazard_dtor
@@ -713,14 +713,14 @@ class ProcessLists;
 class HazardCell;
 
 // src: reasoned layout from this function: the hazard's 3D node (slot 4 gives its controller)
-class HazardNode {
+class NiAVObject {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void* v04();
 };
 
 // src: RTTI (.?AVHazard@@, a TESObjectREFR); fields from this function; slot 140 gives its 3D node
-class HazardView {
+class Hazard {
 public:
     virtual void v000();
     virtual void v001();
@@ -862,30 +862,30 @@ public:
     virtual void v137();
     virtual void v138();
     virtual void v139();
-    virtual HazardNode* v140();
+    virtual NiAVObject* v140();
 
     uint8_t unk008[0xb0];
-    void* unkB8;          // B8 (its cell data)
+    void* pParentCell;          // B8 (its cell data)
     uint8_t unk0C0[0x80];
     uint8_t sound[8];     // 140 (a BSSoundHandle)
 };
 
 extern ProcessLists* TaskQueueInterface_pInstance;                          // the process lists (modding-community name)
-void TESObjectREFR_Release3DRelatedData(HazardView* hazard);                      // the base reference's step
+void TESObjectREFR_Release3DRelatedData(Hazard* hazard);                      // the base reference's step
 bool TESObjectREFR_HasAddonFlags(void* controller);                        // whether the controller is active
 void TESObjectREFR_RemoveMasterParticleAddonNodes(void* controller);                        // stops the controller
-void TaskQueueInterface_QueueDetachHazardLight(ProcessLists* lists, HazardView* hazard); // removes the hazard from the lists
+void TaskQueueInterface_QueueDetachHazardLight(ProcessLists* lists, Hazard* hazard); // removes the hazard from the lists
 void BSSoundHandle_Stop(void* sound);                             // releases the sound handle (declared as in this unit)
 HazardCell* TESObjectCELL_GetPortalGraph(void* data);                       // the hazard's cell
-void BSPortalGraph_DetachAlwaysRenderChild(HazardCell* cell, HazardNode* node);      // detaches the node from the cell
+void BSPortalGraph_DetachAlwaysRenderChild(HazardCell* cell, NiAVObject* node);      // detaches the node from the cell
 
 // src: RTTI (slot 135 of Hazard's vtable); the function's name is not known. Runs the base step; with a 3D node,
 // stops its active controller, removes the hazard from the process lists, releases its sound and detaches the node
 // from its cell.
-void Hazard_Release3DRelatedData(HazardView* hazard)
+void Hazard_Release3DRelatedData(Hazard* hazard)
 {
     TESObjectREFR_Release3DRelatedData(hazard);
-    HazardNode* node = hazard->v140();
+    NiAVObject* node = hazard->v140();
     if (node) {
         void* controller = node->v04();
         if (controller && TESObjectREFR_HasAddonFlags(controller)) {
@@ -893,8 +893,8 @@ void Hazard_Release3DRelatedData(HazardView* hazard)
         }
         TaskQueueInterface_QueueDetachHazardLight(TaskQueueInterface_pInstance, hazard);
         BSSoundHandle_Stop(hazard->sound);
-        if (hazard->unkB8) {
-            HazardCell* cell = TESObjectCELL_GetPortalGraph(hazard->unkB8);
+        if (hazard->pParentCell) {
+            HazardCell* cell = TESObjectCELL_GetPortalGraph(hazard->pParentCell);
             if (cell) {
                 BSPortalGraph_DetachAlwaysRenderChild(cell, node);
             }
@@ -1168,51 +1168,51 @@ inline void LoadFormPointer(LoadSource* a_source, T** a_form)
 	*a_form = dynamic_cast<T*>(TESForm_GetFormByNumericID(formID));
 }
 
-struct HazardRecord;
+struct Hazard;
 
-void TESObjectREFR_LoadGame(HazardRecord* a_record, LoadSource* a_source);
+void TESObjectREFR_LoadGame(Hazard* a_record, LoadSource* a_source);
 
 // The base part (loaded by TESObjectREFR_LoadGame) to +0x118, then a part loaded last, six values and the hazard form.
-struct HazardRecord
+struct Hazard
 {
 	uint64_t   unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;  // 000-03F
 	uint64_t   unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;  // 040-07F
 	uint64_t   unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8;  // 080-0BF
 	uint64_t   unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;  // 0C0-0FF
 	uint64_t   unk100, unk108, unk110;                                          // 100-117
-	uint32_t   m_data118;   // 118
-	uint32_t   m_value11C;  // 11C
-	uint32_t   m_value120;  // 120
-	uint32_t   m_value124;  // 124
-	uint32_t   m_value128;  // 128
-	uint32_t   m_value12C;  // 12C
-	BGSHazard* m_hazard;    // 130
-	uint64_t   unk138;      // 138
-	uint64_t   unk140;      // 140
-	uint32_t   m_value148;  // 148
+	uint32_t   hOwnerActor;   // 118
+	uint32_t   fAge;  // 11C
+	uint32_t   fLifetime;  // 120
+	uint32_t   fTargetTimer;  // 124
+	uint32_t   fRadius;  // 128
+	uint32_t   fMagnitude;  // 12C
+	BGSHazard* pHazard;    // 130
+	uint64_t   spLight;      // 138
+	uint64_t   hSound;      // 140
+	uint32_t   uiFlags;  // 148
 
 	void Hazard_LoadGame(LoadSource* a_source);
 };
 
-void HazardRecord::Hazard_LoadGame(LoadSource* a_source)
+void Hazard::Hazard_LoadGame(LoadSource* a_source)
 {
 	TESObjectREFR_LoadGame(this, a_source);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &m_value11C, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &m_value120, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &m_value124, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &m_value128, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &m_value12C, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(a_source, &m_value148, 4, 4);
-	LoadFormPointer(a_source, &m_hazard);
-	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(a_source, &m_data118);
+	BGSLoadGameBuffer_LoadDataEndian(a_source, &fAge, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(a_source, &fLifetime, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(a_source, &fTargetTimer, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(a_source, &fRadius, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(a_source, &fMagnitude, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(a_source, &uiFlags, 4, 4);
+	LoadFormPointer(a_source, &pHazard);
+	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(a_source, &hOwnerActor);
 }
 }   // namespace ns_Hazard_LoadGame
 
 // @f4 0x140fbbdd0
 namespace ns_Hazard_FinishLoadGame {
-class Object;
+class Hazard;
 
-class Object
+class Hazard
 {
 
 public:
@@ -1353,19 +1353,19 @@ public:
 	virtual void V134();
 	virtual void V135();
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int iFormFlags;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Hazard;
 extern unsigned __int64 TaskQueueInterface_pInstance;
-void Hazard_Manager_Add(unsigned __int64, Object*);
-void TaskQueueInterface_QueueAttachHazardLight(unsigned __int64, Object*);
-void Hazard_StartSounds(Object*);
+void Hazard_Manager_Add(unsigned __int64, Hazard*);
+void TaskQueueInterface_QueueAttachHazardLight(unsigned __int64, Hazard*);
+void Hazard_StartSounds(Hazard*);
 
-void Hazard_FinishLoadGame(Object* apThis)
+void Hazard_FinishLoadGame(Hazard* apThis)
 {
 	Hazard_Manager_Add(BSTSingletonSDMBase_pinstanceS_Hazard, apThis);
-	unsigned int u102 = apThis->u10;
+	unsigned int u102 = apThis->iFormFlags;
 	if (!((unsigned char)(u102 >> 0xb) & 1))
 	{
 	if (!((unsigned char)(u102 >> 5) & 1))
@@ -1384,9 +1384,9 @@ namespace ns_Hazard_Revert {
 extern int BSUntypedPointerHandle_21_5_hNull;  // a global value each hazard starts from (read once per reset)
 
 // src: modding community (Gamebryo NiRefObject: reference count at +8, DeleteThis is vtable slot 1)
-class HazardRefObject {
+class NiLight {
 public:
-    virtual ~HazardRefObject();
+    virtual ~NiLight();
     virtual void DeleteThis();
 
     volatile long refCount;  // 08
@@ -1394,15 +1394,15 @@ public:
 
 // src: modding community (Gamebryo NiPointer: assignment releases the old object)
 struct HazardRefPointer {
-    HazardRefObject* object;
+    NiLight* object;
 
-    HazardRefPointer& operator=(HazardRefObject* other)
+    HazardRefPointer& operator=(NiLight* other)
     {
         if (object != other) {
             if (other) {
                 _InterlockedIncrement(&other->refCount);
             }
-            HazardRefObject* old = object;
+            NiLight* old = object;
             object = other;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
                 old->DeleteThis();
@@ -1413,34 +1413,34 @@ struct HazardRefPointer {
 };
 
 // src: RTTI (.?AVHazard@@, a TESObjectREFR); fields from this function
-struct HazardView {
+struct Hazard {
     uint8_t unk000[0x118];
-    int unk118;                  // 118
+    int hOwnerActor;                  // 118
     uint32_t unk11C[4];          // 11C
-    uint32_t unk12C;             // 12C
+    uint32_t fMagnitude;             // 12C
     uint8_t unk130[8];
-    HazardRefPointer unk138;     // 138 (a reference-counted pointer)
+    HazardRefPointer spLight;     // 138 (a reference-counted pointer)
     uint8_t unk140[8];           // 140
-    uint32_t unk148;             // 148
+    uint32_t uiFlags;             // 148
 };
 
-void TESObjectREFR_Revert(HazardView* hazard);  // the same slot of the base reference class
+void TESObjectREFR_Revert(Hazard* hazard);  // the same slot of the base reference class
 void BSSoundHandle_Stop(void* field);         // resets the member at +0x140
 
 // src: RTTI (slot 21 of Hazard's vtable); the function's name is not known. It runs the base reference's version,
 // then clears the hazard's own state: the value at +0x118 from a global, the block at +0x11C, the counter at +0x148,
 // the reference-counted pointer at +0x138, and the member at +0x140.
-void Hazard_Revert(HazardView* hazard)
+void Hazard_Revert(Hazard* hazard)
 {
     TESObjectREFR_Revert(hazard);
-    hazard->unk118 = BSUntypedPointerHandle_21_5_hNull;
+    hazard->hOwnerActor = BSUntypedPointerHandle_21_5_hNull;
     hazard->unk11C[0] = 0;
     hazard->unk11C[1] = 0;
     hazard->unk11C[2] = 0;
     hazard->unk11C[3] = 0;
-    hazard->unk12C = 0;
-    hazard->unk148 = 0;
-    hazard->unk138 = 0;
+    hazard->fMagnitude = 0;
+    hazard->uiFlags = 0;
+    hazard->spLight = 0;
     BSSoundHandle_Stop(hazard->unk140);
 }
 }   // namespace ns_Hazard_Revert
@@ -1726,10 +1726,10 @@ void Hazard::AttachLight()
 namespace ns_Hazard_UpdateLight {
 struct ControllerOwner;
 struct TimedTarget;
-struct TimedController;
+struct Hazard;
 
-void TESObjectLIGH_Update_NiPointer(void* handler, TimedTarget** target, TimedController* controller, float delta);
-void TaskQueueInterface_QueueDetachHazardLight(void* manager, TimedController* controller);
+void TESObjectLIGH_Update_NiPointer(void* handler, TimedTarget** target, Hazard* controller, float delta);
+void TaskQueueInterface_QueueDetachHazardLight(void* manager, Hazard* controller);
 
 extern void* TaskQueueInterface_pInstance;
 
@@ -1744,7 +1744,7 @@ struct TimedTarget {
 };
 
 // Controller: owner at +0x130, target at +0x138, flags at +0x148.
-struct TimedController {
+struct Hazard {
     ControllerOwner* Owner() const { return *(ControllerOwner* const*)(this + 0x130); }
     TimedTarget** TargetSlot() { return (TimedTarget**)(this + 0x138); }
     uint8_t Flags() const { return *((const uint8_t*)this + 0x148); }
@@ -1754,7 +1754,7 @@ struct TimedController {
 
 // Counts the target's timer down while bit 0 is set and notifies the manager when it runs out; otherwise hands
 // the target to the owner's handler.
-void TimedController::Hazard_UpdateLight(float delta)
+void Hazard::Hazard_UpdateLight(float delta)
 {
     TimedTarget** slot = TargetSlot();
     TimedTarget* target = *slot;
@@ -1833,30 +1833,30 @@ bool Hazard_IsPermanent(void* object)
 // @f4 0x140fbc120
 namespace ns_Hazard_HandleInitializeHazard3D {
 
-struct Object;
-struct Object2;
+struct Hazard;
+struct BGSHazard;
 struct Object3;
 struct Object5;
 
-struct Object
+struct Hazard
 {
     void* m0; // +0x0
     uint8_t pad8[0xb0];
-    Object* mb8; // +0xb8
+    Hazard* pParentCell; // +0xb8
     uint8_t padc0[0x10];
-    float md0; // +0xd0
-    float md4; // +0xd4
-    float md8; // +0xd8
+    float data_Location_x; // +0xd0
+    float data_Location_y; // +0xd4
+    float data_Location_z; // +0xd8
     uint8_t paddc[0x54];
-    Object2* m130; // +0x130
+    BGSHazard* pHazard; // +0x130
     uint8_t pad138[0x10];
-    unsigned int m148; // +0x148
+    unsigned int uiFlags; // +0x148
 };
 
-struct Object2
+struct BGSHazard
 {
     uint8_t pad0[0x14];
-    unsigned int m14; // +0x14
+    unsigned int iFormID; // +0x14
 };
 
 struct Object3
@@ -1906,13 +1906,13 @@ extern float fHk2BSScaleSC_Hazard;
 extern void* tes_2;
 extern void* TaskQueueInterface_pInstance;
 
-void* TES_AttachModel(void*, Object*, Object*, int, bool, void*);
+void* TES_AttachModel(void*, Hazard*, Hazard*, int, bool, void*);
 void* TES_Pick(void*, void*);
 void* bhkPickData_ctor_NiPoint3(void*, int, void*, void*);
-Object2* BGSHazard_GetData(void*);
+BGSHazard* BGSHazard_GetData(void*);
 void* TESObjectREFR_SetLocationOnReference(void*, void*);
-void* TaskQueueInterface_QueueAttachHazardLight(void*, Object*);
-void Hazard_StartSounds(Object*);
+void* TaskQueueInterface_QueueAttachHazardLight(void*, Hazard*);
+void Hazard_StartSounds(Hazard*);
 void* NiAVObject_Update(void*, void*);
 bool bhkPickData_HasHit(void*);
 
@@ -1943,24 +1943,24 @@ static inline void ReleaseRef(hkReferencedObject* obj)
     }
 }
 
-typedef Object3* (*Get3DFn)(Object*);
+typedef Object3* (*Get3DFn)(Hazard*);
 
-void Hazard_HandleInitializeHazard3D(Object* apThis)
+void Hazard_HandleInitializeHazard3D(Hazard* apThis)
 {
-    apThis->m148 |= 4;
-    Object* cell = apThis->mb8;
+    apThis->uiFlags |= 4;
+    Hazard* cell = apThis->pParentCell;
     Object3* p3D = ((Get3DFn)(*(void***)apThis)[0x8c])(apThis);
     if (cell == 0 || p3D == 0)
     {
         return;
     }
-    Object2* pData = BGSHazard_GetData(apThis->m130);
-    if (((uint8_t)(pData->m14 >> 4) & 1) != 0)
+    BGSHazard* pData = BGSHazard_GetData(apThis->pHazard);
+    if (((uint8_t)(pData->iFormID >> 4) & 1) != 0)
     {
         Point location;
-        location.x = apThis->md0;
-        location.y = apThis->md4;
-        location.z = apThis->md8;
+        location.x = apThis->data_Location_x;
+        location.y = apThis->data_Location_y;
+        location.z = apThis->data_Location_z;
         Point from;
         from.x = location.x;
         from.y = location.y;
@@ -2016,52 +2016,52 @@ bool Hazard_OnAddCellPerformQueueReference(const Hazard*)
 
 // @f4 0x140fbc440
 namespace ns_Hazard_StartSounds {
-struct Object {
+struct BSSoundHandle {
     uint8_t unk00[0x10];
 };
 
-struct SubObject {
+struct BGSSoundDescriptorForm {
     uint8_t unk00[0x20];
     void* unk20;
 };
 
-struct Result {
+struct NiAVObject {
     uint8_t unk00[0xa0];
     void* unkA0;
 };
 
-struct Source {
+struct BGSHazard {
     uint8_t unk00[0xf0];
-    SubObject* sub;
+    BGSSoundDescriptorForm* Data_pSound;
 };
 
-struct Context {
+struct Hazard {
     uint8_t unk00[0x130];
-    Source* source;
+    BGSHazard* pHazard;
     uint8_t unk138[8];
-    Object buffer;
+    BSSoundHandle hSound;
 };
 void BSSoundHandle_Stop(void**);
-Result* TESObjectREFR_Get3D(Context* context);
+NiAVObject* TESObjectREFR_Get3D(Hazard* context);
 void* BSAudioManager_QInstance();
 float BSAudioManager_GetListenerDistance(void* context, void* value);
-void BSAudioManager_GetSoundHandle(void* context, Object* buffer, void* field, float value, int count, uint64_t flags);
-void BSSoundHandle_SetObjectToFollow(Object* buffer, Result* result);
-void BSSoundHandle_Play(Object* buffer);
+void BSAudioManager_GetSoundHandle(void* context, BSSoundHandle* buffer, void* field, float value, int count, uint64_t flags);
+void BSSoundHandle_SetObjectToFollow(BSSoundHandle* buffer, NiAVObject* result);
+void BSSoundHandle_Play(BSSoundHandle* buffer);
 
-void Hazard_StartSounds(Context* context)
+void Hazard_StartSounds(Hazard* context)
 {
-    BSSoundHandle_Stop((void**)&context->buffer);
+    BSSoundHandle_Stop((void**)&context->hSound);
 
-    Source* source = context->source;
+    BGSHazard* source = context->pHazard;
     if (!source)
         return;
 
-    SubObject* sub = source->sub;
+    BGSSoundDescriptorForm* sub = source->Data_pSound;
     if (!sub)
         return;
 
-    Result* result = TESObjectREFR_Get3D(context);
+    NiAVObject* result = TESObjectREFR_Get3D(context);
 
     float value;
     if (result) {
@@ -2070,12 +2070,12 @@ void Hazard_StartSounds(Context* context)
         value = 0.0f;
     }
 
-    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), &context->buffer, &sub->unk20, value, 0x10, 0);
+    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), &context->hSound, &sub->unk20, value, 0x10, 0);
 
     if (result)
-        BSSoundHandle_SetObjectToFollow(&context->buffer, result);
+        BSSoundHandle_SetObjectToFollow(&context->hSound, result);
 
-    BSSoundHandle_Play(&context->buffer);
+    BSSoundHandle_Play(&context->hSound);
 }
 }   // namespace ns_Hazard_StartSounds
 
@@ -2111,13 +2111,13 @@ struct QueryFlags
     uint8_t flags;
 };
 
-struct SearchOrigin
+struct Hazard
 {
     uint8_t objectHeader[0x118];
-    uint32_t referenceHandle;
+    uint32_t hOwnerActor;
     uint8_t referenceState[0xc];
-    float scale;
-    QueryTemplate* queryTemplate;
+    float fRadius;
+    QueryTemplate* pHazard;
 };
 
 extern float fBSUnitsPerFoot_uValue_str;
@@ -2142,18 +2142,18 @@ struct ResolvedReference
 struct SearchQuery
 {
     Reference* reference;
-    SearchOrigin* origin;
+    Hazard* origin;
     float radius;
     float radiusSquared;
 
-    explicit SearchQuery(SearchOrigin* source) : reference(0), origin(source), radiusSquared(0.0f)
+    explicit SearchQuery(Hazard* source) : reference(0), origin(source), radiusSquared(0.0f)
     {
         if (source)
         {
-            radius = fBSUnitsPerFoot_uValue_str * source->scale;
+            radius = fBSUnitsPerFoot_uValue_str * source->fRadius;
             radiusSquared = radius * radius;
 
-            uint32_t handle = source->referenceHandle;
+            uint32_t handle = source->hOwnerActor;
             ResolvedReference resolved;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, &resolved.pointer);
             reference = resolved.pointer;
@@ -2164,10 +2164,10 @@ struct SearchQuery
 void ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor(QueryManager* manager, SearchQuery& query);
 void FindTargetsHighProcessVisitor_operator_call(SearchQuery& query, QuerySink* sink);
 
-void Hazard_FindTargets(SearchOrigin* origin)
+void Hazard_FindTargets(Hazard* origin)
 {
     SearchQuery query(origin);
-    if ((BGSHazard_GetData(origin->queryTemplate)->flags & 1) == 0)
+    if ((BGSHazard_GetData(origin->pHazard)->flags & 1) == 0)
         ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, query);
     FindTargetsHighProcessVisitor_operator_call(query, &hPlayer_2);
 }
@@ -2263,37 +2263,37 @@ struct Provider {
 	virtual bool Query(const void* key);
 };
 
-struct Sub {
+struct BSSoundHandle {
 	void BSSoundHandle_Stop();
 };
 
-struct Object {
+struct Hazard {
 	char pad0[0x48];
 	Provider provider;
 	char pad1[0x11c - 0x50];
-	float f11c;
-	float f120;
+	float fAge;
+	float fLifetime;
 	char pad2[0x140 - 0x124];
-	Sub sub;
+	BSSoundHandle sub;
 	char pad3[0x148 - 0x141];
-	uint32_t flags;
+	uint32_t uiFlags;
 
-	bool IsFirst() const { return (flags & 1) != 0; }
-	bool IsSecond() const { return (flags >> 1) & 1; }
+	bool IsFirst() const { return (uiFlags & 1) != 0; }
+	bool IsSecond() const { return (uiFlags >> 1) & 1; }
 	void Hazard_KillNow();
 };
 
-void Object::Hazard_KillNow()
+void Hazard::Hazard_KillNow()
 {
 	if (!IsFirst() && !IsSecond()) {
 		sub.BSSoundHandle_Stop();
 		if (provider.Query(&FixedStrings_strStopEffect)) {
-			flags |= 1;
+			uiFlags |= 1;
 			float value = fHazardMaxWaitTime_uValue_str;
-			f11c = 0.0f;
-			f120 = value;
+			fAge = 0.0f;
+			fLifetime = value;
 		} else {
-			flags |= 2;
+			uiFlags |= 2;
 		}
 	}
 }
@@ -2879,7 +2879,7 @@ int Find_Hazard(const Arr* self, const uint32_t* key, uint32_t start)
 
 // @f4 0x140fbce00
 namespace ns_BSTArray_ForEach_CheckHazardLimitVisitor {
-class Visitor
+class CheckHazardLimitVisitor
 {
 public:
     uint32_t CheckHazardLimitVisitor_operator_call(uint32_t* value);
@@ -2888,14 +2888,14 @@ public:
 class ValueArray
 {
 public:
-    uint32_t BSTArray_ForEach_CheckHazardLimitVisitor(Visitor* visitor);
+    uint32_t BSTArray_ForEach_CheckHazardLimitVisitor(CheckHazardLimitVisitor* visitor);
 
     uint32_t* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_CheckHazardLimitVisitor(Visitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_CheckHazardLimitVisitor(CheckHazardLimitVisitor* visitor)
 {
     uint32_t result = 1;
     uint32_t* begin = count == 0 ? 0 : data;
@@ -2913,7 +2913,7 @@ uint32_t ValueArray::BSTArray_ForEach_CheckHazardLimitVisitor(Visitor* visitor)
 
 // @f4 0x140fbce90
 namespace ns_BSTArray_ForEach_RadiusCheckVisitor {
-class Visitor
+class RadiusCheckVisitor
 {
 public:
     uint32_t RadiusCheckVisitor_operator_call(uint32_t* value);
@@ -2922,14 +2922,14 @@ public:
 class ValueArray
 {
 public:
-    uint32_t BSTArray_ForEach_RadiusCheckVisitor(Visitor* visitor);
+    uint32_t BSTArray_ForEach_RadiusCheckVisitor(RadiusCheckVisitor* visitor);
 
     uint32_t* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_RadiusCheckVisitor(Visitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_RadiusCheckVisitor(RadiusCheckVisitor* visitor)
 {
     uint32_t result = 1;
     uint32_t* begin = count == 0 ? 0 : data;

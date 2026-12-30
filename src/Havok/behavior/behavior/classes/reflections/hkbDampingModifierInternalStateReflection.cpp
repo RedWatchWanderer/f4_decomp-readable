@@ -48,16 +48,16 @@ void* getVtablehkbDampingModifierInternalState()
 
 // @f4 0x141de1760
 namespace ns_hkbDampingModifierInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbDampingModifierInternalState;
 
-struct Object
+struct hkbDampingModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbDampingModifierInternalState_vftable[];
 
-Object* hkbDampingModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbDampingModifierInternalState* hkbDampingModifierInternalState_ctor_hkFinishLoadedObjectFlag(hkbDampingModifierInternalState* apArg1)
 {
     apArg1->m0 = hkbDampingModifierInternalState_vftable;
     return apArg1;
@@ -66,16 +66,16 @@ Object* hkbDampingModifierInternalState_ctor_hkFinishLoadedObjectFlag(Object* ap
 
 // @f4 0x141de1770
 namespace ns_hkbDampingModifierInternalState_dtor {
-struct Object;
+struct hkbDampingModifierInternalState;
 
-struct Object
+struct hkbDampingModifierInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbDampingModifierInternalState_dtor(Object* apArg1)
+void* hkbDampingModifierInternalState_dtor(hkbDampingModifierInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

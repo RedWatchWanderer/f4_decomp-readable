@@ -3490,14 +3490,14 @@ struct GroupMember
     uint8_t memberFlags;         // +0x1f
 };
 
-struct Group
+struct BGSScene
 {
     uint8_t  unk00[0x28];
-    uint32_t flags;              // +0x28
+    uint32_t m_uFlags;              // +0x28
     uint8_t  unk2c[0x7c];
-    void*    members;            // +0xa8
-    Group*   parent;             // +0xb0
-    uint32_t groupFlags;         // +0xb8
+    void*    pParentQuest;            // +0xa8
+    BGSScene*   pTemplateScene;             // +0xb0
+    uint32_t uiFlags;         // +0xb8
 };
 
 class TESObjectREFR
@@ -3595,8 +3595,8 @@ public:
     virtual void GetAllowPromoteToPersistent();
     virtual void DoesFloat();
     virtual void CheckForCurrentAliasPackage();
-    virtual struct Group* GetGroup();
-    virtual void SetGroup(struct Group* group);
+    virtual struct BGSScene* GetGroup();
+    virtual void SetGroup(struct BGSScene* group);
     virtual void UpdateInDialogue();
     virtual void GetExclusiveBranch();
     virtual void SetExclusiveBranch();
@@ -3775,19 +3775,19 @@ struct RefRelease
 
 struct GroupRequest
 {
-    Group* owner;
+    BGSScene* owner;
     bool   result;
 };
 
 void*  TESQuest_GetAliasedRef(void* members, uint32_t* handleOut, uint32_t handle);
 void   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* handle, TESObjectREFR** refOut);
-bool   BGSScene_QPlayerDialogueScene(Group* group);
-int    BGSScene_GetReferencesSceneID(Group* group, TESObjectREFR* ref);
-int    BGSScene_GetSceneProgressionType(Group* group, int index, int mode);
-void   BGSScene_EvaluateProgressionFlag(Group* group, int index, int unused, int mode);
+bool   BGSScene_QPlayerDialogueScene(BGSScene* group);
+int    BGSScene_GetReferencesSceneID(BGSScene* group, TESObjectREFR* ref);
+int    BGSScene_GetSceneProgressionType(BGSScene* group, int index, int mode);
+void   BGSScene_EvaluateProgressionFlag(BGSScene* group, int index, int unused, int mode);
 GroupMember* TESQuest_GetAlias_uint(void* members, int index);
-bool   BGSScene_GetSceneActorFlagValue(Group* group, int index, int mode);
-Group* PlayerCharacter_QHoloTapeScene(void* manager);
+bool   BGSScene_GetSceneActorFlagValue(BGSScene* group, int index, int mode);
+BGSScene* PlayerCharacter_QHoloTapeScene(void* manager);
 int    Actor_GetProcessLevel(TESObjectREFR* actor);
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern void* pPlayer_2;
@@ -3799,35 +3799,35 @@ static inline bool IsLocked(GroupMember* member)
     return (bool)(member->memberFlags & 1);
 }
 
-static inline bool GroupFlag6(Group* group, Group* parent)
+static inline bool GroupFlag6(BGSScene* group, BGSScene* parent)
 {
     if (parent)
-        return (bool)((parent->groupFlags >> 6) & 1);
-    return (bool)((group->groupFlags >> 6) & 1);
+        return (bool)((parent->uiFlags >> 6) & 1);
+    return (bool)((group->uiFlags >> 6) & 1);
 }
 
-static inline bool GroupFlag5(Group* group)
+static inline bool GroupFlag5(BGSScene* group)
 {
-    if (group->parent)
-        return BGSScene_QPlayerDialogueScene(group->parent);
-    return (bool)((group->groupFlags >> 5) & 1);
+    if (group->pTemplateScene)
+        return BGSScene_QPlayerDialogueScene(group->pTemplateScene);
+    return (bool)((group->uiFlags >> 5) & 1);
 }
 
 int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint32_t handle)
 {
     if (handle != 0xffffffff && request->owner) {
         uint32_t handleCopy;
-        void* refHandle = TESQuest_GetAliasedRef(request->owner->members, &handleCopy, handle);
+        void* refHandle = TESQuest_GetAliasedRef(request->owner->pParentQuest, &handleCopy, handle);
         TESObjectREFR* found = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(refHandle, &found);
         TESObjectREFR* ref = found;
         if (ref) {
             RefRelease release(ref);
-            Group* group = ref->GetGroup();
+            BGSScene* group = ref->GetGroup();
             if (group != request->owner) {
                 TESObjectREFR* actor = ref->formType == 0x41 ? ref : 0;
                 if (group) {
-                    if (!(group->flags & 1)) {
+                    if (!(group->m_uFlags & 1)) {
                         ref->SetGroup(0);
                         group = 0;
                     } else if (GroupFlag5(request->owner)) {
@@ -3837,25 +3837,25 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                     }
                 }
                 if (actor && (actor->IsInCombatState(true) || (actor->actorFlags & 0x1e0000) == 0x80000)) {
-                    Group* owner = request->owner;
+                    BGSScene* owner = request->owner;
                     int index = BGSScene_GetReferencesSceneID(owner, actor);
                     if (index != -1)
                         BGSScene_EvaluateProgressionFlag(owner, BGSScene_GetSceneProgressionType(owner, index, 0), 0, 0);
                 }
-                if (!(request->owner->flags & 1)) {
+                if (!(request->owner->m_uFlags & 1)) {
                     request->result = false;
                 } else if (group) {
                     int index = BGSScene_GetReferencesSceneID(group, actor);
-                    GroupMember* member = TESQuest_GetAlias_uint(group->members, index);
+                    GroupMember* member = TESQuest_GetAlias_uint(group->pParentQuest, index);
                     if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(group, index, 1)
-                        || GroupFlag5(group) || !(bool)((group->groupFlags >> 4) & 1)) {
+                        || GroupFlag5(group) || !(bool)((group->uiFlags >> 4) & 1)) {
                         request->result = false;
                     } else {
                         if (actor) {
                             actor->ClearGroupState();
                             actor->actorFlags2 &= ~0x10;
                         }
-                        group->flags |= 0x100000;
+                        group->m_uFlags |= 0x100000;
                         ref->SetGroup(0);
                     }
                 }
@@ -3864,41 +3864,41 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
                     join = false;
                 } else if (actor && actor == TESObjectREFR_pPlayerRefr) {
                     join = true;
-                } else if (group && (bool)((group->flags >> 2) & 1)) {
+                } else if (group && (bool)((group->m_uFlags >> 2) & 1)) {
                     join = true;
                 } else {
                     join = false;
                     if (group) {
                         int index = BGSScene_GetReferencesSceneID(group, ref);
-                        GroupMember* member = TESQuest_GetAlias_uint(group->members, index);
+                        GroupMember* member = TESQuest_GetAlias_uint(group->pParentQuest, index);
                         if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(group, index, 1))
                             join = true;
                     }
                     if (!join) {
-                        Group* owner = request->owner;
+                        BGSScene* owner = request->owner;
                         int index = BGSScene_GetReferencesSceneID(owner, ref);
-                        GroupMember* member = TESQuest_GetAlias_uint(owner->members, index);
+                        GroupMember* member = TESQuest_GetAlias_uint(owner->pParentQuest, index);
                         if (IsLocked(member) || BGSScene_GetSceneActorFlagValue(owner, index, 1))
                             join = true;
                     }
                 }
                 if (join) {
                     if (actor && actor == TESObjectREFR_pPlayerRefr && group) {
-                        Group* parent = group->parent;
-                        bool flag5 = parent ? BGSScene_QPlayerDialogueScene(parent) : (bool)((group->groupFlags >> 5) & 1);
+                        BGSScene* parent = group->pTemplateScene;
+                        bool flag5 = parent ? BGSScene_QPlayerDialogueScene(parent) : (bool)((group->uiFlags >> 5) & 1);
                         if (flag5 && GroupFlag6(group, parent)) {
-                            group->flags |= 0x400004;
+                            group->m_uFlags |= 0x400004;
                         } else if (request->owner != PlayerCharacter_QHoloTapeScene(pPlayer_2)
                                    && group != PlayerCharacter_QHoloTapeScene(pPlayer_2)) {
-                            group->flags |= 0x100000;
+                            group->m_uFlags |= 0x100000;
                         }
                         actor->SetGroup(0);
                     }
                     request->result = true;
                 } else if (GroupFlag5(request->owner) && actor && Actor_GetProcessLevel(actor)) {
-                    Group* owner = request->owner;
+                    BGSScene* owner = request->owner;
                     int index = BGSScene_GetReferencesSceneID(owner, ref);
-                    GroupMember* member = TESQuest_GetAlias_uint(owner->members, index);
+                    GroupMember* member = TESQuest_GetAlias_uint(owner->pParentQuest, index);
                     if (!IsLocked(member) && !BGSScene_GetSceneActorFlagValue(owner, index, 1))
                         request->result = false;
                 }

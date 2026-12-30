@@ -15,12 +15,12 @@ static SpellMemory& spellMemory() {
 }
 void* AllocateDefaultAlignedBytes(size_t auiBytes);
 void* operator new[](size_t auiBytes);
-struct SpellListData {
+struct SpellData {
     SpellItem** spells;
     TESLevSpell** leveled;
     TESShout** shouts;
     unsigned count, leveledCount, shoutCount;
-    SpellListData() : spells(0), leveled(0), shouts(0), count(0), leveledCount(0), shoutCount(0) {}
+    SpellData() : spells(0), leveled(0), shouts(0), count(0), leveledCount(0), shoutCount(0) {}
     static void* operator new(size_t size) {
         return AllocateDefaultAlignedBytes(size);
     }
@@ -28,7 +28,7 @@ struct SpellListData {
 class TESSpellList {
 public:
     void* vtable;
-    SpellListData* pSpellData;
+    SpellData* pSpellData;
     bool AddSpell(TESLevSpell* apSpellIn);
 };
 class TESActorBase {
@@ -61,7 +61,7 @@ bool TESSpellList::AddSpell(TESLevSpell* apSpellIn) {
         if (found || this == GetPlayerSpellList())
             return false;
         if (!pSpellData)
-            pSpellData = new SpellListData();
+            pSpellData = new SpellData();
         TESLevSpell** slots = new TESLevSpell*[pSpellData->leveledCount + 1];
         for (unsigned i = 0; i < pSpellData->leveledCount; ++i)
             slots[i] = pSpellData->leveled[i];

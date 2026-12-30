@@ -186,19 +186,19 @@ struct TreeNode {
     size_t longSize;   // +0x20
 };
 
-struct AllocBin {
+struct FreeBin {
     uint64_t unk00[4];
 };
 
 struct AllocBitSet2 {
     size_t minAlignShift; // +0x00
     uint64_t unk08;       // +0x08
-    AllocBin bin;         // +0x10
+    FreeBin bin;         // +0x10
 };
 
 extern "C" {
-    TreeNode* Scaleform_HeapPT_FreeBin_PullBest_2(AllocBin* bin, size_t blocks);
-    void Scaleform_HeapPT_FreeBin_Push(AllocBin* bin, TreeNode* node);
+    TreeNode* Scaleform_HeapPT_FreeBin_PullBest_2(FreeBin* bin, size_t blocks);
+    void Scaleform_HeapPT_FreeBin_Push(FreeBin* bin, TreeNode* node);
     void Scaleform_Heap_BitSet2_MarkBusy(uint32_t* bitset, ptrdiff_t idx, size_t blocks, int val);
 }
 

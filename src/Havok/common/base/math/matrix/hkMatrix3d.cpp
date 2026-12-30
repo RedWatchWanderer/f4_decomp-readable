@@ -206,7 +206,7 @@ void hkMatrix3d::setMul(const hkMatrix3d& aTb, const hkMatrix3d& bTc)
 
 // @f4 0x141ab1e00
 namespace ns_hkMatrix3d_changeBasis {
-struct __declspec(align(32)) AlignedState
+struct __declspec(align(32)) hkMatrix3d
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -222,12 +222,12 @@ struct __declspec(align(32)) AlignedState
     uint64_t unk58;
 };
 
-void hkMatrix3d_setMulInverse(AlignedState* state, void* first, void* second);
-void hkMatrix3d_setMul(void* first, void* second, AlignedState* state);
+void hkMatrix3d_setMulInverse(hkMatrix3d* state, void* first, void* second);
+void hkMatrix3d_setMul(void* first, void* second, hkMatrix3d* state);
 
 void hkMatrix3d_changeBasis(void* first, void* second)
 {
-    AlignedState state;
+    hkMatrix3d state;
     hkMatrix3d_setMulInverse(&state, first, second);
     hkMatrix3d_setMul(first, second, &state);
 }

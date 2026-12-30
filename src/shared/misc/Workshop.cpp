@@ -3459,13 +3459,13 @@ struct SearchArray
     uint32_t count;
 };
 
-struct SearchValue
+struct GridConnection
 {
     uint32_t first;
     uint32_t second;
 };
 
-int Find_PowerUtils_GridConnection_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, SearchValue* target, uint32_t startIndex)
+int Find_PowerUtils_GridConnection_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, GridConnection* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -3491,13 +3491,13 @@ struct SearchArray
     uint32_t count;
 };
 
-struct SearchValue
+struct GridConnection
 {
     uint32_t first;
     uint32_t second;
 };
 
-int Find_PowerUtils_GridConnection_BSScrapArrayAllocator_BSTArray(SearchArray* array, const SearchValue* target)
+int Find_PowerUtils_GridConnection_BSScrapArrayAllocator_BSTArray(SearchArray* array, const GridConnection* target)
 {
     int found = -1;
     uint32_t index = 0;
@@ -4684,10 +4684,10 @@ struct ElemArray
     Elem* end() { return size == 0 ? 0 : data + size; }
 };
 
-struct Slot
+struct SpecialRefData
 {
-    void* ptr;
-    int value;
+    void* pType;
+    int RefData_iRefID;
 };
 
 struct Form
@@ -4698,7 +4698,7 @@ struct Form
 
 struct Ctx
 {
-    Slot* slot;
+    SpecialRefData* slot;
     int* result;
     int** out;
 };
@@ -4714,14 +4714,14 @@ int BSTArray_ForEach_lambda_5f65c589(ElemArray* arr, Ctx* ctx)
     int result = 1;
     for (; it != last; ++it)
     {
-        ctx->slot->ptr = it->ptr;
-        ctx->slot->value = it->value;
+        ctx->slot->pType = it->ptr;
+        ctx->slot->RefData_iRefID = it->value;
         int r = 1;
-        Slot* slot = ctx->slot;
+        SpecialRefData* slot = ctx->slot;
         int** out = ctx->out;
-        if (MapMarkerRefType_DO_pForm && slot->ptr == MapMarkerRefType_DO_pForm)
+        if (MapMarkerRefType_DO_pForm && slot->pType == MapMarkerRefType_DO_pForm)
         {
-            Form* form = TESForm_GetFormByNumericID(slot->value);
+            Form* form = TESForm_GetFormByNumericID(slot->RefData_iRefID);
             if (form && form->type == 0x40)
             {
                 char tmp[8];
@@ -5591,7 +5591,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -5602,7 +5602,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b936e10c(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b936e10c on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_b936e10c(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_b936e10c(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b936e10c(items, argument);
@@ -6452,39 +6452,39 @@ void ActorValue_ForEachActorValue_lambda_fda6ddcd(const Lambda& arFunctor, int a
 
 // @f4 0x140223970
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d {
-struct GridEntry
+struct TESObjectCELL
 {
     void* vtable_00;
-    void* field_08;
+    void* SourceFiles;
     void* field_10;
     void* field_18;
     void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
+    void* strFullName;
+    void* GrassCreateLock;
+    void* GrassTaskLock;
     unsigned int field_40;
-    unsigned char kind_44;
+    unsigned char cCellState;
 };
 
-struct Grid
+struct GridCellArray
 {
     void* field_00;
     void* field_08;
-    unsigned int size_10;
+    unsigned int iDimension;
 };
 
-GridEntry** GridCellArray_Get(Grid* grid, unsigned int x, unsigned int y);
-int TESObjectCELL_ForEachReference_lambda_0d86108d(GridEntry* entry, void* target);
+TESObjectCELL** GridCellArray_Get(GridCellArray* grid, unsigned int x, unsigned int y);
+int TESObjectCELL_ForEachReference_lambda_0d86108d(TESObjectCELL* entry, void* target);
 
-int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(Grid* grid, void** target, GridEntry* only)
+int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(GridCellArray* grid, void** target, TESObjectCELL* only)
 {
     int ok = 1;
-    for (unsigned int x = 0; x < grid->size_10 && ok == 1; ++x)
+    for (unsigned int x = 0; x < grid->iDimension && ok == 1; ++x)
     {
-        for (unsigned int y = 0; y < grid->size_10 && ok == 1; ++y)
+        for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
         {
-            GridEntry* entry = *GridCellArray_Get(grid, x, y);
-            if (entry && entry->kind_44 == 8)
+            TESObjectCELL* entry = *GridCellArray_Get(grid, x, y);
+            if (entry && entry->cCellState == 8)
             {
                 if (only)
                 {
@@ -6502,39 +6502,39 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(Grid*
 
 // @f4 0x140223a20
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb {
-struct GridEntry
+struct TESObjectCELL
 {
     void* vtable_00;
-    void* field_08;
+    void* SourceFiles;
     void* field_10;
     void* field_18;
     void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
+    void* strFullName;
+    void* GrassCreateLock;
+    void* GrassTaskLock;
     unsigned int field_40;
-    unsigned char kind_44;
+    unsigned char cCellState;
 };
 
-struct Grid
+struct GridCellArray
 {
     void* field_00;
     void* field_08;
-    unsigned int size_10;
+    unsigned int iDimension;
 };
 
-GridEntry** GridCellArray_Get(Grid* grid, unsigned int x, unsigned int y);
-int TESObjectCELL_ForEachReference_lambda_e6d372fb(GridEntry* entry, void* target);
+TESObjectCELL** GridCellArray_Get(GridCellArray* grid, unsigned int x, unsigned int y);
+int TESObjectCELL_ForEachReference_lambda_e6d372fb(TESObjectCELL* entry, void* target);
 
-int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(Grid* grid, void** target, GridEntry* only)
+int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(GridCellArray* grid, void** target, TESObjectCELL* only)
 {
     int ok = 1;
-    for (unsigned int x = 0; x < grid->size_10 && ok == 1; ++x)
+    for (unsigned int x = 0; x < grid->iDimension && ok == 1; ++x)
     {
-        for (unsigned int y = 0; y < grid->size_10 && ok == 1; ++y)
+        for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
         {
-            GridEntry* entry = *GridCellArray_Get(grid, x, y);
-            if (entry && entry->kind_44 == 8)
+            TESObjectCELL* entry = *GridCellArray_Get(grid, x, y);
+            if (entry && entry->cCellState == 8)
             {
                 if (only)
                 {
@@ -6552,82 +6552,82 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(Grid*
 
 // @f4 0x140223ad0
 namespace ns_GridCellArray_ForEachAttachedCell_lambda_1b331e43 {
-struct Node
+struct TESObjectCELL
 {
     uint64_t unk0;
-    uint64_t unk8;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t strFullName;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
     uint8_t flags;
     uint8_t unk41;
     uint8_t unk42;
     uint8_t unk43;
-    uint8_t type;
-    uint8_t unk45;
-    uint8_t unk46;
+    uint8_t cCellState;
+    uint8_t bAutoWaterLoaded;
+    uint8_t bCellDetached;
     uint8_t unk47;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t spExtraList;
+    uint64_t pCellData;
+    uint64_t pCellLand;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pNavMeshes;
+    uint64_t ReferencesA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t spAutoWater;
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unkA0;
-    uint64_t unkA8;
+    uint64_t WaterSet_pTerminator;
     uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    void* link;
+    uint64_t WaterSet_pTable;
+    uint64_t kSpinLock;
+    void* pWorldSpace;
 };
 
 struct NodeRef
 {
-    Node* node;
+    TESObjectCELL* node;
 };
 
 struct Request
 {
-    Node** source;
+    TESObjectCELL** source;
     void* argument;
 };
 
-class Grid
+class GridCellArray
 {
 public:
     NodeRef* GridCellArray_Get(uint32_t row, uint32_t column);
-    int GridCellArray_ForEachAttachedCell_lambda_1b331e43(Request* request, Node* filter);
+    int GridCellArray_ForEachAttachedCell_lambda_1b331e43(Request* request, TESObjectCELL* filter);
 
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t size;
+    uint32_t iDimension;
 };
 
-void TESObjectCELL_ForEachReference_lambda_3f2169cc(Node* node, void* argument);
+void TESObjectCELL_ForEachReference_lambda_3f2169cc(TESObjectCELL* node, void* argument);
 
-int Grid::GridCellArray_ForEachAttachedCell_lambda_1b331e43(Request* request, Node* filter)
+int GridCellArray::GridCellArray_ForEachAttachedCell_lambda_1b331e43(Request* request, TESObjectCELL* filter)
 {
-    for (uint32_t row = 0; row < size; ++row) {
-        for (uint32_t column = 0; column < size; ++column) {
-            Node* node = GridCellArray_Get(row, column)->node;
-            if (!node || node->type != 8)
+    for (uint32_t row = 0; row < iDimension; ++row) {
+        for (uint32_t column = 0; column < iDimension; ++column) {
+            TESObjectCELL* node = GridCellArray_Get(row, column)->node;
+            if (!node || node->cCellState != 8)
                 continue;
             if (filter) {
                 if (filter != node)
                     continue;
                 filter = 0;
             }
-            void* a = (node->flags & 1) ? 0 : node->link;
-            Node* other = *request->source;
-            void* b = (other->flags & 1) ? 0 : other->link;
+            void* a = (node->flags & 1) ? 0 : node->pWorldSpace;
+            TESObjectCELL* other = *request->source;
+            void* b = (other->flags & 1) ? 0 : other->pWorldSpace;
             if (a != b)
                 continue;
             TESObjectCELL_ForEachReference_lambda_3f2169cc(node, request->argument);
@@ -6644,10 +6644,10 @@ namespace ns_GridCellArray_ForEachAttachedCell_lambda_67ebf12b {
 // the slot; a cell is taken only when its type byte is 8 and it is not the
 // caller's excluded cell. The excluded cell is cleared once it is matched.
 
-struct Cell
+struct TESObjectCELL
 {
     uint8_t pad00[0x44];
-    uint8_t type; // +0x44
+    uint8_t cCellState; // +0x44
 };
 
 struct GridCellArray
@@ -6656,19 +6656,19 @@ struct GridCellArray
     uint32_t size; // +0x10
 };
 
-extern Cell** GridCellArray_Get(GridCellArray* cells, uint32_t row, uint32_t column);
-extern void TESObjectCELL_ForEachReference_lambda_d1f6400f(Cell* cell, void* context);
+extern TESObjectCELL** GridCellArray_Get(GridCellArray* cells, uint32_t row, uint32_t column);
+extern void TESObjectCELL_ForEachReference_lambda_d1f6400f(TESObjectCELL* cell, void* context);
 
-int GridCellArray_ForEachAttachedCell_lambda_67ebf12b(GridCellArray* cells, void** context, Cell* skip)
+int GridCellArray_ForEachAttachedCell_lambda_67ebf12b(GridCellArray* cells, void** context, TESObjectCELL* skip)
 {
     for (uint32_t i = 0; i < cells->size; ++i)
     {
         for (uint32_t j = 0; j < cells->size; ++j)
         {
-            Cell* cell = *GridCellArray_Get(cells, i, j);
+            TESObjectCELL* cell = *GridCellArray_Get(cells, i, j);
             if (!cell)
                 continue;
-            if (cell->type != 8)
+            if (cell->cCellState != 8)
                 continue;
             if (skip)
             {
@@ -6688,14 +6688,14 @@ namespace ns_GridCellArray_ForEachAttachedCell_lambda_d67039b4 {
 extern "C" void* GridCellArray_Get(void* self, uint32_t a, uint32_t b);
 extern "C" void TESObjectCELL_ForEachReference_lambda_1ffa9604(void* self, void* a);
 
-struct Cls {
+struct GridCellArray {
     uint8_t unk00[0x10];
-    uint32_t count;
+    uint32_t iDimension;
 };
 
-extern "C" int GridCellArray_ForEachAttachedCell_lambda_d67039b4(Cls* self, void** a, void* b)
+extern "C" int GridCellArray_ForEachAttachedCell_lambda_d67039b4(GridCellArray* self, void** a, void* b)
 {
-    uint32_t eax = self->count;
+    uint32_t eax = self->iDimension;
     uint32_t ebp = 0;
     if (eax != 0) {
         do {
@@ -6715,9 +6715,9 @@ extern "C" int GridCellArray_ForEachAttachedCell_lambda_d67039b4(Cls* self, void
                     }
                 next:
                     ++ebx;
-                } while (ebx < self->count);
+                } while (ebx < self->iDimension);
             }
-            eax = self->count;
+            eax = self->iDimension;
             ++ebp;
         } while (ebp < eax);
     }
@@ -7245,30 +7245,30 @@ struct TESForm {
     uint8_t formType;
 };
 
-struct Entry {
+struct ContainerObject {
     uint32_t count;
     uint32_t unk04;
     TESForm* value;
 };
 
-struct Sub {
+struct Stack {
     uint8_t unk00[0x20];
     uint32_t count;
 };
 
-struct Target {
+struct BGSInventoryItem {
     TESForm* value;
-    Sub* sub;
+    Stack* spStackData;
 };
 
 struct FindFunctor {
-    __forceinline uint32_t operator()(Entry* entry) {
+    __forceinline uint32_t operator()(ContainerObject* entry) {
         uint32_t result = 1;
         if (entry) {
             uint32_t count = entry->count;
-            Target* current = target;
+            BGSInventoryItem* current = target;
             current->value = entry->value;
-            Sub* sub = current->sub;
+            Stack* sub = current->spStackData;
             if (sub) {
                 sub->count = count < 1 ? 1 : count;
             }
@@ -7281,25 +7281,25 @@ struct FindFunctor {
         return result;
     }
 
-    Target* target;
+    BGSInventoryItem* target;
     TESForm*** out;
 };
 
-struct EntryArray {
+struct TESContainer {
     uint32_t TESContainer_ForEachContainerObject_lambda_36a0db9a(FindFunctor* functor);
 
     uint64_t unk00;
-    Entry** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 // Visits entries until the functor stops.
-uint32_t EntryArray::TESContainer_ForEachContainerObject_lambda_36a0db9a(FindFunctor* functor) {
+uint32_t TESContainer::TESContainer_ForEachContainerObject_lambda_36a0db9a(FindFunctor* functor) {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < size; ++i) {
-        result = (*functor)(data[i]);
+    for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
+        result = (*functor)(pContainerObjectsA[i]);
         if (result != 1) {
-            i = size;
+            i = uiNumContainerObjects;
         }
     }
     return result;
@@ -7457,7 +7457,7 @@ struct ChildArray
     uint32_t count;
 };
 
-struct CellChildren
+struct TESDataHandler
 {
     std::aligned_storage<0x68, 8>::type cellState;
     ChildArray groups[4];
@@ -7465,7 +7465,7 @@ struct CellChildren
     void TESDataHandler_ForEachFormOfType_lambda_5fc654ea(int group, ChildVisitor* visitor);
 };
 
-void CellChildren::TESDataHandler_ForEachFormOfType_lambda_5fc654ea(int group, ChildVisitor* visitor)
+void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_5fc654ea(int group, ChildVisitor* visitor)
 {
     ChildArray& children = groups[group];
     ChildReference** current = 0;
@@ -7510,7 +7510,7 @@ struct CandidateGroup
     }
 };
 
-struct CandidateRegistry
+struct TESDataHandler
 {
     uint8_t registryState[0x68];
     CandidateGroup groups[1];
@@ -7545,7 +7545,7 @@ inline bool CandidateVisitor::Continue(Candidate* candidate)
     return true;
 }
 
-void TESDataHandler_ForEachFormOfType_lambda_65b5a74c(CandidateRegistry* registry, int32_t groupIndex, CandidateVisitor* visitor)
+void TESDataHandler_ForEachFormOfType_lambda_65b5a74c(TESDataHandler* registry, int32_t groupIndex, CandidateVisitor* visitor)
 {
     CandidateGroup& group = registry->groups[groupIndex];
     const uint32_t count = group.count;
@@ -7635,27 +7635,27 @@ struct ItemFilter {
 struct ItemList : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
-struct ItemLists {
-    void* unk00;  // 00
-    void* unk08;  // 08
+struct TESDataHandler {
+    void* mLock;  // 00
+    void* pSinksA_pBuffer;  // 08
     void* unk10;  // 10
     void* unk18;  // 18
-    void* unk20;  // 20
+    void* pPendingRegistersA_pBuffer;  // 20
     void* unk28;  // 28
     void* unk30;  // 30
-    void* unk38;  // 38
+    void* pPendingUnregistersA_pBuffer;  // 38
     void* unk40;  // 40
     void* unk48;  // 48
     void* unk50;  // 50
     void* unk58;  // 58
-    void* unk60;  // 60
+    void* pObjectList;  // 60
     ItemList lists[1];  // 68
 
     void TESDataHandler_ForEachFormOfType_lambda_7d41476b(int32_t listIndex, ItemFilter& filter);
 };
 
 // Shows the visitor every item of one list that has the filter's type and is not skipped; stops when it says so.
-void ItemLists::TESDataHandler_ForEachFormOfType_lambda_7d41476b(int32_t listIndex, ItemFilter& filter)
+void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_7d41476b(int32_t listIndex, ItemFilter& filter)
 {
     ItemList& list = lists[listIndex];
     ListedItem** it = NULL;
@@ -7698,20 +7698,20 @@ struct ItemList {
     BSTArrayBase base;
 };
 
-struct Owner {
-    uint64_t field_00;
-    uint64_t field_08;
+struct TESDataHandler {
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t field_10;
     uint64_t field_18;
-    uint64_t field_20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t field_28;
     uint64_t field_30;
-    uint64_t field_38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t field_40;
     uint64_t field_48;
     uint64_t field_50;
     uint64_t field_58;
-    uint64_t field_60;
+    uint64_t pObjectList;
     ItemList lists[1];
 };
 
@@ -7723,7 +7723,7 @@ struct Query {
 int Workshop_lambda_4ff8b408_operator_call(void* target, Item* item);
 
 // Walks one list and stops at the first matching item the target rejects.
-void TESDataHandler_ForEachFormOfType_lambda_9f0e8aa7(Owner* owner, int index, Query* query) {
+void TESDataHandler_ForEachFormOfType_lambda_9f0e8aa7(TESDataHandler* owner, int index, Query* query) {
     for (Item* item : owner->lists[index]) {
         if (item) {
             int kind = *query->wanted;
@@ -7760,7 +7760,7 @@ struct EntryArray
     }
 };
 
-struct GroupCollection
+struct TESDataHandler
 {
     static const size_t GroupsOffset = 0x68;
 
@@ -7775,7 +7775,7 @@ struct GroupCollection
 
 int32_t Workshop_lambda_9f4fa36a_operator_call(GroupVisitor* visitor, GroupEntry* entry);
 
-void GroupCollection::TESDataHandler_ForEachFormOfType_lambda_9f4fa36a(int32_t groupIndex, GroupVisitor* visitor)
+void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_9f4fa36a(int32_t groupIndex, GroupVisitor* visitor)
 {
     const EntryArray& group = GetGroup(groupIndex);
     const uint32_t count = group.count;
@@ -7798,14 +7798,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int Workshop_lambda_a75a944e_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_a75a944e(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_a75a944e(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && Workshop_lambda_a75a944e_operator_call(context, item) == 0) {
@@ -7915,20 +7915,20 @@ struct ItemList {
     BSTArrayBase base;
 };
 
-struct Owner {
-    uint64_t field_00;
-    uint64_t field_08;
+struct TESDataHandler {
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t field_10;
     uint64_t field_18;
-    uint64_t field_20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t field_28;
     uint64_t field_30;
-    uint64_t field_38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t field_40;
     uint64_t field_48;
     uint64_t field_50;
     uint64_t field_58;
-    uint64_t field_60;
+    uint64_t pObjectList;
     ItemList lists[1];
 };
 
@@ -7940,7 +7940,7 @@ struct Query {
 int Workshop_lambda_fda6ddcd_operator_call(void* target, Item* item);
 
 // Walks one list and stops at the first matching item the target rejects.
-void TESDataHandler_ForEachFormOfType_lambda_ef5863bb(Owner* owner, int index, Query* query) {
+void TESDataHandler_ForEachFormOfType_lambda_ef5863bb(TESDataHandler* owner, int index, Query* query) {
     for (Item* item : owner->lists[index]) {
         if (item) {
             int kind = *query->wanted;
@@ -8622,10 +8622,10 @@ struct PointerArray
 	ArrayElement** end() { if (!m_size) return 0; return static_cast<ArrayElement**>(m_block.data) + m_size; }
 };
 
-struct ArrayOwner
+struct BGSListForm
 {
 	void* m_unk00;
-	void* m_unk08;
+	void* SourceFiles;
 	void* m_unk10;
 	void* m_unk18;
 	PointerArray m_elements;   // 20
@@ -8634,7 +8634,7 @@ struct ArrayOwner
 };
 
 // Offers every element to the visitor (Workshop_lambda_251a9a04_operator_call) in order, stopping at the first one it declines.
-void ArrayOwner::BGSListForm_ForEachInList_lambda_251a9a04(Visitor* a_visitor)
+void BGSListForm::BGSListForm_ForEachInList_lambda_251a9a04(Visitor* a_visitor)
 {
 	ArrayElement** it = m_elements.begin();
 	ArrayElement** last = m_elements.end();
@@ -8663,10 +8663,10 @@ struct PointerArray
 	ArrayElement** end() { if (!m_size) return 0; return static_cast<ArrayElement**>(m_block.data) + m_size; }
 };
 
-struct ArrayOwner
+struct BGSListForm
 {
 	void* m_unk00;
-	void* m_unk08;
+	void* SourceFiles;
 	void* m_unk10;
 	void* m_unk18;
 	PointerArray m_elements;   // 20
@@ -8675,7 +8675,7 @@ struct ArrayOwner
 };
 
 // Offers every element to the visitor (Workshop_lambda_2d05d3c4_operator_call) in order, stopping at the first one it declines.
-void ArrayOwner::BGSListForm_ForEachInList_lambda_2d05d3c4(Visitor* a_visitor)
+void BGSListForm::BGSListForm_ForEachInList_lambda_2d05d3c4(Visitor* a_visitor)
 {
 	ArrayElement** it = m_elements.begin();
 	ArrayElement** last = m_elements.end();
@@ -8749,10 +8749,10 @@ struct PointerArray
 	ArrayElement** end() { if (!m_size) return 0; return static_cast<ArrayElement**>(m_block.data) + m_size; }
 };
 
-struct ArrayOwner
+struct BGSListForm
 {
 	void* m_unk00;
-	void* m_unk08;
+	void* SourceFiles;
 	void* m_unk10;
 	void* m_unk18;
 	PointerArray m_elements;   // 20
@@ -8761,7 +8761,7 @@ struct ArrayOwner
 };
 
 // Offers every element to the visitor (Workshop_lambda_73129c84_operator_call) in order, stopping at the first one it declines.
-void ArrayOwner::BGSListForm_ForEachInList_lambda_73129c84(Visitor* a_visitor)
+void BGSListForm::BGSListForm_ForEachInList_lambda_73129c84(Visitor* a_visitor)
 {
 	ArrayElement** it = m_elements.begin();
 	ArrayElement** last = m_elements.end();
@@ -8781,7 +8781,7 @@ struct Form
     uint8_t type;       // 0x1a
 };
 
-struct Target
+struct BGSMaterialType
 {
     bool BGSMaterialType_IsDescendant(Form* form);
 };
@@ -8789,24 +8789,24 @@ struct Target
 struct Closure
 {
     bool* result;                   // 0x00
-    Target** target;      // 0x08
+    BGSMaterialType** target;      // 0x08
 };
 
-struct Owner
+struct BGSListForm
 {
     char pad00[0x20];
-    Form** data;          // 0x20
-    uint32_t capacity;              // 0x28
+    Form** ArrayOfForms_pBuffer;          // 0x20
+    uint32_t ArrayOfForms_iAllocSize;              // 0x28
     uint32_t pad2c;
-    uint32_t size;                  // 0x30
+    uint32_t ArrayOfForms_iSize;                  // 0x30
 
-    Form** begin() { return size == 0 ? 0 : data; }
-    Form** end() { return size == 0 ? 0 : data + size; }
+    Form** begin() { return ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer; }
+    Form** end() { return ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize; }
 
     void BGSListForm_ForEachInList_lambda_eeac59fc(Closure* c);
 };
 
-void Owner::BGSListForm_ForEachInList_lambda_eeac59fc(Closure* c)
+void BGSListForm::BGSListForm_ForEachInList_lambda_eeac59fc(Closure* c)
 {
     Form** it = begin();
     Form** last = end();
@@ -8828,15 +8828,15 @@ extern "C" void* TESObjectREFR_HasContainer(void* self);
 extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_36a0db9a(void* self, void* param);
 
-struct TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct
+struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* unkf8;
+    void* pInventoryList;
 };
 
-extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_77471199(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
+extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_77471199(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {
-    void* p = self->unkf8;
+    void* p = self->pInventoryList;
     if (p != nullptr) {
         BGSInventoryList_ForEach_lambda_77471199(p, arFunctor);
         return;
@@ -8859,20 +8859,20 @@ extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_77471199(TESObjectREFR
 namespace ns_ExtraDataList_ForEachLinkedRefChild_lambda_1066354e {
 struct FormVisitor;
 
-struct ReadLock
+struct BSReadWriteLock
 {
-    uint32_t writerThread;
-    uint32_t readers;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
-void BSReadWriteLock_LockForRead(ReadLock* lock);
-void BSReadWriteLock_UnlockRead(ReadLock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
 struct ReadAccess
 {
-    ReadLock* lock;
+    BSReadWriteLock* lock;
 
-    explicit ReadAccess(ReadLock& source) : lock(&source) { BSReadWriteLock_LockForRead(lock); }
+    explicit ReadAccess(BSReadWriteLock& source) : lock(&source) { BSReadWriteLock_LockForRead(lock); }
     void Release() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
@@ -8933,7 +8933,7 @@ struct ExtraDataOwner
 {
     void* operations;
     ExtraDataList extra;
-    ReadLock lock;
+    BSReadWriteLock lock;
 };
 
 ExtraFormList* BaseExtraList_GetExtraData(ExtraDataList* list, uint8_t type);
@@ -8966,20 +8966,20 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_1066354e(ExtraDataOwner* owner, 
 namespace ns_ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f {
 struct FormVisitor;
 
-struct ReadLock
+struct BSReadWriteLock
 {
-    uint32_t writerThread;
-    uint32_t readers;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
-void BSReadWriteLock_LockForRead(ReadLock* lock);
-void BSReadWriteLock_UnlockRead(ReadLock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
 struct ReadAccess
 {
-    ReadLock* lock;
+    BSReadWriteLock* lock;
 
-    explicit ReadAccess(ReadLock& source) : lock(&source) { BSReadWriteLock_LockForRead(lock); }
+    explicit ReadAccess(BSReadWriteLock& source) : lock(&source) { BSReadWriteLock_LockForRead(lock); }
     void Release() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
@@ -9040,7 +9040,7 @@ struct ExtraDataOwner
 {
     void* operations;
     ExtraDataList extra;
-    ReadLock lock;
+    BSReadWriteLock lock;
 };
 
 ExtraFormList* BaseExtraList_GetExtraData(ExtraDataList* list, uint8_t type);
@@ -9121,36 +9121,36 @@ struct ExtraLinkedReferences
     }
 };
 
-struct ExtraRecordList
+struct BaseExtraList
 {
-    void* head;
-    void** tail;
-    uint8_t* presence;
+    void* pHead;
+    void** ppTail;
+    uint8_t* pFlags;
 };
 
-struct ExtraListLock
+struct BSReadWriteLock
 {
-    uint32_t state;
-    uint32_t owner;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
 struct ExtraDataList
 {
     const void* vtable;
-    ExtraRecordList records;
-    ExtraListLock lock;
+    BaseExtraList records;
+    BSReadWriteLock lock;
 };
 
-void BSReadWriteLock_LockForRead(ExtraListLock* lock);
-void BSReadWriteLock_UnlockRead(ExtraListLock* lock);
-ExtraLinkedReferences* BaseExtraList_GetExtraData(ExtraRecordList* list, uint8_t type);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
+ExtraLinkedReferences* BaseExtraList_GetExtraData(BaseExtraList* list, uint8_t type);
 int Workshop_lambda_7ea01dca_operator_call(const VisitContext* context, const ReferenceHandle* handle);
 
 struct ReadLockScope
 {
-    ExtraListLock* lock;
+    BSReadWriteLock* lock;
 
-    void Enter(ExtraListLock* target)
+    void Enter(BSReadWriteLock* target)
     {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
@@ -9234,21 +9234,21 @@ struct Found
 Found* BaseExtraList_GetExtraData(void* chain, uint8_t type) throw();
 int Workshop_lambda_6a510735_operator_call(void* visitor, void* key, uint32_t* value) throw();
 
-class Holder
+class ExtraDataList
 {
 public:
     char pad00[8];
     char chain[0x18];                        // 0x08
-    BSReadWriteLock lock;          // 0x20
+    BSReadWriteLock ExtraRWLock;          // 0x20
 
     void ExtraDataList_ForEachLinkedRefChildPair_lambda_6a510735(void* visitor);
 };
 
-void Holder::ExtraDataList_ForEachLinkedRefChildPair_lambda_6a510735(void* visitor)
+void ExtraDataList::ExtraDataList_ForEachLinkedRefChildPair_lambda_6a510735(void* visitor)
 {
     Found* found;
     {
-        BSAutoWriteLock guard(&lock);
+        BSAutoWriteLock guard(&ExtraRWLock);
         found = BaseExtraList_GetExtraData(chain, 0x51);
     }
     if (found)
@@ -9275,23 +9275,23 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-struct LocalTES {
+struct TES {
     char pad[0x18];
-    void* pGridCells;
+    void* pGridCellA;
 };
 
 extern "C" void* tes_2;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(void* apGrid, ForEachReferenceFunc& arFunc);
-extern "C" TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);
+extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_0d86108d(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_0d86108d(LocalTES* self, ForEachReferenceFunc& arFunc) {
+int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_0d86108d(TES* self, ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_0d86108d(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(self->pGridCells, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(self->pGridCellA, arFunc);
         if (iResult == 1) {
             TESObjectCELL* pSky = TES_GetSkyCell(self);
             if (pSky && pSky->cCellState == 8)
@@ -9312,23 +9312,23 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-struct LocalTES {
+struct TES {
     char pad[0x18];
-    void* pGridCells;
+    void* pGridCellA;
 };
 
 extern "C" void* tes_2;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(void* apGrid, ForEachReferenceFunc& arFunc);
-extern "C" TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);
+extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_e6d372fb(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_e6d372fb(LocalTES* self, ForEachReferenceFunc& arFunc) {
+int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_e6d372fb(TES* self, ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_e6d372fb(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(self->pGridCells, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(self->pGridCellA, arFunc);
         if (iResult == 1) {
             TESObjectCELL* pSky = TES_GetSkyCell(self);
             if (pSky && pSky->cCellState == 8)
@@ -9725,17 +9725,17 @@ struct SubBlock {
     uint32_t offset;
 };
 
-struct OwnerBlock {
+struct BGSObjectInstanceExtra {
     uint64_t reserved0;
-    uint64_t reserved8;
+    uint64_t pNext;
     uint64_t reserved10;
-    SubBlock* sub;
+    SubBlock* pValues;
 };
 
 // Walks a packed table of records, resolves each id and notifies a listener.
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(OwnerBlock* owner, void** out)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_b40b585f(BGSObjectInstanceExtra* owner, void** out)
 {
-    SubBlock* sub = owner->sub;
+    SubBlock* sub = owner->pValues;
     if (!sub)
         return;
 
@@ -10083,19 +10083,19 @@ struct PointerArray
 	ArrayElement** end() { if (!m_size) return 0; return static_cast<ArrayElement**>(m_block.data) + m_size; }
 };
 
-struct ArrayOwner
+struct ExtraData
 {
 	void* m_unk00;
-	void* m_unk08;
+	void* pNext;
 	void* m_unk10;
-	void* m_unk18;
+	void* pCurrentPowerGrid;
 	PointerArray m_elements;   // 20
 
 	void Workshop_ExtraData_ForEachPowerGrid_lambda_189f0dc7(Visitor* a_visitor);
 };
 
 // Offers every element to the visitor (Workshop_lambda_189f0dc7_operator_call) in order, stopping at the first one it declines.
-void ArrayOwner::Workshop_ExtraData_ForEachPowerGrid_lambda_189f0dc7(Visitor* a_visitor)
+void ExtraData::Workshop_ExtraData_ForEachPowerGrid_lambda_189f0dc7(Visitor* a_visitor)
 {
 	ArrayElement** it = m_elements.begin();
 	ArrayElement** last = m_elements.end();
@@ -10113,7 +10113,7 @@ struct PowerGrid;
 struct GridExporter;
 int Workshop_lambda_94b78796_operator_call(GridExporter* exporter, PowerGrid* grid);
 
-struct PowerGridCollection
+struct ExtraData
 {
     uint8_t collectionState[0x20];
     PowerGrid** entries;
@@ -10131,7 +10131,7 @@ struct PowerGridCollection
     void Workshop_ExtraData_ForEachPowerGrid_lambda_94b78796(GridExporter* exporter) const;
 };
 
-void PowerGridCollection::Workshop_ExtraData_ForEachPowerGrid_lambda_94b78796(GridExporter* exporter) const
+void ExtraData::Workshop_ExtraData_ForEachPowerGrid_lambda_94b78796(GridExporter* exporter) const
 {
     PowerGrid** current = Iterator(0);
     PowerGrid** end = Iterator(count);
@@ -10160,7 +10160,7 @@ struct PointerArray
 	ArrayElement** end() { if (!m_size) return 0; return static_cast<ArrayElement**>(m_block.data) + m_size; }
 };
 
-struct ArrayOwner
+struct ExtraData
 {
 	void* m_unk00;
 	void* m_unk08;
@@ -10172,7 +10172,7 @@ struct ArrayOwner
 };
 
 // Offers every element to the visitor (Workshop_lambda_9dd53f43_operator_call) in order, stopping at the first one it declines.
-void ArrayOwner::Workshop_ExtraData_ForEachPowerGrid_lambda_9dd53f43(Visitor* a_visitor)
+void ExtraData::Workshop_ExtraData_ForEachPowerGrid_lambda_9dd53f43(Visitor* a_visitor)
 {
 	ArrayElement** it = m_elements.begin();
 	ArrayElement** last = m_elements.end();
@@ -10308,7 +10308,7 @@ class Visitor;
 
 extern "C" void PowerUtils_PowerGrid_GatherAndCachePowered(void* element, Visitor* visitor);
 
-class ObjectArray
+class ExtraData
 {
 public:
     void Workshop_ExtraData_ForEachPowerGrid_lambda_fe03292a(Visitor* const& visitor);
@@ -10319,7 +10319,7 @@ public:
     uint32_t count;
 };
 
-void ObjectArray::Workshop_ExtraData_ForEachPowerGrid_lambda_fe03292a(Visitor* const& visitor)
+void ExtraData::Workshop_ExtraData_ForEachPowerGrid_lambda_fe03292a(Visitor* const& visitor)
 {
     void** current = count == 0 ? 0 : items;
     void** end = count == 0 ? 0 : items + count;
@@ -10394,7 +10394,7 @@ public:
     }
 };
 
-struct LocalFindOtherEndpointFunc {
+struct FindOtherEndpointFunc {
     uint32_t hRef;
     uint32_t hFoundRef;
     uint32_t FoundLinkType;
@@ -10409,16 +10409,16 @@ struct LocalFindOtherEndpointFunc {
     }
 };
 
-class LocalExtraDataList {
+class ExtraDataList {
 public:
-    void ExtraDataList_ForEachPowerLink_SplineUtils_FindOtherEndpointFunc(LocalFindOtherEndpointFunc& arFunc);
+    void ExtraDataList_ForEachPowerLink_SplineUtils_FindOtherEndpointFunc(FindOtherEndpointFunc& arFunc);
 
     uint64_t refCount;
     BaseExtraList ExtraData;
     BSReadWriteLock ExtraRWLock;
 };
 
-void LocalExtraDataList::ExtraDataList_ForEachPowerLink_SplineUtils_FindOtherEndpointFunc(LocalFindOtherEndpointFunc& arFunc)
+void ExtraDataList::ExtraDataList_ForEachPowerLink_SplineUtils_FindOtherEndpointFunc(FindOtherEndpointFunc& arFunc)
 {
     ExtraPowerLinks* links;
     {
@@ -10462,16 +10462,16 @@ struct ModEntryList {
 };
 
 // The map from type code to mod list on the owner.
-struct TypeMap {
-    void* root;
-    void* unk08;
-    uint64_t* typeFlags;
+struct BaseExtraList {
+    void* pHead;
+    void* ppTail;
+    uint64_t* pFlags;
 };
 
 // The object that owns the type map and its lock.
-struct OwnerObject {
+struct ExtraDataList {
     uint64_t unk00;
-    TypeMap map;      // 0x08
+    BaseExtraList ExtraData;      // 0x08
     BSSpinLock lock;  // 0x20
 };
 
@@ -10487,18 +10487,18 @@ struct SpinLockHolder {
 
 extern int BSUntypedPointerHandle_21_5_hNull;
 
-void* BaseExtraList_GetExtraData(TypeMap* map, uint8_t type);
+void* BaseExtraList_GetExtraData(BaseExtraList* map, uint8_t type);
 void* TESForm_GetFormByNumericID(int formId);
 int* TESObjectREFR_GetHandle(void* form, int* out);
 int SplineUtils_GatherDirectlyConnectedSplines_operator_call(void* out, int* value, int count);
 
 // Adds the form id of every entry in the owner's mod list to the output.
-void ExtraDataList_ForEachPowerLink(OwnerObject* owner, void* out)
+void ExtraDataList_ForEachPowerLink(ExtraDataList* owner, void* out)
 {
     ModEntryList* list;
     {
         SpinLockHolder holder(&owner->lock);
-        list = (ModEntryList*)BaseExtraList_GetExtraData(&owner->map, 0xd0);
+        list = (ModEntryList*)BaseExtraList_GetExtraData(&owner->ExtraData, 0xd0);
         holder.Unlock();
     }
     if (!list)
@@ -10523,20 +10523,20 @@ namespace ns_ExtraDataList_ForEachPowerLink_Workshop_UpdateAllSplinesFunc {
 struct ObjectReference;
 struct ChangeVisitor;
 
-struct ReadLock
+struct BSReadWriteLock
 {
-    uint32_t owner;
-    uint32_t readers;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
-void BSReadWriteLock_LockForRead(ReadLock* lock);
-void BSReadWriteLock_UnlockRead(ReadLock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
 struct ReadAccess
 {
-    ReadLock* lock;
+    BSReadWriteLock* lock;
 
-    explicit ReadAccess(ReadLock& source) : lock(&source) { BSReadWriteLock_LockForRead(lock); }
+    explicit ReadAccess(BSReadWriteLock& source) : lock(&source) { BSReadWriteLock_LockForRead(lock); }
     void Release() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
@@ -10579,7 +10579,7 @@ struct ChangeList
     ChangeIterator End() const { return GetIterator(count); }
 };
 
-struct ChangeListOwner
+struct ExtraDataList
 {
     void* vtable;
     struct ExtraList
@@ -10588,19 +10588,19 @@ struct ChangeListOwner
         void* presenceBits;
         uint64_t mutationState;
     } extra;
-    ReadLock lock;
+    BSReadWriteLock ExtraRWLock;
 };
 
 extern const ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
 
-ChangeList* BaseExtraList_GetExtraData(ChangeListOwner::ExtraList* extra, uint8_t type);
+ChangeList* BaseExtraList_GetExtraData(ExtraDataList::ExtraList* extra, uint8_t type);
 ObjectReference* TESForm_GetFormByNumericID(uint32_t formId);
 ReferenceHandle* TESObjectREFR_GetHandle(ObjectReference* object, ReferenceHandle* handle);
 int Workshop_UpdateAllSplinesFunc_operator_call(ChangeVisitor* visitor, ReferenceHandle* handle, uint32_t flags);
 
-void ExtraDataList_ForEachPowerLink_Workshop_UpdateAllSplinesFunc(ChangeListOwner* owner, ChangeVisitor* visitor)
+void ExtraDataList_ForEachPowerLink_Workshop_UpdateAllSplinesFunc(ExtraDataList* owner, ChangeVisitor* visitor)
 {
-    ReadAccess access(owner->lock);
+    ReadAccess access(owner->ExtraRWLock);
     ChangeList* list = BaseExtraList_GetExtraData(&owner->extra, 0xd0);
     access.Release();
 
@@ -10625,10 +10625,10 @@ void ExtraDataList_ForEachPowerLink_Workshop_UpdateAllSplinesFunc(ChangeListOwne
 
 // @f4 0x140227990
 namespace ns_ExtraDataList_ForEachPowerLink_lambda_8ba356db {
-struct SpinLock
+struct BSReadWriteLock
 {
-    uint32_t owner;
-    uint32_t depth;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
 struct ExtraDataList
@@ -10642,7 +10642,7 @@ struct ReferenceInventory
 {
     void* methods;
     ExtraDataList extraData;
-    SpinLock lock;
+    BSReadWriteLock lock;
 };
 
 struct InventoryItem
@@ -10678,8 +10678,8 @@ struct FormHandle
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSReadWriteLock_LockForRead(SpinLock* lock);
-void BSReadWriteLock_UnlockRead(SpinLock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 InventoryExtra* BaseExtraList_GetExtraData(ExtraDataList* list, uint8_t type);
 Form* TESForm_GetFormByNumericID(uint32_t formId);
 const FormHandle* TESObjectREFR_GetHandle(Form* form, FormHandle* output);
@@ -10687,9 +10687,9 @@ uint32_t Workshop_lambda_8ba356db_operator_call(InventoryVisitor* visitor, const
 
 struct ReadGuard
 {
-    SpinLock* lock;
+    BSReadWriteLock* lock;
 
-    void Enter(SpinLock* target)
+    void Enter(BSReadWriteLock* target)
     {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
@@ -10759,27 +10759,27 @@ struct Item;
 
 int Workshop_lambda_0d86108d_operator_call(Visitor* visitor, Item* item) throw();
 
-struct Container
+struct TESObjectCELL
 {
     int TESObjectCELL_ForEachReference_lambda_0d86108d(Visitor* visitor) throw();
 
     char pad00[0x70];
-    Item** items;     // 0x70
+    Item** ReferencesA_pBuffer;     // 0x70
     char pad78[0x80 - 0x78];
-    int count;                  // 0x80
+    int ReferencesA_iSize;                  // 0x80
     char pad84[0xc0 - 0x84];
     BSSpinLock lock;            // 0xc0
 };
 
-int Container::TESObjectCELL_ForEachReference_lambda_0d86108d(Visitor* visitor) throw()
+int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_0d86108d(Visitor* visitor) throw()
 {
     BSAutoLock guard(&lock);
     int result = 1;
-    for (int i = count - 1; i >= 0; --i)
+    for (int i = ReferencesA_iSize - 1; i >= 0; --i)
     {
         if (result != 1)
             break;
-        Item* item = items[i];
+        Item* item = ReferencesA_pBuffer[i];
         result = Workshop_lambda_0d86108d_operator_call(visitor, item);
     }
     return result;
@@ -11243,16 +11243,16 @@ struct EventSourceLayout {
     int8_t notifying;
 };
 
-struct __declspec(align(16)) ReferencePoint {
+struct __declspec(align(16)) NiPoint3A {
     float x;
     float y;
     float z;
 };
 
-struct ReferenceTransform {
-    ReferencePoint angle;
-    ReferencePoint location;
-    TESBoundObject* objectReference;
+struct OBJ_REFR {
+    NiPoint3A Angle;
+    NiPoint3A Location;
+    TESBoundObject* pObjectReference;
 };
 
 struct TESObjectREFR {
@@ -11266,7 +11266,7 @@ struct TESObjectREFR {
     const void* actorValueOwner;
     EventSourceLayout actorValueEvents;
     TESObjectCELL* parentCell;
-    ReferenceTransform transform;
+    OBJ_REFR transform;
     LoadedReferenceData* loadedData;
     BGSInventoryList* inventoryList;
     ExtraDataList* extraList;
@@ -11337,16 +11337,16 @@ struct EventSourceLayout {
     int8_t notifying;
 };
 
-struct __declspec(align(16)) ReferencePoint {
+struct __declspec(align(16)) NiPoint3A {
     float x;
     float y;
     float z;
 };
 
-struct ReferenceTransform {
-    ReferencePoint angle;
-    ReferencePoint location;
-    TESBoundObject* objectReference;
+struct OBJ_REFR {
+    NiPoint3A Angle;
+    NiPoint3A Location;
+    TESBoundObject* pObjectReference;
 };
 
 struct TESObjectREFR {
@@ -11360,7 +11360,7 @@ struct TESObjectREFR {
     const void* actorValueOwner;
     EventSourceLayout actorValueEvents;
     TESObjectCELL* parentCell;
-    ReferenceTransform transform;
+    OBJ_REFR transform;
     LoadedReferenceData* loadedData;
     BGSInventoryList* inventoryList;
     ExtraDataList* extraList;
@@ -11396,10 +11396,10 @@ extern void* WorkshopStackedItemParentObject_pForm;
 void ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(void* owner, void* request, void* key);
 
 // Stand-in layout: only the pointer at 0x100 is used by this function.
-struct RefObject
+struct TESObjectREFR
 {
     void* unk00;
-    void* unk08;
+    void* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -11410,27 +11410,27 @@ struct RefObject
     void* unk48;
     void* unk50;
     void* unk58;
-    void* unk60;
-    void* unk68;
+    void* mLock;
+    void* pSinksA_pBuffer;
     void* unk70;
     void* unk78;
-    void* unk80;
+    void* pPendingRegistersA_pBuffer;
     void* unk88;
     void* unk90;
-    void* unk98;
+    void* pPendingUnregistersA_pBuffer;
     void* unkA0;
     void* unkA8;
     void* unkB0;
-    void* unkB8;
+    void* pParentCell;
     void* unkC0;
     void* unkC8;
     void* unkD0;
     void* unkD8;
-    void* unkE0;
+    void* data_pObjectReference;
     void* unkE8;
-    void* unkF0;
-    void* unkF8;
-    void* unk100;
+    void* pLoadedData;
+    void* pInventoryList;
+    void* spExtraList;
 };
 
 struct QueryRequest
@@ -11439,7 +11439,7 @@ struct QueryRequest
     const int* value;
 };
 
-void Workshop_ForEachStackedItem_lambda_842672ac(RefObject* object, const void* item, int value)
+void Workshop_ForEachStackedItem_lambda_842672ac(TESObjectREFR* object, const void* item, int value)
 {
     if (!object)
         return;
@@ -11448,7 +11448,7 @@ void Workshop_ForEachStackedItem_lambda_842672ac(RefObject* object, const void* 
     QueryRequest request;
     request.item = item;
     request.value = &value;
-    ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(object->unk100, &request, WorkshopStackedItemParentObject_pForm);
+    ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(object->spExtraList, &request, WorkshopStackedItemParentObject_pForm);
 }
 }   // namespace ns_Workshop_ForEachStackedItem_lambda_842672ac
 
@@ -11457,10 +11457,10 @@ namespace ns_Workshop_ForEachStackedItem_lambda_c8f80208 {
 extern void* WorkshopStackedItemParentObject_pForm;
 void ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca(void* owner, void* request, void* key);
 
-struct LocalRequestOwner
+struct TESObjectREFR
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -11471,27 +11471,27 @@ struct LocalRequestOwner
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t data_pObjectReference;
     uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    void* requestOwner;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    void* spExtraList;
 };
 
 struct LocalQueryRequest
@@ -11500,7 +11500,7 @@ struct LocalQueryRequest
     const int* value;
 };
 
-void Workshop_ForEachStackedItem_lambda_c8f80208(LocalRequestOwner* object, const void* item, int value)
+void Workshop_ForEachStackedItem_lambda_c8f80208(TESObjectREFR* object, const void* item, int value)
 {
     if (object == nullptr)
         return;
@@ -11509,16 +11509,16 @@ void Workshop_ForEachStackedItem_lambda_c8f80208(LocalRequestOwner* object, cons
     LocalQueryRequest request;
     request.item = item;
     request.value = &value;
-    ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca(object->requestOwner, &request, WorkshopStackedItemParentObject_pForm);
+    ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca(object->spExtraList, &request, WorkshopStackedItemParentObject_pForm);
 }
 }   // namespace ns_Workshop_ForEachStackedItem_lambda_c8f80208
 
 // @f4 0x140228740
 namespace ns_Workshop_ForEachStackedItem_lambda_e8f54d4d {
-struct DispatchContext
+struct TESObjectREFR
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -11529,27 +11529,27 @@ struct DispatchContext
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t data_pObjectReference;
     uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    void* unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    void* spExtraList;
 };
 
 struct ForwardedArguments
@@ -11565,7 +11565,7 @@ struct ForwardedArguments
 extern void* WorkshopStackedItemParentObject_pForm;
 void ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(void* context, const ForwardedArguments& arguments, void* shared, void* fourth);
 
-void Workshop_ForEachStackedItem_lambda_e8f54d4d(DispatchContext* context, void* value, uint32_t count, void* fourth)
+void Workshop_ForEachStackedItem_lambda_e8f54d4d(TESObjectREFR* context, void* value, uint32_t count, void* fourth)
 {
     if (context == 0)
         return;
@@ -11574,16 +11574,16 @@ void Workshop_ForEachStackedItem_lambda_e8f54d4d(DispatchContext* context, void*
     if (shared == 0)
         return;
 
-    ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(context->unk100, ForwardedArguments(value, &count), shared, fourth);
+    ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(context->spExtraList, ForwardedArguments(value, &count), shared, fourth);
 }
 }   // namespace ns_Workshop_ForEachStackedItem_lambda_e8f54d4d
 
 // @f4 0x140228780
 namespace ns_Workshop_ForEachStackedItem_lambda_f78f5459 {
 // Private stand-in (Q5 debt): subject pointer behind a wide header.
-struct PayloadHolder {
+struct TESObjectREFR {
     char pad0000[0x100];
-    void* payload;               // 0x100
+    void* spExtraList;               // 0x100
 };
 
 extern void* WorkshopStackedItemParentObject_pForm;      // the current handler, process-wide
@@ -11592,7 +11592,7 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_1e128cbe(void* payload, void** a
 
 // Forwards to the current handler when one is installed, passing the holder's
 // subject and a two-slot argument pack.
-void Workshop_ForEachStackedItem_lambda_f78f5459(PayloadHolder* self, void* subject, unsigned int mode)
+void Workshop_ForEachStackedItem_lambda_f78f5459(TESObjectREFR* self, void* subject, unsigned int mode)
 {
     if (self == NULL) {
         return;
@@ -11603,7 +11603,7 @@ void Workshop_ForEachStackedItem_lambda_f78f5459(PayloadHolder* self, void* subj
         void* args[2];
         args[0] = subject;
         args[1] = &mode;
-        ExtraDataList_ForEachLinkedRefChild_lambda_1e128cbe(self->payload, args, handler);
+        ExtraDataList_ForEachLinkedRefChild_lambda_1e128cbe(self->spExtraList, args, handler);
     }
 }
 }   // namespace ns_Workshop_ForEachStackedItem_lambda_f78f5459
@@ -11611,9 +11611,9 @@ void Workshop_ForEachStackedItem_lambda_f78f5459(PayloadHolder* self, void* subj
 // @f4 0x1402287c0
 namespace ns_Workshop_ForEachStackedItem_lambda_fa8d5452 {
 // Private stand-in (Q5 debt): subject pointer behind a wide header.
-struct PayloadHolder {
+struct TESObjectREFR {
     char pad0000[0x100];
-    void* payload;               // 0x100
+    void* spExtraList;               // 0x100
 };
 
 extern void* WorkshopStackedItemParentObject_pForm;      // the current handler, process-wide
@@ -11622,7 +11622,7 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f(void* payload, void** a
 
 // Forwards to the current handler when one is installed, passing the holder's
 // subject and a two-slot argument pack.
-void Workshop_ForEachStackedItem_lambda_fa8d5452(PayloadHolder* self, void* subject, unsigned int mode)
+void Workshop_ForEachStackedItem_lambda_fa8d5452(TESObjectREFR* self, void* subject, unsigned int mode)
 {
     if (self == NULL) {
         return;
@@ -11633,7 +11633,7 @@ void Workshop_ForEachStackedItem_lambda_fa8d5452(PayloadHolder* self, void* subj
         void* args[2];
         args[0] = subject;
         args[1] = &mode;
-        ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f(self->payload, args, handler);
+        ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f(self->spExtraList, args, handler);
     }
 }
 }   // namespace ns_Workshop_ForEachStackedItem_lambda_fa8d5452
@@ -14376,18 +14376,18 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjec
 
 // @f4 0x14022aae0
 namespace ns_BSTScatterTableKernel_SetAt_PowerUtils_GridConnection_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
-struct KeyPair { uint32_t a; uint32_t b; };
+struct GridConnection { uint32_t a; uint32_t b; };
 
 struct ScatterEntry {
-    KeyPair key;
+    GridConnection key;
     ScatterEntry* next;
-    ScatterEntry(const KeyPair& newKey, ScatterEntry* nextEntry)
+    ScatterEntry(const GridConnection& newKey, ScatterEntry* nextEntry)
         : key(newKey), next(nextEntry) {}
 };
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnection(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, KeyPair key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, GridConnection key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -14395,11 +14395,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const KeyPair* key);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const GridConnection* key);
 };
 
 // src: PC_PDB_2019 0x14022aae0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const KeyPair* key) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const GridConnection* key) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
@@ -14570,27 +14570,27 @@ namespace ns_PowerUtils_PowerGrid_TraverseConnections_lambda_7cd65340 {
 struct Registry;
 struct VisitContext;
 
-struct RegistryEntry
+struct TESObjectREFR
 {
     void* dispatch;
-    void* owner;
-    uint32_t flags;
-    uint32_t id;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
 };
 
-struct ObjectHandle
+struct TraverseConnectionsOptions
 {
-    uint32_t value;
+    uint32_t IgnoreNode;
 };
 
-struct ScratchArrayBase
+struct BSScrapArrayAllocator
 {
-    void* heap;
-    ObjectHandle* entries;
-    uint32_t size;
+    void* pScrapHeap;
+    TraverseConnectionsOptions* pBuffer;
+    uint32_t uiAllocSize;
 };
 
-struct ScratchArray : ScratchArrayBase
+struct ScratchArray : BSScrapArrayAllocator
 {
     uint32_t insertionState;
 };
@@ -14598,39 +14598,39 @@ struct ScratchArray : ScratchArrayBase
 struct ScratchAllocator
 {
     const void* dispatch;
-    ScratchArrayBase* array;
+    BSScrapArrayAllocator* array;
 };
 
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_ctor(uint32_t* state);
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* state, ScratchAllocator* allocator, uint32_t size, uint32_t elementSize);
 void BSTArrayBase_dtor(uint32_t* state);
-void BSScrapArrayAllocator_Deallocate(ScratchArrayBase* array);
-bool PowerUtils_PowerGrid_ContainsNode(Registry* registry, RegistryEntry* entry);
-void PowerUtils_PowerGrid_TraverseConnectionsRecursive_lambda_7cd65340(Registry* registry, uint32_t id, const ObjectHandle& handle, ScratchArray* handles, VisitContext* context);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* array);
+bool PowerUtils_PowerGrid_ContainsNode(Registry* registry, TESObjectREFR* entry);
+void PowerUtils_PowerGrid_TraverseConnectionsRecursive_lambda_7cd65340(Registry* registry, uint32_t id, const TraverseConnectionsOptions& handle, ScratchArray* handles, VisitContext* context);
 
-bool PowerUtils_PowerGrid_TraverseConnections_lambda_7cd65340(Registry* registry, RegistryEntry* entry, const ObjectHandle& handle, VisitContext* context)
+bool PowerUtils_PowerGrid_TraverseConnections_lambda_7cd65340(Registry* registry, TESObjectREFR* entry, const TraverseConnectionsOptions& handle, VisitContext* context)
 {
     if (PowerUtils_PowerGrid_ContainsNode(registry, entry))
     {
         ScratchArray handles;
-        handles.heap = 0;
-        handles.entries = 0;
-        handles.size = 0;
+        handles.pScrapHeap = 0;
+        handles.pBuffer = 0;
+        handles.uiAllocSize = 0;
         BSTArrayBase_ctor(&handles.insertionState);
-        if (handle.value)
+        if (handle.IgnoreNode)
         {
             ScratchAllocator allocator = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, &handles };
-            uint32_t index = BSTArrayBase_AddUninitialized(&handles.insertionState, &allocator, handles.size, sizeof(ObjectHandle));
+            uint32_t index = BSTArrayBase_AddUninitialized(&handles.insertionState, &allocator, handles.uiAllocSize, sizeof(TraverseConnectionsOptions));
             if (index != UINT32_MAX)
             {
-                ObjectHandle* destination = handles.entries + index;
+                TraverseConnectionsOptions* destination = handles.pBuffer + index;
                 if (destination)
                     *destination = handle;
             }
         }
-        PowerUtils_PowerGrid_TraverseConnectionsRecursive_lambda_7cd65340(registry, entry->id, handle, &handles, context);
-        if (handles.entries)
+        PowerUtils_PowerGrid_TraverseConnectionsRecursive_lambda_7cd65340(registry, entry->iFormID, handle, &handles, context);
+        if (handles.pBuffer)
         {
             BSScrapArrayAllocator_Deallocate(&handles);
             handles.insertionState = 0;
@@ -14648,7 +14648,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -14663,7 +14663,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -14672,7 +14672,7 @@ struct Node {
 int Workshop_lambda_0ea8e36a_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -14683,7 +14683,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_0ea8e36a(child, visitor);
             }
         }
@@ -15032,7 +15032,7 @@ struct NiNode : NiAVObject
     ChildArray children;
 };
 
-struct AxisAlignedBox
+struct hkAabb
 {
     __m128 minimum;
     __m128 maximum;
@@ -15040,12 +15040,12 @@ struct AxisAlignedBox
 
 struct BoundsAccumulator
 {
-    AxisAlignedBox* bounds;
+    hkAabb* bounds;
 };
 
 enum TraversalResult { Continue, Stop };
 
-void bhkNPCollisionObject_GetAabb(NiCollisionObject* collision, AxisAlignedBox* bounds);
+void bhkNPCollisionObject_GetAabb(NiCollisionObject* collision, hkAabb* bounds);
 
 TraversalResult BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40(NiAVObject* object, const BoundsAccumulator& accumulator)
 {
@@ -15056,9 +15056,9 @@ TraversalResult BSVisit_TraverseScenegraphNPCollision_lambda_d513ff40(NiAVObject
         NiCollisionObject* collision = object->collisionObject;
         if (collision && collision->IsBhkNPCollisionObject())
         {
-            AxisAlignedBox bounds;
+            hkAabb bounds;
             bhkNPCollisionObject_GetAabb(collision, &bounds);
-            AxisAlignedBox* combined = accumulator.bounds;
+            hkAabb* combined = accumulator.bounds;
             const __m128 minimum = combined->minimum;
             const __m128 maximum = combined->maximum;
             combined->minimum = _mm_min_ps(minimum, bounds.minimum);
@@ -15195,46 +15195,46 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_e42b014b(Node* node, Context* c
 
 // @f4 0x14022b7d0
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7 {
-struct Node;
+struct NiAVObject;
 struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    NiAVObject* (*getOwner)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*queryChild)(NiAVObject* self);
 };
 
-struct Node {
+struct NiAVObject {
     NodeVtable* vtable;
     char pad_08[0xf8];
-    Node* child;
+    NiAVObject* m_spCollisionObject;
     char pad_108[0x20];
-    Node** items;
+    NiAVObject** items;
     char pad_130[2];
     unsigned short itemCount;
 };
 
-int Workshop_lambda_f4853aa7_operator_call(Context* context, Node* node);
+int Workshop_lambda_f4853aa7_operator_call(Context* context, NiAVObject* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7(NiAVObject* node, Context* context)
 {
     unsigned int index = 0;
     int result = 0;
     if (node) {
-        Node* child = node->child;
+        NiAVObject* child = node->m_spCollisionObject;
         if (child && child->vtable->queryChild(child)) {
             result = Workshop_lambda_f4853aa7_operator_call(context, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = node->vtable->getOwner(node);
+            NiAVObject* owner = node->vtable->getOwner(node);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
-                    Node* item = owner->items[index];
+                    NiAVObject* item = owner->items[index];
                     result = BSVisit_TraverseScenegraphNPCollision_lambda_f4853aa7(item, context);
                 }
             }
@@ -16400,11 +16400,11 @@ struct hkVector4
     __m128 m_quad;
 };
 
-struct hkTransform
+struct hkTransformf
 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
+    hkVector4 m_rotation;
+    hkVector4 m_rotation_m_col1;
+    hkVector4 m_rotation_m_col2;
     hkVector4 m_translation;
 };
 
@@ -16439,17 +16439,17 @@ public:
 };
 
 void hknpClosestPointFuncs_compoundVsShape_Workshop(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
-                   const QueryFilterData* queryFilterData, void* targetShape, hkTransform* queryToTarget, bool flipped,
+                   const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
 void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransform* queryToTarget,
+                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
                    bool flipped, hknpCollisionQueryCollector* collector)
 {
-    hkTransform targetToQuery;
-    __m128 c0 = queryToTarget->m_col0.m_quad;
-    __m128 c1 = queryToTarget->m_col1.m_quad;
-    __m128 c2 = queryToTarget->m_col2.m_quad;
+    hkTransformf targetToQuery;
+    __m128 c0 = queryToTarget->m_rotation.m_quad;
+    __m128 c1 = queryToTarget->m_rotation_m_col1.m_quad;
+    __m128 c2 = queryToTarget->m_rotation_m_col2.m_quad;
     __m128 lo = _mm_unpacklo_ps(c0, c1);
     __m128 hi = _mm_unpackhi_ps(c0, c1);
     c0 = _mm_movelh_ps(lo, c2);
@@ -16457,9 +16457,9 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop(Coll
     c1 = _mm_movehl_ps(c0, lo);
     c1 = _mm_shuffle_ps(c1, c2, _MM_SHUFFLE(3, 1, 1, 0));
     c2 = hi;
-    targetToQuery.m_col0.m_quad = c0;
-    targetToQuery.m_col1.m_quad = c1;
-    targetToQuery.m_col2.m_quad = c2;
+    targetToQuery.m_rotation.m_quad = c0;
+    targetToQuery.m_rotation_m_col1.m_quad = c1;
+    targetToQuery.m_rotation_m_col2.m_quad = c2;
 
     __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0));
     __m128 t = _mm_xor_ps(queryToTarget->m_translation.m_quad, signMask);
@@ -16544,26 +16544,26 @@ extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
 struct hknpCollisionQueryContext;
 
-struct hknpShapeKeyInfo {
-    uint16_t shapeKeyMask;
-    uint32_t shapeKey;
-    uint64_t filterData;
+struct hknpQueryFilterData {
+    uint16_t m_materialId;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
 
-    hknpShapeKeyInfo& operator=(const hknpShapeKeyInfo& rhs) {
-        shapeKeyMask = rhs.shapeKeyMask;
-        shapeKey = rhs.shapeKey;
-        filterData = rhs.filterData;
+    hknpQueryFilterData& operator=(const hknpQueryFilterData& rhs) {
+        m_materialId = rhs.m_materialId;
+        m_collisionFilterInfo = rhs.m_collisionFilterInfo;
+        m_userData = rhs.m_userData;
         return *this;
     }
 };
 
-struct hknpQueryTargetInfo {
-    uint64_t bodyOrFilter;
-    hknpShapeKeyInfo keyInfo;
+struct hknpClosestPointsQuery {
+    uint64_t m_filter;
+    hknpQueryFilterData m_filterData;
     uint64_t userData;
-    const hknpShape* shape;
+    const hknpShape* m_shape;
     uint64_t transformPtr;
-    uint64_t extraData;
+    uint64_t m_body;
 };
 
 class hknpCollisionQueryCollector {
@@ -16592,10 +16592,10 @@ public:
 
 extern "C" void hknpCompressedMeshShapeUtil_getClosestPointsToConvex(
     hknpCollisionQueryContext* context,
-    const hknpQueryTargetInfo* targetInfo,
+    const hknpClosestPointsQuery* targetInfo,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -16610,10 +16610,10 @@ struct hknpCollisionQueryContext {
     hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_Workshop(
-        const hknpQueryTargetInfo* targetInfoA,
+        const hknpClosestPointsQuery* targetInfoA,
         const hknpShapeQueryInfo* queryInfoA,
         const hknpShape* shapeB,
-        const hknpShapeKeyInfo* keyInfoB,
+        const hknpQueryFilterData* keyInfoB,
         const hknpShapeQueryInfo* queryInfoB,
         const hkTransformf* aTb,
         bool flipped,
@@ -16621,10 +16621,10 @@ struct hknpCollisionQueryContext {
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_Workshop(
-    const hknpQueryTargetInfo* targetInfoA,
+    const hknpClosestPointsQuery* targetInfoA,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -16632,9 +16632,9 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
     hkTransformf bTa;
     bTa.setInverse(*aTb);
 
-    hknpQueryTargetInfo targetInfoB = *targetInfoA;
-    targetInfoB.shape = shapeB;
-    targetInfoB.keyInfo = *keyInfoB;
+    hknpClosestPointsQuery targetInfoB = *targetInfoA;
+    targetInfoB.m_shape = shapeB;
+    targetInfoB.m_filterData = *keyInfoB;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
@@ -16644,8 +16644,8 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
         this,
         &targetInfoB,
         queryInfoB,
-        targetInfoA->shape,
-        &targetInfoA->keyInfo,
+        targetInfoA->m_shape,
+        &targetInfoA->m_filterData,
         queryInfoA,
         &bTa,
         !flipped,
@@ -16713,26 +16713,26 @@ extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
 struct hknpCollisionQueryContext;
 
-struct hknpShapeKeyInfo {
-    uint16_t shapeKeyMask;
-    uint32_t shapeKey;
-    uint64_t filterData;
+struct hknpQueryFilterData {
+    uint16_t m_materialId;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
 
-    hknpShapeKeyInfo& operator=(const hknpShapeKeyInfo& rhs) {
-        shapeKeyMask = rhs.shapeKeyMask;
-        shapeKey = rhs.shapeKey;
-        filterData = rhs.filterData;
+    hknpQueryFilterData& operator=(const hknpQueryFilterData& rhs) {
+        m_materialId = rhs.m_materialId;
+        m_collisionFilterInfo = rhs.m_collisionFilterInfo;
+        m_userData = rhs.m_userData;
         return *this;
     }
 };
 
-struct hknpQueryTargetInfo {
-    uint64_t bodyOrFilter;
-    hknpShapeKeyInfo keyInfo;
+struct hknpClosestPointsQuery {
+    uint64_t m_filter;
+    hknpQueryFilterData m_filterData;
     uint64_t userData;
-    const hknpShape* shape;
+    const hknpShape* m_shape;
     uint64_t transformPtr;
-    uint64_t extraData;
+    uint64_t m_body;
 };
 
 class hknpCollisionQueryCollector {
@@ -16761,10 +16761,10 @@ public:
 
 extern "C" void hknpDynamicCompoundShape_getClosestPointsImpl(
     hknpCollisionQueryContext* context,
-    const hknpQueryTargetInfo* targetInfo,
+    const hknpClosestPointsQuery* targetInfo,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -16779,10 +16779,10 @@ struct hknpCollisionQueryContext {
     hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_Workshop(
-        const hknpQueryTargetInfo* targetInfoA,
+        const hknpClosestPointsQuery* targetInfoA,
         const hknpShapeQueryInfo* queryInfoA,
         const hknpShape* shapeB,
-        const hknpShapeKeyInfo* keyInfoB,
+        const hknpQueryFilterData* keyInfoB,
         const hknpShapeQueryInfo* queryInfoB,
         const hkTransformf* aTb,
         bool flipped,
@@ -16790,10 +16790,10 @@ struct hknpCollisionQueryContext {
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_Workshop(
-    const hknpQueryTargetInfo* targetInfoA,
+    const hknpClosestPointsQuery* targetInfoA,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -16801,9 +16801,9 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
     hkTransformf bTa;
     bTa.setInverse(*aTb);
 
-    hknpQueryTargetInfo targetInfoB = *targetInfoA;
-    targetInfoB.shape = shapeB;
-    targetInfoB.keyInfo = *keyInfoB;
+    hknpClosestPointsQuery targetInfoB = *targetInfoA;
+    targetInfoB.m_shape = shapeB;
+    targetInfoB.m_filterData = *keyInfoB;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
@@ -16813,8 +16813,8 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
         this,
         &targetInfoB,
         queryInfoB,
-        targetInfoA->shape,
-        &targetInfoA->keyInfo,
+        targetInfoA->m_shape,
+        &targetInfoA->m_filterData,
         queryInfoA,
         &bTa,
         !flipped,
@@ -16882,26 +16882,26 @@ extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
 struct hknpCollisionQueryContext;
 
-struct hknpShapeKeyInfo {
-    uint16_t shapeKeyMask;
-    uint32_t shapeKey;
-    uint64_t filterData;
+struct hknpQueryFilterData {
+    uint16_t m_materialId;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
 
-    hknpShapeKeyInfo& operator=(const hknpShapeKeyInfo& rhs) {
-        shapeKeyMask = rhs.shapeKeyMask;
-        shapeKey = rhs.shapeKey;
-        filterData = rhs.filterData;
+    hknpQueryFilterData& operator=(const hknpQueryFilterData& rhs) {
+        m_materialId = rhs.m_materialId;
+        m_collisionFilterInfo = rhs.m_collisionFilterInfo;
+        m_userData = rhs.m_userData;
         return *this;
     }
 };
 
-struct hknpQueryTargetInfo {
-    uint64_t bodyOrFilter;
-    hknpShapeKeyInfo keyInfo;
+struct hknpClosestPointsQuery {
+    uint64_t m_filter;
+    hknpQueryFilterData m_filterData;
     uint64_t userData;
-    const hknpShape* shape;
+    const hknpShape* m_shape;
     uint64_t transformPtr;
-    uint64_t extraData;
+    uint64_t m_body;
 };
 
 class hknpCollisionQueryCollector {
@@ -16930,10 +16930,10 @@ public:
 
 extern "C" void hknpExternMeshShapeUtil_getClosestPointsToConvex(
     hknpCollisionQueryContext* context,
-    const hknpQueryTargetInfo* targetInfo,
+    const hknpClosestPointsQuery* targetInfo,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -16948,10 +16948,10 @@ struct hknpCollisionQueryContext {
     hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_Workshop(
-        const hknpQueryTargetInfo* targetInfoA,
+        const hknpClosestPointsQuery* targetInfoA,
         const hknpShapeQueryInfo* queryInfoA,
         const hknpShape* shapeB,
-        const hknpShapeKeyInfo* keyInfoB,
+        const hknpQueryFilterData* keyInfoB,
         const hknpShapeQueryInfo* queryInfoB,
         const hkTransformf* aTb,
         bool flipped,
@@ -16959,10 +16959,10 @@ struct hknpCollisionQueryContext {
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_Workshop(
-    const hknpQueryTargetInfo* targetInfoA,
+    const hknpClosestPointsQuery* targetInfoA,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -16970,9 +16970,9 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
     hkTransformf bTa;
     bTa.setInverse(*aTb);
 
-    hknpQueryTargetInfo targetInfoB = *targetInfoA;
-    targetInfoB.shape = shapeB;
-    targetInfoB.keyInfo = *keyInfoB;
+    hknpClosestPointsQuery targetInfoB = *targetInfoA;
+    targetInfoB.m_shape = shapeB;
+    targetInfoB.m_filterData = *keyInfoB;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
@@ -16982,8 +16982,8 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
         this,
         &targetInfoB,
         queryInfoB,
-        targetInfoA->shape,
-        &targetInfoA->keyInfo,
+        targetInfoA->m_shape,
+        &targetInfoA->m_filterData,
         queryInfoA,
         &bTa,
         !flipped,
@@ -17056,29 +17056,29 @@ extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
 struct hknpCollisionQueryContext;
 
-struct hknpShapeKeyInfo // src: reasoned
+struct hknpQueryFilterData // src: reasoned
 {
-    uint16_t shapeKeyMask;
-    uint32_t shapeKey;
-    uint64_t filterData;
+    uint16_t m_materialId;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
 
-    hknpShapeKeyInfo& operator=( const hknpShapeKeyInfo& rhs )
+    hknpQueryFilterData& operator=( const hknpQueryFilterData& rhs )
     {
-        shapeKeyMask = rhs.shapeKeyMask;
-        shapeKey = rhs.shapeKey;
-        filterData = rhs.filterData;
+        m_materialId = rhs.m_materialId;
+        m_collisionFilterInfo = rhs.m_collisionFilterInfo;
+        m_userData = rhs.m_userData;
         return *this;
     }
 };
 
-struct hknpQueryTargetInfo // src: reasoned
+struct hknpClosestPointsQuery // src: reasoned
 {
-    uint64_t bodyOrFilter;
-    hknpShapeKeyInfo keyInfo;
+    uint64_t m_filter;
+    hknpQueryFilterData m_filterData;
     uint64_t userData;
-    const hknpShape* shape;
+    const hknpShape* m_shape;
     uint64_t transformPtr;
-    uint64_t extraData;
+    uint64_t m_body;
 };
 
 class hknpCollisionQueryCollector // src: RTTI
@@ -17111,10 +17111,10 @@ public:
 
 extern "C" void hknpHeightFieldShape_getClosestPointsImpl(
     hknpCollisionQueryContext* context,
-    const hknpQueryTargetInfo* targetInfo,
+    const hknpClosestPointsQuery* targetInfo,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -17129,10 +17129,10 @@ struct hknpCollisionQueryContext // src: reasoned
     hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_Workshop(
-        const hknpQueryTargetInfo* targetInfoA,
+        const hknpClosestPointsQuery* targetInfoA,
         const hknpShapeQueryInfo* queryInfoA,
         const hknpShape* shapeB,
-        const hknpShapeKeyInfo* keyInfoB,
+        const hknpQueryFilterData* keyInfoB,
         const hknpShapeQueryInfo* queryInfoB,
         const hkTransformf* aTb,
         bool flipped,
@@ -17140,10 +17140,10 @@ struct hknpCollisionQueryContext // src: reasoned
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_Workshop(
-    const hknpQueryTargetInfo* targetInfoA,
+    const hknpClosestPointsQuery* targetInfoA,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -17152,9 +17152,9 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
     hkTransformf bTa;
     bTa.setInverse( *aTb );
 
-    hknpQueryTargetInfo targetInfoB = *targetInfoA;
-    targetInfoB.shape = shapeB;
-    targetInfoB.keyInfo = *keyInfoB;
+    hknpClosestPointsQuery targetInfoB = *targetInfoA;
+    targetInfoB.m_shape = shapeB;
+    targetInfoB.m_filterData = *keyInfoB;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector( collector );
 
@@ -17164,8 +17164,8 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
         this,
         &targetInfoB,
         queryInfoB,
-        targetInfoA->shape,
-        &targetInfoA->keyInfo,
+        targetInfoA->m_shape,
+        &targetInfoA->m_filterData,
         queryInfoA,
         &bTa,
         !flipped,
@@ -17238,29 +17238,29 @@ extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
 struct hknpCollisionQueryContext;
 
-struct hknpShapeKeyInfo // src: reasoned
+struct hknpQueryFilterData // src: reasoned
 {
-    uint16_t shapeKeyMask;
-    uint32_t shapeKey;
-    uint64_t filterData;
+    uint16_t m_materialId;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
 
-    hknpShapeKeyInfo& operator=( const hknpShapeKeyInfo& rhs )
+    hknpQueryFilterData& operator=( const hknpQueryFilterData& rhs )
     {
-        shapeKeyMask = rhs.shapeKeyMask;
-        shapeKey = rhs.shapeKey;
-        filterData = rhs.filterData;
+        m_materialId = rhs.m_materialId;
+        m_collisionFilterInfo = rhs.m_collisionFilterInfo;
+        m_userData = rhs.m_userData;
         return *this;
     }
 };
 
-struct hknpQueryTargetInfo // src: reasoned
+struct hknpClosestPointsQuery // src: reasoned
 {
-    uint64_t bodyOrFilter;
-    hknpShapeKeyInfo keyInfo;
+    uint64_t m_filter;
+    hknpQueryFilterData m_filterData;
     uint64_t userData;
-    const hknpShape* shape;
+    const hknpShape* m_shape;
     uint64_t transformPtr;
-    uint64_t extraData;
+    uint64_t m_body;
 };
 
 class hknpCollisionQueryCollector // src: RTTI
@@ -17293,10 +17293,10 @@ public:
 
 extern "C" void hknpStaticCompoundShape_getClosestPointsImpl(
     hknpCollisionQueryContext* context,
-    const hknpQueryTargetInfo* targetInfo,
+    const hknpClosestPointsQuery* targetInfo,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -17311,10 +17311,10 @@ struct hknpCollisionQueryContext // src: reasoned
     hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_Workshop(
-        const hknpQueryTargetInfo* targetInfoA,
+        const hknpClosestPointsQuery* targetInfoA,
         const hknpShapeQueryInfo* queryInfoA,
         const hknpShape* shapeB,
-        const hknpShapeKeyInfo* keyInfoB,
+        const hknpQueryFilterData* keyInfoB,
         const hknpShapeQueryInfo* queryInfoB,
         const hkTransformf* aTb,
         bool flipped,
@@ -17322,10 +17322,10 @@ struct hknpCollisionQueryContext // src: reasoned
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_Workshop(
-    const hknpQueryTargetInfo* targetInfoA,
+    const hknpClosestPointsQuery* targetInfoA,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -17334,9 +17334,9 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
     hkTransformf bTa;
     bTa.setInverse( *aTb );
 
-    hknpQueryTargetInfo targetInfoB = *targetInfoA;
-    targetInfoB.shape = shapeB;
-    targetInfoB.keyInfo = *keyInfoB;
+    hknpClosestPointsQuery targetInfoB = *targetInfoA;
+    targetInfoB.m_shape = shapeB;
+    targetInfoB.m_filterData = *keyInfoB;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector( collector );
 
@@ -17346,8 +17346,8 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_co
         this,
         &targetInfoB,
         queryInfoB,
-        targetInfoA->shape,
-        &targetInfoA->keyInfo,
+        targetInfoA->m_shape,
+        &targetInfoA->m_filterData,
         queryInfoA,
         &bTa,
         !flipped,
@@ -17415,26 +17415,26 @@ extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
 struct hknpCollisionQueryContext;
 
-struct hknpShapeKeyInfo {
-    uint16_t shapeKeyMask;
-    uint32_t shapeKey;
-    uint64_t filterData;
+struct hknpQueryFilterData {
+    uint16_t m_materialId;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
 
-    hknpShapeKeyInfo& operator=(const hknpShapeKeyInfo& rhs) {
-        shapeKeyMask = rhs.shapeKeyMask;
-        shapeKey = rhs.shapeKey;
-        filterData = rhs.filterData;
+    hknpQueryFilterData& operator=(const hknpQueryFilterData& rhs) {
+        m_materialId = rhs.m_materialId;
+        m_collisionFilterInfo = rhs.m_collisionFilterInfo;
+        m_userData = rhs.m_userData;
         return *this;
     }
 };
 
-struct hknpQueryTargetInfo {
-    uint64_t bodyOrFilter;
-    hknpShapeKeyInfo keyInfo;
+struct hknpClosestPointsQuery {
+    uint64_t m_filter;
+    hknpQueryFilterData m_filterData;
     uint64_t userData;
-    const hknpShape* shape;
+    const hknpShape* m_shape;
     uint64_t transformPtr;
-    uint64_t extraData;
+    uint64_t m_body;
 };
 
 class hknpCollisionQueryCollector {
@@ -17463,10 +17463,10 @@ public:
 
 extern "C" void hknpClosestPointFuncs_externMeshVsShape_Workshop(
     hknpCollisionQueryContext* context,
-    const hknpQueryTargetInfo* targetInfo,
+    const hknpClosestPointsQuery* targetInfo,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -17481,10 +17481,10 @@ struct hknpCollisionQueryContext {
     hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_Workshop(
-        const hknpQueryTargetInfo* targetInfoA,
+        const hknpClosestPointsQuery* targetInfoA,
         const hknpShapeQueryInfo* queryInfoA,
         const hknpShape* shapeB,
-        const hknpShapeKeyInfo* keyInfoB,
+        const hknpQueryFilterData* keyInfoB,
         const hknpShapeQueryInfo* queryInfoB,
         const hkTransformf* aTb,
         bool flipped,
@@ -17492,10 +17492,10 @@ struct hknpCollisionQueryContext {
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_Workshop(
-    const hknpQueryTargetInfo* targetInfoA,
+    const hknpClosestPointsQuery* targetInfoA,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -17503,9 +17503,9 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_ex
     hkTransformf bTa;
     bTa.setInverse(*aTb);
 
-    hknpQueryTargetInfo targetInfoB = *targetInfoA;
-    targetInfoB.shape = shapeB;
-    targetInfoB.keyInfo = *keyInfoB;
+    hknpClosestPointsQuery targetInfoB = *targetInfoA;
+    targetInfoB.m_shape = shapeB;
+    targetInfoB.m_filterData = *keyInfoB;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
 
@@ -17515,8 +17515,8 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_ex
         this,
         &targetInfoB,
         queryInfoB,
-        targetInfoA->shape,
-        &targetInfoA->keyInfo,
+        targetInfoA->m_shape,
+        &targetInfoA->m_filterData,
         queryInfoA,
         &bTa,
         !flipped,
@@ -17589,29 +17589,29 @@ extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
 struct hknpCollisionQueryContext;
 
-struct hknpShapeKeyInfo // src: reasoned
+struct hknpQueryFilterData // src: reasoned
 {
-    uint16_t shapeKeyMask;
-    uint32_t shapeKey;
-    uint64_t filterData;
+    uint16_t m_materialId;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
 
-    hknpShapeKeyInfo& operator=( const hknpShapeKeyInfo& rhs )
+    hknpQueryFilterData& operator=( const hknpQueryFilterData& rhs )
     {
-        shapeKeyMask = rhs.shapeKeyMask;
-        shapeKey = rhs.shapeKey;
-        filterData = rhs.filterData;
+        m_materialId = rhs.m_materialId;
+        m_collisionFilterInfo = rhs.m_collisionFilterInfo;
+        m_userData = rhs.m_userData;
         return *this;
     }
 };
 
-struct hknpQueryTargetInfo // src: reasoned
+struct hknpClosestPointsQuery // src: reasoned
 {
-    uint64_t bodyOrFilter;
-    hknpShapeKeyInfo keyInfo;
+    uint64_t m_filter;
+    hknpQueryFilterData m_filterData;
     uint64_t userData;
-    const hknpShape* shape;
+    const hknpShape* m_shape;
     uint64_t transformPtr;
-    uint64_t extraData;
+    uint64_t m_body;
 };
 
 class hknpCollisionQueryCollector // src: RTTI
@@ -17644,10 +17644,10 @@ public:
 
 extern "C" void hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(
     hknpCollisionQueryContext* context,
-    const hknpQueryTargetInfo* targetInfo,
+    const hknpClosestPointsQuery* targetInfo,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -17662,10 +17662,10 @@ struct hknpCollisionQueryContext // src: reasoned
     hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_Workshop(
-        const hknpQueryTargetInfo* targetInfoA,
+        const hknpClosestPointsQuery* targetInfoA,
         const hknpShapeQueryInfo* queryInfoA,
         const hknpShape* shapeB,
-        const hknpShapeKeyInfo* keyInfoB,
+        const hknpQueryFilterData* keyInfoB,
         const hknpShapeQueryInfo* queryInfoB,
         const hkTransformf* aTb,
         bool flipped,
@@ -17673,10 +17673,10 @@ struct hknpCollisionQueryContext // src: reasoned
 };
 
 void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_Workshop(
-    const hknpQueryTargetInfo* targetInfoA,
+    const hknpClosestPointsQuery* targetInfoA,
     const hknpShapeQueryInfo* queryInfoA,
     const hknpShape* shapeB,
-    const hknpShapeKeyInfo* keyInfoB,
+    const hknpQueryFilterData* keyInfoB,
     const hknpShapeQueryInfo* queryInfoB,
     const hkTransformf* aTb,
     bool flipped,
@@ -17685,9 +17685,9 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_he
     hkTransformf bTa;
     bTa.setInverse( *aTb );
 
-    hknpQueryTargetInfo targetInfoB = *targetInfoA;
-    targetInfoB.shape = shapeB;
-    targetInfoB.keyInfo = *keyInfoB;
+    hknpClosestPointsQuery targetInfoB = *targetInfoA;
+    targetInfoB.m_shape = shapeB;
+    targetInfoB.m_filterData = *keyInfoB;
 
     hknpFlippedGetClosestPointsQueryCollector flippedCollector( collector );
 
@@ -17697,8 +17697,8 @@ void hknpCollisionQueryContext::hknpClosestPointFuncs_getClosestPointsFlipped_he
         this,
         &targetInfoB,
         queryInfoB,
-        targetInfoA->shape,
-        &targetInfoA->keyInfo,
+        targetInfoA->m_shape,
+        &targetInfoA->m_filterData,
         queryInfoA,
         &bTa,
         !flipped,
@@ -17759,20 +17759,20 @@ struct hkMemoryRouter {
     hkLifoAllocator m_stack;
 };
 
-struct Elem32 {
+struct hkAabb {
     uint64_t d[4];
 };
 
-Elem32* hkAllocateStack_hkAabb(int numElems) {
+hkAabb* hkAllocateStack_hkAabb(int numElems) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem32)) + 0x7f) & ~0x7f;
+    int bytes = ((numElems * (int)sizeof(hkAabb)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
-        return (Elem32*)cur;
+        return (hkAabb*)cur;
     }
-    return (Elem32*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (hkAabb*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hkAabb
 
@@ -22881,35 +22881,35 @@ hkLocalArray_hkAabb* hkLocalArray_hkAabb::hkLocalArray_hkAabb_ctor(int capacity)
 
 // @f4 0x140235ba0
 namespace ns_Workshop_CheckBuildRadiusCollector_ctor {
-struct Object;
+struct CheckBuildRadiusCollector;
 
-struct Object
+struct CheckBuildRadiusCollector
 {
     void* __restrict m0; // +0x0
-    int m8; // +0x8
+    int m_hints; // +0x8
     uint8_t padc[0x4];
     __m128 m10; // +0x10
     __m128 m20; // +0x20
     __m128 m30; // +0x30
-    int m40; // +0x40
+    int m_hit_m_fraction; // +0x40
     uint8_t pad44[0x4];
-    int m48; // +0x48
-    unsigned short m4c; // +0x4c
+    int m_hit_m_queryBodyInfo_m_bodyId; // +0x48
+    unsigned short m_hit_m_queryBodyInfo_m_shapeMaterialId; // +0x4c
     uint8_t pad4e[0x2];
-    unsigned int m50; // +0x50
-    int m54; // +0x54
-    void* m58; // +0x58
-    int m60; // +0x60
-    unsigned short m64; // +0x64
+    unsigned int m_hit_m_queryBodyInfo_m_shapeKey; // +0x50
+    int m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo; // +0x54
+    void* m_hit_m_queryBodyInfo_m_shapeUserData; // +0x58
+    int m_hit_m_hitBodyInfo_m_bodyId; // +0x60
+    unsigned short m_hit_m_hitBodyInfo_m_shapeMaterialId; // +0x64
     uint8_t pad66[0x2];
-    unsigned int m68; // +0x68
-    int m6c; // +0x6c
-    void* m70; // +0x70
+    unsigned int m_hit_m_hitBodyInfo_m_shapeKey; // +0x68
+    int m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo; // +0x6c
+    void* m_hit_m_hitBodyInfo_m_shapeUserData; // +0x70
     void* __restrict m78; // +0x78
-    unsigned char m80; // +0x80
+    unsigned char m_hasHit; // +0x80
     uint8_t pad81[0xf];
-    void* m90; // +0x90
-    void* m98; // +0x98
+    void* pIgnoreRef; // +0x90
+    void* pPhysicsWorld; // +0x98
 };
 
 
@@ -22918,46 +22918,46 @@ extern unsigned char hknpCollisionQueryCollector_vftable[];
 extern unsigned char hknpClosestHitCollector_vftable[];
 extern unsigned char Workshop_CheckBuildRadiusCollector_vftable[];
 
-Object* Workshop_CheckBuildRadiusCollector_ctor(Object* apArg1, void* apArg2, void* apArg3)
+CheckBuildRadiusCollector* Workshop_CheckBuildRadiusCollector_ctor(CheckBuildRadiusCollector* apArg1, void* apArg2, void* apArg3)
 {
     apArg1->m0 = hknpCollisionQueryCollector_vftable;
-    apArg1->m8 = 0;
+    apArg1->m_hints = 0;
     apArg1->m10 = g_vectorfConstants_34_m128_f32_0;
     apArg1->m0 = hknpClosestHitCollector_vftable;
     apArg1->m78 = 0;
-    (&apArg1->m40)[0] = 0x7f7fffee;
+    (&apArg1->m_hit_m_fraction)[0] = 0x7f7fffee;
     apArg1->m20 = _mm_setzero_ps();
     apArg1->m30 = _mm_setzero_ps();
-    (&apArg1->m48)[0] = 0x7fffffff;
-    apArg1->m50 = 0xffffffff;
-    (&apArg1->m4c)[0] = 0xffff;
-    apArg1->m54 = 0;
-    apArg1->m58 = 0;
-    apArg1->m60 = 0x7fffffff;
-    apArg1->m68 = 0xffffffff;
-    (&apArg1->m64)[0] = 0xffff;
-    apArg1->m6c = 0;
-    apArg1->m70 = 0;
+    (&apArg1->m_hit_m_queryBodyInfo_m_bodyId)[0] = 0x7fffffff;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeKey = 0xffffffff;
+    (&apArg1->m_hit_m_queryBodyInfo_m_shapeMaterialId)[0] = 0xffff;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo = 0;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeUserData = 0;
+    apArg1->m_hit_m_hitBodyInfo_m_bodyId = 0x7fffffff;
+    apArg1->m_hit_m_hitBodyInfo_m_shapeKey = 0xffffffff;
+    (&apArg1->m_hit_m_hitBodyInfo_m_shapeMaterialId)[0] = 0xffff;
+    apArg1->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo = 0;
+    apArg1->m_hit_m_hitBodyInfo_m_shapeUserData = 0;
     apArg1->m10 = g_vectorfConstants_34_m128_f32_0;
     (&apArg1->m78)[0] = 0;
     apArg1->m20 = _mm_setzero_ps();
-    (&apArg1->m40)[0] = 0x7f7fffee;
+    (&apArg1->m_hit_m_fraction)[0] = 0x7f7fffee;
     apArg1->m30 = _mm_setzero_ps();
-    (&apArg1->m48)[0] = 0x7fffffff;
-    apArg1->m50 = 0xffffffff;
-    (&apArg1->m4c)[0] = 0xffff;
-    apArg1->m54 = 0;
-    apArg1->m58 = 0;
-    apArg1->m60 = 0x7fffffff;
-    apArg1->m68 = 0xffffffff;
-    (&apArg1->m64)[0] = 0xffff;
-    apArg1->m6c = 0;
-    apArg1->m70 = 0;
-    apArg1->m80 = 0;
-    (&apArg1->m8)[0] |= 1;
-    apArg1->m90 = apArg3;
+    (&apArg1->m_hit_m_queryBodyInfo_m_bodyId)[0] = 0x7fffffff;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeKey = 0xffffffff;
+    (&apArg1->m_hit_m_queryBodyInfo_m_shapeMaterialId)[0] = 0xffff;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo = 0;
+    apArg1->m_hit_m_queryBodyInfo_m_shapeUserData = 0;
+    apArg1->m_hit_m_hitBodyInfo_m_bodyId = 0x7fffffff;
+    apArg1->m_hit_m_hitBodyInfo_m_shapeKey = 0xffffffff;
+    (&apArg1->m_hit_m_hitBodyInfo_m_shapeMaterialId)[0] = 0xffff;
+    apArg1->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo = 0;
+    apArg1->m_hit_m_hitBodyInfo_m_shapeUserData = 0;
+    apArg1->m_hasHit = 0;
+    (&apArg1->m_hints)[0] |= 1;
+    apArg1->pIgnoreRef = apArg3;
     (&apArg1->m0)[0] = Workshop_CheckBuildRadiusCollector_vftable;
-    (&apArg1->m98)[0] = apArg2;
+    (&apArg1->pPhysicsWorld)[0] = apArg2;
     return apArg1;
 }
 }   // namespace ns_Workshop_CheckBuildRadiusCollector_ctor

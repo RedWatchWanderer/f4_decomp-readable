@@ -131,19 +131,19 @@ BGSAIWorldLocationInteriorCell* BGSAIWorldLocationInteriorCell::Clone() const {
 namespace ns_BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom {
 extern float real_7f7fffff;
 
-struct SelfCell {
+struct BGSAIWorldLocationInteriorCell {
     char pad00[8];
     void* ptr8;
 };
 
-struct OtherCell {
+struct TESObjectREFR {
     char pad00[0xb8];
-    void* ptrB8;
+    void* pParentCell;
 };
 
-float BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom(SelfCell* self, OtherCell* other)
+float BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom(BGSAIWorldLocationInteriorCell* self, TESObjectREFR* other)
 {
-    if (other->ptrB8 == self->ptr8)
+    if (other->pParentCell == self->ptr8)
         return 0.0f;
     return real_7f7fffff;
 }
@@ -428,14 +428,14 @@ class TESObjectCELL : public TESForm  // src: RTTI
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);  // looks a form up by its form ID
 
-class FormReader
+class BGSLoadGameBuffer
 {
 public:
     bool BGSLoadGameBuffer_LoadFormID(uint32_t& formID);  // reads a form ID
     bool BGSLoadGameBuffer_LoadFormID_TESObjectCELL(TESObjectCELL*& cell);
 };
 
-bool FormReader::BGSLoadGameBuffer_LoadFormID_TESObjectCELL(TESObjectCELL*& cell)
+bool BGSLoadGameBuffer::BGSLoadGameBuffer_LoadFormID_TESObjectCELL(TESObjectCELL*& cell)
 {
     uint32_t formID = 0;
     bool read = BGSLoadGameBuffer_LoadFormID(formID);
@@ -446,27 +446,27 @@ bool FormReader::BGSLoadGameBuffer_LoadFormID_TESObjectCELL(TESObjectCELL*& cell
 
 // @f4 0x140007870
 namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiPoint3 {
-struct SerializationBuffer {
+struct BGSSaveGameBuffer {
     void* context;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(SerializationBuffer* buffer, uint32_t requiredCapacity);
+extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredCapacity);
 
 // src: Fallout 4 1.10.163
-void AppendThreeWords(SerializationBuffer* buffer, const uint32_t* words)
+void AppendThreeWords(BGSSaveGameBuffer* buffer, const uint32_t* words)
 {
-    const uint32_t newSize = buffer->size + 12;
-    if (newSize > buffer->capacity)
+    const uint32_t newSize = buffer->iBufferPosition + 12;
+    if (newSize > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
 
-    uint32_t* destination = reinterpret_cast<uint32_t*>(buffer->data + buffer->size);
+    uint32_t* destination = reinterpret_cast<uint32_t*>(buffer->Buffer + buffer->iBufferPosition);
     destination[0] = words[0];
     destination[1] = words[1];
     destination[2] = words[2];
-    buffer->size = newSize;
+    buffer->iBufferPosition = newSize;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiPoint3
 
@@ -701,14 +701,14 @@ void* BGSAIWorldLocationInteriorCell_scalar_deleting_dtor(void* object, uint32_t
 
 // @f4 0x140007b50
 namespace ns_BGSAIWorldLocationInteriorCell_GetLocationCoord {
-struct Object
+struct BGSAIWorldLocationInteriorCell
 {
     uint8_t unk00[0x10];
     uint8_t value; // 0x10
 };
 
 // Returns the address of the member at offset 0x10.
-uint8_t* BGSAIWorldLocationInteriorCell_GetLocationCoord(Object* object)
+uint8_t* BGSAIWorldLocationInteriorCell_GetLocationCoord(BGSAIWorldLocationInteriorCell* object)
 {
     return &object->value;
 }
@@ -722,16 +722,16 @@ float BGSAIWorldLocationInteriorCell_GetOrientation()
 
 // @f4 0x140007b70
 namespace ns_BGSAIWorldLocationInteriorCell_GetParentCell {
-struct Object
+struct BGSAIWorldLocationInteriorCell
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pCell; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
-uint64_t BGSAIWorldLocationInteriorCell_GetParentCell(const Object* object)
+uint64_t BGSAIWorldLocationInteriorCell_GetParentCell(const BGSAIWorldLocationInteriorCell* object)
 {
-    return object->value;
+    return object->pCell;
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_GetParentCell
 
@@ -782,15 +782,15 @@ namespace ns_AutoMemContext_Leave {
 // Thread-local slot at TLS offset 0x9c0.
 extern "C" __declspec(thread) int etMemContextS_global;  // src: TLS template + 0x9c0
 
-struct WorldLocationThreadState  // src: field accessed at offset 0
+struct AutoMemContext  // src: field accessed at offset 0
 {
-    int locationIndex;
+    int iOldMemContext;
 };
 
 // AutoMemContext_Leave: publish the object's location index into thread-local storage.
-void AutoMemContext_Leave(WorldLocationThreadState* self)
+void AutoMemContext_Leave(AutoMemContext* self)
 {
-    etMemContextS_global = self->locationIndex;
+    etMemContextS_global = self->iOldMemContext;
 }
 }   // namespace ns_AutoMemContext_Leave
 

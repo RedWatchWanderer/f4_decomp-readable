@@ -103,7 +103,7 @@ class MagicTarget;
 class ProcessLists;
 
 // src: RTTI (.?AVActor@@); slot 192 is a state test, slot 97 takes a value
-class ParalysisTargetActor {
+class Actor {
 public:
     virtual void v000();
     virtual void v001();
@@ -301,22 +301,22 @@ public:
 };
 
 // src: RTTI (.?AVParalysisEffect@@, an ActiveEffect); fields from this function
-struct ParalysisEffectView {
+struct ParalysisEffect {
     uint8_t unk00[0x58];
-    MagicTarget* target;     // 58
+    MagicTarget* pTarget;     // 58
 };
 
 extern ProcessLists* TaskQueueInterface_pInstance;                                                   // the process lists (modding-community name)
-ParalysisTargetActor* MagicTarget_GetTargetAsActor(MagicTarget* target);                            // the target's actor
-void ValueModifierEffect_Start(ParalysisEffectView* effect);                                     // the base effect's finish
-void TaskQueueInterface_QueueActorKnockParalyze(ProcessLists* lists, ParalysisTargetActor* actor, uint32_t flags);  // updates the actor in the lists
+Actor* MagicTarget_GetTargetAsActor(MagicTarget* target);                            // the target's actor
+void ValueModifierEffect_Start(ParalysisEffect* effect);                                     // the base effect's finish
+void TaskQueueInterface_QueueActorKnockParalyze(ProcessLists* lists, Actor* actor, uint32_t flags);  // updates the actor in the lists
 
 // src: RTTI (slot 22 of ParalysisEffect's vtable); the function's name is not known. Unless the target actor's slot
 // 192 (true) holds, runs the base finish, updates the actor in the process lists and calls its slot 97 with 0.
-void ParalysisEffect_Start(ParalysisEffectView* effect)
+void ParalysisEffect_Start(ParalysisEffect* effect)
 {
-    if (effect->target) {
-        ParalysisTargetActor* actor = MagicTarget_GetTargetAsActor(effect->target);
+    if (effect->pTarget) {
+        Actor* actor = MagicTarget_GetTargetAsActor(effect->pTarget);
         if (actor && !actor->v192(true)) {
             ValueModifierEffect_Start(effect);
             TaskQueueInterface_QueueActorKnockParalyze(TaskQueueInterface_pInstance, actor, 0);
@@ -328,7 +328,7 @@ void ParalysisEffect_Start(ParalysisEffectView* effect)
 
 // @f4 0x140c79140
 namespace ns_ParalysisEffect_Update {
-struct Node;
+struct ParalysisEffect;
 
 struct Resolver {
     virtual void unk000();
@@ -526,21 +526,21 @@ struct Resolver {
     virtual bool unk600(bool flag);
 };
 
-void ValueModifierEffect_Update(Node *node);
+void ValueModifierEffect_Update(ParalysisEffect *node);
 Resolver *MagicTarget_GetTargetAsActor(void *context);
-void ActiveEffect_Dispel(Node *node, bool flag);
+void ActiveEffect_Dispel(ParalysisEffect *node, bool flag);
 
-struct Node {
+struct ParalysisEffect {
     uint8_t unk00[0x58];
-    void *resolverSource;
+    void *pTarget;
 };
 
-void ParalysisEffect_Update(Node *node)
+void ParalysisEffect_Update(ParalysisEffect *node)
 {
     ValueModifierEffect_Update(node);
-    if (node->resolverSource)
+    if (node->pTarget)
     {
-        Resolver *resolver = MagicTarget_GetTargetAsActor(node->resolverSource);
+        Resolver *resolver = MagicTarget_GetTargetAsActor(node->pTarget);
         if (resolver && resolver->unk600(true))
         {
             ActiveEffect_Dispel(node, true);
@@ -552,7 +552,7 @@ void ParalysisEffect_Update(Node *node)
 
 // @f4 0x140c79190
 namespace ns_ParalysisEffect_Finish {
-struct Process
+struct bhkCharacterController
 {
     char pad000[0x328];
     float paralysisTime[2];     // 0x328
@@ -562,30 +562,30 @@ struct Actor;
 struct Target;
 
 Actor* MagicTarget_GetTargetAsActor(Target* target);
-Process* Actor_GetCharController(Actor* actor);
+bhkCharacterController* Actor_GetCharController(Actor* actor);
 
 // src: RTTI (ParalysisEffect, virtual function slot 23)
-class LocalParalysisEffect
+class ParalysisEffect
 {
 public:
     void ParalysisEffect_Finish();
 
     char pad00[0x58];
-    Target* target;   // 0x58
+    Target* pTarget;   // 0x58
 };
 
 // The base ActiveEffect implementation of the same slot.
-void ValueModifierEffect_Finish(LocalParalysisEffect* effect);
+void ValueModifierEffect_Finish(ParalysisEffect* effect);
 
 // Clears the target's paralysis timers, then runs the base finish.
-void LocalParalysisEffect::ParalysisEffect_Finish()
+void ParalysisEffect::ParalysisEffect_Finish()
 {
-    if (target)
+    if (pTarget)
     {
-        Actor* actor = MagicTarget_GetTargetAsActor(target);
+        Actor* actor = MagicTarget_GetTargetAsActor(pTarget);
         if (actor)
         {
-            Process* process = Actor_GetCharController(actor);
+            bhkCharacterController* process = Actor_GetCharController(actor);
             if (process)
                 process->paralysisTime[0] = process->paralysisTime[1] = 0.0f;
         }

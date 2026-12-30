@@ -203,20 +203,20 @@ extern "C" void BSReadWriteLock_UnlockRead(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern "C" void* pLoadedReferenceCollection;
 
-struct Cls {
+struct HighActorCuller {
     uint8_t unk00[0x10];
     uint8_t unk10[0x18];
-    void* unk28;
+    void* Culler_m_pkCamera;
     uint8_t unk30[0x110];
-    void* unk140;
+    void* spMBSphere;
 };
 
-extern "C" void HighActorCuller_Run(Cls* self, uint8_t* arg)
+extern "C" void HighActorCuller_Run(HighActorCuller* self, uint8_t* arg)
 {
-    if (self->unk140 == nullptr) {
+    if (self->spMBSphere == nullptr) {
         HighActorCuller_Init(self);
     } else {
-        self->unk28 = arg;
+        self->Culler_m_pkCamera = arg;
         NiCullingProcess_SetFrustum(&self->unk10, arg + 0x160);
     }
     ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_ProcessLists, self);

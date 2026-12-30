@@ -1797,10 +1797,10 @@ struct BGSTriggerMineExplosionEvent {
     BGSTriggerMineExplosionEvent(TESObjectREFR *apTarget, TESObjectREFR *apMine);
 };
 
-struct InventoryKillEvent {
-    Actor *victim;
-    Actor *killer;
-    TESObjectREFR *source;
+struct Event {
+    Actor *pTarget;
+    Actor *pPlacer;
+    TESObjectREFR *pProjectile;
 };
 
 struct ImpactData {
@@ -1838,7 +1838,7 @@ extern BGSObjectInstance &BGSObjectInstance_operator_assign(BGSObjectInstance *s
 extern void Projectile_Kill(class Projectile *self);
 // The event source address passes directly to Notify as its object pointer.
 extern void *InventoryKill_QEventSource();
-extern void BSTEventSource_InventoryKill_Event_Notify(void *self, const InventoryKillEvent &arEvent);
+extern void BSTEventSource_InventoryKill_Event_Notify(void *self, const Event &arEvent);
 extern void Actor_Kill(Actor *self, Actor *apAttacker, float afDamage, bool abSendEvent, bool abRagdollInstant);
 extern void AIProcess_SetActorsDetectionEvent(AIProcess *self, Actor *apActor, const NiPoint3 &arLocation, int aiSoundLevel, TESObjectREFR *apRef);
 
@@ -2022,10 +2022,10 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                     if (victim) {
                         Actor *killer = AsActor(spshooter.p);
                         if (killer) {
-                            InventoryKillEvent ev;
-                            ev.victim = victim;
-                            ev.killer = killer;
-                            ev.source = this;
+                            Event ev;
+                            ev.pTarget = victim;
+                            ev.pPlacer = killer;
+                            ev.pProjectile = this;
                             BSTEventSource_InventoryKill_Event_Notify(InventoryKill_QEventSource(), ev);
                             Actor_Kill(victim, killer, 0.0f, true, false);
                             AIProcess *proc = killer->pCurrentProcess;

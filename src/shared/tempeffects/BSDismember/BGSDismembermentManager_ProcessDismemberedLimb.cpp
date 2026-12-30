@@ -260,14 +260,14 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-struct REFRLoadedData {
+struct LOADED_REF_DATA {
     uint8_t pad_00[0x20];
     union {
         struct {
             bool bHasCollision : 1;
             bool bHasAddon : 1;
         };
-        uint16_t flags;
+        uint16_t iFlags;
     };
 };
 
@@ -465,7 +465,7 @@ public:
     uint8_t animGraphHolder[112];
     TESObjectCELL* parentCell;
     uint8_t pad_c0[0x30];
-    REFRLoadedData* loadedData;
+    LOADED_REF_DATA* loadedData;
     uint8_t pad_f8[0x12];
     uint8_t stateFlag;
     uint8_t pad_10b[0x5];
@@ -741,9 +741,9 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
             bool hasAddon = TESObjectREFR::HasAddonFlags(aspLimb->IsNode());
             if (actor->loadedData) {
                 if (hasAddon) {
-                    actor->loadedData->flags |= 2;
+                    actor->loadedData->iFlags |= 2;
                 } else {
-                    actor->loadedData->flags &= ~2;
+                    actor->loadedData->iFlags &= ~2;
                 }
             }
         }

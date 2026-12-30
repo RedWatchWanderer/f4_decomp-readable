@@ -2581,7 +2581,7 @@ void BSFixedStringCS_ctor_2(BSFixedString* string, const BSFixedString* other); 
 void BSFixedStringCS_operator_assign(BSFixedString* string, const BSFixedString* other);  // assign
 
 // Two engine strings, such as a name and its value.
-struct StringPair
+struct HUDNotificationDisplayData
 {
     BSFixedString first;
     BSFixedString second;  // 0x08
@@ -2590,14 +2590,14 @@ struct StringPair
 // A string pair that may be absent.
 struct OptionalStringPair
 {
-    StringPair pair;
+    HUDNotificationDisplayData pair;
     bool hasValue;  // 0x10
 
-    void BSTOptional_HUDNotificationDisplayData_SetValue(const StringPair& other);
+    void BSTOptional_HUDNotificationDisplayData_SetValue(const HUDNotificationDisplayData& other);
 };
 
 // Assigns the pair, constructing it in place when there was no value yet.
-void OptionalStringPair::BSTOptional_HUDNotificationDisplayData_SetValue(const StringPair& other)
+void OptionalStringPair::BSTOptional_HUDNotificationDisplayData_SetValue(const HUDNotificationDisplayData& other)
 {
     if (hasValue)
     {
@@ -2666,10 +2666,10 @@ extern "C" void BSTOptional_nsHUDTypes_ObjectiveData_SetValue(Cls* self, Cls* ot
 
 // @f4 0x140a75060
 namespace ns_BSTOptional_ExperienceMeterDisplayData_SetValueIfDifferent {
-struct Vec3
+struct ExperienceMeterDisplayData
 {
     uint32_t x, y, z;
-    Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    ExperienceMeterDisplayData& operator=(const ExperienceMeterDisplayData& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 
 struct OptionalVec3;
@@ -2677,15 +2677,15 @@ bool ExperienceMeterDisplayData_operator_eq(OptionalVec3* self) throw();
 
 struct OptionalVec3
 {
-    Vec3 value;
+    ExperienceMeterDisplayData value;
     bool hasValue;
 
-    bool BSTOptional_ExperienceMeterDisplayData_SetValueIfDifferent(const Vec3* src);
+    bool BSTOptional_ExperienceMeterDisplayData_SetValueIfDifferent(const ExperienceMeterDisplayData* src);
     int IsSame() { return hasValue && ExperienceMeterDisplayData_operator_eq(this); }
 };
 
 
-bool OptionalVec3::BSTOptional_ExperienceMeterDisplayData_SetValueIfDifferent(const Vec3* src)
+bool OptionalVec3::BSTOptional_ExperienceMeterDisplayData_SetValueIfDifferent(const ExperienceMeterDisplayData* src)
 {
     int s = IsSame();
     bool changed = (uint8_t)s == 0;

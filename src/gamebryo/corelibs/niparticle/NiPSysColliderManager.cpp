@@ -170,10 +170,10 @@ bool NiPSysColliderManager_RegisterStreamables(OwnerObject* self, void* arg)
 
 // @f4 0x141c6d320
 namespace ns_NiPSysColliderManager_SaveBinary {
-class Arg1;
-struct Object;
+class NiStream;
+struct NiPSysColliderManager;
 
-class Arg1
+class NiStream
 {
 
 public:
@@ -191,18 +191,18 @@ public:
 	virtual void V11(unsigned __int64);
 };
 
-struct Object
+struct NiPSysColliderManager
 {
 	char pad00[0x30];
-	unsigned __int64 u30;
+	unsigned __int64 m_spColliders;
 };
 
 void NiPSysModifier_SaveBinary();
 
-void NiPSysColliderManager_SaveBinary(Object* apThis, Arg1* apArg1)
+void NiPSysColliderManager_SaveBinary(NiPSysColliderManager* apThis, NiStream* apArg1)
 {
 	NiPSysModifier_SaveBinary();
-	apArg1->V11(apThis->u30);
+	apArg1->V11(apThis->m_spColliders);
 }
 }   // namespace ns_NiPSysColliderManager_SaveBinary
 
@@ -475,16 +475,16 @@ uint64_t NiPSysColliderManager_ProcessClone(uint64_t self, uint64_t kCloning)
 
 // @f4 0x141c6d700
 namespace ns_NiPSysColliderManager_ctor {
-struct Object
+struct NiPSysColliderManager
 {
 	void** pVtable;
 	char pad08[0x28];
 	volatile unsigned __int64 uiValue;
 };
 extern void* NiPSysColliderManager_vftable[];
-void NiPSysModifier_ctor(Object* apThis);
+void NiPSysModifier_ctor(NiPSysColliderManager* apThis);
 
-Object* NiPSysColliderManager_ctor(Object* apThis)
+NiPSysColliderManager* NiPSysColliderManager_ctor(NiPSysColliderManager* apThis)
 {
 	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = NiPSysColliderManager_vftable;
@@ -512,16 +512,16 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct NiPSysColliderManager
 {
 	char pad00[0x30];
-	NiRefObject* p30;
+	NiRefObject* m_spColliders;
 };
-void NiPSysModifier_dtor(Object* apThis);
+void NiPSysModifier_dtor(NiPSysColliderManager* apThis);
 
-void NiPSysColliderManager_dtor(Object* apThis)
+void NiPSysColliderManager_dtor(NiPSysColliderManager* apThis)
 {
-	if (NiRefObject* p30 = apThis->p30)
+	if (NiRefObject* p30 = apThis->m_spColliders)
 	{
 		if (_InterlockedDecrement(&p30->m_uiRefCount) == 0)
 			p30->DeleteThis();
@@ -680,22 +680,22 @@ struct RefCounted
     long refCount;
 };
 
-struct Object
+struct NiPSysCollider
 {
     uint8_t unknown000[0x38];
-    RefCounted* refCounted;
+    RefCounted* m_spNext;
 };
 
-void NiPSysCollider_SetNext(Object* object, RefCounted* source)
+void NiPSysCollider_SetNext(NiPSysCollider* object, RefCounted* source)
 {
-    RefCounted* previous = object->refCounted;
+    RefCounted* previous = object->m_spNext;
     if (previous != source)
     {
         if (source != NULL)
         {
             _InterlockedIncrement(&source->refCount);
         }
-        object->refCounted = source;
+        object->m_spNext = source;
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->refCount) == 0)

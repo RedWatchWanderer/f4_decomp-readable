@@ -1177,7 +1177,7 @@ uint64_t NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t self, uint64_t 
 
 // @f4 0x141c2b1f0
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -1185,18 +1185,18 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, auiCount);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_char_NiBlendInterpolator
 
 // @f4 0x141c2b210
 namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -1205,12 +1205,12 @@ struct Stream
 	virtual void F4();
 	virtual void F5();
 	virtual __int64 Op(const void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator(Stream* apThis, const void* apValue, unsigned int auiCount)
+void NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator(NiBinaryStream* apThis, const void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, auiCount);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
 }
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_char_NiBlendInterpolator
 
@@ -1496,14 +1496,14 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 
-struct RefCounted {
+struct NiInterpolator {
     virtual void slot0() = 0;
     virtual void release() = 0;
     volatile long refCount;
 };
 
 struct InterpArrayItem {
-    RefCounted* m_spInterpolator;
+    NiInterpolator* m_spInterpolator;
     float m_fWeight;
     float m_fNormalizedWeight;
     char m_cPriority;
@@ -1530,7 +1530,7 @@ void* NiBlendInterpolator_InterpArrayItem_vector_deleting_dtor(InterpArrayItem* 
         while (--index >= 0)
         {
             item = item - 1;
-            RefCounted* sp = (&item->m_spInterpolator)[0];
+            NiInterpolator* sp = (&item->m_spInterpolator)[0];
             if (sp != 0)
             {
                 long n = _InterlockedDecrement(&sp->refCount);
@@ -1542,7 +1542,7 @@ void* NiBlendInterpolator_InterpArrayItem_vector_deleting_dtor(InterpArrayItem* 
             FreeBlock(mem);
         return mem;
     }
-    RefCounted* sp = (&self->m_spInterpolator)[0];
+    NiInterpolator* sp = (&self->m_spInterpolator)[0];
     if (sp != 0)
     {
         long n = _InterlockedDecrement(&sp->refCount);

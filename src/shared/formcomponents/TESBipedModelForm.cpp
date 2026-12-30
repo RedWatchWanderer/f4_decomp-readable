@@ -58,7 +58,7 @@ extern "C" void TESModel_ctor(void* self);
 extern "C" void* TESBipedModelForm_vftable;
 extern "C" void* TESModelRDT_vftable;
 
-struct Cls_14014d470 {
+struct TESBipedModelForm {
     void* vtbl00;
     uint8_t unk08[0x40];
     uint8_t unk48[0x40];
@@ -68,7 +68,7 @@ struct Cls_14014d470 {
     void* vtbl_d8;
 };
 
-extern "C" Cls_14014d470* TESBipedModelForm_ctor(Cls_14014d470* self)
+extern "C" TESBipedModelForm* TESBipedModelForm_ctor(TESBipedModelForm* self)
 {
     self->vtbl00 = &TESBipedModelForm_vftable;
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 8;
@@ -415,15 +415,15 @@ struct BSFixedString
 };
 
 // One 0x40-byte model entry: the model path at +0x08.
-struct BipedModel
+struct BGSModelMaterialSwap
 {
     const void* const* vtable;
-    BSFixedString model;
-    void* unk10;
-    void* unk18;
-    void* unk20;
+    BSFixedString cModel;
+    void* pTexturesA;
+    void* pMaterialsA;
+    void* pAddonsA;
     void* unk28;
-    void* unk30;
+    void* pSwapForm;
     void* unk38;
 };
 
@@ -432,7 +432,7 @@ class TESBipedModelForm
 public:
     virtual ~TESBipedModelForm();
 
-    BipedModel models[2];
+    BGSModelMaterialSwap models[2];
 };
 
 class TESNPC
@@ -448,7 +448,7 @@ public:
 };
 
 // Picks the form's biped model for the reference's sex, falling back to the first model when the second has no path.
-BipedModel* TESBipedModelForm_GetWorldTESModel_TESForm(TESForm* form, TESObjectREFR* ref)
+BGSModelMaterialSwap* TESBipedModelForm_GetWorldTESModel_TESForm(TESForm* form, TESObjectREFR* ref)
 {
     TESBipedModelForm* biped = dynamic_cast<TESBipedModelForm*>(form);
     if (!biped)
@@ -457,7 +457,7 @@ BipedModel* TESBipedModelForm_GetWorldTESModel_TESForm(TESForm* form, TESObjectR
         return &biped->models[0];
     TESNPC* npc = ref->TESObjectREFR_GetOwnerAsNPC();
     int sex = npc ? npc->TESActorBase_GetSex() : 0;
-    if (biped->models[sex].model.BSFixedString_QLength() == 0 && sex == 1)
+    if (biped->models[sex].cModel.BSFixedString_QLength() == 0 && sex == 1)
         sex = 0;
     return &biped->models[sex];
 }
@@ -489,7 +489,7 @@ struct LocalizedEntry // src: reasoned
 int32_t BSFixedString_QLength( const LocalizedEntry* entry );
 const char* BSFixedString_QString( const LocalizedEntry* entry );
 
-struct EntryTable // src: reasoned
+struct TESBipedModelForm // src: reasoned
 {
     uint64_t unk00[18];
     LocalizedEntry entries[4];
@@ -497,7 +497,7 @@ struct EntryTable // src: reasoned
     const char* TESBipedModelForm_GetIcon_SEX( int32_t index ) const;
 };
 
-const char* EntryTable::TESBipedModelForm_GetIcon_SEX( int32_t index ) const
+const char* TESBipedModelForm::TESBipedModelForm_GetIcon_SEX( int32_t index ) const
 {
     if ( BSFixedString_QLength( &entries[index] ) == 0 && index == 1 )
     {
@@ -835,9 +835,9 @@ extern "C" BGSModelMaterialSwap* TESModel_GetAsModelMaterialSwap(TESModelRDT*)
 
 // @f4 0x14014e180
 namespace ns_BGSMessageIcon_GetMessageIconTextureNameLength {
-struct Object;
+struct BGSMessageIcon;
 
-struct Object
+struct BGSMessageIcon
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -845,7 +845,7 @@ struct Object
 
 int BSFixedString_QLength(void*);
 
-void BGSMessageIcon_GetMessageIconTextureNameLength(Object* apArg1)
+void BGSMessageIcon_GetMessageIconTextureNameLength(BGSMessageIcon* apArg1)
 {
     BSFixedString_QLength(&apArg1->m10);
 }
@@ -853,9 +853,9 @@ void BGSMessageIcon_GetMessageIconTextureNameLength(Object* apArg1)
 
 // @f4 0x14014e190
 namespace ns_TESTexture_GetTextureNameLength_TESBipedModelForm {
-struct Object;
+struct TESTexture;
 
-struct Object
+struct TESTexture
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -863,7 +863,7 @@ struct Object
 
 int BSFixedString_QLength(void*);
 
-void TESTexture_GetTextureNameLength_TESBipedModelForm(Object* apArg1)
+void TESTexture_GetTextureNameLength_TESBipedModelForm(TESTexture* apArg1)
 {
     BSFixedString_QLength(&apArg1->m8);
 }

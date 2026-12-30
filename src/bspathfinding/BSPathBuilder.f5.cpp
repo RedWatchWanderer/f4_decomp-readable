@@ -213,13 +213,13 @@ class BSPathingSolution : public BSIntrusiveRefCounted
 };
 
 // The request's meander settings: a mode and the ranges of the side offset and of the wave length.
-struct BSPathingMeanderSettings
+struct MeanderSettingsData
 {
-    int iMode;
-    float fMinInsertDistance;
-    float fMaxInsertDistance;
-    float fMinWaveLength;
-    float fMaxWaveLength;
+    int eType;
+    float AmplitudeRange_x;
+    float AmplitudeRange_y;
+    float WavelengthRange_x;
+    float WavelengthRange_y;
 };
 
 // src: PC_PDB_2019 BSPathingRequest
@@ -260,7 +260,7 @@ class BSPathingRequest : public BSIntrusiveRefCounted
     uint64_t unkF0;
     uint64_t unkF8;
     uint64_t spDefaultParameters_pPtr;
-    BSPathingMeanderSettings MeanderSettings;
+    MeanderSettingsData MeanderSettings;
 };
 
 class BSPathingCellFinder
@@ -301,7 +301,7 @@ static const float fMinNodeSpacing = 16.0f;
 void BSPathBuilder::ApplyMeanderSettings()
 {
     BSPathingRequest* pRequest = spRequest.pPtr;
-    if (pRequest->MeanderSettings.iMode == 0)
+    if (pRequest->MeanderSettings.eType == 0)
         return;
     int iNumPathNodes = spSolution->CurrentPathingNodes.QSize();
     if (iNumPathNodes < 2)
@@ -321,9 +321,9 @@ void BSPathBuilder::ApplyMeanderSettings()
 
     NiPoint3 startPoint = pRequest->StartPoint;
     NiPoint3 goalPoint = pRequest->GoalPoint;
-    float fWaveRange = pRequest->MeanderSettings.fMaxWaveLength - pRequest->MeanderSettings.fMinWaveLength;
+    float fWaveRange = pRequest->MeanderSettings.WavelengthRange_y - pRequest->MeanderSettings.WavelengthRange_x;
     bool bAddGoal = (goalPoint - spSolution->CurrentPathingNodes[iNumPathNodes - 1].Location.Location).SqrXYLength() > 0.0001f;
-    float fInsertRange = pRequest->MeanderSettings.fMaxInsertDistance - pRequest->MeanderSettings.fMinInsertDistance;
+    float fInsertRange = pRequest->MeanderSettings.AmplitudeRange_y - pRequest->MeanderSettings.AmplitudeRange_x;
     bool bAddStart = (startPoint - spSolution->CurrentPathingNodes[0].Location.Location).SqrXYLength() > 0.0001f;
 
     BSTArray<NodeData, BSScrapArrayAllocator> nodeDataA;
@@ -364,18 +364,18 @@ void BSPathBuilder::ApplyMeanderSettings()
     int iNumNodes = nodeDataA.QSize();
     const int m0 = (int)nodeDataA.QSize(); (void)m0; const int m1 = (int)nodeDataA.QSize(); (void)m1; const int m2 = (int)nodeDataA.QSize(); (void)m2; const int m3 = (int)nodeDataA.QSize(); (void)m3; const int m4 = (int)nodeDataA.QSize(); (void)m4; const int m5 = (int)nodeDataA.QSize(); (void)m5; const int m6 = (int)nodeDataA.QSize(); (void)m6; const int m7 = (int)nodeDataA.QSize(); (void)m7; const int m8 = (int)nodeDataA.QSize(); (void)m8; const int m9 = (int)nodeDataA.QSize(); (void)m9; const int m10 = (int)nodeDataA.QSize(); (void)m10; const int m11 = (int)nodeDataA.QSize(); (void)m11; const int m12 = (int)nodeDataA.QSize(); (void)m12; const int m13 = (int)nodeDataA.QSize(); (void)m13; const int m14 = (int)nodeDataA.QSize(); (void)m14; const int m15 = (int)nodeDataA.QSize(); (void)m15; const int m16 = (int)nodeDataA.QSize(); (void)m16; const int m17 = (int)nodeDataA.QSize(); (void)m17; const int m18 = (int)nodeDataA.QSize(); (void)m18; const int m19 = (int)nodeDataA.QSize(); (void)m19; const int m20 = (int)nodeDataA.QSize(); (void)m20; const int m21 = (int)nodeDataA.QSize(); (void)m21; const int m22 = (int)nodeDataA.QSize(); (void)m22; const int m23 = (int)nodeDataA.QSize(); (void)m23; const int m24 = (int)nodeDataA.QSize(); (void)m24; const int m25 = (int)nodeDataA.QSize(); (void)m25; const int m26 = (int)nodeDataA.QSize(); (void)m26; const int m27 = (int)nodeDataA.QSize(); (void)m27; const int m28 = (int)nodeDataA.QSize(); (void)m28; const int m29 = (int)nodeDataA.QSize(); (void)m29; const int m30 = (int)nodeDataA.QSize(); (void)m30; const int m31 = (int)nodeDataA.QSize(); (void)m31; const int m32 = (int)nodeDataA.QSize(); (void)m32; const int m33 = (int)nodeDataA.QSize(); (void)m33; const int m34 = (int)nodeDataA.QSize(); (void)m34; const int m35 = (int)nodeDataA.QSize(); (void)m35; const int m36 = (int)nodeDataA.QSize(); (void)m36; const int m37 = (int)nodeDataA.QSize(); (void)m37; const int m38 = (int)nodeDataA.QSize(); (void)m38; const int m39 = (int)nodeDataA.QSize(); (void)m39; const int m40 = (int)nodeDataA.QSize(); (void)m40; const int m41 = (int)nodeDataA.QSize(); (void)m41; const int m42 = (int)nodeDataA.QSize(); (void)m42; const int m43 = (int)nodeDataA.QSize(); (void)m43; const int m44 = (int)nodeDataA.QSize(); (void)m44; const int m45 = (int)nodeDataA.QSize(); (void)m45; const int m46 = (int)nodeDataA.QSize(); (void)m46; const int m47 = (int)nodeDataA.QSize(); (void)m47; const int m48 = (int)nodeDataA.QSize(); (void)m48; const int m49 = (int)nodeDataA.QSize(); (void)m49; const int m50 = (int)nodeDataA.QSize(); (void)m50; const int m51 = (int)nodeDataA.QSize(); (void)m51; const int m52 = (int)nodeDataA.QSize(); (void)m52; const int m53 = (int)nodeDataA.QSize(); (void)m53; const int m54 = (int)nodeDataA.QSize(); (void)m54; const int m55 = (int)nodeDataA.QSize(); (void)m55; const int m56 = (int)nodeDataA.QSize(); (void)m56; const int m57 = (int)nodeDataA.QSize(); (void)m57; const int m58 = (int)nodeDataA.QSize(); (void)m58; const int m59 = (int)nodeDataA.QSize(); (void)m59;
     float fPathLength = spSolution->ComputeTotalPathLength();
-    if (fPathLength > pRequest->MeanderSettings.fMinWaveLength)
+    if (fPathLength > pRequest->MeanderSettings.WavelengthRange_x)
     {
         BSTArray<WaveSettings, BSScrapArrayAllocator> waveSettingsA;
         float fWaveStart = 0.0f;
-        float fDirection = pRequest->MeanderSettings.iMode == 1 ? -1.0f : 1.0f;
+        float fDirection = pRequest->MeanderSettings.eType == 1 ? -1.0f : 1.0f;
         while (fWaveStart < fPathLength)
         {
             float fWaveRandom = BSRandom::Float0To1();
             float fInsertRandom = BSRandom::Float0To1();
             WaveSettings waveSettings;
-            waveSettings.fWaveLength = fWaveRandom * fWaveRange + pRequest->MeanderSettings.fMinWaveLength;
-            waveSettings.fInsertDistance = (fInsertRandom * fInsertRange + pRequest->MeanderSettings.fMinInsertDistance) * fDirection;
+            waveSettings.fWaveLength = fWaveRandom * fWaveRange + pRequest->MeanderSettings.WavelengthRange_x;
+            waveSettings.fInsertDistance = (fInsertRandom * fInsertRange + pRequest->MeanderSettings.AmplitudeRange_x) * fDirection;
             waveSettings.fStartDistance = fWaveStart;
             waveSettingsA.Add(waveSettings);
             fWaveStart += waveSettings.fWaveLength;

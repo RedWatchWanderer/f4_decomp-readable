@@ -3025,33 +3025,33 @@ extern "C" {
 void Scaleform_RefCountImpl_AddRef(void* obj);
 void Scaleform_RefCountImpl_Release(void* obj);
 }
-struct MenuEntry {
-    void* obj;
-    uint64_t b;
-    uint64_t c;
-    __forceinline void Assign(const MenuEntry& o) {
-        if (o.obj) { Scaleform_RefCountImpl_AddRef(o.obj); }
-        if (obj) { Scaleform_RefCountImpl_Release(obj); }
-        obj = o.obj;
-        b = o.b;
-        c = o.c;
+struct UIMenuEntry {
+    void* spMenu;
+    uint64_t pfCreate;
+    uint64_t pfStaticUpdate;
+    __forceinline void Assign(const UIMenuEntry& o) {
+        if (o.spMenu) { Scaleform_RefCountImpl_AddRef(o.spMenu); }
+        if (spMenu) { Scaleform_RefCountImpl_Release(spMenu); }
+        spMenu = o.spMenu;
+        pfCreate = o.pfCreate;
+        pfStaticUpdate = o.pfStaticUpdate;
     }
 };
 struct ScatterEntry;
 struct ScatterTable;
 
 extern "C" {
-void BSTScatterTableKernel_ConstructEntry_UIMenuEntry(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const MenuEntry* value);
+void BSTScatterTableKernel_ConstructEntry_UIMenuEntry(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const UIMenuEntry* value);
 }
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_UIMenuEntry(ScatterTable* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const void* key, uint32_t seed);
 
 struct ScatterEntry {
     FixedStr key;
-    MenuEntry value;
+    UIMenuEntry value;
     ScatterEntry* next;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const MenuEntry& newValue) {
+    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const UIMenuEntry& newValue) {
         BSTScatterTableKernel_ConstructEntry_UIMenuEntry(this, nextEntry, &newKey, &newValue);
     }
 };
@@ -3063,11 +3063,11 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const MenuEntry* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const UIMenuEntry* value);
 };
 
 // src: PC_PDB_2019 0x142046a80
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const MenuEntry* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const UIMenuEntry* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
@@ -3114,17 +3114,17 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 // @f4 0x1420486b0
 namespace ns_BSTScatterTableKernel_ConstructEntry_UIMenuEntry {
 
-struct RefCountedObject
+struct IMenu
 {
     void* vtable;
-    int32_t refCount;
+    int32_t RefCount;
 
     void Scaleform_RefCountImpl_AddRef();
 };
 
 struct ObjectPointer
 {
-    RefCountedObject* object;
+    IMenu* object;
 
     ObjectPointer(const ObjectPointer& other)
     {
@@ -3134,27 +3134,27 @@ struct ObjectPointer
     }
 };
 
-struct ValueEntry
+struct UIMenuEntry
 {
-    ObjectPointer object;
-    uint64_t unk08;
-    uint64_t unk10;
+    ObjectPointer spMenu;
+    uint64_t pfCreate;
+    uint64_t pfStaticUpdate;
 };
 
 struct NamedValueEntry
 {
     BSFixedString key;
-    ValueEntry value;
+    UIMenuEntry value;
     NamedValueEntry* next;
 
-    NamedValueEntry(NamedValueEntry* nextEntry, const BSFixedString& name, const ValueEntry& entry)
+    NamedValueEntry(NamedValueEntry* nextEntry, const BSFixedString& name, const UIMenuEntry& entry)
         : key(name), value(entry), next(nextEntry)
     {
     }
 };
 
 // Constructs a scatter-table entry in place from its key, value and chain link.
-void BSTScatterTableKernel_ConstructEntry_UIMenuEntry(NamedValueEntry* entry, NamedValueEntry* next, const BSFixedString& key, const ValueEntry& value)
+void BSTScatterTableKernel_ConstructEntry_UIMenuEntry(NamedValueEntry* entry, NamedValueEntry* next, const BSFixedString& key, const UIMenuEntry& value)
 {
     new (entry) NamedValueEntry(next, key, value);
 }

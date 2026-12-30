@@ -137,26 +137,26 @@ void InitActionI_Prepend(Object2* apArg1, Object* apArg2)
 
 // @f4 0x140044a90
 namespace ns_InitActionI_Remove {
-struct Node {
+struct InitActionI {
     char pad[8];
     char payload[8];
 };
 
 struct List {
-    Node* head;
+    InitActionI* head;
 };
 
 List* std_unique_ptr_operator_assign_InitActionI_unique_ptr(List* list, void* payload);
-List* InitActionI_ForEach_lambda_660a9935(Node* head, Node*** where);
+List* InitActionI_ForEach_lambda_660a9935(InitActionI* head, InitActionI*** where);
 
-void InitActionI_Remove(List* self, Node* node)
+void InitActionI_Remove(List* self, InitActionI* node)
 {
-    Node* head = self->head;
+    InitActionI* head = self->head;
     if (head && node) {
         if (node == head) {
             std_unique_ptr_operator_assign_InitActionI_unique_ptr(self, node->payload);
         } else {
-            Node** p = &node;
+            InitActionI** p = &node;
             InitActionI_ForEach_lambda_660a9935(head, &p);
         }
     }
@@ -167,8 +167,8 @@ void InitActionI_Remove(List* self, Node* node)
 namespace ns_ExtraInitActions_dtor {
 extern "C" char ExtraInitActions_vftable[];
 extern "C" char BSExtraData_vftable[];
-struct S { void* vtbl; char pad[0x10]; void* f18; };
-void ExtraInitActions_dtor(S* self) {
+struct ExtraInitActions { void* vtbl; char pad[0x10]; void* f18; };
+void ExtraInitActions_dtor(ExtraInitActions* self) {
     self->vtbl = ExtraInitActions_vftable;
     void* p = self->f18;
     if (p) {
@@ -187,14 +187,14 @@ void ExtraInitActions_dtor(S* self) {
 
 // @f4 0x140044b40
 namespace ns_ExtraInitActions_Find {
-class Node;
+class InitActionI;
 struct NodePtr
 {
-    Node* p;
-    operator Node*() const { return p; }
+    InitActionI* p;
+    operator InitActionI*() const { return p; }
 };
 
-class Node
+class InitActionI
 {
 public:
     virtual void v0();
@@ -205,22 +205,22 @@ public:
     virtual void v5();
     virtual uint32_t V6();
 
-    NodePtr next;             // 0x08
+    NodePtr upNext;             // 0x08
 };
 
-class List
+class ExtraInitActions
 {
 public:
-    Node* ExtraInitActions_Find(uint32_t id);
+    InitActionI* ExtraInitActions_Find(uint32_t id);
 
     char pad00[0x18];
-    NodePtr head;             // 0x18
+    NodePtr upHead;             // 0x18
 };
 
-Node* List::ExtraInitActions_Find(uint32_t id)
+InitActionI* ExtraInitActions::ExtraInitActions_Find(uint32_t id)
 {
-    Node* result = 0;
-    for (Node* node = head; node; node = node->next)
+    InitActionI* result = 0;
+    for (InitActionI* node = upHead; node; node = node->upNext)
     {
         if (node->V6() == id)
         {
@@ -267,26 +267,26 @@ struct VTable {
 };
 
 // The object.  src: reasoned name
-struct Obj {
+struct InitActionI {
     VTable* m_pVTable;   // +0x00
 };
 
 // The owner.  src: reasoned name
-struct Self {
+struct ExtraInitActions {
     uint8_t m_pad000[0x18];
-    Obj* m_pField18;   // +0x18
+    InitActionI* upHead;   // +0x18
 };
 
 // Moves the pointer in and releases the replaced one.  src: reasoned name
-void ExtraInitActions_Prepend(Self* self, Obj** aAction)
+void ExtraInitActions_Prepend(ExtraInitActions* self, InitActionI** aAction)
 {
-    Obj* v = *aAction;
+    InitActionI* v = *aAction;
     *aAction = 0;
 
     {
-        Obj* old = self->m_pField18;
-        self->m_pField18 = v;
-        InitActionI_Append(&self->m_pField18, &old);
+        InitActionI* old = self->upHead;
+        self->upHead = v;
+        InitActionI_Append(&self->upHead, &old);
     }
 
     if (*aAction)
@@ -895,7 +895,7 @@ bool ExtraInitActions_lambda_17289d9e_helper_func_cdecl(void* const& item)
 
 // @f4 0x1400455e0
 namespace ns_InitActionI_ForEach_lambda_363e0d7d {
-struct I {
+struct InitActionI {
     virtual void f0();
     virtual void f1();
     virtual void f2();
@@ -903,11 +903,11 @@ struct I {
     virtual void f4();
     virtual void f5();
     virtual uint32_t f6();
-    I* next;
+    InitActionI* upNext;
 };
-struct H { void* keyholder; I** out; };
+struct H { void* keyholder; InitActionI** out; };
 
-void InitActionI_ForEach_lambda_363e0d7d(I* self, H* arg)
+void InitActionI_ForEach_lambda_363e0d7d(InitActionI* self, H* arg)
 {
     while (self) {
         uint32_t v = self->f6();
@@ -916,7 +916,7 @@ void InitActionI_ForEach_lambda_363e0d7d(I* self, H* arg)
             *arg->out = self;
         if (*arg->out != nullptr)
             break;
-        self = self->next;
+        self = self->upNext;
     }
 }
 }   // namespace ns_InitActionI_ForEach_lambda_363e0d7d
@@ -930,19 +930,19 @@ struct EventPayload
 	void* data;  // 00
 };
 
-struct ChainedListener
+struct InitActionI
 {
 	virtual void Unk00();
 	virtual void Unk08();
 	virtual void Unk10();
 	virtual void Notify(void* a_data);
 
-	ChainedListener* next;  // 08
+	InitActionI* upNext;  // 08
 };
 
-void InitActionI_ForEach_lambda_6acc13bd(ChainedListener* a_first, EventPayload** a_event)
+void InitActionI_ForEach_lambda_6acc13bd(InitActionI* a_first, EventPayload** a_event)
 {
-	for (ChainedListener* listener = a_first; listener; listener = listener->next)
+	for (InitActionI* listener = a_first; listener; listener = listener->upNext)
 		listener->Notify((*a_event)->data);
 }
 }   // namespace ns_InitActionI_ForEach_lambda_6acc13bd
@@ -1197,14 +1197,14 @@ public:
     uint32_t flags;
 };
 
-struct InitActionList
+struct InitActionI
 {
-    virtual ~InitActionList() throw();
+    virtual ~InitActionI() throw();
 };
 
 struct OwnedInitActions
 {
-    InitActionList* actions;
+    InitActionI* actions;
 
     void Reset()
     {
@@ -1551,14 +1551,14 @@ void ExtraDataList::RemoveExtra(BSExtraData* extra, bool deleteIt)
 
 // @f4 0x140046280
 namespace ns_std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset {
-struct VirtualObject
+struct InitActionI
 {
     virtual void unknown000(int value);
 };
 
-void std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset(VirtualObject** target, VirtualObject* object)
+void std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset(InitActionI** target, InitActionI* object)
 {
-    VirtualObject* previous = *target;
+    InitActionI* previous = *target;
     if (object != previous)
     {
         if (previous != NULL)

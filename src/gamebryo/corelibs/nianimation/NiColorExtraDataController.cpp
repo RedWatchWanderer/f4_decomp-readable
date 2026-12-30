@@ -167,13 +167,13 @@ ConstructedObject* NiColorExtraDataController_ctor_BSFixedString(ConstructedObje
 
 // @f4 0x141c39f80
 namespace ns_NiColorExtraDataController_Update {
-struct Color4
+struct NiColorA
 {
     float r,g,b,a;
-    Color4(float red=0,float green=0,float blue=0,float alpha=0){r=red;g=green;b=blue;a=alpha;}
+    NiColorA(float red=0,float green=0,float blue=0,float alpha=0){r=red;g=green;b=blue;a=alpha;}
 };
 
-struct ColorInterpolator {
+struct NiInterpolator {
 virtual void slot0();
 virtual void slot1();
 virtual void slot2();
@@ -215,7 +215,7 @@ virtual void slot37();
 virtual void slot38();
 virtual void slot39();
 virtual void slot40();
-virtual bool Query(float,void*,Color4*);
+virtual bool Query(float,void*,NiColorA*);
 virtual void slot42();
 virtual void slot43();
 virtual void slot44();
@@ -234,28 +234,28 @@ virtual void slot56();
 virtual bool IsReady();
 };
 
-struct ColorController
+struct NiColorExtraDataController
 {
     char pad00[0x10];
-    uint16_t flags;
+    uint16_t m_uFlags;
     char pad12[0x1e];
     float time;
     char pad34[4];
     void* shape;
     char pad40[8];
-    ColorInterpolator* query;
+    NiInterpolator* query;
     char pad50[8];
     void* listener;
 
     void NiColorExtraDataController_Update(const float* delta);
-    bool IsForced() const { return ((flags >> 5) & 1) != 0; }
+    bool IsForced() const { return ((m_uFlags >> 5) & 1) != 0; }
 };
 
 extern float NiInterpController_INVALID_TIME;
-bool NiTimeController_DontDoUpdate(ColorController* updater, float delta);
-void NiColorExtraData_SetValue_NiColorA(void* listener, Color4 result);
+bool NiTimeController_DontDoUpdate(NiColorExtraDataController* updater, float delta);
+void NiColorExtraData_SetValue_NiColorA(void* listener, NiColorA result);
 
-void ColorController::NiColorExtraDataController_Update(const float* delta)
+void NiColorExtraDataController::NiColorExtraDataController_Update(const float* delta)
 {
     if (IsForced()) {
         time = NiInterpController_INVALID_TIME;
@@ -266,7 +266,7 @@ void ColorController::NiColorExtraDataController_Update(const float* delta)
     }
 
     if (query) {
-        Color4 result;
+        NiColorA result;
         if (query->Query( time, shape, &result) && listener)
             NiColorExtraData_SetValue_NiColorA(listener, result);
     }
@@ -276,8 +276,8 @@ void ColorController::NiColorExtraDataController_Update(const float* delta)
 // @f4 0x141c3a030
 namespace ns_NiColorExtraDataController_CreatePoseInterpolator {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);typedef __m128 Value;struct Retained{void* field0;void* field8;void* field10;float x,y,z,w;Value GetValue()const{return _mm_loadu_ps(&x); }};struct Interpolator_NiColorInterpolator_ctor_NiColorA{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;Interpolator_NiColorInterpolator_ctor_NiColorA(const Value&) throw();};
-struct Controller{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Retained* retained;Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController_CreatePoseInterpolator(unsigned short);};
-Interpolator_NiColorInterpolator_ctor_NiColorA* Controller::NiColorExtraDataController_CreatePoseInterpolator(unsigned short index){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Interpolator_NiColorInterpolator_ctor_NiColorA),0,false);if(memory)return new(memory)Interpolator_NiColorInterpolator_ctor_NiColorA(retained->GetValue());return 0;}
+struct NiColorExtraDataController{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Retained* retained;Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController_CreatePoseInterpolator(unsigned short);};
+Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController::NiColorExtraDataController_CreatePoseInterpolator(unsigned short index){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Interpolator_NiColorInterpolator_ctor_NiColorA),0,false);if(memory)return new(memory)Interpolator_NiColorInterpolator_ctor_NiColorA(retained->GetValue());return 0;}
 }   // namespace ns_NiColorExtraDataController_CreatePoseInterpolator
 
 // @f4 0x141c3a0a0
@@ -291,7 +291,7 @@ struct ColorControllerRTTI {
 extern ColorControllerRTTI NiColorInterpolator_ms_RTTI;  // NiColorInterpolator::ms_RTTI (the class the interpolator must derive from)
 
 // src: modding community (Gamebryo NiObject: GetRTTI is vtable slot 2)
-class ColorControllerObject {
+class NiInterpolator {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -308,7 +308,7 @@ struct ColorExtraDataView {
 };
 
 // src: RTTI (.?AVNiColorExtraDataController@@); fields from this function
-struct ColorExtraDataControllerView {
+struct NiColorExtraDataController {
     void* vtable;
     void* unk08;
     void* unk10;
@@ -316,15 +316,15 @@ struct ColorExtraDataControllerView {
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    ColorExtraDataView* extraData;  // 58
+    void* m_pkTarget;
+    void* m_spNext;
+    void* m_spInterpolator;
+    void* m_kExtraDataName;
+    ColorExtraDataView* m_spExtraData;  // 58
 };
 
 // src: modding community (Gamebryo NiIsKindOf, inlined)
-inline bool IsKindOf(const ColorControllerRTTI* rtti, ColorControllerObject* object)
+inline bool IsKindOf(const ColorControllerRTTI* rtti, NiInterpolator* object)
 {
     if (!object) {
         return false;
@@ -337,20 +337,20 @@ inline bool IsKindOf(const ColorControllerRTTI* rtti, ColorControllerObject* obj
     return false;
 }
 
-void NiColorInterpolator_SetPoseValue(ColorControllerObject* interpolator, NiColorA value);  // NiColorInterpolator::SetPoseValue (modding-community name)
+void NiColorInterpolator_SetPoseValue(NiInterpolator* interpolator, NiColorA value);  // NiColorInterpolator::SetPoseValue (modding-community name)
 
 // src: modding community (NiInterpController slot 59, overridden by NiColorExtraDataController) and RTTI. Gives the
 // interpolator (when it is a NiColorInterpolator) the extra data's current color as its pose value.
-void NiColorExtraDataController_SynchronizePoseInterpolator(ColorExtraDataControllerView* controller, ColorControllerObject* interpolator)
+void NiColorExtraDataController_SynchronizePoseInterpolator(NiColorExtraDataController* controller, NiInterpolator* interpolator)
 {
-    ColorControllerObject* color;
+    NiInterpolator* color;
     if (!interpolator) {
         color = 0;
     } else {
         bool kind = IsKindOf(&NiColorInterpolator_ms_RTTI, interpolator);
         color = kind ? interpolator : 0;
     }
-    NiColorInterpolator_SetPoseValue(color, controller->extraData->color);
+    NiColorInterpolator_SetPoseValue(color, controller->m_spExtraData->color);
 }
 }   // namespace ns_NiColorExtraDataController_SynchronizePoseInterpolator
 

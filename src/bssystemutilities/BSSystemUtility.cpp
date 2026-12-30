@@ -137,7 +137,7 @@ void BSGameDataSystemUtility_Destroy(Pool* pool) throw();
 Pool* BSCacheDriveSystemUtility_QInstance() throw();
 void BSCacheDriveSystemUtility_Destroy(Pool* pool) throw();
 
-class Owner
+class BSSystemUtility
 {
 public:
     virtual void v0();
@@ -165,19 +165,19 @@ public:
 
     uint8_t block[0x80];            // 0x08
     char pad88[0x98 - 0x88];
-    uint64_t v98;                   // 0x98
-    uint64_t va0;                   // 0xa0
+    uint64_t pEventNotificationCallback;                   // 0x98
+    uint64_t pFocusNotificationCallback;                   // 0xa0
     char padA8[0xb8 - 0xa8];
-    uint32_t vb8;                   // 0xb8
-    uint8_t vbc;                    // 0xbc
+    uint32_t eRegion;                   // 0xb8
+    uint8_t bLostFocus;                    // 0xbc
     char padBd[0xe0 - 0xbd];
-    uint32_t ve0;                   // 0xe0
-    uint8_t ve4;                    // 0xe4
+    uint32_t iRequireMinimumProcessor;                   // 0xe0
+    uint8_t UserEngaged;                    // 0xe4
 };
 
-void Owner::BSSystemUtility_Destroy()
+void BSSystemUtility::BSSystemUtility_Destroy()
 {
-    ve4 = 0;
+    UserEngaged = 0;
     BSSysInfoSystemUtility_Destroy(BSSysInfoSystemUtility_QInstance());
     BSDiscBootSystemUtility_QInstance()->Reset();
     BSSaveDataSystemUtility_QInstance()->Reset();
@@ -185,12 +185,12 @@ void Owner::BSSystemUtility_Destroy()
     BSGameDataSystemUtility_Destroy(BSGameDataSystemUtility_QInstance());
     BSCacheDriveSystemUtility_Destroy(BSCacheDriveSystemUtility_QInstance());
     memset(block, 0, sizeof(block));
-    vbc = 0;
-    vb8 = 0;
-    v98 = 0;
-    va0 = 0;
+    bLostFocus = 0;
+    eRegion = 0;
+    pEventNotificationCallback = 0;
+    pFocusNotificationCallback = 0;
     Clear();
-    ve0 = 0;
+    iRequireMinimumProcessor = 0;
     Finish(0);
 }
 }   // namespace ns_BSSystemUtility_Destroy
@@ -283,9 +283,9 @@ void BSSystemUtility_GetUserIcon(__int64 self)
 
 // @f4 0x14292c700
 namespace ns_BSSystemUtility_AuthenticateUser {
-struct Object;
+struct BSSystemUtility;
 
-struct Object
+struct BSSystemUtility
 {
     virtual void vf0();
     virtual void vf1();
@@ -313,7 +313,7 @@ struct Object
 };
 
 
-void BSSystemUtility_AuthenticateUser(Object* apArg1)
+void BSSystemUtility_AuthenticateUser(BSSystemUtility* apArg1)
 {
     apArg1->vf22();
 }
@@ -521,9 +521,9 @@ bool BSSystemUtility::GetAdditionalContentIsInstalled(unsigned int aDLCIndex) co
 
 // @f4 0x14292c780
 namespace ns_BSSystemUtility_GetAdditionalContentIsDownloaded {
-struct Object;
+struct BSSystemUtility;
 
-struct Object
+struct BSSystemUtility
 {
     virtual void vf0();
     virtual void vf1();
@@ -545,7 +545,7 @@ struct Object
 };
 
 
-void BSSystemUtility_GetAdditionalContentIsDownloaded(Object* apArg1)
+void BSSystemUtility_GetAdditionalContentIsDownloaded(BSSystemUtility* apArg1)
 {
     apArg1->vf16();
 }
@@ -553,9 +553,9 @@ void BSSystemUtility_GetAdditionalContentIsDownloaded(Object* apArg1)
 
 // @f4 0x14292c790
 namespace ns_BSSystemUtility_DeleteAdditionalContent {
-struct Object;
+struct BSSystemUtility;
 
-struct Object
+struct BSSystemUtility
 {
     virtual void vf0();
     virtual void vf1();
@@ -578,7 +578,7 @@ struct Object
 };
 
 
-void BSSystemUtility_DeleteAdditionalContent(Object* apArg1)
+void BSSystemUtility_DeleteAdditionalContent(BSSystemUtility* apArg1)
 {
     apArg1->vf17();
 }
@@ -586,9 +586,9 @@ void BSSystemUtility_DeleteAdditionalContent(Object* apArg1)
 
 // @f4 0x14292c7a0
 namespace ns_BSSystemUtility_GetAdditionalContentDataPrefix {
-struct Object;
+struct BSSystemUtility;
 
-struct Object
+struct BSSystemUtility
 {
     virtual void vf0();
     virtual void vf1();
@@ -612,7 +612,7 @@ struct Object
 };
 
 
-void BSSystemUtility_GetAdditionalContentDataPrefix(Object* apArg1)
+void BSSystemUtility_GetAdditionalContentDataPrefix(BSSystemUtility* apArg1)
 {
     apArg1->vf18();
 }
@@ -620,9 +620,9 @@ void BSSystemUtility_GetAdditionalContentDataPrefix(Object* apArg1)
 
 // @f4 0x14292c7b0
 namespace ns_BSSystemUtility_SetUserFromController {
-struct Object;
+struct BSSystemUtility;
 
-struct Object
+struct BSSystemUtility
 {
     virtual void vf0();
     virtual void vf1();
@@ -648,7 +648,7 @@ struct Object
 };
 
 
-void BSSystemUtility_SetUserFromController(Object* apArg1)
+void BSSystemUtility_SetUserFromController(BSSystemUtility* apArg1)
 {
     apArg1->vf20();
 }
@@ -656,9 +656,9 @@ void BSSystemUtility_SetUserFromController(Object* apArg1)
 
 // @f4 0x14292c7c0
 namespace ns_BSSystemUtility_ResumeDeferredSignOut {
-struct Object;
+struct BSSystemUtility;
 
-struct Object
+struct BSSystemUtility
 {
     virtual void vf0();
     virtual void vf1();
@@ -685,7 +685,7 @@ struct Object
 };
 
 
-void BSSystemUtility_ResumeDeferredSignOut(Object* apArg1)
+void BSSystemUtility_ResumeDeferredSignOut(BSSystemUtility* apArg1)
 {
     apArg1->vf21();
 }
@@ -712,7 +712,7 @@ void SetMode(ModeOwner* self, uint8_t mode)
 
 // @f4 0x14292c830
 namespace ns_BSSystemUtility_RequireMinimumProcessorResources {
-class Object {
+class BSSystemUtility {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -735,14 +735,14 @@ public:
     virtual void Unk18();
     virtual void SetActive(bool active);  // slot 19
     char pad08[0xd8];
-    int32_t users;  // E0
+    int32_t iRequireMinimumProcessor;  // E0
 };
 
 // Adds or removes a user and reports whether any are left (slot 19).
-void BSSystemUtility_RequireMinimumProcessorResources(Object* object, bool add)
+void BSSystemUtility_RequireMinimumProcessorResources(BSSystemUtility* object, bool add)
 {
-    object->users += add ? 1 : -1;
-    object->SetActive(object->users > 0);
+    object->iRequireMinimumProcessor += add ? 1 : -1;
+    object->SetActive(object->iRequireMinimumProcessor > 0);
 }
 }   // namespace ns_BSSystemUtility_RequireMinimumProcessorResources
 
@@ -771,11 +771,11 @@ uint64_t BSSystemUtility_ctor(uint64_t self)
 
 // @f4 0x14292c8f0
 namespace ns_BSSystemUtility_scalar_deleting_dtor {
-struct Object;
+struct BSSystemUtility;
 struct Object2;
 struct Object3;
 
-struct Object
+struct BSSystemUtility
 {
     void* m0; // +0x0
     uint8_t pad8[0xb8];
@@ -800,10 +800,10 @@ struct Object3
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSSystemUtility_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, BSSystemUtility*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-Object* BSSystemUtility_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BSSystemUtility* BSSystemUtility_scalar_deleting_dtor(BSSystemUtility* apArg1, int apArg2)
 {
     apArg1->m0 = BSSystemUtility_vftable;
     Object2* sub = (Object2*)&apArg1->mc0;

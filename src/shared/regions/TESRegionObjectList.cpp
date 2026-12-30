@@ -17,9 +17,9 @@ TESRegionObjectList::TESRegionObjectList(bool owns) : ownsObjects(owns), count(0
 
 // @f4 0x140295aa0
 namespace ns_TESRegionObjectList_dtor {
-struct Object;
+struct TESRegionObjectList;
 
-struct Object
+struct TESRegionObjectList
 {
 	void** pVtable;
 	Member8_Object k8;
@@ -29,7 +29,7 @@ extern void* TESRegionObjectList_vftable[];
 void TESRegionObjectList_Clear();
 void BSSimpleList_TESRegionObject_dtor(void*);
 
-void TESRegionObjectList_dtor(Object* apThis)
+void TESRegionObjectList_dtor(TESRegionObjectList* apThis)
 {
 	apThis->pVtable = TESRegionObjectList_vftable;
 	TESRegionObjectList_Clear();
@@ -64,14 +64,14 @@ struct ListNode {
     ListNode* next;
 };
 
-struct ListOwner {
+struct TESRegionObjectList {
     void* unk00;
     ListNode head;
     uint32_t unk18;
-    uint32_t count;
+    uint32_t iCount;
 };
 
-bool TESRegionObjectList_Add(ListOwner* owner, void* item)
+bool TESRegionObjectList_Add(TESRegionObjectList* owner, void* item)
 {
     if (!item)
         return false;
@@ -84,7 +84,7 @@ bool TESRegionObjectList_Add(ListOwner* owner, void* item)
         last->next = new ListNode(item);
     else
         last->item = item;
-    ++owner->count;
+    ++owner->iCount;
     return true;
 }
 }   // namespace ns_TESRegionObjectList_Add
@@ -266,7 +266,7 @@ bool EntryGroup::TESRegionObjectList_IsInListTOL(Entry* item, bool includeAll, b
 
 // @f4 0x140295f30
 namespace ns_TESRegionObjectList_FindByFormID {
-struct List;
+struct TESRegionObjectList;
 
 struct Form {
     uint8_t unk00[0x14];
@@ -279,7 +279,7 @@ struct Item {
     virtual Form* unk10() = 0;
 
     uint8_t unk08Bytes[0x38];
-    List* unk40;
+    TESRegionObjectList* unk40;
 };
 
 struct Object {
@@ -287,19 +287,19 @@ struct Object {
     Object* next;
 };
 
-struct List {
+struct TESRegionObjectList {
     void* unk00;
     Object head;
 };
 
-static inline Object* HeadFor(List* list)
+static inline Object* HeadFor(TESRegionObjectList* list)
 {
     if (list == 0)
         return 0;
     return &list->head;
 }
 
-void* TESRegionObjectList_FindByFormID(List* list, uint32_t id)
+void* TESRegionObjectList_FindByFormID(TESRegionObjectList* list, uint32_t id)
 {
     if (id == 0)
         return 0;
@@ -316,7 +316,7 @@ void* TESRegionObjectList_FindByFormID(List* list, uint32_t id)
                 return entry->item;
         }
 
-        List* context = entry->item->unk40;
+        TESRegionObjectList* context = entry->item->unk40;
         void* result = TESRegionObjectList_FindByFormID(context, id);
         if (result != 0)
             return result;
@@ -330,66 +330,66 @@ void* TESRegionObjectList_FindByFormID(List* list, uint32_t id)
 namespace ns_TESRegionObjectList_CheckForZeroRadius {
 class TESBoundObject : public TESForm {};
 
-struct RegionObjectList;
+struct TESRegionObjectList;
 
-struct RegionObject
+struct TESRegionObject
 {
     void* vtable;
-    TESForm* form;
-    float density;
-    uint8_t clustering;
-    uint8_t minimumSlope;
-    uint8_t maximumSlope;
-    uint8_t placementFlags;
-    uint16_t radiusRelativeToParent;
-    uint16_t radius;
-    float minimumHeight;
-    float maximumHeight;
-    float sink;
-    float sinkVariance;
-    float sizeVariance;
-    uint16_t angleVarianceX;
-    uint16_t angleVarianceY;
-    uint16_t angleVarianceZ;
-    uint32_t vertexColor;
-    RegionObjectList* children;
-    RegionObject* parent;
+    TESForm* pForm;
+    float Data_fDensity;
+    uint8_t Data_cCluster;
+    uint8_t Data_cMinSlopeDegrees;
+    uint8_t Data_cMaxSlopeDegrees;
+    uint8_t Data_cObjectFlags;
+    uint16_t Data_sParentRadius;
+    uint16_t Data_sGenerateNearRadius;
+    float Data_fMinimumZ;
+    float Data_fMaximumZ;
+    float Data_fSinkBase;
+    float Data_fSinkVariance;
+    float Data_fScaleVariance;
+    uint16_t Data_sXAngleVariance;
+    uint16_t Data_sYAngleVariance;
+    uint16_t Data_sZAngleVariance;
+    uint32_t Data_dVertexColor;
+    TESRegionObjectList* pChildren;
+    TESRegionObject* pParent;
 };
 
 struct RegionObjectNode
 {
-    RegionObject* object;
+    TESRegionObject* object;
     RegionObjectNode* next;
 };
 
-struct RegionObjectList
+struct TESRegionObjectList
 {
     void* vtable;
     RegionObjectNode head;
 };
 
-RegionObject* TESRegionObjectList_CheckForZeroRadius(const RegionObjectList* objects, const RegionObject* parent)
+TESRegionObject* TESRegionObjectList_CheckForZeroRadius(const TESRegionObjectList* objects, const TESRegionObject* parent)
 {
     const RegionObjectNode* node = objects ? &objects->head : 0;
     while (node)
     {
-        RegionObject* object = node->object;
+        TESRegionObject* object = node->object;
         if (!object)
             break;
 
-        if (object->form && dynamic_cast<TESBoundObject*>(object->form))
+        if (object->pForm && dynamic_cast<TESBoundObject*>(object->pForm))
         {
-            if (object->radius == 0 ||
-                (parent && parent->form && dynamic_cast<TESBoundObject*>(parent->form) &&
-                 object->radiusRelativeToParent == 0))
+            if (object->Data_sGenerateNearRadius == 0 ||
+                (parent && parent->pForm && dynamic_cast<TESBoundObject*>(parent->pForm) &&
+                 object->Data_sParentRadius == 0))
             {
                 return object;
             }
         }
 
-        if (object->children)
+        if (object->pChildren)
         {
-            RegionObject* match = TESRegionObjectList_CheckForZeroRadius(object->children, object);
+            TESRegionObject* match = TESRegionObjectList_CheckForZeroRadius(object->pChildren, object);
             if (match)
                 return match;
         }
@@ -567,16 +567,16 @@ extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* from,
                                const void* to, int flags);
 
 // Something the game keeps a TESForm pointer in; the function only ever reads the form.
-struct FormHolder
+struct TESRegionObject
 {
     void* unk0;
-    TESForm* form;
+    TESForm* pForm;
 };
 
 // True when the form this holder points at is a TESBoundObject.
-bool TESRegionObject_IsFormBoundObject(FormHolder* a_self)
+bool TESRegionObject_IsFormBoundObject(TESRegionObject* a_self)
 {
-    TESForm* form = a_self->form;
+    TESForm* form = a_self->pForm;
     bool found = false;
     if (form) {
         found = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor,
@@ -598,16 +598,16 @@ extern "C" void* RTDynamicCast(void* source, long vfdelta, const void* from,
                                const void* to, int flags);
 
 // Something the game keeps a TESForm pointer in; the function only ever reads the form.
-struct FormHolder
+struct TESRegionObject
 {
     void* unk0;
-    TESForm* form;
+    TESForm* pForm;
 };
 
 // True when the form this holder points at is a TESLandTexture.
-bool TESRegionObject_IsFormLandTexture(FormHolder* a_self)
+bool TESRegionObject_IsFormLandTexture(TESRegionObject* a_self)
 {
-    TESForm* form = a_self->form;
+    TESForm* form = a_self->pForm;
     bool found = false;
     if (form) {
         found = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor,

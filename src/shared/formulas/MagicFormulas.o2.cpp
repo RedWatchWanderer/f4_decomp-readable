@@ -170,7 +170,7 @@ extern float fMagicCasterPCSkillCostMult_uValue_str;
 extern float fMagicSkillCostScale_uValue_str;
 extern float fMagicPCSkillCostScale_uValue_str;
 
-struct Node
+struct ActorValueOwner
 {
     virtual void unk00();
     virtual void unk08();
@@ -185,7 +185,7 @@ struct Node
     virtual bool unk50();
 };
 
-float MagicFormulas_AdjustMagicSpellCost(Node* node, float value, int count)
+float MagicFormulas_AdjustMagicSpellCost(ActorValueOwner* node, float value, int count)
 {
     int clamped = count > 0 ? count : 0;
     float scaledCount = (float)clamped;
@@ -391,13 +391,13 @@ extern const float fMagicDualCastingCostMult_uValue_str;  // scale (1.5)
 extern const float fMagicDualCastingCostBase_uValue_str;  // offset (0.0)
 
 // Linear curve using the shared scale and offset constants.
-struct LinearCurve
+struct ActorValueOwner
 {
     float MagicFormulas_CalcDualCastCost(float input) const;
 };
 
 // Evaluates the curve at the input.
-float LinearCurve::MagicFormulas_CalcDualCastCost(float input) const
+float ActorValueOwner::MagicFormulas_CalcDualCastCost(float input) const
 {
     return fMagicDualCastingCostMult_uValue_str * input + fMagicDualCastingCostBase_uValue_str;
 }

@@ -369,15 +369,15 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
 
-struct Element {
+struct KeyCenter2 {
     char bytes[0x10];
 };
 
 // src: PC_PDB_2019 0x141797780 (hkDeallocateStack<KeyCenter2>)
 // Frees a stack (LIFO) allocation of n elements: pops it when it is the top block, otherwise the slow path.
-void hkDeallocateStack_KeyCenter2(Element* ptr, int n)
+void hkDeallocateStack_KeyCenter2(KeyCenter2* ptr, int n)
 {
-    int numBytes = (n * (int)sizeof(Element) + 127) & ~127;
+    int numBytes = (n * (int)sizeof(KeyCenter2) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_KeyCenter2
@@ -470,15 +470,15 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
 
-struct Element {
+struct hkAabb16 {
     char bytes[0x10];
 };
 
 // src: PC_PDB_2019 0x1417978d0 (hkDeallocateStack<hkAabb16>)
 // Frees a stack (LIFO) allocation of n elements: pops it when it is the top block, otherwise the slow path.
-void hkDeallocateStack_hkAabb16(Element* ptr, int n)
+void hkDeallocateStack_hkAabb16(hkAabb16* ptr, int n)
 {
-    int numBytes = (n * (int)sizeof(Element) + 127) & ~127;
+    int numBytes = (n * (int)sizeof(hkAabb16) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hkAabb16

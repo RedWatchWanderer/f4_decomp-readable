@@ -351,9 +351,9 @@ void WaitExecState::BGSProcedureWaitExecState_SaveGame(SaveBuffer* buffer)
 
 // @f4 0x1407142e0
 namespace ns_BGSProcedureWaitExecState_LoadGame {
-struct Object;
+struct BGSProcedureWaitExecState;
 
-struct Object
+struct BGSProcedureWaitExecState
 {
 	char pad00[0x8];
 	Member8_Object k8;
@@ -361,7 +361,7 @@ struct Object
 
 void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
 
-void BGSProcedureWaitExecState_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+void BGSProcedureWaitExecState_LoadGame(BGSProcedureWaitExecState* apThis, unsigned __int64 auiArg1)
 {
 	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 4, 4);
 }
@@ -794,11 +794,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -807,7 +807,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -834,16 +834,16 @@ struct SpinLock { uint32_t owner; uint32_t depth; };
 struct ConditionList { void* head; uint32_t count; };
 ConditionList* BSTArrayHeapAllocator_ctor(ConditionList* conditions);
 SpinLock* BSTArrayBase_ctor(SpinLock* lock);
-struct ProcedureConditions
+struct ParameterArray
 {
-    ConditionList list;
+    ConditionList ParametersA;
     SpinLock lock;
-    bool active;
-    ProcedureConditions()
+    bool bPointerMode;
+    ParameterArray()
     {
-        BSTArrayHeapAllocator_ctor(&list);
+        BSTArrayHeapAllocator_ctor(&ParametersA);
         BSTArrayBase_ctor(&lock);
-        active = false;
+        bPointerMode = false;
     }
 };
 class BGSPackageFlagOverrides;
@@ -854,7 +854,7 @@ public:
     BGSProcedureBase() : elapsed(0), target(0) {}
 
 private:
-    ProcedureConditions conditions;
+    ParameterArray conditions;
     uint32_t elapsed;
     BGSPackageFlagOverrides* target;
 };

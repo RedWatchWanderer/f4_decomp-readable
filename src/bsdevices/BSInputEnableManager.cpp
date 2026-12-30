@@ -161,14 +161,14 @@ extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void BSTEventSource_OtherEventEnabledEvent_UnregisterSink(void* member, void* arg);
 
-struct Target {
+struct BSInputEnableManager {
 	char pad[0x60];
 	char member[1];
 
 	void BSInputEnableManager_UnregisterForOtherEventEnabled(void* arg);
 };
 
-void Target::BSInputEnableManager_UnregisterForOtherEventEnabled(void* arg)
+void BSInputEnableManager::BSInputEnableManager_UnregisterForOtherEventEnabled(void* arg)
 {
 	uint32_t saved = etMemContextS;
 	etMemContextS = 0x56;
@@ -189,20 +189,20 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-struct Part
+struct BSSpinLock
 {
     void BSTEventSource_InputEnableLayerDestroyedEvent_RegisterSink(void* a) throw();
 };
 
-struct Owner
+struct BSInputEnableManager
 {
     char pad00[0xb8];
-    Part part;            // 0xb8
+    BSSpinLock part;            // 0xb8
 
     void BSInputEnableManager_RegisterForLayerDestroyed(void* a);
 };
 
-void Owner::BSInputEnableManager_RegisterForLayerDestroyed(void* a)
+void BSInputEnableManager::BSInputEnableManager_RegisterForLayerDestroyed(void* a)
 {
     ScopedMemoryContext scope(0x56);
     part.BSTEventSource_InputEnableLayerDestroyedEvent_RegisterSink(a);
@@ -262,26 +262,26 @@ struct LockedEntry
     uint32_t lockCount;
 };
 
-struct ContainerWithLock
+struct BSInputEnableManager
 {
     uint8_t unk000[0x128];
     BSSpinLock lock;
     uint8_t unk130[0x18];
-    LockedEntry** entries;
+    LockedEntry** kLayerWrappers_pBuffer;
     uint8_t unk150[0x08];
-    uint32_t entryCount;
+    uint32_t kLayerWrappers_iSize;
 };
 
-bool BSInputEnableManager_IsLayerInUse(ContainerWithLock* container, uint32_t index)
+bool BSInputEnableManager_IsLayerInUse(BSInputEnableManager* container, uint32_t index)
 {
     BSSpinLock* lock = &container->lock;
     bool result = false;
 
     BSSpinLock_Lock(lock, 0);
 
-    if (index < container->entryCount)
+    if (index < container->kLayerWrappers_iSize)
     {
-        LockedEntry* entry = container->entries[index];
+        LockedEntry* entry = container->kLayerWrappers_pBuffer[index];
         result = entry->lockCount > 1;
     }
 
@@ -391,24 +391,24 @@ struct Handle
     Object* object;
 };
 
-struct Manager;
+struct BSInputEnableManager;
 
 // Search state handed to the lookup.
 struct Request
 {
     const uint32_t* key;
-    Manager* manager;
+    BSInputEnableManager* manager;
     Handle* result;
 };
 
-void BSInputEnableManager_NotifyLayerChanged_lambda_614d467d(Manager* manager, Request* request, void* arg) throw();
+void BSInputEnableManager_NotifyLayerChanged_lambda_614d467d(BSInputEnableManager* manager, Request* request, void* arg) throw();
 
-struct Manager
+struct BSInputEnableManager
 {
     bool BSInputEnableManager_GetLayerFromIDAlways(uint32_t key, Handle* result);
 };
 
-bool Manager::BSInputEnableManager_GetLayerFromIDAlways(uint32_t key, Handle* result)
+bool BSInputEnableManager::BSInputEnableManager_GetLayerFromIDAlways(uint32_t key, Handle* result)
 {
     ScopedMemoryContext scope(0x56);
     if (Object* old = result->object)
@@ -426,14 +426,14 @@ bool Manager::BSInputEnableManager_GetLayerFromIDAlways(uint32_t key, Handle* re
 namespace ns_BSInputEnableManager_UserEventEnabled {
 void BSSpinLock_Lock(BSSpinLock* lock, int unk);
 
-struct FlagOwner
+struct BSInputEnableManager
 {
     uint8_t unk000[0x110];
     BSSpinLock lock;
     uint8_t unk118[0x120 - 0x118 - 0x8 + 0x8];
 };
 
-bool BSInputEnableManager_UserEventEnabled(FlagOwner* owner, uint32_t flags)
+bool BSInputEnableManager_UserEventEnabled(BSInputEnableManager* owner, uint32_t flags)
 {
     BSSpinLock* lock = &owner->lock;
     BSSpinLock_Lock(lock, 0);
@@ -467,25 +467,25 @@ bool BSInputEnableManager_UserEventEnabled(FlagOwner* owner, uint32_t flags)
 
 // @f4 0x141b20d70
 namespace ns_BSInputEnableManager_OtherEventEnabled {
-struct BSInputEnableManager_OtherEventEnabled_Object {
+struct BSInputEnableManager {
     char unknown0[0x110];
     BSSpinLock lock;
-    uint32_t unknown118;
-    uint32_t allMask;
-    uint32_t unknown120;
-    uint32_t anyMask;
+    uint32_t uiCachedInputUserEventsFlags;
+    uint32_t uiCachedOtherInputEventsFlags;
+    uint32_t uiForceEnableInputUserEventsFlags;
+    uint32_t uiForceOtherInputEventsFlags;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spins);
 
 // Tests the flags against the object's masks while holding its lock: true when any is set in the any-mask or all are set in the all-mask.
-bool BSInputEnableManager_OtherEventEnabled(BSInputEnableManager_OtherEventEnabled_Object* object, uint32_t flags)
+bool BSInputEnableManager_OtherEventEnabled(BSInputEnableManager* object, uint32_t flags)
 {
     BSSpinLock* lock = &object->lock;
     BSSpinLock_Lock(lock, 0);
-    bool result = (object->anyMask & flags) != 0;
+    bool result = (object->uiForceOtherInputEventsFlags & flags) != 0;
     if (!result) {
-        result = (object->allMask & flags) == flags;
+        result = (object->uiCachedOtherInputEventsFlags & flags) == flags;
     }
     if (lock) {
         uint32_t count = lock->lockCount;
@@ -530,23 +530,23 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Object
+struct BSInputEnableManager
 {
     void BSInputEnableManager_ForceUserEventEnabled(uint32_t mask, bool set) throw();
 
     char pad00[0x110];
     BSSpinLock lock;            // 0x110
     char pad118[8];
-    uint32_t flags;             // 0x120
+    uint32_t uiForceEnableInputUserEventsFlags;             // 0x120
 };
 
-void Object::BSInputEnableManager_ForceUserEventEnabled(uint32_t mask, bool set) throw()
+void BSInputEnableManager::BSInputEnableManager_ForceUserEventEnabled(uint32_t mask, bool set) throw()
 {
     BSAutoLock guard(&lock);
     if (set)
-        flags |= mask;
+        uiForceEnableInputUserEventsFlags |= mask;
     else
-        flags &= ~mask;
+        uiForceEnableInputUserEventsFlags &= ~mask;
 }
 }   // namespace ns_BSInputEnableManager_ForceUserEventEnabled
 
@@ -564,19 +564,19 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct BSInputEnableManager {
     uint8_t unk00[0x110];
     BSSpinLock lock;
     uint8_t unk118[0xc];
-    uint32_t flags124;
+    uint32_t uiForceOtherInputEventsFlags;
 };
 
-void BSInputEnableManager_ForceOtherEventEnabled(Obj* self, uint32_t mask, bool set) {
+void BSInputEnableManager_ForceOtherEventEnabled(BSInputEnableManager* self, uint32_t mask, bool set) {
     LockGuard guard(&self->lock);
     if (set) {
-        self->flags124 |= mask;
+        self->uiForceOtherInputEventsFlags |= mask;
     } else {
-        self->flags124 &= ~mask;
+        self->uiForceOtherInputEventsFlags &= ~mask;
     }
 }
 }   // namespace ns_BSInputEnableManager_ForceOtherEventEnabled
@@ -595,14 +595,14 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct BSInputEnableManager {
     uint8_t unk00[0x110];
     BSSpinLock lock;
     uint8_t unk118[0x8];
     uint64_t val120;
 };
 
-void BSInputEnableManager_ClearForcedState(Obj* self) {
+void BSInputEnableManager_ClearForcedState(BSInputEnableManager* self) {
     LockGuard guard(&self->lock);
     self->val120 = 0;
 }
@@ -637,7 +637,7 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-class Object
+class BSInputEnableManager
 {
 public:
     void BSInputEnableManager_StartSaveLoad() throw();
@@ -645,13 +645,13 @@ public:
     char pad00[0x128];
     BSSpinLock lock;                // 0x128
     char pad130[0x178 - 0x130];
-    bool flag;                      // 0x178
+    bool IsCurrentlyInSaveLoad;                      // 0x178
 };
 
-void Object::BSInputEnableManager_StartSaveLoad() throw()
+void BSInputEnableManager::BSInputEnableManager_StartSaveLoad() throw()
 {
     BSAutoLock guard(&lock);
-    flag = true;
+    IsCurrentlyInSaveLoad = true;
 }
 }   // namespace ns_BSInputEnableManager_StartSaveLoad
 
@@ -669,16 +669,16 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj {
+struct BSInputEnableManager {
     uint8_t unk00[0x128];
     BSSpinLock lock;
     uint8_t unk130[0x48];
-    uint8_t flag178;
+    uint8_t IsCurrentlyInSaveLoad;
 };
 
-void BSInputEnableManager_EndSaveLoad(Obj* self) {
+void BSInputEnableManager_EndSaveLoad(BSInputEnableManager* self) {
     LockGuard guard(&self->lock);
-    self->flag178 = 0;
+    self->IsCurrentlyInSaveLoad = 0;
 }
 }   // namespace ns_BSInputEnableManager_EndSaveLoad
 
@@ -781,7 +781,7 @@ struct FlagTable
     uint32_t count;
 };
 
-struct FlagOwner
+struct BSInputEnableManager
 {
     FlagTable& GetFlags()
     {
@@ -790,7 +790,7 @@ struct FlagOwner
     }
 };
 
-bool BSInputEnableManager_UserEventEnabled_2(FlagOwner* owner, uint32_t index, uint32_t mask)
+bool BSInputEnableManager_UserEventEnabled_2(BSInputEnableManager* owner, uint32_t index, uint32_t mask)
 {
     bool hasFlags = false;
     QueueGuard guard;
@@ -887,23 +887,23 @@ struct Entry
     uint32_t flags;
 };
 
-struct Table
+struct BSInputEnableManager
 {
     char pad00[0x128];
     BSSpinLock lock;            // 0x128
     Entry* entries;   // 0x130
-    uint32_t capacity;          // 0x138
+    uint32_t kLayers_iAllocSize;          // 0x138
     uint32_t pad13c;
-    uint32_t count;             // 0x140
+    uint32_t kLayers_iSize;             // 0x140
 
     bool BSInputEnableManager_OtherEventEnabled_2(uint32_t index, uint32_t mask);
 };
 
-bool Table::BSInputEnableManager_OtherEventEnabled_2(uint32_t index, uint32_t mask)
+bool BSInputEnableManager::BSInputEnableManager_OtherEventEnabled_2(uint32_t index, uint32_t mask)
 {
     bool result = false;
     BSAutoLock guard(&lock);
-    if (index < count)
+    if (index < kLayers_iSize)
         result = (entries[index].flags & mask) == mask;
     return result;
 }
@@ -931,15 +931,15 @@ namespace ns_BSInputEnableManager_ResetLayer {
 
 extern __declspec(thread) int32_t etMemContextS;
 
-struct WalkTarget;
+struct BSInputEnableManager;
 
 struct WalkFunctor
 {
 	uint32_t* value;               // 00
-	WalkTarget* target;  // 08
+	BSInputEnableManager* target;  // 08
 };
 
-struct WalkTarget
+struct BSInputEnableManager
 {
 	void BSInputEnableManager_NotifyLayerChanged_lambda_43246aca(WalkFunctor* a_functor, uint32_t a_flags);
 	void BSInputEnableManager_ResetLayer(uint32_t a_value);
@@ -947,7 +947,7 @@ struct WalkTarget
 	uint64_t unk00;  // 00
 };
 
-void WalkTarget::BSInputEnableManager_ResetLayer(uint32_t a_value)
+void BSInputEnableManager::BSInputEnableManager_ResetLayer(uint32_t a_value)
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 86;
@@ -965,32 +965,32 @@ extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" char str_empty[];
 extern "C" uint8_t atexit_BSFixedString_QEmptyString_empty;
 
-struct String {
-    void* unk00;
+struct BSFixedString {
+    void* pData;
 };
 
-extern "C" String BSFixedString_QEmptyString_empty;
+extern "C" BSFixedString BSFixedString_QEmptyString_empty;
 
-extern "C" void BSFixedString_ctor_char(String* self, const char* text);
+extern "C" void BSFixedString_ctor_char(BSFixedString* self, const char* text);
 extern "C" void atexit_atonexit(void* arg);
-extern "C" void BSFixedString_operator_assign(String* dest, String* src);
+extern "C" void BSFixedString_operator_assign(BSFixedString* dest, BSFixedString* src);
 
-struct Container {
+struct BSInputEnableManager {
     uint8_t unk000[0x128];
     BSSpinLock lock;
     uint8_t unk130[0x30];
-    String* entries;
+    BSFixedString* kDebugNames_pBuffer;
     uint8_t unk168[0x08];
-    uint32_t entryCount;
+    uint32_t kDebugNames_iSize;
 };
 
-void BSInputEnableManager_GetLayerDebugName(Container* container, uint32_t index, String* str)
+void BSInputEnableManager_GetLayerDebugName(BSInputEnableManager* container, uint32_t index, BSFixedString* str)
 {
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
         uint32_t newGuard = guard | 1;
         const char* text = str_empty;
-        String* staticStr = &BSFixedString_QEmptyString_empty;
+        BSFixedString* staticStr = &BSFixedString_QEmptyString_empty;
         BSFixedString_QEmptyString_local_static_guard = newGuard;
         BSFixedString_ctor_char(staticStr, text);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
@@ -1001,8 +1001,8 @@ void BSInputEnableManager_GetLayerDebugName(Container* container, uint32_t index
     BSSpinLock* lock = &container->lock;
     lock->Lock();
 
-    if (index < container->entryCount)
-        BSFixedString_operator_assign(str, &container->entries[index]);
+    if (index < container->kDebugNames_iSize)
+        BSFixedString_operator_assign(str, &container->kDebugNames_pBuffer[index]);
 
     if (lock != 0)
         lock->Unlock();
@@ -1158,7 +1158,7 @@ struct MaskEntry
 	uint32_t count;  // 04
 };
 
-struct MaskSet
+struct BSInputEnableManager
 {
 	void BSInputEnableManager_UpdateCachedResults();
 
@@ -1185,35 +1185,35 @@ struct MaskSet
 	uint64_t unk0A0;  // 0A0
 	uint64_t unk0A8;  // 0A8
 	uint64_t unk0B0;  // 0B0
-	uint64_t unk0B8;  // 0B8
-	uint64_t unk0C0;  // 0C0
+	uint64_t mLock;  // 0B8
+	uint64_t pSinksA_pBuffer;  // 0C0
 	uint64_t unk0C8;  // 0C8
 	uint64_t unk0D0;  // 0D0
-	uint64_t unk0D8;  // 0D8
+	uint64_t pPendingRegistersA_pBuffer;  // 0D8
 	uint64_t unk0E0;  // 0E0
 	uint64_t unk0E8;  // 0E8
-	uint64_t unk0F0;  // 0F0
+	uint64_t pPendingUnregistersA_pBuffer;  // 0F0
 	uint64_t unk0F8;  // 0F8
 	uint64_t unk100;  // 100
 	uint64_t unk108;  // 108
-	uint64_t unk110;  // 110
+	uint64_t kCacheLock;  // 110
 	MaskPair combined;      // 118
 	uint64_t unk120;        // 120
-	uint64_t unk128;        // 128
-	MaskPair* masks;        // 130
+	uint64_t kLayerLock;        // 128
+	MaskPair* kLayers_pBuffer;        // 130
 	uint64_t unk138;        // 138
-	uint32_t entryCount;    // 140
+	uint32_t kLayers_iSize;    // 140
 	uint32_t unk144;        // 144
 	MaskEntry** entries;    // 148
 };
 
-void MaskSet::BSInputEnableManager_UpdateCachedResults()
+void BSInputEnableManager::BSInputEnableManager_UpdateCachedResults()
 {
 	combined.low = 0xFFFFFFFF;
 	combined.high = 0xFFFFFFFF;
-	for (uint32_t i = 0; i < entryCount; ++i) {
+	for (uint32_t i = 0; i < kLayers_iSize; ++i) {
 		if (entries[i]->count > 1) {
-			combined &= masks[i];
+			combined &= kLayers_pBuffer[i];
 		}
 	}
 }
@@ -1313,17 +1313,17 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 void BSInputEnableManager_LayerFreed(void* table, unsigned int id);
 
-struct Entry {
-    unsigned int id;          // 00
+struct BSInputEnableLayer {
+    unsigned int uiLayerID;          // 00
     volatile long refCount;   // 04
 };
 
 // src: reasoned; drops a reference and tells the global table (BSInputEnableManager_LayerFreed) when only its own reference remains. Name unknown.
-long BSInputEnableLayer_DecRef(Entry* entry)
+long BSInputEnableLayer_DecRef(BSInputEnableLayer* entry)
 {
     long count = _InterlockedDecrement(&entry->refCount);
     if (count == 1) {
-        BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, entry->id);
+        BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, entry->uiLayerID);
     }
     return count;
 }
@@ -1844,7 +1844,7 @@ bool IsInArray(BSTEventSinkUserEventEnabledEventPtrArray& array, BSTEventSinkUse
 
 // @f4 0x141b23190
 namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_43246aca {
-struct SpinLock {
+struct BSSpinLock {
     volatile uint32_t owningThread;
     volatile long lockCount;
 };
@@ -1865,11 +1865,11 @@ struct BSInputEnableManager {
     uint8_t pad00[0x08];
     uint8_t userSource[0x58];
     uint8_t otherSource[0xb0];
-    SpinLock cacheLock;
+    BSSpinLock cacheLock;
     uint32_t cachedUser;
     uint32_t cachedOther;
     uint8_t pad120[0x08];
-    SpinLock layerLock;
+    BSSpinLock layerLock;
     LayerEntry* layers;
     uint8_t pad138[0x08];
     uint32_t layerCount;
@@ -1881,15 +1881,15 @@ struct LayerCtx {
 };
 
 extern "C" {
-void BSSpinLock_Lock(SpinLock* lock, const char* name);
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSInputEnableManager_UpdateCachedResults(BSInputEnableManager* mgr);
 void BSTEventSource_UserEventEnabledEvent_Notify(void* source, const EventData& ev);
 void BSTEventSource_OtherEventEnabledEvent_Notify(void* source, const EventData& ev);
 }
 
 struct SpinLockGuard {
-    SpinLock* lock;
-    __forceinline SpinLockGuard(SpinLock& lk) : lock(&lk) {
+    BSSpinLock* lock;
+    __forceinline SpinLockGuard(BSSpinLock& lk) : lock(&lk) {
         BSSpinLock_Lock(lock, nullptr);
     }
     __forceinline ~SpinLockGuard() {
@@ -1945,7 +1945,7 @@ void ResetInputLayerFlags(BSInputEnableManager* self, const LayerCtx* ctx, uint3
 
 // @f4 0x141b232e0
 namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_449cd4b7 {
-struct SpinLock {
+struct BSSpinLock {
     volatile uint32_t owningThread;
     volatile long lockCount;
 };
@@ -1966,11 +1966,11 @@ struct BSInputEnableManager {
     uint8_t pad00[0x08];
     uint8_t userSource[0x58];
     uint8_t otherSource[0xb0];
-    SpinLock cacheLock;
+    BSSpinLock cacheLock;
     uint32_t cachedUser;
     uint32_t cachedOther;
     uint8_t pad120[0x08];
-    SpinLock layerLock;
+    BSSpinLock layerLock;
     LayerEntry* layers;
     uint8_t pad138[0x08];
     uint32_t layerCount;
@@ -1984,15 +1984,15 @@ struct LayerCtx {
 };
 
 extern "C" {
-void BSSpinLock_Lock(SpinLock* lock, const char* name);
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSInputEnableManager_UpdateCachedResults(BSInputEnableManager* mgr);
 void BSTEventSource_UserEventEnabledEvent_Notify(void* source, const EventData& ev);
 void BSTEventSource_OtherEventEnabledEvent_Notify(void* source, const EventData& ev);
 }
 
 struct SpinLockGuard {
-    SpinLock* lock;
-    __forceinline SpinLockGuard(SpinLock& lk) : lock(&lk) {
+    BSSpinLock* lock;
+    __forceinline SpinLockGuard(BSSpinLock& lk) : lock(&lk) {
         BSSpinLock_Lock(lock, nullptr);
     }
     __forceinline ~SpinLockGuard() {
@@ -2054,7 +2054,7 @@ void UpdateInputLayerUserFlags(BSInputEnableManager* self, const LayerCtx* ctx, 
 
 // @f4 0x141b236e0
 namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_b89fe127 {
-struct SpinLock {
+struct BSSpinLock {
     volatile uint32_t owningThread;
     volatile long lockCount;
 };
@@ -2075,11 +2075,11 @@ struct BSInputEnableManager {
     uint8_t pad00[0x08];
     uint8_t userSource[0x58];
     uint8_t otherSource[0xb0];
-    SpinLock cacheLock;
+    BSSpinLock cacheLock;
     uint32_t cachedUser;
     uint32_t cachedOther;
     uint8_t pad120[0x08];
-    SpinLock layerLock;
+    BSSpinLock layerLock;
     LayerEntry* layers;
     uint8_t pad138[0x08];
     uint32_t layerCount;
@@ -2093,15 +2093,15 @@ struct LayerCtx {
 };
 
 extern "C" {
-void BSSpinLock_Lock(SpinLock* lock, const char* name);
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSInputEnableManager_UpdateCachedResults(BSInputEnableManager* mgr);
 void BSTEventSource_UserEventEnabledEvent_Notify(void* source, const EventData& ev);
 void BSTEventSource_OtherEventEnabledEvent_Notify(void* source, const EventData& ev);
 }
 
 struct SpinLockGuard {
-    SpinLock* lock;
-    __forceinline SpinLockGuard(SpinLock& lk) : lock(&lk) {
+    BSSpinLock* lock;
+    __forceinline SpinLockGuard(BSSpinLock& lk) : lock(&lk) {
         BSSpinLock_Lock(lock, nullptr);
     }
     __forceinline ~SpinLockGuard() {
@@ -2421,20 +2421,20 @@ extern "C" BSFixedString* BSInputEnableManager_ActiveDisableLayerInfo_ctor(BSFix
 namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_ctor_uint {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct Cls {
-    uint32_t unk00;
+struct ActiveDisableLayerInfo {
+    uint32_t uiLayerID;
     uint32_t pad04;
-    void* unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+    void* sDebugName;
+    uint32_t uiUserEventFlags;
+    uint32_t uiOtherEventFlags;
 };
 
-extern "C" Cls* BSInputEnableManager_ActiveDisableLayerInfo_ctor_uint(Cls* self, uint32_t value, const void* other, uint32_t auiUserEventDisables, uint32_t auiOtherEventDisables)
+extern "C" ActiveDisableLayerInfo* BSInputEnableManager_ActiveDisableLayerInfo_ctor_uint(ActiveDisableLayerInfo* self, uint32_t value, const void* other, uint32_t auiUserEventDisables, uint32_t auiOtherEventDisables)
 {
-    self->unk00 = value;
-    BSFixedString_ctor_2(&self->unk08, other);
-    self->unk10 = auiUserEventDisables;
-    self->unk14 = auiOtherEventDisables;
+    self->uiLayerID = value;
+    BSFixedString_ctor_2(&self->sDebugName, other);
+    self->uiUserEventFlags = auiUserEventDisables;
+    self->uiOtherEventFlags = auiOtherEventDisables;
     return self;
 }
 }   // namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_ctor_uint
@@ -2583,22 +2583,22 @@ struct Cls {
     uint32_t count;
 };
 
-struct Node {
-    uint32_t unk00;
+struct ActiveDisableLayerInfo {
+    uint32_t uiLayerID;
     uint8_t unk04[0x4];
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint64_t sDebugName;
+    uint32_t uiUserEventFlags;
+    uint32_t uiOtherEventFlags;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_BSInputEnableManager(Cls* self, Node* src)
+extern "C" uint32_t BSTObjectArena_Add_BSInputEnableManager(Cls* self, ActiveDisableLayerInfo* src)
 {
-    Node* node = static_cast<Node*>(BSTObjectArena_Reserve_BSInputEnableManager(self));
+    ActiveDisableLayerInfo* node = static_cast<ActiveDisableLayerInfo*>(BSTObjectArena_Reserve_BSInputEnableManager(self));
     if (node != nullptr) {
-        node->unk00 = src->unk00;
-        BSFixedString_ctor_2(&node->unk08, &src->unk08);
-        node->unk10 = src->unk10;
-        node->unk14 = src->unk14;
+        node->uiLayerID = src->uiLayerID;
+        BSFixedString_ctor_2(&node->sDebugName, &src->sDebugName);
+        node->uiUserEventFlags = src->uiUserEventFlags;
+        node->uiOtherEventFlags = src->uiOtherEventFlags;
     }
     return self->count - 1;
 }

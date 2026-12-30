@@ -727,27 +727,27 @@ void ClearArrayElements16(void* storage, uint32_t first, uint32_t count)
 
 // @f4 0x1400d9200
 namespace ns_BSTArray_ConstructDefaultItems_SubGraphData {
-struct Entry
+struct SubGraphData
 {
-    void* primaryData;
+    void* Identifier;
     uint32_t primaryFlags;
     uint32_t primarySize;
-    void* primaryAllocation;
+    void* ActorKeywordA_ExtendedBuffer_Core_Buffer;
     void* secondaryData;
     uint32_t secondaryFlags;
     uint32_t secondarySize;
-    void* secondaryAllocation;
+    void* TargetKeywordA_ExtendedBuffer_Core_Buffer;
     void* tertiaryData;
     uint32_t tertiaryFlags;
     uint32_t tertiarySize;
-    void* tertiaryAllocation;
+    void* AnimationPathA_ExtendedBuffer_Core_Buffer;
     void* tertiaryInlineStorage;
-    uint32_t state;
+    uint32_t eRole;
     uint32_t entryFlags;
-    void* handleStorage;
+    void* GraphName;
     void* owner;
-    uint16_t index;
-    bool active;
+    uint16_t OwnedRaceIndex;
+    bool bFirst;
 };
 
 struct EntryArray
@@ -756,17 +756,17 @@ struct EntryArray
     uint32_t size;
     union
     {
-        Entry* heapEntries;
-        Entry inlineEntries[1];
+        SubGraphData* heapEntries;
+        SubGraphData inlineEntries[1];
     };
 };
 
-Entry* SubGraphData_ctor_BGSAnimationSubGraphDataSingleton(Entry* entry);
+SubGraphData* SubGraphData_ctor_BGSAnimationSubGraphDataSingleton(SubGraphData* entry);
 
 void BSTArray_ConstructDefaultItems_SubGraphData(EntryArray* array, uint32_t start, uint32_t count)
 {
-    Entry* entries = array->storageFlags & 0x80000000u ? array->inlineEntries : array->heapEntries;
-    Entry* entry = entries + start;
+    SubGraphData* entries = array->storageFlags & 0x80000000u ? array->inlineEntries : array->heapEntries;
+    SubGraphData* entry = entries + start;
     if (count == 0)
         return;
 
@@ -990,9 +990,9 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSActionData(void*, void* block)
 
 // @f4 0x1400d94b0
 namespace ns_BGSLoadGameSubBuffer_DeleteBuffer {
-struct Object
+struct BGSLoadGameSubBuffer
 {
-    void* link;
+    void* Buffer;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1001,13 +1001,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
 void MemoryManager_Deallocate(unsigned char* manager, void* link, void* context);
 
-void BGSLoadGameSubBuffer_DeleteBuffer(Object* object)
+void BGSLoadGameSubBuffer_DeleteBuffer(BGSLoadGameSubBuffer* object)
 {
-    void* link = object->link;
+    void* link = object->Buffer;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, link, NULL);
-    object->link = NULL;
+    object->Buffer = NULL;
 }
 }   // namespace ns_BGSLoadGameSubBuffer_DeleteBuffer
 
@@ -1207,14 +1207,14 @@ uint64_t* Object::BSTArray_TESPackage_BSTArrayHeapAllocator_GetAt(uint32_t a_ind
 
 // @f4 0x1400d9830
 namespace ns_BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_GetAt {
-struct Entry18
+struct GuardInfo
 {
 	void* pA;
-	void* pB;
+	void* iGuardActiveTimeStamp;
 	void* pC;
 };
 
-Entry18* BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_GetAt(Entry18** apThis, unsigned int auiIndex)
+GuardInfo* BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_GetAt(GuardInfo** apThis, unsigned int auiIndex)
 {
 	return &(*apThis)[auiIndex];
 }
@@ -1222,7 +1222,7 @@ Entry18* BSTArray_ExtraGuardedRefData_GuardInfo_BSTArrayHeapAllocator_GetAt(Entr
 
 // @f4 0x1400d9840
 namespace ns_BSTArray_MarkerUsedData_BSTArrayHeapAllocator_GetAt {
-struct BSTArray_MarkerUsedData_BSTArrayHeapAllocator_GetAt_Entry
+struct MarkerUsedData
 {
     uint8_t data[0xc];
 };
@@ -1230,11 +1230,11 @@ struct BSTArray_MarkerUsedData_BSTArrayHeapAllocator_GetAt_Entry
 // Reasoned: element i (12-byte entries at 0x00).
 struct BSTArray_MarkerUsedData_BSTArrayHeapAllocator_GetAt_Array
 {
-    BSTArray_MarkerUsedData_BSTArrayHeapAllocator_GetAt_Entry* BSTArray_MarkerUsedData_BSTArrayHeapAllocator_GetAt(uint32_t index);
-    BSTArray_MarkerUsedData_BSTArrayHeapAllocator_GetAt_Entry* data;
+    MarkerUsedData* BSTArray_MarkerUsedData_BSTArrayHeapAllocator_GetAt(uint32_t index);
+    MarkerUsedData* data;
 };
 
-BSTArray_MarkerUsedData_BSTArrayHeapAllocator_GetAt_Entry* BSTArray_MarkerUsedData_BSTArrayHeapAllocator_GetAt_Array::BSTArray_MarkerUsedData_BSTArrayHeapAllocator_GetAt(uint32_t index)
+MarkerUsedData* BSTArray_MarkerUsedData_BSTArrayHeapAllocator_GetAt_Array::BSTArray_MarkerUsedData_BSTArrayHeapAllocator_GetAt(uint32_t index)
 {
     return &data[index];
 }
@@ -1782,7 +1782,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase
 
 struct Item;
 
-struct ThreeArrayOwner
+struct BGSStoryTeller
 {
     bool BGSStoryTeller_GetIsQuestStarted(Item* item);
 
@@ -1792,7 +1792,7 @@ struct ThreeArrayOwner
     PointerArray<Item> third;    // 70
 };
 
-bool ThreeArrayOwner::BGSStoryTeller_GetIsQuestStarted(Item* item)
+bool BGSStoryTeller::BGSStoryTeller_GetIsQuestStarted(Item* item)
 {
     return second.GetItemIndex(item) != (uint32_t)-1 || first.GetItemIndex(item) != (uint32_t)-1 || third.GetItemIndex(item) != (uint32_t)-1;
 }
@@ -1806,13 +1806,13 @@ void* BSSimpleList_TESObjectREFR_GetItem(void* value)
 
 // @f4 0x1400d9fd0
 namespace ns_ActorState_GetLifeState {
-struct Flags
+struct ActorState
 {
 	char pad00[0x8];
 	unsigned int uiFlags;
 };
 
-unsigned int ActorState_GetLifeState(const Flags* apThis)
+unsigned int ActorState_GetLifeState(const ActorState* apThis)
 {
 	return (apThis->uiFlags >> 17) & 0xf;
 }
@@ -2339,22 +2339,22 @@ struct Item24Array {
 };
 
 // A 24-byte item of three words.
-struct Item24 {
-    uint64_t word0;
-    uint64_t word1;
-    uint64_t word2;
+struct BGSRefAliasInstanceData {
+    uint64_t pQuest;
+    uint64_t pAlias;
+    uint64_t pInstancedPackagesA;
 };
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* items, uint32_t capacity,
                    uint32_t index, uint32_t itemSize);
 
-bool BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_Insert(Item24Array* array, uint32_t index, const Item24* item)
+bool BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_Insert(Item24Array* array, uint32_t index, const BGSRefAliasInstanceData* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     bool inserted = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, index,
-                                  sizeof(Item24));
+                                  sizeof(BGSRefAliasInstanceData));
     if (inserted) {
-        Item24* slot = &static_cast<Item24*>(array->allocator.data)[index];
+        BGSRefAliasInstanceData* slot = &static_cast<BGSRefAliasInstanceData*>(array->allocator.data)[index];
         if (slot) {
             *slot = *item;
         }
@@ -4283,26 +4283,26 @@ void AppendEightByteValue(void* buffer, const void* source, uint32_t sourceSize,
 
 // @f4 0x1400dc720
 namespace ns_BGSSaveGameBuffer_SaveData_uint64 {
-struct ByteBuffer {
+struct BGSSaveGameBuffer {
     void* allocator;
-    unsigned char* data;
-    uint32_t capacity;
-    uint32_t size;
+    unsigned char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 
     void BGSSaveGameBuffer_ExpandBuffer(uint32_t requiredSize);
     void BGSSaveGameBuffer_SaveDataEndian(const void* source, uint32_t length, uint32_t alignment, uint32_t mode);
     void BGSSaveGameBuffer_SaveData_uint64(const void* source, uint32_t length, uint32_t mode);
 };
 
-void ByteBuffer::BGSSaveGameBuffer_SaveData_uint64(const void* source, uint32_t length, uint32_t mode) {
+void BGSSaveGameBuffer::BGSSaveGameBuffer_SaveData_uint64(const void* source, uint32_t length, uint32_t mode) {
     if (length == sizeof(uint64_t)) {
         uint64_t value;
         memcpy(&value, source, sizeof(value));
-        const uint32_t nextSize = size + length;
-        if (nextSize > capacity)
+        const uint32_t nextSize = iBufferPosition + length;
+        if (nextSize > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(nextSize);
-        memcpy(data + size, &value, sizeof(value));
-        size = nextSize;
+        memcpy(Buffer + iBufferPosition, &value, sizeof(value));
+        iBufferPosition = nextSize;
     } else {
         BGSSaveGameBuffer_SaveDataEndian(source, length, sizeof(uint64_t), mode);
     }
@@ -4568,7 +4568,7 @@ void BSTScatterTableBase_SetAtImpl_ExtraDataObjects_4(HashMap* map, void** key, 
 // @f4 0x1400dce00
 namespace ns_BSPathingSpline_SetKeys_BSPathingSplineKey {
 struct Arg2;
-struct Arg1;
+struct BSPathingSplineKey;
 
 struct Memberc_Arg2
 {
@@ -4581,68 +4581,68 @@ struct Arg2
 	Memberc_Arg2 kc;
 };
 
-struct Memberc_Arg1
+struct NiPoint3
 {
 	char data[0x8];
 };
 
-struct Arg1
+struct BSPathingSplineKey
 {
 	char pad00[0xc];
-	Memberc_Arg1 kc;
+	NiPoint3 Tangent;
 };
 
-void BSPathingSpline_SetKeys_NiPoint3(unsigned __int64, Arg1*, void*, Arg2*, void*, unsigned char);
+void BSPathingSpline_SetKeys_NiPoint3(unsigned __int64, BSPathingSplineKey*, void*, Arg2*, void*, unsigned char);
 
-void BSPathingSpline_SetKeys_BSPathingSplineKey(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, unsigned char auiArg3)
+void BSPathingSpline_SetKeys_BSPathingSplineKey(unsigned __int64 auiArg0, BSPathingSplineKey* apArg1, Arg2* apArg2, unsigned char auiArg3)
 {
-	BSPathingSpline_SetKeys_NiPoint3(auiArg0, apArg1, &apArg1->kc, apArg2, &apArg2->kc, (unsigned char)auiArg3);
+	BSPathingSpline_SetKeys_NiPoint3(auiArg0, apArg1, &apArg1->Tangent, apArg2, &apArg2->kc, (unsigned char)auiArg3);
 }
 }   // namespace ns_BSPathingSpline_SetKeys_BSPathingSplineKey
 
 // @f4 0x1400dce30
 namespace ns_BSPathingSpline_SetKeys_NiPoint3 {
-struct CurveVector {
+struct NiPoint3 {
     float x, y, z;
     float PlanarLengthSquared() const { return x * x + y * y; }
 
-    CurveVector() {}
-    CurveVector(float a, float b, float c) : x(a), y(b), z(c) {}
-    CurveVector(const CurveVector& other) : x(other.x), y(other.y), z(other.z) {}
+    NiPoint3() {}
+    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
 
-    CurveVector& operator=(const CurveVector& other) {
+    NiPoint3& operator=(const NiPoint3& other) {
         x = other.x;
         y = other.y;
         z = other.z;
         return *this;
     }
 
-    CurveVector& operator+=(const CurveVector& other) {
+    NiPoint3& operator+=(const NiPoint3& other) {
         x += other.x;
         y += other.y;
         z += other.z;
         return *this;
     }
 
-    CurveVector& operator-=(const CurveVector& other) {
+    NiPoint3& operator-=(const NiPoint3& other) {
         x -= other.x;
         y -= other.y;
         z -= other.z;
         return *this;
     }
 
-    CurveVector operator*(float scale) const {
-        return CurveVector(scale * x, scale * y, scale * z);
+    NiPoint3 operator*(float scale) const {
+        return NiPoint3(scale * x, scale * y, scale * z);
     }
 };
 
-struct HermiteSegment {
-    CurveVector cubic, quadratic, linear, origin, displacement;
-    float inversePlanarLengthSquared;
+struct BSPathingSpline {
+    NiPoint3 cubic, quadratic, linear, origin, displacement;
+    float fOneOverDeltaSqrXYLength;
 };
 
-void BSPathingSpline_SetKeys_NiPoint3(HermiteSegment& segment, const CurveVector& start, const CurveVector& startTangent,
-                   const CurveVector& end, const CurveVector& endTangent, bool disableProjection)
+void BSPathingSpline_SetKeys_NiPoint3(BSPathingSpline& segment, const NiPoint3& start, const NiPoint3& startTangent,
+                   const NiPoint3& end, const NiPoint3& endTangent, bool disableProjection)
 {
     segment.cubic = start * 2.0f;
     segment.cubic += end * -2.0f;
@@ -4658,14 +4658,14 @@ void BSPathingSpline_SetKeys_NiPoint3(HermiteSegment& segment, const CurveVector
     segment.displacement -= start;
 
     if (disableProjection) {
-        segment.inversePlanarLengthSquared = FLT_MAX;
+        segment.fOneOverDeltaSqrXYLength = FLT_MAX;
         return;
     }
     const float lengthSquared = segment.displacement.PlanarLengthSquared();
     if (lengthSquared > 0.001f)
-        segment.inversePlanarLengthSquared = 1.0f / lengthSquared;
+        segment.fOneOverDeltaSqrXYLength = 1.0f / lengthSquared;
     else
-        segment.inversePlanarLengthSquared = FLT_MAX;
+        segment.fOneOverDeltaSqrXYLength = FLT_MAX;
 }
 }   // namespace ns_BSPathingSpline_SetKeys_NiPoint3
 
@@ -5603,27 +5603,27 @@ namespace ns_hknpWorld_getMotion {
 // addr: 0x1400de610
 // src: reasoned name -- read-locked motion lookup by motion id
 
-struct Motion {
+struct hknpMotion {
     char pad[0x80];
 };
 
-struct MotionId {
-    int32_t value;
+struct hknpMotionId {
+    int32_t m_value;
 };
 
-struct ThreadSafetyCheck {
+struct hknpThreadSafetyCheck {
     char pad[1];
 };
 
 extern "C" {
-void hknpThreadSafetyCheck_acquireReadAccess(ThreadSafetyCheck* check) throw();
-void hknpThreadSafetyCheck_releaseReadAccess(ThreadSafetyCheck* check) throw();
+void hknpThreadSafetyCheck_acquireReadAccess(hknpThreadSafetyCheck* check) throw();
+void hknpThreadSafetyCheck_releaseReadAccess(hknpThreadSafetyCheck* check) throw();
 }
 
 struct ReadAccessGuard {
-    ThreadSafetyCheck& check;
+    hknpThreadSafetyCheck& check;
 
-    ReadAccessGuard(ThreadSafetyCheck& c) : check(c)
+    ReadAccessGuard(hknpThreadSafetyCheck& c) : check(c)
     {
         hknpThreadSafetyCheck_acquireReadAccess(&check);
     }
@@ -5637,19 +5637,19 @@ private:
     ReadAccessGuard& operator=(const ReadAccessGuard&);
 };
 
-struct World {
+struct hknpWorld {
     char pad000[0xe0];
-    Motion* motions;
+    hknpMotion* m_motionManager_m_motions_m_data;
     char pad0e8[0x690 - 0xe8];
-    mutable ThreadSafetyCheck safetyCheck;
+    mutable hknpThreadSafetyCheck safetyCheck;
 
-    const Motion& hknpWorld_getMotion(MotionId id) const;
+    const hknpMotion& hknpWorld_getMotion(hknpMotionId id) const;
 };
 
-const Motion& World::hknpWorld_getMotion(MotionId id) const
+const hknpMotion& hknpWorld::hknpWorld_getMotion(hknpMotionId id) const
 {
     ReadAccessGuard guard(safetyCheck);
-    return motions[id.value];
+    return m_motionManager_m_motions_m_data[id.m_value];
 }
 }   // namespace ns_hknpWorld_getMotion
 

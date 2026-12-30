@@ -47,40 +47,40 @@ struct ScrapArray {
 };
 
 struct Entry { uint64_t a; uint64_t b; };
-struct Item {
+struct hkbBehaviorGraph {
     uint8_t pad[0x1ab];
-    uint8_t skip;
+    uint8_t m_isLinked;
 };
 
-struct Inner {
+struct hkbCharacterData {
     uint8_t pad[0xb0];
-    void* table;
+    void* m_stringData;
 };
 
-struct Manager {
+struct hkbCharacterSetup {
     uint8_t pad[0x40];
-    Inner* inner;
+    hkbCharacterData* m_data;
 };
 
-struct Owner {
+struct hkbCharacter {
     uint8_t pad[0x78];
-    Manager* manager;
+    hkbCharacterSetup* m_setup;
 };
 
-void hkbBehaviorLinkingUtils_linkCharacterProperties(Manager* m, void* a);
-void hkbBehaviorLinkingUtils_linkBehavior(Item* item, void* a, void* b, void* c, void* d);
-void hkbBehaviorLinkingUtils_linkClipBindings(void* table, Item* item, ScrapArray* out);
+void hkbBehaviorLinkingUtils_linkCharacterProperties(hkbCharacterSetup* m, void* a);
+void hkbBehaviorLinkingUtils_linkBehavior(hkbBehaviorGraph* item, void* a, void* b, void* c, void* d);
+void hkbBehaviorLinkingUtils_linkClipBindings(void* table, hkbBehaviorGraph* item, ScrapArray* out);
 
-void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph(Owner* self, Item* item, void* a, void* b, void* c, void* d)
+void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph(hkbCharacter* self, hkbBehaviorGraph* item, void* a, void* b, void* c, void* d)
 {
     if (!item) return;
-    Manager* m = self->manager;
-    if (item->skip) return;
+    hkbCharacterSetup* m = self->m_setup;
+    if (item->m_isLinked) return;
     hkbBehaviorLinkingUtils_linkCharacterProperties(m, d);
     hkbBehaviorLinkingUtils_linkBehavior(item, a, b, c, d);
-    Inner* inner = m->inner;
+    hkbCharacterData* inner = m->m_data;
     ScrapArray out;
-    hkbBehaviorLinkingUtils_linkClipBindings(inner->table, item, &out);
+    hkbBehaviorLinkingUtils_linkClipBindings(inner->m_stringData, item, &out);
     int32_t cap = out.capacity;
     out.size = 0;
     if (cap >= 0)
@@ -90,36 +90,36 @@ void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph(Owner* s
 
 // @f4 0x1418b1db0
 namespace ns_hkbBehaviorLinkingUtils_linkCharacterAndBehaviors {
-struct Object;
+struct hkbCharacter;
 
-struct Object
+struct hkbCharacter
 {
 	char pad00[0x80];
-	unsigned __int64 u80;
+	unsigned __int64 m_behaviorGraph;
 };
 
-void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph(hkbCharacter*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors(hkbCharacter* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph(apThis, apThis->u80, auiArg1, auiArg2, auiArg3, auiArg4);
+	hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph(apThis, apThis->m_behaviorGraph, auiArg1, auiArg2, auiArg3, auiArg4);
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkCharacterAndBehaviors
 
 // @f4 0x1418b1de0
 namespace ns_hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph {
 // src: reasoned layout: a flag at +0x1ab
-struct Item {
+struct hkbBehaviorGraph {
     char unk000[0x1ab];
-    bool active;  // 1ab
+    bool m_isLinked;  // 1ab
 };
 
-void hkbBehaviorLinkingUtils_unlinkBehavior(Item* item);
+void hkbBehaviorLinkingUtils_unlinkBehavior(hkbBehaviorGraph* item);
 
 // src: reasoned; hkbBehaviorLinkingUtils_unlinkBehavior on the item when it is set and active. Name unknown.
-void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph(void* unused, Item* item)
+void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph(void* unused, hkbBehaviorGraph* item)
 {
-    if (item && item->active) {
+    if (item && item->m_isLinked) {
         hkbBehaviorLinkingUtils_unlinkBehavior(item);
     }
 }
@@ -128,17 +128,17 @@ void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph(void* 
 // @f4 0x1418b1e00
 namespace ns_hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors {
 // src: reasoned layout: an item pointer at +0x80
-struct Owner {
+struct hkbCharacter {
     char unk00[0x80];
-    void* item;  // 80
+    void* m_behaviorGraph;  // 80
 };
 
 void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph(void* unused, void* item);
 
 // src: reasoned; hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph on the owner and its +0x80 item. Name unknown.
-void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(Owner* owner)
+void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(hkbCharacter* owner)
 {
-    hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph(owner, owner->item);
+    hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph(owner, owner->m_behaviorGraph);
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors
 
@@ -185,34 +185,34 @@ struct Source;
 
 Referenced* hkbSymbolLinker_link(Source* source, void* items, uint32_t count);
 
-struct Layout
+struct hkbBehaviorGraphStringData
 {
     uint8_t  unk00[0x30];
-    void*    items; // 0x30
-    uint32_t count; // 0x38
+    void*    m_variableNames_m_data; // 0x30
+    uint32_t m_variableNames_m_size; // 0x38
 };
 
-struct Setup
+struct hkbBehaviorGraphData
 {
     uint8_t           unk00[0x68];
-    Layout* layout; // 0x68
+    hkbBehaviorGraphStringData* layout; // 0x68
 };
 
-struct Owner
+struct hkbBehaviorGraph
 {
     void hkbBehaviorGraph_setVariableIdMap(Referenced* object);
     void hkbBehaviorLinkingUtils_linkBehaviorVariables(Source* source);
 
     uint8_t          unk00[0xC8];
-    Setup* setup; // 0xC8
+    hkbBehaviorGraphData* m_data; // 0xC8
 };
 
 // Builds an object from the source for this owner's layout, hands it over and drops the local reference.
-void Owner::hkbBehaviorLinkingUtils_linkBehaviorVariables(Source* source)
+void hkbBehaviorGraph::hkbBehaviorLinkingUtils_linkBehaviorVariables(Source* source)
 {
-    const Layout& layout = *setup->layout;
-    uint32_t count = layout.count;
-    void* items = layout.items;
+    const hkbBehaviorGraphStringData& layout = *m_data->layout;
+    uint32_t count = layout.m_variableNames_m_size;
+    void* items = layout.m_variableNames_m_data;
     Referenced* object = hkbSymbolLinker_link(source, items, count);
     hkbBehaviorGraph_setVariableIdMap(object);
     if (object)
@@ -227,9 +227,9 @@ namespace ns_hkbBehaviorLinkingUtils_linkBehaviorEvents {
 extern "C" void* hkbSymbolLinker_link(void* self, void* a, uint32_t b);
 extern "C" void hkbBehaviorGraph_setEventIdMap(void* self, void* p);
 
-struct Cls {
+struct hkbBehaviorGraph {
     uint8_t unk00[0xc8];
-    void* f0c8;
+    void* m_data;
 };
 
 struct Cls_ref {
@@ -239,9 +239,9 @@ struct Cls_ref {
     uint16_t unk0e;
 };
 
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorEvents(Cls* self, void* a)
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorEvents(hkbBehaviorGraph* self, void* a)
 {
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->f0c8) + 0x68);
+    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->m_data) + 0x68);
     uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x18);
     void* data = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x10);
     void* result = hkbSymbolLinker_link(a, data, count);
@@ -317,74 +317,74 @@ public:
     uint16_t referenceCount;
 };
 
-struct SourceInfo {
+struct hkbBehaviorGraphStringData {
     void* field00;
     void* field08;
-    void* field10;
+    void* m_eventNames_m_data;
     void* field18;
-    void* field20;
+    void* m_attributeNames_m_data;
     void* field28;
-    void* field30;
+    void* m_variableNames_m_data;
     void* field38;
-    void* data;
-    uint32_t count;
+    void* m_characterPropertyNames_m_data;
+    uint32_t m_characterPropertyNames_m_size;
 };
 
-struct SourceHolder {
+struct hkbBehaviorGraphData {
     void* field00;
     void* field08;
-    void* field10;
+    void* m_attributeDefaults_m_data;
     void* field18;
-    void* field20;
+    void* m_variableInfos_m_data;
     void* field28;
-    void* field30;
+    void* m_characterPropertyInfos_m_data;
     void* field38;
-    void* field40;
+    void* m_eventInfos_m_data;
     void* field48;
-    void* field50;
+    void* m_variableBounds_m_data;
     void* field58;
-    void* field60;
-    SourceInfo* info;
+    void* m_variableInitialValues;
+    hkbBehaviorGraphStringData* m_stringData;
 };
 
-struct Builder {
+struct hkbBehaviorGraph {
     void* field00;
     void* field08;
-    void* field10;
-    void* field18;
+    void* m_variableBindingSet;
+    void* m_cachedBindables_m_data;
     void* field20;
     void* field28;
-    void* field30;
-    void* field38;
+    void* m_userData;
+    void* m_name;
     void* field40;
-    void* field48;
+    void* m_nodeInfo;
     void* field50;
     void* field58;
     void* field60;
     void* field68;
     void* field70;
-    void* field78;
+    void* m_syncInfo;
     void* field80;
     void* field88;
-    void* field90;
+    void* m_uniqueIdPool_m_data;
     void* field98;
-    void* fielda0;
-    void* fielda8;
+    void* m_idToStateMachineTemplateMap;
+    void* m_mirroredExternalIdMap_m_data;
     void* fieldb0;
-    void* fieldb8;
-    void* fieldc0;
-    SourceHolder* holder;
+    void* m_pseudoRandomGenerator;
+    void* m_rootGenerator;
+    hkbBehaviorGraphData* m_data;
 };
 
 hkReferencedObject* hkbSymbolLinker_link(void* arg, void* data, uint32_t count);
-void hkbBehaviorGraph_setCharacterPropertyIdMap(Builder* self, hkReferencedObject* object);
+void hkbBehaviorGraph_setCharacterPropertyIdMap(hkbBehaviorGraph* self, hkReferencedObject* object);
 
 // hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties: builds the shared object from the source data, hands it over and drops the local reference.
-void hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(Builder* self, void* arg)
+void hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(hkbBehaviorGraph* self, void* arg)
 {
-    SourceInfo* info = self->holder->info;
-    uint32_t count = info->count;
-    void* data = info->data;
+    hkbBehaviorGraphStringData* info = self->m_data->m_stringData;
+    uint32_t count = info->m_characterPropertyNames_m_size;
+    void* data = info->m_characterPropertyNames_m_data;
     hkReferencedObject* object = hkbSymbolLinker_link(arg, data, count);
     hkbBehaviorGraph_setCharacterPropertyIdMap(self, object);
     if (object && object->referenceCount != 0) {
@@ -437,7 +437,7 @@ public:
 };
 
 
-struct TriggerEntry
+struct Trigger
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -469,7 +469,7 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     hkaAnimationBinding* m_binding;
-    TriggerEntry* m_triggersData;
+    Trigger* m_triggersData;
     int32_t m_triggersSize;
     int32_t m_triggersCapacityAndFlags;
 
@@ -522,19 +522,19 @@ void hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(
 // @f4 0x1418b34e0
 namespace ns_hkbBehaviorLinkingUtils_removeAnnotationTriggers {
 struct PhysicsWorld;
-struct PhysicsBody
+struct hkbBehaviorGraph
 {
     uint8_t bodyState[0xc0];
-    PhysicsWorld* world;
+    PhysicsWorld* m_rootGenerator;
 };
-struct CollisionObject
+struct hkbClipGenerator
 {
     uint8_t objectState[0x43];
-    uint8_t type;
+    uint8_t m_type;
 };
 struct OverlapEntry
 {
-    CollisionObject* object;
+    hkbClipGenerator* object;
     uintptr_t contact;
 };
 
@@ -568,21 +568,21 @@ struct OverlapArray
     }
 };
 
-void hkbUtils_collectNodesLeafFirst(PhysicsWorld* world, PhysicsBody* body, int32_t queryType, OverlapArray* overlaps);
-void hkbClipGenerator_removeAnnotationTriggers(CollisionObject* object);
+void hkbUtils_collectNodesLeafFirst(PhysicsWorld* world, hkbBehaviorGraph* body, int32_t queryType, OverlapArray* overlaps);
+void hkbClipGenerator_removeAnnotationTriggers(hkbClipGenerator* object);
 
-void hkbBehaviorLinkingUtils_removeAnnotationTriggers(PhysicsBody* body)
+void hkbBehaviorLinkingUtils_removeAnnotationTriggers(hkbBehaviorGraph* body)
 {
     OverlapArray overlaps;
-    hkbUtils_collectNodesLeafFirst(body->world, body, 4, &overlaps);
+    hkbUtils_collectNodesLeafFirst(body->m_rootGenerator, body, 4, &overlaps);
     ptrdiff_t remaining = overlaps.count;
     if (remaining > 0)
     {
         size_t index = 0;
         do
         {
-            CollisionObject* object = overlaps.entries[index].object;
-            if (object->type == 4)
+            hkbClipGenerator* object = overlaps.entries[index].object;
+            if (object->m_type == 4)
                 hkbClipGenerator_removeAnnotationTriggers(object);
             ++index;
         } while (--remaining != 0);
@@ -692,9 +692,9 @@ namespace ns_hkbBehaviorLinkingUtils_compileExpressions {
 // Layouts this function needs; include/ does not declare these types yet.
 // Field names are offsets, not meanings: only what this function reads is known.
 
-struct Owner {
+struct hkbBehaviorGraph {
     char unknown_00[0xc0];
-    void* field_c0;
+    void* m_rootGenerator;
 };
 
 // One result of the enumeration: a record, and a value kept beside it.
@@ -714,7 +714,7 @@ struct Record;
 
 struct RecordVtbl {
     char unknown_00[0x70];
-    void (*field_70)(Record* self, struct Collector* out);
+    void (*field_70)(Record* self, struct hkbContext* out);
 };
 
 struct Record {
@@ -738,9 +738,9 @@ struct Item {
     RefBlock* field_50;
 };
 
-struct Collector {
+struct hkbContext {
     char unknown_00[0x10];
-    void* field_10;
+    void* m_behavior;
     char unknown_18[0x48];
 };
 
@@ -756,27 +756,27 @@ struct Pool {
 extern Pool hkContainerTempAllocator_s_alloc;
 
 extern void hkbUtils_collectNodesLeafFirst(void* source, void* owner, unsigned int mode, RefList* out);
-extern void hkbContext_ctor_hkbCharacter(Collector* self, unsigned int a, unsigned int b, unsigned int c);
-extern void hkbContext_dtor(Collector* self);
-extern void hkbBehaviorLinkingUtils_compileExpressionConditions(Collector* self, void* block);
+extern void hkbContext_ctor_hkbCharacter(hkbContext* self, unsigned int a, unsigned int b, unsigned int c);
+extern void hkbContext_dtor(hkbContext* self);
+extern void hkbBehaviorLinkingUtils_compileExpressionConditions(hkbContext* self, void* block);
 
-void hkbBehaviorLinkingUtils_compileExpressions(Owner* owner, bool copyAll)
+void hkbBehaviorLinkingUtils_compileExpressions(hkbBehaviorGraph* owner, bool copyAll)
 {
     RefList list;
     list.entries = 0;
     list.count = 0;
     list.capacity = (int)0x80000000;
 
-    hkbUtils_collectNodesLeafFirst(owner->field_c0, owner, copyAll ? 0u : 8u, &list);
+    hkbUtils_collectNodesLeafFirst(owner->m_rootGenerator, owner, copyAll ? 0u : 8u, &list);
 
-    Collector collector;
+    hkbContext collector;
     hkbContext_ctor_hkbCharacter(&collector, 0u, 0u, 0u);
 
     __int64 remaining = list.count;
     if (remaining > 0) {
         unsigned __int64 index = 0;
         do {
-            collector.field_10 = list.entries[index].field_08;
+            collector.m_behavior = list.entries[index].field_08;
             Record* record = (Record*)list.entries[index].field_00;
             unsigned int kind = record->field_43;
 
@@ -832,17 +832,17 @@ struct Array
 };
 
 // src: reasoned name
-struct Self
+struct hkbContext
 {
     uint8_t m_auGap00[0x10];
-    void*   m_pField10;  // 0x10
+    void*   m_behavior;  // 0x10
 };
 
 // src: reasoned name
-struct Arg
+struct hkbBehaviorGraph
 {
     uint8_t m_auGap000[0xc0];
-    void*   m_pFieldC0;  // 0xc0
+    void*   m_rootGenerator;  // 0xc0
 };
 
 // The object's vtable slot 0x70.  src: reasoned name
@@ -852,23 +852,23 @@ typedef void (*EntryMethod)(void* object, void* self);
 typedef void (*DeallocateFn)(void* allocator, void* data, uint32_t size);
 
 // src: reasoned name — forwards each entry to its object.
-void hkbBehaviorLinkingUtils_precomputeNodeTemplates(Self* self, Arg* arg)
+void hkbBehaviorLinkingUtils_precomputeNodeTemplates(hkbContext* self, hkbBehaviorGraph* arg)
 {
     Array array;
     array.m_pData = NULL;
     array.m_uSize = 0;
     array.m_uCapacity = 0x80000000;
 
-    hkbUtils_collectNodesLeafFirst(arg->m_pFieldC0, arg, 0, &array);
+    hkbUtils_collectNodesLeafFirst(arg->m_rootGenerator, arg, 0, &array);
 
-    void* saved = self->m_pField10;
+    void* saved = self->m_behavior;
     for (int i = 0; i < (int)array.m_uSize; ++i)
     {
-        self->m_pField10 = array.m_pData[i].m_pValue;
+        self->m_behavior = array.m_pData[i].m_pValue;
         void* object = array.m_pData[i].m_pObject;
         ((EntryMethod*)*(void***)object)[14](object, self);
     }
-    self->m_pField10 = saved;
+    self->m_behavior = saved;
 
     array.m_uSize = 0;
     if ((int)array.m_uCapacity >= 0)
@@ -908,16 +908,16 @@ extern char hkbExpressionConditionClass;
 char* hkClass_isSuperClass(void* table, void* out, void* key);
 void hkbExpressionCondition_compile(void* item, void* ctx);
 
-struct Elem_hkbBehaviorLinkingUtils_compileExpressionConditions
+struct TransitionInfo
 {
     char pad[0x28];
-    void* ref;
+    void* m_condition;
     char pad2[0x48 - 0x30];
 };
 
 struct List_hkbBehaviorLinkingUtils_compileExpressionConditions
 {
-    Elem_hkbBehaviorLinkingUtils_compileExpressionConditions* data;
+    TransitionInfo* data;
     int size;
 };
 
@@ -926,14 +926,14 @@ void hkbBehaviorLinkingUtils_compileExpressionConditions(void* ctx, List_hkbBeha
     int n = list->size;
     for (int i = 0; i < n; ++i)
     {
-        Elem_hkbBehaviorLinkingUtils_compileExpressionConditions* e = &list->data[i];
-        if (e->ref)
+        TransitionInfo* e = &list->data[i];
+        if (e->m_condition)
         {
             char tmp[8];
             HkB_hkbBehaviorLinkingUtils_compileExpressionConditions* a = hkSingleton_hkBuiltinTypeRegistry_s_instance->Get();
-            void* b = a->Get(e->ref);
+            void* b = a->Get(e->m_condition);
             if (*hkClass_isSuperClass(&hkbExpressionConditionClass, tmp, b))
-                hkbExpressionCondition_compile(e->ref, ctx);
+                hkbExpressionCondition_compile(e->m_condition, ctx);
         }
     }
 }
@@ -1096,23 +1096,23 @@ struct IntArray {
     uint32_t unk0c;
 };
 
-struct IntArrayOwner {
+struct hkbVariableValueSet {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t unk18;
+    uint32_t m_wordVariableValues_m_size;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, IntArray* array, uint32_t allocatorTag);
 
-uint32_t hkbVariableValueSet_addWord_int(IntArrayOwner* owner, int32_t value)
+uint32_t hkbVariableValueSet_addWord_int(hkbVariableValueSet* owner, int32_t value)
 {
-    uint32_t previous = owner->unk18;
+    uint32_t previous = owner->m_wordVariableValues_m_size;
     IntArray* array = (IntArray*)&owner->unk10;
 
     if (array->unk08 == (array->unk0c & 0x3fffffff))
@@ -1153,12 +1153,12 @@ struct Entry {
     char unk00[0x20];
 };
 
-struct Table {
+struct BundleBindingInfo {
     uint64_t unk00;
     Entry entries[1];
 };
 
-void hkArrayUtil_destruct_hkbBehaviorLinkingUtils_BundleBindingInfo(Table* table, int count)
+void hkArrayUtil_destruct_hkbBehaviorLinkingUtils_BundleBindingInfo(BundleBindingInfo* table, int count)
 {
     for (int index = count - 1; index >= 0; --index)
     {
@@ -1185,18 +1185,18 @@ struct hkMemoryRouter {
     hkLifoAllocator m_stack;
 };
 
-struct Elem { uint64_t d[4]; };
+struct BundleBindingInfo { uint64_t d[4]; };
 
-Elem* hkAllocateStack_hkbBehaviorLinkingUtils_BundleBindingInfo(int numElems) {
+BundleBindingInfo* hkAllocateStack_hkbBehaviorLinkingUtils_BundleBindingInfo(int numElems) {
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    int bytes = ((numElems * (int)sizeof(BundleBindingInfo)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
-        return (Elem*)cur;
+        return (BundleBindingInfo*)cur;
     }
-    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+    return (BundleBindingInfo*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
 }
 }   // namespace ns_hkAllocateStack_hkbBehaviorLinkingUtils_BundleBindingInfo
 
@@ -1220,14 +1220,14 @@ struct ScrapHeap {
 void hkLifoAllocator_slowBlockFree(ScrapHeap* heap, void* block, int size);
 
 // An entry of 0x20 bytes.  src: reasoned name
-struct Entry20 {
+struct BundleBindingInfo {
     char data[0x20];
 };
 
 // Frees a block of count entries: pops it off the scrap heap when it is the last block, else hands it back.
-void hkDeallocateStack_hkbBehaviorLinkingUtils_BundleBindingInfo(Entry20* block, int count)
+void hkDeallocateStack_hkbBehaviorLinkingUtils_BundleBindingInfo(BundleBindingInfo* block, int count)
 {
-    int size = (count * (int)sizeof(Entry20) + 0x7f) & ~0x7f;
+    int size = (count * (int)sizeof(BundleBindingInfo) + 0x7f) & ~0x7f;
     ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (size + 0xf) & ~0xf;
     if (size <= heap->limit && (char*)block + aligned == heap->top && heap->base != (char*)block)
@@ -1348,13 +1348,13 @@ struct Tag {
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* object, Tag tag);
 
-struct Object {
+struct BundleBindingInfo {
     void* unk00;     // 00
     char member[8];  // 08
 };
 
 // src: reasoned; hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor on the +8 member with a value-initialized tag, returning the object. Name unknown.
-Object* hkbBehaviorLinkingUtils_BundleBindingInfo_ctor(Object* object)
+BundleBindingInfo* hkbBehaviorLinkingUtils_BundleBindingInfo_ctor(BundleBindingInfo* object)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(object->member, Tag());
     return object;
@@ -1470,7 +1470,7 @@ struct EntryStorage
     int32_t capacityAndFlags;
 };
 
-struct Entry
+struct BundleBindingInfo
 {
     void* key;
     EntryStorage storage;
@@ -1481,7 +1481,7 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(EntrySt
 
 struct EntryArray
 {
-    Entry* entries;
+    BundleBindingInfo* entries;
     int32_t count;
     int32_t capacityAndFlags;
 
@@ -1490,7 +1490,7 @@ struct EntryArray
 
 void EntryArray::hkArray_dtor_hkbBehaviorLinkingUtils()
 {
-    Entry* data = entries;
+    BundleBindingInfo* data = entries;
     for (int32_t index = count - 1; index >= 0; --index)
         hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&data[index].storage);
 
@@ -1500,7 +1500,7 @@ void EntryArray::hkArray_dtor_hkbBehaviorLinkingUtils()
     {
         HavokAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
         allocator->dispatch->freeBuffer(allocator, entries,
-            (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Entry)));
+            (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(BundleBindingInfo)));
     }
     entries = 0;
     capacityAndFlags = INT32_MIN;
@@ -1521,13 +1521,13 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct LocalItem {
+struct NodeBehaviorPair {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    LocalItem* data;  // 00
+    NodeBehaviorPair* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
@@ -1540,7 +1540,7 @@ void HavokArray::hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_dtor
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(NodeBehaviorPair)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -1797,7 +1797,7 @@ namespace ns_hkArrayBase_hkbBehaviorGraph_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1806,7 +1806,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbBehaviorGraph_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbBehaviorGraph_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -2141,28 +2141,28 @@ template void hkArrayBase<hknpMotionId>::_pushBack(hkMemoryAllocator& alloc, con
 namespace ns_hkArrayBase_hkbVariableInfo_pushBack {
 struct IntArray;
 
-struct Object {
-    uint32_t unk00;
+struct hkbVariableInfo {
+    uint32_t m_role;
     uint16_t unk04;
 };
 
 struct EntryArray {
-    Object* items;
+    hkbVariableInfo* items;
     int32_t size;
     uint32_t sizeAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-void hkArrayBase_hkbVariableInfo_pushBack(EntryArray* array, void* lock, const Object* entry)
+void hkArrayBase_hkbVariableInfo_pushBack(EntryArray* array, void* lock, const hkbVariableInfo* entry)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (IntArray*)array, 6);
 
     int64_t index = (int64_t)array->size;
-    Object* slot = (Object*)((char*)array->items + index * 6);
+    hkbVariableInfo* slot = (hkbVariableInfo*)((char*)array->items + index * 6);
     if (slot != 0)
     {
-        slot->unk00 = entry->unk00;
+        slot->m_role = entry->m_role;
         slot->unk04 = entry->unk04;
     }
     ++array->size;
@@ -2868,15 +2868,15 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_pushBack {
 struct IntArray;
 
-struct TwoQwordEntry
+struct NodeBehaviorPair
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_nodeTemplate;
+    uint64_t m_behavior;
 };
 
 struct TwoQwordEntryArray
 {
-    TwoQwordEntry* data;
+    NodeBehaviorPair* data;
     int32_t size;
     uint32_t capacityBits;
 };
@@ -2884,12 +2884,12 @@ struct TwoQwordEntryArray
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-void hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_pushBack(TwoQwordEntryArray* array, const TwoQwordEntry* entry)
+void hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_pushBack(TwoQwordEntryArray* array, const NodeBehaviorPair* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 0x10);
 
-    TwoQwordEntry* slot = array->data + array->size;
+    NodeBehaviorPair* slot = array->data + array->size;
     if (slot != 0)
         *slot = *entry;
 
@@ -3047,13 +3047,13 @@ template void hkArray<hknpMotionId, hkContainerTempAllocator>::pushBack(const hk
 namespace ns_hkArray_hkbVariableInfo_hkContainerHeapAllocator_pushBack {
 struct IntArray;
 
-struct Object {
-    uint32_t key;
+struct hkbVariableInfo {
+    uint32_t m_role;
     uint16_t value;
 };
 
 struct EntryArray {
-    Object* items;
+    hkbVariableInfo* items;
     int32_t size;
     uint32_t sizeAndFlags;
 };
@@ -3061,16 +3061,16 @@ struct EntryArray {
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-void hkArray_hkbVariableInfo_hkContainerHeapAllocator_pushBack(EntryArray* array, const Object* entry)
+void hkArray_hkbVariableInfo_hkContainerHeapAllocator_pushBack(EntryArray* array, const hkbVariableInfo* entry)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 6);
 
     int64_t index = (int64_t)array->size;
-    Object* slot = (Object*)((char*)array->items + index * 6);
+    hkbVariableInfo* slot = (hkbVariableInfo*)((char*)array->items + index * 6);
     if (slot != 0)
     {
-        slot->key = entry->key;
+        slot->m_role = entry->m_role;
         slot->value = entry->value;
     }
     ++array->size;

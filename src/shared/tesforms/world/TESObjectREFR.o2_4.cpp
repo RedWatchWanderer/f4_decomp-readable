@@ -306,37 +306,37 @@ namespace ns_TESObjectREFR_RemoveAllItems {
 enum ITEM_REMOVE_REASON : int {};
 struct TESObjectREFR;
 struct Item;
-struct Object;
+struct TESBoundObject;
 struct Removal;
 
 struct ObjectMethods {
     void* prior[29];
-    bool (*canRemove)(Object*, void*);
+    bool (*canRemove)(TESBoundObject*, void*);
 };
-struct Object {
+struct TESBoundObject {
     ObjectMethods* methods;
     char formHeader[18];
-    unsigned char type;
+    unsigned char cFormType;
 };
 struct Item {
-    Object* object;
+    TESBoundObject* object;
     void* stacks;
 };
-struct WriteLock { uint32_t state[2]; };
-void BSReadWriteLock_LockForWrite(WriteLock*);
-void BSReadWriteLock_UnlockWrite(WriteLock*);
+struct BSReadWriteLock { uint32_t state[2]; };
+void BSReadWriteLock_LockForWrite(BSReadWriteLock*);
+void BSReadWriteLock_UnlockWrite(BSReadWriteLock*);
 struct ScopedWrite {
-    WriteLock* held;
-    void Enter(WriteLock& lock) { held = &lock; BSReadWriteLock_LockForWrite(held); }
+    BSReadWriteLock* held;
+    void Enter(BSReadWriteLock& lock) { held = &lock; BSReadWriteLock_LockForWrite(held); }
     void Leave() { if (held) BSReadWriteLock_UnlockWrite(held); }
 };
-struct Inventory {
+struct BGSInventoryList {
     char eventSource[0x58];
-    Item* entries;
+    Item* DataA_pBuffer;
     uint64_t capacity;
-    uint32_t count;
+    uint32_t DataA_iSize;
     char metadata[12];
-    WriteLock lock;
+    BSReadWriteLock RWLock;
 };
 struct RefMethods {
     void* formMethods[109];
@@ -348,15 +348,15 @@ struct TESObjectREFR {
     void RemoveAllItems(TESObjectREFR* destination, ITEM_REMOVE_REASON reason);
     RefMethods* methods;
     char formAndTransform[0xd8];
-    Object* base;
+    TESBoundObject* base;
     char loadedState[16];
-    Inventory* inventory;
+    BGSInventoryList* inventory;
 };
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-void* TESForm_GetFormComponent_2(Object*, uint32_t);
+void* TESForm_GetFormComponent_2(TESBoundObject*, uint32_t);
 void* BGSInventoryItem_GetInstanceData(Item*, uint32_t);
 bool BGSInventoryItem_IsQuestObject(Item*, uint32_t);
-void BGSInventoryList_Clear(Inventory*);
+void BGSInventoryList_Clear(BGSInventoryList*);
 void BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 struct StackSelection {
@@ -368,13 +368,13 @@ struct StackSelection {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(StackSelection*);
 struct Removal {
     StackSelection selection;
-    Object* item;
+    TESBoundObject* item;
     int count;
     int reason;
     TESObjectREFR* destination;
     void* position;
     void* rotation;
-    Removal(Object* object, int why, TESObjectREFR* other) {
+    Removal(TESBoundObject* object, int why, TESObjectREFR* other) {
         selection.capacity = 0;
         selection.local = 1;
         BSTArrayBase_ctor(&selection.array);
@@ -396,21 +396,21 @@ void TESObjectREFR::RemoveAllItems(TESObjectREFR* destination, ITEM_REMOVE_REASO
         void* container = TESForm_GetFormComponent_2(source->base, 'TNCC');
         if (container) source->methods->populate(source, container);
     }
-    Inventory* inventory = source->inventory;
+    BGSInventoryList* inventory = source->inventory;
     if (!inventory) return;
     if (!destination && reason != 3) {
         BGSInventoryList_Clear(inventory);
         return;
     }
     ScopedWrite guard;
-    guard.Enter(inventory->lock);
+    guard.Enter(inventory->RWLock);
     uint32_t index = 0;
     for (;;) {
-        Item* entry = index < source->inventory->count ? source->inventory->entries + index : 0;
+        Item* entry = index < source->inventory->DataA_iSize ? source->inventory->DataA_pBuffer + index : 0;
         if (!entry) break;
-        Object* form = entry->object;
+        TESBoundObject* form = entry->object;
         if (!form->methods->canRemove(form, BGSInventoryItem_GetInstanceData(entry, 0)) ||
-            (source == TESObjectREFR_pPlayerRefr && (BGSInventoryItem_IsQuestObject(entry, 0) || entry->object->type == 47))) {
+            (source == TESObjectREFR_pPlayerRefr && (BGSInventoryItem_IsQuestObject(entry, 0) || entry->object->cFormType == 47))) {
             ++index;
             continue;
         }

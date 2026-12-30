@@ -1091,7 +1091,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 
-struct hkLifoAllocatorState {
+struct hkLifoAllocator {
     void* vtable;
     void* m_impl;
     int m_slabSize;
@@ -1100,13 +1100,13 @@ struct hkLifoAllocatorState {
     void* m_firstNonLifoEnd;
 };
 
-void hkLifoAllocator_slowBlockFree(hkLifoAllocatorState* allocator, void* p, int numBytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, void* p, int numBytes);
 
 // src: PC_PDB_2019 0x141887e80
 void hkDeallocateStack_hkBool(hkBool* ptr, int n)
 {
     int numBytes = (n + 127) & ~127;
-    hkLifoAllocatorState* lifo = static_cast<hkLifoAllocatorState*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int alignedBytes = (numBytes + 15) & ~15;
     if (numBytes <= lifo->m_slabSize && ptr + alignedBytes == lifo->m_cur && lifo->m_firstNonLifoEnd != ptr) {
         lifo->m_cur = ptr;

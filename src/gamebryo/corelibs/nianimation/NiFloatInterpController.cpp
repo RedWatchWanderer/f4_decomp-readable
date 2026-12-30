@@ -64,7 +64,7 @@ void NiFloatInterpController_IsEqual(void)
 
 // @f4 0x141c56470
 namespace ns_NiFloatInterpController_CreatePoseInterpolator {
-class LightDimmerController {
+class NiFloatInterpController {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -133,9 +133,9 @@ public:
     virtual void ReadIntensity(float* value);
 };
 
-class FloatInterpolator_NiFloatInterpolator_ctor_float {
+class NiInterpolator {
 public:
-    explicit FloatInterpolator_NiFloatInterpolator_ctor_float(float value) throw();
+    explicit NiInterpolator(float value) throw();
     char data[0x30];
 };
 
@@ -143,7 +143,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned int*);
 
-FloatInterpolator_NiFloatInterpolator_ctor_float* NiFloatInterpController_CreatePoseInterpolator(LightDimmerController* controller)
+NiInterpolator* NiFloatInterpController_CreatePoseInterpolator(NiFloatInterpController* controller)
 {
     float intensity;
     controller->ReadIntensity(&intensity);
@@ -151,9 +151,9 @@ FloatInterpolator_NiFloatInterpolator_ctor_float* NiFloatInterpController_Create
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(FloatInterpolator_NiFloatInterpolator_ctor_float), 0, false);
+    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(NiInterpolator), 0, false);
     if (memory)
-        return new (memory) FloatInterpolator_NiFloatInterpolator_ctor_float(intensity);
+        return new (memory) NiInterpolator(intensity);
 
     return NULL;
 }

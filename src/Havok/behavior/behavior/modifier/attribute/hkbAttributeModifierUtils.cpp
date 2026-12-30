@@ -16,7 +16,7 @@ struct Assignments
     int32_t m_size;
 };
 
-struct AttributeModifier
+struct hkbAttributeModifier
 {
     char pad0[0x58];
     Assignments m_assignments;
@@ -33,14 +33,14 @@ struct Tracks
     int8_t m_storage;
 };
 
-struct GeneratorOutput
+struct hkbGeneratorOutput
 {
     Tracks* m_tracks;
 };
 
 // hkbAttributeModifierUtils::modifyInternal  // src: PDB 1.10.155
-void hkbAttributeModifierUtils_modifyInternal(const AttributeModifier* mod, const int32_t* attributeIdMap,
-                   GeneratorOutput* inOut)
+void hkbAttributeModifierUtils_modifyInternal(const hkbAttributeModifier* mod, const int32_t* attributeIdMap,
+                   hkbGeneratorOutput* inOut)
 {
     Tracks* tracks = inOut->m_tracks;
     if (tracks->m_numTracks > 6 && (tracks->m_storage & 0x10) == 0)

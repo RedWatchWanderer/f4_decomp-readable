@@ -1279,16 +1279,16 @@ namespace ns_BSTScatterTableBase_KillTable_IProcedureTreeExecState {
 // src: PDB 1.10.155
 
 // BSFixedString holds a reference-counted string pointer. // src: PDB 1.10.155
-struct KillTableFixedString
+struct BSFixedString
 {
-    const char *data;
+    const char *pData;
 };
 
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeExecState> const *,
 //     BSTScatterTableDefaultKVStorage> // src: PDB 1.10.155
 struct KillTableEntry
 {
-    KillTableFixedString Key; // +0
+    BSFixedString Key; // +0
     const void *Value;        // +8
     KillTableEntry *pNext;    // +0x10
 };
@@ -1304,9 +1304,9 @@ struct KillTableScatterTable
     KillTableEntry *pTable;  // +0x1818
 };
 
-typedef void (__fastcall *KillTableFunctor)(const KillTableFixedString *key, const void *const *value);
+typedef void (__fastcall *KillTableFunctor)(const BSFixedString *key, const void *const *value);
 
-void __fastcall BSFixedString_dtor(KillTableFixedString *str); // BSFixedString::~BSFixedString // src: PDB 1.10.155
+void __fastcall BSFixedString_dtor(BSFixedString *str); // BSFixedString::~BSFixedString // src: PDB 1.10.155
 
 void __fastcall BSTScatterTableBase_KillTable_IProcedureTreeExecState(KillTableScatterTable *table, KillTableFunctor functor, bool abFreeMemory)
 {
@@ -2315,9 +2315,9 @@ const void** AutoRegisterCreator_BGSProcedureKeepAnEyeOnExecState(const void** c
 
 // @f4 0x1406b66a0
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureLockUnlockExecState {
-struct ProcedureName
+struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 };
 struct ProcedureCreatorTable;
 struct ProcedureCreator
@@ -2338,10 +2338,10 @@ extern const ProcedureCreatorTable AutoRegisterFactory_vftable_BGSProcedureLockU
 extern const ProcedureCreatorTable AutoRegisterCreator_vftable_BGSProcedureLockUnlockExecState;
 
 ProcedureFactory* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-bool BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(ProcedureRegistry* registry, const ProcedureName* name,
+bool BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(ProcedureRegistry* registry, const BSFixedString* name,
                    ProcedureCreator** creator);
 
-ProcedureCreator* AutoRegisterCreator_ctor_BGSProcedureLockUnlockExecState(ProcedureCreator* creator, const ProcedureName* name)
+ProcedureCreator* AutoRegisterCreator_ctor_BGSProcedureLockUnlockExecState(ProcedureCreator* creator, const BSFixedString* name)
 {
     creator->vtable = &AutoRegisterFactory_vftable_BGSProcedureLockUnlockExecState;
     ProcedureCreator* registration = creator;
@@ -3365,9 +3365,9 @@ AutoRegisterFactory<BSTDerivedCreator<BGSProcedureKeepAnEyeOnExecState, IProcedu
 
 // @f4 0x1406b7460
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureLockUnlockExecState {
-struct ProcedureName
+struct BSFixedString
 {
-    const void* entry;
+    const void* pData;
 };
 
 struct ProcedureCreatorDispatch;
@@ -3390,10 +3390,10 @@ struct ProcedureFactory
 extern const ProcedureCreatorDispatch AutoRegisterFactory_vftable_BGSProcedureLockUnlockExecState;
 
 ProcedureFactory* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-bool BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(ProcedureRegistry* registry, const ProcedureName& name,
+bool BSTScatterTableBase_SetAtImpl_IProcedureTreeExecState(ProcedureRegistry* registry, const BSFixedString& name,
                    ProcedureCreator** creator);
 
-ProcedureCreator* AutoRegisterFactory_ctor_BGSProcedureLockUnlockExecState(ProcedureCreator* creator, const ProcedureName& name)
+ProcedureCreator* AutoRegisterFactory_ctor_BGSProcedureLockUnlockExecState(ProcedureCreator* creator, const BSFixedString& name)
 {
     creator->dispatch = &AutoRegisterFactory_vftable_BGSProcedureLockUnlockExecState;
     ProcedureCreator* registration = creator;
@@ -3881,17 +3881,17 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureWanderExecState(AutoRe
 
 // @f4 0x1406b7c50
 namespace ns_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_ctor {
-struct ConditionList;
+struct TESCondition;
 struct ArrayHeap;
 struct ArrayCount;
-void TESCondition_ctor(ConditionList* list) throw();
+void TESCondition_ctor(TESCondition* list) throw();
 void BSTArrayHeapAllocator_ctor(ArrayHeap* heap) throw();
 void BSTArrayBase_ctor(ArrayCount* count) throw();
 
 // The item's conditions.  src: reasoned name
-struct ConditionList {
-    void* head;
-    ConditionList() { TESCondition_ctor(this); }
+struct TESCondition {
+    void* pHead;
+    TESCondition() { TESCondition_ctor(this); }
 };
 
 // The heap block of an array; its constructor is the shared one.  src: BSTArray.h note
@@ -3919,7 +3919,7 @@ public:
     BGSProcedureTreeConditionalItem() {}
     virtual ~BGSProcedureTreeConditionalItem();
 
-    ConditionList conditions;
+    TESCondition conditions;
 };
 
 // src: RTTI
@@ -3953,17 +3953,17 @@ BGSTypedItem<BGSProcedureTreeRandom, BGSProcedureTreeBranch>::BGSTypedItem()
 
 // @f4 0x1406b7cd0
 namespace ns_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_ctor {
-struct ConditionList;
+struct TESCondition;
 struct ArrayHeap;
 struct ArrayCount;
-void TESCondition_ctor(ConditionList* list) throw();
+void TESCondition_ctor(TESCondition* list) throw();
 void BSTArrayHeapAllocator_ctor(ArrayHeap* heap) throw();
 void BSTArrayBase_ctor(ArrayCount* count) throw();
 
 // The item's conditions.  src: reasoned name
-struct ConditionList {
-    void* head;
-    ConditionList() { TESCondition_ctor(this); }
+struct TESCondition {
+    void* pHead;
+    TESCondition() { TESCondition_ctor(this); }
 };
 
 // The heap block of an array; its constructor is the shared one.  src: BSTArray.h note
@@ -3991,7 +3991,7 @@ public:
     BGSProcedureTreeConditionalItem() {}
     virtual ~BGSProcedureTreeConditionalItem();
 
-    ConditionList conditions;
+    TESCondition conditions;
 };
 
 // src: RTTI
@@ -4025,17 +4025,17 @@ BGSTypedItem<BGSProcedureTreeSequence, BGSProcedureTreeBranch>::BGSTypedItem()
 
 // @f4 0x1406b7d50
 namespace ns_BGSTypedItem_BGSProcedureTreeSimultaneous_BGSProcedureTreeBranch_ctor {
-struct ConditionList;
+struct TESCondition;
 struct ArrayHeap;
 struct ArrayCount;
-void TESCondition_ctor(ConditionList* list) throw();
+void TESCondition_ctor(TESCondition* list) throw();
 void BSTArrayHeapAllocator_ctor(ArrayHeap* heap) throw();
 void BSTArrayBase_ctor(ArrayCount* count) throw();
 
 // The item's conditions.  src: reasoned name
-struct ConditionList {
-    void* head;
-    ConditionList() { TESCondition_ctor(this); }
+struct TESCondition {
+    void* pHead;
+    TESCondition() { TESCondition_ctor(this); }
 };
 
 // The heap block of an array; its constructor is the shared one.  src: BSTArray.h note
@@ -4063,7 +4063,7 @@ public:
     BGSProcedureTreeConditionalItem() {}
     virtual ~BGSProcedureTreeConditionalItem();
 
-    ConditionList conditions;
+    TESCondition conditions;
 };
 
 // src: RTTI
@@ -4097,17 +4097,17 @@ BGSTypedItem<BGSProcedureTreeSimultaneous, BGSProcedureTreeBranch>::BGSTypedItem
 
 // @f4 0x1406b7dc0
 namespace ns_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_ctor {
-struct ConditionList;
+struct TESCondition;
 struct ArrayHeap;
 struct ArrayCount;
-void TESCondition_ctor(ConditionList* list) throw();
+void TESCondition_ctor(TESCondition* list) throw();
 void BSTArrayHeapAllocator_ctor(ArrayHeap* heap) throw();
 void BSTArrayBase_ctor(ArrayCount* count) throw();
 
 // The item's conditions.  src: reasoned name
-struct ConditionList {
-    void* head;
-    ConditionList() { TESCondition_ctor(this); }
+struct TESCondition {
+    void* pHead;
+    TESCondition() { TESCondition_ctor(this); }
 };
 
 // The heap block of an array; its constructor is the shared one.  src: BSTArray.h note
@@ -4135,7 +4135,7 @@ public:
     BGSProcedureTreeConditionalItem() {}
     virtual ~BGSProcedureTreeConditionalItem();
 
-    ConditionList conditions;
+    TESCondition conditions;
 };
 
 // src: RTTI
@@ -4481,12 +4481,12 @@ namespace ns_BGSProcedureTreeSequence_ctor {
 // The constructor of BGSProcedureTreeSequence: a procedure-tree branch that runs its children one after another.
 // src: RTTI (the three vtables it stores)
 
-class LocalTESCondition {
+class TESCondition {
 public:
-    void* head;  // 00
+    void* pHead;  // 00
 };
 
-void TESCondition_ctor(LocalTESCondition* a_condition);  // TESCondition's constructor
+void TESCondition_ctor(TESCondition* a_condition);  // TESCondition's constructor
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);   // BSTArrayHeapAllocator's constructor
 void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
 
@@ -4514,7 +4514,7 @@ class BGSProcedureTreeConditionalItem : public IProcedureTreeItem {
 public:
     BGSProcedureTreeConditionalItem() { TESCondition_ctor(&conditions); }
 
-    LocalTESCondition conditions;  // 08
+    TESCondition conditions;  // 08
 };
 
 // A procedure-tree item with child items.  src: RTTI
@@ -4550,7 +4550,7 @@ extern "C" void* BSTArrayHeapAllocator_ctor(void* aField);
 extern "C" void* BSTArrayBase_ctor(void* aField);
 
 // The exec state object.  src: reasoned name
-struct Self
+struct BGSProcedureTreeSimultaneousExecState
 {
     void* m_pVtbl;        // 0x00
     char m_a08[0x10];     // 0x08
@@ -4559,7 +4559,7 @@ struct Self
 
 // Initialises the simultaneous exec state.
 // src: reasoned name
-Self* BGSProcedureTreeSimultaneousExecState_ctor(Self* self)
+BGSProcedureTreeSimultaneousExecState* BGSProcedureTreeSimultaneousExecState_ctor(BGSProcedureTreeSimultaneousExecState* self)
 {
     self->m_pVtbl = BGSProcedureTreeSimultaneousExecState_vftable;
     char* sub = (char*)self + 8;
@@ -4571,17 +4571,17 @@ Self* BGSProcedureTreeSimultaneousExecState_ctor(Self* self)
 
 // @f4 0x1406b88d0
 namespace ns_BGSProcedureTreeStacked_ctor {
-struct ConditionList;
+struct TESCondition;
 struct ArrayHeap;
 struct ArrayCount;
-void TESCondition_ctor(ConditionList* list) throw();
+void TESCondition_ctor(TESCondition* list) throw();
 void BSTArrayHeapAllocator_ctor(ArrayHeap* heap) throw();
 void BSTArrayBase_ctor(ArrayCount* count) throw();
 
 // The item's conditions.  src: reasoned name
-struct ConditionList {
-    void* head;
-    ConditionList() { TESCondition_ctor(this); }
+struct TESCondition {
+    void* pHead;
+    TESCondition() { TESCondition_ctor(this); }
 };
 
 // The heap block of an array; its constructor is the shared one.  src: BSTArray.h note
@@ -4609,7 +4609,7 @@ public:
     BGSProcedureTreeConditionalItem() {}
     virtual ~BGSProcedureTreeConditionalItem();
 
-    ConditionList conditions;
+    TESCondition conditions;
 };
 
 // src: RTTI
@@ -4795,7 +4795,7 @@ void BSTScatterTableBase_dtor_IProcedureTreeItem(NamedScatterTable* table)
 // @f4 0x1406b9620
 namespace ns_BGSProcedureTreeConditionalItem_dtor {
 // Object with the vtable pointer at 0 and a stored member at 0x8.
-struct ImplObject {
+struct BGSProcedureTreeConditionalItem {
     void* vtable;
     char storage_0008;
 };
@@ -4805,7 +4805,7 @@ extern char IProcedureTreeItem_vftable;
 void TESCondition_dtor(void* storage);
 
 // Destroys the stored member, then leaves the object with the base vtable.
-void BGSProcedureTreeConditionalItem_dtor(ImplObject* object) {
+void BGSProcedureTreeConditionalItem_dtor(BGSProcedureTreeConditionalItem* object) {
     object->vtable = &BGSProcedureTreeConditionalItem_vftable;
     TESCondition_dtor(&object->storage_0008);
     object->vtable = &IProcedureTreeItem_vftable;
@@ -4819,14 +4819,14 @@ extern "C" void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* self
 extern "C" void* BGSProcedureTreeOneChildExecState_vftable;
 extern "C" void* IProcedureTreeExecState_vftable;
 
-struct Cls {
+struct BGSProcedureTreeOneChildExecState {
     void* vtable;
-    void* unk08;
+    void* pChildState;
 };
 
-extern "C" void BGSProcedureTreeOneChildExecState_dtor(Cls* self)
+extern "C" void BGSProcedureTreeOneChildExecState_dtor(BGSProcedureTreeOneChildExecState* self)
 {
-    void* rsi = self->unk08;
+    void* rsi = self->pChildState;
     self->vtable = &BGSProcedureTreeOneChildExecState_vftable;
     if (rsi != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rsi);
@@ -4838,7 +4838,7 @@ extern "C" void BGSProcedureTreeOneChildExecState_dtor(Cls* self)
             reinterpret_cast<void(*)(void*, void*)>(vtbl2[2])(result, rsi);
         }
     }
-    self->unk08 = nullptr;
+    self->pChildState = nullptr;
     self->vtable = &IProcedureTreeExecState_vftable;
 }
 }   // namespace ns_BGSProcedureTreeOneChildExecState_dtor
@@ -4867,17 +4867,17 @@ struct HeapArray {
 };
 
 // An object whose array sits at +0x18.  src: reasoned name
-struct ArrayOwner {
+struct BGSProcedureTreeRandomExecState {
     char unknown000[0x18];
     HeapArray array;
 
     void BGSProcedureTreeRandomExecState_dtor();
 };
 
-void BGSProcedureTreeOneChildExecState_dtor(ArrayOwner* owner);
+void BGSProcedureTreeOneChildExecState_dtor(BGSProcedureTreeRandomExecState* owner);
 
 // Tears the array down, then runs the base teardown.
-void ArrayOwner::BGSProcedureTreeRandomExecState_dtor()
+void BGSProcedureTreeRandomExecState::BGSProcedureTreeRandomExecState_dtor()
 {
     array.Destroy();
     BGSProcedureTreeOneChildExecState_dtor(this);
@@ -9824,14 +9824,14 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 
-struct PackageData
+struct BGSProcedureHoldPositionExecState
 {
-    PackageData* BGSProcedureHoldPositionExecState_scalar_deleting_dtor(uint32_t deletionFlags);
+    BGSProcedureHoldPositionExecState* BGSProcedureHoldPositionExecState_scalar_deleting_dtor(uint32_t deletionFlags);
 };
 
-void BGSProcedureHoldPositionExecState_dtor(PackageData* data);
+void BGSProcedureHoldPositionExecState_dtor(BGSProcedureHoldPositionExecState* data);
 
-PackageData* PackageData::BGSProcedureHoldPositionExecState_scalar_deleting_dtor(uint32_t deletionFlags)
+BGSProcedureHoldPositionExecState* BGSProcedureHoldPositionExecState::BGSProcedureHoldPositionExecState_scalar_deleting_dtor(uint32_t deletionFlags)
 {
     BGSProcedureHoldPositionExecState_dtor(this);
     if (deletionFlags & 1)
@@ -9957,15 +9957,15 @@ inline void GameHeapFree(void* memory)
 }
 
 // Execution state of a one-child procedure tree node (BGSProcedureTreeOneChildExecState).
-struct ProcedureTreeOneChildExecState
+struct BGSProcedureTreeOneChildExecState
 {
-    ProcedureTreeOneChildExecState* BGSProcedureTreeOneChildExecState_scalar_deleting_dtor(uint32_t flags);
+    BGSProcedureTreeOneChildExecState* BGSProcedureTreeOneChildExecState_scalar_deleting_dtor(uint32_t flags);
 };
 
-void BGSProcedureTreeOneChildExecState_dtor(ProcedureTreeOneChildExecState* controller);
+void BGSProcedureTreeOneChildExecState_dtor(BGSProcedureTreeOneChildExecState* controller);
 
 // Deleting destructor: runs the base destructor and frees the object when asked to.
-ProcedureTreeOneChildExecState* ProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_scalar_deleting_dtor(uint32_t flags)
+BGSProcedureTreeOneChildExecState* BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_scalar_deleting_dtor(uint32_t flags)
 {
     BGSProcedureTreeOneChildExecState_dtor(this);
     if (flags & 1)
@@ -10007,34 +10007,34 @@ BGSProcedureTreeRandom* BGSProcedureTreeRandom::BGSProcedureTreeRandom_scalar_de
 
 // @f4 0x1406bccf0
 namespace ns_BGSProcedureTreeRandomExecState_scalar_deleting_dtor {
-struct Object;
+struct BGSProcedureTreeRandomExecState;
 
-struct Object
+struct BGSProcedureTreeRandomExecState
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* iPermutationA_pBuffer; // +0x18
     uint8_t pad20[0x8];
-    int m28; // +0x28
+    int iPermutationA_iSize; // +0x28
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* BGSProcedureTreeOneChildExecState_dtor(Object*);
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* BGSProcedureTreeOneChildExecState_dtor(BGSProcedureTreeRandomExecState*);
+void* MemoryManager_Deallocate(void*, BGSProcedureTreeRandomExecState*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-Object* BGSProcedureTreeRandomExecState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BGSProcedureTreeRandomExecState* BGSProcedureTreeRandomExecState_scalar_deleting_dtor(BGSProcedureTreeRandomExecState* apArg1, int apArg2)
 {
-    if (apArg1->m18 != 0)
+    if (apArg1->iPermutationA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m18, apArg2);
-        apArg1->m28 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->iPermutationA_pBuffer, apArg2);
+        apArg1->iPermutationA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m28);
-    BSTArrayHeapAllocator_dtor(&apArg1->m18);
+    BSTArrayBase_dtor(&apArg1->iPermutationA_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->iPermutationA_pBuffer);
     BGSProcedureTreeOneChildExecState_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -10119,38 +10119,38 @@ void* BGSProcedureTreeSimultaneous_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x1406bcea0
 namespace ns_BGSProcedureTreeSimultaneousExecState_scalar_deleting_dtor {
-struct Object;
+struct BGSProcedureTreeSimultaneousExecState;
 
-struct Object
+struct BGSProcedureTreeSimultaneousExecState
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* ChildInfoA_pBuffer; // +0x8
     uint8_t pad10[0x8];
-    int m18; // +0x18
+    int ChildInfoA_iSize; // +0x18
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IProcedureTreeExecState_vftable[];
 extern unsigned char BGSProcedureTreeSimultaneousExecState_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* BGSProcedureTreeSimultaneousExecState_RecycleChildren(Object*, int);
+void* BGSProcedureTreeSimultaneousExecState_RecycleChildren(BGSProcedureTreeSimultaneousExecState*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-void* BGSProcedureTreeSimultaneousExecState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSProcedureTreeSimultaneousExecState_scalar_deleting_dtor(BGSProcedureTreeSimultaneousExecState* apArg1, int apArg2)
 {
     apArg1->m0 = BGSProcedureTreeSimultaneousExecState_vftable;
     BGSProcedureTreeSimultaneousExecState_RecycleChildren(apArg1, apArg2);
-    if (apArg1->m8 != 0)
+    if (apArg1->ChildInfoA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m8);
-        apArg1->m18 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->ChildInfoA_pBuffer);
+        apArg1->ChildInfoA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m18);
-    BSTArrayHeapAllocator_dtor(&apArg1->m8);
+    BSTArrayBase_dtor(&apArg1->ChildInfoA_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->ChildInfoA_pBuffer);
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
@@ -10436,22 +10436,22 @@ struct Item
     Object* object;
 };
 
-struct Collection
+struct BGSProcedureTreeSimultaneousExecState
 {
     uint8_t unknown000[8];
-    Item* data;
+    Item* ChildInfoA_pBuffer;
     uint8_t unknown010[8];
-    uint32_t count;
+    uint32_t ChildInfoA_iSize;
 };
 
-void BGSProcedureTreeSimultaneousExecState_CleanUp(Collection* collection, void* handler)
+void BGSProcedureTreeSimultaneousExecState_CleanUp(BGSProcedureTreeSimultaneousExecState* collection, void* handler)
 {
-    uint32_t count = collection->count;
+    uint32_t count = collection->ChildInfoA_iSize;
     Item* end = 0;
     Item* begin = 0;
     if (count != 0)
     {
-        begin = collection->data;
+        begin = collection->ChildInfoA_pBuffer;
         end = begin + count;
     }
     for (Item* item = begin; item != end; ++item)

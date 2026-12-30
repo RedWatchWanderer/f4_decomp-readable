@@ -137,23 +137,23 @@ bool TESScript_lambda_4b841932_operator_call(void* unused, Record** recordSlot) 
 
 // @f4 0x1404e06f0
 namespace ns_ScriptLocals_ctor {
-struct Object
+struct ScriptLocals
 {
-	unsigned __int64 u0;
+	unsigned __int64 m_pMasterScript;
 	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 m_pActionList;
+	unsigned __int64 m_pLocalList;
+	unsigned __int64 m_pScriptEffectData;
 };
 
 
-Object* ScriptLocals_ctor(Object* apThis)
+ScriptLocals* ScriptLocals_ctor(ScriptLocals* apThis)
 {
 	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u0 = 0;
-	apThis->u20 = 0;
+	apThis->m_pActionList = 0;
+	apThis->m_pLocalList = 0;
+	apThis->m_pMasterScript = 0;
+	apThis->m_pScriptEffectData = 0;
 	return apThis;
 }
 }   // namespace ns_ScriptLocals_ctor
@@ -187,37 +187,37 @@ void ScriptLocals_dtor(int64_t self)
 
 // @f4 0x1404e0770
 namespace ns_ScriptLocals_ClearActionFlags {
-struct Target
+struct ACTION_OBJECT
 {
     uint8_t unknown000[0x8];
-    uint32_t unknown008;
+    uint32_t iFlags;
 };
 
 struct Entry
 {
-    Target* first;
+    ACTION_OBJECT* first;
     Entry* next;
 };
 
-struct Owner
+struct ScriptLocals
 {
     uint8_t unknown000[0x10];
-    Entry* entries;
+    Entry* m_pActionList;
 };
 
-void ScriptLocals_ClearActionFlags(Owner* owner)
+void ScriptLocals_ClearActionFlags(ScriptLocals* owner)
 {
-    Entry* entry = owner->entries;
+    Entry* entry = owner->m_pActionList;
     if (entry)
     {
         uint32_t zero = 0;
         do
         {
-            Target* target = entry->first;
+            ACTION_OBJECT* target = entry->first;
             if (target)
             {
                 Entry* next = entry->next;
-                target->unknown008 = zero;
+                target->iFlags = zero;
                 entry = next;
             }
             else
@@ -286,40 +286,40 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) thro
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 // src: reasoned names from the record's key, initial state, and list links.
-struct Registration {
-    const void* object;
-    uint32_t state;
+struct ACTION_OBJECT {
+    const void* pForm;
+    uint32_t iFlags;
 };
 
 struct RegistrationNode {
-    RegistrationNode(Registration* registration = nullptr) throw() : registration(registration), next(nullptr) {}
+    RegistrationNode(ACTION_OBJECT* registration = nullptr) throw() : registration(registration), next(nullptr) {}
 
-    Registration* registration;
+    ACTION_OBJECT* registration;
     RegistrationNode* next;
 };
 
 // src: reasoned name for an object with a lazily allocated registration list.
-struct RegistrationOwner {
-    void* ownerData;
+struct ScriptLocals {
+    void* m_pMasterScript;
     void* registrationData;
-    RegistrationNode* registrations;
+    RegistrationNode* m_pActionList;
 };
 
 // src: reasoned name from the duplicate-key check and insertion at the list head.
-void ScriptLocals_AddActionObject(RegistrationOwner* owner, const void* object)
+void ScriptLocals_AddActionObject(ScriptLocals* owner, const void* object)
 {
     ScopedAllocationContext context(20);
 
-    if (!owner->registrations) {
+    if (!owner->m_pActionList) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        owner->registrations = new (MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(RegistrationNode), 0, false))
+        owner->m_pActionList = new (MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(RegistrationNode), 0, false))
             RegistrationNode();
     }
 
-    for (RegistrationNode* node = owner->registrations; node && node->registration; node = node->next) {
-        if (node->registration->object == object) {
+    for (RegistrationNode* node = owner->m_pActionList; node && node->registration; node = node->next) {
+        if (node->registration->pForm == object) {
             return;
         }
     }
@@ -327,12 +327,12 @@ void ScriptLocals_AddActionObject(RegistrationOwner* owner, const void* object)
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Registration* registration = static_cast<Registration*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Registration), 0, false));
-    registration->object = object;
-    registration->state = 0;
+    ACTION_OBJECT* registration = static_cast<ACTION_OBJECT*>(
+        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ACTION_OBJECT), 0, false));
+    registration->pForm = object;
+    registration->iFlags = 0;
 
-    RegistrationNode* head = owner->registrations;
+    RegistrationNode* head = owner->m_pActionList;
     if (head->registration) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -356,9 +356,9 @@ extern "C" void ScriptLocals_AddActionObject(void* self, void* a2, unsigned int 
 
 struct Node { void* m_p0; void* m_p8; };
 struct Entry { void* m_p0; unsigned int m_u8; };
-struct Self { char pad000[0x10]; Node* m_p10; };
+struct ScriptLocals { char pad000[0x10]; Node* m_p10; };
 
-bool ScriptLocals_CheckActionFlag(Self* self, void* apActionForm, unsigned int aiFlag)
+bool ScriptLocals_CheckActionFlag(ScriptLocals* self, void* apActionForm, unsigned int aiFlag)
 {
     for (Node* n = self->m_p10; n != NULL; n = (Node*)n->m_p8)
     {
@@ -549,44 +549,44 @@ extern "C" void ScriptLocals_ClearVariableList(void* pObject);
 extern "C" void* Script_CreateLocalList(void* pObject);
 
 // The object being initialised.  src: reasoned name
-struct InitObject {
-    void* m_pField00;   // +0x00
+struct ScriptLocals {
+    void* m_pMasterScript;   // +0x00
     uint8_t m_pad008[0x10];
-    void* m_pField18;   // +0x18
+    void* m_pLocalList;   // +0x18
 };
 
 // Initialises the object and stores the resolved argument.  src: reasoned name
-void ScriptLocals_InitializeData(InitObject* self, void* pArg)
+void ScriptLocals_InitializeData(ScriptLocals* self, void* pArg)
 {
     ScriptLocals_ClearActionList(self);
     ScriptLocals_ClearVariableList(self);
 
-    self->m_pField00 = pArg;
+    self->m_pMasterScript = pArg;
     if (pArg)
-        self->m_pField18 = Script_CreateLocalList(pArg);
+        self->m_pLocalList = Script_CreateLocalList(pArg);
 }
 }   // namespace ns_ScriptLocals_InitializeData
 
 // @f4 0x1404e0f40
 namespace ns_ScriptLocals_SetVariable {
-struct ValueEntry
+struct SCRIPT_LOCAL
 {
-    uint32_t id;
-    float value;
+    uint32_t uiID;
+    float fValue;
 };
 
 struct ValueLink
 {
-    ValueEntry* entry;
+    SCRIPT_LOCAL* entry;
     ValueLink* next;
 };
 
-struct ValueStore
+struct ScriptLocals
 {
-    void* virtualFunctions;
+    void* m_pMasterScript;
     uint64_t unknown08;
-    uint64_t unknown10;
-    ValueLink* values;
+    uint64_t m_pActionList;
+    ValueLink* m_pLocalList;
 };
 
 struct ValueCacheEntry
@@ -597,12 +597,12 @@ struct ValueCacheEntry
     uint32_t id;
 };
 
-extern __declspec(thread) ValueStore* Script_pLastScriptLocals;
+extern __declspec(thread) ScriptLocals* Script_pLastScriptLocals;
 extern __declspec(thread) ValueCacheEntry* Script_pLastRefObject;
 extern __declspec(thread) void* Script_pLastRefSearchScript;
 extern __declspec(thread) int32_t Script_iLastRefSearchIndex;
 
-inline void InvalidateValueCache(ValueStore* store, uint32_t id)
+inline void InvalidateValueCache(ScriptLocals* store, uint32_t id)
 {
     if (Script_pLastScriptLocals == store)
     {
@@ -617,20 +617,20 @@ inline void InvalidateValueCache(ValueStore* store, uint32_t id)
     }
 }
 
-void ScriptLocals_SetVariable(ValueStore* store, uint32_t id, float value)
+void ScriptLocals_SetVariable(ScriptLocals* store, uint32_t id, float value)
 {
-    ValueLink* link = store->values;
+    ValueLink* link = store->m_pLocalList;
     while (link)
     {
-        ValueEntry* entry = link->entry;
+        SCRIPT_LOCAL* entry = link->entry;
         if (!entry)
         {
             return;
         }
         link = link->next;
-        if (entry->id == id)
+        if (entry->uiID == id)
         {
-            entry->value = value;
+            entry->fValue = value;
             InvalidateValueCache(store, id);
             return;
         }
@@ -697,41 +697,41 @@ float ScriptLocals::GetVariable(uint32_t auiID, const Script* apScript) const {
 
 // @f4 0x1404e10a0
 namespace ns_ScriptLocals_IsReferenceVariable {
-struct Data
+struct SCRIPT_REFERENCED_OBJECT
 {
     uint8_t unknown000[0x18];
-    uint32_t unknown018;
+    uint32_t uiVariableID;
 };
 
 struct ListNode
 {
-    Data* unknown000;
+    SCRIPT_REFERENCED_OBJECT* unknown000;
     ListNode* unknown008;
 };
 
-struct Node
+struct Script
 {
     uint8_t unknown000[0x60];
-    ListNode unknown060;
+    ListNode listRefObjects;
 };
 
-struct Object
+struct ScriptLocals
 {
-    Node* unknown000;
+    Script* m_pMasterScript;
 };
 
-bool ScriptLocals_IsReferenceVariable(Object* object, uint32_t value)
+bool ScriptLocals_IsReferenceVariable(ScriptLocals* object, uint32_t value)
 {
-    Node* node = object->unknown000;
+    Script* node = object->m_pMasterScript;
     if (node == nullptr)
         return false;
-    ListNode* current = &node->unknown060;
+    ListNode* current = &node->listRefObjects;
     while (current != nullptr)
     {
-        Data* data = current->unknown000;
+        SCRIPT_REFERENCED_OBJECT* data = current->unknown000;
         if (data == nullptr)
             return false;
-        if (data->unknown018 == value)
+        if (data->uiVariableID == value)
             return true;
         current = current->unknown008;
     }
@@ -1015,25 +1015,25 @@ struct Member70
 	char data[0x8];
 };
 
-struct Object
+struct Script
 {
 	void** pVtable;
 	char pad08[0x58];
-	Member60 k60;
-	Member70 k70;
+	Member60 listRefObjects;
+	Member70 listVariables;
 };
 extern void* Script_vftable[];
-void Script_ClearData(Object* apThis);
+void Script_ClearData(Script* apThis);
 void BSSimpleList_ScriptVariable_dtor(void* apThis);
 void BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(Script* apThis);
 
-void Script_dtor(Object* apThis)
+void Script_dtor(Script* apThis)
 {
 	apThis->pVtable = Script_vftable;
 	Script_ClearData(apThis);
-	BSSimpleList_ScriptVariable_dtor(&apThis->k70);
-	BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(&apThis->k60);
+	BSSimpleList_ScriptVariable_dtor(&apThis->listVariables);
+	BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(&apThis->listRefObjects);
 	TESForm_dtor(apThis);
 }
 }   // namespace ns_Script_dtor
@@ -1233,21 +1233,21 @@ struct Keyword
 
 bool ScriptVariable_Compare(Condition* left, Condition* right);
 
-struct Description
+struct ScriptCompileData
 {
     char unk00[0x10];
-    CachedString name;         // 0x10
+    CachedString cScriptName;         // 0x10
     char unk20[0x10];
-    const uint8_t* bytes;      // 0x30
+    const uint8_t* pOutput;      // 0x30
     char unk38[0x08];
-    uint32_t unk40;            // 0x40
+    uint32_t header_refObjectCount;            // 0x40
     uint32_t byteCount;        // 0x44
     char unk48[0x08];
     SimpleList<Condition> conditions;  // 0x50
     SimpleList<Keyword> keywords;      // 0x60
 };
 
-class Record
+class Script
 {
 public:
     virtual void Slot00();
@@ -1268,30 +1268,30 @@ public:
     virtual const char* GetName();     // 0x1d0
 
     char unk08[0x1c];
-    uint32_t unk24;            // 0x24
+    uint32_t m_header_refObjectCount;            // 0x24
     uint32_t byteCount;        // 0x28
     char unk2c[0x14];
-    const uint8_t* bytes;      // 0x40
+    const uint8_t* m_data;      // 0x40
     char unk48[0x18];
     SimpleList<Keyword> keywords;      // 0x60
     SimpleList<Condition> conditions;  // 0x70
 };
 
 // Returns true when the description differs from the record.
-bool Script_NeedsUpdate(Record* record, Description* description)
+bool Script_NeedsUpdate(Script* record, ScriptCompileData* description)
 {
-    if (record->HasName() && description->name.GetLength()) {
-        const char* name = description->name.c_str();
+    if (record->HasName() && description->cScriptName.GetLength()) {
+        const char* name = description->cScriptName.c_str();
         if (_stricmp(record->GetName(), name) != 0)
             return true;
     }
     if (record->byteCount != description->byteCount)
         return true;
-    if (record->unk24 != description->unk40)
+    if (record->m_header_refObjectCount != description->header_refObjectCount)
         return true;
-    const uint8_t* theirBytes = description->bytes;
+    const uint8_t* theirBytes = description->pOutput;
     for (uint32_t i = 0; i < record->byteCount; ++i, ++theirBytes) {
-        if (record->bytes[i] != *theirBytes)
+        if (record->m_data[i] != *theirBytes)
             return true;
     }
 
@@ -1336,13 +1336,13 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The counters copied as one block.
-struct Counters {
+struct SCRIPT_HEADER {
     struct Pair {
         uint32_t first;
         uint32_t second;
     };
 
-    Counters& operator=(const Counters& other)
+    SCRIPT_HEADER& operator=(const SCRIPT_HEADER& other)
     {
         usage = other.usage;
         limits = other.limits;
@@ -1355,32 +1355,32 @@ struct Counters {
     uint32_t unknown10;
 };
 
-struct Settings {
-    bool GetShared() const { return (flags >> 3) & 1; }
+struct Script {
+    bool GetShared() const { return (iFormFlags >> 3) & 1; }
 
     uint8_t unknown00[0x10];
-    uint32_t flags;
+    uint32_t iFormFlags;
     uint8_t unknown14[0xc];
-    Counters counters;
-    void* extra;
+    SCRIPT_HEADER counters;
+    void* m_text;
     void* items;
     uint8_t unknown48[0x18];
     uint8_t firstList[0x10];
     uint8_t secondList[0x10];
 
-    void Script_CopyResultScript(const Settings* source);
+    void Script_CopyResultScript(const Script* source);
 };
 
-void Script_SetCompileData(Settings* settings, uint32_t size, void* items);
-void Script_ClearAllReferenceObjects(Settings* settings);
-void Script_CopyReferencedObjectList(const void* from, void* to, Settings* owner);
-void Script_ClearVariableList(Settings* settings);
-void Script_CopyVariableList(const void* from, void* to, Settings* owner);
-void Script_SetText(Settings* settings, void* extra);
-void TESForm_SetInitialized(Settings* settings, bool shared);
+void Script_SetCompileData(Script* settings, uint32_t size, void* items);
+void Script_ClearAllReferenceObjects(Script* settings);
+void Script_CopyReferencedObjectList(const void* from, void* to, Script* owner);
+void Script_ClearVariableList(Script* settings);
+void Script_CopyVariableList(const void* from, void* to, Script* owner);
+void Script_SetText(Script* settings, void* extra);
+void TESForm_SetInitialized(Script* settings, bool shared);
 
 // Copies the settings from source, rebuilding the lists that belong to this object.
-void Settings::Script_CopyResultScript(const Settings* source)
+void Script::Script_CopyResultScript(const Script* source)
 {
     if (source) {
         counters = source->counters;
@@ -1390,14 +1390,14 @@ void Settings::Script_CopyResultScript(const Settings* source)
         Script_CopyReferencedObjectList(source->firstList, firstList, this);
         Script_ClearVariableList(this);
         Script_CopyVariableList(source->secondList, secondList, this);
-        if (source->extra) {
-            Script_SetText(this, source->extra);
+        if (source->m_text) {
+            Script_SetText(this, source->m_text);
         } else {
-            void* block = extra;
+            void* block = m_text;
             if (block) {
                 GetMemoryManager().Deallocate(block, false);
             }
-            extra = 0;
+            m_text = 0;
         }
         TESForm_SetInitialized(this, source->GetShared());
     }
@@ -1413,22 +1413,22 @@ void* MemoryManager_Allocate(void* manager, size_t size, uint32_t a3, uint32_t a
 extern char MemoryManager_Instance_cbuffer[];
 extern BSSpinLock MemoryManager_Instance_uiinitFence;
 
-struct Owner {
+struct Script {
     uint64_t unk00, unk08, unk10, unk18, unk20;
-    uint32_t count;
-    uint32_t unk2c;
+    uint32_t m_header_dataSize;
+    uint32_t m_header_m_uiLastID;
     uint64_t unk30, unk38;
-    void* data;
+    void* m_data;
 };
 
-void Script_SetCompileData(Owner* self, uint32_t n, const void* src)
+void Script_SetCompileData(Script* self, uint32_t n, const void* src)
 {
-    auto old = self->data;
+    auto old = self->m_data;
     if (MemoryManager_Instance_uiinitFence.owningThread != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, false);
-    self->data = nullptr;
-    self->count = n;
+    self->m_data = nullptr;
+    self->m_header_dataSize = n;
     if (n == 0)
         return;
     size_t size = n;
@@ -1436,8 +1436,8 @@ void Script_SetCompileData(Owner* self, uint32_t n, const void* src)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* block = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
     memset(block, 0, size);
-    self->data = block;
-    memcpy(block, src, self->count);
+    self->m_data = block;
+    memcpy(block, src, self->m_header_dataSize);
 }
 }   // namespace ns_Script_SetCompileData
 
@@ -1461,16 +1461,16 @@ struct ContextSave
     uint32_t old;
 };
 
-struct ScrapBuffer
+struct AutoScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
 
-struct ScriptLocal
+struct ScriptVariable
 {
     uint64_t unk00[2];
     uint8_t  name[0x10];         // +0x10
@@ -1530,16 +1530,16 @@ bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void    TESFile_GetChunkData_char(TESFile* file, char* buffer);
 void    TESForm_LoadVMData(Script* form, TESFile* file);
 void    TESForm_LoadSoundTagComponent(Script* form, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint64_t size, uint32_t align);
-void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint64_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
-ScriptLocal* ScriptVariable_ctor_TESScriptVariable(ScriptLocal* local);
-void    ScriptVariable_Load(ScriptLocal* local, TESFile* file);
+ScriptVariable* ScriptVariable_ctor_TESScriptVariable(ScriptVariable* local);
+void    ScriptVariable_Load(ScriptVariable* local, TESFile* file);
 void    BSStringT_char_1_DynamicMemoryManagementPol_Set(void* name, const char* text, uint32_t length);
 
 bool Script::Load(TESFile* file)
 {
-    ScriptLocal* local = 0;
+    ScriptVariable* local = 0;
     if (TESFile_GetTESForm(file) != 0x16)
         return false;
     TESForm_LoadForm(this, file);
@@ -1553,9 +1553,9 @@ bool Script::Load(TESFile* file)
             case 'DIDE':
                 {
                     ContextSave context(0x62);
-                    ScrapBuffer buffer;
+                    AutoScrapBuffer buffer;
                     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-                    char* text = buffer.data;
+                    char* text = buffer.pPtr;
                     TESFile_GetChunkData_uint(file, text, file->chunkSize);
                     SetFormEditorID(text);
                     MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -1579,7 +1579,7 @@ bool Script::Load(TESFile* file)
                 {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    ScriptLocal* mem = (ScriptLocal*)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
+                    ScriptVariable* mem = (ScriptVariable*)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
                     if (mem)
                         local = ScriptVariable_ctor_TESScriptVariable(mem);
                     else
@@ -1678,9 +1678,9 @@ bool Script::Load(TESFile* file)
                 break;
             case 'RVCS':
                 if (local) {
-                    ScrapBuffer buffer;
+                    AutoScrapBuffer buffer;
                     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-                    char* text = buffer.data;
+                    char* text = buffer.pPtr;
                     TESFile_GetChunkData_uint(file, text, 0x200);
                     BSStringT_char_1_DynamicMemoryManagementPol_Set(local->name, text, 0);
                     MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -1938,13 +1938,13 @@ BSSimpleList<SCRIPT_LOCAL*>* Script_CreateLocalList(Script* thisPtr)
 // @f4 0x1404e25e0
 namespace ns_Script_Run {
 struct Script;
-struct ScriptReferencedObject {
+struct SCRIPT_REFERENCED_OBJECT {
   char header[0x10];
-  void *reference;
-  unsigned index;
+  void *pForm;
+  unsigned uiVariableID;
 };
 struct VariableNode {
-  ScriptReferencedObject *value;
+  SCRIPT_REFERENCED_OBJECT *value;
   VariableNode *next;
 };
 class BGSStoryEvent;
@@ -2019,9 +2019,9 @@ bool Script_Run(Script *script, TESObjectREFR *subject, ScriptLocals *locals,
     Script_pLastRefSearchScript = 0;
   for (VariableNode *node = &script->refObjects;
        node && (node->next || node->value); node = node->next) {
-    ScriptReferencedObject *ref = node->value;
-    if (ref && ref->index)
-      ref->reference = 0;
+    SCRIPT_REFERENCED_OBJECT *ref = node->value;
+    if (ref && ref->uiVariableID)
+      ref->pForm = 0;
   }
   return result;
 }
@@ -2057,19 +2057,19 @@ void Script_RunScriptEffectFinish(void* object, void* object2, void* object3)
 
 // @f4 0x1404e2940
 namespace ns_Script_RunScriptEffectUpdate {
-class Owner;
+class Script;
 struct Manager;
 
-Manager* ScriptRunManager_Instance(Owner* self);
-void ScriptRunManager_Run(Manager* manager, Owner* self, void* a, void* b, void* c, bool d, bool e, bool f, float g);
+Manager* ScriptRunManager_Instance(Script* self);
+void ScriptRunManager_Run(Manager* manager, Script* self, void* a, void* b, void* c, bool d, bool e, bool f, float g);
 
-class Owner
+class Script
 {
 public:
     void Script_RunScriptEffectUpdate(void* a, void* b, float g);
 };
 
-void Owner::Script_RunScriptEffectUpdate(void* a, void* b, float g)
+void Script::Script_RunScriptEffectUpdate(void* a, void* b, float g)
 {
     ScriptRunManager_Run(ScriptRunManager_Instance(this), this, a, b, 0, false, false, false, g);
 }
@@ -2244,7 +2244,7 @@ public:
     bool IsDeleted() const { return (flags >> 3) & 1; }
 };
 
-class RefHolder : public TESForm
+class Script : public TESForm
 {
 public:
     bool Script_CheckParentQuest(TESForm* other);
@@ -2254,14 +2254,14 @@ public:
     union
     {
         uint32_t refId;         // 0x58
-        TESForm* ref;
+        TESForm* pParentQuest;
     };
 };
 
-bool RefHolder::Script_CheckParentQuest(TESForm* other)
+bool Script::Script_CheckParentQuest(TESForm* other)
 {
     bool result = true;
-    if (ref && ref != other) {
+    if (pParentQuest && pParentQuest != other) {
         result = false;
         if (!IsDeleted()) {
             uint32_t id = refId;
@@ -3972,37 +3972,37 @@ void Script_ClearOptimizationsForVar(uint64_t apVarData, uint64_t auiVarID)
 
 // @f4 0x1404e5240
 namespace ns_Script_ClearLocalVariableRefObjects {
-struct ListEntry {
+struct SCRIPT_REFERENCED_OBJECT {
     char field_00[0x10];
-    uint64_t target;
-    int32_t active;
+    uint64_t pForm;
+    int32_t uiVariableID;
 };
 
 struct ListNode {
-    ListEntry* entry;
+    SCRIPT_REFERENCED_OBJECT* entry;
     ListNode* next;
 };
 
-struct ListOwner {
+struct Script {
     char field_00[0x60];
-    ListNode list;
+    ListNode listRefObjects;
 };
 
-extern __declspec(thread) ListOwner* Script_pLastRefSearchScript;
+extern __declspec(thread) Script* Script_pLastRefSearchScript;
 
-void Script_ClearLocalVariableRefObjects(ListOwner* owner)
+void Script_ClearLocalVariableRefObjects(Script* owner)
 {
     if (Script_pLastRefSearchScript == owner) {
         Script_pLastRefSearchScript = 0;
     }
-    ListNode* node = &owner->list;
+    ListNode* node = &owner->listRefObjects;
     while (node) {
         if (!node->next && !node->entry) {
             break;
         }
-        ListEntry* entry = node->entry;
-        if (entry && entry->active) {
-            entry->target = 0;
+        SCRIPT_REFERENCED_OBJECT* entry = node->entry;
+        if (entry && entry->uiVariableID) {
+            entry->pForm = 0;
         }
         node = node->next;
     }
@@ -4470,23 +4470,23 @@ struct BSString {
 };
 
 // A named entry: the name string, a pointer and a 32-bit value.
-struct NamedEntry {
+struct SCRIPT_REFERENCED_OBJECT {
     BSString name;
-    void* unk10;
-    uint32_t unk18;
+    void* pForm;
+    uint32_t uiVariableID;
 
-    NamedEntry* SCRIPT_REFERENCED_OBJECT_ctor(const NamedEntry& other);
+    SCRIPT_REFERENCED_OBJECT* SCRIPT_REFERENCED_OBJECT_ctor(const SCRIPT_REFERENCED_OBJECT& other);
 };
 
 // Copies another entry: an empty name set to the other's text, then the remaining fields.
-NamedEntry* NamedEntry::SCRIPT_REFERENCED_OBJECT_ctor(const NamedEntry& other)
+SCRIPT_REFERENCED_OBJECT* SCRIPT_REFERENCED_OBJECT::SCRIPT_REFERENCED_OBJECT_ctor(const SCRIPT_REFERENCED_OBJECT& other)
 {
     name.data = 0;
     name.length = 0;
     name.capacity = 0;
     name.BSStringT_char_1_DynamicMemoryManagementPol_Set(other.name.c_str(), 0);
-    unk10 = other.unk10;
-    unk18 = other.unk18;
+    pForm = other.pForm;
+    uiVariableID = other.uiVariableID;
     return this;
 }
 }   // namespace ns_SCRIPT_REFERENCED_OBJECT_ctor
@@ -4674,10 +4674,10 @@ void SCRIPT_REFERENCED_OBJECT_dtor(void* apArg1)
 
 // @f4 0x1404e5ef0
 namespace ns_ScriptVariable_dtor {
-struct Object
+struct ScriptVariable
 {
     uint8_t unknown000[0x10];
-    void* allocation;
+    void* cName_pString;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4685,15 +4685,15 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* counter);
 
-void ScriptVariable_dtor(Object* object)
+void ScriptVariable_dtor(ScriptVariable* object)
 {
-    void* allocation = object->allocation;
+    void* allocation = object->cName_pString;
     if (allocation != NULL)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(allocation, false);
-        object->allocation = NULL;
+        object->cName_pString = NULL;
     }
 }
 }   // namespace ns_ScriptVariable_dtor
@@ -4892,11 +4892,11 @@ ConcreteFormFactory<Script, 22>* ConcreteObjectFormFactory_Script_22_66_9_scalar
 
 // @f4 0x1404e61e0
 namespace ns_SCRIPT_REFERENCED_OBJECT_scalar_deleting_dtor {
-struct Object;
+struct SCRIPT_REFERENCED_OBJECT;
 
-struct Object
+struct SCRIPT_REFERENCED_OBJECT
 {
-    void* m0; // +0x0
+    void* cEditorID_pString; // +0x0
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4904,20 +4904,20 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-Object* SCRIPT_REFERENCED_OBJECT_scalar_deleting_dtor(Object* apArg1, int apArg2)
+SCRIPT_REFERENCED_OBJECT* SCRIPT_REFERENCED_OBJECT_scalar_deleting_dtor(SCRIPT_REFERENCED_OBJECT* apArg1, int apArg2)
 {
-    void* value3 = apArg1->m0;
-    if (apArg1->m0 != 0)
+    void* value3 = apArg1->cEditorID_pString;
+    if (apArg1->cEditorID_pString != 0)
     {
-        void* value2 = apArg1->m0;
+        void* value2 = apArg1->cEditorID_pString;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value = apArg1->m0;
+            void* value = apArg1->cEditorID_pString;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             value2 = value;
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-        apArg1->m0 = 0;
+        apArg1->cEditorID_pString = 0;
         value3 = value2;
     }
     if ((apArg2 & 1) != 0)
@@ -4971,23 +4971,23 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
 void MemoryManager_Deallocate(HeapManager* manager, void* memory, bool alignedBlock);
 
-struct BufferOwner {
+struct ScriptVariable {
     uint64_t unk00;
     uint64_t unk08;
-    void* buffer;
+    void* cName_pString;
 
-    BufferOwner* ScriptVariable_scalar_deleting_dtor(uint32_t flags);
+    ScriptVariable* ScriptVariable_scalar_deleting_dtor(uint32_t flags);
 };
 
 // Deleting destructor: frees the owned buffer, then the object itself when bit 0 of flags is set.
-BufferOwner* BufferOwner::ScriptVariable_scalar_deleting_dtor(uint32_t flags)
+ScriptVariable* ScriptVariable::ScriptVariable_scalar_deleting_dtor(uint32_t flags)
 {
-    void* memory = buffer;
+    void* memory = cName_pString;
     if (memory) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-        buffer = 0;
+        cName_pString = 0;
     }
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5335,29 +5335,29 @@ void* BSSimpleList_ScriptVariable_GetItem(void* self) { return self; }
 
 // @f4 0x1404e6870
 namespace ns_ScriptLocals_GetLocalList_TESScript {
-struct UnkObject {
-    uint64_t unk00;
+struct ScriptLocals {
+    uint64_t m_pMasterScript;
     uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+    uint64_t m_pActionList;
+    void* m_pLocalList;
 };
 
-void* ScriptLocals_GetLocalList_TESScript(UnkObject* self) {
-    return self->unk18;
+void* ScriptLocals_GetLocalList_TESScript(ScriptLocals* self) {
+    return self->m_pLocalList;
 }
 }   // namespace ns_ScriptLocals_GetLocalList_TESScript
 
 // @f4 0x1404e6880
 namespace ns_ScriptLocals_GetLocalList_TESScript_2 {
-struct UnkObject {
-    uint64_t unk00;
+struct ScriptLocals {
+    uint64_t m_pMasterScript;
     uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+    uint64_t m_pActionList;
+    void* m_pLocalList;
 };
 
-void* ScriptLocals_GetLocalList_TESScript_2(UnkObject* self) {
-    return self->unk18;
+void* ScriptLocals_GetLocalList_TESScript_2(ScriptLocals* self) {
+    return self->m_pLocalList;
 }
 }   // namespace ns_ScriptLocals_GetLocalList_TESScript_2
 
@@ -5454,46 +5454,46 @@ unsigned ConcreteObjectFormFactory<Script, 22, 66, 9>::GetObjectType() const
 
 // @f4 0x1404e6900
 namespace ns_Script_GetReferencedObjectList {
-struct UnkObject {
+struct Script {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_text;
+    uint64_t m_data;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t pParentQuest;
     uint8_t unk60;
 };
 
-void* Script_GetReferencedObjectList(UnkObject* self) {
+void* Script_GetReferencedObjectList(Script* self) {
     return &self->unk60;
 }
 }   // namespace ns_Script_GetReferencedObjectList
 
 // @f4 0x1404e6910
 namespace ns_ScriptCompileData_GetReferencedObjectList {
-struct UnkObject {
-    uint64_t unk00;
+struct ScriptCompileData {
+    uint64_t input;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t cScriptName_pString;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pOutput;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t listVariables_m_item;
+    uint64_t listVariables_m_pkNext;
     uint8_t unk60;
 };
 
-void* ScriptCompileData_GetReferencedObjectList(UnkObject* self) {
+void* ScriptCompileData_GetReferencedObjectList(ScriptCompileData* self) {
     return &self->unk60;
 }
 }   // namespace ns_ScriptCompileData_GetReferencedObjectList
@@ -5502,133 +5502,133 @@ void* ScriptCompileData_GetReferencedObjectList(UnkObject* self) {
 namespace ns_TESQuest_GetScriptProcessingDelay {
 // TESQuest_GetScriptProcessingDelay: returns the float at +0xF0.
 // src: reasoned (name unknown)
-struct Object {
+struct TESQuest {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t strFullName;  // 30
+    uint64_t InstanceDataA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
+    uint64_t FileOffsetA_pBuffer;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t pAliasesA_pBuffer;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
+    uint64_t pAliasedLocMap_pTerminator;  // A0
     uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pAliasedLocMap_pTable;  // B0
+    uint64_t hAliasedHandlesA_pBuffer;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    float    value;  // F0
+    uint64_t AliasAccessLock;  // D0
+    uint64_t pNonDormantLocation;  // D8
+    uint64_t pQuestCompleteXPGlobal;  // E0
+    uint64_t cSWFFile;  // E8
+    float    data_fQuestDelayTime;  // F0
 
     float TESQuest_GetScriptProcessingDelay();
 };
 
-float Object::TESQuest_GetScriptProcessingDelay()
+float TESQuest::TESQuest_GetScriptProcessingDelay()
 {
-    return value;
+    return data_fQuestDelayTime;
 }
 }   // namespace ns_TESQuest_GetScriptProcessingDelay
 
 // @f4 0x1404e6930
 namespace ns_Script_GetText {
-struct UnkObject {
+struct Script {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    void* unk38;
+    void* m_text;
 };
 
-void* Script_GetText(UnkObject* self) {
-    return self->unk38;
+void* Script_GetText(Script* self) {
+    return self->m_text;
 }
 }   // namespace ns_Script_GetText
 
 // @f4 0x1404e6940
 namespace ns_Script_GetVariableList_TESScript {
-struct UnkObject {
+struct Script {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_text;
+    uint64_t m_data;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pParentQuest;
+    uint64_t listRefObjects_m_item;
+    uint64_t listRefObjects_m_pkNext;
     uint8_t unk70;
 };
 
-void* Script_GetVariableList_TESScript(UnkObject* self) {
+void* Script_GetVariableList_TESScript(Script* self) {
     return &self->unk70;
 }
 }   // namespace ns_Script_GetVariableList_TESScript
 
 // @f4 0x1404e6950
 namespace ns_Script_GetVariableList_TESScript_2 {
-struct UnkObject {
+struct Script {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_text;
+    uint64_t m_data;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t pParentQuest;
+    uint64_t listRefObjects_m_item;
+    uint64_t listRefObjects_m_pkNext;
     uint8_t unk70;
 };
 
-void* Script_GetVariableList_TESScript_2(UnkObject* self) {
+void* Script_GetVariableList_TESScript_2(Script* self) {
     return &self->unk70;
 }
 }   // namespace ns_Script_GetVariableList_TESScript_2
 
 // @f4 0x1404e6960
 namespace ns_ScriptCompileData_GetVariableList {
-struct UnkObject {
-    uint64_t unk00;
+struct ScriptCompileData {
+    uint64_t input;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t cScriptName_pString;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pOutput;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint8_t unk50;
 };
 
-void* ScriptCompileData_GetVariableList(UnkObject* self) {
+void* ScriptCompileData_GetVariableList(ScriptCompileData* self) {
     return &self->unk50;
 }
 }   // namespace ns_ScriptCompileData_GetVariableList
@@ -5747,23 +5747,23 @@ void BSCriticalSection_Leave(void)
 
 // @f4 0x1404e6a40
 namespace ns_Script_QParentQuest {
-struct UnkObject {
+struct Script {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t m_text;
+    uint64_t m_data;
     uint64_t unk48;
     uint64_t unk50;
-    void* unk58;
+    void* pParentQuest;
 };
 
-void* Script_QParentQuest(UnkObject* self) {
-    return self->unk58;
+void* Script_QParentQuest(Script* self) {
+    return self->pParentQuest;
 }
 }   // namespace ns_Script_QParentQuest
 

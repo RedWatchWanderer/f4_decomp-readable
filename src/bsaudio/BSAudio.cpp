@@ -70,27 +70,27 @@ void BSAudio_Shutdown(UnkObject* self) {
 // @f4 0x141aee410
 namespace ns_BSAudio_GetListenerPosition {
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
-extern Member NiPoint3_INFINITY_POINT3;
+extern NiPoint3 NiPoint3_INFINITY_POINT3;
 
 // The part's member at +0x8.  src: reasoned name
-struct Part {
+struct BSAudioListener {
     char unknown000[0x8];
-    Member member;
+    NiPoint3 member;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct BSAudio {
     char unknown000[0x8];
-    Part* part;
+    BSAudioListener* part;
 
-    Member* BSAudio_GetListenerPosition() const;
+    NiPoint3* BSAudio_GetListenerPosition() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::BSAudio_GetListenerPosition() const
+NiPoint3* BSAudio::BSAudio_GetListenerPosition() const
 {
     return part ? &part->member : &NiPoint3_INFINITY_POINT3;
 }
@@ -99,29 +99,29 @@ Member* Owner::BSAudio_GetListenerPosition() const
 // @f4 0x141aee430
 namespace ns_BSAudio_GetListenerFront {
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
-extern Member NiPoint3_UNIT_X;
+extern NiPoint3 NiPoint3_UNIT_X;
 
 // The part's member at +0x14.  src: reasoned name
-struct Part {
+struct BSAudioListener {
     char unknown000[0x14];
-    Member member;
+    NiPoint3 FrontOrientation;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct BSAudio {
     char unknown000[0x8];
-    Part* part;
+    BSAudioListener* part;
 
-    Member* BSAudio_GetListenerFront() const;
+    NiPoint3* BSAudio_GetListenerFront() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::BSAudio_GetListenerFront() const
+NiPoint3* BSAudio::BSAudio_GetListenerFront() const
 {
-    return part ? &part->member : &NiPoint3_UNIT_X;
+    return part ? &part->FrontOrientation : &NiPoint3_UNIT_X;
 }
 }   // namespace ns_BSAudio_GetListenerFront
 

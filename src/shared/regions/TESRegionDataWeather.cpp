@@ -9,43 +9,43 @@
 
 // @f4 0x140290900
 namespace ns_TESRegionDataWeather_ctor {
-struct Member10
+struct TESWeatherList
 {
 	char data[0x8];
 };
 
-struct Object
+struct TESRegionDataWeather
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10 k10;
+	TESWeatherList weatherList;
 };
-void TESRegionData_ctor(Object* apThis);
+void TESRegionData_ctor(TESRegionDataWeather* apThis);
 extern void* TESRegionDataWeather_vftable[];
 void TESWeatherList_ctor(void* apThis);
 
-Object* TESRegionDataWeather_ctor(Object* apThis)
+TESRegionDataWeather* TESRegionDataWeather_ctor(TESRegionDataWeather* apThis)
 {
 	TESRegionData_ctor(apThis);
 	apThis->pVtable = TESRegionDataWeather_vftable;
-	TESWeatherList_ctor(&apThis->k10);
+	TESWeatherList_ctor(&apThis->weatherList);
 	return apThis;
 }
 }   // namespace ns_TESRegionDataWeather_ctor
 
 // @f4 0x140290930
 namespace ns_TESRegionDataWeather_ctor_2 {
-struct WeatherList
+struct TESWeatherList
 {
-    void* entries;
+    void* m_item;
     uint32_t count;
     uint32_t capacity;
 };
 
 class RegionData;
 void TESRegionData_ctor_2(RegionData* data, const RegionData& source) throw();
-void TESWeatherList_ctor(WeatherList* list) throw();
-void TESWeatherList_CopyComponent(WeatherList* list, const WeatherList& source, uint32_t startIndex) throw();
+void TESWeatherList_ctor(TESWeatherList* list) throw();
+void TESWeatherList_CopyComponent(TESWeatherList* list, const TESWeatherList& source, uint32_t startIndex) throw();
 
 class __declspec(novtable) RegionData
 {
@@ -70,7 +70,7 @@ public:
     }
 
     TESRegionDataWeather* TESRegionDataWeather_ctor_2(const TESRegionDataWeather& source);
-    WeatherList weather;
+    TESWeatherList weather;
 };
 
 TESRegionDataWeather* TESRegionDataWeather::TESRegionDataWeather_ctor_2(const TESRegionDataWeather& source)
@@ -115,9 +115,9 @@ uint64_t TESRegionDataWeather_ctor_TESRegionData(uint64_t self, uint64_t aData)
 
 // @f4 0x140290a10
 namespace ns_TESRegionDataWeather_LoadRegionDataWeather {
-struct Object;
+struct TESRegionDataWeather;
 
-struct Object
+struct TESRegionDataWeather
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -125,7 +125,7 @@ struct Object
 
 void TESWeatherList_LoadWeatherListChunk(void*);
 
-void TESRegionDataWeather_LoadRegionDataWeather(Object* apArg1)
+void TESRegionDataWeather_LoadRegionDataWeather(TESRegionDataWeather* apArg1)
 {
     TESWeatherList_LoadWeatherListChunk(&apArg1->m10);
 }
@@ -142,7 +142,7 @@ unsigned int TESRegionDataWeather_GetID(const TESRegionDataWeather*)
 // @f4 0x140290a30
 namespace ns_TESRegionDataWeather_Copy {
 struct Result1;
-struct Object;
+struct TESRegionDataWeather;
 
 struct Member10_Result1
 {
@@ -156,7 +156,7 @@ struct Result1
 	Member10_Result1 k10;
 };
 
-struct Object
+struct TESRegionDataWeather
 {
 	char pad00[0x10];
 	Member10_Object k10;
@@ -166,11 +166,11 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* TESRegionDataWeather_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void TESRegionData_ctor_2(Result1*, Object*);
+void TESRegionData_ctor_2(Result1*, TESRegionDataWeather*);
 void TESWeatherList_ctor(void*);
 void TESWeatherList_CopyComponent(void*, void*, unsigned int);
 
-Result1* TESRegionDataWeather_Copy(Object* apThis)
+Result1* TESRegionDataWeather_Copy(TESRegionDataWeather* apThis)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -249,26 +249,26 @@ void TESRegionDataWeather_dtor(void* param) {
 // @f4 0x140290cc0
 namespace ns_TESRegionDataWeather_scalar_deleting_dtor {
 class TESRegionDataWeather;
-struct RegionWeatherList;
+struct TESWeatherList;
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void TESWeatherList_dtor(RegionWeatherList* weather);
+void TESWeatherList_dtor(TESWeatherList* weather);
 void TESRegionData_dtor(TESRegionDataWeather* regionData);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct RegionWeatherList
+struct TESWeatherList
 {
-    void* first;
+    void* m_item;
 };
 
 class TESRegionDataWeather
 {
     void* regionDataState;
-    RegionWeatherList weather;
+    TESWeatherList weather;
 
 public:
     virtual ~TESRegionDataWeather()

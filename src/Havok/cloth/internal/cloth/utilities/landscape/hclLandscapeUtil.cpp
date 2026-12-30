@@ -245,7 +245,7 @@ struct OverridableSimulationInfo
     float m_collisionTolerance; // 0x14
 };
 
-struct SimClothData
+struct hclSimClothData
 {
     LandscapeCollisionData m_landscapeCollisionData;
 };
@@ -255,16 +255,16 @@ struct ParticlePositions
     void* m_data;
 };
 
-struct SimClothInstance
+struct hclSimClothInstance
 {
     char pad0[0x10];
-    SimClothData* m_simClothData;                    // 0x10
+    hclSimClothData* m_simClothData;                    // 0x10
     ParticlePositions m_particlePositions;            // 0x18
     char pad1[8];
     ParticlePositions m_particlePositionsPrevious;    // 0x28
 };
 
-struct ConvexShape
+struct hclShape
 {
     char pad0[0x10];
     int m_type; // 0x10
@@ -272,7 +272,7 @@ struct ConvexShape
 
 struct Convex
 {
-    ConvexShape* m_convex; // 0x00
+    hclShape* m_convex; // 0x00
 };
 
 struct ParticleAabbs
@@ -287,7 +287,7 @@ struct SimdFloat
 
 extern "C"
 {
-    const OverridableSimulationInfo* hclSimClothInstance_getSimulationInfo(const SimClothInstance* instance); // getSimulationInfo
+    const OverridableSimulationInfo* hclSimClothInstance_getSimulationInfo(const hclSimClothInstance* instance); // getSimulationInfo
     void collideParticlesAndConvex_hclSphereShape(void* data, void* prev, int num, void* aabbs, const Convex* convex, const SimdFloat* radius, const SimdFloat* tolerance, void* planes);
     void collideParticlesAndConvex_hclCapsuleShape(void* data, void* prev, int num, void* aabbs, const Convex* convex, const SimdFloat* radius, const SimdFloat* tolerance, void* planes);
     void collideParticlesAndConvex_hclTaperedCapsuleShape(void* data, void* prev, int num, void* aabbs, const Convex* convex, const SimdFloat* radius, const SimdFloat* tolerance, void* planes);
@@ -297,7 +297,7 @@ extern "C"
     void collideParticlesAndConvex_hclPlaneShape(void* data, void* prev, int num, void* aabbs, const Convex* convex, const SimdFloat* radius, const SimdFloat* tolerance, void* planes);
 }
 
-void hclLandscapeUtil_computeContactPlanesAddConvex(const SimClothInstance* instance, const Convex* convex, const ParticleAabbs* particleAabbs, int numActiveParticles, void* contactPlanes)
+void hclLandscapeUtil_computeContactPlanesAddConvex(const hclSimClothInstance* instance, const Convex* convex, const ParticleAabbs* particleAabbs, int numActiveParticles, void* contactPlanes)
 {
     if (convex == nullptr)
         return;
@@ -313,7 +313,7 @@ void hclLandscapeUtil_computeContactPlanesAddConvex(const SimClothInstance* inst
     SimdFloat tolerance;
     tolerance.m_real = _mm_set1_ps(info->m_collisionTolerance);
 
-    const ConvexShape* shape = convex->m_convex;
+    const hclShape* shape = convex->m_convex;
 
     switch (shape->m_type)
     {
@@ -636,7 +636,7 @@ extern const hkVector4f clampVector;
 extern const hkVector4f maxVector;
 extern const hkSimdFloat32 maxLength;
 
-struct TriangleCache
+struct _TriangleCache
 {
 	hkVector4f m_e01;
 	hkVector4f m_e02;
@@ -649,7 +649,7 @@ struct TriangleCache
 };
 
 // src: PC_PDB_2019 0x141fb9460
-void pointTriangleDistance_VectorCode(const hkVector4f& pos, const hkVector4f* __restrict v, const TriangleCache& cache,
+void pointTriangleDistance_VectorCode(const hkVector4f& pos, const hkVector4f* __restrict v, const _TriangleCache& cache,
 	hkVector4f& normalDists, hkVector4f& posAndDistanceOut)
 {
 	const hkVector4f v0 = v[0];
@@ -1588,13 +1588,13 @@ namespace ns_setupCacheInternal {
 extern const __m128 hkMath_hkSse_floatThree;   // 3.0f in every lane
 extern const __m128 hkMath_hkSse_floatHalf;   // 0.5f in every lane
 
-struct Triangle
+struct hkVector4f
 {
     __m128 vertices[3];
 };
 
 // Edge directions, normal, their lengths and the in-plane edge perpendiculars of a triangle.
-struct TriangleFrame
+struct _TriangleCache
 {
     __m128 edges[3];        // 0x00: b-a, c-a, c-b (normalized at the end)
     __m128 normal;          // 0x30
@@ -1628,7 +1628,7 @@ static inline __m128 InvSqrt(__m128 r)
     return _mm_mul_ps(he, _mm_sub_ps(hkMath_hkSse_floatThree, ree));
 }
 
-void setupCacheInternal(const Triangle* triangle, TriangleFrame* frame)
+void setupCacheInternal(const hkVector4f* triangle, _TriangleCache* frame)
 {
     const __m128 e0 = _mm_sub_ps(triangle->vertices[1], triangle->vertices[0]);
     const __m128 e2 = _mm_sub_ps(triangle->vertices[2], triangle->vertices[1]);

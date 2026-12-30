@@ -1300,7 +1300,7 @@ extern __declspec(thread) int32_t etMemContextS;
 NativeInputLayerFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeInputLayerFunction* function, const char* name,
                                    const char* scriptClass, bool isStatic, uint32_t parameterCount);
 
-struct ScriptType
+struct TypeInfo
 {
     enum PrimitiveKind { kNone = 0 };
 
@@ -1316,7 +1316,7 @@ struct ScriptType
         Primitive primitive;
     };
 
-    explicit ScriptType(PrimitiveKind kind)
+    explicit TypeInfo(PrimitiveKind kind)
         : encoding(0)
     {
         primitive.kind = kind;
@@ -1338,7 +1338,7 @@ struct NativeInputLayerFunction
     const char* name;
     const char* scriptClass;
     const char* stateName;
-    ScriptType returnType;
+    TypeInfo returnType;
     void* parameters;
     uint32_t parameterCount;
     uint32_t parameterCapacity;
@@ -1359,7 +1359,7 @@ NativeInputLayerFunction* NativeInputLayerFunction::BSScript_NativeFunction0_BSI
 
     AllocationContextScope scope;
     scope.Enter();
-    returnType = ScriptType(ScriptType::kNone);
+    returnType = TypeInfo(TypeInfo::kNone);
     scope.Leave();
     return this;
 }
@@ -1371,14 +1371,14 @@ extern char BSScript_NativeFunction0_BSInputEnableLayer_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
 
-struct TypeCode {
+struct TypeInfo {
     struct Fields {
-        uint32_t type;
+        uint32_t uData_eRawType;
         uint32_t field_04;
     };
-    TypeCode() { raw = 0; }
+    TypeInfo() { uData = 0; }
     union {
-        uint64_t raw;
+        uint64_t uData;
         Fields fields;
     };
 };
@@ -1395,7 +1395,7 @@ struct ScopedTag {
 struct Function {
     void* vtable;
     char field_08[0x20];
-    TypeCode returnType;
+    TypeInfo returnType;
     char field_30[0x20];
     void* callback;
 };
@@ -1405,8 +1405,8 @@ Function* BSScript_NativeFunction0_BSInputEnableLayer_bool_ctor(Function* object
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_BSInputEnableLayer_bool_vftable;
-    TypeCode code;
-    code.fields.type = 5;
+    TypeInfo code;
+    code.fields.uData_eRawType = 5;
     ScopedTag scope(5);
     object->returnType = code;
     return object;
@@ -1615,32 +1615,32 @@ extern char BSScript_NativeFunction1_BSInputEnableLayer_void_bool_vftable;
 extern __declspec(thread) int etMemContextS;
 
 // An eight byte type descriptor: the type code and a reserved word.
-union TypeDesc {
-    uint64_t raw;
+union TypeInfo {
+    uint64_t uData;
 
     struct {
         uint32_t type;
         uint32_t reserved;
     } value;
 
-    explicit TypeDesc(uint32_t code) {
-        raw = 0;
+    explicit TypeInfo(uint32_t code) {
+        uData = 0;
         value.type = code;
     }
 
-    ~TypeDesc() { raw = 0; }
-    TypeDesc& operator=(const TypeDesc& other) { raw = other.raw; return *this; }
+    ~TypeInfo() { uData = 0; }
+    TypeInfo& operator=(const TypeInfo& other) { uData = other.uData; return *this; }
 };
 
 struct SlotOwner {
     uint64_t field_00;
-    TypeDesc type;
+    TypeInfo type;
 };
 
 struct ScopeObject {
     void* vtable;
     uint8_t field_08[0x20];
-    TypeDesc field_28;
+    TypeInfo field_28;
     SlotOwner* field_30;
     uint8_t field_38[0x18];
     void* field_50;
@@ -1664,9 +1664,9 @@ ScopeObject* BSScript_NativeFunction1_BSInputEnableLayer_void_bool_ctor(ScopeObj
     object->vtable = &BSScript_NativeFunction1_BSInputEnableLayer_void_bool_vftable;
     object->field_50 = extra;
     AllocationTagScope scope(0x12);
-    object->field_28 = TypeDesc(0);
+    object->field_28 = TypeInfo(0);
     SlotOwner* owner = object->field_30;
-    owner->type = TypeDesc(5);
+    owner->type = TypeInfo(5);
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction1_BSInputEnableLayer_void_bool_ctor
@@ -2606,10 +2606,10 @@ struct NativeFunctionOwner {
 };
 
 // Argument block: the first pointer is the object the calls below operate on, and the count is checked before use.
-struct ScriptArgumentBlock {
-    void* first;
+struct StackFrame {
+    void* rkParent;
     char pad8[0x30];
-    uint32_t count;
+    uint32_t uiSize;
 };
 
 // Value returned by the lookup; its second word is tested for presence.
@@ -2618,18 +2618,18 @@ struct ScriptValueRef {
     void* value;
 };
 
-uint32_t BSScript_Stack_GetPageForFrame(void* head, ScriptArgumentBlock* args, void* object, int32_t mode);
-ScriptValueRef* BSScript_Stack_GetStackFrameVariable(void* head, ScriptArgumentBlock* args, void* none, int32_t status);
+uint32_t BSScript_Stack_GetPageForFrame(void* head, StackFrame* args, void* object, int32_t mode);
+ScriptValueRef* BSScript_Stack_GetStackFrameVariable(void* head, StackFrame* args, void* none, int32_t status);
 int32_t BSScript_TypeInfo_GetRawType(ScriptValueRef* ref);
 bool BSScript_NativeFunction1_StubHandler_CallStub_BSInputEnableLayer(void* frame, void* target, bool matches, void* object, int32_t mode, void* context);
 
 bool BSScript_NativeFunction1_MarshallAndDispatch_BSInputEnableLayer(NativeFunctionOwner* self, void* frame, void* object, int32_t mode, void* context,
-                   ScriptArgumentBlock* args)
+                   StackFrame* args)
 {
-    int32_t status = BSScript_Stack_GetPageForFrame(args->first, args, object, mode);
+    int32_t status = BSScript_Stack_GetPageForFrame(args->rkParent, args, object, mode);
     bool matches;
-    if (args->count > 0) {
-        ScriptValueRef* ref = BSScript_Stack_GetStackFrameVariable(args->first, args, nullptr, status);
+    if (args->uiSize > 0) {
+        ScriptValueRef* ref = BSScript_Stack_GetStackFrameVariable(args->rkParent, args, nullptr, status);
         if (BSScript_TypeInfo_GetRawType(ref) == 5) {
             matches = ref->value != nullptr;
         } else {

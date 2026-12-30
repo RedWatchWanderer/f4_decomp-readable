@@ -97,7 +97,7 @@ public:
 
 extern Glob* Scaleform_Memory_pGlobalHeap;
 
-class Cls {
+class FILEFile {
 public:
     void* vtbl;         // +0x00
     void* unk08;        // +0x08
@@ -107,10 +107,10 @@ public:
     void Scaleform_FILEFile_dtor();
 };
 
-extern void Scaleform_FILEFile_Close(Cls*);
-extern void Scaleform_RefCountImplCore_dtor(Cls*);
+extern void Scaleform_FILEFile_Close(FILEFile*);
+extern void Scaleform_RefCountImplCore_dtor(FILEFile*);
 
-void Cls::Scaleform_FILEFile_dtor()
+void FILEFile::Scaleform_FILEFile_dtor()
 {
     vtbl = &Scaleform_FILEFile_vftable;
     if (f18) {
@@ -197,7 +197,7 @@ namespace ns_Scaleform_FILEFile_BytesAvailable {
 // _errno (direct CRT call, not through the import table)
 int* errno_2();
 
-class FileStream
+class FILEFile
 {
 public:
     virtual void v00();
@@ -215,7 +215,7 @@ public:
     int32_t error;                      // 0x2c
 };
 
-int64_t FileStream::Scaleform_FILEFile_BytesAvailable()
+int64_t FILEFile::Scaleform_FILEFile_BytesAvailable()
 {
     int64_t start = GetPosition();
     int64_t end = GetEnd();
@@ -259,7 +259,7 @@ namespace ns_Scaleform_FILEFile_Close {
 int fclose_2(FILE* file);
 int* errno_2();
 
-struct FileStream {
+struct FILEFile {
     const void* dispatch;
     void* path;
     uint64_t flags;
@@ -278,7 +278,7 @@ static inline uint32_t CloseError()
     return *errno_2() == ENOSPC ? 0x1004 : 0x1003;
 }
 
-bool Scaleform_FILEFile_Close(FileStream* stream)
+bool Scaleform_FILEFile_Close(FILEFile* stream)
 {
     if (fclose_2(stream->file) != 0) {
         stream->error = CloseError();
@@ -386,7 +386,7 @@ bool Scaleform_FILEFile_Flush(uint64_t self)
 
 // @f4 0x14241c520
 namespace ns_Scaleform_FILEFile_GetErrorCode {
-struct Record
+struct FILEFile
 {
     int unk00;
     int unk04;
@@ -401,7 +401,7 @@ struct Record
     int unk28;
     int unk2c;
 };
-int Scaleform_FILEFile_GetErrorCode(const Record* record)
+int Scaleform_FILEFile_GetErrorCode(const FILEFile* record)
 {
     return record->unk2c;
 }
@@ -409,15 +409,15 @@ int Scaleform_FILEFile_GetErrorCode(const Record* record)
 
 // @f4 0x14241c530
 namespace ns_Scaleform_FILEFile_GetFilePath {
-struct Object;
+struct FILEFile;
 
-struct Object
+struct FILEFile
 {
 	char pad00[0x10];
 	unsigned __int64 u10;
 };
 
-unsigned __int64 Scaleform_FILEFile_GetFilePath(Object* apThis)
+unsigned __int64 Scaleform_FILEFile_GetFilePath(FILEFile* apThis)
 {
 
 	return (apThis->u10 & 0xfffffffffffffffc) + 0xc;
@@ -470,9 +470,9 @@ unsigned int Scaleform_FILEFile_IsValid(UnkObject* self) {
 
 // @f4 0x14241c690
 namespace ns_Scaleform_FILEFile_IsWritable {
-class Object;
+class FILEFile;
 
-class Object
+class FILEFile
 {
 
 public:
@@ -483,7 +483,7 @@ public:
 	unsigned char u28;
 };
 
-unsigned char Scaleform_FILEFile_IsWritable(Object* apThis)
+unsigned char Scaleform_FILEFile_IsWritable(FILEFile* apThis)
 {
 	unsigned char r0 = apThis->V2();
 	unsigned __int64 v0 = r0;
@@ -773,11 +773,11 @@ enum StreamError
     OutOfSpace = 0x1004
 };
 
-struct FileStream
+struct FILEFile
 {
     uint8_t streamState[0x20];
-    FILE* file;
-    uint32_t mode;
+    FILE* fs;
+    uint32_t OpenFlags;
     StreamError error;
 
     long Scaleform_FILEFile_Tell();
@@ -792,9 +792,9 @@ inline StreamError CurrentStreamError()
     return *errno_2() == ENOSPC ? OutOfSpace : IoError;
 }
 
-long FileStream::Scaleform_FILEFile_Tell()
+long FILEFile::Scaleform_FILEFile_Tell()
 {
-    const long position = ftell_2(file);
+    const long position = ftell_2(fs);
     if (position < 0)
         error = CurrentStreamError();
     return position;

@@ -148,12 +148,12 @@ extern "C" void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeNode* self)
 
 // @f4 0x1410cb9a0
 namespace ns_CombatBehaviorTreeNode_GetName {
-struct UnkObject {
+struct CombatBehaviorTreeNode {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* CombatBehaviorTreeNode_GetName(UnkObject* self) {
+void* CombatBehaviorTreeNode_GetName(CombatBehaviorTreeNode* self) {
     return &self->unk08;
 }
 }   // namespace ns_CombatBehaviorTreeNode_GetName
@@ -303,14 +303,14 @@ bool CombatBehaviorTreeNode_Validate(const CombatBehaviorTreeCreateContextNodeBa
 
 // @f4 0x1410cbc30
 namespace ns_CombatBehaviorTreeNode_SetParent {
-struct UnkObject {
+struct CombatBehaviorTreeNode {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t Name;
+    void* pParent;
 };
 
-void CombatBehaviorTreeNode_SetParent(UnkObject* self, void* value) {
-    self->unk10 = value;
+void CombatBehaviorTreeNode_SetParent(CombatBehaviorTreeNode* self, void* value) {
+    self->pParent = value;
 }
 }   // namespace ns_CombatBehaviorTreeNode_SetParent
 
@@ -318,24 +318,24 @@ void CombatBehaviorTreeNode_SetParent(UnkObject* self, void* value) {
 namespace ns_CombatBehaviorTreeWrapperNode_GetName {
 // CombatBehaviorTreeWrapperNode_GetName: calls virtual function 1 of the object held at +0x28.
 // src: reasoned (name unknown)
-class Inner {
+class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
 };
 
-struct Object {
+struct CombatBehaviorTreeWrapperNode {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t Name;  // 08
+    uint64_t pParent;  // 10
+    uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    Inner* inner;  // 28
+    CombatBehaviorTreeNode* inner;  // 28
 
     void CombatBehaviorTreeWrapperNode_GetName();
 };
 
-void Object::CombatBehaviorTreeWrapperNode_GetName()
+void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_GetName()
 {
     inner->Unk01();
 }
@@ -345,25 +345,25 @@ void Object::CombatBehaviorTreeWrapperNode_GetName()
 namespace ns_CombatBehaviorTreeWrapperNode_Enter {
 // CombatBehaviorTreeWrapperNode_Enter: calls virtual function 2 of the object held at +0x28.
 // src: reasoned (name unknown)
-class Inner {
+class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();  // 10
 };
 
-struct Object {
+struct CombatBehaviorTreeWrapperNode {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t Name;  // 08
+    uint64_t pParent;  // 10
+    uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    Inner* inner;  // 28
+    CombatBehaviorTreeNode* inner;  // 28
 
     void CombatBehaviorTreeWrapperNode_Enter();
 };
 
-void Object::CombatBehaviorTreeWrapperNode_Enter()
+void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Enter()
 {
     inner->Unk02();
 }
@@ -373,7 +373,7 @@ void Object::CombatBehaviorTreeWrapperNode_Enter()
 namespace ns_CombatBehaviorTreeWrapperNode_Exit {
 // CombatBehaviorTreeWrapperNode_Exit: calls virtual function 3 of the object held at +0x28.
 // src: reasoned (name unknown)
-class Inner {
+class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -381,18 +381,18 @@ public:
     virtual void Unk03();  // 18
 };
 
-struct Object {
+struct CombatBehaviorTreeWrapperNode {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t Name;  // 08
+    uint64_t pParent;  // 10
+    uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    Inner* inner;  // 28
+    CombatBehaviorTreeNode* inner;  // 28
 
     void CombatBehaviorTreeWrapperNode_Exit();
 };
 
-void Object::CombatBehaviorTreeWrapperNode_Exit()
+void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Exit()
 {
     inner->Unk03();
 }
@@ -402,7 +402,7 @@ void Object::CombatBehaviorTreeWrapperNode_Exit()
 namespace ns_CombatBehaviorTreeWrapperNode_Update {
 // CombatBehaviorTreeWrapperNode_Update: calls virtual function 4 of the object held at +0x28.
 // src: reasoned (name unknown)
-class Inner {
+class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -411,18 +411,18 @@ public:
     virtual void Unk04();  // 20
 };
 
-struct Object {
+struct CombatBehaviorTreeWrapperNode {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t Name;  // 08
+    uint64_t pParent;  // 10
+    uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    Inner* inner;  // 28
+    CombatBehaviorTreeNode* inner;  // 28
 
     void CombatBehaviorTreeWrapperNode_Update();
 };
 
-void Object::CombatBehaviorTreeWrapperNode_Update()
+void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Update()
 {
     inner->Unk04();
 }
@@ -432,7 +432,7 @@ void Object::CombatBehaviorTreeWrapperNode_Update()
 namespace ns_CombatBehaviorTreeWrapperNode_Abort {
 // CombatBehaviorTreeWrapperNode_Abort: calls virtual function 5 of the object held at +0x28.
 // src: reasoned (name unknown)
-class Inner {
+class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -442,18 +442,18 @@ public:
     virtual void Unk05();  // 28
 };
 
-struct Object {
+struct CombatBehaviorTreeWrapperNode {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t Name;  // 08
+    uint64_t pParent;  // 10
+    uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    Inner* inner;  // 28
+    CombatBehaviorTreeNode* inner;  // 28
 
     void CombatBehaviorTreeWrapperNode_Abort();
 };
 
-void Object::CombatBehaviorTreeWrapperNode_Abort()
+void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Abort()
 {
     inner->Unk05();
 }
@@ -463,7 +463,7 @@ void Object::CombatBehaviorTreeWrapperNode_Abort()
 namespace ns_CombatBehaviorTreeWrapperNode_SaveGame {
 // CombatBehaviorTreeWrapperNode_SaveGame: calls virtual function 6 of the object held at +0x28.
 // src: reasoned (name unknown)
-class Inner {
+class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -474,18 +474,18 @@ public:
     virtual void Unk06();  // 30
 };
 
-struct Object {
+struct CombatBehaviorTreeWrapperNode {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t Name;  // 08
+    uint64_t pParent;  // 10
+    uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    Inner* inner;  // 28
+    CombatBehaviorTreeNode* inner;  // 28
 
     void CombatBehaviorTreeWrapperNode_SaveGame();
 };
 
-void Object::CombatBehaviorTreeWrapperNode_SaveGame()
+void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_SaveGame()
 {
     inner->Unk06();
 }
@@ -495,7 +495,7 @@ void Object::CombatBehaviorTreeWrapperNode_SaveGame()
 namespace ns_CombatBehaviorTreeWrapperNode_LoadGame {
 // CombatBehaviorTreeWrapperNode_LoadGame: calls virtual function 7 of the object held at +0x28.
 // src: reasoned (name unknown)
-class Inner {
+class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -507,18 +507,18 @@ public:
     virtual void Unk07();  // 38
 };
 
-struct Object {
+struct CombatBehaviorTreeWrapperNode {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t Name;  // 08
+    uint64_t pParent;  // 10
+    uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    Inner* inner;  // 28
+    CombatBehaviorTreeNode* inner;  // 28
 
     void CombatBehaviorTreeWrapperNode_LoadGame();
 };
 
-void Object::CombatBehaviorTreeWrapperNode_LoadGame()
+void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_LoadGame()
 {
     inner->Unk07();
 }
@@ -528,7 +528,7 @@ void Object::CombatBehaviorTreeWrapperNode_LoadGame()
 namespace ns_CombatBehaviorTreeWrapperNode_Validate {
 // CombatBehaviorTreeWrapperNode_Validate: calls virtual function 8 of the object held at +0x28.
 // src: reasoned (name unknown)
-class Inner {
+class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -541,18 +541,18 @@ public:
     virtual void Unk08();  // 40
 };
 
-struct Object {
+struct CombatBehaviorTreeWrapperNode {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t Name;  // 08
+    uint64_t pParent;  // 10
+    uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    Inner* inner;  // 28
+    CombatBehaviorTreeNode* inner;  // 28
 
     void CombatBehaviorTreeWrapperNode_Validate();
 };
 
-void Object::CombatBehaviorTreeWrapperNode_Validate()
+void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Validate()
 {
     inner->Unk08();
 }
@@ -560,16 +560,16 @@ void Object::CombatBehaviorTreeWrapperNode_Validate()
 
 // @f4 0x1410cbd40
 namespace ns_CombatBehaviorTreeRootNode_Enter {
-struct Object;
+struct CombatBehaviorThread;
 struct Object2;
 
-struct Object
+struct CombatBehaviorThread
 {
-    void* m0; // +0x0
+    void* Stack_pBuffer; // +0x0
     uint8_t pad8[0x4];
-    int32_t mc; // +0xc
+    int32_t Stack_uiSize; // +0xc
     uint8_t pad10[0x130];
-    void* m140; // +0x140
+    void* pPreviousNode; // +0x140
 };
 
 struct Object2
@@ -577,18 +577,18 @@ struct Object2
     void* __restrict m0; // +0x0
 };
 
-void CombatBehaviorStack_CheckBuffer(Object*, unsigned int);
-void CombatBehaviorThread_Descend_uint(Object*, unsigned int);
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread*, unsigned int);
+void CombatBehaviorThread_Descend_uint(CombatBehaviorThread*, unsigned int);
 
-void CombatBehaviorTreeRootNode_Enter(void* apArg1, Object* apArg2)
+void CombatBehaviorTreeRootNode_Enter(void* apArg1, CombatBehaviorThread* apArg2)
 {
-    int value = apArg2->mc + 8;
-    void* __restrict value2 = apArg2->m140;
-    CombatBehaviorStack_CheckBuffer(apArg2, 8 + (&apArg2->mc)[0]);
+    int value = apArg2->Stack_uiSize + 8;
+    void* __restrict value2 = apArg2->pPreviousNode;
+    CombatBehaviorStack_CheckBuffer(apArg2, 8 + (&apArg2->Stack_uiSize)[0]);
     int value3;
-    value3 = (&apArg2->mc)[0];
-    apArg2->mc = value;
-    Object2* __restrict sub = (Object2*)((uint8_t*)apArg2->m0 + ((unsigned __int64)(unsigned int)value3));
+    value3 = (&apArg2->Stack_uiSize)[0];
+    apArg2->Stack_uiSize = value;
+    Object2* __restrict sub = (Object2*)((uint8_t*)apArg2->Stack_pBuffer + ((unsigned __int64)(unsigned int)value3));
     sub->m0 = value2;
     CombatBehaviorThread_Descend_uint(apArg2, 0);
 }
@@ -678,32 +678,32 @@ extern "C" void CombatBehaviorTreeRootNode_LoadGame(CombatBehaviorTreeRootNode_L
 
 // @f4 0x1410cbe60
 namespace ns_CombatBehaviorTreeRootNode_GetType {
-struct FixedString;
-void BSFixedString_ctor_char(FixedString* string, const char* text);
+struct BSFixedString;
+void BSFixedString_ctor_char(BSFixedString* string, const char* text);
 
-struct FixedString
+struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 
-    explicit FixedString(const char* name) throw()
+    explicit BSFixedString(const char* name) throw()
     {
         BSFixedString_ctor_char(this, name);
     }
 };
 
-extern FixedString CombatBehaviorTreeRootNode_GetClassType_type;
+extern BSFixedString CombatBehaviorTreeRootNode_GetClassType_type;
 extern uint32_t CombatBehaviorTreeRootNode_GetClassType_local_static_guard;
 void atexit_CombatBehaviorTreeRootNode_GetClassType_type();
 
 int atexit_atonexit(void (*cleanup)());
 
-FixedString* CombatBehaviorTreeRootNode_GetType()
+BSFixedString* CombatBehaviorTreeRootNode_GetType()
 {
     const uint32_t initialized = 1;
     if (!(CombatBehaviorTreeRootNode_GetClassType_local_static_guard & initialized))
     {
         CombatBehaviorTreeRootNode_GetClassType_local_static_guard |= initialized;
-        FixedString* name = new (&CombatBehaviorTreeRootNode_GetClassType_type) FixedString("CombatBehaviorTreeRootNode");
+        BSFixedString* name = new (&CombatBehaviorTreeRootNode_GetClassType_type) BSFixedString("CombatBehaviorTreeRootNode");
         atexit_atonexit(atexit_CombatBehaviorTreeRootNode_GetClassType_type);
     }
     return &CombatBehaviorTreeRootNode_GetClassType_type;
@@ -743,10 +743,10 @@ struct TreeRegistry;
 TreeRegistry* BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance();
 void* CombatBehaviorTreeManager_FindTree(TreeRegistry* registry, const void* name);
 
-struct Argument
+struct CombatBehaviorTreeNode
 {
     char unk00[0x20];
-    uint32_t pendingCount;   // 20
+    uint32_t uiChildCount;   // 20
 };
 
 // src: RTTI (CombatBehaviorTreeLinkNode)
@@ -761,16 +761,16 @@ public:
     virtual void Abort();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual bool Validate(Argument* argument);   // slot 8
+    virtual bool Validate(CombatBehaviorTreeNode* argument);   // slot 8
 
     char unk08[0x28 - 0x08];
     char treeName[8];   // 28
 };
 
-bool CombatBehaviorTreeLinkNode::Validate(Argument* argument)
+bool CombatBehaviorTreeLinkNode::Validate(CombatBehaviorTreeNode* argument)
 {
     bool valid = true;
-    if (argument->pendingCount != 0)
+    if (argument->uiChildCount != 0)
         valid = false;
     if (!CombatBehaviorTreeManager_FindTree(BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance(), treeName))
         valid = false;
@@ -941,29 +941,29 @@ public:
     ~BSFixedString();
 };
 
-struct Object
+struct CombatBehaviorTreeNode
 {
     const void* const* vtable;
-    BSFixedString name;
-    uint64_t unk10;
-    DeletingMember** children;
-    uint32_t childCount;
+    BSFixedString Name;
+    uint64_t pParent;
+    DeletingMember** pChildArray;
+    uint32_t uiChildCount;
 };
 void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(uint64_t* heap, Object* object, int mode);
+void MemoryManager_Deallocate(uint64_t* heap, CombatBehaviorTreeNode* object, int mode);
 
-Object* CombatBehaviorTreeNode_scalar_deleting_dtor(Object* object, uint32_t flags)
+CombatBehaviorTreeNode* CombatBehaviorTreeNode_scalar_deleting_dtor(CombatBehaviorTreeNode* object, uint32_t flags)
 {
     object->vtable = CombatBehaviorTreeNode_vftable;
 
-    for (uint32_t index = 0; index < object->childCount; ++index)
+    for (uint32_t index = 0; index < object->uiChildCount; ++index)
     {
-        DeletingMember* child = object->children[index];
+        DeletingMember* child = object->pChildArray[index];
         if (child)
             delete child;
     }
 
-    object->name.~BSFixedString();
+    object->Name.~BSFixedString();
 
     if (flags & 1)
     {

@@ -3914,7 +3914,7 @@ struct hkTask {
     virtual void process();
 };
 
-struct hkTaskGraphNode {
+struct TaskInfo {
     hkTask* m_task;
     int m_numDependencies;
 };
@@ -3925,7 +3925,7 @@ struct hkTaskGraph {
     {
     }
     ~hkTaskGraph();
-    hkTaskGraphNode* m_nodes;
+    TaskInfo* m_nodes;
     int m_numNodes;
     int m_nodesCapacityAndFlags;
     void* m_deps;
@@ -3971,7 +3971,7 @@ void hknpWorld::stepSolve(hknpSolverData*& solverData, hkTaskQueue* taskQueue)
             break;
         int numNodes = taskGraph.m_numNodes;
         if (numNodes == 1 && taskGraph.m_nodes->m_numDependencies == numNodes) {
-            hkTaskGraphNode* node = taskGraph.m_nodes;
+            TaskInfo* node = taskGraph.m_nodes;
             stream.timer("TtSolve");
             node->m_task->process();
             stream.timer("Et");
@@ -5940,11 +5940,11 @@ void hknpWorld::activateBodiesInAabb(const hkAabb16& aabb)
 
 // @f4 0x1414c0bb0
 namespace ns_hknpWorld_activateBodiesInAabb_uint {
-struct __declspec(align(16)) Aabb16 {
+struct __declspec(align(16)) hkAabb16 {
     uint16_t min[3];
-    uint16_t key;
+    uint16_t m_key;
     uint16_t max[3];
-    uint16_t key1;
+    uint16_t m_key1;
 };
 
 class Allocator;
@@ -5983,7 +5983,7 @@ struct Query {
         filter = 0;
         bodies = 0;
     }
-    Aabb16 aabb;
+    hkAabb16 aabb;
     void* filter;
     uint16_t materialId;
     uint32_t filterInfo;
@@ -5991,7 +5991,7 @@ struct Query {
     void* bodies;
 };
 
-struct BroadPhase {
+struct hknpBroadPhase {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -6005,12 +6005,12 @@ struct BroadPhase {
     virtual void unk50(const Query& query, BodyIdArray& bodyIds) throw();   // box query
 };
 
-struct ModifierManager {
+struct hknpModifierManager {
     char pad00[0x5e8];
     void* filter;
 };
 
-struct ThreadCheck {
+struct hknpThreadSafetyCheck {
     void hknpThreadSafetyCheck_acquireReadAccess() throw();
     void hknpThreadSafetyCheck_releaseReadAccess() throw();
     void hknpThreadSafetyCheck_acquireWriteAccess() throw();
@@ -6019,40 +6019,40 @@ struct ThreadCheck {
 };
 
 struct ReadAccess {
-    ReadAccess(ThreadCheck& c) : check(c) { check.hknpThreadSafetyCheck_acquireReadAccess(); }
+    ReadAccess(hknpThreadSafetyCheck& c) : check(c) { check.hknpThreadSafetyCheck_acquireReadAccess(); }
     ~ReadAccess() { check.hknpThreadSafetyCheck_releaseReadAccess(); }
-    ThreadCheck& check;
+    hknpThreadSafetyCheck& check;
 };
 
 struct WriteAccess {
-    WriteAccess(ThreadCheck& c) : check(c) { check.hknpThreadSafetyCheck_acquireWriteAccess(); }
+    WriteAccess(hknpThreadSafetyCheck& c) : check(c) { check.hknpThreadSafetyCheck_acquireWriteAccess(); }
     ~WriteAccess() { check.hknpThreadSafetyCheck_releaseWriteAccess(); }
-    ThreadCheck& check;
+    hknpThreadSafetyCheck& check;
 };
 
-struct World {
+struct hknpWorld {
     void* getFilter()
     {
-        ReadAccess access(threadSafetyCheck);
+        ReadAccess access(m_threadSafetyCheck);
         return modifierManager->filter;
     }
     char pad00[0x20];
     void* bodies;
     char pad28[0x128];
-    ModifierManager* modifierManager;
+    hknpModifierManager* modifierManager;
     char pad158[0x20];
-    BroadPhase* broadPhase;
+    hknpBroadPhase* m_broadPhase;
     char pad180[0x510];
-    ThreadCheck threadSafetyCheck;
+    hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
-void hknpWorld_activateBodies(World*, const BodyIdArray&, uint8_t) throw();
+void hknpWorld_activateBodies(hknpWorld*, const BodyIdArray&, uint8_t) throw();
 
 // Activates the bodies whose bounds overlap the box, for the given filter value and layer.
-void hknpWorld_activateBodiesInAabb_hkAabb16(World* world, const Aabb16& aabb, uint32_t collisionFilterInfo, uint8_t broadphaseLayer)
+void hknpWorld_activateBodiesInAabb_hkAabb16(hknpWorld* world, const hkAabb16& aabb, uint32_t collisionFilterInfo, uint8_t broadphaseLayer)
 {
-    WriteAccess writeAccess(world->threadSafetyCheck);
-    { ReadAccess readAccess(world->threadSafetyCheck); }
+    WriteAccess writeAccess(world->m_threadSafetyCheck);
+    { ReadAccess readAccess(world->m_threadSafetyCheck); }
     BodyIdArray bodyIds;
     Query query;
     query.aabb = aabb;
@@ -6060,7 +6060,7 @@ void hknpWorld_activateBodiesInAabb_hkAabb16(World* world, const Aabb16& aabb, u
     query.bodies = world->bodies;
     query.filter = filter;
     query.filterInfo = collisionFilterInfo;
-    world->broadPhase->unk50(query, bodyIds);
+    world->m_broadPhase->unk50(query, bodyIds);
     hknpWorld_activateBodies(world, bodyIds, broadphaseLayer);
 }
 }   // namespace ns_hknpWorld_activateBodiesInAabb_uint
@@ -7089,45 +7089,45 @@ struct hkMemoryRouter {
     hkMemoryAllocator* heap;
 };
 
-struct Lock {
+struct hknpThreadSafetyCheck {
     void hknpThreadSafetyCheck_acquireWriteAccess() throw();
     void hknpThreadSafetyCheck_releaseWriteAccess() throw();
     char pad[8];
 };
 
-struct Owner;
+struct hknpWorld;
 
 struct Guard {
-    explicit Guard(Lock* l) throw() : lock(l) { lock->hknpThreadSafetyCheck_acquireWriteAccess(); }
+    explicit Guard(hknpThreadSafetyCheck* l) throw() : lock(l) { lock->hknpThreadSafetyCheck_acquireWriteAccess(); }
     ~Guard() throw() { lock->hknpThreadSafetyCheck_releaseWriteAccess(); }
-    Lock* lock;
+    hknpThreadSafetyCheck* lock;
 };
 
-struct Created {
-    void* hknpActionManager_ctor(Owner* owner) throw();
+struct hknpActionManager {
+    void* hknpActionManager_ctor(hknpWorld* owner) throw();
     char pad[0x50];
 };
 
-struct Owner {
+struct hknpWorld {
     char pad00[0x680];
-    Created* created;     // 0x680
+    hknpActionManager* m_actionManager;     // 0x680
     char pad688[8];
-    Lock lock;            // 0x690
+    hknpThreadSafetyCheck m_threadSafetyCheck;            // 0x690
 
-    Created* hknpWorld_getActionManager();
+    hknpActionManager* hknpWorld_getActionManager();
 };
 
-Created* Owner::hknpWorld_getActionManager()
+hknpActionManager* hknpWorld::hknpWorld_getActionManager()
 {
-    Guard guard(&lock);
-    if (!created)
+    Guard guard(&m_threadSafetyCheck);
+    if (!m_actionManager)
     {
-        Created* obj = (Created*)static_cast<hkMemoryRouter*>(imp_TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockAlloc(0x50);
+        hknpActionManager* obj = (hknpActionManager*)static_cast<hkMemoryRouter*>(imp_TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockAlloc(0x50);
         if (obj)
-            obj = (Created*)obj->hknpActionManager_ctor(this);
-        created = obj;
+            obj = (hknpActionManager*)obj->hknpActionManager_ctor(this);
+        m_actionManager = obj;
     }
-    return created;
+    return m_actionManager;
 }
 }   // namespace ns_hknpWorld_getActionManager
 

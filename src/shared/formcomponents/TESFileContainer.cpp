@@ -236,23 +236,23 @@ TESFileArray* TESFileArray_ctor_BSStaticArray(TESFileArray* self, BSStaticArray<
 namespace ns_TESFileArray_ctor_uint {
 extern "C" void BSStaticArray_TESFile_AllocateElements(void* self);
 
-struct Cls_140150fc0 {
-    void* data;
-    uint32_t count;
+struct TESFileArray {
+    void* pElements;
+    uint32_t uiNumElements;
 };
 
-extern "C" Cls_140150fc0* TESFileArray_ctor_uint(Cls_140150fc0* self, uint64_t* src, uint32_t count)
+extern "C" TESFileArray* TESFileArray_ctor_uint(TESFileArray* self, uint64_t* src, uint32_t count)
 {
-    self->data = nullptr;
-    self->count = count;
+    self->pElements = nullptr;
+    self->uiNumElements = count;
     BSStaticArray_TESFile_AllocateElements(self);
-    if (self->count > 0) {
+    if (self->uiNumElements > 0) {
         uint32_t i = 0;
         do {
-            uint64_t* dst = static_cast<uint64_t*>(self->data);
+            uint64_t* dst = static_cast<uint64_t*>(self->pElements);
             dst[i] = src[i];
             ++i;
-        } while (i < self->count);
+        } while (i < self->uiNumElements);
     }
     return self;
 }
@@ -336,24 +336,24 @@ void TESFileContainer_KillAll() {
 namespace ns_TESFileContainer_GetMaster {
 struct ArrayOwner;
 
-struct ItemArray {
-    void** data;
-    uint32_t unk08;
+struct TESFileArray {
+    void** pElements;
+    uint32_t uiNumElements;
 };
 
-struct ItemList {
-    ItemArray* items;
+struct TESFileContainer {
+    TESFileArray* pArray;
 };
 
 bool TESFile_GetMaster(void* item);
 
-void* TESFileContainer_GetMaster(ItemList* list, bool requireMatch)
+void* TESFileContainer_GetMaster(TESFileContainer* list, bool requireMatch)
 {
     void* found = 0;
-    if (list->items != 0) {
+    if (list->pArray != 0) {
         uint32_t index = 0;
-        while (index < list->items->unk08) {
-            void* item = list->items->data[index];
+        while (index < list->pArray->uiNumElements) {
+            void* item = list->pArray->pElements[index];
             if (item != 0 && TESFile_GetMaster(item)) {
                 found = item;
                 if (requireMatch)
@@ -451,19 +451,19 @@ Obj* BSTArray_TESFileArray_BSTArrayHeapAllocator_ctor(Obj* self)
 namespace ns_TESFileTempArray_ctor {
 extern "C" void MemoryManager_AutoScrapBuffer_ctor_uint64(void* self, uint64_t size, uint32_t align);
 
-struct TESFileTempArray_ctor_Struct {
-    void* unk00;
-    void* unk08;
-    uint32_t unk10;
+struct TESFileTempArray {
+    void* Buffer;
+    void* ppFileA;
+    uint32_t uiSize;
     uint32_t unk14;
 };
 
-extern "C" TESFileTempArray_ctor_Struct* TESFileTempArray_ctor(TESFileTempArray_ctor_Struct* self, uint32_t count)
+extern "C" TESFileTempArray* TESFileTempArray_ctor(TESFileTempArray* self, uint32_t count)
 {
     MemoryManager_AutoScrapBuffer_ctor_uint64(self, static_cast<uint64_t>(count) << 3, 8);
-    void* data = self->unk00;
-    self->unk10 = count;
-    self->unk08 = data;
+    void* data = self->Buffer;
+    self->uiSize = count;
+    self->ppFileA = data;
     return self;
 }
 }   // namespace ns_TESFileTempArray_ctor
@@ -542,19 +542,19 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* head;
+struct TESFileArray {
+    void* pElements;
 };
 
-extern "C" Cls* TESFileArray_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" TESFileArray* TESFileArray_scalar_deleting_dtor(TESFileArray* self, uint32_t flags)
 {
-    void* node = self->head;
+    void* node = self->pElements;
     if (node != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
-        self->head = nullptr;
+        self->pElements = nullptr;
     }
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2U) {

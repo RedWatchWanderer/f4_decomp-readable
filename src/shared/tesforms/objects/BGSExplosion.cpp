@@ -52,30 +52,30 @@ bool BGSExplosion_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x1402ecbe0
 namespace ns_BGSExplosionData_LoadFrom {
-struct SavedRecordReader {
-    const unsigned char* bufferStart;
+struct ScrapStreamer {
+    const unsigned char* BufferA;
     const unsigned char* bufferEnd;
-    const unsigned char* cursor;
-    uint16_t version;
+    const unsigned char* pLoc;
+    uint16_t usVersion;
 
     void ReadBytes(void* buffer, uint32_t size) {
         unsigned char* destination = static_cast<unsigned char*>(buffer);
         for (uint32_t index = 0; index < size; ++index) {
-            destination[index] = *cursor;
-            ++cursor;
+            destination[index] = *pLoc;
+            ++pLoc;
         }
     }
 };
 
-struct SavedRecord {
+struct BGSExplosionData {
     uint64_t forms[6];
     uint32_t extendedAttributes[5];
     uint32_t attributes[10];
 
-    void BGSExplosionData_LoadFrom(SavedRecordReader* reader);
+    void BGSExplosionData_LoadFrom(ScrapStreamer* reader);
 };
 
-void SavedRecord::BGSExplosionData_LoadFrom(SavedRecordReader* reader) {
+void BGSExplosionData::BGSExplosionData_LoadFrom(ScrapStreamer* reader) {
     uint32_t formID1 = 0;
     uint32_t formID2 = 0;
     uint32_t formID3 = 0;
@@ -90,18 +90,18 @@ void SavedRecord::BGSExplosionData_LoadFrom(SavedRecordReader* reader) {
     reader->ReadBytes(&formID6, 4);
     reader->ReadBytes(&attributes[0], 4);
     reader->ReadBytes(&attributes[1], 4);
-    if (reader->version >= 97)
+    if (reader->usVersion >= 97)
         reader->ReadBytes(&attributes[2], 4);
     reader->ReadBytes(&attributes[3], 4);
     reader->ReadBytes(&attributes[4], 4);
     reader->ReadBytes(&attributes[5], 4);
     reader->ReadBytes(&attributes[6], 4);
     reader->ReadBytes(&attributes[7], 4);
-    if (reader->version >= 70)
+    if (reader->usVersion >= 70)
         reader->ReadBytes(&attributes[8], 4);
-    if (reader->version >= 91)
+    if (reader->usVersion >= 91)
         reader->ReadBytes(&attributes[9], 4);
-    if (reader->version >= 112) {
+    if (reader->usVersion >= 112) {
         reader->ReadBytes(&extendedAttributes[0], 4);
         reader->ReadBytes(&extendedAttributes[1], 4);
         reader->ReadBytes(&extendedAttributes[2], 4);
@@ -145,8 +145,8 @@ void BGSExplosion_dtor(uint8_t *self)
 
 // @f4 0x1402ed3c0
 namespace ns_BGSExplosion_GetData {
-struct Obj { char m_pad[1]; };
-Obj* BGSExplosion_GetData(Obj* self) { return (Obj*)((char*)self + 0xd8); }
+struct BGSExplosion { char m_pad[1]; };
+BGSExplosion* BGSExplosion_GetData(BGSExplosion* self) { return (BGSExplosion*)((char*)self + 0xd8); }
 }   // namespace ns_BGSExplosion_GetData
 
 // @f4 0x1402ed3d0
@@ -945,7 +945,7 @@ bool BGSExplosion_lambda_e038d2d8_helper_func_cdecl(void** handle)
 
 // @f4 0x1402edfc0
 namespace ns_TESFile_GetChunkDataStructStream_BGSExplosionData {
-struct PluginFile;
+struct TESFile;
 struct RecordDestination;
 
 struct ChunkView
@@ -961,34 +961,34 @@ struct ScratchBuffer
     ChunkView view;
 };
 
-struct PluginFile
+struct TESFile
 {
     uint8_t readerState[0x2b0];
-    uint16_t chunkType;
+    uint16_t m_currentform_sFormVersion;
     uint8_t chunkState[6];
-    uint32_t chunkLength;
+    uint32_t m_actualChunkSize;
 
     bool TESFile_GetChunkDataStructStream_BGSExplosionData(RecordDestination* destination);
 };
 
 void BSStreamer_ScrapAllocator_Allocate(ScratchBuffer* buffer);
 void BSStreamer_ScrapAllocator_Free(ScratchBuffer* buffer);
-bool TESFile_GetChunkData_uint(PluginFile* reader, void* destination, uint32_t bytes);
+bool TESFile_GetChunkData_uint(TESFile* reader, void* destination, uint32_t bytes);
 void BGSExplosionData_LoadFrom(RecordDestination* destination, ScratchBuffer* buffer);
 
-inline bool ReadChunk(PluginFile* reader, const ChunkView& view, uint32_t bytes)
+inline bool ReadChunk(TESFile* reader, const ChunkView& view, uint32_t bytes)
 {
     return TESFile_GetChunkData_uint(reader, view.data, bytes);
 }
 
-bool PluginFile::TESFile_GetChunkDataStructStream_BGSExplosionData(RecordDestination* destination)
+bool TESFile::TESFile_GetChunkDataStructStream_BGSExplosionData(RecordDestination* destination)
 {
     ScratchBuffer buffer;
-    buffer.length = chunkLength;
+    buffer.length = m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer);
 
     buffer.view.data = buffer.data;
-    buffer.view.type = chunkType;
+    buffer.view.type = m_currentform_sFormVersion;
     const bool loaded = ReadChunk(this, buffer.view, buffer.length);
     if (loaded)
     {
@@ -1213,12 +1213,12 @@ void* ConcreteFormFactory_BGSExplosion_90_GetFormName(UnkObject* self) {
 
 // @f4 0x1402ee320
 namespace ns_BGSExplosion_GetImpactDataSet {
-struct Obj {
+struct BGSExplosion {
     char m_pad_0x0[0xf0];
-    void* m_value;
+    void* Data_pImpactDataSet;
 };
 
-void* BGSExplosion_GetImpactDataSet(Obj* self) { return self->m_value; }
+void* BGSExplosion_GetImpactDataSet(BGSExplosion* self) { return self->Data_pImpactDataSet; }
 }   // namespace ns_BGSExplosion_GetImpactDataSet
 
 // @f4 0x1402ee330

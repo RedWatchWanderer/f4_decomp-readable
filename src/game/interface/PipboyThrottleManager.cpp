@@ -27,9 +27,9 @@ void* PipboyThrottleManager_ctor(void* rcx)
 
 // @f4 0x140c46ab0
 namespace ns_PipboyThrottleManager_dtor {
-struct Object;
+struct PipboyThrottleManager;
 
-struct Object
+struct PipboyThrottleManager
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -37,7 +37,7 @@ struct Object
 
 void BSTScatterTableBase_dtor_IPipboyThrottledValue(void*);
 
-void PipboyThrottleManager_dtor(Object* apArg1)
+void PipboyThrottleManager_dtor(PipboyThrottleManager* apArg1)
 {
     BSTScatterTableBase_dtor_IPipboyThrottledValue(&apArg1->m8);
 }
